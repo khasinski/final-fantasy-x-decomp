@@ -558,7 +558,7 @@ D_00323910	g_TONameSeparatorMacro	ps2	agent-review	high	Message bytes 0x12 0x50 
 D_00323918	g_TOTextItem	ps2	agent-descr	high	TextItem work (box, colour, style) zeroed and filled by every MesFontL/FontS text builder
 D_00323930	g_TOGlyphInfo	ps2	agent-descr	high	R4CharInfo glyph record zeroed then filled per character by the text builders
 D_00323950	g_TOMenuOpenFlag	ps2	agent-descr	high	1 in TOMenuOpen, 0 in TOMenuInit, tested in TOGetFontInfo
-D_00323954	g_TkMenuTutoActive	ps2	agent-review	high	1 while the menu tutorial runs: set by the activate slot MenuTuto_SetChoice and cleared by the remove slot MenuTuto_ClearChosen of the tutorial menu record at 0x326300 (tk_23C658.c:154,162), cleared in TOMenuInit (to_21FDD8.c:12). TOSetMessageAuto then uses the primary text also as the English alternate (to_204080.c:561).
+D_00323954	g_TkMenuTutoActive	ps2	agent-review	high	1 while the menu tutorial runs: set by the activate slot MenuTuto_SetChoice and cleared by the remove slot MenuTuto_ClearChosen of the tutorial menu record at 0x326300 (tk_tuto.c:154,162), cleared in TOMenuInit (to_21FDD8.c:12). TOSetMessageAuto then uses the primary text also as the English alternate (to_204080.c:561).
 D_00323958	g_TODebugPrintFlag	ps2	agent-review	high	nonzero draws TOMkpPadButtonState and prints Daps state text; nothing is skipped
 D_00323960	g_TOSjisConvTable	ps2	agent-review	high	func_00208458 copies 2 bytes per char from it to build the SJIS save title; not widths (those come from TOGetFontWidthTblAdrs)
 D_00324140	g_TOChangeMacroBuf	ps2	agent-descr	high	file 6 read here, pointed to by D_003241C0 macro table
@@ -781,7 +781,7 @@ D_003258D0	g_TkMenuFaceSlideToPos	ps2	agent-review	high	Menu_CursorEase sets it 
 D_003258D4	g_TkMenuFacePlayerPos	ps2	agent-descr	high	set to TkMenuGetCurrentPlayerPos in MenuEquip_Open
 D_003258D8	g_TkMenuEquipProcs	ps2	agent-descr	high	V5Proc registered for equip menu (TkMenuCtrlEquip)
 D_003258F4	g_TkMenuEquipLinkDummy	ps2	agent-review	high	zero word after g_TkMenuEquipProcs; only summed in func_00138738
-D_00325900	g_TkMenuSummonGrowStats	ps2	agent-review	high	AeonStat[10]: one row per stat of the aeon growth window with help id, offsets of the current/base value in PartySlot, width, limit and material cost function. Used by MenuSummon_DrawGrowRow, MenuSummon_GrowStat, MenuSummon_GrowInfo (tk_22CE70.c:496-613) with the row or stat index.
+D_00325900	g_TkMenuSummonGrowStats	ps2	agent-review	high	AeonStat[10]: one row per stat of the aeon growth window with help id, offsets of the current/base value in PartySlot, width, limit and material cost function. Used by MenuSummon_DrawGrowRow, MenuSummon_GrowStat, MenuSummon_GrowInfo (tk_summon.c:496-613) with the row or stat index.
 D_00325A18	g_TkMenuSummonProcs	ps2	agent-descr	high	V5Proc registered for summon menu (TkMenuCtrlSummon)
 D_00325A34	g_TkMenuSummonLinkDummy	ps2	agent-review	high	zero word after g_TkMenuSummonProcs; only summed in func_00138738
 D_00325A40	g_TkMn2SummonItemPlate	ps2	agent-descr	high	FlagRec plate for TkMn2ItemRequireWindow in summon
@@ -893,12 +893,12 @@ D_003263E0	g_TkMenuSaveLoadLangSwapPending	ps2	agent-review	high	1 when a load f
 D_003263E8	g_TkMenuLoadProcs	ps2	agent-descr	high	V5Proc registered id 0xF with TOLoadMenuOpen
 D_00326404	g_TkMenuLoadLinkDummy	ps2	agent-review	high	zero word after g_TkMenuLoadProcs; only summed in func_00138738
 D_00326410	g_TkMenuSaveProcs	ps2	agent-descr	high	V5Proc registered id 0x10 (SaveLoad ctrl)
-D_00326438	g_TkMenuAbmActive	ps2	agent-review	high	1 while the ability map menu is active: set by TOMenuEndScreenX2 (activate slot of the ability map menu record 0x326DB0) and cleared by TkMenuAbmExit (sleep slot) (tk_249928.c:918,923). TkMenuMainLoop then waits TkSyncV(2) instead of 0 and runs the message windows every frame (tk_242040.c:1275,1296).
-D_00326439	g_TOMenuFirstReadEndFlag	ps2	agent-review	high	Returned by TOMenuGetFirstReadEndFlag (tk_242040.c:1558); 0 in TkMenuStart (1525), 1 in the last state of TOMenuFirstReadProc when all first files are read (819).
+D_00326438	g_TkMenuAbmActive	ps2	agent-review	high	1 while the ability map menu is active: set by TOMenuEndScreenX2 (activate slot of the ability map menu record 0x326DB0) and cleared by TkMenuAbmExit (sleep slot) (tk_main.c:918,923). TkMenuMainLoop then waits TkSyncV(2) instead of 0 and runs the message windows every frame (tkmenuctrl.c:1275,1296).
+D_00326439	g_TOMenuFirstReadEndFlag	ps2	agent-review	high	Returned by TOMenuGetFirstReadEndFlag (tkmenuctrl.c:1558); 0 in TkMenuStart (1525), 1 in the last state of TOMenuFirstReadProc when all first files are read (819).
 D_0032643C	g_TkMenuSkipUpperLayersFlag	ps2	agent-review	high	TkMenuDrawLayer: when 1, layers 6 and up are not drawn
 D_00326440	g_TkMenuFirstReadProcs	ps2	agent-descr	high	V5Proc registered id 0 with TOMenuFirstReadProc
 D_00326468	g_TkMenuBtlEndProcs	ps2	agent-descr	high	V5Proc with TkBtlEndCtrl/Draw/Init
-D_0032648C	g_TkMenuSaveIconSize	ps2	agent-review	high	Size in bytes of CD file (0x2A,0) (TkCdSize, tk_242040.c:1529), which is loaded to 0x1D60000 (tk_242040.c, TOMenuFirstReadProc case 22). The save code writes that many bytes from there to the file of MenuSave_PathIcon, compares it in KB with the existing file and adds it to the slot size (tk_23CBD0.c:1072,2020,2076).
+D_0032648C	g_TkMenuSaveIconSize	ps2	agent-review	high	Size in bytes of CD file (0x2A,0) (TkCdSize, tkmenuctrl.c:1529), which is loaded to 0x1D60000 (tkmenuctrl.c, TOMenuFirstReadProc case 22). The save code writes that many bytes from there to the file of MenuSave_PathIcon, compares it in KB with the existing file and adds it to the slot size (tk_save.c:1072,2020,2076).
 D_00326490	g_TkMenuCdGroup25File0Size	ps2	agent-review	high	TkCdSize(0x25, 0) stored at TkMenuStart; never read
 D_003264A0	g_TkMenuSpriteTable	ps2	agent-descr	high	TkSpriteTable used by all menu sprite draw bodies
 D_00326D50	g_TkMenuMainProcs	ps2	agent-descr	high	V5Proc with TkMenuCtrlMain/DrawMain, id 1
@@ -2379,8 +2379,8 @@ D_005729F0	g_TkMn2IShopSeqColMssgwind0	ps2	agent-review	high	seq colour key 'col
 D_00572A00	g_TkMn2IShopSeqColMssgwind1	ps2	agent-review	high	seq colour key 'col_mssgwind1' for g_TkMn2IShopBuySellPlate
 D_00572A10	g_TkMn2IShopSeqPosGilstr	ps2	agent-review	high	seq pos key 'pos_gilstr' -> g_TkMn2GillPlateValueOfs
 D_00572A20	g_TkMn2IShopSeqPosGilshape	ps2	agent-review	high	seq pos key 'pos_gilshape' -> g_TkMn2GillPlateBaseOfs
-D_00572A70	g_TkMn2IShopSeqScene18	ps2	agent-review	high	seq scene key 'scene18', item shop buy list window open/close (tk_23A450.c)
-D_00572A78	g_TkMn2IShopSeqScene9	ps2	agent-review	high	seq scene key 'scene9', item shop sell list window open/close (tk_23A450.c)
+D_00572A70	g_TkMn2IShopSeqScene18	ps2	agent-review	high	seq scene key 'scene18', item shop buy list window open/close (tk_ishop.c)
+D_00572A78	g_TkMn2IShopSeqScene9	ps2	agent-review	high	seq scene key 'scene9', item shop sell list window open/close (tk_ishop.c)
 D_00572B08	g_TkMn2IShopSeqScene0	ps2	agent-review	high	seq scene key 'scene0', stopped by TkMenuIShopCloseAll
 D_00572B10	g_TkMenuIShopDebugNewlineStr	ps2	agent-review	high	'\n' first line of TkMenuIShopDebugDraw
 D_00572B18	g_TkMenuIShopDebugMaxFmt	ps2	agent-review	high	'MAX 0x%x\n' prints TkMn2GetDrawEndMax()
@@ -2412,10 +2412,10 @@ D_00572CD8	g_MenuSaveSeqScene2	ps2	agent-review	high	seq scene key 'scene2', TkM
 D_00572CE0	g_MenuSaveSeqScene3	ps2	agent-review	high	seq scene key 'scene3', MenuSaveLoad_OpenWindow
 D_00572CE8	g_MenuSaveSeqScene33	ps2	agent-review	high	seq scene key 'scene33', MenuSaveLoad_OpenWindow
 D_00572CF0	g_MenuSaveSeqScene34	ps2	agent-review	high	seq scene key 'scene34', MenuSaveLoad_OpenWindow
-D_00572FD0	g_TkMenuBuildDateStringA	ps2	agent-review	high	'Jan 21 2002 18:40:16', returned by func_00241F60 in tk_2416C0.c
+D_00572FD0	g_TkMenuBuildDateStringA	ps2	agent-review	high	'Jan 21 2002 18:40:16', returned by func_00241F60 in tk_roundbox.c
 D_00573058	g_TkMenuSaTaskOverflowMsg	ps2	agent-review	high	'SA TASK MEMORY OVERFLOW' yiAssert text when sa_task buffer size > 0x7FFF
 D_00573070	g_TkMenuStartAssertEmptyMsg	ps2	agent-review	high	'' message of the 'SA TASK MEMORY OVERFLOW' assert in TkMenuStart
-D_00573078	g_TkMenuBuildDateStringB	ps2	agent-review	high	'Jan 21 2002 18:40:21', returned by func_002454D0 in tk_2454C0.c
+D_00573078	g_TkMenuBuildDateStringB	ps2	agent-review	high	'Jan 21 2002 18:40:21', returned by func_002454D0 in tk_draw.c
 D_00573090	g_TkMn2SeqRectNoActive	ps2	agent-review	high	'rect_noactive' layout key, TkMn2SeqGetRect in TkMn2GetMainPos
 D_005730A0	g_TkMn2SeqPosNoActive	ps2	agent-review	high	'pos_noactive' layout key, TkMn2SeqGetPos
 D_005730B0	g_TkMn2SeqPosNmBlkLine	ps2	agent-review	high	'pos_nmblkline' layout key, TkMn2SeqGetPos

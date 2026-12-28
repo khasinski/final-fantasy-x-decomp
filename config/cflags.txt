@@ -20,9 +20,9 @@ game/platform/platform_2DC110 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/chr/cache -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/movie/movie_15BBF8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/movie/movie_str -Btools/cc/ee-as-delay/ -Wa,-mips4
-game/menu/tk/tk_228B08 -Btools/cc/ee-as-delay/ -Wa,-mips4
-game/menu/tk/tk_242040 -Btools/cc/ee-as-delay/ -Wa,-mips4
-game/menu/tk/tk_232C88 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/menu/tk/tk_status -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/menu/tk/tkmenuctrl -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/menu/tk/tk_name -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Keep the early text renderers' load and store delay slots.
 jp:game/menu/to/to_1F3280 -Btools/cc/ee-as-delay/ -Wa,-mips4
 opm:game/menu/to/to_1F3280 -Btools/cc/ee-as-delay/ -Wa,-mips4
@@ -35,7 +35,7 @@ opm:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 eudemo:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 eubeta:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Only the Japanese save menu needs ee-as listing mode to avoid four extra nops.
-jp:game/menu/tk/tk_23CBD0 -Wa,-al=/dev/null
+jp:game/menu/tk/tk_save -Wa,-al=/dev/null
 game/main/sg_11A538 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/op/opus_294CD8 -Btools/cc/ee-as-delay-r5900/
 jp:game/op/opus_294CD8 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/

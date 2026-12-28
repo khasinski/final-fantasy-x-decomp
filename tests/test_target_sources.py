@@ -27,12 +27,12 @@ class SourceTest(unittest.TestCase):
             self.assertEqual(unit_flags(key, unit), ["-O2", "-G0"])
 
     def test_japanese_save_menu_assembler_option_is_local(self):
-        unit = "game/menu/tk/tk_23CBD0"
+        unit = "game/menu/tk/tk_save"
         flag = "-Wa,-al=/dev/null"
         self.assertIn(flag, unit_flags("jp", unit))
         for key in ("jp-intl", "pal", "usa", "eudemo"):
             self.assertNotIn(flag, unit_flags(key, unit))
-        self.assertNotIn(flag, unit_flags("jp", "game/menu/tk/tk_23C658"))
+        self.assertNotIn(flag, unit_flags("jp", "game/menu/tk/tk_tuto"))
         self.assertIn("-Wa,-mips4", unit_flags("jp", "game/movie/movie_str"))
 
     def test_available_sources(self):

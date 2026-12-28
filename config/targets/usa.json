@@ -824,7 +824,7 @@
       "start": "0x20c840",
       "size": "0x3f0"
     },
-    "game/menu/tk/tk_20EC90": {
+    "game/menu/tk/tk_scene": {
       "start": "0x20cc30",
       "size": "0x16b0",
       "jump_tables": [
@@ -851,11 +851,11 @@
         "0x555110"
       ]
     },
-    "game/menu/tk/tk_226BF0": {
+    "game/menu/tk/tk_mn2_draw": {
       "start": "0x2242b0",
       "size": "0x1098"
     },
-    "game/menu/tk/tk_228B08": {
+    "game/menu/tk/tk_status": {
       "start": "0x226168",
       "size": "0x2ef0",
       "jump_tables": [
@@ -863,7 +863,7 @@
         "0x555650"
       ]
     },
-    "game/menu/tk/tk_22B9F8": {
+    "game/menu/tk/tk_equip": {
       "start": "0x229058",
       "size": "0x1478",
       "jump_tables": [
@@ -871,7 +871,7 @@
         "0x555740"
       ]
     },
-    "game/menu/tk/tk_22CE70": {
+    "game/menu/tk/tk_summon": {
       "start": "0x22a4d0",
       "size": "0x2cc0",
       "jump_tables": [
@@ -881,7 +881,7 @@
         "0x555ad0"
       ]
     },
-    "game/menu/tk/tk_22FB30": {
+    "game/menu/tk/tk_limit": {
       "start": "0x22d190",
       "size": "0x1ab8",
       "jump_tables": [
@@ -890,7 +890,7 @@
         "0x555c60"
       ]
     },
-    "game/menu/tk/tk_2315E8": {
+    "game/menu/tk/tk_kaizou": {
       "start": "0x22ec48",
       "size": "0x16a0",
       "jump_tables": [
@@ -899,7 +899,7 @@
         "0x555e60"
       ]
     },
-    "game/menu/tk/tk_232C88": {
+    "game/menu/tk/tk_name": {
       "start": "0x2302e8",
       "size": "0x1c88",
       "jump_tables": [
@@ -919,7 +919,7 @@
         "0x5561b0"
       ]
     },
-    "game/menu/tk/tk_237888": {
+    "game/menu/tk/tk_wshop": {
       "start": "0x234ea0",
       "size": "0x2bc4",
       "jump_tables": [
@@ -928,7 +928,7 @@
         "0x556420"
       ]
     },
-    "game/menu/tk/tk_23A450": {
+    "game/menu/tk/tk_ishop": {
       "start": "0x237a68",
       "size": "0x2208",
       "jump_tables": [
@@ -937,30 +937,30 @@
         "0x556890"
       ]
     },
-    "game/menu/tk/tk_2414F0": {
+    "game/menu/tk/tk_dummy_pad": {
       "start": "0x23ebe8",
       "size": "0x1cc"
     },
-    "game/menu/tk/tk_2416C0": {
+    "game/menu/tk/tk_roundbox": {
       "start": "0x23edb8",
       "size": "0x980"
     },
-    "game/menu/tk/tk_242040": {
+    "game/menu/tk/tkmenuctrl": {
       "start": "0x23f738",
       "size": "0x347c",
       "jump_tables": [
         "0x556e10"
       ]
     },
-    "game/menu/tk/tk_2454C0": {
+    "game/menu/tk/tk_draw": {
       "start": "0x242bb8",
       "size": "0x3e68"
     },
-    "game/menu/tk/tk_249328": {
+    "game/menu/tk/tk_mes": {
       "start": "0x246a20",
       "size": "0x600"
     },
-    "game/menu/tk/tk_24B828": {
+    "game/menu/tk/tk_item": {
       "start": "0x248f20",
       "size": "0x54d8",
       "jump_tables": [
@@ -976,7 +976,7 @@
       "start": "0x24e3f8",
       "size": "0x268"
     },
-    "game/menu/tk/tk_250F68": {
+    "game/menu/tk/tk_hdd": {
       "start": "0x24e660",
       "size": "0x210"
     },
@@ -2017,7 +2017,7 @@
       "start": "0x20acc8",
       "size": "0x3bc"
     },
-    "game/menu/tk/tk_224930": {
+    "game/menu/tk/tk_mn2": {
       "start": "0x222020",
       "size": "0x2290",
       "jump_tables": [
@@ -2048,7 +2048,7 @@
       "start": "0x214f38",
       "size": "0x10fc"
     },
-    "game/menu/tk/tk_249928": {
+    "game/menu/tk/tk_main": {
       "start": "0x247020",
       "size": "0x1f00",
       "jump_tables": [
@@ -2095,14 +2095,14 @@
       "start": "0x179f00",
       "size": "0x3c0"
     },
-    "game/menu/tk/tk_227C88": {
+    "game/menu/tk/tk_shop": {
       "start": "0x225348",
       "size": "0xe20",
       "jump_tables": [
         "0x555230"
       ]
     },
-    "game/menu/tk/tk_234A30": {
+    "game/menu/tk/tk_config": {
       "start": "0x232090",
       "size": "0x1208",
       "rodata": "0x556180",
@@ -2149,14 +2149,14 @@
         "0x54efb0"
       ]
     },
-    "game/menu/tk/tk_23C658": {
+    "game/menu/tk/tk_tuto": {
       "start": "0x239c70",
       "size": "0x550",
       "jump_tables": [
         "0x556a90"
       ]
     },
-    "game/menu/tk/tk_23CBD0": {
+    "game/menu/tk/tk_save": {
       "start": "0x23a1c0",
       "size": "0x4a28",
       "jump_tables": [
@@ -2360,7 +2360,7 @@
       "start": "0x21d510",
       "size": "0xa00"
     },
-    "game/menu/tk/tk_220F30": {
+    "game/menu/tk/tk_result": {
       "start": "0x21e658",
       "size": "0x34c4",
       "jump_tables": [

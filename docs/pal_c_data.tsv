@@ -225,7 +225,7 @@ game/menu/to/to_209460	g_TONameSeparatorMacro	0x323910	3	0	0	3L	3L	3L	3L	3L	3L	3
 game/menu/to/to_207F50	g_TOTextItem	0x323918	20	0	0	20L	20L	20L	20L	20L	20L	20-	20-	20L
 game/menu/to/to_207F50	g_TOGlyphInfo	0x323930	32	0	0	32L	32L	32L	20P 12-	20P 12-	20P 12-	32-	32-	32L
 game/menu/menu_20E248	g_TOAsciiFontCodeTable	0x3248c0	182	0	143	182L	182L	182L	182L	182L	182L	182L	182L	182L
-game/menu/tk/tk_20EC90	g_TkMenuSceneOpLengthTable	0x324978	11	0	11	11L	11L	11L	11L	11L	11L	11L	11L	11L
+game/menu/tk/tk_scene	g_TkMenuSceneOpLengthTable	0x324978	11	0	11	11L	11L	11L	11L	11L	11L	11L	11L	11L
 game/menu/to/to_214650	g_TOBtlWindowActive	0x3249a0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
 game/menu/to/to_214650	g_TOBtlTwoSelectMode	0x3249a4	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
 game/menu/to/to_214650	g_TOBtlStatusWinDisp	0x3249aa	1	0	1	1L	1L	1L	1L	1L	1L	1L	1L	1L
@@ -240,150 +240,150 @@ game/menu/to/to_214650	g_TOBtlGilInputAmount	0x325670	4	0	0	4L	4L	4L	4L	4L	4L	4L
 game/menu/to/to_21FDD8	g_TODrawMenuFuncTable	0x325678	28	6	16	28L	28L	28L	28L	28L	28L	28L	28L	28L
 game/menu/to/to_2207E8	g_TOMenuHelpExtArg	0x3257a0	4	0	4	4L	4L	4L	4L	4L	4L	4L	4L	4L
 game/menu/to/to_224430	g_TkMenuWorldMapProcs	0x3257b8	32	6	17	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_224930	g_TkMn2FontShade0	0x3257e8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8M	8L
-game/menu/tk/tk_224930	g_TkMn2FontShade1	0x3257f0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8M	8L
-game/menu/tk/tk_224930	g_TkMn2FontShade2	0x3257f8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_224930	g_TkMn2FontShade3	0x325800	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_228B08	g_TkMn2StatusStatEntryTable	0x325808	72	0	20	72L	72L	72L	72L	72L	72L	72L	72L	72L
-game/menu/tk/tk_228B08	g_TkMenuStatusProcs	0x325850	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_228B08	g_TkMenuWeaponAbilityIconOfs	0x325878	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_228B08	g_TkMn2StatusBGColor0	0x32587c	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_228B08	g_TkMn2StatusBGColor1	0x325880	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_228B08	g_TkMn2StatusCommonPlate	0x325888	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_228B08	g_TkMn2StatusIconOfs	0x3258a0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_228B08	g_TkMn2StatusLabelOfs	0x3258a8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_228B08	g_TkMn2FaceSlideOfs	0x3258b0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_228B08	g_TkMn2StatusWeaponMesPlateRect	0x3258b8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_228B08	g_TkMn2StatusWeaponMes2PlateRect	0x3258c0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_22B9F8	g_TkMenuEquipProcs	0x3258d8	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_22CE70	g_TkMenuSummonGrowStats	0x325900	280	10	101	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R
-game/menu/tk/tk_22CE70	g_TkMenuSummonProcs	0x325a18	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_22CE70	g_TkMn2SummonItemPlate	0x325a40	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_22CE70	g_TkMn2SummonReqCellOfs	0x325a58	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_22CE70	g_TkMn2SummonReqIconOfs	0x325a60	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_22CE70	g_TkMn2SummonReqValueOfs	0x325a68	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_22CE70	g_TkMn2SummonReqRemainValueOfs	0x325a70	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_22FB30	g_TkMenuLimitProcs	0x325a78	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_2315E8	g_TkMenuKaizouProcs	0x325aa0	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_2315E8	g_TkMn2KaizouReqFrameOfs	0x325ac8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_2315E8	g_TkMn2KaizouItemPlate	0x325ad0	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_2315E8	g_TkMn2KaizouReqItemOfs	0x325ae8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_2315E8	g_TkMn2KaizouReqMojiPlate4Rect	0x325af0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_2315E8	g_TkMn2KaizouReqIconOfs	0x325af8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_2315E8	g_TkMenuKaizouMojiPlate3Rect	0x325b00	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_2315E8	g_TkMn2KaizouReqValueOfs	0x325b08	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_2315E8	g_TkMn2KaizouReqRemainValueOfs	0x325b10	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryCharInfoJp	0x325b18	72	0	54	72L	72L	72L	40P 32-	40P 32-	40P 32-	40P 32-	72-	72L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryCharInfoIntl	0x325b60	72	0	54	72L	72L	72L	72L	72L	72L	72L	72-	72L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryNoCharInfoJp	0x325ba8	4	0	3	4L	4L	4L	4L	4L	4L	4L	4-	4L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryNoCharInfoIntl	0x325bb0	4	0	3	4L	4L	4L	4L	4L	4L	4L	4-	4L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryCursorTableIntl	0x325bd8	20	0	10	20L	20L	20L	20L	20L	20L	20L	20-	20L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryCursorTableJp	0x325bf0	20	0	12	20L	20L	20L	20-	20-	20-	20-	20-	20L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryCursorTableNoCharJp	0x325c20	24	0	13	24L	24L	24L	24L	24L	24L	24L	12P 12-	24L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryCursorTableNoCharIntl	0x325c38	16	0	7	16L	16L	16L	16-	16-	16-	16-	12P 4-	16L
-game/menu/tk/tk_232C88	D_00325C48	0x325c48	38	0	36	38L	38L	38L	38L	38L	38L	38L	38L	38L
-game/menu/tk/tk_232C88	D_00325C70	0x325c70	38	0	36	38L	38L	38L	38L	38L	38L	38L	38L	38L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryKeyPage2	0x325c98	38	0	36	38L	38L	38L	24P 14-	24P 14-	24P 14-	24P 14-	24P 14-	38L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryKeysIntl	0x325cc0	62	0	60	62L	62L	62L	62L	62L	62L	62L	62-	62L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryKeysJpEnglish	0x325d00	38	0	36	38L	38L	38L	38-	38-	38-	38-	38-	38L
-game/menu/tk/tk_232C88	g_TkMenuNameEntryKeyPageTable	0x325d28	12	3	9	12R	12R	12R	12R	12R	12R	12R	12R	12R
+game/menu/tk/tk_mn2	g_TkMn2FontShade0	0x3257e8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8M	8L
+game/menu/tk/tk_mn2	g_TkMn2FontShade1	0x3257f0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8M	8L
+game/menu/tk/tk_mn2	g_TkMn2FontShade2	0x3257f8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_mn2	g_TkMn2FontShade3	0x325800	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_status	g_TkMn2StatusStatEntryTable	0x325808	72	0	20	72L	72L	72L	72L	72L	72L	72L	72L	72L
+game/menu/tk/tk_status	g_TkMenuStatusProcs	0x325850	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_status	g_TkMenuWeaponAbilityIconOfs	0x325878	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_status	g_TkMn2StatusBGColor0	0x32587c	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_status	g_TkMn2StatusBGColor1	0x325880	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_status	g_TkMn2StatusCommonPlate	0x325888	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_status	g_TkMn2StatusIconOfs	0x3258a0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_status	g_TkMn2StatusLabelOfs	0x3258a8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_status	g_TkMn2FaceSlideOfs	0x3258b0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_status	g_TkMn2StatusWeaponMesPlateRect	0x3258b8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_status	g_TkMn2StatusWeaponMes2PlateRect	0x3258c0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_equip	g_TkMenuEquipProcs	0x3258d8	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_summon	g_TkMenuSummonGrowStats	0x325900	280	10	101	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R	4L 240P 36R
+game/menu/tk/tk_summon	g_TkMenuSummonProcs	0x325a18	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_summon	g_TkMn2SummonItemPlate	0x325a40	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_summon	g_TkMn2SummonReqCellOfs	0x325a58	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_summon	g_TkMn2SummonReqIconOfs	0x325a60	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_summon	g_TkMn2SummonReqValueOfs	0x325a68	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_summon	g_TkMn2SummonReqRemainValueOfs	0x325a70	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_limit	g_TkMenuLimitProcs	0x325a78	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_kaizou	g_TkMenuKaizouProcs	0x325aa0	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_kaizou	g_TkMn2KaizouReqFrameOfs	0x325ac8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_kaizou	g_TkMn2KaizouItemPlate	0x325ad0	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_kaizou	g_TkMn2KaizouReqItemOfs	0x325ae8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_kaizou	g_TkMn2KaizouReqMojiPlate4Rect	0x325af0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_kaizou	g_TkMn2KaizouReqIconOfs	0x325af8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_kaizou	g_TkMenuKaizouMojiPlate3Rect	0x325b00	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_kaizou	g_TkMn2KaizouReqValueOfs	0x325b08	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_kaizou	g_TkMn2KaizouReqRemainValueOfs	0x325b10	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_name	g_TkMenuNameEntryCharInfoJp	0x325b18	72	0	54	72L	72L	72L	40P 32-	40P 32-	40P 32-	40P 32-	72-	72L
+game/menu/tk/tk_name	g_TkMenuNameEntryCharInfoIntl	0x325b60	72	0	54	72L	72L	72L	72L	72L	72L	72L	72-	72L
+game/menu/tk/tk_name	g_TkMenuNameEntryNoCharInfoJp	0x325ba8	4	0	3	4L	4L	4L	4L	4L	4L	4L	4-	4L
+game/menu/tk/tk_name	g_TkMenuNameEntryNoCharInfoIntl	0x325bb0	4	0	3	4L	4L	4L	4L	4L	4L	4L	4-	4L
+game/menu/tk/tk_name	g_TkMenuNameEntryCursorTableIntl	0x325bd8	20	0	10	20L	20L	20L	20L	20L	20L	20L	20-	20L
+game/menu/tk/tk_name	g_TkMenuNameEntryCursorTableJp	0x325bf0	20	0	12	20L	20L	20L	20-	20-	20-	20-	20-	20L
+game/menu/tk/tk_name	g_TkMenuNameEntryCursorTableNoCharJp	0x325c20	24	0	13	24L	24L	24L	24L	24L	24L	24L	12P 12-	24L
+game/menu/tk/tk_name	g_TkMenuNameEntryCursorTableNoCharIntl	0x325c38	16	0	7	16L	16L	16L	16-	16-	16-	16-	12P 4-	16L
+game/menu/tk/tk_name	D_00325C48	0x325c48	38	0	36	38L	38L	38L	38L	38L	38L	38L	38L	38L
+game/menu/tk/tk_name	D_00325C70	0x325c70	38	0	36	38L	38L	38L	38L	38L	38L	38L	38L	38L
+game/menu/tk/tk_name	g_TkMenuNameEntryKeyPage2	0x325c98	38	0	36	38L	38L	38L	24P 14-	24P 14-	24P 14-	24P 14-	24P 14-	38L
+game/menu/tk/tk_name	g_TkMenuNameEntryKeysIntl	0x325cc0	62	0	60	62L	62L	62L	62L	62L	62L	62L	62-	62L
+game/menu/tk/tk_name	g_TkMenuNameEntryKeysJpEnglish	0x325d00	38	0	36	38L	38L	38L	38-	38-	38-	38-	38-	38L
+game/menu/tk/tk_name	g_TkMenuNameEntryKeyPageTable	0x325d28	12	3	9	12R	12R	12R	12R	12R	12R	12R	12R	12R
 game/menu/menu_234910	g_TkMenuNameEntryProcs	0x325d38	32	6	17	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_234A30	g_TkMenuConfigItems	0x325d60	528	22	133	440P 88R	440P 88R	440P 88R	400P 80R 48-	400P 80R 48-	400P 80R 48-	400P 80R 48-	400P 80R 48-	440P 88R
-game/menu/tk/tk_234A30	g_TkMenuConfigRowListOtherLangHdd	0x325f70	36	9	27	36R	36R	36R	36R	36R	36R	36R	36R	36R
-game/menu/tk/tk_234A30	g_TkMenuConfigRowListOtherLangNoHdd	0x325f98	32	8	24	32R	32R	32R	32-	32-	32-	32-	32-	32R
-game/menu/tk/tk_234A30	g_TkMenuConfigRowListJpHdd	0x325fb8	40	10	30	40R	40R	40R	40-	40-	40-	40-	40-	40R
-game/menu/tk/tk_234A30	g_TkMenuConfigRowListJpNoHdd	0x325fe0	36	9	27	36R	36R	36R	36-	36-	36-	36-	36-	36R
-game/menu/tk/tk_234A30	g_TkMenuConfigProcs	0x326008	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_237888	g_TkMenuWShopProcs	0x326040	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_237888	g_TkMn2WShopPlateColor0	0x326064	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopPlateColor1	0x326068	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopCompareWeaponOfs	0x326070	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopCompareIcon0Pos	0x326078	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_237888	g_TkMn2WShopCompareAbilitiesPos0	0x326080	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopCompareIcon1Pos	0x326088	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_237888	g_TkMn2WShopCompareAbilitiesPos1	0x326090	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopComparePlate	0x326098	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_237888	g_TkMn2WShopComparePlateRect	0x3260b0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_237888	g_TkMn2WShopListOfs	0x3260b8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopPanelRect	0x3260c0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellItemPlateRect	0x3260c8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellGilShapeOfs1	0x3260d0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellGilShapeOfs2	0x3260d8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellGilPlatePos	0x3260e0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellGilPlateRect	0x3260e8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellPriceOfs	0x3260f0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellRemainGilOfs	0x3260f8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellWeaponOfs	0x326100	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopScrollBarRect	0x326108	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_237888	g_TkMn2WShopOwnerFacePos	0x326110	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellPlate	0x326118	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_237888	g_TkMn2WShopBuySellItemPlate	0x326130	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_23A450	g_TkMenuIShopProcs	0x326148	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_23A450	g_TkMn2IShopMojiPlate1Rect	0x326170	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuyListRowOfs	0x326178	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopScrollBarRect	0x326180	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuyListPlate	0x326188	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_23A450	g_TkMn2IShopRowPlate	0x3261a0	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_23A450	g_TkMn2IShopRowPriceOfs	0x3261b8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellItemOfs	0x3261c0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuyListPlatePos	0x3261c8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopGilPlatePos	0x3261d0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopRowBounds	0x3261d8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_23A450	g_TkMn2IShopRowIconOfs	0x3261e0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellPlate	0x3261e8	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellGokeiwPlate	0x326200	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellItemPlate	0x326218	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellCountIconOfs	0x326230	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellGilPlatePos	0x326238	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellGilPlateRect	0x326240	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellGilShapeOfs1	0x326248	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellGilShapeOfs2	0x326250	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellCountOfs	0x326258	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellMaxCountOfs	0x326260	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellPriceOfs	0x326268	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopBuySellRemainGilOfs	0x326270	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2GillPlateValueOfs	0x326278	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2GillPlateBaseOfs	0x326280	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_23A450	g_TkMn2IShopChoPlateRect	0x326288	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_23C658	g_TkMenuTutoTable	0x326290	112	0	28	112L	112L	112L	112L	112L	112L	112L	112L	112L
-game/menu/tk/tk_23C658	g_TkMenuTutoProcs	0x326300	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_23CBD0	g_MenuSaveIconSysBgColors	0x326330	64	0	4	64L	64L	64L	64L	64L	64L	64L	64L	64L
-game/menu/tk/tk_23CBD0	g_MenuSaveIconSysLightDirs	0x326370	48	0	14	48L	48L	48L	48L	48L	48L	48L	48L	48L
-game/menu/tk/tk_23CBD0	g_MenuSaveIconSysLightColors	0x3263a0	48	0	33	48L	48L	48L	48L	48L	48L	48L	48L	48L
-game/menu/tk/tk_23CBD0	g_MenuSaveIconSysAmbient	0x3263d0	16	0	3	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_23CBD0	g_TkMenuLoadProcs	0x3263e8	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_23CBD0	g_TkMenuSaveProcs	0x326410	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_242040	g_TkMenuFirstReadProcs	0x326440	32	4	14	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_220F30	g_TkMenuBtlEndProcs	0x326468	32	3	9	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P
-game/menu/tk/tk_249928	g_TkMenuMainProcs	0x326d50	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_249928	g_TkMenuMainCmdRowOrder	0x326d78	32	0	20	32L	32L	32L	32L	32L	32L	32L	32L	32L
-game/menu/tk/tk_249928	g_TkMn2MainPlateColor0	0x326d98	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_249928	g_TkMn2MainPlatePos	0x326da0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_249928	g_TkMn2MainPlateColor1	0x326da4	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_249928	g_TkMn2MainPlateRect	0x326da8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
-game/menu/tk/tk_249928	g_TkMenuAbilityMap2Procs	0x326db0	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_24B828	g_TkMenuItemProcs	0x326dd8	32	6	16	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_24B828	g_TkMenuAbilityProcs	0x326e00	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_config	g_TkMenuConfigItems	0x325d60	528	22	133	440P 88R	440P 88R	440P 88R	400P 80R 48-	400P 80R 48-	400P 80R 48-	400P 80R 48-	400P 80R 48-	440P 88R
+game/menu/tk/tk_config	g_TkMenuConfigRowListOtherLangHdd	0x325f70	36	9	27	36R	36R	36R	36R	36R	36R	36R	36R	36R
+game/menu/tk/tk_config	g_TkMenuConfigRowListOtherLangNoHdd	0x325f98	32	8	24	32R	32R	32R	32-	32-	32-	32-	32-	32R
+game/menu/tk/tk_config	g_TkMenuConfigRowListJpHdd	0x325fb8	40	10	30	40R	40R	40R	40-	40-	40-	40-	40-	40R
+game/menu/tk/tk_config	g_TkMenuConfigRowListJpNoHdd	0x325fe0	36	9	27	36R	36R	36R	36-	36-	36-	36-	36-	36R
+game/menu/tk/tk_config	g_TkMenuConfigProcs	0x326008	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_wshop	g_TkMenuWShopProcs	0x326040	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_wshop	g_TkMn2WShopPlateColor0	0x326064	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopPlateColor1	0x326068	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopCompareWeaponOfs	0x326070	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopCompareIcon0Pos	0x326078	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_wshop	g_TkMn2WShopCompareAbilitiesPos0	0x326080	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopCompareIcon1Pos	0x326088	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_wshop	g_TkMn2WShopCompareAbilitiesPos1	0x326090	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopComparePlate	0x326098	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_wshop	g_TkMn2WShopComparePlateRect	0x3260b0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_wshop	g_TkMn2WShopListOfs	0x3260b8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopPanelRect	0x3260c0	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellItemPlateRect	0x3260c8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellGilShapeOfs1	0x3260d0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellGilShapeOfs2	0x3260d8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellGilPlatePos	0x3260e0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellGilPlateRect	0x3260e8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellPriceOfs	0x3260f0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellRemainGilOfs	0x3260f8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellWeaponOfs	0x326100	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopScrollBarRect	0x326108	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_wshop	g_TkMn2WShopOwnerFacePos	0x326110	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellPlate	0x326118	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_wshop	g_TkMn2WShopBuySellItemPlate	0x326130	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_ishop	g_TkMenuIShopProcs	0x326148	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_ishop	g_TkMn2IShopMojiPlate1Rect	0x326170	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuyListRowOfs	0x326178	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopScrollBarRect	0x326180	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuyListPlate	0x326188	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_ishop	g_TkMn2IShopRowPlate	0x3261a0	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_ishop	g_TkMn2IShopRowPriceOfs	0x3261b8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellItemOfs	0x3261c0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuyListPlatePos	0x3261c8	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopGilPlatePos	0x3261d0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopRowBounds	0x3261d8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_ishop	g_TkMn2IShopRowIconOfs	0x3261e0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellPlate	0x3261e8	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellGokeiwPlate	0x326200	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellItemPlate	0x326218	24	0	0	24L	24L	24L	24L	24L	24L	24L	24L	24L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellCountIconOfs	0x326230	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellGilPlatePos	0x326238	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellGilPlateRect	0x326240	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellGilShapeOfs1	0x326248	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellGilShapeOfs2	0x326250	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellCountOfs	0x326258	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellMaxCountOfs	0x326260	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellPriceOfs	0x326268	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopBuySellRemainGilOfs	0x326270	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2GillPlateValueOfs	0x326278	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2GillPlateBaseOfs	0x326280	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_ishop	g_TkMn2IShopChoPlateRect	0x326288	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_tuto	g_TkMenuTutoTable	0x326290	112	0	28	112L	112L	112L	112L	112L	112L	112L	112L	112L
+game/menu/tk/tk_tuto	g_TkMenuTutoProcs	0x326300	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_save	g_MenuSaveIconSysBgColors	0x326330	64	0	4	64L	64L	64L	64L	64L	64L	64L	64L	64L
+game/menu/tk/tk_save	g_MenuSaveIconSysLightDirs	0x326370	48	0	14	48L	48L	48L	48L	48L	48L	48L	48L	48L
+game/menu/tk/tk_save	g_MenuSaveIconSysLightColors	0x3263a0	48	0	33	48L	48L	48L	48L	48L	48L	48L	48L	48L
+game/menu/tk/tk_save	g_MenuSaveIconSysAmbient	0x3263d0	16	0	3	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_save	g_TkMenuLoadProcs	0x3263e8	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_save	g_TkMenuSaveProcs	0x326410	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tkmenuctrl	g_TkMenuFirstReadProcs	0x326440	32	4	14	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_result	g_TkMenuBtlEndProcs	0x326468	32	3	9	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P
+game/menu/tk/tk_main	g_TkMenuMainProcs	0x326d50	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_main	g_TkMenuMainCmdRowOrder	0x326d78	32	0	20	32L	32L	32L	32L	32L	32L	32L	32L	32L
+game/menu/tk/tk_main	g_TkMn2MainPlateColor0	0x326d98	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_main	g_TkMn2MainPlatePos	0x326da0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_main	g_TkMn2MainPlateColor1	0x326da4	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/menu/tk/tk_main	g_TkMn2MainPlateRect	0x326da8	8	0	0	8L	8L	8L	8L	8L	8L	8L	8L	8L
+game/menu/tk/tk_main	g_TkMenuAbilityMap2Procs	0x326db0	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_item	g_TkMenuItemProcs	0x326dd8	32	6	16	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_item	g_TkMenuAbilityProcs	0x326e00	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
 game/menu/menu_250D00	g_TkMenuHelpProcs	0x326e28	32	5	14	20L 12P	20L 12P	20L 12P	20L 12P	20L 12P	20L 12P	20L 12P	20L 12P	20L 12P
-game/menu/tk/tk_23CBD0	g_MenuSaveProductSlps25088	0x326e50	13	0	12	13L	13L	13L	13I	13I	13I	13I	13-	13L
-game/menu/tk/tk_23CBD0	g_MenuSaveProductSlus20312	0x326e60	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
-game/menu/tk/tk_23CBD0	g_MenuSaveProductSces50490	0x326e70	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
-game/menu/tk/tk_23CBD0	g_MenuSaveProductSces50492	0x326e80	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
-game/menu/tk/tk_23CBD0	g_MenuSaveProductSces50494	0x326e90	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
-game/menu/tk/tk_23CBD0	g_MenuSaveProductSces50493	0x326ea0	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
-game/menu/tk/tk_23CBD0	g_MenuSaveProductSces50491	0x326eb0	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
-game/menu/tk/tk_23CBD0	g_MenuSaveProductSlpm65115	0x326ec0	13	0	12	13L	13-	13-	13-	13-	13-	13-	13-	13-
-game/menu/tk/tk_23CBD0	g_MenuSaveProductTestKr	0x326ed0	13	0	12	13I	13-	13-	13-	13-	13-	13-	13-	13-
-game/menu/tk/tk_23CBD0	g_MenuSaveFileSuffixFmt	0x326ee0	11	0	10	11L	11L	11L	11L	11L	11L	11L	11-	11L
-game/menu/tk/tk_23CBD0	g_MenuSaveIconFileName	0x326ef0	15	0	14	15L	15L	15L	15L	15L	15L	15L	15-	15L
-game/menu/tk/tk_23CBD0	g_MenuSaveTitleFF10Sjis	0x326f00	9	0	8	9L	9L	9L	9L	9L	9L	9L	9-	9L
-game/menu/tk/tk_23CBD0	g_MenuSaveTitleInterSjis	0x326f10	9	0	8	9L	9-	9-	9-	9-	9-	9-	9-	9L
-game/menu/tk/tk_23CBD0	g_MenuSaveSjisDigitBase	0x326f20	2	0	2	2L	2L	2L	2L	2L	2L	2L	2L	2L
-game/menu/tk/tk_23CBD0	g_MenuSaveSjisColon	0x326f28	3	0	2	3L	3L	3L	3L	3L	3L	3L	3L	3L
-game/menu/tk/tk_23CBD0	g_MenuSaveSjisSpaceSlash	0x326f38	3	0	2	3L	3L	3L	3L	3L	3L	3L	3L	3L
-game/menu/tk/tk_23CBD0	g_MenuSaveSjisBracketOpen	0x326f48	3	0	2	3L	3L	3L	3L	3L	3L	3L	3L	3L
-game/menu/tk/tk_23CBD0	g_MenuSaveSjisBracketClose	0x326f50	3	0	2	3L	3L	3L	3L	3L	3L	3L	3L	3L
-game/menu/tk/tk_250F68	g_TkMenuHddProcTable	0x326fd8	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	32-	24L 8P
+game/menu/tk/tk_save	g_MenuSaveProductSlps25088	0x326e50	13	0	12	13L	13L	13L	13I	13I	13I	13I	13-	13L
+game/menu/tk/tk_save	g_MenuSaveProductSlus20312	0x326e60	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
+game/menu/tk/tk_save	g_MenuSaveProductSces50490	0x326e70	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
+game/menu/tk/tk_save	g_MenuSaveProductSces50492	0x326e80	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
+game/menu/tk/tk_save	g_MenuSaveProductSces50494	0x326e90	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
+game/menu/tk/tk_save	g_MenuSaveProductSces50493	0x326ea0	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
+game/menu/tk/tk_save	g_MenuSaveProductSces50491	0x326eb0	13	0	12	13L	13L	13L	13L	13L	13L	13L	13-	13L
+game/menu/tk/tk_save	g_MenuSaveProductSlpm65115	0x326ec0	13	0	12	13L	13-	13-	13-	13-	13-	13-	13-	13-
+game/menu/tk/tk_save	g_MenuSaveProductTestKr	0x326ed0	13	0	12	13I	13-	13-	13-	13-	13-	13-	13-	13-
+game/menu/tk/tk_save	g_MenuSaveFileSuffixFmt	0x326ee0	11	0	10	11L	11L	11L	11L	11L	11L	11L	11-	11L
+game/menu/tk/tk_save	g_MenuSaveIconFileName	0x326ef0	15	0	14	15L	15L	15L	15L	15L	15L	15L	15-	15L
+game/menu/tk/tk_save	g_MenuSaveTitleFF10Sjis	0x326f00	9	0	8	9L	9L	9L	9L	9L	9L	9L	9-	9L
+game/menu/tk/tk_save	g_MenuSaveTitleInterSjis	0x326f10	9	0	8	9L	9-	9-	9-	9-	9-	9-	9-	9L
+game/menu/tk/tk_save	g_MenuSaveSjisDigitBase	0x326f20	2	0	2	2L	2L	2L	2L	2L	2L	2L	2L	2L
+game/menu/tk/tk_save	g_MenuSaveSjisColon	0x326f28	3	0	2	3L	3L	3L	3L	3L	3L	3L	3L	3L
+game/menu/tk/tk_save	g_MenuSaveSjisSpaceSlash	0x326f38	3	0	2	3L	3L	3L	3L	3L	3L	3L	3L	3L
+game/menu/tk/tk_save	g_MenuSaveSjisBracketOpen	0x326f48	3	0	2	3L	3L	3L	3L	3L	3L	3L	3L	3L
+game/menu/tk/tk_save	g_MenuSaveSjisBracketClose	0x326f50	3	0	2	3L	3L	3L	3L	3L	3L	3L	3L	3L
+game/menu/tk/tk_hdd	g_TkMenuHddProcTable	0x326fd8	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	32-	24L 8P
 game/sqs/sqs_251178	g_SqsStandbyCounts	0x327010	8	0	0	8L	8L	8L	8L	8L	8L	8L	8-	8L
 game/sqs/sqs_251178	g_SqsRpcSendBuf	0x327018	4	1	2	4R	4R	4R	4R	4R	4R	4R	4R	4R
 game/sqs/sqs_251178	g_SqsStandbyRpcSendBuf	0x32701c	4	1	2	4R	4R	4R	4R	4R	4R	4R	4R	4R
@@ -444,28 +444,28 @@ game/abm/ei_260A70	D_0036E838	0x36e838	4	0	3	4L	4L	4L	4I	4I	4I	4I	4-	4L
 game/abm/ei_260A70	D_0036E840	0x36e840	10	0	6	10L	10L	10L	10I	10I	10I	10I	10-	10L
 game/abm/ei_260A70	D_0036E850	0x36e850	6	0	4	6L	6L	2P 4I	6I	6I	6I	6I	6-	6L
 game/abm/ei_260A70	g_AbmapStartNodeListsType2	0x36e858	28	7	21	28R	28R	28R	28R	28R	28R	28R	28-	28R
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr0	0x36e878	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr1	0x36e888	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr3	0x36e898	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr4	0x36e8a8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr5	0x36e8b8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr6	0x36e8c8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr2	0x36e8d8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr7	0x36e8e8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr8	0x36e8f8	16	0	12	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr9	0x36e908	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr10	0x36e918	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr11	0x36e928	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr12	0x36e938	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr14	0x36e948	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr13	0x36e958	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr15	0x36e968	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr16	0x36e978	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_227C88	g_TkLegendAbilitySetsChr17	0x36e988	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr0	0x36e878	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr1	0x36e888	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr3	0x36e898	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr4	0x36e8a8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr5	0x36e8b8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr6	0x36e8c8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr2	0x36e8d8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr7	0x36e8e8	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr8	0x36e8f8	16	0	12	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr9	0x36e908	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr10	0x36e918	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr11	0x36e928	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr12	0x36e938	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr14	0x36e948	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr13	0x36e958	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr15	0x36e968	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr16	0x36e978	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
+game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr17	0x36e988	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
 game/atel/atel_12F740	D_0036E998	0x36e998	1852	0	468	1852L	1852L	1852L	1852L	1852L	1852L	1852L	1852L	1852L
 game/atel/atel_12F740	D_0036F0E0	0x36f0e0	4	0	3	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/menu/tk/tk_24B828	g_TkMenuItemSortOrder	0x36f0f0	226	0	225	226L	226L	226L	226L	226L	226L	226L	224P 2-	226L
-game/menu/tk/tk_224930	g_TkMn2OverDriveTypeOrder	0x36f1d8	20	0	19	20L	20L	20L	20L	20L	20L	20L	20L	20L
+game/menu/tk/tk_item	g_TkMenuItemSortOrder	0x36f0f0	226	0	225	226L	226L	226L	226L	226L	226L	226L	224P 2-	226L
+game/menu/tk/tk_mn2	g_TkMn2OverDriveTypeOrder	0x36f1d8	20	0	19	20L	20L	20L	20L	20L	20L	20L	20L	20L
 game/particle/eiProg/ppp_291120	g_pppOtList	0x36f1f0	16	0	0	16L	16L	16L	16L	16L	16L	16L	16L	16L
 game/particle/eiProg/ppp_268680	g_pppPropOps	0x36f210	5800	314	929	1900L 3496P 404R	1900L 3496P 404R	1900L 3496P 404R	1900L 3496P 404R	1900L 3496P 404R	1900L 3496P 404R	1900L 3496P 404R	1900L 3496P 404R	1900L 3496P 404R
 game/particle/eiProg/ppp_268680	g_pppFpDebugStateNameTable	0x3708f0	12	3	9	12R	12R	12R	12R	12R	12R	12R	12R	12R

@@ -225,7 +225,7 @@ game/menu/to/to_209460	.data.menu_name_sep	0x323910	0x3	D_00323910=0x0
 game/menu/to/to_207F50	.data.menu_text_item	0x323918	0x14
 game/menu/to/to_207F50	.data.menu_glyph	0x323930	0x20
 game/menu/menu_20E248	.data.ascii_codes	0x3248c0	0xb6	D_003248C1=1
-game/menu/tk/tk_20EC90	.data.track_lengths	0x324978	0xb
+game/menu/tk/tk_scene	.data.track_lengths	0x324978	0xb
 game/menu/to/to_214650	.data.btl_window_active	0x3249a0	0x4
 game/menu/to/to_214650	.data.btl_two_select	0x3249a4	0x4
 game/menu/to/to_214650	.data.btl_status_visible	0x3249aa	0x1	D_003249AA=0
@@ -240,150 +240,150 @@ game/menu/to/to_214650	.data.btl_gil_amount	0x325670	0x4
 game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
 game/menu/to/to_2207E8	.data.help_ext_arg	0x3257a0	0x4
 game/menu/to/to_224430	.data.tk_world_map	0x3257b8	0x20
-game/menu/tk/tk_224930	.data.font_shade_red	0x3257e8	0x8
-game/menu/tk/tk_224930	.data.font_shade_green	0x3257f0	0x8
-game/menu/tk/tk_224930	.data.font_shade_blue	0x3257f8	0x8
-game/menu/tk/tk_224930	.data.font_shade_alpha	0x325800	0x8
-game/menu/tk/tk_228B08	.data.status_stats	0x325808	0x48
-game/menu/tk/tk_228B08	.data.tk_status	0x325850	0x20	g_TkMenuStatusLinkDummy=0x1c
-game/menu/tk/tk_228B08	.data.status_ability_icon	0x325878	0x4
-game/menu/tk/tk_228B08	.data.status_bg0	0x32587c	0x4
-game/menu/tk/tk_228B08	.data.status_bg1	0x325880	0x4
-game/menu/tk/tk_228B08	.data.status_plate	0x325888	0x18
-game/menu/tk/tk_228B08	.data.status_icon	0x3258a0	0x4
-game/menu/tk/tk_228B08	.data.status_label	0x3258a8	0x4
-game/menu/tk/tk_228B08	.data.status_face_slide	0x3258b0	0x4	g_TkMn2FaceSlideOfsY=0x2
-game/menu/tk/tk_228B08	.data.status_weapon_left	0x3258b8	0x8
-game/menu/tk/tk_228B08	.data.status_weapon_right	0x3258c0	0x8
-game/menu/tk/tk_22B9F8	.data.tk_equip	0x3258d8	0x20	g_TkMenuEquipLinkDummy=0x1c
-game/menu/tk/tk_22CE70	.data.aeon_stats	0x325900	0x118
-game/menu/tk/tk_22CE70	.data.tk_summon	0x325a18	0x20	g_TkMenuSummonLinkDummy=0x1c
-game/menu/tk/tk_22CE70	.data.summon_item_plate	0x325a40	0x18
-game/menu/tk/tk_22CE70	.data.summon_cost_cell	0x325a58	0x4
-game/menu/tk/tk_22CE70	.data.summon_cost_icon	0x325a60	0x4
-game/menu/tk/tk_22CE70	.data.summon_cost_value	0x325a68	0x4
-game/menu/tk/tk_22CE70	.data.summon_cost_remain	0x325a70	0x4
-game/menu/tk/tk_22FB30	.data.tk_limit	0x325a78	0x20	g_TkMenuLimitLinkDummy=0x1c
-game/menu/tk/tk_2315E8	.data.tk_kaizou	0x325aa0	0x20	g_TkMenuKaizouLinkDummy=0x1c
-game/menu/tk/tk_2315E8	.data.kaizou_frame	0x325ac8	0x4
-game/menu/tk/tk_2315E8	.data.kaizou_item_plate	0x325ad0	0x18
-game/menu/tk/tk_2315E8	.data.kaizou_item	0x325ae8	0x4
-game/menu/tk/tk_2315E8	.data.kaizou_text4	0x325af0	0x8
-game/menu/tk/tk_2315E8	.data.kaizou_icon	0x325af8	0x4
-game/menu/tk/tk_2315E8	.data.kaizou_text3	0x325b00	0x8
-game/menu/tk/tk_2315E8	.data.kaizou_value	0x325b08	0x4
-game/menu/tk/tk_2315E8	.data.kaizou_remain	0x325b10	0x4
-game/menu/tk/tk_232C88	.data.names_jp	0x325b18	0x48
-game/menu/tk/tk_232C88	.data.names_intl	0x325b60	0x48
-game/menu/tk/tk_232C88	.data.name_other_jp	0x325ba8	0x4
-game/menu/tk/tk_232C88	.data.name_other_intl	0x325bb0	0x4
-game/menu/tk/tk_232C88	.data.cursor_intl	0x325bd8	0x14
-game/menu/tk/tk_232C88	.data.cursor_jp	0x325bf0	0x14
-game/menu/tk/tk_232C88	.data.cursor_other_jp	0x325c20	0x18
-game/menu/tk/tk_232C88	.data.cursor_other_intl	0x325c38	0x10
-game/menu/tk/tk_232C88	.data.name_page1	0x325c48	0x26
-game/menu/tk/tk_232C88	.data.name_page0	0x325c70	0x26
-game/menu/tk/tk_232C88	.data.name_page2	0x325c98	0x26
-game/menu/tk/tk_232C88	.data.name_keys_intl	0x325cc0	0x3e
-game/menu/tk/tk_232C88	.data.name_keys_jp_en	0x325d00	0x26
-game/menu/tk/tk_232C88	.data.key_pages	0x325d28	0xc
+game/menu/tk/tk_mn2	.data.font_shade_red	0x3257e8	0x8
+game/menu/tk/tk_mn2	.data.font_shade_green	0x3257f0	0x8
+game/menu/tk/tk_mn2	.data.font_shade_blue	0x3257f8	0x8
+game/menu/tk/tk_mn2	.data.font_shade_alpha	0x325800	0x8
+game/menu/tk/tk_status	.data.status_stats	0x325808	0x48
+game/menu/tk/tk_status	.data.tk_status	0x325850	0x20	g_TkMenuStatusLinkDummy=0x1c
+game/menu/tk/tk_status	.data.status_ability_icon	0x325878	0x4
+game/menu/tk/tk_status	.data.status_bg0	0x32587c	0x4
+game/menu/tk/tk_status	.data.status_bg1	0x325880	0x4
+game/menu/tk/tk_status	.data.status_plate	0x325888	0x18
+game/menu/tk/tk_status	.data.status_icon	0x3258a0	0x4
+game/menu/tk/tk_status	.data.status_label	0x3258a8	0x4
+game/menu/tk/tk_status	.data.status_face_slide	0x3258b0	0x4	g_TkMn2FaceSlideOfsY=0x2
+game/menu/tk/tk_status	.data.status_weapon_left	0x3258b8	0x8
+game/menu/tk/tk_status	.data.status_weapon_right	0x3258c0	0x8
+game/menu/tk/tk_equip	.data.tk_equip	0x3258d8	0x20	g_TkMenuEquipLinkDummy=0x1c
+game/menu/tk/tk_summon	.data.aeon_stats	0x325900	0x118
+game/menu/tk/tk_summon	.data.tk_summon	0x325a18	0x20	g_TkMenuSummonLinkDummy=0x1c
+game/menu/tk/tk_summon	.data.summon_item_plate	0x325a40	0x18
+game/menu/tk/tk_summon	.data.summon_cost_cell	0x325a58	0x4
+game/menu/tk/tk_summon	.data.summon_cost_icon	0x325a60	0x4
+game/menu/tk/tk_summon	.data.summon_cost_value	0x325a68	0x4
+game/menu/tk/tk_summon	.data.summon_cost_remain	0x325a70	0x4
+game/menu/tk/tk_limit	.data.tk_limit	0x325a78	0x20	g_TkMenuLimitLinkDummy=0x1c
+game/menu/tk/tk_kaizou	.data.tk_kaizou	0x325aa0	0x20	g_TkMenuKaizouLinkDummy=0x1c
+game/menu/tk/tk_kaizou	.data.kaizou_frame	0x325ac8	0x4
+game/menu/tk/tk_kaizou	.data.kaizou_item_plate	0x325ad0	0x18
+game/menu/tk/tk_kaizou	.data.kaizou_item	0x325ae8	0x4
+game/menu/tk/tk_kaizou	.data.kaizou_text4	0x325af0	0x8
+game/menu/tk/tk_kaizou	.data.kaizou_icon	0x325af8	0x4
+game/menu/tk/tk_kaizou	.data.kaizou_text3	0x325b00	0x8
+game/menu/tk/tk_kaizou	.data.kaizou_value	0x325b08	0x4
+game/menu/tk/tk_kaizou	.data.kaizou_remain	0x325b10	0x4
+game/menu/tk/tk_name	.data.names_jp	0x325b18	0x48
+game/menu/tk/tk_name	.data.names_intl	0x325b60	0x48
+game/menu/tk/tk_name	.data.name_other_jp	0x325ba8	0x4
+game/menu/tk/tk_name	.data.name_other_intl	0x325bb0	0x4
+game/menu/tk/tk_name	.data.cursor_intl	0x325bd8	0x14
+game/menu/tk/tk_name	.data.cursor_jp	0x325bf0	0x14
+game/menu/tk/tk_name	.data.cursor_other_jp	0x325c20	0x18
+game/menu/tk/tk_name	.data.cursor_other_intl	0x325c38	0x10
+game/menu/tk/tk_name	.data.name_page1	0x325c48	0x26
+game/menu/tk/tk_name	.data.name_page0	0x325c70	0x26
+game/menu/tk/tk_name	.data.name_page2	0x325c98	0x26
+game/menu/tk/tk_name	.data.name_keys_intl	0x325cc0	0x3e
+game/menu/tk/tk_name	.data.name_keys_jp_en	0x325d00	0x26
+game/menu/tk/tk_name	.data.key_pages	0x325d28	0xc
 game/menu/menu_234910	.data.tk_name_entry	0x325d38	0x20	g_TkMenuNameEntryLinkDummy=0x1c
-game/menu/tk/tk_234A30	.data.config_items	0x325d60	0x210	g_TkMenuConfigVibrationItemEnabled=0x1bc
-game/menu/tk/tk_234A30	.data.config_hdd	0x325f70	0x24
-game/menu/tk/tk_234A30	.data.config_no_hdd	0x325f98	0x20
-game/menu/tk/tk_234A30	.data.config_jp_hdd	0x325fb8	0x28
-game/menu/tk/tk_234A30	.data.config_jp_no_hdd	0x325fe0	0x24
-game/menu/tk/tk_234A30	.data.tk_config	0x326008	0x20	g_TkMenuConfigLinkDummy=0x1c
-game/menu/tk/tk_237888	.data.tk_wshop	0x326040	0x20	g_TkMenuWShopLinkDummy=0x1c
-game/menu/tk/tk_237888	.data.wshop_color0	0x326064	0x4
-game/menu/tk/tk_237888	.data.wshop_color1	0x326068	0x4
-game/menu/tk/tk_237888	.data.wshop_weapon	0x326070	0x4
-game/menu/tk/tk_237888	.data.wshop_icon0	0x326078	0x8
-game/menu/tk/tk_237888	.data.wshop_abilities0	0x326080	0x4
-game/menu/tk/tk_237888	.data.wshop_icon1	0x326088	0x8
-game/menu/tk/tk_237888	.data.wshop_abilities1	0x326090	0x4
-game/menu/tk/tk_237888	.data.wshop_compare	0x326098	0x18
-game/menu/tk/tk_237888	.data.wshop_compare_rect	0x3260b0	0x8
-game/menu/tk/tk_237888	.data.wshop_list	0x3260b8	0x4	D_003260BA=0x2
-game/menu/tk/tk_237888	.data.wshop_panel	0x3260c0	0x8	g_TkMn2WShopPanelPos=0x0	g_TkMn2WShopPanelPosY=0x2
-game/menu/tk/tk_237888	.data.wshop_item_rect	0x3260c8	0x8
-game/menu/tk/tk_237888	.data.wshop_gil_shape1	0x3260d0	0x4
-game/menu/tk/tk_237888	.data.wshop_gil_shape2	0x3260d8	0x4
-game/menu/tk/tk_237888	.data.wshop_gil_pos	0x3260e0	0x4
-game/menu/tk/tk_237888	.data.wshop_gil_rect	0x3260e8	0x8
-game/menu/tk/tk_237888	.data.wshop_price	0x3260f0	0x4
-game/menu/tk/tk_237888	.data.wshop_remain	0x3260f8	0x4
-game/menu/tk/tk_237888	.data.wshop_buy_weapon	0x326100	0x4
-game/menu/tk/tk_237888	.data.wshop_scroll	0x326108	0x8
-game/menu/tk/tk_237888	.data.wshop_face	0x326110	0x4
-game/menu/tk/tk_237888	.data.wshop_buy	0x326118	0x18
-game/menu/tk/tk_237888	.data.wshop_buy_item	0x326130	0x18
-game/menu/tk/tk_23A450	.data.tk_ishop	0x326148	0x20	g_TkMenuIShopLinkDummy=0x1c
-game/menu/tk/tk_23A450	.data.ishop_text1	0x326170	0x8
-game/menu/tk/tk_23A450	.data.ishop_buy_row	0x326178	0x4
-game/menu/tk/tk_23A450	.data.ishop_scroll	0x326180	0x8
-game/menu/tk/tk_23A450	.data.ishop_buy_list	0x326188	0x18
-game/menu/tk/tk_23A450	.data.ishop_row	0x3261a0	0x18
-game/menu/tk/tk_23A450	.data.ishop_row_price	0x3261b8	0x4
-game/menu/tk/tk_23A450	.data.ishop_buy_item_pos	0x3261c0	0x4
-game/menu/tk/tk_23A450	.data.ishop_list_pos	0x3261c8	0x4
-game/menu/tk/tk_23A450	.data.ishop_gil_pos	0x3261d0	0x4
-game/menu/tk/tk_23A450	.data.ishop_row_bounds	0x3261d8	0x8	g_TkMn2IShopRowRect=0x0	D_003261DA=0x2	g_TkMn2IShopRowWidth=0x4
-game/menu/tk/tk_23A450	.data.ishop_row_icon	0x3261e0	0x4
-game/menu/tk/tk_23A450	.data.ishop_buy	0x3261e8	0x18
-game/menu/tk/tk_23A450	.data.ishop_buy_total	0x326200	0x18
-game/menu/tk/tk_23A450	.data.ishop_buy_item	0x326218	0x18
-game/menu/tk/tk_23A450	.data.ishop_count_icon	0x326230	0x4
-game/menu/tk/tk_23A450	.data.ishop_buy_gil_pos	0x326238	0x4
-game/menu/tk/tk_23A450	.data.ishop_buy_gil_rect	0x326240	0x8
-game/menu/tk/tk_23A450	.data.ishop_gil_shape1	0x326248	0x4
-game/menu/tk/tk_23A450	.data.ishop_gil_shape2	0x326250	0x4
-game/menu/tk/tk_23A450	.data.ishop_count	0x326258	0x4
-game/menu/tk/tk_23A450	.data.ishop_max_count	0x326260	0x4
-game/menu/tk/tk_23A450	.data.ishop_price	0x326268	0x4
-game/menu/tk/tk_23A450	.data.ishop_remain	0x326270	0x4
-game/menu/tk/tk_23A450	.data.ishop_gil_value	0x326278	0x4
-game/menu/tk/tk_23A450	.data.ishop_gil_base	0x326280	0x4
-game/menu/tk/tk_23A450	.data.ishop_choice	0x326288	0x8	g_TkMn2IShopChoPlateWidth=0x4
-game/menu/tk/tk_23C658	.data.tutorials	0x326290	0x70
-game/menu/tk/tk_23C658	.data.tk_tuto	0x326300	0x20	g_TkMenuTutoLinkDummy=0x1c
-game/menu/tk/tk_23CBD0	.data.icon_bg	0x326330	0x40
-game/menu/tk/tk_23CBD0	.data.icon_dirs	0x326370	0x30
-game/menu/tk/tk_23CBD0	.data.icon_colors	0x3263a0	0x30
-game/menu/tk/tk_23CBD0	.data.icon_ambient	0x3263d0	0x10
-game/menu/tk/tk_23CBD0	.data.tk_load	0x3263e8	0x20	g_TkMenuLoadLinkDummy=0x1c
-game/menu/tk/tk_23CBD0	.data.tk_save	0x326410	0x20
-game/menu/tk/tk_242040	.data.tk_first_read	0x326440	0x20
-game/menu/tk/tk_220F30	.data.tk_btl_end	0x326468	0x20
-game/menu/tk/tk_249928	.data.tk_main	0x326d50	0x20
-game/menu/tk/tk_249928	.data.main_cmd_order	0x326d78	0x20
-game/menu/tk/tk_249928	.data.main_plate_color0	0x326d98	0x4
-game/menu/tk/tk_249928	.data.main_plate_pos	0x326da0	0x4
-game/menu/tk/tk_249928	.data.main_plate_color1	0x326da4	0x4
-game/menu/tk/tk_249928	.data.main_plate_rect	0x326da8	0x8	g_TkMn2MainPlateHeight=0x6
-game/menu/tk/tk_249928	.data.tk_ability_map2	0x326db0	0x20
-game/menu/tk/tk_24B828	.data.tk_item	0x326dd8	0x20
-game/menu/tk/tk_24B828	.data.tk_ability	0x326e00	0x20
+game/menu/tk/tk_config	.data.config_items	0x325d60	0x210	g_TkMenuConfigVibrationItemEnabled=0x1bc
+game/menu/tk/tk_config	.data.config_hdd	0x325f70	0x24
+game/menu/tk/tk_config	.data.config_no_hdd	0x325f98	0x20
+game/menu/tk/tk_config	.data.config_jp_hdd	0x325fb8	0x28
+game/menu/tk/tk_config	.data.config_jp_no_hdd	0x325fe0	0x24
+game/menu/tk/tk_config	.data.tk_config	0x326008	0x20	g_TkMenuConfigLinkDummy=0x1c
+game/menu/tk/tk_wshop	.data.tk_wshop	0x326040	0x20	g_TkMenuWShopLinkDummy=0x1c
+game/menu/tk/tk_wshop	.data.wshop_color0	0x326064	0x4
+game/menu/tk/tk_wshop	.data.wshop_color1	0x326068	0x4
+game/menu/tk/tk_wshop	.data.wshop_weapon	0x326070	0x4
+game/menu/tk/tk_wshop	.data.wshop_icon0	0x326078	0x8
+game/menu/tk/tk_wshop	.data.wshop_abilities0	0x326080	0x4
+game/menu/tk/tk_wshop	.data.wshop_icon1	0x326088	0x8
+game/menu/tk/tk_wshop	.data.wshop_abilities1	0x326090	0x4
+game/menu/tk/tk_wshop	.data.wshop_compare	0x326098	0x18
+game/menu/tk/tk_wshop	.data.wshop_compare_rect	0x3260b0	0x8
+game/menu/tk/tk_wshop	.data.wshop_list	0x3260b8	0x4	D_003260BA=0x2
+game/menu/tk/tk_wshop	.data.wshop_panel	0x3260c0	0x8	g_TkMn2WShopPanelPos=0x0	g_TkMn2WShopPanelPosY=0x2
+game/menu/tk/tk_wshop	.data.wshop_item_rect	0x3260c8	0x8
+game/menu/tk/tk_wshop	.data.wshop_gil_shape1	0x3260d0	0x4
+game/menu/tk/tk_wshop	.data.wshop_gil_shape2	0x3260d8	0x4
+game/menu/tk/tk_wshop	.data.wshop_gil_pos	0x3260e0	0x4
+game/menu/tk/tk_wshop	.data.wshop_gil_rect	0x3260e8	0x8
+game/menu/tk/tk_wshop	.data.wshop_price	0x3260f0	0x4
+game/menu/tk/tk_wshop	.data.wshop_remain	0x3260f8	0x4
+game/menu/tk/tk_wshop	.data.wshop_buy_weapon	0x326100	0x4
+game/menu/tk/tk_wshop	.data.wshop_scroll	0x326108	0x8
+game/menu/tk/tk_wshop	.data.wshop_face	0x326110	0x4
+game/menu/tk/tk_wshop	.data.wshop_buy	0x326118	0x18
+game/menu/tk/tk_wshop	.data.wshop_buy_item	0x326130	0x18
+game/menu/tk/tk_ishop	.data.tk_ishop	0x326148	0x20	g_TkMenuIShopLinkDummy=0x1c
+game/menu/tk/tk_ishop	.data.ishop_text1	0x326170	0x8
+game/menu/tk/tk_ishop	.data.ishop_buy_row	0x326178	0x4
+game/menu/tk/tk_ishop	.data.ishop_scroll	0x326180	0x8
+game/menu/tk/tk_ishop	.data.ishop_buy_list	0x326188	0x18
+game/menu/tk/tk_ishop	.data.ishop_row	0x3261a0	0x18
+game/menu/tk/tk_ishop	.data.ishop_row_price	0x3261b8	0x4
+game/menu/tk/tk_ishop	.data.ishop_buy_item_pos	0x3261c0	0x4
+game/menu/tk/tk_ishop	.data.ishop_list_pos	0x3261c8	0x4
+game/menu/tk/tk_ishop	.data.ishop_gil_pos	0x3261d0	0x4
+game/menu/tk/tk_ishop	.data.ishop_row_bounds	0x3261d8	0x8	g_TkMn2IShopRowRect=0x0	D_003261DA=0x2	g_TkMn2IShopRowWidth=0x4
+game/menu/tk/tk_ishop	.data.ishop_row_icon	0x3261e0	0x4
+game/menu/tk/tk_ishop	.data.ishop_buy	0x3261e8	0x18
+game/menu/tk/tk_ishop	.data.ishop_buy_total	0x326200	0x18
+game/menu/tk/tk_ishop	.data.ishop_buy_item	0x326218	0x18
+game/menu/tk/tk_ishop	.data.ishop_count_icon	0x326230	0x4
+game/menu/tk/tk_ishop	.data.ishop_buy_gil_pos	0x326238	0x4
+game/menu/tk/tk_ishop	.data.ishop_buy_gil_rect	0x326240	0x8
+game/menu/tk/tk_ishop	.data.ishop_gil_shape1	0x326248	0x4
+game/menu/tk/tk_ishop	.data.ishop_gil_shape2	0x326250	0x4
+game/menu/tk/tk_ishop	.data.ishop_count	0x326258	0x4
+game/menu/tk/tk_ishop	.data.ishop_max_count	0x326260	0x4
+game/menu/tk/tk_ishop	.data.ishop_price	0x326268	0x4
+game/menu/tk/tk_ishop	.data.ishop_remain	0x326270	0x4
+game/menu/tk/tk_ishop	.data.ishop_gil_value	0x326278	0x4
+game/menu/tk/tk_ishop	.data.ishop_gil_base	0x326280	0x4
+game/menu/tk/tk_ishop	.data.ishop_choice	0x326288	0x8	g_TkMn2IShopChoPlateWidth=0x4
+game/menu/tk/tk_tuto	.data.tutorials	0x326290	0x70
+game/menu/tk/tk_tuto	.data.tk_tuto	0x326300	0x20	g_TkMenuTutoLinkDummy=0x1c
+game/menu/tk/tk_save	.data.icon_bg	0x326330	0x40
+game/menu/tk/tk_save	.data.icon_dirs	0x326370	0x30
+game/menu/tk/tk_save	.data.icon_colors	0x3263a0	0x30
+game/menu/tk/tk_save	.data.icon_ambient	0x3263d0	0x10
+game/menu/tk/tk_save	.data.tk_load	0x3263e8	0x20	g_TkMenuLoadLinkDummy=0x1c
+game/menu/tk/tk_save	.data.tk_save	0x326410	0x20
+game/menu/tk/tkmenuctrl	.data.tk_first_read	0x326440	0x20
+game/menu/tk/tk_result	.data.tk_btl_end	0x326468	0x20
+game/menu/tk/tk_main	.data.tk_main	0x326d50	0x20
+game/menu/tk/tk_main	.data.main_cmd_order	0x326d78	0x20
+game/menu/tk/tk_main	.data.main_plate_color0	0x326d98	0x4
+game/menu/tk/tk_main	.data.main_plate_pos	0x326da0	0x4
+game/menu/tk/tk_main	.data.main_plate_color1	0x326da4	0x4
+game/menu/tk/tk_main	.data.main_plate_rect	0x326da8	0x8	g_TkMn2MainPlateHeight=0x6
+game/menu/tk/tk_main	.data.tk_ability_map2	0x326db0	0x20
+game/menu/tk/tk_item	.data.tk_item	0x326dd8	0x20
+game/menu/tk/tk_item	.data.tk_ability	0x326e00	0x20
 game/menu/menu_250D00	.data.tk_help	0x326e28	0x20
-game/menu/tk/tk_23CBD0	.data.save_slps25088	0x326e50	0xd
-game/menu/tk/tk_23CBD0	.data.save_slus20312	0x326e60	0xd
-game/menu/tk/tk_23CBD0	.data.save_sces50490	0x326e70	0xd
-game/menu/tk/tk_23CBD0	.data.save_sces50492	0x326e80	0xd
-game/menu/tk/tk_23CBD0	.data.save_sces50494	0x326e90	0xd
-game/menu/tk/tk_23CBD0	.data.save_sces50493	0x326ea0	0xd
-game/menu/tk/tk_23CBD0	.data.save_sces50491	0x326eb0	0xd
-game/menu/tk/tk_23CBD0	.data.save_slpm65115	0x326ec0	0xd
-game/menu/tk/tk_23CBD0	.data.save_testkr	0x326ed0	0xd
-game/menu/tk/tk_23CBD0	.data.save_suffix	0x326ee0	0xb
-game/menu/tk/tk_23CBD0	.data.save_icon	0x326ef0	0xf
-game/menu/tk/tk_23CBD0	.data.save_title	0x326f00	0x9
-game/menu/tk/tk_23CBD0	.data.save_inter	0x326f10	0x9
-game/menu/tk/tk_23CBD0	.data.save_zero	0x326f20	0x2
-game/menu/tk/tk_23CBD0	.data.save_colon	0x326f28	0x3
-game/menu/tk/tk_23CBD0	.data.save_space	0x326f38	0x3
-game/menu/tk/tk_23CBD0	.data.save_open	0x326f48	0x3
-game/menu/tk/tk_23CBD0	.data.save_close	0x326f50	0x3
-game/menu/tk/tk_250F68	.data.tk_hdd	0x326fd8	0x20
+game/menu/tk/tk_save	.data.save_slps25088	0x326e50	0xd
+game/menu/tk/tk_save	.data.save_slus20312	0x326e60	0xd
+game/menu/tk/tk_save	.data.save_sces50490	0x326e70	0xd
+game/menu/tk/tk_save	.data.save_sces50492	0x326e80	0xd
+game/menu/tk/tk_save	.data.save_sces50494	0x326e90	0xd
+game/menu/tk/tk_save	.data.save_sces50493	0x326ea0	0xd
+game/menu/tk/tk_save	.data.save_sces50491	0x326eb0	0xd
+game/menu/tk/tk_save	.data.save_slpm65115	0x326ec0	0xd
+game/menu/tk/tk_save	.data.save_testkr	0x326ed0	0xd
+game/menu/tk/tk_save	.data.save_suffix	0x326ee0	0xb
+game/menu/tk/tk_save	.data.save_icon	0x326ef0	0xf
+game/menu/tk/tk_save	.data.save_title	0x326f00	0x9
+game/menu/tk/tk_save	.data.save_inter	0x326f10	0x9
+game/menu/tk/tk_save	.data.save_zero	0x326f20	0x2
+game/menu/tk/tk_save	.data.save_colon	0x326f28	0x3
+game/menu/tk/tk_save	.data.save_space	0x326f38	0x3
+game/menu/tk/tk_save	.data.save_open	0x326f48	0x3
+game/menu/tk/tk_save	.data.save_close	0x326f50	0x3
+game/menu/tk/tk_hdd	.data.tk_hdd	0x326fd8	0x20
 game/sqs/sqs_251178	.data.sqs_standby_counts	0x327010	0x8
 game/sqs/sqs_251178	.data.sqs_send	0x327018	0x4
 game/sqs/sqs_251178	.data.sqs_standby_send	0x32701c	0x4
@@ -444,28 +444,28 @@ game/abm/ei_260A70	.data.nodes2_4	0x36e838	0x4
 game/abm/ei_260A70	.data.nodes2_5	0x36e840	0xa
 game/abm/ei_260A70	.data.nodes2_6	0x36e850	0x6
 game/abm/ei_260A70	.data.start_nodes2	0x36e858	0x1c
-game/menu/tk/tk_227C88	.data.legend0	0x36e878	0x10
-game/menu/tk/tk_227C88	.data.legend1	0x36e888	0x10
-game/menu/tk/tk_227C88	.data.legend3	0x36e898	0x10
-game/menu/tk/tk_227C88	.data.legend4	0x36e8a8	0x10
-game/menu/tk/tk_227C88	.data.legend5	0x36e8b8	0x10
-game/menu/tk/tk_227C88	.data.legend6	0x36e8c8	0x10
-game/menu/tk/tk_227C88	.data.legend2	0x36e8d8	0x10
-game/menu/tk/tk_227C88	.data.legend7	0x36e8e8	0x10
-game/menu/tk/tk_227C88	.data.legend8	0x36e8f8	0x10
-game/menu/tk/tk_227C88	.data.legend9	0x36e908	0x10
-game/menu/tk/tk_227C88	.data.legend10	0x36e918	0x10
-game/menu/tk/tk_227C88	.data.legend11	0x36e928	0x10
-game/menu/tk/tk_227C88	.data.legend12	0x36e938	0x10
-game/menu/tk/tk_227C88	.data.legend14	0x36e948	0x10
-game/menu/tk/tk_227C88	.data.legend13	0x36e958	0x10
-game/menu/tk/tk_227C88	.data.legend15	0x36e968	0x10
-game/menu/tk/tk_227C88	.data.legend16	0x36e978	0x10
-game/menu/tk/tk_227C88	.data.legend17	0x36e988	0x10
+game/menu/tk/tk_shop	.data.legend0	0x36e878	0x10
+game/menu/tk/tk_shop	.data.legend1	0x36e888	0x10
+game/menu/tk/tk_shop	.data.legend3	0x36e898	0x10
+game/menu/tk/tk_shop	.data.legend4	0x36e8a8	0x10
+game/menu/tk/tk_shop	.data.legend5	0x36e8b8	0x10
+game/menu/tk/tk_shop	.data.legend6	0x36e8c8	0x10
+game/menu/tk/tk_shop	.data.legend2	0x36e8d8	0x10
+game/menu/tk/tk_shop	.data.legend7	0x36e8e8	0x10
+game/menu/tk/tk_shop	.data.legend8	0x36e8f8	0x10
+game/menu/tk/tk_shop	.data.legend9	0x36e908	0x10
+game/menu/tk/tk_shop	.data.legend10	0x36e918	0x10
+game/menu/tk/tk_shop	.data.legend11	0x36e928	0x10
+game/menu/tk/tk_shop	.data.legend12	0x36e938	0x10
+game/menu/tk/tk_shop	.data.legend14	0x36e948	0x10
+game/menu/tk/tk_shop	.data.legend13	0x36e958	0x10
+game/menu/tk/tk_shop	.data.legend15	0x36e968	0x10
+game/menu/tk/tk_shop	.data.legend16	0x36e978	0x10
+game/menu/tk/tk_shop	.data.legend17	0x36e988	0x10
 game/atel/atel_12F740	.data.native_0221_values	0x36e998	0x73c
 game/atel/atel_12F740	.data.native_0222_values	0x36f0e0	0x4
-game/menu/tk/tk_24B828	.data.item_order	0x36f0f0	0xe2
-game/menu/tk/tk_224930	.data.overdrive_order	0x36f1d8	0x14
+game/menu/tk/tk_item	.data.item_order	0x36f0f0	0xe2
+game/menu/tk/tk_mn2	.data.overdrive_order	0x36f1d8	0x14
 game/particle/eiProg/ppp_291120	.data.ppp_ot_head	0x36f1f0	0x10	D_0036F1FE=0xe
 game/particle/eiProg/ppp_268680	.data.ppp_fp	0x36f210	0x16a8	D_0036F210=0	D_00370000=0xdf0	D_00370038=0xe28	D_0037003C=0xe2c
 game/particle/eiProg/ppp_268680	.data.fp_states	0x3708f0	0xc

@@ -152,41 +152,41 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x3238ac	g_TOSwapEnvLanguage	4	1	scalar	game/menu/to/to_209460.c	4	TOSwapInternationalEnvInit writes the s32 language group, initially 0x12.
 0x3238c0	g_TOSwapEnvMenuLanguage	4	1	scalar	game/menu/to/to_209460.c	4	TOSwapInternationalEnvInitMenu writes the s32 menu language group, initially 0x12.
 0x324380	g_TOFontGlyphTable	1526	997	asset	game/menu/menu_20E248.c	182	TOFontGlyphSprite reads 260 four-byte glyph records before a zero area. TOAsciiToFontCodes separately indexes 91 prefix/code pairs at 0x3248c0 via the byte-1 alias. Only that map is counted.
-0x324978	g_TkMenuSceneOpLengthTable	18	14	table	game/menu/tk/tk_20EC90.c	11	MenuScene_TrackAdvance uses one u8 per opcode from TRACK_END to TRACK_FUNCTION. Exclude the unexplained pair 438 and 43 at 0x324984 and D_00324988.
+0x324978	g_TkMenuSceneOpLengthTable	18	14	table	game/menu/tk/tk_scene.c	11	MenuScene_TrackAdvance uses one u8 per opcode from TRACK_END to TRACK_FUNCTION. Exclude the unexplained pair 438 and 43 at 0x324984 and D_00324988.
 0x3249a4	g_TOBtlTwoSelectMode	7	1	scalar	game/menu/to/to_214650.c	1	Only g_TOBtlStatusWinDisp at 0x3249aa is initialized to 1. TOInitBtlWindow uses this s8 separately from zero s32 g_TOBtlTwoSelectMode and s16 D_003249A8.
 0x3257a0	g_TOMenuHelpExtArg	4	4	scalar	game/menu/to/to_2207E8.c	4	TOMenuHelpSetExtMode stores an s32 argument, initially -1.
-0x325ba8	g_TkMenuNameEntryNoCharInfoJp	8	3	table	game/menu/tk/tk_232C88.c	4	MenuNameEntry_GetCharInfo returns one U4Id4 with message 0x200d and length 8.
-0x325bb0	g_TkMenuNameEntryNoCharInfoIntl	40	19	table	game/menu/tk/tk_232C88.c	4	MenuNameEntry_GetCharInfo returns one U4Id4 with message 0x200d and length 10. A separate six-command Pt16-like list at 0x325bb8 has no proven consumer.
-0x325c04	-	28	10	table	game/menu/tk/tk_232C88.c	0	After four zero bytes, 0x325c08 repeats the terminated Pt16 sequence of MenuNameEntry_CursorTable for international text. No direct reference to this copy.
-0x325c48	-	80	72	table	game/menu/tk/tk_232C88.c	76	g_TkMenuNameEntryKeyPageTable points to 0x325c48 and 0x325c70. MenuNameEntry_KeyRowCount reads 18 u16 message IDs and a zero on each page.
-0x325c98	g_TkMenuNameEntryKeyPage2	40	36	table	game/menu/tk/tk_232C88.c	38	MenuNameEntry_KeyRowCount reads the third Japanese page of 18 u16 message IDs and a zero terminator.
-0x325cc0	g_TkMenuNameEntryKeysIntl	64	60	table	game/menu/tk/tk_232C88.c	62	MenuNameEntry_GetKeys selects 30 international u16 message IDs and a zero terminator.
-0x325d00	g_TkMenuNameEntryKeysJpEnglish	40	36	table	game/menu/tk/tk_232C88.c	38	MenuNameEntry_GetKeys selects 18 English u16 message IDs for Japanese mode and a zero terminator.
-0x326290	g_TkMenuTutoTable	112	28	table	game/menu/tk/tk_23C658.c	112	Seven TutoEntry records supply the menu, ATEL request, save group and index to tutorial control.
-0x326330	g_MenuSaveIconSysBgColors	64	4	table	game/menu/tk/tk_23CBD0.c	64	MenuSave_BuildIconSys copies McIconSys.backColors, four vectors of four 32-bit components.
-0x326370	g_MenuSaveIconSysLightDirs	48	14	table	game/menu/tk/tk_23CBD0.c	48	MenuSave_BuildIconSys copies McIconSys.lightDirs, three four-float light directions.
-0x3263a0	g_MenuSaveIconSysLightColors	48	33	table	game/menu/tk/tk_23CBD0.c	48	MenuSave_BuildIconSys copies McIconSys.lightColors, three four-float light colors.
-0x3263d0	g_MenuSaveIconSysAmbient	16	3	table	game/menu/tk/tk_23CBD0.c	16	MenuSave_BuildIconSys copies McIconSys.ambient, a four-float vector.
-0x3264a0	g_TkMenuSpriteTable	2224	1036	asset	game/menu/tk/tk_2454C0.c	0	TkMenuGetTableEntry reads a TkSpriteTable of 75 byte offsets and packed TkSprPart graphics.
-0x326d78	g_TkMenuMainCmdRowOrder	32	20	table	game/menu/tk/tk_249928.c	32	The main command builder iterates all 32 option-mask bits and uses each u8 as a destination row.
-0x326e50	g_MenuSaveProductSlps25088	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BISLPS-25088 product prefix including NUL.
-0x326e60	g_MenuSaveProductSlus20312	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BASLUS-20312 product prefix including NUL.
-0x326e70	g_MenuSaveProductSces50490	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50490 product prefix including NUL.
-0x326e80	g_MenuSaveProductSces50492	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50492 product prefix including NUL.
-0x326e90	g_MenuSaveProductSces50494	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50494 product prefix including NUL.
-0x326ea0	g_MenuSaveProductSces50493	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50493 product prefix including NUL.
-0x326eb0	g_MenuSaveProductSces50491	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50491 product prefix including NUL.
-0x326ec0	g_MenuSaveProductSlpm65115	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BISLPM-65115 product prefix including NUL.
-0x326ed0	g_MenuSaveProductTestKr	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the TESTKR-00000 product prefix including NUL.
-0x326ee0	g_MenuSaveFileSuffixFmt	16	10	table	game/menu/tk/tk_23CBD0.c	11	TOMenuMakeSaveFileName appends the terminated FF0906%02d slot format.
-0x326ef0	g_MenuSaveIconFileName	16	14	table	game/menu/tk/tk_23CBD0.c	15	MenuSave_IconName and MenuSave_PathIcon format a slot with 010906%02d.ico and a NUL.
-0x326f00	g_MenuSaveTitleFF10Sjis	16	8	table	game/menu/tk/tk_23CBD0.c	9	MenuSave_DicText copies the four full-width Shift-JIS FF10 characters and a NUL.
-0x326f10	g_MenuSaveTitleInterSjis	16	8	table	game/menu/tk/tk_23CBD0.c	9	MenuSave_DicText appends the Shift-JIS International abbreviation and a NUL.
-0x326f20	g_MenuSaveSjisDigitBase	8	2	table	game/menu/tk/tk_23CBD0.c	2	MenuSave_FormatNumberSJIS reads exactly two bytes of the full-width zero code.
-0x326f28	g_MenuSaveSjisColon	16	4	table	game/menu/tk/tk_23CBD0.c	3	MenuSave_DicText appends one Shift-JIS colon and a NUL. The duplicate at 0x326f30 is unreferenced.
-0x326f38	g_MenuSaveSjisSpaceSlash	16	4	table	game/menu/tk/tk_23CBD0.c	3	MenuSave_FormatNumberSJIS appends a terminated Shift-JIS space. The slash at 0x326f40 is a separate unreferenced string.
-0x326f48	g_MenuSaveSjisBracketOpen	8	2	table	game/menu/tk/tk_23CBD0.c	3	MenuSave_DicText appends a terminated Shift-JIS opening bracket.
-0x326f50	g_MenuSaveSjisBracketClose	8	2	table	game/menu/tk/tk_23CBD0.c	3	MenuSave_DicText appends a terminated Shift-JIS closing bracket.
+0x325ba8	g_TkMenuNameEntryNoCharInfoJp	8	3	table	game/menu/tk/tk_name.c	4	MenuNameEntry_GetCharInfo returns one U4Id4 with message 0x200d and length 8.
+0x325bb0	g_TkMenuNameEntryNoCharInfoIntl	40	19	table	game/menu/tk/tk_name.c	4	MenuNameEntry_GetCharInfo returns one U4Id4 with message 0x200d and length 10. A separate six-command Pt16-like list at 0x325bb8 has no proven consumer.
+0x325c04	-	28	10	table	game/menu/tk/tk_name.c	0	After four zero bytes, 0x325c08 repeats the terminated Pt16 sequence of MenuNameEntry_CursorTable for international text. No direct reference to this copy.
+0x325c48	-	80	72	table	game/menu/tk/tk_name.c	76	g_TkMenuNameEntryKeyPageTable points to 0x325c48 and 0x325c70. MenuNameEntry_KeyRowCount reads 18 u16 message IDs and a zero on each page.
+0x325c98	g_TkMenuNameEntryKeyPage2	40	36	table	game/menu/tk/tk_name.c	38	MenuNameEntry_KeyRowCount reads the third Japanese page of 18 u16 message IDs and a zero terminator.
+0x325cc0	g_TkMenuNameEntryKeysIntl	64	60	table	game/menu/tk/tk_name.c	62	MenuNameEntry_GetKeys selects 30 international u16 message IDs and a zero terminator.
+0x325d00	g_TkMenuNameEntryKeysJpEnglish	40	36	table	game/menu/tk/tk_name.c	38	MenuNameEntry_GetKeys selects 18 English u16 message IDs for Japanese mode and a zero terminator.
+0x326290	g_TkMenuTutoTable	112	28	table	game/menu/tk/tk_tuto.c	112	Seven TutoEntry records supply the menu, ATEL request, save group and index to tutorial control.
+0x326330	g_MenuSaveIconSysBgColors	64	4	table	game/menu/tk/tk_save.c	64	MenuSave_BuildIconSys copies McIconSys.backColors, four vectors of four 32-bit components.
+0x326370	g_MenuSaveIconSysLightDirs	48	14	table	game/menu/tk/tk_save.c	48	MenuSave_BuildIconSys copies McIconSys.lightDirs, three four-float light directions.
+0x3263a0	g_MenuSaveIconSysLightColors	48	33	table	game/menu/tk/tk_save.c	48	MenuSave_BuildIconSys copies McIconSys.lightColors, three four-float light colors.
+0x3263d0	g_MenuSaveIconSysAmbient	16	3	table	game/menu/tk/tk_save.c	16	MenuSave_BuildIconSys copies McIconSys.ambient, a four-float vector.
+0x3264a0	g_TkMenuSpriteTable	2224	1036	asset	game/menu/tk/tk_draw.c	0	TkMenuGetTableEntry reads a TkSpriteTable of 75 byte offsets and packed TkSprPart graphics.
+0x326d78	g_TkMenuMainCmdRowOrder	32	20	table	game/menu/tk/tk_main.c	32	The main command builder iterates all 32 option-mask bits and uses each u8 as a destination row.
+0x326e50	g_MenuSaveProductSlps25088	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the BISLPS-25088 product prefix including NUL.
+0x326e60	g_MenuSaveProductSlus20312	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the BASLUS-20312 product prefix including NUL.
+0x326e70	g_MenuSaveProductSces50490	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the BESCES-50490 product prefix including NUL.
+0x326e80	g_MenuSaveProductSces50492	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the BESCES-50492 product prefix including NUL.
+0x326e90	g_MenuSaveProductSces50494	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the BESCES-50494 product prefix including NUL.
+0x326ea0	g_MenuSaveProductSces50493	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the BESCES-50493 product prefix including NUL.
+0x326eb0	g_MenuSaveProductSces50491	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the BESCES-50491 product prefix including NUL.
+0x326ec0	g_MenuSaveProductSlpm65115	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the BISLPM-65115 product prefix including NUL.
+0x326ed0	g_MenuSaveProductTestKr	16	12	table	game/menu/tk/tk_save.c	13	TOMenuMakeSaveFileName copies the TESTKR-00000 product prefix including NUL.
+0x326ee0	g_MenuSaveFileSuffixFmt	16	10	table	game/menu/tk/tk_save.c	11	TOMenuMakeSaveFileName appends the terminated FF0906%02d slot format.
+0x326ef0	g_MenuSaveIconFileName	16	14	table	game/menu/tk/tk_save.c	15	MenuSave_IconName and MenuSave_PathIcon format a slot with 010906%02d.ico and a NUL.
+0x326f00	g_MenuSaveTitleFF10Sjis	16	8	table	game/menu/tk/tk_save.c	9	MenuSave_DicText copies the four full-width Shift-JIS FF10 characters and a NUL.
+0x326f10	g_MenuSaveTitleInterSjis	16	8	table	game/menu/tk/tk_save.c	9	MenuSave_DicText appends the Shift-JIS International abbreviation and a NUL.
+0x326f20	g_MenuSaveSjisDigitBase	8	2	table	game/menu/tk/tk_save.c	2	MenuSave_FormatNumberSJIS reads exactly two bytes of the full-width zero code.
+0x326f28	g_MenuSaveSjisColon	16	4	table	game/menu/tk/tk_save.c	3	MenuSave_DicText appends one Shift-JIS colon and a NUL. The duplicate at 0x326f30 is unreferenced.
+0x326f38	g_MenuSaveSjisSpaceSlash	16	4	table	game/menu/tk/tk_save.c	3	MenuSave_FormatNumberSJIS appends a terminated Shift-JIS space. The slash at 0x326f40 is a separate unreferenced string.
+0x326f48	g_MenuSaveSjisBracketOpen	8	2	table	game/menu/tk/tk_save.c	3	MenuSave_DicText appends a terminated Shift-JIS opening bracket.
+0x326f50	g_MenuSaveSjisBracketClose	8	2	table	game/menu/tk/tk_save.c	3	MenuSave_DicText appends a terminated Shift-JIS closing bracket.
 0x327018	g_SqsRpcSendBuf	4	2	scalar	game/sqs/sqs_251178.c	4	The main sceSifCallRpc call uses an int pointer to D_0069C000 as its send buffer.
 0x32701c	g_SqsStandbyRpcSendBuf	4	2	scalar	game/sqs/sqs_251178.c	4	The standby sceSifCallRpc call uses an int pointer to D_0069C800 as its send buffer.
 0x327020	g_SqsRpcRecvBuf	4	2	scalar	game/sqs/sqs_251178.c	4	The main sceSifCallRpc call receives up to 0x400 bytes through an int pointer to D_0069C400.
@@ -237,26 +237,26 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x36e748	g_AbmapStartPositionType2	80	38	table	game/abm/ei_260A70.c	50	AbmapBuildInitialSave copies seven u16 grid 2 positions. Seven additional u16 lists for grid 0 start at 0x36e758 and occupy 36 bytes including 0xffff terminators.
 0x36e7b4	-	68	31	table	game/abm/ei_260A70.c	36	Seven grid 1 activation lists at 0x36e7b8 through 0x36e7f0. AbmapBuildInitialSave stops at each 0xffff, excluding alignment.
 0x36e814	-	68	24	table	game/abm/ei_260A70.c	36	Seven grid 2 activation lists at 0x36e818 through 0x36e850. AbmapBuildInitialSave stops at each 0xffff, excluding alignment.
-0x36e878	g_TkLegendAbilitySetsChr0	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 0 selects one of two rows of four u16 ability IDs.
-0x36e888	g_TkLegendAbilitySetsChr1	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 1 selects one of two rows of four u16 ability IDs.
-0x36e898	g_TkLegendAbilitySetsChr3	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 3 selects one of two rows of four u16 ability IDs.
-0x36e8a8	g_TkLegendAbilitySetsChr4	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 4 selects one of two rows of four u16 ability IDs.
-0x36e8b8	g_TkLegendAbilitySetsChr5	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 5 selects one of two rows of four u16 ability IDs.
-0x36e8c8	g_TkLegendAbilitySetsChr6	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 6 selects one of two rows of four u16 ability IDs.
-0x36e8d8	g_TkLegendAbilitySetsChr2	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 2 selects one of two rows of four u16 ability IDs.
-0x36e8e8	g_TkLegendAbilitySetsChr7	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 7 selects one of two rows of four u16 ability IDs.
-0x36e8f8	g_TkLegendAbilitySetsChr8	16	12	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 8 selects one of two rows of four u16 ability IDs.
-0x36e908	g_TkLegendAbilitySetsChr9	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 9 selects one of two rows of four u16 ability IDs.
-0x36e918	g_TkLegendAbilitySetsChr10	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 10 selects one of two rows of four u16 ability IDs.
-0x36e928	g_TkLegendAbilitySetsChr11	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 11 selects one of two rows of four u16 ability IDs.
-0x36e938	g_TkLegendAbilitySetsChr12	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 12 selects one of two rows of four u16 ability IDs.
-0x36e948	g_TkLegendAbilitySetsChr14	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 14 selects one of two rows of four u16 ability IDs.
-0x36e958	g_TkLegendAbilitySetsChr13	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 13 selects one of two rows of four u16 ability IDs.
-0x36e968	g_TkLegendAbilitySetsChr15	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 15 selects one of two rows of four u16 ability IDs.
-0x36e978	g_TkLegendAbilitySetsChr16	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 16 selects one of two rows of four u16 ability IDs.
-0x36e988	g_TkLegendAbilitySetsChr17	1896	485	table	game/menu/tk/tk_227C88.c	1888	TkSetLegendAbility case 17 owns 16 bytes. In game/atel/atel_12F740.c, func_00134EB0 and func_00134EE0 index separate int arrays at 0x36e998 and 0x36f0e0. The estimate assumes complete triples. Only the indexed prefixes are proven.
-0x36f0f0	g_TkMenuItemSortOrder	232	225	table	game/menu/tk/tk_24B828.c	226	MenuItem_SortInventory consumes 112 u16 inventory IDs and a 0xffff terminator.
-0x36f1d8	g_TkMn2OverDriveTypeOrder	24	19	table	game/menu/tk/tk_224930.c	20	TkMn2BuildItemList reads 20 u8 indices for TK_LIST_OVERDRIVE_MODE.
+0x36e878	g_TkLegendAbilitySetsChr0	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 0 selects one of two rows of four u16 ability IDs.
+0x36e888	g_TkLegendAbilitySetsChr1	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 1 selects one of two rows of four u16 ability IDs.
+0x36e898	g_TkLegendAbilitySetsChr3	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 3 selects one of two rows of four u16 ability IDs.
+0x36e8a8	g_TkLegendAbilitySetsChr4	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 4 selects one of two rows of four u16 ability IDs.
+0x36e8b8	g_TkLegendAbilitySetsChr5	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 5 selects one of two rows of four u16 ability IDs.
+0x36e8c8	g_TkLegendAbilitySetsChr6	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 6 selects one of two rows of four u16 ability IDs.
+0x36e8d8	g_TkLegendAbilitySetsChr2	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 2 selects one of two rows of four u16 ability IDs.
+0x36e8e8	g_TkLegendAbilitySetsChr7	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 7 selects one of two rows of four u16 ability IDs.
+0x36e8f8	g_TkLegendAbilitySetsChr8	16	12	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 8 selects one of two rows of four u16 ability IDs.
+0x36e908	g_TkLegendAbilitySetsChr9	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 9 selects one of two rows of four u16 ability IDs.
+0x36e918	g_TkLegendAbilitySetsChr10	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 10 selects one of two rows of four u16 ability IDs.
+0x36e928	g_TkLegendAbilitySetsChr11	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 11 selects one of two rows of four u16 ability IDs.
+0x36e938	g_TkLegendAbilitySetsChr12	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 12 selects one of two rows of four u16 ability IDs.
+0x36e948	g_TkLegendAbilitySetsChr14	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 14 selects one of two rows of four u16 ability IDs.
+0x36e958	g_TkLegendAbilitySetsChr13	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 13 selects one of two rows of four u16 ability IDs.
+0x36e968	g_TkLegendAbilitySetsChr15	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 15 selects one of two rows of four u16 ability IDs.
+0x36e978	g_TkLegendAbilitySetsChr16	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 16 selects one of two rows of four u16 ability IDs.
+0x36e988	g_TkLegendAbilitySetsChr17	1896	485	table	game/menu/tk/tk_shop.c	1888	TkSetLegendAbility case 17 owns 16 bytes. In game/atel/atel_12F740.c, func_00134EB0 and func_00134EE0 index separate int arrays at 0x36e998 and 0x36f0e0. The estimate assumes complete triples. Only the indexed prefixes are proven.
+0x36f0f0	g_TkMenuItemSortOrder	232	225	table	game/menu/tk/tk_item.c	226	MenuItem_SortInventory consumes 112 u16 inventory IDs and a 0xffff terminator.
+0x36f1d8	g_TkMn2OverDriveTypeOrder	24	19	table	game/menu/tk/tk_mn2.c	20	TkMn2BuildItemList reads 20 u8 indices for TK_LIST_OVERDRIVE_MODE.
 0x372fb0	-	68	18	unknown	-	0	Bytes after the last T6_PrOps resemble primitive strides and axis indices. No consumer proves the layout.
 0x373010	g_KeThGifTagTable	48	13	table	game/particle/ke_2803C0.c	48	Strip builder indexes three KeQw GIF tags for setup, body and start.
 0x373040	g_KeThGifEndTag	16	3	table	game/particle/ke_2803C0.c	16	One GIF tag copied into the strip terminator.
