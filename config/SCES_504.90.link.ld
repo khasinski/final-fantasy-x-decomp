@@ -618,6 +618,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x25194, "Wrong size: build/src/game/menu/to/to_21FDD8.c.o(.data.menu_draw)");
         . = 0x325694 - 0x300500;
         build/build/cut/data.data_00325694.s.o(.data)
+        . = 0x3257b8 - 0x300500;
+        build/src/game/menu/to/to_224430.c.o(.data.tk_world_map)
+        ASSERT(. == ADDR(.data) + 0x252d8, "Wrong size: build/src/game/menu/to/to_224430.c.o(.data.tk_world_map)");
+        . = 0x3257d8 - 0x300500;
+        build/build/cut/data.data_003257D8.s.o(.data)
         . = 0x327058 - 0x300500;
         build/src/game/sqs/decode.c.o(.data.atel13)
         ASSERT(. == ADDR(.data) + 0x26b68, "Wrong size: build/src/game/sqs/decode.c.o(.data.atel13)");
