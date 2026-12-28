@@ -195,7 +195,7 @@ void SndSetWaveData(void *arg0)
     s16 *p;
 
     if (arg0 == 0) {
-        arg0 = (s16 *)g_SndDefaultCommonWaveList;
+        arg0 = g_SndDefaultCommonWaveList;
     }
     g_SndStandbyBusy = 1;
     p = arg0;
@@ -314,3 +314,11 @@ void SndMusicRead(u32 id)
         g_SndStandbyBusy |= pending;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* With no caller list SndSetWaveData visits 16 slots and skips -1. */
+s16 g_SndDefaultCommonWaveList[16] PAL_DATA("snd_common_waves") = {
+    0, 1, 2005, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1
+};
+#endif

@@ -185,7 +185,7 @@ extern OpEffectStatus owu_eff_status[OP_EFFECT_STATUS_COUNT];
 extern sptr owu_chr_hd[OP_CHARACTER_COUNT];
 extern u8 owu_chr_drawoff_back[OP_CHARACTER_COUNT];
 extern u8 owu_chr_drawoff[OP_CHARACTER_COUNT];
-extern u8 g_SndDefaultCommonWaveList[];
+extern s16 g_SndDefaultCommonWaveList[16];
 extern int g_TkIopModLoadedMask;
 extern int g_TkHddEnable;
 extern s8 ffx_debugmode;
