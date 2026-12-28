@@ -42,8 +42,8 @@ src/game/atel/atel_14B260.c	src/game/atel/atel_native.c	descriptive	AtelGetOpera
 src/game/atel/atel_14C3A8.c	src/game/atel/atel_shape.c	descriptive	AtelRegistShape and AtelExecDrawShape animate and draw the event script's 128 sprite slots.	high
 src/game/atel/atel_14D610.c	src/game/atel/atel_map_page.c	descriptive	AtelApplyPendingPage switches background or ID pages and AtelRecoverPreBgPage restores them after battle, alongside name conversion.	medium
 src/game/atel/atel_14D940.c	src/game/atel/atel_event.c	descriptive	AtelEventSetUp loads the script, Atel_EventFrame steps it and AtelEventRemove frees its resources.	high
-src/game/atel/tk_138220.c	src/game/atel/tk_msg_speed.c	descriptive	TkSetMessageSpeed stores two language factors and the message window calls TkGetMessageSpeed to advance text.	high
-src/game/atel/tk_14CE18.c	src/game/atel/tk_vibrate.c	descriptive	AtelExecVibrate calls Vibrate_UpdateVolume to combine eight rumble slots into two motor strengths.	high
+src/game/atel/tk_138220.c	src/game/tk/tk_msg_speed.c	descriptive	TkSetMessageSpeed stores two language factors and the message window calls TkGetMessageSpeed to advance text.	high
+src/game/atel/tk_14CE18.c	src/game/tk/tk_vibrate.c	descriptive	AtelExecVibrate calls Vibrate_UpdateVolume to combine eight rumble slots into two motor strengths.	high
 src/game/battle/battle_1543E0.c	src/game/battle/ms_cam_cmd.c	descriptive	g_AtelNativeTableId6 dispatches camera commands that move and filter the eye and look-at points.	high
 src/game/battle/battle_155930.c	src/game/battle/ms_cam_cmd_target.c	descriptive	Table 6 places the camera using weighted data points or offsets from battle characters via MsAtelCameraSetBtl.	high
 src/game/battle/battle_1561A0.c	src/game/battle/ms_cam_cmd_screen.c	descriptive	Table 6 commands move linked screen windows and call MsAtelScreenShake and MsAtelCameraShake.	high
@@ -106,17 +106,17 @@ src/game/chr/ch_113938.c	src/game/chr/ch_effect_packet.c	family	Ch_EffectPacketS
 src/game/chr/ch_113FF8.c	src/game/chr/ch_physics.c	original	The cloth solver checks character handles at line 442 using g_ClothSource, src/chr/ch_physics.c at OPM 0x553bf0.	high
 src/game/chr/ch_116CB8.c	src/game/chr/ch_texture.c	original	The texture mapper and palette allocator share the OPM src/chr/ch_texture.c string at 0x553ce0.	high
 src/game/chr/ch_117D38.c	src/game/chr/ch_texture_anim.c	family	Ch_TextureSetAnim and Ch_TextureSetAnimTimer forward the selected image and playback rate to tex_anim for models with animation.	high
-src/game/chr/ch_120CF8.c	src/game/chr/map_id.c	original	Map event and effect checks at lines 518, 523, 552 and 557 use g_MapIdSource, src/id/map_id.c at OPM 0x554e68.	high
+src/game/chr/ch_120CF8.c	src/game/id/map_id.c	original	Map event and effect checks at lines 518, 523, 552 and 557 use g_MapIdSource, src/id/map_id.c at OPM 0x554e68.	high
 src/game/chr/ch_150D70.c	src/game/chr/chevent_motion.c	descriptive	OPM chevent.ac lines 220–897 cover motion playback, waits, bone attachment and offsets in the character commands.	high
 src/game/chr/ch_152420.c	src/game/chr/chevent_model.c	descriptive	OPM chevent.ac lines 960–1396 cover model loading, hiding parts and setting palette and image bases.	high
 src/game/chr/chr_103C28.c	src/game/chr/ch_tim.c	original	Ch_TexInitFromTim passes g_ChrTexEmptyName to user_malloc, which resolves to src/chr/ch_tim.c at OPM 0x552488.	high
 src/game/chr/chr_106380.c	src/game/chr/ch_camera.c	family	Ch_SysSetCameraMatrix and Ch_SysSetScreenMatrix store the two matrices retrieved by the character renderer.	high
 src/game/chr/chr_10EA50.c	src/game/chr/ch_packet.c	family	Ch_CreateVu1Packet assembles each visible model's matrices, shadow tags and material commands for the MFIFO.	high
-src/game/chr/chr_119F30.c	src/game/chr/sg_symbols.c	descriptive	Sg_LoadElfSymbols sorts host ELF symbols and Sg_GetFuncName supplies names for assertion and memory diagnostics.	high
-src/game/chr/chr_11EDA0.c	src/game/chr/sg_dump.c	descriptive	OPM prints matrices and hex rows, with func_0010D008 passing VU1 data memory to the word dumper before Sg_Break.	high
+src/game/chr/chr_119F30.c	src/game/main/sg_symbols.c	descriptive	Sg_LoadElfSymbols sorts host ELF symbols and Sg_GetFuncName supplies names for assertion and memory diagnostics.	high
+src/game/chr/chr_11EDA0.c	src/game/main/sg_dump.c	descriptive	OPM prints matrices and hex rows, with func_0010D008 passing VU1 data memory to the word dumper before Sg_Break.	high
 src/game/chr/chr_124058.c	src/game/chr/ch_normals.c	family	Apply_Envelope calls Sg_EnvelopeNormWeight8, Sg_EnvelopeNormWeight16 and sg_normalize to skin normals on VU0.	high
-src/game/chr/chr_14F3E0.c	src/game/chr/atel_cmd_screen.c	descriptive	Owns g_AtelNativeTableId4 and implements screen flash, fades, color filters and blur for scripts 4003 through 400d.	high
-src/game/chr/chr_150200.c	src/game/chr/atel_cmd_scene.c	descriptive	The 402e through 4039 script handlers change point light attenuation, camera follow, map alpha, wind and accumulation settings.	high
+src/game/chr/chr_14F3E0.c	src/game/atel/atel_cmd_screen.c	descriptive	Owns g_AtelNativeTableId4 and implements screen flash, fades, color filters and blur for scripts 4003 through 400d.	high
+src/game/chr/chr_150200.c	src/game/atel/atel_cmd_scene.c	descriptive	The 402e through 4039 script handlers change point light attenuation, camera follow, map alpha, wind and accumulation settings.	high
 src/game/chr/chr_150550.c	src/game/chr/chevent_player.c	descriptive	Player control and diving commands lead into g_AtelNativeTableId5 and the first chevent.ac check at line 66.	medium
 src/game/chr/chr_1508A0.c	src/game/chr/chevent_body.c	descriptive	OPM chevent.ac lines 86–201 include scale, push weight, ground following and collision controls.	high
 src/game/chr/chr_152308.c	src/game/chr/chevent_actor.c	descriptive	OPM chevent.ac lines 911–934 check another actor by number for motion status, reset and speed.	medium
@@ -126,7 +126,7 @@ src/game/chr/tex_anim_161968.c	src/game/chr/tex_anim_channel.c	family	Tail of te
 src/game/main/sg_1000C8.c	src/game/main/sg_gs_stub.c	descriptive	The startup stub calls sceGsSetDefDBuff and sceGsSwapDBuff with zero arguments.	high
 src/game/main/sg_1041C8.c	src/game/main/sg_reg.c	descriptive	Sg_RegSetValue marks settings dirty and Sg_RegUpdate flushes the register block to VRAM.	high
 src/game/main/sg_106440.c	src/game/main/sg_light.c	descriptive	Sg_InitLight and Light_Set prepare directional light and color matrices used by character drawing.	high
-src/game/main/sg_10D6D0.c	src/game/main/ch_draw_light.c	family	Sg_PLightAllocate cites ch_draw.c line 1391 in OPM and Ch_PLightCalc evaluates the point light list.	high
+src/game/main/sg_10D6D0.c	src/game/chr/ch_draw_light.c	family	Sg_PLightAllocate cites ch_draw.c line 1391 in OPM and Ch_PLightCalc evaluates the point light list.	high
 src/game/main/sg_10DE98.c	src/game/main/sg_mfifo.c	descriptive	SendSpadToMFIFO streams scratchpad packets into the VIF1 ring alongside character strip builders.	medium
 src/game/main/sg_115E70.c	src/game/main/sg_player.c	descriptive	Sg_ControlPlayer converts pad input to player movement using speed and camera heading.	high
 src/game/main/sg_117D78.c	src/game/main/sg_filter.c	descriptive	Sg_DrawFilter draws full-screen effects and configures the frame and accumulation buffers.	high
@@ -143,16 +143,16 @@ src/game/main/sg_1229D0.c	src/game/main/sg_idmap.c	descriptive	Sg_IdFixupAndSet 
 src/game/main/sg_123844.c	src/game/main/sg_vtex_set.c	descriptive	sg_setvtex_and_normal stores both tables for the indexed vertex routines in tu_041.	high
 src/game/main/sg_123890.c	src/game/main/sg_vtex_get.c	descriptive	sg_getvtex and sg_getnorm return the two tu_041 tables to the effect packet builder.	high
 src/game/main/sg_1238B0.c	src/game/main/sg_vtex.c	descriptive	Sg_ExpandVtexNormStrips and Sg_EnvelopeVtexWeight16 expand and skin indexed vertices in tu_041.	high
-src/game/main/sg_14F708.c	src/game/main/atel_cmd_light.c	descriptive	ATEL table 4 exposes lighting, draw switches and player controls through Native_4013_LightSet and its peers.	high
-src/game/menu/menu_16CD98.c	src/game/menu/sa_menu_cmd_3000_3077.c	family	The help condition table uses MsGetSaveCommand wrappers for learned commands 0x3000–0x3077 with gaps.	high
-src/game/menu/menu_16DC58.c	src/game/menu/sa_menu_cmd_308b_30ab.c	family	Slots beginning at 0x9b in g_SaMenuCondFuncTable test every command from 0x308b through 0x30ab.	high
-src/game/menu/menu_16E078.c	src/game/menu/sa_menu_cmd_30ac_30cb.c	family	All 32 help predicates query MsGetSaveCommand for the consecutive IDs 0x30ac–0x30cb.	high
-src/game/menu/menu_16E478.c	src/game/menu/sa_menu_cmd_30cc_30ea.c	family	Command predicates 0x30cc–0x30ea precede two help getters for the slot cost and remaining gil.	high
-src/game/menu/menu_16E8C8.c	src/game/menu/sa_menu_cmd_30ff_3120.c	family	The help predicates cover commands 0x30ff–0x3109 and 0x311f–0x3120 only.	high
-src/game/menu/menu_16EA68.c	src/game/menu/sa_menu_monster.c	family	After checking commands 0x3113–0x311e the help getters read monster names, max HP, stats and elements from g_KernelSlotRecords.	high
-src/game/menu/menu_16F108.c	src/game/menu/sa_menu_names.c	family	Kernel_GetItemName and Kernel_GetAbilityName resolve item and equipment ability text for the help condition table.	high
-src/game/menu/menu_170398.c	src/game/menu/sa_menu_names_ext.c	family	Continues the equipment ability name getters at slot offset 0x158 and ends with event, HDD and gil callbacks.	medium
-src/game/menu/menu_1709E0.c	src/game/menu/sa_menu_action.c	family	KernelPostRequest and sound callbacks handle help actions alongside the HDD mode switch and install sprites used by hddcopy.c.	high
+src/game/main/sg_14F708.c	src/game/atel/atel_cmd_light.c	descriptive	ATEL table 4 exposes lighting, draw switches and player controls through Native_4013_LightSet and its peers.	high
+src/game/menu/menu_16CD98.c	src/game/sa/sa_menu_cmd1.c	family	The help condition table uses MsGetSaveCommand wrappers for learned commands 0x3000–0x3077 with gaps.	high
+src/game/menu/menu_16DC58.c	src/game/sa/sa_menu_cmd2.c	family	Slots beginning at 0x9b in g_SaMenuCondFuncTable test every command from 0x308b through 0x30ab.	high
+src/game/menu/menu_16E078.c	src/game/sa/sa_menu_cmd3.c	family	All 32 help predicates query MsGetSaveCommand for the consecutive IDs 0x30ac–0x30cb.	high
+src/game/menu/menu_16E478.c	src/game/sa/sa_menu_cmd4.c	family	Command predicates 0x30cc–0x30ea precede two help getters for the slot cost and remaining gil.	high
+src/game/menu/menu_16E8C8.c	src/game/sa/sa_menu_cmd5.c	family	The help predicates cover commands 0x30ff–0x3109 and 0x311f–0x3120 only.	high
+src/game/menu/menu_16EA68.c	src/game/sa/sa_menu_monster.c	family	After checking commands 0x3113–0x311e the help getters read monster names, max HP, stats and elements from g_KernelSlotRecords.	high
+src/game/menu/menu_16F108.c	src/game/sa/sa_menu_names.c	family	Kernel_GetItemName and Kernel_GetAbilityName resolve item and equipment ability text for the help condition table.	high
+src/game/menu/menu_170398.c	src/game/sa/sa_menu_names_ext.c	family	Continues the equipment ability name getters at slot offset 0x158 and ends with event, HDD and gil callbacks.	medium
+src/game/menu/menu_1709E0.c	src/game/sa/sa_menu_action.c	family	KernelPostRequest and sound callbacks handle help actions alongside the HDD mode switch and install sprites used by hddcopy.c.	high
 src/game/menu/menu_1F4818.c	src/game/menu/to_row_plate.c	descriptive	TOAdpShapeByKind and TOMkpShapeByKind select plate colours and icons for menu and battle result rows.	high
 src/game/menu/menu_2004D0.c	src/game/menu/to_msg_box.c	descriptive	Draws save screen message boxes and list scroll bars, plus the stretched movie subtitle image.	medium
 src/game/menu/menu_200C58.c	src/game/menu/to_chr_plate.c	descriptive	TOMenuDrawChrStatusPlate and its shorter variants draw party names, HP, MP, sphere level and AP.	high
@@ -185,7 +185,7 @@ src/game/menu/tk/tk_249328.c	src/game/menu/tk/tk_mes.c	descriptive	TkMenuMainMes
 src/game/menu/tk/tk_249928.c	src/game/menu/tk/tk_main.c	descriptive	TkMenuCtrlMain and TkMenuDrawMain manage party rows, switching and the main command window.	high
 src/game/menu/tk/tk_24B828.c	src/game/menu/tk/tk_item.c	descriptive	TkMenuCtrlItem and TkMenuCtrlAbility share the item list and target chooser.	high
 src/game/menu/tk/tk_250F68.c	src/game/menu/tk/tk_hdd.c	descriptive	TkMenuCtrlHdd starts TkMenuExecHddCopyTask and waits for the installation check.	high
-src/game/menu/to/to_1691C8.c	src/game/menu/to/sa_menu.c	family	sa_menu_start and menu_list_draw run the record-based Help and HDD pages using SaMenu condition, setter and action tables.	high
+src/game/menu/to/to_1691C8.c	src/game/sa/sa_menu.c	family	sa_menu_start and menu_list_draw run the record-based Help and HDD pages using SaMenu condition, setter and action tables.	high
 src/game/menu/to/to_1EF910.c	src/game/menu/to/to_packet.c	descriptive	TOOpenPktbuff, TOCtrlPkt and TODrawKick manage the GS packet buffer used for boxes, clipping and message glyphs.	high
 src/game/menu/to/to_1F1EB8.c	src/game/menu/to/to_prim.c	descriptive	Builds GS drawing primitives for small glyphs, gradient quads, gauge caps, icons and scissor changes.	high
 src/game/menu/to/to_1F3280.c	src/game/menu/to/to_mes_font.c	descriptive	TOAddPktMesFont1612 and its wrappers render large message text, aligned values and embedded button codes.	high
@@ -254,7 +254,7 @@ src/game/particle/eiProg/ppp_28B480.c	src/game/particle/eiProg/pppLens.c	family	
 src/game/particle/eiProg/ppp_291120.c	src/game/particle/eiProg/pppPointLight.c	family	pppNeiPointLightAdd sets up lights for model and shape drawing, and the same unit defines g_pppPropOpsFull.	high
 src/game/particle/ke_27F2E8.c	src/game/particle/keLens.c	descriptive	KeLnsLp_Update determines flare direction and brightness for the line, attachment, stretch and scale drawing routines.	high
 src/game/particle/ke_2803C0.c	src/game/particle/keTrail.c	descriptive	KeThBP_Update branches a trail along path points and KeThBP_MkGifPk builds its strip, followed by point spawning and model helpers.	medium
-src/game/particle/particle_266A48.c	src/game/particle/nkz_balance_stats.c	descriptive	Eight NkzAeonGain routines follow the HP and MP formulas and two compute sell prices, before four particle callback list routines.	medium
+src/game/particle/particle_266A48.c	src/game/abm/nkz_balance_stats.c	descriptive	Eight NkzAeonGain routines follow the HP and MP formulas and two compute sell prices, before four particle callback list routines.	medium
 src/game/particle/particle_26AC38.c	src/game/particle/pppKey.c	family	Float4, Int4 and Short4 key callbacks add or integrate four components and clear their values or rates on reset.	high
 src/game/particle/particle_26B218.c	src/game/particle/pppPoint.c	family	pppPointSpawnWorldStep and its local and index variants emit from model points, while pppPointMorphStep blends point lists.	high
 src/game/particle/particle_26CCE0.c	src/game/particle/pppDraw.c	family	pppDrawMatrix prepares the transforms used by the registered model, scrolling texture and animated shape draw callbacks.	high
@@ -300,8 +300,8 @@ src/game/snd/snd_2D7C20.c	src/game/snd/snd_load.c	descriptive	SndStandbyBattleWa
 src/game/snd/snd_2D81E8.c	src/game/snd/snd_music.c	descriptive	SndMusicStart, SndMusicCrossStart and SndMusicPhraseStart coordinate playback, fades, pitch and tempo via SQS.	high
 src/game/snd/snd_2D8780.c	src/game/snd/snd_status.c	descriptive	SndSqsIopSoundErrorStatus caches new IOP errors before DECI2 logging, with a Sep28-only font allocator citing tkdbg.c.	medium
 src/game/sqs/sqs_251178.c	src/game/sqs/sqs_rpc.c	descriptive	SqsInitIop binds SIF services 0x1000 and 0x1001 for queued sound commands, streaming and playback reports.	high
-src/game/sqs/sqs_255A08.c	src/game/sqs/sa_lz.c	family	sa_meth01dec and sa_meth02dec unpack single buffers for decode.c and the method 1 split decoder serves libmscd.c.	high
-src/game/sqs/sqs_255EA4.c	src/game/sqs/sa_lz_split.c	family	sa_meth02dec_split unpacks a two-piece stream and the two check_end helpers switch source buffers for both methods.	high
+src/game/sqs/sqs_255A08.c	src/game/sa/sa_lz.c	family	sa_meth01dec and sa_meth02dec unpack single buffers for decode.c and the method 1 split decoder serves libmscd.c.	high
+src/game/sqs/sqs_255EA4.c	src/game/sa/sa_lz_split.c	family	sa_meth02dec_split unpacks a two-piece stream and the two check_end helpers switch source buffers for both methods.	high
 src/game/tk/tk_126108.c	src/game/tk/tk_atel_math.c	descriptive	g_AtelNativeTableId1 starts with script wrappers for trigonometry, square roots, angle formats and yaw and pitch.	high
 src/game/tk/tk_126768.c	src/game/tk/tk_atel_vector.c	descriptive	Table 1 continues with facing, radius, spline and distance operations before variable slot and wait handlers.	medium
 src/game/tk/tk_2D1D68.c	src/game/tk/tk_thread.c	descriptive	TkInitThreads creates the workers and semaphores used for vertical blank, background I/O and power off.	high

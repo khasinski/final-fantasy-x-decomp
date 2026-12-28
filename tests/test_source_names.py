@@ -26,7 +26,7 @@ class SourceNames(unittest.TestCase):
                 self.assertIn(row["basis"], {"original", "family", "descriptive"})
                 self.assertIn(row["confidence"], {"high", "medium", "low"})
                 self.assertTrue(row["evidence"].strip())
-                self.assertEqual(old.parent, new.parent)
+                self.assertEqual(old.parts[:2], new.parts[:2])
                 self.assertNotIn("newlib", old.parts)
                 self.assertEqual(new.suffix, ".c")
                 current = applied.get(old, old)
