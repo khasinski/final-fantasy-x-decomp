@@ -840,6 +840,30 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xcee8, "Wrong size: build/src/game/battle/battle_1543E0.c.o(.data.atel6)");
         . = 0x30d3e8 - 0x300500;
         build/build/cut/data.data_0030D3E8.s.o(.data)
+        . = 0x30d3f0 - 0x300500;
+        build/src/game/movie/movie_157798.c.o(.data.movie_dolby)
+        ASSERT(. == ADDR(.data) + 0xcef4, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_dolby)");
+        . = 0x30d3f4 - 0x300500;
+        build/src/game/movie/movie_157798.c.o(.data.movie_debug_arg1)
+        ASSERT(. == ADDR(.data) + 0xcef8, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_debug_arg1)");
+        . = 0x30d3f8 - 0x300500;
+        build/src/game/movie/movie_157798.c.o(.data.movie_debug_arg0)
+        ASSERT(. == ADDR(.data) + 0xcefc, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_debug_arg0)");
+        . = 0x30d3fc - 0x300500;
+        build/build/cut/data.data_0030D3FC.s.o(.data)
+        . = 0x30d420 - 0x300500;
+        build/src/game/movie/movie_157798.c.o(.data.movie_debug_alpha)
+        ASSERT(. == ADDR(.data) + 0xcf24, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_debug_alpha)");
+        . = 0x30d424 - 0x300500;
+        build/src/game/movie/movie_157798.c.o(.data.movie_debug_zoom)
+        ASSERT(. == ADDR(.data) + 0xcf28, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_debug_zoom)");
+        . = 0x30d428 - 0x300500;
+        build/build/cut/data.data_0030D428.s.o(.data)
+        . = 0x30d438 - 0x300500;
+        build/src/game/movie/movie_157798.c.o(.data.movie_cd_files)
+        ASSERT(. == ADDR(.data) + 0xcfb3, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_cd_files)");
+        . = 0x30d4b3 - 0x300500;
+        build/build/cut/data.data_0030D4B3.s.o(.data)
         . = 0x30d4b8 - 0x300500;
         build/src/game/movie/movie_157798.c.o(.data.atel11)
         ASSERT(. == ADDR(.data) + 0xd0b8, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.atel11)");

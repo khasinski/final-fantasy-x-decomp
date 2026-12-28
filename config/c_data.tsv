@@ -69,6 +69,12 @@ game/atel/atel_14D940	.data.tk_cd_size_kb	0x30bdcc	0x4
 game/chr/chr_14F3E0	.data.atel4	0x30bde8	0x470
 game/chr/chr_150550	.data.atel5	0x30c258	0x8f0
 game/battle/battle_1543E0	.data.atel6	0x30cb48	0x8a0
+game/movie/movie_157798	.data.movie_dolby	0x30d3f0	0x4
+game/movie/movie_157798	.data.movie_debug_arg1	0x30d3f4	0x4
+game/movie/movie_157798	.data.movie_debug_arg0	0x30d3f8	0x4
+game/movie/movie_157798	.data.movie_debug_alpha	0x30d420	0x4
+game/movie/movie_157798	.data.movie_debug_zoom	0x30d424	0x4
+game/movie/movie_157798	.data.movie_cd_files	0x30d438	0x7b
 game/movie/movie_157798	.data.atel11	0x30d4b8	0x100
 game/menu/to/to_1691C8	.data.sa_cond	0x30e0e8	0x778
 game/menu/to/to_1691C8	.data.sa_set	0x30e860	0x40
