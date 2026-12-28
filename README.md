@@ -14,7 +14,7 @@ sources with release-specific variants accounts for 99.29% of EE `.text`.
 Reassembling 57 functions per program and checking alignment brings that
 to 100%. These builds use shared data and assembly from the verified PAL input.
 All six distinct `IOPSOUND.IRX` files also match byte for byte.
-The overlay check matches 99.29% of detected function bytes.
+The overlay check matches 99.66% of detected function bytes.
 Run `make targets` to see which releases are available locally.
 The progress figures below apply to PAL.
 

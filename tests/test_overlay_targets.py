@@ -171,6 +171,53 @@ class OverlayLink(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Mismatch"):
                 ov.build_effect(*args, changed)
 
+    def test_variant_flags_are_release_specific(self):
+        def version(key, effect, stem):
+            return ov.variant(key, effect, {"src": f"overlays/group11/{stem}.c"})
+
+        for release in ("sep28", "oct26", "usa", "jp"):
+            self.assertEqual(version(release, 515, "ovl_09559_formation_scene"), "delta")
+            self.assertEqual(version(release, 164, "ovl_09208_dfa0"), "early")
+        self.assertEqual(version("jp", 611, "ovl_09655_formation_scene"), "jpdelta")
+        self.assertEqual(version("usa", 611, "ovl_09655_formation_scene"), "delta")
+        self.assertEqual(version("jp", 154, "ovl_09198_next500_runtime0"), "quiet")
+        self.assertEqual(version("oct26", 700, "ovl_09744"), "extract")
+        for release in ("pal", "intl", "jp-intl", "eubeta", "eudemo", "opm"):
+            self.assertEqual(version(release, 515, "ovl_09559_formation_scene"),
+                             "formation" if release == "jp-intl" else "")
+            self.assertEqual(version(release, 164, "ovl_09208_dfa0"), "")
+            self.assertEqual(version(release, 700, "ovl_09744"), "")
+
+    def test_split_units_relocate_calls_across_function_boundaries(self):
+        obj = ov.Object(words(0x03e00008, 0, 0x0c000000, 0), {"init": 0, "work": 8},
+                        [(8, J26, ".text")], {}, 0, {"init": 8, "work": 8})
+        entry = ov.Placement("work.c", obj, 64, {})
+        item = {"moves": {"64": 80, "72": 96}, "units": [], "functions": {"0": ["work"]}}
+        body = bytes(96) + words(0x0c000000 | ((ov.BASE + 80) >> 2), 0)
+        self.assertEqual(ov.build_effect([entry], item, {}, body), ([(96, 104)], 1))
+        item["moves"]["64"] = 88
+        with self.assertRaisesRegex(ValueError, "Mismatch"):
+            ov.build_effect([entry], item, {}, body)
+        for selection in ({"1": ["init"]}, {"0": ["init", "init"]}, {"0": ["unknown"]}):
+            with self.assertRaises(ValueError):
+                list(ov.selected_entries([entry], {**item, "functions": selection}))
+
+    def test_imports_require_unique_link_and_consistent_resident_symbols(self):
+        code = words(0x0c000000, 0, 1, 2, 3, 4, 0x03e00008, 0)
+        obj = ov.Object(code, {}, [(0, J26, "call")], {}, 0)
+        entry = ov.Placement("shared.c", obj, 64, {"call": 0x100000})
+        linked = ov.relocate(code, obj.relocations, {"call": 0x110000})
+        data = bytes(72) + linked + linked
+        item = {"moves": {}, "units": []}
+        ov.extend_selection([entry], item, data, {72: 104, 104: 136}, {})
+        self.assertEqual(item["units"], [])
+        ov.extend_selection([entry], item, data, {72: 104}, {0x100000: 0x120000})
+        self.assertEqual(item["units"], [])
+        resident = {}
+        ov.extend_selection([entry], item, data, {72: 104}, resident)
+        self.assertEqual(resident, {0x100000: 0x110000})
+        self.assertEqual(ov.build_effect([entry], item, resident, data), ([(72, 104)], 1))
+
     def test_runs_cannot_double_count(self):
         selected = [0, 1, 5, 6, 8]
         self.assertEqual(list(ov.indices(ov.compact(selected), 9)), selected)

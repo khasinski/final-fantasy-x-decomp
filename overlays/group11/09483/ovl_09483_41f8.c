@@ -81,7 +81,11 @@ void thundaga_fury_scene_task(EgoTaskCall *call)
             rolling_thunder_burst_start(&scene->bursts[i], &targets->chrs[dummy], (frnd() - 0.99f) * 0.4f + 0.8f);
             scene->total--;
             if (scene->total == 0) {
+#ifdef FFX_EFFECT_JP
+                MsEffectSetMotion(g_caster_id, 114);
+#else
                 MsEffectPlayEndMotion(g_effect_id);
+#endif
                 scene->frame = 0;
                 scene->state++;
                 break;

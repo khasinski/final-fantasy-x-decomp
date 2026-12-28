@@ -143,11 +143,13 @@ int delta_attack_init(int eff_id)
     } else {
         g_is_battle_586_0 = 0;
     }
+#ifndef FFX_EFFECT_EARLY_DELTA
     if (MsBattleGetNum() == 0x018B0046) {
         g_is_battle_395_70 = 1;
     } else {
         g_is_battle_395_70 = 0;
     }
+#endif
 
     g_caster_actors[0].id = MsGetEff2Chr(g_effect_id);
     if (MsGetRamChrMonster(g_caster_actors[0].id) == 0) {
@@ -254,11 +256,13 @@ int delta_attack_init(int eff_id)
     g_opening_started = 0;
     g_finale_shake_frame = 0x7FFF;
 
+#ifndef FFX_EFFECT_EARLY_DELTA
     MsGetDamageInfo(g_effect_id, g_target_actors[0].id, 0, 0, 0);
     {
         int t = g_target_count;
         g_burst_hits_left = t * 5;
     }
+#endif
 
     g_opening_part.slotIndex = g_opening_ground_part.slotIndex = g_map_hidden_part.slotIndex =
     g_party_parts[0].slotIndex = g_party_parts[1].slotIndex = g_party_parts[2].slotIndex =
@@ -266,7 +270,10 @@ int delta_attack_init(int eff_id)
     g_projectile_target_part.slotIndex = g_impact_part.slotIndex =
     g_curve_endpoint_parts[0].slotIndex = g_curve_endpoint_parts[1].slotIndex = g_curve_endpoint_parts[2].slotIndex =
     g_scene_center_part.slotIndex = g_finale_party0_part.slotIndex = g_finale_party2_part.slotIndex = g_after_ot3d_part.slotIndex =
-    g_burst_hit_delay_frames = 0;
+#ifndef FFX_EFFECT_EARLY_DELTA
+    g_burst_hit_delay_frames =
+#endif
+    0;
 
     g_scene_state = 0;
     g_particles_ready = 0;

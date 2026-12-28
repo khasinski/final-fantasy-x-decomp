@@ -134,9 +134,11 @@ void ixion_summon_camera_task(EgoTaskCall *call)
         case 0x02380000:
             position.x -= 40.0f;
             break;
+#ifndef FFX_EFFECT_EARLY
         case 0x018B0046:
             position.x -= 40.0f;
             break;
+#endif
         }
         ego_chr_set_pos_t(caster, &position);
         ego_chr_set_rot_t(caster, 0.0f);

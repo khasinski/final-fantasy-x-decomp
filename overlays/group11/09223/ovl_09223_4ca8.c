@@ -114,7 +114,9 @@ s32 seed_burst_init(int id) {
     pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_work_mem, 0x200000);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
+#ifndef FFX_EFFECT_EARLY
     g_attack_missed = (MsGetDamageResult(g_effect_id, g_target_ids, &tmp, &tmp, &tmp) == 1);
+#endif
     ego_effect_start_task_clear_frame();
     return 0;
 }

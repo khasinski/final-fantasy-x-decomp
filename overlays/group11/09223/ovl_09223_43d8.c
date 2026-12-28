@@ -21,6 +21,9 @@ void seed_burst_seed_task(EgoTaskCall *a0) {
                 break;
             }
             if (s4->isFinal != 0) {
+#ifdef FFX_EFFECT_EARLY
+                MsSetDamage(g_caster_id, -5, 0);
+#else
                 if (g_attack_missed == 0) {
                     MsSetDamage(g_caster_id, -5, 0);
                 }
@@ -29,10 +32,14 @@ void seed_burst_seed_task(EgoTaskCall *a0) {
                     MsSetDamage(g_caster_id, -5, 0);
                     g_miss_result_sent++;
                 }
+#endif
             } else {
                 MsDamageSetMotion(g_target_ids, g_hit_motion_kinds[MsRnd() & 1], 1);
             }
-            if (g_attack_missed == 0) {
+#ifndef FFX_EFFECT_EARLY
+            if (g_attack_missed == 0)
+#endif
+            {
                 ego_vec_init(&s4->hitPos, &g_scene_root);
                 sceVu0CopyVector(&s4->hitPos.v.x, &s4->targetPos);
                 ego_std_mat_init(

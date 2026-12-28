@@ -230,7 +230,11 @@ void metamorphosis1_uv_shell_task(P8Task *a0)
 
     effect_gs_set_overlay_blend_state();
     s2 = effect_target_get_handle(-1);
+#ifdef FFX_EFFECT_JP
+    s1 = ((Oef2Texture *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 2))->header.tex0;
+#else
     s1 = ((Oef2Texture *)op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_TEXTURES, 6))->header.tex0;
+#endif
     sceVu0UnitMatrix(mat2);
     effect_target_get_root_mtx(-1, mat1);
     mesh_draw_animated_uv(s2, g_caster_mdc, mat1, mat2, s1, 0.0f, s3->uvScroll, s4);

@@ -102,7 +102,11 @@ extern EgoPartRes *D_01B110FC;
 extern u8 D_01B11100[];
 
 void passado_needle_hit_task(EgoTaskCall *);
+#ifdef FFX_EFFECT_JP
+void passado_needle_hit_start(SecondaryEffect *, EgoStdMat *, EgoChr *, EgoIVec *);
+#else
 void passado_needle_hit_start(SecondaryEffect *, EgoStdMat *, EgoChr *, EgoIVec *, s32);
+#endif
 void passado_mindy_anim_task(EgoTaskCall *);
 void passado_mindy_anim_start(Animation *, EgoChr *);
 void passado_chr_glow_start(CharacterEffect *, EgoChr *, EgoStdMat *, MdcHdr *, s32);

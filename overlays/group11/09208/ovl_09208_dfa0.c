@@ -119,15 +119,19 @@ void thors_hammer_scene_task(EgoTaskCall *arg)
 dispatch:
     switch (object->state) {
     case 0: {
+#ifndef FFX_EFFECT_EARLY
         float *position;
         EgoFloat4 *effectVector;
+#endif
         if (MsGetSummonerNum(g_caster_id) == 0xFF) {
             ego_chr_init(sceneCharacter, &g_scene_root, 1, 0);
         } else {
             ego_chr_init(sceneCharacter, &g_scene_root, MsGetSummonerNum(g_caster_id), 0);
         }
+#ifndef FFX_EFFECT_EARLY
         position = object->position;
         effectVector = &source7240->center.v;
+#endif
         ego_bg_val_init(lighting, &g_effect_root);
         lighting->factors[3] = 0.3f;
         lighting->factors[2] = 0.3f;
@@ -138,6 +142,7 @@ dispatch:
         lighting->color[0] = 0.3f;
         ego_bg_val_start_fade(lighting, 0, 0.02f);
 
+#ifndef FFX_EFFECT_EARLY
         {
             float adjusted[4];
             float offset[4];
@@ -154,6 +159,7 @@ dispatch:
                 sceVu0AddVector(effectVector, effectVector, offset);
             }
         }
+#endif
 
         ego_grp_pos_init(node8c00, &g_scene_root, source7240);
         ego_bone_mat_init(characterTransform, &g_scene_root, &g_root_pos, rotation, &g_ego_unit_scale);
@@ -347,7 +353,9 @@ dispatch:
         node9200->v.w = 0.12f;
         ego_std_mat_init(particleTransform5, &g_scene_root, &g_root_mat, node8c00, rotation, node9200);
         ego_part_init(particleObject5, &g_effect_root, particleTransform5, g_particle_cfg, &g_particle_heap_mgr, 3);
+#ifndef FFX_EFFECT_EARLY
         g_hits_task.state = 30;
+#endif
         object->stateFrames = 0;
         object->state++;
         break;
@@ -368,7 +376,9 @@ dispatch:
 
     case 43:
         if (object->stateFrames >= 70) {
+#ifndef FFX_EFFECT_EARLY
             g_hits_task.state = 10;
+#endif
             g_camera_task.state = 180;
             object->stateFrames = 0;
             object->state++;
@@ -485,8 +495,10 @@ dispatch:
 
     case 64:
         if (object->stateFrames >= 58) {
+#ifndef FFX_EFFECT_EARLY
             MsSetChrPos(g_target_ids, object->position);
             sceVu0CopyVector(&source7240->center.v, object->savedVector);
+#endif
             object->state = 70;
             goto dispatch; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
@@ -494,7 +506,9 @@ dispatch:
 
     case 70:
         MsEffectEndMotion(chr8ea0->id, 0);
+#ifndef FFX_EFFECT_EARLY
         g_hits_task.state = 20;
+#endif
         g_camera_task.state = 700;
         object->stateFrames = 0;
         object->state++;
@@ -560,7 +574,9 @@ dispatch:
 
     case 10000:
         g_caster_task.state = 10000;
+#ifndef FFX_EFFECT_EARLY
         g_hits_task.state = 10000;
+#endif
         g_arcs_task.state = 10000;
         g_camera_task.state = 10000;
         ego_chr_detach(sceneCharacter);

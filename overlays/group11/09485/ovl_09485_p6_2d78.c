@@ -8,6 +8,10 @@
 #define LIGHT_LEVEL 0.3f
 #define HIT_INTERVAL 27
 #define END_FRAMES 60
+#ifdef FFX_EFFECT_JP
+#define LAST_HIT_MOTION MsEffectSetMotion(g_caster_id, 114)
+#else
 #define LAST_HIT_MOTION MsEffectPlayEndMotion(g_effect_id)
+#endif
 #define WAIT_FOR_MOTION
 #include "../../multi_hit_director.inc.c"

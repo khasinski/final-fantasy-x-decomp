@@ -52,6 +52,11 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale) {
         }
     }
 
+#ifdef FFX_EFFECT_EARLY
+#define MOVE_STEP 0.1f
+#else
+#define MOVE_STEP 10.0f
+#endif
     if (g_debug_pad_held & OP_PAD_R1) {
         speed *= 10.0f;
     }
@@ -93,21 +98,21 @@ void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale) {
         } else {
             *(u128 *)move = 0;
             if (g_debug_pad_held & OP_PAD_LEFT) {
-                move[0] -= speed * 10.0f;
+                move[0] -= speed * MOVE_STEP;
             } else if (g_debug_pad_held & OP_PAD_RIGHT) {
-                move[0] += speed * 10.0f;
+                move[0] += speed * MOVE_STEP;
             }
             if (g_debug_pad_held & OP_PAD_CIRCLE) {
                 if (g_debug_pad_held & OP_PAD_UP) {
-                    move[1] -= speed * 10.0f;
+                    move[1] -= speed * MOVE_STEP;
                 } else if (g_debug_pad_held & OP_PAD_DOWN) {
-                    move[1] += speed * 10.0f;
+                    move[1] += speed * MOVE_STEP;
                 }
             } else {
                 if (g_debug_pad_held & OP_PAD_UP) {
-                    move[2] += speed * 10.0f;
+                    move[2] += speed * MOVE_STEP;
                 } else if (g_debug_pad_held & OP_PAD_DOWN) {
-                    move[2] -= speed * 10.0f;
+                    move[2] -= speed * MOVE_STEP;
                 }
             }
             if (move[0] != 0.0f || move[1] != 0.0f || move[2] != 0.0f) {

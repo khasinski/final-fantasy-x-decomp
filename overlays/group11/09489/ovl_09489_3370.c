@@ -162,7 +162,11 @@ again:
         s->remaining--;
         s->emitted++;
         if (s->remaining == 0) {
+#ifdef FFX_EFFECT_JP
+            MsEffectSetMotion(g_caster_id, 114);
+#else
             MsEffectPlayEndMotion(g_effect_id);
+#endif
             s->state = 60;
         } else {
             s->delay = 85;

@@ -2,6 +2,7 @@
  * motions one after the other. During the second motion a particle part starts in front of the caster and the screen
  * darkens; 80 frames later a flash, a sound and a second part at the first target follow, and 15 frames after that
  * the damage. The effect ends with the last motion of the caster. */
+/* The earlier scene loads two sound cues without playing them and uses a smaller target burst. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 #include "penance_actor.h"
@@ -58,18 +59,28 @@ void vec3_from_yaw_len(float *out, int angle, float len)
 #include "shared/func_01B048A8_09559.inc.c"
 #undef SHARED_FN
 
+#ifdef FFX_EFFECT_EARLY_PENANCE
+#define TARGET_SCALE 0.15f
+#else
+#define TARGET_SCALE 0.3f
+#endif
+
 void immolation_cue_resources(void *res)
 {
     void **cue0 = &g_sound_cue_0;
     void **cue1 = &g_sound_cue_1;
+#ifndef FFX_EFFECT_EARLY_PENANCE
     void **cue2 = &g_sound_cue_2;
+#endif
 
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
     *cue0 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 0);
     *cue1 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 1);
+#ifndef FFX_EFFECT_EARLY_PENANCE
     *cue2 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 2);
+#endif
 }
 
 void penance_actor_init(PenanceActor *actor, int chr)
@@ -167,7 +178,9 @@ int immolation_update(void)
         HOST_ONLY(return g_pppUpdatePaused;)
     }
     if (g_effect_frame == 0) {
+#ifndef FFX_EFFECT_EARLY_PENANCE
         op_oef2_se_on(g_sound_cue_0, 64, 256);
+#endif
         penance_actor_set_motion(&g_penance_actors[0], 176);
         penance_actor_set_motion(&g_penance_actors[1], 176);
         penance_actor_set_motion(&g_penance_actors[2], 176);
@@ -180,30 +193,43 @@ int immolation_update(void)
                 penance_actor_set_motion(actor, 177);
             }
             break;
-        case 177:
+        case 177: {
+            int currentFrame;
+
             if (i == 0 && actor->frame == 34) {
                 particle_slot_start_transform(&g_caster_part, 0, 0.0f, 0.0f, 0.0f, 0.0f,
                     (float)(-actor->yaw - 0x4000), 0.0f, 0.15f, 0.15f, 0.15f);
                 Ch_ElemGetPos(g_penance_actors[0].handle, 38, 0, &g_caster_part.runtime.pose.position);
                 vec3_from_yaw_len(offset, g_penance_actors[0].yaw, 10.0f);
+#ifdef FFX_EFFECT_EARLY_PENANCE
+                currentFrame = actor->frame;
+#endif
                 g_caster_part.effect.position[0] += offset[0];
                 g_caster_part.effect.position[1] -= 20.0f;
                 g_caster_part.effect.position[2] += offset[2];
                 g_caster_part.effect.position[3] = 1.0f;
+#ifndef FFX_EFFECT_EARLY_PENANCE
                 op_oef2_se_on(g_sound_cue_1, 64, 256);
+                currentFrame = actor->frame;
+#endif
+            } else {
+                currentFrame = actor->frame;
             }
-            if (actor->frame == 90) {
+            if (currentFrame == 90) {
                 penance_actor_set_motion(actor, 178);
             }
             break;
+        }
         case 178:
             break;
         }
     }
     if (g_caster_part.effect.enabled != 0) {
         if (g_caster_part.runtime.currentTime == 0x50000) {
+#ifndef FFX_EFFECT_EARLY_PENANCE
             op_oef2_se_on(g_sound_cue_2, 64, 256);
-            particle_slot_start_transform(&g_target_part, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.3f, 0.3f, 0.3f);
+#endif
+            particle_slot_start_transform(&g_target_part, 1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, TARGET_SCALE, TARGET_SCALE, TARGET_SCALE);
         }
     }
     if (g_target_part.effect.enabled != 0) {

@@ -252,8 +252,8 @@ the saved placements and symbols.
 
 ## Battle-effect overlays
 
-Across eight distinct non-PAL sets of effects, 608,509 of 610,582 detected
-function instances match. They cover 104,561,416 of 105,312,836 bytes (99.29%).
+Across eight distinct non-PAL sets of effects, 609,312 of 610,582 detected
+function instances match. They cover 104,956,032 of 105,312,836 bytes (99.66%).
 The two European previews have identical group contents and count once.
 A complete effect here has matches for every function detected by the
 [overlay analysis](../tools/overlay_map.py). The detection uses entry points,
@@ -265,9 +265,9 @@ outside function ranges and code the analysis may have missed.
 | `pal` | 584 / 584 | 99,548 / 99,548 | 17,342,680 / 17,342,680 | 100.00% |
 | `intl` | 584 / 584 | 99,547 / 99,547 | 17,342,512 / 17,342,512 | 100.00% |
 | `jp-intl` | 581 / 581 | 99,188 / 99,188 | 17,273,940 / 17,273,940 | 100.00% |
-| `usa` | 554 / 579 | 98,728 / 99,055 | 17,047,320 / 17,189,632 | 99.17% |
-| `oct26` | 553 / 574 | 98,536 / 98,796 | 16,920,360 / 17,049,516 | 99.24% |
-| `sep28` | 552 / 569 | 98,227 / 98,443 | 16,770,220 / 16,893,368 | 99.27% |
+| `usa` | 579 / 579 | 99,055 / 99,055 | 17,189,632 / 17,189,632 | 100.00% |
+| `oct26` | 574 / 574 | 98,796 / 98,796 | 17,049,516 / 17,049,516 | 100.00% |
+| `sep28` | 569 / 569 | 98,443 / 98,443 | 16,893,368 / 16,893,368 | 100.00% |
 | `jp` | 496 / 563 | 94,495 / 95,765 | 16,196,856 / 16,553,660 | 97.84% |
 | `opm` | 45 / 45 | 9,734 / 9,734 | 1,490,252 / 1,490,252 | 100.00% |
 | `eudemo`, `eubeta` | 47 / 47 | 10,054 / 10,054 | 1,519,956 / 1,519,956 | 100.00% |
@@ -305,6 +305,18 @@ International releases differ in formation language selection and compiler
 settings for effect 662. Early versions of the reels pass only the symbols to
 the battle system. The Japanese builds of some effects also reset cloth state
 differently and control VU0 interrupts around matrix multiplication.
+
+The early Delta Attack scripts place the targets directly in a circle.
+They apply damage during the sparks instead of scheduling repeated hits
+during the burst. The short alternate effect uses a compiler workaround
+in the discarded long opening to reproduce the spill slots for the beam
+triangle. The US retail and October 26 Extract effects use the target's
+motion signal and a second sound cue slot.
+
+The verifier can link named functions from a partially shared unit and
+can reuse units from related effects. The saved layout specifies the
+source effect and its local moves. Each imported function still has to
+match at its destination after relocation.
 
 ## Battle layouts
 

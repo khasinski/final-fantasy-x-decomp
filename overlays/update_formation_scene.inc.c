@@ -101,6 +101,11 @@ extern s16 g_burst_started;
 extern int SCENE_BURST_SOUND;
 extern u8 g_burst_camera_script[], g_beam_texture[];
 extern float g_burst_path[2][4];
+/* Early scripts place targets directly. Later scripts add a battle-specific wrapper. */
+#ifdef FFX_EFFECT_EARLY_DELTA
+#undef SCENE_TARGET_CIRCLE
+#define SCENE_TARGET_CIRCLE scene_actors_place_in_circle
+#endif
 extern void SCENE_TARGET_CIRCLE(SceneActor *, int, float *, u16, u16, float), scene_actors_apply_org_matrices(SceneActor *, int);
 extern int FFXGetLang(void), MsSetDamage(int, int, int);
 extern float frnd(void);
@@ -268,6 +273,27 @@ int UPDATE_FORMATION_SCENE(void)
         float scale;
         int i;
         float *layer;
+#if defined(FFX_EFFECT_EARLY_DELTA) && SCENE_SHORT_OPENING && !defined(SCENE_MODEL_PARTS)
+        /* DEBT(FAKE): In the early short scene GCC numbers temporaries in
+         * this unused long opening before eliminating it. Preserve its
+         * effect on the eight spill slots in the beam triangle loop.
+         * These assignments emit no loads, stores or calls. */
+        {
+            int unused;
+#define DELTA_TEMP_4 unused = g_scene_state; unused = g_scene_state; unused = g_scene_state; unused = g_scene_state;
+#define DELTA_TEMP_16 DELTA_TEMP_4 DELTA_TEMP_4 DELTA_TEMP_4 DELTA_TEMP_4
+            DELTA_TEMP_16 DELTA_TEMP_16 DELTA_TEMP_16
+            DELTA_TEMP_16 DELTA_TEMP_16 DELTA_TEMP_16
+#ifdef FFX_EFFECT_JP_DELTA
+            DELTA_TEMP_4 DELTA_TEMP_4
+#else
+            DELTA_TEMP_16 DELTA_TEMP_16
+#endif
+#undef DELTA_TEMP_16
+#undef DELTA_TEMP_4
+            (void)unused;
+        }
+#endif
         if (!g_opening_started) {
             g_opening_started = 1;
 #ifdef SCENE_MODEL_PARTS
@@ -328,7 +354,7 @@ int UPDATE_FORMATION_SCENE(void)
             scene_camera_seq_stop();
             scene_targets_set_visible(0);
             op_oef2_tex_clut_cue_multi(g_stage_texture_oef2, 0, 29, 256);
-#ifdef SCENE_MODEL_PARTS
+#if defined(SCENE_MODEL_PARTS) && !defined(FFX_EFFECT_JP_DELTA)
             if (g_is_battle_565_0) {
                 SET_MODEL_PARTS(1);
             } else if (g_is_battle_566_0) {
@@ -1061,6 +1087,7 @@ int UPDATE_FORMATION_SCENE(void)
             } else if (frame >= delay + 55) {
                 float fade = 1.0f - (frame / 150);
                 effect_camera_shake_start(scene_camera_get_slot(0), 1, 1, fade, fade);
+#ifndef FFX_EFFECT_EARLY_DELTA
 #ifdef FFX_TARGET_JP_INTL
                 if (FFXGetLang() == 0) {
 #else
@@ -1074,6 +1101,7 @@ int UPDATE_FORMATION_SCENE(void)
                     }
                     g_burst_hit_delay_frames--;
                 }
+#endif
             } else
                 effect_camera_shake_stop(scene_camera_get_slot(0));
             if ((s16)g_burst_frame == delay + 15) {
@@ -1152,8 +1180,11 @@ int UPDATE_FORMATION_SCENE(void)
             } else if (g_is_battle_586_0) {
                 scene_actors_set_visible(g_other_actors, g_other_actor_count, 1);
                 scene_camera_start_script(g_ending_camera_scripts[4]);
-            } else if (g_is_battle_395_70)
+            }
+#ifndef FFX_EFFECT_EARLY_DELTA
+            else if (g_is_battle_395_70)
                 scene_camera_start_script(g_ending_camera_scripts[5]);
+#endif
             else
     #endif
                 scene_camera_start_script(g_ending_camera_scripts[0]);

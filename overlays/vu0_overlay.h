@@ -471,8 +471,7 @@ static inline void ovl_random_velocity(void *out, const void *dir, const void *p
         "vmaddaz.xyzw ACC, $vf29, $vf31z\n\tvmaddw.xyzw $vf26, $vf30, $vf31w\n\tsqc2 $vf26, 48(%0)\n\t" \
         ".set reorder" \
         : : "r"(dst), "r"(m), "r"(a) : "memory")
-#define OVL_MUL_MATRIX_DST_LAST(dst, m, a) \
-    __asm__ volatile( \
+#define OVL_MUL_MATRIX_DST_LAST_ASM \
         "lqc2 $vf31, 0(%0)\n\tlqc2 $vf27, 0(%1)\n\tlqc2 $vf28, 16(%1)\n\tlqc2 $vf29, 32(%1)\n\t" \
         "lqc2 $vf30, 48(%1)\n\tvmulax.xyzw ACC, $vf27, $vf31x\n\tvmadday.xyzw ACC, $vf28, $vf31y\n\t" \
         "vmaddaz.xyzw ACC, $vf29, $vf31z\n\tvmaddw.xyzw $vf26, $vf30, $vf31w\n\tlqc2 $vf31, 16(%0)\n\t" \
@@ -481,8 +480,12 @@ static inline void ovl_random_velocity(void *out, const void *dir, const void *p
         "sqc2 $vf26, 16(%2)\n\tvmulax.xyzw ACC, $vf27, $vf31x\n\tvmadday.xyzw ACC, $vf28, $vf31y\n\t" \
         "vmaddaz.xyzw ACC, $vf29, $vf31z\n\tvmaddw.xyzw $vf26, $vf30, $vf31w\n\tlqc2 $vf31, 48(%0)\n\t" \
         "sqc2 $vf26, 32(%2)\n\tvmulax.xyzw ACC, $vf27, $vf31x\n\tvmadday.xyzw ACC, $vf28, $vf31y\n\t" \
-        "vmaddaz.xyzw ACC, $vf29, $vf31z\n\tvmaddw.xyzw $vf26, $vf30, $vf31w\n\tsqc2 $vf26, 48(%2)" \
-        : : "r"(a), "r"(m), "r"(dst) : "memory")
+        "vmaddaz.xyzw ACC, $vf29, $vf31z\n\tvmaddw.xyzw $vf26, $vf30, $vf31w\n\tsqc2 $vf26, 48(%2)"
+#define OVL_MUL_MATRIX_DST_LAST(dst, m, a) \
+    __asm__ volatile(OVL_MUL_MATRIX_DST_LAST_ASM : : "r"(a), "r"(m), "r"(dst) : "memory")
+/* DEBT(FAKE): JP inlines the same product without a general memory clobber. */
+#define OVL_MUL_MATRIX_DST_LAST_NM(dst, m, a) \
+    __asm__ volatile(OVL_MUL_MATRIX_DST_LAST_ASM : : "r"(a), "r"(m), "r"(dst))
 #define OVL_ROTATE_XY(m, sc) \
     __asm__ volatile( \
         "lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tvmove.xyzw $vf28, $vf30\n\t" \
@@ -649,6 +652,7 @@ static inline void ovl_center_triangle(void *rec, const void *a, const void *b, 
 #define OVL_MUL_MATRIX(dst, m, a) vu0m_mul_matrix(dst, m, a)
 #define OVL_MUL_MATRIX_NR(dst, m, a) vu0m_mul_matrix(dst, m, a)
 #define OVL_MUL_MATRIX_DST_LAST(dst, m, a) vu0m_mul_matrix(dst, m, a)
+#define OVL_MUL_MATRIX_DST_LAST_NM(dst, m, a) vu0m_mul_matrix(dst, m, a)
 #define OVL_ROTATE_XY(m, sc) ovl_rotate_xy(m, sc)
 #define OVL_ROTATE_XY_M_FIRST(m, sc) ovl_rotate_xy(m, sc)
 #define OVL_ROTATE_XY_SPLIT(m, sc) ovl_rotate_xy(m, sc)

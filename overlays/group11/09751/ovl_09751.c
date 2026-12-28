@@ -2,6 +2,7 @@
  * every eight frames at a random offset from one bone of its model and moves with that bone; up to 16 run at a time.
  * The effect shows a part of the model at the start and hides it at the end. It ends with the last motion and applies
  * no damage itself. */
+/* The earlier effect cues two sounds without playing them or changing model visibility. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 #include "penance_actor.h"
@@ -16,6 +17,9 @@ extern int g_ready_sent;
 extern int g_motion_ready;
 extern int g_effect_id;
 extern void *g_sound_cue_0;
+#ifdef FFX_EFFECT_EARLY_PENANCE
+extern void *g_sound_cue_1;
+#endif
 extern HeapMgr g_particle_heap_mgr;
 extern u8 g_particle_heap_mem[];
 extern u8 g_ppp_packet_mem[];
@@ -59,11 +63,17 @@ void vec3_from_yaw_len(float *out, int angle, float len)
 void separation_cue_resources(void *res)
 {
     void **cue0 = &g_sound_cue_0;
+#ifdef FFX_EFFECT_EARLY_PENANCE
+    void **cue1 = &g_sound_cue_1;
+#endif
 
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
     *cue0 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 0);
+#ifdef FFX_EFFECT_EARLY_PENANCE
+    *cue1 = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, 1);
+#endif
 }
 
 void penance_actor_init(PenanceActor *actor, int chr)
@@ -156,8 +166,10 @@ int separation_update(void)
     }
     if (g_effect_frame == 0) {
         penance_actor_set_motion(&g_caster_actor, 200);
+#ifndef FFX_EFFECT_EARLY_PENANCE
         Ch_ModelSetHide(g_caster_actor.handle, 0, 0);
         Ch_ModelSetHide(g_caster_actor.handle, 3, 0);
+#endif
     }
     switch (g_caster_actor.motion) {
     case 200:
@@ -188,9 +200,11 @@ int separation_update(void)
             scale = frnd() - 1.0f; scale = 0.15f + scale * 0.075f;
             particle_slot_start_transform(part, 0, offset[0], offset[1], offset[2], 0.0f, yaw, 0.0f, scale, scale, scale);
         }
+#ifndef FFX_EFFECT_EARLY_PENANCE
         if (frame == 0) {
             op_oef2_se_on(g_sound_cue_0, 64, 256);
         }
+#endif
     }
     if (g_pppUpdatePaused == 0) {
         g_caster_actor.frame++;
@@ -227,8 +241,10 @@ int separation_draw(void)
         }
     }
     if (g_caster_actor.motion == 202 && g_caster_actor.frame == g_caster_actor.endFrame) {
+#ifndef FFX_EFFECT_EARLY_PENANCE
         Ch_ModelSetHide(g_caster_actor.handle, 0, 1);
         Ch_ModelSetHide(g_caster_actor.handle, 3, 0);
+#endif
         MsEffectEndMotion(g_caster_actor.id, 0);
         MsEffectTerminate(g_effect_id);
     }

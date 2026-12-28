@@ -1,5 +1,9 @@
 #include "scene.h"
 
+#ifdef FFX_EFFECT_JP
+extern char g_regurgitate_init_msg[];
+#endif
+
 s32 regurgitate_init(s32 arg0) {
     Mat4 m00;
     SceneVector v40;
@@ -8,7 +12,12 @@ s32 regurgitate_init(s32 arg0) {
     s32 sp70;
 
     g_effect_id = arg0;
+#ifdef FFX_EFFECT_JP
+    printf(g_regurgitate_init_msg);
+    g_caster_id = MsGetEff2Chr(g_effect_id);
+#else
     g_caster_id = MsGetEff2Chr(arg0);
+#endif
     g_target_id = MsGetTargetList(g_effect_id, &sp70)[0];
     g_caster_chr = MsGetChrHandle(g_caster_id);
     g_target_chr = MsGetChrHandle(g_target_id);
@@ -56,6 +65,10 @@ s32 regurgitate_init(s32 arg0) {
     g_landing_part.slotIndex = 1;
     g_spit_part.slotIndex = 1;
     regurgitate_debris_clear();
+#ifdef FFX_EFFECT_JP
+    printf(g_msg_file_line, g_src_file_name, 0x140);
+#else
     printf(g_msg_file_line, g_src_file_name, 0x142);
+#endif
     return 0;
 }

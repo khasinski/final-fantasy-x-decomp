@@ -2,6 +2,7 @@
  * particles appear one by one on a bone of its model. Then two particle parts start in front of the caster. 80 frames
  * after the second one come a white flash, a sound and 16 particles at random points on the ground around the middle
  * of all targets, and 30 frames later the damage. The effect ends when these 16 are gone. */
+/* The earlier scene uses a shallower muzzle pitch and leaves motion 0xC4 running. */
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09749
@@ -248,6 +249,12 @@ void obliteration_get_muzzle_pos(float *out, float len)
     out[3] = 1.0f;
 }
 
+#ifdef FFX_EFFECT_EARLY_PENANCE
+#define MUZZLE_PITCH (-2730.0f)
+#else
+#define MUZZLE_PITCH (-3640.0f)
+#endif
+
 int obliteration_update(void)
 {
     int i;
@@ -285,7 +292,9 @@ int obliteration_update(void)
         return 0;
     }
     if (g_effect_frame == 0) {
+#ifndef FFX_EFFECT_EARLY_PENANCE
         op_oef2_se_on(g_sound_cue_0, 64, 256);
+#endif
         penance_actor_set_motion(&g_caster_actor, 0xC0);
     }
     actor = &g_caster_actor;
@@ -313,10 +322,12 @@ int obliteration_update(void)
                 penance_actor_set_motion(actor, 0xC4);
             }
             break;
+#ifndef FFX_EFFECT_EARLY_PENANCE
         case 0xC4:
             if (actor->frame == actor->endFrame) {
                 MsEffectEndMotion(actor->id, 0);
             }
+#endif
         }
     }
     frame = g_effect_frame - 15;
@@ -332,7 +343,7 @@ int obliteration_update(void)
     if (g_muzzle_first_part.effect.enabled != 0) {
         obliteration_get_muzzle_pos(g_muzzle_first_part.effect.position, 20.0f);
         if (g_muzzle_first_part.runtime.currentTime == 0x3C000) {
-            particle_slot_start_transform(&g_muzzle_second_part, 1, 0.0f, 0.0f, 0.0f, -3640.0f,
+            particle_slot_start_transform(&g_muzzle_second_part, 1, 0.0f, 0.0f, 0.0f, MUZZLE_PITCH,
                 (float)(-g_caster_actor.battleYaw - 0x4000), 0.0f, 0.3f, 0.3f, 0.3f);
             g_muzzle_second_part_frame = 0;
         }
@@ -342,9 +353,11 @@ int obliteration_update(void)
     }
     if (g_muzzle_second_part_frame >= 0 && g_impact_part_count < 16) {
         frame = g_muzzle_second_part_frame - 0x50;
+#ifndef FFX_EFFECT_EARLY_PENANCE
         if (frame == 0) {
             op_oef2_se_on(g_sound_cue_1, 64, 256);
         }
+#endif
         if ((unsigned)frame < 0x20 && (frame & 1) == 0) {
             pos[0] = (float)(((double)(frnd() - 1.0f) - 0.5) * 50.0);
             pos[2] = (float)(((double)(frnd() - 1.0f) - 0.5) * 100.0);

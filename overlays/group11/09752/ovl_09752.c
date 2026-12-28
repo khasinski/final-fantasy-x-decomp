@@ -2,6 +2,7 @@
  * are hidden, and a copy of its model is drawn instead of it, drifting back and up. The model turns white while
  * particles leave its surface; from frame 220 its vertices move onto a sphere that shrinks to its centre. At frame
  * 370 a last particle part, a sound and a white flash follow, and the caster stays hidden. */
+/* In the earlier scene, model setup runs at initialization and only the final flash remains. */
 #include "ffx/model_work.h"
 #include "particle_runtime.h"
 #include "ffx/particle_step.h"
@@ -289,15 +290,40 @@ int mdc_count_total_vertices(MdcHdr *model)
 #undef SHARED_FN
 #undef SHARED_S1
 
+static __inline__ void penance_death_prepare_model(void)
+{
+    int size;
+
+    Ch_TextureSetImageBase(g_caster_actor.actor.handle, -1, 0x3C00);
+    Ch_TextureSetClutBase(g_caster_actor.actor.handle, -1, 0x2EE0);
+    size = op_mdc_size_get(g_caster_actor.actor.handle, 1, 1);
+    g_caster_actor.model = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, size + 0x400);
+    op_mdc_all_make_delhide(g_caster_actor.model, g_caster_actor.actor.handle, 1, 0);
+    g_caster_actor.vertexCount = mdc_count_total_vertices(g_caster_actor.model);
+    g_caster_actor.vertices = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, (g_caster_actor.vertexCount << 4) + 0x400);
+    penance_actor_set_visible(&g_caster_actor.actor, 0);
+    Ch_ClutCreate(g_caster_actor.actor.handle);
+    g_caster_actor.hsv = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, op_chara_hsv_size_get(g_caster_actor.actor.handle) + 0x400);
+}
+
 int penance_death_init(int eff_id)
 {
     g_effect_id = eff_id;
     g_caster_id = MsGetEff2Chr(eff_id);
     penance_death_actor_init(&g_caster_actor, g_caster_id);
+#ifdef FFX_EFFECT_EARLY_PENANCE
+    MsSetChrVisible(g_caster_id + 1, 0);
+    MsSetChrVisible(g_caster_id + 2, 0);
+    g_effect_frame = 0;
+#else
     g_effect_frame = g_strobe_frames_left = 0;
+#endif
     penance_death_cue_resources(&g_effect_oef2_data);
     _pppInitData(&g_particle_cfg_data, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg_data, g_particle_heap_mem, 0x200000);
+#ifdef FFX_EFFECT_EARLY_PENANCE
+    penance_death_prepare_model();
+#endif
     return 0;
 }
 
@@ -324,7 +350,6 @@ int penance_death_update(void)
     float rise;
     float blend;
     float shrink;
-    int size;
 
     if (g_cue_done == 0) {
         if (op_et_cue_busy_check(g_effect_id) != 0) {
@@ -353,20 +378,15 @@ int penance_death_update(void)
         HOST_ONLY(return g_pppUpdatePaused;)
     }
     if (g_effect_frame == 0) {
+#ifndef FFX_EFFECT_EARLY_PENANCE
         MsSetChrVisibleAppear(g_caster_id + 1, 0);
         MsSetChrVisibleAppear(g_caster_id + 2, 0);
-        Ch_TextureSetImageBase(g_caster_actor.actor.handle, -1, 0x3C00);
-        Ch_TextureSetClutBase(g_caster_actor.actor.handle, -1, 0x2EE0);
-        size = op_mdc_size_get(g_caster_actor.actor.handle, 1, 1);
-        g_caster_actor.model = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, size + 0x400);
-        op_mdc_all_make_delhide(g_caster_actor.model, g_caster_actor.actor.handle, 1, 0);
-        g_caster_actor.vertexCount = mdc_count_total_vertices(g_caster_actor.model);
-        g_caster_actor.vertices = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, (g_caster_actor.vertexCount << 4) + 0x400);
-        penance_actor_set_visible(&g_caster_actor.actor, 0);
-        Ch_ClutCreate(g_caster_actor.actor.handle);
-        g_caster_actor.hsv = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, op_chara_hsv_size_get(g_caster_actor.actor.handle) + 0x400);
+        penance_death_prepare_model();
+#endif
         Ch_SetOrgMatrix(g_caster_actor.actor.handle, g_caster_actor.matrix.m[0]);
+#ifndef FFX_EFFECT_EARLY_PENANCE
         op_oef2_se_on(g_sound_cue_0, 64, 256);
+#endif
     }
     op_chara_hsv_make(g_caster_actor.actor.handle, g_caster_actor.hsv);
     penance_death_hsv_fade_step(g_caster_actor.actor.handle, g_caster_actor.hsv, g_effect_frame, 120, 150, 0, 255);
@@ -410,7 +430,9 @@ int penance_death_update(void)
         }
     }
     if (g_effect_frame == 0x172) {
+#ifndef FFX_EFFECT_EARLY_PENANCE
         op_oef2_se_on(g_sound_cue_1, 64, 256);
+#endif
         particle_slot_start_transform(&g_final_burst_part, 1, g_caster_actor.center[0], g_caster_actor.center[1], g_caster_actor.center[2],
             0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     }
@@ -496,6 +518,7 @@ int penance_death_draw(void)
         op1_mdc_ref_nolight(g_caster_actor.model, &draw.request, world, g_pppCameraMatrix, g_pppScreenMatrix, envTexture, 0.0f, envMatrix);
     }
 skip:
+#ifndef FFX_EFFECT_EARLY_PENANCE
     frame = g_effect_frame - 0xBE;
     if (frame < 0xB4) {
         if (g_strobe_frames_left == 0) {
@@ -515,6 +538,7 @@ skip:
         g_strobe_frames_left--;
         scene_screen_flash_draw(frame, g_strobe_start_frame, 1, g_strobe_fade_frames, 255, 255, 255, 0x44);
     }
+#endif
     part = g_surface_parts;
     for (i = 16; i != 0; i--, part++) {
         if (part->effect.enabled != 0) {
@@ -528,7 +552,9 @@ skip:
         Ch_TextureSetClutBase(g_caster_actor.actor.handle, -1, -1);
         Ch_ClutDispose(g_caster_actor.actor.handle);
         Ch_SetOrgMatrix(g_caster_actor.actor.handle, 0);
+#ifndef FFX_EFFECT_EARLY_PENANCE
         MsSetChrVisibleAppear(g_caster_actor.actor.id, 0);
+#endif
         MsEffectEndMotion(g_caster_actor.actor.id, 0);
         MsEffectTerminate(g_effect_id);
     }

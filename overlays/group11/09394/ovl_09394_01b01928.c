@@ -37,7 +37,11 @@ void metamorphosis2_uv_shell_task(P8Task *a0)
 
     effect_gs_set_overlay_blend_state();
     chr = effect_target_get_handle(-1);
+#ifdef FFX_EFFECT_JP
+    tex = oef2Texture(&g_effect_oef2_data, 2)->header.tex0;
+#else
     tex = oef2Texture(&g_effect_oef2_data, 6)->header.tex0;
+#endif
     sceVu0UnitMatrix(m1);
     effect_target_get_root_mtx(-1, m0);
     mesh_draw_animated_uv(chr, g_caster_mdc, m0, m1, tex, 0.0f, w->uvScroll, alpha);

@@ -38,8 +38,10 @@ void scene_actor_init_from_chr(SceneActor *c)
                 c->scale = 0.025 / (double)c->scale;
             } else if (g_is_battle_566_0 != 0) {
                 c->scale = 0.025 / (double)c->scale;
+#ifndef FFX_EFFECT_EARLY_DELTA
             } else if (g_is_battle_395_70 != 0) {
                 c->scale = 0.0005f;
+#endif
             } else {
                 c->scale = (0.025 / (double)c->scale) * 0.66f;
             }

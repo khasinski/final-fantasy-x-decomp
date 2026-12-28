@@ -17,7 +17,11 @@ void tornado_burst_impact_start(void) {
     *(obj->trans.f + 1) -= 0.5f;
 
     obj = &s->objects[3];
+#ifdef FFX_EFFECT_EARLY
+    particle_mgr_start(&g_particle_mgr, obj, 3, 0.04f, 0, 0, 0);
+#else
     particle_mgr_start(&g_particle_mgr, obj, 3, 0.04f, 0, 0, effect_apply_damage_all);
+#endif
     copy_vec(s->objects[3].trans.f, s->center);
     obj->rot.v.y = s->targetYaw;
     *(obj->trans.f + 1) -= 0.5f;

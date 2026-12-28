@@ -11,6 +11,9 @@ extern int g_ready_sent;
 extern int g_motion_ready;
 extern int g_effect_id;
 extern void *g_extract_sound_cue;
+#ifdef FFX_EFFECT_EARLY_EXTRACT
+extern void *g_extract_sound_cue_alt;
+#endif
 extern Slot80 g_extract_part;
 extern HeapMgr g_particle_heap_mgr;
 extern u8 g_particle_heap_mem[];
@@ -27,11 +30,17 @@ extern u8 g_effect_oef2_data[];
 void extract_cue_resources(void *oef2)
 {
     void **soundCue = &g_extract_sound_cue;
+#ifdef FFX_EFFECT_EARLY_EXTRACT
+    void **altCue = &g_extract_sound_cue_alt;
+#endif
 
     op_oef2_set2(oef2);
     op_oef2_tex_clut_cue_multi(oef2, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(oef2, 0, 1000, 0x100);
     *soundCue = op_oef2_a_get(oef2, 6, 0);
+#ifdef FFX_EFFECT_EARLY_EXTRACT
+    *altCue = op_oef2_a_get(oef2, 6, 1);
+#endif
 }
 
 void particle_slot_start_transform(Slot80 *slot, int part,
@@ -67,7 +76,11 @@ int EXTRACT_INIT(int effectId)
     g_target_id = *MsGetTargetList(g_effect_id, &targetCount);
     g_caster_chr = MsGetChrHandle(g_caster_id);
     g_target_chr = MsGetChrHandle(g_target_id);
+#if defined(FFX_EFFECT_EARLY_EXTRACT) && !defined(EXTRACT_SOUND_FIRST)
+    g_effect_frame = 0;
+#else
     g_effect_frame = -1;
+#endif
     extract_cue_resources(g_effect_oef2_data);
     _pppInitData(&g_particle_cfg_data, g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg_data, g_particle_heap_mem, 0x100000);
@@ -77,7 +90,9 @@ int EXTRACT_INIT(int effectId)
     Ch_ClutCreate(g_target_chr);
     paletteSize = op_chara_hsv_size_get(g_target_chr);
     *palette = pppMemAlloc(&g_particle_heap_mgr.main, &g_particle_heap_mgr.sub, paletteSize + 0x400);
+#ifndef FFX_EFFECT_EARLY_EXTRACT
     op_chara_hsv_make(g_target_chr, *palette);
+#endif
     return 0;
 }
 
@@ -120,6 +135,14 @@ int EXTRACT_UPDATE(void)
         }
         g_motion_ready++;
     }
+#ifdef FFX_EFFECT_EARLY_EXTRACT
+    if (MsGetChrMotionSignal(g_target_id) == 0) {
+        MsSetDamage(g_effect_id, -5, 0);
+        g_effect_frame = 0;
+    }
+    if (g_effect_frame < 0)
+        return 0;
+#else
     if (g_effect_frame < 0) {
         if ((MsGetChrMotionSignal(g_effect_id) & 1) == 0) {
             return 0;
@@ -133,9 +156,18 @@ int EXTRACT_UPDATE(void)
         op_oef2_se_on(g_extract_sound_cue, 64, 256);
 #endif
     }
+#endif
     op_chara_hsv_make(g_target_chr, g_target_hsv_palette);
+#if defined(FFX_EFFECT_EARLY_EXTRACT) && defined(EXTRACT_SOUND_FIRST)
+    chr_hsv_fade_step(g_target_chr, g_target_hsv_palette, g_effect_frame, 0, 15, 0, 255);
+    chr_hsv_fade_step(g_target_chr, g_target_hsv_palette, g_effect_frame, 15, 30, 255, 0);
+#elif defined(FFX_EFFECT_EARLY_EXTRACT)
+    chr_hsv_fade_step(g_target_chr, g_target_hsv_palette, g_effect_frame, 0, 15, 0, 64);
+    chr_hsv_fade_step(g_target_chr, g_target_hsv_palette, g_effect_frame, 15, 45, 64, 0);
+#else
     chr_hsv_fade_step(g_target_chr, g_target_hsv_palette, g_effect_frame, 0, 15, 0, 64);
     chr_hsv_fade_step(g_target_chr, g_target_hsv_palette, g_effect_frame, 15, 30, 64, 0);
+#endif
     return 0;
 }
 
@@ -144,7 +176,7 @@ int EXTRACT_DRAW(void)
     if (g_motion_ready == 0) {
         return 0;
     }
-#ifdef EXTRACT_DRAW_WAITS /* 09744, 09745 */
+#if defined(EXTRACT_DRAW_WAITS) && (!defined(FFX_EFFECT_EARLY_EXTRACT) || defined(EXTRACT_SOUND_FIRST))
     if (g_effect_frame < 0) {
         return 0;
     }

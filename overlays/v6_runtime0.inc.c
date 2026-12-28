@@ -3,6 +3,15 @@
 #include "particle_bindings.h"
 #include "v6_runtime.h"
 
+#ifdef FFX_EFFECT_QUIET_RUNTIME
+#define V6_RT0_PRINT(message) ((void)0)
+#elif defined(FFX_EFFECT_JP_STDIO)
+extern int printf(const char *, ...);
+#define V6_RT0_PRINT printf
+#else
+#define V6_RT0_PRINT DebugPrintf
+#endif
+
 #ifdef V6_RT0_FN_INIT
 extern OpusCallbacks V6_RT0_VT50;
 #endif
@@ -95,7 +104,7 @@ void V6_RT0_FN_STEP(void)
     if (o->packetBase == 0) {
         g_OpEffectPacketCursor = o->packetCursor;
     } else if (o->packetBase != o->packetCursor) {
-        DebugPrintf(V6_RT0_ERR_MEM);
+        V6_RT0_PRINT(V6_RT0_ERR_MEM);
         func_002EA328(1);
     }
     g_OpEffectRunBeforeTime = *(volatile u32 *)0x10000000 - startTime; /* volatile: EE T0_COUNT timer register (HW MMIO) */
@@ -167,7 +176,7 @@ void V6_RT0_FN_START(ScriptSub *o)
             goto alloc; /* goto: search hit: skip error path and free step */
         }
     }
-    DebugPrintf(V6_RT0_ERR_SLOT);
+    V6_RT0_PRINT(V6_RT0_ERR_SLOT);
     func_002EA328(1);
 found:
     g_PppCurrentHeapMgr = &V6_RT0_HEAP;
@@ -353,3 +362,5 @@ int V6_RT0_FN_INIT_SLOT(ScriptSub *o)
     }
 }
 #endif
+
+#undef V6_RT0_PRINT

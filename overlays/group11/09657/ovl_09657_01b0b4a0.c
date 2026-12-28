@@ -116,6 +116,7 @@ retry:
         } else {
             ego_chr_init(summoner, &g_scene_root, MsGetSummonerNum(g_caster_id), 0);
         }
+#ifndef FFX_EFFECT_EARLY
         {
             EgoFloat4 pos;
             EgoFloat4 offset;
@@ -133,6 +134,7 @@ retry:
                 sceVu0AddVector(&targets->center.v, &targets->center.v, &offset);
             }
         }
+#endif
         w->state = 10;
         /* fallthrough */
     case 10:
@@ -355,8 +357,10 @@ retry:
         break;
     case 64:
         if (w->stateFrames >= 58) {
+#ifndef FFX_EFFECT_EARLY
             MsSetChrPos(g_target_ids, &w->chrPos);
             sceVu0CopyVector(&targets->center.v, &w->groupCenter);
+#endif
             ego_part_free(burstPart);
             ego_part_stop(burstPart);
             w->state = 70;

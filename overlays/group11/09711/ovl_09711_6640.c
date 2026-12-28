@@ -175,12 +175,14 @@ int delta_attack_formation_init(int eff_id)
     g_party_rays_frame = g_beam_triangle_frame = g_burst_frame = g_sparks_frame =
     g_finale_frame = 0;
     g_finale_shake_frame = 0x7FFF;
+#ifndef FFX_EFFECT_EARLY_DELTA
     MsGetDamageInfo(g_effect_id, g_target_actors[0].id, 0, 0, 0);
     {
         int targetCount = g_target_count;
         g_burst_hits_left = targetCount * 5;
         g_burst_hit_delay_frames = 0;
     }
+#endif
 
     g_opening_part.slotIndex = g_opening_ground_part.slotIndex = g_map_hidden_part.slotIndex =
     g_party_parts[0].slotIndex = g_party_parts[1].slotIndex = g_party_parts[2].slotIndex =

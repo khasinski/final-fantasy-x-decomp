@@ -72,8 +72,13 @@ void UPDATE_SHARDS(void)
     if (work->damageDelay > 0 && --work->damageDelay == 0)
         SET_TIMER(-5, 0);
     BEGIN_SHARDS();
+#ifdef FFX_EFFECT_JP
+    texture1 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_TEXTURES, 8);
+    texture2 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_TEXTURES, 7);
+#else
     texture1 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_TEXTURES, 7);
     texture2 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, OEF2_TABLE_TEXTURES, 6);
+#endif
     sceVu0UnitMatrix(identity);
     world[3][3] = 1.f;
     shard = work->shards;

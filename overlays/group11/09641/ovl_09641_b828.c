@@ -65,7 +65,9 @@ void aerospark_uw_camera_task(EgoTaskCall *call)
         case 0x02370000:
             position.z -= 135.0f;
             break;
+#ifndef FFX_EFFECT_EARLY
         case 0x018B0046:
+#endif
         case 0x02380000:
             position.x -= 40.0f;
             break;

@@ -26,11 +26,18 @@ static inline void passado_volley_step(EgoTaskCall *call, EffectBatch *s)
         n = s->count % 5;
         if (s->meshes[n].state == 20000 && s->secondary[n].state == 20000) {
             passado_needle_mesh_start(&s->meshes[n], s->source, &s->origin);
+#ifdef FFX_EFFECT_JP
+            passado_needle_hit_start(&s->secondary[n], s->target, s->targetChr, s->rotation);
+#endif
             if (--s->count != 0) {
+#ifndef FFX_EFFECT_JP
                 passado_needle_hit_start(&s->secondary[n], s->target, s->targetChr, s->rotation, 0);
+#endif
                 s->timer = 6;
             } else {
+#ifndef FFX_EFFECT_JP
                 passado_needle_hit_start(&s->secondary[n], s->target, s->targetChr, s->rotation, 1);
+#endif
                 s->state = 10000;
                 passado_volley_step(call, s);
                 return;

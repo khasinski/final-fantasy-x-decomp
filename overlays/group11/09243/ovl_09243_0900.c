@@ -14,7 +14,7 @@ extern u8 g_caster_sound_cmds[];
 extern const P8MotCmd g_caster_motion_cmds[];
 extern P8Motion g_caster_motion_seq;
 extern P8PObj g_hit_particles[];
-extern P8CharacterPath g_caster_path;
+extern P8CharacterPath g_caster_path[2];
 extern P8SoundFollower g_caster_sound_follower;
 extern P8PppMgr g_particle_mgr;
 extern u8 *g_particle_heap_buf;
@@ -24,6 +24,9 @@ extern u8 g_work_mem[];
 
 
 void gnaw_main_task(P8Task *a0);
+#ifdef FFX_EFFECT_JP
+static void gnaw_return(P8CharacterPath *path);
+#endif
 
 int gnaw_scene_init(void)
 {
@@ -67,8 +70,11 @@ int gnaw_scene_init(void)
     v30.z = 4.0f;
     vec3_add_rotated_offset(&v20, &v10, &v30);
 
-    effect_chr_path_start(&g_caster_path, -1, &v10, 0.5f, 1.2f, 0.99f, 28);
-    g_caster_path.motion.done = 1;
+    effect_chr_path_start(&g_caster_path[0], -1, &v10, 0.5f, 1.2f, 0.99f, 28);
+    g_caster_path[0].motion.done = 1;
+#ifdef FFX_EFFECT_JP
+    g_caster_path[0].onArrival = gnaw_return;
+#endif
     effect_sound_follower_start(&g_caster_sound_follower, g_effect_oef2_data, g_caster_sound_cmds, 1);
     g_caster_sound_follower.target = -1;
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
@@ -79,8 +85,27 @@ int gnaw_scene_init(void)
 void gnaw_main_task(P8Task *a0)
 {
     int r = effect_motion_seq_update(&g_caster_motion_seq);
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && r == 1 && (g_caster_path.flags & P8_PATH_COMPLETE)) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && r == 1 &&
+        (g_caster_path[0].flags & P8_PATH_COMPLETE)
+#ifdef FFX_EFFECT_JP
+        && (g_caster_path[1].flags & P8_PATH_COMPLETE)
+#endif
+    ) {
         a0->arg.value = 3;
         a0->top->fn = effect_task_terminate_after_delay;
     }
 }
+
+#ifdef FFX_EFFECT_JP
+static void gnaw_return(P8CharacterPath *path)
+{
+    Vec4 position;
+    P8CharacterPath *ret;
+
+    effect_target_get_btl_pos(-1, &position.x);
+    ret = &g_caster_path[1];
+    effect_chr_path_start(ret, -1, &position, 0.5f, 1.2f, 0.99f, 28);
+    ret->motion.done = 1;
+    ret->delay = 40;
+}
+#endif

@@ -9,6 +9,7 @@
 
 #include "ovl_resident.h"
 #include "vu0_overlay.h"
+#include "ego_mtx_mul.h"
 
 extern void *g_ego_packet_ptr;
 extern float g_ego_camera_mtx[16];
@@ -25,7 +26,6 @@ typedef struct {
     P5Vec *out;
 } JointPosition;
 extern void EgoChr_get_bone_pos_thunk(JointPosition *);
-extern void ego_mtx_mul(float dst[][4], float left[][4], float right[][4]);
 
 static inline void place(float *pos, float m[4][4], float *offset, P5Vec *origin)
 {

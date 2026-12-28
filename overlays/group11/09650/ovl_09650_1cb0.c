@@ -40,9 +40,12 @@ void diamond_dust_short_init_state(void) {
     effect_target_set_effect_level(-1, 0);
 
     p = effect_targets_get_focus_pos(&work->focus);
+#ifndef FFX_EFFECT_EARLY
     if (MsGetBattleScene() == 0x18B0046) {
         work->focus.v.y = work->origin.v.y;
-    } else {
+    } else
+#endif
+    {
         work->focus.v.y = effect_target_get_ground_y(p);
     }
     work->yaw = rot[1];

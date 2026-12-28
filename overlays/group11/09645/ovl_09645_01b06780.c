@@ -104,6 +104,7 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
         g_camera_mat.target = &camera->casterFrame;
         g_camera_mat.eye = &g_scene_origin_mat;
         switch (MsGetBattleScene()) {
+#ifndef FFX_EFFECT_JP
             case 0x01BE0000:
             case 0x01BE0001:
             case 0x01BE0002:
@@ -112,6 +113,7 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
             case 0x01BE0005:
             case 0x01BE0006:
             case 0x01BE0007:
+#endif
             case 0x02050000:
                 camera->eyeOffset.v.x = 30.0f;
                 camera->eyeOffset.v.y = -90.0f;

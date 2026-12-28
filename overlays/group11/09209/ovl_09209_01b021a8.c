@@ -50,9 +50,12 @@ void diamond_dust_init_state(void)
     effect_target_make_scale_rot_mtx(-1, w->casterMtx, v1);
     effect_target_set_effect_level(-1, 0);
     ret = effect_targets_get_focus_pos(w->focusPos);
+#ifndef FFX_EFFECT_EARLY
     if (s7 == 0x018B0046) {
         w->focusPos[1] = w->casterStartPos[1];
-    } else {
+    } else
+#endif
+    {
         w->focusPos[1] = effect_target_get_ground_y(ret);
     }
     w->casterYaw = v1[1];

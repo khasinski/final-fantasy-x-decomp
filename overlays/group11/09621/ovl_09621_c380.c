@@ -8,7 +8,7 @@
 #define ANGLE_SIN(a) eff_sin_t[((a) & 0xFFFF) >> 4]
 #define ANGLE_COS(a) eff_sin_t[(((a) + 0x4000) & 0xFFFF) >> 4]
 
-extern void ego_mtx_mul(void *out, void *a, void *b);
+#include "ego_mtx_mul.h"
 extern void MsCameraSetRect(int id, int which, void *position);
 extern void MsCameraSetRoll(int id, float roll);
 

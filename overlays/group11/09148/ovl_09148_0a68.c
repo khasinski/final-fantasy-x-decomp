@@ -42,7 +42,11 @@ int flare_scene_init(void)
     ctx = g_hit_particle;
     particle_mgr_start(mgr, ctx, 0, 0.4f, 0, 30, effect_apply_damage_all);
     effect_target_get_pos(0, &ctx->trans.v.x, mode);
+#ifdef FFX_EFFECT_EARLY
+    if (id == 4215) {
+#else
     if (id == 4215 || id == 4440 || id == 4441 || id == 4442) {
+#endif
         ctx->trans.v.y = effect_target_get_ground_y(-1);
     }
     ctx->trans.v.y -= 0.5f;

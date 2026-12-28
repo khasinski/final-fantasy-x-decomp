@@ -6,7 +6,7 @@
 #include "ovl_globals.h"
 #include "vu0_overlay.h"
 
-extern void ego_mtx_mul(void *dst, void *m1, void *m2);
+#include "ego_mtx_mul.h"
 extern void MsCameraSetRect(s32 cam, s32 idx, float *v);
 extern void MsCameraSetRoll(s32 cam, float v);
 extern void MsScreenOffsetID(int a, float x, float y);

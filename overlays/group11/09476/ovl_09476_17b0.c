@@ -36,8 +36,12 @@ void wakizashi_waves_launch(void)
         P8SoundSequence *sound;
 
         effect_target_get_pos(i, &targetPos, 3);
+#ifdef FFX_EFFECT_EARLY
+        minY = targetPos.v.y - 1.0f;
+#else
         minY = casterPos.v.y - 1.0f;
         targetPos.v.y = casterPos.v.y;
+#endif
         copy_vec(&wave->object.trans, &casterPos);
         copy_vec(wave->target, &targetPos);
 
@@ -48,7 +52,9 @@ void wakizashi_waves_launch(void)
         particle_projectile_start(wave, 1, 20.0f);
 
         wave->target[0] += wave->velocity[0] * 4.0f;
+#ifndef FFX_EFFECT_EARLY
         wave->target[1] += wave->velocity[1] * 4.0f;
+#endif
         wave->target[2] += wave->velocity[2] * 4.0f;
 
         hit = &scene->hits[i];

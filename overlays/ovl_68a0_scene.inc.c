@@ -461,6 +461,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             work->eyeOffset.v.z = -150.0f;
 #else
             switch (MsGetBattleScene()) {
+#ifndef FFX_EFFECT_JP
                 case 0x01BE0000:
                 case 0x01BE0001:
                 case 0x01BE0002:
@@ -469,6 +470,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
                 case 0x01BE0005:
                 case 0x01BE0006:
                 case 0x01BE0007:
+#endif
                 case 0x02050000:
                     work->eyeOffset.v.x = 30.0f;
                     work->eyeOffset.v.y = -90.0f;

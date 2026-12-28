@@ -1,7 +1,7 @@
 #include "common.h"
+#include "ego_mtx_mul.h"
 
 extern float eff_sin_t[];
-extern void ego_mtx_mul(void *, void *, void *);
 
 /* m = m * rhs; returns m. */
 static inline void *ego_mtx_mul_in_place(void *m, void *rhs)
@@ -57,7 +57,11 @@ void ego_mtx_rot_xyz(register void *dst, register s32 *rot)
     m1[3][2] = 0.0f;
     m1[3][3] = 1.0f;
 
+#ifdef FFX_TARGET_JP
+    ego_mtx_mul(m1, m1, m0);
+#else
     ego_mtx_mul_in_place(m1, m0);
+#endif
 
     s = eff_sin_t[(s32)(rot[0] & 0xFFFF) >> 4];
     c = eff_sin_t[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
@@ -125,7 +129,11 @@ void ego_mtx_rot_zyx(register void *dst, register s32 *rot)
     m1[3][2] = 0.0f;
     m1[3][3] = 1.0f;
 
+#ifdef FFX_TARGET_JP
+    ego_mtx_mul(m1, m1, m0);
+#else
     ego_mtx_mul_in_place(m1, m0);
+#endif
 
     s = eff_sin_t[(s32)(rot[2] & 0xFFFF) >> 4];
     c = eff_sin_t[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
