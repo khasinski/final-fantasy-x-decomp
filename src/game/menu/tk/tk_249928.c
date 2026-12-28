@@ -1092,3 +1092,11 @@ u8 g_TkMenuMainCmdRowOrder[32] PAL_DATA("main_cmd_order") = {
     [TK_OPTION_HDD] = 11
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TkMn2GetMainPos reads the position, rectangle and both colours of the inactive bar. */
+int g_TkMn2MainPlateColor0 PAL_DATA("main_plate_color0") = 0;
+MenuPos g_TkMn2MainPlatePos PAL_DATA("main_plate_pos") = { 0 };
+int g_TkMn2MainPlateColor1 PAL_DATA("main_plate_color1") = 0;
+s16 g_TkMn2MainPlateRect[4] PAL_DATA("main_plate_rect") = { 0 };
+#endif

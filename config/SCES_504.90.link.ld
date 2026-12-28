@@ -2111,7 +2111,20 @@ SECTIONS
         build/src/game/menu/tk/tk_249928.c.o(.data.main_cmd_order)
         ASSERT(. == ADDR(.data) + 0x26898, "Wrong size: build/src/game/menu/tk/tk_249928.c.o(.data.main_cmd_order)");
         . = 0x326d98 - 0x300500;
-        build/build/cut/data.data_00326D98.s.o(.data)
+        build/src/game/menu/tk/tk_249928.c.o(.data.main_plate_color0)
+        ASSERT(. == ADDR(.data) + 0x2689c, "Wrong size: build/src/game/menu/tk/tk_249928.c.o(.data.main_plate_color0)");
+        . = 0x326d9c - 0x300500;
+        build/build/cut/data.data_00326D9C.s.o(.data)
+        . = 0x326da0 - 0x300500;
+        build/src/game/menu/tk/tk_249928.c.o(.data.main_plate_pos)
+        ASSERT(. == ADDR(.data) + 0x268a4, "Wrong size: build/src/game/menu/tk/tk_249928.c.o(.data.main_plate_pos)");
+        . = 0x326da4 - 0x300500;
+        build/src/game/menu/tk/tk_249928.c.o(.data.main_plate_color1)
+        ASSERT(. == ADDR(.data) + 0x268a8, "Wrong size: build/src/game/menu/tk/tk_249928.c.o(.data.main_plate_color1)");
+        . = 0x326da8 - 0x300500;
+        g_TkMn2MainPlateHeight = . + 0x6;
+        build/src/game/menu/tk/tk_249928.c.o(.data.main_plate_rect)
+        ASSERT(. == ADDR(.data) + 0x268b0, "Wrong size: build/src/game/menu/tk/tk_249928.c.o(.data.main_plate_rect)");
         . = 0x326db0 - 0x300500;
         build/src/game/menu/tk/tk_249928.c.o(.data.tk_ability_map2)
         ASSERT(. == ADDR(.data) + 0x268d0, "Wrong size: build/src/game/menu/tk/tk_249928.c.o(.data.tk_ability_map2)");

@@ -327,6 +327,10 @@ game/menu/tk/tk_242040	.data.tk_first_read	0x326440	0x20
 game/menu/tk/tk_220F30	.data.tk_btl_end	0x326468	0x20
 game/menu/tk/tk_249928	.data.tk_main	0x326d50	0x20
 game/menu/tk/tk_249928	.data.main_cmd_order	0x326d78	0x20
+game/menu/tk/tk_249928	.data.main_plate_color0	0x326d98	0x4
+game/menu/tk/tk_249928	.data.main_plate_pos	0x326da0	0x4
+game/menu/tk/tk_249928	.data.main_plate_color1	0x326da4	0x4
+game/menu/tk/tk_249928	.data.main_plate_rect	0x326da8	0x8	g_TkMn2MainPlateHeight=0x6
 game/menu/tk/tk_249928	.data.tk_ability_map2	0x326db0	0x20
 game/menu/tk/tk_24B828	.data.tk_item	0x326dd8	0x20
 game/menu/tk/tk_24B828	.data.tk_ability	0x326e00	0x20
