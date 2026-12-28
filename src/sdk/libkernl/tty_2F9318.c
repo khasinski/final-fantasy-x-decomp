@@ -966,3 +966,8 @@ int _sceSifCmdIntrHdlr(void)
 }
 
 INCLUDE_HASM("sdk/libkernl/tty_2F9318", sceSifWriteBackDCache);
+
+#ifndef FFX_PARTIAL_EE
+/* Character sink used by formatted TTY output until redirected. */
+void (*g_SceTtyPutcharFunc)(int) PAL_DATA("tty_sink") = serialPutchar;
+#endif

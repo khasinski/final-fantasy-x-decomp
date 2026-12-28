@@ -1017,6 +1017,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x268120, "Wrong size: build/src/sdk/newlib/libc/locale/locale.c.o(.data)");
         . = 0x568620 - 0x300500;
         build/build/cut/data.data_00568620.s.o(.data)
+        . = 0x568de8 - 0x300500;
+        build/src/sdk/libkernl/tty_2F9318.c.o(.data.tty_sink)
+        ASSERT(. == ADDR(.data) + 0x2688ec, "Wrong size: build/src/sdk/libkernl/tty_2F9318.c.o(.data.tty_sink)");
+        . = 0x568dec - 0x300500;
+        build/build/cut/data.data_00568DEC.s.o(.data)
         . = 0x568df8 - 0x300500;
         build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slot_semas)
         ASSERT(. == ADDR(.data) + 0x268978, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slot_semas)");
