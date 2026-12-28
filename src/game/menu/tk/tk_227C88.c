@@ -349,3 +349,53 @@ void TkMn2InitWork(void)
     g_TkMn2ListMax = 0;
     g_TkMn2ListCount = 1;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TkSetLegendAbility copies four equipment ability IDs from the row for
+ * upgrade 1 or 2. A slot with 0x00ff stays empty. The two rows for slots
+ * 8 through 17 are identical at both upgrade levels. */
+enum { LEGEND_EMPTY = 0x00ff };
+#define LEGEND_FIRST { 0x8014, 0x800e, LEGEND_EMPTY, LEGEND_EMPTY }
+#define LEGEND_FIXED { 0x800b, 0x807b, 0x8019, LEGEND_EMPTY }
+
+u16 g_TkLegendAbilitySetsChr0[2][4] PAL_DATA("legend0") = {
+    LEGEND_FIRST, { 0x8019, 0x800f, 0x8004, 0x8005 }
+};
+u16 g_TkLegendAbilitySetsChr1[2][4] PAL_DATA("legend1") = {
+    LEGEND_FIRST, { 0x8019, 0x800f, 0x8012, 0x800d }
+};
+u16 g_TkLegendAbilitySetsChr3[2][4] PAL_DATA("legend3") = {
+    LEGEND_FIRST, { 0x8019, 0x800f, 0x8012, 0x8004 }
+};
+u16 g_TkLegendAbilitySetsChr4[2][4] PAL_DATA("legend4") = {
+    LEGEND_FIRST, { 0x8019, 0x800f, 0x8012, 0x8004 }
+};
+u16 g_TkLegendAbilitySetsChr5[2][4] PAL_DATA("legend5") = {
+    LEGEND_FIRST, { 0x8019, 0x800f, 0x8006, 0x800d }
+};
+u16 g_TkLegendAbilitySetsChr6[2][4] PAL_DATA("legend6") = {
+    LEGEND_FIRST, { 0x8019, 0x800f, 0x8012, 0x801a }
+};
+u16 g_TkLegendAbilitySetsChr2[2][4] PAL_DATA("legend2") = {
+    LEGEND_FIRST, { 0x8019, 0x800f, 0x8001, 0x8003 }
+};
+u16 g_TkLegendAbilitySetsChr7[2][4] PAL_DATA("legend7") = {
+    LEGEND_FIRST, { 0x8019, 0x800f, 0x8001, 0x8003 }
+};
+u16 g_TkLegendAbilitySetsChr8[2][4] PAL_DATA("legend8") = {
+    { 0x807b, 0x8019, LEGEND_EMPTY, LEGEND_EMPTY },
+    { 0x807b, 0x8019, LEGEND_EMPTY, LEGEND_EMPTY }
+};
+u16 g_TkLegendAbilitySetsChr9[2][4] PAL_DATA("legend9") = { LEGEND_FIXED, LEGEND_FIXED };
+u16 g_TkLegendAbilitySetsChr10[2][4] PAL_DATA("legend10") = { LEGEND_FIXED, LEGEND_FIXED };
+u16 g_TkLegendAbilitySetsChr11[2][4] PAL_DATA("legend11") = { LEGEND_FIXED, LEGEND_FIXED };
+u16 g_TkLegendAbilitySetsChr12[2][4] PAL_DATA("legend12") = { LEGEND_FIXED, LEGEND_FIXED };
+u16 g_TkLegendAbilitySetsChr14[2][4] PAL_DATA("legend14") = { LEGEND_FIXED, LEGEND_FIXED };
+u16 g_TkLegendAbilitySetsChr13[2][4] PAL_DATA("legend13") = { LEGEND_FIXED, LEGEND_FIXED };
+u16 g_TkLegendAbilitySetsChr15[2][4] PAL_DATA("legend15") = { LEGEND_FIXED, LEGEND_FIXED };
+u16 g_TkLegendAbilitySetsChr16[2][4] PAL_DATA("legend16") = { LEGEND_FIXED, LEGEND_FIXED };
+u16 g_TkLegendAbilitySetsChr17[2][4] PAL_DATA("legend17") = { LEGEND_FIXED, LEGEND_FIXED };
+
+#undef LEGEND_FIXED
+#undef LEGEND_FIRST
+#endif

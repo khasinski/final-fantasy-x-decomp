@@ -934,6 +934,62 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x6e374, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes2)");
         . = 0x36e874 - 0x300500;
         build/build/cut/data.data_0036E874.s.o(.data)
+        . = 0x36e878 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend0)
+        ASSERT(. == ADDR(.data) + 0x6e388, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend0)");
+        . = 0x36e888 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend1)
+        ASSERT(. == ADDR(.data) + 0x6e398, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend1)");
+        . = 0x36e898 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend3)
+        ASSERT(. == ADDR(.data) + 0x6e3a8, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend3)");
+        . = 0x36e8a8 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend4)
+        ASSERT(. == ADDR(.data) + 0x6e3b8, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend4)");
+        . = 0x36e8b8 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend5)
+        ASSERT(. == ADDR(.data) + 0x6e3c8, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend5)");
+        . = 0x36e8c8 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend6)
+        ASSERT(. == ADDR(.data) + 0x6e3d8, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend6)");
+        . = 0x36e8d8 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend2)
+        ASSERT(. == ADDR(.data) + 0x6e3e8, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend2)");
+        . = 0x36e8e8 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend7)
+        ASSERT(. == ADDR(.data) + 0x6e3f8, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend7)");
+        . = 0x36e8f8 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend8)
+        ASSERT(. == ADDR(.data) + 0x6e408, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend8)");
+        . = 0x36e908 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend9)
+        ASSERT(. == ADDR(.data) + 0x6e418, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend9)");
+        . = 0x36e918 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend10)
+        ASSERT(. == ADDR(.data) + 0x6e428, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend10)");
+        . = 0x36e928 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend11)
+        ASSERT(. == ADDR(.data) + 0x6e438, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend11)");
+        . = 0x36e938 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend12)
+        ASSERT(. == ADDR(.data) + 0x6e448, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend12)");
+        . = 0x36e948 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend14)
+        ASSERT(. == ADDR(.data) + 0x6e458, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend14)");
+        . = 0x36e958 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend13)
+        ASSERT(. == ADDR(.data) + 0x6e468, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend13)");
+        . = 0x36e968 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend15)
+        ASSERT(. == ADDR(.data) + 0x6e478, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend15)");
+        . = 0x36e978 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend16)
+        ASSERT(. == ADDR(.data) + 0x6e488, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend16)");
+        . = 0x36e988 - 0x300500;
+        build/src/game/menu/tk/tk_227C88.c.o(.data.legend17)
+        ASSERT(. == ADDR(.data) + 0x6e498, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend17)");
+        . = 0x36e998 - 0x300500;
+        build/build/cut/data.data_0036E998.s.o(.data)
         . = 0x36f210 - 0x300500;
         D_0036F210 = . + 0x0;
         D_00370000 = . + 0xdf0;
