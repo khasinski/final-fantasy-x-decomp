@@ -2033,7 +2033,54 @@ SECTIONS
         build/src/game/op/op_2B4FF8.c.o(.data.op_axis_z)
         ASSERT(. == ADDR(.data) + 0x1f3c40, "Wrong size: build/src/game/op/op_2B4FF8.c.o(.data.op_axis_z)");
         . = 0x4f4140 - 0x300500;
-        build/build/cut/data.data_004F4140.s.o(.data)
+        D_004F4140 = . + 0x0;
+        build/src/game/op/op_2B6B50.c.o(.data.op_prim_sizes)
+        ASSERT(. == ADDR(.data) + 0x1f3c60, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_prim_sizes)");
+        . = 0x4f4160 - 0x300500;
+        build/build/cut/data.data_004F4160.s.o(.data)
+        . = 0x4f4210 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_colors)
+        ASSERT(. == ADDR(.data) + 0x1f3d50, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_colors)");
+        . = 0x4f4250 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_markers)
+        ASSERT(. == ADDR(.data) + 0x1f3d90, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_markers)");
+        . = 0x4f4290 - 0x300500;
+        build/build/cut/data.data_004F4290.s.o(.data)
+        . = 0x4f4310 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_vec0)
+        ASSERT(. == ADDR(.data) + 0x1f3e20, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_vec0)");
+        . = 0x4f4320 - 0x300500;
+        build/build/cut/data.data_004F4320.s.o(.data)
+        . = 0x4f4324 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_angle1)
+        ASSERT(. == ADDR(.data) + 0x1f3e28, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_angle1)");
+        . = 0x4f4328 - 0x300500;
+        build/build/cut/data.data_004F4328.s.o(.data)
+        . = 0x4f4330 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_vec1)
+        ASSERT(. == ADDR(.data) + 0x1f3e40, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_vec1)");
+        . = 0x4f4340 - 0x300500;
+        build/build/cut/data.data_004F4340.s.o(.data)
+        . = 0x4f4344 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_angle2)
+        ASSERT(. == ADDR(.data) + 0x1f3e48, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_angle2)");
+        . = 0x4f4348 - 0x300500;
+        build/build/cut/data.data_004F4348.s.o(.data)
+        . = 0x4f4350 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_vec2)
+        ASSERT(. == ADDR(.data) + 0x1f3e60, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_vec2)");
+        . = 0x4f4360 - 0x300500;
+        build/build/cut/data.data_004F4360.s.o(.data)
+        . = 0x4f4364 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_angle3)
+        ASSERT(. == ADDR(.data) + 0x1f3e68, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_angle3)");
+        . = 0x4f4368 - 0x300500;
+        build/build/cut/data.data_004F4368.s.o(.data)
+        . = 0x4f4370 - 0x300500;
+        build/src/game/op/op_2B6B50.c.o(.data.op_light_vec3)
+        ASSERT(. == ADDR(.data) + 0x1f3e80, "Wrong size: build/src/game/op/op_2B6B50.c.o(.data.op_light_vec3)");
+        . = 0x4f4380 - 0x300500;
+        build/build/cut/data.data_004F4380.s.o(.data)
         . = 0x4f45d0 - 0x300500;
         build/src/game/op/op_2CEFF0.c.o(.data.op_psm_sizes)
         ASSERT(. == ADDR(.data) + 0x1f4100, "Wrong size: build/src/game/op/op_2CEFF0.c.o(.data.op_psm_sizes)");

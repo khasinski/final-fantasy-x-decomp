@@ -338,6 +338,16 @@ game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
 game/op/op_2CEFF0	.data.op_tex_sizes	0x3f3900	0x40
 game/op/op_2B4FF8	.data.op_axis_y	0x4f4120	0x10
 game/op/op_2B4FF8	.data.op_axis_z	0x4f4130	0x10
+game/op/op_2B6B50	.data.op_prim_sizes	0x4f4140	0x20	D_004F4140=0
+game/op/op_2B6B50	.data.op_light_colors	0x4f4210	0x40
+game/op/op_2B6B50	.data.op_light_markers	0x4f4250	0x40
+game/op/op_2B6B50	.data.op_light_vec0	0x4f4310	0x10
+game/op/op_2B6B50	.data.op_light_angle1	0x4f4324	0x4
+game/op/op_2B6B50	.data.op_light_vec1	0x4f4330	0x10
+game/op/op_2B6B50	.data.op_light_angle2	0x4f4344	0x4
+game/op/op_2B6B50	.data.op_light_vec2	0x4f4350	0x10
+game/op/op_2B6B50	.data.op_light_angle3	0x4f4364	0x4
+game/op/op_2B6B50	.data.op_light_vec3	0x4f4370	0x10
 game/op/op_2CEFF0	.data.op_psm_sizes	0x4f45d0	0x30
 game/op/op_2CEFF0	.data.op_tim2_formats	0x4f4600	0x6
 game/op/opu/opu_2A43D8	.data.op_camera_up	0x54b7a0	0x10

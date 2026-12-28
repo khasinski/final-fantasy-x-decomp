@@ -530,7 +530,7 @@ extern float g_OpMdEtcLightVec3[4];
 extern float g_OpMdEtcLightPositions[16];
 extern u8 g_OpMdEtcPacket[];
 extern u_long128 g_OpMdEtcLightMarkerColors[];
-extern u8 g_OpMdEtcLightColors[];
+extern Vec4 g_OpMdEtcLightColors[4];
 
 #define ETC_PACKETS ((u8 *)0x6C00000) /* fixed address, 108 MB: only the 128 MB of a development unit reach that far */
 #define ETC_LIGHT_RADIANS(a) ((a) * 3.1415920257568359375f * 0.00048828125f)
@@ -628,7 +628,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     block.request.specular = 0x40404040;
     block.request.secondMatrix = matrix;
     block.request.matrix = matrix;
-    block.request.lightColors = (Vec4 *)g_OpMdEtcLightColors;
+    block.request.lightColors = g_OpMdEtcLightColors;
     block.request.lightPositions = (Vec4 *)g_OpMdEtcLightPositions;
     block.request.localMatrix = local;
     block.request.packet = ETC_PACKETS;
@@ -3248,3 +3248,31 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Draw and traversal both advance by pc records of the selected type. */
+s32 g_OpMdPrimSizeTable[8] PAL_DATA("op_prim_sizes") = {
+    [OMD_G3] = 0x14, [OMD_G3L] = 0x1C, [OMD_GT3] = 0x20, [OMD_GT3L] = 0x28,
+    [OMD_G4] = 0x18, [OMD_G4L] = 0x20, [OMD_GT4] = 0x28, [OMD_GT4L] = 0x30
+};
+
+/* opu_md_etc_draw submits float colors for the model and integer RGBA
+ * lanes for the four light markers, in blue, red, green, white order. */
+Vec4 g_OpMdEtcLightColors[4] PAL_DATA("op_light_colors") = {
+    { 0, 0, 1, 1 }, { 1, 0, 0, 0 }, { 0, 1, 0, 0 }, { 1, 1, 1, 0 }
+};
+u_long128 g_OpMdEtcLightMarkerColors[4] PAL_DATA("op_light_markers") = {
+    U128(0000008000000080, 0000000000000000),
+    U128(0000008000000000, 0000000000000080),
+    U128(0000008000000000, 0000008000000000),
+    U128(0000008000000080, 0000008000000080)
+};
+/* Angles use 4096 units per turn. The intervening floats are separate. */
+float g_OpMdEtcLightVec0[4] PAL_DATA("op_light_vec0") = { 1, 0, 0, 1 };
+float g_OpMdEtcLightAngle1 PAL_DATA("op_light_angle1") = -1024;
+float g_OpMdEtcLightVec1[4] PAL_DATA("op_light_vec1") = { 0, -1, 0, 1 };
+float g_OpMdEtcLightAngle2 PAL_DATA("op_light_angle2") = 2048;
+float g_OpMdEtcLightVec2[4] PAL_DATA("op_light_vec2") = { 0, 0, 1, 1 };
+float g_OpMdEtcLightAngle3 PAL_DATA("op_light_angle3") = 1024;
+float g_OpMdEtcLightVec3[4] PAL_DATA("op_light_vec3") = { 0, 1, 0, 1 };
+#endif
