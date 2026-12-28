@@ -1047,3 +1047,23 @@ void TOMenuTermAbilityMap2(void) {
     TkMenuMainSleepMenu(TK_MENU_ABILITY_MAP);
     TkMenuMainActiveMenu(TK_MENU_MAIN, 0);
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuMainProcs __attribute__((section(".data.tk_main"))) = {
+    .update = (int (*)())TkMenuCtrlMain,
+    .draw = (int (*)())TkMenuDrawMain,
+    .onRegister = (void (*)(V5Proc *, int))TkMenuOptionEnter,
+    .activate = (void (*)(V5Proc *, int))TkMenuOptionOpen,
+    .sleep = (void (*)(V5Proc *))TkMenuOptionClose,
+    .remove = (void (*)(V5Proc *))TkMenuOptionLeave,
+};
+
+V5Proc g_TkMenuAbilityMap2Procs __attribute__((section(".data.tk_ability_map2"))) = {
+    .update = (int (*)())TkMenuCtrlAbilityMap2,
+    .draw = (int (*)())TkMenuDrawAbilityMap2,
+    .onRegister = (void (*)(V5Proc *, int))TkMenuAbmInit,
+    .activate = (void (*)(V5Proc *, int))TOMenuEndScreenX2,
+    .sleep = (void (*)(V5Proc *))TkMenuAbmExit,
+    .remove = (void (*)(V5Proc *))TkMenuAbmTerm,
+};
+#endif
