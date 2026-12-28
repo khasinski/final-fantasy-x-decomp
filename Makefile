@@ -75,6 +75,15 @@ verify-target-iop:
 verify-targets-iop:
 	$(TARGET_DOCKER) $(TARGET_TOOL) sound-all
 
+# Opt-in PAL growth experiment. Never feed these links to the matching pipeline.
+.PHONY: shift-pal shift-study
+shift-pal:
+	$(MAKE) build TARGET=pal
+	$(TARGET_DOCKER) ffx-decomp python3 -B -m tools.shift_pal
+
+shift-study: shift-pal
+	$(TARGET_DOCKER) ffx-decomp python3 -B -m tools.shift_audit
+
 .PHONY: extract-target-overlays verify-target-overlays verify-targets-overlays port-target-overlays
 extract-target-overlays:
 	@test -f "$(ISO)" || { echo 'Set ISO to an existing PS2 disc image'; exit 1; }

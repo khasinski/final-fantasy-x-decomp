@@ -1,0 +1,60 @@
+"""Synthetic checks for the PAL growth experiment. No retail inputs needed."""
+import struct
+import unittest
+
+from tools import shift_audit as audit
+from tools import shift_pal as pal
+
+
+class ShiftTest(unittest.TestCase):
+    def test_control_and_insertion(self):
+        template = """build/src/sdk/crt0.S.o(.text)
+. = 0x2e9828 - 0x100000;
+. = 0x300500;
+. = 0x568f00;
+. = 0x578e00;
+. = 0x57c680;
+. = 0x57cb80;
+_gp = 0x00584670;
+. = 0x567eb8 - 0x300500;
+"""
+        control = pal.script(template, False, True)
+        self.assertNotIn("probe.o", control)
+        self.assertEqual(control.count("ALIGN(128)"), 5)
+        self.assertIn(". += 12;", control)
+        self.assertIn(". = 0x567eb8 - 0x300500;", control)
+        self.assertIn("_gp = . + 0x7ff0;", control)
+        fixed = pal.script(template, True, False)
+        self.assertIn("probe.o(.text.probe)", fixed)
+        self.assertIn("_gp = 0x00584670;", fixed)
+        for bad in (template * 2, template.replace("crt0", "crt1")):
+            with self.assertRaises(ValueError):
+                pal.script(bad, True, True)
+
+    def test_address_limits(self):
+        self.assertEqual(audit.shift(pal.INSERT - 4), pal.INSERT - 4)
+        self.assertEqual(audit.shift(pal.INSERT), pal.INSERT + pal.DELTA)
+        self.assertEqual(audit.shift(audit.END), audit.END + pal.DELTA)
+        self.assertEqual(audit.shift(0x1b00000), 0x1b00000)
+
+    def test_reuse_and_clobber(self):
+        # lui v0,0x31 / lw v1,-8(v0) / addiu v0,v0,-4 / lw v1,0(v0)
+        code = [0x3c020031, 0x8c43fff8, 0x2442fffc, 0x8c430000]
+        self.assertEqual(list(audit.instructions(code, 0, 16)),
+                         [("pair", 0, 4, 0x30fff8), ("pair", 0, 8, 0x30fffc)])
+        self.assertEqual(audit.combine(code[0], 0x3443fff8), 0x31fff8)  # ori
+        self.assertEqual(list(audit.instructions(code, 4, 16)), [])
+
+    def test_gp_jump_and_unused_high(self):
+        code = [0x3c020031, 0xc7808010, 0x0c040040]
+        self.assertEqual(list(audit.instructions(code, 0, 12)), [
+            ("gp", 4, 4, -0x7ff0), ("jump", 8, 8, 0x100100),
+            ("high_only", 0, 0, 0x310000)])
+
+    def test_absolute_relocation(self):
+        syms = [("", 0, 0, 0, 0), ("fn", 0x101000, 4, 18, audit.ABS)]
+        rel = struct.pack("<II", 0x102000, (1 << 8) | audit.J26)
+        records = audit.relocations({".rel.text": (0, rel)}, syms)
+        self.assertEqual(records[0x102000], ("26", "fn", 0x101000, True))
+        with self.assertRaises(ValueError):
+            audit.relocations({".rel.text": (0, rel + rel)}, syms)
