@@ -1137,6 +1137,25 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x137a4, "Wrong size: build/src/game/rc/dt/rcdtTm2.c.o(.data.rcdt_tm2_psm)");
         . = 0x313ca4 - 0x300500;
         build/build/cut/data.data_00313CA4.s.o(.data)
+        . = 0x313cb0 - 0x300500;
+        D_00313CB0 = . + 0x0;
+        g_RcefMainEffId = . + 0x4;
+        g_RcefMainEffResource = . + 0x8;
+        g_RcefTaskSched = . + 0x1c;
+        g_RcefMainCaster = . + 0x198;
+        g_RcefMainTargetCount = . + 0x19c;
+        g_RcefMainFirstTarget = . + 0x1a0;
+        g_RcefMainColorActive = . + 0x1fc;
+        g_RcefMainShakeActive = . + 0x220;
+        g_RcefMainBlurActive = . + 0x234;
+        build/src/game/rc/rcef_19FC00.c.o(.data.rcef_main_ctx)
+        ASSERT(. == ADDR(.data) + 0x139f0, "Wrong size: build/src/game/rc/rcef_19FC00.c.o(.data.rcef_main_ctx)");
+        . = 0x313ef0 - 0x300500;
+        D_00313EF0 = . + 0x0;
+        build/src/game/rc/rcef_19FC00.c.o(.data.rcef_inv_camera_rot)
+        ASSERT(. == ADDR(.data) + 0x13a30, "Wrong size: build/src/game/rc/rcef_19FC00.c.o(.data.rcef_inv_camera_rot)");
+        . = 0x313f30 - 0x300500;
+        build/build/cut/data.data_00313F30.s.o(.data)
         . = 0x314250 - 0x300500;
         build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_width)
         ASSERT(. == ADDR(.data) + 0x13d54, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_width)");

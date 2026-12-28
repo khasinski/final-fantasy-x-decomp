@@ -1321,3 +1321,12 @@ void rcefTaskWaitMoveSeq(W3Task *t)
         rcefTaskRetSeqCont(t);
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* rcefMainInit fills the resident effect context. Overlays also address
+ * individual members of its scheduler, target list and screen effects. */
+RcefMainCtx g_RcefMainCtx PAL_DATA("rcef_main_ctx") = { 0 };
+
+/* rcefMainProcRunAfter removes translation before inverting this matrix. */
+float g_RcefInvCameraRotMatrix[16] PAL_DATA("rcef_inv_camera_rot") = { 0 };
+#endif
