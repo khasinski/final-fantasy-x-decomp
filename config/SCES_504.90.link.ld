@@ -627,6 +627,14 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x33b8, "Wrong size: build/src/game/chr/ch_1106A8.c.o(.data.chr_default_moves)");
         . = 0x3038b8 - 0x300500;
         build/build/cut/data.data_003038B8.s.o(.data)
+        . = 0x3038c0 - 0x300500;
+        build/src/game/chr/ch_1132B8.c.o(.data.chr_rom_modules)
+        ASSERT(. == ADDR(.data) + 0x33d0, "Wrong size: build/src/game/chr/ch_1132B8.c.o(.data.chr_rom_modules)");
+        . = 0x3038d0 - 0x300500;
+        build/src/game/chr/ch_1132B8.c.o(.data.chr_rom_file_counts)
+        ASSERT(. == ADDR(.data) + 0x33e0, "Wrong size: build/src/game/chr/ch_1132B8.c.o(.data.chr_rom_file_counts)");
+        . = 0x3038e0 - 0x300500;
+        build/build/cut/data.data_003038E0.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");

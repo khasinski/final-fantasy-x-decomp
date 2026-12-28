@@ -16,6 +16,8 @@ game/chr/ch_10AD70	.data.chr_bound_positions	0x303698	0x6
 game/chr/ch_10AD70	.data.chr_cloth_enabled	0x3036a4	0x1
 game/chr/chr_10EA50	.data.chr_effect_linear	0x303714	0x4
 game/chr/ch_1106A8	.data.chr_default_moves	0x303868	0x50
+game/chr/ch_1132B8	.data.chr_rom_modules	0x3038c0	0x10
+game/chr/ch_1132B8	.data.chr_rom_file_counts	0x3038d0	0x10
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_126D68	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0

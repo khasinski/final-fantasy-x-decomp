@@ -214,3 +214,14 @@ void *Ch_RomReadEventMGRP(int file, int x)
     g_CdSys.readFile(file, mem, Ch_RomReadEventMGRPcb, &req);
     return mem;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Ch_RomGetNum selects the CD module by the high nibble of the ID.
+ * File counts include the character and one file per enabled motion group. */
+s16 g_ChrRomModuleByKind[8] PAL_DATA("chr_rom_modules") = {
+    0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0
+};
+s8 g_ChrRomFileCountByMask[16] PAL_DATA("chr_rom_file_counts") = {
+    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5
+};
+#endif
