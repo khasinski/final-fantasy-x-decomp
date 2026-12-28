@@ -1,6 +1,6 @@
 /* Hand-written: splat's generated script groups by section type, but this ELF
    interleaves text/data/rodata/vutext/lit4 at fixed addresses. */
-INCLUDE config/undefined_syms_auto.txt
+INCLUDE build/pal_externals.ld
 INCLUDE config/undefined_funcs_auto.txt
 /* DEBT(FAKE): alias names used by src/game/menu/tk/tk_242040.c to force per-access lui/addiu pairs */
 D_0069bbc0 = 0x0069BBC0;
@@ -27,16 +27,9 @@ D_0069bbf8 = 0x0069BBF8;
 /* Projection work backing view starts inside an existing BSS allocation. */
 D_00600110 = 0x00600110;
 g_TOBtlHelpMesHeight = 0x0069247a;
-g_HddModuleSectorCounts = 0x0057cb84;
-g_HddWallNextProgress = 0x0057cb88;
-g_HddWallFrameIndex = 0x0057cb8c;
-errno = 0x0057CBC0;      /* a common symbol: the linker would place it at the end */
 /* data inside .text that splat folds into padding: absolute aliases */
 func_0017A540 = 0x17A540;
-__fixdfdi = 0x300350;
-/* Runtime arguments and the end of the EE BSS cleared on entry. */
-g_EeArgs = 0x0057cc00;
-g_EeBssEnd = D_7953E8;
+__fixdfdi = func_00300350;
 SECTIONS
 {
     . = 0x100000;
@@ -578,6 +571,8 @@ SECTIONS
         build/src/sdk/newlib/libc/locale/locale.c.o(.data)
         . = 0x568620 - 0x300500;
         build/build/cut/data.data_00568620.s.o(.data)
+        g_CdHddAvailable = g_CdMediaNameDvdFile + 9;
+        g_SgFrameCount = D_00307F2C;
     }
     . = 0x568f00;
     .rodata : SUBALIGN(1) {   /* every piece/table is placed by an explicit `. = ADDR` */
@@ -1571,11 +1566,12 @@ SECTIONS
         build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.rodata.cjt0)
         . = 0x578d58 - 0x568f00;
         build/asm/data/rodata/piece_00578D58.s.o(.rodata)
+        g_FFXPcFlag = g_FfxVideoModeFmt + 0x11;
     }
     . = 0x578e00;
     .vutext : { build/assets/vutext.bin.o(.data) }
     . = 0x57c680;
-    _gp = 0x00584670;
+    _gp = . + 0x7ff0;
     .lit4 : SUBALIGN(4) {         . = 0x57c680 - 0x57c680;
         build/src/game/chr/chr.c.o(.lit4)
         . = 0x57c6bc - 0x57c680;
@@ -1603,7 +1599,21 @@ SECTIONS
         . = 0x57c9d8 - 0x57c680;
         build/build/lit4_gap_57c9d8.s.o(.data) }
     . = 0x57cb80;
-    .bss (NOLOAD) : { build/asm/data/47DB0C.bss.s.o(.bss) }
+    .bss (NOLOAD) : {
+        build/asm/data/47DB0C.bss.s.o(.bss)
+        g_HddModuleSectorCounts = g_CdDecodeWork + 4;
+        g_HddWallNextProgress = g_CdDecodeWork + 8;
+        g_HddWallFrameIndex = g_CdDecodeWork + 12;
+        errno = g_CdDecodeWork + 0x40;
+        g_EeArgs = D_0057CC00;
+        /* SDK storage extends past splat's truncated NOLOAD input. */
+        D_795340 = g_LoadFileBuf + 0x200;
+        D_795368 = D_795340 + 0x28;
+        D_795380 = D_795340 + 0x40;
+        . = D_795380 + 0x68;
+        D_7953E8 = .;
+        g_EeBssEnd = .;
+    }
     /DISCARD/ : { *(.MIPS.abiflags) *(.reginfo) *(.gnu.attributes) *(.comment) *(.pdr) *(.mdebug*) }
 }
 

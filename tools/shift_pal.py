@@ -41,8 +41,8 @@ def script(original, insert, move_gp):
     edit(". = 0x2e9828 - 0x100000;", ". += 12;")
     for addr in (0x300500, 0x568f00, 0x578e00, 0x57c680, 0x57cb80):
         edit(f". = {addr:#x};", ". = ALIGN(128);")
-    if move_gp:
-        edit("_gp = 0x00584670;", "_gp = . + 0x7ff0;")
+    if not move_gp:
+        edit("_gp = . + 0x7ff0;", "_gp = 0x00584670;")
     return original
 
 
@@ -51,8 +51,6 @@ def link(name, insert, move_gp):
     path = OUT / name
     ld = path.with_suffix(".ld")
     derived = script(source, insert, move_gp)
-    if name == "pc-flag":
-        derived += "\ng_FFXPcFlag = ADDR(.rodata) + 0xd579;\n"
     ld.write_text(derived)
     output = path.with_suffix(".elf")
     subprocess.run([CROSS + "ld", "-EL", "-e", "func_00100008", "--emit-relocs", "-T", ld,
@@ -94,7 +92,6 @@ def main():
     link("control", False, True)
     link("fixed-gp", True, False)
     link("shifted", True, True)
-    link("pc-flag", True, True)
 
 
 if __name__ == "__main__":

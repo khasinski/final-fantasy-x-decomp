@@ -201,6 +201,14 @@ APPLIED = {row["old"]: row["new"] for row in names}
 # A fresh split may emit an original D_ label or an unnamed offset in a
 # larger data object. Keep real definitions in preference to these aliases.
 os.makedirs("build", exist_ok=True)
+# Keep the retail address catalogue for other releases. PAL already defines
+# the byte fields in the split, including CD, IOP and video state.
+with open("build/pal_externals.ld", "w") as external:
+    for line in open("config/undefined_syms_auto.txt"):
+        address = int(line.split()[2].rstrip(";"), 0)
+        if not (DATA_START <= address < DATA_END or address == 0x576479
+                or 0x795340 <= address <= 0x7953e8):
+            external.write(line)
 with open("build/pal_data.ld", "w") as data_symbols:
     for row in names:
         if row["kind"] == "data":
@@ -300,7 +308,7 @@ for b in sorted(glob.glob("assets/*.bin")):
     o = f"build/{b}.o"; n.build(o, "as", wrap, implicit=[src_bin]); objs.append(o)
 
 n.build("build/SCES_504.90.elf", "ld", objs, implicit=["config/SCES_504.90.link.ld", "build/pal_data.ld",
-        "config/undefined_syms_auto.txt", "config/undefined_funcs_auto.txt"],
+        "build/pal_externals.ld", "config/undefined_funcs_auto.txt"],
         variables={"map": "build/SCES_504.90.map"})
 n.build("build/SCES_504.90.rom", "rom", "build/SCES_504.90.elf")
 n.build("check", "check", "build/SCES_504.90.rom", implicit_outputs=[])

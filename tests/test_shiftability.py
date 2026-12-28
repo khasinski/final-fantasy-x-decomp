@@ -15,7 +15,7 @@ class ShiftTest(unittest.TestCase):
 . = 0x578e00;
 . = 0x57c680;
 . = 0x57cb80;
-_gp = 0x00584670;
+_gp = . + 0x7ff0;
 . = 0x567eb8 - 0x300500;
 """
         control = pal.script(template, False, True)
