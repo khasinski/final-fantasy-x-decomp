@@ -884,7 +884,15 @@ SECTIONS
         build/src/game/menu/tk/tk_232C88.c.o(.data.names_intl)
         ASSERT(. == ADDR(.data) + 0x256a8, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.names_intl)");
         . = 0x325ba8 - 0x300500;
-        build/build/cut/data.data_00325BA8.s.o(.data)
+        build/src/game/menu/tk/tk_232C88.c.o(.data.name_other_jp)
+        ASSERT(. == ADDR(.data) + 0x256ac, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.name_other_jp)");
+        . = 0x325bac - 0x300500;
+        build/build/cut/data.data_00325BAC.s.o(.data)
+        . = 0x325bb0 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.name_other_intl)
+        ASSERT(. == ADDR(.data) + 0x256b4, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.name_other_intl)");
+        . = 0x325bb4 - 0x300500;
+        build/build/cut/data.data_00325BB4.s.o(.data)
         . = 0x325bd8 - 0x300500;
         build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_intl)
         ASSERT(. == ADDR(.data) + 0x256ec, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_intl)");
@@ -902,7 +910,30 @@ SECTIONS
         build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_other_intl)
         ASSERT(. == ADDR(.data) + 0x25748, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_other_intl)");
         . = 0x325c48 - 0x300500;
-        build/build/cut/data.data_00325C48.s.o(.data)
+        build/src/game/menu/tk/tk_232C88.c.o(.data.name_page1)
+        ASSERT(. == ADDR(.data) + 0x2576e, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.name_page1)");
+        . = 0x325c6e - 0x300500;
+        build/build/cut/data.data_00325C6E.s.o(.data)
+        . = 0x325c70 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.name_page0)
+        ASSERT(. == ADDR(.data) + 0x25796, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.name_page0)");
+        . = 0x325c96 - 0x300500;
+        build/build/cut/data.data_00325C96.s.o(.data)
+        . = 0x325c98 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.name_page2)
+        ASSERT(. == ADDR(.data) + 0x257be, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.name_page2)");
+        . = 0x325cbe - 0x300500;
+        build/build/cut/data.data_00325CBE.s.o(.data)
+        . = 0x325cc0 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.name_keys_intl)
+        ASSERT(. == ADDR(.data) + 0x257fe, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.name_keys_intl)");
+        . = 0x325cfe - 0x300500;
+        build/build/cut/data.data_00325CFE.s.o(.data)
+        . = 0x325d00 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.name_keys_jp_en)
+        ASSERT(. == ADDR(.data) + 0x25826, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.name_keys_jp_en)");
+        . = 0x325d26 - 0x300500;
+        build/build/cut/data.data_00325D26.s.o(.data)
         . = 0x325d28 - 0x300500;
         build/src/game/menu/tk/tk_232C88.c.o(.data.key_pages)
         ASSERT(. == ADDR(.data) + 0x25834, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.key_pages)");
