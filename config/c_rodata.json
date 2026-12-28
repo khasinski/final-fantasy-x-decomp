@@ -208,7 +208,7 @@
       "D_005744A8": 0
     }
   },
-  "game/particle/ke_2803C0": {
+  "game/particle/keTrail": {
     "piece": "piece_005743E8",
     "address": 5719016,
     "size": 32,

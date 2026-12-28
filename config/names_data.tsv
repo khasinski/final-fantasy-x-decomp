@@ -4303,10 +4303,10 @@ D_0054D5EC	g_OpusOverlayPool	ps2	agent-review	high	Resident 0x0054D5EC = element
 D_00566300	g_Vu0SinCoeffs	ps2	agent-review	high	Four Taylor coefficients of the sine for x^9, x^7, x^5, x^3; ROM values 2.6019e-06, -1.9807e-04, 8.3330e-03, -1.6667e-01. Only used by _sceVu0ecossin and its inline C form (ffx_2DCE38.c:126-139).
 D_0056C300	g_YiRenderUnusedUnitXInit	ps2	agent-review	high	ROM 0x0056C300 = floats 1, 0, 0, 1 (unit x with w = 1); its only use is as initializer of the local v20 of yiRender_init (yirender_174FF8.c:319-320), and v20 is not read afterwards in that function. The name states the value and that it is an unused initializer.
 D_00573F88	g_pppPropOpsAndMatrixPtrs	ps2	agent-review	high	Constant {D_00370918 (particle program table), g_pppScreenMatrix, g_pppCameraMatrix}, initializer of the unused local in func_00266F10 (ppp_266F10.c:15, asm/data/rodata/piece_00573F88.s:11).
-D_005743E8	g_pppKeThAnglePi	ps2	agent-review	high	double 3.141592654 (ROM), first factor of sub->angle = h54 * pi * (pi/180) in pppKeTh (ke_2803C0.c:1430).
-D_005743F0	g_pppKeThAngleDegToRad	ps2	agent-review	high	double 0.0174532925222 = 3.141592654/180 (ROM), second factor of sub->angle in pppKeTh (ke_2803C0.c:1432).
-D_005743F8	g_KeBornPtOriTimedPiRotZ	ps2	agent-review	high	double 3.141592654 (ROM), divisor that turns atan2 * 32768 into the angle units of rot[2] in KeBornPtOriTimed_Spawn (ke_2803C0.c:2291-2292).
-D_00574400	g_KeBornPtOriTimedPiRotX	ps2	agent-review	high	double 3.141592654 (ROM), the same divisor for rot[0] in KeBornPtOriTimed_Spawn (ke_2803C0.c:2299-2300).
+D_005743E8	g_pppKeThAnglePi	ps2	agent-review	high	double 3.141592654 (ROM), first factor of sub->angle = h54 * pi * (pi/180) in pppKeTh (keTrail.c:1430).
+D_005743F0	g_pppKeThAngleDegToRad	ps2	agent-review	high	double 0.0174532925222 = 3.141592654/180 (ROM), second factor of sub->angle in pppKeTh (keTrail.c:1432).
+D_005743F8	g_KeBornPtOriTimedPiRotZ	ps2	agent-review	high	double 3.141592654 (ROM), divisor that turns atan2 * 32768 into the angle units of rot[2] in KeBornPtOriTimed_Spawn (keTrail.c:2291-2292).
+D_00574400	g_KeBornPtOriTimedPiRotX	ps2	agent-review	high	double 3.141592654 (ROM), the same divisor for rot[0] in KeBornPtOriTimed_Spawn (keTrail.c:2299-2300).
 D_00574408	g_KeDirAnglePiRotZ	ps2	agent-review	high	double 3.141592654 (ROM), divisor that turns atan2 * 32768 into the angle units of angles[2] in KeDirAngle_Step (ppp_2856F0.c:147-148).
 D_00574410	g_KeDirAnglePiRotX	ps2	agent-review	high	double 3.141592654 (ROM), the same divisor for angles[0] in KeDirAngle_Step (ppp_2856F0.c:155-156).
 D_005744A8	g_pppKeHitChkPxBMinTime	ps2	agent-review	high	float -0.0 (ROM), lower limit of the hit time ball.t along the displacement in pppKeHitChkPxB; the upper limit is 1.0f (ppp_28B480.c:807).

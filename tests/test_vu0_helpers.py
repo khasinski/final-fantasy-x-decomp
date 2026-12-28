@@ -460,7 +460,7 @@ CASES.update({
                   "T_U(a2, 0x234) = T_U(a2, 0x224) = T_U(a2, 0x238) = T_U(a2, 0x228) = ~0u, T_U(a2, 0x23C) = T_U(a2, 0x22C) = 0)); "
                   "T_SEL(OP_MDC_BREAK_DRAW_PIECE(a1, a2, a3), if (vu0m_mdc_break_piece(a5, (MdcBreakPiece *)a1, a2 + 0x40, a4 + 0x30)) "
                   "{ T_U(a2, 0x204)++; T_U(a2, 0x208)++; T_U(a2, 0x244) += 0xA0; } T_U(a2, 0x200)++); T_GET(a0, a2, 0x204);"),
-    # particle/ke_2803C0
+    # particle/keTrail
     "KE_MAX_XY": ("p", "KE_MAX_XY(T_SEL(a0, (Vu0Vec *)a0));"),
     "KE_COPY_XYZ": call("KE_COPY_XYZ", "pp"),
     "KE_SCALE_XYZ": call("KE_SCALE_XYZ", "ppf"),

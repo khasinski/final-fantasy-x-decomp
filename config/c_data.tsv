@@ -471,11 +471,11 @@ game/particle/eiProg/ppp_268680	.data.ppp_fp	0x36f210	0x16a8	D_0036F210=0	D_0037
 game/particle/eiProg/ppp_268680	.data.fp_states	0x3708f0	0xc
 game/particle/eiProg/ppp_268680	.data.fp_kinds	0x370900	0x14
 game/particle/eiProg/ppp_291120	.data.ppp_full	0x370918	0x2698	D_00370918=0
-game/particle/ke_2803C0	.data.wobble	0x373000	0xc
-game/particle/ke_2803C0	.data.ke_strip_tags	0x373010	0x30
-game/particle/ke_2803C0	.data.ke_end_tag	0x373040	0x10
-game/particle/ke_2803C0	.data.ke_clut_steps	0x373060	0x20
-game/particle/ke_2803C0	.data.ke_clut_block	0x373080	0x20
+game/particle/keTrail	.data.wobble	0x373000	0xc
+game/particle/keTrail	.data.ke_strip_tags	0x373010	0x30
+game/particle/keTrail	.data.ke_end_tag	0x373040	0x10
+game/particle/keTrail	.data.ke_clut_steps	0x373060	0x20
+game/particle/keTrail	.data.ke_clut_block	0x373080	0x20
 game/particle/eiProg/ppp_28B480	.data.ke_translate_identity	0x3730a0	0x10
 game/op/op_main	.data.op_user_name	0x3730f8	0x1c
 game/op/opus	.data	0x373118	0x430

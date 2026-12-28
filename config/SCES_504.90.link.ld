@@ -310,29 +310,29 @@ SECTIONS
         build/src/game/particle/eiProg/ppp_266F10.c.o(.text)
         build/src/game/particle/eiProg/ppp_268680.c.o(.text)
         build/src/game/particle/eiProg/ppp_26A9A8.c.o(.text)
-        build/src/game/particle/particle_26AC38.c.o(.text)
-        build/src/game/particle/particle_26B218.c.o(.text)
+        build/src/game/particle/pppKey.c.o(.text)
+        build/src/game/particle/pppPoint.c.o(.text)
         build/src/game/particle/eiProg/ppp_26BDE0.c.o(.text)
-        build/src/game/particle/particle_26CCE0.c.o(.text)
-        build/src/game/particle/particle_26DAD8.c.o(.text)
-        build/src/game/particle/particle_26F218.c.o(.text)
-        build/src/game/particle/particle_26FBF8.c.o(.text)
-        build/src/game/particle/particle_270220.c.o(.text)
+        build/src/game/particle/pppDraw.c.o(.text)
+        build/src/game/particle/pppRand.c.o(.text)
+        build/src/game/particle/pppRand4.c.o(.text)
+        build/src/game/particle/pppSRand.c.o(.text)
+        build/src/game/particle/pppSRandShort.c.o(.text)
         build/src/game/particle/eiProg/pppYanagi.c.o(.text)
-        build/src/game/particle/particle_276E00.c.o(.text)
-        build/src/game/particle/particle_2781C8.c.o(.text)
-        build/src/game/particle/particle_278C40.c.o(.text)
-        build/src/game/particle/particle_279F40.c.o(.text)
-        build/src/game/particle/particle_27BC40.c.o(.text)
-        build/src/game/particle/particle_27ED88.c.o(.text)
-        build/src/game/particle/ke_27F2E8.c.o(.text)
-        build/src/game/particle/ke_2803C0.c.o(.text)
+        build/src/game/particle/pppCameraShape.c.o(.text)
+        build/src/game/particle/pppFpLight.c.o(.text)
+        build/src/game/particle/pppLoop.c.o(.text)
+        build/src/game/particle/pppMirror.c.o(.text)
+        build/src/game/particle/pppFieldShape.c.o(.text)
+        build/src/game/particle/pppFilter.c.o(.text)
+        build/src/game/particle/keLens.c.o(.text)
+        build/src/game/particle/keTrail.c.o(.text)
         build/src/game/particle/eiProg/ppp_2856F0.c.o(.text)
-        build/src/game/particle/particle_288570.c.o(.text)
+        build/src/game/particle/keShapeTrail.c.o(.text)
         build/src/game/particle/eiProg/ppp_289808.c.o(.text)
         build/src/game/particle/eiProg/ppp_28B480.c.o(.text)
-        build/src/game/particle/particle_28D740.c.o(.text)
-        build/src/game/particle/particle_28FDD8.c.o(.text)
+        build/src/game/particle/pppDrawEx.c.o(.text)
+        build/src/game/particle/pppShapeTail.c.o(.text)
         build/src/game/particle/eiProg/ppp_291120.c.o(.text)
         build/src/game/op/op_main.c.o(.text)
         build/src/game/op/opus.c.o(.text)
@@ -2742,24 +2742,24 @@ SECTIONS
         . = 0x372fb0 - 0x300500;
         build/build/cut/data.data_00372FB0.s.o(.data)
         . = 0x373000 - 0x300500;
-        build/src/game/particle/ke_2803C0.c.o(.data.wobble)
-        ASSERT(. == ADDR(.data) + 0x72b0c, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.wobble)");
+        build/src/game/particle/keTrail.c.o(.data.wobble)
+        ASSERT(. == ADDR(.data) + 0x72b0c, "Wrong size: build/src/game/particle/keTrail.c.o(.data.wobble)");
         . = 0x37300c - 0x300500;
         build/build/cut/data.data_0037300C.s.o(.data)
         . = 0x373010 - 0x300500;
-        build/src/game/particle/ke_2803C0.c.o(.data.ke_strip_tags)
-        ASSERT(. == ADDR(.data) + 0x72b40, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_strip_tags)");
+        build/src/game/particle/keTrail.c.o(.data.ke_strip_tags)
+        ASSERT(. == ADDR(.data) + 0x72b40, "Wrong size: build/src/game/particle/keTrail.c.o(.data.ke_strip_tags)");
         . = 0x373040 - 0x300500;
-        build/src/game/particle/ke_2803C0.c.o(.data.ke_end_tag)
-        ASSERT(. == ADDR(.data) + 0x72b50, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_end_tag)");
+        build/src/game/particle/keTrail.c.o(.data.ke_end_tag)
+        ASSERT(. == ADDR(.data) + 0x72b50, "Wrong size: build/src/game/particle/keTrail.c.o(.data.ke_end_tag)");
         . = 0x373050 - 0x300500;
         build/build/cut/data.data_00373050.s.o(.data)
         . = 0x373060 - 0x300500;
-        build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_steps)
-        ASSERT(. == ADDR(.data) + 0x72b80, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_steps)");
+        build/src/game/particle/keTrail.c.o(.data.ke_clut_steps)
+        ASSERT(. == ADDR(.data) + 0x72b80, "Wrong size: build/src/game/particle/keTrail.c.o(.data.ke_clut_steps)");
         . = 0x373080 - 0x300500;
-        build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_block)
-        ASSERT(. == ADDR(.data) + 0x72ba0, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_block)");
+        build/src/game/particle/keTrail.c.o(.data.ke_clut_block)
+        ASSERT(. == ADDR(.data) + 0x72ba0, "Wrong size: build/src/game/particle/keTrail.c.o(.data.ke_clut_block)");
         . = 0x3730a0 - 0x300500;
         build/src/game/particle/eiProg/ppp_28B480.c.o(.data.ke_translate_identity)
         ASSERT(. == ADDR(.data) + 0x72bb0, "Wrong size: build/src/game/particle/eiProg/ppp_28B480.c.o(.data.ke_translate_identity)");
@@ -4120,7 +4120,7 @@ SECTIONS
         g_pppKeThAngleDegToRad = . + 0x8;
         g_KeBornPtOriTimedPiRotZ = . + 0x10;
         g_KeBornPtOriTimedPiRotX = . + 0x18;
-        build/src/game/particle/ke_2803C0.c.o(.rodata)
+        build/src/game/particle/keTrail.c.o(.rodata)
         . = 0x574408 - 0x568f00;
         g_KeDirAnglePiRotZ = . + 0x0;
         g_KeDirAnglePiRotX = . + 0x8;

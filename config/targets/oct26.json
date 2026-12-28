@@ -1009,11 +1009,11 @@
       "start": "0x267978",
       "size": "0x290"
     },
-    "game/particle/particle_26AC38": {
+    "game/particle/pppKey": {
       "start": "0x267c08",
       "size": "0x5dc"
     },
-    "game/particle/particle_26B218": {
+    "game/particle/pppPoint": {
       "start": "0x2681e8",
       "size": "0xbc8"
     },
@@ -1021,23 +1021,23 @@
       "start": "0x268db0",
       "size": "0xefc"
     },
-    "game/particle/particle_26CCE0": {
+    "game/particle/pppDraw": {
       "start": "0x269cb0",
       "size": "0xdf4"
     },
-    "game/particle/particle_26DAD8": {
+    "game/particle/pppRand": {
       "start": "0x26aaa8",
       "size": "0x1740"
     },
-    "game/particle/particle_26F218": {
+    "game/particle/pppRand4": {
       "start": "0x26c1e8",
       "size": "0x9dc"
     },
-    "game/particle/particle_26FBF8": {
+    "game/particle/pppSRand": {
       "start": "0x26cbc8",
       "size": "0x628"
     },
-    "game/particle/particle_270220": {
+    "game/particle/pppSRandShort": {
       "start": "0x26d1f0",
       "size": "0x998"
     },
@@ -1049,35 +1049,35 @@
         "0x557bf0"
       ]
     },
-    "game/particle/particle_276E00": {
+    "game/particle/pppCameraShape": {
       "start": "0x273dd0",
       "size": "0x13c8"
     },
-    "game/particle/particle_2781C8": {
+    "game/particle/pppFpLight": {
       "start": "0x275198",
       "size": "0xa74"
     },
-    "game/particle/particle_278C40": {
+    "game/particle/pppLoop": {
       "start": "0x275c10",
       "size": "0x1300"
     },
-    "game/particle/particle_279F40": {
+    "game/particle/pppMirror": {
       "start": "0x276f10",
       "size": "0x1d00"
     },
-    "game/particle/particle_27BC40": {
+    "game/particle/pppFieldShape": {
       "start": "0x278c10",
       "size": "0x3148"
     },
-    "game/particle/particle_27ED88": {
+    "game/particle/pppFilter": {
       "start": "0x27bd58",
       "size": "0x55c"
     },
-    "game/particle/ke_27F2E8": {
+    "game/particle/keLens": {
       "start": "0x27c2b8",
       "size": "0x10d4"
     },
-    "game/particle/ke_2803C0": {
+    "game/particle/keTrail": {
       "start": "0x27d390",
       "size": "0x532c",
       "rodata": "0x557c08"
@@ -1087,7 +1087,7 @@
       "size": "0x2e80",
       "rodata": "0x557c28"
     },
-    "game/particle/particle_288570": {
+    "game/particle/keShapeTrail": {
       "start": "0x285540",
       "size": "0x1298"
     },
@@ -1100,11 +1100,11 @@
       "size": "0x22c0",
       "rodata": "0x557cc8"
     },
-    "game/particle/particle_28D740": {
+    "game/particle/pppDrawEx": {
       "start": "0x28a710",
       "size": "0x2698"
     },
-    "game/particle/particle_28FDD8": {
+    "game/particle/pppShapeTail": {
       "start": "0x28cda8",
       "size": "0x1348"
     },
