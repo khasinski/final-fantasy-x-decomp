@@ -129,6 +129,11 @@ def cut(path, base, ranges):
     cursor = first
     for (lo, hi), (_, name) in zip(ranges, out):
         res, label, open_labels = lines[:first], [], set()
+        if lo % 4:
+            # MIPS gas otherwise aligns .word and .short against offset
+            # zero in this fragment, even when the final VA is aligned.
+            res.append(".align 0")
+        first_address = True
         # Ranges are sorted. Scan the large split once, retaining labels
         # only when the directive they precede belongs to this fragment.
         while cursor < len(lines):
@@ -139,11 +144,12 @@ def cut(path, base, ranges):
                 if address >= hi:
                     break
                 if lo <= address:
-                    if lo % 8 and any(x.startswith(".align") for x in label):
+                    if (first_address and address > lo) or (lo % 8 and any(x.startswith(".align") for x in label)):
                         # The assembler aligns relative to the fragment start.
                         # Restore the original padding before the next symbol.
                         res.append(f".org {address - lo:#x}")
                         label = [x for x in label if not x.startswith(".align")]
+                    first_address = False
                     res += label + [l]
                     open_labels.update(x.split()[1] for x in label if x.startswith("dlabel"))
                 label = []
