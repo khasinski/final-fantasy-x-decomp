@@ -918,4 +918,7 @@ int g_MsChrModelIds[18] PAL_DATA("ms_chr_models") = {
     0x3001, 0x3002, 0x3003, 0x3004, 0x3006,
     0x3007, 0x3008, 0x3009, 0x300a, 0x300b,
 };
+
+/* MsBtlGetItemMem allocates the 31 window records on the heap. */
+BtlPlyWin *btl_ply_win PAL_DATA("ms_player_windows") = 0;
 #endif

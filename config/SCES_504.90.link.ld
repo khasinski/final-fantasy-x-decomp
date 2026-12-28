@@ -1446,7 +1446,10 @@ SECTIONS
         build/src/game/battle/ms_1B89D8.c.o(.data.ms_chr_models)
         ASSERT(. == ADDR(.data) + 0x18fc0, "Wrong size: build/src/game/battle/ms_1B89D8.c.o(.data.ms_chr_models)");
         . = 0x3194c0 - 0x300500;
-        build/build/cut/data.data_003194C0.s.o(.data)
+        build/src/game/battle/ms_1B89D8.c.o(.data.ms_player_windows)
+        ASSERT(. == ADDR(.data) + 0x18fc4, "Wrong size: build/src/game/battle/ms_1B89D8.c.o(.data.ms_player_windows)");
+        . = 0x3194c4 - 0x300500;
+        build/build/cut/data.data_003194C4.s.o(.data)
         . = 0x3194d0 - 0x300500;
         g_SaveAbilityMap = . + 0x21ec;
         g_SaveWalkMap = . + 0x350c;
