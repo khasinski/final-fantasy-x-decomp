@@ -318,3 +318,12 @@ void rcdtTm2ClutAlphaToPs2(void *clut) {
 s32 func_0019FBF8(void) {
     return -1;
 }
+
+#ifndef FFX_PARTIAL_EE
+#include "ffx/gs_psm.h"
+
+/* rcdtTm2GetPsm indexes the TIM2 image types starting at one. */
+int g_RcdtTm2PsmTable[5] PAL_DATA("rcdt_tm2_psm") = {
+    SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8,
+};
+#endif
