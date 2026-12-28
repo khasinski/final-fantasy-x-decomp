@@ -243,7 +243,7 @@ def build_svg():
     y0 = 216
     svg.append(f'<rect x="32" y="{y0}" width="{W-64}" height="568" rx="8" fill="{CARD}" stroke="{BORDER}"/>')
     svg.append(f'<text x="48" y="{y0+28}" class="h2">1. Main ELF .text Memory Map (0x00100000 – 0x0030049C, 64 KB per row)</text>')
-    svg.append(f'<text x="48" y="{y0+46}" class="small muted">Every colored block is drawn at its exact byte address and length. Hover any block in a browser to see function name, address, and size.</text>')
+    svg.append(f'<text x="48" y="{y0+46}" class="small muted">Hover over a block for its first function, address and size. The first block of each unit also shows its source path.</text>')
 
     map_x = 122
     map_y = y0 + 62
@@ -268,8 +268,12 @@ def build_svg():
         top_subs = ", ".join(k for k, _ in row_subs[r].most_common(2))
         svg.append(f'<text x="{map_x + map_w + 10}" y="{ry + 10}" class="tiny mono muted">{html.escape(top_subs)}</text>')
 
-    # Draw functions (merge tiny adjacent same-status functions < 32 B? No, only ~11k rects, or merge contiguous same-status runs for ultra-fast SVG rendering!)
-    # Let's merge contiguous runs of same status within each row EXCEPT keep open/policy tooltips crisp, or merge runs within same (row, status, subsys) so SVG stays < 250 KB and super snappy!
+    # Keep unit starts visible even when two adjacent runs have the same color.
+    starts = {}
+    for start, end, unit in units:
+        if start < end:
+            path = Path("src", unit + ".c")
+            starts[start] = path if (ROOT / path).is_file() else path.with_suffix(".S")
     runs = []
     for addr, size, name, status, sub in items:
         cur_a = addr
@@ -280,7 +284,8 @@ def build_svg():
                 break
             row_end = TEXT_START + (r + 1) * ROW_BYTES
             chunk = min(rem, row_end - cur_a)
-            if runs and runs[-1][0] == r and runs[-1][3] == status and runs[-1][4] == sub and runs[-1][1] + runs[-1][2] == cur_a:
+            if (runs and cur_a not in starts and runs[-1][0] == r and runs[-1][3] == status
+                    and runs[-1][4] == sub and runs[-1][1] + runs[-1][2] == cur_a):
                 runs[-1][2] += chunk
                 runs[-1][5] += 1
                 if len(runs[-1][6]) < 3:
@@ -297,6 +302,8 @@ def build_svg():
         rw = max(0.8, (sz / ROW_BYTES) * map_w)
         label = names[0] if cnt == 1 else f"{names[0]} (+{cnt-1} more)"
         tip = f"{label} | {sub} | 0x{a:06X} ({sz:,} B) | {status.upper()}"
+        if a in starts:
+            tip += f" | {starts[a]}"
         svg.append(f'<rect x="{rx:.2f}" y="{ry}" width="{rw:.2f}" height="{row_h}" fill="{col_map[status]}"><title>{html.escape(tip)}</title></rect>')
 
     # SECTION 2: Subsystem Breakdown (Left) + 584 Overlays Grid (Right)
