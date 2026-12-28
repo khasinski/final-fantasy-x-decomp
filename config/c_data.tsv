@@ -71,6 +71,10 @@ game/battle/ms_1B89D8	.data.ms_chr_models	0x319478	0x48
 game/battle/ms_1C0C98	.data.btl_accuracy	0x31fa08	0x9
 game/battle/ms_1CE8E0	.data.btl_status	0x31fa18	0x34
 game/battle/ms_1CE8E0	.data.btl_effects	0x31fa50	0x120	D_0031FA50=0	g_StatusTable2=0x38
+game/battle/ms_1D8078	.data.btl_number_label3	0x31fb70	0x2
+game/battle/ms_1D8078	.data.btl_number_label4	0x31fb78	0x2
+game/battle/ms_1D8078	.data.btl_number_label1	0x31fb80	0x2
+game/battle/ms_1D8078	.data.btl_number_label5	0x31fb88	0x2
 game/battle/ms_1D8078	.data.btl_number_frames	0x31fb90	0x60
 game/battle/ms_1E4CD0	.data.atel7	0x3200a8	0x1270
 game/battle/battle_1EF4E8	.data.atel9	0x321318	0x10

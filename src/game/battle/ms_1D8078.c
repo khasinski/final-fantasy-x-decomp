@@ -404,6 +404,12 @@ int MsNumberPut(int character, int index, int glyph, int x, int y, int width, in
 }
 
 #ifndef FFX_PARTIAL_EE
+/* MsNumberRegist walks a zero-terminated glyph list for each label. */
+s8 g_BtlNumberLabelKind3[] PAL_DATA("btl_number_label3") = { 0x3b, 0 };
+s8 g_BtlNumberLabelKind4[] PAL_DATA("btl_number_label4") = { 0x3c, 0 };
+s8 g_BtlNumberLabelKind1[] PAL_DATA("btl_number_label1") = { 0x3a, 0 };
+s8 g_BtlNumberLabelKind5[] PAL_DATA("btl_number_label5") = { 0x3d, 0 };
+
 /* X offset, upward displacement and alpha for successive frames of one
  * glyph. MsNumberDrawProcess applies the fade-out separately. */
 NumAnimEntry g_BtlNumberFrames[32] PAL_DATA("btl_number_frames") = {
