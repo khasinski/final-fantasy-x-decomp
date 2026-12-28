@@ -954,6 +954,17 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x73320, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.opus_callbacks)");
         . = 0x373820 - 0x300500;
         build/build/cut/data.data_00373820.s.o(.data)
+        . = 0x566344 - 0x300500;
+        build/src/sdk/libpad/libpad.c.o(.data.pad_debug)
+        ASSERT(. == ADDR(.data) + 0x265e48, "Wrong size: build/src/sdk/libpad/libpad.c.o(.data.pad_debug)");
+        . = 0x566348 - 0x300500;
+        build/src/sdk/libpad/libpad.c.o(.data.pad_state_names)
+        ASSERT(. == ADDR(.data) + 0x265e68, "Wrong size: build/src/sdk/libpad/libpad.c.o(.data.pad_state_names)");
+        . = 0x566368 - 0x300500;
+        build/src/sdk/libpad/libpad.c.o(.data.pad_request_names)
+        ASSERT(. == ADDR(.data) + 0x265e78, "Wrong size: build/src/sdk/libpad/libpad.c.o(.data.pad_request_names)");
+        . = 0x566378 - 0x300500;
+        build/build/cut/data.data_00566378.s.o(.data)
         . = 0x56638c - 0x300500;
         build/src/sdk/libmc/libmc.c.o(.data.mc_sema)
         ASSERT(. == ADDR(.data) + 0x265e90, "Wrong size: build/src/sdk/libmc/libmc.c.o(.data.mc_sema)");

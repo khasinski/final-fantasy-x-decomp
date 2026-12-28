@@ -682,3 +682,18 @@ int scePadSetWarningLevel(int a)
     return g_PadRpcBuf.slot;
 }
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* String conversions use the state and request numbers as direct indices.
+ * Device states with no diagnostic share the library's empty string. */
+extern char D_00576B30[], D_00576B18[], D_00576B10[], D_00576B08[], D_00576B00[];
+extern char D_00576B50[], D_00576B48[], D_00576B40[];
+int g_ScePadDebugFlag PAL_DATA("pad_debug") = 1;
+char *g_ScePadStateStrTable[8] PAL_DATA("pad_state_names") = {
+    D_00576B30, &g_ScePadEmptyStr, D_00576B18, &g_ScePadEmptyStr,
+    &g_ScePadEmptyStr, D_00576B10, D_00576B08, D_00576B00
+};
+char *g_ScePadReqStrTable[4] PAL_DATA("pad_request_names") = {
+    D_00576B50, D_00576B48, D_00576B40, 0
+};
+#endif
