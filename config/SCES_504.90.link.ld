@@ -591,7 +591,8 @@ SECTIONS
         build/src/game/main/sg_106440.c.o(.data.sg_light_dir1)
         ASSERT(. == ADDR(.data) + 0x30e0, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_dir1)");
         . = 0x3035e0 - 0x300500;
-        build/build/cut/data.data_003035E0.s.o(.data)
+        build/src/game/main/sg_106440.c.o(.data.sg_light_dir2)
+        ASSERT(. == ADDR(.data) + 0x30f0, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_dir2)");
         . = 0x3035f0 - 0x300500;
         build/src/game/main/sg_106440.c.o(.data.sg_light_color0)
         ASSERT(. == ADDR(.data) + 0x3100, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color0)");
@@ -616,6 +617,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x3144, "Wrong size: build/src/game/chr/ch_1074A8.c.o(.data.chr_mouth_talk)");
         . = 0x303644 - 0x300500;
         build/build/cut/data.data_00303644.s.o(.data)
+        . = 0x303650 - 0x300500;
+        build/src/game/main/sg_106440.c.o(.data.sg_light_color_matrix)
+        ASSERT(. == ADDR(.data) + 0x3190, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color_matrix)");
+        . = 0x303690 - 0x300500;
+        build/build/cut/data.data_00303690.s.o(.data)
         . = 0x303698 - 0x300500;
         build/src/game/chr/ch_10AD70.c.o(.data.chr_bound_positions)
         ASSERT(. == ADDR(.data) + 0x319e, "Wrong size: build/src/game/chr/ch_10AD70.c.o(.data.chr_bound_positions)");

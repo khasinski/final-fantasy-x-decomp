@@ -9,12 +9,14 @@ game/main/sg_1041C8	.data.sg_registers	0x303558	0x50
 game/chr/ch_104718	.data.chr_motion_groups	0x3035a8	0x9
 game/main/sg_106440	.data.sg_light_dir0	0x3035c0	0x10
 game/main/sg_106440	.data.sg_light_dir1	0x3035d0	0x10
+game/main/sg_106440	.data.sg_light_dir2	0x3035e0	0x10
 game/main/sg_106440	.data.sg_light_color0	0x3035f0	0x10
 game/main/sg_106440	.data.sg_light_color1	0x303600	0x10
 game/main/sg_106440	.data.sg_light_color2	0x303610	0x10
 game/main/sg_106440	.data.sg_light_ambient	0x303620	0x10
 game/chr/ch_1074A8	.data.chr_mouth_threshold	0x303638	0x2
 game/chr/ch_1074A8	.data.chr_mouth_talk	0x303640	0x4
+game/main/sg_106440	.data.sg_light_color_matrix	0x303650	0x40
 game/chr/ch_10AD70	.data.chr_bound_positions	0x303698	0x6
 game/chr/ch_10AD70	.data.chr_cloth_enabled	0x3036a4	0x1
 game/chr/chr_10EA50	.data.chr_effect_linear	0x303714	0x4
