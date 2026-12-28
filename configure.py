@@ -116,12 +116,24 @@ def cut(path, base, ranges):
     lines = preserve_words(open(path).read()).split("\n")
     first = next(i for i, l in enumerate(lines) if l.startswith((".org", "nonmatching")))
     os.makedirs("build/cut", exist_ok=True)
+    cursor = first
     for (lo, hi), (_, name) in zip(ranges, out):
         res, label, open_labels = lines[:first], [], set()
-        for l in lines[first:]:
+        # Ranges are sorted. Scan the large split once, retaining labels
+        # only when the directive they precede belongs to this fragment.
+        while cursor < len(lines):
+            l = lines[cursor]
             m = ADDR.search(l)
             if m:
-                if lo <= int(m[1], 16) < hi:
+                address = int(m[1], 16)
+                if address >= hi:
+                    break
+                if lo <= address:
+                    if lo % 8 and any(x.startswith(".align") for x in label):
+                        # The assembler aligns relative to the fragment start.
+                        # Restore the original padding before the next symbol.
+                        res.append(f".org {address - lo:#x}")
+                        label = [x for x in label if not x.startswith(".align")]
                     res += label + [l]
                     open_labels.update(x.split()[1] for x in label if x.startswith("dlabel"))
                 label = []
@@ -134,7 +146,10 @@ def cut(path, base, ranges):
                 offset = int(l.split()[1], 16) + base - lo
                 if 0 <= offset < hi - lo:
                     res.append(f".org {offset:#x}")
-        open(name, "w").write("\n".join(res) + "\n")
+            cursor += 1
+        content = "\n".join(res) + "\n"
+        if not os.path.exists(name) or open(name).read() != content:
+            open(name, "w").write(content)
     return out
 
 
@@ -157,10 +172,29 @@ DATA_START, DATA_END = 0x300500, 0x568F00
 
 
 def data_objs():
-    rest, inside = around(".data", DATA_START, DATA_END)
-    parts = [(a, f"build/{f}.o") for a, f in cut("asm/data/data.data.s", DATA_START, rest)]
-    parts += [(a, f"build/{SOURCE[u]}.o") for a, u in inside]
-    return "\n".join(f"        . = {a:#x} - {DATA_START:#x};\n        {o}(.data)" for a, o in sorted(parts))
+    rest, parts, seen = [], {}, set()
+    start = DATA_START
+    for unit, section, addr, size in OWNED_SECTIONS:
+        if section == ".rodata":
+            continue
+        if (not re.fullmatch(r"\.data(?:\.\w+)?", section) or (unit, section) in seen
+                or addr < start or size <= 0 or addr + size > DATA_END):
+            raise ValueError(f"Invalid PAL data placement: {unit} {section} {addr:#x} {size:#x}")
+        seen.add((unit, section))
+        if start < addr:
+            rest.append((start, addr))
+        start = addr + size
+        parts[addr] = (f"build/{SOURCE[unit]}.o({section})", size)
+    if start < DATA_END:
+        rest.append((start, DATA_END))
+    for addr, path in cut("asm/data/data.data.s", DATA_START, rest):
+        parts[addr] = (f"build/{path}.o(.data)", None)
+    lines = []
+    for addr, (obj, size) in sorted(parts.items()):
+        lines += [f"        . = {addr:#x} - {DATA_START:#x};", f"        {obj}"]
+        if size:
+            lines.append(f'        ASSERT(. == ADDR(.data) + {addr + size - DATA_START:#x}, "Wrong size: {obj}");')
+    return "\n".join(lines)
 
 
 def rodata_input(address, obj):

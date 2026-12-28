@@ -555,16 +555,21 @@ SECTIONS
         build/build/cut/data.data_00300500.s.o(.data)
         . = 0x373118 - 0x300500;
         build/src/game/op/opus_294CD8.c.o(.data)
+        ASSERT(. == ADDR(.data) + 0x73048, "Wrong size: build/src/game/op/opus_294CD8.c.o(.data)");
         . = 0x373548 - 0x300500;
         build/build/cut/data.data_00373548.s.o(.data)
         . = 0x567eb8 - 0x300500;
         build/src/sdk/newlib/libc/reent/impure.c.o(.data)
+        ASSERT(. == ADDR(.data) + 0x267ca8, "Wrong size: build/src/sdk/newlib/libc/reent/impure.c.o(.data)");
         . = 0x5681a8 - 0x300500;
         build/src/sdk/newlib/libc/stdlib/mallocr.c.o(.data)
+        ASSERT(. == ADDR(.data) + 0x268100, "Wrong size: build/src/sdk/newlib/libc/stdlib/mallocr.c.o(.data)");
         . = 0x568600 - 0x300500;
         build/src/sdk/newlib/libc/stdlib/environ.c.o(.data)
+        ASSERT(. == ADDR(.data) + 0x268108, "Wrong size: build/src/sdk/newlib/libc/stdlib/environ.c.o(.data)");
         . = 0x568608 - 0x300500;
         build/src/sdk/newlib/libc/locale/locale.c.o(.data)
+        ASSERT(. == ADDR(.data) + 0x268120, "Wrong size: build/src/sdk/newlib/libc/locale/locale.c.o(.data)");
         . = 0x568620 - 0x300500;
         build/build/cut/data.data_00568620.s.o(.data)
         g_CdHddAvailable = g_CdMediaNameDvdFile + 9;
