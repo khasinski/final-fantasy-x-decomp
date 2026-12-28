@@ -1,195 +1,241 @@
-# PAL shiftability study
+# PAL shiftability and first-scene test
 
-Measured on SCES-504.90 from `1dc4b44a2`. Adding 256 bytes after startup links and
-boots into EE code. **The first failure is in IOP initialization, before the
-first scene.** Correcting one flag gets through six module loads and exposes a
-second stale flag in CD initialization. Every PAL group 0x11 effect would need
-new resident references, even after fixing startup.
+**The control and all three shifted SCES-504.90 images reached an active
+first scene with advancing frames in PCSX2.** The matching PAL ELF remains
+byte-identical. This tests early resident execution with the original PAL
+disc. The disc still contains battle effects with fixed resident calls.
 
 ## Reproduce
 
-Use the normal PAL prerequisites and the existing `ffx-decomp` image. The full
-study also needs the registered `baserom/group11.zip`. Run from the repo root.
+Use the usual PAL build inputs and the existing `ffx-decomp` image. The
+first command also runs the stock build and the resident address audit.
+The emulator command is optional and separate. It requires an installed
+macOS PCSX2, a local BIOS and the original PAL ISO.
 
 ```sh
-make build
+make shift-pal
 cmp baserom/SCES_504.90 build/targets/pal/ee.elf
-make shift-study
 cmp baserom/SCES_504.90 build/shift/control.packed.elf
-cmp baserom/SCES_504.90 build/targets/pal/ee.elf
-shasum -a 256 baserom/SCES_504.90 build/targets/pal/ee.elf build/shift/*.packed.elf
-python3 -B -m unittest discover -s tests -p test_shiftability.py
-docker run --network none --rm -v "$PWD":/work ffx-decomp python3 -B -m unittest discover -s tests
+python3 -B -m tools.shift_boot --bios "$BIOS" --iso "$ISO" --seconds 40
 ```
 
-`make shift-pal` runs the stock PAL build and just the link experiments.
-`make shift-study` includes that target and recompiles the overlays in a
-temporary directory. Neither command starts an emulator. The stock build
-does not depend on either target. All new outputs live under ignored
-`build/shift/`. No replacement disc or game assets are distributed.
+The measured emulator was PCSX2 2.8.2 with an SCPH-39001 BIOS. The test
+creates one temporary `-datapath` per image and copies the BIOS and matching
+NVM/MEC files there. Cards, cheats, patches, HostFS and audio output are
+disabled. It runs `-batch -nogui -nofullscreen -fastboot -elf` with the
+packed executable and original ISO. It checks the SHA-256 recorded at link
+time and requires the log to confirm execution of that exact override at
+`0x100008`. Only the test's own process is stopped. No install or ISO
+modification is needed.
 
-* `summary.json` contains totals. `absolute.tsv` covers every original global
-  ABS name. `relocs.tsv` lists all 84,859 retained resident relocation sites,
-  including those outside the address scan. An empty name denotes a section
-  symbol.
-* `words.tsv`, `text.tsv` and `gp.tsv` give original storage or instruction
-  addresses and decoded results. `overlays.tsv` uses the PAL file index and
-  byte offset in the decompressed file. It distinguishes the symbol base
-  from the encoded jump destination. All addresses are hexadecimal.
-* Each link has an inspectable script, map and unstripped ELF. Use the
-  **packed** files for PCSX2. The deliberately inconsistent GP control
-  stops at the unstripped ELF.
+[The test](../tools/shift_boot.py) reads two 32-bit game variables
+through read-only PINE requests every two seconds (local slot 29462 by
+default). Each run must have three consecutive samples with
+`g_TkSceneActive == 1` and strictly increasing `g_SgFrameCount`. The
+addresses come from each link. [TkSetupScene](../src/game/tk/tklib.c)
+sets the flag after event setup. [Sg_MainLoop](../src/game/main/sg_11A538.c)
+increments the counter after VSync and before swapping buffers. Audio or
+a running VSync interrupt alone cannot pass the test.
 
-## Experiment and checks
+## Measured runs
 
-`tools/shift_pal.py` derives a script from the generated PAL script and checks
-each edit occurs exactly once. It replaces the fixed restart before libgraph
-with the original 12-byte gap after sqrtf, then aligns five output sections to
-128 bytes. Existing relative placements inside the sections stay intact.
-The new function at `0x1000c8` immediately follows crt0. It returns 1 and
-is never called. Its eight bytes plus 248 bytes of padding exceed the 96-byte
-gap after linked text and preserve alignment. The entry stays `0x100008`.
+Selected consecutive samples from the 40-second runs follow. Times are
+seconds since process launch. Each listed frame had the active flag set.
+Addresses are the scene flag followed by the frame counter.
 
-The test moves everything from the insertion onward by exactly `0x100`.
-The original starts of data, rodata, VU packets, lit4, sbss and bss are
-`0x300500`, `0x568f00`, `0x578e00`, `0x57c680`, `0x57cb80` and `0x57cc00`.
-The packed BSS end moves from `0x7953e8` to `0x7954e8`. The loader layout
-comes from `tools.ee_elf.pack` with the increased text size. This tests one
-uniform shift. Arbitrary changes inside units, other alignment boundaries
-and independent BSS growth still need separate tests.
+* **Control** (`0x580e4c`, `0x307f2c`) reached frames
+  17, 67, 117, 167 at 22.48, 24.48, 26.49, 28.49 s.
+* **+256 bytes** (`0x580f4c`, `0x30802c`) reached frames
+  18, 68, 118, 168 at 18.47, 20.47, 22.47, 24.47 s.
+* **+320 bytes** (`0x580f4c`, `0x30802c`) reached frames
+  43, 93, 143, 193 at 22.47, 24.48, 26.48, 28.49 s.
+* **+8,192 bytes** (`0x582e4c`, `0x309f2c`) reached frames
+  5, 53, 103, 153 at 18.57, 20.58, 22.58, 24.59 s.
 
-The retail, normal and no-insertion control files all contain 4,731,160 bytes.
-Both comparisons passed. SHA-256 digests for the packed images follow.
+All four reached frame 361 and showed an inactive flag there.
+The +8,192 run later sampled active at frame 411 at 40.62 s. The test
+does not identify the content of that later interval.
 
-* Retail / normal / control — `ea9e5039403d98aef21fb9158196b84e39a286b45400693014f5e3bceff94089`
-* Shifted, 4,731,416 bytes — `3ebdb1d1ecf3f6b4c617811c9cec700bba5362b1766ddbad507761d82fcddebc`
-* Shifted with the PC flag rebound, 4,731,416 bytes — `33335d9d257635ce16b2462d28580e236a8d8c325ff53f64415c4355ee7b1d7f`
+The first diagnostic series also passed with a 32-second observation
+window. Boot latency varied during concurrent builds. Use these samples only
+as execution checkpoints. No input, save/load, subsequent
+scene or battle was required. No claim is made about rendered pixel
+accuracy, a playable full game or real hardware.
 
-The five synthetic shift tests passed. The first container suite skipped
-27 tests. To include the effect-script fixtures, I expanded the registered
-bundle into a previously absent test directory for the two verbose runs.
+## Link design
 
-```sh
-python3 -B - <<'PY'
-from pathlib import Path
-from tools.overlay_disc import read_bundle
-out = Path("build/overlay-audit")
-out.mkdir()
-for number, data in read_bundle(Path("baserom/group11.zip")):
-    (out / f"overlay-group11-file{9044 + number:05}.bin").write_bytes(data)
-PY
-python3 -B -m unittest discover -s tests -v
-docker run --network none --rm -v "$PWD":/work ffx-decomp python3 -B -m unittest discover -s tests -v
-make build
-cmp baserom/SCES_504.90 build/targets/pal/ee.elf
-```
+The normal build still places the PAL output sections at retail addresses.
+The alias, initializer and MFIFO changes are part of that build. The separate
+[link experiment](../tools/shift_pal.py) changes section placement, keeps the
+12-byte gap after sqrtf, and inserts an uncalled eight-byte return function
+plus padding at `0x1000c8`, after crt0. The entry and four startup globals
+stay fixed. The zero-growth link must match both the registered retail
+digest and the normal packed ELF.
 
-The host passed 177 and skipped 14. Docker passed 171 and skipped 20.
-Comparing test identifiers confirmed all 191 passed in at least one
-environment. The final normal build and comparison also passed.
+* **256 bytes.** Text after startup and all later loaded sections move by
+  `0x100`. The data base moves from `0x300500` to `0x300600`.
+* **320 bytes.** The early text moves by `0x140`. The
+  [256-aligned font](../src/game/yi/yi_17A600.c) after yiPrintf moves
+  from `0x17a600` to `0x17a700`. Its gap shrinks from 192 to 128 bytes.
+  The rest of the text and data move by `0x100`. A uniform-delta model
+  failed the section-size check here.
+* **8,192 bytes.** All post-startup addresses move by `0x2000`. The
+  frame count moves from `0x307f2c` to `0x309f2c`. At original sites
+  `0x1038b8` and `0x1038bc`, the high and low fields change from
+  `0x30 / 0x7f2c` to `0x31 / 0x9f2c`. The signed low half requires a
+  carry. Actual changed HI16 fields number 243, 243 and 2,115 respectively.
 
-## Resident references
+Each shifted link checks all global symbol movements, 34,728 R_MIPS_26
+fields, 10,719 R_MIPS_32 fields, the GP and BSS boundaries, load section
+sizes and padding. It also checks **all 16,313 HI16 fields** against
+their LO16 in relocation order, including cases with several highs for
+one low. It rejects any other change to initialized non-text sections.
+It does not assume all data belongs to source or that any arbitrary growth
+inside an object is safe.
 
-The scan includes the old interval `0x1000c8..0x7953e8`, including the
-one-past address used for the heap. It compares each site with the same
-site after movement. A value can stay unchanged because it is a scalar.
-Conversely, an automatically generated relocation can change a scalar by
-mistake. Counts below describe overlapping views of the same bytes and
-should not be added across inventories.
+## Fixes and evidence
 
-### Symbols, direct jumps and GP
+The stage 3 baseline at `2a4c8fefc` had 514 global ABS symbols. Excluding
+GP, 389 fell in the moving interval through the one-past BSS boundary.
+The new normal link has **124 ABS names among 22,417 globals**. All 124
+are outside this interval. In the 256-byte link, 22,289 globals moved.
+The address catalogues remain available to the other release linkers.
 
-* The normal link has 514 global ABS symbols. The experiment makes `_gp`
-  relative to lit4. Of the 513 remaining fixed names, 20 fall in text,
-  369 in later storage or at the end and 124 outside the scan. Of the
-  389 in range, 273 have direct relocation evidence at 3,680 sites
-  (1,503 HI16, 2,174 LO16, two R_MIPS_32 and one R_MIPS_26).
-  The remaining 116 names have no such use. Alias names can denote one
-  object. Check the backing section before changing any constant.
-* Comparing section-defined globals between the two experimental links
-  finds 21,899 moved as expected, including the new GP binding, and four
-  fixed startup symbols. A fixed ABS name can still shadow a moving label.
-  For example, `g_SgFrameCount` stays at `0x307f2c` while `D_00307F2C`
-  moves to `0x30802c`.
-* Of 34,728 R_MIPS_26 sites, 34,558 direct jumps target the scan range.
-  34,557 move. The one stale call at `0x2f19fc` in `_strtod_r` still calls
-  ABS `__fixdfdi` at `0x300350`. Its body `func_00300350` is now at
-  `0x300450`. The other 170 sites target addresses outside the sweep.
-* Startup loads `g_GpValue`. With fixed linker GP `0x584670` and runtime
-  GP `0x584770`, all 214 R_MIPS_LITERAL accesses overshoot by 256 bytes.
-  At `0x100b64` the old target is `0x57c680`, the negative control reads
-  `0x57c880` and the corrected link reads `0x57c780`. Defining GP as
-  lit4 start plus `0x7ff0` agrees with startup and packed reginfo. Three
-  unrelocated GP uses in the envelope routines already move correctly
-  with the register. All 217 effective addresses pass this experiment.
+1. **Startup and IOP.** In stage 3 the shifted image retried module loads
+   in TkSg_IOPInit at `0x2d9748`. The old PC flag address `0x576479`
+   yielded `0x6f` instead of zero at `0x576579`. Correcting only that flag
+   loaded six modules, then CdEnvInit read `0x1d` at `0x30ddfd` instead of
+   zero at `0x30defd`. The stack held return `0x164bec` from movie_err
+   (assertion line `0x6b5`). The normal link now uses the split CD and
+   IOP byte fields and places the PC flag immediately after its adjacent
+   video mode format. No emulator-specific flag override remains.
+2. **SDK and memory.** [The linker template](../config/SCES_504.90.link.ld.in)
+   uses `D_0057CC00` for the argument buffer. The RPC client follows
+   the 512-byte `g_LoadFileBuf`. Its version word and trailing SDK storage
+   move together. The NOLOAD section now extends to the actual packed
+   end, which supplies both `g_EeBssEnd` and the initializer of
+   `g_SbrkCurrentPtr` at `0x568634`. Under +256 that initializer moves
+   from `0x7953e8` to `0x7954e8`. Link GP equals lit4 start plus
+   `0x7ff0`, matching crt0 and reginfo. All 217 GP uses move correctly.
+   Deliberately pinning linker GP breaks all 214 literal relocations.
+3. **Owners.** An intermediate build got past CdEnvInit and stalled with
+   disc read errors during TkInitSoundData. Replacing the 76 used numeric
+   name fallbacks with the original split labels allowed the first scene
+   to progress. This group test does not isolate a single failing alias.
+   The frame counter uses `D_00307F2C`. Menu subfields, projection work,
+   compiler literals and interior function labels now use their owning
+   objects. The previously stale call at `0x2f19fc` in _strtod_r follows
+   `__fixdfdi = func_00300350`.
+4. **MFIFO.** [Sg_MFIFOInitState](../src/game/main/sg_10DE98.c) writes
+   `g_SgMfifoSide` and `g_SgMfifoFullWaits` directly. Two empty compiler
+   barriers with memory operands keep the original schedule. The compiler
+   emits HI16/LO16 for both stores, including the delay slot. No register
+   pins, per-release address defines or instruction rewriting are needed.
+  Under +256 the stores at original sites `0x10deb0` and `0x10debc` move
+  from `0x57eb30` and `0x57eb3c` to `0x57ec30` and `0x57ec3c`.
+   The DMA ring mask `0x1ffff0` remains a scalar.
+5. **Explicit fields.** A separate split label after the Atel name conversion
+   array exposes seven word pointers at `0x30bdb0..0x30bdc8`. They follow
+   the seven individual format strings, 24 bytes apart, starting at
+   `0x56b260` and descending to `0x56b1d0`. The
+   [manifest](../config/ee_data/pal_pointers.tsv) and the other editions'
+   recipes confirm the run. The first VU DMA REF points 16 bytes past
+   the packet start at `0x578e00`, per [vu_programs](../tools/verify_target.py). Its
+   address moves from `0x578e10` to `0x578f10` under +256. The remaining
+   packet bytes come from the VU assembler.
 
-### LUI and low operands
+## Data decisions and unresolved sites
 
-`tools/shift_audit.py` walks 11,625 nonempty resident STT_FUNC ranges.
-The 213 functions listed in `config/handwritten.txt` form the assembly
-group. The other 11,412 are C functions, including inline assembly.
-The scan tracks register writes and multiple uses of one high half,
-sign-extends arithmetic and memory displacements and zero-extends ORI.
-It compares reconstructed addresses at both links.
+A generated `.word` with a symbol can be an address guess made by the
+disassembler. [PAL field selection](../tools/pal_fields.py) only accepts
+such references in raw split data at documented pointer or non-null callback
+sites. For other guesses into the moving range, it retains the original
+scalar bytes from the split. It acts before assembly on generated inputs.
+Compiler-owned sections and assembly source are unaffected. The PAL match
+and the shifted data comparisons check both paths.
 
-* 18,315 pairs move (18,256 C and 59 assembly). 2,028 pairs stay fixed
-  with an ABS low relocation (2,024 C and four assembly). The four are
-  crt0 references to `g_EeArgs` and `g_EeBssEnd` for thread startup,
-  BSS clearing, heap initialization and argument handling.
-* 774 further unchanged C pairs have only the high relocation and 113
-  have neither. These are review candidates. Two confirmed raw stores
-  at `0x10deb0` and `0x10debc` in `Sg_MFIFOInitState` still use
-  `0x57eb30` and `0x57eb3c`. The fixed macros in
-  [sg_10DE98.c](../src/game/main/sg_10DE98.c) name exactly the two
-  variables whose other accesses now use `0x57ec30` and `0x57ec3c`.
-  The same file uses `0x1ffff0` as a DMA ring mask. Moving it would
-  corrupt arithmetic.
-* 993 highs have no matched in-range low use, including 93 raw highs.
-  736 LO16 sites do not appear in an in-range pair. The linear scan can
-  miss register copies, indexed bases and paths across control flow, or
-  associate mutually exclusive uses. The relocation inventory preserves
-  those sites independently. A high half alone cannot prove a pointer.
+* **9,526 words follow their destinations** under +256. The evidence
+  consists of 5,188 compiler switch entries, 670 newlib relocations
+  (256 data and 414 rodata), 2,918 callbacks shared with other target
+  manifests, 97 further PAL callback slots, 652 additional manifest
+  fields (388 function and 264 data pointers) and the VU REF. Overlaps
+  between manifests are counted once. All callback targets are checked
+  against the linked PAL function names. The templates originated in
+  pattern matching. Actual runtime use still needs testing.
+* **1,816 guessed relocations were removed.** This includes 1,815 that
+  previously changed under +256 and one formerly bound to an absolute
+  address. The latter, `0x52683c`, contains `0x5699ac`. Its surrounding
+  68-byte sequence is identical across all ten discs, including USA at
+  `0x50a93c` and JP at `0x4faa3c`, even where the apparent destination
+  is outside the character jump table. Preserve the word as data.
+  At `0x570dd8` a packed palette entry in `g_TOBtlBarPal` had become an
+  unaligned reference inside another object. At `0x568f0c` the bytes spell
+  the end of a format string. At `0x307e98` the split guessed
+  `D_00400010 + 3`. The unaligned value `0x400013` sits among small
+  constants. Keep it unchanged until a consumer establishes its use.
+* **8,133 unchanged in-range words** remain in the review inventory,
+  including the examples above. There are 7,657 in data, 390 in rodata
+  and 86 in VU packets. Another 13,008 possible aliases have high bytes
+  0x20, 0x30, 0x80 or 0xa0. These are deliberately broad numeric filters.
+  Neither total estimates the number of missing pointers.
+* The instruction scan covers 11,412 C functions and 213 assembly
+  functions. It tracks multiple uses of one high half, sign-extends
+  memory offsets and arithmetic immediates and zero-extends ORI.
+  34,558 direct jumps into the moving range and 20,345
+  reconstructed high/low pairs move. 774 pairs have only a high relocation
+  and 111 have neither half relocated. Their values stay fixed. There are
+  also 993 unpaired highs and 736 LO16 fields outside reconstructed pairs.
+  The linear scan can miss register copies, indexed bases and branches.
+  Preserve these candidates for review by consumer. A numeric match alone
+  cannot establish that an address is used.
 
-### Data and VU packets
+### Why the two instruction counts differ
 
-The word inventory checks each aligned 32-bit storage site in the packed
-initialized sections, including unaligned target values. These counts exclude
-the separate alias sweep.
+The linker checks each HI16 once. The linear instruction scan counts
+uses and can pair instructions on different branches. Of its 20,345
+relocated pairs, 20,297 name the same symbol at both sites. Those pairs
+reconstruct the expected address at all three shifts. Of the 48 with
+different symbols, four appear to fail only at +8,192. Inspecting the
+branches and delay slots explains all four. Addresses below are original.
 
-* **6,327 unchanged in-range words.** Data has 5,883 raw words and two
-  R_MIPS_32 relocations to ABS symbols. Rodata has 355 raw words, VU packets
-  have 87 and lit4 has none.
-* **Nine known stale fields** in that inventory have independent evidence.
-  Seven raw pointers at `0x30bdb0..0x30bdc8` refer to seven format strings
-  spaced 24 bytes apart, starting at `0x56b260` and descending to
-  `0x56b1d0`. The [PAL pointer manifest](../config/ee_data/pal_pointers.tsv)
-  and the other releases' data recipes describe the run. The same manifest
-  marks `g_SbrkCurrentPtr` at `0x568634`, whose initializer still refers to
-  ABS `D_7953E8`, the old heap boundary. The first VIF DMA REF address at
-  `0x578e04` still holds `0x578e10`. The packet rule in
-  [vu_programs](../tools/verify_target.py) requires the new payload at
-  `0x578f10`.
-* The other 6,318 hits need classification. The second ABS initializer at
-  `0x52683c` names `D_005699AC`, inside a jump table. A symbol alone
-  does not explain that use. At `0x568f0c`, the apparent pointer
-  `0x786574` is the trailing three letters and NUL of a format string.
-  Many VU instruction words are also in range. A separate, deliberately
-  permissive sweep found 13,008 possible aliases with prefixes 0x20, 0x30,
-  0x80 or 0xa0 in the top byte. Treat these as low-confidence candidates.
-* **11,332 moved words** comprise 5,675 in data and 5,657 in rodata.
-  Independent structure supports 8,750 of them. There are 5,188 code
-  destinations in compiler switch sections (`.rodata.cjt*` in the map),
-  2,918 non-null callback slots reused by other target manifests whose
-  original values match the named PAL functions, and 644 additional
-  manifest fields (388 function and 256 data pointers). Callback templates
-  originated in pattern matching, so cross-release reuse strengthens
-  the evidence without proving every runtime use.
-* The remaining 2,582 moved values need review for accidental relocation.
-  For example, the split emits `D_00400010 + 3` at `0x307e98`, changing
-  `0x400013` to `0x400113`. The unaligned value in a block of small
-  constants warrants checking its consumer before accepting that edit.
+* In `Sg_DrawSetEnvironmentInit`, the branch at `0x119160` skips
+  `0x1191dc`. The store at `0x119228` uses the high half from
+  `0x119158` for `g_SgClearIgnoreCount`.
+* In `MsGetSaveWindow`, the jump table entries at `0x56e568` and
+  `0x56e588` lead to loads at `0x1bdcec` and `0x1bdd08`. Both use
+  `btl_ply_win` from `0x1bd584`. The `btl` high at `0x1bdc8c`
+  belongs to a different case.
+* In `MenuWShop_SubWindow4Draw`, the branch at `0x239750` takes
+  `g_MenuWShopSubWindow1` from its delay slot at `0x239754` to
+  `0x239768`. The high at `0x239764` is on the other path.
 
-### Group 0x11 effects
+These are static checks. The boot test does not exercise each branch.
+
+### Local inventories
+
+`make shift-pal` writes these files under ignored `build/shift/`. The
+detailed site inventories compare the control with the 256-byte link.
+They use original virtual addresses. In the TSV results `stale` means
+numerically unchanged, including expected scalar values.
+
+* `links.json` records hashes, displacements, carry counts and runtime
+  addresses for all four images. `boot.json` is written only by the boot
+  test, with samples in elapsed seconds, scene flag, frame count order.
+* `resident.json` holds the audit totals. `words.tsv` lists individual
+  fields with old and new values and evidence. Select `candidate` and
+  `alias_candidate` in the last column for the unresolved inventory.
+* `text.tsv` includes the function and both instruction sites for each
+  pair. `gp.tsv` compares the original, deliberately broken and corrected
+  GP addressing. `relocs.tsv` lists every retained relocation independently
+  of the instruction scan. `absolute.tsv` contains all remaining ABS names.
+* Linker scripts, maps and unstripped ELFs support inspection. PCSX2 uses
+  only the packed images. The deliberately fixed-GP link has no packed
+  image. `make shift-study` additionally runs the existing effect audit.
+
+## Group 0x11 effects from the stage 3 audit
+
+The following measurements come from the +256 experiment at `2a4c8fefc`.
+This stage left effects and their loading paths untouched.
 
 The resident linker cannot update calls already encoded on disc.
 `tools.shift_audit` first uses the existing PAL placement verifier and checks
@@ -222,89 +268,51 @@ against verified bytes, rejecting conflicting rewrites of a shared site.
   compressed payloads and overlays outside group 0x11 still require
   separate discovery. No overlay was installed into the boot image.
 
-## Boot evidence
+## Verification and remaining work
 
-Used the installed PCSX2 2.8.2, existing SCPH-39001 BIOS and the original
-Europe/Australia ISO. Each trial had a separate data directory with setup
-complete, both memory cards disabled, patches, cheats and HostFS disabled,
-audio muted and timestamped EE/IOP logs enabled. Nothing was installed.
-With `case` set to `control`, `shifted` or `pc-flag`, `profile` pointing
-to the isolated data root (containing `PCSX2/`) and `iso` to the PAL disc,
-the launch command was equivalent to
+The stock PAL build, control link and nine other resident images matched
+their disc inputs. The PAL SHA-256 is
+`ea9e5039403d98aef21fb9158196b84e39a286b45400693014f5e3bceff94089`.
+All six distinct sound drivers matched across the ten discs. The
+[progress report](progress.json) tracks source and build provenance
+separately from these runtime tests.
 
 ```sh
-/Applications/PCSX2.app/Contents/MacOS/PCSX2 -datapath "$profile" \
-  -logfile "$profile/PCSX2/run.log" -batch -nogui -nofullscreen -fastboot \
-  -elf "$PWD/build/shift/$case.packed.elf" -- "$iso"
+make build
+make verify-targets
+make verify-targets-hasm
+make verify-targets-iop
+python3 -B tools/status.py --publish
+python3 -B tools/status.py --check
+python3 -B -m unittest discover -s tests -v
+docker run --network none --rm -v "$PWD":/work ffx-decomp python3 -B -m unittest discover -s tests -v
 ```
 
-The driver stopped each run after 32 seconds of wall time. Follow-up runs
-used read-only PINE Read32 requests on an isolated local slot (29462).
-For stack evidence, match candidate saved return addresses in
-`0x7ff000..0x7fffff` to the JAL instruction eight bytes earlier in the
-corresponding unstripped ELF. Repeated samples and branch inputs support
-the checkpoints below. Stack residue alone cannot identify a live PC.
+The final shared C change was also checked in a fresh container build
+with `python3 -B -m tools.targets verify-all` followed by
+`python3 -B -m tools.target_hasm verify-all`. After adding the HI16 check
+I repeated `python3 -B -m tools.shift_pal` in the build container and
+`python3 -B -m tools.shift_audit --resident-only` on the host. All four
+packed hashes still match the measured PCSX2 runs.
 
-1. **Control.** Entry at 0.91 s, six modules from disc, then the first
-   sound bank at 3.59 s. Sound loads continued through 30.06 s. A separate
-   run showed scene active, frame count 8 and vertical count 81 at the
-   third sample (about 11 s).
-2. **Shifted.** Entry at 1.94 s, HDD disabled at 2.02 s, then PCSX2
-   reported a timeout loop from `0x2d9748` to `0x2d9764` at 2.045 s.
-   No module load appeared in the remaining time. Saved returns include
-   `0x11afec` (TkSg_IOPInit), `0x2d97a4` (sceSifLoadModule) and
-   `0x2ffb90` (_lf_version). The module mask at `0x5662e8` was zero.
-   [TkSg_IOPInit](../src/game/tk/tk_2D9188.c) reads ABS `g_FFXPcFlag`
-   at `0x576479` as `0x6f` instead of zero at `0x576579`. This skips
-   the disc reboot path and selects host paths. The loader's cached
-   version at `0x795368` was zero, unlike the expected version at
-   `0x56872c`. With the alternate version also different, the
-   [SDK check](../src/sdk/libkernl/libkernl_2FF270.c) predicts a
-   `-0x10004` return before copying the filename. The error code is
-   inferred from the branch conditions. No actual host open was observed.
-3. **PC flag only.** Rebinding that single symbol to `.rodata + 0xd579`
-   changes 17 bytes versus the shifted packed ELF. SIO2MAN, PADMAN,
-   MCMAN, MCSERV, LIBSD and IOPSOUND loaded from disc by 2.20 s, the
-   pad was configured at 2.47 s and the module mask was `0x0c3c`.
-   The EE reached TkInit → TkInitStartMap → sa_cd_callback_init →
-   [CdEnvInit](../src/game/libmscd.c). Its check of `g_CdSaFileReadInit`
-   reads `0x1d` at the old `0x30ddfd` instead of zero at `0x30defd`.
-   The JAL at `0x164be4` calls `movie_err` with source line `0x6b5`.
-   Repeated reads at EE stack address `0x7ffc00` gave return address
-   `0x164bec`, and `0x7ffbf0` held `0x1578c0` from its print call.
-   Scene-active and frame count stayed zero at about 5, 8 and 11 s.
-   No sound bank load followed in the 32-second log. Neither shifted
-   image demonstrated a completed frame, title screen or gameplay.
+The two test runs together passed all 196 tests. The host skipped 14
+and Docker skipped 20, with no shared skips. The audit tests used
+the local PAL `group11.zip` unpacked into `build/overlay-audit/` in
+disc order, starting at `overlay-group11-file09044.bin`.
 
-## Order of work
+The [reporting guide](REPORTING.md) documents `make progress` for the
+combined rebuild. The separate PAL experiment never supplies inputs to the
+matching pipeline.
 
-1. **Keep the zero-growth gate.** Compare against retail on every change.
-   Add growth probes before and after libgraph and near section boundaries,
-   with deltas that cross low-half carry and alignment boundaries. Check
-   linker addresses, packed headers, runtime GP and VU packet targets.
-2. **Make startup state section-relative.** Bind the BSS end and arguments,
-   heap initializer, PC and CD flags, frame count and SDK aliases to their
-   backing objects or explicit boundary symbols. Audit the RPC storage
-   together. For example, fixed `D_795340` now overlaps the 512-byte
-   `g_LoadFileBuf` at `0x795240..0x79543f`. A successful module load
-   does not establish that the buffer is safe. Retest the two failure
-   points and require a progressing scene and frame counter.
-3. **Fix proven references and protect scalars.** Resolve the libgcc
-   alias, the MFIFO stores, the seven string fields and the VU REF.
-   Record pointer and non-pointer decisions by owner and offset. Trace
-   consumers of the 2,582 suspicious moved words as well as unchanged
-   candidates. Use the other releases to test whether a field follows
-   the same object. Include negative checks for masks, strings and packets.
-4. **Build a resident export map for overlays.** Start with the 578 direct
-   destinations and all named HI/LO users. Preserve addends, duplicate
-   placements, per-effect local bindings and signed carries. Rebuild each
-   effect with both maps and require zero differences for the old map.
-   For the new one, verify agreement at every overlapping site, keep local
-   targets fixed and investigate uncovered pairs and indirect dispatch.
-   Decide how to load rebuilt group 0x11 files before claiming a playable
-   result. The ELF override alone leaves the original disc calls intact.
-5. **Expand runtime coverage.** Exercise scene transitions, movies, menus,
-   battle effects and returns from overlays with multiple layouts. A
-   successful first scene cannot validate infrequently used callbacks or
-   packed resource references. Other releases and real hardware remain
-   outside this PAL study.
+1. Keep the four-image check and add probes within other units. Resolve
+   ambiguous data by tracing actual reads, particularly indirect calls
+   and packed resources. Test new alignment boundaries and independent
+   data growth.
+2. Relink group 0x11 against a resident export map before testing battle
+   effects. Recompute both halves, preserve shared object placements
+   and reject conflicting rewrites. Review the 1,086 uncovered high/low
+   candidates separately.
+3. Establish how rebuilt effects will be loaded, then test transitions,
+   movies, menus, battles and return paths. The original effect files
+   on disc still call the original addresses. A successful first scene
+   gives no coverage of those paths.
