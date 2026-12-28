@@ -414,7 +414,7 @@ segments:
       - [0x1deb48, c, sdk/libpad/libpad]
       - [0x1dfef0, c, sdk/libmc/libmc]
       - [0x1e16d0, c, sdk/libcdvd/libcdvd]
-      - [0x1e3220, c, sdk/libipu/libipu_2E2220]
+      - [0x1e3220, c, sdk/libipu/ipu]
       - [0x1e3830, c, sdk/newlib/libm/math/e_acos]
       - [0x1e3e00, c, sdk/newlib/libm/math/e_atan2]
       - [0x1e4138, c, sdk/newlib/libm/math/e_fmod]

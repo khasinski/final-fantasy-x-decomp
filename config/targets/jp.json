@@ -2133,7 +2133,7 @@
       "start": "0x2d1dd8",
       "size": "0x11f0"
     },
-    "sdk/libipu/libipu_2E2220": {
+    "sdk/libipu/ipu": {
       "start": "0x2d5f20",
       "size": "0x64c"
     },

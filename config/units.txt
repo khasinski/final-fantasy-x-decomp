@@ -382,7 +382,7 @@ game/platform/vu0_math	0x2dce38	0x2ddb48	tu	tu_351	low; ~FFXVu0InnerProduct
 sdk/libpad/libpad	0x2ddb48	0x2deef0	tu	tu_352	low; libpad
 sdk/libmc/libmc	0x2deef0	0x2e06d0	tu	tu_353	medium; libmc
 sdk/libcdvd/libcdvd	0x2e06d0	0x2e2220	tu	tu_354	medium; libcdvd
-sdk/libipu/libipu_2E2220	0x2e2220	0x2e2830	tu	tu_355	medium; unk_2E2220; split at 0x2e2830: library split: 0x2E2220-0x2E2830 is libipu (IPU registers, IPU DMA channels), 0x2E2830 starts the fdlibm double math (calls fp-bit, 0x7FF00000 masks)
+sdk/libipu/ipu	0x2e2220	0x2e2830	tu	tu_355	medium; unk_2E2220; split at 0x2e2830: library split: 0x2E2220-0x2E2830 is libipu (IPU registers, IPU DMA channels), 0x2E2830 starts the fdlibm double math (calls fp-bit, 0x7FF00000 masks)
 sdk/newlib/libm/math/e_acos	0x2e2830	0x2e2e00	tu	newlib	newlib e_acos.c
 sdk/newlib/libm/math/e_atan2	0x2e2e00	0x2e3138	tu	newlib	newlib e_atan2.c
 sdk/newlib/libm/math/e_fmod	0x2e3138	0x2e3528	tu	newlib	newlib e_fmod.c

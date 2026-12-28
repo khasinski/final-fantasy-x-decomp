@@ -10899,11 +10899,11 @@
 0x002E1FB8	func_002E1FB8	sceCdBreak	func	sdk/libcdvd/libcdvd
 0x002E2070	func_002E2070	sceCdPowerOff	func	sdk/libcdvd/libcdvd
 0x002E2128	func_002E2128	sceCdReadClock	func	sdk/libcdvd/libcdvd
-0x002E2220	func_002E2220	setD3_CHCR	func	sdk/libipu/libipu_2E2220
-0x002E22F0	func_002E22F0	sceIpuStopDMA	func	sdk/libipu/libipu_2E2220
-0x002E23D8	func_002E23D8	sceIpuRestartDMA	func	sdk/libipu/libipu_2E2220
-0x002E2528	func_002E2528	sceIpuSync	func	sdk/libipu/libipu_2E2220
-0x002E25F8	func_002E25F8	sceIpuInit	func	sdk/libipu/libipu_2E2220
+0x002E2220	func_002E2220	setD3_CHCR	func	sdk/libipu/ipu
+0x002E22F0	func_002E22F0	sceIpuStopDMA	func	sdk/libipu/ipu
+0x002E23D8	func_002E23D8	sceIpuRestartDMA	func	sdk/libipu/ipu
+0x002E2528	func_002E2528	sceIpuSync	func	sdk/libipu/ipu
+0x002E25F8	func_002E25F8	sceIpuInit	func	sdk/libipu/ipu
 0x002E2830	func_002E2830	__ieee754_acos	func	sdk/newlib/libm/math/e_acos
 0x002E2E00	func_002E2E00	__ieee754_atan2	func	sdk/newlib/libm/math/e_atan2
 0x002E3138	func_002E3138	__ieee754_fmod	func	sdk/newlib/libm/math/e_fmod

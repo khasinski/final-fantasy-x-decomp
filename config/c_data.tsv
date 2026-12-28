@@ -584,8 +584,8 @@ sdk/libcdvd/libcdvd	.data.cd_ncmd_client	0x567590	0x28
 sdk/libcdvd/libcdvd	.data.cd_scmd_reply	0x5675c0	0x18
 sdk/libcdvd/libcdvd	.data.cd_mmode_word	0x567a00	0x4
 sdk/libcdvd/libcdvd	.data.cd_scmd_client	0x567e08	0x28
-sdk/libipu/libipu_2E2220	.data.ipu_quant	0x567e40	0x50
-sdk/libipu/libipu_2E2220	.data.ipu_vq	0x567e90	0x20
+sdk/libipu/ipu	.data.ipu_quant	0x567e40	0x50
+sdk/libipu/ipu	.data.ipu_vq	0x567e90	0x20
 game/platform/ffx_mode	.data.tk_language	0x567eb0	0x1
 game/platform/ffx_mode	.data.ffx_video_mode	0x567eb1	0x1	D_00567EB1=0
 sdk/libgcc/libgcc2	.data.crt_dtor_cursor	0x567eb4	0x4

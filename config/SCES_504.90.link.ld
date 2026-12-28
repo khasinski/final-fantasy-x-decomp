@@ -388,7 +388,7 @@ SECTIONS
         build/src/sdk/libpad/libpad.c.o(.text)
         build/src/sdk/libmc/libmc.c.o(.text)
         build/src/sdk/libcdvd/libcdvd.c.o(.text)
-        build/src/sdk/libipu/libipu_2E2220.c.o(.text)
+        build/src/sdk/libipu/ipu.c.o(.text)
         build/src/sdk/newlib/libm/math/e_acos.c.o(.text)
         build/src/sdk/newlib/libm/math/e_atan2.c.o(.text)
         build/src/sdk/newlib/libm/math/e_fmod.c.o(.text)
@@ -3213,11 +3213,11 @@ SECTIONS
         . = 0x567e30 - 0x300500;
         build/build/cut/data.data_00567E30.s.o(.data)
         . = 0x567e40 - 0x300500;
-        build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_quant)
-        ASSERT(. == ADDR(.data) + 0x267990, "Wrong size: build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_quant)");
+        build/src/sdk/libipu/ipu.c.o(.data.ipu_quant)
+        ASSERT(. == ADDR(.data) + 0x267990, "Wrong size: build/src/sdk/libipu/ipu.c.o(.data.ipu_quant)");
         . = 0x567e90 - 0x300500;
-        build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_vq)
-        ASSERT(. == ADDR(.data) + 0x2679b0, "Wrong size: build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_vq)");
+        build/src/sdk/libipu/ipu.c.o(.data.ipu_vq)
+        ASSERT(. == ADDR(.data) + 0x2679b0, "Wrong size: build/src/sdk/libipu/ipu.c.o(.data.ipu_vq)");
         . = 0x567eb0 - 0x300500;
         build/src/game/platform/ffx_mode.c.o(.data.tk_language)
         ASSERT(. == ADDR(.data) + 0x2679b1, "Wrong size: build/src/game/platform/ffx_mode.c.o(.data.tk_language)");

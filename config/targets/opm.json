@@ -956,7 +956,7 @@
       "start": "0x2e4870",
       "size": "0x1b50"
     },
-    "sdk/libipu/libipu_2E2220": {
+    "sdk/libipu/ipu": {
       "start": "0x2e63c0",
       "size": "0x610"
     },
