@@ -665,6 +665,12 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x25b28, "Wrong size: build/src/game/menu/tk/tk_234A30.c.o(.data.tk_config)");
         . = 0x326028 - 0x300500;
         build/build/cut/data.data_00326028.s.o(.data)
+        . = 0x326040 - 0x300500;
+        g_TkMenuWShopLinkDummy = . + 0x1c;
+        build/src/game/menu/tk/tk_237888.c.o(.data.tk_wshop)
+        ASSERT(. == ADDR(.data) + 0x25b60, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.tk_wshop)");
+        . = 0x326060 - 0x300500;
+        build/build/cut/data.data_00326060.s.o(.data)
         . = 0x327058 - 0x300500;
         build/src/game/sqs/decode.c.o(.data.atel13)
         ASSERT(. == ADDR(.data) + 0x26b68, "Wrong size: build/src/game/sqs/decode.c.o(.data.atel13)");

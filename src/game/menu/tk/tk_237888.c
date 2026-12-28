@@ -1429,3 +1429,14 @@ void TkMenuWShopDebugDraw(void)
     }
 #endif
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuWShopProcs __attribute__((section(".data.tk_wshop"))) = {
+    .update = (int (*)())TkMenuCtrlWShop,
+    .draw = (int (*)())TkMenuWShopDrawDebug,
+    .onRegister = (void (*)(V5Proc *, int))TkMenuWShopLoadLayout,
+    .activate = (void (*)(V5Proc *, int))TkMenuWShopActivate,
+    .sleep = (void (*)(V5Proc *))TkMenuWShopCloseAll,
+    .remove = (void (*)(V5Proc *))TkMenuWShopRemoveNop,
+};
+#endif
