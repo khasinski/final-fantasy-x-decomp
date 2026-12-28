@@ -63,7 +63,7 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x30d5e0	g_Ac3NullBlock	1792	1669	asset	game/movie/audio_15A560.c	0	null_ac3_data_ten copies a complete encoded 0x700-byte Ac3NullBlk five times. Preserve the audio asset.
 0x30dce0	g_MovieCdModeTable	8	1	table	game/movie/movie_cd.c	3	MovieGetCdModeTable returns one sceCdRMode with three u8 fields. Do not absorb the following five zeros.
 0x30dcf0	g_MovIntraQuantMatrix	64	64	table	game/movie/movie_str.c	64	MovReorderQuantMatrix reads a 64-byte MPEG intra quantization matrix through the scan permutation.
-0x30dd30	g_MovNonIntraQuantMatrix	64	64	table	game/movie/movie_str.c	64	MovReorderQuantMatrix reads a 64-byte non-intra quantization matrix with a uniform default weight.
+0x30dd30	g_MovNonIntraQuantMatrix	64	64	table	game/movie/movie_str.c	64	MovReorderQuantMatrix reads a 64-byte non-intra quantization matrix through the scan permutation.
 0x30dd70	g_MovZigzagScanTable	64	63	table	game/movie/movie_str.c	64	MovReorderQuantMatrix indexes the explicitly declared u8 zigzag order for 64 coefficients.
 0x30ddb0	g_MovAlternateScanTable	68	64	table	game/movie/movie_str.c	64	MovReorderQuantMatrix indexes the explicitly declared u8 alternate order for 64 coefficients. Exclude the last word.
 0x30de19	g_CdDefaultReadModeSpindle	7	1	table	game/libmscd.c	2	CdSetReadModeSpindle writes byte 1 of sceCdRMode g_CdDefaultReadMode at 0x30de18. Move all three bytes starting one byte before this span and preserve the spindle alias, only two fall inside.
@@ -254,7 +254,7 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x36e958	g_TkLegendAbilitySetsChr13	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 13 selects one of two rows of four u16 ability IDs.
 0x36e968	g_TkLegendAbilitySetsChr15	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 15 selects one of two rows of four u16 ability IDs.
 0x36e978	g_TkLegendAbilitySetsChr16	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 16 selects one of two rows of four u16 ability IDs.
-0x36e988	g_TkLegendAbilitySetsChr17	1896	485	table	game/menu/tk/tk_227C88.c	1888	TkSetLegendAbility case 17 owns 16 bytes. In game/atel/atel_12F740.c, func_00134EB0 and func_00134EE0 index separate int arrays at 0x36e998 and 0x36f0e0. The repeated three-word layout gives 155 and 1 groups, excluding alignment.
+0x36e988	g_TkLegendAbilitySetsChr17	1896	485	table	game/menu/tk/tk_227C88.c	1888	TkSetLegendAbility case 17 owns 16 bytes. In game/atel/atel_12F740.c, func_00134EB0 and func_00134EE0 index separate int arrays at 0x36e998 and 0x36f0e0. The estimate assumes complete triples. Only the indexed prefixes are proven.
 0x36f0f0	g_TkMenuItemSortOrder	232	225	table	game/menu/tk/tk_24B828.c	226	MenuItem_SortInventory consumes 112 u16 inventory IDs and a 0xffff terminator.
 0x36f1d8	g_TkMn2OverDriveTypeOrder	24	19	table	game/menu/tk/tk_224930.c	20	TkMn2BuildItemList reads 20 u8 indices for TK_LIST_OVERDRIVE_MODE.
 0x372fb0	-	68	18	unknown	-	0	Bytes after the last T6_PrOps resemble primitive strides and axis indices. No consumer proves the layout.
@@ -263,7 +263,7 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x373060	g_KeMdlClutSteps	32	32	table	game/particle/ke_2803C0.c	32	CLUT upload copies both ParticleClutSteps quadwords before walking the palette.
 0x373080	g_KeMdlClutBlockOfs	32	31	table	game/particle/ke_2803C0.c	32	CLUT write index masks by PARTICLE_CLUT_BLOCK - 1.
 0x3730a0	g_KeMatTranslateRowIdentity	64	14	table	game/particle/eiProg/ppp_28B480.c	16	Matrix translation copies one identity row. Three adjacent vectors have no established owner.
-0x3730f8	g_OpUserNameYonishi	32	7	table	game/op/op_2931B0.c	32	ops_init_work compares Sg_GetUserName with the terminated int spelling of the name.
+0x3730f8	g_OpUserNameYonishi	32	7	table	game/op/op_2931B0.c	32	ops_init_work compares seven int letters with Sg_GetUserName. The initial estimate includes a possible terminator. The loop does not read it.
 0x373554	g_OpEtEffLastKey	12	4	scalar	game/op/op_2967E8.c	4	Effect key comparison uses one signed int sentinel before unrelated zero space.
 0x373568	g_OpMapIndexCheckList	72	25	table	game/op/op_2967E8.c	72	The map scan uses 18 int IDs including repeats.
 0x3735b0	g_OpuVRevOffsetTable	208	54	table	game/op/opu/opu_29DC40.c	204	opu_v_rev vector offsets precede the two named 6 by 4 s32 operand scale arrays at 3735c0 and 373620.
