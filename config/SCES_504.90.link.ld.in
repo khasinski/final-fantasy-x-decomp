@@ -1,15 +1,15 @@
 /* Hand-written: splat's generated script groups by section type, but this ELF
    interleaves text/data/rodata/vutext/lit4 at fixed addresses. */
 INCLUDE build/pal_externals.ld
-INCLUDE config/undefined_funcs_auto.txt
-/* data inside .text that splat folds into padding: absolute aliases */
-func_0017A540 = 0x17A540;
 __fixdfdi = func_00300350;
 SECTIONS
 {
     . = 0x100000;
     .text : {
 @TEXT_OBJS@
+        /* Splat's interior code labels and the gap following yiPrintf. */
+@TEXT_ALIASES@
+        func_0017A540 = yiPrintf + 0x38;
     }
     . = 0x300500;
     .data : SUBALIGN(1) {
@@ -23,6 +23,7 @@ SECTIONS
     .rodata : SUBALIGN(1) {   /* every piece/table is placed by an explicit `. = ADDR` */
 @RODATA_OBJS@
         g_FFXPcFlag = g_FfxVideoModeFmt + 0x11;
+        D_00569642 = g_ChrVu1DrawModeTable + 2;
     }
     . = 0x578e00;
     .vutext : {
@@ -74,4 +75,3 @@ SECTIONS
 
 /* Existing data points inside the full 122-entry character jump table. */
 D_005699AC = 0x005699AC;
-

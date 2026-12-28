@@ -159,6 +159,18 @@ def data_objs():
     return "\n".join(f"        . = {a:#x} - {DATA_START:#x};\n        {o}(.data)" for a, o in sorted(parts))
 
 
+def rodata_input(address, obj):
+    lines = [f"        . = {address:#x} - 0x568f00;"]
+    unit = obj.removeprefix("build/src/").removesuffix(".c.o")
+    if unit in C_RODATA:
+        literal = C_RODATA[unit]
+        assert literal["address"] == address
+        for symbol, offset in literal["symbols"].items():
+            lines.append(f"        {APPLIED.get(symbol, symbol)} = . + {offset:#x};")
+    lines.append(f"        {obj}(.rodata)")
+    return "\n".join(lines)
+
+
 def rodata_objs():
     """.rodata in original order: blob pieces, and each jump table either from its INCLUDE_RODATA
     section (function still asm) or from the chunk's own .rodata (function is C: gcc emitted it)."""
@@ -172,7 +184,7 @@ def rodata_objs():
             parts = [(a, f"build/{SOURCE[u]}.o") for a, u in inside]
             if f[0] == "piece":
                 parts += [(a, f"build/{c}.o") for a, c in cut(f"asm/data/rodata/{f[1]}.s", int(f[2], 16), rest)]
-            out += [f"        . = {a:#x} - 0x568f00;\n        {o}(.rodata)" for a, o in sorted(parts)]
+            out += [rodata_input(a, o) for a, o in sorted(parts)]
             continue
         if f[0] == "piece":
             if f[1] in C_SKIP_PIECES:
@@ -180,7 +192,7 @@ def rodata_objs():
             if f[1] in C_PIECES:
                 unit, literal = C_PIECES[f[1]]
                 assert int(f[2], 16) == literal["address"]
-                out.append(f"        . = {f[2]} - 0x568f00;\n        build/src/{unit}.c.o(.rodata)")
+                out.append(rodata_input(literal["address"], f"build/src/{unit}.c.o"))
             else:
                 out.append(f"        . = {f[2]} - 0x568f00;\n        build/asm/data/rodata/{f[1]}.s.o(.rodata)")
             continue
@@ -202,11 +214,21 @@ APPLIED = {row["old"]: row["new"] for row in names}
 os.makedirs("build", exist_ok=True)
 # Keep the retail address catalogue for other releases. PAL already defines
 # the byte fields in the split, including CD, IOP and video state.
+text_aliases = []
+functions = [(name, int(addr, 0), int(size, 0)) for name, addr, size in
+             map(str.split, open("config/funcs.txt"))]
 with open("build/pal_externals.ld", "w") as external:
     for line in open("config/undefined_syms_auto.txt"):
         address = int(line.split()[2].rstrip(";"), 0)
-        if not (DATA_START <= address < DATA_END or address in (0x576479, 0x578e00, 0x579b00)
-                or 0x795340 <= address <= 0x7953e8):
+        if not DATA_START <= address <= 0x7953e8:
+            external.write(line)
+    for line in open("config/undefined_funcs_auto.txt"):
+        label, _, value = line.split()
+        address = int(value.rstrip(";"), 0)
+        if 0x100000 <= address < DATA_START:
+            owner, = [(name, start) for name, start, size in functions if start <= address < start + size]
+            text_aliases.append(f"        {label} = {owner[0]} + {address - owner[1]:#x};")
+        else:
             external.write(line)
 with open("build/pal_data.ld", "w") as data_symbols:
     for row in names:
@@ -215,11 +237,10 @@ with open("build/pal_data.ld", "w") as data_symbols:
 
 open("config/SCES_504.90.link.ld", "w").write(
     open("config/SCES_504.90.link.ld.in").read().replace("@TEXT_OBJS@", text_objs)
+    .replace("@TEXT_ALIASES@", "\n".join(text_aliases))
     .replace("@RODATA_OBJS@", rodata_objs())
     .replace("@DATA_OBJS@", data_objs())
-    .replace("@LIT4_OBJS@", lit4_objs()) + "\n" + "\n".join(
-        f"{APPLIED.get(symbol, symbol)} = {literal['address'] + offset:#x};"
-        for literal in C_RODATA.values() for symbol, offset in literal["symbols"].items()))
+    .replace("@LIT4_OBJS@", lit4_objs()))
 
 # compiler flags of a unit or, with a slash at the end, of a directory: "<unit> <flags...>" (a few objects were built with
 # other options)
@@ -315,7 +336,7 @@ for b in sorted(glob.glob("assets/*.bin")):
     o = f"build/{b}.o"; n.build(o, "as", wrap, implicit=[src_bin]); objs.append(o)
 
 n.build("build/SCES_504.90.elf", "ld", objs, implicit=["config/SCES_504.90.link.ld", "build/pal_data.ld",
-        "build/pal_externals.ld", "config/undefined_funcs_auto.txt"],
+        "build/pal_externals.ld"],
         variables={"map": "build/SCES_504.90.map"})
 n.build("build/SCES_504.90.rom", "rom", "build/SCES_504.90.elf")
 n.build("check", "check", "build/SCES_504.90.rom", implicit_outputs=[])

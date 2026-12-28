@@ -1,9 +1,6 @@
 /* Hand-written: splat's generated script groups by section type, but this ELF
    interleaves text/data/rodata/vutext/lit4 at fixed addresses. */
 INCLUDE build/pal_externals.ld
-INCLUDE config/undefined_funcs_auto.txt
-/* data inside .text that splat folds into padding: absolute aliases */
-func_0017A540 = 0x17A540;
 __fixdfdi = func_00300350;
 SECTIONS
 {
@@ -531,6 +528,26 @@ SECTIONS
         build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.text)
         build/src/sdk/libkernl/libkernl_2FF270.c.o(.text)
         build/src/sdk/libkernl/iopreset.c.o(.text)
+        /* Splat's interior code labels and the gap following yiPrintf. */
+        func_00123D60 = Sg_EnvelopeVtexWeight8 + 0x88;
+        func_00123E04 = Sg_EnvelopeVtexWeight8 + 0x12c;
+        func_001240F4 = Sg_EnvelopeNormWeight8 + 0x9c;
+        func_0012419C = Sg_EnvelopeNormWeight8 + 0x144;
+        func_00170C2C = SaMovAddMotionPrediction + 0x68;
+        func_0017103C = task_create_asm + 0x38;
+        func_00171228 = task_run_asm + 0x154;
+        func_0017142C = task_wait + 0xd0;
+        func_00255A18 = sa_meth01dec + 0x10;
+        func_00255B90 = sa_meth02dec + 0x10;
+        func_00255D10 = sa_meth01dec_split + 0x18;
+        func_00255EE0 = sa_meth02dec_split + 0x18;
+        func_00286E64 = pppRefract_BuildPackets + 0x524;
+        func_00286EF8 = pppRefract_BuildPackets + 0x5b8;
+        func_00286F8C = pppRefract_BuildPackets + 0x64c;
+        func_002DD1F8 = sceVu0RotMatrixZ + 0x30;
+        func_002DD2A0 = sceVu0RotMatrixX + 0x30;
+        func_002DD348 = sceVu0RotMatrixY + 0x30;
+        func_0017A540 = yiPrintf + 0x38;
     }
     . = 0x300500;
     .data : SUBALIGN(1) {
@@ -578,10 +595,12 @@ SECTIONS
         . = 0x569570 - 0x568f00;
         build/src/game/chr/ch_106DC8.c.o(.rodata.cjt0)
         . = 0x5695b8 - 0x568f00;
+        D_005695B8 = . + 0x0;
         build/src/game/chr/ch_1074A8.c.o(.rodata)
         . = 0x5695c0 - 0x568f00;
         build/asm/data/rodata/piece_005695C0.s.o(.rodata)
         . = 0x569610 - 0x568f00;
+        D_00569610 = . + 0x0;
         build/src/game/chr/ch_10AD70.c.o(.rodata)
         . = 0x569618 - 0x568f00;
         build/asm/data/rodata/piece_00569618.s.o(.rodata)
@@ -608,6 +627,7 @@ SECTIONS
         . = 0x569ce8 - 0x568f00;
         build/asm/data/rodata/piece_00569CE8.s.o(.rodata)
         . = 0x569fc8 - 0x568f00;
+        D_00569FC8 = . + 0x0;
         build/src/game/main/sg_1201B0.c.o(.rodata)
         . = 0x569fd0 - 0x568f00;
         build/asm/data/rodata/piece_00569FD0.s.o(.rodata)
@@ -762,12 +782,17 @@ SECTIONS
         . = 0x56c238 - 0x568f00;
         build/asm/data/rodata/piece_0056C238.s.o(.rodata)
         . = 0x56c320 - 0x568f00;
+        D_0056C320 = . + 0x0;
+        D_0056C330 = . + 0x10;
+        D_0056C334 = . + 0x14;
         build/src/game/yi/yirender_174FF8.c.o(.rodata)
         . = 0x56c338 - 0x568f00;
         build/asm/data/rodata/piece_0056C338.s.o(.rodata)
         . = 0x56c420 - 0x568f00;
         build/src/game/yi/yi_17A9C0.c.o(.rodata.cjt0)
         . = 0x56c448 - 0x568f00;
+        D_0056C448 = . + 0x0;
+        g_YiSwizzleWidthErrorMsg = . + 0x8;
         build/src/game/yi/yi_17A9C0.c.o(.rodata)
         . = 0x56c470 - 0x568f00;
         build/src/game/yi/yi_17A9C0.c.o(.rodata.cjt1)
@@ -804,12 +829,23 @@ SECTIONS
         . = 0x56d0a0 - 0x568f00;
         build/src/game/yi/yi_184EA0.c.o(.rodata.cjt2)
         . = 0x56d100 - 0x568f00;
+        D_0056D100 = . + 0x0;
+        D_0056D108 = . + 0x8;
+        D_0056D110 = . + 0x10;
         build/src/game/yi/yi_187260.c.o(.rodata)
         . = 0x56d120 - 0x568f00;
         build/src/game/yi/yi_187260.c.o(.rodata.cjt0)
         . = 0x56d140 - 0x568f00;
         build/asm/data/rodata/piece_0056D140.s.o(.rodata)
         . = 0x56d150 - 0x568f00;
+        D_0056D150 = . + 0x0;
+        D_0056D158 = . + 0x8;
+        D_0056D160 = . + 0x10;
+        D_0056D168 = . + 0x18;
+        D_0056D170 = . + 0x20;
+        D_0056D178 = . + 0x28;
+        D_0056D180 = . + 0x30;
+        D_0056D188 = . + 0x38;
         build/src/game/yi/yi_188D98.c.o(.rodata)
         . = 0x56d190 - 0x568f00;
         build/asm/data/rodata/piece_0056D190.s.o(.rodata)
@@ -828,6 +864,9 @@ SECTIONS
         . = 0x56d8d0 - 0x568f00;
         build/asm/data/rodata/piece_0056D8D0.s.o(.rodata)
         . = 0x56d9e0 - 0x568f00;
+        D_0056D9E0 = . + 0x0;
+        D_0056DA20 = . + 0x40;
+        D_0056DA40 = . + 0x60;
         build/src/game/rc/bg/rcbgGuide.c.o(.rodata)
         . = 0x56da48 - 0x568f00;
         build/asm/data/rodata/piece_0056DA48.s.o(.rodata)
@@ -848,6 +887,9 @@ SECTIONS
         . = 0x56dd88 - 0x568f00;
         build/asm/data/rodata/piece_0056DD88.s.o(.rodata)
         . = 0x56de08 - 0x568f00;
+        D_0056DE08 = . + 0x0;
+        D_0056DE10 = . + 0x8;
+        D_0056DE18 = . + 0x10;
         build/src/game/rc/rcef_1A21E0.c.o(.rodata)
         . = 0x56de20 - 0x568f00;
         build/asm/data/rodata/piece_0056DE20.s.o(.rodata)
@@ -862,6 +904,11 @@ SECTIONS
         . = 0x56df30 - 0x568f00;
         build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt3)
         . = 0x56df58 - 0x568f00;
+        D_0056DF58 = . + 0x0;
+        D_0056DF60 = . + 0x8;
+        D_0056DF68 = . + 0x10;
+        D_0056DF70 = . + 0x18;
+        D_0056DF78 = . + 0x20;
         build/src/game/battle/ms_1A56F8.c.o(.rodata)
         . = 0x56df80 - 0x568f00;
         build/asm/data/rodata/piece_0056DF80.s.o(.rodata)
@@ -944,12 +991,17 @@ SECTIONS
         . = 0x56ea20 - 0x568f00;
         build/src/game/battle/ms_1D00D8.c.o(.rodata.cjt0)
         . = 0x56ea98 - 0x568f00;
+        D_0056EA98 = . + 0x0;
         build/src/game/battle/ms_1D00D8.c.o(.rodata)
         . = 0x56eaa0 - 0x568f00;
         build/src/game/battle/ms_1D00D8.c.o(.rodata.cjt1)
         . = 0x56eac0 - 0x568f00;
         build/src/game/battle/ms_1D27C0.c.o(.rodata.cjt0)
         . = 0x56eaf8 - 0x568f00;
+        D_0056EAF8 = . + 0x0;
+        D_0056EB00 = . + 0x8;
+        D_0056EB08 = . + 0x10;
+        D_0056EB10 = . + 0x18;
         build/src/game/battle/ms_1D27C0.c.o(.rodata)
         . = 0x56eb20 - 0x568f00;
         build/src/game/battle/ms_1D27C0.c.o(.rodata.cjt1)
@@ -964,6 +1016,15 @@ SECTIONS
         . = 0x56f6a8 - 0x568f00;
         build/asm/data/rodata/piece_0056F6A8.s.o(.rodata)
         . = 0x56f6c0 - 0x568f00;
+        D_0056F6C0 = . + 0x0;
+        D_0056F6C8 = . + 0x8;
+        D_0056F6D0 = . + 0x10;
+        D_0056F6D8 = . + 0x18;
+        D_0056F6E0 = . + 0x20;
+        D_0056F6E8 = . + 0x28;
+        D_0056F6F0 = . + 0x30;
+        D_0056F6F8 = . + 0x38;
+        D_0056F700 = . + 0x40;
         build/src/game/battle/ms_1D8C28.c.o(.rodata)
         . = 0x56f710 - 0x568f00;
         build/asm/data/rodata/piece_0056F710.s.o(.rodata)
@@ -974,6 +1035,8 @@ SECTIONS
         . = 0x56f7b8 - 0x568f00;
         build/asm/data/rodata/piece_0056F7B8.s.o(.rodata)
         . = 0x56f7e8 - 0x568f00;
+        D_0056F7E8 = . + 0x0;
+        D_0056F7F0 = . + 0x8;
         build/src/game/battle/ms_1DFC50.c.o(.rodata)
         . = 0x56f7f8 - 0x568f00;
         build/asm/data/rodata/piece_0056F7F8.s.o(.rodata)
@@ -988,6 +1051,7 @@ SECTIONS
         . = 0x56f8d0 - 0x568f00;
         build/asm/data/rodata/piece_0056F8D0.s.o(.rodata)
         . = 0x56f8d8 - 0x568f00;
+        D_0056F8D8 = . + 0x0;
         build/src/game/battle/ms_1E2360.c.o(.rodata)
         . = 0x56f8e0 - 0x568f00;
         build/src/game/battle/ms_1E2360.c.o(.rodata.cjt0)
@@ -1104,6 +1168,8 @@ SECTIONS
         . = 0x571138 - 0x568f00;
         build/asm/data/rodata/piece_00571138.s.o(.rodata)
         . = 0x571168 - 0x568f00;
+        D_00571168 = . + 0x0;
+        D_00571170 = . + 0x8;
         build/src/game/menu/to/to_21D048.c.o(.rodata)
         . = 0x571178 - 0x568f00;
         build/asm/data/rodata/piece_00571178.s.o(.rodata)
@@ -1190,6 +1256,8 @@ SECTIONS
         . = 0x572340 - 0x568f00;
         build/src/game/menu/tk/tk_234A30.c.o(.rodata.cjt0)
         . = 0x572370 - 0x568f00;
+        g_TkMenuConfigSeqScene4 = . + 0x0;
+        g_TkMenuConfigSeqScene17 = . + 0x8;
         build/src/game/menu/tk/tk_234A30.c.o(.rodata)
         . = 0x572380 - 0x568f00;
         build/src/game/menu/menu_235C38.c.o(.rodata.cjt0)
@@ -1278,6 +1346,8 @@ SECTIONS
         . = 0x573a24 - 0x568f00;
         build/asm/data/rodata/piece_00573A24.s.o(.rodata)
         . = 0x573a28 - 0x568f00;
+        D_00573A28 = . + 0x0;
+        D_00573A30 = . + 0x8;
         build/src/game/abm/ei_260A70.c.o(.rodata)
         . = 0x573a40 - 0x568f00;
         build/src/game/abm/ei_260A70.c.o(.rodata.cjt0)
@@ -1326,12 +1396,19 @@ SECTIONS
         . = 0x5743d0 - 0x568f00;
         build/src/game/particle/eiProg/pppYanagi.c.o(.rodata.cjt1)
         . = 0x5743e8 - 0x568f00;
+        g_pppKeThAnglePi = . + 0x0;
+        g_pppKeThAngleDegToRad = . + 0x8;
+        g_KeBornPtOriTimedPiRotZ = . + 0x10;
+        g_KeBornPtOriTimedPiRotX = . + 0x18;
         build/src/game/particle/ke_2803C0.c.o(.rodata)
         . = 0x574408 - 0x568f00;
+        g_KeDirAnglePiRotZ = . + 0x0;
+        g_KeDirAnglePiRotX = . + 0x8;
         build/src/game/particle/eiProg/ppp_2856F0.c.o(.rodata)
         . = 0x574418 - 0x568f00;
         build/asm/data/rodata/piece_00574418.s.o(.rodata)
         . = 0x5744a8 - 0x568f00;
+        g_pppKeHitChkPxBMinTime = . + 0x0;
         build/src/game/particle/eiProg/ppp_28B480.c.o(.rodata)
         . = 0x5744b0 - 0x568f00;
         build/build/cut/piece_005744A8_005744B0.s.o(.rodata)
@@ -1378,12 +1455,15 @@ SECTIONS
         . = 0x575aa8 - 0x568f00;
         build/asm/data/rodata/piece_00575AA8.s.o(.rodata)
         . = 0x575b48 - 0x568f00;
+        g_OpSplineDrawStep = . + 0x0;
         build/src/game/op/op_2B33F8.c.o(.rodata)
         . = 0x575b50 - 0x568f00;
         build/asm/data/rodata/piece_00575B50.s.o(.rodata)
         . = 0x575ca0 - 0x568f00;
         build/src/game/op/op_2B4FF8.c.o(.rodata.cjt0)
         . = 0x575cb8 - 0x568f00;
+        g_RcAngle2DHalfPi = . + 0x0;
+        g_RcAngle2DQuadrantAngle = . + 0x8;
         build/src/game/op/op_2B4FF8.c.o(.rodata)
         . = 0x575cc8 - 0x568f00;
         build/asm/data/rodata/piece_00575CC8.s.o(.rodata)
@@ -1536,6 +1616,9 @@ SECTIONS
         . = 0x578af8 - 0x568f00;
         build/build/cut/piece_00578988_00578AF8.s.o(.rodata)
         . = 0x578ba8 - 0x568f00;
+        D_00578BA8 = . + 0x0;
+        D_00578BB0 = . + 0x8;
+        D_00578BB8 = . + 0x10;
         build/src/sdk/libkernl/tty_2F9318.c.o(.rodata)
         . = 0x578bc0 - 0x568f00;
         build/src/sdk/libkernl/tty_2F9318.c.o(.rodata.cjt0)
@@ -1544,6 +1627,7 @@ SECTIONS
         . = 0x578d58 - 0x568f00;
         build/asm/data/rodata/piece_00578D58.s.o(.rodata)
         g_FFXPcFlag = g_FfxVideoModeFmt + 0x11;
+        D_00569642 = g_ChrVu1DrawModeTable + 2;
     }
     . = 0x578e00;
     .vutext : {
@@ -1620,71 +1704,3 @@ SECTIONS
 
 /* Existing data points inside the full 122-entry character jump table. */
 D_005699AC = 0x005699AC;
-
-
-D_0056C448 = 0x56c448;
-g_YiSwizzleWidthErrorMsg = 0x56c450;
-g_TkMenuConfigSeqScene4 = 0x572370;
-g_TkMenuConfigSeqScene17 = 0x572378;
-D_0056EAF8 = 0x56eaf8;
-D_0056EB00 = 0x56eb00;
-D_0056EB08 = 0x56eb08;
-D_0056EB10 = 0x56eb10;
-D_0056DE08 = 0x56de08;
-D_0056DE10 = 0x56de10;
-D_0056DE18 = 0x56de18;
-D_0056DF58 = 0x56df58;
-D_0056DF60 = 0x56df60;
-D_0056DF68 = 0x56df68;
-D_0056DF70 = 0x56df70;
-D_0056DF78 = 0x56df78;
-D_0056F6C0 = 0x56f6c0;
-D_0056F6C8 = 0x56f6c8;
-D_0056F6D0 = 0x56f6d0;
-D_0056F6D8 = 0x56f6d8;
-D_0056F6E0 = 0x56f6e0;
-D_0056F6E8 = 0x56f6e8;
-D_0056F6F0 = 0x56f6f0;
-D_0056F6F8 = 0x56f6f8;
-D_0056F700 = 0x56f700;
-D_00569FC8 = 0x569fc8;
-D_0056EA98 = 0x56ea98;
-D_0056D100 = 0x56d100;
-D_0056D108 = 0x56d108;
-D_0056D110 = 0x56d110;
-D_005695B8 = 0x5695b8;
-D_00569610 = 0x569610;
-D_00571168 = 0x571168;
-D_00571170 = 0x571170;
-D_00578BA8 = 0x578ba8;
-D_00578BB0 = 0x578bb0;
-D_00578BB8 = 0x578bb8;
-D_00573A28 = 0x573a28;
-D_00573A30 = 0x573a30;
-D_0056D150 = 0x56d150;
-D_0056D158 = 0x56d158;
-D_0056D160 = 0x56d160;
-D_0056D168 = 0x56d168;
-D_0056D170 = 0x56d170;
-D_0056D178 = 0x56d178;
-D_0056D180 = 0x56d180;
-D_0056D188 = 0x56d188;
-D_0056D9E0 = 0x56d9e0;
-D_0056DA20 = 0x56da20;
-D_0056DA40 = 0x56da40;
-D_0056C320 = 0x56c320;
-D_0056C330 = 0x56c330;
-D_0056C334 = 0x56c334;
-D_0056F7E8 = 0x56f7e8;
-D_0056F7F0 = 0x56f7f0;
-D_0056F8D8 = 0x56f8d8;
-g_KeDirAnglePiRotZ = 0x574408;
-g_KeDirAnglePiRotX = 0x574410;
-g_pppKeHitChkPxBMinTime = 0x5744a8;
-g_pppKeThAnglePi = 0x5743e8;
-g_pppKeThAngleDegToRad = 0x5743f0;
-g_KeBornPtOriTimedPiRotZ = 0x5743f8;
-g_KeBornPtOriTimedPiRotX = 0x574400;
-g_OpSplineDrawStep = 0x575b48;
-g_RcAngle2DHalfPi = 0x575cb8;
-g_RcAngle2DQuadrantAngle = 0x575cc0;
