@@ -155,3 +155,21 @@ void sceIpuInit(void)
     while (*(volatile s32 *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* IPU input order, least significant byte first in each quadword. The
+ * intra matrix occupies four transfers. The non-intra matrix repeats
+ * the flat fifth row four times. */
+volatile u_long128 g_IpuIntraQuantMatrix[5] PAL_DATA("ipu_quant") = {
+    U128(1B1A181A16161616, 1616131013101008),
+    U128(1D2222221D1D1D1B, 1B1B1A1A1A1A1B1B),
+    U128(2223232526252222, 20201D1D1B1B1D1D),
+    U128(5345453A38382E2E, 3030282828262623),
+    U128(1010101010101010, 1010101010101010)
+};
+/* SETVQ receives eight 16-bit CLUT entries in each FIFO write. */
+u_long128 g_IpuVqClut[2] PAL_DATA("ipu_vq") = {
+    U128(1CE718C614A51084, 03E0084204210000),
+    U128(39CE7FFF35AD318C, 7C00294A2529001F)
+};
+#endif

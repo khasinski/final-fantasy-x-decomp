@@ -1859,6 +1859,12 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x265f10, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_init_bind)");
         . = 0x566410 - 0x300500;
         build/build/cut/data.data_00566410.s.o(.data)
+        . = 0x567e40 - 0x300500;
+        build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_quant)
+        ASSERT(. == ADDR(.data) + 0x267990, "Wrong size: build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_quant)");
+        . = 0x567e90 - 0x300500;
+        build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_vq)
+        ASSERT(. == ADDR(.data) + 0x2679b0, "Wrong size: build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_vq)");
         . = 0x567eb0 - 0x300500;
         build/src/game/platform/ffx_2D9730.c.o(.data.tk_language)
         ASSERT(. == ADDR(.data) + 0x2679b1, "Wrong size: build/src/game/platform/ffx_2D9730.c.o(.data.tk_language)");
