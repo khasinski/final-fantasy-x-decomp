@@ -563,3 +563,10 @@ void TOMakePktXYOffset(int x, int y)
     GIF_CUR()->ul64[1] = GS_REG_XYOFFSET_1;
     GIF_NEXT();
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Startup dimensions returned by TOGetScreenWH and the TOCtrlPkt kick guard. */
+s16 g_TOScreenWidth PAL_DATA("screen_w") = 512;
+s16 g_TOScreenHeight PAL_DATA("screen_h") = 416;
+s32 g_TOAddPktEnabled PAL_DATA("packet_enable") = 1;
+#endif

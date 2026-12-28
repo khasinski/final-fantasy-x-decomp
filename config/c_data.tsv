@@ -89,6 +89,9 @@ game/battle/ms_1E2360	.data.btl_tidus_limit_needs	0x320070	0x10
 game/battle/ms_1E2360	.data.btl_reel_commands	0x320080	0x22
 game/battle/ms_1E4CD0	.data.atel7	0x3200a8	0x1270
 game/battle/battle_1EF4E8	.data.atel9	0x321318	0x10
+game/menu/to/to_1EF910	.data.screen_w	0x323638	0x2
+game/menu/to/to_1EF910	.data.screen_h	0x32363a	0x2
+game/menu/to/to_1EF910	.data.packet_enable	0x32363c	0x4
 game/menu/to/to_2021E8	.data.messages	0x323648	0x90
 game/menu/to/to_208448	.data.windows	0x323710	0x138
 game/menu/to/to_209460	.data.message_frame	0x323848	0x60

@@ -928,6 +928,17 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x20e28, "Wrong size: build/src/game/battle/battle_1EF4E8.c.o(.data.atel9)");
         . = 0x321328 - 0x300500;
         build/build/cut/data.data_00321328.s.o(.data)
+        . = 0x323638 - 0x300500;
+        build/src/game/menu/to/to_1EF910.c.o(.data.screen_w)
+        ASSERT(. == ADDR(.data) + 0x2313a, "Wrong size: build/src/game/menu/to/to_1EF910.c.o(.data.screen_w)");
+        . = 0x32363a - 0x300500;
+        build/src/game/menu/to/to_1EF910.c.o(.data.screen_h)
+        ASSERT(. == ADDR(.data) + 0x2313c, "Wrong size: build/src/game/menu/to/to_1EF910.c.o(.data.screen_h)");
+        . = 0x32363c - 0x300500;
+        build/src/game/menu/to/to_1EF910.c.o(.data.packet_enable)
+        ASSERT(. == ADDR(.data) + 0x23140, "Wrong size: build/src/game/menu/to/to_1EF910.c.o(.data.packet_enable)");
+        . = 0x323640 - 0x300500;
+        build/build/cut/data.data_00323640.s.o(.data)
         . = 0x323648 - 0x300500;
         build/src/game/menu/to/to_2021E8.c.o(.data.messages)
         ASSERT(. == ADDR(.data) + 0x231d8, "Wrong size: build/src/game/menu/to/to_2021E8.c.o(.data.messages)");
