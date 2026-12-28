@@ -55,3 +55,16 @@ void MenuNameEntry_StopScenes(void) {
 
 void MenuNameEntry_RemoveNop(void) {
 }
+
+#ifndef FFX_PARTIAL_EE
+void MenuNameEntry_SleepWhenDone(void);
+
+V5Proc g_TkMenuNameEntryProcs __attribute__((section(".data.tk_name_entry"))) = {
+    .update = (int (*)())MenuNameEntry_SleepWhenDone,
+    .draw = (int (*)())MenuNameEntry_DrawEmptyPacket,
+    .onRegister = (void (*)(V5Proc *, int))MenuNameEntry_RegistNop,
+    .activate = (void (*)(V5Proc *, int))TkMenuOpenNameEntry,
+    .sleep = (void (*)(V5Proc *))MenuNameEntry_StopScenes,
+    .remove = (void (*)(V5Proc *))MenuNameEntry_RemoveNop,
+};
+#endif
