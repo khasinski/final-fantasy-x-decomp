@@ -101,3 +101,5 @@ sdk/libkernl/libkernl_2FBBE8	.data.fio_sema	0x568e7c	0x4
 sdk/libkernl/libkernl_2FBBE8	.data.fio_iob_sema	0x568e80	0x4
 sdk/libkernl/libkernl_2FBBE8	.data.fio_slots_sema	0x568e84	0x4
 sdk/libkernl/libkernl_2FBBE8	.data.fio_version	0x568e88	0x4
+sdk/libkernl/libkernl_2FF270	.data.load_file_bind	0x568e8c	0x4
+sdk/libkernl/libkernl_2FF270	.data.load_file_version	0x568e90	0x4

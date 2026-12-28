@@ -1035,7 +1035,13 @@ SECTIONS
         build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_version)
         ASSERT(. == ADDR(.data) + 0x26898c, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_version)");
         . = 0x568e8c - 0x300500;
-        build/build/cut/data.data_00568E8C.s.o(.data)
+        build/src/sdk/libkernl/libkernl_2FF270.c.o(.data.load_file_bind)
+        ASSERT(. == ADDR(.data) + 0x268990, "Wrong size: build/src/sdk/libkernl/libkernl_2FF270.c.o(.data.load_file_bind)");
+        . = 0x568e90 - 0x300500;
+        build/src/sdk/libkernl/libkernl_2FF270.c.o(.data.load_file_version)
+        ASSERT(. == ADDR(.data) + 0x268994, "Wrong size: build/src/sdk/libkernl/libkernl_2FF270.c.o(.data.load_file_version)");
+        . = 0x568e94 - 0x300500;
+        build/build/cut/data.data_00568E94.s.o(.data)
         g_CdHddAvailable = g_CdMediaNameDvdFile + 9;
         g_SgFrameCount = D_00307F2C;
         g_TkMenuAbmActive = D_00326438;

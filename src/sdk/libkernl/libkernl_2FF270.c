@@ -308,3 +308,10 @@ int sceSifSetIopAddr(int addr, void *data, int type)
     }
     return 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The load-file client checks this four-byte version when binding to the IOP. */
+extern u8 D_00578D60[];
+int g_SceLoadFileBindState PAL_DATA("load_file_bind") = -1;
+void *g_SceLoadFileVersionString PAL_DATA("load_file_version") = D_00578D60;
+#endif
