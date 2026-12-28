@@ -39,8 +39,8 @@ jp:game/menu/tk/tk_save -Wa,-al=/dev/null
 game/main/sg_main -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/op/opus -Btools/cc/ee-as-delay-r5900/
 jp:game/op/opus -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
-game/yi/yi_171EF0 -Btools/cc/ee-as-delay/ -Wa,-mips4
-jp:game/yi/yi_171EF0 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/yi/yiMap -Btools/cc/ee-as-delay/ -Wa,-mips4
+jp:game/yi/yiMap -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/chr/tex_anim_old -fno-strict-aliasing -Btools/cc/ee-as-delay-r5900/
 game/chr/ch_packet -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Period assembler: fills call delay slots with the volatile semaphore-id stores (cmd_sem_init).
@@ -71,8 +71,8 @@ game/menu/to/mes_time -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 game/menu/to/meswin_lang -fno-strict-aliasing
 # Assemble compiler-emitted float conversions in branch delay slots (yiImage_printusemem, yiImage_dumpall).
-game/yi/yiimage_17DC98 -Btools/cc/ee-as-delay/ -Wa,-mips4
-jp:game/yi/yiimage_17DC98 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/yi/yiImage -Btools/cc/ee-as-delay/ -Wa,-mips4
+jp:game/yi/yiImage -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/menu/to/to_seq -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Units compiled with -Wa,-G4 for .lit4 float literals.
 game/chr/chr -Wa,-G4
@@ -84,8 +84,8 @@ game/main/sg_camera -Wa,-G4
 game/main/sggs -Wa,-G4
 game/main/sg_rotation -Wa,-G4
 # Period EE assembler with R5900 no-mtc1-nop + INSN_SYNC delay-slot fix (keeps c.lt.s/bc1* nop).
-game/yi/yi_18B680 -Btools/cc/ee-as-delay-r5900/
-jp:game/yi/yi_18B680 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/yi/yiPalette -Btools/cc/ee-as-delay-r5900/
+jp:game/yi/yiPalette -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/menu/to_entry_bar -Btools/cc/ee-as-delay-r5900/
 game/atel/atel_cmd_field -Btools/cc/ee-as-delay-r5900/
 sep28:game/atel/atel_event -Btools/cc/ee-as-delay-r5900/
@@ -112,8 +112,8 @@ sdk/libgraph/libgraph -Btools/cc/ee-as-delay/ -Wa,-mips4
 sdk/libkernl/tty -Btools/cc/ee-as-delay-r5900/
 game/main/mem -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Period assembler: fills the float-convert branch delay slot in the keyframe update.
-game/yi/yi_187260 -Btools/cc/ee-as-delay-r5900/
-jp:game/yi/yi_187260 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/yi/yiAnim -Btools/cc/ee-as-delay-r5900/
+jp:game/yi/yiAnim -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 # Period assembler: fills empty jal delay slots (mtc1; jal; cvt.s.w) in opus_mdc_break_make_VitaSafe / opp_mimic.
 game/op/opu/opu_battle -Btools/cc/ee-as-delay-r5900/
 # Period assembler: bnez; dsra32 delay slot in op_oef2_tex0_get.

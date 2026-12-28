@@ -380,18 +380,18 @@
       "start": "0x173570",
       "size": "0x1e4"
     },
-    "game/yi/yi_171EF0": {
+    "game/yi/yiMap": {
       "start": "0x174888",
       "size": "0x3108",
       "jump_tables": [
         "0x556280"
       ]
     },
-    "game/yi/yi_178648": {
+    "game/yi/yiTexDma": {
       "start": "0x17afc8",
       "size": "0x19c"
     },
-    "game/yi/yi_17A9C0": {
+    "game/yi/yiArc": {
       "start": "0x17d2c0",
       "size": "0x315c",
       "rodata": "0x5564e8",
@@ -406,7 +406,7 @@
       "start": "0x180420",
       "size": "0x174"
     },
-    "game/yi/yiimage_17DC98": {
+    "game/yi/yiImage": {
       "start": "0x180598",
       "size": "0x2980",
       "jump_tables": [
@@ -417,18 +417,18 @@
         "0x556ac0"
       ]
     },
-    "game/yi/yi_180618": {
+    "game/yi/yiHostFile": {
       "start": "0x182f18",
       "size": "0x554"
     },
-    "game/yi/yi_180B70": {
+    "game/yi/yiOmd": {
       "start": "0x183470",
       "size": "0x4330",
       "jump_tables": [
         "0x556e80"
       ]
     },
-    "game/yi/yi_184EA0": {
+    "game/yi/yiOmdTex": {
       "start": "0x1877a0",
       "size": "0x23c0",
       "jump_tables": [
@@ -437,7 +437,7 @@
         "0x557140"
       ]
     },
-    "game/yi/yi_187260": {
+    "game/yi/yiAnim": {
       "start": "0x189b60",
       "size": "0x1b34",
       "rodata": "0x5571a0",
@@ -445,40 +445,40 @@
         "0x5571c0"
       ]
     },
-    "game/yi/yi_188D98": {
+    "game/yi/yiRipple": {
       "start": "0x18b698",
       "size": "0x1c78",
       "rodata": "0x5571f0"
     },
-    "game/yi/yi_18AA10": {
+    "game/yi/yiClut": {
       "start": "0x18d310",
       "size": "0xc70"
     },
-    "game/yi/yi_18D0F8": {
+    "game/yi/yiAtelFp": {
       "start": "0x18f988",
       "size": "0x6fc"
     },
-    "game/yi/yi_18D7F8": {
+    "game/yi/yiAtelPart": {
       "start": "0x190088",
       "size": "0x3b4"
     },
-    "game/yi/yi_18DBB0": {
+    "game/yi/yiAtelScene": {
       "start": "0x190440",
       "size": "0x364"
     },
-    "game/yi/yi_18DF18": {
+    "game/yi/yiAtelFog": {
       "start": "0x1907a8",
       "size": "0x310"
     },
-    "game/yi/yi_18E228": {
+    "game/yi/yiAtelColor": {
       "start": "0x190ab8",
       "size": "0x55c"
     },
-    "game/yi/yi_18E788": {
+    "game/yi/yiAtelPartPos": {
       "start": "0x191018",
       "size": "0x23c"
     },
-    "game/yi/yi_18E9C8": {
+    "game/yi/yiAtelEffect": {
       "start": "0x191258",
       "size": "0x5d0"
     },
@@ -1518,7 +1518,7 @@
         "0x556200"
       ]
     },
-    "game/yi/yi_1787E8": {
+    "game/yi/yiPrint": {
       "start": "0x17b168",
       "size": "0x1980"
     },
@@ -1681,11 +1681,11 @@
       "start": "0x1000b8",
       "size": "0x3c"
     },
-    "game/yi/yi_17A1B8": {
+    "game/yi/yiDebugDump": {
       "start": "0x17cae8",
       "size": "0x388"
     },
-    "game/yi/yi_17A600": {
+    "game/yi/yiDebugText": {
       "start": "0x17cf00",
       "size": "0x3c0"
     },
@@ -2118,12 +2118,12 @@
         "0x5553e0"
       ]
     },
-    "game/yi/yirender_174FF8": {
+    "game/yi/yiRender": {
       "start": "0x177990",
       "size": "0x3634",
       "rodata": "0x5563c0"
     },
-    "game/yi/yi_18B680": {
+    "game/yi/yiPalette": {
       "start": "0x18df80",
       "size": "0x1a04",
       "jump_tables": [

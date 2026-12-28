@@ -136,29 +136,29 @@ SECTIONS
         build/src/game/sa/sa_movie_task.c.o(.text)
         build/src/game/sa/sa_task.c.o(.text)
         build/src/game/sa/sa_cd_layout.c.o(.text)
-        build/src/game/yi/yi_171EF0.c.o(.text)
-        build/src/game/yi/yirender_174FF8.c.o(.text)
-        build/src/game/yi/yi_178648.c.o(.text)
-        build/src/game/yi/yi_1787E8.c.o(.text)
-        build/src/game/yi/yi_17A1B8.c.o(.text)
-        build/src/game/yi/yi_17A600.c.o(.text)
-        build/src/game/yi/yi_17A9C0.c.o(.text)
+        build/src/game/yi/yiMap.c.o(.text)
+        build/src/game/yi/yiRender.c.o(.text)
+        build/src/game/yi/yiTexDma.c.o(.text)
+        build/src/game/yi/yiPrint.c.o(.text)
+        build/src/game/yi/yiDebugDump.c.o(.text)
+        build/src/game/yi/yiDebugText.c.o(.text)
+        build/src/game/yi/yiArc.c.o(.text)
         build/src/game/yi/yiMemory.c.o(.text)
-        build/src/game/yi/yiimage_17DC98.c.o(.text)
-        build/src/game/yi/yi_180618.c.o(.text)
-        build/src/game/yi/yi_180B70.c.o(.text)
-        build/src/game/yi/yi_184EA0.c.o(.text)
-        build/src/game/yi/yi_187260.c.o(.text)
-        build/src/game/yi/yi_188D98.c.o(.text)
-        build/src/game/yi/yi_18AA10.c.o(.text)
-        build/src/game/yi/yi_18B680.c.o(.text)
-        build/src/game/yi/yi_18D0F8.c.o(.text)
-        build/src/game/yi/yi_18D7F8.c.o(.text)
-        build/src/game/yi/yi_18DBB0.c.o(.text)
-        build/src/game/yi/yi_18DF18.c.o(.text)
-        build/src/game/yi/yi_18E228.c.o(.text)
-        build/src/game/yi/yi_18E788.c.o(.text)
-        build/src/game/yi/yi_18E9C8.c.o(.text)
+        build/src/game/yi/yiImage.c.o(.text)
+        build/src/game/yi/yiHostFile.c.o(.text)
+        build/src/game/yi/yiOmd.c.o(.text)
+        build/src/game/yi/yiOmdTex.c.o(.text)
+        build/src/game/yi/yiAnim.c.o(.text)
+        build/src/game/yi/yiRipple.c.o(.text)
+        build/src/game/yi/yiClut.c.o(.text)
+        build/src/game/yi/yiPalette.c.o(.text)
+        build/src/game/yi/yiAtelFp.c.o(.text)
+        build/src/game/yi/yiAtelPart.c.o(.text)
+        build/src/game/yi/yiAtelScene.c.o(.text)
+        build/src/game/yi/yiAtelFog.c.o(.text)
+        build/src/game/yi/yiAtelColor.c.o(.text)
+        build/src/game/yi/yiAtelPartPos.c.o(.text)
+        build/src/game/yi/yiAtelEffect.c.o(.text)
         build/src/game/rc/rcBBox.c.o(.text)
         build/src/game/rc/rcPacket.c.o(.text)
         build/src/game/rc/bg/rcbgAnime.c.o(.text)
@@ -1031,93 +1031,93 @@ SECTIONS
         . = 0x30e928 - 0x300500;
         build/build/cut/data.data_0030E928.s.o(.data)
         . = 0x30e930 - 0x300500;
-        build/src/game/yi/yirender_174FF8.c.o(.data.yi_vif_base)
-        ASSERT(. == ADDR(.data) + 0xe450, "Wrong size: build/src/game/yi/yirender_174FF8.c.o(.data.yi_vif_base)");
+        build/src/game/yi/yiRender.c.o(.data.yi_vif_base)
+        ASSERT(. == ADDR(.data) + 0xe450, "Wrong size: build/src/game/yi/yiRender.c.o(.data.yi_vif_base)");
         . = 0x30e950 - 0x300500;
-        build/src/game/yi/yirender_174FF8.c.o(.data.yi_vif_flush)
-        ASSERT(. == ADDR(.data) + 0xe470, "Wrong size: build/src/game/yi/yirender_174FF8.c.o(.data.yi_vif_flush)");
+        build/src/game/yi/yiRender.c.o(.data.yi_vif_flush)
+        ASSERT(. == ADDR(.data) + 0xe470, "Wrong size: build/src/game/yi/yiRender.c.o(.data.yi_vif_flush)");
         . = 0x30e970 - 0x300500;
-        build/src/game/yi/yirender_174FF8.c.o(.data.yi_vif_flush_end)
-        ASSERT(. == ADDR(.data) + 0xe490, "Wrong size: build/src/game/yi/yirender_174FF8.c.o(.data.yi_vif_flush_end)");
+        build/src/game/yi/yiRender.c.o(.data.yi_vif_flush_end)
+        ASSERT(. == ADDR(.data) + 0xe490, "Wrong size: build/src/game/yi/yiRender.c.o(.data.yi_vif_flush_end)");
         . = 0x30e990 - 0x300500;
         build/build/cut/data.data_0030E990.s.o(.data)
         . = 0x30e9d0 - 0x300500;
         D_0030E9D0 = . + 0x0;
-        build/src/game/yi/yirender_174FF8.c.o(.data.yi_empty_gif)
-        ASSERT(. == ADDR(.data) + 0xe4e0, "Wrong size: build/src/game/yi/yirender_174FF8.c.o(.data.yi_empty_gif)");
+        build/src/game/yi/yiRender.c.o(.data.yi_empty_gif)
+        ASSERT(. == ADDR(.data) + 0xe4e0, "Wrong size: build/src/game/yi/yiRender.c.o(.data.yi_empty_gif)");
         . = 0x30e9e0 - 0x300500;
         build/build/cut/data.data_0030E9E0.s.o(.data)
         . = 0x30e9e8 - 0x300500;
-        build/src/game/yi/yi_17A9C0.c.o(.data.yi_columns4)
-        ASSERT(. == ADDR(.data) + 0xe5e8, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_columns4)");
+        build/src/game/yi/yiArc.c.o(.data.yi_columns4)
+        ASSERT(. == ADDR(.data) + 0xe5e8, "Wrong size: build/src/game/yi/yiArc.c.o(.data.yi_columns4)");
         . = 0x30eae8 - 0x300500;
-        build/src/game/yi/yi_17A9C0.c.o(.data.yi_columns8)
-        ASSERT(. == ADDR(.data) + 0xe668, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_columns8)");
+        build/src/game/yi/yiArc.c.o(.data.yi_columns8)
+        ASSERT(. == ADDR(.data) + 0xe668, "Wrong size: build/src/game/yi/yiArc.c.o(.data.yi_columns8)");
         . = 0x30eb68 - 0x300500;
-        build/src/game/yi/yi_17A9C0.c.o(.data.yi_page4_blocks)
-        ASSERT(. == ADDR(.data) + 0xe688, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_page4_blocks)");
+        build/src/game/yi/yiArc.c.o(.data.yi_page4_blocks)
+        ASSERT(. == ADDR(.data) + 0xe688, "Wrong size: build/src/game/yi/yiArc.c.o(.data.yi_page4_blocks)");
         . = 0x30eb88 - 0x300500;
-        build/src/game/yi/yi_17A9C0.c.o(.data.yi_page4_index)
-        ASSERT(. == ADDR(.data) + 0xe6a8, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_page4_index)");
+        build/src/game/yi/yiArc.c.o(.data.yi_page4_index)
+        ASSERT(. == ADDR(.data) + 0xe6a8, "Wrong size: build/src/game/yi/yiArc.c.o(.data.yi_page4_index)");
         . = 0x30eba8 - 0x300500;
-        build/src/game/yi/yi_17A9C0.c.o(.data.yi_page8_blocks)
-        ASSERT(. == ADDR(.data) + 0xe6c8, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_page8_blocks)");
+        build/src/game/yi/yiArc.c.o(.data.yi_page8_blocks)
+        ASSERT(. == ADDR(.data) + 0xe6c8, "Wrong size: build/src/game/yi/yiArc.c.o(.data.yi_page8_blocks)");
         . = 0x30ebc8 - 0x300500;
-        build/src/game/yi/yi_17A9C0.c.o(.data.yi_page8_index)
-        ASSERT(. == ADDR(.data) + 0xe6e8, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_page8_index)");
+        build/src/game/yi/yiArc.c.o(.data.yi_page8_index)
+        ASSERT(. == ADDR(.data) + 0xe6e8, "Wrong size: build/src/game/yi/yiArc.c.o(.data.yi_page8_index)");
         . = 0x30ebe8 - 0x300500;
         build/build/cut/data.data_0030EBE8.s.o(.data)
         . = 0x30ebf0 - 0x300500;
-        build/src/game/yi/yiimage_17DC98.c.o(.data.yi_tim2_clut)
-        ASSERT(. == ADDR(.data) + 0xe700, "Wrong size: build/src/game/yi/yiimage_17DC98.c.o(.data.yi_tim2_clut)");
+        build/src/game/yi/yiImage.c.o(.data.yi_tim2_clut)
+        ASSERT(. == ADDR(.data) + 0xe700, "Wrong size: build/src/game/yi/yiImage.c.o(.data.yi_tim2_clut)");
         . = 0x30ec00 - 0x300500;
         build/build/cut/data.data_0030EC00.s.o(.data)
         . = 0x30ec08 - 0x300500;
-        build/src/game/yi/yiimage_17DC98.c.o(.data.yi_tim2_image)
-        ASSERT(. == ADDR(.data) + 0xe720, "Wrong size: build/src/game/yi/yiimage_17DC98.c.o(.data.yi_tim2_image)");
+        build/src/game/yi/yiImage.c.o(.data.yi_tim2_image)
+        ASSERT(. == ADDR(.data) + 0xe720, "Wrong size: build/src/game/yi/yiImage.c.o(.data.yi_tim2_image)");
         . = 0x30ec20 - 0x300500;
         build/build/cut/data.data_0030EC20.s.o(.data)
         . = 0x30ec28 - 0x300500;
-        build/src/game/yi/yiimage_17DC98.c.o(.data.yi_psm_names)
-        ASSERT(. == ADDR(.data) + 0xe798, "Wrong size: build/src/game/yi/yiimage_17DC98.c.o(.data.yi_psm_names)");
+        build/src/game/yi/yiImage.c.o(.data.yi_psm_names)
+        ASSERT(. == ADDR(.data) + 0xe798, "Wrong size: build/src/game/yi/yiImage.c.o(.data.yi_psm_names)");
         . = 0x30ec98 - 0x300500;
         build/build/cut/data.data_0030EC98.s.o(.data)
         . = 0x30ecf8 - 0x300500;
-        build/src/game/yi/yi_180618.c.o(.data.yi_packed_names)
-        ASSERT(. == ADDR(.data) + 0xe8f8, "Wrong size: build/src/game/yi/yi_180618.c.o(.data.yi_packed_names)");
+        build/src/game/yi/yiHostFile.c.o(.data.yi_packed_names)
+        ASSERT(. == ADDR(.data) + 0xe8f8, "Wrong size: build/src/game/yi/yiHostFile.c.o(.data.yi_packed_names)");
         . = 0x30edf8 - 0x300500;
         build/build/cut/data.data_0030EDF8.s.o(.data)
         . = 0x30ee00 - 0x300500;
-        build/src/game/yi/yi_180B70.c.o(.data.yi_vif_init)
-        ASSERT(. == ADDR(.data) + 0xe910, "Wrong size: build/src/game/yi/yi_180B70.c.o(.data.yi_vif_init)");
+        build/src/game/yi/yiOmd.c.o(.data.yi_vif_init)
+        ASSERT(. == ADDR(.data) + 0xe910, "Wrong size: build/src/game/yi/yiOmd.c.o(.data.yi_vif_init)");
         . = 0x30ee10 - 0x300500;
-        build/src/game/yi/yi_180B70.c.o(.data.yi_split_ctx)
-        ASSERT(. == ADDR(.data) + 0x129a0, "Wrong size: build/src/game/yi/yi_180B70.c.o(.data.yi_split_ctx)");
+        build/src/game/yi/yiOmd.c.o(.data.yi_split_ctx)
+        ASSERT(. == ADDR(.data) + 0x129a0, "Wrong size: build/src/game/yi/yiOmd.c.o(.data.yi_split_ctx)");
         . = 0x312ea0 - 0x300500;
-        build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode2)
-        ASSERT(. == ADDR(.data) + 0x129b0, "Wrong size: build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode2)");
+        build/src/game/yi/yiClut.c.o(.data.yi_clut_mode2)
+        ASSERT(. == ADDR(.data) + 0x129b0, "Wrong size: build/src/game/yi/yiClut.c.o(.data.yi_clut_mode2)");
         . = 0x312eb0 - 0x300500;
-        build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode34)
-        ASSERT(. == ADDR(.data) + 0x129c0, "Wrong size: build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode34)");
+        build/src/game/yi/yiClut.c.o(.data.yi_clut_mode34)
+        ASSERT(. == ADDR(.data) + 0x129c0, "Wrong size: build/src/game/yi/yiClut.c.o(.data.yi_clut_mode34)");
         . = 0x312ec0 - 0x300500;
-        build/src/game/yi/yi_18B680.c.o(.data.yi_hsl_vf1)
-        ASSERT(. == ADDR(.data) + 0x129d0, "Wrong size: build/src/game/yi/yi_18B680.c.o(.data.yi_hsl_vf1)");
+        build/src/game/yi/yiPalette.c.o(.data.yi_hsl_vf1)
+        ASSERT(. == ADDR(.data) + 0x129d0, "Wrong size: build/src/game/yi/yiPalette.c.o(.data.yi_hsl_vf1)");
         . = 0x312ed0 - 0x300500;
-        build/src/game/yi/yi_18B680.c.o(.data.yi_hsl_i)
-        ASSERT(. == ADDR(.data) + 0x129d8, "Wrong size: build/src/game/yi/yi_18B680.c.o(.data.yi_hsl_i)");
+        build/src/game/yi/yiPalette.c.o(.data.yi_hsl_i)
+        ASSERT(. == ADDR(.data) + 0x129d8, "Wrong size: build/src/game/yi/yiPalette.c.o(.data.yi_hsl_i)");
         . = 0x312ed8 - 0x300500;
         build/build/cut/data.data_00312ED8.s.o(.data)
         . = 0x312ee0 - 0x300500;
-        build/src/game/yi/yi_18B680.c.o(.data.yi_hsv_vf1)
-        ASSERT(. == ADDR(.data) + 0x129f0, "Wrong size: build/src/game/yi/yi_18B680.c.o(.data.yi_hsv_vf1)");
+        build/src/game/yi/yiPalette.c.o(.data.yi_hsv_vf1)
+        ASSERT(. == ADDR(.data) + 0x129f0, "Wrong size: build/src/game/yi/yiPalette.c.o(.data.yi_hsv_vf1)");
         . = 0x312ef0 - 0x300500;
-        build/src/game/yi/yi_18B680.c.o(.data.yi_hsv_i)
-        ASSERT(. == ADDR(.data) + 0x129f8, "Wrong size: build/src/game/yi/yi_18B680.c.o(.data.yi_hsv_i)");
+        build/src/game/yi/yiPalette.c.o(.data.yi_hsv_i)
+        ASSERT(. == ADDR(.data) + 0x129f8, "Wrong size: build/src/game/yi/yiPalette.c.o(.data.yi_hsv_i)");
         . = 0x312ef8 - 0x300500;
         build/build/cut/data.data_00312EF8.s.o(.data)
         . = 0x312f00 - 0x300500;
-        build/src/game/yi/yi_18D0F8.c.o(.data.atel8)
-        ASSERT(. == ADDR(.data) + 0x130b0, "Wrong size: build/src/game/yi/yi_18D0F8.c.o(.data.atel8)");
+        build/src/game/yi/yiAtelFp.c.o(.data.atel8)
+        ASSERT(. == ADDR(.data) + 0x130b0, "Wrong size: build/src/game/yi/yiAtelFp.c.o(.data.atel8)");
         . = 0x3135b0 - 0x300500;
         build/build/cut/data.data_003135B0.s.o(.data)
         . = 0x3135c0 - 0x300500;
@@ -3498,63 +3498,63 @@ SECTIONS
         . = 0x56c178 - 0x568f00;
         build/asm/data/rodata/piece_0056C178.s.o(.rodata)
         . = 0x56c1e0 - 0x568f00;
-        build/src/game/yi/yi_171EF0.c.o(.rodata.cjt0)
+        build/src/game/yi/yiMap.c.o(.rodata.cjt0)
         . = 0x56c238 - 0x568f00;
         build/asm/data/rodata/piece_0056C238.s.o(.rodata)
         . = 0x56c320 - 0x568f00;
         D_0056C320 = . + 0x0;
         D_0056C330 = . + 0x10;
         D_0056C334 = . + 0x14;
-        build/src/game/yi/yirender_174FF8.c.o(.rodata)
+        build/src/game/yi/yiRender.c.o(.rodata)
         . = 0x56c338 - 0x568f00;
         build/asm/data/rodata/piece_0056C338.s.o(.rodata)
         . = 0x56c420 - 0x568f00;
-        build/src/game/yi/yi_17A9C0.c.o(.rodata.cjt0)
+        build/src/game/yi/yiArc.c.o(.rodata.cjt0)
         . = 0x56c448 - 0x568f00;
         D_0056C448 = . + 0x0;
         g_YiSwizzleWidthErrorMsg = . + 0x8;
-        build/src/game/yi/yi_17A9C0.c.o(.rodata)
+        build/src/game/yi/yiArc.c.o(.rodata)
         . = 0x56c470 - 0x568f00;
-        build/src/game/yi/yi_17A9C0.c.o(.rodata.cjt1)
+        build/src/game/yi/yiArc.c.o(.rodata.cjt1)
         . = 0x56c530 - 0x568f00;
-        build/src/game/yi/yi_17A9C0.c.o(.rodata.cjt2)
+        build/src/game/yi/yiArc.c.o(.rodata.cjt2)
         . = 0x56c5f0 - 0x568f00;
-        build/src/game/yi/yi_17A9C0.c.o(.rodata.cjt3)
+        build/src/game/yi/yiArc.c.o(.rodata.cjt3)
         . = 0x56c6a8 - 0x568f00;
         build/asm/data/rodata/piece_0056C6A8.s.o(.rodata)
         . = 0x56c840 - 0x568f00;
-        build/src/game/yi/yiimage_17DC98.c.o(.rodata.cjt0)
+        build/src/game/yi/yiImage.c.o(.rodata.cjt0)
         . = 0x56c860 - 0x568f00;
-        build/src/game/yi/yiimage_17DC98.c.o(.rodata.cjt1)
+        build/src/game/yi/yiImage.c.o(.rodata.cjt1)
         . = 0x56c8c0 - 0x568f00;
-        build/src/game/yi/yiimage_17DC98.c.o(.rodata.cjt2)
+        build/src/game/yi/yiImage.c.o(.rodata.cjt2)
         . = 0x56c928 - 0x568f00;
         build/asm/data/rodata/piece_0056C928.s.o(.rodata)
         . = 0x56c9b0 - 0x568f00;
-        build/src/game/yi/yiimage_17DC98.c.o(.rodata.cjt3)
+        build/src/game/yi/yiImage.c.o(.rodata.cjt3)
         . = 0x56ca08 - 0x568f00;
         build/asm/data/rodata/piece_0056CA08.s.o(.rodata)
         . = 0x56ca20 - 0x568f00;
-        build/src/game/yi/yiimage_17DC98.c.o(.rodata.cjt4)
+        build/src/game/yi/yiImage.c.o(.rodata.cjt4)
         . = 0x56ca78 - 0x568f00;
         build/asm/data/rodata/piece_0056CA78.s.o(.rodata)
         . = 0x56cde0 - 0x568f00;
-        build/src/game/yi/yi_180B70.c.o(.rodata.cjt0)
+        build/src/game/yi/yiOmd.c.o(.rodata.cjt0)
         . = 0x56cf64 - 0x568f00;
         build/asm/data/rodata/piece_0056CF64.s.o(.rodata)
         . = 0x56cff0 - 0x568f00;
-        build/src/game/yi/yi_184EA0.c.o(.rodata.cjt0)
+        build/src/game/yi/yiOmdTex.c.o(.rodata.cjt0)
         . = 0x56d040 - 0x568f00;
-        build/src/game/yi/yi_184EA0.c.o(.rodata.cjt1)
+        build/src/game/yi/yiOmdTex.c.o(.rodata.cjt1)
         . = 0x56d0a0 - 0x568f00;
-        build/src/game/yi/yi_184EA0.c.o(.rodata.cjt2)
+        build/src/game/yi/yiOmdTex.c.o(.rodata.cjt2)
         . = 0x56d100 - 0x568f00;
         D_0056D100 = . + 0x0;
         D_0056D108 = . + 0x8;
         D_0056D110 = . + 0x10;
-        build/src/game/yi/yi_187260.c.o(.rodata)
+        build/src/game/yi/yiAnim.c.o(.rodata)
         . = 0x56d120 - 0x568f00;
-        build/src/game/yi/yi_187260.c.o(.rodata.cjt0)
+        build/src/game/yi/yiAnim.c.o(.rodata.cjt0)
         . = 0x56d140 - 0x568f00;
         build/asm/data/rodata/piece_0056D140.s.o(.rodata)
         . = 0x56d150 - 0x568f00;
@@ -3566,17 +3566,17 @@ SECTIONS
         D_0056D178 = . + 0x28;
         D_0056D180 = . + 0x30;
         D_0056D188 = . + 0x38;
-        build/src/game/yi/yi_188D98.c.o(.rodata)
+        build/src/game/yi/yiRipple.c.o(.rodata)
         . = 0x56d190 - 0x568f00;
         build/asm/data/rodata/piece_0056D190.s.o(.rodata)
         . = 0x56d1b0 - 0x568f00;
-        build/src/game/yi/yi_18B680.c.o(.rodata.cjt0)
+        build/src/game/yi/yiPalette.c.o(.rodata.cjt0)
         . = 0x56d1d0 - 0x568f00;
         build/asm/data/rodata/piece_0056D1D0.s.o(.rodata)
         . = 0x56d2a0 - 0x568f00;
-        build/src/game/yi/yi_18B680.c.o(.rodata.cjt1)
+        build/src/game/yi/yiPalette.c.o(.rodata.cjt1)
         . = 0x56d310 - 0x568f00;
-        build/src/game/yi/yi_18B680.c.o(.rodata.cjt2)
+        build/src/game/yi/yiPalette.c.o(.rodata.cjt2)
         . = 0x56d378 - 0x568f00;
         build/asm/data/rodata/piece_0056D378.s.o(.rodata)
         . = 0x56d8a0 - 0x568f00;

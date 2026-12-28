@@ -91,7 +91,7 @@ class SourceBuildTest(unittest.TestCase):
                     self.assertEqual(".rodata" in names, key == "usa")
 
     def test_font_is_embedded_data_before_the_path_helpers(self):
-        unit = "game/yi/yi_17A600"
+        unit = "game/yi/yiDebugText"
         with tempfile.TemporaryDirectory() as tmp:
             blob = compile_units("jp-intl", {}, Path(tmp), [unit])[unit].read_bytes()
             obj = read_object(blob)

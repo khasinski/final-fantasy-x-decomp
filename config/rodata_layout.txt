@@ -100,38 +100,38 @@ jtbl jtbl_0056C0A0 game/sa/sa_menu 0x56c0a0
 piece piece_0056C118 0x56c118
 jtbl jtbl_0056C160 game/sa/sa_menu 0x56c160
 piece piece_0056C178 0x56c178
-jtbl jtbl_0056C1E0 game/yi/yi_171EF0 0x56c1e0
+jtbl jtbl_0056C1E0 game/yi/yiMap 0x56c1e0
 piece piece_0056C238 0x56c238
 piece piece_0056C320 0x56c320
 piece piece_0056C338 0x56c338
-jtbl jtbl_0056C420 game/yi/yi_17A9C0 0x56c420
+jtbl jtbl_0056C420 game/yi/yiArc 0x56c420
 piece piece_0056C448 0x56c448
-jtbl jtbl_0056C470 game/yi/yi_17A9C0 0x56c470
-jtbl jtbl_0056C530 game/yi/yi_17A9C0 0x56c530
-jtbl jtbl_0056C5F0 game/yi/yi_17A9C0 0x56c5f0
+jtbl jtbl_0056C470 game/yi/yiArc 0x56c470
+jtbl jtbl_0056C530 game/yi/yiArc 0x56c530
+jtbl jtbl_0056C5F0 game/yi/yiArc 0x56c5f0
 piece piece_0056C6A8 0x56c6a8
-jtbl jtbl_0056C840 game/yi/yiimage_17DC98 0x56c840
-jtbl jtbl_0056C860 game/yi/yiimage_17DC98 0x56c860
-jtbl jtbl_0056C8C0 game/yi/yiimage_17DC98 0x56c8c0
+jtbl jtbl_0056C840 game/yi/yiImage 0x56c840
+jtbl jtbl_0056C860 game/yi/yiImage 0x56c860
+jtbl jtbl_0056C8C0 game/yi/yiImage 0x56c8c0
 piece piece_0056C928 0x56c928
-jtbl jtbl_0056C9B0 game/yi/yiimage_17DC98 0x56c9b0
+jtbl jtbl_0056C9B0 game/yi/yiImage 0x56c9b0
 piece piece_0056CA08 0x56ca08
-jtbl jtbl_0056CA20 game/yi/yiimage_17DC98 0x56ca20
+jtbl jtbl_0056CA20 game/yi/yiImage 0x56ca20
 piece piece_0056CA78 0x56ca78
-jtbl jtbl_0056CDE0 game/yi/yi_180B70 0x56cde0
+jtbl jtbl_0056CDE0 game/yi/yiOmd 0x56cde0
 piece piece_0056CF64 0x56cf64
-jtbl jtbl_0056CFF0 game/yi/yi_184EA0 0x56cff0
-jtbl jtbl_0056D040 game/yi/yi_184EA0 0x56d040
-jtbl jtbl_0056D0A0 game/yi/yi_184EA0 0x56d0a0
+jtbl jtbl_0056CFF0 game/yi/yiOmdTex 0x56cff0
+jtbl jtbl_0056D040 game/yi/yiOmdTex 0x56d040
+jtbl jtbl_0056D0A0 game/yi/yiOmdTex 0x56d0a0
 piece piece_0056D100 0x56d100
-jtbl jtbl_0056D120 game/yi/yi_187260 0x56d120
+jtbl jtbl_0056D120 game/yi/yiAnim 0x56d120
 piece piece_0056D140 0x56d140
 piece piece_0056D150 0x56d150
 piece piece_0056D190 0x56d190
-jtbl jtbl_0056D1B0 game/yi/yi_18B680 0x56d1b0
+jtbl jtbl_0056D1B0 game/yi/yiPalette 0x56d1b0
 piece piece_0056D1D0 0x56d1d0
-jtbl jtbl_0056D2A0 game/yi/yi_18B680 0x56d2a0
-jtbl jtbl_0056D310 game/yi/yi_18B680 0x56d310
+jtbl jtbl_0056D2A0 game/yi/yiPalette 0x56d2a0
+jtbl jtbl_0056D310 game/yi/yiPalette 0x56d310
 piece piece_0056D378 0x56d378
 jtbl jtbl_0056D8A0 game/rc/bg/rcbgMain 0x56d8a0
 piece piece_0056D8D0 0x56d8d0

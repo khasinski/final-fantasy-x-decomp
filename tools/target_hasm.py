@@ -212,7 +212,7 @@ def build_text(parts):
     previous = None
     for start, data, unit in sorted(parts):
         end = 0x100000 + len(out)
-        if unit == "game/yi/yi_17A600":
+        if unit == "game/yi/yiDebugText":
             alignment = 256  # 8x8 font
         elif unit == "sdk/libkernl/tty":
             alignment = 64

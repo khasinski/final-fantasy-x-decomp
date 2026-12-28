@@ -1,5 +1,5 @@
 {
-  "game/yi/yi_17A9C0": {
+  "game/yi/yiArc": {
     "piece": "piece_0056C448",
     "address": 5686344,
     "size": 34,
@@ -85,7 +85,7 @@
       "D_0056EA98": 0
     }
   },
-  "game/yi/yi_187260": {
+  "game/yi/yiAnim": {
     "piece": "piece_0056D100",
     "address": 5689600,
     "size": 24,
@@ -139,7 +139,7 @@
       "D_00573A30": 8
     }
   },
-  "game/yi/yi_188D98": {
+  "game/yi/yiRipple": {
     "piece": "piece_0056D150",
     "address": 5689680,
     "size": 64,
@@ -164,7 +164,7 @@
       "D_0056DA40": 96
     }
   },
-  "game/yi/yirender_174FF8": {
+  "game/yi/yiRender": {
     "piece": "piece_0056C320",
     "address": 5686048,
     "size": 24,

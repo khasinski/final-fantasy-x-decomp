@@ -2293,7 +2293,7 @@
 <rect x="230.29" y="383" width="0.80" height="13" fill="#22c55e"><title>sa_task_buff_size_get | sa | 0x171AA8 (36 B) | C</title></rect>
 <rect x="230.93" y="383" width="8.44" height="13" fill="#22c55e"><title>sa_task_init2 (+1 more) | sa | 0x171AD0 (532 B) | C</title></rect>
 <rect x="239.43" y="383" width="8.19" height="13" fill="#22c55e"><title>dvd_cd_sizetbl_file_lang3 (+63 more) | sa | 0x171CE8 (516 B) | C | src/game/sa/sa_cd_layout.c</title></rect>
-<rect x="247.68" y="383" width="12.00" height="13" fill="#22c55e"><title>yiInit (+5 more) | yi | 0x171EF0 (756 B) | C | src/game/yi/yi_171EF0.c</title></rect>
+<rect x="247.68" y="383" width="12.00" height="13" fill="#22c55e"><title>yiInit (+5 more) | yi | 0x171EF0 (756 B) | C | src/game/yi/yiMap.c</title></rect>
 <rect x="259.74" y="383" width="11.62" height="13" fill="#22c55e"><title>yiReadFileToWorkBuf (+3 more) | yi | 0x1721E8 (732 B) | C</title></rect>
 <rect x="271.42" y="383" width="3.49" height="13" fill="#22c55e"><title>yiReadPackedFileToWorkBuf (+1 more) | yi | 0x1724C8 (220 B) | C</title></rect>
 <rect x="274.98" y="383" width="13.39" height="13" fill="#22c55e"><title>yiCdReadFileAlloc (+1 more) | yi | 0x1725A8 (844 B) | C</title></rect>
@@ -2324,7 +2324,7 @@
 <rect x="413.23" y="383" width="2.98" height="13" fill="#22c55e"><title>yiAttachChrDObj (+2 more) | yi | 0x1747B0 (188 B) | C</title></rect>
 <rect x="416.28" y="383" width="8.57" height="13" fill="#22c55e"><title>yiLoadFieldParticle (+3 more) | yi | 0x174870 (540 B) | C</title></rect>
 <rect x="424.91" y="383" width="21.96" height="13" fill="#22c55e"><title>yiSetPreBgPage (+4 more) | yi | 0x174A90 (1,384 B) | C</title></rect>
-<rect x="446.87" y="383" width="1.59" height="13" fill="#22c55e"><title>yiGetMatrixChunkVec | yi | 0x174FF8 (100 B) | C | src/game/yi/yirender_174FF8.c</title></rect>
+<rect x="446.87" y="383" width="1.59" height="13" fill="#22c55e"><title>yiGetMatrixChunkVec | yi | 0x174FF8 (100 B) | C | src/game/yi/yiRender.c</title></rect>
 <rect x="448.52" y="383" width="2.09" height="13" fill="#22c55e"><title>yiSetPaletteHsvInt (+1 more) | yi | 0x175060 (132 B) | C</title></rect>
 <rect x="450.68" y="383" width="1.84" height="13" fill="#22c55e"><title>yiSetPaletteHsv (+3 more) | yi | 0x1750E8 (116 B) | C</title></rect>
 <rect x="452.59" y="383" width="2.09" height="13" fill="#22c55e"><title>yiSetColorDObj | yi | 0x175160 (132 B) | C</title></rect>
@@ -2340,19 +2340,19 @@
 <rect x="626.13" y="383" width="8.70" height="13" fill="#22c55e"><title>yiRender_setupparamVU1 | yi | 0x177C18 (548 B) | C</title></rect>
 <rect x="634.89" y="383" width="27.87" height="13" fill="#22c55e"><title>yiRender_setupparamGS | yi | 0x177E40 (1,756 B) | C</title></rect>
 <rect x="662.82" y="383" width="4.63" height="13" fill="#22c55e"><title>yiPkUnpackMatrixDma (+2 more) | yi | 0x178520 (292 B) | C</title></rect>
-<rect x="667.52" y="383" width="5.14" height="13" fill="#22c55e"><title>yiSendGifDma (+2 more) | yi | 0x178648 (324 B) | C | src/game/yi/yi_178648.c</title></rect>
+<rect x="667.52" y="383" width="5.14" height="13" fill="#22c55e"><title>yiSendGifDma (+2 more) | yi | 0x178648 (324 B) | C | src/game/yi/yiTexDma.c</title></rect>
 <rect x="672.72" y="383" width="1.33" height="13" fill="#22c55e"><title>yiSendTexFlush | yi | 0x178790 (84 B) | C</title></rect>
-<rect x="674.12" y="383" width="0.80" height="13" fill="#22c55e"><title>yiSetGsPrintDbuff | yi | 0x1787E8 (20 B) | C | src/game/yi/yi_1787E8.c</title></rect>
+<rect x="674.12" y="383" width="0.80" height="13" fill="#22c55e"><title>yiSetGsPrintDbuff | yi | 0x1787E8 (20 B) | C | src/game/yi/yiPrint.c</title></rect>
 <rect x="674.50" y="383" width="101.75" height="13" fill="#22c55e"><title>yiPrintGs8 (+3 more) | yi | 0x178800 (6,412 B) | C</title></rect>
 <rect x="776.32" y="383" width="2.67" height="13" fill="#22c55e"><title>yiDumpMatrix | yi | 0x17A110 (168 B) | C</title></rect>
-<rect x="778.98" y="383" width="3.75" height="13" fill="#22c55e"><title>yiDumpVu1Mem | yi | 0x17A1B8 (236 B) | C | src/game/yi/yi_17A1B8.c</title></rect>
+<rect x="778.98" y="383" width="3.75" height="13" fill="#22c55e"><title>yiDumpVu1Mem | yi | 0x17A1B8 (236 B) | C | src/game/yi/yiDebugDump.c</title></rect>
 <rect x="782.79" y="383" width="2.98" height="13" fill="#22c55e"><title>yiDumpVu1Code | yi | 0x17A2A8 (188 B) | C</title></rect>
 <rect x="785.84" y="383" width="0.80" height="13" fill="#22c55e"><title>yiHighestBit | yi | 0x17A368 (44 B) | C</title></rect>
 <rect x="786.60" y="383" width="5.78" height="13" fill="#22c55e"><title>yiDrawCaptureThumbnail | yi | 0x17A398 (364 B) | C</title></rect>
 <rect x="792.44" y="383" width="0.89" height="13" fill="#22c55e"><title>yiPrintf | yi | 0x17A508 (56 B) | C</title></rect>
-<rect x="796.38" y="383" width="8.12" height="13" fill="#1e293b"><title>g_YiAsciiFont8x8 | yi | 0x17A600 (512 B) | DATA | src/game/yi/yi_17A600.c</title></rect>
+<rect x="796.38" y="383" width="8.12" height="13" fill="#1e293b"><title>g_YiAsciiFont8x8 | yi | 0x17A600 (512 B) | DATA | src/game/yi/yiDebugText.c</title></rect>
 <rect x="804.50" y="383" width="7.11" height="13" fill="#22c55e"><title>yiSplitPath (+2 more) | yi | 0x17A800 (448 B) | C</title></rect>
-<rect x="811.61" y="383" width="6.03" height="13" fill="#22c55e"><title>yiObjInit (+2 more) | yi | 0x17A9C0 (380 B) | C | src/game/yi/yi_17A9C0.c</title></rect>
+<rect x="811.61" y="383" width="6.03" height="13" fill="#22c55e"><title>yiObjInit (+2 more) | yi | 0x17A9C0 (380 B) | C | src/game/yi/yiArc.c</title></rect>
 <rect x="817.70" y="383" width="1.59" height="13" fill="#22c55e"><title>yiObjLoadWideRecord | yi | 0x17AB40 (100 B) | C</title></rect>
 <rect x="819.35" y="383" width="1.59" height="13" fill="#22c55e"><title>yiObjSaveWideRecord | yi | 0x17ABA8 (100 B) | C</title></rect>
 <rect x="821.00" y="383" width="5.65" height="13" fill="#22c55e"><title>yiPacketNodeLoadWideRecord (+2 more) | yi | 0x17AC10 (356 B) | C</title></rect>
@@ -2371,7 +2371,7 @@
 <rect x="956.59" y="383" width="25.71" height="13" fill="#22c55e"><title>yiArc_GSmemwriteV110 | yi | 0x17CD70 (1,620 B) | C</title></rect>
 <rect x="982.36" y="383" width="29.77" height="13" fill="#22c55e"><title>yiArc_packetwriteV110 | yi | 0x17D3C8 (1,876 B) | C</title></rect>
 <rect x="1012.20" y="383" width="5.90" height="13" fill="#22c55e"><title>yiMemoryPrintConstants (+6 more) | yi | 0x17DB20 (372 B) | C | src/game/yi/yiMemory.c</title></rect>
-<rect x="1018.16" y="383" width="11.74" height="13" fill="#22c55e"><title>yiImage_GSSInit (+2 more) | yi | 0x17DC98 (740 B) | C | src/game/yi/yiimage_17DC98.c</title></rect>
+<rect x="1018.16" y="383" width="11.74" height="13" fill="#22c55e"><title>yiImage_GSSInit (+2 more) | yi | 0x17DC98 (740 B) | C | src/game/yi/yiImage.c</title></rect>
 <rect x="1029.97" y="383" width="24.95" height="13" fill="#22c55e"><title>yiVramSetLimit (+2 more) | yi | 0x17DF80 (1,572 B) | C</title></rect>
 <rect x="1054.98" y="383" width="7.55" height="13" fill="#22c55e"><title>yiImageVramAlloc (+2 more) | yi | 0x17E5A8 (476 B) | C</title></rect>
 <rect x="1062.60" y="383" width="9.20" height="13" fill="#22c55e"><title>yiImage_AllocUploadClut | yi | 0x17E788 (580 B) | C</title></rect>
@@ -2387,12 +2387,12 @@
 <rect x="122.00" y="398" width="6.54" height="13" fill="#22c55e"><title>yiImage_ReadTim1File (+1 more) | yi | 0x180000 (412 B) | C</title></rect>
 <rect x="128.60" y="398" width="14.16" height="13" fill="#22c55e"><title>yiImage_Upload (+3 more) | yi | 0x1801A0 (892 B) | C</title></rect>
 <rect x="142.82" y="398" width="3.94" height="13" fill="#22c55e"><title>func_00180520 (+1 more) | yi | 0x180520 (248 B) | C</title></rect>
-<rect x="146.76" y="398" width="10.85" height="13" fill="#22c55e"><title>yiImage_CountReferences (+3 more) | yi | 0x180618 (684 B) | C | src/game/yi/yi_180618.c</title></rect>
+<rect x="146.76" y="398" width="10.85" height="13" fill="#22c55e"><title>yiImage_CountReferences (+3 more) | yi | 0x180618 (684 B) | C | src/game/yi/yiHostFile.c</title></rect>
 <rect x="157.67" y="398" width="0.80" height="13" fill="#22c55e"><title>Yi_FileSeek | yi | 0x1808C8 (28 B) | C</title></rect>
 <rect x="158.18" y="398" width="6.54" height="13" fill="#22c55e"><title>Yi_FileGetSize (+2 more) | yi | 0x1808E8 (412 B) | C</title></rect>
 <rect x="164.78" y="398" width="2.09" height="13" fill="#22c55e"><title>TkReadMapFile | yi | 0x180A88 (132 B) | C</title></rect>
 <rect x="166.94" y="398" width="1.46" height="13" fill="#22c55e"><title>Yi_GetPackedFileSize | yi | 0x180B10 (92 B) | C</title></rect>
-<rect x="168.46" y="398" width="1.84" height="13" fill="#22c55e"><title>yiVifCtx_Clear | yi | 0x180B70 (116 B) | C | src/game/yi/yi_180B70.c</title></rect>
+<rect x="168.46" y="398" width="1.84" height="13" fill="#22c55e"><title>yiVifCtx_Clear | yi | 0x180B70 (116 B) | C | src/game/yi/yiOmd.c</title></rect>
 <rect x="170.37" y="398" width="1.71" height="13" fill="#22c55e"><title>yiVifCtx_Dump | yi | 0x180BE8 (108 B) | C</title></rect>
 <rect x="172.15" y="398" width="31.67" height="13" fill="#22c55e"><title>yiExecVIFpacketUNPACK (+4 more) | yi | 0x180C58 (1,996 B) | C</title></rect>
 <rect x="203.88" y="398" width="3.11" height="13" fill="#22c55e"><title>yiOmd_InitEmpty | yi | 0x181428 (196 B) | C</title></rect>
@@ -2402,10 +2402,10 @@
 <rect x="236.38" y="398" width="108.48" height="13" fill="#22c55e"><title>yiOmd_SplitByBounds | yi | 0x181C28 (6,836 B) | C</title></rect>
 <rect x="344.93" y="398" width="80.30" height="13" fill="#22c55e"><title>yiOmd_ExtractInBounds | yi | 0x1836E0 (5,060 B) | C</title></rect>
 <rect x="425.29" y="398" width="16.12" height="13" fill="#22c55e"><title>yiOmd_BuildInBounds | yi | 0x184AA8 (1,016 B) | C</title></rect>
-<rect x="441.41" y="398" width="75.35" height="13" fill="#22c55e"><title>yiDrawAcc_SendPacket (+5 more) | yi | 0x184EA0 (4,748 B) | C | src/game/yi/yi_184EA0.c</title></rect>
+<rect x="441.41" y="398" width="75.35" height="13" fill="#22c55e"><title>yiDrawAcc_SendPacket (+5 more) | yi | 0x184EA0 (4,748 B) | C | src/game/yi/yiOmdTex.c</title></rect>
 <rect x="516.82" y="398" width="41.20" height="13" fill="#22c55e"><title>yiGui_setfogparam_proc | yi | 0x186130 (2,596 B) | C</title></rect>
 <rect x="560.75" y="398" width="25.90" height="13" fill="#1e293b"><title>g_YiAsciiFont8x16 | yi | 0x186C00 (1,632 B) | DATA</title></rect>
-<rect x="586.65" y="398" width="2.48" height="13" fill="#22c55e"><title>yiHermiteVec4 | yi | 0x187260 (156 B) | C | src/game/yi/yi_187260.c</title></rect>
+<rect x="586.65" y="398" width="2.48" height="13" fill="#22c55e"><title>yiHermiteVec4 | yi | 0x187260 (156 B) | C | src/game/yi/yiAnim.c</title></rect>
 <rect x="589.19" y="398" width="2.48" height="13" fill="#22c55e"><title>yiHermiteVec2 | yi | 0x187300 (156 B) | C</title></rect>
 <rect x="591.73" y="398" width="1.21" height="13" fill="#22c55e"><title>yiLerpFloat (+1 more) | yi | 0x1873A0 (76 B) | C</title></rect>
 <rect x="593.00" y="398" width="0.95" height="13" fill="#22c55e"><title>yiLerpVec2 | yi | 0x1873F0 (60 B) | C</title></rect>
@@ -2417,23 +2417,23 @@
 <rect x="644.67" y="398" width="2.22" height="13" fill="#22c55e"><title>yiAnimDetach | yi | 0x1880A8 (140 B) | C</title></rect>
 <rect x="646.95" y="398" width="6.92" height="13" fill="#22c55e"><title>yiKeyFrameAdvanceLinked | yi | 0x188138 (436 B) | C</title></rect>
 <rect x="653.93" y="398" width="43.23" height="13" fill="#22c55e"><title>yiKeyFrame_main (+1 more) | yi | 0x1882F0 (2,724 B) | C</title></rect>
-<rect x="697.22" y="398" width="2.60" height="13" fill="#22c55e"><title>yiScreff_SendPacket | yi | 0x188D98 (164 B) | C | src/game/yi/yi_188D98.c</title></rect>
+<rect x="697.22" y="398" width="2.60" height="13" fill="#22c55e"><title>yiScreff_SendPacket | yi | 0x188D98 (164 B) | C | src/game/yi/yiRipple.c</title></rect>
 <rect x="699.89" y="398" width="3.24" height="13" fill="#22c55e"><title>yiScreff_entry (+2 more) | yi | 0x188E40 (204 B) | C</title></rect>
 <rect x="703.19" y="398" width="92.61" height="13" fill="#22c55e"><title>yiHighestBit16 (+3 more) | yi | 0x188F10 (5,836 B) | C</title></rect>
 <rect x="795.87" y="398" width="17.01" height="13" fill="#22c55e"><title>yiScreff_CaptureFrameAfterDelay | yi | 0x18A5E0 (1,072 B) | C</title></rect>
-<rect x="812.88" y="398" width="2.86" height="13" fill="#22c55e"><title>yiClutAlloc_init (+1 more) | yi | 0x18AA10 (180 B) | C | src/game/yi/yi_18AA10.c</title></rect>
+<rect x="812.88" y="398" width="2.86" height="13" fill="#22c55e"><title>yiClutAlloc_init (+1 more) | yi | 0x18AA10 (180 B) | C | src/game/yi/yiClut.c</title></rect>
 <rect x="815.80" y="398" width="3.49" height="13" fill="#22c55e"><title>yiClutAlloc_get256 | yi | 0x18AAC8 (220 B) | C</title></rect>
 <rect x="819.35" y="398" width="8.32" height="13" fill="#22c55e"><title>yiClutAlloc_ReadbackAll | yi | 0x18ABA8 (524 B) | C</title></rect>
 <rect x="827.73" y="398" width="17.20" height="13" fill="#22c55e"><title>yiClutAlloc_ReadbackAllToPacket (+1 more) | yi | 0x18ADB8 (1,084 B) | C</title></rect>
 <rect x="845.00" y="398" width="18.41" height="13" fill="#22c55e"><title>yiClutAlloc_makepacket (+2 more) | yi | 0x18B1F8 (1,160 B) | C</title></rect>
-<rect x="863.41" y="398" width="4.51" height="13" fill="#22c55e"><title>yiPalette_Update | yi | 0x18B680 (284 B) | C | src/game/yi/yi_18B680.c</title></rect>
+<rect x="863.41" y="398" width="4.51" height="13" fill="#22c55e"><title>yiPalette_Update | yi | 0x18B680 (284 B) | C | src/game/yi/yiPalette.c</title></rect>
 <rect x="867.98" y="398" width="17.71" height="13" fill="#22c55e"><title>yiPalette_ApplyMulAddAll (+3 more) | yi | 0x18B7A0 (1,116 B) | C</title></rect>
 <rect x="885.75" y="398" width="6.41" height="13" fill="#22c55e"><title>yiColor_RgbToHsvVu | yi | 0x18BC00 (404 B) | C</title></rect>
 <rect x="892.22" y="398" width="9.84" height="13" fill="#22c55e"><title>yiColor_RgbToHsl | yi | 0x18BD98 (620 B) | C</title></rect>
 <rect x="902.13" y="398" width="39.67" height="13" fill="#22c55e"><title>yiColor_RgbToHsv (+3 more) | yi | 0x18C008 (2,500 B) | C</title></rect>
 <rect x="941.86" y="398" width="20.12" height="13" fill="#22c55e"><title>yiColor_ScaleContrast (+1 more) | yi | 0x18C9D0 (1,268 B) | C</title></rect>
 <rect x="962.05" y="398" width="8.82" height="13" fill="#22c55e"><title>yiPalette_ApplyFadeContrast | yi | 0x18CEC8 (556 B) | C</title></rect>
-<rect x="970.94" y="398" width="2.73" height="13" fill="#22c55e"><title>Native_8000_SetMapGroupDraw (+1 more) | yi | 0x18D0F8 (172 B) | C | src/game/yi/yi_18D0F8.c</title></rect>
+<rect x="970.94" y="398" width="2.73" height="13" fill="#22c55e"><title>Native_8000_SetMapGroupDraw (+1 more) | yi | 0x18D0F8 (172 B) | C | src/game/yi/yiAtelFp.c</title></rect>
 <rect x="973.73" y="398" width="7.55" height="13" fill="#22c55e"><title>Native_8002_FpRun (+4 more) | yi | 0x18D1A8 (476 B) | C</title></rect>
 <rect x="981.35" y="398" width="1.71" height="13" fill="#22c55e"><title>Native_MapSpriteWait (+1 more) | yi | 0x18D388 (108 B) | C</title></rect>
 <rect x="983.12" y="398" width="8.19" height="13" fill="#22c55e"><title>Native_8006_MapJumpToEntrance (+6 more) | yi | 0x18D3F8 (516 B) | C</title></rect>
@@ -2443,7 +2443,7 @@
 <rect x="996.58" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8013_MapPartGetOffsetY | yi | 0x18D748 (36 B) | C</title></rect>
 <rect x="997.21" y="398" width="1.46" height="13" fill="#22c55e"><title>Native_8014_MapPartSetZ | yi | 0x18D770 (92 B) | C</title></rect>
 <rect x="998.74" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8015_MapPartGetZ | yi | 0x18D7D0 (36 B) | C</title></rect>
-<rect x="999.37" y="398" width="2.48" height="13" fill="#22c55e"><title>Native_8016_MapPartSetTexPos (+1 more) | yi | 0x18D7F8 (156 B) | C | src/game/yi/yi_18D7F8.c</title></rect>
+<rect x="999.37" y="398" width="2.48" height="13" fill="#22c55e"><title>Native_8016_MapPartSetTexPos (+1 more) | yi | 0x18D7F8 (156 B) | C | src/game/yi/yiAtelPart.c</title></rect>
 <rect x="1001.91" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8018_MapPartGetTexPosY | yi | 0x18D898 (36 B) | C</title></rect>
 <rect x="1002.55" y="398" width="2.48" height="13" fill="#22c55e"><title>Native_8019_MapPartSetSize (+1 more) | yi | 0x18D8C0 (156 B) | C</title></rect>
 <rect x="1005.09" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_801b_MapPartGetHeight | yi | 0x18D960 (36 B) | C</title></rect>
@@ -2453,22 +2453,22 @@
 <rect x="1011.94" y="398" width="1.46" height="13" fill="#22c55e"><title>Native_8023_BgSetScrOffset | yi | 0x18DB10 (92 B) | C</title></rect>
 <rect x="1013.46" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8024_BgGetScrOffsetX | yi | 0x18DB70 (28 B) | C</title></rect>
 <rect x="1013.97" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8025_BgGetScrOffsetY | yi | 0x18DB90 (28 B) | C</title></rect>
-<rect x="1014.48" y="398" width="4.38" height="13" fill="#22c55e"><title>Native_8026_SceneWaveC0Start (+3 more) | yi | 0x18DBB0 (276 B) | C | src/game/yi/yi_18DBB0.c</title></rect>
+<rect x="1014.48" y="398" width="4.38" height="13" fill="#22c55e"><title>Native_8026_SceneWaveC0Start (+3 more) | yi | 0x18DBB0 (276 B) | C | src/game/yi/yiAtelScene.c</title></rect>
 <rect x="1018.92" y="398" width="2.35" height="13" fill="#22c55e"><title>Native_802a_SceneWaveDCStart | yi | 0x18DCC8 (148 B) | C</title></rect>
 <rect x="1021.34" y="398" width="2.98" height="13" fill="#22c55e"><title>Native_802b_SceneWaveDCStop (+3 more) | yi | 0x18DD60 (188 B) | C</title></rect>
 <rect x="1024.38" y="398" width="2.09" height="13" fill="#22c55e"><title>Native_802f_MapPartLastFrame (+1 more) | yi | 0x18DE20 (132 B) | C</title></rect>
 <rect x="1026.54" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8031_MapPartGetAlpha | yi | 0x18DEA8 (36 B) | C</title></rect>
 <rect x="1027.18" y="398" width="1.08" height="13" fill="#22c55e"><title>Native_8032_GuideMapSetLimit (+1 more) | yi | 0x18DED0 (68 B) | C</title></rect>
-<rect x="1028.32" y="398" width="12.44" height="13" fill="#22c55e"><title>Native_8034_FpDispDebug (+9 more) | yi | 0x18DF18 (784 B) | C | src/game/yi/yi_18DF18.c</title></rect>
-<rect x="1040.76" y="398" width="20.50" height="13" fill="#22c55e"><title>Native_803e_FogSetColor (+17 more) | yi | 0x18E228 (1,292 B) | C | src/game/yi/yi_18E228.c</title></rect>
+<rect x="1028.32" y="398" width="12.44" height="13" fill="#22c55e"><title>Native_8034_FpDispDebug (+9 more) | yi | 0x18DF18 (784 B) | C | src/game/yi/yiAtelFog.c</title></rect>
+<rect x="1040.76" y="398" width="20.50" height="13" fill="#22c55e"><title>Native_803e_FogSetColor (+17 more) | yi | 0x18E228 (1,292 B) | C | src/game/yi/yiAtelColor.c</title></rect>
 <rect x="1061.33" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8050_MapPartScaleX | yi | 0x18E738 (36 B) | C</title></rect>
 <rect x="1061.96" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8051_MapPartScaleY | yi | 0x18E760 (36 B) | C</title></rect>
-<rect x="1062.60" y="398" width="3.62" height="13" fill="#22c55e"><title>Native_8052_MapPartSetPos (+1 more) | yi | 0x18E788 (228 B) | C | src/game/yi/yi_18E788.c</title></rect>
+<rect x="1062.60" y="398" width="3.62" height="13" fill="#22c55e"><title>Native_8052_MapPartSetPos (+1 more) | yi | 0x18E788 (228 B) | C | src/game/yi/yiAtelPartPos.c</title></rect>
 <rect x="1066.28" y="398" width="1.71" height="13" fill="#22c55e"><title>Native_8054_MapPartSetY | yi | 0x18E870 (108 B) | C</title></rect>
 <rect x="1068.05" y="398" width="2.35" height="13" fill="#22c55e"><title>Native_8055_MapPartMoveTo | yi | 0x18E8E0 (148 B) | C</title></rect>
 <rect x="1070.47" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8056_MapPartPosX | yi | 0x18E978 (36 B) | C</title></rect>
 <rect x="1071.10" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8057_MapPartPosY | yi | 0x18E9A0 (36 B) | C</title></rect>
-<rect x="1071.74" y="398" width="3.49" height="13" fill="#22c55e"><title>Native_8058_FpSetStickChr (+1 more) | yi | 0x18E9C8 (220 B) | C | src/game/yi/yi_18E9C8.c</title></rect>
+<rect x="1071.74" y="398" width="3.49" height="13" fill="#22c55e"><title>Native_8058_FpSetStickChr (+1 more) | yi | 0x18E9C8 (220 B) | C | src/game/yi/yiAtelEffect.c</title></rect>
 <rect x="1075.29" y="398" width="2.48" height="13" fill="#22c55e"><title>Native_805a_FpResetStick (+1 more) | yi | 0x18EAA8 (156 B) | C</title></rect>
 <rect x="1077.83" y="398" width="2.35" height="13" fill="#22c55e"><title>Native_805c_VideoAtEndSet (+1 more) | yi | 0x18EB48 (148 B) | C</title></rect>
 <rect x="1080.24" y="398" width="5.40" height="13" fill="#22c55e"><title>Native_805e_GuideSetMapNo (+5 more) | yi | 0x18EBE0 (340 B) | C</title></rect>

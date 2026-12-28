@@ -19,7 +19,7 @@ class PolicyAssemblyTest(unittest.TestCase):
         progress = {"ranges": [
             dict(unit="first", section=".text", start="0x100000", bytes=4),
             dict(unit="first", section=".rodata"),
-            dict(unit="game/yi/yi_17A600", section=".text", start="0x100100", bytes=4),
+            dict(unit="game/yi/yiDebugText", section=".text", start="0x100100", bytes=4),
         ]}
         linked = {".part0": (0x100000, b"code"), ".part1": (0x500000, b"data"),
                   ".part2": (0x100100, b"font")}

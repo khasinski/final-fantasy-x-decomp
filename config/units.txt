@@ -130,29 +130,29 @@ game/sa/sa_menu_action	0x1709e0	0x170bc4	tu	tu_119	low; unk_1709E0
 game/sa/sa_movie_task	0x170bc4	0x171530	asm	tu_120	high; unk_170BC4
 game/sa/sa_task	0x171530	0x171ce8	tu	tu_121	low; sa_task
 game/sa/sa_cd_layout	0x171ce8	0x171ef0	tu	tu_122	low; unk_171CE8
-game/yi/yi_171EF0	0x171ef0	0x174ff8	tu	tu_123	low; ~yi
-game/yi/yirender_174FF8	0x174ff8	0x178648	tu	tu_124	low; ~yiRender
-game/yi/yi_178648	0x178648	0x1787e8	tu	tu_125	low; unk_178648
-game/yi/yi_1787E8	0x1787e8	0x17a1b8	tu	tu_126	low; ~yi
-game/yi/yi_17A1B8	0x17a1b8	0x17a600	chunk	tu_127	map debug helpers
-game/yi/yi_17A600	0x17a600	0x17a9c0	chunk	tu_127	aligned 8x8 font and path helpers
-game/yi/yi_17A9C0	0x17a9c0	0x17db20	tu	tu_128	low; unk_17A9C0
+game/yi/yiMap	0x171ef0	0x174ff8	tu	tu_123	low; ~yi
+game/yi/yiRender	0x174ff8	0x178648	tu	tu_124	low; ~yiRender
+game/yi/yiTexDma	0x178648	0x1787e8	tu	tu_125	low; unk_178648
+game/yi/yiPrint	0x1787e8	0x17a1b8	tu	tu_126	low; ~yi
+game/yi/yiDebugDump	0x17a1b8	0x17a600	chunk	tu_127	map debug helpers
+game/yi/yiDebugText	0x17a600	0x17a9c0	chunk	tu_127	aligned 8x8 font and path helpers
+game/yi/yiArc	0x17a9c0	0x17db20	tu	tu_128	low; unk_17A9C0
 game/yi/yiMemory	0x17db20	0x17dc98	tu	tu_129	low; yiMemory
-game/yi/yiimage_17DC98	0x17dc98	0x180618	tu	tu_130	low; ~yiImage
-game/yi/yi_180618	0x180618	0x180b70	tu	tu_131	low; unk_180618
-game/yi/yi_180B70	0x180b70	0x184ea0	tu	tu_132	medium; ~yi
-game/yi/yi_184EA0	0x184ea0	0x187260	tu	tu_133	low; ~yiPacketConvToOMD
-game/yi/yi_187260	0x187260	0x188d98	tu	tu_134	low; ~yiAnimInfo_init
-game/yi/yi_188D98	0x188d98	0x18aa10	tu	tu_135	medium; unk_188D98
-game/yi/yi_18AA10	0x18aa10	0x18b680	tu	tu_136	low; ~yiClutAlloc
-game/yi/yi_18B680	0x18b680	0x18d0f8	tu	tu_137	low; unk_18B680
-game/yi/yi_18D0F8	0x18d0f8	0x18d7f8	tu	tu_138	medium; unk_18D0F8
-game/yi/yi_18D7F8	0x18d7f8	0x18dbb0	tu	tu_139	low; unk_18D7F8
-game/yi/yi_18DBB0	0x18dbb0	0x18df18	tu	tu_140	low; unk_18DBB0
-game/yi/yi_18DF18	0x18df18	0x18e228	tu	tu_141	medium; unk_18DF18
-game/yi/yi_18E228	0x18e228	0x18e788	tu	tu_142	medium; unk_18E228
-game/yi/yi_18E788	0x18e788	0x18e9c8	tu	tu_143	low; unk_18E788
-game/yi/yi_18E9C8	0x18e9c8	0x18ef98	tu	tu_144	low; unk_18E9C8
+game/yi/yiImage	0x17dc98	0x180618	tu	tu_130	low; ~yiImage
+game/yi/yiHostFile	0x180618	0x180b70	tu	tu_131	low; unk_180618
+game/yi/yiOmd	0x180b70	0x184ea0	tu	tu_132	medium; ~yi
+game/yi/yiOmdTex	0x184ea0	0x187260	tu	tu_133	low; ~yiPacketConvToOMD
+game/yi/yiAnim	0x187260	0x188d98	tu	tu_134	low; ~yiAnimInfo_init
+game/yi/yiRipple	0x188d98	0x18aa10	tu	tu_135	medium; unk_188D98
+game/yi/yiClut	0x18aa10	0x18b680	tu	tu_136	low; ~yiClutAlloc
+game/yi/yiPalette	0x18b680	0x18d0f8	tu	tu_137	low; unk_18B680
+game/yi/yiAtelFp	0x18d0f8	0x18d7f8	tu	tu_138	medium; unk_18D0F8
+game/yi/yiAtelPart	0x18d7f8	0x18dbb0	tu	tu_139	low; unk_18D7F8
+game/yi/yiAtelScene	0x18dbb0	0x18df18	tu	tu_140	low; unk_18DBB0
+game/yi/yiAtelFog	0x18df18	0x18e228	tu	tu_141	medium; unk_18DF18
+game/yi/yiAtelColor	0x18e228	0x18e788	tu	tu_142	medium; unk_18E228
+game/yi/yiAtelPartPos	0x18e788	0x18e9c8	tu	tu_143	low; unk_18E788
+game/yi/yiAtelEffect	0x18e9c8	0x18ef98	tu	tu_144	low; unk_18E9C8
 game/rc/rcBBox	0x18ef98	0x18fce0	tu	tu_145	medium; rcBBox
 game/rc/rcPacket	0x18fce0	0x190e38	tu	tu_146	medium; rcPacket
 game/rc/bg/rcbgAnime	0x190e38	0x190f20	tu	tu_147	medium; rcbgAnime
