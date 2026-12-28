@@ -2609,6 +2609,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x265a48, "Wrong size: build/src/game/snd/snd_2D7C20.c.o(.data.snd_common_waves)");
         . = 0x565f48 - 0x300500;
         build/build/cut/data.data_00565F48.s.o(.data)
+        . = 0x565f50 - 0x300500;
+        build/src/game/snd/snd_2D8780.c.o(.data.tk_deci_packet)
+        ASSERT(. == ADDR(.data) + 0x265b5c, "Wrong size: build/src/game/snd/snd_2D8780.c.o(.data.tk_deci_packet)");
+        . = 0x56605c - 0x300500;
+        build/build/cut/data.data_0056605C.s.o(.data)
         . = 0x5660b0 - 0x300500;
         D_005660B0 = . + 0x0;
         build/src/game/tk/tk_2D9188.c.o(.data.iop_hdd_args)

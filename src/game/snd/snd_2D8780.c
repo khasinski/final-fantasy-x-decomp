@@ -142,3 +142,8 @@ void TkInitDeci2(void)
         g_TkDeci2Packet.b09 = 0;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The DECI2 send and header initialization both take sizeof this packet. */
+TkDeci2Packet g_TkDeci2Packet PAL_DATA("tk_deci_packet") = { 0 };
+#endif
