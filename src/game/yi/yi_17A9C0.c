@@ -1560,3 +1560,66 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
     sceWrite(fd, &hdr, 0x40);
     sceClose(fd);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Adjacent output nibbles come from opposite halves of a 128-nibble
+ * bank, with bit 2 of the input index flipped for the second nibble.
+ * Odd banks start four nibbles later in each group of eight. */
+#define YI_NIBBLE_PAIR(i) (i), (64 + ((i) ^ 4))
+#define YI_NIBBLE_ROW(i) YI_NIBBLE_PAIR(i), YI_NIBBLE_PAIR((i) + 8), \
+                         YI_NIBBLE_PAIR((i) + 16), YI_NIBBLE_PAIR((i) + 24)
+u8 g_YiSwizzleColumns4Tbl[256] PAL_DATA("yi_columns4") = {
+    YI_NIBBLE_ROW(0), YI_NIBBLE_ROW(1), YI_NIBBLE_ROW(2), YI_NIBBLE_ROW(3),
+    YI_NIBBLE_ROW(4), YI_NIBBLE_ROW(5), YI_NIBBLE_ROW(6), YI_NIBBLE_ROW(7),
+    YI_NIBBLE_ROW(32), YI_NIBBLE_ROW(33), YI_NIBBLE_ROW(34), YI_NIBBLE_ROW(35),
+    YI_NIBBLE_ROW(36), YI_NIBBLE_ROW(37), YI_NIBBLE_ROW(38), YI_NIBBLE_ROW(39),
+
+    YI_NIBBLE_ROW(4), YI_NIBBLE_ROW(5), YI_NIBBLE_ROW(6), YI_NIBBLE_ROW(7),
+    YI_NIBBLE_ROW(0), YI_NIBBLE_ROW(1), YI_NIBBLE_ROW(2), YI_NIBBLE_ROW(3),
+    YI_NIBBLE_ROW(36), YI_NIBBLE_ROW(37), YI_NIBBLE_ROW(38), YI_NIBBLE_ROW(39),
+    YI_NIBBLE_ROW(32), YI_NIBBLE_ROW(33), YI_NIBBLE_ROW(34), YI_NIBBLE_ROW(35)
+};
+#undef YI_NIBBLE_ROW
+#undef YI_NIBBLE_PAIR
+
+/* The 8-bit path uses the same alternation in a 64-byte bank. */
+#define YI_BYTE_PAIR(i) (i), (32 + ((i) ^ 4))
+#define YI_BYTE_ROW(i) YI_BYTE_PAIR(i), YI_BYTE_PAIR((i) + 8)
+u8 g_YiSwizzleColumnsTbl[128] PAL_DATA("yi_columns8") = {
+    YI_BYTE_ROW(0), YI_BYTE_ROW(1), YI_BYTE_ROW(2), YI_BYTE_ROW(3),
+    YI_BYTE_ROW(4), YI_BYTE_ROW(5), YI_BYTE_ROW(6), YI_BYTE_ROW(7),
+    YI_BYTE_ROW(16), YI_BYTE_ROW(17), YI_BYTE_ROW(18), YI_BYTE_ROW(19),
+    YI_BYTE_ROW(20), YI_BYTE_ROW(21), YI_BYTE_ROW(22), YI_BYTE_ROW(23),
+
+    YI_BYTE_ROW(4), YI_BYTE_ROW(5), YI_BYTE_ROW(6), YI_BYTE_ROW(7),
+    YI_BYTE_ROW(0), YI_BYTE_ROW(1), YI_BYTE_ROW(2), YI_BYTE_ROW(3),
+    YI_BYTE_ROW(20), YI_BYTE_ROW(21), YI_BYTE_ROW(22), YI_BYTE_ROW(23),
+    YI_BYTE_ROW(16), YI_BYTE_ROW(17), YI_BYTE_ROW(18), YI_BYTE_ROW(19)
+};
+#undef YI_BYTE_ROW
+#undef YI_BYTE_PAIR
+
+/* Source block order for the 4-bit page (four columns, eight rows). */
+u8 g_YiSwizzlePage4BlockTable[32] PAL_DATA("yi_page4_blocks") = {
+     0,  2,  8, 10,
+     1,  3,  9, 11,
+     4,  6, 12, 14,
+     5,  7, 13, 15,
+    16, 18, 24, 26,
+    17, 19, 25, 27,
+    20, 22, 28, 30,
+    21, 23, 29, 31
+};
+
+/* Both destinations and the 8-bit source use eight columns, four rows. */
+#define YI_PAGE_BLOCKS { \
+     0,  1,  4,  5, 16, 17, 20, 21, \
+     2,  3,  6,  7, 18, 19, 22, 23, \
+     8,  9, 12, 13, 24, 25, 28, 29, \
+    10, 11, 14, 15, 26, 27, 30, 31  \
+}
+u8 g_YiSwizzlePage4IndexTable[32] PAL_DATA("yi_page4_index") = YI_PAGE_BLOCKS;
+u8 g_YiSwizzlePageBlockTable[32] PAL_DATA("yi_page8_blocks") = YI_PAGE_BLOCKS;
+u8 g_YiSwizzlePageIndexTable[32] PAL_DATA("yi_page8_index") = YI_PAGE_BLOCKS;
+#undef YI_PAGE_BLOCKS
+#endif

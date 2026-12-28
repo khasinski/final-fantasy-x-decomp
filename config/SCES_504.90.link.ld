@@ -988,6 +988,26 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xe4e0, "Wrong size: build/src/game/yi/yirender_174FF8.c.o(.data.yi_empty_gif)");
         . = 0x30e9e0 - 0x300500;
         build/build/cut/data.data_0030E9E0.s.o(.data)
+        . = 0x30e9e8 - 0x300500;
+        build/src/game/yi/yi_17A9C0.c.o(.data.yi_columns4)
+        ASSERT(. == ADDR(.data) + 0xe5e8, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_columns4)");
+        . = 0x30eae8 - 0x300500;
+        build/src/game/yi/yi_17A9C0.c.o(.data.yi_columns8)
+        ASSERT(. == ADDR(.data) + 0xe668, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_columns8)");
+        . = 0x30eb68 - 0x300500;
+        build/src/game/yi/yi_17A9C0.c.o(.data.yi_page4_blocks)
+        ASSERT(. == ADDR(.data) + 0xe688, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_page4_blocks)");
+        . = 0x30eb88 - 0x300500;
+        build/src/game/yi/yi_17A9C0.c.o(.data.yi_page4_index)
+        ASSERT(. == ADDR(.data) + 0xe6a8, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_page4_index)");
+        . = 0x30eba8 - 0x300500;
+        build/src/game/yi/yi_17A9C0.c.o(.data.yi_page8_blocks)
+        ASSERT(. == ADDR(.data) + 0xe6c8, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_page8_blocks)");
+        . = 0x30ebc8 - 0x300500;
+        build/src/game/yi/yi_17A9C0.c.o(.data.yi_page8_index)
+        ASSERT(. == ADDR(.data) + 0xe6e8, "Wrong size: build/src/game/yi/yi_17A9C0.c.o(.data.yi_page8_index)");
+        . = 0x30ebe8 - 0x300500;
+        build/build/cut/data.data_0030EBE8.s.o(.data)
         . = 0x312ea0 - 0x300500;
         build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode2)
         ASSERT(. == ADDR(.data) + 0x129b0, "Wrong size: build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode2)");
