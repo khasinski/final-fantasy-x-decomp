@@ -734,6 +734,14 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x8414, "Wrong size: build/src/game/main/sg_1229D0.c.o(.data.sg_map_dir)");
         . = 0x308914 - 0x300500;
         build/build/cut/data.data_00308914.s.o(.data)
+        . = 0x308918 - 0x300500;
+        build/src/game/tk/tklib.c.o(.data.tk_start_map)
+        ASSERT(. == ADDR(.data) + 0x8435, "Wrong size: build/src/game/tk/tklib.c.o(.data.tk_start_map)");
+        . = 0x308935 - 0x300500;
+        build/src/game/tk/tklib.c.o(.data.tk_first_call)
+        ASSERT(. == ADDR(.data) + 0x8436, "Wrong size: build/src/game/tk/tklib.c.o(.data.tk_first_call)");
+        . = 0x308936 - 0x300500;
+        build/build/cut/data.data_00308936.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");

@@ -1378,3 +1378,8 @@ void TkInit(void)
 #endif
 #endif
 }
+
+#ifndef FFX_PARTIAL_EE
+char g_TkStartMapFilePath[] PAL_DATA("tk_start_map") = "/ffx/proj/event/startmap.txt";
+u8 g_TkFirstCallFlag PAL_DATA("tk_first_call") = 1;
+#endif

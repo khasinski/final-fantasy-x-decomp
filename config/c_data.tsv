@@ -42,6 +42,8 @@ game/main/sg_11FC58	.data.sg_sjis_classes	0x307ff9	0x100
 game/chr/ch_120CF8	.data.sg_step_height	0x308904	0x4
 game/chr/ch_120CF8	.data.sg_id_308908	0x308908	0x1
 game/main/sg_1229D0	.data.sg_map_dir	0x308910	0x4
+game/tk/tklib	.data.tk_start_map	0x308918	0x1d
+game/tk/tklib	.data.tk_first_call	0x308935	0x1
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_126D68	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0
