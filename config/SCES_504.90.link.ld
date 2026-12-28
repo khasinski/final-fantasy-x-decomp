@@ -1041,7 +1041,8 @@ SECTIONS
         build/src/game/yi/yi_180B70.c.o(.data.yi_vif_init)
         ASSERT(. == ADDR(.data) + 0xe910, "Wrong size: build/src/game/yi/yi_180B70.c.o(.data.yi_vif_init)");
         . = 0x30ee10 - 0x300500;
-        build/build/cut/data.data_0030EE10.s.o(.data)
+        build/src/game/yi/yi_180B70.c.o(.data.yi_split_ctx)
+        ASSERT(. == ADDR(.data) + 0x129a0, "Wrong size: build/src/game/yi/yi_180B70.c.o(.data.yi_split_ctx)");
         . = 0x312ea0 - 0x300500;
         build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode2)
         ASSERT(. == ADDR(.data) + 0x129b0, "Wrong size: build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode2)");

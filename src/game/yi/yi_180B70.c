@@ -617,6 +617,11 @@ void yiVu0_TransformVertices(float *m, float *v, int cnt)
     } while (n != 0);
 }
 
+#ifndef FFX_PARTIAL_EE
+/* Both splitting passes clear and reuse this software VIF, including
+ * its 1024 quadwords of VU memory. */
+YiVifCtx yiSplit_ctx __asm__("g_YiSplitCtx") PAL_DATA("yi_split_ctx") = { 0 };
+#else
 extern YiVifCtx yiSplit_ctx __asm__("g_YiSplitCtx");
 /* DEBT(FAKE): the original translation unit defined this object itself, so the assembler knew it was not small
  * data when yiOmd_SplitByBounds was assembled.  Here it is an undefined external, and for those the assembler emits `la`
@@ -624,6 +629,7 @@ extern YiVifCtx yiSplit_ctx __asm__("g_YiSplitCtx");
  * short loop and padded with four nops.  Announcing the symbol with its size (what gcc itself prints at the end of
  * the file) before the function avoids that; it emits no code or data. */
 ASM_EXTERN_SIZE(g_YiSplitCtx, 0x4090);
+#endif
 
 static inline int yiSplit_in_tri(float *a, float *b, float *c, float *p)
 {

@@ -116,6 +116,7 @@ game/yi/yiimage_17DC98	.data.yi_tim2_image	0x30ec08	0x18
 game/yi/yiimage_17DC98	.data.yi_psm_names	0x30ec28	0x70
 game/yi/yi_180618	.data.yi_packed_names	0x30ecf8	0x100
 game/yi/yi_180B70	.data.yi_vif_init	0x30ee00	0x10
+game/yi/yi_180B70	.data.yi_split_ctx	0x30ee10	0x4090
 game/yi/yi_18AA10	.data.yi_clut_mode2	0x312ea0	0x10
 game/yi/yi_18AA10	.data.yi_clut_mode34	0x312eb0	0x10
 game/yi/yi_18B680	.data.yi_hsl_vf1	0x312ec0	0x10
