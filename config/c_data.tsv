@@ -1,3 +1,4 @@
 # PAL unit, section, virtual address and exact compiled size before shifting.
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
+game/atel/atel_14B260	.data.atel_empty	0x30b9c0	0x80
 game/op/opus_294CD8	.data	0x373118	0x430

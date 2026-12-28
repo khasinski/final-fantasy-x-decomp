@@ -264,6 +264,15 @@ int AtelOperationEmpty_Poll(void)
     return 0;
 }
 
+#ifndef FFX_PARTIAL_EE
+#define EMPTY_OPERATION { (AtelInvoke)AtelOperationEmpty, (AtelPoll)AtelOperationEmpty_Poll, 0, 0 }
+AtelOperation g_AtelOperationsEmpty[8] __attribute__((section(".data.atel_empty"))) = {
+    EMPTY_OPERATION, EMPTY_OPERATION, EMPTY_OPERATION, EMPTY_OPERATION,
+    EMPTY_OPERATION, EMPTY_OPERATION, EMPTY_OPERATION, EMPTY_OPERATION
+};
+#undef EMPTY_OPERATION
+#endif
+
 AtelOperation *AtelGetOperation(u32 v)
 {
     return g_AtelNativeTables[v >> 12] + (v & 0xFFF);
