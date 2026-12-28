@@ -718,3 +718,18 @@ s32 op_func_before_wot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count)
 s32 op_func_final_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
     return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_3);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Packet initialization sets the two arenas and caches channels
+ * 0, 1, 2, 8 and 9 before any effect draw is queued. */
+u8 *g_OpEffectPacketBufPtr PAL_DATA("op_effect_base") = 0;
+u8 *g_OpEffectPacketCursor PAL_DATA("op_effect_cursor") = 0;
+u8 *g_OpEffectPacketEnd PAL_DATA("op_effect_end") = 0;
+sptr g_OpGlobalPacketBufPtr PAL_DATA("op_global_base") = 0;
+sptr g_OpGlobalPacketCursor PAL_DATA("op_global_cursor") = 0;
+DmaChannel *g_OpDmaVif0 PAL_DATA("op_dma_vif0") = 0;
+DmaChannel *g_OpDmaVif1 PAL_DATA("op_dma_vif1") = 0;
+DmaChannel *g_OpDmaGif PAL_DATA("op_dma_gif") = 0;
+DmaChannel *g_OpDmaFromSpr PAL_DATA("op_dma_from_spr") = 0;
+DmaChannel *g_OpDmaToSpr PAL_DATA("op_dma_to_spr") = 0;
+#endif

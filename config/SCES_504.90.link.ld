@@ -2469,7 +2469,37 @@ SECTIONS
         build/src/game/op/op_2CEFF0.c.o(.data.op_tex_sizes)
         ASSERT(. == ADDR(.data) + 0xf3440, "Wrong size: build/src/game/op/op_2CEFF0.c.o(.data.op_tex_sizes)");
         . = 0x3f3940 - 0x300500;
-        build/build/cut/data.data_003F3940.s.o(.data)
+        build/src/game/op/op_2B1E08.c.o(.data.op_effect_base)
+        ASSERT(. == ADDR(.data) + 0xf3444, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_effect_base)");
+        . = 0x3f3944 - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_effect_cursor)
+        ASSERT(. == ADDR(.data) + 0xf3448, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_effect_cursor)");
+        . = 0x3f3948 - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_effect_end)
+        ASSERT(. == ADDR(.data) + 0xf344c, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_effect_end)");
+        . = 0x3f394c - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_global_base)
+        ASSERT(. == ADDR(.data) + 0xf3450, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_global_base)");
+        . = 0x3f3950 - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_global_cursor)
+        ASSERT(. == ADDR(.data) + 0xf3454, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_global_cursor)");
+        . = 0x3f3954 - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_dma_vif0)
+        ASSERT(. == ADDR(.data) + 0xf3458, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_dma_vif0)");
+        . = 0x3f3958 - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_dma_vif1)
+        ASSERT(. == ADDR(.data) + 0xf345c, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_dma_vif1)");
+        . = 0x3f395c - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_dma_gif)
+        ASSERT(. == ADDR(.data) + 0xf3460, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_dma_gif)");
+        . = 0x3f3960 - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_dma_from_spr)
+        ASSERT(. == ADDR(.data) + 0xf3464, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_dma_from_spr)");
+        . = 0x3f3964 - 0x300500;
+        build/src/game/op/op_2B1E08.c.o(.data.op_dma_to_spr)
+        ASSERT(. == ADDR(.data) + 0xf3468, "Wrong size: build/src/game/op/op_2B1E08.c.o(.data.op_dma_to_spr)");
+        . = 0x3f3968 - 0x300500;
+        build/build/cut/data.data_003F3968.s.o(.data)
         . = 0x3f3a00 - 0x300500;
         build/src/game/op/op_2B1720.c.o(.data.op_effect_packets)
         ASSERT(. == ADDR(.data) + 0x1e3500, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.op_effect_packets)");

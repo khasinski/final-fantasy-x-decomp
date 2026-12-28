@@ -408,6 +408,16 @@ game/op/opp_2AC750	.data.opp_anim	0x373728	0x68
 game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
 game/op/op_2B1720	.data.op_particle_heap	0x373820	0x80000
 game/op/op_2CEFF0	.data.op_tex_sizes	0x3f3900	0x40
+game/op/op_2B1E08	.data.op_effect_base	0x3f3940	0x4
+game/op/op_2B1E08	.data.op_effect_cursor	0x3f3944	0x4
+game/op/op_2B1E08	.data.op_effect_end	0x3f3948	0x4
+game/op/op_2B1E08	.data.op_global_base	0x3f394c	0x4
+game/op/op_2B1E08	.data.op_global_cursor	0x3f3950	0x4
+game/op/op_2B1E08	.data.op_dma_vif0	0x3f3954	0x4
+game/op/op_2B1E08	.data.op_dma_vif1	0x3f3958	0x4
+game/op/op_2B1E08	.data.op_dma_gif	0x3f395c	0x4
+game/op/op_2B1E08	.data.op_dma_from_spr	0x3f3960	0x4
+game/op/op_2B1E08	.data.op_dma_to_spr	0x3f3964	0x4
 game/op/op_2B1720	.data.op_effect_packets	0x3f3a00	0xf0000
 game/op/op_2B4FF8	.data.op_axis_y	0x4f4120	0x10
 game/op/op_2B4FF8	.data.op_axis_z	0x4f4130	0x10
