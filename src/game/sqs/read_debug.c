@@ -496,3 +496,19 @@ void PcReadFunc_set(void)
     T6_VT->f8C = PcQueueSectorStub;
     T6_VT->f04 = pc_module_file_sector_rel;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The debug loader rewrites the language directory in each writable path
+ * at BATTLE_LANG_OFFSET or CDIDX_LANG_OFFSET before opening the file. */
+#define BATTLE_FILES "host:/ffx/proj/battle/jp/cddata/"
+#define CDIDX_FILES "host:/ffx/proj/prog/cdidx/jp/"
+char g_BtlFatIndexFileName[] PAL_DATA("btl_fat_path") = BATTLE_FILES "cdrom.mdg";
+char g_BtlGroupOffsetsFileName[] PAL_DATA("btl_offsets_path") = BATTLE_FILES "cdrom.fid";
+char g_BtlFileNamesFileName[] PAL_DATA("btl_names_path") = BATTLE_FILES "cdrom.fnd";
+char g_CdIdxFatFileName[] PAL_DATA("cdidx_fat_path") = CDIDX_FILES "cdrom.mdg";
+char g_CdIdxGroupOffsetsFileName[] PAL_DATA("cdidx_offsets_path") = CDIDX_FILES "cdrom.fid";
+char g_CdIdxSizeTblFileName[] PAL_DATA("cdidx_sizes_path") = CDIDX_FILES "sizetbl.bin";
+char g_CdIdxModuleSizeFileName[] PAL_DATA("cdidx_modules_path") = CDIDX_FILES "modulesize.bin";
+#undef CDIDX_FILES
+#undef BATTLE_FILES
+#endif

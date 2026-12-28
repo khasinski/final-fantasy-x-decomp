@@ -179,6 +179,13 @@ game/sqs/sqs_251178	.data.sqs_cmd_cursor	0x32702c	0x4
 game/sqs/sqs_251178	.data.sqs_adpcm	0x327030	0x28
 game/sqs/decode	.data.atel13	0x327058	0x10
 game/sqs/decode	.data.sa_decode	0x327070	0xc
+game/sqs/read_debug	.data.btl_fat_path	0x327080	0x2a
+game/sqs/read_debug	.data.btl_offsets_path	0x3270b0	0x2a
+game/sqs/read_debug	.data.btl_names_path	0x3270e0	0x2a
+game/sqs/read_debug	.data.cdidx_fat_path	0x327110	0x27
+game/sqs/read_debug	.data.cdidx_offsets_path	0x327138	0x27
+game/sqs/read_debug	.data.cdidx_sizes_path	0x327160	0x29
+game/sqs/read_debug	.data.cdidx_modules_path	0x327190	0x2c
 game/abm/ei_258140	.data.ppp_abm	0x3271c0	0x500
 game/abm/abm_25AEB0	.data.map_textures	0x3276c0	0x20
 game/abm/ei_258140	.data.icons_primary	0x3276e0	0x4c

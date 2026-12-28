@@ -1333,6 +1333,41 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x26b7c, "Wrong size: build/src/game/sqs/decode.c.o(.data.sa_decode)");
         . = 0x32707c - 0x300500;
         build/build/cut/data.data_0032707C.s.o(.data)
+        . = 0x327080 - 0x300500;
+        build/src/game/sqs/read_debug.c.o(.data.btl_fat_path)
+        ASSERT(. == ADDR(.data) + 0x26baa, "Wrong size: build/src/game/sqs/read_debug.c.o(.data.btl_fat_path)");
+        . = 0x3270aa - 0x300500;
+        build/build/cut/data.data_003270AA.s.o(.data)
+        . = 0x3270b0 - 0x300500;
+        build/src/game/sqs/read_debug.c.o(.data.btl_offsets_path)
+        ASSERT(. == ADDR(.data) + 0x26bda, "Wrong size: build/src/game/sqs/read_debug.c.o(.data.btl_offsets_path)");
+        . = 0x3270da - 0x300500;
+        build/build/cut/data.data_003270DA.s.o(.data)
+        . = 0x3270e0 - 0x300500;
+        build/src/game/sqs/read_debug.c.o(.data.btl_names_path)
+        ASSERT(. == ADDR(.data) + 0x26c0a, "Wrong size: build/src/game/sqs/read_debug.c.o(.data.btl_names_path)");
+        . = 0x32710a - 0x300500;
+        build/build/cut/data.data_0032710A.s.o(.data)
+        . = 0x327110 - 0x300500;
+        build/src/game/sqs/read_debug.c.o(.data.cdidx_fat_path)
+        ASSERT(. == ADDR(.data) + 0x26c37, "Wrong size: build/src/game/sqs/read_debug.c.o(.data.cdidx_fat_path)");
+        . = 0x327137 - 0x300500;
+        build/build/cut/data.data_00327137.s.o(.data)
+        . = 0x327138 - 0x300500;
+        build/src/game/sqs/read_debug.c.o(.data.cdidx_offsets_path)
+        ASSERT(. == ADDR(.data) + 0x26c5f, "Wrong size: build/src/game/sqs/read_debug.c.o(.data.cdidx_offsets_path)");
+        . = 0x32715f - 0x300500;
+        build/build/cut/data.data_0032715F.s.o(.data)
+        . = 0x327160 - 0x300500;
+        build/src/game/sqs/read_debug.c.o(.data.cdidx_sizes_path)
+        ASSERT(. == ADDR(.data) + 0x26c89, "Wrong size: build/src/game/sqs/read_debug.c.o(.data.cdidx_sizes_path)");
+        . = 0x327189 - 0x300500;
+        build/build/cut/data.data_00327189.s.o(.data)
+        . = 0x327190 - 0x300500;
+        build/src/game/sqs/read_debug.c.o(.data.cdidx_modules_path)
+        ASSERT(. == ADDR(.data) + 0x26cbc, "Wrong size: build/src/game/sqs/read_debug.c.o(.data.cdidx_modules_path)");
+        . = 0x3271bc - 0x300500;
+        build/build/cut/data.data_003271BC.s.o(.data)
         . = 0x3271c0 - 0x300500;
         build/src/game/abm/ei_258140.c.o(.data.ppp_abm)
         ASSERT(. == ADDR(.data) + 0x271c0, "Wrong size: build/src/game/abm/ei_258140.c.o(.data.ppp_abm)");
