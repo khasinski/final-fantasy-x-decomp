@@ -98,6 +98,7 @@ game/menu/tk/tk_234A30	.data.config_jp_no_hdd	0x325fe0	0x24
 game/menu/tk/tk_234A30	.data.tk_config	0x326008	0x20	g_TkMenuConfigLinkDummy=0x1c
 game/menu/tk/tk_237888	.data.tk_wshop	0x326040	0x20	g_TkMenuWShopLinkDummy=0x1c
 game/menu/tk/tk_23A450	.data.tk_ishop	0x326148	0x20	g_TkMenuIShopLinkDummy=0x1c
+game/menu/tk/tk_23C658	.data.tutorials	0x326290	0x70
 game/menu/tk/tk_23C658	.data.tk_tuto	0x326300	0x20	g_TkMenuTutoLinkDummy=0x1c
 game/menu/tk/tk_23CBD0	.data.tk_load	0x3263e8	0x20	g_TkMenuLoadLinkDummy=0x1c
 game/menu/tk/tk_23CBD0	.data.tk_save	0x326410	0x20

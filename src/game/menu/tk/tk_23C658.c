@@ -179,3 +179,19 @@ V5Proc g_TkMenuTutoProcs PAL_DATA("tk_tuto") = {
     .remove = (void (*)(V5Proc *))MenuTuto_ClearChosen,
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+#include "ffx/menu_screens.h"
+
+/* TkMenuCtrlTuto loads a prepared save, sends the request to ATEL and
+ * opens the corresponding screen. Group 42 contains the tutorial saves. */
+TutoEntry g_TkMenuTutoTable[] PAL_DATA("tutorials") = {
+    { TK_MENU_SUMMON,      5, 42,  4 },
+    { TK_MENU_ABILITY_MAP, 2, 42,  5 },
+    { TK_MENU_ABILITY_MAP, 3, 42,  6 },
+    { TK_MENU_KAIZOU,      4, 42,  7 },
+    { TK_MENU_SUMMON,      5, 42,  8 },
+    { TK_MENU_SUMMON,      6, 42,  9 },
+    { TK_MENU_LIMIT,       7, 42, 10 }
+};
+#endif
