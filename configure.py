@@ -42,9 +42,19 @@ text_objs = "\n".join(text_inputs)
 
 # Whole input sections replace their exact ranges in the PAL split.
 SECTION_FILES = ("config/newlib_sections.tsv", "config/c_data.tsv")
-OWNED_SECTIONS = [(unit, section, int(addr, 0), int(size, 0)) for path in SECTION_FILES
-                  for unit, section, addr, size in
-                  (line.split() for line in open(path) if line.strip() and not line.startswith("#"))]
+OWNED_SECTIONS, DATA_ALIASES = [], {}
+for path in SECTION_FILES:
+    for line in open(path):
+        if not line.strip() or line.startswith("#"):
+            continue
+        unit, section, addr, size, *aliases = line.split()
+        addr, size = int(addr, 0), int(size, 0)
+        OWNED_SECTIONS.append((unit, section, addr, size))
+        for alias in aliases:
+            name, offset = alias.split("=")
+            if not section.startswith(".data") or not 0 <= int(offset, 0) < size:
+                raise ValueError(f"Invalid data alias {alias} in {path}")
+            DATA_ALIASES.setdefault(addr, []).append((name, int(offset, 0)))
 
 # Explicit ownership of compiler-emitted literal blocks, verified by ccwrap.
 C_RODATA = json.load(open("config/c_rodata.json")) if os.path.exists("config/c_rodata.json") else {}
@@ -191,7 +201,10 @@ def data_objs():
         parts[addr] = (f"build/{path}.o(.data)", None)
     lines = []
     for addr, (obj, size) in sorted(parts.items()):
-        lines += [f"        . = {addr:#x} - {DATA_START:#x};", f"        {obj}"]
+        lines.append(f"        . = {addr:#x} - {DATA_START:#x};")
+        for name, offset in DATA_ALIASES.get(addr, []):
+            lines.append(f"        {name} = . + {offset:#x};")
+        lines.append(f"        {obj}")
         if size:
             lines.append(f'        ASSERT(. == ADDR(.data) + {addr + size - DATA_START:#x}, "Wrong size: {obj}");')
     return "\n".join(lines)
