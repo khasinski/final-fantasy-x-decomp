@@ -667,6 +667,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x255c0, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.tk_kaizou)");
         . = 0x325ac0 - 0x300500;
         build/build/cut/data.data_00325AC0.s.o(.data)
+        . = 0x325d28 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.key_pages)
+        ASSERT(. == ADDR(.data) + 0x25834, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.key_pages)");
+        . = 0x325d34 - 0x300500;
+        build/build/cut/data.data_00325D34.s.o(.data)
         . = 0x325d38 - 0x300500;
         g_TkMenuNameEntryLinkDummy = . + 0x1c;
         build/src/game/menu/menu_234910.c.o(.data.tk_name_entry)

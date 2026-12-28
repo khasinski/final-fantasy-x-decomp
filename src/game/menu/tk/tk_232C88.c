@@ -1048,3 +1048,10 @@ void MenuNameEntry_SleepWhenDone(void)
         TOClearAllEntries();
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+extern u16 D_00325C70[], D_00325C48[];
+u16 *g_TkMenuNameEntryKeyPageTable[3] __attribute__((section(".data.key_pages"))) = {
+    D_00325C70, D_00325C48, g_TkMenuNameEntryKeyPage2
+};
+#endif

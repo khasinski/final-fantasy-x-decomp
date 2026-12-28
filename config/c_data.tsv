@@ -24,6 +24,7 @@ game/menu/tk/tk_22CE70	.data.aeon_stats	0x325900	0x118
 game/menu/tk/tk_22CE70	.data.tk_summon	0x325a18	0x20	g_TkMenuSummonLinkDummy=0x1c
 game/menu/tk/tk_22FB30	.data.tk_limit	0x325a78	0x20	g_TkMenuLimitLinkDummy=0x1c
 game/menu/tk/tk_2315E8	.data.tk_kaizou	0x325aa0	0x20	g_TkMenuKaizouLinkDummy=0x1c
+game/menu/tk/tk_232C88	.data.key_pages	0x325d28	0xc
 game/menu/menu_234910	.data.tk_name_entry	0x325d38	0x20	g_TkMenuNameEntryLinkDummy=0x1c
 game/menu/tk/tk_234A30	.data.tk_config	0x326008	0x20	g_TkMenuConfigLinkDummy=0x1c
 game/menu/tk/tk_237888	.data.tk_wshop	0x326040	0x20	g_TkMenuWShopLinkDummy=0x1c
