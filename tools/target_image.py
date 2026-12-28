@@ -82,8 +82,9 @@ def relocated_sites(pointers, recipe, mapping):
         raise ValueError(f"Unknown omitted PAL pointer at {min(omitted):#x}")
 
 
-def linked_data(progress, linked):
+def linked_data(progress, linked, expected=()):
     """Consume the linker's real output for every registered initializer and jump table."""
+    required = {item.address: item for item in expected}
     for i, item in enumerate(progress["ranges"]):
         name = item["section"].split(".cjt")[0]
         if name == ".text":
@@ -91,7 +92,30 @@ def linked_data(progress, linked):
         addr, raw = linked.get(f".part{i}", (None, b""))
         if addr != int(item["start"], 0) or not raw or len(raw) != item["bytes"]:
             raise ValueError(f"{item['unit']}: missing or shifted {name} in linked output")
-        yield name, addr, raw
+        if "input_section" in item:
+            row = required.pop(addr, None)
+            if (name != ".data" or row is None or row.size != len(raw)
+                    or (row.unit, row.section) != (item["unit"], item["input_section"])):
+                raise ValueError(f"Unexpected regional input at {addr:#x}")
+            yield name, addr, raw, row.origin
+        elif name == ".data" and item["unit"] == "callbacks" and expected:
+            yield name, addr, raw, "callbacks"
+        else:
+            yield name, addr, raw
+    if required:
+        raise ValueError(f"Missing linked C data at {min(required):#x}")
+
+
+def retail_slices(start, end, reserved):
+    """Subtract sorted linked inputs, including ones across a region boundary."""
+    for lo, hi in reserved:
+        if lo >= end:
+            break
+        if start < lo:
+            yield start, lo
+        start = max(start, hi)
+    if start < end:
+        yield start, end
 
 
 def assemble_data(spans, source, recipe, symbols, functions, linked, pointers, *, trace=None):
@@ -111,18 +135,32 @@ def assemble_data(spans, source, recipe, symbols, functions, linked, pointers, *
         if trace is not None:
             trace(name, addr, len(raw), "pal_relocated" if from_pal else owner)
 
+    # Reserve the regional inputs before copying the remaining retail ranges.
+    # Keep the full translation map for pointers *to* those inputs.
+    other = []
+    reserved = []
+    for name, addr, raw, *origin in linked:
+        if origin and origin[0] in ("c_data", "generated"):
+            place(name, addr, raw, origin[0])
+            reserved.append((addr, addr + len(raw)))
+        else:
+            other.append((name, addr, raw, origin[0] if origin else "linked"))
+    reserved.sort()
     mapping = []
     for name, start, end, old in regions(spans, source, recipe, symbols):
         if old is None:
             continue
         base, raw = source[name]
-        out[name][start-spans[name][0]:end-spans[name][0]] = raw[old-base:old-base+end-start]
         mapping.append((old, old + end - start, start))
-        if trace is not None:
-            trace(name, start, end - start, "pal_copy")
+        for lo, hi in retail_slices(start, end, reserved):
+            offset = lo - spans[name][0]
+            src = old - base + lo - start
+            out[name][offset:offset+hi-lo] = raw[src:src+hi-lo]
+            if trace is not None:
+                trace(name, lo, hi - lo, "pal_copy")
 
-    for name, addr, raw in linked:
-        place(name, addr, raw, "linked")
+    for name, addr, raw, owner in other:
+        place(name, addr, raw, owner)
     for label, value in recipe["settings"].items():
         place(".data", address(label, symbols), bytes([value]), "settings")
     def resolve(label):
@@ -222,7 +260,9 @@ def rebuild(key, folder, layout, *, trace=None):
     recipe = json.loads((DATA / (layout_key + ".json")).read_text())
     symbols = json.loads(Path("config/targets", layout_key + ".json").read_text())["symbols"]
     functions = progress["functions"] | assembly["functions"]
-    linked = linked_data(progress, sections((folder / "units.elf").read_bytes()))
+    from tools.regional_data import plan
+    expected = plan(layout_key, recipe, symbols)
+    linked = linked_data(progress, sections((folder / "units.elf").read_bytes()), expected)
     parts, stats = assemble_data(spans, source, recipe, symbols, functions, linked,
                                  pointer_sites(DATA / "pal_pointers.tsv"), trace=trace)
     parts[".text"] = text
