@@ -48,12 +48,12 @@ def norm(body):
 
 
 def cid_of(path):
-    m = re.search(r"group11/(\d{5})/", path)
+    m = re.search(r"group11/(\d{5})(?:_[a-z0-9_]+)?/", path)
     return m.group(1) if m else None
 
 
 def qualified(name, path, taken):
-    cid = cid_of(path)
+    cid = cid_of(path) or "Shared"
     if name.startswith("Ovl") and not re.match(r"Ovl\d", name):
         base = f"Ovl{cid}{name[3:]}"
     else:

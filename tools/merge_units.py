@@ -65,7 +65,11 @@ def plan():
         if f.name.startswith("."):
             continue
         for inc in re.findall(r'#include\s+"([^"]+\.c)"', f.read_text(errors="replace")):
-            included.add(str((f.parent / inc).resolve().relative_to(ROOT)))
+            for base in (f.parent, ROOT / "include", ROOT / "overlays"):
+                target = (base / inc).resolve()
+                if target.is_file():
+                    included.add(str(target.relative_to(ROOT)))
+                    break
     groups = defaultdict(list)
     for src, owners in by_src.items():
         if len(owners) != 1 or src in included:
