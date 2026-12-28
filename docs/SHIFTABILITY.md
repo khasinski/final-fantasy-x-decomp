@@ -4,6 +4,8 @@
 first scene with advancing frames in PCSX2.** The matching PAL ELF remains
 byte-identical. This tests early resident execution with the original PAL
 disc. The disc still contains battle effects with fixed resident calls.
+The [next experiment](EFFECT_RELINK.md) relinks all 584 group 0x11
+effects and runs two of them from temporary disc copies on PAL +8,192.
 
 ## Reproduce
 
@@ -268,7 +270,7 @@ against verified bytes, rejecting conflicting rewrites of a shared site.
   compressed payloads and overlays outside group 0x11 still require
   separate discovery. No overlay was installed into the boot image.
 
-## Verification and remaining work
+## Stage 4 verification
 
 The stock PAL build, control link and nine other resident images matched
 their disc inputs. The PAL SHA-256 is
@@ -304,15 +306,14 @@ The [reporting guide](REPORTING.md) documents `make progress` for the
 combined rebuild. The separate PAL experiment never supplies inputs to the
 matching pipeline.
 
+## Remaining work after the effect tests
+
 1. Keep the four-image check and add probes within other units. Resolve
    ambiguous data by tracing actual reads, particularly indirect calls
    and packed resources. Test new alignment boundaries and independent
    data growth.
-2. Relink group 0x11 against a resident export map before testing battle
-   effects. Recompute both halves, preserve shared object placements
-   and reject conflicting rewrites. Review the 1,086 uncovered high/low
-   candidates separately.
-3. Establish how rebuilt effects will be loaded, then test transitions,
-   movies, menus, battles and return paths. The original effect files
-   on disc still call the original addresses. A successful first scene
-   gives no coverage of those paths.
+2. Review the 1,086 high/low candidates separately. Check resources
+   and other overlay groups for callbacks with independent evidence.
+3. Test deployment of all relinked effects together, including files
+   that might exceed their compressed slots. Exercise more transitions,
+   movies, menus, battles and return paths.

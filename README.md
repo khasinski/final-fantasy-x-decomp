@@ -9,8 +9,9 @@ The rebuilt main ELF matches the original byte for byte on all 10 identified dis
 
 The matching build requires a retail ELF extracted from your disc. Most of
 the initialized data still comes from that file. Three [experimental PAL
-layouts](docs/SHIFTABILITY.md) reach the first scene in PCSX2. The full game
-is not shiftable yet. Battle effects on disc still use fixed resident addresses.
+layouts](docs/SHIFTABILITY.md) reach the first scene in PCSX2. All 584
+[PAL effects](docs/EFFECT_RELINK.md) relink for those layouts. Two ran with
+the 8,192-byte shift. Full-game shiftability remains unverified.
 
 Some units use an assembler rebuilt from Sony's GPL sources with
 [one fix](tools/cc/ee-as-delay/README.md) or
