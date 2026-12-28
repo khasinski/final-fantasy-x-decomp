@@ -1620,6 +1620,18 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x233c4, "Wrong size: build/src/game/menu/to/to_209460.c.o(.data.swap_menu_lang)");
         . = 0x3238c4 - 0x300500;
         build/build/cut/data.data_003238C4.s.o(.data)
+        . = 0x3238d0 - 0x300500;
+        D_003238D0 = . + 0x0;
+        g_TOMenuPadHold = . + 0x12;
+        g_TOMenuPadTrigger = . + 0x14;
+        g_TOMenuPadRepeat = . + 0x16;
+        g_TOMenuPadHold2 = . + 0x18;
+        g_TOMenuPadTrigger2 = . + 0x1a;
+        g_TOMenuPadRepeat2 = . + 0x1c;
+        build/src/game/menu/to/to_20C188.c.o(.data.menu_pad)
+        ASSERT(. == ADDR(.data) + 0x23410, "Wrong size: build/src/game/menu/to/to_20C188.c.o(.data.menu_pad)");
+        . = 0x323910 - 0x300500;
+        build/build/cut/data.data_00323910.s.o(.data)
         . = 0x3248c0 - 0x300500;
         D_003248C1 = . + 0x1;
         build/src/game/menu/menu_20E248.c.o(.data.ascii_codes)

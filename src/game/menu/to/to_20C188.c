@@ -330,3 +330,8 @@ void *TOReadMessageFileAuto(int id, int option)
     return buf;
 }
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TOInitPadData clears both sets of button masks and their repeat timers together. */
+PadBlock toPad PAL_DATA("menu_pad") = { 0 };
+#endif
