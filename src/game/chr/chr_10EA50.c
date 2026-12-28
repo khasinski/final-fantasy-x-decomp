@@ -860,3 +860,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     }
     return pkt;
 }
+
+#ifndef FFX_PARTIAL_EE
+s32 g_ChrEffectTexLinear PAL_DATA("chr_effect_linear") = 1;
+#endif
