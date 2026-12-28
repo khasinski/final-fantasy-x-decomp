@@ -553,6 +553,10 @@ SECTIONS
     .data : SUBALIGN(1) {
         . = 0x300500 - 0x300500;
         build/build/cut/data.data_00300500.s.o(.data)
+        . = 0x373118 - 0x300500;
+        build/src/game/op/opus_294CD8.c.o(.data)
+        . = 0x373548 - 0x300500;
+        build/build/cut/data.data_00373548.s.o(.data)
         . = 0x567eb8 - 0x300500;
         build/src/sdk/newlib/libc/reent/impure.c.o(.data)
         . = 0x5681a8 - 0x300500;

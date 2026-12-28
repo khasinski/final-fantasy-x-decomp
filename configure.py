@@ -40,9 +40,11 @@ for chunk in chunks:
     text_inputs.append(f"        build/{SOURCE[chunk]}.o(.text)")
 text_objs = "\n".join(text_inputs)
 
-# Newlib objects are linked whole: config/newlib_sections.tsv has the place of their .rodata and .data.
-NEWLIB = [(f[0], f[1], int(f[2], 16), int(f[3], 16)) for f in
-          (l.split() for l in open("config/newlib_sections.tsv") if l.strip() and not l.startswith("#"))]
+# Whole input sections replace their exact ranges in the PAL split.
+SECTION_FILES = ("config/newlib_sections.tsv", "config/c_data.tsv")
+OWNED_SECTIONS = [(unit, section, int(addr, 0), int(size, 0)) for path in SECTION_FILES
+                  for unit, section, addr, size in
+                  (line.split() for line in open(path) if line.strip() and not line.startswith("#"))]
 
 # Explicit ownership of compiler-emitted literal blocks, verified by ccwrap.
 C_RODATA = json.load(open("config/c_rodata.json")) if os.path.exists("config/c_rodata.json") else {}
@@ -61,11 +63,11 @@ for _unit, _v in C_RODATA.items():
     _plist = _v["piece"] if isinstance(_v["piece"], list) else [_v["piece"]]
     if _plist[0] not in _layout_pieces or longer(_plist[-1], _v["address"] + _v["size"]):
         # inside or at the start of a longer piece of an older split: cut out of it like a newlib section
-        NEWLIB.append((_unit, ".rodata", _v["address"], _v["size"]))
+        OWNED_SECTIONS.append((_unit, ".rodata", _v["address"], _v["size"]))
         continue
     C_PIECES[_plist[0]] = (_unit, _v)
     C_SKIP_PIECES.update(_plist[1:])
-NEWLIB.sort(key=lambda n: n[2])
+OWNED_SECTIONS.sort(key=lambda n: n[2])
 
 # Explicit ownership of compiler-emitted .lit4 blocks (-G4/-G8), verified by ccwrap.
 C_LIT4 = json.load(open("config/c_lit4.json")) if os.path.exists("config/c_lit4.json") else {}
@@ -107,7 +109,7 @@ def cut(path, base, ranges):
     """Write the parts of a splat data file that lie in the address ranges to build/cut/. Returns [(address, file)]."""
     out = [(lo, f"build/cut/{os.path.basename(path)[:-2]}_{lo:08X}.s") for lo, hi in ranges]
     CUT[path] = [f for _, f in out]
-    newest = max(os.path.getmtime(f) for f in (path, "config/newlib_sections.tsv", "config/c_rodata.json",
+    newest = max(os.path.getmtime(f) for f in (path, *SECTION_FILES, "config/c_rodata.json",
                                               "configure.py", "tools/pal_fields.py", CALLBACKS, POINTERS))
     if all(os.path.exists(f) and os.path.getmtime(f) > newest for _, f in out):
         return out
@@ -137,9 +139,9 @@ def cut(path, base, ranges):
 
 
 def around(section, lo, hi):
-    """[(start, end)] of lo..hi without the newlib objects, and the units whose section starts there"""
+    """Return remaining blob ranges and the units whose input sections start here."""
     rest, inside, start = [], [], lo
-    for unit, name, address, size in NEWLIB:
+    for unit, name, address, size in OWNED_SECTIONS:
         if name == section and lo < address + size and address < hi:
             if address >= start:
                 inside.append((address, unit))
