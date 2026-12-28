@@ -26,6 +26,11 @@ game/menu/tk/tk_22FB30	.data.tk_limit	0x325a78	0x20	g_TkMenuLimitLinkDummy=0x1c
 game/menu/tk/tk_2315E8	.data.tk_kaizou	0x325aa0	0x20	g_TkMenuKaizouLinkDummy=0x1c
 game/menu/tk/tk_232C88	.data.key_pages	0x325d28	0xc
 game/menu/menu_234910	.data.tk_name_entry	0x325d38	0x20	g_TkMenuNameEntryLinkDummy=0x1c
+game/menu/tk/tk_234A30	.data.config_items	0x325d60	0x210	g_TkMenuConfigVibrationItemEnabled=0x1bc
+game/menu/tk/tk_234A30	.data.config_hdd	0x325f70	0x24
+game/menu/tk/tk_234A30	.data.config_no_hdd	0x325f98	0x20
+game/menu/tk/tk_234A30	.data.config_jp_hdd	0x325fb8	0x28
+game/menu/tk/tk_234A30	.data.config_jp_no_hdd	0x325fe0	0x24
 game/menu/tk/tk_234A30	.data.tk_config	0x326008	0x20	g_TkMenuConfigLinkDummy=0x1c
 game/menu/tk/tk_237888	.data.tk_wshop	0x326040	0x20	g_TkMenuWShopLinkDummy=0x1c
 game/menu/tk/tk_23A450	.data.tk_ishop	0x326148	0x20	g_TkMenuIShopLinkDummy=0x1c

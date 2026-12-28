@@ -678,6 +678,26 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x25858, "Wrong size: build/src/game/menu/menu_234910.c.o(.data.tk_name_entry)");
         . = 0x325d58 - 0x300500;
         build/build/cut/data.data_00325D58.s.o(.data)
+        . = 0x325d60 - 0x300500;
+        g_TkMenuConfigVibrationItemEnabled = . + 0x1bc;
+        build/src/game/menu/tk/tk_234A30.c.o(.data.config_items)
+        ASSERT(. == ADDR(.data) + 0x25a70, "Wrong size: build/src/game/menu/tk/tk_234A30.c.o(.data.config_items)");
+        . = 0x325f70 - 0x300500;
+        build/src/game/menu/tk/tk_234A30.c.o(.data.config_hdd)
+        ASSERT(. == ADDR(.data) + 0x25a94, "Wrong size: build/src/game/menu/tk/tk_234A30.c.o(.data.config_hdd)");
+        . = 0x325f94 - 0x300500;
+        build/build/cut/data.data_00325F94.s.o(.data)
+        . = 0x325f98 - 0x300500;
+        build/src/game/menu/tk/tk_234A30.c.o(.data.config_no_hdd)
+        ASSERT(. == ADDR(.data) + 0x25ab8, "Wrong size: build/src/game/menu/tk/tk_234A30.c.o(.data.config_no_hdd)");
+        . = 0x325fb8 - 0x300500;
+        build/src/game/menu/tk/tk_234A30.c.o(.data.config_jp_hdd)
+        ASSERT(. == ADDR(.data) + 0x25ae0, "Wrong size: build/src/game/menu/tk/tk_234A30.c.o(.data.config_jp_hdd)");
+        . = 0x325fe0 - 0x300500;
+        build/src/game/menu/tk/tk_234A30.c.o(.data.config_jp_no_hdd)
+        ASSERT(. == ADDR(.data) + 0x25b04, "Wrong size: build/src/game/menu/tk/tk_234A30.c.o(.data.config_jp_no_hdd)");
+        . = 0x326004 - 0x300500;
+        build/build/cut/data.data_00326004.s.o(.data)
         . = 0x326008 - 0x300500;
         g_TkMenuConfigLinkDummy = . + 0x1c;
         build/src/game/menu/tk/tk_234A30.c.o(.data.tk_config)

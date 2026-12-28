@@ -616,3 +616,38 @@ V5Proc g_TkMenuConfigProcs __attribute__((section(".data.tk_config"))) = {
     .remove = (void (*)(V5Proc *))MenuConfig_RemoveNop,
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* MenuConfig_SelectRowList selects a subset of this storage.
+ * The vibration row's enabled field is also referenced directly. */
+MenuConfigItem g_TkMenuConfigItems[11] __attribute__((section(".data.config_items"))) = {
+    { 0, 2, 0, 1, MenuConfig_GetSoundMode, MenuConfig_SetSoundMode, 0, 3, {{2}, {1}}, {3, 0, 74} },
+    { 0, 2, 0, 1, MenuConfig_GetBit8, MenuConfig_SetOption1, 7, 3, {{8}, {9}} },
+    { 0, 2, 0, 1, MenuConfig_GetBit9, MenuConfig_SetBit9, 10, 3, {{11}, {12}} },
+    { 0, 2, 0, 1, MenuConfig_GetBit5, MenuConfig_SetBit5, 13, 3, {{14}, {15}} },
+    { 0, 2, 0, 1, MenuConfig_GetBit1, MenuConfig_SetBit1, 4, 3, {{6}, {5}} },
+    { 0, 2, 0, 1, MenuConfig_GetBit10, MenuConfig_SetBit10, 16, 3, {{17}, {18}} },
+    { 0, 2, 0, 1, MenuConfig_GetBit11, MenuConfig_SetBit11, 22, 3, {{23}, {24}} },
+    { 0, 2, 0, 1, MenuConfig_GetBit6, MenuConfig_SetBit6, 19, 3, {{20}, {21}} },
+    { 0, 2, 0, 1, MenuConfig_GetEnglish, MenuConfig_SetEnglish, 35, 3, {{36}, {37}} },
+    { 0, 2, 0, 1, MenuConfig_GetVibration, MenuConfig_SetVibration, 25, 3, {{26}, {27}} },
+    { 0, 2, 0, 1, MenuConfig_GetHdd, MenuConfig_SetHdd, 31, 3, {{32}, {33}} }
+};
+
+#define COMMON_ROWS &g_TkMenuConfigItems[0], &g_TkMenuConfigItems[2], &g_TkMenuConfigItems[3], \
+                    &g_TkMenuConfigItems[4], &g_TkMenuConfigItems[5], &g_TkMenuConfigItems[6], \
+                    &g_TkMenuConfigItems[7], &g_TkMenuConfigItems[9]
+MenuConfigItem *g_TkMenuConfigRowListOtherLangHdd[9] __attribute__((section(".data.config_hdd"))) = {
+    COMMON_ROWS, &g_TkMenuConfigItems[10]
+};
+MenuConfigItem *g_TkMenuConfigRowListOtherLangNoHdd[8] __attribute__((section(".data.config_no_hdd"))) = {
+    COMMON_ROWS
+};
+MenuConfigItem *g_TkMenuConfigRowListJpHdd[10] __attribute__((section(".data.config_jp_hdd"))) = {
+    COMMON_ROWS, &g_TkMenuConfigItems[8], &g_TkMenuConfigItems[10]
+};
+MenuConfigItem *g_TkMenuConfigRowListJpNoHdd[9] __attribute__((section(".data.config_jp_no_hdd"))) = {
+    COMMON_ROWS, &g_TkMenuConfigItems[8]
+};
+#undef COMMON_ROWS
+#endif
