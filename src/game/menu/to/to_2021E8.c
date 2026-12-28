@@ -1172,3 +1172,25 @@ void TOAlignMessageRight(TOMsgWindow *win, u8 *text, TextItem *out)
     _TOGetMessageWH(win->id, text, &size[0], &size[1], win->fontMode, 3);
     out->box.x0 = win->box.x1 - size[0];
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Two message modes use the plain window and two include the speaker name. */
+const V4MenuDef g_TOMessageCallbackTable[4] __attribute__((section(".data.messages"))) = {
+    {
+        { _TOInitMessageWaitNormal, 0, TOTextScrollStepLang, _TOCloseMessageWaitNormal, _TOClearMessageWaitNormal },
+        _TODrawMessageWaitNormal, TOFirstInitMessageNormal, _TOSetNewPageMessageNormal
+    },
+    {
+        { _TOInitMessageWaitNormal, 0, TOTextScrollStepLang, _TOCloseMessageWaitNormal, _TOClearMessageWaitNormal },
+        _TODrawMessageWaitNormal, TOFirstInitMessageNormal, _TOSetNewPageMessageNormal
+    },
+    {
+        { _TOInitMessageWaitNamesp, 0, TOTextScrollStep, _TOCloseMessageWaitNamesp, _TOClearMessageWaitNormal },
+        _TODrawMessageWaitNamesp, _TOFirstInitMessageNamesp, _TOSetNewPageMessageNamesp
+    },
+    {
+        { _TOInitMessageWaitNamesp, 0, TOTextScrollStep, _TOCloseMessageWaitNamesp, _TOClearMessageWaitNormal },
+        _TODrawMessageWaitNamesp, _TOFirstInitMessageNamesp, _TOSetNewPageMessageNamesp
+    }
+};
+#endif
