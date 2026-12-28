@@ -222,3 +222,39 @@ int TOStrWidth10_2(const char *text)
 {
     return strlen(text) * 10;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TOAsciiToFontCodes indexes this map by ASCII minus space. A zero prefix
+ * emits just the second byte. Letters use the two-byte alphabet on page
+ * 0x2c. The split label g_TOAsciiFontCodeTableByte1 points at byte one. */
+#define SINGLE(code) { 0, (code) }
+#define LETTER(index) { 0x2c, 0x30 + (index) }
+u8 g_TOAsciiFontCodeTable['z' - ' ' + 1][2] PAL_DATA("ascii_codes") = {
+    /* 0x20 through 0x2f */
+    SINGLE(0x3a), SINGLE(0x3b), SINGLE(0x3a), SINGLE(0x3a),
+    SINGLE(0x3a), SINGLE(0x3f), SINGLE(0x40), SINGLE(0x3a),
+    SINGLE(0x42), SINGLE(0x43), SINGLE(0x44), SINGLE(0x45),
+    SINGLE(0x46), SINGLE(0x47), SINGLE(0x48), SINGLE(0x49),
+    /* 0x30 through 0x40 */
+    SINGLE('0'), SINGLE('1'), SINGLE('2'), SINGLE('3'), SINGLE('4'),
+    SINGLE('5'), SINGLE('6'), SINGLE('7'), SINGLE('8'), SINGLE('9'),
+    SINGLE(0x4a), SINGLE(0x4b), SINGLE(0x3a), SINGLE(0x4d),
+    SINGLE(0x3a), SINGLE(0x4f), SINGLE(0x3a),
+    /* A through Z */
+    LETTER(0),  LETTER(1),  LETTER(2),  LETTER(3),  LETTER(4),  LETTER(5),
+    LETTER(6),  LETTER(7),  LETTER(8),  LETTER(9),  LETTER(10), LETTER(11),
+    LETTER(12), LETTER(13), LETTER(14), LETTER(15), LETTER(16), LETTER(17),
+    LETTER(18), LETTER(19), LETTER(20), LETTER(21), LETTER(22), LETTER(23),
+    LETTER(24), LETTER(25),
+    /* 0x5b through 0x60 */
+    SINGLE(0x4c), SINGLE(0x3a), SINGLE(0x4e), SINGLE(0x3a), SINGLE(0x3a), SINGLE(0x3a),
+    /* a through z */
+    LETTER(26), LETTER(27), LETTER(28), LETTER(29), LETTER(30), LETTER(31),
+    LETTER(32), LETTER(33), LETTER(34), LETTER(35), LETTER(36), LETTER(37),
+    LETTER(38), LETTER(39), LETTER(40), LETTER(41), LETTER(42), LETTER(43),
+    LETTER(44), LETTER(45), LETTER(46), LETTER(47), LETTER(48), LETTER(49),
+    LETTER(50), LETTER(51)
+};
+#undef LETTER
+#undef SINGLE
+#endif

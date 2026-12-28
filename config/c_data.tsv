@@ -121,6 +121,7 @@ game/menu/to/to_208448	.data.windows	0x323710	0x138
 game/menu/to/to_209460	.data.message_frame	0x323848	0x60
 game/menu/to/to_209460	.data.swap_lang	0x3238ac	0x4
 game/menu/to/to_209460	.data.swap_menu_lang	0x3238c0	0x4
+game/menu/menu_20E248	.data.ascii_codes	0x3248c0	0xb6	D_003248C1=1
 game/menu/tk/tk_20EC90	.data.track_lengths	0x324978	0xb
 game/menu/to/to_214650	.data.btl_status_visible	0x3249aa	0x1	D_003249AA=0
 game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
