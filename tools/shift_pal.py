@@ -7,7 +7,7 @@ import struct
 import subprocess
 
 from tools.ee_elf import LAYOUTS, align, pack
-from tools.port_units import HI16, J26, R32, word
+from tools.port_units import HI16, J26, LO16, R32, signed, word
 from tools.status_sections import symbols
 from tools.targets import REGISTRY
 from tools.verify_target import CROSS, sections
@@ -63,6 +63,16 @@ def displacement(address, growth):
     return 0
 
 
+def check_pair(high, low, moved_high, moved_low, growth):
+    """Reconstruct a linked address with a signed low half, including the carry."""
+    address = (((high & 0xffff) << 16) + signed(low)) & 0xffffffff
+    expected = address + displacement(address, growth)
+    hi = (high & 0xffff0000) | (((expected + 0x8000) >> 16) & 0xffff)
+    lo = (low & 0xffff0000) | (expected & 0xffff)
+    if (moved_high, moved_low) != (hi, lo):
+        raise ValueError(f"Incorrect HI16/LO16 for {address:#x}, expected {expected:#x}")
+
+
 def verify_growth(control, raw, growth):
     before = sections(control)
     after = sections(raw)
@@ -76,17 +86,28 @@ def verify_growth(control, raw, growth):
                 raise ValueError(f"{n}: inconsistent symbol movement")
     # Check every absolute word and direct jump, including fixed external targets.
     # HI16 changes count actual opcode fields affected by signed low-half carries.
-    counts = dict(words=0, jumps=0, high_changes=0)
+    counts = dict(words=0, jumps=0, high_changes=0, high_pairs=0)
     for sec in PAL.sections():
         base, data = before[sec]
         start, shifted = after[sec]
         expected = bytearray(data) if sec != ".text" else None
+        # Preserve REL order. Several highs may share the next low, even
+        # across branches where a linear register scan sees another LUI.
+        pending = []
         for site, info in struct.iter_unpack("<II", before.get(".rel" + sec, (0, b""))[1]):
             old = word(data, site - base)
             new = word(shifted, site + displacement(site, growth) - start)
             kind = info & 255
             if kind == HI16:
                 counts["high_changes"] += int(old != new)
+                pending.append((info >> 8, old, new))
+            if kind == LO16:
+                for symbol, high, moved in pending:
+                    if symbol != info >> 8:
+                        raise ValueError(f"Unpaired HI16 before {site:#x}")
+                    check_pair(high, old, moved, new, growth)
+                    counts["high_pairs"] += 1
+                pending.clear()
             if kind in (R32, J26):
                 counts["words" if kind == R32 else "jumps"] += 1
                 addr = old if kind == R32 else (old & 0x3ffffff) << 2
@@ -95,6 +116,8 @@ def verify_growth(control, raw, growth):
                     raise ValueError(f"Incorrect relocation at {site:#x}")
                 if expected is not None:
                     struct.pack_into("<I", expected, site - base, old + delta)
+        if pending:
+            raise ValueError(f"{sec}: missing LO16")
         if expected is not None and shifted != expected:
             raise ValueError(f"{sec}: unexpected bytes outside relocation fields")
     return counts

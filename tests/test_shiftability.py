@@ -58,6 +58,11 @@ _gp = . + 0x7ff0;
             with self.assertRaises(ValueError):
                 pal.script(bad, 0x100, True)
 
+    def test_frame_counter_carry(self):
+        pal.check_pair(0x3c020030, 0x8c437f2c, 0x3c020031, 0x8c439f2c, 0x2000)
+        with self.assertRaises(ValueError):
+            pal.check_pair(0x3c020030, 0x8c437f2c, 0x3c020030, 0x8c439f2c, 0x2000)
+
     def test_address_limits(self):
         self.assertEqual(pal.displacement(pal.INSERT, 0x140), 0x140)
         self.assertEqual(pal.displacement(0x17a540, 0x140), 0x140)
