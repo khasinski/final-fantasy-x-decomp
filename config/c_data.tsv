@@ -36,6 +36,7 @@ game/menu/tk/tk_249928	.data.tk_main	0x326d50	0x20
 game/menu/tk/tk_249928	.data.tk_ability_map2	0x326db0	0x20
 game/menu/tk/tk_24B828	.data.tk_item	0x326dd8	0x20
 game/menu/tk/tk_24B828	.data.tk_ability	0x326e00	0x20
+game/menu/menu_250D00	.data.tk_help	0x326e28	0x20
 game/sqs/decode	.data.atel13	0x327058	0x10
 game/sqs/decode	.data.sa_decode	0x327070	0xc
 game/op/opus_294CD8	.data	0x373118	0x430

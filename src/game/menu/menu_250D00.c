@@ -106,3 +106,13 @@ void TOMenuTermHelp(void)
     }
     g_TkMenuHelpParamLow = 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuHelpProcs __attribute__((section(".data.tk_help"))) = {
+    .update = (int (*)())TkMenuCtrlHelp,
+    .draw = (int (*)())TkMenuHelpDrawExt,
+    .onRegister = (void (*)(V5Proc *, int))HddMenuEnter,
+    .activate = (void (*)(V5Proc *, int))TkMenuHelpSetParam,
+    .sleep = (void (*)(V5Proc *))HddMenuFunc,
+};
+#endif
