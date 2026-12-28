@@ -1,7 +1,30 @@
 """Small synthetic fixtures for the experimental PAL effect build."""
+import struct
 import unittest
 
 from tools.effect_exports import resolve
+from tools.relink_effects import HI16, LO16, place, verify_fields
+
+
+class LinkTests(unittest.TestCase):
+    def test_partial_overlap(self):
+        image, mask = bytearray(12), bytearray(12)
+        place(image, mask, 4, b"abcde")
+        place(image, mask, 8, b"efgh")
+        self.assertEqual(image[4:], b"abcdefgh")
+        with self.assertRaises(ValueError):
+            place(image, mask, 8, b"Efgh")
+
+    def test_shared_low_and_local(self):
+        refs = [(0, HI16, "v"), (4, HI16, "v"), (8, LO16, "v")]
+        before = struct.pack("<III", 0x30, 0x30, 0x7ffc)
+        after = struct.pack("<III", 0x31, 0x31, 0x80fc)
+        verify_fields(before, after, refs, {"v": 0x307ffc}, {"v": 0x3080fc})
+        with self.assertRaises(ValueError):
+            verify_fields(before, after, refs, {"v": 0x1b00040}, {"v": 0x1b00040})
+        with self.assertRaises(ValueError):
+            verify_fields(before, after[:4] + before[4:8] + after[8:], refs,
+                          {"v": 0x307ffc}, {"v": 0x3080fc})
 
 
 class ExportTests(unittest.TestCase):

@@ -76,7 +76,7 @@ verify-targets-iop:
 	$(TARGET_DOCKER) $(TARGET_TOOL) sound-all
 
 # Opt-in PAL growth experiment. Never feed these links to the matching pipeline.
-.PHONY: shift-pal shift-study
+.PHONY: shift-pal shift-study shift-effects
 shift-pal:
 	$(MAKE) build TARGET=pal
 	$(TARGET_DOCKER) ffx-decomp python3 -B -m tools.shift_pal
@@ -84,6 +84,9 @@ shift-pal:
 
 shift-study: shift-pal
 	$(TARGET_DOCKER) ffx-decomp python3 -B -m tools.shift_audit
+
+shift-effects: shift-pal
+	$(TARGET_DOCKER) ffx-decomp python3 -B -m tools.relink_effects
 
 .PHONY: extract-target-overlays verify-target-overlays verify-targets-overlays port-target-overlays
 extract-target-overlays:
