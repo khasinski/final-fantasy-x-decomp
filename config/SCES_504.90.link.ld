@@ -663,6 +663,9 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x252d8, "Wrong size: build/src/game/menu/to/to_224430.c.o(.data.tk_world_map)");
         . = 0x3257d8 - 0x300500;
         build/build/cut/data.data_003257D8.s.o(.data)
+        . = 0x325808 - 0x300500;
+        build/src/game/menu/tk/tk_228B08.c.o(.data.status_stats)
+        ASSERT(. == ADDR(.data) + 0x25350, "Wrong size: build/src/game/menu/tk/tk_228B08.c.o(.data.status_stats)");
         . = 0x325850 - 0x300500;
         g_TkMenuStatusLinkDummy = . + 0x1c;
         build/src/game/menu/tk/tk_228B08.c.o(.data.tk_status)

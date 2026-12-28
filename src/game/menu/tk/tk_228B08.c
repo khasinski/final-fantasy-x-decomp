@@ -1175,3 +1175,13 @@ V5Proc g_TkMenuStatusProcs __attribute__((section(".data.tk_status"))) = {
     .remove = (void (*)(V5Proc *))MenuStatus_RemoveNop,
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+#define STATUS_STAT(i) { 7 + (i), offsetof(PartySlot, stats) + (i) }
+StatEntry g_TkMn2StatusStatEntryTable[9] __attribute__((section(".data.status_stats"))) = {
+    STATUS_STAT(0), STATUS_STAT(1), STATUS_STAT(2), STATUS_STAT(3),
+    STATUS_STAT(4), STATUS_STAT(5), STATUS_STAT(6), STATUS_STAT(7),
+    { -1, 0 }
+};
+#undef STATUS_STAT
+#endif
