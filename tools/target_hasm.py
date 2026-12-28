@@ -216,7 +216,7 @@ def build_text(parts):
             alignment = 256  # 8x8 font
         elif unit == "sdk/libkernl/tty":
             alignment = 64
-        elif unit == "sdk/libgraph/libgraph_2E9828" and previous in (
+        elif unit == "sdk/libgraph/texenv" and previous in (
                 "sdk/newlib/libm/math/wf_sqrt", "game/tk/demo_disc"):
             # The demo launcher sits between libm and libgraph in preview builds.
             alignment = 8

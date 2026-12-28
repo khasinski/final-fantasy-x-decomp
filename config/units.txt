@@ -432,7 +432,7 @@ sdk/newlib/libm/math/wf_acos	0x2e93a0	0x2e94a0	tu	newlib	newlib wf_acos.c
 sdk/newlib/libm/math/wf_atan2	0x2e94a0	0x2e95c8	tu	newlib	newlib wf_atan2.c
 sdk/newlib/libm/math/wf_fmod	0x2e95c8	0x2e9708	tu	newlib	newlib wf_fmod.c
 sdk/newlib/libm/math/wf_sqrt	0x2e9708	0x2e9828	tu	newlib	newlib wf_sqrt.c
-sdk/libgraph/libgraph_2E9828	0x2e9828	0x2e9938	tu	tu_359	sceGsSetDefTexEnv, linked among newlib and libgcc
+sdk/libgraph/texenv	0x2e9828	0x2e9938	tu	tu_359	sceGsSetDefTexEnv, linked among newlib and libgcc
 sdk/newlib/libm/common/s_modf	0x2e9938	0x2e9b10	tu	newlib	newlib s_modf.c
 sdk/libgcc/libgcc2	0x2e9b10	0x2eb7a0	tu	tu_359	libgcc2: constructors, 64-bit integer helpers
 sdk/libgcc/fp_bit	0x2eb7a0	0x2ed078	tu	tu_360	low; libgcc/fp-bit(dp)

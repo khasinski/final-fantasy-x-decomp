@@ -2030,7 +2030,7 @@
       "size": "0x114",
       "rodata": "0x579b30"
     },
-    "sdk/libgraph/libgraph_2E9828": {
+    "sdk/libgraph/texenv": {
       "start": "0x2eb6e0",
       "size": "0x10c"
     },

@@ -5915,7 +5915,7 @@
 <rect x="725.79" y="728" width="4.70" height="13" fill="#22c55e"><title>atan2f | sdk/newlib | 0x2E94A0 (296 B) | C | src/sdk/newlib/libm/math/wf_atan2.c</title></rect>
 <rect x="730.49" y="728" width="5.01" height="13" fill="#22c55e"><title>fmodf | sdk/newlib | 0x2E95C8 (316 B) | C | src/sdk/newlib/libm/math/wf_fmod.c</title></rect>
 <rect x="735.56" y="728" width="4.38" height="13" fill="#22c55e"><title>sqrtf | sdk/newlib | 0x2E9708 (276 B) | C | src/sdk/newlib/libm/math/wf_sqrt.c</title></rect>
-<rect x="740.13" y="728" width="4.25" height="13" fill="#22c55e"><title>sceGsSetDefTexEnv | sdk/libgraph | 0x2E9828 (268 B) | C | src/sdk/libgraph/libgraph_2E9828.c</title></rect>
+<rect x="740.13" y="728" width="4.25" height="13" fill="#22c55e"><title>sceGsSetDefTexEnv | sdk/libgraph | 0x2E9828 (268 B) | C | src/sdk/libgraph/texenv.c</title></rect>
 <rect x="744.45" y="728" width="7.43" height="13" fill="#22c55e"><title>modf | sdk/newlib | 0x2E9938 (468 B) | C | src/sdk/newlib/libm/common/s_modf.c</title></rect>
 <rect x="751.94" y="728" width="1.33" height="13" fill="#22c55e"><title>__do_global_dtors | sdk/libgcc | 0x2E9B10 (84 B) | C | src/sdk/libgcc/libgcc2.c</title></rect>
 <rect x="753.34" y="728" width="31.42" height="13" fill="#22c55e"><title>__do_global_ctors (+2 more) | sdk/libgcc | 0x2E9B68 (1,980 B) | C</title></rect>

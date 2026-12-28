@@ -34,7 +34,7 @@ if _srcs != set(chunks):
                      f"only in units {sorted(set(chunks) - _srcs)[:5]}")
 text_inputs = []
 for chunk in chunks:
-    if chunk == "sdk/libgraph/libgraph_2E9828":
+    if chunk == "sdk/libgraph/texenv":
         # The original archive leaves 12 zero bytes after sqrtf (ends at 0x2e981c).
         text_inputs.append("        . = 0x2e9828 - 0x100000;")
     text_inputs.append(f"        build/{SOURCE[chunk]}.o(.text)")

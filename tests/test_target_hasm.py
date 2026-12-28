@@ -10,7 +10,7 @@ from tools.port_units import Object, J26
 class PolicyAssemblyTest(unittest.TestCase):
     def test_demo_disc_library_boundary(self):
         parts = [(0x100000, b"launcher", "game/tk/demo_disc"),
-                 (0x100010, b"graph", "sdk/libgraph/libgraph_2E9828")]
+                 (0x100010, b"graph", "sdk/libgraph/texenv")]
         self.assertEqual(asm.build_text(parts), b"launcher" + bytes(8) + b"graph")
         with self.assertRaisesRegex(ValueError, "unexpected"):
             asm.build_text([parts[0], (0x100018, *parts[1][1:])])

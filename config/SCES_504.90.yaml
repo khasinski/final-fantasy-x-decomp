@@ -462,7 +462,7 @@ segments:
       - [0x1ea4a0, c, sdk/newlib/libm/math/wf_atan2]
       - [0x1ea5c8, c, sdk/newlib/libm/math/wf_fmod]
       - [0x1ea708, c, sdk/newlib/libm/math/wf_sqrt]
-      - [0x1ea828, c, sdk/libgraph/libgraph_2E9828]
+      - [0x1ea828, c, sdk/libgraph/texenv]
       - [0x1ea938, c, sdk/newlib/libm/common/s_modf]
       - [0x1eab10, c, sdk/libgcc/libgcc2]
       - [0x1ec7a0, c, sdk/libgcc/fp_bit]

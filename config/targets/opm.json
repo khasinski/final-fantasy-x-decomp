@@ -1139,7 +1139,7 @@
       "size": "0x114",
       "rodata": "0x5626a0"
     },
-    "sdk/libgraph/libgraph_2E9828": {
+    "sdk/libgraph/texenv": {
       "start": "0x2edbb8",
       "size": "0x10c"
     },

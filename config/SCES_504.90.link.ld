@@ -439,7 +439,7 @@ SECTIONS
         build/src/sdk/newlib/libm/math/wf_fmod.c.o(.text)
         build/src/sdk/newlib/libm/math/wf_sqrt.c.o(.text)
         . = 0x2e9828 - 0x100000;
-        build/src/sdk/libgraph/libgraph_2E9828.c.o(.text)
+        build/src/sdk/libgraph/texenv.c.o(.text)
         build/src/sdk/newlib/libm/common/s_modf.c.o(.text)
         build/src/sdk/libgcc/libgcc2.c.o(.text)
         build/src/sdk/libgcc/fp_bit.c.o(.text)
