@@ -1370,3 +1370,12 @@ AeonStat g_TkMenuSummonGrowStats[10] PAL_DATA("aeon_stats") = {
 };
 #undef AEON_STAT
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TkMenuSummonLoadLayout reads one plate and four (x, y) offsets for item costs. */
+FlagRec g_TkMn2SummonItemPlate PAL_DATA("summon_item_plate") = { 0 };
+s16 g_TkMn2SummonReqCellOfs[2] PAL_DATA("summon_cost_cell") = { 0 };
+s16 g_TkMn2SummonReqIconOfs[2] PAL_DATA("summon_cost_icon") = { 0 };
+s16 g_TkMn2SummonReqValueOfs[2] PAL_DATA("summon_cost_value") = { 0 };
+s16 g_TkMn2SummonReqRemainValueOfs[2] PAL_DATA("summon_cost_remain") = { 0 };
+#endif

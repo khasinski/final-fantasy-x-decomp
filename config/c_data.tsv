@@ -254,6 +254,11 @@ game/menu/tk/tk_228B08	.data.status_weapon_right	0x3258c0	0x8
 game/menu/tk/tk_22B9F8	.data.tk_equip	0x3258d8	0x20	g_TkMenuEquipLinkDummy=0x1c
 game/menu/tk/tk_22CE70	.data.aeon_stats	0x325900	0x118
 game/menu/tk/tk_22CE70	.data.tk_summon	0x325a18	0x20	g_TkMenuSummonLinkDummy=0x1c
+game/menu/tk/tk_22CE70	.data.summon_item_plate	0x325a40	0x18
+game/menu/tk/tk_22CE70	.data.summon_cost_cell	0x325a58	0x4
+game/menu/tk/tk_22CE70	.data.summon_cost_icon	0x325a60	0x4
+game/menu/tk/tk_22CE70	.data.summon_cost_value	0x325a68	0x4
+game/menu/tk/tk_22CE70	.data.summon_cost_remain	0x325a70	0x4
 game/menu/tk/tk_22FB30	.data.tk_limit	0x325a78	0x20	g_TkMenuLimitLinkDummy=0x1c
 game/menu/tk/tk_2315E8	.data.tk_kaizou	0x325aa0	0x20	g_TkMenuKaizouLinkDummy=0x1c
 game/menu/tk/tk_232C88	.data.names_jp	0x325b18	0x48

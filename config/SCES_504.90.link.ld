@@ -1787,6 +1787,29 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x25538, "Wrong size: build/src/game/menu/tk/tk_22CE70.c.o(.data.tk_summon)");
         . = 0x325a38 - 0x300500;
         build/build/cut/data.data_00325A38.s.o(.data)
+        . = 0x325a40 - 0x300500;
+        build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_item_plate)
+        ASSERT(. == ADDR(.data) + 0x25558, "Wrong size: build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_item_plate)");
+        . = 0x325a58 - 0x300500;
+        build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_cost_cell)
+        ASSERT(. == ADDR(.data) + 0x2555c, "Wrong size: build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_cost_cell)");
+        . = 0x325a5c - 0x300500;
+        build/build/cut/data.data_00325A5C.s.o(.data)
+        . = 0x325a60 - 0x300500;
+        build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_cost_icon)
+        ASSERT(. == ADDR(.data) + 0x25564, "Wrong size: build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_cost_icon)");
+        . = 0x325a64 - 0x300500;
+        build/build/cut/data.data_00325A64.s.o(.data)
+        . = 0x325a68 - 0x300500;
+        build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_cost_value)
+        ASSERT(. == ADDR(.data) + 0x2556c, "Wrong size: build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_cost_value)");
+        . = 0x325a6c - 0x300500;
+        build/build/cut/data.data_00325A6C.s.o(.data)
+        . = 0x325a70 - 0x300500;
+        build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_cost_remain)
+        ASSERT(. == ADDR(.data) + 0x25574, "Wrong size: build/src/game/menu/tk/tk_22CE70.c.o(.data.summon_cost_remain)");
+        . = 0x325a74 - 0x300500;
+        build/build/cut/data.data_00325A74.s.o(.data)
         . = 0x325a78 - 0x300500;
         g_TkMenuLimitLinkDummy = . + 0x1c;
         build/src/game/menu/tk/tk_22FB30.c.o(.data.tk_limit)
