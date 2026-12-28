@@ -1769,6 +1769,38 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x261a28, "Wrong size: build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_repeat)");
         . = 0x561f28 - 0x300500;
         build/build/cut/data.data_00561F28.s.o(.data)
+        . = 0x566210 - 0x300500;
+        build/src/sdk/libgraph/libgraph.c.o(.data.gs_params)
+        ASSERT(. == ADDR(.data) + 0x265d20, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.gs_params)");
+        . = 0x566220 - 0x300500;
+        build/src/sdk/libgraph/libgraph.c.o(.data.gs_reset_path)
+        ASSERT(. == ADDR(.data) + 0x265d40, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.gs_reset_path)");
+        . = 0x566240 - 0x300500;
+        build/src/sdk/libgraph/libgraph.c.o(.data.gs_unmask)
+        ASSERT(. == ADDR(.data) + 0x265d50, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.gs_unmask)");
+        . = 0x566250 - 0x300500;
+        build/src/sdk/libgraph/libgraph.c.o(.data.dma_channel_regs)
+        ASSERT(. == ADDR(.data) + 0x265d78, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.dma_channel_regs)");
+        . = 0x566278 - 0x300500;
+        build/build/cut/data.data_00566278.s.o(.data)
+        . = 0x566290 - 0x300500;
+        build/src/sdk/libgraph/libgraph.c.o(.data.dma_channel_enable)
+        ASSERT(. == ADDR(.data) + 0x265db8, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.dma_channel_enable)");
+        . = 0x5662b8 - 0x300500;
+        build/src/sdk/libgraph/libgraph.c.o(.data.dma_sts)
+        ASSERT(. == ADDR(.data) + 0x265dc2, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.dma_sts)");
+        . = 0x5662c2 - 0x300500;
+        build/build/cut/data.data_005662C2.s.o(.data)
+        . = 0x5662c8 - 0x300500;
+        build/src/sdk/libgraph/libgraph.c.o(.data.dma_std)
+        ASSERT(. == ADDR(.data) + 0x265dd2, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.dma_std)");
+        . = 0x5662d2 - 0x300500;
+        build/build/cut/data.data_005662D2.s.o(.data)
+        . = 0x5662d8 - 0x300500;
+        build/src/sdk/libgraph/libgraph.c.o(.data.dma_mfd)
+        ASSERT(. == ADDR(.data) + 0x265de2, "Wrong size: build/src/sdk/libgraph/libgraph.c.o(.data.dma_mfd)");
+        . = 0x5662e2 - 0x300500;
+        build/build/cut/data.data_005662E2.s.o(.data)
         . = 0x566344 - 0x300500;
         build/src/sdk/libpad/libpad.c.o(.data.pad_debug)
         ASSERT(. == ADDR(.data) + 0x265e48, "Wrong size: build/src/sdk/libpad/libpad.c.o(.data.pad_debug)");

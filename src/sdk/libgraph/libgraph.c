@@ -1021,3 +1021,41 @@ R7Blk20 *sceDmaGetEnv(R7Blk20 *d)
     *d = g_SceDmaEnv;
     return d;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* sceGsGetGParam exposes the current video mode before the first reset. */
+GsGParam g_SceGsGParam PAL_DATA("gs_params") = {
+    .fields = { .interlace = 1, .omode = 2, .ffmode = 1, .version = 3 }
+};
+
+/* sceGsResetPath streams the two command quadwords to the VIF1 FIFO.
+ * StoreImage also sends a single MSKPATH3 command on completion. */
+u_long128 _lg_g_SceGsResetPathVif1Packet[2] PAL_DATA("gs_reset_path") = {
+    U128(0500000000000000, 2000000001000404),
+    U128(0400000002000000, 0300000006000000)
+};
+u_long128 g_SceGsStoreImagePath3Unmask PAL_DATA("gs_unmask") =
+    U128(0000000000000000, 0000000006000000);
+
+/* Register bases in EE DMA channel order. These are MMIO addresses. */
+enum {
+    DMA_VIF0, DMA_VIF1, DMA_GIF, DMA_FROM_IPU, DMA_TO_IPU,
+    DMA_SIF0, DMA_SIF1, DMA_SIF2, DMA_FROM_SPR, DMA_TO_SPR
+};
+DmaChannel *g_SceDmaChannelTable[10] PAL_DATA("dma_channel_regs") = {
+    [DMA_VIF0] = (DmaChannel *)0x10008000, [DMA_VIF1] = (DmaChannel *)0x10009000,
+    [DMA_GIF] = (DmaChannel *)0x1000A000,
+    [DMA_FROM_IPU] = (DmaChannel *)0x1000B000, [DMA_TO_IPU] = (DmaChannel *)0x1000B400,
+    [DMA_SIF0] = (DmaChannel *)0x1000C000, [DMA_SIF1] = (DmaChannel *)0x1000C400,
+    [DMA_SIF2] = (DmaChannel *)0x1000C800,
+    [DMA_FROM_SPR] = (DmaChannel *)0x1000D000, [DMA_TO_SPR] = (DmaChannel *)0x1000D400
+};
+int g_SceDmaChannelEnableTable[10] PAL_DATA("dma_channel_enable") = {
+    [DMA_VIF0] = 1, [DMA_VIF1] = 1, [DMA_GIF] = 1, [DMA_FROM_IPU] = 1,
+    [DMA_TO_IPU] = 1, [DMA_FROM_SPR] = 1, [DMA_TO_SPR] = 1
+};
+/* sceDmaPutEnv translates channel numbers to the three D_CTRL fields. */
+u8 g_SceDmaStsTable[10] PAL_DATA("dma_sts") = { [DMA_SIF0] = 1, [DMA_FROM_SPR] = 2, [DMA_FROM_IPU] = 3 };
+u8 g_SceDmaStdTable[10] PAL_DATA("dma_std") = { [DMA_VIF1] = 1, [DMA_GIF] = 2, [DMA_SIF1] = 3 };
+u8 g_SceDmaMfdTable[10] PAL_DATA("dma_mfd") = { [DMA_VIF1] = 2, [DMA_GIF] = 3 };
+#endif
