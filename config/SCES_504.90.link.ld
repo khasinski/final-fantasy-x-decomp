@@ -58,49 +58,49 @@ SECTIONS
         build/src/game/tk/tklib.c.o(.text)
         build/src/game/tk/tk_126108.c.o(.text)
         build/src/game/tk/tk_126768.c.o(.text)
-        build/src/game/atel/atel_126D68.c.o(.text)
-        build/src/game/atel/atel_127970.c.o(.text)
-        build/src/game/atel/atel_128A58.c.o(.text)
-        build/src/game/atel/atel_12A0B8.c.o(.text)
-        build/src/game/atel/atel_12AF80.c.o(.text)
-        build/src/game/atel/atel_12B4F0.c.o(.text)
-        build/src/game/atel/atel_12BC40.c.o(.text)
-        build/src/game/atel/atel_12BEC0.c.o(.text)
-        build/src/game/atel/atel_12C2D0.c.o(.text)
-        build/src/game/atel/atel_12C788.c.o(.text)
-        build/src/game/atel/atel_12CE80.c.o(.text)
-        build/src/game/atel/atel_12D498.c.o(.text)
-        build/src/game/atel/atel_12DD60.c.o(.text)
-        build/src/game/atel/atel_12F2F8.c.o(.text)
-        build/src/game/atel/atel_12F740.c.o(.text)
-        build/src/game/atel/atel_135510.c.o(.text)
-        build/src/game/atel/atel_135B90.c.o(.text)
-        build/src/game/atel/atel_135E88.c.o(.text)
-        build/src/game/atel/atel_1365D0.c.o(.text)
-        build/src/game/atel/atel_137250.c.o(.text)
-        build/src/game/atel/atel_137A00.c.o(.text)
+        build/src/game/atel/atel_cmd_bind.c.o(.text)
+        build/src/game/atel/atel_cmd_move.c.o(.text)
+        build/src/game/atel/atel_cmd_control.c.o(.text)
+        build/src/game/atel/atel_cmd_msg.c.o(.text)
+        build/src/game/atel/atel_cmd_angle.c.o(.text)
+        build/src/game/atel/atel_cmd_pos.c.o(.text)
+        build/src/game/atel/atel_cmd_area.c.o(.text)
+        build/src/game/atel/atel_cmd_display.c.o(.text)
+        build/src/game/atel/atel_cmd_turn.c.o(.text)
+        build/src/game/atel/atel_cmd_voice.c.o(.text)
+        build/src/game/atel/atel_cmd_effect.c.o(.text)
+        build/src/game/atel/atel_cmd_music.c.o(.text)
+        build/src/game/atel/atel_cmd_interact.c.o(.text)
+        build/src/game/atel/atel_cmd_choice.c.o(.text)
+        build/src/game/atel/atel_cmd_field.c.o(.text)
+        build/src/game/atel/atel_cmd_config.c.o(.text)
+        build/src/game/atel/atel_callback.c.o(.text)
+        build/src/game/atel/atel_snd3d.c.o(.text)
+        build/src/game/atel/atel_debug.c.o(.text)
+        build/src/game/atel/atel_debug_items.c.o(.text)
+        build/src/game/atel/atel_debug_save.c.o(.text)
         build/src/game/atel/tk_138220.c.o(.text)
-        build/src/game/atel/atel_1382E0.c.o(.text)
-        build/src/game/atel/atel_138588.c.o(.text)
-        build/src/game/atel/atel_13A5D8.c.o(.text)
-        build/src/game/atel/atel_13A7E0.c.o(.text)
-        build/src/game/atel/atel_13A940.c.o(.text)
-        build/src/game/atel/atel_13CA30.c.o(.text)
-        build/src/game/atel/atel_13CA80.c.o(.text)
-        build/src/game/atel/atel_141FF0.c.o(.text)
-        build/src/game/atel/atel_143910.c.o(.text)
-        build/src/game/atel/atel_143BD0.c.o(.text)
-        build/src/game/atel/atel_145938.c.o(.text)
-        build/src/game/atel/atel_148660.c.o(.text)
-        build/src/game/atel/atel_148F40.c.o(.text)
-        build/src/game/atel/atel_14B260.c.o(.text)
-        build/src/game/atel/atel_14C3A8.c.o(.text)
+        build/src/game/atel/atel_light.c.o(.text)
+        build/src/game/atel/atel_map.c.o(.text)
+        build/src/game/atel/atel_actor_work.c.o(.text)
+        build/src/game/atel/atel_text.c.o(.text)
+        build/src/game/atel/atel_actor.c.o(.text)
+        build/src/game/atel/atel_script_entry.c.o(.text)
+        build/src/game/atel/atel_script.c.o(.text)
+        build/src/game/atel/atel_signal.c.o(.text)
+        build/src/game/atel/atel_break.c.o(.text)
+        build/src/game/atel/atel_ctrl.c.o(.text)
+        build/src/game/atel/atel_battle.c.o(.text)
+        build/src/game/atel/atel_event_actor.c.o(.text)
+        build/src/game/atel/atel_field.c.o(.text)
+        build/src/game/atel/atel_native.c.o(.text)
+        build/src/game/atel/atel_shape.c.o(.text)
         build/src/game/atel/tk_14CE18.c.o(.text)
-        build/src/game/atel/atel_14D610.c.o(.text)
-        build/src/game/atel/atel_14D940.c.o(.text)
-        build/src/game/chr/chr_14F3E0.c.o(.text)
-        build/src/game/main/sg_14F708.c.o(.text)
-        build/src/game/chr/chr_150200.c.o(.text)
+        build/src/game/atel/atel_map_page.c.o(.text)
+        build/src/game/atel/atel_event.c.o(.text)
+        build/src/game/atel/atel_cmd_screen.c.o(.text)
+        build/src/game/atel/atel_cmd_light.c.o(.text)
+        build/src/game/atel/atel_cmd_scene.c.o(.text)
         build/src/game/chr/chr_150550.c.o(.text)
         build/src/game/chr/chr_1508A0.c.o(.text)
         build/src/game/chr/ch_150D70.c.o(.text)
@@ -791,106 +791,106 @@ SECTIONS
         . = 0x308ba8 - 0x300500;
         build/build/cut/data.data_00308BA8.s.o(.data)
         . = 0x308bc0 - 0x300500;
-        build/src/game/atel/atel_126D68.c.o(.data.atel0)
-        ASSERT(. == ADDR(.data) + 0xac70, "Wrong size: build/src/game/atel/atel_126D68.c.o(.data.atel0)");
+        build/src/game/atel/atel_cmd_bind.c.o(.data.atel0)
+        ASSERT(. == ADDR(.data) + 0xac70, "Wrong size: build/src/game/atel/atel_cmd_bind.c.o(.data.atel0)");
         . = 0x30b170 - 0x300500;
-        build/src/game/atel/atel_12F740.c.o(.data.atel_card_used)
-        ASSERT(. == ADDR(.data) + 0xac80, "Wrong size: build/src/game/atel/atel_12F740.c.o(.data.atel_card_used)");
+        build/src/game/atel/atel_cmd_field.c.o(.data.atel_card_used)
+        ASSERT(. == ADDR(.data) + 0xac80, "Wrong size: build/src/game/atel/atel_cmd_field.c.o(.data.atel_card_used)");
         . = 0x30b180 - 0x300500;
         build/build/cut/data.data_0030B180.s.o(.data)
         . = 0x30b280 - 0x300500;
-        build/src/game/atel/atel_12F740.c.o(.data.atel_card_entry)
-        ASSERT(. == ADDR(.data) + 0xadc0, "Wrong size: build/src/game/atel/atel_12F740.c.o(.data.atel_card_entry)");
+        build/src/game/atel/atel_cmd_field.c.o(.data.atel_card_entry)
+        ASSERT(. == ADDR(.data) + 0xadc0, "Wrong size: build/src/game/atel/atel_cmd_field.c.o(.data.atel_card_entry)");
         . = 0x30b2c0 - 0x300500;
-        build/src/game/atel/atel_1365D0.c.o(.data.atel_save_path)
-        ASSERT(. == ADDR(.data) + 0xadd6, "Wrong size: build/src/game/atel/atel_1365D0.c.o(.data.atel_save_path)");
+        build/src/game/atel/atel_debug.c.o(.data.atel_save_path)
+        ASSERT(. == ADDR(.data) + 0xadd6, "Wrong size: build/src/game/atel/atel_debug.c.o(.data.atel_save_path)");
         . = 0x30b2d6 - 0x300500;
         build/build/cut/data.data_0030B2D6.s.o(.data)
         . = 0x30b2d8 - 0x300500;
-        build/src/game/atel/atel_1365D0.c.o(.data.atel12)
-        ASSERT(. == ADDR(.data) + 0xb3b8, "Wrong size: build/src/game/atel/atel_1365D0.c.o(.data.atel12)");
+        build/src/game/atel/atel_debug.c.o(.data.atel12)
+        ASSERT(. == ADDR(.data) + 0xb3b8, "Wrong size: build/src/game/atel/atel_debug.c.o(.data.atel12)");
         . = 0x30b8b8 - 0x300500;
         D_0030B8B8 = . + 0x0;
-        build/src/game/atel/atel_148F40.c.o(.data.atel_forced_battle_map)
-        ASSERT(. == ADDR(.data) + 0xb3bc, "Wrong size: build/src/game/atel/atel_148F40.c.o(.data.atel_forced_battle_map)");
+        build/src/game/atel/atel_field.c.o(.data.atel_forced_battle_map)
+        ASSERT(. == ADDR(.data) + 0xb3bc, "Wrong size: build/src/game/atel/atel_field.c.o(.data.atel_forced_battle_map)");
         . = 0x30b8bc - 0x300500;
         build/build/cut/data.data_0030B8BC.s.o(.data)
         . = 0x30b8c8 - 0x300500;
-        build/src/game/atel/atel_13CA80.c.o(.data.atel_op75)
-        ASSERT(. == ADDR(.data) + 0xb400, "Wrong size: build/src/game/atel/atel_13CA80.c.o(.data.atel_op75)");
+        build/src/game/atel/atel_script.c.o(.data.atel_op75)
+        ASSERT(. == ADDR(.data) + 0xb400, "Wrong size: build/src/game/atel/atel_script.c.o(.data.atel_op75)");
         . = 0x30b900 - 0x300500;
         build/build/cut/data.data_0030B900.s.o(.data)
         . = 0x30b908 - 0x300500;
-        build/src/game/atel/atel_138588.c.o(.data.atel_default_camera)
-        ASSERT(. == ADDR(.data) + 0xb428, "Wrong size: build/src/game/atel/atel_138588.c.o(.data.atel_default_camera)");
+        build/src/game/atel/atel_map.c.o(.data.atel_default_camera)
+        ASSERT(. == ADDR(.data) + 0xb428, "Wrong size: build/src/game/atel/atel_map.c.o(.data.atel_default_camera)");
         . = 0x30b928 - 0x300500;
-        build/src/game/atel/atel_13A940.c.o(.data.atel_errors)
-        ASSERT(. == ADDR(.data) + 0xb454, "Wrong size: build/src/game/atel/atel_13A940.c.o(.data.atel_errors)");
+        build/src/game/atel/atel_actor.c.o(.data.atel_errors)
+        ASSERT(. == ADDR(.data) + 0xb454, "Wrong size: build/src/game/atel/atel_actor.c.o(.data.atel_errors)");
         . = 0x30b954 - 0x300500;
         build/build/cut/data.data_0030B954.s.o(.data)
         . = 0x30b968 - 0x300500;
-        build/src/game/atel/atel_14B260.c.o(.data.atel_levels_1)
-        ASSERT(. == ADDR(.data) + 0xb470, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_levels_1)");
+        build/src/game/atel/atel_native.c.o(.data.atel_levels_1)
+        ASSERT(. == ADDR(.data) + 0xb470, "Wrong size: build/src/game/atel/atel_native.c.o(.data.atel_levels_1)");
         . = 0x30b970 - 0x300500;
-        build/src/game/atel/atel_14B260.c.o(.data.atel_levels_2)
-        ASSERT(. == ADDR(.data) + 0xb478, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_levels_2)");
+        build/src/game/atel/atel_native.c.o(.data.atel_levels_2)
+        ASSERT(. == ADDR(.data) + 0xb478, "Wrong size: build/src/game/atel/atel_native.c.o(.data.atel_levels_2)");
         . = 0x30b978 - 0x300500;
-        build/src/game/atel/atel_14B260.c.o(.data.atel_levels_5)
-        ASSERT(. == ADDR(.data) + 0xb480, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_levels_5)");
+        build/src/game/atel/atel_native.c.o(.data.atel_levels_5)
+        ASSERT(. == ADDR(.data) + 0xb480, "Wrong size: build/src/game/atel/atel_native.c.o(.data.atel_levels_5)");
         . = 0x30b980 - 0x300500;
-        build/src/game/atel/atel_14B260.c.o(.data.atel_events_default)
-        ASSERT(. == ADDR(.data) + 0xb490, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_events_default)");
+        build/src/game/atel/atel_native.c.o(.data.atel_events_default)
+        ASSERT(. == ADDR(.data) + 0xb490, "Wrong size: build/src/game/atel/atel_native.c.o(.data.atel_events_default)");
         . = 0x30b990 - 0x300500;
-        build/src/game/atel/atel_14B260.c.o(.data.atel_events_2)
-        ASSERT(. == ADDR(.data) + 0xb4a0, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_events_2)");
+        build/src/game/atel/atel_native.c.o(.data.atel_events_2)
+        ASSERT(. == ADDR(.data) + 0xb4a0, "Wrong size: build/src/game/atel/atel_native.c.o(.data.atel_events_2)");
         . = 0x30b9a0 - 0x300500;
-        build/src/game/atel/atel_14B260.c.o(.data.atel_events_5)
-        ASSERT(. == ADDR(.data) + 0xb4b0, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_events_5)");
+        build/src/game/atel/atel_native.c.o(.data.atel_events_5)
+        ASSERT(. == ADDR(.data) + 0xb4b0, "Wrong size: build/src/game/atel/atel_native.c.o(.data.atel_events_5)");
         . = 0x30b9b0 - 0x300500;
-        build/src/game/atel/atel_14B260.c.o(.data.atel_events_6)
-        ASSERT(. == ADDR(.data) + 0xb4c0, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_events_6)");
+        build/src/game/atel/atel_native.c.o(.data.atel_events_6)
+        ASSERT(. == ADDR(.data) + 0xb4c0, "Wrong size: build/src/game/atel/atel_native.c.o(.data.atel_events_6)");
         . = 0x30b9c0 - 0x300500;
-        build/src/game/atel/atel_14B260.c.o(.data.atel_empty)
-        ASSERT(. == ADDR(.data) + 0xb540, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_empty)");
+        build/src/game/atel/atel_native.c.o(.data.atel_empty)
+        ASSERT(. == ADDR(.data) + 0xb540, "Wrong size: build/src/game/atel/atel_native.c.o(.data.atel_empty)");
         . = 0x30ba40 - 0x300500;
-        build/src/game/atel/atel_14C3A8.c.o(.data.atel_shape_matrix)
-        ASSERT(. == ADDR(.data) + 0xb580, "Wrong size: build/src/game/atel/atel_14C3A8.c.o(.data.atel_shape_matrix)");
+        build/src/game/atel/atel_shape.c.o(.data.atel_shape_matrix)
+        ASSERT(. == ADDR(.data) + 0xb580, "Wrong size: build/src/game/atel/atel_shape.c.o(.data.atel_shape_matrix)");
         . = 0x30ba80 - 0x300500;
         build/build/cut/data.data_0030BA80.s.o(.data)
         . = 0x30ba90 - 0x300500;
-        build/src/game/atel/atel_14C3A8.c.o(.data.atel_digits)
-        ASSERT(. == ADDR(.data) + 0xb5bc, "Wrong size: build/src/game/atel/atel_14C3A8.c.o(.data.atel_digits)");
+        build/src/game/atel/atel_shape.c.o(.data.atel_digits)
+        ASSERT(. == ADDR(.data) + 0xb5bc, "Wrong size: build/src/game/atel/atel_shape.c.o(.data.atel_digits)");
         . = 0x30babc - 0x300500;
         build/build/cut/data.data_0030BABC.s.o(.data)
         . = 0x30bac0 - 0x300500;
-        build/src/game/atel/atel_14C3A8.c.o(.data.atel_digits64)
-        ASSERT(. == ADDR(.data) + 0xb5d8, "Wrong size: build/src/game/atel/atel_14C3A8.c.o(.data.atel_digits64)");
+        build/src/game/atel/atel_shape.c.o(.data.atel_digits64)
+        ASSERT(. == ADDR(.data) + 0xb5d8, "Wrong size: build/src/game/atel/atel_shape.c.o(.data.atel_digits64)");
         . = 0x30bad8 - 0x300500;
-        build/src/game/atel/atel_14D610.c.o(.data.atel_names_wide)
-        ASSERT(. == ADDR(.data) + 0xb6ac, "Wrong size: build/src/game/atel/atel_14D610.c.o(.data.atel_names_wide)");
+        build/src/game/atel/atel_map_page.c.o(.data.atel_names_wide)
+        ASSERT(. == ADDR(.data) + 0xb6ac, "Wrong size: build/src/game/atel/atel_map_page.c.o(.data.atel_names_wide)");
         . = 0x30bbac - 0x300500;
         build/build/cut/data.data_0030BBAC.s.o(.data)
         . = 0x30bbb0 - 0x300500;
-        build/src/game/atel/atel_14D610.c.o(.data.atel_names_inverse)
-        ASSERT(. == ADDR(.data) + 0xb8b0, "Wrong size: build/src/game/atel/atel_14D610.c.o(.data.atel_names_inverse)");
+        build/src/game/atel/atel_map_page.c.o(.data.atel_names_inverse)
+        ASSERT(. == ADDR(.data) + 0xb8b0, "Wrong size: build/src/game/atel/atel_map_page.c.o(.data.atel_names_inverse)");
         . = 0x30bdb0 - 0x300500;
-        build/src/game/atel/atel_14D940.c.o(.data.atel_party)
-        ASSERT(. == ADDR(.data) + 0xb8cc, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.atel_party)");
+        build/src/game/atel/atel_event.c.o(.data.atel_party)
+        ASSERT(. == ADDR(.data) + 0xb8cc, "Wrong size: build/src/game/atel/atel_event.c.o(.data.atel_party)");
         . = 0x30bdcc - 0x300500;
-        build/src/game/atel/atel_14D940.c.o(.data.tk_cd_size_kb)
-        ASSERT(. == ADDR(.data) + 0xb8d0, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.tk_cd_size_kb)");
+        build/src/game/atel/atel_event.c.o(.data.tk_cd_size_kb)
+        ASSERT(. == ADDR(.data) + 0xb8d0, "Wrong size: build/src/game/atel/atel_event.c.o(.data.tk_cd_size_kb)");
         . = 0x30bdd0 - 0x300500;
-        build/src/game/atel/atel_14D940.c.o(.data.atel_actor_buffers)
-        ASSERT(. == ADDR(.data) + 0xb8d8, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.atel_actor_buffers)");
+        build/src/game/atel/atel_event.c.o(.data.atel_actor_buffers)
+        ASSERT(. == ADDR(.data) + 0xb8d8, "Wrong size: build/src/game/atel/atel_event.c.o(.data.atel_actor_buffers)");
         . = 0x30bdd8 - 0x300500;
-        build/src/game/atel/atel_14D940.c.o(.data.atel_header_buffers)
-        ASSERT(. == ADDR(.data) + 0xb8e0, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.atel_header_buffers)");
+        build/src/game/atel/atel_event.c.o(.data.atel_header_buffers)
+        ASSERT(. == ADDR(.data) + 0xb8e0, "Wrong size: build/src/game/atel/atel_event.c.o(.data.atel_header_buffers)");
         . = 0x30bde0 - 0x300500;
-        build/src/game/atel/atel_14D940.c.o(.data.atel_slot_words)
-        ASSERT(. == ADDR(.data) + 0xb8e8, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.atel_slot_words)");
+        build/src/game/atel/atel_event.c.o(.data.atel_slot_words)
+        ASSERT(. == ADDR(.data) + 0xb8e8, "Wrong size: build/src/game/atel/atel_event.c.o(.data.atel_slot_words)");
         . = 0x30bde8 - 0x300500;
-        build/src/game/chr/chr_14F3E0.c.o(.data.atel4)
-        ASSERT(. == ADDR(.data) + 0xbd58, "Wrong size: build/src/game/chr/chr_14F3E0.c.o(.data.atel4)");
+        build/src/game/atel/atel_cmd_screen.c.o(.data.atel4)
+        ASSERT(. == ADDR(.data) + 0xbd58, "Wrong size: build/src/game/atel/atel_cmd_screen.c.o(.data.atel4)");
         . = 0x30c258 - 0x300500;
         build/src/game/chr/chr_150550.c.o(.data.atel5)
         ASSERT(. == ADDR(.data) + 0xc648, "Wrong size: build/src/game/chr/chr_150550.c.o(.data.atel5)");
@@ -2490,8 +2490,8 @@ SECTIONS
         . = 0x327928 - 0x300500;
         build/build/cut/data.data_00327928.s.o(.data)
         . = 0x36e230 - 0x300500;
-        build/src/game/atel/atel_14D940.c.o(.data.capture_groups)
-        ASSERT(. == ADDR(.data) + 0x6e188, "Wrong size: build/src/game/atel/atel_14D940.c.o(.data.capture_groups)");
+        build/src/game/atel/atel_event.c.o(.data.capture_groups)
+        ASSERT(. == ADDR(.data) + 0x6e188, "Wrong size: build/src/game/atel/atel_event.c.o(.data.capture_groups)");
         . = 0x36e688 - 0x300500;
         build/src/game/abm/abmap_main.c.o(.data.auron_times)
         ASSERT(. == ADDR(.data) + 0x6e198, "Wrong size: build/src/game/abm/abmap_main.c.o(.data.auron_times)");
@@ -2691,13 +2691,13 @@ SECTIONS
         build/src/game/menu/tk/tk_shop.c.o(.data.legend17)
         ASSERT(. == ADDR(.data) + 0x6e498, "Wrong size: build/src/game/menu/tk/tk_shop.c.o(.data.legend17)");
         . = 0x36e998 - 0x300500;
-        build/src/game/atel/atel_12F740.c.o(.data.native_0221_values)
-        ASSERT(. == ADDR(.data) + 0x6ebd4, "Wrong size: build/src/game/atel/atel_12F740.c.o(.data.native_0221_values)");
+        build/src/game/atel/atel_cmd_field.c.o(.data.native_0221_values)
+        ASSERT(. == ADDR(.data) + 0x6ebd4, "Wrong size: build/src/game/atel/atel_cmd_field.c.o(.data.native_0221_values)");
         . = 0x36f0d4 - 0x300500;
         build/build/cut/data.data_0036F0D4.s.o(.data)
         . = 0x36f0e0 - 0x300500;
-        build/src/game/atel/atel_12F740.c.o(.data.native_0222_values)
-        ASSERT(. == ADDR(.data) + 0x6ebe4, "Wrong size: build/src/game/atel/atel_12F740.c.o(.data.native_0222_values)");
+        build/src/game/atel/atel_cmd_field.c.o(.data.native_0222_values)
+        ASSERT(. == ADDR(.data) + 0x6ebe4, "Wrong size: build/src/game/atel/atel_cmd_field.c.o(.data.native_0222_values)");
         . = 0x36f0e4 - 0x300500;
         build/build/cut/data.data_0036F0E4.s.o(.data)
         . = 0x36f0f0 - 0x300500;
@@ -3352,95 +3352,95 @@ SECTIONS
         . = 0x569fd0 - 0x568f00;
         build/asm/data/rodata/piece_00569FD0.s.o(.rodata)
         . = 0x56a440 - 0x568f00;
-        build/src/game/atel/atel_126D68.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_cmd_bind.c.o(.rodata.cjt0)
         . = 0x56a460 - 0x568f00;
-        build/src/game/atel/atel_126D68.c.o(.rodata.cjt1)
+        build/src/game/atel/atel_cmd_bind.c.o(.rodata.cjt1)
         . = 0x56a480 - 0x568f00;
-        build/src/game/atel/atel_12CE80.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_cmd_effect.c.o(.rodata.cjt0)
         . = 0x56a4a0 - 0x568f00;
-        build/src/game/atel/atel_12F740.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_cmd_field.c.o(.rodata.cjt0)
         . = 0x56a4f0 - 0x568f00;
-        build/src/game/atel/atel_12F740.c.o(.rodata.cjt1)
+        build/src/game/atel/atel_cmd_field.c.o(.rodata.cjt1)
         . = 0x56a510 - 0x568f00;
         build/asm/data/rodata/piece_0056A510.s.o(.rodata)
         . = 0x56a7f0 - 0x568f00;
-        build/src/game/atel/atel_13A940.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_actor.c.o(.rodata.cjt0)
         . = 0x56a810 - 0x568f00;
         build/asm/data/rodata/piece_0056A810.s.o(.rodata)
         . = 0x56a890 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt0)
         . = 0x56a8b0 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt1)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt1)
         . = 0x56a8d0 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt2)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt2)
         . = 0x56a8f0 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt3)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt3)
         . = 0x56a910 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt4)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt4)
         . = 0x56a930 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt5)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt5)
         . = 0x56a960 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt6)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt6)
         . = 0x56a980 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt7)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt7)
         . = 0x56a9a0 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt8)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt8)
         . = 0x56a9d0 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt9)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt9)
         . = 0x56a9f0 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt10)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt10)
         . = 0x56aa50 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt11)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt11)
         . = 0x56aac0 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt12)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt12)
         . = 0x56ab10 - 0x568f00;
-        build/src/game/atel/atel_13CA80.c.o(.rodata.cjt13)
+        build/src/game/atel/atel_script.c.o(.rodata.cjt13)
         . = 0x56ad00 - 0x568f00;
-        build/src/game/atel/atel_143BD0.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_ctrl.c.o(.rodata.cjt0)
         . = 0x56ad20 - 0x568f00;
-        build/src/game/atel/atel_143BD0.c.o(.rodata.cjt1)
+        build/src/game/atel/atel_ctrl.c.o(.rodata.cjt1)
         . = 0x56ad38 - 0x568f00;
         build/asm/data/rodata/piece_0056AD38.s.o(.rodata)
         . = 0x56adb0 - 0x568f00;
-        build/src/game/atel/atel_145938.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_battle.c.o(.rodata.cjt0)
         . = 0x56add8 - 0x568f00;
         build/asm/data/rodata/piece_0056ADD8.s.o(.rodata)
         . = 0x56ade0 - 0x568f00;
-        build/src/game/atel/atel_145938.c.o(.rodata.cjt1)
+        build/src/game/atel/atel_battle.c.o(.rodata.cjt1)
         . = 0x56ae00 - 0x568f00;
         build/asm/data/rodata/piece_0056AE00.s.o(.rodata)
         . = 0x56ae10 - 0x568f00;
-        build/src/game/atel/atel_145938.c.o(.rodata.cjt2)
+        build/src/game/atel/atel_battle.c.o(.rodata.cjt2)
         . = 0x56ae28 - 0x568f00;
         build/asm/data/rodata/piece_0056AE28.s.o(.rodata)
         . = 0x56ae30 - 0x568f00;
-        build/src/game/atel/atel_145938.c.o(.rodata.cjt3)
+        build/src/game/atel/atel_battle.c.o(.rodata.cjt3)
         . = 0x56ae70 - 0x568f00;
         build/asm/data/rodata/piece_0056AE70.s.o(.rodata)
         . = 0x56aeb0 - 0x568f00;
-        build/src/game/atel/atel_145938.c.o(.rodata.cjt4)
+        build/src/game/atel/atel_battle.c.o(.rodata.cjt4)
         . = 0x56aed0 - 0x568f00;
-        build/src/game/atel/atel_148F40.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_field.c.o(.rodata.cjt0)
         . = 0x56aef0 - 0x568f00;
-        build/src/game/atel/atel_148F40.c.o(.rodata.cjt1)
+        build/src/game/atel/atel_field.c.o(.rodata.cjt1)
         . = 0x56af10 - 0x568f00;
-        build/src/game/atel/atel_148F40.c.o(.rodata.cjt2)
+        build/src/game/atel/atel_field.c.o(.rodata.cjt2)
         . = 0x56af30 - 0x568f00;
         build/asm/data/rodata/piece_0056AF30.s.o(.rodata)
         . = 0x56af60 - 0x568f00;
-        build/src/game/atel/atel_14B260.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_native.c.o(.rodata.cjt0)
         . = 0x56af80 - 0x568f00;
-        build/src/game/atel/atel_14B260.c.o(.rodata.cjt1)
+        build/src/game/atel/atel_native.c.o(.rodata.cjt1)
         . = 0x56af98 - 0x568f00;
         build/asm/data/rodata/piece_0056AF98.s.o(.rodata)
         . = 0x56afd0 - 0x568f00;
-        build/src/game/atel/atel_14C3A8.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_shape.c.o(.rodata.cjt0)
         . = 0x56b0b0 - 0x568f00;
-        build/src/game/atel/atel_14D940.c.o(.rodata.cjt0)
+        build/src/game/atel/atel_event.c.o(.rodata.cjt0)
         . = 0x56b0d0 - 0x568f00;
         build/asm/data/rodata/piece_0056B0D0.s.o(.rodata)
         . = 0x56b1b0 - 0x568f00;
-        build/src/game/atel/atel_14D940.c.o(.rodata.cjt1)
+        build/src/game/atel/atel_event.c.o(.rodata.cjt1)
         . = 0x56b1d0 - 0x568f00;
         build/asm/data/rodata/piece_0056B1D0.s.o(.rodata)
         . = 0x56b5e0 - 0x568f00;

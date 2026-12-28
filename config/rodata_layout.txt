@@ -27,51 +27,51 @@ jtbl jtbl_00569CD0 game/main/mem 0x569cd0
 piece piece_00569CE8 0x569ce8
 piece piece_00569FC8 0x569fc8
 piece piece_00569FD0 0x569fd0
-jtbl jtbl_0056A440 game/atel/atel_126D68 0x56a440
-jtbl jtbl_0056A460 game/atel/atel_126D68 0x56a460
-jtbl jtbl_0056A480 game/atel/atel_12CE80 0x56a480
-jtbl jtbl_0056A4A0 game/atel/atel_12F740 0x56a4a0
-jtbl jtbl_0056A4F0 game/atel/atel_12F740 0x56a4f0
+jtbl jtbl_0056A440 game/atel/atel_cmd_bind 0x56a440
+jtbl jtbl_0056A460 game/atel/atel_cmd_bind 0x56a460
+jtbl jtbl_0056A480 game/atel/atel_cmd_effect 0x56a480
+jtbl jtbl_0056A4A0 game/atel/atel_cmd_field 0x56a4a0
+jtbl jtbl_0056A4F0 game/atel/atel_cmd_field 0x56a4f0
 piece piece_0056A510 0x56a510
-jtbl jtbl_0056A7F0 game/atel/atel_13A940 0x56a7f0
+jtbl jtbl_0056A7F0 game/atel/atel_actor 0x56a7f0
 piece piece_0056A810 0x56a810
-jtbl jtbl_0056A890 game/atel/atel_13CA80 0x56a890
-jtbl jtbl_0056A8B0 game/atel/atel_13CA80 0x56a8b0
-jtbl jtbl_0056A8D0 game/atel/atel_13CA80 0x56a8d0
-jtbl jtbl_0056A8F0 game/atel/atel_13CA80 0x56a8f0
-jtbl jtbl_0056A910 game/atel/atel_13CA80 0x56a910
-jtbl jtbl_0056A930 game/atel/atel_13CA80 0x56a930
-jtbl jtbl_0056A960 game/atel/atel_13CA80 0x56a960
-jtbl jtbl_0056A980 game/atel/atel_13CA80 0x56a980
-jtbl jtbl_0056A9A0 game/atel/atel_13CA80 0x56a9a0
-jtbl jtbl_0056A9D0 game/atel/atel_13CA80 0x56a9d0
-jtbl jtbl_0056A9F0 game/atel/atel_13CA80 0x56a9f0
-jtbl jtbl_0056AA50 game/atel/atel_13CA80 0x56aa50
-jtbl jtbl_0056AAC0 game/atel/atel_13CA80 0x56aac0
-jtbl jtbl_0056AB10 game/atel/atel_13CA80 0x56ab10
-jtbl jtbl_0056AD00 game/atel/atel_143BD0 0x56ad00
-jtbl jtbl_0056AD20 game/atel/atel_143BD0 0x56ad20
+jtbl jtbl_0056A890 game/atel/atel_script 0x56a890
+jtbl jtbl_0056A8B0 game/atel/atel_script 0x56a8b0
+jtbl jtbl_0056A8D0 game/atel/atel_script 0x56a8d0
+jtbl jtbl_0056A8F0 game/atel/atel_script 0x56a8f0
+jtbl jtbl_0056A910 game/atel/atel_script 0x56a910
+jtbl jtbl_0056A930 game/atel/atel_script 0x56a930
+jtbl jtbl_0056A960 game/atel/atel_script 0x56a960
+jtbl jtbl_0056A980 game/atel/atel_script 0x56a980
+jtbl jtbl_0056A9A0 game/atel/atel_script 0x56a9a0
+jtbl jtbl_0056A9D0 game/atel/atel_script 0x56a9d0
+jtbl jtbl_0056A9F0 game/atel/atel_script 0x56a9f0
+jtbl jtbl_0056AA50 game/atel/atel_script 0x56aa50
+jtbl jtbl_0056AAC0 game/atel/atel_script 0x56aac0
+jtbl jtbl_0056AB10 game/atel/atel_script 0x56ab10
+jtbl jtbl_0056AD00 game/atel/atel_ctrl 0x56ad00
+jtbl jtbl_0056AD20 game/atel/atel_ctrl 0x56ad20
 piece piece_0056AD38 0x56ad38
-jtbl jtbl_0056ADB0 game/atel/atel_145938 0x56adb0
+jtbl jtbl_0056ADB0 game/atel/atel_battle 0x56adb0
 piece piece_0056ADD8 0x56add8
-jtbl jtbl_0056ADE0 game/atel/atel_145938 0x56ade0
+jtbl jtbl_0056ADE0 game/atel/atel_battle 0x56ade0
 piece piece_0056AE00 0x56ae00
-jtbl jtbl_0056AE10 game/atel/atel_145938 0x56ae10
+jtbl jtbl_0056AE10 game/atel/atel_battle 0x56ae10
 piece piece_0056AE28 0x56ae28
-jtbl jtbl_0056AE30 game/atel/atel_145938 0x56ae30
+jtbl jtbl_0056AE30 game/atel/atel_battle 0x56ae30
 piece piece_0056AE70 0x56ae70
-jtbl jtbl_0056AEB0 game/atel/atel_145938 0x56aeb0
-jtbl jtbl_0056AED0 game/atel/atel_148F40 0x56aed0
-jtbl jtbl_0056AEF0 game/atel/atel_148F40 0x56aef0
-jtbl jtbl_0056AF10 game/atel/atel_148F40 0x56af10
+jtbl jtbl_0056AEB0 game/atel/atel_battle 0x56aeb0
+jtbl jtbl_0056AED0 game/atel/atel_field 0x56aed0
+jtbl jtbl_0056AEF0 game/atel/atel_field 0x56aef0
+jtbl jtbl_0056AF10 game/atel/atel_field 0x56af10
 piece piece_0056AF30 0x56af30
-jtbl jtbl_0056AF60 game/atel/atel_14B260 0x56af60
-jtbl jtbl_0056AF80 game/atel/atel_14B260 0x56af80
+jtbl jtbl_0056AF60 game/atel/atel_native 0x56af60
+jtbl jtbl_0056AF80 game/atel/atel_native 0x56af80
 piece piece_0056AF98 0x56af98
-jtbl jtbl_0056AFD0 game/atel/atel_14C3A8 0x56afd0
-jtbl jtbl_0056B0B0 game/atel/atel_14D940 0x56b0b0
+jtbl jtbl_0056AFD0 game/atel/atel_shape 0x56afd0
+jtbl jtbl_0056B0B0 game/atel/atel_event 0x56b0b0
 piece piece_0056B0D0 0x56b0d0
-jtbl jtbl_0056B1B0 game/atel/atel_14D940 0x56b1b0
+jtbl jtbl_0056B1B0 game/atel/atel_event 0x56b1b0
 piece piece_0056B1D0 0x56b1d0
 jtbl jtbl_0056B5E0 game/movie/movie_157798 0x56b5e0
 piece piece_0056B778 0x56b778

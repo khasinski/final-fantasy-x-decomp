@@ -201,55 +201,55 @@
       "start": "0x126e00",
       "size": "0x5fc"
     },
-    "game/atel/atel_127970": {
+    "game/atel/atel_cmd_move": {
       "start": "0x1280a0",
       "size": "0x10e4"
     },
-    "game/atel/atel_12A0B8": {
+    "game/atel/atel_cmd_msg": {
       "start": "0x12a880",
       "size": "0xec4"
     },
-    "game/atel/atel_12AF80": {
+    "game/atel/atel_cmd_angle": {
       "start": "0x12b748",
       "size": "0x56c"
     },
-    "game/atel/atel_12B4F0": {
+    "game/atel/atel_cmd_pos": {
       "start": "0x12bcb8",
       "size": "0x74c"
     },
-    "game/atel/atel_12BC40": {
+    "game/atel/atel_cmd_area": {
       "start": "0x12c408",
       "size": "0x27c"
     },
-    "game/atel/atel_12BEC0": {
+    "game/atel/atel_cmd_display": {
       "start": "0x12c688",
       "size": "0x410"
     },
-    "game/atel/atel_12C2D0": {
+    "game/atel/atel_cmd_turn": {
       "start": "0x12ca98",
       "size": "0x4b8"
     },
-    "game/atel/atel_12D498": {
+    "game/atel/atel_cmd_music": {
       "start": "0x12dd48",
       "size": "0x8c8"
     },
-    "game/atel/atel_135B90": {
+    "game/atel/atel_callback": {
       "start": "0x1368d0",
       "size": "0x2f4"
     },
-    "game/atel/atel_135E88": {
+    "game/atel/atel_snd3d": {
       "start": "0x136bc8",
       "size": "0x748"
     },
-    "game/atel/atel_13A7E0": {
+    "game/atel/atel_text": {
       "start": "0x13b9e0",
       "size": "0x160"
     },
-    "game/atel/atel_13CA30": {
+    "game/atel/atel_script_entry": {
       "start": "0x13dee0",
       "size": "0x50"
     },
-    "game/atel/atel_143910": {
+    "game/atel/atel_break": {
       "start": "0x144f80",
       "size": "0x2bc"
     },
@@ -257,15 +257,15 @@
       "start": "0x14f388",
       "size": "0x7f8"
     },
-    "game/chr/chr_14F3E0": {
+    "game/atel/atel_cmd_screen": {
       "start": "0x1527b8",
       "size": "0x328"
     },
-    "game/main/sg_14F708": {
+    "game/atel/atel_cmd_light": {
       "start": "0x152ae0",
       "size": "0xaf4"
     },
-    "game/chr/chr_150200": {
+    "game/atel/atel_cmd_scene": {
       "start": "0x1535d8",
       "size": "0x34c"
     },
@@ -2007,7 +2007,7 @@
       "start": "0x24a7b8",
       "size": "0x5e0"
     },
-    "game/atel/atel_135510": {
+    "game/atel/atel_cmd_config": {
       "start": "0x1362b8",
       "size": "0x618"
     },
@@ -2015,7 +2015,7 @@
       "start": "0x1391a0",
       "size": "0x40"
     },
-    "game/atel/atel_148660": {
+    "game/atel/atel_event_actor": {
       "start": "0x14a640",
       "size": "0x920"
     },
@@ -2066,7 +2066,7 @@
         "0x55a490"
       ]
     },
-    "game/atel/atel_12F740": {
+    "game/atel/atel_cmd_field": {
       "start": "0x130060",
       "size": "0x6258",
       "jump_tables": [
@@ -2074,7 +2074,7 @@
         "0x551b60"
       ]
     },
-    "game/atel/atel_13CA80": {
+    "game/atel/atel_script": {
       "start": "0x13df30",
       "size": "0x5708",
       "jump_tables": [
@@ -2094,7 +2094,7 @@
         "0x553190"
       ]
     },
-    "game/atel/atel_145938": {
+    "game/atel/atel_battle": {
       "start": "0x146ff8",
       "size": "0x3648",
       "rodata": "0x554238",
@@ -2106,7 +2106,7 @@
         "0x554340"
       ]
     },
-    "game/atel/atel_14D940": {
+    "game/atel/atel_event": {
       "start": "0x14fde8",
       "size": "0x29d0",
       "jump_tables": [
@@ -2142,7 +2142,7 @@
         "0x55b1a0"
       ]
     },
-    "game/atel/atel_14B260": {
+    "game/atel/atel_native": {
       "start": "0x14d6e8",
       "size": "0x121c",
       "jump_tables": [
@@ -2150,14 +2150,14 @@
         "0x554910"
       ]
     },
-    "game/atel/atel_14C3A8": {
+    "game/atel/atel_shape": {
       "start": "0x14e908",
       "size": "0xa80",
       "jump_tables": [
         "0x554aa0"
       ]
     },
-    "game/atel/atel_13A940": {
+    "game/atel/atel_actor": {
       "start": "0x13bb40",
       "size": "0x23a0",
       "rodata": "0x552d58",
@@ -2165,7 +2165,7 @@
         "0x552c80"
       ]
     },
-    "game/atel/atel_143BD0": {
+    "game/atel/atel_ctrl": {
       "start": "0x145240",
       "size": "0x1db8",
       "jump_tables": [
@@ -2183,11 +2183,11 @@
         "0x559590"
       ]
     },
-    "game/atel/atel_138588": {
+    "game/atel/atel_map": {
       "start": "0x139498",
       "size": "0x2284"
     },
-    "game/atel/atel_148F40": {
+    "game/atel/atel_field": {
       "start": "0x14af60",
       "size": "0x2788",
       "jump_tables": [
@@ -2270,7 +2270,7 @@
       "size": "0xd20",
       "rodata": "0x55b768"
     },
-    "game/atel/atel_126D68": {
+    "game/atel/atel_cmd_bind": {
       "start": "0x127400",
       "size": "0xca0",
       "jump_tables": [
@@ -2278,26 +2278,26 @@
         "0x5515d0"
       ]
     },
-    "game/atel/atel_128A58": {
+    "game/atel/atel_cmd_control": {
       "start": "0x129188",
       "size": "0x16f8"
     },
-    "game/atel/atel_12C788": {
+    "game/atel/atel_cmd_voice": {
       "start": "0x12cf50",
       "size": "0x720"
     },
-    "game/atel/atel_12CE80": {
+    "game/atel/atel_cmd_effect": {
       "start": "0x12d670",
       "size": "0x6d4",
       "jump_tables": [
         "0x5517d0"
       ]
     },
-    "game/atel/atel_12DD60": {
+    "game/atel/atel_cmd_interact": {
       "start": "0x12e610",
       "size": "0x15e4"
     },
-    "game/atel/atel_12F2F8": {
+    "game/atel/atel_cmd_choice": {
       "start": "0x12fbf8",
       "size": "0x468"
     },
@@ -2335,34 +2335,34 @@
       "start": "0x2d9580",
       "size": "0x768"
     },
-    "game/atel/atel_1365D0": {
+    "game/atel/atel_debug": {
       "start": "0x137310",
       "size": "0xca0"
     },
-    "game/atel/atel_137250": {
+    "game/atel/atel_debug_items": {
       "start": "0x137fb0",
       "size": "0x824"
     },
-    "game/atel/atel_137A00": {
+    "game/atel/atel_debug_save": {
       "start": "0x1387d8",
       "size": "0x9c4",
       "jump_tables": [
         "0x552470"
       ]
     },
-    "game/atel/atel_1382E0": {
+    "game/atel/atel_light": {
       "start": "0x1391e0",
       "size": "0x2b8"
     },
-    "game/atel/atel_13A5D8": {
+    "game/atel/atel_actor_work": {
       "start": "0x13b720",
       "size": "0x2c0"
     },
-    "game/atel/atel_141FF0": {
+    "game/atel/atel_signal": {
       "start": "0x143638",
       "size": "0x1944"
     },
-    "game/atel/atel_14D610": {
+    "game/atel/atel_map_page": {
       "start": "0x14fb80",
       "size": "0x268"
     },

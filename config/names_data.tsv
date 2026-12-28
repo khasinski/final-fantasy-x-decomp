@@ -3092,7 +3092,7 @@ D_00580DE8	g_SgIdPacket	ps2	agent-descr	high	draw packet base pointer
 D_00580E00	g_SgVtexTable	ps2	agent-review	high	Address of the current vertex position table: set by func_00123878 from positions, returned by sg_getvtex, indexed with 16-byte entries by the Sg_ExpandVtexNorm / Sg_CopyIndexedVtexNorm / Sg_RotTransPersIndexedVtex code (vu0_sg.h:14,41,58,85; sg_c.h:30).
 D_00580E04	g_SgNormTable	ps2	agent-review	high	Address of the current vertex normal table: set by func_00123878 from normals, returned by sg_getnorm, indexed with 16-byte entries for the normal of each vertex (vu0_sg.h:16,42; sg_c.h:31).
 D_00580E44	g_TkEventJumpRequest	ffxsym	agent-pc	high	pc@0x133084c set 1 by TkSetEventJump, cleared on scene init
-D_00580E48	g_TkEventJumpDelay	ps2	agent-review	high	While g_TkEventJumpRequest is set, TkCtrl counts it down once per call and starts the new scene when it is <= 0 (tklib.c:463-468). TkSetFadeOut sets it to the map fade frames (atel_138588.c:957-968); TkSetupScene and TkJumpToResumeEvent clear it. The hint TkEventMapInfo is wrong.
+D_00580E48	g_TkEventJumpDelay	ps2	agent-review	high	While g_TkEventJumpRequest is set, TkCtrl counts it down once per call and starts the new scene when it is <= 0 (tklib.c:463-468). TkSetFadeOut sets it to the map fade frames (atel_map.c:957-968); TkSetupScene and TkJumpToResumeEvent clear it. The hint TkEventMapInfo is wrong.
 D_00580E4C	g_TkSceneActive	ps2	agent-review	high	1 after AtelEventSetUp; TkRemoveScene removes the event only if set, then clears
 D_00580E50	g_TkStartMapId	ps2	agent-descr	high	TkSetStartMapIndex a, TkGetStartMapEventId
 D_00580E54	g_TkStartMapEventIndex	ps2	agent-descr	high	TkSetStartMapIndex b
@@ -3128,7 +3128,7 @@ D_0058D43C	g_AtelAlbhedDicFound	ps2	agent-review	high	AtelRegistAlbhedDic(op->ca
 D_0058D440	g_AtelAlbhedDicBits	ps2	agent-descr	high	second word of the pair written by AtelRegistAlbhedDic
 D_0058D448	g_TkMessageSpeed	ps2	agent-descr	high	float[2] message speed, default 2.0
 D_0058D450	g_AtelCtrlWorks	ps2	agent-descr	high	EvGameState array used by AtelGetCtrlWork
-D_0058E3D8	g_AtelCurCtrlWork	ps2	agent-review	high	Pointer to the current EvGameState controller work: AtelGetCurCtrlWork returns it (atel_138588.c:1121), AtelSetCurrentCtrl replaces it and returns the old one (:1129-1134). The array is g_AtelCtrlWorks.
+D_0058E3D8	g_AtelCurCtrlWork	ps2	agent-review	high	Pointer to the current EvGameState controller work: AtelGetCurCtrlWork returns it (atel_map.c:1121), AtelSetCurrentCtrl replaces it and returns the old one (:1129-1134). The array is g_AtelCtrlWorks.
 D_0058E3DC	g_AtelCurActorIndex	ps2	agent-descr	high	current actor index in ctrl loops; fallback for bad ids
 D_0058E3E0	g_AtelCtrlWorkIndex	ps2	agent-descr	high	set to i in Atel_ExecCtrlWorks, <2 checks
 D_0058E3E4	g_AtelBattleEndSepGroup	ps2	agent-descr	high	next separate group index in sep step
@@ -3196,7 +3196,7 @@ D_0058E9E8	atelShapeSlots	ps2	agent-review	high	shape (sprite) slot array: brigh
 D_0058F7E8	g_AtelShapeBuffer	ps2	agent-descr	high	set by shape setup; buffer start
 D_0058F7EC	g_AtelShapeBufferLimit	ps2	agent-descr	high	buffer + size - 0xA0
 D_0058F7F0	g_AtelShapeTexture	ps2	agent-descr	high	texture passed to setup
-D_0058F7F4	g_AtelShapeEnable	ps2	agent-review	high	Set by AtelSetShapeEnable (atel_14C3A8.c:153) and to 1 in AtelSetupShape (:150); if 0, Atel_StepSprites and AtelExecDrawShape do nothing (:18,:92). It is no texture address, that is g_AtelShapeTexture.
+D_0058F7F4	g_AtelShapeEnable	ps2	agent-review	high	Set by AtelSetShapeEnable (atel_shape.c:153) and to 1 in AtelSetupShape (:150); if 0, Atel_StepSprites and AtelExecDrawShape do nothing (:18,:92). It is no texture address, that is g_AtelShapeTexture.
 D_0058F7F8	g_AtelRumbleSlots	ps2	agent-review	high	AtelRumbleSlot[8], base of RUMBLE_SLOT(i)
 D_0058F918	g_TkVibrateVolume0	ps2	agent-descr	high	max level channel 0
 D_0058F919	g_TkVibrateVolume1	ps2	agent-descr	high	max level channel 1
@@ -3209,7 +3209,7 @@ D_0058F92C	g_AtelMovieBuffer	ps2	agent-descr	high	AtelMovieBuffer allocation/wor
 D_0058F930	g_AtelPageState	ps2	agent-descr	high	pending page state 0/1/2
 D_0058F931	g_AtelPreBgPage	ps2	agent-descr	high	pre-bg page id
 D_0058F932	g_AtelIdPage	ps2	agent-descr	high	id page
-D_0058F933	g_AtelMenuOtakaraFlag	ps2	agent-review	high	The flag behind AtelClearMenuOtakaraFlag / AtelSetMenuOtakaraFlag / AtelCheckMenuOtakaraFlag (atel_14D940.c:934-944), its only uses. The atelmesbuf hint is wrong: it is one byte 0/1.
+D_0058F933	g_AtelMenuOtakaraFlag	ps2	agent-review	high	The flag behind AtelClearMenuOtakaraFlag / AtelSetMenuOtakaraFlag / AtelCheckMenuOtakaraFlag (atel_event.c:934-944), its only uses. The atelmesbuf hint is wrong: it is one byte 0/1.
 D_0058F934	g_AtelExpandFTCAdrs	ps2	agent-review	high	AtelRegistExpandFTCAdrs / AtelGetExpandFTCAdrs
 D_0058F938	g_AtelHalfTurnAngle	ps2	agent-review	high	AtelSetHalfTurnAngle / AtelGetHalfTurnAngle
 D_0058F93C	g_AtelEventMode	ps2	agent-descr	high	event mode byte
@@ -4314,7 +4314,7 @@ D_00575B48	g_OpSplineDrawStep	ps2	agent-review	high	Double 0.02 in the ROM (0x3F
 D_00575CB8	g_RcAngle2DHalfPi	ps2	agent-review	high	Double pi/2 in the ROM (0x3FF921FB00000000). rcAngle2D subtracts atan(dx / dy) from it when dx < dy (op_2B4FF8.c:574-575). The same value in g_RcAngle2DQuadrantAngle is a separate constant.
 D_00575CC0	g_RcAngle2DQuadrantAngle	ps2	agent-review	high	Double pi/2 in the ROM (0x3FF921FB00000000). rcAngle2D multiplies the quadrant number 0-3 by it and adds the product to the angle inside the quadrant (op_2B4FF8.c:580-582).
 D_00576040	g_MathAtan2XZZeroAngle	ps2	agent-review	high	Float -0.0 in the ROM, returned by Math_Atan2XZ when dy is 0 and dx >= 0, so the angle of the +x direction; the other branches return +-pi/2 and pi as literals (tk_2D41A8.c:140-151). Its only use.
-D_00580E40	g_TkCtrlStepDone	ps2	agent-review	high	TkCtrl clears it directly before its step func_00124E70, which sets it to 1 as its last statement (tklib.c:450-472); TkInitPadAndEventJump starts it with 1 (:538). So it is 0 only while that step runs. Its getter func_00124B50 is never called, only its address is tested (atel_13A940.c:9).
+D_00580E40	g_TkCtrlStepDone	ps2	agent-review	high	TkCtrl clears it directly before its step func_00124E70, which sets it to 1 as its last statement (tklib.c:450-472); TkInitPadAndEventJump starts it with 1 (:538). So it is 0 only while that step runs. Its getter func_00124B50 is never called, only its address is tested (atel_actor.c:9).
 D_00580E66	g_TkVU1ChainRequest	ps2	agent-review	high	Byte of TkSetVU1ChainRequest / TkGetVU1ChainRequest (tklib.c:121-129); TkSendVU1ChainIfRequested sends the chain on VU1 when it is set and then clears it (:495-506).
 D_00580E6C	g_TkCycleCounter	ps2	agent-review	high	Counter that goes up by 0x14 to 0x14C and then back to 0 (tklib.c:680-688), reset by func_00125510 from TkInitWork (:677, 705). All uses are in these two functions; what it drove is unknown and not claimed.
 D_00580E70	g_TkCycleStepCount	ps2	agent-review	high	Incremented once per call of func_00125520, the function that steps the cycle counter (tklib.c:682), cleared in TkInitWork (:706). No other use; the name states only this.

@@ -201,7 +201,7 @@
       "start": "0x126898",
       "size": "0x5fc"
     },
-    "game/atel/atel_126D68": {
+    "game/atel/atel_cmd_bind": {
       "start": "0x126e98",
       "size": "0xc08",
       "jump_tables": [
@@ -209,94 +209,94 @@
         "0x548c60"
       ]
     },
-    "game/atel/atel_127970": {
+    "game/atel/atel_cmd_move": {
       "start": "0x127aa0",
       "size": "0x10e4"
     },
-    "game/atel/atel_128A58": {
+    "game/atel/atel_cmd_control": {
       "start": "0x128b88",
       "size": "0x1660"
     },
-    "game/atel/atel_12AF80": {
+    "game/atel/atel_cmd_angle": {
       "start": "0x12b0a8",
       "size": "0x56c"
     },
-    "game/atel/atel_12B4F0": {
+    "game/atel/atel_cmd_pos": {
       "start": "0x12b618",
       "size": "0x74c"
     },
-    "game/atel/atel_12BC40": {
+    "game/atel/atel_cmd_area": {
       "start": "0x12bd68",
       "size": "0x27c"
     },
-    "game/atel/atel_12BEC0": {
+    "game/atel/atel_cmd_display": {
       "start": "0x12bfe8",
       "size": "0x410"
     },
-    "game/atel/atel_12C2D0": {
+    "game/atel/atel_cmd_turn": {
       "start": "0x12c3f8",
       "size": "0x4b8"
     },
-    "game/atel/atel_12C788": {
+    "game/atel/atel_cmd_voice": {
       "start": "0x12c8b0",
       "size": "0x6f8"
     },
-    "game/atel/atel_12CE80": {
+    "game/atel/atel_cmd_effect": {
       "start": "0x12cfa8",
       "size": "0x614",
       "jump_tables": [
         "0x548c80"
       ]
     },
-    "game/atel/atel_12D498": {
+    "game/atel/atel_cmd_music": {
       "start": "0x12d5c0",
       "size": "0x8c8"
     },
-    "game/atel/atel_12DD60": {
+    "game/atel/atel_cmd_interact": {
       "start": "0x12de88",
       "size": "0x1594"
     },
-    "game/atel/atel_12F2F8": {
+    "game/atel/atel_cmd_choice": {
       "start": "0x12f420",
       "size": "0x444"
     },
-    "game/atel/atel_135B90": {
+    "game/atel/atel_callback": {
       "start": "0x135a98",
       "size": "0x2f4"
     },
-    "game/atel/atel_135E88": {
+    "game/atel/atel_snd3d": {
       "start": "0x135d90",
       "size": "0x748"
     },
-    "game/atel/atel_1365D0": {
+    "game/atel/atel_debug": {
       "start": "0x1364d8",
       "size": "0xc80"
     },
-    "game/atel/atel_137250": {
+    "game/atel/atel_debug_items": {
       "start": "0x137158",
       "size": "0x7ac"
     },
-    "game/atel/atel_137A00": {
+    "game/atel/atel_debug_save": {
       "start": "0x137908",
       "size": "0x81c"
     },
-    "game/atel/atel_1382E0": {
+    "game/atel/atel_light": {
       "start": "0x138168",
       "size": "0x2a8"
     },
-    "game/atel/atel_13A5D8": {
+    "game/atel/atel_actor_work": {
       "start": "0x13a430",
       "size": "0x208"
     },
-    "game/atel/atel_13A7E0": {
+    "game/atel/atel_text": {
       "start": "0x13a638",
       "size": "0x160"
     },
-    "game/atel/atel_13CA30": {
+    "game/atel/atel_script_entry": {
       "start": "0x13c888",
       "size": "0x50"
     },
-    "game/atel/atel_13CA80": {
+    "game/atel/atel_script": {
       "start": "0x13c8d8",
       "size": "0x556c",
       "jump_tables": [
@@ -316,15 +316,15 @@
         "0x549310"
       ]
     },
-    "game/atel/atel_141FF0": {
+    "game/atel/atel_signal": {
       "start": "0x141e48",
       "size": "0x191c"
     },
-    "game/atel/atel_143910": {
+    "game/atel/atel_break": {
       "start": "0x143768",
       "size": "0x2bc"
     },
-    "game/atel/atel_148F40": {
+    "game/atel/atel_field": {
       "start": "0x148c50",
       "size": "0x2320",
       "jump_tables": [
@@ -333,7 +333,7 @@
         "0x549700"
       ]
     },
-    "game/atel/atel_14B260": {
+    "game/atel/atel_native": {
       "start": "0x14af70",
       "size": "0x1148",
       "jump_tables": [
@@ -341,7 +341,7 @@
         "0x549770"
       ]
     },
-    "game/atel/atel_14C3A8": {
+    "game/atel/atel_shape": {
       "start": "0x14c0b8",
       "size": "0xa70",
       "jump_tables": [
@@ -352,15 +352,15 @@
       "start": "0x14cb28",
       "size": "0x7f8"
     },
-    "game/chr/chr_14F3E0": {
+    "game/atel/atel_cmd_screen": {
       "start": "0x14ef28",
       "size": "0x328"
     },
-    "game/main/sg_14F708": {
+    "game/atel/atel_cmd_light": {
       "start": "0x14f250",
       "size": "0xaf4"
     },
-    "game/chr/chr_150200": {
+    "game/atel/atel_cmd_scene": {
       "start": "0x14fd48",
       "size": "0x34c"
     },
@@ -1695,18 +1695,18 @@
         "0x54c400"
       ]
     },
-    "game/atel/atel_12A0B8": {
+    "game/atel/atel_cmd_msg": {
       "start": "0x12a1e8",
       "size": "0xebc"
     },
-    "game/atel/atel_13A940": {
+    "game/atel/atel_actor": {
       "start": "0x13a798",
       "size": "0x20f0",
       "jump_tables": [
         "0x548ff0"
       ]
     },
-    "game/atel/atel_143BD0": {
+    "game/atel/atel_ctrl": {
       "start": "0x143a28",
       "size": "0x1d68",
       "jump_tables": [
@@ -1951,11 +1951,11 @@
         "0x5503a0"
       ]
     },
-    "game/atel/atel_138588": {
+    "game/atel/atel_map": {
       "start": "0x138410",
       "size": "0x201c"
     },
-    "game/atel/atel_145938": {
+    "game/atel/atel_battle": {
       "start": "0x145790",
       "size": "0x2bec",
       "jump_tables": [
@@ -2277,7 +2277,7 @@
       "start": "0x243d38",
       "size": "0x5e0"
     },
-    "game/atel/atel_12F740": {
+    "game/atel/atel_cmd_field": {
       "start": "0x12f868",
       "size": "0x5d80",
       "jump_tables": [
@@ -2285,7 +2285,7 @@
         "0x548cf0"
       ]
     },
-    "game/atel/atel_135510": {
+    "game/atel/atel_cmd_config": {
       "start": "0x1355e8",
       "size": "0x4ac"
     },
@@ -2293,11 +2293,11 @@
       "start": "0x138128",
       "size": "0x40"
     },
-    "game/atel/atel_148660": {
+    "game/atel/atel_event_actor": {
       "start": "0x148380",
       "size": "0x8d0"
     },
-    "game/atel/atel_14D940": {
+    "game/atel/atel_event": {
       "start": "0x14d4b8",
       "size": "0x1a70",
       "jump_tables": [
@@ -6864,27 +6864,27 @@
       "size": "0xc"
     },
     "AtelPs2DebugString": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d328",
       "size": "0x8"
     },
     "AtelPs2DebugString2": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d330",
       "size": "0x8"
     },
     "AtelGetHalfTurnAngle": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d358",
       "size": "0xc"
     },
     "Atel_JumpToEntrance": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d378",
       "size": "0x4c"
     },
     "AtelApplyPendingPage": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d440",
       "size": "0x78"
     },
@@ -8099,22 +8099,22 @@
       "size": "0xec"
     },
     "AtelPs2DebugStringStub": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d320",
       "size": "0x8"
     },
     "AtelRegistExpandFTCAdrs": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d348",
       "size": "0xc"
     },
     "AtelRecoverPreBgPage": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d3c8",
       "size": "0x3c"
     },
     "AtelClearPreBgPage": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d420",
       "size": "0x20"
     },
@@ -8484,17 +8484,17 @@
       "size": "0x80"
     },
     "AtelGetExpandFTCAdrs": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d338",
       "size": "0xc"
     },
     "AtelSetHalfTurnAngle": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d368",
       "size": "0xc"
     },
     "AtelSetMapIdPage": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x14d408",
       "size": "0x18"
     },

@@ -810,7 +810,7 @@
 <rect x="564.30" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_101d_SetVarSlot (+1 more) | tk | 0x126CE0 (52 B) | C</title></rect>
 <rect x="565.19" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_005f_halt (+1 more) | tk | 0x126D18 (52 B) | C</title></rect>
 <rect x="566.08" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0000_WaitFrames_Poll | tk | 0x126D50 (20 B) | C</title></rect>
-<rect x="566.46" y="308" width="5.52" height="13" fill="#22c55e"><title>Native_0007_ChrDetachModel (+1 more) | atel | 0x126D68 (348 B) | C | src/game/atel/atel_126D68.c</title></rect>
+<rect x="566.46" y="308" width="5.52" height="13" fill="#22c55e"><title>Native_0007_ChrDetachModel (+1 more) | atel | 0x126D68 (348 B) | C | src/game/atel/atel_cmd_bind.c</title></rect>
 <rect x="572.05" y="308" width="1.33" height="13" fill="#22c55e"><title>Native_0005_WorkerDetach | atel | 0x126EC8 (84 B) | C</title></rect>
 <rect x="573.45" y="308" width="5.65" height="13" fill="#22c55e"><title>Native_0001_SetModel | atel | 0x126F20 (356 B) | C</title></rect>
 <rect x="579.16" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0134_ChrLoadAlias | atel | 0x127088 (28 B) | C</title></rect>
@@ -822,7 +822,7 @@
 <rect x="604.17" y="308" width="3.75" height="13" fill="#22c55e"><title>Native_0013_SetPosXYZ (+1 more) | atel | 0x1276B0 (236 B) | C</title></rect>
 <rect x="607.98" y="308" width="5.52" height="13" fill="#22c55e"><title>Native_0126_SetPos (+2 more) | atel | 0x1277A0 (348 B) | C</title></rect>
 <rect x="613.56" y="308" width="1.78" height="13" fill="#22c55e"><title>Native_003b_MoveSetTargetWorker (+1 more) | atel | 0x127900 (112 B) | C</title></rect>
-<rect x="615.34" y="308" width="4.13" height="13" fill="#22c55e"><title>Native_001c_MoveSetFrames (+1 more) | atel | 0x127970 (260 B) | C | src/game/atel/atel_127970.c</title></rect>
+<rect x="615.34" y="308" width="4.13" height="13" fill="#22c55e"><title>Native_001c_MoveSetFrames (+1 more) | atel | 0x127970 (260 B) | C | src/game/atel/atel_cmd_move.c</title></rect>
 <rect x="619.53" y="308" width="1.46" height="13" fill="#22c55e"><title>Native_001e_FloatDropTop (+1 more) | atel | 0x127A78 (92 B) | C</title></rect>
 <rect x="621.05" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_000e_GetLastEventJumpIndex | atel | 0x127AD8 (28 B) | C</title></rect>
 <rect x="621.56" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_000f_GetNowEventJumpId | atel | 0x127AF8 (28 B) | C</title></rect>
@@ -844,7 +844,7 @@
 <rect x="680.59" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_00e4_TurnSetAlternateSpeedAll | atel | 0x128980 (68 B) | C</title></rect>
 <rect x="681.74" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_0070_TurnSetPitchStepAll | atel | 0x1289C8 (68 B) | C</title></rect>
 <rect x="682.88" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_0071_TurnSetRollStepAll | atel | 0x128A10 (68 B) | C</title></rect>
-<rect x="684.02" y="308" width="2.35" height="13" fill="#22c55e"><title>Native_0036_WorkerStopMoveAll (+1 more) | atel | 0x128A58 (148 B) | C | src/game/atel/atel_128A58.c</title></rect>
+<rect x="684.02" y="308" width="2.35" height="13" fill="#22c55e"><title>Native_0036_WorkerStopMoveAll (+1 more) | atel | 0x128A58 (148 B) | C | src/game/atel/atel_cmd_control.c</title></rect>
 <rect x="686.43" y="308" width="2.35" height="13" fill="#22c55e"><title>Native_0037_WorkerStopTurnAll (+1 more) | atel | 0x128AF0 (148 B) | C</title></rect>
 <rect x="688.85" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_0033_GetWorkerId | atel | 0x128B88 (68 B) | C</title></rect>
 <rect x="689.99" y="308" width="4.38" height="13" fill="#22c55e"><title>Native_0038_GetWorkerX (+4 more) | atel | 0x128BD0 (276 B) | C</title></rect>
@@ -890,7 +890,7 @@
 <rect x="761.46" y="308" width="4.51" height="13" fill="#22c55e"><title>Native_0064_MsgSetText (+1 more) | atel | 0x129D68 (284 B) | C</title></rect>
 <rect x="766.03" y="308" width="3.36" height="13" fill="#22c55e"><title>Native_015a_MsgSetTextRaw (+1 more) | atel | 0x129E88 (212 B) | C</title></rect>
 <rect x="769.46" y="308" width="5.46" height="13" fill="#22c55e"><title>Native_0065_MsgSetPos (+2 more) | atel | 0x129F60 (344 B) | C</title></rect>
-<rect x="774.92" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_0068_MsgSetSize | atel | 0x12A0B8 (124 B) | C | src/game/atel/atel_12A0B8.c</title></rect>
+<rect x="774.92" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_0068_MsgSetSize | atel | 0x12A0B8 (124 B) | C | src/game/atel/atel_cmd_msg.c</title></rect>
 <rect x="776.95" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_0067_MsgSetSizePacked | atel | 0x12A138 (124 B) | C</title></rect>
 <rect x="778.98" y="308" width="9.33" height="13" fill="#22c55e"><title>Native_0069_MsgSetInitialCancelChoice (+2 more) | atel | 0x12A1B8 (588 B) | C</title></rect>
 <rect x="788.38" y="308" width="1.59" height="13" fill="#22c55e"><title>Native_01e9_MsgCloseWait | atel | 0x12A408 (100 B) | C</title></rect>
@@ -911,7 +911,7 @@
 <rect x="829.76" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_008b_LineGetCrossSide | atel | 0x12AE38 (68 B) | C</title></rect>
 <rect x="830.91" y="308" width="2.22" height="13" fill="#22c55e"><title>Native_00f1_LineGetActorSide | atel | 0x12AE80 (140 B) | C</title></rect>
 <rect x="833.19" y="308" width="1.71" height="13" fill="#22c55e"><title>Native_008c_CtrlGetRemoveClears (+1 more) | atel | 0x12AF10 (108 B) | C</title></rect>
-<rect x="834.97" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_0204_SetInteractionHalfHeight | atel | 0x12AF80 (76 B) | C | src/game/atel/atel_12AF80.c</title></rect>
+<rect x="834.97" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_0204_SetInteractionHalfHeight | atel | 0x12AF80 (76 B) | C | src/game/atel/atel_cmd_angle.c</title></rect>
 <rect x="836.24" y="308" width="5.90" height="13" fill="#22c55e"><title>Native_008f_MsgIsReady (+6 more) | atel | 0x12AFD0 (372 B) | C</title></rect>
 <rect x="842.21" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_0092_GetMoveYawOf | atel | 0x12B148 (76 B) | C</title></rect>
 <rect x="843.47" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_0176_GetRotPitchOf | atel | 0x12B198 (76 B) | C</title></rect>
@@ -920,14 +920,14 @@
 <rect x="847.28" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_0094_MoveSetAcceleration | atel | 0x12B288 (68 B) | C</title></rect>
 <rect x="848.43" y="308" width="5.78" height="13" fill="#22c55e"><title>Native_0095_SetYaw (+1 more) | atel | 0x12B2D0 (364 B) | C</title></rect>
 <rect x="854.27" y="308" width="2.73" height="13" fill="#22c55e"><title>Native_0183_StopTurnSetRotRoll | atel | 0x12B440 (172 B) | C</title></rect>
-<rect x="857.06" y="308" width="2.73" height="13" fill="#22c55e"><title>Native_0097_MsgGetState (+1 more) | atel | 0x12B4F0 (172 B) | C | src/game/atel/atel_12B4F0.c</title></rect>
+<rect x="857.06" y="308" width="2.73" height="13" fill="#22c55e"><title>Native_0097_MsgGetState (+1 more) | atel | 0x12B4F0 (172 B) | C | src/game/atel/atel_cmd_pos.c</title></rect>
 <rect x="859.85" y="308" width="8.44" height="13" fill="#22c55e"><title>Native_0099_SetPosOnSpline (+3 more) | atel | 0x12B5A0 (532 B) | C</title></rect>
 <rect x="868.36" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_00a0_MsgSetMacroType | atel | 0x12B7B8 (124 B) | C</title></rect>
 <rect x="870.39" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_009f_MsgSetMacroValue | atel | 0x12B838 (124 B) | C</title></rect>
 <rect x="872.42" y="308" width="1.46" height="13" fill="#22c55e"><title>Native_00a1_MsgWinSetColor | atel | 0x12B8B8 (92 B) | C</title></rect>
 <rect x="873.94" y="308" width="6.54" height="13" fill="#22c55e"><title>Native_00a2_MsgWinSetColorBytes (+1 more) | atel | 0x12B918 (412 B) | C</title></rect>
 <rect x="880.54" y="308" width="6.16" height="13" fill="#22c55e"><title>Native_00a5_WorkerDistanceXZ (+1 more) | atel | 0x12BAB8 (388 B) | C</title></rect>
-<rect x="886.77" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_00a6_Random | atel | 0x12BC40 (76 B) | C | src/game/atel/atel_12BC40.c</title></rect>
+<rect x="886.77" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_00a6_Random | atel | 0x12BC40 (76 B) | C | src/game/atel/atel_cmd_area.c</title></rect>
 <rect x="888.04" y="308" width="1.46" height="13" fill="#22c55e"><title>Native_00a9_Random16 (+1 more) | atel | 0x12BC90 (92 B) | C</title></rect>
 <rect x="889.56" y="308" width="1.71" height="13" fill="#22c55e"><title>Native_00a8_WorkerEnable (+1 more) | atel | 0x12BCF0 (108 B) | C</title></rect>
 <rect x="891.34" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00da_GetBattleStatus | atel | 0x12BD60 (28 B) | C</title></rect>
@@ -938,7 +938,7 @@
 <rect x="895.02" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00ae_GetSaveDic | atel | 0x12BE48 (28 B) | C</title></rect>
 <rect x="895.53" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_00af_SetBattleSceneGroup | atel | 0x12BE68 (52 B) | C</title></rect>
 <rect x="896.41" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00b0_GetBattleSceneGroup | atel | 0x12BEA0 (28 B) | C</title></rect>
-<rect x="896.92" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00b2_SgEnableTkAnti | atel | 0x12BEC0 (36 B) | C | src/game/atel/atel_12BEC0.c</title></rect>
+<rect x="896.92" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00b2_SgEnableTkAnti | atel | 0x12BEC0 (36 B) | C | src/game/atel/atel_cmd_display.c</title></rect>
 <rect x="897.56" y="308" width="7.30" height="13" fill="#22c55e"><title>Native_00b3_SetTkAntiX (+6 more) | atel | 0x12BEE8 (460 B) | C</title></rect>
 <rect x="904.92" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00ba_ClearSystemEntries | atel | 0x12C0B8 (12 B) | C</title></rect>
 <rect x="905.17" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_00bc_SetMapFadeType | atel | 0x12C0C8 (52 B) | C</title></rect>
@@ -946,11 +946,11 @@
 <rect x="906.95" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_00bd_SkipRequestLevels | atel | 0x12C138 (76 B) | C</title></rect>
 <rect x="908.22" y="308" width="1.59" height="13" fill="#22c55e"><title>Native_00be_SetEventJumpEnable | atel | 0x12C188 (100 B) | C</title></rect>
 <rect x="909.87" y="308" width="3.55" height="13" fill="#22c55e"><title>Native_00bf_GetEntranceAtX (+3 more) | atel | 0x12C1F0 (224 B) | C</title></rect>
-<rect x="913.43" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00c3_TurnIsActive | atel | 0x12C2D0 (44 B) | C | src/game/atel/atel_12C2D0.c</title></rect>
+<rect x="913.43" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00c3_TurnIsActive | atel | 0x12C2D0 (44 B) | C | src/game/atel/atel_cmd_turn.c</title></rect>
 <rect x="914.19" y="308" width="6.16" height="13" fill="#22c55e"><title>Native_00c4_MoveIsActive (+3 more) | atel | 0x12C300 (388 B) | C</title></rect>
 <rect x="920.41" y="308" width="6.16" height="13" fill="#22c55e"><title>Native_00c8_GetTurnFrames | atel | 0x12C488 (388 B) | C</title></rect>
 <rect x="926.63" y="308" width="5.97" height="13" fill="#22c55e"><title>Native_0228_TurnTargetDistance (+1 more) | atel | 0x12C610 (376 B) | C</title></rect>
-<rect x="932.60" y="308" width="3.75" height="13" fill="#22c55e"><title>Native_00ca_PartyAdd (+2 more) | atel | 0x12C788 (236 B) | C | src/game/atel/atel_12C788.c</title></rect>
+<rect x="932.60" y="308" width="3.75" height="13" fill="#22c55e"><title>Native_00ca_PartyAdd (+2 more) | atel | 0x12C788 (236 B) | C | src/game/atel/atel_cmd_voice.c</title></rect>
 <rect x="936.40" y="308" width="5.78" height="13" fill="#22c55e"><title>Native_00cd_WorkerInParty (+3 more) | atel | 0x12C878 (364 B) | C</title></rect>
 <rect x="942.24" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00cf_SetScalar | atel | 0x12C9E8 (44 B) | C</title></rect>
 <rect x="943.01" y="308" width="1.46" height="13" fill="#22c55e"><title>Native_00d0_GetScalar (+1 more) | atel | 0x12CA18 (92 B) | C</title></rect>
@@ -961,7 +961,7 @@
 <rect x="949.48" y="308" width="3.75" height="13" fill="#22c55e"><title>Native_00d5_VoiceStandby_Poll (+2 more) | atel | 0x12CBB0 (236 B) | C</title></rect>
 <rect x="953.29" y="308" width="5.90" height="13" fill="#22c55e"><title>Native_00d6_VoiceStart (+2 more) | atel | 0x12CCA0 (372 B) | C</title></rect>
 <rect x="959.26" y="308" width="1.65" height="13" fill="#22c55e"><title>Native_00d7_VoiceStop (+2 more) | atel | 0x12CE18 (104 B) | C</title></rect>
-<rect x="960.91" y="308" width="4.51" height="13" fill="#22c55e"><title>Native_00db_EventEffectRead (+4 more) | atel | 0x12CE80 (284 B) | C | src/game/atel/atel_12CE80.c</title></rect>
+<rect x="960.91" y="308" width="4.51" height="13" fill="#22c55e"><title>Native_00db_EventEffectRead (+4 more) | atel | 0x12CE80 (284 B) | C | src/game/atel/atel_cmd_effect.c</title></rect>
 <rect x="965.48" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00de_EventEffectWaitEnd | atel | 0x12CFA0 (28 B) | C</title></rect>
 <rect x="965.98" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_00df_SfxPlay | atel | 0x12CFC0 (52 B) | C</title></rect>
 <rect x="966.87" y="308" width="8.95" height="13" fill="#22c55e"><title>Native_0193_SndTrackRequest (+1 more) | atel | 0x12CFF8 (564 B) | C</title></rect>
@@ -969,7 +969,7 @@
 <rect x="977.92" y="308" width="1.46" height="13" fill="#22c55e"><title>Native_00fe_SndSepVolumeDirect | atel | 0x12D2B0 (92 B) | C</title></rect>
 <rect x="979.44" y="308" width="1.46" height="13" fill="#22c55e"><title>Native_00ff_SndSepPanDirect | atel | 0x12D310 (92 B) | C</title></rect>
 <rect x="980.96" y="308" width="4.63" height="13" fill="#22c55e"><title>Native_0100_SndSepVolumeTranslate (+2 more) | atel | 0x12D370 (292 B) | C</title></rect>
-<rect x="985.66" y="308" width="1.59" height="13" fill="#22c55e"><title>Native_00e5_MsgSetSelectLocksControl | atel | 0x12D498 (100 B) | C | src/game/atel/atel_12D498.c</title></rect>
+<rect x="985.66" y="308" width="1.59" height="13" fill="#22c55e"><title>Native_00e5_MsgSetSelectLocksControl | atel | 0x12D498 (100 B) | C | src/game/atel/atel_cmd_music.c</title></rect>
 <rect x="987.31" y="308" width="3.87" height="13" fill="#22c55e"><title>Native_00e8_PartyGetMembers | atel | 0x12D500 (244 B) | C</title></rect>
 <rect x="991.25" y="308" width="1.59" height="13" fill="#22c55e"><title>Native_00e9_SetHyoukaMenuEnable | atel | 0x12D5F8 (100 B) | C</title></rect>
 <rect x="992.90" y="308" width="5.90" height="13" fill="#22c55e"><title>Native_00ea_GetHyoukaMenuEnable (+6 more) | atel | 0x12D660 (372 B) | C</title></rect>
@@ -989,7 +989,7 @@
 <rect x="1015.37" y="308" width="4.38" height="13" fill="#22c55e"><title>Native_0103_MusicClearIfTrack (+3 more) | atel | 0x12DBE8 (276 B) | C</title></rect>
 <rect x="1019.81" y="308" width="0.95" height="13" fill="#22c55e"><title>Native_0166_MusicStart | atel | 0x12DD00 (60 B) | C</title></rect>
 <rect x="1020.83" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0167_MusicSetReplayPoint | atel | 0x12DD40 (32 B) | C</title></rect>
-<rect x="1021.34" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_0105_MusicWaitLoaded (+1 more) | atel | 0x12DD60 (68 B) | C | src/game/atel/atel_12DD60.c</title></rect>
+<rect x="1021.34" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_0105_MusicWaitLoaded (+1 more) | atel | 0x12DD60 (68 B) | C | src/game/atel/atel_cmd_interact.c</title></rect>
 <rect x="1022.48" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0105_MusicWaitLoaded_Result | atel | 0x12DDA8 (28 B) | C</title></rect>
 <rect x="1022.99" y="308" width="4.13" height="13" fill="#22c55e"><title>Native_0106_Snd3dSetVar (+1 more) | atel | 0x12DDC8 (260 B) | C</title></rect>
 <rect x="1027.18" y="308" width="3.49" height="13" fill="#22c55e"><title>Native_0108_Snd3dSetPos | atel | 0x12DED0 (220 B) | C</title></rect>
@@ -1026,12 +1026,12 @@
 <rect x="1107.41" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0139_MsgNumberInput_Result | atel | 0x12F290 (28 B) | C</title></rect>
 <rect x="1107.92" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_013a_MsgNumberInputEx (+1 more) | atel | 0x12F2B0 (36 B) | C</title></rect>
 <rect x="1108.55" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_013a_MsgNumberInputEx_Result | atel | 0x12F2D8 (28 B) | C</title></rect>
-<rect x="1109.06" y="308" width="9.84" height="13" fill="#22c55e"><title>Atel_MsgSelectStart (+2 more) | atel | 0x12F2F8 (620 B) | C | src/game/atel/atel_12F2F8.c</title></rect>
+<rect x="1109.06" y="308" width="9.84" height="13" fill="#22c55e"><title>Atel_MsgSelectStart (+2 more) | atel | 0x12F2F8 (620 B) | C | src/game/atel/atel_cmd_choice.c</title></rect>
 <rect x="1118.96" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_013b_MsgChoice_Result | atel | 0x12F568 (28 B) | C</title></rect>
 <rect x="1119.47" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_013c_MsgChoiceEx (+1 more) | atel | 0x12F588 (36 B) | C</title></rect>
 <rect x="1120.11" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_013c_MsgChoiceEx_Result | atel | 0x12F5B0 (28 B) | C</title></rect>
 <rect x="1120.61" y="308" width="5.78" height="13" fill="#22c55e"><title>Native_013d_SndTransSepGroup (+1 more) | atel | 0x12F5D0 (364 B) | C</title></rect>
-<rect x="1126.45" y="308" width="18.98" height="13" fill="#22c55e"><title>Native_013e_WorkerSetRunInBattleEnd (+6 more) | atel | 0x12F740 (1,196 B) | C | src/game/atel/atel_12F740.c</title></rect>
+<rect x="1126.45" y="308" width="18.98" height="13" fill="#22c55e"><title>Native_013e_WorkerSetRunInBattleEnd (+6 more) | atel | 0x12F740 (1,196 B) | C | src/game/atel/atel_cmd_field.c</title></rect>
 <rect x="1145.50" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_0146_MinimapSetSize | atel | 0x12FBF0 (52 B) | C</title></rect>
 <rect x="1146.38" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_0147_MinimapSetOwnMarker | atel | 0x12FC28 (68 B) | C</title></rect>
 <rect x="1147.53" y="308" width="5.01" height="13" fill="#22c55e"><title>Native_0148_MinimapSetMarker (+2 more) | atel | 0x12FC70 (316 B) | C</title></rect>
@@ -1182,7 +1182,7 @@
 <rect x="458.30" y="323" width="0.95" height="13" fill="#22c55e"><title>Native_0234_FlushAlbhedDic (+1 more) | atel | 0x1352C8 (60 B) | C</title></rect>
 <rect x="459.31" y="323" width="1.21" height="13" fill="#22c55e"><title>Native_0236_MsgGetText | atel | 0x135308 (76 B) | C</title></rect>
 <rect x="460.58" y="323" width="6.98" height="13" fill="#22c55e"><title>Native_0237_BuildChoiceText | atel | 0x135358 (440 B) | C</title></rect>
-<rect x="467.57" y="323" width="2.22" height="13" fill="#22c55e"><title>Native_023a_SetDolby (+2 more) | atel | 0x135510 (140 B) | C | src/game/atel/atel_135510.c</title></rect>
+<rect x="467.57" y="323" width="2.22" height="13" fill="#22c55e"><title>Native_023a_SetDolby (+2 more) | atel | 0x135510 (140 B) | C | src/game/atel/atel_cmd_config.c</title></rect>
 <rect x="469.85" y="323" width="0.83" height="13" fill="#22c55e"><title>Native_023f_SetShapeEnable | atel | 0x1355A0 (52 B) | C</title></rect>
 <rect x="470.74" y="323" width="1.59" height="13" fill="#22c55e"><title>Native_0240_SetWeaponInvisible | atel | 0x1355D8 (100 B) | C</title></rect>
 <rect x="472.39" y="323" width="1.21" height="13" fill="#22c55e"><title>Native_0241_SetPauseEnable | atel | 0x135640 (76 B) | C</title></rect>
@@ -1196,7 +1196,7 @@
 <rect x="486.86" y="323" width="0.95" height="13" fill="#22c55e"><title>Native_0256_MsgWinSetFlag28 | atel | 0x1359D0 (60 B) | C</title></rect>
 <rect x="487.88" y="323" width="5.52" height="13" fill="#22c55e"><title>Native_0257_MsgWinClearField28 (+3 more) | atel | 0x135A10 (348 B) | C</title></rect>
 <rect x="493.46" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_025a_GetAsiaMode | atel | 0x135B70 (28 B) | C</title></rect>
-<rect x="493.97" y="323" width="0.95" height="13" fill="#22c55e"><title>AtelClearCallbackQue | atel | 0x135B90 (60 B) | C | src/game/atel/atel_135B90.c</title></rect>
+<rect x="493.97" y="323" width="0.95" height="13" fill="#22c55e"><title>AtelClearCallbackQue | atel | 0x135B90 (60 B) | C | src/game/atel/atel_callback.c</title></rect>
 <rect x="494.99" y="323" width="0.83" height="13" fill="#22c55e"><title>AtelClearCallbackQueAll | atel | 0x135BD0 (52 B) | C</title></rect>
 <rect x="495.88" y="323" width="1.84" height="13" fill="#22c55e"><title>AtelRegistCallbackQue2 | atel | 0x135C08 (116 B) | C</title></rect>
 <rect x="497.78" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelRegistCallbackQue | atel | 0x135C80 (12 B) | C</title></rect>
@@ -1204,11 +1204,11 @@
 <rect x="501.59" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetCallbackQueState | atel | 0x135D70 (44 B) | C</title></rect>
 <rect x="502.35" y="323" width="2.09" height="13" fill="#22c55e"><title>AtelGetCallbackQueName (+1 more) | atel | 0x135DA0 (132 B) | C</title></rect>
 <rect x="504.51" y="323" width="1.46" height="13" fill="#22c55e"><title>AtelWalkCallbackQueStub (+1 more) | atel | 0x135E28 (92 B) | C</title></rect>
-<rect x="506.03" y="323" width="23.17" height="13" fill="#22c55e"><title>AtelSetSndCameraPos (+4 more) | atel | 0x135E88 (1,460 B) | C | src/game/atel/atel_135E88.c</title></rect>
+<rect x="506.03" y="323" width="23.17" height="13" fill="#22c55e"><title>AtelSetSndCameraPos (+4 more) | atel | 0x135E88 (1,460 B) | C | src/game/atel/atel_snd3d.c</title></rect>
 <rect x="529.27" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelSetSnd3dVolumeDiffRatio | atel | 0x136440 (12 B) | C</title></rect>
 <rect x="529.52" y="323" width="5.40" height="13" fill="#22c55e"><title>AtelExecSound (+3 more) | atel | 0x136450 (340 B) | C</title></rect>
 <rect x="534.98" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelInitCalcSound | atel | 0x1365A8 (40 B) | C</title></rect>
-<rect x="535.61" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetBuildDateStringB | atel | 0x1365D0 (12 B) | C | src/game/atel/atel_1365D0.c</title></rect>
+<rect x="535.61" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetBuildDateStringB | atel | 0x1365D0 (12 B) | C | src/game/atel/atel_debug.c</title></rect>
 <rect x="535.87" y="323" width="2.73" height="13" fill="#22c55e"><title>Native_c008_VarAddressDropOne (+1 more) | atel | 0x1365E0 (172 B) | C</title></rect>
 <rect x="538.66" y="323" width="1.84" height="13" fill="#22c55e"><title>Native_c001_SaveEventFromHost | atel | 0x136690 (116 B) | C</title></rect>
 <rect x="540.56" y="323" width="8.32" height="13" fill="#22c55e"><title>Native_c002_SetConfigHiragana (+8 more) | atel | 0x136708 (524 B) | C</title></rect>
@@ -1227,7 +1227,7 @@
 <rect x="578.40" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_c021_Echo | atel | 0x137058 (28 B) | C</title></rect>
 <rect x="578.90" y="323" width="1.08" height="13" fill="#22c55e"><title>Native_c022_EnableDrawGui | atel | 0x137078 (68 B) | C</title></rect>
 <rect x="580.05" y="323" width="6.35" height="13" fill="#22c55e"><title>Native_c023_ChrGetPos (+2 more) | atel | 0x1370C0 (400 B) | C</title></rect>
-<rect x="586.39" y="323" width="2.09" height="13" fill="#22c55e"><title>Native_c025_SetChrName | atel | 0x137250 (132 B) | C | src/game/atel/atel_137250.c</title></rect>
+<rect x="586.39" y="323" width="2.09" height="13" fill="#22c55e"><title>Native_c025_SetChrName | atel | 0x137250 (132 B) | C | src/game/atel/atel_debug_items.c</title></rect>
 <rect x="588.55" y="323" width="3.11" height="13" fill="#22c55e"><title>Native_c026_MusicStandby (+1 more) | atel | 0x1372D8 (196 B) | C</title></rect>
 <rect x="591.73" y="323" width="4.13" height="13" fill="#22c55e"><title>Native_c028_ImportantSetAll (+1 more) | atel | 0x1373A0 (260 B) | C</title></rect>
 <rect x="595.92" y="323" width="2.09" height="13" fill="#22c55e"><title>Native_c02a_OutputEncountStart (+2 more) | atel | 0x1374A8 (132 B) | C</title></rect>
@@ -1240,7 +1240,7 @@
 <rect x="615.34" y="323" width="0.83" height="13" fill="#22c55e"><title>Native_c03f_SetSoundMode | atel | 0x137970 (52 B) | C</title></rect>
 <rect x="616.23" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_c040_GetSoundMode | atel | 0x1379A8 (28 B) | C</title></rect>
 <rect x="616.74" y="323" width="0.83" height="13" fill="#22c55e"><title>Native_c041_SetSoundType | atel | 0x1379C8 (52 B) | C</title></rect>
-<rect x="617.62" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_c042_GetSoundType | atel | 0x137A00 (28 B) | C | src/game/atel/atel_137A00.c</title></rect>
+<rect x="617.62" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_c042_GetSoundType | atel | 0x137A00 (28 B) | C | src/game/atel/atel_debug_save.c</title></rect>
 <rect x="618.13" y="323" width="1.71" height="13" fill="#22c55e"><title>Native_c043_SepClearAll (+2 more) | atel | 0x137A20 (108 B) | C</title></rect>
 <rect x="619.91" y="323" width="1.46" height="13" fill="#22c55e"><title>Native_c046_DropArg (+1 more) | atel | 0x137A90 (92 B) | C</title></rect>
 <rect x="621.43" y="323" width="0.83" height="13" fill="#22c55e"><title>Native_c049_SaveEventGetU32 | atel | 0x137AF0 (52 B) | C</title></rect>
@@ -1263,10 +1263,10 @@
 <rect x="651.65" y="323" width="0.95" height="13" fill="#22c55e"><title>TkInitMessageSpeed | atel | 0x138260 (60 B) | C</title></rect>
 <rect x="652.66" y="323" width="0.80" height="13" fill="#22c55e"><title>TkGetMessageSpeed | atel | 0x1382A0 (28 B) | C</title></rect>
 <rect x="653.17" y="323" width="0.80" height="13" fill="#22c55e"><title>TkSetMessageSpeed | atel | 0x1382C0 (28 B) | C</title></rect>
-<rect x="653.68" y="323" width="4.63" height="13" fill="#22c55e"><title>AtelDebugPrintLightColor (+2 more) | atel | 0x1382E0 (292 B) | C | src/game/atel/atel_1382E0.c</title></rect>
+<rect x="653.68" y="323" width="4.63" height="13" fill="#22c55e"><title>AtelDebugPrintLightColor (+2 more) | atel | 0x1382E0 (292 B) | C | src/game/atel/atel_light.c</title></rect>
 <rect x="658.38" y="323" width="4.38" height="13" fill="#22c55e"><title>Atel_RestoreLights | atel | 0x138408 (276 B) | C</title></rect>
 <rect x="662.82" y="323" width="1.65" height="13" fill="#22c55e"><title>AtelGetMaxLoveParamIndex | atel | 0x138520 (104 B) | C</title></rect>
-<rect x="664.47" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelClearLoveParamDisable | atel | 0x138588 (12 B) | C | src/game/atel/atel_138588.c</title></rect>
+<rect x="664.47" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelClearLoveParamDisable | atel | 0x138588 (12 B) | C | src/game/atel/atel_map.c</title></rect>
 <rect x="664.72" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetLoveParamDisable | atel | 0x138598 (12 B) | C</title></rect>
 <rect x="664.98" y="323" width="2.48" height="13" fill="#22c55e"><title>AtelSetLoveParamDisable (+2 more) | atel | 0x1385A8 (156 B) | C</title></rect>
 <rect x="667.52" y="323" width="2.86" height="13" fill="#22c55e"><title>Atel_SetBindMask (+1 more) | atel | 0x138648 (180 B) | C</title></rect>
@@ -1329,14 +1329,14 @@
 <rect x="793.96" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelStrCpy | atel | 0x13A568 (12 B) | C</title></rect>
 <rect x="794.22" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetCurCtrlWork | atel | 0x13A578 (12 B) | C</title></rect>
 <rect x="794.47" y="323" width="1.21" height="13" fill="#22c55e"><title>AtelGetCtrlWork (+2 more) | atel | 0x13A588 (76 B) | C</title></rect>
-<rect x="795.74" y="323" width="2.98" height="13" fill="#22c55e"><title>AtelGetActorBufferSize | atel | 0x13A5D8 (188 B) | C | src/game/atel/atel_13A5D8.c</title></rect>
+<rect x="795.74" y="323" width="2.98" height="13" fill="#22c55e"><title>AtelGetActorBufferSize | atel | 0x13A5D8 (188 B) | C | src/game/atel/atel_actor_work.c</title></rect>
 <rect x="798.79" y="323" width="0.95" height="13" fill="#22c55e"><title>AtelGetPosWorkAdrs | atel | 0x13A698 (60 B) | C</title></rect>
 <rect x="799.80" y="323" width="1.46" height="13" fill="#22c55e"><title>AtelCloseMesWinWork | atel | 0x13A6D8 (92 B) | C</title></rect>
 <rect x="801.33" y="323" width="2.67" height="13" fill="#22c55e"><title>AtelSetUpMesWin | atel | 0x13A738 (168 B) | C</title></rect>
-<rect x="803.99" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetTextEntryString | atel | 0x13A7E0 (20 B) | C | src/game/atel/atel_13A7E0.c</title></rect>
+<rect x="803.99" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetTextEntryString | atel | 0x13A7E0 (20 B) | C | src/game/atel/atel_text.c</title></rect>
 <rect x="804.37" y="323" width="2.60" height="13" fill="#22c55e"><title>AtelGetTextEntryAltString (+2 more) | atel | 0x13A7F8 (164 B) | C</title></rect>
 <rect x="807.04" y="323" width="2.54" height="13" fill="#22c55e"><title>Msg_Text (+3 more) | atel | 0x13A8A0 (160 B) | C</title></rect>
-<rect x="809.58" y="323" width="6.67" height="13" fill="#22c55e"><title>AtelUpdatePadState (+1 more) | atel | 0x13A940 (420 B) | C | src/game/atel/atel_13A940.c</title></rect>
+<rect x="809.58" y="323" width="6.67" height="13" fill="#22c55e"><title>AtelUpdatePadState (+1 more) | atel | 0x13A940 (420 B) | C | src/game/atel/atel_actor.c</title></rect>
 <rect x="816.31" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetPadHeld2 | atel | 0x13AAE8 (12 B) | C</title></rect>
 <rect x="816.56" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetControlerRept | atel | 0x13AAF8 (12 B) | C</title></rect>
 <rect x="816.81" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetPadRept2 | atel | 0x13AB08 (12 B) | C</title></rect>
@@ -1373,8 +1373,8 @@
 <rect x="911.14" y="323" width="3.11" height="13" fill="#22c55e"><title>AtelExecInitFunc | atel | 0x13C240 (196 B) | C</title></rect>
 <rect x="914.31" y="323" width="16.31" height="13" fill="#22c55e"><title>AtelSetInteractionEvent (+2 more) | atel | 0x13C308 (1,028 B) | C</title></rect>
 <rect x="930.69" y="323" width="12.70" height="13" fill="#22c55e"><title>AtelExecCtrlEventInit (+3 more) | atel | 0x13C710 (800 B) | C</title></rect>
-<rect x="943.39" y="323" width="1.27" height="13" fill="#22c55e"><title>AtelGetEntryPoint (+1 more) | atel | 0x13CA30 (80 B) | C | src/game/atel/atel_13CA30.c</title></rect>
-<rect x="944.66" y="323" width="1.71" height="13" fill="#22c55e"><title>AtelGetJumpTarget (+2 more) | atel | 0x13CA80 (108 B) | C | src/game/atel/atel_13CA80.c</title></rect>
+<rect x="943.39" y="323" width="1.27" height="13" fill="#22c55e"><title>AtelGetEntryPoint (+1 more) | atel | 0x13CA30 (80 B) | C | src/game/atel/atel_script_entry.c</title></rect>
+<rect x="944.66" y="323" width="1.71" height="13" fill="#22c55e"><title>AtelGetJumpTarget (+2 more) | atel | 0x13CA80 (108 B) | C | src/game/atel/atel_script.c</title></rect>
 <rect x="946.43" y="323" width="1.33" height="13" fill="#22c55e"><title>AtelSetPC | atel | 0x13CAF0 (84 B) | C</title></rect>
 <rect x="947.83" y="323" width="3.24" height="13" fill="#22c55e"><title>AtelGetBindPCOffset (+3 more) | atel | 0x13CB48 (204 B) | C</title></rect>
 <rect x="951.13" y="323" width="0.80" height="13" fill="#22c55e"><title>AtelGetOffsetTableEntry | atel | 0x13CC18 (36 B) | C</title></rect>
@@ -1405,7 +1405,7 @@
 <rect x="143.71" y="338" width="6.28" height="13" fill="#22c55e"><title>Atel_WorkerFrame | atel | 0x140558 (396 B) | C</title></rect>
 <rect x="150.06" y="338" width="17.71" height="13" fill="#22c55e"><title>AtelAllowSignalDefault (+3 more) | atel | 0x1406E8 (1,116 B) | C</title></rect>
 <rect x="167.83" y="338" width="83.85" height="13" fill="#22c55e"><title>Script_Run | atel | 0x140B48 (5,284 B) | C</title></rect>
-<rect x="251.75" y="338" width="5.65" height="13" fill="#22c55e"><title>AtelChangeBinaryHeader (+1 more) | atel | 0x141FF0 (356 B) | C | src/game/atel/atel_141FF0.c</title></rect>
+<rect x="251.75" y="338" width="5.65" height="13" fill="#22c55e"><title>AtelChangeBinaryHeader (+1 more) | atel | 0x141FF0 (356 B) | C | src/game/atel/atel_signal.c</title></rect>
 <rect x="257.46" y="338" width="0.83" height="13" fill="#22c55e"><title>AtelDecodeCommand | atel | 0x142158 (52 B) | C</title></rect>
 <rect x="258.35" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelLinkSigWorkPrev | atel | 0x142190 (28 B) | C</title></rect>
 <rect x="258.86" y="338" width="1.08" height="13" fill="#22c55e"><title>AtelLinkSigWorkButtom | atel | 0x1421B0 (68 B) | C</title></rect>
@@ -1436,9 +1436,9 @@
 <rect x="344.04" y="338" width="2.48" height="13" fill="#22c55e"><title>AtelSetEventActorRot | atel | 0x1436A8 (156 B) | C</title></rect>
 <rect x="346.58" y="338" width="4.13" height="13" fill="#22c55e"><title>AtelGetEventActorPosRot | atel | 0x143748 (260 B) | C</title></rect>
 <rect x="350.77" y="338" width="2.98" height="13" fill="#22c55e"><title>AtelSetEventActorPosRot | atel | 0x143850 (188 B) | C</title></rect>
-<rect x="353.82" y="338" width="1.84" height="13" fill="#22c55e"><title>AtelFindBreakPointer | atel | 0x143910 (116 B) | C | src/game/atel/atel_143910.c</title></rect>
+<rect x="353.82" y="338" width="1.84" height="13" fill="#22c55e"><title>AtelFindBreakPointer | atel | 0x143910 (116 B) | C | src/game/atel/atel_break.c</title></rect>
 <rect x="355.72" y="338" width="9.20" height="13" fill="#22c55e"><title>AtelFindBreakPointerFromPC (+4 more) | atel | 0x143988 (580 B) | C</title></rect>
-<rect x="364.99" y="338" width="4.13" height="13" fill="#22c55e"><title>AtelClearCtrlBreakPointers (+2 more) | atel | 0x143BD0 (260 B) | C | src/game/atel/atel_143BD0.c</title></rect>
+<rect x="364.99" y="338" width="4.13" height="13" fill="#22c55e"><title>AtelClearCtrlBreakPointers (+2 more) | atel | 0x143BD0 (260 B) | C | src/game/atel/atel_ctrl.c</title></rect>
 <rect x="369.18" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelSetMyWorkAdrs | atel | 0x143CD8 (44 B) | C</title></rect>
 <rect x="369.94" y="338" width="5.78" height="13" fill="#22c55e"><title>AtelInitInternalActorWork (+3 more) | atel | 0x143D08 (364 B) | C</title></rect>
 <rect x="375.78" y="338" width="5.01" height="13" fill="#22c55e"><title>Atel_ResetLineTable (+1 more) | atel | 0x143E78 (316 B) | C</title></rect>
@@ -1461,7 +1461,7 @@
 <rect x="476.96" y="338" width="4.13" height="13" fill="#22c55e"><title>Atel_ExecCtrlWorks (+1 more) | atel | 0x145760 (260 B) | C</title></rect>
 <rect x="481.15" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelMenuExec | atel | 0x145868 (12 B) | C</title></rect>
 <rect x="481.40" y="338" width="3.05" height="13" fill="#22c55e"><title>AtelInitActor (+2 more) | atel | 0x145878 (192 B) | C</title></rect>
-<rect x="484.45" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelInitBattleEndStatus | atel | 0x145938 (20 B) | C | src/game/atel/atel_145938.c</title></rect>
+<rect x="484.45" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelInitBattleEndStatus | atel | 0x145938 (20 B) | C | src/game/atel/atel_battle.c</title></rect>
 <rect x="484.83" y="338" width="11.11" height="13" fill="#22c55e"><title>AtelInitTotal | atel | 0x145950 (700 B) | C</title></rect>
 <rect x="496.00" y="338" width="2.22" height="13" fill="#22c55e"><title>AtelInitSaveWork (+1 more) | atel | 0x145C10 (140 B) | C</title></rect>
 <rect x="498.29" y="338" width="1.59" height="13" fill="#22c55e"><title>AtelDisposeFPForBattle | atel | 0x145CA0 (100 B) | C</title></rect>
@@ -1491,7 +1491,7 @@
 <rect x="638.19" y="338" width="2.35" height="13" fill="#22c55e"><title>Atel_ResetTextLanguage | atel | 0x147F10 (148 B) | C</title></rect>
 <rect x="640.60" y="338" width="15.81" height="13" fill="#22c55e"><title>AtelResetForSoftReset (+2 more) | atel | 0x147FA8 (996 B) | C</title></rect>
 <rect x="656.47" y="338" width="11.36" height="13" fill="#22c55e"><title>AtelBattleEndCallback | atel | 0x148390 (716 B) | C</title></rect>
-<rect x="667.90" y="338" width="3.87" height="13" fill="#22c55e"><title>TkSetVibrateMask (+2 more) | atel | 0x148660 (244 B) | C | src/game/atel/atel_148660.c</title></rect>
+<rect x="667.90" y="338" width="3.87" height="13" fill="#22c55e"><title>TkSetVibrateMask (+2 more) | atel | 0x148660 (244 B) | C | src/game/atel/atel_event_actor.c</title></rect>
 <rect x="671.83" y="338" width="7.93" height="13" fill="#22c55e"><title>AtelSetSaveLocationArea (+7 more) | atel | 0x148758 (500 B) | C</title></rect>
 <rect x="679.83" y="338" width="1.21" height="13" fill="#22c55e"><title>AtelGetEventActorLinkWork | atel | 0x148950 (76 B) | C</title></rect>
 <rect x="681.10" y="338" width="2.35" height="13" fill="#22c55e"><title>AtelSetEventActorLinkWork (+1 more) | atel | 0x1489A0 (148 B) | C</title></rect>
@@ -1504,7 +1504,7 @@
 <rect x="699.89" y="338" width="1.21" height="13" fill="#22c55e"><title>AtelGetEventBindIdFromID | atel | 0x148E40 (76 B) | C</title></rect>
 <rect x="701.16" y="338" width="1.21" height="13" fill="#22c55e"><title>AtelGetEventCharIDFromID | atel | 0x148E90 (76 B) | C</title></rect>
 <rect x="702.43" y="338" width="1.52" height="13" fill="#22c55e"><title>AtelSetEventCharHandleFromID | atel | 0x148EE0 (96 B) | C</title></rect>
-<rect x="703.95" y="338" width="11.11" height="13" fill="#22c55e"><title>Atel_QueueSepLoads (+2 more) | atel | 0x148F40 (700 B) | C | src/game/atel/atel_148F40.c</title></rect>
+<rect x="703.95" y="338" width="11.11" height="13" fill="#22c55e"><title>Atel_QueueSepLoads (+2 more) | atel | 0x148F40 (700 B) | C | src/game/atel/atel_field.c</title></rect>
 <rect x="715.12" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelClearSepLoadCount | atel | 0x149200 (12 B) | C</title></rect>
 <rect x="715.38" y="338" width="6.92" height="13" fill="#22c55e"><title>Atel_AddSepLoad (+1 more) | atel | 0x149210 (436 B) | C</title></rect>
 <rect x="722.36" y="338" width="2.48" height="13" fill="#22c55e"><title>AtelDebugSetHyoukaMenuDisable (+1 more) | atel | 0x1493C8 (156 B) | C</title></rect>
@@ -1544,7 +1544,7 @@
 <rect x="842.84" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelRegistAlbhedDic | atel | 0x14B170 (20 B) | C</title></rect>
 <rect x="843.22" y="338" width="2.86" height="13" fill="#22c55e"><title>AtelFlushAlbhedDic | atel | 0x14B188 (180 B) | C</title></rect>
 <rect x="846.14" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelGetAlbhedDicBits | atel | 0x14B240 (32 B) | C</title></rect>
-<rect x="846.65" y="338" width="1.97" height="13" fill="#22c55e"><title>TkRefreshHDD | atel | 0x14B260 (124 B) | C | src/game/atel/atel_14B260.c</title></rect>
+<rect x="846.65" y="338" width="1.97" height="13" fill="#22c55e"><title>TkRefreshHDD | atel | 0x14B260 (124 B) | C | src/game/atel/atel_native.c</title></rect>
 <rect x="848.68" y="338" width="5.14" height="13" fill="#22c55e"><title>AtelSetDolby (+1 more) | atel | 0x14B2E0 (324 B) | C</title></rect>
 <rect x="853.88" y="338" width="1.71" height="13" fill="#22c55e"><title>AtelGetActorIntConstant (+2 more) | atel | 0x14B428 (108 B) | C</title></rect>
 <rect x="855.66" y="338" width="1.46" height="13" fill="#22c55e"><title>AtelGetSystemEventLevel | atel | 0x14B498 (92 B) | C</title></rect>
@@ -1553,7 +1553,7 @@
 <rect x="870.39" y="338" width="19.87" height="13" fill="#22c55e"><title>AtelEventSystemRequestByChar (+9 more) | atel | 0x14B838 (1,252 B) | C</title></rect>
 <rect x="890.32" y="338" width="9.58" height="13" fill="#22c55e"><title>AtelActorSetUp2 (+4 more) | atel | 0x14BD20 (604 B) | C</title></rect>
 <rect x="899.97" y="338" width="16.88" height="13" fill="#22c55e"><title>AtelBattleSetUp (+1 more) | atel | 0x14BF80 (1,064 B) | C</title></rect>
-<rect x="916.85" y="338" width="3.24" height="13" fill="#22c55e"><title>Atel_StepSprites | atel | 0x14C3A8 (204 B) | C | src/game/atel/atel_14C3A8.c</title></rect>
+<rect x="916.85" y="338" width="3.24" height="13" fill="#22c55e"><title>Atel_StepSprites | atel | 0x14C3A8 (204 B) | C | src/game/atel/atel_shape.c</title></rect>
 <rect x="920.15" y="338" width="3.36" height="13" fill="#22c55e"><title>AtelAddShapeTex1Nearest (+1 more) | atel | 0x14C478 (212 B) | C</title></rect>
 <rect x="923.58" y="338" width="10.73" height="13" fill="#22c55e"><title>AtelExecDrawShape | atel | 0x14C550 (676 B) | C</title></rect>
 <rect x="934.37" y="338" width="0.95" height="13" fill="#22c55e"><title>AtelSetupShape (+1 more) | atel | 0x14C7F8 (60 B) | C</title></rect>
@@ -1576,14 +1576,14 @@
 <rect x="979.06" y="338" width="7.81" height="13" fill="#22c55e"><title>Vibrate_StartLevel (+3 more) | atel | 0x14D2F8 (492 B) | C</title></rect>
 <rect x="986.93" y="338" width="0.80" height="13" fill="#22c55e"><title>TkSetVibrateOff | atel | 0x14D4E8 (12 B) | C</title></rect>
 <rect x="987.19" y="338" width="4.44" height="13" fill="#22c55e"><title>Vibrate_UpdateVolume (+1 more) | atel | 0x14D4F8 (280 B) | C</title></rect>
-<rect x="991.63" y="338" width="7.05" height="13" fill="#22c55e"><title>Atel_NameToLang1 (+5 more) | atel | 0x14D610 (444 B) | C | src/game/atel/atel_14D610.c</title></rect>
+<rect x="991.63" y="338" width="7.05" height="13" fill="#22c55e"><title>Atel_NameToLang1 (+5 more) | atel | 0x14D610 (444 B) | C | src/game/atel/atel_map_page.c</title></rect>
 <rect x="998.74" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelRegistExpandFTCAdrs | atel | 0x14D7D0 (12 B) | C</title></rect>
 <rect x="998.99" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelGetHalfTurnAngle | atel | 0x14D7E0 (12 B) | C</title></rect>
 <rect x="999.25" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelSetHalfTurnAngle | atel | 0x14D7F0 (12 B) | C</title></rect>
 <rect x="999.50" y="338" width="1.21" height="13" fill="#22c55e"><title>Atel_JumpToEntrance | atel | 0x14D800 (76 B) | C</title></rect>
 <rect x="1000.77" y="338" width="0.95" height="13" fill="#22c55e"><title>AtelRecoverPreBgPage | atel | 0x14D850 (60 B) | C</title></rect>
 <rect x="1001.79" y="338" width="2.79" height="13" fill="#22c55e"><title>AtelSetMapIdPage (+2 more) | atel | 0x14D890 (176 B) | C</title></rect>
-<rect x="1004.58" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelRegistMusicNumber | atel | 0x14D940 (12 B) | C | src/game/atel/atel_14D940.c</title></rect>
+<rect x="1004.58" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelRegistMusicNumber | atel | 0x14D940 (12 B) | C | src/game/atel/atel_event.c</title></rect>
 <rect x="1004.83" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelGetMusicNumber | atel | 0x14D950 (12 B) | C</title></rect>
 <rect x="1005.09" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelSetVagStreamVolume | atel | 0x14D960 (12 B) | C</title></rect>
 <rect x="1005.34" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelSetVoicePan | atel | 0x14D970 (12 B) | C</title></rect>
@@ -1607,11 +1607,11 @@
 <rect x="1102.21" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelSetMenuOtakaraFlag (+1 more) | atel | 0x14F148 (28 B) | C</title></rect>
 <rect x="1102.71" y="338" width="8.44" height="13" fill="#22c55e"><title>TkCdSizeKBCached (+2 more) | atel | 0x14F168 (532 B) | C</title></rect>
 <rect x="1111.22" y="338" width="1.52" height="13" fill="#22c55e"><title>MsSetSaveCommandWithPrefix (+2 more) | atel | 0x14F380 (96 B) | C</title></rect>
-<rect x="1112.74" y="338" width="2.60" height="13" fill="#22c55e"><title>func_0014F3E0 (+2 more) | chr | 0x14F3E0 (164 B) | C | src/game/chr/chr_14F3E0.c</title></rect>
+<rect x="1112.74" y="338" width="2.60" height="13" fill="#22c55e"><title>func_0014F3E0 (+2 more) | chr | 0x14F3E0 (164 B) | C | src/game/atel/atel_cmd_screen.c</title></rect>
 <rect x="1115.41" y="338" width="6.54" height="13" fill="#22c55e"><title>Native_4004_FadeIn (+6 more) | chr | 0x14F488 (412 B) | C</title></rect>
 <rect x="1122.01" y="338" width="2.35" height="13" fill="#22c55e"><title>Native_4009_FilterSub | chr | 0x14F628 (148 B) | C</title></rect>
 <rect x="1124.42" y="338" width="1.14" height="13" fill="#22c55e"><title>Native_400c_FilterReset (+2 more) | chr | 0x14F6C0 (72 B) | C</title></rect>
-<rect x="1125.56" y="338" width="4.89" height="13" fill="#22c55e"><title>Native_400e_EnableCalcMap (+3 more) | main | 0x14F708 (308 B) | C | src/game/main/sg_14F708.c</title></rect>
+<rect x="1125.56" y="338" width="4.89" height="13" fill="#22c55e"><title>Native_400e_EnableCalcMap (+3 more) | main | 0x14F708 (308 B) | C | src/game/atel/atel_cmd_light.c</title></rect>
 <rect x="1130.52" y="338" width="2.35" height="13" fill="#22c55e"><title>Native_4012_LightSetColor | main | 0x14F840 (148 B) | C</title></rect>
 <rect x="1132.93" y="338" width="3.24" height="13" fill="#22c55e"><title>Native_4013_LightSet | main | 0x14F8D8 (204 B) | C</title></rect>
 <rect x="1136.23" y="338" width="0.80" height="13" fill="#22c55e"><title>Native_4014_EnFocus | main | 0x14F9A8 (36 B) | C</title></rect>
@@ -1632,7 +1632,7 @@
 <rect x="127.33" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_402b_PLightGetEnable | main | 0x150150 (36 B) | C</title></rect>
 <rect x="127.97" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_402c_PLightSetRadius | main | 0x150178 (92 B) | C</title></rect>
 <rect x="129.49" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_402d_PLightGetRadius | main | 0x1501D8 (36 B) | C</title></rect>
-<rect x="130.12" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_402e_PLightSetLight | chr | 0x150200 (92 B) | C | src/game/chr/chr_150200.c</title></rect>
+<rect x="130.12" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_402e_PLightSetLight | chr | 0x150200 (92 B) | C | src/game/atel/atel_cmd_scene.c</title></rect>
 <rect x="131.65" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_402f_PLightGetLight | chr | 0x150260 (36 B) | C</title></rect>
 <rect x="132.28" y="353" width="1.08" height="13" fill="#22c55e"><title>Native_4030_SetCameraFollow (+1 more) | chr | 0x150288 (68 B) | C</title></rect>
 <rect x="133.43" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_4032_PLightSetAttenuation | chr | 0x1502D0 (92 B) | C</title></rect>

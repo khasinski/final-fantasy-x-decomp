@@ -109,7 +109,7 @@ int Native_400d_FadeWait_Poll(void)
 }
 
 #ifndef FFX_PARTIAL_EE
-#include "../atel/native_table.h"
+#include "native_table.h"
 
 extern AtelIntHandler Native_4001_SetSuimen, Native_4011_LightSetDir, Native_4012_LightSetColor, Native_4013_LightSet;
 extern AtelIntHandler Native_401b_AccSetDrawMap, Native_401c_AccEnableBG;

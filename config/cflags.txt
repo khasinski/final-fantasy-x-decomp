@@ -87,8 +87,8 @@ game/main/sg_1201B0 -Wa,-G4
 game/yi/yi_18B680 -Btools/cc/ee-as-delay-r5900/
 jp:game/yi/yi_18B680 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/menu/menu_201760 -Btools/cc/ee-as-delay-r5900/
-game/atel/atel_12F740 -Btools/cc/ee-as-delay-r5900/
-sep28:game/atel/atel_14D940 -Btools/cc/ee-as-delay-r5900/
+game/atel/atel_cmd_field -Btools/cc/ee-as-delay-r5900/
+sep28:game/atel/atel_event -Btools/cc/ee-as-delay-r5900/
 game/menu/to/to_218A78 -Btools/cc/ee-as-delay-r5900/
 game/op/opu/opu_2A0820 -Btools/cc/ee-as-delay-r5900/
 jp:game/op/opu/opu_2A0820 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/

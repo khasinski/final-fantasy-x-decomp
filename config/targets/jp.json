@@ -199,7 +199,7 @@
       "start": "0x1228b8",
       "size": "0xe74"
     },
-    "game/atel/atel_126D68": {
+    "game/atel/atel_cmd_bind": {
       "start": "0x126c40",
       "size": "0xc08",
       "jump_tables": [
@@ -207,70 +207,70 @@
         "0x53c300"
       ]
     },
-    "game/atel/atel_127970": {
+    "game/atel/atel_cmd_move": {
       "start": "0x127848",
       "size": "0x10e4"
     },
-    "game/atel/atel_12AF80": {
+    "game/atel/atel_cmd_angle": {
       "start": "0x12ad78",
       "size": "0x56c"
     },
-    "game/atel/atel_12B4F0": {
+    "game/atel/atel_cmd_pos": {
       "start": "0x12b2e8",
       "size": "0x74c"
     },
-    "game/atel/atel_12BC40": {
+    "game/atel/atel_cmd_area": {
       "start": "0x12ba38",
       "size": "0x27c"
     },
-    "game/atel/atel_12BEC0": {
+    "game/atel/atel_cmd_display": {
       "start": "0x12bcb8",
       "size": "0x410"
     },
-    "game/atel/atel_12C2D0": {
+    "game/atel/atel_cmd_turn": {
       "start": "0x12c0c8",
       "size": "0x4b8"
     },
-    "game/atel/atel_12CE80": {
+    "game/atel/atel_cmd_effect": {
       "start": "0x12cb70",
       "size": "0x614",
       "jump_tables": [
         "0x53c320"
       ]
     },
-    "game/atel/atel_12D498": {
+    "game/atel/atel_cmd_music": {
       "start": "0x12d188",
       "size": "0x8c8"
     },
-    "game/atel/atel_12DD60": {
+    "game/atel/atel_cmd_interact": {
       "start": "0x12da50",
       "size": "0x1594"
     },
-    "game/atel/atel_135B90": {
+    "game/atel/atel_callback": {
       "start": "0x135558",
       "size": "0x2f4"
     },
-    "game/atel/atel_135E88": {
+    "game/atel/atel_snd3d": {
       "start": "0x135850",
       "size": "0x748"
     },
-    "game/atel/atel_1365D0": {
+    "game/atel/atel_debug": {
       "start": "0x135f98",
       "size": "0xc80"
     },
-    "game/atel/atel_1382E0": {
+    "game/atel/atel_light": {
       "start": "0x137b80",
       "size": "0x2a8"
     },
-    "game/atel/atel_13A5D8": {
+    "game/atel/atel_actor_work": {
       "start": "0x139d88",
       "size": "0x208"
     },
-    "game/atel/atel_13CA30": {
+    "game/atel/atel_script_entry": {
       "start": "0x13c1a8",
       "size": "0x50"
     },
-    "game/atel/atel_14C3A8": {
+    "game/atel/atel_shape": {
       "start": "0x14b9a0",
       "size": "0xa70",
       "jump_tables": [
@@ -281,15 +281,15 @@
       "start": "0x14c410",
       "size": "0x7f8"
     },
-    "game/chr/chr_14F3E0": {
+    "game/atel/atel_cmd_screen": {
       "start": "0x1792e8",
       "size": "0x328"
     },
-    "game/main/sg_14F708": {
+    "game/atel/atel_cmd_light": {
       "start": "0x179610",
       "size": "0xaf4"
     },
-    "game/chr/chr_150200": {
+    "game/atel/atel_cmd_scene": {
       "start": "0x17a108",
       "size": "0x34c"
     },
@@ -1299,19 +1299,19 @@
       "start": "0x126640",
       "size": "0x5fc"
     },
-    "game/atel/atel_12A0B8": {
+    "game/atel/atel_cmd_msg": {
       "start": "0x129eb8",
       "size": "0xebc"
     },
-    "game/atel/atel_12F2F8": {
+    "game/atel/atel_cmd_choice": {
       "start": "0x12efe8",
       "size": "0x444"
     },
-    "game/atel/atel_137250": {
+    "game/atel/atel_debug_items": {
       "start": "0x136c18",
       "size": "0x7ac"
     },
-    "game/atel/atel_13CA80": {
+    "game/atel/atel_script": {
       "start": "0x13c1f8",
       "size": "0x556c",
       "jump_tables": [
@@ -1331,15 +1331,15 @@
         "0x53c930"
       ]
     },
-    "game/atel/atel_141FF0": {
+    "game/atel/atel_signal": {
       "start": "0x141768",
       "size": "0x191c"
     },
-    "game/atel/atel_143910": {
+    "game/atel/atel_break": {
       "start": "0x143088",
       "size": "0x2bc"
     },
-    "game/atel/atel_148F40": {
+    "game/atel/atel_field": {
       "start": "0x148558",
       "size": "0x2320",
       "jump_tables": [
@@ -1348,7 +1348,7 @@
         "0x53cd20"
       ]
     },
-    "game/atel/atel_14B260": {
+    "game/atel/atel_native": {
       "start": "0x14a878",
       "size": "0x1128",
       "jump_tables": [
@@ -1632,7 +1632,7 @@
         "0x541f10"
       ]
     },
-    "game/atel/atel_138588": {
+    "game/atel/atel_map": {
       "start": "0x137e28",
       "size": "0x1f5c"
     },
@@ -1890,7 +1890,7 @@
       "start": "0x170548",
       "size": "0x5e0"
     },
-    "game/atel/atel_12F740": {
+    "game/atel/atel_cmd_field": {
       "start": "0x12f430",
       "size": "0x5d40",
       "jump_tables": [
@@ -1898,15 +1898,15 @@
         "0x53c390"
       ]
     },
-    "game/atel/atel_135510": {
+    "game/atel/atel_cmd_config": {
       "start": "0x135170",
       "size": "0x3e4"
     },
-    "game/atel/atel_148660": {
+    "game/atel/atel_event_actor": {
       "start": "0x147c88",
       "size": "0x8d0"
     },
-    "game/atel/atel_14D940": {
+    "game/atel/atel_event": {
       "start": "0x1778b8",
       "size": "0x1a30",
       "jump_tables": [
@@ -2137,7 +2137,7 @@
       "start": "0x2d5f20",
       "size": "0x64c"
     },
-    "game/atel/atel_143BD0": {
+    "game/atel/atel_ctrl": {
       "start": "0x143348",
       "size": "0x1d60",
       "jump_tables": [
@@ -2238,19 +2238,19 @@
       "start": "0x2d0e50",
       "size": "0xf84"
     },
-    "game/atel/atel_12C788": {
+    "game/atel/atel_cmd_voice": {
       "start": "0x12c580",
       "size": "0x5f0"
     },
-    "game/atel/atel_137A00": {
+    "game/atel/atel_debug_save": {
       "start": "0x1373c8",
       "size": "0x7b8"
     },
-    "game/atel/atel_13A7E0": {
+    "game/atel/atel_text": {
       "start": "0x139f90",
       "size": "0x170"
     },
-    "game/atel/atel_145938": {
+    "game/atel/atel_battle": {
       "start": "0x1450a8",
       "size": "0x2bdc",
       "jump_tables": [
@@ -6583,377 +6583,377 @@
       "size": "0xc"
     },
     "Native_0033_GetWorkerId": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128a60",
       "size": "0x44"
     },
     "Native_0034_EnableTrigger": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128b38",
       "size": "0x40"
     },
     "Native_0035_DisableTrigger": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128b78",
       "size": "0x44"
     },
     "Native_0042_SetPartyIndex": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128cc0",
       "size": "0xdc"
     },
     "Native_0158_PartySlotSet": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128da0",
       "size": "0x7c"
     },
     "Native_0159_PartySlotSetOf": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128e20",
       "size": "0xb0"
     },
     "Native_0054_TriggerSetLine": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129210",
       "size": "0x11c"
     },
     "Native_009b_TriggerSetLineVec": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129330",
       "size": "0x100"
     },
     "Native_0055_TriggerSetRadius": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129430",
       "size": "0x8c"
     },
     "Native_0056_TriggerSetActive": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1294c0",
       "size": "0x7c"
     },
     "Native_0132_WorkerTriggerSetActive": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129540",
       "size": "0xb4"
     },
     "Native_0057_TriggerSetPoint": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129638",
       "size": "0xb8"
     },
     "Native_0059_TriggerSetPoint": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1296f0",
       "size": "0xb4"
     },
     "Native_0058_TriggerSetPointDefault": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1297a8",
       "size": "0x58"
     },
     "Native_005a_TriggerSetPointYaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129800",
       "size": "0x7c"
     },
     "Native_0085_SetTouchRange": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129880",
       "size": "0x60"
     },
     "Native_0060_SetOwnUserControl": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129940",
       "size": "0x40"
     },
     "Native_0061_SetTalkRange": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1299d0",
       "size": "0x6c"
     },
     "func_00129C38": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129a40",
       "size": "0x6c"
     },
     "Native_0063_SetTalkAngle": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129ab0",
       "size": "0x5c"
     },
     "func_00129D08": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129b10",
       "size": "0x5c"
     },
     "Native_0141_MsgSetTextVar": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129bf0",
       "size": "0x94"
     },
     "Native_015a_MsgSetTextRaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129c88",
       "size": "0x80"
     },
     "Native_007b_MsgGetText": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129d08",
       "size": "0x54"
     },
     "Native_0065_MsgSetPos": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129d60",
       "size": "0x98"
     },
     "Native_0066_MsgSetStyle": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129df8",
       "size": "0x60"
     },
     "Native_009d_MsgSetFlags": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129e58",
       "size": "0x60"
     },
     "AtelGetBasicWork": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a388",
       "size": "0x190"
     },
     "AtelGetSlotBind": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13c140",
       "size": "0x68"
     },
     "AtelGetIDFromBindPC": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a708",
       "size": "0x74"
     },
     "AtelGetPartyWorker": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a780",
       "size": "0x60"
     },
     "AtelGetBoundPcId": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a7e0",
       "size": "0x8"
     },
     "AtelGetCharHandleFromBindPC": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a870",
       "size": "0x54"
     },
     "AtelIsElemBind": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b038",
       "size": "0x58"
     },
     "AtelGetActorNumber": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a9f0",
       "size": "0x8"
     },
     "AtelGetLineNumber": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a9f8",
       "size": "0x8"
     },
     "AtelGetELineNumber": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa00",
       "size": "0x8"
     },
     "AtelGetBgNumber": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa08",
       "size": "0x8"
     },
     "AtelGetNamespaceNumber": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa30",
       "size": "0x8"
     },
     "AtelGetCharHandle": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa88",
       "size": "0x8"
     },
     "AtelSetMoveArrivalRadius": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ab70",
       "size": "0x14"
     },
     "AtelSetMoveArrivalRadiusAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ab88",
       "size": "0x2c"
     },
     "AtelSetCurMoveSpeed": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13abb8",
       "size": "0x18"
     },
     "AtelSetCurMoveSpline": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13abd0",
       "size": "0x18"
     },
     "AtelSetCurMoveDuration": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13abe8",
       "size": "0x18"
     },
     "AtelSetCurMoveProgress": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ac00",
       "size": "0x18"
     },
     "AtelSetCurMoveAcceleration": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ac18",
       "size": "0x18"
     },
     "AtelSetMoveSpeedAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ac30",
       "size": "0x2c"
     },
     "AtelSetMoveYawStep": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ac60",
       "size": "0x18"
     },
     "AtelSetMovePitchStep": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ac78",
       "size": "0x18"
     },
     "AtelSetTurnSpeed": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ac90",
       "size": "0x18"
     },
     "AtelSetTurnAlternateSpeed": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aca8",
       "size": "0x18"
     },
     "AtelSetTurnPitchStep": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13acc0",
       "size": "0x18"
     },
     "AtelSetTurnRollStep": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13acd8",
       "size": "0x18"
     },
     "AtelSetMoveYawStepAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13acf0",
       "size": "0x5c"
     },
     "AtelSetTurnAlternateSpeedAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ad50",
       "size": "0x60"
     },
     "AtelSetMovePitchStepAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13adb0",
       "size": "0x5c"
     },
     "AtelSetTurnSpeedAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ae10",
       "size": "0x5c"
     },
     "AtelSetTurnPitchStepAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ae70",
       "size": "0x5c"
     },
     "AtelSetTurnRollStepAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aed0",
       "size": "0x5c"
     },
     "AtelGetCurMoveBlock": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b440",
       "size": "0x18"
     },
     "Atel_SetLevelVectors": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b458",
       "size": "0x80"
     },
     "Atel_SetLevelVectorsXZ": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b4d8",
       "size": "0x10"
     },
     "Script_StopMove": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b4e8",
       "size": "0xe4"
     },
     "Script_StopTurn": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b5d0",
       "size": "0xc4"
     },
     "Atel_ShareMoveBlock": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b698",
       "size": "0xe0"
     },
     "AtelShareTurnBlock": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b778",
       "size": "0xe0"
     },
     "Atel_StartMoveBlock": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b858",
       "size": "0x90"
     },
     "AtelStartTurnBlock": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b8e8",
       "size": "0x4c"
     },
     "Atel_CopyTurnAngles": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b938",
       "size": "0x7c"
     },
     "AtelExecInitFunc": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b9b8",
       "size": "0xc4"
     },
     "AtelExecCtrlEvent": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13c0b8",
       "size": "0x88"
     },
     "AtelGetHalfTurnAngle": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177758",
       "size": "0xc"
     },
     "Atel_JumpToEntrance": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177778",
       "size": "0x4c"
     },
     "AtelApplyPendingPage": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177840",
       "size": "0x78"
     },
@@ -8321,77 +8321,77 @@
       "size": "0x34"
     },
     "AtelGetControler": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a290",
       "size": "0xc"
     },
     "AtelReportError": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a2b0",
       "size": "0x2c"
     },
     "AtelGetCtrlworkActorTotal": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a340",
       "size": "0x8"
     },
     "Atel_TkCtrlHookStub": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a348",
       "size": "0x8"
     },
     "AtelGetCurrentActorTotal": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a350",
       "size": "0x24"
     },
     "AtelGetBindPCFromID": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a7e8",
       "size": "0x24"
     },
     "AtelIsBind": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aff8",
       "size": "0x3c"
     },
     "AtelGetElemHandle": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa90",
       "size": "0x10"
     },
     "AtelGetIndexWork": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa38",
       "size": "0x14"
     },
     "AtelSetElemHandle": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aaa0",
       "size": "0x10"
     },
     "AtelGetRotYawFromID": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13af30",
       "size": "0x28"
     },
     "Ch_SetPos3_thunk": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b240",
       "size": "0x8"
     },
     "AtelPs2DebugString": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177728",
       "size": "0x8"
     },
     "AtelRegistExpandFTCAdrs": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177748",
       "size": "0xc"
     },
     "AtelRecoverPreBgPage": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x1777c8",
       "size": "0x3c"
     },
@@ -8766,7 +8766,7 @@
       "size": "0x8"
     },
     "AtelPs2DebugStringStub": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177720",
       "size": "0x8"
     },
@@ -8878,202 +8878,202 @@
       "size": "0xc"
     },
     "Native_0038_GetWorkerX": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128aa8",
       "size": "0x30"
     },
     "Native_0039_GetWorkerY": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128ad8",
       "size": "0x30"
     },
     "Native_003a_GetWorkerZ": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128b08",
       "size": "0x30"
     },
     "Native_003d_CopyTurnAnglesAll": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128bc0",
       "size": "0x20"
     },
     "Native_003e_CopyTurnAngles": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128be0",
       "size": "0x38"
     },
     "Native_003f_TurnGetSavedYaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128c18",
       "size": "0x24"
     },
     "Native_0040_TurnGetSavedPitch": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128c40",
       "size": "0x24"
     },
     "Native_0041_TurnGetSavedRoll": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128c68",
       "size": "0x24"
     },
     "Native_0043_SetPlayer": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128c90",
       "size": "0x2c"
     },
     "Native_005c_TriggerSetActive2": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1295f8",
       "size": "0x1c"
     },
     "Native_0133_WorkerTriggerSetActive": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129618",
       "size": "0x1c"
     },
     "Native_005b_SetTouchRange": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1298e0",
       "size": "0x1c"
     },
     "Native_005d_ControlEnable": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129900",
       "size": "0x20"
     },
     "Native_005e_ControlDisable": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129920",
       "size": "0x20"
     },
     "Native_0031_EnableOwnUserControl": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129980",
       "size": "0x28"
     },
     "Native_0032_DisableOwnUserControl": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1299a8",
       "size": "0x28"
     },
     "AtelGetPadTrigR": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a2a0",
       "size": "0xc"
     },
     "AtelClearBasicWorkCache": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a378",
       "size": "0xc"
     },
     "AtelGetHideStatus": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a810",
       "size": "0x8"
     },
     "AtelGetHideStatusFromID": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a818",
       "size": "0x20"
     },
     "AtelGetKeepBattleParty": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a838",
       "size": "0x10"
     },
     "AtelGetKeepBattlePartyFromID": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a848",
       "size": "0x28"
     },
     "AtelGetCharHandleFromBindPC2": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a8c8",
       "size": "0x54"
     },
     "AtelGetElemHandleFromBindPC": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a920",
       "size": "0x68"
     },
     "AtelGetElemHandleFromBindPC2": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a988",
       "size": "0x68"
     },
     "AtelGetBgNumber_thunk": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa10",
       "size": "0x1c"
     },
     "func_0013B2D8": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa50",
       "size": "0x8"
     },
     "AtelSetMoveFrameLimit": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa58",
       "size": "0x14"
     },
     "AtelSetTurnFrameLimit": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aa70",
       "size": "0x14"
     },
     "AtelSetMoveFrameLimitAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13aab0",
       "size": "0x5c"
     },
     "AtelSetTurnFrameLimitAll": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ab10",
       "size": "0x5c"
     },
     "AtelGetRotPitchFromID": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13af58",
       "size": "0x28"
     },
     "AtelGetRotRollFromID": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13af80",
       "size": "0x28"
     },
     "AtelGetMoveYawFromID": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13afa8",
       "size": "0x28"
     },
     "AtelGetMovePitchFromID": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13afd0",
       "size": "0x28"
     },
     "AtelPs2DebugString2": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177730",
       "size": "0x8"
     },
     "AtelGetExpandFTCAdrs": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177738",
       "size": "0xc"
     },
     "AtelSetHalfTurnAngle": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177768",
       "size": "0xc"
     },
     "AtelSetMapIdPage": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177808",
       "size": "0x18"
     },
     "AtelClearPreBgPage": {
-      "unit": "game/atel/atel_14D610",
+      "unit": "game/atel/atel_map_page",
       "start": "0x177820",
       "size": "0x20"
     },
@@ -9458,22 +9458,22 @@
       "size": "0x1c"
     },
     "Native_0036_WorkerStopMoveAll": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128930",
       "size": "0x60"
     },
     "Native_0077_WorkerStopMove": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128990",
       "size": "0x34"
     },
     "Native_0037_WorkerStopTurnAll": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1289c8",
       "size": "0x60"
     },
     "Native_0078_WorkerStopTurn": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128a28",
       "size": "0x34"
     },
@@ -9693,17 +9693,17 @@
       "size": "0x28"
     },
     "Native_0064_MsgSetText": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129b70",
       "size": "0x80"
     },
     "AtelGetMesWinWork": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a2e0",
       "size": "0x60"
     },
     "AtelGetRealVarAdrs": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a518",
       "size": "0x1f0",
       "jump_tables": [
@@ -9711,22 +9711,22 @@
       ]
     },
     "AtelSetPos": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b090",
       "size": "0x1ac"
     },
     "AtelSetPos3d": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13b248",
       "size": "0x1f4"
     },
     "Atel_RunCtrlWorkers": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13bab8",
       "size": "0x3cc"
     },
     "AtelExecCtrlEventInit": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13be88",
       "size": "0x210"
     },
@@ -9867,27 +9867,27 @@
       "size": "0x88"
     },
     "AtelGetPadHeld": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a260",
       "size": "0xc"
     },
     "AtelGetPadHeld2": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a270",
       "size": "0xc"
     },
     "AtelSetInteractionEvent": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13ba80",
       "size": "0x28"
     },
     "AtelClearInteractionActive": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13baa8",
       "size": "0x10"
     },
     "Atel_CtrlExec": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13c098",
       "size": "0x20"
     },
@@ -10112,17 +10112,17 @@
       "size": "0x14"
     },
     "Native_0044_PadHeld": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128ed0",
       "size": "0x2c"
     },
     "Native_0051_PadIsPressedRaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1291a0",
       "size": "0x34"
     },
     "Native_0052_PadTestButtonBit": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1291d8",
       "size": "0x34"
     },
@@ -10202,67 +10202,67 @@
       "size": "0x70"
     },
     "Native_0045_PadRepeat": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128f00",
       "size": "0x2c"
     },
     "Native_0046_PadPressed": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128f30",
       "size": "0x2c"
     },
     "Native_0047_PadMapButtons": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128f60",
       "size": "0x2c"
     },
     "Native_0048_PadHeldRaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128f90",
       "size": "0x1c"
     },
     "Native_0049_PadRepeatRaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128fb0",
       "size": "0x1c"
     },
     "Native_004a_PadPressedRaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128fd0",
       "size": "0x1c"
     },
     "Native_004b_PadGetButtonsLow": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x128ff0",
       "size": "0x1c"
     },
     "Native_004c_PadIsHeld": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129010",
       "size": "0x44"
     },
     "Native_004d_PadIsPressed": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1290a0",
       "size": "0x44"
     },
     "Native_004e_PadTestMapButton": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x1290e8",
       "size": "0x44"
     },
     "Native_004f_PadIsRepeat": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129058",
       "size": "0x44"
     },
     "Native_0050_PadIsHeldRaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129130",
       "size": "0x34"
     },
     "Native_0053_PadIsRepeatRaw": {
-      "unit": "game/atel/atel_128A58",
+      "unit": "game/atel/atel_cmd_control",
       "start": "0x129168",
       "size": "0x34"
     },
@@ -10282,7 +10282,7 @@
       "size": "0x1c"
     },
     "AtelGetControlerRept": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a280",
       "size": "0xc"
     },
@@ -11559,7 +11559,7 @@
       "size": "0x180"
     },
     "AtelUpdatePadState": {
-      "unit": "game/atel/atel_13A940",
+      "unit": "game/atel/atel_actor",
       "start": "0x13a100",
       "size": "0x160"
     },
