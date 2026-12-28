@@ -1,12 +1,4 @@
-#include "iopsound.h"
-
-typedef struct ReverbArgs {
-    s32 unk00;
-    s8 *unk04;
-    s32 unk08;
-    s32 unk0C;
-    s32 unk10;
-} ReverbArgs;
+#include "reverb.h"
 
 typedef struct Track {
     u8 *ptr;            /* 0x000 */
@@ -117,7 +109,6 @@ extern u32 D_018744;
 extern s32 D_019330;
 extern volatile s32 D_019350;
 
-extern void func_00FDF4(s32, void *, void *);
 extern void *func_006CC0(s32);
 extern s32 func_006118(Track *);
 extern void func_00B5EC(s32, s32);
@@ -125,14 +116,14 @@ extern void func_00C1C8(s32, s32);
 
 s32 func_008214(s32 a0, ReverbArgs *a1) {
     s8 *hdr;
-    s32 arg8;
+    s32 waveAddress;
     Seq *seq;
     Track *t = NULL;
     s32 i;
     u8 *p;
 
     if (a0 != 0) {
-        if (a1->unk00 != 0) {
+        if (a1->clearReverb != 0) {
             func_00FDF4(0, NULL, NULL);
             func_00FDF4(1, NULL, NULL);
 #if IOP_SOUND_VERSION != 0x136
@@ -144,19 +135,19 @@ s32 func_008214(s32 a0, ReverbArgs *a1) {
             }
         }
 
-        hdr = a1->unk04;
-        arg8 = a1->unk08;
+        hdr = a1->header;
+        waveAddress = a1->waveAddress;
         if (func_006CC0(((s16 *)hdr)[3]) == NULL) {
             return -1;
         }
 
         seq = D_01936C;
-        seq->unk374 = a1->unk0C;
+        seq->unk374 = a1->sequenceId;
         if (D_0193A4[seq->unk374] != 0) {
             D_018748 = D_0193A4[seq->unk374];
             D_0193A4[seq->unk374] = 0;
         } else {
-            D_018748 = a1->unk10;
+            D_018748 = a1->startOffset;
         }
 
         if (D_018748 != 0) {
@@ -194,7 +185,7 @@ s32 func_008214(s32 a0, ReverbArgs *a1) {
         for (;;) {
             u32 len = p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
             p += 4;
-            t->unk018 = arg8;
+            t->unk018 = waveAddress;
             t->ptr = p;
             p += len;
             t->unk0F4 = func_006118(t) + 1;
@@ -282,7 +273,7 @@ s32 func_008214(s32 a0, ReverbArgs *a1) {
         }
 
         func_00B5EC(2, seq->unk37C);
-        func_00C1C8(2, a1->unk0C);
+        func_00C1C8(2, a1->sequenceId);
         if (D_018748 != 0) {
             imp_thsemap_7(D_019330);
         }

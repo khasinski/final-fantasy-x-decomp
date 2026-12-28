@@ -1,4 +1,4 @@
-#include "iopsound.h"
+#include "reverb.h"
 #include "sound_log.h"
 
 typedef struct {
@@ -10,21 +10,6 @@ typedef struct {
     s32 unk10;
 } S008824_Eff;
 
-typedef struct {
-    void (*unk00)(s32, void *);
-    s32 unk04;
-    s32 unk08;
-    s8 *unk0C;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-} S008824_State;
-
 extern char D_0160A8[];
 extern char D_0160C4[];
 extern char D_016120[];
@@ -34,12 +19,6 @@ extern S008824_Eff *D_018728;
 extern s32 D_018734[];
 extern s32 D_01877C;
 extern volatile s32 D_019350;
-extern S008824_State D_06D270;
-
-extern s32 func_008214(s32, void *);
-extern s32 func_0086F8(s32 ch);
-extern s32 func_00FC2C(s32, s32, void *, s32, s32);
-extern void func_00FDF4(s32, void *, void *);
 
 void func_008824(s8 *a0, s32 a1, s32 a2, s32 a3) {
     s32 size;
@@ -71,34 +50,34 @@ void func_008824(s8 *a0, s32 a1, s32 a2, s32 a3) {
             chunk = size;
         }
         {
-            S008824_State *st = &D_06D270;
-            st->unk24 = size - chunk;
-            st->unk2C = size - chunk;
-            st->unk00 = func_008214;
-            st->unk08 = 1;
-            st->unk0C = a0;
-            st->unk10 = a1;
-            st->unk14 = a2;
-            st->unk18 = a3;
-            st->unk20 = D_018734[0] + chunk;
-            st->unk28 = D_018734[1] + chunk;
+            ReverbDmaState *st = &D_06D270;
+            st->rem0 = size - chunk;
+            st->rem1 = size - chunk;
+            st->callback = func_008214;
+            st->args.clearReverb = 1;
+            st->args.header = a0;
+            st->args.waveAddress = a1;
+            st->args.sequenceId = a2;
+            st->args.startOffset = a3;
+            st->ptr0 = D_018734[0] + chunk;
+            st->ptr1 = D_018734[1] + chunk;
             if (size > 0x1000) {
                 func_00FDF4(0, func_0086F8, 0);
                 func_00FDF4(1, func_0086F8, 0);
             } else {
                 func_00FDF4(0, 0, 0);
-                func_00FDF4(1, st->unk00, &st->unk08);
+                func_00FDF4(1, st->callback, &st->args);
             }
         }
         func_00FC2C(0, 0, D_017700, D_018734[0], chunk);
         func_00FC2C(1, 0, D_017700, D_018734[1], chunk);
     } else {
-        S008824_State *st = &D_06D270;
-        st->unk08 = 0;
-        st->unk0C = a0;
-        st->unk10 = a1;
-        st->unk14 = a2;
-        st->unk18 = a3;
-        func_008214(1, &st->unk08);
+        ReverbDmaState *st = &D_06D270;
+        st->args.clearReverb = 0;
+        st->args.header = a0;
+        st->args.waveAddress = a1;
+        st->args.sequenceId = a2;
+        st->args.startOffset = a3;
+        func_008214(1, &st->args);
     }
 }
