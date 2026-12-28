@@ -1,6 +1,6 @@
 {
   "units": {
-    "game/battle/ms_1ACFD8": {
+    "game/battle/ms_battle": {
       "start": "0x1acfd8",
       "size": "0x2a0c",
       "jump_tables": [

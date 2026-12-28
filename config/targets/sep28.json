@@ -297,11 +297,11 @@
       "start": "0x1565a0",
       "size": "0xcd4"
     },
-    "game/battle/battle_1543E0": {
+    "game/battle/ms_cam_cmd": {
       "start": "0x1577b8",
       "size": "0x1550"
     },
-    "game/battle/battle_155930": {
+    "game/battle/ms_cam_cmd_target": {
       "start": "0x158d08",
       "size": "0x86c"
     },
@@ -617,11 +617,11 @@
       "start": "0x1a7e18",
       "size": "0x150"
     },
-    "game/battle/ms_1E1F40": {
+    "game/battle/ms_sep3d": {
       "start": "0x1e5db0",
       "size": "0x420"
     },
-    "game/battle/battle_1E4C30": {
+    "game/battle/ms_effect_cam": {
       "start": "0x1e8a90",
       "size": "0xa0"
     },
@@ -1437,7 +1437,7 @@
       "start": "0x3012b0",
       "size": "0xd5c"
     },
-    "game/battle/ms_1B3388": {
+    "game/battle/ms_formation": {
       "start": "0x1b5b20",
       "size": "0xd78",
       "jump_tables": [
@@ -1445,23 +1445,23 @@
         "0x5588c0"
       ]
     },
-    "game/battle/ms_1B63B8": {
+    "game/battle/ms_chr_pos": {
       "start": "0x1b8d38",
       "size": "0xf34"
     },
-    "game/battle/ms_1BA7D0": {
+    "game/battle/ms_chr_param": {
       "start": "0x1bd120",
       "size": "0xb28"
     },
-    "game/battle/ms_1BF978": {
+    "game/battle/ms_inventory": {
       "start": "0x1c1de8",
       "size": "0xda8"
     },
-    "game/battle/ms_1D8078": {
+    "game/battle/ms_number": {
       "start": "0x1db858",
       "size": "0xbac"
     },
-    "game/battle/ms_1E7AF0": {
+    "game/battle/ms_native_motion": {
       "start": "0x1eb9e8",
       "size": "0x250c",
       "jump_tables": [
@@ -1472,31 +1472,31 @@
         "0x55be90"
       ]
     },
-    "game/battle/battle_1EED60": {
+    "game/battle/ms_native_action_effect": {
       "start": "0x1f2b90",
       "size": "0x788"
     },
-    "game/battle/battle_1EF4E8": {
+    "game/battle/ms_native_effect_wait": {
       "start": "0x1f3318",
       "size": "0x424"
     },
-    "game/battle/ms_153EA0": {
+    "game/battle/ms_cam_bind": {
       "start": "0x157278",
       "size": "0x53c"
     },
-    "game/battle/battle_1561A0": {
+    "game/battle/ms_cam_cmd_screen": {
       "start": "0x159578",
       "size": "0xdf8"
     },
-    "game/battle/ms_1570A0": {
+    "game/battle/ms_cam_cmd_spline": {
       "start": "0x15a370",
       "size": "0x6f8"
     },
-    "game/battle/ms_1AC0B8": {
+    "game/battle/ms_vector": {
       "start": "0x1ae618",
       "size": "0xf1c"
     },
-    "game/battle/ms_1A56F8": {
+    "game/battle/ms_camera": {
       "start": "0x1a7f68",
       "size": "0x66ac",
       "rodata": "0x557ff0",
@@ -1652,7 +1652,7 @@
       "start": "0x214d80",
       "size": "0x179c"
     },
-    "game/battle/ms_1D27C0": {
+    "game/battle/ms_move": {
       "start": "0x1d5da0",
       "size": "0x21c4",
       "rodata": "0x55a5b8",
@@ -1689,7 +1689,7 @@
       "start": "0x17cf00",
       "size": "0x3c0"
     },
-    "game/battle/ms_1B89D8": {
+    "game/battle/ms_chr_init": {
       "start": "0x1bb370",
       "size": "0x1dac",
       "jump_tables": [
@@ -1737,7 +1737,7 @@
       "size": "0x3380",
       "rodata": "0x556088"
     },
-    "game/battle/ms_1E4CD0": {
+    "game/battle/ms_native": {
       "start": "0x1e8b30",
       "size": "0x2eb4",
       "jump_tables": [
@@ -1757,7 +1757,7 @@
         "0x55f930"
       ]
     },
-    "game/battle/battle_1EA000": {
+    "game/battle/ms_native_action": {
       "start": "0x1edef8",
       "size": "0x4c84",
       "jump_tables": [
@@ -1787,7 +1787,7 @@
       "start": "0x259948",
       "size": "0x2f28"
     },
-    "game/battle/ms_1AF9E8": {
+    "game/battle/ms_load": {
       "start": "0x1b1df8",
       "size": "0x1dd8",
       "jump_tables": [
@@ -1795,7 +1795,7 @@
         "0x558690"
       ]
     },
-    "game/battle/ms_1BC440": {
+    "game/battle/ms_save": {
       "start": "0x1bea78",
       "size": "0x336c",
       "jump_tables": [
@@ -1859,7 +1859,7 @@
         "0x562730"
       ]
     },
-    "game/battle/ms_1DBB50": {
+    "game/battle/ms_menu": {
       "start": "0x1df568",
       "size": "0xa84",
       "jump_tables": [
@@ -1867,7 +1867,7 @@
         "0x55b490"
       ]
     },
-    "game/battle/ms_1E08F0": {
+    "game/battle/ms_motion_event": {
       "start": "0x1e4460",
       "size": "0x1950",
       "jump_tables": [
@@ -1900,15 +1900,15 @@
       "start": "0x15f878",
       "size": "0x41c4"
     },
-    "game/battle/ms_1B4100": {
+    "game/battle/ms_chr": {
       "start": "0x1b6898",
       "size": "0x136c"
     },
-    "game/battle/ms_1DC7A0": {
+    "game/battle/ms_reward": {
       "start": "0x1dfff0",
       "size": "0x110c"
     },
-    "game/battle/ms_1DD7B8": {
+    "game/battle/ms_item_name": {
       "start": "0x1e1100",
       "size": "0x1a90"
     },
@@ -2050,14 +2050,14 @@
       "start": "0x1f6ea8",
       "size": "0x1390"
     },
-    "game/battle/ms_1E2360": {
+    "game/battle/ms_limit": {
       "start": "0x1e61d0",
       "size": "0x28bc",
       "jump_tables": [
         "0x55ba30"
       ]
     },
-    "game/battle/ms_1D00D8": {
+    "game/battle/ms_command": {
       "start": "0x1d35e0",
       "size": "0x2108",
       "rodata": "0x55a488",
@@ -2132,7 +2132,7 @@
         "0x5573b0"
       ]
     },
-    "game/battle/ms_1D48D0": {
+    "game/battle/ms_chr_stat": {
       "start": "0x1d7f68",
       "size": "0x38f0",
       "jump_tables": [
@@ -2173,7 +2173,7 @@
         "0x5533c0"
       ]
     },
-    "game/battle/ms_1C0C98": {
+    "game/battle/ms_damage_calc": {
       "start": "0x1c3140",
       "size": "0x5cf0",
       "jump_tables": [
@@ -2196,7 +2196,7 @@
         "0x554620"
       ]
     },
-    "game/battle/ms_1C8C80": {
+    "game/battle/ms_battle_loop": {
       "start": "0x1cbba0",
       "size": "0x40dc",
       "jump_tables": [
@@ -2206,14 +2206,14 @@
         "0x559c10"
       ]
     },
-    "game/battle/ms_1B15C8": {
+    "game/battle/ms_atel": {
       "start": "0x1b3bd0",
       "size": "0x1f50",
       "jump_tables": [
         "0x5587a0"
       ]
     },
-    "game/battle/ms_1CCC10": {
+    "game/battle/ms_effect": {
       "start": "0x1cfc80",
       "size": "0x2090",
       "jump_tables": [
@@ -2221,7 +2221,7 @@
         "0x55a0e0"
       ]
     },
-    "game/battle/ms_1CE8E0": {
+    "game/battle/ms_effect_common": {
       "start": "0x1d1d10",
       "size": "0x18cc",
       "jump_tables": [
@@ -2229,16 +2229,16 @@
         "0x55a390"
       ]
     },
-    "game/battle/ms_1D8C28": {
+    "game/battle/ms_turn": {
       "start": "0x1dc408",
       "size": "0x3160",
       "rodata": "0x55b3b0"
     },
-    "game/battle/ms_1B5298": {
+    "game/battle/ms_chr_visible": {
       "start": "0x1b7c08",
       "size": "0x112c"
     },
-    "game/battle/ms_1B72F0": {
+    "game/battle/ms_target": {
       "start": "0x1b9c70",
       "size": "0x16fc",
       "jump_tables": [
@@ -2246,26 +2246,26 @@
         "0x558b00"
       ]
     },
-    "game/battle/ms_1C0720": {
+    "game/battle/ms_ctb": {
       "start": "0x1c2b90",
       "size": "0x5b0"
     },
-    "game/battle/ms_1C5E90": {
+    "game/battle/ms_damage_apply": {
       "start": "0x1c8e30",
       "size": "0x2d70",
       "jump_tables": [
         "0x5598e0"
       ]
     },
-    "game/battle/ms_1D2170": {
+    "game/battle/ms_motion": {
       "start": "0x1d56e8",
       "size": "0x6b4"
     },
-    "game/battle/ms_1DF1C0": {
+    "game/battle/ms_sound_load": {
       "start": "0x1e2b90",
       "size": "0xbac"
     },
-    "game/battle/ms_1DFC50": {
+    "game/battle/ms_chr_sound": {
       "start": "0x1e3740",
       "size": "0xd20",
       "rodata": "0x55b768"
@@ -7848,57 +7848,57 @@
       "size": "0xc"
     },
     "MsBattleWater": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0170",
       "size": "0xc"
     },
     "MsFldGetScene": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b02f0",
       "size": "0xf8"
     },
     "MsBattleGetStatus": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0cb0",
       "size": "0xc"
     },
     "MsBtlEncountEffect": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0cd0",
       "size": "0xa8"
     },
     "MsBattleGetMapCircleOn": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0de8",
       "size": "0xc"
     },
     "Enc_ResetSceneWeights": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1278",
       "size": "0x48"
     },
     "Enc_SetGroupWeight": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b12f8",
       "size": "0x94"
     },
     "MsBattleCheck": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1390",
       "size": "0x38"
     },
     "MsBattleChrStart": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b13c8",
       "size": "0x20"
     },
     "MsGetDamagePoint": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1bdc48",
       "size": "0x70"
     },
     "MsGetComData": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be430",
       "size": "0x110",
       "jump_tables": [
@@ -7906,12 +7906,12 @@
       ]
     },
     "MsGetRomItem": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be8f8",
       "size": "0x28"
     },
     "MsGetRomPlyCommand": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be880",
       "size": "0x28"
     },
@@ -8928,42 +8928,42 @@
       "size": "0xec"
     },
     "MsBattleDraw": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0708",
       "size": "0x28"
     },
     "MsBattleCursorCalc": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0730",
       "size": "0x34"
     },
     "MsWalkAbilityProcess": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b10d0",
       "size": "0xb0"
     },
     "MsGetRomMonCommand1": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be8a8",
       "size": "0x28"
     },
     "MsGetRomMonCommand2": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be8d0",
       "size": "0x28"
     },
     "MsGetRomAbility": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be920",
       "size": "0x28"
     },
     "MsGetRomSummonGrow": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be9b8",
       "size": "0x60"
     },
     "MsGetRomKaizou": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1bea18",
       "size": "0x60"
     },
@@ -9153,42 +9153,42 @@
       "size": "0x34"
     },
     "MsBattleInitAtEvent": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b03e8",
       "size": "0x4c"
     },
     "MsBtlScriptRecordFree": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0680",
       "size": "0x48"
     },
     "ResetEncountExe": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0138",
       "size": "0x34"
     },
     "MsBtlFreeEffectMem": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b06c8",
       "size": "0x3c"
     },
     "MsBattleIsStartReady": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0cc0",
       "size": "0xc"
     },
     "MsFldGetSceneHigh": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b12c0",
       "size": "0x34"
     },
     "MsGetRomCTBcount": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be948",
       "size": "0x38"
     },
     "MsGetRomCTBbase": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be980",
       "size": "0x34"
     },
@@ -9393,107 +9393,107 @@
       "size": "0x38"
     },
     "MsGetBattleScene": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1db8",
       "size": "0x3c"
     },
     "MsBattleFree": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b05b8",
       "size": "0xc4"
     },
     "MsBattleStartReady": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0d78",
       "size": "0x6c"
     },
     "MsBattleGetNum": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b13e8",
       "size": "0x58"
     },
     "MsGetMapCenter": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1d48",
       "size": "0x28"
     },
     "MsGetDamageInfo": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1bdcb8",
       "size": "0x174"
     },
     "MsGetDamageInfoNext": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1bde30",
       "size": "0x138"
     },
     "MsGetDamageStatus": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1bdf68",
       "size": "0x2a4"
     },
     "MsGetDamageResult": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be210",
       "size": "0x120"
     },
     "MsGetDamageLimit": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be330",
       "size": "0xc8"
     },
     "MsSetAutoStatus": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be540",
       "size": "0x17c"
     },
     "MsResetAutoStatus": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be6c0",
       "size": "0xcc"
     },
     "MsGetRamChrIconType": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be7c8",
       "size": "0x20"
     },
     "MsGetRamChrIconNumber": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be7e8",
       "size": "0x20"
     },
     "MsGetStatusThreat": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be830",
       "size": "0x4c"
     },
     "MsBattleCursorType": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1d70",
       "size": "0xc"
     },
     "MsBattleGetFontAddress": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1d80",
       "size": "0x24"
     },
     "MsBattleIsStartedByScript": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1da8",
       "size": "0xc"
     },
     "MsGetRamPartyMember": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be3f8",
       "size": "0x38"
     },
     "MsClearAutoStatus": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be790",
       "size": "0x34"
     },
     "MsGetRamChrDisableZan": {
-      "unit": "game/battle/ms_1BB380",
+      "unit": "game/battle/ms_damage_info",
       "start": "0x1be808",
       "size": "0x28"
     },
@@ -9837,7 +9837,7 @@
       "size": "0x14"
     },
     "Enc_ResetAll": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0440",
       "size": "0x30"
     },
@@ -9917,7 +9917,7 @@
       "size": "0x18"
     },
     "MsBattleDisposeAtEvent": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0438",
       "size": "0x8"
     },
@@ -9937,7 +9937,7 @@
       "size": "0x1c"
     },
     "MsEnvInit": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1af6a8",
       "size": "0xb8"
     },
@@ -11401,12 +11401,12 @@
       "size": "0x18c"
     },
     "MsBattleInit": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1af760",
       "size": "0x9b4"
     },
     "MsBattleAllFree": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0470",
       "size": "0x148"
     },
@@ -11491,12 +11491,12 @@
       "size": "0xc"
     },
     "MsBattleMemInit": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1af538",
       "size": "0x38"
     },
     "MsBattleExe": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0768",
       "size": "0x544"
     },
@@ -11616,7 +11616,7 @@
       "size": "0xc"
     },
     "Native_70f0_btlGetCameraCount": {
-      "unit": "game/battle/battle_1EED50",
+      "unit": "game/battle/ms_native_action_time",
       "start": "0x1f2b80",
       "size": "0x10"
     },
@@ -11641,7 +11641,7 @@
       "size": "0x14"
     },
     "MsSetCountryName": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1af570",
       "size": "0xe4",
       "jump_tables": [
@@ -11649,52 +11649,52 @@
       ]
     },
     "MsDebugInfoRead": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1af658",
       "size": "0x50"
     },
     "MsBattleLabelExe": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1180",
       "size": "0xa8"
     },
     "MsEffectInit": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0118",
       "size": "0x20"
     },
     "Enc_ResetWeights": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0180",
       "size": "0x16c"
     },
     "MsBtlBridgeBtl2Event": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b17e0",
       "size": "0x55c"
     },
     "MsBattleEncountExe": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b0df8",
       "size": "0x2d4"
     },
     "MsBattleExeClear": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1228",
       "size": "0x4c"
     },
     "MsBtlBridgeEvent2Btl": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1450",
       "size": "0x38c"
     },
     "MsBattleEncountFlag": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1440",
       "size": "0x10"
     },
     "MsBattleGetChrDisposeFlag": {
-      "unit": "game/battle/ms_1ACFD8",
+      "unit": "game/battle/ms_battle",
       "start": "0x1b1d40",
       "size": "0x8"
     },

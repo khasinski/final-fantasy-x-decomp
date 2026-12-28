@@ -148,88 +148,88 @@ piece piece_0056DD88 0x56dd88
 piece piece_0056DE08 0x56de08
 piece piece_0056DE10 0x56de10
 piece piece_0056DE20 0x56de20
-jtbl jtbl_0056DE80 game/battle/ms_1A56F8 0x56de80
-jtbl jtbl_0056DED0 game/battle/ms_1A56F8 0x56ded0
+jtbl jtbl_0056DE80 game/battle/ms_camera 0x56de80
+jtbl jtbl_0056DED0 game/battle/ms_camera 0x56ded0
 piece piece_0056DEE8 0x56dee8
-jtbl jtbl_0056DF10 game/battle/ms_1A56F8 0x56df10
-jtbl jtbl_0056DF30 game/battle/ms_1A56F8 0x56df30
+jtbl jtbl_0056DF10 game/battle/ms_camera 0x56df10
+jtbl jtbl_0056DF30 game/battle/ms_camera 0x56df30
 piece piece_0056DF58 0x56df58
 piece piece_0056DF80 0x56df80
-jtbl jtbl_0056E000 game/battle/ms_1ACFD8 0x56e000
+jtbl jtbl_0056E000 game/battle/ms_battle 0x56e000
 piece piece_0056E020 0x56e020
-jtbl jtbl_0056E150 game/battle/ms_1ACFD8 0x56e150
+jtbl jtbl_0056E150 game/battle/ms_battle 0x56e150
 piece piece_0056E170 0x56e170
-jtbl jtbl_0056E1C0 game/battle/ms_1ACFD8 0x56e1c0
-jtbl jtbl_0056E1E0 game/battle/ms_1AF9E8 0x56e1e0
+jtbl jtbl_0056E1C0 game/battle/ms_battle 0x56e1c0
+jtbl jtbl_0056E1E0 game/battle/ms_load 0x56e1e0
 piece piece_0056E230 0x56e230
-jtbl jtbl_0056E270 game/battle/ms_1AF9E8 0x56e270
+jtbl jtbl_0056E270 game/battle/ms_load 0x56e270
 piece piece_0056E2A0 0x56e2a0
-jtbl jtbl_0056E2D0 game/battle/ms_1B15C8 0x56e2d0
-jtbl jtbl_0056E300 game/battle/ms_1B3388 0x56e300
-jtbl jtbl_0056E340 game/battle/ms_1B3388 0x56e340
+jtbl jtbl_0056E2D0 game/battle/ms_atel 0x56e2d0
+jtbl jtbl_0056E300 game/battle/ms_formation 0x56e300
+jtbl jtbl_0056E340 game/battle/ms_formation 0x56e340
 piece piece_0056E370 0x56e370
-jtbl jtbl_0056E380 game/battle/ms_1B72F0 0x56e380
-jtbl jtbl_0056E3C0 game/battle/ms_1B72F0 0x56e3c0
+jtbl jtbl_0056E380 game/battle/ms_target 0x56e380
+jtbl jtbl_0056E3C0 game/battle/ms_target 0x56e3c0
 piece piece_0056E430 0x56e430
-jtbl jtbl_0056E450 game/battle/ms_1B89D8 0x56e450
-jtbl jtbl_0056E490 game/battle/ms_1B89D8 0x56e490
-jtbl jtbl_0056E4D0 game/battle/ms_1BB380 0x56e4d0
+jtbl jtbl_0056E450 game/battle/ms_chr_init 0x56e450
+jtbl jtbl_0056E490 game/battle/ms_chr_init 0x56e490
+jtbl jtbl_0056E4D0 game/battle/ms_damage_info 0x56e4d0
 piece piece_0056E500 0x56e500
-jtbl jtbl_0056E550 game/battle/ms_1BC440 0x56e550
-jtbl jtbl_0056E5B0 game/battle/ms_1C0C98 0x56e5b0
-jtbl jtbl_0056E5E0 game/battle/ms_1C0C98 0x56e5e0
-jtbl jtbl_0056E640 game/battle/ms_1C0C98 0x56e640
-jtbl jtbl_0056E660 game/battle/ms_1C0C98 0x56e660
-jtbl jtbl_0056E680 game/battle/ms_1C5E90 0x56e680
-jtbl jtbl_0056E6C0 game/battle/ms_1C8C80 0x56e6c0
-jtbl jtbl_0056E740 game/battle/ms_1C8C80 0x56e740
-jtbl jtbl_0056E760 game/battle/ms_1C8C80 0x56e760
+jtbl jtbl_0056E550 game/battle/ms_save 0x56e550
+jtbl jtbl_0056E5B0 game/battle/ms_damage_calc 0x56e5b0
+jtbl jtbl_0056E5E0 game/battle/ms_damage_calc 0x56e5e0
+jtbl jtbl_0056E640 game/battle/ms_damage_calc 0x56e640
+jtbl jtbl_0056E660 game/battle/ms_damage_calc 0x56e660
+jtbl jtbl_0056E680 game/battle/ms_damage_apply 0x56e680
+jtbl jtbl_0056E6C0 game/battle/ms_battle_loop 0x56e6c0
+jtbl jtbl_0056E740 game/battle/ms_battle_loop 0x56e740
+jtbl jtbl_0056E760 game/battle/ms_battle_loop 0x56e760
 piece piece_0056E780 0x56e780
-jtbl jtbl_0056E7A0 game/battle/ms_1C8C80 0x56e7a0
+jtbl jtbl_0056E7A0 game/battle/ms_battle_loop 0x56e7a0
 piece piece_0056E7B8 0x56e7b8
-jtbl jtbl_0056E8B0 game/battle/ms_1CCC10 0x56e8b0
+jtbl jtbl_0056E8B0 game/battle/ms_effect 0x56e8b0
 piece piece_0056E8F0 0x56e8f0
-jtbl jtbl_0056E910 game/battle/ms_1CCC10 0x56e910
+jtbl jtbl_0056E910 game/battle/ms_effect 0x56e910
 piece piece_0056E930 0x56e930
-jtbl jtbl_0056E980 game/battle/ms_1CE8E0 0x56e980
-jtbl jtbl_0056E9F0 game/battle/ms_1CE8E0 0x56e9f0
-jtbl jtbl_0056EA20 game/battle/ms_1D00D8 0x56ea20
+jtbl jtbl_0056E980 game/battle/ms_effect_common 0x56e980
+jtbl jtbl_0056E9F0 game/battle/ms_effect_common 0x56e9f0
+jtbl jtbl_0056EA20 game/battle/ms_command 0x56ea20
 piece piece_0056EA98 0x56ea98
-jtbl jtbl_0056EAA0 game/battle/ms_1D00D8 0x56eaa0
-jtbl jtbl_0056EAC0 game/battle/ms_1D27C0 0x56eac0
+jtbl jtbl_0056EAA0 game/battle/ms_command 0x56eaa0
+jtbl jtbl_0056EAC0 game/battle/ms_move 0x56eac0
 piece piece_0056EAF8 0x56eaf8
-jtbl jtbl_0056EB20 game/battle/ms_1D27C0 0x56eb20
-jtbl jtbl_0056EB70 game/battle/ms_1D48D0 0x56eb70
-jtbl jtbl_0056F0E0 game/battle/ms_1D48D0 0x56f0e0
-jtbl jtbl_0056F650 game/battle/ms_1D48D0 0x56f650
-jtbl jtbl_0056F680 game/battle/ms_1D48D0 0x56f680
+jtbl jtbl_0056EB20 game/battle/ms_move 0x56eb20
+jtbl jtbl_0056EB70 game/battle/ms_chr_stat 0x56eb70
+jtbl jtbl_0056F0E0 game/battle/ms_chr_stat 0x56f0e0
+jtbl jtbl_0056F650 game/battle/ms_chr_stat 0x56f650
+jtbl jtbl_0056F680 game/battle/ms_chr_stat 0x56f680
 piece piece_0056F6A8 0x56f6a8
 piece piece_0056F6C0 0x56f6c0
 piece piece_0056F710 0x56f710
-jtbl jtbl_0056F720 game/battle/ms_1DBB50 0x56f720
-jtbl jtbl_0056F770 game/battle/ms_1DBB50 0x56f770
+jtbl jtbl_0056F720 game/battle/ms_menu 0x56f720
+jtbl jtbl_0056F770 game/battle/ms_menu 0x56f770
 piece piece_0056F7B8 0x56f7b8
 piece piece_0056F7E8 0x56f7e8
 piece piece_0056F7F8 0x56f7f8
-jtbl jtbl_0056F810 game/battle/ms_1E08F0 0x56f810
-jtbl jtbl_0056F840 game/battle/ms_1E08F0 0x56f840
-jtbl jtbl_0056F890 game/battle/ms_1E08F0 0x56f890
-jtbl jtbl_0056F8B0 game/battle/ms_1E08F0 0x56f8b0
+jtbl jtbl_0056F810 game/battle/ms_motion_event 0x56f810
+jtbl jtbl_0056F840 game/battle/ms_motion_event 0x56f840
+jtbl jtbl_0056F890 game/battle/ms_motion_event 0x56f890
+jtbl jtbl_0056F8B0 game/battle/ms_motion_event 0x56f8b0
 piece piece_0056F8D0 0x56f8d0
 piece piece_0056F8D8 0x56f8d8
-jtbl jtbl_0056F8E0 game/battle/ms_1E2360 0x56f8e0
-jtbl jtbl_0056F9B0 game/battle/ms_1E4CD0 0x56f9b0
+jtbl jtbl_0056F8E0 game/battle/ms_limit 0x56f8e0
+jtbl jtbl_0056F9B0 game/battle/ms_native 0x56f9b0
 piece piece_0056F9F0 0x56f9f0
-jtbl jtbl_0056FA00 game/battle/ms_1E4CD0 0x56fa00
+jtbl jtbl_0056FA00 game/battle/ms_native 0x56fa00
 piece piece_0056FA20 0x56fa20
-jtbl jtbl_0056FBE0 game/battle/ms_1E7AF0 0x56fbe0
-jtbl jtbl_0056FC20 game/battle/ms_1E7AF0 0x56fc20
-jtbl jtbl_0056FC40 game/battle/ms_1E7AF0 0x56fc40
-jtbl jtbl_0056FC60 game/battle/ms_1E7AF0 0x56fc60
-jtbl jtbl_0056FC80 game/battle/ms_1E7AF0 0x56fc80
+jtbl jtbl_0056FBE0 game/battle/ms_native_motion 0x56fbe0
+jtbl jtbl_0056FC20 game/battle/ms_native_motion 0x56fc20
+jtbl jtbl_0056FC40 game/battle/ms_native_motion 0x56fc40
+jtbl jtbl_0056FC60 game/battle/ms_native_motion 0x56fc60
+jtbl jtbl_0056FC80 game/battle/ms_native_motion 0x56fc80
 piece piece_0056FC98 0x56fc98
-jtbl jtbl_0056FD70 game/battle/battle_1EA000 0x56fd70
-jtbl jtbl_0056FDE0 game/battle/battle_1EA000 0x56fde0
+jtbl jtbl_0056FD70 game/battle/ms_native_action 0x56fd70
+jtbl jtbl_0056FDE0 game/battle/ms_native_action 0x56fde0
 piece piece_0056FE48 0x56fe48
 jtbl jtbl_0056FEB0 game/menu/menu_1F4818 0x56feb0
 jtbl jtbl_0056FF20 game/menu/menu_1F4818 0x56ff20

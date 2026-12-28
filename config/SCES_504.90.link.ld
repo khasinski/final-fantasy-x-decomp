@@ -108,11 +108,11 @@ SECTIONS
         build/src/game/chr/ch_152420.c.o(.text)
         build/src/game/chr/chr_1530D8.c.o(.text)
         build/src/game/chr/chr_1531C8.c.o(.text)
-        build/src/game/battle/ms_153EA0.c.o(.text)
-        build/src/game/battle/battle_1543E0.c.o(.text)
-        build/src/game/battle/battle_155930.c.o(.text)
-        build/src/game/battle/battle_1561A0.c.o(.text)
-        build/src/game/battle/ms_1570A0.c.o(.text)
+        build/src/game/battle/ms_cam_bind.c.o(.text)
+        build/src/game/battle/ms_cam_cmd.c.o(.text)
+        build/src/game/battle/ms_cam_cmd_target.c.o(.text)
+        build/src/game/battle/ms_cam_cmd_screen.c.o(.text)
+        build/src/game/battle/ms_cam_cmd_spline.c.o(.text)
         build/src/game/movie/movie_157798.c.o(.text)
         build/src/game/movie/audio_15A560.c.o(.text)
         build/src/game/movie/movie_cd.c.o(.text)
@@ -191,48 +191,48 @@ SECTIONS
         build/src/game/rc/fx/rcfxWind.c.o(.text)
         build/src/game/rc/fx/rcfxGravity.c.o(.text)
         build/src/game/rc/fx/rcfxDamp.c.o(.text)
-        build/src/game/battle/ms_1A56F8.c.o(.text)
-        build/src/game/battle/ms_1AC0B8.c.o(.text)
-        build/src/game/battle/ms_1ACFD8.c.o(.text)
-        build/src/game/battle/ms_1AF9E8.c.o(.text)
-        build/src/game/battle/ms_1B15C8.c.o(.text)
-        build/src/game/battle/ms_1B3388.c.o(.text)
-        build/src/game/battle/ms_1B4100.c.o(.text)
-        build/src/game/battle/ms_1B5298.c.o(.text)
-        build/src/game/battle/ms_1B63B8.c.o(.text)
-        build/src/game/battle/ms_1B72F0.c.o(.text)
-        build/src/game/battle/ms_1B89D8.c.o(.text)
-        build/src/game/battle/ms_1BA7D0.c.o(.text)
-        build/src/game/battle/ms_1BB380.c.o(.text)
-        build/src/game/battle/ms_1BC440.c.o(.text)
-        build/src/game/battle/ms_1BF978.c.o(.text)
-        build/src/game/battle/ms_1C0720.c.o(.text)
-        build/src/game/battle/ms_1C0C98.c.o(.text)
-        build/src/game/battle/ms_1C5E90.c.o(.text)
-        build/src/game/battle/ms_1C8C80.c.o(.text)
-        build/src/game/battle/ms_1CCC10.c.o(.text)
-        build/src/game/battle/ms_1CE8E0.c.o(.text)
-        build/src/game/battle/ms_1D00D8.c.o(.text)
-        build/src/game/battle/ms_1D2170.c.o(.text)
-        build/src/game/battle/ms_1D27C0.c.o(.text)
-        build/src/game/battle/ms_1D48D0.c.o(.text)
-        build/src/game/battle/ms_1D8078.c.o(.text)
-        build/src/game/battle/ms_1D8C28.c.o(.text)
-        build/src/game/battle/ms_1DBB50.c.o(.text)
-        build/src/game/battle/ms_1DC7A0.c.o(.text)
-        build/src/game/battle/ms_1DD7B8.c.o(.text)
-        build/src/game/battle/ms_1DF1C0.c.o(.text)
-        build/src/game/battle/ms_1DFC50.c.o(.text)
-        build/src/game/battle/ms_1E08F0.c.o(.text)
-        build/src/game/battle/ms_1E1F40.c.o(.text)
-        build/src/game/battle/ms_1E2360.c.o(.text)
-        build/src/game/battle/battle_1E4C30.c.o(.text)
-        build/src/game/battle/ms_1E4CD0.c.o(.text)
-        build/src/game/battle/ms_1E7AF0.c.o(.text)
-        build/src/game/battle/battle_1EA000.c.o(.text)
-        build/src/game/battle/battle_1EED50.c.o(.text)
-        build/src/game/battle/battle_1EED60.c.o(.text)
-        build/src/game/battle/battle_1EF4E8.c.o(.text)
+        build/src/game/battle/ms_camera.c.o(.text)
+        build/src/game/battle/ms_vector.c.o(.text)
+        build/src/game/battle/ms_battle.c.o(.text)
+        build/src/game/battle/ms_load.c.o(.text)
+        build/src/game/battle/ms_atel.c.o(.text)
+        build/src/game/battle/ms_formation.c.o(.text)
+        build/src/game/battle/ms_chr.c.o(.text)
+        build/src/game/battle/ms_chr_visible.c.o(.text)
+        build/src/game/battle/ms_chr_pos.c.o(.text)
+        build/src/game/battle/ms_target.c.o(.text)
+        build/src/game/battle/ms_chr_init.c.o(.text)
+        build/src/game/battle/ms_chr_param.c.o(.text)
+        build/src/game/battle/ms_damage_info.c.o(.text)
+        build/src/game/battle/ms_save.c.o(.text)
+        build/src/game/battle/ms_inventory.c.o(.text)
+        build/src/game/battle/ms_ctb.c.o(.text)
+        build/src/game/battle/ms_damage_calc.c.o(.text)
+        build/src/game/battle/ms_damage_apply.c.o(.text)
+        build/src/game/battle/ms_battle_loop.c.o(.text)
+        build/src/game/battle/ms_effect.c.o(.text)
+        build/src/game/battle/ms_effect_common.c.o(.text)
+        build/src/game/battle/ms_command.c.o(.text)
+        build/src/game/battle/ms_motion.c.o(.text)
+        build/src/game/battle/ms_move.c.o(.text)
+        build/src/game/battle/ms_chr_stat.c.o(.text)
+        build/src/game/battle/ms_number.c.o(.text)
+        build/src/game/battle/ms_turn.c.o(.text)
+        build/src/game/battle/ms_menu.c.o(.text)
+        build/src/game/battle/ms_reward.c.o(.text)
+        build/src/game/battle/ms_item_name.c.o(.text)
+        build/src/game/battle/ms_sound_load.c.o(.text)
+        build/src/game/battle/ms_chr_sound.c.o(.text)
+        build/src/game/battle/ms_motion_event.c.o(.text)
+        build/src/game/battle/ms_sep3d.c.o(.text)
+        build/src/game/battle/ms_limit.c.o(.text)
+        build/src/game/battle/ms_effect_cam.c.o(.text)
+        build/src/game/battle/ms_native.c.o(.text)
+        build/src/game/battle/ms_native_motion.c.o(.text)
+        build/src/game/battle/ms_native_action.c.o(.text)
+        build/src/game/battle/ms_native_action_time.c.o(.text)
+        build/src/game/battle/ms_native_action_effect.c.o(.text)
+        build/src/game/battle/ms_native_effect_wait.c.o(.text)
         build/src/game/menu/to/to_1EF910.c.o(.text)
         build/src/game/menu/to/to_1F1EB8.c.o(.text)
         build/src/game/menu/to/to_1F3280.c.o(.text)
@@ -895,8 +895,8 @@ SECTIONS
         build/src/game/chr/chr_150550.c.o(.data.atel5)
         ASSERT(. == ADDR(.data) + 0xc648, "Wrong size: build/src/game/chr/chr_150550.c.o(.data.atel5)");
         . = 0x30cb48 - 0x300500;
-        build/src/game/battle/battle_1543E0.c.o(.data.atel6)
-        ASSERT(. == ADDR(.data) + 0xcee8, "Wrong size: build/src/game/battle/battle_1543E0.c.o(.data.atel6)");
+        build/src/game/battle/ms_cam_cmd.c.o(.data.atel6)
+        ASSERT(. == ADDR(.data) + 0xcee8, "Wrong size: build/src/game/battle/ms_cam_cmd.c.o(.data.atel6)");
         . = 0x30d3e8 - 0x300500;
         build/build/cut/data.data_0030D3E8.s.o(.data)
         . = 0x30d3f0 - 0x300500;
@@ -1226,70 +1226,70 @@ SECTIONS
         build/src/game/rc/rcef_1A21E0.c.o(.data.rcef_target_group)
         ASSERT(. == ADDR(.data) + 0x13d50, "Wrong size: build/src/game/rc/rcef_1A21E0.c.o(.data.rcef_target_group)");
         . = 0x314250 - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_width)
-        ASSERT(. == ADDR(.data) + 0x13d54, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_width)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_screen_width)
+        ASSERT(. == ADDR(.data) + 0x13d54, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_screen_width)");
         . = 0x314254 - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_height)
-        ASSERT(. == ADDR(.data) + 0x13d58, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_height)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_screen_height)
+        ASSERT(. == ADDR(.data) + 0x13d58, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_screen_height)");
         . = 0x314258 - 0x300500;
         build/build/cut/data.data_00314258.s.o(.data)
         . = 0x314260 - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_matrix)
-        ASSERT(. == ADDR(.data) + 0x13da0, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_matrix)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_screen_matrix)
+        ASSERT(. == ADDR(.data) + 0x13da0, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_screen_matrix)");
         . = 0x3142a0 - 0x300500;
         D_003142A0 = . + 0x0;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_camera_matrix)
-        ASSERT(. == ADDR(.data) + 0x13de0, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_camera_matrix)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_camera_matrix)
+        ASSERT(. == ADDR(.data) + 0x13de0, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_camera_matrix)");
         . = 0x3142e0 - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_matrix_override)
-        ASSERT(. == ADDR(.data) + 0x13de4, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_matrix_override)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_matrix_override)
+        ASSERT(. == ADDR(.data) + 0x13de4, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_matrix_override)");
         . = 0x3142e4 - 0x300500;
         build/build/cut/data.data_003142E4.s.o(.data)
         . = 0x3142f0 - 0x300500;
         g_MovieCameraScreenDepth = . + 0x1c;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_screens)
-        ASSERT(. == ADDR(.data) + 0x14330, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screens)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_screens)
+        ASSERT(. == ADDR(.data) + 0x14330, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_screens)");
         . = 0x314830 - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_current_screen)
-        ASSERT(. == ADDR(.data) + 0x14334, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_current_screen)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_current_screen)
+        ASSERT(. == ADDR(.data) + 0x14334, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_current_screen)");
         . = 0x314834 - 0x300500;
         build/build/cut/data.data_00314834.s.o(.data)
         . = 0x314840 - 0x300500;
         g_MsCameraTracks = . + 0x30;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_cameras)
-        ASSERT(. == ADDR(.data) + 0x16c20, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_cameras)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_cameras)
+        ASSERT(. == ADDR(.data) + 0x16c20, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_cameras)");
         . = 0x317120 - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_current_camera)
-        ASSERT(. == ADDR(.data) + 0x16c24, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_current_camera)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_current_camera)
+        ASSERT(. == ADDR(.data) + 0x16c24, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_current_camera)");
         . = 0x317124 - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_effect_camera_flag)
-        ASSERT(. == ADDR(.data) + 0x16c28, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_effect_camera_flag)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_effect_camera_flag)
+        ASSERT(. == ADDR(.data) + 0x16c28, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_effect_camera_flag)");
         . = 0x317128 - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_effect_camera_depth)
-        ASSERT(. == ADDR(.data) + 0x16c2c, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_effect_camera_depth)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_effect_camera_depth)
+        ASSERT(. == ADDR(.data) + 0x16c2c, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_effect_camera_depth)");
         . = 0x31712c - 0x300500;
-        build/src/game/battle/ms_1A56F8.c.o(.data.ms_camera_priority)
-        ASSERT(. == ADDR(.data) + 0x16c30, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_camera_priority)");
+        build/src/game/battle/ms_camera.c.o(.data.ms_camera_priority)
+        ASSERT(. == ADDR(.data) + 0x16c30, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_camera_priority)");
         . = 0x317130 - 0x300500;
-        build/src/game/battle/ms_1AC0B8.c.o(.data.ms_rnd_seed)
-        ASSERT(. == ADDR(.data) + 0x16c34, "Wrong size: build/src/game/battle/ms_1AC0B8.c.o(.data.ms_rnd_seed)");
+        build/src/game/battle/ms_vector.c.o(.data.ms_rnd_seed)
+        ASSERT(. == ADDR(.data) + 0x16c34, "Wrong size: build/src/game/battle/ms_vector.c.o(.data.ms_rnd_seed)");
         . = 0x317134 - 0x300500;
-        build/src/game/battle/ms_1AC0B8.c.o(.data.ms_rnd_seed_clock)
-        ASSERT(. == ADDR(.data) + 0x16c38, "Wrong size: build/src/game/battle/ms_1AC0B8.c.o(.data.ms_rnd_seed_clock)");
+        build/src/game/battle/ms_vector.c.o(.data.ms_rnd_seed_clock)
+        ASSERT(. == ADDR(.data) + 0x16c38, "Wrong size: build/src/game/battle/ms_vector.c.o(.data.ms_rnd_seed_clock)");
         . = 0x317138 - 0x300500;
-        build/src/game/battle/ms_1AC0B8.c.o(.data.brnd_multipliers)
-        ASSERT(. == ADDR(.data) + 0x16d48, "Wrong size: build/src/game/battle/ms_1AC0B8.c.o(.data.brnd_multipliers)");
+        build/src/game/battle/ms_vector.c.o(.data.brnd_multipliers)
+        ASSERT(. == ADDR(.data) + 0x16d48, "Wrong size: build/src/game/battle/ms_vector.c.o(.data.brnd_multipliers)");
         . = 0x317248 - 0x300500;
-        build/src/game/battle/ms_1AC0B8.c.o(.data.brnd_xor_masks)
-        ASSERT(. == ADDR(.data) + 0x16dd0, "Wrong size: build/src/game/battle/ms_1AC0B8.c.o(.data.brnd_xor_masks)");
+        build/src/game/battle/ms_vector.c.o(.data.brnd_xor_masks)
+        ASSERT(. == ADDR(.data) + 0x16dd0, "Wrong size: build/src/game/battle/ms_vector.c.o(.data.brnd_xor_masks)");
         . = 0x3172d0 - 0x300500;
-        build/src/game/battle/ms_1ACFD8.c.o(.data.ms_btl_env_filename)
-        ASSERT(. == ADDR(.data) + 0x16ddb, "Wrong size: build/src/game/battle/ms_1ACFD8.c.o(.data.ms_btl_env_filename)");
+        build/src/game/battle/ms_battle.c.o(.data.ms_btl_env_filename)
+        ASSERT(. == ADDR(.data) + 0x16ddb, "Wrong size: build/src/game/battle/ms_battle.c.o(.data.ms_btl_env_filename)");
         . = 0x3172db - 0x300500;
         build/build/cut/data.data_003172DB.s.o(.data)
         . = 0x3172e0 - 0x300500;
-        build/src/game/battle/ms_1ACFD8.c.o(.data.ms_menu_preload)
-        ASSERT(. == ADDR(.data) + 0x16dea, "Wrong size: build/src/game/battle/ms_1ACFD8.c.o(.data.ms_menu_preload)");
+        build/src/game/battle/ms_battle.c.o(.data.ms_menu_preload)
+        ASSERT(. == ADDR(.data) + 0x16dea, "Wrong size: build/src/game/battle/ms_battle.c.o(.data.ms_menu_preload)");
         . = 0x3172ea - 0x300500;
         build/build/cut/data.data_003172EA.s.o(.data)
         . = 0x3172f0 - 0x300500;
@@ -1429,25 +1429,25 @@ SECTIONS
         g_BtlForceActionEndCamera = . + 0x2143;
         g_BtlDoublecastActions = . + 0x2145;
         g_BtlMessageOff = . + 0x2147;
-        build/src/game/battle/ms_1ACFD8.c.o(.data.ms_battle_state)
-        ASSERT(. == ADDR(.data) + 0x18f38, "Wrong size: build/src/game/battle/ms_1ACFD8.c.o(.data.ms_battle_state)");
+        build/src/game/battle/ms_battle.c.o(.data.ms_battle_state)
+        ASSERT(. == ADDR(.data) + 0x18f38, "Wrong size: build/src/game/battle/ms_battle.c.o(.data.ms_battle_state)");
         . = 0x319438 - 0x300500;
         build/build/cut/data.data_00319438.s.o(.data)
         . = 0x319460 - 0x300500;
-        build/src/game/battle/ms_1ACFD8.c.o(.data.ms_video_mode)
-        ASSERT(. == ADDR(.data) + 0x18f64, "Wrong size: build/src/game/battle/ms_1ACFD8.c.o(.data.ms_video_mode)");
+        build/src/game/battle/ms_battle.c.o(.data.ms_video_mode)
+        ASSERT(. == ADDR(.data) + 0x18f64, "Wrong size: build/src/game/battle/ms_battle.c.o(.data.ms_video_mode)");
         . = 0x319464 - 0x300500;
-        build/src/game/battle/ms_1AF9E8.c.o(.data.ms_debug_fill_color)
-        ASSERT(. == ADDR(.data) + 0x18f68, "Wrong size: build/src/game/battle/ms_1AF9E8.c.o(.data.ms_debug_fill_color)");
+        build/src/game/battle/ms_load.c.o(.data.ms_debug_fill_color)
+        ASSERT(. == ADDR(.data) + 0x18f68, "Wrong size: build/src/game/battle/ms_load.c.o(.data.ms_debug_fill_color)");
         . = 0x319468 - 0x300500;
-        build/src/game/battle/ms_1AF9E8.c.o(.data.ms_weapon_models)
-        ASSERT(. == ADDR(.data) + 0x18f78, "Wrong size: build/src/game/battle/ms_1AF9E8.c.o(.data.ms_weapon_models)");
+        build/src/game/battle/ms_load.c.o(.data.ms_weapon_models)
+        ASSERT(. == ADDR(.data) + 0x18f78, "Wrong size: build/src/game/battle/ms_load.c.o(.data.ms_weapon_models)");
         . = 0x319478 - 0x300500;
-        build/src/game/battle/ms_1B89D8.c.o(.data.ms_chr_models)
-        ASSERT(. == ADDR(.data) + 0x18fc0, "Wrong size: build/src/game/battle/ms_1B89D8.c.o(.data.ms_chr_models)");
+        build/src/game/battle/ms_chr_init.c.o(.data.ms_chr_models)
+        ASSERT(. == ADDR(.data) + 0x18fc0, "Wrong size: build/src/game/battle/ms_chr_init.c.o(.data.ms_chr_models)");
         . = 0x3194c0 - 0x300500;
-        build/src/game/battle/ms_1B89D8.c.o(.data.ms_player_windows)
-        ASSERT(. == ADDR(.data) + 0x18fc4, "Wrong size: build/src/game/battle/ms_1B89D8.c.o(.data.ms_player_windows)");
+        build/src/game/battle/ms_chr_init.c.o(.data.ms_player_windows)
+        ASSERT(. == ADDR(.data) + 0x18fc4, "Wrong size: build/src/game/battle/ms_chr_init.c.o(.data.ms_player_windows)");
         . = 0x3194c4 - 0x300500;
         build/build/cut/data.data_003194C4.s.o(.data)
         . = 0x3194d0 - 0x300500;
@@ -1479,101 +1479,101 @@ SECTIONS
         g_SavePartySlot0Weapon = . + 0x55f9;
         g_SaveCommandUse = . + 0x6034;
         g_SaveChrNames = . + 0x634c;
-        build/src/game/battle/ms_1BC440.c.o(.data.ms_save_body)
-        ASSERT(. == ADDR(.data) + 0x1f488, "Wrong size: build/src/game/battle/ms_1BC440.c.o(.data.ms_save_body)");
+        build/src/game/battle/ms_save.c.o(.data.ms_save_body)
+        ASSERT(. == ADDR(.data) + 0x1f488, "Wrong size: build/src/game/battle/ms_save.c.o(.data.ms_save_body)");
         . = 0x31f988 - 0x300500;
-        build/src/game/battle/ms_1BC440.c.o(.data.ms_damage_percent)
-        ASSERT(. == ADDR(.data) + 0x1f504, "Wrong size: build/src/game/battle/ms_1BC440.c.o(.data.ms_damage_percent)");
+        build/src/game/battle/ms_save.c.o(.data.ms_damage_percent)
+        ASSERT(. == ADDR(.data) + 0x1f504, "Wrong size: build/src/game/battle/ms_save.c.o(.data.ms_damage_percent)");
         . = 0x31fa04 - 0x300500;
         build/build/cut/data.data_0031FA04.s.o(.data)
         . = 0x31fa08 - 0x300500;
-        build/src/game/battle/ms_1C0C98.c.o(.data.btl_accuracy)
-        ASSERT(. == ADDR(.data) + 0x1f511, "Wrong size: build/src/game/battle/ms_1C0C98.c.o(.data.btl_accuracy)");
+        build/src/game/battle/ms_damage_calc.c.o(.data.btl_accuracy)
+        ASSERT(. == ADDR(.data) + 0x1f511, "Wrong size: build/src/game/battle/ms_damage_calc.c.o(.data.btl_accuracy)");
         . = 0x31fa11 - 0x300500;
         build/build/cut/data.data_0031FA11.s.o(.data)
         . = 0x31fa14 - 0x300500;
-        build/src/game/battle/ms_1CCC10.c.o(.data.ms_event_effect_counter)
-        ASSERT(. == ADDR(.data) + 0x1f518, "Wrong size: build/src/game/battle/ms_1CCC10.c.o(.data.ms_event_effect_counter)");
+        build/src/game/battle/ms_effect.c.o(.data.ms_event_effect_counter)
+        ASSERT(. == ADDR(.data) + 0x1f518, "Wrong size: build/src/game/battle/ms_effect.c.o(.data.ms_event_effect_counter)");
         . = 0x31fa18 - 0x300500;
-        build/src/game/battle/ms_1CE8E0.c.o(.data.btl_status)
-        ASSERT(. == ADDR(.data) + 0x1f54c, "Wrong size: build/src/game/battle/ms_1CE8E0.c.o(.data.btl_status)");
+        build/src/game/battle/ms_effect_common.c.o(.data.btl_status)
+        ASSERT(. == ADDR(.data) + 0x1f54c, "Wrong size: build/src/game/battle/ms_effect_common.c.o(.data.btl_status)");
         . = 0x31fa4c - 0x300500;
         build/build/cut/data.data_0031FA4C.s.o(.data)
         . = 0x31fa50 - 0x300500;
         D_0031FA50 = . + 0x0;
         g_StatusTable2 = . + 0x38;
-        build/src/game/battle/ms_1CE8E0.c.o(.data.btl_effects)
-        ASSERT(. == ADDR(.data) + 0x1f670, "Wrong size: build/src/game/battle/ms_1CE8E0.c.o(.data.btl_effects)");
+        build/src/game/battle/ms_effect_common.c.o(.data.btl_effects)
+        ASSERT(. == ADDR(.data) + 0x1f670, "Wrong size: build/src/game/battle/ms_effect_common.c.o(.data.btl_effects)");
         . = 0x31fb70 - 0x300500;
-        build/src/game/battle/ms_1D8078.c.o(.data.btl_number_label3)
-        ASSERT(. == ADDR(.data) + 0x1f672, "Wrong size: build/src/game/battle/ms_1D8078.c.o(.data.btl_number_label3)");
+        build/src/game/battle/ms_number.c.o(.data.btl_number_label3)
+        ASSERT(. == ADDR(.data) + 0x1f672, "Wrong size: build/src/game/battle/ms_number.c.o(.data.btl_number_label3)");
         . = 0x31fb72 - 0x300500;
         build/build/cut/data.data_0031FB72.s.o(.data)
         . = 0x31fb78 - 0x300500;
-        build/src/game/battle/ms_1D8078.c.o(.data.btl_number_label4)
-        ASSERT(. == ADDR(.data) + 0x1f67a, "Wrong size: build/src/game/battle/ms_1D8078.c.o(.data.btl_number_label4)");
+        build/src/game/battle/ms_number.c.o(.data.btl_number_label4)
+        ASSERT(. == ADDR(.data) + 0x1f67a, "Wrong size: build/src/game/battle/ms_number.c.o(.data.btl_number_label4)");
         . = 0x31fb7a - 0x300500;
         build/build/cut/data.data_0031FB7A.s.o(.data)
         . = 0x31fb80 - 0x300500;
-        build/src/game/battle/ms_1D8078.c.o(.data.btl_number_label1)
-        ASSERT(. == ADDR(.data) + 0x1f682, "Wrong size: build/src/game/battle/ms_1D8078.c.o(.data.btl_number_label1)");
+        build/src/game/battle/ms_number.c.o(.data.btl_number_label1)
+        ASSERT(. == ADDR(.data) + 0x1f682, "Wrong size: build/src/game/battle/ms_number.c.o(.data.btl_number_label1)");
         . = 0x31fb82 - 0x300500;
         build/build/cut/data.data_0031FB82.s.o(.data)
         . = 0x31fb88 - 0x300500;
-        build/src/game/battle/ms_1D8078.c.o(.data.btl_number_label5)
-        ASSERT(. == ADDR(.data) + 0x1f68a, "Wrong size: build/src/game/battle/ms_1D8078.c.o(.data.btl_number_label5)");
+        build/src/game/battle/ms_number.c.o(.data.btl_number_label5)
+        ASSERT(. == ADDR(.data) + 0x1f68a, "Wrong size: build/src/game/battle/ms_number.c.o(.data.btl_number_label5)");
         . = 0x31fb8a - 0x300500;
         build/build/cut/data.data_0031FB8A.s.o(.data)
         . = 0x31fb90 - 0x300500;
-        build/src/game/battle/ms_1D8078.c.o(.data.btl_number_frames)
-        ASSERT(. == ADDR(.data) + 0x1f6f0, "Wrong size: build/src/game/battle/ms_1D8078.c.o(.data.btl_number_frames)");
+        build/src/game/battle/ms_number.c.o(.data.btl_number_frames)
+        ASSERT(. == ADDR(.data) + 0x1f6f0, "Wrong size: build/src/game/battle/ms_number.c.o(.data.btl_number_frames)");
         . = 0x31fbf0 - 0x300500;
         g_BtlGetDataGil = . + 0xcc;
         g_BtlGetDataCounts = . + 0xd0;
         g_BtlGetDataEquipment = . + 0xfe;
-        build/src/game/battle/ms_1DC7A0.c.o(.data.ms_rewards)
-        ASSERT(. == ADDR(.data) + 0x1f8a0, "Wrong size: build/src/game/battle/ms_1DC7A0.c.o(.data.ms_rewards)");
+        build/src/game/battle/ms_reward.c.o(.data.ms_rewards)
+        ASSERT(. == ADDR(.data) + 0x1f8a0, "Wrong size: build/src/game/battle/ms_reward.c.o(.data.ms_rewards)");
         . = 0x31fda0 - 0x300500;
         g_BtlGetDataMesEquipment = . + 0xfe;
-        build/src/game/battle/ms_1DC7A0.c.o(.data.ms_message_rewards)
-        ASSERT(. == ADDR(.data) + 0x1fa50, "Wrong size: build/src/game/battle/ms_1DC7A0.c.o(.data.ms_message_rewards)");
+        build/src/game/battle/ms_reward.c.o(.data.ms_message_rewards)
+        ASSERT(. == ADDR(.data) + 0x1fa50, "Wrong size: build/src/game/battle/ms_reward.c.o(.data.ms_message_rewards)");
         . = 0x31ff50 - 0x300500;
-        build/src/game/battle/ms_1DF1C0.c.o(.data.btl_shout_streams)
-        ASSERT(. == ADDR(.data) + 0x1fa90, "Wrong size: build/src/game/battle/ms_1DF1C0.c.o(.data.btl_shout_streams)");
+        build/src/game/battle/ms_sound_load.c.o(.data.btl_shout_streams)
+        ASSERT(. == ADDR(.data) + 0x1fa90, "Wrong size: build/src/game/battle/ms_sound_load.c.o(.data.btl_shout_streams)");
         . = 0x31ff90 - 0x300500;
-        build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se)
-        ASSERT(. == ADDR(.data) + 0x1fad2, "Wrong size: build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se)");
+        build/src/game/battle/ms_chr_sound.c.o(.data.btl_chr_se)
+        ASSERT(. == ADDR(.data) + 0x1fad2, "Wrong size: build/src/game/battle/ms_chr_sound.c.o(.data.btl_chr_se)");
         . = 0x31ffd2 - 0x300500;
         build/build/cut/data.data_0031FFD2.s.o(.data)
         . = 0x31ffd8 - 0x300500;
         D_00320000 = . + 0x28;
-        build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_other)
-        ASSERT(. == ADDR(.data) + 0x1fb1a, "Wrong size: build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_other)");
+        build/src/game/battle/ms_chr_sound.c.o(.data.btl_chr_se_other)
+        ASSERT(. == ADDR(.data) + 0x1fb1a, "Wrong size: build/src/game/battle/ms_chr_sound.c.o(.data.btl_chr_se_other)");
         . = 0x32001a - 0x300500;
         build/build/cut/data.data_0032001A.s.o(.data)
         . = 0x320020 - 0x300500;
         D_00320034 = . + 0x14;
-        build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_monster)
-        ASSERT(. == ADDR(.data) + 0x1fb62, "Wrong size: build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_monster)");
+        build/src/game/battle/ms_chr_sound.c.o(.data.btl_chr_se_monster)
+        ASSERT(. == ADDR(.data) + 0x1fb62, "Wrong size: build/src/game/battle/ms_chr_sound.c.o(.data.btl_chr_se_monster)");
         . = 0x320062 - 0x300500;
         build/build/cut/data.data_00320062.s.o(.data)
         . = 0x320068 - 0x300500;
-        build/src/game/battle/ms_1E2360.c.o(.data.btl_tidus_limits)
-        ASSERT(. == ADDR(.data) + 0x1fb70, "Wrong size: build/src/game/battle/ms_1E2360.c.o(.data.btl_tidus_limits)");
+        build/src/game/battle/ms_limit.c.o(.data.btl_tidus_limits)
+        ASSERT(. == ADDR(.data) + 0x1fb70, "Wrong size: build/src/game/battle/ms_limit.c.o(.data.btl_tidus_limits)");
         . = 0x320070 - 0x300500;
-        build/src/game/battle/ms_1E2360.c.o(.data.btl_tidus_limit_needs)
-        ASSERT(. == ADDR(.data) + 0x1fb80, "Wrong size: build/src/game/battle/ms_1E2360.c.o(.data.btl_tidus_limit_needs)");
+        build/src/game/battle/ms_limit.c.o(.data.btl_tidus_limit_needs)
+        ASSERT(. == ADDR(.data) + 0x1fb80, "Wrong size: build/src/game/battle/ms_limit.c.o(.data.btl_tidus_limit_needs)");
         . = 0x320080 - 0x300500;
-        build/src/game/battle/ms_1E2360.c.o(.data.btl_reel_commands)
-        ASSERT(. == ADDR(.data) + 0x1fba2, "Wrong size: build/src/game/battle/ms_1E2360.c.o(.data.btl_reel_commands)");
+        build/src/game/battle/ms_limit.c.o(.data.btl_reel_commands)
+        ASSERT(. == ADDR(.data) + 0x1fba2, "Wrong size: build/src/game/battle/ms_limit.c.o(.data.btl_reel_commands)");
         . = 0x3200a2 - 0x300500;
         build/build/cut/data.data_003200A2.s.o(.data)
         . = 0x3200a8 - 0x300500;
-        build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)
-        ASSERT(. == ADDR(.data) + 0x20e18, "Wrong size: build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)");
+        build/src/game/battle/ms_native.c.o(.data.atel7)
+        ASSERT(. == ADDR(.data) + 0x20e18, "Wrong size: build/src/game/battle/ms_native.c.o(.data.atel7)");
         . = 0x321318 - 0x300500;
-        build/src/game/battle/battle_1EF4E8.c.o(.data.atel9)
-        ASSERT(. == ADDR(.data) + 0x20e28, "Wrong size: build/src/game/battle/battle_1EF4E8.c.o(.data.atel9)");
+        build/src/game/battle/ms_native_effect_wait.c.o(.data.atel9)
+        ASSERT(. == ADDR(.data) + 0x20e28, "Wrong size: build/src/game/battle/ms_native_effect_wait.c.o(.data.atel9)");
         . = 0x321328 - 0x300500;
         build/build/cut/data.data_00321328.s.o(.data)
         . = 0x323638 - 0x300500;
@@ -3614,125 +3614,125 @@ SECTIONS
         . = 0x56de20 - 0x568f00;
         build/asm/data/rodata/piece_0056DE20.s.o(.rodata)
         . = 0x56de80 - 0x568f00;
-        build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_camera.c.o(.rodata.cjt0)
         . = 0x56ded0 - 0x568f00;
-        build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_camera.c.o(.rodata.cjt1)
         . = 0x56dee8 - 0x568f00;
         build/asm/data/rodata/piece_0056DEE8.s.o(.rodata)
         . = 0x56df10 - 0x568f00;
-        build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt2)
+        build/src/game/battle/ms_camera.c.o(.rodata.cjt2)
         . = 0x56df30 - 0x568f00;
-        build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt3)
+        build/src/game/battle/ms_camera.c.o(.rodata.cjt3)
         . = 0x56df58 - 0x568f00;
         D_0056DF58 = . + 0x0;
         D_0056DF60 = . + 0x8;
         D_0056DF68 = . + 0x10;
         D_0056DF70 = . + 0x18;
         D_0056DF78 = . + 0x20;
-        build/src/game/battle/ms_1A56F8.c.o(.rodata)
+        build/src/game/battle/ms_camera.c.o(.rodata)
         . = 0x56df80 - 0x568f00;
         build/asm/data/rodata/piece_0056DF80.s.o(.rodata)
         . = 0x56e000 - 0x568f00;
-        build/src/game/battle/ms_1ACFD8.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_battle.c.o(.rodata.cjt0)
         . = 0x56e020 - 0x568f00;
         build/asm/data/rodata/piece_0056E020.s.o(.rodata)
         . = 0x56e150 - 0x568f00;
-        build/src/game/battle/ms_1ACFD8.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_battle.c.o(.rodata.cjt1)
         . = 0x56e170 - 0x568f00;
         build/asm/data/rodata/piece_0056E170.s.o(.rodata)
         . = 0x56e1c0 - 0x568f00;
-        build/src/game/battle/ms_1ACFD8.c.o(.rodata.cjt2)
+        build/src/game/battle/ms_battle.c.o(.rodata.cjt2)
         . = 0x56e1e0 - 0x568f00;
-        build/src/game/battle/ms_1AF9E8.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_load.c.o(.rodata.cjt0)
         . = 0x56e230 - 0x568f00;
         build/asm/data/rodata/piece_0056E230.s.o(.rodata)
         . = 0x56e270 - 0x568f00;
-        build/src/game/battle/ms_1AF9E8.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_load.c.o(.rodata.cjt1)
         . = 0x56e2a0 - 0x568f00;
         build/asm/data/rodata/piece_0056E2A0.s.o(.rodata)
         . = 0x56e2d0 - 0x568f00;
-        build/src/game/battle/ms_1B15C8.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_atel.c.o(.rodata.cjt0)
         . = 0x56e300 - 0x568f00;
-        build/src/game/battle/ms_1B3388.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_formation.c.o(.rodata.cjt0)
         . = 0x56e340 - 0x568f00;
-        build/src/game/battle/ms_1B3388.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_formation.c.o(.rodata.cjt1)
         . = 0x56e370 - 0x568f00;
         build/asm/data/rodata/piece_0056E370.s.o(.rodata)
         . = 0x56e380 - 0x568f00;
-        build/src/game/battle/ms_1B72F0.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_target.c.o(.rodata.cjt0)
         . = 0x56e3c0 - 0x568f00;
-        build/src/game/battle/ms_1B72F0.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_target.c.o(.rodata.cjt1)
         . = 0x56e430 - 0x568f00;
         build/asm/data/rodata/piece_0056E430.s.o(.rodata)
         . = 0x56e450 - 0x568f00;
-        build/src/game/battle/ms_1B89D8.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_chr_init.c.o(.rodata.cjt0)
         . = 0x56e490 - 0x568f00;
-        build/src/game/battle/ms_1B89D8.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_chr_init.c.o(.rodata.cjt1)
         . = 0x56e4d0 - 0x568f00;
-        build/src/game/battle/ms_1BB380.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_damage_info.c.o(.rodata.cjt0)
         . = 0x56e500 - 0x568f00;
         build/asm/data/rodata/piece_0056E500.s.o(.rodata)
         . = 0x56e550 - 0x568f00;
-        build/src/game/battle/ms_1BC440.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_save.c.o(.rodata.cjt0)
         . = 0x56e5b0 - 0x568f00;
-        build/src/game/battle/ms_1C0C98.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_damage_calc.c.o(.rodata.cjt0)
         . = 0x56e5e0 - 0x568f00;
-        build/src/game/battle/ms_1C0C98.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_damage_calc.c.o(.rodata.cjt1)
         . = 0x56e640 - 0x568f00;
-        build/src/game/battle/ms_1C0C98.c.o(.rodata.cjt2)
+        build/src/game/battle/ms_damage_calc.c.o(.rodata.cjt2)
         . = 0x56e660 - 0x568f00;
-        build/src/game/battle/ms_1C0C98.c.o(.rodata.cjt3)
+        build/src/game/battle/ms_damage_calc.c.o(.rodata.cjt3)
         . = 0x56e680 - 0x568f00;
-        build/src/game/battle/ms_1C5E90.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_damage_apply.c.o(.rodata.cjt0)
         . = 0x56e6c0 - 0x568f00;
-        build/src/game/battle/ms_1C8C80.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_battle_loop.c.o(.rodata.cjt0)
         . = 0x56e740 - 0x568f00;
-        build/src/game/battle/ms_1C8C80.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_battle_loop.c.o(.rodata.cjt1)
         . = 0x56e760 - 0x568f00;
-        build/src/game/battle/ms_1C8C80.c.o(.rodata.cjt2)
+        build/src/game/battle/ms_battle_loop.c.o(.rodata.cjt2)
         . = 0x56e780 - 0x568f00;
         build/asm/data/rodata/piece_0056E780.s.o(.rodata)
         . = 0x56e7a0 - 0x568f00;
-        build/src/game/battle/ms_1C8C80.c.o(.rodata.cjt3)
+        build/src/game/battle/ms_battle_loop.c.o(.rodata.cjt3)
         . = 0x56e7b8 - 0x568f00;
         build/asm/data/rodata/piece_0056E7B8.s.o(.rodata)
         . = 0x56e8b0 - 0x568f00;
-        build/src/game/battle/ms_1CCC10.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_effect.c.o(.rodata.cjt0)
         . = 0x56e8f0 - 0x568f00;
         build/asm/data/rodata/piece_0056E8F0.s.o(.rodata)
         . = 0x56e910 - 0x568f00;
-        build/src/game/battle/ms_1CCC10.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_effect.c.o(.rodata.cjt1)
         . = 0x56e930 - 0x568f00;
         build/asm/data/rodata/piece_0056E930.s.o(.rodata)
         . = 0x56e980 - 0x568f00;
-        build/src/game/battle/ms_1CE8E0.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_effect_common.c.o(.rodata.cjt0)
         . = 0x56e9f0 - 0x568f00;
-        build/src/game/battle/ms_1CE8E0.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_effect_common.c.o(.rodata.cjt1)
         . = 0x56ea20 - 0x568f00;
-        build/src/game/battle/ms_1D00D8.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_command.c.o(.rodata.cjt0)
         . = 0x56ea98 - 0x568f00;
         D_0056EA98 = . + 0x0;
-        build/src/game/battle/ms_1D00D8.c.o(.rodata)
+        build/src/game/battle/ms_command.c.o(.rodata)
         . = 0x56eaa0 - 0x568f00;
-        build/src/game/battle/ms_1D00D8.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_command.c.o(.rodata.cjt1)
         . = 0x56eac0 - 0x568f00;
-        build/src/game/battle/ms_1D27C0.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_move.c.o(.rodata.cjt0)
         . = 0x56eaf8 - 0x568f00;
         D_0056EAF8 = . + 0x0;
         D_0056EB00 = . + 0x8;
         D_0056EB08 = . + 0x10;
         D_0056EB10 = . + 0x18;
-        build/src/game/battle/ms_1D27C0.c.o(.rodata)
+        build/src/game/battle/ms_move.c.o(.rodata)
         . = 0x56eb20 - 0x568f00;
-        build/src/game/battle/ms_1D27C0.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_move.c.o(.rodata.cjt1)
         . = 0x56eb70 - 0x568f00;
-        build/src/game/battle/ms_1D48D0.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_chr_stat.c.o(.rodata.cjt0)
         . = 0x56f0e0 - 0x568f00;
-        build/src/game/battle/ms_1D48D0.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_chr_stat.c.o(.rodata.cjt1)
         . = 0x56f650 - 0x568f00;
-        build/src/game/battle/ms_1D48D0.c.o(.rodata.cjt2)
+        build/src/game/battle/ms_chr_stat.c.o(.rodata.cjt2)
         . = 0x56f680 - 0x568f00;
-        build/src/game/battle/ms_1D48D0.c.o(.rodata.cjt3)
+        build/src/game/battle/ms_chr_stat.c.o(.rodata.cjt3)
         . = 0x56f6a8 - 0x568f00;
         build/asm/data/rodata/piece_0056F6A8.s.o(.rodata)
         . = 0x56f6c0 - 0x568f00;
@@ -3745,60 +3745,60 @@ SECTIONS
         D_0056F6F0 = . + 0x30;
         D_0056F6F8 = . + 0x38;
         D_0056F700 = . + 0x40;
-        build/src/game/battle/ms_1D8C28.c.o(.rodata)
+        build/src/game/battle/ms_turn.c.o(.rodata)
         . = 0x56f710 - 0x568f00;
         build/asm/data/rodata/piece_0056F710.s.o(.rodata)
         . = 0x56f720 - 0x568f00;
-        build/src/game/battle/ms_1DBB50.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_menu.c.o(.rodata.cjt0)
         . = 0x56f770 - 0x568f00;
-        build/src/game/battle/ms_1DBB50.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_menu.c.o(.rodata.cjt1)
         . = 0x56f7b8 - 0x568f00;
         build/asm/data/rodata/piece_0056F7B8.s.o(.rodata)
         . = 0x56f7e8 - 0x568f00;
         D_0056F7E8 = . + 0x0;
         D_0056F7F0 = . + 0x8;
-        build/src/game/battle/ms_1DFC50.c.o(.rodata)
+        build/src/game/battle/ms_chr_sound.c.o(.rodata)
         . = 0x56f7f8 - 0x568f00;
         build/asm/data/rodata/piece_0056F7F8.s.o(.rodata)
         . = 0x56f810 - 0x568f00;
-        build/src/game/battle/ms_1E08F0.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_motion_event.c.o(.rodata.cjt0)
         . = 0x56f840 - 0x568f00;
-        build/src/game/battle/ms_1E08F0.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_motion_event.c.o(.rodata.cjt1)
         . = 0x56f890 - 0x568f00;
-        build/src/game/battle/ms_1E08F0.c.o(.rodata.cjt2)
+        build/src/game/battle/ms_motion_event.c.o(.rodata.cjt2)
         . = 0x56f8b0 - 0x568f00;
-        build/src/game/battle/ms_1E08F0.c.o(.rodata.cjt3)
+        build/src/game/battle/ms_motion_event.c.o(.rodata.cjt3)
         . = 0x56f8d0 - 0x568f00;
         build/asm/data/rodata/piece_0056F8D0.s.o(.rodata)
         . = 0x56f8d8 - 0x568f00;
         D_0056F8D8 = . + 0x0;
-        build/src/game/battle/ms_1E2360.c.o(.rodata)
+        build/src/game/battle/ms_limit.c.o(.rodata)
         . = 0x56f8e0 - 0x568f00;
-        build/src/game/battle/ms_1E2360.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_limit.c.o(.rodata.cjt0)
         . = 0x56f9b0 - 0x568f00;
-        build/src/game/battle/ms_1E4CD0.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_native.c.o(.rodata.cjt0)
         . = 0x56f9f0 - 0x568f00;
         build/asm/data/rodata/piece_0056F9F0.s.o(.rodata)
         . = 0x56fa00 - 0x568f00;
-        build/src/game/battle/ms_1E4CD0.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_native.c.o(.rodata.cjt1)
         . = 0x56fa20 - 0x568f00;
         build/asm/data/rodata/piece_0056FA20.s.o(.rodata)
         . = 0x56fbe0 - 0x568f00;
-        build/src/game/battle/ms_1E7AF0.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_native_motion.c.o(.rodata.cjt0)
         . = 0x56fc20 - 0x568f00;
-        build/src/game/battle/ms_1E7AF0.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_native_motion.c.o(.rodata.cjt1)
         . = 0x56fc40 - 0x568f00;
-        build/src/game/battle/ms_1E7AF0.c.o(.rodata.cjt2)
+        build/src/game/battle/ms_native_motion.c.o(.rodata.cjt2)
         . = 0x56fc60 - 0x568f00;
-        build/src/game/battle/ms_1E7AF0.c.o(.rodata.cjt3)
+        build/src/game/battle/ms_native_motion.c.o(.rodata.cjt3)
         . = 0x56fc80 - 0x568f00;
-        build/src/game/battle/ms_1E7AF0.c.o(.rodata.cjt4)
+        build/src/game/battle/ms_native_motion.c.o(.rodata.cjt4)
         . = 0x56fc98 - 0x568f00;
         build/asm/data/rodata/piece_0056FC98.s.o(.rodata)
         . = 0x56fd70 - 0x568f00;
-        build/src/game/battle/battle_1EA000.c.o(.rodata.cjt0)
+        build/src/game/battle/ms_native_action.c.o(.rodata.cjt0)
         . = 0x56fde0 - 0x568f00;
-        build/src/game/battle/battle_1EA000.c.o(.rodata.cjt1)
+        build/src/game/battle/ms_native_action.c.o(.rodata.cjt1)
         . = 0x56fe48 - 0x568f00;
         build/asm/data/rodata/piece_0056FE48.s.o(.rodata)
         . = 0x56feb0 - 0x568f00;

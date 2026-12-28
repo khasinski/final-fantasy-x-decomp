@@ -17,7 +17,7 @@
       "D_00572378": 8
     }
   },
-  "game/battle/ms_1D27C0": {
+  "game/battle/ms_move": {
     "piece": "piece_0056EAF8",
     "address": 5696248,
     "size": 32,
@@ -41,7 +41,7 @@
       "D_0056DE18": 16
     }
   },
-  "game/battle/ms_1A56F8": {
+  "game/battle/ms_camera": {
     "piece": "piece_0056DF58",
     "address": 5693272,
     "size": 40,
@@ -53,7 +53,7 @@
       "D_0056DF78": 32
     }
   },
-  "game/battle/ms_1D8C28": {
+  "game/battle/ms_turn": {
     "piece": "piece_0056F6C0",
     "address": 5699264,
     "size": 72,
@@ -77,7 +77,7 @@
       "D_00569FC8": 0
     }
   },
-  "game/battle/ms_1D00D8": {
+  "game/battle/ms_command": {
     "piece": "piece_0056EA98",
     "address": 5696152,
     "size": 8,
@@ -174,7 +174,7 @@
       "D_0056C334": 20
     }
   },
-  "game/battle/ms_1DFC50": {
+  "game/battle/ms_chr_sound": {
     "piece": "piece_0056F7E8",
     "address": 5699560,
     "size": 16,
@@ -183,7 +183,7 @@
       "D_0056F7F0": 8
     }
   },
-  "game/battle/ms_1E2360": {
+  "game/battle/ms_limit": {
     "piece": "piece_0056F8D8",
     "address": 5699800,
     "size": 8,

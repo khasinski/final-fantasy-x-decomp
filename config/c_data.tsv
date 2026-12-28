@@ -86,7 +86,7 @@ game/atel/atel_event	.data.atel_header_buffers	0x30bdd8	0x8
 game/atel/atel_event	.data.atel_slot_words	0x30bde0	0x8
 game/atel/atel_cmd_screen	.data.atel4	0x30bde8	0x470
 game/chr/chr_150550	.data.atel5	0x30c258	0x8f0
-game/battle/battle_1543E0	.data.atel6	0x30cb48	0x8a0
+game/battle/ms_cam_cmd	.data.atel6	0x30cb48	0x8a0
 game/movie/movie_157798	.data.movie_dolby	0x30d3f0	0x4
 game/movie/movie_157798	.data.movie_debug_arg1	0x30d3f4	0x4
 game/movie/movie_157798	.data.movie_debug_arg0	0x30d3f8	0x4
@@ -164,52 +164,52 @@ game/rc/dt/rcdtTm2	.data.rcdt_tm2_psm	0x313c90	0x14
 game/rc/rcef_19FC00	.data.rcef_main_ctx	0x313cb0	0x240	D_00313CB0=0	g_RcefMainEffId=0x4	g_RcefMainEffResource=0x8	g_RcefTaskSched=0x1c	g_RcefMainCaster=0x198	g_RcefMainTargetCount=0x19c	g_RcefMainFirstTarget=0x1a0	g_RcefMainColorActive=0x1fc	g_RcefMainShakeActive=0x220	g_RcefMainBlurActive=0x234
 game/rc/rcef_19FC00	.data.rcef_inv_camera_rot	0x313ef0	0x40	D_00313EF0=0
 game/rc/rcef_1A21E0	.data.rcef_target_group	0x313f30	0x320	g_RcefTargetCount=0x300	g_RcefTargetDelay=0x302	g_RcefTargetOriginAngle=0x304	g_RcefTargetCenter=0x310
-game/battle/ms_1A56F8	.data.ms_screen_width	0x314250	0x4
-game/battle/ms_1A56F8	.data.ms_screen_height	0x314254	0x4
-game/battle/ms_1A56F8	.data.ms_screen_matrix	0x314260	0x40
-game/battle/ms_1A56F8	.data.ms_camera_matrix	0x3142a0	0x40	D_003142A0=0
-game/battle/ms_1A56F8	.data.ms_matrix_override	0x3142e0	0x4
-game/battle/ms_1A56F8	.data.ms_screens	0x3142f0	0x540	g_MovieCameraScreenDepth=0x1c
-game/battle/ms_1A56F8	.data.ms_current_screen	0x314830	0x4
-game/battle/ms_1A56F8	.data.ms_cameras	0x314840	0x28e0	g_MsCameraTracks=0x30
-game/battle/ms_1A56F8	.data.ms_current_camera	0x317120	0x4
-game/battle/ms_1A56F8	.data.ms_effect_camera_flag	0x317124	0x4
-game/battle/ms_1A56F8	.data.ms_effect_camera_depth	0x317128	0x4
-game/battle/ms_1A56F8	.data.ms_camera_priority	0x31712c	0x4
-game/battle/ms_1AC0B8	.data.ms_rnd_seed	0x317130	0x4
-game/battle/ms_1AC0B8	.data.ms_rnd_seed_clock	0x317134	0x4
-game/battle/ms_1AC0B8	.data.brnd_multipliers	0x317138	0x110
-game/battle/ms_1AC0B8	.data.brnd_xor_masks	0x317248	0x88
-game/battle/ms_1ACFD8	.data.ms_btl_env_filename	0x3172d0	0xb
-game/battle/ms_1ACFD8	.data.ms_menu_preload	0x3172e0	0xa
-game/battle/ms_1ACFD8	.data.ms_battle_state	0x3172f0	0x2148	D_003172F0=0	g_BtlStatus=0x10	g_BtlEncountRequest=0x12	g_BtlCameraState=0x14	g_BtlSystemRequestIsVoice=0x15	g_BtlSpecialKind=0x16	g_BtlDebugPcFileTblSelect=0x26	g_BtlEncountFade=0x27	g_BtlDebugNoDamageMonster=0x28	g_BtlDebugNoDamageParty=0x29	g_BtlAutoOff=0x2a	g_BtlDebugCameraSleepOn=0x2c	g_BtlNoEffectLoad=0x30	g_BtlDebugFreeMp=0x31	g_BtlDebugFull=0x35	g_BtlStatInvert1B=0x37	g_BtlDebugNoVariance=0x38	g_BtlDebugNoCrit=0x39	g_BtlDebugAlwaysHit=0x3a	g_BtlDebugTrace=0x3b	g_BtlDebugNoCost=0x3c	g_BtlDebugAlwaysCrit=0x3d	g_BtlDebugDamage1=0x3e	g_BtlDebugDamage10000=0x3f	g_BtlDebugDamage100000=0x40	g_BtlDebugRareSteal=0x41	g_BtlDebugApX100=0x42	g_BtlDebugGilX100=0x43	g_BtlNoOverkill=0x44	g_BtlDebugLookAll=0x45	g_BtlLimitFrozen=0x46	g_BtlNoChrEffectResource=0x47	g_BtlMapCircleOn=0x4b	g_BtlMenuSkipAll=0x52	g_BtlFirstAttackSet=0x53	g_BtlNoHeadTarget=0x56	g_MsRomPlyCommandTable=0x5c	g_MsRomMonCommand1Table=0x60	g_KernelMonMagic2=0x64	g_MsPlayerDataTable=0x68	g_MsRomItemTable=0x70	g_MsRomAbilityTable=0x74	g_KernelCtbBase=0x7c	g_BtlEffectFiles=0x80	g_BtlMotBin=0x84	g_StatusRom=0x88	g_BtlEffectData=0x8c	D_003173C4=0xd4	g_MsBtlFormationTable=0xe0	g_BtlFileText=0xe8	g_BtlVoiceEvent=0xf0	g_MsBtlEncounterFile=0xfc	g_BtlStartedByScript=0x104	g_BtlEncountOn=0x107	g_BtlCtbList=0x130	g_BtlInputCue=0x1b0	g_BtlCommandCue=0x3a0	g_BtlInputCueCount=0x1510	g_BtlCommandCueCount=0x1511	g_MsBtlCenterScale=0x1514	g_BtlGround=0x1518	D_0031880D=0x151d	g_BtlRandPosFlag=0x151d	g_MsBtlPreviewCommand=0x1520	g_BtlMimic=0x1568	g_BtlReelEntries=0x15b0	g_BtlGilAmount=0x15c0	g_BtlReadCueCount=0x1751	g_BtlMainPhaseStarted=0x1752	D_00318A4C=0x175c	g_BtlStreamStandbyId=0x197c	g_BtlMessageLast=0x1980	D_00318C88=0x1998	D_00318C9C=0x19ac	D_00318CDA=0x19ea	D_00318D18=0x1a28	D_00318D56=0x1a66	D_00318D94=0x1aa4	D_00318D96=0x1aa6	g_BtlWeaponList=0x1c56	D_003190D6=0x1de6	D_003191B6=0x1ec6	g_BtlBattleList=0x1fa6	g_BtlParty=0x1fc5	D_003192B6=0x1fc6	D_003192B7=0x1fc7	g_BtlPartySaved=0x1fcc	g_MsPartyReserveList=0x1fd3	g_BtlScriptTargets=0x2000	g_BtlParsedCommand=0x2008	g_BtlLastMagic2=0x2018	g_BtlVoiceStreamId=0x2020	g_MsVoiceSystemMessage=0x2024	g_BtlDebugFrameCounter=0x202c	g_BtlFramesSinceAction=0x2030	g_BtlPendingUseItem=0x2078	g_BtlGameOverEffect=0x207e	g_BtlStartReady=0x20fc	g_MsBattleCursorType=0x20fd	g_BtlUnderwater=0x20fe	g_BtlRegMotionFlag=0x20ff	g_BtlPause=0x2100	g_BtlEffectWaitFlag=0x2106	g_BtlEffectOverlayBusy=0x2108	g_BtlPlaceChrsOnRead=0x210a	g_BtlChrScriptsReady=0x210b	g_BtlFirstAttack=0x210c	g_BtlRetargetDuringCommand=0x210e	g_BtlCommandActor=0x2110	g_MsTurnActor=0x2112	g_MsDyingChr=0x2113	g_BtlTurnEndActor=0x2114	g_BtlBattleType=0x2115	g_BtlSummonExchanged=0x2117	g_BtlSummoner=0x2118	g_BtlEndForced=0x2121	g_BtlCheckPartyPos=0x2125	g_BtlSetCommandFlag=0x2127	g_BtlKeepFps=0x2129	g_BtlReflected=0x212a	g_BtlSpCameraOn=0x212c	g_BtlCameraVisibleChanged=0x212e	g_BtlEscapeRule=0x212f	g_BtlMenuSkipOn=0x2130	g_BtlSep3dOff=0x2132	g_BtlSummonLimit=0x2133	g_BtlAnimaChainOff=0x2136	g_BtlLimitFade=0x2137	g_BtlRandomTargetCount=0x213e	D_0031942F=0x213f	g_BtlChrMotionOutStarted=0x2140	g_BtlNoSummonReturn=0x2141	g_BtlCounterOn=0x2142	g_BtlForceActionEndCamera=0x2143	g_BtlDoublecastActions=0x2145	g_BtlMessageOff=0x2147
-game/battle/ms_1ACFD8	.data.ms_video_mode	0x319460	0x4
-game/battle/ms_1AF9E8	.data.ms_debug_fill_color	0x319464	0x4
-game/battle/ms_1AF9E8	.data.ms_weapon_models	0x319468	0x10
-game/battle/ms_1B89D8	.data.ms_chr_models	0x319478	0x48
-game/battle/ms_1B89D8	.data.ms_player_windows	0x3194c0	0x4
-game/battle/ms_1BC440	.data.ms_save_body	0x3194d0	0x64b8	g_SaveAbilityMap=0x21ec	g_SaveWalkMap=0x350c	g_SaveMenu=0x3d0c	g_SaveMenuOptionsHigh=0x3d0e	g_TOAlbhedFlg=0x3d10	g_SaveBattleCount=0x3d14	g_SaveMenuPanel=0x3d28	g_SaveGil=0x3d48	g_SaveInParty=0x3d58	D_0031D229=0x3d59	D_0031D22A=0x3d5a	g_SaveOutParty=0x3d5b	D_0031D23C=0x3d6c	g_SaveYoujinbouCom=0x3da4	g_MsYoujinbouType=0x3da8	g_SaveEventFlags=0x3dcc	D_0031D31C=0x3e4c	g_SaveItemIds=0x3ecc	g_SaveItemCounts=0x40cc	g_SaveItemCheck=0x41cc	g_SaveItemUse=0x41ec	g_SaveMonsterMeet=0x440c	g_SaveMonsterDefeat=0x444c	g_SaveEquipment=0x449c	g_SavePartySlots=0x55cc	g_SavePartySlot0Weapon=0x55f9	g_SaveCommandUse=0x6034	g_SaveChrNames=0x634c
-game/battle/ms_1BC440	.data.ms_damage_percent	0x31f988	0x7c
-game/battle/ms_1C0C98	.data.btl_accuracy	0x31fa08	0x9
-game/battle/ms_1CCC10	.data.ms_event_effect_counter	0x31fa14	0x4
-game/battle/ms_1CE8E0	.data.btl_status	0x31fa18	0x34
-game/battle/ms_1CE8E0	.data.btl_effects	0x31fa50	0x120	D_0031FA50=0	g_StatusTable2=0x38
-game/battle/ms_1D8078	.data.btl_number_label3	0x31fb70	0x2
-game/battle/ms_1D8078	.data.btl_number_label4	0x31fb78	0x2
-game/battle/ms_1D8078	.data.btl_number_label1	0x31fb80	0x2
-game/battle/ms_1D8078	.data.btl_number_label5	0x31fb88	0x2
-game/battle/ms_1D8078	.data.btl_number_frames	0x31fb90	0x60
-game/battle/ms_1DC7A0	.data.ms_rewards	0x31fbf0	0x1b0	g_BtlGetDataGil=0xcc	g_BtlGetDataCounts=0xd0	g_BtlGetDataEquipment=0xfe
-game/battle/ms_1DC7A0	.data.ms_message_rewards	0x31fda0	0x1b0	g_BtlGetDataMesEquipment=0xfe
-game/battle/ms_1DF1C0	.data.btl_shout_streams	0x31ff50	0x40
-game/battle/ms_1DFC50	.data.btl_chr_se	0x31ff90	0x42
-game/battle/ms_1DFC50	.data.btl_chr_se_other	0x31ffd8	0x42	D_00320000=0x28
-game/battle/ms_1DFC50	.data.btl_chr_se_monster	0x320020	0x42	D_00320034=0x14
-game/battle/ms_1E2360	.data.btl_tidus_limits	0x320068	0x8
-game/battle/ms_1E2360	.data.btl_tidus_limit_needs	0x320070	0x10
-game/battle/ms_1E2360	.data.btl_reel_commands	0x320080	0x22
-game/battle/ms_1E4CD0	.data.atel7	0x3200a8	0x1270
-game/battle/battle_1EF4E8	.data.atel9	0x321318	0x10
+game/battle/ms_camera	.data.ms_screen_width	0x314250	0x4
+game/battle/ms_camera	.data.ms_screen_height	0x314254	0x4
+game/battle/ms_camera	.data.ms_screen_matrix	0x314260	0x40
+game/battle/ms_camera	.data.ms_camera_matrix	0x3142a0	0x40	D_003142A0=0
+game/battle/ms_camera	.data.ms_matrix_override	0x3142e0	0x4
+game/battle/ms_camera	.data.ms_screens	0x3142f0	0x540	g_MovieCameraScreenDepth=0x1c
+game/battle/ms_camera	.data.ms_current_screen	0x314830	0x4
+game/battle/ms_camera	.data.ms_cameras	0x314840	0x28e0	g_MsCameraTracks=0x30
+game/battle/ms_camera	.data.ms_current_camera	0x317120	0x4
+game/battle/ms_camera	.data.ms_effect_camera_flag	0x317124	0x4
+game/battle/ms_camera	.data.ms_effect_camera_depth	0x317128	0x4
+game/battle/ms_camera	.data.ms_camera_priority	0x31712c	0x4
+game/battle/ms_vector	.data.ms_rnd_seed	0x317130	0x4
+game/battle/ms_vector	.data.ms_rnd_seed_clock	0x317134	0x4
+game/battle/ms_vector	.data.brnd_multipliers	0x317138	0x110
+game/battle/ms_vector	.data.brnd_xor_masks	0x317248	0x88
+game/battle/ms_battle	.data.ms_btl_env_filename	0x3172d0	0xb
+game/battle/ms_battle	.data.ms_menu_preload	0x3172e0	0xa
+game/battle/ms_battle	.data.ms_battle_state	0x3172f0	0x2148	D_003172F0=0	g_BtlStatus=0x10	g_BtlEncountRequest=0x12	g_BtlCameraState=0x14	g_BtlSystemRequestIsVoice=0x15	g_BtlSpecialKind=0x16	g_BtlDebugPcFileTblSelect=0x26	g_BtlEncountFade=0x27	g_BtlDebugNoDamageMonster=0x28	g_BtlDebugNoDamageParty=0x29	g_BtlAutoOff=0x2a	g_BtlDebugCameraSleepOn=0x2c	g_BtlNoEffectLoad=0x30	g_BtlDebugFreeMp=0x31	g_BtlDebugFull=0x35	g_BtlStatInvert1B=0x37	g_BtlDebugNoVariance=0x38	g_BtlDebugNoCrit=0x39	g_BtlDebugAlwaysHit=0x3a	g_BtlDebugTrace=0x3b	g_BtlDebugNoCost=0x3c	g_BtlDebugAlwaysCrit=0x3d	g_BtlDebugDamage1=0x3e	g_BtlDebugDamage10000=0x3f	g_BtlDebugDamage100000=0x40	g_BtlDebugRareSteal=0x41	g_BtlDebugApX100=0x42	g_BtlDebugGilX100=0x43	g_BtlNoOverkill=0x44	g_BtlDebugLookAll=0x45	g_BtlLimitFrozen=0x46	g_BtlNoChrEffectResource=0x47	g_BtlMapCircleOn=0x4b	g_BtlMenuSkipAll=0x52	g_BtlFirstAttackSet=0x53	g_BtlNoHeadTarget=0x56	g_MsRomPlyCommandTable=0x5c	g_MsRomMonCommand1Table=0x60	g_KernelMonMagic2=0x64	g_MsPlayerDataTable=0x68	g_MsRomItemTable=0x70	g_MsRomAbilityTable=0x74	g_KernelCtbBase=0x7c	g_BtlEffectFiles=0x80	g_BtlMotBin=0x84	g_StatusRom=0x88	g_BtlEffectData=0x8c	D_003173C4=0xd4	g_MsBtlFormationTable=0xe0	g_BtlFileText=0xe8	g_BtlVoiceEvent=0xf0	g_MsBtlEncounterFile=0xfc	g_BtlStartedByScript=0x104	g_BtlEncountOn=0x107	g_BtlCtbList=0x130	g_BtlInputCue=0x1b0	g_BtlCommandCue=0x3a0	g_BtlInputCueCount=0x1510	g_BtlCommandCueCount=0x1511	g_MsBtlCenterScale=0x1514	g_BtlGround=0x1518	D_0031880D=0x151d	g_BtlRandPosFlag=0x151d	g_MsBtlPreviewCommand=0x1520	g_BtlMimic=0x1568	g_BtlReelEntries=0x15b0	g_BtlGilAmount=0x15c0	g_BtlReadCueCount=0x1751	g_BtlMainPhaseStarted=0x1752	D_00318A4C=0x175c	g_BtlStreamStandbyId=0x197c	g_BtlMessageLast=0x1980	D_00318C88=0x1998	D_00318C9C=0x19ac	D_00318CDA=0x19ea	D_00318D18=0x1a28	D_00318D56=0x1a66	D_00318D94=0x1aa4	D_00318D96=0x1aa6	g_BtlWeaponList=0x1c56	D_003190D6=0x1de6	D_003191B6=0x1ec6	g_BtlBattleList=0x1fa6	g_BtlParty=0x1fc5	D_003192B6=0x1fc6	D_003192B7=0x1fc7	g_BtlPartySaved=0x1fcc	g_MsPartyReserveList=0x1fd3	g_BtlScriptTargets=0x2000	g_BtlParsedCommand=0x2008	g_BtlLastMagic2=0x2018	g_BtlVoiceStreamId=0x2020	g_MsVoiceSystemMessage=0x2024	g_BtlDebugFrameCounter=0x202c	g_BtlFramesSinceAction=0x2030	g_BtlPendingUseItem=0x2078	g_BtlGameOverEffect=0x207e	g_BtlStartReady=0x20fc	g_MsBattleCursorType=0x20fd	g_BtlUnderwater=0x20fe	g_BtlRegMotionFlag=0x20ff	g_BtlPause=0x2100	g_BtlEffectWaitFlag=0x2106	g_BtlEffectOverlayBusy=0x2108	g_BtlPlaceChrsOnRead=0x210a	g_BtlChrScriptsReady=0x210b	g_BtlFirstAttack=0x210c	g_BtlRetargetDuringCommand=0x210e	g_BtlCommandActor=0x2110	g_MsTurnActor=0x2112	g_MsDyingChr=0x2113	g_BtlTurnEndActor=0x2114	g_BtlBattleType=0x2115	g_BtlSummonExchanged=0x2117	g_BtlSummoner=0x2118	g_BtlEndForced=0x2121	g_BtlCheckPartyPos=0x2125	g_BtlSetCommandFlag=0x2127	g_BtlKeepFps=0x2129	g_BtlReflected=0x212a	g_BtlSpCameraOn=0x212c	g_BtlCameraVisibleChanged=0x212e	g_BtlEscapeRule=0x212f	g_BtlMenuSkipOn=0x2130	g_BtlSep3dOff=0x2132	g_BtlSummonLimit=0x2133	g_BtlAnimaChainOff=0x2136	g_BtlLimitFade=0x2137	g_BtlRandomTargetCount=0x213e	D_0031942F=0x213f	g_BtlChrMotionOutStarted=0x2140	g_BtlNoSummonReturn=0x2141	g_BtlCounterOn=0x2142	g_BtlForceActionEndCamera=0x2143	g_BtlDoublecastActions=0x2145	g_BtlMessageOff=0x2147
+game/battle/ms_battle	.data.ms_video_mode	0x319460	0x4
+game/battle/ms_load	.data.ms_debug_fill_color	0x319464	0x4
+game/battle/ms_load	.data.ms_weapon_models	0x319468	0x10
+game/battle/ms_chr_init	.data.ms_chr_models	0x319478	0x48
+game/battle/ms_chr_init	.data.ms_player_windows	0x3194c0	0x4
+game/battle/ms_save	.data.ms_save_body	0x3194d0	0x64b8	g_SaveAbilityMap=0x21ec	g_SaveWalkMap=0x350c	g_SaveMenu=0x3d0c	g_SaveMenuOptionsHigh=0x3d0e	g_TOAlbhedFlg=0x3d10	g_SaveBattleCount=0x3d14	g_SaveMenuPanel=0x3d28	g_SaveGil=0x3d48	g_SaveInParty=0x3d58	D_0031D229=0x3d59	D_0031D22A=0x3d5a	g_SaveOutParty=0x3d5b	D_0031D23C=0x3d6c	g_SaveYoujinbouCom=0x3da4	g_MsYoujinbouType=0x3da8	g_SaveEventFlags=0x3dcc	D_0031D31C=0x3e4c	g_SaveItemIds=0x3ecc	g_SaveItemCounts=0x40cc	g_SaveItemCheck=0x41cc	g_SaveItemUse=0x41ec	g_SaveMonsterMeet=0x440c	g_SaveMonsterDefeat=0x444c	g_SaveEquipment=0x449c	g_SavePartySlots=0x55cc	g_SavePartySlot0Weapon=0x55f9	g_SaveCommandUse=0x6034	g_SaveChrNames=0x634c
+game/battle/ms_save	.data.ms_damage_percent	0x31f988	0x7c
+game/battle/ms_damage_calc	.data.btl_accuracy	0x31fa08	0x9
+game/battle/ms_effect	.data.ms_event_effect_counter	0x31fa14	0x4
+game/battle/ms_effect_common	.data.btl_status	0x31fa18	0x34
+game/battle/ms_effect_common	.data.btl_effects	0x31fa50	0x120	D_0031FA50=0	g_StatusTable2=0x38
+game/battle/ms_number	.data.btl_number_label3	0x31fb70	0x2
+game/battle/ms_number	.data.btl_number_label4	0x31fb78	0x2
+game/battle/ms_number	.data.btl_number_label1	0x31fb80	0x2
+game/battle/ms_number	.data.btl_number_label5	0x31fb88	0x2
+game/battle/ms_number	.data.btl_number_frames	0x31fb90	0x60
+game/battle/ms_reward	.data.ms_rewards	0x31fbf0	0x1b0	g_BtlGetDataGil=0xcc	g_BtlGetDataCounts=0xd0	g_BtlGetDataEquipment=0xfe
+game/battle/ms_reward	.data.ms_message_rewards	0x31fda0	0x1b0	g_BtlGetDataMesEquipment=0xfe
+game/battle/ms_sound_load	.data.btl_shout_streams	0x31ff50	0x40
+game/battle/ms_chr_sound	.data.btl_chr_se	0x31ff90	0x42
+game/battle/ms_chr_sound	.data.btl_chr_se_other	0x31ffd8	0x42	D_00320000=0x28
+game/battle/ms_chr_sound	.data.btl_chr_se_monster	0x320020	0x42	D_00320034=0x14
+game/battle/ms_limit	.data.btl_tidus_limits	0x320068	0x8
+game/battle/ms_limit	.data.btl_tidus_limit_needs	0x320070	0x10
+game/battle/ms_limit	.data.btl_reel_commands	0x320080	0x22
+game/battle/ms_native	.data.atel7	0x3200a8	0x1270
+game/battle/ms_native_effect_wait	.data.atel9	0x321318	0x10
 game/menu/to/to_1EF910	.data.screen_w	0x323638	0x2
 game/menu/to/to_1EF910	.data.screen_h	0x32363a	0x2
 game/menu/to/to_1EF910	.data.packet_enable	0x32363c	0x4

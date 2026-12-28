@@ -1722,12 +1722,12 @@
 <rect x="363.59" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_5083_ChrSetClipMode | chr | 0x153B78 (92 B) | C</title></rect>
 <rect x="365.12" y="353" width="9.71" height="13" fill="#22c55e"><title>Native_5084_ChrSetNeckSpeed (+9 more) | chr | 0x153BD8 (612 B) | C</title></rect>
 <rect x="374.89" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_508e_ChrSetClothGravity | chr | 0x153E40 (92 B) | C</title></rect>
-<rect x="376.41" y="353" width="5.78" height="13" fill="#22c55e"><title>MsAtelCameraInit (+1 more) | battle | 0x153EA0 (364 B) | C | src/game/battle/ms_153EA0.c</title></rect>
+<rect x="376.41" y="353" width="5.78" height="13" fill="#22c55e"><title>MsAtelCameraInit (+1 more) | battle | 0x153EA0 (364 B) | C | src/game/battle/ms_cam_bind.c</title></rect>
 <rect x="382.25" y="353" width="2.73" height="13" fill="#22c55e"><title>MsAtelFreeCameraID | battle | 0x154010 (172 B) | C</title></rect>
 <rect x="385.05" y="353" width="7.68" height="13" fill="#22c55e"><title>MsAtelResetMoveCameraID (+1 more) | battle | 0x1540C0 (484 B) | C</title></rect>
 <rect x="392.79" y="353" width="3.62" height="13" fill="#22c55e"><title>MsBindCamera (+1 more) | battle | 0x1542A8 (228 B) | C</title></rect>
 <rect x="396.47" y="353" width="1.21" height="13" fill="#22c55e"><title>MsBattleCameraFree | battle | 0x154390 (76 B) | C</title></rect>
-<rect x="397.74" y="353" width="5.27" height="13" fill="#22c55e"><title>MsAtelCameraRect (+1 more) | battle | 0x1543E0 (332 B) | C | src/game/battle/battle_1543E0.c</title></rect>
+<rect x="397.74" y="353" width="5.27" height="13" fill="#22c55e"><title>MsAtelCameraRect (+1 more) | battle | 0x1543E0 (332 B) | C | src/game/battle/ms_cam_cmd.c</title></rect>
 <rect x="403.07" y="353" width="2.98" height="13" fill="#22c55e"><title>Atel_CamGetRefVars | battle | 0x154530 (188 B) | C</title></rect>
 <rect x="406.12" y="353" width="4.38" height="13" fill="#22c55e"><title>MsAtelCameraPolar | battle | 0x1545F0 (276 B) | C</title></rect>
 <rect x="410.56" y="353" width="8.57" height="13" fill="#22c55e"><title>MsAtelCameraEyeAddArea (+1 more) | battle | 0x154708 (540 B) | C</title></rect>
@@ -1765,7 +1765,7 @@
 <rect x="479.50" y="353" width="3.11" height="13" fill="#22c55e"><title>Native_602e_refMove (+4 more) | battle | 0x155800 (196 B) | C</title></rect>
 <rect x="482.67" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_6033_refMovePolarAcc | battle | 0x1558C8 (36 B) | C</title></rect>
 <rect x="483.31" y="353" width="1.02" height="13" fill="#22c55e"><title>Native_6035_refSetInertia (+1 more) | battle | 0x1558F0 (64 B) | C</title></rect>
-<rect x="484.32" y="353" width="0.95" height="13" fill="#22c55e"><title>Native_6037_refResetDirVector | battle | 0x155930 (60 B) | C | src/game/battle/battle_155930.c</title></rect>
+<rect x="484.32" y="353" width="0.95" height="13" fill="#22c55e"><title>Native_6037_refResetDirVector | battle | 0x155930 (60 B) | C | src/game/battle/ms_cam_cmd_target.c</title></rect>
 <rect x="485.34" y="353" width="0.95" height="13" fill="#22c55e"><title>Native_6034_refResetMove | battle | 0x155970 (60 B) | C</title></rect>
 <rect x="486.36" y="353" width="1.71" height="13" fill="#22c55e"><title>Native_6038_refWait (+1 more) | battle | 0x1559B0 (108 B) | C</title></rect>
 <rect x="488.13" y="353" width="14.54" height="13" fill="#22c55e"><title>Native_601c_camSetDataPoint (+4 more) | battle | 0x155A20 (916 B) | C</title></rect>
@@ -1776,7 +1776,7 @@
 <rect x="516.70" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_6045_refSetBtlPolar2 | battle | 0x156128 (36 B) | C</title></rect>
 <rect x="517.33" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_604c_camSetChrPolar | battle | 0x156150 (36 B) | C</title></rect>
 <rect x="517.97" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_604d_camSetChrPolar2 | battle | 0x156178 (36 B) | C</title></rect>
-<rect x="518.60" y="353" width="6.54" height="13" fill="#22c55e"><title>Native_6065_camPriority (+3 more) | battle | 0x1561A0 (412 B) | C | src/game/battle/battle_1561A0.c</title></rect>
+<rect x="518.60" y="353" width="6.54" height="13" fill="#22c55e"><title>Native_6065_camPriority (+3 more) | battle | 0x1561A0 (412 B) | C | src/game/battle/ms_cam_cmd_screen.c</title></rect>
 <rect x="525.20" y="353" width="1.59" height="13" fill="#22c55e"><title>Native_6080_camRand (+1 more) | battle | 0x156340 (100 B) | C</title></rect>
 <rect x="526.85" y="353" width="0.95" height="13" fill="#22c55e"><title>Native_6088_camReset | battle | 0x1563A8 (60 B) | C</title></rect>
 <rect x="527.87" y="353" width="5.01" height="13" fill="#22c55e"><title>Native_604e_camScrSet (+1 more) | battle | 0x1563E8 (316 B) | C</title></rect>
@@ -1792,7 +1792,7 @@
 <rect x="555.93" y="353" width="0.83" height="13" fill="#22c55e"><title>Native_607b_camScrWait_Poll | battle | 0x156AD0 (52 B) | C</title></rect>
 <rect x="556.81" y="353" width="15.42" height="13" fill="#22c55e"><title>MsAtelCameraShake (+17 more) | battle | 0x156B08 (972 B) | C</title></rect>
 <rect x="572.30" y="353" width="7.24" height="13" fill="#22c55e"><title>Native_605e_camSetScreenShake (+6 more) | battle | 0x156ED8 (456 B) | C</title></rect>
-<rect x="579.54" y="353" width="4.89" height="13" fill="#22c55e"><title>Native_605f_refResetShake (+5 more) | battle | 0x1570A0 (308 B) | C | src/game/battle/ms_1570A0.c</title></rect>
+<rect x="579.54" y="353" width="4.89" height="13" fill="#22c55e"><title>Native_605f_refResetShake (+5 more) | battle | 0x1570A0 (308 B) | C | src/game/battle/ms_cam_cmd_spline.c</title></rect>
 <rect x="584.49" y="353" width="5.90" height="13" fill="#22c55e"><title>Native_6064_camWaitScreenShake_Poll (+2 more) | battle | 0x1571D8 (372 B) | C</title></rect>
 <rect x="590.46" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_6046_camSetSpline | battle | 0x157350 (28 B) | C</title></rect>
 <rect x="590.96" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_6047_refSetSpline | battle | 0x157370 (28 B) | C</title></rect>
@@ -2796,7 +2796,7 @@
 <rect x="460.58" y="428" width="6.92" height="13" fill="#22c55e"><title>rcfxWindCalc | rc | 0x1A5358 (436 B) | C | src/game/rc/fx/rcfxGravity.c</title></rect>
 <rect x="467.57" y="428" width="2.35" height="13" fill="#22c55e"><title>rcfxGravityNew (+2 more) | rc | 0x1A5510 (148 B) | C</title></rect>
 <rect x="469.98" y="428" width="5.33" height="13" fill="#22c55e"><title>rcfxGravityCalc (+4 more) | rc | 0x1A55A8 (336 B) | C | src/game/rc/fx/rcfxDamp.c</title></rect>
-<rect x="475.31" y="428" width="0.80" height="13" fill="#22c55e"><title>MsScreenInit | battle | 0x1A56F8 (20 B) | C | src/game/battle/ms_1A56F8.c</title></rect>
+<rect x="475.31" y="428" width="0.80" height="13" fill="#22c55e"><title>MsScreenInit | battle | 0x1A56F8 (20 B) | C | src/game/battle/ms_camera.c</title></rect>
 <rect x="475.69" y="428" width="12.12" height="13" fill="#22c55e"><title>MsCameraInit | battle | 0x1A5710 (764 B) | C</title></rect>
 <rect x="487.88" y="428" width="33.20" height="13" fill="#22c55e"><title>MsCameraProcess | battle | 0x1A5A10 (2,092 B) | C</title></rect>
 <rect x="521.14" y="428" width="20.12" height="13" fill="#22c55e"><title>MsNearRag (+4 more) | battle | 0x1A6240 (1,268 B) | C</title></rect>
@@ -2857,7 +2857,7 @@
 <rect x="838.65" y="428" width="24.31" height="13" fill="#22c55e"><title>MsCamSetBtl (+1 more) | battle | 0x1AB068 (1,532 B) | C</title></rect>
 <rect x="863.03" y="428" width="38.28" height="13" fill="#22c55e"><title>MsScreenShake (+2 more) | battle | 0x1AB668 (2,412 B) | C</title></rect>
 <rect x="901.37" y="428" width="3.49" height="13" fill="#22c55e"><title>MsCameraResetShake (+1 more) | battle | 0x1ABFD8 (220 B) | C</title></rect>
-<rect x="904.92" y="428" width="1.71" height="13" fill="#22c55e"><title>MsCameraCheckShake | battle | 0x1AC0B8 (108 B) | C | src/game/battle/ms_1AC0B8.c</title></rect>
+<rect x="904.92" y="428" width="1.71" height="13" fill="#22c55e"><title>MsCameraCheckShake | battle | 0x1AC0B8 (108 B) | C | src/game/battle/ms_vector.c</title></rect>
 <rect x="906.70" y="428" width="1.46" height="13" fill="#22c55e"><title>MsScreenCheckShake | battle | 0x1AC128 (92 B) | C</title></rect>
 <rect x="908.22" y="428" width="1.84" height="13" fill="#22c55e"><title>MsMulMatrix | battle | 0x1AC188 (116 B) | C</title></rect>
 <rect x="910.12" y="428" width="0.80" height="13" fill="#22c55e"><title>MsApplyMatrix | battle | 0x1AC200 (44 B) | C</title></rect>
@@ -2874,7 +2874,7 @@
 <rect x="959.26" y="428" width="3.87" height="13" fill="#22c55e"><title>MsRandMize (+2 more) | battle | 0x1ACE18 (244 B) | C</title></rect>
 <rect x="963.19" y="428" width="1.33" height="13" fill="#22c55e"><title>MsRndClock | battle | 0x1ACF10 (84 B) | C</title></rect>
 <rect x="964.59" y="428" width="1.71" height="13" fill="#22c55e"><title>brnd (+1 more) | battle | 0x1ACF68 (108 B) | C</title></rect>
-<rect x="966.37" y="428" width="0.80" height="13" fill="#22c55e"><title>MsBattleMemInit | battle | 0x1ACFD8 (44 B) | C | src/game/battle/ms_1ACFD8.c</title></rect>
+<rect x="966.37" y="428" width="0.80" height="13" fill="#22c55e"><title>MsBattleMemInit | battle | 0x1ACFD8 (44 B) | C | src/game/battle/ms_battle.c</title></rect>
 <rect x="967.13" y="428" width="4.89" height="13" fill="#22c55e"><title>MsSetCountryName | battle | 0x1AD008 (308 B) | C</title></rect>
 <rect x="972.08" y="428" width="3.62" height="13" fill="#22c55e"><title>MsDebugInfoRead | battle | 0x1AD140 (228 B) | C</title></rect>
 <rect x="975.76" y="428" width="31.80" height="13" fill="#22c55e"><title>MsEnvInit (+3 more) | battle | 0x1AD228 (2,004 B) | C</title></rect>
@@ -2901,7 +2901,7 @@
 <rect x="1122.52" y="428" width="12.12" height="13" fill="#22c55e"><title>Kernel_LoadTables | battle | 0x1AF648 (764 B) | C</title></rect>
 <rect x="1134.71" y="428" width="1.08" height="13" fill="#22c55e"><title>MsBattlePreloadMenuText | battle | 0x1AF948 (68 B) | C</title></rect>
 <rect x="1135.85" y="428" width="1.33" height="13" fill="#22c55e"><title>MsBtlScriptRecordShift | battle | 0x1AF990 (84 B) | C</title></rect>
-<rect x="1137.24" y="428" width="0.83" height="13" fill="#22c55e"><title>MsSetNoEffectLoad (+1 more) | battle | 0x1AF9E8 (52 B) | C | src/game/battle/ms_1AF9E8.c</title></rect>
+<rect x="1137.24" y="428" width="0.83" height="13" fill="#22c55e"><title>MsSetNoEffectLoad (+1 more) | battle | 0x1AF9E8 (52 B) | C | src/game/battle/ms_load.c</title></rect>
 <rect x="1138.13" y="428" width="2.09" height="13" fill="#22c55e"><title>MsDebugFill (+1 more) | battle | 0x1AFA20 (132 B) | C</title></rect>
 <rect x="1140.29" y="428" width="21.71" height="13" fill="#22c55e"><title>MsBtlReadManage | battle | 0x1AFAA8 (1,368 B) | C</title></rect>
 <rect x="122.00" y="443" width="10.35" height="13" fill="#22c55e"><title>MsBtlReadManage (+2 more) | battle | 0x1B0000 (652 B) | C</title></rect>
@@ -2915,7 +2915,7 @@
 <rect x="171.00" y="443" width="20.25" height="13" fill="#22c55e"><title>MsBtlReadPlayerProcess (+4 more) | battle | 0x1B0C10 (1,276 B) | C</title></rect>
 <rect x="191.32" y="443" width="11.11" height="13" fill="#22c55e"><title>MsBtlReadCueManage | battle | 0x1B1110 (700 B) | C</title></rect>
 <rect x="202.49" y="443" width="8.00" height="13" fill="#22c55e"><title>MsBtlReadCueRegist (+3 more) | battle | 0x1B13D0 (504 B) | C</title></rect>
-<rect x="210.49" y="443" width="1.59" height="13" fill="#22c55e"><title>MsAtelRegistInit | battle | 0x1B15C8 (100 B) | C | src/game/battle/ms_1B15C8.c</title></rect>
+<rect x="210.49" y="443" width="1.59" height="13" fill="#22c55e"><title>MsAtelRegistInit | battle | 0x1B15C8 (100 B) | C | src/game/battle/ms_atel.c</title></rect>
 <rect x="212.14" y="443" width="12.89" height="13" fill="#22c55e"><title>MsAtelRegistFree (+2 more) | battle | 0x1B1630 (812 B) | C</title></rect>
 <rect x="225.09" y="443" width="2.86" height="13" fill="#22c55e"><title>MsAtelUpdate0 | battle | 0x1B1960 (180 B) | C</title></rect>
 <rect x="228.01" y="443" width="2.60" height="13" fill="#22c55e"><title>MsAtelUpdate1 | battle | 0x1B1A18 (164 B) | C</title></rect>
@@ -2935,7 +2935,7 @@
 <rect x="307.99" y="443" width="11.36" height="13" fill="#22c55e"><title>MsGetVoiceEventFlag (+2 more) | battle | 0x1B2DC8 (716 B) | C</title></rect>
 <rect x="319.41" y="443" width="3.11" height="13" fill="#22c55e"><title>MsAtelActorWorkInit (+1 more) | battle | 0x1B3098 (196 B) | C</title></rect>
 <rect x="322.59" y="443" width="8.76" height="13" fill="#22c55e"><title>MsAtelCameraPriority (+4 more) | battle | 0x1B3160 (552 B) | C</title></rect>
-<rect x="331.35" y="443" width="1.08" height="13" fill="#22c55e"><title>MsBtlListInit | battle | 0x1B3388 (68 B) | C | src/game/battle/ms_1B3388.c</title></rect>
+<rect x="331.35" y="443" width="1.08" height="13" fill="#22c55e"><title>MsBtlListInit | battle | 0x1B3388 (68 B) | C | src/game/battle/ms_formation.c</title></rect>
 <rect x="332.49" y="443" width="1.08" height="13" fill="#22c55e"><title>MsBtlListField | battle | 0x1B33D0 (68 B) | C</title></rect>
 <rect x="333.63" y="443" width="0.80" height="13" fill="#22c55e"><title>MsBtlListEncount | battle | 0x1B3418 (44 B) | C</title></rect>
 <rect x="334.39" y="443" width="5.65" height="13" fill="#22c55e"><title>MsBtlListGroup (+1 more) | battle | 0x1B3448 (356 B) | C</title></rect>
@@ -2946,7 +2946,7 @@
 <rect x="362.70" y="443" width="0.95" height="13" fill="#22c55e"><title>MsPopBtlPosAll | battle | 0x1B3B40 (60 B) | C</title></rect>
 <rect x="363.72" y="443" width="0.80" height="13" fill="#22c55e"><title>MsPopBtlPos | battle | 0x1B3B80 (28 B) | C</title></rect>
 <rect x="364.23" y="443" width="21.84" height="13" fill="#22c55e"><title>MsGetSummonerPos (+1 more) | battle | 0x1B3BA0 (1,376 B) | C</title></rect>
-<rect x="386.06" y="443" width="0.80" height="13" fill="#22c55e"><title>MsBtlChrInitMem | battle | 0x1B4100 (28 B) | C | src/game/battle/ms_1B4100.c</title></rect>
+<rect x="386.06" y="443" width="0.80" height="13" fill="#22c55e"><title>MsBtlChrInitMem | battle | 0x1B4100 (28 B) | C | src/game/battle/ms_chr.c</title></rect>
 <rect x="386.57" y="443" width="1.97" height="13" fill="#22c55e"><title>MsBtlChrGetMem (+1 more) | battle | 0x1B4120 (124 B) | C</title></rect>
 <rect x="388.60" y="443" width="3.62" height="13" fill="#22c55e"><title>MsBtlChrFreeMem (+2 more) | battle | 0x1B41A0 (228 B) | C</title></rect>
 <rect x="392.28" y="443" width="1.33" height="13" fill="#22c55e"><title>MsGetChr | battle | 0x1B4288 (84 B) | C</title></rect>
@@ -2964,7 +2964,7 @@
 <rect x="444.46" y="443" width="4.63" height="13" fill="#22c55e"><title>MsAttachWeapon | battle | 0x1B4F60 (292 B) | C</title></rect>
 <rect x="449.16" y="443" width="7.30" height="13" fill="#22c55e"><title>MsDetachWeapon (+2 more) | battle | 0x1B5088 (460 B) | C</title></rect>
 <rect x="456.52" y="443" width="0.95" height="13" fill="#22c55e"><title>MsGetChrFormation | battle | 0x1B5258 (60 B) | C</title></rect>
-<rect x="457.54" y="443" width="1.33" height="13" fill="#22c55e"><title>MsSetChrFormation | battle | 0x1B5298 (84 B) | C | src/game/battle/ms_1B5298.c</title></rect>
+<rect x="457.54" y="443" width="1.33" height="13" fill="#22c55e"><title>MsSetChrFormation | battle | 0x1B5298 (84 B) | C | src/game/battle/ms_chr_visible.c</title></rect>
 <rect x="458.93" y="443" width="1.21" height="13" fill="#22c55e"><title>MsSetChrMoveFlag | battle | 0x1B52F0 (76 B) | C</title></rect>
 <rect x="460.20" y="443" width="0.95" height="13" fill="#22c55e"><title>MsGetChrDist | battle | 0x1B5340 (60 B) | C</title></rect>
 <rect x="461.22" y="443" width="1.97" height="13" fill="#22c55e"><title>MsGetChrGroup (+1 more) | battle | 0x1B5380 (124 B) | C</title></rect>
@@ -2984,7 +2984,7 @@
 <rect x="500.07" y="443" width="4.76" height="13" fill="#22c55e"><title>MsReturnCameraVisible (+1 more) | battle | 0x1B5D10 (300 B) | C</title></rect>
 <rect x="504.89" y="443" width="9.71" height="13" fill="#22c55e"><title>MsSetChrTransparentVisible (+1 more) | battle | 0x1B5E40 (612 B) | C</title></rect>
 <rect x="514.67" y="443" width="12.38" height="13" fill="#22c55e"><title>MsSetAllBodyHit (+6 more) | battle | 0x1B60A8 (780 B) | C</title></rect>
-<rect x="527.11" y="443" width="1.33" height="13" fill="#22c55e"><title>MsGetChrHeight | battle | 0x1B63B8 (84 B) | C | src/game/battle/ms_1B63B8.c</title></rect>
+<rect x="527.11" y="443" width="1.33" height="13" fill="#22c55e"><title>MsGetChrHeight | battle | 0x1B63B8 (84 B) | C | src/game/battle/ms_chr_pos.c</title></rect>
 <rect x="528.50" y="443" width="2.48" height="13" fill="#22c55e"><title>MsGetChrWidth (+1 more) | battle | 0x1B6410 (156 B) | C</title></rect>
 <rect x="531.04" y="443" width="1.33" height="13" fill="#22c55e"><title>MsGetChrCamHeight | battle | 0x1B64B0 (84 B) | C</title></rect>
 <rect x="532.44" y="443" width="2.22" height="13" fill="#22c55e"><title>MsGetChrStatDeath (+1 more) | battle | 0x1B6508 (140 B) | C</title></rect>
@@ -3003,7 +3003,7 @@
 <rect x="577.63" y="443" width="5.27" height="13" fill="#22c55e"><title>MsGetChrLimitBarFlag | battle | 0x1B7028 (332 B) | C</title></rect>
 <rect x="582.97" y="443" width="4.63" height="13" fill="#22c55e"><title>MsSetChrDirTarget | battle | 0x1B7178 (292 B) | C</title></rect>
 <rect x="587.66" y="443" width="1.21" height="13" fill="#22c55e"><title>MsSetChrDirLeave | battle | 0x1B72A0 (76 B) | C</title></rect>
-<rect x="588.93" y="443" width="3.36" height="13" fill="#22c55e"><title>MsGetChrBtlPos | battle | 0x1B72F0 (212 B) | C | src/game/battle/ms_1B72F0.c</title></rect>
+<rect x="588.93" y="443" width="3.36" height="13" fill="#22c55e"><title>MsGetChrBtlPos | battle | 0x1B72F0 (212 B) | C | src/game/battle/ms_target.c</title></rect>
 <rect x="592.36" y="443" width="3.24" height="13" fill="#22c55e"><title>MsGetChrBtlPosHeight (+1 more) | battle | 0x1B73C8 (204 B) | C</title></rect>
 <rect x="595.66" y="443" width="2.48" height="13" fill="#22c55e"><title>MsSetBtlChrWeight (+1 more) | battle | 0x1B7498 (156 B) | C</title></rect>
 <rect x="598.20" y="443" width="3.36" height="13" fill="#22c55e"><title>MsGetChrEscapePos (+1 more) | battle | 0x1B7538 (212 B) | C</title></rect>
@@ -3022,7 +3022,7 @@
 <rect x="668.15" y="443" width="1.59" height="13" fill="#22c55e"><title>MsSetChrTargetDir | battle | 0x1B8670 (100 B) | C</title></rect>
 <rect x="669.80" y="443" width="1.08" height="13" fill="#22c55e"><title>MsSetChrTargetDirFlagAll | battle | 0x1B86D8 (68 B) | C</title></rect>
 <rect x="670.95" y="443" width="10.98" height="13" fill="#22c55e"><title>func_001B8720 (+4 more) | battle | 0x1B8720 (692 B) | C</title></rect>
-<rect x="681.99" y="443" width="4.51" height="13" fill="#22c55e"><title>MsGetChrBetweenDist (+1 more) | battle | 0x1B89D8 (284 B) | C | src/game/battle/ms_1B89D8.c</title></rect>
+<rect x="681.99" y="443" width="4.51" height="13" fill="#22c55e"><title>MsGetChrBetweenDist (+1 more) | battle | 0x1B89D8 (284 B) | C | src/game/battle/ms_chr_init.c</title></rect>
 <rect x="686.56" y="443" width="0.80" height="13" fill="#22c55e"><title>MsGetExcelDataNum | battle | 0x1B8AF8 (36 B) | C</title></rect>
 <rect x="687.20" y="443" width="0.80" height="13" fill="#22c55e"><title>MsBtlInitItemMem | battle | 0x1B8B20 (20 B) | C</title></rect>
 <rect x="687.58" y="443" width="2.22" height="13" fill="#22c55e"><title>MsBtlGetItemMem | battle | 0x1B8B38 (140 B) | C</title></rect>
@@ -3038,13 +3038,13 @@
 <rect x="743.05" y="443" width="30.15" height="13" fill="#22c55e"><title>MsSetRamChr | battle | 0x1B98E0 (1,900 B) | C</title></rect>
 <rect x="773.27" y="443" width="27.61" height="13" fill="#22c55e"><title>MsSetRamChrAbility | battle | 0x1BA050 (1,740 B) | C</title></rect>
 <rect x="800.95" y="443" width="2.73" height="13" fill="#22c55e"><title>MsBuildGearList | battle | 0x1BA720 (172 B) | C</title></rect>
-<rect x="803.74" y="443" width="24.44" height="13" fill="#22c55e"><title>MsSetRamChrParam (+1 more) | battle | 0x1BA7D0 (1,540 B) | C | src/game/battle/ms_1BA7D0.c</title></rect>
+<rect x="803.74" y="443" width="24.44" height="13" fill="#22c55e"><title>MsSetRamChrParam (+1 more) | battle | 0x1BA7D0 (1,540 B) | C | src/game/battle/ms_chr_param.c</title></rect>
 <rect x="828.24" y="443" width="2.73" height="13" fill="#22c55e"><title>MsAdvanceCTBlistChr | battle | 0x1BADD8 (172 B) | C</title></rect>
 <rect x="831.03" y="443" width="12.25" height="13" fill="#22c55e"><title>MsGetCTBlist (+1 more) | battle | 0x1BAE88 (772 B) | C</title></rect>
 <rect x="843.35" y="443" width="1.33" height="13" fill="#22c55e"><title>MsGetRamChrName | battle | 0x1BB190 (84 B) | C</title></rect>
 <rect x="844.74" y="443" width="4.25" height="13" fill="#22c55e"><title>MsGetRamChrNameSize (+8 more) | battle | 0x1BB1E8 (268 B) | C</title></rect>
 <rect x="849.06" y="443" width="2.16" height="13" fill="#22c55e"><title>MsGetRamChrFemale (+3 more) | battle | 0x1BB2F8 (136 B) | C</title></rect>
-<rect x="851.22" y="443" width="7.68" height="13" fill="#22c55e"><title>MsGetDamagePoint (+1 more) | battle | 0x1BB380 (484 B) | C | src/game/battle/ms_1BB380.c</title></rect>
+<rect x="851.22" y="443" width="7.68" height="13" fill="#22c55e"><title>MsGetDamagePoint (+1 more) | battle | 0x1BB380 (484 B) | C | src/game/battle/ms_damage_info.c</title></rect>
 <rect x="858.96" y="443" width="26.09" height="13" fill="#22c55e"><title>MsMergeDamage (+2 more) | battle | 0x1BB568 (1,644 B) | C</title></rect>
 <rect x="885.12" y="443" width="18.98" height="13" fill="#22c55e"><title>MsGetDamageResult (+4 more) | battle | 0x1BBBD8 (1,196 B) | C</title></rect>
 <rect x="904.16" y="443" width="3.24" height="13" fill="#22c55e"><title>MsResetAutoStatus | battle | 0x1BC088 (204 B) | C</title></rect>
@@ -3052,7 +3052,7 @@
 <rect x="908.35" y="443" width="2.86" height="13" fill="#22c55e"><title>MsGetRamChrIconType (+3 more) | battle | 0x1BC190 (180 B) | C</title></rect>
 <rect x="911.27" y="443" width="4.89" height="13" fill="#22c55e"><title>MsGetRomPlyCommand (+6 more) | battle | 0x1BC248 (308 B) | C</title></rect>
 <rect x="916.22" y="443" width="3.05" height="13" fill="#22c55e"><title>MsGetRomSummonGrow (+1 more) | battle | 0x1BC380 (192 B) | C</title></rect>
-<rect x="919.27" y="443" width="30.02" height="13" fill="#22c55e"><title>MsSetSaveStartGame | battle | 0x1BC440 (1,892 B) | C | src/game/battle/ms_1BC440.c</title></rect>
+<rect x="919.27" y="443" width="30.02" height="13" fill="#22c55e"><title>MsSetSaveStartGame | battle | 0x1BC440 (1,892 B) | C | src/game/battle/ms_save.c</title></rect>
 <rect x="949.35" y="443" width="2.60" height="13" fill="#22c55e"><title>MsDebugFullMember (+1 more) | battle | 0x1BCBA8 (164 B) | C</title></rect>
 <rect x="952.02" y="443" width="10.09" height="13" fill="#22c55e"><title>MsDebugFullSummon (+2 more) | battle | 0x1BCC50 (636 B) | C</title></rect>
 <rect x="962.18" y="443" width="5.01" height="13" fill="#22c55e"><title>MsDebugAllItemsOne (+3 more) | battle | 0x1BCED0 (316 B) | C</title></rect>
@@ -3098,7 +3098,7 @@
 <rect x="1124.42" y="443" width="3.87" height="13" fill="#22c55e"><title>MsSaveAddInfoData | battle | 0x1BF6C0 (244 B) | C</title></rect>
 <rect x="1128.36" y="443" width="3.24" height="13" fill="#22c55e"><title>MsGetSaveCommandMenuPanel | battle | 0x1BF7B8 (204 B) | C</title></rect>
 <rect x="1131.66" y="443" width="3.75" height="13" fill="#22c55e"><title>MsSetSaveCommandMenuPanel | battle | 0x1BF888 (236 B) | C</title></rect>
-<rect x="1135.47" y="443" width="3.75" height="13" fill="#22c55e"><title>MsSetSaveCommandUse (+1 more) | battle | 0x1BF978 (236 B) | C | src/game/battle/ms_1BF978.c</title></rect>
+<rect x="1135.47" y="443" width="3.75" height="13" fill="#22c55e"><title>MsSetSaveCommandUse (+1 more) | battle | 0x1BF978 (236 B) | C | src/game/battle/ms_inventory.c</title></rect>
 <rect x="1139.28" y="443" width="1.59" height="13" fill="#22c55e"><title>MsAddLoveParam (+1 more) | battle | 0x1BFA68 (100 B) | C</title></rect>
 <rect x="1140.93" y="443" width="0.95" height="13" fill="#22c55e"><title>MsSetItemCheck | battle | 0x1BFAD0 (60 B) | C</title></rect>
 <rect x="1141.94" y="443" width="0.80" height="13" fill="#22c55e"><title>MsSaveItemNumBuffer | battle | 0x1BFB10 (28 B) | C</title></rect>
@@ -3112,12 +3112,12 @@
 <rect x="128.98" y="458" width="15.68" height="13" fill="#22c55e"><title>MsInitSaveWeaponEquipFlag (+3 more) | battle | 0x1C01B8 (988 B) | C</title></rect>
 <rect x="144.72" y="458" width="3.62" height="13" fill="#22c55e"><title>MsAddEquipment (+1 more) | battle | 0x1C0598 (228 B) | C</title></rect>
 <rect x="148.41" y="458" width="2.54" height="13" fill="#22c55e"><title>MsCalcLevelAP (+2 more) | battle | 0x1C0680 (160 B) | C</title></rect>
-<rect x="150.95" y="458" width="2.60" height="13" fill="#22c55e"><title>MsGetFirstAttack | battle | 0x1C0720 (164 B) | C | src/game/battle/ms_1C0720.c</title></rect>
+<rect x="150.95" y="458" width="2.60" height="13" fill="#22c55e"><title>MsGetFirstAttack | battle | 0x1C0720 (164 B) | C | src/game/battle/ms_ctb.c</title></rect>
 <rect x="153.61" y="458" width="11.74" height="13" fill="#22c55e"><title>MsSetFirstCTB (+1 more) | battle | 0x1C07C8 (740 B) | C</title></rect>
 <rect x="165.42" y="458" width="0.95" height="13" fill="#22c55e"><title>MsAdjustCTB | battle | 0x1C0AB0 (60 B) | C</title></rect>
 <rect x="166.43" y="458" width="1.08" height="13" fill="#22c55e"><title>MsCalcWeakLevel | battle | 0x1C0AF0 (68 B) | C</title></rect>
 <rect x="167.58" y="458" width="5.59" height="13" fill="#22c55e"><title>MsSetChrWeak (+1 more) | battle | 0x1C0B38 (352 B) | C</title></rect>
-<rect x="173.16" y="458" width="4.13" height="13" fill="#22c55e"><title>MsAllocDamageSlot (+1 more) | battle | 0x1C0C98 (260 B) | C | src/game/battle/ms_1C0C98.c</title></rect>
+<rect x="173.16" y="458" width="4.13" height="13" fill="#22c55e"><title>MsAllocDamageSlot (+1 more) | battle | 0x1C0C98 (260 B) | C | src/game/battle/ms_damage_calc.c</title></rect>
 <rect x="177.35" y="458" width="15.93" height="13" fill="#22c55e"><title>MsCalcCommand | battle | 0x1C0DA0 (1,004 B) | C</title></rect>
 <rect x="193.35" y="458" width="7.43" height="13" fill="#22c55e"><title>MsCalcDamage | battle | 0x1C1190 (468 B) | C</title></rect>
 <rect x="200.84" y="458" width="6.16" height="13" fill="#22c55e"><title>MsGetGuardChr | battle | 0x1C1368 (388 B) | C</title></rect>
@@ -3145,7 +3145,7 @@
 <rect x="489.66" y="458" width="2.22" height="13" fill="#22c55e"><title>MsResetAvoidFlag | battle | 0x1C5A80 (140 B) | C</title></rect>
 <rect x="491.94" y="458" width="13.39" height="13" fill="#22c55e"><title>DmgCalc_ResultType | battle | 0x1C5B10 (844 B) | C</title></rect>
 <rect x="505.40" y="458" width="0.80" height="13" fill="#22c55e"><title>DmgCalc_HitKind | battle | 0x1C5E60 (48 B) | C</title></rect>
-<rect x="506.16" y="458" width="7.05" height="13" fill="#22c55e"><title>MsSetDamage | battle | 0x1C5E90 (444 B) | C | src/game/battle/ms_1C5E90.c</title></rect>
+<rect x="506.16" y="458" width="7.05" height="13" fill="#22c55e"><title>MsSetDamage | battle | 0x1C5E90 (444 B) | C | src/game/battle/ms_damage_apply.c</title></rect>
 <rect x="513.27" y="458" width="33.07" height="13" fill="#22c55e"><title>AfterDamageProcess | battle | 0x1C6050 (2,084 B) | C</title></rect>
 <rect x="546.40" y="458" width="1.97" height="13" fill="#22c55e"><title>MsCheckHitPending | battle | 0x1C6878 (124 B) | C</title></rect>
 <rect x="548.44" y="458" width="30.79" height="13" fill="#22c55e"><title>MsResetChrPos (+4 more) | battle | 0x1C68F8 (1,940 B) | C</title></rect>
@@ -3171,7 +3171,7 @@
 <rect x="669.04" y="458" width="8.82" height="13" fill="#22c55e"><title>MsAutoInsertCommand (+2 more) | battle | 0x1C86A8 (556 B) | C</title></rect>
 <rect x="677.93" y="458" width="13.77" height="13" fill="#22c55e"><title>MsAutoCureProcess (+1 more) | battle | 0x1C88D8 (868 B) | C</title></rect>
 <rect x="691.77" y="458" width="1.02" height="13" fill="#22c55e"><title>MsAutoRelifeProcess | battle | 0x1C8C40 (64 B) | C</title></rect>
-<rect x="692.78" y="458" width="17.20" height="13" fill="#22c55e"><title>MsBattleProcess | battle | 0x1C8C80 (1,084 B) | C | src/game/battle/ms_1C8C80.c</title></rect>
+<rect x="692.78" y="458" width="17.20" height="13" fill="#22c55e"><title>MsBattleProcess | battle | 0x1C8C80 (1,084 B) | C | src/game/battle/ms_battle_loop.c</title></rect>
 <rect x="710.05" y="458" width="1.84" height="13" fill="#22c55e"><title>MsBattleCanProgress | battle | 0x1C90C0 (116 B) | C</title></rect>
 <rect x="711.95" y="458" width="5.01" height="13" fill="#22c55e"><title>MsCheckSoftResetOk (+1 more) | battle | 0x1C9138 (316 B) | C</title></rect>
 <rect x="717.03" y="458" width="1.97" height="13" fill="#22c55e"><title>MsCheckChrBtlPosAll | battle | 0x1C9278 (124 B) | C</title></rect>
@@ -3189,7 +3189,7 @@
 <rect x="948.72" y="458" width="0.80" height="13" fill="#22c55e"><title>MsStructClear | battle | 0x1CCB80 (44 B) | C</title></rect>
 <rect x="949.48" y="458" width="0.95" height="13" fill="#22c55e"><title>MsStructFill | battle | 0x1CCBB0 (60 B) | C</title></rect>
 <rect x="950.50" y="458" width="0.80" height="13" fill="#22c55e"><title>MsBattleError | battle | 0x1CCBF0 (28 B) | C</title></rect>
-<rect x="951.00" y="458" width="0.80" height="13" fill="#22c55e"><title>MsGetEffID (+1 more) | battle | 0x1CCC10 (44 B) | C | src/game/battle/ms_1CCC10.c</title></rect>
+<rect x="951.00" y="458" width="0.80" height="13" fill="#22c55e"><title>MsGetEffID (+1 more) | battle | 0x1CCC10 (44 B) | C | src/game/battle/ms_effect.c</title></rect>
 <rect x="951.77" y="458" width="1.97" height="13" fill="#22c55e"><title>MsEffectEnvFree (+1 more) | battle | 0x1CCC40 (124 B) | C</title></rect>
 <rect x="953.80" y="458" width="2.98" height="13" fill="#22c55e"><title>MsEffectWeaponFree (+2 more) | battle | 0x1CCCC0 (188 B) | C</title></rect>
 <rect x="956.84" y="458" width="34.09" height="13" fill="#22c55e"><title>MsEffectRead (+3 more) | battle | 0x1CCD80 (2,148 B) | C</title></rect>
@@ -3207,7 +3207,7 @@
 <rect x="1056.88" y="458" width="3.36" height="13" fill="#22c55e"><title>MsEventEffectRead | battle | 0x1CE620 (212 B) | C</title></rect>
 <rect x="1060.31" y="458" width="4.13" height="13" fill="#22c55e"><title>MsEventEffectProcess (+2 more) | battle | 0x1CE6F8 (260 B) | C</title></rect>
 <rect x="1064.50" y="458" width="3.55" height="13" fill="#22c55e"><title>MsEventEffectStart (+1 more) | battle | 0x1CE800 (224 B) | C</title></rect>
-<rect x="1068.05" y="458" width="0.80" height="13" fill="#22c55e"><title>MsEffectGetLastMagicNum | battle | 0x1CE8E0 (12 B) | C | src/game/battle/ms_1CE8E0.c</title></rect>
+<rect x="1068.05" y="458" width="0.80" height="13" fill="#22c55e"><title>MsEffectGetLastMagicNum | battle | 0x1CE8E0 (12 B) | C | src/game/battle/ms_effect_common.c</title></rect>
 <rect x="1068.31" y="458" width="0.80" height="13" fill="#22c55e"><title>MsEffectGetLastMagicNum2 | battle | 0x1CE8F0 (44 B) | C</title></rect>
 <rect x="1069.07" y="458" width="1.21" height="13" fill="#22c55e"><title>MsEffectGetTargetFlag (+2 more) | battle | 0x1CE920 (76 B) | C</title></rect>
 <rect x="1070.34" y="458" width="0.83" height="13" fill="#22c55e"><title>MsEffectCameraClearHandles | battle | 0x1CE970 (52 B) | C</title></rect>
@@ -3235,7 +3235,7 @@
 <rect x="1152.61" y="458" width="4.25" height="13" fill="#22c55e"><title>MsResetWeaponEffectAttribute (+2 more) | battle | 0x1CFDB0 (268 B) | C</title></rect>
 <rect x="1156.92" y="458" width="5.08" height="13" fill="#22c55e"><title>MsEffectSetGuard (+1 more) | battle | 0x1CFEC0 (320 B) | C</title></rect>
 <rect x="122.00" y="473" width="3.36" height="13" fill="#22c55e"><title>MsDeathEffectStart (+1 more) | battle | 0x1D0000 (212 B) | C</title></rect>
-<rect x="125.43" y="473" width="51.73" height="13" fill="#22c55e"><title>MsParseCommand (+1 more) | battle | 0x1D00D8 (3,260 B) | C | src/game/battle/ms_1D00D8.c</title></rect>
+<rect x="125.43" y="473" width="51.73" height="13" fill="#22c55e"><title>MsParseCommand (+1 more) | battle | 0x1D00D8 (3,260 B) | C | src/game/battle/ms_command.c</title></rect>
 <rect x="177.22" y="473" width="1.08" height="13" fill="#22c55e"><title>MsCheckChrNear | battle | 0x1D0D98 (68 B) | C</title></rect>
 <rect x="178.37" y="473" width="16.06" height="13" fill="#22c55e"><title>MsCheckMegas (+1 more) | battle | 0x1D0DE0 (1,012 B) | C</title></rect>
 <rect x="194.49" y="473" width="6.41" height="13" fill="#22c55e"><title>MsExchangeSummon | battle | 0x1D11D8 (404 B) | C</title></rect>
@@ -3251,12 +3251,12 @@
 <rect x="250.35" y="473" width="0.80" height="13" fill="#22c55e"><title>MsComBufInit | battle | 0x1D1F98 (12 B) | C</title></rect>
 <rect x="250.60" y="473" width="1.21" height="13" fill="#22c55e"><title>MsComBufAdd | battle | 0x1D1FA8 (76 B) | C</title></rect>
 <rect x="251.87" y="473" width="5.97" height="13" fill="#22c55e"><title>MsGetMagicEffNum | battle | 0x1D1FF8 (376 B) | C</title></rect>
-<rect x="257.84" y="473" width="6.03" height="13" fill="#22c55e"><title>MsCheckMotionPosEnable (+2 more) | battle | 0x1D2170 (380 B) | C | src/game/battle/ms_1D2170.c</title></rect>
+<rect x="257.84" y="473" width="6.03" height="13" fill="#22c55e"><title>MsCheckMotionPosEnable (+2 more) | battle | 0x1D2170 (380 B) | C | src/game/battle/ms_motion.c</title></rect>
 <rect x="263.93" y="473" width="4.76" height="13" fill="#22c55e"><title>MsMotionProcess | battle | 0x1D22F0 (300 B) | C</title></rect>
 <rect x="268.76" y="473" width="5.65" height="13" fill="#22c55e"><title>MsCheckChrTouch | battle | 0x1D2420 (356 B) | C</title></rect>
 <rect x="274.47" y="473" width="1.33" height="13" fill="#22c55e"><title>MsSetBtlPosReset | battle | 0x1D2588 (84 B) | C</title></rect>
 <rect x="275.87" y="473" width="7.55" height="13" fill="#22c55e"><title>MsMoveChr (+2 more) | battle | 0x1D25E0 (476 B) | C</title></rect>
-<rect x="283.48" y="473" width="46.91" height="13" fill="#22c55e"><title>MsCheckStartEffect (+3 more) | battle | 0x1D27C0 (2,956 B) | C | src/game/battle/ms_1D27C0.c</title></rect>
+<rect x="283.48" y="473" width="46.91" height="13" fill="#22c55e"><title>MsCheckStartEffect (+3 more) | battle | 0x1D27C0 (2,956 B) | C | src/game/battle/ms_move.c</title></rect>
 <rect x="330.46" y="473" width="28.88" height="13" fill="#22c55e"><title>MsDirTurn (+5 more) | battle | 0x1D3350 (1,820 B) | C</title></rect>
 <rect x="359.40" y="473" width="1.08" height="13" fill="#22c55e"><title>MsGetMotionNum (+1 more) | battle | 0x1D3A70 (68 B) | C</title></rect>
 <rect x="360.54" y="473" width="0.80" height="13" fill="#22c55e"><title>MsSetMotionAttackWait | battle | 0x1D3AB8 (36 B) | C</title></rect>
@@ -3267,7 +3267,7 @@
 <rect x="397.49" y="473" width="7.30" height="13" fill="#22c55e"><title>MsMoveSplineRegist (+2 more) | battle | 0x1D43D0 (460 B) | C</title></rect>
 <rect x="404.85" y="473" width="9.58" height="13" fill="#22c55e"><title>MsSetChrHeight (+1 more) | battle | 0x1D45A0 (604 B) | C</title></rect>
 <rect x="414.50" y="473" width="3.24" height="13" fill="#22c55e"><title>MsGetChrMoveFrameRest (+1 more) | battle | 0x1D4800 (204 B) | C</title></rect>
-<rect x="417.80" y="473" width="0.80" height="13" fill="#22c55e"><title>msMoveReset | battle | 0x1D48D0 (20 B) | C | src/game/battle/ms_1D48D0.c</title></rect>
+<rect x="417.80" y="473" width="0.80" height="13" fill="#22c55e"><title>msMoveReset | battle | 0x1D48D0 (20 B) | C | src/game/battle/ms_chr_stat.c</title></rect>
 <rect x="418.18" y="473" width="20.25" height="13" fill="#22c55e"><title>MsMotionSpeedSetNormal (+3 more) | battle | 0x1D48E8 (1,276 B) | C</title></rect>
 <rect x="438.49" y="473" width="15.42" height="13" fill="#22c55e"><title>MsActionTarget (+3 more) | battle | 0x1D4DE8 (972 B) | C</title></rect>
 <rect x="453.98" y="473" width="8.70" height="13" fill="#22c55e"><title>MsActChangeCommand (+1 more) | battle | 0x1D51B8 (548 B) | C</title></rect>
@@ -3275,11 +3275,11 @@
 <rect x="469.60" y="473" width="8.44" height="13" fill="#22c55e"><title>MsActTargetSearch (+1 more) | battle | 0x1D5590 (532 B) | C</title></rect>
 <rect x="478.10" y="473" width="78.14" height="13" fill="#22c55e"><title>Battle_ChrAttackDistance (+1 more) | battle | 0x1D57A8 (4,924 B) | C</title></rect>
 <rect x="556.31" y="473" width="87.60" height="13" fill="#22c55e"><title>MsSetChrStatInfo (+2 more) | battle | 0x1D6AE8 (5,520 B) | C</title></rect>
-<rect x="643.90" y="473" width="0.80" height="13" fill="#22c55e"><title>MsNumberInit | battle | 0x1D8078 (12 B) | C | src/game/battle/ms_1D8078.c</title></rect>
+<rect x="643.90" y="473" width="0.80" height="13" fill="#22c55e"><title>MsNumberInit | battle | 0x1D8078 (12 B) | C | src/game/battle/ms_number.c</title></rect>
 <rect x="644.16" y="473" width="13.14" height="13" fill="#22c55e"><title>MsNumberGetMem (+3 more) | battle | 0x1D8088 (828 B) | C</title></rect>
 <rect x="657.36" y="473" width="5.01" height="13" fill="#22c55e"><title>MsNumberDigits (+1 more) | battle | 0x1D83C8 (316 B) | C</title></rect>
 <rect x="662.44" y="473" width="28.88" height="13" fill="#22c55e"><title>MsNumberDrawProcess (+2 more) | battle | 0x1D8508 (1,820 B) | C</title></rect>
-<rect x="691.38" y="473" width="1.21" height="13" fill="#22c55e"><title>MsCheckCommandCue | battle | 0x1D8C28 (76 B) | C | src/game/battle/ms_1D8C28.c</title></rect>
+<rect x="691.38" y="473" width="1.21" height="13" fill="#22c55e"><title>MsCheckCommandCue | battle | 0x1D8C28 (76 B) | C | src/game/battle/ms_turn.c</title></rect>
 <rect x="692.65" y="473" width="3.49" height="13" fill="#22c55e"><title>MsCheckCommandCue2 (+1 more) | battle | 0x1D8C78 (220 B) | C</title></rect>
 <rect x="696.21" y="473" width="6.67" height="13" fill="#22c55e"><title>MsRegistCommandCue | battle | 0x1D8D58 (420 B) | C</title></rect>
 <rect x="702.94" y="473" width="15.17" height="13" fill="#22c55e"><title>MsInsertCommandCue (+1 more) | battle | 0x1D8F00 (956 B) | C</title></rect>
@@ -3304,7 +3304,7 @@
 <rect x="869.25" y="473" width="12.12" height="13" fill="#22c55e"><title>MsDefenseStartProcess (+3 more) | battle | 0x1DB7F0 (764 B) | C</title></rect>
 <rect x="881.43" y="473" width="0.95" height="13" fill="#22c55e"><title>MsCheckDefenseMotion | battle | 0x1DBAF0 (60 B) | C</title></rect>
 <rect x="882.45" y="473" width="0.80" height="13" fill="#22c55e"><title>MsPaymentProcessStart | battle | 0x1DBB30 (32 B) | C</title></rect>
-<rect x="882.96" y="473" width="0.80" height="13" fill="#22c55e"><title>MsPaymentProcess | battle | 0x1DBB50 (12 B) | C | src/game/battle/ms_1DBB50.c</title></rect>
+<rect x="882.96" y="473" width="0.80" height="13" fill="#22c55e"><title>MsPaymentProcess | battle | 0x1DBB50 (12 B) | C | src/game/battle/ms_menu.c</title></rect>
 <rect x="883.21" y="473" width="0.80" height="13" fill="#22c55e"><title>MsMenuReadTextDone | battle | 0x1DBB60 (44 B) | C</title></rect>
 <rect x="883.97" y="473" width="1.21" height="13" fill="#22c55e"><title>MsMenuInitText | battle | 0x1DBB90 (76 B) | C</title></rect>
 <rect x="885.24" y="473" width="3.36" height="13" fill="#22c55e"><title>MsMenuReadText | battle | 0x1DBBE0 (212 B) | C</title></rect>
@@ -3321,7 +3321,7 @@
 <rect x="930.56" y="473" width="1.46" height="13" fill="#22c55e"><title>MsMenuCloseTitleWindow | battle | 0x1DC708 (92 B) | C</title></rect>
 <rect x="932.09" y="473" width="0.80" height="13" fill="#22c55e"><title>MsSetBtlSetCommandFlag | battle | 0x1DC768 (12 B) | C</title></rect>
 <rect x="932.34" y="473" width="0.80" height="13" fill="#22c55e"><title>MsMenuGetMenu1Text | battle | 0x1DC778 (36 B) | C</title></rect>
-<rect x="932.98" y="473" width="0.80" height="13" fill="#22c55e"><title>MsEffectSetMotionAlias | battle | 0x1DC7A0 (28 B) | C | src/game/battle/ms_1DC7A0.c</title></rect>
+<rect x="932.98" y="473" width="0.80" height="13" fill="#22c55e"><title>MsEffectSetMotionAlias | battle | 0x1DC7A0 (28 B) | C | src/game/battle/ms_reward.c</title></rect>
 <rect x="933.48" y="473" width="0.80" height="13" fill="#22c55e"><title>MsTestCheckMotion | battle | 0x1DC7C0 (28 B) | C</title></rect>
 <rect x="933.99" y="473" width="2.60" height="13" fill="#22c55e"><title>MsBtlGetInit (+2 more) | battle | 0x1DC7E0 (164 B) | C</title></rect>
 <rect x="936.66" y="473" width="3.49" height="13" fill="#22c55e"><title>MsBtlGetTerm | battle | 0x1DC888 (220 B) | C</title></rect>
@@ -3334,7 +3334,7 @@
 <rect x="987.82" y="473" width="1.33" height="13" fill="#22c55e"><title>MsFieldItemFree | battle | 0x1DD520 (84 B) | C</title></rect>
 <rect x="989.22" y="473" width="1.97" height="13" fill="#22c55e"><title>MsFieldItemGet (+1 more) | battle | 0x1DD578 (124 B) | C</title></rect>
 <rect x="991.25" y="473" width="7.05" height="13" fill="#22c55e"><title>MsFieldItemGetRewards | battle | 0x1DD5F8 (444 B) | C</title></rect>
-<rect x="998.36" y="473" width="0.80" height="13" fill="#22c55e"><title>MsImportantInit | battle | 0x1DD7B8 (20 B) | C | src/game/battle/ms_1DD7B8.c</title></rect>
+<rect x="998.36" y="473" width="0.80" height="13" fill="#22c55e"><title>MsImportantInit | battle | 0x1DD7B8 (20 B) | C | src/game/battle/ms_item_name.c</title></rect>
 <rect x="998.74" y="473" width="2.48" height="13" fill="#22c55e"><title>MsImportantRead | battle | 0x1DD7D0 (156 B) | C</title></rect>
 <rect x="1001.28" y="473" width="1.84" height="13" fill="#22c55e"><title>MsImportantPtr (+1 more) | battle | 0x1DD870 (116 B) | C</title></rect>
 <rect x="1003.18" y="473" width="1.33" height="13" fill="#22c55e"><title>MsImportantGet | battle | 0x1DD8E8 (84 B) | C</title></rect>
@@ -3343,7 +3343,7 @@
 <rect x="1008.39" y="473" width="0.80" height="13" fill="#22c55e"><title>MsWeaponNameInit | battle | 0x1DDA30 (20 B) | C</title></rect>
 <rect x="1008.77" y="473" width="7.30" height="13" fill="#22c55e"><title>MsWeaponNameRead (+4 more) | battle | 0x1DDA48 (460 B) | C</title></rect>
 <rect x="1016.13" y="473" width="87.92" height="13" fill="#22c55e"><title>MsWeaponNameNum_Weapon (+1 more) | battle | 0x1DDC18 (5,540 B) | C</title></rect>
-<rect x="1104.11" y="473" width="1.33" height="13" fill="#22c55e"><title>MsSEPtransInit | battle | 0x1DF1C0 (84 B) | C | src/game/battle/ms_1DF1C0.c</title></rect>
+<rect x="1104.11" y="473" width="1.33" height="13" fill="#22c55e"><title>MsSEPtransInit | battle | 0x1DF1C0 (84 B) | C | src/game/battle/ms_sound_load.c</title></rect>
 <rect x="1105.51" y="473" width="0.80" height="13" fill="#22c55e"><title>MsSEPtransCheck | battle | 0x1DF218 (20 B) | C</title></rect>
 <rect x="1105.89" y="473" width="1.08" height="13" fill="#22c55e"><title>MsSEPtransCheckWave | battle | 0x1DF230 (68 B) | C</title></rect>
 <rect x="1107.03" y="473" width="3.87" height="13" fill="#22c55e"><title>MsSEPtransRegist | battle | 0x1DF278 (244 B) | C</title></rect>
@@ -3354,7 +3354,7 @@
 <rect x="1142.07" y="473" width="3.24" height="13" fill="#22c55e"><title>MsSetVoiceCheck | battle | 0x1DFB18 (204 B) | C</title></rect>
 <rect x="1145.37" y="473" width="0.80" height="13" fill="#22c55e"><title>MsSEPtransAmount | battle | 0x1DFBE8 (12 B) | C</title></rect>
 <rect x="1145.62" y="473" width="1.33" height="13" fill="#22c55e"><title>MsMusicReadStart | battle | 0x1DFBF8 (84 B) | C</title></rect>
-<rect x="1147.02" y="473" width="3.24" height="13" fill="#22c55e"><title>MsMusicSync (+2 more) | battle | 0x1DFC50 (204 B) | C | src/game/battle/ms_1DFC50.c</title></rect>
+<rect x="1147.02" y="473" width="3.24" height="13" fill="#22c55e"><title>MsMusicSync (+2 more) | battle | 0x1DFC50 (204 B) | C | src/game/battle/ms_chr_sound.c</title></rect>
 <rect x="1150.32" y="473" width="0.95" height="13" fill="#22c55e"><title>MsMusicVolume | battle | 0x1DFD20 (60 B) | C</title></rect>
 <rect x="1151.34" y="473" width="8.32" height="13" fill="#22c55e"><title>MsChrSeGet | battle | 0x1DFD60 (524 B) | C</title></rect>
 <rect x="1159.71" y="473" width="0.80" height="13" fill="#22c55e"><title>MsChrSEfoot | battle | 0x1DFF70 (44 B) | C</title></rect>
@@ -3366,7 +3366,7 @@
 <rect x="133.93" y="488" width="2.09" height="13" fill="#22c55e"><title>MsRegSEfade (+1 more) | battle | 0x1E02F0 (132 B) | C</title></rect>
 <rect x="136.09" y="488" width="2.35" height="13" fill="#22c55e"><title>MsGetAbilityMap (+1 more) | battle | 0x1E0378 (148 B) | C</title></rect>
 <rect x="138.50" y="488" width="19.80" height="13" fill="#22c55e"><title>MsInitBallSpline (+1 more) | battle | 0x1E0410 (1,248 B) | C</title></rect>
-<rect x="158.31" y="488" width="5.27" height="13" fill="#22c55e"><title>MsWeaponDispose (+1 more) | battle | 0x1E08F0 (332 B) | C | src/game/battle/ms_1E08F0.c</title></rect>
+<rect x="158.31" y="488" width="5.27" height="13" fill="#22c55e"><title>MsWeaponDispose (+1 more) | battle | 0x1E08F0 (332 B) | C | src/game/battle/ms_motion_event.c</title></rect>
 <rect x="163.64" y="488" width="6.79" height="13" fill="#22c55e"><title>MsWeaponRead | battle | 0x1E0A40 (428 B) | C</title></rect>
 <rect x="170.50" y="488" width="12.89" height="13" fill="#22c55e"><title>MsWeaponSetTransparent (+7 more) | battle | 0x1E0BF0 (812 B) | C</title></rect>
 <rect x="183.45" y="488" width="2.35" height="13" fill="#22c55e"><title>MsMemCheckSum | battle | 0x1E0F20 (148 B) | C</title></rect>
@@ -3383,11 +3383,11 @@
 <rect x="226.23" y="488" width="4.76" height="13" fill="#22c55e"><title>AddMonsterCapture (+3 more) | battle | 0x1E19A8 (300 B) | C</title></rect>
 <rect x="231.05" y="488" width="14.41" height="13" fill="#22c55e"><title>MsRegMotionRead (+6 more) | battle | 0x1E1AD8 (908 B) | C</title></rect>
 <rect x="245.53" y="488" width="3.43" height="13" fill="#22c55e"><title>MsVoiceStart (+4 more) | battle | 0x1E1E68 (216 B) | C</title></rect>
-<rect x="248.95" y="488" width="2.22" height="13" fill="#22c55e"><title>MsSEP3Dinit (+1 more) | battle | 0x1E1F40 (140 B) | C | src/game/battle/ms_1E1F40.c</title></rect>
+<rect x="248.95" y="488" width="2.22" height="13" fill="#22c55e"><title>MsSEP3Dinit (+1 more) | battle | 0x1E1F40 (140 B) | C | src/game/battle/ms_sep3d.c</title></rect>
 <rect x="251.24" y="488" width="6.92" height="13" fill="#22c55e"><title>MsSEP3DFind (+1 more) | battle | 0x1E1FD0 (436 B) | C</title></rect>
 <rect x="258.22" y="488" width="5.01" height="13" fill="#22c55e"><title>MsSEP3Dprocess | battle | 0x1E2188 (316 B) | C</title></rect>
 <rect x="263.30" y="488" width="2.41" height="13" fill="#22c55e"><title>MsSEP3DfadeOut (+1 more) | battle | 0x1E22C8 (152 B) | C</title></rect>
-<rect x="265.71" y="488" width="8.06" height="13" fill="#22c55e"><title>MsCountChrActing (+1 more) | battle | 0x1E2360 (508 B) | C | src/game/battle/ms_1E2360.c</title></rect>
+<rect x="265.71" y="488" width="8.06" height="13" fill="#22c55e"><title>MsCountChrActing (+1 more) | battle | 0x1E2360 (508 B) | C | src/game/battle/ms_limit.c</title></rect>
 <rect x="273.84" y="488" width="3.87" height="13" fill="#22c55e"><title>MsLimitTidusLearn | battle | 0x1E2560 (244 B) | C</title></rect>
 <rect x="277.77" y="488" width="4.76" height="13" fill="#22c55e"><title>MsLimitTypeExpGet | battle | 0x1E2658 (300 B) | C</title></rect>
 <rect x="282.60" y="488" width="7.55" height="13" fill="#22c55e"><title>MsLimitUp | battle | 0x1E2788 (476 B) | C</title></rect>
@@ -3401,10 +3401,10 @@
 <rect x="408.41" y="488" width="14.03" height="13" fill="#22c55e"><title>MsGetTargetListWakka (+1 more) | battle | 0x1E4680 (884 B) | C</title></rect>
 <rect x="422.50" y="488" width="1.46" height="13" fill="#22c55e"><title>MsCountSlotsOf (+1 more) | battle | 0x1E49F8 (92 B) | C</title></rect>
 <rect x="424.02" y="488" width="7.43" height="13" fill="#22c55e"><title>MsGetChrReelKind (+2 more) | battle | 0x1E4A58 (468 B) | C</title></rect>
-<rect x="431.51" y="488" width="0.80" height="13" fill="#22c55e"><title>MsEffectSetCameraBufFloat | battle | 0x1E4C30 (36 B) | C | src/game/battle/battle_1E4C30.c</title></rect>
+<rect x="431.51" y="488" width="0.80" height="13" fill="#22c55e"><title>MsEffectSetCameraBufFloat | battle | 0x1E4C30 (36 B) | C | src/game/battle/ms_effect_cam.c</title></rect>
 <rect x="432.15" y="488" width="1.21" height="13" fill="#22c55e"><title>MsEffectGetCameraBufFloat (+1 more) | battle | 0x1E4C58 (76 B) | C</title></rect>
 <rect x="433.42" y="488" width="0.80" height="13" fill="#22c55e"><title>MsEffectGetCameraBuf | battle | 0x1E4CA8 (40 B) | C</title></rect>
-<rect x="434.05" y="488" width="5.52" height="13" fill="#22c55e"><title>MsEffectChrMotionOut (+2 more) | battle | 0x1E4CD0 (348 B) | C | src/game/battle/ms_1E4CD0.c</title></rect>
+<rect x="434.05" y="488" width="5.52" height="13" fill="#22c55e"><title>MsEffectChrMotionOut (+2 more) | battle | 0x1E4CD0 (348 B) | C | src/game/battle/ms_native.c</title></rect>
 <rect x="439.64" y="488" width="3.75" height="13" fill="#22c55e"><title>MsEffectChrGetLoveLoveMax | battle | 0x1E4E30 (236 B) | C</title></rect>
 <rect x="443.45" y="488" width="0.80" height="13" fill="#22c55e"><title>MsGetEffectMemory (+1 more) | battle | 0x1E4F20 (44 B) | C</title></rect>
 <rect x="444.21" y="488" width="31.80" height="13" fill="#22c55e"><title>func_001E4F50 (+4 more) | battle | 0x1E4F50 (2,004 B) | C</title></rect>
@@ -3468,7 +3468,7 @@
 <rect x="613.94" y="488" width="2.98" height="13" fill="#22c55e"><title>Native_7126_btlSetChrNoDispose (+1 more) | battle | 0x1E7918 (188 B) | C</title></rect>
 <rect x="616.99" y="488" width="1.59" height="13" fill="#22c55e"><title>Native_7012_btlTerminateEffect | battle | 0x1E79D8 (100 B) | C</title></rect>
 <rect x="618.64" y="488" width="2.73" height="13" fill="#22c55e"><title>Native_7016_btlTerminateMotion | battle | 0x1E7A40 (172 B) | C</title></rect>
-<rect x="621.43" y="488" width="1.21" height="13" fill="#22c55e"><title>Native_7039_btlTerminateDeath | battle | 0x1E7AF0 (76 B) | C | src/game/battle/ms_1E7AF0.c</title></rect>
+<rect x="621.43" y="488" width="1.21" height="13" fill="#22c55e"><title>Native_7039_btlTerminateDeath | battle | 0x1E7AF0 (76 B) | C | src/game/battle/ms_native_motion.c</title></rect>
 <rect x="622.70" y="488" width="17.08" height="13" fill="#22c55e"><title>Native_710c_btlTerminateStone (+4 more) | battle | 0x1E7B40 (1,076 B) | C</title></rect>
 <rect x="639.84" y="488" width="0.80" height="13" fill="#22c55e"><title>Native_706f_btlSetMotion2 | battle | 0x1E7F78 (28 B) | C</title></rect>
 <rect x="640.35" y="488" width="2.22" height="13" fill="#22c55e"><title>Native_70a3_btlSetMotionAbs | battle | 0x1E7F98 (140 B) | C</title></rect>
@@ -3507,7 +3507,7 @@
 <rect x="760.83" y="488" width="2.73" height="13" fill="#22c55e"><title>Native_706b_btlSetModelHide | battle | 0x1E9D40 (172 B) | C</title></rect>
 <rect x="763.62" y="488" width="2.09" height="13" fill="#22c55e"><title>Native_7073_btlAttachWeapon (+1 more) | battle | 0x1E9DF0 (132 B) | C</title></rect>
 <rect x="765.78" y="488" width="6.16" height="13" fill="#22c55e"><title>Native_7123_ChrAttachWeapon (+3 more) | battle | 0x1E9E78 (388 B) | C</title></rect>
-<rect x="772.00" y="488" width="1.08" height="13" fill="#22c55e"><title>Native_7080_btlChangeAuron | battle | 0x1EA000 (68 B) | C | src/game/battle/battle_1EA000.c</title></rect>
+<rect x="772.00" y="488" width="1.08" height="13" fill="#22c55e"><title>Native_7080_btlChangeAuron | battle | 0x1EA000 (68 B) | C | src/game/battle/ms_native_action.c</title></rect>
 <rect x="773.14" y="488" width="1.71" height="13" fill="#22c55e"><title>Native_7086_btlUseChrMpLimit (+1 more) | battle | 0x1EA048 (108 B) | C</title></rect>
 <rect x="774.92" y="488" width="0.95" height="13" fill="#22c55e"><title>Native_709a_btlCheckPoison | battle | 0x1EA0B8 (60 B) | C</title></rect>
 <rect x="775.94" y="488" width="3.49" height="13" fill="#22c55e"><title>Native_70b5_btlResetMotionSpeed (+1 more) | battle | 0x1EA0F8 (220 B) | C</title></rect>
@@ -3589,15 +3589,15 @@
 <rect x="1079.61" y="488" width="2.60" height="13" fill="#22c55e"><title>Native_70c3_btlGetChrTargetDir2 | battle | 0x1EEBB8 (164 B) | C</title></rect>
 <rect x="1082.27" y="488" width="3.11" height="13" fill="#22c55e"><title>Native_70be_btlGetChrDir (+1 more) | battle | 0x1EEC60 (196 B) | C</title></rect>
 <rect x="1085.45" y="488" width="0.80" height="13" fill="#22c55e"><title>Native_70c7_btlGetCameraBufferFloat | battle | 0x1EED28 (36 B) | C</title></rect>
-<rect x="1086.08" y="488" width="0.80" height="13" fill="#22c55e"><title>Native_70f0_btlGetCameraCount | battle | 0x1EED50 (16 B) | C | src/game/battle/battle_1EED50.c</title></rect>
-<rect x="1086.34" y="488" width="2.35" height="13" fill="#22c55e"><title>Native_710e_btlGetWakkaLimitSkill (+1 more) | battle | 0x1EED60 (148 B) | C | src/game/battle/battle_1EED60.c</title></rect>
+<rect x="1086.08" y="488" width="0.80" height="13" fill="#22c55e"><title>Native_70f0_btlGetCameraCount | battle | 0x1EED50 (16 B) | C | src/game/battle/ms_native_action_time.c</title></rect>
+<rect x="1086.34" y="488" width="2.35" height="13" fill="#22c55e"><title>Native_710e_btlGetWakkaLimitSkill (+1 more) | battle | 0x1EED60 (148 B) | C | src/game/battle/ms_native_action_effect.c</title></rect>
 <rect x="1088.75" y="488" width="0.83" height="13" fill="#22c55e"><title>Native_711b_btlSetCameraStandard (+1 more) | battle | 0x1EEDF8 (52 B) | C</title></rect>
 <rect x="1089.64" y="488" width="2.35" height="13" fill="#22c55e"><title>Native_7017_btlSetNormalEffect | battle | 0x1EEE30 (148 B) | C</title></rect>
 <rect x="1092.05" y="488" width="6.92" height="13" fill="#22c55e"><title>Native_7082_btlSetFreeEffect (+3 more) | battle | 0x1EEEC8 (436 B) | C</title></rect>
 <rect x="1099.03" y="488" width="1.21" height="13" fill="#22c55e"><title>Native_7090_btlSetCriticalEffect | battle | 0x1EF080 (76 B) | C</title></rect>
 <rect x="1100.30" y="488" width="15.17" height="13" fill="#22c55e"><title>Native_70d3_btlSetNomEff (+7 more) | battle | 0x1EF0D0 (956 B) | C</title></rect>
 <rect x="1115.54" y="488" width="1.40" height="13" fill="#22c55e"><title>Native_7041_btlMagicEnd (+1 more) | battle | 0x1EF490 (88 B) | C</title></rect>
-<rect x="1116.93" y="488" width="2.35" height="13" fill="#22c55e"><title>Native_70bc_btlWaitNomEff (+1 more) | battle | 0x1EF4E8 (148 B) | C | src/game/battle/battle_1EF4E8.c</title></rect>
+<rect x="1116.93" y="488" width="2.35" height="13" fill="#22c55e"><title>Native_70bc_btlWaitNomEff (+1 more) | battle | 0x1EF4E8 (148 B) | C | src/game/battle/ms_native_effect_wait.c</title></rect>
 <rect x="1119.34" y="488" width="1.46" height="13" fill="#22c55e"><title>Native_70d1_btlGetNomEff | battle | 0x1EF580 (92 B) | C</title></rect>
 <rect x="1120.87" y="488" width="3.24" height="13" fill="#22c55e"><title>Native_7063_btlWaitHitEffect (+2 more) | battle | 0x1EF5E0 (204 B) | C</title></rect>
 <rect x="1124.17" y="488" width="1.46" height="13" fill="#22c55e"><title>Native_70d2_btlGetHitEff | battle | 0x1EF6B0 (92 B) | C</title></rect>
