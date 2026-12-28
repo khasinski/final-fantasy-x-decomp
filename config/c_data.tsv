@@ -386,6 +386,7 @@ game/atel/atel_12F740	.data.native_0221_values	0x36e998	0x73c
 game/atel/atel_12F740	.data.native_0222_values	0x36f0e0	0x4
 game/menu/tk/tk_24B828	.data.item_order	0x36f0f0	0xe2
 game/menu/tk/tk_224930	.data.overdrive_order	0x36f1d8	0x14
+game/particle/eiProg/ppp_291120	.data.ppp_ot_head	0x36f1f0	0x10	D_0036F1FE=0xe
 game/particle/eiProg/ppp_268680	.data.ppp_fp	0x36f210	0x16a8	D_0036F210=0	D_00370000=0xdf0	D_00370038=0xe28	D_0037003C=0xe2c
 game/particle/eiProg/ppp_268680	.data.fp_states	0x3708f0	0xc
 game/particle/eiProg/ppp_268680	.data.fp_kinds	0x370900	0x14

@@ -1031,3 +1031,8 @@ T6_PrOps g_pppPropOpsFull[] PAL_DATA("ppp_full") = {
     { PPP_FRAME(pppEmptyProg4_Step), PPP_CREATE(pppEmptyProg4_Con) },
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* pppOtListInit sets up the list head, including the frame counter at +0xe. */
+ObjTable g_pppOtList PAL_DATA("ppp_ot_head") = { 0 };
+#endif

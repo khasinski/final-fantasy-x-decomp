@@ -2377,6 +2377,12 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x6ecec, "Wrong size: build/src/game/menu/tk/tk_224930.c.o(.data.overdrive_order)");
         . = 0x36f1ec - 0x300500;
         build/build/cut/data.data_0036F1EC.s.o(.data)
+        . = 0x36f1f0 - 0x300500;
+        D_0036F1FE = . + 0xe;
+        build/src/game/particle/eiProg/ppp_291120.c.o(.data.ppp_ot_head)
+        ASSERT(. == ADDR(.data) + 0x6ed00, "Wrong size: build/src/game/particle/eiProg/ppp_291120.c.o(.data.ppp_ot_head)");
+        . = 0x36f200 - 0x300500;
+        build/build/cut/data.data_0036F200.s.o(.data)
         . = 0x36f210 - 0x300500;
         D_0036F210 = . + 0x0;
         D_00370000 = . + 0xdf0;
