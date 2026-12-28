@@ -2244,3 +2244,12 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     }
     rot[1] = 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+#include "ffx/yi_image.h"
+
+typedef void (*KeWobbleRotation)(Vec4 *, void *, float);
+KeWobbleRotation g_KeThBPWobbleFuncs[3] __attribute__((section(".data.wobble"))) = {
+    (KeWobbleRotation)sceVu0RotMatrixX, (KeWobbleRotation)sceVu0RotMatrixY, (KeWobbleRotation)sceVu0RotMatrixZ
+};
+#endif

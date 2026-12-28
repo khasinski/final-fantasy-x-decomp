@@ -773,6 +773,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x70414, "Wrong size: build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_kinds)");
         . = 0x370914 - 0x300500;
         build/build/cut/data.data_00370914.s.o(.data)
+        . = 0x373000 - 0x300500;
+        build/src/game/particle/ke_2803C0.c.o(.data.wobble)
+        ASSERT(. == ADDR(.data) + 0x72b0c, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.wobble)");
+        . = 0x37300c - 0x300500;
+        build/build/cut/data.data_0037300C.s.o(.data)
         . = 0x373118 - 0x300500;
         build/src/game/op/opus_294CD8.c.o(.data)
         ASSERT(. == ADDR(.data) + 0x73048, "Wrong size: build/src/game/op/opus_294CD8.c.o(.data)");
