@@ -1797,4 +1797,12 @@ u8 g_MsBtlEnvFileName[] PAL_DATA("ms_btl_env_filename") = "btlenv.txt";
 s8 g_MsMenuTextPreloadIds[] PAL_DATA("ms_menu_preload") = {
     0, 1, 4, 5, 6, 8, 10, 11, 12, -1,
 };
+
+/* MsBattleMemInit clears the entire PAL state, including the input
+ * and command queues, selection lists, inventory and party slots.
+ * The exported names for individual fields share this allocation. */
+GameState btl PAL_DATA("ms_battle_state") = { 0 };
+
+/* MsDebugInfoRead stores the current video mode before checking debug paths. */
+s32 g_MsVideoMode PAL_DATA("ms_video_mode") = 0;
 #endif
