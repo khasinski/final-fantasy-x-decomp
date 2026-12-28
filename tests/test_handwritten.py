@@ -24,7 +24,7 @@ UNITS = {  # source file: folders of its functions in asm/
     "main/sg_vtex_set.c": "main/sg_vtex_set", "main/sg_vtex.c": "main/sg_vtex", "chr/ch_normals.c": "chr/ch_normals",
     "op/op_math.c": "op/op_math", "op/op_scratch.c": "op/op_scratch", "op/op_md.c": "op/op_md",
     "op/op_texture.c": "op/op_texture", "op/opp_anim_vector.c": "op/opp_anim_vector", "op/opu/opu_vector.c": "op/opu/opu_vector",
-    "platform/ffx_2DCE38.c": "platform/ffx_2DCE38", "sqs/sqs_255A08.c": "sqs/sqs_255A08", "sqs/sqs_255EA4.c": "sqs/sqs_255EA4",
+    "platform/vu0_math.c": "platform/vu0_math", "sqs/sqs_255A08.c": "sqs/sqs_255A08", "sqs/sqs_255EA4.c": "sqs/sqs_255EA4",
     "sa/sa_170BC4.c": "sa/sa_170BC4", "sa/sa_task.c": "sa/sa_task"}
 TABLES = {"eff_sin_t": 0x4000, "g_OpVectorOperandScaleTable": 0x60, "g_OpVector256OperandScaleTable": 0x60, "D_00373710": 0x10, "g_OpuVRevOffsetTable": 0x10,
           "g_Vu0SinCoeffs": 0x10, "g_OpTexSizeTable": 0x40}

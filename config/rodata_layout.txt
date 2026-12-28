@@ -437,8 +437,8 @@ jtbl jtbl_005766B0 sdk/libgraph/libgraph 0x5766b0
 piece piece_005767A0 0x5767a0
 jtbl jtbl_005768C0 sdk/libgraph/libgraph 0x5768c0
 piece piece_005769B0 0x5769b0
-jtbl jtbl_005769D0 game/platform/platform_2DC1A0 0x5769d0
-jtbl jtbl_005769F0 game/platform/ffx_2DC650 0x5769f0
+jtbl jtbl_005769D0 game/platform/devvu0_pause 0x5769d0
+jtbl jtbl_005769F0 game/platform/devvu1_pause 0x5769f0
 piece piece_00576A08 0x576a08
 piece piece_00576E60 0x576e60
 piece piece_005773F0 0x5773f0

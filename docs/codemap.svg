@@ -5747,7 +5747,7 @@
 <rect x="718.04" y="713" width="0.80" height="13" fill="#22c55e"><title>TkGetIopModLoadedMask | tk | 0x2D92B8 (12 B) | C</title></rect>
 <rect x="718.30" y="713" width="0.80" height="13" fill="#22c55e"><title>FFXGetHddEnable | tk | 0x2D92C8 (12 B) | C</title></rect>
 <rect x="718.55" y="713" width="17.65" height="13" fill="#22c55e"><title>TkInitHddEnable (+2 more) | tk | 0x2D92D8 (1,112 B) | C</title></rect>
-<rect x="736.20" y="713" width="0.80" height="13" fill="#22c55e"><title>TkIsDebug | platform | 0x2D9730 (36 B) | C | src/game/platform/ffx_2D9730.c</title></rect>
+<rect x="736.20" y="713" width="0.80" height="13" fill="#22c55e"><title>TkIsDebug | platform | 0x2D9730 (36 B) | C | src/game/platform/ffx_mode.c</title></rect>
 <rect x="736.83" y="713" width="0.80" height="13" fill="#22c55e"><title>FFXIsPC | platform | 0x2D9758 (12 B) | C</title></rect>
 <rect x="737.09" y="713" width="0.80" height="13" fill="#22c55e"><title>FFXIsDebug | platform | 0x2D9768 (12 B) | C</title></rect>
 <rect x="737.34" y="713" width="1.21" height="13" fill="#22c55e"><title>FFXSetDebug (+2 more) | platform | 0x2D9778 (76 B) | C</title></rect>
@@ -5775,25 +5775,25 @@
 <rect x="892.22" y="713" width="3.75" height="13" fill="#22c55e"><title>sceDmaRecvN | sdk/libdma | 0x2DBD98 (236 B) | C</title></rect>
 <rect x="896.03" y="713" width="6.92" height="13" fill="#22c55e"><title>sceDmaRecvI (+1 more) | sdk/libdma | 0x2DBE88 (436 B) | C</title></rect>
 <rect x="903.02" y="713" width="3.30" height="13" fill="#22c55e"><title>sceDmaWatch | sdk/libdma | 0x2DC040 (208 B) | C</title></rect>
-<rect x="906.32" y="713" width="1.46" height="13" fill="#22c55e"><title>sceDmaPause (+1 more) | platform | 0x2DC110 (92 B) | C | src/game/platform/platform_2DC110.c</title></rect>
+<rect x="906.32" y="713" width="1.46" height="13" fill="#22c55e"><title>sceDmaPause (+1 more) | platform | 0x2DC110 (92 B) | C | src/game/platform/devvu0_busy.c</title></rect>
 <rect x="907.84" y="713" width="0.80" height="13" fill="#22c55e"><title>sceDevVu0CheckBusy | platform | 0x2DC170 (20 B) | C</title></rect>
-<rect x="908.22" y="713" width="0.80" height="13" fill="#22c55e"><title>sceDevVu0Reset | platform | 0x2DC188 (20 B) | C | src/game/platform/platform_2DC188.c</title></rect>
-<rect x="908.60" y="713" width="2.79" height="13" fill="#22c55e"><title>sceDevVu0Pause (+1 more) | platform | 0x2DC1A0 (176 B) | C | src/game/platform/platform_2DC1A0.c</title></rect>
-<rect x="911.39" y="713" width="1.52" height="13" fill="#22c55e"><title>sceDevVu0PutDBit (+1 more) | platform | 0x2DC250 (96 B) | C | src/game/platform/platform_2DC250.c</title></rect>
-<rect x="912.92" y="713" width="1.97" height="13" fill="#22c55e"><title>sceDevVu0GetDBit (+4 more) | platform | 0x2DC2B0 (124 B) | C | src/game/platform/platform_2DC2B0.c</title></rect>
+<rect x="908.22" y="713" width="0.80" height="13" fill="#22c55e"><title>sceDevVu0Reset | platform | 0x2DC188 (20 B) | C | src/game/platform/devvu0_reset.c</title></rect>
+<rect x="908.60" y="713" width="2.79" height="13" fill="#22c55e"><title>sceDevVu0Pause (+1 more) | platform | 0x2DC1A0 (176 B) | C | src/game/platform/devvu0_pause.c</title></rect>
+<rect x="911.39" y="713" width="1.52" height="13" fill="#22c55e"><title>sceDevVu0PutDBit (+1 more) | platform | 0x2DC250 (96 B) | C | src/game/platform/devvu0_stop.c</title></rect>
+<rect x="912.92" y="713" width="1.97" height="13" fill="#22c55e"><title>sceDevVu0GetDBit (+4 more) | platform | 0x2DC2B0 (124 B) | C | src/game/platform/devvu0.c</title></rect>
 <rect x="914.95" y="713" width="9.33" height="13" fill="#22c55e"><title>sceDevVu0GetCnd (+1 more) | platform | 0x2DC330 (588 B) | C</title></rect>
-<rect x="924.34" y="713" width="0.80" height="13" fill="#22c55e"><title>sceVuCheckBusy | platform | 0x2DC580 (44 B) | C | src/game/platform/ffx_2DC580.c</title></rect>
+<rect x="924.34" y="713" width="0.80" height="13" fill="#22c55e"><title>sceVuCheckBusy | platform | 0x2DC580 (44 B) | C | src/game/platform/devvu_mem.c</title></rect>
 <rect x="925.11" y="713" width="2.09" height="13" fill="#22c55e"><title>sceVu0MemWriteQ (+1 more) | platform | 0x2DC5B0 (132 B) | C</title></rect>
-<rect x="927.26" y="713" width="0.80" height="13" fill="#22c55e"><title>sceDevVu1Reset | platform | 0x2DC638 (20 B) | C | src/game/platform/ffx_2DC638.c</title></rect>
-<rect x="927.64" y="713" width="2.79" height="13" fill="#22c55e"><title>sceDevVu1Pause (+1 more) | platform | 0x2DC650 (176 B) | C | src/game/platform/ffx_2DC650.c</title></rect>
-<rect x="930.44" y="713" width="3.43" height="13" fill="#22c55e"><title>sceDevVu1PutDBit (+5 more) | platform | 0x2DC700 (216 B) | C | src/game/platform/ffx_2DC700.c</title></rect>
-<rect x="933.87" y="713" width="0.80" height="13" fill="#22c55e"><title>sceDevVu1GetTpc | platform | 0x2DC7D8 (36 B) | C | src/game/platform/ffx_2DC7D8.c</title></rect>
+<rect x="927.26" y="713" width="0.80" height="13" fill="#22c55e"><title>sceDevVu1Reset | platform | 0x2DC638 (20 B) | C | src/game/platform/devvu1_reset.c</title></rect>
+<rect x="927.64" y="713" width="2.79" height="13" fill="#22c55e"><title>sceDevVu1Pause (+1 more) | platform | 0x2DC650 (176 B) | C | src/game/platform/devvu1_pause.c</title></rect>
+<rect x="930.44" y="713" width="3.43" height="13" fill="#22c55e"><title>sceDevVu1PutDBit (+5 more) | platform | 0x2DC700 (216 B) | C | src/game/platform/devvu1.c</title></rect>
+<rect x="933.87" y="713" width="0.80" height="13" fill="#22c55e"><title>sceDevVu1GetTpc | platform | 0x2DC7D8 (36 B) | C | src/game/platform/devvu1_state.c</title></rect>
 <rect x="934.50" y="713" width="6.28" height="13" fill="#22c55e"><title>sceDevVu1GetCnd | platform | 0x2DC800 (396 B) | C</title></rect>
 <rect x="940.85" y="713" width="5.78" height="13" fill="#22c55e"><title>sceDevVu1PutCnd (+1 more) | platform | 0x2DC990 (364 B) | C</title></rect>
 <rect x="946.69" y="713" width="2.60" height="13" fill="#22c55e"><title>sceDevVif0Pause (+1 more) | platform | 0x2DCB00 (164 B) | C</title></rect>
 <rect x="949.35" y="713" width="9.58" height="13" fill="#22c55e"><title>sceDevVif0PutErr (+4 more) | platform | 0x2DCBA8 (604 B) | C</title></rect>
 <rect x="959.00" y="713" width="0.80" height="13" fill="#22c55e"><title>sceVu0ApplyMatrix | platform | 0x2DCE08 (44 B) | C</title></rect>
-<rect x="959.76" y="713" width="1.08" height="13" fill="#22c55e"><title>sceVu0MulMatrix | platform | 0x2DCE38 (68 B) | C | src/game/platform/ffx_2DCE38.c</title></rect>
+<rect x="959.76" y="713" width="1.08" height="13" fill="#22c55e"><title>sceVu0MulMatrix | platform | 0x2DCE38 (68 B) | C | src/game/platform/vu0_math.c</title></rect>
 <rect x="960.91" y="713" width="0.80" height="13" fill="#22c55e"><title>sceVu0OuterProduct | platform | 0x2DCE80 (28 B) | C</title></rect>
 <rect x="961.41" y="713" width="0.80" height="13" fill="#22c55e"><title>sceVu0InnerProduct | platform | 0x2DCEA0 (36 B) | C</title></rect>
 <rect x="962.05" y="713" width="0.83" height="13" fill="#22c55e"><title>sceVu0Normalize | platform | 0x2DCEC8 (52 B) | C</title></rect>

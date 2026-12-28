@@ -371,20 +371,20 @@ SECTIONS
         build/src/game/snd/snd_2D8780.c.o(.text)
         build/src/game/tk/tk_2D89C8.c.o(.text)
         build/src/game/tk/tk_2D9188.c.o(.text)
-        build/src/game/platform/ffx_2D9730.c.o(.text)
+        build/src/game/platform/ffx_mode.c.o(.text)
         build/src/sdk/libgraph/libgraph.c.o(.text)
         build/src/sdk/libdma/libdma.c.o(.text)
-        build/src/game/platform/platform_2DC110.c.o(.text)
-        build/src/game/platform/platform_2DC188.c.o(.text)
-        build/src/game/platform/platform_2DC1A0.c.o(.text)
-        build/src/game/platform/platform_2DC250.c.o(.text)
-        build/src/game/platform/platform_2DC2B0.c.o(.text)
-        build/src/game/platform/ffx_2DC580.c.o(.text)
-        build/src/game/platform/ffx_2DC638.c.o(.text)
-        build/src/game/platform/ffx_2DC650.c.o(.text)
-        build/src/game/platform/ffx_2DC700.c.o(.text)
-        build/src/game/platform/ffx_2DC7D8.c.o(.text)
-        build/src/game/platform/ffx_2DCE38.c.o(.text)
+        build/src/game/platform/devvu0_busy.c.o(.text)
+        build/src/game/platform/devvu0_reset.c.o(.text)
+        build/src/game/platform/devvu0_pause.c.o(.text)
+        build/src/game/platform/devvu0_stop.c.o(.text)
+        build/src/game/platform/devvu0.c.o(.text)
+        build/src/game/platform/devvu_mem.c.o(.text)
+        build/src/game/platform/devvu1_reset.c.o(.text)
+        build/src/game/platform/devvu1_pause.c.o(.text)
+        build/src/game/platform/devvu1.c.o(.text)
+        build/src/game/platform/devvu1_state.c.o(.text)
+        build/src/game/platform/vu0_math.c.o(.text)
         build/src/sdk/libpad/libpad.c.o(.text)
         build/src/sdk/libmc/libmc.c.o(.text)
         build/src/sdk/libcdvd/libcdvd.c.o(.text)
@@ -3107,11 +3107,11 @@ SECTIONS
         build/build/cut/data.data_005662E2.s.o(.data)
         . = 0x566300 - 0x300500;
         D_00566300 = . + 0x0;
-        build/src/game/platform/ffx_2DCE38.c.o(.data.vu0_sin_coeffs)
-        ASSERT(. == ADDR(.data) + 0x265e10, "Wrong size: build/src/game/platform/ffx_2DCE38.c.o(.data.vu0_sin_coeffs)");
+        build/src/game/platform/vu0_math.c.o(.data.vu0_sin_coeffs)
+        ASSERT(. == ADDR(.data) + 0x265e10, "Wrong size: build/src/game/platform/vu0_math.c.o(.data.vu0_sin_coeffs)");
         . = 0x566310 - 0x300500;
-        build/src/game/platform/ffx_2DCE38.c.o(.data.vif0_reset)
-        ASSERT(. == ADDR(.data) + 0x265e30, "Wrong size: build/src/game/platform/ffx_2DCE38.c.o(.data.vif0_reset)");
+        build/src/game/platform/vu0_math.c.o(.data.vif0_reset)
+        ASSERT(. == ADDR(.data) + 0x265e30, "Wrong size: build/src/game/platform/vu0_math.c.o(.data.vif0_reset)");
         . = 0x566330 - 0x300500;
         build/build/cut/data.data_00566330.s.o(.data)
         . = 0x566344 - 0x300500;
@@ -3219,12 +3219,12 @@ SECTIONS
         build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_vq)
         ASSERT(. == ADDR(.data) + 0x2679b0, "Wrong size: build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_vq)");
         . = 0x567eb0 - 0x300500;
-        build/src/game/platform/ffx_2D9730.c.o(.data.tk_language)
-        ASSERT(. == ADDR(.data) + 0x2679b1, "Wrong size: build/src/game/platform/ffx_2D9730.c.o(.data.tk_language)");
+        build/src/game/platform/ffx_mode.c.o(.data.tk_language)
+        ASSERT(. == ADDR(.data) + 0x2679b1, "Wrong size: build/src/game/platform/ffx_mode.c.o(.data.tk_language)");
         . = 0x567eb1 - 0x300500;
         D_00567EB1 = . + 0x0;
-        build/src/game/platform/ffx_2D9730.c.o(.data.ffx_video_mode)
-        ASSERT(. == ADDR(.data) + 0x2679b2, "Wrong size: build/src/game/platform/ffx_2D9730.c.o(.data.ffx_video_mode)");
+        build/src/game/platform/ffx_mode.c.o(.data.ffx_video_mode)
+        ASSERT(. == ADDR(.data) + 0x2679b2, "Wrong size: build/src/game/platform/ffx_mode.c.o(.data.ffx_video_mode)");
         . = 0x567eb2 - 0x300500;
         build/build/cut/data.data_00567EB2.s.o(.data)
         . = 0x567eb4 - 0x300500;
@@ -4232,9 +4232,9 @@ SECTIONS
         . = 0x5769b0 - 0x568f00;
         build/asm/data/rodata/piece_005769B0.s.o(.rodata)
         . = 0x5769d0 - 0x568f00;
-        build/src/game/platform/platform_2DC1A0.c.o(.rodata.cjt0)
+        build/src/game/platform/devvu0_pause.c.o(.rodata.cjt0)
         . = 0x5769f0 - 0x568f00;
-        build/src/game/platform/ffx_2DC650.c.o(.rodata.cjt0)
+        build/src/game/platform/devvu1_pause.c.o(.rodata.cjt0)
         . = 0x576a08 - 0x568f00;
         build/build/cut/piece_00576A08_00576A08.s.o(.rodata)
         . = 0x576df0 - 0x568f00;

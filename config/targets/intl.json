@@ -67,7 +67,7 @@
       "start": "0x2db040",
       "size": "0x5a8"
     },
-    "game/platform/ffx_2D9730": {
+    "game/platform/ffx_mode": {
       "start": "0x2db5e8",
       "size": "0x178"
     },
@@ -1797,41 +1797,41 @@
       "start": "0x2dd8b8",
       "size": "0x710"
     },
-    "game/platform/platform_2DC110": {
+    "game/platform/devvu0_busy": {
       "start": "0x2ddfc8",
       "size": "0x74"
     },
-    "game/platform/platform_2DC1A0": {
+    "game/platform/devvu0_pause": {
       "start": "0x2de058",
       "size": "0xb0",
       "jump_tables": [
         "0x578850"
       ]
     },
-    "game/platform/platform_2DC250": {
+    "game/platform/devvu0_stop": {
       "start": "0x2de108",
       "size": "0x60"
     },
-    "game/platform/platform_2DC2B0": {
+    "game/platform/devvu0": {
       "start": "0x2de168",
       "size": "0x2cc"
     },
-    "game/platform/ffx_2DC580": {
+    "game/platform/devvu_mem": {
       "start": "0x2de438",
       "size": "0xb4"
     },
-    "game/platform/ffx_2DC650": {
+    "game/platform/devvu1_pause": {
       "start": "0x2de508",
       "size": "0xb0",
       "jump_tables": [
         "0x578870"
       ]
     },
-    "game/platform/ffx_2DC700": {
+    "game/platform/devvu1": {
       "start": "0x2de5b8",
       "size": "0xd8"
     },
-    "game/platform/ffx_2DC7D8": {
+    "game/platform/devvu1_state": {
       "start": "0x2de690",
       "size": "0x65c"
     },
@@ -7087,12 +7087,12 @@
       "size": "0x20"
     },
     "sceDevVu0Reset": {
-      "unit": "game/platform/platform_2DC188",
+      "unit": "game/platform/devvu0_reset",
       "start": "0x2de040",
       "size": "0x14"
     },
     "sceDevVu1Reset": {
-      "unit": "game/platform/ffx_2DC638",
+      "unit": "game/platform/devvu1_reset",
       "start": "0x2de4f0",
       "size": "0x14"
     },
@@ -7961,162 +7961,162 @@
       "size": "0x20"
     },
     "sceVu0MulMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2decf0",
       "size": "0x44"
     },
     "sceVu0OuterProduct": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2ded38",
       "size": "0x1c"
     },
     "sceVu0InnerProduct": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2ded58",
       "size": "0x24"
     },
     "sceVu0Normalize": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2ded80",
       "size": "0x34"
     },
     "sceVu0TransposeMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2dedb8",
       "size": "0x44"
     },
     "sceVu0InversMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2dee00",
       "size": "0x6c"
     },
     "sceVu0DivVector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2dee70",
       "size": "0x20"
     },
     "sceVu0DivVectorXYZ": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2dee90",
       "size": "0x20"
     },
     "sceVu0InterVector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2deeb0",
       "size": "0x28"
     },
     "sceVu0AddVector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2deed8",
       "size": "0x14"
     },
     "sceVu0SubVector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2deef0",
       "size": "0x14"
     },
     "sceVu0MulVector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2def08",
       "size": "0x14"
     },
     "sceVu0ScaleVector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2def20",
       "size": "0x18"
     },
     "sceVu0TransMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2def38",
       "size": "0x2c"
     },
     "sceVu0CopyVector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2def68",
       "size": "0xc"
     },
     "sceVu0CopyMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2def78",
       "size": "0x24"
     },
     "sceVu0FTOI4Vector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2defa0",
       "size": "0x10"
     },
     "sceVu0UnitMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2defe0",
       "size": "0x28"
     },
     "sceVu0RotMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df278",
       "size": "0x50"
     },
     "sceVu0CameraMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df2f0",
       "size": "0xb0"
     },
     "sceVu0NormalLightMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df3a0",
       "size": "0xc0"
     },
     "sceVu0LightColorMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df460",
       "size": "0x68"
     },
     "sceVu0ViewScreenMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df4c8",
       "size": "0x104"
     },
     "sceVu0DropShadowMatrix": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df5d0",
       "size": "0x190"
     },
     "sceVu0RotTransPersN": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df760",
       "size": "0x58"
     },
     "sceVu0RotTransPers": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df7b8",
       "size": "0x44"
     },
     "sceVu0CopyVectorXYZ": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df800",
       "size": "0x1c"
     },
     "sceVu0InterVectorXYZ": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df820",
       "size": "0x2c"
     },
     "sceVu0ClipScreen": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df868",
       "size": "0x48"
     },
     "sceVu0ClipScreen3": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df8b0",
       "size": "0x60"
     },
     "sceVu0ClipAll": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df910",
       "size": "0x8c"
     },
     "sceVpu0Reset": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df9a0",
       "size": "0x5c"
     },
@@ -8515,27 +8515,27 @@
       "size": "0xc"
     },
     "sceVu0FTOI0Vector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2defb0",
       "size": "0x10"
     },
     "sceVu0ITOF4Vector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2defc0",
       "size": "0x10"
     },
     "sceVu0ITOF0Vector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2defd0",
       "size": "0x10"
     },
     "sceVu0ClampVector": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df2c8",
       "size": "0x24"
     },
     "sceVu0ScaleVectorXYZ": {
-      "unit": "game/platform/ffx_2DCE38",
+      "unit": "game/platform/vu0_math",
       "start": "0x2df850",
       "size": "0x18"
     },

@@ -119,13 +119,13 @@ void sceVu0UnitMatrix(void *dst)
 
 #if VU0_ASM
 void _sceVu0ecossin(int unused0, int unused1, int unused2, int negate);
-INCLUDE_HASM("game/platform/ffx_2DCE38", _sceVu0ecossin);
+INCLUDE_HASM("game/platform/vu0_math", _sceVu0ecossin);
 
-INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixZ);
+INCLUDE_HASM("game/platform/vu0_math", sceVu0RotMatrixZ);
 
-INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixX);
+INCLUDE_HASM("game/platform/vu0_math", sceVu0RotMatrixX);
 
-INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixY);
+INCLUDE_HASM("game/platform/vu0_math", sceVu0RotMatrixY);
 #else
 extern float g_Vu0SinCoeffs[4]; /* Taylor coefficients of the sine: x^9, x^7, x^5, x^3 */
 

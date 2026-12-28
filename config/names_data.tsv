@@ -1204,7 +1204,7 @@ D_00567E08	g_SceCdSCmdClient	ps2	agent-descr	high	SifClientData bound to 0x80000
 D_00567E40	g_IpuIntraQuantMatrix	ps2	agent-descr	high	MPEG default intra quant matrix fed to IPU FIFO
 D_00567E90	g_IpuVqClut	ps2	agent-descr	high	RGB16 palette words fed to IPU FIFO
 D_00567EB0	g_TkLang	ps2	agent-review	high	written by TkSetLang/FFXSetLang, returned by TkGetLang
-D_00567EB1	g_FFXVideoMode	ps2	agent-review	high	Mode 0 or 1 stored by FFXSetVideoMode and returned by FFXGetVideoMode (ffx_2D9730.c:65,79), printed with g_FfxVideoModeFmt; form of the neighbour g_FFXAsiaMode. The hint ffx_langmode is wrong (that is g_TkLang).
+D_00567EB1	g_FFXVideoMode	ps2	agent-review	high	Mode 0 or 1 stored by FFXSetVideoMode and returned by FFXGetVideoMode (ffx_mode.c:65,79), printed with g_FfxVideoModeFmt; form of the neighbour g_FFXAsiaMode. The hint ffx_langmode is wrong (that is g_TkLang).
 D_00567EB2	g_TkTGSFlag	ps2	agent-review	high	Byte set by TkSetTGS and returned by TkGetTGS (tklib.c:37-50); script natives c051_SetTgs and c052_GetTGS use it, and when it is not 0 the demo paths are taken (tk_2D9188.c:151,186, tklib.c:734).
 D_00567EB3	g_FFXAsiaMode	ps2	agent-review	high	FFXSetAsiaMode/FFXGetAsiaMode accessors
 D_00567EB4	g_CrtFuncListCursor	ps2	agent-descr	high	walks a null-terminated function pointer list calling each
@@ -4300,7 +4300,7 @@ D_00370918	g_pppPropOpsFull	ps2	agent-review	high	T6_PrOps[247] at 0x370918..0x3
 D_003735C0	g_OpVectorOperandScaleTable	ps2	agent-review	high	Fixed-point factor (0x1000 = 1.0) multiplied into the s16 operands of the vector commands, one row per vector: position/angle 4096, velocity 16, acceleration 1 (ROM). Used by opu_v, opu_vr, opu_vran (opu_vector.c:357,376,396) and opp_anmm_v* (opp_anim_vector.c:34); applied in op_vector_c.h:15.
 D_00373620	g_OpVector256OperandScaleTable	ps2	agent-review	high	The same factor table for opu_v_256 (opu_vector.c:333,367): ROM rows 0x100000, 0x1000, 0x100, i.e. 256 times the rows of D_003735C0.
 D_0054D5EC	g_OpusOverlayPool	ps2	agent-review	high	Resident 0x0054D5EC = element [1] of the OpusPool pointer table g_OpusPools (0x0054D5E8; opu_init stores g_OpusPools[kind] = obj, op_effect.c:230; the overlay boot calls opu_init with kind 1, func_01B00E60_09044.inc.c). Cleared at shutdown (init_a.c:45); v6_runtime0.inc.c:73 writes the same as [1] = 0.
-D_00566300	g_Vu0SinCoeffs	ps2	agent-review	high	Four Taylor coefficients of the sine for x^9, x^7, x^5, x^3; ROM values 2.6019e-06, -1.9807e-04, 8.3330e-03, -1.6667e-01. Only used by _sceVu0ecossin and its inline C form (ffx_2DCE38.c:126-139).
+D_00566300	g_Vu0SinCoeffs	ps2	agent-review	high	Four Taylor coefficients of the sine for x^9, x^7, x^5, x^3; ROM values 2.6019e-06, -1.9807e-04, 8.3330e-03, -1.6667e-01. Only used by _sceVu0ecossin and its inline C form (vu0_math.c:126-139).
 D_0056C300	g_YiRenderUnusedUnitXInit	ps2	agent-review	high	ROM 0x0056C300 = floats 1, 0, 0, 1 (unit x with w = 1); its only use is as initializer of the local v20 of yiRender_init (yirender_174FF8.c:319-320), and v20 is not read afterwards in that function. The name states the value and that it is an unused initializer.
 D_00573F88	g_pppPropOpsAndMatrixPtrs	ps2	agent-review	high	Constant {D_00370918 (particle program table), g_pppScreenMatrix, g_pppCameraMatrix}, initializer of the unused local in func_00266F10 (pppMain.c:15, asm/data/rodata/piece_00573F88.s:11).
 D_005743E8	g_pppKeThAnglePi	ps2	agent-review	high	double 3.141592654 (ROM), first factor of sub->angle = h54 * pi * (pi/180) in pppKeTh (keTrail.c:1430).

@@ -558,8 +558,8 @@ sdk/libgraph/libgraph	.data.dma_channel_enable	0x566290	0x28
 sdk/libgraph/libgraph	.data.dma_sts	0x5662b8	0xa
 sdk/libgraph/libgraph	.data.dma_std	0x5662c8	0xa
 sdk/libgraph/libgraph	.data.dma_mfd	0x5662d8	0xa
-game/platform/ffx_2DCE38	.data.vu0_sin_coeffs	0x566300	0x10	D_00566300=0
-game/platform/ffx_2DCE38	.data.vif0_reset	0x566310	0x20
+game/platform/vu0_math	.data.vu0_sin_coeffs	0x566300	0x10	D_00566300=0
+game/platform/vu0_math	.data.vif0_reset	0x566310	0x20
 sdk/libpad/libpad	.data.pad_debug	0x566344	0x4
 sdk/libpad/libpad	.data.pad_state_names	0x566348	0x20
 sdk/libpad/libpad	.data.pad_request_names	0x566368	0x10
@@ -586,8 +586,8 @@ sdk/libcdvd/libcdvd	.data.cd_mmode_word	0x567a00	0x4
 sdk/libcdvd/libcdvd	.data.cd_scmd_client	0x567e08	0x28
 sdk/libipu/libipu_2E2220	.data.ipu_quant	0x567e40	0x50
 sdk/libipu/libipu_2E2220	.data.ipu_vq	0x567e90	0x20
-game/platform/ffx_2D9730	.data.tk_language	0x567eb0	0x1
-game/platform/ffx_2D9730	.data.ffx_video_mode	0x567eb1	0x1	D_00567EB1=0
+game/platform/ffx_mode	.data.tk_language	0x567eb0	0x1
+game/platform/ffx_mode	.data.ffx_video_mode	0x567eb1	0x1	D_00567EB1=0
 sdk/libgcc/libgcc2	.data.crt_dtor_cursor	0x567eb4	0x4
 sdk/libkernl/tty	.data.sbrk_cursor	0x568634	0x4
 sdk/libkernl/tty_2F9090	.data.kernel_patch_entries	0x568da0	0x40

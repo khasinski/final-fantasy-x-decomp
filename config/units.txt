@@ -365,20 +365,20 @@ game/snd/snd_2D81E8	0x2d81e8	0x2d8780	tu	tu_343	low; ~Snd
 game/snd/snd_2D8780	0x2d8780	0x2d89c8	tu	tu_344	low; ~Sqs
 game/tk/tk_2D89C8	0x2d89c8	0x2d9188	tu	tu_345	low; ~Tk
 game/tk/tk_2D9188	0x2d9188	0x2d9730	tu	tu_346	low; ~FFXGetHddEnable
-game/platform/ffx_2D9730	0x2d9730	0x2d98a8	tu	tu_347	low; libgraph; split at 0x2d98a8: library split: 0x2D9730-0x2D98A8 is FFX platform glue (FFXIsPC, FFXGetLang, FFXSetVideoMode: Switch-port names), 0x2D98A8 is sceGsResetGraph (libgraph); tu_map's low boundary 0x2D9730 put both in one TU
+game/platform/ffx_mode	0x2d9730	0x2d98a8	tu	tu_347	low; libgraph; split at 0x2d98a8: library split: 0x2D9730-0x2D98A8 is FFX platform glue (FFXIsPC, FFXGetLang, FFXSetVideoMode: Switch-port names), 0x2D98A8 is sceGsResetGraph (libgraph); tu_map's low boundary 0x2D9730 put both in one TU
 sdk/libgraph/libgraph	0x2d98a8	0x2dba00	tu	tu_347	low; libgraph; split at 0x2d98a8: library split: 0x2D9730-0x2D98A8 is FFX platform glue (FFXIsPC, FFXGetLang, FFXSetVideoMode: Switch-port names), 0x2D98A8 is sceGsResetGraph (libgraph); tu_map's low boundary 0x2D9730 put both in one TU
 sdk/libdma/libdma	0x2dba00	0x2dc110	tu	tu_348	medium; libdma
-game/platform/platform_2DC110	0x2dc110	0x2dc188	tu	tu_349	flag split; VU0 control helpers
-game/platform/platform_2DC188	0x2dc188	0x2dc1a0	tu	tu_349	flag split; VU0 control helpers
-game/platform/platform_2DC1A0	0x2dc1a0	0x2dc250	tu	tu_349	flag split; VU0 control helpers
-game/platform/platform_2DC250	0x2dc250	0x2dc2b0	tu	tu_349	flag split; VU0 control helpers
-game/platform/platform_2DC2B0	0x2dc2b0	0x2dc580	tu	tu_349	flag split; VU0 control helpers
-game/platform/ffx_2DC580	0x2dc580	0x2dc638	tu	tu_350	flag split; FFX VU control helpers
-game/platform/ffx_2DC638	0x2dc638	0x2dc650	tu	tu_350	flag split; FFX VU control helpers
-game/platform/ffx_2DC650	0x2dc650	0x2dc700	tu	tu_350	flag split; FFX VU control helpers
-game/platform/ffx_2DC700	0x2dc700	0x2dc7d8	tu	tu_350	flag split; FFX VU control helpers
-game/platform/ffx_2DC7D8	0x2dc7d8	0x2dce38	tu	tu_350	flag split; FFX VU control helpers
-game/platform/ffx_2DCE38	0x2dce38	0x2ddb48	tu	tu_351	low; ~FFXVu0InnerProduct
+game/platform/devvu0_busy	0x2dc110	0x2dc188	tu	tu_349	flag split; VU0 control helpers
+game/platform/devvu0_reset	0x2dc188	0x2dc1a0	tu	tu_349	flag split; VU0 control helpers
+game/platform/devvu0_pause	0x2dc1a0	0x2dc250	tu	tu_349	flag split; VU0 control helpers
+game/platform/devvu0_stop	0x2dc250	0x2dc2b0	tu	tu_349	flag split; VU0 control helpers
+game/platform/devvu0	0x2dc2b0	0x2dc580	tu	tu_349	flag split; VU0 control helpers
+game/platform/devvu_mem	0x2dc580	0x2dc638	tu	tu_350	flag split; FFX VU control helpers
+game/platform/devvu1_reset	0x2dc638	0x2dc650	tu	tu_350	flag split; FFX VU control helpers
+game/platform/devvu1_pause	0x2dc650	0x2dc700	tu	tu_350	flag split; FFX VU control helpers
+game/platform/devvu1	0x2dc700	0x2dc7d8	tu	tu_350	flag split; FFX VU control helpers
+game/platform/devvu1_state	0x2dc7d8	0x2dce38	tu	tu_350	flag split; FFX VU control helpers
+game/platform/vu0_math	0x2dce38	0x2ddb48	tu	tu_351	low; ~FFXVu0InnerProduct
 sdk/libpad/libpad	0x2ddb48	0x2deef0	tu	tu_352	low; libpad
 sdk/libmc/libmc	0x2deef0	0x2e06d0	tu	tu_353	medium; libmc
 sdk/libcdvd/libcdvd	0x2e06d0	0x2e2220	tu	tu_354	medium; libcdvd
