@@ -1080,3 +1080,14 @@ void TkMenuIShopDebugDraw(void)
     }
 #endif
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuIShopProcs __attribute__((section(".data.tk_ishop"))) = {
+    .update = (int (*)())TkMenuCtrlIShop,
+    .draw = (int (*)())TkMenuIShopDrawDebug,
+    .onRegister = (void (*)(V5Proc *, int))TkMenuIShopLoadLayout,
+    .activate = (void (*)(V5Proc *, int))TkMenuIShopActivate,
+    .sleep = (void (*)(V5Proc *))TkMenuIShopCloseAll,
+    .remove = (void (*)(V5Proc *))TkMenuIShopRemoveNop,
+};
+#endif
