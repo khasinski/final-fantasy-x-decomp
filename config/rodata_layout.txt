@@ -93,12 +93,12 @@ jtbl jtbl_0056BB00 game/libmscd 0x56bb00
 piece piece_0056BB20 0x56bb20
 jtbl jtbl_0056BFB0 game/hddcopy 0x56bfb0
 piece piece_0056BFD0 0x56bfd0
-jtbl jtbl_0056C040 game/menu/to/to_1691C8 0x56c040
-jtbl jtbl_0056C060 game/menu/to/to_1691C8 0x56c060
-jtbl jtbl_0056C080 game/menu/to/to_1691C8 0x56c080
-jtbl jtbl_0056C0A0 game/menu/to/to_1691C8 0x56c0a0
+jtbl jtbl_0056C040 game/sa/sa_menu 0x56c040
+jtbl jtbl_0056C060 game/sa/sa_menu 0x56c060
+jtbl jtbl_0056C080 game/sa/sa_menu 0x56c080
+jtbl jtbl_0056C0A0 game/sa/sa_menu 0x56c0a0
 piece piece_0056C118 0x56c118
-jtbl jtbl_0056C160 game/menu/to/to_1691C8 0x56c160
+jtbl jtbl_0056C160 game/sa/sa_menu 0x56c160
 piece piece_0056C178 0x56c178
 jtbl jtbl_0056C1E0 game/yi/yi_171EF0 0x56c1e0
 piece piece_0056C238 0x56c238

@@ -24,8 +24,8 @@ UNITS = {  # source file: folders of its functions in asm/
     "main/sg_vtex_set.c": "main/sg_vtex_set", "main/sg_vtex.c": "main/sg_vtex", "chr/ch_normals.c": "chr/ch_normals",
     "op/op_math.c": "op/op_math", "op/op_scratch.c": "op/op_scratch", "op/op_md.c": "op/op_md",
     "op/op_texture.c": "op/op_texture", "op/opp_anim_vector.c": "op/opp_anim_vector", "op/opu/opu_vector.c": "op/opu/opu_vector",
-    "platform/vu0_math.c": "platform/vu0_math", "sqs/sqs_255A08.c": "sqs/sqs_255A08", "sqs/sqs_255EA4.c": "sqs/sqs_255EA4",
-    "sa/sa_170BC4.c": "sa/sa_170BC4", "sa/sa_task.c": "sa/sa_task"}
+    "platform/vu0_math.c": "platform/vu0_math", "sa/sa_lz.c": "sa/sa_lz", "sa/sa_lz_split.c": "sa/sa_lz_split",
+    "sa/sa_movie_task.c": "sa/sa_movie_task", "sa/sa_task.c": "sa/sa_task"}
 TABLES = {"eff_sin_t": 0x4000, "g_OpVectorOperandScaleTable": 0x60, "g_OpVector256OperandScaleTable": 0x60, "D_00373710": 0x10, "g_OpuVRevOffsetTable": 0x10,
           "g_Vu0SinCoeffs": 0x10, "g_OpTexSizeTable": 0x40}
 EXTRA = {"g_GsEnvInitPacket": 0x100, "g_OpMdGsEnvPacket": 0x100, "g_SgVtexTable": 8, "g_SgNormTable": 8, "D_00580E10": 8,
@@ -105,7 +105,7 @@ int t_opu(int which, int flags, u8 *pc, u8 *vectors, int selector, int *called)
     return (u8 *)end - pc;
 }
 """,
-    "sa/sa_170BC4.c": """
+    "sa/sa_movie_task.c": """
 static MovWork work;
 static void load(const u8 *ee)
 {
@@ -123,7 +123,7 @@ static void load(const u8 *ee)
 void t_predict(u8 *ee) { load(ee); SaMovAddMotionPrediction(&work); __builtin_memcpy(ee + 0x70, work.decoded, 0x1080); }
 void t_pack(u8 *ee, int offset) { load(ee); SaMovPackDecodedToU8(&work, offset); __builtin_memcpy(ee + 0x70, work.decoded, 0x1080); }
 """,
-    "sqs/sqs_255EA4.c": """
+    "sa/sa_lz_split.c": """
 int t_step(const u8 *src, const u8 *end, const u8 *next, int split, int which)
 {
     SaLzInput in = { src, split ? 0 : end, next };

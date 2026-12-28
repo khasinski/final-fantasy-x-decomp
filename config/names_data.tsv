@@ -1155,7 +1155,7 @@ D_005661F0	ffx_debugmode	steam	dataref-cooccurrence	high	steam@133c8d0 co-refs=1
 D_005661F1	g_TkIopRebootFlag	ps2	agent-review	high	TkSg_IOPInit reboots the IOP with IOPRP234.IMG when nonzero
 D_005661F2	g_TkIopModHostRootFlag	ps2	agent-review	high	with the module's b2, loads 'host0:%s.irx' instead of the project irx path
 D_005661F3	g_TkIopModFromHostFlag	ps2	agent-review	high	with the module's b3, loads the module from host0: instead of the disc
-D_005661F4	g_HddMode	ps2	agent-review	high	1 = read files from the hard disk instead of the DVD. hdd_SetMode sets it (menu_1709E0.c:69-75), g_HddInstallSavedHddMode saves and restores it (hddcopy.c:1034,1057), TkRefreshHDDMode picks HDD paths by it (tklib.c:897), a read error clears it (libmscd.c:508).
+D_005661F4	g_HddMode	ps2	agent-review	high	1 = read files from the hard disk instead of the DVD. hdd_SetMode sets it (sa_menu_action.c:69-75), g_HddInstallSavedHddMode saves and restores it (hddcopy.c:1034,1057), TkRefreshHDDMode picks HDD paths by it (tklib.c:897), a read error clears it (libmscd.c:508).
 D_005661F5	g_TkIopCdMediaFlag	ps2	agent-review	high	0: sceCdMmode(2) = DVD, nonzero: sceCdMmode(1) = CD
 D_00566210	g_SceGsGParam	ps2	agent-descr	high	returned by sceGsGetGParam
 D_00566220	g_SceGsResetPathVif1Packet	ps2	agent-review	high	two quadwords of VIF codes written to VIF1_FIFO in sceGsResetPath
@@ -2808,7 +2808,7 @@ D_00578E00	g_ChrVu1SetupRefTag	ps2	agent-review	high	DMA REF tag (qwc 0xCF) to t
 D_00579B00	g_YiRenderVu1ProgramPacket	ps2	agent-review	high	DMA tag qwc 0x2B3 then VIF MPG blocks (VU1 microcode), sent by yiRender_draw
 D_0057CB80	g_CdDecodeWork	ps2	agent-descr	high	CdDecodeWork struct with request, used by CdEnvInit/cd_read_thread_file
 D_0057CB84	g_HddModuleSectorCounts	ps2	agent-review	high	Pointer to the size in sectors of every module file: hdd_head_init sets size = table[i] << 11 for the 50 files (hddcopy.c:109). Loaded from g_HddModuleSizePath or pc_sizetbl_set (libmscd.c:1207,1270-1281). In the link it is g_CdDecodeWork+4.
-D_0057CB88	g_HddWallNextProgress	ps2	agent-review	high	Install progress (g_HddInstallDone * 64 / total) at which hdd_kabe_disp loads the next wall picture; += 14 each time, 9999 after the last one (hddcopy.c:1445-1453), start 0 (to_1691C8.c:1723).
+D_0057CB88	g_HddWallNextProgress	ps2	agent-review	high	Install progress (g_HddInstallDone * 64 / total) at which hdd_kabe_disp loads the next wall picture; += 14 each time, 9999 after the last one (hddcopy.c:1445-1453), start 0 (sa_menu.c:1723).
 D_0057CB8C	g_HddWallFrameIndex	ps2	agent-review	high	index passed to hdd_WallFrame, incremented up to 5; cleared in sa_menu_start
 D_0057CB90	g_HddResourceSize	ps2	agent-descr	high	set to size in sa_menu_start, len in HddResourceWrite
 D_0057CB94	g_HddProgressFrame	ps2	agent-review	high	value is (done << 6) / total = 0..64, passed to hdd_HelpPicture as picture index; percent (*100) is computed elsewhere (hddcopy.c:1094)

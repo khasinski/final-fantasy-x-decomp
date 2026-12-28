@@ -12,11 +12,11 @@
 
 
 #if defined(_R5900) || defined(__R5900__)
-INCLUDE_HASM("game/sqs/sqs_255EA4", sa_meth01dec_split_check_end);
+INCLUDE_HASM("game/sa/sa_lz_split", sa_meth01dec_split_check_end);
 
-INCLUDE_HASM("game/sqs/sqs_255EA4", sa_meth02dec_split);
+INCLUDE_HASM("game/sa/sa_lz_split", sa_meth02dec_split);
 
-INCLUDE_HASM("game/sqs/sqs_255EA4", sa_meth02dec_split_check_end);
+INCLUDE_HASM("game/sa/sa_lz_split", sa_meth02dec_split_check_end);
 #else
 #include "sa_lz_c.h"
 

@@ -483,39 +483,39 @@
         "0x54f540"
       ]
     },
-    "game/menu/menu_16CD98": {
+    "game/sa/sa_menu_cmd1": {
       "start": "0x16c8c8",
       "size": "0xebc"
     },
-    "game/menu/menu_16DC58": {
+    "game/sa/sa_menu_cmd2": {
       "start": "0x16d788",
       "size": "0x41c"
     },
-    "game/menu/menu_16E078": {
+    "game/sa/sa_menu_cmd3": {
       "start": "0x16dba8",
       "size": "0x3fc"
     },
-    "game/menu/menu_16E478": {
+    "game/sa/sa_menu_cmd4": {
       "start": "0x16dfa8",
       "size": "0x44c"
     },
-    "game/menu/menu_16E8C8": {
+    "game/sa/sa_menu_cmd5": {
       "start": "0x16e3f8",
       "size": "0x19c"
     },
-    "game/menu/menu_16EA68": {
+    "game/sa/sa_menu_monster": {
       "start": "0x16e598",
       "size": "0x69c"
     },
-    "game/menu/menu_16F108": {
+    "game/sa/sa_menu_names": {
       "start": "0x16ec38",
       "size": "0x1290"
     },
-    "game/menu/menu_170398": {
+    "game/sa/sa_menu_names_ext": {
       "start": "0x16fec8",
       "size": "0x648"
     },
-    "game/menu/menu_1709E0": {
+    "game/sa/sa_menu_action": {
       "start": "0x170510",
       "size": "0x1e4"
     },
@@ -2144,7 +2144,7 @@
       "start": "0x162480",
       "size": "0x32bc"
     },
-    "game/menu/to/to_1691C8": {
+    "game/sa/sa_menu": {
       "start": "0x168cc8",
       "size": "0x3bfc",
       "rodata": "0x54fba0",
@@ -10664,7 +10664,7 @@
       "size": "0x8"
     },
     "task_slot_free": {
-      "unit": "game/sa/sa_170BC4",
+      "unit": "game/sa/sa_movie_task",
       "start": "0x170b28",
       "size": "0xc"
     },
@@ -10724,7 +10724,7 @@
       "size": "0x8"
     },
     "sa_build_stamp_get": {
-      "unit": "game/sa/sa_171CE8",
+      "unit": "game/sa/sa_cd_layout",
       "start": "0x171818",
       "size": "0xc"
     },
