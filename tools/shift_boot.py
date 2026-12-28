@@ -109,8 +109,10 @@ def emulator(args, image, root):
                 proc.kill()
                 proc.wait()
     marker = f"ELF host:{image.name} with entry point at 0x00100008 is executing."
-    if marker.encode() not in log.read_bytes():
-        raise ValueError(f"{image.name}: PCSX2 did not confirm the requested ELF override")
+    messages = log.read_bytes()
+    if marker.encode() not in messages:
+        detail = [line for line in messages.splitlines() if b"ELF" in line or b"Error" in line]
+        raise ValueError(f"{image.name}: PCSX2 did not confirm the requested ELF override {detail[-3:]}")
 
 
 def boot(args, name, link, root):
