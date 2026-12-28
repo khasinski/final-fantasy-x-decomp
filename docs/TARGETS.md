@@ -94,7 +94,7 @@ from 181 C units, 72 bytes of alignment and 848 bytes of SDK imports.
 The verifier also rebuilds diagnostics, lookup tables, initialized data,
 relocation records and ELF metadata for each of the six driver layouts.
 
-The [save/load controller](../src/game/menu/tk/tk_23CBD0.c) matches on every
+The [save/load controller](../src/game/menu/tk/tk_save.c) matches on every
 local disc. The September alpha and both European previews emit diagnostic
 calls when scanning memory cards and updating save files. PAL and Korean
 International also print the assertion message and wait 120 fields before the
@@ -570,7 +570,7 @@ and can also match as a whole. These builds do not need a PAL assembly split.
 
 An optional release prefix on a [compiler flag](../config/cflags.txt)
 limits it to that release. The original Japanese save controller needs
-`jp:game/menu/tk/tk_23CBD0 -Wa,-al=/dev/null` to keep ee-as from adding four
+`jp:game/menu/tk/tk_save -Wa,-al=/dev/null` to keep ee-as from adding four
 extra instructions. The five early menu builds use the corrected delay-slot
 assembler for `to_21FDD8` so the final store of the menu IDs can share the
 call to `AtelGetHyoukaMenuEnable`.

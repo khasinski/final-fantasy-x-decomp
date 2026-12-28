@@ -1,5 +1,5 @@
 /* tu_253 0x228b08-0x22b9f8: medium; ~Tk (config/tu_map.tsv) */
-/* The Status screen, menu number 6 in the process table of the menu (tk_242040.c). It shows face, stats, weapon,
+/* The Status screen, menu number 6 in the process table of the menu (tkmenuctrl.c). It shows face, stats, weapon,
  * armor and overdrive gauge of a character; L1 and R1 change the character, confirm turns the pages with the
  * abilities of the worn equipment and the learned commands. The aeon, Overdrive and Equip screens draw with parts of
  * this file. It also reads the status layout and collects the commands of an aeon. */
@@ -40,7 +40,7 @@ enum {
 
 Task *MenuStatus_OpenMainWindow(void);
 
-/* tk_224930 draw helpers (not in funcs.h: other units call them without a prototype) */
+/* tk_mn2 draw helpers (not in funcs.h: other units call them without a prototype) */
 void TkMn2SaveFontShade(void);
 void TkMn2RestoreFontShade(void);
 void MenuDrawChrNameOrCommand(int id, int x, int y, int color);

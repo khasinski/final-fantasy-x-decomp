@@ -2,7 +2,7 @@
 /* Two parts. The first draws the subtitles over a movie when the subtitle option is on: it borrows work memory of the
  * movie player, draws message window 0 and restores the screen settings at the end; called by the files in movie/.
  * The second runs the 2D animation scenes of the menu and battle windows: eight slots in each of three groups, where
- * scenes are started and stopped by name, updated and drawn through the scene player in tk_20EC90.c. */
+ * scenes are started and stopped by name, updated and drawn through the scene player in tk_scene.c. */
 #include "common.h"
 #include "ffx/gs_psm.h"
 #include "ffx/menu_queue.h"

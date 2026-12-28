@@ -55,7 +55,7 @@ enum {
     TK_LIST_WEAPON_SELL_2 = 21
 };
 
-/* MenuListRow.b2 in these lists, except the item lists of tk_24B828.c */
+/* MenuListRow.b2 in these lists, except the item lists of tk_item.c */
 enum {
     TK_ROW_EMPTY = 0,
     TK_ROW_NORMAL = 1, /* command or equipment */

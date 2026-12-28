@@ -243,7 +243,7 @@ typedef struct PadBuffer {
 } PadBuffer;
 
 typedef struct Rec0E {
-    s16 y;          /* names guessed from the end screen of a battle, tk_220F30.c */
+    s16 y;          /* names guessed from the end screen of a battle, tk_result.c */
     u16 slide;      /* 0..0x1000 */
     s16 state;
     s16 chr;

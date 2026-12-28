@@ -3,7 +3,7 @@
 
 usage: tools/switch_status.py [--todo] [--unit <unit>]      (--chunk is an alias of --unit)
 
-<unit> is a config/units.txt name (e.g. game/rc/bg/rcbgFP, game/menu/tk/tk_22CE70) = the owner column of
+<unit> is a config/units.txt name (e.g. game/rc/bg/rcbgFP, game/menu/tk/tk_summon) = the owner column of
 config/rodata_layout.txt.  Since tools/ccwrap.py puts each gcc table in its own section, every asm
 switch function is convertible regardless of the rodata between the tables; the remaining
 constraints are checked here:

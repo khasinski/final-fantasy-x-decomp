@@ -101,7 +101,7 @@ callbacks still required by table 6.
   lists. The English option is absent. Removing its 48-byte entry
   changes the last two offsets in `g_TkMenuConfigRowListOtherLangHdd`
   from 432 and 480 to 384 and 432. The nine individual addresses
-  translate correctly, but the [C indices](../src/game/menu/tk/tk_234A30.c)
+  translate correctly, but the [C indices](../src/game/menu/tk/tk_config.c)
   would still point one row too far. September 28 also has no PAL
   projection for `g_AtelErrorNames` or `g_AtelPartyNameFormats`.
 * **Japan alone** excludes another 15 objects. ATEL tables 11 and 12

@@ -1,6 +1,6 @@
 /* tu_268 0x2416c0-0x242040: low; ~Tk (config/tu_map.tsv) */
 /* Loosely related menu helpers. The first group makes the half circle width table for the battle result screen
- * (tk_220F30.c) and builds the GS packets of a box with curved left and right ends and of a horizontal line. The
+ * (tk_result.c) and builds the GS packets of a box with curved left and right ends and of a horizontal line. The
  * second group reads and sets small menu states: open mode, dark shade over the screen, SA task group, and the flag
  * that lets the player list include members who joined once but are not in the party now. */
 #include "common.h"

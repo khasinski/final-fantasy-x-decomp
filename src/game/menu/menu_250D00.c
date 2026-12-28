@@ -1,5 +1,5 @@
 /* tu_274 0x250d00-0x250f68: low; ~Tk (config/tu_map.tsv) */
-/* Callbacks of the Help screen, menu number 11 in the process table of the menu (tk_242040.c). It waits until the
+/* Callbacks of the Help screen, menu number 11 in the process table of the menu (tkmenuctrl.c). It waits until the
  * menu data is loaded, starts the help pages with the wanted page set and then runs and draws them every frame
  * through function pointers; the pages themselves are in to_1691C8.c. When the player leaves, the main menu comes
  * back if Help was opened from there. */

@@ -125,7 +125,7 @@ Estimates cover only the named objects. No other unit was converted.
 1. `src/game/op/op_2B1720.c` — 128 bytes for `g_OpusCallbacks` at
    `0x3737a0`. The EE header asserts the size. Check the shared uses and
    interior labels at offsets 12 and 16.
-2. `src/game/menu/tk/tk_22CE70.c` — 280 bytes for the ten `AeonStat`
+2. `src/game/menu/tk/tk_summon.c` — 280 bytes for the ten `AeonStat`
    records at `0x325900`. Each has a material cost callback at offset 24.
 3. `src/game/op/opp_2AC750.c` — about 180 bytes for the draw and animation
    tables (19 and 26 slots). Confirm the ends and handle the intervening

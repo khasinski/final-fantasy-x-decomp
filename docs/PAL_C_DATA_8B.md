@@ -60,7 +60,7 @@ hand. The report tool reads compiled metadata and emits counts.
   grid directories reference existing texture, shape and node symbols.
 * All three pilot follow-ups landed. `op_2B1720.c` owns 128 bytes,
   `opp_2AC750.c` owns two disjoint ranges of 76 and 104 bytes, and
-  `tk_22CE70.c` owns 280 bytes of summon stat records in addition to
+  `tk_summon.c` owns 280 bytes of summon stat records in addition to
   its menu procedure.
 
 ## Structure arrays

@@ -168,7 +168,7 @@ void MenuSummon_DrawList(int slide, int unused, int selectionStep);
 extern char g_TOMacroCmdValueFmt[];
 extern char g_TONumberFmtBuf[];
 
-/* Menu entry points with no other declaration (to_214650.c, to_21F9A8.c, to_212EA8.c, to_21D048.c, tk_224930.c). */
+/* Menu entry points with no other declaration (to_214650.c, to_21F9A8.c, to_212EA8.c, to_21D048.c, tk_mn2.c). */
 void TOBtlInit(void);
 void TOBtlDrawActiveChrCursor(int character);
 void TOBtlDrawCtbWindow(int x, int y);

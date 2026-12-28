@@ -1,7 +1,7 @@
 /* tu_225 0x200c58-0x201760: low; unk_200C58 (config/tu_map.tsv) */
 /* Draws the plates of one party member in the menus. The full plate has the name, HP, MP, sphere level (S.Lv) and the
  * AP still missing to the next one; smaller versions show name, HP and MP or only the name. For an invalid member
- * number the first two draw an empty plate. The tk_224930.c wrappers put the plates into the menu draw packet; the
+ * number the first two draw an empty plate. The tk_mn2.c wrappers put the plates into the menu draw packet; the
  * version that sends its own packet is used by the Ability menu. */
 #include "common.h"
 #include "ffx/menu_queue.h"
