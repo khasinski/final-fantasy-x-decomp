@@ -575,6 +575,28 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x30b1, "Wrong size: build/src/game/chr/ch_104718.c.o(.data.chr_motion_groups)");
         . = 0x3035b1 - 0x300500;
         build/build/cut/data.data_003035B1.s.o(.data)
+        . = 0x3035c0 - 0x300500;
+        build/src/game/main/sg_106440.c.o(.data.sg_light_dir0)
+        ASSERT(. == ADDR(.data) + 0x30d0, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_dir0)");
+        . = 0x3035d0 - 0x300500;
+        build/src/game/main/sg_106440.c.o(.data.sg_light_dir1)
+        ASSERT(. == ADDR(.data) + 0x30e0, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_dir1)");
+        . = 0x3035e0 - 0x300500;
+        build/build/cut/data.data_003035E0.s.o(.data)
+        . = 0x3035f0 - 0x300500;
+        build/src/game/main/sg_106440.c.o(.data.sg_light_color0)
+        ASSERT(. == ADDR(.data) + 0x3100, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color0)");
+        . = 0x303600 - 0x300500;
+        build/src/game/main/sg_106440.c.o(.data.sg_light_color1)
+        ASSERT(. == ADDR(.data) + 0x3110, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color1)");
+        . = 0x303610 - 0x300500;
+        build/src/game/main/sg_106440.c.o(.data.sg_light_color2)
+        ASSERT(. == ADDR(.data) + 0x3120, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color2)");
+        . = 0x303620 - 0x300500;
+        build/src/game/main/sg_106440.c.o(.data.sg_light_ambient)
+        ASSERT(. == ADDR(.data) + 0x3130, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_ambient)");
+        . = 0x303630 - 0x300500;
+        build/build/cut/data.data_00303630.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");

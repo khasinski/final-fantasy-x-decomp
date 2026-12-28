@@ -218,3 +218,13 @@ void Light_Set(s32 idx, s32 r, s32 g, s32 b, s32 a, s32 e)
         func_20271A0(idx, r, g, b, a, e);
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Sg_InitLight builds the normal and color matrices from these vectors. */
+ChrVector g_SgLightDir0 PAL_DATA("sg_light_dir0") = { 1.0f, 1.0f, 0.0f, 0.0f };
+ChrVector g_SgLightDir1 PAL_DATA("sg_light_dir1") = { -1.0f, 1.0f, 0.0f, 0.0f };
+ChrVector g_SgLightColor0 PAL_DATA("sg_light_color0") = { 1.0f, 1.0f, 1.0f, 1.0f };
+ChrVector g_SgLightColor1 PAL_DATA("sg_light_color1") = { 1.0f, 1.0f, 1.0f, 1.0f };
+ChrVector g_SgLightColor2 PAL_DATA("sg_light_color2") = { 0.0f, 0.0f, 0.0f, 1.0f };
+ChrVector g_SgLightAmbientColor PAL_DATA("sg_light_ambient") = { 0.2f, 0.2f, 0.2f, 1.0f };
+#endif
