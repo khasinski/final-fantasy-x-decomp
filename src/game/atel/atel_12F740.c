@@ -2918,3 +2918,10 @@ int D_0036E998[] PAL_DATA("native_0221_values") = {
 };
 int D_0036F0E0[] PAL_DATA("native_0222_values") = { [0] = 0x02590001 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* AlBhedDictionary_Step scans one directory entry per request and
+ * records occupied save slots in a four-word bitset. */
+s32 g_AtelCardSlotUsedMask[4] PAL_DATA("atel_card_used") = { 0 };
+McTblGetDir g_AtelCardDirEntry PAL_DATA("atel_card_entry") = { 0 };
+#endif
