@@ -3,6 +3,10 @@
 [![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/arQfTWVf95)
 
 A C reconstruction of Final Fantasy X for PlayStation 2 (PAL, `SCES_504.90`).
+<!-- status.py intro -->
+The rebuilt main ELF matches the original byte for byte on all 10 identified discs.
+<!-- status.py /intro -->
+
 The matching build requires a retail ELF extracted from your disc. Most of
 the initialized data still comes from that file. The result is not shiftable.
 Moving code can invalidate fixed addresses in data and in battle effects.
@@ -12,14 +16,14 @@ Some units use an assembler rebuilt from Sony's GPL sources with
 [two fixes](tools/cc/ee-as-delay-r5900/README.md).
 [Non-PAL builds](docs/TARGETS.md) take both data and assembly from PAL.
 
-[Progress](#progress) · [Getting started](#getting-started) · [Documentation](#documentation) ·
+[Progress](#progress) · [Code map](docs/codemap.svg) · [Getting started](#getting-started) · [Documentation](#documentation) ·
 [Contributing](#contributing) · [Use of AI](#use-of-ai) · [License](#license)
 
 <!-- status.py begin -->
 ## Progress
 
-The resident EE executables match byte for byte across 10 identified discs
-(9 distinct layouts). The 6 distinct `IOPSOUND.IRX` drivers also match.
+The discs use 9 distinct EE layouts and 6 distinct `IOPSOUND.IRX` drivers.
+All of the rebuilt sound drivers match byte for byte.
 The [release report](docs/progress.json) lists 8 unverified editions separately.
 Run `make targets` to see which releases are available locally.
 
@@ -35,7 +39,10 @@ Run `make targets` to see which releases are available locally.
 The catalogue groups some adjacent symbols. It counts 11,409 C entries.
 The table counts 11,412 linked C functions, including local functions.
 An inline assembly instruction from a macro or inlined helper puts the entire
-function in the second row. See [how the counts work](docs/REPORTING.md).
+function in the second row. Pinning a variable to a register emits no inline
+assembly, so functions that only use register pins stay in the first row.
+The [source report](docs/progress.json) counts 203 register pins across the tree.
+See [how the counts work](docs/REPORTING.md).
 
 Most of PAL `.data` is still a blob from the retail executable. Compiled
 sources supply 1,896 of its 2,525,596 bytes in the packed ELF.

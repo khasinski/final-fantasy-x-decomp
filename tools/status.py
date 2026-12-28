@@ -81,7 +81,7 @@ def measure(folder):
 
 
 def summary(report):
-    """Only this block contains published progress figures in README."""
+    """Render the progress section from the published report."""
     targets = report["targets"]
     pal = targets["pal"]
     ee = pal["ee"]
@@ -102,8 +102,8 @@ def summary(report):
     table = "\n".join(rows)
     return f"""## Progress
 
-The resident EE executables match byte for byte across {len(targets)} identified discs
-({len(layouts)} distinct layouts). The {len(drivers)} distinct `IOPSOUND.IRX` drivers also match.
+The discs use {len(layouts)} distinct EE layouts and {len(drivers)} distinct `IOPSOUND.IRX` drivers.
+All of the rebuilt sound drivers match byte for byte.
 The [release report](docs/progress.json) lists {len(report['unverified'])} unverified editions separately.
 Run `make targets` to see which releases are available locally.
 
@@ -116,7 +116,10 @@ Run `make targets` to see which releases are available locally.
 The catalogue groups some adjacent symbols. It counts {ee['catalogue']['c_functions']:,} C entries.
 The table counts {code['c']['functions'] + code['c_with_asm']['functions']:,} linked C functions, including local functions.
 An inline assembly instruction from a macro or inlined helper puts the entire
-function in the second row. See [how the counts work](docs/REPORTING.md).
+function in the second row. Pinning a variable to a register emits no inline
+assembly, so functions that only use register pins stay in the first row.
+The [source report](docs/progress.json) counts {report['quality']['total']['asm_register_pin']:,} register pins across the tree.
+See [how the counts work](docs/REPORTING.md).
 
 Most of PAL `.data` is still a blob from the retail executable. Compiled
 sources supply {data['source']:,} of its {data['bytes']:,} bytes in the packed ELF.
@@ -139,12 +142,19 @@ The [Sony SDK modules](docs/IOP_VU_INVENTORY.md) are outside this scope.
 Run `make progress` to regenerate the report and this section."""
 
 
+def replace_block(text, start, stop, content):
+    before, begin, rest = text.partition(start)
+    _, end, after = rest.partition(stop)
+    if not begin or not end or text.count(start) != 1 or text.count(stop) != 1:
+        raise ValueError(f"Expected one generated section starting with {start}")
+    return before + begin + "\n" + content + "\n" + end + after
+
+
 def render(readme, report):
-    before, begin, rest = readme.partition(BEGIN)
-    _, end, after = rest.partition(END)
-    if not begin or not end or readme.count(BEGIN) != 1 or readme.count(END) != 1:
-        raise ValueError("Expected one generated progress section")
-    return before + BEGIN + "\n" + summary(report) + "\n" + END + after
+    intro = (f"The rebuilt main ELF matches the original byte for byte on all "
+             f"{len(report['targets'])} identified discs.")
+    readme = replace_block(readme, "<!-- status.py intro -->", "<!-- status.py /intro -->", intro)
+    return replace_block(readme, BEGIN, END, summary(report))
 
 
 def write_report(report, path):
