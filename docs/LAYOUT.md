@@ -7,6 +7,28 @@ The repository is organized into resident ELF translation units (`src/game/` and
 - **`overlays/group11/<reference>/`**: Matching overlay C sources and their `units.json` manifests, grouped by reference container. Shared units list all their containers in the manifest.
 - **`overlays/wip/<reference>/`**: Local unverified drafts, git-ignored and excluded from progress. See the [overlay guide](../overlays/README.md).
 
+## Which paths survive in the game?
+
+Four directory names survive in game diagnostics. All ten releases
+contain `src/chr/chr.c`, `src/chr/cache.c`, `src/main/mem.c`,
+`src/main/mem2.c` and `eiProg/pppYanagi.c`. The magazine demo also
+contains `src/id/map_id.c`. The intermediate `game/` directory, the
+placement of `eiProg/` under `particle/` and all other directory choices
+are our own.
+
+The tree uses **55 exact source basenames** from those diagnostics.
+Five more names have no separate file with the recorded name.
+`src/chr/chevent.ac` survives across the `chevent_*` command files,
+and the movie player uses `moviefunc.c` for `moviefunc.ac`.
+`src/main/sugi.c` appears in the test at the end of `sggs.c`,
+`albhed.c` in the Al Bhed loader in `mes_draw.c` and `tkdbg.c` in
+the September debug font allocator in `snd_status.c`.
+
+The [source inventory](SOURCE_NAMES.md#source-name-inventory) lists all 60 names by release.
+The [module list](../config/modules.tsv) describes address regions and exceptions.
+An exact unit start takes priority over the family and region. See the
+[directory decisions](SOURCE_NAMES.md#directory-decisions) for the evidence.
+
 ## Resident ELF Address Map
 
 The link order of the resident executable (`SCES_504.90`) is defined in `config/units.txt`. Game and SDK regions interleave around `0x002D9730..0x002DDB48`:
@@ -30,24 +52,25 @@ Regional additions are listed separately in [extra_units.txt](../config/extra_un
 | Directory | Units | Description & Evidence |
 |---|---:|---|
 | `game/` | 2 | `libmscd.c` (`dvd_cd_fat_*`), `hddcopy.c` (`hdd_`/`hd_`) |
-| `chr/` | 38 | Character and model system (`src/chr/chr.c`, `src/chr/cache.c`, `Ch_`/`ChN_`, `tex_anim.c`) |
+| `chr/` | 34 | Character and model system (`src/chr/chr.c`, `src/chr/cache.c`, `Ch_`/`ChN_`, `tex_anim.c`) |
+| `id/` | 1 | Map and event IDs (OPM `src/id/map_id.c`) |
 | `main/` | 23 | Memory and scene graph core (`src/main/mem.c`, `src/main/mem2.c`, `Sg_`/`sg_`) |
-| `tk/` | 9 | Toolkit, CD/save/thread helpers (`tklib.c`, `Tk*`) |
-| `atel/` | 40 | ATEL event script virtual machine (`Atel*`, `0x00126D68..0x0014F3E0`) |
+| `tk/` | 11 | Message speed, vibration, CD, save and thread helpers (`tklib.c`, `Tk*`) |
+| `atel/` | 41 | ATEL event script VM and table 4 screen, scene and light commands |
 | `battle/` | 47 | Battle engine and camera (`Ms*`, `0x00153EA0..0x00157798` and `0x001A56F8..0x001EF910`) |
 | `movie/` | 5 | FMV playback and audio streaming (`movie_cd.c`, `movie_str.c`) |
-| `menu/` | 17 | Menu core (`0x001691C8..0x00170BC4` and `0x001EF910..0x00251178`) |
-| `menu/to/` | 32 | Text, font, battle UI, and windowing (`TO*`/`_TO*`, `meswin.c`) |
-| `menu/tk/` | 24 | Menu screens and control ([filename pilot](SOURCE_NAMES.md)) |
-| `sa/` | 3 | Task scheduler (`sa_task.c`) |
+| `menu/` | 8 | Menu overlays, messages and choice windows |
+| `menu/to/` | 31 | Text, font, battle UI, and windowing (`TO*`/`_TO*`, `meswin.c`) |
+| `menu/tk/` | 24 | Menu screens and control ([Tk names](SOURCE_NAMES.md#menu-pilot)) |
+| `sa/` | 15 | Task scheduler, Help and HDD menus, CD layout, movie decoding and LZ decompression |
 | `yi/` | 23 | Field map and image management (`yi*`, `yiMemory.c`) |
 | `rc/` | 10 | Render core and effect runner (`rcBBox.c`, `rcPacket.c`, `rcef*`, `Yn_*`) |
 | `rc/bg/` | 12 | Background rendering (`rcbg*.c`) |
 | `rc/dt/` | 4 | Data tables (`rcdt*.c`) |
 | `rc/fx/` | 6 | Render effects (`rcfx*.c`) |
-| `sqs/` | 5 | Sound sequencer (`Sqs*`, `iMusic*`, `iVoice*`, `decode.c`, `read_debug.c`) |
-| `abm/` | 5 | Ability map / Sphere Grid (`abmap_*`, `eiAbm*`) |
-| `particle/` | 19 | Particle system (`Ke*`, `0x00266A48..0x002931B0`) |
+| `sqs/` | 3 | Sound sequencer (`Sqs*`, `iMusic*`, `iVoice*`, `decode.c`, `read_debug.c`) |
+| `abm/` | 6 | Sphere Grid, character balance and summon material costs |
+| `particle/` | 18 | Particle system (`Ke*`, `ppp*`) |
 | `particle/eiProg/` | 9 | Particle programs (`eiProg/pppYanagi.c`, `ppp*`) |
 | `op/` | 19 | Effect program opcodes (`op_*`, `opus_*`, `opp_*`, `opf_*`) |
 | `op/opu/` | 6 | Effect utility opcodes (`opu_*`) |
@@ -82,7 +105,7 @@ and `configure.py` cuts the same ranges out of the data that splat extracts (`bu
 
 ## Unit Naming Conventions
 
-1. **ELF `__FILE__` strings**: Units containing an original `__FILE__` assertion or debug string keep their original filename stem (`chr.c`, `cache.c`, `mem.c`, `mem2.c`, `tklib.c`, `rcbgFP.c`, `meswin.c`, `pppYanagi.c`, etc.).
+1. **ELF `__FILE__` strings**: A diagnostic can identify an original name within a build unit (`chr.c`, `cache.c`, `mem.c`, `mem2.c`, `tklib.c`, `rcbgFP.c`, `meswin.c`, `pppYanagi.c`, etc.).
 2. **Identified SDK objects**: Single-object SDK units use the library stem (`libgraph.c`, `libdma.c`, `libpad.c`, `libmc.c`, `libcdvd.c`, `fp_bit.c`, `vfprintf.c`, `tty.c`, `iopreset.c`).
-3. **Address-based names.** Earlier layout work used the dominant symbol family or directory followed by the PAL start. The [name map](../config/source_names.tsv) records those paths and their proposed replacements. Only the 24 files in `game/menu/tk/` have moved.
+3. **Address-based names.** Earlier layout work used the dominant symbol family or directory followed by the PAL start. The [name map](../config/source_names.tsv) pairs all 342 former paths with the current names. The PAL start addresses remain in `config/units.txt`.
 4. **Compiler splits.** Related parts keep separate entries in `config/units.txt`. See [the naming notes](SOURCE_NAMES.md) for shared stems, original filename evidence and mixed units.

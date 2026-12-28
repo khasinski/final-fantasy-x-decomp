@@ -127,7 +127,7 @@ and the [IOP guide](iop/README.md).
 
 [Source layout](docs/LAYOUT.md) describes each subsystem and its address range.
 The [source name map](config/source_names.tsv) pairs address-based filenames
-with their proposed or current paths. [Look up a unit](docs/SOURCE_NAMES.md)
+with their current paths. [Look up a unit](docs/SOURCE_NAMES.md)
 by either name or its PAL address.
 
 ## Documentation

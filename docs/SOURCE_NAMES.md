@@ -1,24 +1,22 @@
 # Resident source names
 
 The [name map](../config/source_names.tsv) covers all 342 address-named
-C files in the tree at `3a317059f`. Only the 24 files in
-[`src/game/menu/tk/`](../src/game/menu/tk) have been renamed. The other
-318 entries are proposals. No files moved between directories, and no
-unit was merged or split. The map excludes newlib, IOP and overlays.
+C files at `3a317059f`. All 342 have been renamed. The first 24 belong to
+[the Tk menu](../src/game/menu/tk). Of the remaining 318, 22 also changed
+directories. No build unit was split or merged. The map excludes newlib,
+IOP and overlays. The shared LZ header moved with its callers.
 
 ## Find a file
 
 Run `python3 -B tools/source_names.py 0x23cbd0` from the repository root.
 The first line is the current path. The command also accepts a former
-path, either filename or a bare stem such as `tk_save`. For a pending
-rename it prints the existing address-based path first and labels the
-proposal separately. The [PAL unit list](../config/units.txt) retains the
-start and end addresses. The first block of each unit in the
+path, either filename or a bare stem such as `tk_save`. The [PAL unit list](../config/units.txt)
+retains the start and end addresses. The first block of each unit in the
 [code map](codemap.svg) shows its source path on hover.
 
 ## How to read the map
 
-Each row gives the old and proposed paths, the basis for the name,
+Each row gives the old and current paths, the basis for the name,
 one observation and a confidence rating. **Only `original` identifies a
 developer filename.** The other names are ours.
 
@@ -57,23 +55,68 @@ controllers live in `tk_ishop.c` and `tk_wshop.c`.
 code on a semicircle table and curved GS packets. It ends with a few
 short menu state accessors. Those two mixed units have medium confidence.
 
+## Source name inventory
+
+The ten verified discs contain nine distinct resident EE executables.
+The European demo and beta share one executable. Counting each source
+filename once across all releases gives **60 names**. The tree already
+used 41 of them before the renames. The 14 `original` rows in the
+[name map](../config/source_names.tsv) bring that number to 55.
+The five other names identify code inside differently named files.
+
+Every release contains the same 41 PAL `.c` names and `moviefunc.ac`
+(PAL `0x56b5c0`). The other 18 names occur in the following releases.
+
+* Only the US Official PlayStation Magazine demo (`opm`) contains
+  `ch_tim.c`, `ch_seq.c`, `ch_calc.c`, `ch_draw.c`, `ch_func.c`,
+  `ch_anim.c`, `ch_data.c`, `ch_physics.c`, `ch_texture.c` and
+  `chevent.ac` under `src/chr/`, along with `sggs.c`, `sugi.c` and
+  `util.c` under `src/main/` and `src/id/map_id.c`.
+* Japan (`jp`), the European demo and beta, the September US alpha
+  (`sep28`) and `opm` contain both `albhed.c` and `mes.c`.
+* The European demo and beta and `sep28` contain `tkmenuctrl.c`.
+* Only `sep28` contains `tkdbg.c`.
+
+| EE release | .c | .ac | Total |
+|---|---:|---:|---:|
+| Each of pal, usa, oct26, jp-intl, intl | 41 | 1 | 42 |
+| jp | 43 | 1 | 44 |
+| Each of eudemo, eubeta | 44 | 1 | 45 |
+| sep28 | 45 | 1 | 46 |
+| opm | 56 | 2 | 58 |
+| Distinct across all ten discs | 58 | 2 | 60 |
+
 ## What the release strings establish
 
 The addresses below are EE virtual addresses in the named release. To
 repeat a check, resolve the symbol in the [release layout](../config/targets),
 read the string at its offset from the retail `.rodata` base and check the
 file and line arguments at the call site. The map includes the OPM
-addresses for the nine `src/chr` names and `src/id/map_id.c`.
+addresses for the nine `src/chr` C names and `src/id/map_id.c`.
+The other regional diagnostics can be reproduced at the following addresses.
+
+| Source | jp | eudemo and eubeta | sep28 | opm |
+|---|---|---|---|---|
+| albhed.c | 0x543750 | 0x54e210 | 0x55c290 | 0x55adc0 |
+| mes.c | 0x543948 | 0x54e408 | 0x55c488 | 0x55afb8 |
+| tkmenuctrl.c | — | 0x5519d0 | 0x55fa50 | — |
+| tkdbg.c | — | — | 0x563798 | — |
+
+`TOLoadAlbhedTable` records line 132 in Japan and 43 in the other
+four releases with this allocation. `MacroDic_Load` records line 2218
+in Japan, 2243 in the European previews, 2259 in September and 2245 in
+the magazine demo. `TkMenuMainAllocWindow` reports line 1630 on
+allocation failure. `TkEnableDebugFont` allocates its buffer at line 29.
 
 * OPM points to `ch_calc.c` in the character calculations, in the existing
   `ch_neck.c` checks at lines 1522–1566 and in the following `Ch_Check`
   at line 1801. By `Ch_ShadowSetHeight` the diagnostics cite `ch_draw.c`.
   The same string at `0x552e48` continues through the texture checks at
-  lines 1280–1301 and the point-light allocation at 1391. The proposed
+  lines 1280–1301 and the point-light allocation at 1391. The
   `ch_draw_tex.c` and `ch_draw_light.c` reflect that continuation.
 * Three units at `0x110158`, `0x1106a8` and `0x110910` share OPM's
   `ch_func.c` at `0x5533c0`. Their checks progress through lines 9–259,
-  276–429 and 434–640. The proposed continuation names are
+  276–429 and 434–640. The continuation names are
   `ch_func_motion.c` and `ch_func_model.c`.
 * The [character event checks](../include/ffx/chr_event_assert.h) cite
   `src/chr/chevent.ac` at OPM `0x556668`. Six successive sets of line
@@ -93,7 +136,7 @@ addresses for the nine `src/chr` names and `src/id/map_id.c`.
 * September's `tkdbg.c` at `0x563798` identifies the debug font allocation
   at line 29 in a unit also handling sound errors and host logging.
   The name applies only to the preview-specific portion. The movie
-  player's `moviefunc.ac` is evidence for the stem of the proposed
+  player's `moviefunc.ac` is evidence for the stem of the
   `moviefunc.c`. The changed extension is our choice.
 
 ## Groups to keep together
@@ -134,7 +177,9 @@ keep the separate link inputs visible.
   related effect waits between its final two units.
 * The `sa_menu` callbacks populate the same help tables. One cut divides
   the name getters within one character's equipment abilities. The five
-  command filenames use game command IDs, with gaps documented in the map.
+  files `sa_menu_cmd1.c` through `sa_menu_cmd5.c` follow link order. Each
+  starts with the command range and any gaps. The remaining predicates
+  for 0x3113 through 0x311e are in `sa_menu_monster.c`.
   The `tk_atel` pair shares table 1 and the `yiAtel` group shares table 8.
 * The `sa_lz` pair shares decoder code across an alignment change. The
   four adjacent particle random-key files vary the component widths.
@@ -143,27 +188,46 @@ keep the separate link inputs visible.
 
 ### Directory decisions
 
-No directory moves are proposed. OPM gives a historical `src/id` path
-for the map ID routines, currently alongside the character code. The
-table 4 and 5 handlers cross `chr` and `main`. The NKZ formulas cross
-the Sphere Grid and particle directories, with aeon HP and MP gains in
-`nkz_balance` and the other eight stats before the particle callbacks in
-`nkz_balance_stats`. Moving a whole mixed unit would also move unrelated code.
+* OPM supplies `src/id/map_id.c`. Its `ch_draw.c` diagnostics also extend
+  through the point light allocator, so `ch_draw_light.c` belongs in `chr`.
+* `sg_symbols.c` and `sg_dump.c` join the `main` diagnostics. The former
+  resolves host ELF symbols for assertion reports. The latter prints
+  matrices and memory through the same debug output.
+* The three `atel_cmd_*` files for screen, scene and lighting commands
+  implement native table 4 and pop arguments from the event VM stack.
+* All ten `sa_menu*` units in `sa` share condition, setter and action
+  tables for the Help and HDD screens. The two `sa_lz*` units implement
+  the two compression methods used by both audio and disc readers.
+  Their private header stays beside them.
+* In [nkz_balance_stats.c](../src/game/abm/nkz_balance_stats.c), the ten
+  balance functions occupy 928 bytes and the four particle callbacks
+  occupy 256 bytes. The summon menu's `g_TkMenuSummonGrowStats` table
+  joins the eight material cost functions to the HP and MP formulas
+  in `nkz_balance.c`. The mixed unit stays together in `abm`.
+* `tk_msg_speed.c` and `tk_vibrate.c` own state used beyond event scripts.
+  Text scrolling reads the language factors. Effect code also starts
+  vibration, which combines eight requests into two motor strengths.
 
 ## Reproduction
 
-Run `python3 -B -m unittest tests.test_source_names` and
-`python3 -B tools/codemap.py`. The [build list](../config/units.txt)
-owns the live paths. The [boundary finder](../tools/find_tus.py)
-adds overlapping source names to the evidence column after inference.
-A fresh run with the current symbols found 369 groups. The historical
-[study](TU.md) has 375. Four menu starts fall inside fresh groups, so
-the annotations use intersecting address ranges. Both maps retain all
-24 paths without changing any inferred cuts.
+The [link order](../config/units.txt) supplies the PAL boundaries.
+`python3 -B tools/mk_units.py` restores the paths from the name map by
+PAL start and checks the [directory exceptions](../config/modules.tsv).
+`python3 -B tools/relayout.py` also refreshes the splat segment list and
+the `source:` tags in the historical [TU study](TU.md). Both commands
+accept `--check` for a read-only comparison. Run `python3 -B tools/codemap.py`
+to refresh the SVG and `python3 -B -m unittest tests.test_source_names`
+to verify the paths and evidence.
+
+The [boundary finder](../tools/find_tus.py) adds the same tags after
+inference. It estimates 369 groups with current symbols. The historical
+study records 375. Both cover 341 renamed units. The graphics stub at
+`0x1000c8` precedes the study's start at `0x100108`. All 342 appear
+in the link order and on the code map.
 
 Case-insensitive stem checks cover resident, assembly, overlay, IOP and
-VU sources. The proposed `ee_sifrpc`, `ee_fileio` and `ee_loadfile` avoid
+VU sources. The stems `ee_sifrpc`, `ee_fileio` and `ee_loadfile` avoid
 collisions with IOP objects. Four generated function listings have the same
-case-folded stem as their proposed owner (`Ch_Anim`, `Sg_Main`, `Sg_Capture`
+case-folded stem as their owner (`Ch_Anim`, `Sg_Main`, `Sg_Capture`
 and `opu_unit`). They live inside per-unit assembly directories. No two
 sources share an object path or assembly directory.
