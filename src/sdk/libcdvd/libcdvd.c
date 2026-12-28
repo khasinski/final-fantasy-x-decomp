@@ -1529,3 +1529,17 @@ int sceCdStCall(u32 lbn, u32 sectors, void *buf, int command, sceCdRMode *mode)
     return result;
 }
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* Semaphore creation replaces the invalid IDs. RPC binding is lazy and each
+ * command family checks its own state for a negative value on first use. */
+int g_SceCdCallbackSema PAL_DATA("cd_callback_sema") = -1;
+int g_SceCdNCmdSema PAL_DATA("cd_ncmd_sema") = -1;
+int g_SceCdSCmdSema PAL_DATA("cd_scmd_sema") = -1;
+int g_SceCdNCmdBindState PAL_DATA("cd_ncmd_bind") = -1;
+int g_SceCdPowerOffHandlerState PAL_DATA("cd_poweroff") = -1;
+int g_SceCdSearchBindState PAL_DATA("cd_search_bind") = -1;
+int g_SceCdDiskReadyBindState PAL_DATA("cd_ready_bind") = -1;
+int g_SceCdSCmdBindState PAL_DATA("cd_scmd_bind") = -1;
+int g_SceCdInitBindState PAL_DATA("cd_init_bind") = -1;
+#endif
