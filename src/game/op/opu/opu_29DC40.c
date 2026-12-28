@@ -1316,3 +1316,27 @@ void opus_v_chara_all(float *out)
     out[1] = sumY / (float)count;
     out[2] = sumZ / (float)count;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* opu_v_rev uses the vector number to find its first float in ScriptSub. */
+s16 g_OpuVRevOffsetTable[6] PAL_DATA("op_vector_offsets") = {
+    offsetof(ScriptSub, params[0]), offsetof(ScriptSub, params[1]),
+    offsetof(ScriptSub, velocity[0]), offsetof(ScriptSub, velocity[1]),
+    offsetof(ScriptSub, acceleration[0]), offsetof(ScriptSub, acceleration[1])
+};
+
+/* Scale one signed operand per lane. Position, velocity and acceleration
+ * have two vectors each. The 256 variant multiplies each factor by 256. */
+#define VECTOR_FACTORS(scale) { (scale), (scale), (scale), (scale) }
+s32 g_OpVectorOperandScaleTable[6][4] PAL_DATA("op_vector_scale") = {
+    VECTOR_FACTORS(4096), VECTOR_FACTORS(4096),
+    VECTOR_FACTORS(16), VECTOR_FACTORS(16),
+    VECTOR_FACTORS(1), VECTOR_FACTORS(1)
+};
+s32 g_OpVector256OperandScaleTable[6][4] PAL_DATA("op_vector_scale256") = {
+    VECTOR_FACTORS(4096 * 256), VECTOR_FACTORS(4096 * 256),
+    VECTOR_FACTORS(16 * 256), VECTOR_FACTORS(16 * 256),
+    VECTOR_FACTORS(256), VECTOR_FACTORS(256)
+};
+#undef VECTOR_FACTORS
+#endif
