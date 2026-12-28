@@ -1,6 +1,24 @@
 # Coding Style
 
-Source code targets plain C89 compiled with `ee-gcc 2.9-991111-01 -O2 -G0`. Functions must compile to byte-identical machine code without `#if 0`, `NON_MATCHING`, or inline assembly workarounds.
+Source code targets C89 compiled with `ee-gcc 2.9-991111-01 -O2 -G0`. Functions must compile to byte-identical machine code. Avoid `#if 0` and `NON_MATCHING` alternatives.
+
+## Register allocation and assembly
+
+Prefer ordinary C. If the matching build needs a particular register allocation,
+use a local binding such as `register s32 count __asm__("$16")` and explain the
+constraint with `DEBT(REG)`. A binding emits no assembly instructions. Keep
+the variable's type and purpose clear, and check every affected release when
+changing or removing the binding.
+
+An empty `__asm__` can constrain scheduling or keep an operand live. Document
+the required ordering with `DEBT(ORDER)`. The [build report](REPORTING.md)
+counts an emitted empty block as inline assembly. A register binding alone
+leaves the function in the first C category.
+
+Use the [assembly policy](ASM_POLICY.md) for instruction blocks, including
+VU0/MMI helpers, system instructions and whole-function assembly. Keep
+ordinary control flow in C. Do not paste disassembly into a C function to
+force a match.
 
 ## Guidelines
 

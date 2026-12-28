@@ -1,4 +1,4 @@
-# Period EE Assembler (`2.9-ee-991111b` Branch-Delay Fix)
+# Period EE Assembler (`2.9-ee-991111b` with branch-delay and R5900 hazard fixes)
 
 This directory contains GNU `gas` from Sony's GPL `gnu-ee-binutils-gcc-1.1.tar.gz` (`2.9-ee-991111b`), built as a 32-bit x86 Linux executable (`as`). The C compiler itself remains the unmodified `ee-gcc 2.9-991111-01`.
 
@@ -15,7 +15,7 @@ Source archive: `gnu-ee-binutils-gcc-1.1.tar.gz`
 To rebuild `as` inside Linux (with `gcc-multilib`, `make`, `flex`, `bison`, and `python3`):
 
 ```sh
-python3 tools/cc/ee-as-delay/build.py /path/to/gnu-ee-binutils-gcc-1.1.tar.gz
+python3 tools/cc/ee-as-delay-r5900/build.py /path/to/gnu-ee-binutils-gcc-1.1.tar.gz
 ```
 
-`config/cflags.txt` selects this assembler for specific units via `-Btools/cc/ee-as-delay/`. The GPLv2 license is included in [`COPYING`](COPYING).
+`config/cflags.txt` selects this assembler for specific units via `-Btools/cc/ee-as-delay-r5900/`. The GPLv2 license is included in [`COPYING`](COPYING).

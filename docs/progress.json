@@ -3,7 +3,7 @@
     "debt_markers": {
       "ALIAS": 1,
       "CAST": 51,
-      "FAKE": 112,
+      "FAKE": 113,
       "GOTO": 206,
       "NAME": 18,
       "ORDER": 187,
@@ -1084,9 +1084,7 @@
         "offset_deref": 3,
         "pointer_literal": 2,
         "pointer_mmio": 8,
-        "pointer_null": 1,
-        "temp": 216,
-        "var": 138
+        "pointer_null": 1
       },
       "src/sdk/libmc": {
         "asm_plain_mips": 9,
@@ -1135,8 +1133,8 @@
       "pointer_literal": 132,
       "pointer_mmio": 305,
       "pointer_null": 42,
-      "temp": 653,
-      "var": 367
+      "temp": 437,
+      "var": 229
     }
   },
   "schema": 2,

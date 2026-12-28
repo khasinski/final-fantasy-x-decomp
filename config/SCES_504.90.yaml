@@ -11,6 +11,8 @@ options:
   asset_path: assets
   src_path: src
   create_c_files: False
+  # The tracked assembly headers include project-specific INCLUDE_HASM support.
+  generate_asm_macros_files: False
   build_path: build
   symbol_addrs_path: config/symbol_addrs.txt
   # The linker uses the named versions in config/. Keep splat's raw output separate.
