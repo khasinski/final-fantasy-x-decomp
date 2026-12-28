@@ -671,3 +671,14 @@ void MenuKaizou_RemoveNop(void) {
 }
 
 int func_00232C80(void) { return 1; }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuKaizouProcs __attribute__((section(".data.tk_kaizou"))) = {
+    .update = (int (*)())TkMenuCtrlKaizou,
+    .draw = (int (*)())MenuKaizou_DrawEmptyPacket,
+    .onRegister = (void (*)(V5Proc *, int))MenuKaizou_InitScene,
+    .activate = (void (*)(V5Proc *, int))MenuKaizou_InitList,
+    .sleep = (void (*)(V5Proc *))MenuKaizou_Exit,
+    .remove = (void (*)(V5Proc *))MenuKaizou_RemoveNop,
+};
+#endif
