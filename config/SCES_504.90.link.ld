@@ -622,6 +622,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x3218, "Wrong size: build/src/game/chr/chr_10EA50.c.o(.data.chr_effect_linear)");
         . = 0x303718 - 0x300500;
         build/build/cut/data.data_00303718.s.o(.data)
+        . = 0x303868 - 0x300500;
+        build/src/game/chr/ch_1106A8.c.o(.data.chr_default_moves)
+        ASSERT(. == ADDR(.data) + 0x33b8, "Wrong size: build/src/game/chr/ch_1106A8.c.o(.data.chr_default_moves)");
+        . = 0x3038b8 - 0x300500;
+        build/build/cut/data.data_003038B8.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");

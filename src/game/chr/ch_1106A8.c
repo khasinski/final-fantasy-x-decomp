@@ -234,3 +234,12 @@ void Ch_SetResHide(Chr *chr, s8 v)
     CH_FUNC_CHECK(chr, 429);
     chr->hideFlags = v;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Ch_MotionSetMoves restores the indexed default when the caller passes -1. */
+s32 g_ChrDefaultMoves[20] PAL_DATA("chr_default_moves") = {
+    0, 1, 2, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 2, 3
+};
+#endif
