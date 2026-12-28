@@ -28,11 +28,17 @@ void abmap_select_nodes_by_cost(int n, u8 mode);
 
 
 
+#ifdef FFX_PARTIAL_EE
+/* The early four-link build schedules the vector load differently if it
+ * accesses a union member. Regional links still supply the original data. */
+extern u_long128 g_AbmapPlayerLightColors[];
+#else
 typedef union AbmapLightColor {
     float rgba[4];
     u_long128 quad;
 } AbmapLightColor;
 extern AbmapLightColor g_AbmapPlayerLightColors[];
+#endif
 extern float eff_sin_t[];
 
 
@@ -608,7 +614,11 @@ void AbmapResetCursorCamera(void)
     src = (u_long128 *)&lpamng->points[lpamng->currentPlayer];
     ABM_QUAD(lpamng->lightPositions) = *src;
     lpamng->lightPositions[0].z = ((float *)src)[2] - 32.0f;
+#ifdef FFX_PARTIAL_EE
+    ABM_QUAD(lpamng->lightColors) = g_AbmapPlayerLightColors[lpamng->currentPlayer];
+#else
     ABM_QUAD(lpamng->lightColors) = g_AbmapPlayerLightColors[lpamng->currentPlayer].quad;
+#endif
     lpamng->lightPositions[0].w = lpamng->lightRadius + lpamng->lightRadius;
     AbmapPulseCursor();
 }
