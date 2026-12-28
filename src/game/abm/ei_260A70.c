@@ -28,7 +28,11 @@ void abmap_select_nodes_by_cost(int n, u8 mode);
 
 
 
-extern u_long128 g_AbmapPlayerLightColors[];
+typedef union AbmapLightColor {
+    float rgba[4];
+    u_long128 quad;
+} AbmapLightColor;
+extern AbmapLightColor g_AbmapPlayerLightColors[];
 extern float eff_sin_t[];
 
 
@@ -604,7 +608,7 @@ void AbmapResetCursorCamera(void)
     src = (u_long128 *)&lpamng->points[lpamng->currentPlayer];
     ABM_QUAD(lpamng->lightPositions) = *src;
     lpamng->lightPositions[0].z = ((float *)src)[2] - 32.0f;
-    ABM_QUAD(lpamng->lightColors) = g_AbmapPlayerLightColors[lpamng->currentPlayer];
+    ABM_QUAD(lpamng->lightColors) = g_AbmapPlayerLightColors[lpamng->currentPlayer].quad;
     lpamng->lightPositions[0].w = lpamng->lightRadius + lpamng->lightRadius;
     AbmapPulseCursor();
 }
@@ -2229,10 +2233,70 @@ float NkzGetTidusLimitTime(int i) {
 }
 
 #ifndef FFX_PARTIAL_EE
-/* The initializer visits seven terminated lists for each grid variant. */
-extern u16 D_0036E758[], D_0036E760[], D_0036E768[], D_0036E770[], D_0036E778[], D_0036E780[], D_0036E790[];
-extern u16 D_0036E7B8[], D_0036E7C0[], D_0036E7C8[], D_0036E7D0[], D_0036E7D8[], D_0036E7E0[], D_0036E7F0[];
-extern u16 D_0036E818[], D_0036E820[], D_0036E828[], D_0036E830[], D_0036E838[], D_0036E840[], D_0036E850[];
+#include "ffx/op_pad.h"
+
+/* The cursor light takes the current player's four components in one load. */
+AbmapLightColor g_AbmapPlayerLightColors[7] PAL_DATA("player_lights") = {
+    { { 0.625f,    0.875f,    1.0f,   1.0f } },
+    { { 0.8203125f, 0.8203125f, 1.0f,   1.0f } },
+    { { 1.0f,      0.625f,    0.5f,   1.0f } },
+    { { 0.625f,    0.625f,    1.0f,   1.0f } },
+    { { 1.0f,      0.875f,    0.625f, 1.0f } },
+    { { 0.875f,    0.625f,    1.0f,   1.0f } },
+    { { 0.625f,    1.0f,      0.625f, 1.0f } }
+};
+
+/* The battle menu looks up the time limit by Overdrive level. It reads
+ * Auron's 32-byte rows as little-endian pad masks up to the first 0xffff. */
+float g_NkzAuronLimitTimeTable[4] PAL_DATA("auron_times") = { 4.0f, 4.0f, 4.0f, 3.0f };
+float g_NkzTidusLimitTimeTable[4] PAL_DATA("tidus_times") = { 3.0f, 3.0f, 3.0f, 2.0f };
+#define PAD_MASK(mask) ((mask) & 0xff), ((mask) >> 8)
+u8 g_NkzAuronLimitButtonDataTable[4][0x20] PAL_DATA("auron_buttons") = {
+    { PAD_MASK(OP_PAD_TRIANGLE), PAD_MASK(OP_PAD_CROSS), PAD_MASK(OP_PAD_SQUARE), PAD_MASK(OP_PAD_CIRCLE),
+      PAD_MASK(OP_PAD_LEFT), PAD_MASK(OP_PAD_RIGHT), PAD_MASK(OP_PAD_CIRCLE), PAD_MASK(0xffff) },
+    { PAD_MASK(OP_PAD_DOWN), PAD_MASK(OP_PAD_LEFT), PAD_MASK(OP_PAD_UP), PAD_MASK(OP_PAD_RIGHT),
+      PAD_MASK(OP_PAD_L1), PAD_MASK(OP_PAD_R1), PAD_MASK(OP_PAD_CROSS), PAD_MASK(OP_PAD_CIRCLE), PAD_MASK(0xffff) },
+    { PAD_MASK(OP_PAD_UP), PAD_MASK(OP_PAD_L1), PAD_MASK(OP_PAD_DOWN), PAD_MASK(OP_PAD_R1),
+      PAD_MASK(OP_PAD_RIGHT), PAD_MASK(OP_PAD_LEFT), PAD_MASK(OP_PAD_TRIANGLE), PAD_MASK(0xffff) },
+    { PAD_MASK(OP_PAD_CIRCLE), PAD_MASK(OP_PAD_RIGHT), PAD_MASK(OP_PAD_R1), PAD_MASK(OP_PAD_LEFT),
+      PAD_MASK(OP_PAD_L1), PAD_MASK(OP_PAD_TRIANGLE), PAD_MASK(0xffff) }
+};
+#undef PAD_MASK
+
+/* AbmapBuildInitialSave assigns a starting position and activates each
+ * player's separate list of nodes. Grids 0 and 1 have the same starting
+ * state but store their own copies. A node ID of zero is valid on grid 2. */
+#define STANDARD_POSITIONS { 0, 341, 540, 637, 56, 224, 448 }
+u16 g_AbmapStartPositionType0[7] PAL_DATA("start_pos0") = STANDARD_POSITIONS;
+u16 g_AbmapStartPositionType1[7] PAL_DATA("start_pos1") = STANDARD_POSITIONS;
+u16 g_AbmapStartPositionType2[7] PAL_DATA("start_pos2") = { 43, 9, 38, 13, 24, 19, 80 };
+#undef STANDARD_POSITIONS
+
+enum { START_NODE_END = 0xffff };
+u16 D_0036E758[] PAL_DATA("nodes0_0") = { START_NODE_END };
+u16 D_0036E760[] PAL_DATA("nodes0_1") = { 335, 336, START_NODE_END };
+u16 D_0036E768[] PAL_DATA("nodes0_2") = { 541, START_NODE_END };
+u16 D_0036E770[] PAL_DATA("nodes0_3") = { 636, START_NODE_END };
+u16 D_0036E778[] PAL_DATA("nodes0_4") = { 57, START_NODE_END };
+u16 D_0036E780[] PAL_DATA("nodes0_5") = { 220, 221, 222, 223, START_NODE_END };
+u16 D_0036E790[] PAL_DATA("nodes0_6") = { 449, 450, START_NODE_END };
+
+u16 D_0036E7B8[] PAL_DATA("nodes1_0") = { START_NODE_END };
+u16 D_0036E7C0[] PAL_DATA("nodes1_1") = { 335, 336, START_NODE_END };
+u16 D_0036E7C8[] PAL_DATA("nodes1_2") = { 541, START_NODE_END };
+u16 D_0036E7D0[] PAL_DATA("nodes1_3") = { 636, START_NODE_END };
+u16 D_0036E7D8[] PAL_DATA("nodes1_4") = { 57, START_NODE_END };
+u16 D_0036E7E0[] PAL_DATA("nodes1_5") = { 220, 221, 222, 223, START_NODE_END };
+u16 D_0036E7F0[] PAL_DATA("nodes1_6") = { 449, 450, START_NODE_END };
+
+u16 D_0036E818[] PAL_DATA("nodes2_0") = { START_NODE_END };
+u16 D_0036E820[] PAL_DATA("nodes2_1") = { 0, 8, START_NODE_END };
+u16 D_0036E828[] PAL_DATA("nodes2_2") = { 39, START_NODE_END };
+u16 D_0036E830[] PAL_DATA("nodes2_3") = { 13, START_NODE_END };
+u16 D_0036E838[] PAL_DATA("nodes2_4") = { 31, START_NODE_END };
+u16 D_0036E840[] PAL_DATA("nodes2_5") = { 14, 15, 16, 17, START_NODE_END };
+u16 D_0036E850[] PAL_DATA("nodes2_6") = { 40, 41, START_NODE_END };
+
 u16 *g_AbmapStartNodeListsType0[7] PAL_DATA("start_nodes0") = {
     D_0036E758, D_0036E760, D_0036E768, D_0036E770, D_0036E778, D_0036E780, D_0036E790
 };
