@@ -552,7 +552,21 @@ SECTIONS
     . = 0x300500;
     .data : SUBALIGN(1) {
         . = 0x300500 - 0x300500;
-        build/build/cut/data.data_00300500.s.o(.data)
+        D_00300500 = . + 0x0;
+        build/src/game/chr/chr.c.o(.data.chr_flag2_ids)
+        ASSERT(. == ADDR(.data) + 0xc4, "Wrong size: build/src/game/chr/chr.c.o(.data.chr_flag2_ids)");
+        . = 0x3005c4 - 0x300500;
+        build/build/cut/data.data_003005C4.s.o(.data)
+        . = 0x3005c8 - 0x300500;
+        build/src/game/chr/chr.c.o(.data.chr_id_floats)
+        ASSERT(. == ADDR(.data) + 0x164, "Wrong size: build/src/game/chr/chr.c.o(.data.chr_id_floats)");
+        . = 0x300664 - 0x300500;
+        build/build/cut/data.data_00300664.s.o(.data)
+        . = 0x303550 - 0x300500;
+        build/src/game/chr/chr.c.o(.data.sg_packet_ptr)
+        ASSERT(. == ADDR(.data) + 0x3054, "Wrong size: build/src/game/chr/chr.c.o(.data.sg_packet_ptr)");
+        . = 0x303554 - 0x300500;
+        build/build/cut/data.data_00303554.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");
