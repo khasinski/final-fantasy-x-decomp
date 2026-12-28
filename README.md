@@ -48,10 +48,21 @@ assembly, so functions that only use register pins stay in the first row.
 The [source report](docs/progress.json) counts 201 register pins across the tree.
 See [how the counts work](docs/REPORTING.md).
 
-Of 2,525,596 bytes in packed PAL `.data`, typed C definitions supply
-2,968 bytes. The split retail ELF supplies 543,008 bytes of
-[identified assets](docs/PAL_C_DATA.md) and 1,979,620 bytes still
-unclassified, which may include additional assets.
+### PAL initialized data
+
+Packed PAL `.data` contains 2,525,596 bytes. The first split separates
+entirely zero spans from spans containing any nonzero value. The last two
+columns count individual bytes, including zeros inside pointers and records.
+
+| Origin | Bytes | In zero spans | In other spans | Zero bytes | Nonzero bytes |
+|---|---:|---:|---:|---:|---:|
+| Typed C | 2,968 | 76 | 2,892 | 1,746 | 1,222 |
+| Identified assets | 543,008 | 0 | 543,008 | 183,196 | 359,812 |
+| Unclassified split | 1,979,620 | 1,762,848 | 216,772 | 1,872,843 | 106,777 |
+
+[Identified assets](docs/PAL_C_DATA.md) remain in the disc split. The
+[unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses)
+may include additional assets.
 The linker map covers 2,525,696 bytes, including
 100 trailing bytes outside the packed section.
 The link has 124 absolute symbols among 22,415 globals and

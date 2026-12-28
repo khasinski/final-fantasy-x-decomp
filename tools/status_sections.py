@@ -50,9 +50,8 @@ def data_totals(tags):
                 retail_converted=counts[4])
 
 
-def pal_assets(elf, base, raw, tags):
+def pal_assets(addresses, base, raw, tags):
     """Count only identified, disc-backed spans within packed PAL .data."""
-    addresses = {name: addr for name, addr, *_ in symbols(elf)}
     assets = {}
     end = base
     for name in ("g_AbmapMapBoardModel", "g_AbmapMapBoardModelAlt",
@@ -83,6 +82,38 @@ def pal_assets(elf, base, raw, tags):
     return assets
 
 
+def content_counts(raw, cuts, spans):
+    """Split each origin at symbol boundaries, retaining the zero bytes in mixed records."""
+    counts = {}
+    for kind, start, end in spans:
+        row = counts.setdefault(kind, dict(zero_spans=0, mixed_spans=0, zero_bytes=0, nonzero_bytes=0))
+        for stop in [x for x in cuts if start < x < end] + [end]:
+            size = stop - start
+            zeros = raw.count(0, start, stop)
+            row["zero_spans" if zeros == size else "mixed_spans"] += size
+            row["zero_bytes"] += zeros
+            row["nonzero_bytes"] += size - zeros
+            start = stop
+    return counts
+
+
+def pal_content(objects, base, raw, tags, assets, addresses):
+    # Keep the original catalogue stable as objects move from split inputs to C.
+    catalogue = Path("config/symbol_addrs.txt").read_text()
+    cuts = {int(a, 16) - base for a in re.findall(r"^\w+ = (0x\w+);", catalogue, re.M)
+            if base <= int(a, 16) < base + len(tags)}
+    for _, addr, size, info, _ in objects:
+        if info & 15 == 1 and size and base <= addr < base + len(tags) and tags[addr - base] == 1:
+            cuts.update((addr - base, addr - base + size))
+    for name, size in assets.items():
+        off = addresses[name] - base
+        tags[off:off+size] = b"\x03" * size
+    kinds = ("zero_fill", "source", "unclassified_blob", "extracted_assets")
+    spans = [(kinds[m[0][0]], m.start(), m.end())
+             for m in re.finditer(rb"\x00+|\x01+|\x02+|\x03+", tags)]
+    return content_counts(raw, sorted(cuts), spans)
+
+
 def pal_data(elf, link_map):
     """Use actual input section extents. Ignore the discarded section list."""
     report = {}
@@ -104,10 +135,13 @@ def pal_data(elf, link_map):
         packed = LAYOUTS["pal"].sections()[name][1]
         report[name] = dict(data_totals(tags[:packed]), link_span=data_totals(tags))
         if name == ".data":
-            assets = pal_assets(elf, base, raw, tags[:packed])
+            objects = list(symbols(elf))
+            addresses = {name: addr for name, addr, *_ in objects}
+            assets = pal_assets(addresses, base, raw, tags[:packed])
             count = sum(assets.values())
             report[name].update(assets=assets, extracted_assets=count,
-                                unclassified_blob=report[name]["retail_elf"] - count)
+                                unclassified_blob=report[name]["retail_elf"] - count,
+                                content=pal_content(objects, base, raw, tags[:packed], assets, addresses))
     return report
 
 

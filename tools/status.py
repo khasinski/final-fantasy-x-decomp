@@ -88,6 +88,14 @@ def summary(report):
     code = ee["code"]
     link = ee["link"]
     data = ee["data"][".data"]
+    content = data["content"]
+    data_rows = []
+    for key, label in (("source", "Typed C"), ("extracted_assets", "Identified assets"),
+                       ("unclassified_blob", "Unclassified split"), ("zero_fill", "Linker fill")):
+        if data[key]:
+            row = content[key]
+            data_rows.append(f"| {label} | {data[key]:,} | {row['zero_spans']:,} | {row['mixed_spans']:,} "
+                             f"| {row['zero_bytes']:,} | {row['nonzero_bytes']:,} |")
     overlay = pal["effects"]
     layouts = {v["layout"] for v in targets.values()}
     drivers = {v["iop"]["version"] for v in targets.values()}
@@ -121,10 +129,19 @@ assembly, so functions that only use register pins stay in the first row.
 The [source report](docs/progress.json) counts {report['quality']['total']['asm_register_pin']:,} register pins across the tree.
 See [how the counts work](docs/REPORTING.md).
 
-Of {data['bytes']:,} bytes in packed PAL `.data`, typed C definitions supply
-{data['source']:,} bytes. The split retail ELF supplies {data['extracted_assets']:,} bytes of
-[identified assets](docs/PAL_C_DATA.md) and {data['unclassified_blob']:,} bytes still
-unclassified, which may include additional assets.
+### PAL initialized data
+
+Packed PAL `.data` contains {data['bytes']:,} bytes. The first split separates
+entirely zero spans from spans containing any nonzero value. The last two
+columns count individual bytes, including zeros inside pointers and records.
+
+| Origin | Bytes | In zero spans | In other spans | Zero bytes | Nonzero bytes |
+|---|---:|---:|---:|---:|---:|
+{chr(10).join(data_rows)}
+
+[Identified assets](docs/PAL_C_DATA.md) remain in the disc split. The
+[unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses)
+may include additional assets.
 The linker map covers {data['link_span']['bytes']:,} bytes, including
 {data['link_span']['bytes'] - data['bytes']:,} trailing bytes outside the packed section.
 The link has {link['absolute_globals']:,} absolute symbols among {link['globals']:,} globals and

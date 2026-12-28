@@ -2155,6 +2155,26 @@
               "g_OpEtTexOef2": 207392
             },
             "bytes": 2525596,
+            "content": {
+              "extracted_assets": {
+                "mixed_spans": 543008,
+                "nonzero_bytes": 359812,
+                "zero_bytes": 183196,
+                "zero_spans": 0
+              },
+              "source": {
+                "mixed_spans": 2892,
+                "nonzero_bytes": 1222,
+                "zero_bytes": 1746,
+                "zero_spans": 76
+              },
+              "unclassified_blob": {
+                "mixed_spans": 216772,
+                "nonzero_bytes": 106777,
+                "zero_bytes": 1872843,
+                "zero_spans": 1762848
+              }
+            },
             "extracted_assets": 543008,
             "link_span": {
               "bytes": 2525696,

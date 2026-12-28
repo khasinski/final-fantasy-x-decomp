@@ -103,6 +103,20 @@ of each identified resource. These spans must be disjoint and come
 entirely from the disc split. See the [pilot](PAL_C_DATA.md) for the
 header fields and limits of this count.
 
+The `content` breakdown measures two different properties of packed PAL
+`.data`. For each origin, `zero_bytes` and `nonzero_bytes` count byte values.
+`zero_spans` and `mixed_spans` count bytes in ranges that are all zero
+or have at least one nonzero byte. Split ranges at catalogue symbols,
+changes of origin and the bounds of typed objects in C inputs. This keeps
+zero buffers separate even when they share an input with other data.
+Linker fill stays a separate origin.
+
+For comparison, using only the 1,202 starts in `config/symbol_addrs.txt`
+gives 769 zero spans (1,762,868 bytes) and 433 other spans (762,528 bytes).
+That estimate omits 200 bytes before the first symbol, includes padding
+in the preceding span and cannot establish individual object sizes.
+The packed section has 2,057,785 zero bytes and 467,811 nonzero bytes.
+
 For other targets, `target_image` records each write in packing order. A later
 initializer replaces the provenance of the underlying copied range.
 `source` includes linked data and explicit initializers from code or release

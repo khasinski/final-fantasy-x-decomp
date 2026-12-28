@@ -12,7 +12,7 @@ from tools.ee_elf import LAYOUTS
 from tools.status import render
 from tools.status_probe import emitted_functions
 from tools.status_quality import clean, counts
-from tools.status_sections import DATA, KINDS, Provenance, link_facts
+from tools.status_sections import DATA, KINDS, Provenance, content_counts, link_facts
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,6 +30,10 @@ class PublishedReport(unittest.TestCase):
         data = self.report["targets"]["pal"]["ee"]["data"][".data"]
         self.assertEqual(sum(data["assets"].values()), data["extracted_assets"])
         self.assertEqual(data["retail_elf"], data["extracted_assets"] + data["unclassified_blob"])
+        for kind, row in data["content"].items():
+            self.assertEqual(row["zero_spans"] + row["mixed_spans"], data[kind])
+            self.assertEqual(row["zero_bytes"] + row["nonzero_bytes"], data[kind])
+        self.assertEqual(sum(r["nonzero_bytes"] for r in data["content"].values()), 467811)
 
     def test_check_rejects_stale_number(self):
         with tempfile.TemporaryDirectory() as d:
@@ -97,6 +101,11 @@ class PublishedReport(unittest.TestCase):
 
 
 class Classification(unittest.TestCase):
+    def test_zero_storage_and_zero_bytes_are_different(self):
+        counts = content_counts(b"\0\0A\0\0\0B", [2, 6], [("source", 0, 4), ("blob", 4, 7)])
+        self.assertEqual(counts["source"], dict(zero_spans=2, mixed_spans=2, zero_bytes=3, nonzero_bytes=1))
+        self.assertEqual(counts["blob"], dict(zero_spans=2, mixed_spans=1, zero_bytes=2, nonzero_bytes=1))
+
     def test_section_starts_are_not_symbol_addresses(self):
         script = ". = 0x100000;\nflag = 0x300500;\n . = 0x300500;\n"
         parts = {".text": (0x100000, b""), ".data": (0x300500, b"")}
