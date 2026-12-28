@@ -512,3 +512,7 @@ void Sg_IdDrawMain(void)
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+s32 g_SgMapDirSelect PAL_DATA("sg_map_dir") = 1;
+#endif
