@@ -122,3 +122,9 @@ s32 Sg_Capture(void) {
     }
     return 1;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* A capture request sets the count. The first capture creates its directory. */
+s32 g_SgCaptureFramesLeft PAL_DATA("sg_capture_frames") = 0;
+s32 g_SgCaptureNeedMkdir PAL_DATA("sg_capture_mkdir") = 1;
+#endif
