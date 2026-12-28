@@ -1,6 +1,9 @@
 # PAL unit, input section, original VA, exact size, optional symbol=offset aliases.
 game/chr/chr	.data.chr_flag2_ids	0x300500	0xc4	D_00300500=0
 game/chr/chr	.data.chr_id_floats	0x3005c8	0x9c
+game/chr/chr	.data.chr_pool	0x300664	0x4
+game/chr/chr	.data.chr_pool_count	0x300668	0x4
+game/chr/chr	.data.chr_blocks	0x300670	0x2ee0
 game/chr/chr	.data.sg_packet_ptr	0x303550	0x4
 game/main/sg_1041C8	.data.sg_registers	0x303558	0x50
 game/chr/ch_104718	.data.chr_motion_groups	0x3035a8	0x9

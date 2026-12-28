@@ -1715,6 +1715,12 @@ RecC_3005C8 g_ChrIdFloats[13] PAL_DATA("chr_id_floats") = {
     { 107, 1.0f, 0.3f }
 };
 
+/* Ch_InitAll clears all forty shared model blocks and resets the
+ * separately allocated character pool. */
+Chr *g_ChrPool PAL_DATA("chr_pool") = 0;
+s32 g_ChrPoolCount PAL_DATA("chr_pool_count") = 0;
+ChrParam chrblk[40] PAL_DATA("chr_blocks") = { 0 };
+
 /* Sg_InitAll resets the packet workspace to the last MiB of EE RAM. */
 void *g_SgPacketPtr PAL_DATA("sg_packet_ptr") = (void *)0x1F00000;
 #endif

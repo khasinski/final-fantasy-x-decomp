@@ -561,7 +561,16 @@ SECTIONS
         build/src/game/chr/chr.c.o(.data.chr_id_floats)
         ASSERT(. == ADDR(.data) + 0x164, "Wrong size: build/src/game/chr/chr.c.o(.data.chr_id_floats)");
         . = 0x300664 - 0x300500;
-        build/build/cut/data.data_00300664.s.o(.data)
+        build/src/game/chr/chr.c.o(.data.chr_pool)
+        ASSERT(. == ADDR(.data) + 0x168, "Wrong size: build/src/game/chr/chr.c.o(.data.chr_pool)");
+        . = 0x300668 - 0x300500;
+        build/src/game/chr/chr.c.o(.data.chr_pool_count)
+        ASSERT(. == ADDR(.data) + 0x16c, "Wrong size: build/src/game/chr/chr.c.o(.data.chr_pool_count)");
+        . = 0x30066c - 0x300500;
+        build/build/cut/data.data_0030066C.s.o(.data)
+        . = 0x300670 - 0x300500;
+        build/src/game/chr/chr.c.o(.data.chr_blocks)
+        ASSERT(. == ADDR(.data) + 0x3050, "Wrong size: build/src/game/chr/chr.c.o(.data.chr_blocks)");
         . = 0x303550 - 0x300500;
         build/src/game/chr/chr.c.o(.data.sg_packet_ptr)
         ASSERT(. == ADDR(.data) + 0x3054, "Wrong size: build/src/game/chr/chr.c.o(.data.sg_packet_ptr)");
