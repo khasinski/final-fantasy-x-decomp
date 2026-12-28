@@ -634,7 +634,18 @@ SECTIONS
         build/src/game/chr/ch_1132B8.c.o(.data.chr_rom_file_counts)
         ASSERT(. == ADDR(.data) + 0x33e0, "Wrong size: build/src/game/chr/ch_1132B8.c.o(.data.chr_rom_file_counts)");
         . = 0x3038e0 - 0x300500;
-        build/build/cut/data.data_003038E0.s.o(.data)
+        build/src/game/main/sg_115E70.c.o(.data.sg_toggle)
+        ASSERT(. == ADDR(.data) + 0x33e4, "Wrong size: build/src/game/main/sg_115E70.c.o(.data.sg_toggle)");
+        . = 0x3038e4 - 0x300500;
+        build/src/game/main/sg_115E70.c.o(.data.sg_camera_follow)
+        ASSERT(. == ADDR(.data) + 0x33e5, "Wrong size: build/src/game/main/sg_115E70.c.o(.data.sg_camera_follow)");
+        . = 0x3038e5 - 0x300500;
+        build/build/cut/data.data_003038E5.s.o(.data)
+        . = 0x3038ec - 0x300500;
+        build/src/game/main/sg_115E70.c.o(.data.sg_exec_frames)
+        ASSERT(. == ADDR(.data) + 0x33ed, "Wrong size: build/src/game/main/sg_115E70.c.o(.data.sg_exec_frames)");
+        . = 0x3038ed - 0x300500;
+        build/build/cut/data.data_003038ED.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");

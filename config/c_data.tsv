@@ -18,6 +18,9 @@ game/chr/chr_10EA50	.data.chr_effect_linear	0x303714	0x4
 game/chr/ch_1106A8	.data.chr_default_moves	0x303868	0x50
 game/chr/ch_1132B8	.data.chr_rom_modules	0x3038c0	0x10
 game/chr/ch_1132B8	.data.chr_rom_file_counts	0x3038d0	0x10
+game/main/sg_115E70	.data.sg_toggle	0x3038e0	0x4
+game/main/sg_115E70	.data.sg_camera_follow	0x3038e4	0x1
+game/main/sg_115E70	.data.sg_exec_frames	0x3038ec	0x1
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_126D68	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0

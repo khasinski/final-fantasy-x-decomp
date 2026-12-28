@@ -480,3 +480,10 @@ void Sg_ControlPlayer(void)
         Ch_SetSp(player, g_SgPlayerDirOffset);
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Initial input state. func_00115F10 toggles the first word independently. */
+s32 D_003038E0 PAL_DATA("sg_toggle") = 1;
+s8 g_SgPlayerCameraFollowFlags PAL_DATA("sg_camera_follow") = 3;
+s8 g_SgExecFrames PAL_DATA("sg_exec_frames") = 1;
+#endif
