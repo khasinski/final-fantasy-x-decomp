@@ -2954,3 +2954,23 @@ void TkMenuCloseItemWindows(void) {
 
 void MenuAbility_RemoveNop(void) {
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuItemProcs __attribute__((section(".data.tk_item"))) = {
+    .update = (int (*)())TkMenuCtrlItem,
+    .draw = (int (*)())MenuItem_StepStatusPlateTick,
+    .onRegister = (void (*)(V5Proc *, int))MenuItem_InitScreenLayout,
+    .activate = (void (*)(V5Proc *, int))MenuItem_Open,
+    .sleep = (void (*)(V5Proc *))MenuItem_CloseAllWindows,
+    .remove = (void (*)(V5Proc *))MenuItem_ClearScreenX2Flag,
+};
+
+V5Proc g_TkMenuAbilityProcs __attribute__((section(".data.tk_ability"))) = {
+    .update = (int (*)())TkMenuCtrlAbility,
+    .draw = (int (*)())MenuAbility_DrawStatusPlate,
+    .onRegister = (void (*)(V5Proc *, int))MenuAbility_GetLayoutRect,
+    .activate = (void (*)(V5Proc *, int))MenuAbility_OpenWindow,
+    .sleep = (void (*)(V5Proc *))TkMenuCloseItemWindows,
+    .remove = (void (*)(V5Proc *))MenuAbility_RemoveNop,
+};
+#endif
