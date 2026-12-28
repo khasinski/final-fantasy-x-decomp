@@ -5,6 +5,8 @@ It loaded all game code from the disc, with 584 repacked effects.
 The [paired battle](#paired-battle-from-a-synthetic-save) used a
 synthetic save to reach Lulu. A separate [ordinary playthrough](#travel-on-the-corrected-disc)
 started at New Game, exposed one stale callback and reached Besaid.
+The [follow-up audit](PAL_POINTER_AUDIT.md) reproduces the callback
+failure statically and checks the remaining unchanged words.
 
 ## Rebuild and compare
 

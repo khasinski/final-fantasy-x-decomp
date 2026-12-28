@@ -11,7 +11,9 @@ The measurements below describe the first-scene experiment. The later
 [full-disc test](PAL_DISC.md) identified one missing ATEL result callback
 at 0x30aa7c. The updated +256 audit has 9,527 moving data words including
 98 PAL-only callbacks. The unchanged in-range inventory drops to 8,132
-(7,656 in data). The shifted hashes below predate that fix.
+(7,656 in data). The [PAL pointer audit](PAL_POINTER_AUDIT.md) reviews
+all 8,132 sites and checks the callback tables for regressions.
+The shifted hashes below predate the bridge fix.
 
 ## Reproduce
 
