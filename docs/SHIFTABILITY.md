@@ -43,7 +43,7 @@ through read-only PINE requests every two seconds (local slot 29462 by
 default). Each run must have three consecutive samples with
 `g_TkSceneActive == 1` and strictly increasing `g_SgFrameCount`. The
 addresses come from each link. [TkSetupScene](../src/game/tk/tklib.c)
-sets the flag after event setup. [Sg_MainLoop](../src/game/main/sg_11A538.c)
+sets the flag after event setup. [Sg_MainLoop](../src/game/main/sg_main.c)
 increments the counter after VSync and before swapping buffers. Audio or
 a running VSync interrupt alone cannot pass the test.
 
@@ -85,7 +85,7 @@ digest and the normal packed ELF.
 * **256 bytes.** Text after startup and all later loaded sections move by
   `0x100`. The data base moves from `0x300500` to `0x300600`.
 * **320 bytes.** The early text moves by `0x140`. The
-  [256-aligned font](../src/game/yi/yi_17A600.c) after yiPrintf moves
+  [256-aligned font](../src/game/yi/yiDebugText.c) after yiPrintf moves
   from `0x17a600` to `0x17a700`. Its gap shrinks from 192 to 128 bytes.
   The rest of the text and data move by `0x100`. A uniform-delta model
   failed the section-size check here.
@@ -136,7 +136,7 @@ The address catalogues remain available to the other release linkers.
    compiler literals and interior function labels now use their owning
    objects. The previously stale call at `0x2f19fc` in _strtod_r follows
    `__fixdfdi = func_00300350`.
-4. **MFIFO.** [Sg_MFIFOInitState](../src/game/main/sg_10DE98.c) writes
+4. **MFIFO.** [Sg_MFIFOInitState](../src/game/main/sg_mfifo.c) writes
    `g_SgMfifoSide` and `g_SgMfifoFullWaits` directly. Two empty compiler
    barriers with memory operands keep the original schedule. The compiler
    emits HI16/LO16 for both stores, including the delay slot. No register

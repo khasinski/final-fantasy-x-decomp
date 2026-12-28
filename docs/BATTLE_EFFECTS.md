@@ -4,7 +4,7 @@ Written by [tools/battle_effects.py](../tools/battle_effects.py); do not edit by
 
 A command record holds a name and two effect numbers (`BattleActionData.name`,
 `.magicEffect`). Effect number `n` is container `9044 + n`. `MsGetMagicEffNum`
-(`src/game/battle/ms_1D00D8.c`) picks the first or the second number:
+(`src/game/battle/ms_command.c`) picks the first or the second number:
 
 - commands of aeons: the second one is a short version. It plays after the first
   use, unless a menu option turns it off

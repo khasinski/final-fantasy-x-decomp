@@ -110,11 +110,11 @@ the resource boundary at +0xf530. The code at the front still matched.
 
 * The EE stack at 0x7ff9c0 held 0x141b60, the return after
   `Script_Run` calls `AtelCallNativeWithResult`. The word at 0x7ff9b0
-  was 0x1eb. The [dispatcher](../src/game/atel/atel_14B260.c) selects the
+  was 0x1eb. The [dispatcher](../src/game/atel/atel_native.c) selects the
   integer callback for that operation.
 * The slot at retail 0x30aa7c moved to 0x30ab7c. A PINE read found
   0x133a10 there, the old address of
-  [Native_01eb_VibrateSetStreamCommon](../src/game/atel/atel_12F740.c).
+  [Native_01eb_VibrateSetStreamCommon](../src/game/atel/atel_cmd_field.c).
   With 0x140 inserted, that address runs the epilogue of
   `Native_01de_VibrateWait3` (retail 0x1338d0), including a load of
   the return address from sp+0x30 and a tail jump to

@@ -1,7 +1,7 @@
 ; ============================================================================
 ; FFX PAL (SCES_504.90) VU1 Microprogram 1 — Character Renderer
 ; VMA: 0x00578e00..0x00579b00 (3,328 B packet, 412 VU1 instructions)
-; DMA tag: ref qwc=207 addr=0x00578e10 (referenced as D_00578E00 in chr_10EA50.c)
+; DMA tag: ref qwc=207 addr=0x00578e10 (referenced as D_00578E00 in ch_packet.c)
 ; VIF chunks: 2x MPG (0x0000..0x0800 [256 insns], 0x0800..0x0ce0 [156 insns])
 ;
 ; Entry-Point Dispatch Table (invoked via VIF MSCAL <vu_addr/8>):

@@ -6,7 +6,7 @@ This directory contains the disassembled, human-readable, 100% byte-matching PS2
 
 | File | Symbol / VMA | Packet Size | VIF MPG Chunks | VU1 Insns | Purpose |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| [`vu1_prog1.vsm`](vu1_prog1.vsm) | `D_00578E00` (`0x00578e00..0x00579b00`) | 3,328 B | 2 (`0x0000..0x0ce0`) | 412 | **Character Renderer** (referenced in `src/game/chr/chr_10EA50.c`). Supports culled/double-sided lit meshes, shadow projection (`L_08a8`), and reflection/environment-mapped UV generation (`L_0aa8`). |
+| [`vu1_prog1.vsm`](vu1_prog1.vsm) | `D_00578E00` (`0x00578e00..0x00579b00`) | 3,328 B | 2 (`0x0000..0x0ce0`) | 412 | **Character Renderer** (referenced in `src/game/chr/ch_packet.c`). Supports culled/double-sided lit meshes, shadow projection (`L_08a8`), and reflection/environment-mapped UV generation (`L_0aa8`). |
 | [`vu1_prog2.vsm`](vu1_prog2.vsm) | `D_00579B00` (`0x00579b00..0x0057c640`) | 11,072 B (+ 64 B pad) | 6 (`0x0000..0x2b00`) | 1,376 | **Scene / Map Renderer & 3D Frustum Clipper**. Includes 3 triangle-list pipelines (`L_01b0`, `L_0e38`, `L_14e8`), 4x4 matrix multiply (`L_0d58`), VU1 memory clear (`L_00b0`), direct GS passthrough (`L_0160`), and a full 5-plane Sutherland-Hodgman frustum clipper (`L_1d90..L_2af8`). |
 | **Total** | | **14,464 B** | **8** | **1,788** | **100% symbolic VU1 ISA (0 unknown/raw instructions)** |
 

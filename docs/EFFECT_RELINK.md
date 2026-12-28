@@ -83,7 +83,7 @@ entry and Opus handle pool. No nearest-symbol search is used.
 ## Data ownership
 
 [`T6_PrOps`](../include/ffx/types_abm.h) has a leading word and nine
-callback slots. [The particle loader](../src/game/particle/eiProg/ppp_266F10.c)
+callback slots. [The particle loader](../src/game/particle/eiProg/pppMain.c)
 converts property indices to entries in this array. The
 [field scan](../tools/effect_fields.py) starts at the table identified
 by the object placement or follows a local vector of tables. It accepts

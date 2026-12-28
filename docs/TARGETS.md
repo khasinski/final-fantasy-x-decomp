@@ -98,7 +98,7 @@ The [save/load controller](../src/game/menu/tk/tk_save.c) matches on every
 local disc. The September alpha and both European previews emit diagnostic
 calls when scanning memory cards and updating save files. PAL and Korean
 International also print the assertion message and wait 120 fields before the
-first breakpoint in [yiAssert](../src/game/yi/yi_1787E8.c). All other known
+first breakpoint in [yiAssert](../src/game/yi/yiPrint.c). All other known
 builds go straight to that breakpoint.
 
 Eight registry entries still lack confirmed binary identities. These are
@@ -133,7 +133,7 @@ Similar instruction sequences alone never count as a match.
 The first object in each EE build is `src/sdk/crt0.S` (200 bytes).
 Japan, September 28, OPM and the European demo and beta use the 184-byte
 `FFX_CRT_EARLY` variant, which requests a fixed heap and skips `_InitSys`.
-The next 60 bytes come from `src/game/main/sg_1000C8.c`, which calls
+The next 60 bytes come from `src/game/main/sg_gs_stub.c`, which calls
 `sceGsSetDefDBuff` and `sceGsSwapDBuff`. After alignment, the five functions
 in `src/game/chr/chr_model.c` occupy 2,000 bytes, or 2,296 bytes in OPM
 with its additional assertions.
@@ -360,7 +360,7 @@ independently. The US builds shift the flag by 8 bytes and the table by
 16 bytes. The earlier releases shift them by 84 and 92 bytes respectively.
 The function uses the shared `BtlChr` layout for both accesses.
 
-The [camera module](../src/game/battle/ms_1A56F8.c) matches as a whole unit
+The [camera module](../src/game/battle/ms_camera.c) matches as a whole unit
 on all ten releases with local inputs. PAL and both International editions
 support a ninth shake mode. It increases each shake record from 12 to 36 bytes.
 Each camera has two tracks with three shake records each. After alignment,
@@ -372,7 +372,7 @@ with the previews but also has the separate `MsScreenFocusReset` function.
 ## Sound commands and diagnostic calls
 
 The Japanese release uses a different set of EE packet IDs in
-[the sound command queue](../src/game/sqs/sqs_251178.c). The memory sort
+[the sound command queue](../src/game/sqs/sqs_rpc.c). The memory sort
 switch has ID 4 instead of 5. The group starting at `SqsSoundMuteSet` starts
 at 7 instead of 9. Two packet formats also use these IDs for dispatch.
 This covers the linked EE functions only. The IOP driver has its own check.
@@ -402,7 +402,7 @@ In Japan the [movie player](../src/game/movie/movie_str.c) starts the
 play loop directly. It switches stacks for decoding and display calls,
 including the message shown while the drive retries a read. Each PCM
 buffer holds 0x6400 bytes. Later releases use 0x7800 bytes and start
-the loop through a task wrapper. The Japanese [file service](../src/sdk/libkernl/libkernl_2FBBE8.c)
+the loop through a task wrapper. The Japanese [file service](../src/sdk/libkernl/ee_fileio.c)
 also omits the slot field in read and write requests.
 
 The Japanese [controller library](../src/sdk/libpad/libpad.c) expects
@@ -415,7 +415,7 @@ buffer for seek requests. Its search result occupies 32 bytes. Later builds
 append a four-byte flag. The earlier library binds the power-off service
 through RPC and disables interrupts inline when changing the callback.
 
-The Japanese [model splitter](../src/game/yi/yi_180B70.c) includes both
+The Japanese [model splitter](../src/game/yi/yiOmd.c) includes both
 `yiOmd_SplitByBounds` and `yiOmd_ExtractInBounds`. Its complete 15,696-byte
 code section and jump table match after linking. Several Japanese rendering
 and effects units use the original EE assembler to preserve branch delay slots.
@@ -432,14 +432,14 @@ character handle and model count. The [script handlers](../include/ffx/chr_event
 also report unbound characters. These checks use the source file and line
 numbers embedded in the demo.
 
-The [character update code](../src/game/chr/ch_1074A8.c) checks matrix
+The [character update code](../src/game/chr/ch_calc.c) checks matrix
 alignment and the model version used for mouth animation. When motion event
 logging is enabled, it prints the event type, frame range and value. The
 entire compilation unit matches, including the floating-point constants.
-The [motion group dump](../src/game/chr/ch_104718.c) distinguishes event
-and resident groups. During [startup](../src/game/main/sg_11A538.c),
+The [motion group dump](../src/game/chr/ch_seq.c) distinguishes event
+and resident groups. During [startup](../src/game/main/sg_main.c),
 the PC flag selects a sound project path before cache initialization.
-The [host file reader](../src/game/main/sg_11EE40.c) logs file names,
+The [host file reader](../src/game/main/util.c) logs file names,
 offsets and lengths in this build.
 
 ## Timing and particle simulation
@@ -572,7 +572,7 @@ An optional release prefix on a [compiler flag](../config/cflags.txt)
 limits it to that release. The original Japanese save controller needs
 `jp:game/menu/tk/tk_save -Wa,-al=/dev/null` to keep ee-as from adding four
 extra instructions. The five early menu builds use the corrected delay-slot
-assembler for `to_21FDD8` so the final store of the menu IDs can share the
+assembler for `to_menu` so the final store of the menu IDs can share the
 call to `AtelGetHyoukaMenuEnable`.
 
 The scanner searches for a fixed run of instructions, then checks

@@ -5,8 +5,8 @@ Steps 1–3 add **83 C objects in 50 owner files** relative to
 owner under `src/` without its `.c` extension, the address, byte count,
 pointer count, nonzero bytes and regional coverage. The 85 rows at this
 stage included the two Opus pilot objects. [Stage 8c](PAL_C_DATA_8C.md)
-expanded the list to 601. Two more files, `ppp_2856F0.c` and
-`particle_26CCE0.c`, supply structure tags for callback declarations.
+expanded the list to 601. Two more files, `pppMaterial.c` and
+`pppDraw.c`, supply structure tags for callback declarations.
 
 ## What changed in the packed section
 
@@ -58,8 +58,8 @@ hand. The report tool reads compiled metadata and emits counts.
   work includes 21 `V5Proc` records, the 11 configuration items and
   four row lists, window callbacks and message callbacks. The sphere
   grid directories reference existing texture, shape and node symbols.
-* All three pilot follow-ups landed. `op_2B1720.c` owns 128 bytes,
-  `opp_2AC750.c` owns two disjoint ranges of 76 and 104 bytes, and
+* All three pilot follow-ups landed. `op_effect_run.c` owns 128 bytes,
+  `opp_anim.c` owns two disjoint ranges of 76 and 104 bytes, and
   `tk_summon.c` owns 280 bytes of summon stat records in addition to
   its menu procedure.
 
@@ -69,15 +69,15 @@ The next 18 objects added 19,808 bytes, 3,826 nonzero bytes and 826
 relocations. The most useful boundary evidence came from the 40-byte
 `T6_PrOps` stride used by `_pppInitPdt`.
 
-* `ppp_268680.c` owns 145 records at `[0x36f210, 0x3708b8)` with
+* `pppField.c` owns 145 records at `[0x36f210, 0x3708b8)` with
   314 callbacks. The last row uses `KeLnsStretchOt`. A 146th row,
   as previously suggested in the catalogue, would consume the display
   flag and neighbouring state.
-* `ppp_291120.c` owns 247 records at `[0x370918, 0x372fb0)` with
+* `pppPointLight.c` owns 247 records at `[0x370918, 0x372fb0)` with
   448 callbacks. Row 246 uses `pppEmptyProg4_Step` and
   `pppEmptyProg4_Con`. The following 68 bytes start with
   `0x28201c14` and `0x30282018` and stay separate.
-* `ei_258140.c` owns 32 records at `[0x3271c0, 0x3276c0)` with
+* `abmap_data.c` owns 32 records at `[0x3271c0, 0x3276c0)` with
   64 callbacks in sphere grid order.
 
 The remaining objects cover 139 capture records, two field particle
@@ -115,7 +115,7 @@ bytes. Four use the full 528-byte configuration list (`intl`, `usa`,
 Some callbacks have more specific parameter types or ignore trailing
 EE arguments. The casts depend on the EE ABI. Clang accepted 51 of
 the 52 touched C units on each of the four host targets. The nested
-functions in `ke_2803C0.c` already failed on the pilot.
+functions in `keTrail.c` already failed on the pilot.
 
 To reproduce the checks with the registered local inputs, run
 
@@ -154,10 +154,10 @@ brought the source pass to about 24 minutes. Full regional builds,
 effect checks and compiler measurements overlapped this work. The
 refreshed report was ready after about 48 minutes including verification.
 
-`atel_145938.c` registers groups whose tables belong to handler files.
-The large spans examined in `ms_1A56F8.c` include zero state and aliases.
-Its width and height are individual scalars. `ms_1D8C28.c` uses cue
-fields inside game state. `to_1FA0E8.c` references shape banks, which
+`atel_battle.c` registers groups whose tables belong to handler files.
+The large spans examined in `ms_camera.c` include zero state and aliases.
+Its width and height are individual scalars. `ms_turn.c` uses cue
+fields inside game state. `to_shape.c` references shape banks, which
 remain in the split. No standalone buffers, shape banks, models,
 textures or mathematical tables were converted.
 

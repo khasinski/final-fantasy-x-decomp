@@ -82,8 +82,8 @@ compiled sizes, disassembly and users, and split both catalogues by hand.
 
 | Entry | Former owner | Evidence |
 | --- | --- | --- |
-| [TkPowerOffCallback](../src/game/tk/tk_2D1D68.c) at 0x2d1e68 | TkPowerOffThread, 0xb8 bytes | Eight-byte tail jump to iSignalSema after the worker loop. TkInitPowerOffThread forms the address at 0x2d1ef4 and 0x2d1efc for sceCdPOffCallback. |
-| [InitThread](../src/sdk/libkernl/tty_2F9168.c) at 0x2f9240 | func_002F9168, 0xd8 bytes | A new frame after the request loop, a separate 0xd4-byte body, and a tail jump from [_InitSys](../src/sdk/libkernl/iopreset.c) at 0x300344. |
+| [TkPowerOffCallback](../src/game/tk/tk_thread.c) at 0x2d1e68 | TkPowerOffThread, 0xb8 bytes | Eight-byte tail jump to iSignalSema after the worker loop. TkInitPowerOffThread forms the address at 0x2d1ef4 and 0x2d1efc for sceCdPOffCallback. |
+| [InitThread](../src/sdk/libkernl/tty_thread.c) at 0x2f9240 | func_002F9168, 0xd8 bytes | A new frame after the request loop, a separate 0xd4-byte body, and a tail jump from [_InitSys](../src/sdk/libkernl/iopreset.c) at 0x300344. |
 
 Both are already C definitions. The catalogue gains two functions with
 no added code bytes. After the split no sized entry, immediate new frame
@@ -129,13 +129,13 @@ excluded from the named object test because guesses create such labels.
   0x2ae34c. The pairs are (32, 32) and (48, 48). Other stride hits
   include the BMP header, the ends of the character conversion tables,
   shape coordinates, icon rectangles and printable string tails.
-* The [specular texture](../src/game/chr/ch_116CB8.c) has its relocated
+* The [specular texture](../src/game/chr/ch_texture.c) has its relocated
   base at 0x307ea8. Its relative offsets 0x4500 and 0x4518 from
   0x303980 reach the descriptors at 0x307e80 and 0x307e98. Format and
   size fields belong to the texture.
-* The two [Sphere Grid board models](../src/game/abm/abm_25AEB0.c)
+* The two [Sphere Grid board models](../src/game/abm/abmap_draw.c)
   contribute 1,907 hits each. The embedded particle resource adds 861.
-  The [encounter OEF2](../src/game/op/op_2931B0.c) contributes 1,644,
+  The [encounter OEF2](../src/game/op/op_main.c) contributes 1,644,
   including all five named object hits. Three words equal 0x570000
   while the icon array moves to 0x571e80 and 0x56fc00. The other two
   equal 0x320020 while the sound table moves to 0x321ea0 and 0x31fca0.
@@ -143,7 +143,7 @@ excluded from the named object test because guesses create such labels.
   34 are base-2^24 digits of 2/pi in newlib, 22 are icon rectangle
   fields and four are palette colours. The apparent string pointer
   0x570e2b at 0x570dd8 is consumed as four individual colour bytes by
-  [TOBtlDrawGradientBarTwoPart](../src/game/menu/to/to_216FA0.c).
+  [TOBtlDrawGradientBarTwoPart](../src/game/menu/to/to_btl_message.c).
   The other printable target, 0x37003c, is a collision in the particle
   resource. All 86 VU words are in the assembled program packets.
   The separate DMA REF at 0x578e04 already moves.
@@ -158,13 +158,13 @@ groups, 5,085,480,892 bytes after decoding. No other resident reference
 was confirmed. The strength of that result depends on the format.
 
 **Event scripts.** Of 816 group 0x0c members, 320 had the EV signature.
-Their script blobs totalled 20,346,128 bytes. The [event loader](../src/game/atel/atel_14D940.c)
+Their script blobs totalled 20,346,128 bytes. The [event loader](../src/game/atel/atel_event.c)
 adds the script offset to the file base. The [actor header](../include/ffx/types_atel.h)
 locates the entry and jump tables inside that blob. Across 9,758 actors,
 all 482,604 destinations were below the corresponding bytecode lengths.
-The [interpreter](../src/game/atel/atel_13CA80.c) adds each offset to
+The [interpreter](../src/game/atel/atel_script.c) adds each offset to
 the blob's code base. These fields cannot require resident relocation.
-[Native dispatch](../src/game/atel/atel_14B260.c) selects a resident
+[Native dispatch](../src/game/atel/atel_native.c) selects a resident
 handler by ID, which explains how a resident table error broke a script.
 
 Of 4,541 aligned function-address coincidences in the script blobs,

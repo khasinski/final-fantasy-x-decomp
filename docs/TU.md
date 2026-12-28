@@ -8,11 +8,11 @@ to compare a fresh estimate. Current symbol evidence can change the grouping.
 The `source:` annotations identify overlapping [renamed build units](SOURCE_NAMES.md)
 by address. The analysis adds them after estimating boundaries and confidence.
 
-The build places `sdk/crt0` and `game/main/sg_1000C8` before the inferred units.
+The build places `sdk/crt0` and `game/main/sg_gs_stub` before the inferred units.
 The first five functions of `tu_000` live in `game/chr/chr_model.c`, followed by
 the rest of the unit in `game/chr/chr.c`.
 
-The split in `tu_127` lets the linker align `game/yi/yi_17A600.c` to 256 bytes.
+The split in `tu_127` lets the linker align `game/yi/yiDebugText.c` to 256 bytes.
 Its 8×8 font and path helpers stay together when the preceding debug code
 changes size. The Korean International build adds the GIF DMA queue in
 `game/op/op_deferred.c` and the color, lighting and overlay filters in
@@ -43,5 +43,5 @@ range (docs/LAYOUT.md).
 
 `config/units.txt` lists the resident build objects in link order. Outside newlib they follow the TUs of `config/tu_map.tsv`, with byte-neutral object splits recorded in `config/unit_splits.tsv`, such as:
 
-- **Library boundary splits (2)**: `0x002D98A8` (`game/platform/ffx_2D9730` vs `sdk/libgraph/libgraph`) and `0x002E2830` (`sdk/libipu/libipu_2E2220` vs newlib `e_acos.c`).
-- **Compiler flag splits**: Units where a subset of functions requires distinct compiler flags in `config/cflags.txt` (`opu_29DC40`).
+- **Library boundary splits (2)**: `0x002D98A8` (`game/platform/ffx_mode` vs `sdk/libgraph/libgraph`) and `0x002E2830` (`sdk/libipu/ipu` vs newlib `e_acos.c`).
+- **Compiler flag splits**: Units where a subset of functions requires distinct compiler flags in `config/cflags.txt` (`opu_vector`).

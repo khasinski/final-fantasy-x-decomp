@@ -18,15 +18,15 @@ a C version for other compilers. A port then replaces a few headers instead of e
 | `include/ffx/vu0_dev.h` | Control registers and data memory of the vector units, for `sceDevVu0*`, `sceDevVu1*` and `sceVu0Mem*` |
 | `overlays/vu0_overlay.h`, `chr_vu0.h`, `p1_md_vu0.h` | Battle overlays: vectors, packets and mesh drawers; characters with height fog; the p1 model renderers |
 | `src/game/particle/eiProg/ppp_bmp_vu0.h`, `ppp_refract_vu0.h` | Packet builders of two particle drawers |
-| `src/game/particle/ke_vu0.h` | The ribbon and the haze sprite of `ke_2803C0.c`, and the bodies of the `KeVu0*` functions |
+| `src/game/particle/ke_vu0.h` | The ribbon and the haze sprite of `keTrail.c`, and the bodies of the `KeVu0*` functions |
 | `src/game/op/opp_vu0.h`, `opu/opu_vu0.h`, `src/game/abm/abm_vu0.h` | Trails, lights and script animations; script commands; sphere grid |
 | `src/game/op/opu/opu_mdc_break_vu0.h` | The breaking model |
 | `src/game/op/op_vu0.h`, `op_light_vu0.h` | Helpers of the effect runtime: colours, random numbers, GS words, character lighting |
 | `src/game/op/op_md_vu0.h`, `op_shape_vu0.h` | Model and shape drawers. The C versions of the model drawers are in `op_md_c.h`, one routine per way of sending the packets |
-| `src/game/battle/ms_vu0.h` | The battle vector library `ms_1AC0B8.c`: matrix products, axis rotations, look-at and screen matrix, polar coordinates |
+| `src/game/battle/ms_vu0.h` | The battle vector library `ms_vector.c`: matrix products, axis rotations, look-at and screen matrix, polar coordinates |
 | `src/game/tk/tk_vu0.h`, `src/game/atel/atel_vu0.h`, `src/game/op/opf_vu0.h` | Splines and nearest point of a segment; 3D sound positions; position commands of the effect scripts |
 | `src/game/op/op_md_scratch.h` | The scratchpad block of the drawers: the EE layout, and the same members with wide pointers |
-| `src/game/main/sg_c.h`, `op/op_rot_c.h`, `op/op_vector_c.h`, `sa/sa_movie_c.h`, `sa/sa_task_c.h`, `sqs/sa_lz_c.h` | C versions of functions that are handwritten assembly in the PS2 build |
+| `src/game/main/sg_c.h`, `op/op_rot_c.h`, `op/op_vector_c.h`, `sa/sa_movie_c.h`, `sa/sa_task_c.h`, `sa/sa_lz_c.h` | C versions of functions that are handwritten assembly in the PS2 build |
 
 A port defines `Vu0Regs vu0_regs = VU0_REGS_INIT;` and `Vu0Vec vu0_data_mem[256];` in one source file. SIMD code belongs in `vu0_math.h`.
 

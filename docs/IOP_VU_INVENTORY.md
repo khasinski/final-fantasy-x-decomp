@@ -73,6 +73,6 @@ Key takeaways:
 | 2 | VU1 | `0x579b00..0x57c640` | `next` (`qwc=691`, `addr=0x0`) | 11,072 | 6 | 1,376 | 11,008 | `0x0..0x2b00` | `e26c55520a04` |
 
 Notes on `.vutext` and `.DVP.ovlytab`:
-- Program 1 (`0x00578e00`) is referenced by `src/game/chr/chr_10EA50.c` (`D_00578E00`), which copies its 16-byte DMA `ref` tag into character rendering packets.
+- Program 1 (`0x00578e00`) is referenced by `src/game/chr/ch_packet.c` (`D_00578E00`), which copies its 16-byte DMA `ref` tag into character rendering packets.
 - `SCES_504.90` also retains `dvp-as` linker metadata in `.DVP.ovlytab` (10 entries). The first 8 entries map 1-to-1 to the 8 VIF `MPG` chunks of Programs 1 and 2 inside `.vutext`. The remaining 2 entries (`0x020ae3a8`, 608 B / 76 insns; `0x02132630`, 912 B / 114 insns) have LMAs above retail 32 MiB EE RAM and empty/fill-pattern `.DVP.overlay.*` sections, indicating unlinked/stripped devkit metadata rather than resident microcode.
 - Additional VIF `MPG` (`0x4A`) scans: `.data` in `SCES_504.90` = **0 hits**; audited group11 EE overlays (584 containers) = **0 hits**.

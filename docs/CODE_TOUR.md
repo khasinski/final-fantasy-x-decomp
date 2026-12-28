@@ -5,7 +5,7 @@ For the frame callbacks and the per-container index, see [overlay architecture](
 
 ## Scripts, callbacks and trails
 
-The [script executor](../src/game/op/opus_294CD8.c) and [draw loop](../src/game/op/opp_2AC750.c) share
+The [script executor](../src/game/op/opus.c) and [draw loop](../src/game/op/opp_anim.c) share
 [typed callback tables and thread state](../include/ffx/types.h). Scripts, particles and scene renderers use the same
 [timed callback declarations](../include/ffx/op_timed.h). The [trail emitter](../overlays/trail_effect.h) and renderers
 share a [ring buffer layout](../overlays/trail_ring.h) that describes how to read points when a trail wraps
@@ -21,12 +21,12 @@ A matching visit mark skips the traversal and the subsequent emitter or tracker 
 ## Particles and scripts
 
 [Particle objects](../overlays/p8_types.h) store a [script callback table](../include/ffx/script_slot.h)
-at offset `0x108`. The [dispatcher](../src/game/particle/eiProg/ppp_26A9A8.c) uses the script class’s
+at offset `0x108`. The [dispatcher](../src/game/particle/eiProg/pppHeap.c) uses the script class’s
 `callbackIndex` to select an entry. The [shared effect layouts](../overlays/p8_effects.h) also describe
 how a [sound task](../overlays/group11/09193/ovl_09193_4f28.c) follows a target and how a
 [fade task](../overlays/group11/09116/ovl_09116_6110.c) interpolates colors after its delay expires.
 
-The [part callback walker](../src/game/particle/eiProg/ppp_266F10.c) passes a context to each live script.
+The [part callback walker](../src/game/particle/eiProg/pppMain.c) passes a context to each live script.
 [Scene 09168](../overlays/group11/09168/ovl_09168_1298.c) uses that context to select up to 13 pointers
 into the script’s work area. The [binding helper](../overlays/particle_bindings.h) leaves an existing
 pointer in place when its offset is zero.

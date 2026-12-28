@@ -26,9 +26,9 @@ intersection. Of their 101 owner files, 96 have whole-unit text links.
   is 1,137,610 bytes.
 * Seven owners with only a partial text link supply 34 of the objects.
   These contain 784 bytes, of which 166 are nonzero. The other 112
-  owners have whole-unit links. The partial units are `op_2B1E08`,
-  `op_2B33F8`, `op_2B4FF8`, `op_2B6B50`, `op_2CEFF0`, `opu_29DC40`
-  and `ffx_2DCE38`.
+  owners have whole-unit links. The partial units are `op_ot`,
+  `op_scratch`, `op_math`, `op_md`, `op_texture`, `opu_vector`
+  and `vu0_math`.
 
 The older 1,296 bytes of whole-unit C and 30,496
 bytes of callback tables are separate from this change. PAL still
@@ -179,7 +179,7 @@ before exclusions.
   library layout. These exclusions are independent of the 92 objects with
   relocations filtered out before selection.
 
-The first JP data compile failed in [the movie unit](../src/game/movie/movie_157798.c).
+The first JP data compile failed in [the movie unit](../src/game/movie/moviefunc.c).
 Its 16-entry callback table references `Native_b00f_DebugPrint`, which
 the JP build omits. The full table now shares the handler's JP guard.
 The existing callback writer still supplies the 15 Japanese entries.

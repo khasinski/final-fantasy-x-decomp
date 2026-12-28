@@ -4,7 +4,7 @@ This page records the pilot at `73e82f2c4`. See [the next 83 objects](PAL_C_DATA
 [the remaining data survey and 516 more objects](PAL_C_DATA_8C.md) and
 [the inventory](pal_c_data.tsv) for current placements.
 
-The Opus interpreter in [opus_294CD8.c](../src/game/op/opus_294CD8.c)
+The Opus interpreter in [opus.c](../src/game/op/opus.c)
 indexes two adjacent tables. Both now come from this translation unit
 in the normal and shifted PAL links. The pilot moves **1,072 bytes**.
 
@@ -122,12 +122,12 @@ in each of the three variants. ZIP timestamps differ.
 
 Estimates cover only the named objects. No other unit was converted.
 
-1. `src/game/op/op_2B1720.c` — 128 bytes for `g_OpusCallbacks` at
+1. `src/game/op/op_effect_run.c` — 128 bytes for `g_OpusCallbacks` at
    `0x3737a0`. The EE header asserts the size. Check the shared uses and
    interior labels at offsets 12 and 16.
 2. `src/game/menu/tk/tk_summon.c` — 280 bytes for the ten `AeonStat`
    records at `0x325900`. Each has a material cost callback at offset 24.
-3. `src/game/op/opp_2AC750.c` — about 180 bytes for the draw and animation
+3. `src/game/op/opp_anim.c` — about 180 bytes for the draw and animation
    tables (19 and 26 slots). Confirm the ends and handle the intervening
    data separately. The current whole-section placement needs a single
    contiguous range.

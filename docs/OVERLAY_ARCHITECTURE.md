@@ -34,7 +34,7 @@ inherit the [map's limitations](../tools/overlay_map.py).
 
 ## One host, two frame phases
 
-[MsEffectFileNumber and MsEffectRead](../src/game/battle/ms_1CCC10.c) map
+[MsEffectFileNumber and MsEffectRead](../src/game/battle/ms_effect.c) map
 an effect number through adjacent entries of `g_BtlEffectFiles`. A disc index
 such as 09047, a logical effect number and a live effect key are different
 identities. The character and event loaders both target `0x01B00000`, also
@@ -47,7 +47,7 @@ moves 4 to 5 and `MsEffectTerminate` expects 5 before moving to 6.
 separate state. Both paths participate in `MsEffectProcess`, which calls
 the resident Opus entry first, then active character and event entries.
 
-[The main loop](../src/game/main/sg_11A538.c) calls `beforeCamera` (phase 0, +0x0C) before
+[The main loop](../src/game/main/sg_main.c) calls `beforeCamera` (phase 0, +0x0C) before
 camera processing and `drawPass` (phase 1, +0x10) before
 `op_ot_draw`. Zero execution steps still have fallback calls, subject to
 the surrounding gates. A phase name describes **when** a callback runs.
@@ -83,15 +83,15 @@ cross the boundary of one runtime. This VM is an optional component.
 
 ### 131 Opus extensions
 
-[Resident initialization](../src/game/op/op_2967E8.c) builds pool 0.
+[Resident initialization](../src/game/op/op_effect.c) builds pool 0.
 [Overlay initialization](../overlays/shared/func_01B012B8_09065.inc.c)
 uses pool 1, capacity 512 and OEF2 table 1, entry 0. Exactly these 131
 images have a nonempty table 1. The relocation source contains the relative
 offset used to recover the program before any runtime fixups.
 
 [OpusCallbacks](../include/ffx/types_op.h) extends the common 0x40-byte
-prefix. The [resident interpreter](../src/game/op/opus_294CD8.c) uses
-bit 8 to select the command table at +0x7C. The [draw loop](../src/game/op/opp_2AC750.c)
+prefix. The [resident interpreter](../src/game/op/opus.c) uses
+bit 8 to select the command table at +0x7C. The [draw loop](../src/game/op/opp_anim.c)
 uses bit 7 to select +0x78. The index reports the span up to the draw table
 and the first three draw words. The actual opcode bounds remain unknown.
 The +0x58 entry is populated in all 131 images. In [09065](../overlays/group11/09065/ovl_09065_tu0.c),
@@ -192,7 +192,7 @@ until their provenance is clearer.
 ### 40 RCEF clients
 
 [09237](../overlays/group11/09237/ovl_09237_10f0.c) creates a task with
-the [resident RCEF scheduler](../src/game/rc/rcef_19FC00.c). Across all 40,
+the [resident RCEF scheduler](../src/game/rc/rcefMain.c). Across all 40,
 +0x04 calls `rcefMainFini`, +0x08 and +0x0C call the two environment setters
 and +0x10 calls `rcefMainProcRunAfter`. The scheduler advances tasks and
 terminates the effect when they finish. Resolve by address against current
@@ -212,13 +212,13 @@ This groups a packaging choice. It does not imply a common scheduler.
 The index finds 645 packed [OEF2 directories](../include/ffx/oef2.h).
 531 images have one, 49 have two and four have four. It checks a 16-byte
 prefix with three zero words and a final word of the form `0x50xxxxxx`,
-the directory signature and the bounds of the [relocation header](../src/game/op/op_2B4630.c).
+the directory signature and the bounds of the [relocation header](../src/game/op/op_oef2.c).
 The tagged length counts whole 16-byte units. Camera data can have a partial
 last unit. Use its fourth word as the observed end offset.
 
 At +0x1C, 532 pointers target ATEL camera packages, 51 are null and
 **09252 points directly at its own OEF2 directory** at `0x01B0CD80`.
-Its Opus program begins at `0x01B0D310`. [MsAtelCamRegist](../src/game/battle/ms_1B15C8.c)
+Its Opus program begins at `0x01B0D310`. [MsAtelCamRegist](../src/game/battle/ms_atel.c)
 uses the two offsets without checking the section count. Whether 09252
 ever reaches that path requires a runtime trace. In 09237 camera data
 follows OEF2, while in 09047 it precedes it. Treating +0x1C as a universal

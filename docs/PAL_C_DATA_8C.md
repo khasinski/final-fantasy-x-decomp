@@ -103,13 +103,13 @@ Both formulas reproduce the bytes. The original generator is unknown.
 The three largest catalogue spans total 1,639,824 bytes. Their proven
 objects occupy 1,507,332. Two gaps account for the remaining 132,492.
 
-* [op_effect_init](../src/game/op/op_2B1720.c) gives `pppInitEnv`
+* [op_effect_init](../src/game/op/op_effect_run.c) gives `pppInitEnv`
   a 524,288-byte particle heap at `0x373820`. Three passes set the
   shared packet end to the base plus `0xf0000`, proving 983,040 bytes
   at `0x3f3a00`. The 66,944 bytes from `0x4e3a00` to `0x4f3f80`
   stay in the split. No resident relocation or effect export identifies
   another allocation there.
-* [The script interpreter](../src/game/op/op_2967E8.c) stores a single
+* [The script interpreter](../src/game/op/op_effect.c) stores a single
   `ScriptSub *` at `0x551f00`. The stores in `opu_init` and `opu_et_unit`
   are at `0x296e54` and `0x296f68`. The load in
   `op_et_astatus_effect_change` is at `0x29a614`. In the 8b audit these
@@ -247,7 +247,7 @@ all 601 rows. The compiler report covers nine distinct EE layouts and
 3,441 effect objects. Across host and Docker runs all 233 tests passed.
 Their 14 and 20 skips were disjoint. The four host syntax checks on
 the 116 changed game units produced the same diagnostics as 8b. Clang
-still rejects the nested functions in `ke_2803C0.c`.
+still rejects the nested functions in `keTrail.c`.
 
 Elapsed time was about 64 minutes with parallel manual work. The initial
 survey took six minutes. Manual initializers were in place after 17

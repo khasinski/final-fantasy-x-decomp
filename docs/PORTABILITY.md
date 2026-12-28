@@ -56,7 +56,7 @@ buffer. A host renderer replaces these packets.
 - `mem.c` places a 16-byte header before each block, and `op_heap_init` writes block pointers at 4-byte steps.
 - The `ScriptWork` event table has 4-byte entries.
 - The movie work area is seen through several partial structures and raw offsets, for example `g_MovieStrWork + 0x503CC`.
-- Raw offsets into structures with pointers: `t + 0x54` in `yi_180B70.c`, `p + 0x110` in `rcbgScene.c`, `+0x410` and `+0x470` into `Chr`.
+- Raw offsets into structures with pointers: `t + 0x54` in `yiOmd.c`, `p + 0x110` in `rcbgScene.c`, `+0x410` and `+0x470` into `Chr`.
 - `opu_mdc_break` reads a pointer from `a8.w`.
 - `op_oef2_a_set` stores native pointers in tables that came from the disc.
 - VU0 assembly in the model drawers uses fixed offsets into `ModelRenderScratch`.
@@ -84,7 +84,7 @@ code needs the old form, the EE gets it from a macro and other compilers use the
 next to the include, or in a header `*_c.h` beside the file. `portcheck.py --list` shows a function without one as `asm function`.
 The task switch and the printf hook need the host, see below.
 
-**GNU nested functions**, which clang does not support: five in `ke_2803C0.c`, one each in `particle_28FDD8.c` and `ppp_289808.c`.
+**GNU nested functions**, which clang does not support: five in `keTrail.c`, one each in `pppShapeTail.c` and `pppRibbon.c`.
 
 ## Host hooks
 
@@ -121,7 +121,7 @@ The code keeps this behaviour because it matches the binary. A port can fix it.
 | `SqsMusicDataSend` | its debug message reads from the wrong magic number as if it were an address |
 | `Sg_IdFixupAndSet` | stores the distance instead of the new address in `base`, so a second call would relocate the data wrongly |
 | `rcbgModelGetNormalsEnd` | returns the offset of the normals plus their size, without the address of the model |
-| record list in `to_1691C8.c` | `g_SaMenuCurRecordOffset` receives a list index minus an address in one path, and an address in another |
+| record list in `sa_menu.c` | `g_SaMenuCurRecordOffset` receives a list index minus an address in one path, and an address in another |
 | `opu_vran` | with flag 0x800 it never returns if y or z is not selected: two branches go back to themselves. The C version skips the component |
 | `opu_vran` | seeds the random generator from z instead of w, so the next command starts with the number that w got |
 | `opu_v_256` | the factors of vectors 0 and 1 are 0x100000, but the multiplication reads only the low halfword, which is 0 |
@@ -157,7 +157,7 @@ value in the last column.
 | `opu_v_en`, `opu_matrix_chara` | call `opus_chara_center_check` without its second argument | `inBattle`, 1 |
 | `Native_4038_MemDump`, `user_aligned_malloc` | call `Sg_MemDump` without an argument | heap 0 |
 | `Sg_MainLoop`, `TkMenuDrawMain` | call `Sg_MainDebug` and `TkMenuGetTime` without an argument | 0 |
-| `abmap_spline_get_near_point` | calls two spline functions without arguments; no caller found | see `abmap_256098.c` |
+| `abmap_spline_get_near_point` | calls two spline functions without arguments; no caller found | see `abmap_2d.c` |
 
 Arguments of the wrong type:
 

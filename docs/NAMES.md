@@ -67,7 +67,7 @@ python3 -P tools/apply_names.py --refresh --dir sdk/newlib sdk/libgcc   # after 
   FFX.exe. A name is tied to the function's id, and the id is a row of the ROM script tables, so no matching is involved.
   Each name was compared with the C body (arguments, callees, effect) before it was applied. The same project lists the
   internal names of the battle character properties (`stat_poison_per`, `ability_counter`, ...). The switches in
-  `src/game/battle/ms_1D48D0.c` show which field each property reads or writes; the comments in `BtlChr` and
+  `src/game/battle/ms_chr_stat.c` show which field each property reads or writes; the comments in `BtlChr` and
   `BattleChrParams` (`include/ffx/types_battle.h`) give the property name. Field names without a property were taken from
   the code that uses them.
 - `ffxsym` / `agent-pc`: names from ffx-rust's `symbols/ffx.sym` (FFX.exe), matched function by function; the

@@ -29,11 +29,11 @@ Pole nazwane roboczo `base` zwykle wskazuje kolejny nazwany deskryptor. Jeśli i
 
 ## Wspólny cykl życia efektu
 
-[MsEffectFileNumber i MsEffectRead](src/game/battle/ms_1CCC10.c) rozróżniają numer logiczny efektu, numer pliku na płycie oraz klucz aktywnej instancji. Efekty postaci i zdarzeń korzystają z tego samego adresu ładowania `0x01B00000`. To również [górna granica zwykłej sterty](src/game/main/mem.c).
+[MsEffectFileNumber i MsEffectRead](src/game/battle/ms_effect.c) rozróżniają numer logiczny efektu, numer pliku na płycie oraz klucz aktywnej instancji. Efekty postaci i zdarzeń korzystają z tego samego adresu ładowania `0x01B00000`. To również [górna granica zwykłej sterty](src/game/main/mem.c).
 
-Dla efektu postaci typu 2 kod startowy działa w stanie 4. `MsEffectReady` przełącza stan na 5, `MsEffectTerminate` oczekuje stanu 5 i ustawia 6, a `MsEffectFree` wywołuje `release`. Zdarzenia typu `0x80` mają osobny stan. W obu przypadkach [MsEffectProcess](src/game/battle/ms_1CCC10.c) najpierw uruchamia rezydentny Opus, a następnie aktywne efekty.
+Dla efektu postaci typu 2 kod startowy działa w stanie 4. `MsEffectReady` przełącza stan na 5, `MsEffectTerminate` oczekuje stanu 5 i ustawia 6, a `MsEffectFree` wywołuje `release`. Zdarzenia typu `0x80` mają osobny stan. W obu przypadkach [MsEffectProcess](src/game/battle/ms_effect.c) najpierw uruchamia rezydentny Opus, a następnie aktywne efekty.
 
-[Główna pętla gry](src/game/main/sg_11A538.c) wywołuje dwie fazy z [nagłówka overlayu](include/ffx/effect_overlay.h). Faza 0 (`beforeCamera`, `+0x0C`) poprzedza obsługę kamery. Faza 1 (`drawPass`, `+0x10`) przypada na przebieg rysowania przed `op_ot_draw`. Nazwy faz powinny opisywać moment wywołania. Przykładowo [09114](overlays/group11/09114/ovl_09114_01b0f678.c) aktualizuje scenę w fazie 0, a w fazie 1 pozostawia pustą funkcję.
+[Główna pętla gry](src/game/main/sg_main.c) wywołuje dwie fazy z [nagłówka overlayu](include/ffx/effect_overlay.h). Faza 0 (`beforeCamera`, `+0x0C`) poprzedza obsługę kamery. Faza 1 (`drawPass`, `+0x10`) przypada na przebieg rysowania przed `op_ot_draw`. Nazwy faz powinny opisywać moment wywołania. Przykładowo [09114](overlays/group11/09114/ovl_09114_01b0f678.c) aktualizuje scenę w fazie 0, a w fazie 1 pozostawia pustą funkcję.
 
 ## Sześć profili overlayów
 
@@ -51,9 +51,9 @@ Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną,
 
 ### 131 — rozszerzenia Opus
 
-[Rezydent](src/game/op/op_2967E8.c) tworzy pulę 0. [Overlay](overlays/shared/func_01B012B8_09065.inc.c) używa puli 1 o pojemności 512 i pobiera program z pozycji 0 tabeli 1 OEF2. Dokładnie te 131 obrazów ma niepustą tabelę 1.
+[Rezydent](src/game/op/op_effect.c) tworzy pulę 0. [Overlay](overlays/shared/func_01B012B8_09065.inc.c) używa puli 1 o pojemności 512 i pobiera program z pozycji 0 tabeli 1 OEF2. Dokładnie te 131 obrazów ma niepustą tabelę 1.
 
-[OpusCallbacks](include/ffx/types_op.h) rozszerza wspólny nagłówek o rozmiarze `0x40`. [Interpreter](src/game/op/opus_294CD8.c) używa bitu 8 instrukcji do wyboru tablicy poleceń pod `+0x7C`. [Pętla rysowania](src/game/op/opp_2AC750.c) używa bitu 7 selektora do wyboru tablicy pod `+0x78`.
+[OpusCallbacks](include/ffx/types_op.h) rozszerza wspólny nagłówek o rozmiarze `0x40`. [Interpreter](src/game/op/opus.c) używa bitu 8 instrukcji do wyboru tablicy poleceń pod `+0x7C`. [Pętla rysowania](src/game/op/opp_anim.c) używa bitu 7 selektora do wyboru tablicy pod `+0x78`.
 
 We wszystkich 131 obrazach pod `+0x58` jest wskaźnik funkcji. W [09065](overlays/group11/09065/ovl_09065_tu0.c) usuwa ona odwołania do zasobów z tabeli 8 OEF2. Pod `+0x64` zwykle znajduje się adres ośmiobajtowej funkcji. W `09168` i `09169` prowadzi on do [wiązania danych cząstek](overlays/group11/09168/ovl_09168_1298.c).
 
@@ -71,7 +71,7 @@ W opcjonalnej części nagłówka obsadzone są tylko `+0x20` i `+0x3C`. W 38 ob
 
 ### 40 — klienci RCEF
 
-[09237](overlays/group11/09237/ovl_09237_10f0.c) tworzy zadania za pośrednictwem [rezydentnego schedulera RCEF](src/game/rc/rcef_19FC00.c). We wszystkich 40 obrazach `+0x04` prowadzi do `rcefMainFini`, `+0x08` i `+0x0C` ustawiają środowisko, a `+0x10` wywołuje `rcefMainProcRunAfter`. Rezydent kończy efekt po wykonaniu wszystkich zadań.
+[09237](overlays/group11/09237/ovl_09237_10f0.c) tworzy zadania za pośrednictwem [rezydentnego schedulera RCEF](src/game/rc/rcefMain.c). We wszystkich 40 obrazach `+0x04` prowadzi do `rcefMainFini`, `+0x08` i `+0x0C` ustawiają środowisko, a `+0x10` wywołuje `rcefMainProcRunAfter`. Rezydent kończy efekt po wykonaniu wszystkich zadań.
 
 ### 21 — osobna konfiguracja PPP
 
@@ -79,9 +79,9 @@ Każdy obraz zawiera oddzielny blok [HeapCfg](include/ffx/particle_slot.h) zaczy
 
 ## Granice zasobów i wyjątek 09252
 
-W 584 obrazach wykryto **645 katalogów OEF2**. Jeden katalog ma 531 obrazów, dwa ma 49 obrazów, a po cztery mają cztery obrazy. Narzędzie rozpoznaje prefiks zasobu, sprawdza układ [katalogu](include/ffx/oef2.h) i granice [nagłówka relokacji](src/game/op/op_2B4630.c).
+W 584 obrazach wykryto **645 katalogów OEF2**. Jeden katalog ma 531 obrazów, dwa ma 49 obrazów, a po cztery mają cztery obrazy. Narzędzie rozpoznaje prefiks zasobu, sprawdza układ [katalogu](include/ffx/oef2.h) i granice [nagłówka relokacji](src/game/op/op_oef2.c).
 
-Pole `+0x1C` w 532 obrazach wskazuje pakiet kamery ATEL, a w 51 jest puste. W jedynym pozostałym obrazie, `09252`, wskazuje bezpośrednio katalog OEF2 pod adresem `0x01B0CD80`. Program Opus zaczyna się pod `0x01B0D310`. Ustalenie, czy ten obraz trafia do [MsAtelCamRegist](src/game/battle/ms_1B15C8.c), wymaga śledzenia wykonania gry.
+Pole `+0x1C` w 532 obrazach wskazuje pakiet kamery ATEL, a w 51 jest puste. W jedynym pozostałym obrazie, `09252`, wskazuje bezpośrednio katalog OEF2 pod adresem `0x01B0CD80`. Program Opus zaczyna się pod `0x01B0D310`. Ustalenie, czy ten obraz trafia do [MsAtelCamRegist](src/game/battle/ms_atel.c), wymaga śledzenia wykonania gry.
 
 W `09237` kamera znajduje się za OEF2, a w `09047` przed nim. Użycie `+0x1C` jako uniwersalnej granicy początku zasobów pomija część bloków.
 

@@ -21,14 +21,14 @@
 | `menu/tk/tk_main.c` | `TkMenuCtrlAbilityMap2` | 1 | label at 0x0024B688 (aligned); forms A=37 B=45 C=37 instructions off; first difference: larger frame (48 -> 64), the constant 1 moved out of the loop; self call 8 off, the tail call eiAbmCalc becomes `jal`; form D 37 off | 0x0024B688, 0 | 1 |
 | `menu/tk/tk_main.c` | `TkMenuCtrlMain` | 2 | label at 0x00249BD8 (aligned); forms A=204 B=204 C=204 instructions off: the seven tail calls (SndSepPlaySimple, TkMenuSetHelpMessage and others) are `jal` in the loop, `j` in the original; self call 203 off, the same seven are `jal` | 0x00249BD8, 0 | 7 |
 | `menu/tk/tk_item.c` | `TkMenuCtrlItem` | 12 | forms A=133 B=360 C=133 instructions off: in a loop the branches to the exit count as unlikely and three `bne` lose `ld $31` from their slots; self call 414 off, `labels` and `help` are arrays on its stack; form D 166 off | 0x0024F570, 0 | none |
-| `menu/to/to_2362B8.c` | `MenuSubCmd_FlipWindowCtrl` | 1 | label at 0x00236A98 (aligned); forms A=111 B=111 C=111 instructions off: the seven tail calls (TkMenuSetPrevPlayer and others) are `jal` in the loop, `j` in the original; self call 514 off, a step with tail calls is not inlined | 0x00236A98, 0 | 7 |
-| `op/op_2B6B50.c` | `op_md_prim_ot` | 8 | All eight branches target the type switch at 0x2b8614 (4 mod 8). A/B/C add .align 3 and differ by 148/111/111 lines. |
-| `op/op_2B6B50.c` | `op_md_prim_ot_fog` | 4 | Target 0x2bb3f8. A/B/C differ by 132/161/19 lines. A hoists DMA address 0x1000d000 into $fp. B hoists the high half of g_OpScratchStackIdx (loop dump insn 1025), merging the earlier address loads into $6. C first adds .align 3. |
-| `op/op_2B6B50.c` | `op_md_path3_fog` | 4 | Target 0x2c04a8. A/B/C differ by 66/53/45 lines. A first adds .align 3. B and C hoist the high half of g_OpScratchStackIdx (loop dump insns 810 and 804) into $6, changing the first address load. |
-| `op/op_2B6B50.c` | `op_md_one8_fog` | 4 | Target 0x2c8234 (4 mod 8). A/B/C all first add .align 3 at the type switch and differ by 15/15/15 lines. |
-| `op/op_2B6B50.c` | `op_md_chara_path3` | 1 | Target 0x2c9efc (4 mod 8). The two lighting paths implement a single source redispatch. A/B/C add .align 3 and differ by 37/77/75 lines. |
-| `op/op_2B6B50.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
-| `op/op_2B6B50.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
+| `menu/to/to_subcmd.c` | `MenuSubCmd_FlipWindowCtrl` | 1 | label at 0x00236A98 (aligned); forms A=111 B=111 C=111 instructions off: the seven tail calls (TkMenuSetPrevPlayer and others) are `jal` in the loop, `j` in the original; self call 514 off, a step with tail calls is not inlined | 0x00236A98, 0 | 7 |
+| `op/op_md.c` | `op_md_prim_ot` | 8 | All eight branches target the type switch at 0x2b8614 (4 mod 8). A/B/C add .align 3 and differ by 148/111/111 lines. |
+| `op/op_md.c` | `op_md_prim_ot_fog` | 4 | Target 0x2bb3f8. A/B/C differ by 132/161/19 lines. A hoists DMA address 0x1000d000 into $fp. B hoists the high half of g_OpScratchStackIdx (loop dump insn 1025), merging the earlier address loads into $6. C first adds .align 3. |
+| `op/op_md.c` | `op_md_path3_fog` | 4 | Target 0x2c04a8. A/B/C differ by 66/53/45 lines. A first adds .align 3. B and C hoist the high half of g_OpScratchStackIdx (loop dump insns 810 and 804) into $6, changing the first address load. |
+| `op/op_md.c` | `op_md_one8_fog` | 4 | Target 0x2c8234 (4 mod 8). A/B/C all first add .align 3 at the type switch and differ by 15/15/15 lines. |
+| `op/op_md.c` | `op_md_chara_path3` | 1 | Target 0x2c9efc (4 mod 8). The two lighting paths implement a single source redispatch. A/B/C add .align 3 and differ by 37/77/75 lines. |
+| `op/op_md.c` | `op_md_ref_nolight` | 3 | Target 0x2cab84 (4 mod 8). A/B/C add .align 3 and differ by 42/64/64 lines. |
+| `op/op_md.c` | `op_md_draw_zbuf` | 4 | Target 0x2cc1a4 (4 mod 8). A/B/C first add .align 3, inserting a nop at 0x2cc1a4. Differences 1/9/1 lines. |
 
 Total: 152 in 20 functions.
 

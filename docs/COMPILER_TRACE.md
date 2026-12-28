@@ -6,7 +6,7 @@ the instruction order. It takes seconds, so it suits experiments. Verify the
 unit as usual afterwards.
 
 ```sh
-python3 -P tools/ctrace.py src/game/battle/ms_1A56F8.c MsNearRag
+python3 -P tools/ctrace.py src/game/battle/ms_camera.c MsNearRag
 python3 -P tools/ctrace.py overlays/group11/09206/ovl_09206_a930.c effect_script_op_loop --all
 ```
 
