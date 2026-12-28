@@ -75,6 +75,7 @@ game/abm/ei_260A70	.data.start_nodes1	0x36e7f8	0x1c
 game/abm/ei_260A70	.data.start_nodes2	0x36e858	0x1c
 game/particle/eiProg/ppp_268680	.data.fp_states	0x3708f0	0xc
 game/particle/eiProg/ppp_268680	.data.fp_kinds	0x370900	0x14
+game/particle/eiProg/ppp_291120	.data.ppp_full	0x370918	0x2698	D_00370918=0
 game/particle/ke_2803C0	.data.wobble	0x373000	0xc
 game/op/opus_294CD8	.data	0x373118	0x430
 game/op/opp_2AC750	.data.opp_draw	0x3736c0	0x4c
