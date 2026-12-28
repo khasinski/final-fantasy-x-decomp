@@ -148,7 +148,7 @@
 <rect x="122.00" y="278" width="0.80" height="13" fill="#475569"><title>func_00100000 | sdk/crt0 | 0x100000 (4 B) | POLICY | src/sdk/crt0.S</title></rect>
 <rect x="122.13" y="278" width="2.73" height="13" fill="#475569"><title>func_00100008 | sdk/crt0 | 0x100008 (172 B) | POLICY</title></rect>
 <rect x="124.92" y="278" width="0.80" height="13" fill="#475569"><title>func_001000B8 (+1 more) | sdk/crt0 | 0x1000B8 (16 B) | POLICY</title></rect>
-<rect x="125.17" y="278" width="0.95" height="13" fill="#22c55e"><title>func_001000C8 | main | 0x1000C8 (60 B) | C | src/game/main/sg_1000C8.c</title></rect>
+<rect x="125.17" y="278" width="0.95" height="13" fill="#22c55e"><title>func_001000C8 | main | 0x1000C8 (60 B) | C | src/game/main/sg_gs_stub.c</title></rect>
 <rect x="126.19" y="278" width="2.73" height="13" fill="#22c55e"><title>SG_InitBoneIdentity (+1 more) | chr | 0x100108 (172 B) | C | src/game/chr/chr_model.c</title></rect>
 <rect x="128.98" y="278" width="9.71" height="13" fill="#22c55e"><title>Ch_ModelDataMapping | chr | 0x1001B8 (612 B) | C</title></rect>
 <rect x="138.76" y="278" width="19.17" height="13" fill="#22c55e"><title>Ch_ModelPurgePacket (+1 more) | chr | 0x100420 (1,208 B) | C</title></rect>
@@ -186,7 +186,7 @@
 <rect x="366.77" y="278" width="1.08" height="13" fill="#22c55e"><title>Ch_RelocOffsetTable (+1 more) | chr | 0x103C40 (68 B) | C</title></rect>
 <rect x="367.91" y="278" width="1.97" height="13" fill="#22c55e"><title>Ch_TimGetView | chr | 0x103C88 (124 B) | C</title></rect>
 <rect x="369.94" y="278" width="19.30" height="13" fill="#22c55e"><title>Ch_TexInitFromTim (+3 more) | chr | 0x103D08 (1,216 B) | C</title></rect>
-<rect x="389.24" y="278" width="1.97" height="13" fill="#22c55e"><title>Sg_RegSetValue | main | 0x1041C8 (124 B) | C | src/game/main/sg_1041C8.c</title></rect>
+<rect x="389.24" y="278" width="1.97" height="13" fill="#22c55e"><title>Sg_RegSetValue | main | 0x1041C8 (124 B) | C | src/game/main/sg_reg.c</title></rect>
 <rect x="391.27" y="278" width="2.48" height="13" fill="#22c55e"><title>Sg_RegSetString (+1 more) | main | 0x104248 (156 B) | C</title></rect>
 <rect x="393.81" y="278" width="4.51" height="13" fill="#22c55e"><title>Sg_RegGetValue (+1 more) | main | 0x1042E8 (284 B) | C</title></rect>
 <rect x="398.38" y="278" width="4.57" height="13" fill="#22c55e"><title>Sg_LoadVramResource (+2 more) | main | 0x104408 (288 B) | C</title></rect>
@@ -216,7 +216,7 @@
 <rect x="527.49" y="278" width="1.21" height="13" fill="#22c55e"><title>Ch_SysSetScreenMatrix | chr | 0x1063D0 (76 B) | C</title></rect>
 <rect x="528.76" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_SysGetScreenMatrixPtr | chr | 0x106420 (12 B) | C</title></rect>
 <rect x="529.01" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_SysGetCameraMatrixPtr | chr | 0x106430 (12 B) | C</title></rect>
-<rect x="529.27" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_LightGetColorMatrixPtr | main | 0x106440 (12 B) | C | src/game/main/sg_106440.c</title></rect>
+<rect x="529.27" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_LightGetColorMatrixPtr | main | 0x106440 (12 B) | C | src/game/main/sg_light.c</title></rect>
 <rect x="529.52" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_LightGetNormalMatrixPtr | main | 0x106450 (12 B) | C</title></rect>
 <rect x="529.77" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_GetLightColorMatrix | main | 0x106460 (12 B) | C</title></rect>
 <rect x="530.03" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_GetLightDirMatrix | main | 0x106470 (12 B) | C</title></rect>
@@ -339,7 +339,7 @@
 <rect x="1011.31" y="278" width="0.83" height="13" fill="#22c55e"><title>Sg_PLightSetLight | main | 0x10DAE8 (52 B) | C</title></rect>
 <rect x="1012.20" y="278" width="4.38" height="13" fill="#22c55e"><title>Sg_PLightGetLight (+1 more) | main | 0x10DB20 (276 B) | C</title></rect>
 <rect x="1016.64" y="278" width="9.58" height="13" fill="#22c55e"><title>Ch_PLightSetEnable (+3 more) | main | 0x10DC38 (604 B) | C</title></rect>
-<rect x="1026.29" y="278" width="1.08" height="13" fill="#22c55e"><title>Sg_MFIFOInitState (+1 more) | main | 0x10DE98 (68 B) | C | src/game/main/sg_10DE98.c</title></rect>
+<rect x="1026.29" y="278" width="1.08" height="13" fill="#22c55e"><title>Sg_MFIFOInitState (+1 more) | main | 0x10DE98 (68 B) | C | src/game/main/sg_mfifo.c</title></rect>
 <rect x="1027.43" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_GetSpadPtrOther | main | 0x10DEE0 (28 B) | C</title></rect>
 <rect x="1027.94" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_GetSpadPtr_thunk | main | 0x10DF00 (28 B) | C</title></rect>
 <rect x="1028.45" y="278" width="13.14" height="13" fill="#22c55e"><title>Sg_MFIFOReset (+2 more) | main | 0x10DF20 (828 B) | C</title></rect>
@@ -463,7 +463,7 @@
 <rect x="504.00" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_VecSub | chr | 0x115E08 (20 B) | C</title></rect>
 <rect x="504.38" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_VecDot | chr | 0x115E20 (36 B) | C</title></rect>
 <rect x="505.02" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_VecScale (+1 more) | chr | 0x115E48 (36 B) | C</title></rect>
-<rect x="505.65" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SetPlayer | main | 0x115E70 (44 B) | C | src/game/main/sg_115E70.c</title></rect>
+<rect x="505.65" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SetPlayer | main | 0x115E70 (44 B) | C | src/game/main/sg_player.c</title></rect>
 <rect x="506.41" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GetPlayer | main | 0x115EA0 (12 B) | C</title></rect>
 <rect x="506.67" y="293" width="2.09" height="13" fill="#22c55e"><title>Sg_GetPlayerPos (+2 more) | main | 0x115EB0 (132 B) | C</title></rect>
 <rect x="508.83" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SetPlayerCameraFollowBit0 | main | 0x115F38 (36 B) | C</title></rect>
@@ -497,7 +497,7 @@
 <rect x="624.61" y="293" width="6.03" height="13" fill="#22c55e"><title>Ch_ClutGetNb (+4 more) | chr | 0x117BB8 (380 B) | C</title></rect>
 <rect x="630.70" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_TextureSetAnim | chr | 0x117D38 (28 B) | C | src/game/chr/ch_texture_anim.c</title></rect>
 <rect x="631.21" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_TextureSetAnimTimer | chr | 0x117D58 (28 B) | C</title></rect>
-<rect x="631.72" y="293" width="2.48" height="13" fill="#22c55e"><title>Sg_Flash (+2 more) | main | 0x117D78 (156 B) | C | src/game/main/sg_117D78.c</title></rect>
+<rect x="631.72" y="293" width="2.48" height="13" fill="#22c55e"><title>Sg_Flash (+2 more) | main | 0x117D78 (156 B) | C | src/game/main/sg_filter.c</title></rect>
 <rect x="634.26" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_FadeOut | main | 0x117E18 (12 B) | C</title></rect>
 <rect x="634.51" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_FadeInW | main | 0x117E28 (12 B) | C</title></rect>
 <rect x="634.76" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_FadeIn | main | 0x117E38 (12 B) | C</title></rect>
@@ -528,7 +528,7 @@
 <rect x="707.89" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_DrawSetClearIgnoreZ | main | 0x119038 (12 B) | C</title></rect>
 <rect x="708.14" y="293" width="12.76" height="13" fill="#22c55e"><title>Sg_DrawSetEnvironmentInit (+1 more) | main | 0x119048 (804 B) | C</title></rect>
 <rect x="720.96" y="293" width="5.84" height="13" fill="#22c55e"><title>Sg_DrawSetEnvironment | main | 0x119370 (368 B) | C</title></rect>
-<rect x="726.80" y="293" width="1.59" height="13" fill="#22c55e"><title>Sg_GetLookVector | main | 0x1194E0 (100 B) | C | src/game/main/sg_1194E0.c</title></rect>
+<rect x="726.80" y="293" width="1.59" height="13" fill="#22c55e"><title>Sg_GetLookVector | main | 0x1194E0 (100 B) | C | src/game/main/sg_camera.c</title></rect>
 <rect x="728.46" y="293" width="1.71" height="13" fill="#22c55e"><title>Sg_CameraGetPos | main | 0x119548 (108 B) | C</title></rect>
 <rect x="730.23" y="293" width="1.71" height="13" fill="#22c55e"><title>Sg_CameraGetRef (+1 more) | main | 0x1195B8 (108 B) | C</title></rect>
 <rect x="732.01" y="293" width="1.59" height="13" fill="#22c55e"><title>func_00119628 (+1 more) | main | 0x119628 (100 B) | C</title></rect>
@@ -539,16 +539,16 @@
 <rect x="740.26" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SetMouseCameraEnable | main | 0x119830 (12 B) | C</title></rect>
 <rect x="740.52" y="293" width="19.23" height="13" fill="#22c55e"><title>Sg_ControlMouseCamera (+1 more) | main | 0x119840 (1,212 B) | C</title></rect>
 <rect x="759.81" y="293" width="8.89" height="13" fill="#22c55e"><title>Sg_CameraSetPlayer | main | 0x119D00 (560 B) | C</title></rect>
-<rect x="768.70" y="293" width="1.46" height="13" fill="#22c55e"><title>Sg_SymCompare | chr | 0x119F30 (92 B) | C | src/game/chr/chr_119F30.c</title></rect>
+<rect x="768.70" y="293" width="1.46" height="13" fill="#22c55e"><title>Sg_SymCompare | chr | 0x119F30 (92 B) | C | src/game/main/sg_symbols.c</title></rect>
 <rect x="770.22" y="293" width="17.08" height="13" fill="#22c55e"><title>Sg_LoadElfSymbols (+1 more) | chr | 0x119F90 (1,076 B) | C</title></rect>
 <rect x="787.36" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SymGetAddr | chr | 0x11A3C8 (44 B) | C</title></rect>
 <rect x="788.12" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SymGetSize | chr | 0x11A3F8 (44 B) | C</title></rect>
-<rect x="788.88" y="293" width="0.80" height="13" fill="#22c55e"><title>func_0011A428 | main | 0x11A428 (12 B) | C | src/game/main/sg_11A428.c</title></rect>
+<rect x="788.88" y="293" width="0.80" height="13" fill="#22c55e"><title>func_0011A428 | main | 0x11A428 (12 B) | C | src/game/main/sg_viewer.c</title></rect>
 <rect x="789.14" y="293" width="0.83" height="13" fill="#22c55e"><title>Sg_SetUserName (+1 more) | main | 0x11A438 (52 B) | C</title></rect>
 <rect x="790.03" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GetUserName | main | 0x11A470 (12 B) | C</title></rect>
 <rect x="790.28" y="293" width="0.83" height="13" fill="#22c55e"><title>Sg_GetUserName2 | main | 0x11A480 (52 B) | C</title></rect>
 <rect x="791.17" y="293" width="1.97" height="13" fill="#22c55e"><title>Sg_InitViewerArgs | main | 0x11A4B8 (124 B) | C</title></rect>
-<rect x="793.20" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GetDBuffDC (+1 more) | main | 0x11A538 (44 B) | C | src/game/main/sg_11A538.c</title></rect>
+<rect x="793.20" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GetDBuffDC (+1 more) | main | 0x11A538 (44 B) | C | src/game/main/sg_main.c</title></rect>
 <rect x="793.96" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GetScreenHeight | main | 0x11A568 (12 B) | C</title></rect>
 <rect x="794.22" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GetDispMode | main | 0x11A578 (12 B) | C</title></rect>
 <rect x="794.47" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SetScreenWH | main | 0x11A588 (20 B) | C</title></rect>
@@ -625,7 +625,7 @@
 <rect x="983.76" y="293" width="5.14" height="13" fill="#22c55e"><title>user_mallocD (+1 more) | main | 0x11D420 (324 B) | C</title></rect>
 <rect x="988.96" y="293" width="0.80" height="13" fill="#22c55e"><title>user_realloc (+1 more) | main | 0x11D568 (48 B) | C</title></rect>
 <rect x="989.72" y="293" width="6.92" height="13" fill="#22c55e"><title>SgMalloc (+10 more) | main | 0x11D598 (436 B) | C | src/game/main/mem2.c</title></rect>
-<rect x="996.71" y="293" width="1.08" height="13" fill="#22c55e"><title>Sg_GsSetPacket | main | 0x11D750 (68 B) | C | src/game/main/sg_11D750.c</title></rect>
+<rect x="996.71" y="293" width="1.08" height="13" fill="#22c55e"><title>Sg_GsSetPacket | main | 0x11D750 (68 B) | C | src/game/main/sggs_packet.c</title></rect>
 <rect x="997.85" y="293" width="1.59" height="13" fill="#22c55e"><title>Sg_GsStart | main | 0x11D798 (100 B) | C</title></rect>
 <rect x="999.50" y="293" width="2.09" height="13" fill="#22c55e"><title>Sg_GsStartVIF (+1 more) | main | 0x11D800 (132 B) | C</title></rect>
 <rect x="1001.66" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GsSync | main | 0x11D888 (20 B) | C</title></rect>
@@ -641,7 +641,7 @@
 <rect x="1029.71" y="293" width="8.32" height="13" fill="#22c55e"><title>Sg_GsTEST (+4 more) | main | 0x11DF70 (524 B) | C</title></rect>
 <rect x="1038.09" y="293" width="1.97" height="13" fill="#22c55e"><title>Sg_GsXYZF2_XYZ | main | 0x11E180 (124 B) | C</title></rect>
 <rect x="1040.12" y="293" width="3.11" height="13" fill="#22c55e"><title>Sg_GsXYZF2L (+1 more) | main | 0x11E200 (196 B) | C</title></rect>
-<rect x="1043.30" y="293" width="2.86" height="13" fill="#22c55e"><title>Sg_GsUV (+2 more) | main | 0x11E2C8 (180 B) | C | src/game/main/sg_11E2C8.c</title></rect>
+<rect x="1043.30" y="293" width="2.86" height="13" fill="#22c55e"><title>Sg_GsUV (+2 more) | main | 0x11E2C8 (180 B) | C | src/game/main/sggs.c</title></rect>
 <rect x="1046.22" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_Gs0 | main | 0x11E380 (36 B) | C</title></rect>
 <rect x="1046.85" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GsGet | main | 0x11E3A8 (28 B) | C</title></rect>
 <rect x="1047.36" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GsInc | main | 0x11E3C8 (20 B) | C</title></rect>
@@ -651,10 +651,10 @@
 <rect x="1074.28" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_DbColor8 | main | 0x11EA68 (44 B) | C</title></rect>
 <rect x="1075.04" y="293" width="8.82" height="13" fill="#22c55e"><title>Sg_DbInitAll (+1 more) | main | 0x11EA98 (556 B) | C</title></rect>
 <rect x="1083.92" y="293" width="3.36" height="13" fill="#22c55e"><title>Sg_Dmy (+1 more) | main | 0x11ECC8 (212 B) | C</title></rect>
-<rect x="1087.35" y="293" width="0.83" height="13" fill="#22c55e"><title>func_0011EDA0 (+1 more) | chr | 0x11EDA0 (52 B) | C | src/game/chr/chr_11EDA0.c</title></rect>
+<rect x="1087.35" y="293" width="0.83" height="13" fill="#22c55e"><title>func_0011EDA0 (+1 more) | chr | 0x11EDA0 (52 B) | C | src/game/main/sg_dump.c</title></rect>
 <rect x="1088.24" y="293" width="0.80" height="13" fill="#22c55e"><title>func_0011EDD8 | chr | 0x11EDD8 (44 B) | C</title></rect>
 <rect x="1089.00" y="293" width="0.83" height="13" fill="#22c55e"><title>func_0011EE08 (+1 more) | chr | 0x11EE08 (52 B) | C</title></rect>
-<rect x="1089.89" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_PcReadSetErrIgnore | main | 0x11EE40 (12 B) | C | src/game/main/sg_11EE40.c</title></rect>
+<rect x="1089.89" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_PcReadSetErrIgnore | main | 0x11EE40 (12 B) | C | src/game/main/util.c</title></rect>
 <rect x="1090.14" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_PcReadGetLen | main | 0x11EE50 (12 B) | C</title></rect>
 <rect x="1090.40" y="293" width="11.11" height="13" fill="#22c55e"><title>Sg_PcReadL (+2 more) | main | 0x11EE60 (700 B) | C</title></rect>
 <rect x="1101.57" y="293" width="0.83" height="13" fill="#22c55e"><title>Sg_PcReadD | main | 0x11F120 (52 B) | C</title></rect>
@@ -667,12 +667,12 @@
 <rect x="1107.54" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_CaptureSetFilter | main | 0x11F298 (12 B) | C</title></rect>
 <rect x="1107.79" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_CaptureGetFilter | main | 0x11F2A8 (12 B) | C</title></rect>
 <rect x="1108.04" y="293" width="24.76" height="13" fill="#22c55e"><title>Sg_CaptureToFile (+1 more) | main | 0x11F2B8 (1,560 B) | C</title></rect>
-<rect x="1132.80" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_CaptureGetGuiHide | main | 0x11F8D0 (36 B) | C | src/game/main/sg_11F8D0.c</title></rect>
+<rect x="1132.80" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_CaptureGetGuiHide | main | 0x11F8D0 (36 B) | C | src/game/main/sg_capture.c</title></rect>
 <rect x="1133.44" y="293" width="4.89" height="13" fill="#22c55e"><title>Sg_CaptureEnable (+1 more) | main | 0x11F8F8 (308 B) | C</title></rect>
 <rect x="1138.39" y="293" width="1.84" height="13" fill="#22c55e"><title>Sg_CaptureEnable_KariOn | main | 0x11FA30 (116 B) | C</title></rect>
 <rect x="1140.29" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_CaptureEnable_KariOff | main | 0x11FAA8 (12 B) | C</title></rect>
 <rect x="1140.54" y="293" width="6.60" height="13" fill="#22c55e"><title>Sg_Capture | main | 0x11FAB8 (416 B) | C</title></rect>
-<rect x="1147.15" y="293" width="2.22" height="13" fill="#22c55e"><title>Sg_SetDispTkAnti | main | 0x11FC58 (140 B) | C | src/game/main/sg_11FC58.c</title></rect>
+<rect x="1147.15" y="293" width="2.22" height="13" fill="#22c55e"><title>Sg_SetDispTkAnti | main | 0x11FC58 (140 B) | C | src/game/main/sg_debug.c</title></rect>
 <rect x="1149.43" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_ToggleEnableTkAnti (+1 more) | main | 0x11FCE8 (44 B) | C</title></rect>
 <rect x="1150.19" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SetTkAntiXYB | main | 0x11FD18 (28 B) | C</title></rect>
 <rect x="1150.70" y="293" width="3.11" height="13" fill="#22c55e"><title>Sg_GetTkAntiXYB (+1 more) | main | 0x11FD38 (196 B) | C</title></rect>
@@ -681,7 +681,7 @@
 <rect x="122.00" y="308" width="1.97" height="13" fill="#22c55e"><title>Sg_Assert | main | 0x120000 (124 B) | C</title></rect>
 <rect x="124.03" y="308" width="2.09" height="13" fill="#22c55e"><title>Sg_AssertMsg | main | 0x120080 (132 B) | C</title></rect>
 <rect x="126.19" y="308" width="2.67" height="13" fill="#22c55e"><title>DebugPrintf (+1 more) | main | 0x120108 (168 B) | C</title></rect>
-<rect x="128.86" y="308" width="12.00" height="13" fill="#22c55e"><title>Sg_CreateVectorFromHV | main | 0x1201B0 (756 B) | C | src/game/main/sg_1201B0.c</title></rect>
+<rect x="128.86" y="308" width="12.00" height="13" fill="#22c55e"><title>Sg_CreateVectorFromHV | main | 0x1201B0 (756 B) | C | src/game/main/sg_rotation.c</title></rect>
 <rect x="140.92" y="308" width="4.13" height="13" fill="#22c55e"><title>Sg_VectorToMatrix2 | main | 0x1204A8 (260 B) | C</title></rect>
 <rect x="145.11" y="308" width="20.63" height="13" fill="#22c55e"><title>Sg_MatrixToQuaternion (+1 more) | main | 0x1205B0 (1,300 B) | C</title></rect>
 <rect x="165.80" y="308" width="8.89" height="13" fill="#22c55e"><title>Sg_QuaternionSlerp | main | 0x120AC8 (560 B) | C</title></rect>
@@ -709,7 +709,7 @@
 <rect x="253.27" y="308" width="12.89" height="13" fill="#22c55e"><title>Sg_ChrPushApart | chr | 0x122050 (812 B) | C</title></rect>
 <rect x="266.22" y="308" width="3.24" height="13" fill="#22c55e"><title>Sg_ChrSortByZ (+1 more) | chr | 0x122380 (204 B) | C</title></rect>
 <rect x="269.52" y="308" width="22.34" height="13" fill="#22c55e"><title>Sg_ChrMovePushApart | chr | 0x122450 (1,408 B) | C</title></rect>
-<rect x="291.86" y="308" width="1.71" height="13" fill="#22c55e"><title>Sg_IdGetShade (+2 more) | main | 0x1229D0 (108 B) | C | src/game/main/sg_1229D0.c</title></rect>
+<rect x="291.86" y="308" width="1.71" height="13" fill="#22c55e"><title>Sg_IdGetShade (+2 more) | main | 0x1229D0 (108 B) | C | src/game/main/sg_idmap.c</title></rect>
 <rect x="293.64" y="308" width="2.22" height="13" fill="#22c55e"><title>Sg_IdFixupAndSet | main | 0x122A40 (140 B) | C</title></rect>
 <rect x="295.93" y="308" width="0.80" height="13" fill="#22c55e"><title>Sg_MapSetPtr (+1 more) | main | 0x122AD0 (44 B) | C</title></rect>
 <rect x="296.69" y="308" width="6.03" height="13" fill="#22c55e"><title>Sg_IdInitAll (+3 more) | main | 0x122B00 (380 B) | C</title></rect>
@@ -720,11 +720,11 @@
 <rect x="306.08" y="308" width="8.70" height="13" fill="#22c55e"><title>Sg_MapInitNop (+1 more) | main | 0x122D50 (548 B) | C</title></rect>
 <rect x="314.84" y="308" width="2.35" height="13" fill="#22c55e"><title>Sg_IdProject | main | 0x122F78 (148 B) | C</title></rect>
 <rect x="317.25" y="308" width="33.33" height="13" fill="#22c55e"><title>Sg_IdToggleColorBySurface (+3 more) | main | 0x123010 (2,100 B) | C</title></rect>
-<rect x="350.58" y="308" width="0.80" height="13" fill="#475569"><title>Sg_Vu0LoadMatrices | main | 0x123844 (48 B) | POLICY | src/game/main/sg_123844.c</title></rect>
+<rect x="350.58" y="308" width="0.80" height="13" fill="#475569"><title>Sg_Vu0LoadMatrices | main | 0x123844 (48 B) | POLICY | src/game/main/sg_vtex_set.c</title></rect>
 <rect x="351.40" y="308" width="0.80" height="13" fill="#475569"><title>sg_setvtex_and_normal | main | 0x123878 (20 B) | POLICY</title></rect>
-<rect x="351.79" y="308" width="0.80" height="13" fill="#22c55e"><title>sg_getvtex | main | 0x123890 (12 B) | C | src/game/main/sg_123890.c</title></rect>
+<rect x="351.79" y="308" width="0.80" height="13" fill="#22c55e"><title>sg_getvtex | main | 0x123890 (12 B) | C | src/game/main/sg_vtex_get.c</title></rect>
 <rect x="352.04" y="308" width="0.80" height="13" fill="#22c55e"><title>sg_getnorm | main | 0x1238A0 (12 B) | C</title></rect>
-<rect x="352.29" y="308" width="0.80" height="13" fill="#22c55e"><title>func_001238B0 | main | 0x1238B0 (20 B) | C | src/game/main/sg_1238B0.c</title></rect>
+<rect x="352.29" y="308" width="0.80" height="13" fill="#22c55e"><title>func_001238B0 | main | 0x1238B0 (20 B) | C | src/game/main/sg_vtex.c</title></rect>
 <rect x="352.67" y="308" width="11.74" height="13" fill="#475569"><title>Sg_ExpandVtexNormStrips (+1 more) | main | 0x1238C8 (740 B) | POLICY</title></rect>
 <rect x="364.42" y="308" width="1.33" height="13" fill="#22c55e"><title>Sg_CopyIndexedVtexNorm | main | 0x123BAC (84 B) | C</title></rect>
 <rect x="365.75" y="308" width="1.52" height="13" fill="#475569"><title>Sg_Vu0TransformU16Vec (+1 more) | main | 0x123C00 (96 B) | POLICY</title></rect>

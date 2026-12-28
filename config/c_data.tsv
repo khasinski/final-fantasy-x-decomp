@@ -5,18 +5,18 @@ game/chr/chr	.data.chr_pool	0x300664	0x4
 game/chr/chr	.data.chr_pool_count	0x300668	0x4
 game/chr/chr	.data.chr_blocks	0x300670	0x2ee0
 game/chr/chr	.data.sg_packet_ptr	0x303550	0x4
-game/main/sg_1041C8	.data.sg_registers	0x303558	0x50
+game/main/sg_reg	.data.sg_registers	0x303558	0x50
 game/chr/ch_seq	.data.chr_motion_groups	0x3035a8	0x9
-game/main/sg_106440	.data.sg_light_dir0	0x3035c0	0x10
-game/main/sg_106440	.data.sg_light_dir1	0x3035d0	0x10
-game/main/sg_106440	.data.sg_light_dir2	0x3035e0	0x10
-game/main/sg_106440	.data.sg_light_color0	0x3035f0	0x10
-game/main/sg_106440	.data.sg_light_color1	0x303600	0x10
-game/main/sg_106440	.data.sg_light_color2	0x303610	0x10
-game/main/sg_106440	.data.sg_light_ambient	0x303620	0x10
+game/main/sg_light	.data.sg_light_dir0	0x3035c0	0x10
+game/main/sg_light	.data.sg_light_dir1	0x3035d0	0x10
+game/main/sg_light	.data.sg_light_dir2	0x3035e0	0x10
+game/main/sg_light	.data.sg_light_color0	0x3035f0	0x10
+game/main/sg_light	.data.sg_light_color1	0x303600	0x10
+game/main/sg_light	.data.sg_light_color2	0x303610	0x10
+game/main/sg_light	.data.sg_light_ambient	0x303620	0x10
 game/chr/ch_calc	.data.chr_mouth_threshold	0x303638	0x2
 game/chr/ch_calc	.data.chr_mouth_talk	0x303640	0x4
-game/main/sg_106440	.data.sg_light_color_matrix	0x303650	0x40
+game/main/sg_light	.data.sg_light_color_matrix	0x303650	0x40
 game/chr/ch_draw	.data.chr_bound_positions	0x303698	0x6
 game/chr/ch_draw	.data.chr_cloth_enabled	0x3036a4	0x1
 game/chr/ch_draw	.data.chr_texture_links	0x3036a8	0x4	D_003036A8=0
@@ -30,30 +30,30 @@ game/chr/ch_draw	.data.chr_shadow_screen	0x303820	0x40
 game/chr/ch_func_motion	.data.chr_default_moves	0x303868	0x50
 game/chr/ch_data	.data.chr_rom_modules	0x3038c0	0x10
 game/chr/ch_data	.data.chr_rom_file_counts	0x3038d0	0x10
-game/main/sg_115E70	.data.sg_toggle	0x3038e0	0x4
-game/main/sg_115E70	.data.sg_camera_follow	0x3038e4	0x1
-game/main/sg_115E70	.data.sg_exec_frames	0x3038ec	0x1
+game/main/sg_player	.data.sg_toggle	0x3038e0	0x4
+game/main/sg_player	.data.sg_camera_follow	0x3038e4	0x1
+game/main/sg_player	.data.sg_exec_frames	0x3038ec	0x1
 game/chr/ch_texture	.data.chr_specular_texture	0x307ea8	0x4
-game/main/sg_1194E0	.data.sg_camera_pos	0x307ec0	0x10
-game/main/sg_1194E0	.data.sg_camera_ref	0x307ed0	0x10
-game/main/sg_1194E0	.data.sg_camera_offset	0x307ee0	0x10
-game/main/sg_1194E0	.data.sg_camera_angle	0x307ef0	0x8
-game/main/sg_1194E0	.data.sg_mouse_pitch	0x307f04	0x4
-game/main/sg_11A428	.data.sg_user_name	0x307f08	0x4	D_00307F08=0
-game/main/sg_11A538	.data.sg_screen_sizes	0x307f10	0x1c
-game/main/sg_11A538	.data.sg_frame_count	0x307f2c	0x4	D_00307F2C=0
+game/main/sg_camera	.data.sg_camera_pos	0x307ec0	0x10
+game/main/sg_camera	.data.sg_camera_ref	0x307ed0	0x10
+game/main/sg_camera	.data.sg_camera_offset	0x307ee0	0x10
+game/main/sg_camera	.data.sg_camera_angle	0x307ef0	0x8
+game/main/sg_camera	.data.sg_mouse_pitch	0x307f04	0x4
+game/main/sg_viewer	.data.sg_user_name	0x307f08	0x4	D_00307F08=0
+game/main/sg_main	.data.sg_screen_sizes	0x307f10	0x1c
+game/main/sg_main	.data.sg_frame_count	0x307f2c	0x4	D_00307F2C=0
 game/main/mem	.data.sg_mem_ignore	0x307f58	0x4
 game/main/mem	.data.sg_mem_owners	0x307f60	0x40
-game/main/sg_11EE40	.data.sg_pc_ignore	0x307fa0	0x4
-game/main/sg_11EE40	.data.sg_capture_bmp	0x307fa8	0x36
-game/main/sg_11EE40	.data.sg_capture_mode	0x307fde	0x1
-game/main/sg_11EE40	.data.sg_capture_filter	0x307fdf	0x1
-game/main/sg_11F8D0	.data.sg_capture_frames	0x307fe0	0x4	D_00307FE0=0
-game/main/sg_11F8D0	.data.sg_capture_mkdir	0x307ff4	0x4
-game/main/sg_11FC58	.data.sg_sjis_classes	0x307ff9	0x100
+game/main/util	.data.sg_pc_ignore	0x307fa0	0x4
+game/main/util	.data.sg_capture_bmp	0x307fa8	0x36
+game/main/util	.data.sg_capture_mode	0x307fde	0x1
+game/main/util	.data.sg_capture_filter	0x307fdf	0x1
+game/main/sg_capture	.data.sg_capture_frames	0x307fe0	0x4	D_00307FE0=0
+game/main/sg_capture	.data.sg_capture_mkdir	0x307ff4	0x4
+game/main/sg_debug	.data.sg_sjis_classes	0x307ff9	0x100
 game/id/map_id	.data.sg_step_height	0x308904	0x4
 game/id/map_id	.data.sg_id_308908	0x308908	0x1
-game/main/sg_1229D0	.data.sg_map_dir	0x308910	0x4
+game/main/sg_idmap	.data.sg_map_dir	0x308910	0x4
 game/tk/tklib	.data.tk_start_map	0x308918	0x1d
 game/tk/tklib	.data.tk_first_call	0x308935	0x1
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0

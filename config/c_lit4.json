@@ -1,14 +1,14 @@
 {
   "game/chr/chr": {"address": 5752448, "size": 60},
-  "game/main/sg_106440": {"address": 5752508, "size": 80},
+  "game/main/sg_light": {"address": 5752508, "size": 80},
   "game/chr/ch_calc": {"address": 5752588, "size": 280},
   "game/chr/ch_neck": {"address": 5752868, "size": 76},
   "game/chr/ch_draw": {"address": 5752944, "size": 8},
   "game/chr/ch_func": {"address": 5752952, "size": 20},
   "game/chr/ch_anim": {"address": 5752972, "size": 96},
   "game/chr/ch_physics": {"address": 5753068, "size": 40},
-  "game/main/sg_115E70": {"address": 5753108, "size": 40},
-  "game/main/sg_1194E0": {"address": 5753148, "size": 72},
-  "game/main/sg_11E2C8": {"address": 5753220, "size": 4},
-  "game/main/sg_1201B0": {"address": 5753224, "size": 80}
+  "game/main/sg_player": {"address": 5753108, "size": 40},
+  "game/main/sg_camera": {"address": 5753148, "size": 72},
+  "game/main/sggs": {"address": 5753220, "size": 4},
+  "game/main/sg_rotation": {"address": 5753224, "size": 80}
 }

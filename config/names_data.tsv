@@ -63,12 +63,12 @@ D_00307EE0	g_SgCameraRefOffset	ps2	agent-review	high	xyz pan offset added to g_S
 D_00307EF0	g_SgCameraAngle	ps2	agent-descr	high	camera rotation angles in radians accumulated in Sg_ControlCamera
 D_00307F00	g_SgMouseCameraYawStep	ps2	agent-review	high	squared mouse x, added to g_SgCameraAngle[1] (Y rotation)
 D_00307F04	g_SgMouseCameraPitchStep	ps2	agent-review	high	squared mouse y, added to g_SgCameraAngle[0] (X rotation)
-D_00307F08	g_SgUserName	ps2	agent-review	high	Pointer to the copy of the user name: Sg_SetUserName stores Sg_StrDupD(s) (argv[1] in debug mode), Sg_GetUserName and Sg_GetUserName2 return it (sg_11A428.c:16, 26, 31); ROM start value is a pointer to a string. Counterpart of g_SgViewerUserName.
+D_00307F08	g_SgUserName	ps2	agent-review	high	Pointer to the copy of the user name: Sg_SetUserName stores Sg_StrDupD(s) (argv[1] in debug mode), Sg_GetUserName and Sg_GetUserName2 return it (sg_viewer.c:16, 26, 31); ROM start value is a pointer to a string. Counterpart of g_SgViewerUserName.
 D_00307F10	g_SgScreenSizeTable	ps2	agent-descr	high	W,H pairs indexed by g_SgDispMode to Sg_SetScreenWH
-D_00307F2C	g_SgFrameCount	ps2	agent-review	high	Counter of main loop frames: 0 in Sg_MainInit (sg_11A538.c:500), ++ once per Sg_MainLoop pass after TkSyncV, then given to sceGsSwapDBuffDc (762-763). Bit 0 selects the draw/display buffer (sg_117D78.c:654), & 3 / & 7 blink or throttle effects; yiGetFCount returns it << 1 (yirender_174FF8.c:143), next to yiGetVCount = g_SgVCount.
+D_00307F2C	g_SgFrameCount	ps2	agent-review	high	Counter of main loop frames: 0 in Sg_MainInit (sg_main.c:500), ++ once per Sg_MainLoop pass after TkSyncV, then given to sceGsSwapDBuffDc (762-763). Bit 0 selects the draw/display buffer (sg_filter.c:654), & 3 / & 7 blink or throttle effects; yiGetFCount returns it << 1 (yirender_174FF8.c:143), next to yiGetVCount = g_SgVCount.
 D_00307F30	g_SgVCount	ps2	agent-descr	high	yiGetVCount returns it; ++ in vsync handler func_0011AD90
 D_00307F34	g_SgVCount2	ps2	agent-review	high	second counter incremented next to g_SgVCount in the vsync handler
-D_00307F38	g_SgFrameStepFixed	ps2	agent-review	high	Returned by Sg_GetFrameStepFixed (sg_11A538.c:385). Sg_MainCalcRate sets it to elapsed vsyncs << 7 (0x100 = 2 vsyncs = 1.0) and g_SgFrameStepScale to the same value / 256 as float (sg_11A538.c:541-546); ch_anim.c:696 multiplies the motion step by it and shifts >> 8.
+D_00307F38	g_SgFrameStepFixed	ps2	agent-review	high	Returned by Sg_GetFrameStepFixed (sg_main.c:385). Sg_MainCalcRate sets it to elapsed vsyncs << 7 (0x100 = 2 vsyncs = 1.0) and g_SgFrameStepScale to the same value / 256 as float (sg_main.c:541-546); ch_anim.c:696 multiplies the motion step by it and shifts >> 8.
 D_00307F3C	g_SgFrameStepScale	ps2	agent-descr	high	Sg_MainCalcRate float step (1.0 default) used by Ch_CalcMain
 D_00307F40	g_SgScreenWidth	ps2	agent-descr	high	set by Sg_SetScreenWH, read by getter
 D_00307F44	g_SgScreenHeight	ps2	agent-descr	high	set by Sg_SetScreenWH, read by getter
@@ -80,7 +80,7 @@ D_00307FA0	g_SgPcReadErrIgnore	ps2	agent-descr	high	set by Sg_PcReadSetErrIgnore
 D_00307FA8	g_SgCaptureBmpHeader	ps2	agent-descr	high	0x36-byte BMP header written by Sg_CaptureToFile
 D_00307FDE	g_SgCaptureMode	ps2	agent-descr	high	set by Sg_CaptureSetMode
 D_00307FDF	g_SgCaptureFilter	ps2	agent-descr	high	set/get by Sg_CaptureSetFilter
-D_00307FE0	g_SgCaptureFramesLeft	ps2	agent-review	high	Number of screen captures still to do, 0 = capture off: Sg_CaptureEnable sets 1, Sg_CaptureEnable_Kari sets the count argument b, Sg_Capture decrements it after each saved picture and returns 0 when it is 0 (sg_11F8D0.c:22,38,67,99). In continuous mode it stays 1 until Sg_CaptureEnable_KariOff.
+D_00307FE0	g_SgCaptureFramesLeft	ps2	agent-review	high	Number of screen captures still to do, 0 = capture off: Sg_CaptureEnable sets 1, Sg_CaptureEnable_Kari sets the count argument b, Sg_Capture decrements it after each saved picture and returns 0 when it is 0 (sg_capture.c:22,38,67,99). In continuous mode it stays 1 until Sg_CaptureEnable_KariOff.
 D_00307FE4	g_SgCaptureDelay	ps2	agent-descr	high	set to 3 at enable, counted down in Sg_Capture
 D_00307FE8	g_SgCaptureId	ps2	agent-descr	high	set by Sg_CaptureEnable_Kari arg; used in capture filename format
 D_00307FEC	g_SgCaptureContinuous	ps2	agent-review	high	1 from Sg_CaptureEnable_KariOn: captures each frame, no delay or count

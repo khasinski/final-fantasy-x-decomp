@@ -11,8 +11,8 @@ def initializers():
     bounds = (limit, -limit)
     wrap = (-pi, turn)
 
-    # These three layouts also occur in the linked pools of sg_1201B0,
-    # ch_neck and sg_115E70 respectively.
+    # These three layouts also occur in the linked pools of sg_rotation,
+    # ch_neck and sg_player respectively.
     normal = (pi, *bounds, turn, *wrap)
     quarter_turn = (pi / 2, *bounds, pi, turn, *wrap)
     repeated_pi = (pi, *bounds, turn, pi, *wrap)

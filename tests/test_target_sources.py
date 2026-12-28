@@ -100,7 +100,7 @@ class SourceBuildTest(unittest.TestCase):
             self.assertEqual(text_objects(blob, names), {"g_YiAsciiFont8x8": "0x0"})
 
     def test_startup_and_first_game_functions(self):
-        crt, gs, model = "sdk/crt0", "game/main/sg_1000C8", "game/chr/chr_model"
+        crt, gs, model = "sdk/crt0", "game/main/sg_gs_stub", "game/chr/chr_model"
         with tempfile.TemporaryDirectory() as tmp:
             for key, flags, size in (("pal", [], 200), ("jp", ["FFX_CRT_EARLY"], 184)):
                 objects = compile_units(key, {"defines": flags}, Path(tmp), [crt, gs, model])

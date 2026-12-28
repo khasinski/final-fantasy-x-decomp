@@ -69,7 +69,7 @@
       "D_0056F700": 64
     }
   },
-  "game/main/sg_1201B0": {
+  "game/main/sg_rotation": {
     "piece": "piece_00569FC8",
     "address": 5677000,
     "size": 8,

@@ -17,7 +17,7 @@
       "start": "0x100000",
       "size": "0xc8"
     },
-    "game/main/sg_1000C8": {
+    "game/main/sg_gs_stub": {
       "start": "0x1000c8",
       "size": "0x3c"
     },

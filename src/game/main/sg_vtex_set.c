@@ -9,9 +9,9 @@
 #include "ffx/atel_actor_table.h"
 
 #if VU0_ASM
-INCLUDE_HASM("game/main/sg_123844", Sg_Vu0LoadMatrices);
+INCLUDE_HASM("game/main/sg_vtex_set", Sg_Vu0LoadMatrices);
 
-INCLUDE_HASM("game/main/sg_123844", sg_setvtex_and_normal);
+INCLUDE_HASM("game/main/sg_vtex_set", sg_setvtex_and_normal);
 #else
 /* Loads the matrices that later code expects in VU0 registers: $vf4-$vf7, $vf17-$vf19, and $vf21-$vf23 with its
  * translation in $vf20. Not called in the game. */

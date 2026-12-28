@@ -36,7 +36,7 @@ eudemo:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 eubeta:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Only the Japanese save menu needs ee-as listing mode to avoid four extra nops.
 jp:game/menu/tk/tk_save -Wa,-al=/dev/null
-game/main/sg_11A538 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/main/sg_main -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/op/opus_294CD8 -Btools/cc/ee-as-delay-r5900/
 jp:game/op/opus_294CD8 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/yi/yi_171EF0 -Btools/cc/ee-as-delay/ -Wa,-mips4
@@ -47,9 +47,9 @@ game/chr/ch_packet -Btools/cc/ee-as-delay/ -Wa,-mips4
 sdk/libcdvd/libcdvd -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 # This assembly-origin unit uses 4-byte function alignment.
-game/main/sg_123844 -malign-functions=2 -Btools/cc/ee-as-delay/
-game/main/sg_123890 -malign-functions=4 -fno-schedule-insns2
-game/main/sg_1238B0 -malign-functions=2 -malign-loops=2 -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-19 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23
+game/main/sg_vtex_set -malign-functions=2 -Btools/cc/ee-as-delay/
+game/main/sg_vtex_get -malign-functions=4 -fno-schedule-insns2
+game/main/sg_vtex -malign-functions=2 -malign-loops=2 -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-19 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23
 
 # Preserve the existing assembler for surrounding VU/VIF functions.
 game/platform/ffx_2DC650 -Btools/cc/ee-as-delay/ -Wa,-mips4
@@ -77,12 +77,12 @@ game/menu/to/to_20D058 -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Units compiled with -Wa,-G4 for .lit4 float literals.
 game/chr/chr -Wa,-G4
 game/chr/ch_func -Wa,-G4
-game/main/sg_106440 -Wa,-G4
+game/main/sg_light -Wa,-G4
 opm:game/chr/ch_draw_light -Wa,-G4
-opm:game/main/sg_10DE98 -Btools/cc/ee-as-delay-r5900/
-game/main/sg_1194E0 -Wa,-G4
-game/main/sg_11E2C8 -Wa,-G4
-game/main/sg_1201B0 -Wa,-G4
+opm:game/main/sg_mfifo -Btools/cc/ee-as-delay-r5900/
+game/main/sg_camera -Wa,-G4
+game/main/sggs -Wa,-G4
+game/main/sg_rotation -Wa,-G4
 # Period EE assembler with R5900 no-mtc1-nop + INSN_SYNC delay-slot fix (keeps c.lt.s/bc1* nop).
 game/yi/yi_18B680 -Btools/cc/ee-as-delay-r5900/
 jp:game/yi/yi_18B680 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
@@ -97,7 +97,7 @@ jp:game/op/op_2B2E70 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/chr/ch_anim -Wa,-G4
 game/chr/ch_physics -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
 game/chr/ch_draw -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
-game/main/sg_115E70 -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
+game/main/sg_player -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
 game/chr/ch_calc -Wa,-G4
 game/chr/ch_neck -Wa,-G4
 

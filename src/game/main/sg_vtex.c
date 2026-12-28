@@ -23,9 +23,9 @@ void func_001238B0(const u_long128 *src)
 __asm__(".align 3");
 
 #if VU0_ASM
-INCLUDE_HASM("game/main/sg_1238B0", Sg_ExpandVtexNormStrips);
+INCLUDE_HASM("game/main/sg_vtex", Sg_ExpandVtexNormStrips);
 
-INCLUDE_HASM("game/main/sg_1238B0", Sg_ExpandVtexNormTriples);
+INCLUDE_HASM("game/main/sg_vtex", Sg_ExpandVtexNormTriples);
 #else
 #include "sg_c.h"
 
@@ -80,10 +80,10 @@ void Sg_CopyIndexedVtexNorm(SgVertexPair *dst, const u16 *indices, int count)
 
 #if VU0_ASM
 void Sg_Vu0TransformU16Vec(u_long128 *out, const s32 *coords);
-INCLUDE_HASM("game/main/sg_1238B0", Sg_Vu0TransformU16Vec);
+INCLUDE_HASM("game/main/sg_vtex", Sg_Vu0TransformU16Vec);
 
 void Sg_Vu0SetFbrst(int value);
-INCLUDE_HASM("game/main/sg_1238B0", Sg_Vu0SetFbrst);
+INCLUDE_HASM("game/main/sg_vtex", Sg_Vu0SetFbrst);
 #else
 /* *out = M * (x, y, z, 0) with M in $vf4-$vf7 and the coordinates as four u16. The original does not convert w to a float:
  * the bits of an integer below 0x10000 count as 0. It joins the two words of coords after a signed load of the first, so
@@ -132,10 +132,10 @@ void func_00123CD0(void)
 
 #if VU0_ASM
 void Sg_EnvelopeVtexWeight8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_HASM("game/main/sg_1238B0", Sg_EnvelopeVtexWeight8);
+INCLUDE_HASM("game/main/sg_vtex", Sg_EnvelopeVtexWeight8);
 
 void Sg_EnvelopeVtexWeight16(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_HASM("game/main/sg_1238B0", Sg_EnvelopeVtexWeight16);
+INCLUDE_HASM("game/main/sg_vtex", Sg_EnvelopeVtexWeight16);
 #else
 /* Positions: the vertices of one bone, transformed by its matrix and weighted (see sg_c.h) */
 void Sg_EnvelopeVtexWeight8(const u16 *records, Vec4 *dst, const Vec4 *matrix)

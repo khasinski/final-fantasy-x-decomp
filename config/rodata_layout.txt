@@ -19,8 +19,8 @@ piece piece_00569748 0x569748
 jtbl jtbl_005697E0 game/chr/ch_physics 0x5697e0
 jtbl jtbl_005699D0 game/chr/ch_physics 0x5699d0
 piece piece_005699E8 0x5699e8
-jtbl jtbl_00569A00 game/main/sg_117D78 0x569a00
-jtbl jtbl_00569A30 game/main/sg_1194E0 0x569a30
+jtbl jtbl_00569A00 game/main/sg_filter 0x569a00
+jtbl jtbl_00569A30 game/main/sg_camera 0x569a30
 piece piece_00569A48 0x569a48
 jtbl jtbl_00569C90 game/main/mem 0x569c90
 jtbl jtbl_00569CD0 game/main/mem 0x569cd0

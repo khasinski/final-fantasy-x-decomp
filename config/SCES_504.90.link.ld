@@ -7,22 +7,22 @@ SECTIONS
     . = 0x100000;
     .text : {
         build/src/sdk/crt0.S.o(.text)
-        build/src/game/main/sg_1000C8.c.o(.text)
+        build/src/game/main/sg_gs_stub.c.o(.text)
         build/src/game/chr/chr_model.c.o(.text)
         build/src/game/chr/chr.c.o(.text)
         build/src/game/chr/ch_tim.c.o(.text)
-        build/src/game/main/sg_1041C8.c.o(.text)
+        build/src/game/main/sg_reg.c.o(.text)
         build/src/game/chr/ch_name.c.o(.text)
         build/src/game/chr/ch_seq.c.o(.text)
         build/src/game/chr/ch_camera.c.o(.text)
-        build/src/game/main/sg_106440.c.o(.text)
+        build/src/game/main/sg_light.c.o(.text)
         build/src/game/chr/ch_bind.c.o(.text)
         build/src/game/chr/ch_calc.c.o(.text)
         build/src/game/chr/ch_neck.c.o(.text)
         build/src/game/chr/ch_draw.c.o(.text)
         build/src/game/chr/ch_draw_tex.c.o(.text)
         build/src/game/chr/ch_draw_light.c.o(.text)
-        build/src/game/main/sg_10DE98.c.o(.text)
+        build/src/game/main/sg_mfifo.c.o(.text)
         build/src/game/chr/ch_packet.c.o(.text)
         build/src/game/chr/ch_func.c.o(.text)
         build/src/game/chr/ch_func_motion.c.o(.text)
@@ -32,28 +32,28 @@ SECTIONS
         build/src/game/chr/ch_data.c.o(.text)
         build/src/game/chr/ch_effect_packet.c.o(.text)
         build/src/game/chr/ch_physics.c.o(.text)
-        build/src/game/main/sg_115E70.c.o(.text)
+        build/src/game/main/sg_player.c.o(.text)
         build/src/game/chr/ch_texture.c.o(.text)
         build/src/game/chr/ch_texture_anim.c.o(.text)
-        build/src/game/main/sg_117D78.c.o(.text)
-        build/src/game/main/sg_1194E0.c.o(.text)
-        build/src/game/chr/chr_119F30.c.o(.text)
-        build/src/game/main/sg_11A428.c.o(.text)
-        build/src/game/main/sg_11A538.c.o(.text)
+        build/src/game/main/sg_filter.c.o(.text)
+        build/src/game/main/sg_camera.c.o(.text)
+        build/src/game/main/sg_symbols.c.o(.text)
+        build/src/game/main/sg_viewer.c.o(.text)
+        build/src/game/main/sg_main.c.o(.text)
         build/src/game/main/mem.c.o(.text)
         build/src/game/main/mem2.c.o(.text)
-        build/src/game/main/sg_11D750.c.o(.text)
-        build/src/game/main/sg_11E2C8.c.o(.text)
-        build/src/game/chr/chr_11EDA0.c.o(.text)
-        build/src/game/main/sg_11EE40.c.o(.text)
-        build/src/game/main/sg_11F8D0.c.o(.text)
-        build/src/game/main/sg_11FC58.c.o(.text)
-        build/src/game/main/sg_1201B0.c.o(.text)
+        build/src/game/main/sggs_packet.c.o(.text)
+        build/src/game/main/sggs.c.o(.text)
+        build/src/game/main/sg_dump.c.o(.text)
+        build/src/game/main/util.c.o(.text)
+        build/src/game/main/sg_capture.c.o(.text)
+        build/src/game/main/sg_debug.c.o(.text)
+        build/src/game/main/sg_rotation.c.o(.text)
         build/src/game/id/map_id.c.o(.text)
-        build/src/game/main/sg_1229D0.c.o(.text)
-        build/src/game/main/sg_123844.c.o(.text)
-        build/src/game/main/sg_123890.c.o(.text)
-        build/src/game/main/sg_1238B0.c.o(.text)
+        build/src/game/main/sg_idmap.c.o(.text)
+        build/src/game/main/sg_vtex_set.c.o(.text)
+        build/src/game/main/sg_vtex_get.c.o(.text)
+        build/src/game/main/sg_vtex.c.o(.text)
         build/src/game/chr/ch_normals.c.o(.text)
         build/src/game/tk/tklib.c.o(.text)
         build/src/game/tk/tk_126108.c.o(.text)
@@ -577,34 +577,34 @@ SECTIONS
         . = 0x303554 - 0x300500;
         build/build/cut/data.data_00303554.s.o(.data)
         . = 0x303558 - 0x300500;
-        build/src/game/main/sg_1041C8.c.o(.data.sg_registers)
-        ASSERT(. == ADDR(.data) + 0x30a8, "Wrong size: build/src/game/main/sg_1041C8.c.o(.data.sg_registers)");
+        build/src/game/main/sg_reg.c.o(.data.sg_registers)
+        ASSERT(. == ADDR(.data) + 0x30a8, "Wrong size: build/src/game/main/sg_reg.c.o(.data.sg_registers)");
         . = 0x3035a8 - 0x300500;
         build/src/game/chr/ch_seq.c.o(.data.chr_motion_groups)
         ASSERT(. == ADDR(.data) + 0x30b1, "Wrong size: build/src/game/chr/ch_seq.c.o(.data.chr_motion_groups)");
         . = 0x3035b1 - 0x300500;
         build/build/cut/data.data_003035B1.s.o(.data)
         . = 0x3035c0 - 0x300500;
-        build/src/game/main/sg_106440.c.o(.data.sg_light_dir0)
-        ASSERT(. == ADDR(.data) + 0x30d0, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_dir0)");
+        build/src/game/main/sg_light.c.o(.data.sg_light_dir0)
+        ASSERT(. == ADDR(.data) + 0x30d0, "Wrong size: build/src/game/main/sg_light.c.o(.data.sg_light_dir0)");
         . = 0x3035d0 - 0x300500;
-        build/src/game/main/sg_106440.c.o(.data.sg_light_dir1)
-        ASSERT(. == ADDR(.data) + 0x30e0, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_dir1)");
+        build/src/game/main/sg_light.c.o(.data.sg_light_dir1)
+        ASSERT(. == ADDR(.data) + 0x30e0, "Wrong size: build/src/game/main/sg_light.c.o(.data.sg_light_dir1)");
         . = 0x3035e0 - 0x300500;
-        build/src/game/main/sg_106440.c.o(.data.sg_light_dir2)
-        ASSERT(. == ADDR(.data) + 0x30f0, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_dir2)");
+        build/src/game/main/sg_light.c.o(.data.sg_light_dir2)
+        ASSERT(. == ADDR(.data) + 0x30f0, "Wrong size: build/src/game/main/sg_light.c.o(.data.sg_light_dir2)");
         . = 0x3035f0 - 0x300500;
-        build/src/game/main/sg_106440.c.o(.data.sg_light_color0)
-        ASSERT(. == ADDR(.data) + 0x3100, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color0)");
+        build/src/game/main/sg_light.c.o(.data.sg_light_color0)
+        ASSERT(. == ADDR(.data) + 0x3100, "Wrong size: build/src/game/main/sg_light.c.o(.data.sg_light_color0)");
         . = 0x303600 - 0x300500;
-        build/src/game/main/sg_106440.c.o(.data.sg_light_color1)
-        ASSERT(. == ADDR(.data) + 0x3110, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color1)");
+        build/src/game/main/sg_light.c.o(.data.sg_light_color1)
+        ASSERT(. == ADDR(.data) + 0x3110, "Wrong size: build/src/game/main/sg_light.c.o(.data.sg_light_color1)");
         . = 0x303610 - 0x300500;
-        build/src/game/main/sg_106440.c.o(.data.sg_light_color2)
-        ASSERT(. == ADDR(.data) + 0x3120, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color2)");
+        build/src/game/main/sg_light.c.o(.data.sg_light_color2)
+        ASSERT(. == ADDR(.data) + 0x3120, "Wrong size: build/src/game/main/sg_light.c.o(.data.sg_light_color2)");
         . = 0x303620 - 0x300500;
-        build/src/game/main/sg_106440.c.o(.data.sg_light_ambient)
-        ASSERT(. == ADDR(.data) + 0x3130, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_ambient)");
+        build/src/game/main/sg_light.c.o(.data.sg_light_ambient)
+        ASSERT(. == ADDR(.data) + 0x3130, "Wrong size: build/src/game/main/sg_light.c.o(.data.sg_light_ambient)");
         . = 0x303630 - 0x300500;
         build/build/cut/data.data_00303630.s.o(.data)
         . = 0x303638 - 0x300500;
@@ -618,8 +618,8 @@ SECTIONS
         . = 0x303644 - 0x300500;
         build/build/cut/data.data_00303644.s.o(.data)
         . = 0x303650 - 0x300500;
-        build/src/game/main/sg_106440.c.o(.data.sg_light_color_matrix)
-        ASSERT(. == ADDR(.data) + 0x3190, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_color_matrix)");
+        build/src/game/main/sg_light.c.o(.data.sg_light_color_matrix)
+        ASSERT(. == ADDR(.data) + 0x3190, "Wrong size: build/src/game/main/sg_light.c.o(.data.sg_light_color_matrix)");
         . = 0x303690 - 0x300500;
         build/build/cut/data.data_00303690.s.o(.data)
         . = 0x303698 - 0x300500;
@@ -677,16 +677,16 @@ SECTIONS
         build/src/game/chr/ch_data.c.o(.data.chr_rom_file_counts)
         ASSERT(. == ADDR(.data) + 0x33e0, "Wrong size: build/src/game/chr/ch_data.c.o(.data.chr_rom_file_counts)");
         . = 0x3038e0 - 0x300500;
-        build/src/game/main/sg_115E70.c.o(.data.sg_toggle)
-        ASSERT(. == ADDR(.data) + 0x33e4, "Wrong size: build/src/game/main/sg_115E70.c.o(.data.sg_toggle)");
+        build/src/game/main/sg_player.c.o(.data.sg_toggle)
+        ASSERT(. == ADDR(.data) + 0x33e4, "Wrong size: build/src/game/main/sg_player.c.o(.data.sg_toggle)");
         . = 0x3038e4 - 0x300500;
-        build/src/game/main/sg_115E70.c.o(.data.sg_camera_follow)
-        ASSERT(. == ADDR(.data) + 0x33e5, "Wrong size: build/src/game/main/sg_115E70.c.o(.data.sg_camera_follow)");
+        build/src/game/main/sg_player.c.o(.data.sg_camera_follow)
+        ASSERT(. == ADDR(.data) + 0x33e5, "Wrong size: build/src/game/main/sg_player.c.o(.data.sg_camera_follow)");
         . = 0x3038e5 - 0x300500;
         build/build/cut/data.data_003038E5.s.o(.data)
         . = 0x3038ec - 0x300500;
-        build/src/game/main/sg_115E70.c.o(.data.sg_exec_frames)
-        ASSERT(. == ADDR(.data) + 0x33ed, "Wrong size: build/src/game/main/sg_115E70.c.o(.data.sg_exec_frames)");
+        build/src/game/main/sg_player.c.o(.data.sg_exec_frames)
+        ASSERT(. == ADDR(.data) + 0x33ed, "Wrong size: build/src/game/main/sg_player.c.o(.data.sg_exec_frames)");
         . = 0x3038ed - 0x300500;
         build/build/cut/data.data_003038ED.s.o(.data)
         . = 0x307ea8 - 0x300500;
@@ -695,35 +695,35 @@ SECTIONS
         . = 0x307eac - 0x300500;
         build/build/cut/data.data_00307EAC.s.o(.data)
         . = 0x307ec0 - 0x300500;
-        build/src/game/main/sg_1194E0.c.o(.data.sg_camera_pos)
-        ASSERT(. == ADDR(.data) + 0x79d0, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_camera_pos)");
+        build/src/game/main/sg_camera.c.o(.data.sg_camera_pos)
+        ASSERT(. == ADDR(.data) + 0x79d0, "Wrong size: build/src/game/main/sg_camera.c.o(.data.sg_camera_pos)");
         . = 0x307ed0 - 0x300500;
-        build/src/game/main/sg_1194E0.c.o(.data.sg_camera_ref)
-        ASSERT(. == ADDR(.data) + 0x79e0, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_camera_ref)");
+        build/src/game/main/sg_camera.c.o(.data.sg_camera_ref)
+        ASSERT(. == ADDR(.data) + 0x79e0, "Wrong size: build/src/game/main/sg_camera.c.o(.data.sg_camera_ref)");
         . = 0x307ee0 - 0x300500;
-        build/src/game/main/sg_1194E0.c.o(.data.sg_camera_offset)
-        ASSERT(. == ADDR(.data) + 0x79f0, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_camera_offset)");
+        build/src/game/main/sg_camera.c.o(.data.sg_camera_offset)
+        ASSERT(. == ADDR(.data) + 0x79f0, "Wrong size: build/src/game/main/sg_camera.c.o(.data.sg_camera_offset)");
         . = 0x307ef0 - 0x300500;
-        build/src/game/main/sg_1194E0.c.o(.data.sg_camera_angle)
-        ASSERT(. == ADDR(.data) + 0x79f8, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_camera_angle)");
+        build/src/game/main/sg_camera.c.o(.data.sg_camera_angle)
+        ASSERT(. == ADDR(.data) + 0x79f8, "Wrong size: build/src/game/main/sg_camera.c.o(.data.sg_camera_angle)");
         . = 0x307ef8 - 0x300500;
         build/build/cut/data.data_00307EF8.s.o(.data)
         . = 0x307f04 - 0x300500;
-        build/src/game/main/sg_1194E0.c.o(.data.sg_mouse_pitch)
-        ASSERT(. == ADDR(.data) + 0x7a08, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_mouse_pitch)");
+        build/src/game/main/sg_camera.c.o(.data.sg_mouse_pitch)
+        ASSERT(. == ADDR(.data) + 0x7a08, "Wrong size: build/src/game/main/sg_camera.c.o(.data.sg_mouse_pitch)");
         . = 0x307f08 - 0x300500;
         D_00307F08 = . + 0x0;
-        build/src/game/main/sg_11A428.c.o(.data.sg_user_name)
-        ASSERT(. == ADDR(.data) + 0x7a0c, "Wrong size: build/src/game/main/sg_11A428.c.o(.data.sg_user_name)");
+        build/src/game/main/sg_viewer.c.o(.data.sg_user_name)
+        ASSERT(. == ADDR(.data) + 0x7a0c, "Wrong size: build/src/game/main/sg_viewer.c.o(.data.sg_user_name)");
         . = 0x307f0c - 0x300500;
         build/build/cut/data.data_00307F0C.s.o(.data)
         . = 0x307f10 - 0x300500;
-        build/src/game/main/sg_11A538.c.o(.data.sg_screen_sizes)
-        ASSERT(. == ADDR(.data) + 0x7a2c, "Wrong size: build/src/game/main/sg_11A538.c.o(.data.sg_screen_sizes)");
+        build/src/game/main/sg_main.c.o(.data.sg_screen_sizes)
+        ASSERT(. == ADDR(.data) + 0x7a2c, "Wrong size: build/src/game/main/sg_main.c.o(.data.sg_screen_sizes)");
         . = 0x307f2c - 0x300500;
         D_00307F2C = . + 0x0;
-        build/src/game/main/sg_11A538.c.o(.data.sg_frame_count)
-        ASSERT(. == ADDR(.data) + 0x7a30, "Wrong size: build/src/game/main/sg_11A538.c.o(.data.sg_frame_count)");
+        build/src/game/main/sg_main.c.o(.data.sg_frame_count)
+        ASSERT(. == ADDR(.data) + 0x7a30, "Wrong size: build/src/game/main/sg_main.c.o(.data.sg_frame_count)");
         . = 0x307f30 - 0x300500;
         build/build/cut/data.data_00307F30.s.o(.data)
         . = 0x307f58 - 0x300500;
@@ -735,33 +735,33 @@ SECTIONS
         build/src/game/main/mem.c.o(.data.sg_mem_owners)
         ASSERT(. == ADDR(.data) + 0x7aa0, "Wrong size: build/src/game/main/mem.c.o(.data.sg_mem_owners)");
         . = 0x307fa0 - 0x300500;
-        build/src/game/main/sg_11EE40.c.o(.data.sg_pc_ignore)
-        ASSERT(. == ADDR(.data) + 0x7aa4, "Wrong size: build/src/game/main/sg_11EE40.c.o(.data.sg_pc_ignore)");
+        build/src/game/main/util.c.o(.data.sg_pc_ignore)
+        ASSERT(. == ADDR(.data) + 0x7aa4, "Wrong size: build/src/game/main/util.c.o(.data.sg_pc_ignore)");
         . = 0x307fa4 - 0x300500;
         build/build/cut/data.data_00307FA4.s.o(.data)
         . = 0x307fa8 - 0x300500;
-        build/src/game/main/sg_11EE40.c.o(.data.sg_capture_bmp)
-        ASSERT(. == ADDR(.data) + 0x7ade, "Wrong size: build/src/game/main/sg_11EE40.c.o(.data.sg_capture_bmp)");
+        build/src/game/main/util.c.o(.data.sg_capture_bmp)
+        ASSERT(. == ADDR(.data) + 0x7ade, "Wrong size: build/src/game/main/util.c.o(.data.sg_capture_bmp)");
         . = 0x307fde - 0x300500;
-        build/src/game/main/sg_11EE40.c.o(.data.sg_capture_mode)
-        ASSERT(. == ADDR(.data) + 0x7adf, "Wrong size: build/src/game/main/sg_11EE40.c.o(.data.sg_capture_mode)");
+        build/src/game/main/util.c.o(.data.sg_capture_mode)
+        ASSERT(. == ADDR(.data) + 0x7adf, "Wrong size: build/src/game/main/util.c.o(.data.sg_capture_mode)");
         . = 0x307fdf - 0x300500;
-        build/src/game/main/sg_11EE40.c.o(.data.sg_capture_filter)
-        ASSERT(. == ADDR(.data) + 0x7ae0, "Wrong size: build/src/game/main/sg_11EE40.c.o(.data.sg_capture_filter)");
+        build/src/game/main/util.c.o(.data.sg_capture_filter)
+        ASSERT(. == ADDR(.data) + 0x7ae0, "Wrong size: build/src/game/main/util.c.o(.data.sg_capture_filter)");
         . = 0x307fe0 - 0x300500;
         D_00307FE0 = . + 0x0;
-        build/src/game/main/sg_11F8D0.c.o(.data.sg_capture_frames)
-        ASSERT(. == ADDR(.data) + 0x7ae4, "Wrong size: build/src/game/main/sg_11F8D0.c.o(.data.sg_capture_frames)");
+        build/src/game/main/sg_capture.c.o(.data.sg_capture_frames)
+        ASSERT(. == ADDR(.data) + 0x7ae4, "Wrong size: build/src/game/main/sg_capture.c.o(.data.sg_capture_frames)");
         . = 0x307fe4 - 0x300500;
         build/build/cut/data.data_00307FE4.s.o(.data)
         . = 0x307ff4 - 0x300500;
-        build/src/game/main/sg_11F8D0.c.o(.data.sg_capture_mkdir)
-        ASSERT(. == ADDR(.data) + 0x7af8, "Wrong size: build/src/game/main/sg_11F8D0.c.o(.data.sg_capture_mkdir)");
+        build/src/game/main/sg_capture.c.o(.data.sg_capture_mkdir)
+        ASSERT(. == ADDR(.data) + 0x7af8, "Wrong size: build/src/game/main/sg_capture.c.o(.data.sg_capture_mkdir)");
         . = 0x307ff8 - 0x300500;
         build/build/cut/data.data_00307FF8.s.o(.data)
         . = 0x307ff9 - 0x300500;
-        build/src/game/main/sg_11FC58.c.o(.data.sg_sjis_classes)
-        ASSERT(. == ADDR(.data) + 0x7bf9, "Wrong size: build/src/game/main/sg_11FC58.c.o(.data.sg_sjis_classes)");
+        build/src/game/main/sg_debug.c.o(.data.sg_sjis_classes)
+        ASSERT(. == ADDR(.data) + 0x7bf9, "Wrong size: build/src/game/main/sg_debug.c.o(.data.sg_sjis_classes)");
         . = 0x3080f9 - 0x300500;
         build/build/cut/data.data_003080F9.s.o(.data)
         . = 0x308904 - 0x300500;
@@ -773,8 +773,8 @@ SECTIONS
         . = 0x308909 - 0x300500;
         build/build/cut/data.data_00308909.s.o(.data)
         . = 0x308910 - 0x300500;
-        build/src/game/main/sg_1229D0.c.o(.data.sg_map_dir)
-        ASSERT(. == ADDR(.data) + 0x8414, "Wrong size: build/src/game/main/sg_1229D0.c.o(.data.sg_map_dir)");
+        build/src/game/main/sg_idmap.c.o(.data.sg_map_dir)
+        ASSERT(. == ADDR(.data) + 0x8414, "Wrong size: build/src/game/main/sg_idmap.c.o(.data.sg_map_dir)");
         . = 0x308914 - 0x300500;
         build/build/cut/data.data_00308914.s.o(.data)
         . = 0x308918 - 0x300500;
@@ -3335,9 +3335,9 @@ SECTIONS
         . = 0x5699e8 - 0x568f00;
         build/asm/data/rodata/piece_005699E8.s.o(.rodata)
         . = 0x569a00 - 0x568f00;
-        build/src/game/main/sg_117D78.c.o(.rodata.cjt0)
+        build/src/game/main/sg_filter.c.o(.rodata.cjt0)
         . = 0x569a30 - 0x568f00;
-        build/src/game/main/sg_1194E0.c.o(.rodata.cjt0)
+        build/src/game/main/sg_camera.c.o(.rodata.cjt0)
         . = 0x569a48 - 0x568f00;
         build/asm/data/rodata/piece_00569A48.s.o(.rodata)
         . = 0x569c90 - 0x568f00;
@@ -3348,7 +3348,7 @@ SECTIONS
         build/asm/data/rodata/piece_00569CE8.s.o(.rodata)
         . = 0x569fc8 - 0x568f00;
         D_00569FC8 = . + 0x0;
-        build/src/game/main/sg_1201B0.c.o(.rodata)
+        build/src/game/main/sg_rotation.c.o(.rodata)
         . = 0x569fd0 - 0x568f00;
         build/asm/data/rodata/piece_00569FD0.s.o(.rodata)
         . = 0x56a440 - 0x568f00;
@@ -4359,7 +4359,7 @@ SECTIONS
     .lit4 : SUBALIGN(4) {         . = 0x57c680 - 0x57c680;
         build/src/game/chr/chr.c.o(.lit4)
         . = 0x57c6bc - 0x57c680;
-        build/src/game/main/sg_106440.c.o(.lit4)
+        build/src/game/main/sg_light.c.o(.lit4)
         . = 0x57c70c - 0x57c680;
         build/src/game/chr/ch_calc.c.o(.lit4)
         . = 0x57c824 - 0x57c680;
@@ -4373,13 +4373,13 @@ SECTIONS
         . = 0x57c8ec - 0x57c680;
         build/src/game/chr/ch_physics.c.o(.lit4)
         . = 0x57c914 - 0x57c680;
-        build/src/game/main/sg_115E70.c.o(.lit4)
+        build/src/game/main/sg_player.c.o(.lit4)
         . = 0x57c93c - 0x57c680;
-        build/src/game/main/sg_1194E0.c.o(.lit4)
+        build/src/game/main/sg_camera.c.o(.lit4)
         . = 0x57c984 - 0x57c680;
-        build/src/game/main/sg_11E2C8.c.o(.lit4)
+        build/src/game/main/sggs.c.o(.lit4)
         . = 0x57c988 - 0x57c680;
-        build/src/game/main/sg_1201B0.c.o(.lit4)
+        build/src/game/main/sg_rotation.c.o(.lit4)
         . = 0x57c9d8 - 0x57c680;
         build/build/lit4_gap_57c9d8.s.o(.data) }
     . = 0x57cb80;

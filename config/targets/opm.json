@@ -16,14 +16,14 @@
       "start": "0x120158",
       "size": "0x3c"
     },
-    "game/main/sg_117D78": {
+    "game/main/sg_filter": {
       "start": "0x120198",
       "size": "0x1768",
       "jump_tables": [
         "0x553e10"
       ]
     },
-    "game/main/sg_1194E0": {
+    "game/main/sg_camera": {
       "start": "0x121900",
       "size": "0xa50",
       "lit4": "0x567454",
@@ -31,7 +31,7 @@
         "0x553e80"
       ]
     },
-    "game/chr/chr_119F30": {
+    "game/main/sg_symbols": {
       "start": "0x122350",
       "size": "0x4f4"
     },
@@ -39,7 +39,7 @@
       "start": "0x126268",
       "size": "0x1b4"
     },
-    "game/main/sg_11D750": {
+    "game/main/sggs_packet": {
       "start": "0x126420",
       "size": "0xb74"
     },
@@ -1714,7 +1714,7 @@
       "start": "0x100000",
       "size": "0xb8"
     },
-    "game/main/sg_1000C8": {
+    "game/main/sg_gs_stub": {
       "start": "0x1000b8",
       "size": "0x3c"
     },
@@ -2160,11 +2160,11 @@
         "0x554830"
       ]
     },
-    "game/main/sg_11FC58": {
+    "game/main/sg_debug": {
       "start": "0x128d38",
       "size": "0x568"
     },
-    "game/main/sg_1201B0": {
+    "game/main/sg_rotation": {
       "start": "0x1292a0",
       "size": "0xdd0",
       "lit4": "0x5674a0",
@@ -2189,7 +2189,7 @@
       "start": "0x104290",
       "size": "0x5a8"
     },
-    "game/main/sg_1041C8": {
+    "game/main/sg_reg": {
       "start": "0x104838",
       "size": "0x390"
     },
@@ -2202,7 +2202,7 @@
         "0x552910"
       ]
     },
-    "game/main/sg_106440": {
+    "game/main/sg_light": {
       "start": "0x1071f8",
       "size": "0xc00",
       "lit4": "0x5670c0"
@@ -2239,7 +2239,7 @@
         "0x553c40"
       ]
     },
-    "game/main/sg_115E70": {
+    "game/main/sg_player": {
       "start": "0x11dd38",
       "size": "0xf80",
       "lit4": "0x567414"
@@ -2267,7 +2267,7 @@
       "size": "0x8b0",
       "lit4": "0x567328"
     },
-    "game/main/sg_10DE98": {
+    "game/main/sg_mfifo": {
       "start": "0x110d50",
       "size": "0xe24"
     },
@@ -2279,24 +2279,24 @@
       "start": "0x11ecb8",
       "size": "0x149c"
     },
-    "game/main/sg_11A538": {
+    "game/main/sg_main": {
       "start": "0x122ad8",
       "size": "0x1500"
     },
-    "game/main/sg_11E2C8": {
+    "game/main/sggs": {
       "start": "0x126f98",
       "size": "0xaf8",
       "lit4": "0x56749c"
     },
-    "game/chr/chr_11EDA0": {
+    "game/main/sg_dump": {
       "start": "0x127a90",
       "size": "0x390"
     },
-    "game/main/sg_11EE40": {
+    "game/main/util": {
       "start": "0x127e20",
       "size": "0xb48"
     },
-    "game/main/sg_11F8D0": {
+    "game/main/sg_capture": {
       "start": "0x128968",
       "size": "0x3d0"
     },
@@ -2304,7 +2304,7 @@
       "start": "0x12a070",
       "size": "0x1e78"
     },
-    "game/main/sg_1229D0": {
+    "game/main/sg_idmap": {
       "start": "0x12bee8",
       "size": "0xed4"
     },
@@ -2327,7 +2327,7 @@
         "0x55a780"
       ]
     },
-    "game/main/sg_11A428": {
+    "game/main/sg_viewer": {
       "start": "0x122848",
       "size": "0x290"
     },
@@ -7033,12 +7033,12 @@
       "size": "0x74"
     },
     "sg_getvtex": {
-      "unit": "game/main/sg_123890",
+      "unit": "game/main/sg_vtex_get",
       "start": "0x12ce08",
       "size": "0xc"
     },
     "sg_getnorm": {
-      "unit": "game/main/sg_123890",
+      "unit": "game/main/sg_vtex_get",
       "start": "0x12ce18",
       "size": "0xc"
     },
@@ -9878,17 +9878,17 @@
       "size": "0x98"
     },
     "Sg_CopyIndexedVtexNorm": {
-      "unit": "game/main/sg_1238B0",
+      "unit": "game/main/sg_vtex",
       "start": "0x12d124",
       "size": "0x54"
     },
     "Sg_Break": {
-      "unit": "game/main/sg_1238B0",
+      "unit": "game/main/sg_vtex",
       "start": "0x12d1e4",
       "size": "0xc"
     },
     "Sg_RotTransPersIndexedVtex": {
-      "unit": "game/main/sg_1238B0",
+      "unit": "game/main/sg_vtex",
       "start": "0x12d1f0",
       "size": "0x58"
     },
@@ -11477,17 +11477,17 @@
       "size": "0x24"
     },
     "func_001238B0": {
-      "unit": "game/main/sg_1238B0",
+      "unit": "game/main/sg_vtex",
       "start": "0x12ce28",
       "size": "0x14"
     },
     "Sg_Vu0GetFbrst": {
-      "unit": "game/main/sg_1238B0",
+      "unit": "game/main/sg_vtex",
       "start": "0x12d1d8",
       "size": "0xc"
     },
     "func_00123CD0": {
-      "unit": "game/main/sg_1238B0",
+      "unit": "game/main/sg_vtex",
       "start": "0x12d248",
       "size": "0x8"
     },
