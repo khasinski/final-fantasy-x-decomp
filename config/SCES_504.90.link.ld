@@ -572,7 +572,10 @@ SECTIONS
         build/src/game/chr/chr_14F3E0.c.o(.data.atel4)
         ASSERT(. == ADDR(.data) + 0xbd58, "Wrong size: build/src/game/chr/chr_14F3E0.c.o(.data.atel4)");
         . = 0x30c258 - 0x300500;
-        build/build/cut/data.data_0030C258.s.o(.data)
+        build/src/game/chr/chr_150550.c.o(.data.atel5)
+        ASSERT(. == ADDR(.data) + 0xc648, "Wrong size: build/src/game/chr/chr_150550.c.o(.data.atel5)");
+        . = 0x30cb48 - 0x300500;
+        build/build/cut/data.data_0030CB48.s.o(.data)
         . = 0x30d4b8 - 0x300500;
         build/src/game/movie/movie_157798.c.o(.data.atel11)
         ASSERT(. == ADDR(.data) + 0xd0b8, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.atel11)");
