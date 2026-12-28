@@ -2643,4 +2643,21 @@ void MsScreenResetShake(u32 i) {
 /* Initial dimensions of the PAL viewport before MsScreenInit. */
 int g_MsScreenWidth PAL_DATA("ms_screen_width") = 512;
 int g_MsScreenHeight PAL_DATA("ms_screen_height") = 416;
+
+/* MsScreenProcess writes one matrix of four vectors to each destination.
+ * The public matrix accessors also expose these as byte buffers. */
+u8 g_ScreenMatrix[sizeof(float[4][4])] PAL_DATA("ms_screen_matrix") = { 0 };
+u8 ms_camera_matrix[sizeof(float[4][4])] PAL_DATA("ms_camera_matrix") = { 0 };
+s32 g_MsCameraMatrixOverride PAL_DATA("ms_matrix_override") = 0;
+
+/* MsCameraInit clears each screen and camera separately. The movie depth
+ * belongs to screen zero. g_MsCameraTracks addresses the rec pair of the
+ * first camera and advances by the full MsCameraState stride. */
+MsScreen ms_screen[3] PAL_DATA("ms_screens") = { 0 };
+MsScreen *ms_screen_now PAL_DATA("ms_current_screen") = 0;
+MsCameraState g_MsCameras[3] PAL_DATA("ms_cameras") = { 0 };
+MsCameraState *ms_camera_now PAL_DATA("ms_current_camera") = 0;
+s32 ms_effect_camera_flag PAL_DATA("ms_effect_camera_flag") = 0;
+float g_MsEffectCameraDepth PAL_DATA("ms_effect_camera_depth") = 0.0f;
+int g_MsCameraPriorityMask PAL_DATA("ms_camera_priority") = 0;
 #endif

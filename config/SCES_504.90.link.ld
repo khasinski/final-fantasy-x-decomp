@@ -1145,6 +1145,43 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x13d58, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_height)");
         . = 0x314258 - 0x300500;
         build/build/cut/data.data_00314258.s.o(.data)
+        . = 0x314260 - 0x300500;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_matrix)
+        ASSERT(. == ADDR(.data) + 0x13da0, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_matrix)");
+        . = 0x3142a0 - 0x300500;
+        D_003142A0 = . + 0x0;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_camera_matrix)
+        ASSERT(. == ADDR(.data) + 0x13de0, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_camera_matrix)");
+        . = 0x3142e0 - 0x300500;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_matrix_override)
+        ASSERT(. == ADDR(.data) + 0x13de4, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_matrix_override)");
+        . = 0x3142e4 - 0x300500;
+        build/build/cut/data.data_003142E4.s.o(.data)
+        . = 0x3142f0 - 0x300500;
+        g_MovieCameraScreenDepth = . + 0x1c;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_screens)
+        ASSERT(. == ADDR(.data) + 0x14330, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screens)");
+        . = 0x314830 - 0x300500;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_current_screen)
+        ASSERT(. == ADDR(.data) + 0x14334, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_current_screen)");
+        . = 0x314834 - 0x300500;
+        build/build/cut/data.data_00314834.s.o(.data)
+        . = 0x314840 - 0x300500;
+        g_MsCameraTracks = . + 0x30;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_cameras)
+        ASSERT(. == ADDR(.data) + 0x16c20, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_cameras)");
+        . = 0x317120 - 0x300500;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_current_camera)
+        ASSERT(. == ADDR(.data) + 0x16c24, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_current_camera)");
+        . = 0x317124 - 0x300500;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_effect_camera_flag)
+        ASSERT(. == ADDR(.data) + 0x16c28, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_effect_camera_flag)");
+        . = 0x317128 - 0x300500;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_effect_camera_depth)
+        ASSERT(. == ADDR(.data) + 0x16c2c, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_effect_camera_depth)");
+        . = 0x31712c - 0x300500;
+        build/src/game/battle/ms_1A56F8.c.o(.data.ms_camera_priority)
+        ASSERT(. == ADDR(.data) + 0x16c30, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_camera_priority)");
         . = 0x317130 - 0x300500;
         build/src/game/battle/ms_1AC0B8.c.o(.data.ms_rnd_seed)
         ASSERT(. == ADDR(.data) + 0x16c34, "Wrong size: build/src/game/battle/ms_1AC0B8.c.o(.data.ms_rnd_seed)");
