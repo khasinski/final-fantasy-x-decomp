@@ -1272,3 +1272,14 @@ void opus_rt_m_chara(void *dst, int id, float scale, void *angles, void *positio
         op_trans_m(dst, dst, position);
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The bone command indexes three byte offsets in a four-byte row. */
+u8 g_OpuVEnBoneAxisOrderTable[6 * 4] PAL_DATA("op_bone_axes") = {
+    0, 1, 2, 0,   1, 0, 2, 0,   1, 2, 0, 0,
+    0, 2, 1, 0,   2, 1, 0, 0,   2, 0, 1, 0
+};
+/* Script operands select the motion passed to MsEffectEndMotion. */
+int g_OpuMotionIdTable[6] PAL_DATA("op_motion_ids") = { 1, 2, 0, 5, 4, 3 };
+float g_OpuLocalEtcUpVec[4] PAL_DATA("op_camera_up") = { 0, 1, 0, 1 };
+#endif
