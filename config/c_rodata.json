@@ -95,7 +95,7 @@
       "D_0056D110": 16
     }
   },
-  "game/chr/ch_1074A8": {
+  "game/chr/ch_calc": {
     "piece": "piece_005695B8",
     "address": 5674424,
     "size": 8,
@@ -103,7 +103,7 @@
       "D_005695B8": 0
     }
   },
-  "game/chr/ch_10AD70": {
+  "game/chr/ch_draw": {
     "piece": "piece_00569610",
     "address": 5674512,
     "size": 8,

@@ -26,7 +26,7 @@ D_003036A4	EnableClothSystem	switch	dataref-cooccurrence	high	switch@710114bda4 
 D_003036A5	g_ChrDrawParaEdit	ffxsym	agent-pc	high	pc@0x13007d9 Ch_DrawSet/GetParaEdit byte
 D_003036A6	g_ChrDrawFourceSpec	ffxsym	agent-pc	high	pc@0x13007da Ch_DrawSet/GetFourceSpec byte
 D_003036A7	g_ChrDrawDisableSpec	ffxsym	agent-pc	high	pc@0x13007db Ch_DrawSet/GetDisableSpec byte
-D_003036A8	g_ChrCurTextureLinks	ps2	agent-review	high	chr->textureLinks of the character whose packet is being built, or 0 when textures are off (ch_10AD70.c:348,403,521-525,654-658); indexed by texture number in Ch_PacketSetTex0Alpha (chr_10EA50.c:362) and Ch_EffectPacketStorePoly (ch_113938.c:109).
+D_003036A8	g_ChrCurTextureLinks	ps2	agent-review	high	chr->textureLinks of the character whose packet is being built, or 0 when textures are off (ch_draw.c:348,403,521-525,654-658); indexed by texture number in Ch_PacketSetTex0Alpha (ch_packet.c:362) and Ch_EffectPacketStorePoly (ch_effect_packet.c:109).
 D_003036B0	g_ChrPacketLocalLightMatrix	ps2	agent-review	high	g_SgLightDirMatrix * bone rotation matrix, light directions in local space, to VU1 packet
 D_003036F4	g_ChrVif1ChainEndCount	ps2	agent-review	high	incremented when D1_CHCR tag is IRQ+END (0xF000) in func_0010D048
 D_00303704	g_ChrShadowHideFlagPtr	ps2	agent-review	high	= save event address + 0xD2, the byte Ch_IsShadowHidden returns
@@ -36,7 +36,7 @@ D_00303760	g_ChrPacketLocalWorldMatrix	ps2	agent-review	high	rootBone.matrix10 *
 D_003037A0	g_ChrPacketLocalClipMatrix	ps2	agent-review	high	(view clip * screen matrix) * local-to-world, to VU1 packet
 D_003037E0	g_ChrPacketShadowClipMatrix	ps2	agent-review	high	clip matrix * drop-shadow local matrix (modes 2,3)
 D_00303820	g_ChrPacketShadowScreenMatrix	ps2	agent-review	high	g_ChrWorldToScreen * drop-shadow local matrix (modes 2,3)
-D_00303860	g_ChrSkipNextSetPos3	ps2	agent-review	high	One-shot latch: Ch_GetPosSg sets it to 1 (ch_110158.c:40); the next Ch_SetPos3 clears it and returns without moving the character (ch_110158.c:45-48). No other use. The port hint gChHideCount does not fit: it is neither a count nor about hiding.
+D_00303860	g_ChrSkipNextSetPos3	ps2	agent-review	high	One-shot latch: Ch_GetPosSg sets it to 1 (ch_func.c:40); the next Ch_SetPos3 clears it and returns without moving the character (ch_func.c:45-48). No other use. The port hint gChHideCount does not fit: it is neither a count nor about hiding.
 D_00303868	g_ChrDefaultMoves	ffxsym	agent-pc	high	pc@0xc49680 default table used when Ch_MotionSetMoves value is -1
 D_003038B8	g_ChrMotionHalf	ffxsym	agent-pc	high	pc@0x13017f8 halves motion step; Set/GetHalf pair
 D_003038C0	g_ChrRomModuleByKind	ps2	agent-review	high	chr id kind -> argument of g_CdSetModuleFunc in Ch_RomGetNum
@@ -68,7 +68,7 @@ D_00307F10	g_SgScreenSizeTable	ps2	agent-descr	high	W,H pairs indexed by g_SgDis
 D_00307F2C	g_SgFrameCount	ps2	agent-review	high	Counter of main loop frames: 0 in Sg_MainInit (sg_11A538.c:500), ++ once per Sg_MainLoop pass after TkSyncV, then given to sceGsSwapDBuffDc (762-763). Bit 0 selects the draw/display buffer (sg_117D78.c:654), & 3 / & 7 blink or throttle effects; yiGetFCount returns it << 1 (yirender_174FF8.c:143), next to yiGetVCount = g_SgVCount.
 D_00307F30	g_SgVCount	ps2	agent-descr	high	yiGetVCount returns it; ++ in vsync handler func_0011AD90
 D_00307F34	g_SgVCount2	ps2	agent-review	high	second counter incremented next to g_SgVCount in the vsync handler
-D_00307F38	g_SgFrameStepFixed	ps2	agent-review	high	Returned by Sg_GetFrameStepFixed (sg_11A538.c:385). Sg_MainCalcRate sets it to elapsed vsyncs << 7 (0x100 = 2 vsyncs = 1.0) and g_SgFrameStepScale to the same value / 256 as float (sg_11A538.c:541-546); ch_111B50.c:696 multiplies the motion step by it and shifts >> 8.
+D_00307F38	g_SgFrameStepFixed	ps2	agent-review	high	Returned by Sg_GetFrameStepFixed (sg_11A538.c:385). Sg_MainCalcRate sets it to elapsed vsyncs << 7 (0x100 = 2 vsyncs = 1.0) and g_SgFrameStepScale to the same value / 256 as float (sg_11A538.c:541-546); ch_anim.c:696 multiplies the motion step by it and shifts >> 8.
 D_00307F3C	g_SgFrameStepScale	ps2	agent-descr	high	Sg_MainCalcRate float step (1.0 default) used by Ch_CalcMain
 D_00307F40	g_SgScreenWidth	ps2	agent-descr	high	set by Sg_SetScreenWH, read by getter
 D_00307F44	g_SgScreenHeight	ps2	agent-descr	high	set by Sg_SetScreenWH, read by getter
@@ -2839,7 +2839,7 @@ D_0057DAA8	g_ChrNameBuf	ps2	agent-descr	high	result buffer of ch_create_name
 D_0057DAB8	g_ChrPathBuf	ps2	agent-descr	high	sprintf'd path returned by ch_create_chrpath
 D_0057DAD8	g_ChrSequences	ffxsym	agent-pc	high	pc@0x1300a08 100 sequence records
 D_0057E2A8	g_ChrSequenceHead	ffxsym	agent-pc	high	pc@0x13011d8 first chain head of sequence table
-D_0057E2B0	g_ChrMotionGroups	ps2	agent-review	high	Table of the 50 loaded motion groups (MotionGroupEntry: data, kind, id, sub): filled by SG_AddMotionGroup, searched by SG_FindMotionGroup, cleared by SG_RemoveMotionGroup and Ch_MotionTablesClear (ch_104718.c:92-143,1012). Sibling of g_ChrSequences; the loopCount hint is wrong.
+D_0057E2B0	g_ChrMotionGroups	ps2	agent-review	high	Table of the 50 loaded motion groups (MotionGroupEntry: data, kind, id, sub): filled by SG_AddMotionGroup, searched by SG_FindMotionGroup, cleared by SG_RemoveMotionGroup and Ch_MotionTablesClear (ch_seq.c:92-143,1012). Sibling of g_ChrSequences; the loopCount hint is wrong.
 D_0057E508	g_ChrMotionNameCache	ps2	agent-descr	high	50 entry motion name cache
 D_0057E828	g_ChrMotionNameBuf	ps2	agent-descr	high	motion name sprintf buffer returned by Ch_MotionGetName
 D_0057E868	g_ChrMotionIdNameBuf	ps2	agent-descr	high	motion id name buffer returned by Ch_MotionGetName
@@ -2869,7 +2869,7 @@ D_0057EAD8	g_ChrClutVramLimit	ps2	agent-descr	high	limit checked against cursor+
 D_0057EADC	g_ChrClutVramBase	ps2	agent-descr	high	wrap-around base for the clut cursor
 D_0057EAE0	g_ChrClutPrevStart	ps2	agent-descr	high	previous clut VRAM range start
 D_0057EAE4	g_ChrClutPrevEnd	ps2	agent-descr	high	previous clut VRAM range end
-D_0057EAE8	g_ChrTextureAnimOn	ps2	agent-review	high	Global switch of the texture animation: set and read by Sg_GuiSetTextureAnim / Sg_GuiGetTextureAnim (ch_10AD70.c:450,455), gates chr_texanim_draw (ch_10AD70.c:635, ch_10D0A0.c:155). The sg_local_light hint is wrong.
+D_0057EAE8	g_ChrTextureAnimOn	ps2	agent-review	high	Global switch of the texture animation: set and read by Sg_GuiSetTextureAnim / Sg_GuiGetTextureAnim (ch_draw.c:450,455), gates chr_texanim_draw (ch_draw.c:635, ch_draw_tex.c:155). The sg_local_light hint is wrong.
 D_0057EAE9	g_ChrTexFixedUploaded	ps2	agent-descr	high	set 1 by Ch_TextureUploadFixed, cleared in Ch_DrawMain
 D_0057EAEA	g_ChrShadowMode	ffxsym	agent-pc	high	pc@0x13008bd byte of Ch_DrawSetShadowMode / GetShadowMode
 D_0057EAEB	g_ChrShadowSemi	ps2	agent-descr	high	semi-shadow byte, getter Ch_DrawGetShadowSemi

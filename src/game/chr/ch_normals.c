@@ -11,10 +11,10 @@
 
 #if VU0_ASM
 void Sg_EnvelopeNormWeight8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_HASM("game/chr/chr_124058", Sg_EnvelopeNormWeight8);
+INCLUDE_HASM("game/chr/ch_normals", Sg_EnvelopeNormWeight8);
 
 void Sg_EnvelopeNormWeight16(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_HASM("game/chr/chr_124058", Sg_EnvelopeNormWeight16);
+INCLUDE_HASM("game/chr/ch_normals", Sg_EnvelopeNormWeight16);
 #else
 #include "../main/sg_c.h"
 

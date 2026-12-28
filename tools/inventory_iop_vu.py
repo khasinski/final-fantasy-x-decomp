@@ -698,7 +698,7 @@ def build_markdown(inv: dict) -> str:
     lines += [
         "",
         "Notes on `.vutext` and `.DVP.ovlytab`:",
-        "- Program 1 (`0x00578e00`) is referenced by `src/game/chr/chr_10EA50.c` (`D_00578E00`), which copies its 16-byte DMA `ref` tag into character rendering packets.",
+        "- Program 1 (`0x00578e00`) is referenced by `src/game/chr/ch_packet.c` (`D_00578E00`), which copies its 16-byte DMA `ref` tag into character rendering packets.",
         f"- `SCES_504.90` also retains `dvp-as` linker metadata in `.DVP.ovlytab` ({vu['dvp_overlay_table']['total_entries']} entries). The first {vu['dvp_overlay_table']['in_vutext_entries']} entries map 1-to-1 to the {vu['total_vif_mpg_chunks']} VIF `MPG` chunks of Programs 1 and 2 inside `.vutext`. The remaining {len(vu['dvp_overlay_table']['non_resident_metadata_entries'])} entries (`0x020ae3a8`, 608 B / 76 insns; `0x02132630`, 912 B / 114 insns) have LMAs above retail 32 MiB EE RAM and empty/fill-pattern `.DVP.overlay.*` sections, indicating unlinked/stripped devkit metadata rather than resident microcode.",
         f"- Additional VIF `MPG` (`0x4A`) scans: `.data` in `SCES_504.90` = **{vu['additional_scans']['sces_data_vif_mpg_hits']} hits**; audited group11 EE overlays ({vu['additional_scans']['group11_overlays']['scanned_containers']} containers) = **{vu['additional_scans']['group11_overlays']['vif_mpg_hits']} hits**.",
         "",

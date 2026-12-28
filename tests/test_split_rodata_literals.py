@@ -22,8 +22,8 @@ class LiteralSplitTest(unittest.TestCase):
             (root / "config").mkdir()
             (root / "asm/data").mkdir(parents=True)
             (root / "config/funcs.txt").write_text("")
-            layout = ("jtbl jtbl_005697E0 game/chr/ch_113FF8 0x5697e0\n"
-                      "jtbl jtbl_005699D0 game/chr/ch_113FF8 0x5699d0\n")
+            layout = ("jtbl jtbl_005697E0 game/chr/ch_physics 0x5697e0\n"
+                      "jtbl jtbl_005699D0 game/chr/ch_physics 0x5699d0\n")
             (root / "config/rodata_layout.txt").write_text(layout)
             blob = '.section .rodata, "a"\n'
             for name in ("jtbl_005697E0", "D_005699AC", "jtbl_005699D0"):

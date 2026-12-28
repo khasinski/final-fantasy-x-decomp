@@ -182,7 +182,7 @@
 <rect x="356.10" y="278" width="3.24" height="13" fill="#22c55e"><title>Sg_EventjumpCacheChrs | chr | 0x1039A0 (204 B) | C</title></rect>
 <rect x="359.40" y="278" width="0.83" height="13" fill="#22c55e"><title>Sg_EventjumpDispose | chr | 0x103A70 (52 B) | C</title></rect>
 <rect x="360.29" y="278" width="6.09" height="13" fill="#22c55e"><title>Sg_EventjumpInit | chr | 0x103AA8 (384 B) | C</title></rect>
-<rect x="366.38" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_TexSetVramBases | chr | 0x103C28 (20 B) | C | src/game/chr/chr_103C28.c</title></rect>
+<rect x="366.38" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_TexSetVramBases | chr | 0x103C28 (20 B) | C | src/game/chr/ch_tim.c</title></rect>
 <rect x="366.77" y="278" width="1.08" height="13" fill="#22c55e"><title>Ch_RelocOffsetTable (+1 more) | chr | 0x103C40 (68 B) | C</title></rect>
 <rect x="367.91" y="278" width="1.97" height="13" fill="#22c55e"><title>Ch_TimGetView | chr | 0x103C88 (124 B) | C</title></rect>
 <rect x="369.94" y="278" width="19.30" height="13" fill="#22c55e"><title>Ch_TexInitFromTim (+3 more) | chr | 0x103D08 (1,216 B) | C</title></rect>
@@ -190,9 +190,9 @@
 <rect x="391.27" y="278" width="2.48" height="13" fill="#22c55e"><title>Sg_RegSetString (+1 more) | main | 0x104248 (156 B) | C</title></rect>
 <rect x="393.81" y="278" width="4.51" height="13" fill="#22c55e"><title>Sg_RegGetValue (+1 more) | main | 0x1042E8 (284 B) | C</title></rect>
 <rect x="398.38" y="278" width="4.57" height="13" fill="#22c55e"><title>Sg_LoadVramResource (+2 more) | main | 0x104408 (288 B) | C</title></rect>
-<rect x="402.95" y="278" width="7.17" height="13" fill="#22c55e"><title>Ch_RelObjRelocate (+2 more) | chr | 0x104528 (452 B) | C | src/game/chr/ch_104528.c</title></rect>
+<rect x="402.95" y="278" width="7.17" height="13" fill="#22c55e"><title>Ch_RelObjRelocate (+2 more) | chr | 0x104528 (452 B) | C | src/game/chr/ch_name.c</title></rect>
 <rect x="410.18" y="278" width="0.80" height="13" fill="#22c55e"><title>ch_create_section (+1 more) | chr | 0x1046F0 (40 B) | C</title></rect>
-<rect x="410.82" y="278" width="4.51" height="13" fill="#22c55e"><title>Ch_SeqLink | chr | 0x104718 (284 B) | C | src/game/chr/ch_104718.c</title></rect>
+<rect x="410.82" y="278" width="4.51" height="13" fill="#22c55e"><title>Ch_SeqLink | chr | 0x104718 (284 B) | C | src/game/chr/ch_seq.c</title></rect>
 <rect x="415.39" y="278" width="4.25" height="13" fill="#22c55e"><title>SG_AddSequence (+1 more) | chr | 0x104838 (268 B) | C</title></rect>
 <rect x="419.71" y="278" width="2.73" height="13" fill="#22c55e"><title>SG_FindMotionGroup (+1 more) | chr | 0x104948 (172 B) | C</title></rect>
 <rect x="422.50" y="278" width="5.52" height="13" fill="#22c55e"><title>SG_RelocateGroup (+1 more) | chr | 0x1049F8 (348 B) | C</title></rect>
@@ -212,7 +212,7 @@
 <rect x="489.78" y="278" width="2.98" height="13" fill="#22c55e"><title>Ch_SeqGetFastMotion | chr | 0x105A88 (188 B) | C</title></rect>
 <rect x="492.83" y="278" width="11.11" height="13" fill="#22c55e"><title>Ch_SeqFrame (+1 more) | chr | 0x105B48 (700 B) | C</title></rect>
 <rect x="504.00" y="278" width="22.22" height="13" fill="#22c55e"><title>Ch_MotionSetNull (+6 more) | chr | 0x105E08 (1,400 B) | C</title></rect>
-<rect x="526.22" y="278" width="1.21" height="13" fill="#22c55e"><title>Ch_SysSetCameraMatrix | chr | 0x106380 (76 B) | C | src/game/chr/chr_106380.c</title></rect>
+<rect x="526.22" y="278" width="1.21" height="13" fill="#22c55e"><title>Ch_SysSetCameraMatrix | chr | 0x106380 (76 B) | C | src/game/chr/ch_camera.c</title></rect>
 <rect x="527.49" y="278" width="1.21" height="13" fill="#22c55e"><title>Ch_SysSetScreenMatrix | chr | 0x1063D0 (76 B) | C</title></rect>
 <rect x="528.76" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_SysGetScreenMatrixPtr | chr | 0x106420 (12 B) | C</title></rect>
 <rect x="529.01" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_SysGetCameraMatrixPtr | chr | 0x106430 (12 B) | C</title></rect>
@@ -225,12 +225,12 @@
 <rect x="543.23" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_LightSetDirXYZ | main | 0x1067B0 (44 B) | C</title></rect>
 <rect x="543.99" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_LightSetDirXYZ2 | main | 0x1067E0 (44 B) | C</title></rect>
 <rect x="544.75" y="278" width="23.23" height="13" fill="#22c55e"><title>Sg_LightSetChr (+1 more) | main | 0x106810 (1,464 B) | C</title></rect>
-<rect x="567.99" y="278" width="21.01" height="13" fill="#22c55e"><title>Ch_SoundSetId (+6 more) | chr | 0x106DC8 (1,324 B) | C | src/game/chr/ch_106DC8.c</title></rect>
+<rect x="567.99" y="278" width="21.01" height="13" fill="#22c55e"><title>Ch_SoundSetId (+6 more) | chr | 0x106DC8 (1,324 B) | C | src/game/chr/ch_bind.c</title></rect>
 <rect x="589.06" y="278" width="3.11" height="13" fill="#22c55e"><title>Ch_ElemGetMatrix (+2 more) | chr | 0x1072F8 (196 B) | C</title></rect>
 <rect x="592.23" y="278" width="1.08" height="13" fill="#22c55e"><title>Ch_GetRootLightMatrix | chr | 0x1073C0 (68 B) | C</title></rect>
 <rect x="593.38" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_ElemGetParent | chr | 0x107408 (28 B) | C</title></rect>
 <rect x="593.88" y="278" width="2.03" height="13" fill="#22c55e"><title>Ch_ElemGetPos | chr | 0x107428 (128 B) | C</title></rect>
-<rect x="595.92" y="278" width="5.40" height="13" fill="#22c55e"><title>Ch_GetFuka (+2 more) | chr | 0x1074A8 (340 B) | C | src/game/chr/ch_1074A8.c</title></rect>
+<rect x="595.92" y="278" width="5.40" height="13" fill="#22c55e"><title>Ch_GetFuka (+2 more) | chr | 0x1074A8 (340 B) | C | src/game/chr/ch_calc.c</title></rect>
 <rect x="601.38" y="278" width="10.60" height="13" fill="#22c55e"><title>Ch_MoveMotion (+1 more) | chr | 0x107600 (668 B) | C</title></rect>
 <rect x="612.04" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_GetSuimen | chr | 0x1078A0 (12 B) | C</title></rect>
 <rect x="612.29" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_SetWaterLimit | chr | 0x1078B0 (12 B) | C</title></rect>
@@ -276,7 +276,7 @@
 <rect x="782.16" y="278" width="34.21" height="13" fill="#22c55e"><title>Ch_NeckInit (+1 more) | chr | 0x10A280 (2,156 B) | C</title></rect>
 <rect x="816.43" y="278" width="1.33" height="13" fill="#22c55e"><title>Ch_TextureAnimGetHandle | chr | 0x10AAF0 (84 B) | C</title></rect>
 <rect x="817.83" y="278" width="8.76" height="13" fill="#22c55e"><title>Ch_CalcMiddle_Batch | chr | 0x10AB48 (552 B) | C</title></rect>
-<rect x="826.59" y="278" width="4.76" height="13" fill="#22c55e"><title>Ch_Check (+2 more) | chr | 0x10AD70 (300 B) | C | src/game/chr/ch_10AD70.c</title></rect>
+<rect x="826.59" y="278" width="4.76" height="13" fill="#22c55e"><title>Ch_Check (+2 more) | chr | 0x10AD70 (300 B) | C | src/game/chr/ch_draw.c</title></rect>
 <rect x="831.41" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_EnableGetTexture | chr | 0x10AEA0 (12 B) | C</title></rect>
 <rect x="831.67" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_SysSetSwitch7d8 | chr | 0x10AEB0 (20 B) | C</title></rect>
 <rect x="832.05" y="278" width="13.77" height="13" fill="#22c55e"><title>Ch_SysToggleSwitch7d8 (+3 more) | chr | 0x10AEC8 (868 B) | C</title></rect>
@@ -318,7 +318,7 @@
 <rect x="932.09" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_CompareDrawOrder (+1 more) | chr | 0x10C768 (36 B) | C</title></rect>
 <rect x="932.72" y="278" width="12.00" height="13" fill="#22c55e"><title>Ch_DrawSetSituation (+1 more) | chr | 0x10C790 (756 B) | C</title></rect>
 <rect x="944.78" y="278" width="24.69" height="13" fill="#22c55e"><title>Ch_DrawMain (+2 more) | chr | 0x10CA88 (1,556 B) | C</title></rect>
-<rect x="969.54" y="278" width="2.86" height="13" fill="#22c55e"><title>Ch_TextureSetBase | chr | 0x10D0A0 (180 B) | C | src/game/chr/ch_10D0A0.c</title></rect>
+<rect x="969.54" y="278" width="2.86" height="13" fill="#22c55e"><title>Ch_TextureSetBase | chr | 0x10D0A0 (180 B) | C | src/game/chr/ch_draw_tex.c</title></rect>
 <rect x="972.46" y="278" width="5.65" height="13" fill="#22c55e"><title>ch_TextureLoad | chr | 0x10D158 (356 B) | C</title></rect>
 <rect x="978.17" y="278" width="3.62" height="13" fill="#22c55e"><title>Ch_TextureGetImageBase (+4 more) | chr | 0x10D2C0 (228 B) | C</title></rect>
 <rect x="981.85" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_TextureSetClutBase | chr | 0x10D3A8 (36 B) | C</title></rect>
@@ -326,7 +326,7 @@
 <rect x="985.79" y="278" width="0.83" height="13" fill="#22c55e"><title>Ch_TextureLoadImage | chr | 0x10D4A0 (52 B) | C</title></rect>
 <rect x="986.68" y="278" width="7.68" height="13" fill="#22c55e"><title>Ch_TextureLoadClut (+2 more) | chr | 0x10D4D8 (484 B) | C</title></rect>
 <rect x="994.42" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_PLightGetPtr | chr | 0x10D6C0 (12 B) | C</title></rect>
-<rect x="994.68" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_PLightResetList | main | 0x10D6D0 (20 B) | C | src/game/main/sg_10D6D0.c</title></rect>
+<rect x="994.68" y="278" width="0.80" height="13" fill="#22c55e"><title>Sg_PLightResetList | main | 0x10D6D0 (20 B) | C | src/game/chr/ch_draw_light.c</title></rect>
 <rect x="995.06" y="278" width="3.49" height="13" fill="#22c55e"><title>Sg_PLightFreeAll (+2 more) | main | 0x10D6E8 (220 B) | C</title></rect>
 <rect x="998.61" y="278" width="3.24" height="13" fill="#22c55e"><title>Sg_PLightSetPos (+1 more) | main | 0x10D7C8 (204 B) | C</title></rect>
 <rect x="1001.91" y="278" width="1.46" height="13" fill="#22c55e"><title>Sg_PLightGetPos | main | 0x10D898 (92 B) | C</title></rect>
@@ -349,7 +349,7 @@
 <rect x="1045.08" y="278" width="3.87" height="13" fill="#22c55e"><title>Sg_MFIFOSync | main | 0x10E338 (244 B) | C</title></rect>
 <rect x="1049.01" y="278" width="6.92" height="13" fill="#22c55e"><title>Ch_EffectPacketStoreStrip | main | 0x10E430 (436 B) | C</title></rect>
 <rect x="1055.99" y="278" width="17.84" height="13" fill="#22c55e"><title>Ch_EffectPacketCreateMain | main | 0x10E5E8 (1,124 B) | C</title></rect>
-<rect x="1073.89" y="278" width="0.80" height="13" fill="#22c55e"><title>func_0010EA50 | chr | 0x10EA50 (12 B) | C | src/game/chr/chr_10EA50.c</title></rect>
+<rect x="1073.89" y="278" width="0.80" height="13" fill="#22c55e"><title>func_0010EA50 | chr | 0x10EA50 (12 B) | C | src/game/chr/ch_packet.c</title></rect>
 <rect x="1074.15" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_PacketSetCull | chr | 0x10EA60 (12 B) | C</title></rect>
 <rect x="1074.40" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_PacketSetTexture | chr | 0x10EA70 (12 B) | C</title></rect>
 <rect x="1074.66" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_PacketSetShadow | chr | 0x10EA80 (12 B) | C</title></rect>
@@ -373,7 +373,7 @@
 <rect x="1137.12" y="278" width="0.80" height="13" fill="#22c55e"><title>func_0010F9E0 | chr | 0x10F9E0 (12 B) | C</title></rect>
 <rect x="1137.37" y="278" width="24.63" height="13" fill="#22c55e"><title>Ch_CreateVu1Packet | chr | 0x10F9F0 (1,552 B) | C</title></rect>
 <rect x="122.00" y="293" width="5.40" height="13" fill="#22c55e"><title>Ch_CreateVu1Packet | chr | 0x110000 (340 B) | C</title></rect>
-<rect x="127.46" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_GetGrav (+2 more) | chr | 0x110158 (36 B) | C | src/game/chr/ch_110158.c</title></rect>
+<rect x="127.46" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_GetGrav (+2 more) | chr | 0x110158 (36 B) | C | src/game/chr/ch_func.c</title></rect>
 <rect x="128.09" y="293" width="0.95" height="13" fill="#22c55e"><title>Ch_GetJimen (+1 more) | chr | 0x110180 (60 B) | C</title></rect>
 <rect x="129.11" y="293" width="4.89" height="13" fill="#22c55e"><title>Ch_GetPosSg (+7 more) | chr | 0x1101C0 (308 B) | C</title></rect>
 <rect x="134.06" y="293" width="1.97" height="13" fill="#22c55e"><title>Ch_GetDir (+4 more) | chr | 0x1102F8 (124 B) | C</title></rect>
@@ -386,7 +386,7 @@
 <rect x="148.28" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_DisableID | chr | 0x110678 (12 B) | C</title></rect>
 <rect x="148.53" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_DisableGravity | chr | 0x110688 (12 B) | C</title></rect>
 <rect x="148.79" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_DisableBodyHit | chr | 0x110698 (12 B) | C</title></rect>
-<rect x="149.04" y="293" width="1.21" height="13" fill="#22c55e"><title>Chr_SetHideFlags | chr | 0x1106A8 (76 B) | C | src/game/chr/ch_1106A8.c</title></rect>
+<rect x="149.04" y="293" width="1.21" height="13" fill="#22c55e"><title>Chr_SetHideFlags | chr | 0x1106A8 (76 B) | C | src/game/chr/ch_func_motion.c</title></rect>
 <rect x="150.31" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_SetHideEvent | chr | 0x1106F8 (28 B) | C</title></rect>
 <rect x="150.82" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_SetHideEffect | chr | 0x110718 (28 B) | C</title></rect>
 <rect x="151.33" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_SetHideBattle | chr | 0x110738 (28 B) | C</title></rect>
@@ -397,7 +397,7 @@
 <rect x="157.67" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_SetWeight | chr | 0x1108C8 (12 B) | C</title></rect>
 <rect x="157.93" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_SetClipZ | chr | 0x1108D8 (36 B) | C</title></rect>
 <rect x="158.56" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_GetResHide (+1 more) | chr | 0x110900 (16 B) | C</title></rect>
-<rect x="158.82" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_GetThickness | chr | 0x110910 (12 B) | C | src/game/chr/ch_110910.c</title></rect>
+<rect x="158.82" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_GetThickness | chr | 0x110910 (12 B) | C | src/game/chr/ch_func_model.c</title></rect>
 <rect x="159.07" y="293" width="3.24" height="13" fill="#22c55e"><title>Ch_SetThickness (+7 more) | chr | 0x110920 (204 B) | C</title></rect>
 <rect x="162.37" y="293" width="2.35" height="13" fill="#22c55e"><title>Ch_AllSetThicknessEvent | chr | 0x1109F0 (148 B) | C</title></rect>
 <rect x="164.78" y="293" width="1.59" height="13" fill="#22c55e"><title>Ch_MotionSetHokan (+1 more) | chr | 0x110A88 (100 B) | C</title></rect>
@@ -423,7 +423,7 @@
 <rect x="213.91" y="293" width="7.43" height="13" fill="#22c55e"><title>Cache_Entry (+2 more) | chr | 0x1116A0 (468 B) | C</title></rect>
 <rect x="221.40" y="293" width="8.70" height="13" fill="#22c55e"><title>Cache_SweepBG | chr | 0x111878 (548 B) | C</title></rect>
 <rect x="230.16" y="293" width="2.73" height="13" fill="#22c55e"><title>Cache_SweepBGAll (+3 more) | chr | 0x111AA0 (172 B) | C</title></rect>
-<rect x="232.96" y="293" width="28.63" height="13" fill="#22c55e"><title>Ch_MotionGetFrame (+3 more) | chr | 0x111B50 (1,804 B) | C | src/game/chr/ch_111B50.c</title></rect>
+<rect x="232.96" y="293" width="28.63" height="13" fill="#22c55e"><title>Ch_MotionGetFrame (+3 more) | chr | 0x111B50 (1,804 B) | C | src/game/chr/ch_anim.c</title></rect>
 <rect x="261.65" y="293" width="1.33" height="13" fill="#22c55e"><title>Ch_MotionRemappingFcurve | chr | 0x112260 (84 B) | C</title></rect>
 <rect x="263.04" y="293" width="7.43" height="13" fill="#22c55e"><title>Ch_MotionSetupFcurve | chr | 0x1122B8 (468 B) | C</title></rect>
 <rect x="270.54" y="293" width="17.71" height="13" fill="#22c55e"><title>Ch_MotionCalcHokan (+4 more) | chr | 0x112490 (1,116 B) | C</title></rect>
@@ -433,21 +433,21 @@
 <rect x="314.33" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_MotionSetHalf | chr | 0x112F58 (12 B) | C</title></rect>
 <rect x="314.59" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_MotionGetHalf | chr | 0x112F68 (12 B) | C</title></rect>
 <rect x="314.84" y="293" width="13.14" height="13" fill="#22c55e"><title>Ch_Anim | chr | 0x112F78 (828 B) | C</title></rect>
-<rect x="328.04" y="293" width="3.75" height="13" fill="#22c55e"><title>Ch_RomDataReadInit | chr | 0x1132B8 (236 B) | C | src/game/chr/ch_1132B8.c</title></rect>
+<rect x="328.04" y="293" width="3.75" height="13" fill="#22c55e"><title>Ch_RomDataReadInit | chr | 0x1132B8 (236 B) | C | src/game/chr/ch_data.c</title></rect>
 <rect x="331.85" y="293" width="3.11" height="13" fill="#22c55e"><title>Ch_RomGetNum | chr | 0x1133A8 (196 B) | C</title></rect>
 <rect x="335.03" y="293" width="0.83" height="13" fill="#22c55e"><title>Ch_RomReadChrCB (+1 more) | chr | 0x113470 (52 B) | C</title></rect>
 <rect x="335.92" y="293" width="5.52" height="13" fill="#22c55e"><title>Ch_DataRead | chr | 0x1134A8 (348 B) | C</title></rect>
 <rect x="341.50" y="293" width="2.09" height="13" fill="#22c55e"><title>Ch_DataReadSync | chr | 0x113608 (132 B) | C</title></rect>
 <rect x="343.66" y="293" width="6.28" height="13" fill="#22c55e"><title>Ch_MgrpRead (+1 more) | chr | 0x113690 (396 B) | C</title></rect>
 <rect x="350.01" y="293" width="4.44" height="13" fill="#22c55e"><title>Ch_RomReadEventMGRPsync (+1 more) | chr | 0x113820 (280 B) | C</title></rect>
-<rect x="354.45" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_EffectPacketStoreTEX | chr | 0x113938 (12 B) | C | src/game/chr/ch_113938.c</title></rect>
+<rect x="354.45" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_EffectPacketStoreTEX | chr | 0x113938 (12 B) | C | src/game/chr/ch_effect_packet.c</title></rect>
 <rect x="354.71" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_EffectPacketStoreMAT | chr | 0x113948 (12 B) | C</title></rect>
 <rect x="354.96" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_EffectPacketStorePRG | chr | 0x113958 (12 B) | C</title></rect>
 <rect x="355.21" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_EffectPacketStoreTexAttr | chr | 0x113968 (12 B) | C</title></rect>
 <rect x="355.47" y="293" width="22.28" height="13" fill="#22c55e"><title>Ch_EffectPacketStoreEND (+2 more) | chr | 0x113978 (1,404 B) | C</title></rect>
 <rect x="377.81" y="293" width="3.75" height="13" fill="#22c55e"><title>Ch_EffectPacketSetPtr | chr | 0x113EF8 (236 B) | C</title></rect>
 <rect x="381.62" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_EffectPacketGetSize | chr | 0x113FE8 (12 B) | C</title></rect>
-<rect x="381.87" y="293" width="9.97" height="13" fill="#22c55e"><title>Sg_ClothRodMaxPin (+1 more) | chr | 0x113FF8 (628 B) | C | src/game/chr/ch_113FF8.c</title></rect>
+<rect x="381.87" y="293" width="9.97" height="13" fill="#22c55e"><title>Sg_ClothRodMaxPin (+1 more) | chr | 0x113FF8 (628 B) | C | src/game/chr/ch_physics.c</title></rect>
 <rect x="391.90" y="293" width="9.97" height="13" fill="#22c55e"><title>Sg_ClothRodMinPin (+1 more) | chr | 0x114270 (628 B) | C</title></rect>
 <rect x="401.93" y="293" width="4.38" height="13" fill="#22c55e"><title>Sg_ClothRodFixPin | chr | 0x1144E8 (276 B) | C</title></rect>
 <rect x="406.38" y="293" width="11.87" height="13" fill="#22c55e"><title>Sg_ClothRodFix (+3 more) | chr | 0x114600 (748 B) | C</title></rect>
@@ -480,7 +480,7 @@
 <rect x="526.35" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_CameraYawStore | main | 0x116388 (44 B) | C</title></rect>
 <rect x="527.11" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_PlayerSetDiving | main | 0x1163B8 (12 B) | C</title></rect>
 <rect x="527.36" y="293" width="36.31" height="13" fill="#22c55e"><title>Sg_PlayerSetControlAngle (+3 more) | main | 0x1163C8 (2,288 B) | C</title></rect>
-<rect x="563.67" y="293" width="5.52" height="13" fill="#22c55e"><title>Ch_TexDataMapping | chr | 0x116CB8 (348 B) | C | src/game/chr/ch_116CB8.c</title></rect>
+<rect x="563.67" y="293" width="5.52" height="13" fill="#22c55e"><title>Ch_TexDataMapping | chr | 0x116CB8 (348 B) | C | src/game/chr/ch_texture.c</title></rect>
 <rect x="569.26" y="293" width="0.83" height="13" fill="#22c55e"><title>Sg_GsloadSetBase | chr | 0x116E18 (52 B) | C</title></rect>
 <rect x="570.14" y="293" width="1.46" height="13" fill="#22c55e"><title>Ch_TextureUploadPktWrite | chr | 0x116E50 (92 B) | C</title></rect>
 <rect x="571.67" y="293" width="7.93" height="13" fill="#22c55e"><title>Sg_GsloadInitPacket | chr | 0x116EB0 (500 B) | C</title></rect>
@@ -495,7 +495,7 @@
 <rect x="608.48" y="293" width="10.73" height="13" fill="#22c55e"><title>Ch_TextureSetup (+3 more) | chr | 0x1177C0 (676 B) | C</title></rect>
 <rect x="619.28" y="293" width="5.27" height="13" fill="#22c55e"><title>Ch_ClutCreate | chr | 0x117A68 (332 B) | C</title></rect>
 <rect x="624.61" y="293" width="6.03" height="13" fill="#22c55e"><title>Ch_ClutGetNb (+4 more) | chr | 0x117BB8 (380 B) | C</title></rect>
-<rect x="630.70" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_TextureSetAnim | chr | 0x117D38 (28 B) | C | src/game/chr/ch_117D38.c</title></rect>
+<rect x="630.70" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_TextureSetAnim | chr | 0x117D38 (28 B) | C | src/game/chr/ch_texture_anim.c</title></rect>
 <rect x="631.21" y="293" width="0.80" height="13" fill="#22c55e"><title>Ch_TextureSetAnimTimer | chr | 0x117D58 (28 B) | C</title></rect>
 <rect x="631.72" y="293" width="2.48" height="13" fill="#22c55e"><title>Sg_Flash (+2 more) | main | 0x117D78 (156 B) | C | src/game/main/sg_117D78.c</title></rect>
 <rect x="634.26" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_FadeOut | main | 0x117E18 (12 B) | C</title></rect>
@@ -730,7 +730,7 @@
 <rect x="365.75" y="308" width="1.52" height="13" fill="#475569"><title>Sg_Vu0TransformU16Vec (+1 more) | main | 0x123C00 (96 B) | POLICY</title></rect>
 <rect x="367.27" y="308" width="1.90" height="13" fill="#22c55e"><title>Sg_Vu0GetFbrst (+3 more) | main | 0x123C60 (120 B) | C</title></rect>
 <rect x="369.18" y="308" width="14.22" height="13" fill="#475569"><title>Sg_EnvelopeVtexWeight8 (+1 more) | main | 0x123CD8 (896 B) | POLICY</title></rect>
-<rect x="383.40" y="308" width="14.41" height="13" fill="#475569"><title>Sg_EnvelopeNormWeight8 (+1 more) | chr | 0x124058 (908 B) | POLICY | src/game/chr/chr_124058.c</title></rect>
+<rect x="383.40" y="308" width="14.41" height="13" fill="#475569"><title>Sg_EnvelopeNormWeight8 (+1 more) | chr | 0x124058 (908 B) | POLICY | src/game/chr/ch_normals.c</title></rect>
 <rect x="397.87" y="308" width="1.33" height="13" fill="#22c55e"><title>sg_normalize | chr | 0x1243E8 (84 B) | C</title></rect>
 <rect x="399.27" y="308" width="0.83" height="13" fill="#22c55e"><title>TkStoreLang (+1 more) | tk | 0x124440 (52 B) | C | src/game/tk/tklib.c</title></rect>
 <rect x="400.15" y="308" width="0.80" height="13" fill="#22c55e"><title>TkSetHddErrorFlag | tk | 0x124478 (12 B) | C</title></rect>
@@ -1639,13 +1639,13 @@
 <rect x="134.95" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_4033_PLightGetAttenuation | chr | 0x150330 (36 B) | C</title></rect>
 <rect x="135.58" y="353" width="1.21" height="13" fill="#22c55e"><title>Native_4034_SetMapAlphaFast (+1 more) | chr | 0x150358 (76 B) | C</title></rect>
 <rect x="136.85" y="353" width="6.67" height="13" fill="#22c55e"><title>Native_4036_GlobalSetWind (+3 more) | chr | 0x1503A8 (420 B) | C</title></rect>
-<rect x="143.58" y="353" width="2.09" height="13" fill="#22c55e"><title>Native_403a_AccSetDrawChr (+1 more) | chr | 0x150550 (132 B) | C | src/game/chr/chr_150550.c</title></rect>
+<rect x="143.58" y="353" width="2.09" height="13" fill="#22c55e"><title>Native_403a_AccSetDrawChr (+1 more) | chr | 0x150550 (132 B) | C | src/game/chr/chevent_player.c</title></rect>
 <rect x="145.74" y="353" width="3.49" height="13" fill="#22c55e"><title>Native_403c_SetWaterLimit (+3 more) | chr | 0x1505D8 (220 B) | C</title></rect>
 <rect x="149.29" y="353" width="2.86" height="13" fill="#22c55e"><title>Native_403f_CameraGetYaw (+4 more) | chr | 0x1506B8 (180 B) | C</title></rect>
 <rect x="152.21" y="353" width="3.11" height="13" fill="#22c55e"><title>Native_4044_DropThree (+3 more) | chr | 0x150770 (196 B) | C</title></rect>
 <rect x="155.39" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_5002_ChrSetSequence | chr | 0x150838 (36 B) | C</title></rect>
 <rect x="156.02" y="353" width="0.95" height="13" fill="#22c55e"><title>Native_5003_ChrWaitMotion (+1 more) | chr | 0x150860 (60 B) | C</title></rect>
-<rect x="157.04" y="353" width="5.78" height="13" fill="#22c55e"><title>Native_5004_ChrMotionActive (+3 more) | chr | 0x1508A0 (364 B) | C | src/game/chr/chr_1508A0.c</title></rect>
+<rect x="157.04" y="353" width="5.78" height="13" fill="#22c55e"><title>Native_5004_ChrMotionActive (+3 more) | chr | 0x1508A0 (364 B) | C | src/game/chr/chevent_body.c</title></rect>
 <rect x="162.88" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_5008_ChrHide | chr | 0x150A10 (92 B) | C</title></rect>
 <rect x="164.40" y="353" width="1.59" height="13" fill="#22c55e"><title>Native_5009_ChrSetPushWeight | chr | 0x150A70 (100 B) | C</title></rect>
 <rect x="166.05" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_500b_ChrSetGroundHeight | chr | 0x150AD8 (92 B) | C</title></rect>
@@ -1653,7 +1653,7 @@
 <rect x="170.75" y="353" width="2.73" height="13" fill="#22c55e"><title>Native_500c_DropArg (+1 more) | chr | 0x150C00 (172 B) | C</title></rect>
 <rect x="173.54" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_500d_ChrSetHideEvent | chr | 0x150CB0 (92 B) | C</title></rect>
 <rect x="175.07" y="353" width="1.52" height="13" fill="#22c55e"><title>Native_5011_ChrDisposeSystemMgrp | chr | 0x150D10 (96 B) | C</title></rect>
-<rect x="176.59" y="353" width="1.71" height="13" fill="#22c55e"><title>Native_5013_ChrSetFieldMode | chr | 0x150D70 (108 B) | C | src/game/chr/ch_150D70.c</title></rect>
+<rect x="176.59" y="353" width="1.71" height="13" fill="#22c55e"><title>Native_5013_ChrSetFieldMode | chr | 0x150D70 (108 B) | C | src/game/chr/chevent_motion.c</title></rect>
 <rect x="178.37" y="353" width="7.05" height="13" fill="#22c55e"><title>Native_5014_ChrSetShade (+2 more) | chr | 0x150DE0 (444 B) | C</title></rect>
 <rect x="185.48" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_5017_chSetGravMode | chr | 0x150FA0 (92 B) | C</title></rect>
 <rect x="187.00" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_5018_ChrSetMotionSpeed | chr | 0x151000 (92 B) | C</title></rect>
@@ -1679,8 +1679,8 @@
 <rect x="262.16" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_5048_ChrSetSequenceOf | chr | 0x152280 (36 B) | C</title></rect>
 <rect x="262.79" y="353" width="0.95" height="13" fill="#22c55e"><title>Native_5049_ChrWaitMotionOf | chr | 0x1522A8 (60 B) | C</title></rect>
 <rect x="263.81" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_5049_ChrWaitMotionOf_Poll | chr | 0x1522E8 (32 B) | C</title></rect>
-<rect x="264.31" y="353" width="4.44" height="13" fill="#22c55e"><title>Native_504a_ChrMotionActiveOf (+3 more) | chr | 0x152308 (280 B) | C | src/game/chr/chr_152308.c</title></rect>
-<rect x="268.76" y="353" width="2.60" height="13" fill="#22c55e"><title>Native_5050_ChrSetMotionSeqLevelOf (+1 more) | chr | 0x152420 (164 B) | C | src/game/chr/ch_152420.c</title></rect>
+<rect x="264.31" y="353" width="4.44" height="13" fill="#22c55e"><title>Native_504a_ChrMotionActiveOf (+3 more) | chr | 0x152308 (280 B) | C | src/game/chr/chevent_actor.c</title></rect>
+<rect x="268.76" y="353" width="2.60" height="13" fill="#22c55e"><title>Native_5050_ChrSetMotionSeqLevelOf (+1 more) | chr | 0x152420 (164 B) | C | src/game/chr/chevent_model.c</title></rect>
 <rect x="271.42" y="353" width="6.16" height="13" fill="#22c55e"><title>Native_5052_ChrAttachDirectOffset (+1 more) | chr | 0x1524C8 (388 B) | C</title></rect>
 <rect x="277.64" y="353" width="1.84" height="13" fill="#22c55e"><title>Native_5054_ChrSetPartHide | chr | 0x152650 (116 B) | C</title></rect>
 <rect x="279.55" y="353" width="1.33" height="13" fill="#22c55e"><title>Native_5055_ChrGetPartHide | chr | 0x1526C8 (84 B) | C</title></rect>
@@ -1702,9 +1702,9 @@
 <rect x="313.45" y="353" width="3.49" height="13" fill="#22c55e"><title>Native_5068_WaitCdIdle (+2 more) | chr | 0x152F20 (220 B) | C</title></rect>
 <rect x="317.00" y="353" width="0.83" height="13" fill="#22c55e"><title>Native_506b_ChrGetPlightEnable | chr | 0x153000 (52 B) | C</title></rect>
 <rect x="317.89" y="353" width="2.48" height="13" fill="#22c55e"><title>Native_506c_ChrSetPlightMask (+1 more) | chr | 0x153038 (156 B) | C</title></rect>
-<rect x="320.43" y="353" width="2.98" height="13" fill="#22c55e"><title>Native_5010_ChrLoadSystemMgrp (+3 more) | chr | 0x1530D8 (188 B) | C | src/game/chr/chr_1530D8.c</title></rect>
+<rect x="320.43" y="353" width="2.98" height="13" fill="#22c55e"><title>Native_5010_ChrLoadSystemMgrp (+3 more) | chr | 0x1530D8 (188 B) | C | src/game/chr/chevent_mgrp.c</title></rect>
 <rect x="323.47" y="353" width="0.80" height="13" fill="#22c55e"><title>Native_5001_ChrLoadMotionGroup_Poll (+1 more) | chr | 0x153198 (44 B) | C</title></rect>
-<rect x="324.24" y="353" width="5.90" height="13" fill="#22c55e"><title>Native_506d_ChrSetRotX (+1 more) | chr | 0x1531C8 (372 B) | C | src/game/chr/chr_1531C8.c</title></rect>
+<rect x="324.24" y="353" width="5.90" height="13" fill="#22c55e"><title>Native_506d_ChrSetRotX (+1 more) | chr | 0x1531C8 (372 B) | C | src/game/chr/chevent_pose.c</title></rect>
 <rect x="330.20" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_506f_ChrSetHideCalc | chr | 0x153340 (92 B) | C</title></rect>
 <rect x="331.73" y="353" width="0.83" height="13" fill="#22c55e"><title>Native_5070_ChrGetHideCalc | chr | 0x1533A0 (52 B) | C</title></rect>
 <rect x="332.62" y="353" width="1.46" height="13" fill="#22c55e"><title>Native_5071_ChrLoadTextureImage | chr | 0x1533D8 (92 B) | C</title></rect>
@@ -1879,7 +1879,7 @@
 <rect x="171.51" y="368" width="2.09" height="13" fill="#22c55e"><title>MovieGetMsgWorkSize (+2 more) | chr | 0x160C30 (132 B) | C</title></rect>
 <rect x="173.67" y="368" width="1.84" height="13" fill="#22c55e"><title>chr_texanim_memory_move_new | chr | 0x160CB8 (116 B) | C</title></rect>
 <rect x="175.57" y="368" width="49.64" height="13" fill="#22c55e"><title>chr_texanim_set_new (+2 more) | chr | 0x160D30 (3,128 B) | C</title></rect>
-<rect x="225.21" y="368" width="4.95" height="13" fill="#22c55e"><title>TexAnim_ResetPos (+1 more) | chr | 0x161968 (312 B) | C | src/game/chr/tex_anim_161968.c</title></rect>
+<rect x="225.21" y="368" width="4.95" height="13" fill="#22c55e"><title>TexAnim_ResetPos (+1 more) | chr | 0x161968 (312 B) | C | src/game/chr/tex_anim_channel.c</title></rect>
 <rect x="230.16" y="368" width="35.74" height="13" fill="#22c55e"><title>TexAnim_StartOld (+2 more) | chr | 0x161AA0 (2,252 B) | C | src/game/chr/tex_anim_old.c</title></rect>
 <rect x="265.96" y="368" width="4.38" height="13" fill="#22c55e"><title>chr_texanim_draw_sub_old | chr | 0x162370 (276 B) | C</title></rect>
 <rect x="270.41" y="368" width="1.84" height="13" fill="#22c55e"><title>chr_texanim_memory_move_old | chr | 0x162488 (116 B) | C</title></rect>

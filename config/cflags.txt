@@ -42,7 +42,7 @@ jp:game/op/opus_294CD8 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/yi/yi_171EF0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 jp:game/yi/yi_171EF0 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/chr/tex_anim_old -fno-strict-aliasing -Btools/cc/ee-as-delay-r5900/
-game/chr/chr_10EA50 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/chr/ch_packet -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Period assembler: fills call delay slots with the volatile semaphore-id stores (cmd_sem_init).
 sdk/libcdvd/libcdvd -Btools/cc/ee-as-delay/ -Wa,-mips4
 
@@ -65,7 +65,7 @@ game/battle/ms_native_action_time -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/sa/sa_170BC4 -malign-functions=2 -malign-loops=2
 
 game/chr/tex_anim -fno-strict-aliasing
-game/chr/tex_anim_161968 -fno-strict-aliasing -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/chr/tex_anim_channel -fno-strict-aliasing -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 game/menu/to/to_203FC0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 
@@ -76,9 +76,9 @@ jp:game/yi/yiimage_17DC98 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/menu/to/to_20D058 -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Units compiled with -Wa,-G4 for .lit4 float literals.
 game/chr/chr -Wa,-G4
-game/chr/ch_110158 -Wa,-G4
+game/chr/ch_func -Wa,-G4
 game/main/sg_106440 -Wa,-G4
-opm:game/main/sg_10D6D0 -Wa,-G4
+opm:game/chr/ch_draw_light -Wa,-G4
 opm:game/main/sg_10DE98 -Btools/cc/ee-as-delay-r5900/
 game/main/sg_1194E0 -Wa,-G4
 game/main/sg_11E2C8 -Wa,-G4
@@ -94,11 +94,11 @@ game/op/opu/opu_2A0820 -Btools/cc/ee-as-delay-r5900/
 jp:game/op/opu/opu_2A0820 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/op/op_2B2E70 -Btools/cc/ee-as-delay/
 jp:game/op/op_2B2E70 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
-game/chr/ch_111B50 -Wa,-G4
-game/chr/ch_113FF8 -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
-game/chr/ch_10AD70 -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
+game/chr/ch_anim -Wa,-G4
+game/chr/ch_physics -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
+game/chr/ch_draw -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
 game/main/sg_115E70 -Btools/cc/ee-as-delay-r5900/ -Wa,-G4
-game/chr/ch_1074A8 -Wa,-G4
+game/chr/ch_calc -Wa,-G4
 game/chr/ch_neck -Wa,-G4
 
 # Preserve delay-slot scheduling when signaling the background CD reader.

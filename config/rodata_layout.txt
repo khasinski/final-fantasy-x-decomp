@@ -5,19 +5,19 @@ jtbl jtbl_005691E0 game/chr/chr 0x5691e0
 piece piece_00569200 0x569200
 jtbl jtbl_00569350 game/chr/chr 0x569350
 piece piece_00569390 0x569390
-jtbl jtbl_005694D0 game/chr/ch_104718 0x5694d0
-jtbl jtbl_005694F0 game/chr/ch_104718 0x5694f0
-jtbl jtbl_00569510 game/chr/ch_104718 0x569510
+jtbl jtbl_005694D0 game/chr/ch_seq 0x5694d0
+jtbl jtbl_005694F0 game/chr/ch_seq 0x5694f0
+jtbl jtbl_00569510 game/chr/ch_seq 0x569510
 piece piece_00569530 0x569530
-jtbl jtbl_00569570 game/chr/ch_106DC8 0x569570
+jtbl jtbl_00569570 game/chr/ch_bind 0x569570
 piece piece_005695B8 0x5695b8
 piece piece_005695C0 0x5695c0
 piece piece_00569610 0x569610
 piece piece_00569618 0x569618
-jtbl jtbl_00569720 game/chr/ch_111B50 0x569720
+jtbl jtbl_00569720 game/chr/ch_anim 0x569720
 piece piece_00569748 0x569748
-jtbl jtbl_005697E0 game/chr/ch_113FF8 0x5697e0
-jtbl jtbl_005699D0 game/chr/ch_113FF8 0x5699d0
+jtbl jtbl_005697E0 game/chr/ch_physics 0x5697e0
+jtbl jtbl_005699D0 game/chr/ch_physics 0x5699d0
 piece piece_005699E8 0x5699e8
 jtbl jtbl_00569A00 game/main/sg_117D78 0x569a00
 jtbl jtbl_00569A30 game/main/sg_1194E0 0x569a30

@@ -4,15 +4,15 @@
       "start": "0x2dd8f0",
       "size": "0x158"
     },
-    "game/chr/chr_106380": {
+    "game/chr/ch_camera": {
       "start": "0x107138",
       "size": "0xbc"
     },
-    "game/chr/ch_113938": {
+    "game/chr/ch_effect_packet": {
       "start": "0x11b728",
       "size": "0x6bc"
     },
-    "game/chr/ch_117D38": {
+    "game/chr/ch_texture_anim": {
       "start": "0x120158",
       "size": "0x3c"
     },
@@ -245,7 +245,7 @@
         "0x556b90"
       ]
     },
-    "game/chr/tex_anim_161968": {
+    "game/chr/tex_anim_channel": {
       "start": "0x16c3f0",
       "size": "0x138"
     },
@@ -2111,44 +2111,44 @@
         "0x55e3b0"
       ]
     },
-    "game/chr/ch_110158": {
+    "game/chr/ch_func": {
       "start": "0x113298",
       "size": "0x1fd0",
       "lit4": "0x56732c"
     },
-    "game/chr/ch_1106A8": {
+    "game/chr/ch_func_motion": {
       "start": "0x115268",
       "size": "0x152c"
     },
-    "game/chr/ch_110910": {
+    "game/chr/ch_func_model": {
       "start": "0x116798",
       "size": "0x1b84"
     },
-    "game/chr/chr_150550": {
+    "game/chr/chevent_player": {
       "start": "0x159740",
       "size": "0x39c"
     },
-    "game/chr/chr_1508A0": {
+    "game/chr/chevent_body": {
       "start": "0x159ae0",
       "size": "0x7a4"
     },
-    "game/chr/ch_150D70": {
+    "game/chr/chevent_motion": {
       "start": "0x15a288",
       "size": "0x1e48"
     },
-    "game/chr/chr_152308": {
+    "game/chr/chevent_actor": {
       "start": "0x15c0d0",
       "size": "0x1b8"
     },
-    "game/chr/ch_152420": {
+    "game/chr/chevent_model": {
       "start": "0x15c288",
       "size": "0x1164"
     },
-    "game/chr/chr_1530D8": {
+    "game/chr/chevent_mgrp": {
       "start": "0x15d3f0",
       "size": "0x11c"
     },
-    "game/chr/chr_1531C8": {
+    "game/chr/chevent_pose": {
       "start": "0x15d510",
       "size": "0x152c"
     },
@@ -2175,17 +2175,17 @@
       "size": "0x1258",
       "lit4": "0x5672b8"
     },
-    "game/chr/ch_10D0A0": {
+    "game/chr/ch_draw_tex": {
       "start": "0x10fb90",
       "size": "0x90c"
     },
-    "game/chr/ch_1074A8": {
+    "game/chr/ch_calc": {
       "start": "0x108588",
       "size": "0x398c",
       "lit4": "0x56713c",
       "rodata": "0x552b90"
     },
-    "game/chr/chr_103C28": {
+    "game/chr/ch_tim": {
       "start": "0x104290",
       "size": "0x5a8"
     },
@@ -2193,7 +2193,7 @@
       "start": "0x104838",
       "size": "0x390"
     },
-    "game/chr/ch_104718": {
+    "game/chr/ch_seq": {
       "start": "0x104db0",
       "size": "0x2388",
       "jump_tables": [
@@ -2207,7 +2207,7 @@
       "size": "0xc00",
       "lit4": "0x5670c0"
     },
-    "game/chr/ch_106DC8": {
+    "game/chr/ch_bind": {
       "start": "0x107df8",
       "size": "0x790",
       "jump_tables": [
@@ -2218,7 +2218,7 @@
       "start": "0x118320",
       "size": "0x115c"
     },
-    "game/chr/ch_111B50": {
+    "game/chr/ch_anim": {
       "start": "0x119480",
       "size": "0x1b94",
       "lit4": "0x567350",
@@ -2226,11 +2226,11 @@
         "0x553800"
       ]
     },
-    "game/chr/ch_1132B8": {
+    "game/chr/ch_data": {
       "start": "0x11b018",
       "size": "0x70c"
     },
-    "game/chr/ch_113FF8": {
+    "game/chr/ch_physics": {
       "start": "0x11bde8",
       "size": "0x1f4c",
       "lit4": "0x5673ec",
@@ -2256,13 +2256,13 @@
       "start": "0x20f658",
       "size": "0x4d8"
     },
-    "game/chr/ch_10AD70": {
+    "game/chr/ch_draw": {
       "start": "0x10d170",
       "size": "0x2a20",
       "lit4": "0x567320",
       "rodata": "0x552e98"
     },
-    "game/main/sg_10D6D0": {
+    "game/chr/ch_draw_light": {
       "start": "0x1104a0",
       "size": "0x8b0",
       "lit4": "0x567328"
@@ -2271,11 +2271,11 @@
       "start": "0x110d50",
       "size": "0xe24"
     },
-    "game/chr/chr_10EA50": {
+    "game/chr/ch_packet": {
       "start": "0x111b78",
       "size": "0x171c"
     },
-    "game/chr/ch_116CB8": {
+    "game/chr/ch_texture": {
       "start": "0x11ecb8",
       "size": "0x149c"
     },
@@ -7023,12 +7023,12 @@
   ],
   "functions": {
     "Ch_RelObjRelocate": {
-      "unit": "game/chr/ch_104528",
+      "unit": "game/chr/ch_name",
       "start": "0x104bc8",
       "size": "0xc8"
     },
     "ch_create_name": {
-      "unit": "game/chr/ch_104528",
+      "unit": "game/chr/ch_name",
       "start": "0x104d18",
       "size": "0x74"
     },
@@ -8883,7 +8883,7 @@
       "size": "0x80"
     },
     "ch_create_chrname": {
-      "unit": "game/chr/ch_104528",
+      "unit": "game/chr/ch_name",
       "start": "0x104c90",
       "size": "0x88"
     },
@@ -9753,7 +9753,7 @@
       "size": "0x14"
     },
     "ch_create_section": {
-      "unit": "game/chr/ch_104528",
+      "unit": "game/chr/ch_name",
       "start": "0x104d90",
       "size": "0x20"
     },
@@ -9893,7 +9893,7 @@
       "size": "0x58"
     },
     "sg_normalize": {
-      "unit": "game/chr/chr_124058",
+      "unit": "game/chr/ch_normals",
       "start": "0x12d960",
       "size": "0x54"
     },

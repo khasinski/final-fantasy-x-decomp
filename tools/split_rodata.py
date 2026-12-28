@@ -117,8 +117,8 @@ literal_boundaries = {address for item in literal_layout.values()
 func_tables = {}
 for name, text in items:
     # spimdisasm can split off the last seven cases and alignment of this
-    # switch. GCC emits all 0x1e8 bytes in ch_113FF8.c's first jump table.
-    if name == "D_005699AC" and layout and layout[-1].startswith("jtbl jtbl_005697E0 game/chr/ch_113FF8 "):
+    # switch. GCC emits all 0x1e8 bytes in ch_physics.c's first jump table.
+    if name == "D_005699AC" and layout and layout[-1].startswith("jtbl jtbl_005697E0 game/chr/ch_physics "):
         continue
     if addr_of(name) in piece_boundaries or addr_of(name) in literal_boundaries:
         flush()

@@ -21,7 +21,7 @@ U64 = (1 << 64) - 1
 REG = {n: i for i, n in enumerate("zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra".split())}
 GP, STACK, STOP, HOOK = 0x584670, 0x1FF0000, 0xDEAD0000, 0xDEAD1000
 UNITS = {  # source file: folders of its functions in asm/
-    "main/sg_123844.c": "main/sg_123844", "main/sg_1238B0.c": "main/sg_1238B0", "chr/chr_124058.c": "chr/chr_124058",
+    "main/sg_123844.c": "main/sg_123844", "main/sg_1238B0.c": "main/sg_1238B0", "chr/ch_normals.c": "chr/ch_normals",
     "op/op_2B4FF8.c": "op/op_2B4FF8", "op/op_2B33F8.c": "op/op_2B33F8", "op/op_2B6B50.c": "op/op_2B6B50",
     "op/op_2CEFF0.c": "op/op_2CEFF0", "op/opp_2AE320.c": "op/opp_2AE320", "op/opu/opu_29DC40.c": "op/opu/opu_29DC40",
     "platform/ffx_2DCE38.c": "platform/ffx_2DCE38", "sqs/sqs_255A08.c": "sqs/sqs_255A08", "sqs/sqs_255EA4.c": "sqs/sqs_255EA4",
