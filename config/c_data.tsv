@@ -20,6 +20,7 @@ game/rc/bg/rcbgFP	.data.map097	0x313990	0x240
 game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
 game/battle/ms_1CE8E0	.data.btl_status	0x31fa18	0x34
 game/battle/ms_1CE8E0	.data.btl_effects	0x31fa50	0x120	D_0031FA50=0	g_StatusTable2=0x38
+game/battle/ms_1D8078	.data.btl_number_frames	0x31fb90	0x60
 game/battle/ms_1E4CD0	.data.atel7	0x3200a8	0x1270
 game/battle/battle_1EF4E8	.data.atel9	0x321318	0x10
 game/menu/to/to_2021E8	.data.messages	0x323648	0x90
