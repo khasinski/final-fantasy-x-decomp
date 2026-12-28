@@ -270,3 +270,21 @@ int sa_get_decode_size(u8 *p)
     }
     return p[1] + (p[2] << 8) + (p[3] << 16) + (p[4] << 24);
 }
+
+#ifndef FFX_PARTIAL_EE
+AtelOperation g_AtelNativeDebugOpTable[1] __attribute__((section(".data.atel13"))) = {
+    { .intResult = (AtelIntResult)Native_d000_DebugAbilityMap }
+};
+
+int sa_meth01dec(const u8 *src, u8 *dst, s32 *size);
+int sa_meth02dec(const u8 *src, u8 *dst, s32 *size);
+
+/* The EE dispatcher reads the output size through the third argument
+ * and ignores the decoder's return register. */
+typedef void (*SaDecodeMethod)(u8 *src, void *dst, int *out);
+SaDecodeMethod g_SaDecodeMethods[3] __attribute__((section(".data.sa_decode"), aligned(4))) = {
+    (SaDecodeMethod)sa_meth00dec,
+    (SaDecodeMethod)sa_meth01dec,
+    (SaDecodeMethod)sa_meth02dec,
+};
+#endif
