@@ -553,14 +553,14 @@
       "start": "0x157080",
       "size": "0x6f8"
     },
-    "game/movie/movie_157798": {
+    "game/movie/moviefunc": {
       "start": "0x157778",
       "size": "0x2dc8",
       "jump_tables": [
         "0x56b1e0"
       ]
     },
-    "game/movie/audio_15A560": {
+    "game/movie/movie_audio": {
       "start": "0x15a540",
       "size": "0xde0"
     },
@@ -568,7 +568,7 @@
       "start": "0x15b320",
       "size": "0x8b4"
     },
-    "game/movie/movie_15BBF8": {
+    "game/movie/movie_upload": {
       "start": "0x15bbd8",
       "size": "0x9ac"
     },

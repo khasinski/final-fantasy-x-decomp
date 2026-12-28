@@ -107,10 +107,10 @@ game/battle/ms_cam_cmd	0x1543e0	0x155930	tu	tu_097	low; unk_1543E0
 game/battle/ms_cam_cmd_target	0x155930	0x1561a0	tu	tu_098	low; unk_155930
 game/battle/ms_cam_cmd_screen	0x1561a0	0x1570a0	tu	tu_099	low; unk_1561A0
 game/battle/ms_cam_cmd_spline	0x1570a0	0x157798	tu	tu_100	low; ~Ms
-game/movie/movie_157798	0x157798	0x15a560	tu	tu_101	low; ~movie
-game/movie/audio_15A560	0x15a560	0x15b340	tu	tu_102	low; ~audio
+game/movie/moviefunc	0x157798	0x15a560	tu	tu_101	low; ~movie
+game/movie/movie_audio	0x15a560	0x15b340	tu	tu_102	low; ~audio
 game/movie/movie_cd	0x15b340	0x15bbf8	tu	tu_103	low; movie_cd
-game/movie/movie_15BBF8	0x15bbf8	0x15c5a8	tu	tu_104	low; ~set
+game/movie/movie_upload	0x15bbf8	0x15c5a8	tu	tu_104	low; ~set
 game/movie/movie_str	0x15c5a8	0x160780	tu	tu_105	low; movie_str
 game/chr/tex_anim	0x160780	0x161968	tu	tu_106	high; tex_anim
 game/chr/tex_anim_channel	0x161968	0x161aa0	tu	tu_106	high; tex_anim

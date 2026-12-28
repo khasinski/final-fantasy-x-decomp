@@ -329,7 +329,7 @@
       "start": "0x17f838",
       "size": "0x86c"
     },
-    "game/movie/movie_15BBF8": {
+    "game/movie/movie_upload": {
       "start": "0x185b30",
       "size": "0x9ac"
     },
@@ -1957,14 +1957,14 @@
       "start": "0x24a010",
       "size": "0xa14"
     },
-    "game/movie/movie_157798": {
+    "game/movie/moviefunc": {
       "start": "0x181598",
       "size": "0x2dc8",
       "jump_tables": [
         "0x53f470"
       ]
     },
-    "game/movie/audio_15A560": {
+    "game/movie/movie_audio": {
       "start": "0x184360",
       "size": "0xee8"
     },

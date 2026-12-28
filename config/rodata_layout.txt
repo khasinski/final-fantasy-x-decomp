@@ -73,7 +73,7 @@ jtbl jtbl_0056B0B0 game/atel/atel_event 0x56b0b0
 piece piece_0056B0D0 0x56b0d0
 jtbl jtbl_0056B1B0 game/atel/atel_event 0x56b1b0
 piece piece_0056B1D0 0x56b1d0
-jtbl jtbl_0056B5E0 game/movie/movie_157798 0x56b5e0
+jtbl jtbl_0056B5E0 game/movie/moviefunc 0x56b5e0
 piece piece_0056B778 0x56b778
 jtbl jtbl_0056B970 game/chr/tex_anim 0x56b970
 piece piece_0056B988 0x56b988

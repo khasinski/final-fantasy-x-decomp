@@ -18,7 +18,7 @@ game/op/op_deferred -malign-loops=2
 game/rc/fx/rcfxWind -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/platform_2DC110 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/chr/cache -Btools/cc/ee-as-delay/ -Wa,-mips4
-game/movie/movie_15BBF8 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/movie/movie_upload -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/movie/movie_str -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/menu/tk/tk_status -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/menu/tk/tkmenuctrl -Btools/cc/ee-as-delay/ -Wa,-mips4

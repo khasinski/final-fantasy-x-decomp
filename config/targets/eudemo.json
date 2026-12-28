@@ -400,14 +400,14 @@
       "start": "0x155478",
       "size": "0x86c"
     },
-    "game/movie/movie_157798": {
+    "game/movie/moviefunc": {
       "start": "0x1571d8",
       "size": "0x2dc8",
       "jump_tables": [
         "0x549dd0"
       ]
     },
-    "game/movie/audio_15A560": {
+    "game/movie/movie_audio": {
       "start": "0x159fa0",
       "size": "0xde0"
     },
@@ -415,7 +415,7 @@
       "start": "0x15ad80",
       "size": "0x8b4"
     },
-    "game/movie/movie_15BBF8": {
+    "game/movie/movie_upload": {
       "start": "0x15b638",
       "size": "0x9ac"
     },

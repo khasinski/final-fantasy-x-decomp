@@ -1805,7 +1805,7 @@
 <rect x="597.19" y="353" width="5.78" height="13" fill="#22c55e"><title>MsSplineRegist (+1 more) | battle | 0x1574F8 (364 B) | C</title></rect>
 <rect x="603.03" y="353" width="2.60" height="13" fill="#22c55e"><title>Native_605a_refSetSplineFilter2 | battle | 0x157668 (164 B) | C</title></rect>
 <rect x="605.69" y="353" width="2.16" height="13" fill="#22c55e"><title>Native_605b_camSetSpline2 | battle | 0x157710 (136 B) | C</title></rect>
-<rect x="607.85" y="353" width="0.80" height="13" fill="#22c55e"><title>MovieGetBuildDateString | movie | 0x157798 (12 B) | C | src/game/movie/movie_157798.c</title></rect>
+<rect x="607.85" y="353" width="0.80" height="13" fill="#22c55e"><title>MovieGetBuildDateString | movie | 0x157798 (12 B) | C | src/game/movie/moviefunc.c</title></rect>
 <rect x="608.10" y="353" width="1.08" height="13" fill="#22c55e"><title>movie_err (+1 more) | movie | 0x1577A8 (68 B) | C</title></rect>
 <rect x="609.25" y="353" width="0.80" height="13" fill="#22c55e"><title>MovieWorkFree (+1 more) | movie | 0x1577F0 (20 B) | C</title></rect>
 <rect x="609.63" y="353" width="48.81" height="13" fill="#22c55e"><title>MovieSetFrameOutFlag (+8 more) | movie | 0x157808 (3,076 B) | C</title></rect>
@@ -1825,7 +1825,7 @@
 <rect x="759.43" y="353" width="17.08" height="13" fill="#22c55e"><title>MovieStartFromMemory (+2 more) | movie | 0x159CE8 (1,076 B) | C</title></rect>
 <rect x="776.57" y="353" width="13.77" height="13" fill="#22c55e"><title>MovieCheckEndAndRelease (+5 more) | movie | 0x15A120 (868 B) | C</title></rect>
 <rect x="790.41" y="353" width="3.43" height="13" fill="#22c55e"><title>Native_b001_MovieWait_Result (+1 more) | movie | 0x15A488 (216 B) | C</title></rect>
-<rect x="793.84" y="353" width="3.75" height="13" fill="#22c55e"><title>func_0015A560 (+2 more) | movie | 0x15A560 (236 B) | C | src/game/movie/audio_15A560.c</title></rect>
+<rect x="793.84" y="353" width="3.75" height="13" fill="#22c55e"><title>func_0015A560 (+2 more) | movie | 0x15A560 (236 B) | C | src/game/movie/movie_audio.c</title></rect>
 <rect x="797.64" y="353" width="1.84" height="13" fill="#22c55e"><title>audioInit | movie | 0x15A650 (116 B) | C</title></rect>
 <rect x="799.55" y="353" width="1.84" height="13" fill="#22c55e"><title>audioStop | movie | 0x15A6C8 (116 B) | C</title></rect>
 <rect x="801.45" y="353" width="3.62" height="13" fill="#22c55e"><title>AudioStartStream (+1 more) | movie | 0x15A740 (228 B) | C</title></rect>
@@ -1843,7 +1843,7 @@
 <rect x="870.77" y="353" width="0.80" height="13" fill="#22c55e"><title>MovieCdGetReadStatus | movie | 0x15B850 (44 B) | C</title></rect>
 <rect x="871.53" y="353" width="12.76" height="13" fill="#22c55e"><title>movieOpenCd (+2 more) | movie | 0x15B880 (804 B) | C</title></rect>
 <rect x="884.35" y="353" width="1.21" height="13" fill="#22c55e"><title>hdd_DiskChangedCached | movie | 0x15BBA8 (76 B) | C</title></rect>
-<rect x="885.62" y="353" width="15.55" height="13" fill="#22c55e"><title>IpuBuildUploadChain (+3 more) | movie | 0x15BBF8 (980 B) | C | src/game/movie/movie_15BBF8.c</title></rect>
+<rect x="885.62" y="353" width="15.55" height="13" fill="#22c55e"><title>IpuBuildUploadChain (+3 more) | movie | 0x15BBF8 (980 B) | C | src/game/movie/movie_upload.c</title></rect>
 <rect x="901.24" y="353" width="1.71" height="13" fill="#22c55e"><title>TexAnim_setTag (+1 more) | movie | 0x15BFD0 (108 B) | C</title></rect>
 <rect x="903.02" y="353" width="1.33" height="13" fill="#22c55e"><title>TexAnim_SetTrxReg (+2 more) | movie | 0x15C040 (84 B) | C</title></rect>
 <rect x="904.41" y="353" width="12.50" height="13" fill="#22c55e"><title>MovieViewer_TiledUpload (+1 more) | movie | 0x15C098 (788 B) | C</title></rect>

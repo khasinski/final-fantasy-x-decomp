@@ -113,10 +113,10 @@ SECTIONS
         build/src/game/battle/ms_cam_cmd_target.c.o(.text)
         build/src/game/battle/ms_cam_cmd_screen.c.o(.text)
         build/src/game/battle/ms_cam_cmd_spline.c.o(.text)
-        build/src/game/movie/movie_157798.c.o(.text)
-        build/src/game/movie/audio_15A560.c.o(.text)
+        build/src/game/movie/moviefunc.c.o(.text)
+        build/src/game/movie/movie_audio.c.o(.text)
         build/src/game/movie/movie_cd.c.o(.text)
-        build/src/game/movie/movie_15BBF8.c.o(.text)
+        build/src/game/movie/movie_upload.c.o(.text)
         build/src/game/movie/movie_str.c.o(.text)
         build/src/game/chr/tex_anim.c.o(.text)
         build/src/game/chr/tex_anim_channel.c.o(.text)
@@ -900,35 +900,35 @@ SECTIONS
         . = 0x30d3e8 - 0x300500;
         build/build/cut/data.data_0030D3E8.s.o(.data)
         . = 0x30d3f0 - 0x300500;
-        build/src/game/movie/movie_157798.c.o(.data.movie_dolby)
-        ASSERT(. == ADDR(.data) + 0xcef4, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_dolby)");
+        build/src/game/movie/moviefunc.c.o(.data.movie_dolby)
+        ASSERT(. == ADDR(.data) + 0xcef4, "Wrong size: build/src/game/movie/moviefunc.c.o(.data.movie_dolby)");
         . = 0x30d3f4 - 0x300500;
-        build/src/game/movie/movie_157798.c.o(.data.movie_debug_arg1)
-        ASSERT(. == ADDR(.data) + 0xcef8, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_debug_arg1)");
+        build/src/game/movie/moviefunc.c.o(.data.movie_debug_arg1)
+        ASSERT(. == ADDR(.data) + 0xcef8, "Wrong size: build/src/game/movie/moviefunc.c.o(.data.movie_debug_arg1)");
         . = 0x30d3f8 - 0x300500;
-        build/src/game/movie/movie_157798.c.o(.data.movie_debug_arg0)
-        ASSERT(. == ADDR(.data) + 0xcefc, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_debug_arg0)");
+        build/src/game/movie/moviefunc.c.o(.data.movie_debug_arg0)
+        ASSERT(. == ADDR(.data) + 0xcefc, "Wrong size: build/src/game/movie/moviefunc.c.o(.data.movie_debug_arg0)");
         . = 0x30d3fc - 0x300500;
         build/build/cut/data.data_0030D3FC.s.o(.data)
         . = 0x30d420 - 0x300500;
-        build/src/game/movie/movie_157798.c.o(.data.movie_debug_alpha)
-        ASSERT(. == ADDR(.data) + 0xcf24, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_debug_alpha)");
+        build/src/game/movie/moviefunc.c.o(.data.movie_debug_alpha)
+        ASSERT(. == ADDR(.data) + 0xcf24, "Wrong size: build/src/game/movie/moviefunc.c.o(.data.movie_debug_alpha)");
         . = 0x30d424 - 0x300500;
-        build/src/game/movie/movie_157798.c.o(.data.movie_debug_zoom)
-        ASSERT(. == ADDR(.data) + 0xcf28, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_debug_zoom)");
+        build/src/game/movie/moviefunc.c.o(.data.movie_debug_zoom)
+        ASSERT(. == ADDR(.data) + 0xcf28, "Wrong size: build/src/game/movie/moviefunc.c.o(.data.movie_debug_zoom)");
         . = 0x30d428 - 0x300500;
         build/build/cut/data.data_0030D428.s.o(.data)
         . = 0x30d438 - 0x300500;
-        build/src/game/movie/movie_157798.c.o(.data.movie_cd_files)
-        ASSERT(. == ADDR(.data) + 0xcfb3, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.movie_cd_files)");
+        build/src/game/movie/moviefunc.c.o(.data.movie_cd_files)
+        ASSERT(. == ADDR(.data) + 0xcfb3, "Wrong size: build/src/game/movie/moviefunc.c.o(.data.movie_cd_files)");
         . = 0x30d4b3 - 0x300500;
         build/build/cut/data.data_0030D4B3.s.o(.data)
         . = 0x30d4b8 - 0x300500;
-        build/src/game/movie/movie_157798.c.o(.data.atel11)
-        ASSERT(. == ADDR(.data) + 0xd0b8, "Wrong size: build/src/game/movie/movie_157798.c.o(.data.atel11)");
+        build/src/game/movie/moviefunc.c.o(.data.atel11)
+        ASSERT(. == ADDR(.data) + 0xd0b8, "Wrong size: build/src/game/movie/moviefunc.c.o(.data.atel11)");
         . = 0x30d5b8 - 0x300500;
-        build/src/game/movie/audio_15A560.c.o(.data.adpcm_filters)
-        ASSERT(. == ADDR(.data) + 0xd0e0, "Wrong size: build/src/game/movie/audio_15A560.c.o(.data.adpcm_filters)");
+        build/src/game/movie/movie_audio.c.o(.data.adpcm_filters)
+        ASSERT(. == ADDR(.data) + 0xd0e0, "Wrong size: build/src/game/movie/movie_audio.c.o(.data.adpcm_filters)");
         . = 0x30d5e0 - 0x300500;
         build/build/cut/data.data_0030D5E0.s.o(.data)
         . = 0x30dce0 - 0x300500;
@@ -3444,7 +3444,7 @@ SECTIONS
         . = 0x56b1d0 - 0x568f00;
         build/asm/data/rodata/piece_0056B1D0.s.o(.rodata)
         . = 0x56b5e0 - 0x568f00;
-        build/src/game/movie/movie_157798.c.o(.rodata.cjt0)
+        build/src/game/movie/moviefunc.c.o(.rodata.cjt0)
         . = 0x56b778 - 0x568f00;
         build/asm/data/rodata/piece_0056B778.s.o(.rodata)
         . = 0x56b970 - 0x568f00;
