@@ -107,8 +107,8 @@ src/game/chr/ch_113FF8.c	src/game/chr/ch_physics.c	original	The cloth solver che
 src/game/chr/ch_116CB8.c	src/game/chr/ch_texture.c	original	The texture mapper and palette allocator share the OPM src/chr/ch_texture.c string at 0x553ce0.	high
 src/game/chr/ch_117D38.c	src/game/chr/ch_texture_anim.c	family	Ch_TextureSetAnim and Ch_TextureSetAnimTimer forward the selected image and playback rate to tex_anim for models with animation.	high
 src/game/chr/ch_120CF8.c	src/game/chr/map_id.c	original	Map event and effect checks at lines 518, 523, 552 and 557 use g_MapIdSource, src/id/map_id.c at OPM 0x554e68.	high
-src/game/chr/ch_150D70.c	src/game/chr/atel_cmd_chr_motion.c	descriptive	Atel_ChrPlayMotionByMode and Atel_ChrSetSequence coordinate motion playback, waits, bone attachment and offsets.	high
-src/game/chr/ch_152420.c	src/game/chr/atel_cmd_chr_model.c	descriptive	The 504e through 506c commands read character data and motion groups, hide model parts and set palette and image bases.	high
+src/game/chr/ch_150D70.c	src/game/chr/chevent_motion.c	descriptive	OPM chevent.ac lines 220–897 cover motion playback, waits, bone attachment and offsets in the character commands.	high
+src/game/chr/ch_152420.c	src/game/chr/chevent_model.c	descriptive	OPM chevent.ac lines 960–1396 cover model loading, hiding parts and setting palette and image bases.	high
 src/game/chr/chr_103C28.c	src/game/chr/ch_tim.c	original	Ch_TexInitFromTim passes g_ChrTexEmptyName to user_malloc, which resolves to src/chr/ch_tim.c at OPM 0x552488.	high
 src/game/chr/chr_106380.c	src/game/chr/ch_camera.c	family	Ch_SysSetCameraMatrix and Ch_SysSetScreenMatrix store the two matrices retrieved by the character renderer.	high
 src/game/chr/chr_10EA50.c	src/game/chr/ch_packet.c	family	Ch_CreateVu1Packet assembles each visible model's matrices, shadow tags and material commands for the MFIFO.	high
@@ -117,11 +117,11 @@ src/game/chr/chr_11EDA0.c	src/game/chr/sg_dump.c	descriptive	OPM prints matrices
 src/game/chr/chr_124058.c	src/game/chr/ch_normals.c	family	Apply_Envelope calls Sg_EnvelopeNormWeight8, Sg_EnvelopeNormWeight16 and sg_normalize to skin normals on VU0.	high
 src/game/chr/chr_14F3E0.c	src/game/chr/atel_cmd_screen.c	descriptive	Owns g_AtelNativeTableId4 and implements screen flash, fades, color filters and blur for scripts 4003 through 400d.	high
 src/game/chr/chr_150200.c	src/game/chr/atel_cmd_scene.c	descriptive	The 402e through 4039 script handlers change point light attenuation, camera follow, map alpha, wind and accumulation settings.	high
-src/game/chr/chr_150550.c	src/game/chr/atel_cmd_player.c	descriptive	Player control angle, fixed direction and diving commands lead into g_AtelNativeTableId5 and the first character motion commands.	medium
-src/game/chr/chr_1508A0.c	src/game/chr/atel_cmd_chr_body.c	descriptive	Scripts 5004 through 5011 change the actor's scale, push weight, ground following, body collision and visibility.	high
-src/game/chr/chr_152308.c	src/game/chr/atel_cmd_chr_actor.c	descriptive	Commands 504a through 504c select another actor by number for motion status, reset and speed, then 504d sets thickness globally.	medium
-src/game/chr/chr_1530D8.c	src/game/chr/atel_cmd_chr_mgrp.c	descriptive	The start, poll and result handlers for 5010 and 5001 load system and event motion groups.	high
-src/game/chr/chr_1531C8.c	src/game/chr/atel_cmd_chr_pose.c	descriptive	Commands 506d through 508e cover neck rotation and targets, mouth movement, texture animation, cloth and model shading.	medium
+src/game/chr/chr_150550.c	src/game/chr/chevent_player.c	descriptive	Player control and diving commands lead into g_AtelNativeTableId5 and the first chevent.ac check at line 66.	medium
+src/game/chr/chr_1508A0.c	src/game/chr/chevent_body.c	descriptive	OPM chevent.ac lines 86–201 include scale, push weight, ground following and collision controls.	high
+src/game/chr/chr_152308.c	src/game/chr/chevent_actor.c	descriptive	OPM chevent.ac lines 911–934 check another actor by number for motion status, reset and speed.	medium
+src/game/chr/chr_1530D8.c	src/game/chr/chevent_mgrp.c	descriptive	The motion group loaders for commands 5010 and 5001 use g_ChrEventLoadSystemStartFmt between two chevent.ac runs.	high
+src/game/chr/chr_1531C8.c	src/game/chr/chevent_pose.c	descriptive	OPM chevent.ac lines 1492–1817 include neck and mouth controls, cloth and shading.	medium
 src/game/chr/tex_anim_161968.c	src/game/chr/tex_anim_channel.c	family	Tail of tex_anim.c in tu_106, where TexAnim_ResetPos seeks a key image and tex_anim_no_set_new resets all 64 channels.	high
 src/game/main/sg_1000C8.c	src/game/main/sg_gs_stub.c	descriptive	The startup stub calls sceGsSetDefDBuff and sceGsSwapDBuff with zero arguments.	high
 src/game/main/sg_1041C8.c	src/game/main/sg_reg.c	descriptive	Sg_RegSetValue marks settings dirty and Sg_RegUpdate flushes the register block to VRAM.	high

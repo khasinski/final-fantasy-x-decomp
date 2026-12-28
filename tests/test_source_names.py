@@ -5,6 +5,8 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from tools.source_names import ROOT, active_names, build_evidence, lookup, names, renamed_units
+from tools.targets import REGISTRY, inputs
+from tools.verify_target import sections
 
 
 class SourceNames(unittest.TestCase):
@@ -70,3 +72,27 @@ class SourceNames(unittest.TestCase):
         self.assertEqual(build_evidence(units, 15, 25), "source:left, source:right")
         self.assertEqual(build_evidence(units, 20, 25), "source:right")
         self.assertEqual(build_evidence(units, 30, 40), "")
+
+    def test_build_inputs_use_current_paths(self):
+        config = ROOT / "config"
+        retired = re.compile("|".join(re.escape(o.stem) for o in active_names()), re.I)
+        paths = [config / n for n in ("units.txt", "SCES_504.90.yaml", "SCES_504.90.link.ld",
+                 "c_data.tsv", "c_rodata.json", "c_lit4.json", "cflags.txt", "rodata_layout.txt",
+                 "names_applied.tsv", "names_data.tsv", "names_map.tsv")]
+        for path in [*paths, *(config / "targets").glob("*.json")]:
+            match = retired.search(path.read_text())
+            if match:
+                self.fail(f"{path.name} still uses {match[0]}")
+
+    def test_original_names_in_retail_diagnostics(self):
+        files = [ROOT / inputs(key, REGISTRY[key])[0] for key in ("opm", "sep28")]
+        if not all(p.is_file() for p in files):
+            self.skipTest("requires magazine demo and September preview")
+        strings = set()
+        for path in files:
+            for value in sections(path.read_bytes())[".rodata"][1].split(b"\0"):
+                if value.endswith(b".c"):
+                    strings.add(value.rsplit(b"/", 1)[-1])
+        for _, new, row in names():
+            if row["basis"] == "original":
+                self.assertIn(new.name.encode(), strings)
