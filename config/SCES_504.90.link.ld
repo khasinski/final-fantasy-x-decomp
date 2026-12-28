@@ -1891,7 +1891,15 @@ SECTIONS
         build/src/game/menu/tk/tk_227C88.c.o(.data.legend17)
         ASSERT(. == ADDR(.data) + 0x6e498, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend17)");
         . = 0x36e998 - 0x300500;
-        build/build/cut/data.data_0036E998.s.o(.data)
+        build/src/game/atel/atel_12F740.c.o(.data.native_0221_values)
+        ASSERT(. == ADDR(.data) + 0x6ebd4, "Wrong size: build/src/game/atel/atel_12F740.c.o(.data.native_0221_values)");
+        . = 0x36f0d4 - 0x300500;
+        build/build/cut/data.data_0036F0D4.s.o(.data)
+        . = 0x36f0e0 - 0x300500;
+        build/src/game/atel/atel_12F740.c.o(.data.native_0222_values)
+        ASSERT(. == ADDR(.data) + 0x6ebe4, "Wrong size: build/src/game/atel/atel_12F740.c.o(.data.native_0222_values)");
+        . = 0x36f0e4 - 0x300500;
+        build/build/cut/data.data_0036F0E4.s.o(.data)
         . = 0x36f0f0 - 0x300500;
         build/src/game/menu/tk/tk_24B828.c.o(.data.item_order)
         ASSERT(. == ADDR(.data) + 0x6ecd2, "Wrong size: build/src/game/menu/tk/tk_24B828.c.o(.data.item_order)");
