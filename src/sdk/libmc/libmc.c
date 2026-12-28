@@ -705,3 +705,8 @@ void func_002E06A8_(s32 a, s32 b, s32 sema)
     EI();
 #endif
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The first memory card command creates the client semaphore on demand. */
+s32 g_SceMcSema PAL_DATA("mc_sema") = -1;
+#endif

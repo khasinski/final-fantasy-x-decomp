@@ -954,6 +954,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x73320, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.opus_callbacks)");
         . = 0x373820 - 0x300500;
         build/build/cut/data.data_00373820.s.o(.data)
+        . = 0x56638c - 0x300500;
+        build/src/sdk/libmc/libmc.c.o(.data.mc_sema)
+        ASSERT(. == ADDR(.data) + 0x265e90, "Wrong size: build/src/sdk/libmc/libmc.c.o(.data.mc_sema)");
+        . = 0x566390 - 0x300500;
+        build/build/cut/data.data_00566390.s.o(.data)
         . = 0x5663e0 - 0x300500;
         build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_callback_sema)
         ASSERT(. == ADDR(.data) + 0x265ee4, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_callback_sema)");
