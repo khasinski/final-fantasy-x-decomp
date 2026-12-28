@@ -50,6 +50,8 @@ game/menu/menu_250D00	.data.tk_help	0x326e28	0x20
 game/menu/tk/tk_250F68	.data.tk_hdd	0x326fd8	0x20
 game/sqs/decode	.data.atel13	0x327058	0x10
 game/sqs/decode	.data.sa_decode	0x327070	0xc
+game/abm/abm_25AEB0	.data.map_textures	0x3276c0	0x20
+game/abm/abm_25AEB0	.data.grid_textures	0x327780	0x4
 game/abm/ei_260A70	.data.start_nodes0	0x36e798	0x1c
 game/abm/ei_260A70	.data.start_nodes1	0x36e7f8	0x1c
 game/abm/ei_260A70	.data.start_nodes2	0x36e858	0x1c

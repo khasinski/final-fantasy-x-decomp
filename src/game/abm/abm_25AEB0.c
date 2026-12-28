@@ -2424,3 +2424,14 @@ void eiAbmDrawImmediate(void)
     }
     AbmapDrawPanels();
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The textures themselves remain in the disc split. */
+extern u8 D_0033A4B0[], D_0033A520[], D_0033A590[], D_0033A600[];
+extern u8 D_0033A670[], D_0033A6E0[], D_0033A750[], D_0033A7C0[], D_0033A830[];
+u8 *g_AbmapMapTexTable[8] __attribute__((section(".data.map_textures"))) = {
+    D_0033A4B0, D_0033A520, D_0033A590, D_0033A600,
+    D_0033A670, D_0033A6E0, D_0033A750, D_0033A7C0
+};
+u8 *g_AbmapGridTexTable[1] __attribute__((section(".data.grid_textures"))) = { D_0033A830 };
+#endif

@@ -796,6 +796,16 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x26b7c, "Wrong size: build/src/game/sqs/decode.c.o(.data.sa_decode)");
         . = 0x32707c - 0x300500;
         build/build/cut/data.data_0032707C.s.o(.data)
+        . = 0x3276c0 - 0x300500;
+        build/src/game/abm/abm_25AEB0.c.o(.data.map_textures)
+        ASSERT(. == ADDR(.data) + 0x271e0, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.map_textures)");
+        . = 0x3276e0 - 0x300500;
+        build/build/cut/data.data_003276E0.s.o(.data)
+        . = 0x327780 - 0x300500;
+        build/src/game/abm/abm_25AEB0.c.o(.data.grid_textures)
+        ASSERT(. == ADDR(.data) + 0x27284, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.grid_textures)");
+        . = 0x327784 - 0x300500;
+        build/build/cut/data.data_00327784.s.o(.data)
         . = 0x36e798 - 0x300500;
         build/src/game/abm/ei_260A70.c.o(.data.start_nodes0)
         ASSERT(. == ADDR(.data) + 0x6e2b4, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes0)");
