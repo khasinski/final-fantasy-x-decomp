@@ -1,9 +1,11 @@
 """PAL mixed-table checks, including a lost entry absent from the catalogue."""
 from pathlib import Path
+import struct
 import unittest
 
 from tools import pointer_audit as audit
 from tools.pal_fields import fields
+from tools.shift_audit import moves
 
 
 class PointerAuditTest(unittest.TestCase):
@@ -44,6 +46,24 @@ class PointerAuditTest(unittest.TestCase):
         self.assertEqual(funcs[0x2f9240], ('InitThread', 0xd4))
         for base, count, step in ((0x30aa5c, 5, 16), (0x325918, 10, 28), (0x373728, 20, 4)):
             self.assertFalse(set(range(base, base + count*step, step)) - fields())
+
+    @unittest.skipUnless(Path('baserom/SCES_504.90').exists(), 'needs retail PAL')
+    def test_owner_tables_before_link(self):
+        # Exercise the actual owner masks even in a checkout with no shift build.
+        parts = audit.sections(Path('baserom/SCES_504.90').read_bytes())
+        ins = audit.instructions(parts['.text'])
+        funcs = audit.catalogue(Path('config/funcs.txt'))
+        owners = fields()
+        for section in ('.data', '.rodata'):
+            base, raw = parts[section]
+            words = {}
+            for i, (value,) in enumerate(struct.iter_unpack('<I', raw[:len(raw)//4*4])):
+                if moves(value):
+                    site = base + 4*i
+                    result = 'moved' if site in owners else 'stale'
+                    words[site] = (section, value, result)
+            for site, value, stride in audit.mixed(words, funcs, ins):
+                self.fail(f'Mixed {section} table at {site:#x} -> {value:#x}, stride {stride}')
 
     @unittest.skipUnless((audit.OUT / 'words.tsv').exists(), 'run make shift-pal for the full link')
     def test_real_growth_tables(self):
