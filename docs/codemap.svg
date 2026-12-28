@@ -5326,7 +5326,7 @@
 <rect x="799.93" y="653" width="3.36" height="13" fill="#22c55e"><title>op_et_astatus_effect_off | op | 0x29A6E0 (212 B) | C</title></rect>
 <rect x="803.36" y="653" width="1.33" height="13" fill="#22c55e"><title>op_et_astatus_effect_off_all | op | 0x29A7B8 (84 B) | C</title></rect>
 <rect x="804.75" y="653" width="2.41" height="13" fill="#22c55e"><title>op_get_chr_status_stone (+4 more) | op | 0x29A810 (152 B) | C</title></rect>
-<rect x="807.17" y="653" width="51.61" height="13" fill="#22c55e"><title>opu_test_data_read (+1 more) | op | 0x29A8A8 (3,252 B) | C | src/game/op/opu/opu_29A8A8.c</title></rect>
+<rect x="807.17" y="653" width="51.61" height="13" fill="#22c55e"><title>opu_test_data_read (+1 more) | op | 0x29A8A8 (3,252 B) | C | src/game/op/opu/opu_control.c</title></rect>
 <rect x="858.84" y="653" width="1.46" height="13" fill="#22c55e"><title>opus_chr_handle_count | op | 0x29B560 (92 B) | C</title></rect>
 <rect x="860.36" y="653" width="4.38" height="13" fill="#22c55e"><title>opd_target_handle_by_index (+1 more) | op | 0x29B5C0 (276 B) | C</title></rect>
 <rect x="864.80" y="653" width="4.76" height="13" fill="#22c55e"><title>func_0029B6D8 (+2 more) | op | 0x29B6D8 (300 B) | C</title></rect>
@@ -5345,7 +5345,7 @@
 <rect x="990.87" y="653" width="9.46" height="13" fill="#22c55e"><title>opu_sys (+1 more) | op | 0x29D5E0 (596 B) | C</title></rect>
 <rect x="1000.39" y="653" width="11.49" height="13" fill="#22c55e"><title>opu_signal (+2 more) | op | 0x29D838 (724 B) | C</title></rect>
 <rect x="1011.94" y="653" width="4.76" height="13" fill="#22c55e"><title>opus_camera_limit | op | 0x29DB10 (300 B) | C</title></rect>
-<rect x="1016.77" y="653" width="28.95" height="13" fill="#22c55e"><title>opu_f (+4 more) | op | 0x29DC40 (1,824 B) | C | src/game/op/opu/opu_29DC40.c</title></rect>
+<rect x="1016.77" y="653" width="28.95" height="13" fill="#22c55e"><title>opu_f (+4 more) | op | 0x29DC40 (1,824 B) | C | src/game/op/opu/opu_vector.c</title></rect>
 <rect x="1045.71" y="653" width="4.51" height="13" fill="#475569"><title>opu_v | op | 0x29E360 (284 B) | POLICY</title></rect>
 <rect x="1050.28" y="653" width="4.38" height="13" fill="#475569"><title>opu_v_256 | op | 0x29E480 (276 B) | POLICY</title></rect>
 <rect x="1054.72" y="653" width="5.27" height="13" fill="#475569"><title>opu_vr | op | 0x29E598 (332 B) | POLICY</title></rect>
@@ -5361,10 +5361,10 @@
 <rect x="122.25" y="668" width="11.36" height="13" fill="#22c55e"><title>opu_vran_etc (+1 more) | op | 0x2A0010 (716 B) | C</title></rect>
 <rect x="133.68" y="668" width="4.63" height="13" fill="#22c55e"><title>opu_v_2d | op | 0x2A02E0 (292 B) | C</title></rect>
 <rect x="138.38" y="668" width="8.32" height="13" fill="#22c55e"><title>opus_v_en_all (+1 more) | op | 0x2A0408 (524 B) | C</title></rect>
-<rect x="146.76" y="668" width="4.00" height="13" fill="#22c55e"><title>opus_ffxdeg_to_normaldeg (+3 more) | op | 0x2A0618 (252 B) | C | src/game/op/opu/opu_29DC40_2A0618.c</title></rect>
+<rect x="146.76" y="668" width="4.00" height="13" fill="#22c55e"><title>opus_ffxdeg_to_normaldeg (+3 more) | op | 0x2A0618 (252 B) | C | src/game/op/opu/opu_vector_chr.c</title></rect>
 <rect x="150.82" y="668" width="2.09" height="13" fill="#22c55e"><title>opus_set_chr_pos | op | 0x2A0718 (132 B) | C</title></rect>
 <rect x="152.98" y="668" width="1.97" height="13" fill="#22c55e"><title>opus_set_chr_dirf | op | 0x2A07A0 (124 B) | C</title></rect>
-<rect x="155.01" y="668" width="2.73" height="13" fill="#22c55e"><title>opus_osu_set | op | 0x2A0820 (172 B) | C | src/game/op/opu/opu_2A0820.c</title></rect>
+<rect x="155.01" y="668" width="2.73" height="13" fill="#22c55e"><title>opus_osu_set | op | 0x2A0820 (172 B) | C | src/game/op/opu/opu_unit.c</title></rect>
 <rect x="157.80" y="668" width="8.70" height="13" fill="#22c55e"><title>func_002A08D0 (+2 more) | op | 0x2A08D0 (548 B) | C</title></rect>
 <rect x="166.56" y="668" width="3.36" height="13" fill="#22c55e"><title>opu_unit_ex | op | 0x2A0AF8 (212 B) | C</title></rect>
 <rect x="169.99" y="668" width="2.09" height="13" fill="#22c55e"><title>opu_task | op | 0x2A0BD0 (132 B) | C</title></rect>
@@ -5391,7 +5391,7 @@
 <rect x="381.62" y="668" width="13.14" height="13" fill="#22c55e"><title>op_hsv_to_rgba (+1 more) | op | 0x2A3FE8 (828 B) | C</title></rect>
 <rect x="394.82" y="668" width="1.33" height="13" fill="#22c55e"><title>opus_all_clut_dispose | op | 0x2A4328 (84 B) | C</title></rect>
 <rect x="396.22" y="668" width="1.33" height="13" fill="#22c55e"><title>opu_local_link | op | 0x2A4380 (84 B) | C</title></rect>
-<rect x="397.62" y="668" width="10.73" height="13" fill="#22c55e"><title>opu_world (+1 more) | op | 0x2A43D8 (676 B) | C | src/game/op/opu/opu_2A43D8.c</title></rect>
+<rect x="397.62" y="668" width="10.73" height="13" fill="#22c55e"><title>opu_world (+1 more) | op | 0x2A43D8 (676 B) | C | src/game/op/opu/opu_model.c</title></rect>
 <rect x="408.41" y="668" width="31.17" height="13" fill="#22c55e"><title>opu_matrix_etc (+4 more) | op | 0x2A4680 (1,964 B) | C</title></rect>
 <rect x="439.64" y="668" width="6.67" height="13" fill="#22c55e"><title>opus_md_tex0_reset_multi (+1 more) | op | 0x2A4E30 (420 B) | C</title></rect>
 <rect x="446.37" y="668" width="6.28" height="13" fill="#22c55e"><title>opu_part_init | op | 0x2A4FD8 (396 B) | C</title></rect>
@@ -5406,7 +5406,7 @@
 <rect x="569.51" y="668" width="1.08" height="13" fill="#22c55e"><title>opus_chara_matrix_jack | op | 0x2A6E28 (68 B) | C</title></rect>
 <rect x="570.65" y="668" width="1.08" height="13" fill="#22c55e"><title>opus_chara_matrix_jack_free | op | 0x2A6E70 (68 B) | C</title></rect>
 <rect x="571.79" y="668" width="4.82" height="13" fill="#22c55e"><title>opus_rt_m_chara | op | 0x2A6EB8 (304 B) | C</title></rect>
-<rect x="576.62" y="668" width="5.40" height="13" fill="#22c55e"><title>op_mdc_size_get_main (+1 more) | op | 0x2A6FE8 (340 B) | C | src/game/op/opu/opu_2A6FE8.c</title></rect>
+<rect x="576.62" y="668" width="5.40" height="13" fill="#22c55e"><title>op_mdc_size_get_main (+1 more) | op | 0x2A6FE8 (340 B) | C | src/game/op/opu/opu_battle.c</title></rect>
 <rect x="582.08" y="668" width="11.62" height="13" fill="#22c55e"><title>op_mdc_all_make_main (+4 more) | op | 0x2A7140 (732 B) | C</title></rect>
 <rect x="593.76" y="668" width="6.28" height="13" fill="#22c55e"><title>op_mdc_mem_transfer_cue (+1 more) | op | 0x2A7420 (396 B) | C</title></rect>
 <rect x="600.11" y="668" width="0.83" height="13" fill="#22c55e"><title>op_mdc_mem_transfer_cue_free_all | op | 0x2A75B0 (52 B) | C</title></rect>

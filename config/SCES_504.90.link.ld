@@ -337,13 +337,13 @@ SECTIONS
         build/src/game/op/op_main.c.o(.text)
         build/src/game/op/opus.c.o(.text)
         build/src/game/op/op_effect.c.o(.text)
-        build/src/game/op/opu/opu_29A8A8.c.o(.text)
-        build/src/game/op/opu/opu_29DC40.c.o(.text)
-        build/src/game/op/opu/opu_29DC40_2A0618.c.o(.text)
-        build/src/game/op/opu/opu_2A0820.c.o(.text)
+        build/src/game/op/opu/opu_control.c.o(.text)
+        build/src/game/op/opu/opu_vector.c.o(.text)
+        build/src/game/op/opu/opu_vector_chr.c.o(.text)
+        build/src/game/op/opu/opu_unit.c.o(.text)
         build/src/game/op/opu_color.c.o(.text)
-        build/src/game/op/opu/opu_2A43D8.c.o(.text)
-        build/src/game/op/opu/opu_2A6FE8.c.o(.text)
+        build/src/game/op/opu/opu_model.c.o(.text)
+        build/src/game/op/opu/opu_battle.c.o(.text)
         build/src/game/op/opp_anim.c.o(.text)
         build/src/game/op/opp_anim_vector.c.o(.text)
         build/src/game/op/opp_anim_cmd.c.o(.text)
@@ -2784,29 +2784,29 @@ SECTIONS
         build/src/game/op/op_effect.c.o(.data.op_map_checks)
         ASSERT(. == ADDR(.data) + 0x730b0, "Wrong size: build/src/game/op/op_effect.c.o(.data.op_map_checks)");
         . = 0x3735b0 - 0x300500;
-        build/src/game/op/opu/opu_29DC40.c.o(.data.op_vector_offsets)
-        ASSERT(. == ADDR(.data) + 0x730bc, "Wrong size: build/src/game/op/opu/opu_29DC40.c.o(.data.op_vector_offsets)");
+        build/src/game/op/opu/opu_vector.c.o(.data.op_vector_offsets)
+        ASSERT(. == ADDR(.data) + 0x730bc, "Wrong size: build/src/game/op/opu/opu_vector.c.o(.data.op_vector_offsets)");
         . = 0x3735bc - 0x300500;
         build/build/cut/data.data_003735BC.s.o(.data)
         . = 0x3735c0 - 0x300500;
         D_003735C0 = . + 0x0;
-        build/src/game/op/opu/opu_29DC40.c.o(.data.op_vector_scale)
-        ASSERT(. == ADDR(.data) + 0x73120, "Wrong size: build/src/game/op/opu/opu_29DC40.c.o(.data.op_vector_scale)");
+        build/src/game/op/opu/opu_vector.c.o(.data.op_vector_scale)
+        ASSERT(. == ADDR(.data) + 0x73120, "Wrong size: build/src/game/op/opu/opu_vector.c.o(.data.op_vector_scale)");
         . = 0x373620 - 0x300500;
         D_00373620 = . + 0x0;
-        build/src/game/op/opu/opu_29DC40.c.o(.data.op_vector_scale256)
-        ASSERT(. == ADDR(.data) + 0x73180, "Wrong size: build/src/game/op/opu/opu_29DC40.c.o(.data.op_vector_scale256)");
+        build/src/game/op/opu/opu_vector.c.o(.data.op_vector_scale256)
+        ASSERT(. == ADDR(.data) + 0x73180, "Wrong size: build/src/game/op/opu/opu_vector.c.o(.data.op_vector_scale256)");
         . = 0x373680 - 0x300500;
         build/src/game/op/opu_color.c.o(.data.op_texture_masks)
         ASSERT(. == ADDR(.data) + 0x73184, "Wrong size: build/src/game/op/opu_color.c.o(.data.op_texture_masks)");
         . = 0x373684 - 0x300500;
         build/build/cut/data.data_00373684.s.o(.data)
         . = 0x373688 - 0x300500;
-        build/src/game/op/opu/opu_2A43D8.c.o(.data.op_bone_axes)
-        ASSERT(. == ADDR(.data) + 0x731a0, "Wrong size: build/src/game/op/opu/opu_2A43D8.c.o(.data.op_bone_axes)");
+        build/src/game/op/opu/opu_model.c.o(.data.op_bone_axes)
+        ASSERT(. == ADDR(.data) + 0x731a0, "Wrong size: build/src/game/op/opu/opu_model.c.o(.data.op_bone_axes)");
         . = 0x3736a0 - 0x300500;
-        build/src/game/op/opu/opu_2A43D8.c.o(.data.op_motion_ids)
-        ASSERT(. == ADDR(.data) + 0x731b8, "Wrong size: build/src/game/op/opu/opu_2A43D8.c.o(.data.op_motion_ids)");
+        build/src/game/op/opu/opu_model.c.o(.data.op_motion_ids)
+        ASSERT(. == ADDR(.data) + 0x731b8, "Wrong size: build/src/game/op/opu/opu_model.c.o(.data.op_motion_ids)");
         . = 0x3736b8 - 0x300500;
         build/build/cut/data.data_003736B8.s.o(.data)
         . = 0x3736c0 - 0x300500;
@@ -2961,28 +2961,28 @@ SECTIONS
         . = 0x4f8610 - 0x300500;
         build/build/cut/data.data_004F8610.s.o(.data)
         . = 0x54b780 - 0x300500;
-        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_pos)
-        ASSERT(. == ADDR(.data) + 0x24b290, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_pos)");
+        build/src/game/op/opu/opu_control.c.o(.data.op_debug_pos)
+        ASSERT(. == ADDR(.data) + 0x24b290, "Wrong size: build/src/game/op/opu/opu_control.c.o(.data.op_debug_pos)");
         . = 0x54b790 - 0x300500;
-        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_dir)
-        ASSERT(. == ADDR(.data) + 0x24b2a0, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_dir)");
+        build/src/game/op/opu/opu_control.c.o(.data.op_debug_dir)
+        ASSERT(. == ADDR(.data) + 0x24b2a0, "Wrong size: build/src/game/op/opu/opu_control.c.o(.data.op_debug_dir)");
         . = 0x54b7a0 - 0x300500;
-        build/src/game/op/opu/opu_2A43D8.c.o(.data.op_camera_up)
-        ASSERT(. == ADDR(.data) + 0x24b2b0, "Wrong size: build/src/game/op/opu/opu_2A43D8.c.o(.data.op_camera_up)");
+        build/src/game/op/opu/opu_model.c.o(.data.op_camera_up)
+        ASSERT(. == ADDR(.data) + 0x24b2b0, "Wrong size: build/src/game/op/opu/opu_model.c.o(.data.op_camera_up)");
         . = 0x54b7b0 - 0x300500;
         build/build/cut/data.data_0054B7B0.s.o(.data)
         . = 0x54b7c0 - 0x300500;
-        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_target)
-        ASSERT(. == ADDR(.data) + 0x24b2d0, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_target)");
+        build/src/game/op/opu/opu_control.c.o(.data.op_debug_target)
+        ASSERT(. == ADDR(.data) + 0x24b2d0, "Wrong size: build/src/game/op/opu/opu_control.c.o(.data.op_debug_target)");
         . = 0x54b7d0 - 0x300500;
-        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_dist)
-        ASSERT(. == ADDR(.data) + 0x24b2d4, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_dist)");
+        build/src/game/op/opu/opu_control.c.o(.data.op_debug_dist)
+        ASSERT(. == ADDR(.data) + 0x24b2d4, "Wrong size: build/src/game/op/opu/opu_control.c.o(.data.op_debug_dist)");
         . = 0x54b7d4 - 0x300500;
-        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_height)
-        ASSERT(. == ADDR(.data) + 0x24b2d8, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_height)");
+        build/src/game/op/opu/opu_control.c.o(.data.op_debug_height)
+        ASSERT(. == ADDR(.data) + 0x24b2d8, "Wrong size: build/src/game/op/opu/opu_control.c.o(.data.op_debug_height)");
         . = 0x54b7d8 - 0x300500;
-        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_angle)
-        ASSERT(. == ADDR(.data) + 0x24b2dc, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_angle)");
+        build/src/game/op/opu/opu_control.c.o(.data.op_debug_angle)
+        ASSERT(. == ADDR(.data) + 0x24b2dc, "Wrong size: build/src/game/op/opu/opu_control.c.o(.data.op_debug_angle)");
         . = 0x54b7dc - 0x300500;
         build/build/cut/data.data_0054B7DC.s.o(.data)
         . = 0x54b7e0 - 0x300500;
@@ -4133,39 +4133,39 @@ SECTIONS
         . = 0x5744b0 - 0x568f00;
         build/build/cut/piece_005744A8_005744B0.s.o(.rodata)
         . = 0x575470 - 0x568f00;
-        build/src/game/op/opu/opu_29A8A8.c.o(.rodata.cjt0)
+        build/src/game/op/opu/opu_control.c.o(.rodata.cjt0)
         . = 0x5754a0 - 0x568f00;
-        build/src/game/op/opu/opu_29A8A8.c.o(.rodata.cjt1)
+        build/src/game/op/opu/opu_control.c.o(.rodata.cjt1)
         . = 0x5754d8 - 0x568f00;
         build/asm/data/rodata/piece_005754D8.s.o(.rodata)
         . = 0x575530 - 0x568f00;
-        build/src/game/op/opu/opu_29A8A8.c.o(.rodata.cjt2)
+        build/src/game/op/opu/opu_control.c.o(.rodata.cjt2)
         . = 0x575550 - 0x568f00;
-        build/src/game/op/opu/opu_29DC40.c.o(.rodata.cjt0)
+        build/src/game/op/opu/opu_vector.c.o(.rodata.cjt0)
         . = 0x575570 - 0x568f00;
-        build/src/game/op/opu/opu_29DC40.c.o(.rodata.cjt1)
+        build/src/game/op/opu/opu_vector.c.o(.rodata.cjt1)
         . = 0x575590 - 0x568f00;
-        build/src/game/op/opu/opu_29DC40.c.o(.rodata.cjt2)
+        build/src/game/op/opu/opu_vector.c.o(.rodata.cjt2)
         . = 0x5755b0 - 0x568f00;
-        build/src/game/op/opu/opu_29DC40.c.o(.rodata.cjt3)
+        build/src/game/op/opu/opu_vector.c.o(.rodata.cjt3)
         . = 0x5755d0 - 0x568f00;
-        build/src/game/op/opu/opu_2A0820.c.o(.rodata.cjt0)
+        build/src/game/op/opu/opu_unit.c.o(.rodata.cjt0)
         . = 0x5755e8 - 0x568f00;
         build/asm/data/rodata/piece_005755E8.s.o(.rodata)
         . = 0x575670 - 0x568f00;
-        build/src/game/op/opu/opu_2A43D8.c.o(.rodata.cjt0)
+        build/src/game/op/opu/opu_model.c.o(.rodata.cjt0)
         . = 0x5756a0 - 0x568f00;
         build/asm/data/rodata/piece_005756A0.s.o(.rodata)
         . = 0x575780 - 0x568f00;
-        build/src/game/op/opu/opu_2A6FE8.c.o(.rodata.cjt0)
+        build/src/game/op/opu/opu_battle.c.o(.rodata.cjt0)
         . = 0x5757a0 - 0x568f00;
-        build/src/game/op/opu/opu_2A6FE8.c.o(.rodata.cjt1)
+        build/src/game/op/opu/opu_battle.c.o(.rodata.cjt1)
         . = 0x5757f0 - 0x568f00;
         build/asm/data/rodata/piece_005757F0.s.o(.rodata)
         . = 0x575820 - 0x568f00;
-        build/src/game/op/opu/opu_2A6FE8.c.o(.rodata.cjt2)
+        build/src/game/op/opu/opu_battle.c.o(.rodata.cjt2)
         . = 0x575860 - 0x568f00;
-        build/src/game/op/opu/opu_2A6FE8.c.o(.rodata.cjt3)
+        build/src/game/op/opu/opu_battle.c.o(.rodata.cjt3)
         . = 0x575878 - 0x568f00;
         build/asm/data/rodata/piece_00575878.s.o(.rodata)
         . = 0x575a70 - 0x568f00;

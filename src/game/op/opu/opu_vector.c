@@ -333,11 +333,11 @@ u16 *opu_level(ScriptThread *th, u16 *pc)
 }
 
 #if VU0_ASM
-INCLUDE_HASM("game/op/opu/opu_29DC40", opu_v);
+INCLUDE_HASM("game/op/opu/opu_vector", opu_v);
 
-INCLUDE_HASM("game/op/opu/opu_29DC40", opu_v_256);
+INCLUDE_HASM("game/op/opu/opu_vector", opu_v_256);
 
-INCLUDE_HASM("game/op/opu/opu_29DC40", opu_vr);
+INCLUDE_HASM("game/op/opu/opu_vector", opu_vr);
 #else
 #include "../op_vector_c.h"
 
@@ -394,7 +394,7 @@ void opu_vran_256(void) {
 }
 
 #if VU0_ASM
-INCLUDE_HASM("game/op/opu/opu_29DC40", opu_vran);
+INCLUDE_HASM("game/op/opu/opu_vector", opu_vran);
 #else
 /* Adds random numbers to the selected components. Opcodes 0x12 to 0x17 select the vector. Each component has an operand
  * and a random factor of its own, -1..1. With flag 0x800 one operand and one factor serve all of them. (In that case

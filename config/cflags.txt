@@ -3,8 +3,8 @@ game/menu/to/to_text_packet -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/ffx_2DC580 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/ffx_2DCE38 -Btools/cc/ee-as-delay/ -Wa,-mips4 -malign-loops=2
 # Assemble compiler-emitted angle conversions without extra coprocessor move delays.
-game/op/opu/opu_29DC40_2A0618 -Btools/cc/ee-as-delay/ -Wa,-mips4
-jp:game/op/opu/opu_29DC40_2A0618 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/op/opu/opu_vector_chr -Btools/cc/ee-as-delay/ -Wa,-mips4
+jp:game/op/opu/opu_vector_chr -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 # Period assembler: fills the jr $ra delay slot of whole-function VU0/MMI inline-asm blocks (tools/vu0lift.py).
 game/rc/rcef_19FC00 -Btools/cc/ee-as-delay-r5900/
 game/op/opf_move -Btools/cc/ee-as-delay/
@@ -90,8 +90,8 @@ game/menu/to_entry_bar -Btools/cc/ee-as-delay-r5900/
 game/atel/atel_cmd_field -Btools/cc/ee-as-delay-r5900/
 sep28:game/atel/atel_event -Btools/cc/ee-as-delay-r5900/
 game/menu/to/to_btl_hud -Btools/cc/ee-as-delay-r5900/
-game/op/opu/opu_2A0820 -Btools/cc/ee-as-delay-r5900/
-jp:game/op/opu/opu_2A0820 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+game/op/opu/opu_unit -Btools/cc/ee-as-delay-r5900/
+jp:game/op/opu/opu_unit -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/op/op_ot_flash -Btools/cc/ee-as-delay/
 jp:game/op/op_ot_flash -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/chr/ch_anim -Wa,-G4
@@ -115,7 +115,7 @@ game/main/mem -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/yi/yi_187260 -Btools/cc/ee-as-delay-r5900/
 jp:game/yi/yi_187260 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 # Period assembler: fills empty jal delay slots (mtc1; jal; cvt.s.w) in opus_mdc_break_make_VitaSafe / opp_mimic.
-game/op/opu/opu_2A6FE8 -Btools/cc/ee-as-delay-r5900/
+game/op/opu/opu_battle -Btools/cc/ee-as-delay-r5900/
 # Period assembler: bnez; dsra32 delay slot in op_oef2_tex0_get.
 game/op/op_texture -Btools/cc/ee-as-delay/
 jp:game/op/op_texture -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
@@ -138,4 +138,4 @@ game/tk/demo_disc -G8
 # The JP kernel inlines interrupt control using R5900 delay slots.
 jp:sdk/libkernl/tty_2F9318 -Btools/cc/ee-as-delay-r5900/
 jp:sdk/libkernl/libkernl_2FAC88 -Btools/cc/ee-as-delay-r5900/
-jp:game/op/opu/opu_2A6FE8 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
+jp:game/op/opu/opu_battle -Btools/cc/ee-gcc2.9-991111-01/ee/bin/

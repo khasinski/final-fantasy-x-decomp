@@ -481,12 +481,12 @@ game/op/op_main	.data.op_user_name	0x3730f8	0x1c
 game/op/opus	.data	0x373118	0x430
 game/op/op_effect	.data.op_last_key	0x373554	0x4
 game/op/op_effect	.data.op_map_checks	0x373568	0x48
-game/op/opu/opu_29DC40	.data.op_vector_offsets	0x3735b0	0xc
-game/op/opu/opu_29DC40	.data.op_vector_scale	0x3735c0	0x60	D_003735C0=0
-game/op/opu/opu_29DC40	.data.op_vector_scale256	0x373620	0x60	D_00373620=0
+game/op/opu/opu_vector	.data.op_vector_offsets	0x3735b0	0xc
+game/op/opu/opu_vector	.data.op_vector_scale	0x3735c0	0x60	D_003735C0=0
+game/op/opu/opu_vector	.data.op_vector_scale256	0x373620	0x60	D_00373620=0
 game/op/opu_color	.data.op_texture_masks	0x373680	0x4
-game/op/opu/opu_2A43D8	.data.op_bone_axes	0x373688	0x18
-game/op/opu/opu_2A43D8	.data.op_motion_ids	0x3736a0	0x18
+game/op/opu/opu_model	.data.op_bone_axes	0x373688	0x18
+game/op/opu/opu_model	.data.op_motion_ids	0x3736a0	0x18
 game/op/opp_anim	.data.opp_draw	0x3736c0	0x4c
 game/op/opp_anim_cmd	.data.opp_channel_fields	0x373720	0x8
 game/op/opp_anim	.data.opp_anim	0x373728	0x68
@@ -524,13 +524,13 @@ game/op/op_md	.data.op_light_vec3	0x4f4370	0x10
 game/op/op_texture	.data.op_psm_sizes	0x4f45d0	0x30
 game/op/op_texture	.data.op_tim2_formats	0x4f4600	0x6
 game/op/opf_move	.data.op_sine	0x4f4610	0x4000	D_004F8000=0x39f0
-game/op/opu/opu_29A8A8	.data.op_debug_pos	0x54b780	0x10
-game/op/opu/opu_29A8A8	.data.op_debug_dir	0x54b790	0x10
-game/op/opu/opu_2A43D8	.data.op_camera_up	0x54b7a0	0x10
-game/op/opu/opu_29A8A8	.data.op_debug_target	0x54b7c0	0x10
-game/op/opu/opu_29A8A8	.data.op_debug_dist	0x54b7d0	0x4
-game/op/opu/opu_29A8A8	.data.op_debug_height	0x54b7d4	0x4
-game/op/opu/opu_29A8A8	.data.op_debug_angle	0x54b7d8	0x4
+game/op/opu/opu_control	.data.op_debug_pos	0x54b780	0x10
+game/op/opu/opu_control	.data.op_debug_dir	0x54b790	0x10
+game/op/opu/opu_model	.data.op_camera_up	0x54b7a0	0x10
+game/op/opu/opu_control	.data.op_debug_target	0x54b7c0	0x10
+game/op/opu/opu_control	.data.op_debug_dist	0x54b7d0	0x4
+game/op/opu/opu_control	.data.op_debug_height	0x54b7d4	0x4
+game/op/opu/opu_control	.data.op_debug_angle	0x54b7d8	0x4
 game/op/op_effect	.data.op_chr_status	0x54b7e0	0x1e00
 game/op/op_effect	.data.op_active_thread	0x54d5e0	0x4	D_0054D5E0=0
 game/op/op_effect	.data.op_pool_pointers	0x54d5e8	0x8	D_0054D5E8=0	D_0054D5EC=4	g_OpusOverlayPool=4

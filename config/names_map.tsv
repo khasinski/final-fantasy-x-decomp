@@ -8293,7 +8293,7 @@ func_002B19C8	opu_run_battle_host	ffxsym	agent-pc	high	pc@0x800a30 opu_main_host
 func_002B1A48	op_part_fp_init	ffxsym	agent-pc	high	pc@0x800700 heap cfg to manager, pppInitData
 func_002B1AB8	op_part_init	ffxsym	agent-pc	high	pc@0x800770 slot key lookup, pppStartPart
 func_002B1C50	op_part_run	switch	callgraph	high	sw@71003e0790 votes=2 struct=2 size=0.82 strs=0
-func_002B1CF0	op_part_callback4c_stub	ps2	agent-review	high	Empty (op_effect_run.c:190); its single reference in the ELF is word +0x4C of g_OpusCallbacks (0x3737EC, pool.f4C), in the group of the particle callbacks. The slot is called on a debug reload before effect.start (opu_29A8A8.c:222). The name states only the slot, form as op_effect_callback08_stub. Probable original name by table slot in the Switch symbols: op_part_reset (names_map.tsv:8295); this function resets nothing.
+func_002B1CF0	op_part_callback4c_stub	ps2	agent-review	high	Empty (op_effect_run.c:190); its single reference in the ELF is word +0x4C of g_OpusCallbacks (0x3737EC, pool.f4C), in the group of the particle callbacks. The slot is called on a debug reload before effect.start (opu_control.c:222). The name states only the slot, form as op_effect_callback08_stub. Probable original name by table slot in the Switch symbols: op_part_reset (names_map.tsv:8295); this function resets nothing.
 func_002B1CF8	opu_free_all_pobjects	ffxsym	agent-pc	high	pc@0x800970 frees every nonzero slot with pppAllFreePObject; was op_part_free_all (medium)
 func_002B1D88	op_part_free	ffxsym	agent-pc	high	pc@0x8009c0 frees particle slot of sub and clears key
 func_002B1E08	op_init_draw	ffxsym	agent-pc	high	pc@0x7ec410 calls ops_init_draw_work then ops_init_spr; caller op_init_ffx

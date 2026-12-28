@@ -331,13 +331,13 @@ game/particle/eiProg/ppp_291120	0x291120	0x2931b0	tu	tu_313	medium; ~ppp
 game/op/op_main	0x2931b0	0x294cd8	tu	tu_314	medium; ~op
 game/op/opus	0x294cd8	0x2967e8	tu	tu_315	medium; ~opus
 game/op/op_effect	0x2967e8	0x29a8a8	tu	tu_316	medium; ~op
-game/op/opu/opu_29A8A8	0x29a8a8	0x29dc40	tu	tu_317	low; ~opu
-game/op/opu/opu_29DC40	0x29dc40	0x2a0618	tu	tu_318	low; ~opu; split at 0x2a0618: flag split: 0x2A0618-0x2A0718 needs -Btools/cc/ee-as-delay/ -Wa,-mips4 (config/cflags.txt), func_0029FD20 does not
-game/op/opu/opu_29DC40_2A0618	0x2a0618	0x2a0820	tu	tu_318	low; ~opu; split at 0x2a0618: flag split: 0x2A0618-0x2A0718 needs -Btools/cc/ee-as-delay/ -Wa,-mips4 (config/cflags.txt), func_0029FD20 does not
-game/op/opu/opu_2A0820	0x2a0820	0x2a2220	tu	tu_319	medium; ~opu
+game/op/opu/opu_control	0x29a8a8	0x29dc40	tu	tu_317	low; ~opu
+game/op/opu/opu_vector	0x29dc40	0x2a0618	tu	tu_318	low; ~opu; split at 0x2a0618: flag split: 0x2A0618-0x2A0718 needs -Btools/cc/ee-as-delay/ -Wa,-mips4 (config/cflags.txt), func_0029FD20 does not
+game/op/opu/opu_vector_chr	0x2a0618	0x2a0820	tu	tu_318	low; ~opu; split at 0x2a0618: flag split: 0x2A0618-0x2A0718 needs -Btools/cc/ee-as-delay/ -Wa,-mips4 (config/cflags.txt), func_0029FD20 does not
+game/op/opu/opu_unit	0x2a0820	0x2a2220	tu	tu_319	medium; ~opu
 game/op/opu_color	0x2a2220	0x2a43d8	tu	tu_320	medium; ~opu_rgba_en
-game/op/opu/opu_2A43D8	0x2a43d8	0x2a6fe8	tu	tu_321	low; ~opu
-game/op/opu/opu_2A6FE8	0x2a6fe8	0x2ac750	tu	tu_322	low; ~op_mdc_size_get_main
+game/op/opu/opu_model	0x2a43d8	0x2a6fe8	tu	tu_321	low; ~opu
+game/op/opu/opu_battle	0x2a6fe8	0x2ac750	tu	tu_322	low; ~op_mdc_size_get_main
 game/op/opp_anim	0x2ac750	0x2ae320	tu	tu_323	low; ~opp
 game/op/opp_anim_vector	0x2ae320	0x2ae5f0	tu	tu_323	low; ~opp
 game/op/opp_anim_cmd	0x2ae5f0	0x2af1d0	tu	tu_323	low; ~opp
