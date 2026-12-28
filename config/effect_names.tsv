@@ -1,0 +1,587 @@
+effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
+0	09044	09044	09044	descriptive	No named command or confirmed use.	low	unknown	directory
+3	09047	09047	09047_cheer	descriptive	PAL Cheer.	high	command	directory
+4	09048	09048	09048_focus	descriptive	PAL Focus.	high	command	directory
+5	09049	09049	09049_reflex	descriptive	PAL Reflex.	high	command	directory
+6	09050	09050	09050_aim	descriptive	PAL Aim.	high	command	directory
+7	09051	09051	09051_luck	descriptive	PAL Luck.	high	command	directory
+8	09052	09052	09052_jinx	descriptive	PAL Jinx.	high	command	directory
+9	09053	09053	09053_lancet	descriptive	PAL Lancet, Soul Spring.	high	command	directory
+10	09054	09054	09054_haste	descriptive	PAL Haste, Hastega, Chocobo Feather, Chocobo Wing.	high	command	directory
+14	09058	09058	09058_slow	descriptive	PAL Slow, Slowga, Silver Hourglass, Gold Hourglass.	high	command	virtual
+18	09062	09062	09062_spare_change	descriptive	PAL Spare Change.	high	command	pilot
+19	09063	09063	09063_spare_change_underwater	descriptive	PAL Spare Change (underwater).	high	command	pilot
+20	09064	09064	09064_scan	descriptive	PAL Scan.	high	command	directory
+21	09065	09065	09065_power_break	descriptive	PAL Power Break.	high	command	directory
+22	09066	09066	09066_sleep_attack	descriptive	PAL Sleep Attack.	high	command	virtual
+23	09067	09067	09067_sleep_attack_underwater	descriptive	PAL Sleep Attack (underwater).	high	command	virtual
+24	09068	09068	09068_silence_attack	descriptive	PAL Silence Attack.	high	command	virtual
+25	09069	09069	09069_silence_attack_underwater	descriptive	PAL Silence Attack (underwater).	high	command	virtual
+26	09070	09070	09070_dark_attack	descriptive	PAL Dark Attack.	high	command	virtual
+27	09071	09071	09071_dark_attack_underwater	descriptive	PAL Dark Attack (underwater).	high	command	virtual
+28	09072	09072	09072_triple_foul	descriptive	PAL Triple Foul.	high	command	virtual
+29	09073	09073	09073_triple_foul_underwater	descriptive	PAL Triple Foul (underwater).	high	command	virtual
+30	09074	09074	09074_zombie_attack	descriptive	PAL Zombie Attack.	high	command	virtual
+31	09075	09075	09075_zombie_attack_underwater	descriptive	PAL Zombie Attack (underwater).	high	command	virtual
+32	09076	09076	09076_mana_distiller	descriptive	PAL Mana Distiller.	high	command	directory
+34	09078	09078	09078_sleep_buster	descriptive	PAL Sleep Buster, Command 93.	high	command	virtual
+35	09079	09079	09079_sleep_buster_underwater	descriptive	PAL Sleep Buster (underwater).	high	command	virtual
+36	09080	09080	09080_silence_buster	descriptive	PAL Silence Buster.	high	command	virtual
+37	09081	09081	09081_silence_buster_underwater	descriptive	PAL Silence Buster (underwater).	high	command	virtual
+38	09082	09082	09082_dark_buster	descriptive	PAL Dark Buster.	high	command	virtual
+39	09083	09083	09083_dark_buster_underwater	descriptive	PAL Dark Buster (underwater).	high	command	virtual
+40	09084	09084	09084_power_distiller	descriptive	PAL Power Distiller.	high	command	virtual
+42	09086	09086	09086	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+44	09088	09088	09088	descriptive	No named command or confirmed use.	low	unknown	directory
+45	09089	09089	09089	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+46	09090	09090	09090_speed_distiller	descriptive	PAL Speed Distiller.	high	command	directory
+48	09092	09092	09092	descriptive	Unverified visual note. No confirmed use.	low	unverified	virtual
+50	09094	09094	09094_ability_distiller	descriptive	PAL Ability Distiller.	high	command	virtual
+52	09096	09096	09096_threaten	descriptive	PAL Threaten.	high	command	directory
+53	09097	09097	09097_provoke	descriptive	PAL Provoke.	high	command	directory
+54	09098	09098	09098_entrust	descriptive	PAL Entrust.	high	command	directory
+55	09099	09099	09099_bribe	descriptive	PAL Bribe.	high	command	directory
+64	09108	09108	09108_threaten_underwater	descriptive	PAL Threaten (underwater).	high	command	directory
+65	09109	09109	09109_provoke_underwater	descriptive	PAL Provoke (underwater).	high	command	directory
+67	09111	09111	09111_bribe_underwater	descriptive	PAL Bribe (underwater).	high	command	directory
+69	09113	09113	09113_sonic_boom	descriptive	PAL Sonic Boom, Paean of the Heavens.	high	command	virtual
+70	09114	09114	09114_ixion_summon	descriptive	MsGetSummonMagicEffect, actor 10, first returned 70.	high	selector	directory
+71	09115	09115	09115_aerospark	descriptive	PAL Aerospark.	high	command	directory
+72	09116	09116	09116_breath	descriptive	PAL Breath.	high	command	directory
+73	09117	09117	09117_delay_buster	descriptive	PAL Delay Buster.	high	command	virtual
+74	09118	09118	09118_blizzard	descriptive	PAL Blizzard.	high	command	pilot
+76	09120	09120	09120_fire	descriptive	PAL Fire.	high	command	pilot
+77	09121	09121	09121_fire_underwater	descriptive	PAL Fire (underwater).	high	command	pilot
+78	09122	09122	09122_thunder	descriptive	PAL Thunder.	high	command	pilot
+79	09123	09123	09123_thunder_underwater	descriptive	PAL Thunder (underwater).	high	command	pilot
+80	09124	09124	09124_water	descriptive	PAL Water.	high	command	directory
+81	09125	09125	09125_water_underwater	descriptive	PAL Water (underwater).	high	command	directory
+82	09126	09126	09126_fira	descriptive	PAL Fira, Bomb Fragment, Multi-Fira, Command 182.	high	command	pilot
+83	09127	09127	09127_fira_underwater	descriptive	PAL Fira (underwater), Bomb Fragment (underwater).	high	command	pilot
+84	09128	09128	09128_blizzara	descriptive	PAL Blizzara, Antarctic Wind, Multi-Blizzara, Command 184.	high	command	directory
+85	09129	09129	09129_blizzara_underwater	descriptive	PAL Blizzara (underwater), Antarctic Wind (underwater).	high	command	directory
+86	09130	09130	09130_thundara	descriptive	PAL Thundara, Electro Marble, Multi-Thundara, Command 186.	high	command	directory
+87	09131	09131	09131_thundara_underwater	descriptive	PAL Thundara (underwater), Electro Marble (underwater).	high	command	virtual
+88	09132	09132	09132_watera	descriptive	PAL Watera, Fish Scale, Multi-Watera, Command 188.	high	command	directory
+89	09133	09133	09133_watera_underwater	descriptive	PAL Watera (underwater), Fish Scale (underwater).	high	command	directory
+90	09134	09134	09134_firaga	descriptive	PAL Firaga, Bomb Core.	high	command	directory
+91	09135	09135	09135_firaga_underwater	descriptive	PAL Firaga (underwater), Bomb Core (underwater).	high	command	directory
+92	09136	09136	09136_blizzaga	descriptive	PAL Blizzaga, Arctic Wind.	high	command	directory
+93	09137	09137	09137_blizzaga_underwater	descriptive	PAL Blizzaga (underwater), Arctic Wind (underwater).	high	command	directory
+94	09138	09138	09138_thundaga	descriptive	PAL Thundaga, Lightning Marble, Thundaja.	high	command	directory
+95	09139	09139	09139_thundaga_underwater	descriptive	PAL Thundaga (underwater), Lightning Marble (underwater), Thundaja (underwater).	high	command	directory
+96	09140	09140	09140_waterga	descriptive	PAL Waterga, Dragon Scale.	high	command	directory
+97	09141	09141	09141_waterga_underwater	descriptive	PAL Waterga (underwater), Dragon Scale (underwater).	high	command	directory
+98	09142	09142	09142_death	descriptive	PAL Death, Farplane Shadow.	high	command	directory
+100	09144	09144	09144_bio	descriptive	PAL Bio, Poison Fang, Biora.	high	command	pilot
+101	09145	09145	09145_bio_underwater	descriptive	PAL Bio (underwater), Poison Fang (underwater), Biora (underwater).	high	command	pilot
+102	09146	09146	09146_gravity	descriptive	PAL Demi, Nega Burst, Black Hole, Shadow Gem, Mega-Graviton.	high	command	directory
+103	09147	09147	09147_gravity_underwater	descriptive	PAL Demi (underwater), Nega Burst (underwater), Black Hole (underwater), Shadow Gem (underwater), Mega-Graviton (underwater).	high	command	directory
+104	09148	09148	09148_flare	descriptive	PAL Flare, Shining Gem.	high	command	directory
+105	09149	09149	09149_flare_underwater	descriptive	PAL Flare (underwater), Shining Gem (underwater).	high	command	directory
+106	09150	09150	09150_ultima	descriptive	PAL Ultima, Supreme Gem.	high	command	directory
+108	09152	09152	09152_cure	descriptive	PAL Pray, Cure, Potion.	high	command	pilot
+110	09154	09154	09154_cura	descriptive	PAL Cura, Hi-Potion, Auto-Potion.	high	command	directory
+112	09156	09156	09156_curaga	descriptive	PAL Curaga, Ultra Potion, X-Potion, Mega-Potion, Al Bhed Potion, Healing Water.	high	command	directory
+114	09158	09158	09158_life	descriptive	PAL Life, Auto-Life, Phoenix Down.	high	command	directory
+115	09159	09159	09159_life_underwater	descriptive	PAL Life (underwater), Phoenix Down (underwater).	high	command	virtual
+116	09160	09160	09160_full_life	descriptive	PAL Full-Life, Mega Phoenix, Final Phoenix.	high	command	directory
+117	09161	09161	09161_full_life_underwater	descriptive	PAL Full-Life (underwater), Mega Phoenix (underwater), Final Phoenix (underwater).	high	command	directory
+118	09162	09162	09162_delay_buster_underwater	descriptive	PAL Delay Buster (underwater).	high	command	virtual
+119	09163	09163	09163_summon	descriptive	PAL Summon.	high	command	virtual
+120	09164	09164	09164_esuna	descriptive	PAL Esuna, Remedy.	high	command	directory
+121	09165	09165	09165_esuna_underwater	descriptive	PAL Esuna (underwater), Remedy (underwater).	high	command	directory
+122	09166	09166	09166_regen	descriptive	PAL Regen, Healing Spring.	high	command	virtual
+123	09167	09167	09167_regen_underwater	descriptive	PAL Regen (underwater), Healing Spring (underwater).	high	command	virtual
+124	09168	09168	09168_dispel	descriptive	PAL Dispel, Purifying Salt, Mimic2.	high	command	directory
+125	09169	09169	09169_dispel_underwater	descriptive	PAL Dispel (underwater), Purifying Salt (underwater), Mimic3.	high	command	directory
+126	09170	09170	09170_shell	descriptive	PAL Shell, Lunar Curtain, Mimic4.	high	command	directory
+127	09171	09171	09171_shell_underwater	descriptive	PAL Shell (underwater), Lunar Curtain (underwater).	high	command	directory
+128	09172	09172	09172_protect	descriptive	PAL Protect, Light Curtain.	high	command	directory
+130	09174	09174	09174_reflect	descriptive	PAL Reflect, Star Curtain.	high	command	virtual
+131	09175	09175	09175_reflect_underwater	descriptive	PAL Reflect (underwater), Star Curtain (underwater).	high	command	virtual
+132	09176	09176	09176_drain	descriptive	PAL Drain, Stamina Spring, Absorb, Mortibsorption.	high	command	directory
+133	09177	09177	09177_drain_underwater	descriptive	PAL Drain (underwater), Stamina Spring (underwater).	high	command	directory
+134	09178	09178	09178_osmose	descriptive	PAL Osmose, Mana Spring.	high	command	directory
+135	09179	09179	09179_osmose_underwater	descriptive	PAL Osmose (underwater), Mana Spring (underwater).	high	command	virtual
+136	09180	09180	09180_nul_frost	descriptive	PAL NulFrost.	high	command	virtual
+137	09181	09181	09181_nul_frost_underwater	descriptive	PAL NulFrost (underwater).	high	command	virtual
+138	09182	09182	09182_nul_blaze	descriptive	PAL NulBlaze.	high	command	virtual
+139	09183	09183	09183_nul_blaze_underwater	descriptive	PAL NulBlaze (underwater).	high	command	virtual
+140	09184	09184	09184_nul_shock	descriptive	PAL NulShock.	high	command	virtual
+141	09185	09185	09185_nul_shock_underwater	descriptive	PAL NulShock (underwater).	high	command	virtual
+142	09186	09186	09186_nul_tide	descriptive	PAL NulTide.	high	command	virtual
+143	09187	09187	09187_nul_tide_underwater	descriptive	PAL NulTide (underwater).	high	command	virtual
+144	09188	09188	09188_auto_life	descriptive	PAL Auto-Life.	high	command	directory
+146	09190	09190	09190_holy	descriptive	PAL Holy, Blessed Gem.	high	command	directory
+148	09192	09192	09192_valefor_summon	descriptive	MsGetSummonMagicEffect, actor 8, first returned 148.	high	selector	pilot
+149	09193	09193	09193_sonic_wings	descriptive	PAL Sonic Wings.	high	command	pilot
+150	09194	09194	09194_energy_ray	descriptive	PAL Energy Ray.	high	command	directory
+151	09195	09195	09195_energy_blast	descriptive	PAL Energy Blast.	high	command	virtual
+152	09196	09196	09196_anima_summon	descriptive	MsGetSummonMagicEffect, actor 13, first returned 152.	high	selector	directory
+153	09197	09197	09197_pain	descriptive	PAL Pain.	high	command	directory
+154	09198	09198	09198_oblivion	descriptive	PAL Oblivion.	high	command	directory
+155	09199	09199	09199_thors_hammer	descriptive	PAL Thor's Hammer.	high	command	directory
+157	09201	09201	09201_delay_attack	descriptive	PAL Delay Attack.	high	command	virtual
+158	09202	09202	09202_delay_attack_underwater	descriptive	PAL Delay Attack (underwater).	high	command	virtual
+159	09203	09203	09203_ixion_dismiss	descriptive	MsGetSummonMagicEffect, actor 10, dismiss returned 159.	high	selector	directory
+160	09204	09204	09204_ixion_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 10, death returned 160.	high	command+selector	virtual
+161	09205	09205	09205_ifrit_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 9, death returned 161.	high	command+selector	virtual
+162	09206	09206	09206_shiva_summon	descriptive	MsGetSummonMagicEffect, actor 11, first returned 162.	high	selector	directory
+163	09207	09207	09207_heavenly_strike	descriptive	PAL Heavenly Strike.	high	command	directory
+164	09208	09208	09208_thors_hammer	descriptive	PAL Thor's Hammer.	high	command	directory
+165	09209	09209	09209_diamond_dust	descriptive	PAL Diamond Dust.	high	command	directory
+166	09210	09210	09210_shiva_dismiss	descriptive	MsGetSummonMagicEffect, actor 11, dismiss returned 166.	high	selector	directory
+167	09211	09211	09211_shiva_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 11, death returned 167.	high	command+selector	virtual
+168	09212	09212	09212_bahamut_summon	descriptive	MsGetSummonMagicEffect, actor 12, first returned 168.	high	selector	directory
+169	09213	09213	09213_impulse	descriptive	PAL Impulse.	high	command	virtual
+170	09214	09214	09214_mega_flare	descriptive	PAL Mega Flare.	high	command	directory
+171	09215	09215	09215_breath	descriptive	PAL Breath.	high	command	directory
+172	09216	09216	09216_breath	descriptive	PAL Breath.	high	command	directory
+173	09217	09217	09217_breath	descriptive	PAL Breath.	high	command	directory
+174	09218	09218	09218_breath	descriptive	PAL Breath, Nothing.	high	command	directory
+175	09219	09219	09219_white_wind	descriptive	PAL White Wind.	high	command	virtual
+176	09220	09220	09220_gaze	descriptive	PAL Gaze, Black Stare.	high	command	directory
+177	09221	09221	09221_sonic_wave	descriptive	PAL Ultrasonics, Shockwave.	high	command	directory
+178	09222	09222	09222_seed_cannon	descriptive	PAL Seed Cannon.	high	command	directory
+179	09223	09223	09223_seed_burst	descriptive	PAL Seed Burst.	high	command	directory
+180	09224	09224	09224_water_spurt	descriptive	PAL Water Spurt.	high	command	pilot
+182	09226	09226	09226_sonic_boom	descriptive	PAL Sonic Boom.	high	command	directory
+183	09227	09227	09227_swallow	descriptive	PAL Swallow.	high	command	directory
+184	09228	09228	09228_regurgitate	descriptive	PAL Regurgitate.	high	command	directory
+185	09229	09229	09229_earthquake	descriptive	PAL Earthquake.	high	command	directory
+186	09230	09230	09230_blast_punch	descriptive	PAL Blast Punch.	high	command	directory
+187	09231	09231	09231_rifle	descriptive	PAL Rifle.	high	command	directory
+188	09232	09232	09232_doom	descriptive	PAL Doom.	high	command	directory
+189	09233	09233	09233_sonic_wave	descriptive	PAL Sonic Wave.	high	command	directory
+190	09234	09234	09234_maelstrom	descriptive	PAL Maelstrom.	high	command	virtual
+191	09235	09235	09235_flame_ball	descriptive	PAL Flame Ball, Salvo.	high	command	directory
+193	09237	09237	09237_bad_breath	descriptive	PAL Bad Breath, Putrid Breath.	high	command	pilot
+194	09238	09238	09238_gastric_juice	descriptive	PAL Gastric Juice, Mega Gastric Juice.	high	command	directory
+195	09239	09239	09239_projectile_barrage	descriptive	PAL Full-Auto, Gastric Juice Blast.	high	command	directory
+196	09240	09240	09240_berserk_underwater	descriptive	PAL Berserk (underwater).	high	command	directory
+197	09241	09241	09241	descriptive	No named command or confirmed use.	low	unknown	directory
+198	09242	09242	09242_self_destruct	descriptive	PAL Self-Destruct.	high	command	directory
+199	09243	09243	09243_gnaw	descriptive	PAL GNAW.	high	command	directory
+200	09244	09244	09244_blades	descriptive	PAL Blades, Blade Shower.	high	command	directory
+201	09245	09245	09245_heave	descriptive	PAL Heave, Pop Fly.	high	command	directory
+202	09246	09246	09246_tail	descriptive	PAL Tail.	high	command	directory
+203	09247	09247	09247_meteor	descriptive	PAL Meteor.	high	command	directory
+205	09249	09249	09249	descriptive	No named command or confirmed use.	low	unknown	directory
+206	09250	09250	09250	descriptive	No named command or confirmed use.	low	unknown	directory
+207	09251	09251	09251_electrocute	descriptive	PAL Electrocute.	high	command	directory
+208	09252	09252	09252_besaid_first_summoning	descriptive	Observed event 83, map 75, actor 29. Between the cloister and the village celebration, during the first aeon reveal.	medium	event	virtual
+217	09261	09261	09261_ether	descriptive	PAL Ether.	high	command	directory
+219	09263	09263	09263_turbo_ether	descriptive	PAL Turbo Ether.	high	command	virtual
+221	09265	09265	09265_elixir	descriptive	PAL Elixir, Megalixir, Super Elixir, Final Elixir.	high	command	directory
+229	09273	09273	09273_antidote	descriptive	PAL Antidote.	high	command	directory
+231	09275	09275	09275_soft	descriptive	PAL Soft.	high	command	directory
+233	09277	09277	09277_eye_drops	descriptive	PAL Eye Drops.	high	command	directory
+235	09279	09279	09279_echo_screen	descriptive	PAL Echo Screen, Magic re-enabled.	high	command	virtual
+236	09280	09280	09280_echo_screen_underwater	descriptive	PAL Echo Screen (underwater).	high	command	virtual
+237	09281	09281	09281_holy_water	descriptive	PAL Holy Water.	high	command	virtual
+238	09282	09282	09282_holy_water_underwater	descriptive	PAL Holy Water (underwater).	high	command	virtual
+241	09285	09285	09285_grenade	descriptive	PAL Grenade, Frag Grenade, Pineapple, Potato Masher, Cluster Bomb, Tallboy, and 4 more.	high	command	directory
+242	09286	09286	09286_grenade_underwater	descriptive	PAL Grenade (underwater), Frag Grenade (underwater), Pineapple (underwater), Potato Masher (underwater), Cluster Bomb (underwater), Tallboy (underwater), and 4 more.	high	command	directory
+243	09287	09287	09287_bash	descriptive	PAL Bash, Nautilus Charge.	high	command	directory
+244	09288	09288	09288_appear	descriptive	PAL Appear.	high	command	directory
+245	09289	09289	09289_toxic_cloud	descriptive	PAL Toxic Cloud, Sigh.	high	command	directory
+246	09290	09290	09290_toxic_spray	descriptive	PAL Toxic Spray, Venom.	high	command	directory
+247	09291	09291	09291_hundred_thorns	descriptive	PAL Hundred Thorns, Staccato.	high	command	directory
+248	09292	09292	09292_transform	descriptive	PAL Transform.	high	command	directory
+249	09293	09293	09293_death	descriptive	PAL Death.	high	command	directory
+250	09294	09294	09294_thwack	descriptive	PAL Thwack.	high	command	directory
+251	09295	09295	09295_thwack	descriptive	PAL Thwack.	high	command	directory
+252	09296	09296	09296_death	descriptive	PAL Death.	high	command	directory
+253	09297	09297	09297_death	descriptive	PAL Death.	high	command	directory
+255	09299	09299	09299	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+256	09300	09300	09300_mimic1	descriptive	PAL Mimic1.	high	command	virtual
+257	09301	09301	09301_death	descriptive	PAL Death.	high	command	directory
+259	09303	09303	09303_out_of_breath_range	descriptive	PAL Out of breath range.	high	command	virtual
+260	09304	09304	09304_spines	descriptive	PAL Spines.	high	command	directory
+261	09305	09305	09305_poison_breath	descriptive	PAL Poison Breath.	high	command	virtual
+262	09306	09306	09306_swallow	descriptive	PAL Swallow.	high	command	directory
+263	09307	09307	09307_regurgitate	descriptive	PAL Regurgitate.	high	command	directory
+264	09308	09308	09308_photon_spray	descriptive	PAL Photon Spray.	high	command	virtual
+265	09309	09309	09309_eraser	descriptive	PAL Eraser, Stone Gaze.	high	command	virtual
+266	09310	09310	09310_blender	descriptive	PAL Blender.	high	command	directory
+267	09311	09311	09311_death	descriptive	PAL Death.	high	command	directory
+269	09313	09313	09313_gatling_gun	descriptive	PAL Gatling Gun.	high	command	directory
+270	09314	09314	09314_mana_beam	descriptive	PAL Mana Beam.	high	command	directory
+271	09315	09315	09315_karma	descriptive	PAL Karma.	high	command	directory
+272	09316	09316	09316_leaping_swing	descriptive	PAL Leaping Swing, Shinryudan.	high	command	directory
+273	09317	09317	09317_double_reaper	descriptive	PAL Double Reaper.	high	command	directory
+274	09318	09318	09318_stone_gaze	descriptive	PAL Stone Gaze, Cold Stare.	high	command	directory
+275	09319	09319	09319_voodoo	descriptive	PAL Voodoo.	high	command	directory
+276	09320	09320	09320_sonic_tail	descriptive	PAL Sonic Tail, Space-Time Vorpal.	high	command	directory
+277	09321	09321	09321_breath	descriptive	PAL Breath.	high	command	virtual
+278	09322	09322	09322_earthquake	descriptive	PAL Earthquake.	high	command	virtual
+279	09323	09323	09323_valefor_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 8, death returned 279.	high	command+selector	virtual
+280	09324	09324	09324_emblem	descriptive	PAL Emblem of Fate, Emblem of the Cosmos.	high	command	virtual
+281	09325	09325	09325_core_energy	descriptive	PAL Core Energy, Ethereal Cannon.	high	command	virtual
+282	09326	09326	09326_shimmering_rain	descriptive	PAL Shimmering Rain, Ultra Spark.	high	command	virtual
+283	09327	09327	09327_nova	descriptive	PAL Nova, Armageddon.	high	command	directory
+284	09328	09328	09328_blitzball_rush	descriptive	PAL Blitzball Rush.	high	command	directory
+285	09329	09329	09329_doze_ball	descriptive	PAL Doze Ball.	high	command	directory
+286	09330	09330	09330_blind_ball	descriptive	PAL Blind Ball.	high	command	virtual
+287	09331	09331	09331_mute_ball	descriptive	PAL Mute Ball.	high	command	virtual
+288	09332	09332	09332_crane	descriptive	PAL Crane.	high	command	directory
+289	09333	09333	09333_aqua_shooter	descriptive	PAL Aqua Shooter.	high	command	virtual
+290	09334	09334	09334_depth_charges	descriptive	PAL Depth Charges.	high	command	virtual
+291	09335	09335	09335	descriptive	No named command or confirmed use.	low	unknown	directory
+292	09336	09336	09336	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+293	09337	09337	09337	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+294	09338	09338	09338_death	descriptive	PAL Death.	high	command	virtual
+295	09339	09339	09339_venom	descriptive	PAL Contamination, Venom.	high	command	directory
+296	09340	09340	09340_stone_gaze	descriptive	PAL Stone Gaze.	high	command	virtual
+297	09341	09341	09341	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+298	09342	09342	09342_earthquake	descriptive	PAL Earthquake.	high	command	directory
+299	09343	09343	09343_ochu_dance	descriptive	PAL Ochu Dance.	high	command	directory
+300	09344	09344	09344_single	descriptive	PAL Single.	high	command	directory
+301	09345	09345	09345_all	descriptive	PAL All.	high	command	directory
+302	09346	09346	09346_anima_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 13, death returned 302.	high	command+selector	virtual
+303	09347	09347	09347_salvage_boss_fade	descriptive	Observed event 64, map 57, actor 20. Floating fade after the underwater battle.	medium	event	directory
+304	09348	09348	09348_ifrit_summon	descriptive	MsGetSummonMagicEffect, actor 9, first returned 304.	high	selector	directory
+305	09349	09349	09349_meteor_strike	descriptive	PAL Meteor Strike.	high	command	directory
+306	09350	09350	09350_energy_blast_variant	family	PAL payload identical to 09648. Forced runs damage the target and finish later than 09648. Story use unknown.	medium	alias	virtual
+307	09351	09351	09351_hellfire	descriptive	PAL Hellfire.	high	command	directory
+308	09352	09352	09352_ifrit_dismiss	descriptive	MsGetSummonMagicEffect, actor 9, dismiss returned 308.	high	selector	directory
+309	09353	09353	09353_valefor_dismiss	descriptive	MsGetSummonMagicEffect, actor 8, dismiss returned 309.	high	selector	virtual
+310	09354	09354	09354_anima_dismiss	descriptive	PAL Seymour dismisses Anima!. MsGetSummonMagicEffect, actor 13, dismiss returned 310.	high	command+selector	directory
+311	09355	09355	09355_self_destruct	descriptive	PAL Self-Destruct.	high	command	directory
+312	09356	09356	09356_thrust_kick	descriptive	PAL Thrust Kick.	high	command	directory
+313	09357	09357	09357_flamethrower	descriptive	PAL Flamethrower.	high	command	directory
+314	09358	09358	09358_convergence	descriptive	PAL Convergence, Mana Breath.	high	command	directory
+315	09359	09359	09359_photon_spray	descriptive	PAL Shining, Photon Spray.	high	command	virtual
+316	09360	09360	09360	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+317	09361	09361	09361_cross_cleave	descriptive	PAL Cross Cleave.	high	command	directory
+318	09362	09362	09362_death	descriptive	PAL Death.	high	command	directory
+319	09363	09363	09363_magic_break	descriptive	PAL Magic Break.	high	command	virtual
+320	09364	09364	09364_armor_break	descriptive	PAL Armor Break.	high	command	virtual
+321	09365	09365	09365_mental_break	descriptive	PAL Mental Break.	high	command	virtual
+323	09367	09367	09367_bahamut_dismiss	descriptive	MsGetSummonMagicEffect, actor 12, dismiss returned 323.	high	selector	virtual
+324	09368	09368	09368_bahamut_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 12, death returned 324.	high	command+selector	virtual
+325	09369	09369	09369_death	descriptive	PAL Death.	high	command	directory
+326	09370	09370	09370_power_break_underwater	descriptive	PAL Power Break (underwater).	high	command	virtual
+327	09371	09371	09371_magic_break_underwater	descriptive	PAL Magic Break (underwater).	high	command	virtual
+328	09372	09372	09372_armor_break_underwater	descriptive	PAL Armor Break (underwater).	high	command	virtual
+329	09373	09373	09373_mental_break_underwater	descriptive	PAL Mental Break (underwater).	high	command	virtual
+330	09374	09374	09374_fire	descriptive	PAL Fire.	high	command	directory
+332	09376	09376	09376_thunder	descriptive	PAL Thunder.	high	command	directory
+333	09377	09377	09377_water	descriptive	PAL Water.	high	command	directory
+334	09378	09378	09378_berserk	descriptive	PAL Berserk.	high	command	virtual
+335	09379	09379	09379_sleep	descriptive	PAL Lord Ochu falls asleep., Sleep.	high	command	directory
+336	09380	09380	09380_blind	descriptive	PAL Blind.	high	command	directory
+337	09381	09381	09381_confusion	descriptive	PAL Chaos, Shremedy, Confuse.	high	command	directory
+338	09382	09382	09382_curse	descriptive	PAL Pharaoh's Curse, Calamity, Curse.	high	command	directory
+339	09383	09383	09383_silence	descriptive	PAL Silence.	high	command	directory
+340	09384	09384	09384	descriptive	Unverified visual note. No confirmed use.	low	unverified	virtual
+341	09385	09385	09385	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+342	09386	09386	09386_elemental_shift	descriptive	PAL Elemental Shift.	high	command	directory
+343	09387	09387	09387_death	descriptive	PAL Death.	high	command	directory
+344	09388	09388	09388_death	descriptive	PAL Death.	high	command	virtual
+345	09389	09389	09389_photon_spray	descriptive	PAL Photon Spray.	high	command	virtual
+346	09390	09390	09390_attack	descriptive	PAL Attack.	high	command	virtual
+347	09391	09391	09391_drain_fury	descriptive	PAL Drain Fury.	high	command	directory
+348	09392	09392	09392_metamorphosis	descriptive	PAL Metamorphosis.	high	command	directory
+349	09393	09393	09393_hellbiter	descriptive	PAL Hellbiter.	high	command	directory
+350	09394	09394	09394_metamorphosis	descriptive	PAL Metamorphosis.	high	command	directory
+351	09395	09395	09395_mega_death	descriptive	PAL Mega Death.	high	command	directory
+352	09396	09396	09396_mind_blast	descriptive	PAL Mind Blast.	high	command	directory
+353	09397	09397	09397	descriptive	No named command or confirmed use.	low	unknown	directory
+354	09398	09398	09398_bulldoze	descriptive	PAL Bulldoze.	high	command	directory
+355	09399	09399	09399_guided_missiles	descriptive	PAL Guided Missiles.	high	command	virtual
+356	09400	09400	09400_needles	descriptive	PAL 1000 Needles, 10000 Needles.	high	command	directory
+357	09401	09401	09401_needles	descriptive	PAL 10000 Needles, 99999 Needles.	high	command	directory
+358	09402	09402	09402_poison_mist	descriptive	PAL Poison Mist.	high	command	virtual
+359	09403	09403	09403_body_splash	descriptive	PAL Body Splash.	high	command	directory
+360	09404	09404	09404_mortar	descriptive	PAL Mortar.	high	command	directory
+361	09405	09405	09405_munch	descriptive	PAL Munch, Chow Time.	high	command	directory
+362	09406	09406	09406_sleep_underwater	descriptive	PAL Lord Ochu falls asleep. (underwater), Sleep (underwater).	high	command	virtual
+363	09407	09407	09407_blind_underwater	descriptive	PAL Blind (underwater).	high	command	virtual
+364	09408	09408	09408_confusion_underwater	descriptive	PAL Chaos (underwater), Shremedy (underwater), Confuse (underwater).	high	command	virtual
+365	09409	09409	09409_curse_underwater	descriptive	PAL Pharaoh's Curse (underwater), Calamity (underwater), Curse (underwater).	high	command	directory
+366	09410	09410	09410_silence_underwater	descriptive	PAL Silence (underwater).	high	command	virtual
+367	09411	09411	09411_baaj_klikk_entry	descriptive	Observed event 63, map 34, actor 27. Footstep and spray callbacks before the Klikk battle.	high	event	pilot
+368	09412	09412	09412	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+369	09413	09413	09413	descriptive	No named command or confirmed use.	low	unknown	directory
+370	09414	09414	09414_baaj_sahagin	descriptive	Observed event 49, map 32, actor 27. Baaj sahagin.	medium	event	directory
+371	09415	09415	09415_baaj_dive_splashes	descriptive	Observed event 49, map 32, actor 27. Baaj dive splashes.	high	event	directory
+372	09416	09416	09416_besaid_splash	descriptive	Observed event 41, map 68, actor 6. Besaid splash.	high	event	directory
+374	09418	09418	09418_baaj_platform_collapse	descriptive	Observed event 49, map 32, actor 27. Debris before the dive and the first Baaj encounter.	high	event	pilot
+375	09419	09419	09419_baaj_escape	descriptive	Observed event 50, map 33, actor 6. Baaj escape.	high	event	directory
+376	09420	09420	09420_baaj_geosgaeno	descriptive	Observed event 49, map 32, actor 27. Baaj geosgaeno.	high	event	directory
+377	09421	09421	09421_pollen	descriptive	PAL Pollen, Goodnight.	high	command	directory
+378	09422	09422	09422_break	descriptive	PAL Break.	high	command	directory
+379	09423	09423	09423_banish	descriptive	PAL Banish.	high	command	directory
+380	09424	09424	09424_desperado	descriptive	PAL Desperado.	high	command	directory
+381	09425	09425	09425	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+382	09426	09426	09426_megiddo_flame	descriptive	PAL Megiddo Flame.	high	command	directory
+383	09427	09427	09427	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+384	09428	09428	09428_aqua_breath	descriptive	PAL Aqua Breath.	high	command	directory
+385	09429	09429	09429_rainbow	descriptive	PAL Rainbow, Photon Wings.	high	command	directory
+386	09430	09430	09430_requiem	descriptive	PAL Requiem.	high	command	virtual
+387	09431	09431	09431_total_annihilation	descriptive	PAL Total Annihilation.	high	command	directory
+388	09432	09432	09432	descriptive	No named command or confirmed use.	low	unknown	directory
+389	09433	09433	09433	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+390	09434	09434	09434_spiral_cut	descriptive	PAL Spiral Cut.	high	command	pilot
+391	09435	09435	09435_slice_and_dice	descriptive	PAL Slice & Dice.	high	command	directory
+392	09436	09436	09436_energy_rain	descriptive	PAL Energy Rain.	high	command	directory
+393	09437	09437	09437_blitz_ace	descriptive	PAL Blitz Ace.	high	command	directory
+394	09438	09438	09438_shooting_star	descriptive	PAL Shooting Star.	high	command	directory
+395	09439	09439	09439_dragon_fang	descriptive	PAL Dragon Fang.	high	command	directory
+396	09440	09440	09440_banishing_blade	descriptive	PAL Banishing Blade.	high	command	directory
+397	09441	09441	09441_tornado	descriptive	PAL Tornado.	high	command	directory
+398	09442	09442	09442	descriptive	No named command or confirmed use.	low	unknown	directory
+399	09443	09443	09443_panacea	descriptive	PAL Panacea, Ultra Cure.	high	command	directory
+400	09444	09444	09444_hot_spurs	descriptive	PAL Hot Spurs.	high	command	directory
+401	09445	09445	09445_eccentrick	descriptive	PAL Eccentrick.	high	command	directory
+402	09446	09446	09446_nul_all	descriptive	PAL NulAll, Mega NulAll, Hyper NulAll, Ultra NulAll, Tetra Elemental.	high	command	directory
+404	09448	09448	09448_freedom	descriptive	PAL Freedom, Freedom X, Twin Stars, Three Stars.	high	command	directory
+405	09449	09449	09449_fixed_damage	descriptive	PAL Quartet of 9, Trio of 9999.	high	command	virtual
+411	09455	09455	09455_fira_fury	descriptive	PAL Fira Fury.	high	command	directory
+412	09456	09456	09456_thundara_fury	descriptive	PAL Thundara Fury.	high	command	directory
+413	09457	09457	09457_blizzara_fury	descriptive	PAL Blizzara Fury.	high	command	directory
+414	09458	09458	09458_watera_fury	descriptive	PAL Watera Fury.	high	command	directory
+415	09459	09459	09459_fire_breath	descriptive	PAL Fire Breath.	high	command	directory
+416	09460	09460	09460_bad_breath	descriptive	PAL Bad Breath.	high	command	directory
+417	09461	09461	09461_stone_breath	descriptive	PAL Stone Breath.	high	command	directory
+418	09462	09462	09462_white_wind	descriptive	PAL White Wind.	high	command	virtual
+419	09463	09463	09463_self_destruct	descriptive	PAL Self-Destruct.	high	command	directory
+420	09464	09464	09464_seed_cannon	descriptive	PAL Seed Cannon.	high	command	directory
+421	09465	09465	09465_aqua_breath	descriptive	PAL Aqua Breath.	high	command	directory
+422	09466	09466	09466_nova	descriptive	PAL Nova.	high	command	directory
+424	09468	09468	09468_sunburst	descriptive	PAL Sunburst, Dark Matter.	high	command	directory
+425	09469	09469	09469_firaga_fury	descriptive	PAL Firaga Fury.	high	command	directory
+426	09470	09470	09470_vitality	descriptive	PAL Vitality, Mega Vitality, Hyper Vitality, Stamina Tablet, Stamina Tonic.	high	command	directory
+427	09471	09471	09471_mana	descriptive	PAL Mana, Mega Mana, Hyper Mana, Mana Tablet, Mana Tonic.	high	command	virtual
+428	09472	09472	09472_hero_drink	descriptive	PAL Hero Drink, Miracle Drink.	high	command	directory
+429	09473	09473	09473_death	descriptive	PAL Death.	high	command	directory
+430	09474	09474	09474_yojimbo_summon	descriptive	MsGetSummonMagicEffect, actor 14, first returned 430.	high	selector	directory
+431	09475	09475	09475_kozuka	descriptive	PAL Kozuka.	high	command	directory
+432	09476	09476	09476_wakizashi	descriptive	PAL Wakizashi.	high	command	directory
+434	09478	09478	09478_zanmato	descriptive	PAL Zanmato.	high	command	directory
+435	09479	09479	09479_yojimbo_dismiss	descriptive	MsGetSummonMagicEffect, actor 14, dismiss returned 435.	high	selector	directory
+436	09480	09480	09480_yojimbo_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 14, death returned 436.	high	command+selector	virtual
+437	09481	09481	09481_die	descriptive	PAL Die.	high	command	virtual
+438	09482	09482	09482_die	descriptive	PAL Die.	high	command	virtual
+439	09483	09483	09483_thundaga_fury	descriptive	PAL Thundaga Fury.	high	command	directory
+440	09484	09484	09484_blizzaga_fury	descriptive	PAL Blizzaga Fury.	high	command	directory
+441	09485	09485	09485_waterga_fury	descriptive	PAL Waterga Fury.	high	command	directory
+442	09486	09486	09486_demi_fury	descriptive	PAL Demi Fury.	high	command	directory
+443	09487	09487	09487_death_fury	descriptive	PAL Death Fury.	high	command	directory
+444	09488	09488	09488_flare_fury	descriptive	PAL Flare Fury.	high	command	directory
+445	09489	09489	09489_ultima_fury	descriptive	PAL Ultima Fury.	high	command	directory
+446	09490	09490	09490_power_shot	descriptive	PAL Power Shot.	high	command	directory
+447	09491	09491	09491_spiral_cut_underwater	descriptive	PAL Spiral Cut (underwater).	high	command	directory
+448	09492	09492	09492_slice_and_dice_underwater	descriptive	PAL Slice & Dice (underwater).	high	command	directory
+449	09493	09493	09493_energy_rain_underwater	descriptive	PAL Energy Rain (underwater).	high	command	directory
+450	09494	09494	09494_blitz_ace_underwater	descriptive	PAL Blitz Ace (underwater).	high	command	directory
+459	09503	09503	09503_panacea_underwater	descriptive	PAL Panacea (underwater), Ultra Cure (underwater).	high	command	directory
+469	09513	09513	09513_gravija	descriptive	PAL Gravija.	high	command	directory
+470	09514	09514	09514_negation	descriptive	PAL Negation.	high	command	directory
+472	09516	09516	09516_shell_entry	descriptive	PAL Enters shell.	high	command	directory
+473	09517	09517	09517_giga_graviton	descriptive	PAL Giga-Graviton.	high	command	directory
+474	09518	09518	09518_gaze	descriptive	PAL Gaze.	high	command	directory
+475	09519	09519	09519_gravija	descriptive	PAL Gravija.	high	command	directory
+476	09520	09520	09520	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+477	09521	09521	09521_besaid_beach_spray	descriptive	Observed event 70, map 65, actor 1. Besaid beach spray.	high	event	directory
+478	09522	09522	09522_jecht_bomber	descriptive	PAL Jecht Bomber.	high	command	directory
+479	09523	09523	09523_baaj_hall_bursts	descriptive	Observed event 63, map 34, actor 27. Four timed bursts during the hall encounter.	high	event	pilot
+480	09524	09524	09524_baaj_fire_spark	descriptive	Observed event 63, map 34, actor 27. Baaj fire spark.	high	event	directory
+481	09525	09525	09525_salvage_deck_debris	descriptive	Observed event 71, map 50, actor 29. Salvage deck debris.	high	event	directory
+482	09526	09526	09526_jecht_beam	descriptive	PAL Jecht Beam.	high	command	directory
+483	09527	09527	09527	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+484	09528	09528	09528	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+485	09529	09529	09529_tentacle_magic_absorb	descriptive	PAL Tentacles absorb magic!.	high	command	virtual
+486	09530	09530	09530	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+487	09531	09531	09531_besaid_swim_wake	descriptive	Observed event 70, map 65, actor 19. Besaid swim wake.	high	event	directory
+488	09532	09532	09532	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+489	09533	09533	09533_liki_battle_entry	descriptive	Observed event 282, map 106, actor 14. Liki battle entry.	medium	event	directory
+490	09534	09534	09534_liki_splash	descriptive	Observed event 61, map 97, actor 26. Liki splash.	high	event	directory
+491	09535	09535	09535_osmose_fury	descriptive	PAL Osmose Fury.	high	command	directory
+492	09536	09536	09536_bio_fury	descriptive	PAL Bio Fury.	high	command	directory
+493	09537	09537	09537_fire_fury	descriptive	PAL Fire Fury.	high	command	directory
+494	09538	09538	09538_blizzard_fury	descriptive	PAL Blizzard Fury.	high	command	directory
+495	09539	09539	09539_thunder_fury	descriptive	PAL Thunder Fury.	high	command	directory
+496	09540	09540	09540_kilika_port_smoke	descriptive	Observed event 46, map 126, actor 21. Kilika port smoke.	high	event	directory
+497	09541	09541	09541	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+498	09542	09542	09542	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+499	09543	09543	09543	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+500	09544	09544	09544_water_fury	descriptive	PAL Water Fury.	high	command	virtual
+505	09549	09549	09549	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+507	09551	09551	09551	descriptive	No named command or confirmed use.	low	unknown	directory
+508	09552	09552	09552_jump	descriptive	PAL Jump.	high	command	directory
+510	09554	09554	09554_thrust_kick	descriptive	PAL Thrust Kick.	high	command	directory
+511	09555	09555	09555_magus_sisters_summon	descriptive	MsGetSummonMagicEffect, actor 15–17, first returned 511.	high	selector	directory
+512	09556	09556	09556_razzia	descriptive	PAL Razzia.	high	command	directory
+513	09557	09557	09557_camisade	descriptive	PAL Camisade.	high	command	directory
+514	09558	09558	09558_passado	descriptive	PAL Passado.	high	command	directory
+515	09559	09559	09559_delta_attack	descriptive	PAL Delta Attack.	high	command	directory
+516	09560	09560	09560_magus_sisters_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 15–17, death returned 516.	high	command+selector	virtual
+519	09563	09563	09563	descriptive	No named command or confirmed use.	low	unknown	directory
+521	09565	09565	09565_bingo	descriptive	PAL Bingo!.	high	command	directory
+522	09566	09566	09566_self_destruct	descriptive	PAL Wrong!, Self-Destruct.	high	command	directory
+523	09567	09567	09567	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+525	09569	09569	09569_megaton	descriptive	PAL Megaton.	high	command	directory
+526	09570	09570	09570_slime	descriptive	PAL Slime.	high	command	directory
+527	09571	09571	09571	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+528	09572	09572	09572_shell_break	descriptive	PAL Broken shell.	high	command	directory
+529	09573	09573	09573_death	descriptive	PAL Death.	high	command	directory
+530	09574	09574	09574_blaster	descriptive	PAL Blaster.	high	command	directory
+531	09575	09575	09575_blaster	descriptive	PAL Blaster, Hyper Blaster.	high	command	directory
+533	09577	09577	09577_summon_anima	descriptive	PAL Summon, Summon Anima.	high	command	directory
+534	09578	09578	09578_fire_breath	descriptive	PAL Fire Breath.	high	command	directory
+535	09579	09579	09579_aqua_breath	descriptive	PAL Aqua Breath.	high	command	directory
+536	09580	09580	09580	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+537	09581	09581	09581	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+539	09583	09583	09583	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+540	09584	09584	09584	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+543	09587	09587	09587_fire_shot	descriptive	PAL Fire Shot.	high	command	virtual
+544	09588	09588	09588_ice_shot	descriptive	PAL Ice Shot.	high	command	virtual
+545	09589	09589	09589_water_shot	descriptive	PAL Water Shot.	high	command	virtual
+546	09590	09590	09590_thunder_shot	descriptive	PAL Thunder Shot.	high	command	virtual
+551	09595	09595	09595_gravija	descriptive	PAL Gravija.	high	command	directory
+553	09597	09597	09597	descriptive	Unverified visual note. No confirmed use.	low	unverified	virtual
+554	09598	09598	09598_negation	descriptive	PAL Negation.	high	command	directory
+555	09599	09599	09599_attack_reels	descriptive	PAL Attack Reels.	high	command	virtual
+556	09600	09600	09600_havoc_shot	descriptive	PAL Havoc Shot.	high	command	virtual
+557	09601	09601	09601_time_shot	descriptive	PAL Time Shot.	high	command	virtual
+558	09602	09602	09602_break_shot	descriptive	PAL Break Shot.	high	command	virtual
+559	09603	09603	09603_aurochs_shot	descriptive	PAL Aurochs Shot.	high	command	virtual
+561	09605	09605	09605	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+562	09606	09606	09606_death	descriptive	PAL Death.	high	command	directory
+563	09607	09607	09607_hellfire	descriptive	PAL Hellfire.	high	command	directory
+564	09608	09608	09608_magus_sisters_dismiss	descriptive	MsGetSummonMagicEffect, actor 15–17, dismiss returned 564.	high	selector	directory
+565	09609	09609	09609_wakka_reels	descriptive	PAL Element Reels, Attack Reels, Status Reels, Aurochs Reels.	high	command	directory
+568	09612	09612	09612_summon	descriptive	PAL Summon.	high	command	directory
+569	09613	09613	09613_valefor_summon	descriptive	PAL Summon. PAL bytes identical to 09192.	high	command+alias	directory
+570	09614	09614	09614_summon	descriptive	PAL Summon.	high	command	directory
+571	09615	09615	09615_mighty_guard	descriptive	PAL Mighty Guard.	high	command	directory
+572	09616	09616	09616_mighty_guard	descriptive	PAL Mighty Guard, Mighty Wall, Mighty G, Super Mighty G, Hyper Mighty G.	high	command	directory
+573	09617	09617	09617_triumphant_grasp	descriptive	PAL Triumphant Grasp.	high	command	directory
+577	09621	09621	09621_ultimate_jecht_shot	descriptive	PAL Ultimate Jecht Shot.	high	command	directory
+578	09622	09622	09622_power_wave	descriptive	PAL Power Wave.	high	command	directory
+581	09625	09625	09625	descriptive	Unverified visual note. No confirmed use.	low	unverified	virtual
+582	09626	09626	09626	descriptive	Generic command 254. No identified subject.	low	command	virtual
+585	09629	09629	09629_draw_sword	descriptive	PAL Draws sword.	high	command	directory
+586	09630	09630	09630_summon	descriptive	PAL Summon.	high	command	directory
+587	09631	09631	09631_summon	descriptive	PAL Summon.	high	command	directory
+588	09632	09632	09632_summon	descriptive	PAL Summon.	high	command	directory
+589	09633	09633	09633_summon	descriptive	PAL Summon.	high	command	directory
+590	09634	09634	09634_negation	descriptive	PAL Negation.	high	command	directory
+591	09635	09635	09635_hellbiter	descriptive	PAL Hellbiter.	high	command	directory
+592	09636	09636	09636_magic_absorption	descriptive	PAL Magic absorbed.	high	command	virtual
+593	09637	09637	09637_energy_blast_variant	family	PAL payload identical to 09648. Forced runs damage the target and finish later than 09648. Story use unknown.	medium	alias	virtual
+595	09639	09639	09639_valefor_summon_short	descriptive	MsGetSummonMagicEffect, actor 8, repeat returned 595.	high	selector	virtual
+596	09640	09640	09640_ifrit_summon_short	descriptive	MsGetSummonMagicEffect, actor 9, repeat returned 596.	high	selector	directory
+597	09641	09641	09641_ixion_summon_short	descriptive	PAL Aerospark (underwater). MsGetSummonMagicEffect, actor 10, repeat returned 597.	high	command+selector	directory
+598	09642	09642	09642_shiva_summon_short	descriptive	MsGetSummonMagicEffect, actor 11, repeat returned 598.	high	selector	directory
+599	09643	09643	09643_bahamut_summon_short	descriptive	MsGetSummonMagicEffect, actor 12, repeat returned 599.	high	selector	directory
+600	09644	09644	09644_yojimbo_summon_short	descriptive	MsGetSummonMagicEffect, actor 14, repeat returned 600.	high	selector	directory
+601	09645	09645	09645_anima_summon_short	descriptive	MsGetSummonMagicEffect, actor 13, repeat returned 601.	high	selector	directory
+602	09646	09646	09646_magus_sisters_summon_short	descriptive	MsGetSummonMagicEffect, actor 15–17, repeat returned 602.	high	selector	directory
+603	09647	09647	09647_energy_ray_short	descriptive	PAL Energy Ray (short), Energy Ray (underwater).	high	command	directory
+604	09648	09648	09648_energy_blast_short	descriptive	PAL Energy Blast (short), Energy Blast (underwater).	high	command	virtual
+605	09649	09649	09649_hellfire_short	descriptive	PAL Hellfire (short).	high	command	directory
+606	09650	09650	09650_diamond_dust_short	descriptive	PAL Diamond Dust (short).	high	command	directory
+607	09651	09651	09651_mega_flare_short	descriptive	PAL Mega Flare (short).	high	command	directory
+608	09652	09652	09652_oblivion_short	descriptive	PAL Oblivion (short).	high	command	directory
+609	09653	09653	09653_thors_hammer_short	descriptive	PAL Thor's Hammer (short), Thor's Hammer (underwater).	high	command	directory
+610	09654	09654	09654_zanmato_short	descriptive	PAL Zanmato (short).	high	command	directory
+611	09655	09655	09655_delta_attack_short	descriptive	PAL Delta Attack (short).	high	command	directory
+612	09656	09656	09656_hellfire_underwater	descriptive	PAL Hellfire (underwater).	high	command	directory
+613	09657	09657	09657_thors_hammer_underwater	descriptive	PAL Thor's Hammer (underwater).	high	command	directory
+615	09659	09659	09659_energy_blast_variant_short	family	PAL payload identical to 09648. Forced runs damage the target and finish with 09648 timing. Story use unknown.	medium	alias	virtual
+616	09660	09660	09660	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+617	09661	09661	09661	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+618	09662	09662	09662	descriptive	No named command or confirmed use.	low	unknown	directory
+619	09663	09663	09663_snow_flurry_underwater	descriptive	PAL Snow Flurry (underwater), Black Ice (underwater).	high	command	directory
+620	09664	09664	09664	descriptive	No named command or confirmed use.	low	unknown	directory
+621	09665	09665	09665	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+622	09666	09666	09666_death	descriptive	PAL Death.	high	command	virtual
+623	09667	09667	09667_death	descriptive	PAL Death.	high	command	virtual
+624	09668	09668	09668_death	descriptive	PAL Death.	high	command	virtual
+625	09669	09669	09669_death	descriptive	PAL Death.	high	command	virtual
+626	09670	09670	09670_death	descriptive	PAL Death.	high	command	virtual
+627	09671	09671	09671_death	descriptive	PAL Death.	high	command	virtual
+628	09672	09672	09672_death	descriptive	PAL Death.	high	command	virtual
+629	09673	09673	09673_death	descriptive	PAL Death.	high	command	virtual
+630	09674	09674	09674_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+631	09675	09675	09675_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+632	09676	09676	09676_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+633	09677	09677	09677_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+634	09678	09678	09678_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+635	09679	09679	09679_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+636	09680	09680	09680_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+637	09681	09681	09681_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+638	09682	09682	09682_zanarkand_shatter	descriptive	Observed event 389, map 18, actor 1. Zanarkand shatter.	high	event	directory
+640	09684	09684	09684	descriptive	No named command or confirmed use.	low	unknown	virtual
+641	09685	09685	09685	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+644	09688	09688	09688_wakka_reels_underwater	descriptive	PAL Element Reels (underwater), Attack Reels (underwater), Status Reels (underwater), Aurochs Reels (underwater).	high	command	directory
+645	09689	09689	09689_death	descriptive	PAL Death.	high	command	directory
+649	09693	09693	09693_power_wave	descriptive	PAL Power Wave.	high	command	directory
+650	09694	09694	09694_sleeping_powder	descriptive	PAL Sleeping Powder, Dream Powder.	high	command	virtual
+651	09695	09695	09695_sleeping_powder_underwater	descriptive	PAL Sleeping Powder (underwater), Dream Powder (underwater).	high	command	virtual
+652	09696	09696	09696_silence_grenade	descriptive	PAL Silence Grenade.	high	command	virtual
+653	09697	09697	09697_smoke_bomb	descriptive	PAL Smoke Bomb.	high	command	virtual
+654	09698	09698	09698_silence_grenade_underwater	descriptive	PAL Silence Grenade (underwater).	high	command	virtual
+655	09699	09699	09699_smoke_bomb_underwater	descriptive	PAL Smoke Bomb (underwater).	high	command	virtual
+656	09700	09700	09700_petrify_grenade	descriptive	PAL Petrify Grenade.	high	command	virtual
+657	09701	09701	09701_petrify_grenade_underwater	descriptive	PAL Petrify Grenade (underwater).	high	command	virtual
+658	09702	09702	09702	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+659	09703	09703	09703_thrashing	descriptive	PAL Thrashing.	high	command	virtual
+660	09704	09704	09704_shell_exit	descriptive	PAL Exits shell.	high	command	virtual
+661	09705	09705	09705	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+662	09706	09706	09706	descriptive	Flags 0 and 1 install and remove a draw hook in a forced run. Screen identity unverified.	low	unverified	directory
+664	09708	09708	09708	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+665	09709	09709	09709	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+666	09710	09710	09710	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+667	09711	09711	09711_delta_attack_variant	family	Same formation update and observed state sequence as 09559, including the opening climb.	high	runtime	directory
+668	09712	09712	09712_delta_attack_variant_short	family	Same formation update and observed state sequence as 09655, jumping to the burst.	high	runtime	directory
+669	09713	09713	09713	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
+670	09714	09714	09714_game_over	descriptive	Two deliberate opening losses, actor 0, waits for input before return to title.	high	event	virtual
+671	09715	09715	09715	descriptive	End hook and a 604-tick forced run. No verified screen identity.	low	unverified	directory
+672	09716	09716	09716_ammes_death	descriptive	Observed event 389, map 18, actor 20. After the opening boss reaches zero HP.	medium	event	directory
+673	09717	09717	09717_zanarkand_tanker	descriptive	Observed event 367, map 19, actor 20. Zanarkand tanker.	high	event	directory
+674	09718	09718	09718_heat_blaster	descriptive	PAL Heat Blaster, Brimstone.	high	command	directory
+675	09719	09719	09719_snow_flurry	descriptive	PAL Snow Flurry, Black Ice.	high	command	directory
+676	09720	09720	09720_thunderbolt	descriptive	PAL Thunderbolt, Electroshock.	high	command	virtual
+677	09721	09721	09721_waterfall	descriptive	PAL Waterfall, Aqua Toxin.	high	command	virtual
+678	09722	09722	09722_fire_gem	descriptive	PAL Firestorm, Burning Soul, Abaddon Flame, Fire Gem.	high	command	directory
+679	09723	09723	09723_fire_gem_underwater	descriptive	PAL Firestorm (underwater), Burning Soul (underwater), Abaddon Flame (underwater), Fire Gem (underwater).	high	command	virtual
+680	09724	09724	09724_ice_gem	descriptive	PAL Icefall, Winter Storm, Krysta, Ice Gem.	high	command	directory
+681	09725	09725	09725_ice_gem_underwater	descriptive	PAL Icefall (underwater), Winter Storm (underwater), Krysta (underwater), Ice Gem (underwater).	high	command	directory
+682	09726	09726	09726_lightning_gem	descriptive	PAL Rolling Thunder, Lightning Bolt, Thunderblast, Lightning Gem.	high	command	directory
+683	09727	09727	09727_lightning_gem_underwater	descriptive	PAL Rolling Thunder (underwater), Lightning Bolt (underwater), Thunderblast (underwater), Lightning Gem (underwater).	high	command	directory
+684	09728	09728	09728_water_gem	descriptive	PAL Flash Flood, Tidal Wave, Dark Rain, Water Gem.	high	command	directory
+685	09729	09729	09729_water_gem_underwater	descriptive	PAL Flash Flood (underwater), Tidal Wave (underwater), Dark Rain (underwater), Water Gem (underwater).	high	command	directory
+686	09730	09730	09730_farplane_wind	descriptive	PAL Farplane Wind.	high	command	directory
+688	09732	09732	09732_zanarkand_overpass_debris	descriptive	Observed event 389, map 18, actor 1. Zanarkand overpass debris.	high	event	directory
+689	09733	09733	09733_zanarkand_overpass_flash	descriptive	Observed event 389, map 18, actor 70. Zanarkand overpass flash.	high	event	directory
+690	09734	09734	09734_candle_of_life	descriptive	PAL Candle of Life.	high	command	directory
+691	09735	09735	09735_wakka_reels_lang_2	descriptive	PAL Element Reels (language 2), Attack Reels (language 2), Status Reels (language 2), Aurochs Reels (language 2), Fire Shot (language 2), Ice Shot (language 2), and 7 more.	high	command	virtual
+692	09736	09736	09736_wakka_reels_underwater_lang_2	descriptive	PAL Element Reels (underwater, language 2), Attack Reels (underwater, language 2), Status Reels (underwater, language 2), Aurochs Reels (underwater, language 2), Fire Shot (underwater, language 2), Ice Shot (underwater, language 2), and 7 more.	high	command	virtual
+693	09737	09737	09737_wakka_reels_lang_5	descriptive	PAL Element Reels (language 5), Attack Reels (language 5), Status Reels (language 5), Aurochs Reels (language 5), Fire Shot (language 5), Ice Shot (language 5), and 7 more.	high	command	virtual
+694	09738	09738	09738_wakka_reels_underwater_lang_5	descriptive	PAL Element Reels (underwater, language 5), Attack Reels (underwater, language 5), Status Reels (underwater, language 5), Aurochs Reels (underwater, language 5), Fire Shot (underwater, language 5), Ice Shot (underwater, language 5), and 7 more.	high	command	virtual
+695	09739	09739	09739_wakka_reels_lang_4	descriptive	PAL Element Reels (language 4), Attack Reels (language 4), Status Reels (language 4), Aurochs Reels (language 4), Fire Shot (language 4), Ice Shot (language 4), and 7 more.	high	command	virtual
+696	09740	09740	09740_wakka_reels_underwater_lang_4	descriptive	PAL Element Reels (underwater, language 4), Attack Reels (underwater, language 4), Status Reels (underwater, language 4), Aurochs Reels (underwater, language 4), Fire Shot (underwater, language 4), Ice Shot (underwater, language 4), and 7 more.	high	command	virtual
+697	09741	09741	09741_wakka_reels_lang_0_3	descriptive	PAL Element Reels (languages 0 and 3), Attack Reels (languages 0 and 3), Status Reels (languages 0 and 3), Aurochs Reels (languages 0 and 3), Fire Shot (languages 0 and 3), Ice Shot (languages 0 and 3), and 7 more.	high	command	virtual
+698	09742	09742	09742_wakka_reels_underwater_lang_0_3	descriptive	PAL Element Reels (underwater, languages 0 and 3), Attack Reels (underwater, languages 0 and 3), Status Reels (underwater, languages 0 and 3), Aurochs Reels (underwater, languages 0 and 3), Fire Shot (underwater, languages 0 and 3), Ice Shot (underwater, languages 0 and 3), and 7 more.	high	command	virtual
+699	09743	09743	09743_full_break	descriptive	PAL Full Break.	high	command	virtual
+700	09744	09744	09744_extract_power	descriptive	PAL Extract Power.	high	command	directory
+701	09745	09745	09745_extract_mana	descriptive	PAL Extract Mana.	high	command	directory
+702	09746	09746	09746_extract_speed	descriptive	PAL Extract Speed.	high	command	directory
+703	09747	09747	09747_extract_ability	descriptive	PAL Extract Ability.	high	command	directory
+704	09748	09748	09748_immolation	descriptive	PAL Immolation.	high	command	directory
+705	09749	09749	09749_obliteration	descriptive	PAL Obliteration.	high	command	directory
+706	09750	09750	09750_judgment_day	descriptive	PAL Judgment Day.	high	command	directory
+707	09751	09751	09751_separation	descriptive	PAL Separation.	high	command	directory
+708	09752	09752	09752_death	descriptive	PAL Death.	high	command	directory
+709	09753	09753	09753_appearance	descriptive	PAL Appearance.	high	command	virtual
+710	09754	09754	09754	descriptive	No named command or confirmed use.	low	unknown	directory
+711	09755	09755	09755	descriptive	No named command or confirmed use.	low	unknown	directory
+712	09756	09756	09756_game_over_lang_5	descriptive	Ms battle setup chooses 0x2C8 for language 5. Two forced selections reached actor 0 and waited for input.	high	event	virtual
+713	09757	09757	09757	descriptive	End hook and a 604-tick forced run. No verified screen identity.	low	unknown	virtual
+60	08860	jp_060	jp_060	descriptive	JP only. Separate sources.json, no confirmed subject.	low	regional	directory
+777	09577	jp_777	jp_777_debug_copy	family	JP only. Extra copy of effect zero in release_layouts.	high	regional	virtual
