@@ -118,3 +118,13 @@ void Sg_RegStoreResource9(int a)
 {
     Sg_RegSetValue(9, 1 - a);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Sg_LoadVramResource computes the byte offsets from the sizes at startup. */
+RegEntry g_SgRegTable[20] PAL_DATA("sg_registers") = {
+    { 0, 1 }, { 1, 1 }, { 2, 1 }, { 3, 12 }, { 4, 2 },
+    { 5, 9 }, { 6, 12 }, { 7, 9 }, { 8, 12 }, { 9, 1 },
+    { 10, 15 }, { 11, 15 }, { 12, 9 }, { 13, 12 }, { 14, 1 },
+    { 15, 13 }, { 16, 1 }, { 17, 1 }, { 18, 1 }, { 0 }
+};
+#endif
