@@ -41,8 +41,8 @@ other release uses `baserom/<target>/`. These files stay local.
   local inputs. An incomplete pair fails the check. Aliases run only once.
 * `make verify-target-iop TARGET=...` checks the sound driver against its
   release layout. `make verify-targets-iop` validates every local executable
-  and driver pair, then builds each distinct driver once. The result states
-  whether all of `.text` matched or only selected code ranges and SDK imports.
+  and driver pair, then builds each distinct driver once. The verifier
+  compares the complete IRX and prints its SHA-256.
 * `make build TARGET=pal` runs the full PAL pipeline. The PAL splitter uses the
   local Python virtual environment when present, otherwise the Docker image.
 * Each identified non-PAL build, such as `make build TARGET=jp`, runs the
@@ -52,7 +52,7 @@ other release uses `baserom/<target>/`. These files stay local.
 
 ## Current scope
 
-| Target | Whole EE units | Individual functions | Total global functions | Linked .text bytes | Share of .text | IOPSOUND code |
+| Target | Whole EE units | Individual functions | Total global functions | Linked .text bytes | Share of .text | IOPSOUND.IRX |
 |---|---:|---:|---:|---:|---:|---|
 | `intl` (Korea) | 480 | 341 | 11,565 | 2,092,152 | 99.33% | Complete |
 | `jp-intl` (Japan International) | 478 | 305 | 11,550 | 2,083,420 | 99.33% | Complete |
@@ -86,12 +86,13 @@ bases in a packed TEX0 value. The next pass uses it to undo the change.
 The Korean renderer also queues model draws, supports a triangle strip
 packet in `op_md_path3` and adds color, lighting and overlay filters.
 
-The [sound verifier](../iop/README.md) matches the complete driver `.text`
+The [sound verifier](../iop/README.md) matches the complete `IOPSOUND.IRX`
 on all ten discs. PAL, Korea, Japan International and US retail share one driver.
 The European demo and beta share another. October 26, September 28, OPM and
 Japan each have a separate layout. The Japanese driver has 85,864 bytes
 from 181 C units, 72 bytes of alignment and 848 bytes of SDK imports.
-These checks cover code and imports. IRX data and metadata remain outside the check.
+The verifier also rebuilds diagnostics, lookup tables, initialized data,
+relocation records and ELF metadata for each of the six driver layouts.
 
 The [save/load controller](../src/game/menu/tk/tk_23CBD0.c) matches on every
 local disc. The September alpha and both European previews emit diagnostic

@@ -4,7 +4,7 @@
 Compiles decompiled C units with the period IOP compiler
 (tools/cc/iop-gcc2.8.1/bin/iop-gcc -O2 -G0) + period GNU binutils 2.9.1
 assembler (tools/cc/iop-as-2.9/as -EL -mcpu=r3000 -G0) + mipsel-linux-gnu-ld
-and verifies 100% byte-for-byte .text match against baserom/IOPSOUND.IRX.
+and verifies the complete module against baserom/IOPSOUND.IRX.
 
 Can be run on the host (scan/disasm run natively in Python 3; compile/verify
 automatically invokes Docker `ffx-decomp`) or directly inside Docker.
@@ -35,6 +35,8 @@ PROGRESS_JSON = ROOT / "docs" / "iopsound-progress.json"
 IOP_GCC = "tools/cc/iop-gcc2.8.1/bin/iop-gcc"
 IOP_GCC_B = "tools/cc/iop-gcc2.8.1/lib/gcc-lib/mipsel-scei-elfl/2.8.1/"
 IOP_AS = "tools/cc/iop-as-2.9/as"
+# Source names and the assembler's local-symbol rules use PAL coordinates.
+PAL_RODATA = (0x16080, 0x16CB0)
 
 R_MIPS_32 = 2
 R_MIPS_26 = 4
@@ -802,7 +804,7 @@ def main(argv: list[str] | None = None) -> int:
         from iop.port_sound import run
         run(irx, units)
         return 0
-    rodata_range = (irx.rodata_vma, irx.rodata_vma + len(irx.rodata))
+    rodata_range = PAL_RODATA
     funcs = load_funcs_tsv()
     sym_table = {f["name"]: f["addr"] for f in funcs}
     sym_by_addr = {f["addr"]: f["name"] for f in funcs}
@@ -892,6 +894,11 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         rebuilt_text_bytes = len(rebuilt_text)
         print(f"MATCH: complete IOPSOUND.IRX .text ({rebuilt_text_bytes:,} B, including {len(imports)} B SDK import tables).")
+        if not __package__:
+            sys.path.append(str(ROOT))
+        from iop import irx as packer
+        objects = [(u["text_start"], out_dir / (Path(u["src"]).stem + ".o")) for u in matched_units]
+        packer.verify(packer.build(0x214, rebuilt_text, objects, {}), irx.raw)
     if not args.reference and (full_build or args.write_progress):
         _write_progress(irx, funcs, matched_units, rebuilt_text_bytes)
     return 0

@@ -12,12 +12,12 @@ import subprocess
 import tempfile
 
 from iop import verify_iopsound as sound
+from iop import irx as packer
 from tools.port_units import candidates, read_object, resolve_relocations, write_json
 from tools.verify_target import sections
 
 LAYOUTS = sound.IOP_DIR / "layouts"
-# Source names and the assembler's local-symbol rules use PAL coordinates.
-PAL_RODATA = (0x16080, 0x16cb0)
+PAL_RODATA = sound.PAL_RODATA
 # The 0x136 calls go straight to libsd. Later drivers wrap these services
 # in game code. Keep the shared source names and link to the assembled stubs.
 JP_TRANSFER_IMPORTS = {
@@ -170,7 +170,10 @@ def verify_layout(irx, layout, objects, work):
     code = sum(size for _, _, _, size in ranges)
     if code != layout["code_bytes"]:
         raise ValueError("IOPSOUND compiled code size changed")
-    lines += [f"  .imports {irx.code_end:#x} : {{ {work}/imports.o(.text) }}", "  /DISCARD/ : { *(*) }", "}"]
+    # Full builds align the assembled SDK tables after the last C unit.
+    # Discovery can also check partial layouts that lack the final unit.
+    import_start = (end + 15) & -16 if "iop_015c94" in layout["units"] else irx.code_end
+    lines += [f"  .imports {import_start:#x} : {{ {work}/imports.o(.text) }}", "  /DISCARD/ : { *(*) }", "}"]
     imports_by_name = {s["name"]: s["addr"] for s in irx.import_stubs}
     aliases = JP_TRANSFER_IMPORTS if irx.iopmod["version"] == 0x136 else {}
     for sym, addr in layout["symbols"].items():
@@ -187,9 +190,15 @@ def verify_layout(irx, layout, objects, work):
     script.write_text("\n".join(lines) + "\n")
     subprocess.run(["mipsel-linux-gnu-ld", "-EL", "-T", script, "-o", output], check=True)
     linked = sections(output.read_bytes())
-    ranges.append((".imports", "imports", irx.code_end, len(imports)))
+    ranges.append((".imports", "imports", import_start, len(imports)))
     if compare_ranges(irx.text, linked, ranges):
         print(f"MATCH: complete IOPSOUND.IRX .text ({len(irx.text):,} B, including {len(imports)} B SDK import tables).")
+        rebuilt = bytearray(import_start + len(imports))
+        for section, _, addr, size in ranges:
+            rebuilt[addr:addr+size] = linked[section][1]
+        ordered = [(addr, objects[name]) for _, name, addr, _ in ranges[:-1]]
+        symbols = {name: int(value, 0) for name, value in layout["symbols"].items()}
+        packer.verify(packer.build(irx.iopmod["version"], rebuilt, ordered, symbols), irx.raw)
         return irx.code_end
     print(f"IOPSOUND {irx.iopmod['version']:#x}: {len(ranges)-1} C units, {count} functions, "
           f"{code:,}/{irx.code_end:,} code bytes, {len(imports)} SDK import bytes. Partial check.")
@@ -215,7 +224,9 @@ def run(irx, units, *, regenerate=False):
             layout = json.loads(path.read_bytes())
             selected = [u for u in units if u["name"] in layout["units"]]
             objects = compile_objects(selected, work, layout["stdio"], version=version)
-        verify_layout(irx, layout, objects, work)
+        verified = verify_layout(irx, layout, objects, work)
+        if not regenerate and verified != irx.code_end:
+            raise ValueError("Incomplete IOPSOUND layout, whole-file verification required")
         if regenerate:
             if path.exists():
                 previous = json.loads(path.read_bytes())
