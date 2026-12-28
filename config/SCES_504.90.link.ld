@@ -796,6 +796,21 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x26b7c, "Wrong size: build/src/game/sqs/decode.c.o(.data.sa_decode)");
         . = 0x32707c - 0x300500;
         build/build/cut/data.data_0032707C.s.o(.data)
+        . = 0x36e798 - 0x300500;
+        build/src/game/abm/ei_260A70.c.o(.data.start_nodes0)
+        ASSERT(. == ADDR(.data) + 0x6e2b4, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes0)");
+        . = 0x36e7b4 - 0x300500;
+        build/build/cut/data.data_0036E7B4.s.o(.data)
+        . = 0x36e7f8 - 0x300500;
+        build/src/game/abm/ei_260A70.c.o(.data.start_nodes1)
+        ASSERT(. == ADDR(.data) + 0x6e314, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes1)");
+        . = 0x36e814 - 0x300500;
+        build/build/cut/data.data_0036E814.s.o(.data)
+        . = 0x36e858 - 0x300500;
+        build/src/game/abm/ei_260A70.c.o(.data.start_nodes2)
+        ASSERT(. == ADDR(.data) + 0x6e374, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes2)");
+        . = 0x36e874 - 0x300500;
+        build/build/cut/data.data_0036E874.s.o(.data)
         . = 0x3708f0 - 0x300500;
         build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_states)
         ASSERT(. == ADDR(.data) + 0x703fc, "Wrong size: build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_states)");
