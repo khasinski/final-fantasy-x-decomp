@@ -1008,6 +1008,9 @@ void MsBtlReadCueDone(void) {
 }
 
 #ifndef FFX_PARTIAL_EE
+/* MsDebugFill cycles through eight fill colors for a negative request. */
+s32 g_MsDebugFillColor PAL_DATA("ms_debug_fill_color") = 0;
+
 /* MsBtlReadCueRegistWeapon checks model IDs up to the zero sentinel. */
 u16 g_MsBtlReadCueWeaponModels[] PAL_DATA("ms_weapon_models") = {
     0x4033, 0x4034, 0x4035, 0x4036, 0x4037, 0x4038, 0x3017, 0,

@@ -1437,7 +1437,8 @@ SECTIONS
         build/src/game/battle/ms_1ACFD8.c.o(.data.ms_video_mode)
         ASSERT(. == ADDR(.data) + 0x18f64, "Wrong size: build/src/game/battle/ms_1ACFD8.c.o(.data.ms_video_mode)");
         . = 0x319464 - 0x300500;
-        build/build/cut/data.data_00319464.s.o(.data)
+        build/src/game/battle/ms_1AF9E8.c.o(.data.ms_debug_fill_color)
+        ASSERT(. == ADDR(.data) + 0x18f68, "Wrong size: build/src/game/battle/ms_1AF9E8.c.o(.data.ms_debug_fill_color)");
         . = 0x319468 - 0x300500;
         build/src/game/battle/ms_1AF9E8.c.o(.data.ms_weapon_models)
         ASSERT(. == ADDR(.data) + 0x18f78, "Wrong size: build/src/game/battle/ms_1AF9E8.c.o(.data.ms_weapon_models)");
