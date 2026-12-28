@@ -1442,3 +1442,43 @@ ShapeAnimation *g_AbmapIconShapeSecondaryTable[19] __attribute__((section(".data
     &D_0033C860, &D_0033C8D0, &D_0033C940, &D_0033C9B0
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+#include "../particle/eiProg/ppp_property_ops.h"
+
+/* Property numbers in the Sphere Grid effects have their own ordering. */
+T6_PrOps g_AbmapPppProps[32] __attribute__((section(".data.ppp_abm"))) = {
+    { PPP_CREATE(pppKeThRes48Con) },
+    { PPP_FRAME(pppFloat4KeyIntegrateB), PPP_CREATE(pppFloat4KeyClearRateB), PPP_LOOP(pppFloat4KeyClearRateB) },
+    { PPP_FRAME(pppInt4KeyIntegrateB), PPP_CREATE(pppInt4KeyClearRateB), PPP_LOOP(pppInt4KeyClearRateB) },
+    { PPP_FRAME(pppFloat4Key2IntegrateB), PPP_CREATE(pppFloat4Key2ClearRateB), PPP_LOOP(pppFloat4Key2ClearRateB) },
+    { PPP_FRAME(pppShort4KeyIntegrateB), PPP_CREATE(pppShort4KeyClearRateB), PPP_LOOP(pppShort4KeyClearRateB) },
+    { PPP_FRAME(pppFloat4KeyIntegrate), PPP_CREATE(pppFloat4KeyClearRate), PPP_LOOP(pppFloat4KeyClearRate) },
+    { PPP_FRAME(pppInt4KeyIntegrate), PPP_CREATE(pppInt4KeyClearRate), PPP_LOOP(pppInt4KeyClearRate) },
+    { PPP_FRAME(pppFloat4Key2Integrate), PPP_CREATE(pppFloat4Key2ClearRate), PPP_LOOP(pppFloat4Key2ClearRate) },
+    { PPP_FRAME(pppShort4KeyIntegrate), PPP_CREATE(pppShort4KeyClearRate), PPP_LOOP(pppShort4KeyClearRate) },
+    { PPP_FRAME(pppFloat4KeyAdd), PPP_CREATE(pppFloat4KeyClear), PPP_LOOP(pppFloat4KeyClear) },
+    { PPP_FRAME(pppInt4KeyAdd), PPP_CREATE(pppInt4KeyClear), PPP_LOOP(pppInt4KeyClear) },
+    { PPP_FRAME(pppFloat4Key2Add), PPP_CREATE(pppFloat4Key2Clear), PPP_LOOP(pppFloat4Key2Clear) },
+    { PPP_FRAME(pppShort4KeyAdd), PPP_CREATE(pppShort4KeyClear), PPP_LOOP(pppShort4KeyClear) },
+    { PPP_FRAME(pppRandFV) },
+    { PPP_FRAME(pppRandIV) },
+    { PPP_FRAME(pppSRandFV) },
+    { { 0 } },
+    { PPP_FRAME(pppMatrixXYZ) },
+    { PPP_FRAME(pppMatrixLoc) },
+    { PPP_FRAME(pppMatrixScl) },
+    { PPP_FRAME(pppMatrixParentLoc) },
+    { PPP_AFTER_FRAME(pppDrawMatrix) },
+    { PPP_AFTER_FRAME(pppDrawMatrixFront) },
+    { PPP_AFTER_FRAME(pppKeDMatDraw) },
+    { PPP_AFTER_FRAME(pppKeZCrctDraw) },
+    { PPP_AFTER_FRAME(pppKeZCrctShpDraw) },
+    { PPP_AFTER_FRAME(pppDrawMdl3Draw) },
+    { PPP_CLASS(pppDrawShapeX), PPP_CREATE(pppDrawShapeXCon), PPP_LOOP(pppDrawShapeXCon) },
+    { PPP_AFTER_FRAME(pppRefract_Step), PPP_CREATE(pppRefract_Con), PPP_LOOP(pppRefract_Con2) },
+    { PPP_FRAME(pppKeShpTail2X), PPP_AFTER_FRAME(pppKeShpTail2XDraw), PPP_CREATE(pppKeShpTail2XCon) },
+    { PPP_FRAME(pppPointSpawnWorldStep), PPP_CREATE(pppPointSpawnWorldInit) },
+    { PPP_FRAME(pppPointSpawnLocalStep), PPP_CREATE(pppPointSpawnLocalInit), PPP_LOOP(pppPointSpawnLocalInit) }
+};
+#endif
