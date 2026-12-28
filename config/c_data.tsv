@@ -78,6 +78,10 @@ game/movie/movie_157798	.data.movie_cd_files	0x30d438	0x7b
 game/movie/movie_157798	.data.atel11	0x30d4b8	0x100
 game/movie/audio_15A560	.data.adpcm_filters	0x30d5b8	0x28
 game/movie/movie_cd	.data.movie_cd_mode	0x30dce0	0x3
+game/movie/movie_str	.data.movie_quant_intra	0x30dcf0	0x40
+game/movie/movie_str	.data.movie_quant_non_intra	0x30dd30	0x40
+game/movie/movie_str	.data.movie_zigzag	0x30dd70	0x40
+game/movie/movie_str	.data.movie_alternate_scan	0x30ddb0	0x40
 game/menu/to/to_1691C8	.data.sa_cond	0x30e0e8	0x778
 game/menu/to/to_1691C8	.data.sa_set	0x30e860	0x40
 game/menu/to/to_1691C8	.data.sa_action	0x30e8a0	0x28

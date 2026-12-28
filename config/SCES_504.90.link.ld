@@ -877,6 +877,20 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xd7e3, "Wrong size: build/src/game/movie/movie_cd.c.o(.data.movie_cd_mode)");
         . = 0x30dce3 - 0x300500;
         build/build/cut/data.data_0030DCE3.s.o(.data)
+        . = 0x30dcf0 - 0x300500;
+        build/src/game/movie/movie_str.c.o(.data.movie_quant_intra)
+        ASSERT(. == ADDR(.data) + 0xd830, "Wrong size: build/src/game/movie/movie_str.c.o(.data.movie_quant_intra)");
+        . = 0x30dd30 - 0x300500;
+        build/src/game/movie/movie_str.c.o(.data.movie_quant_non_intra)
+        ASSERT(. == ADDR(.data) + 0xd870, "Wrong size: build/src/game/movie/movie_str.c.o(.data.movie_quant_non_intra)");
+        . = 0x30dd70 - 0x300500;
+        build/src/game/movie/movie_str.c.o(.data.movie_zigzag)
+        ASSERT(. == ADDR(.data) + 0xd8b0, "Wrong size: build/src/game/movie/movie_str.c.o(.data.movie_zigzag)");
+        . = 0x30ddb0 - 0x300500;
+        build/src/game/movie/movie_str.c.o(.data.movie_alternate_scan)
+        ASSERT(. == ADDR(.data) + 0xd8f0, "Wrong size: build/src/game/movie/movie_str.c.o(.data.movie_alternate_scan)");
+        . = 0x30ddf0 - 0x300500;
+        build/build/cut/data.data_0030DDF0.s.o(.data)
         . = 0x30e0e8 - 0x300500;
         build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)
         ASSERT(. == ADDR(.data) + 0xe360, "Wrong size: build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)");
