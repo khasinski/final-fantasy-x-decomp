@@ -394,3 +394,10 @@ void yiClutAlloc_copy16(YiRenderWork *o, R2Quad *src, int idx, int sub) {
     d->c = src->c;
     d->d = src->d;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* CLUT addresses within one 0x800-word allocation. The slot counter in
+ * yiClutAlloc_get256 wraps after each group of four palettes. */
+u32 g_YiClutOffsetsMode2[4] PAL_DATA("yi_clut_mode2") = { 0x400, 0x500, 0x600, 0x700 };
+u32 g_YiClutOffsetsMode34[4] PAL_DATA("yi_clut_mode34") = { 0x100, 0x300, 0x500, 0x700 };
+#endif

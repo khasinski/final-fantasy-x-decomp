@@ -15,6 +15,8 @@ game/menu/to/to_1691C8	.data.sa_action	0x30e8a0	0x28
 game/sa/sa_task	.data.sa_start	0x30e8c8	0x20
 game/sa/sa_task	.data.sa_enter	0x30e8e8	0x20
 game/sa/sa_task	.data.sa_leave	0x30e908	0x20
+game/yi/yi_18AA10	.data.yi_clut_mode2	0x312ea0	0x10
+game/yi/yi_18AA10	.data.yi_clut_mode34	0x312eb0	0x10
 game/yi/yi_18D0F8	.data.atel8	0x312f00	0x6b0
 game/rc/bg/rcbgFP	.data.map097	0x313990	0x240
 game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
