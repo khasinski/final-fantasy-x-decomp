@@ -692,7 +692,21 @@ SECTIONS
         build/src/game/main/mem.c.o(.data.sg_mem_owners)
         ASSERT(. == ADDR(.data) + 0x7aa0, "Wrong size: build/src/game/main/mem.c.o(.data.sg_mem_owners)");
         . = 0x307fa0 - 0x300500;
-        build/build/cut/data.data_00307FA0.s.o(.data)
+        build/src/game/main/sg_11EE40.c.o(.data.sg_pc_ignore)
+        ASSERT(. == ADDR(.data) + 0x7aa4, "Wrong size: build/src/game/main/sg_11EE40.c.o(.data.sg_pc_ignore)");
+        . = 0x307fa4 - 0x300500;
+        build/build/cut/data.data_00307FA4.s.o(.data)
+        . = 0x307fa8 - 0x300500;
+        build/src/game/main/sg_11EE40.c.o(.data.sg_capture_bmp)
+        ASSERT(. == ADDR(.data) + 0x7ade, "Wrong size: build/src/game/main/sg_11EE40.c.o(.data.sg_capture_bmp)");
+        . = 0x307fde - 0x300500;
+        build/src/game/main/sg_11EE40.c.o(.data.sg_capture_mode)
+        ASSERT(. == ADDR(.data) + 0x7adf, "Wrong size: build/src/game/main/sg_11EE40.c.o(.data.sg_capture_mode)");
+        . = 0x307fdf - 0x300500;
+        build/src/game/main/sg_11EE40.c.o(.data.sg_capture_filter)
+        ASSERT(. == ADDR(.data) + 0x7ae0, "Wrong size: build/src/game/main/sg_11EE40.c.o(.data.sg_capture_filter)");
+        . = 0x307fe0 - 0x300500;
+        build/build/cut/data.data_00307FE0.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");

@@ -380,3 +380,20 @@ void Sg_CaptureToFileZ(char *name)
     user_free(buf2, 6);
     user_free(buf1, 6);
 }
+
+#ifndef FFX_PARTIAL_EE
+s32 g_SgPcReadErrIgnore PAL_DATA("sg_pc_ignore") = 1;
+
+/* Sg_CaptureToFile writes a 24-bit BMP header and patches its height for PAL. */
+#define BMP_LE16(n) ((n) & 255), (((n) >> 8) & 255)
+#define BMP_LE32(n) BMP_LE16(n), BMP_LE16((n) >> 16)
+u8 g_SgCaptureBmpHeader[54] PAL_DATA("sg_capture_bmp") = {
+    'B', 'M', BMP_LE32(54 + 512 * 448 * 3), BMP_LE32(0), BMP_LE32(54),
+    BMP_LE32(40), BMP_LE32(512), BMP_LE32(448), BMP_LE16(1), BMP_LE16(24),
+    BMP_LE32(0), BMP_LE32(512 * 448 * 3)
+};
+#undef BMP_LE32
+#undef BMP_LE16
+s8 g_SgCaptureMode PAL_DATA("sg_capture_mode") = 2;
+s8 g_SgCaptureFilter PAL_DATA("sg_capture_filter") = 1;
+#endif

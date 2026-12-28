@@ -32,6 +32,10 @@ game/main/sg_11A538	.data.sg_screen_sizes	0x307f10	0x1c
 game/main/sg_11A538	.data.sg_frame_count	0x307f2c	0x4	D_00307F2C=0
 game/main/mem	.data.sg_mem_ignore	0x307f58	0x4
 game/main/mem	.data.sg_mem_owners	0x307f60	0x40
+game/main/sg_11EE40	.data.sg_pc_ignore	0x307fa0	0x4
+game/main/sg_11EE40	.data.sg_capture_bmp	0x307fa8	0x36
+game/main/sg_11EE40	.data.sg_capture_mode	0x307fde	0x1
+game/main/sg_11EE40	.data.sg_capture_filter	0x307fdf	0x1
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_126D68	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0
