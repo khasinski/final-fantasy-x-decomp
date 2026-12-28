@@ -1023,6 +1023,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xe798, "Wrong size: build/src/game/yi/yiimage_17DC98.c.o(.data.yi_psm_names)");
         . = 0x30ec98 - 0x300500;
         build/build/cut/data.data_0030EC98.s.o(.data)
+        . = 0x30ecf8 - 0x300500;
+        build/src/game/yi/yi_180618.c.o(.data.yi_packed_names)
+        ASSERT(. == ADDR(.data) + 0xe8f8, "Wrong size: build/src/game/yi/yi_180618.c.o(.data.yi_packed_names)");
+        . = 0x30edf8 - 0x300500;
+        build/build/cut/data.data_0030EDF8.s.o(.data)
         . = 0x312ea0 - 0x300500;
         build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode2)
         ASSERT(. == ADDR(.data) + 0x129b0, "Wrong size: build/src/game/yi/yi_18AA10.c.o(.data.yi_clut_mode2)");

@@ -167,3 +167,11 @@ int Yi_GetPackedFileSize(u32 group, int idx) {
     }
     return size;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TkResolveMapFileName selects the field or battle index by group. */
+char g_YiPackedFileNames[2][0x80] PAL_DATA("yi_packed_names") = {
+    "/ffx/proj/event/header/mapfile2.idx",
+    "/ffx/proj/map/btlmaster/info/btlmapfile2.idx"
+};
+#endif
