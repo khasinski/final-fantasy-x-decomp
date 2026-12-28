@@ -2638,3 +2638,9 @@ void MsScreenResetShake(u32 i) {
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Initial dimensions of the PAL viewport before MsScreenInit. */
+int g_MsScreenWidth PAL_DATA("ms_screen_width") = 512;
+int g_MsScreenHeight PAL_DATA("ms_screen_height") = 416;
+#endif
