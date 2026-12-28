@@ -646,6 +646,21 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x130b0, "Wrong size: build/src/game/yi/yi_18D0F8.c.o(.data.atel8)");
         . = 0x3135b0 - 0x300500;
         build/build/cut/data.data_003135B0.s.o(.data)
+        . = 0x3135c0 - 0x300500;
+        g_RcbgGuideAxisColors = . + 0x10;
+        build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_debug_colors)
+        ASSERT(. == ADDR(.data) + 0x13140, "Wrong size: build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_debug_colors)");
+        . = 0x313640 - 0x300500;
+        build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_axis_x)
+        ASSERT(. == ADDR(.data) + 0x13170, "Wrong size: build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_axis_x)");
+        . = 0x313670 - 0x300500;
+        build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_axis_y)
+        ASSERT(. == ADDR(.data) + 0x131a0, "Wrong size: build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_axis_y)");
+        . = 0x3136a0 - 0x300500;
+        build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_axis_z)
+        ASSERT(. == ADDR(.data) + 0x131d0, "Wrong size: build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_axis_z)");
+        . = 0x3136d0 - 0x300500;
+        build/build/cut/data.data_003136D0.s.o(.data)
         . = 0x313990 - 0x300500;
         build/src/game/rc/bg/rcbgFP.c.o(.data.map097)
         ASSERT(. == ADDR(.data) + 0x136d0, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.map097)");

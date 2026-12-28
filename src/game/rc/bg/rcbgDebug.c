@@ -250,7 +250,7 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1)
     rcbgRestoreReg();
 }
 
-extern u8 g_RcbgDebugColors[][0x10];
+extern float g_RcbgDebugColors[][4];
 void rcbgScaleMatrix100(float *matrix);
 void rcCalcPersMatrix(void *, void *);
 void sceVu0DivVectorXYZ(void *, void *, float);
@@ -398,10 +398,10 @@ void rcbgGuideAxisMarkerUnit(R2Pkt *a0, void *a1)
     rcbgGuideAxisMarker(a0, a1, 1);
 }
 
-extern u8 g_RcbgGuideAxisColors[];
-extern u8 g_RcbgGuideAxisPointsX[];
-extern u8 g_RcbgGuideAxisPointsY[];
-extern u8 g_RcbgGuideAxisPointsZ[];
+extern float g_RcbgGuideAxisColors[][4];
+extern float g_RcbgGuideAxisPointsX[][4];
+extern float g_RcbgGuideAxisPointsY[][4];
+extern float g_RcbgGuideAxisPointsZ[][4];
 void rcPacketCircle(R2Pkt *a0, float *a1, float x, float y, float z);
 
 void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
@@ -412,13 +412,13 @@ void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
     u8 *w = (u8 *)R2_DBGWORK_FULL;
     float fmod;
 
-    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors, s);
+    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors[0], s);
     rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsX, 3, v1, a1);
 
-    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors + 0x10, s);
+    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors[1], s);
     rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsY, 3, v1, a1);
 
-    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors + 0x30, s);
+    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors[3], s);
     rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsZ, 3, v1, a1);
 
     rcCalcPersMatrix(a1, a1);
@@ -427,7 +427,7 @@ void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
     sceVu0DivVectorXYZ(v0, v0, v0[3]);
 
     fmod = (float)(*(s32 *)(w + 0x58) % 8);
-    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors + 0x60, s);
+    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors[6], s);
     rcPacketCircle(a0, v1, v0[0], v0[1], fmod);
 }
 
@@ -1466,3 +1466,29 @@ R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, fl
     return q;
 }
 
+
+#ifndef FFX_PARTIAL_EE
+/* Guide marker and skeleton RGBA colors. g_RcbgGuideAxisColors starts
+ * at the red row, used by rcbgGuideAxisMarker for X, Y, Z and the origin. */
+float g_RcbgDebugColors[8][4] PAL_DATA("rcbg_debug_colors") = {
+    {   0,   0,   0, 128 },
+    { 192,   0,   0, 128 },
+    {   0, 192,   0, 128 },
+    { 192, 192,   0, 128 },
+    {   0,   0, 192, 128 },
+    { 192,   0, 192, 128 },
+    {   0, 192, 192, 128 },
+    { 192, 192, 192, 128 },
+};
+
+/* rcbgGuidePackPoints draws each axis through the origin. */
+float g_RcbgGuideAxisPointsX[3][4] PAL_DATA("rcbg_axis_x") = {
+    { -10, 0, 0, 1 }, { 0, 0, 0, 1 }, { 10, 0, 0, 1 },
+};
+float g_RcbgGuideAxisPointsY[3][4] PAL_DATA("rcbg_axis_y") = {
+    { 0, -10, 0, 1 }, { 0, 0, 0, 1 }, { 0, 10, 0, 1 },
+};
+float g_RcbgGuideAxisPointsZ[3][4] PAL_DATA("rcbg_axis_z") = {
+    { 0, 0, -10, 1 }, { 0, 0, 0, 1 }, { 0, 0, 10, 1 },
+};
+#endif

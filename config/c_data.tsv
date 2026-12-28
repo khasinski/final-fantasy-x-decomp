@@ -22,6 +22,10 @@ game/yi/yi_18B680	.data.yi_hsl_i	0x312ed0	0x8
 game/yi/yi_18B680	.data.yi_hsv_vf1	0x312ee0	0x10
 game/yi/yi_18B680	.data.yi_hsv_i	0x312ef0	0x8
 game/yi/yi_18D0F8	.data.atel8	0x312f00	0x6b0
+game/rc/bg/rcbgDebug	.data.rcbg_debug_colors	0x3135c0	0x80	g_RcbgGuideAxisColors=0x10
+game/rc/bg/rcbgDebug	.data.rcbg_axis_x	0x313640	0x30
+game/rc/bg/rcbgDebug	.data.rcbg_axis_y	0x313670	0x30
+game/rc/bg/rcbgDebug	.data.rcbg_axis_z	0x3136a0	0x30
 game/rc/bg/rcbgFP	.data.map097	0x313990	0x240
 game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
 game/battle/ms_1A56F8	.data.ms_screen_width	0x314250	0x4
