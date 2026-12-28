@@ -1686,7 +1686,10 @@ SECTIONS
         build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_block)
         ASSERT(. == ADDR(.data) + 0x72ba0, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.ke_clut_block)");
         . = 0x3730a0 - 0x300500;
-        build/build/cut/data.data_003730A0.s.o(.data)
+        build/src/game/particle/eiProg/ppp_28B480.c.o(.data.ke_translate_identity)
+        ASSERT(. == ADDR(.data) + 0x72bb0, "Wrong size: build/src/game/particle/eiProg/ppp_28B480.c.o(.data.ke_translate_identity)");
+        . = 0x3730b0 - 0x300500;
+        build/build/cut/data.data_003730B0.s.o(.data)
         . = 0x3730f8 - 0x300500;
         build/src/game/op/op_2931B0.c.o(.data.op_user_name)
         ASSERT(. == ADDR(.data) + 0x72c14, "Wrong size: build/src/game/op/op_2931B0.c.o(.data.op_user_name)");

@@ -976,3 +976,9 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
     sceGsSyncPath(0, 0);
     op_spr_free(sizeof(*buf));
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Reset just the translation row of the rotation matrix to (0,0,0,1). */
+u_long128 g_KeMatTranslateRowIdentity PAL_DATA("ke_translate_identity") =
+    U128(3F80000000000000, 0000000000000000);
+#endif

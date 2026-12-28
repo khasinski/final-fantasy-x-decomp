@@ -263,6 +263,7 @@ game/particle/ke_2803C0	.data.ke_strip_tags	0x373010	0x30
 game/particle/ke_2803C0	.data.ke_end_tag	0x373040	0x10
 game/particle/ke_2803C0	.data.ke_clut_steps	0x373060	0x20
 game/particle/ke_2803C0	.data.ke_clut_block	0x373080	0x20
+game/particle/eiProg/ppp_28B480	.data.ke_translate_identity	0x3730a0	0x10
 game/op/op_2931B0	.data.op_user_name	0x3730f8	0x1c
 game/op/opus_294CD8	.data	0x373118	0x430
 game/op/op_2967E8	.data.op_last_key	0x373554	0x4
