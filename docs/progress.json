@@ -858,6 +858,7 @@
         "asm_register_pin": 1,
         "asm_symbol_alias": 1,
         "asm_vu0_mmi": 28,
+        "data_names": 136,
         "func_names": 4,
         "goto": 6,
         "offset_deref": 6,
@@ -867,8 +868,8 @@
         "asm_empty_barrier": 3,
         "asm_register_pin": 9,
         "asm_vu0_mmi": 8,
-        "data_names": 3,
-        "func_names": 22,
+        "data_names": 39,
+        "func_names": 28,
         "goto": 9,
         "temp": 90,
         "var": 34
@@ -918,7 +919,7 @@
       "src/game/menu/tk": {
         "asm_empty_barrier": 4,
         "asm_register_pin": 5,
-        "data_names": 25,
+        "data_names": 29,
         "func_names": 20,
         "goto": 135,
         "pointer_literal": 7
@@ -979,6 +980,7 @@
         "asm_empty_barrier": 2,
         "asm_register_pin": 2,
         "asm_vu0_mmi": 14,
+        "data_names": 16,
         "func_names": 4,
         "goto": 7,
         "offset_deref": 42,
@@ -1125,8 +1127,8 @@
       "asm_symbol_alias": 105,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
-      "data_names": 833,
-      "func_names": 808,
+      "data_names": 1025,
+      "func_names": 814,
       "goto": 735,
       "offset_deref": 323,
       "phi": 0,
@@ -2163,35 +2165,41 @@
                 "zero_spans": 0
               },
               "source": {
-                "mixed_spans": 2892,
-                "nonzero_bytes": 1222,
-                "zero_bytes": 1746,
-                "zero_spans": 76
+                "mixed_spans": 51708,
+                "nonzero_bytes": 12771,
+                "zero_bytes": 39057,
+                "zero_spans": 120
               },
               "unclassified_blob": {
-                "mixed_spans": 216772,
-                "nonzero_bytes": 106777,
-                "zero_bytes": 1872843,
-                "zero_spans": 1762848
+                "mixed_spans": 167668,
+                "nonzero_bytes": 95228,
+                "zero_bytes": 1835524,
+                "zero_spans": 1763084
+              },
+              "zero_fill": {
+                "mixed_spans": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 8,
+                "zero_spans": 8
               }
             },
             "extracted_assets": 543008,
             "link_span": {
               "bytes": 2525696,
               "retail_converted": 0,
-              "retail_copy": 2522728,
-              "retail_elf": 2522728,
+              "retail_copy": 2473860,
+              "retail_elf": 2473860,
               "retail_relocated": 0,
-              "source": 2968,
-              "zero_fill": 0
+              "source": 51828,
+              "zero_fill": 8
             },
             "retail_converted": 0,
-            "retail_copy": 2522628,
-            "retail_elf": 2522628,
+            "retail_copy": 2473760,
+            "retail_elf": 2473760,
             "retail_relocated": 0,
-            "source": 2968,
-            "unclassified_blob": 1979620,
-            "zero_fill": 0
+            "source": 51828,
+            "unclassified_blob": 1930752,
+            "zero_fill": 8
           },
           ".lit4": {
             "bytes": 1164,
@@ -2234,11 +2242,11 @@
           "absolute_globals": 124,
           "after_text_bytes": 96,
           "fallback_addresses": 0,
-          "globals": 22415,
+          "globals": 22285,
           "included_addresses": {
             "build/pal_externals.ld": 124
           },
-          "relative_placements": 516,
+          "relative_placements": 663,
           "section_addresses": 6,
           "symbol_addresses": 0
         }

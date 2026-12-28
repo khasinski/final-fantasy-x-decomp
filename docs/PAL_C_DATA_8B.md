@@ -139,7 +139,9 @@ At each checkpoint all ten packed EE files matched their local
 originals byte for byte and by registered SHA-256. The pointer review
 file matched the pilot exactly (8,132 rows, 7,237 confirmed fixed by
 cross-release comparisons). This preserves the 895 rows without that
-particular evidence.
+particular evidence. The six distinct sound drivers across the ten
+releases also matched at both checkpoints. All 228 tests ran successfully
+across the host and Docker runs combined. Their skip sets were disjoint.
 
 ## Scope and pace
 
@@ -147,7 +149,8 @@ With parallel manual work and quick PAL comparisons, setup and the
 pointer group took about 14 minutes. The structure group took another
 seven minutes. Host compatibility checks and the EE section guard
 brought the source pass to about 24 minutes. Full regional builds,
-effect checks and compiler measurements overlapped this work.
+effect checks and compiler measurements overlapped this work. The
+refreshed report was ready after about 48 minutes including verification.
 
 `atel_145938.c` registers groups whose tables belong to handler files.
 The large spans examined in `ms_1A56F8.c` include zero state and aliases.

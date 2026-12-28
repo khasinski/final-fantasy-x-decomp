@@ -56,16 +56,17 @@ columns count individual bytes, including zeros inside pointers and records.
 
 | Origin | Bytes | In zero spans | In other spans | Zero bytes | Nonzero bytes |
 |---|---:|---:|---:|---:|---:|
-| Typed C | 2,968 | 76 | 2,892 | 1,746 | 1,222 |
+| Typed C | 51,828 | 120 | 51,708 | 39,057 | 12,771 |
 | Identified assets | 543,008 | 0 | 543,008 | 183,196 | 359,812 |
-| Unclassified split | 1,979,620 | 1,762,848 | 216,772 | 1,872,843 | 106,777 |
+| Unclassified split | 1,930,752 | 1,763,084 | 167,668 | 1,835,524 | 95,228 |
+| Linker fill | 8 | 8 | 0 | 8 | 0 |
 
 [Identified assets](docs/PAL_C_DATA.md) remain in the disc split. The
 [unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses)
 may include additional assets.
 The linker map covers 2,525,696 bytes, including
 100 trailing bytes outside the packed section.
-The link has 124 absolute symbols among 22,415 globals and
+The link has 124 absolute symbols among 22,285 globals and
 96 bytes between linked `.text` and the fixed start of `.data`.
 
 ### Battle effects
