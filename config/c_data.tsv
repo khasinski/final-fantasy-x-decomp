@@ -159,6 +159,10 @@ game/menu/tk/tk_237888	.data.tk_wshop	0x326040	0x20	g_TkMenuWShopLinkDummy=0x1c
 game/menu/tk/tk_23A450	.data.tk_ishop	0x326148	0x20	g_TkMenuIShopLinkDummy=0x1c
 game/menu/tk/tk_23C658	.data.tutorials	0x326290	0x70
 game/menu/tk/tk_23C658	.data.tk_tuto	0x326300	0x20	g_TkMenuTutoLinkDummy=0x1c
+game/menu/tk/tk_23CBD0	.data.icon_bg	0x326330	0x40
+game/menu/tk/tk_23CBD0	.data.icon_dirs	0x326370	0x30
+game/menu/tk/tk_23CBD0	.data.icon_colors	0x3263a0	0x30
+game/menu/tk/tk_23CBD0	.data.icon_ambient	0x3263d0	0x10
 game/menu/tk/tk_23CBD0	.data.tk_load	0x3263e8	0x20	g_TkMenuLoadLinkDummy=0x1c
 game/menu/tk/tk_23CBD0	.data.tk_save	0x326410	0x20
 game/menu/tk/tk_242040	.data.tk_first_read	0x326440	0x20
@@ -169,6 +173,24 @@ game/menu/tk/tk_249928	.data.tk_ability_map2	0x326db0	0x20
 game/menu/tk/tk_24B828	.data.tk_item	0x326dd8	0x20
 game/menu/tk/tk_24B828	.data.tk_ability	0x326e00	0x20
 game/menu/menu_250D00	.data.tk_help	0x326e28	0x20
+game/menu/tk/tk_23CBD0	.data.save_slps25088	0x326e50	0xd
+game/menu/tk/tk_23CBD0	.data.save_slus20312	0x326e60	0xd
+game/menu/tk/tk_23CBD0	.data.save_sces50490	0x326e70	0xd
+game/menu/tk/tk_23CBD0	.data.save_sces50492	0x326e80	0xd
+game/menu/tk/tk_23CBD0	.data.save_sces50494	0x326e90	0xd
+game/menu/tk/tk_23CBD0	.data.save_sces50493	0x326ea0	0xd
+game/menu/tk/tk_23CBD0	.data.save_sces50491	0x326eb0	0xd
+game/menu/tk/tk_23CBD0	.data.save_slpm65115	0x326ec0	0xd
+game/menu/tk/tk_23CBD0	.data.save_testkr	0x326ed0	0xd
+game/menu/tk/tk_23CBD0	.data.save_suffix	0x326ee0	0xb
+game/menu/tk/tk_23CBD0	.data.save_icon	0x326ef0	0xf
+game/menu/tk/tk_23CBD0	.data.save_title	0x326f00	0x9
+game/menu/tk/tk_23CBD0	.data.save_inter	0x326f10	0x9
+game/menu/tk/tk_23CBD0	.data.save_zero	0x326f20	0x2
+game/menu/tk/tk_23CBD0	.data.save_colon	0x326f28	0x3
+game/menu/tk/tk_23CBD0	.data.save_space	0x326f38	0x3
+game/menu/tk/tk_23CBD0	.data.save_open	0x326f48	0x3
+game/menu/tk/tk_23CBD0	.data.save_close	0x326f50	0x3
 game/menu/tk/tk_250F68	.data.tk_hdd	0x326fd8	0x20
 game/sqs/sqs_251178	.data.sqs_send	0x327018	0x4
 game/sqs/sqs_251178	.data.sqs_standby_send	0x32701c	0x4

@@ -317,12 +317,12 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int slot)
     return hdr->seconds;
 }
 
-typedef struct Blk40 { u8 d[0x40]; } Blk40;
-typedef struct Blk30 { u8 d[0x30]; } Blk30;
-typedef struct Blk10 { u8 d[0x10]; } Blk10;
-extern Blk40 g_MenuSaveIconSysBgColors;
-extern Blk30 g_MenuSaveIconSysLightDirs, g_MenuSaveIconSysLightColors;
-extern Blk10 g_MenuSaveIconSysAmbient;
+typedef struct IconBackdrop { s32 corners[4][4]; } IconBackdrop;
+typedef struct IconLights { float light[3][4]; } IconLights;
+typedef struct IconAmbient { float color[4]; } IconAmbient;
+extern IconBackdrop g_MenuSaveIconSysBgColors;
+extern IconLights g_MenuSaveIconSysLightDirs, g_MenuSaveIconSysLightColors;
+extern IconAmbient g_MenuSaveIconSysAmbient;
 
 typedef struct McIconSys {
     u8 head[4];
@@ -330,10 +330,10 @@ typedef struct McIconSys {
     u16 newLine;       /* byte of the title where the second line begins */
     u8 pad8[4];
     s32 transparency;  /* of the background */
-    Blk40 backColors;  /* four corners */
-    Blk30 lightDirs;
-    Blk30 lightColors;
-    Blk10 ambient;
+    IconBackdrop backColors;
+    IconLights lightDirs;
+    IconLights lightColors;
+    IconAmbient ambient;
     char title[0x44];
     char icon1[0x40];
     char icon2[0x40];
@@ -3050,4 +3050,48 @@ V5Proc g_TkMenuSaveProcs PAL_DATA("tk_save") = {
     .sleep = (void (*)(V5Proc *))MenuSaveLoad_SleepNop,
     .remove = (void (*)(V5Proc *))MenuSaveLoad_ClearDebugLock,
 };
+#endif
+
+#ifndef FFX_PARTIAL_EE
+/* MenuSave_BuildIconSys copies the four background corners, three lights
+ * and ambient color into the memory card browser's icon.sys. */
+IconBackdrop g_MenuSaveIconSysBgColors PAL_DATA("icon_bg") = { {
+    { 0, 0, 128, 0 }, { 0, 0, 128, 0 },
+    { 0, 0,  32, 0 }, { 0, 0,  32, 0 }
+} };
+IconLights g_MenuSaveIconSysLightDirs PAL_DATA("icon_dirs") = { {
+    {  0.5f,  0.5f,  0.5f, 0.0f },
+    {  0.0f, -0.4f, -0.1f, 0.0f },
+    { -0.5f, -0.5f,  0.5f, 0.0f }
+} };
+IconLights g_MenuSaveIconSysLightColors PAL_DATA("icon_colors") = { {
+    { 0.48f, 0.48f, 0.03f, 0.0f },
+    { 0.50f, 0.33f, 0.20f, 0.0f },
+    { 0.14f, 0.14f, 0.38f, 0.0f }
+} };
+IconAmbient g_MenuSaveIconSysAmbient PAL_DATA("icon_ambient") = { { 0.5f, 0.5f, 0.5f, 0.0f } };
+
+/* TOMenuMakeSaveFileName picks a product prefix before adding the slot
+ * format. The icon in that directory has its own slot format. */
+char g_MenuSaveProductSlps25088[] PAL_DATA("save_slps25088") = "BISLPS-25088";
+char g_MenuSaveProductSlus20312[] PAL_DATA("save_slus20312") = "BASLUS-20312";
+char g_MenuSaveProductSces50490[] PAL_DATA("save_sces50490") = "BESCES-50490";
+char g_MenuSaveProductSces50492[] PAL_DATA("save_sces50492") = "BESCES-50492";
+char g_MenuSaveProductSces50494[] PAL_DATA("save_sces50494") = "BESCES-50494";
+char g_MenuSaveProductSces50493[] PAL_DATA("save_sces50493") = "BESCES-50493";
+char g_MenuSaveProductSces50491[] PAL_DATA("save_sces50491") = "BESCES-50491";
+char g_MenuSaveProductSlpm65115[] PAL_DATA("save_slpm65115") = "BISLPM-65115";
+char g_MenuSaveProductTestKr[] PAL_DATA("save_testkr") = "TESTKR-00000";
+char g_MenuSaveFileSuffixFmt[] PAL_DATA("save_suffix") = "FF0906%02d";
+char g_MenuSaveIconFileName[] PAL_DATA("save_icon") = "010906%02d.ico";
+
+/* MenuSave_DicText writes the title in Shift-JIS. The number formatter
+ * takes the two bytes of full-width zero and adds the digit to byte two. */
+char g_MenuSaveTitleFF10Sjis[] PAL_DATA("save_title") = "\x82\x65\x82\x65\x82\x50\x82\x4f"; /* ＦＦ１０ */
+char g_MenuSaveTitleInterSjis[] PAL_DATA("save_inter") = "\x83\x43\x83\x93\x83\x5e\x81\x5b"; /* インター */
+unsigned char g_MenuSaveSjisDigitBase[2] PAL_DATA("save_zero") = { 0x82, 0x4f };
+char g_MenuSaveSjisColon[] PAL_DATA("save_colon") = "\x81\x46";
+char g_MenuSaveSjisSpaceSlash[] PAL_DATA("save_space") = "\x81\x40";
+char g_MenuSaveSjisBracketOpen[] PAL_DATA("save_open") = "\x81\x6d";
+char g_MenuSaveSjisBracketClose[] PAL_DATA("save_close") = "\x81\x6e";
 #endif
