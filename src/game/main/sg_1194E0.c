@@ -274,3 +274,12 @@ void Sg_CameraSetPlayer(void)
     g_SgCameraPos[2] = g_SgCameraRef[2] + v[2];
     Sg_CalcCameraMatrix();
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Homogeneous camera vectors. Sg_ControlCamera uses pitch and yaw in radians. */
+float g_SgCameraPos[4] PAL_DATA("sg_camera_pos") = { 0.0f, -200.0f, -900.0f, 1.0f };
+float g_SgCameraRef[4] PAL_DATA("sg_camera_ref") = { 0.0f, 0.0f, 0.0f, 1.0f };
+float g_SgCameraRefOffset[4] PAL_DATA("sg_camera_offset") = { 0.0f, 0.0f, 0.0f, 1.0f };
+float g_SgCameraAngle[2] PAL_DATA("sg_camera_angle") = { 0.0f, -3.141592f / 2.0f };
+s32 g_SgMouseCameraPitchStep PAL_DATA("sg_mouse_pitch") = 0;
+#endif

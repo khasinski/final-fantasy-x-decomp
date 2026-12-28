@@ -651,6 +651,25 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x79ac, "Wrong size: build/src/game/chr/ch_116CB8.c.o(.data.chr_specular_texture)");
         . = 0x307eac - 0x300500;
         build/build/cut/data.data_00307EAC.s.o(.data)
+        . = 0x307ec0 - 0x300500;
+        build/src/game/main/sg_1194E0.c.o(.data.sg_camera_pos)
+        ASSERT(. == ADDR(.data) + 0x79d0, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_camera_pos)");
+        . = 0x307ed0 - 0x300500;
+        build/src/game/main/sg_1194E0.c.o(.data.sg_camera_ref)
+        ASSERT(. == ADDR(.data) + 0x79e0, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_camera_ref)");
+        . = 0x307ee0 - 0x300500;
+        build/src/game/main/sg_1194E0.c.o(.data.sg_camera_offset)
+        ASSERT(. == ADDR(.data) + 0x79f0, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_camera_offset)");
+        . = 0x307ef0 - 0x300500;
+        build/src/game/main/sg_1194E0.c.o(.data.sg_camera_angle)
+        ASSERT(. == ADDR(.data) + 0x79f8, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_camera_angle)");
+        . = 0x307ef8 - 0x300500;
+        build/build/cut/data.data_00307EF8.s.o(.data)
+        . = 0x307f04 - 0x300500;
+        build/src/game/main/sg_1194E0.c.o(.data.sg_mouse_pitch)
+        ASSERT(. == ADDR(.data) + 0x7a08, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_mouse_pitch)");
+        . = 0x307f08 - 0x300500;
+        build/build/cut/data.data_00307F08.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");

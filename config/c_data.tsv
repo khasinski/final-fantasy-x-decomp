@@ -22,6 +22,11 @@ game/main/sg_115E70	.data.sg_toggle	0x3038e0	0x4
 game/main/sg_115E70	.data.sg_camera_follow	0x3038e4	0x1
 game/main/sg_115E70	.data.sg_exec_frames	0x3038ec	0x1
 game/chr/ch_116CB8	.data.chr_specular_texture	0x307ea8	0x4
+game/main/sg_1194E0	.data.sg_camera_pos	0x307ec0	0x10
+game/main/sg_1194E0	.data.sg_camera_ref	0x307ed0	0x10
+game/main/sg_1194E0	.data.sg_camera_offset	0x307ee0	0x10
+game/main/sg_1194E0	.data.sg_camera_angle	0x307ef0	0x8
+game/main/sg_1194E0	.data.sg_mouse_pitch	0x307f04	0x4
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_126D68	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0
