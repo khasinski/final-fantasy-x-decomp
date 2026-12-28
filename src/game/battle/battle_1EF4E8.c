@@ -130,3 +130,11 @@ void *MsNativeGetBuildDateString(void)
 {
     return &g_MsNativeBuildDateString;
 }
+
+#ifndef FFX_PARTIAL_EE
+#include "../atel/native_table.h"
+
+AtelOperation g_AtelNativeTableId9[1] __attribute__((section(".data.atel9"))) = {
+    ATEL_INT(Native_9000_DebugPrint),
+};
+#endif
