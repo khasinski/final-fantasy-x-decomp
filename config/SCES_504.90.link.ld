@@ -2505,6 +2505,21 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x1e3500, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.op_effect_packets)");
         . = 0x4e3a00 - 0x300500;
         build/build/cut/data.data_004E3A00.s.o(.data)
+        . = 0x4f3f80 - 0x300500;
+        build/src/game/op/op_2B33F8.c.o(.data.op_stack_index)
+        ASSERT(. == ADDR(.data) + 0x1f3a81, "Wrong size: build/src/game/op/op_2B33F8.c.o(.data.op_stack_index)");
+        . = 0x4f3f81 - 0x300500;
+        build/build/cut/data.data_004F3F81.s.o(.data)
+        . = 0x4f4050 - 0x300500;
+        build/src/game/op/op_2B33F8.c.o(.data.op_view_screen)
+        ASSERT(. == ADDR(.data) + 0x1f3b90, "Wrong size: build/src/game/op/op_2B33F8.c.o(.data.op_view_screen)");
+        . = 0x4f4090 - 0x300500;
+        build/build/cut/data.data_004F4090.s.o(.data)
+        . = 0x4f4110 - 0x300500;
+        build/src/game/op/op_2B33F8.c.o(.data.op_tail_index)
+        ASSERT(. == ADDR(.data) + 0x1f3c11, "Wrong size: build/src/game/op/op_2B33F8.c.o(.data.op_tail_index)");
+        . = 0x4f4111 - 0x300500;
+        build/build/cut/data.data_004F4111.s.o(.data)
         . = 0x4f4120 - 0x300500;
         build/src/game/op/op_2B4FF8.c.o(.data.op_axis_y)
         ASSERT(. == ADDR(.data) + 0x1f3c30, "Wrong size: build/src/game/op/op_2B4FF8.c.o(.data.op_axis_y)");
@@ -2618,6 +2633,12 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x2516d0, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_hide)");
         . = 0x551bd0 - 0x300500;
         build/build/cut/data.data_00551BD0.s.o(.data)
+        . = 0x551ca8 - 0x300500;
+        g_OpPad1State = . + 0x14;
+        build/src/game/op/op_2B33F8.c.o(.data.op_pads)
+        ASSERT(. == ADDR(.data) + 0x2517d0, "Wrong size: build/src/game/op/op_2B33F8.c.o(.data.op_pads)");
+        . = 0x551cd0 - 0x300500;
+        build/build/cut/data.data_00551CD0.s.o(.data)
         . = 0x551f00 - 0x300500;
         build/src/game/op/op_2967E8.c.o(.data.op_current_sub)
         ASSERT(. == ADDR(.data) + 0x251a04, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_current_sub)");

@@ -620,3 +620,14 @@ void func_002B45E0(void)
         func_2067600();
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Scratchpad allocation advances the two stack indices independently. */
+s8 g_OpScratchStackIdx PAL_DATA("op_stack_index") = 0;
+s8 g_OpSprTailTop PAL_DATA("op_tail_index") = 0;
+u8 g_OpViewScreenMatrix[4 * sizeof(Vec4)] PAL_DATA("op_view_screen") __attribute__((aligned(16))) = { 0 };
+
+/* The frame loop calls op_pad_set for pads 0 and 1. The debug commands
+ * also read the second pad directly through g_OpPad1State. */
+OpPadState g_OpPadState[2] PAL_DATA("op_pads") = { 0 };
+#endif

@@ -419,6 +419,9 @@ game/op/op_2B1E08	.data.op_dma_gif	0x3f395c	0x4
 game/op/op_2B1E08	.data.op_dma_from_spr	0x3f3960	0x4
 game/op/op_2B1E08	.data.op_dma_to_spr	0x3f3964	0x4
 game/op/op_2B1720	.data.op_effect_packets	0x3f3a00	0xf0000
+game/op/op_2B33F8	.data.op_stack_index	0x4f3f80	0x1
+game/op/op_2B33F8	.data.op_view_screen	0x4f4050	0x40
+game/op/op_2B33F8	.data.op_tail_index	0x4f4110	0x1
 game/op/op_2B4FF8	.data.op_axis_y	0x4f4120	0x10
 game/op/op_2B4FF8	.data.op_axis_z	0x4f4130	0x10
 game/op/op_2B6B50	.data.op_prim_sizes	0x4f4140	0x20	D_004F4140=0
@@ -446,6 +449,7 @@ game/op/op_2967E8	.data.op_eff_status	0x54d630	0x4000
 game/op/op_2967E8	.data.op_chr_handles	0x551630	0x3c0
 game/op/op_2967E8	.data.op_hide_back	0x5519f0	0xf0
 game/op/op_2967E8	.data.op_hide	0x551ae0	0xf0
+game/op/op_2B33F8	.data.op_pads	0x551ca8	0x28	g_OpPad1State=0x14
 game/op/op_2967E8	.data.op_current_sub	0x551f00	0x4
 game/tk/tk_2D25C8	.data.tk_pad_bits	0x561f10	0x9
 game/tk/tk_2D25C8	.data.tk_pad_repeat	0x561f20	0x8
