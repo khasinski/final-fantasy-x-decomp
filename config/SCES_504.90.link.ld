@@ -1303,6 +1303,9 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x7320c, "Wrong size: build/src/game/op/opp_2AC750.c.o(.data.opp_draw)");
         . = 0x37370c - 0x300500;
         build/build/cut/data.data_0037370C.s.o(.data)
+        . = 0x373720 - 0x300500;
+        build/src/game/op/opp_2AE5F0.c.o(.data.opp_channel_fields)
+        ASSERT(. == ADDR(.data) + 0x73228, "Wrong size: build/src/game/op/opp_2AE5F0.c.o(.data.opp_channel_fields)");
         . = 0x373728 - 0x300500;
         build/src/game/op/opp_2AC750.c.o(.data.opp_anim)
         ASSERT(. == ADDR(.data) + 0x73290, "Wrong size: build/src/game/op/opp_2AC750.c.o(.data.opp_anim)");

@@ -171,6 +171,7 @@ game/op/op_2A2220	.data.op_texture_masks	0x373680	0x4
 game/op/opu/opu_2A43D8	.data.op_bone_axes	0x373688	0x18
 game/op/opu/opu_2A43D8	.data.op_motion_ids	0x3736a0	0x18
 game/op/opp_2AC750	.data.opp_draw	0x3736c0	0x4c
+game/op/opp_2AE5F0	.data.opp_channel_fields	0x373720	0x8
 game/op/opp_2AC750	.data.opp_anim	0x373728	0x68
 game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
 game/op/opu/opu_2A43D8	.data.op_camera_up	0x54b7a0	0x10

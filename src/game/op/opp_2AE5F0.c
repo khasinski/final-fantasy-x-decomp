@@ -477,3 +477,12 @@ void opus_blur_path3(ScriptSub *sub)
     sceGsSyncPath(0, 0);
     op_spr_free(sizeof(*packet));
 }
+
+#ifndef FFX_PARTIAL_EE
+/* oppAnimField selects the low or high half of the two animated values. */
+s16 g_OppAnimChannelOffsetTable[4] PAL_DATA("opp_channel_fields") = {
+    offsetof(AnimWork, scale.parts.value), offsetof(AnimWork, scale.parts.step),
+    offsetof(AnimWork, acceleration.parts.angle.parts.value),
+    offsetof(AnimWork, acceleration.parts.angle.parts.step)
+};
+#endif
