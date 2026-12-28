@@ -1367,7 +1367,7 @@ int MovieIsActive(void) {
     return g_MovieWorkBase != 0;
 }
 
-#ifndef FFX_PARTIAL_EE
+#if !defined(FFX_PARTIAL_EE) && !defined(FFX_TARGET_JP)
 #include "../atel/native_table.h"
 
 AtelOperation g_AtelNativeTableId11[16] PAL_DATA("atel11") = {
