@@ -709,3 +709,20 @@ void TkMenuInitSeq(void)
         TkMenuSetSceneDataAdrs(bank, 0);
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Number of u16 words by which MenuScene_TrackAdvance moves the PC. */
+u8 g_TkMenuSceneOpLengthTable[TRACK_FUNCTION + 1] PAL_DATA("track_lengths") = {
+    [TRACK_END] = 2,
+    [TRACK_NOP] = 2,
+    [TRACK_WAIT_TRACK] = 2,
+    [TRACK_DELAY] = 2,
+    [TRACK_RECT] = 10,
+    [TRACK_LINE] = 10,
+    [TRACK_LAYOUT] = 12,
+    [TRACK_MESSAGE] = 12,
+    [TRACK_LOOP] = 2,
+    [TRACK_LOOP_START] = 2,
+    [TRACK_FUNCTION] = 16
+};
+#endif

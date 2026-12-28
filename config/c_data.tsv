@@ -65,6 +65,7 @@ game/battle/battle_1EF4E8	.data.atel9	0x321318	0x10
 game/menu/to/to_2021E8	.data.messages	0x323648	0x90
 game/menu/to/to_208448	.data.windows	0x323710	0x138
 game/menu/to/to_209460	.data.message_frame	0x323848	0x60
+game/menu/tk/tk_20EC90	.data.track_lengths	0x324978	0xb
 game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
 game/menu/to/to_224430	.data.tk_world_map	0x3257b8	0x20
 game/menu/tk/tk_228B08	.data.status_stats	0x325808	0x48
