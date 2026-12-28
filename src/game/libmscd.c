@@ -1911,3 +1911,9 @@ void file_offset_get(const u8 **src)
     }
 }
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* CdSetReadModeSpindle updates the second byte of the default mode. */
+sceCdRMode g_CdDefaultReadMode PAL_DATA("cd_default_mode") = { 0, 1, 0 };
+char g_CdMediaNameDvdFile[] PAL_DATA("cd_dvd_name") = "DVD FILE";
+#endif

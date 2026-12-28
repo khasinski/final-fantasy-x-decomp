@@ -891,6 +891,17 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xd8f0, "Wrong size: build/src/game/movie/movie_str.c.o(.data.movie_alternate_scan)");
         . = 0x30ddf0 - 0x300500;
         build/build/cut/data.data_0030DDF0.s.o(.data)
+        . = 0x30de18 - 0x300500;
+        g_CdDefaultReadModeSpindle = . + 0x1;
+        build/src/game/libmscd.c.o(.data.cd_default_mode)
+        ASSERT(. == ADDR(.data) + 0xd91b, "Wrong size: build/src/game/libmscd.c.o(.data.cd_default_mode)");
+        . = 0x30de1b - 0x300500;
+        build/build/cut/data.data_0030DE1B.s.o(.data)
+        . = 0x30de38 - 0x300500;
+        build/src/game/libmscd.c.o(.data.cd_dvd_name)
+        ASSERT(. == ADDR(.data) + 0xd941, "Wrong size: build/src/game/libmscd.c.o(.data.cd_dvd_name)");
+        . = 0x30de41 - 0x300500;
+        build/build/cut/data.data_0030DE41.s.o(.data)
         . = 0x30e0e8 - 0x300500;
         build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)
         ASSERT(. == ADDR(.data) + 0xe360, "Wrong size: build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)");

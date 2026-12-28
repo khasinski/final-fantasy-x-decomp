@@ -82,6 +82,8 @@ game/movie/movie_str	.data.movie_quant_intra	0x30dcf0	0x40
 game/movie/movie_str	.data.movie_quant_non_intra	0x30dd30	0x40
 game/movie/movie_str	.data.movie_zigzag	0x30dd70	0x40
 game/movie/movie_str	.data.movie_alternate_scan	0x30ddb0	0x40
+game/libmscd	.data.cd_default_mode	0x30de18	0x3	g_CdDefaultReadModeSpindle=1
+game/libmscd	.data.cd_dvd_name	0x30de38	0x9
 game/menu/to/to_1691C8	.data.sa_cond	0x30e0e8	0x778
 game/menu/to/to_1691C8	.data.sa_set	0x30e860	0x40
 game/menu/to/to_1691C8	.data.sa_action	0x30e8a0	0x28
