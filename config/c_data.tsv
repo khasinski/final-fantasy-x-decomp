@@ -108,6 +108,9 @@ game/yi/yi_17A9C0	.data.yi_page4_blocks	0x30eb68	0x20
 game/yi/yi_17A9C0	.data.yi_page4_index	0x30eb88	0x20
 game/yi/yi_17A9C0	.data.yi_page8_blocks	0x30eba8	0x20
 game/yi/yi_17A9C0	.data.yi_page8_index	0x30ebc8	0x20
+game/yi/yiimage_17DC98	.data.yi_tim2_clut	0x30ebf0	0x10
+game/yi/yiimage_17DC98	.data.yi_tim2_image	0x30ec08	0x18
+game/yi/yiimage_17DC98	.data.yi_psm_names	0x30ec28	0x70
 game/yi/yi_18AA10	.data.yi_clut_mode2	0x312ea0	0x10
 game/yi/yi_18AA10	.data.yi_clut_mode34	0x312eb0	0x10
 game/yi/yi_18B680	.data.yi_hsl_vf1	0x312ec0	0x10

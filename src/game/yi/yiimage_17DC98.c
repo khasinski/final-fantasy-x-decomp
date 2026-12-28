@@ -975,3 +975,36 @@ int yiImage_UploadByRefCount(YiRenderWork *s)
     }
     NO_RESULT;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TIM2 type zero means no data. Palette types share the direct color
+ * entries with image types, which also include the two indexed formats. */
+u32 g_YiTim2ClutPsmTable[] PAL_DATA("yi_tim2_clut") = {
+    0, SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32
+};
+u32 g_YiTim2ImagePsmTable[] PAL_DATA("yi_tim2_image") = {
+    0, SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMT4, SCE_GS_PSMT8
+};
+
+/* yiImage_dumpall stops at the null name. Keep the names in their
+ * original read-only string slots. */
+extern char D_0056CB38[], D_0056CB28[], D_0056CB18[], D_0056CB08[];
+extern char D_0056CAF8[], D_0056CAE8[], D_0056CAD8[], D_0056CAC8[], D_0056CAB8[];
+extern char D_0056CAA8[], D_0056CA98[], D_0056CA88[], D_0056CA78[];
+YiPsmName g_YiPsmNameTable[] PAL_DATA("yi_psm_names") = {
+    { D_0056CB38, SCE_GS_PSMCT32 },
+    { D_0056CB28, SCE_GS_PSMCT24 },
+    { D_0056CB18, SCE_GS_PSMCT16 },
+    { D_0056CB08, SCE_GS_PSMCT16S },
+    { D_0056CAF8, SCE_GS_PSMT8 },
+    { D_0056CAE8, SCE_GS_PSMT4 },
+    { D_0056CAD8, SCE_GS_PSMT8H },
+    { D_0056CAC8, SCE_GS_PSMT4HL },
+    { D_0056CAB8, SCE_GS_PSMT4HH },
+    { D_0056CAA8, 0x30 }, /* PSMZ32 */
+    { D_0056CA98, 0x31 }, /* PSMZ24 */
+    { D_0056CA88, 0x32 }, /* PSMZ16 */
+    { D_0056CA78, 0x3a }, /* PSMZ16S */
+    { 0, 0xff }
+};
+#endif
