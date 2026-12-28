@@ -24,32 +24,35 @@ The link order of the resident executable (`SCES_504.90`) is defined in `config/
 
 ## `src/game/` Subsystems
 
+Counts follow the PAL build inputs in [units.txt](../config/units.txt).
+Regional additions are listed separately in [extra_units.txt](../config/extra_units.txt).
+
 | Directory | Units | Description & Evidence |
 |---|---:|---|
 | `game/` | 2 | `libmscd.c` (`dvd_cd_fat_*`), `hddcopy.c` (`hdd_`/`hd_`) |
-| `chr/` | 35 | Character and model system (`src/chr/chr.c`, `src/chr/cache.c`, `Ch_`/`ChN_`, `tex_anim.c`) |
-| `main/` | 20 | Memory and scene graph core (`src/main/mem.c`, `src/main/mem2.c`, `Sg_`/`sg_`) |
+| `chr/` | 38 | Character and model system (`src/chr/chr.c`, `src/chr/cache.c`, `Ch_`/`ChN_`, `tex_anim.c`) |
+| `main/` | 23 | Memory and scene graph core (`src/main/mem.c`, `src/main/mem2.c`, `Sg_`/`sg_`) |
 | `tk/` | 9 | Toolkit, CD/save/thread helpers (`tklib.c`, `Tk*`) |
 | `atel/` | 40 | ATEL event script virtual machine (`Atel*`, `0x00126D68..0x0014F3E0`) |
-| `battle/` | 45 | Battle engine and camera (`Ms*`, `0x00153EA0..0x00157798` and `0x001A56F8..0x001EF910`) |
+| `battle/` | 47 | Battle engine and camera (`Ms*`, `0x00153EA0..0x00157798` and `0x001A56F8..0x001EF910`) |
 | `movie/` | 5 | FMV playback and audio streaming (`movie_cd.c`, `movie_str.c`) |
 | `menu/` | 17 | Menu core (`0x001691C8..0x00170BC4` and `0x001EF910..0x00251178`) |
-| `menu/to/` | 28 | Text, font, battle UI, and windowing (`TO*`/`_TO*`, `meswin.c`) |
-| `menu/tk/` | 24 | Menu screens (`Tk*`/`TkMn2*`) |
+| `menu/to/` | 32 | Text, font, battle UI, and windowing (`TO*`/`_TO*`, `meswin.c`) |
+| `menu/tk/` | 24 | Menu screens and control ([filename pilot](SOURCE_NAMES.md)) |
 | `sa/` | 3 | Task scheduler (`sa_task.c`) |
-| `yi/` | 22 | Field map and image management (`yi*`, `yiMemory.c`) |
+| `yi/` | 23 | Field map and image management (`yi*`, `yiMemory.c`) |
 | `rc/` | 10 | Render core and effect runner (`rcBBox.c`, `rcPacket.c`, `rcef*`, `Yn_*`) |
 | `rc/bg/` | 12 | Background rendering (`rcbg*.c`) |
 | `rc/dt/` | 4 | Data tables (`rcdt*.c`) |
 | `rc/fx/` | 6 | Render effects (`rcfx*.c`) |
 | `sqs/` | 5 | Sound sequencer (`Sqs*`, `iMusic*`, `iVoice*`, `decode.c`, `read_debug.c`) |
 | `abm/` | 5 | Ability map / Sphere Grid (`abmap_*`, `eiAbm*`) |
-| `particle/` | 21 | Particle system (`Ke*`, `0x00266A48..0x002931B0`) |
+| `particle/` | 19 | Particle system (`Ke*`, `0x00266A48..0x002931B0`) |
 | `particle/eiProg/` | 9 | Particle programs (`eiProg/pppYanagi.c`, `ppp*`) |
-| `op/` | 16 | Effect program opcodes (`op_*`, `opus_*`, `opp_*`, `opf_*`) |
+| `op/` | 19 | Effect program opcodes (`op_*`, `opus_*`, `opp_*`, `opf_*`) |
 | `op/opu/` | 6 | Effect utility opcodes (`opu_*`) |
 | `snd/` | 6 | Sound driver interface (`Snd*`, `Ss*`, `TkSnd*`) |
-| `platform/` | 4 | Platform and VU0 glue (`FFX*`) |
+| `platform/` | 12 | Platform settings and VU device controls |
 
 ## `src/sdk/` Libraries
 
@@ -64,7 +67,7 @@ The link order of the resident executable (`SCES_504.90`) is defined in `config/
 | `newlib/libm/` | 51 | Original newlib source: `fdlibm` single and double precision |
 | `libgcc/` | 2 | `fp_bit.c` (`fp-bit`/`dp-bit` soft-float) and `libgcc2.c` (constructors, 64-bit integer/float helpers) |
 | `newlib/libc/` | 75 | Original newlib source: stdio, stdlib, reent, ctype, locale, string, and the R5900 assembly |
-| `libkernl/` | 6 | EE kernel syscall stubs, SIF/RPC, file I/O, `tty.c`, `iopreset.c` |
+| `libkernl/` | 9 | EE kernel syscall stubs, SIF/RPC, file I/O, `tty.c`, `iopreset.c` |
 
 ### newlib
 
@@ -81,6 +84,5 @@ and `configure.py` cuts the same ranges out of the data that splat extracts (`bu
 
 1. **ELF `__FILE__` strings**: Units containing an original `__FILE__` assertion or debug string keep their original filename stem (`chr.c`, `cache.c`, `mem.c`, `mem2.c`, `tklib.c`, `rcbgFP.c`, `meswin.c`, `pppYanagi.c`, etc.).
 2. **Identified SDK objects**: Single-object SDK units use the library stem (`libgraph.c`, `libdma.c`, `libpad.c`, `libmc.c`, `libcdvd.c`, `fp_bit.c`, `vfprintf.c`, `tty.c`, `iopreset.c`).
-3. **Dominant symbol family**: Units with a clear majority prefix in `config/names_map.tsv` use `<family>_<START>.c` (`sg_1041C8.c`, `atel_126D68.c`, `to_2021E8.c`).
-4. **Address fallback**: Units without recovered symbol names use `<dirname>_<START>.c` (`chr_103C28.c`, `libc_2ED128.c`).
-5. **Compiler-flag splits**: When a translation unit is split into multiple build objects to accommodate per-object compiler flags (`config/cflags.txt`, `config/unit_splits.tsv`), the continuation objects use `<stem>_<TUSTART>_<PARTSTART>.c`.
+3. **Address-based names.** Earlier layout work used the dominant symbol family or directory followed by the PAL start. The [name map](../config/source_names.tsv) records those paths and their proposed replacements. Only the 24 files in `game/menu/tk/` have moved.
+4. **Compiler splits.** Related parts keep separate entries in `config/units.txt`. See [the naming notes](SOURCE_NAMES.md) for shared stems, original filename evidence and mixed units.

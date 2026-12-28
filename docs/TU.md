@@ -2,7 +2,11 @@
 
 `config/tu_map.tsv` and `config/units.txt` reconstruct the original object boundaries (`.o` translation units) across `.text` (`0x00100108..0x00300500`). Each unit in `config/units.txt` corresponds to a source file under `src/game/` or `src/sdk/` (see [docs/LAYOUT.md](LAYOUT.md)).
 
-The boundary analysis is implemented in `tools/find_tus.py` (`python3 -P tools/find_tus.py`), which partitions the catalogued functions in this range into **375 translation units** (median size `0xDE0` bytes).
+The checked-in boundary study groups the catalogued functions into **375 translation units** (median size `0xDE0` bytes).
+Run `python3 -P tools/find_tus.py --out /tmp/tu_map.tsv` after the PAL split
+to compare a fresh estimate. Current symbol evidence can change the grouping.
+The `source:` annotations identify overlapping [renamed build units](SOURCE_NAMES.md)
+by address. The analysis adds them after estimating boundaries and confidence.
 
 The build places `sdk/crt0` and `game/main/sg_1000C8` before the inferred units.
 The first five functions of `tu_000` live in `game/chr/chr_model.c`, followed by
