@@ -1017,6 +1017,25 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x268120, "Wrong size: build/src/sdk/newlib/libc/locale/locale.c.o(.data)");
         . = 0x568620 - 0x300500;
         build/build/cut/data.data_00568620.s.o(.data)
+        . = 0x568df8 - 0x300500;
+        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slot_semas)
+        ASSERT(. == ADDR(.data) + 0x268978, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slot_semas)");
+        . = 0x568e78 - 0x300500;
+        build/build/cut/data.data_00568E78.s.o(.data)
+        . = 0x568e7c - 0x300500;
+        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_sema)
+        ASSERT(. == ADDR(.data) + 0x268980, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_sema)");
+        . = 0x568e80 - 0x300500;
+        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_iob_sema)
+        ASSERT(. == ADDR(.data) + 0x268984, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_iob_sema)");
+        . = 0x568e84 - 0x300500;
+        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slots_sema)
+        ASSERT(. == ADDR(.data) + 0x268988, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slots_sema)");
+        . = 0x568e88 - 0x300500;
+        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_version)
+        ASSERT(. == ADDR(.data) + 0x26898c, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_version)");
+        . = 0x568e8c - 0x300500;
+        build/build/cut/data.data_00568E8C.s.o(.data)
         g_CdHddAvailable = g_CdMediaNameDvdFile + 9;
         g_SgFrameCount = D_00307F2C;
         g_TkMenuAbmActive = D_00326438;

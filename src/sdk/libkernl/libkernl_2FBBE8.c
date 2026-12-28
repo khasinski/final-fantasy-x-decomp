@@ -1818,3 +1818,19 @@ s32 sceReadlink(s8 *path, void *buf, u32 buflen)
     DeleteSema(completionSema);
     return result;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* File I/O creates the shared semaphores and the slot IDs lazily. */
+s32 g_SceFsSemaSlots[FIO_SLOT_COUNT] PAL_DATA("fio_slot_semas") = {
+    -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1
+};
+int g_SceFsSema PAL_DATA("fio_sema") = -1;
+int g_SceFsIobSema PAL_DATA("fio_iob_sema") = -1;
+int g_SceFsSemaSlotsSema PAL_DATA("fio_slots_sema") = -1;
+
+extern u8 D_00578D58[];
+u8 *g_SceFsVersionString PAL_DATA("fio_version") = D_00578D58;
+#endif
