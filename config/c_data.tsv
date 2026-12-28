@@ -91,6 +91,7 @@ game/hddcopy	.data.hdd_title	0x30de98	0x1f
 game/hddcopy	.data.hdd_icon_text	0x30deb8	0x17a
 game/hddcopy	.data.hdd_frame_w	0x30e038	0xa
 game/hddcopy	.data.hdd_frame_h	0x30e048	0xa
+game/menu/to/to_1691C8	.data.sa_setup	0x30e070	0x38	g_MenuHelpStepFunc=0x4	g_MenuHelpDrawFunc=0x8	g_HddMenuFunc=0xc	g_MenuHelpStartFunc=0x10	g_SaMenuVramBase=0x20	g_HddMenuTexVramBase=0x24	g_SaMenuCondFuncs=0x28	g_MsgSetCodeHandlers=0x2c	g_MsgCallCodeHandlers=0x34
 game/menu/to/to_1691C8	.data.sa_cond	0x30e0e8	0x778
 game/menu/to/to_1691C8	.data.sa_set	0x30e860	0x40
 game/menu/to/to_1691C8	.data.sa_action	0x30e8a0	0x28

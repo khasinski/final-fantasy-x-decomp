@@ -116,7 +116,11 @@ typedef struct {
 } SaMenuRecord;
 
 typedef struct {
-    u8 pad00[0x14];
+    void (*reset)(void);
+    void (*step)(void);
+    void (*draw)(void);
+    void (*end)(void);
+    void (*start)(u32);
     s32 dataFile;     /* file numbers in the group, names guessed from sa_menu_start */
     s32 textureFile;
     s32 fileGroup;    /* by language */
@@ -2280,5 +2284,23 @@ SaMenuAction g_SaMenuActionFuncTable[10] PAL_DATA("sa_action") = {
     (SaMenuAction)hdd_inst_start_sub,
     KernelPlaySfx,
     hdd_SetMode,
+};
+#endif
+
+#ifndef FFX_PARTIAL_EE
+/* The help and HDD entry points are also addressed as individual pointer
+ * globals. The linker exposes those names at the corresponding field offsets.
+ * sa_menu_start fills the handler tables when it selects a page. */
+SaMenuSetup _to_g_HddMenuEnterFunc PAL_DATA("sa_setup") = {
+    .reset = movie_reset,
+    .step = menu_list_step,
+    .draw = menu_list_draw,
+    .end = SaMenu_End,
+    .start = sa_menu_start,
+    .dataFile = 1,
+    .textureFile = 2,
+    .fileGroup = 0x30,
+    .w20 = 0x2f00,
+    .textureHandle = 0x38fc
 };
 #endif

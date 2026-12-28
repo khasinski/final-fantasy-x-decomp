@@ -937,6 +937,20 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xdb52, "Wrong size: build/src/game/hddcopy.c.o(.data.hdd_frame_h)");
         . = 0x30e052 - 0x300500;
         build/build/cut/data.data_0030E052.s.o(.data)
+        . = 0x30e070 - 0x300500;
+        g_MenuHelpStepFunc = . + 0x4;
+        g_MenuHelpDrawFunc = . + 0x8;
+        g_HddMenuFunc = . + 0xc;
+        g_MenuHelpStartFunc = . + 0x10;
+        g_SaMenuVramBase = . + 0x20;
+        g_HddMenuTexVramBase = . + 0x24;
+        g_SaMenuCondFuncs = . + 0x28;
+        g_MsgSetCodeHandlers = . + 0x2c;
+        g_MsgCallCodeHandlers = . + 0x34;
+        build/src/game/menu/to/to_1691C8.c.o(.data.sa_setup)
+        ASSERT(. == ADDR(.data) + 0xdba8, "Wrong size: build/src/game/menu/to/to_1691C8.c.o(.data.sa_setup)");
+        . = 0x30e0a8 - 0x300500;
+        build/build/cut/data.data_0030E0A8.s.o(.data)
         . = 0x30e0e8 - 0x300500;
         build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)
         ASSERT(. == ADDR(.data) + 0xe360, "Wrong size: build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)");
