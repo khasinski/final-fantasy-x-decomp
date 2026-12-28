@@ -436,3 +436,22 @@ int Atel_ParseHex(char *s)
     } while (more);
     return v;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* AtelExecDrawShape copies the base transform before applying a shape's
+ * position and scale. The translation is in GS screen coordinates. */
+ShapeMat g_AtelShapeBaseMatrix PAL_DATA("atel_shape_matrix") = {{
+    { 1.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 1.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 1792.0f, 1840.0f, 0.0f, 1.0f }
+}};
+
+/* Both digit writers read through the terminating zero. */
+u32 g_AtelDigitDivisors[] PAL_DATA("atel_digits") = {
+    1000000000, 100000000, 10000000, 1000000, 100000, 10000, 1000, 100, 10, 1, 0
+};
+u32 g_AtelDigitDivisors64[] PAL_DATA("atel_digits64") = {
+    10000, 1000, 100, 10, 1, 0
+};
+#endif
