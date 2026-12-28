@@ -1418,3 +1418,27 @@ void eiAbmTerm(void) {
     op_et_tex_load_triger(1);
     op_tex_vdisp_load_triger(1);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* AbmapSetupKindShapes reads frame zero of each of these disc assets. */
+extern ShapeAnimation D_0033B980, D_0033B9F0, D_0033BA60, D_0033BAD0, D_0033BB40;
+extern ShapeAnimation D_0033BBB0, D_0033BC20, D_0033BC90, D_0033BD00, D_0033BD70;
+extern ShapeAnimation D_0033BDE0, D_0033BE50, D_0033BEC0, D_0033BF30, D_0033BFA0;
+extern ShapeAnimation D_0033C010, D_0033C080, D_0033C0F0, D_0033C160;
+extern ShapeAnimation D_0033C1D0, D_0033C240, D_0033C2B0, D_0033C320, D_0033C390;
+extern ShapeAnimation D_0033C400, D_0033C470, D_0033C4E0, D_0033C550, D_0033C5C0;
+extern ShapeAnimation D_0033C630, D_0033C6A0, D_0033C710, D_0033C780, D_0033C7F0;
+extern ShapeAnimation D_0033C860, D_0033C8D0, D_0033C940, D_0033C9B0;
+ShapeAnimation *g_AbmapIconShapePrimaryTable[19] __attribute__((section(".data.icons_primary"))) = {
+    &D_0033B980, &D_0033B9F0, &D_0033BA60, &D_0033BAD0, &D_0033BB40,
+    &D_0033BBB0, &D_0033BC20, &D_0033BC90, &D_0033BD00, &D_0033BD70,
+    &D_0033BDE0, &D_0033BE50, &D_0033BEC0, &D_0033BF30, &D_0033BFA0,
+    &D_0033C010, &D_0033C080, &D_0033C0F0, &D_0033C160
+};
+ShapeAnimation *g_AbmapIconShapeSecondaryTable[19] __attribute__((section(".data.icons_secondary"))) = {
+    &D_0033C1D0, &D_0033C240, &D_0033C2B0, &D_0033C320, &D_0033C390,
+    &D_0033C400, &D_0033C470, &D_0033C4E0, &D_0033C550, &D_0033C5C0,
+    &D_0033C630, &D_0033C6A0, &D_0033C710, &D_0033C780, &D_0033C7F0,
+    &D_0033C860, &D_0033C8D0, &D_0033C940, &D_0033C9B0
+};
+#endif

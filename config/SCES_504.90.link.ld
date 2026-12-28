@@ -800,7 +800,15 @@ SECTIONS
         build/src/game/abm/abm_25AEB0.c.o(.data.map_textures)
         ASSERT(. == ADDR(.data) + 0x271e0, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.map_textures)");
         . = 0x3276e0 - 0x300500;
-        build/build/cut/data.data_003276E0.s.o(.data)
+        build/src/game/abm/ei_258140.c.o(.data.icons_primary)
+        ASSERT(. == ADDR(.data) + 0x2722c, "Wrong size: build/src/game/abm/ei_258140.c.o(.data.icons_primary)");
+        . = 0x32772c - 0x300500;
+        build/build/cut/data.data_0032772C.s.o(.data)
+        . = 0x327730 - 0x300500;
+        build/src/game/abm/ei_258140.c.o(.data.icons_secondary)
+        ASSERT(. == ADDR(.data) + 0x2727c, "Wrong size: build/src/game/abm/ei_258140.c.o(.data.icons_secondary)");
+        . = 0x32777c - 0x300500;
+        build/build/cut/data.data_0032777C.s.o(.data)
         . = 0x327780 - 0x300500;
         build/src/game/abm/abm_25AEB0.c.o(.data.grid_textures)
         ASSERT(. == ADDR(.data) + 0x27284, "Wrong size: build/src/game/abm/abm_25AEB0.c.o(.data.grid_textures)");
