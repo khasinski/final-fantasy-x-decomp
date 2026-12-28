@@ -138,6 +138,11 @@ game/rc/bg/rcbgGuide	.data.rcbg_guide_y	0x313730	0x4
 game/rc/bg/rcbgGuide	.data.rcbg_guide_hold	0x313738	0x4
 game/rc/bg/rcbgGuide	.data.rcbg_guide_fade	0x313740	0x4
 game/rc/bg/rcbgGuide	.data.rcbg_guide_colors	0x313750	0x100	g_RcbgGuideMarkerColors=0x30
+game/rc/bg/rcbgFP	.data.rcbg_world	0x313850	0x40
+game/rc/bg/rcbgFP	.data.rcbg_view_world	0x313890	0x40
+game/rc/bg/rcbgFP	.data.rcbg_screen_world	0x3138d0	0x40
+game/rc/bg/rcbgFP	.data.rcbg_clip	0x313910	0x40	D_00313910=0
+game/rc/bg/rcbgFP	.data.rcbg_clip_world	0x313950	0x40
 game/rc/bg/rcbgFP	.data.map097	0x313990	0x240
 game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
 game/rc/dt/rcdtTm2	.data.rcdt_tm2_psm	0x313c90	0x14

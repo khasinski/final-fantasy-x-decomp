@@ -1125,7 +1125,21 @@ SECTIONS
         build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_colors)
         ASSERT(. == ADDR(.data) + 0x13350, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_colors)");
         . = 0x313850 - 0x300500;
-        build/build/cut/data.data_00313850.s.o(.data)
+        build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_world)
+        ASSERT(. == ADDR(.data) + 0x13390, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_world)");
+        . = 0x313890 - 0x300500;
+        build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_view_world)
+        ASSERT(. == ADDR(.data) + 0x133d0, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_view_world)");
+        . = 0x3138d0 - 0x300500;
+        build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_screen_world)
+        ASSERT(. == ADDR(.data) + 0x13410, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_screen_world)");
+        . = 0x313910 - 0x300500;
+        D_00313910 = . + 0x0;
+        build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_clip)
+        ASSERT(. == ADDR(.data) + 0x13450, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_clip)");
+        . = 0x313950 - 0x300500;
+        build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_clip_world)
+        ASSERT(. == ADDR(.data) + 0x13490, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.rcbg_clip_world)");
         . = 0x313990 - 0x300500;
         build/src/game/rc/bg/rcbgFP.c.o(.data.map097)
         ASSERT(. == ADDR(.data) + 0x136d0, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.map097)");

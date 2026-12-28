@@ -630,3 +630,13 @@ FieldParticleEntry g_RcbgFPm565List[3] PAL_DATA("map565") = {
     { .id = 92, .type = 5, .active = 1, .scale = {1, 1, 1} }
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* rcbgSetWorldMatrix and rcbgSetClipMatrix supply the two inputs used
+ * alongside the camera and screen matrices in rcbgUpdateMatrix. */
+float g_RcbgWorldMatrix[16] PAL_DATA("rcbg_world") = { 0 };
+float g_RcbgViewWorldMatrix[16] PAL_DATA("rcbg_view_world") = { 0 };
+float g_RcbgScreenWorldMatrix[16] PAL_DATA("rcbg_screen_world") = { 0 };
+float g_RcbgClipMatrix[16] PAL_DATA("rcbg_clip") = { 0 };
+float g_RcbgClipWorldMatrix[16] PAL_DATA("rcbg_clip_world") = { 0 };
+#endif
