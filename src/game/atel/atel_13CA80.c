@@ -2877,3 +2877,13 @@ done:
     a->flags34.w = (a->flags34.w & ~8) | ((flag10 & 1) << 3);
     return ret;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Opcode 0x75 pushes a tagged value indexed by its operand. */
+int g_ScriptOp75ConstTable[] PAL_DATA("atel_op75") = {
+    0x5a000000, 0x5a000004, 0x5a000008, 0x5a00000c,
+    0x6a000010, 0x6a000014, 0x6a000018, 0x6a00001c,
+    0x6a000020, 0x6a000024, 0x6a000028, 0x6a00002c,
+    0x6a000030, 0x6a000034
+};
+#endif

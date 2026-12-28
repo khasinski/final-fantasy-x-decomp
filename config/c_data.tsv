@@ -49,6 +49,7 @@ game/atel/atel_126D68	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_1365D0	.data.atel_save_path	0x30b2c0	0x16
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0
 game/atel/atel_148F40	.data.atel_forced_battle_map	0x30b8b8	0x4	D_0030B8B8=0
+game/atel/atel_13CA80	.data.atel_op75	0x30b8c8	0x38
 game/atel/atel_13A940	.data.atel_errors	0x30b928	0x2c
 game/atel/atel_14B260	.data.atel_empty	0x30b9c0	0x80
 game/atel/atel_14D940	.data.atel_party	0x30bdb0	0x1c
