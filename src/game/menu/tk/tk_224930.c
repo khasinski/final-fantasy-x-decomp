@@ -999,3 +999,10 @@ void TkMn2DrawMesLR(int x, int y, u8 *text, int color)
     g_TkMn2DrawCursor = TOAddPktBaseMesFontRGBA(packet + 1, text, x - width, y, color, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     tkFinishPacket(packet, g_TkMn2DrawCursor);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Order of the 20 unlock bits tested by TkMn2BuildItemList for Overdrive modes. */
+u8 g_TkMn2OverDriveTypeOrder[20] PAL_DATA("overdrive_order") = {
+    2, 0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
+};
+#endif
