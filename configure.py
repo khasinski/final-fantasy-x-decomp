@@ -354,6 +354,10 @@ for s in sorted(f for fs in CUT.values() for f in fs):
     o = f"build/{s}.o"; n.build(o, "as", s); objs.append(o)
 for gap_s in LIT4_GAPS:
     o = f"build/{gap_s}.o"; n.build(o, "as", gap_s, implicit=["baserom/SCES_504.90"]); objs.append(o)
+SINE_INPUTS = {"game/op/opf_2B0FC0": "build/pal_sine_effect.inc",
+               "game/tk/tk_2D41A8": "build/pal_sine_quarter.inc"}
+n.rule("sine", command="python3 $in", description="Generate PAL sine tables")
+n.build(list(SINE_INPUTS.values()), "sine", "tools/pal_sine.py")
 NEWLIB_DEPS = sorted(glob.glob("src/sdk/newlib/**/*.h", recursive=True)) + ["src/sdk/newlib/libc/stdlib/mallocr.c"]
 for stem, c in sorted(SOURCE.items()):
     o = f"build/{c}.o"
@@ -367,6 +371,8 @@ for stem, c in sorted(SOURCE.items()):
         continue
     deps = ["include/ee_labels.inc"] + glob.glob("include/*.h") + glob.glob("include/ffx/*.h")
     deps += glob.glob(os.path.join(os.path.dirname(c), "*.h"))
+    if stem in SINE_INPUTS:
+        deps.append(SINE_INPUTS[stem])
     # A split chunk may retain INCLUDE_ASM bodies in its original folder.
     source = open(c).read()
     folders = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("([^\"]+)"', source))

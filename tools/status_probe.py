@@ -105,6 +105,9 @@ def sound_evidence():
 
 
 def main(out):
+    # The compiler-only tree has no Ninja build directory.
+    from tools.pal_sine import generate
+    generate()
     (out / "iop.json").write_text(json.dumps(sound_evidence()))
     keys = [k for k, s in REGISTRY.items() if "elf_sha256" in s and "layout" not in s]
     folder = out / "objects"
