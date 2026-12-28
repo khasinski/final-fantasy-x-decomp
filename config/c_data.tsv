@@ -55,6 +55,7 @@ game/battle/ms_1A56F8	.data.ms_screen_height	0x314254	0x4
 game/battle/ms_1ACFD8	.data.ms_btl_env_filename	0x3172d0	0xb
 game/battle/ms_1ACFD8	.data.ms_menu_preload	0x3172e0	0xa
 game/battle/ms_1AF9E8	.data.ms_weapon_models	0x319468	0x10
+game/battle/ms_1B89D8	.data.ms_chr_models	0x319478	0x48
 game/battle/ms_1CE8E0	.data.btl_status	0x31fa18	0x34
 game/battle/ms_1CE8E0	.data.btl_effects	0x31fa50	0x120	D_0031FA50=0	g_StatusTable2=0x38
 game/battle/ms_1D8078	.data.btl_number_frames	0x31fb90	0x60

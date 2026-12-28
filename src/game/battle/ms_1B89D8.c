@@ -909,3 +909,13 @@ void MsBuildGearList(int id) {
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsGetChrID maps the first eight party slots and ten summon slots
+ * to their base character models before any event-specific override. */
+int g_MsChrModelIds[18] PAL_DATA("ms_chr_models") = {
+    1, 2, 3, 4, 5, 6, 7, 8,
+    0x3001, 0x3002, 0x3003, 0x3004, 0x3006,
+    0x3007, 0x3008, 0x3009, 0x300a, 0x300b,
+};
+#endif
