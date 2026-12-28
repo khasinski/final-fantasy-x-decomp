@@ -607,3 +607,12 @@ int yiPalette_ApplyFadeContrast(YiRenderWork *ctx)
     }
     NO_RESULT;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* VU0_LOAD_VF1_I loads VF1 as four floats, then reads a doubleword
+ * whose low word supplies the VU0 immediate register (60.0f). */
+float g_YiColorHslVuConstVec[4] PAL_DATA("yi_hsl_vf1") = { -1.0f, 0.5f, 2.0f, 4.0f };
+u64 g_YiColorHslVuConstI PAL_DATA("yi_hsl_i") = 0x42700000;
+float g_YiColorHsvVuConstVec[4] PAL_DATA("yi_hsv_vf1") = { 60.0f, 0.5f, 2.0f, 4.0f };
+u64 g_YiColorHsvVuConstI PAL_DATA("yi_hsv_i") = 0x42700000;
+#endif
