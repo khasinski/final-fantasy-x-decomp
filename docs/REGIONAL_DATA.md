@@ -152,3 +152,24 @@ byte matches. The regional address for `g_AtelCardSlotUsedMask` is
 regional symbol is four bytes later. Japan International is the closest
 next candidate. Each estimate still requires compilation under the
 actual release flags, symbol checks and a complete relink.
+
+## Checks and timing
+
+The pilot took about 30 minutes including parallel checks. The first
+complete Korean link was ready after 13 minutes. The regional build
+itself took about two minutes while other checks were running. A
+second clean EE build reproduced all ten packed files, EE reports
+and assembly reports. All ten images matched their original files
+and registered hashes. The six distinct sound drivers also matched.
+
+PAL control and growth variants 0x100, 0x140 and 0x2000, the pointer
+audit and all 584 effect payloads for each shift matched 8c. Independent
+overlay checks passed for all ten releases. The host and Docker runs
+covered all 241 tests between them, with disjoint skip sets of 14 and
+20. The published object inventory was reproduced from the final links.
+
+Allow roughly one to two hours for the other eight images if the
+release-specific defines preserve the candidate layouts. This estimate
+allows several minutes per recipe to check exclusions and symbol
+conflicts, then a shared verification pass. It excludes any work to
+recover differing initializers or relocate address-bearing objects.
