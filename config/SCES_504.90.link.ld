@@ -683,6 +683,16 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x7a30, "Wrong size: build/src/game/main/sg_11A538.c.o(.data.sg_frame_count)");
         . = 0x307f30 - 0x300500;
         build/build/cut/data.data_00307F30.s.o(.data)
+        . = 0x307f58 - 0x300500;
+        build/src/game/main/mem.c.o(.data.sg_mem_ignore)
+        ASSERT(. == ADDR(.data) + 0x7a5c, "Wrong size: build/src/game/main/mem.c.o(.data.sg_mem_ignore)");
+        . = 0x307f5c - 0x300500;
+        build/build/cut/data.data_00307F5C.s.o(.data)
+        . = 0x307f60 - 0x300500;
+        build/src/game/main/mem.c.o(.data.sg_mem_owners)
+        ASSERT(. == ADDR(.data) + 0x7aa0, "Wrong size: build/src/game/main/mem.c.o(.data.sg_mem_owners)");
+        . = 0x307fa0 - 0x300500;
+        build/build/cut/data.data_00307FA0.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");
