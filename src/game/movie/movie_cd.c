@@ -264,3 +264,8 @@ int hdd_DiskChangedCached(MovieStrWork *s)
     g_MovieCdReadPending = 0;
     return 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Read mode passed to CdReadSectors during movie streaming. */
+sceCdRMode g_MovieCdModeTable PAL_DATA("movie_cd_mode") = { 0, 1, 0 };
+#endif
