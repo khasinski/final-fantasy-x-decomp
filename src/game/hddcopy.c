@@ -1774,3 +1774,38 @@ int hdd_ReadModuleFiles(void)
     g_HddVerifyResults = 0;
     return 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+char g_HddSubPartitionSize[] PAL_DATA("hdd_sub_size") = "128M";
+s8 g_HddPassNameF[8] PAL_DATA("hdd_pass_f") = "ffxpassf";
+s8 g_HddPassNameR[8] PAL_DATA("hdd_pass_r") = "ffxpassr";
+
+/* HddResourceWrite replaces the 31 stars at byte 14 with this UTF-8 title.
+ * The Roman numeral X occupies three bytes in the file. */
+HddIconPatch g_HddResourcePatch31 PAL_DATA("hdd_title") = {
+    "FINAL FANTASY \xe2\x85\xa9 INTERNATIONAL"
+};
+char g_HddIconSysText[] PAL_DATA("hdd_icon_text") =
+    "PS2X\n"
+    "title0 = *******************************\n"
+    "title1 = \n"
+    "bgcola = 64\n"
+    "bgcol0 = 0, 0, 128\n"
+    "bgcol1 = 0, 0, 128\n"
+    "bgcol2 = 0, 0, 32\n"
+    "bgcol3 = 0, 0, 32\n"
+    "lightdir0 = 0.5,0.5,0.5\n"
+    "lightdir1 = 0.0,-0.4,-0.1\n"
+    "lightdir2 = -0.5,-0.5,0.5\n"
+    "lightcolamb = 64, 64, 64\n"
+    "lightcol0   =  61,  61,  3\n"
+    "lightcol1   =  64,  42,  25\n"
+    "lightcol2   =  18,  18,  48\n"
+    "uninstallmes0 = \n"
+    "uninstallmes1 = \n"
+    "uninstallmes2 = \n";
+
+/* hdd_WallFrame uses the width and height of each preceding animation frame. */
+s16 g_HddWallFrameW[5] PAL_DATA("hdd_frame_w") = { 434, 434, 434, 434, 434 };
+s16 g_HddWallFrameH[5] PAL_DATA("hdd_frame_h") = { 416, 416, 416, 416, 416 };
+#endif

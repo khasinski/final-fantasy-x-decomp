@@ -902,6 +902,41 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xd941, "Wrong size: build/src/game/libmscd.c.o(.data.cd_dvd_name)");
         . = 0x30de41 - 0x300500;
         build/build/cut/data.data_0030DE41.s.o(.data)
+        . = 0x30de60 - 0x300500;
+        build/src/game/hddcopy.c.o(.data.hdd_sub_size)
+        ASSERT(. == ADDR(.data) + 0xd965, "Wrong size: build/src/game/hddcopy.c.o(.data.hdd_sub_size)");
+        . = 0x30de65 - 0x300500;
+        build/build/cut/data.data_0030DE65.s.o(.data)
+        . = 0x30de68 - 0x300500;
+        build/src/game/hddcopy.c.o(.data.hdd_pass_f)
+        ASSERT(. == ADDR(.data) + 0xd970, "Wrong size: build/src/game/hddcopy.c.o(.data.hdd_pass_f)");
+        . = 0x30de70 - 0x300500;
+        build/build/cut/data.data_0030DE70.s.o(.data)
+        . = 0x30de78 - 0x300500;
+        build/src/game/hddcopy.c.o(.data.hdd_pass_r)
+        ASSERT(. == ADDR(.data) + 0xd980, "Wrong size: build/src/game/hddcopy.c.o(.data.hdd_pass_r)");
+        . = 0x30de80 - 0x300500;
+        build/build/cut/data.data_0030DE80.s.o(.data)
+        . = 0x30de98 - 0x300500;
+        build/src/game/hddcopy.c.o(.data.hdd_title)
+        ASSERT(. == ADDR(.data) + 0xd9b7, "Wrong size: build/src/game/hddcopy.c.o(.data.hdd_title)");
+        . = 0x30deb7 - 0x300500;
+        build/build/cut/data.data_0030DEB7.s.o(.data)
+        . = 0x30deb8 - 0x300500;
+        build/src/game/hddcopy.c.o(.data.hdd_icon_text)
+        ASSERT(. == ADDR(.data) + 0xdb32, "Wrong size: build/src/game/hddcopy.c.o(.data.hdd_icon_text)");
+        . = 0x30e032 - 0x300500;
+        build/build/cut/data.data_0030E032.s.o(.data)
+        . = 0x30e038 - 0x300500;
+        build/src/game/hddcopy.c.o(.data.hdd_frame_w)
+        ASSERT(. == ADDR(.data) + 0xdb42, "Wrong size: build/src/game/hddcopy.c.o(.data.hdd_frame_w)");
+        . = 0x30e042 - 0x300500;
+        build/build/cut/data.data_0030E042.s.o(.data)
+        . = 0x30e048 - 0x300500;
+        build/src/game/hddcopy.c.o(.data.hdd_frame_h)
+        ASSERT(. == ADDR(.data) + 0xdb52, "Wrong size: build/src/game/hddcopy.c.o(.data.hdd_frame_h)");
+        . = 0x30e052 - 0x300500;
+        build/build/cut/data.data_0030E052.s.o(.data)
         . = 0x30e0e8 - 0x300500;
         build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)
         ASSERT(. == ADDR(.data) + 0xe360, "Wrong size: build/src/game/menu/to/to_1691C8.c.o(.data.sa_cond)");
