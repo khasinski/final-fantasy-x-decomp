@@ -47,7 +47,7 @@ class OwnedData(unittest.TestCase):
             self.assertGreaterEqual(int(row["nonzero_bytes"]), 0)
             self.assertLessEqual(int(row["nonzero_bytes"]), size)
             for key in targets:
-                self.assertRegex(row[key], r"^[1-9]\d*[LPRIZM-]( [1-9]\d*[LPRIZM-])*$")
+                self.assertRegex(row[key], r"^[1-9]\d*[LGPRIZM-]( [1-9]\d*[LGPRIZM-])*$")
                 self.assertEqual(sum(int(v[:-1]) for v in row[key].split()), size, (row["symbol"], key))
             remaining = ranges.pop(addr) - size
             self.assertGreaterEqual(remaining, 0)

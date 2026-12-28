@@ -56,7 +56,8 @@ def regional(key, source, rows):
 
     def trace(section, address, length, owner):
         if section == ".data":
-            kind = {"pal_copy": b"P", "pal_relocated": b"R", "linked": b"L"}.get(owner, b"I")
+            kind = {"pal_copy": b"P", "pal_relocated": b"R", "linked": b"L",
+                    "callbacks": b"L", "c_data": b"L", "generated": b"G"}.get(owner, b"I")
             tags[address-base:address-base+length] = kind * length
 
     image, _ = target_image.rebuild(key, Path("build/targets") / key, LAYOUTS[layout], trace=trace)
@@ -75,7 +76,7 @@ def regional(key, source, rows):
                 offset = site - start
                 mapped[offset] = tags[dest + site - old] if mapped[offset] == ord("-") else ord("M")
         counts = Counter(mapped.decode("ascii"))
-        yield " ".join(f"{counts[k]}{k}" for k in "LPRIZM-" if counts[k])
+        yield " ".join(f"{counts[k]}{k}" for k in "LGPRIZM-" if counts[k])
 
 
 def report(stream):

@@ -1,4 +1,15 @@
 {
+  "c_data": {
+    "objects": 504,
+    "bytes": 1137610,
+    "exclude": {
+      "0x326ed0": "Korean save product",
+      "0x373820": "Particle heap lies in a fill region",
+      "0x551f00": "Script pointer has two PAL projections",
+      "0x567eb0": "Language setting",
+      "0x567eb1": "Video mode setting"
+    }
+  },
   "regions": {
     ".data": [
       ["g_ChrFlag2Ids", "0x300500"],
