@@ -42,9 +42,8 @@ Use the release and effect together for cross-region lookups.
   a folder name.
 * **419** PAL folders contain manifests. The other **165** PAL slots have
   no directory. Their units are registered elsewhere. The map labels these
-  and the JP debug copy `virtual`. No empty directories are needed.
-  `directory` and `virtual` describe the proposed layout. Only `pilot`
-  denotes an applied folder rename.
+  and the JP debug copy `virtual`. `directory` and `virtual` describe the
+  current tree. Only `pilot` denotes an applied folder rename.
 
 A common subject covers spells and items that play the same effect.
 Suffixes distinguish `_underwater`, `_short` and `_lang_2` or `_lang_0_3`.
@@ -90,7 +89,8 @@ together when reviewing related code. There is no proof of original file boundar
 
 **2,400 files** serve one effect. Three sole users differ from the current
 reference folder. The proposal moves Blind Ball and Mute Ball out of 09329
-and the long Zanmato slice out of 09654. **234 files** have no selected use,
+into new folders 09330 and 09331 and the long Zanmato slice from 09654
+to 09478. No empty directories are needed. **234 files** have no selected use,
 including 203 headers, 29 fragments and the separate draw wrappers in 09711
 and 09712. They remain in the map. A zero count is insufficient evidence for deletion.
 
@@ -182,7 +182,8 @@ before moving those files. Also migrate the JP references, source
 substitutions and compiler exceptions together. Compare placement order,
 selected source index and compiler variant for each release before linking.
 
-The private PC importer copies the whole overlay tree. Its manifest reader
+The private PC importer copies the whole overlay tree. Three downstream
+tools depend directly on the layout. The manifest reader
 normalizes relative paths. Its code generator still uses bare stems for
 prefixes and copy wrappers, and its call checker assumes a numbered source
 root. Five stems repeat across 23 PAL units in the pilot. Both Thunder
@@ -193,14 +194,16 @@ part of this pilot.
 
 ## Checks
 
-The pilot moved 64 effect-local files and 34 shared files. The dependency
-audit finds 339 effects and 2,450 release instances. A clean checkout
+The pilot moved 64 effect-local files and 34 shared files. All 4,101
+source files retained their contents outside comments and include paths.
+All 3,136 PAL registration records retained their order and non-path fields.
+The dependency audit finds 339 effects and 2,450 release instances. A clean checkout
 recompiled all 113 affected object variants identically. Placement order,
 selected sources and variants were unchanged in all ten layouts.
 
 Use `make verify-targets-overlays` with all local bundles and `make shift-effects`
 with PAL inputs. Verification covered 3,441 compiled variants and all
-720,184 discovered function instances in 4,173 images. The ten regional
+720,184 discovered function instances in 4,173 release/effect pairs. The ten regional
 reports matched the baseline byte for byte. All 584 PAL control links
 matched the disc. Each of the 584 outputs at each growth of `0x100`, `0x140`
 and `0x2000` matched the corresponding pre-rename shifted link.

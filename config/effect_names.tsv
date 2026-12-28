@@ -47,7 +47,7 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 69	09113	09113	09113_sonic_boom	descriptive	PAL Sonic Boom, Paean of the Heavens.	high	command	virtual
 70	09114	09114	09114_ixion_summon	descriptive	MsGetSummonMagicEffect, actor 10, first returned 70.	high	selector	directory
 71	09115	09115	09115_aerospark	descriptive	PAL Aerospark.	high	command	directory
-72	09116	09116	09116_breath	descriptive	PAL Breath.	high	command	directory
+72	09116	09116	09116_cone_breath	descriptive	PAL Breath. Cone emitter and pooled impacts.	high	command	directory
 73	09117	09117	09117_delay_buster	descriptive	PAL Delay Buster.	high	command	virtual
 74	09118	09118	09118_blizzard	descriptive	PAL Blizzard.	high	command	pilot
 76	09120	09120	09120_fire	descriptive	PAL Fire.	high	command	pilot
@@ -72,7 +72,7 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 95	09139	09139	09139_thundaga_underwater	descriptive	PAL Thundaga (underwater), Lightning Marble (underwater), Thundaja (underwater).	high	command	directory
 96	09140	09140	09140_waterga	descriptive	PAL Waterga, Dragon Scale.	high	command	directory
 97	09141	09141	09141_waterga_underwater	descriptive	PAL Waterga (underwater), Dragon Scale (underwater).	high	command	directory
-98	09142	09142	09142_death	descriptive	PAL Death, Farplane Shadow.	high	command	directory
+98	09142	09142	09142_death_spell	descriptive	PAL Death, Farplane Shadow. The reaper, portal and target fade accompany Death and Farplane Shadow.	high	command	directory
 100	09144	09144	09144_bio	descriptive	PAL Bio, Poison Fang, Biora.	high	command	pilot
 101	09145	09145	09145_bio_underwater	descriptive	PAL Bio (underwater), Poison Fang (underwater), Biora (underwater).	high	command	pilot
 102	09146	09146	09146_gravity	descriptive	PAL Demi, Nega Burst, Black Hole, Shadow Gem, Mega-Graviton.	high	command	directory
@@ -136,10 +136,10 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 168	09212	09212	09212_bahamut_summon	descriptive	MsGetSummonMagicEffect, actor 12, first returned 168.	high	selector	directory
 169	09213	09213	09213_impulse	descriptive	PAL Impulse.	high	command	virtual
 170	09214	09214	09214_mega_flare	descriptive	PAL Mega Flare.	high	command	directory
-171	09215	09215	09215_breath	descriptive	PAL Breath.	high	command	directory
-172	09216	09216	09216_breath	descriptive	PAL Breath.	high	command	directory
-173	09217	09217	09217_breath	descriptive	PAL Breath.	high	command	directory
-174	09218	09218	09218_breath	descriptive	PAL Breath, Nothing.	high	command	directory
+171	09215	09215	09215_burst_breath	descriptive	PAL Breath. The scene emits bursts of sparks.	high	command	directory
+172	09216	09216	09216_stream_breath	descriptive	PAL Breath. stream_breath_scene_init starts the stream.	high	command	directory
+173	09217	09217	09217_breath_emitter	descriptive	PAL Breath. EgoThCst_visit advances the emitter.	high	command	directory
+174	09218	09218	09218_shade_breath	descriptive	PAL Breath, Nothing. shade_breath_scene_init sets up the caster and shade effect.	high	command	directory
 175	09219	09219	09219_white_wind	descriptive	PAL White Wind.	high	command	virtual
 176	09220	09220	09220_gaze	descriptive	PAL Gaze, Black Stare.	high	command	directory
 177	09221	09221	09221_sonic_wave	descriptive	PAL Ultrasonics, Shockwave.	high	command	directory
@@ -184,19 +184,19 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 241	09285	09285	09285_grenade	descriptive	PAL Grenade, Frag Grenade, Pineapple, Potato Masher, Cluster Bomb, Tallboy, and 4 more.	high	command	directory
 242	09286	09286	09286_grenade_underwater	descriptive	PAL Grenade (underwater), Frag Grenade (underwater), Pineapple (underwater), Potato Masher (underwater), Cluster Bomb (underwater), Tallboy (underwater), and 4 more.	high	command	directory
 243	09287	09287	09287_bash	descriptive	PAL Bash, Nautilus Charge.	high	command	directory
-244	09288	09288	09288_appear	descriptive	PAL Appear.	high	command	directory
+244	09288	09288	09288_kilika_boss_appearance	descriptive	PAL Appear. Event 65, map 132, actor 15. Two fixed particle groups start 140 frames apart.	high	command	directory
 245	09289	09289	09289_toxic_cloud	descriptive	PAL Toxic Cloud, Sigh.	high	command	directory
 246	09290	09290	09290_toxic_spray	descriptive	PAL Toxic Spray, Venom.	high	command	directory
 247	09291	09291	09291_hundred_thorns	descriptive	PAL Hundred Thorns, Staccato.	high	command	directory
 248	09292	09292	09292_transform	descriptive	PAL Transform.	high	command	directory
-249	09293	09293	09293_death	descriptive	PAL Death.	high	command	directory
+249	09293	09293	09293_kilika_boss_death	descriptive	PAL Death. Event 65, map 132, actor 20. The influence spheres drive a dissolve.	high	command	directory
 250	09294	09294	09294_thwack	descriptive	PAL Thwack.	high	command	directory
-251	09295	09295	09295_thwack	descriptive	PAL Thwack.	high	command	directory
-252	09296	09296	09296_death	descriptive	PAL Death.	high	command	directory
-253	09297	09297	09297_death	descriptive	PAL Death.	high	command	directory
+251	09295	09295	09295_thwack_launch	descriptive	PAL Thwack. thwack_launch_main_task directs the launch.	high	command	directory
+252	09296	09296	09296_fade_death	descriptive	PAL Death. fade_death_scene_init starts a dissolve.	high	command	directory
+253	09297	09297	09297_sinking_death	descriptive	PAL Death. sink_death_main_task handles the descent.	high	command	directory
 255	09299	09299	09299	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
 256	09300	09300	09300_mimic1	descriptive	PAL Mimic1.	high	command	virtual
-257	09301	09301	09301_death	descriptive	PAL Death.	high	command	directory
+257	09301	09301	09301_burst_death	descriptive	PAL Death. Caster motion 74 and two bursts accompany the fade.	high	command	directory
 259	09303	09303	09303_out_of_breath_range	descriptive	PAL Out of breath range.	high	command	virtual
 260	09304	09304	09304_spines	descriptive	PAL Spines.	high	command	directory
 261	09305	09305	09305_poison_breath	descriptive	PAL Poison Breath.	high	command	virtual
@@ -205,7 +205,7 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 264	09308	09308	09308_photon_spray	descriptive	PAL Photon Spray.	high	command	virtual
 265	09309	09309	09309_eraser	descriptive	PAL Eraser, Stone Gaze.	high	command	virtual
 266	09310	09310	09310_blender	descriptive	PAL Blender.	high	command	directory
-267	09311	09311	09311_death	descriptive	PAL Death.	high	command	directory
+267	09311	09311	09311_liki_orb_death	descriptive	PAL Death. Event 282, map 106, actor 20. The caster shrinks and the orb spins.	high	command	directory
 269	09313	09313	09313_gatling_gun	descriptive	PAL Gatling Gun.	high	command	directory
 270	09314	09314	09314_mana_beam	descriptive	PAL Mana Beam.	high	command	directory
 271	09315	09315	09315_karma	descriptive	PAL Karma.	high	command	directory
@@ -235,10 +235,10 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 295	09339	09339	09339_venom	descriptive	PAL Contamination, Venom.	high	command	directory
 296	09340	09340	09340_stone_gaze	descriptive	PAL Stone Gaze.	high	command	virtual
 297	09341	09341	09341	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
-298	09342	09342	09342_earthquake	descriptive	PAL Earthquake.	high	command	directory
+298	09342	09342	09342_earthquake_cracks	descriptive	PAL Earthquake. earthquake_crack_main_task handles cracks.	high	command	directory
 299	09343	09343	09343_ochu_dance	descriptive	PAL Ochu Dance.	high	command	directory
-300	09344	09344	09344_single	descriptive	PAL Single.	high	command	directory
-301	09345	09345	09345_all	descriptive	PAL All.	high	command	directory
+300	09344	09344	09344_single_shot	descriptive	PAL Single. A projectile leaves bone 37 and falls on the first target.	high	command	directory
+301	09345	09345	09345_all_targets_volley	descriptive	PAL All. The target list drives two volleys.	high	command	directory
 302	09346	09346	09346_anima_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 13, death returned 302.	high	command+selector	virtual
 303	09347	09347	09347_salvage_boss_fade	descriptive	Observed event 64, map 57, actor 20. Floating fade after the underwater battle.	medium	event	directory
 304	09348	09348	09348_ifrit_summon	descriptive	MsGetSummonMagicEffect, actor 9, first returned 304.	high	selector	directory
@@ -247,7 +247,7 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 307	09351	09351	09351_hellfire	descriptive	PAL Hellfire.	high	command	directory
 308	09352	09352	09352_ifrit_dismiss	descriptive	MsGetSummonMagicEffect, actor 9, dismiss returned 308.	high	selector	directory
 309	09353	09353	09353_valefor_dismiss	descriptive	MsGetSummonMagicEffect, actor 8, dismiss returned 309.	high	selector	virtual
-310	09354	09354	09354_anima_dismiss	descriptive	PAL Seymour dismisses Anima!. MsGetSummonMagicEffect, actor 13, dismiss returned 310.	high	command+selector	directory
+310	09354	09354	09354_anima_dismiss	descriptive	PAL Seymour dismisses Anima! MsGetSummonMagicEffect, actor 13, dismiss returned 310.	high	command+selector	directory
 311	09355	09355	09355_self_destruct	descriptive	PAL Self-Destruct.	high	command	directory
 312	09356	09356	09356_thrust_kick	descriptive	PAL Thrust Kick.	high	command	directory
 313	09357	09357	09357_flamethrower	descriptive	PAL Flamethrower.	high	command	directory
@@ -255,13 +255,13 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 315	09359	09359	09359_photon_spray	descriptive	PAL Shining, Photon Spray.	high	command	virtual
 316	09360	09360	09360	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
 317	09361	09361	09361_cross_cleave	descriptive	PAL Cross Cleave.	high	command	directory
-318	09362	09362	09362_death	descriptive	PAL Death.	high	command	directory
+318	09362	09362	09362_quick_fade_death	descriptive	PAL Death. quick_fade_death_dissolve_cb applies the fade.	high	command	directory
 319	09363	09363	09363_magic_break	descriptive	PAL Magic Break.	high	command	virtual
 320	09364	09364	09364_armor_break	descriptive	PAL Armor Break.	high	command	virtual
 321	09365	09365	09365_mental_break	descriptive	PAL Mental Break.	high	command	virtual
 323	09367	09367	09367_bahamut_dismiss	descriptive	MsGetSummonMagicEffect, actor 12, dismiss returned 323.	high	selector	virtual
 324	09368	09368	09368_bahamut_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 12, death returned 324.	high	command+selector	virtual
-325	09369	09369	09369_death	descriptive	PAL Death.	high	command	directory
+325	09369	09369	09369_flash_death	descriptive	PAL Death. boss_flash_death_main_task schedules the burst.	high	command	directory
 326	09370	09370	09370_power_break_underwater	descriptive	PAL Power Break (underwater).	high	command	virtual
 327	09371	09371	09371_magic_break_underwater	descriptive	PAL Magic Break (underwater).	high	command	virtual
 328	09372	09372	09372_armor_break_underwater	descriptive	PAL Armor Break (underwater).	high	command	virtual
@@ -278,7 +278,7 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 340	09384	09384	09384	descriptive	Unverified visual note. No confirmed use.	low	unverified	virtual
 341	09385	09385	09385	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
 342	09386	09386	09386_elemental_shift	descriptive	PAL Elemental Shift.	high	command	directory
-343	09387	09387	09387_death	descriptive	PAL Death.	high	command	directory
+343	09387	09387	09387_vanish_death	descriptive	PAL Death. ego_vanish_death_scene_task controls the disappearance.	high	command	directory
 344	09388	09388	09388_death	descriptive	PAL Death.	high	command	virtual
 345	09389	09389	09389_photon_spray	descriptive	PAL Photon Spray.	high	command	virtual
 346	09390	09390	09390_attack	descriptive	PAL Attack.	high	command	virtual
@@ -356,7 +356,7 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 426	09470	09470	09470_vitality	descriptive	PAL Vitality, Mega Vitality, Hyper Vitality, Stamina Tablet, Stamina Tonic.	high	command	directory
 427	09471	09471	09471_mana	descriptive	PAL Mana, Mega Mana, Hyper Mana, Mana Tablet, Mana Tonic.	high	command	virtual
 428	09472	09472	09472_hero_drink	descriptive	PAL Hero Drink, Miracle Drink.	high	command	directory
-429	09473	09473	09473_death	descriptive	PAL Death.	high	command	directory
+429	09473	09473	09473_instant_death	descriptive	PAL Death. instant_death_update runs the particle sequence.	high	command	directory
 430	09474	09474	09474_yojimbo_summon	descriptive	MsGetSummonMagicEffect, actor 14, first returned 430.	high	selector	directory
 431	09475	09475	09475_kozuka	descriptive	PAL Kozuka.	high	command	directory
 432	09476	09476	09476_wakizashi	descriptive	PAL Wakizashi.	high	command	directory
@@ -393,7 +393,7 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 482	09526	09526	09526_jecht_beam	descriptive	PAL Jecht Beam.	high	command	directory
 483	09527	09527	09527	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
 484	09528	09528	09528	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
-485	09529	09529	09529_tentacle_magic_absorb	descriptive	PAL Tentacles absorb magic!.	high	command	virtual
+485	09529	09529	09529_tentacle_magic_absorb	descriptive	PAL Tentacles absorb magic!	high	command	virtual
 486	09530	09530	09530	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
 487	09531	09531	09531_besaid_swim_wake	descriptive	Observed event 70, map 65, actor 19. Besaid swim wake.	high	event	directory
 488	09532	09532	09532	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
@@ -420,17 +420,17 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 515	09559	09559	09559_delta_attack	descriptive	PAL Delta Attack.	high	command	directory
 516	09560	09560	09560_magus_sisters_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 15–17, death returned 516.	high	command+selector	virtual
 519	09563	09563	09563	descriptive	No named command or confirmed use.	low	unknown	directory
-521	09565	09565	09565_bingo	descriptive	PAL Bingo!.	high	command	directory
+521	09565	09565	09565_bingo	descriptive	PAL Bingo!	high	command	directory
 522	09566	09566	09566_self_destruct	descriptive	PAL Wrong!, Self-Destruct.	high	command	directory
 523	09567	09567	09567	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
 525	09569	09569	09569_megaton	descriptive	PAL Megaton.	high	command	directory
 526	09570	09570	09570_slime	descriptive	PAL Slime.	high	command	directory
 527	09571	09571	09571	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
 528	09572	09572	09572_shell_break	descriptive	PAL Broken shell.	high	command	directory
-529	09573	09573	09573_death	descriptive	PAL Death.	high	command	directory
+529	09573	09573	09573_boss_dissolve_death	descriptive	PAL Death. boss_death_seq_start_dissolve starts the dissolve.	high	command	directory
 530	09574	09574	09574_blaster	descriptive	PAL Blaster.	high	command	directory
 531	09575	09575	09575_blaster	descriptive	PAL Blaster, Hyper Blaster.	high	command	directory
-533	09577	09577	09577_summon_anima	descriptive	PAL Summon, Summon Anima.	high	command	directory
+533	09577	09577	09577_anima_summon	descriptive	PAL Summon, Summon Anima.	high	command	directory
 534	09578	09578	09578_fire_breath	descriptive	PAL Fire Breath.	high	command	directory
 535	09579	09579	09579_aqua_breath	descriptive	PAL Aqua Breath.	high	command	directory
 536	09580	09580	09580	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
@@ -450,13 +450,13 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 558	09602	09602	09602_break_shot	descriptive	PAL Break Shot.	high	command	virtual
 559	09603	09603	09603_aurochs_shot	descriptive	PAL Aurochs Shot.	high	command	virtual
 561	09605	09605	09605	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
-562	09606	09606	09606_death	descriptive	PAL Death.	high	command	directory
+562	09606	09606	09606_dissolve_death	descriptive	PAL Death. dissolve_death_alt_scene_init also uses the influence mesh.	high	command	directory
 563	09607	09607	09607_hellfire	descriptive	PAL Hellfire.	high	command	directory
 564	09608	09608	09608_magus_sisters_dismiss	descriptive	MsGetSummonMagicEffect, actor 15–17, dismiss returned 564.	high	selector	directory
 565	09609	09609	09609_wakka_reels	descriptive	PAL Element Reels, Attack Reels, Status Reels, Aurochs Reels.	high	command	directory
-568	09612	09612	09612_summon	descriptive	PAL Summon.	high	command	directory
+568	09612	09612	09612_ifrit_summon	descriptive	PAL Summon. 408C raises and drops the caster on split platforms. The scene shares Hellfire data.	high	command	directory
 569	09613	09613	09613_valefor_summon	descriptive	PAL Summon. PAL bytes identical to 09192.	high	command+alias	directory
-570	09614	09614	09614_summon	descriptive	PAL Summon.	high	command	directory
+570	09614	09614	09614_ixion_summon	descriptive	PAL Summon. 408E shares the camera and effect data of the Ixion summon family.	high	command	directory
 571	09615	09615	09615_mighty_guard	descriptive	PAL Mighty Guard.	high	command	directory
 572	09616	09616	09616_mighty_guard	descriptive	PAL Mighty Guard, Mighty Wall, Mighty G, Super Mighty G, Hyper Mighty G.	high	command	directory
 573	09617	09617	09617_triumphant_grasp	descriptive	PAL Triumphant Grasp.	high	command	directory
@@ -465,10 +465,10 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 581	09625	09625	09625	descriptive	Unverified visual note. No confirmed use.	low	unverified	virtual
 582	09626	09626	09626	descriptive	Generic command 254. No identified subject.	low	command	virtual
 585	09629	09629	09629_draw_sword	descriptive	PAL Draws sword.	high	command	directory
-586	09630	09630	09630_summon	descriptive	PAL Summon.	high	command	directory
-587	09631	09631	09631_summon	descriptive	PAL Summon.	high	command	directory
-588	09632	09632	09632_summon	descriptive	PAL Summon.	high	command	directory
-589	09633	09633	09633_summon	descriptive	PAL Summon.	high	command	directory
+586	09630	09630	09630_shiva_summon	descriptive	PAL Summon. 408D draws the 20-part crystal also used in 09206.	high	command	directory
+587	09631	09631	09631_bahamut_summon	descriptive	PAL Summon. 408F uses four wing trails and the Bahamut descent.	high	command	directory
+588	09632	09632	09632_yojimbo_summon	descriptive	PAL Summon. 4090 reveals the caster alongside prop 0x3016 at the gate.	high	command	directory
+589	09633	09633	09633_magus_sisters_summon	descriptive	PAL Summon. 4092 replaces three props with the sisters in sequence.	high	command	directory
 590	09634	09634	09634_negation	descriptive	PAL Negation.	high	command	directory
 591	09635	09635	09635_hellbiter	descriptive	PAL Hellbiter.	high	command	directory
 592	09636	09636	09636_magic_absorption	descriptive	PAL Magic absorbed.	high	command	virtual
@@ -507,19 +507,19 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 627	09671	09671	09671_death	descriptive	PAL Death.	high	command	virtual
 628	09672	09672	09672_death	descriptive	PAL Death.	high	command	virtual
 629	09673	09673	09673_death	descriptive	PAL Death.	high	command	virtual
-630	09674	09674	09674_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
-631	09675	09675	09675_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
-632	09676	09676	09676_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
-633	09677	09677	09677_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
-634	09678	09678	09678_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
-635	09679	09679	09679_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
-636	09680	09680	09680_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
-637	09681	09681	09681_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!.	high	command	virtual
+630	09674	09674	09674_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command	virtual
+631	09675	09675	09675_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command	virtual
+632	09676	09676	09676_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command	virtual
+633	09677	09677	09677_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command	virtual
+634	09678	09678	09678_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command	virtual
+635	09679	09679	09679_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command	virtual
+636	09680	09680	09680_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command	virtual
+637	09681	09681	09681_yu_yevon_possession	descriptive	PAL Possessed by Yu Yevon!	high	command	virtual
 638	09682	09682	09682_zanarkand_shatter	descriptive	Observed event 389, map 18, actor 1. Zanarkand shatter.	high	event	directory
 640	09684	09684	09684	descriptive	No named command or confirmed use.	low	unknown	virtual
 641	09685	09685	09685	descriptive	Unverified visual note. No confirmed use.	low	unverified	directory
 644	09688	09688	09688_wakka_reels_underwater	descriptive	PAL Element Reels (underwater), Attack Reels (underwater), Status Reels (underwater), Aurochs Reels (underwater).	high	command	directory
-645	09689	09689	09689_death	descriptive	PAL Death.	high	command	directory
+645	09689	09689	09689_cluster_death	descriptive	PAL Death. The death scene spawns clusters and sprite bursts.	high	command	directory
 649	09693	09693	09693_power_wave	descriptive	PAL Power Wave.	high	command	directory
 650	09694	09694	09694_sleeping_powder	descriptive	PAL Sleeping Powder, Dream Powder.	high	command	virtual
 651	09695	09695	09695_sleeping_powder_underwater	descriptive	PAL Sleeping Powder (underwater), Dream Powder (underwater).	high	command	virtual
@@ -577,11 +577,11 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 705	09749	09749	09749_obliteration	descriptive	PAL Obliteration.	high	command	directory
 706	09750	09750	09750_judgment_day	descriptive	PAL Judgment Day.	high	command	directory
 707	09751	09751	09751_separation	descriptive	PAL Separation.	high	command	directory
-708	09752	09752	09752_death	descriptive	PAL Death.	high	command	directory
+708	09752	09752	09752_penance_death	descriptive	PAL Death. Command 4124 runs penance_death_update for the caster and its two neighbors.	high	command	directory
 709	09753	09753	09753_appearance	descriptive	PAL Appearance.	high	command	virtual
 710	09754	09754	09754	descriptive	No named command or confirmed use.	low	unknown	directory
 711	09755	09755	09755	descriptive	No named command or confirmed use.	low	unknown	directory
-712	09756	09756	09756_game_over_lang_5	descriptive	Ms battle setup chooses 0x2C8 for language 5. Two forced selections reached actor 0 and waited for input.	high	event	virtual
+712	09756	09756	09756_game_over_lang_5	descriptive	Battle setup chooses 0x2C8 for language 5. Two forced selections reached actor 0 and waited for input.	high	event	virtual
 713	09757	09757	09757	descriptive	End hook and a 604-tick forced run. No verified screen identity.	low	unknown	virtual
 60	08860	jp_060	jp_060	descriptive	JP only. Separate sources.json, no confirmed subject.	low	regional	directory
 777	09577	jp_777	jp_777_debug_copy	family	JP only. Extra copy of effect zero in release_layouts.	high	regional	virtual
