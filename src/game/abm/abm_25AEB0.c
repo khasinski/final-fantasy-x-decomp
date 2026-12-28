@@ -2435,3 +2435,17 @@ u8 *g_AbmapMapTexTable[8] __attribute__((section(".data.map_textures"))) = {
 };
 u8 *g_AbmapGridTexTable[1] __attribute__((section(".data.grid_textures"))) = { D_0033A830 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* Draw parameters indexed by the current party member. The final word
+ * in each AbmLinkPalette is unused. */
+AbmLinkPalette g_AbmapPlayerLinkPalettes[7] __attribute__((section(".data.link_colors"))) = {
+    { 0x80664C19, 0x80806020, 0x80403010, 0x8033260C },
+    { 0x80664C4C, 0x80806060, 0x80403030, 0x80332626 },
+    { 0x80001966, 0x80002080, 0x80001040, 0x80000C33 },
+    { 0x80661919, 0x80802020, 0x80401010, 0x80330C0C },
+    { 0x80194C66, 0x80206080, 0x80103040, 0x800C2633 },
+    { 0x8066194C, 0x80802060, 0x80401030, 0x80330C26 },
+    { 0x80196619, 0x80208020, 0x80104010, 0x800C330C }
+};
+#endif
