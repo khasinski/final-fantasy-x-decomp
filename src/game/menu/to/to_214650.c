@@ -1105,3 +1105,8 @@ void _TOBtlDrawTargetCursor(void)
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TODrawBtlWindow draws the status window while this flag is set. */
+s8 g_TOBtlStatusWinDisp PAL_DATA("btl_status_visible") = 1;
+#endif
