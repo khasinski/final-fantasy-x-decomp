@@ -2,31 +2,6 @@
    interleaves text/data/rodata/vutext/lit4 at fixed addresses. */
 INCLUDE build/pal_externals.ld
 INCLUDE config/undefined_funcs_auto.txt
-/* DEBT(FAKE): alias names used by src/game/menu/tk/tk_242040.c to force per-access lui/addiu pairs */
-D_0069bbc0 = 0x0069BBC0;
-D_0069bba8 = 0x0069BBA8;
-D_0069bbb0 = 0x0069BBB0;
-D_0069Bbb0 = 0x0069BBB0;
-D_0069bbb8 = 0x0069BBB8;
-D_0069bba0 = 0x0069BBA0;
-D_0069a870 = 0x0069A870;
-D_0069a87c = 0x0069A87C;
-D_00326494 = 0x00326494;
-D_00326498 = 0x00326498;
-D_0032649c = 0x0032649C;
-D_0069bcd4 = 0x0069BCD4;
-D_0069bcd0 = 0x0069BCD0;
-D_0069Bbf8 = 0x0069BBF8;
-D_0069a804 = 0x0069A804;
-g_TkMenuAbmActive = 0x00326438;
-g_TkMenuDrawSkipMask = 0x0069A870;
-D_0069a7fc = 0x0069A7FC;
-D_0069a800 = 0x0069A800;
-D_0069a86c = 0x0069A86C;
-D_0069bbf8 = 0x0069BBF8;
-/* Projection work backing view starts inside an existing BSS allocation. */
-D_00600110 = 0x00600110;
-g_TOBtlHelpMesHeight = 0x0069247a;
 /* data inside .text that splat folds into padding: absolute aliases */
 func_0017A540 = 0x17A540;
 __fixdfdi = func_00300350;
@@ -41,6 +16,8 @@ SECTIONS
 @DATA_OBJS@
         g_CdHddAvailable = g_CdMediaNameDvdFile + 9;
         g_SgFrameCount = D_00307F2C;
+        g_TkMenuAbmActive = D_00326438;
+        D_0032649c = D_0032649C;
     }
     . = 0x568f00;
     .rodata : SUBALIGN(1) {   /* every piece/table is placed by an explicit `. = ADDR` */
@@ -63,6 +40,27 @@ SECTIONS
         g_HddWallFrameIndex = g_CdDecodeWork + 12;
         errno = g_CdDecodeWork + 0x40;
         g_EeArgs = D_0057CC00;
+        /* Projection and menu views inside larger allocations. */
+        D_00600110 = D_006000A4 + 0x6c;
+        g_TOBtlHelpMesHeight = g_TOBtlHelpMesWH + 2;
+        g_TkMenuDrawSkipMask = g_TkMenuMainActiveMask + 4;
+        /* DEBT(FAKE): distinct aliases keep the original lui/addiu pairs. */
+        D_0069a7fc = g_TkMenuDrawShadeRatio;
+        D_0069a800 = g_TkMenuDrawShadeRatioStep;
+        D_0069a804 = g_TkMenuFrameCount;
+        D_0069a86c = g_TkMenuMainActiveMask;
+        D_0069a870 = g_TkMenuDrawSkipMask;
+        D_0069a87c = g_TkMenuMainMode;
+        D_0069bba0 = g_TkMenuPlayerList;
+        D_0069bba8 = g_TkMenuPlayerListMax;
+        D_0069bbb0 = g_TkMenuInPartyCount;
+        D_0069Bbb0 = g_TkMenuInPartyCount;
+        D_0069bbb8 = g_TkMenuPartyBits;
+        D_0069bbc0 = g_TkMenuPlayerListMask;
+        D_0069bbf8 = g_TkMenuDBuffFrameCount;
+        D_0069Bbf8 = g_TkMenuDBuffFrameCount;
+        D_0069bcd0 = g_TkMn2MainFrameRatioDiff;
+        D_0069bcd4 = g_TkMn2MainFrameRatio;
         /* SDK storage extends past splat's truncated NOLOAD input. */
         D_795340 = g_LoadFileBuf + 0x200;
         D_795368 = D_795340 + 0x28;
