@@ -1254,6 +1254,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x72b0c, "Wrong size: build/src/game/particle/ke_2803C0.c.o(.data.wobble)");
         . = 0x37300c - 0x300500;
         build/build/cut/data.data_0037300C.s.o(.data)
+        . = 0x3730f8 - 0x300500;
+        build/src/game/op/op_2931B0.c.o(.data.op_user_name)
+        ASSERT(. == ADDR(.data) + 0x72c14, "Wrong size: build/src/game/op/op_2931B0.c.o(.data.op_user_name)");
+        . = 0x373114 - 0x300500;
+        build/build/cut/data.data_00373114.s.o(.data)
         . = 0x373118 - 0x300500;
         build/src/game/op/opus_294CD8.c.o(.data)
         ASSERT(. == ADDR(.data) + 0x73048, "Wrong size: build/src/game/op/opus_294CD8.c.o(.data)");

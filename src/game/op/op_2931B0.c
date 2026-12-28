@@ -1127,3 +1127,8 @@ u8 op_battle_stream_on_get(void) {
     return g_OpBattleStreamOn;
 }
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* ops_init_work compares exactly seven characters, one int per letter. */
+int g_OpUserNameYonishi[7] PAL_DATA("op_user_name") = { 'y', 'o', 'n', 'i', 's', 'h', 'i' };
+#endif
