@@ -901,6 +901,15 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x6e374, "Wrong size: build/src/game/abm/ei_260A70.c.o(.data.start_nodes2)");
         . = 0x36e874 - 0x300500;
         build/build/cut/data.data_0036E874.s.o(.data)
+        . = 0x36f210 - 0x300500;
+        D_0036F210 = . + 0x0;
+        D_00370000 = . + 0xdf0;
+        D_00370038 = . + 0xe28;
+        D_0037003C = . + 0xe2c;
+        build/src/game/particle/eiProg/ppp_268680.c.o(.data.ppp_fp)
+        ASSERT(. == ADDR(.data) + 0x703b8, "Wrong size: build/src/game/particle/eiProg/ppp_268680.c.o(.data.ppp_fp)");
+        . = 0x3708b8 - 0x300500;
+        build/build/cut/data.data_003708B8.s.o(.data)
         . = 0x3708f0 - 0x300500;
         build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_states)
         ASSERT(. == ADDR(.data) + 0x703fc, "Wrong size: build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_states)");

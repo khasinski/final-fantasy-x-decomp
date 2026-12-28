@@ -73,6 +73,7 @@ game/atel/atel_14D940	.data.capture_groups	0x36e230	0x458
 game/abm/ei_260A70	.data.start_nodes0	0x36e798	0x1c
 game/abm/ei_260A70	.data.start_nodes1	0x36e7f8	0x1c
 game/abm/ei_260A70	.data.start_nodes2	0x36e858	0x1c
+game/particle/eiProg/ppp_268680	.data.ppp_fp	0x36f210	0x16a8	D_0036F210=0	D_00370000=0xdf0	D_00370038=0xe28	D_0037003C=0xe2c
 game/particle/eiProg/ppp_268680	.data.fp_states	0x3708f0	0xc
 game/particle/eiProg/ppp_268680	.data.fp_kinds	0x370900	0x14
 game/particle/eiProg/ppp_291120	.data.ppp_full	0x370918	0x2698	D_00370918=0
