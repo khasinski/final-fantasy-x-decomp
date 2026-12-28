@@ -1263,3 +1263,14 @@ void pppFpRestartAll(void)
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+extern char D_00574138[], D_00574130[], D_00574128[];
+extern char D_00574160[], D_00574158[], D_00574150[], D_00574148[], D_00574140[];
+char *g_pppFpDebugStateNameTable[3] __attribute__((section(".data.fp_states"))) = {
+    D_00574138, D_00574130, D_00574128
+};
+char *g_pppFpDebugKindNameTable[5] __attribute__((section(".data.fp_kinds"))) = {
+    D_00574160, D_00574158, D_00574150, D_00574148, D_00574140
+};
+#endif
