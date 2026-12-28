@@ -1,4 +1,4 @@
-# Directory regions of src/ (tools/relayout.py --plan, tools/mk_units.py; docs/LAYOUT.md).
+# Directory regions of src/. See docs/LAYOUT.md and config/units.txt for current paths.
 # first_addr	end_addr (exclusive)	dir	family subdirectories (family=dir, `-` = none)	basis
 # A unit goes to the region directory, or to a family subdirectory when the dominant high/medium
 # name family of its TU (config/names_map.tsv) has one and that subdirectory gets >= 3 units.

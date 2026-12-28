@@ -14,6 +14,7 @@ from collections import defaultdict, Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(os.path.join(ROOT, 'tools'))     # append: tools/dis.py must not shadow `dis`
 import ffxsyms                                    # noqa: E402  name <-> address (real names too)
+import source_names                               # noqa: E402
 SYMS = ffxsyms.Syms(ROOT)
 TEXT0, TEXT1 = 0x100108, 0x300500
 VRAM_OFF = 0xFF000                      # .text vram - file offset
@@ -579,6 +580,7 @@ def main():
             why.append('slack%x-%x' % (m.addr[lo_t], m.addr[hi_t]))
         bconf[t] = (conf, conf + ': ' + ' '.join(why))
     order = {'low': 0, 'medium': 1, 'high': 2}
+    renamed = list(source_names.renamed_units())
     for k, (a, b) in enumerate(zip(bounds, bounds[1:])):
         name, nev = name_tu(ev, a, b, names_map)
         ca, wa = bconf[a]
@@ -594,9 +596,11 @@ def main():
         hidden = [m.U[i]['name'] for i in (a, b - 1) if m.U[i]['hidden']]
         first = m.U[a]['name'] + ('@in:' + m.U[a]['parent'] if m.U[a]['hidden'] else '')
         last = m.U[b - 1]['parent']
+        # Report the current source path without feeding it into boundary inference.
+        paths = source_names.build_evidence(renamed, m.addr[a], m.U[b - 1]['end'])
         evid = '; '.join(x for x in [nev, 'start[' + wa + ']', 'pools ' + ','.join(pools) if pools else '',
-                                     'asm-object' if any(r[0] <= a <= r[1] or a <= r[0] < b for r in ev.odd_runs) else '']
-                         if x)
+                                     'asm-object' if any(r[0] <= a <= r[1] or a <= r[0] < b for r in ev.odd_runs) else '',
+                                     paths] if x)
         rows.append(('tu_%03d' % k, first, last, '0x%06X' % m.addr[a], '0x%06X' % m.U[b - 1]['end'],
                      name or 'unk_%06X' % m.addr[a], evid, conf))
     with open(args.out, 'w') as f:

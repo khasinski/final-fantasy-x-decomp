@@ -1,4 +1,4 @@
-# TUs of config/tu_map.tsv that are built as two objects (tools/mk_units.py): address	reason
+# Boundaries within inferred TUs that need separate objects in config/units.txt: address	reason
 # A `flag split` is not a TU boundary claim; it records what the current C cannot express in one object.
 # A `library split` is a boundary that tu_map.tsv missed between two different libraries (docs/LAYOUT.md).
 0x1008D8	model loader separated from the rest of chr.c for cross-release linking

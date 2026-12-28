@@ -1,4 +1,4 @@
-# Build objects of .text 0x100000-0x300500 in link (= address) order; written by tools/mk_units.py.
+# Build objects of .text 0x100000-0x300500 in link order. See config/source_names.tsv for former names.
 # name (src/<name>.c or .S, asm/nonmatchings/<name>/)	start	end (next unit start)	kind (tu|asm|chunk)	tu_map id	note
 sdk/crt0	0x100000	0x1000c8	asm	-	EE startup and exit stubs
 game/main/sg_1000C8	0x1000c8	0x100108	chunk	-	graphics setup

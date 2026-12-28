@@ -17,6 +17,21 @@ def active_names():
     return {old: new for old, new, _ in names() if old != new and (ROOT / new).is_file()}
 
 
+def renamed_units():
+    """Return the build addresses independently of inferred TU boundaries."""
+    applied = {str(p.relative_to("src").with_suffix("")) for p in active_names().values()}
+    for line in (ROOT / "config/units.txt").read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            unit, start, end, *_ = line.split()
+            if unit in applied:
+                yield int(start, 0), int(end, 0), unit
+
+
+def build_evidence(units, start, end):
+    """A fresh estimate can join or split existing build units."""
+    return ", ".join("source:" + name for lo, hi, name in units if start < hi and lo < end)
+
+
 def lookup(query):
     key = Path(query).stem.casefold()
     for old, new, row in names():

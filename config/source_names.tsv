@@ -100,13 +100,13 @@ src/game/chr/ch_10D0A0.c	src/game/chr/ch_draw_tex.c	family	OPM ch_draw.c checks 
 src/game/chr/ch_110158.c	src/game/chr/ch_func.c	original	Position and movement accessors begin the CH_FUNC_CHECK sequence at line 9 of src/chr/ch_func.c, OPM 0x5533c0.	high
 src/game/chr/ch_1106A8.c	src/game/chr/ch_func_motion.c	family	OPM ch_func.c lines 276 through 429 include Ch_MotionSetMoves, speed, gravity, scale and visibility accessors.	high
 src/game/chr/ch_110910.c	src/game/chr/ch_func_model.c	family	OPM ch_func.c lines 434 through 640 handle model dimensions, individual part visibility, vertex and normal pointers and alpha.	high
-src/game/chr/ch_111B50.c	src/game/chr/ch_anim.c	original	Ch_Anim advances bone animation, with the character check at line 399 naming src/chr/ch_anim.c at OPM 0x553830.	high
+src/game/chr/ch_111B50.c	src/game/chr/ch_anim.c	original	Ch_Anim advances bone animation and Ch_MotionGetLoop cites line 399 of src/chr/ch_anim.c at OPM 0x553830.	high
 src/game/chr/ch_1132B8.c	src/game/chr/ch_data.c	original	The CD reads for characters and motion groups pass g_ChrRomReadSrcFileName, src/chr/ch_data.c at OPM 0x5538c0.	high
 src/game/chr/ch_113938.c	src/game/chr/ch_effect_packet.c	family	Ch_EffectPacketStorePoly and its material and texture writers size and fill the triangle stream consumed by effects.	high
 src/game/chr/ch_113FF8.c	src/game/chr/ch_physics.c	original	The cloth solver checks character handles at line 442 using g_ClothSource, src/chr/ch_physics.c at OPM 0x553bf0.	high
 src/game/chr/ch_116CB8.c	src/game/chr/ch_texture.c	original	The texture mapper and palette allocator share the OPM src/chr/ch_texture.c string at 0x553ce0.	high
 src/game/chr/ch_117D38.c	src/game/chr/ch_texture_anim.c	family	Ch_TextureSetAnim and Ch_TextureSetAnimTimer forward the selected image and playback rate to tex_anim for models with animation.	high
-src/game/chr/ch_120CF8.c	src/game/chr/map_id.c	original	Map triangle and effect checks at lines 552 and 557 use g_MapIdSource, src/id/map_id.c at OPM 0x554e68.	high
+src/game/chr/ch_120CF8.c	src/game/chr/map_id.c	original	Map event and effect checks at lines 518, 523, 552 and 557 use g_MapIdSource, src/id/map_id.c at OPM 0x554e68.	high
 src/game/chr/ch_150D70.c	src/game/chr/atel_cmd_chr_motion.c	descriptive	Atel_ChrPlayMotionByMode and Atel_ChrSetSequence coordinate motion playback, waits, bone attachment and offsets.	high
 src/game/chr/ch_152420.c	src/game/chr/atel_cmd_chr_model.c	descriptive	The 504e through 506c commands read character data and motion groups, hide model parts and set palette and image bases.	high
 src/game/chr/chr_103C28.c	src/game/chr/ch_tim.c	original	Ch_TexInitFromTim passes g_ChrTexEmptyName to user_malloc, which resolves to src/chr/ch_tim.c at OPM 0x552488.	high
@@ -226,7 +226,7 @@ src/game/op/op_2B1720.c	src/game/op/op_effect_run.c	descriptive	op_effect_run_be
 src/game/op/op_2B1E08.c	src/game/op/op_ot.c	descriptive	op_ot_draw submits ordered GS packet chains, interleaves g_pppOtList and runs registered timed callbacks.	high
 src/game/op/op_2B2E70.c	src/game/op/op_ot_flash.c	descriptive	Continuation of tu_327 with op_func_ot_free and screen flash and framebuffer copies through the ordering table or direct DMA.	high
 src/game/op/op_2B33F8.c	src/game/op/op_scratch.c	descriptive	op_spr_alloc and op_spr_rev_alloc grow stacks from opposite ends of scratchpad memory alongside trail buffers and debug drawing.	medium
-src/game/op/op_2B4630.c	src/game/op/op_oef2.c	descriptive	op_oef2_set resolves effect resource offsets and op_oef2_address_change remaps the model and shape texture addresses.	high
+src/game/op/op_2B4630.c	src/game/op/op_oef2.c	descriptive	op_oef2_set resolves effect resource offsets and op_oef2_tex0_remap replaces model and shape texture addresses.	high
 src/game/op/op_2B4FF8.c	src/game/op/op_math.c	descriptive	The op_rot_m functions, op_spline_xyz and op_point_get_line_circle provide transforms and path geometry to effect commands.	high
 src/game/op/op_2B6B50.c	src/game/op/op_md.c	descriptive	op_md_path3, op_md_prim_ot and op_md_one8 render effect meshes directly or by depth, with fog and clipping variants.	high
 src/game/op/op_2CEC08.c	src/game/op/op_shape.c	descriptive	op_shape_tex0_remap updates sprite animation frames and op_shape_packet_size measures their drawing packets.	high
@@ -298,7 +298,7 @@ src/game/snd/snd_2D6808.c	src/game/snd/snd_foot.c	descriptive	Ch_Sound calls Snd
 src/game/snd/snd_2D7090.c	src/game/snd/snd_stream.c	descriptive	SndStandbyStreamMain locates voice data by DVD position or host name and prepares playback alongside shout and sound effect controls.	high
 src/game/snd/snd_2D7C20.c	src/game/snd/snd_load.c	descriptive	SndStandbyBattleWave, SndSepTrans and SndMusicRead transfer wave banks, separate effects and music to the sound driver.	high
 src/game/snd/snd_2D81E8.c	src/game/snd/snd_music.c	descriptive	SndMusicStart, SndMusicCrossStart and SndMusicPhraseStart coordinate playback, fades, pitch and tempo via SQS.	high
-src/game/snd/snd_2D8780.c	src/game/snd/snd_status.c	descriptive	SndSqsIopSoundErrorStatus caches new IOP errors by bit for diagnostics, followed by DECI2 host logging functions.	medium
+src/game/snd/snd_2D8780.c	src/game/snd/snd_status.c	descriptive	SndSqsIopSoundErrorStatus caches new IOP errors before DECI2 logging, with a Sep28-only font allocator citing tkdbg.c.	medium
 src/game/sqs/sqs_251178.c	src/game/sqs/sqs_rpc.c	descriptive	SqsInitIop binds SIF services 0x1000 and 0x1001 for queued sound commands, streaming and playback reports.	high
 src/game/sqs/sqs_255A08.c	src/game/sqs/sa_lz.c	family	sa_meth01dec and sa_meth02dec unpack single buffers for decode.c and the method 1 split decoder serves libmscd.c.	high
 src/game/sqs/sqs_255EA4.c	src/game/sqs/sa_lz_split.c	family	sa_meth02dec_split unpacks a two-piece stream and the two check_end helpers switch source buffers for both methods.	high
