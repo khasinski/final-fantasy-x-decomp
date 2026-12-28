@@ -1236,3 +1236,9 @@ EvGameState *AtelSetCurrentCtrl(EvGameState *ctrl) {
 EvGameState *AtelChangeCurrentCtrl(int a) {
     return AtelSetCurrentCtrl(AtelGetCtrlWork(a));
 }
+
+#ifndef FFX_PARTIAL_EE
+/* AtelGetBinHdrCamInfo returns a single blank camera record when
+ * the event has no camera data. The header exposes it as bytes. */
+char g_AtelBinHdrCamInfoDefault[sizeof(CamInfo)] PAL_DATA("atel_default_camera") = { 0 };
+#endif

@@ -64,6 +64,7 @@ game/atel/atel_1365D0	.data.atel_save_path	0x30b2c0	0x16
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0
 game/atel/atel_148F40	.data.atel_forced_battle_map	0x30b8b8	0x4	D_0030B8B8=0
 game/atel/atel_13CA80	.data.atel_op75	0x30b8c8	0x38
+game/atel/atel_138588	.data.atel_default_camera	0x30b908	0x20
 game/atel/atel_13A940	.data.atel_errors	0x30b928	0x2c
 game/atel/atel_14B260	.data.atel_levels_1	0x30b968	0x8
 game/atel/atel_14B260	.data.atel_levels_2	0x30b970	0x8
