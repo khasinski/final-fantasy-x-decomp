@@ -1,14 +1,31 @@
 """Synthetic checks for the PAL growth experiment. No retail inputs needed."""
 import struct
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from tools import shift_audit as audit
 from tools import shift_pal as pal
 from tools.pal_fields import preserve_words
+from tools.shift_boot import progressing, sample
 
 
 class ShiftTest(unittest.TestCase):
+    def test_scene_needs_continuous_progress(self):
+        run = [(2, 1, 5), (4, 1, 55), (6, 1, 105)]
+        self.assertTrue(progressing(run))
+        self.assertFalse(progressing([run[0], (4, 0, 55), run[2]]))
+        self.assertFalse(progressing([run[0], run[0], run[2]]))
+        self.assertFalse(progressing(run[::-1]))
+
+    def test_read_only_pine_request(self):
+        client = Mock()
+        client.recv.return_value = struct.pack("<IBII", 13, 0, 1, 15)
+        self.assertEqual(sample(client, 0x580f4c, 0x30802c), (1, 15))
+        client.sendall.assert_called_once_with(struct.pack("<IBIBI", 14, 2, 0x580f4c, 2, 0x30802c))
+        client.recv.return_value = b""
+        with self.assertRaises(ValueError):
+            sample(client, 0x580f4c, 0x30802c)
+
     def test_only_documented_split_pointers_relocate(self):
         symbol = "/* 211234 00310234 03002000 */ .word D_00200000 + 0x3"
         with patch("tools.pal_fields.fields", return_value={0x310234}):
