@@ -1325,3 +1325,8 @@ s32 AtelGetAlbhedDicBits(void)
     }
     return g_AtelAlbhedDicBits;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Only a positive value overrides the requested battle map. */
+s32 g_AtelForceBattleMapId PAL_DATA("atel_forced_battle_map") = -1;
+#endif
