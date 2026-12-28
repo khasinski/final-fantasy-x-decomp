@@ -196,3 +196,150 @@ int Native_8014_MapPartSetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 float Native_8015_MapPartGetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_MapPartGet14(AtelPopStackInteger(a, ctx));
 }
+
+#ifndef FFX_PARTIAL_EE
+#include "../atel/native_table.h"
+
+extern AtelIntHandler Native_8016_MapPartSetTexPos, Native_8017_MapPartGetTexPosX, Native_8018_MapPartGetTexPosY;
+extern AtelIntHandler Native_8019_MapPartSetSize, Native_801a_MapPartGetWidth, Native_801b_MapPartGetHeight;
+extern AtelIntHandler Native_801c_MapPartAnimCount, Native_801d_MapPartSetFrame;
+extern AtelIntHandler Native_801e_MapPartAnimeFlag0On, Native_801f_MapPartAnimeFlag0Off;
+extern AtelIntHandler Native_8020_MapPartAnimOn, Native_8021_MapPartAnimOff, Native_8022_MapPartAnimMode;
+extern AtelIntHandler Native_8023_BgSetScrOffset;
+extern AtelFloatHandler Native_8024_BgGetScrOffsetX, Native_8025_BgGetScrOffsetY;
+extern AtelIntHandler Native_8026_SceneWaveC0Start, Native_8027_SceneWaveC0Stop, Native_8028_BgSetScrBank;
+extern AtelFloatHandler Native_8029_BgGetScrBank;
+extern AtelIntHandler Native_802a_SceneWaveDCStart, Native_802b_SceneWaveDCStop;
+extern AtelIntHandler Native_802c_BgLayerDrawOn, Native_802d_BgLayerDrawOff;
+extern AtelIntHandler Native_802e_MapPartAnimRate, Native_802f_MapPartLastFrame;
+extern AtelIntHandler Native_8030_MapPartSetAlpha, Native_8031_MapPartGetAlpha, Native_8032_GuideMapSetLimit;
+extern AtelFloatHandler Native_8033_GuideMapGetLimit;
+extern AtelIntHandler Native_8034_FpDispDebug, Native_8035_FpRunGroup, Native_8036_FpShowGroup;
+extern AtelIntHandler Native_8037_FogSetParams, Native_8038_FogSetParam0, Native_803a_FogSetParam1, Native_803c_FogSetParam2;
+extern AtelFloatHandler Native_8039_FogGetParam0, Native_803b_FogGetParam1, Native_803d_FogGetParam2;
+extern AtelIntHandler Native_803e_FogSetColor, Native_803f_FogSetRed, Native_8040_FogSetGreen, Native_8041_FogSetBlue;
+extern AtelIntHandler Native_8042_FogGetRed, Native_8043_FogGetGreen, Native_8044_FogGetBlue;
+extern AtelIntHandler Native_8045_BackSetColor, Native_8046_BackSetRed, Native_8047_BackSetGreen, Native_8048_BackSetBlue;
+extern AtelIntHandler Native_8049_BackGetRed, Native_804a_BackGetGreen, Native_804b_BackGetBlue;
+extern AtelIntHandler Native_804c_MapPartSetScale, Native_804d_MapPartSetScaleX, Native_804e_MapPartSetScaleY;
+extern AtelIntHandler Native_804f_MapPartScaleTo;
+extern AtelFloatHandler Native_8050_MapPartScaleX, Native_8051_MapPartScaleY;
+extern AtelIntHandler Native_8052_MapPartSetPos, Native_8053_MapPartSetX, Native_8054_MapPartSetY, Native_8055_MapPartMoveTo;
+extern AtelFloatHandler Native_8056_MapPartPosX, Native_8057_MapPartPosY;
+extern AtelIntHandler Native_8058_FpSetStickChr, Native_8059_FpSetStickMap, Native_805a_FpResetStick, Native_805b_FpSetStickPos;
+extern AtelIntHandler Native_805c_VideoAtEndSet, Native_805d_MapPartAnimeResetAll, Native_805e_GuideSetMapNo, Native_805f_FpFree;
+extern AtelIntHandler Native_8060_FpGroupForceOff, Native_8061_RenderSetParam, Native_8062_RenderParamOff;
+extern AtelIntHandler Native_8063_SetFieldVec4, Native_8064_SetFieldVec6, Native_8065_CheckDobj;
+extern AtelIntHandler Native_8066_FpStopStatus, Native_8067_FPm173Start, Native_8068_FpM173End;
+extern AtelIntHandler Native_8069_FpSetStickDobj, Native_806a_BgSetChadistEnable;
+
+AtelOperation g_AtelNativeTableId8[107] __attribute__((section(".data.atel8"))) = {
+    ATEL_INT(Native_8000_SetMapGroupDraw),
+    ATEL_INT(Native_8001_RenderBit4OnOff),
+    ATEL_INT(Native_8002_FpRun),
+    ATEL_INT(Native_8003_FpStopAfterStart),
+    { Native_MapSpriteWait, Native_8004_MapSpriteWait_Poll, 0, 0 },
+    { Native_MapSpriteWaitEnd, Native_8005_MapSpriteWaitEnd_Poll, 0, 0 },
+    ATEL_WAIT(Native_8006_MapJumpToEntrance),
+    ATEL_INT(Native_8007_FpRunAll),
+    ATEL_INT(Native_8008_FpFreeAll),
+    ATEL_INT(Native_8009_FpBind),
+    ATEL_INT(Native_800a_mpfpbindpos),
+    ATEL_INT(Native_800b_FpUnbind),
+    ATEL_INT(Native_800c_FpSetDisp),
+    ATEL_INT(Native_800d_FpShow),
+    ATEL_INT(Native_800e_MapPartGetCount),
+    ATEL_INT(Native_800f_MapPartShow),
+    ATEL_INT(Native_8010_MapPartHide),
+    ATEL_INT(Native_8011_MapPartSetOffset),
+    ATEL_INT(Native_8012_MapPartGetOffsetX),
+    ATEL_INT(Native_8013_MapPartGetOffsetY),
+    ATEL_INT(Native_8014_MapPartSetZ),
+    ATEL_FLOAT(Native_8015_MapPartGetZ),
+    ATEL_INT(Native_8016_MapPartSetTexPos),
+    ATEL_INT(Native_8017_MapPartGetTexPosX),
+    ATEL_INT(Native_8018_MapPartGetTexPosY),
+    ATEL_INT(Native_8019_MapPartSetSize),
+    ATEL_INT(Native_801a_MapPartGetWidth),
+    ATEL_INT(Native_801b_MapPartGetHeight),
+    ATEL_INT(Native_801c_MapPartAnimCount),
+    ATEL_INT(Native_801d_MapPartSetFrame),
+    ATEL_INT(Native_801e_MapPartAnimeFlag0On),
+    ATEL_INT(Native_801f_MapPartAnimeFlag0Off),
+    ATEL_INT(Native_8020_MapPartAnimOn),
+    ATEL_INT(Native_8021_MapPartAnimOff),
+    ATEL_INT(Native_8022_MapPartAnimMode),
+    ATEL_INT(Native_8023_BgSetScrOffset),
+    ATEL_FLOAT(Native_8024_BgGetScrOffsetX),
+    ATEL_FLOAT(Native_8025_BgGetScrOffsetY),
+    ATEL_INT(Native_8026_SceneWaveC0Start),
+    ATEL_INT(Native_8027_SceneWaveC0Stop),
+    ATEL_INT(Native_8028_BgSetScrBank),
+    ATEL_FLOAT(Native_8029_BgGetScrBank),
+    ATEL_INT(Native_802a_SceneWaveDCStart),
+    ATEL_INT(Native_802b_SceneWaveDCStop),
+    ATEL_INT(Native_802c_BgLayerDrawOn),
+    ATEL_INT(Native_802d_BgLayerDrawOff),
+    ATEL_INT(Native_802e_MapPartAnimRate),
+    ATEL_INT(Native_802f_MapPartLastFrame),
+    ATEL_INT(Native_8030_MapPartSetAlpha),
+    ATEL_INT(Native_8031_MapPartGetAlpha),
+    ATEL_INT(Native_8032_GuideMapSetLimit),
+    ATEL_FLOAT(Native_8033_GuideMapGetLimit),
+    ATEL_INT(Native_8034_FpDispDebug),
+    ATEL_INT(Native_8035_FpRunGroup),
+    ATEL_INT(Native_8036_FpShowGroup),
+    ATEL_INT(Native_8037_FogSetParams),
+    ATEL_INT(Native_8038_FogSetParam0),
+    ATEL_FLOAT(Native_8039_FogGetParam0),
+    ATEL_INT(Native_803a_FogSetParam1),
+    ATEL_FLOAT(Native_803b_FogGetParam1),
+    ATEL_INT(Native_803c_FogSetParam2),
+    ATEL_FLOAT(Native_803d_FogGetParam2),
+    ATEL_INT(Native_803e_FogSetColor),
+    ATEL_INT(Native_803f_FogSetRed),
+    ATEL_INT(Native_8040_FogSetGreen),
+    ATEL_INT(Native_8041_FogSetBlue),
+    ATEL_INT(Native_8042_FogGetRed),
+    ATEL_INT(Native_8043_FogGetGreen),
+    ATEL_INT(Native_8044_FogGetBlue),
+    ATEL_INT(Native_8045_BackSetColor),
+    ATEL_INT(Native_8046_BackSetRed),
+    ATEL_INT(Native_8047_BackSetGreen),
+    ATEL_INT(Native_8048_BackSetBlue),
+    ATEL_INT(Native_8049_BackGetRed),
+    ATEL_INT(Native_804a_BackGetGreen),
+    ATEL_INT(Native_804b_BackGetBlue),
+    ATEL_INT(Native_804c_MapPartSetScale),
+    ATEL_INT(Native_804d_MapPartSetScaleX),
+    ATEL_INT(Native_804e_MapPartSetScaleY),
+    ATEL_INT(Native_804f_MapPartScaleTo),
+    ATEL_FLOAT(Native_8050_MapPartScaleX),
+    ATEL_FLOAT(Native_8051_MapPartScaleY),
+    ATEL_INT(Native_8052_MapPartSetPos),
+    ATEL_INT(Native_8053_MapPartSetX),
+    ATEL_INT(Native_8054_MapPartSetY),
+    ATEL_INT(Native_8055_MapPartMoveTo),
+    ATEL_FLOAT(Native_8056_MapPartPosX),
+    ATEL_FLOAT(Native_8057_MapPartPosY),
+    ATEL_INT(Native_8058_FpSetStickChr),
+    ATEL_INT(Native_8059_FpSetStickMap),
+    ATEL_INT(Native_805a_FpResetStick),
+    ATEL_INT(Native_805b_FpSetStickPos),
+    ATEL_INT(Native_805c_VideoAtEndSet),
+    ATEL_INT(Native_805d_MapPartAnimeResetAll),
+    ATEL_INT(Native_805e_GuideSetMapNo),
+    ATEL_INT(Native_805f_FpFree),
+    ATEL_INT(Native_8060_FpGroupForceOff),
+    ATEL_INT(Native_8061_RenderSetParam),
+    ATEL_INT(Native_8062_RenderParamOff),
+    ATEL_INT(Native_8063_SetFieldVec4),
+    ATEL_INT(Native_8064_SetFieldVec6),
+    ATEL_INT(Native_8065_CheckDobj),
+    ATEL_INT(Native_8066_FpStopStatus),
+    ATEL_INT(Native_8067_FPm173Start),
+    ATEL_INT(Native_8068_FpM173End),
+    ATEL_INT(Native_8069_FpSetStickDobj),
+    ATEL_INT(Native_806a_BgSetChadistEnable),
+};
+#endif
