@@ -168,3 +168,14 @@ void MenuTuto_ClearChosen(void) {
     g_TkMenuTutoActive = 0;
 #endif
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuTutoProcs __attribute__((section(".data.tk_tuto"))) = {
+    .update = (int (*)())TkMenuCtrlTuto,
+    .draw = (int (*)())MenuTuto_DrawNop,
+    .onRegister = (void (*)(V5Proc *, int))MenuTuto_ResetStep,
+    .activate = (void (*)(V5Proc *, int))MenuTuto_SetChoice,
+    .sleep = (void (*)(V5Proc *))MenuTuto_SleepNop,
+    .remove = (void (*)(V5Proc *))MenuTuto_ClearChosen,
+};
+#endif
