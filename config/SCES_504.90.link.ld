@@ -661,6 +661,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x131d0, "Wrong size: build/src/game/rc/bg/rcbgDebug.c.o(.data.rcbg_axis_z)");
         . = 0x3136d0 - 0x300500;
         build/build/cut/data.data_003136D0.s.o(.data)
+        . = 0x3136d8 - 0x300500;
+        build/src/game/rc/bg/rcbgMain.c.o(.data.rcbg_chunk_tags)
+        ASSERT(. == ADDR(.data) + 0x13210, "Wrong size: build/src/game/rc/bg/rcbgMain.c.o(.data.rcbg_chunk_tags)");
+        . = 0x313710 - 0x300500;
+        build/build/cut/data.data_00313710.s.o(.data)
         . = 0x313990 - 0x300500;
         build/src/game/rc/bg/rcbgFP.c.o(.data.map097)
         ASSERT(. == ADDR(.data) + 0x136d0, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.map097)");

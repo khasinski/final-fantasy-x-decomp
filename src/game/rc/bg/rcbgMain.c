@@ -336,3 +336,28 @@ int rcbgChkId(char *tag) {
     }
     return r;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* rcbgChkId returns the index of the first matching four-character tag.
+ * The strings themselves belong to the background loader's .rodata. */
+extern char D_0056D930[], D_0056D928[], D_0056D920[], D_0056D918[];
+extern char D_0056D910[], D_0056D908[], D_0056D900[], D_0056D8F8[];
+extern char D_0056D8F0[], D_0056D8E8[], D_0056D8E0[], D_0056D8D8[], D_0056D8D0[];
+
+char *g_rcbgChunkTags[] PAL_DATA("rcbg_chunk_tags") = {
+    D_0056D930, /* YNDT */
+    D_0056D928, /* YNPR */
+    D_0056D920, /* YNSC */
+    D_0056D918, /* YNTX */
+    D_0056D910, /* YNTM */
+    D_0056D908, /* YNSM */
+    D_0056D900, /* YNST */
+    D_0056D8F8, /* YNSP */
+    D_0056D8F0, /* YNTT */
+    D_0056D8E8, /* YNSE */
+    D_0056D8E0, /* YNFT */
+    D_0056D8D8, /* YNGM */
+    D_0056D8D0, /* YNED */
+    0,
+};
+#endif
