@@ -1067,3 +1067,28 @@ V5Proc g_TkMenuAbilityMap2Procs PAL_DATA("tk_ability_map2") = {
     .remove = (void (*)(V5Proc *))TkMenuAbmTerm,
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* The option mask has 32 bits. Each enabled bit picks the row into which
+ * the main menu writes the command before compacting the enabled rows. */
+u8 g_TkMenuMainCmdRowOrder[32] PAL_DATA("main_cmd_order") = {
+    [TK_OPTION_ITEM] = 1,
+    [TK_OPTION_ABILITY] = 2,
+    [TK_OPTION_EQUIP] = 4,
+    [TK_OPTION_ABILITY_MAP] = 0,
+    [TK_OPTION_STATUS] = 5,
+    [TK_OPTION_SUMMON] = 6,
+    [TK_OPTION_FORMATION] = 7,
+    [TK_OPTION_KAIZOU] = 8,
+    [TK_OPTION_CONFIG] = 9,
+    [TK_OPTION_HELP] = 10,
+    [TK_OPTION_LOAD] = 20,
+    [TK_OPTION_SAVE] = 21,
+    [TK_OPTION_ITEM_SHOP] = 22,
+    [TK_OPTION_WEAPON_SHOP] = 23,
+    [TK_OPTION_NAME_ENTRY] = 24,
+    [TK_OPTION_LIMIT] = 3,
+    [16] = 30, [17] = 31, [18] = 32, [19] = 33,
+    [TK_OPTION_HDD] = 11
+};
+#endif

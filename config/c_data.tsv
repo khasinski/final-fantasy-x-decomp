@@ -105,6 +105,7 @@ game/menu/tk/tk_23CBD0	.data.tk_save	0x326410	0x20
 game/menu/tk/tk_242040	.data.tk_first_read	0x326440	0x20
 game/menu/tk/tk_220F30	.data.tk_btl_end	0x326468	0x20
 game/menu/tk/tk_249928	.data.tk_main	0x326d50	0x20
+game/menu/tk/tk_249928	.data.main_cmd_order	0x326d78	0x20
 game/menu/tk/tk_249928	.data.tk_ability_map2	0x326db0	0x20
 game/menu/tk/tk_24B828	.data.tk_item	0x326dd8	0x20
 game/menu/tk/tk_24B828	.data.tk_ability	0x326e00	0x20
