@@ -232,3 +232,11 @@ int TOGetMessage7DecidedCursor(void)
     }
     return -1;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TOFuncPadMessageInputValue edits one decimal place at a time.
+ * TOIntToMes also uses these weights to limit the number to its width. */
+s32 g_TOPowersOfTen[] PAL_DATA("decimal_weights") = {
+    1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000
+};
+#endif
