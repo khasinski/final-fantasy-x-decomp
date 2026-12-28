@@ -699,6 +699,32 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x255c0, "Wrong size: build/src/game/menu/tk/tk_2315E8.c.o(.data.tk_kaizou)");
         . = 0x325ac0 - 0x300500;
         build/build/cut/data.data_00325AC0.s.o(.data)
+        . = 0x325b18 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.names_jp)
+        ASSERT(. == ADDR(.data) + 0x25660, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.names_jp)");
+        . = 0x325b60 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.names_intl)
+        ASSERT(. == ADDR(.data) + 0x256a8, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.names_intl)");
+        . = 0x325ba8 - 0x300500;
+        build/build/cut/data.data_00325BA8.s.o(.data)
+        . = 0x325bd8 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_intl)
+        ASSERT(. == ADDR(.data) + 0x256ec, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_intl)");
+        . = 0x325bec - 0x300500;
+        build/build/cut/data.data_00325BEC.s.o(.data)
+        . = 0x325bf0 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_jp)
+        ASSERT(. == ADDR(.data) + 0x25704, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_jp)");
+        . = 0x325c04 - 0x300500;
+        build/build/cut/data.data_00325C04.s.o(.data)
+        . = 0x325c20 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_other_jp)
+        ASSERT(. == ADDR(.data) + 0x25738, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_other_jp)");
+        . = 0x325c38 - 0x300500;
+        build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_other_intl)
+        ASSERT(. == ADDR(.data) + 0x25748, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.cursor_other_intl)");
+        . = 0x325c48 - 0x300500;
+        build/build/cut/data.data_00325C48.s.o(.data)
         . = 0x325d28 - 0x300500;
         build/src/game/menu/tk/tk_232C88.c.o(.data.key_pages)
         ASSERT(. == ADDR(.data) + 0x25834, "Wrong size: build/src/game/menu/tk/tk_232C88.c.o(.data.key_pages)");

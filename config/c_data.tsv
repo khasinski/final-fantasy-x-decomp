@@ -32,6 +32,12 @@ game/menu/tk/tk_22CE70	.data.aeon_stats	0x325900	0x118
 game/menu/tk/tk_22CE70	.data.tk_summon	0x325a18	0x20	g_TkMenuSummonLinkDummy=0x1c
 game/menu/tk/tk_22FB30	.data.tk_limit	0x325a78	0x20	g_TkMenuLimitLinkDummy=0x1c
 game/menu/tk/tk_2315E8	.data.tk_kaizou	0x325aa0	0x20	g_TkMenuKaizouLinkDummy=0x1c
+game/menu/tk/tk_232C88	.data.names_jp	0x325b18	0x48
+game/menu/tk/tk_232C88	.data.names_intl	0x325b60	0x48
+game/menu/tk/tk_232C88	.data.cursor_intl	0x325bd8	0x14
+game/menu/tk/tk_232C88	.data.cursor_jp	0x325bf0	0x14
+game/menu/tk/tk_232C88	.data.cursor_other_jp	0x325c20	0x18
+game/menu/tk/tk_232C88	.data.cursor_other_intl	0x325c38	0x10
 game/menu/tk/tk_232C88	.data.key_pages	0x325d28	0xc
 game/menu/menu_234910	.data.tk_name_entry	0x325d38	0x20	g_TkMenuNameEntryLinkDummy=0x1c
 game/menu/tk/tk_234A30	.data.config_items	0x325d60	0x210	g_TkMenuConfigVibrationItemEnabled=0x1bc
