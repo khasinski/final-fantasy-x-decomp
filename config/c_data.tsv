@@ -39,6 +39,14 @@ game/rc/bg/rcbgDebug	.data.rcbg_axis_y	0x313670	0x30
 game/rc/bg/rcbgDebug	.data.rcbg_axis_z	0x3136a0	0x30
 game/rc/bg/rcbgMain	.data.rcbg_chunk_tags	0x3136d8	0x38
 game/rc/bg/rcbgModel	.data.rcbg_prim_sizes	0x313710	0x8
+game/rc/bg/rcbgGuide	.data.rcbg_guide_flags	0x313720	0x4
+game/rc/bg/rcbgGuide	.data.rcbg_guide_target	0x313724	0x4
+game/rc/bg/rcbgGuide	.data.rcbg_guide_size	0x313728	0x4
+game/rc/bg/rcbgGuide	.data.rcbg_guide_x	0x31372c	0x4
+game/rc/bg/rcbgGuide	.data.rcbg_guide_y	0x313730	0x4
+game/rc/bg/rcbgGuide	.data.rcbg_guide_hold	0x313738	0x4
+game/rc/bg/rcbgGuide	.data.rcbg_guide_fade	0x313740	0x4
+game/rc/bg/rcbgGuide	.data.rcbg_guide_colors	0x313750	0x100	g_RcbgGuideMarkerColors=0x30
 game/rc/bg/rcbgFP	.data.map097	0x313990	0x240
 game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
 game/rc/dt/rcdtTm2	.data.rcdt_tm2_psm	0x313c90	0x14

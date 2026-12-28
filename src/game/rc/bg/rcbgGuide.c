@@ -1195,3 +1195,37 @@ int rcbgGuideGetFlags(void) {
 int rcbgGuideGetTarget(void) {
     return g_GuideTarget;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* rcbgGuideSetTarget preset 3 places the half-size guide at bottom right. */
+int g_GuideFlags PAL_DATA("rcbg_guide_flags") = 0x10d;
+int g_GuideTarget PAL_DATA("rcbg_guide_target") = 3;
+int g_GuideSize PAL_DATA("rcbg_guide_size") = 0x80;
+int g_GuidePosX PAL_DATA("rcbg_guide_x") = 0x1b0;
+int g_GuidePosY PAL_DATA("rcbg_guide_y") = 0x160;
+
+/* Guide_FadeStep counts the hold and fade intervals independently. */
+s32 g_RcbgGuideHoldLimit PAL_DATA("rcbg_guide_hold") = 2;
+s32 g_RcbgGuideFadeFrames PAL_DATA("rcbg_guide_fade") = 6;
+
+/* The low two nibbles of the actor flags select RGBA vectors for the
+ * symbol and its ring. g_RcbgGuideMarkerColors starts at vector 3. */
+float g_RcbgGuideColorTable[16 * 4] PAL_DATA("rcbg_guide_colors") = {
+     64,  64,  64, 128,
+    192,  80,  80, 128,
+     64, 192,  64, 128,
+    192, 192,  64, 128,
+     64,  64, 192, 128,
+    192,  64, 192, 128,
+     64, 192, 192, 128,
+    192, 192, 192, 128,
+    128, 128, 128, 128,
+    255, 128, 128, 128,
+    128, 255, 128, 128,
+    255, 255, 128, 128,
+    128, 128, 255, 128,
+    255, 128, 255, 128,
+    128, 255, 255, 128,
+    192, 192, 192, 128,
+};
+#endif

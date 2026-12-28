@@ -713,6 +713,39 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x13218, "Wrong size: build/src/game/rc/bg/rcbgModel.c.o(.data.rcbg_prim_sizes)");
         . = 0x313718 - 0x300500;
         build/build/cut/data.data_00313718.s.o(.data)
+        . = 0x313720 - 0x300500;
+        build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_flags)
+        ASSERT(. == ADDR(.data) + 0x13224, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_flags)");
+        . = 0x313724 - 0x300500;
+        build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_target)
+        ASSERT(. == ADDR(.data) + 0x13228, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_target)");
+        . = 0x313728 - 0x300500;
+        build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_size)
+        ASSERT(. == ADDR(.data) + 0x1322c, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_size)");
+        . = 0x31372c - 0x300500;
+        build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_x)
+        ASSERT(. == ADDR(.data) + 0x13230, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_x)");
+        . = 0x313730 - 0x300500;
+        build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_y)
+        ASSERT(. == ADDR(.data) + 0x13234, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_y)");
+        . = 0x313734 - 0x300500;
+        build/build/cut/data.data_00313734.s.o(.data)
+        . = 0x313738 - 0x300500;
+        build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_hold)
+        ASSERT(. == ADDR(.data) + 0x1323c, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_hold)");
+        . = 0x31373c - 0x300500;
+        build/build/cut/data.data_0031373C.s.o(.data)
+        . = 0x313740 - 0x300500;
+        build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_fade)
+        ASSERT(. == ADDR(.data) + 0x13244, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_fade)");
+        . = 0x313744 - 0x300500;
+        build/build/cut/data.data_00313744.s.o(.data)
+        . = 0x313750 - 0x300500;
+        g_RcbgGuideMarkerColors = . + 0x30;
+        build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_colors)
+        ASSERT(. == ADDR(.data) + 0x13350, "Wrong size: build/src/game/rc/bg/rcbgGuide.c.o(.data.rcbg_guide_colors)");
+        . = 0x313850 - 0x300500;
+        build/build/cut/data.data_00313850.s.o(.data)
         . = 0x313990 - 0x300500;
         build/src/game/rc/bg/rcbgFP.c.o(.data.map097)
         ASSERT(. == ADDR(.data) + 0x136d0, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.map097)");
