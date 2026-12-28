@@ -36,6 +36,7 @@ static __inline__ void load_se(void **dst, void *res, int idx)
     *dst = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx);
 }
 
+#ifndef FFX_EFFECT_JP
 static __inline__ void init_resources(Oef2Hdr **oef2, u8 **work, u8 *mem, u8 **packet, int *slot, int id)
 {
     *oef2 = &g_effect_oef2_data;
@@ -43,6 +44,7 @@ static __inline__ void init_resources(Oef2Hdr **oef2, u8 **work, u8 *mem, u8 **p
     *packet = mem + 0x80000;
     *slot = id;
 }
+#endif
 
 int blaster_beam_init(int eff_id)
 {
@@ -51,7 +53,14 @@ int blaster_beam_init(int eff_id)
     u8 *target_ids;
     int motion;
 
+#ifdef FFX_EFFECT_JP
+    g_effect_id = eff_id;
+    g_particle_heap_buf = g_work_mem;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
+    g_effect_oef2 = &g_effect_oef2_data;
+#else
     init_resources(&g_effect_oef2, &g_particle_heap_buf, g_work_mem, &g_ppp_packet_buf, &g_effect_id, eff_id);
+#endif
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

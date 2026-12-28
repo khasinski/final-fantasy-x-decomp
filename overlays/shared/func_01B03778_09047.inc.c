@@ -7,15 +7,21 @@ void SHARED_FN(register EgoAttachArg *arg)
     node->mark = 255;
     node->first = node->last = node;
     node->parent = parent;
+#ifndef FFX_EFFECT_JP_060
     node->b1B = 0;
+#endif
     if (parent != 0) {
         node->next = parent;
         node->prev = parent->last;
+#ifdef FFX_EFFECT_JP_060
+        parent->last->next = node;
+#else
         if (parent->last == parent) {
             parent->first = node;
         } else {
             parent->last->next = node;
         }
+#endif
         parent->last = node;
         parent->count++;
     }

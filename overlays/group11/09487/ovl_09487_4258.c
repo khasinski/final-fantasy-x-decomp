@@ -22,6 +22,16 @@ int death_fury_screen_darken_step(void)
         g_screen_brightness = (g_screen_brightness < 0.30000001192092896f) ? 0.30000001192092896f : ((g_screen_brightness > 1.0f) ? 1.0f : g_screen_brightness);
     }
     a = g_screen_brightness;
+#ifdef FFX_EFFECT_JP
+    v[0] = a;
+    v[1] = a;
+    v[2] = a;
+    v[3] = a;
+    c[0] = 0x80;
+    c[1] = 0x80;
+    c[2] = 0x80;
+    c[3] = 0x80;
+#else
     c[0] = 0x80;
     c[1] = 0x80;
     c[2] = 0x80;
@@ -30,6 +40,7 @@ int death_fury_screen_darken_step(void)
     v[1] = a;
     v[2] = a;
     v[3] = a;
+#endif
     yiSetColorScale(v);
     yiSetColorOffset(c);
     return 1;

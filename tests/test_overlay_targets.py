@@ -60,7 +60,7 @@ class OverlayInputs(unittest.TestCase):
             self.assertRegex(pinned["ranges_sha256"], "^[0-9a-f]{64}$")
             for actual, total in [("matched", "functions"), ("matched_bytes", "code_bytes"),
                                   ("complete", "containers")]:
-                self.assertLessEqual(pinned[actual], pinned[total])
+                self.assertEqual(pinned[actual], pinned[total])
 
 
 class OverlayLink(unittest.TestCase):
@@ -217,6 +217,35 @@ class OverlayLink(unittest.TestCase):
         ov.extend_selection([entry], item, data, {72: 104}, resident)
         self.assertEqual(resident, {0x100000: 0x110000})
         self.assertEqual(ov.build_effect([entry], item, resident, data), ([(72, 104)], 1))
+
+    def test_japanese_scene_registry_reuses_pal_units_only_in_jp(self):
+        starts = set()
+        for i in range(len(ov.OVERLAY_UNITS), len(ov.RELEASE_UNITS)):
+            unit = ov.RELEASE_UNITS[i]
+            self.assertTrue(Path(unit["src"]).is_file())
+            self.assertEqual(list(ov.release_layouts("pal", unit)), [])
+            for item in ov.release_layouts("jp", unit):
+                self.assertEqual(item["cid"] - ov.FIRST_PAL, 60)
+                self.assertNotIn(item["text_start"], starts)
+                self.assertEqual(item["text_start"] % 8, 0)
+                starts.add(item["text_start"])
+            self.assertEqual(ov.RELEASE_UNITS[ov.source_index("jp", i)]["src"], unit["src"])
+        self.assertIn(ov.BASE + 0x1880, starts)
+        self.assertIn(ov.BASE + 0x64b0, starts)
+
+    def test_paired_callbacks_need_a_verified_neighbor(self):
+        stub = words(0x03e00008, 0)
+        single = ov.Placement("single.c", ov.Object(stub, {}, [], {}, 0), 64, {})
+        pair = ov.Placement("pair.c", ov.Object(stub * 2, {}, [], {}, 0), 112, {})
+        data = bytes(64) + stub * 2
+        item = {"units": [], "moves": {}}
+        gaps = {72: 80}
+        ov.callback_pairs([single, pair], item, data, gaps)
+        self.assertEqual(item["units"], [])
+        item["units"] = [[0, 0]]
+        ov.callback_pairs([single, pair], item, data, gaps)
+        self.assertEqual(gaps, {})
+        self.assertEqual(ov.build_effect([single, pair], item, {}, data), ([(64, 80)], 2))
 
     def test_runs_cannot_double_count(self):
         selected = [0, 1, 5, 6, 8]

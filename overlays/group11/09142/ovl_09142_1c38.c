@@ -3,7 +3,11 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern struct Chr *g_reaper_chr;
+#ifdef FFX_EFFECT_JP
+extern s32 g_target_dies;
+#else
 extern const s32 g_target_dies;
+#endif
 extern s32 g_reaper_fade_done;
 extern float D_01B00AD0[4];
 extern float D_01B00AE0[4];

@@ -34,14 +34,22 @@ int death_screen_darken_update(void)
         g_screen_color_scale = (g_screen_color_scale < 0.30000001192092896f) ? 0.30000001192092896f : ((g_screen_color_scale > 1.0f) ? 1.0f : g_screen_color_scale);
     }
     a = g_screen_color_scale;
-    c[0] = 0x80;
-    c[1] = 0x80;
-    c[2] = 0x80;
-    c[3] = 0x80;
+#ifdef FFX_EFFECT_JP
     v[0] = a;
     v[1] = a;
     v[2] = a;
     v[3] = a;
+#endif
+    c[0] = 0x80;
+    c[1] = 0x80;
+    c[2] = 0x80;
+    c[3] = 0x80;
+#ifndef FFX_EFFECT_JP
+    v[0] = a;
+    v[1] = a;
+    v[2] = a;
+    v[3] = a;
+#endif
     yiSetColorScale(v);
     yiSetColorOffset(c);
     return 1;

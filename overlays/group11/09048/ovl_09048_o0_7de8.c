@@ -13,9 +13,28 @@ extern void ego_chr_get_ground_pos(void *, void *);
 void EgoChrPos2_visit(register EgoIter *it)
 {
     EgoChrPos2 *obj;
+#ifdef FFX_EFFECT_JP_060
+    EgoNode *root = it->cur;
+    EgoNode *child;
+
+    if (root->mark == it->mark) {
+        it->done = 0;
+        return;
+    }
+    child = root->last;
+    while (child != root) {
+        it->cur = child;
+        child = child->prev;
+        it->cur->klass->methods[EGO_NODE_VISIT].visit(it);
+    }
+    it->cur = root;
+    root->mark = it->mark;
+    it->done = 1;
+#else
     int zero;
 
     EgoVec_visit(it);
+#endif
     if ((it->done & 1) == 0) {
         return;
     }
@@ -33,6 +52,7 @@ void EgoChrPos2_visit(register EgoIter *it)
     case 3:
         ego_chr_get_center_pos(obj->chr, &obj->base.v);
         break;
+#ifndef FFX_EFFECT_JP_060
     case 4:
         ego_chr_get_top_pos(obj->chr, &obj->base.v);
         break;
@@ -42,9 +62,14 @@ void EgoChrPos2_visit(register EgoIter *it)
     case 6:
         ego_chr_get_ground_pos(obj->chr, &obj->base.v);
         break;
+#endif
     }
     obj->base.v.x += obj->offX;
     obj->base.v.y += obj->offY;
     obj->base.v.z += obj->offZ;
+#ifdef FFX_EFFECT_JP_060
+    child = 0;
+#else
     zero = 0;
+#endif
 }

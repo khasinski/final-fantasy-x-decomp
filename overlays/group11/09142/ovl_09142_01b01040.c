@@ -21,6 +21,9 @@ extern float death_get_target_thickness(int);
 extern void mtx_flatten_yaw_copy_pos(void *, void *);
 
 extern int abs(int);
+#ifdef FFX_EFFECT_JP
+extern void death_debug_vector(char *, float *);
+#endif
 
 void death_compute_cardinal_offsets(u8 *a0)
 {
@@ -97,6 +100,11 @@ void death_compute_target_front_pos(float *a0, void *a1)
     } else {
         a0[1] -= 8.0f;
     }
+#ifdef FFX_EFFECT_JP
+    death_debug_vector("t_pos", v40);
+    death_debug_vector("t_hitpos", v60);
+    death_debug_vector("death pos", a0);
+#endif
 }
 
 void death_compute_caster_to_target_pos(float *a0, void *a1)
@@ -129,4 +137,9 @@ void death_compute_caster_to_target_pos(float *a0, void *a1)
     } else {
         a0[1] -= 8.0f;
     }
+#ifdef FFX_EFFECT_JP
+    death_debug_vector("t_pos", v40);
+    death_debug_vector("t_hitpos", v60);
+    death_debug_vector("death pos", a0);
+#endif
 }

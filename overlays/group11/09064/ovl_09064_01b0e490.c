@@ -79,7 +79,11 @@ void scan_dma_blend_half_to_fb(ScanBlitPacket *pkt, float alpha, float x0, float
     pkt->dma.words[0] = 0x70000013;
 
     ch = sceDmaGetChan(2);
+#ifdef FFX_EFFECT_JP
+    DMA_ENABLE_TAG_TRANSFER(ch);
+#else
     ch->chcr.word |= 0x40;
+#endif
     FlushCache(0);
     sceDmaSend(ch, pkt);
     sceGsSyncPath(0, 0);

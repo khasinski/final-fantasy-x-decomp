@@ -43,7 +43,14 @@ int instant_death_init(int eff_id)
     int target_count;
     u8 *targets;
 
+#ifdef FFX_EFFECT_JP
+    g_effect_id = eff_id;
+    g_particle_heap_buf = g_work_mem;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
+    g_effect_oef2 = &g_effect_oef2_data;
+#else
     init_resources(&g_particle_heap_buf, eff_id, &g_ppp_packet_buf, g_work_mem, &g_effect_id);
+#endif
     op_oef2_set2((char *)g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

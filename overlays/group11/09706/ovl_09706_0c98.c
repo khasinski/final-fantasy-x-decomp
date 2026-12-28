@@ -12,6 +12,10 @@ extern u8 g_particle_heap_mgr[], g_pppScreenMatrix[], g_pppCameraMatrix[], g_tt_
 extern int TkGetControlerHist(int, int, int);
 extern int timed_effect_ring_end_quiet(void *);
 
+#ifdef FFX_EFFECT_JP
+extern int effect_debug_log(char *, ...);
+extern char g_msg_tt_terminate_time[];
+#endif
 int title_update(void) {
     if (g_motion_ready == 0) {
         return 0;
@@ -22,7 +26,7 @@ int title_update(void) {
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) && g_flag0_started == 0) {
-#ifndef FFX_EFFECT_EARLY_TITLE
+#if !defined(FFX_EFFECT_EARLY_TITLE) && !defined(FFX_EFFECT_JP)
         g_title_draw_frame = 0;
 #endif
         g_draw_hook_id = op_func_before_wot_set(title_vram_swap_draw_cb, 0, 0, 0);
@@ -33,6 +37,9 @@ int title_update(void) {
         op_func_before_wot_free(g_draw_hook_id);
         op_wot_triger(0);
         timed_effect_ring_end_quiet(g_tt_scene);
+#ifdef FFX_EFFECT_JP
+        effect_debug_log(g_msg_tt_terminate_time, g_effect_frame);
+#endif
         MsEffectTerminate(g_effect_id);
         return 1;
     }

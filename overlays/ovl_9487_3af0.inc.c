@@ -16,7 +16,11 @@ extern int OVL_9487_D2;
 extern int OVL_9487_D3;
 extern int OVL_9487_D4;
 
+#ifdef FFX_EFFECT_JP
+extern int OVL_9487_FN0(void *);
+#else
 extern void OVL_9487_FN0(void *);
+#endif
 extern int MsSetDamage(int a, int v, int z);
 extern int OVL_9487_FN1(void *);
 
@@ -37,7 +41,9 @@ int OVL_9487_FUNC(Elem3AF0 *a0)
                     OVL_9487_D4 = OVL_9487_D3;
                 }
                 a = OVL_9487_D0;
+#ifndef FFX_EFFECT_JP
                 __asm__("" : "+r"(a) : : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+#endif
                 MsSetDamage(a, p->w00, 0);
             }
             if (p->w08 == 0) {

@@ -52,8 +52,19 @@ int mega_death_effect_setup(int effect)
     int i;
     u32 hit;
 
+#ifdef FFX_EFFECT_JP
+    g_effect_id = effect;
+    g_particle_heap_buf = g_work_mem;
+    g_ppp_packet_buf = g_particle_heap_buf + 0x80000;
+    g_model_draw_work_buf = g_ppp_packet_buf + 0x80000;
+    g_anim_particle_packet_buf = g_model_draw_work_buf + 0x80000;
+    g_anim_particle_buf = g_anim_particle_packet_buf + 0x80000;
+    g_reaper_mdc_buf = g_anim_particle_buf + 0x80000;
+    g_effect_oef2 = g_effect_oef2_data;
+#else
     init_resources(&g_particle_heap_buf, effect, &g_ppp_packet_buf, g_work_mem,
                    &g_effect_id, &g_model_draw_work_buf, &g_anim_particle_packet_buf, &g_anim_particle_buf, &g_reaper_mdc_buf, &g_effect_oef2);
+#endif
     op_oef2_set2((char *)g_effect_oef2_data);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

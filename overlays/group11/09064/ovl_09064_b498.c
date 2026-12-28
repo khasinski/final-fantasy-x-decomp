@@ -54,8 +54,8 @@ s32 scan_reticle_part_update(Slot80 *a0)
         }
         vC0[0] = 0.0f;
         vC0[1] = 0.0f;
-        vC0[3] = 0.0f;
         vC0[2] = g_reticle_part1_z;
+        vC0[3] = 0.0f;
     }
 
     sceVu0ApplyMatrix(vC0, m40, vC0);

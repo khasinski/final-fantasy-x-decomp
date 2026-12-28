@@ -42,8 +42,25 @@ static __inline__ void init_resources(int id, void **block0, int *id_slot)
     *id_slot = id;
 }
 
+#ifdef FFX_EFFECT_JP
+extern int effect_debug_log(char *, ...);
+extern char g_msg_op_effect_init[];
+#endif
+
 int title_init(int a0) {
+#ifdef FFX_EFFECT_JP
+    effect_debug_log(g_msg_op_effect_init);
+    g_particle_heap_buf = g_work_mem;
+    g_ppp_packet_buf = (u8 *)g_particle_heap_buf + 0x80000;
+    g_vram_backup_1 = (u8 *)g_ppp_packet_buf + 0x80000;
+    g_vram_backup_2 = (u8 *)g_vram_backup_1 + 0x40000;
+    g_unused_work_block_1 = (u8 *)g_vram_backup_2 + 0x40000;
+    g_unused_work_block_2 = (u8 *)g_unused_work_block_1 + 0x40000;
+    g_effect_oef2 = g_effect_oef2_data;
+    g_effect_id = a0;
+#else
     init_resources(a0, &g_particle_heap_buf, &g_effect_id);
+#endif
     op_oef2_set2(g_effect_oef2_data);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);
     _pppInitData(g_particle_cfg, g_particle_prop_ops);

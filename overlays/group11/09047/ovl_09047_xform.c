@@ -16,7 +16,9 @@ void EgoStdMat_visit(register EgoIter *it)
     EgoIter m0;
     EgoIter m1;
     EgoIter m2;
+#ifndef FFX_EFFECT_JP_060
     EgoIter m3;
+#endif
 
     EgoMat_visit(it);
     if (!(it->done & 1)) {
@@ -31,11 +33,13 @@ void EgoStdMat_visit(register EgoIter *it)
     m2.cur = &obj->n2->node;
     m2.mark = it->mark;
     m2.cur->klass->methods[EGO_NODE_VISIT].visit(&m2);
+#ifndef FFX_EFFECT_JP_060
     if (obj->parent != 0) {
         m3.cur = &obj->parent->node;
         m3.mark = it->mark;
         m3.cur->klass->methods[EGO_NODE_VISIT].visit(&m3);
     }
+#endif
     g_ego_rot_mtx_funcs[obj->order](obj->m60, &obj->n1->v);
     sceVu0ScaleVector(&scale, &obj->n2->v, obj->n2->v.w);
     sceVu0ScaleVector(&obj->m20[0], &obj->m60[0], scale.x);

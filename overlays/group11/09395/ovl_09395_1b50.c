@@ -12,6 +12,17 @@ int mega_death_wisp_pool_update(AnimatedParticlePool *pool)
 {
     int i;
     AnimatedParticle *particle;
+#ifdef FFX_EFFECT_JP
+    for (i = 0; i < 3; i++) {
+        if (g_target_count - 1 < i) {
+            return 1;
+        }
+        if (g_target_death_flags[i] && g_tt_scene % 5 == 0) {
+            mega_death_wisp_spawn(&g_wisp_pool, g_wisp_shape_anim, g_soul_positions[i]);
+        }
+    }
+
+#else
     {
         int *enabled;
         float (*position)[4];
@@ -35,6 +46,7 @@ int mega_death_wisp_pool_update(AnimatedParticlePool *pool)
         } while (i < 3);
     }
 
+#endif
     particle = pool->items;
     for (i = 0; i < pool->count; i++, particle++) {
         if (particle->active) {

@@ -24,6 +24,9 @@ extern float Ch_GetThicknessBtlCam(struct Chr *chr);
 extern void scan_set_party_visible(s32 a0);
 extern u8 *MsGetTargetLinkList(s32 a0, s32 *a1);
 extern double sqrt(double x);
+#ifdef FFX_EFFECT_JP
+extern void effect_debug_print_vec(char *, float *);
+#endif
 
 s32 scan_ovl_ready_update(void)
 {
@@ -82,6 +85,10 @@ s32 scan_ovl_ready_update(void)
         sceVu0CopyVector(g_target_neg_z_dir, &mtx[8]);
         sceVu0Normalize(g_target_neg_z_dir, g_target_neg_z_dir);
         sceVu0ScaleVectorXYZ(g_target_neg_z_dir, g_target_neg_z_dir, -1.0f);
+#ifdef FFX_EFFECT_JP
+        effect_debug_print_vec("target pos", (float *)g_target_center_pos);
+        effect_debug_print_vec("target view_vec", g_target_neg_z_dir);
+#endif
         scan_set_party_visible(0);
 
         p = MsGetTargetLinkList(g_effect_id, &cnt);

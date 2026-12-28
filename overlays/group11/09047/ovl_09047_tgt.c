@@ -11,7 +11,11 @@
 extern int g_caster_id;
 extern int g_target_count;
 extern float g_caster_ground_y;
+#ifdef FFX_EFFECT_JP_060
+extern u8 *g_target_ids;
+#else
 extern u8 g_target_ids[];
+#endif
 extern float g_target_btl_pos[][4];
 extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
@@ -82,15 +86,21 @@ void ego_root_mat_init(void)
 void ego_targets_init_battle(int id)
 {
     float pos[4];
+#ifndef FFX_EFFECT_JP_060
     u8 *list;
     int i;
+#endif
 
     g_effect_id = id;
     g_caster_id = MsGetEff2Chr(id);
+#ifdef FFX_EFFECT_JP_060
+    g_target_ids = MsGetTargetList(g_effect_id, &g_target_count);
+#else
     list = MsGetTargetList(g_effect_id, &g_target_count);
     for (i = 0; i < g_target_count; i++) {
         g_target_ids[i] = list[i];
     }
+#endif
     ego_targets_update_btl_pos();
     MsGetChrBtlPos(g_caster_id, pos);
     g_caster_ground_y = MsGetChrGround(g_caster_id);
@@ -110,6 +120,7 @@ void ego_sync_camera_and_pause(void)
     sceVu0MulMatrix(g_ego_world_screen_mtx, g_ego_screen_mtx, g_ego_camera_mtx);
     sceVu0CopyMatrix(g_pppScreenMatrix, g_ego_screen_mtx);
     sceVu0CopyMatrix(g_pppCameraMatrix, g_ego_camera_mtx);
+#ifndef FFX_EFFECT_JP_060
     if (Sg_GetCurExecFrames() == 0) {
         g_pppUpdatePaused = 1;
         g_update_paused = 1;
@@ -117,4 +128,5 @@ void ego_sync_camera_and_pause(void)
         g_pppUpdatePaused = 0;
         g_update_paused = 0;
     }
+#endif
 }

@@ -50,7 +50,22 @@ EARLY_REELS = {
 }
 
 
+def scene_sources():
+    """Only JP includes scene 60. Reuse PAL objects where the ABI matches."""
+    folder = Path("overlays/group11/jp_060")
+    for item in json.loads((folder / "sources.json").read_text()):
+        stem = item["source"]
+        i = SOURCE_INDEX.get(stem)
+        src = OVERLAY_UNITS[i]["src"] if i is not None else str(folder / (stem + ".c"))
+        yield dict(src=src, originals=i, mode=item.get("mode", ""), starts=item["starts"])
+
+
+RELEASE_UNITS = [*OVERLAY_UNITS, *scene_sources()]
+
+
 def variant(key, effect, unit):
+    if unit.get("mode"):
+        return unit["mode"]
     if key in ("jp", "usa", "oct26", "sep28", "opm", "eudemo", "eubeta"):
         stem = Path(unit["src"]).stem
         if (key in ("usa", "oct26", "sep28", "jp") and effect in (515, 611, 667, 668)
@@ -88,6 +103,33 @@ def variant(key, effect, unit):
             return "jpintr"
         if key in ("usa", "oct26") and stem in ("ovl_09744", "ovl_09745", "ovl_09746", "ovl_09747"):
             return "extract"
+        if key == "jp" and effect == 777:
+            return "debugcopy"
+        if key == "jp" and stem in (
+                "ovl_09064_ad18", "ovl_09064_01b0ad88", "ovl_09064_b728",
+                "ovl_09064_01b0ba10", "ovl_09064_01b0beb8", "ovl_09064_01b0c090",
+                "ovl_09395_1ac0", "ovl_09395_01b01410", "ovl_09395_2148",
+                "ovl_09487_3af0", "ovl_09730_3a08", "ovl_09395_15d0",
+                "ovl_09064_aff8", "ovl_09064_b498",
+                "ovl_09064_01b0d4f8", "ovl_09064_01b0d930", "ovl_09064_01b0dde0",
+                "ovl_09064_01b0e250", "ovl_09064_01b0e490",
+                "ovl_09142_18d0", "ovl_09142_1b08", "ovl_09142_1c38",
+                "ovl_09142_1df0", "ovl_09142_20c8", "ovl_09142_1700",
+                "ovl_09395_31d8", "ovl_09487_5720",
+                "ovl_09142_01b01040", "ovl_09142_25c8", "ovl_09232_1b18",
+                "ovl_09473_08b8", "ovl_09473_0d18", "ovl_09473_0ad0",
+                "ovl_09487_34f8", "ovl_09487_37a8", "ovl_09487_3ea0",
+                "ovl_09487_4110", "ovl_09487_4258", "ovl_09487_43b8",
+                "ovl_09487_4898", "ovl_09730_3db8", "ovl_09730_4028",
+                "ovl_09730_42d0", "ovl_09730_4790", "ovl_09395_2990",
+                "ovl_09395_2f08", "ovl_09395_1948", "ovl_09395_1cb8",
+                "ovl_09395_1b50", "ovl_09574_0d28", "ovl_09575_0cc8",
+                "ovl_09574_1208", "ovl_09575_11a8", "ovl_09575_14d8",
+                "ovl_09706_0848", "ovl_09706_0c98", "ovl_09706_0a90"):
+            return "jp29effect"
+        if key == "jp" and (stem == "ovl_09232_2030" or
+                            effect == 429 and stem in ("ovl_09142_01b01a90", "ovl_09473_0a18")):
+            return "jp29"
         if (key == "jp" and effect in (20, 98, 351, 443, 530, 531, 686)
                 and stem != "ovl_09142_01b03598"
                 and unit.get("cc", "") == "tools/cc/ee-gcc2.96/bin/ee-gcc"):
@@ -130,6 +172,9 @@ def object_name(i, version):
 
 
 def source_index(key, i):
+    if i >= len(OVERLAY_UNITS):
+        old = RELEASE_UNITS[i]["originals"]
+        return i if old is None else old
     if key == "jp":
         alt = JP_SOURCES.get(Path(OVERLAY_UNITS[i]["src"]).stem)
         if alt:
@@ -138,7 +183,7 @@ def source_index(key, i):
 
 
 def compile_one(folder, i, version):
-    unit = OVERLAY_UNITS[i]
+    unit = RELEASE_UNITS[i]
     obj = folder / object_name(i, version)
     flags = unit.get("cflags", ["-O2"])
     cc = unit.get("cc", CC)
@@ -170,6 +215,15 @@ def compile_one(folder, i, version):
         flags = [*flags, "-DFFX_EFFECT_CLOTH_RESET"]
     elif version == "formation":
         flags = [*flags, "-DFFX_TARGET_JP_INTL"]
+    elif version == "debugcopy":
+        cc, flags = CC, ["-O2", "-DFFX_EFFECT_DEBUG_COPY"]
+    elif version in ("scene", "sceneopt", "sceneclass"):
+        cc = CC
+        flags = ["-O2" if version == "sceneopt" else "-O0", "-DFFX_EFFECT_JP_060"]
+        if version == "sceneclass":
+            flags.append("-DFFX_EGO_SET_CLASS_LAST")
+    elif version == "jp29effect":
+        cc, flags = CC, ["-O2", "-DFFX_EFFECT_JP"]
     elif version == "jp29":
         cc, flags = CC, ["-O2"]
     elif version == "earlytitle":
@@ -183,10 +237,24 @@ def compile_one(folder, i, version):
     subprocess.run([CROSS + "objcopy", obj, obj], check=True)
 
 
+def release_layouts(key, unit):
+    if "starts" in unit:
+        if key == "jp":
+            for offset in unit["starts"]:
+                yield dict(cid=FIRST_PAL + 60, text_start=BASE + int(offset, 0), syms={})
+        return
+    for item in unit_layouts(unit):
+        yield item
+        # The extra debug copy in JP is a variant of effect zero.
+        if (key == "jp" and item["cid"] == FIRST_PAL
+                and Path(unit["src"]).stem in ("ovl_09044_0e60", "ovl_09044_2280")):
+            yield dict(item, cid=FIRST_PAL + 777)
+
+
 def compile_objects(folder, keys):
     """Compile each source and flag combination once across all selected releases."""
     jobs = {(source_index(k, i), variant(k, item["cid"] - FIRST_PAL, u))
-            for i, u in enumerate(OVERLAY_UNITS) for item in unit_layouts(u) for k in keys}
+            for i, u in enumerate(RELEASE_UNITS) for k in keys for item in release_layouts(k, u)}
     print(f"Compiling {len(jobs)} overlay objects", flush=True)
     with ThreadPoolExecutor(10) as pool:
         list(pool.map(lambda job: compile_one(folder, *job), sorted(jobs)))
@@ -218,19 +286,28 @@ def placements(folder, key="pal"):
     """Index the PAL manifests by effect number, independent of absolute file indices."""
     funcs = load_funcs_txt()
     groups = defaultdict(list)
-    for i, unit in enumerate(OVERLAY_UNITS):
+    for i, unit in enumerate(RELEASE_UNITS):
         cache = {}
         source = source_index(key, i)
-        for item in unit_layouts(unit):
+        for item in release_layouts(key, unit):
             start = item["text_start"]
             effect = item["cid"] - FIRST_PAL
             version = variant(key, effect, unit)
             if version not in cache:
                 cache[version] = read_source(folder / object_name(source, version), funcs)
             obj, resident = cache[version]
-            if source == i and not version and len(obj.text) != item["text_end"] - start:
+            if "starts" not in unit and source == i and not version and len(obj.text) != item["text_end"] - start:
                 raise ValueError(f"{unit['src']}: unexpected text size")
             syms = {s: item["syms"].get(s, v) for s, v in resident.items()}
+            if "starts" in unit:
+                # The same method occurs in several classes with different
+                # vtables and forwarding destinations. Give each a local name.
+                # This old EE export has no named counterpart in retail PAL.
+                if "g_packet_buf_default" in syms:
+                    syms["g_packet_buf_default"] = 0x218888
+                for name, addr in syms.items():
+                    if addr is None:
+                        syms[name] = f"{name}@{start - BASE}"
             if ".rodata" in obj.extras:
                 syms[".rodata"] = item.get("rodata_start", unit.get("rodata_start"))
                 if version and syms[".rodata"] is None:
@@ -241,12 +318,17 @@ def placements(folder, key="pal"):
             if key == "jp" and effect == 199 and "effect_target_get_btl_pos" in syms:
                 syms["effect_target_get_btl_pos"] = BASE + 0x11f8
             # The earlier tables and messages have no PAL counterpart.
-            for symbol in ("g_passado_hit_motion_kinds", "g_regurgitate_init_msg", "g_sound_cue_1"):
+            for symbol in ("g_passado_hit_motion_kinds", "g_regurgitate_init_msg", "g_sound_cue_1",
+                           "death_debug_vector", "effect_debug_screen_print", "effect_debug_print_vec",
+                           "g_msg_jimen", "g_msg_hit", "g_msg_change", "g_msg_s0time", "g_effect_frame",
+                           "g_msg_s1_title_init", "g_msg_tt_terminate_time", "g_msg_op_effect_init",
+                           "g_msg_vec4", "g_msg_b", "g_msg_ok", "g_msg_out0", "g_msg_out1",
+                           "g_msg_in", "g_msg_a", "g_msg_clip_params", "effect_debug_log"):
                 if version and symbol in syms and syms[symbol] is None:
                     syms[symbol] = symbol
             if None in syms.values():
                 raise ValueError(f"{unit['src']}: unknown symbol or input section")
-            groups[effect].append(Placement(OVERLAY_UNITS[source]["src"], obj, start - BASE, syms))
+            groups[effect].append(Placement(RELEASE_UNITS[source]["src"], obj, start - BASE, syms))
     for group in groups.values():
         group.sort(key=lambda p: (p.offset, p.src))
     return groups
@@ -566,6 +648,12 @@ def adjust_helpers(entries, item, data, resident):
             previous = entries[left]
             end = item["moves"].get(str(previous.offset), previous.offset) + len(previous.obj.text)
             off = (end + 7) & ~7
+            if previous.offset == unit.offset:
+                continue
+            if (i + 1 in used and entries[i+1].offset == unit.offset + len(unit.obj.text)
+                    and entries[i+1].obj.text == unit.obj.text
+                    and item["moves"].get(str(entries[i+1].offset), entries[i+1].offset) == off):
+                continue
             if left + 1 != i:
                 # A whole function was removed. Accept a lone callback
                 # only when it exactly fills the gap between known units.
@@ -599,19 +687,54 @@ def adjust_helpers(entries, item, data, resident):
     item["units"] = compact(sorted(used))
 
 
+def callback_pairs(entries, item, data, remaining):
+    """Cover paired return stubs when discovery found only the second copy."""
+    used = set(indices(item["units"], len(entries)))
+    for i, unit in enumerate(entries):
+        if i in used or unit.obj.relocations or unit.obj.extras:
+            continue
+        if len(unit.obj.text) != 16 or unit.obj.text[:8] != unit.obj.text[8:]:
+            continue
+        for j in sorted(used):
+            stub = entries[j]
+            if stub.obj.text != unit.obj.text[:8] or stub.obj.relocations or stub.obj.extras:
+                continue
+            off = item["moves"].get(str(stub.offset), stub.offset)
+            start = off - 8 if remaining.get(off - 8) == off else off
+            if (start == off and remaining.get(off + 8) != off + 16) or start < 0:
+                continue
+            if data[start:start + 16] != unit.obj.text:
+                continue
+            item["moves"][str(unit.offset)] = start
+            used.add(i)
+            remaining.pop(start, None)
+            remaining.pop(start + 8, None)
+            break
+    item["units"] = compact(sorted(used))
+
+
 def extend_selection(entries, item, data, remaining, resident):
     """Use complete units first, then independently link functions in changed units."""
     local = {}
+    ends = {}
     for entry in selected_entries(entries, item):
         for addr in [BASE + entry.offset, *entry.symbols.values()]:
             if is_local(addr):
                 target = item["moves"].get(local_key(addr))
                 local[addr] = BASE + target if target is not None else addr
 
+        end = BASE + entry.offset + len(entry.obj.text)
+        ends[end] = local[BASE + entry.offset] + len(entry.obj.text)
+
     def choose(entry):
         start = BASE + entry.offset
         anchors = sorted(a for a in local if isinstance(a, int))
         predicted = anchored_offset(start, anchors, local)
+        if predicted is None and start in ends:
+            predicted = ends[start] - BASE
+        stop = start + len(entry.obj.text)
+        if predicted is None and stop in local:
+            predicted = local[stop] - BASE - len(entry.obj.text)
         options = []
         size = len(entry.obj.text)
         for pos, end in remaining.items():
@@ -659,6 +782,7 @@ def extend_selection(entries, item, data, remaining, resident):
                     continue
                 start, moves = match
                 end = start + len(unit.obj.text)
+                ends[BASE + unit.offset + len(unit.obj.text)] = BASE + end
                 for pos in list(remaining):
                     if start <= pos and remaining[pos] <= end:
                         del remaining[pos]
@@ -685,21 +809,29 @@ def extend_layout(key, groups, layout, effects, known):
     for number, data in effects:
         item = layout["effects"].get(str(number), dict(units=[], moves={}))
         entries = groups.get(number, ())
+        standalone = key == "jp" and number in (60, 777)
+        if standalone:
+            separate = discover({number: entries}, [(number, data)])
+            item = separate["effects"].get(str(number), dict(units=[], moves={}))
+            item["resident"] = separate["resident"]
+            layout["effects"][str(number)] = item
+        symbols = ({int(a, 0): int(v, 0) for a, v in item["resident"].items()}
+                   if standalone else anchors)
         if (sum(1 for _ in indices(item["units"], len(entries))) == len(entries)
                 and number not in RELATED_EFFECTS and number not in JP_RELATED_EFFECTS):
             continue
-        adjust_helpers(entries, item, data, resident)
-        spans, _ = build_effect(entries, item, resident, data)
+        adjust_helpers(entries, item, data, symbols)
+        spans, _ = build_effect(entries, item, symbols, data)
         end = code_end(data)
         words = struct.unpack_from(f"<{end//4}I", data)
         remaining = {a: b for a, b in function_ranges(words, end)[2]
                      if a < b and not any(l <= a and b <= h for l, h in spans)}
         if not remaining:
             continue
-        # The extra debug copy in JP calls an older EE build throughout,
-        # including printf, memset, opu_main_host and all its data references.
-        standalone = (key, number) == ("jp", 777)
-        symbols = {} if standalone else anchors
+        # Two extra effects on the JP disc call earlier EE builds. In 60,
+        # _pppRunPart and its heap global differ. In 777 even printf and
+        # memset use the older addresses. Keep each symbol map independent.
+        callback_pairs(entries, item, data, remaining)
         extend_selection(entries, item, data[:end], remaining, symbols)
         for source in related_effects(key, number):
             donor = dict(units=[], moves={})
@@ -779,7 +911,7 @@ def verify(key, groups, layout, effects):
             try:
                 symbols = resident
                 if "resident" in item:
-                    if (key, number) != ("jp", 777):
+                    if key != "jp" or number not in (60, 777):
                         raise ValueError("Unexpected independent EE address space")
                     symbols = {int(a, 0): int(v, 0) for a, v in item["resident"].items()}
                 ranges, units = build_effect(entries, item, symbols, data, pal)

@@ -42,7 +42,11 @@ static __inline__ void init_resources(u8 **work, int id, void **middle, u8 *aren
 {
     *work = arena;
     *middle = arena + 0x80000;
+#ifdef FFX_EFFECT_JP
+    *end = (u8 *)*middle + 0x80000;
+#else
     *end = arena + 0x100000;
+#endif
     *oef = oef_data;
     *id_slot = id;
 }

@@ -52,7 +52,11 @@ void death_fury_draw_glow_model(float alpha) {
     d.green = 30;
     d.blue = 50;
     d.alpha = (u8)(alpha * 128.0f);
+#ifdef FFX_EFFECT_JP
+    set_draw(&d, &g_model_draw_work_buf, &g_glow_uv_offset_v, 128, 68);
+#else
     set_draw(&d, &g_model_draw_work_buf, &g_glow_uv_offset_v, -128, 68);
+#endif
     d.specularAlpha = 0;
     d.specularBlue = 0;
     d.specularGreen = 0;

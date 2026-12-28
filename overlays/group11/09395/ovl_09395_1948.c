@@ -15,7 +15,11 @@ extern void mega_death_draw_glow_model(float);
 
 /* Keeps a value between 0 and 1.
  * DEBT(ORDER): the do/while matches the gcc 2.96 copies only; the 2.9 twin 09734_1400 needs the plain expression. */
+#ifdef FFX_EFFECT_JP
+#define CLAMP_UNIT(v) ((v) = ((v) < 0.0f) ? 0.0f : (((v) > 1.0f) ? 1.0f : (v)))
+#else
 #define CLAMP_UNIT(v) do { (v) = ((v) < 0.0f) ? 0.0f : (((v) > 1.0f) ? 1.0f : (v)); } while (0)
+#endif
 
 int reaper_fade_init(void)
 {

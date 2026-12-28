@@ -11,10 +11,13 @@ static __inline__ void clamp_val(int *p, int lo, int hi) {
         value = input;
         if (value >= hi) {
             value = hi - 1;
-        } else {
+        }
+#ifndef FFX_EFFECT_JP
+        else {
             *p = value;
             return;
         }
+#endif
     } else {
         value = lo;
     }

@@ -8,7 +8,11 @@ int SHARED_FN(Slot80 *p)
     _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, arr[3]), 1);
     g_reaper_part3_local_pos[0] = 0.0f;
     g_reaper_part3_local_pos[1] = 4.999995231628418f;
+#ifdef FFX_EFFECT_JP
+    g_reaper_part3_local_pos[2] = -8.599927f;
+#else
     g_reaper_part3_local_pos[2] = -8.5999275f;
+#endif
     g_reaper_part3_local_pos[3] = 1.0f;
     sceVu0CopyVector(&p->pose.position.x, g_reaper_anchor_pos);
     s = g_reaper_scale * g_reaper_part3_scale;

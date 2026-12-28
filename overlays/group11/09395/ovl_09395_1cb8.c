@@ -17,6 +17,17 @@ int mega_death_flash_part4_init(Slot80 *a0)
     SelectParticleHeap(&g_particle_heap_mgr);
     _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[4]), 1);
     sceVu0CopyVector(&a0->pose.position.x, g_soul_gather_pos);
+#ifdef FFX_EFFECT_JP
+    f = g_flash_part_scale;
+    a0->pose.angles[0] = 0;
+    a0->pose.angles[1] = 0;
+    a0->pose.angles[2] = 0;
+    a0->pose.angles[3] = 1;
+    a0->pose.scale[0] = f;
+    a0->pose.scale[1] = f;
+    a0->pose.scale[2] = f;
+    a0->pose.scale[3] = 1.0f;
+#else
     a0->pose.angles[0] = 0;
     f = g_flash_part_scale;
     a0->pose.angles[1] = 0;
@@ -27,6 +38,7 @@ int mega_death_flash_part4_init(Slot80 *a0)
     a0->pose.scale[0] = f;
     a0->pose.scale[1] = f;
     ((volatile Slot80 *)a0)->pose.scale[2] = f; /* DEBT(FAKE): volatile cast steers store order */
+#endif
     g_filter_alpha = 0x80;
     return 1;
 }

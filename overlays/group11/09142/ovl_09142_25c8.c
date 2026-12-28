@@ -7,13 +7,21 @@
 
 #include "ovl_resident.h"
 
+#ifdef FFX_EFFECT_JP
+extern struct Chr *g_target_chr;
+#define DEATH_TARGET_HANDLE g_target_chr
+#else
 typedef struct {
     struct Chr *handle;
 } DeathTarget;
 
+extern DeathTarget g_target_chr;
+#define DEATH_TARGET_HANDLE g_target_chr.handle
+
 #if defined(__R5900__)
 typedef char DeathTargetLayout[
     sizeof(DeathTarget) == 4 && offsetof(DeathTarget, handle) == 0 ? 1 : -1];
+#endif
 #endif
 
 extern u8 g_work_mem[], g_effect_oef2_data[];
@@ -28,7 +36,6 @@ extern void *g_sound_cue_0, *g_sound_cue_1;
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern int g_caster_id, D_01B00A98;
-extern DeathTarget g_target_chr;
 extern void *D_01B00A9C;
 extern float g_target_optpos16[4];
 extern u8 g_target_dies_tt_scene[], g_target_dies_effect_timeline[];
@@ -46,6 +53,10 @@ extern void death_compute_target_front_pos(void *, void *);
 extern void death_compute_caster_to_target_pos(void *, void *);
 extern void death_build_reaper_mtx(void *, void *);
 extern void death_compute_cardinal_offsets(void *);
+#ifdef FFX_EFFECT_JP
+extern void death_debug_vector(char *name, float *vec);
+#endif
+
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
     *dst = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx);
@@ -56,8 +67,13 @@ static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
     *work = arena;
     *id_slot = id;
     *middle = arena + 0x80000;
+#ifdef FFX_EFFECT_JP
+    *end = *middle + 0x80000;
+    *last = *end + 0x80000;
+#else
     *end = arena + 0x100000;
     *last = arena + 0x180000;
+#endif
     *oef2 = g_effect_oef2_data;
 }
 
@@ -85,22 +101,22 @@ int death_effect_setup(int id)
     g_caster_id = MsGetEff2Chr(g_effect_id);
     targets = MsGetTargetList(g_effect_id, &info.count);
     g_target_id = *targets;
-    g_target_chr.handle = MsGetChrHandle(g_target_id);
-    Ch_GetRootGlobalMatrix(g_target_chr.handle, transform);
+    DEATH_TARGET_HANDLE = MsGetChrHandle(g_target_id);
+    Ch_GetRootGlobalMatrix(DEATH_TARGET_HANDLE, transform);
     sceVu0CopyVector(g_target_neg_z_axis, transform[2]);
     sceVu0Normalize(g_target_neg_z_axis, g_target_neg_z_axis);
     sceVu0ScaleVectorXYZ(g_target_neg_z_axis, g_target_neg_z_axis, -1.0f);
     sceVu0CopyVector(g_target_root_pos, transform[3]);
-    g_target_thickness = Ch_GetThicknessBtl(g_target_chr.handle);
-    g_target_height = Ch_GetFixHeight(g_target_chr.handle);
+    g_target_thickness = Ch_GetThicknessBtl(DEATH_TARGET_HANDLE);
+    g_target_height = Ch_GetFixHeight(DEATH_TARGET_HANDLE);
     sides.source = effect_chr_get_team_side(g_caster_id);
     sides.target = effect_chr_get_team_side(g_target_id);
     if (sides.source == 1 && sides.target == 1) {
-        death_compute_target_front_pos(g_reaper_pos, g_target_chr.handle);
+        death_compute_target_front_pos(g_reaper_pos, DEATH_TARGET_HANDLE);
     } else if (sides.source == 0 && sides.target == 0) {
-        death_compute_target_front_pos(g_reaper_pos, g_target_chr.handle);
+        death_compute_target_front_pos(g_reaper_pos, DEATH_TARGET_HANDLE);
     } else {
-        death_compute_caster_to_target_pos(g_reaper_pos, g_target_chr.handle);
+        death_compute_caster_to_target_pos(g_reaper_pos, DEATH_TARGET_HANDLE);
     }
     D_01B00AE0[0] = 1.0f;
     D_01B00AE0[1] = 1.0f;
@@ -110,7 +126,7 @@ int death_effect_setup(int id)
     scale[1] = 0.0010000001f;
     scale[2] = 0.0010000001f;
     scale[3] = 1.0f;
-    Ch_OptposGet(g_target_chr.handle, 0x10, g_target_optpos16);
+    Ch_OptposGet(DEATH_TARGET_HANDLE, 0x10, g_target_optpos16);
     death_build_reaper_mtx(g_reaper_org_mtx, scale);
     death_compute_cardinal_offsets(g_reaper_org_mtx);
     MsEffectSetCameraBufFloat(0, g_reaper_pos[0]);
@@ -128,6 +144,14 @@ int death_effect_setup(int id)
     MsEffectSetCameraBufFloat(12, g_camera_point_neg_x[0]);
     MsEffectSetCameraBufFloat(13, g_camera_point_neg_x[2]);
     MsEffectSetCameraBufFloat(14, g_reaper_tilt_supplement_deg);
+#ifdef FFX_EFFECT_JP
+    death_debug_vector("send cam chr_pos", g_reaper_pos);
+    death_debug_vector("send cam targhit_pos", g_target_optpos16);
+    death_debug_vector("send cam cam_front", g_camera_point_neg_z);
+    death_debug_vector("send cam cam_back", g_camera_point_pos_z);
+    death_debug_vector("send cam cam_left", g_camera_point_pos_x);
+    death_debug_vector("send cam cam_right", g_camera_point_neg_x);
+#endif
     MsGetDamageStatus(g_effect_id, g_target_id, &info.flags, 0, 0, 0, 0, 0);
     g_target_dies = info.flags & 1;
     if (g_target_dies != 0) {

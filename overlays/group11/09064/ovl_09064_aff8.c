@@ -6,7 +6,7 @@ extern u8 g_scan_reticle_tt_scene[];
 extern u8 g_scan_ring_part_tt_scene[];
 extern u8 g_scan_blur_tt_scene[];
 
-extern void timed_effect_ring_update(void *);
+extern int timed_effect_ring_update(void *);
 extern void op_oef2_tex_clut_cue_trans(int);
 
 void scan_before_wot_draw_cb(void *arg0, void *arg1) {

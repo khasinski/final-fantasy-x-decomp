@@ -2,12 +2,19 @@
 #include "externs.h"
 #include "scan_packet.h"
 
+#ifdef FFX_EFFECT_JP
+extern int effect_debug_screen_print(char *, ...);
+#endif
+
 void scan_draw_blur_8tap(float f12)
 {
     int i;
     float d;
 
     effect_debug_screen_locate(32, 27);
+#ifdef FFX_EFFECT_JP
+    effect_debug_screen_print("alpha %d", (int)(f12 * 256.0));
+#endif
     d = 2.0f;
     for (i = 0; i < 2; i++) {
         float fk = (float)(i + 1);

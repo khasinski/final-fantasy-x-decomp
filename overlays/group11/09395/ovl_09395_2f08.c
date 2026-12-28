@@ -23,6 +23,15 @@ int mega_death_screen_tint_update(void)
         g_screen_color_scale = (g_screen_color_scale < 0.80000004f) ? 0.80000004f : ((g_screen_color_scale > 1.0f) ? 1.0f : g_screen_color_scale);
     }
     a = g_screen_color_scale;
+#ifdef FFX_EFFECT_JP
+    v[0] = a;
+    v[1] = a;
+    v[2] = a;
+    v[3] = a;
+    c[1] = 0x80;
+    c[2] = 0x80;
+    c[3] = 0x80;
+#else
     c[1] = 0x80;
     c[2] = 0x80;
     c[3] = 0x80;
@@ -30,6 +39,7 @@ int mega_death_screen_tint_update(void)
     v[1] = a;
     v[2] = a;
     v[3] = a;
+#endif
     c[0] = (int)((1.0f - a) * 128.0f + 128.0f);
     yiSetColorScale(v);
     yiSetColorOffset(c);

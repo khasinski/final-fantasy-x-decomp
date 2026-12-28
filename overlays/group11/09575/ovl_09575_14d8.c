@@ -10,6 +10,10 @@ extern int g_effect_frame;
 
 extern void *g_pppPacketPtr;
 
+#ifdef FFX_EFFECT_JP
+extern int effect_debug_screen_print(char *, ...);
+extern char g_msg_s0time[];
+#endif
 extern void effect_debug_screen_locate(int, int);
 extern int timed_effect_ring_update(void *);
 extern int timed_effect_ring_end_quiet(void *);
@@ -26,6 +30,9 @@ int blaster_update(void)
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_buf;
     effect_debug_screen_locate(0x20, 0x1A);
+#ifdef FFX_EFFECT_JP
+    effect_debug_screen_print(g_msg_s0time, *(int *)g_motion_177_tt_scene);
+#endif
     if (g_caster_motion_variant == 0) {
         r = timed_effect_ring_update(g_motion_177_tt_scene);
     } else {

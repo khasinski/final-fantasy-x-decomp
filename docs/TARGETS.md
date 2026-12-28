@@ -252,8 +252,9 @@ the saved placements and symbols.
 
 ## Battle-effect overlays
 
-Across eight distinct non-PAL sets of effects, 609,312 of 610,582 detected
-function instances match. They cover 104,956,032 of 105,312,836 bytes (99.66%).
+All 710,130 detected function instances match across nine distinct sets of
+effects. They account for 122,655,516 bytes, including 105,312,836 bytes
+from the 610,582 instances outside PAL.
 The two European previews have identical group contents and count once.
 A complete effect here has matches for every function detected by the
 [overlay analysis](../tools/overlay_map.py). The detection uses entry points,
@@ -268,7 +269,7 @@ outside function ranges and code the analysis may have missed.
 | `usa` | 579 / 579 | 99,055 / 99,055 | 17,189,632 / 17,189,632 | 100.00% |
 | `oct26` | 574 / 574 | 98,796 / 98,796 | 17,049,516 / 17,049,516 | 100.00% |
 | `sep28` | 569 / 569 | 98,443 / 98,443 | 16,893,368 / 16,893,368 | 100.00% |
-| `jp` | 496 / 563 | 94,495 / 95,765 | 16,196,856 / 16,553,660 | 97.84% |
+| `jp` | 563 / 563 | 95,765 / 95,765 | 16,553,660 / 16,553,660 | 100.00% |
 | `opm` | 45 / 45 | 9,734 / 9,734 | 1,490,252 / 1,490,252 | 100.00% |
 | `eudemo`, `eubeta` | 47 / 47 | 10,054 / 10,054 | 1,519,956 / 1,519,956 | 100.00% |
 
@@ -293,9 +294,19 @@ symbol addresses, then `make port-target-overlays TARGET=jp`. Review
 Repeat with `APPLY=1` to update the primary layout. Each effect uses inclusive
 runs of indices ordered by PAL text offset and source path. Local moves use
 byte offsets from the overlay base. A new string without a PAL address is
-keyed by its source unit's text offset. Resident addresses are shared across
-effects. Identical short callbacks can be placed using a direct reference or
-two surrounding addresses with the same displacement.
+keyed by its source unit's text offset. Most effects share the resident
+addresses of their release. A direct reference or two surrounding addresses
+with the same displacement can identify a short callback. An adjacent
+verified callback can also anchor a matching pair of identical stubs.
+
+Japanese effects 60 and 777 contain references to earlier EE builds.
+Each has its own resident symbol map. Effect 777 is a debug variant of
+effect zero. [Effect 60](../overlays/group11/jp_060/sources.json) combines
+shared scene routines with earlier character and particle structures.
+The particle slot starts at node offset `0x40` and its pose at `0x90`.
+The original Japanese Scan and Death effects also retain diagnostic
+calls with vector names. The verifier checks the string literals as well
+as the instructions that reference them.
 
 The original Japanese release includes an extra diagnostic in the arc solver
 and uses the earlier shard routines. Some effects on the same disc use a

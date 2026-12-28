@@ -13,6 +13,7 @@ void scan_ot_copy_scratch_to_scratch(ScanBlitPacket *pkt, float u0, float v0, fl
     u8 *env;
     u_long128 *tbl = g_GsEnvInitPacket;
 
+    env = scan_draw_env(db, &idx);
     pkt->setupTag[0] = 0x8000000000000001ULL;
     pkt->setupTag[1] = 0x000000EEEEEEEEEEULL;
 
@@ -37,7 +38,6 @@ void scan_ot_copy_scratch_to_scratch(ScanBlitPacket *pkt, float u0, float v0, fl
     pkt->frame[0] = 0x00010A0800D0ULL;
     pkt->frame[1] = GS_REG_FRAME_1;
 
-    env = scan_draw_env(db, &idx);
     pkt->xyOffset[0] = *(u64 *)(env + 0x20);
     pkt->xyOffset[1] = GS_REG_XYOFFSET_1;
 

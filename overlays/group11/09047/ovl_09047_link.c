@@ -23,7 +23,10 @@ void EgoTaskTag_run_tasks(EgoTaskTag **a)
     EgoListItm *n = ring->prev;
     EgoTaskMsg m;
 
-    if (g_update_paused == 0) {
+#ifndef FFX_EFFECT_JP_060
+    if (g_update_paused == 0)
+#endif
+    {
         while (n != ring) {
             m.obj = (EgoTask *)n;
             n = n->prev;

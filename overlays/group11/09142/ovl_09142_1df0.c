@@ -12,7 +12,11 @@ extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern s32 g_target_dies;
 extern float g_reaper_pos[4];
+#ifdef FFX_EFFECT_JP
+extern s32 g_target_id;
+#else
 extern const s32 g_target_id;
+#endif
 extern u8 g_slash_mtx[];
 
 struct Vec4;
@@ -31,6 +35,17 @@ s32 death_scythe_slash_init(Slot80 *a0)
 
     SelectParticleHeap(&g_particle_heap_mgr);
     _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
+#ifdef FFX_EFFECT_JP
+    a0->pose.position.x = 0.0f;
+    a0->pose.position.y = 0.0f;
+    a0->pose.position.z = 0.0f;
+    a0->pose.position.w = 1.0f;
+    a0->pose.angles[2] = a0->pose.angles[1] = a0->pose.angles[0] = 0;
+    a0->pose.angles[3] = 1;
+    a0->pose.scale[2] = a0->pose.scale[1] = a0->pose.scale[0] = 0.04f;
+    a0->pose.scale[3] = 1.0f;
+    MsDamageSetMotion(g_target_id, 5, 1);
+#else
     a0->pose.position.x = 0.0f;
     a0->pose.position.w = 1.0f;
     a0->pose.scale[3] = 1.0f;
@@ -47,6 +62,7 @@ s32 death_scythe_slash_init(Slot80 *a0)
         a0->pose.scale[2] = a0->pose.scale[1] = a0->pose.scale[0] = 0.04f;
         MsDamageSetMotion(p, 5, 1);
     }
+#endif
     v90[0] = g_slash_offset_x;
     v90[1] = 0.0f;
     v90[2] = 0.0f;

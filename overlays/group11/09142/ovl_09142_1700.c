@@ -30,7 +30,12 @@ void death_draw_glow_model(float f20)
     g_glow_draw_req.red = 0xC8;
     g_glow_draw_req.green = 0x1E;
     g_glow_draw_req.blue = 0x32;
+#ifdef FFX_EFFECT_JP
+    g_glow_draw_req.alpha = (int)(f20 * 128.0f);
+    g_glow_draw_req.workBuffer = g_model_draw_work_buf;
+#else
     g_glow_draw_req.alpha = (u8)(u32)(f20 * 128.0f);
+#endif
     g_glow_draw_req.specularAlpha = 0;
     g_glow_draw_req.specularBlue = 0;
     g_glow_draw_req.specularGreen = 0;
@@ -41,7 +46,9 @@ void death_draw_glow_model(float f20)
     g_glow_draw_req.blendAlpha = 0x44;
     g_glow_draw_req.lightLevel = 0;
     g_glow_draw_req.blendFix = 0;
+#ifndef FFX_EFFECT_JP
     g_glow_draw_req.workBuffer = g_model_draw_work_buf;
+#endif
     g_glow_draw_req.vOffset = g_glow_uv_offset_v;
     g_glow_draw_req.uOffset = g_glow_uv_offset_u;
     scroll(&g_glow_uv_offset_u, g_glow_uv_step_1, g_glow_uv_step_2);

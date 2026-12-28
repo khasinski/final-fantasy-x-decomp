@@ -54,7 +54,16 @@ static __inline__ void init_resources(u8 **work, int id, u8 **middle, u8 *arena,
 int EFFECT_SETUP(int id)
 {
     int n;
+#ifdef FFX_EFFECT_JP
+    effect_id = id;
+    arena_start = arena_base;
+    arena_second = arena_start + 0x80000;
+    arena_third = arena_second + 0x80000;
+    arena_fourth = arena_third + 0x80000;
+    effect_set = effect_set_data;
+#else
     init_resources(&arena_start, id, &arena_second, arena_base, &effect_set, &effect_id, &arena_third, &arena_fourth);
+#endif
     op_oef2_set2((char *)effect_set_data);
     op_oef2_tex_clut_cue_multi(effect_set, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(effect_set, 0, 1000, 0x2000);
@@ -69,12 +78,17 @@ int EFFECT_SETUP(int id)
     character_id = MsGetEff2Chr(effect_id);
     character_handle = MsGetChrHandle(character_id);
     get_targets(&targets, effect_id, &target_count);
+#ifdef FFX_EFFECT_JP
+    for (n = 0; n < target_count; n++) {
+    }
+#else
     n = target_count;
     if (n > 0) {
         do {
             n--;
         } while (n != 0);
     }
+#endif
     init_transform(effect_transform, character_handle);
     timed_effect_ring_init_quiet(effect_group, effect_group_data, EFFECT_COUNT);
     return 1;

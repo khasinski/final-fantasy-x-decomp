@@ -3,12 +3,22 @@
 #include "ovl_resident.h"
 
 extern EgoClass g_ego_tgts_class; /* EgoTgts */
-extern void EgoChr_init(EgoChrSlotArg *);
+#ifdef FFX_EFFECT_JP_060
+#include "group11/jp_060/group.h"
+typedef EgoEarlyChrArg CharacterArg;
+typedef EgoEarlyTgtsInit GroupInit;
+typedef EgoEarlyTgts Group;
+#else
+typedef EgoChrSlotArg CharacterArg;
+typedef EgoTgtsInit GroupInit;
+typedef EgoTgts Group;
+#endif
+extern void EgoChr_init(CharacterArg *);
 
-void EgoTgts_init(EgoTgtsInit *arg)
+void EgoTgts_init(GroupInit *arg)
 {
-    EgoChrSlotArg msg;
-    EgoTgts *group = arg->group;
+    CharacterArg msg;
+    Group *group = arg->group;
     EgoNode *parent = arg->parent;
     int i;
 
@@ -16,15 +26,21 @@ void EgoTgts_init(EgoTgtsInit *arg)
     group->node.mark = 255;
     group->node.first = group->node.last = &group->node;
     group->node.parent = parent;
+#ifndef FFX_EFFECT_JP_060
     group->node.b1B = 0;
+#endif
     if (parent != 0) {
         group->node.next = parent;
         group->node.prev = parent->last;
+#ifdef FFX_EFFECT_JP_060
+        parent->last->next = &group->node;
+#else
         if (parent->last == parent) {
             parent->first = &group->node;
         } else {
             parent->last->next = &group->node;
         }
+#endif
         parent->last = &group->node;
         parent->count++;
     }
