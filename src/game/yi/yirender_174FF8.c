@@ -1265,3 +1265,32 @@ void yiTexSwap_copyClut(YiRenderWork *ctx, YiTexSwapFrame *c) {
         break;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+#include "ffx/dma_channel.h"
+
+/* r778_pkt skips the NEXT tag and references a single quadword of VIF
+ * commands. The opening and closing flush packets have separate addresses. */
+enum {
+    YI_VIF_FLUSHE = 0x10 << 24,
+    YI_VIF_FLUSH = 0x11 << 24,
+    YI_VIF_MARK = 0x07 << 24,
+    YI_VIF_BASE = 0x03 << 24,
+    YI_VIF_OFFSET = 0x02 << 24
+};
+u32 g_YiVifBaseOffsetPacket[8] PAL_DATA("yi_vif_base") = {
+    DMA_TAG_NEXT(1), 0, 0, 0,
+    YI_VIF_FLUSH, YI_VIF_MARK, YI_VIF_BASE | 0x60, YI_VIF_OFFSET | 0x1d0
+};
+u32 g_YiVifFlushPacket[8] PAL_DATA("yi_vif_flush") = {
+    DMA_TAG_NEXT(1), 0, 0, 0,
+    YI_VIF_FLUSH, YI_VIF_FLUSH, YI_VIF_FLUSHE, YI_VIF_FLUSHE
+};
+u32 g_YiVifFlushEndPacket[8] PAL_DATA("yi_vif_flush_end") = {
+    DMA_TAG_NEXT(1), 0, 0, 0,
+    YI_VIF_FLUSH, YI_VIF_FLUSH, YI_VIF_FLUSHE, YI_VIF_FLUSHE
+};
+
+/* No GIF loops, EOP set. Uploaded to VU1 address 0x2c. */
+u32 g_YiEmptyGifTag[4] PAL_DATA("yi_empty_gif") = { 1 << 15, 0, 0, 0 };
+#endif

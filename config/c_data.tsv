@@ -98,6 +98,10 @@ game/menu/to/to_1691C8	.data.sa_action	0x30e8a0	0x28
 game/sa/sa_task	.data.sa_start	0x30e8c8	0x20
 game/sa/sa_task	.data.sa_enter	0x30e8e8	0x20
 game/sa/sa_task	.data.sa_leave	0x30e908	0x20
+game/yi/yirender_174FF8	.data.yi_vif_base	0x30e930	0x20
+game/yi/yirender_174FF8	.data.yi_vif_flush	0x30e950	0x20
+game/yi/yirender_174FF8	.data.yi_vif_flush_end	0x30e970	0x20
+game/yi/yirender_174FF8	.data.yi_empty_gif	0x30e9d0	0x10	D_0030E9D0=0
 game/yi/yi_18AA10	.data.yi_clut_mode2	0x312ea0	0x10
 game/yi/yi_18AA10	.data.yi_clut_mode34	0x312eb0	0x10
 game/yi/yi_18B680	.data.yi_hsl_vf1	0x312ec0	0x10
