@@ -49,7 +49,7 @@ def verify_fields(old, new, refs, original, mapped):
         elif kind == HI16:
             pending.setdefault(name, []).append((before, after))
         elif kind == LO16:
-            if after != (before & 0xffff0000) | ((before + delta) & 0xffff):
+            if after != ((before & 0xffff0000) | ((before + delta) & 0xffff)):
                 raise ValueError(f"Bad low half for {name}")
             for hi, moved in pending.pop(name, []):
                 base = ((hi & 0xffff) << 16) + signed(before)

@@ -4,11 +4,19 @@ from types import SimpleNamespace
 import unittest
 
 from tools.effect_exports import resolve
+from tools.effect_boot import decode, encode
 from tools.effect_fields import callbacks, ov
 from tools.relink_effects import HI16, LO16, place, verify_fields
 
 
 class LinkTests(unittest.TestCase):
+    def test_compression_boundaries_and_overlapping_backreferences(self):
+        literals = bytes(range(256))
+        for data in (b"", literals[:125], literals, b"abc" * 60, b"a" * 259,
+                     b"b" * 260, b"c" * 65536, literals + b"x" * 1792 + literals):
+            with self.subTest(length=len(data)):
+                self.assertEqual(decode(encode(data)), data)
+
     def test_only_owned_slots_and_allow_empty_rows(self):
         body = bytearray(256)
         addr = 0x26ad28

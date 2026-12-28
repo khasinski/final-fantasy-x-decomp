@@ -1,5 +1,6 @@
 """Opt-in PCSX2 first-scene test on macOS, with a disposable profile per image."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -74,10 +75,9 @@ def progressing(samples):
     return False
 
 
-def boot(args, name, link, root):
-    image = (OUT / (name + ".packed.elf")).resolve()
-    if hashlib.sha256(image.read_bytes()).hexdigest() != link["sha256"]:
-        raise ValueError(f"{name}: stale ELF, run make shift-pal")
+@contextmanager
+def emulator(args, image, root):
+    """Run a single override with its own profile, socket and lifetime."""
     sock = Path(os.environ["TMPDIR"]) / f"pcsx2.sock.{args.slot}"
     if sock.exists():
         raise ValueError(f"PINE slot {args.slot} is occupied")
@@ -93,17 +93,13 @@ def boot(args, name, link, root):
                "-nofullscreen", "-fastboot", "-elf", image, "--", args.iso.resolve()]
     start = time.monotonic()
     proc = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
-    samples = []
     try:
         with socket.socket(socket.AF_UNIX) as client:
-            client.settimeout(3)
+            client.settimeout(15)
             while not sock.exists() and proc.poll() is None and time.monotonic() - start < 15:
                 time.sleep(0.1)
             client.connect(str(sock))
-            while time.monotonic() - start < args.seconds and proc.poll() is None:
-                time.sleep(2)
-                active, frame = sample(client, int(link["scene"], 0), int(link["frame"], 0))
-                samples.append([round(time.monotonic() - start, 2), active, frame])
+            yield client, start, proc, log
     finally:
         if proc.poll() is None:
             proc.terminate()
@@ -114,7 +110,19 @@ def boot(args, name, link, root):
                 proc.wait()
     marker = f"ELF host:{image.name} with entry point at 0x00100008 is executing."
     if marker.encode() not in log.read_bytes():
-        raise ValueError(f"{name}: PCSX2 did not confirm the requested ELF override")
+        raise ValueError(f"{image.name}: PCSX2 did not confirm the requested ELF override")
+
+
+def boot(args, name, link, root):
+    image = (OUT / (name + ".packed.elf")).resolve()
+    if hashlib.sha256(image.read_bytes()).hexdigest() != link["sha256"]:
+        raise ValueError(f"{name}: stale ELF, run make shift-pal")
+    samples = []
+    with emulator(args, image, root) as (client, start, proc, _):
+        while time.monotonic() - start < args.seconds and proc.poll() is None:
+            time.sleep(2)
+            active, frame = sample(client, int(link["scene"], 0), int(link["frame"], 0))
+            samples.append([round(time.monotonic() - start, 2), active, frame])
     return dict(sha256=link["sha256"], progressing=progressing(samples), samples=samples)
 
 
