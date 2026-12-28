@@ -112,3 +112,14 @@ int TkCalcCrc16(int size, u8 *data)
     return (u16)~crc;
 }
 #endif
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuHddProcTable __attribute__((section(".data.tk_hdd"))) = {
+    .update = (int (*)())TkMenuCtrlHdd,
+    .draw = (int (*)())MenuHdd_DrawNop,
+    .onRegister = (void (*)(V5Proc *, int))MenuHdd_RegistNop,
+    .activate = (void (*)(V5Proc *, int))MenuHdd_WindowReset,
+    .sleep = (void (*)(V5Proc *))MenuHdd_SleepNop,
+    .remove = (void (*)(V5Proc *))MenuHdd_RemoveNop,
+};
+#endif
