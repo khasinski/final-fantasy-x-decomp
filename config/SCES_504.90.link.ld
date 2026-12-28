@@ -2089,11 +2089,31 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x1f4106, "Wrong size: build/src/game/op/op_2CEFF0.c.o(.data.op_tim2_formats)");
         . = 0x4f4606 - 0x300500;
         build/build/cut/data.data_004F4606.s.o(.data)
+        . = 0x54b780 - 0x300500;
+        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_pos)
+        ASSERT(. == ADDR(.data) + 0x24b290, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_pos)");
+        . = 0x54b790 - 0x300500;
+        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_dir)
+        ASSERT(. == ADDR(.data) + 0x24b2a0, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_dir)");
         . = 0x54b7a0 - 0x300500;
         build/src/game/op/opu/opu_2A43D8.c.o(.data.op_camera_up)
         ASSERT(. == ADDR(.data) + 0x24b2b0, "Wrong size: build/src/game/op/opu/opu_2A43D8.c.o(.data.op_camera_up)");
         . = 0x54b7b0 - 0x300500;
         build/build/cut/data.data_0054B7B0.s.o(.data)
+        . = 0x54b7c0 - 0x300500;
+        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_target)
+        ASSERT(. == ADDR(.data) + 0x24b2d0, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_target)");
+        . = 0x54b7d0 - 0x300500;
+        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_dist)
+        ASSERT(. == ADDR(.data) + 0x24b2d4, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_dist)");
+        . = 0x54b7d4 - 0x300500;
+        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_height)
+        ASSERT(. == ADDR(.data) + 0x24b2d8, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_height)");
+        . = 0x54b7d8 - 0x300500;
+        build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_angle)
+        ASSERT(. == ADDR(.data) + 0x24b2dc, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_angle)");
+        . = 0x54b7dc - 0x300500;
+        build/build/cut/data.data_0054B7DC.s.o(.data)
         . = 0x561f10 - 0x300500;
         build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_bits)
         ASSERT(. == ADDR(.data) + 0x261a19, "Wrong size: build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_bits)");

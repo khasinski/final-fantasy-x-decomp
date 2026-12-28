@@ -116,7 +116,7 @@ void func_206C440(sptr heap, int b);
 typedef struct R6Vec3 { float x; float y; float z; } R6Vec3;
 
 
-extern R6Vec3 g_OpuDebugCamTarget;
+extern Vec4 g_OpuDebugCamTarget;
 void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target);
 
 #endif

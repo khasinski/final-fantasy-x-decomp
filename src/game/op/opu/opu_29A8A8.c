@@ -79,8 +79,8 @@ extern u32 g_OpPad1State;
 extern float g_OpuDebugCamDist;
 extern float g_OpuDebugCamHeight;
 extern s32 g_OpuDebugCamAngle;
-extern R6Vec3 g_OpuDebugCamPos;
-extern R6Vec3 g_OpuDebugCamDir;
+extern Vec4 g_OpuDebugCamPos;
+extern Vec4 g_OpuDebugCamDir;
 
 /* g_OpRuntimeState as opu_debug_check uses it (OpRuntimeState names only a part, some members with another type).
    The names are guessed from the use in this function. */
@@ -1837,3 +1837,14 @@ void opus_camera_limit(OpusPool *pool) {
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* opu_debug_check orbits the target. It updates XYZ and leaves each
+ * fourth lane intact when submitting the view to MsCameraSetRect. */
+Vec4 g_OpuDebugCamPos PAL_DATA("op_debug_pos") = { 0, 0, 0, 1 };
+Vec4 g_OpuDebugCamDir PAL_DATA("op_debug_dir") = { 0, 0, 0, 1 };
+Vec4 g_OpuDebugCamTarget PAL_DATA("op_debug_target") = { 0, -10, 0, 1 };
+float g_OpuDebugCamDist PAL_DATA("op_debug_dist") = 48;
+float g_OpuDebugCamHeight PAL_DATA("op_debug_height") = -20;
+s32 g_OpuDebugCamAngle PAL_DATA("op_debug_angle") = 224;
+#endif
