@@ -897,6 +897,17 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x1fb62, "Wrong size: build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_monster)");
         . = 0x320062 - 0x300500;
         build/build/cut/data.data_00320062.s.o(.data)
+        . = 0x320068 - 0x300500;
+        build/src/game/battle/ms_1E2360.c.o(.data.btl_tidus_limits)
+        ASSERT(. == ADDR(.data) + 0x1fb70, "Wrong size: build/src/game/battle/ms_1E2360.c.o(.data.btl_tidus_limits)");
+        . = 0x320070 - 0x300500;
+        build/src/game/battle/ms_1E2360.c.o(.data.btl_tidus_limit_needs)
+        ASSERT(. == ADDR(.data) + 0x1fb80, "Wrong size: build/src/game/battle/ms_1E2360.c.o(.data.btl_tidus_limit_needs)");
+        . = 0x320080 - 0x300500;
+        build/src/game/battle/ms_1E2360.c.o(.data.btl_reel_commands)
+        ASSERT(. == ADDR(.data) + 0x1fba2, "Wrong size: build/src/game/battle/ms_1E2360.c.o(.data.btl_reel_commands)");
+        . = 0x3200a2 - 0x300500;
+        build/build/cut/data.data_003200A2.s.o(.data)
         . = 0x3200a8 - 0x300500;
         build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)
         ASSERT(. == ADDR(.data) + 0x20e18, "Wrong size: build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)");

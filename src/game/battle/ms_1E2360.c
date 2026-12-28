@@ -1276,3 +1276,20 @@ s32 msResetHeadTarget(BtlChr *c) {
     }
     return r;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsLimitTidusLearn compares the use counter against the threshold
+ * at the same index as the overdrive command. */
+u16 g_TidusLimits[4] PAL_DATA("btl_tidus_limits") = {
+    0x3060, 0x3061, 0x3062, 0x3063,
+};
+s32 g_TidusLimitNeeds[4] PAL_DATA("btl_tidus_limit_needs") = { 0, 10, 30, 80 };
+
+/* MsSetReelResult uses the one-based result of MsGetReelResultKind.
+ * The first seven pairs correspond to two or three matching symbols. */
+u16 g_ReelCommands[17] PAL_DATA("btl_reel_commands") = {
+    0x30ef, 0x30f0, 0x30f1, 0x30f2, 0x30f3, 0x30f4, 0x30f5, 0x30f6,
+    0x30f7, 0x30f8, 0x30f9, 0x30fa, 0x30fb, 0x30fc, 0x30fd, 0x30fe,
+    0x312e,
+};
+#endif

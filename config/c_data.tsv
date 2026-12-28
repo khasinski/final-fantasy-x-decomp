@@ -80,6 +80,9 @@ game/battle/ms_1DF1C0	.data.btl_shout_streams	0x31ff50	0x40
 game/battle/ms_1DFC50	.data.btl_chr_se	0x31ff90	0x42
 game/battle/ms_1DFC50	.data.btl_chr_se_other	0x31ffd8	0x42	D_00320000=0x28
 game/battle/ms_1DFC50	.data.btl_chr_se_monster	0x320020	0x42	D_00320034=0x14
+game/battle/ms_1E2360	.data.btl_tidus_limits	0x320068	0x8
+game/battle/ms_1E2360	.data.btl_tidus_limit_needs	0x320070	0x10
+game/battle/ms_1E2360	.data.btl_reel_commands	0x320080	0x22
 game/battle/ms_1E4CD0	.data.atel7	0x3200a8	0x1270
 game/battle/battle_1EF4E8	.data.atel9	0x321318	0x10
 game/menu/to/to_2021E8	.data.messages	0x323648	0x90
