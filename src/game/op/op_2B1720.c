@@ -228,3 +228,33 @@ int op_part_free(ScriptSub *sub)
 
 void opus_callback_nop(void) {
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Overlay dispatch passes an effect ID to the resident stubs too.
+ * The resident code ignores it and leaves some results unspecified. */
+#define OP_NOP { .withoutResult = opus_callback_nop }
+OpusCallbacks g_OpusCallbacks __attribute__((section(".data.opus_callbacks"))) = {
+    .effect = {
+        .start = (int (*)(int))op_effect_init,
+        .release = (int (*)(int))op_debug_reset,
+        .callback08 = { .withoutResult = op_effect_callback08_stub },
+        .beforeCamera = (void (*)(int))op_effect_run_before,
+        .drawPass = (void (*)(int))op_effect_run_after,
+        .callbacks14 = { OP_NOP, OP_NOP },
+        .callbacks20 = {
+            OP_NOP, OP_NOP, OP_NOP, OP_NOP, OP_NOP, OP_NOP, OP_NOP,
+            { .withoutResult = op_effect_callback3c_stub }
+        }
+    },
+    .pool = {
+        .prepareParticle = op_part_fp_init,
+        .startParticle = (int (*)(ScriptSub *))op_part_init,
+        .runParticle = op_part_run,
+        .f4C = (void (*)(int))op_part_callback4c_stub,
+        .releaseParticles = (int (*)(int))opu_free_all_pobjects,
+        .releaseSub = (void (*)(ScriptSub *))op_part_free
+    },
+    .timed = (OpTimedHandler)opu_run_battle_host
+};
+#undef OP_NOP
+#endif

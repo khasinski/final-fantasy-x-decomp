@@ -633,6 +633,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x73048, "Wrong size: build/src/game/op/opus_294CD8.c.o(.data)");
         . = 0x373548 - 0x300500;
         build/build/cut/data.data_00373548.s.o(.data)
+        . = 0x3737a0 - 0x300500;
+        build/src/game/op/op_2B1720.c.o(.data.opus_callbacks)
+        ASSERT(. == ADDR(.data) + 0x73320, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.opus_callbacks)");
+        . = 0x373820 - 0x300500;
+        build/build/cut/data.data_00373820.s.o(.data)
         . = 0x567eb8 - 0x300500;
         build/src/sdk/newlib/libc/reent/impure.c.o(.data)
         ASSERT(. == ADDR(.data) + 0x267ca8, "Wrong size: build/src/sdk/newlib/libc/reent/impure.c.o(.data)");

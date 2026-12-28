@@ -17,3 +17,4 @@ game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
 game/sqs/decode	.data.atel13	0x327058	0x10
 game/sqs/decode	.data.sa_decode	0x327070	0xc
 game/op/opus_294CD8	.data	0x373118	0x430
+game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
