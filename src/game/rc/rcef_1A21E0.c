@@ -1025,3 +1025,9 @@ void rcefPlaySeIfCueIdle(s32 id) {
 void rcefSetVibrate(s32 id, s32 b) {
     TkSetVibrateStream(7, b, op_oef2_a_get(g_RcefMainCtx.res, 5, id));
 }
+
+#ifndef FFX_PARTIAL_EE
+/* rcefSetTargets clears the sixteen slots together with the target count,
+ * initial delay, angle and center that follow them. */
+RcefTargetGroup g_RcefTargetGroup PAL_DATA("rcef_target_group") = { 0 };
+#endif

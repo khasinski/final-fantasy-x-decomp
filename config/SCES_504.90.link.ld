@@ -1155,7 +1155,12 @@ SECTIONS
         build/src/game/rc/rcef_19FC00.c.o(.data.rcef_inv_camera_rot)
         ASSERT(. == ADDR(.data) + 0x13a30, "Wrong size: build/src/game/rc/rcef_19FC00.c.o(.data.rcef_inv_camera_rot)");
         . = 0x313f30 - 0x300500;
-        build/build/cut/data.data_00313F30.s.o(.data)
+        g_RcefTargetCount = . + 0x300;
+        g_RcefTargetDelay = . + 0x302;
+        g_RcefTargetOriginAngle = . + 0x304;
+        g_RcefTargetCenter = . + 0x310;
+        build/src/game/rc/rcef_1A21E0.c.o(.data.rcef_target_group)
+        ASSERT(. == ADDR(.data) + 0x13d50, "Wrong size: build/src/game/rc/rcef_1A21E0.c.o(.data.rcef_target_group)");
         . = 0x314250 - 0x300500;
         build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_width)
         ASSERT(. == ADDR(.data) + 0x13d54, "Wrong size: build/src/game/battle/ms_1A56F8.c.o(.data.ms_screen_width)");
