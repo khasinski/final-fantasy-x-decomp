@@ -64,6 +64,10 @@ game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
 game/rc/dt/rcdtTm2	.data.rcdt_tm2_psm	0x313c90	0x14
 game/battle/ms_1A56F8	.data.ms_screen_width	0x314250	0x4
 game/battle/ms_1A56F8	.data.ms_screen_height	0x314254	0x4
+game/battle/ms_1AC0B8	.data.ms_rnd_seed	0x317130	0x4
+game/battle/ms_1AC0B8	.data.ms_rnd_seed_clock	0x317134	0x4
+game/battle/ms_1AC0B8	.data.brnd_multipliers	0x317138	0x110
+game/battle/ms_1AC0B8	.data.brnd_xor_masks	0x317248	0x88
 game/battle/ms_1ACFD8	.data.ms_btl_env_filename	0x3172d0	0xb
 game/battle/ms_1ACFD8	.data.ms_menu_preload	0x3172e0	0xa
 game/battle/ms_1AF9E8	.data.ms_weapon_models	0x319468	0x10
