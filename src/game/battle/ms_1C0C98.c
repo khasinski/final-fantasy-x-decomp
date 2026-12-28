@@ -2868,3 +2868,11 @@ int DmgCalc_HitKind(int a, BattleHitFailures *failures) {
     }
     return r;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* DmgCalc_CheckHit clamps the accuracy and evasion index to 0..8
+ * before applying darkness and other adjustments to this percentage. */
+s8 g_BtlAccuracyTable[9] PAL_DATA("btl_accuracy") = {
+    25, 30, 30, 40, 40, 50, 60, 80, 100,
+};
+#endif
