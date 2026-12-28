@@ -82,11 +82,12 @@ pattern also missed `Native_5010_ChrLoadSystemMgrp` in the later tree because
 its conditional declarations precede a shared body.
 
 The catalogue uses `config/funcs.txt` minus the embedded fonts and separates
-`config/handwritten.txt`. The current PAL link splits out `InitThread`,
-`Native_01eb_VibrateSetStreamCommon` and `TkPowerOffCallback` within larger
-catalogue ranges. It also excludes some alignment bytes. This explains the
-extra three linked C functions. The README now uses the same generator as
-the report and labels both bases explicitly.
+`config/handwritten.txt`. The earlier PAL catalogue grouped three functions
+with their preceding loops. The [bridge fix](PAL_DISC.md#the-bridge-crash-and-its-owner)
+separated `Native_01eb_VibrateSetStreamCommon`. The [pointer audit](PAL_POINTER_AUDIT.md)
+separated `InitThread` and `TkPowerOffCallback`. The catalogue and linker
+now both count 11,412 C functions. These splits added no code bytes.
+The README uses the report generator and labels both bases explicitly.
 
 ## Initialized data and fixed addresses
 

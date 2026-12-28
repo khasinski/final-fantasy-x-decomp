@@ -113,7 +113,7 @@ Run `make targets` to see which releases are available locally.
 |---|---:|---:|
 {table}
 
-The catalogue groups some adjacent symbols. It counts {ee['catalogue']['c_functions']:,} C entries.
+The [PAL catalogue](config/funcs.txt) counts {ee['catalogue']['c_functions']:,} C entries.
 The table counts {code['c']['functions'] + code['c_with_asm']['functions']:,} linked C functions, including local functions.
 An inline assembly instruction from a macro or inlined helper puts the entire
 function in the second row. Pinning a variable to a register emits no inline
