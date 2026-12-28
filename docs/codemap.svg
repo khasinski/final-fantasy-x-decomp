@@ -3652,7 +3652,7 @@
 <rect x="393.93" y="503" width="2.35" height="13" fill="#22c55e"><title>TOAddPktBaseMesFontLClut (+2 more) | menu/to | 0x1F42F0 (148 B) | C</title></rect>
 <rect x="396.35" y="503" width="0.83" height="13" fill="#22c55e"><title>TOAddPktBaseMesFontLClutRGBA_copy | menu/to | 0x1F4388 (52 B) | C</title></rect>
 <rect x="397.23" y="503" width="17.65" height="13" fill="#22c55e"><title>TOAddPktBaseMesFontLClutTypeRGBA (+2 more) | menu/to | 0x1F43C0 (1,112 B) | C</title></rect>
-<rect x="414.88" y="503" width="2.73" height="13" fill="#22c55e"><title>TOAdpShapeDaDb | menu | 0x1F4818 (172 B) | C | src/game/menu/menu_1F4818.c</title></rect>
+<rect x="414.88" y="503" width="2.73" height="13" fill="#22c55e"><title>TOAdpShapeDaDb | menu | 0x1F4818 (172 B) | C | src/game/menu/to_row_plate.c</title></rect>
 <rect x="417.67" y="503" width="30.85" height="13" fill="#22c55e"><title>TOAdpShapeDaDbIconD7 (+8 more) | menu | 0x1F48C8 (1,944 B) | C</title></rect>
 <rect x="448.52" y="503" width="2.35" height="13" fill="#22c55e"><title>TOAddPktCommandIconName | menu/to | 0x1F5060 (148 B) | C | src/game/menu/to/to_1F5060.c</title></rect>
 <rect x="450.94" y="503" width="2.35" height="13" fill="#22c55e"><title>TOAdpMenuIconItemAbmap | menu/to | 0x1F50F8 (148 B) | C</title></rect>
@@ -3744,13 +3744,13 @@
 <rect x="1161.75" y="503" width="0.80" height="13" fill="#22c55e"><title>TOMkpFacePlySmnSprite | menu/to | 0x1FFFF0 (16 B) | C</title></rect>
 <rect x="122.00" y="518" width="11.36" height="13" fill="#22c55e"><title>TOMkpFacePlySmnSprite (+1 more) | menu/to | 0x200000 (716 B) | C</title></rect>
 <rect x="133.43" y="518" width="8.06" height="13" fill="#22c55e"><title>TOMkpUIPicture (+1 more) | menu/to | 0x2002D0 (508 B) | C</title></rect>
-<rect x="141.55" y="518" width="11.24" height="13" fill="#22c55e"><title>TOMkpMovieMessageImage (+2 more) | menu | 0x2004D0 (708 B) | C | src/game/menu/menu_2004D0.c</title></rect>
+<rect x="141.55" y="518" width="11.24" height="13" fill="#22c55e"><title>TOMkpMovieMessageImage (+2 more) | menu | 0x2004D0 (708 B) | C | src/game/menu/to_msg_box.c</title></rect>
 <rect x="152.85" y="518" width="19.23" height="13" fill="#22c55e"><title>TODrawMesBoxFit (+2 more) | menu | 0x200798 (1,212 B) | C</title></rect>
-<rect x="172.15" y="518" width="23.17" height="13" fill="#22c55e"><title>TOMenuDrawChrStatusPlate (+1 more) | menu | 0x200C58 (1,460 B) | C | src/game/menu/menu_200C58.c</title></rect>
+<rect x="172.15" y="518" width="23.17" height="13" fill="#22c55e"><title>TOMenuDrawChrStatusPlate (+1 more) | menu | 0x200C58 (1,460 B) | C | src/game/menu/to_chr_plate.c</title></rect>
 <rect x="195.38" y="518" width="0.80" height="13" fill="#22c55e"><title>TOMenuDrawChrHpMpPlateStd | menu | 0x201210 (28 B) | C</title></rect>
 <rect x="195.89" y="518" width="0.80" height="13" fill="#22c55e"><title>TOMenuDrawChrNamePlateStd | menu | 0x201230 (28 B) | C</title></rect>
 <rect x="196.39" y="518" width="20.57" height="13" fill="#22c55e"><title>TOMenuDrawChrHpMpPlate (+2 more) | menu | 0x201250 (1,296 B) | C</title></rect>
-<rect x="216.96" y="518" width="5.90" height="13" fill="#22c55e"><title>TOAdpMenuSheetCell | menu | 0x201760 (372 B) | C | src/game/menu/menu_201760.c</title></rect>
+<rect x="216.96" y="518" width="5.90" height="13" fill="#22c55e"><title>TOAdpMenuSheetCell | menu | 0x201760 (372 B) | C | src/game/menu/to_entry_bar.c</title></rect>
 <rect x="222.93" y="518" width="6.28" height="13" fill="#22c55e"><title>TOMkpMenuSheetCell | menu | 0x2018D8 (396 B) | C</title></rect>
 <rect x="229.28" y="518" width="1.84" height="13" fill="#22c55e"><title>TOAddPktSheetCellPlate | menu | 0x201A68 (116 B) | C</title></rect>
 <rect x="231.18" y="518" width="4.89" height="13" fill="#22c55e"><title>TOAddPktSheetCellPlateRGBA (+2 more) | menu | 0x201AE0 (308 B) | C</title></rect>
@@ -3910,7 +3910,7 @@
 <rect x="1025.27" y="518" width="2.86" height="13" fill="#22c55e"><title>TOSeqCheckTermScene | menu/to | 0x20DE58 (180 B) | C</title></rect>
 <rect x="1028.19" y="518" width="2.92" height="13" fill="#22c55e"><title>TOSeqSetScenePosByName | menu/to | 0x20DF10 (184 B) | C</title></rect>
 <rect x="1031.11" y="518" width="10.16" height="13" fill="#22c55e"><title>TOSeqGetRect (+4 more) | menu/to | 0x20DFC8 (640 B) | C | src/game/menu/to/to_20DFC8.c</title></rect>
-<rect x="1041.27" y="518" width="8.57" height="13" fill="#22c55e"><title>TOAsciiToFontCodes (+4 more) | menu | 0x20E248 (540 B) | C | src/game/menu/menu_20E248.c</title></rect>
+<rect x="1041.27" y="518" width="8.57" height="13" fill="#22c55e"><title>TOAsciiToFontCodes (+4 more) | menu | 0x20E248 (540 B) | C | src/game/menu/to_small_font.c</title></rect>
 <rect x="1049.90" y="518" width="11.49" height="13" fill="#22c55e"><title>TOFontGlyphSprite (+4 more) | menu | 0x20E468 (724 B) | C</title></rect>
 <rect x="1061.45" y="518" width="1.08" height="13" fill="#22c55e"><title>TOTextWidth12Raw | menu | 0x20E740 (68 B) | C</title></rect>
 <rect x="1062.60" y="518" width="2.48" height="13" fill="#22c55e"><title>TOTextWidth12Out (+1 more) | menu | 0x20E788 (156 B) | C</title></rect>
@@ -4251,7 +4251,7 @@
 <rect x="407.01" y="563" width="2.60" height="13" fill="#22c55e"><title>MenuNameEntry_Draw | menu/tk | 0x234628 (164 B) | C</title></rect>
 <rect x="409.68" y="563" width="8.19" height="13" fill="#22c55e"><title>MenuNameEntry_WindowCanClose (+1 more) | menu/tk | 0x2346D0 (516 B) | C</title></rect>
 <rect x="417.93" y="563" width="0.89" height="13" fill="#22c55e"><title>MenuNameEntry_SleepWhenDone | menu/tk | 0x2348D8 (56 B) | C</title></rect>
-<rect x="418.82" y="563" width="0.83" height="13" fill="#22c55e"><title>MenuNameEntry_DrawEmptyPacket | menu | 0x234910 (52 B) | C | src/game/menu/menu_234910.c</title></rect>
+<rect x="418.82" y="563" width="0.83" height="13" fill="#22c55e"><title>MenuNameEntry_DrawEmptyPacket | menu | 0x234910 (52 B) | C | src/game/menu/tk_name_scene.c</title></rect>
 <rect x="419.71" y="563" width="2.86" height="13" fill="#22c55e"><title>MenuNameEntry_RegistNop (+1 more) | menu | 0x234948 (180 B) | C</title></rect>
 <rect x="422.62" y="563" width="0.80" height="13" fill="#22c55e"><title>MenuNameEntry_StopScenes (+1 more) | menu | 0x234A00 (48 B) | C</title></rect>
 <rect x="423.39" y="563" width="5.65" height="13" fill="#22c55e"><title>MenuConfig_LoadLayout | menu/tk | 0x234A30 (356 B) | C | src/game/menu/tk/tk_config.c</title></rect>
@@ -4281,7 +4281,7 @@
 <rect x="490.29" y="563" width="2.48" height="13" fill="#22c55e"><title>MenuConfig_SelectRowList | menu/tk | 0x235AA8 (156 B) | C</title></rect>
 <rect x="492.83" y="563" width="2.98" height="13" fill="#22c55e"><title>MenuConfig_Open | menu/tk | 0x235B48 (188 B) | C</title></rect>
 <rect x="495.88" y="563" width="0.80" height="13" fill="#22c55e"><title>MenuConfig_StopScenes (+1 more) | menu/tk | 0x235C08 (48 B) | C</title></rect>
-<rect x="496.64" y="563" width="12.38" height="13" fill="#22c55e"><title>TkMenuCtrlAskYesNoWindow (+1 more) | menu | 0x235C38 (780 B) | C | src/game/menu/menu_235C38.c</title></rect>
+<rect x="496.64" y="563" width="12.38" height="13" fill="#22c55e"><title>TkMenuCtrlAskYesNoWindow (+1 more) | menu | 0x235C38 (780 B) | C | src/game/menu/tk_yesno.c</title></rect>
 <rect x="509.08" y="563" width="4.38" height="13" fill="#22c55e"><title>TkMenuAskYesNoWindowCanClose (+3 more) | menu | 0x235F48 (276 B) | C</title></rect>
 <rect x="513.52" y="563" width="0.80" height="13" fill="#22c55e"><title>TkMenuOpenAskYesNoWindow2 | menu | 0x236060 (28 B) | C</title></rect>
 <rect x="514.03" y="563" width="0.80" height="13" fill="#22c55e"><title>TkMenuGetAskYesNoWindow | menu | 0x236080 (12 B) | C</title></rect>
@@ -4586,7 +4586,7 @@
 <rect x="160.34" y="593" width="3.75" height="13" fill="#22c55e"><title>MenuAbility_DrawStatusPlate (+1 more) | menu/tk | 0x250970 (236 B) | C</title></rect>
 <rect x="164.15" y="593" width="9.46" height="13" fill="#22c55e"><title>MenuAbility_OpenWindow | menu/tk | 0x250A60 (596 B) | C</title></rect>
 <rect x="173.67" y="593" width="1.14" height="13" fill="#22c55e"><title>TkMenuCloseItemWindows (+1 more) | menu/tk | 0x250CB8 (72 B) | C</title></rect>
-<rect x="174.81" y="593" width="3.87" height="13" fill="#22c55e"><title>TkMenuCtrlHelp | menu | 0x250D00 (244 B) | C | src/game/menu/menu_250D00.c</title></rect>
+<rect x="174.81" y="593" width="3.87" height="13" fill="#22c55e"><title>TkMenuCtrlHelp | menu | 0x250D00 (244 B) | C | src/game/menu/tk_help.c</title></rect>
 <rect x="178.75" y="593" width="1.97" height="13" fill="#22c55e"><title>TkMenuHelpDrawExt | menu | 0x250DF8 (124 B) | C</title></rect>
 <rect x="180.78" y="593" width="1.84" height="13" fill="#22c55e"><title>HddMenuEnter (+2 more) | menu | 0x250E78 (116 B) | C</title></rect>
 <rect x="182.68" y="593" width="1.90" height="13" fill="#22c55e"><title>TOMenuTermHelp | menu | 0x250EF0 (120 B) | C</title></rect>

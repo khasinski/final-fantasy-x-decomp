@@ -224,7 +224,7 @@ game/menu/to/to_20C188	.data.menu_pad	0x3238d0	0x40	D_003238D0=0x0	g_TOMenuPadHo
 game/menu/to/to_209460	.data.menu_name_sep	0x323910	0x3	D_00323910=0x0
 game/menu/to/to_207F50	.data.menu_text_item	0x323918	0x14
 game/menu/to/to_207F50	.data.menu_glyph	0x323930	0x20
-game/menu/menu_20E248	.data.ascii_codes	0x3248c0	0xb6	D_003248C1=1
+game/menu/to_small_font	.data.ascii_codes	0x3248c0	0xb6	D_003248C1=1
 game/menu/tk/tk_scene	.data.track_lengths	0x324978	0xb
 game/menu/to/to_214650	.data.btl_window_active	0x3249a0	0x4
 game/menu/to/to_214650	.data.btl_two_select	0x3249a4	0x4
@@ -287,7 +287,7 @@ game/menu/tk/tk_name	.data.name_page2	0x325c98	0x26
 game/menu/tk/tk_name	.data.name_keys_intl	0x325cc0	0x3e
 game/menu/tk/tk_name	.data.name_keys_jp_en	0x325d00	0x26
 game/menu/tk/tk_name	.data.key_pages	0x325d28	0xc
-game/menu/menu_234910	.data.tk_name_entry	0x325d38	0x20	g_TkMenuNameEntryLinkDummy=0x1c
+game/menu/tk_name_scene	.data.tk_name_entry	0x325d38	0x20	g_TkMenuNameEntryLinkDummy=0x1c
 game/menu/tk/tk_config	.data.config_items	0x325d60	0x210	g_TkMenuConfigVibrationItemEnabled=0x1bc
 game/menu/tk/tk_config	.data.config_hdd	0x325f70	0x24
 game/menu/tk/tk_config	.data.config_no_hdd	0x325f98	0x20
@@ -364,7 +364,7 @@ game/menu/tk/tk_main	.data.main_plate_rect	0x326da8	0x8	g_TkMn2MainPlateHeight=0
 game/menu/tk/tk_main	.data.tk_ability_map2	0x326db0	0x20
 game/menu/tk/tk_item	.data.tk_item	0x326dd8	0x20
 game/menu/tk/tk_item	.data.tk_ability	0x326e00	0x20
-game/menu/menu_250D00	.data.tk_help	0x326e28	0x20
+game/menu/tk_help	.data.tk_help	0x326e28	0x20
 game/menu/tk/tk_save	.data.save_slps25088	0x326e50	0xd
 game/menu/tk/tk_save	.data.save_slus20312	0x326e60	0xd
 game/menu/tk/tk_save	.data.save_sces50490	0x326e70	0xd

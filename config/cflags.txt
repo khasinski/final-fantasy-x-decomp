@@ -86,7 +86,7 @@ game/main/sg_rotation -Wa,-G4
 # Period EE assembler with R5900 no-mtc1-nop + INSN_SYNC delay-slot fix (keeps c.lt.s/bc1* nop).
 game/yi/yi_18B680 -Btools/cc/ee-as-delay-r5900/
 jp:game/yi/yi_18B680 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
-game/menu/menu_201760 -Btools/cc/ee-as-delay-r5900/
+game/menu/to_entry_bar -Btools/cc/ee-as-delay-r5900/
 game/atel/atel_cmd_field -Btools/cc/ee-as-delay-r5900/
 sep28:game/atel/atel_event -Btools/cc/ee-as-delay-r5900/
 game/menu/to/to_218A78 -Btools/cc/ee-as-delay-r5900/

@@ -720,7 +720,7 @@
       "start": "0x1e2580",
       "size": "0xa0"
     },
-    "game/menu/menu_1F4818": {
+    "game/menu/to_row_plate": {
       "start": "0x1f18e0",
       "size": "0x848",
       "jump_tables": [
@@ -728,15 +728,15 @@
         "0x54e080"
       ]
     },
-    "game/menu/menu_2004D0": {
+    "game/menu/to_msg_box": {
       "start": "0x1fd218",
       "size": "0x784"
     },
-    "game/menu/menu_200C58": {
+    "game/menu/to_chr_plate": {
       "start": "0x1fd9a0",
       "size": "0xb08"
     },
-    "game/menu/menu_201760": {
+    "game/menu/to_entry_bar": {
       "start": "0x1fe4a8",
       "size": "0xa84"
     },
@@ -804,7 +804,7 @@
         "0x550060"
       ]
     },
-    "game/menu/menu_235C38": {
+    "game/menu/tk_yesno": {
       "start": "0x22ffd0",
       "size": "0x680",
       "jump_tables": [
@@ -2240,7 +2240,7 @@
         "0x550320"
       ]
     },
-    "game/menu/menu_250D00": {
+    "game/menu/tk_help": {
       "start": "0x24ba68",
       "size": "0x290"
     },
@@ -2309,11 +2309,11 @@
       "start": "0x1ecde8",
       "size": "0x2400"
     },
-    "game/menu/menu_20E248": {
+    "game/menu/to_small_font": {
       "start": "0x2096c0",
       "size": "0x65c"
     },
-    "game/menu/menu_234910": {
+    "game/menu/tk_name_scene": {
       "start": "0x22ef38",
       "size": "0x110"
     },

@@ -230,13 +230,13 @@ game/battle/ms_native_effect_wait	0x1ef4e8	0x1ef910	tu	tu_216	low; unk_1EF4E8
 game/menu/to/to_1EF910	0x1ef910	0x1f1eb8	tu	tu_217	low; ~TODrawKick
 game/menu/to/to_1F1EB8	0x1f1eb8	0x1f3280	tu	tu_218	low; ~To
 game/menu/to/to_1F3280	0x1f3280	0x1f4818	tu	tu_219	low; ~TOBtlDrawWeaponAbilityWindow
-game/menu/menu_1F4818	0x1f4818	0x1f5060	tu	tu_220	low; unk_1F4818
+game/menu/to_row_plate	0x1f4818	0x1f5060	tu	tu_220	low; unk_1F4818
 game/menu/to/to_1F5060	0x1f5060	0x1f8418	tu	tu_221	low; ~TOAdpMenuIconWeaponName2
 game/menu/to/to_1F8418	0x1f8418	0x1fa0e8	tu	tu_222	medium; ~TOAddPktMenuIcon
 game/menu/to/to_1FA0E8	0x1fa0e8	0x2004d0	tu	tu_223	low; ~locNameTmpSetLanguage
-game/menu/menu_2004D0	0x2004d0	0x200c58	tu	tu_224	low; unk_2004D0
-game/menu/menu_200C58	0x200c58	0x201760	tu	tu_225	low; unk_200C58
-game/menu/menu_201760	0x201760	0x2021e8	tu	tu_226	medium; unk_201760
+game/menu/to_msg_box	0x2004d0	0x200c58	tu	tu_224	low; unk_2004D0
+game/menu/to_chr_plate	0x200c58	0x201760	tu	tu_225	low; unk_200C58
+game/menu/to_entry_bar	0x201760	0x2021e8	tu	tu_226	medium; unk_201760
 game/menu/to/to_2021E8	0x2021e8	0x203fc0	tu	tu_227	message helpers
 game/menu/to/to_203FC0	0x203fc0	0x204080	tu	tu_227	message timing; assembler split
 game/menu/to/to_204080	0x204080	0x207648	tu	tu_227	message helpers
@@ -249,7 +249,7 @@ game/menu/to/to_20C188	0x20c188	0x20cc98	tu	tu_231	message and texture helpers
 game/menu/to/meswin	0x20cc98	0x20d058	tu	tu_232	low; meswin
 game/menu/to/to_20D058	0x20d058	0x20dfc8	tu	tu_233	low; ~TOSetEnvMovieMessage
 game/menu/to/to_20DFC8	0x20dfc8	0x20e248	tu	tu_234	low; ~TOSeqGetRect
-game/menu/menu_20E248	0x20e248	0x20e8a0	tu	tu_235	low; unk_20E248
+game/menu/to_small_font	0x20e248	0x20e8a0	tu	tu_235	low; unk_20E248
 game/menu/to/to_20E8A0	0x20e8a0	0x20ec90	tu	tu_236	medium; ~TODapsInit
 game/menu/tk/tk_scene	0x20ec90	0x210340	tu	tu_237	medium; ~Tk
 game/menu/to/to_210340	0x210340	0x212ea8	tu	tu_238	low; ~TOBtlInitAnm
@@ -273,9 +273,9 @@ game/menu/tk/tk_summon	0x22ce70	0x22fb30	tu	tu_255	high; ~Tk
 game/menu/tk/tk_limit	0x22fb30	0x2315e8	tu	tu_256	high; ~Tk
 game/menu/tk/tk_kaizou	0x2315e8	0x232c88	tu	tu_257	medium; ~Tk
 game/menu/tk/tk_name	0x232c88	0x234910	tu	tu_258	low; ~Tk
-game/menu/menu_234910	0x234910	0x234a30	tu	tu_259	low; unk_234910
+game/menu/tk_name_scene	0x234910	0x234a30	tu	tu_259	low; unk_234910
 game/menu/tk/tk_config	0x234a30	0x235c38	tu	tu_260	low; ~Tk
-game/menu/menu_235C38	0x235c38	0x2362b8	tu	tu_261	low; unk_235C38
+game/menu/tk_yesno	0x235c38	0x2362b8	tu	tu_261	low; unk_235C38
 game/menu/to/to_2362B8	0x2362b8	0x237888	tu	tu_262	low; ~TOMenuDrawYesNoWindow
 game/menu/tk/tk_wshop	0x237888	0x23a450	tu	tu_263	low; ~Tk
 game/menu/tk/tk_ishop	0x23a450	0x23c658	tu	tu_264	medium; ~Tk
@@ -288,7 +288,7 @@ game/menu/tk/tk_draw	0x2454c0	0x249328	tu	tu_270	low; ~Tk
 game/menu/tk/tk_mes	0x249328	0x249928	tu	tu_271	low; ~Tk
 game/menu/tk/tk_main	0x249928	0x24b828	tu	tu_272	low; ~Tk
 game/menu/tk/tk_item	0x24b828	0x250d00	tu	tu_273	low; ~Tk
-game/menu/menu_250D00	0x250d00	0x250f68	tu	tu_274	low; ~Tk
+game/menu/tk_help	0x250d00	0x250f68	tu	tu_274	low; ~Tk
 game/menu/tk/tk_hdd	0x250f68	0x251178	tu	tu_275	medium; ~Tk
 game/sqs/sqs_251178	0x251178	0x254028	tu	tu_276	medium; ~Sqs
 game/sqs/decode	0x254028	0x254a38	tu	tu_277	medium; decode

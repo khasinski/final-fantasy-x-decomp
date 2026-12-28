@@ -236,13 +236,13 @@ SECTIONS
         build/src/game/menu/to/to_1EF910.c.o(.text)
         build/src/game/menu/to/to_1F1EB8.c.o(.text)
         build/src/game/menu/to/to_1F3280.c.o(.text)
-        build/src/game/menu/menu_1F4818.c.o(.text)
+        build/src/game/menu/to_row_plate.c.o(.text)
         build/src/game/menu/to/to_1F5060.c.o(.text)
         build/src/game/menu/to/to_1F8418.c.o(.text)
         build/src/game/menu/to/to_1FA0E8.c.o(.text)
-        build/src/game/menu/menu_2004D0.c.o(.text)
-        build/src/game/menu/menu_200C58.c.o(.text)
-        build/src/game/menu/menu_201760.c.o(.text)
+        build/src/game/menu/to_msg_box.c.o(.text)
+        build/src/game/menu/to_chr_plate.c.o(.text)
+        build/src/game/menu/to_entry_bar.c.o(.text)
         build/src/game/menu/to/to_2021E8.c.o(.text)
         build/src/game/menu/to/to_203FC0.c.o(.text)
         build/src/game/menu/to/to_204080.c.o(.text)
@@ -255,7 +255,7 @@ SECTIONS
         build/src/game/menu/to/meswin.c.o(.text)
         build/src/game/menu/to/to_20D058.c.o(.text)
         build/src/game/menu/to/to_20DFC8.c.o(.text)
-        build/src/game/menu/menu_20E248.c.o(.text)
+        build/src/game/menu/to_small_font.c.o(.text)
         build/src/game/menu/to/to_20E8A0.c.o(.text)
         build/src/game/menu/tk/tk_scene.c.o(.text)
         build/src/game/menu/to/to_210340.c.o(.text)
@@ -279,9 +279,9 @@ SECTIONS
         build/src/game/menu/tk/tk_limit.c.o(.text)
         build/src/game/menu/tk/tk_kaizou.c.o(.text)
         build/src/game/menu/tk/tk_name.c.o(.text)
-        build/src/game/menu/menu_234910.c.o(.text)
+        build/src/game/menu/tk_name_scene.c.o(.text)
         build/src/game/menu/tk/tk_config.c.o(.text)
-        build/src/game/menu/menu_235C38.c.o(.text)
+        build/src/game/menu/tk_yesno.c.o(.text)
         build/src/game/menu/to/to_2362B8.c.o(.text)
         build/src/game/menu/tk/tk_wshop.c.o(.text)
         build/src/game/menu/tk/tk_ishop.c.o(.text)
@@ -294,7 +294,7 @@ SECTIONS
         build/src/game/menu/tk/tk_mes.c.o(.text)
         build/src/game/menu/tk/tk_main.c.o(.text)
         build/src/game/menu/tk/tk_item.c.o(.text)
-        build/src/game/menu/menu_250D00.c.o(.text)
+        build/src/game/menu/tk_help.c.o(.text)
         build/src/game/menu/tk/tk_hdd.c.o(.text)
         build/src/game/sqs/sqs_251178.c.o(.text)
         build/src/game/sqs/decode.c.o(.text)
@@ -1648,8 +1648,8 @@ SECTIONS
         build/build/cut/data.data_00323950.s.o(.data)
         . = 0x3248c0 - 0x300500;
         D_003248C1 = . + 0x1;
-        build/src/game/menu/menu_20E248.c.o(.data.ascii_codes)
-        ASSERT(. == ADDR(.data) + 0x24476, "Wrong size: build/src/game/menu/menu_20E248.c.o(.data.ascii_codes)");
+        build/src/game/menu/to_small_font.c.o(.data.ascii_codes)
+        ASSERT(. == ADDR(.data) + 0x24476, "Wrong size: build/src/game/menu/to_small_font.c.o(.data.ascii_codes)");
         . = 0x324976 - 0x300500;
         build/build/cut/data.data_00324976.s.o(.data)
         . = 0x324978 - 0x300500;
@@ -1932,8 +1932,8 @@ SECTIONS
         build/build/cut/data.data_00325D34.s.o(.data)
         . = 0x325d38 - 0x300500;
         g_TkMenuNameEntryLinkDummy = . + 0x1c;
-        build/src/game/menu/menu_234910.c.o(.data.tk_name_entry)
-        ASSERT(. == ADDR(.data) + 0x25858, "Wrong size: build/src/game/menu/menu_234910.c.o(.data.tk_name_entry)");
+        build/src/game/menu/tk_name_scene.c.o(.data.tk_name_entry)
+        ASSERT(. == ADDR(.data) + 0x25858, "Wrong size: build/src/game/menu/tk_name_scene.c.o(.data.tk_name_entry)");
         . = 0x325d58 - 0x300500;
         build/build/cut/data.data_00325D58.s.o(.data)
         . = 0x325d60 - 0x300500;
@@ -2267,8 +2267,8 @@ SECTIONS
         . = 0x326e20 - 0x300500;
         build/build/cut/data.data_00326E20.s.o(.data)
         . = 0x326e28 - 0x300500;
-        build/src/game/menu/menu_250D00.c.o(.data.tk_help)
-        ASSERT(. == ADDR(.data) + 0x26948, "Wrong size: build/src/game/menu/menu_250D00.c.o(.data.tk_help)");
+        build/src/game/menu/tk_help.c.o(.data.tk_help)
+        ASSERT(. == ADDR(.data) + 0x26948, "Wrong size: build/src/game/menu/tk_help.c.o(.data.tk_help)");
         . = 0x326e48 - 0x300500;
         build/build/cut/data.data_00326E48.s.o(.data)
         . = 0x326e50 - 0x300500;
@@ -3802,9 +3802,9 @@ SECTIONS
         . = 0x56fe48 - 0x568f00;
         build/asm/data/rodata/piece_0056FE48.s.o(.rodata)
         . = 0x56feb0 - 0x568f00;
-        build/src/game/menu/menu_1F4818.c.o(.rodata.cjt0)
+        build/src/game/menu/to_row_plate.c.o(.rodata.cjt0)
         . = 0x56ff20 - 0x568f00;
-        build/src/game/menu/menu_1F4818.c.o(.rodata.cjt1)
+        build/src/game/menu/to_row_plate.c.o(.rodata.cjt1)
         . = 0x56ff90 - 0x568f00;
         build/asm/data/rodata/piece_0056FF90.s.o(.rodata)
         . = 0x5700d0 - 0x568f00;
@@ -3980,9 +3980,9 @@ SECTIONS
         g_TkMenuConfigSeqScene17 = . + 0x8;
         build/src/game/menu/tk/tk_config.c.o(.rodata)
         . = 0x572380 - 0x568f00;
-        build/src/game/menu/menu_235C38.c.o(.rodata.cjt0)
+        build/src/game/menu/tk_yesno.c.o(.rodata.cjt0)
         . = 0x5723a0 - 0x568f00;
-        build/src/game/menu/menu_235C38.c.o(.rodata.cjt1)
+        build/src/game/menu/tk_yesno.c.o(.rodata.cjt1)
         . = 0x5723c0 - 0x568f00;
         build/asm/data/rodata/piece_005723C0.s.o(.rodata)
         . = 0x5723d0 - 0x568f00;

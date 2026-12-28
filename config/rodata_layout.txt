@@ -231,8 +231,8 @@ piece piece_0056FC98 0x56fc98
 jtbl jtbl_0056FD70 game/battle/ms_native_action 0x56fd70
 jtbl jtbl_0056FDE0 game/battle/ms_native_action 0x56fde0
 piece piece_0056FE48 0x56fe48
-jtbl jtbl_0056FEB0 game/menu/menu_1F4818 0x56feb0
-jtbl jtbl_0056FF20 game/menu/menu_1F4818 0x56ff20
+jtbl jtbl_0056FEB0 game/menu/to_row_plate 0x56feb0
+jtbl jtbl_0056FF20 game/menu/to_row_plate 0x56ff20
 piece piece_0056FF90 0x56ff90
 jtbl jtbl_005700D0 game/menu/to/to_2021E8 0x5700d0
 jtbl jtbl_00570160 game/menu/to/to_2021E8 0x570160
@@ -318,8 +318,8 @@ jtbl jtbl_005721F0 game/menu/tk/tk_name 0x5721f0
 piece piece_00572210 0x572210
 jtbl jtbl_00572340 game/menu/tk/tk_config 0x572340
 piece piece_00572370 0x572370
-jtbl jtbl_00572380 game/menu/menu_235C38 0x572380
-jtbl jtbl_005723A0 game/menu/menu_235C38 0x5723a0
+jtbl jtbl_00572380 game/menu/tk_yesno 0x572380
+jtbl jtbl_005723A0 game/menu/tk_yesno 0x5723a0
 piece piece_005723C0 0x5723c0
 jtbl jtbl_005723D0 game/menu/to/to_2362B8 0x5723d0
 piece piece_00572420 0x572420
