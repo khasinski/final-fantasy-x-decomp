@@ -2151,6 +2151,12 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x1f4106, "Wrong size: build/src/game/op/op_2CEFF0.c.o(.data.op_tim2_formats)");
         . = 0x4f4606 - 0x300500;
         build/build/cut/data.data_004F4606.s.o(.data)
+        . = 0x4f4610 - 0x300500;
+        D_004F8000 = . + 0x39f0;
+        build/src/game/op/opf_2B0FC0.c.o(.data.op_sine)
+        ASSERT(. == ADDR(.data) + 0x1f8110, "Wrong size: build/src/game/op/opf_2B0FC0.c.o(.data.op_sine)");
+        . = 0x4f8610 - 0x300500;
+        build/build/cut/data.data_004F8610.s.o(.data)
         . = 0x54b780 - 0x300500;
         build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_pos)
         ASSERT(. == ADDR(.data) + 0x24b290, "Wrong size: build/src/game/op/opu/opu_29A8A8.c.o(.data.op_debug_pos)");

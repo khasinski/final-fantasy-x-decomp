@@ -26,7 +26,14 @@ u16 *opf_normal(ScriptThread *thread, u16 *pc)
     return ret;
 }
 
+#if defined(__R5900__) && !defined(FFX_PARTIAL_EE)
+/* Effect scripts wrap their 12-bit angle once per revolution. */
+float eff_sin_t[4096] PAL_DATA("op_sine") = {
+#include "../../../build/pal_sine_effect.inc"
+};
+#else
 extern float eff_sin_t[];
+#endif
 void op_rt_m(void *dst, void *m, void *rot, void *pos);
 void op_apply_m_w1(void *dst, void *m, void *src);
 
