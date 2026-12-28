@@ -21,6 +21,7 @@ game/menu/tk/tk_22CE70	.data.tk_summon	0x325a18	0x20	g_TkMenuSummonLinkDummy=0x1
 game/menu/tk/tk_22FB30	.data.tk_limit	0x325a78	0x20	g_TkMenuLimitLinkDummy=0x1c
 game/menu/tk/tk_2315E8	.data.tk_kaizou	0x325aa0	0x20	g_TkMenuKaizouLinkDummy=0x1c
 game/menu/menu_234910	.data.tk_name_entry	0x325d38	0x20	g_TkMenuNameEntryLinkDummy=0x1c
+game/menu/tk/tk_234A30	.data.tk_config	0x326008	0x20	g_TkMenuConfigLinkDummy=0x1c
 game/sqs/decode	.data.atel13	0x327058	0x10
 game/sqs/decode	.data.sa_decode	0x327070	0xc
 game/op/opus_294CD8	.data	0x373118	0x430

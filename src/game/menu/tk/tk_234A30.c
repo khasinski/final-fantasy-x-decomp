@@ -605,3 +605,14 @@ void MenuConfig_StopScenes(void) {
 
 void MenuConfig_RemoveNop(void) {
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuConfigProcs __attribute__((section(".data.tk_config"))) = {
+    .update = (int (*)())TkMenuCtrlConfig,
+    .draw = (int (*)())MenuConfig_Draw,
+    .onRegister = (void (*)(V5Proc *, int))MenuConfig_SelectRowList,
+    .activate = (void (*)(V5Proc *, int))MenuConfig_Open,
+    .sleep = (void (*)(V5Proc *))MenuConfig_StopScenes,
+    .remove = (void (*)(V5Proc *))MenuConfig_RemoveNop,
+};
+#endif
