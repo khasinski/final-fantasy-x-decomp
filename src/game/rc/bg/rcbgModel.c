@@ -127,3 +127,17 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
     ds->p20 = g_RcbgScreenWorldMatrix;
     ds->p30 = g_RcbgViewWorldMatrix;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Bytes per primitive after each RcModelPartHdr in rcbgModelCreate. */
+u8 g_rcbgPrimSizeTable[8] PAL_DATA("rcbg_prim_sizes") = {
+    [OMD_G3]   = sizeof(OmdG3),
+    [OMD_G3L]  = sizeof(OmdG3L),
+    [OMD_GT3]  = sizeof(OmdGT3),
+    [OMD_GT3L] = sizeof(OmdGT3L),
+    [OMD_G4]   = sizeof(OmdG4),
+    [OMD_G4L]  = sizeof(OmdG4L),
+    [OMD_GT4]  = sizeof(OmdGT4),
+    [OMD_GT4L] = sizeof(OmdGT4L),
+};
+#endif

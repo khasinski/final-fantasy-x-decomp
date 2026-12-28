@@ -27,6 +27,7 @@ game/rc/bg/rcbgDebug	.data.rcbg_axis_x	0x313640	0x30
 game/rc/bg/rcbgDebug	.data.rcbg_axis_y	0x313670	0x30
 game/rc/bg/rcbgDebug	.data.rcbg_axis_z	0x3136a0	0x30
 game/rc/bg/rcbgMain	.data.rcbg_chunk_tags	0x3136d8	0x38
+game/rc/bg/rcbgModel	.data.rcbg_prim_sizes	0x313710	0x8
 game/rc/bg/rcbgFP	.data.map097	0x313990	0x240
 game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
 game/battle/ms_1A56F8	.data.ms_screen_width	0x314250	0x4
