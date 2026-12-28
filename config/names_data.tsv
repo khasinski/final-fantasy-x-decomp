@@ -554,11 +554,11 @@ D_003238E6	g_TOMenuPadRepeat	ps2	agent-descr	high	returned by TOMenuGetControlPa
 D_003238E8	g_TOMenuPadHold2	ps2	agent-descr	high	returned by TOMenuGetControlPad2
 D_003238EA	g_TOMenuPadTrigger2	ps2	agent-descr	high	returned by TOMenuGetControlPadTrg2
 D_003238EC	g_TOMenuPadRepeat2	ps2	agent-descr	high	returned by TOMenuGetControlPadRep2
-D_00323910	g_TONameSeparatorMacro	ps2	agent-review	high	Message bytes 0x12 0x50 0 written at init (to_209460.c:191-193): macro 0x12 index 0x50 = row 0 of g_TOChangeMacroTablePtr (TOGetChangeMacroAddress, to_204080.c). Its width and word count are added between the speaker name prefix and the text, and it is drawn at the first line break when creditName == 1 and prefixWords > 0 (to_2021E8.c:628,736,850,924-947; to_204080.c:626-644).
+D_00323910	g_TONameSeparatorMacro	ps2	agent-review	high	Message bytes 0x12 0x50 0 written at init (meswin_main.c:191-193): macro 0x12 index 0x50 = row 0 of g_TOChangeMacroTablePtr (TOGetChangeMacroAddress, mes.c). Its width and word count are added between the speaker name prefix and the text, and it is drawn at the first line break when creditName == 1 and prefixWords > 0 (mes_draw.c:628,736,850,924-947; mes.c:626-644).
 D_00323918	g_TOTextItem	ps2	agent-descr	high	TextItem work (box, colour, style) zeroed and filled by every MesFontL/FontS text builder
 D_00323930	g_TOGlyphInfo	ps2	agent-descr	high	R4CharInfo glyph record zeroed then filled per character by the text builders
 D_00323950	g_TOMenuOpenFlag	ps2	agent-descr	high	1 in TOMenuOpen, 0 in TOMenuInit, tested in TOGetFontInfo
-D_00323954	g_TkMenuTutoActive	ps2	agent-review	high	1 while the menu tutorial runs: set by the activate slot MenuTuto_SetChoice and cleared by the remove slot MenuTuto_ClearChosen of the tutorial menu record at 0x326300 (tk_tuto.c:154,162), cleared in TOMenuInit (to_21FDD8.c:12). TOSetMessageAuto then uses the primary text also as the English alternate (to_204080.c:561).
+D_00323954	g_TkMenuTutoActive	ps2	agent-review	high	1 while the menu tutorial runs: set by the activate slot MenuTuto_SetChoice and cleared by the remove slot MenuTuto_ClearChosen of the tutorial menu record at 0x326300 (tk_tuto.c:154,162), cleared in TOMenuInit (to_menu.c:12). TOSetMessageAuto then uses the primary text also as the English alternate (mes.c:561).
 D_00323958	g_TODebugPrintFlag	ps2	agent-review	high	nonzero draws TOMkpPadButtonState and prints Daps state text; nothing is skipped
 D_00323960	g_TOSjisConvTable	ps2	agent-review	high	func_00208458 copies 2 bytes per char from it to build the SJIS save title; not widths (those come from TOGetFontWidthTblAdrs)
 D_00324140	g_TOChangeMacroBuf	ps2	agent-descr	high	file 6 read here, pointed to by D_003241C0 macro table
@@ -731,7 +731,7 @@ D_0032498E	g_TOBtlCtbScrollTarget	ps2	agent-review	high	swapped pair: jumps by 2
 D_00324990	g_TOBtlCtbTopIndex	ps2	agent-descr	high	s8 index decremented/bounded 0..8 in CtbWindow
 D_003249A0	g_TOBtlWindowActive	ps2	agent-descr	high	1 in TOInitBtlWindow, 0 in Clear, gates TODrawBtlWindow
 D_003249A4	g_TOBtlTwoSelectMode	ps2	agent-review	high	0x100 for cmd 0x311E (two items, one target), 0x10000 for 0x3029 (two commands); 0 = normal
-D_003249AA	g_TOBtlStatusWinDisp	ps2	agent-review	high	set to 1 in TOInitBtlWindow (to_214650.c:65), set by TOBtlSetStatusWinDisp (:473); TODrawBtlWindow draws the status window only when it is 1 (:159). Not a key mode.
+D_003249AA	g_TOBtlStatusWinDisp	ps2	agent-review	high	set to 1 in TOInitBtlWindow (to_btl_menu.c:65), set by TOBtlSetStatusWinDisp (:473); TODrawBtlWindow draws the status window only when it is 1 (:159). Not a key mode.
 D_003249AB	g_TOBtlHelpWinOpenFlag	ps2	agent-review	high	1 in TOBtlOpenHelpWin, 0 in Close/Clear; TOBtlDrawHelpWin draws when 1
 D_003249AC	g_TOBtlInfoWinOpen	ps2	agent-descr	high	toggled in TOBtlCtrlInfoWin, gates draw
 D_003249AD	g_TOBtlInfoWinMesOpen	ps2	agent-descr	high	toggled in TOBtlCtrlInfoWinMes
@@ -3430,14 +3430,14 @@ D_00667600	g_TOMacroTextBuf	ps2	agent-descr	high	int-to-message output buffer in
 D_00667620	g_TONumberFmtBuf	ps2	agent-descr	high	output buffer of the formatted number with group marks
 D_00667640	g_TOMsgWindowBufA	ps2	agent-descr	high	g_TOMsgWindows[i] pointers
 D_00667EC0	g_TOMsgWindowBufB	ps2	agent-descr	high	g_TOMsgWindows[i] pointers
-D_00668740	g_TOMsgWindows	ps2	agent-review	high	Table of 8 TOMsgWindow pointers: TOSetExeMessageArea points it at g_TOMsgWindowBufA or g_TOMsgWindowBufB (to_204080.c:71,81), _TOGetMessageStructAdrs returns an entry, all TO*Message functions index it with the message id. Sibling of g_TOMsgSelects and g_TOWindows; not a frame counter as the hint says.
+D_00668740	g_TOMsgWindows	ps2	agent-review	high	Table of 8 TOMsgWindow pointers: TOSetExeMessageArea points it at g_TOMsgWindowBufA or g_TOMsgWindowBufB (mes.c:71,81), _TOGetMessageStructAdrs returns an entry, all TO*Message functions index it with the message id. Sibling of g_TOMsgSelects and g_TOWindows; not a frame counter as the hint says.
 D_00668760	g_TOMsgSelectBufA	ps2	agent-descr	high	g_TOMsgSelects[i] pointers
 D_00668FEA	g_TOMsgSelectBufA7Cursor	ps2	agent-review	high	g_TOMsgSelectBufA[7].cursor (0x668760+7*0x138+2)
 D_00669120	g_TOMsgSelectBufB	ps2	agent-descr	high	g_TOMsgSelects[i] pointers
 D_00669AE0	g_TOMsgSelects	ps2	agent-descr	high	pointer table of select/input records (PC 0x1868a90)
 D_00669B00	g_TOMacroCmdBufA	ps2	agent-descr	high	g_TOMacroCmds[i][j] pointers
 D_0066A300	g_TOMacroCmdBufB	ps2	agent-descr	high	g_TOMacroCmds[i][j] pointers
-D_0066AB00	g_TOMacroCmds	ps2	agent-review	high	Pointers to MenuMacroArg, [message id][32]: TOSetExeMessageArea points them at g_TOMacroCmdBufA or g_TOMacroCmdBufB (to_204080.c:76,86); TOInitMacroCmd, TOSetMacroCommand* and TOGetChangeMacroAddress use baseType/type/value per macro slot.
+D_0066AB00	g_TOMacroCmds	ps2	agent-review	high	Pointers to MenuMacroArg, [message id][32]: TOSetExeMessageArea points them at g_TOMacroCmdBufA or g_TOMacroCmdBufB (mes.c:76,86); TOInitMacroCmd, TOSetMacroCommand* and TOGetChangeMacroAddress use baseType/type/value per macro slot.
 D_0066AF00	g_TOMacroDic	ps2	agent-descr	high	macro dictionary section tables (normal and swapped language)
 D_0066AF40	g_TOMacroDicFile	ps2	agent-review	high	last macro dictionary file read in MacroDic_Load, offsets relocated against it
 D_0066AF48	g_TOWindowBufA	ps2	agent-descr	high	g_TOWindows[i] pointers
@@ -3464,7 +3464,7 @@ D_0068EEDC	g_TOExeMessageWindowArea	ps2	agent-review	high	area set by TOSetExeMe
 D_0068EEE0	g_TOMessageWindowMode	ps2	agent-descr	high	set by func_0020B6F0, read by TOGetMessageWindowMode
 D_0068EEE8	g_TOMessageWindowBufA	ps2	agent-review	high	R4Ptrs[8] bank selected for area 0 in TOSetExeMessageWindowArea
 D_0068EFC8	g_TOMessageWindowBufB	ps2	agent-review	high	R4Ptrs[8] bank selected for nonzero area in TOSetExeMessageWindowArea
-D_0068F0A8	g_TOMessageWindows	ps2	agent-review	high	Table of 8 pointers to the message window records: TOSetExeMessageWindowArea points it at g_TOMessageWindowBufA or g_TOMessageWindowBufB (to_209460.c:512,516); each record joins window slot, TOMsgWindow and MessageInput (TOInitMessageWindow, :572-586) with priority and focus (:881,:927). Not font info as the hint says.
+D_0068F0A8	g_TOMessageWindows	ps2	agent-review	high	Table of 8 pointers to the message window records: TOSetExeMessageWindowArea points it at g_TOMessageWindowBufA or g_TOMessageWindowBufB (meswin_main.c:512,516); each record joins window slot, TOMsgWindow and MessageInput (TOInitMessageWindow, :572-586) with priority and focus (:881,:927). Not font info as the hint says.
 D_0068F0D0	g_TOGsCopyPacket	ps2	agent-descr	high	GIF packet buffer for GS local copy and TOTransImageHL
 D_0068F190	g_TOLang	ps2	agent-descr	high	current language id set by TOInitLanguage, read by TOGetFFXLang
 D_0068F194	g_TOLangSwapFlag	ps2	agent-descr	high	swap flag returned by TOGetFFXLangSwapFlag
@@ -3486,7 +3486,7 @@ D_00690262	g_TODapsPosY	ps2	agent-descr	high	daps locate y in TODapsMakePkt
 D_00690268	g_TkMenuSceneBankTable	ps2	agent-descr	high	Get/SetSceneDataAdrs table of 8
 D_00690288	g_TkMenuSceneOffsetX	ps2	agent-review	high	scene x set in TkMenuExecScene, pair of g_TkMenuSceneOffsetY
 D_0069028C	g_TkMenuSceneOffsetY	ps2	agent-descr	high	added to y in KeyLerp, set from e->y
-D_00690298	g_TOBtlMainWinFirstOpen	ps2	agent-review	high	TOBtlInitAnm (called when a character becomes active, to_214650.c:216) sets 1; while 1, TOBtlSetCallback gives window kind 0 the TOOpenBtlLimitBreak opening (to_210340.c:34); the first TOWaitBtlWinMain plays click 2 and clears it (:274-276). Not a gil value.
+D_00690298	g_TOBtlMainWinFirstOpen	ps2	agent-review	high	TOBtlInitAnm (called when a character becomes active, to_btl_menu.c:216) sets 1; while 1, TOBtlSetCallback gives window kind 0 the TOOpenBtlLimitBreak opening (to_btl_command.c:34); the first TOWaitBtlWinMain plays click 2 and clears it (:274-276). Not a gil value.
 D_006902A0	g_TOBtlGilInputBox	ps2	agent-descr	high	number box for gil input
 D_006902BC	g_TOBtlCtbWindowVisibleMask	ps2	agent-descr	high	bitmask tested per entry id in draw
 D_006902C0	g_TOBtlCtbWindowPtrs	ps2	agent-descr	high	pointer array into entry pool
@@ -4318,8 +4318,8 @@ D_00580E40	g_TkCtrlStepDone	ps2	agent-review	high	TkCtrl clears it directly befo
 D_00580E66	g_TkVU1ChainRequest	ps2	agent-review	high	Byte of TkSetVU1ChainRequest / TkGetVU1ChainRequest (tklib.c:121-129); TkSendVU1ChainIfRequested sends the chain on VU1 when it is set and then clears it (:495-506).
 D_00580E6C	g_TkCycleCounter	ps2	agent-review	high	Counter that goes up by 0x14 to 0x14C and then back to 0 (tklib.c:680-688), reset by func_00125510 from TkInitWork (:677, 705). All uses are in these two functions; what it drove is unknown and not claimed.
 D_00580E70	g_TkCycleStepCount	ps2	agent-review	high	Incremented once per call of func_00125520, the function that steps the cycle counter (tklib.c:682), cleared in TkInitWork (:706). No other use; the name states only this.
-D_00692C00	g_TOMenuQueueA	ps2	agent-review	high	four-entry queue (count, h[4], w[4]) filled only by TOMenuQueuePushA (to_21FDD8.c:313-318), count reset in TOMenuInit (:14); nothing reads the entries
-D_00692C20	g_TOMenuQueueB	ps2	agent-review	high	second queue of the same form, filled only by TOMenuQueuePushB (to_21FDD8.c:324-329), count reset in TOMenuInit (:15)
+D_00692C00	g_TOMenuQueueA	ps2	agent-review	high	four-entry queue (count, h[4], w[4]) filled only by TOMenuQueuePushA (to_menu.c:313-318), count reset in TOMenuInit (:14); nothing reads the entries
+D_00692C20	g_TOMenuQueueB	ps2	agent-review	high	second queue of the same form, filled only by TOMenuQueuePushB (to_menu.c:324-329), count reset in TOMenuInit (:15)
 D_006F2D10	g_GsEnvZbufEntry	ps2	agent-review	high	Symbol of the main program inside g_GsEnvInitPacket (0x006F2CE0) at +0x30 = member zbuf (gs_env.h), here its data half, copied to the draw context (ovl_09470_4bb0.c:220). Same symbol and name as L043-028 (accepted); form of g_GsEnvFrameEntry (+0x20).
 D_006F2E50	g_OpInitOneVec	ps2	agent-review	high	float[4] set to (1, 1, 1, 1) in ops_init_draw_work (op_2B1E08.c:79-82), the only reference in the main ELF. The name states only its value, like g_OpInitUnitMatrices and g_OpInitDrawColor, which the same function sets.
 D_00703E24	g_OpusOverlayOef2Hdr	ps2	agent-review	high	Resident 0x00703E24 = field ovl (+4) of g_OpusHandlePool (0x00703E20): the OEF2 header of the loaded overlay, set in func_01B00E60_09044.inc.c; here chunk 8 is searched for a particle config (init_e.c:13-18). v6_runtime0.inc.c reads the same as g_OpusHandlePool.ovl. Form as its neighbour g_OpEtEncountOef2Hdr (0x00703E28).

@@ -210,36 +210,36 @@ game/battle/ms_limit	.data.btl_tidus_limit_needs	0x320070	0x10
 game/battle/ms_limit	.data.btl_reel_commands	0x320080	0x22
 game/battle/ms_native	.data.atel7	0x3200a8	0x1270
 game/battle/ms_native_effect_wait	.data.atel9	0x321318	0x10
-game/menu/to/to_1EF910	.data.screen_w	0x323638	0x2
-game/menu/to/to_1EF910	.data.screen_h	0x32363a	0x2
-game/menu/to/to_1EF910	.data.packet_enable	0x32363c	0x4
-game/menu/to/to_2021E8	.data.messages	0x323648	0x90
-game/menu/to/to_207648	.data.decimal_weights	0x3236e0	0x24
-game/menu/to/to_204080	.data.macro_fallback	0x323708	0x4
-game/menu/to/to_208448	.data.windows	0x323710	0x138
-game/menu/to/to_209460	.data.message_frame	0x323848	0x60
-game/menu/to/to_209460	.data.swap_lang	0x3238ac	0x4
-game/menu/to/to_209460	.data.swap_menu_lang	0x3238c0	0x4
-game/menu/to/to_20C188	.data.menu_pad	0x3238d0	0x40	D_003238D0=0x0	g_TOMenuPadHold=0x12	g_TOMenuPadTrigger=0x14	g_TOMenuPadRepeat=0x16	g_TOMenuPadHold2=0x18	g_TOMenuPadTrigger2=0x1a	g_TOMenuPadRepeat2=0x1c
-game/menu/to/to_209460	.data.menu_name_sep	0x323910	0x3	D_00323910=0x0
-game/menu/to/to_207F50	.data.menu_text_item	0x323918	0x14
-game/menu/to/to_207F50	.data.menu_glyph	0x323930	0x20
+game/menu/to/to_packet	.data.screen_w	0x323638	0x2
+game/menu/to/to_packet	.data.screen_h	0x32363a	0x2
+game/menu/to/to_packet	.data.packet_enable	0x32363c	0x4
+game/menu/to/mes_draw	.data.messages	0x323648	0x90
+game/menu/to/mes_input	.data.decimal_weights	0x3236e0	0x24
+game/menu/to/mes	.data.macro_fallback	0x323708	0x4
+game/menu/to/meswin_frame	.data.windows	0x323710	0x138
+game/menu/to/meswin_main	.data.message_frame	0x323848	0x60
+game/menu/to/meswin_main	.data.swap_lang	0x3238ac	0x4
+game/menu/to/meswin_main	.data.swap_menu_lang	0x3238c0	0x4
+game/menu/to/meswin_tex	.data.menu_pad	0x3238d0	0x40	D_003238D0=0x0	g_TOMenuPadHold=0x12	g_TOMenuPadTrigger=0x14	g_TOMenuPadRepeat=0x16	g_TOMenuPadHold2=0x18	g_TOMenuPadTrigger2=0x1a	g_TOMenuPadRepeat2=0x1c
+game/menu/to/meswin_main	.data.menu_name_sep	0x323910	0x3	D_00323910=0x0
+game/menu/to/mes_plain	.data.menu_text_item	0x323918	0x14
+game/menu/to/mes_plain	.data.menu_glyph	0x323930	0x20
 game/menu/to_small_font	.data.ascii_codes	0x3248c0	0xb6	D_003248C1=1
 game/menu/tk/tk_scene	.data.track_lengths	0x324978	0xb
-game/menu/to/to_214650	.data.btl_window_active	0x3249a0	0x4
-game/menu/to/to_214650	.data.btl_two_select	0x3249a4	0x4
-game/menu/to/to_214650	.data.btl_status_visible	0x3249aa	0x1	D_003249AA=0
-game/menu/to/to_214650	.data.btl_windows	0x3249c0	0x660
-game/menu/to/to_214650	.data.btl_depth	0x325020	0x1
-game/menu/to/to_214650	.data.btl_min_width	0x325022	0x2
-game/menu/to/to_214650	.data.btl_target	0x325030	0x134	g_TOBtlTargetSelectedMask=0xa8	D_003250E0=0xb0	D_00325134=0x104
-game/menu/to/to_214650	.data.btl_target_saved	0x325170	0x134
-game/menu/to/to_214650	.data.btl_active_chr	0x3252a4	0x2
-game/menu/to/to_214650	.data.btl_pending	0x3252a8	0x48
-game/menu/to/to_214650	.data.btl_gil_amount	0x325670	0x4
-game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
-game/menu/to/to_2207E8	.data.help_ext_arg	0x3257a0	0x4
-game/menu/to/to_224430	.data.tk_world_map	0x3257b8	0x20
+game/menu/to/to_btl_menu	.data.btl_window_active	0x3249a0	0x4
+game/menu/to/to_btl_menu	.data.btl_two_select	0x3249a4	0x4
+game/menu/to/to_btl_menu	.data.btl_status_visible	0x3249aa	0x1	D_003249AA=0
+game/menu/to/to_btl_menu	.data.btl_windows	0x3249c0	0x660
+game/menu/to/to_btl_menu	.data.btl_depth	0x325020	0x1
+game/menu/to/to_btl_menu	.data.btl_min_width	0x325022	0x2
+game/menu/to/to_btl_menu	.data.btl_target	0x325030	0x134	g_TOBtlTargetSelectedMask=0xa8	D_003250E0=0xb0	D_00325134=0x104
+game/menu/to/to_btl_menu	.data.btl_target_saved	0x325170	0x134
+game/menu/to/to_btl_menu	.data.btl_active_chr	0x3252a4	0x2
+game/menu/to/to_btl_menu	.data.btl_pending	0x3252a8	0x48
+game/menu/to/to_btl_menu	.data.btl_gil_amount	0x325670	0x4
+game/menu/to/to_menu	.data.menu_draw	0x325678	0x1c
+game/menu/to/to_menu_data	.data.help_ext_arg	0x3257a0	0x4
+game/menu/to/to_world_map	.data.tk_world_map	0x3257b8	0x20
 game/menu/tk/tk_mn2	.data.font_shade_red	0x3257e8	0x8
 game/menu/tk/tk_mn2	.data.font_shade_green	0x3257f0	0x8
 game/menu/tk/tk_mn2	.data.font_shade_blue	0x3257f8	0x8

@@ -20,7 +20,7 @@ class SourceTest(unittest.TestCase):
             assemble_strings({}, {"table": "0x1000"}, Path("."), {"table": ["missing"]})
 
     def test_early_menu_delay_slot_option(self):
-        unit = "game/menu/to/to_21FDD8"
+        unit = "game/menu/to/to_menu"
         for key in ("jp", "sep28", "opm", "eudemo", "eubeta"):
             self.assertEqual(unit_flags(key, unit)[-2:], ["-Btools/cc/ee-as-delay/", "-Wa,-mips4"])
         for key in ("oct26", "usa", "jp-intl", "intl", "pal"):

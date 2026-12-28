@@ -234,45 +234,45 @@ piece piece_0056FE48 0x56fe48
 jtbl jtbl_0056FEB0 game/menu/to_row_plate 0x56feb0
 jtbl jtbl_0056FF20 game/menu/to_row_plate 0x56ff20
 piece piece_0056FF90 0x56ff90
-jtbl jtbl_005700D0 game/menu/to/to_2021E8 0x5700d0
-jtbl jtbl_00570160 game/menu/to/to_2021E8 0x570160
-jtbl jtbl_00570220 game/menu/to/to_2021E8 0x570220
-jtbl jtbl_00570250 game/menu/to/to_2021E8 0x570250
-jtbl jtbl_00570280 game/menu/to/to_2021E8 0x570280
+jtbl jtbl_005700D0 game/menu/to/mes_draw 0x5700d0
+jtbl jtbl_00570160 game/menu/to/mes_draw 0x570160
+jtbl jtbl_00570220 game/menu/to/mes_draw 0x570220
+jtbl jtbl_00570250 game/menu/to/mes_draw 0x570250
+jtbl jtbl_00570280 game/menu/to/mes_draw 0x570280
 piece piece_005702D0 0x5702d0
-jtbl jtbl_005702F0 game/menu/to/to_204080 0x5702f0
+jtbl jtbl_005702F0 game/menu/to/mes 0x5702f0
 piece piece_00570340 0x570340
-jtbl jtbl_00570840 game/menu/to/to_209460 0x570840
-jtbl jtbl_00570860 game/menu/to/to_209460 0x570860
-jtbl jtbl_00570880 game/menu/to/to_209460 0x570880
+jtbl jtbl_00570840 game/menu/to/meswin_main 0x570840
+jtbl jtbl_00570860 game/menu/to/meswin_main 0x570860
+jtbl jtbl_00570880 game/menu/to/meswin_main 0x570880
 piece piece_005708A0 0x5708a0
-jtbl jtbl_005708C0 game/menu/to/to_209460 0x5708c0
-jtbl jtbl_00570940 game/menu/to/to_209460 0x570940
-jtbl jtbl_00570960 game/menu/to/to_20C188 0x570960
-jtbl jtbl_00570980 game/menu/to/to_20C188 0x570980
+jtbl jtbl_005708C0 game/menu/to/meswin_main 0x5708c0
+jtbl jtbl_00570940 game/menu/to/meswin_main 0x570940
+jtbl jtbl_00570960 game/menu/to/meswin_tex 0x570960
+jtbl jtbl_00570980 game/menu/to/meswin_tex 0x570980
 piece piece_00570A38 0x570a38
 jtbl jtbl_00570A80 game/menu/tk/tk_scene 0x570a80
 jtbl jtbl_00570AA0 game/menu/tk/tk_scene 0x570aa0
-jtbl jtbl_00570AD0 game/menu/to/to_210340 0x570ad0
-jtbl jtbl_00570B30 game/menu/to/to_210340 0x570b30
+jtbl jtbl_00570AD0 game/menu/to/to_btl_command 0x570ad0
+jtbl jtbl_00570B30 game/menu/to/to_btl_command 0x570b30
 piece piece_00570B90 0x570b90
-jtbl jtbl_00570C50 game/menu/to/to_210340 0x570c50
+jtbl jtbl_00570C50 game/menu/to/to_btl_command 0x570c50
 piece piece_00570C90 0x570c90
-jtbl jtbl_00570D30 game/menu/to/to_214650 0x570d30
-jtbl jtbl_00570D50 game/menu/to/to_214650 0x570d50
-jtbl jtbl_00570D90 game/menu/to/to_214650 0x570d90
+jtbl jtbl_00570D30 game/menu/to/to_btl_menu 0x570d30
+jtbl jtbl_00570D50 game/menu/to/to_btl_menu 0x570d50
+jtbl jtbl_00570D90 game/menu/to/to_btl_menu 0x570d90
 piece piece_00570DD8 0x570dd8
-jtbl jtbl_00570F20 game/menu/to/to_218A78 0x570f20
-jtbl jtbl_00570F50 game/menu/to/to_218A78 0x570f50
+jtbl jtbl_00570F20 game/menu/to/to_btl_hud 0x570f20
+jtbl jtbl_00570F50 game/menu/to/to_btl_hud 0x570f50
 piece piece_00570F78 0x570f78
-jtbl jtbl_00570FB0 game/menu/to/to_218A78 0x570fb0
-jtbl jtbl_00570FE0 game/menu/to/to_218A78 0x570fe0
+jtbl jtbl_00570FB0 game/menu/to/to_btl_hud 0x570fb0
+jtbl jtbl_00570FE0 game/menu/to/to_btl_hud 0x570fe0
 piece piece_00571010 0x571010
-jtbl jtbl_00571030 game/menu/to/to_218A78 0x571030
-jtbl jtbl_00571060 game/menu/to/to_218A78 0x571060
+jtbl jtbl_00571030 game/menu/to/to_btl_hud 0x571030
+jtbl jtbl_00571060 game/menu/to/to_btl_hud 0x571060
 piece piece_00571090 0x571090
-jtbl jtbl_005710E0 game/menu/to/to_218A78 0x5710e0
-jtbl jtbl_00571110 game/menu/to/to_218A78 0x571110
+jtbl jtbl_005710E0 game/menu/to/to_btl_hud 0x5710e0
+jtbl jtbl_00571110 game/menu/to/to_btl_hud 0x571110
 piece piece_00571138 0x571138
 piece piece_00571168 0x571168
 piece piece_00571178 0x571178
@@ -283,7 +283,7 @@ piece piece_00571280 0x571280
 jtbl jtbl_00571290 game/menu/tk/tk_result 0x571290
 jtbl jtbl_005712B0 game/menu/tk/tk_result 0x5712b0
 piece piece_005712C8 0x5712c8
-jtbl jtbl_005712F0 game/menu/to/to_224430 0x5712f0
+jtbl jtbl_005712F0 game/menu/to/to_world_map 0x5712f0
 jtbl jtbl_00571320 game/menu/tk/tk_mn2 0x571320
 piece piece_00571378 0x571378
 jtbl jtbl_00571420 game/menu/tk/tk_shop 0x571420
@@ -321,7 +321,7 @@ piece piece_00572370 0x572370
 jtbl jtbl_00572380 game/menu/tk_yesno 0x572380
 jtbl jtbl_005723A0 game/menu/tk_yesno 0x5723a0
 piece piece_005723C0 0x5723c0
-jtbl jtbl_005723D0 game/menu/to/to_2362B8 0x5723d0
+jtbl jtbl_005723D0 game/menu/to/to_subcmd 0x5723d0
 piece piece_00572420 0x572420
 jtbl jtbl_005725C0 game/menu/tk/tk_wshop 0x5725c0
 jtbl jtbl_005725E0 game/menu/tk/tk_wshop 0x5725e0

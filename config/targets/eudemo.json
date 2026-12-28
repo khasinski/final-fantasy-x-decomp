@@ -740,7 +740,7 @@
       "start": "0x1fe4a8",
       "size": "0xa84"
     },
-    "game/menu/to/to_20E8A0": {
+    "game/menu/to/to_daps": {
       "start": "0x209d20",
       "size": "0x3f0"
     },
@@ -752,11 +752,11 @@
         "0x54eac0"
       ]
     },
-    "game/menu/to/to_21F9A8": {
+    "game/menu/to/to_btl_cursor": {
       "start": "0x21a428",
       "size": "0x42c"
     },
-    "game/menu/to/to_2207E8": {
+    "game/menu/to/to_menu_data": {
       "start": "0x21b228",
       "size": "0x744"
     },
@@ -1752,11 +1752,11 @@
         "0x54cbd0"
       ]
     },
-    "game/menu/to/to_207648": {
+    "game/menu/to/mes_input": {
       "start": "0x203a48",
       "size": "0x8e8"
     },
-    "game/menu/to/to_210340": {
+    "game/menu/to/to_btl_command": {
       "start": "0x20b7c0",
       "size": "0x2b40",
       "jump_tables": [
@@ -1765,7 +1765,7 @@
         "0x54ec70"
       ]
     },
-    "game/menu/to/to_214650": {
+    "game/menu/to/to_btl_menu": {
       "start": "0x20faa0",
       "size": "0x2930",
       "jump_tables": [
@@ -1774,7 +1774,7 @@
         "0x54edb0"
       ]
     },
-    "game/menu/to/to_2180A0": {
+    "game/menu/to/to_btl_help": {
       "start": "0x213438",
       "size": "0x9c0"
     },
@@ -1864,11 +1864,11 @@
         "0x54ca90"
       ]
     },
-    "game/menu/to/to_1F5060": {
+    "game/menu/to/to_text_packet": {
       "start": "0x1f2128",
       "size": "0x33b4"
     },
-    "game/menu/to/to_207F50": {
+    "game/menu/to/mes_plain": {
       "start": "0x204330",
       "size": "0x4f8"
     },
@@ -1885,19 +1885,19 @@
       "lit4": "0x55b30c",
       "rodata": "0x547d98"
     },
-    "game/menu/to/to_1FA0E8": {
+    "game/menu/to/to_shape": {
       "start": "0x1f6ef8",
       "size": "0x631c"
     },
-    "game/menu/to/to_203FC0": {
+    "game/menu/to/mes_time": {
       "start": "0x200b40",
       "size": "0xc4"
     },
-    "game/menu/to/to_20DFC8": {
+    "game/menu/to/to_seq_param": {
       "start": "0x209490",
       "size": "0x22c"
     },
-    "game/menu/to/to_212EA8": {
+    "game/menu/to/to_btl_ctb": {
       "start": "0x20e300",
       "size": "0x179c"
     },
@@ -1944,7 +1944,7 @@
         "0x54f410"
       ]
     },
-    "game/menu/to/to_2362B8": {
+    "game/menu/to/to_subcmd": {
       "start": "0x230650",
       "size": "0x1588",
       "jump_tables": [
@@ -2034,7 +2034,7 @@
         "0x54df40"
       ]
     },
-    "game/menu/to/to_218A78": {
+    "game/menu/to/to_btl_hud": {
       "start": "0x213df8",
       "size": "0x44f4",
       "jump_tables": [
@@ -2048,7 +2048,7 @@
         "0x54f130"
       ]
     },
-    "game/menu/to/to_21D048": {
+    "game/menu/to/to_btl_target": {
       "start": "0x2182f0",
       "size": "0x2134"
     },
@@ -2071,11 +2071,11 @@
         "0x54c980"
       ]
     },
-    "game/menu/to/to_1F1EB8": {
+    "game/menu/to/to_prim": {
       "start": "0x1ef1e8",
       "size": "0x1368"
     },
-    "game/menu/to/to_21FDD8": {
+    "game/menu/to/to_menu": {
       "start": "0x21a858",
       "size": "0x9d0"
     },
@@ -2213,7 +2213,7 @@
       "start": "0x1db178",
       "size": "0x1a90"
     },
-    "game/menu/to/to_224430": {
+    "game/menu/to/to_world_map": {
       "start": "0x21ee38",
       "size": "0x4f8",
       "jump_tables": [
@@ -2305,7 +2305,7 @@
         "0x5499a0"
       ]
     },
-    "game/menu/to/to_1EF910": {
+    "game/menu/to/to_packet": {
       "start": "0x1ecde8",
       "size": "0x2400"
     },
@@ -2335,7 +2335,7 @@
         "0x5525d0"
       ]
     },
-    "game/menu/to/to_1F3280": {
+    "game/menu/to/to_mes_font": {
       "start": "0x1f0550",
       "size": "0x1390"
     },
@@ -7017,117 +7017,117 @@
       "size": "0xfc"
     },
     "TOAdpCursorFlipRGBA": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f54e0",
       "size": "0x18c"
     },
     "TOAdpCursorFlip": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f5670",
       "size": "0x28"
     },
     "TOAdpBarCaps": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f5698",
       "size": "0x204"
     },
     "TOAdpBarCapsDefault": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f58a0",
       "size": "0x28"
     },
     "TOAdpIconSpriteTriple": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f58c8",
       "size": "0x5c"
     },
     "TOAdpIconSprite": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6610",
       "size": "0x218"
     },
     "TOAdpWindow1612Frame": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f5928",
       "size": "0x374"
     },
     "TOAdpThreePartBarH14": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f5ca0",
       "size": "0x1b0"
     },
     "TOAddPktMenuActionNameIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f5e50",
       "size": "0xa8"
     },
     "TOAddPktMenuItemNameIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f5ef8",
       "size": "0xa8"
     },
     "TOAddPktMenuWeaponNameIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f5fa0",
       "size": "0x110"
     },
     "TOAddPktMenuAbilityNameIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f60b0",
       "size": "0xa8"
     },
     "TOAddPktMenuKeyItemNameIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6158",
       "size": "0xa8"
     },
     "TOAddPktChrNameIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6200",
       "size": "0x9c"
     },
     "TOAdpBlackBarXYWDefault": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f62a0",
       "size": "0x28"
     },
     "TOAdpBlackBarXYW": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f62c8",
       "size": "0x150"
     },
     "TOAdpThreePartBarH18": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6418",
       "size": "0x28"
     },
     "TOAdpThreePartBarH18RGBA": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6440",
       "size": "0x1d0"
     },
     "TOAddPktMenuIconRGBA": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6858",
       "size": "0x1a4"
     },
     "TOAdpBtlIconRGBA": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6a28",
       "size": "0x208"
     },
     "TOSetAlbhedFlg": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff0e0",
       "size": "0x60"
     },
     "TOGetAlbhedFlg": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff140",
       "size": "0xc"
     },
     "TOGetGroup": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff160",
       "size": "0x48",
       "jump_tables": [
@@ -7135,7 +7135,7 @@
       ]
     },
     "TOSkipCode": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff1a8",
       "size": "0x40",
       "jump_tables": [
@@ -7143,232 +7143,232 @@
       ]
     },
     "TOSkipWords": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200c08",
       "size": "0x64"
     },
     "TOApplyMacroCommandBaseType": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200c80",
       "size": "0x6c"
     },
     "TOInitMacroCmd": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200f08",
       "size": "0x4c"
     },
     "TOGetChangeMacroWordCount": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2032f8",
       "size": "0xa8"
     },
     "TOCountLineBreaks": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201d58",
       "size": "0x64"
     },
     "TOGetChangeMacroWidth": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2033a0",
       "size": "0x104"
     },
     "TOGetPadStatus": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201fa8",
       "size": "0x254"
     },
     "TOGetMessageSizePackedStub": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2022b0",
       "size": "0xc"
     },
     "TOGetTextWidthInterMode": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2022c0",
       "size": "0x4c"
     },
     "TOGetMessageSizePackedFont": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202310",
       "size": "0x38"
     },
     "TOGetEasyMesWHFontL": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2023c0",
       "size": "0x64"
     },
     "TOSetMacroCommandBaseType": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202c90",
       "size": "0x24"
     },
     "TOSetMacroCommandNumber": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202cb8",
       "size": "0x24"
     },
     "TOFuncMacroCmdValue": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x203938",
       "size": "0xc0"
     },
     "TOGetChangeMacroTablePtr": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204828",
       "size": "0xc"
     },
     "TOInitWindowCallBack": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204968",
       "size": "0x60"
     },
     "TOWinGrowRightDraw": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204b30",
       "size": "0x78"
     },
     "TOWinInstantDraw": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204c48",
       "size": "0x5c"
     },
     "TOWinSlideFromTopInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204ca8",
       "size": "0x78"
     },
     "TOWinSlideFromTopFullInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204d20",
       "size": "0x64"
     },
     "TOWinSlideFromTopOpen": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204d88",
       "size": "0x50"
     },
     "TOWinSlideFromTopClose": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204de0",
       "size": "0x48"
     },
     "TOWinSlideFromBottomInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204f20",
       "size": "0x80"
     },
     "TOWinSlideFromBottomFullInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204fa0",
       "size": "0x64"
     },
     "TOWinSlideFromBottomOpen": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205008",
       "size": "0x50"
     },
     "TOWinSlideFromBottomClose": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205060",
       "size": "0x48"
     },
     "TOWinSlideFromLeftInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2051a0",
       "size": "0x78"
     },
     "TOWinSlideFromLeftFullInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205218",
       "size": "0x64"
     },
     "TOWinSlideFromLeftOpen": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205280",
       "size": "0x50"
     },
     "TOWinSlideFromLeftClose": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2052d8",
       "size": "0x48"
     },
     "TOWinSlideFromRightInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205418",
       "size": "0x80"
     },
     "TOWinSlideFromRightFullInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205498",
       "size": "0x64"
     },
     "TOWinSlideFromRightOpen": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205500",
       "size": "0x50"
     },
     "TOWinSlideFromRightClose": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205558",
       "size": "0x48"
     },
     "_TODrawWindowHelp": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205738",
       "size": "0xf8"
     },
     "TOSetExeWindowArea": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205860",
       "size": "0x84"
     },
     "TOOpenWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205900",
       "size": "0x60"
     },
     "TOControlWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205960",
       "size": "0x44"
     },
     "TODrawWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205a00",
       "size": "0x40"
     },
     "TOSeqInitParam": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205db8",
       "size": "0xae8"
     },
     "TOSetExeMessageWindowArea": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2068a0",
       "size": "0xb0"
     },
     "TOOpenMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206a90",
       "size": "0x44"
     },
     "TOCloseMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206ad8",
       "size": "0x28"
     },
     "TOSortMessageWindowPriority": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x207710",
       "size": "0x188"
     },
     "TOPlaceMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2074f8",
       "size": "0xfc"
     },
     "TOSetMessageWindowPositionRect": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x207330",
       "size": "0xf8",
       "jump_tables": [
@@ -7376,12 +7376,12 @@
       ]
     },
     "TOSetMessageWindowFocus": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x207898",
       "size": "0x44"
     },
     "TOTransImageHL": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x207a48",
       "size": "0x200",
       "jump_tables": [
@@ -7389,172 +7389,172 @@
       ]
     },
     "TOTransImageLH": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x207c48",
       "size": "0xa0"
     },
     "TOCopyGsLocalImage": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x207ce8",
       "size": "0x18c"
     },
     "TOInitMovieMessage": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208598",
       "size": "0x10c"
     },
     "TODrawMovieMessage": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x2086a8",
       "size": "0x2c4"
     },
     "TOMovieMessageEnd": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208970",
       "size": "0xc4"
     },
     "TODebugGetPadPrintFlag": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208a48",
       "size": "0x8"
     },
     "TOSeqCtrl": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208a50",
       "size": "0x268"
     },
     "TOSeqDraw": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208cb8",
       "size": "0x80"
     },
     "TOSeqStartScene": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208d40",
       "size": "0xf0"
     },
     "TOSeqStartSceneNoErase": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208e30",
       "size": "0xf4"
     },
     "TOSeqStartSceneDrawContinue": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208f28",
       "size": "0xf4"
     },
     "TOSeqStopScene": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x209020",
       "size": "0xac"
     },
     "TOSeqStopExecScene": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x2090d0",
       "size": "0x58"
     },
     "TOSeqInitScene": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x209128",
       "size": "0x58"
     },
     "TOSeqInitAllScene": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x209180",
       "size": "0x44"
     },
     "TOSeqHasScene": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x2091c8",
       "size": "0x74"
     },
     "TOSeqClearSlots": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x209240",
       "size": "0x54"
     },
     "TOSeqGetSceneStatus": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x209298",
       "size": "0x84"
     },
     "TOSeqCheckTermScene": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x209320",
       "size": "0xb4"
     },
     "TOSeqSetScenePosByName": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x2093d8",
       "size": "0xb8"
     },
     "TOBtlDrawSimpleHelpMes": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212410",
       "size": "0x114"
     },
     "TOBtlOpenSimpleHelpMes": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212528",
       "size": "0x84"
     },
     "TOBtlOpenSignWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x2125d0",
       "size": "0x54"
     },
     "TOBtlDrawGetLimitTypeMessageWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x2126a0",
       "size": "0xa0"
     },
     "TOBtlDrawGetItemMessageWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212740",
       "size": "0xec"
     },
     "TOBtlDrawLearningMessageWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212900",
       "size": "0xa8"
     },
     "TODrawAMES": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x2129a8",
       "size": "0xa0"
     },
     "TODrawAMES_EVJIMAKU": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212a48",
       "size": "0x7c"
     },
     "TODrawAMES_EVJIMAKU_ALBHED": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212b48",
       "size": "0x7c"
     },
     "TODrawAMES_AREA_XY": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212bc8",
       "size": "0xac"
     },
     "TOBtlDrawGradientBarTwoPart": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212c78",
       "size": "0x36c"
     },
     "TOBtlSetDamageValue": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212fe8",
       "size": "0x7c"
     },
     "TOBtlSetDamageGlyph": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x213068",
       "size": "0x80"
     },
     "TOBtlDrawLimitGauge": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x213280",
       "size": "0x1b4"
     },
@@ -8209,122 +8209,122 @@
       "size": "0xc8"
     },
     "TOAddPktMenuIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6828",
       "size": "0x2c"
     },
     "TOAdpButtonIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6c30",
       "size": "0x28"
     },
     "TOGetTableKind2Byte7": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201f38",
       "size": "0x34"
     },
     "TOGetTableKind2Data": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201f70",
       "size": "0x34"
     },
     "TOGetTableKind": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202288",
       "size": "0x1c"
     },
     "TOBtlSetMacroCommandType": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202ce0",
       "size": "0x2c"
     },
     "TOBtlSetMacroCommandValue": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202d10",
       "size": "0x24"
     },
     "TOMenuSetMacroCommandType": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202d38",
       "size": "0x24"
     },
     "TOMenuSetMacroCommandValue": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202d60",
       "size": "0x24"
     },
     "TOCloseWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2059a8",
       "size": "0x34"
     },
     "TOGetWindowStatus": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205a60",
       "size": "0x1c"
     },
     "TOSetWindowRect": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205aa0",
       "size": "0x38"
     },
     "TOStoreExeMessageWindowArea": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206960",
       "size": "0xc"
     },
     "TOAllCloseMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x207018",
       "size": "0x3c"
     },
     "TOSetMessageWindowType": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2070b8",
       "size": "0x38"
     },
     "TOGetMessageWindowMode": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2078f0",
       "size": "0xc"
     },
     "TOSetMessageWindowPriority": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2076f0",
       "size": "0x1c"
     },
     "TOSetMessageWindowMode": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2078e0",
       "size": "0xc"
     },
     "TOGetBtlMenuTexAdrs": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x208550",
       "size": "0xc"
     },
     "TOInitPadData": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x207900",
       "size": "0x48"
     },
     "TOSetEnvMovieMessage": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208560",
       "size": "0x38"
     },
     "TODebugClearPrintFlag": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208a38",
       "size": "0xc"
     },
     "TOBtlInitSimpleHelpMes": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x2123d0",
       "size": "0x34"
     },
     "TOBtlCtrlSimpleHelpMesNop": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212408",
       "size": "0x8"
     },
@@ -8454,7 +8454,7 @@
       "size": "0x34"
     },
     "TOSetWindowKind": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205a80",
       "size": "0x1c"
     },
@@ -8559,67 +8559,67 @@
       "size": "0x18"
     },
     "TOMesTextGetBuildDateString": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff150",
       "size": "0xc"
     },
     "TOMessageGetBuildDateString": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200c70",
       "size": "0xc"
     },
     "func_00205DD8": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2022a8",
       "size": "0x8"
     },
     "TOWinSlideFromTopIdle": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204dd8",
       "size": "0x8"
     },
     "TOWinSlideFromBottomIdle": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205058",
       "size": "0x8"
     },
     "TOWinSlideFromLeftIdle": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2052d0",
       "size": "0x8"
     },
     "TOWinSlideFromRightIdle": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205550",
       "size": "0x8"
     },
     "TOGetWindowType": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2059e0",
       "size": "0x1c"
     },
     "TOSetWindowStatus": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205a40",
       "size": "0x20"
     },
     "TOBtlHideSimpleHelpMes": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x2125b0",
       "size": "0x18"
     },
     "TOBtlCloseSimpleHelpMes": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x2125c8",
       "size": "0x8"
     },
     "TOBtlCloseSignWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212628",
       "size": "0x8"
     },
     "TOBtlDrawStdChrNameMessageWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212630",
       "size": "0x70"
     },
@@ -8955,7 +8955,7 @@
       "size": "0x34"
     },
     "TOScanDrawInfo": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff1e8",
       "size": "0x140",
       "jump_tables": [
@@ -8963,7 +8963,7 @@
       ]
     },
     "TOSetDrawInfo": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff328",
       "size": "0x2b8",
       "jump_tables": [
@@ -8971,117 +8971,117 @@
       ]
     },
     "TOAlignMessageCenter": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x200a68",
       "size": "0x70"
     },
     "_TOSetNewPageMessageNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x2008c0",
       "size": "0x1a8"
     },
     "TOAlignMessageRight": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x200ae8",
       "size": "0x54"
     },
     "TOInitMessage": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200cf0",
       "size": "0xac"
     },
     "TOSetExeMessageArea": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200da0",
       "size": "0x164"
     },
     "TOOpenMessage": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200f88",
       "size": "0x60"
     },
     "TOControlMessage": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200fe8",
       "size": "0x54"
     },
     "TOCloseMessage": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201040",
       "size": "0x34"
     },
     "TODrawMessage": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201078",
       "size": "0x118"
     },
     "TOSetMessageType": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201330",
       "size": "0x11c"
     },
     "TOSetNewPageMessage": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201740",
       "size": "0x44"
     },
     "TOSetMessageText": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201e98",
       "size": "0x44"
     },
     "TOSetMessageArea": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201ee0",
       "size": "0x38"
     },
     "TOGetControlPadStatus": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202200",
       "size": "0x48"
     },
     "TOGetMessageStatus": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202248",
       "size": "0x1c"
     },
     "TOGetMessageSizePacked": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202348",
       "size": "0x40"
     },
     "TOGetMessageInputCursor": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2039f8",
       "size": "0x4c"
     },
     "TOSetWindowRGBA": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205b10",
       "size": "0x34"
     },
     "TOInitMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2069d8",
       "size": "0xb8"
     },
     "TOInitSceneMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206970",
       "size": "0x5c"
     },
     "TOClearMessageSlot": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206b00",
       "size": "0x4c"
     },
     "TOAllClearMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x207058",
       "size": "0x5c"
     },
     "TOSetMessageWindowPosition": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2070f0",
       "size": "0x240",
       "jump_tables": [
@@ -9089,202 +9089,202 @@
       ]
     },
     "TOGetMessageWindowWH": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x207428",
       "size": "0xcc"
     },
     "TOSetSelectMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2075f8",
       "size": "0x70"
     },
     "TOSetInputValueMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x207668",
       "size": "0x88"
     },
     "_TOGetMessageStructAdrs": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200f58",
       "size": "0x18"
     },
     "_TOGetSelectStructAdrs": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x200f70",
       "size": "0x18"
     },
     "TOGetPageEndAddress": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201708",
       "size": "0x38"
     },
     "TOSetRectDirect": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201f18",
       "size": "0x1c"
     },
     "TOGetWindowStructAdrs": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2058e8",
       "size": "0x18"
     },
     "TOAlignMessageLeft": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x200ad8",
       "size": "0xc"
     },
     "TOSetMessageStatus": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202268",
       "size": "0x1c"
     },
     "TOGetMessageSizePackedFont2": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202388",
       "size": "0x38"
     },
     "_TOGetWindowRect": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205ad8",
       "size": "0x38"
     },
     "TOTermNop": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x2069d0",
       "size": "0x8"
     },
     "TOSetMessageAuto": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201dc0",
       "size": "0xd4"
     },
     "TOWinGrowRightOpen": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2049f8",
       "size": "0x8c"
     },
     "TOWinGrowRightClose": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204a90",
       "size": "0x7c"
     },
     "TOWinGrowRightIdle": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204a88",
       "size": "0x8"
     },
     "TOWinGrowRightEnd": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204b10",
       "size": "0x1c"
     },
     "TOWinNoUpdate": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2049c8",
       "size": "0x8"
     },
     "TOWinGrowRightInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2049d0",
       "size": "0x28"
     },
     "TOWinInstantInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204ba8",
       "size": "0x30"
     },
     "TOWinInstantOpen": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204bd8",
       "size": "0x18"
     },
     "TOWinInstantIdle": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204bf0",
       "size": "0x8"
     },
     "TOWinInstantClose": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204bf8",
       "size": "0x34"
     },
     "TOWinInstantEnd": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204c30",
       "size": "0x18"
     },
     "TOWinSlideFromTopEnd": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204e28",
       "size": "0x18"
     },
     "TOWinSlideFromTopDraw": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204e40",
       "size": "0xe0"
     },
     "TOWinSlideFromBottomEnd": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2050a8",
       "size": "0x18"
     },
     "TOWinSlideFromBottomDraw": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2050c0",
       "size": "0xe0"
     },
     "TOWinSlideFromLeftEnd": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205320",
       "size": "0x18"
     },
     "TOWinSlideFromLeftDraw": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205338",
       "size": "0xe0"
     },
     "TOWinSlideFromRightEnd": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2055a0",
       "size": "0x18"
     },
     "TOWinSlideFromRightDraw": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2055b8",
       "size": "0xe0"
     },
     "TOWinStripInit": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205698",
       "size": "0x38"
     },
     "TOWinStripOpen": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2056d0",
       "size": "0x1c"
     },
     "TOWinStripIdle": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2056f0",
       "size": "0x8"
     },
     "TOWinStripClose": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x2056f8",
       "size": "0x1c"
     },
     "TOWinStripEnd": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205718",
       "size": "0x1c"
     },
     "TOTextScrollStepLang": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff748",
       "size": "0xc4"
     },
     "_TOWaitMessageWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff810",
       "size": "0x14"
     },
@@ -9299,37 +9299,37 @@
       "size": "0x3c"
     },
     "TOAdpBtlIcon": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6a00",
       "size": "0x28"
     },
     "TOSetMessageFunc": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201450",
       "size": "0x38"
     },
     "TOGetMacroCommandValue": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202d88",
       "size": "0x24"
     },
     "TOClearWindowSlot": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205840",
       "size": "0x20"
     },
     "TOGetExeMessageWindowArea": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206950",
       "size": "0xc"
     },
     "TOBtlDrawFirstStrikePlayerMessageWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212830",
       "size": "0x30"
     },
     "TOBtlDrawFirstStrikeEnemyMessageWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212860",
       "size": "0x30"
     },
@@ -9374,17 +9374,17 @@
       "size": "0x18"
     },
     "TOBtlDrawCaptureMonsterMessageWindow": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212890",
       "size": "0x70"
     },
     "_TOClearMessageWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff848",
       "size": "0x14"
     },
     "_TOCloseMessageWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff828",
       "size": "0x1c"
     },
@@ -10753,47 +10753,47 @@
       "size": "0x2c"
     },
     "_TODrawMovieMessageWaitNamesp": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x200240",
       "size": "0x374"
     },
     "_TODrawMessageWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff860",
       "size": "0x2f0"
     },
     "_TODrawMessageWaitNamesp": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffe90",
       "size": "0x388"
     },
     "TOGetFontInfo": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201788",
       "size": "0x2b4"
     },
     "TOGetFontInfo12": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201a40",
       "size": "0x1d0"
     },
     "TODrawChangeMacroLimit": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2034a8",
       "size": "0x16c"
     },
     "TODrawChangeMacro2": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x203618",
       "size": "0x18c"
     },
     "TOBtlDrawDamageGlyphs": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x2130e8",
       "size": "0x194"
     },
     "TODrawMovieChangeMacro2": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2037a8",
       "size": "0x18c"
     },
@@ -10808,92 +10808,92 @@
       "size": "0x148"
     },
     "TOAdpButtonIconRGBA": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6c58",
       "size": "0x268"
     },
     "_TOFirstInitMessageNamesp": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffc38",
       "size": "0x140"
     },
     "_TOSetNewPageMessageNamesp": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x2005b8",
       "size": "0x2b4"
     },
     "TODrawSelectCursor": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201190",
       "size": "0x1a0"
     },
     "TOGetWordCount": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2014f0",
       "size": "0x104"
     },
     "TOGetWordCountLimit": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2015f8",
       "size": "0x110"
     },
     "TOControlMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206b50",
       "size": "0xe8"
     },
     "TODrawMessageWindow": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206c38",
       "size": "0x1b4"
     },
     "TOControlMessageWindowForMenu": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206df0",
       "size": "0xe0"
     },
     "TODrawMessageWindowForMenu": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x206ed0",
       "size": "0x148"
     },
     "TOGetFontWidthTblAdrs": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x201488",
       "size": "0x64"
     },
     "TOFTCTransfer": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x207948",
       "size": "0xfc"
     },
     "TOTransTexture": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x207e78",
       "size": "0x168"
     },
     "TOTransTextureMenu": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x207fe0",
       "size": "0x120"
     },
     "TODrawAMES_CENTERMES": {
-      "unit": "game/menu/to/to_216FA0",
+      "unit": "game/menu/to/to_btl_message",
       "start": "0x212ac8",
       "size": "0x7c"
     },
     "TOTransBtlMenuTexture": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x208100",
       "size": "0x38"
     },
     "TOMkpIconSpriteTriple": {
-      "unit": "game/menu/to/to_1F8418",
+      "unit": "game/menu/to/to_icon",
       "start": "0x1f6ec0",
       "size": "0x38"
     },
     "TOGetMenuTexAdrs": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x208540",
       "size": "0xc"
     },
@@ -10903,97 +10903,97 @@
       "size": "0x4d0"
     },
     "_TOInitMessageWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff6d8",
       "size": "0x6c"
     },
     "_TOInitMessageNoWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffb50",
       "size": "0x4c"
     },
     "_TOInitMessageWaitNamesp": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffd78",
       "size": "0x50"
     },
     "_TOGetMessageWH": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202428",
       "size": "0x3a8"
     },
     "MacroDic_Load": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202db0",
       "size": "0xa0"
     },
     "TOLoadChangeMacroTable": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202e50",
       "size": "0x64"
     },
     "TOInit": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205b48",
       "size": "0x244"
     },
     "TOReset1": {
-      "unit": "game/menu/to/to_209460",
+      "unit": "game/menu/to/meswin_main",
       "start": "0x205d90",
       "size": "0x24"
     },
     "TOReadMessageFile": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x208138",
       "size": "0x6c"
     },
     "TOReadMessageFileAuto": {
-      "unit": "game/menu/to/to_20C188",
+      "unit": "game/menu/to/meswin_tex",
       "start": "0x2081a8",
       "size": "0x90"
     },
     "TOGetSjisConvTable": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x204838",
       "size": "0xc"
     },
     "_TOOpenMessageNoWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffba0",
       "size": "0x30"
     },
     "_TOWaitMessageNoWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffbd0",
       "size": "0x30"
     },
     "_TOCloseMessageNoWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffc00",
       "size": "0x1c"
     },
     "_TOClearMessageNoWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffc20",
       "size": "0x10"
     },
     "_TODrawMessageNoWaitNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffc30",
       "size": "0x8"
     },
     "TOTextScrollStep": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ffdc8",
       "size": "0xc4"
     },
     "_TONopMessage": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff6a8",
       "size": "0x8"
     },
     "_TOShiftUpMessageRestart": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff6b0",
       "size": "0x24"
     },
@@ -11023,7 +11023,7 @@
       "size": "0x10"
     },
     "TOWinGetBuildDateString": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x205830",
       "size": "0xc"
     },
@@ -11066,7 +11066,7 @@
       "size": "0x164"
     },
     "TOSeqDrawLayer": {
-      "unit": "game/menu/to/to_20D058",
+      "unit": "game/menu/to/to_seq",
       "start": "0x208d38",
       "size": "0x8"
     },
@@ -11081,47 +11081,47 @@
       "size": "0xc"
     },
     "TOLoadAlbhedTable": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1fef30",
       "size": "0x5c"
     },
     "TOConvAlbhedWord": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1fef90",
       "size": "0x14c"
     },
     "TOInitMessageCallBack": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x1ff5e0",
       "size": "0xc8"
     },
     "TOFirstInitMessageNormal": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x200870",
       "size": "0x50"
     },
     "TOGetFontWidthInterMode": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x201c10",
       "size": "0x148"
     },
     "_TOScanSelecterWH": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2027d0",
       "size": "0x4bc"
     },
     "MacroDic_SaveDicSection": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2032e8",
       "size": "0x10"
     },
     "TOMesToSjis": {
-      "unit": "game/menu/to/to_208448",
+      "unit": "game/menu/to/meswin_frame",
       "start": "0x204848",
       "size": "0x120"
     },
     "TOGetChangeMacroAddress": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x202eb8",
       "size": "0x418",
       "jump_tables": [
@@ -11129,12 +11129,12 @@
       ]
     },
     "MacroDic_Section": {
-      "unit": "game/menu/to/to_204080",
+      "unit": "game/menu/to/mes",
       "start": "0x2032d0",
       "size": "0x18"
     },
     "_TOCloseMessageWaitNamesp": {
-      "unit": "game/menu/to/to_2021E8",
+      "unit": "game/menu/to/mes_draw",
       "start": "0x200218",
       "size": "0x28"
     },

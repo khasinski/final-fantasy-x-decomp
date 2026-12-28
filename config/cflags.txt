@@ -1,5 +1,5 @@
 # Period assembler with corrected INSN_SYNC delay-slot scheduling test.
-game/menu/to/to_1F5060 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/menu/to/to_text_packet -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/ffx_2DC580 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/ffx_2DCE38 -Btools/cc/ee-as-delay/ -Wa,-mips4 -malign-loops=2
 # Assemble compiler-emitted angle conversions without extra coprocessor move delays.
@@ -24,16 +24,16 @@ game/menu/tk/tk_status -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/menu/tk/tkmenuctrl -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/menu/tk/tk_name -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Keep the early text renderers' load and store delay slots.
-jp:game/menu/to/to_1F3280 -Btools/cc/ee-as-delay/ -Wa,-mips4
-opm:game/menu/to/to_1F3280 -Btools/cc/ee-as-delay/ -Wa,-mips4
-jp:game/menu/to/to_207F50 -Btools/cc/ee-as-delay/ -Wa,-mips4
-opm:game/menu/to/to_207F50 -Btools/cc/ee-as-delay/ -Wa,-mips4
+jp:game/menu/to/to_mes_font -Btools/cc/ee-as-delay/ -Wa,-mips4
+opm:game/menu/to/to_mes_font -Btools/cc/ee-as-delay/ -Wa,-mips4
+jp:game/menu/to/mes_plain -Btools/cc/ee-as-delay/ -Wa,-mips4
+opm:game/menu/to/mes_plain -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Early menus copy the initial item IDs with sdr in a call delay slot.
-jp:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
-sep28:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
-opm:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
-eudemo:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
-eubeta:game/menu/to/to_21FDD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
+jp:game/menu/to/to_menu -Btools/cc/ee-as-delay/ -Wa,-mips4
+sep28:game/menu/to/to_menu -Btools/cc/ee-as-delay/ -Wa,-mips4
+opm:game/menu/to/to_menu -Btools/cc/ee-as-delay/ -Wa,-mips4
+eudemo:game/menu/to/to_menu -Btools/cc/ee-as-delay/ -Wa,-mips4
+eubeta:game/menu/to/to_menu -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Only the Japanese save menu needs ee-as listing mode to avoid four extra nops.
 jp:game/menu/tk/tk_save -Wa,-al=/dev/null
 game/main/sg_main -Btools/cc/ee-as-delay/ -Wa,-mips4
@@ -67,13 +67,13 @@ game/sa/sa_170BC4 -malign-functions=2 -malign-loops=2
 game/chr/tex_anim -fno-strict-aliasing
 game/chr/tex_anim_channel -fno-strict-aliasing -Btools/cc/ee-as-delay/ -Wa,-mips4
 
-game/menu/to/to_203FC0 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/menu/to/mes_time -Btools/cc/ee-as-delay/ -Wa,-mips4
 
-game/menu/to/to_20C040 -fno-strict-aliasing
+game/menu/to/meswin_lang -fno-strict-aliasing
 # Assemble compiler-emitted float conversions in branch delay slots (yiImage_printusemem, yiImage_dumpall).
 game/yi/yiimage_17DC98 -Btools/cc/ee-as-delay/ -Wa,-mips4
 jp:game/yi/yiimage_17DC98 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
-game/menu/to/to_20D058 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/menu/to/to_seq -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Units compiled with -Wa,-G4 for .lit4 float literals.
 game/chr/chr -Wa,-G4
 game/chr/ch_func -Wa,-G4
@@ -89,7 +89,7 @@ jp:game/yi/yi_18B680 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/menu/to_entry_bar -Btools/cc/ee-as-delay-r5900/
 game/atel/atel_cmd_field -Btools/cc/ee-as-delay-r5900/
 sep28:game/atel/atel_event -Btools/cc/ee-as-delay-r5900/
-game/menu/to/to_218A78 -Btools/cc/ee-as-delay-r5900/
+game/menu/to/to_btl_hud -Btools/cc/ee-as-delay-r5900/
 game/op/opu/opu_2A0820 -Btools/cc/ee-as-delay-r5900/
 jp:game/op/opu/opu_2A0820 -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 game/op/op_2B2E70 -Btools/cc/ee-as-delay/

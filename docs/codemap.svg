@@ -3606,7 +3606,7 @@
 <rect x="1131.40" y="488" width="1.46" height="13" fill="#22c55e"><title>Native_7105_btlWaitStone (+1 more) | battle | 0x1EF878 (92 B) | C</title></rect>
 <rect x="1132.93" y="488" width="0.80" height="13" fill="#22c55e"><title>Native_9000_DebugPrint | battle | 0x1EF8D8 (36 B) | C</title></rect>
 <rect x="1133.56" y="488" width="0.80" height="13" fill="#22c55e"><title>MsNativeGetBuildDateString | battle | 0x1EF900 (12 B) | C</title></rect>
-<rect x="1133.82" y="488" width="2.60" height="13" fill="#22c55e"><title>TOInitScreen (+2 more) | menu/to | 0x1EF910 (164 B) | C | src/game/menu/to/to_1EF910.c</title></rect>
+<rect x="1133.82" y="488" width="2.60" height="13" fill="#22c55e"><title>TOInitScreen (+2 more) | menu/to | 0x1EF910 (164 B) | C | src/game/menu/to/to_packet.c</title></rect>
 <rect x="1136.48" y="488" width="3.24" height="13" fill="#22c55e"><title>TODrawKick (+1 more) | menu/to | 0x1EF9B8 (204 B) | C</title></rect>
 <rect x="1139.78" y="488" width="0.80" height="13" fill="#22c55e"><title>TOGetPktAdrs | menu/to | 0x1EFA88 (12 B) | C</title></rect>
 <rect x="1140.04" y="488" width="0.80" height="13" fill="#22c55e"><title>TOGetFreeBuffAdrs | menu/to | 0x1EFA98 (12 B) | C</title></rect>
@@ -3630,7 +3630,7 @@
 <rect x="212.14" y="503" width="8.57" height="13" fill="#22c55e"><title>_TOMakePktFont1612Edge | menu/to | 0x1F1630 (540 B) | C</title></rect>
 <rect x="220.77" y="503" width="19.11" height="13" fill="#22c55e"><title>TOMakePktFontLItalicFont (+1 more) | menu/to | 0x1F1850 (1,204 B) | C</title></rect>
 <rect x="239.94" y="503" width="6.86" height="13" fill="#22c55e"><title>TOMakePktScissor (+4 more) | menu/to | 0x1F1D08 (432 B) | C</title></rect>
-<rect x="246.79" y="503" width="4.51" height="13" fill="#22c55e"><title>TOMkpPlainDrawRegs (+1 more) | menu/to | 0x1F1EB8 (284 B) | C | src/game/menu/to/to_1F1EB8.c</title></rect>
+<rect x="246.79" y="503" width="4.51" height="13" fill="#22c55e"><title>TOMkpPlainDrawRegs (+1 more) | menu/to | 0x1F1EB8 (284 B) | C | src/game/menu/to/to_prim.c</title></rect>
 <rect x="251.37" y="503" width="21.39" height="13" fill="#22c55e"><title>TOAdpGlyphEdge (+4 more) | menu/to | 0x1F1FD8 (1,348 B) | C</title></rect>
 <rect x="272.82" y="503" width="3.62" height="13" fill="#22c55e"><title>TOCopyFrameBuff (+1 more) | menu/to | 0x1F2520 (228 B) | C</title></rect>
 <rect x="276.50" y="503" width="0.80" height="13" fill="#22c55e"><title>TOSetPolyG4A_XY4 | menu/to | 0x1F2608 (36 B) | C</title></rect>
@@ -3641,7 +3641,7 @@
 <rect x="315.35" y="503" width="6.67" height="13" fill="#22c55e"><title>TOMkpWindowFrameSheet3E00 (+5 more) | menu/to | 0x1F2F98 (420 B) | C</title></rect>
 <rect x="322.08" y="503" width="3.87" height="13" fill="#22c55e"><title>TOMakePktBtlDamageNumRGBA (+2 more) | menu/to | 0x1F3140 (244 B) | C</title></rect>
 <rect x="326.01" y="503" width="1.14" height="13" fill="#22c55e"><title>TOMkpWindowFrameSheet3F00 | menu/to | 0x1F3238 (72 B) | C</title></rect>
-<rect x="327.16" y="503" width="17.08" height="13" fill="#22c55e"><title>TOBtlDrawWeaponAbilityWindow (+6 more) | menu/to | 0x1F3280 (1,076 B) | C | src/game/menu/to/to_1F3280.c</title></rect>
+<rect x="327.16" y="503" width="17.08" height="13" fill="#22c55e"><title>TOBtlDrawWeaponAbilityWindow (+6 more) | menu/to | 0x1F3280 (1,076 B) | C | src/game/menu/to/to_mes_font.c</title></rect>
 <rect x="344.29" y="503" width="26.22" height="13" fill="#22c55e"><title>TOMkpBaseMesFontPlainRight (+13 more) | menu/to | 0x1F36B8 (1,652 B) | C</title></rect>
 <rect x="370.57" y="503" width="2.86" height="13" fill="#22c55e"><title>TOAddPktMesValueRGBA | menu/to | 0x1F3D30 (180 B) | C</title></rect>
 <rect x="373.49" y="503" width="5.01" height="13" fill="#22c55e"><title>TOAddPktMesValue (+1 more) | menu/to | 0x1F3DE8 (316 B) | C</title></rect>
@@ -3654,7 +3654,7 @@
 <rect x="397.23" y="503" width="17.65" height="13" fill="#22c55e"><title>TOAddPktBaseMesFontLClutTypeRGBA (+2 more) | menu/to | 0x1F43C0 (1,112 B) | C</title></rect>
 <rect x="414.88" y="503" width="2.73" height="13" fill="#22c55e"><title>TOAdpShapeDaDb | menu | 0x1F4818 (172 B) | C | src/game/menu/to_row_plate.c</title></rect>
 <rect x="417.67" y="503" width="30.85" height="13" fill="#22c55e"><title>TOAdpShapeDaDbIconD7 (+8 more) | menu | 0x1F48C8 (1,944 B) | C</title></rect>
-<rect x="448.52" y="503" width="2.35" height="13" fill="#22c55e"><title>TOAddPktCommandIconName | menu/to | 0x1F5060 (148 B) | C | src/game/menu/to/to_1F5060.c</title></rect>
+<rect x="448.52" y="503" width="2.35" height="13" fill="#22c55e"><title>TOAddPktCommandIconName | menu/to | 0x1F5060 (148 B) | C | src/game/menu/to/to_text_packet.c</title></rect>
 <rect x="450.94" y="503" width="2.35" height="13" fill="#22c55e"><title>TOAdpMenuIconItemAbmap | menu/to | 0x1F50F8 (148 B) | C</title></rect>
 <rect x="453.35" y="503" width="10.22" height="13" fill="#22c55e"><title>TOAdpMenuIconWeaponName2 (+2 more) | menu/to | 0x1F5190 (644 B) | C</title></rect>
 <rect x="463.63" y="503" width="2.35" height="13" fill="#22c55e"><title>TOAdpMenuIconImportantName | menu/to | 0x1F5418 (148 B) | C</title></rect>
@@ -3683,7 +3683,7 @@
 <rect x="624.10" y="503" width="0.80" height="13" fill="#22c55e"><title>TOAddPktMesFontLKeyStyleAlpha | menu/to | 0x1F7B98 (44 B) | C</title></rect>
 <rect x="624.86" y="503" width="16.06" height="13" fill="#22c55e"><title>TOAddPktMesFontLKeyRGBA (+1 more) | menu/to | 0x1F7BC8 (1,012 B) | C</title></rect>
 <rect x="640.98" y="503" width="17.58" height="13" fill="#22c55e"><title>TOAdpStrFontS (+4 more) | menu/to | 0x1F7FC0 (1,108 B) | C</title></rect>
-<rect x="658.63" y="503" width="6.28" height="13" fill="#22c55e"><title>TOAdpCursorFlipRGBA | menu/to | 0x1F8418 (396 B) | C | src/game/menu/to/to_1F8418.c</title></rect>
+<rect x="658.63" y="503" width="6.28" height="13" fill="#22c55e"><title>TOAdpCursorFlipRGBA | menu/to | 0x1F8418 (396 B) | C | src/game/menu/to/to_icon.c</title></rect>
 <rect x="664.98" y="503" width="8.82" height="13" fill="#22c55e"><title>TOAdpCursorFlip (+1 more) | menu/to | 0x1F85A8 (556 B) | C</title></rect>
 <rect x="673.87" y="503" width="2.09" height="13" fill="#22c55e"><title>TOAdpBarCapsDefault (+1 more) | menu/to | 0x1F87D8 (132 B) | C</title></rect>
 <rect x="676.02" y="503" width="14.03" height="13" fill="#22c55e"><title>TOAdpWindow1612Frame | menu/to | 0x1F8860 (884 B) | C</title></rect>
@@ -3692,7 +3692,7 @@
 <rect x="737.72" y="503" width="6.67" height="13" fill="#22c55e"><title>TOAddPktMenuIconRGBA | menu/to | 0x1F9790 (420 B) | C</title></rect>
 <rect x="744.45" y="503" width="8.32" height="13" fill="#22c55e"><title>TOAdpBtlIcon (+1 more) | menu/to | 0x1F9938 (524 B) | C</title></rect>
 <rect x="752.83" y="503" width="22.85" height="13" fill="#22c55e"><title>TOAdpBtlIconRGBA (+3 more) | menu/to | 0x1F9B48 (1,440 B) | C</title></rect>
-<rect x="775.68" y="503" width="4.51" height="13" fill="#22c55e"><title>TOAdpWindowPlainXY2 | menu/to | 0x1FA0E8 (284 B) | C | src/game/menu/to/to_1FA0E8.c</title></rect>
+<rect x="775.68" y="503" width="4.51" height="13" fill="#22c55e"><title>TOAdpWindowPlainXY2 | menu/to | 0x1FA0E8 (284 B) | C | src/game/menu/to/to_shape.c</title></rect>
 <rect x="780.25" y="503" width="4.38" height="13" fill="#22c55e"><title>TOAdpWindowPlain | menu/to | 0x1FA208 (276 B) | C</title></rect>
 <rect x="784.70" y="503" width="4.51" height="13" fill="#22c55e"><title>TOAdpWindowFrame | menu/to | 0x1FA320 (284 B) | C</title></rect>
 <rect x="789.27" y="503" width="10.09" height="13" fill="#22c55e"><title>TOMkpWindowPlainXY2 (+1 more) | menu/to | 0x1FA440 (636 B) | C</title></rect>
@@ -3759,7 +3759,7 @@
 <rect x="240.96" y="518" width="4.76" height="13" fill="#22c55e"><title>TOMoveEntry (+1 more) | menu | 0x201D48 (300 B) | C</title></rect>
 <rect x="245.78" y="518" width="8.70" height="13" fill="#22c55e"><title>TOStartWindowEntry (+2 more) | menu | 0x201E78 (548 B) | C</title></rect>
 <rect x="254.54" y="518" width="5.14" height="13" fill="#22c55e"><title>TOMkpWindowEntryBar | menu | 0x2020A0 (324 B) | C</title></rect>
-<rect x="259.74" y="518" width="0.80" height="13" fill="#22c55e"><title>TOGetFFXToAlbhedTblAdrs | menu/to | 0x2021E8 (12 B) | C | src/game/menu/to/to_2021E8.c</title></rect>
+<rect x="259.74" y="518" width="0.80" height="13" fill="#22c55e"><title>TOGetFFXToAlbhedTblAdrs | menu/to | 0x2021E8 (12 B) | C | src/game/menu/to/mes_draw.c</title></rect>
 <rect x="260.00" y="518" width="5.65" height="13" fill="#22c55e"><title>TOConvAlbhedWord | menu/to | 0x2021F8 (356 B) | C</title></rect>
 <rect x="265.71" y="518" width="1.71" height="13" fill="#22c55e"><title>TOSetAlbhedFlg (+1 more) | menu/to | 0x202360 (108 B) | C</title></rect>
 <rect x="267.49" y="518" width="0.80" height="13" fill="#22c55e"><title>TOMesTextGetBuildDateString | menu/to | 0x2023D0 (12 B) | C</title></rect>
@@ -3777,8 +3777,8 @@
 <rect x="333.88" y="518" width="15.30" height="13" fill="#22c55e"><title>_TODrawMessageWaitNamesp | menu/to | 0x203428 (964 B) | C</title></rect>
 <rect x="349.25" y="518" width="30.28" height="13" fill="#22c55e"><title>_TOCloseMessageWaitNamesp (+4 more) | menu/to | 0x2037F0 (1,908 B) | C</title></rect>
 <rect x="379.59" y="518" width="1.33" height="13" fill="#22c55e"><title>TOAlignMessageRight | menu/to | 0x203F68 (84 B) | C</title></rect>
-<rect x="380.98" y="518" width="3.05" height="13" fill="#22c55e"><title>TOTextScrollTick | menu/to | 0x203FC0 (192 B) | C | src/game/menu/to/to_203FC0.c</title></rect>
-<rect x="384.03" y="518" width="1.59" height="13" fill="#22c55e"><title>TOSkipWords | menu/to | 0x204080 (100 B) | C | src/game/menu/to/to_204080.c</title></rect>
+<rect x="380.98" y="518" width="3.05" height="13" fill="#22c55e"><title>TOTextScrollTick | menu/to | 0x203FC0 (192 B) | C | src/game/menu/to/mes_time.c</title></rect>
+<rect x="384.03" y="518" width="1.59" height="13" fill="#22c55e"><title>TOSkipWords | menu/to | 0x204080 (100 B) | C | src/game/menu/to/mes.c</title></rect>
 <rect x="385.68" y="518" width="0.80" height="13" fill="#22c55e"><title>TOMessageGetBuildDateString | menu/to | 0x2040E8 (12 B) | C</title></rect>
 <rect x="385.94" y="518" width="1.71" height="13" fill="#22c55e"><title>TOApplyMacroCommandBaseType | menu/to | 0x2040F8 (108 B) | C</title></rect>
 <rect x="387.71" y="518" width="2.73" height="13" fill="#22c55e"><title>TOInitMessage | menu/to | 0x204168 (172 B) | C</title></rect>
@@ -3821,17 +3821,17 @@
 <rect x="585.51" y="518" width="6.28" height="13" fill="#22c55e"><title>TODrawChangeMacro2 | menu/to | 0x207218 (396 B) | C</title></rect>
 <rect x="591.85" y="518" width="6.28" height="13" fill="#22c55e"><title>TODrawMovieChangeMacro2 | menu/to | 0x2073A8 (396 B) | C</title></rect>
 <rect x="598.20" y="518" width="4.25" height="13" fill="#22c55e"><title>TOFuncMacroCmdValue (+1 more) | menu/to | 0x207538 (268 B) | C</title></rect>
-<rect x="602.52" y="518" width="17.58" height="13" fill="#22c55e"><title>TOValueToMesFontL (+3 more) | menu/to | 0x207648 (1,108 B) | C | src/game/menu/to/to_207648.c</title></rect>
+<rect x="602.52" y="518" width="17.58" height="13" fill="#22c55e"><title>TOValueToMesFontL (+3 more) | menu/to | 0x207648 (1,108 B) | C | src/game/menu/to/mes_input.c</title></rect>
 <rect x="620.16" y="518" width="0.80" height="13" fill="#22c55e"><title>TOFuncPadMessageNewPage | menu/to | 0x207AA0 (36 B) | C</title></rect>
 <rect x="620.80" y="518" width="17.58" height="13" fill="#22c55e"><title>TOFuncPadMessageSelect (+2 more) | menu/to | 0x207AC8 (1,108 B) | C</title></rect>
 <rect x="638.45" y="518" width="0.80" height="13" fill="#22c55e"><title>TOGetMessage7DecidedCursor | menu/to | 0x207F20 (48 B) | C</title></rect>
-<rect x="639.21" y="518" width="0.80" height="13" fill="#22c55e"><title>TODrawPlainTextDefault | menu/to | 0x207F50 (12 B) | C | src/game/menu/to/to_207F50.c</title></rect>
+<rect x="639.21" y="518" width="0.80" height="13" fill="#22c55e"><title>TODrawPlainTextDefault | menu/to | 0x207F50 (12 B) | C | src/game/menu/to/mes_plain.c</title></rect>
 <rect x="639.46" y="518" width="0.80" height="13" fill="#22c55e"><title>TODrawPlainTextStyle | menu/to | 0x207F60 (12 B) | C</title></rect>
 <rect x="639.71" y="518" width="5.01" height="13" fill="#22c55e"><title>TODrawPlainText (+3 more) | menu/to | 0x207F70 (316 B) | C</title></rect>
 <rect x="644.79" y="518" width="8.19" height="13" fill="#22c55e"><title>TOGetComName (+2 more) | menu/to | 0x2080B0 (516 B) | C</title></rect>
 <rect x="653.04" y="518" width="4.76" height="13" fill="#22c55e"><title>TODrawMacroExpansion | menu/to | 0x2082B8 (300 B) | C</title></rect>
 <rect x="657.87" y="518" width="1.52" height="13" fill="#22c55e"><title>TOGetButtonIconWidth | menu/to | 0x2083E8 (96 B) | C</title></rect>
-<rect x="659.39" y="518" width="0.80" height="13" fill="#22c55e"><title>TOGetChangeMacroTablePtr | menu/to | 0x208448 (12 B) | C | src/game/menu/to/to_208448.c</title></rect>
+<rect x="659.39" y="518" width="0.80" height="13" fill="#22c55e"><title>TOGetChangeMacroTablePtr | menu/to | 0x208448 (12 B) | C | src/game/menu/to/meswin_frame.c</title></rect>
 <rect x="659.65" y="518" width="9.33" height="13" fill="#22c55e"><title>TOMesToSjis (+4 more) | menu/to | 0x208458 (588 B) | C</title></rect>
 <rect x="669.04" y="518" width="2.09" height="13" fill="#22c55e"><title>TOWinGrowRightIdle (+1 more) | menu/to | 0x2086A8 (132 B) | C</title></rect>
 <rect x="671.20" y="518" width="0.80" height="13" fill="#22c55e"><title>TOWinGrowRightEnd | menu/to | 0x208730 (28 B) | C</title></rect>
@@ -3845,7 +3845,7 @@
 <rect x="719.44" y="518" width="0.80" height="13" fill="#22c55e"><title>TOWinStripIdle (+1 more) | menu/to | 0x209310 (36 B) | C</title></rect>
 <rect x="720.08" y="518" width="0.80" height="13" fill="#22c55e"><title>TOWinStripEnd | menu/to | 0x209338 (28 B) | C</title></rect>
 <rect x="720.58" y="518" width="4.13" height="13" fill="#22c55e"><title>_TODrawWindowHelp (+1 more) | menu/to | 0x209358 (260 B) | C</title></rect>
-<rect x="724.77" y="518" width="2.60" height="13" fill="#22c55e"><title>TOClearWindowSlot (+1 more) | menu/to | 0x209460 (164 B) | C | src/game/menu/to/to_209460.c</title></rect>
+<rect x="724.77" y="518" width="2.60" height="13" fill="#22c55e"><title>TOClearWindowSlot (+1 more) | menu/to | 0x209460 (164 B) | C | src/game/menu/to/meswin_main.c</title></rect>
 <rect x="727.44" y="518" width="0.80" height="13" fill="#22c55e"><title>TOSnapWindowRect | menu/to | 0x209508 (44 B) | C</title></rect>
 <rect x="728.20" y="518" width="2.98" height="13" fill="#22c55e"><title>TOGetWindowStructAdrs (+2 more) | menu/to | 0x209538 (188 B) | C</title></rect>
 <rect x="731.25" y="518" width="0.83" height="13" fill="#22c55e"><title>TOCloseWindow | menu/to | 0x2095F8 (52 B) | C</title></rect>
@@ -3889,13 +3889,13 @@
 <rect x="897.43" y="518" width="1.21" height="13" fill="#22c55e"><title>TOGetMenuLangFileGroup | menu/to | 0x20BEE0 (76 B) | C</title></rect>
 <rect x="898.70" y="518" width="1.33" height="13" fill="#22c55e"><title>TOSwapInternationalEnvInitMenu | menu/to | 0x20BF30 (84 B) | C</title></rect>
 <rect x="900.10" y="518" width="2.86" height="13" fill="#22c55e"><title>TOSwapInternationalEnvExecMenu | menu/to | 0x20BF88 (180 B) | C</title></rect>
-<rect x="903.02" y="518" width="5.14" height="13" fill="#22c55e"><title>TOSwapInternationalMessageWindow | menu/to | 0x20C040 (324 B) | C | src/game/menu/to/to_20C040.c</title></rect>
-<rect x="908.22" y="518" width="2.22" height="13" fill="#22c55e"><title>TOGetSaveChrName | menu/to | 0x20C188 (140 B) | C | src/game/menu/to/to_20C188.c</title></rect>
+<rect x="903.02" y="518" width="5.14" height="13" fill="#22c55e"><title>TOSwapInternationalMessageWindow | menu/to | 0x20C040 (324 B) | C | src/game/menu/to/meswin_lang.c</title></rect>
+<rect x="908.22" y="518" width="2.22" height="13" fill="#22c55e"><title>TOGetSaveChrName | menu/to | 0x20C188 (140 B) | C | src/game/menu/to/meswin_tex.c</title></rect>
 <rect x="910.51" y="518" width="26.22" height="13" fill="#22c55e"><title>TOInitPadData (+4 more) | menu/to | 0x20C218 (1,652 B) | C</title></rect>
 <rect x="936.79" y="518" width="16.38" height="13" fill="#22c55e"><title>TOTransTexture (+3 more) | menu/to | 0x20C890 (1,032 B) | C</title></rect>
 <rect x="953.16" y="518" width="2.35" height="13" fill="#22c55e"><title>TODVDFileReadAuto | menu/to | 0x20CC98 (148 B) | C | src/game/menu/to/meswin.c</title></rect>
 <rect x="955.57" y="518" width="12.76" height="13" fill="#22c55e"><title>TODVDFileStartRead (+4 more) | menu/to | 0x20CD30 (804 B) | C</title></rect>
-<rect x="968.40" y="518" width="5.14" height="13" fill="#22c55e"><title>TOSetEnvMovieMessage (+1 more) | menu/to | 0x20D058 (324 B) | C | src/game/menu/to/to_20D058.c</title></rect>
+<rect x="968.40" y="518" width="5.14" height="13" fill="#22c55e"><title>TOSetEnvMovieMessage (+1 more) | menu/to | 0x20D058 (324 B) | C | src/game/menu/to/to_seq.c</title></rect>
 <rect x="973.60" y="518" width="11.24" height="13" fill="#22c55e"><title>TODrawMovieMessage | menu/to | 0x20D1A0 (708 B) | C</title></rect>
 <rect x="984.90" y="518" width="3.11" height="13" fill="#22c55e"><title>TOMovieMessageEnd | menu/to | 0x20D468 (196 B) | C</title></rect>
 <rect x="988.07" y="518" width="0.80" height="13" fill="#22c55e"><title>TODebugClearPrintFlag | menu/to | 0x20D530 (12 B) | C</title></rect>
@@ -3909,7 +3909,7 @@
 <rect x="1023.11" y="518" width="2.09" height="13" fill="#22c55e"><title>TOSeqGetSceneStatus | menu/to | 0x20DDD0 (132 B) | C</title></rect>
 <rect x="1025.27" y="518" width="2.86" height="13" fill="#22c55e"><title>TOSeqCheckTermScene | menu/to | 0x20DE58 (180 B) | C</title></rect>
 <rect x="1028.19" y="518" width="2.92" height="13" fill="#22c55e"><title>TOSeqSetScenePosByName | menu/to | 0x20DF10 (184 B) | C</title></rect>
-<rect x="1031.11" y="518" width="10.16" height="13" fill="#22c55e"><title>TOSeqGetRect (+4 more) | menu/to | 0x20DFC8 (640 B) | C | src/game/menu/to/to_20DFC8.c</title></rect>
+<rect x="1031.11" y="518" width="10.16" height="13" fill="#22c55e"><title>TOSeqGetRect (+4 more) | menu/to | 0x20DFC8 (640 B) | C | src/game/menu/to/to_seq_param.c</title></rect>
 <rect x="1041.27" y="518" width="8.57" height="13" fill="#22c55e"><title>TOAsciiToFontCodes (+4 more) | menu | 0x20E248 (540 B) | C | src/game/menu/to_small_font.c</title></rect>
 <rect x="1049.90" y="518" width="11.49" height="13" fill="#22c55e"><title>TOFontGlyphSprite (+4 more) | menu | 0x20E468 (724 B) | C</title></rect>
 <rect x="1061.45" y="518" width="1.08" height="13" fill="#22c55e"><title>TOTextWidth12Raw | menu | 0x20E740 (68 B) | C</title></rect>
@@ -3917,7 +3917,7 @@
 <rect x="1065.13" y="518" width="0.80" height="13" fill="#22c55e"><title>TOStrWidth12 | menu | 0x20E828 (36 B) | C</title></rect>
 <rect x="1065.77" y="518" width="0.80" height="13" fill="#22c55e"><title>TOStrWidth10 | menu | 0x20E850 (36 B) | C</title></rect>
 <rect x="1066.40" y="518" width="0.80" height="13" fill="#22c55e"><title>TOStrWidth10_2 | menu | 0x20E878 (36 B) | C</title></rect>
-<rect x="1067.04" y="518" width="1.08" height="13" fill="#22c55e"><title>TODapsInit | menu/to | 0x20E8A0 (68 B) | C | src/game/menu/to/to_20E8A0.c</title></rect>
+<rect x="1067.04" y="518" width="1.08" height="13" fill="#22c55e"><title>TODapsInit | menu/to | 0x20E8A0 (68 B) | C | src/game/menu/to/to_daps.c</title></rect>
 <rect x="1068.18" y="518" width="2.98" height="13" fill="#22c55e"><title>TODapsSetPos | menu/to | 0x20E8E8 (188 B) | C</title></rect>
 <rect x="1071.23" y="518" width="11.62" height="13" fill="#22c55e"><title>TODapsString (+3 more) | menu/to | 0x20E9A8 (732 B) | C</title></rect>
 <rect x="1082.91" y="518" width="0.80" height="13" fill="#22c55e"><title>TODapsDraw | menu/to | 0x20EC88 (8 B) | C</title></rect>
@@ -3935,7 +3935,7 @@
 <rect x="1160.22" y="518" width="1.78" height="13" fill="#22c55e"><title>TkMenuGetSceneOffsetX (+1 more) | menu/tk | 0x20FF90 (112 B) | C</title></rect>
 <rect x="122.00" y="533" width="1.59" height="13" fill="#22c55e"><title>TkMenuGetSceneOffsetY (+1 more) | menu/tk | 0x210000 (100 B) | C</title></rect>
 <rect x="123.65" y="533" width="11.55" height="13" fill="#22c55e"><title>TkMenuGetSceneHandle (+4 more) | menu/tk | 0x210068 (728 B) | C</title></rect>
-<rect x="135.20" y="533" width="39.80" height="13" fill="#22c55e"><title>TOBtlInitAnm (+9 more) | menu/to | 0x210340 (2,508 B) | C | src/game/menu/to/to_210340.c</title></rect>
+<rect x="135.20" y="533" width="39.80" height="13" fill="#22c55e"><title>TOBtlInitAnm (+9 more) | menu/to | 0x210340 (2,508 B) | C | src/game/menu/to/to_btl_command.c</title></rect>
 <rect x="175.07" y="533" width="9.20" height="13" fill="#22c55e"><title>func_00210D10 (+5 more) | menu/to | 0x210D10 (580 B) | C</title></rect>
 <rect x="184.33" y="533" width="21.39" height="13" fill="#22c55e"><title>func_00210F58 (+1 more) | menu/to | 0x210F58 (1,348 B) | C</title></rect>
 <rect x="205.79" y="533" width="9.08" height="13" fill="#22c55e"><title>TOOpenBtlWinRight (+4 more) | menu/to | 0x2114A0 (572 B) | C</title></rect>
@@ -3943,7 +3943,7 @@
 <rect x="236.38" y="533" width="9.33" height="13" fill="#22c55e"><title>func_00211C28 (+6 more) | menu/to | 0x211C28 (588 B) | C</title></rect>
 <rect x="245.78" y="533" width="31.42" height="13" fill="#22c55e"><title>func_00211E78 (+13 more) | menu/to | 0x211E78 (1,980 B) | C</title></rect>
 <rect x="277.26" y="533" width="34.21" height="13" fill="#22c55e"><title>func_00212638 (+12 more) | menu/to | 0x212638 (2,156 B) | C</title></rect>
-<rect x="311.54" y="533" width="5.40" height="13" fill="#22c55e"><title>func_00212EA8 (+7 more) | menu/to | 0x212EA8 (340 B) | C | src/game/menu/to/to_212EA8.c</title></rect>
+<rect x="311.54" y="533" width="5.40" height="13" fill="#22c55e"><title>func_00212EA8 (+7 more) | menu/to | 0x212EA8 (340 B) | C | src/game/menu/to/to_btl_ctb.c</title></rect>
 <rect x="317.00" y="533" width="3.87" height="13" fill="#22c55e"><title>TOKickOpenLimitBreakSecond (+1 more) | menu/to | 0x213000 (244 B) | C</title></rect>
 <rect x="320.94" y="533" width="5.90" height="13" fill="#22c55e"><title>TOBtlWinRangeNoop (+1 more) | menu/to | 0x2130F8 (372 B) | C</title></rect>
 <rect x="326.90" y="533" width="25.58" height="13" fill="#22c55e"><title>TOBtlCtrlCtbWindow | menu/to | 0x213270 (1,612 B) | C</title></rect>
@@ -3955,7 +3955,7 @@
 <rect x="390.38" y="533" width="2.22" height="13" fill="#22c55e"><title>TOInitBtlWinChange | menu/to | 0x214210 (140 B) | C</title></rect>
 <rect x="392.66" y="533" width="1.08" height="13" fill="#22c55e"><title>TOBtlCloseComWinChange | menu/to | 0x2142A0 (68 B) | C</title></rect>
 <rect x="393.81" y="533" width="13.77" height="13" fill="#22c55e"><title>TOOpenBtlWinChange (+6 more) | menu/to | 0x2142E8 (868 B) | C</title></rect>
-<rect x="407.64" y="533" width="25.33" height="13" fill="#22c55e"><title>TOBtlInit (+3 more) | menu/to | 0x214650 (1,596 B) | C | src/game/menu/to/to_214650.c</title></rect>
+<rect x="407.64" y="533" width="25.33" height="13" fill="#22c55e"><title>TOBtlInit (+3 more) | menu/to | 0x214650 (1,596 B) | C | src/game/menu/to/to_btl_menu.c</title></rect>
 <rect x="433.04" y="533" width="0.83" height="13" fill="#22c55e"><title>TOClearBtlWindow | menu/to | 0x214C90 (52 B) | C</title></rect>
 <rect x="433.92" y="533" width="5.27" height="13" fill="#22c55e"><title>TOSetBtlActiveChr | menu/to | 0x214CC8 (332 B) | C</title></rect>
 <rect x="439.26" y="533" width="34.85" height="13" fill="#22c55e"><title>TOBtlSetNextAction (+5 more) | menu/to | 0x214E18 (2,196 B) | C</title></rect>
@@ -3970,7 +3970,7 @@
 <rect x="525.96" y="533" width="26.47" height="13" fill="#22c55e"><title>_TOBtlGetStdPad | menu/to | 0x216370 (1,668 B) | C</title></rect>
 <rect x="552.50" y="533" width="20.00" height="13" fill="#22c55e"><title>_TOGetPadStatusPrepare | menu/to | 0x2169F8 (1,260 B) | C</title></rect>
 <rect x="572.56" y="533" width="2.92" height="13" fill="#22c55e"><title>func_00216EE8 (+2 more) | menu/to | 0x216EE8 (184 B) | C</title></rect>
-<rect x="575.48" y="533" width="0.83" height="13" fill="#22c55e"><title>TOBtlInitSimpleHelpMes | menu/to | 0x216FA0 (52 B) | C | src/game/menu/to/to_216FA0.c</title></rect>
+<rect x="575.48" y="533" width="0.83" height="13" fill="#22c55e"><title>TOBtlInitSimpleHelpMes | menu/to | 0x216FA0 (52 B) | C | src/game/menu/to/to_btl_message.c</title></rect>
 <rect x="576.37" y="533" width="4.51" height="13" fill="#22c55e"><title>TOBtlCtrlSimpleHelpMesNop (+1 more) | menu/to | 0x216FD8 (284 B) | C</title></rect>
 <rect x="580.94" y="533" width="2.09" height="13" fill="#22c55e"><title>TOBtlOpenSimpleHelpMes | menu/to | 0x2170F8 (132 B) | C</title></rect>
 <rect x="583.09" y="533" width="1.84" height="13" fill="#22c55e"><title>TOBtlHideSimpleHelpMes (+2 more) | menu/to | 0x217180 (116 B) | C</title></rect>
@@ -3984,7 +3984,7 @@
 <rect x="627.02" y="533" width="1.97" height="13" fill="#22c55e"><title>TOBtlSetDamageValue | menu/to | 0x217C50 (124 B) | C</title></rect>
 <rect x="629.05" y="533" width="8.44" height="13" fill="#22c55e"><title>TOBtlSetDamageGlyph (+1 more) | menu/to | 0x217CD0 (532 B) | C</title></rect>
 <rect x="637.56" y="533" width="6.92" height="13" fill="#22c55e"><title>TOBtlDrawLimitGauge | menu/to | 0x217EE8 (436 B) | C</title></rect>
-<rect x="644.54" y="533" width="0.80" height="13" fill="#22c55e"><title>TOBtlClearHelpText | menu/to | 0x2180A0 (28 B) | C | src/game/menu/to/to_2180A0.c</title></rect>
+<rect x="644.54" y="533" width="0.80" height="13" fill="#22c55e"><title>TOBtlClearHelpText | menu/to | 0x2180A0 (28 B) | C | src/game/menu/to/to_btl_help.c</title></rect>
 <rect x="645.05" y="533" width="9.84" height="13" fill="#22c55e"><title>TOBtlCtrlHelpWin | menu/to | 0x2180C0 (620 B) | C</title></rect>
 <rect x="654.95" y="533" width="5.01" height="13" fill="#22c55e"><title>TOBtlDrawHelpWin | menu/to | 0x218330 (316 B) | C</title></rect>
 <rect x="660.03" y="533" width="2.22" height="13" fill="#22c55e"><title>TOBtlOpenHelpWin (+1 more) | menu/to | 0x218470 (140 B) | C</title></rect>
@@ -3992,7 +3992,7 @@
 <rect x="673.36" y="533" width="3.62" height="13" fill="#22c55e"><title>TOBtlSetChangeHelpMes | menu/to | 0x2187B8 (228 B) | C</title></rect>
 <rect x="677.04" y="533" width="2.09" height="13" fill="#22c55e"><title>TOBtlSetDirectHelpMes | menu/to | 0x2188A0 (132 B) | C</title></rect>
 <rect x="679.20" y="533" width="5.33" height="13" fill="#22c55e"><title>TOBtlInitInfoWin (+1 more) | menu/to | 0x218928 (336 B) | C</title></rect>
-<rect x="684.53" y="533" width="15.30" height="13" fill="#22c55e"><title>TOBtlDrawInfoWin | menu/to | 0x218A78 (964 B) | C | src/game/menu/to/to_218A78.c</title></rect>
+<rect x="684.53" y="533" width="15.30" height="13" fill="#22c55e"><title>TOBtlDrawInfoWin | menu/to | 0x218A78 (964 B) | C | src/game/menu/to/to_btl_hud.c</title></rect>
 <rect x="699.89" y="533" width="3.36" height="13" fill="#22c55e"><title>TOBtlInitInfoWinMes | menu/to | 0x218E40 (212 B) | C</title></rect>
 <rect x="703.32" y="533" width="27.87" height="13" fill="#22c55e"><title>TOBtlCtrlInfoWinMes (+3 more) | menu/to | 0x218F18 (1,756 B) | C</title></rect>
 <rect x="731.25" y="533" width="11.62" height="13" fill="#22c55e"><title>TOBtlElementLampFlags (+2 more) | menu/to | 0x2195F8 (732 B) | C</title></rect>
@@ -4022,7 +4022,7 @@
 <rect x="892.86" y="533" width="1.59" height="13" fill="#22c55e"><title>TOBtlPadScrollNop (+1 more) | menu/to | 0x21BDC0 (100 B) | C</title></rect>
 <rect x="894.51" y="533" width="11.36" height="13" fill="#22c55e"><title>TOBtlPadScrollDown (+2 more) | menu/to | 0x21BE28 (716 B) | C</title></rect>
 <rect x="905.94" y="533" width="62.14" height="13" fill="#22c55e"><title>TOBtlCtrlStatusWin (+2 more) | menu/to | 0x21C0F8 (3,916 B) | C</title></rect>
-<rect x="968.14" y="533" width="5.65" height="13" fill="#22c55e"><title>TOBtlMakeStatusBuff | menu/to | 0x21D048 (356 B) | C | src/game/menu/to/to_21D048.c</title></rect>
+<rect x="968.14" y="533" width="5.65" height="13" fill="#22c55e"><title>TOBtlMakeStatusBuff | menu/to | 0x21D048 (356 B) | C | src/game/menu/to/to_btl_target.c</title></rect>
 <rect x="973.86" y="533" width="17.20" height="13" fill="#22c55e"><title>TOBtlDrawStatusLimitGauge (+3 more) | menu/to | 0x21D1B0 (1,084 B) | C</title></rect>
 <rect x="991.12" y="533" width="3.36" height="13" fill="#22c55e"><title>TOBtlInitChrNum | menu/to | 0x21D5F0 (212 B) | C</title></rect>
 <rect x="994.55" y="533" width="3.36" height="13" fill="#22c55e"><title>TOBtlLoadTargetLists | menu/to | 0x21D6C8 (212 B) | C</title></rect>
@@ -4039,9 +4039,9 @@
 <rect x="1134.07" y="533" width="0.80" height="13" fill="#22c55e"><title>TOBtlGetChrMPmax | menu/to | 0x21F920 (28 B) | C</title></rect>
 <rect x="1134.58" y="533" width="0.80" height="13" fill="#22c55e"><title>TOBtlGetChrName | menu/to | 0x21F940 (28 B) | C</title></rect>
 <rect x="1135.09" y="533" width="1.14" height="13" fill="#22c55e"><title>TOBtlGetChrParamFontColor | menu/to | 0x21F960 (72 B) | C</title></rect>
-<rect x="1136.23" y="533" width="6.79" height="13" fill="#22c55e"><title>TOBtlInitActiveChrCursor (+1 more) | menu/to | 0x21F9A8 (428 B) | C | src/game/menu/to/to_21F9A8.c</title></rect>
+<rect x="1136.23" y="533" width="6.79" height="13" fill="#22c55e"><title>TOBtlInitActiveChrCursor (+1 more) | menu/to | 0x21F9A8 (428 B) | C | src/game/menu/to/to_btl_cursor.c</title></rect>
 <rect x="1143.08" y="533" width="10.09" height="13" fill="#22c55e"><title>TOBtlDrawActiveChrCursor | menu/to | 0x21FB58 (636 B) | C</title></rect>
-<rect x="1153.24" y="533" width="0.80" height="13" fill="#22c55e"><title>TOMenuInit | menu/to | 0x21FDD8 (44 B) | C | src/game/menu/to/to_21FDD8.c</title></rect>
+<rect x="1153.24" y="533" width="0.80" height="13" fill="#22c55e"><title>TOMenuInit | menu/to | 0x21FDD8 (44 B) | C | src/game/menu/to/to_menu.c</title></rect>
 <rect x="1154.00" y="533" width="3.24" height="13" fill="#22c55e"><title>TOMenuOpen | menu/to | 0x21FE08 (204 B) | C</title></rect>
 <rect x="1157.30" y="533" width="4.70" height="13" fill="#22c55e"><title>func_0021FED8 (+4 more) | menu/to | 0x21FED8 (296 B) | C</title></rect>
 <rect x="122.00" y="548" width="13.77" height="13" fill="#22c55e"><title>TOMenuGetPadStatus (+2 more) | menu/to | 0x220000 (868 B) | C</title></rect>
@@ -4060,7 +4060,7 @@
 <rect x="147.26" y="548" width="3.75" height="13" fill="#22c55e"><title>TOMenuAtelStart (+3 more) | menu/to | 0x220638 (236 B) | C</title></rect>
 <rect x="151.07" y="548" width="0.80" height="13" fill="#22c55e"><title>TOMenuToggleOpenParamHigh | menu/to | 0x220728 (28 B) | C</title></rect>
 <rect x="151.58" y="548" width="2.54" height="13" fill="#22c55e"><title>TOMenuQueuePushA (+1 more) | menu/to | 0x220748 (160 B) | C</title></rect>
-<rect x="154.12" y="548" width="3.24" height="13" fill="#22c55e"><title>func_002207E8 (+18 more) | menu/to | 0x2207E8 (204 B) | C | src/game/menu/to/to_2207E8.c</title></rect>
+<rect x="154.12" y="548" width="3.24" height="13" fill="#22c55e"><title>func_002207E8 (+18 more) | menu/to | 0x2207E8 (204 B) | C | src/game/menu/to/to_menu_data.c</title></rect>
 <rect x="157.42" y="548" width="0.83" height="13" fill="#22c55e"><title>TOMenuGetMainMes | menu/to | 0x2208B8 (52 B) | C</title></rect>
 <rect x="158.31" y="548" width="0.83" height="13" fill="#22c55e"><title>TOMenuGetMenu1Mes | menu/to | 0x2208F0 (52 B) | C</title></rect>
 <rect x="159.20" y="548" width="0.83" height="13" fill="#22c55e"><title>TOMenuGetMenu2Mes | menu/to | 0x220928 (52 B) | C</title></rect>
@@ -4116,7 +4116,7 @@
 <rect x="376.29" y="548" width="6.41" height="13" fill="#22c55e"><title>BtlEnd_BuildList (+1 more) | menu/tk | 0x223E98 (404 B) | C</title></rect>
 <rect x="382.76" y="548" width="1.46" height="13" fill="#22c55e"><title>BtlEnd_InitGilStep | menu/tk | 0x224030 (92 B) | C</title></rect>
 <rect x="384.29" y="548" width="14.66" height="13" fill="#22c55e"><title>TkBtlEndInit (+1 more) | menu/tk | 0x224090 (924 B) | C</title></rect>
-<rect x="399.01" y="548" width="9.71" height="13" fill="#22c55e"><title>TkMenuCtrlWorldMap (+6 more) | menu/to | 0x224430 (612 B) | C | src/game/menu/to/to_224430.c</title></rect>
+<rect x="399.01" y="548" width="9.71" height="13" fill="#22c55e"><title>TkMenuCtrlWorldMap (+6 more) | menu/to | 0x224430 (612 B) | C | src/game/menu/to/to_world_map.c</title></rect>
 <rect x="408.79" y="548" width="1.46" height="13" fill="#22c55e"><title>MenuWorldMap_CloseWindow (+2 more) | menu/to | 0x224698 (92 B) | C</title></rect>
 <rect x="410.31" y="548" width="9.01" height="13" fill="#22c55e"><title>TOMenuDrawWorldMapWindow (+2 more) | menu/to | 0x2246F8 (568 B) | C</title></rect>
 <rect x="419.32" y="548" width="0.80" height="13" fill="#22c55e"><title>TkMn2GetDrawEndMax | menu/tk | 0x224930 (12 B) | C | src/game/menu/tk/tk_mn2.c</title></rect>
@@ -4286,7 +4286,7 @@
 <rect x="513.52" y="563" width="0.80" height="13" fill="#22c55e"><title>TkMenuOpenAskYesNoWindow2 | menu | 0x236060 (28 B) | C</title></rect>
 <rect x="514.03" y="563" width="0.80" height="13" fill="#22c55e"><title>TkMenuGetAskYesNoWindow | menu | 0x236080 (12 B) | C</title></rect>
 <rect x="514.29" y="563" width="8.76" height="13" fill="#22c55e"><title>TOMenuCtrlYesNoWindow (+1 more) | menu | 0x236090 (552 B) | C</title></rect>
-<rect x="523.04" y="563" width="17.84" height="13" fill="#22c55e"><title>TOMenuDrawYesNoWindow (+3 more) | menu/to | 0x2362B8 (1,124 B) | C | src/game/menu/to/to_2362B8.c</title></rect>
+<rect x="523.04" y="563" width="17.84" height="13" fill="#22c55e"><title>TOMenuDrawYesNoWindow (+3 more) | menu/to | 0x2362B8 (1,124 B) | C | src/game/menu/to/to_subcmd.c</title></rect>
 <rect x="540.95" y="563" width="3.62" height="13" fill="#22c55e"><title>MenuSubCmd_OpenMainB | menu/to | 0x236720 (228 B) | C</title></rect>
 <rect x="544.63" y="563" width="5.40" height="13" fill="#22c55e"><title>MenuSubCmd_OpenMainC (+2 more) | menu/to | 0x236808 (340 B) | C</title></rect>
 <rect x="550.09" y="563" width="0.80" height="13" fill="#22c55e"><title>MenuSubCmd_OpenA | menu/to | 0x236960 (28 B) | C</title></rect>
