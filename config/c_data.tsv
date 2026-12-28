@@ -31,6 +31,7 @@ game/menu/tk/tk_23C658	.data.tk_tuto	0x326300	0x20	g_TkMenuTutoLinkDummy=0x1c
 game/menu/tk/tk_23CBD0	.data.tk_load	0x3263e8	0x20	g_TkMenuLoadLinkDummy=0x1c
 game/menu/tk/tk_23CBD0	.data.tk_save	0x326410	0x20
 game/menu/tk/tk_242040	.data.tk_first_read	0x326440	0x20
+game/menu/tk/tk_220F30	.data.tk_btl_end	0x326468	0x20
 game/sqs/decode	.data.atel13	0x327058	0x10
 game/sqs/decode	.data.sa_decode	0x327070	0xc
 game/op/opus_294CD8	.data	0x373118	0x430
