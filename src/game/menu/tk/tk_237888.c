@@ -1440,3 +1440,31 @@ V5Proc g_TkMenuWShopProcs PAL_DATA("tk_wshop") = {
     .remove = (void (*)(V5Proc *))TkMenuWShopRemoveNop,
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TkMn2GetWShopPos loads four s16 values even for the two icon rectangles.
+ * g_TkMn2WShopPanelPos names the first two fields of the panel rectangle. */
+int g_TkMn2WShopPlateColor0 PAL_DATA("wshop_color0") = 0;
+int g_TkMn2WShopPlateColor1 PAL_DATA("wshop_color1") = 0;
+s16 g_TkMn2WShopCompareWeaponOfs[2] PAL_DATA("wshop_weapon") = { 0 };
+s16 g_TkMn2WShopCompareIcon0Pos[4] PAL_DATA("wshop_icon0") = { 0 };
+s16 g_TkMn2WShopCompareAbilitiesPos0[2] PAL_DATA("wshop_abilities0") = { 0 };
+s16 g_TkMn2WShopCompareIcon1Pos[4] PAL_DATA("wshop_icon1") = { 0 };
+s16 g_TkMn2WShopCompareAbilitiesPos1[2] PAL_DATA("wshop_abilities1") = { 0 };
+FlagRec g_TkMn2WShopComparePlate PAL_DATA("wshop_compare") = { 0 };
+s16 g_TkMn2WShopComparePlateRect[4] PAL_DATA("wshop_compare_rect") = { 0 };
+Pt16s g_TkMn2WShopListOfs PAL_DATA("wshop_list") = { 0 };
+s16 g_TkMn2WShopPanelRect[4] PAL_DATA("wshop_panel") = { 0 };
+s16 g_TkMn2WShopBuySellItemPlateRect[4] PAL_DATA("wshop_item_rect") = { 0 };
+s16 g_TkMn2WShopBuySellGilShapeOfs1[2] PAL_DATA("wshop_gil_shape1") = { 0 };
+s16 g_TkMn2WShopBuySellGilShapeOfs2[2] PAL_DATA("wshop_gil_shape2") = { 0 };
+s16 g_TkMn2WShopBuySellGilPlatePos[2] PAL_DATA("wshop_gil_pos") = { 0 };
+s16 g_TkMn2WShopBuySellGilPlateRect[4] PAL_DATA("wshop_gil_rect") = { 0 };
+s16 g_TkMn2WShopBuySellPriceOfs[2] PAL_DATA("wshop_price") = { 0 };
+s16 g_TkMn2WShopBuySellRemainGilOfs[2] PAL_DATA("wshop_remain") = { 0 };
+s16 g_TkMn2WShopBuySellWeaponOfs[2] PAL_DATA("wshop_buy_weapon") = { 0 };
+s16 g_TkMn2WShopScrollBarRect[4] PAL_DATA("wshop_scroll") = { 0 };
+Pt16s g_TkMn2WShopOwnerFacePos PAL_DATA("wshop_face") = { 0 };
+FlagRec g_TkMn2WShopBuySellPlate PAL_DATA("wshop_buy") = { 0 };
+FlagRec g_TkMn2WShopBuySellItemPlate PAL_DATA("wshop_buy_item") = { 0 };
+#endif

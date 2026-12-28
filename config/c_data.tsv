@@ -291,6 +291,29 @@ game/menu/tk/tk_234A30	.data.config_jp_hdd	0x325fb8	0x28
 game/menu/tk/tk_234A30	.data.config_jp_no_hdd	0x325fe0	0x24
 game/menu/tk/tk_234A30	.data.tk_config	0x326008	0x20	g_TkMenuConfigLinkDummy=0x1c
 game/menu/tk/tk_237888	.data.tk_wshop	0x326040	0x20	g_TkMenuWShopLinkDummy=0x1c
+game/menu/tk/tk_237888	.data.wshop_color0	0x326064	0x4
+game/menu/tk/tk_237888	.data.wshop_color1	0x326068	0x4
+game/menu/tk/tk_237888	.data.wshop_weapon	0x326070	0x4
+game/menu/tk/tk_237888	.data.wshop_icon0	0x326078	0x8
+game/menu/tk/tk_237888	.data.wshop_abilities0	0x326080	0x4
+game/menu/tk/tk_237888	.data.wshop_icon1	0x326088	0x8
+game/menu/tk/tk_237888	.data.wshop_abilities1	0x326090	0x4
+game/menu/tk/tk_237888	.data.wshop_compare	0x326098	0x18
+game/menu/tk/tk_237888	.data.wshop_compare_rect	0x3260b0	0x8
+game/menu/tk/tk_237888	.data.wshop_list	0x3260b8	0x4	D_003260BA=0x2
+game/menu/tk/tk_237888	.data.wshop_panel	0x3260c0	0x8	g_TkMn2WShopPanelPos=0x0	g_TkMn2WShopPanelPosY=0x2
+game/menu/tk/tk_237888	.data.wshop_item_rect	0x3260c8	0x8
+game/menu/tk/tk_237888	.data.wshop_gil_shape1	0x3260d0	0x4
+game/menu/tk/tk_237888	.data.wshop_gil_shape2	0x3260d8	0x4
+game/menu/tk/tk_237888	.data.wshop_gil_pos	0x3260e0	0x4
+game/menu/tk/tk_237888	.data.wshop_gil_rect	0x3260e8	0x8
+game/menu/tk/tk_237888	.data.wshop_price	0x3260f0	0x4
+game/menu/tk/tk_237888	.data.wshop_remain	0x3260f8	0x4
+game/menu/tk/tk_237888	.data.wshop_buy_weapon	0x326100	0x4
+game/menu/tk/tk_237888	.data.wshop_scroll	0x326108	0x8
+game/menu/tk/tk_237888	.data.wshop_face	0x326110	0x4
+game/menu/tk/tk_237888	.data.wshop_buy	0x326118	0x18
+game/menu/tk/tk_237888	.data.wshop_buy_item	0x326130	0x18
 game/menu/tk/tk_23A450	.data.tk_ishop	0x326148	0x20	g_TkMenuIShopLinkDummy=0x1c
 game/menu/tk/tk_23C658	.data.tutorials	0x326290	0x70
 game/menu/tk/tk_23C658	.data.tk_tuto	0x326300	0x20	g_TkMenuTutoLinkDummy=0x1c

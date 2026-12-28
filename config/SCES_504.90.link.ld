@@ -1956,6 +1956,102 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x25b60, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.tk_wshop)");
         . = 0x326060 - 0x300500;
         build/build/cut/data.data_00326060.s.o(.data)
+        . = 0x326064 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_color0)
+        ASSERT(. == ADDR(.data) + 0x25b68, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_color0)");
+        . = 0x326068 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_color1)
+        ASSERT(. == ADDR(.data) + 0x25b6c, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_color1)");
+        . = 0x32606c - 0x300500;
+        build/build/cut/data.data_0032606C.s.o(.data)
+        . = 0x326070 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_weapon)
+        ASSERT(. == ADDR(.data) + 0x25b74, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_weapon)");
+        . = 0x326074 - 0x300500;
+        build/build/cut/data.data_00326074.s.o(.data)
+        . = 0x326078 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_icon0)
+        ASSERT(. == ADDR(.data) + 0x25b80, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_icon0)");
+        . = 0x326080 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_abilities0)
+        ASSERT(. == ADDR(.data) + 0x25b84, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_abilities0)");
+        . = 0x326084 - 0x300500;
+        build/build/cut/data.data_00326084.s.o(.data)
+        . = 0x326088 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_icon1)
+        ASSERT(. == ADDR(.data) + 0x25b90, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_icon1)");
+        . = 0x326090 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_abilities1)
+        ASSERT(. == ADDR(.data) + 0x25b94, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_abilities1)");
+        . = 0x326094 - 0x300500;
+        build/build/cut/data.data_00326094.s.o(.data)
+        . = 0x326098 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_compare)
+        ASSERT(. == ADDR(.data) + 0x25bb0, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_compare)");
+        . = 0x3260b0 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_compare_rect)
+        ASSERT(. == ADDR(.data) + 0x25bb8, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_compare_rect)");
+        . = 0x3260b8 - 0x300500;
+        D_003260BA = . + 0x2;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_list)
+        ASSERT(. == ADDR(.data) + 0x25bbc, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_list)");
+        . = 0x3260bc - 0x300500;
+        build/build/cut/data.data_003260BC.s.o(.data)
+        . = 0x3260c0 - 0x300500;
+        g_TkMn2WShopPanelPos = . + 0x0;
+        g_TkMn2WShopPanelPosY = . + 0x2;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_panel)
+        ASSERT(. == ADDR(.data) + 0x25bc8, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_panel)");
+        . = 0x3260c8 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_item_rect)
+        ASSERT(. == ADDR(.data) + 0x25bd0, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_item_rect)");
+        . = 0x3260d0 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_gil_shape1)
+        ASSERT(. == ADDR(.data) + 0x25bd4, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_gil_shape1)");
+        . = 0x3260d4 - 0x300500;
+        build/build/cut/data.data_003260D4.s.o(.data)
+        . = 0x3260d8 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_gil_shape2)
+        ASSERT(. == ADDR(.data) + 0x25bdc, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_gil_shape2)");
+        . = 0x3260dc - 0x300500;
+        build/build/cut/data.data_003260DC.s.o(.data)
+        . = 0x3260e0 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_gil_pos)
+        ASSERT(. == ADDR(.data) + 0x25be4, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_gil_pos)");
+        . = 0x3260e4 - 0x300500;
+        build/build/cut/data.data_003260E4.s.o(.data)
+        . = 0x3260e8 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_gil_rect)
+        ASSERT(. == ADDR(.data) + 0x25bf0, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_gil_rect)");
+        . = 0x3260f0 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_price)
+        ASSERT(. == ADDR(.data) + 0x25bf4, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_price)");
+        . = 0x3260f4 - 0x300500;
+        build/build/cut/data.data_003260F4.s.o(.data)
+        . = 0x3260f8 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_remain)
+        ASSERT(. == ADDR(.data) + 0x25bfc, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_remain)");
+        . = 0x3260fc - 0x300500;
+        build/build/cut/data.data_003260FC.s.o(.data)
+        . = 0x326100 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_buy_weapon)
+        ASSERT(. == ADDR(.data) + 0x25c04, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_buy_weapon)");
+        . = 0x326104 - 0x300500;
+        build/build/cut/data.data_00326104.s.o(.data)
+        . = 0x326108 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_scroll)
+        ASSERT(. == ADDR(.data) + 0x25c10, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_scroll)");
+        . = 0x326110 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_face)
+        ASSERT(. == ADDR(.data) + 0x25c14, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_face)");
+        . = 0x326114 - 0x300500;
+        build/build/cut/data.data_00326114.s.o(.data)
+        . = 0x326118 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_buy)
+        ASSERT(. == ADDR(.data) + 0x25c30, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_buy)");
+        . = 0x326130 - 0x300500;
+        build/src/game/menu/tk/tk_237888.c.o(.data.wshop_buy_item)
+        ASSERT(. == ADDR(.data) + 0x25c48, "Wrong size: build/src/game/menu/tk/tk_237888.c.o(.data.wshop_buy_item)");
         . = 0x326148 - 0x300500;
         g_TkMenuIShopLinkDummy = . + 0x1c;
         build/src/game/menu/tk/tk_23A450.c.o(.data.tk_ishop)
