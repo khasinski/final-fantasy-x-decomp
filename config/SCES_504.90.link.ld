@@ -2082,12 +2082,20 @@ SECTIONS
         build/src/game/op/op_2B1720.c.o(.data.opus_callbacks)
         ASSERT(. == ADDR(.data) + 0x73320, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.opus_callbacks)");
         . = 0x373820 - 0x300500;
-        build/build/cut/data.data_00373820.s.o(.data)
+        build/src/game/op/op_2B1720.c.o(.data.op_particle_heap)
+        ASSERT(. == ADDR(.data) + 0xf3320, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.op_particle_heap)");
+        . = 0x3f3820 - 0x300500;
+        build/build/cut/data.data_003F3820.s.o(.data)
         . = 0x3f3900 - 0x300500;
         build/src/game/op/op_2CEFF0.c.o(.data.op_tex_sizes)
         ASSERT(. == ADDR(.data) + 0xf3440, "Wrong size: build/src/game/op/op_2CEFF0.c.o(.data.op_tex_sizes)");
         . = 0x3f3940 - 0x300500;
         build/build/cut/data.data_003F3940.s.o(.data)
+        . = 0x3f3a00 - 0x300500;
+        build/src/game/op/op_2B1720.c.o(.data.op_effect_packets)
+        ASSERT(. == ADDR(.data) + 0x1e3500, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.op_effect_packets)");
+        . = 0x4e3a00 - 0x300500;
+        build/build/cut/data.data_004E3A00.s.o(.data)
         . = 0x4f4120 - 0x300500;
         build/src/game/op/op_2B4FF8.c.o(.data.op_axis_y)
         ASSERT(. == ADDR(.data) + 0x1f3c30, "Wrong size: build/src/game/op/op_2B4FF8.c.o(.data.op_axis_y)");

@@ -15,6 +15,14 @@
 #define OP_PARTICLE_HEAP_SIZE 0x80000
 #define OP_EFFECT_PACKET_SIZE 0xF0000 /* the shared packet buffer at g_OpEffectPacketBufPtr */
 
+#ifndef FFX_PARTIAL_EE
+/* op_effect_init supplies exactly this many bytes to pppInitEnv.
+ * The three script passes use the same end pointer for shared packets.
+ * Storage beyond that limit belongs to neither of these definitions. */
+u8 g_OpPartHeapBuf[OP_PARTICLE_HEAP_SIZE] PAL_DATA("op_particle_heap") __attribute__((aligned(16))) = { 0 };
+u8 g_OpEffectPacketBuf[OP_EFFECT_PACKET_SIZE] PAL_DATA("op_effect_packets") __attribute__((aligned(16))) = { 0 };
+#endif
+
 /* Clears the slots of the particle systems and the heap they share. */
 void op_effect_init(int unused)
 {

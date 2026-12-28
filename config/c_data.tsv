@@ -350,7 +350,9 @@ game/op/opp_2AC750	.data.opp_draw	0x3736c0	0x4c
 game/op/opp_2AE5F0	.data.opp_channel_fields	0x373720	0x8
 game/op/opp_2AC750	.data.opp_anim	0x373728	0x68
 game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
+game/op/op_2B1720	.data.op_particle_heap	0x373820	0x80000
 game/op/op_2CEFF0	.data.op_tex_sizes	0x3f3900	0x40
+game/op/op_2B1720	.data.op_effect_packets	0x3f3a00	0xf0000
 game/op/op_2B4FF8	.data.op_axis_y	0x4f4120	0x10
 game/op/op_2B4FF8	.data.op_axis_z	0x4f4130	0x10
 game/op/op_2B6B50	.data.op_prim_sizes	0x4f4140	0x20	D_004F4140=0
