@@ -1543,3 +1543,23 @@ int g_SceCdDiskReadyBindState PAL_DATA("cd_ready_bind") = -1;
 int g_SceCdSCmdBindState PAL_DATA("cd_scmd_bind") = -1;
 int g_SceCdInitBindState PAL_DATA("cd_init_bind") = -1;
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* Transfer sizes bound the portions in use. In particular, the request
+ * submitted by sceCdRead is one R7CdRead, despite the page-sized gap
+ * before the completion block. The callback receives 0x90 bytes. */
+int g_SceCdInitCount PAL_DATA("cd_init_count") = 0;
+volatile int g_SceCdFuncCode PAL_DATA("cd_func_code") = 0;
+volatile int g_SceCdCallbackFuncCode PAL_DATA("cd_callback_code") = 0;
+R7CdRead g_SceCdReadRequest PAL_DATA("cd_read_request") = { 0 };
+int g_SceCdReadCompletion[sizeof(SifReadCompletion) / sizeof(int)] PAL_DATA("cd_read_completion") = { 0 };
+int g_SceCdCurReadPos PAL_DATA("cd_read_position") = 0;
+SifClientData g_SceCdNCmdClient PAL_DATA("cd_ncmd_client") = { 0 };
+SifClientData g_SceCdSCmdClient PAL_DATA("cd_scmd_client") = { 0 };
+
+/* The TOC reply uses two words of the N-command return area. The
+ * longest S-command reply in this unit is the 24 bytes for RPC 0x1A. */
+int g_SceCdNcmdDiskReadyRecvBuf[2] PAL_DATA("cd_ncmd_reply") = { 0 };
+int g_SceCdSCmdRecvBuf[6] PAL_DATA("cd_scmd_reply") = { 0 };
+int g_SceCdMmodeSendBuf PAL_DATA("cd_mmode_word") = 0;
+#endif

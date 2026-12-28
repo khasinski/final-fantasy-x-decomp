@@ -2723,7 +2723,56 @@ SECTIONS
         build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_init_bind)
         ASSERT(. == ADDR(.data) + 0x265f10, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_init_bind)");
         . = 0x566410 - 0x300500;
-        build/build/cut/data.data_00566410.s.o(.data)
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_init_count)
+        ASSERT(. == ADDR(.data) + 0x265f14, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_init_count)");
+        . = 0x566414 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_func_code)
+        ASSERT(. == ADDR(.data) + 0x265f18, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_func_code)");
+        . = 0x566418 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_callback_code)
+        ASSERT(. == ADDR(.data) + 0x265f1c, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_callback_code)");
+        . = 0x56641c - 0x300500;
+        build/build/cut/data.data_0056641C.s.o(.data)
+        . = 0x566440 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_ncmd_reply)
+        ASSERT(. == ADDR(.data) + 0x265f48, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_ncmd_reply)");
+        . = 0x566448 - 0x300500;
+        build/build/cut/data.data_00566448.s.o(.data)
+        . = 0x5664c0 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_read_request)
+        ASSERT(. == ADDR(.data) + 0x265fd8, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_read_request)");
+        . = 0x5664d8 - 0x300500;
+        build/build/cut/data.data_005664D8.s.o(.data)
+        . = 0x5674c0 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_read_completion)
+        ASSERT(. == ADDR(.data) + 0x267050, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_read_completion)");
+        . = 0x567550 - 0x300500;
+        build/build/cut/data.data_00567550.s.o(.data)
+        . = 0x567580 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_read_position)
+        ASSERT(. == ADDR(.data) + 0x267084, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_read_position)");
+        . = 0x567584 - 0x300500;
+        build/build/cut/data.data_00567584.s.o(.data)
+        . = 0x567590 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_ncmd_client)
+        ASSERT(. == ADDR(.data) + 0x2670b8, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_ncmd_client)");
+        . = 0x5675b8 - 0x300500;
+        build/build/cut/data.data_005675B8.s.o(.data)
+        . = 0x5675c0 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_scmd_reply)
+        ASSERT(. == ADDR(.data) + 0x2670d8, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_scmd_reply)");
+        . = 0x5675d8 - 0x300500;
+        build/build/cut/data.data_005675D8.s.o(.data)
+        . = 0x567a00 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_mmode_word)
+        ASSERT(. == ADDR(.data) + 0x267504, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_mmode_word)");
+        . = 0x567a04 - 0x300500;
+        build/build/cut/data.data_00567A04.s.o(.data)
+        . = 0x567e08 - 0x300500;
+        build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_scmd_client)
+        ASSERT(. == ADDR(.data) + 0x267930, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_scmd_client)");
+        . = 0x567e30 - 0x300500;
+        build/build/cut/data.data_00567E30.s.o(.data)
         . = 0x567e40 - 0x300500;
         build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_quant)
         ASSERT(. == ADDR(.data) + 0x267990, "Wrong size: build/src/sdk/libipu/libipu_2E2220.c.o(.data.ipu_quant)");
