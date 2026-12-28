@@ -849,3 +849,14 @@ void MenuLimit_CloseAll(void)
 
 void MenuLimit_RemoveNop(void) {
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuLimitProcs __attribute__((section(".data.tk_limit"))) = {
+    .update = (int (*)())TkMenuCtrlLimit,
+    .draw = (int (*)())MenuLimit_Draw,
+    .onRegister = (void (*)(V5Proc *, int))MenuLimit_InitScene,
+    .activate = (void (*)(V5Proc *, int))MenuLimit_Open,
+    .sleep = (void (*)(V5Proc *))MenuLimit_CloseAll,
+    .remove = (void (*)(V5Proc *))MenuLimit_RemoveNop,
+};
+#endif
