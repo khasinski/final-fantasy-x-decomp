@@ -608,6 +608,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x231d8, "Wrong size: build/src/game/menu/to/to_2021E8.c.o(.data.messages)");
         . = 0x3236d8 - 0x300500;
         build/build/cut/data.data_003236D8.s.o(.data)
+        . = 0x323710 - 0x300500;
+        build/src/game/menu/to/to_208448.c.o(.data.windows)
+        ASSERT(. == ADDR(.data) + 0x23348, "Wrong size: build/src/game/menu/to/to_208448.c.o(.data.windows)");
+        . = 0x323848 - 0x300500;
+        build/build/cut/data.data_00323848.s.o(.data)
         . = 0x327058 - 0x300500;
         build/src/game/sqs/decode.c.o(.data.atel13)
         ASSERT(. == ADDR(.data) + 0x26b68, "Wrong size: build/src/game/sqs/decode.c.o(.data.atel13)");

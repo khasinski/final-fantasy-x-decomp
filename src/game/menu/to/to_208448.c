@@ -509,3 +509,23 @@ void *TOWinGetBuildDateString(void)
 {
     return &g_TOWinBuildDateString;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The full-size variants differ only in how they initialize the frame. */
+#define WINDOW_STYLE(style, init) { TOWin##style##init, TOWin##style##Open, TOWin##style##Idle, \
+                                    TOWin##style##Close, TOWin##style##End, TOWin##style##Draw }
+const WindowCallbacks g_TOWindowCallbacks[13] __attribute__((section(".data.windows"))) = {
+    WINDOW_STYLE(GrowRight, Init),
+    WINDOW_STYLE(Instant, Init),
+    WINDOW_STYLE(Instant, Init),
+    WINDOW_STYLE(SlideFromTop, FullInit),
+    WINDOW_STYLE(SlideFromBottom, Init),
+    WINDOW_STYLE(SlideFromBottom, FullInit),
+    WINDOW_STYLE(SlideFromLeft, Init),
+    WINDOW_STYLE(SlideFromLeft, FullInit),
+    WINDOW_STYLE(SlideFromRight, Init),
+    WINDOW_STYLE(SlideFromRight, FullInit),
+    { TOWinStripInit, TOWinStripOpen, TOWinStripIdle, TOWinStripClose, TOWinStripEnd, _TODrawWindowHelp }
+};
+#undef WINDOW_STYLE
+#endif
