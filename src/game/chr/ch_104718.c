@@ -1183,3 +1183,10 @@ s32 Ch_MemMoveEventMgrp(void)
     }
     return 0;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Index in the character parameter table for each system motion group. */
+s8 g_ChrSysMotionTblIndex[] PAL_DATA("chr_motion_groups") = {
+    5, 6, 7, 8, 0, 0, 0, 0, 2
+};
+#endif

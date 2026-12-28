@@ -571,7 +571,10 @@ SECTIONS
         build/src/game/main/sg_1041C8.c.o(.data.sg_registers)
         ASSERT(. == ADDR(.data) + 0x30a8, "Wrong size: build/src/game/main/sg_1041C8.c.o(.data.sg_registers)");
         . = 0x3035a8 - 0x300500;
-        build/build/cut/data.data_003035A8.s.o(.data)
+        build/src/game/chr/ch_104718.c.o(.data.chr_motion_groups)
+        ASSERT(. == ADDR(.data) + 0x30b1, "Wrong size: build/src/game/chr/ch_104718.c.o(.data.chr_motion_groups)");
+        . = 0x3035b1 - 0x300500;
+        build/build/cut/data.data_003035B1.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");
