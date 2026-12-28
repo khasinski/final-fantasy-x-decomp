@@ -1296,3 +1296,9 @@ void Ch_DrawMain(void)
     }
     Ch_SetFuka(4, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The six positions projected by Ch_CalcScreenBounds. */
+s8 g_ChrScreenBoundOptpos[] PAL_DATA("chr_bound_positions") = { 1, 4, 5, 6, 7, 8 };
+s8 EnableClothSystem PAL_DATA("chr_cloth_enabled") = 1;
+#endif
