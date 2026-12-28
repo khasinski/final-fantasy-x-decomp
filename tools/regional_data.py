@@ -11,6 +11,7 @@ from tools.ee_elf import LAYOUTS
 from tools.pal_fields import fields
 from tools.pal_sine import generate
 from tools.target_image import DATA, regions
+from tools.targets import REGISTRY
 from tools.verify_target import CROSS, compile_unit, elf_sections, elf_symbols, unit_defines
 
 
@@ -103,10 +104,13 @@ def check_object(blob, items, addresses):
 
 
 def compile_data(key, layout, work):
-    path = DATA / f"{key}.json"
+    # Shared layouts use one placement policy. The compiler still receives
+    # the disc's own defines and flags below.
+    layout_key = REGISTRY.get(key, {}).get("layout", key)
+    path = DATA / f"{layout_key}.json"
     if not path.is_file():
         return [], []
-    requested = plan(key, json.loads(path.read_bytes()), layout["symbols"])
+    requested = plan(layout_key, json.loads(path.read_bytes()), layout["symbols"])
     if not requested:
         return [], []
     generate()
