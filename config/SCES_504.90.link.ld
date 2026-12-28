@@ -1353,12 +1353,59 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x24483, "Wrong size: build/src/game/menu/tk/tk_20EC90.c.o(.data.track_lengths)");
         . = 0x324983 - 0x300500;
         build/build/cut/data.data_00324983.s.o(.data)
+        . = 0x3249a0 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_window_active)
+        ASSERT(. == ADDR(.data) + 0x244a4, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_window_active)");
+        . = 0x3249a4 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_two_select)
+        ASSERT(. == ADDR(.data) + 0x244a8, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_two_select)");
+        . = 0x3249a8 - 0x300500;
+        build/build/cut/data.data_003249A8.s.o(.data)
         . = 0x3249aa - 0x300500;
         D_003249AA = . + 0x0;
         build/src/game/menu/to/to_214650.c.o(.data.btl_status_visible)
         ASSERT(. == ADDR(.data) + 0x244ab, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_status_visible)");
         . = 0x3249ab - 0x300500;
         build/build/cut/data.data_003249AB.s.o(.data)
+        . = 0x3249c0 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_windows)
+        ASSERT(. == ADDR(.data) + 0x24b20, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_windows)");
+        . = 0x325020 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_depth)
+        ASSERT(. == ADDR(.data) + 0x24b21, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_depth)");
+        . = 0x325021 - 0x300500;
+        build/build/cut/data.data_00325021.s.o(.data)
+        . = 0x325022 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_min_width)
+        ASSERT(. == ADDR(.data) + 0x24b24, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_min_width)");
+        . = 0x325024 - 0x300500;
+        build/build/cut/data.data_00325024.s.o(.data)
+        . = 0x325030 - 0x300500;
+        g_TOBtlTargetSelectedMask = . + 0xa8;
+        D_003250E0 = . + 0xb0;
+        D_00325134 = . + 0x104;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_target)
+        ASSERT(. == ADDR(.data) + 0x24c64, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_target)");
+        . = 0x325164 - 0x300500;
+        build/build/cut/data.data_00325164.s.o(.data)
+        . = 0x325170 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_target_saved)
+        ASSERT(. == ADDR(.data) + 0x24da4, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_target_saved)");
+        . = 0x3252a4 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_active_chr)
+        ASSERT(. == ADDR(.data) + 0x24da6, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_active_chr)");
+        . = 0x3252a6 - 0x300500;
+        build/build/cut/data.data_003252A6.s.o(.data)
+        . = 0x3252a8 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_pending)
+        ASSERT(. == ADDR(.data) + 0x24df0, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_pending)");
+        . = 0x3252f0 - 0x300500;
+        build/build/cut/data.data_003252F0.s.o(.data)
+        . = 0x325670 - 0x300500;
+        build/src/game/menu/to/to_214650.c.o(.data.btl_gil_amount)
+        ASSERT(. == ADDR(.data) + 0x25174, "Wrong size: build/src/game/menu/to/to_214650.c.o(.data.btl_gil_amount)");
+        . = 0x325674 - 0x300500;
+        build/build/cut/data.data_00325674.s.o(.data)
         . = 0x325678 - 0x300500;
         build/src/game/menu/to/to_21FDD8.c.o(.data.menu_draw)
         ASSERT(. == ADDR(.data) + 0x25194, "Wrong size: build/src/game/menu/to/to_21FDD8.c.o(.data.menu_draw)");

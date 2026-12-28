@@ -1110,3 +1110,23 @@ void _TOBtlDrawTargetCursor(void)
 /* TODrawBtlWindow draws the status window while this flag is set. */
 s8 g_TOBtlStatusWinDisp PAL_DATA("btl_status_visible") = 1;
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TOInitBtlWindow clears all eight windows. The action depth selects the
+ * current window as commands are pushed and cancelled. */
+s32 g_TOBtlWindowActive PAL_DATA("btl_window_active") = 0;
+s32 g_TOBtlTwoSelectMode PAL_DATA("btl_two_select") = 0;
+BattleMenuWindow g_TOBtlMenuWindowStack[8] PAL_DATA("btl_windows") = { 0 };
+s8 g_BtlActionDepth PAL_DATA("btl_depth") = 0;
+s16 g_TOBtlWindowMinWidth PAL_DATA("btl_min_width") = 0;
+
+/* Moving to the next action saves the whole selection, including the
+ * selected mask and both group arrays. Going back restores the copy. */
+BattleTargetSelection toTarget PAL_DATA("btl_target") = { 0 };
+BattleTargetSelection g_TOBtlSavedTargetSelection PAL_DATA("btl_target_saved") = { 0 };
+s16 g_TOBtlActiveChrIdx PAL_DATA("btl_active_chr") = 0;
+
+/* The command preview and MsSetBtlCommand share one four-action command. */
+BattleCommand g_TOBtlPendingCommand PAL_DATA("btl_pending") = { 0 };
+s32 g_TOBtlGilInputAmount PAL_DATA("btl_gil_amount") = 0;
+#endif
