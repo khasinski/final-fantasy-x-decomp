@@ -1546,3 +1546,8 @@ MonsterCaptureEntry g_AtelMonsterCaptureGroups[CAPTURE_GROUP_ENTRY_COUNT]
     {316, 1000, 101}, {317, 1000, 102}, {318, 1000, 102}
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TkCdSizeKBCached queries the disc only while the cache is negative. */
+int g_TkCdSizeKBCached PAL_DATA("tk_cd_size_kb") = -1;
+#endif

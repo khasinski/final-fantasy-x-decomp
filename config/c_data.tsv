@@ -65,6 +65,7 @@ game/atel/atel_14C3A8	.data.atel_digits64	0x30bac0	0x18
 game/atel/atel_14D610	.data.atel_names_wide	0x30bad8	0xd4
 game/atel/atel_14D610	.data.atel_names_inverse	0x30bbb0	0x200
 game/atel/atel_14D940	.data.atel_party	0x30bdb0	0x1c
+game/atel/atel_14D940	.data.tk_cd_size_kb	0x30bdcc	0x4
 game/chr/chr_14F3E0	.data.atel4	0x30bde8	0x470
 game/chr/chr_150550	.data.atel5	0x30c258	0x8f0
 game/battle/battle_1543E0	.data.atel6	0x30cb48	0x8a0
