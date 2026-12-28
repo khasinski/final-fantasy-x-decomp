@@ -1003,6 +1003,9 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x265f10, "Wrong size: build/src/sdk/libcdvd/libcdvd.c.o(.data.cd_init_bind)");
         . = 0x566410 - 0x300500;
         build/build/cut/data.data_00566410.s.o(.data)
+        . = 0x567eb4 - 0x300500;
+        build/src/sdk/libgcc/libgcc2.c.o(.data.crt_dtor_cursor)
+        ASSERT(. == ADDR(.data) + 0x2679b8, "Wrong size: build/src/sdk/libgcc/libgcc2.c.o(.data.crt_dtor_cursor)");
         . = 0x567eb8 - 0x300500;
         build/src/sdk/newlib/libc/reent/impure.c.o(.data)
         ASSERT(. == ADDR(.data) + 0x267ca8, "Wrong size: build/src/sdk/newlib/libc/reent/impure.c.o(.data)");

@@ -337,3 +337,9 @@ unsigned long __umoddi3(unsigned long u, unsigned long v)
 
   return w;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* __do_global_dtors advances the cursor before calling each destructor. */
+extern void (*D_0057CBBC[])(void);
+void (**g_CrtFuncListCursor)(void) PAL_DATA("crt_dtor_cursor") = D_0057CBBC;
+#endif
