@@ -1,12 +1,29 @@
 """Small synthetic fixtures for the experimental PAL effect build."""
 import struct
+from types import SimpleNamespace
 import unittest
 
 from tools.effect_exports import resolve
+from tools.effect_fields import callbacks, ov
 from tools.relink_effects import HI16, LO16, place, verify_fields
 
 
 class LinkTests(unittest.TestCase):
+    def test_only_owned_slots_and_allow_empty_rows(self):
+        body = bytearray(256)
+        addr = 0x26ad28
+        struct.pack_into("<I", body, 0x48, addr)
+        struct.pack_into("<I", body, 0x98, addr)
+        struct.pack_into("<I", body, 0xb8, addr)  # first word is not a callback
+        struct.pack_into("<I", body, 0xc0, addr)
+        unit = SimpleNamespace(symbols={"particle_data_header": ov.BASE + 0x40})
+        functions = {addr: "run"}
+        self.assertEqual(callbacks(1, [], body, functions), {})
+        self.assertEqual(callbacks(1, [unit], body, functions), {0x48: addr, 0x98: addr})
+        struct.pack_into("<I", body, 0xf0, ov.BASE + 0x40)
+        vector = SimpleNamespace(symbols={"g_particle_prop_ops_tbl": ov.BASE + 0xf0})
+        self.assertEqual(callbacks(1, [vector], body, functions), {0x48: addr, 0x98: addr})
+
     def test_partial_overlap(self):
         image, mask = bytearray(12), bytearray(12)
         place(image, mask, 4, b"abcde")

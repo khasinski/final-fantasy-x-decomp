@@ -68,11 +68,13 @@ def resolve(needed, control, target):
         yield addr, new + offset, owner, offset, fixed, sorted(names)
 
 
-def export_maps(groups, folder):
+def export_maps(groups, folder, callbacks):
     links = json.loads((OUT / "links.json").read_bytes())
     if links["control"]["sha256"] != REGISTRY["pal"]["elf_sha256"]:
         raise ValueError("Wrong retail EE image")
     needed = imports(groups)
+    for addr, name in callbacks.items():
+        needed.setdefault(addr, set()).add(name)
     base = linked("control", links["control"])
     maps = {}
     for key in ("control", *SHIFTS):

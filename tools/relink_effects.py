@@ -3,11 +3,13 @@ from collections import Counter
 from contextlib import nullcontext
 import json
 from pathlib import Path
+import struct
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from tools import overlay_targets as ov
 from tools.effect_exports import export_maps
+from tools.effect_fields import inventory
 from tools.port_units import HI16, LO16, J26, R32, signed, word
 from tools.shift_pal import OUT
 
@@ -59,7 +61,7 @@ def verify_fields(old, new, refs, original, mapped):
         raise ValueError("Missing low half")
 
 
-def rebuild(entries, data, exports, fixed, stats):
+def rebuild(entries, data, exports, fixed, callbacks, stats):
     result = bytearray(data)
     claimed = bytearray(len(data))
     seen = {}
@@ -94,6 +96,12 @@ def rebuild(entries, data, exports, fixed, stats):
             expected[site:site+4] = result[site:site+4]
     if result != expected:
         raise ValueError("Changed bytes outside resident relocations")
+    for site, addr in callbacks.items():
+        if any(claimed[site:site+4]) or word(data, site) != addr:
+            raise ValueError(f"Bad callback ownership at {site:#x}")
+        struct.pack_into("<I", result, site, exports[addr])
+        stats["callbacks"] += 1
+        stats["changed_callbacks"] += exports[addr] != addr
     stats["compiled_bytes"] += claimed.count(1)
     stats["containers"] += 1
     stats["bytes"] += len(data)
@@ -110,9 +118,10 @@ def build(objects):
     original = ov.verify("pal", groups, layout, ov.read_bundle(BUNDLE))
     if ov.registered(original) != layout["expected"]:
         raise ValueError("Changed PAL coverage")
-    maps = export_maps(groups, FOLDER)
+    fields, targets, counts = inventory(groups, BUNDLE, FOLDER)
+    maps = export_maps(groups, FOLDER, targets)
     fixed = {addr for addr, value in maps["shifted"].items() if addr == value}
-    reports = {}
+    reports = dict(fields=counts, placements=ov.registered(original))
     for name, exports in maps.items():
         stats = Counter()
         path = FOLDER / f"{name}.zip"
@@ -120,7 +129,7 @@ def build(objects):
         def containers():
             for n, data in ov.read_bundle(BUNDLE):
                 try:
-                    built = rebuild(groups[n], data, exports, fixed, stats)
+                    built = rebuild(groups[n], data, exports, fixed, fields[n], stats)
                 except ValueError as exc:
                     raise ValueError(f"{name} file {ov.FIRST_PAL+n}: {exc}") from exc
                 if (data == built) != (name == "control"):
