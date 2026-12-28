@@ -1,4 +1,4 @@
-"""Look up a resident source by its old name, proposed name or PAL start."""
+"""Look up a resident source by its old name, current name or PAL start."""
 import argparse
 import csv
 from pathlib import Path
@@ -13,8 +13,7 @@ def names():
 
 
 def active_names():
-    """Only applied renames belong in generated output. Keep proposals out."""
-    return {old: new for old, new, _ in names() if old != new and (ROOT / new).is_file()}
+    return {old: new for old, new, _ in names()}
 
 
 def renamed_units():
@@ -34,6 +33,9 @@ def build_evidence(units, start, end):
 
 def lookup(query):
     key = Path(query).stem.casefold()
+    if key == "sa_lz_c":
+        return (Path("src/game/sqs/sa_lz_c.h"), Path("src/game/sa/sa_lz_c.h"),
+                dict(basis="header", confidence="high", evidence="Moved with both SA decompressors."))
     for old, new, row in names():
         addr = old.stem.rsplit("_", 1)[1].casefold()
         if key in (old.stem.casefold(), new.stem.casefold()) or key.removeprefix("0x").lstrip("0") == addr:
@@ -49,12 +51,8 @@ def main():
         old, new, row = lookup(args.query)
     except KeyError:
         parser.error(f"no mapped unit for {args.query}")
-    current = new if (ROOT / new).is_file() else old
-    print(current)
-    if current != new:
-        print(f"Proposed  {new}")
-    elif old != new:
-        print(f"Formerly  {old}")
+    print(new)
+    print(f"Formerly  {old}")
     print(f"{row['basis']}, {row['confidence']} confidence. {row['evidence']}")
 
 
