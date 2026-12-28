@@ -6,12 +6,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tools.ee_elf import LAYOUTS
 from tools.status import render
 from tools.status_probe import emitted_functions
 from tools.status_quality import clean, counts
-from tools.status_sections import DATA, KINDS, Provenance
+from tools.status_sections import DATA, KINDS, Provenance, link_facts
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -91,6 +92,17 @@ class PublishedReport(unittest.TestCase):
 
 
 class Classification(unittest.TestCase):
+    def test_section_starts_are_not_symbol_addresses(self):
+        script = ". = 0x100000;\nflag = 0x300500;\n . = 0x300500;\n"
+        parts = {".text": (0x100000, b""), ".data": (0x300500, b"")}
+        with patch("tools.status_sections.symbols", return_value=[]), \
+                patch("tools.status_sections.sections", return_value=parts), \
+                patch.object(Path, "read_text", return_value="PROVIDE(flag = D_00300500);"):
+            result = link_facts(b"", script)
+        self.assertEqual(result["section_addresses"], 2)
+        self.assertEqual(result["symbol_addresses"], 1)
+        self.assertEqual(result["fallback_addresses"], 0)
+
     def test_compiler_markers_after_inlining(self):
         assembly = """
 #APP

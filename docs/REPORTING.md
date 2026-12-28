@@ -113,8 +113,10 @@ operations can overlap and should never be summed as unique ranges.
 PAL `link` counts `STB_GLOBAL` symbols and the subset with `SHN_ABS`. It
 reports literal assignments, fixed section starts and section-relative
 placements in the main script separately from assignments in included files
-and conditional `PROVIDE` definitions. These script counts can refer to the
-same symbols. The space after linked `.text` ends at the fixed `.data` start.
+and literal addresses in conditional `PROVIDE` definitions. A definition
+through a split label has no literal address. The location counter `.`
+contributes to section placement counts only. The space after linked
+`.text` ends at the fixed `.data` start.
 It measures a gap and does not establish that growing the program is safe.
 
 ## Battle effects

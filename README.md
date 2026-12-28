@@ -8,8 +8,9 @@ The rebuilt main ELF matches the original byte for byte on all 10 identified dis
 <!-- status.py /intro -->
 
 The matching build requires a retail ELF extracted from your disc. Most of
-the initialized data still comes from that file. The result is not shiftable.
-Moving code can invalidate fixed addresses in data and in battle effects.
+the initialized data still comes from that file. Three [experimental PAL
+layouts](docs/SHIFTABILITY.md) reach the first scene in PCSX2. The full game
+is not shiftable yet. Battle effects on disc still use fixed resident addresses.
 
 Some units use an assembler rebuilt from Sony's GPL sources with
 [one fix](tools/cc/ee-as-delay/README.md) or
@@ -41,14 +42,14 @@ The table counts 11,412 linked C functions, including local functions.
 An inline assembly instruction from a macro or inlined helper puts the entire
 function in the second row. Pinning a variable to a register emits no inline
 assembly, so functions that only use register pins stay in the first row.
-The [source report](docs/progress.json) counts 203 register pins across the tree.
+The [source report](docs/progress.json) counts 201 register pins across the tree.
 See [how the counts work](docs/REPORTING.md).
 
 Most of PAL `.data` is still a blob from the retail executable. Compiled
 sources supply 1,896 of its 2,525,596 bytes in the packed ELF.
 The linker map covers 2,525,696 bytes, including
 100 trailing bytes outside the packed section.
-The link has 514 absolute symbols among 22,416 globals and
+The link has 124 absolute symbols among 22,417 globals and
 96 bytes between linked `.text` and the fixed start of `.data`.
 
 ### Battle effects

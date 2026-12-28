@@ -29,7 +29,8 @@ def link_facts(elf, script):
     parts = sections(elf)
     start, body = parts[".text"]
     text = re.sub(r"/\*.*?\*/", "", script, flags=re.S)
-    assignment = r"^\s*[\w.$]+\s*=\s*0x[\da-fA-F]+\s*;"
+    # A bare dot assigns the location counter, counted under section_addresses.
+    assignment = r"^\s*(?!\.\s*=)[\w.$]+\s*=\s*0x[\da-fA-F]+\s*;"
     includes = {p: len(re.findall(assignment, Path(p).read_text(), re.M))
                 for p in re.findall(r"^INCLUDE\s+(\S+)", text, re.M)}
     fallback = Path("build/pal_data.ld").read_text()

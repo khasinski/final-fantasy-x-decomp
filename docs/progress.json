@@ -3,12 +3,12 @@
     "debt_markers": {
       "ALIAS": 1,
       "CAST": 51,
-      "FAKE": 113,
+      "FAKE": 111,
       "GOTO": 206,
       "NAME": 18,
-      "ORDER": 187,
+      "ORDER": 188,
       "PADDING": 119,
-      "REG": 231,
+      "REG": 229,
       "STACK": 1,
       "TYPE": 43,
       "VOLATILE": 1
@@ -903,7 +903,7 @@
       "src/game/main": {
         "asm_empty_barrier": 4,
         "asm_plain_mips": 2,
-        "asm_register_pin": 5,
+        "asm_register_pin": 3,
         "asm_symbol_alias": 3,
         "asm_vu0_mmi": 1,
         "data_names": 28,
@@ -1121,7 +1121,7 @@
     "total": {
       "asm_empty_barrier": 211,
       "asm_plain_mips": 225,
-      "asm_register_pin": 203,
+      "asm_register_pin": 201,
       "asm_symbol_alias": 105,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
@@ -2203,17 +2203,16 @@
           }
         },
         "link": {
-          "absolute_globals": 514,
+          "absolute_globals": 124,
           "after_text_bytes": 96,
-          "fallback_addresses": 4326,
-          "globals": 22416,
+          "fallback_addresses": 0,
+          "globals": 22417,
           "included_addresses": {
-            "config/undefined_funcs_auto.txt": 111,
-            "config/undefined_syms_auto.txt": 234
+            "build/pal_externals.ld": 124
           },
           "relative_placements": 514,
           "section_addresses": 6,
-          "symbol_addresses": 104
+          "symbol_addresses": 0
         }
       },
       "effects": {
