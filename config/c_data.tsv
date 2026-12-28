@@ -240,6 +240,10 @@ game/menu/to/to_214650	.data.btl_gil_amount	0x325670	0x4
 game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
 game/menu/to/to_2207E8	.data.help_ext_arg	0x3257a0	0x4
 game/menu/to/to_224430	.data.tk_world_map	0x3257b8	0x20
+game/menu/tk/tk_224930	.data.font_shade_red	0x3257e8	0x8
+game/menu/tk/tk_224930	.data.font_shade_green	0x3257f0	0x8
+game/menu/tk/tk_224930	.data.font_shade_blue	0x3257f8	0x8
+game/menu/tk/tk_224930	.data.font_shade_alpha	0x325800	0x8
 game/menu/tk/tk_228B08	.data.status_stats	0x325808	0x48
 game/menu/tk/tk_228B08	.data.tk_status	0x325850	0x20	g_TkMenuStatusLinkDummy=0x1c
 game/menu/tk/tk_228B08	.data.status_ability_icon	0x325878	0x4

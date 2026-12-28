@@ -1006,3 +1006,12 @@ u8 g_TkMn2OverDriveTypeOrder[20] PAL_DATA("overdrive_order") = {
     2, 0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TkMn2SaveFontShade and TkMn2RestoreFontShade copy between the current
+ * component in slot 0 and its saved value in slot 1. */
+s32 g_TkMn2FontShade0[2] PAL_DATA("font_shade_red") = { 0 };
+s32 g_TkMn2FontShade1[2] PAL_DATA("font_shade_green") = { 0 };
+s32 g_TkMn2FontShade2[2] PAL_DATA("font_shade_blue") = { 0 };
+s32 g_TkMn2FontShade3[2] PAL_DATA("font_shade_alpha") = { 0 };
+#endif

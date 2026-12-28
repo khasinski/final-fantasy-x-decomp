@@ -1725,6 +1725,18 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x252d8, "Wrong size: build/src/game/menu/to/to_224430.c.o(.data.tk_world_map)");
         . = 0x3257d8 - 0x300500;
         build/build/cut/data.data_003257D8.s.o(.data)
+        . = 0x3257e8 - 0x300500;
+        build/src/game/menu/tk/tk_224930.c.o(.data.font_shade_red)
+        ASSERT(. == ADDR(.data) + 0x252f0, "Wrong size: build/src/game/menu/tk/tk_224930.c.o(.data.font_shade_red)");
+        . = 0x3257f0 - 0x300500;
+        build/src/game/menu/tk/tk_224930.c.o(.data.font_shade_green)
+        ASSERT(. == ADDR(.data) + 0x252f8, "Wrong size: build/src/game/menu/tk/tk_224930.c.o(.data.font_shade_green)");
+        . = 0x3257f8 - 0x300500;
+        build/src/game/menu/tk/tk_224930.c.o(.data.font_shade_blue)
+        ASSERT(. == ADDR(.data) + 0x25300, "Wrong size: build/src/game/menu/tk/tk_224930.c.o(.data.font_shade_blue)");
+        . = 0x325800 - 0x300500;
+        build/src/game/menu/tk/tk_224930.c.o(.data.font_shade_alpha)
+        ASSERT(. == ADDR(.data) + 0x25308, "Wrong size: build/src/game/menu/tk/tk_224930.c.o(.data.font_shade_alpha)");
         . = 0x325808 - 0x300500;
         build/src/game/menu/tk/tk_228B08.c.o(.data.status_stats)
         ASSERT(. == ADDR(.data) + 0x25350, "Wrong size: build/src/game/menu/tk/tk_228B08.c.o(.data.status_stats)");
