@@ -121,7 +121,10 @@ After building the ten EE images, run `python3 -B -m tools.pal_data_report`
 to reproduce [the object inventory](pal_c_data.tsv) for `config/c_data.tsv`.
 It checks section sizes and pointer sites, then traces writes in each
 regional recipe. [The PAL data report](PAL_C_DATA_8B.md) explains the
-columns, the linker fill and the differences from the pilot.
+columns, the linker fill and the differences from the pilot. The
+[next survey](PAL_C_DATA_8C.md) separates generated tables, manually
+initialized objects and zero storage. Its [span list](pal_data_8c.tsv)
+uses the original 8b input boundaries so the estimates remain comparable.
 
 For other targets, `target_image` records each write in packing order. A later
 initializer replaces the provenance of the underlying copied range.
