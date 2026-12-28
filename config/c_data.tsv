@@ -27,6 +27,7 @@ game/main/sg_1194E0	.data.sg_camera_ref	0x307ed0	0x10
 game/main/sg_1194E0	.data.sg_camera_offset	0x307ee0	0x10
 game/main/sg_1194E0	.data.sg_camera_angle	0x307ef0	0x8
 game/main/sg_1194E0	.data.sg_mouse_pitch	0x307f04	0x4
+game/main/sg_11A428	.data.sg_user_name	0x307f08	0x4	D_00307F08=0
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_126D68	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0

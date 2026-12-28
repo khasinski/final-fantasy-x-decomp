@@ -669,7 +669,11 @@ SECTIONS
         build/src/game/main/sg_1194E0.c.o(.data.sg_mouse_pitch)
         ASSERT(. == ADDR(.data) + 0x7a08, "Wrong size: build/src/game/main/sg_1194E0.c.o(.data.sg_mouse_pitch)");
         . = 0x307f08 - 0x300500;
-        build/build/cut/data.data_00307F08.s.o(.data)
+        D_00307F08 = . + 0x0;
+        build/src/game/main/sg_11A428.c.o(.data.sg_user_name)
+        ASSERT(. == ADDR(.data) + 0x7a0c, "Wrong size: build/src/game/main/sg_11A428.c.o(.data.sg_user_name)");
+        . = 0x307f0c - 0x300500;
+        build/build/cut/data.data_00307F0C.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");
