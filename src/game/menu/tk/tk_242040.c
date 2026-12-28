@@ -1713,3 +1713,15 @@ SgDBuffDc *TOMenuGetDBuffDC(int *frameCount) {
 int TOMenuGetFirstReadEndFlag(void) {
     return g_TOMenuFirstReadEndFlag;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* First Read runs while the screen resources load, even before activation. */
+V5Proc g_TkMenuFirstReadProcs __attribute__((section(".data.tk_first_read"))) = {
+    .update = (int (*)())TOMenuFirstReadProc,
+    .draw = (int (*)())TOMenuFirstReadDrawNop,
+    .onRegister = (void (*)(V5Proc *, int))TOMenuFirstReadRegistNop,
+    .remove = (void (*)(V5Proc *))TOMenuFirstReadRemoveNop,
+    .alwaysUpdate = 1,
+    .alwaysDraw = 1,
+};
+#endif
