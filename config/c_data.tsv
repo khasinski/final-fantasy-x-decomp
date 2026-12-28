@@ -102,6 +102,7 @@ game/menu/to/to_209460	.data.swap_menu_lang	0x3238c0	0x4
 game/menu/tk/tk_20EC90	.data.track_lengths	0x324978	0xb
 game/menu/to/to_214650	.data.btl_status_visible	0x3249aa	0x1	D_003249AA=0
 game/menu/to/to_21FDD8	.data.menu_draw	0x325678	0x1c
+game/menu/to/to_2207E8	.data.help_ext_arg	0x3257a0	0x4
 game/menu/to/to_224430	.data.tk_world_map	0x3257b8	0x20
 game/menu/tk/tk_228B08	.data.status_stats	0x325808	0x48
 game/menu/tk/tk_228B08	.data.tk_status	0x325850	0x20	g_TkMenuStatusLinkDummy=0x1c

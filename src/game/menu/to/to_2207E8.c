@@ -276,3 +276,8 @@ s32 TOMenuHelpGetExtArg(void)
 {
     return g_TOMenuHelpExtArg;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TOMenuHelpSetExtMode supplies the argument for the next help request. */
+s32 g_TOMenuHelpExtArg PAL_DATA("help_ext_arg") = -1;
+#endif
