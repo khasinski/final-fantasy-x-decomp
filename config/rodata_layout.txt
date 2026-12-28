@@ -381,7 +381,7 @@ jtbl jtbl_00573F00 game/abm/nkz_balance_stats 0x573f00
 jtbl jtbl_00573F30 game/abm/nkz_balance_stats 0x573f30
 jtbl jtbl_00573F60 game/abm/nkz_balance_stats 0x573f60
 piece piece_00573F88 0x573f88
-jtbl jtbl_00574020 game/particle/eiProg/ppp_268680 0x574020
+jtbl jtbl_00574020 game/particle/eiProg/pppField 0x574020
 piece piece_00574038 0x574038
 jtbl jtbl_00574390 game/particle/eiProg/pppYanagi 0x574390
 jtbl jtbl_005743D0 game/particle/eiProg/pppYanagi 0x5743d0

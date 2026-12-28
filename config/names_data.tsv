@@ -1036,9 +1036,9 @@ D_0036E988	g_TkLegendAbilitySetsChr17	ps2	agent-review	high	func_00227FD8 case 1
 D_0036F0F0	g_TkMenuItemSortOrder	ps2	agent-descr	high	0xFFFF-terminated item id order used by inventory sort
 D_0036F1D8	g_TkMn2OverDriveTypeOrder	ps2	agent-review	high	20 values tested as bits of mask = TkMn2GetOverDriveType(chr) (variable chr is reused); overdrive types in list order, not characters
 D_0036F1F0	g_pppOtList	ps2	agent-descr	high	ObjTable callback list run by op_ot_draw; PC g_pppOtList
-D_0036F204	g_pppMemAllocFailed	ps2	agent-review	high	Cleared by pppMemAlloc and _pppRunPartFp, set to 1 when neither heap can give the block (ppp_266F10.c:32,36,649); the Fp runner stops when it is set (:489-519,651,658).
+D_0036F204	g_pppMemAllocFailed	ps2	agent-review	high	Cleared by pppMemAlloc and _pppRunPartFp, set to 1 when neither heap can give the block (pppMain.c:32,36,649); the Fp runner stops when it is set (:489-519,651,658).
 D_0036F20C	g_pppAdvancePropertyCount	ps2	agent-descr	high	accumulates cls->count in advanceProperties
-D_0036F210	g_pppPropOps	ps2	agent-review	high	Resident T6_PrOps table with the particle property callbacks (pppFloat4Key..., KeBornPt..., pppDrawMdl...). It is the ops argument of _pppInitData (op_effect_run.c:129, ppp_268680.c:108); _pppInitPdt turns the ops index of each property into &ops[index] (ppp_266F10.c:337-362). Counterpart of g_particle_prop_ops in the overlays.
+D_0036F210	g_pppPropOps	ps2	agent-review	high	Resident T6_PrOps table with the particle property callbacks (pppFloat4Key..., KeBornPt..., pppDrawMdl...). It is the ops argument of _pppInitData (op_effect_run.c:129, pppField.c:108); _pppInitPdt turns the ops index of each property into &ops[index] (pppMain.c:337-362). Counterpart of g_particle_prop_ops in the overlays.
 D_003708B8	g_pppFpDispFlag	ps2	agent-descr	high	set by pppFpSetDisp, selects debug text
 D_003708BC	g_pppFpPointLightNext	ps2	agent-descr	high	next point light slot index
 D_003708C0	g_pppFpPointLightMax	ps2	agent-descr	high	limit compared against next slot
@@ -4302,14 +4302,14 @@ D_00373620	g_OpVector256OperandScaleTable	ps2	agent-review	high	The same factor 
 D_0054D5EC	g_OpusOverlayPool	ps2	agent-review	high	Resident 0x0054D5EC = element [1] of the OpusPool pointer table g_OpusPools (0x0054D5E8; opu_init stores g_OpusPools[kind] = obj, op_effect.c:230; the overlay boot calls opu_init with kind 1, func_01B00E60_09044.inc.c). Cleared at shutdown (init_a.c:45); v6_runtime0.inc.c:73 writes the same as [1] = 0.
 D_00566300	g_Vu0SinCoeffs	ps2	agent-review	high	Four Taylor coefficients of the sine for x^9, x^7, x^5, x^3; ROM values 2.6019e-06, -1.9807e-04, 8.3330e-03, -1.6667e-01. Only used by _sceVu0ecossin and its inline C form (ffx_2DCE38.c:126-139).
 D_0056C300	g_YiRenderUnusedUnitXInit	ps2	agent-review	high	ROM 0x0056C300 = floats 1, 0, 0, 1 (unit x with w = 1); its only use is as initializer of the local v20 of yiRender_init (yirender_174FF8.c:319-320), and v20 is not read afterwards in that function. The name states the value and that it is an unused initializer.
-D_00573F88	g_pppPropOpsAndMatrixPtrs	ps2	agent-review	high	Constant {D_00370918 (particle program table), g_pppScreenMatrix, g_pppCameraMatrix}, initializer of the unused local in func_00266F10 (ppp_266F10.c:15, asm/data/rodata/piece_00573F88.s:11).
+D_00573F88	g_pppPropOpsAndMatrixPtrs	ps2	agent-review	high	Constant {D_00370918 (particle program table), g_pppScreenMatrix, g_pppCameraMatrix}, initializer of the unused local in func_00266F10 (pppMain.c:15, asm/data/rodata/piece_00573F88.s:11).
 D_005743E8	g_pppKeThAnglePi	ps2	agent-review	high	double 3.141592654 (ROM), first factor of sub->angle = h54 * pi * (pi/180) in pppKeTh (keTrail.c:1430).
 D_005743F0	g_pppKeThAngleDegToRad	ps2	agent-review	high	double 0.0174532925222 = 3.141592654/180 (ROM), second factor of sub->angle in pppKeTh (keTrail.c:1432).
 D_005743F8	g_KeBornPtOriTimedPiRotZ	ps2	agent-review	high	double 3.141592654 (ROM), divisor that turns atan2 * 32768 into the angle units of rot[2] in KeBornPtOriTimed_Spawn (keTrail.c:2291-2292).
 D_00574400	g_KeBornPtOriTimedPiRotX	ps2	agent-review	high	double 3.141592654 (ROM), the same divisor for rot[0] in KeBornPtOriTimed_Spawn (keTrail.c:2299-2300).
-D_00574408	g_KeDirAnglePiRotZ	ps2	agent-review	high	double 3.141592654 (ROM), divisor that turns atan2 * 32768 into the angle units of angles[2] in KeDirAngle_Step (ppp_2856F0.c:147-148).
-D_00574410	g_KeDirAnglePiRotX	ps2	agent-review	high	double 3.141592654 (ROM), the same divisor for angles[0] in KeDirAngle_Step (ppp_2856F0.c:155-156).
-D_005744A8	g_pppKeHitChkPxBMinTime	ps2	agent-review	high	float -0.0 (ROM), lower limit of the hit time ball.t along the displacement in pppKeHitChkPxB; the upper limit is 1.0f (ppp_28B480.c:807).
+D_00574408	g_KeDirAnglePiRotZ	ps2	agent-review	high	double 3.141592654 (ROM), divisor that turns atan2 * 32768 into the angle units of angles[2] in KeDirAngle_Step (pppMaterial.c:147-148).
+D_00574410	g_KeDirAnglePiRotX	ps2	agent-review	high	double 3.141592654 (ROM), the same divisor for angles[0] in KeDirAngle_Step (pppMaterial.c:155-156).
+D_005744A8	g_pppKeHitChkPxBMinTime	ps2	agent-review	high	float -0.0 (ROM), lower limit of the hit time ball.t along the displacement in pppKeHitChkPxB; the upper limit is 1.0f (pppLens.c:807).
 D_00575B48	g_OpSplineDrawStep	ps2	agent-review	high	Double 0.02 in the ROM (0x3F947AE147AE147B). op_spline_draw_path3 multiplies the point index by it to get the curve parameter of each point given to op_spline_xyz (op_scratch.c:60-75), so it is the step between drawn points.
 D_00575CB8	g_RcAngle2DHalfPi	ps2	agent-review	high	Double pi/2 in the ROM (0x3FF921FB00000000). rcAngle2D subtracts atan(dx / dy) from it when dx < dy (op_math.c:574-575). The same value in g_RcAngle2DQuadrantAngle is a separate constant.
 D_00575CC0	g_RcAngle2DQuadrantAngle	ps2	agent-review	high	Double pi/2 in the ROM (0x3FF921FB00000000). rcAngle2D multiplies the quadrant number 0-3 by it and adds the product to the angle inside the quadrant (op_math.c:580-582).

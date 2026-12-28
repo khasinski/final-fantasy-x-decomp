@@ -307,12 +307,12 @@ SECTIONS
         build/src/game/abm/abmap_main.c.o(.text)
         build/src/game/abm/nkz_balance.c.o(.text)
         build/src/game/abm/nkz_balance_stats.c.o(.text)
-        build/src/game/particle/eiProg/ppp_266F10.c.o(.text)
-        build/src/game/particle/eiProg/ppp_268680.c.o(.text)
-        build/src/game/particle/eiProg/ppp_26A9A8.c.o(.text)
+        build/src/game/particle/eiProg/pppMain.c.o(.text)
+        build/src/game/particle/eiProg/pppField.c.o(.text)
+        build/src/game/particle/eiProg/pppHeap.c.o(.text)
         build/src/game/particle/pppKey.c.o(.text)
         build/src/game/particle/pppPoint.c.o(.text)
-        build/src/game/particle/eiProg/ppp_26BDE0.c.o(.text)
+        build/src/game/particle/eiProg/pppMatrix.c.o(.text)
         build/src/game/particle/pppDraw.c.o(.text)
         build/src/game/particle/pppRand.c.o(.text)
         build/src/game/particle/pppRand4.c.o(.text)
@@ -327,13 +327,13 @@ SECTIONS
         build/src/game/particle/pppFilter.c.o(.text)
         build/src/game/particle/keLens.c.o(.text)
         build/src/game/particle/keTrail.c.o(.text)
-        build/src/game/particle/eiProg/ppp_2856F0.c.o(.text)
+        build/src/game/particle/eiProg/pppMaterial.c.o(.text)
         build/src/game/particle/keShapeTrail.c.o(.text)
-        build/src/game/particle/eiProg/ppp_289808.c.o(.text)
-        build/src/game/particle/eiProg/ppp_28B480.c.o(.text)
+        build/src/game/particle/eiProg/pppRibbon.c.o(.text)
+        build/src/game/particle/eiProg/pppLens.c.o(.text)
         build/src/game/particle/pppDrawEx.c.o(.text)
         build/src/game/particle/pppShapeTail.c.o(.text)
-        build/src/game/particle/eiProg/ppp_291120.c.o(.text)
+        build/src/game/particle/eiProg/pppPointLight.c.o(.text)
         build/src/game/op/op_main.c.o(.text)
         build/src/game/op/opus.c.o(.text)
         build/src/game/op/op_effect.c.o(.text)
@@ -2712,8 +2712,8 @@ SECTIONS
         build/build/cut/data.data_0036F1EC.s.o(.data)
         . = 0x36f1f0 - 0x300500;
         D_0036F1FE = . + 0xe;
-        build/src/game/particle/eiProg/ppp_291120.c.o(.data.ppp_ot_head)
-        ASSERT(. == ADDR(.data) + 0x6ed00, "Wrong size: build/src/game/particle/eiProg/ppp_291120.c.o(.data.ppp_ot_head)");
+        build/src/game/particle/eiProg/pppPointLight.c.o(.data.ppp_ot_head)
+        ASSERT(. == ADDR(.data) + 0x6ed00, "Wrong size: build/src/game/particle/eiProg/pppPointLight.c.o(.data.ppp_ot_head)");
         . = 0x36f200 - 0x300500;
         build/build/cut/data.data_0036F200.s.o(.data)
         . = 0x36f210 - 0x300500;
@@ -2721,24 +2721,24 @@ SECTIONS
         D_00370000 = . + 0xdf0;
         D_00370038 = . + 0xe28;
         D_0037003C = . + 0xe2c;
-        build/src/game/particle/eiProg/ppp_268680.c.o(.data.ppp_fp)
-        ASSERT(. == ADDR(.data) + 0x703b8, "Wrong size: build/src/game/particle/eiProg/ppp_268680.c.o(.data.ppp_fp)");
+        build/src/game/particle/eiProg/pppField.c.o(.data.ppp_fp)
+        ASSERT(. == ADDR(.data) + 0x703b8, "Wrong size: build/src/game/particle/eiProg/pppField.c.o(.data.ppp_fp)");
         . = 0x3708b8 - 0x300500;
         build/build/cut/data.data_003708B8.s.o(.data)
         . = 0x3708f0 - 0x300500;
-        build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_states)
-        ASSERT(. == ADDR(.data) + 0x703fc, "Wrong size: build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_states)");
+        build/src/game/particle/eiProg/pppField.c.o(.data.fp_states)
+        ASSERT(. == ADDR(.data) + 0x703fc, "Wrong size: build/src/game/particle/eiProg/pppField.c.o(.data.fp_states)");
         . = 0x3708fc - 0x300500;
         build/build/cut/data.data_003708FC.s.o(.data)
         . = 0x370900 - 0x300500;
-        build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_kinds)
-        ASSERT(. == ADDR(.data) + 0x70414, "Wrong size: build/src/game/particle/eiProg/ppp_268680.c.o(.data.fp_kinds)");
+        build/src/game/particle/eiProg/pppField.c.o(.data.fp_kinds)
+        ASSERT(. == ADDR(.data) + 0x70414, "Wrong size: build/src/game/particle/eiProg/pppField.c.o(.data.fp_kinds)");
         . = 0x370914 - 0x300500;
         build/build/cut/data.data_00370914.s.o(.data)
         . = 0x370918 - 0x300500;
         D_00370918 = . + 0x0;
-        build/src/game/particle/eiProg/ppp_291120.c.o(.data.ppp_full)
-        ASSERT(. == ADDR(.data) + 0x72ab0, "Wrong size: build/src/game/particle/eiProg/ppp_291120.c.o(.data.ppp_full)");
+        build/src/game/particle/eiProg/pppPointLight.c.o(.data.ppp_full)
+        ASSERT(. == ADDR(.data) + 0x72ab0, "Wrong size: build/src/game/particle/eiProg/pppPointLight.c.o(.data.ppp_full)");
         . = 0x372fb0 - 0x300500;
         build/build/cut/data.data_00372FB0.s.o(.data)
         . = 0x373000 - 0x300500;
@@ -2761,8 +2761,8 @@ SECTIONS
         build/src/game/particle/keTrail.c.o(.data.ke_clut_block)
         ASSERT(. == ADDR(.data) + 0x72ba0, "Wrong size: build/src/game/particle/keTrail.c.o(.data.ke_clut_block)");
         . = 0x3730a0 - 0x300500;
-        build/src/game/particle/eiProg/ppp_28B480.c.o(.data.ke_translate_identity)
-        ASSERT(. == ADDR(.data) + 0x72bb0, "Wrong size: build/src/game/particle/eiProg/ppp_28B480.c.o(.data.ke_translate_identity)");
+        build/src/game/particle/eiProg/pppLens.c.o(.data.ke_translate_identity)
+        ASSERT(. == ADDR(.data) + 0x72bb0, "Wrong size: build/src/game/particle/eiProg/pppLens.c.o(.data.ke_translate_identity)");
         . = 0x3730b0 - 0x300500;
         build/build/cut/data.data_003730B0.s.o(.data)
         . = 0x3730f8 - 0x300500;
@@ -4108,7 +4108,7 @@ SECTIONS
         . = 0x573f88 - 0x568f00;
         build/asm/data/rodata/piece_00573F88.s.o(.rodata)
         . = 0x574020 - 0x568f00;
-        build/src/game/particle/eiProg/ppp_268680.c.o(.rodata.cjt0)
+        build/src/game/particle/eiProg/pppField.c.o(.rodata.cjt0)
         . = 0x574038 - 0x568f00;
         build/asm/data/rodata/piece_00574038.s.o(.rodata)
         . = 0x574390 - 0x568f00;
@@ -4124,12 +4124,12 @@ SECTIONS
         . = 0x574408 - 0x568f00;
         g_KeDirAnglePiRotZ = . + 0x0;
         g_KeDirAnglePiRotX = . + 0x8;
-        build/src/game/particle/eiProg/ppp_2856F0.c.o(.rodata)
+        build/src/game/particle/eiProg/pppMaterial.c.o(.rodata)
         . = 0x574418 - 0x568f00;
         build/asm/data/rodata/piece_00574418.s.o(.rodata)
         . = 0x5744a8 - 0x568f00;
         g_pppKeHitChkPxBMinTime = . + 0x0;
-        build/src/game/particle/eiProg/ppp_28B480.c.o(.rodata)
+        build/src/game/particle/eiProg/pppLens.c.o(.rodata)
         . = 0x5744b0 - 0x568f00;
         build/build/cut/piece_005744A8_005744B0.s.o(.rodata)
         . = 0x575470 - 0x568f00;

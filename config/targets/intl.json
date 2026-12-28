@@ -1626,18 +1626,18 @@
         "0x575de0"
       ]
     },
-    "game/particle/eiProg/ppp_266F10": {
+    "game/particle/eiProg/pppMain": {
       "start": "0x267068",
       "size": "0x176c"
     },
-    "game/particle/eiProg/ppp_268680": {
+    "game/particle/eiProg/pppField": {
       "start": "0x2687d8",
       "size": "0x2324",
       "jump_tables": [
         "0x575ea0"
       ]
     },
-    "game/particle/eiProg/ppp_26A9A8": {
+    "game/particle/eiProg/pppHeap": {
       "start": "0x26ab00",
       "size": "0x290"
     },
@@ -1649,7 +1649,7 @@
       "start": "0x26b370",
       "size": "0xbc8"
     },
-    "game/particle/eiProg/ppp_26BDE0": {
+    "game/particle/eiProg/pppMatrix": {
       "start": "0x26bf38",
       "size": "0xefc"
     },
@@ -1714,7 +1714,7 @@
       "size": "0x532c",
       "rodata": "0x576268"
     },
-    "game/particle/eiProg/ppp_2856F0": {
+    "game/particle/eiProg/pppMaterial": {
       "start": "0x285848",
       "size": "0x2e80",
       "rodata": "0x576288"
@@ -1723,11 +1723,11 @@
       "start": "0x2886c8",
       "size": "0x1298"
     },
-    "game/particle/eiProg/ppp_289808": {
+    "game/particle/eiProg/pppRibbon": {
       "start": "0x289960",
       "size": "0x1c74"
     },
-    "game/particle/eiProg/ppp_28B480": {
+    "game/particle/eiProg/pppLens": {
       "start": "0x28b5d8",
       "size": "0x22c0",
       "rodata": "0x576328"
@@ -1740,7 +1740,7 @@
       "start": "0x28ff30",
       "size": "0x1348"
     },
-    "game/particle/eiProg/ppp_291120": {
+    "game/particle/eiProg/pppPointLight": {
       "start": "0x291278",
       "size": "0x208c"
     },

@@ -191,7 +191,7 @@
       "D_0056F8D8": 0
     }
   },
-  "game/particle/eiProg/ppp_2856F0": {
+  "game/particle/eiProg/pppMaterial": {
     "piece": "piece_00574408",
     "address": 5719048,
     "size": 16,
@@ -200,7 +200,7 @@
       "D_00574410": 8
     }
   },
-  "game/particle/eiProg/ppp_28B480": {
+  "game/particle/eiProg/pppLens": {
     "piece": "piece_005744A8",
     "address": 5719208,
     "size": 4,
