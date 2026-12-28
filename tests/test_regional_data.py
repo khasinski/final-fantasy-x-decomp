@@ -14,6 +14,24 @@ REFERENCE = inputs("intl", REGISTRY["intl"])[0]
 
 
 class RegionalData(unittest.TestCase):
+    def test_registered_layouts(self):
+        for key, spec in REGISTRY.items():
+            if key == "pal" or "elf_sha256" not in spec:
+                continue
+            with self.subTest(target=key):
+                layout = spec.get("layout", key)
+                recipe = json.loads(Path(f"config/ee_data/{layout}.json").read_bytes())
+                symbols = json.loads(Path(f"config/targets/{layout}.json").read_bytes())["symbols"]
+                policy = recipe["c_data"]
+                self.assertTrue(all(why.strip() for why in policy["exclude"].values()))
+                items = plan(layout, recipe, symbols)
+                self.assertGreater(len(items), 0)
+                self.assertEqual(len(items) + len(policy["exclude"]), 509)
+                self.assertEqual(sum(r.size for r in items if r.origin == "generated"), 32768)
+                spans = sorted((r.address, r.address + r.size) for r in items)
+                for (_, end), (start, _) in zip(spans, spans[1:]):
+                    self.assertLessEqual(end, start)
+
     def test_one_translation_for_every_byte(self):
         first = (0x100, 0x104, 0x3000)
         self.assertEqual(destination(0x102, 4, [first, (0x104, 0x108, 0x3004)]), 0x3002)
