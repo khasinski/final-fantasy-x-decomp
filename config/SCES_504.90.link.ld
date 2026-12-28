@@ -1165,6 +1165,42 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x18fc0, "Wrong size: build/src/game/battle/ms_1B89D8.c.o(.data.ms_chr_models)");
         . = 0x3194c0 - 0x300500;
         build/build/cut/data.data_003194C0.s.o(.data)
+        . = 0x3194d0 - 0x300500;
+        g_SaveAbilityMap = . + 0x21ec;
+        g_SaveWalkMap = . + 0x350c;
+        g_SaveMenu = . + 0x3d0c;
+        g_SaveMenuOptionsHigh = . + 0x3d0e;
+        g_TOAlbhedFlg = . + 0x3d10;
+        g_SaveBattleCount = . + 0x3d14;
+        g_SaveMenuPanel = . + 0x3d28;
+        g_SaveGil = . + 0x3d48;
+        g_SaveInParty = . + 0x3d58;
+        D_0031D229 = . + 0x3d59;
+        D_0031D22A = . + 0x3d5a;
+        g_SaveOutParty = . + 0x3d5b;
+        D_0031D23C = . + 0x3d6c;
+        g_SaveYoujinbouCom = . + 0x3da4;
+        g_MsYoujinbouType = . + 0x3da8;
+        g_SaveEventFlags = . + 0x3dcc;
+        D_0031D31C = . + 0x3e4c;
+        g_SaveItemIds = . + 0x3ecc;
+        g_SaveItemCounts = . + 0x40cc;
+        g_SaveItemCheck = . + 0x41cc;
+        g_SaveItemUse = . + 0x41ec;
+        g_SaveMonsterMeet = . + 0x440c;
+        g_SaveMonsterDefeat = . + 0x444c;
+        g_SaveEquipment = . + 0x449c;
+        g_SavePartySlots = . + 0x55cc;
+        g_SavePartySlot0Weapon = . + 0x55f9;
+        g_SaveCommandUse = . + 0x6034;
+        g_SaveChrNames = . + 0x634c;
+        build/src/game/battle/ms_1BC440.c.o(.data.ms_save_body)
+        ASSERT(. == ADDR(.data) + 0x1f488, "Wrong size: build/src/game/battle/ms_1BC440.c.o(.data.ms_save_body)");
+        . = 0x31f988 - 0x300500;
+        build/src/game/battle/ms_1BC440.c.o(.data.ms_damage_percent)
+        ASSERT(. == ADDR(.data) + 0x1f504, "Wrong size: build/src/game/battle/ms_1BC440.c.o(.data.ms_damage_percent)");
+        . = 0x31fa04 - 0x300500;
+        build/build/cut/data.data_0031FA04.s.o(.data)
         . = 0x31fa08 - 0x300500;
         build/src/game/battle/ms_1C0C98.c.o(.data.btl_accuracy)
         ASSERT(. == ADDR(.data) + 0x1f511, "Wrong size: build/src/game/battle/ms_1C0C98.c.o(.data.btl_accuracy)");

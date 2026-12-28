@@ -1440,3 +1440,13 @@ int MsSetSaveCommandMenuPanel(int cmd, int enabled)
     return result;
 }
 
+
+#ifndef FFX_PARTIAL_EE
+/* MsSetSaveStartGame clears the entire save body, including the final
+ * checksum. The inventory, party and Sphere Grid symbols refer to fields
+ * of this same body. The memory card summary is stored separately. */
+SaveData g_SaveData PAL_DATA("ms_save_body") = { 0 };
+
+/* MsInitParamData clears one set of boosts and reductions per battle slot. */
+BattleDamagePercent g_MsDamagePercentMods[31] PAL_DATA("ms_damage_percent") = { 0 };
+#endif
