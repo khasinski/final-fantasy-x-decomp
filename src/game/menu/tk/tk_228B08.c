@@ -1185,3 +1185,16 @@ StatEntry g_TkMn2StatusStatEntryTable[9] PAL_DATA("status_stats") = {
 };
 #undef STATUS_STAT
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TkMn2GetStatusPos loads the plate, background colours, positions and rectangles. */
+s16 g_TkMenuWeaponAbilityIconOfs[2] PAL_DATA("status_ability_icon") = { 0 };
+s32 g_TkMn2StatusBGColor0 PAL_DATA("status_bg0") = 0;
+s32 g_TkMn2StatusBGColor1 PAL_DATA("status_bg1") = 0;
+FlagRec g_TkMn2StatusCommonPlate PAL_DATA("status_plate") = { 0 };
+s16 g_TkMn2StatusIconOfs[2] PAL_DATA("status_icon") = { 0 };
+s16 g_TkMn2StatusLabelOfs[2] PAL_DATA("status_label") = { 0 };
+s16 g_TkMn2FaceSlideOfs[2] PAL_DATA("status_face_slide") = { 0 };
+s16 g_TkMn2StatusWeaponMesPlateRect[4] PAL_DATA("status_weapon_left") = { 0 };
+s16 g_TkMn2StatusWeaponMes2PlateRect[4] PAL_DATA("status_weapon_right") = { 0 };
+#endif
