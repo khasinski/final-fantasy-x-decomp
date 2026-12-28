@@ -646,6 +646,9 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x253f8, "Wrong size: build/src/game/menu/tk/tk_22B9F8.c.o(.data.tk_equip)");
         . = 0x3258f8 - 0x300500;
         build/build/cut/data.data_003258F8.s.o(.data)
+        . = 0x325900 - 0x300500;
+        build/src/game/menu/tk/tk_22CE70.c.o(.data.aeon_stats)
+        ASSERT(. == ADDR(.data) + 0x25518, "Wrong size: build/src/game/menu/tk/tk_22CE70.c.o(.data.aeon_stats)");
         . = 0x325a18 - 0x300500;
         g_TkMenuSummonLinkDummy = . + 0x1c;
         build/src/game/menu/tk/tk_22CE70.c.o(.data.tk_summon)

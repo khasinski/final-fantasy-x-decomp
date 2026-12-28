@@ -1341,3 +1341,32 @@ V5Proc g_TkMenuSummonProcs __attribute__((section(".data.tk_summon"))) = {
     .remove = (void (*)(V5Proc *))MenuSummon_RemoveNop,
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+extern int NkzAeonGainHp(int, int);
+extern int NkzAeonGainMp(int, int);
+extern int NkzAeonGainStr(int, int);
+extern int NkzAeonGainDef(int, int);
+extern int NkzAeonGainMag(int, int);
+extern int NkzAeonGainMDef(int, int);
+extern int NkzAeonGainAgi(int, int);
+extern int NkzAeonGainLuck(int, int);
+extern int NkzAeonGainEva(int, int);
+extern int NkzAeonGainAcc(int, int);
+
+#define AEON_STAT(i, cost) { (i) + 2, (i) + 18, (i) + 7, offsetof(PartySlot, stats) + (i), \
+                             offsetof(PartySlot, baseStats) + (i), 1, 255, cost }
+AeonStat g_TkMenuSummonGrowStats[10] __attribute__((section(".data.aeon_stats"))) = {
+    { 0, 16, 0, offsetof(PartySlot, maxHp), offsetof(PartySlot, baseHp), 4, 99999, NkzAeonGainHp },
+    { 1, 17, 1, offsetof(PartySlot, maxMp), offsetof(PartySlot, baseMp), 4, 9999, NkzAeonGainMp },
+    AEON_STAT(0, NkzAeonGainStr),
+    AEON_STAT(1, NkzAeonGainDef),
+    AEON_STAT(2, NkzAeonGainMag),
+    AEON_STAT(3, NkzAeonGainMDef),
+    AEON_STAT(4, NkzAeonGainAgi),
+    AEON_STAT(5, NkzAeonGainLuck),
+    AEON_STAT(6, NkzAeonGainEva),
+    AEON_STAT(7, NkzAeonGainAcc)
+};
+#undef AEON_STAT
+#endif
