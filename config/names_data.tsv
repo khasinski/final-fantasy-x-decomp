@@ -1150,7 +1150,7 @@ D_00565F50	g_TkDeci2Packet	ps2	agent-review	high	0x10C-byte message: func_002D88
 D_005660C8	g_TkIopModListPrimary	ps2	agent-descr	high	IopModEntry table iterated by TkSg_IOPInit
 D_00566188	g_TkIopModListSecondary	ps2	agent-descr	high	second IopModEntry table iterated by TkSg_IOPInit
 D_005661E8	g_TkIopModLoadedMask	ps2	agent-descr	high	TkSg_IOPInit ORs 1<<i per loaded module; getter func_002D92B8
-D_005661EC	g_TkHddEnable	ps2	agent-review	high	Set by TkInitHddEnable to 1 only for language 0 without Asia mode, else 0 (tk_2D9188.c:64-79, printed with g_TkHddEnableFmt), returned by FFXGetHddEnable (:61). The hint atelactorbuf is wrong.
+D_005661EC	g_TkHddEnable	ps2	agent-review	high	Set by TkInitHddEnable to 1 only for language 0 without Asia mode, else 0 (tk_iop.c:64-79, printed with g_TkHddEnableFmt), returned by FFXGetHddEnable (:61). The hint atelactorbuf is wrong.
 D_005661F0	ffx_debugmode	steam	dataref-cooccurrence	high	steam@133c8d0 co-refs=17 ps2refs=21 portrefs=19
 D_005661F1	g_TkIopRebootFlag	ps2	agent-review	high	TkSg_IOPInit reboots the IOP with IOPRP234.IMG when nonzero
 D_005661F2	g_TkIopModHostRootFlag	ps2	agent-review	high	with the module's b2, loads 'host0:%s.irx' instead of the project irx path
@@ -1205,7 +1205,7 @@ D_00567E40	g_IpuIntraQuantMatrix	ps2	agent-descr	high	MPEG default intra quant m
 D_00567E90	g_IpuVqClut	ps2	agent-descr	high	RGB16 palette words fed to IPU FIFO
 D_00567EB0	g_TkLang	ps2	agent-review	high	written by TkSetLang/FFXSetLang, returned by TkGetLang
 D_00567EB1	g_FFXVideoMode	ps2	agent-review	high	Mode 0 or 1 stored by FFXSetVideoMode and returned by FFXGetVideoMode (ffx_mode.c:65,79), printed with g_FfxVideoModeFmt; form of the neighbour g_FFXAsiaMode. The hint ffx_langmode is wrong (that is g_TkLang).
-D_00567EB2	g_TkTGSFlag	ps2	agent-review	high	Byte set by TkSetTGS and returned by TkGetTGS (tklib.c:37-50); script natives c051_SetTgs and c052_GetTGS use it, and when it is not 0 the demo paths are taken (tk_2D9188.c:151,186, tklib.c:734).
+D_00567EB2	g_TkTGSFlag	ps2	agent-review	high	Byte set by TkSetTGS and returned by TkGetTGS (tklib.c:37-50); script natives c051_SetTgs and c052_GetTGS use it, and when it is not 0 the demo paths are taken (tk_iop.c:151,186, tklib.c:734).
 D_00567EB3	g_FFXAsiaMode	ps2	agent-review	high	FFXSetAsiaMode/FFXGetAsiaMode accessors
 D_00567EB4	g_CrtFuncListCursor	ps2	agent-descr	high	walks a null-terminated function pointer list calling each
 D_005681A4	_impure_ptr	newlib	source	high	global variable of newlib
@@ -4291,7 +4291,7 @@ D_00693ED4	g_TkMenuNameEntrySideNameStepY	ps2	agent-review	high	side column of t
 D_00693F18	g_TkMenuNameEntrySidePlate	ps2	agent-review	high	side column of the name entry screen (pages, finish, delete, default)
 D_0030893C	g_TkMapInfo	ps2	agent-review	high	Pointer to the malloced file 0x18/4 that TkLoadMapInfo reads (tklib.c:662-665); TkInit prints g_TkMsgMapInfo right before that call, TkInitStartMap clears it (:748). No reader.
 D_0030D414	g_MovieDebugUpdateMode	ps2	agent-review	high	Set to 0 by MovieSysInit (moviefunc.c:80), to 3 or 0 by func_00157948 (:96,98); its only reader calls the debug code func_20700F8 (above 32 MB, not in the ELF) once per MovieMainUpdate when it is 3 (:114). The neighbour func_206DC28 of that range is guarded by FFXIsDebug() (:82).
-D_0030DE41	g_CdHddAvailable	ps2	agent-review	high	Written only by func_00164A70 with hdd_flag of TkSg_IOPInit (HDD enabled and its IOP modules loaded; libmscd.c:1168, tk_2D9188.c:156-162,240-254). No reader found.
+D_0030DE41	g_CdHddAvailable	ps2	agent-review	high	Written only by func_00164A70 with hdd_flag of TkSg_IOPInit (HDD enabled and its IOP modules loaded; libmscd.c:1168, tk_iop.c:156-162,240-254). No reader found.
 D_0030DE44	g_CdInitStandbyFlag	ps2	agent-review	high	Set by CdSetInitStandbyFlag (libmscd.c:1173); if not 0, CdEnvInit runs sceCdStandby until it succeeds before the disc type is read (:1214-1221).
 D_0030E9D0	g_YiEmptyGifTag	ps2	agent-review	high	ROM quadword 0x00008000, 0, 0, 0 = GIF tag with NLOOP 0 and EOP 1. yiRender_draw unpacks it as one quadword to VU1 address 0x2C (yirender_174FF8.c:1085). Declared as float[] but not a float.
 D_00313E50	g_RcefMainFirstTarget	ps2	agent-review	high	0x00313CB0 + 0x1A0 = RcefMainCtx.targets[0] (rcef_obj.h:109); passed as target character id to rcefSetDamage, MsDamageSetMotion, rcefObjAttachChrOpt (ovl_09240.c:41, ovl_09400.c:207, ovl_09356.c:201). Prefix like the applied g_RcefMainCaster (+0x198).
@@ -4313,7 +4313,7 @@ D_005744A8	g_pppKeHitChkPxBMinTime	ps2	agent-review	high	float -0.0 (ROM), lower
 D_00575B48	g_OpSplineDrawStep	ps2	agent-review	high	Double 0.02 in the ROM (0x3F947AE147AE147B). op_spline_draw_path3 multiplies the point index by it to get the curve parameter of each point given to op_spline_xyz (op_scratch.c:60-75), so it is the step between drawn points.
 D_00575CB8	g_RcAngle2DHalfPi	ps2	agent-review	high	Double pi/2 in the ROM (0x3FF921FB00000000). rcAngle2D subtracts atan(dx / dy) from it when dx < dy (op_math.c:574-575). The same value in g_RcAngle2DQuadrantAngle is a separate constant.
 D_00575CC0	g_RcAngle2DQuadrantAngle	ps2	agent-review	high	Double pi/2 in the ROM (0x3FF921FB00000000). rcAngle2D multiplies the quadrant number 0-3 by it and adds the product to the angle inside the quadrant (op_math.c:580-582).
-D_00576040	g_MathAtan2XZZeroAngle	ps2	agent-review	high	Float -0.0 in the ROM, returned by Math_Atan2XZ when dy is 0 and dx >= 0, so the angle of the +x direction; the other branches return +-pi/2 and pi as literals (tk_2D41A8.c:140-151). Its only use.
+D_00576040	g_MathAtan2XZZeroAngle	ps2	agent-review	high	Float -0.0 in the ROM, returned by Math_Atan2XZ when dy is 0 and dx >= 0, so the angle of the +x direction; the other branches return +-pi/2 and pi as literals (tk_math.c:140-151). Its only use.
 D_00580E40	g_TkCtrlStepDone	ps2	agent-review	high	TkCtrl clears it directly before its step func_00124E70, which sets it to 1 as its last statement (tklib.c:450-472); TkInitPadAndEventJump starts it with 1 (:538). So it is 0 only while that step runs. Its getter func_00124B50 is never called, only its address is tested (atel_actor.c:9).
 D_00580E66	g_TkVU1ChainRequest	ps2	agent-review	high	Byte of TkSetVU1ChainRequest / TkGetVU1ChainRequest (tklib.c:121-129); TkSendVU1ChainIfRequested sends the chain on VU1 when it is set and then clears it (:495-506).
 D_00580E6C	g_TkCycleCounter	ps2	agent-review	high	Counter that goes up by 0x14 to 0x14C and then back to 0 (tklib.c:680-688), reset by func_00125510 from TkInitWork (:677, 705). All uses are in these two functions; what it drove is unknown and not claimed.

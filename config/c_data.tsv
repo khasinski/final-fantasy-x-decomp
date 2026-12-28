@@ -56,7 +56,7 @@ game/id/map_id	.data.sg_id_308908	0x308908	0x1
 game/main/sg_idmap	.data.sg_map_dir	0x308910	0x4
 game/tk/tklib	.data.tk_start_map	0x308918	0x1d
 game/tk/tklib	.data.tk_first_call	0x308935	0x1
-game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
+game/tk/tk_atel_math	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_cmd_bind	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_cmd_field	.data.atel_card_used	0x30b170	0x10
 game/atel/atel_cmd_field	.data.atel_card_entry	0x30b280	0x40
@@ -540,16 +540,16 @@ game/op/op_effect	.data.op_hide_back	0x5519f0	0xf0
 game/op/op_effect	.data.op_hide	0x551ae0	0xf0
 game/op/op_scratch	.data.op_pads	0x551ca8	0x28	g_OpPad1State=0x14
 game/op/op_effect	.data.op_current_sub	0x551f00	0x4
-game/tk/tk_2D25C8	.data.tk_pad_bits	0x561f10	0x9
-game/tk/tk_2D25C8	.data.tk_pad_repeat	0x561f20	0x8
-game/tk/tk_2D41A8	.data.tk_sine	0x561f28	0x4000
+game/tk/tk_pad	.data.tk_pad_bits	0x561f10	0x9
+game/tk/tk_pad	.data.tk_pad_repeat	0x561f20	0x8
+game/tk/tk_math	.data.tk_sine	0x561f28	0x4000
 game/snd/snd_load	.data.snd_common_waves	0x565f28	0x20
 game/snd/snd_status	.data.tk_deci_packet	0x565f50	0x10c
-game/tk/tk_2D9188	.data.iop_hdd_args	0x5660b0	0x5	D_005660B0=0
-game/tk/tk_2D9188	.data.iop_pfs_args	0x5660b8	0xf	D_005660B8=0
-game/tk/tk_2D9188	.data.iop_primary	0x5660c8	0xc0
-game/tk/tk_2D9188	.data.iop_secondary	0x566188	0x60
-game/tk/tk_2D9188	.data.iop_reboot	0x5661f1	0x1
+game/tk/tk_iop	.data.iop_hdd_args	0x5660b0	0x5	D_005660B0=0
+game/tk/tk_iop	.data.iop_pfs_args	0x5660b8	0xf	D_005660B8=0
+game/tk/tk_iop	.data.iop_primary	0x5660c8	0xc0
+game/tk/tk_iop	.data.iop_secondary	0x566188	0x60
+game/tk/tk_iop	.data.iop_reboot	0x5661f1	0x1
 sdk/libgraph/libgraph	.data.gs_params	0x566210	0x10
 sdk/libgraph/libgraph	.data.gs_reset_path	0x566220	0x20
 sdk/libgraph/libgraph	.data.gs_unmask	0x566240	0x10

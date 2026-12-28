@@ -56,8 +56,8 @@ SECTIONS
         build/src/game/main/sg_vtex.c.o(.text)
         build/src/game/chr/ch_normals.c.o(.text)
         build/src/game/tk/tklib.c.o(.text)
-        build/src/game/tk/tk_126108.c.o(.text)
-        build/src/game/tk/tk_126768.c.o(.text)
+        build/src/game/tk/tk_atel_math.c.o(.text)
+        build/src/game/tk/tk_atel_vector.c.o(.text)
         build/src/game/atel/atel_cmd_bind.c.o(.text)
         build/src/game/atel/atel_cmd_move.c.o(.text)
         build/src/game/atel/atel_cmd_control.c.o(.text)
@@ -79,7 +79,7 @@ SECTIONS
         build/src/game/atel/atel_debug.c.o(.text)
         build/src/game/atel/atel_debug_items.c.o(.text)
         build/src/game/atel/atel_debug_save.c.o(.text)
-        build/src/game/atel/tk_138220.c.o(.text)
+        build/src/game/tk/tk_msg_speed.c.o(.text)
         build/src/game/atel/atel_light.c.o(.text)
         build/src/game/atel/atel_map.c.o(.text)
         build/src/game/atel/atel_actor_work.c.o(.text)
@@ -95,7 +95,7 @@ SECTIONS
         build/src/game/atel/atel_field.c.o(.text)
         build/src/game/atel/atel_native.c.o(.text)
         build/src/game/atel/atel_shape.c.o(.text)
-        build/src/game/atel/tk_14CE18.c.o(.text)
+        build/src/game/tk/tk_vibrate.c.o(.text)
         build/src/game/atel/atel_map_page.c.o(.text)
         build/src/game/atel/atel_event.c.o(.text)
         build/src/game/atel/atel_cmd_screen.c.o(.text)
@@ -359,18 +359,18 @@ SECTIONS
         build/src/game/op/op_shape.c.o(.text)
         build/src/game/op/op_texture.c.o(.text)
         build/src/game/op/op_md_light.c.o(.text)
-        build/src/game/tk/tk_2D1D68.c.o(.text)
-        build/src/game/tk/tk_2D25C8.c.o(.text)
-        build/src/game/tk/tk_2D3D68.c.o(.text)
-        build/src/game/tk/tk_2D41A8.c.o(.text)
+        build/src/game/tk/tk_thread.c.o(.text)
+        build/src/game/tk/tk_pad.c.o(.text)
+        build/src/game/tk/tk_syncv.c.o(.text)
+        build/src/game/tk/tk_math.c.o(.text)
         build/src/game/snd/snd_main.c.o(.text)
         build/src/game/snd/snd_foot.c.o(.text)
         build/src/game/snd/snd_stream.c.o(.text)
         build/src/game/snd/snd_load.c.o(.text)
         build/src/game/snd/snd_music.c.o(.text)
         build/src/game/snd/snd_status.c.o(.text)
-        build/src/game/tk/tk_2D89C8.c.o(.text)
-        build/src/game/tk/tk_2D9188.c.o(.text)
+        build/src/game/tk/tk_mc.c.o(.text)
+        build/src/game/tk/tk_iop.c.o(.text)
         build/src/game/platform/ffx_mode.c.o(.text)
         build/src/sdk/libgraph/libgraph.c.o(.text)
         build/src/sdk/libdma/libdma.c.o(.text)
@@ -786,8 +786,8 @@ SECTIONS
         . = 0x308936 - 0x300500;
         build/build/cut/data.data_00308936.s.o(.data)
         . = 0x3089c8 - 0x300500;
-        build/src/game/tk/tk_126108.c.o(.data.atel1)
-        ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");
+        build/src/game/tk/tk_atel_math.c.o(.data.atel1)
+        ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_atel_math.c.o(.data.atel1)");
         . = 0x308ba8 - 0x300500;
         build/build/cut/data.data_00308BA8.s.o(.data)
         . = 0x308bc0 - 0x300500;
@@ -3028,16 +3028,16 @@ SECTIONS
         . = 0x551f04 - 0x300500;
         build/build/cut/data.data_00551F04.s.o(.data)
         . = 0x561f10 - 0x300500;
-        build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_bits)
-        ASSERT(. == ADDR(.data) + 0x261a19, "Wrong size: build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_bits)");
+        build/src/game/tk/tk_pad.c.o(.data.tk_pad_bits)
+        ASSERT(. == ADDR(.data) + 0x261a19, "Wrong size: build/src/game/tk/tk_pad.c.o(.data.tk_pad_bits)");
         . = 0x561f19 - 0x300500;
         build/build/cut/data.data_00561F19.s.o(.data)
         . = 0x561f20 - 0x300500;
-        build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_repeat)
-        ASSERT(. == ADDR(.data) + 0x261a28, "Wrong size: build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_repeat)");
+        build/src/game/tk/tk_pad.c.o(.data.tk_pad_repeat)
+        ASSERT(. == ADDR(.data) + 0x261a28, "Wrong size: build/src/game/tk/tk_pad.c.o(.data.tk_pad_repeat)");
         . = 0x561f28 - 0x300500;
-        build/src/game/tk/tk_2D41A8.c.o(.data.tk_sine)
-        ASSERT(. == ADDR(.data) + 0x265a28, "Wrong size: build/src/game/tk/tk_2D41A8.c.o(.data.tk_sine)");
+        build/src/game/tk/tk_math.c.o(.data.tk_sine)
+        ASSERT(. == ADDR(.data) + 0x265a28, "Wrong size: build/src/game/tk/tk_math.c.o(.data.tk_sine)");
         . = 0x565f28 - 0x300500;
         build/src/game/snd/snd_load.c.o(.data.snd_common_waves)
         ASSERT(. == ADDR(.data) + 0x265a48, "Wrong size: build/src/game/snd/snd_load.c.o(.data.snd_common_waves)");
@@ -3050,27 +3050,27 @@ SECTIONS
         build/build/cut/data.data_0056605C.s.o(.data)
         . = 0x5660b0 - 0x300500;
         D_005660B0 = . + 0x0;
-        build/src/game/tk/tk_2D9188.c.o(.data.iop_hdd_args)
-        ASSERT(. == ADDR(.data) + 0x265bb5, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_hdd_args)");
+        build/src/game/tk/tk_iop.c.o(.data.iop_hdd_args)
+        ASSERT(. == ADDR(.data) + 0x265bb5, "Wrong size: build/src/game/tk/tk_iop.c.o(.data.iop_hdd_args)");
         . = 0x5660b5 - 0x300500;
         build/build/cut/data.data_005660B5.s.o(.data)
         . = 0x5660b8 - 0x300500;
         D_005660B8 = . + 0x0;
-        build/src/game/tk/tk_2D9188.c.o(.data.iop_pfs_args)
-        ASSERT(. == ADDR(.data) + 0x265bc7, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_pfs_args)");
+        build/src/game/tk/tk_iop.c.o(.data.iop_pfs_args)
+        ASSERT(. == ADDR(.data) + 0x265bc7, "Wrong size: build/src/game/tk/tk_iop.c.o(.data.iop_pfs_args)");
         . = 0x5660c7 - 0x300500;
         build/build/cut/data.data_005660C7.s.o(.data)
         . = 0x5660c8 - 0x300500;
-        build/src/game/tk/tk_2D9188.c.o(.data.iop_primary)
-        ASSERT(. == ADDR(.data) + 0x265c88, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_primary)");
+        build/src/game/tk/tk_iop.c.o(.data.iop_primary)
+        ASSERT(. == ADDR(.data) + 0x265c88, "Wrong size: build/src/game/tk/tk_iop.c.o(.data.iop_primary)");
         . = 0x566188 - 0x300500;
-        build/src/game/tk/tk_2D9188.c.o(.data.iop_secondary)
-        ASSERT(. == ADDR(.data) + 0x265ce8, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_secondary)");
+        build/src/game/tk/tk_iop.c.o(.data.iop_secondary)
+        ASSERT(. == ADDR(.data) + 0x265ce8, "Wrong size: build/src/game/tk/tk_iop.c.o(.data.iop_secondary)");
         . = 0x5661e8 - 0x300500;
         build/build/cut/data.data_005661E8.s.o(.data)
         . = 0x5661f1 - 0x300500;
-        build/src/game/tk/tk_2D9188.c.o(.data.iop_reboot)
-        ASSERT(. == ADDR(.data) + 0x265cf2, "Wrong size: build/src/game/tk/tk_2D9188.c.o(.data.iop_reboot)");
+        build/src/game/tk/tk_iop.c.o(.data.iop_reboot)
+        ASSERT(. == ADDR(.data) + 0x265cf2, "Wrong size: build/src/game/tk/tk_iop.c.o(.data.iop_reboot)");
         . = 0x5661f2 - 0x300500;
         build/build/cut/data.data_005661F2.s.o(.data)
         . = 0x566210 - 0x300500;
@@ -4208,7 +4208,7 @@ SECTIONS
         . = 0x575f40 - 0x568f00;
         build/asm/data/rodata/piece_00575F40.s.o(.rodata)
         . = 0x576020 - 0x568f00;
-        build/src/game/tk/tk_2D25C8.c.o(.rodata.cjt0)
+        build/src/game/tk/tk_pad.c.o(.rodata.cjt0)
         . = 0x576040 - 0x568f00;
         build/asm/data/rodata/piece_00576040.s.o(.rodata)
         . = 0x576060 - 0x568f00;

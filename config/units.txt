@@ -50,8 +50,8 @@ game/main/sg_vtex_get	0x123890	0x1238b0	tu	tu_041	high; ~sg
 game/main/sg_vtex	0x1238b0	0x124058	asm	tu_041	high; ~sg
 game/chr/ch_normals	0x124058	0x124440	tu	tu_042	medium; unk_124058
 game/tk/tklib	0x124440	0x126108	tu	tu_043	medium; tklib
-game/tk/tk_126108	0x126108	0x126768	tu	tu_044	medium; unk_126108
-game/tk/tk_126768	0x126768	0x126d68	tu	tu_045	medium; unk_126768
+game/tk/tk_atel_math	0x126108	0x126768	tu	tu_044	medium; unk_126108
+game/tk/tk_atel_vector	0x126768	0x126d68	tu	tu_045	medium; unk_126768
 game/atel/atel_cmd_bind	0x126d68	0x127970	tu	tu_046	low; ~Atel
 game/atel/atel_cmd_move	0x127970	0x128a58	tu	tu_047	low; unk_127970
 game/atel/atel_cmd_control	0x128a58	0x12a0b8	tu	tu_048	low; unk_128A58
@@ -73,7 +73,7 @@ game/atel/atel_snd3d	0x135e88	0x1365d0	tu	tu_063	low; ~Atel
 game/atel/atel_debug	0x1365d0	0x137250	tu	tu_064	low; ~Sqs
 game/atel/atel_debug_items	0x137250	0x137a00	tu	tu_065	low; unk_137250
 game/atel/atel_debug_save	0x137a00	0x138220	tu	tu_066	low; unk_137A00
-game/atel/tk_138220	0x138220	0x1382e0	tu	tu_067	medium; ~Tk
+game/tk/tk_msg_speed	0x138220	0x1382e0	tu	tu_067	medium; ~Tk
 game/atel/atel_light	0x1382e0	0x138588	tu	tu_068	low; unk_1382E0
 game/atel/atel_map	0x138588	0x13a5d8	tu	tu_069	low; ~Atel
 game/atel/atel_actor_work	0x13a5d8	0x13a7e0	tu	tu_070	low; ~Atel
@@ -89,7 +89,7 @@ game/atel/atel_event_actor	0x148660	0x148f40	tu	tu_079	low; ~Atel
 game/atel/atel_field	0x148f40	0x14b260	tu	tu_080	low; ~Atel
 game/atel/atel_native	0x14b260	0x14c3a8	tu	tu_081	low; ~Atel
 game/atel/atel_shape	0x14c3a8	0x14ce18	tu	tu_082	low; ~Atel
-game/atel/tk_14CE18	0x14ce18	0x14d610	tu	tu_083	low; ~Tk
+game/tk/tk_vibrate	0x14ce18	0x14d610	tu	tu_083	low; ~Tk
 game/atel/atel_map_page	0x14d610	0x14d940	tu	tu_084	low; ~Atel
 game/atel/atel_event	0x14d940	0x14f3e0	tu	tu_085	low; ~Atel
 game/atel/atel_cmd_screen	0x14f3e0	0x14f708	tu	tu_086	medium; unk_14F3E0
@@ -353,18 +353,18 @@ game/op/op_md	0x2b6b50	0x2cec08	tu	tu_331	medium; ~op
 game/op/op_shape	0x2cec08	0x2ceff0	tu	tu_332	medium; unk_2CEC08
 game/op/op_texture	0x2ceff0	0x2d0af0	tu	tu_333	low; ~op
 game/op/op_md_light	0x2d0af0	0x2d1d68	tu	tu_334	low; unk_2D0AF0
-game/tk/tk_2D1D68	0x2d1d68	0x2d25c8	tu	tu_335	low; ~Tk
-game/tk/tk_2D25C8	0x2d25c8	0x2d3d68	tu	tu_336	low; ~Tk
-game/tk/tk_2D3D68	0x2d3d68	0x2d41a8	tu	tu_337	low; ~Tk
-game/tk/tk_2D41A8	0x2d41a8	0x2d5b90	tu	tu_338	low; ~Tk
+game/tk/tk_thread	0x2d1d68	0x2d25c8	tu	tu_335	low; ~Tk
+game/tk/tk_pad	0x2d25c8	0x2d3d68	tu	tu_336	low; ~Tk
+game/tk/tk_syncv	0x2d3d68	0x2d41a8	tu	tu_337	low; ~Tk
+game/tk/tk_math	0x2d41a8	0x2d5b90	tu	tu_338	low; ~Tk
 game/snd/snd_main	0x2d5b90	0x2d6808	tu	tu_339	low; ~Snd
 game/snd/snd_foot	0x2d6808	0x2d7090	tu	tu_340	low; ~Snd
 game/snd/snd_stream	0x2d7090	0x2d7c20	tu	tu_341	low; ~Snd
 game/snd/snd_load	0x2d7c20	0x2d81e8	tu	tu_342	low; ~Snd
 game/snd/snd_music	0x2d81e8	0x2d8780	tu	tu_343	low; ~Snd
 game/snd/snd_status	0x2d8780	0x2d89c8	tu	tu_344	low; ~Sqs
-game/tk/tk_2D89C8	0x2d89c8	0x2d9188	tu	tu_345	low; ~Tk
-game/tk/tk_2D9188	0x2d9188	0x2d9730	tu	tu_346	low; ~FFXGetHddEnable
+game/tk/tk_mc	0x2d89c8	0x2d9188	tu	tu_345	low; ~Tk
+game/tk/tk_iop	0x2d9188	0x2d9730	tu	tu_346	low; ~FFXGetHddEnable
 game/platform/ffx_mode	0x2d9730	0x2d98a8	tu	tu_347	low; libgraph; split at 0x2d98a8: library split: 0x2D9730-0x2D98A8 is FFX platform glue (FFXIsPC, FFXGetLang, FFXSetVideoMode: Switch-port names), 0x2D98A8 is sceGsResetGraph (libgraph); tu_map's low boundary 0x2D9730 put both in one TU
 sdk/libgraph/libgraph	0x2d98a8	0x2dba00	tu	tu_347	low; libgraph; split at 0x2d98a8: library split: 0x2D9730-0x2D98A8 is FFX platform glue (FFXIsPC, FFXGetLang, FFXSetVideoMode: Switch-port names), 0x2D98A8 is sceGsResetGraph (libgraph); tu_map's low boundary 0x2D9730 put both in one TU
 sdk/libdma/libdma	0x2dba00	0x2dc110	tu	tu_348	medium; libdma

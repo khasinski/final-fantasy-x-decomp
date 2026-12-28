@@ -425,7 +425,7 @@ jtbl jtbl_00575EA0 game/op/op_md 0x575ea0
 piece piece_00575EC0 0x575ec0
 jtbl jtbl_00575F20 game/op/op_md 0x575f20
 piece piece_00575F40 0x575f40
-jtbl jtbl_00576020 game/tk/tk_2D25C8 0x576020
+jtbl jtbl_00576020 game/tk/tk_pad 0x576020
 piece piece_00576040 0x576040
 jtbl jtbl_00576060 game/snd/snd_foot 0x576060
 jtbl jtbl_005760A0 game/snd/snd_foot 0x5760a0

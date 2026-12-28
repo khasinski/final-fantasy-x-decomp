@@ -788,7 +788,7 @@
 <rect x="502.99" y="308" width="1.33" height="13" fill="#22c55e"><title>Math_InitExpEaseTable | tk | 0x125DC8 (84 B) | C</title></rect>
 <rect x="504.38" y="308" width="0.80" height="13" fill="#22c55e"><title>TkLoadVibrate | tk | 0x125E20 (20 B) | C</title></rect>
 <rect x="504.76" y="308" width="11.36" height="13" fill="#22c55e"><title>TkLoadVibrate_thunk (+1 more) | tk | 0x125E38 (716 B) | C</title></rect>
-<rect x="516.19" y="308" width="0.80" height="13" fill="#22c55e"><title>TkGetBuildDateStringA | tk | 0x126108 (12 B) | C | src/game/tk/tk_126108.c</title></rect>
+<rect x="516.19" y="308" width="0.80" height="13" fill="#22c55e"><title>TkGetBuildDateStringA | tk | 0x126108 (12 B) | C | src/game/tk/tk_atel_math.c</title></rect>
 <rect x="516.44" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_100a_Echo | tk | 0x126118 (28 B) | C</title></rect>
 <rect x="516.95" y="308" width="1.84" height="13" fill="#22c55e"><title>Native_100b_ShiftLeft15 (+2 more) | tk | 0x126138 (116 B) | C</title></rect>
 <rect x="518.86" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_100e_AngleTo12Bits | tk | 0x1261B0 (36 B) | C</title></rect>
@@ -804,7 +804,7 @@
 <rect x="532.06" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_1009_CosTable | tk | 0x1264F0 (36 B) | C</title></rect>
 <rect x="532.69" y="308" width="7.43" height="13" fill="#22c55e"><title>Native_1011_Atan2XZ (+2 more) | tk | 0x126518 (468 B) | C</title></rect>
 <rect x="540.18" y="308" width="1.84" height="13" fill="#22c55e"><title>Native_1014_AngleStep | tk | 0x1266F0 (116 B) | C</title></rect>
-<rect x="542.09" y="308" width="9.46" height="13" fill="#22c55e"><title>Native_1015_FacingWithin (+2 more) | tk | 0x126768 (596 B) | C | src/game/tk/tk_126768.c</title></rect>
+<rect x="542.09" y="308" width="9.46" height="13" fill="#22c55e"><title>Native_1015_FacingWithin (+2 more) | tk | 0x126768 (596 B) | C | src/game/tk/tk_atel_vector.c</title></rect>
 <rect x="551.61" y="308" width="5.90" height="13" fill="#22c55e"><title>Native_1018_PolarToVector (+2 more) | tk | 0x1269C0 (372 B) | C</title></rect>
 <rect x="557.58" y="308" width="6.67" height="13" fill="#22c55e"><title>Native_101b_Distance3D (+2 more) | tk | 0x126B38 (420 B) | C</title></rect>
 <rect x="564.30" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_101d_SetVarSlot (+1 more) | tk | 0x126CE0 (52 B) | C</title></rect>
@@ -1258,7 +1258,7 @@
 <rect x="643.40" y="323" width="1.84" height="13" fill="#22c55e"><title>Native_c059_SetCmdMenuPanel | atel | 0x138058 (116 B) | C</title></rect>
 <rect x="645.30" y="323" width="1.59" height="13" fill="#22c55e"><title>Native_c05a_SndKickEvent | atel | 0x1380D0 (100 B) | C</title></rect>
 <rect x="646.95" y="323" width="3.62" height="13" fill="#22c55e"><title>Native_c05b_DebugPs2String (+2 more) | atel | 0x138138 (228 B) | C</title></rect>
-<rect x="650.63" y="323" width="0.80" height="13" fill="#22c55e"><title>TkGetAsiaMode | atel | 0x138220 (28 B) | C | src/game/atel/tk_138220.c</title></rect>
+<rect x="650.63" y="323" width="0.80" height="13" fill="#22c55e"><title>TkGetAsiaMode | atel | 0x138220 (28 B) | C | src/game/tk/tk_msg_speed.c</title></rect>
 <rect x="651.14" y="323" width="0.80" height="13" fill="#22c55e"><title>TkGetSaveConfigEnglish | atel | 0x138240 (28 B) | C</title></rect>
 <rect x="651.65" y="323" width="0.95" height="13" fill="#22c55e"><title>TkInitMessageSpeed | atel | 0x138260 (60 B) | C</title></rect>
 <rect x="652.66" y="323" width="0.80" height="13" fill="#22c55e"><title>TkGetMessageSpeed | atel | 0x1382A0 (28 B) | C</title></rect>
@@ -1566,7 +1566,7 @@
 <rect x="953.16" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelReplaceLeadingChars | atel | 0x14CC98 (44 B) | C</title></rect>
 <rect x="953.92" y="338" width="2.09" height="13" fill="#22c55e"><title>Atel_StrTrimLeading | atel | 0x14CCC8 (132 B) | C</title></rect>
 <rect x="956.08" y="338" width="3.17" height="13" fill="#22c55e"><title>Atel_ParseHex | atel | 0x14CD50 (200 B) | C</title></rect>
-<rect x="959.26" y="338" width="1.21" height="13" fill="#22c55e"><title>TkGetVibratePad (+1 more) | atel | 0x14CE18 (76 B) | C | src/game/atel/tk_14CE18.c</title></rect>
+<rect x="959.26" y="338" width="1.21" height="13" fill="#22c55e"><title>TkGetVibratePad (+1 more) | atel | 0x14CE18 (76 B) | C | src/game/tk/tk_vibrate.c</title></rect>
 <rect x="960.53" y="338" width="4.51" height="13" fill="#22c55e"><title>Vibrate_ResetPad (+3 more) | atel | 0x14CE68 (284 B) | C</title></rect>
 <rect x="965.10" y="338" width="2.48" height="13" fill="#22c55e"><title>Vibrate_BumpStream (+1 more) | atel | 0x14CF88 (156 B) | C</title></rect>
 <rect x="967.63" y="338" width="0.80" height="13" fill="#22c55e"><title>Vibrate_HoldStream | atel | 0x14D028 (28 B) | C</title></rect>
@@ -5581,7 +5581,7 @@
 <rect x="190.43" y="713" width="16.19" height="13" fill="#22c55e"><title>op_md_vertex_point4_plus_ffx_fog | op | 0x2D10D8 (1,020 B) | C</title></rect>
 <rect x="206.68" y="713" width="12.50" height="13" fill="#22c55e"><title>op_md_vertex_point4_s16 | op | 0x2D14D8 (788 B) | C</title></rect>
 <rect x="219.25" y="713" width="22.15" height="13" fill="#22c55e"><title>op_md_vertex_point4_float (+1 more) | op | 0x2D17F0 (1,396 B) | C</title></rect>
-<rect x="241.46" y="713" width="0.83" height="13" fill="#22c55e"><title>TkBusyWait | tk | 0x2D1D68 (52 B) | C | src/game/tk/tk_2D1D68.c</title></rect>
+<rect x="241.46" y="713" width="0.83" height="13" fill="#22c55e"><title>TkBusyWait | tk | 0x2D1D68 (52 B) | C | src/game/tk/tk_thread.c</title></rect>
 <rect x="242.35" y="713" width="0.80" height="13" fill="#22c55e"><title>TkGetBusyWaitCounter | tk | 0x2D1DA0 (12 B) | C</title></rect>
 <rect x="242.61" y="713" width="5.65" height="13" fill="#22c55e"><title>TkPowerOffThread (+2 more) | tk | 0x2D1DB0 (356 B) | C</title></rect>
 <rect x="248.32" y="713" width="1.71" height="13" fill="#22c55e"><title>TkGetThreadId (+1 more) | tk | 0x2D1F18 (108 B) | C</title></rect>
@@ -5593,7 +5593,7 @@
 <rect x="257.97" y="713" width="7.93" height="13" fill="#22c55e"><title>TkClearVsyncHandler (+4 more) | tk | 0x2D2178 (500 B) | C</title></rect>
 <rect x="265.96" y="713" width="6.16" height="13" fill="#22c55e"><title>TkInitThreads | tk | 0x2D2370 (388 B) | C</title></rect>
 <rect x="272.19" y="713" width="3.24" height="13" fill="#22c55e"><title>TkTermThreads | tk | 0x2D24F8 (204 B) | C</title></rect>
-<rect x="275.49" y="713" width="0.80" height="13" fill="#22c55e"><title>TkSetPadButtonMap | tk | 0x2D25C8 (36 B) | C | src/game/tk/tk_2D25C8.c</title></rect>
+<rect x="275.49" y="713" width="0.80" height="13" fill="#22c55e"><title>TkSetPadButtonMap | tk | 0x2D25C8 (36 B) | C | src/game/tk/tk_pad.c</title></rect>
 <rect x="276.12" y="713" width="5.01" height="13" fill="#22c55e"><title>TkFindPadButton (+2 more) | tk | 0x2D25F0 (316 B) | C</title></rect>
 <rect x="281.20" y="713" width="0.83" height="13" fill="#22c55e"><title>Pad_GetFrame | tk | 0x2D2730 (52 B) | C</title></rect>
 <rect x="282.09" y="713" width="0.80" height="13" fill="#22c55e"><title>TkSetControlerPadActuatorMode | tk | 0x2D2768 (36 B) | C</title></rect>
@@ -5615,7 +5615,7 @@
 <rect x="364.73" y="713" width="1.71" height="13" fill="#22c55e"><title>Pad_ClearAnalogWork | tk | 0x2D3BC0 (108 B) | C</title></rect>
 <rect x="366.51" y="713" width="3.24" height="13" fill="#22c55e"><title>Pad_InitWork | tk | 0x2D3C30 (204 B) | C</title></rect>
 <rect x="369.81" y="713" width="1.59" height="13" fill="#22c55e"><title>Pad_InitWorks | tk | 0x2D3D00 (100 B) | C</title></rect>
-<rect x="371.46" y="713" width="0.80" height="13" fill="#22c55e"><title>func_002D3D68 (+2 more) | tk | 0x2D3D68 (28 B) | C | src/game/tk/tk_2D3D68.c</title></rect>
+<rect x="371.46" y="713" width="0.80" height="13" fill="#22c55e"><title>func_002D3D68 (+2 more) | tk | 0x2D3D68 (28 B) | C | src/game/tk/tk_syncv.c</title></rect>
 <rect x="371.97" y="713" width="0.80" height="13" fill="#22c55e"><title>TkSetSoundSyncVFlag (+1 more) | tk | 0x2D3D88 (28 B) | C</title></rect>
 <rect x="372.48" y="713" width="0.80" height="13" fill="#22c55e"><title>TkClearSoundSyncVFlag2 | tk | 0x2D3DA8 (12 B) | C</title></rect>
 <rect x="372.73" y="713" width="0.80" height="13" fill="#22c55e"><title>TkSetSoundSyncVFlag2 (+1 more) | tk | 0x2D3DB8 (28 B) | C</title></rect>
@@ -5624,7 +5624,7 @@
 <rect x="374.00" y="713" width="5.90" height="13" fill="#22c55e"><title>TkIncSyncVCounter (+5 more) | tk | 0x2D3E08 (372 B) | C</title></rect>
 <rect x="379.97" y="713" width="0.80" height="13" fill="#22c55e"><title>TkSyncVDI | tk | 0x2D3F80 (44 B) | C</title></rect>
 <rect x="380.73" y="713" width="7.93" height="13" fill="#22c55e"><title>TkSyncVEI (+5 more) | tk | 0x2D3FB0 (500 B) | C</title></rect>
-<rect x="388.73" y="713" width="2.22" height="13" fill="#22c55e"><title>TkSetSyncH (+7 more) | tk | 0x2D41A8 (140 B) | C | src/game/tk/tk_2D41A8.c</title></rect>
+<rect x="388.73" y="713" width="2.22" height="13" fill="#22c55e"><title>TkSetSyncH (+7 more) | tk | 0x2D41A8 (140 B) | C | src/game/tk/tk_math.c</title></rect>
 <rect x="391.01" y="713" width="0.80" height="13" fill="#22c55e"><title>CIcos | tk | 0x2D4238 (28 B) | C</title></rect>
 <rect x="391.52" y="713" width="0.80" height="13" fill="#22c55e"><title>CItan | tk | 0x2D4258 (28 B) | C</title></rect>
 <rect x="392.03" y="713" width="1.21" height="13" fill="#22c55e"><title>TkMtSquareAdd (+1 more) | tk | 0x2D4278 (76 B) | C</title></rect>
@@ -5724,7 +5724,7 @@
 <rect x="673.48" y="713" width="3.36" height="13" fill="#22c55e"><title>SndSqsReportIopSoundStatus (+3 more) | snd | 0x2D87C0 (212 B) | C</title></rect>
 <rect x="676.91" y="713" width="0.80" height="13" fill="#22c55e"><title>SndGetBattleWaveSendBlockedFlags | snd | 0x2D8898 (28 B) | C</title></rect>
 <rect x="677.42" y="713" width="4.25" height="13" fill="#22c55e"><title>SndIopEioErrorStatus (+3 more) | snd | 0x2D88B8 (268 B) | C</title></rect>
-<rect x="681.74" y="713" width="0.80" height="13" fill="#22c55e"><title>TkMcSetDebugLock | tk | 0x2D89C8 (12 B) | C | src/game/tk/tk_2D89C8.c</title></rect>
+<rect x="681.74" y="713" width="0.80" height="13" fill="#22c55e"><title>TkMcSetDebugLock | tk | 0x2D89C8 (12 B) | C | src/game/tk/tk_mc.c</title></rect>
 <rect x="681.99" y="713" width="0.80" height="13" fill="#22c55e"><title>TkMcGetDebugLock | tk | 0x2D89D8 (12 B) | C</title></rect>
 <rect x="682.24" y="713" width="7.30" height="13" fill="#22c55e"><title>TkMcSetLoadFilePos (+4 more) | tk | 0x2D89E8 (460 B) | C</title></rect>
 <rect x="689.61" y="713" width="1.33" height="13" fill="#22c55e"><title>TkMcSeek | tk | 0x2D8BB8 (84 B) | C</title></rect>
@@ -5743,7 +5743,7 @@
 <rect x="708.02" y="713" width="0.80" height="13" fill="#22c55e"><title>TkMcGetExecPort | tk | 0x2D9040 (12 B) | C</title></rect>
 <rect x="708.27" y="713" width="3.11" height="13" fill="#22c55e"><title>TkMcGetInfo (+1 more) | tk | 0x2D9050 (196 B) | C</title></rect>
 <rect x="711.44" y="713" width="1.71" height="13" fill="#22c55e"><title>TkMcResetPorts (+1 more) | tk | 0x2D9118 (108 B) | C</title></rect>
-<rect x="713.22" y="713" width="4.76" height="13" fill="#22c55e"><title>func_002D9188 (+4 more) | tk | 0x2D9188 (300 B) | C | src/game/tk/tk_2D9188.c</title></rect>
+<rect x="713.22" y="713" width="4.76" height="13" fill="#22c55e"><title>func_002D9188 (+4 more) | tk | 0x2D9188 (300 B) | C | src/game/tk/tk_iop.c</title></rect>
 <rect x="718.04" y="713" width="0.80" height="13" fill="#22c55e"><title>TkGetIopModLoadedMask | tk | 0x2D92B8 (12 B) | C</title></rect>
 <rect x="718.30" y="713" width="0.80" height="13" fill="#22c55e"><title>FFXGetHddEnable | tk | 0x2D92C8 (12 B) | C</title></rect>
 <rect x="718.55" y="713" width="17.65" height="13" fill="#22c55e"><title>TkInitHddEnable (+2 more) | tk | 0x2D92D8 (1,112 B) | C</title></rect>

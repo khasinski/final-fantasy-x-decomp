@@ -193,11 +193,11 @@
       "start": "0x122990",
       "size": "0xe74"
     },
-    "game/tk/tk_126108": {
+    "game/tk/tk_atel_math": {
       "start": "0x126238",
       "size": "0x65c"
     },
-    "game/tk/tk_126768": {
+    "game/tk/tk_atel_vector": {
       "start": "0x126898",
       "size": "0x5fc"
     },
@@ -348,7 +348,7 @@
         "0x5497c0"
       ]
     },
-    "game/atel/tk_14CE18": {
+    "game/tk/tk_vibrate": {
       "start": "0x14cb28",
       "size": "0x7f8"
     },
@@ -1034,22 +1034,22 @@
       "start": "0x2ca9e8",
       "size": "0x1274"
     },
-    "game/tk/tk_2D1D68": {
+    "game/tk/tk_thread": {
       "start": "0x2cbc60",
       "size": "0x85c"
     },
-    "game/tk/tk_2D25C8": {
+    "game/tk/tk_pad": {
       "start": "0x2cc4c0",
       "size": "0x179c",
       "jump_tables": [
         "0x554c40"
       ]
     },
-    "game/tk/tk_2D3D68": {
+    "game/tk/tk_syncv": {
       "start": "0x2cdc60",
       "size": "0x43c"
     },
-    "game/tk/tk_2D41A8": {
+    "game/tk/tk_math": {
       "start": "0x2ce0a0",
       "size": "0x19e8"
     },
@@ -2261,11 +2261,11 @@
       "start": "0x2d0f88",
       "size": "0xb88"
     },
-    "game/tk/tk_2D89C8": {
+    "game/tk/tk_mc": {
       "start": "0x2d28b8",
       "size": "0x7bc"
     },
-    "game/tk/tk_2D9188": {
+    "game/tk/tk_iop": {
       "start": "0x2d3078",
       "size": "0x528"
     },
@@ -2289,7 +2289,7 @@
       "start": "0x1355e8",
       "size": "0x4ac"
     },
-    "game/atel/tk_138220": {
+    "game/tk/tk_msg_speed": {
       "start": "0x138128",
       "size": "0x40"
     },
