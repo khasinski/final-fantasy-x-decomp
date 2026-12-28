@@ -812,3 +812,11 @@ void Sg_Main(int argc, char **argv) {
         Sg_MainLoop();
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Width and height pairs selected by g_SgDispMode in Sg_SetDBuffDc. */
+s16 g_SgScreenSizeTable[] PAL_DATA("sg_screen_sizes") = {
+    512, 416, 640, 448, 320, 448, 320, 224, 640, 416, 320, 416, 512, 416
+};
+s32 g_SgFrameCount PAL_DATA("sg_frame_count") = 0;
+#endif

@@ -15,7 +15,6 @@ SECTIONS
     .data : SUBALIGN(1) {
 @DATA_OBJS@
         g_CdHddAvailable = g_CdMediaNameDvdFile + 9;
-        g_SgFrameCount = D_00307F2C;
         g_TkMenuAbmActive = D_00326438;
         D_0032649c = D_0032649C;
     }
