@@ -193,7 +193,7 @@ void pppDrawMatrixWoodSta(void) {
     sceVu0MulMatrix(g_pppWoodScreenMatrix, g_pppScreenMatrix, q);
 }
 
-typedef union {
+typedef union ScriptWorkRows {
     ScriptWork script;
     u_long128 rows[sizeof(ScriptWork) / sizeof(u_long128)];
 } ScriptWorkRows;

@@ -366,7 +366,7 @@ typedef struct {
     int pad48[2];
 } Req6630;
 
-typedef struct {
+typedef struct Ev6630 {
     int id;
     int idx;
     float f8;

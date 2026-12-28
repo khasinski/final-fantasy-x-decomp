@@ -53,7 +53,7 @@ extern int g_TkMenuAbilityListMax;
 extern u8 g_AbmapBuildDateStr[];
 extern float g_NkzAuronLimitTimeTable[];
 extern float g_NkzTidusLimitTimeTable[];
-extern u8 g_pppPropOpsFull[];
+extern T6_PrOps g_pppPropOpsFull[];
 extern u8 g_OpBattleStreamOn;
 
 extern Task *g_MenuKaizouWeaponWindow;

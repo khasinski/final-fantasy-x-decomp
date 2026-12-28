@@ -160,7 +160,7 @@ extern int *g_SqsRpcRecvBuf;
 extern int *g_SqsStandbyRpcRecvBuf;
 extern void (*g_SaDecodeMethods[])(u8 *p, void *dst, int *out);
 extern s8 g_ReadChgNameInited;
-extern T6_PrOps g_AbmapPppProps;
+extern T6_PrOps g_AbmapPppProps[];
 extern int g_AbmapRunning;
 extern int g_AbmapPppInitDone;
 extern HeapCfg g_AbmapPppHeapCfg;

@@ -1410,7 +1410,7 @@ void abmap_init_ppp(void)
     op_tex_vdisp_load_triger(0);
     if (g_AbmapPppInitDone == 0) {
         g_AbmapPppInitDone = 1;
-        _pppInitData(&g_AbmapPppHeapCfg, &g_AbmapPppProps);
+        _pppInitData(&g_AbmapPppHeapCfg, g_AbmapPppProps);
     }
 }
 
