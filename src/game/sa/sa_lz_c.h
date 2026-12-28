@@ -1,7 +1,7 @@
 #ifndef FFX_SA_LZ_C_H
 #define FFX_SA_LZ_C_H
 
-/* C versions of the two LZ decompressors (sqs_255A08.c, sqs_255EA4.c), for compilers that do not target the EE.
+/* C versions of the two LZ decompressors (sa_lz.c, sa_lz_split.c), for compilers that do not target the EE.
  * Packed data starts with a method byte and the unpacked size (4 bytes, little-endian). Then follow codes:
  *   0x00             end
  *   0x01-0x7D        that many literal bytes

@@ -1,7 +1,7 @@
 /* tu_342 0x2d7c20-0x2d81e8: low; ~Snd (config/tu_map.tsv) */
 /* Sends sound data to the sound driver and waits for it: separate sound effects, battle wave banks, the common wave
  * banks and music. Battle waves, and music requested by number, first wait until no voice or shout stream is playing.
- * Event scripts, the battle and the effect loader in op_2931B0.c use these functions. The file also resets the whole
+ * Event scripts, the battle and the effect loader in op_main.c use these functions. The file also resets the whole
  * sound state at game start. */
 #include "common.h"
 #include "ffx/platform_cd.h"

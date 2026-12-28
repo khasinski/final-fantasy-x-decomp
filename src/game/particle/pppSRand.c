@@ -1,6 +1,6 @@
 /* tu_296 0x26fbf8-0x270220: low; unk_26FBF8 (config/tu_map.tsv) */
 /* Random callbacks of particle objects with a separate random factor for each component (SRand), continued from
- * particle_26F218.c. They add a random part of the key values to a field of the object: SRandUp from zero up,
+ * pppRand4.c. They add a random part of the key values to a field of the object: SRandUp from zero up,
  * SRandDown from zero down, SRand between minus and plus the value. Here are the up and down kinds for three floats
  * and the plain and up kinds for four bytes. */
 #include "common.h"

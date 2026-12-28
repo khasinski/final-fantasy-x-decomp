@@ -1420,7 +1420,7 @@ extern char g_MenuSaveFilePath[];
 
 /* One step of the search for Al Bhed dictionaries on the memory card. op->card.phase is where the next call goes on; a step that needs
  * no wait continues with the next one at once. Step 0x12 ends the search with 5, until then the result is 0. ret is a parameter as in
- * Atel_ChrRegCallback (atel_145938.c), where it can change on the way; here only step 0x12 sets it. */
+ * Atel_ChrRegCallback (atel_battle.c), where it can change on the way; here only step 0x12 sets it. */
 static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
 {
     s32 res4;

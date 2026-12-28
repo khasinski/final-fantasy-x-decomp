@@ -1,7 +1,7 @@
 #ifndef FFX_TK_VU0_H
 #define FFX_TK_VU0_H
 
-/* VU0 helpers of the spline and segment functions in tk_2D41A8.c. The general ones are in vu0.h. */
+/* VU0 helpers of the spline and segment functions in tk_math.c. The general ones are in vu0.h. */
 #include "vu0.h"
 
 /* out = p[0] * w.x + p[1] * w.y + p[2] * w.z (+ p[3] * w.w), all four lanes: a point of a spline from its control points

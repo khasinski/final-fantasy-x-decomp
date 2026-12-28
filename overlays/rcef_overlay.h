@@ -46,7 +46,7 @@ void rcefTaskWaitMotionSeq(W3Task *t);
 void rcefTaskWaitOnlyTaskSeq(W3Task *t);
 void rcefTaskWaitColorSeq(W3Task *t);
 
-/* position/motion helpers from rcef_1A21E0.c used by effect overlays */
+/* position/motion helpers from rcefBattle.c used by effect overlays */
 void rcefGetChrMatrixOpt(int chr_id, int id, float *out);
 float rcefGetChrEyeHeight(int a);   /* (optpos0.y - optpos2.y) * 9.0f */
 float rcefGetChrWidth(int chr_id);  /* Ch_GetThickness(handle) * 9.0f */

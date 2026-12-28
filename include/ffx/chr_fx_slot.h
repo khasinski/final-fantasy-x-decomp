@@ -127,7 +127,7 @@ extern char g_CacheAssertModuleName[], g_CacheNotFoundFmt[], g_CacheKindNameMot[
 char *ch_create_name(int v);
 void Cache_SortSweepList(int n, int desc);
 
-/* GS register writers of sg_11D750.c */
+/* GS register writers of sggs_packet.c */
 void Sg_GsXYOFFSET2(int x, int y);
 void Sg_GsXYOFFSET(int x, int y);
 void Sg_GsSCISSOR2(int x0, int x1, int y0, int y1);

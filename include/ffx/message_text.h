@@ -1,7 +1,7 @@
 #ifndef FFX_MESSAGE_TEXT_H
 #define FFX_MESSAGE_TEXT_H
 
-/* Steps that the functions drawing a message text have in common (to_1F3280.c, to_1F5060.c, to_2021E8.c, to_207F50.c).
+/* Steps that the functions drawing a message text have in common (to_mes_font.c, to_text_packet.c, mes_draw.c, mes_plain.c).
  * How they were divided in the original is not known, only that the text is the same. */
 
 #include "ffx/menu_caption.h"

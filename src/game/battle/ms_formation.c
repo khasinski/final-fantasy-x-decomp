@@ -1,6 +1,6 @@
 /* tu_182 0x1b3388-0x1b4100: medium; ~Ms (config/tu_map.tsv) */
 /* Two tables of the battle data. The first part looks up the encounter list: area, group and member, for the code in
- * ms_1ACFD8.c that picks and starts battles. The second part reads battle positions from the formation table of the
+ * ms_battle.c that picks and starts battles. The second part reads battle positions from the formation table of the
  * scene: places of party, aeons and monsters, their escape places, and the place of the summoner beside each aeon. It
  * also puts the characters in place after an aeon was summoned. */
 #include "common.h"

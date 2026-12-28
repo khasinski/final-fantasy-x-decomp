@@ -1,7 +1,7 @@
 #ifndef FFX_PPP_BMP_VU0_H
 #define FFX_PPP_BMP_VU0_H
 
-/* VU0 blocks of the bump-mapped model drawer (ppp_2856F0.c): the texture gradients built once per model and the packet
+/* VU0 blocks of the bump-mapped model drawer (pppMaterial.c): the texture gradients built once per model and the packet
  * builder. Needs vu0.h; C versions for other compilers follow each asm part. */
 
 /* Texture gradient of a triangle. buf holds two edges in texture space (float du, dv) and the three integer vertex

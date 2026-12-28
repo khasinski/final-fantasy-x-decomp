@@ -1,6 +1,6 @@
 /* tu_335 0x2d1d68-0x2d25c8: low; ~Tk (config/tu_map.tsv) */
 /* Threads of the Tk library: creates and ends them, and wakes them with semaphores. Three threads each run a
- * registered function when VsyncHandler (tk_2D3D68.c) signals them. A background thread serves libmscd.c or
+ * registered function when VsyncHandler (tk_syncv.c) signals them. A background thread serves libmscd.c or
  * hddcopy.c, whichever registered last. The power-off thread waits for the power-off callback of the CD library, then
  * switches off the hard disk and the console. Also installs the vertical blank interrupt handler. */
 #include "common.h"

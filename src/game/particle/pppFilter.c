@@ -2,7 +2,7 @@
 /* Two parts. The filter callback draws one textured rectangle over the whole picture, with a color, a blend mode and
  * a texture that scrolls and wraps; the packet is sent by the final draw callbacks, after the rest of the effects.
  * The second part, KeBornPtBurst, picks points of a vertex group in order or at random and calls a birth function for
- * each; the point emitters in ke_2803C0.c and ppp_2856F0.c use it. */
+ * each; the point emitters in keTrail.c and pppMaterial.c use it. */
 #include "common.h"
 #include "ffx/gs_psm.h"
 #include "vu0.h"

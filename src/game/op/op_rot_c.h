@@ -1,7 +1,7 @@
 #ifndef FFX_OP_ROT_C_H
 #define FFX_OP_ROT_C_H
 
-/* C versions of the handwritten rotation functions of op_2B4FF8.c, for compilers that do not target the EE.
+/* C versions of the handwritten rotation functions of op_math.c, for compilers that do not target the EE.
  * Angles are in steps of 1/4096 turn. Each function computes dst = R * src, and dst may be src. */
 #include "vu0.h"
 

@@ -2,7 +2,7 @@
 /* Native functions of the event scripts, the rest of table 1 (numbers 0x1015 to 0x101d) and two of table 0. Table 1:
  * tests for facing and radius, distances, a point on a spline, a vector from length and two angles, and the setting
  * of one of the 8 variable slots of the script controller. Table 0: the wait for a number of frames, whose poll
- * function counts down, and the empty halt. Except for the distances, the larger calculations are in tk_2D41A8.c. */
+ * function counts down, and the empty halt. Except for the distances, the larger calculations are in tk_math.c. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

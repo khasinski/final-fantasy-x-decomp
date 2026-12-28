@@ -1,7 +1,7 @@
 #ifndef FFX_OP_MD_VU0_H
 #define FFX_OP_MD_VU0_H
 
-/* Model renderer blocks of op_2B6B50.c. The asm needs the EE layout of ModelRenderScratch; op_md_c.h has the same
+/* Model renderer blocks of op_md.c. The asm needs the EE layout of ModelRenderScratch; op_md_c.h has the same
  * macros in C, working on its members. */
 #include "vu0.h"
 #include "op_md_scratch.h"
@@ -208,7 +208,7 @@ typedef char OmdDrawRecordCheck[
     "lqc2 $vf10, " OP_MD_STRING(slot) "(" #base ")\n\t"
 #define OP_MD_LOAD_SHADING_ASM(slot) OP_MD_LOAD_SHADING_FROM_ASM(%2, slot)
 
-/* Reconstructed VU0/MMI & GIF-DMA macros for the op_2B6B50.c model renderers.
+/* Reconstructed VU0/MMI & GIF-DMA macros for the op_md.c model renderers.
  * Raw .word encodings are VU0 instructions ee-as 2.9 cannot encode (vclipw with a partial dest field, vsqrt Q);
  * each carries its mnemonic in a comment.
  */

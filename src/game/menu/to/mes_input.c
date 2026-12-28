@@ -1,5 +1,5 @@
 /* tu_228 0x207648-0x207f50: medium; ~TOValueToMesFontL (config/tu_map.tsv) */
-/* Input side of the message windows, and numbers as message text. Three pad handlers, installed by to_209460.c, turn
+/* Input side of the message windows, and numbers as message text. Three pad handlers, installed by meswin_main.c, turn
  * the page, move the choice cursor and confirm it, or edit a number digit by digit; the last two write into the input
  * record of the window. Two converters turn a number into message characters, padded with blanks or zeros. Small
  * queries report the entered value and the decided choice of window 7. */

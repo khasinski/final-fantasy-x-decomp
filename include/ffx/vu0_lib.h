@@ -1,7 +1,7 @@
 #ifndef FFX_VU0_LIB_H
 #define FFX_VU0_LIB_H
 
-/* The bodies of the libvu0 functions (src/game/platform/ffx_2DCE38.c, sceVu0ApplyMatrix in ffx_2DC7D8.c): one helper per
+/* The bodies of the libvu0 functions (src/game/platform/vu0_math.c, sceVu0ApplyMatrix in devvu1_state.c): one helper per
  * function, because the original library functions are asm as a whole (docs/ASM_POLICY.md section 5).
  * A matrix is four rows of four floats and m * v is m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3] * v.w. */
 

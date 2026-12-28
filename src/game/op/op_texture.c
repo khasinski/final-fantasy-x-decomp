@@ -1,7 +1,7 @@
 /* tu_333 0x2ceff0-0x2d0af0: low; ~op (config/tu_map.tsv) */
 /* Brings textures and palettes of OEF2 files into GS memory. Requests go into a queue, which is sent in parts of
  * about 1 MB, or into a set of up to 64 entries that stays and is sent again on every call; a new entry removes those
- * it overlaps in GS memory. op_2B1720.c sends both. Other functions upload TIM2 pictures, read GS memory back, draw a
+ * it overlaps in GS memory. op_effect_run.c sends both. Other functions upload TIM2 pictures, read GS memory back, draw a
  * texture into another place of GS memory, and describe the frame buffer as a texture. */
 #include "common.h"
 #include "ffx/op_debug.h"

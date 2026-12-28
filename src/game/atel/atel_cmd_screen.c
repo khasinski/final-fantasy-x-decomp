@@ -2,7 +2,7 @@
 /* Script functions 4000 and 4003 to 400d of the Atel scripts: full-screen effects. They start a color flash, fades
  * from and to black or white, motion blur, and a filter that adds or subtracts a color, and they reset fade and
  * filter or wait until a fade is over; 4000 does nothing. The arguments come from the script stack; the work is done
- * by the screen filters in sg_117D78.c. */
+ * by the screen filters in sg_filter.c. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"

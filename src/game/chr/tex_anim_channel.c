@@ -1,5 +1,5 @@
 /* The rest of the new texture animation, whose main part is in tex_anim.c. One function moves a channel to a given
- * key image; the mouth movement of ch_1074A8.c uses it to switch the mouth between two images on channel 1, which
+ * key image; the mouth movement of ch_calc.c uses it to switch the mouth between two images on channel 1, which
  * stands for all channels of the mouth type. The other selects the animation of a slot with its flags and restarts
  * all 64 channels when the animation changes. */
 #include "common.h"

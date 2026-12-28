@@ -1,7 +1,7 @@
 #ifndef FFX_SA_TASK_C_H
 #define FFX_SA_TASK_C_H
 
-/* C version of the task scheduler of sa_170BC4.c, for compilers that do not target the EE. The original keeps the state of
+/* C version of the task scheduler of sa_movie_task.c, for compilers that do not target the EE. The original keeps the state of
  * a suspended task in SaTask.context: $s0-$s7, $sp, $fp, $gp, $ra, $k1 and all FPU registers, and switches by loading them.
  * Here the host does the switch (ffx/host_hooks.h), and only `resume`, nonzero for a used slot, keeps its meaning.
  * g_SaTaskTasks, g_SaTaskQueues, g_SaTaskScheduler and g_SaTaskCapacity describe the current group. */

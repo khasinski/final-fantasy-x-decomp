@@ -16,7 +16,7 @@ extern struct Chr *g_caster_chr;
 extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
-/* How the model is drawn, 0x10 behind its start (RcefObj100 of rcef_1A21E0.c). */
+/* How the model is drawn, 0x10 behind its start (RcefObj100 of rcefBattle.c). */
 #define CASTER_DRAW (&((OpMdDrawBlock *)(g_caster_rcef_chr + 4))->request)
 #define FADE_OUT_FRAMES 130
 

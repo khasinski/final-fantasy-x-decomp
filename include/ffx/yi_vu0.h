@@ -1,7 +1,7 @@
 #ifndef FFX_YI_VU0_H
 #define FFX_YI_VU0_H
 
-/* VU0 blocks of the yi map code: colour conversion of palettes (yi_18B680.c) and transforms of vertex lists (yi_180B70.c).
+/* VU0 blocks of the yi map code: colour conversion of palettes (yiPalette.c) and transforms of vertex lists (yiOmd.c).
  * The colour blocks work on pixels unpacked to one integer per channel, r g b a. They are macros, because the buffers are
  * volatile in some callers. */
 

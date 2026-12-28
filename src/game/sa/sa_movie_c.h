@@ -1,7 +1,7 @@
 #ifndef FFX_SA_MOVIE_C_H
 #define FFX_SA_MOVIE_C_H
 
-/* C versions of the handwritten macroblock functions of sa_170BC4.c, for compilers that do not target the EE.
+/* C versions of the handwritten macroblock functions of sa_movie_task.c, for compilers that do not target the EE.
  * A macroblock has 16x16 luma values, then 8x8 Cb and 8x8 Cr. The values are s16 before and u8 after packing. */
 #include "ffx/movie_work.h"
 

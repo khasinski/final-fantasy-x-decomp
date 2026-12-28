@@ -1,8 +1,8 @@
 /* tu_006 0x106440-0x106dc8: medium; ~Sg (config/tu_map.tsv) */
 /* The main light of the scene: three directional lights and one ambient color, kept as a direction matrix and a color
- * matrix for VU0. Event scripts set them through sg_14F708.c, and atel_1382E0.c saves and restores them. For each
+ * matrix for VU0. Event scripts set them through atel_cmd_light.c, and atel_light.c saves and restores them. For each
  * character drawn, Sg_LightSetChr replaces the lights named in the character's mask with its own light values, which
- * Ch_PLightCalc in sg_10D6D0.c computes from the point lights. */
+ * Ch_PLightCalc in ch_draw_light.c computes from the point lights. */
 #include "common.h"
 #include "../chr/ch_func_check.h"
 #include "ffx/chr_cmd.h"

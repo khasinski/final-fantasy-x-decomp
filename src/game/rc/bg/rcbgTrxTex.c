@@ -2,7 +2,7 @@
 /* Sends a selected frame of a background picture (RcbgTrx) to GS memory, once after each selection or as part of a
  * layer's packet. Also holds the animated texture RcbgTrxTex: an 8-bit picture and its palette whose frames change
  * together. rcbgLoadBin in rcbgMain.c loads these from the map data, and the field particles choose their frame and
- * GS address through rc_19CFE0.c. */
+ * GS address through ynFpTex.c. */
 #include "common.h"
 #include "ffx/gs_psm.h"
 #include "ffx/dma_channel.h"

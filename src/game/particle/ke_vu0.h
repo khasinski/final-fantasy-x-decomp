@@ -1,7 +1,7 @@
 #ifndef FFX_KE_VU0_H
 #define FFX_KE_VU0_H
 
-/* VU0 helpers of ke_2803C0.c: the ribbon of KeThBP_MkGifPk, the haze sprite and the KeVu0* vector functions, with the
+/* VU0 helpers of keTrail.c: the ribbon of KeThBP_MkGifPk, the haze sprite and the KeVu0* vector functions, with the
  * structures that they read and write. */
 
 #include "vu0.h"

@@ -1,6 +1,6 @@
 /* tu_262 0x2362b8-0x237888: low; ~TOMenuDrawYesNoWindow (config/tu_map.tsv) */
 /* Two shared windows of the menu. The first is a centered message box, with two answers to choose from or only a
- * text; its input is handled in menu_235C38.c. The second is the row of commands at the top of a menu screen: left
+ * text; its input is handled in tk_yesno.c. The second is the row of commands at the top of a menu screen: left
  * and right move the cursor, L1 and R1 change the character or aeon, and a second row can slide out beside the chosen
  * command. Item, aeon, Overdrive and shop screens use it. */
 #include "common.h"

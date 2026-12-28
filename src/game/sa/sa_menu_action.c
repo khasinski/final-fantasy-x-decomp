@@ -1,5 +1,5 @@
 /* tu_119 0x1709e0-0x170bc4: low; unk_1709E0 (config/tu_map.tsv) */
-/* Small actions of the help menu and the hard disk menu in to_1691C8.c. Three functions post the request that closes
+/* Small actions of the help menu and the hard disk menu in sa_menu.c. Three functions post the request that closes
  * the menu and hands a mode and a value to the rest of the menu code. The others play a sound, switch the use of the
  * hard disk on or off, and draw the progress picture and the wall picture of the hard disk installation for
  * hddcopy.c. */

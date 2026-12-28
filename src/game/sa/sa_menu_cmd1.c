@@ -1,14 +1,12 @@
-/* tu_111 0x16cd98-0x16dc58: low; unk_16CD98 (config/tu_map.tsv) */
-/* Getters of the help menu (to_1691C8.c), which calls them through its table of condition functions to test values
- * and fill in texts. Each one tells whether a character has learned one fixed command; the ids here are, with gaps,
- * from 0x3000 to 0x3077. */
+/* Help menu callbacks for commands 0x3000 through 0x3077, except 0x302a and 0x3057.
+ * sa_menu.c calls these predicates to check which commands a character has learned.
+ * tu_111 0x16cd98-0x16dc58: low; unk_16CD98 (config/tu_map.tsv) */
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
-/* One function for every command from 0x3000 to 0x3077: has the character learned it? */
 
 int KernelSaveCommand_3000(int chr) {
     return MsGetSaveCommand(chr, 0x3000);

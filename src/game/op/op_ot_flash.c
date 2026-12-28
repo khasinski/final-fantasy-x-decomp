@@ -1,4 +1,4 @@
-/* Second part of the drawing code of op_2B1E08.c. It removes callbacks from the four lists which op_ot_draw runs. It
+/* Second part of the drawing code of op_ot.c. It removes callbacks from the four lists which op_ot_draw runs. It
  * also draws the screen flash, a rectangle in one color, either as a packet in the ordering table or directly by DMA
  * to the GS, and copies a frame buffer into a work buffer in VRAM, which a movie script command uses. */
 #include "common.h"

@@ -3,7 +3,7 @@
 
 /* Codes in the texts of messages and menus. From 0x30 up a byte is a character, 0x24 to 0x2F are the first of two
  * bytes of one. The codes from 7 to 0x23 have a second byte too, except 0xC, 0xF and 0x11 (TOSkipCode). The names follow
- * what TOSetDrawInfo, the measuring functions of to_204080.c and TOGetChangeMacroAddress do with them. */
+ * what TOSetDrawInfo, the measuring functions of mes.c and TOGetChangeMacroAddress do with them. */
 enum {
     MESSAGE_END = 0,
     MESSAGE_PAGE = 1, MESSAGE_PAGE_2 = 2,       /* end of a page; no difference between the two is known */

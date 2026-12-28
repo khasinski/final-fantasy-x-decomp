@@ -1,7 +1,7 @@
 /* tu_229 0x207f50-0x208448: low; ~TOGetButtonIconWidth (config/tu_map.tsv) */
 /* Draws a message string directly at a screen position, without a message window. A second version also puts a plain
  * colored box in the place of each button icon and fills in macros, which may contain further macros. Beside that the
- * file returns the names of items, equipment, commands and auto-abilities, used for the macros in to_204080.c, and
+ * file returns the names of items, equipment, commands and auto-abilities, used for the macros in mes.c, and
  * the width of a button icon in a text. */
 #include "common.h"
 #include "ffx/menu_queue.h"

@@ -1,7 +1,7 @@
 /* tu_327 0x2b1e08-0x2b33f8: low; ~op (config/tu_map.tsv) */
 /* Drawing base of the op effect system. It sets the GS registers of a frame, fills VRAM, frame and Z buffer, and
  * keeps the ordering tables, lists of GS packets sorted by priority. op_ot_draw, called each frame by the main loop
- * (sg_11A538.c) and the Sphere Grid, sends these lists to the GS and runs the ppp callback list between them. Other
+ * (sg_main.c) and the Sphere Grid, sends these lists to the GS and runs the ppp callback list between them. Other
  * modules can register callbacks for four points of this pass; a counter can limit how many frames they run. */
 #include "common.h"
 #include "ffx/op_debug.h"

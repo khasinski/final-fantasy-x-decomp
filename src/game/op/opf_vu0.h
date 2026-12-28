@@ -1,7 +1,7 @@
 #ifndef FFX_OPF_VU0_H
 #define FFX_OPF_VU0_H
 
-/* VU0 and MMI helpers of the position commands (opf_2B0FC0.c) */
+/* VU0 and MMI helpers of the position commands (opf_move.c) */
 #include "vu0.h"
 #include "ffx/op_trail.h"
 

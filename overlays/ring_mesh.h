@@ -40,7 +40,7 @@ typedef struct P2Mesh {
 } P2Mesh;
 
 /* The last lane of a parameter vector is a float here and a packed word elsewhere
- * (opp_2AF1D0.c reads it as u32). */
+ * (opp_model.c reads it as u32). */
 typedef struct P2WaveParam {
     float xyz[3];
     union {

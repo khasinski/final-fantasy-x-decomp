@@ -2,7 +2,7 @@
 #define FFX_BTL_MENU_WINDOW_H
 
 /* Battle command windows: numbers, and the steps that the pad functions have in common: _TOBtlGetMainPad, _TOBtlGetStdPad,
- * _TOGetPadStatusPrepare (to_214650.c), _TOBtlGetLeftPad and _TOBtlGetRightPad (to_210340.c).
+ * _TOGetPadStatusPrepare (to_btl_menu.c), _TOBtlGetLeftPad and _TOBtlGetRightPad (to_btl_command.c).
  * How they were divided in the original is not known, only that the text is the same. */
 
 #include "ffx/battle_menu_ext.h"

@@ -5,7 +5,7 @@
  * The PS2 build never sees this file. See "Host hooks" in docs/PORTABILITY.md. */
 #include "ffx/types.h"
 
-/* ---- tasks (sa_170BC4.c, sa_task.c) ----
+/* ---- tasks (sa_movie_task.c, sa_task.c) ----
  * The game runs its loader and movie code in cooperative tasks. Each one has its own stack: the last 0x1000 bytes of
  * SaTask on the EE, which are too few for most hosts. Only one task runs at a time, on the thread that called
  * task_run_asm. Fibers, ucontext or threads that hand over to each other will do.

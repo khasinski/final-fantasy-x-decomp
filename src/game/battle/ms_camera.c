@@ -1,8 +1,8 @@
 /* tu_177 0x1a56f8-0x1ac0b8: low; ~Ms (config/tu_map.tsv) */
 /* The camera module of field and battle: three cameras with four priority slots each, and three screen windows. Every
- * frame the main loop in sg_11A538.c calls it to move the position and look-at point of each camera (fixed points,
+ * frame the main loop in sg_main.c calls it to move the position and look-at point of each camera (fixed points,
  * actors, battle targets, splines, limits, shakes), then to build the camera and screen matrices of each window.
- * Scripts reach it through battle_1543E0.c, battle_155930.c, battle_1561A0.c and ms_1570A0.c. */
+ * Scripts reach it through ms_cam_cmd.c, ms_cam_cmd_target.c, ms_cam_cmd_screen.c and ms_cam_cmd_spline.c. */
 #include "common.h"
 #include "vu0.h"
 #include "ffx/yi_scene_ext.h"

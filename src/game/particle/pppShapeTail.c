@@ -20,7 +20,7 @@ void pppKeShpTail2X(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
 }
 
 /* Draws the shape n times along the ring of recorded positions (see KeShpTrail_Draw and KeShpTrailGrad_Draw in
- * particle_288570.c), with 8-bit colours faded by the alpha of slot 1, an optional first copy and draw flags. */
+ * keShapeTrail.c), with 8-bit colours faded by the alpha of slot 1, an optional first copy and draw flags. */
 void pppKeShpTail2XDraw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
 {
     enum { extended = 1 };

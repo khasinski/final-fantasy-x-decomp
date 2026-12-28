@@ -2,7 +2,7 @@
 /* Script functions 0x70xx and 0x71xx that battle scripts use to steer a character: play motions and wait for them,
  * turn it, measure distance and direction to its target, set scale, transparency and speed, link it to another
  * character, attach or detach its weapon, apply its damage to the targets and read the result. ms_motion_trans turns
- * general motion numbers into motion ids by the character's idle motion and attack type; ms_1CCC10.c uses it too. */
+ * general motion numbers into motion ids by the character's idle motion and attack type; ms_effect.c uses it too. */
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_core_ext.h"

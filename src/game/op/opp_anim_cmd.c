@@ -1,7 +1,7 @@
 /* tu_323 0x2ae5f0-0x2af1d0: low; ~opp (config/tu_map.tsv) */
 /* Commands of the small scripts that move the entries of an animation list: scale, color, loop, random branch, random
  * start frame, and how the final position is found, for example from the bones of a character. opp_anmm in
- * opp_2AC750.c runs them through a table. The last two functions draw the screen blur of an effect script: a blended
+ * opp_anim.c runs them through a table. The last two functions draw the screen blur of an effect script: a blended
  * sprite whose texture is the other frame buffer, either queued with the effect packets or sent to the GS at once. */
 #include "common.h"
 #include "ffx/gs_regs.h"

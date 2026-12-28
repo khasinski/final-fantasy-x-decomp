@@ -1,6 +1,6 @@
 /* tu_267 0x2414f0-0x2416c0: low; ~Tk (config/tu_map.tsv) */
 /* Dummy controller of the menu: buttons and analog sticks that event scripts set in place of the real pad, used by
- * the menu tutorials. New values wait in a second slot and become current when TOMenuGetPadStatus (to_21FDD8.c) reads
+ * the menu tutorials. New values wait in a second slot and become current when TOMenuGetPadStatus (to_menu.c) reads
  * the pad for the frame. */
 #include "common.h"
 #include "ffx/menu_tk_ui_ext.h"

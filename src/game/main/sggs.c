@@ -1,7 +1,7 @@
 /* tu_033 0x11e2c8-0x11eda0: low; ~Sg (config/tu_map.tsv) */
 /* Debug drawing with lines. In debug mode the calls for color, line, box, circle and sphere only write commands into
  * a buffer; the main loop draws them once per frame and empties the buffer. Ch_DrawIcons uses it to show the height
- * and collision radius of a character. The file starts with the last GS packet helpers of sg_11D750.c and ends with a
+ * and collision radius of a character. The file starts with the last GS packet helpers of sggs_packet.c and ends with a
  * test function that a script can call. */
 #include "common.h"
 #include "ffx/gs_regs.h"

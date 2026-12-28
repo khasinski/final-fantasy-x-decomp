@@ -2,7 +2,7 @@
 /* Installs the game's disc files on the PS2 hard disk. A background thread creates the partition, copies each file
  * from the DVD with a compare after every write, and writes the browser icon data. libmscd.c uses the other parts:
  * mounting, the check of an existing install, and reads from the installed files. Also here: the two pictures the
- * menu (to_1691C8.c) draws while installing, and a test that compares the installed files with the DVD. */
+ * menu (sa_menu.c) draws while installing, and a test that compares the installed files with the DVD. */
 #include "common.h"
 #include "ffx/gs_psm.h"
 #include "ffx/dma_channel.h"

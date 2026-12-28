@@ -2,7 +2,7 @@
 /* Small drawing helpers of the menus, in two groups. The first draws captions: one 170 x 14 cell of a texture sheet,
  * alone or on a plate, and also a three-part bar used by the overdrive windows of Tidus and Lulu. The second keeps 16
  * bars that mark a chosen menu entry; a bar can grow from the left to the width of its text. The bars are used by the
- * choice windows of to_2362B8.c and by the name entry and config screens. */
+ * choice windows of to_subcmd.c and by the name entry and config screens. */
 #include "common.h"
 #include "ffx/menu_vram.h"
 #include "ffx/gs_psm.h"

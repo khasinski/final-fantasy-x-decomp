@@ -2,7 +2,7 @@
 /* Texture animation of the characters: pieces of a character's texture are replaced by the images of its animation
  * file. For each of the 64 slots this file calls the code for the version of its animation file, the old one in
  * tex_anim_old.c or the new one, most of which is here. The character update steps the animations, and the texture
- * upload in ch_10AD70.c appends the new images. In between are a few movie debug text functions. */
+ * upload in ch_draw.c appends the new images. In between are a few movie debug text functions. */
 #include "ffx/source_lines.h"
 #include "common.h"
 #include "ffx/yi_map.h"

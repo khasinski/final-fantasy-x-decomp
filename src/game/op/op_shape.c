@@ -1,7 +1,7 @@
 /* tu_332 0x2cec08-0x2ceff0: medium; unk_2CEC08 (config/tu_map.tsv) */
-/* Helpers for shape animations, the sprites that op_2B6B50.c draws. They change the texture and palette addresses in
+/* Helpers for shape animations, the sprites that op_md.c draws. They change the texture and palette addresses in
  * all frames of an animation, give the packet size that one frame needs, and find an animation in a resource.
- * atel_14C3A8.c uses them for the sprites of the event scripts, op_2B4630.c when it changes the texture addresses of
+ * atel_shape.c uses them for the sprites of the event scripts, op_oef2.c when it changes the texture addresses of
  * a whole OEF2 file. The three functions at the top draw a shape at a given point, but nothing calls them. */
 #include "common.h"
 #include "ffx/disc_ptr.h"

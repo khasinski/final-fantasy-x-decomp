@@ -465,7 +465,7 @@ void TOOpenWindow(int id);
 
 void TOOpenMessage(int id);
 
-extern char g_TODapsBuf[]; /* text with inline control codes (8 = locate), built by to_20E8A0.c */
+extern char g_TODapsBuf[]; /* text with inline control codes (8 = locate), built by to_daps.c */
 
 extern s16 g_TODapsPosY;
 

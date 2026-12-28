@@ -2,7 +2,7 @@
 /* ATEL script functions of the camera group (0x60xx): camera priority, focus, blur and reset. They also place, link
  * and move the three screen windows, and wait for such a move. The rest starts shakes: of the camera position, of the
  * look-at point (ref) or of a whole screen. They take their arguments from the script stack and call the camera
- * module in ms_1A56F8.c; only one, a random number, uses brnd in ms_1AC0B8.c. */
+ * module in ms_camera.c; only one, a random number, uses brnd in ms_vector.c. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"

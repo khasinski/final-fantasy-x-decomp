@@ -1,5 +1,5 @@
 /* tu_334 0x2d0af0-0x2d1d68: low; unk_2D0AF0 (config/tu_map.tsv) */
-/* Lighting steps of the model renderers in op_2B6B50.c. They turn the light directions into the space of the model
+/* Lighting steps of the model renderers in op_md.c. They turn the light directions into the space of the model
  * and compute the light at each normal, from the four lights of the draw request, taken as directions or as points.
  * The two steps for character models add the current scene lights, one of them with fog. The last function computes
  * the texture coordinates of a reflection map. */

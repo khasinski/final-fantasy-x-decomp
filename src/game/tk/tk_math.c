@@ -1,8 +1,8 @@
 /* tu_338 0x2d41a8-0x2d5b90: low; ~Tk (config/tu_map.tsv) */
 /* Math library of the Tk code: sine and cosine table, wrapping and stepping of angles, 15-bit and 12-bit angles, yaw
  * and pitch to a point, matrices, quaternions, quadratic and cubic B-splines with their tangents, and crossing or
- * nearest point of line segments. Main users are the actor movement in atel_13CA80.c, the script natives in
- * tk_126108.c and tk_126768.c, and the spline paths of decode.c and ms_1A56F8.c. */
+ * nearest point of line segments. Main users are the actor movement in atel_script.c, the script natives in
+ * tk_atel_math.c and tk_atel_vector.c, and the spline paths of decode.c and ms_camera.c. */
 #include "common.h"
 
 float fabsf(float);

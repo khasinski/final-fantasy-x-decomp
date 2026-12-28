@@ -92,7 +92,7 @@ extern s32 g_BtlGilAmount;
 extern u8 g_BtlReadCueCount;
 extern u8 g_BtlMainPhaseStarted;
 extern s32 g_BtlStreamStandbyId;
-extern u8 g_BtlParty[]; /* party order: 3 front slots first; MsSetLimitParty scans 7 entries, battle_1EA000 18 */
+extern u8 g_BtlParty[]; /* party order: 3 front slots first; MsSetLimitParty scans 7 entries, ms_native_action 18 */
 extern u8 g_MsPartyReserveList[17];
 extern s32 g_BtlScriptTargets;
 extern s32 g_BtlParsedCommand;

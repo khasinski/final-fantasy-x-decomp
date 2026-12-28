@@ -2,7 +2,7 @@
 /* Reads character data files through the CD library. At start it loads seven tables that list the ids of each kind of
  * character, and later finds the file of an id in them. It queues reads of character data and motion groups and
  * records them in the character cache, where a callback marks them as ready. Motion groups of the current event are
- * handed to the motion list in ch_104718.c when they arrive. */
+ * handed to the motion list in ch_seq.c when they arrive. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #define Ch_RomReadEventMGRP _hide_Ch_RomReadEventMGRP

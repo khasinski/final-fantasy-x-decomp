@@ -69,7 +69,7 @@ also gives deduplicated bytes per disc, separately from the resident ELF.
 See the [reporting guide](../docs/REPORTING.md) for the inputs to `make progress`.
 
 The model-bounds function shared by the resident executable and 131 overlays is C in both places
-(`func_002B7EA0` in `src/game/op/op_2B6B50.c` and the unit `group11/09044/ovl_09044_p1_bbox.c`).
+(`func_002B7EA0` in `src/game/op/op_md.c` and the unit `group11/09044/ovl_09044_p1_bbox.c`).
 `tools/overlay_map.py --verify-handwritten` still checks overlay copies of resident `INCLUDE_HASM` functions
 listed in an optional `overlays/handwritten_aliases.json`; none are listed now. Bytes it confirms appear
 under `proven_handwritten_bytes`. The open instruction-class candidates in `policy_assembly_bytes`

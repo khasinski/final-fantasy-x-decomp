@@ -2,7 +2,7 @@
 /* Builds the VU1 draw packet of one character model. The setters at the top take the options of the next model:
  * culling, texture, shadow, specular light, color and alpha. The packet then gets the matrices, optional shadow and
  * specular data, and for each part of the model its material, texture and vertices, and goes out through the MFIFO.
- * The character renderer in ch_10AD70.c sets the options and calls the builder once per visible model. */
+ * The character renderer in ch_draw.c sets the options and calls the builder once per visible model. */
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/chr_cmd.h"

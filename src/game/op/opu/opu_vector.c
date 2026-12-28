@@ -1,6 +1,6 @@
 /* tu_318 0x29dc40-0x2a0618: low; ~opu; split at 0x2a0618: flag split: 0x2A0618-0x2A0718 needs -Btools/cc/ee-as-delay/ -Wa,-mips4 (config/cflags.txt), func_0029FD20 does not (config/tu_map.tsv) */
 /* Commands of the effect scripts for flags and vectors, called through the command table by opu_main_host in
- * opus_294CD8.c. The flag commands set, clear, test or wait for bits of the script pool, a unit, the whole effect or
+ * opus.c. The flag commands set, clear, test or wait for bits of the script pool, a unit, the whole effect or
  * a character. The vector commands set, add to or randomize the position, angle, speed and acceleration of a unit,
  * take them from a character, other units or the map, and move or turn the character itself. */
 #include "common.h"

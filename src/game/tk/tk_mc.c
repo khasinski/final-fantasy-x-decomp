@@ -2,7 +2,7 @@
 /* Memory card access: thin wrappers around the Sony library libmc. Calls with a path use the port chosen with
  * TkMcSetExecPort; none does anything when the TGS flag is set. When a card info request returns an error or a
  * changed card, TkMcSync also forgets the load file position kept for that port. Used by the save and load screen in
- * menu/tk/tk_save.c and by the card code of the event scripts in atel_12F740.c. */
+ * menu/tk/tk_save.c and by the card code of the event scripts in atel_cmd_field.c. */
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"

@@ -1,7 +1,7 @@
 #ifndef FFX_OP_LIGHT_VU0_H
 #define FFX_OP_LIGHT_VU0_H
 
-/* Model lighting blocks of op_2D0AF0.c: the asm that matches the original and the same operation in C. */
+/* Model lighting blocks of op_md_light.c: the asm that matches the original and the same operation in C. */
 #include "vu0.h"
 #include "op_md_scratch.h"
 

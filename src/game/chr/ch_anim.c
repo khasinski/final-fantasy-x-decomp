@@ -2,7 +2,7 @@
 /* Plays the motions of characters. Each bone has nine curves (rotation, translation, scale), unpacked frame by frame
  * from packed delta data. Ch_Anim, called every frame by Ch_CalcMain, advances the frame, handles loops, interpolates
  * between two frames, blends from the old motion into the new one and writes the result into the bones. It scales the
- * speed by the character's motion speed and the global half-speed switch. ch_104718.c starts the motions. */
+ * speed by the character's motion speed and the global half-speed switch. ch_seq.c starts the motions. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"

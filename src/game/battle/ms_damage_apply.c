@@ -1,5 +1,5 @@
 /* tu_194 0x1c5e90-0x1c8c80: medium; ~Ms (config/tu_map.tsv) */
-/* Applies the hits that ms_1C0C98.c has calculated. Mostly called by attack effects at the moment of the hit, it
+/* Applies the hits that ms_damage_calc.c has calculated. Mostly called by attack effects at the moment of the hit, it
  * changes HP, MP, CTB and status, shows the numbers and starts the damage motion, then handles death, revival,
  * petrification, ejection and Threaten. It also queues automatic reactions (Auto-Potion, Auto-Med, Auto-Phoenix,
  * Auto-Life), and gives the order of characters whose turns fall together and the CTB cost of commands. */

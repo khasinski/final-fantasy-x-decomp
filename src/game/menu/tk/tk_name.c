@@ -2,7 +2,7 @@
 /* Name entry window: a grid of letters, a side list with commands such as delete, default name and finish, and the
  * line with the typed name. It names a character or an aeon and writes the result to the save data; without a target
  * it writes to a text field of the event save data. The key pages depend on the language. It is opened by the name
- * entry screen (menu_234910.c) and by the item screen for an aeon. */
+ * entry screen (tk_name_scene.c) and by the item screen for an aeon. */
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"

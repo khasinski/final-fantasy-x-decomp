@@ -3,7 +3,7 @@
 
 /*
  * Reconstructed VU0/MMI shape-drawing and OT-linking macros for op_shape_draw.
- * The original function in op_2B6B50.c was written in C (ee-gcc 2.95) with
+ * The original function in op_md.c was written in C (ee-gcc 2.95) with
  * inline-asm macros for the six VU0 transform loops and the OT packet linker.
  * Raw .word encodings are VU0 instructions ee-as 2.9 cannot encode (vclipw with a partial dest field, vsqrt Q);
  * each carries its mnemonic in a comment.

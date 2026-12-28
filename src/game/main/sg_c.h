@@ -2,7 +2,7 @@
 #define FFX_SG_C_H
 
 /* C versions of the handwritten loops of the Sg model library, for compilers that do not target the EE. Used by
- * sg_1238B0.c (vertices) and chr_124058.c (normals). */
+ * sg_vtex.c (vertices) and ch_normals.c (normals). */
 #include "vu0.h"
 #include "ffx/chr_cmd.h"
 

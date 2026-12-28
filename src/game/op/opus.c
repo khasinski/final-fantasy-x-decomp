@@ -1,6 +1,6 @@
 /* tu_315 0x294cd8-0x2967e8: medium; ~opus (config/tu_map.tsv) */
 /* Interpreter of the effect scripts (opus). The main loop walks one execution list of a pool, runs every task of each
- * script slot up to its next wait through the command table, and then moves the slot by its velocity; op_2B1720.c
+ * script slot up to its next wait through the command table, and then moves the slot by its velocity; op_effect_run.c
  * calls it for lists 0, 1 and 2. The file also has the flow, wait and float commands, the functions that start, stop
  * and find slots, and lookups of monster and weapon effect files and character sizes. */
 #include "common.h"
@@ -179,8 +179,8 @@ OpusUpdateHandler jtbl_00373518[12] = {
 #endif
 
 /* Life of a unit. A unit is one of the 0x100-byte slots of a pool (ScriptSub).
- * Start: opu_init and opu_et_unit (op_2967E8.c) start the first unit of an effect, opu_unit and its relatives
- *   (opu_2A0820.c) one that belongs to the running unit. opus_prog_on takes a free slot, opus_osu_init clears it,
+ * Start: opu_init and opu_et_unit (op_effect.c) start the first unit of an effect, opu_unit and its relatives
+ *   (opu_unit.c) one that belongs to the running unit. opus_prog_on takes a free slot, opus_osu_init clears it,
  *   opus_osu_copy copies the vectors and the effect of the parent, and task 0 gets the PC of the script. Slot 0 holds the
  *   first unit of the pool; the search functions return it for "no such unit".
  * Lists: the slot number stands in one of three execution lists, which run at different points of a frame: 0 in

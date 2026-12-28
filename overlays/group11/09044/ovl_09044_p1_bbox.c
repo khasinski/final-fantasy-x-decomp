@@ -5,7 +5,7 @@
 #include "../../../src/game/op/op_vu0.h"
 
 /* Bounding-box helper linked into every p1 effect overlay: a byte-identical copy of resident op_md_list_bounds
- * (src/game/op/op_2B6B50.c). Keep the two in step. */
+ * (src/game/op/op_md.c). Keep the two in step. */
 
 void op_mul_m(void *dst, void *a, void *b);
 

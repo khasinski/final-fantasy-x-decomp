@@ -4,7 +4,7 @@
 #include "common.h"
 
 /* SIF command types adapted from the ICO decompilation, sce/libkernl/sifcmd.c,
- * sifcmd.h and sifrpc.h, as documented in src/sdk/libkernl/tty_2F9318.c.
+ * sifcmd.h and sifrpc.h, as documented in src/sdk/libkernl/tty_io.c.
  * MIT License
  *
  * Copyright (c) 2026 the ico decompilation contributors

@@ -1,5 +1,5 @@
 /* tu_325 0x2b0fc0-0x2b1720: medium; ~opf (config/tu_map.tsv) */
-/* Position updates of the effect scripts. The interpreter in opus_294CD8.c and the vector commands in opu_29DC40.c
+/* Position updates of the effect scripts. The interpreter in opus.c and the vector commands in opu_vector.c
  * call one of these ten functions, chosen by a number in the script slot. It sets the position of the slot from its
  * own vector, on a circle around another slot or a point, on a sphere around another slot, between two positions, or
  * along a spline. */

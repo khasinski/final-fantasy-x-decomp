@@ -1,6 +1,6 @@
 /* tu_328 0x2b33f8-0x2b4630: low; ~op (config/tu_map.tsv) */
 /* Low-level helpers of the effect scripts in op/. Main groups: a stack allocator for the scratchpad, also used by the
- * Sphere Grid and the movie player; random numbers from VU0; and the ring buffers of points from which opp_2AC750.c
+ * Sphere Grid and the movie player; random numbers from VU0; and the ring buffers of points from which opp_anim.c
  * draws trails. Most of the rest is for debugging: pad state, reading test files, memory dumps, text output and
  * drawing a spline on the screen. */
 #include "common.h"

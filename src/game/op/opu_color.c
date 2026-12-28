@@ -2,7 +2,7 @@
 /* Commands of the effect script interpreter (Opus) for color, light, textures and the screen. They set the shade
  * color and alpha of a character and its weapons, change and restore the scene lights, load textures and palettes,
  * start a blur, copy the frame buffer and fill the Z buffer. The HSV functions shift the hue, saturation and value of
- * a character's palettes; yi_18B680.c uses them for map palettes too. */
+ * a character's palettes; yiPalette.c uses them for map palettes too. */
 #include "ffx/gs_regs.h"
 #include "common.h"
 #include "ffx/op_debug.h"

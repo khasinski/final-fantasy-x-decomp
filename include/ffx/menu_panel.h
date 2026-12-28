@@ -34,7 +34,7 @@ extern int g_TOSeqShapeKindGroup2ColorB;
 extern int g_TOSeqShapeKindGroup3ColorA;
 extern int g_TOSeqShapeKindGroup3ColorB;
 
-/* Work of the overdrive windows (src/game/menu/to/to_218A78.c). */
+/* Work of the overdrive windows (src/game/menu/to/to_btl_hud.c). */
 typedef struct TidusLimitWindow { /* g_TOBtlTidusLimitWin */
     s16 state;
     s16 x;

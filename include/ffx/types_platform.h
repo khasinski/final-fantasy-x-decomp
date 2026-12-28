@@ -451,7 +451,7 @@ typedef struct MessageInput {
 typedef struct R4Ptrs {
     s16 active;
     u8 pad02[2];
-    s16 priority; /* names guessed from to_209460.c */
+    s16 priority; /* names guessed from meswin_main.c */
     s16 hasFocus;
     s16 x;
     s16 y;

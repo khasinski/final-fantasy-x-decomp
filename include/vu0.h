@@ -366,7 +366,7 @@ static inline void VU0_LERP3_256(void *dst, const void *a, const void *b, const 
 }
 #endif
 
-/* Named block (opp_2AF1D0 colour/scroll setters), one straight-line block each; the float is read as raw bits from
+/* Named block (opp_model colour/scroll setters), one straight-line block each; the float is read as raw bits from
  * soff(src) and the result is stored at doff(dst).
  *   VU0_FTOI0_CLAMP255_SB   byte  = (int)max(min(f, 255.0), 0.0)
  *   VU0_FTOI0_SHL16_SW      word  = (int)f << 16
@@ -696,7 +696,7 @@ static inline void vu0m_morph_s16_point(s16 *out, const s16 *a, const s16 *b, fl
 #define VU0_LOAD_VF1_I(pk, pi) (vu0_regs.vf[1] = vu0m_load(pk), vu0_regs.i = *(const float *)(pi))
 #endif
 
-/* Named block (§4 rule 5): inline VU0 vector helpers of the particle trail drawers (particle_288570.c), one straight-line block each;
+/* Named block (§4 rule 5): inline VU0 vector helpers of the particle trail drawers (keShapeTrail.c), one straight-line block each;
  * pointers and floats are compiler-chosen registers.  DEBT(REG): $v0 is the scratch GPR the original blocks name.
  *   VU0_KE_SCALE_XYZ(dst, src, f)    dst.xyz = src.xyz * f, dst.w kept
  *   VU0_KE_SCALE_XYZW(dst, src, f)   dst = src * f
@@ -770,8 +770,8 @@ static inline void VU0_KE_FTOI0_SB4(void *dst, const void *src)
 #define VU0_KE_APPLY_MATRIX(dst, m, v) vu0m_apply(dst, m, v)
 #endif
 
-/* Named block (§4 rule 5): the tail drawers that keep their state in VU0 registers across the loop (KeShpRibbon_Draw in ppp_289808.c,
- * pppKeShpTail3XDraw in particle_28FDD8.c),
+/* Named block (§4 rule 5): the tail drawers that keep their state in VU0 registers across the loop (KeShpRibbon_Draw in pppRibbon.c,
+ * pppKeShpTail3XDraw in pppShapeTail.c),
  * one straight-line block per operation; pointers are compiler-chosen registers.
  * vf10-13 view matrix, vf14-17 projection matrix, vf6/vf7 scaled x/y axes, vf29 current point, vf28 previous ring
  * point, vf26 next ring point, vf27 = next - previous; vf2-vf5 the matrix being built for the draw call. */
@@ -1555,7 +1555,7 @@ static inline void VU0_UNIT_MATRIX_VF4(void *m)
 #define VU0_DATA_MEM vu0_data_mem
 #endif
 
-/* DEBT(FAKE): VU0_LOAD_MATRIX_ROWS without the "memory" clobber: the compiler keeps loaded values across it (yirender_174FF8.c) */
+/* DEBT(FAKE): VU0_LOAD_MATRIX_ROWS without the "memory" clobber: the compiler keeps loaded values across it (yiRender.c) */
 #if VU0_ASM
 #define VU0_LOAD_MATRIX_ROWS_NM(m) \
     __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r"(m))

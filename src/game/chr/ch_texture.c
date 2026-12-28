@@ -1,7 +1,7 @@
 /* tu_023 0x116cb8-0x117d38: medium; ~Ch (config/tu_map.tsv) */
 /* Texture and palette tables of characters. It turns the texture block of a loaded model into upload records for
  * images and palettes (CLUTs) and GS TEX0 settings, and prepares the shared specular texture, which Ch_DrawMain sends
- * when needed. It also makes a private copy of a character's palettes, so that effects can recolor it; op_2A2220.c
+ * when needed. It also makes a private copy of a character's palettes, so that effects can recolor it; opu_color.c
  * changes hue, saturation and value of the copy. A petrified character gets no new copy. */
 #include "ffx/source_lines.h"
 #include "common.h"

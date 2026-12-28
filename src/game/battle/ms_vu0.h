@@ -1,7 +1,7 @@
 #ifndef FFX_MS_VU0_H
 #define FFX_MS_VU0_H
 
-/* VU0 helpers of the battle vector library (ms_1AC0B8.c): the asm that matches the original and the same operation in C.
+/* VU0 helpers of the battle vector library (ms_vector.c): the asm that matches the original and the same operation in C.
  * The general ones are in vu0.h. Several operations are split, because the original has C code or other statements between
  * the parts. The registers carry the values:
  *   $vf4-$vf7   the rows of a matrix, or $vf4 a vector that is measured or normalised

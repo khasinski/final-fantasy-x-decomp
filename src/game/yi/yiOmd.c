@@ -2,7 +2,7 @@
 /* Turns map geometry into an OMD model that effects can draw. The draw packets of the map are run through a small
  * software VIF, and the triangles, colors and texture coordinates are read from the VU memory it fills. Either one
  * whole map object is converted, or all triangles that touch an X-Z rectangle, as Earthquake (09342) does; the other
- * triangles of the same packets can go into a second model. Called through yi_171EF0.c. */
+ * triangles of the same packets can go into a second model. Called through yiMap.c. */
 #include "common.h"
 #include "ffx/model_work.h"
 #include "ffx/yi_scene_ext.h"

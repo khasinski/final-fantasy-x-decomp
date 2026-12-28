@@ -1,7 +1,7 @@
 /* tu_322 0x2a6fe8-0x2ac750: low; ~op_mdc_size_get_main (config/tu_map.tsv) */
-/* Commands of the effect script VM in opus_294CD8.c: sound, rumble, weapon trails, bound effects, character data
+/* Commands of the effect script VM in opus.c: sound, rumble, weapon trails, bound effects, character data
  * reads, battle encounter effects and the "mimic" (models of one character on the bones of another). The first part
- * builds draw packets from character models (MDC) and breaks them into triangles for a command in opu_2A43D8.c. The
+ * builds draw packets from character models (MDC) and breaks them into triangles for a command in opu_model.c. The
  * encounter code draws a grid of one model, models that fly off, a lit surface and rays from the screen center. */
 #include "common.h"
 #include "ffx/op_debug.h"
@@ -1659,7 +1659,7 @@ typedef struct EncSurface {
 void *op_ota_encount1_surface_make(ScriptSub *shape, ScriptSub *wave, Oef2TextureHeader *src, EncSurface *surface, EncWork *work);
 void op_zbuf_fill(s32);
 
-/* The last lane of a parameter vector is a float here and a packed word elsewhere (opp_2AF1D0.c reads it as u32). */
+/* The last lane of a parameter vector is a float here and a packed word elsewhere (opp_model.c reads it as u32). */
 typedef union OpusParameterWord {
     float value;
     u32 word;
