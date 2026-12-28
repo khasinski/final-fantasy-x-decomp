@@ -980,7 +980,7 @@
       "start": "0x24e660",
       "size": "0x210"
     },
-    "game/sqs/sqs_251178": {
+    "game/sqs/sqs_rpc": {
       "start": "0x24e870",
       "size": "0x2eac"
     },

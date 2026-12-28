@@ -290,7 +290,7 @@ game/menu/tk/tk_main	0x249928	0x24b828	tu	tu_272	low; ~Tk
 game/menu/tk/tk_item	0x24b828	0x250d00	tu	tu_273	low; ~Tk
 game/menu/tk_help	0x250d00	0x250f68	tu	tu_274	low; ~Tk
 game/menu/tk/tk_hdd	0x250f68	0x251178	tu	tu_275	medium; ~Tk
-game/sqs/sqs_251178	0x251178	0x254028	tu	tu_276	medium; ~Sqs
+game/sqs/sqs_rpc	0x251178	0x254028	tu	tu_276	medium; ~Sqs
 game/sqs/decode	0x254028	0x254a38	tu	tu_277	medium; decode
 game/sqs/read_debug	0x254a38	0x255a08	tu	tu_278	low; read_debug
 game/sa/sa_lz	0x255a08	0x255ea4	tu	tu_279	low; unk_255A08

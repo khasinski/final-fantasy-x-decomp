@@ -4592,7 +4592,7 @@
 <rect x="182.68" y="593" width="1.90" height="13" fill="#22c55e"><title>TOMenuTermHelp | menu | 0x250EF0 (120 B) | C</title></rect>
 <rect x="184.59" y="593" width="4.00" height="13" fill="#22c55e"><title>TkMenuExecHddCopyTask (+2 more) | menu/tk | 0x250F68 (252 B) | C | src/game/menu/tk/tk_hdd.c</title></rect>
 <rect x="188.65" y="593" width="4.32" height="13" fill="#22c55e"><title>MenuHdd_DrawNop_Inner (+7 more) | menu/tk | 0x251068 (272 B) | C</title></rect>
-<rect x="192.97" y="593" width="15.42" height="13" fill="#22c55e"><title>Sqs_CallRpc (+2 more) | sqs | 0x251178 (972 B) | C | src/game/sqs/sqs_251178.c</title></rect>
+<rect x="192.97" y="593" width="15.42" height="13" fill="#22c55e"><title>Sqs_CallRpc (+2 more) | sqs | 0x251178 (972 B) | C | src/game/sqs/sqs_rpc.c</title></rect>
 <rect x="208.46" y="593" width="9.58" height="13" fill="#22c55e"><title>SqsIopCommandSend (+1 more) | sqs | 0x251548 (604 B) | C</title></rect>
 <rect x="218.10" y="593" width="4.13" height="13" fill="#22c55e"><title>SqsSifDmaState (+2 more) | sqs | 0x2517A8 (260 B) | C</title></rect>
 <rect x="222.29" y="593" width="3.75" height="13" fill="#22c55e"><title>SqsSetStandbyEndFunc (+1 more) | sqs | 0x2518B0 (236 B) | C</title></rect>

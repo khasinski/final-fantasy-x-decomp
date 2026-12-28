@@ -322,7 +322,7 @@ segments:
       - [0x14c828, c, game/menu/tk/tk_item]
       - [0x151d00, c, game/menu/tk_help]
       - [0x151f68, c, game/menu/tk/tk_hdd]
-      - [0x152178, c, game/sqs/sqs_251178]
+      - [0x152178, c, game/sqs/sqs_rpc]
       - [0x155028, c, game/sqs/decode]
       - [0x155a38, c, game/sqs/read_debug]
       - [0x156a08, c, game/sa/sa_lz]
