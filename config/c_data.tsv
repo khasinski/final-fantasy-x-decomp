@@ -315,6 +315,32 @@ game/menu/tk/tk_237888	.data.wshop_face	0x326110	0x4
 game/menu/tk/tk_237888	.data.wshop_buy	0x326118	0x18
 game/menu/tk/tk_237888	.data.wshop_buy_item	0x326130	0x18
 game/menu/tk/tk_23A450	.data.tk_ishop	0x326148	0x20	g_TkMenuIShopLinkDummy=0x1c
+game/menu/tk/tk_23A450	.data.ishop_text1	0x326170	0x8
+game/menu/tk/tk_23A450	.data.ishop_buy_row	0x326178	0x4
+game/menu/tk/tk_23A450	.data.ishop_scroll	0x326180	0x8
+game/menu/tk/tk_23A450	.data.ishop_buy_list	0x326188	0x18
+game/menu/tk/tk_23A450	.data.ishop_row	0x3261a0	0x18
+game/menu/tk/tk_23A450	.data.ishop_row_price	0x3261b8	0x4
+game/menu/tk/tk_23A450	.data.ishop_buy_item_pos	0x3261c0	0x4
+game/menu/tk/tk_23A450	.data.ishop_list_pos	0x3261c8	0x4
+game/menu/tk/tk_23A450	.data.ishop_gil_pos	0x3261d0	0x4
+game/menu/tk/tk_23A450	.data.ishop_row_bounds	0x3261d8	0x8	g_TkMn2IShopRowRect=0x0	D_003261DA=0x2	g_TkMn2IShopRowWidth=0x4
+game/menu/tk/tk_23A450	.data.ishop_row_icon	0x3261e0	0x4
+game/menu/tk/tk_23A450	.data.ishop_buy	0x3261e8	0x18
+game/menu/tk/tk_23A450	.data.ishop_buy_total	0x326200	0x18
+game/menu/tk/tk_23A450	.data.ishop_buy_item	0x326218	0x18
+game/menu/tk/tk_23A450	.data.ishop_count_icon	0x326230	0x4
+game/menu/tk/tk_23A450	.data.ishop_buy_gil_pos	0x326238	0x4
+game/menu/tk/tk_23A450	.data.ishop_buy_gil_rect	0x326240	0x8
+game/menu/tk/tk_23A450	.data.ishop_gil_shape1	0x326248	0x4
+game/menu/tk/tk_23A450	.data.ishop_gil_shape2	0x326250	0x4
+game/menu/tk/tk_23A450	.data.ishop_count	0x326258	0x4
+game/menu/tk/tk_23A450	.data.ishop_max_count	0x326260	0x4
+game/menu/tk/tk_23A450	.data.ishop_price	0x326268	0x4
+game/menu/tk/tk_23A450	.data.ishop_remain	0x326270	0x4
+game/menu/tk/tk_23A450	.data.ishop_gil_value	0x326278	0x4
+game/menu/tk/tk_23A450	.data.ishop_gil_base	0x326280	0x4
+game/menu/tk/tk_23A450	.data.ishop_choice	0x326288	0x8	g_TkMn2IShopChoPlateWidth=0x4
 game/menu/tk/tk_23C658	.data.tutorials	0x326290	0x70
 game/menu/tk/tk_23C658	.data.tk_tuto	0x326300	0x20	g_TkMenuTutoLinkDummy=0x1c
 game/menu/tk/tk_23CBD0	.data.icon_bg	0x326330	0x40

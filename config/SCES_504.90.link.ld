@@ -2058,6 +2058,120 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x25c68, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.tk_ishop)");
         . = 0x326168 - 0x300500;
         build/build/cut/data.data_00326168.s.o(.data)
+        . = 0x326170 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_text1)
+        ASSERT(. == ADDR(.data) + 0x25c78, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_text1)");
+        . = 0x326178 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_row)
+        ASSERT(. == ADDR(.data) + 0x25c7c, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_row)");
+        . = 0x32617c - 0x300500;
+        build/build/cut/data.data_0032617C.s.o(.data)
+        . = 0x326180 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_scroll)
+        ASSERT(. == ADDR(.data) + 0x25c88, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_scroll)");
+        . = 0x326188 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_list)
+        ASSERT(. == ADDR(.data) + 0x25ca0, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_list)");
+        . = 0x3261a0 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_row)
+        ASSERT(. == ADDR(.data) + 0x25cb8, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_row)");
+        . = 0x3261b8 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_row_price)
+        ASSERT(. == ADDR(.data) + 0x25cbc, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_row_price)");
+        . = 0x3261bc - 0x300500;
+        build/build/cut/data.data_003261BC.s.o(.data)
+        . = 0x3261c0 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_item_pos)
+        ASSERT(. == ADDR(.data) + 0x25cc4, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_item_pos)");
+        . = 0x3261c4 - 0x300500;
+        build/build/cut/data.data_003261C4.s.o(.data)
+        . = 0x3261c8 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_list_pos)
+        ASSERT(. == ADDR(.data) + 0x25ccc, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_list_pos)");
+        . = 0x3261cc - 0x300500;
+        build/build/cut/data.data_003261CC.s.o(.data)
+        . = 0x3261d0 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_pos)
+        ASSERT(. == ADDR(.data) + 0x25cd4, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_pos)");
+        . = 0x3261d4 - 0x300500;
+        build/build/cut/data.data_003261D4.s.o(.data)
+        . = 0x3261d8 - 0x300500;
+        g_TkMn2IShopRowRect = . + 0x0;
+        D_003261DA = . + 0x2;
+        g_TkMn2IShopRowWidth = . + 0x4;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_row_bounds)
+        ASSERT(. == ADDR(.data) + 0x25ce0, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_row_bounds)");
+        . = 0x3261e0 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_row_icon)
+        ASSERT(. == ADDR(.data) + 0x25ce4, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_row_icon)");
+        . = 0x3261e4 - 0x300500;
+        build/build/cut/data.data_003261E4.s.o(.data)
+        . = 0x3261e8 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy)
+        ASSERT(. == ADDR(.data) + 0x25d00, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy)");
+        . = 0x326200 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_total)
+        ASSERT(. == ADDR(.data) + 0x25d18, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_total)");
+        . = 0x326218 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_item)
+        ASSERT(. == ADDR(.data) + 0x25d30, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_item)");
+        . = 0x326230 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_count_icon)
+        ASSERT(. == ADDR(.data) + 0x25d34, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_count_icon)");
+        . = 0x326234 - 0x300500;
+        build/build/cut/data.data_00326234.s.o(.data)
+        . = 0x326238 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_gil_pos)
+        ASSERT(. == ADDR(.data) + 0x25d3c, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_gil_pos)");
+        . = 0x32623c - 0x300500;
+        build/build/cut/data.data_0032623C.s.o(.data)
+        . = 0x326240 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_gil_rect)
+        ASSERT(. == ADDR(.data) + 0x25d48, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_buy_gil_rect)");
+        . = 0x326248 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_shape1)
+        ASSERT(. == ADDR(.data) + 0x25d4c, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_shape1)");
+        . = 0x32624c - 0x300500;
+        build/build/cut/data.data_0032624C.s.o(.data)
+        . = 0x326250 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_shape2)
+        ASSERT(. == ADDR(.data) + 0x25d54, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_shape2)");
+        . = 0x326254 - 0x300500;
+        build/build/cut/data.data_00326254.s.o(.data)
+        . = 0x326258 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_count)
+        ASSERT(. == ADDR(.data) + 0x25d5c, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_count)");
+        . = 0x32625c - 0x300500;
+        build/build/cut/data.data_0032625C.s.o(.data)
+        . = 0x326260 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_max_count)
+        ASSERT(. == ADDR(.data) + 0x25d64, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_max_count)");
+        . = 0x326264 - 0x300500;
+        build/build/cut/data.data_00326264.s.o(.data)
+        . = 0x326268 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_price)
+        ASSERT(. == ADDR(.data) + 0x25d6c, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_price)");
+        . = 0x32626c - 0x300500;
+        build/build/cut/data.data_0032626C.s.o(.data)
+        . = 0x326270 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_remain)
+        ASSERT(. == ADDR(.data) + 0x25d74, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_remain)");
+        . = 0x326274 - 0x300500;
+        build/build/cut/data.data_00326274.s.o(.data)
+        . = 0x326278 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_value)
+        ASSERT(. == ADDR(.data) + 0x25d7c, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_value)");
+        . = 0x32627c - 0x300500;
+        build/build/cut/data.data_0032627C.s.o(.data)
+        . = 0x326280 - 0x300500;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_base)
+        ASSERT(. == ADDR(.data) + 0x25d84, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_gil_base)");
+        . = 0x326284 - 0x300500;
+        build/build/cut/data.data_00326284.s.o(.data)
+        . = 0x326288 - 0x300500;
+        g_TkMn2IShopChoPlateWidth = . + 0x4;
+        build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_choice)
+        ASSERT(. == ADDR(.data) + 0x25d90, "Wrong size: build/src/game/menu/tk/tk_23A450.c.o(.data.ishop_choice)");
         . = 0x326290 - 0x300500;
         build/src/game/menu/tk/tk_23C658.c.o(.data.tutorials)
         ASSERT(. == ADDR(.data) + 0x25e00, "Wrong size: build/src/game/menu/tk/tk_23C658.c.o(.data.tutorials)");

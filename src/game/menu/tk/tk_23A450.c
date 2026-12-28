@@ -1091,3 +1091,34 @@ V5Proc g_TkMenuIShopProcs PAL_DATA("tk_ishop") = {
     .remove = (void (*)(V5Proc *))TkMenuIShopRemoveNop,
 };
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* TkMn2GetIShopPos writes four s16 fields per rectangle. The row origin and
+ * g_TkMn2IShopRowWidth refer to offsets 0 and 4 of the same rectangle. */
+s16 g_TkMn2IShopMojiPlate1Rect[4] PAL_DATA("ishop_text1") = { 0 };
+s16 g_TkMn2IShopBuyListRowOfs[2] PAL_DATA("ishop_buy_row") = { 0 };
+s16 g_TkMn2IShopScrollBarRect[4] PAL_DATA("ishop_scroll") = { 0 };
+FlagRec g_TkMn2IShopBuyListPlate PAL_DATA("ishop_buy_list") = { 0 };
+FlagRec g_TkMn2IShopRowPlate PAL_DATA("ishop_row") = { 0 };
+s16 g_TkMn2IShopRowPriceOfs[2] PAL_DATA("ishop_row_price") = { 0 };
+s16 g_TkMn2IShopBuySellItemOfs[2] PAL_DATA("ishop_buy_item_pos") = { 0 };
+s16 g_TkMn2IShopBuyListPlatePos[2] PAL_DATA("ishop_list_pos") = { 0 };
+s16 g_TkMn2IShopGilPlatePos[2] PAL_DATA("ishop_gil_pos") = { 0 };
+s16 g_TkMn2IShopRowBounds[4] PAL_DATA("ishop_row_bounds") = { 0 };
+s16 g_TkMn2IShopRowIconOfs[2] PAL_DATA("ishop_row_icon") = { 0 };
+FlagRec g_TkMn2IShopBuySellPlate PAL_DATA("ishop_buy") = { 0 };
+FlagRec g_TkMn2IShopBuySellGokeiwPlate PAL_DATA("ishop_buy_total") = { 0 };
+FlagRec g_TkMn2IShopBuySellItemPlate PAL_DATA("ishop_buy_item") = { 0 };
+s16 g_TkMn2IShopBuySellCountIconOfs[2] PAL_DATA("ishop_count_icon") = { 0 };
+s16 g_TkMn2IShopBuySellGilPlatePos[2] PAL_DATA("ishop_buy_gil_pos") = { 0 };
+s16 g_TkMn2IShopBuySellGilPlateRect[4] PAL_DATA("ishop_buy_gil_rect") = { 0 };
+s16 g_TkMn2IShopBuySellGilShapeOfs1[2] PAL_DATA("ishop_gil_shape1") = { 0 };
+s16 g_TkMn2IShopBuySellGilShapeOfs2[2] PAL_DATA("ishop_gil_shape2") = { 0 };
+s16 g_TkMn2IShopBuySellCountOfs[2] PAL_DATA("ishop_count") = { 0 };
+s16 g_TkMn2IShopBuySellMaxCountOfs[2] PAL_DATA("ishop_max_count") = { 0 };
+s16 g_TkMn2IShopBuySellPriceOfs[2] PAL_DATA("ishop_price") = { 0 };
+s16 g_TkMn2IShopBuySellRemainGilOfs[2] PAL_DATA("ishop_remain") = { 0 };
+s16 g_TkMn2GillPlateValueOfs[2] PAL_DATA("ishop_gil_value") = { 0 };
+s16 g_TkMn2GillPlateBaseOfs[2] PAL_DATA("ishop_gil_base") = { 0 };
+s16 g_TkMn2IShopChoPlateRect[4] PAL_DATA("ishop_choice") = { 0 };
+#endif
