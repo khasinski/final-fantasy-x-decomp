@@ -1561,3 +1561,11 @@ int yiOmd_BuildInBounds(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, 
     }
     return cnt;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* yiExecVIFpacket starts the map transform stream with MARK, BASE,
+ * OFFSET and a final NOP. The same addresses are used by yiRender_draw. */
+u32 g_YiVifInitPacket[4] PAL_DATA("yi_vif_init") = {
+    0x07 << 24, (0x03 << 24) | 0x60, (0x02 << 24) | 0x1d0, 0
+};
+#endif
