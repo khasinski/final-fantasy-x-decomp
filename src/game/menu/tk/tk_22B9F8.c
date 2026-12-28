@@ -649,3 +649,14 @@ void TkMenuEquipStopScenes(void)
 
 void MenuEquip_RemoveNop(void) {
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuEquipProcs __attribute__((section(".data.tk_equip"))) = {
+    .update = (int (*)())TkMenuCtrlEquip,
+    .draw = (int (*)())MenuEquip_Draw,
+    .onRegister = (void (*)(V5Proc *, int))TkMenuEquipInitScene,
+    .activate = (void (*)(V5Proc *, int))MenuEquip_Open,
+    .sleep = (void (*)(V5Proc *))TkMenuEquipStopScenes,
+    .remove = (void (*)(V5Proc *))MenuEquip_RemoveNop,
+};
+#endif
