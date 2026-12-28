@@ -457,6 +457,6 @@ piece piece_00578930 0x578930
 jtbl jtbl_00578970 sdk/newlib/libc/stdlib/dtoa 0x578970
 piece piece_00578988 0x578988
 piece piece_00578BA8 0x578ba8
-jtbl jtbl_00578BC0 sdk/libkernl/tty_2F9318 0x578bc0
-jtbl jtbl_00578CF0 sdk/libkernl/libkernl_2FBBE8 0x578cf0
+jtbl jtbl_00578BC0 sdk/libkernl/tty_io 0x578bc0
+jtbl jtbl_00578CF0 sdk/libkernl/ee_fileio 0x578cf0
 piece piece_00578D58 0x578d58

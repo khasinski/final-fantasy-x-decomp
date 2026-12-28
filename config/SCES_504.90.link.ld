@@ -520,13 +520,13 @@ SECTIONS
         build/src/sdk/newlib/libc/stdlib/callocr.c.o(.text)
         build/src/sdk/newlib/libc/stdlib/reallocr.c.o(.text)
         build/src/sdk/libkernl/tty.c.o(.text)
-        build/src/sdk/libkernl/tty_2F9090.c.o(.text)
-        build/src/sdk/libkernl/tty_2F9168.c.o(.text)
-        build/src/sdk/libkernl/tty_2F9318.c.o(.text)
-        build/src/sdk/libkernl/libkernl_2FAC84.c.o(.text)
-        build/src/sdk/libkernl/libkernl_2FAC88.c.o(.text)
-        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.text)
-        build/src/sdk/libkernl/libkernl_2FF270.c.o(.text)
+        build/src/sdk/libkernl/tty_patch.c.o(.text)
+        build/src/sdk/libkernl/tty_thread.c.o(.text)
+        build/src/sdk/libkernl/tty_io.c.o(.text)
+        build/src/sdk/libkernl/return_stub.c.o(.text)
+        build/src/sdk/libkernl/ee_sifrpc.c.o(.text)
+        build/src/sdk/libkernl/ee_fileio.c.o(.text)
+        build/src/sdk/libkernl/ee_loadfile.c.o(.text)
         build/src/sdk/libkernl/iopreset.c.o(.text)
         /* Splat's interior code labels and the gap following yiPrintf. */
         func_00123D60 = Sg_EnvelopeVtexWeight8 + 0x88;
@@ -3250,38 +3250,38 @@ SECTIONS
         . = 0x568638 - 0x300500;
         build/build/cut/data.data_00568638.s.o(.data)
         . = 0x568da0 - 0x300500;
-        build/src/sdk/libkernl/tty_2F9090.c.o(.data.kernel_patch_entries)
-        ASSERT(. == ADDR(.data) + 0x2688e0, "Wrong size: build/src/sdk/libkernl/tty_2F9090.c.o(.data.kernel_patch_entries)");
+        build/src/sdk/libkernl/tty_patch.c.o(.data.kernel_patch_entries)
+        ASSERT(. == ADDR(.data) + 0x2688e0, "Wrong size: build/src/sdk/libkernl/tty_patch.c.o(.data.kernel_patch_entries)");
         . = 0x568de0 - 0x300500;
         build/build/cut/data.data_00568DE0.s.o(.data)
         . = 0x568de8 - 0x300500;
-        build/src/sdk/libkernl/tty_2F9318.c.o(.data.tty_sink)
-        ASSERT(. == ADDR(.data) + 0x2688ec, "Wrong size: build/src/sdk/libkernl/tty_2F9318.c.o(.data.tty_sink)");
+        build/src/sdk/libkernl/tty_io.c.o(.data.tty_sink)
+        ASSERT(. == ADDR(.data) + 0x2688ec, "Wrong size: build/src/sdk/libkernl/tty_io.c.o(.data.tty_sink)");
         . = 0x568dec - 0x300500;
         build/build/cut/data.data_00568DEC.s.o(.data)
         . = 0x568df8 - 0x300500;
-        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slot_semas)
-        ASSERT(. == ADDR(.data) + 0x268978, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slot_semas)");
+        build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_slot_semas)
+        ASSERT(. == ADDR(.data) + 0x268978, "Wrong size: build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_slot_semas)");
         . = 0x568e78 - 0x300500;
         build/build/cut/data.data_00568E78.s.o(.data)
         . = 0x568e7c - 0x300500;
-        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_sema)
-        ASSERT(. == ADDR(.data) + 0x268980, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_sema)");
+        build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_sema)
+        ASSERT(. == ADDR(.data) + 0x268980, "Wrong size: build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_sema)");
         . = 0x568e80 - 0x300500;
-        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_iob_sema)
-        ASSERT(. == ADDR(.data) + 0x268984, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_iob_sema)");
+        build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_iob_sema)
+        ASSERT(. == ADDR(.data) + 0x268984, "Wrong size: build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_iob_sema)");
         . = 0x568e84 - 0x300500;
-        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slots_sema)
-        ASSERT(. == ADDR(.data) + 0x268988, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_slots_sema)");
+        build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_slots_sema)
+        ASSERT(. == ADDR(.data) + 0x268988, "Wrong size: build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_slots_sema)");
         . = 0x568e88 - 0x300500;
-        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_version)
-        ASSERT(. == ADDR(.data) + 0x26898c, "Wrong size: build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.data.fio_version)");
+        build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_version)
+        ASSERT(. == ADDR(.data) + 0x26898c, "Wrong size: build/src/sdk/libkernl/ee_fileio.c.o(.data.fio_version)");
         . = 0x568e8c - 0x300500;
-        build/src/sdk/libkernl/libkernl_2FF270.c.o(.data.load_file_bind)
-        ASSERT(. == ADDR(.data) + 0x268990, "Wrong size: build/src/sdk/libkernl/libkernl_2FF270.c.o(.data.load_file_bind)");
+        build/src/sdk/libkernl/ee_loadfile.c.o(.data.load_file_bind)
+        ASSERT(. == ADDR(.data) + 0x268990, "Wrong size: build/src/sdk/libkernl/ee_loadfile.c.o(.data.load_file_bind)");
         . = 0x568e90 - 0x300500;
-        build/src/sdk/libkernl/libkernl_2FF270.c.o(.data.load_file_version)
-        ASSERT(. == ADDR(.data) + 0x268994, "Wrong size: build/src/sdk/libkernl/libkernl_2FF270.c.o(.data.load_file_version)");
+        build/src/sdk/libkernl/ee_loadfile.c.o(.data.load_file_version)
+        ASSERT(. == ADDR(.data) + 0x268994, "Wrong size: build/src/sdk/libkernl/ee_loadfile.c.o(.data.load_file_version)");
         . = 0x568e94 - 0x300500;
         build/build/cut/data.data_00568E94.s.o(.data)
         g_CdHddAvailable = g_CdMediaNameDvdFile + 9;
@@ -4339,11 +4339,11 @@ SECTIONS
         D_00578BA8 = . + 0x0;
         D_00578BB0 = . + 0x8;
         D_00578BB8 = . + 0x10;
-        build/src/sdk/libkernl/tty_2F9318.c.o(.rodata)
+        build/src/sdk/libkernl/tty_io.c.o(.rodata)
         . = 0x578bc0 - 0x568f00;
-        build/src/sdk/libkernl/tty_2F9318.c.o(.rodata.cjt0)
+        build/src/sdk/libkernl/tty_io.c.o(.rodata.cjt0)
         . = 0x578cf0 - 0x568f00;
-        build/src/sdk/libkernl/libkernl_2FBBE8.c.o(.rodata.cjt0)
+        build/src/sdk/libkernl/ee_fileio.c.o(.rodata.cjt0)
         . = 0x578d58 - 0x568f00;
         build/asm/data/rodata/piece_00578D58.s.o(.rodata)
         g_FFXPcFlag = g_FfxVideoModeFmt + 0x11;

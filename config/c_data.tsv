@@ -590,12 +590,12 @@ game/platform/ffx_mode	.data.tk_language	0x567eb0	0x1
 game/platform/ffx_mode	.data.ffx_video_mode	0x567eb1	0x1	D_00567EB1=0
 sdk/libgcc/libgcc2	.data.crt_dtor_cursor	0x567eb4	0x4
 sdk/libkernl/tty	.data.sbrk_cursor	0x568634	0x4
-sdk/libkernl/tty_2F9090	.data.kernel_patch_entries	0x568da0	0x40
-sdk/libkernl/tty_2F9318	.data.tty_sink	0x568de8	0x4
-sdk/libkernl/libkernl_2FBBE8	.data.fio_slot_semas	0x568df8	0x80
-sdk/libkernl/libkernl_2FBBE8	.data.fio_sema	0x568e7c	0x4
-sdk/libkernl/libkernl_2FBBE8	.data.fio_iob_sema	0x568e80	0x4
-sdk/libkernl/libkernl_2FBBE8	.data.fio_slots_sema	0x568e84	0x4
-sdk/libkernl/libkernl_2FBBE8	.data.fio_version	0x568e88	0x4
-sdk/libkernl/libkernl_2FF270	.data.load_file_bind	0x568e8c	0x4
-sdk/libkernl/libkernl_2FF270	.data.load_file_version	0x568e90	0x4
+sdk/libkernl/tty_patch	.data.kernel_patch_entries	0x568da0	0x40
+sdk/libkernl/tty_io	.data.tty_sink	0x568de8	0x4
+sdk/libkernl/ee_fileio	.data.fio_slot_semas	0x568df8	0x80
+sdk/libkernl/ee_fileio	.data.fio_sema	0x568e7c	0x4
+sdk/libkernl/ee_fileio	.data.fio_iob_sema	0x568e80	0x4
+sdk/libkernl/ee_fileio	.data.fio_slots_sema	0x568e84	0x4
+sdk/libkernl/ee_fileio	.data.fio_version	0x568e88	0x4
+sdk/libkernl/ee_loadfile	.data.load_file_bind	0x568e8c	0x4
+sdk/libkernl/ee_loadfile	.data.load_file_version	0x568e90	0x4

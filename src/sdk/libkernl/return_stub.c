@@ -5,4 +5,4 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-INCLUDE_HASM("sdk/libkernl/libkernl_2FAC84", func_002FAC84);
+INCLUDE_HASM("sdk/libkernl/return_stub", func_002FAC84);

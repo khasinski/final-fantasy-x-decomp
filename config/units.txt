@@ -513,11 +513,11 @@ sdk/newlib/libc/stdio/ungetc	0x2f7718	0x2f7990	tu	newlib	newlib ungetc.c
 sdk/newlib/libc/stdlib/callocr	0x2f7990	0x2f7a50	tu	newlib	newlib callocr.c
 sdk/newlib/libc/stdlib/reallocr	0x2f7a50	0x2f7fc0	tu	newlib	newlib reallocr.c
 sdk/libkernl/tty	0x2f7fc0	0x2f9090	tu	tu_369	libkernl/tty; queue worker split
-sdk/libkernl/tty_2F9090	0x2f9090	0x2f9168	tu	tu_369	kernel patch initialization; typed syscall interfaces
-sdk/libkernl/tty_2F9168	0x2f9168	0x2f9318	tu	tu_369	libkernl/tty; queue worker split
-sdk/libkernl/tty_2F9318	0x2f9318	0x2fac84	tu	tu_369	libkernl/tty; queue worker split
-sdk/libkernl/libkernl_2FAC84	0x2fac84	0x2fac88	asm	tu_370	high; unk_2FAC84
-sdk/libkernl/libkernl_2FAC88	0x2fac88	0x2fbbe8	tu	tu_371	medium; unk_2FAC88
-sdk/libkernl/libkernl_2FBBE8	0x2fbbe8	0x2ff270	tu	tu_372	medium; ~sce
-sdk/libkernl/libkernl_2FF270	0x2ff270	0x2fffd0	tu	tu_373	medium; unk_2FF270
+sdk/libkernl/tty_patch	0x2f9090	0x2f9168	tu	tu_369	kernel patch initialization; typed syscall interfaces
+sdk/libkernl/tty_thread	0x2f9168	0x2f9318	tu	tu_369	libkernl/tty; queue worker split
+sdk/libkernl/tty_io	0x2f9318	0x2fac84	tu	tu_369	libkernl/tty; queue worker split
+sdk/libkernl/return_stub	0x2fac84	0x2fac88	asm	tu_370	high; unk_2FAC84
+sdk/libkernl/ee_sifrpc	0x2fac88	0x2fbbe8	tu	tu_371	medium; unk_2FAC88
+sdk/libkernl/ee_fileio	0x2fbbe8	0x2ff270	tu	tu_372	medium; ~sce
+sdk/libkernl/ee_loadfile	0x2ff270	0x2fffd0	tu	tu_373	medium; unk_2FF270
 sdk/libkernl/iopreset	0x2fffd0	0x300500	tu	tu_374	medium; libkernl/iopreset

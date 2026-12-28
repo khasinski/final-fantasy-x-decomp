@@ -2252,26 +2252,26 @@
       "start": "0x2f9908",
       "size": "0x570"
     },
-    "sdk/libkernl/tty_2F9090": {
+    "sdk/libkernl/tty_patch": {
       "start": "0x2faf50",
       "size": "0xd4"
     },
-    "sdk/libkernl/tty_2F9168": {
+    "sdk/libkernl/tty_thread": {
       "start": "0x2fb028",
       "size": "0x1ac"
     },
-    "sdk/libkernl/libkernl_2FAC88": {
+    "sdk/libkernl/ee_sifrpc": {
       "start": "0x2fcb48",
       "size": "0xf60"
     },
-    "sdk/libkernl/libkernl_2FBBE8": {
+    "sdk/libkernl/ee_fileio": {
       "start": "0x2fdaa8",
       "size": "0x3688",
       "jump_tables": [
         "0x57ab70"
       ]
     },
-    "sdk/libkernl/libkernl_2FF270": {
+    "sdk/libkernl/ee_loadfile": {
       "start": "0x301130",
       "size": "0xd5c"
     },
@@ -8121,68 +8121,68 @@
       "size": "0x5c"
     },
     "iWakeupThread": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb1d8",
       "size": "0x94"
     },
     "iRotateThreadReadyQueue": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb270",
       "size": "0x7c"
     },
     "iSuspendThread": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb2f0",
       "size": "0x98"
     },
     "sceDeci2Open": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb388",
       "size": "0x44"
     },
     "sceTtyHandler": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb610",
       "size": "0x194"
     },
     "kprintf": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc368",
       "size": "0x38"
     },
     "sceTtyWrite": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb7a8",
       "size": "0x150"
     },
     "sceTtyRead": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb8f8",
       "size": "0xd0"
     },
     "sceTtyInit": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb9c8",
       "size": "0xbc"
     },
     "deci2Putchar": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fbac0",
       "size": "0xb0"
     },
     "ftoi": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fbba8",
       "size": "0x90"
     },
     "printfloat": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fbc38",
       "size": "0x168",
       "rodata": "0x57aa28"
     },
     "_printf": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fbda0",
       "size": "0x5c8",
       "jump_tables": [
@@ -8190,52 +8190,52 @@
       ]
     },
     "scePrintf": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc3a0",
       "size": "0x60"
     },
     "sceSifGetSreg": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc430",
       "size": "0x18"
     },
     "sceSifInitCmd": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc478",
       "size": "0x280"
     },
     "_sceSifCmdIntrHdlr": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc970",
       "size": "0x128"
     },
     "sceSifSendCmd": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc8f0",
       "size": "0x3c"
     },
     "sceSifExitCmd": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc6f8",
       "size": "0x34"
     },
     "sceSifAddCmdHandler": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc760",
       "size": "0x2c"
     },
     "sceSifRemoveCmdHandler": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc790",
       "size": "0x28"
     },
     "_sceSifSendCmd": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc7b8",
       "size": "0x134"
     },
     "isceSifSendCmd": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc930",
       "size": "0x3c"
     },
@@ -8280,52 +8280,52 @@
       "size": "0x24"
     },
     "sceDeci2ReqSend": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb3f8",
       "size": "0x30"
     },
     "sceDeci2Poll": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb428",
       "size": "0x24"
     },
     "sceDeci2ExRecv": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb450",
       "size": "0x34"
     },
     "sceDeci2ExSend": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb488",
       "size": "0x34"
     },
     "kputs": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb540",
       "size": "0x24"
     },
     "QueueInit": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb568",
       "size": "0x24"
     },
     "QueuePeekWriteDone": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb590",
       "size": "0x3c"
     },
     "QueuePeekReadDone": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb5d0",
       "size": "0x3c"
     },
     "_set_sreg": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc400",
       "size": "0x1c"
     },
     "_change_addr": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc420",
       "size": "0xc"
     },
@@ -8540,52 +8540,52 @@
       "size": "0x18"
     },
     "sceDeci2Close": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb3d0",
       "size": "0x24"
     },
     "sceDeci2ExReqSend": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb4c0",
       "size": "0x30"
     },
     "sceDeci2ExLock": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb4f0",
       "size": "0x24"
     },
     "sceDeci2ExUnLock": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fb518",
       "size": "0x24"
     },
     "kputchar": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fba88",
       "size": "0x38"
     },
     "serialPutchar": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fbb70",
       "size": "0x34"
     },
     "sceSifSetSreg": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc448",
       "size": "0x1c"
     },
     "func_002FA5A8": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc468",
       "size": "0xc"
     },
     "sceSifSetCmdBuffer": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc730",
       "size": "0x18"
     },
     "sceSifSetSysCmdBuffer": {
-      "unit": "sdk/libkernl/tty_2F9318",
+      "unit": "sdk/libkernl/tty_io",
       "start": "0x2fc748",
       "size": "0x18"
     },

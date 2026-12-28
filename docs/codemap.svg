@@ -6053,9 +6053,9 @@
 <rect x="707.63" y="743" width="0.80" height="13" fill="#475569"><title>func_002F9028 (+1 more) | sdk/libkernl | 0x2F9028 (32 B) | POLICY</title></rect>
 <rect x="708.14" y="743" width="0.89" height="13" fill="#22c55e"><title>kCopy | sdk/libkernl | 0x2F9048 (56 B) | C</title></rect>
 <rect x="709.03" y="743" width="0.80" height="13" fill="#475569"><title>GetEntryAddress | sdk/libkernl | 0x2F9080 (16 B) | POLICY</title></rect>
-<rect x="709.29" y="743" width="3.36" height="13" fill="#22c55e"><title>InitAlarm | sdk/libkernl | 0x2F9090 (212 B) | C | src/sdk/libkernl/tty_2F9090.c</title></rect>
-<rect x="712.71" y="743" width="6.79" height="13" fill="#22c55e"><title>func_002F9168 (+1 more) | sdk/libkernl | 0x2F9168 (428 B) | C | src/sdk/libkernl/tty_2F9168.c</title></rect>
-<rect x="719.57" y="743" width="2.35" height="13" fill="#22c55e"><title>iWakeupThread | sdk/libkernl | 0x2F9318 (148 B) | C | src/sdk/libkernl/tty_2F9318.c</title></rect>
+<rect x="709.29" y="743" width="3.36" height="13" fill="#22c55e"><title>InitAlarm | sdk/libkernl | 0x2F9090 (212 B) | C | src/sdk/libkernl/tty_patch.c</title></rect>
+<rect x="712.71" y="743" width="6.79" height="13" fill="#22c55e"><title>func_002F9168 (+1 more) | sdk/libkernl | 0x2F9168 (428 B) | C | src/sdk/libkernl/tty_thread.c</title></rect>
+<rect x="719.57" y="743" width="2.35" height="13" fill="#22c55e"><title>iWakeupThread | sdk/libkernl | 0x2F9318 (148 B) | C | src/sdk/libkernl/tty_io.c</title></rect>
 <rect x="721.98" y="743" width="1.97" height="13" fill="#22c55e"><title>iRotateThreadReadyQueue | sdk/libkernl | 0x2F93B0 (124 B) | C</title></rect>
 <rect x="724.01" y="743" width="3.49" height="13" fill="#22c55e"><title>iSuspendThread (+1 more) | sdk/libkernl | 0x2F9430 (220 B) | C</title></rect>
 <rect x="727.57" y="743" width="0.80" height="13" fill="#22c55e"><title>sceDeci2Close | sdk/libkernl | 0x2F9510 (36 B) | C</title></rect>
@@ -6082,8 +6082,8 @@
 <rect x="814.40" y="743" width="0.95" height="13" fill="#22c55e"><title>isceSifSendCmd | sdk/libkernl | 0x2FAA70 (60 B) | C</title></rect>
 <rect x="815.42" y="743" width="4.70" height="13" fill="#22c55e"><title>_sceSifCmdIntrHdlr | sdk/libkernl | 0x2FAAB0 (296 B) | C</title></rect>
 <rect x="820.12" y="743" width="2.73" height="13" fill="#475569"><title>sceSifWriteBackDCache | sdk/libkernl | 0x2FABD8 (172 B) | POLICY</title></rect>
-<rect x="822.84" y="743" width="0.80" height="13" fill="#475569"><title>func_002FAC84 | sdk/libkernl | 0x2FAC84 (4 B) | POLICY | src/sdk/libkernl/libkernl_2FAC84.c</title></rect>
-<rect x="822.91" y="743" width="6.54" height="13" fill="#22c55e"><title>sceSifInitRpc | sdk/libkernl | 0x2FAC88 (412 B) | C | src/sdk/libkernl/libkernl_2FAC88.c</title></rect>
+<rect x="822.84" y="743" width="0.80" height="13" fill="#475569"><title>func_002FAC84 | sdk/libkernl | 0x2FAC84 (4 B) | POLICY | src/sdk/libkernl/return_stub.c</title></rect>
+<rect x="822.91" y="743" width="6.54" height="13" fill="#22c55e"><title>sceSifInitRpc | sdk/libkernl | 0x2FAC88 (412 B) | C | src/sdk/libkernl/ee_sifrpc.c</title></rect>
 <rect x="829.51" y="743" width="0.80" height="13" fill="#22c55e"><title>sceSifExitRpc | sdk/libkernl | 0x2FAE28 (36 B) | C</title></rect>
 <rect x="830.14" y="743" width="3.11" height="13" fill="#22c55e"><title>_sceRpcGetPacket (+1 more) | sdk/libkernl | 0x2FAE50 (196 B) | C</title></rect>
 <rect x="833.32" y="743" width="4.63" height="13" fill="#22c55e"><title>_sceRpcGetFPacket (+2 more) | sdk/libkernl | 0x2FAF18 (292 B) | C</title></rect>
@@ -6095,7 +6095,7 @@
 <rect x="867.72" y="743" width="5.65" height="13" fill="#22c55e"><title>sceSifRegisterRpc (+1 more) | sdk/libkernl | 0x2FB790 (356 B) | C</title></rect>
 <rect x="873.44" y="743" width="10.85" height="13" fill="#22c55e"><title>sceSifRemoveRpcQueue (+2 more) | sdk/libkernl | 0x2FB8F8 (684 B) | C</title></rect>
 <rect x="884.35" y="743" width="1.02" height="13" fill="#22c55e"><title>sceSifRpcLoop | sdk/libkernl | 0x2FBBA8 (64 B) | C</title></rect>
-<rect x="885.37" y="743" width="1.46" height="13" fill="#22c55e"><title>_sceFsIobSemaMK | sdk/libkernl | 0x2FBBE8 (92 B) | C | src/sdk/libkernl/libkernl_2FBBE8.c</title></rect>
+<rect x="885.37" y="743" width="1.46" height="13" fill="#22c55e"><title>_sceFsIobSemaMK | sdk/libkernl | 0x2FBBE8 (92 B) | C | src/sdk/libkernl/ee_fileio.c</title></rect>
 <rect x="886.89" y="743" width="3.87" height="13" fill="#22c55e"><title>new_iob (+1 more) | sdk/libkernl | 0x2FBC48 (244 B) | C</title></rect>
 <rect x="890.83" y="743" width="16.44" height="13" fill="#22c55e"><title>_sceFs_Rcv_Intr (+1 more) | sdk/libkernl | 0x2FBD40 (1,036 B) | C</title></rect>
 <rect x="907.33" y="743" width="0.80" height="13" fill="#22c55e"><title>_sceFsWaitS | sdk/libkernl | 0x2FC150 (44 B) | C</title></rect>
@@ -6118,7 +6118,7 @@
 <rect x="1057.26" y="743" width="16.31" height="13" fill="#22c55e"><title>sceSync (+1 more) | sdk/libkernl | 0x2FE638 (1,028 B) | C</title></rect>
 <rect x="1073.64" y="743" width="0.80" height="13" fill="#22c55e"><title>sceUmount | sdk/libkernl | 0x2FEA40 (28 B) | C</title></rect>
 <rect x="1074.15" y="743" width="32.75" height="13" fill="#22c55e"><title>sceLseek64 (+3 more) | sdk/libkernl | 0x2FEA60 (2,064 B) | C</title></rect>
-<rect x="1106.90" y="743" width="6.28" height="13" fill="#22c55e"><title>_lf_bind (+1 more) | sdk/libkernl | 0x2FF270 (396 B) | C | src/sdk/libkernl/libkernl_2FF270.c</title></rect>
+<rect x="1106.90" y="743" width="6.28" height="13" fill="#22c55e"><title>_lf_bind (+1 more) | sdk/libkernl | 0x2FF270 (396 B) | C | src/sdk/libkernl/ee_loadfile.c</title></rect>
 <rect x="1113.25" y="743" width="24.95" height="13" fill="#22c55e"><title>sceSifLoadFileReset (+6 more) | sdk/libkernl | 0x2FF400 (1,572 B) | C</title></rect>
 <rect x="1138.26" y="743" width="0.80" height="13" fill="#22c55e"><title>sceSifLoadStartModuleBuffer | sdk/libkernl | 0x2FFA28 (28 B) | C</title></rect>
 <rect x="1138.77" y="743" width="8.70" height="13" fill="#22c55e"><title>_sceSifLoadModule | sdk/libkernl | 0x2FFA48 (548 B) | C</title></rect>

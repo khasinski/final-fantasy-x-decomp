@@ -965,7 +965,7 @@ int _sceSifCmdIntrHdlr(void)
     return 0;
 }
 
-INCLUDE_HASM("sdk/libkernl/tty_2F9318", sceSifWriteBackDCache);
+INCLUDE_HASM("sdk/libkernl/tty_io", sceSifWriteBackDCache);
 
 #ifndef FFX_PARTIAL_EE
 /* Character sink used by formatted TTY output until redirected. */

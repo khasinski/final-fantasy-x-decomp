@@ -120,7 +120,7 @@
       "D_00571170": 8
     }
   },
-  "sdk/libkernl/tty_2F9318": {
+  "sdk/libkernl/tty_io": {
     "piece": "piece_00578BA8",
     "address": 5737384,
     "size": 24,
