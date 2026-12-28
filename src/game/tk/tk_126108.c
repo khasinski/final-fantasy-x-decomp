@@ -166,3 +166,49 @@ float Native_1014_AngleStep(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     return Math_AngleStep(AtelPopStackFloat(a, ctx), y, x);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Opcodes 0x1015 through 0x101d are implemented in tk_126768.c. */
+extern int Native_1015_FacingWithin(Actor *, AtelOpState *, ScriptCtx *);
+extern int Native_1016_InRadius(Actor *, AtelOpState *, ScriptCtx *);
+extern float Native_1017_CalcSpline(Actor *, AtelOpState *, ScriptCtx *);
+extern float Native_1018_PolarToVector(Actor *, AtelOpState *, ScriptCtx *);
+extern float Native_1019_Fabs(Actor *, AtelOpState *, ScriptCtx *);
+extern float Native_101a_DistanceXZ(Actor *, AtelOpState *, ScriptCtx *);
+extern float Native_101b_Distance3D(Actor *, AtelOpState *, ScriptCtx *);
+extern s32 Native_101c_SetVarSlot(Actor *, AtelOpState *, ScriptCtx *);
+extern s32 Native_101d_SetVarSlot(Actor *, AtelOpState *, ScriptCtx *);
+
+AtelOperation g_AtelNativeTableId1[0x1e] __attribute__((section(".data.atel1"))) = {
+    [0x00] = { .intResult = (AtelIntResult)Native_1000_CtrlSetSlotEntry },
+    [0x01] = { .floatResult = Native_1001_Sin },
+    [0x02] = { .floatResult = Native_1002_Cos },
+    [0x03] = { .floatResult = Native_1003_Tan },
+    [0x04] = { .floatResult = Native_1004_Atan },
+    [0x05] = { .floatResult = Native_1005_Atan2 },
+    [0x06] = { .floatResult = Native_1006_Sqrt },
+    [0x07] = { .floatResult = Native_1007_Rsqrt },
+    [0x08] = { .intResult = (AtelIntResult)Native_1008_SinTable },
+    [0x09] = { .intResult = (AtelIntResult)Native_1009_CosTable },
+    [0x0a] = { .intResult = (AtelIntResult)Native_100a_Echo },
+    [0x0b] = { .intResult = (AtelIntResult)Native_100b_ShiftLeft15 },
+    [0x0c] = { .intResult = (AtelIntResult)Native_100c_FloatToFixed15 },
+    [0x0d] = { .intResult = (AtelIntResult)Native_100d_AngleTo15Bits },
+    [0x0e] = { .intResult = (AtelIntResult)Native_100e_AngleTo12Bits },
+    [0x0f] = { .floatResult = Native_100f_AngleFrom15Bits },
+    [0x10] = { .floatResult = Native_1010_AngleFrom12Bits },
+    [0x11] = { .floatResult = Native_1011_Atan2XZ },
+    [0x12] = { .floatResult = Native_1012_YawPitchTo },
+    [0x13] = { .floatResult = Native_1013_WrapAngle },
+    [0x14] = { .floatResult = Native_1014_AngleStep },
+    [0x15] = { .intResult = (AtelIntResult)Native_1015_FacingWithin },
+    [0x16] = { .intResult = (AtelIntResult)Native_1016_InRadius },
+    [0x17] = { .floatResult = Native_1017_CalcSpline },
+    [0x18] = { .floatResult = Native_1018_PolarToVector },
+    [0x19] = { .floatResult = Native_1019_Fabs },
+    [0x1a] = { .floatResult = Native_101a_DistanceXZ },
+    [0x1b] = { .floatResult = Native_101b_Distance3D },
+    [0x1c] = { .intResult = (AtelIntResult)Native_101c_SetVarSlot },
+    [0x1d] = { .intResult = (AtelIntResult)Native_101d_SetVarSlot },
+};
+#endif

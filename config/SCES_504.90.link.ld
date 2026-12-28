@@ -553,6 +553,11 @@ SECTIONS
     .data : SUBALIGN(1) {
         . = 0x300500 - 0x300500;
         build/build/cut/data.data_00300500.s.o(.data)
+        . = 0x3089c8 - 0x300500;
+        build/src/game/tk/tk_126108.c.o(.data.atel1)
+        ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");
+        . = 0x308ba8 - 0x300500;
+        build/build/cut/data.data_00308BA8.s.o(.data)
         . = 0x373118 - 0x300500;
         build/src/game/op/opus_294CD8.c.o(.data)
         ASSERT(. == ADDR(.data) + 0x73048, "Wrong size: build/src/game/op/opus_294CD8.c.o(.data)");
