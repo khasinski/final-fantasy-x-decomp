@@ -1330,3 +1330,9 @@ void Ch_ElemCalcQuaternion(ChrSlot *slot) {
         slot->pos[2] = z;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Ch_Mouth uses the GUI level to select a target opening. */
+s16 g_ChrMouthTh PAL_DATA("chr_mouth_threshold") = 10;
+u8 g_ChrMouthTalkTable[] PAL_DATA("chr_mouth_talk") = { 60, 70, 120, 200 };
+#endif

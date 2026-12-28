@@ -597,6 +597,16 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x3130, "Wrong size: build/src/game/main/sg_106440.c.o(.data.sg_light_ambient)");
         . = 0x303630 - 0x300500;
         build/build/cut/data.data_00303630.s.o(.data)
+        . = 0x303638 - 0x300500;
+        build/src/game/chr/ch_1074A8.c.o(.data.chr_mouth_threshold)
+        ASSERT(. == ADDR(.data) + 0x313a, "Wrong size: build/src/game/chr/ch_1074A8.c.o(.data.chr_mouth_threshold)");
+        . = 0x30363a - 0x300500;
+        build/build/cut/data.data_0030363A.s.o(.data)
+        . = 0x303640 - 0x300500;
+        build/src/game/chr/ch_1074A8.c.o(.data.chr_mouth_talk)
+        ASSERT(. == ADDR(.data) + 0x3144, "Wrong size: build/src/game/chr/ch_1074A8.c.o(.data.chr_mouth_talk)");
+        . = 0x303644 - 0x300500;
+        build/build/cut/data.data_00303644.s.o(.data)
         . = 0x3089c8 - 0x300500;
         build/src/game/tk/tk_126108.c.o(.data.atel1)
         ASSERT(. == ADDR(.data) + 0x86a8, "Wrong size: build/src/game/tk/tk_126108.c.o(.data.atel1)");
