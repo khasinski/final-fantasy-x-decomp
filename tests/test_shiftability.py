@@ -10,6 +10,15 @@ from tools.shift_boot import progressing, sample
 
 
 class ShiftTest(unittest.TestCase):
+    def test_bridge_vibration_callback(self):
+        # ATEL native 0x01eb follows a non-returning debug loop. Losing the
+        # function boundary makes this result callback a literal again.
+        from tools.ffxsyms import Syms
+        name = "Native_01eb_VibrateSetStreamCommon"
+        self.assertIn((name, 0x133a10, 0x40), Syms().funcs)
+        symbol = f"/* 20BA7C 0030AA7C 103A1300 */ .word {name}"
+        self.assertEqual(preserve_words(symbol), symbol)
+
     def test_scene_needs_continuous_progress(self):
         run = [(2, 1, 5), (4, 1, 55), (6, 1, 105)]
         self.assertTrue(progressing(run))

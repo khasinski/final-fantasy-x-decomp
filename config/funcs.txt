@@ -1704,7 +1704,8 @@ Native_01de_VibrateWait3 0x133898 0x50
 Native_01de_VibrateWait3_Poll 0x1338e8 0x1c
 Native_01ea_VibrateSetStreamExt 0x133908 0x40
 Native_01ec_VibrateSetStream 0x133948 0x6c
-Native_01ed_DebugHang 0x1339b8 0x98
+Native_01ed_DebugHang 0x1339b8 0x58
+Native_01eb_VibrateSetStreamCommon 0x133a10 0x40
 AtelGetSaveMes 0x133a50 0x34
 Native_01d9_SetChr6Name 0x133a88 0x58
 Native_01e0_ChrSetEffectLevel 0x133ae0 0x54

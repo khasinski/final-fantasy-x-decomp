@@ -1983,9 +1983,14 @@
     null,
     null,
     null,
-    "Native_01ea_VibrateSetStreamExt"
-  ],
-  "0x30aa8c": [
+    "Native_01ea_VibrateSetStreamExt",
+    null,
+    null,
+    null,
+    "Native_01eb_VibrateSetStreamCommon",
+    null,
+    null,
+    null,
     "Native_01ec_VibrateSetStream",
     null,
     null,
