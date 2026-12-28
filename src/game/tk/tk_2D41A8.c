@@ -109,6 +109,13 @@ float CIatan(float value)
     return CIatan2(value, 1.0f);
 }
 
+#if defined(__R5900__) && !defined(FFX_PARTIAL_EE)
+/* The folded index below selects an unsigned Q15 sample, including 1.0. */
+u16 g_MathSinQuarterTable[0x2000] PAL_DATA("tk_sine") = {
+#include "../../../build/pal_sine_quarter.inc"
+};
+#endif
+
 s32 Math_SinTable(s32 a)
 {
     a &= 0x7FFF;
