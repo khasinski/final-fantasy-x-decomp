@@ -158,3 +158,9 @@ int TOGetButtonIconWidth(u32 id)
     }
     return width + 2;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The caption renderer reuses one text item and one glyph descriptor. */
+TextItem g_TOTextItem PAL_DATA("menu_text_item") = { 0 };
+TOGlyphInfo g_TOGlyphInfo PAL_DATA("menu_glyph") = { 0 };
+#endif
