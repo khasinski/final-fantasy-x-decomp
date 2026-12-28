@@ -645,3 +645,29 @@ void AtelActorRemove(void)
     AtelSetCurrentCtrl(old);
     ATEL_TRACE(g_AtelTraceActorRemoved);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* AtelGetSystemEventLevel and AtelGetSystemEntriesByType select the two
+ * tables independently. An absent level or entry has all bits set. */
+u8 g_AtelSystemEventLevelsType1[ATEL_SYSTEM_EVENT_COUNT] PAL_DATA("atel_levels_1") = {
+    7, 7, 6, 5, 0xff, 0xff, 0xff, 0xff
+};
+u8 g_AtelSystemEventLevelsType2[ATEL_SYSTEM_EVENT_COUNT] PAL_DATA("atel_levels_2") = {
+    7, 7, 0xff, 3, 5, 4, 2, 0xff
+};
+u8 g_AtelSystemEventLevelsType5[ATEL_SYSTEM_EVENT_COUNT] PAL_DATA("atel_levels_5") = {
+    1, 1, 0xff, 1, 1, 1, 1, 0xff
+};
+AtelSystemEntries g_AtelSystemEntriesDefault PAL_DATA("atel_events_default") = {
+    { 2, 3, 4, 5, 0xffff, 0xffff, 0xffff, 1 }
+};
+AtelSystemEntries g_AtelSystemEntriesType2 PAL_DATA("atel_events_2") = {
+    { 2, 3, 0xffff, 5, 4, 6, 7, 1 }
+};
+AtelSystemEntries g_AtelSystemEntriesType5 PAL_DATA("atel_events_5") = {
+    { 2, 2, 0xffff, 2, 2, 2, 2, 1 }
+};
+AtelSystemEntries g_AtelSystemEntriesType6 PAL_DATA("atel_events_6") = {
+    { 2, 2, 0xffff, 2, 2, 2, 3, 1 }
+};
+#endif
