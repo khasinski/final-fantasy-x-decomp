@@ -39,6 +39,8 @@ game/main/sg_11EE40	.data.sg_capture_filter	0x307fdf	0x1
 game/main/sg_11F8D0	.data.sg_capture_frames	0x307fe0	0x4	D_00307FE0=0
 game/main/sg_11F8D0	.data.sg_capture_mkdir	0x307ff4	0x4
 game/main/sg_11FC58	.data.sg_sjis_classes	0x307ff9	0x100
+game/chr/ch_120CF8	.data.sg_step_height	0x308904	0x4
+game/chr/ch_120CF8	.data.sg_id_308908	0x308908	0x1
 game/tk/tk_126108	.data.atel1	0x3089c8	0x1e0
 game/atel/atel_126D68	.data.atel0	0x308bc0	0x25b0
 game/atel/atel_1365D0	.data.atel12	0x30b2d8	0x5e0

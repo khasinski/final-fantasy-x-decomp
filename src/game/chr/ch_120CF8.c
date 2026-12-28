@@ -793,3 +793,9 @@ void Sg_ChrMovePushApart(void)
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Sg_IdWalk applies the character scale to this limit. */
+float g_SgIdMaxStepHeight PAL_DATA("sg_step_height") = 300.0f;
+u8 D_00308908 PAL_DATA("sg_id_308908") = 0;
+#endif
