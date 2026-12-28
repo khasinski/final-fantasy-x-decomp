@@ -379,3 +379,10 @@ void null_ac3_data_ten(int frames, MovieStrWork *s)
         movie_wait();
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Predictor coefficients for the two previous samples in MovieViewer_AdpcmDecode. */
+s32 g_AdpcmFilterTable[][2] PAL_DATA("adpcm_filters") = {
+    { 0, 0 }, { 60, 0 }, { 115, -52 }, { 98, -55 }, { 122, -60 }
+};
+#endif
