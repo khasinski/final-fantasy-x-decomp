@@ -43,7 +43,7 @@ game/main/sg_11EE40	0x11ee40	0x11f8d0	tu	tu_035	low; ~Sg
 game/main/sg_11F8D0	0x11f8d0	0x11fc58	tu	tu_036	low; ~Sg
 game/main/sg_11FC58	0x11fc58	0x1201b0	tu	tu_037	low; ~Sg
 game/main/sg_1201B0	0x1201b0	0x120cf8	tu	tu_038	low; ~Sg
-game/chr/ch_120CF8	0x120cf8	0x1229d0	tu	tu_039	low; ~Ch
+game/id/map_id	0x120cf8	0x1229d0	tu	tu_039	low; ~Ch
 game/main/sg_1229D0	0x1229d0	0x123844	tu	tu_040	low; ~Sg
 game/main/sg_123844	0x123844	0x123890	asm	tu_041	high; ~sg
 game/main/sg_123890	0x123890	0x1238b0	tu	tu_041	high; ~sg

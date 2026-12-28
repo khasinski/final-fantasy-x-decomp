@@ -2300,7 +2300,7 @@
       "start": "0x128968",
       "size": "0x3d0"
     },
-    "game/chr/ch_120CF8": {
+    "game/id/map_id": {
       "start": "0x12a070",
       "size": "0x1e78"
     },

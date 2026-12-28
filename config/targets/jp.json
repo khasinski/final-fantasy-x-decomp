@@ -191,7 +191,7 @@
       "lit4": "0x54c808",
       "rodata": "0x53bf18"
     },
-    "game/chr/ch_120CF8": {
+    "game/id/map_id": {
       "start": "0x120be0",
       "size": "0x1cd8"
     },

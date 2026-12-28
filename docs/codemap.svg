@@ -685,7 +685,7 @@
 <rect x="140.92" y="308" width="4.13" height="13" fill="#22c55e"><title>Sg_VectorToMatrix2 | main | 0x1204A8 (260 B) | C</title></rect>
 <rect x="145.11" y="308" width="20.63" height="13" fill="#22c55e"><title>Sg_MatrixToQuaternion (+1 more) | main | 0x1205B0 (1,300 B) | C</title></rect>
 <rect x="165.80" y="308" width="8.89" height="13" fill="#22c55e"><title>Sg_QuaternionSlerp | main | 0x120AC8 (560 B) | C</title></rect>
-<rect x="174.69" y="308" width="0.80" height="13" fill="#22c55e"><title>Sg_IdGetZoom | chr | 0x120CF8 (12 B) | C | src/game/chr/ch_120CF8.c</title></rect>
+<rect x="174.69" y="308" width="0.80" height="13" fill="#22c55e"><title>Sg_IdGetZoom | chr | 0x120CF8 (12 B) | C | src/game/id/map_id.c</title></rect>
 <rect x="174.94" y="308" width="0.80" height="13" fill="#22c55e"><title>Sg_IdGetPtr | chr | 0x120D08 (12 B) | C</title></rect>
 <rect x="175.19" y="308" width="3.24" height="13" fill="#22c55e"><title>Sg_IdSetPtr | chr | 0x120D18 (204 B) | C</title></rect>
 <rect x="178.49" y="308" width="5.01" height="13" fill="#22c55e"><title>Sg_CalcTriangleNormal (+1 more) | chr | 0x120DE8 (316 B) | C</title></rect>

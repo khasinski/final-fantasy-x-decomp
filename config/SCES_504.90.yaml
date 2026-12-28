@@ -75,7 +75,7 @@ segments:
       - [0x208d0, c, game/main/sg_11F8D0]
       - [0x20c58, c, game/main/sg_11FC58]
       - [0x211b0, c, game/main/sg_1201B0]
-      - [0x21cf8, c, game/chr/ch_120CF8]
+      - [0x21cf8, c, game/id/map_id]
       - [0x239d0, c, game/main/sg_1229D0]
       - [0x24844, c, game/main/sg_123844]
       - [0x24890, c, game/main/sg_123890]

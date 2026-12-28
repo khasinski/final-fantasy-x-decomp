@@ -10,7 +10,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 #ifdef FFX_TARGET_OPM
-#include "ch_func_check.h"
+#include "../chr/ch_func_check.h"
 extern char g_MapIdSource[], g_MapIdEventExpr[], g_MapIdEventSetError[], g_MapIdEventGetError[];
 extern char g_MapIdDumpHeader[], g_MapIdDumpFmt[], g_MapIdDumpEnd[];
 extern char g_MapIdEffectTableExpr[], g_MapIdEffectExpr[];

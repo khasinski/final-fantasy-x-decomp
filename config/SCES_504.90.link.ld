@@ -49,7 +49,7 @@ SECTIONS
         build/src/game/main/sg_11F8D0.c.o(.text)
         build/src/game/main/sg_11FC58.c.o(.text)
         build/src/game/main/sg_1201B0.c.o(.text)
-        build/src/game/chr/ch_120CF8.c.o(.text)
+        build/src/game/id/map_id.c.o(.text)
         build/src/game/main/sg_1229D0.c.o(.text)
         build/src/game/main/sg_123844.c.o(.text)
         build/src/game/main/sg_123890.c.o(.text)
@@ -765,11 +765,11 @@ SECTIONS
         . = 0x3080f9 - 0x300500;
         build/build/cut/data.data_003080F9.s.o(.data)
         . = 0x308904 - 0x300500;
-        build/src/game/chr/ch_120CF8.c.o(.data.sg_step_height)
-        ASSERT(. == ADDR(.data) + 0x8408, "Wrong size: build/src/game/chr/ch_120CF8.c.o(.data.sg_step_height)");
+        build/src/game/id/map_id.c.o(.data.sg_step_height)
+        ASSERT(. == ADDR(.data) + 0x8408, "Wrong size: build/src/game/id/map_id.c.o(.data.sg_step_height)");
         . = 0x308908 - 0x300500;
-        build/src/game/chr/ch_120CF8.c.o(.data.sg_id_308908)
-        ASSERT(. == ADDR(.data) + 0x8409, "Wrong size: build/src/game/chr/ch_120CF8.c.o(.data.sg_id_308908)");
+        build/src/game/id/map_id.c.o(.data.sg_id_308908)
+        ASSERT(. == ADDR(.data) + 0x8409, "Wrong size: build/src/game/id/map_id.c.o(.data.sg_id_308908)");
         . = 0x308909 - 0x300500;
         build/build/cut/data.data_00308909.s.o(.data)
         . = 0x308910 - 0x300500;
