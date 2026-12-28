@@ -612,7 +612,7 @@ void rcbgFPm565Proc001(void) {
 
 #ifndef FFX_PARTIAL_EE
 /* The two calls to rcbgFPmStartList supply the entry counts. */
-FieldParticleEntry g_RcbgFPm097List[9] __attribute__((section(".data.map097"))) = {
+FieldParticleEntry g_RcbgFPm097List[9] PAL_DATA("map097") = {
     { 1, 1, -1, 2, 0, {0}, {80, 0, 280}, {0, 180, 50}, {0.5f, 0.7f, 0.8f} },
     { 2, 0, 0, 3, 1, {0}, {0, -4, 340}, {0, 180, 0}, {1.1f, 1.1f, 1.1f} },
     { 3, 1, -1, 2, 1, {0}, {0, 10, 310}, {0, 180, 0}, {1.2f, 1.2f, 1.2f} },
@@ -624,7 +624,7 @@ FieldParticleEntry g_RcbgFPm097List[9] __attribute__((section(".data.map097"))) 
     { 9, 4209, 0, 4, 0, {0}, {-63, 0, 324}, {0, 18, 0}, {0.5f, 0.5f, 0.5f} }
 };
 
-FieldParticleEntry g_RcbgFPm565List[3] __attribute__((section(".data.map565"))) = {
+FieldParticleEntry g_RcbgFPm565List[3] PAL_DATA("map565") = {
     { .id = 90, .type = 5, .active = 1, .scale = {1, 1, 1} },
     { .id = 91, .type = 5, .active = 1, .scale = {1, 1, 1} },
     { .id = 92, .type = 5, .active = 1, .scale = {1, 1, 1} }

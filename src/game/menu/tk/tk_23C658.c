@@ -170,7 +170,7 @@ void MenuTuto_ClearChosen(void) {
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuTutoProcs __attribute__((section(".data.tk_tuto"))) = {
+V5Proc g_TkMenuTutoProcs PAL_DATA("tk_tuto") = {
     .update = (int (*)())TkMenuCtrlTuto,
     .draw = (int (*)())MenuTuto_DrawNop,
     .onRegister = (void (*)(V5Proc *, int))MenuTuto_ResetStep,

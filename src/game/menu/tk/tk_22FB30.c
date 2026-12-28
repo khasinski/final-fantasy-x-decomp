@@ -851,7 +851,7 @@ void MenuLimit_RemoveNop(void) {
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuLimitProcs __attribute__((section(".data.tk_limit"))) = {
+V5Proc g_TkMenuLimitProcs PAL_DATA("tk_limit") = {
     .update = (int (*)())TkMenuCtrlLimit,
     .draw = (int (*)())MenuLimit_Draw,
     .onRegister = (void (*)(V5Proc *, int))MenuLimit_InitScene,

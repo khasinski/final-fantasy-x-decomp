@@ -108,7 +108,7 @@ void TOMenuTermHelp(void)
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuHelpProcs __attribute__((section(".data.tk_help"))) = {
+V5Proc g_TkMenuHelpProcs PAL_DATA("tk_help") = {
     .update = (int (*)())TkMenuCtrlHelp,
     .draw = (int (*)())TkMenuHelpDrawExt,
     .onRegister = (void (*)(V5Proc *, int))HddMenuEnter,

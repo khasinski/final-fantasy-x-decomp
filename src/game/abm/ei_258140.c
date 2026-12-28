@@ -1429,13 +1429,13 @@ extern ShapeAnimation D_0033C1D0, D_0033C240, D_0033C2B0, D_0033C320, D_0033C390
 extern ShapeAnimation D_0033C400, D_0033C470, D_0033C4E0, D_0033C550, D_0033C5C0;
 extern ShapeAnimation D_0033C630, D_0033C6A0, D_0033C710, D_0033C780, D_0033C7F0;
 extern ShapeAnimation D_0033C860, D_0033C8D0, D_0033C940, D_0033C9B0;
-ShapeAnimation *g_AbmapIconShapePrimaryTable[19] __attribute__((section(".data.icons_primary"))) = {
+ShapeAnimation *g_AbmapIconShapePrimaryTable[19] PAL_DATA("icons_primary") = {
     &D_0033B980, &D_0033B9F0, &D_0033BA60, &D_0033BAD0, &D_0033BB40,
     &D_0033BBB0, &D_0033BC20, &D_0033BC90, &D_0033BD00, &D_0033BD70,
     &D_0033BDE0, &D_0033BE50, &D_0033BEC0, &D_0033BF30, &D_0033BFA0,
     &D_0033C010, &D_0033C080, &D_0033C0F0, &D_0033C160
 };
-ShapeAnimation *g_AbmapIconShapeSecondaryTable[19] __attribute__((section(".data.icons_secondary"))) = {
+ShapeAnimation *g_AbmapIconShapeSecondaryTable[19] PAL_DATA("icons_secondary") = {
     &D_0033C1D0, &D_0033C240, &D_0033C2B0, &D_0033C320, &D_0033C390,
     &D_0033C400, &D_0033C470, &D_0033C4E0, &D_0033C550, &D_0033C5C0,
     &D_0033C630, &D_0033C6A0, &D_0033C710, &D_0033C780, &D_0033C7F0,
@@ -1447,7 +1447,7 @@ ShapeAnimation *g_AbmapIconShapeSecondaryTable[19] __attribute__((section(".data
 #include "../particle/eiProg/ppp_property_ops.h"
 
 /* Property numbers in the Sphere Grid effects have their own ordering. */
-T6_PrOps g_AbmapPppProps[32] __attribute__((section(".data.ppp_abm"))) = {
+T6_PrOps g_AbmapPppProps[32] PAL_DATA("ppp_abm") = {
     { PPP_CREATE(pppKeThRes48Con) },
     { PPP_FRAME(pppFloat4KeyIntegrateB), PPP_CREATE(pppFloat4KeyClearRateB), PPP_LOOP(pppFloat4KeyClearRateB) },
     { PPP_FRAME(pppInt4KeyIntegrateB), PPP_CREATE(pppInt4KeyClearRateB), PPP_LOOP(pppInt4KeyClearRateB) },

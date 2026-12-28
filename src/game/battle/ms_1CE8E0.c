@@ -853,7 +853,7 @@ void MsDeathSEfadeAll(int a) {
 /* MsEtEffectNumber assigns slots at startup, skipping effect ID 0xff.
  * Each list ends with a zero record. The two IDs select the regular and
  * underwater effects respectively. */
-BattleStatusEffect g_StatusTable[12 + 1] __attribute__((section(".data.btl_status"))) = {
+BattleStatusEffect g_StatusTable[12 + 1] PAL_DATA("btl_status") = {
     [BTL_ST_DEATH]        = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
     [BTL_ST_ZOMBIE]       = { 0x2d, 0x2d, 0, BTL_STATUS_GROUP_80 | BTL_STATUS_GROUP_40 },
     [BTL_ST_STONE]        = { 0xff, 0xff, 0, BTL_STATUS_GROUP_80 },
@@ -869,7 +869,7 @@ BattleStatusEffect g_StatusTable[12 + 1] __attribute__((section(".data.btl_statu
     [12]                  = { 0 },
 };
 
-BattleEffectTables g_BtlEffectTables __attribute__((section(".data.btl_effects"))) = {
+BattleEffectTables g_BtlEffectTables PAL_DATA("btl_effects") = {
     .timed = {
         [BTL_SLEEP]     = { 0x18, 0x18, 0, BTL_STATUS_GROUP_80 | BTL_STATUS_GROUP_20 |
                                           BTL_UPDATE_TURN_EFFECT | BTL_TICK_TURN },

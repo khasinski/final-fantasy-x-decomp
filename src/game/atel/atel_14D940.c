@@ -1499,7 +1499,7 @@ u16 AtelGetItemMapY(void)
 /* The September debug display above indexes one format per party member. */
 extern char D_0056B260[], D_0056B248[], D_0056B230[], D_0056B218[];
 extern char D_0056B200[], D_0056B1E8[], D_0056B1D0[];
-char *g_AtelPartyNameFormats[7] __attribute__((section(".data.atel_party"))) = {
+char *g_AtelPartyNameFormats[7] PAL_DATA("atel_party") = {
     D_0056B260, D_0056B248, D_0056B230, D_0056B218, D_0056B200, D_0056B1E8, D_0056B1D0
 };
 #endif
@@ -1508,7 +1508,7 @@ char *g_AtelPartyNameFormats[7] __attribute__((section(".data.atel_party"))) = {
 /* AtelCheckCaptMonster uses the row index to read the capture count.
  * The two group columns are selected by modes 0 and 1, respectively. */
 MonsterCaptureEntry g_AtelMonsterCaptureGroups[CAPTURE_GROUP_ENTRY_COUNT]
-    __attribute__((section(".data.capture_groups"))) = {
+    PAL_DATA("capture_groups") = {
     {1, 1001, 3}, {2, 1001, 4}, {3, 1001, 5}, {4, 1001, 5},
     {5, 1001, 6}, {6, 1002, 7}, {7, 1002, 8}, {8, 1002, 9},
     {9, 1003, 2}, {10, 1003, 3}, {11, 1003, 4}, {12, 1003, 5},

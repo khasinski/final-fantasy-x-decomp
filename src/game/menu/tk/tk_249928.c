@@ -1049,7 +1049,7 @@ void TOMenuTermAbilityMap2(void) {
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuMainProcs __attribute__((section(".data.tk_main"))) = {
+V5Proc g_TkMenuMainProcs PAL_DATA("tk_main") = {
     .update = (int (*)())TkMenuCtrlMain,
     .draw = (int (*)())TkMenuDrawMain,
     .onRegister = (void (*)(V5Proc *, int))TkMenuOptionEnter,
@@ -1058,7 +1058,7 @@ V5Proc g_TkMenuMainProcs __attribute__((section(".data.tk_main"))) = {
     .remove = (void (*)(V5Proc *))TkMenuOptionLeave,
 };
 
-V5Proc g_TkMenuAbilityMap2Procs __attribute__((section(".data.tk_ability_map2"))) = {
+V5Proc g_TkMenuAbilityMap2Procs PAL_DATA("tk_ability_map2") = {
     .update = (int (*)())TkMenuCtrlAbilityMap2,
     .draw = (int (*)())TkMenuDrawAbilityMap2,
     .onRegister = (void (*)(V5Proc *, int))TkMenuAbmInit,

@@ -1537,7 +1537,7 @@ extern void Native_711b_btlSetCameraStandard(Actor *, AtelOpState *, ScriptCtx *
 extern s8 Native_711e_BtlGetCommand3029Count(void);
 extern AtelIntHandler Native_7124_SetVoiceId;
 
-AtelOperation g_AtelNativeTableId7[295] __attribute__((section(".data.atel7"))) = {
+AtelOperation g_AtelNativeTableId7[295] PAL_DATA("atel7") = {
     ATEL_INT(Native_7000_btlTerminateAction),
     ATEL_INT(Native_7001_btlSetRandPosFlag),
     ATEL_WAIT(Native_7002_btlExe),

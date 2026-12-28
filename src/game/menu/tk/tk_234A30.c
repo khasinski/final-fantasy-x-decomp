@@ -607,7 +607,7 @@ void MenuConfig_RemoveNop(void) {
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuConfigProcs __attribute__((section(".data.tk_config"))) = {
+V5Proc g_TkMenuConfigProcs PAL_DATA("tk_config") = {
     .update = (int (*)())TkMenuCtrlConfig,
     .draw = (int (*)())MenuConfig_Draw,
     .onRegister = (void (*)(V5Proc *, int))MenuConfig_SelectRowList,
@@ -620,7 +620,7 @@ V5Proc g_TkMenuConfigProcs __attribute__((section(".data.tk_config"))) = {
 #ifndef FFX_PARTIAL_EE
 /* MenuConfig_SelectRowList selects a subset of this storage.
  * The vibration row's enabled field is also referenced directly. */
-MenuConfigItem g_TkMenuConfigItems[11] __attribute__((section(".data.config_items"))) = {
+MenuConfigItem g_TkMenuConfigItems[11] PAL_DATA("config_items") = {
     { 0, 2, 0, 1, MenuConfig_GetSoundMode, MenuConfig_SetSoundMode, 0, 3, {{2}, {1}}, {3, 0, 74} },
     { 0, 2, 0, 1, MenuConfig_GetBit8, MenuConfig_SetOption1, 7, 3, {{8}, {9}} },
     { 0, 2, 0, 1, MenuConfig_GetBit9, MenuConfig_SetBit9, 10, 3, {{11}, {12}} },
@@ -637,16 +637,16 @@ MenuConfigItem g_TkMenuConfigItems[11] __attribute__((section(".data.config_item
 #define COMMON_ROWS &g_TkMenuConfigItems[0], &g_TkMenuConfigItems[2], &g_TkMenuConfigItems[3], \
                     &g_TkMenuConfigItems[4], &g_TkMenuConfigItems[5], &g_TkMenuConfigItems[6], \
                     &g_TkMenuConfigItems[7], &g_TkMenuConfigItems[9]
-MenuConfigItem *g_TkMenuConfigRowListOtherLangHdd[9] __attribute__((section(".data.config_hdd"))) = {
+MenuConfigItem *g_TkMenuConfigRowListOtherLangHdd[9] PAL_DATA("config_hdd") = {
     COMMON_ROWS, &g_TkMenuConfigItems[10]
 };
-MenuConfigItem *g_TkMenuConfigRowListOtherLangNoHdd[8] __attribute__((section(".data.config_no_hdd"))) = {
+MenuConfigItem *g_TkMenuConfigRowListOtherLangNoHdd[8] PAL_DATA("config_no_hdd") = {
     COMMON_ROWS
 };
-MenuConfigItem *g_TkMenuConfigRowListJpHdd[10] __attribute__((section(".data.config_jp_hdd"))) = {
+MenuConfigItem *g_TkMenuConfigRowListJpHdd[10] PAL_DATA("config_jp_hdd") = {
     COMMON_ROWS, &g_TkMenuConfigItems[8], &g_TkMenuConfigItems[10]
 };
-MenuConfigItem *g_TkMenuConfigRowListJpNoHdd[9] __attribute__((section(".data.config_jp_no_hdd"))) = {
+MenuConfigItem *g_TkMenuConfigRowListJpNoHdd[9] PAL_DATA("config_jp_no_hdd") = {
     COMMON_ROWS, &g_TkMenuConfigItems[8]
 };
 #undef COMMON_ROWS

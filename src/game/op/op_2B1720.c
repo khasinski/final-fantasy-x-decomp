@@ -233,7 +233,7 @@ void opus_callback_nop(void) {
 /* Overlay dispatch passes an effect ID to the resident stubs too.
  * The resident code ignores it and leaves some results unspecified. */
 #define OP_NOP { .withoutResult = opus_callback_nop }
-OpusCallbacks g_OpusCallbacks __attribute__((section(".data.opus_callbacks"))) = {
+OpusCallbacks g_OpusCallbacks PAL_DATA("opus_callbacks") = {
     .effect = {
         .start = (int (*)(int))op_effect_init,
         .release = (int (*)(int))op_debug_reset,

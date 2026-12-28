@@ -321,7 +321,7 @@ SaTaskGroup *sa_task_init(int n)
 
 #ifndef FFX_PARTIAL_EE
 /* sa_task_init2 copies the three slots at the allocated group index. */
-SaStartSlot g_SaGroupStartSlots[8] __attribute__((section(".data.sa_start"))) = {
+SaStartSlot g_SaGroupStartSlots[8] PAL_DATA("sa_start") = {
     { .start = sa_task_create_g0 },
     { .start = sa_task_create_g1 },
     { .start = sa_task_create_g2 },
@@ -332,7 +332,7 @@ SaStartSlot g_SaGroupStartSlots[8] __attribute__((section(".data.sa_start"))) = 
     { .start = task_create_group7 },
 };
 
-SaHookSlot g_SaGroupEnterHooks[8] __attribute__((section(".data.sa_enter"))) = {
+SaHookSlot g_SaGroupEnterHooks[8] PAL_DATA("sa_enter") = {
     { .fn = sa_task_run_g0 },
     { .fn = sa_task_run_g1 },
     { .fn = sa_task_run_g2 },
@@ -343,7 +343,7 @@ SaHookSlot g_SaGroupEnterHooks[8] __attribute__((section(".data.sa_enter"))) = {
     { .fn = sa_task_run_g7 },
 };
 
-SaHookSlot g_SaGroupLeaveHooks[8] __attribute__((section(".data.sa_leave"))) = {
+SaHookSlot g_SaGroupLeaveHooks[8] PAL_DATA("sa_leave") = {
     { .fn = sa_task_delete_g0 },
     { .fn = sa_task_delete_g1 },
     { .fn = sa_task_delete_g2 },

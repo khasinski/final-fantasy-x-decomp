@@ -651,7 +651,7 @@ void MenuEquip_RemoveNop(void) {
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuEquipProcs __attribute__((section(".data.tk_equip"))) = {
+V5Proc g_TkMenuEquipProcs PAL_DATA("tk_equip") = {
     .update = (int (*)())TkMenuCtrlEquip,
     .draw = (int (*)())MenuEquip_Draw,
     .onRegister = (void (*)(V5Proc *, int))TkMenuEquipInitScene,

@@ -388,7 +388,7 @@ extern sptr Native_c058_GetVarAddress(Actor *, AtelOpState *, ScriptCtx *);
 extern AtelIntHandler Native_c059_SetCmdMenuPanel, Native_c05a_SndKickEvent;
 extern AtelIntHandler Native_c05b_DebugPs2String, Native_c05c_DebugPs2String, Native_c05d_SetLang;
 
-AtelOperation g_AtelNativeTableId12[94] __attribute__((section(".data.atel12"))) = {
+AtelOperation g_AtelNativeTableId12[94] PAL_DATA("atel12") = {
     ATEL_INT(Native_c000_SaveEventToHost),
     ATEL_INT(Native_c001_SaveEventFromHost),
     ATEL_INT(Native_c002_SetConfigHiragana),

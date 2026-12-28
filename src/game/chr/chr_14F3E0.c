@@ -124,7 +124,7 @@ extern AtelIntHandler Native_403c_SetWaterLimit, Native_403d_SgMemSetFast;
 extern int Native_403f_CameraGetYaw(void), Native_4041_Empty(void), Native_4042_Empty(void);
 extern AtelIntHandler Native_4045_PlayerSetDiving, Native_4046_SetShadowSemi;
 
-AtelOperation g_AtelNativeTableId4[71] __attribute__((section(".data.atel4"))) = {
+AtelOperation g_AtelNativeTableId4[71] PAL_DATA("atel4") = {
     ATEL_INT(Native_4000_Empty),
     ATEL_INT(Native_4001_SetSuimen),
     { 0 }, /* 4002 */

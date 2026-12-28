@@ -405,7 +405,7 @@ int Native_003c_TurnToWorker(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 #define WAIT_INT(start, test, result) \
     { .invoke = (AtelInvoke)(start), .poll = (AtelPoll)(test), .intResult = (AtelIntResult)(result) }
 
-AtelOperation g_AtelNativeTableId0[0x25b] __attribute__((section(".data.atel0"))) = {
+AtelOperation g_AtelNativeTableId0[0x25b] PAL_DATA("atel0") = {
     [0x000] = WAIT(Native_0000_WaitFrames, Native_0000_WaitFrames_Poll),
     [0x001] = INT_RESULT(Native_0001_SetModel),
     [0x002] = INT_RESULT(Native_0002_AttachCamera),

@@ -1175,7 +1175,7 @@ void TOAlignMessageRight(TOMsgWindow *win, u8 *text, TextItem *out)
 
 #ifndef FFX_PARTIAL_EE
 /* Two message modes use the plain window and two include the speaker name. */
-const V4MenuDef g_TOMessageCallbackTable[4] __attribute__((section(".data.messages"))) = {
+const V4MenuDef g_TOMessageCallbackTable[4] PAL_DATA("messages") = {
     {
         { _TOInitMessageWaitNormal, 0, TOTextScrollStepLang, _TOCloseMessageWaitNormal, _TOClearMessageWaitNormal },
         _TODrawMessageWaitNormal, TOFirstInitMessageNormal, _TOSetNewPageMessageNormal

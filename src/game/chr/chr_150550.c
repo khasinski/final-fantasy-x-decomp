@@ -173,7 +173,7 @@ extern AtelIntHandler Native_5080_ChrSetHitHeight, Native_5084_ChrSetNeckSpeed, 
 extern int Native_5086_ChrRequestBoneUpdate(Actor *);
 extern AtelIntHandler Native_5088_ChrSetShadeId;
 
-AtelOperation g_AtelNativeTableId5[143] __attribute__((section(".data.atel5"))) = {
+AtelOperation g_AtelNativeTableId5[143] PAL_DATA("atel5") = {
     ATEL_INT(Native_5000_ChrSetSequence),
     ATEL_WAIT_RESULT(Native_5001_ChrLoadMotionGroup),
     ATEL_INT(Native_5002_ChrSetSequence),

@@ -1332,7 +1332,7 @@ void TkMenuSummonCloseWindow(void)
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuSummonProcs __attribute__((section(".data.tk_summon"))) = {
+V5Proc g_TkMenuSummonProcs PAL_DATA("tk_summon") = {
     .update = (int (*)())TkMenuCtrlSummon,
     .draw = (int (*)())MenuSummon_DrawNop,
     .onRegister = (void (*)(V5Proc *, int))MenuSummon_InitScene,
@@ -1356,7 +1356,7 @@ extern int NkzAeonGainAcc(int, int);
 
 #define AEON_STAT(i, cost) { (i) + 2, (i) + 18, (i) + 7, offsetof(PartySlot, stats) + (i), \
                              offsetof(PartySlot, baseStats) + (i), 1, 255, cost }
-AeonStat g_TkMenuSummonGrowStats[10] __attribute__((section(".data.aeon_stats"))) = {
+AeonStat g_TkMenuSummonGrowStats[10] PAL_DATA("aeon_stats") = {
     { 0, 16, 0, offsetof(PartySlot, maxHp), offsetof(PartySlot, baseHp), 4, 99999, NkzAeonGainHp },
     { 1, 17, 1, offsetof(PartySlot, maxMp), offsetof(PartySlot, baseMp), 4, 9999, NkzAeonGainMp },
     AEON_STAT(0, NkzAeonGainStr),

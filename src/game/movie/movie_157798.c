@@ -1370,7 +1370,7 @@ int MovieIsActive(void) {
 #ifndef FFX_PARTIAL_EE
 #include "../atel/native_table.h"
 
-AtelOperation g_AtelNativeTableId11[16] __attribute__((section(".data.atel11"))) = {
+AtelOperation g_AtelNativeTableId11[16] PAL_DATA("atel11") = {
     ATEL_WAIT_RESULT(Native_b000_MovieStart),
     ATEL_WAIT_RESULT(Native_b001_MovieWait),
     ATEL_INT(Native_b002_DebugPrint),

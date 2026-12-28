@@ -114,7 +114,7 @@ int TkCalcCrc16(int size, u8 *data)
 #endif
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuHddProcTable __attribute__((section(".data.tk_hdd"))) = {
+V5Proc g_TkMenuHddProcTable PAL_DATA("tk_hdd") = {
     .update = (int (*)())TkMenuCtrlHdd,
     .draw = (int (*)())MenuHdd_DrawNop,
     .onRegister = (void (*)(V5Proc *, int))MenuHdd_RegistNop,

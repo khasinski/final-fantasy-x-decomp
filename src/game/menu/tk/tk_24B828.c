@@ -2956,7 +2956,7 @@ void MenuAbility_RemoveNop(void) {
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuItemProcs __attribute__((section(".data.tk_item"))) = {
+V5Proc g_TkMenuItemProcs PAL_DATA("tk_item") = {
     .update = (int (*)())TkMenuCtrlItem,
     .draw = (int (*)())MenuItem_StepStatusPlateTick,
     .onRegister = (void (*)(V5Proc *, int))MenuItem_InitScreenLayout,
@@ -2965,7 +2965,7 @@ V5Proc g_TkMenuItemProcs __attribute__((section(".data.tk_item"))) = {
     .remove = (void (*)(V5Proc *))MenuItem_ClearScreenX2Flag,
 };
 
-V5Proc g_TkMenuAbilityProcs __attribute__((section(".data.tk_ability"))) = {
+V5Proc g_TkMenuAbilityProcs PAL_DATA("tk_ability") = {
     .update = (int (*)())TkMenuCtrlAbility,
     .draw = (int (*)())MenuAbility_DrawStatusPlate,
     .onRegister = (void (*)(V5Proc *, int))MenuAbility_GetLayoutRect,

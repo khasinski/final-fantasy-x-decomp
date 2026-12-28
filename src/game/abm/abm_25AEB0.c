@@ -2429,17 +2429,17 @@ void eiAbmDrawImmediate(void)
 /* The textures themselves remain in the disc split. */
 extern u8 D_0033A4B0[], D_0033A520[], D_0033A590[], D_0033A600[];
 extern u8 D_0033A670[], D_0033A6E0[], D_0033A750[], D_0033A7C0[], D_0033A830[];
-u8 *g_AbmapMapTexTable[8] __attribute__((section(".data.map_textures"))) = {
+u8 *g_AbmapMapTexTable[8] PAL_DATA("map_textures") = {
     D_0033A4B0, D_0033A520, D_0033A590, D_0033A600,
     D_0033A670, D_0033A6E0, D_0033A750, D_0033A7C0
 };
-u8 *g_AbmapGridTexTable[1] __attribute__((section(".data.grid_textures"))) = { D_0033A830 };
+u8 *g_AbmapGridTexTable[1] PAL_DATA("grid_textures") = { D_0033A830 };
 #endif
 
 #ifndef FFX_PARTIAL_EE
 /* Draw parameters indexed by the current party member. The final word
  * in each AbmLinkPalette is unused. */
-AbmLinkPalette g_AbmapPlayerLinkPalettes[7] __attribute__((section(".data.link_colors"))) = {
+AbmLinkPalette g_AbmapPlayerLinkPalettes[7] PAL_DATA("link_colors") = {
     { 0x80664C19, 0x80806020, 0x80403010, 0x8033260C },
     { 0x80664C4C, 0x80806060, 0x80403030, 0x80332626 },
     { 0x80001966, 0x80002080, 0x80001040, 0x80000C33 },

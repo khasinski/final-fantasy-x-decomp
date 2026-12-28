@@ -360,7 +360,7 @@ int TOMenuQueuePushB(int firstArg, int secondArg)
 }
 
 #ifndef FFX_PARTIAL_EE
-void (*g_TODrawMenuFuncTable[7])(void) __attribute__((section(".data.menu_draw"))) = {
+void (*g_TODrawMenuFuncTable[7])(void) PAL_DATA("menu_draw") = {
     TODrawMenuEnvOnly, TODrawMenuEnvOnly, TODrawMenuMode2Nop, 0,
     TOGetMainMenuDataP, TOGetMainMenuDataP, TODrawMenuMode6Nop
 };

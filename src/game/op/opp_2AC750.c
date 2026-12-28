@@ -916,7 +916,7 @@ u8 *opp_anmm_f(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 #ifndef FFX_PARTIAL_EE
 #include "ffx/opus_commands.h"
 
-OpusDrawHandler g_OppDrawHandlerTable[19] __attribute__((section(".data.opp_draw"))) = {
+OpusDrawHandler g_OppDrawHandlerTable[19] PAL_DATA("opp_draw") = {
     0, opp_anm, opp_md, 0,
     opp_flash, opp_weapon_shadow, opp_gline, opp_blur,
     opp_dbg, opp_anmm, opp_anm_sippo, opp_et_ovl,
@@ -924,7 +924,7 @@ OpusDrawHandler g_OppDrawHandlerTable[19] __attribute__((section(".data.opp_draw
     opp_md_point4, opp_anm_yodare, opp_mimic
 };
 
-OppAnimHandler g_OppAnimHandlerTable[26] __attribute__((section(".data.opp_anim"))) = {
+OppAnimHandler g_OppAnimHandlerTable[26] PAL_DATA("opp_anim") = {
     opp_anmm_end, opp_anmm_wait, opp_anmm_jump, opp_anmm_wait_random,
     opp_anmm_v, opp_anmm_vran, opp_anmm_vr, opp_anmm_anm,
     opp_anmm_f, opp_anmm_scale, opp_anmm_scale_random, opp_anmm_rgba,

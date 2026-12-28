@@ -2056,7 +2056,7 @@ int hdd_InstalledMb2(int unused);
 s32 KernelGilAfter(int i);
 u8 *KernelGetSlotMonsterName(int i);
 
-SaMenuCondition g_SaMenuCondFuncTable[478] __attribute__((section(".data.sa_cond"))) = {
+SaMenuCondition g_SaMenuCondFuncTable[478] PAL_DATA("sa_cond") = {
     [0x00] = (SaMenuCondition)Ms_BattlesSinceEvent,
     [0x01] = (SaMenuCondition)MsGetSaveBattleCount_thunk,
     [0x02] = KernelPlayerBattles,
@@ -2245,7 +2245,7 @@ void KernelSetEventByte(int index, int value);
 void KernelSetEventBit(int bit, int on);
 void Thunk_SetTableEntry(int index, int value);
 
-SaMenuSetter g_SaMenuSetFuncTable[16] __attribute__((section(".data.sa_set"))) = {
+SaMenuSetter g_SaMenuSetFuncTable[16] PAL_DATA("sa_set") = {
     (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
     (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
     (SaMenuSetter)SaMenuSetFuncNop, (SaMenuSetter)SaMenuSetFuncNop,
@@ -2269,7 +2269,7 @@ void hdd_inst_start_sub(void);
 void KernelPlaySfx(int sound);
 void hdd_SetMode(int mode);
 
-SaMenuAction g_SaMenuActionFuncTable[10] __attribute__((section(".data.sa_action"))) = {
+SaMenuAction g_SaMenuActionFuncTable[10] PAL_DATA("sa_action") = {
     hdd_install_init,
     (SaMenuAction)hdd_install_end,
     Thunk_MsPayGIL,

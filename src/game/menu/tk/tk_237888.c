@@ -1431,7 +1431,7 @@ void TkMenuWShopDebugDraw(void)
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuWShopProcs __attribute__((section(".data.tk_wshop"))) = {
+V5Proc g_TkMenuWShopProcs PAL_DATA("tk_wshop") = {
     .update = (int (*)())TkMenuCtrlWShop,
     .draw = (int (*)())TkMenuWShopDrawDebug,
     .onRegister = (void (*)(V5Proc *, int))TkMenuWShopLoadLayout,

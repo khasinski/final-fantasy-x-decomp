@@ -204,7 +204,7 @@ void TkMenuWorldMapWindowSetWord68(s32 step)
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuWorldMapProcs __attribute__((section(".data.tk_world_map"))) = {
+V5Proc g_TkMenuWorldMapProcs PAL_DATA("tk_world_map") = {
     .update = (int (*)())TkMenuCtrlWorldMap,
     .draw = (int (*)())MenuWorldMap_DrawNop,
     .onRegister = (void (*)(V5Proc *, int))MenuWorldMap_RegistNop,

@@ -2233,13 +2233,13 @@ float NkzGetTidusLimitTime(int i) {
 extern u16 D_0036E758[], D_0036E760[], D_0036E768[], D_0036E770[], D_0036E778[], D_0036E780[], D_0036E790[];
 extern u16 D_0036E7B8[], D_0036E7C0[], D_0036E7C8[], D_0036E7D0[], D_0036E7D8[], D_0036E7E0[], D_0036E7F0[];
 extern u16 D_0036E818[], D_0036E820[], D_0036E828[], D_0036E830[], D_0036E838[], D_0036E840[], D_0036E850[];
-u16 *g_AbmapStartNodeListsType0[7] __attribute__((section(".data.start_nodes0"))) = {
+u16 *g_AbmapStartNodeListsType0[7] PAL_DATA("start_nodes0") = {
     D_0036E758, D_0036E760, D_0036E768, D_0036E770, D_0036E778, D_0036E780, D_0036E790
 };
-u16 *g_AbmapStartNodeListsType1[7] __attribute__((section(".data.start_nodes1"))) = {
+u16 *g_AbmapStartNodeListsType1[7] PAL_DATA("start_nodes1") = {
     D_0036E7B8, D_0036E7C0, D_0036E7C8, D_0036E7D0, D_0036E7D8, D_0036E7E0, D_0036E7F0
 };
-u16 *g_AbmapStartNodeListsType2[7] __attribute__((section(".data.start_nodes2"))) = {
+u16 *g_AbmapStartNodeListsType2[7] PAL_DATA("start_nodes2") = {
     D_0036E818, D_0036E820, D_0036E828, D_0036E830, D_0036E838, D_0036E840, D_0036E850
 };
 #endif

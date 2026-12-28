@@ -673,7 +673,7 @@ void MenuKaizou_RemoveNop(void) {
 int func_00232C80(void) { return 1; }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuKaizouProcs __attribute__((section(".data.tk_kaizou"))) = {
+V5Proc g_TkMenuKaizouProcs PAL_DATA("tk_kaizou") = {
     .update = (int (*)())TkMenuCtrlKaizou,
     .draw = (int (*)())MenuKaizou_DrawEmptyPacket,
     .onRegister = (void (*)(V5Proc *, int))MenuKaizou_InitScene,

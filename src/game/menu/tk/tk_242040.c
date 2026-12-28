@@ -1716,7 +1716,7 @@ int TOMenuGetFirstReadEndFlag(void) {
 
 #ifndef FFX_PARTIAL_EE
 /* First Read runs while the screen resources load, even before activation. */
-V5Proc g_TkMenuFirstReadProcs __attribute__((section(".data.tk_first_read"))) = {
+V5Proc g_TkMenuFirstReadProcs PAL_DATA("tk_first_read") = {
     .update = (int (*)())TOMenuFirstReadProc,
     .draw = (int (*)())TOMenuFirstReadDrawNop,
     .onRegister = (void (*)(V5Proc *, int))TOMenuFirstReadRegistNop,

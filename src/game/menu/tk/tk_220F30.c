@@ -1714,7 +1714,7 @@ void BtlEnd_DrawSheetCellPlate(int cell, int x, int y) {
 }
 
 #ifndef FFX_PARTIAL_EE
-V5Proc g_TkMenuBtlEndProcs __attribute__((section(".data.tk_btl_end"))) = {
+V5Proc g_TkMenuBtlEndProcs PAL_DATA("tk_btl_end") = {
     .update = (int (*)())TkBtlEndCtrl,
     .draw = (int (*)())TkBtlEndDraw,
     .onRegister = (void (*)(V5Proc *, int))TkBtlEndInit,

@@ -3033,7 +3033,7 @@ void TOMenuMakeSaveFileName(void)
 
 #ifndef FFX_PARTIAL_EE
 /* Load and save use the same controller. They register and open separately. */
-V5Proc g_TkMenuLoadProcs __attribute__((section(".data.tk_load"))) = {
+V5Proc g_TkMenuLoadProcs PAL_DATA("tk_load") = {
     .update = (int (*)())TkMenuCtrlSaveLoad,
     .draw = (int (*)())MenuSaveLoad_DrawNop,
     .onRegister = (void (*)(V5Proc *, int))TkMenuSetSaveRequiredKB,
@@ -3042,7 +3042,7 @@ V5Proc g_TkMenuLoadProcs __attribute__((section(".data.tk_load"))) = {
     .remove = (void (*)(V5Proc *))MenuSaveLoad_ClearDebugLock,
 };
 
-V5Proc g_TkMenuSaveProcs __attribute__((section(".data.tk_save"))) = {
+V5Proc g_TkMenuSaveProcs PAL_DATA("tk_save") = {
     .update = (int (*)())TkMenuCtrlSaveLoad,
     .draw = (int (*)())MenuSaveLoad_DrawNop,
     .onRegister = (void (*)(V5Proc *, int))MenuSave_RegistNop,

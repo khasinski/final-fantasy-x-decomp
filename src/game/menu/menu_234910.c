@@ -59,7 +59,7 @@ void MenuNameEntry_RemoveNop(void) {
 #ifndef FFX_PARTIAL_EE
 void MenuNameEntry_SleepWhenDone(void);
 
-V5Proc g_TkMenuNameEntryProcs __attribute__((section(".data.tk_name_entry"))) = {
+V5Proc g_TkMenuNameEntryProcs PAL_DATA("tk_name_entry") = {
     .update = (int (*)())MenuNameEntry_SleepWhenDone,
     .draw = (int (*)())MenuNameEntry_DrawEmptyPacket,
     .onRegister = (void (*)(V5Proc *, int))MenuNameEntry_RegistNop,

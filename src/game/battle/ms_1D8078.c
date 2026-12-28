@@ -406,7 +406,7 @@ int MsNumberPut(int character, int index, int glyph, int x, int y, int width, in
 #ifndef FFX_PARTIAL_EE
 /* X offset, upward displacement and alpha for successive frames of one
  * glyph. MsNumberDrawProcess applies the fade-out separately. */
-NumAnimEntry g_BtlNumberFrames[32] __attribute__((section(".data.btl_number_frames"))) = {
+NumAnimEntry g_BtlNumberFrames[32] PAL_DATA("btl_number_frames") = {
     { 0,  0,  32 }, { 0,  3,  60 }, { 0,  6,  84 }, { 0,  8, 104 },
     { 0, 10, 120 }, { 0, 11, 128 }, { 0, 12, 128 }, { 0, 11, 128 },
     { 0, 10, 128 }, { 0,  8, 128 }, { 0,  6, 128 }, { 0,  3, 128 },

@@ -556,7 +556,7 @@ extern void Native_607c_camDrawWait(Actor *, AtelOpState *, ScriptCtx *);
 extern int Native_607c_camDrawWait_Poll(Actor *, AtelOpState *);
 extern AtelIntHandler Native_6080_camRand, Native_6089_ScreenShakeKind9;
 
-AtelOperation g_AtelNativeTableId6[138] __attribute__((section(".data.atel6"))) = {
+AtelOperation g_AtelNativeTableId6[138] PAL_DATA("atel6") = {
     ATEL_INT(Native_6000_camSleep),
     ATEL_INT(Native_6001_camWakeUp),
     ATEL_INT(Native_6002_camSetPos),

@@ -1197,7 +1197,7 @@ ActorBind *AtelGetSlotBind(Actor *a, int slot) {
 extern const char D_0056A7E0[], D_0056A7C8[], D_0056A7B8[], D_0056A7A8[];
 extern const char D_0056A790[], D_0056A770[], D_0056A758[], D_0056A740[];
 extern const char D_0056A728[], D_0056A710[], D_0056A6F8[];
-const char *g_AtelErrorNames[11] __attribute__((section(".data.atel_errors"))) = {
+const char *g_AtelErrorNames[11] PAL_DATA("atel_errors") = {
     D_0056A7E0, D_0056A7C8, D_0056A7B8, D_0056A7A8,
     D_0056A790, D_0056A770, D_0056A758, D_0056A740,
     D_0056A728, D_0056A710, D_0056A6F8

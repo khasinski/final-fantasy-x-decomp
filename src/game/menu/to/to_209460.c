@@ -1473,7 +1473,7 @@ int TOSwapInternationalEnvExecMenu(void)
 }
 
 #ifndef FFX_PARTIAL_EE
-R4Frame g_TOMessageWindowFrameTable[12] __attribute__((section(".data.message_frame"))) = {
+R4Frame g_TOMessageWindowFrameTable[12] PAL_DATA("message_frame") = {
     {20, 10, 20, 10}, {32, 12, 32, 12}, {16, 8, 16, 8}, {0, 0, 0, 0},
     {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8},
     {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8}

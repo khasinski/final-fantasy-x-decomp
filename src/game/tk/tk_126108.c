@@ -179,7 +179,7 @@ extern float Native_101b_Distance3D(Actor *, AtelOpState *, ScriptCtx *);
 extern s32 Native_101c_SetVarSlot(Actor *, AtelOpState *, ScriptCtx *);
 extern s32 Native_101d_SetVarSlot(Actor *, AtelOpState *, ScriptCtx *);
 
-AtelOperation g_AtelNativeTableId1[0x1e] __attribute__((section(".data.atel1"))) = {
+AtelOperation g_AtelNativeTableId1[0x1e] PAL_DATA("atel1") = {
     [0x00] = { .intResult = (AtelIntResult)Native_1000_CtrlSetSlotEntry },
     [0x01] = { .floatResult = Native_1001_Sin },
     [0x02] = { .floatResult = Native_1002_Cos },

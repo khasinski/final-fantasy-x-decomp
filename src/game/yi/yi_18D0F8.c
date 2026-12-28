@@ -233,7 +233,7 @@ extern AtelIntHandler Native_8063_SetFieldVec4, Native_8064_SetFieldVec6, Native
 extern AtelIntHandler Native_8066_FpStopStatus, Native_8067_FPm173Start, Native_8068_FpM173End;
 extern AtelIntHandler Native_8069_FpSetStickDobj, Native_806a_BgSetChadistEnable;
 
-AtelOperation g_AtelNativeTableId8[107] __attribute__((section(".data.atel8"))) = {
+AtelOperation g_AtelNativeTableId8[107] PAL_DATA("atel8") = {
     ATEL_INT(Native_8000_SetMapGroupDraw),
     ATEL_INT(Native_8001_RenderBit4OnOff),
     ATEL_INT(Native_8002_FpRun),

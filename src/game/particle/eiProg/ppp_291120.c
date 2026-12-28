@@ -766,7 +766,7 @@ void *pppGetPropOpsFull(void) {
 
 /* Complete property dictionary returned by pppGetPropOpsFull. Property
  * numbers are part of the effect file format, including the empty rows. */
-T6_PrOps g_pppPropOpsFull[] __attribute__((section(".data.ppp_full"))) = {
+T6_PrOps g_pppPropOpsFull[] PAL_DATA("ppp_full") = {
     /* 0..38. Resource pools. */
     { { 0 } },
     { { 0 } },

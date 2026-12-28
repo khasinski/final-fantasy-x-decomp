@@ -1267,10 +1267,10 @@ void pppFpRestartAll(void)
 #ifndef FFX_PARTIAL_EE
 extern char D_00574138[], D_00574130[], D_00574128[];
 extern char D_00574160[], D_00574158[], D_00574150[], D_00574148[], D_00574140[];
-char *g_pppFpDebugStateNameTable[3] __attribute__((section(".data.fp_states"))) = {
+char *g_pppFpDebugStateNameTable[3] PAL_DATA("fp_states") = {
     D_00574138, D_00574130, D_00574128
 };
-char *g_pppFpDebugKindNameTable[5] __attribute__((section(".data.fp_kinds"))) = {
+char *g_pppFpDebugKindNameTable[5] PAL_DATA("fp_kinds") = {
     D_00574160, D_00574158, D_00574150, D_00574148, D_00574140
 };
 #endif
@@ -1280,7 +1280,7 @@ char *g_pppFpDebugKindNameTable[5] __attribute__((section(".data.fp_kinds"))) = 
 
 /* Field effect property IDs are indices into this table, including the
  * unused slots at 15 and 125. */
-T6_PrOps g_pppPropOps[145] __attribute__((section(".data.ppp_fp"))) = {
+T6_PrOps g_pppPropOps[145] PAL_DATA("ppp_fp") = {
     /* 0 */
     { PPP_FRAME(pppFloat4KeyIntegrateB), PPP_CREATE(pppFloat4KeyClearRateB), PPP_LOOP(pppFloat4KeyClearRateB) },
     { PPP_FRAME(pppInt4KeyIntegrateB), PPP_CREATE(pppInt4KeyClearRateB), PPP_LOOP(pppInt4KeyClearRateB) },

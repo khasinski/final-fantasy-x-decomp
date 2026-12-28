@@ -32,9 +32,11 @@ typedef unsigned int u_long128 __attribute__((mode(TI)));
 #if defined(_R5900) || defined(__R5900__)
 #define U128(hi, lo) ((u_long128)0x##hi##lo)
 #define TEXT_SECTION __attribute__((section(".text"))) /* constant tables that the original keeps between functions */
+#define PAL_DATA(name) __attribute__((section(".data." name))) /* input section in config/c_data.tsv */
 #else
 #define U128(hi, lo) (((u_long128)0x##hi##ULL << 64) | 0x##lo##ULL)
 #define TEXT_SECTION
+#define PAL_DATA(name)
 #endif
 
 /* Single-instruction inline asm (see docs/ASM_POLICY.md for when asm is allowed at all).

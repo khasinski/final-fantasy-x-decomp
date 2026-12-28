@@ -1051,7 +1051,7 @@ void MenuNameEntry_SleepWhenDone(void)
 
 #ifndef FFX_PARTIAL_EE
 extern u16 D_00325C70[], D_00325C48[];
-u16 *g_TkMenuNameEntryKeyPageTable[3] __attribute__((section(".data.key_pages"))) = {
+u16 *g_TkMenuNameEntryKeyPageTable[3] PAL_DATA("key_pages") = {
     D_00325C70, D_00325C48, g_TkMenuNameEntryKeyPage2
 };
 #endif
@@ -1063,21 +1063,21 @@ u16 *g_TkMenuNameEntryKeyPageTable[3] __attribute__((section(".data.key_pages"))
     {0x200D, 8}, {0x200D, 8}, {0x200E, 8}, {0x200F, 8}, {0x2010, 8}, {0x2011, 8}, \
     {0x2012, 8}, {0x2013, 8}, {0x2014, 8}, {0x2015, 8}, {0x2016, 8}, {0x2017, 8} \
 }
-U4Id4 g_TkMenuNameEntryCharInfoJp[18] __attribute__((section(".data.names_jp"))) = CHARACTER_NAMES;
-U4Id4 g_TkMenuNameEntryCharInfoIntl[18] __attribute__((section(".data.names_intl"))) = CHARACTER_NAMES;
+U4Id4 g_TkMenuNameEntryCharInfoJp[18] PAL_DATA("names_jp") = CHARACTER_NAMES;
+U4Id4 g_TkMenuNameEntryCharInfoIntl[18] PAL_DATA("names_intl") = CHARACTER_NAMES;
 #undef CHARACTER_NAMES
 
 /* The first zero message ID terminates MenuNameEntry_CursorCount. */
-Pt16 g_TkMenuNameEntryCursorTableIntl[5] __attribute__((section(".data.cursor_intl"))) = {
+Pt16 g_TkMenuNameEntryCursorTableIntl[5] PAL_DATA("cursor_intl") = {
     {0x2000, 0}, {0x2003, 3}, {0x2004, 4}, {0x2005, 5}, {0, 0}
 };
-Pt16 g_TkMenuNameEntryCursorTableJp[5] __attribute__((section(".data.cursor_jp"))) = {
+Pt16 g_TkMenuNameEntryCursorTableJp[5] PAL_DATA("cursor_jp") = {
     {0x2002, 2}, {0x2003, 3}, {0x2004, 4}, {0x2005, 5}, {0, 0}
 };
-Pt16 g_TkMenuNameEntryCursorTableNoCharJp[6] __attribute__((section(".data.cursor_other_jp"))) = {
+Pt16 g_TkMenuNameEntryCursorTableNoCharJp[6] PAL_DATA("cursor_other_jp") = {
     {0x2000, 0}, {0x2001, 1}, {0x2002, 2}, {0x2003, 3}, {0x2004, 4}, {0, 0}
 };
-Pt16 g_TkMenuNameEntryCursorTableNoCharIntl[4] __attribute__((section(".data.cursor_other_intl"))) = {
+Pt16 g_TkMenuNameEntryCursorTableNoCharIntl[4] PAL_DATA("cursor_other_intl") = {
     {0x2000, 0}, {0x2003, 3}, {0x2004, 4}, {0, 0}
 };
 #endif

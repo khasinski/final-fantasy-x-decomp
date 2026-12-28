@@ -514,7 +514,7 @@ void *TOWinGetBuildDateString(void)
 /* The full-size variants differ only in how they initialize the frame. */
 #define WINDOW_STYLE(style, init) { TOWin##style##init, TOWin##style##Open, TOWin##style##Idle, \
                                     TOWin##style##Close, TOWin##style##End, TOWin##style##Draw }
-const WindowCallbacks g_TOWindowCallbacks[13] __attribute__((section(".data.windows"))) = {
+const WindowCallbacks g_TOWindowCallbacks[13] PAL_DATA("windows") = {
     WINDOW_STYLE(GrowRight, Init),
     WINDOW_STYLE(Instant, Init),
     WINDOW_STYLE(Instant, Init),
