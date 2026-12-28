@@ -1,0 +1,351 @@
+PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
+0x300500	-	200	196	table	game/chr/chr.c	196	Ch_Allocate tests exactly 0x62 s16 g_ChrFlag2Ids entries. D_00300500 alias, then 4 alignment bytes.
+0x3005c8	g_ChrIdFloats	156	95	table	game/chr/chr.c	156	Ch_Allocate reads 13 RecC_3005C8 records of s32 id and two floats, including the default record.
+0x303550	g_SgPacketPtr	8	2	scalar	game/chr/chr.c	4	Sg_InitAll sets the same fixed EE address 0x1f00000 returned by Sg_PacketGetPtr. Leave the following word out.
+0x303558	g_SgRegTable	80	37	table	game/main/sg_1041C8.c	80	Sg_LoadVramResource computes offsets for 20 RegEntry records of 4 bytes, including the all-zero last record.
+0x3035a8	g_ChrSysMotionTblIndex	9	5	table	game/chr/ch_104718.c	9	Ch_SetSysMotion indexes s8 by group. The nonzero entry at index 8 immediately precedes g_ChrMotionEndCode.
+0x3035c0	g_SgLightDir0	16	4	table	game/main/sg_106440.c	16	Sg_InitLight passes the first four-float ChrVector to sceVu0NormalLightMatrix.
+0x3035d0	g_SgLightDir1	16	4	table	game/main/sg_106440.c	16	Sg_InitLight passes the second four-float ChrVector to sceVu0NormalLightMatrix.
+0x3035f0	g_SgLightColor0	16	8	table	game/main/sg_106440.c	16	Sg_LightSetColor assigns a whole ChrVector for light 0.
+0x303600	g_SgLightColor1	16	8	table	game/main/sg_106440.c	16	Sg_LightSetColor assigns a whole ChrVector for light 1.
+0x303610	g_SgLightColor2	16	2	table	game/main/sg_106440.c	16	Sg_LightSetColor assigns a whole ChrVector for light 2, including W.
+0x303620	g_SgLightAmbientColor	20	14	table	game/main/sg_106440.c	16	Sg_LightSetColor assigns a whole ambient ChrVector. The following zero word is outside the vector.
+0x303638	g_ChrMouthTh	8	1	scalar	game/chr/ch_1074A8.c	2	Ch_GuiGetMouthTh reads one signed halfword, initially 10. Six zero bytes excluded.
+0x303640	g_ChrMouthTalkTable	16	4	table	game/chr/ch_1074A8.c	4	Ch_Mouth indexes u8 by g_ChrGuiTalkB. Four initialized amplitudes are visible, no evidence for a longer array.
+0x303698	g_ChrScreenBoundOptpos	12	6	table	game/chr/ch_10AD70.c	6	Ch_CalcScreenBounds reads six signed byte indices into opt positions. Leave the six trailing zeros out.
+0x3036a4	EnableClothSystem	1	1	scalar	game/chr/ch_10AD70.c	1	EnableClothSystem is an s8 switch read by the character drawing path.
+0x303714	g_ChrEffectTexLinear	12	1	scalar	game/chr/chr_10EA50.c	4	g_ChrEffectTexLinear is an s32 toggled modulo two by character rendering. The final eight bytes are zero.
+0x303868	g_ChrDefaultMoves	80	5	table	game/chr/ch_1106A8.c	80	Ch_MotionSetMoves copies from the default s32 table into Chr.moves[20] at the same index.
+0x3038c0	g_ChrRomModuleByKind	16	7	table	game/chr/ch_1132B8.c	16	Ch_RomGetNum accepts kinds 0 through 7 for the s16 module lookup. Seven module IDs and a zero slot.
+0x3038d0	g_ChrRomFileCountByMask	20	17	table	game/chr/ch_1132B8.c	20	Ch_RomGetNum reads s8 index 15 of the sixteen mask counts. Separate s32 D_003038E0 at +16 toggled by func_00115F10 in game/main/sg_115E70.c.
+0x3038e4	g_SgPlayerCameraFollowFlags	8	1	scalar	game/main/sg_115E70.c	1	Sg_SetPlayerCameraFollowBit0 updates an s8 bitfield. No evidence that it owns the other seven bytes.
+0x3038ec	g_SgExecFrames	4	1	scalar	game/main/sg_115E70.c	1	Sg_ControlMain increments and clamps an s8 frame count. Exclude three zero bytes.
+0x303904	g_SgIgnoreID	17828	12993	asset	game/chr/ch_116CB8.c	0	The only nonzero content is the 17704-byte specular texture D_00303980 through 0x307ea8 exclusive. Ch_TextureSpecInitAll maps its ChrParamSub image, palette and link offsets 0x4500, 0x4510 and 0x4518. Keep aliases D_00305040 and func_00307030. Sg_GetIgnoreID in game/main/sg_115E70.c owns only a separate zero s32 at 0x303904, then 120 zeros.
+0x307ea8	g_ChrSpecularTexData	4	3	scalar	game/chr/ch_116CB8.c	4	Ch_TextureSpecInitAll reads a ChrParamSub pointer to the 0x303980 asset. Use a relocatable asset symbol.
+0x307ec0	g_SgCameraPos	16	6	table	game/main/sg_1194E0.c	16	Sg_CameraGetPos and Sg_CalcCameraMatrix use float XYZ with homogeneous W initialized to one.
+0x307ed0	g_SgCameraRef	16	2	table	game/main/sg_1194E0.c	16	Sg_CameraGetRef and Sg_CalcCameraMatrix use float XYZ with homogeneous W initialized to one.
+0x307ee0	g_SgCameraRefOffset	16	2	table	game/main/sg_1194E0.c	16	Sg_CameraSetPlayer adds the three offset components, with a fourth float initialized to one.
+0x307ef0	g_SgCameraAngle	16	4	table	game/main/sg_1194E0.c	8	Sg_ControlCamera uses only float pitch and yaw. Preserve the exact yaw constant and exclude two unproven zero words.
+0x307f04	g_SgMouseCameraPitchStep	12	3	scalar	game/main/sg_11A428.c	8	Sg_ControlCamera in game/main/sg_1194E0.c uses the zero s32 pitch step. Sg_SetUserName owns the nonzero sptr at +4, initially D_00569AC8. Last word excluded.
+0x307f10	g_SgScreenSizeTable	32	25	table	game/main/sg_11A538.c	32	Sg_SetDBuffDc indexes seven pairs of s16 width and height. Separate s32 g_SgFrameCount at 0x307f2c incremented in Sg_MainLoop.
+0x307f58	g_SgMemErrorIgnore	72	47	table	game/main/mem.c	68	Sg_MemSetErrorIgnore owns the first s32. Skip four bytes then use char *g_SgMemOwnerNames[16] at 0x307f60. OPM debug print indexes by blk->kind, PAL retains the 16 string relocations.
+0x307fa0	g_SgPcReadErrIgnore	8	1	scalar	game/main/sg_11EE40.c	4	Sg_PcReadSetErrIgnore assigns s32 g_SgPcReadErrIgnore. Exclude the zero word.
+0x307fa8	g_SgCaptureBmpHeader	54	14	table	game/main/sg_11EE40.c	54	Sg_CaptureToFile writes exactly 0x36 bytes from a mutable BMP header. Use explicit BMP fields in little-endian order.
+0x307fde	g_SgCaptureMode	1	1	scalar	game/main/sg_11EE40.c	1	Sg_CaptureSetMode assigns s8 capture mode.
+0x307fdf	g_SgCaptureFilter	5	1	scalar	game/main/sg_11EE40.c	5	Sg_CaptureSetFilter uses one s8. Separate s32 g_SgCaptureFramesLeft at +1 is decremented by Sg_Capture in game/main/sg_11F8D0.c.
+0x307ff4	g_SgCaptureNeedMkdir	5	1	scalar	game/main/sg_11F8D0.c	4	Sg_Capture clears the s32 directory flag after first use. Exclude one zero byte.
+0x307ff9	g_SgSjisCharClass	259	188	table	game/main/sg_11FC58.c	256	Sg_SjisToEucStr and Sg_SjisToJis index the class bits by an unsigned byte. Exclude three trailing bytes.
+0x308904	g_SgIdMaxStepHeight	8	2	scalar	game/chr/ch_120CF8.c	5	Sg_IdWalk uses the scaled float step limit. A separate u8 D_00308908 is assigned in this unit at line 703. Exclude three trailing zeros.
+0x308910	g_SgMapDirSelect	4	1	scalar	game/main/sg_1229D0.c	4	g_SgMapDirSelect is an s32 index into the map name and directory records.
+0x308918	g_TkStartMapFilePath	29	28	table	game/tk/tklib.c	29	The start-map file opener takes a NUL-terminated 28-character path, followed immediately by the first-call flag.
+0x308935	g_TkFirstCallFlag	3	1	scalar	game/tk/tklib.c	1	TkTakeFirstCallFlag reads and clears one u8. Exclude the two alignment bytes.
+0x30b2c0	g_AtelSaveEventHostPath	22	21	table	game/atel/atel_1365D0.c	22	Native_c000_SaveEventToHost opens a 21-character path plus NUL.
+0x30b8b8	-	8	4	scalar	game/atel/atel_148F40.c	4	AtelSetForceBattleMapId stores s32 g_AtelForceBattleMapId at D_0030B8B8, initially -1. Exclude the zero word.
+0x30b8c8	g_ScriptOp75ConstTable	56	27	table	game/atel/atel_13CA80.c	56	Script_Run opcode 0x75 indexes 14 ints with high byte 0x5a or 0x6a and four-byte offsets 0 through 52.
+0x30b968	g_AtelSystemEventLevelsType1	8	8	table	game/atel/atel_14B260.c	8	AtelGetSystemEventLevel reads u8[ATEL_SYSTEM_EVENT_COUNT] for type 1.
+0x30b970	g_AtelSystemEventLevelsType2	8	8	table	game/atel/atel_14B260.c	8	AtelGetSystemEventLevel reads u8[ATEL_SYSTEM_EVENT_COUNT] for types 2 and 3.
+0x30b978	g_AtelSystemEventLevelsType5	8	8	table	game/atel/atel_14B260.c	8	AtelGetSystemEventLevel reads u8[ATEL_SYSTEM_EVENT_COUNT] for types 5 and 6.
+0x30b980	g_AtelSystemEntriesDefault	16	11	table	game/atel/atel_14B260.c	16	AtelGetSystemEntriesByType returns the default AtelSystemEntries record with eight u16 values.
+0x30b990	g_AtelSystemEntriesType2	16	9	table	game/atel/atel_14B260.c	16	AtelGetSystemEntriesByType returns one AtelSystemEntries for types 2 and 3.
+0x30b9a0	g_AtelSystemEntriesType5	16	9	table	game/atel/atel_14B260.c	16	AtelGetSystemEntriesByType returns one AtelSystemEntries for type 5.
+0x30b9b0	g_AtelSystemEntriesType6	16	9	table	game/atel/atel_14B260.c	16	AtelGetSystemEntriesByType returns one AtelSystemEntries for type 6.
+0x30ba40	g_AtelShapeBaseMatrix	80	12	table	game/atel/atel_14C3A8.c	64	AtelExecDrawShape copies one ShapeMat of 4x4 floats. Separate unproven vector at 0x30ba80 ends in 1.0f.
+0x30ba90	g_AtelDigitDivisors	48	22	table	game/atel/atel_14C3A8.c	44	Atel_PutDigits advances through ten powers of ten and a zero sentinel. Exclude one extra zero word.
+0x30bac0	g_AtelDigitDivisors64	24	7	table	game/atel/atel_14C3A8.c	24	AtelPutDigits64 reads five u32 divisors and a zero sentinel.
+0x30bad8	g_AtelNameConvTableWide	216	105	table	game/atel/atel_14D610.c	212	Atel_NameToLang1 reads u16 start, count and values. Last value at 0x30bba6 then zero start and count, both read. Exclude four zero bytes.
+0x30bbb0	g_AtelNameConvTable	512	307	table	game/atel/atel_14D610.c	512	Atel_NameFromLang1 indexes u16 g_AtelNameConvTable[256] by character byte.
+0x30bdcc	g_TkCdSizeKBCached	4	4	scalar	game/atel/atel_14D940.c	4	TkCdSizeKBCached uses a signed int initialized to -1 to detect the first size query.
+0x30d3f0	g_MovieDolbyFlag	12	4	scalar	game/movie/movie_157798.c	12	Three s32 values. g_MovieDolbyFlag starts at zero. Native_b007_DebugPrint writes distinct D_0030D3F4 and D_0030D3F8 initialized to 0x7fff.
+0x30d420	g_MovieDebugDrawAlphaFix	4	1	scalar	game/movie/movie_157798.c	4	The draw path clamps s32 g_MovieDebugDrawAlphaFix to one byte before packing GS ALPHA_1.
+0x30d424	g_MovieDebugDrawZoom	4	1	scalar	game/movie/movie_157798.c	4	The debug draw scales dimensions by s32 g_MovieDebugDrawZoom divided by 256.
+0x30d438	g_MovieIdCdTable	128	121	table	game/movie/movie_157798.c	123	MovieGetCdFileInfo uses signed bytes c and c+1, bypassing indices 0x68 to 0x78. The last visible pair at 0x79 is 0x47,0x31. Preserve the skipped sequential bytes and exclude five trailing zeros.
+0x30d5b8	g_AdpcmFilterTable	40	16	table	game/movie/audio_15A560.c	40	MovieViewer_AdpcmDecode indexes five s32 predictor coefficient pairs by filter.
+0x30d5e0	g_Ac3NullBlock	1792	1669	asset	game/movie/audio_15A560.c	0	null_ac3_data_ten copies a complete encoded 0x700-byte Ac3NullBlk five times. Preserve the audio asset.
+0x30dce0	g_MovieCdModeTable	8	1	table	game/movie/movie_cd.c	3	MovieGetCdModeTable returns one sceCdRMode with three u8 fields. Do not absorb the following five zeros.
+0x30dcf0	g_MovIntraQuantMatrix	64	64	table	game/movie/movie_str.c	64	MovReorderQuantMatrix reads a 64-byte MPEG intra quantization matrix through the scan permutation.
+0x30dd30	g_MovNonIntraQuantMatrix	64	64	table	game/movie/movie_str.c	64	MovReorderQuantMatrix reads a 64-byte non-intra quantization matrix with a uniform default weight.
+0x30dd70	g_MovZigzagScanTable	64	63	table	game/movie/movie_str.c	64	MovReorderQuantMatrix indexes the explicitly declared u8 zigzag order for 64 coefficients.
+0x30ddb0	g_MovAlternateScanTable	68	64	table	game/movie/movie_str.c	64	MovReorderQuantMatrix indexes the explicitly declared u8 alternate order for 64 coefficients. Exclude the last word.
+0x30de19	g_CdDefaultReadModeSpindle	7	1	table	game/libmscd.c	2	CdSetReadModeSpindle writes byte 1 of sceCdRMode g_CdDefaultReadMode at 0x30de18. Move all three bytes starting one byte before this span and preserve the spindle alias, only two fall inside.
+0x30de38	g_CdMediaNameDvdFile	16	8	table	game/libmscd.c	9	The media name getter returns a char array containing DVD FILE and NUL. Exclude seven zeros.
+0x30de60	g_HddSubPartitionSize	8	4	table	game/hddcopy.c	5	sceIoctl2 command 0x6801 receives the 128M partition size string with its NUL via strlen plus one.
+0x30de68	g_HddPassNameF	16	8	table	game/hddcopy.c	8	The password initializer writes exactly s8 g_HddPassNameF[8]. Preserve trailing zero storage for the path formatter.
+0x30de78	g_HddPassNameR	9	8	table	game/hddcopy.c	8	The password initializer writes exactly s8 g_HddPassNameR[8]. Preserve the next zero byte used by the path formatter.
+0x30de98	g_HddResourcePatch31	32	31	table	game/hddcopy.c	31	hdd_PatchIconText copies a 31-byte HddIconPatch to browser text offset 14. Exclude the terminator and retain the shorter regional variant.
+0x30deb8	g_HddIconSysText	384	377	table	game/hddcopy.c	378	HddResourceWrite measures and patches the PS2X browser metadata template. The 377-character text ends with newline and NUL, then six alignment zeros.
+0x30e038	g_HddWallFrameW	16	10	table	game/hddcopy.c	10	hdd_WallFrame uses an s16 width for each of five animation frames, indexed before the limit of 5. Exclude six zeros.
+0x30e048	g_HddWallFrameH	16	10	table	game/hddcopy.c	10	hdd_WallFrame uses an s16 height for each of the same five frames. Exclude six zeros.
+0x30e070	g_HddMenuEnterFunc	4	3	table	game/menu/to/to_1691C8.c	4	movie_reset is the first of five pointers overlaying SaMenuSetup.pad00. Retain the g_HddMenuEnterFunc base for member accesses and external callers.
+0x30e074	g_MenuHelpStepFunc	4	3	table	game/menu/to/to_1691C8.c	4	menu_list_step is slot +4 of SaMenuSetup. TkMenuCtrlHelp calls g_MenuHelpStepFunc with no arguments.
+0x30e078	g_MenuHelpDrawFunc	4	2	table	game/menu/to/to_1691C8.c	4	menu_list_draw is slot +8 of SaMenuSetup. TkMenuHelpDrawExt calls g_MenuHelpDrawFunc.
+0x30e07c	g_HddMenuFunc	4	3	table	game/menu/to/to_1691C8.c	4	SaMenu_End is slot +12 of SaMenuSetup. External menu code calls it as g_HddMenuFunc.
+0x30e080	g_MenuHelpStartFunc	16	6	table	game/menu/to/to_1691C8.c	16	sa_menu_start takes u32 mode at slot +16, called via int in menu_250D00.c. Followed by three s32 SaMenuSetup fields dataFile, textureFile and fileGroup. Preserve aliases and use a single typed record.
+0x30e090	g_SaMenuVramBase	4	1	scalar	game/menu/to/to_1691C8.c	4	SaMenu_loadSbinTextures reads the s32 VRAM base at SaMenuSetup.w20. Retain its own external symbol.
+0x30e094	g_HddMenuTexVramBase	4	2	scalar	game/menu/to/to_1691C8.c	4	HddKabe_LoadImage uses the s32 texture base at SaMenuSetup.textureHandle. Do not split off the rest of the record at +0x28 without aliases.
+0x30e930	g_YiVifBaseOffsetPacket	32	9	table	game/yi/yirender_174FF8.c	32	r778_pkt reads one quadword header and one payload quadword with FLUSH, MARK, BASE and OFFSET commands.
+0x30e950	g_YiVifFlushPacket	32	6	table	game/yi/yirender_174FF8.c	32	r778_pkt reads one quadword header and four VIF commands FLUSH, FLUSH, FLUSHE, FLUSHE.
+0x30e970	g_YiVifFlushEndPacket	112	19	table	game/yi/yirender_174FF8.c	48	r778_pkt consumes only 32 bytes. Two further unreferenced 32-byte packets at 0x30e990 and 0x30e9b0 contain MSCAL 12 and 10. Only the first packet and the separately referenced 16-byte g_YiEmptyGifTag at 0x30e9d0 are counted.
+0x30e9e8	g_YiSwizzleColumns4Tbl	256	254	table	game/yi/yi_17A9C0.c	256	yiSwizzleColumns4 indexes both 128-byte nibble permutations with the bank parity and 16 by 4 pairs per bank.
+0x30eae8	g_YiSwizzleColumnsTbl	128	126	table	game/yi/yi_17A9C0.c	128	yiSwizzleColumns indexes both 64-byte permutations with the bank parity and 16 by 4 bytes per bank.
+0x30eb68	g_YiSwizzlePage4BlockTable	32	31	table	game/yi/yi_17A9C0.c	32	yiSwizzlePage4 maps the 32 blocks of a PSMT4 page through this u8 permutation.
+0x30eb88	g_YiSwizzlePage4IndexTable	32	31	table	game/yi/yi_17A9C0.c	32	yiSwizzlePage4 consumes 4 by 8 byte indices to build destination coordinates.
+0x30eba8	g_YiSwizzlePageBlockTable	32	31	table	game/yi/yi_17A9C0.c	32	yiSwizzlePage maps 128 by 64 pixels in 16 by 16 blocks through this u8 permutation.
+0x30ebc8	g_YiSwizzlePageIndexTable	40	31	table	game/yi/yi_17A9C0.c	32	yiSwizzlePage reads 4 by 8 byte indices. Exclude eight trailing zeros.
+0x30ebf0	g_YiTim2ClutPsmTable	24	2	table	game/yi/yiimage_17DC98.c	16	yiImage_readonlyTIM2 maps CLUT types 1 through 3 to PSMCT16, PSMCT24 and PSMCT32 with slot 0 unused. Two more zero u32 slots are unproven.
+0x30ec08	g_YiTim2ImagePsmTable	32	4	table	game/yi/yiimage_17DC98.c	24	yiImage_readonlyTIM2 maps image types 0 through 5 including PSMT4 and PSMT8. The mask is not a length. Exclude two zero words.
+0x30ec28	g_YiPsmNameTable	120	52	table	game/yi/yiimage_17DC98.c	112	yiImage_dumpall iterates 13 YiPsmName pairs of string pointer and u32 followed by a null name with code 0xff. Exclude the last eight bytes.
+0x30ecf8	g_YiPackedFileNames	264	79	table	game/yi/yi_180618.c	256	TkResolveMapFileName rejects groups >= 2. Two fixed 0x80-character path buffers are declared. Exclude eight zero bytes.
+0x30ee00	g_YiVifInitPacket	16	6	table	game/yi/yi_180B70.c	16	yiExecVIFpacket receives four u32 commands from the declared g_YiVifInitPacket[4].
+0x312ea0	g_YiClutOffsetsMode2	16	4	table	game/yi/yi_18AA10.c	16	yiClutAlloc_get256 indexes the mode 2 u32[4] by a subslot counter that wraps at four.
+0x312eb0	g_YiClutOffsetsMode34	16	4	table	game/yi/yi_18AA10.c	16	yiClutAlloc_get256 uses the second u32[4] for modes 3 and 4 with the same four subslots.
+0x312ec0	g_YiColorHslVuConstVec	16	6	table	game/yi/yi_18B680.c	16	yiColor_RgbToHslVu loads a float[4] into VF1 with VU0_LOAD_VF1_I.
+0x312ed0	g_YiColorHslVuConstI	16	2	scalar	game/yi/yi_18B680.c	8	yiColor_RgbToHslVu loads the declared u64 with ld for VU0 I. The low word encodes 60.0f. Exclude eight alignment bytes.
+0x312ee0	g_YiColorHsvVuConstVec	16	6	table	game/yi/yi_18B680.c	16	yiColor_RgbToHsvVu loads a separate float[4] into VF1 with VU0_LOAD_VF1_I.
+0x312ef0	g_YiColorHsvVuConstI	16	2	scalar	game/yi/yi_18B680.c	8	yiColor_RgbToHsvVu loads a second u64 for VU0 I. Exclude eight alignment bytes.
+0x3135c0	g_RcbgDebugColors	16	1	table	game/rc/bg/rcbgDebug.c	16	First RGBA float vector of eight. rcbgGuideMarker indexes the base at a 16-byte stride. g_RcbgGuideAxisColors aliases row 1.
+0x3135d0	g_RcbgGuideAxisColors	112	31	table	game/rc/bg/rcbgDebug.c	112	Rows 1 through 7 of g_RcbgDebugColors. rcbgGuideAxisMarker scales offsets 0, 0x10, 0x30 and 0x60 relative to this alias.
+0x313640	g_RcbgGuideAxisPointsX	48	10	table	game/rc/bg/rcbgDebug.c	48	rcbgGuideAxisMarker passes three homogeneous float[4] points along X to rcbgGuidePackPoints.
+0x313670	g_RcbgGuideAxisPointsY	48	10	table	game/rc/bg/rcbgDebug.c	48	rcbgGuideAxisMarker passes three homogeneous float[4] points along Y to rcbgGuidePackPoints.
+0x3136a0	g_RcbgGuideAxisPointsZ	48	10	table	game/rc/bg/rcbgDebug.c	48	rcbgGuideAxisMarker passes three homogeneous float[4] points along Z to rcbgGuidePackPoints.
+0x3136d8	g_rcbgChunkTags	56	38	table	game/rc/bg/rcbgMain.c	56	rcbgChkId compares four-byte tags until a null pointer. Thirteen char pointers into .rodata and one null occupy 14 EE words.
+0x313710	g_rcbgPrimSizeTable	16	8	table	game/rc/bg/rcbgModel.c	8	rcbgModelCreate sizes primitive runs by indexing u8 strides with RcModelPartHdr.type. Eight distinct supported formats occupy the first eight bytes. Exclude eight trailing zeros.
+0x313720	g_GuideFlags	4	2	scalar	game/rc/bg/rcbgGuide.c	4	rcbgGuideSetDispProg and rcbgGuideSetFlag8 update bits in this int mask, initially 0x10d.
+0x313724	g_GuideTarget	4	1	scalar	game/rc/bg/rcbgGuide.c	4	rcbgGuideSetTarget writes the int selecting the guide screen preset, initially 3.
+0x313728	g_GuideSize	4	1	scalar	game/rc/bg/rcbgGuide.c	4	rcbgGuideGetScreen scales this int by 1/256. The initial setting is 128.
+0x31372c	g_GuidePosX	4	2	scalar	game/rc/bg/rcbgGuide.c	4	rcbgGuideSetPos and rcbgGuideGetScreen use an int X coordinate, initially 432.
+0x313730	g_GuidePosY	4	2	scalar	game/rc/bg/rcbgGuide.c	4	rcbgGuideSetPos and rcbgGuideGetScreen use an int Y coordinate, initially 352.
+0x313738	g_RcbgGuideHoldLimit	4	1	scalar	game/rc/bg/rcbgGuide.c	4	Guide_FadeStep compares the hold counter with this s32 limit, initially 2.
+0x313740	g_RcbgGuideFadeFrames	4	1	scalar	game/rc/bg/rcbgGuide.c	4	Guide_FadeStep divides the scaled fade counter by this s32 frame count, initially 6.
+0x313750	g_RcbgGuideColorTable	48	21	table	game/rc/bg/rcbgGuide.c	48	First three of 16 float RGBA vectors. rcbgGuideUpdateEx indexes colors by either flag nibble times four floats. g_RcbgGuideMarkerColors aliases row 3.
+0x313780	g_RcbgGuideMarkerColors	208	79	table	game/rc/bg/rcbgGuide.c	208	Rows 3 through 15 of g_RcbgGuideColorTable. rcbgGuideUpdateEx also uses rows 3 and 5 for the player triangle and circle.
+0x313c90	g_RcdtTm2PsmTable	36	4	table	game/rc/dt/rcdtTm2.c	20	rcdtTm2GetPsm indexes five int PSM codes by TIM2 image type minus one. Exclude 12 trailing zeros and the first word of g_RcefMainCtx at 0x313cb0.
+0x314250	g_MsScreenWidth	4	1	scalar	game/battle/ms_1A56F8.c	4	MsScreenInit writes the int width used by MsCameraInit, initially 512.
+0x314254	g_MsScreenHeight	12	2	scalar	game/battle/ms_1A56F8.c	4	MsScreenInit writes the int height used by MsCameraInit, initially 416. Exclude eight bytes before g_ScreenMatrix.
+0x317130	g_MsRndSeed	4	1	scalar	game/battle/ms_1AC0B8.c	4	MsRnd updates this s32 seed, initially 1.
+0x317134	g_MsRndSeedClock	4	1	scalar	game/battle/ms_1AC0B8.c	4	MsRndClock updates its own s32 clock seed, initially 1.
+0x317138	g_BrndMulTable	272	272	table	game/battle/ms_1AC0B8.c	272	brnd multiplies each RNG state by the corresponding s32. MsRandMize initializes 68 states with a descending do-while loop from 0x43.
+0x317248	g_BrndXorTable	136	136	table	game/battle/ms_1AC0B8.c	136	brnd XORs the same 68 independent RNG states with u16 constants. The following object starts immediately after entry 67.
+0x3172d0	g_MsBtlEnvFileName	16	10	table	game/battle/ms_1ACFD8.c	11	MsDebugInfoRead uses the u8 filename btlenv.txt in its path formatting. Include the terminator and exclude five trailing zeros.
+0x3172e0	g_MsMenuTextPreloadIds	32	9	table	game/battle/ms_1ACFD8.c	10	MsBattlePreloadMenuText stops on the first negative s8 after nine IDs. Exclude six alignment bytes and the first 16 bytes of GameState btl at 0x3172f0.
+0x319468	g_MsBtlReadCueWeaponModels	16	14	table	game/battle/ms_1AF9E8.c	16	MsBtlReadCueRegistWeapon scans seven u16 model IDs through a zero sentinel.
+0x319478	g_MsChrModelIds	72	28	table	game/battle/ms_1B89D8.c	72	MsGetChrID indexes the int model IDs for 18 party and summon slots. The eight party IDs precede ten summon IDs.
+0x31fa08	g_BtlAccuracyTable	12	9	table	game/battle/ms_1C0C98.c	9	DmgCalc_CheckHit clamps its index to 0 through 8 before reading a signed byte. Exclude three trailing zeros.
+0x31fb70	g_BtlNumberLabelKind3	8	1	table	game/battle/ms_1D8078.c	2	MsNumberRegist kind 3 reads glyph 0x3b from a zero-terminated s8 list. Exclude six alignment bytes.
+0x31fb78	g_BtlNumberLabelKind4	8	1	table	game/battle/ms_1D8078.c	2	MsNumberRegist kind 4 reads glyph 0x3c from a zero-terminated s8 list. Exclude six alignment bytes.
+0x31fb80	g_BtlNumberLabelKind1	8	1	table	game/battle/ms_1D8078.c	2	MsNumberRegist kind 1 reads glyph 0x3a from a zero-terminated s8 list. Exclude six alignment bytes.
+0x31fb88	g_BtlNumberLabelKind5	5	1	table	game/battle/ms_1D8078.c	2	MsNumberRegist kind 5 reads glyph 0x3d from a zero-terminated s8 list. Exclude the three trailing zeros in this span.
+0x31ff50	g_BtlShoutStreams	64	64	table	game/battle/ms_1DF1C0.c	64	MsSoundStreamPlay checks both indices against eight and treats 0xff as absent in the u8[8][8] shout stream map.
+0x31ff90	g_BtlChrSeTable	72	38	table	game/battle/ms_1DFC50.c	66	MsChrSeGet selects this u16 table for character IDs below 8 and checks idx below 33. Exclude six alignment bytes.
+0x31ffd8	g_BtlChrSeTableOther	72	37	table	game/battle/ms_1DFC50.c	66	MsChrSeGet selects these 33 u16 entries for IDs 8 through 19 and 28 or higher. Preserve D_00320000 at offset 0x28 and exclude six alignment bytes.
+0x320020	g_BtlChrSeTableMonster	72	35	table	game/battle/ms_1DFC50.c	66	MsChrSeGet selects these 33 u16 entries for IDs 20 through 27. Preserve D_00320034 at offset 0x14 and exclude six alignment bytes.
+0x320068	g_TidusLimits	8	8	table	game/battle/ms_1E2360.c	8	MsLimitTidusLearn loops over four u16 command IDs.
+0x320070	g_TidusLimitNeeds	16	3	table	game/battle/ms_1E2360.c	16	MsLimitTidusLearn compares the use counter with four s32 thresholds including the initial zero.
+0x320080	g_ReelCommands	40	34	table	game/battle/ms_1E2360.c	34	MsGetReelResultKind returns 1 through 17 on success. MsSetReelResult subtracts one to index the u16 command table. Exclude six alignment bytes.
+0x321328	g_TOShapeBank0	3688	1531	asset	game/menu/to/to_1FA0E8.c	0	TOGetWindowLayoutBank0 uses a MenuShapeBank with 85 offsets and packed MenuShape parts.
+0x322190	g_TOShapeBank1	4784	1933	asset	game/menu/to/to_1FA0E8.c	0	TOGetWindowLayoutBank1 uses a MenuShapeBank with 110 offsets and packed MenuShape parts.
+0x323440	g_TOShapeBank2	504	189	asset	game/menu/to/to_1FA0E8.c	0	TOGetWindowLayoutBank2 uses a MenuShapeBank with 25 offsets and packed MenuShape parts.
+0x323638	g_TOScreenWidth	2	1	scalar	game/menu/to/to_1EF910.c	2	TOSetScreenWH and TOGetScreenWH access the s16 width, initially 512.
+0x32363a	g_TOScreenHeight	2	2	scalar	game/menu/to/to_1EF910.c	2	TOSetScreenWH and TOGetScreenWH access the s16 height, initially 416.
+0x32363c	g_TOAddPktEnabled	4	1	scalar	game/menu/to/to_1EF910.c	4	TOCtrlPkt reads the s32 packet enable flag, initially 1.
+0x3236e0	g_TOPowersOfTen	40	19	table	game/menu/to/to_207648.c	36	TOIntToMes and TOFuncPadMessageInputValue use nine s32 powers from 1 through 100000000. Exclude the zero word.
+0x323708	g_TOMacroFallbackText	5	3	table	game/menu/to/to_204080.c	4	TOGetChangeMacroAddress returns the fallback u8 string of three 0x3B glyphs and a terminator.
+0x3238ac	g_TOSwapEnvLanguage	4	1	scalar	game/menu/to/to_209460.c	4	TOSwapInternationalEnvInit writes the s32 language group, initially 0x12.
+0x3238c0	g_TOSwapEnvMenuLanguage	4	1	scalar	game/menu/to/to_209460.c	4	TOSwapInternationalEnvInitMenu writes the s32 menu language group, initially 0x12.
+0x324380	g_TOFontGlyphTable	1526	997	asset	game/menu/menu_20E248.c	182	TOFontGlyphSprite reads 260 four-byte glyph records before a zero area. TOAsciiToFontCodes separately indexes 91 prefix/code pairs at 0x3248c0 via the byte-1 alias. Only that map is counted.
+0x324978	g_TkMenuSceneOpLengthTable	18	14	table	game/menu/tk/tk_20EC90.c	11	MenuScene_TrackAdvance uses one u8 per opcode from TRACK_END to TRACK_FUNCTION. Exclude the unexplained pair 438 and 43 at 0x324984 and D_00324988.
+0x3249a4	g_TOBtlTwoSelectMode	7	1	scalar	game/menu/to/to_214650.c	1	Only g_TOBtlStatusWinDisp at 0x3249aa is initialized to 1. TOInitBtlWindow uses this s8 separately from zero s32 g_TOBtlTwoSelectMode and s16 D_003249A8.
+0x3257a0	g_TOMenuHelpExtArg	4	4	scalar	game/menu/to/to_2207E8.c	4	TOMenuHelpSetExtMode stores an s32 argument, initially -1.
+0x325ba8	g_TkMenuNameEntryNoCharInfoJp	8	3	table	game/menu/tk/tk_232C88.c	4	MenuNameEntry_GetCharInfo returns one U4Id4 with message 0x200d and length 8.
+0x325bb0	g_TkMenuNameEntryNoCharInfoIntl	40	19	table	game/menu/tk/tk_232C88.c	4	MenuNameEntry_GetCharInfo returns one U4Id4 with message 0x200d and length 10. A separate six-command Pt16-like list at 0x325bb8 has no proven consumer.
+0x325c04	-	28	10	table	game/menu/tk/tk_232C88.c	0	After four zero bytes, 0x325c08 repeats the terminated Pt16 sequence of MenuNameEntry_CursorTable for international text. No direct reference to this copy.
+0x325c48	-	80	72	table	game/menu/tk/tk_232C88.c	76	g_TkMenuNameEntryKeyPageTable points to 0x325c48 and 0x325c70. MenuNameEntry_KeyRowCount reads 18 u16 message IDs and a zero on each page.
+0x325c98	g_TkMenuNameEntryKeyPage2	40	36	table	game/menu/tk/tk_232C88.c	38	MenuNameEntry_KeyRowCount reads the third Japanese page of 18 u16 message IDs and a zero terminator.
+0x325cc0	g_TkMenuNameEntryKeysIntl	64	60	table	game/menu/tk/tk_232C88.c	62	MenuNameEntry_GetKeys selects 30 international u16 message IDs and a zero terminator.
+0x325d00	g_TkMenuNameEntryKeysJpEnglish	40	36	table	game/menu/tk/tk_232C88.c	38	MenuNameEntry_GetKeys selects 18 English u16 message IDs for Japanese mode and a zero terminator.
+0x326290	g_TkMenuTutoTable	112	28	table	game/menu/tk/tk_23C658.c	112	Seven TutoEntry records supply the menu, ATEL request, save group and index to tutorial control.
+0x326330	g_MenuSaveIconSysBgColors	64	4	table	game/menu/tk/tk_23CBD0.c	64	MenuSave_BuildIconSys copies McIconSys.backColors, four vectors of four 32-bit components.
+0x326370	g_MenuSaveIconSysLightDirs	48	14	table	game/menu/tk/tk_23CBD0.c	48	MenuSave_BuildIconSys copies McIconSys.lightDirs, three four-float light directions.
+0x3263a0	g_MenuSaveIconSysLightColors	48	33	table	game/menu/tk/tk_23CBD0.c	48	MenuSave_BuildIconSys copies McIconSys.lightColors, three four-float light colors.
+0x3263d0	g_MenuSaveIconSysAmbient	16	3	table	game/menu/tk/tk_23CBD0.c	16	MenuSave_BuildIconSys copies McIconSys.ambient, a four-float vector.
+0x3264a0	g_TkMenuSpriteTable	2224	1036	asset	game/menu/tk/tk_2454C0.c	0	TkMenuGetTableEntry reads a TkSpriteTable of 75 byte offsets and packed TkSprPart graphics.
+0x326d78	g_TkMenuMainCmdRowOrder	32	20	table	game/menu/tk/tk_249928.c	32	The main command builder iterates all 32 option-mask bits and uses each u8 as a destination row.
+0x326e50	g_MenuSaveProductSlps25088	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BISLPS-25088 product prefix including NUL.
+0x326e60	g_MenuSaveProductSlus20312	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BASLUS-20312 product prefix including NUL.
+0x326e70	g_MenuSaveProductSces50490	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50490 product prefix including NUL.
+0x326e80	g_MenuSaveProductSces50492	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50492 product prefix including NUL.
+0x326e90	g_MenuSaveProductSces50494	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50494 product prefix including NUL.
+0x326ea0	g_MenuSaveProductSces50493	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50493 product prefix including NUL.
+0x326eb0	g_MenuSaveProductSces50491	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BESCES-50491 product prefix including NUL.
+0x326ec0	g_MenuSaveProductSlpm65115	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the BISLPM-65115 product prefix including NUL.
+0x326ed0	g_MenuSaveProductTestKr	16	12	table	game/menu/tk/tk_23CBD0.c	13	TOMenuMakeSaveFileName copies the TESTKR-00000 product prefix including NUL.
+0x326ee0	g_MenuSaveFileSuffixFmt	16	10	table	game/menu/tk/tk_23CBD0.c	11	TOMenuMakeSaveFileName appends the terminated FF0906%02d slot format.
+0x326ef0	g_MenuSaveIconFileName	16	14	table	game/menu/tk/tk_23CBD0.c	15	MenuSave_IconName and MenuSave_PathIcon format a slot with 010906%02d.ico and a NUL.
+0x326f00	g_MenuSaveTitleFF10Sjis	16	8	table	game/menu/tk/tk_23CBD0.c	9	MenuSave_DicText copies the four full-width Shift-JIS FF10 characters and a NUL.
+0x326f10	g_MenuSaveTitleInterSjis	16	8	table	game/menu/tk/tk_23CBD0.c	9	MenuSave_DicText appends the Shift-JIS International abbreviation and a NUL.
+0x326f20	g_MenuSaveSjisDigitBase	8	2	table	game/menu/tk/tk_23CBD0.c	2	MenuSave_FormatNumberSJIS reads exactly two bytes of the full-width zero code.
+0x326f28	g_MenuSaveSjisColon	16	4	table	game/menu/tk/tk_23CBD0.c	3	MenuSave_DicText appends one Shift-JIS colon and a NUL. The duplicate at 0x326f30 is unreferenced.
+0x326f38	g_MenuSaveSjisSpaceSlash	16	4	table	game/menu/tk/tk_23CBD0.c	3	MenuSave_FormatNumberSJIS appends a terminated Shift-JIS space. The slash at 0x326f40 is a separate unreferenced string.
+0x326f48	g_MenuSaveSjisBracketOpen	8	2	table	game/menu/tk/tk_23CBD0.c	3	MenuSave_DicText appends a terminated Shift-JIS opening bracket.
+0x326f50	g_MenuSaveSjisBracketClose	8	2	table	game/menu/tk/tk_23CBD0.c	3	MenuSave_DicText appends a terminated Shift-JIS closing bracket.
+0x327018	g_SqsRpcSendBuf	4	2	scalar	game/sqs/sqs_251178.c	4	The main sceSifCallRpc call uses an int pointer to D_0069C000 as its send buffer.
+0x32701c	g_SqsStandbyRpcSendBuf	4	2	scalar	game/sqs/sqs_251178.c	4	The standby sceSifCallRpc call uses an int pointer to D_0069C800 as its send buffer.
+0x327020	g_SqsRpcRecvBuf	4	2	scalar	game/sqs/sqs_251178.c	4	The main sceSifCallRpc call receives up to 0x400 bytes through an int pointer to D_0069C400.
+0x327024	g_SqsStandbyRpcRecvBuf	4	3	scalar	game/sqs/sqs_251178.c	4	The standby sceSifCallRpc call receives 0x40 bytes through an int pointer to D_0069C840.
+0x327028	g_SqsCmdPacketBase	4	3	scalar	game/sqs/sqs_251178.c	4	SqsCmdPkt base pointer to g_SqsIopCmdSendBuf used to compute command queue length.
+0x32702c	g_SqsCmdPacketCursor	4	3	scalar	game/sqs/sqs_251178.c	4	SqsCmdPkt cursor starts at g_SqsIopCmdSendBuf and resets to the base after a send.
+0x327030	g_SqsAdpcmCoeffTable	40	16	table	game/sqs/sqs_251178.c	40	SqsAdpcmArrange selects five SqsAdpcmCoeff predictor pairs by the upper nibble of each block.
+0x327080	g_BtlFatIndexFileName	48	41	table	game/sqs/read_debug.c	42	Writable battle cdrom.mdg path including NUL. The debug loader changes its language bytes before pc_ReadWholeFile.
+0x3270b0	g_BtlGroupOffsetsFileName	48	41	table	game/sqs/read_debug.c	42	Writable battle cdrom.fid path including NUL. The debug loader changes its language bytes before pc_ReadWholeFile.
+0x3270e0	g_BtlFileNamesFileName	48	41	table	game/sqs/read_debug.c	42	Writable battle cdrom.fnd path including NUL passed to pc_ReadWholeFileDebugMem.
+0x327110	g_CdIdxFatFileName	40	38	table	game/sqs/read_debug.c	39	Writable cdidx cdrom.mdg path including NUL used by pc_ReadWholeFile for the FAT.
+0x327138	g_CdIdxGroupOffsetsFileName	40	38	table	game/sqs/read_debug.c	39	Writable cdidx cdrom.fid path including NUL used by pc_ReadWholeFile for group offsets.
+0x327160	g_CdIdxSizeTblFileName	48	40	table	game/sqs/read_debug.c	41	Writable cdidx sizetbl.bin path including NUL patched at CDIDX_LANG_OFFSET before pc_ReadWholeFile.
+0x327190	g_CdIdxModuleSizeFileName	44	43	table	game/sqs/read_debug.c	44	Writable cdidx modulesize.bin path including NUL patched at CDIDX_LANG_OFFSET before pc_ReadWholeFile.
+0x327790	g_AbmapPlayerLightColors	112	55	table	game/abm/ei_260A70.c	112	ABM_QUAD copies the current player's four-float light vector. Seven aligned vectors match the player count.
+0x327800	g_AbmapPlayerCursorRingColors	32	28	table	game/abm/abm_25AEB0.c	28	abmap_draw_cursor_ring indexes seven packed u32 player colors and replaces alpha. Exclude the zero word.
+0x3278b0	g_AbmapNodeMarkerLitColors	32	27	table	game/abm/abm_25AEB0.c	28	AbmapDrawNodeHalos scales packed u32 lit colors for j below 7.
+0x3278d0	g_AbmapNodeMarkerUnlitColors	32	28	table	game/abm/abm_25AEB0.c	28	AbmapDrawNodeHalos selects packed u32 unlit colors for j below 7.
+0x3278f0	g_AbmapChrRingColorTable	32	31	table	game/abm/abm_25AEB0.c	32	abmap_draw_chr_rings_and_labels advances a u32 color pointer eight times, including the cursor.
+0x327920	g_AbmapKindSizeIndexTable	8	7	table	game/abm/ei_258140.c	8	AbmapSetKindSizes passes eight u8 texture indices to op_oef2_a_get.
+0x327958	g_AbmapPlyTagTextOffsetYLower	24	3	asset	game/abm/ei_258140.c	0	The s32 label offset is zero. Only the particle resource prefix at 0x32796c is nonzero, with 0x108d quadwords starting at 0x327970.
+0x327970	g_AbmapPppHeapCfg	16	7	asset	game/abm/ei_258140.c	0	abmap_init_ppp passes a packed HeapCfg to _pppInitData. Its four relative offsets continue into the next span.
+0x327980	g_AbmapPppPartTable	67808	23010	asset	game/abm/abmap_256098.c	0	HeapCfg.parts at +0x10 points inside the particle file used by abmap_start_effect_part. The cursor model prefix at 0x33825c follows it.
+0x338260	g_AbmapCursorRingModel	1904	1306	asset	game/abm/abm_25AEB0.c	0	abmap_draw_cursor_ring uses packed OmdH model data with a 0x76-quadword prefix immediately before the model.
+0x3389d0	g_AbmapChrRingModel	3088	1920	asset	game/abm/abm_25AEB0.c	0	abmap_draw_chr_rings_and_labels passes the packed character ring model to op1_md_draw.
+0x3395e0	g_AbmapNodeHaloModel	3600	2624	asset	game/abm/abm_25AEB0.c	0	AbmapDrawNodeHalos draws an OmdH model. Another model header starts at 0x33a070 after a 0x37-quadword prefix.
+0x33a3f0	g_AbmapNodeMarkerModel	1200	519	asset	game/abm/abm_25AEB0.c	0	AbmapDrawNodeHalos draws the marker model. Nine shape records from 0x33a4b0 are referenced by the map and grid texture tables.
+0x33a8a0	g_AbmapGridShapeData	1296	711	asset	game/abm/abm_25AEB0.c	0	Packed grid shape data contains two resources at 0x33a8a0 and 0x33a910 with 6 and 73 quadwords respectively.
+0x33adb0	g_AbmapWindowFrameTopLeftShape	112	35	asset	game/abm/abmap_256098.c	0	abmap_draw_window_frame draws the top-left shape with abmap_draw_shape.
+0x33ae20	g_AbmapWindowFrameTopMidShape	112	34	asset	game/abm/abmap_256098.c	0	abmap_draw_window_frame draws the top center shape with abmap_draw_shape.
+0x33ae90	g_AbmapWindowFrameTopRightShape	112	36	asset	game/abm/abmap_256098.c	0	abmap_draw_window_frame draws the top-right shape with abmap_draw_shape.
+0x33af00	g_AbmapWindowFrameLeftShape	112	36	asset	game/abm/abmap_256098.c	0	abmap_draw_window_frame draws the left edge shape with abmap_draw_shape.
+0x33af70	g_AbmapWindowFrameRightShape	112	37	asset	game/abm/abmap_256098.c	0	abmap_draw_window_frame draws the right edge shape with abmap_draw_shape.
+0x33afe0	g_AbmapWindowFrameBottomLeftShape	112	36	asset	game/abm/abmap_256098.c	0	abmap_draw_window_frame draws the bottom-left shape with abmap_draw_shape.
+0x33b050	g_AbmapChrPanelShapePrimary	896	598	asset	game/abm/abm_25AEB0.c	0	AbmapDrawChrPanel draws the primary panel with abmap_draw_shape.
+0x33b3d0	g_AbmapChrPanelShapeSecondary	896	609	asset	game/abm/abm_25AEB0.c	0	AbmapDrawChrPanel draws the secondary panel with abmap_draw_shape.
+0x33b750	g_AbmapWindowFrameBottomMidShape	112	35	asset	game/abm/abmap_256098.c	0	abmap_draw_window_frame draws the bottom center shape with abmap_draw_shape.
+0x33b7c0	g_AbmapWindowFrameBottomRightShape	112	37	asset	game/abm/abmap_256098.c	0	abmap_draw_window_frame draws the bottom-right shape with abmap_draw_shape.
+0x33b830	g_AbmapNodeHighlightShapeLarge	112	49	asset	game/abm/ei_258140.c	0	AbmapSetupKindShapes reads a large highlight ShapeAnimation.
+0x33b8a0	g_AbmapNodeHighlightShapeMedium	112	50	asset	game/abm/ei_258140.c	0	AbmapSetupKindShapes reads a medium highlight ShapeAnimation.
+0x33b910	g_AbmapNodeHighlightShapeSmall	4368	1867	asset	game/abm/ei_258140.c	0	Small highlight and 38 ShapeAnimation records selected through the two icon tables. Ends with the board model prefix at 0x33ca1c.
+0x355618	-	24	3	asset	game/abm/abm_25AEB0.c	0	Only the alternate OmdH board's 0x500018c0 resource prefix at 0x35562c is nonzero. Its size matches the first board prefix at 0x33ca1c.
+0x36e688	g_NkzAuronLimitTimeTable	16	8	table	game/abm/ei_260A70.c	16	NkzGetAuronLimitTime returns four indexed float durations.
+0x36e698	g_NkzAuronLimitButtonDataTable	128	36	table	game/abm/ei_260A70.c	128	NkzGetAuronLimitButtonData indexes four 32-byte rows. The battle window reads u16 pad masks up to 0xffff in each fixed-stride row.
+0x36e718	g_NkzTidusLimitTimeTable	16	7	table	game/abm/ei_260A70.c	16	NkzGetTidusLimitTime returns four indexed float durations.
+0x36e728	g_AbmapStartPositionType0	16	10	table	game/abm/ei_260A70.c	14	AbmapBuildInitialSave copies seven u16 starting positions for grid 0.
+0x36e738	g_AbmapStartPositionType1	16	10	table	game/abm/ei_260A70.c	14	AbmapBuildInitialSave copies seven u16 starting positions for grid 1.
+0x36e748	g_AbmapStartPositionType2	80	38	table	game/abm/ei_260A70.c	50	AbmapBuildInitialSave copies seven u16 grid 2 positions. Seven additional u16 lists for grid 0 start at 0x36e758 and occupy 36 bytes including 0xffff terminators.
+0x36e7b4	-	68	31	table	game/abm/ei_260A70.c	36	Seven grid 1 activation lists at 0x36e7b8 through 0x36e7f0. AbmapBuildInitialSave stops at each 0xffff, excluding alignment.
+0x36e814	-	68	24	table	game/abm/ei_260A70.c	36	Seven grid 2 activation lists at 0x36e818 through 0x36e850. AbmapBuildInitialSave stops at each 0xffff, excluding alignment.
+0x36e878	g_TkLegendAbilitySetsChr0	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 0 selects one of two rows of four u16 ability IDs.
+0x36e888	g_TkLegendAbilitySetsChr1	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 1 selects one of two rows of four u16 ability IDs.
+0x36e898	g_TkLegendAbilitySetsChr3	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 3 selects one of two rows of four u16 ability IDs.
+0x36e8a8	g_TkLegendAbilitySetsChr4	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 4 selects one of two rows of four u16 ability IDs.
+0x36e8b8	g_TkLegendAbilitySetsChr5	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 5 selects one of two rows of four u16 ability IDs.
+0x36e8c8	g_TkLegendAbilitySetsChr6	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 6 selects one of two rows of four u16 ability IDs.
+0x36e8d8	g_TkLegendAbilitySetsChr2	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 2 selects one of two rows of four u16 ability IDs.
+0x36e8e8	g_TkLegendAbilitySetsChr7	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 7 selects one of two rows of four u16 ability IDs.
+0x36e8f8	g_TkLegendAbilitySetsChr8	16	12	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 8 selects one of two rows of four u16 ability IDs.
+0x36e908	g_TkLegendAbilitySetsChr9	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 9 selects one of two rows of four u16 ability IDs.
+0x36e918	g_TkLegendAbilitySetsChr10	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 10 selects one of two rows of four u16 ability IDs.
+0x36e928	g_TkLegendAbilitySetsChr11	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 11 selects one of two rows of four u16 ability IDs.
+0x36e938	g_TkLegendAbilitySetsChr12	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 12 selects one of two rows of four u16 ability IDs.
+0x36e948	g_TkLegendAbilitySetsChr14	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 14 selects one of two rows of four u16 ability IDs.
+0x36e958	g_TkLegendAbilitySetsChr13	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 13 selects one of two rows of four u16 ability IDs.
+0x36e968	g_TkLegendAbilitySetsChr15	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 15 selects one of two rows of four u16 ability IDs.
+0x36e978	g_TkLegendAbilitySetsChr16	16	14	table	game/menu/tk/tk_227C88.c	16	TkSetLegendAbility case 16 selects one of two rows of four u16 ability IDs.
+0x36e988	g_TkLegendAbilitySetsChr17	1896	485	table	game/menu/tk/tk_227C88.c	1888	TkSetLegendAbility case 17 owns 16 bytes. In game/atel/atel_12F740.c, func_00134EB0 and func_00134EE0 index separate int arrays at 0x36e998 and 0x36f0e0. The repeated three-word layout gives 155 and 1 groups, excluding alignment.
+0x36f0f0	g_TkMenuItemSortOrder	232	225	table	game/menu/tk/tk_24B828.c	226	MenuItem_SortInventory consumes 112 u16 inventory IDs and a 0xffff terminator.
+0x36f1d8	g_TkMn2OverDriveTypeOrder	24	19	table	game/menu/tk/tk_224930.c	20	TkMn2BuildItemList reads 20 u8 indices for TK_LIST_OVERDRIVE_MODE.
+0x372fb0	-	68	18	unknown	-	0	Bytes after the last T6_PrOps resemble primitive strides and axis indices. No consumer proves the layout.
+0x373010	g_KeThGifTagTable	48	13	table	game/particle/ke_2803C0.c	48	Strip builder indexes three KeQw GIF tags for setup, body and start.
+0x373040	g_KeThGifEndTag	16	3	table	game/particle/ke_2803C0.c	16	One GIF tag copied into the strip terminator.
+0x373060	g_KeMdlClutSteps	32	32	table	game/particle/ke_2803C0.c	32	CLUT upload copies both ParticleClutSteps quadwords before walking the palette.
+0x373080	g_KeMdlClutBlockOfs	32	31	table	game/particle/ke_2803C0.c	32	CLUT write index masks by PARTICLE_CLUT_BLOCK - 1.
+0x3730a0	g_KeMatTranslateRowIdentity	64	14	table	game/particle/eiProg/ppp_28B480.c	16	Matrix translation copies one identity row. Three adjacent vectors have no established owner.
+0x3730f8	g_OpUserNameYonishi	32	7	table	game/op/op_2931B0.c	32	ops_init_work compares Sg_GetUserName with the terminated int spelling of the name.
+0x373554	g_OpEtEffLastKey	12	4	scalar	game/op/op_2967E8.c	4	Effect key comparison uses one signed int sentinel before unrelated zero space.
+0x373568	g_OpMapIndexCheckList	72	25	table	game/op/op_2967E8.c	72	The map scan uses 18 int IDs including repeats.
+0x3735b0	g_OpuVRevOffsetTable	208	54	table	game/op/opu/opu_29DC40.c	204	opu_v_rev vector offsets precede the two named 6 by 4 s32 operand scale arrays at 3735c0 and 373620.
+0x373680	g_OpuTcLoadSlotMaskTable	4	4	table	game/op/op_2A2220.c	4	Texture load tests a byte mask for each slot count.
+0x373688	g_OpuVEnBoneAxisOrderTable	24	12	table	game/op/opu/opu_2A43D8.c	24	Bone operands select six permutations at a four-byte stride.
+0x3736a0	g_OpuMotionIdTable	32	5	table	game/op/opu/opu_2A43D8.c	24	MsEffectEndMotion uses the motion index lookup. Six initialized entries precede trailing zeros.
+0x37370c	-	20	6	unknown	-	0	After the draw callbacks D_00373710 contains paired halfwords. No identified consumer bounds this list.
+0x373720	g_OppAnimChannelOffsetTable	8	4	table	game/op/opp_2AE5F0.c	8	Animation channel indices select four s16 byte offsets.
+0x3f3900	g_OpTexSizeTable	64	16	table	game/op/op_2CEFF0.c	64	TEX0 width and height are four-bit exponents indexing 16 u32 sizes.
+0x4f4120	g_OpAxisYVec	16	4	table	game/op/op_2B4FF8.c	16	Y axis passed as four floats during camera matrix setup.
+0x4f4130	g_OpAxisZVec	224	29	table	game/op/op_2B4FF8.c	48	Z axis followed by eight primitive sizes for op_2B6B50.c at 4f4140. Other vectors and counts have no confirmed bounds.
+0x4f4210	g_OpMdEtcLightColors	64	14	table	game/op/op_2B6B50.c	64	opu_md_etc_draw binds four Vec4 light colors to the model request.
+0x4f4250	g_OpMdEtcLightMarkerColors	180	33	table	game/op/op_2B6B50.c	64	opu_md_etc_draw reads four marker RGBA quadwords. Subsequent identity matrix and vectors are separate.
+0x4f4310	g_OpMdEtcLightVec0	20	6	table	game/op/op_2B6B50.c	16	First light direction is four floats. An unlabelled float follows.
+0x4f4324	g_OpMdEtcLightAngle1	12	2	scalar	game/op/op_2B6B50.c	4	opu_md_etc_draw updates the second light angle as float.
+0x4f4330	g_OpMdEtcLightVec1	20	5	table	game/op/op_2B6B50.c	16	Second light direction is four floats. An unlabelled float follows.
+0x4f4344	g_OpMdEtcLightAngle2	12	1	scalar	game/op/op_2B6B50.c	4	Third light angle, same float access.
+0x4f4350	g_OpMdEtcLightVec2	20	6	table	game/op/op_2B6B50.c	16	Third light direction is four floats. An unlabelled float follows.
+0x4f4364	g_OpMdEtcLightAngle3	12	2	scalar	game/op/op_2B6B50.c	4	Fourth light angle, same float access.
+0x4f4370	g_OpMdEtcLightVec3	16	4	table	game/op/op_2B6B50.c	16	Fourth light direction read by opu_md_etc_draw.
+0x4f4380	g_Op1MdDrawSavedRa	32	6	unknown	game/op/op_2B6B50.c	0	The saved return word is zero. Nonzero words belong to an adjacent VIF header at 4f4390 without a confirmed label.
+0x4f43a0	g_OpClipBounds	560	160	table	game/op/op_2B6B50.c	0	ModelClipData has a typed VIF header and vectors but its 464-byte packetData tail lacks proven field boundaries.
+0x4f45d0	g_OpPsmBlockSizeTable	48	9	table	game/op/op_2CEFF0.c	48	Texture upload computes GS block extent by indexing this byte factor by PSM.
+0x4f4600	g_OpTim2PsmTable	16	4	table	game/op/op_2CEFF0.c	6	TIM2 image and CLUT type codes map six formats to GS PSM values.
+0x4f4610	eff_sin_t	16400	16338	generated	game/op/opf_2B0FC0.c	16384	Effect angles index 4096 floats modulo one turn. Exclude the following 16-byte packet header.
+0x518d30	-	16	3	asset	game/op/op_2CEFF0.c	0	Qword preceding the second OEF2 texture package matches the packet header before the first package.
+0x54b780	g_OpuDebugCamPos	16	2	table	game/op/opu/opu_29A8A8.c	16	Debug orbit updates XYZ. Homogeneous fourth component is 1.
+0x54b790	g_OpuDebugCamDir	16	2	table	game/op/opu/opu_29A8A8.c	16	Debug direction comes from target minus position, with a fourth float like the other camera vectors.
+0x54b7a0	g_OpuLocalEtcUpVec	32	6	table	game/op/opu/opu_2A43D8.c	16	Up vector supplied to sceVu0CameraMatrix. A second unlabelled vector follows.
+0x54b7c0	g_OpuDebugCamTarget	16	4	table	game/op/opu/opu_29A8A8.c	16	Operator can pan the debug target in XYZ. Fourth component is 1.
+0x54b7d0	g_OpuDebugCamDist	4	2	scalar	game/op/opu/opu_29A8A8.c	4	Single orbit distance multiplied by sine and cosine.
+0x54b7d4	g_OpuDebugCamHeight	4	2	scalar	game/op/opu/opu_29A8A8.c	4	Height assigned to position Y.
+0x54b7d8	g_OpuDebugCamAngle	8	1	scalar	game/op/opu/opu_29A8A8.c	4	Orbit angle incremented by pad input as s32.
+0x561f10	g_TkPadButtonBitTable	16	8	table	game/tk/tk_2D25C8.c	9	Button remapping loop stops on a signed -1 after eight bit indices.
+0x561f20	g_PadRepeatMasks	8	5	table	game/tk/tk_2D25C8.c	8	Pad repeat logic indexes four u16 masks.
+0x561f28	g_MathSinQuarterTable	16384	16311	generated	game/tk/tk_2D41A8.c	16384	Folded fixed-point angles index 8192 unsigned halfwords in the first quadrant.
+0x565f28	g_SndDefaultCommonWaveList	40	29	table	game/snd/snd_2D7C20.c	32	SndSortCommonWave and SndSetWaveData use 16 s16 IDs when passed a null list.
+0x565f50	g_TkDeci2Packet	376	77	unknown	game/snd/snd_2D8780.c	0	TkSendDeci2String uses 268 zero bytes. Twenty unrelated pointers start at 566060, then two IOP argument strings at 5660b0 and 5660b8.
+0x5660c8	g_TkIopModListPrimary	192	70	table	game/tk/tk_2D9188.c	192	TkSg_IOPInit scans 12 primary IopModEntry records with name and argument pointers.
+0x566188	g_TkIopModListSecondary	96	28	table	game/tk/tk_2D9188.c	96	TkSg_IOPInit selects the shorter six-entry module list.
+0x5661f1	g_TkIopRebootFlag	1	1	scalar	game/tk/tk_2D9188.c	1	TkSg_IOPInit checks the signed byte before reboot.
+0x5661f5	g_TkIopCdMediaFlag	27	16	asset	sdk/libgraph/libgraph.c	0	The CD flag itself is zero. A PsIIlibgraph2300 signature starts at 566200.
+0x566210	g_SceGsGParam	16	4	table	sdk/libgraph/libgraph.c	16	sceGsGetGParam returns the GsGParam union with two packed u64 words.
+0x566220	g_SceGsResetPathVif1Packet	32	9	table	sdk/libgraph/libgraph.c	32	sceGsResetPath writes two VIF1 FIFO quadwords.
+0x566240	g_SceGsStoreImagePath3Unmask	16	1	table	sdk/libgraph/libgraph.c	16	GS store-image path unmasks PATH3 with one quadword.
+0x566250	g_SceDmaChannelTable	40	20	table	sdk/libgraph/libgraph.c	40	Ten fixed MMIO register bases selected by DMA channel ID.
+0x566278	g_SceDmaDebugLevel	24	16	asset	sdk/libgraph/libgraph.c	0	Zero debug level precedes the PsIIlibdma 2300 library signature at 566280.
+0x566290	g_SceDmaChannelEnableTable	40	7	table	sdk/libgraph/libgraph.c	40	DMA channel availability lookup contains ten int flags.
+0x5662b8	g_SceDmaStsTable	16	3	table	sdk/libgraph/libgraph.c	10	sceDmaPutEnv translates source channel IDs into D_CTRL.STS.
+0x5662c8	g_SceDmaStdTable	16	3	table	sdk/libgraph/libgraph.c	10	sceDmaPutEnv translates destination channel IDs into D_CTRL.STD.
+0x5662d8	g_SceDmaMfdTable	16	2	table	sdk/libgraph/libgraph.c	10	sceDmaPutEnv translates FIFO channel IDs into D_CTRL.MFD.
+0x5662e8	g_SceDmaEnv	40	16	table	game/platform/ffx_2DCE38.c	16	After the zero DMA environment g_Vu0SinCoeffs at 566300 supplies four float polynomial coefficients.
+0x566310	g_Vif0ResetPacket	48	22	table	game/platform/ffx_2DCE38.c	32	VIF0 reset writes two quadwords. The last 16 bytes are the libpad signature.
+0x566344	g_ScePadDebugFlag	4	1	scalar	sdk/libpad/libpad.c	4	Debug output checks one int flag.
+0x566348	g_ScePadStateStrTable	32	23	table	sdk/libpad/libpad.c	32	Pad state lookup uses eight named string pointers, including repeated entries.
+0x566368	g_ScePadReqStrTable	32	25	table	sdk/libpad/libpad.c	16	Request status uses four pointers including null. Next 16 bytes are the libmc signature.
+0x56638c	g_SceMcSema	68	20	scalar	sdk/libmc/libmc.c	4	Client semaphore starts invalid. Space before libcdvd signature at 5663c0 includes other zero state.
+0x5663e0	g_SceCdCallbackSema	4	4	scalar	sdk/libcdvd/libcdvd.c	4	CD callback semaphore invalid until creation.
+0x5663e8	g_SceCdNCmdSema	4	4	scalar	sdk/libcdvd/libcdvd.c	4	N-command semaphore starts invalid.
+0x5663ec	g_SceCdSCmdSema	4	4	scalar	sdk/libcdvd/libcdvd.c	4	S-command semaphore starts invalid.
+0x5663f8	g_SceCdNCmdBindState	4	4	scalar	sdk/libcdvd/libcdvd.c	4	N-command RPC bind sentinel.
+0x5663fc	g_SceCdPowerOffHandlerState	4	4	scalar	sdk/libcdvd/libcdvd.c	4	Power-off handler installation state sentinel.
+0x566400	g_SceCdSearchBindState	4	4	scalar	sdk/libcdvd/libcdvd.c	4	Search RPC bind sentinel.
+0x566404	g_SceCdDiskReadyBindState	4	4	scalar	sdk/libcdvd/libcdvd.c	4	Disk-ready RPC bind sentinel.
+0x566408	g_SceCdSCmdBindState	4	4	scalar	sdk/libcdvd/libcdvd.c	4	S-command RPC bind sentinel.
+0x56640c	g_SceCdInitBindState	4	4	scalar	sdk/libcdvd/libcdvd.c	4	Initialization RPC bind sentinel.
+0x567e08	g_SceCdSCmdClient	56	16	asset	sdk/libipu/libipu_2E2220.c	0	The S-command client is zero. PsIIlibipu signature at 567e30 accounts for the nonzero bytes.
+0x567e40	g_IpuIntraQuantMatrix	80	80	table	sdk/libipu/libipu_2E2220.c	80	IPU loads four intra matrix quadwords and repeats the fifth for non-intra.
+0x567e90	g_IpuVqClut	32	28	table	sdk/libipu/libipu_2E2220.c	32	Two VQ color lookup quadwords written to IPU input FIFO.
+0x567eb0	g_TkLang	3	2	scalar	game/platform/ffx_2D9730.c	2	Separate byte setters for TkLang and FFXVideoMode, followed by zero TkTGSFlag.
+0x567eb4	g_CrtFuncListCursor	4	3	scalar	sdk/libgcc/libgcc2.c	4	Constructor and destructor traversal cursor initially points to D_0057CBBC.
+0x568620	-	12	12	asset	sdk/libkernl/libkernl_2FBBE8.c	0	First 12 bytes of the PsIIlibkernl SDK signature.
+0x56862c	g_SifRpcVersionString	4	4	asset	sdk/libkernl/libkernl_2FBBE8.c	0	The RPC version label covers the final four ASCII digits of the same signature.
+0x568634	g_SbrkCurrentPtr	4	3	scalar	sdk/libkernl/tty.c	4	sbrk cursor advances from the image end symbol, with a recorded relocation.
+0x568638	g_KernelPatchCodeBlob	1856	1347	asset	sdk/libkernl/tty_2F9090.c	0	InitAlarm copies 0x740 bytes of machine code to its fixed kernel destination.
+0x568d78	g_KernelPatchCodeSmall	40	15	asset	sdk/libkernl/tty_2F9090.c	0	InitAlarm copies another 0x28 bytes of kernel code separately.
+0x568da0	g_KernelPatchTable	64	15	table	sdk/libkernl/tty_2F9090.c	64	InitAlarm uses eight KernelPatch records. First value is kCopy, second is the fixed destination.
+0x568de8	g_SceTtyPutcharFunc	4	3	scalar	sdk/libkernl/tty_2F9318.c	4	TTY output starts with serialPutchar as the callback.
+0x568df8	g_SceFsSemaSlots	128	128	table	sdk/libkernl/libkernl_2FBBE8.c	128	File I/O uses FIO_SLOT_COUNT signed slot IDs initially invalid.
+0x568e7c	g_SceFsSema	4	4	scalar	sdk/libkernl/libkernl_2FBBE8.c	4	Main file I/O semaphore starts invalid.
+0x568e80	g_SceFsIobSema	4	4	scalar	sdk/libkernl/libkernl_2FBBE8.c	4	IO buffer semaphore starts invalid.
+0x568e84	g_SceFsSemaSlotsSema	4	4	scalar	sdk/libkernl/libkernl_2FBBE8.c	4	Slot semaphore starts invalid.
+0x568e88	g_SceFsVersionString	4	3	scalar	sdk/libkernl/libkernl_2FBBE8.c	4	File service version string pointer is a relocation to D_00578D58.
+0x568e8c	g_SceLoadFileBindState	4	4	scalar	sdk/libkernl/libkernl_2FF270.c	4	Load-file bind state starts invalid.
+0x568e90	g_SceLoadFileVersionString	12	3	scalar	sdk/libkernl/libkernl_2FF270.c	4	Load-file version string pointer is a relocation to D_00578D60 before two zero words.
