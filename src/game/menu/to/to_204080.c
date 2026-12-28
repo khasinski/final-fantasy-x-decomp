@@ -1841,3 +1841,9 @@ int TOGetMessageInputCursor(int id)
     }
     return -1;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* TOGetChangeMacroAddress returns this terminated text when the macro
+ * has no value. */
+u8 g_TOMacroFallbackText[] PAL_DATA("macro_fallback") = { 0x3b, 0x3b, 0x3b, 0 };
+#endif

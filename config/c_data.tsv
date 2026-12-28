@@ -94,6 +94,7 @@ game/menu/to/to_1EF910	.data.screen_h	0x32363a	0x2
 game/menu/to/to_1EF910	.data.packet_enable	0x32363c	0x4
 game/menu/to/to_2021E8	.data.messages	0x323648	0x90
 game/menu/to/to_207648	.data.decimal_weights	0x3236e0	0x24
+game/menu/to/to_204080	.data.macro_fallback	0x323708	0x4
 game/menu/to/to_208448	.data.windows	0x323710	0x138
 game/menu/to/to_209460	.data.message_frame	0x323848	0x60
 game/menu/tk/tk_20EC90	.data.track_lengths	0x324978	0xb
