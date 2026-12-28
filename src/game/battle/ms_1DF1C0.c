@@ -349,3 +349,18 @@ void MsMusicReadStart(int a)
     SndMusicClear(h);
     SndMusicRead(a);
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsSoundStreamPlay indexes the shout by character and voice slot.
+ * A missing stream has ID 0xff. */
+u8 g_BtlShoutStreams[8][8] PAL_DATA("btl_shout_streams") = {
+    {  1,  2,    3,    4,    5,    6,    7, 0xff },
+    {  8,  9, 0xff, 0xff, 0xff,   10,   11, 0xff },
+    { 12, 13,   14,   15,   16,   17,   18, 0xff },
+    { 19, 20, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff },
+    { 21, 22,   23,   24,   25,   26,   27, 0xff },
+    { 28, 29,   30,   31,   32,   33,   34, 0xff },
+    { 35, 36,   37,   38,   39,   40,   41,   42 },
+    { 43, 44, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff },
+};
+#endif
