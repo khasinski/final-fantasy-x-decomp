@@ -871,7 +871,7 @@
       "start": "0x2d8410",
       "size": "0x19e8"
     },
-    "game/snd/snd_2D6808": {
+    "game/snd/snd_foot": {
       "start": "0x2daa50",
       "size": "0x884",
       "jump_tables": [
@@ -882,15 +882,15 @@
         "0x560b40"
       ]
     },
-    "game/snd/snd_2D7C20": {
+    "game/snd/snd_load": {
       "start": "0x2dbe60",
       "size": "0x5c4"
     },
-    "game/snd/snd_2D81E8": {
+    "game/snd/snd_music": {
       "start": "0x2dc428",
       "size": "0x598"
     },
-    "game/snd/snd_2D8780": {
+    "game/snd/snd_status": {
       "start": "0x2dc9c0",
       "size": "0x244"
     },
@@ -2022,7 +2022,7 @@
         "0x55e400"
       ]
     },
-    "game/snd/snd_2D7090": {
+    "game/snd/snd_stream": {
       "start": "0x2db2d8",
       "size": "0xb88"
     },
@@ -8128,162 +8128,162 @@
       "size": "0x50"
     },
     "SndCalcVoiceWait": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9e08",
       "size": "0xcc"
     },
     "TkSndClearKickFlag": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9f50",
       "size": "0xc"
     },
     "SndSeqIopCommandSendMain": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9f90",
       "size": "0x8c"
     },
     "SndSqsIopFrame": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da020",
       "size": "0x58"
     },
     "SndSyncStandby": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da0f0",
       "size": "0x70"
     },
     "SndSetStraightStreamDigitalMode": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da1a0",
       "size": "0x40"
     },
     "SndSetSoundMode": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da1e0",
       "size": "0x4c"
     },
     "SndGetSoundMode": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da230",
       "size": "0xc"
     },
     "SndSetSoundType": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da240",
       "size": "0x24"
     },
     "SndGetSoundType": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da268",
       "size": "0xc"
     },
     "SndClearMusicClearQue": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da288",
       "size": "0x3c"
     },
     "SndExecMusicClearQue": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da338",
       "size": "0x170"
     },
     "SndCancelMusicClear": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da4a8",
       "size": "0xc"
     },
     "SndInitNowPlayMusic": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da4c8",
       "size": "0x34"
     },
     "SndClearNowPlayMusic": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da500",
       "size": "0x30"
     },
     "SndGetNowPlayMusic": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da530",
       "size": "0xc"
     },
     "SndRegistNowPlayMusic": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da540",
       "size": "0x58"
     },
     "SndEventSetPcToActorFoot": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da5d8",
       "size": "0x24"
     },
     "SndSetCycleMode": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da620",
       "size": "0x8"
     },
     "SsInitIopSound": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da628",
       "size": "0xc0"
     },
     "SndReportStandbyStatus": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da728",
       "size": "0x44"
     },
     "SndStatusUpdate": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da770",
       "size": "0xa8"
     },
     "TkSndUpdateMain": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da818",
       "size": "0x60"
     },
     "TkSndUpdate": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da878",
       "size": "0x20"
     },
     "TkSndUpdate2": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da898",
       "size": "0x38"
     },
     "TkSndUpdateIfSyncVChanged": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da8d0",
       "size": "0x50"
     },
     "TkSndIsRead": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da920",
       "size": "0x54"
     },
     "SndIsReadStatus": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da978",
       "size": "0x34"
     },
     "SndIsReadStatus_thunk": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da9b0",
       "size": "0x1c"
     },
     "TkSndIsRead_thunk": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da9d0",
       "size": "0x1c"
     },
     "TkSndReportStatus": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da9f0",
       "size": "0x10"
     },
     "TkSndIsStandbyVoice": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2daa30",
       "size": "0x10"
     },
@@ -8788,57 +8788,57 @@
       "size": "0x8"
     },
     "SndToUpper": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9f18",
       "size": "0x38"
     },
     "SndSepLock": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9f80",
       "size": "0x10"
     },
     "SndSqsShoutStreamingPlayState": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da078",
       "size": "0x38"
     },
     "SndSqsVagStreamingPlayState": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da168",
       "size": "0x38"
     },
     "SndClearMusicMute": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da278",
       "size": "0xc"
     },
     "SndEventClearPcToActorFoot": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da598",
       "size": "0x3c"
     },
     "SsSetProjectBase": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da600",
       "size": "0x1c"
     },
     "SndEventSetSoundEvent": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da6f8",
       "size": "0xc"
     },
     "SndIsReadShoutVoiceStatus": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da718",
       "size": "0xc"
     },
     "TkSndIsReadVoice": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2daa00",
       "size": "0x10"
     },
     "TkSndSetStandbyVoice": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2daa40",
       "size": "0xc"
     },
@@ -8853,7 +8853,7 @@
       "size": "0x1c"
     },
     "SndEventSetFoot3dCtrlp": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da6e8",
       "size": "0xc"
     },
@@ -9123,57 +9123,57 @@
       "size": "0x8"
     },
     "SndGetStreamFileNameTimed": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9ed8",
       "size": "0x30"
     },
     "SndGetCurStreamFileName": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9f08",
       "size": "0xc"
     },
     "TkSndGetKickFlag": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9f60",
       "size": "0xc"
     },
     "TkSndGetLastKickId": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9f70",
       "size": "0xc"
     },
     "func_002D5F18": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da160",
       "size": "0x8"
     },
     "SndPushMusicClearQue": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da2c8",
       "size": "0x30"
     },
     "SndPushSepClearQue": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da2f8",
       "size": "0x3c"
     },
     "SndCancelSepClear": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da4b8",
       "size": "0xc"
     },
     "SndIsReadVagVoiceStatus": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da708",
       "size": "0xc"
     },
     "TkSndIsReadShoutVoice": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2daa10",
       "size": "0x10"
     },
     "TkSndIsReadVagVoice": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2daa20",
       "size": "0x10"
     },
@@ -9193,7 +9193,7 @@
       "size": "0x3c"
     },
     "SndMusicPlayStatus": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da0b0",
       "size": "0x1c"
     },
@@ -9848,12 +9848,12 @@
       "size": "0x18"
     },
     "SndGetStreamDVDSectorCount": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2d9df8",
       "size": "0xc"
     },
     "SndSqsSePlayStatus": {
-      "unit": "game/snd/snd_2D5B90",
+      "unit": "game/snd/snd_main",
       "start": "0x2da0d0",
       "size": "0x1c"
     },

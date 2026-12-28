@@ -363,12 +363,12 @@ SECTIONS
         build/src/game/tk/tk_2D25C8.c.o(.text)
         build/src/game/tk/tk_2D3D68.c.o(.text)
         build/src/game/tk/tk_2D41A8.c.o(.text)
-        build/src/game/snd/snd_2D5B90.c.o(.text)
-        build/src/game/snd/snd_2D6808.c.o(.text)
-        build/src/game/snd/snd_2D7090.c.o(.text)
-        build/src/game/snd/snd_2D7C20.c.o(.text)
-        build/src/game/snd/snd_2D81E8.c.o(.text)
-        build/src/game/snd/snd_2D8780.c.o(.text)
+        build/src/game/snd/snd_main.c.o(.text)
+        build/src/game/snd/snd_foot.c.o(.text)
+        build/src/game/snd/snd_stream.c.o(.text)
+        build/src/game/snd/snd_load.c.o(.text)
+        build/src/game/snd/snd_music.c.o(.text)
+        build/src/game/snd/snd_status.c.o(.text)
         build/src/game/tk/tk_2D89C8.c.o(.text)
         build/src/game/tk/tk_2D9188.c.o(.text)
         build/src/game/platform/ffx_mode.c.o(.text)
@@ -3039,13 +3039,13 @@ SECTIONS
         build/src/game/tk/tk_2D41A8.c.o(.data.tk_sine)
         ASSERT(. == ADDR(.data) + 0x265a28, "Wrong size: build/src/game/tk/tk_2D41A8.c.o(.data.tk_sine)");
         . = 0x565f28 - 0x300500;
-        build/src/game/snd/snd_2D7C20.c.o(.data.snd_common_waves)
-        ASSERT(. == ADDR(.data) + 0x265a48, "Wrong size: build/src/game/snd/snd_2D7C20.c.o(.data.snd_common_waves)");
+        build/src/game/snd/snd_load.c.o(.data.snd_common_waves)
+        ASSERT(. == ADDR(.data) + 0x265a48, "Wrong size: build/src/game/snd/snd_load.c.o(.data.snd_common_waves)");
         . = 0x565f48 - 0x300500;
         build/build/cut/data.data_00565F48.s.o(.data)
         . = 0x565f50 - 0x300500;
-        build/src/game/snd/snd_2D8780.c.o(.data.tk_deci_packet)
-        ASSERT(. == ADDR(.data) + 0x265b5c, "Wrong size: build/src/game/snd/snd_2D8780.c.o(.data.tk_deci_packet)");
+        build/src/game/snd/snd_status.c.o(.data.tk_deci_packet)
+        ASSERT(. == ADDR(.data) + 0x265b5c, "Wrong size: build/src/game/snd/snd_status.c.o(.data.tk_deci_packet)");
         . = 0x56605c - 0x300500;
         build/build/cut/data.data_0056605C.s.o(.data)
         . = 0x5660b0 - 0x300500;
@@ -4212,15 +4212,15 @@ SECTIONS
         . = 0x576040 - 0x568f00;
         build/asm/data/rodata/piece_00576040.s.o(.rodata)
         . = 0x576060 - 0x568f00;
-        build/src/game/snd/snd_2D6808.c.o(.rodata.cjt0)
+        build/src/game/snd/snd_foot.c.o(.rodata.cjt0)
         . = 0x5760a0 - 0x568f00;
-        build/src/game/snd/snd_2D6808.c.o(.rodata.cjt1)
+        build/src/game/snd/snd_foot.c.o(.rodata.cjt1)
         . = 0x5760e0 - 0x568f00;
-        build/src/game/snd/snd_2D6808.c.o(.rodata.cjt2)
+        build/src/game/snd/snd_foot.c.o(.rodata.cjt2)
         . = 0x576100 - 0x568f00;
-        build/src/game/snd/snd_2D6808.c.o(.rodata.cjt3)
+        build/src/game/snd/snd_foot.c.o(.rodata.cjt3)
         . = 0x576140 - 0x568f00;
-        build/src/game/snd/snd_2D6808.c.o(.rodata.cjt4)
+        build/src/game/snd/snd_foot.c.o(.rodata.cjt4)
         . = 0x576180 - 0x568f00;
         build/asm/data/rodata/piece_00576180.s.o(.rodata)
         . = 0x5766b0 - 0x568f00;

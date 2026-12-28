@@ -4173,7 +4173,7 @@ D_0078BA0C	g_SndShoutStreamBusy	ps2	agent-descr	high	shout stream busy status
 D_0078BA10	g_SndVagStreamBusy	ps2	agent-descr	high	vag stream busy status
 D_0078BA14	g_SndStandbyVoiceFlag	ps2	agent-descr	high	set in SndStandbyStream
 D_0078BA18	g_SndDataSendingFlag	ps2	agent-descr	high	SqsDataSendingCompleted result
-D_0078BA1C	g_SndStandbyBusy	ps2	agent-review	high	Nonzero while sound data is being loaded or prepared: collects g_SndStandbyState.pend and SndSyncStandby(0) by OR, is set to 1 when wave loads start (snd_2D7C20.c:73-136) and cleared per frame in TkSndUpdateMain before SndStatusUpdate fills it again (snd_2D5B90.c:364-383). TkSndReportStatus and TkSndIsRead test it. Sibling of g_SndVagStreamBusy and g_SndShoutStreamBusy.
+D_0078BA1C	g_SndStandbyBusy	ps2	agent-review	high	Nonzero while sound data is being loaded or prepared: collects g_SndStandbyState.pend and SndSyncStandby(0) by OR, is set to 1 when wave loads start (snd_load.c:73-136) and cleared per frame in TkSndUpdateMain before SndStatusUpdate fills it again (snd_main.c:364-383). TkSndReportStatus and TkSndIsRead test it. Sibling of g_SndVagStreamBusy and g_SndShoutStreamBusy.
 D_0078BA20	g_SndStreamDVDSectorCount	ps2	agent-review	high	next position - position in SndStreamDVDPos; * 2048 bytes in SndCalcVoiceWait
 D_0078BA28	g_SndFoot3dMask	ps2	agent-review	high	bit per character, SndSetFoot3dStatus; selects 3D foot sound
 D_0078BA30	g_SndFootMask	ps2	agent-review	high	bit per character, SndSetFootStatus

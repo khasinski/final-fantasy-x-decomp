@@ -357,12 +357,12 @@ game/tk/tk_2D1D68	0x2d1d68	0x2d25c8	tu	tu_335	low; ~Tk
 game/tk/tk_2D25C8	0x2d25c8	0x2d3d68	tu	tu_336	low; ~Tk
 game/tk/tk_2D3D68	0x2d3d68	0x2d41a8	tu	tu_337	low; ~Tk
 game/tk/tk_2D41A8	0x2d41a8	0x2d5b90	tu	tu_338	low; ~Tk
-game/snd/snd_2D5B90	0x2d5b90	0x2d6808	tu	tu_339	low; ~Snd
-game/snd/snd_2D6808	0x2d6808	0x2d7090	tu	tu_340	low; ~Snd
-game/snd/snd_2D7090	0x2d7090	0x2d7c20	tu	tu_341	low; ~Snd
-game/snd/snd_2D7C20	0x2d7c20	0x2d81e8	tu	tu_342	low; ~Snd
-game/snd/snd_2D81E8	0x2d81e8	0x2d8780	tu	tu_343	low; ~Snd
-game/snd/snd_2D8780	0x2d8780	0x2d89c8	tu	tu_344	low; ~Sqs
+game/snd/snd_main	0x2d5b90	0x2d6808	tu	tu_339	low; ~Snd
+game/snd/snd_foot	0x2d6808	0x2d7090	tu	tu_340	low; ~Snd
+game/snd/snd_stream	0x2d7090	0x2d7c20	tu	tu_341	low; ~Snd
+game/snd/snd_load	0x2d7c20	0x2d81e8	tu	tu_342	low; ~Snd
+game/snd/snd_music	0x2d81e8	0x2d8780	tu	tu_343	low; ~Snd
+game/snd/snd_status	0x2d8780	0x2d89c8	tu	tu_344	low; ~Sqs
 game/tk/tk_2D89C8	0x2d89c8	0x2d9188	tu	tu_345	low; ~Tk
 game/tk/tk_2D9188	0x2d9188	0x2d9730	tu	tu_346	low; ~FFXGetHddEnable
 game/platform/ffx_mode	0x2d9730	0x2d98a8	tu	tu_347	low; libgraph; split at 0x2d98a8: library split: 0x2D9730-0x2D98A8 is FFX platform glue (FFXIsPC, FFXGetLang, FFXSetVideoMode: Switch-port names), 0x2D98A8 is sceGsResetGraph (libgraph); tu_map's low boundary 0x2D9730 put both in one TU

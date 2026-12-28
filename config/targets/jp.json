@@ -8,7 +8,7 @@
       "start": "0x2c7bf0",
       "size": "0x19e8"
     },
-    "game/snd/snd_2D6808": {
+    "game/snd/snd_foot": {
       "start": "0x2ca138",
       "size": "0x884",
       "jump_tables": [
@@ -19,11 +19,11 @@
         "0x545e10"
       ]
     },
-    "game/snd/snd_2D7C20": {
+    "game/snd/snd_load": {
       "start": "0x2cb4a0",
       "size": "0x5c4"
     },
-    "game/snd/snd_2D81E8": {
+    "game/snd/snd_music": {
       "start": "0x2cba68",
       "size": "0x598"
     },
@@ -1874,7 +1874,7 @@
         "0x544c60"
       ]
     },
-    "game/snd/snd_2D7090": {
+    "game/snd/snd_stream": {
       "start": "0x2ca9c0",
       "size": "0xae0"
     },
@@ -2214,7 +2214,7 @@
       "start": "0x28b8a0",
       "size": "0x3770"
     },
-    "game/snd/snd_2D5B90": {
+    "game/snd/snd_main": {
       "start": "0x2c95d8",
       "size": "0xb5c"
     },
@@ -8081,22 +8081,22 @@
       "size": "0x50"
     },
     "SndSpuMemorySortSwitch": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc000",
       "size": "0xc"
     },
     "SndSqsIopSoundErrorStatus": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc058",
       "size": "0x98"
     },
     "TkSendDeci2String": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc1d8",
       "size": "0x98"
     },
     "TkInitDeci2": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc270",
       "size": "0x4c"
     },
@@ -8756,12 +8756,12 @@
       "size": "0x8"
     },
     "SndIopEioErrorStatus": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc138",
       "size": "0x20"
     },
     "SndSqsAllVoiceTerminate": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc158",
       "size": "0x8"
     },
@@ -9428,32 +9428,32 @@
       "size": "0x8"
     },
     "SndGetSpuMemorySortSwitch": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc010",
       "size": "0xc"
     },
     "SndSqsIopSoundSystemStatus": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc020",
       "size": "0x1c"
     },
     "SndSqsReportIopSoundStatus": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc040",
       "size": "0x18"
     },
     "SndSoundMuteSet": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc0f0",
       "size": "0x8"
     },
     "SndGetBattleWaveSendFlags": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc0f8",
       "size": "0x1c"
     },
     "SndGetBattleWaveSendBlockedFlags": {
-      "unit": "game/snd/snd_2D8780",
+      "unit": "game/snd/snd_status",
       "start": "0x2cc118",
       "size": "0x1c"
     },

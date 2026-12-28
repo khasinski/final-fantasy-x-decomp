@@ -2031,7 +2031,7 @@
       "start": "0x2359b8",
       "size": "0x110"
     },
-    "game/snd/snd_2D7090": {
+    "game/snd/snd_stream": {
       "start": "0x2d7fe8",
       "size": "0xcb0"
     },
@@ -2301,11 +2301,11 @@
       "start": "0x12fbf8",
       "size": "0x468"
     },
-    "game/snd/snd_2D5B90": {
+    "game/snd/snd_main": {
       "start": "0x2d6938",
       "size": "0xdb4"
     },
-    "game/snd/snd_2D6808": {
+    "game/snd/snd_foot": {
       "start": "0x2d76f0",
       "size": "0x8f8",
       "jump_tables": [
@@ -2316,7 +2316,7 @@
         "0x563100"
       ]
     },
-    "game/snd/snd_2D8780": {
+    "game/snd/snd_status": {
       "start": "0x2d9ce8",
       "size": "0x2ec"
     },
@@ -2331,7 +2331,7 @@
         "0x562e00"
       ]
     },
-    "game/snd/snd_2D81E8": {
+    "game/snd/snd_music": {
       "start": "0x2d9580",
       "size": "0x768"
     },
@@ -2374,7 +2374,7 @@
       "start": "0x210730",
       "size": "0x45c"
     },
-    "game/snd/snd_2D7C20": {
+    "game/snd/snd_load": {
       "start": "0x2d8c98",
       "size": "0x8e8"
     }

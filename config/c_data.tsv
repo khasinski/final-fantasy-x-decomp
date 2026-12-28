@@ -543,8 +543,8 @@ game/op/op_effect	.data.op_current_sub	0x551f00	0x4
 game/tk/tk_2D25C8	.data.tk_pad_bits	0x561f10	0x9
 game/tk/tk_2D25C8	.data.tk_pad_repeat	0x561f20	0x8
 game/tk/tk_2D41A8	.data.tk_sine	0x561f28	0x4000
-game/snd/snd_2D7C20	.data.snd_common_waves	0x565f28	0x20
-game/snd/snd_2D8780	.data.tk_deci_packet	0x565f50	0x10c
+game/snd/snd_load	.data.snd_common_waves	0x565f28	0x20
+game/snd/snd_status	.data.tk_deci_packet	0x565f50	0x10c
 game/tk/tk_2D9188	.data.iop_hdd_args	0x5660b0	0x5	D_005660B0=0
 game/tk/tk_2D9188	.data.iop_pfs_args	0x5660b8	0xf	D_005660B8=0
 game/tk/tk_2D9188	.data.iop_primary	0x5660c8	0xc0
