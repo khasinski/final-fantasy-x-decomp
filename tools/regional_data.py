@@ -9,7 +9,7 @@ import subprocess
 
 from tools.ee_elf import LAYOUTS
 from tools.pal_fields import fields
-from tools.pal_sine import generate
+from tools.pal_sine import GENERATED_SECTIONS, generate
 from tools.target_image import DATA, regions
 from tools.targets import REGISTRY
 from tools.verify_target import CROSS, compile_unit, elf_sections, elf_symbols, unit_defines
@@ -24,7 +24,7 @@ class Input:
 
     @property
     def origin(self):
-        return "generated" if self.section in (".data.tk_sine", ".data.op_sine") else "c_data"
+        return "generated" if self.section in GENERATED_SECTIONS else "c_data"
 
 
 def destination(start, size, mapping):

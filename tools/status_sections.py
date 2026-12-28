@@ -8,6 +8,7 @@ import struct
 
 from tools import target_image
 from tools.ee_elf import LAYOUTS
+from tools.pal_sine import GENERATED_SECTIONS
 from tools.target_hasm import sources
 from tools.targets import REGISTRY
 from tools.verify_target import elf_symbols as symbols, sections
@@ -111,8 +112,10 @@ def pal_data(elf, link_map):
     report = {}
     for name in DATA:
         base, raw = sections(elf)[name]
+        packed = LAYOUTS["pal"].sections()[name][1]
         body = link_map.split("\n" + name + " ", 1)[1].split("\n.", 1)[0]
         tags = bytearray(len(raw))
+        generated = {}
         inputs = re.findall(r"^ (\.\S+)\s+(0x\w+)\s+(0x\w+) (build/\S+\.o)$", body, re.M)
         for section, addr, size, path in inputs:
             off, length = int(addr, 0) - base, int(size, 0)
@@ -121,12 +124,21 @@ def pal_data(elf, link_map):
             if off < 0 or off + length > len(tags) or any(tags[off:off+length]):
                 raise ValueError(f"{name}: invalid map entry for {path}")
             tag = 1 if path.startswith("build/src/") else 2
+            if section in GENERATED_SECTIONS:
+                if name != ".data" or tag != 1 or section in generated or off + length > packed:
+                    raise ValueError(f"Unexpected sine input {section}")
+                generated[section] = raw[off:off+length]
             tags[off:off+length] = bytes([tag]) * length
         if not inputs or any(x for x, tag in zip(raw, tags) if not tag):
             raise ValueError(f"Unattributed bytes in {name}")
-        packed = LAYOUTS["pal"].sections()[name][1]
         report[name] = dict(data_totals(tags[:packed]), link_span=data_totals(tags))
         if name == ".data":
+            if generated.keys() != GENERATED_SECTIONS:
+                raise ValueError("Missing linked sine tables")
+            tables = b"".join(generated.values())
+            zeros = tables.count(0)
+            report[name]["generated_in_source"] = dict(
+                bytes=len(tables), zero_bytes=zeros, nonzero_bytes=len(tables) - zeros)
             objects = list(symbols(elf))
             addresses = {name: addr for name, addr, *_ in objects}
             assets = pal_assets(addresses, base, raw, tags[:packed])
@@ -140,7 +152,7 @@ def pal_data(elf, link_map):
 class Provenance:
     """Follow writes, including overrides of a previously copied PAL interval."""
     DATA_ORIGINS = ("zero_fill", "linked", "c_data", "generated", "callbacks",
-                    "recipe", "pal_copy", "pal_relocated", "regional_disc")
+                    "recipe", "pal_copy", "pal_relocated", "pal_converted", "regional_disc")
 
     def __init__(self, spans):
         self.spans = spans
@@ -153,7 +165,9 @@ class Provenance:
         off = addr - self.spans[section][0]
         self.tags[section][off:off+size] = bytes([tag]) * size
         if section == ".data":
-            kind = owner if owner in self.DATA_ORIGINS else "recipe"
+            kind = "pal_converted" if tag == 4 else owner
+            if kind not in self.DATA_ORIGINS:
+                kind = "recipe"
             self.data_origins[off:off+size] = bytes([self.DATA_ORIGINS.index(kind)]) * size
         self.pieces[owner] += 1
 

@@ -1170,11 +1170,63 @@
         "data": {
           ".data": {
             "bytes": 2412948,
+            "content": {
+              "c_data": {
+                "bytes": 1607238,
+                "nonzero_bytes": 6926,
+                "zero_bytes": 1600312
+              },
+              "callbacks": {
+                "bytes": 30408,
+                "nonzero_bytes": 8936,
+                "zero_bytes": 21472
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1136,
+                "nonzero_bytes": 768,
+                "zero_bytes": 368
+              },
+              "pal_converted": {
+                "bytes": 316,
+                "nonzero_bytes": 144,
+                "zero_bytes": 172
+              },
+              "pal_copy": {
+                "bytes": 736402,
+                "nonzero_bytes": 324071,
+                "zero_bytes": 412331
+              },
+              "pal_relocated": {
+                "bytes": 2404,
+                "nonzero_bytes": 1780,
+                "zero_bytes": 624
+              },
+              "recipe": {
+                "bytes": 2098,
+                "nonzero_bytes": 934,
+                "zero_bytes": 1164
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 178,
+                "nonzero_bytes": 0,
+                "zero_bytes": 178
+              }
+            },
             "retail_converted": 316,
-            "retail_copy": 2376408,
-            "retail_elf": 2379128,
+            "retail_copy": 736402,
+            "retail_elf": 739122,
             "retail_relocated": 2404,
-            "source": 33642,
+            "source": 1673648,
             "zero_fill": 178
           },
           ".lit4": {
@@ -1199,18 +1251,21 @@
         "fixed": {
           "data_writes_by_origin": {
             "battle_settings": 1,
+            "c_data": 472,
+            "callbacks": 264,
             "func_pointers": 2,
+            "generated": 2,
             "grid_nodes": 1,
             "grid_particles": 49,
             "grid_tags": 2,
             "hdd": 2,
             "hdd_title": 1,
-            "linked": 602,
+            "linked": 338,
             "menu_text": 1,
             "messages": 123,
             "module_options": 2,
             "name_entry": 2,
-            "pal_copy": 130,
+            "pal_copy": 362,
             "pal_relocated": 621,
             "save_product": 1,
             "settings": 1,
@@ -1219,7 +1274,7 @@
             "viewer_root": 1
           },
           "individual_functions": 854,
-          "linked_data_ranges": 602,
+          "linked_data_ranges": 1076,
           "retail_functions": 57,
           "text_total": 1373,
           "whole_units": 462
@@ -1313,11 +1368,63 @@
         "data": {
           ".data": {
             "bytes": 2412948,
+            "content": {
+              "c_data": {
+                "bytes": 1607238,
+                "nonzero_bytes": 6926,
+                "zero_bytes": 1600312
+              },
+              "callbacks": {
+                "bytes": 30408,
+                "nonzero_bytes": 8936,
+                "zero_bytes": 21472
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1136,
+                "nonzero_bytes": 768,
+                "zero_bytes": 368
+              },
+              "pal_converted": {
+                "bytes": 316,
+                "nonzero_bytes": 144,
+                "zero_bytes": 172
+              },
+              "pal_copy": {
+                "bytes": 736402,
+                "nonzero_bytes": 324071,
+                "zero_bytes": 412331
+              },
+              "pal_relocated": {
+                "bytes": 2404,
+                "nonzero_bytes": 1780,
+                "zero_bytes": 624
+              },
+              "recipe": {
+                "bytes": 2098,
+                "nonzero_bytes": 934,
+                "zero_bytes": 1164
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 178,
+                "nonzero_bytes": 0,
+                "zero_bytes": 178
+              }
+            },
             "retail_converted": 316,
-            "retail_copy": 2376408,
-            "retail_elf": 2379128,
+            "retail_copy": 736402,
+            "retail_elf": 739122,
             "retail_relocated": 2404,
-            "source": 33642,
+            "source": 1673648,
             "zero_fill": 178
           },
           ".lit4": {
@@ -1342,18 +1449,21 @@
         "fixed": {
           "data_writes_by_origin": {
             "battle_settings": 1,
+            "c_data": 472,
+            "callbacks": 264,
             "func_pointers": 2,
+            "generated": 2,
             "grid_nodes": 1,
             "grid_particles": 49,
             "grid_tags": 2,
             "hdd": 2,
             "hdd_title": 1,
-            "linked": 602,
+            "linked": 338,
             "menu_text": 1,
             "messages": 123,
             "module_options": 2,
             "name_entry": 2,
-            "pal_copy": 130,
+            "pal_copy": 362,
             "pal_relocated": 621,
             "save_product": 1,
             "settings": 1,
@@ -1362,7 +1472,7 @@
             "viewer_root": 1
           },
           "individual_functions": 854,
-          "linked_data_ranges": 602,
+          "linked_data_ranges": 1076,
           "retail_functions": 57,
           "text_total": 1373,
           "whole_units": 462
@@ -1476,6 +1586,11 @@
                 "bytes": 1296,
                 "nonzero_bytes": 834,
                 "zero_bytes": 462
+              },
+              "pal_converted": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
               },
               "pal_copy": {
                 "bytes": 829286,
@@ -1638,11 +1753,63 @@
         "data": {
           ".data": {
             "bytes": 2388680,
+            "content": {
+              "c_data": {
+                "bytes": 1580260,
+                "nonzero_bytes": 6184,
+                "zero_bytes": 1574076
+              },
+              "callbacks": {
+                "bytes": 30080,
+                "nonzero_bytes": 8822,
+                "zero_bytes": 21258
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1136,
+                "nonzero_bytes": 768,
+                "zero_bytes": 368
+              },
+              "pal_converted": {
+                "bytes": 8484,
+                "nonzero_bytes": 3453,
+                "zero_bytes": 5031
+              },
+              "pal_copy": {
+                "bytes": 731790,
+                "nonzero_bytes": 315035,
+                "zero_bytes": 416755
+              },
+              "pal_relocated": {
+                "bytes": 2320,
+                "nonzero_bytes": 1726,
+                "zero_bytes": 594
+              },
+              "recipe": {
+                "bytes": 1525,
+                "nonzero_bytes": 904,
+                "zero_bytes": 621
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 317,
+                "nonzero_bytes": 0,
+                "zero_bytes": 317
+              }
+            },
             "retail_converted": 8484,
-            "retail_copy": 2344818,
-            "retail_elf": 2355622,
+            "retail_copy": 731790,
+            "retail_elf": 742594,
             "retail_relocated": 2320,
-            "source": 32741,
+            "source": 1645769,
             "zero_fill": 317
           },
           ".lit4": {
@@ -1667,21 +1834,24 @@
         "fixed": {
           "data_writes_by_origin": {
             "battle_settings": 1,
+            "c_data": 415,
+            "callbacks": 265,
             "cd_index": 4,
             "cdvd": 10,
             "func_pointers": 2,
+            "generated": 2,
             "grid_particles": 36,
             "grid_tags": 2,
             "hdd": 2,
             "hdd_title": 1,
             "item_order": 1,
-            "linked": 676,
+            "linked": 411,
             "menu_shapes": 2,
             "menu_text": 1,
             "messages": 16,
             "module_options": 2,
             "name_entry": 3,
-            "pal_copy": 177,
+            "pal_copy": 369,
             "pal_relocated": 597,
             "register_sizes": 2,
             "save_product": 3,
@@ -1691,7 +1861,7 @@
             "viewer_root": 1
           },
           "individual_functions": 1176,
-          "linked_data_ranges": 676,
+          "linked_data_ranges": 1093,
           "retail_functions": 57,
           "text_total": 1683,
           "whole_units": 450
@@ -1785,11 +1955,63 @@
         "data": {
           ".data": {
             "bytes": 2525468,
+            "content": {
+              "c_data": {
+                "bytes": 1629057,
+                "nonzero_bytes": 7993,
+                "zero_bytes": 1621064
+              },
+              "callbacks": {
+                "bytes": 30496,
+                "nonzero_bytes": 8949,
+                "zero_bytes": 21547
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1136,
+                "nonzero_bytes": 768,
+                "zero_bytes": 368
+              },
+              "pal_converted": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "pal_copy": {
+                "bytes": 829471,
+                "nonzero_bytes": 415569,
+                "zero_bytes": 413902
+              },
+              "pal_relocated": {
+                "bytes": 2528,
+                "nonzero_bytes": 1861,
+                "zero_bytes": 667
+              },
+              "recipe": {
+                "bytes": 4,
+                "nonzero_bytes": 0,
+                "zero_bytes": 4
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 8,
+                "nonzero_bytes": 0,
+                "zero_bytes": 8
+              }
+            },
             "retail_converted": 0,
-            "retail_copy": 2491296,
-            "retail_elf": 2493824,
+            "retail_copy": 829471,
+            "retail_elf": 831999,
             "retail_relocated": 2528,
-            "source": 31636,
+            "source": 1693461,
             "zero_fill": 8
           },
           ".lit4": {
@@ -1813,14 +2035,17 @@
         },
         "fixed": {
           "data_writes_by_origin": {
-            "linked": 618,
-            "pal_copy": 17,
+            "c_data": 502,
+            "callbacks": 264,
+            "generated": 2,
+            "linked": 354,
+            "pal_copy": 293,
             "pal_relocated": 652,
             "settings": 4,
             "timestamps": 12
           },
           "individual_functions": 305,
-          "linked_data_ranges": 618,
+          "linked_data_ranges": 1122,
           "retail_functions": 57,
           "text_total": 840,
           "whole_units": 478
@@ -1914,11 +2139,63 @@
         "data": {
           ".data": {
             "bytes": 2423452,
+            "content": {
+              "c_data": {
+                "bytes": 1607502,
+                "nonzero_bytes": 7117,
+                "zero_bytes": 1600385
+              },
+              "callbacks": {
+                "bytes": 30480,
+                "nonzero_bytes": 8933,
+                "zero_bytes": 21547
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1136,
+                "nonzero_bytes": 768,
+                "zero_bytes": 368
+              },
+              "pal_converted": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "pal_copy": {
+                "bytes": 748195,
+                "nonzero_bytes": 326518,
+                "zero_bytes": 421677
+              },
+              "pal_relocated": {
+                "bytes": 2520,
+                "nonzero_bytes": 1866,
+                "zero_bytes": 654
+              },
+              "recipe": {
+                "bytes": 794,
+                "nonzero_bytes": 472,
+                "zero_bytes": 322
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 57,
+                "nonzero_bytes": 0,
+                "zero_bytes": 57
+              }
+            },
             "retail_converted": 0,
-            "retail_copy": 2388465,
-            "retail_elf": 2390985,
+            "retail_copy": 748195,
+            "retail_elf": 750715,
             "retail_relocated": 2520,
-            "source": 32410,
+            "source": 1672680,
             "zero_fill": 57
           },
           ".lit4": {
@@ -1943,21 +2220,24 @@
         "fixed": {
           "data_writes_by_origin": {
             "battle_settings": 2,
+            "c_data": 485,
+            "callbacks": 264,
             "func_pointers": 1,
+            "generated": 2,
             "grid_nodes": 1,
             "hdd_title": 1,
-            "linked": 613,
+            "linked": 349,
             "messages": 19,
             "module_options": 2,
             "name_tables": 2,
-            "pal_copy": 69,
+            "pal_copy": 325,
             "pal_relocated": 650,
             "settings": 3,
             "timestamps": 15,
             "unused_natives": 2
           },
           "individual_functions": 764,
-          "linked_data_ranges": 613,
+          "linked_data_ranges": 1100,
           "retail_functions": 57,
           "text_total": 1286,
           "whole_units": 465
@@ -2051,11 +2331,63 @@
         "data": {
           ".data": {
             "bytes": 2413076,
+            "content": {
+              "c_data": {
+                "bytes": 1607216,
+                "nonzero_bytes": 6924,
+                "zero_bytes": 1600292
+              },
+              "callbacks": {
+                "bytes": 30408,
+                "nonzero_bytes": 8906,
+                "zero_bytes": 21502
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1136,
+                "nonzero_bytes": 768,
+                "zero_bytes": 368
+              },
+              "pal_converted": {
+                "bytes": 316,
+                "nonzero_bytes": 144,
+                "zero_bytes": 172
+              },
+              "pal_copy": {
+                "bytes": 736386,
+                "nonzero_bytes": 324071,
+                "zero_bytes": 412315
+              },
+              "pal_relocated": {
+                "bytes": 2404,
+                "nonzero_bytes": 1780,
+                "zero_bytes": 624
+              },
+              "recipe": {
+                "bytes": 2100,
+                "nonzero_bytes": 937,
+                "zero_bytes": 1163
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 342,
+                "nonzero_bytes": 0,
+                "zero_bytes": 342
+              }
+            },
             "retail_converted": 316,
-            "retail_copy": 2376370,
-            "retail_elf": 2379090,
+            "retail_copy": 736386,
+            "retail_elf": 739106,
             "retail_relocated": 2404,
-            "source": 33644,
+            "source": 1673628,
             "zero_fill": 342
           },
           ".lit4": {
@@ -2081,21 +2413,24 @@
           "data_writes_by_origin": {
             "angle_checks": 25,
             "battle_settings": 1,
+            "c_data": 469,
+            "callbacks": 264,
             "diagnostics": 297,
             "func_pointers": 2,
+            "generated": 2,
             "grid_nodes": 1,
             "grid_particles": 49,
             "grid_tags": 2,
             "hdd": 2,
             "hdd_title": 1,
-            "linked": 602,
+            "linked": 338,
             "menu_text": 1,
             "messages": 8,
             "module_options": 2,
             "motion_dump": 1,
             "name_entry": 2,
             "opm_angles": 1,
-            "pal_copy": 173,
+            "pal_copy": 404,
             "pal_relocated": 621,
             "save_product": 1,
             "sequence_dump": 1,
@@ -2105,7 +2440,7 @@
             "viewer_root": 1
           },
           "individual_functions": 916,
-          "linked_data_ranges": 602,
+          "linked_data_ranges": 1073,
           "retail_functions": 57,
           "text_total": 1433,
           "whole_units": 460
@@ -2237,6 +2572,11 @@
               }
             },
             "extracted_assets": 543008,
+            "generated_in_source": {
+              "bytes": 32768,
+              "nonzero_bytes": 32646,
+              "zero_bytes": 122
+            },
             "link_span": {
               "bytes": 2525696,
               "retail_converted": 0,
@@ -2391,11 +2731,63 @@
         "data": {
           ".data": {
             "bytes": 2413204,
+            "content": {
+              "c_data": {
+                "bytes": 1607236,
+                "nonzero_bytes": 6924,
+                "zero_bytes": 1600312
+              },
+              "callbacks": {
+                "bytes": 30440,
+                "nonzero_bytes": 8938,
+                "zero_bytes": 21502
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1208,
+                "nonzero_bytes": 821,
+                "zero_bytes": 387
+              },
+              "pal_converted": {
+                "bytes": 316,
+                "nonzero_bytes": 144,
+                "zero_bytes": 172
+              },
+              "pal_copy": {
+                "bytes": 736434,
+                "nonzero_bytes": 324071,
+                "zero_bytes": 412363
+              },
+              "pal_relocated": {
+                "bytes": 2332,
+                "nonzero_bytes": 1727,
+                "zero_bytes": 605
+              },
+              "recipe": {
+                "bytes": 2100,
+                "nonzero_bytes": 935,
+                "zero_bytes": 1165
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 370,
+                "nonzero_bytes": 0,
+                "zero_bytes": 370
+              }
+            },
             "retail_converted": 316,
-            "retail_copy": 2376438,
-            "retail_elf": 2379086,
+            "retail_copy": 736434,
+            "retail_elf": 739082,
             "retail_relocated": 2332,
-            "source": 33748,
+            "source": 1673752,
             "zero_fill": 370
           },
           ".lit4": {
@@ -2420,19 +2812,22 @@
         "fixed": {
           "data_writes_by_origin": {
             "battle_settings": 1,
+            "c_data": 470,
+            "callbacks": 264,
             "diagnostics": 222,
             "func_pointers": 2,
+            "generated": 2,
             "grid_nodes": 1,
             "grid_particles": 49,
             "grid_tags": 2,
             "hdd": 2,
             "hdd_title": 1,
-            "linked": 1350,
+            "linked": 1086,
             "menu_text": 1,
             "messages": 123,
             "module_options": 2,
             "name_entry": 2,
-            "pal_copy": 195,
+            "pal_copy": 426,
             "pal_relocated": 603,
             "save_product": 1,
             "settings": 3,
@@ -2441,7 +2836,7 @@
             "viewer_root": 1
           },
           "individual_functions": 772,
-          "linked_data_ranges": 1350,
+          "linked_data_ranges": 1822,
           "retail_functions": 57,
           "text_total": 1294,
           "whole_units": 465
@@ -2535,11 +2930,63 @@
         "data": {
           ".data": {
             "bytes": 2423324,
+            "content": {
+              "c_data": {
+                "bytes": 1607557,
+                "nonzero_bytes": 7158,
+                "zero_bytes": 1600399
+              },
+              "callbacks": {
+                "bytes": 30480,
+                "nonzero_bytes": 8932,
+                "zero_bytes": 21548
+              },
+              "generated": {
+                "bytes": 32768,
+                "nonzero_bytes": 32646,
+                "zero_bytes": 122
+              },
+              "linked": {
+                "bytes": 1136,
+                "nonzero_bytes": 768,
+                "zero_bytes": 368
+              },
+              "pal_converted": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "pal_copy": {
+                "bytes": 748112,
+                "nonzero_bytes": 326516,
+                "zero_bytes": 421596
+              },
+              "pal_relocated": {
+                "bytes": 2520,
+                "nonzero_bytes": 1850,
+                "zero_bytes": 670
+              },
+              "recipe": {
+                "bytes": 730,
+                "nonzero_bytes": 422,
+                "zero_bytes": 308
+              },
+              "regional_disc": {
+                "bytes": 0,
+                "nonzero_bytes": 0,
+                "zero_bytes": 0
+              },
+              "zero_fill": {
+                "bytes": 21,
+                "nonzero_bytes": 0,
+                "zero_bytes": 21
+              }
+            },
             "retail_converted": 0,
-            "retail_copy": 2388437,
-            "retail_elf": 2390957,
+            "retail_copy": 748112,
+            "retail_elf": 750632,
             "retail_relocated": 2520,
-            "source": 32346,
+            "source": 1672671,
             "zero_fill": 21
           },
           ".lit4": {
@@ -2563,19 +3010,22 @@
         },
         "fixed": {
           "data_writes_by_origin": {
+            "c_data": 492,
+            "callbacks": 264,
             "func_pointers": 1,
+            "generated": 2,
             "hdd_title": 1,
-            "linked": 611,
+            "linked": 347,
             "messages": 17,
             "name_tables": 2,
-            "pal_copy": 49,
+            "pal_copy": 311,
             "pal_relocated": 650,
             "settings": 3,
             "timestamps": 15,
             "unused_natives": 2
           },
           "individual_functions": 705,
-          "linked_data_ranges": 611,
+          "linked_data_ranges": 1105,
           "retail_functions": 57,
           "text_total": 1229,
           "whole_units": 467

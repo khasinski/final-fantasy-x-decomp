@@ -80,15 +80,31 @@ def measure(folder):
                 whole_game_coverage_percent=None)
 
 
-def regional_summary(data):
+def data_summary(targets):
+    """Split generated tables out of PAL source without changing the map totals."""
     rows = []
-    for key, label in (("c_data", "Shared C definitions"), ("linked", "Other linked C"),
-                       ("generated", "Generated sine tables"), ("callbacks", "Linked callbacks"),
-                       ("recipe", "Regional initializers"), ("pal_copy", "Copied from PAL"),
-                       ("pal_relocated", "Relocated from PAL"), ("regional_disc", "Copied from Korean disc"),
-                       ("zero_fill", "Fill")):
-        row = data["content"][key]
-        rows.append(f"| {label} | {row['bytes']:,} | {row['zero_bytes']:,} | {row['nonzero_bytes']:,} |")
+    for key in ["pal", *sorted(targets.keys() - {"pal"})]:
+        data = targets[key]["ee"]["data"][".data"]
+        counts = data["content"]
+        if key == "pal":
+            generated = data["generated_in_source"]
+            linked = {k: counts["source"][k] - generated[k] for k in ("zero_bytes", "nonzero_bytes")}
+            counts = dict(counts, linked=linked, generated=generated)
+            groups = (("linked",), ("generated",), (), ("extracted_assets", "unclassified_blob"),
+                      (), ("zero_fill",))
+        else:
+            groups = (("c_data", "linked"), ("generated",), ("callbacks", "recipe"),
+                      ("pal_copy",), ("pal_relocated", "pal_converted"), ("zero_fill",))
+        cells = []
+        total = 0
+        for group in groups:
+            zeros = sum(counts[k]["zero_bytes"] for k in group)
+            nonzero = sum(counts[k]["nonzero_bytes"] for k in group)
+            total += zeros + nonzero
+            cells.append(f"{zeros:,} / {nonzero:,}")
+        if total != data["bytes"] or (key != "pal" and counts["regional_disc"]["bytes"]):
+            raise ValueError(f"{key}: incomplete data summary")
+        rows.append(f"| {key} | " + " | ".join(cells) + " |")
     return "\n".join(rows)
 
 
@@ -101,13 +117,6 @@ def summary(report):
     link = ee["link"]
     data = ee["data"][".data"]
     content = data["content"]
-    data_rows = []
-    for key, label in (("source", "Typed C"), ("extracted_assets", "Identified assets"),
-                       ("unclassified_blob", "Unclassified split"), ("zero_fill", "Linker fill")):
-        if data[key]:
-            row = content[key]
-            data_rows.append(f"| {label} | {data[key]:,} | {row['zero_spans']:,} | {row['mixed_spans']:,} "
-                             f"| {row['zero_bytes']:,} | {row['nonzero_bytes']:,} |")
     overlay = pal["effects"]
     layouts = {v["layout"] for v in targets.values()}
     drivers = {v["iop"]["version"] for v in targets.values()}
@@ -141,17 +150,24 @@ assembly, so functions that only use register pins stay in the first row.
 The [source report](docs/progress.json) counts {report['quality']['total']['asm_register_pin']:,} register pins across the tree.
 See [how the counts work](docs/REPORTING.md).
 
-### PAL initialized data
+### Initialized data
 
-Packed PAL `.data` contains {data['bytes']:,} bytes. The first split separates
-entirely zero spans from spans containing any nonzero value. The last two
-columns count individual bytes, including zeros inside pointers and records.
+Each cell counts **zero / nonzero bytes** in packed `.data`, including zeros
+inside records. [Regional builds](docs/REGIONAL_DATA.md) compile C definitions
+with each release's flags. Generated covers the two sine tables. Other source
+covers regional callback tables and recipe initializers. The original PAL ELF
+still supplies direct copies, pointers for relocation and records for conversion.
+The nine other discs supply comparison references and contribute **zero input
+bytes** to this section.
 
-| Origin | Bytes | In zero spans | In other spans | Zero bytes | Nonzero bytes |
-|---|---:|---:|---:|---:|---:|
-{chr(10).join(data_rows)}
+| Release | Linked C | Generated | Other source | PAL copy | PAL relocated or converted | Fill |
+|---|---:|---:|---:|---:|---:|---:|
+{data_summary(targets)}
 
-[Identified assets](docs/PAL_C_DATA.md) remain in the disc split.
+Of {data['bytes']:,} PAL bytes, C including the sine arrays supplies {data['source']:,}
+({content['source']['zero_spans']:,} in entirely zero spans and {content['source']['mixed_spans']:,} in other spans).
+PAL copies include {data['extracted_assets']:,} bytes of [identified assets](docs/PAL_C_DATA.md)
+and {data['unclassified_blob']:,} unclassified bytes, including {content['unclassified_blob']['zero_spans']:,} in entirely zero spans.
 The [PAL data survey](docs/PAL_C_DATA_8C.md) separates generated tables
 from manual definitions and describes the assets still counted in the
 [unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses).
@@ -159,17 +175,6 @@ The linker map covers {data['link_span']['bytes']:,} bytes, including
 {data['link_span']['bytes'] - data['bytes']:,} trailing bytes outside the packed section.
 The link has {link['absolute_globals']:,} absolute symbols among {link['globals']:,} globals and
 {link['after_text_bytes']:,} bytes between linked `.text` and the fixed start of `.data`.
-
-### International (Korea) initialized data
-
-The [regional pilot](docs/REGIONAL_DATA.md) links individual objects from
-source compiled for `intl`. Its packed `.data` still uses the retail PAL
-executable for the copied bytes and the original values of relocated pointers.
-The Korean executable provides the comparison reference.
-
-| Origin | Bytes | Zero bytes | Nonzero bytes |
-|---|---:|---:|---:|
-{regional_summary(targets['intl']['ee']['data']['.data'])}
 
 ### Battle effects
 

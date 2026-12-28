@@ -26,22 +26,30 @@ class PublishedReport(unittest.TestCase):
     def test_readme_matches_published_report(self):
         self.assertEqual(self.readme, render(self.readme, self.report))
 
-    def test_international_data_origins(self):
-        data = self.report["targets"]["intl"]["ee"]["data"][".data"]
-        rows = data["content"]
-        for row in rows.values():
-            self.assertEqual(row["zero_bytes"] + row["nonzero_bytes"], row["bytes"])
-        self.assertEqual(sum(r["bytes"] for r in rows.values()), data["bytes"])
+    def test_regional_data_origins(self):
+        for key, target in self.report["targets"].items():
+            if key == "pal":
+                continue
+            with self.subTest(target=key):
+                data = target["ee"]["data"][".data"]
+                rows = data["content"]
+                recipe = ROOT / f"config/ee_data/{target['layout']}.json"
+                policy = json.loads(recipe.read_bytes())["c_data"]
+                self.assertEqual(rows["c_data"]["bytes"] + rows["generated"]["bytes"], policy["bytes"])
+                self.assertEqual(rows["generated"]["nonzero_bytes"], 32646)
+                self.assertEqual(rows["regional_disc"]["bytes"], 0)
+                for row in rows.values():
+                    self.assertEqual(row["zero_bytes"] + row["nonzero_bytes"], row["bytes"])
+                self.assertEqual(sum(r["bytes"] for r in rows.values()), data["bytes"])
+                for name in ("pal_copy", "pal_relocated", "pal_converted", "zero_fill"):
+                    self.assertEqual(rows[name]["bytes"], data[name.replace("pal_", "retail_")])
+        rows = self.report["targets"]["intl"]["ee"]["data"][".data"]["content"]
         self.assertEqual(sum(r["nonzero_bytes"] for r in rows.values()), 467890)
         self.assertEqual(rows["c_data"]["nonzero_bytes"], 8005)
-        self.assertEqual(rows["generated"]["nonzero_bytes"], 32646)
-        self.assertEqual(rows["regional_disc"]["bytes"], 0)
-        for key in ("pal_copy", "pal_relocated", "zero_fill"):
-            field = key.replace("pal_", "retail_")
-            self.assertEqual(rows[key]["bytes"], data[field])
 
     def test_pal_asset_accounting(self):
         data = self.report["targets"]["pal"]["ee"]["data"][".data"]
+        self.assertEqual(data["generated_in_source"], dict(bytes=32768, zero_bytes=122, nonzero_bytes=32646))
         self.assertEqual(sum(data["assets"].values()), data["extracted_assets"])
         self.assertEqual(data["retail_elf"], data["extracted_assets"] + data["unclassified_blob"])
         for kind, row in data["content"].items():
@@ -161,6 +169,10 @@ caller:
         trace.place(".data", 108, 4, "menu_shapes")
         self.assertEqual(trace.report()[".data"], dict(bytes=24, source=4, retail_elf=16,
                          zero_fill=4, retail_copy=8, retail_relocated=4, retail_converted=4))
+        trace.place(".data", 112, 4, "grid_particles")
+        rows = trace.content(bytes(range(16)) + bytes(8))
+        self.assertEqual(rows["pal_converted"], dict(bytes=8, zero_bytes=0, nonzero_bytes=8))
+        self.assertEqual(rows["recipe"]["bytes"], 0)
 
     def test_instruction_fragments_are_not_empty_barriers(self):
         text = r'''

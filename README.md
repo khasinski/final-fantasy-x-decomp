@@ -7,9 +7,11 @@ A C reconstruction of Final Fantasy X for PlayStation 2 (PAL, `SCES_504.90`).
 The rebuilt main ELF matches the original byte for byte on all 10 identified discs.
 <!-- status.py /intro -->
 
-The matching build requires a retail ELF extracted from your disc. Most of
-the initialized data still comes from that file. Three [experimental PAL
-layouts](docs/SHIFTABILITY.md) reach the first scene in PCSX2. All 584
+The matching build requires a retail ELF extracted from your disc.
+The [regional builds](docs/REGIONAL_DATA.md) compile shared data from C
+and still read assets, pointer values and other data from the PAL ELF.
+Three [experimental PAL layouts](docs/SHIFTABILITY.md) reach the first
+scene in PCSX2. All 584
 [PAL effects](docs/EFFECT_RELINK.md) relink for those layouts. Two ran with
 the 8,192-byte shift. A [local +320 PAL disc](docs/PAL_DISC.md) with all
 584 effects completed a menu-driven battle from a synthetic save.
@@ -18,7 +20,7 @@ Full-game shiftability remains unverified.
 Some units use an assembler rebuilt from Sony's GPL sources with
 [one fix](tools/cc/ee-as-delay/README.md) or
 [two fixes](tools/cc/ee-as-delay-r5900/README.md).
-[Non-PAL builds](docs/TARGETS.md) take both data and assembly from PAL.
+[Non-PAL builds](docs/TARGETS.md) also use assembly from the PAL split.
 
 [Progress](#progress) · [Code map](docs/codemap.svg) · [Getting started](#getting-started) · [Documentation](#documentation) ·
 [Contributing](#contributing) · [Use of AI](#use-of-ai) · [License](#license)
@@ -48,20 +50,33 @@ assembly, so functions that only use register pins stay in the first row.
 The [source report](docs/progress.json) counts 201 register pins across the tree.
 See [how the counts work](docs/REPORTING.md).
 
-### PAL initialized data
+### Initialized data
 
-Packed PAL `.data` contains 2,525,596 bytes. The first split separates
-entirely zero spans from spans containing any nonzero value. The last two
-columns count individual bytes, including zeros inside pointers and records.
+Each cell counts **zero / nonzero bytes** in packed `.data`, including zeros
+inside records. [Regional builds](docs/REGIONAL_DATA.md) compile C definitions
+with each release's flags. Generated covers the two sine tables. Other source
+covers regional callback tables and recipe initializers. The original PAL ELF
+still supplies direct copies, pointers for relocation and records for conversion.
+The nine other discs supply comparison references and contribute **zero input
+bytes** to this section.
 
-| Origin | Bytes | In zero spans | In other spans | Zero bytes | Nonzero bytes |
-|---|---:|---:|---:|---:|---:|
-| Typed C | 1,711,637 | 1,615,116 | 96,521 | 1,659,241 | 52,396 |
-| Identified assets | 543,008 | 0 | 543,008 | 183,196 | 359,812 |
-| Unclassified split | 270,870 | 149,046 | 121,824 | 215,267 | 55,603 |
-| Linker fill | 81 | 81 | 0 | 81 | 0 |
+| Release | Linked C | Generated | Other source | PAL copy | PAL relocated or converted | Fill |
+|---|---:|---:|---:|---:|---:|---:|
+| pal | 1,659,119 / 19,750 | 122 / 32,646 | 0 / 0 | 398,463 / 415,415 | 0 / 0 | 81 / 0 |
+| eubeta | 1,600,680 / 7,694 | 122 / 32,646 | 22,636 / 9,870 | 412,331 / 324,071 | 796 / 1,924 | 178 / 0 |
+| eudemo | 1,600,680 / 7,694 | 122 / 32,646 | 22,636 / 9,870 | 412,331 / 324,071 | 796 / 1,924 | 178 / 0 |
+| intl | 1,097,299 / 8,839 | 122 / 32,646 | 21,589 / 8,963 | 413,717 / 415,569 | 655 / 1,873 | 524,388 / 0 |
+| jp | 1,574,444 / 6,952 | 122 / 32,646 | 21,879 / 9,726 | 416,755 / 315,035 | 5,625 / 5,179 | 317 / 0 |
+| jp-intl | 1,621,432 / 8,761 | 122 / 32,646 | 21,551 / 8,949 | 413,902 / 415,569 | 667 / 1,861 | 8 / 0 |
+| oct26 | 1,600,753 / 7,885 | 122 / 32,646 | 21,869 / 9,405 | 421,677 / 326,518 | 654 / 1,866 | 57 / 0 |
+| opm | 1,600,660 / 7,692 | 122 / 32,646 | 22,665 / 9,843 | 412,315 / 324,071 | 796 / 1,924 | 342 / 0 |
+| sep28 | 1,600,699 / 7,745 | 122 / 32,646 | 22,667 / 9,873 | 412,363 / 324,071 | 777 / 1,871 | 370 / 0 |
+| usa | 1,600,767 / 7,926 | 122 / 32,646 | 21,856 / 9,354 | 421,596 / 326,516 | 670 / 1,850 | 21 / 0 |
 
-[Identified assets](docs/PAL_C_DATA.md) remain in the disc split.
+Of 2,525,596 PAL bytes, C including the sine arrays supplies 1,711,637
+(1,615,116 in entirely zero spans and 96,521 in other spans).
+PAL copies include 543,008 bytes of [identified assets](docs/PAL_C_DATA.md)
+and 270,870 unclassified bytes, including 149,046 in entirely zero spans.
 The [PAL data survey](docs/PAL_C_DATA_8C.md) separates generated tables
 from manual definitions and describes the assets still counted in the
 [unclassified remainder](docs/REPORTING.md#initialized-data-and-fixed-addresses).
@@ -69,25 +84,6 @@ The linker map covers 2,525,696 bytes, including
 100 trailing bytes outside the packed section.
 The link has 124 absolute symbols among 21,273 globals and
 96 bytes between linked `.text` and the fixed start of `.data`.
-
-### International (Korea) initialized data
-
-The [regional pilot](docs/REGIONAL_DATA.md) links individual objects from
-source compiled for `intl`. Its packed `.data` still uses the retail PAL
-executable for the copied bytes and the original values of relocated pointers.
-The Korean executable provides the comparison reference.
-
-| Origin | Bytes | Zero bytes | Nonzero bytes |
-|---|---:|---:|---:|
-| Shared C definitions | 1,104,842 | 1,096,837 | 8,005 |
-| Other linked C | 1,296 | 462 | 834 |
-| Generated sine tables | 32,768 | 122 | 32,646 |
-| Linked callbacks | 30,496 | 21,552 | 8,944 |
-| Regional initializers | 56 | 37 | 19 |
-| Copied from PAL | 829,286 | 413,717 | 415,569 |
-| Relocated from PAL | 2,528 | 655 | 1,873 |
-| Copied from Korean disc | 0 | 0 | 0 |
-| Fill | 524,388 | 524,388 | 0 |
 
 ### Battle effects
 

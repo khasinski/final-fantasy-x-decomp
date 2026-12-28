@@ -3,6 +3,8 @@ import math
 from pathlib import Path
 import struct
 
+GENERATED_SECTIONS = frozenset({".data.tk_sine", ".data.op_sine"})
+
 
 def f32(x):
     return struct.unpack("<f", struct.pack("<f", x))[0]
