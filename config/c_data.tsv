@@ -167,6 +167,7 @@ game/op/op_2967E8	.data.op_map_checks	0x373568	0x48
 game/op/opu/opu_29DC40	.data.op_vector_offsets	0x3735b0	0xc
 game/op/opu/opu_29DC40	.data.op_vector_scale	0x3735c0	0x60	D_003735C0=0
 game/op/opu/opu_29DC40	.data.op_vector_scale256	0x373620	0x60	D_00373620=0
+game/op/op_2A2220	.data.op_texture_masks	0x373680	0x4
 game/op/opp_2AC750	.data.opp_draw	0x3736c0	0x4c
 game/op/opp_2AC750	.data.opp_anim	0x373728	0x68
 game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80

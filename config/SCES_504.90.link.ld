@@ -1286,7 +1286,10 @@ SECTIONS
         build/src/game/op/opu/opu_29DC40.c.o(.data.op_vector_scale256)
         ASSERT(. == ADDR(.data) + 0x73180, "Wrong size: build/src/game/op/opu/opu_29DC40.c.o(.data.op_vector_scale256)");
         . = 0x373680 - 0x300500;
-        build/build/cut/data.data_00373680.s.o(.data)
+        build/src/game/op/op_2A2220.c.o(.data.op_texture_masks)
+        ASSERT(. == ADDR(.data) + 0x73184, "Wrong size: build/src/game/op/op_2A2220.c.o(.data.op_texture_masks)");
+        . = 0x373684 - 0x300500;
+        build/build/cut/data.data_00373684.s.o(.data)
         . = 0x3736c0 - 0x300500;
         build/src/game/op/opp_2AC750.c.o(.data.opp_draw)
         ASSERT(. == ADDR(.data) + 0x7320c, "Wrong size: build/src/game/op/opp_2AC750.c.o(.data.opp_draw)");

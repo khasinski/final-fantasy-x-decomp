@@ -1144,3 +1144,8 @@ u16 *opu_local_link(ScriptThread *th, u16 *pc)
     }
     return pc + 2;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Texture loads reserve up to four slots. An operand of zero selects all. */
+s8 g_OpuTcLoadSlotMaskTable[4] PAL_DATA("op_texture_masks") = { 0xF, 1, 3, 7 };
+#endif
