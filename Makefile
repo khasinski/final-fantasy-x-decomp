@@ -80,6 +80,7 @@ verify-targets-iop:
 shift-pal:
 	$(MAKE) build TARGET=pal
 	$(TARGET_DOCKER) ffx-decomp python3 -B -m tools.shift_pal
+	python3 -B -m tools.shift_audit --resident-only
 
 shift-study: shift-pal
 	$(TARGET_DOCKER) ffx-decomp python3 -B -m tools.shift_audit

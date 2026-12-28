@@ -1,4 +1,5 @@
 """Measure the PAL growth experiment. All site inventories stay under build/shift."""
+import argparse
 from collections import Counter
 import csv
 import json
@@ -314,13 +315,17 @@ def resident():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--resident-only", action="store_true", help="skip group 0x11 compilation")
+    args = parser.parse_args()
     report = resident()
-    with tempfile.TemporaryDirectory() as folder:
-        objects = Path(folder)
-        ov.compile_objects(objects, ["pal"])
-        report["overlays"] = overlay_audit(objects)
+    if not args.resident_only:
+        with tempfile.TemporaryDirectory() as folder:
+            objects = Path(folder)
+            ov.compile_objects(objects, ["pal"])
+            report["overlays"] = overlay_audit(objects)
     result = json.dumps(report, indent=2, sort_keys=True)
-    (OUT / "summary.json").write_text(result + "\n")
+    (OUT / ("resident.json" if args.resident_only else "summary.json")).write_text(result + "\n")
     print(result)
 
 

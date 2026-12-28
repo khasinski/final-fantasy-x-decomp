@@ -28,20 +28,25 @@ class ShiftTest(unittest.TestCase):
 _gp = . + 0x7ff0;
 . = 0x567eb8 - 0x300500;
 """
-        control = pal.script(template, False, True)
-        self.assertNotIn("probe.o", control)
+        control = pal.script(template, 0, True)
+        self.assertNotIn(".text.probe", control)
         self.assertEqual(control.count("ALIGN(128)"), 5)
         self.assertIn(". += 12;", control)
         self.assertIn(". = 0x567eb8 - 0x300500;", control)
         self.assertIn("_gp = . + 0x7ff0;", control)
-        fixed = pal.script(template, True, False)
-        self.assertIn("probe.o(.text.probe)", fixed)
+        fixed = pal.script(template, 0x100, False)
+        self.assertIn("probe-100.o(.text.probe)", fixed)
         self.assertIn("_gp = 0x00584670;", fixed)
         for bad in (template * 2, template.replace("crt0", "crt1")):
             with self.assertRaises(ValueError):
-                pal.script(bad, True, True)
+                pal.script(bad, 0x100, True)
 
     def test_address_limits(self):
+        self.assertEqual(pal.displacement(pal.INSERT, 0x140), 0x140)
+        self.assertEqual(pal.displacement(0x17a540, 0x140), 0x140)
+        self.assertEqual(pal.displacement(pal.FONT, 0x140), 0x100)
+        self.assertEqual(pal.displacement(0x300500, 0x140), 0x100)
+        self.assertEqual(pal.displacement(0x7953e8, 0x2000), 0x2000)
         self.assertEqual(audit.shift(pal.INSERT - 4), pal.INSERT - 4)
         self.assertEqual(audit.shift(pal.INSERT), pal.INSERT + pal.DELTA)
         self.assertEqual(audit.shift(audit.END), audit.END + pal.DELTA)
