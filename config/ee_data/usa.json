@@ -1,4 +1,25 @@
 {
+  "c_data": {
+    "objects": 494,
+    "bytes": 1640325,
+    "exclude": {
+      "0x30b170": "Card slot mask symbol is 32 bytes before its projection",
+      "0x30bad8": "Wide name conversion uses the US initializer",
+      "0x30bbb0": "Narrow name conversion uses the US initializer",
+      "0x30de98": "US HDD title patch is 20 bytes instead of 31",
+      "0x30deb8": "HDD icon text skips 11 PAL bytes around the shorter title",
+      "0x3142f0": "Screen storage maps only 1200 of 1344 bytes",
+      "0x314840": "Camera storage maps only 10080 of 10464 bytes",
+      "0x3172f0": "Battle state mapping omits 24 bytes",
+      "0x3238d0": "Pad mapping splits at the hold fields and the regional symbol is four bytes later",
+      "0x326ec0": "No SLPM-65115 save product slot",
+      "0x326ed0": "No Korean test product slot",
+      "0x326f10": "No International save title",
+      "0x36e748": "US grid initializer changes a type 2 start position",
+      "0x567eb0": "US language setting",
+      "0x567eb1": "NTSC video mode"
+    }
+  },
   "regions": {
     ".data": [
       ["g_ChrFlag2Ids", "0x300500"],
