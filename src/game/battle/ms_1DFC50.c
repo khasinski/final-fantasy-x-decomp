@@ -412,3 +412,37 @@ void MsSetBallSpline(int id) {
         break;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsChrSeGet takes a base index from the low byte. The high bits
+ * select the character bank and the variant added to the index. */
+enum {
+    SE_NONE         = 0xff,
+    SE_CYCLE_FOUR   = 0x100,
+    SE_CYCLE_TWO    = 0x200,
+    SE_WATER_PLUS1  = 0x400,
+    SE_WATER_PLUS8  = 0x800,
+    SE_CHR_BANK     = 0x1000,
+};
+
+u16 g_BtlChrSeTable[33] PAL_DATA("btl_chr_se") = {
+    0, 1, 2, 3, 4, SE_WATER_PLUS1 | 11,
+    SE_CHR_BANK | SE_CYCLE_FOUR, SE_CHR_BANK | 4, SE_CHR_BANK | 5,
+    SE_NONE, SE_NONE, 10, 10, 10, 9, 9, 9, 9, 9,
+    SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE,
+    SE_WATER_PLUS8 | 5, SE_WATER_PLUS1 | 14, SE_WATER_PLUS1 | 16, 18, SE_NONE,
+};
+
+u16 g_BtlChrSeTableOther[33] PAL_DATA("btl_chr_se_other") = {
+    0, 1, 2, 3, 4, SE_WATER_PLUS1 | 11, SE_CYCLE_TWO | 6, SE_NONE, 8,
+    SE_NONE, SE_NONE, 10, 10, 10, 9, 9, 9, 9, 9,
+    SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE, SE_NONE,
+    SE_WATER_PLUS8 | 5, SE_WATER_PLUS1 | 14, SE_WATER_PLUS1 | 16, 18, SE_NONE,
+};
+
+u16 g_BtlChrSeTableMonster[33] PAL_DATA("btl_chr_se_monster") = {
+    19, 19, 19, SE_NONE, SE_NONE, 4, SE_CYCLE_TWO | 5, SE_CYCLE_TWO | 5, SE_CYCLE_TWO | 5,
+    0, 1, 2, 3, 11, 7, 8, 9, 10, 20, 12, 13, 14, 15, 16, 17, 18,
+    SE_NONE, 21, SE_NONE, 22, SE_NONE, SE_NONE, 23,
+};
+#endif

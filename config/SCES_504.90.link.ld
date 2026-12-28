@@ -881,7 +881,22 @@ SECTIONS
         build/src/game/battle/ms_1DF1C0.c.o(.data.btl_shout_streams)
         ASSERT(. == ADDR(.data) + 0x1fa90, "Wrong size: build/src/game/battle/ms_1DF1C0.c.o(.data.btl_shout_streams)");
         . = 0x31ff90 - 0x300500;
-        build/build/cut/data.data_0031FF90.s.o(.data)
+        build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se)
+        ASSERT(. == ADDR(.data) + 0x1fad2, "Wrong size: build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se)");
+        . = 0x31ffd2 - 0x300500;
+        build/build/cut/data.data_0031FFD2.s.o(.data)
+        . = 0x31ffd8 - 0x300500;
+        D_00320000 = . + 0x28;
+        build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_other)
+        ASSERT(. == ADDR(.data) + 0x1fb1a, "Wrong size: build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_other)");
+        . = 0x32001a - 0x300500;
+        build/build/cut/data.data_0032001A.s.o(.data)
+        . = 0x320020 - 0x300500;
+        D_00320034 = . + 0x14;
+        build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_monster)
+        ASSERT(. == ADDR(.data) + 0x1fb62, "Wrong size: build/src/game/battle/ms_1DFC50.c.o(.data.btl_chr_se_monster)");
+        . = 0x320062 - 0x300500;
+        build/build/cut/data.data_00320062.s.o(.data)
         . = 0x3200a8 - 0x300500;
         build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)
         ASSERT(. == ADDR(.data) + 0x20e18, "Wrong size: build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)");
