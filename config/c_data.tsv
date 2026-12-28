@@ -191,6 +191,7 @@ game/battle/ms_1B89D8	.data.ms_player_windows	0x3194c0	0x4
 game/battle/ms_1BC440	.data.ms_save_body	0x3194d0	0x64b8	g_SaveAbilityMap=0x21ec	g_SaveWalkMap=0x350c	g_SaveMenu=0x3d0c	g_SaveMenuOptionsHigh=0x3d0e	g_TOAlbhedFlg=0x3d10	g_SaveBattleCount=0x3d14	g_SaveMenuPanel=0x3d28	g_SaveGil=0x3d48	g_SaveInParty=0x3d58	D_0031D229=0x3d59	D_0031D22A=0x3d5a	g_SaveOutParty=0x3d5b	D_0031D23C=0x3d6c	g_SaveYoujinbouCom=0x3da4	g_MsYoujinbouType=0x3da8	g_SaveEventFlags=0x3dcc	D_0031D31C=0x3e4c	g_SaveItemIds=0x3ecc	g_SaveItemCounts=0x40cc	g_SaveItemCheck=0x41cc	g_SaveItemUse=0x41ec	g_SaveMonsterMeet=0x440c	g_SaveMonsterDefeat=0x444c	g_SaveEquipment=0x449c	g_SavePartySlots=0x55cc	g_SavePartySlot0Weapon=0x55f9	g_SaveCommandUse=0x6034	g_SaveChrNames=0x634c
 game/battle/ms_1BC440	.data.ms_damage_percent	0x31f988	0x7c
 game/battle/ms_1C0C98	.data.btl_accuracy	0x31fa08	0x9
+game/battle/ms_1CCC10	.data.ms_event_effect_counter	0x31fa14	0x4
 game/battle/ms_1CE8E0	.data.btl_status	0x31fa18	0x34
 game/battle/ms_1CE8E0	.data.btl_effects	0x31fa50	0x120	D_0031FA50=0	g_StatusTable2=0x38
 game/battle/ms_1D8078	.data.btl_number_label3	0x31fb70	0x2

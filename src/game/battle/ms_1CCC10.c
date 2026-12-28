@@ -1101,3 +1101,8 @@ void MsEffectCameraCall(int v, int b) {
     }
     btl.effectCameraOn = b;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsEventEffectStart increments the serial after starting an overlay. */
+s32 g_MsEventEffectCounter PAL_DATA("ms_event_effect_counter") = 0;
+#endif
