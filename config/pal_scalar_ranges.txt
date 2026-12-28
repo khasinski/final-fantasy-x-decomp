@@ -1,0 +1,38 @@
+# Inclusive PAL storage bounds for reviewed +256 collisions only. The audit
+# pins the complete (site, value) set. Do not ignore new words in these spans.
+3038c0 3038c8 paired 16-bit character ROM module IDs
+307e80 307e98 specular texture descriptor, indexed format 19 and dimensions
+307fb0 307fb4 BMP header straddling pixel offset 54 and DIB size 40
+30badc 30bdac ATEL character conversion tables, two 16-bit codes per word
+30d4b0 30d4b0 tail of the movie CD ID alphabet
+30d8bc 30dab0 repeated encoded AC3 silence blocks
+30deb4 30deb4 title text ending in NAL
+30ed18 30ed18 packed filename ending in idx
+31fb90 31fb9c battle number animation frame bytes
+31ffcc 320058 character and monster sound indices
+321488 323620 TO shape bank sprite geometry
+323708 323708 fallback text ending in three semicolons
+324980 324984 menu opcode lengths and packed menu parameters
+3259d0 325a08 AeonStat currentOffset and baseOffset at +12 in 28-byte rows
+325d84 325d84 MenuConfigItem tail at +36, unchanged while the packet buffer moves
+3265d8 326d4c menu sprite rectangle fields
+3271b8 3271b8 filename suffix bin
+32861c 338224 embedded PPP particle resource after its relocated pointer array
+338270 33ca0c Sphere Grid ring, marker, panel and window geometry
+33ca34 36dc98 paired Sphere Grid OMD board assets, repeated vertex and colour fields
+36e698 36e6c4 Auron overdrive button masks
+36e750 36e750 Sphere Grid starting node IDs
+36e844 36e850 16-bit node lists with terminators
+3735b0 3735b4 halfword offsets for reversed V coordinates
+373714 373718 opp_anmm_v halfword offsets at D_00373710
+373724 373724 opp_anmm_scale halfword channel offsets
+4f44f8 4f45c8 GS packet register lists inside 16-byte tags
+4f45d0 4f45d8 GS pixel format block sizes indexed by byte
+4f8a44 514900 embedded encounter OEF2 resource with file-relative offsets
+518dac 548f50 embedded effect texture OEF2 resource
+561f2c 561f4c paired samples of the quarter sine table
+5686e4 568d7c MIPS instructions in the kernel patch blobs
+56ff98 57001c menu icon rectangles and UV coordinates
+570dd8 570eb4 battle bar palette entries
+57721c 577318 newlib e_rem_pio2 base-2^24 digits of 2/pi
+57942c 57c5bc VU1 program packet instruction halves

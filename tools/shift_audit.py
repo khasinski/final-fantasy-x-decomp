@@ -9,6 +9,7 @@ import struct
 import tempfile
 
 from tools import overlay_targets as ov
+from tools import pointer_audit
 from tools.overlay_map import LO_USERS, written_gpr
 from tools.port_units import HI16, J26, LITERAL, LO16, R32, signed, word
 from tools.shift_pal import DELTA, INSERT, OUT, PAL
@@ -319,6 +320,9 @@ def main():
     parser.add_argument("--resident-only", action="store_true", help="skip group 0x11 compilation")
     args = parser.parse_args()
     report = resident()
+    pointer_audit.check_tables(pointer_audit.slots(OUT / "words.tsv"),
+                               pointer_audit.catalogue(Path("config/funcs.txt")),
+                               pointer_audit.instructions(sections((OUT / "control.elf").read_bytes())[".text"]))
     if not args.resident_only:
         with tempfile.TemporaryDirectory() as folder:
             objects = Path(folder)
