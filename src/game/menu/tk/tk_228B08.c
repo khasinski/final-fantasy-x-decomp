@@ -1164,3 +1164,14 @@ void TkMenuCloseStatusPageWindow(int page)
         window->openStep = -0xAA;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+V5Proc g_TkMenuStatusProcs __attribute__((section(".data.tk_status"))) = {
+    .update = (int (*)())TkMenuCtrlStatus,
+    .draw = (int (*)())MenuStatus_DrawNop,
+    .onRegister = (void (*)(V5Proc *, int))TkMenuStatusClearWindowSlots,
+    .activate = (void (*)(V5Proc *, int))MenuStatus_Start,
+    .sleep = (void (*)(V5Proc *))TkMenuStatusCloseAllWindows,
+    .remove = (void (*)(V5Proc *))MenuStatus_RemoveNop,
+};
+#endif
