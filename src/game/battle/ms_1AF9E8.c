@@ -1006,3 +1006,10 @@ void MsBtlReadCueDone(void) {
         btl.readCues[btl.readCueHead].state = 2;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsBtlReadCueRegistWeapon checks model IDs up to the zero sentinel. */
+u16 g_MsBtlReadCueWeaponModels[] PAL_DATA("ms_weapon_models") = {
+    0x4033, 0x4034, 0x4035, 0x4036, 0x4037, 0x4038, 0x3017, 0,
+};
+#endif

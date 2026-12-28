@@ -775,6 +775,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x16dea, "Wrong size: build/src/game/battle/ms_1ACFD8.c.o(.data.ms_menu_preload)");
         . = 0x3172ea - 0x300500;
         build/build/cut/data.data_003172EA.s.o(.data)
+        . = 0x319468 - 0x300500;
+        build/src/game/battle/ms_1AF9E8.c.o(.data.ms_weapon_models)
+        ASSERT(. == ADDR(.data) + 0x18f78, "Wrong size: build/src/game/battle/ms_1AF9E8.c.o(.data.ms_weapon_models)");
+        . = 0x319478 - 0x300500;
+        build/build/cut/data.data_00319478.s.o(.data)
         . = 0x31fa18 - 0x300500;
         build/src/game/battle/ms_1CE8E0.c.o(.data.btl_status)
         ASSERT(. == ADDR(.data) + 0x1f54c, "Wrong size: build/src/game/battle/ms_1CE8E0.c.o(.data.btl_status)");
