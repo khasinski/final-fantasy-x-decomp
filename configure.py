@@ -8,6 +8,7 @@ Run the generated build inside the Docker image: `make build`.
 import glob, os, re, json
 import ninja_syntax
 from tools.ffxsyms import load_applied
+from tools.pal_fields import CALLBACKS, POINTERS, preserve_words
 
 CC = "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
 CROSS = "mipsel-linux-gnu-"
@@ -106,10 +107,11 @@ def cut(path, base, ranges):
     """Write the parts of a splat data file that lie in the address ranges to build/cut/. Returns [(address, file)]."""
     out = [(lo, f"build/cut/{os.path.basename(path)[:-2]}_{lo:08X}.s") for lo, hi in ranges]
     CUT[path] = [f for _, f in out]
-    newest = max(os.path.getmtime(f) for f in (path, "config/newlib_sections.tsv", "config/c_rodata.json", "configure.py"))
+    newest = max(os.path.getmtime(f) for f in (path, "config/newlib_sections.tsv", "config/c_rodata.json",
+                                              "configure.py", "tools/pal_fields.py", CALLBACKS, POINTERS))
     if all(os.path.exists(f) and os.path.getmtime(f) > newest for _, f in out):
         return out
-    lines = open(path).read().split("\n")
+    lines = preserve_words(open(path).read()).split("\n")
     first = next(i for i, l in enumerate(lines) if l.startswith((".org", "nonmatching")))
     os.makedirs("build/cut", exist_ok=True)
     for (lo, hi), (_, name) in zip(ranges, out):
@@ -284,7 +286,15 @@ for s in sorted(glob.glob("asm/**/*.s", recursive=True)):
         continue  # C units include any required assembly through INCLUDE_ASM or INCLUDE_HASM
     if s in CUT:
         continue  # overlaps newlib objects: the rest of it is in build/cut
-    o = f"build/{s}.o"; n.build(o, "as", s); objs.append(o)
+    source = s
+    if s.startswith("asm/data/rodata/"):
+        raw = open(s).read()
+        filtered = preserve_words(raw)
+        if filtered != raw:
+            source = f"build/cut/{os.path.basename(s)}"
+            with open(source, "w") as out:
+                out.write(filtered)
+    o = f"build/{s}.o"; n.build(o, "as", source); objs.append(o)
 for s in sorted(f for fs in CUT.values() for f in fs):
     o = f"build/{s}.o"; n.build(o, "as", s); objs.append(o)
 for gap_s in LIT4_GAPS:

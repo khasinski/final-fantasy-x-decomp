@@ -1,12 +1,22 @@
 """Synthetic checks for the PAL growth experiment. No retail inputs needed."""
 import struct
 import unittest
+from unittest.mock import patch
 
 from tools import shift_audit as audit
 from tools import shift_pal as pal
+from tools.pal_fields import preserve_words
 
 
 class ShiftTest(unittest.TestCase):
+    def test_only_documented_split_pointers_relocate(self):
+        symbol = "/* 211234 00310234 03002000 */ .word D_00200000 + 0x3"
+        with patch("tools.pal_fields.fields", return_value={0x310234}):
+            self.assertEqual(preserve_words(symbol), symbol)
+            other = symbol.replace("00310234", "00310238")
+            self.assertTrue(preserve_words(other).endswith(".word 0x00200003"))
+            self.assertEqual(preserve_words(".word local_label"), ".word local_label")
+
     def test_control_and_insertion(self):
         template = """build/src/sdk/crt0.S.o(.text)
 . = 0x2e9828 - 0x100000;

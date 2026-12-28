@@ -154,15 +154,25 @@ def evidence(names, data):
     annotations = dict(pointer_sites(Path("config/ee_data/pal_pointers.tsv")))
     tags = {a: "field_" + k for a, k in annotations.items()}
     templates = json.loads(Path("config/pal_callbacks.json").read_bytes())
+    for base, slots in templates.items():
+        for i, name in enumerate(slots):
+            if name:
+                site = int(base, 0) + 4*i
+                if names[name] != word(data[1], site - data[0]):
+                    raise ValueError(f"Incorrect callback at {site:#x}")
+                tags.setdefault(site, "pal_callback")
     for path in sorted(Path("config/targets").glob("*.json")):
         for record in json.loads(path.read_bytes()).get("callback_tables", {}).values():
             base, start = record["pal"], record["first"]
             for i in range(start, start + record["count"]):
                 if templates[base][i]:
                     site = int(base, 0) + 4*i
-                    if names[templates[base][i]] != word(data[1], site - data[0]):
-                        raise ValueError(f"Incorrect callback at {site:#x}")
                     tags[site] = "shared_callback"
+    for line in Path("config/newlib_sections.tsv").read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            unit, section, addr, size = line.split()
+            for site in range(int(addr, 0), int(addr, 0) + int(size, 0), 4):
+                tags.setdefault(site, "newlib")
     pattern = r"^ \.rodata\.cjt\d+\s+(0x\w+)\s+(0x\w+)\s+build/"
     for addr, size in re.findall(pattern, (OUT / "control.map").read_text(), re.M):
         base = int(addr, 16)
@@ -195,6 +205,12 @@ def data_audit(old, new, refs, syms):
                     continue
                 kind, name, _, absolute = refs.get(site, ("raw", "-", 0, False))
                 tag = tags.get(site, "candidate")
+                if tag == "newlib" and kind == "raw":
+                    tag = "candidate"
+                if a != b and tag == "candidate":
+                    raise ValueError(f"Unclassified data moved at {site:#x}")
+                if tag != "candidate" and b != shift(a):
+                    raise ValueError(f"Wrong {tag} at {site:#x}")
                 if tag in ("switch", "field_func") and not INSERT <= a < TEXT_END:
                     raise ValueError(f"Expected code pointer at {site:#x}")
                 if tag == "vu_ref" and a != base + 16:

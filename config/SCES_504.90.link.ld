@@ -1701,6 +1701,3 @@ SECTIONS
     }
     /DISCARD/ : { *(.MIPS.abiflags) *(.reginfo) *(.gnu.attributes) *(.comment) *(.pdr) *(.mdebug*) }
 }
-
-/* Existing data points inside the full 122-entry character jump table. */
-D_005699AC = 0x005699AC;
