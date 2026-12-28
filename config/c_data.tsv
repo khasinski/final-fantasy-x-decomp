@@ -105,6 +105,7 @@ sdk/libcdvd/libcdvd	.data.cd_ready_bind	0x566404	0x4
 sdk/libcdvd/libcdvd	.data.cd_scmd_bind	0x566408	0x4
 sdk/libcdvd/libcdvd	.data.cd_init_bind	0x56640c	0x4
 sdk/libgcc/libgcc2	.data.crt_dtor_cursor	0x567eb4	0x4
+sdk/libkernl/tty	.data.sbrk_cursor	0x568634	0x4
 sdk/libkernl/tty_2F9318	.data.tty_sink	0x568de8	0x4
 sdk/libkernl/libkernl_2FBBE8	.data.fio_slot_semas	0x568df8	0x80
 sdk/libkernl/libkernl_2FBBE8	.data.fio_sema	0x568e7c	0x4

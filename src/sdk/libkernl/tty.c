@@ -853,3 +853,9 @@ int kCopy(u32 *dst, u32 *src, u32 n)
 void GetEntryAddress(void);
 INCLUDE_HASM("sdk/libkernl/tty", GetEntryAddress);
 #endif
+
+#if defined(__R5900__) && !defined(FFX_PARTIAL_EE)
+/* sbrk starts at the linker symbol just beyond resident storage. */
+extern char D_7953E8[];
+u32 g_SbrkCurrentPtr PAL_DATA("sbrk_cursor") = (u32)D_7953E8;
+#endif
