@@ -563,6 +563,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0xb540, "Wrong size: build/src/game/atel/atel_14B260.c.o(.data.atel_empty)");
         . = 0x30ba40 - 0x300500;
         build/build/cut/data.data_0030BA40.s.o(.data)
+        . = 0x30bde8 - 0x300500;
+        build/src/game/chr/chr_14F3E0.c.o(.data.atel4)
+        ASSERT(. == ADDR(.data) + 0xbd58, "Wrong size: build/src/game/chr/chr_14F3E0.c.o(.data.atel4)");
+        . = 0x30c258 - 0x300500;
+        build/build/cut/data.data_0030C258.s.o(.data)
         . = 0x30e8c8 - 0x300500;
         build/src/game/sa/sa_task.c.o(.data.sa_start)
         ASSERT(. == ADDR(.data) + 0xe3e8, "Wrong size: build/src/game/sa/sa_task.c.o(.data.sa_start)");
