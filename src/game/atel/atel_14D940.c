@@ -1494,3 +1494,12 @@ u16 AtelGetItemMapY(void)
 {
     return TkGetSaveEventAddress()->itemMap.y;
 }
+
+#ifndef FFX_PARTIAL_EE
+/* The September debug display above indexes one format per party member. */
+extern char D_0056B260[], D_0056B248[], D_0056B230[], D_0056B218[];
+extern char D_0056B200[], D_0056B1E8[], D_0056B1D0[];
+char *g_AtelPartyNameFormats[7] __attribute__((section(".data.atel_party"))) = {
+    D_0056B260, D_0056B248, D_0056B230, D_0056B218, D_0056B200, D_0056B1E8, D_0056B1D0
+};
+#endif
