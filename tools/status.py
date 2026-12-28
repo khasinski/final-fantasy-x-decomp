@@ -121,8 +121,10 @@ assembly, so functions that only use register pins stay in the first row.
 The [source report](docs/progress.json) counts {report['quality']['total']['asm_register_pin']:,} register pins across the tree.
 See [how the counts work](docs/REPORTING.md).
 
-Most of PAL `.data` is still a blob from the retail executable. Compiled
-sources supply {data['source']:,} of its {data['bytes']:,} bytes in the packed ELF.
+Of {data['bytes']:,} bytes in packed PAL `.data`, typed C definitions supply
+{data['source']:,} bytes. The split retail ELF supplies {data['extracted_assets']:,} bytes of
+[identified assets](docs/PAL_C_DATA.md) and {data['unclassified_blob']:,} bytes still
+unclassified, which may include additional assets.
 The linker map covers {data['link_span']['bytes']:,} bytes, including
 {data['link_span']['bytes'] - data['bytes']:,} trailing bytes outside the packed section.
 The link has {link['absolute_globals']:,} absolute symbols among {link['globals']:,} globals and

@@ -50,6 +50,39 @@ def data_totals(tags):
                 retail_converted=counts[4])
 
 
+def pal_assets(elf, base, raw, tags):
+    """Count only identified, disc-backed spans within packed PAL .data."""
+    addresses = {name: addr for name, addr, *_ in symbols(elf)}
+    assets = {}
+    end = base
+    for name in ("g_AbmapMapBoardModel", "g_AbmapMapBoardModelAlt",
+                 "g_OpEncounterOef2Buf", "g_OpEtTexOef2"):
+        start = addresses[name]
+        data = memoryview(raw)[start - base:]
+        if name.startswith("g_Abmap"):
+            # OmdH with packed xyz vertices and no normals.
+            va, na, vc, nc = struct.unpack_from("<II2xhh", data, 8)
+            if nc or vc <= 0 or va + 6 * vc != na:
+                raise ValueError(f"{name}: unexpected board model layout")
+            size = na
+        else:
+            # op_oef2_set resolves texture payloads from the relocation header.
+            # Stop at the last payload, excluding any unproven trailing space.
+            tables = struct.unpack_from("<16I", data)
+            textures, reloc = tables[2], tables[15]
+            directory = struct.unpack_from("<16I16H", data, reloc)
+            offsets, count = reloc + directory[2], directory[16 + 2]
+            size = max(reloc + struct.unpack_from("<I", data, offsets + i * 4)[0]
+                       + struct.unpack_from("<I", data, textures + i * 32 + 16)[0]
+                       for i in range(count))
+        if (start < end or start + size > base + len(tags)
+                or tags.count(2, start - base, start - base + size) != size):
+            raise ValueError(f"{name}: invalid or overlapping retail asset")
+        end = start + size
+        assets[name] = size
+    return assets
+
+
 def pal_data(elf, link_map):
     """Use actual input section extents. Ignore the discarded section list."""
     report = {}
@@ -70,6 +103,11 @@ def pal_data(elf, link_map):
             raise ValueError(f"Unattributed bytes in {name}")
         packed = LAYOUTS["pal"].sections()[name][1]
         report[name] = dict(data_totals(tags[:packed]), link_span=data_totals(tags))
+        if name == ".data":
+            assets = pal_assets(elf, base, raw, tags[:packed])
+            count = sum(assets.values())
+            report[name].update(assets=assets, extracted_assets=count,
+                                unclassified_blob=report[name]["retail_elf"] - count)
     return report
 
 

@@ -97,6 +97,12 @@ packed extent plus its full `link_span`. In particular the linker includes
 100 more bytes at the end of `.data` than the stripped file's section header.
 Use `link_span` to reproduce measurements taken from the link map.
 
+Packed PAL `.data` further divides `retail_elf` into `extracted_assets`
+and `unclassified_blob`. The `assets` dictionary gives the measured length
+of each identified resource. These spans must be disjoint and come
+entirely from the disc split. See the [pilot](PAL_C_DATA.md) for the
+header fields and limits of this count.
+
 For other targets, `target_image` records each write in packing order. A later
 initializer replaces the provenance of the underlying copied range.
 `source` includes linked data and explicit initializers from code or release

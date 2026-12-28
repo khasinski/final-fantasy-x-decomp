@@ -48,11 +48,13 @@ assembly, so functions that only use register pins stay in the first row.
 The [source report](docs/progress.json) counts 201 register pins across the tree.
 See [how the counts work](docs/REPORTING.md).
 
-Most of PAL `.data` is still a blob from the retail executable. Compiled
-sources supply 1,896 of its 2,525,596 bytes in the packed ELF.
+Of 2,525,596 bytes in packed PAL `.data`, typed C definitions supply
+2,968 bytes. The split retail ELF supplies 543,008 bytes of
+[identified assets](docs/PAL_C_DATA.md) and 1,979,620 bytes still
+unclassified, which may include additional assets.
 The linker map covers 2,525,696 bytes, including
 100 trailing bytes outside the packed section.
-The link has 124 absolute symbols among 22,417 globals and
+The link has 124 absolute symbols among 22,415 globals and
 96 bytes between linked `.text` and the fixed start of `.data`.
 
 ### Battle effects

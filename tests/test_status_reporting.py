@@ -26,6 +26,11 @@ class PublishedReport(unittest.TestCase):
     def test_readme_matches_published_report(self):
         self.assertEqual(self.readme, render(self.readme, self.report))
 
+    def test_pal_asset_accounting(self):
+        data = self.report["targets"]["pal"]["ee"]["data"][".data"]
+        self.assertEqual(sum(data["assets"].values()), data["extracted_assets"])
+        self.assertEqual(data["retail_elf"], data["extracted_assets"] + data["unclassified_blob"])
+
     def test_check_rejects_stale_number(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

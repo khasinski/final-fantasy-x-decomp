@@ -2148,21 +2148,29 @@
         },
         "data": {
           ".data": {
+            "assets": {
+              "g_AbmapMapBoardModel": 101368,
+              "g_AbmapMapBoardModelAlt": 101368,
+              "g_OpEncounterOef2Buf": 132880,
+              "g_OpEtTexOef2": 207392
+            },
             "bytes": 2525596,
+            "extracted_assets": 543008,
             "link_span": {
               "bytes": 2525696,
               "retail_converted": 0,
-              "retail_copy": 2523800,
-              "retail_elf": 2523800,
+              "retail_copy": 2522728,
+              "retail_elf": 2522728,
               "retail_relocated": 0,
-              "source": 1896,
+              "source": 2968,
               "zero_fill": 0
             },
             "retail_converted": 0,
-            "retail_copy": 2523700,
-            "retail_elf": 2523700,
+            "retail_copy": 2522628,
+            "retail_elf": 2522628,
             "retail_relocated": 0,
-            "source": 1896,
+            "source": 2968,
+            "unclassified_blob": 1979620,
             "zero_fill": 0
           },
           ".lit4": {
@@ -2206,11 +2214,11 @@
           "absolute_globals": 124,
           "after_text_bytes": 96,
           "fallback_addresses": 0,
-          "globals": 22417,
+          "globals": 22415,
           "included_addresses": {
             "build/pal_externals.ld": 124
           },
-          "relative_placements": 514,
+          "relative_placements": 516,
           "section_addresses": 6,
           "symbol_addresses": 0
         }
