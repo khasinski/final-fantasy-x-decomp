@@ -1,0 +1,343 @@
+old_path	new_path	basis	evidence	confidence
+src/game/abm/abm_25AEB0.c	src/game/abm/abmap_draw.c	descriptive	eiAbmDrawImmediate draws the board, links and character labels behind the Sphere Grid windows.	high
+src/game/abm/abm_265F78.c	src/game/abm/nkz_balance.c	descriptive	NkzSetLuluLimitTbl selects Overdrive thresholds alongside special sphere rules, equipment pricing and aeon growth.	medium
+src/game/abm/abmap_256098.c	src/game/abm/abmap_2d.c	descriptive	abmap_draw_window_frame and abmap_draw_notice submit 2D packets for frames and text alongside node and sphere item tests.	medium
+src/game/abm/ei_258140.c	src/game/abm/abmap_data.c	descriptive	LoadAbmap and AbmapStoreSave transfer the grid, and AbmapCalcMoveCosts follows its links.	high
+src/game/abm/ei_260A70.c	src/game/abm/abmap_main.c	descriptive	The ability map menu calls eiAbmStart, eiAbmCalc and eiAbmDraw to run the Sphere Grid cursor and movement states.	high
+src/game/atel/atel_126D68.c	src/game/atel/atel_cmd_bind.c	descriptive	g_AtelNativeTableId0 registers SetModel and AttachCamera commands that bind a script worker to an object.	high
+src/game/atel/atel_127970.c	src/game/atel/atel_cmd_move.c	descriptive	MoveStart and TurnStart use the script's speed, frame count and angle settings, with separate wait commands.	high
+src/game/atel/atel_128A58.c	src/game/atel/atel_cmd_control.c	descriptive	PadPressed, TriggerSetLine and SetTalkRange expose player input and interaction triggers to field scripts.	high
+src/game/atel/atel_12A0B8.c	src/game/atel/atel_cmd_msg.c	descriptive	Native_006a_MsgOpen and the MsgSelect poll and result handlers manage dialogue alongside map entrance queries.	medium
+src/game/atel/atel_12AF80.c	src/game/atel/atel_cmd_angle.c	descriptive	Table 0 reads worker yaw, pitch and roll and stops a turn before replacing those angles.	high
+src/game/atel/atel_12B4F0.c	src/game/atel/atel_cmd_pos.c	descriptive	SetPosOnSpline and WorkerDistance handle actor coordinates alongside commands for message macros and colors.	medium
+src/game/atel/atel_12BC40.c	src/game/atel/atel_cmd_area.c	descriptive	SetSaveDicValue records the current location and SetBattleSceneGroup selects its encounters alongside battle flags.	medium
+src/game/atel/atel_12BEC0.c	src/game/atel/atel_cmd_display.c	descriptive	TkAnti commands set the screen shift and blend, while SetMapFadeFrames controls transition timing.	medium
+src/game/atel/atel_12C2D0.c	src/game/atel/atel_cmd_turn.c	descriptive	SetTurnMotions installs the four motion choices and GetTurnFrames adjusts playback for the remaining angle.	high
+src/game/atel/atel_12C788.c	src/game/atel/atel_cmd_voice.c	descriptive	VoiceStandby and VoiceStart poll the sound and disc state alongside party membership commands.	medium
+src/game/atel/atel_12CE80.c	src/game/atel/atel_cmd_effect.c	descriptive	EventEffectRead and EventEffectStart launch field effects and SEP commands pan and fade sounds.	high
+src/game/atel/atel_12D498.c	src/game/atel/atel_cmd_music.c	descriptive	MusicLoad, MusicPlay and MusicSetReplayPoint track event music alongside minimap and party signal commands.	medium
+src/game/atel/atel_12DD60.c	src/game/atel/atel_cmd_interact.c	descriptive	Table 0 tests touch range, changes affection and gil and accepts number input alongside sprite and sound commands.	medium
+src/game/atel/atel_12F2F8.c	src/game/atel/atel_cmd_choice.c	descriptive	Atel_MsgSelectStart opens a choice window for MsgChoice and MsgChoiceEx, which poll and return the selection.	high
+src/game/atel/atel_12F740.c	src/game/atel/atel_cmd_field.c	descriptive	Table 0 handles field rewards, the Al Bhed dictionary scan, music, footsteps, rumble and battle transitions.	medium
+src/game/atel/atel_135510.c	src/game/atel/atel_cmd_config.c	descriptive	The end of native table 0 controls pause, soft reset, HDD settings and text language.	high
+src/game/atel/atel_135B90.c	src/game/atel/atel_callback.c	descriptive	AtelExecCallbackQue advances named steps registered by battle recovery and equipment menus.	high
+src/game/atel/atel_135E88.c	src/game/atel/atel_snd3d.c	descriptive	AtelExecSound updates volume and pan for 16 positional sound slots relative to the listener.	high
+src/game/atel/atel_1365D0.c	src/game/atel/atel_debug.c	descriptive	g_AtelNativeTableId12 registers debug commands including SaveEventToHost, map loading and sound tests.	high
+src/game/atel/atel_137250.c	src/game/atel/atel_debug_items.c	descriptive	Table 12 offers FullItem, FullCommand and primer grants beside audio and field tests.	medium
+src/game/atel/atel_137A00.c	src/game/atel/atel_debug_save.c	descriptive	Table 12 reads and writes typed fields by save offset and runs CopyToSaveRam for tutorial saves.	high
+src/game/atel/atel_1382E0.c	src/game/atel/atel_light.c	descriptive	Atel_SaveLights and Atel_RestoreLights preserve field light colors and directions across battles.	high
+src/game/atel/atel_138588.c	src/game/atel/atel_map.c	descriptive	AtelGetBinHdrExpand reads map resources and AtelMapLoad and AtelSetEventJump2 handle field transitions.	medium
+src/game/atel/atel_13A5D8.c	src/game/atel/atel_actor_work.c	descriptive	AtelGetActorBufferSize counts bytes for actor and trigger records and AtelGetPosWorkAdrs finds the actor's position.	medium
+src/game/atel/atel_13A7E0.c	src/game/atel/atel_text.c	descriptive	Msg_Text and Msg_TextAlt resolve the current controller's text offsets and AtelGetMessageOptions reads the entry flags.	high
+src/game/atel/atel_13A940.c	src/game/atel/atel_actor.c	descriptive	AtelGetBasicWork resolves workers and Atel_RunCtrlWorkers runs their scripts after motion and input setup.	high
+src/game/atel/atel_13CA30.c	src/game/atel/atel_script_entry.c	descriptive	AtelGetEntryPoint reads the actor's entry table for signal dispatch and script level resets.	high
+src/game/atel/atel_13CA80.c	src/game/atel/atel_script.c	descriptive	Script_Run fetches bytecode, updates the operand stack and variables, and issues native calls and actor requests.	high
+src/game/atel/atel_141FF0.c	src/game/atel/atel_signal.c	descriptive	AtelRegistSignalMain queues requests by level and AtelStartSignal dispatches the selected actor entry.	high
+src/game/atel/atel_143910.c	src/game/atel/atel_break.c	descriptive	AtelRegistBreakPointer saves the original opcode and patches in 0x40 until AtelClearBreakPointer restores it.	high
+src/game/atel/atel_143BD0.c	src/game/atel/atel_ctrl.c	descriptive	AtelSetUpCtrlWork initializes script controllers and AtelExec and AtelMenuExec run their actors.	high
+src/game/atel/atel_145938.c	src/game/atel/atel_battle.c	descriptive	AtelEventSetUpForBattle suspends field state and AtelBattleEndCallback queues restoration of music, map and actors.	high
+src/game/atel/atel_148660.c	src/game/atel/atel_event_actor.c	descriptive	AtelGetEventCharHandleFromID and related accessors switch to controller zero to transfer models to battle.	high
+src/game/atel/atel_148F40.c	src/game/atel/atel_field.c	descriptive	AtelExecEventSound, AtelEventRegistFootInfo and AtelBindFp manage field sound and actor effects alongside guide map state.	medium
+src/game/atel/atel_14B260.c	src/game/atel/atel_native.c	descriptive	AtelGetOperation splits the opcode into table and slot for AtelCallNative and AtelPollNative.	high
+src/game/atel/atel_14C3A8.c	src/game/atel/atel_shape.c	descriptive	AtelRegistShape and AtelExecDrawShape animate and draw the event script's 128 sprite slots.	high
+src/game/atel/atel_14D610.c	src/game/atel/atel_map_page.c	descriptive	AtelApplyPendingPage switches background or ID pages and AtelRecoverPreBgPage restores them after battle, alongside name conversion.	medium
+src/game/atel/atel_14D940.c	src/game/atel/atel_event.c	descriptive	AtelEventSetUp loads the script, Atel_EventFrame steps it and AtelEventRemove frees its resources.	high
+src/game/atel/tk_138220.c	src/game/atel/tk_msg_speed.c	descriptive	TkSetMessageSpeed stores two language factors and the message window calls TkGetMessageSpeed to advance text.	high
+src/game/atel/tk_14CE18.c	src/game/atel/tk_vibrate.c	descriptive	AtelExecVibrate calls Vibrate_UpdateVolume to combine eight rumble slots into two motor strengths.	high
+src/game/battle/battle_1543E0.c	src/game/battle/ms_cam_cmd.c	descriptive	g_AtelNativeTableId6 dispatches camera commands that move and filter the eye and look-at points.	high
+src/game/battle/battle_155930.c	src/game/battle/ms_cam_cmd_target.c	descriptive	Table 6 places the camera using weighted data points or offsets from battle characters via MsAtelCameraSetBtl.	high
+src/game/battle/battle_1561A0.c	src/game/battle/ms_cam_cmd_screen.c	descriptive	Table 6 commands move linked screen windows and call MsAtelScreenShake and MsAtelCameraShake.	high
+src/game/battle/battle_1E4C30.c	src/game/battle/ms_effect_cam.c	descriptive	MsEffectSetCameraBuf and its float counterpart pass effect parameters to camera scripts through two 16-entry buffers.	high
+src/game/battle/battle_1EA000.c	src/game/battle/ms_native_action.c	descriptive	Table 7 handlers issue commands, search actors by property, direct movement and play voices during actions.	high
+src/game/battle/battle_1EED50.c	src/game/battle/ms_native_action_time.c	descriptive	The isolated float handler Native_70f0_btlGetCameraCount returns g_BtlFramesSinceAction for table 7.	high
+src/game/battle/battle_1EED60.c	src/game/battle/ms_native_action_effect.c	descriptive	The rest of the split action unit starts hit effects, weapon afterimages and magic through table 7.	high
+src/game/battle/battle_1EF4E8.c	src/game/battle/ms_native_effect_wait.c	descriptive	Table 7 waits for hit, normal and stone effects, followed by the table 9 test print and MsNativeGetBuildDateString.	high
+src/game/battle/ms_153EA0.c	src/game/battle/ms_cam_bind.c	descriptive	MsAtelGetCameraID allocates camera handles by kind and MsBindCamera attaches one to the script actor.	high
+src/game/battle/ms_1570A0.c	src/game/battle/ms_cam_cmd_spline.c	descriptive	MsAtelCameraSpline uses script data or the two 32-point buffers for camera and look-at paths.	high
+src/game/battle/ms_1A56F8.c	src/game/battle/ms_camera.c	descriptive	MsCameraProcess updates eye and look-at tracks for three cameras and MsScreenProcess builds the window matrices.	high
+src/game/battle/ms_1AC0B8.c	src/game/battle/ms_vector.c	descriptive	MsVectorPolar2Rect, MsCameraMatrix and VU0 products share the unit with brnd and MsGetVectorBuildDateString.	high
+src/game/battle/ms_1ACFD8.c	src/game/battle/ms_battle.c	descriptive	MsBattleInit and MsBattleFree bracket encounter selection and transfer character models between field and battle.	high
+src/game/battle/ms_1AF9E8.c	src/game/battle/ms_load.c	descriptive	MsBtlReadManage stages scene and monster loading and MsBtlReadCueManage services queued model and weapon reads.	high
+src/game/battle/ms_1B15C8.c	src/game/battle/ms_atel.c	descriptive	MsAtelRegist registers scene, monster and camera scripts and MsAtelRequestExe dispatches requests to them.	high
+src/game/battle/ms_1B3388.c	src/game/battle/ms_formation.c	descriptive	MsBtlListEncount indexes encounter records and MsBtlGetPos reads party and monster positions from the formation table.	high
+src/game/battle/ms_1B4100.c	src/game/battle/ms_chr.c	descriptive	MsBtlChrGetMem allocates battle character and weapon records and MsBtlChrRegist creates their models.	high
+src/game/battle/ms_1B5298.c	src/game/battle/ms_chr_visible.c	descriptive	MsSetChrVisible combines hide requests for characters and weapons alongside shadow, transparency and collision controls.	high
+src/game/battle/ms_1B63B8.c	src/game/battle/ms_chr_pos.c	descriptive	MsGetChrCenterPos and MsGetChrTopPos resolve model positions and MsSetChrDirTarget turns the character.	high
+src/game/battle/ms_1B72F0.c	src/game/battle/ms_target.c	descriptive	MsGetChrBit expands target codes into character masks and MsSetTargetDir records angles for selected targets.	high
+src/game/battle/ms_1B89D8.c	src/game/battle/ms_chr_init.c	descriptive	MsSetRamChrData and MsSetRamMonData populate combatants from save and monster records and build command lists.	high
+src/game/battle/ms_1BA7D0.c	src/game/battle/ms_chr_param.c	descriptive	MsSetRamChrParam combines equipment and saved stats, and MsGetCTBlist predicts the next 32 turns.	high
+src/game/battle/ms_1BB380.c	src/game/battle/ms_damage_info.c	descriptive	MsGetDamageInfo, MsMergeDamage and MsGetDamageResult inspect target hit slots alongside status and command lookups.	high
+src/game/battle/ms_1BC440.c	src/game/battle/ms_save.c	descriptive	MsSetSaveStartGame initializes g_SaveData and MsSetSaveData writes party changes back after battle.	high
+src/game/battle/ms_1BF978.c	src/game/battle/ms_inventory.c	descriptive	MsSaveItemUse consumes items and MsEquipSaveWeapon and MsRemoveSaveWeapon manage saved equipment slots.	high
+src/game/battle/ms_1C0720.c	src/game/battle/ms_ctb.c	descriptive	MsSetFirstCTB and MsGetNextCTB determine initial and subsequent turn delays alongside weak state checks.	high
+src/game/battle/ms_1C0C98.c	src/game/battle/ms_damage_calc.c	descriptive	MsCalcDamageCommand selects targets and DmgCalc handles hit checks, elemental modifiers and status rolls.	high
+src/game/battle/ms_1C5E90.c	src/game/battle/ms_damage_apply.c	descriptive	MsSetDamage applies calculated hits, registers damage numbers and triggers death or automatic recovery.	high
+src/game/battle/ms_1C8C80.c	src/game/battle/ms_battle_loop.c	descriptive	The main loop calls MsBattleProcess each frame to advance CTB, dispatch commands and resolve battle outcomes.	high
+src/game/battle/ms_1CCC10.c	src/game/battle/ms_effect.c	descriptive	MsEffectRead loads the magic overlay and MsEffectProcess runs its frame callbacks until release.	high
+src/game/battle/ms_1CE8E0.c	src/game/battle/ms_effect_common.c	descriptive	MsEtEffectRead loads resident effects and MsStatusEffectCheck synchronizes active effects and model colors.	high
+src/game/battle/ms_1D00D8.c	src/game/battle/ms_command.c	descriptive	MsCommandCueProcess calls MsParseCommand to choose effects and motions or perform party and aeon swaps.	high
+src/game/battle/ms_1D2170.c	src/game/battle/ms_motion.c	descriptive	MsMotionProcess starts pending animations and MsMoveChr updates position and head tracking across combatants.	high
+src/game/battle/ms_1D27C0.c	src/game/battle/ms_move.c	descriptive	MsMoveChrOne follows splines or homes in on targets, and MsGetChrPredictPos predicts a moving character's position.	high
+src/game/battle/ms_1D48D0.c	src/game/battle/ms_chr_stat.c	descriptive	MsGetChrStatInfo and MsSetChrStatInfo expose numbered properties used by battle scripts and MsActTargetSearch.	high
+src/game/battle/ms_1D8078.c	src/game/battle/ms_number.c	descriptive	MsNumberRegist queues digits for HP, MP and CTB changes and MsNumberDrawProcess draws them over combatants.	high
+src/game/battle/ms_1D8C28.c	src/game/battle/ms_turn.c	descriptive	Command and input queues drive turns, with MsCheckStatusBeforeAction and MsCheckStatusAfterAction applying status rules.	high
+src/game/battle/ms_1DBB50.c	src/game/battle/ms_menu.c	descriptive	MsMenuReadText loads menu names and help and MsGetMenuChrInfo exposes character status to battle windows.	high
+src/game/battle/ms_1DC7A0.c	src/game/battle/ms_reward.c	descriptive	MsGetItem and MsFieldItemGetRewards collect enemy drops and field treasure into BattleRewards records.	high
+src/game/battle/ms_1DD7B8.c	src/game/battle/ms_item_name.c	descriptive	MsImportantName looks up key items and MsWeaponNameNum chooses weapon and armor names from abilities and slots.	high
+src/game/battle/ms_1DF1C0.c	src/game/battle/ms_sound_load.c	descriptive	MsSEPtransRegist and MsSEPtransProcess queue and transfer battle sequences and wave banks to sound memory.	high
+src/game/battle/ms_1DFC50.c	src/game/battle/ms_chr_sound.c	descriptive	MsChrSeGet selects a character sound from g_BtlChrSeTable and MsChrSePlay registers positional playback.	medium
+src/game/battle/ms_1E08F0.c	src/game/battle/ms_motion_event.c	descriptive	Character animation calls MsEffectSignal to trigger hits, misses or damage alongside weapon changes and message queues.	medium
+src/game/battle/ms_1E1F40.c	src/game/battle/ms_sep3d.c	descriptive	MsSEP3Dprocess updates volume, pan and fades for the 16 positional sound slots in g_Sep3dList.	high
+src/game/battle/ms_1E2360.c	src/game/battle/ms_limit.c	descriptive	MsLimitTypeProcess advances Overdrive gauges and the command handlers resolve reels and Rikku's Mix.	high
+src/game/battle/ms_1E4CD0.c	src/game/battle/ms_native.c	descriptive	g_AtelNativeTableId7 registers battle script handlers for encounter control, messages, camera requests and action termination.	high
+src/game/battle/ms_1E7AF0.c	src/game/battle/ms_native_motion.c	descriptive	Table 7 handlers translate motion numbers, request animations and wait for character and weapon motions to finish.	high
+src/game/chr/ch_104528.c	src/game/chr/ch_name.c	family	ch_create_chrname, ch_create_name and ch_create_section format resource identifiers for the character cache and motion loader.	medium
+src/game/chr/ch_104718.c	src/game/chr/ch_seq.c	original	Ch_SetSequence and the motion checks pass g_ChSeqSource, src/chr/ch_seq.c at OPM 0x552828.	high
+src/game/chr/ch_106DC8.c	src/game/chr/ch_bind.c	family	Ch_BindToElemDirectOfs and the bone matrix and position queries support attachments, alongside a smaller group of footstep and motion sound routines.	medium
+src/game/chr/ch_1074A8.c	src/game/chr/ch_calc.c	original	Ch_CalcMain updates the character pool, with g_ChCalcSource and the block allocator both naming src/chr/ch_calc.c at OPM 0x552b50.	high
+src/game/chr/ch_10AD70.c	src/game/chr/ch_draw.c	original	Ch_DrawMain and the shadow and model checks use g_ChDrawSource, src/chr/ch_draw.c at OPM 0x552e48.	high
+src/game/chr/ch_10D0A0.c	src/game/chr/ch_draw_tex.c	family	OPM ch_draw.c checks at lines 1280 through 1301 continue in this part, which uploads textures and palettes over GIF and VIF1.	high
+src/game/chr/ch_110158.c	src/game/chr/ch_func.c	original	Position and movement accessors begin the CH_FUNC_CHECK sequence at line 9 of src/chr/ch_func.c, OPM 0x5533c0.	high
+src/game/chr/ch_1106A8.c	src/game/chr/ch_func_motion.c	family	OPM ch_func.c lines 276 through 429 include Ch_MotionSetMoves, speed, gravity, scale and visibility accessors.	high
+src/game/chr/ch_110910.c	src/game/chr/ch_func_model.c	family	OPM ch_func.c lines 434 through 640 handle model dimensions, individual part visibility, vertex and normal pointers and alpha.	high
+src/game/chr/ch_111B50.c	src/game/chr/ch_anim.c	original	Ch_Anim advances bone animation, with the character check at line 399 naming src/chr/ch_anim.c at OPM 0x553830.	high
+src/game/chr/ch_1132B8.c	src/game/chr/ch_data.c	original	The CD reads for characters and motion groups pass g_ChrRomReadSrcFileName, src/chr/ch_data.c at OPM 0x5538c0.	high
+src/game/chr/ch_113938.c	src/game/chr/ch_effect_packet.c	family	Ch_EffectPacketStorePoly and its material and texture writers size and fill the triangle stream consumed by effects.	high
+src/game/chr/ch_113FF8.c	src/game/chr/ch_physics.c	original	The cloth solver checks character handles at line 442 using g_ClothSource, src/chr/ch_physics.c at OPM 0x553bf0.	high
+src/game/chr/ch_116CB8.c	src/game/chr/ch_texture.c	original	The texture mapper and palette allocator share the OPM src/chr/ch_texture.c string at 0x553ce0.	high
+src/game/chr/ch_117D38.c	src/game/chr/ch_texture_anim.c	family	Ch_TextureSetAnim and Ch_TextureSetAnimTimer forward the selected image and playback rate to tex_anim for models with animation.	high
+src/game/chr/ch_120CF8.c	src/game/chr/map_id.c	original	Map triangle and effect checks at lines 552 and 557 use g_MapIdSource, src/id/map_id.c at OPM 0x554e68.	high
+src/game/chr/ch_150D70.c	src/game/chr/atel_cmd_chr_motion.c	descriptive	Atel_ChrPlayMotionByMode and Atel_ChrSetSequence coordinate motion playback, waits, bone attachment and offsets.	high
+src/game/chr/ch_152420.c	src/game/chr/atel_cmd_chr_model.c	descriptive	The 504e through 506c commands read character data and motion groups, hide model parts and set palette and image bases.	high
+src/game/chr/chr_103C28.c	src/game/chr/ch_tim.c	original	Ch_TexInitFromTim passes g_ChrTexEmptyName to user_malloc, which resolves to src/chr/ch_tim.c at OPM 0x552488.	high
+src/game/chr/chr_106380.c	src/game/chr/ch_camera.c	family	Ch_SysSetCameraMatrix and Ch_SysSetScreenMatrix store the two matrices retrieved by the character renderer.	high
+src/game/chr/chr_10EA50.c	src/game/chr/ch_packet.c	family	Ch_CreateVu1Packet assembles each visible model's matrices, shadow tags and material commands for the MFIFO.	high
+src/game/chr/chr_119F30.c	src/game/chr/sg_symbols.c	descriptive	Sg_LoadElfSymbols sorts host ELF symbols and Sg_GetFuncName supplies names for assertion and memory diagnostics.	high
+src/game/chr/chr_11EDA0.c	src/game/chr/sg_dump.c	descriptive	OPM prints matrices and hex rows, with func_0010D008 passing VU1 data memory to the word dumper before Sg_Break.	high
+src/game/chr/chr_124058.c	src/game/chr/ch_normals.c	family	Apply_Envelope calls Sg_EnvelopeNormWeight8, Sg_EnvelopeNormWeight16 and sg_normalize to skin normals on VU0.	high
+src/game/chr/chr_14F3E0.c	src/game/chr/atel_cmd_screen.c	descriptive	Owns g_AtelNativeTableId4 and implements screen flash, fades, color filters and blur for scripts 4003 through 400d.	high
+src/game/chr/chr_150200.c	src/game/chr/atel_cmd_scene.c	descriptive	The 402e through 4039 script handlers change point light attenuation, camera follow, map alpha, wind and accumulation settings.	high
+src/game/chr/chr_150550.c	src/game/chr/atel_cmd_player.c	descriptive	Player control angle, fixed direction and diving commands lead into g_AtelNativeTableId5 and the first character motion commands.	medium
+src/game/chr/chr_1508A0.c	src/game/chr/atel_cmd_chr_body.c	descriptive	Scripts 5004 through 5011 change the actor's scale, push weight, ground following, body collision and visibility.	high
+src/game/chr/chr_152308.c	src/game/chr/atel_cmd_chr_actor.c	descriptive	Commands 504a through 504c select another actor by number for motion status, reset and speed, then 504d sets thickness globally.	medium
+src/game/chr/chr_1530D8.c	src/game/chr/atel_cmd_chr_mgrp.c	descriptive	The start, poll and result handlers for 5010 and 5001 load system and event motion groups.	high
+src/game/chr/chr_1531C8.c	src/game/chr/atel_cmd_chr_pose.c	descriptive	Commands 506d through 508e cover neck rotation and targets, mouth movement, texture animation, cloth and model shading.	medium
+src/game/chr/tex_anim_161968.c	src/game/chr/tex_anim_channel.c	family	Tail of tex_anim.c in tu_106, where TexAnim_ResetPos seeks a key image and tex_anim_no_set_new resets all 64 channels.	high
+src/game/main/sg_1000C8.c	src/game/main/sg_gs_stub.c	descriptive	The startup stub calls sceGsSetDefDBuff and sceGsSwapDBuff with zero arguments.	high
+src/game/main/sg_1041C8.c	src/game/main/sg_reg.c	descriptive	Sg_RegSetValue marks settings dirty and Sg_RegUpdate flushes the register block to VRAM.	high
+src/game/main/sg_106440.c	src/game/main/sg_light.c	descriptive	Sg_InitLight and Light_Set prepare directional light and color matrices used by character drawing.	high
+src/game/main/sg_10D6D0.c	src/game/main/ch_draw_light.c	family	Sg_PLightAllocate cites ch_draw.c line 1391 in OPM and Ch_PLightCalc evaluates the point light list.	high
+src/game/main/sg_10DE98.c	src/game/main/sg_mfifo.c	descriptive	SendSpadToMFIFO streams scratchpad packets into the VIF1 ring alongside character strip builders.	medium
+src/game/main/sg_115E70.c	src/game/main/sg_player.c	descriptive	Sg_ControlPlayer converts pad input to player movement using speed and camera heading.	high
+src/game/main/sg_117D78.c	src/game/main/sg_filter.c	descriptive	Sg_DrawFilter draws full-screen effects and configures the frame and accumulation buffers.	high
+src/game/main/sg_1194E0.c	src/game/main/sg_camera.c	descriptive	Sg_ControlCamera and Sg_CameraSetPlayer orbit the player and update the view matrices.	high
+src/game/main/sg_11A428.c	src/game/main/sg_viewer.c	descriptive	Sg_InitViewerArgs initializes viewer mode, effect flags and the debug user name.	high
+src/game/main/sg_11A538.c	src/game/main/sg_main.c	descriptive	Sg_MainInit initializes hardware and Sg_MainLoop schedules input, simulation and drawing each frame.	high
+src/game/main/sg_11D750.c	src/game/main/sggs_packet.c	family	Sg_GsFRAME, Sg_GsSCISSOR and Sg_GsEnd write and submit GS register packets.	high
+src/game/main/sg_11E2C8.c	src/game/main/sggs.c	original	OPM g_SgDbSrcFileName at 0x5548f0 records src/main/sggs.c for the debug drawing buffer, with a sugi.c test at the end.	high
+src/game/main/sg_11EE40.c	src/game/main/util.c	original	OPM host read and screen capture allocations use g_SgEmptyStr at 0x554b78, src/main/util.c.	high
+src/game/main/sg_11F8D0.c	src/game/main/sg_capture.c	descriptive	Sg_Capture tracks timed screen dumps requested by the pad or ATEL scripts.	high
+src/game/main/sg_11FC58.c	src/game/main/sg_debug.c	descriptive	Sg_AssertMsg and DebugPrintfEuc handle diagnostics with SJIS conversion alongside display blending.	medium
+src/game/main/sg_1201B0.c	src/game/main/sg_rotation.c	descriptive	Sg_QuaternionSlerp and matrix conversions supply interpolated orientations to character animation.	high
+src/game/main/sg_1229D0.c	src/game/main/sg_idmap.c	descriptive	Sg_IdFixupAndSet installs the surface ID mesh drawn by Sg_IdDrawTriangles.	high
+src/game/main/sg_123844.c	src/game/main/sg_vtex_set.c	descriptive	sg_setvtex_and_normal stores both tables for the indexed vertex routines in tu_041.	high
+src/game/main/sg_123890.c	src/game/main/sg_vtex_get.c	descriptive	sg_getvtex and sg_getnorm return the two tu_041 tables to the effect packet builder.	high
+src/game/main/sg_1238B0.c	src/game/main/sg_vtex.c	descriptive	Sg_ExpandVtexNormStrips and Sg_EnvelopeVtexWeight16 expand and skin indexed vertices in tu_041.	high
+src/game/main/sg_14F708.c	src/game/main/atel_cmd_light.c	descriptive	ATEL table 4 exposes lighting, draw switches and player controls through Native_4013_LightSet and its peers.	high
+src/game/menu/menu_16CD98.c	src/game/menu/sa_menu_cmd_3000_3077.c	family	The help condition table uses MsGetSaveCommand wrappers for learned commands 0x3000–0x3077 with gaps.	high
+src/game/menu/menu_16DC58.c	src/game/menu/sa_menu_cmd_308b_30ab.c	family	Slots beginning at 0x9b in g_SaMenuCondFuncTable test every command from 0x308b through 0x30ab.	high
+src/game/menu/menu_16E078.c	src/game/menu/sa_menu_cmd_30ac_30cb.c	family	All 32 help predicates query MsGetSaveCommand for the consecutive IDs 0x30ac–0x30cb.	high
+src/game/menu/menu_16E478.c	src/game/menu/sa_menu_cmd_30cc_30ea.c	family	Command predicates 0x30cc–0x30ea precede two help getters for the slot cost and remaining gil.	high
+src/game/menu/menu_16E8C8.c	src/game/menu/sa_menu_cmd_30ff_3120.c	family	The help predicates cover commands 0x30ff–0x3109 and 0x311f–0x3120 only.	high
+src/game/menu/menu_16EA68.c	src/game/menu/sa_menu_monster.c	family	After checking commands 0x3113–0x311e the help getters read monster names, max HP, stats and elements from g_KernelSlotRecords.	high
+src/game/menu/menu_16F108.c	src/game/menu/sa_menu_names.c	family	Kernel_GetItemName and Kernel_GetAbilityName resolve item and equipment ability text for the help condition table.	high
+src/game/menu/menu_170398.c	src/game/menu/sa_menu_names_ext.c	family	Continues the equipment ability name getters at slot offset 0x158 and ends with event, HDD and gil callbacks.	medium
+src/game/menu/menu_1709E0.c	src/game/menu/sa_menu_action.c	family	KernelPostRequest and sound callbacks handle help actions alongside the HDD mode switch and install sprites used by hddcopy.c.	high
+src/game/menu/menu_1F4818.c	src/game/menu/to_row_plate.c	descriptive	TOAdpShapeByKind and TOMkpShapeByKind select plate colours and icons for menu and battle result rows.	high
+src/game/menu/menu_2004D0.c	src/game/menu/to_msg_box.c	descriptive	Draws save screen message boxes and list scroll bars, plus the stretched movie subtitle image.	medium
+src/game/menu/menu_200C58.c	src/game/menu/to_chr_plate.c	descriptive	TOMenuDrawChrStatusPlate and its shorter variants draw party names, HP, MP, sphere level and AP.	high
+src/game/menu/menu_201760.c	src/game/menu/to_entry_bar.c	descriptive	The 16 g_TOWindowEntries track expanding choice bars alongside caption cells and Overdrive bar drawing.	medium
+src/game/menu/menu_20E248.c	src/game/menu/to_small_font.c	descriptive	TOFontGlyphSprite uses the small glyph table, ASCII conversion and number queue alongside fixed-width text measurements.	high
+src/game/menu/menu_234910.c	src/game/menu/tk_name_scene.c	descriptive	g_TkMenuNameEntryProcs starts and stops the two scenes around the separate name input window.	high
+src/game/menu/menu_235C38.c	src/game/menu/tk_yesno.c	descriptive	TkMenuCtrlAskYesNoWindow and TOMenuCtrlYesNoWindow handle answer selection, confirmation and cancellation.	high
+src/game/menu/menu_250D00.c	src/game/menu/tk_help.c	descriptive	g_TkMenuHelpProcs launches the requested page set and dispatches help updates and drawing through callbacks.	high
+src/game/menu/tk/tk_20EC90.c	src/game/menu/tk/tk_scene.c	descriptive	MenuScene_TrackStep interprets drawing commands and interpolates keys for TkMenuExecScene.	high
+src/game/menu/tk/tk_220F30.c	src/game/menu/tk/tk_result.c	descriptive	TkBtlEndCtrl counts AP and gil, then handles the spoils list and equipment exchange.	high
+src/game/menu/tk/tk_224930.c	src/game/menu/tk/tk_mn2.c	descriptive	TkMn2BuildItemList, cursor easing and packet primitives support several Mn2 screens.	high
+src/game/menu/tk/tk_226BF0.c	src/game/menu/tk/tk_mn2_draw.c	descriptive	TkMn2DrawCommonWindow and TkMn2DrawHandCursor build on the shared Mn2 drawing primitives.	high
+src/game/menu/tk/tk_227C88.c	src/game/menu/tk/tk_shop.c	descriptive	TkMn2BuySellWindow and TkMn2WeaponBuySellWindow draw both shops' price panels alongside gear and stat helpers.	medium
+src/game/menu/tk/tk_228B08.c	src/game/menu/tk/tk_status.c	descriptive	TkMenuCtrlStatus drives the status pages with equipment plates and the overdrive gauge.	high
+src/game/menu/tk/tk_22B9F8.c	src/game/menu/tk/tk_equip.c	descriptive	TkMenuCtrlEquip opens the weapon and armor lists and refreshes the selected gear.	high
+src/game/menu/tk/tk_22CE70.c	src/game/menu/tk/tk_summon.c	descriptive	TkMenuCtrlSummon handles aeon selection, stat growth and teaching abilities.	high
+src/game/menu/tk/tk_22FB30.c	src/game/menu/tk/tk_limit.c	descriptive	TkMenuCtrlLimit and MenuLimit_OpenModeWindow select overdrives and charge modes.	high
+src/game/menu/tk/tk_2315E8.c	src/game/menu/tk/tk_kaizou.c	descriptive	TkMenuCtrlKaizou manages gear customization, ability choices and the item cost list.	high
+src/game/menu/tk/tk_232C88.c	src/game/menu/tk/tk_name.c	descriptive	MenuNameEntry_WindowCtrl moves the letter cursor, edits the name and commits it.	high
+src/game/menu/tk/tk_234A30.c	src/game/menu/tk/tk_config.c	descriptive	TkMenuCtrlConfig selects option rows and updates settings such as sound and vibration.	high
+src/game/menu/tk/tk_237888.c	src/game/menu/tk/tk_wshop.c	descriptive	TkMenuCtrlWShop compares gear with the equipped item before buy and sell confirmation.	high
+src/game/menu/tk/tk_23A450.c	src/game/menu/tk/tk_ishop.c	descriptive	TkMenuCtrlIShop loads stock and prices and runs the item purchase and sale windows.	high
+src/game/menu/tk/tk_23C658.c	src/game/menu/tk/tk_tuto.c	descriptive	TkMenuCtrlTuto backs up the save and restores character names over tutorial data.	high
+src/game/menu/tk/tk_23CBD0.c	src/game/menu/tk/tk_save.c	descriptive	TkMenuCtrlSaveLoad scans card slots, builds icon data and handles save and load selection.	high
+src/game/menu/tk/tk_2414F0.c	src/game/menu/tk/tk_dummy_pad.c	descriptive	TkMenuFlushDummyControler publishes pending virtual buttons and analog input for tutorials.	high
+src/game/menu/tk/tk_2416C0.c	src/game/menu/tk/tk_roundbox.c	descriptive	MenuDraw_CurvedBox and Math_SemicircleTable dominate the packet code before the menu state accessors.	medium
+src/game/menu/tk/tk_242040.c	src/game/menu/tk/tkmenuctrl.c	original	TkMenuMainAllocWindow reports line 1630 via g_TkTraceMenuCtrlFile, tkmenuctrl.c at sep28 0x55fa50.	high
+src/game/menu/tk/tk_2454C0.c	src/game/menu/tk/tk_draw.c	descriptive	TkMenuDrawFrameBox and the sprite, bar and scissor helpers append GS menu packets.	high
+src/game/menu/tk/tk_249328.c	src/game/menu/tk/tk_mes.c	descriptive	TkMenuMainMes, TkMenuSaveMes and TkMenuConfigHelp index screen labels and help text.	high
+src/game/menu/tk/tk_249928.c	src/game/menu/tk/tk_main.c	descriptive	TkMenuCtrlMain and TkMenuDrawMain manage party rows, switching and the main command window.	high
+src/game/menu/tk/tk_24B828.c	src/game/menu/tk/tk_item.c	descriptive	TkMenuCtrlItem and TkMenuCtrlAbility share the item list and target chooser.	high
+src/game/menu/tk/tk_250F68.c	src/game/menu/tk/tk_hdd.c	descriptive	TkMenuCtrlHdd starts TkMenuExecHddCopyTask and waits for the installation check.	high
+src/game/menu/to/to_1691C8.c	src/game/menu/to/sa_menu.c	family	sa_menu_start and menu_list_draw run the record-based Help and HDD pages using SaMenu condition, setter and action tables.	high
+src/game/menu/to/to_1EF910.c	src/game/menu/to/to_packet.c	descriptive	TOOpenPktbuff, TOCtrlPkt and TODrawKick manage the GS packet buffer used for boxes, clipping and message glyphs.	high
+src/game/menu/to/to_1F1EB8.c	src/game/menu/to/to_prim.c	descriptive	Builds GS drawing primitives for small glyphs, gradient quads, gauge caps, icons and scissor changes.	high
+src/game/menu/to/to_1F3280.c	src/game/menu/to/to_mes_font.c	descriptive	TOAddPktMesFont1612 and its wrappers render large message text, aligned values and embedded button codes.	high
+src/game/menu/to/to_1F5060.c	src/game/menu/to/to_text_packet.c	descriptive	Emits icon labels, several sizes of text and numeric strings into the caller's menu or battle packet.	high
+src/game/menu/to/to_1F8418.c	src/game/menu/to/to_icon.c	descriptive	TOAddPktMenuIcon and TOAdpBtlIcon append sprites for menu labels, damage digits and controller buttons.	high
+src/game/menu/to/to_1FA0E8.c	src/game/menu/to/to_shape.c	descriptive	Looks up parts in three shape banks and packs GS commands for frames, cursors, portraits and counters.	high
+src/game/menu/to/to_2021E8.c	src/game/menu/to/mes_draw.c	family	g_TOMessageCallbackTable drives page reveal and drawing with or without speaker names, following an albhed.c fragment.	high
+src/game/menu/to/to_203FC0.c	src/game/menu/to/mes_time.c	family	TOTextScrollTick handles per-frame wait and reveal counts between the other two pieces of tu_227.	high
+src/game/menu/to/to_204080.c	src/game/menu/to/mes.c	original	MacroDic_Load passes mes.c to user_malloc at line 2218 in JP and line 2259 in Sep28 for the message dictionary.	high
+src/game/menu/to/to_207648.c	src/game/menu/to/mes_input.c	family	TOFuncPadMessage handlers turn pages, select choices and edit digits using g_TOPowersOfTen.	high
+src/game/menu/to/to_207F50.c	src/game/menu/to/mes_plain.c	family	TODrawPlainText and TODrawMacroMessageText share glyph storage for text drawn without a message window.	high
+src/game/menu/to/to_208448.c	src/game/menu/to/meswin_frame.c	family	g_TOWindowCallbacks controls opening, sliding, clipping and closing message frames in each window style.	high
+src/game/menu/to/to_209460.c	src/game/menu/to/meswin_main.c	family	TOInit loads fonts and layout data before TOControlMessageWindow and TODrawMessageWindow handle eight slots.	high
+src/game/menu/to/to_20C040.c	src/game/menu/to/meswin_lang.c	family	TOSwapInternationalMessageWindow replaces and remeasures text in open windows when the language changes.	high
+src/game/menu/to/to_20C188.c	src/game/menu/to/meswin_tex.c	family	TOTransTexture uploads fonts and menu sheets before TOReadMessageFileAuto cites meswin.c line 2302 in JP.	high
+src/game/menu/to/to_20D058.c	src/game/menu/to/to_seq.c	descriptive	TOSeqCtrl and TOSeqDraw run three banks of menu scene slots after the movie subtitle routines.	medium
+src/game/menu/to/to_20DFC8.c	src/game/menu/to/to_seq_param.c	descriptive	TOSeqGetRect and related lookups read named points, colours and numbers from TkMenu scene parameters.	high
+src/game/menu/to/to_20E8A0.c	src/game/menu/to/to_daps.c	descriptive	TODapsPrintf buffers positioned debug text and TODapsDraw renders the buffer in Sep28.	high
+src/game/menu/to/to_210340.c	src/game/menu/to/to_btl_command.c	descriptive	TOBtlSetCallback installs handlers for battle command lists, summons, equipment and the gil input window.	high
+src/game/menu/to/to_212EA8.c	src/game/menu/to/to_btl_ctb.c	descriptive	TOBtlCtrlCtbWindow animates and scrolls the turn list returned by MsGetCTBlist alongside party switch handlers.	high
+src/game/menu/to/to_214650.c	src/game/menu/to/to_btl_menu.c	descriptive	TOControlBtlWindow runs an eight-window stack and sends the selected action and targets through MsSetBtlCommand.	high
+src/game/menu/to/to_216FA0.c	src/game/menu/to/to_btl_message.c	descriptive	Battle queue callbacks display action names, steals, captures and first strikes alongside damage digits and gauges.	high
+src/game/menu/to/to_2180A0.c	src/game/menu/to/to_btl_help.c	descriptive	TOBtlCtrlHelpWin selects command and target hints and TOBtlCtrlInfoWin checks enemy scan visibility.	high
+src/game/menu/to/to_218A78.c	src/game/menu/to/to_btl_hud.c	descriptive	Draws party and enemy status, handles timed Overdrive inputs for Auron, Tidus and Lulu and draws Wakka's window.	medium
+src/game/menu/to/to_21D048.c	src/game/menu/to/to_btl_target.c	descriptive	Builds eligible target masks and moves the cursor by direction and distance in _TOBtlGetTargetPad.	high
+src/game/menu/to/to_21F9A8.c	src/game/menu/to/to_btl_cursor.c	descriptive	TOBtlDrawActiveChrCursor projects a rotating triangle onto the active character's head position.	high
+src/game/menu/to/to_21FDD8.c	src/game/menu/to/to_menu.c	descriptive	TOMenuOpen runs the TK menu from the main loop and the pad helpers expose held, pressed and repeated buttons.	high
+src/game/menu/to/to_2207E8.c	src/game/menu/to/to_menu_data.c	descriptive	TOMenuGet accessors supply work and texture buffers plus language-specific labels and help for each screen.	high
+src/game/menu/to/to_224430.c	src/game/menu/to/to_world_map.c	descriptive	g_TkMenuWorldMapProcs loads and fades the map while TOMenuDrawWorldMapWindow marks the player's location.	high
+src/game/menu/to/to_2362B8.c	src/game/menu/to/to_subcmd.c	descriptive	TkMenuOpenSubCmdWindow and MenuSubCmd_DrawRow run the shared command rows alongside the yes/no window.	high
+src/game/movie/audio_15A560.c	src/game/movie/movie_audio.c	family	AudioDecodeBlocks and AudioSaDecode feed movie_str.c audio to the straight stream.	high
+src/game/movie/movie_157798.c	src/game/movie/moviefunc.c	descriptive	MovieStartById and MovieMainUpdate control playback. Movie errors name moviefunc.ac, adapted here to C.	high
+src/game/movie/movie_15BBF8.c	src/game/movie/movie_upload.c	family	MovieViewer_TiledUpload and IpuBuildUploadChain send decoded frames and texture tiles to the GS.	high
+src/game/op/op_2931B0.c	src/game/op/op_main.c	descriptive	op_init_ffx and the frame hooks initialize effect state and service OEF2 sound and stream cues with positional volume and pan.	high
+src/game/op/op_2967E8.c	src/game/op/op_effect.c	descriptive	opu_et_unit and op_et_eff associate script slots with OEF2 resources, characters and targets until the effect ends.	high
+src/game/op/op_2A2220.c	src/game/op/opu_color.c	descriptive	opu_rgba_en, opu_ffxlight and op_map_hsv change character color, scene lighting and palettes alongside texture and screen commands.	high
+src/game/op/op_2B1720.c	src/game/op/op_effect_run.c	descriptive	op_effect_run_before and op_effect_run_after drive the resident interpreter lists and op_part_run advances particle slots.	high
+src/game/op/op_2B1E08.c	src/game/op/op_ot.c	descriptive	op_ot_draw submits ordered GS packet chains, interleaves g_pppOtList and runs registered timed callbacks.	high
+src/game/op/op_2B2E70.c	src/game/op/op_ot_flash.c	descriptive	Continuation of tu_327 with op_func_ot_free and screen flash and framebuffer copies through the ordering table or direct DMA.	high
+src/game/op/op_2B33F8.c	src/game/op/op_scratch.c	descriptive	op_spr_alloc and op_spr_rev_alloc grow stacks from opposite ends of scratchpad memory alongside trail buffers and debug drawing.	medium
+src/game/op/op_2B4630.c	src/game/op/op_oef2.c	descriptive	op_oef2_set resolves effect resource offsets and op_oef2_address_change remaps the model and shape texture addresses.	high
+src/game/op/op_2B4FF8.c	src/game/op/op_math.c	descriptive	The op_rot_m functions, op_spline_xyz and op_point_get_line_circle provide transforms and path geometry to effect commands.	high
+src/game/op/op_2B6B50.c	src/game/op/op_md.c	descriptive	op_md_path3, op_md_prim_ot and op_md_one8 render effect meshes directly or by depth, with fog and clipping variants.	high
+src/game/op/op_2CEC08.c	src/game/op/op_shape.c	descriptive	op_shape_tex0_remap updates sprite animation frames and op_shape_packet_size measures their drawing packets.	high
+src/game/op/op_2CEFF0.c	src/game/op/op_texture.c	descriptive	op_oef2_tex_clut_cue_loop drains texture and palette requests and op_oef2_tex_clut_ovl_add tracks persistent GS uploads.	high
+src/game/op/op_2D0AF0.c	src/game/op/op_md_light.c	descriptive	op_matrix_light4_vector and op_md_vertex_point4_float transform four lights and shade model normals for the op_md renderers.	high
+src/game/op/opf_2B0FC0.c	src/game/op/opf_move.c	descriptive	The interpreter selects opf_cir, opf_sph, opf_rel or opf_spl_gw to move a slot on a circle, sphere, line or spline.	high
+src/game/op/opp_2AC750.c	src/game/op/opp_anim.c	descriptive	opp_main dispatches the draw list and opp_anmm executes shape animation scripts through g_OppAnimHandlerTable.	high
+src/game/op/opp_2AE320.c	src/game/op/opp_anim_vector.c	descriptive	The aligned vector handlers of tu_323 set, add or randomize position, velocity and acceleration for opp_anmm.	high
+src/game/op/opp_2AE5F0.c	src/game/op/opp_anim_cmd.c	descriptive	Continues the tu_323 animation table with scale, color, branch and bone placement commands before two blur routines.	high
+src/game/op/opp_2AF1D0.c	src/game/op/opp_model.c	descriptive	opp_md and the parallel and point light handlers draw models or character copies selected by g_OppDrawHandlerTable.	high
+src/game/op/opu/opu_29A8A8.c	src/game/op/opu/opu_control.c	descriptive	opu_jump_etc, opu_sloop and opu_en_on control branches and targeting alongside the interactive effect test mode.	medium
+src/game/op/opu/opu_29DC40.c	src/game/op/opu/opu_vector.c	descriptive	After flag operations, opu_v_etc, opu_vran and opu_v_en_move set or randomize script vectors and move characters.	high
+src/game/op/opu/opu_29DC40_2A0618.c	src/game/op/opu/opu_vector_chr.c	descriptive	Flag split of tu_318 with conversions between radians and script angles and character position and direction accessors.	high
+src/game/op/opu/opu_2A0820.c	src/game/op/opu/opu_unit.c	descriptive	opu_unit and opu_unit_en spawn effect units, then commands assign spline motion, shape animations, flashes and color.	high
+src/game/op/opu/opu_2A43D8.c	src/game/op/opu/opu_model.c	descriptive	opu_matrix_bone and opu_v_en_bone attach units to bones, while opu_mdc and opu_mdc_break prepare model copies and fragments.	high
+src/game/op/opu/opu_2A6FE8.c	src/game/op/opu/opu_battle.c	descriptive	opu_encount drives battle transitions alongside weapon trails, mimic models, character fragmentation, sound and vibration commands.	medium
+src/game/op/opus_294CD8.c	src/game/op/opus.c	descriptive	opu_main_host dispatches the script command and position handler tables and advances each task until its next wait.	high
+src/game/particle/eiProg/ppp_266F10.c	src/game/particle/eiProg/pppMain.c	family	_pppInitData resolves the particle file, _pppStartPart creates objects and pppRunPartStd advances their keys and callbacks.	high
+src/game/particle/eiProg/ppp_268680.c	src/game/particle/eiProg/pppField.c	family	pppSetFpPdt loads map effects, pppFpLoop runs them and g_pppPropOps supplies the field callback table.	high
+src/game/particle/eiProg/ppp_26A9A8.c	src/game/particle/eiProg/pppHeap.c	family	pppCreateHeap, pppAlloc, pppFree and pppDumpHeap manage the particle object allocator's linked blocks.	high
+src/game/particle/eiProg/ppp_26BDE0.c	src/game/particle/eiProg/pppMatrix.c	family	The six pppGetRotMatrix orders feed object transforms alongside pppMatrixFrontXYZ for camera-facing objects.	high
+src/game/particle/eiProg/ppp_2856F0.c	src/game/particle/eiProg/pppMaterial.c	family	After point emission, pppTexFade, pppRefract and pppKeMdlBmp build palette fades, framebuffer refraction and bump lighting.	medium
+src/game/particle/eiProg/ppp_289808.c	src/game/particle/eiProg/pppRibbon.c	family	KeShpRibbon_Draw and pppKeShpTailPhtDraw follow recorded positions with fading shapes and optional heat haze.	high
+src/game/particle/eiProg/ppp_28B480.c	src/game/particle/eiProg/pppLens.c	family	The pppKeLnsLp programs schedule flare elements through g_pppOtList, with additional homing, hit and palette callbacks.	medium
+src/game/particle/eiProg/ppp_291120.c	src/game/particle/eiProg/pppPointLight.c	family	pppNeiPointLightAdd sets up lights for model and shape drawing, and the same unit defines g_pppPropOpsFull.	high
+src/game/particle/ke_27F2E8.c	src/game/particle/keLens.c	descriptive	KeLnsLp_Update determines flare direction and brightness for the line, attachment, stretch and scale drawing routines.	high
+src/game/particle/ke_2803C0.c	src/game/particle/keTrail.c	descriptive	KeThBP_Update branches a trail along path points and KeThBP_MkGifPk builds its strip, followed by point spawning and model helpers.	medium
+src/game/particle/particle_266A48.c	src/game/particle/nkz_balance_stats.c	descriptive	Eight NkzAeonGain routines follow the HP and MP formulas and two compute sell prices, before four particle callback list routines.	medium
+src/game/particle/particle_26AC38.c	src/game/particle/pppKey.c	family	Float4, Int4 and Short4 key callbacks add or integrate four components and clear their values or rates on reset.	high
+src/game/particle/particle_26B218.c	src/game/particle/pppPoint.c	family	pppPointSpawnWorldStep and its local and index variants emit from model points, while pppPointMorphStep blends point lists.	high
+src/game/particle/particle_26CCE0.c	src/game/particle/pppDraw.c	family	pppDrawMatrix prepares the transforms used by the registered model, scrolling texture and animated shape draw callbacks.	high
+src/game/particle/particle_26DAD8.c	src/game/particle/pppRand.c	family	The pppRand, RandUp and RandDown callbacks randomize scalar and three-component keys alongside radial child spawning.	high
+src/game/particle/particle_26F218.c	src/game/particle/pppRand4.c	family	pppRandCV and pppRandHCV apply one random factor to all four byte or short components, then pppSRandFV begins independent sampling.	high
+src/game/particle/particle_26FBF8.c	src/game/particle/pppSRand.c	family	pppSRandUpFV, pppSRandDownFV and the byte vector callbacks pick separate random factors for each component.	high
+src/game/particle/particle_270220.c	src/game/particle/pppSRandShort.c	family	The SRand callbacks finish the byte variants and cover four-short keys before pppEiWindFun and pppEiWfacc apply wind.	medium
+src/game/particle/particle_276E00.c	src/game/particle/pppCameraShape.c	family	pppShapeCameraDisPosEmit creates bursts around the camera and the renderer draws animated shapes tinted by particle age.	high
+src/game/particle/particle_2781C8.c	src/game/particle/pppFpLight.c	family	pppFpPointLight and its model and vertex group variants assign scene lights through g_pppFpPointLightNext.	high
+src/game/particle/particle_278C40.c	src/game/particle/pppLoop.c	family	pppDrawMdlLoopDraw scrolls model textures, and loop callbacks reset position, rotation and scale changes on replay.	high
+src/game/particle/particle_279F40.c	src/game/particle/pppMirror.c	family	pppDrawMdlRevDraw and pppDrawShapeRevDraw flip models or sprites along randomly selected axes permitted by the key.	high
+src/game/particle/particle_27BC40.c	src/game/particle/pppFieldShape.c	family	FieldSpd uses speed by particle age and FieldGlobal releases animated shapes into world space, alongside looping model draws.	high
+src/game/particle/particle_27ED88.c	src/game/particle/pppFilter.c	family	pppDrawFilterPacket builds a scrolling screen rectangle for final drawing, followed by KeBornPtBurst for vertex emitters.	medium
+src/game/particle/particle_288570.c	src/game/particle/keShapeTrail.c	descriptive	KeShpTrail_Record and KeShpTrailGrad_Draw store a ring of positions and render fading sprite copies after the frame copy routines.	high
+src/game/particle/particle_28D740.c	src/game/particle/pppDrawEx.c	family	The Mdl2, Mdl3 and ShapeX draw callbacks add depth correction, texture scrolling and palette fades to particle draws.	high
+src/game/particle/particle_28FDD8.c	src/game/particle/pppShapeTail.c	family	pppKeShpTail2XDraw and pppKeShpTail3XDraw place fading animated copies at size-dependent intervals on a recorded path.	high
+src/game/platform/ffx_2D9730.c	src/game/platform/ffx_mode.c	descriptive	FFXGetLang, FFXSetVideoMode and FFXIsDebug expose process-wide mode flags to the game.	high
+src/game/platform/ffx_2DC580.c	src/game/platform/devvu_mem.c	descriptive	The tu_350 VU1 state routines call sceVuCheckBusy here alongside quadword access to VU0 memory.	medium
+src/game/platform/ffx_2DC638.c	src/game/platform/devvu1_reset.c	descriptive	Sg_MainInit calls sceDevVu1Reset after the VU0 and VIF resets.	high
+src/game/platform/ffx_2DC650.c	src/game/platform/devvu1_pause.c	descriptive	sceDevVu1Pause and sceDevVu1Continue break and restart a VU1 microprogram.	high
+src/game/platform/ffx_2DC700.c	src/game/platform/devvu1.c	descriptive	sceDevVu1Sync and sceDevVu1Exec manage VU1 execution and D and T stop controls.	high
+src/game/platform/ffx_2DC7D8.c	src/game/platform/devvu1_state.c	descriptive	sceDevVu1GetCnd and sceDevVu1PutCnd transfer register state before the VIF0 handlers.	medium
+src/game/platform/ffx_2DCE38.c	src/game/platform/vu0_math.c	descriptive	sceVu0CameraMatrix and the matrix, rotation and lighting routines serve models and effects.	high
+src/game/platform/platform_2DC110.c	src/game/platform/devvu0_busy.c	descriptive	sceDevVu0CheckBusy begins the tu_349 device helpers after DMA pause and restart.	medium
+src/game/platform/platform_2DC188.c	src/game/platform/devvu0_reset.c	descriptive	Sg_MainInit calls sceDevVu0Reset to reset VU0 through FBRST.	high
+src/game/platform/platform_2DC1A0.c	src/game/platform/devvu0_pause.c	descriptive	sceDevVu0Pause and sceDevVu0Continue use the VU0 sync state to suspend and resume execution.	high
+src/game/platform/platform_2DC250.c	src/game/platform/devvu0_stop.c	descriptive	sceDevVu0PutDBit and sceDevVu0PutTBit set the D and T stop controls.	high
+src/game/platform/platform_2DC2B0.c	src/game/platform/devvu0.c	descriptive	sceDevVu0Sync, sceDevVu0Exec and the condition accessors manage VU0 execution.	high
+src/game/rc/rc_197CD8.c	src/game/rc/rcbgGuideBattle.c	family	rcbgGuideBattleBegin and rcbgGuideBattleEnd save and restore the guide height limit across battle transitions.	high
+src/game/rc/rc_198860.c	src/game/rc/rcbgPal.c	family	rcbgLayerProc calls rcbgPalProc to copy, whiten, rotate or shift each layer's animated palette.	high
+src/game/rc/rc_19CFE0.c	src/game/rc/ynFpTex.c	descriptive	Yn_FpTrxTexGet resolves scene object type 0x20006 for field particles, with wrappers for the frame, count and GS address.	high
+src/game/rc/rc_19D3C0.c	src/game/rc/rcLink.c	family	The uncalled rcDummyLinkRefs references TIM2, RSD, vector, bounding box, simulation and effect routines with local dummy objects.	medium
+src/game/rc/rcef_19FC00.c	src/game/rc/rcefMain.c	family	rcefMainInit sets up the effect heap and scheduler, and rcefMainProcRunAfter steps tasks, screen effects and termination for overlays.	high
+src/game/rc/rcef_1A21E0.c	src/game/rc/rcefBattle.c	family	rcefSetTargets builds the caster's target group and the overlay entry points calculate bone transforms, palette changes and damage.	high
+src/game/rc/yn_19BAD8.c	src/game/rc/ynBg.c	descriptive	Yn_BgInit wraps rcbgInit and the Yn_MapPart and Yn_GuideMap calls expose layer animation and guide controls to field scripts.	high
+src/game/rc/yn_19D040.c	src/game/rc/ynSea.c	descriptive	Yn_SeaSetAng, Yn_SeaSetPos and Yn_SeaSetUvSpd control the moving sea used by special battle scenes.	medium
+src/game/sa/sa_170BC4.c	src/game/sa/sa_movie_task.c	family	The assembly combines movie macroblock reconstruction and field expansion with the task switch routines called by sa_task.c.	medium
+src/game/sa/sa_171CE8.c	src/game/sa/sa_cd_layout.c	family	libmscd.c selects the per-language DVD sectors, lengths and file numbers returned here for the disc index.	high
+src/game/snd/snd_2D5B90.c	src/game/snd/snd_main.c	descriptive	TkSndUpdate and TkSndUpdateMain process queued commands, stream status and deferred music clears on the sound frame.	high
+src/game/snd/snd_2D6808.c	src/game/snd/snd_foot.c	descriptive	Ch_Sound calls SndKickFoot to select steps by character and ground material, using the foot, cloth and event masks.	high
+src/game/snd/snd_2D7090.c	src/game/snd/snd_stream.c	descriptive	SndStandbyStreamMain locates voice data by DVD position or host name and prepares playback alongside shout and sound effect controls.	high
+src/game/snd/snd_2D7C20.c	src/game/snd/snd_load.c	descriptive	SndStandbyBattleWave, SndSepTrans and SndMusicRead transfer wave banks, separate effects and music to the sound driver.	high
+src/game/snd/snd_2D81E8.c	src/game/snd/snd_music.c	descriptive	SndMusicStart, SndMusicCrossStart and SndMusicPhraseStart coordinate playback, fades, pitch and tempo via SQS.	high
+src/game/snd/snd_2D8780.c	src/game/snd/snd_status.c	descriptive	SndSqsIopSoundErrorStatus caches new IOP errors by bit for diagnostics, followed by DECI2 host logging functions.	medium
+src/game/sqs/sqs_251178.c	src/game/sqs/sqs_rpc.c	descriptive	SqsInitIop binds SIF services 0x1000 and 0x1001 for queued sound commands, streaming and playback reports.	high
+src/game/sqs/sqs_255A08.c	src/game/sqs/sa_lz.c	family	sa_meth01dec and sa_meth02dec unpack single buffers for decode.c and the method 1 split decoder serves libmscd.c.	high
+src/game/sqs/sqs_255EA4.c	src/game/sqs/sa_lz_split.c	family	sa_meth02dec_split unpacks a two-piece stream and the two check_end helpers switch source buffers for both methods.	high
+src/game/tk/tk_126108.c	src/game/tk/tk_atel_math.c	descriptive	g_AtelNativeTableId1 starts with script wrappers for trigonometry, square roots, angle formats and yaw and pitch.	high
+src/game/tk/tk_126768.c	src/game/tk/tk_atel_vector.c	descriptive	Table 1 continues with facing, radius, spline and distance operations before variable slot and wait handlers.	medium
+src/game/tk/tk_2D1D68.c	src/game/tk/tk_thread.c	descriptive	TkInitThreads creates the workers and semaphores used for vertical blank, background I/O and power off.	high
+src/game/tk/tk_2D25C8.c	src/game/tk/tk_pad.c	descriptive	TkScanControler maintains button and stick histories for two ports and the libpad code configures vibration.	high
+src/game/tk/tk_2D3D68.c	src/game/tk/tk_syncv.c	descriptive	VsyncHandler counts vertical blanks and wakes workers while TkSyncV paces the main loop and sound updates.	high
+src/game/tk/tk_2D41A8.c	src/game/tk/tk_math.c	descriptive	The quarter sine table, angle conversions, quaternion interpolation and spline routines support scripts and actor movement.	high
+src/game/tk/tk_2D89C8.c	src/game/tk/tk_mc.c	descriptive	The TkMc wrappers select a memory card port and track load positions for the save screen and scripts.	high
+src/game/tk/tk_2D9188.c	src/game/tk/tk_iop.c	descriptive	TkSg_IOPInit loads two module lists and records the loaded mask alongside card path and development file helpers.	medium
+src/game/yi/yi_171EF0.c	src/game/yi/yiMap.c	family	yiFieldMapRead and yiBattleMapRead load map resources into g_YiRenderWork and yiDisp submits the scene each frame.	high
+src/game/yi/yi_178648.c	src/game/yi/yiTexDma.c	family	yiSendTexPacket and yiSendClutPacket submit GIF DMA and texture flushes before drawing map geometry into a texture.	high
+src/game/yi/yi_1787E8.c	src/game/yi/yiPrint.c	family	yiAssert prints diagnostics on the console and uses yiPrintGs to draw them in the displayed frame buffer.	high
+src/game/yi/yi_17A1B8.c	src/game/yi/yiDebugDump.c	family	yiDumpVu1Mem and yiDumpVu1Code print VU1 memory and instructions alongside a capture thumbnail and yiPrintf.	high
+src/game/yi/yi_17A600.c	src/game/yi/yiDebugText.c	family	The aligned 8x8 ASCII font serves yiPrintGs8 and the remaining routines split map paths and change case.	medium
+src/game/yi/yi_17A9C0.c	src/game/yi/yiArc.c	family	yiArc_readmem and the V110 writers process map chunks containing geometry, fog, animation and swizzled textures.	high
+src/game/yi/yi_180618.c	src/game/yi/yiHostFile.c	family	TkResolveMapFileName uses mapfile2.idx and btlmapfile2.idx for host0 map reads alongside two image helpers.	high
+src/game/yi/yi_180B70.c	src/game/yi/yiOmd.c	family	yiPacketConvToOMD decodes VIF geometry and yiOmd_BuildInBounds extracts triangles inside map bounds for effects.	high
+src/game/yi/yi_184EA0.c	src/game/yi/yiOmdTex.c	family	yiPacketConvToOMD_DRAWACC captures a map patch from above and yiPolyTexMapXZ maps the result onto its model.	medium
+src/game/yi/yi_187260.c	src/game/yi/yiAnim.c	family	yiAnim_UpdateAll advances key frames for map object transforms, character attachments, morphs and texture swaps.	high
+src/game/yi/yi_188D98.c	src/game/yi/yiRipple.c	family	yiScreff_draw distorts a copy of the frame with two sine waves under the script-controlled Hamon effect.	high
+src/game/yi/yi_18AA10.c	src/game/yi/yiClut.c	family	yiClutAlloc_makepacket builds the map palette upload and the copy routines update palettes for texture animation.	high
+src/game/yi/yi_18B680.c	src/game/yi/yiPalette.c	family	yiPalette_Update applies HSV and YIQ colour transformations during rendering using the RGB conversion matrices.	high
+src/game/yi/yi_18D0F8.c	src/game/yi/yiAtelFp.c	family	g_AtelNativeTableId8 begins with handlers that start, display, bind and wait for field particles and show map layers.	high
+src/game/yi/yi_18D7F8.c	src/game/yi/yiAtelPart.c	family	Natives 0x8016–0x8025 control texture coordinates, size and animation frames of background map parts.	high
+src/game/yi/yi_18DBB0.c	src/game/yi/yiAtelScene.c	family	Natives 0x8026–0x8033 control scene shake, bank angle, layer visibility and the guide map camera limit.	high
+src/game/yi/yi_18DF18.c	src/game/yi/yiAtelFog.c	family	Natives 0x8037–0x803d read and set fog parameters after three particle group and debug handlers.	high
+src/game/yi/yi_18E228.c	src/game/yi/yiAtelColor.c	family	Natives 0x803e–0x8051 access fog and background RGB components and scale background layers.	high
+src/game/yi/yi_18E788.c	src/game/yi/yiAtelPartPos.c	family	Six natives set, move and query a map part's X and Y coordinates through Yn_MapPartSetPos and Yn_MapPartMoveTo.	high
+src/game/yi/yi_18E9C8.c	src/game/yi/yiAtelEffect.c	family	The last table 8 callbacks attach field effects, stop or restart particles and select palette transformations.	medium
+src/game/yi/yiimage_17DC98.c	src/game/yi/yiImage.c	family	yiImage_GSSInit sets up GS memory and the TIM and TIM2 readers allocate texture pages and palettes.	high
+src/game/yi/yirender_174FF8.c	src/game/yi/yiRender.c	family	yiRender_draw culls and sorts map objects and sends VU1 programs, palettes and draw packets through the MFIFO.	high
+src/sdk/libgraph/libgraph_2E9828.c	src/sdk/libgraph/texenv.c	descriptive	sceGsSetDefTexEnv fills TEXFLUSH, TEX1, TEX0 and CLAMP packet entries.	high
+src/sdk/libipu/libipu_2E2220.c	src/sdk/libipu/ipu.c	descriptive	sceIpuInit loads quantization data and the DMA stop and restart functions support movie_str.c.	high
+src/sdk/libkernl/libkernl_2FAC84.c	src/sdk/libkernl/return_stub.c	descriptive	The isolated jr $ra has no known callers and shares its delay slot with sceSifInitRpc.	high
+src/sdk/libkernl/libkernl_2FAC88.c	src/sdk/libkernl/ee_sifrpc.c	descriptive	sceSifInitRpc sets up packet tables used by sceSifBindRpc and sceSifCallRpc.	high
+src/sdk/libkernl/libkernl_2FBBE8.c	src/sdk/libkernl/ee_fileio.c	descriptive	sceOpen, sceRead and sceWrite send file requests through g_FioRequest and receive RPC replies.	high
+src/sdk/libkernl/libkernl_2FF270.c	src/sdk/libkernl/ee_loadfile.c	descriptive	_sceSifLoadModule and _sceSifLoadElfPart use the load-file RPC binding to load IOP modules and ELF segments.	high
+src/sdk/libkernl/tty_2F9090.c	src/sdk/libkernl/tty_patch.c	descriptive	InitAlarm installs g_KernelPatchTable using the syscall interfaces from tty.c.	high
+src/sdk/libkernl/tty_2F9168.c	src/sdk/libkernl/tty_thread.c	descriptive	InitThread starts the kernel request worker with its own stack, queue and semaphore.	high
+src/sdk/libkernl/tty_2F9318.c	src/sdk/libkernl/tty_io.c	descriptive	sceTtyRead, sceTtyWrite and _printf share this syscall unit with SIF command handling.	medium
