@@ -170,7 +170,6 @@ python3 -B -m unittest discover -s tests -v
 docker run --network none --rm -v "$PWD":/work ffx-decomp python3 -B -m unittest discover -s tests -v
 ```
 
-No other release was shifted. Remaining work includes the
-other 582 effects at runtime, packing the full group, more transitions
-and hardware testing. This experiment provides no full-game coverage
-percentage.
+The [next experiment](PAL_DISC.md) packs the entire group and the
+shifted resident into one local PAL disc. Runtime coverage of all
+584 effects, other releases and hardware testing remain open.

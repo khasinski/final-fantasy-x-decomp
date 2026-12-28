@@ -7,6 +7,12 @@ disc. The disc still contains battle effects with fixed resident calls.
 The [next experiment](EFFECT_RELINK.md) relinks all 584 group 0x11
 effects and runs two of them from temporary disc copies on PAL +8,192.
 
+The measurements below describe the first-scene experiment. The later
+[full-disc test](PAL_DISC.md) identified one missing ATEL result callback
+at 0x30aa7c. The updated +256 audit has 9,527 moving data words including
+98 PAL-only callbacks. The unchanged in-range inventory drops to 8,132
+(7,656 in data). The shifted hashes below predate that fix.
+
 ## Reproduce
 
 Use the usual PAL build inputs and the existing `ffx-decomp` image. The

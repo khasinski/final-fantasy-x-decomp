@@ -11,7 +11,9 @@ The matching build requires a retail ELF extracted from your disc. Most of
 the initialized data still comes from that file. Three [experimental PAL
 layouts](docs/SHIFTABILITY.md) reach the first scene in PCSX2. All 584
 [PAL effects](docs/EFFECT_RELINK.md) relink for those layouts. Two ran with
-the 8,192-byte shift. Full-game shiftability remains unverified.
+the 8,192-byte shift. A [local +320 PAL disc](docs/PAL_DISC.md) with all
+584 effects completed a menu-driven battle from a synthetic save.
+Full-game shiftability remains unverified.
 
 Some units use an assembler rebuilt from Sony's GPL sources with
 [one fix](tools/cc/ee-as-delay/README.md) or
