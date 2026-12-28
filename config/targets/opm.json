@@ -434,7 +434,7 @@
         "0x558950"
       ]
     },
-    "game/rc/rc_197CD8": {
+    "game/rc/rcbgGuideBattle": {
       "start": "0x1a1d68",
       "size": "0x20"
     },
@@ -442,7 +442,7 @@
       "start": "0x1a1d88",
       "size": "0xb64"
     },
-    "game/rc/rc_198860": {
+    "game/rc/rcbgPal": {
       "start": "0x1a28f0",
       "size": "0x474"
     },
@@ -469,19 +469,19 @@
         "0x558a60"
       ]
     },
-    "game/rc/yn_19BAD8": {
+    "game/rc/ynBg": {
       "start": "0x1a5b68",
       "size": "0x1508"
     },
-    "game/rc/rc_19CFE0": {
+    "game/rc/ynFpTex": {
       "start": "0x1a7070",
       "size": "0x60"
     },
-    "game/rc/yn_19D040": {
+    "game/rc/ynSea": {
       "start": "0x1a70d0",
       "size": "0x380"
     },
-    "game/rc/rc_19D3C0": {
+    "game/rc/rcLink": {
       "start": "0x1a7450",
       "size": "0x98"
     },
@@ -505,11 +505,11 @@
       "start": "0x1a9220",
       "size": "0xa70"
     },
-    "game/rc/rcef_19FC00": {
+    "game/rc/rcefMain": {
       "start": "0x1a9c90",
       "size": "0x25e0"
     },
-    "game/rc/rcef_1A21E0": {
+    "game/rc/rcefBattle": {
       "start": "0x1ac270",
       "size": "0x21d0",
       "rodata": "0x558ce8"

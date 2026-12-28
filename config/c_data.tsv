@@ -161,9 +161,9 @@ game/rc/bg/rcbgFP	.data.rcbg_clip_world	0x313950	0x40
 game/rc/bg/rcbgFP	.data.map097	0x313990	0x240
 game/rc/bg/rcbgFP	.data.map565	0x313bd0	0xc0
 game/rc/dt/rcdtTm2	.data.rcdt_tm2_psm	0x313c90	0x14
-game/rc/rcef_19FC00	.data.rcef_main_ctx	0x313cb0	0x240	D_00313CB0=0	g_RcefMainEffId=0x4	g_RcefMainEffResource=0x8	g_RcefTaskSched=0x1c	g_RcefMainCaster=0x198	g_RcefMainTargetCount=0x19c	g_RcefMainFirstTarget=0x1a0	g_RcefMainColorActive=0x1fc	g_RcefMainShakeActive=0x220	g_RcefMainBlurActive=0x234
-game/rc/rcef_19FC00	.data.rcef_inv_camera_rot	0x313ef0	0x40	D_00313EF0=0
-game/rc/rcef_1A21E0	.data.rcef_target_group	0x313f30	0x320	g_RcefTargetCount=0x300	g_RcefTargetDelay=0x302	g_RcefTargetOriginAngle=0x304	g_RcefTargetCenter=0x310
+game/rc/rcefMain	.data.rcef_main_ctx	0x313cb0	0x240	D_00313CB0=0	g_RcefMainEffId=0x4	g_RcefMainEffResource=0x8	g_RcefTaskSched=0x1c	g_RcefMainCaster=0x198	g_RcefMainTargetCount=0x19c	g_RcefMainFirstTarget=0x1a0	g_RcefMainColorActive=0x1fc	g_RcefMainShakeActive=0x220	g_RcefMainBlurActive=0x234
+game/rc/rcefMain	.data.rcef_inv_camera_rot	0x313ef0	0x40	D_00313EF0=0
+game/rc/rcefBattle	.data.rcef_target_group	0x313f30	0x320	g_RcefTargetCount=0x300	g_RcefTargetDelay=0x302	g_RcefTargetOriginAngle=0x304	g_RcefTargetCenter=0x310
 game/battle/ms_camera	.data.ms_screen_width	0x314250	0x4
 game/battle/ms_camera	.data.ms_screen_height	0x314254	0x4
 game/battle/ms_camera	.data.ms_screen_matrix	0x314260	0x40

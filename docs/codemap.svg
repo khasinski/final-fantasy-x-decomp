@@ -2567,7 +2567,7 @@
 <rect x="627.15" y="413" width="1.21" height="13" fill="#22c55e"><title>rcbgGuideClearFlags (+2 more) | rc | 0x197C58 (76 B) | C</title></rect>
 <rect x="628.42" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgGuideSetLimit (+2 more) | rc | 0x197CA8 (28 B) | C</title></rect>
 <rect x="628.92" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgGuideGetTarget | rc | 0x197CC8 (12 B) | C</title></rect>
-<rect x="629.18" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgGuideBattleBegin (+1 more) | rc | 0x197CD8 (32 B) | C | src/game/rc/rc_197CD8.c</title></rect>
+<rect x="629.18" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgGuideBattleBegin (+1 more) | rc | 0x197CD8 (32 B) | C | src/game/rc/rcbgGuideBattle.c</title></rect>
 <rect x="629.69" y="413" width="3.11" height="13" fill="#22c55e"><title>rcbgPSimNew (+2 more) | rc | 0x197CF8 (196 B) | C | src/game/rc/bg/rcbgPSim.c</title></rect>
 <rect x="632.86" y="413" width="20.00" height="13" fill="#22c55e"><title>rcbgPSimFini (+1 more) | rc | 0x197DC0 (1,260 B) | C</title></rect>
 <rect x="652.92" y="413" width="1.97" height="13" fill="#22c55e"><title>rcbgPSimCreateFromOMD (+1 more) | rc | 0x1982B0 (124 B) | C</title></rect>
@@ -2577,7 +2577,7 @@
 <rect x="671.96" y="413" width="2.48" height="13" fill="#22c55e"><title>rcbgPSimSetPos | rc | 0x198760 (156 B) | C</title></rect>
 <rect x="674.50" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgPSimGetPos | rc | 0x198800 (28 B) | C</title></rect>
 <rect x="675.01" y="413" width="0.95" height="13" fill="#22c55e"><title>rcbgPSimSetInitCnt (+1 more) | rc | 0x198820 (60 B) | C</title></rect>
-<rect x="676.02" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgPSimGetDrawRequest | rc | 0x198860 (12 B) | C | src/game/rc/rc_198860.c</title></rect>
+<rect x="676.02" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgPSimGetDrawRequest | rc | 0x198860 (12 B) | C | src/game/rc/rcbgPal.c</title></rect>
 <rect x="676.28" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgPalInit | rc | 0x198870 (12 B) | C</title></rect>
 <rect x="676.53" y="413" width="2.09" height="13" fill="#22c55e"><title>rcbgPalFini (+2 more) | rc | 0x198880 (132 B) | C</title></rect>
 <rect x="678.69" y="413" width="1.71" height="13" fill="#22c55e"><title>rcbgPalProc | rc | 0x198908 (108 B) | C</title></rect>
@@ -2622,7 +2622,7 @@
 <rect x="871.40" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgFPm173End | rc | 0x19B878 (12 B) | C</title></rect>
 <rect x="871.66" y="413" width="2.98" height="13" fill="#22c55e"><title>rcbgFPm565New (+2 more) | rc | 0x19B888 (188 B) | C</title></rect>
 <rect x="874.71" y="413" width="6.35" height="13" fill="#22c55e"><title>rcbgFPm565Fini (+2 more) | rc | 0x19B948 (400 B) | C</title></rect>
-<rect x="881.05" y="413" width="3.87" height="13" fill="#22c55e"><title>Yn_BgInit (+6 more) | rc | 0x19BAD8 (244 B) | C | src/game/rc/yn_19BAD8.c</title></rect>
+<rect x="881.05" y="413" width="3.87" height="13" fill="#22c55e"><title>Yn_BgInit (+6 more) | rc | 0x19BAD8 (244 B) | C | src/game/rc/ynBg.c</title></rect>
 <rect x="884.99" y="413" width="3.36" height="13" fill="#22c55e"><title>Yn_PreBgChangeStage (+5 more) | rc | 0x19BBD0 (212 B) | C</title></rect>
 <rect x="888.42" y="413" width="1.59" height="13" fill="#22c55e"><title>Yn_PreBgLayerDispOff | rc | 0x19BCA8 (100 B) | C</title></rect>
 <rect x="890.07" y="413" width="3.49" height="13" fill="#22c55e"><title>Yn_MapPartSetOffset (+1 more) | rc | 0x19BD10 (220 B) | C</title></rect>
@@ -2651,10 +2651,10 @@
 <rect x="962.68" y="413" width="2.60" height="13" fill="#22c55e"><title>Yn_GuideMapGetLimit (+1 more) | rc | 0x19CEF0 (164 B) | C</title></rect>
 <rect x="965.35" y="413" width="0.95" height="13" fill="#22c55e"><title>Yn_GuideMapGetMapNo | rc | 0x19CF98 (60 B) | C</title></rect>
 <rect x="966.37" y="413" width="0.80" height="13" fill="#22c55e"><title>Yn_FpSetData | rc | 0x19CFD8 (8 B) | C</title></rect>
-<rect x="966.49" y="413" width="0.80" height="13" fill="#22c55e"><title>Yn_FpTrxTexGet | rc | 0x19CFE0 (36 B) | C | src/game/rc/rc_19CFE0.c</title></rect>
+<rect x="966.49" y="413" width="0.80" height="13" fill="#22c55e"><title>Yn_FpTrxTexGet | rc | 0x19CFE0 (36 B) | C | src/game/rc/ynFpTex.c</title></rect>
 <rect x="967.13" y="413" width="0.80" height="13" fill="#22c55e"><title>rcbgTrxPairSetNo_thunk (+1 more) | rc | 0x19D008 (36 B) | C</title></rect>
 <rect x="967.76" y="413" width="0.80" height="13" fill="#22c55e"><title>Yn_FpTrxTexSetAddr (+1 more) | rc | 0x19D030 (16 B) | C</title></rect>
-<rect x="968.02" y="413" width="1.21" height="13" fill="#22c55e"><title>Yn_PSimGetHandle_Inner (+2 more) | rc | 0x19D040 (76 B) | C | src/game/rc/yn_19D040.c</title></rect>
+<rect x="968.02" y="413" width="1.21" height="13" fill="#22c55e"><title>Yn_PSimGetHandle_Inner (+2 more) | rc | 0x19D040 (76 B) | C | src/game/rc/ynSea.c</title></rect>
 <rect x="969.29" y="413" width="1.33" height="13" fill="#22c55e"><title>Yn_PSimSetPos (+3 more) | rc | 0x19D090 (84 B) | C</title></rect>
 <rect x="970.68" y="413" width="0.95" height="13" fill="#22c55e"><title>Yn_SeaSetAng | rc | 0x19D0E8 (60 B) | C</title></rect>
 <rect x="971.70" y="413" width="1.59" height="13" fill="#22c55e"><title>Yn_SeaGetAng (+1 more) | rc | 0x19D128 (100 B) | C</title></rect>
@@ -2662,7 +2662,7 @@
 <rect x="974.49" y="413" width="0.80" height="13" fill="#22c55e"><title>Yn_SeaGetMatrix | rc | 0x19D1D8 (12 B) | C</title></rect>
 <rect x="974.74" y="413" width="6.41" height="13" fill="#22c55e"><title>Yn_SeaSetUvSpd (+9 more) | rc | 0x19D1E8 (404 B) | C</title></rect>
 <rect x="981.22" y="413" width="1.02" height="13" fill="#22c55e"><title>Yn_BattleBegin (+1 more) | rc | 0x19D380 (64 B) | C</title></rect>
-<rect x="982.23" y="413" width="2.41" height="13" fill="#22c55e"><title>func_0019D3C0 (+2 more) | rc | 0x19D3C0 (152 B) | C | src/game/rc/rc_19D3C0.c</title></rect>
+<rect x="982.23" y="413" width="2.41" height="13" fill="#22c55e"><title>func_0019D3C0 (+2 more) | rc | 0x19D3C0 (152 B) | C | src/game/rc/rcLink.c</title></rect>
 <rect x="984.65" y="413" width="1.84" height="13" fill="#22c55e"><title>rcdtChunkNew (+2 more) | rc | 0x19D458 (116 B) | C | src/game/rc/dt/rcdtChunk.c</title></rect>
 <rect x="986.55" y="413" width="1.08" height="13" fill="#22c55e"><title>rcdtChunkFini (+1 more) | rc | 0x19D4D0 (68 B) | C</title></rect>
 <rect x="987.69" y="413" width="0.80" height="13" fill="#22c55e"><title>rcdtChunkSetBin | rc | 0x19D518 (20 B) | C</title></rect>
@@ -2701,7 +2701,7 @@
 <rect x="1131.53" y="413" width="5.65" height="13" fill="#22c55e"><title>rcdtTm2KeyBounds | rc | 0x19F880 (356 B) | C</title></rect>
 <rect x="1137.24" y="413" width="6.67" height="13" fill="#22c55e"><title>rcdtTm2OpaqueBounds (+1 more) | rc | 0x19F9E8 (420 B) | C</title></rect>
 <rect x="1143.97" y="413" width="1.78" height="13" fill="#22c55e"><title>rcdtTm2ClutAlphaToPs2 (+1 more) | rc | 0x19FB90 (112 B) | C</title></rect>
-<rect x="1145.75" y="413" width="8.95" height="13" fill="#22c55e"><title>rcefMainInit (+1 more) | rc | 0x19FC00 (564 B) | C | src/game/rc/rcef_19FC00.c</title></rect>
+<rect x="1145.75" y="413" width="8.95" height="13" fill="#22c55e"><title>rcefMainInit (+1 more) | rc | 0x19FC00 (564 B) | C | src/game/rc/rcefMain.c</title></rect>
 <rect x="1154.76" y="413" width="7.17" height="13" fill="#22c55e"><title>rcefMainSetEnv (+5 more) | rc | 0x19FE38 (452 B) | C</title></rect>
 <rect x="122.00" y="428" width="0.95" height="13" fill="#22c55e"><title>rcefObjAnimeStart | rc | 0x1A0000 (60 B) | C</title></rect>
 <rect x="123.02" y="428" width="0.95" height="13" fill="#22c55e"><title>rcefObjSetupDraw | rc | 0x1A0040 (60 B) | C</title></rect>
@@ -2735,7 +2735,7 @@
 <rect x="251.75" y="428" width="1.59" height="13" fill="#22c55e"><title>rcefTaskCtrlAdd (+1 more) | rc | 0x1A1FF0 (100 B) | C</title></rect>
 <rect x="253.40" y="428" width="5.01" height="13" fill="#22c55e"><title>rcefTaskWaitCueIdleSeq (+4 more) | rc | 0x1A2058 (316 B) | C</title></rect>
 <rect x="258.47" y="428" width="1.14" height="13" fill="#22c55e"><title>rcefTaskWaitMoveSeq | rc | 0x1A2198 (72 B) | C</title></rect>
-<rect x="259.62" y="428" width="6.67" height="13" fill="#22c55e"><title>rcefTaskWaitOnlyTaskSeq (+6 more) | rc | 0x1A21E0 (420 B) | C | src/game/rc/rcef_1A21E0.c</title></rect>
+<rect x="259.62" y="428" width="6.67" height="13" fill="#22c55e"><title>rcefTaskWaitOnlyTaskSeq (+6 more) | rc | 0x1A21E0 (420 B) | C | src/game/rc/rcefBattle.c</title></rect>
 <rect x="266.35" y="428" width="1.84" height="13" fill="#22c55e"><title>rcefChrAlloc (+1 more) | rc | 0x1A2388 (116 B) | C</title></rect>
 <rect x="268.25" y="428" width="3.11" height="13" fill="#22c55e"><title>rcefChrInit | rc | 0x1A2400 (196 B) | C</title></rect>
 <rect x="271.42" y="428" width="7.30" height="13" fill="#22c55e"><title>rcefChrFini (+2 more) | rc | 0x1A24C8 (460 B) | C</title></rect>

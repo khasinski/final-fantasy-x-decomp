@@ -318,7 +318,7 @@ D_00313E4C	g_RcefMainTargetCount	ps2	agent-review	high	RcefMainCtx.target_count
 D_00313EAC	g_RcefMainColorActive	ps2	agent-review	high	RcefMainCtx.color.active (+0x1FC); wait polls it
 D_00313ED0	g_RcefMainShakeActive	ps2	agent-review	high	RcefMainCtx.shake.active (+0x220); wait polls it
 D_00313EE4	g_RcefMainBlurActive	ps2	agent-review	high	RcefMainCtx.blur.active (+0x234); wait polls it
-D_00313EF0	g_RcefInvCameraRotMatrix	ps2	agent-review	high	rcefMainProcRunAfter copies g_pppCameraMatrix, zeroes the translation (elements 12-14) and inverts it in place (rcef_19FC00.c:103-105). rcefObjCalcLocalMatrix multiplies it in front of the rotation for objects with flag 0x4000, which makes them face the camera (:664-671).
+D_00313EF0	g_RcefInvCameraRotMatrix	ps2	agent-review	high	rcefMainProcRunAfter copies g_pppCameraMatrix, zeroes the translation (elements 12-14) and inverts it in place (rcefMain.c:103-105). rcefObjCalcLocalMatrix multiplies it in front of the rotation for objects with flag 0x4000, which makes them face the camera (:664-671).
 D_00313F30	g_RcefTargetGroup	ps2	agent-review	high	cleared and filled by rcefSetTargets
 D_00314230	g_RcefTargetCount	ps2	agent-descr	high	rcefTargetGetCount returns it
 D_00314232	g_RcefTargetDelay	ps2	agent-descr	high	rcefTargetSetDelay sets it
@@ -4044,7 +4044,7 @@ D_006A3AB0	g_pppWorldScreenMatrix	ps2	agent-review	high	screen * world-view
 D_006A3AF0	g_pppWoodScreenMatrix	ps2	agent-review	high	screen * wood view, applied in pppDrawMatrixWood
 D_006A3B30	g_pppLightPositions	ps2	agent-descr	high	draw.lightPositions of op1_md_draw requests
 D_006A3B70	g_pppLightColors	ps2	agent-descr	high	draw.lightColors of op1_md_draw requests
-D_006A3BB0	g_pppChrScale	ps2	agent-review	high	not a unit vector: rcef_19FC00 sets x/y/z = s[i]*o->sx/sy/sz; opu_part_run only resets it to 1; pppChrScl*Matrix use it as scale (base of g_pppChrScaleY at +4)
+D_006A3BB0	g_pppChrScale	ps2	agent-review	high	not a unit vector: rcefMain sets x/y/z = s[i]*o->sx/sy/sz; opu_part_run only resets it to 1; pppChrScl*Matrix use it as scale (base of g_pppChrScaleY at +4)
 D_006A3BB4	g_pppChrScaleY	ps2	agent-descr	high	y component of g_pppChrScale used by Y scale matrices
 D_006A3BC4	g_pppUpdatePaused	ps2	agent-review	high	-1 when th->updatesPaused; nonzero skips the program updates
 D_006A3BC8	g_pppSlotCallbackTable	ps2	agent-review	high	ScriptSlotCallback table indexed by cls->callbackIndex

@@ -167,24 +167,24 @@ SECTIONS
         build/src/game/rc/bg/rcbgMain.c.o(.text)
         build/src/game/rc/bg/rcbgModel.c.o(.text)
         build/src/game/rc/bg/rcbgGuide.c.o(.text)
-        build/src/game/rc/rc_197CD8.c.o(.text)
+        build/src/game/rc/rcbgGuideBattle.c.o(.text)
         build/src/game/rc/bg/rcbgPSim.c.o(.text)
-        build/src/game/rc/rc_198860.c.o(.text)
+        build/src/game/rc/rcbgPal.c.o(.text)
         build/src/game/rc/bg/rcbgPre.c.o(.text)
         build/src/game/rc/bg/rcbgScene.c.o(.text)
         build/src/game/rc/bg/rcbgTrx.c.o(.text)
         build/src/game/rc/bg/rcbgTrxTex.c.o(.text)
         build/src/game/rc/bg/rcbgFP.c.o(.text)
-        build/src/game/rc/yn_19BAD8.c.o(.text)
-        build/src/game/rc/rc_19CFE0.c.o(.text)
-        build/src/game/rc/yn_19D040.c.o(.text)
-        build/src/game/rc/rc_19D3C0.c.o(.text)
+        build/src/game/rc/ynBg.c.o(.text)
+        build/src/game/rc/ynFpTex.c.o(.text)
+        build/src/game/rc/ynSea.c.o(.text)
+        build/src/game/rc/rcLink.c.o(.text)
         build/src/game/rc/dt/rcdtChunk.c.o(.text)
         build/src/game/rc/dt/rcdtParse.c.o(.text)
         build/src/game/rc/dt/rcdtRsd2.c.o(.text)
         build/src/game/rc/dt/rcdtTm2.c.o(.text)
-        build/src/game/rc/rcef_19FC00.c.o(.text)
-        build/src/game/rc/rcef_1A21E0.c.o(.text)
+        build/src/game/rc/rcefMain.c.o(.text)
+        build/src/game/rc/rcefBattle.c.o(.text)
         build/src/game/rc/fx/rcfxParticle.c.o(.text)
         build/src/game/rc/fx/rcfxSpring.c.o(.text)
         build/src/game/rc/fx/rcfxNail.c.o(.text)
@@ -1212,19 +1212,19 @@ SECTIONS
         g_RcefMainColorActive = . + 0x1fc;
         g_RcefMainShakeActive = . + 0x220;
         g_RcefMainBlurActive = . + 0x234;
-        build/src/game/rc/rcef_19FC00.c.o(.data.rcef_main_ctx)
-        ASSERT(. == ADDR(.data) + 0x139f0, "Wrong size: build/src/game/rc/rcef_19FC00.c.o(.data.rcef_main_ctx)");
+        build/src/game/rc/rcefMain.c.o(.data.rcef_main_ctx)
+        ASSERT(. == ADDR(.data) + 0x139f0, "Wrong size: build/src/game/rc/rcefMain.c.o(.data.rcef_main_ctx)");
         . = 0x313ef0 - 0x300500;
         D_00313EF0 = . + 0x0;
-        build/src/game/rc/rcef_19FC00.c.o(.data.rcef_inv_camera_rot)
-        ASSERT(. == ADDR(.data) + 0x13a30, "Wrong size: build/src/game/rc/rcef_19FC00.c.o(.data.rcef_inv_camera_rot)");
+        build/src/game/rc/rcefMain.c.o(.data.rcef_inv_camera_rot)
+        ASSERT(. == ADDR(.data) + 0x13a30, "Wrong size: build/src/game/rc/rcefMain.c.o(.data.rcef_inv_camera_rot)");
         . = 0x313f30 - 0x300500;
         g_RcefTargetCount = . + 0x300;
         g_RcefTargetDelay = . + 0x302;
         g_RcefTargetOriginAngle = . + 0x304;
         g_RcefTargetCenter = . + 0x310;
-        build/src/game/rc/rcef_1A21E0.c.o(.data.rcef_target_group)
-        ASSERT(. == ADDR(.data) + 0x13d50, "Wrong size: build/src/game/rc/rcef_1A21E0.c.o(.data.rcef_target_group)");
+        build/src/game/rc/rcefBattle.c.o(.data.rcef_target_group)
+        ASSERT(. == ADDR(.data) + 0x13d50, "Wrong size: build/src/game/rc/rcefBattle.c.o(.data.rcef_target_group)");
         . = 0x314250 - 0x300500;
         build/src/game/battle/ms_camera.c.o(.data.ms_screen_width)
         ASSERT(. == ADDR(.data) + 0x13d54, "Wrong size: build/src/game/battle/ms_camera.c.o(.data.ms_screen_width)");
@@ -3610,7 +3610,7 @@ SECTIONS
         D_0056DE08 = . + 0x0;
         D_0056DE10 = . + 0x8;
         D_0056DE18 = . + 0x10;
-        build/src/game/rc/rcef_1A21E0.c.o(.rodata)
+        build/src/game/rc/rcefBattle.c.o(.rodata)
         . = 0x56de20 - 0x568f00;
         build/asm/data/rodata/piece_0056DE20.s.o(.rodata)
         . = 0x56de80 - 0x568f00;

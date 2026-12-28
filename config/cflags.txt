@@ -6,7 +6,7 @@ game/platform/vu0_math -Btools/cc/ee-as-delay/ -Wa,-mips4 -malign-loops=2
 game/op/opu/opu_vector_chr -Btools/cc/ee-as-delay/ -Wa,-mips4
 jp:game/op/opu/opu_vector_chr -Btools/cc/ee-gcc2.9-991111-01/ee/bin/
 # Period assembler: fills the jr $ra delay slot of whole-function VU0/MMI inline-asm blocks (tools/vu0lift.py).
-game/rc/rcef_19FC00 -Btools/cc/ee-as-delay-r5900/
+game/rc/rcefMain -Btools/cc/ee-as-delay-r5900/
 game/op/opf_move -Btools/cc/ee-as-delay/
 game/op/op_scratch -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Japan's spline and sprite routines retain the original branch delay slots.
