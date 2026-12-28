@@ -319,6 +319,7 @@
   {
     "name": "iop_s2_00460c",
     "src": "iop_s2_00460c.c",
+    "local_syms": ["D_0174C0"],
     "text_start": "0x00460c",
     "text_end": "0x00511c",
     "cflags": [
@@ -663,6 +664,7 @@
   },
   {
     "name": "iop_s3_00b160",
+    "local_syms": ["battleCallbackFormat"],
     "src": "iop_s3_00b160.c",
     "text_start": "0x00b160",
     "text_end": "0x00b1e0",
@@ -672,6 +674,13 @@
     ]
   },
   {
+    "local_syms": [
+      "battleStartFormat",
+      "battleDma0Format",
+      "battleDma1Format",
+      "battleOkFormat",
+      "battleFailureFormat"
+    ],
     "name": "iop_w3b_00b1e0",
     "src": "iop_w3b_00b1e0.c",
     "text_start": "0x00b1e0",
@@ -830,6 +839,7 @@
   {
     "name": "iop_00cdfc",
     "src": "iop_00cdfc.c",
+    "local_syms": ["D_018D70"],
     "text_start": "0x00cdfc",
     "text_end": "0x00cfb4",
     "cflags": [
@@ -851,7 +861,10 @@
     "name": "iop_w3_00d014",
     "src": "iop_w3_00d014.c",
     "text_start": "0x00d014",
-    "text_end": "0x00d3a0"
+    "text_end": "0x00d3a0",
+    "local_syms": [
+      "D_018F88"
+    ]
   },
   {
     "name": "iop_s4_00d3a0",
@@ -987,6 +1000,7 @@
       "-G0"
     ],
     "local_syms": [
+      "D_018F80",
       "D_018F84"
     ]
   },
@@ -1119,6 +1133,9 @@
     ]
   },
   {
+    "local_syms": [
+      "dmaStatusFormat"
+    ],
     "name": "iop_w4a_00fbd0",
     "src": "iop/iopsound/iop_w4a_00fbd0.c",
     "text_start": "0x00fbd0",
@@ -1126,6 +1143,7 @@
   },
   {
     "name": "iop_w2c_00fc2c",
+    "local_syms": ["func_00FBD0"],
     "src": "iop_w2c_00fc2c.c",
     "text_start": "0x00fc2c",
     "text_end": "0x00fd60",
@@ -1486,6 +1504,7 @@
     "src": "iop_s5_013b80.c",
     "text_start": "0x013b80",
     "text_end": "0x013e94",
+    "local_syms": ["D_0190BC"],
     "cflags": [
       "-O2",
       "-G0"
@@ -1494,6 +1513,7 @@
   {
     "name": "iop_w4a_013e94",
     "src": "iop/iopsound/iop_w4a_013e94.c",
+    "local_syms": ["D_019014"],
     "text_start": "0x013e94",
     "text_end": "0x013ef0",
     "cflags": [

@@ -1,0 +1,9 @@
+# Additional objects outside the PAL link order. Release layout, source stem, optional assembly functions.
+intl game/op/op_deferred
+intl game/op/op_filter_color op_filter_color
+intl game/op/op_filter_light
+intl game/op/op_filter_overlay
+sep28 game/tk/demo_disc
+opm game/tk/demo_disc
+eudemo game/tk/demo_disc
+eubeta game/tk/demo_disc

@@ -583,7 +583,9 @@ static inline void TkBtlEnd_Step(s32 *state, int step, int pad, int rep, int trg
         *state = BTLEND_SPOILS_FADE_IN;
         break;
     case BTLEND_SPOILS_ONLY:
+#ifndef FFX_TARGET_JP
         TOSeqStartScene(1, g_TkBtlEndSeqScene5);
+#endif
         TOSeqStartScene(1, g_TkBtlEndSeqScene6);
         g_BtlEndFadeSpoilsSpeed = 0x80;
         TOSetPair(TkBtlEndGetText(0x4009), TkBtlEndGetText(0x4009));
@@ -1181,6 +1183,11 @@ void BtlEnd_DrawWeaponPage(int slideX)
     int i;
     int px = slideX + 0x118;
     int py = 0x46;
+#ifdef FFX_TARGET_JP
+    const int slots = 6;
+#else
+    const int slots = 8;
+#endif
     SaveEquipment *equipment;
 
     TOMenuOpenPktBuffTmp();
@@ -1188,7 +1195,7 @@ void BtlEnd_DrawWeaponPage(int slideX)
     TOMenuDrawKickTmp();
     BtlEnd_DrawSheetCellPlate(6, slideX + 0x115, 0x2D);
     TOMenuOpenPktBuffTmp();
-    for (i = 0; i < 8; i++, py += 0x20) {
+    for (i = 0; i < slots; i++, py += 0x20) {
         equipment = MsGetSaveWeapon(btlgetdata.equipmentIds[i], buf);
         if (equipment->occupied != 0) {
             TOMkpShapeByKind(px, py, 1);
@@ -1200,16 +1207,28 @@ void BtlEnd_DrawWeaponPage(int slideX)
 
 void BtlEnd_DrawGilPage(int slideX)
 {
+#ifndef FFX_MSG_LEGACY
     union { s16 low; s32 word; } iconX, iconY;
+#endif
 
     BtlEnd_DrawSheetCellPlate(12, slideX + 0x1C, 0x14A);
     TOMenuOpenPktBuffTmp();
+#ifdef FFX_MSG_LEGACY
+    TOMkpShapeXY(0xD, slideX + 0xB8, 0x163);
+    TOMkpShapeXY(0xE, slideX + 0xB8, 0x163);
+#else
     TOSeqGetPoint(1, g_TkBtlEndSeqPosGilshape2, &iconX.low, &iconY.low);
     TOMkpShapeXY(0xD5, slideX + 0xB8, 0x163);
     TOMkpShapeXY(0xD6, slideX + iconX.word + 0xB8, 0x163);
+#endif
     TOMkpValueFont3d80(g_BtlEndGilLeft, slideX + 0xB8, 0x167, 0x25);
+#ifdef FFX_MSG_LEGACY
+    TOMkpShapeXY(0xD, slideX + 0xB8, 0x175);
+    TOMkpShapeXY(0xE, slideX + 0xB8, 0x175);
+#else
     TOMkpShapeXY(0xD5, slideX + 0xB8, 0x175);
     TOMkpShapeXY(0xD6, slideX + iconX.word + 0xB8, 0x175);
+#endif
     TOMkpValueFont3d80(BtlEnd_GetGil(), slideX + 0xB8, 0x179, 0x25);
     TOMenuDrawKickTmp();
 }

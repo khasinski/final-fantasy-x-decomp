@@ -150,6 +150,16 @@ void sceDmaRecvI(void *address, int memory, int count) {
     channel->chcr.word = control.word;
 }
 
+#ifdef FFX_TARGET_JP
+/* These early libdma entry points only report that the service is missing. */
+extern char g_SceDmaSendMMsg[];
+
+void sceDmaSendM(void)
+{
+    printf(g_SceDmaSendMMsg);
+}
+#endif
+
 int sceDmaSync(DmaChannel *channel, int mode, int timeout) {
     if (mode == 1) {
         return (channel->chcr.word >> 8) & 1;
@@ -183,3 +193,19 @@ int sceDmaWatch(void *address, unsigned int end, int mode, int timeout) {
     }
     return 0;
 }
+
+#ifdef FFX_TARGET_JP
+extern char g_SceDmaSyncNMsg[];
+extern char g_SceDmaLastSyncTimeMsg[];
+
+int sceDmaSyncN(void)
+{
+    printf(g_SceDmaSyncNMsg);
+    return 0;
+}
+
+void sceDmaLastSyncTime(void)
+{
+    printf(g_SceDmaLastSyncTimeMsg);
+}
+#endif

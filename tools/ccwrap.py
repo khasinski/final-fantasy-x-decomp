@@ -11,12 +11,16 @@ is otherwise byte-identical to a direct `gcc -c` (checked).  configure.py maps `
 k-th C-owned table of the chunk in config/rodata_layout.txt, so tables of one chunk may be separated
 by any amount of other rodata.
 
-Any other .rdata block (string literal, float constant, non-table data) is left in plain `.rodata`;
-configure.py cannot place it, so this wrapper fails the build with a clear message instead.
+Other .rdata blocks stay in plain `.rodata`. The PAL build requires an explicit
+layout. The multi-release linker verifies these literals at their relocated addresses.
 """
 import atexit, os, re, shutil, subprocess, sys, tempfile, json, struct
 
 cc, src, out, *flags = sys.argv[1:]
+# The multi-release linker compares every emitted literal at its target VMA.
+defer_literals = "--target-literals" in flags
+if defer_literals:
+    flags.remove("--target-literals")
 tmp = tempfile.mkdtemp()
 atexit.register(shutil.rmtree, tmp, True)   # the permuter calls this thousands of times a minute
 s = os.path.join(tmp, "x.s")
@@ -48,7 +52,7 @@ while i < len(lines):
 literal_layout = json.load(open("config/c_rodata.json")) if os.path.exists("config/c_rodata.json") else {}
 unit = os.path.normpath(src).removeprefix("src/").removesuffix(".c")
 literal = literal_layout.get(unit)
-if other and literal is None:
+if other and literal is None and not defer_literals:
     sys.stderr.write(f"ccwrap: {src}: non-jump-table .rodata emitted by gcc (string literal / float constant?); "
                      "configure.py cannot place it. Use extern data from the existing rodata.\n")
     sys.exit(1)
@@ -56,7 +60,7 @@ open(s, "w").write("\n".join(res))
 r = subprocess.run([cc, "-c", *[f for f in flags if not f.startswith("-I") and not f.startswith("-D")], s, "-o", out])
 lit4_layout = json.load(open("config/c_lit4.json")) if os.path.exists("config/c_lit4.json") else {}
 lit4 = lit4_layout.get(unit)
-if r.returncode == 0 and (literal is not None or lit4 is not None):
+if r.returncode == 0 and not defer_literals and (literal is not None or lit4 is not None):
     # Refuse unplanned literals or padding changes before linking other units.
     blob = open(out, "rb").read()
     shoff = struct.unpack_from("<I", blob, 32)[0]

@@ -63,9 +63,29 @@ void YiRenderStatus_clearBit8(void) {
     yiRenderDisable(256);
 }
 
+#ifndef FFX_MSG_LEGACY
 void yiApplyPaletteMulAdd(const float *mul, const float *add) {
     yiPalette_ApplyMulAddAll(&g_YiRenderWork, mul, add);
 }
+#endif
+
+#ifdef FFX_TARGET_INTL
+u32 *yiGetSourcePalette(int i)
+{
+    if (i >= YI_PALETTE_COUNT) {
+        i = YI_PALETTE_COUNT - 1;
+    }
+    return g_YiRenderWork.source[i].colors;
+}
+
+u32 *yiGetOutputPalette(int i)
+{
+    if (i >= YI_PALETTE_COUNT) {
+        i = YI_PALETTE_COUNT - 1;
+    }
+    return g_YiRenderWork.output[i].colors;
+}
+#endif
 
 int yiSetColorDObj(u32 i, int *a, int *b)
 {
@@ -505,10 +525,10 @@ void yiRender_addUnpackBlock(YiRenderWork *s, u32 addr, void *src0, u32 count)
     p = (YiQw *)s->wBCB24;
     s->wBCB24 = (u8 *)p + ((count << 4) + 0x10);
     if (s->wBCB28 < s->wBCB24) {
-        BREAK();
+        YI_BREAK();
     }
     if (s->chainCount >= s->chainCapacity) {
-        BREAK();
+        YI_BREAK();
     }
     tag->w[1] = (u32)(uptr)p;
     tag->w[2] = 0;
@@ -544,10 +564,10 @@ void yiRender_addDirectBlock(YiRenderWork *s, void *src0, u32 count)
     p = (YiQw *)s->wBCB24;
     s->wBCB24 = (u8 *)p + ((count << 4) + 0x10);
     if (s->wBCB28 < s->wBCB24) {
-        BREAK();
+        YI_BREAK();
     }
     if (s->chainCount >= s->chainCapacity) {
-        BREAK();
+        YI_BREAK();
     }
     tag->w[1] = (u32)(uptr)p;
     tag->w[2] = 0;
@@ -661,7 +681,7 @@ static inline void r778_ref(YiRenderWork *s, void *addr, u32 qwc)
     YiQw *tag;
 
     if (s->chainCount >= s->chainCapacity) {
-        BREAK();
+        YI_BREAK();
     }
     tag = (YiQw *)s->chainEnd;
     tag->w[0] = (qwc & 0xFFFF) | 0x30000000;
@@ -678,7 +698,7 @@ static inline void r778_pkt(YiRenderWork *s, void *pk)
     YiQw *tag;
 
     if (s->chainCount >= s->chainCapacity) {
-        BREAK();
+        YI_BREAK();
     }
     tag = (YiQw *)s->chainEnd;
     tag->w[0] = (*(u32 *)pk & 0xFFFF) | 0x30000000;
@@ -773,6 +793,11 @@ void yiRender_draw(void *p, int v)
     if (s->w67F20 & 0x100) {
         yiPalette_Update(s);
         r778_ref(s, s->outputHead, s->clutPacketQwc);
+#ifdef FFX_TARGET_INTL
+    } else if (s->w67F20 & 0x200) {
+        /* Reuse the processed palette without recalculating it. */
+        r778_ref(s, s->outputHead, s->clutPacketQwc);
+#endif
     } else {
         r778_ref(s, s, s->clutPacketQwc);
     }
@@ -881,7 +906,7 @@ void yiRender_draw(void *p, int v)
         node = s->ent[i].head;
         while (node != 0) {
             if (node->qwc > 0xFFFF) {
-                BREAK();
+                YI_BREAK();
             }
             if (node->h36 != v) {
                 node = node->next;

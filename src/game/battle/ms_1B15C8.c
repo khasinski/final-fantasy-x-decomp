@@ -5,11 +5,18 @@
  * (battle scene, monster, effect, common scene) and run the first one that exists. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
+#include "ffx/battle_tables.h"
 #include "ffx/battle_excel.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/yi_snd_req.h"
+
+#ifdef FFX_TARGET_SEP28
+extern char g_MsAtelRequestSpaceFmt[], g_MsAtelRequestActorFmt[], g_MsAtelWeaponFmt[];
+extern char g_MsAtelRequestCameraFmt[], g_MsAtelRequestMagicCameraFmt[], g_MsAtelBindCameraFmt[];
+extern char g_MsAtelCamRegistFmt[];
+#endif
 
 void MsAtelBindCamera(int unused, int a, int b, int c);
 
@@ -296,13 +303,20 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
                     mode = 1;
                 }
             }
-            res = kind;
             AtelGetBattleIdAdrs(ent->actor + off)[1] = 0;
             AtelSkipReqLevel2(ent->actor + off, 0);
             {
                 int id2 = ent->actor;
                 AtelExecReturn2(id2 + off, 0, 0);
             }
+#ifdef FFX_TARGET_SEP28
+            if (g_BtlDebugTrace != 0) {
+                printf(g_MsAtelRequestSpaceFmt, controller, source, ent->actor, off, source, tag);
+                printf(g_MsAtelRequestActorFmt, g_MsAtelRequestCandidates[i].controller, g_MsAtelRequestCandidates[i].source,
+                       found->actor, req_val, g_MsAtelRequestCandidates[i].tag, g_MsAtelRequestCandidates[i].index);
+            }
+#endif
+            res = kind;
             sig.request.sender = 0xFFFF;
             sig.request.receiver = ent->actor + off;
             sig.request.kind = 0;
@@ -381,6 +395,9 @@ int MsAtelSetHandlerByte(int a, int b, int c, int v) {
 
     if (p) {
         *AtelGetBattleIdAdrs(p->actor + off) = v;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsAtelWeaponFmt, v, p->actor + off);
+#endif
         return 1;
     }
     return 0;
@@ -547,6 +564,7 @@ void MsAtelBlur(void) {
 }
 
 int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int *h) {
+    int ret;
     if (btl.cameraRequestsOff != 0 || (g == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0))) {
         return -1;
     }
@@ -574,15 +592,25 @@ int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int 
     if (d != 0xFFFF) {
         MsAtelRequestAdd(2, 0, a, d);
     }
-    return MsAtelRequestExe(2, 0, a, f | 4, g, h);
+    ret = MsAtelRequestExe(2, 0, a, f | 4, g, h);
+#ifdef FFX_TARGET_SEP28
+    if (btl.debugTrace != 0) {
+        printf(g_MsAtelRequestCameraFmt, ret, c, d);
+    }
+#endif
+    return ret;
 }
 
 int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Actor *h, int *k) {
     int id;
     int type;
     int base;
+    int ret;
 
-    if (btl.cameraRequestsOff != 0 || (h == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0))) {
+    if (btl.cameraRequestsOff != 0) {
+        return -1;
+    }
+    if (h == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0)) {
         return -1;
     }
     if (f != 0) {
@@ -641,7 +669,13 @@ int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Ac
     if (e != 0xFFFF) {
         MsAtelRequestAdd(2, 0, a, e);
     }
-    return MsAtelRequestExe(2, 0, a, g | 4, h, k);
+    ret = MsAtelRequestExe(2, 0, a, g | 4, h, k);
+#ifdef FFX_TARGET_SEP28
+    if (btl.debugTrace != 0) {
+        printf(g_MsAtelRequestMagicCameraFmt, ret, c, type, id, base, ret, d, e);
+    }
+#endif
+    return ret;
 }
 
 s32 MsGetVoiceEventFlag(void) {
@@ -730,6 +764,9 @@ void MsAtelBindCamera(int unused, int a, int b, int c) {
 
     if (p) {
         MsBindCamera(AtelGetBasicWork(p->actor + off), 2, 0);
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsAtelBindCameraFmt, a, b, p->actor, off);
+#endif
     }
 }
 
@@ -777,6 +814,11 @@ int MsAtelCamRegist(BattleEffectScript *o) {
         MsAtelRegist(2, 0, g_MsAtelCamScript);
         MsAtelSetUp(2);
         g_MsAtelCamActive = -1;
+#ifdef FFX_TARGET_SEP28
+        if (g_BtlDebugTrace != 0) {
+            printf(g_MsAtelCamRegistFmt, o);
+        }
+#endif
         return -1;
     }
     return 0;
@@ -793,8 +835,17 @@ void MsAtelCamInit(void) {
     g_MsAtelRegistry[2].localBytes = 0;
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsCameraFreeFmt[];
+#endif
+
 void MsAtelCamFree(void) {
     if (g_MsAtelCamActive != 0) {
+#ifdef FFX_TARGET_SEP28
+        if (btl.debugTrace != 0) {
+            printf(g_MsCameraFreeFmt);
+        }
+#endif
         MsAtelCamInit();
         AtelCtrlRemove(4);
     }

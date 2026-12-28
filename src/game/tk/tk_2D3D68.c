@@ -63,7 +63,9 @@ s32 TkGetSyncVCounter(void) {
 }
 
 void TkSyncVCallback(void) {
+#ifndef FFX_TARGET_JP
     g_TkGsCsrLatest = (s32)GS_CSR;
+#endif
     TkSignalSyncVSemaIfWaiting();
     TkUpdateScanControler();
 }
@@ -146,7 +148,9 @@ s32 TkSyncV(s32 a)
         s0 = g_TkSyncVCounter;
     } while (s1 == s0);
     s0--;
+#ifndef FFX_TARGET_JP
     g_TkGsCsrSaved = g_TkGsCsrLatest;
+#endif
     TkSyncVStub();
     TkSyncVDI();
     g_TkSyncVCounter = 1;
@@ -159,9 +163,11 @@ s32 TkSyncV(s32 a)
     return s0;
 }
 
+#ifndef FFX_TARGET_JP
 s32 TkGetGsRegisterCSR(void) {
     return g_TkGsCsrSaved;
 }
+#endif
 
 s32 TkGetLastSyncVCounter(void) {
     return g_TkLastSyncVCounter;

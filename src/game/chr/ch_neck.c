@@ -3,6 +3,7 @@
  * Ch_CalcMiddle_Batch, called by Sg_MainLoop after the camera: it runs mouth, neck, bone matrices, map shade, motion
  * events and texture animation, first for the free characters, then for those attached to another one. */
 #include "common.h"
+#include "ch_func_check.h"
 #include "ffx/chr_misc_ext.h"
 
 void sceVu0RotMatrixX(void *, void *, float);
@@ -57,6 +58,7 @@ void Ch_NeckSetEnable(void *a, int v)
 
 void Ch_NeckSetTarget(Chr *chr, Chr *target)
 {
+    CH_CHECK(g_ChCalc, chr, 1522);
     chr->neck.target = target;
     chr->neckMode = 2;
     Ch_NeckSetEnable(chr, 1);
@@ -64,6 +66,7 @@ void Ch_NeckSetTarget(Chr *chr, Chr *target)
 
 void Ch_NeckSetTargetPos(Chr *chr, void *src)
 {
+    CH_CHECK(g_ChCalc, chr, 1529);
     chr->neckMode = 3;
     chr->neck.position = *(ChrVector *)src;
     Ch_NeckSetEnable(chr, 1);
@@ -71,12 +74,14 @@ void Ch_NeckSetTargetPos(Chr *chr, void *src)
 
 void Ch_NeckSetTargetCamera(Chr *chr)
 {
+    CH_CHECK(g_ChCalc, chr, 1536);
     chr->neckMode = 1;
     Ch_NeckSetEnable(chr, 1);
 }
 
 void Ch_NeckSetRot(Chr *chr, float a, float b)
 {
+    CH_CHECK(g_ChCalc, chr, 1542);
     chr->neckMode = 4;
     chr->neck.rot.y = a;
     chr->neck.rot.z = b;
@@ -85,6 +90,7 @@ void Ch_NeckSetRot(Chr *chr, float a, float b)
 
 void Ch_NeckSetSpeed(Chr *chr, float v)
 {
+    CH_CHECK(g_ChCalc, chr, 1550);
     if (v == 0.0f) {
         v = 6.0f;
     }
@@ -93,6 +99,7 @@ void Ch_NeckSetSpeed(Chr *chr, float v)
 
 void Ch_NeckSetLimit(Chr *chr, float x, float y)
 {
+    CH_CHECK(g_ChCalc, chr, 1556);
     chr->neckLimitMin = x;
     chr->neckLimitMax = y;
 }
@@ -102,6 +109,7 @@ void Ch_NeckInit(Chr *chr)
     ChrNeck *neck = (ChrNeck *)((u8 *)chr + 0x410);
     float rotation[4][4];
     int index;
+    CH_CHECK_LOCAL(g_ChCalc, chr, 1566);
     Ch_NeckSetLimit(chr, 20.0f, 160.0f);
     index = Ch_OptposGetElement(chr, 9, 0);
     if (index != 0) {
@@ -136,6 +144,7 @@ void Sg_QuaternionToMatrix(float *q, float (*m)[4]);
 
 static inline float wrap_angle(float angle)
 {
+    CH_RETURN_IF_INVALID_ANGLE(angle);
     while (angle > NECK_PI) {
         angle -= NECK_PI * 2.0f;
     }
@@ -152,6 +161,7 @@ static inline float deg2rad(float deg)
     float rad = deg;
 
     rad = rad * pi / 180.0f;
+    CH_RETURN_IF_INVALID_ANGLE(rad);
     while (rad > NECK_PI) {
         rad -= NECK_PI * 2.0f;
     }

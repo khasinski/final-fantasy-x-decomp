@@ -396,6 +396,7 @@ int Native_6074_camSetScreenShake3B(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
+#ifndef FFX_BTL_LEGACY
 int Native_6089_ScreenShakeKind9(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1 = AtelPopStackInteger(a, ctx);
@@ -409,3 +410,4 @@ int Native_6089_ScreenShakeKind9(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     MsScreenShake2(AtelPopStackInteger(a, ctx), v7, 9, v6, v5, f4, v3, f2, v1);
     return 0;
 }
+#endif

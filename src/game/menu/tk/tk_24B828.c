@@ -33,6 +33,8 @@ void MenuItem_LoadTargetIconPos(void)
     TkMn2SeqGetPos(g_TkMenuTargetSeqPosRinmLine, g_TkMenuTargetIconPosB);
 }
 
+/* The first Japanese menu only lets the player swap gear manually. */
+#ifndef FFX_TARGET_JP
 int MenuItem_CompareEntries(u32 *base, int i, int j) {
     u32 *p = base + i * 8;
     u32 *q = base + j * 8;
@@ -294,6 +296,8 @@ int MenuItem_SortGearByKind(void)
     return 1;
 }
 
+#endif
+
 void MenuItem_DrawGearCursor(Task *t, int x, int y) {
     x += 0xC;
     y += 1;
@@ -360,7 +364,11 @@ void MenuItem_DrawGearInfo(Task *t) {
     u8 *buf;
     int chr = -1;
 
+#ifdef FFX_TARGET_JP
+    if (g_TkMenuSubCmdWindow0->selectionStep > 0) {
+#else
     if (g_TkMenuItemGearMode != 0) {
+#endif
         MenuListRow *e = SYS_TBL;
         SaveEquipment *wpn;
         e += t->selection;
@@ -439,7 +447,9 @@ void MenuItem_OpenGearWindow(void)
     Task *t = TkMenuMainAllocWindow();
 
     V5_INT0(TkMn2RefreshWeaponShopSell2)();
+#ifndef FFX_TARGET_JP
     g_TkMenuItemGearMode = 0;
+#endif
     TkMenuInitWindow(t, MenuItem_GearWindowCtrl, MenuItem_DrawGearList, MenuItem_GearWindowCanClose, 1);
     t->requiredSelections = 2;
     t->itemCount = TkMn2GetListCount();
@@ -2002,6 +2012,7 @@ enum {
     ITEM_STEP_SORT_HAND_WAIT = 27,
     ITEM_STEP_SORT_AUTO = 28,
     ITEM_STEP_SORT_AUTO_END = 29,
+#ifndef FFX_TARGET_JP
     ITEM_STEP_GEAR_OPEN = 30, /* sort weapons and armor */
     ITEM_STEP_GEAR_OPEN_WAIT = 31,
     ITEM_STEP_GEAR_LIST = 32,
@@ -2010,25 +2021,26 @@ enum {
     ITEM_STEP_GEAR_CLOSE = 35,
     ITEM_STEP_GEAR_CLOSED = 36,
     ITEM_STEP_GEAR_AUTO = 37,
-    ITEM_STEP_GEAR_HAND = 38,
-    ITEM_STEP_GEAR_HAND_WAIT = 39,
-    ITEM_STEP_GEAR_HAND_CANCEL = 40,
-    ITEM_STEP_GEAR_HAND_END = 41,
-    ITEM_STEP_GEAR_HAND_SWAP = 42,
-    ITEM_STEP_GEAR_HAND_SWAPPED = 43,
-    ITEM_STEP_IMPORTANT_OPEN = 44, /* look at the important items */
-    ITEM_STEP_IMPORTANT_OPEN_WAIT = 45,
-    ITEM_STEP_IMPORTANT_OPEN_WAIT_2 = 46,
-    ITEM_STEP_IMPORTANT_WAIT = 47,
-    ITEM_STEP_IMPORTANT_CLOSE = 48,
-    ITEM_STEP_IMPORTANT_CLOSED = 49,
-    ITEM_STEP_SORT_CLOSE = 50,
-    ITEM_STEP_SORT_CLOSED = 51,
-    ITEM_STEP_COMMAND = 52, /* choice between the four above */
-    ITEM_STEP_COMMAND_WAIT = 53,
-    ITEM_STEP_CLOSE = 54,
-    ITEM_STEP_CLOSE_WAIT = 55,
-    ITEM_STEP_CLOSE_NOW = 56
+#endif
+    ITEM_STEP_GEAR_HAND,
+    ITEM_STEP_GEAR_HAND_WAIT,
+    ITEM_STEP_GEAR_HAND_CANCEL,
+    ITEM_STEP_GEAR_HAND_END,
+    ITEM_STEP_GEAR_HAND_SWAP,
+    ITEM_STEP_GEAR_HAND_SWAPPED,
+    ITEM_STEP_IMPORTANT_OPEN, /* look at the important items */
+    ITEM_STEP_IMPORTANT_OPEN_WAIT,
+    ITEM_STEP_IMPORTANT_OPEN_WAIT_2,
+    ITEM_STEP_IMPORTANT_WAIT,
+    ITEM_STEP_IMPORTANT_CLOSE,
+    ITEM_STEP_IMPORTANT_CLOSED,
+    ITEM_STEP_SORT_CLOSE,
+    ITEM_STEP_SORT_CLOSED,
+    ITEM_STEP_COMMAND, /* choice between the four above */
+    ITEM_STEP_COMMAND_WAIT,
+    ITEM_STEP_CLOSE,
+    ITEM_STEP_CLOSE_WAIT,
+    ITEM_STEP_CLOSE_NOW
 };
 
 /* The commands at the top, and the two ways to sort */
@@ -2356,7 +2368,11 @@ loop:
                 *state = ITEM_STEP_SORT_OPEN;
                 break;
             case ITEM_COMMAND_GEAR:
+#ifdef FFX_TARGET_JP
+                *state = ITEM_STEP_GEAR_HAND;
+#else
                 *state = ITEM_STEP_GEAR_OPEN;
+#endif
                 break;
             case ITEM_COMMAND_IMPORTANT:
                 *state = ITEM_STEP_IMPORTANT_OPEN;
@@ -2364,6 +2380,7 @@ loop:
             }
         }
         break;
+#ifndef FFX_TARGET_JP
     case ITEM_STEP_GEAR_OPEN: {
         u8 *labels[4];
         u8 *help[4];
@@ -2426,8 +2443,11 @@ loop:
         }
         st = ITEM_STEP_GEAR_AGAIN;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
+#endif
     case ITEM_STEP_GEAR_HAND:
+#ifndef FFX_TARGET_JP
         g_TkMenuItemGearMode = 1;
+#endif
         g_TkMenuItemGearWindow->selectionStep = 0;
         g_TkMenuItemGearWindow->state = 0;
         g_TkMenuItemGearWindow->playSound = 0;
@@ -2448,8 +2468,12 @@ loop:
         *state = ITEM_STEP_GEAR_HAND_END;
         /* fallthrough */
     case ITEM_STEP_GEAR_HAND_END:
+#ifdef FFX_TARGET_JP
+        *state = ITEM_STEP_COMMAND;
+#else
         *state = ITEM_STEP_GEAR_AGAIN;
         g_TkMenuItemGearMode = 0;
+#endif
         break;
     case ITEM_STEP_GEAR_HAND_SWAP: {
         MenuListRow *tbl = SYS_TBL;
@@ -2594,7 +2618,9 @@ void MenuItem_Open(Task *t)
 
     t->control.step = 0;
     g_TkMenuItemCursorMode = TK_CURSOR_CHOOSING;
+#ifndef FFX_TARGET_JP
     g_TkMenuItemGearMode = 0;
+#endif
     TkMenuItemRefresh(TK_ITEMS_MENU);
     TkCalcImportantListMax();
     TkMenuItemImportantRefresh();

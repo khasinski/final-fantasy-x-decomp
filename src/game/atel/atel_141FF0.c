@@ -8,6 +8,14 @@
 #include "ffx/atel_movie.h"
 #include "ffx/atel_actor_table.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceFreeSignalActor[];
+extern const char g_AtelTraceFreeSignalList[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void AtelChangeBinaryHeader(Actor *a, ActorBind *s) {
     EvGameState *res = AtelGetCtrlWork(s->controller);
     ScrBlobQ **tab = res->scripts;
@@ -97,6 +105,12 @@ void AtelReleaseSignalNode(Actor *a, void *p) {
     AtelSignalLink *n = p;
 
     if (n) {
+#ifdef FFX_TARGET_SEP28
+        if (a->freeSignals.next == 0) {
+            ATEL_TRACE(g_AtelTraceFreeSignalActor, a->id);
+            ATEL_TRACE(g_AtelTraceFreeSignalList, a->freeSignals.next);
+        }
+#endif
         AtelUnlinkSignal(n);
         AtelInsertSignalAfter(a->freeSignals.next, n);
     }

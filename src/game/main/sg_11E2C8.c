@@ -264,6 +264,11 @@ void Sg_DbInitAll(void)
     }
 }
 
+#ifdef FFX_TARGET_OPM
+extern char g_SgDbErrCodeFmt[], g_SgTestSyncFmt[];
+void DebugPrintf(char *fmt, ...);
+#endif
+
 void Sg_DbDraw(void)
 {
     float v[4];
@@ -304,6 +309,11 @@ void Sg_DbDraw(void)
                 sceVu0RotTransPers(out, m, v, 0);
                 Sg_GsXYZF2L(out[0], out[1], out[2]);
                 break;
+#ifdef FFX_TARGET_OPM
+            default:
+                DebugPrintf(g_SgDbErrCodeFmt, *p);
+                break;
+#endif
             }
         }
         Sg_GsEnd();
@@ -324,12 +334,15 @@ int Sg_Test(int cmd)
         user_free(g_SgTestBuf, 6);
         Ch_MemMoveSetTrigger();
         break;
+    case 1:
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgTestSyncFmt, g_SgFrameCount);
+#endif
+        break;
     case 0:
         Sg_MapSetName(g_SgTestMapDirName, 0);
         Sg_MapSetName(g_SgTestMapName, 1);
         Sg_MapInit();
-        break;
-    case 1:
         break;
     }
     return cmd;

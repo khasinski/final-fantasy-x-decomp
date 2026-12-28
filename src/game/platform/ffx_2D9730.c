@@ -40,6 +40,13 @@ void FFXSetDebug(int on)
     }
 }
 
+#ifdef FFX_TARGET_JP
+/* No callers were found for this zero-returning stub in the JP executable. */
+int func_002CC1D0(void)
+{
+    return 0;
+}
+#else
 void TkSetLang(int v)
 {
     g_TkLang = v;
@@ -83,6 +90,8 @@ int FFXGetVideoMode(void)
     return (s8)g_FFXVideoMode;
 }
 
+/* The US builds and both demos predate these two accessors. */
+#ifndef FFX_NO_ASIA_MODE
 u8 FFXGetAsiaMode(void)
 {
     return g_FFXAsiaMode;
@@ -92,6 +101,8 @@ void FFXSetAsiaMode(int v)
 {
     g_FFXAsiaMode = v;
 }
+#endif
+#endif
 
 int FFXGetDefaultEventMode(void)
 {

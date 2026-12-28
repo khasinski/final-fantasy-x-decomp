@@ -4,6 +4,7 @@
  * own vector, on a circle around another slot or a point, on a sphere around another slot, between two positions, or
  * along a spline. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/opus_operand.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
@@ -191,7 +192,7 @@ void opf_spl_gw(ScriptThread *th, u16 *pc)
     OpuSplBuf *spline = source->work.spline;
 
     if (spline == 0) {
-        DebugPrintf(g_OpfSplNoTableMsg);
+        OpDebugPrintf(g_OpfSplNoTableMsg);
         func_002EA328(1);
     }
     op_spline_xyz(th->result.values[0], *OPUS_FLOAT_AT(sub, sub->motion.spline.factorOffset) * (1.0f / 256.0f), spline->path.values, spline->table, spline->count);

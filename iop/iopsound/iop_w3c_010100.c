@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_log.h"
 
 #include "types/SdEffectAttr.h"
 
@@ -45,10 +46,16 @@ s32 func_010100(s32 *arg) {
     s32 a1 = arg[0];
     s32 a2 = arg[1];
     s32 ret;
+#if IOP_SOUND_VERSION == 0x20b
+    s32 channel;
+    volatile s32 *dma = D_06D230;
+#endif
     SdEffectAttr *attr;
 
+#if IOP_SOUND_VERSION != 0x136
     D_06D220[0] = D_06D220[1] = 0;
     D_06D228[0] = D_06D228[1] = 0;
+#endif
     D_018FB4 = D_05CB70;
     D_018FB8 = D_06CB70;
     D_018FBC = D_06CC70;
@@ -56,13 +63,34 @@ s32 func_010100(s32 *arg) {
     D_06D210[0] = D_06CF10;
     D_06D218[1] = D_06CF10 + 384;
     D_06D210[1] = D_06CF10 + 384;
+#if IOP_SOUND_VERSION == 0x136
+    D_06CEF0 = D_06CE70;
+#endif
+#if IOP_SOUND_VERSION <= 0x212
+    soundLogBuffer[0] = 0;
+#endif
+#if IOP_SOUND_VERSION != 0x20b
     D_122570 = 0;
     D_122470 = 0;
+#endif
     D_018700 = a1;
+#if IOP_SOUND_VERSION == 0x136
+    D_05A1D8 = a2;
+#endif
     D_018704 = 128;
+#if IOP_SOUND_VERSION == 0x20b
+    dma[1] = 0;
+    channel = dma[1];
+    D_06CEF0 = D_06CE70;
+    D_122570 = 0;
+    D_122470 = 0;
+    D_05A1D8 = a2;
+    dma[0] = channel;
+#elif IOP_SOUND_VERSION != 0x136
     D_06D230[0] = D_06D230[1] = 0;
     D_06CEF0 = D_06CE70;
     D_05A1D8 = a2;
+#endif
     D_019350 = 0;
     D_05A14C = 0;
     D_05A148 = 0;
@@ -99,6 +127,7 @@ s32 func_010100(s32 *arg) {
         imp_libsd_19(0, 1);
         imp_libsd_25(1, 0, 5);
         imp_libsd_19(0, 1);
+#if IOP_SOUND_VERSION > 0x20d
         if (D_018700 == 0) {
             ret = 1;
             while (ret != 0) {
@@ -121,13 +150,18 @@ s32 func_010100(s32 *arg) {
                 }
             }
         }
+#endif
         imp_libsd_5(0x0B80, 0x7FFF);
         imp_libsd_5(0x0C80, 0x7FFF);
         imp_libsd_5(0x0B81, 0x7FFF);
         imp_libsd_5(0x0C81, 0x7FFF);
         imp_libsd_5(0x0D81, 0x7FFF);
         imp_libsd_5(0x0E81, 0x7FFF);
+#if IOP_SOUND_VERSION <= 0x20d
+        ret = 0x800;
+#else
         ret = (D_018700 != 0 || D_019380 != 18) ? 0x800 : 0;
+#endif
         imp_libsd_11(10, (D_018704 | ret) & 0xFFFF);
         imp_libsd_5(0x0800, 0x0FC0);
         imp_libsd_5(0x0801, 0x0FCC);
@@ -145,7 +179,9 @@ s32 func_010100(s32 *arg) {
         imp_libsd_11(3, 1);
         imp_libsd_11(5, 0);
         imp_libsd_11(7, 1);
+#if IOP_SOUND_VERSION > 0x20d
         func_00FDF4(0, 0, 0);
+#endif
         func_00FC2C(0, 0, D_018FD4, 0x5010, 64);
         func_00FE3C(0, 1);
         func_000000();

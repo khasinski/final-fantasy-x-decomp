@@ -1,0 +1,38 @@
+{
+  "units": {
+    "game/battle/ms_1ACFD8": {
+      "start": "0x1acfd8",
+      "size": "0x2a0c",
+      "jump_tables": [
+        "0x56e000",
+        "0x56e150",
+        "0x56e1c0"
+      ]
+    },
+    "game/platform/ffx_2D9730": {
+      "start": "0x2d9730",
+      "size": "0x178"
+    },
+    "sdk/crt0": {
+      "start": "0x100000",
+      "size": "0xc8"
+    },
+    "game/main/sg_1000C8": {
+      "start": "0x1000c8",
+      "size": "0x3c"
+    },
+    "game/chr/chr_model": {
+      "start": "0x100108",
+      "size": "0x7d0"
+    }
+  },
+  "symbols": {
+    "btl": "0x3172f0",
+    "g_MsCountryName": "0x319438",
+    "g_EeBssEnd": "0x7953e8",
+    "g_EeArgs": "0x57cc00",
+    "D_00568F08": "0x568f08",
+    "D_00568F10": "0x568f10",
+    "D_00568F18": "0x568f18"
+  }
+}

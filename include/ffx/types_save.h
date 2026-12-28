@@ -409,6 +409,8 @@ typedef struct {
     s16 timer;
     s16 total;
     float prev;
+#ifndef FFX_BTL_LEGACY
+    /* Only mode 9 needs the extra simulation state. */
     float fC;
     float pos;
     float vel;
@@ -417,9 +419,10 @@ typedef struct {
     u8 steps;
     u8 decay;
     s16 h22;
+#endif
 } MsShakeParam;
 
-typedef struct MsCameraTrack { /* 0x620 bytes per camera endpoint */
+typedef struct MsCameraTrack { /* 0x5E0 per endpoint in early and US builds, 0x620 in PAL */
     s8 endpoint;
     s8 b1;
     s8 b2;
@@ -448,7 +451,11 @@ typedef struct MsCameraTrack { /* 0x620 bytes per camera endpoint */
     MsCameraArea area[4];
     R2Fade fade[3];
     MsShakeParam e5B0[3];
+#ifdef FFX_BTL_LEGACY
+    u8 pad5D4[0x5E0 - 0x5D4];
+#else
     u8 pad61C[0x620 - 0x61C];
+#endif
 } MsCameraTrack;
 
 /* Each status effect table ends with an all-zero record. */
@@ -605,7 +612,7 @@ typedef struct MsScreen {
     float shakePhase[2];
     float shakeStep[2];
     MsShakeParam shake[2];
-    u8 pad1B4[0x1C0 - 0x1B4];
-} MsScreen; /* 0x1C0 bytes, three entries before ms_screen_now */
+    u8 shakePadding[12];
+} MsScreen; /* 0x190 or 0x1C0 bytes, three entries before ms_screen_now */
 
 #endif /* FFX_TYPES_SAVE_H */

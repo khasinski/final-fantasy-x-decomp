@@ -14,6 +14,9 @@ The rule is simple: **write C where `ee-gcc` produces the exact bytes from C, an
 
 Functions that simply have not been matched yet remain plain `INCLUDE_ASM` and are **not** listed in `config/handwritten.txt`.
 
+For functions with both an `INCLUDE_HASM` branch and a portable C fallback,
+progress counts only the assembly selected for the PS2 build.
+
 ## 2. Switch Statements and Jump Tables
 
 `ee-gcc 2.9` emits `switch` jump tables into the `.rodata` section of the translation unit. `tools/split_rodata.py` (invoked by `make split` after `splat split`) separates jump tables from the `.rodata` blob:

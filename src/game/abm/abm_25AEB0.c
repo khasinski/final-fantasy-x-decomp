@@ -318,7 +318,12 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         for (i = 0; i < total && idx < w->entryCount; i++, idx++, sub++) {
             w->drawEntry(w, sub, idx, curX, curY);
             curX += colW;
+#ifdef FFX_ABM_FIXED_TAGS
+            col += colW;
+            if (col >= w->bounds.width) {
+#else
             if (++col >= w->itemsPerRow) {
+#endif
                 col = 0;
                 curX = baseX;
                 curY += 20;
@@ -441,18 +446,13 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
 
 void AbmapDrawPanels(void)
 {
-    int z; /* slide distance of window 8, used like x/y: set before the loop so 0x8F / 5 is not folded */
     AbmMenuWindow *w = g_AbmapMenuState->windows;
-    int t0;
-    int t1;
-    int t2;
-    int t3;
-    int wrap0;
-    int wrap1;
     int i;
     int v;
-    int x;
-    int y;
+#ifdef FFX_ABM_LANGUAGE_WINDOWS
+    int t0, t1, t2, t3;
+    int x, y, z;
+    int wrap0, wrap1;
 
     if (g_AbmapCjkText != 0) {
         t0 = 0x52;
@@ -470,6 +470,11 @@ void AbmapDrawPanels(void)
     z = 0x8F;
     wrap0 = (0x200 - x) - x;
     wrap1 = (0x200 - y) - y;
+#else
+    /* Fixed window widths let the compiler fold all three slide offsets. */
+    enum { x = 0x3F, y = 0x5F, z = 0x8F, t0 = x, t1 = y, t2 = 0x14E, t3 = 0x15A,
+           wrap0 = 0x200 - 2 * x, wrap1 = 0x200 - 2 * y };
+#endif
     for (i = 0; i < ABM_MENU_COUNT; i++, w++) {
         if (w->visible == 0) {
             continue;
@@ -515,8 +520,7 @@ void AbmapDrawPanels(void)
                     v = ((3 - lpamng->windowSlideStep) * y) / 4 + y / 5;
                 }
             } else {
-                v = t1;
-                if (lpamng->windowSide != 0) v = 0;
+                v = (lpamng->windowSide != 0) ? 0 : t1;
             }
             if (v > 0) {
                 AbmapPadDrawList(w, v - t1);
@@ -525,8 +529,13 @@ void AbmapDrawPanels(void)
                 AbmapPadDrawList(w, wrap1 + v);
             }
         } else if (i == 9) {
-            AbmapPadDrawList(w, (lpamng->windowSide != 0) ? t2 : 0);
+            v = t2;
+            AbmapPadDrawList(w, (lpamng->windowSide != 0) ? v : 0);
         } else if (i == 10) {
+#ifdef FFX_ABM_FIXED_TAGS
+            v = 0x129;
+            AbmapPadDrawList(w, (lpamng->windowSide != 0) ? v : 0);
+#else
             v = 0;
             if (lpamng->windowSide != 0) {
                 if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
@@ -536,6 +545,7 @@ void AbmapDrawPanels(void)
                 }
             }
             AbmapPadDrawList(w, v);
+#endif
         } else if (i == 11) {
             v = 0x177;
             AbmapPadDrawList(w, (lpamng->windowSide != 0) ? v : 0);
@@ -627,12 +637,23 @@ void AbmapDrawMap(void)
     u32 flag, clipped;
     AbmGsTexQuadPkt *pkt;
     u64 c;
-    float z = 0.0f;
-    s64 tag = 0xD00A400000008001LL;
+    float z;
+    s64 tag;
+    AbmWork *w = lpamng;
 
-    ent = lpamng->markers;
-    n = lpamng->markerCount;
+    ent = w->markers;
+    n = w->markerCount;
     col[0] = col[1] = col[2] = col[3] = 0x40;
+#ifdef FFX_TARGET_JP
+    if (dpcmp(fptodp(w->scale[0]), 0.5) < 0) {
+        tag = 0xD02A400000008001LL;
+        col[3] = (u8)((w->scale[0] - 0.25f) * 256.0f) + 0x40;
+    } else
+#endif
+    {
+        tag = 0xD00A400000008001LL;
+    }
+    z = 0.0f;
     lo[0] = 1728.0f; lo[1] = 1792.0f; lo[2] = lo[3] = z;
     hi[0] = 2368.0f; hi[1] = 2304.0f; hi[2] = hi[3] = z;
     abmap_alloc_gif_buffers();
@@ -758,7 +779,7 @@ void abmap_draw_cursor_ring(void)
 
     param.flags = 4;
     param.color.packed = g_AbmapPlayerCursorRingColors[((AbmWork *)base)->currentPlayer];
-    param.color.channel[3] = *(u8 *)(base + 0x11575) >> 1;
+    param.color.channel[3] = ((AbmWork *)base)->pulseLevel >> 1;
     param.drawId = 0x48;
     param.workBuffer = (void *)0x01F00000;
     param.specular = 0;
@@ -1807,13 +1828,36 @@ void AbmapDrawBoard(void)
     OpMdDrawReq param;
     float *view;
     uptr flags;
+#if !defined(FFX_ABM_FOUR_LINKS) || defined(FFX_TARGET_JP)
     AbmWork **manager = &lpamng;
+#endif
+#ifndef FFX_TARGET_JP
     SaveMenu *menu = MsGetSaveMenu();
+#endif
 
     param.flags = 0x34;
+#ifdef FFX_ABM_FOUR_LINKS
+#ifdef FFX_TARGET_JP
+    param.color.packed = 0x40808080;
+#else
+    if (((menu->options.flags >> 14) & 3) != 2) {
+        param.color.packed = 0x40808080;
+    } else {
+#ifdef FFX_ABM_FIXED_TAGS
+        param.color.packed = 0x50808080;
+#else
+        param.color.packed = 0x28808080;
+#endif
+    }
+#endif
+    param.drawId = 0x44;
+    flags = 0x01F00000;
+    view = viewMatrix;
+#else
     flags = 0x01F00000;
     view = viewMatrix;
     param.color.packed = 0x40808080;
+#endif
     param.workBuffer = (void *)flags;
     param.secondMatrix = placementMatrix;
     param.specular = 0;
@@ -1831,7 +1875,14 @@ void AbmapDrawBoard(void)
     placementMatrix[14] = 16640.0f;
     placementMatrix[15] = 1.0f;
     sceVu0UnitMatrix(modelMatrix);
-    sceVu0MulMatrix(view, (u8 *)(*manager) + 0x113D0, modelMatrix);
+#if defined(FFX_ABM_FOUR_LINKS) && !defined(FFX_TARGET_JP)
+    sceVu0MulMatrix(view, lpamng->gridToScreen, modelMatrix);
+#else
+    sceVu0MulMatrix(view, (*manager)->gridToScreen, modelMatrix);
+#endif
+#ifdef FFX_ABM_FOUR_LINKS
+    op1_md_draw((OmdH *)g_AbmapMapBoardModel, &param);
+#else
     if (((menu->options.flags >> 14) & 3) != 2) {
         param.drawId = 0x44;
         op1_md_draw((OmdH *)g_AbmapMapBoardModel, &param);
@@ -1839,6 +1890,7 @@ void AbmapDrawBoard(void)
         param.drawId = 0x48;
         op1_md_draw((OmdH *)g_AbmapMapBoardModelAlt, &param);
     }
+#endif
 }
 
 typedef struct { int x, y, pad, valid; } Pos25F898;
@@ -1863,12 +1915,24 @@ void abmap_draw_chr_rings_and_labels(void)
     float viewMatrix[16] __attribute__((aligned(16)));
     float placementMatrix[16] __attribute__((aligned(16)));
     OpMdDrawReq param;
+#ifdef FFX_ABM_FIXED_TAGS
+    float tagMatrix[16] __attribute__((aligned(16)));
+    float tagPlacement[16] __attribute__((aligned(16)));
+    ShapeDrawWork tag;
+#else
     u8 pad[0x80];
+#endif
     AbmPlainStrip *w;
     AbmGridPoint *e;
     Pos25F898 *pp;
     int key;
+#ifdef FFX_TARGET_JP
+    float *tagView, *tagPosition, *vp;
+#elif defined(FFX_ABM_FIXED_TAGS)
+    float *tagPosition, *vp, *tagView;
+#else
     float *vp;
+#endif
     u32 *tblp;
     u32 ang;
     u32 ang0;
@@ -1895,8 +1959,12 @@ void abmap_draw_chr_rings_and_labels(void)
     param.localMatrix = 0;
     param.lightPositions = 0;
     param.lightColors = 0;
+#ifdef FFX_ABM_FIXED_TAGS
+    MMI_ZERO_32(placementMatrix);
+#else
     MMI_SQ_ZERO(0x0, placementMatrix);
     MMI_SQ_ZERO(0x10, placementMatrix);
+#endif
     MMI_SQ_ZERO(0x20, placementMatrix);
     MMI_SQ_ZERO(0x30, placementMatrix);
     placementMatrix[14] = 28672.0f;
@@ -1905,6 +1973,10 @@ void abmap_draw_chr_rings_and_labels(void)
     modelMatrix[14] = 0.0f;
     modelMatrix[15] = 1.0f;
     vp = w->projected[0];
+#ifdef FFX_ABM_FIXED_TAGS
+    tagView = tagMatrix;
+    tagPosition = tagPlacement;
+#endif
     param.flags = 0x24;
     ang = ang0;
     tblp = g_AbmapChrRingColorTable;
@@ -1932,7 +2004,11 @@ void abmap_draw_chr_rings_and_labels(void)
             mat = lpamng->gridToScreen;
             *(u64 *)&modelMatrix[12] = *(u64 *)&e->x; /* DEBT(CAST): Copy the two position floats in one 64-bit transfer. */
             modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = s;
+#ifdef FFX_ABM_FIXED_TAGS
+            VU0_ABM_MUL_MATRIX_PAIRED_XY(viewMatrix, mat, modelMatrix);
+#else
             VU0_ABM_MUL_MATRIX_SPLIT(viewMatrix, mat, modelMatrix);
+#endif
             op1_md_draw((OmdH *)g_AbmapChrRingModel, &param);
         }
     }
@@ -1969,6 +2045,31 @@ void abmap_draw_chr_rings_and_labels(void)
             }
         }
     }
+#ifdef FFX_ABM_FIXED_TAGS
+    __builtin_memset(&tag.draw.params, 0, sizeof(ShapeParams));
+    tag.draw.field18 = 0;
+    tag.draw.matrix = tagView;
+    tag.draw.secondMatrix = tagPosition;
+    MMI_ZERO_MAT4(tagPlacement);
+    tagPlacement[14] = 28672.0f;
+    tagPlacement[15] = 1.0f;
+    tag.draw.flags = 0x14;
+    tag.draw.color = 0x80808080;
+    if (lpamng->labelLevel < 1.0f) {
+        SHAPE_RGBA(tag.draw)[3] = (int)(lpamng->labelLevel * 128.0f);
+    }
+    e = lpamng->points;
+    n = 7;
+    pp = pos;
+    for (; n != 0; pp++, e++, n--) {
+        if (e->radius > 0.0f && pp->valid != 0) {
+            VU0_UNIT_MATRIX_VF4(tagMatrix);
+            tagMatrix[12] = pp->x;
+            tagMatrix[13] = pp->y;
+            op_shape_draw(e->labelShape, &tag.draw);
+        }
+    }
+#else
     alpha = (int)(lpamng->labelLevel * 128.0f) & 0xFF;
     e = lpamng->points;
     pp = pos;
@@ -2046,17 +2147,26 @@ void abmap_draw_chr_rings_and_labels(void)
             GIF_CHCR = 0x100;
         }
     }
+#endif
     e = lpamng->points;
     z4 = 0.0f;
     n = 7;
     pp = pos;
     for (; n != 0; pp++, e++, n--) {
         if (e->radius > z4 && pp->valid != 0) {
+#ifdef FFX_TARGET_JP
+            abmap_draw_mes_font1612_wot(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
+#else
+#ifdef FFX_ABM_FIXED_TAGS
+            if (FFXGetLang() == 0) {
+#else
             if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+#endif
                 abmap_draw_mes_font1612_wot(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
             } else {
                 abmap_draw_mes_font_wot(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
             }
+#endif
         }
     }
     abmap_free_draw_work();
@@ -2111,11 +2221,22 @@ void AbmapDrawChrFace(int x, int y)
     op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
 }
 
+static __inline__ u8 *abmap_panel_chr_name(int player)
+{
+#ifdef FFX_ABM_FIXED_TAGS
+    return (u8 *)MsGetSaveChrName(player);
+#else
+    return TOGetSaveChrName(player);
+#endif
+}
+
 void AbmapDrawChrPanel(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawChrPanel(void)
 {
+#ifndef FFX_ABM_FOUR_LINKS
     int w;
     int h;
+#endif
     int pos;
 
     if (lpamng->windowSliding != 0) {
@@ -2141,12 +2262,16 @@ void AbmapDrawChrPanel(void)
         abmap_draw_window_bg(0, 0xBF, x2, 0xE3);
         abmap_draw_shape(g_AbmapChrPanelShapePrimary, (float)x, 151.0f, 29440.0f);
         AbmapDrawChrFace(pos - 0x82, 0x5A);
-        name = TOGetSaveChrName(lpamng->currentPlayer);
+        name = abmap_panel_chr_name(lpamng->currentPlayer);
+#ifdef FFX_ABM_FOUR_LINKS
+        abmap_draw_mes_font_default(name, pos - 0x7B, 0x3B);
+#else
         TOGetEasyMesWHFontL(name, &w, &h);
         {
             int hw = w / 2 + 0x50;
             abmap_draw_mes_font_default(name, x - hw, 0x3B);
         }
+#endif
         abmap_draw_value_right(MsGetSaveSP(lpamng->currentPlayer) - lpamng->moveCost, pos - 0x16, 0xC6, 0);
     }
     if (pos < 0xA0) {
@@ -2158,12 +2283,16 @@ void AbmapDrawChrPanel(void)
         abmap_draw_window_bg(x2, 0xBF, 0x200, 0xE3);
         abmap_draw_shape(g_AbmapChrPanelShapeSecondary, (float)x, 151.0f, 29440.0f);
         AbmapDrawChrFace(pos + 0x18E, 0x5A);
-        name = TOGetSaveChrName(lpamng->currentPlayer);
+        name = abmap_panel_chr_name(lpamng->currentPlayer);
+#ifdef FFX_ABM_FOUR_LINKS
+        abmap_draw_mes_font_default(name, pos + 0x187, 0x3B);
+#else
         TOGetEasyMesWHFontL(name, &w, &h);
         {
             int hw = w / 2 - 0x52;
             abmap_draw_mes_font_default(name, x - hw, 0x3B);
         }
+#endif
         abmap_draw_value_right(MsGetSaveSP(lpamng->currentPlayer) - lpamng->moveCost, pos + 0x1E9, 0xC6, 0);
     }
 }

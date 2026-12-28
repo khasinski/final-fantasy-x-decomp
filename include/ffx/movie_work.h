@@ -1,6 +1,13 @@
 #ifndef FFX_V1_H
 #define FFX_V1_H
 
+/* JP runs the stream loop directly and switches to the task stack for decoding and UI calls. */
+#ifdef FFX_TARGET_JP
+#define MOVIE_CALL(work, fn) SaCallOnStack((work)->taskStack, sizeof((work)->taskStack), fn, 0)
+#else
+#define MOVIE_CALL(work, fn) fn()
+#endif
+
 /* func_00175358 clears the numbered fields, sets scale to 1 and fills
  * eight color bytes with 0x80. No other code accesses this record. */
 /* DEBT(TYPE): record layout inferred from initializer and indexed halfwords. */
@@ -104,7 +111,11 @@ typedef struct MovWork {
     u8 decoded[0x300];
     u8 output[0x180];
     u8 reference[4][0x300];
+#ifdef FFX_TARGET_JP
+    u8 decoderStack[0x1000];
+#else
     u8 decoderStack[0x1800];
+#endif
 } MovWork;
 
 void MovieStr_SetWork(MovWork *work);

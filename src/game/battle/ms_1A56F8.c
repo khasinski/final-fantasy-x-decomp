@@ -31,9 +31,11 @@ void MsCameraInit(void)
 {
     int i, j, k;
 
+#ifndef FFX_TARGET_USA
     if (FFXIsDebug() != 0) {
         func_2037E98();
     }
+#endif
     ms_camera_now = &g_MsCameras[0];
     ms_screen_now = &ms_screen[0];
     g_MsCameraMatrixOverride = 0;
@@ -101,6 +103,7 @@ int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start);
 void MsCameraProcess(void)
 {
     int i, j, k, m, n;
+    MsCameraState *cam;
     float old;
     MsScreen *scr;
 
@@ -110,13 +113,13 @@ void MsCameraProcess(void)
     for (i = 0; i < 3; i++) {
         if (ms_screen[i].fC0 != 0) {
             int id = ms_screen[i].fC1;
-            MsCameraState *cam = &g_MsCameras[id];
             MsCameraTrack *rec;
             MsCameraTrack *other;
             MsCameraArea *area;
             MsCameraArea *other_area;
             struct MsCameraSlotParams *p;
 
+            cam = &g_MsCameras[id];
             if (cam->bC91 != 0) {
                 cam->bC91 = 0;
                 k = MsCameraFindTopSlot(id);
@@ -1922,7 +1925,9 @@ int MsScreenProcess(int idx)
     p = &ms_screen[idx];
     if (p->fC0 != 0) {
         c = p->fC1;
+#if !defined(FFX_BTL_LEGACY) || defined(FFX_TARGET_USA)
         MsCameraFindTopSlot(c);
+#endif
         ms_screen_now = p;
         ms_camera_now = &g_MsCameras[c];
         for (i = 0; i < 2; i++) {
@@ -2186,12 +2191,14 @@ void MsScreenLinkSet(u32 idx, int i, int v) {
     }
 }
 
+#if !defined(FFX_BTL_LEGACY) || defined(FFX_TARGET_USA)
 void MsScreenFocusReset(void) {
     int i;
     for (i = 0; i < 3; i++) {
         ms_screen[i].fD0 = -1;
     }
 }
+#endif
 
 void MsScreenFocusResetAll(void) {
     int i;
@@ -2430,6 +2437,7 @@ void MsScreenShake(u32 idx, int mask, int a, float f, int b, int c, int d) {
     }
 }
 
+#ifndef FFX_BTL_LEGACY
 void MsScreenShake2(u32 idx, int mask, int a, int b, int c, float f1, int d, float f2, int e_arg) {
     if (idx < 3 && c != 0) {
         MsScreen *r = &ms_screen[idx];
@@ -2461,7 +2469,7 @@ void MsScreenShake2(u32 idx, int mask, int a, int b, int c, float f1, int d, flo
         }
     }
 }
-
+#endif
 
 void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
     int r;
@@ -2470,11 +2478,11 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
     if (s->mode == 0) {
         return;
     }
-    if (s->rnd != 0) {
+    if (s->rnd == 0) {
+        r = 0;
+    } else {
         int m = brnd(9) % s->rnd;
         r = (s->rnd >> 1) - m;
-    } else {
-        r = 0;
     }
     switch (s->mode) {
     case 1:
@@ -2571,6 +2579,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     }
+#ifndef FFX_BTL_LEGACY
     case 9:
         if (s->total != 0) {
             int i;
@@ -2598,6 +2607,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
             }
         }
         break;
+#endif
     }
 }
 

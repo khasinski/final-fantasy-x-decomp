@@ -10,6 +10,10 @@
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_party_stats.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsDeathTerminateFmt[], g_MsCalcEscapeFmt[];
+#endif
+
 int DebugCanTakeDamage(int id);
 void Ch_TextureSetAnimTimer(Chr *chr, int value);
 
@@ -69,6 +73,10 @@ extern int MsAutoPotionProcess(int, BtlChr *, int);
 extern int MsCounterCommandProcess(int, BtlChr *, int, BtlChr *);
 extern int MsSetHitFlagEffect(int, int, int);
 
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+extern char g_MsCtbDamageFmt[];
+#endif
+
 int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flags)
 {
     int i;
@@ -108,6 +116,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                 }
                 slot->processingFlags |= 1;
             }
+#ifndef FFX_BTL_EARLY
             if (slot->gilPending != 0) {
                 MsMenuCloseTitleWindow(0);
                 slot->gilPending = 0;
@@ -119,6 +128,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                 }
                 slot->processingFlags |= 1;
             }
+#endif
         }
         if (slot->flags != 0) {
             if (slot->flags & 1) {
@@ -173,6 +183,9 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                             break;
                         case 2:
                             MsSubCTB(id, chr, val, st, b2, 0x81);
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+                            printf(g_MsCtbDamageFmt, id, val, chr->params.ctb);
+#endif
                             break;
                         }
                     }
@@ -331,7 +344,11 @@ void MsDamageSetMotion(int a, int kind, int arg)
     c->sleepRecoverNext = 0;
     c->damageDirection = 0;
     if (c->dying != 0) {
+#ifdef FFX_TARGET_JP
+        goto attach_weapon;
+#else
         return;
+#endif
     }
     if (c->condition.bytes.stone == 0) {
         loop = 1;
@@ -421,15 +438,26 @@ void MsDamageSetMotion(int a, int kind, int arg)
         c->directionChangeFlag = 0;
         c->fDA = 1;
         MsResetChrPos(id, c);
+#ifdef FFX_TARGET_JP
+        mot = 0x38;
+#elif !defined(FFX_BTL_LEGACY)
         if (c->actionSourceId == id) {
             if (id == 5) {
                 MsSetMotion(0x1D, 0, 1, 0, arg, 0, 0);
             }
             MsAttachWeapon(id, 0);
         }
+#endif
         MsSetMotion(id, 0x38, 1, 0, arg, 0, 0);
         c->adjustPos = 0;
     }
+#ifdef FFX_TARGET_JP
+attach_weapon:
+    if (mot < 0) {
+        return;
+    }
+    MsAttachWeapon(id, 0);
+#endif
 }
 
 void MsSetDamageMotion(int a, int kind, int arg) {
@@ -495,7 +523,9 @@ int MsDamageCheckDeath(int a, int b, int c, int d) {
             if (cb->captureOnDeath != 0) {
                 cb->captureOnDeath = MsMonsterCapture(b, cap);
             }
+#ifndef FFX_BTL_LEGACY
             cb->captureResult = cb->captureOnDeath;
+#endif
             btl.defeatedMonsters++;
             MsSaveAddInfoData(a, 1);
             if (cb->overkillRemaining <= 0 && btl.noOverkill == 0) {
@@ -553,6 +583,9 @@ int MsSetDeath(int id, int arg1) {
             c->dying = 1;
             g_MsDyingChr = id;
             MsEffectResetMotionDisable(c);
+#ifdef FFX_TARGET_JP
+            MsAttachWeapon(id, 0);
+#endif
             MsResetChrPos(id, c);
             MsSetDeathProcess(id, c);
             switch (c->f109) {
@@ -620,6 +653,11 @@ void MsSetDeathProcess(int id, BtlChr *c) {
 }
 
 void MsDeathTerminate(int a, BtlChr *c) {
+#ifdef FFX_TARGET_SEP28
+    if (g_BtlDebugTrace != 0) {
+        printf(g_MsDeathTerminateFmt, a);
+    }
+#endif
     if (c->deathEffectActive == 0) {
         c->dying = 0;
     }
@@ -645,7 +683,9 @@ void MsRelife(int id, BtlChr *c, int full) {
     c->condition.bytes.stone = 0;
     c->condition.bytes.fA8F = 0;
     c->captureOnDeath = 0;
+#ifndef FFX_BTL_LEGACY
     c->captureResult = 0;
+#endif
     c->stoneEffectDone = 0;
     c->params.deathStatus = 0;
     c->params.deathCause = 0;
@@ -663,7 +703,11 @@ void MsRelife(int id, BtlChr *c, int full) {
     if (full) {
         c->liveMotion = 1;
         MsSetChrWeak(id, -1);
+#ifdef FFX_TARGET_JP
+        MsClearAutoStatus(c);
+#else
         MsResetAutoStatus(c);
+#endif
         MsSetAutoStatus(c);
     }
 }
@@ -762,7 +806,11 @@ int MsStoneProcess(int id, BtlChr *chr)
         } else {
             MsSetEternalRelife(chr);
             msSetChrWeight(&chr->chr, chr->weight);
+#ifdef FFX_TARGET_JP
+            MsClearAutoStatus(chr);
+#else
             MsResetAutoStatus(chr);
+#endif
             MsSetAutoStatus(chr);
         }
     }
@@ -799,8 +847,15 @@ void MsThreatOff(int id, BtlChr *c) {
     }
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsThreatMotionClearFmt[];
+#endif
+
 void MsThreatEndMotion(int id, BtlChr *c) {
     if (c->condition.bytes.death == 0 && ((c->params.statusFlags >> BTL_ST_STONE) & 1) == 0 && ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) == 0 && MsCheckSetMotion(c, 0) != 0) {
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsThreatMotionClearFmt, id);
+#endif
         c->directionChangeFlag = 1;
         MsSetMotion(id, 0, 1, 0, 1, 0, 0);
     }
@@ -942,7 +997,12 @@ void MsSubCTB(int a, BtlChr *c, int n, int x, int y, int z) {
     if ((y & 4) != 0) {
         MsNumberRegist(a, 2, n, n, x, y, z);
     }
+#ifdef FFX_BTL_EARLY
+    c->params.ctb += n;
+    c->params.ctb = MsCheckRange(c->params.ctb, 0, 0xFF);
+#else
     c->params.ctb = MsCheckRange(c->params.ctb + n, 0, 0xFF);
+#endif
 }
 
 int MsCalcCostCTB(BattleCommand *e) {
@@ -964,20 +1024,35 @@ int MsCalcCostCTB(BattleCommand *e) {
         done = 0;
         for (i = 0; i < 2; i++, cmd_p++) {
             u16 cmd = *cmd_p;
+#ifdef FFX_BTL_LEGACY
+            if (cmd == 0xFF) {
+                continue;
+            }
+            {
+                BattleActionData *res;
+                if (c->params.mimicPending == 0) {
+                    cmd = *cmd_p;
+                } else {
+                    cmd = 0x3028;
+                }
+#else
             if (cmd != 0xFF) {
                 BattleActionData *res;
                 if (c->params.mimicPending != 0) {
                     cmd = 0x3028;
                 }
+#endif
                 sp0.commandIds[0] = cmd;
                 res = MsGetCommand(id, 0, -1, &sp0, 0);
                 switch (cmd) {
                 case 0x3029:
                     done = 1;
                     break;
+#ifndef FFX_BTL_LEGACY
                 case 0x305F:
                     done = 1;
                     break;
+#endif
                 case 0x311E:
                     done = 1;
                     break;
@@ -1142,6 +1217,9 @@ int MsCalcMotionSpeed(BtlChr *c) {
 int MsCalcEscape(int id, BtlChr *unusedChr) {
     s8 k = btl.escapeRule;
     int v = (u8)brnd(MsGetRndChr(id, 0));
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsCalcEscapeFmt, v, k);
+#endif
     if (k != 1 && btl.f4F == 0 && (v < 0xBF || k == 2)) return 1;
     return 0;
 }

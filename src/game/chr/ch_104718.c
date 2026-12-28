@@ -4,6 +4,7 @@
  * in cache.c, event groups outside it. Ch_SetSysMotion and Ch_SetSequence start a motion on a character. A sequence
  * is a small bytecode (play, wait, jump, end) that ch_111B50.c advances with every animation step. */
 #include "common.h"
+#include "ch_func_check.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/chr_fx_slot.h"
@@ -11,7 +12,92 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_motion_names.h"
 
+#ifdef FFX_TARGET_OPM
+CH_CHECK_STRINGS(g_ChSeq);
+extern char g_ChSeqUnknownFmt[];
+void DebugPrintf(char *fmt, ...);
+void DebugPrintfEuc(char *fmt, ...);
+extern char g_ChSeqUnknown[], g_ChSeqEvent[], g_ChSeqResident[], g_ChSeqBattle[], g_ChSeqDisposeFmt[];
+extern char g_ChSeqEmpty[], g_ChSeqMissingFmt[], g_ChSeqBoneFmt[], g_ChSeqNoGroupFmt[], g_ChSeqBadDataFmt[];
+char *Ch_MotionGetName(int id);
+#endif
+
 ChrVmRec *Ch_SeqGetFastMotion(Chr *chr);
+
+#ifdef FFX_TARGET_OPM
+extern char g_ChDumpRule[], g_ChDumpGroups[], g_ChDumpEventFmt[], g_ChDumpResidentFmt[];
+extern char g_ChDumpField[], g_ChDumpBattle[], g_ChDumpSwim[], g_ChDumpSwimBattle[], g_ChDumpUnknown[];
+extern char g_ChDumpTypeFmt[], g_ChDumpOtherFmt[], g_ChDumpApplied[], g_ChDumpEntryFmt[];
+extern char g_ChDumpNameFmt[], g_ChDumpNewline[];
+
+void Ch_DumpMotionGroups(void)
+{
+    s32 i, j;
+    ChrVmRes *obj;
+    char *type;
+
+    DebugPrintf(g_ChDumpRule);
+    DebugPrintf(g_ChDumpGroups);
+    for (i = 0; i < 50; i++) {
+        if (g_ChrMotionGroups[i].data != 0) {
+            switch (g_ChrMotionGroups[i].kind) {
+            case 1:
+                DebugPrintf(g_ChDumpEventFmt, i, g_ChrMotionGroups[i].id);
+                break;
+            case 0:
+                DebugPrintf(g_ChDumpResidentFmt, i, ch_create_chrname(g_ChrMotionGroups[i].sub));
+                switch (g_ChrMotionGroups[i].id) {
+                case 0:
+                    type = g_ChDumpField;
+                    break;
+                case 1:
+                    type = g_ChDumpBattle;
+                    break;
+                case 2:
+                    type = g_ChDumpSwim;
+                    break;
+                case 3:
+                    type = g_ChDumpSwimBattle;
+                    break;
+                default:
+                    type = g_ChDumpUnknown;
+                    break;
+                }
+                DebugPrintf(g_ChDumpTypeFmt, type);
+                break;
+            default:
+                DebugPrintf(g_ChDumpOtherFmt, i, g_ChrMotionGroups[i].kind,
+                            g_ChrMotionGroups[i].id, g_ChrMotionGroups[i].sub);
+                break;
+            }
+        }
+    }
+    DebugPrintf(g_ChDumpRule);
+    DebugPrintf(g_ChDumpApplied);
+    /* Populate the motion name cache before printing each sequence list. */
+    for (i = 0; i < 100; i++) {
+        obj = g_ChrSequences[i].res;
+        if (obj != 0) {
+            for (j = 0; j < obj->sequenceCount; j++) {
+                Ch_MotionGetName(*(s32 *)&DISC_PTR(ChrVmHdr, obj->entries)[j]);
+            }
+        }
+    }
+    for (i = 0; i < 100; i++) {
+        if (g_ChrSequences[i].res != 0) {
+            DebugPrintf(g_ChDumpEntryFmt, i, g_ChrSequences[i].id, &g_ChrSequences[i],
+                        ch_create_chrname(g_ChrSequences[i].id), g_ChrSequences[i].nextId,
+                        g_ChrSequences[i].linked, g_ChrSequences[i].next);
+            obj = g_ChrSequences[i].res;
+            for (j = 0; j < obj->sequenceCount; j++) {
+                DebugPrintf(g_ChDumpNameFmt, Ch_MotionGetName(*(s32 *)&DISC_PTR(ChrVmHdr, obj->entries)[j]));
+            }
+            DebugPrintf(g_ChDumpNewline);
+        }
+    }
+    DebugPrintf(g_ChDumpRule);
+}
+#endif
 
 void Ch_SeqLink(void)
 {
@@ -184,6 +270,21 @@ void SG_DisposeMotionGroup(int mode, int b, int c)
         }
         for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
             if (chr->active != 0 && chr->motionGroup == (sptr)p) {
+#ifdef FFX_TARGET_OPM
+                char *type = g_ChSeqUnknown;
+                switch (mode) {
+                case 1:
+                    type = g_ChSeqEvent;
+                    break;
+                case 0:
+                    type = g_ChSeqResident;
+                    break;
+                case 2:
+                    type = g_ChSeqBattle;
+                    break;
+                }
+                DebugPrintfEuc(g_ChSeqDisposeFmt, chr->name, type, b, c, Ch_MotionGetName(chr->vm.sequence));
+#endif
                 Ch_MotionSetNull(chr);
             }
         }
@@ -374,7 +475,7 @@ extern s8 g_ChrSysMotionTblIndex[];
 
 void Ch_SetSysMotion(Chr *chr, int grp, int idx)
 {
-    ChrParam *param = chr->param;
+    ChrParam *param;
     MotionTblOld1 *p108;
     SysMotOldPair *pair;
     u32 *tbl;
@@ -383,6 +484,8 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
     u32 i;
     ParamTblEntry *e;
 
+    CH_CHECK(g_ChSeq, chr, 626);
+    param = chr->param;
     if (param->identity.flagsWord & 1) {
     again:
         param = chr->param;
@@ -508,6 +611,7 @@ s32 Ch_MotionSetLow2(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
 {
     ChrVmRec *rec;
 
+    CH_CHECK(g_ChSeq, chr, 747);
     Ch_ResetMotion(chr);
     if (Ch_SetSequence(chr, seq) != 0) {
         return -1;
@@ -527,6 +631,7 @@ s32 Chr_PlayMotionInclEnd(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
 {
     ChrVmRec *rec;
 
+    CH_CHECK(g_ChSeq, chr, 761);
     Ch_ResetMotion(chr);
     if (Ch_SetSequence(chr, seq) != 0) {
         return -1;
@@ -552,6 +657,7 @@ s32 Chr_PlayMotionMarks(Chr *chr, s32 seq, s32 unused, s32 id, s32 idx1, s32 idx
     ChrVmRec *rec;
     s32 x, y;
 
+    CH_CHECK(g_ChSeq, chr, 778);
     Ch_ResetMotion(chr);
     if (Ch_SetSequence(chr, seq) != 0) {
         return -1;
@@ -640,6 +746,9 @@ s32 SG_SeqStep(Chr *chr)
         pc = DISC_PTR(s8, vm->hdr->base) + DISC_PTR(s16, vm->hdr->ofs)[ReadU16Unaligned(pc + 1)];
         break;
     default:
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_ChSeqUnknownFmt, *pc);
+#endif
         r = -1;
         break;
     }
@@ -694,6 +803,9 @@ int Ch_GetSeqFrame(Chr *chr)
                 pc = DISC_PTR(s8, vm->hdr->base) + DISC_PTR(s16, vm->hdr->ofs)[ReadU16Unaligned(pc + 1)];
                 break;
             default:
+#ifdef FFX_TARGET_OPM
+                DebugPrintf(g_ChSeqUnknownFmt, *pc);
+#endif
                 return -1;
             }
         }
@@ -726,6 +838,9 @@ ChrVmRec *Ch_SeqGetFastMotion(Chr *chr)
                 pc = DISC_PTR(s8, vm->hdr->base) + DISC_PTR(s16, vm->hdr->ofs)[ReadU16Unaligned(pc + 1)];
                 break;
             default:
+#ifdef FFX_TARGET_OPM
+                DebugPrintf(g_ChSeqUnknownFmt, *pc);
+#endif
                 return 0;
             }
         }
@@ -840,6 +955,17 @@ char *Ch_MotionGetName(int id)
     return g_ChrMotionIdNameBuf;
 }
 
+#ifdef FFX_TARGET_OPM
+void Ch_ReportMissingMotion(Chr *chr, s32 sequence)
+{
+    if (chr->w7F0 != sequence) {
+        char *name = g_ChSeqEmpty;
+        chr->w7F0 = sequence;
+        DebugPrintfEuc(g_ChSeqMissingFmt, chr->name, name, sequence);
+    }
+}
+#endif
+
 void Ch_MotionSetNull(Chr *chr)
 {
     chr->vm.pc = 0;
@@ -862,11 +988,13 @@ int Ch_SetSequence(Chr *chr, u32 seq)
 {
     char buf[0x80]; /* DEBT(PADDING): unused 0x80-byte frame slot in the original */
     ChrVm *vm = &chr->vm;
-    u32 grp = seq >> 16;
+    u32 grp;
     ChrSequence *hdl;
     s32 i;
     ChrParam *m;
 
+    CH_CHECK_LOCAL(g_ChSeq, chr, 1104);
+    grp = seq >> 16;
     chr->boneRemap = 0;
     m = chr->param;
     if (chr->id != grp) {
@@ -877,6 +1005,10 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                 i = 0;
                 if (m->boneRemapCount > 0) {
                     do {
+#if defined(FFX_TARGET_OPM) && VU0_ASM
+                        /* DEBT(REG): retain the remap index in its own register. */
+                        __asm__("" : : "r"(i));
+#endif
                         if (DISC_PTR(ChrBoneRemap, *arr)->group == (s32)grp) {
                             chr->boneRemap = DISC_PTR(ChrBoneRemap, *arr);
                             break;
@@ -895,6 +1027,9 @@ int Ch_SetSequence(Chr *chr, u32 seq)
             }
         }
         if (chr->boneRemap == 0) {
+#ifdef FFX_TARGET_OPM
+            DebugPrintfEuc(g_ChSeqBoneFmt, ch_create_chrname(chr->id), Ch_MotionGetName(seq));
+#endif
             vm->waitMotion = 0;
             vm->playing = 1;
             return 1;
@@ -919,14 +1054,29 @@ int Ch_SetSequence(Chr *chr, u32 seq)
             }
         }
     }
+#ifdef FFX_TARGET_OPM
+    if (hdl == 0) {
+        DebugPrintfEuc(g_ChSeqNoGroupFmt, chr->name);
+    }
+    {
+        enum { c_neg1 = -1, c_m1a = -1, c_m1b = -1, c_1 = 1 };
+#else
     if (hdl != 0) {
         s32 c_neg1 = -1;
         s32 c_1 = 1;
         s32 c_m1a = -1;
         s32 c_m1b = -1;
+#endif
         for (; hdl != 0; hdl = hdl->next) {
             ChrVmRes *obj = hdl->res;
+#ifdef FFX_TARGET_OPM
+            if (obj == 0) {
+                DebugPrintfEuc(g_ChSeqBadDataFmt, chr->name);
+                Ch_DumpMotionGroups();
+            }
+#else
             s32 i;
+#endif
             for (i = 0; i < obj->sequenceCount; i++) {
                 ChrVmHdr *ent = DISC_PTR(ChrVmHdr, (i << 4) + obj->entries);
                 if (ent->id == seq) {
@@ -964,6 +1114,9 @@ int Ch_SetSequence(Chr *chr, u32 seq)
     chr->b7F9 = 1;
     vm->playing = 1;
     vm->waitMotion = 0;
+#ifdef FFX_TARGET_OPM
+    Ch_ReportMissingMotion(chr, vm->sequence);
+#endif
     return 1;
 }
 

@@ -44,7 +44,11 @@ s32 func_00F66C(void) {
             imp_thbase_33(1000);
         } while (--timeout != 0);
 
+#if IOP_SOUND_VERSION <= 0x20d
+        if (ret == 20) {
+#else
         if (ret == D_019380) {
+#endif
             func_00F5E4();
         } else {
             ret |= 0x10;

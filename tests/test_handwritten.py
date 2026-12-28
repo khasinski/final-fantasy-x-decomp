@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the C versions of the handwritten functions with the original assembly (python3 -P tests/test_handwritten.py).
 
-Runs the functions in asm/nonmatchings (made by `make split`, never committed) in an interpreter, and the C from the #else branches
+Runs the functions emitted by `make split` in an interpreter, and the C from the #else branches
 next to INCLUDE_HASM natively, on the same random data. Skipped without these files. The task switch, the printf hook and
 the busy-wait on VU1 have no test: they need the host."""
 import ctypes, glob, os, random, re, shutil, struct, subprocess, sys, tempfile, unittest
@@ -10,7 +10,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from test_vu0_helpers import Machine, U32, b2f, f2b, fround, join, lift, s32, same, split, sqrt, add, mul, sub  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASM = os.path.join(ROOT, "asm/nonmatchings/game")
+sys.path.append(os.path.join(ROOT, "tools"))
+import ffxsyms  # noqa: E402
+SYMS = ffxsyms.Syms(ROOT)
+ASM = os.path.join(ROOT, "asm/matchings/game")
+if not os.path.isdir(ASM):
+    ASM = os.path.join(ROOT, "asm/nonmatchings/game")
 DATA = os.path.join(ROOT, "asm/data")
 U64 = (1 << 64) - 1
 REG = {n: i for i, n in enumerate("zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra".split())}
@@ -18,7 +23,7 @@ GP, STACK, STOP, HOOK = 0x584670, 0x1FF0000, 0xDEAD0000, 0xDEAD1000
 UNITS = {  # source file: folders of its functions in asm/
     "main/sg_123844.c": "main/sg_123844", "main/sg_1238B0.c": "main/sg_1238B0", "chr/chr_124058.c": "chr/chr_124058",
     "op/op_2B4FF8.c": "op/op_2B4FF8", "op/op_2B33F8.c": "op/op_2B33F8", "op/op_2B6B50.c": "op/op_2B6B50",
-    "op/op_2CEFF0.c": "op/op_2CEFF0", "op/opp_2AE320.c": "op/opp_2AC750", "op/opu/opu_29DC40.c": "op/opu/opu_29DC40",
+    "op/op_2CEFF0.c": "op/op_2CEFF0", "op/opp_2AE320.c": "op/opp_2AE320", "op/opu/opu_29DC40.c": "op/opu/opu_29DC40",
     "platform/ffx_2DCE38.c": "platform/ffx_2DCE38", "sqs/sqs_255A08.c": "sqs/sqs_255A08", "sqs/sqs_255EA4.c": "sqs/sqs_255EA4",
     "sa/sa_170BC4.c": "sa/sa_170BC4", "sa/sa_task.c": "sa/sa_task"}
 TABLES = {"eff_sin_t": 0x4000, "g_OpVectorOperandScaleTable": 0x60, "g_OpVector256OperandScaleTable": 0x60, "D_00373710": 0x10, "g_OpuVRevOffsetTable": 0x10,
@@ -135,6 +140,8 @@ def table(name, size):
         with open(path) as f:
             text = f.read()
         i = text.find("dlabel %s\n" % name)
+        if i < 0:
+            i = text.find("dlabel %s\n" % SYMS.old(name))
         if i < 0:
             continue
         for kind, value in re.findall(r"\*/ \.(word|float|short|byte) (\S+)", text[i:i + size * 60 + 200]):
@@ -377,6 +384,8 @@ def read_asm():
     """All functions of the units by address, and the addresses of their labels"""
     code, symbols = {}, {}
     for folder in UNITS.values():
+        if folder == "op/opp_2AE320" and not os.path.isdir(os.path.join(ASM, folder)):
+            folder = "op/opp_2AC750"  # Older split before the unit moved.
         for path in glob.glob("%s/%s/*.s" % (ASM, folder)):
             waiting = []
             with open(path) as f:
@@ -426,6 +435,7 @@ class Handwritten(unittest.TestCase):
         cls.tables = {n: table(n, size) for n, size in TABLES.items()}
         for i, name in enumerate([*TABLES, *EXTRA]):
             cls.symbols[name] = 0x400000 + i * 0x10000
+            cls.symbols[SYMS.old(name)] = cls.symbols[name]
         files = [os.path.join(cls.tmp, "data.c")]
         with open(files[0], "w") as f:
             f.write('#include "common.h"\n#include "vu0.h"\nVu0Regs vu0_regs = VU0_REGS_INIT;\nVu0Vec vu0_data_mem[256];\n'

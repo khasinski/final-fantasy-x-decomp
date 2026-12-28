@@ -2,13 +2,25 @@
 /* Small helpers of the Atel event system. One group converts names between two text codes when the game language is 0
  * and otherwise only copies them; the name entry menu and the character names use it. Another stores which background
  * page or map id page a script asked for; the event frame applies it, and it is set again after a battle. The rest
- * are an empty debug print and two stored values. */
+ * are a debug print and two stored values. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
+#ifdef FFX_TARGET_SEP28
+#include "ffx/model_work.h"
+void MovieDebug_DrawString(s32 x, s32 y, u8 *str, sptr packet, s32 mode);
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceChangeMapIdPage[];
+extern const char g_AtelTraceApplyPreBgPage[];
+extern const char g_AtelTraceApplyIDPage[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
+#ifndef FFX_TARGET_SEP28
 void Atel_NameToLang1(u8 *src, u8 *dst)
 {
     u16 c;
@@ -62,8 +74,23 @@ void Atel_NameFromLang1(u8 *src, u8 *dst)
         strcpy((char *)dst, (char *)src);
     }
 }
+#endif
 
 void AtelPs2DebugStringStub(const char *text, int b) {
+#ifdef FFX_TARGET_SEP28
+    char line[24];
+    int i;
+
+    if (TODebugGetPadPrintFlag()) {
+        sceGsSyncPath(0, 0);
+        strncpy(line, text, 23);
+        for (i = strlen(text); i < 23; i++) {
+            line[i] = ' ';
+        }
+        line[23] = 0;
+        MovieDebug_DrawString(48, 48 + b, (u8 *)line, (sptr)Sg_PacketGetPtr(), 1);
+    }
+#endif
 }
 
 void AtelPs2DebugString(const char *a)
@@ -118,6 +145,7 @@ void AtelSetMapIdPage(int v)
 {
     g_AtelPageState = 2;
     g_AtelIdPage = v;
+    ATEL_TRACE(g_AtelTraceChangeMapIdPage, v);
 }
 
 void AtelClearPreBgPage(void)
@@ -132,11 +160,13 @@ void AtelApplyPendingPage(void)
     switch (g_AtelPageState) {
     case 1:
         if (g_AtelPreBgPage >= 0) {
+            ATEL_TRACE(g_AtelTraceApplyPreBgPage, g_AtelPreBgPage);
             yiSetPreBgPage(g_AtelPreBgPage);
         }
         break;
     case 2:
         if (g_AtelIdPage >= 0) {
+            ATEL_TRACE(g_AtelTraceApplyIDPage, g_AtelIdPage);
             yiSetIDPage(g_AtelIdPage);
         }
         break;

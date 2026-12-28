@@ -4,6 +4,23 @@ extern volatile s32 D_06D230[2];
 
 
 s32 func_00FC2C(s32 ch, s32 mode, void *iop_addr, u32 spu_addr, u32 size) {
+#if IOP_SOUND_SEPTEMBER
+    extern s32 func_00FBD0(s32);
+    s32 ret;
+    ch &= 1;
+    if (D_06D230[ch] != 0) {
+        return -1;
+    }
+    D_06D230[ch] |= 1;
+    imp_libsd_26(ch, func_00FBD0, NULL);
+    ret = imp_libsd_17(ch, (u16)mode, iop_addr, spu_addr, size);
+#if IOP_SOUND_VERSION == 0x20d
+    if (ret < 0) {
+        D_06D230[ch] = 0;
+    }
+#endif
+    return ret;
+#else
     s32 ret;
     s16 ch16;
 
@@ -41,4 +58,5 @@ s32 func_00FC2C(s32 ch, s32 mode, void *iop_addr, u32 spu_addr, u32 size) {
         func_00F120(15);
     }
     return ret;
+#endif
 }

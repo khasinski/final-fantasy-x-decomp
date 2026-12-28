@@ -18,6 +18,38 @@ void Sg_MemSetRtAddr(s32 a);
 
 #define MEM_DEBUG_NAME_TABLE ((char (*)[0x20])0x05FB0000)
 
+#ifdef FFX_TARGET_OPM
+void Sg_AssertMsg(int flag, const char *expr, const char *file, int line, char *fmt, int pc, ...);
+extern char g_SgMemHeapRangeFmt[], g_SgMemAlignErrorFmt[], g_SgMemOverflowTitle[];
+extern char g_SgMemBlockLowFmt[], g_SgMemBlockHighFmt[], g_SgMemNextLowFmt[], g_SgMemNextHighFmt[];
+extern char g_SgMemPrevLowFmt[], g_SgMemPrevHighFmt[], g_SgMemPtrLowFmt[], g_SgMemPtrHighFmt[];
+extern char g_SgMemSeparator[], g_SgMemErrorFmt[], g_SgMemBlockFmt[], g_SgMemNullBlockFmt[];
+extern char g_SgMemManagerErrorFmt[], g_SgMemChecksumMsg[], g_SgMemErrorEnd[];
+extern char g_SgMemManagerError2Fmt[], g_SgMemChecksumMsg2[], g_SgMemErrorEnd2[];
+extern char g_SgMemManagerNextFmt[], g_SgMemNextBrokenFmt[];
+extern char g_SgMemFreeExpr[], g_SgMemNotPrevExpr[], g_SgMemNotNextExpr[], g_SgMemDistinctExpr[];
+extern char g_SgMemAbovePrevExpr[], g_SgMemBelowNextExpr[], g_SgMemInOrderExpr[];
+extern char g_SgMemInUseExpr[], g_SgMemValidExpr[], g_SgMemMovedExpr[];
+extern char g_SgMemDumpPtrFmt[], g_SgMemDumpBlank[], g_SgMemDumpSizeFmt[], *g_SgMemOwnerNames[];
+extern char g_SgMemDumpFree[], g_SgMemDumpEnd[], g_SgMemDumpFuncFmt[], g_SgMemDumpNameFmt[];
+extern char g_SgMemDumpNewline[], g_SgMemDumpHeader[], g_SgMemDumpFooter[];
+
+/* The OPM diagnostics read the two byte flags as signed char. */
+#define SG_MEM_CHECK (*(s8 *)&g_SgMemCheck)
+#define SG_MEM_FAST (*(s8 *)&g_SgMemFast)
+#define SG_MEM_TRACE DebugPrintf
+#define SG_MEM_ASSERT(test, expr, line) { \
+    if (!(test)) { \
+        s32 ra; \
+        MIPS_STORE_RA_T7(&ra); \
+        Sg_AssertMsg(1, expr, g_SgMemUsageSrcPath, line, 0, ra); \
+    } \
+}
+#else
+#define SG_MEM_TRACE(args...) ((void)0)
+#define SG_MEM_ASSERT(test, expr, line) ((void)0)
+#endif
+
 void Sg_MemClearStrAll(void)
 {
     s32 i;
@@ -142,7 +174,7 @@ void Sg_MemSetCurrentAddr(void *a)
     }
 }
 
-/* Both flags are only written: 0 or 1 by the program, Sg_MemSetFast also takes a value from a script. */
+/* Outside OPM both flags are only written: 0 or 1 by the program, Sg_MemSetFast also takes a value from a script. */
 void Sg_MemSetCheck(u8 v)
 {
     g_SgMemCheck = v;
@@ -158,7 +190,9 @@ void Sg_MemInit(int id, uptr start, uptr end)
     R0Heap *h = &g_SgMemHeaps[id];
     MemBlk *first;
     MemBlk *last;
+    s8 active = 1;
 
+    SG_MEM_TRACE(g_SgMemHeapRangeFmt, start, end);
     start &= ~3;
     end &= ~3;
     h->p08 = (u8 *)(end - start);
@@ -178,7 +212,7 @@ void Sg_MemInit(int id, uptr start, uptr end)
     last->end = 0;
     last->kind = 0xF;
     last->heap_id = id;
-    h->flag01 = 1;
+    h->flag01 = active;
     h->b00 = 0;
     h->free_min = h->first;
 }
@@ -260,21 +294,27 @@ int Sg_MemCheckMCB(R0Blk *b)
     R0Heap *h = &g_SgMemHeaps[(flags >> 27) & 3];
 
     if ((sptr)b < (sptr)h->first) {
+        SG_MEM_TRACE(g_SgMemBlockLowFmt, b, h->first);
         return -1;
     }
     if ((sptr)h->last < (sptr)b) {
+        SG_MEM_TRACE(g_SgMemBlockHighFmt, b, h->last, (flags >> 27) & 3);
         return -2;
     }
     if ((sptr)b->end < (sptr)h->first && (flags & 0xF) != 0xF) {
+        SG_MEM_TRACE(g_SgMemNextLowFmt, b->end, h->first);
         return -3;
     }
     if ((sptr)h->last < (sptr)b->end) {
+        SG_MEM_TRACE(g_SgMemNextHighFmt, b->end, h->last);
         return -4;
     }
     if ((sptr)b->next < (sptr)h->first && b->next != 0) {
+        SG_MEM_TRACE(g_SgMemPrevLowFmt, ((MemBlk *)b)->kind, ((MemBlk *)b)->heap_id, b, b->next, h->first);
         return -5;
     }
     if ((sptr)h->last < (sptr)b->next) {
+        SG_MEM_TRACE(g_SgMemPrevHighFmt, b->next, h->last);
         return -6;
     }
     return 0;
@@ -288,9 +328,11 @@ int Sg_MemCheckPtr(u8 *p)
         return 0;
     }
     if ((sptr)p < (sptr)h->first) { /* DEBT(CAST): compared signed */
+        SG_MEM_TRACE(g_SgMemPtrLowFmt, p, h->first);
         return -10;
     }
     if ((sptr)h->last < (sptr)p) {
+        SG_MEM_TRACE(g_SgMemPtrHighFmt, p, h->last);
         return -20;
     }
     return Sg_MemCheckMCB((R0Blk *)p - 1);
@@ -305,9 +347,12 @@ void _Sg_MemCheckMCBerr(R0Blk *b)
     }
 }
 
-void Sg_MemErrMCB(R0Blk *blk, char *msg, int c) /* the callers pass a message and 0, nothing prints them */
+void Sg_MemErrMCB(R0Blk *blk, char *msg, int line)
 {
+    SG_MEM_TRACE(g_SgMemSeparator);
+    SG_MEM_TRACE(g_SgMemErrorFmt, msg, line);
     Sg_MemDumpMCB(blk, 0);
+    SG_MEM_TRACE(g_SgMemSeparator);
     _Sg_MemDump(&g_SgMemHeaps[(blk->flags >> 27) & 3]);
 }
 
@@ -323,7 +368,7 @@ u16 Sg_MemGetSum(R0Blk *b)
     return sum;
 }
 
-void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c)
+void Sg_MemCheckHeap(struct R0Heap *h, void *file, s32 line)
 {
     R0Heap *heap = h;
     MemBlk *blk = heap->first;
@@ -332,19 +377,33 @@ void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c)
         do {
             if (blk->chk) {
                 if (blk->sum != Sg_MemGetSum((R0Blk *)blk)) {
+                    SG_MEM_TRACE(g_SgMemManagerErrorFmt, file, line);
+                    SG_MEM_TRACE(g_SgMemChecksumMsg);
                     Sg_MemDumpMCB((R0Blk *)blk, 0);
+                    SG_MEM_TRACE(g_SgMemErrorEnd);
                     Ch_FunctionHistoryDump();
                     _Sg_MemDump(&g_SgMemHeaps[blk->heap_id]);
+                    SG_MEM_TRACE(g_SgMemManagerError2Fmt, file, line);
+                    SG_MEM_TRACE(g_SgMemChecksumMsg2);
                     Sg_MemDumpMCB((R0Blk *)blk, 0);
+                    SG_MEM_TRACE(g_SgMemErrorEnd2);
                     yiAssert(0, g_SgMemCheckHeapAssertName, g_SgMemChecksumErrorMsg);
                 }
             }
             if (blk->end != 0) {
-                if (Sg_MemCheckMCB((R0Blk *)blk->end) != 0) {
+                int error = Sg_MemCheckMCB((R0Blk *)blk->end);
+
+                if (error != 0) {
+                    SG_MEM_TRACE(g_SgMemManagerNextFmt, file, line);
+                    SG_MEM_TRACE(g_SgMemNextBrokenFmt, error);
                     Sg_MemDumpMCB((R0Blk *)blk, 0);
+                    SG_MEM_TRACE(g_SgMemErrorEnd);
                     Ch_FunctionHistoryDump();
                     _Sg_MemDump(&g_SgMemHeaps[blk->heap_id]);
+                    SG_MEM_TRACE(g_SgMemManagerErrorFmt, file, line);
+                    SG_MEM_TRACE(g_SgMemNextBrokenFmt, error);
                     Sg_MemDumpMCB((R0Blk *)blk, 0);
+                    SG_MEM_TRACE(g_SgMemErrorEnd);
                     yiAssert(0, g_SgMemCheckHeapAssertName, g_SgMemBrokenMsg);
                 }
             }
@@ -358,11 +417,28 @@ void Sg_MemCheck(s32 a, void *b, s32 c)
     Sg_MemCheckHeap(&g_SgMemHeaps[a], b, c);
 }
 
+#ifdef FFX_TARGET_OPM
+void Sg_MemPrintBlock(R0Blk *blk, char *label)
+{
+    if (blk != 0) {
+        DebugPrintf(g_SgMemBlockFmt, label ? label : g_SgMemEmptyName, blk, blk->next, blk->end,
+                    (u8 *)blk->end - (u8 *)blk - sizeof(*blk), blk->flags & 0xF);
+    } else {
+        DebugPrintf(g_SgMemNullBlockFmt, label);
+    }
+}
+#else
 void func_0011C340(void) {
 }
+#endif
 
 void Sg_MemSetAlign(int a)
 {
+#ifdef FFX_TARGET_OPM
+    if (a != 0 && a < 64) {
+        DebugPrintf(g_SgMemAlignErrorFmt, a);
+    }
+#endif
     g_SgMemAlignMask = a - 1;
 }
 
@@ -384,6 +460,11 @@ void *Sg_MemGet(s32 from_tail, s32 heap_id, s32 kind, s32 size, void *name)
     if (h->b00 != 0) {
         Ch_MemRelinkBack(h);
     }
+#ifdef FFX_TARGET_OPM
+    if (SG_MEM_CHECK && ffx_debugmode && !SG_MEM_FAST) {
+        Sg_MemCheckHeap(h, g_SgMemUsageSrcPath, 462);
+    }
+#endif
     aligned_sz = (size + 0xF) & 0xFFFFFFF0;
     if (from_tail != 0) {
         blk = h->last;
@@ -470,7 +551,13 @@ not_found:
         return 0;
     }
     if (heap_id != 0 || (Ch_MemMove_Over() == 0 && Cache_OverFlow() != 0)) {
+#ifdef FFX_TARGET_OPM
+        _Sg_MemDump(h);
+        Cache_Dump(g_SgMemCacheDumpTitle);
+        yiAssert(0, g_SgMemOverflowTitle,
+#else
         DebugPrintf(
+#endif
             g_SgMemNotEnoughFmt,
             (heap_id != 0) ? g_SgMemDebugPrefix : g_SgMemEmptyName,
             name,
@@ -479,7 +566,9 @@ not_found:
             aligned_sz,
             aligned_sz
         );
+#ifndef FFX_TARGET_OPM
         BREAK();
+#endif
     }
     return Sg_MemGet(from_tail, heap_id, kind, size, name);
 
@@ -489,6 +578,11 @@ alloc_found:
     blk->pc = g_SgMemRtAddr;
     blk->heap_id = heap_id;
     blk->chk = 0;
+#ifdef FFX_TARGET_OPM
+    if (ffx_debugmode && !SG_MEM_FAST) {
+        Sg_MemFill((R0Blk *)blk, 0xDDDDDDDD);
+    }
+#endif
     g_SgMemErrorIgnore = 0;
     return blk + 1;
 }
@@ -559,6 +653,7 @@ R0Blk *Sg_MemMergeFree(R0Blk *b)
     while ((b->next->flags & 0xF) == 0) {
         b = b->next;
     }
+    SG_MEM_ASSERT((b->flags & 0xF) == 0, g_SgMemFreeExpr, 687);
     while ((b->flags & 0xF) == 0 && (b->end->flags & 0xF) == 0) {
         b->end = b->end->end;
     }
@@ -573,6 +668,12 @@ void Sg_MemCreateFree(int idx, R0Blk *arg1, R0Blk *arg2, R0Blk *arg3)
     MemBlk *next = (MemBlk *)arg3;
     R0Heap *h = &g_SgMemHeaps[idx];
 
+    SG_MEM_ASSERT(b != prev, g_SgMemNotPrevExpr, 697);
+    SG_MEM_ASSERT(b != next, g_SgMemNotNextExpr, 698);
+    SG_MEM_ASSERT(prev != next, g_SgMemDistinctExpr, 699);
+    SG_MEM_ASSERT((sptr)b > (sptr)prev, g_SgMemAbovePrevExpr, 700);
+    SG_MEM_ASSERT((sptr)b < (sptr)next, g_SgMemBelowNextExpr, 701);
+    SG_MEM_ASSERT((sptr)prev < (sptr)next, g_SgMemInOrderExpr, 702);
     memset(b, 0, 0x10);
     b->heap_id = idx;
     b->end = next;
@@ -602,10 +703,17 @@ void Sg_MemFree(void *a, s32 kind)
         if ((blk->flags & 0xF) == 0) {
             Sg_MemErrMCB(blk, g_SgMemAlreadyFreeMsg, 0);
         }
+        SG_MEM_ASSERT((blk->flags & 0xF) != 0, g_SgMemInUseExpr, 742);
+        SG_MEM_ASSERT(!Sg_MemCheckMCB(blk), g_SgMemValidExpr, 744);
         if ((blk->flags & 0xF) != kind && (blk->flags & 0xF) != 0xE && kind != -1) {
             Sg_MemErrMCB(blk, g_SgMemOwnerDiffersMsg, 0);
         }
         Sg_MemClearStr(a);
+#ifdef FFX_TARGET_OPM
+        if (ffx_debugmode && !SG_MEM_FAST) {
+            Sg_MemFill(blk, 0x11111111);
+        }
+#endif
         Sg_MemSetFree(blk);
     }
 }
@@ -617,13 +725,41 @@ void Sg_MemDumpFile(s32 *p, s32 a)
     }
 }
 
-void Sg_MemDumpMCB(R0Blk *h, s32 idx) /* the callers pass an index, nothing uses it */
+void Sg_MemDumpMCB(R0Blk *h, s32 idx)
 {
+#ifdef FFX_TARGET_OPM
+    MemBlk *blk = (MemBlk *)h;
+    char *name;
+
+    DebugPrintf(g_SgMemDumpPtrFmt, idx, h + 1);
+    if (blk->kind == 0xF) {
+        DebugPrintf(g_SgMemDumpBlank);
+    } else {
+        DebugPrintf(g_SgMemDumpSizeFmt, (u8 *)h->end - (u8 *)h - sizeof(*h), blk->chk ? '*' : ' ');
+        DebugPrintf(g_SgMemOwnerNames[blk->kind]);
+    }
+    switch (blk->kind) {
+    case 0:
+        DebugPrintf(g_SgMemDumpFree);
+        break;
+    case 0xF:
+        DebugPrintf(g_SgMemDumpEnd);
+        break;
+    default:
+        DebugPrintf(g_SgMemDumpFuncFmt, Sg_GetFuncName(blk->pc << 2), (blk->pc << 2) - Sg_SymGetAddr());
+        name = Sg_MemGetStr(h + 1);
+        if (name != 0) {
+            DebugPrintf(g_SgMemDumpNameFmt, name);
+        }
+    }
+    DebugPrintf(g_SgMemDumpNewline);
+#else
     s32 k = h->flags & 0xF;
 
     if (k != 0 && k != 0xF) {
         Sg_MemGetStr(h + 1);
     }
+#endif
 }
 
 void _Sg_MemDump(void *heap)
@@ -635,6 +771,7 @@ void _Sg_MemDump(void *heap)
     if (h->b00 != 0) {
         Ch_MemRelinkBack(h);
     }
+    SG_MEM_TRACE(g_SgMemDumpHeader);
     index = 0;
     if (block != 0) {
         do {
@@ -645,6 +782,7 @@ void _Sg_MemDump(void *heap)
             index++;
         } while (block != 0);
     }
+    SG_MEM_TRACE(g_SgMemDumpFooter);
 }
 
 int Sg_MemDump(int a)
@@ -806,6 +944,7 @@ s32 Sg_MemMoveWork(void **ptr, s32 *moved_bytes)
     if (moved_bytes != 0) {
         *moved_bytes += data_sz;
     }
+    SG_MEM_ASSERT(*ptr == cur + 1, g_SgMemMovedExpr, 1050);
     return ret;
 }
 

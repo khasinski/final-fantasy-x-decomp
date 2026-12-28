@@ -1,7 +1,8 @@
 func_00100000 = 0x00100000; // type:func size:0x4
 func_00100008 = 0x00100008; // type:func size:0xac
 func_001000B8 = 0x001000b8; // type:func size:0x8
-func_001000C0 = 0x001000c0; // type:func size:0x44
+func_001000C0 = 0x001000c0; // type:func size:0x8
+func_001000C8 = 0x001000c8; // type:func size:0x3c
 SG_InitBoneIdentity = 0x00100108; // type:func size:0x70
 Ch_ModelGetData = 0x00100178; // type:func size:0x3c
 Ch_ModelDataMapping = 0x001001b8; // type:func size:0x264

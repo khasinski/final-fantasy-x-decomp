@@ -5,6 +5,7 @@
  * a character's palettes; yi_18B680.c uses them for map palettes too. */
 #include "ffx/gs_regs.h"
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
@@ -25,7 +26,12 @@ void Ch_ModelSetAlpha(Chr *chr, s32 index, float alpha);
 
 u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
 {
+#ifdef FFX_OP_PRE_US
+    /* DEBT(REG): The shorter switch keeps pc in s1, including the alpha operands. */
+    register s16 *pc __asm__("$17") = (s16 *)instruction;
+#else
     s16 *pc = (s16 *)instruction;
+#endif
     ScriptSub *sub = th->sub;
     u16 flags = th->flags;
     u32 inOverlay = (uptr)sub > 0x01AFFFFF;
@@ -70,13 +76,22 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
         pc += 1;
         break;
     case 0x5000:
+#ifdef FFX_OP_PRE_US
+        __asm__("" : "+r"(pc));
+#endif
         a1 = (s32)*OPUS_FLOAT_AT(sub, pc[1]);
         alpha = *OPUS_FLOAT_AT(sub, pc[2]);
         goto set_alpha; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x1000:
+#ifdef FFX_OP_PRE_US
+        __asm__("" : "+r"(pc));
+#endif
         alpha = (float)pc[2];
         goto read_index; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0x2000:
+#ifdef FFX_OP_PRE_US
+        __asm__("" : "+r"(pc));
+#endif
         alpha = *OPUS_FLOAT_AT(sub, pc[2]);
     read_index:
         a1 = pc[1];
@@ -99,11 +114,13 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
         sub->data.draw.color.word = tmp;
         pc += 1;
         break;
+#ifndef FFX_OP_PRE_US
     case 0x6000:
         OPU_CLAMP_RGBA(rgba, sub, 0x40, tmp);
         pc += 1;
         opus_chara_weapon_rgba_set(chr, rgba, th->inBattle);
         break;
+#endif
     }
     return (u16 *)pc;
 }
@@ -136,6 +153,7 @@ void opus_chara_rgba_set(Chr *chr, int rgba, s32 inBattle)
     }
 }
 
+#ifndef FFX_OP_PRE_US
 void opus_chara_weapon_rgba_set(Chr *chr, int rgba, s32 inBattle)
 {
     float shade[0x100];
@@ -162,6 +180,7 @@ void opus_chara_weapon_rgba_set(Chr *chr, int rgba, s32 inBattle)
         }
     }
 }
+#endif
 
 void opus_chara_status_rgb_set(Chr *chr, s32 inBattle)
 {
@@ -427,10 +446,10 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
         break;
     err:
         if (g_OpRuntimeState.mirror != 0) {
-            DebugPrintf(g_OpuTcNoBlockMonsterDebugMsg);
+            OpDebugPrintf(g_OpuTcNoBlockMonsterDebugMsg);
             goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        DebugPrintf(g_OpuTcNoBlockMonsterMsg);
+        OpDebugPrintf(g_OpuTcNoBlockMonsterMsg);
         func_002EA328(1);
     case 0x3000:
         if (op_oef2_tex_clut_cue_check(mask) != 0) {
@@ -534,6 +553,7 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
         pc += 3;
         break;
     }
+#ifndef FFX_OP_EARLY
     case 0x6000: {
         int value = pc[1];
         Oef2Clut *source;
@@ -559,6 +579,7 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
         op_free(th->pool.heap, buffers);
         break;
     }
+#endif
     }
     return (u16 *)pc;
 }
@@ -629,6 +650,10 @@ extern u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int 
                                        u8 alphaLow, u8 alphaHigh);
 extern void opus_frame_grab_path3(ScriptThread *, u8 *, int);
 
+#ifdef FFX_TARGET_INTL
+void op_filter_frame(void *arg, void *unused);
+#endif
+
 u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
 {
     s16 *p = (s16 *)instruction;
@@ -685,10 +710,53 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
         op_gs_store((const OpImageTransfer *)&p[2], (u_long128 *)((uptr)p[1] << 16));
         p += 9;
         break;
+#ifdef FFX_TARGET_INTL
+    case 0x8000:
+        op_func_final_set(op_filter_frame, t, 0, 1);
+        p += 1;
+        break;
+#endif
     }
     return (u16 *)p;
 }
 
+
+#ifdef FFX_TARGET_INTL
+extern u64 g_GsEnvFrameEntry;
+extern void *g_SgPacketPtr;
+s32 g_OpFilterTileX[] = {0, 256, 0, 256};
+s32 g_OpFilterTileY[] = {0, 0, 208, 208};
+void op_filter_color(void *dst, void *src, int count, u32 color, float a, float b);
+
+/* Read the four quarters of the screen through the GS, filter in place, then restore each tile. */
+void op_filter_frame(void *arg, void *unused)
+{
+    ScriptSub *t = arg;
+    OpImageTransfer image;
+    u_long128 *pixels;
+    int i;
+    register u32 color __asm__("$21");
+    register u32 tmp __asm__("$2");
+
+    image.base = (g_GsEnvFrameEntry & 0x1FF) << 5;
+    image.bufferWidth = 8;
+    image.format = 0;
+    image.x = 0;
+    image.y = 0;
+    image.width = 256;
+    image.height = 208;
+    pixels = g_SgPacketPtr;
+    for (i = 0; i < 4; i++) {
+        image.x = g_OpFilterTileX[i];
+        image.y = g_OpFilterTileY[i];
+        op_gs_store(&image, pixels);
+        OPU_CLAMP_RGBA(color, t, 0x40, tmp);
+        op_filter_color(pixels, pixels, 256 * 208, color, t->params[0].w * (1.0f / 256.0f),
+                        t->params[1].w * (1.0f / 256.0f));
+        op_gs_loadImage(&image.base, (u8 *)pixels);
+    }
+}
+#endif
 
 /* The packet of opus_frame_grab_path3, built over the script thread it gets (scratchpad): one frame buffer goes as a tinted
  * sprite to block 0x1A00 (FBP 0xD0), then the drawing environment is put back. */

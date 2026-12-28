@@ -50,7 +50,7 @@ typedef struct {
     s8 f26;             /* 0x26 */
     u8 pad27[0xc1];
     u32 fe8;            /* 0xe8 */
-    u8 padec[0x49];
+    u8 padec[IOP_TRACK_TAIL(0x49)];
     s8 f135;            /* 0x135 */
     s8 f136;            /* 0x136 */
     u8 f137;            /* 0x137 */

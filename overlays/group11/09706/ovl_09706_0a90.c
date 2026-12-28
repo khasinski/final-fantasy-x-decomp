@@ -22,6 +22,15 @@ extern void timed_effect_ring_init_quiet(void *, void *, int);
 
 static __inline__ void init_resources(int id, void **block0, int *id_slot)
 {
+#ifdef FFX_TARGET_INTL
+    *block0 = g_work_mem;
+    g_effect_oef2 = g_effect_oef2_data;
+    g_ppp_packet_buf = (u8 *)*block0 + 0x80000;
+    g_vram_backup_1 = (u8 *)g_ppp_packet_buf + 0x80000;
+    g_vram_backup_2 = (u8 *)g_vram_backup_1 + 0x40000;
+    g_unused_work_block_1 = (u8 *)g_vram_backup_2 + 0x40000;
+    g_unused_work_block_2 = (u8 *)g_unused_work_block_1 + 0x40000;
+#else
     g_effect_oef2 = g_effect_oef2_data;
     *block0 = g_work_mem;
     g_ppp_packet_buf = g_work_mem + 0x80000;
@@ -29,6 +38,7 @@ static __inline__ void init_resources(int id, void **block0, int *id_slot)
     g_vram_backup_2 = g_work_mem + 0x140000;
     g_unused_work_block_1 = g_work_mem + 0x180000;
     g_unused_work_block_2 = g_work_mem + 0x1C0000;
+#endif
     *id_slot = id;
 }
 

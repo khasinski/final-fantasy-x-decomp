@@ -6,7 +6,9 @@ void effect_targets_init_battle(int arg)
 {
     int chr;
 
+#ifndef FFX_EFFECT_JP
     g_targets.arg = arg;
+#endif
     g_targets.mode = 0;
     chr = MsGetEff2Chr(arg);
     g_targets.chr = chr;

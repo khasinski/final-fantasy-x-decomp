@@ -1,5 +1,6 @@
 /* tu_369 0x2f8000-0x2fac84: low; libkernl/tty (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/ee_intr.h"
 #include "vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
@@ -246,19 +247,21 @@ extern u8 g_TtyRxBuf[];
 
 int sceTtyWrite(const char *src, int len)
 {
-    TtyState *st = &g_TtyState;
+    TtyState *st;
     int out = 0;
     int sent = 0;
     u8 *pkt;
     u8 *dst;
 
-    if (st->busy != 0) {
+    if (g_TtyState.busy != 0) {
         return -1;
     }
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
+    st = &g_TtyState;
+
     pkt = (u8 *)((u32)g_TtyTxPacket | 0x20000000);
-    st->busy = 1;
     st->tx_ptr = pkt;
+    st->busy = 1;
     dst = pkt + 0xC;
     while (len-- != 0) {
         if (*src == '\n') {
@@ -279,13 +282,13 @@ int sceTtyWrite(const char *src, int len)
     *(u16 *)pkt = g_TtyState.tx_rem;
     if (sceDeci2ReqSend(g_TtyState.sid, (s8)pkt[7]) < 0) {
         *(int *)&g_TtyState.busy = 0;
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
         return -1;
     }
     while (g_TtyState.busy != 0) {
         ((void (*)(int))sceDeci2Poll)(g_TtyState.sid);
     }
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     return sent;
 }
 
@@ -730,9 +733,9 @@ void sceSifInitCmd(void)
     SifCmdSlot *h;
     int i;
 
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     if (g_SceSifCmdInitFlag != 0) {
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
         return;
     }
     g_SceSifCmdInitFlag = 1;
@@ -758,7 +761,7 @@ void sceSifInitCmd(void)
     g_SifCmdSystemTable[0].data = &g_SifCmdState;
     g_SifCmdSystemTable[1].fn = _set_sreg;
     g_SifCmdSystemTable[1].data = &g_SifCmdState;
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     FlushCache(0);
     if (*(volatile u32 *)0x1000E010 & 0x20) { /* volatile: DMA D_STAT (HW MMIO) */
         *(volatile u32 *)0x1000E010 = 0x20; /* volatile: DMA D_STAT (HW MMIO) */
@@ -925,8 +928,8 @@ int _sceSifCmdIntrHdlr(void)
     int n; /* packet size, quad count, then the command id */
     int i;
 
-    EIntr();
     st = &g_SifCmdState;
+    SDK_ENABLE_INTERRUPTS();
     header = (volatile SifCmdHeader *)st->sendbuf; /* volatile: uncached SIF DMA command buffer */
     n = header->psize;
     if (n == 0) {

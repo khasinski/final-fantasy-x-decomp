@@ -6,7 +6,9 @@ void effect_targets_init_field(int arg)
     P7Targets *t = &g_targets;
     int i;
 
+#ifndef FFX_EFFECT_JP
     t->arg = arg;
+#endif
     t->mode = 1;
     t->handle = effect_chr_get_handle(t->chr);
     for (i = 0; i < t->count; i++) {

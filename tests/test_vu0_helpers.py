@@ -345,6 +345,7 @@ CASES.update({
     "OP_XYZ2_FAR": ("p", "u_long128 q; OP_XYZ2_FAR_7000(q); MMI_SQV(q, 0, a0); OP_XYZ2_FAR_9000(q); MMI_SQV(q, 16, a0);"),
     "OP_TEX0": ("IIpb", "u_long128 q; u32 k; MMI_LQV(q, 0, a3); OP_TEX0_BASES(a0, a1, q); OP_STORE_TEX0((TexGroup *)a2, q, k);"),
     "OP_TEX0_SET_BASES": ("buu", "u64 t; t = 0xFEDCBA9876543210ULL; OP_TEX0_SET_BASES(t, a1, a2); *(u64 *)(a0) = t;"),
+    "OP_TEX0_ORIGINAL": ("buu", "u64 t; OP_TEX0_ORIGINAL(t, 0xFEDCBA9876543210ULL, 129, a1, 299, a2); *(u64 *)(a0) = t;"),
     "OP_TEX0_FROM_BASES": ("buu", "u64 t; OP_TEX0_FROM_BASES(t, a1, a2); *(u64 *)(a0) = t;"),
     "OP_MD_BBOX_TRANSFORM_VERTS": ("Ippp", "Vu0Vec *v; VU0_LQC2(16, 0, a3); VU0_LQC2(17, 16, a3); v = (Vu0Vec *)a2; a0 = 9; "
                                    "OP_MD_BBOX_TRANSFORM_VERTS(a1, v, a0); a0 = 0; VU0_SQC2(16, 0, a3); VU0_SQC2(17, 16, a3);"),
@@ -410,6 +411,7 @@ CASES.update({
     # abm
     "VU0_ABM_LOAD_PRODUCT": ("pphp", "VU0_ABM_LOAD_PRODUCT(a0, a1); VU0_ABM_XFORM_XY4(a3, a2);"),
     "VU0_ABM_MUL_MATRIX_SPLIT": call("VU0_ABM_MUL_MATRIX_SPLIT", "ppp"),
+    "VU0_ABM_MUL_MATRIX_PAIRED_XY": call("VU0_ABM_MUL_MATRIX_PAIRED_XY", "ppp"),
     "VU0_ABM_PERSP_DIV_TO": call("VU0_ABM_PERSP_DIV_TO", "ppf"),
     "VU0_ABM_PERSP_DIV_Q": ("pfF", "VU0_ABM_PERSP_DIV_Q(a0, a1, a2);"),
     "VU0_ABM_FTOI4_XY": call("VU0_ABM_FTOI4_XY", "pp"),

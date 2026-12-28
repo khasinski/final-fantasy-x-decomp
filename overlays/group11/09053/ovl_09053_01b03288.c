@@ -55,10 +55,12 @@ int effect_motion_seq_update(P8Motion *m)
         case -4:
             effect_target_cloth_reset(m->id);
             continue;
+#ifndef FFX_EFFECT_JP
         case -5:
             MsEffectPlayEndMotion(g_targets_effect_id);
             wait_val = 1;
             break;
+#endif
         case -1:
             wait_val = 1;
             break;

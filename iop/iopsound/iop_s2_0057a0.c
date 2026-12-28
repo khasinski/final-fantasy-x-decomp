@@ -65,7 +65,9 @@ typedef struct Track {
     s32 unk10C;         /* 0x10C */
     u8 pad110[0x16];
     s16 unk126;         /* 0x126 */
+#if IOP_SOUND_VERSION != 0x136
     u8 pad128[0x02];
+#endif
     s16 unk12A;         /* 0x12A */
     u8 pad12C[0x04];
     s8 unk130;          /* 0x130 */

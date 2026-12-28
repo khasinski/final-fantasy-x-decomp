@@ -120,7 +120,9 @@ void MsSetSaveStartGame(void)
         g_SaveData.itemCounts[j] = 0;
     }
 
+#if !defined(FFX_BTL_EARLY) && !defined(FFX_TARGET_OCT26)
     MsSetSaveConfigEnglish(0);
+#endif
     MsInitSaveWeaponEquipFlag();
     TkInitSaveWork();
     AbmapBuildInitialSave(g_SaveAbilityMap);
@@ -134,6 +136,7 @@ void MsDebugFullMember(void) {
     MsSaveEncountCheck();
 }
 
+#ifndef FFX_BTL_LEGACY
 void MsDebugFullStats(void) {
     int i;
     for (i = 0; i < 18; i++) {
@@ -152,6 +155,7 @@ void MsDebugFullStats(void) {
         s->baseStats[7] = 0xFF;
     }
 }
+#endif
 
 void MsDebugFullSummon(void) {
     int i;
@@ -331,6 +335,8 @@ void MsSetSaveConfigHiragana(int on) {
     g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~8U) | ((on & 1) << 3);
 }
 
+#ifndef FFX_BTL_EARLY
+#ifndef FFX_BTL_US
 int MsGetCheckEnglish(void) {
     return (FFXGetLang() == 1) ? 0 : -1;
 }
@@ -338,8 +344,16 @@ int MsGetCheckEnglish(void) {
 void MsChangeBattleMessageFlag(void) {
     btl.messageOff = (btl.messageOff + 1) & 1;
 }
+#endif
 
 int MsGetBattleMessageFlag(void) {
+#ifdef FFX_BTL_US
+    int r = -1;
+    int lang = TOGetFFXLang();
+    if (lang == 1 || lang == 6) {
+        r = 0;
+    }
+#else
     int r = 0;
     if (MsGetCheckEnglish() != 0) {
         r = -1;
@@ -347,13 +361,18 @@ int MsGetBattleMessageFlag(void) {
             r = 0;
         }
     }
+#endif
     return r;
 }
 
 int MsGetSaveConfigEnglish(void) {
     int a = FFXGetLang();
     s16 v;
+#ifdef FFX_BTL_US
+    if (a == 0) {
+#else
     if (MsGetCheckEnglish() != 0 && a != 6) {
+#endif
         v = g_SaveMenuOptionsHigh;
         return v & 1;
     }
@@ -362,12 +381,19 @@ int MsGetSaveConfigEnglish(void) {
 
 void MsSetSaveConfigEnglish(int a) {
     int mode = FFXGetLang();
+#ifdef FFX_BTL_US
+    if (mode == 0) {
+#else
     if (MsGetCheckEnglish() != 0 && mode != 6) {
+#endif
         g_SaveMenu.options.flags = (g_SaveMenu.options.flags & 0xFFFEFFFF) | ((a & 1) << 16);
+#ifndef FFX_TARGET_OCT26
     } else {
         g_SaveMenu.options.flags &= 0xFFFEFFFF;
+#endif
     }
 }
+#endif
 
 int MsGetSaveConfigVibrate(void) {
     return (g_SaveMenu.options.flags >> 4) & 1;
@@ -813,20 +839,6 @@ void MsSetSaveOutParty(void) {
     }
 }
 
-typedef struct {
-    u8 pad0[0x52];
-    u8 item52[2];
-    u8 pad54[0x7B - 0x54];
-    u8 f7B;
-    u8 f7C;
-    u8 f7D;
-    u8 pad7E[0x90 - 0x7E];
-    s32 f90;
-    s32 f94;
-    u8 pad98[0x198 - 0x98];
-    u8 f198;
-} BtlChrSub200;
-
 void MsSetSaveData(void) {
     int i;
     PartySlot *s;
@@ -836,17 +848,17 @@ void MsSetSaveData(void) {
     MsSetSaveOutParty();
     s = g_SavePartySlots;
     for (i = 0; i < 18; i++, s++) {
-        BtlChrSub200 *c = (BtlChrSub200 *)((u8 *)MsGetChr(i) + 0x200);
+        BattleChrParams *c = &MsGetChr(i)->params;
         int cnt;
-        s->weapon = c->item52[0];
-        s->armor = c->item52[1];
-        cnt = c->f198;
-        if (c->f90 > 0 || cnt != 0) {
-            s->hp = c->f90;
+        s->weapon = c->equipmentIds[0];
+        s->armor = c->equipmentIds[1];
+        cnt = c->recoveryBattles;
+        if (c->currentHp > 0 || cnt != 0) {
+            s->hp = c->currentHp;
         } else {
             s->hp = 1;
         }
-        s->mp = c->f94;
+        s->mp = c->currentMp;
         if (cnt != 0) {
             if (--cnt <= 0) {
                 cnt = 0;
@@ -857,9 +869,9 @@ void MsSetSaveData(void) {
         s->recoveryBattles = cnt;
         s->hp = MsCheckRange(s->hp, 0, s->maxHp);
         s->mp = MsCheckRange(s->mp, 0, s->maxMp);
-        s->overdriveMode = c->f7B;
-        s->overdrive = c->f7C;
-        s->overdriveMax = c->f7D;
+        s->overdriveMode = c->overdriveMode;
+        s->overdrive = c->overdrive;
+        s->overdriveMax = c->maxOverdrive;
     }
     for (i = 8; i < 18; i++) {
         MsSetSaveParam(i);

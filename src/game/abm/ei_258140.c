@@ -587,7 +587,7 @@ void AbmapCalcLinkPoints(void)
 
 void abmap_reset_link_points(void)
 {
-    lpamng->nextSample = (AbmLinkSample *)0x1E52998;
+    lpamng->nextSample = (AbmLinkSample *)ABM_SAMPLE_ADDR;
     AbmapCalcLinkPoints();
 }
 
@@ -607,8 +607,10 @@ AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
 {
     AbmGridPoint *p = &lpamng->points[i];
     AbmNode *e = &lpamng->nodes[idx];
+#ifndef FFX_ABM_FIXED_TAGS
     int w;
     int h;
+#endif
 
     p->nodeIndex = idx;
     p->x = e->x;
@@ -622,6 +624,9 @@ AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
     p->initialColors[2] = a4;
     p->placement = 0;
     if (i < 7) {
+#ifdef FFX_ABM_FIXED_TAGS
+        p->name = (u8 *)MsGetSaveChrName(i);
+#else
         if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             p->name = (u8 *)MsGetSaveChrName(i);
         } else {
@@ -650,10 +655,58 @@ AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
                 break;
             }
         }
+#endif
     }
     return p;
 }
 
+#ifdef FFX_ABM_FIXED_TAGS
+/* Each side of the marker has its own pre-drawn label background. */
+extern ShapeAnimation *g_AbmapActiveTags[4];
+extern ShapeAnimation *g_AbmapOtherTags[4];
+#ifndef FFX_TARGET_JP
+extern ShapeAnimation *g_AbmapActiveTagsWide[4];
+extern ShapeAnimation *g_AbmapOtherTagsWide[4];
+#endif
+
+void AbmapSetTagShape(int i)
+{
+    AbmGridPoint *p = &lpamng->points[i];
+    ShapeAnimation *anim;
+
+    if (i == lpamng->currentPlayer) {
+#ifdef FFX_TARGET_JP
+        anim = g_AbmapActiveTags[p->placement & 3];
+#else
+        if (FFXGetLang() == 0) {
+            anim = g_AbmapActiveTags[p->placement & 3];
+        } else {
+            anim = g_AbmapActiveTagsWide[p->placement & 3];
+        }
+#endif
+    } else {
+#ifdef FFX_TARGET_JP
+        anim = g_AbmapOtherTags[p->placement & 3];
+#else
+        if (FFXGetLang() == 0) {
+            anim = g_AbmapOtherTags[p->placement & 3];
+        } else {
+            anim = g_AbmapOtherTagsWide[p->placement & 3];
+        }
+#endif
+    }
+    p->labelShape = shapePacketAt(anim, anim->frames[0].offset);
+}
+
+void AbmapRefreshTagShapes(void)
+{
+    int i;
+
+    for (i = 0; i < 7; i++) {
+        AbmapSetTagShape(i);
+    }
+}
+#else
 extern s32 g_AbmapPlyTagNameWidth;
 extern s32 g_AbmapPlyTagNameHeight;
 extern s32 g_AbmapPlyTagLabelWidth;
@@ -687,6 +740,85 @@ void AbmapSetupPlyTag(AbmGridPoint *h)
     h->labelHeight = g_AbmapPlyTagLabelHeight;
 }
 
+#endif
+
+static inline void abmap_tag_position(AbmGridPoint *p, u32 ang)
+{
+    p->labelPos[0] = eff_sin_t[((ang + 0x4000) & 0xFFFF) >> 4] * p->radius + p->x;
+    p->labelPos[1] = -eff_sin_t[ang >> 4] * p->radius + p->y;
+    p->labelPos[2] = 0.0f;
+    p->labelPos[3] = 1.0f;
+}
+
+#ifdef FFX_ABM_FIXED_TAGS
+static inline AbmGridPoint *abmap_fixed_tag(int i, int wide)
+{
+    AbmGridPoint *p = &lpamng->points[i];
+    u32 ang = ((p->placement & 3) << 14) | 0x2000;
+    s32 dx, dy;
+
+    abmap_tag_position(p, ang);
+    if ((p->placement & 4) == 0) {
+        dx = 0;
+        dy = 0;
+    } else {
+        dx = wide ? 160 : 128;
+        dy = wide ? 336 : 256;
+    }
+    switch (p->placement & 3) {
+    case 0:
+        p->labelOffsetX16 = wide ? dx + 32 : dx;
+        p->labelOffsetY16 = -dy;
+        p->textOffsetX = wide ? 8 : 6;
+        p->textOffsetY = wide ? -16 : -13;
+        break;
+    case 1:
+        p->labelOffsetX16 = -dx;
+        p->labelOffsetY16 = -dy;
+        p->textOffsetX = wide ? -120 : -76;
+        p->textOffsetY = wide ? -16 : -13;
+        break;
+    case 2:
+        p->labelOffsetX16 = -dx;
+        p->labelOffsetY16 = dy;
+        p->textOffsetX = wide ? -120 : -76;
+        p->textOffsetY = 0;
+        break;
+    case 3:
+        p->labelOffsetX16 = wide ? dx + 32 : dx;
+        p->labelOffsetY16 = dy;
+        p->textOffsetX = wide ? 8 : 6;
+        p->textOffsetY = 0;
+        break;
+    }
+    AbmapSetTagShape(i);
+    return p;
+}
+
+#ifndef FFX_TARGET_JP
+AbmGridPoint *AbmapPositionPlyTagNarrow(int i)
+{
+    return abmap_fixed_tag(i, 0);
+}
+
+AbmGridPoint *AbmapPositionPlyTagWide(int i)
+{
+    return abmap_fixed_tag(i, 1);
+}
+#endif
+
+AbmGridPoint *AbmapPositionPlyTag(int i)
+{
+#ifdef FFX_TARGET_JP
+    return abmap_fixed_tag(i, 0);
+#else
+    if (FFXGetLang() == 0) {
+        return AbmapPositionPlyTagNarrow(i);
+    }
+    return AbmapPositionPlyTagWide(i);
+#endif
+}
+#else
 AbmGridPoint *AbmapPositionPlyTag(int i)
 {
     AbmGridPoint *p = &lpamng->points[i];
@@ -695,10 +827,7 @@ AbmGridPoint *AbmapPositionPlyTag(int i)
     s32 dy;
 
     AbmapSetupPlyTag(p);
-    p->labelPos[0] = eff_sin_t[((ang + 0x4000) & 0xFFFF) >> 4] * p->radius + p->x;
-    p->labelPos[1] = -eff_sin_t[ang >> 4] * p->radius + p->y;
-    p->labelPos[2] = 0.0f;
-    p->labelPos[3] = 1.0f;
+    abmap_tag_position(p, ang);
     if ((p->placement & 4) == 0) {
         dx = g_AbmapPlyTagLabelOffsetX;
         dy = g_AbmapPlyTagLabelOffsetY;
@@ -734,21 +863,30 @@ AbmGridPoint *AbmapPositionPlyTag(int i)
     }
     return p;
 }
-
-
+#endif
 
 /* The label of a player tag on the screen; left = 1e11: behind the camera. */
 typedef struct AbmTagRect {
     float left, top, right, bottom;
 } AbmTagRect;
 
-void AbmapPlyTagRect(AbmGridPoint *obj, AbmTagRect *out)
+#ifdef FFX_ABM_FIXED_TAGS
+#define TAG_WIDTH (wide ? 128.0f : 70.0f)
+#define TAG_HEIGHT (wide ? 20.0f : 14.0f)
+#else
+#define TAG_WIDTH ((float)g_AbmapPlyTagLabelWidth)
+#define TAG_HEIGHT ((float)g_AbmapPlyTagLabelHeight)
+#endif
+
+static inline void abmap_tag_rect(AbmGridPoint *obj, AbmTagRect *out, int wide)
 {
     float v[4];
     float x;
     float y;
 
+#ifndef FFX_ABM_FIXED_TAGS
     AbmapSetupPlyTag(obj);
+#endif
     {
         u8 *m = lpamng->gridToScreen;
         float *p = obj->labelPos;
@@ -765,31 +903,60 @@ void AbmapPlyTagRect(AbmGridPoint *obj, AbmTagRect *out)
     v[1] = y;
     switch (obj->placement & 3) {
     case 0:
-        out->left = x;
-        out->top = y - (float)g_AbmapPlyTagLabelHeight;
-        out->right = x + (float)g_AbmapPlyTagLabelWidth;
+        out->left = wide ? x + 32.0f : x;
+        out->top = y - TAG_HEIGHT;
+        out->right = x + TAG_WIDTH;
         out->bottom = y;
         break;
     case 1:
-        out->left = x - (float)g_AbmapPlyTagLabelWidth;
-        out->top = y - (float)g_AbmapPlyTagLabelHeight;
+        out->left = x - TAG_WIDTH;
+        out->top = y - TAG_HEIGHT;
         out->right = x;
         out->bottom = y;
         break;
     case 2:
-        out->left = x - (float)g_AbmapPlyTagLabelWidth;
+        out->left = x - TAG_WIDTH;
         out->top = y;
         out->right = x;
-        out->bottom = y + (float)g_AbmapPlyTagLabelHeight;
+        out->bottom = y + TAG_HEIGHT;
         break;
     case 3:
-        out->left = x;
+        out->left = wide ? x + 32.0f : x;
         out->top = y;
-        out->right = x + (float)g_AbmapPlyTagLabelWidth;
-        out->bottom = y + (float)g_AbmapPlyTagLabelHeight;
+        out->right = x + TAG_WIDTH;
+        out->bottom = y + TAG_HEIGHT;
         break;
     }
 }
+
+#undef TAG_WIDTH
+#undef TAG_HEIGHT
+
+#if defined(FFX_ABM_FIXED_TAGS) && !defined(FFX_TARGET_JP)
+void AbmapPlyTagRectNarrow(AbmGridPoint *obj, AbmTagRect *out)
+{
+    abmap_tag_rect(obj, out, 0);
+}
+
+void AbmapPlyTagRectWide(AbmGridPoint *obj, AbmTagRect *out)
+{
+    abmap_tag_rect(obj, out, 1);
+}
+
+void AbmapPlyTagRect(AbmGridPoint *obj, AbmTagRect *out)
+{
+    if (FFXGetLang() == 0) {
+        AbmapPlyTagRectNarrow(obj, out);
+    } else {
+        AbmapPlyTagRectWide(obj, out);
+    }
+}
+#else
+void AbmapPlyTagRect(AbmGridPoint *obj, AbmTagRect *out)
+{
+    abmap_tag_rect(obj, out, 0);
+}
+#endif
 
 int AbmapRangesOverlap(float a, float b, float c, float d) {
     if (a < c) {
@@ -982,9 +1149,14 @@ void LoadAbmap(void)
 {
     AbmMapHeader *map = (AbmMapHeader *)0x01F00000;
     u8 *src = (u8 *)(map + 1);
+#ifndef FFX_TARGET_JP
     SaveMenu *menu = MsGetSaveMenu();
+#endif
 
     map->magic = 0;
+#ifdef FFX_TARGET_JP
+    abmap_load_cd_file(1, map);
+#else
     switch ((menu->options.flags >> 14) & 3) {
     case 0:
         abmap_load_cd_file(1, map);
@@ -996,6 +1168,7 @@ void LoadAbmap(void)
         abmap_load_cd_file(3, map);
         break;
     }
+#endif
     if (map->magic == 0x31) {
         int remainingMarkers;
         int n;
@@ -1136,7 +1309,7 @@ void AbmapSetupKindShapes(void)
     u8 *out;
     int c16 = 0x10;
 
-    for (i = 0; i < 0x82; i++) {
+    for (i = 0; i < ABM_ICON_COUNT; i++) {
         AbmNodeIcon *dst = &lpamng->icons[i];
         AbmNodeParam *p = abmap_get_node_param(i, &out);
         ShapeAnimation *anim;
@@ -1187,28 +1360,37 @@ void AbmapSetupKindShapes(void)
 
 void AbmapLoadOef(void)
 {
-    SaveMenu *menu;
+#ifdef FFX_TARGET_JP
+    abmap_load_cd_file(0, g_OpEffectPacketBufPtr);
+#else
+    SaveMenu *menu = MsGetSaveMenu();
 
-    menu = MsGetSaveMenu();
+#ifndef FFX_ABM_FOUR_LINKS
     if (FFXGetLang() != 0) {
         if (((menu->options.flags >> 14) & 3) == 2) {
             abmap_load_cd_file(0xC, g_OpEffectPacketBufPtr);
         } else {
             abmap_load_cd_file(0, g_OpEffectPacketBufPtr);
         }
-    } else if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    } else if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0)
+#endif
+    {
         if (((menu->options.flags >> 14) & 3) == 2) {
             abmap_load_cd_file(0xC, g_OpEffectPacketBufPtr);
         } else {
             abmap_load_cd_file(0, g_OpEffectPacketBufPtr);
         }
-    } else {
+    }
+#ifndef FFX_ABM_FOUR_LINKS
+    else {
         if (((menu->options.flags >> 14) & 3) == 2) {
             abmap_load_cd_file(0xE, g_OpEffectPacketBufPtr);
         } else {
             abmap_load_cd_file(0xD, g_OpEffectPacketBufPtr);
         }
     }
+#endif
+#endif
     g_AbmapOef = (struct Oef2Hdr *)g_OpEffectPacketBufPtr;
     op_oef2_set2(g_AbmapOef);
     op_oef2_tex_clut_cue_multi(g_AbmapOef, 0, 0x23, 0x100);

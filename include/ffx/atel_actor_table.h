@@ -11,7 +11,7 @@ void ChN_AddEventMgrp(sptr a, int b);
 struct R0Heap;
 void Ch_MemRelinkBack(struct R0Heap *h);
 void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c);
-void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTextEntry *secondary, int e, AtelDbgWork *dbg, int g);
+
 extern float g_SgPlayerCameraYaw;
 extern float g_SgPlayerDirOffset;
 extern float g_SgPlayerStickDir;

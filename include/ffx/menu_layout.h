@@ -32,7 +32,9 @@ int AtelGetHyoukaMenuEnable(void);
 void TOTransTextureMenu(void);
 void TOSeqBuffFlashScene(int bank);
 void TkMenuStart(int request);
+#ifndef FFX_MSG_EARLY
 void TOSwapInternationalMessageWindow(void);
+#endif
 extern s32 g_TOMenuOpenEnglish;
 
 /* id lists filled from TOGetSaveWindow (count word, then u16 ids) */
@@ -201,7 +203,9 @@ typedef struct V4IconTbl2 {
 extern V4IconTbl g_TOPadDpadShapeIds;
 extern V4IconTbl2 g_TOPadButtonShapeIds;
 
+#ifndef FFX_MSG_EARLY
 int TOSwapRenewMessage(TOMsgWindow *window);
+#endif
 void TOMkpBaseMesFontLClut(int id, void *text, int x, int y, int clut);
 void TOSeqSetScenePosByName(int bank, const char *name, int x, int y);
 void TOMkpUIPicture(int x, int y, int leftColor, int rightColor);

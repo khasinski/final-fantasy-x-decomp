@@ -13,6 +13,7 @@
 
 /*   VU0_ABM_LOAD_PRODUCT(m, a)             $vf28-$vf31 = m * a, the matrix of VU0_ABM_XFORM_XY4
  *   VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a)    dst = m * a, VU0_ABM_MUL_MATRIX in seven blocks: both loads, four rows, the store
+ *   VU0_ABM_MUL_MATRIX_PAIRED_XY(dst,m,a) same product with the first two rows in one block for early Sphere Grid labels
  *   VU0_ABM_PERSP_DIV_TO(dst, src, w)      dst = (src.xyz / w, src.w), w a float or its raw bits
  *   VU0_ABM_PERSP_DIV_Q(p, w, q)           p.xyzw /= w and q = 1 / w, each a float or its raw bits
  *   VU0_ABM_FTOI4_XY(dst, src), _SRC_FIRST dst.xy = 28.4 fixed point of src.xy; dst.zw is left over and nobody reads it
@@ -46,7 +47,12 @@
                      : \
                      : "r"(m), "r"(a) \
                      : "memory")
-#define VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a) \
+#define ABM_MUL_MATRIX_ROW(vf) \
+    "vmulax.xyzw ACC, $vf28, " #vf "x\n" \
+    "vmadday.xyzw ACC, $vf29, " #vf "y\n" \
+    "vmaddaz.xyzw ACC, $vf30, " #vf "z\n" \
+    "vmaddw.xyzw " #vf ", $vf31, " #vf "w"
+#define ABM_MUL_MATRIX_ROWS(dst, m, a, xy) \
     __asm__ volatile("lqc2 $vf28, 0x0(%0)\n" \
                      "lqc2 $vf29, 0x10(%0)\n" \
                      "lqc2 $vf30, 0x20(%0)\n" \
@@ -55,26 +61,17 @@
                      "lqc2 $vf25, 0x10(%0)\n" \
                      "lqc2 $vf26, 0x20(%0)\n" \
                      "lqc2 $vf27, 0x30(%0)" : : "r"(a) : "memory"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf24x\n" \
-                     "vmadday.xyzw ACC, $vf29, $vf24y\n" \
-                     "vmaddaz.xyzw ACC, $vf30, $vf24z\n" \
-                     "vmaddw.xyzw $vf24, $vf31, $vf24w"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf25x\n" \
-                     "vmadday.xyzw ACC, $vf29, $vf25y\n" \
-                     "vmaddaz.xyzw ACC, $vf30, $vf25z\n" \
-                     "vmaddw.xyzw $vf25, $vf31, $vf25w"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf26x\n" \
-                     "vmadday.xyzw ACC, $vf29, $vf26y\n" \
-                     "vmaddaz.xyzw ACC, $vf30, $vf26z\n" \
-                     "vmaddw.xyzw $vf26, $vf31, $vf26w"); \
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf27x\n" \
-                     "vmadday.xyzw ACC, $vf29, $vf27y\n" \
-                     "vmaddaz.xyzw ACC, $vf30, $vf27z\n" \
-                     "vmaddw.xyzw $vf27, $vf31, $vf27w"); \
+    xy; \
+    __asm__ volatile(ABM_MUL_MATRIX_ROW($vf26)); \
+    __asm__ volatile(ABM_MUL_MATRIX_ROW($vf27)); \
     __asm__ volatile("sqc2 $vf24, 0x0(%0)\n" \
                      "sqc2 $vf25, 0x10(%0)\n" \
                      "sqc2 $vf26, 0x20(%0)\n" \
                      "sqc2 $vf27, 0x30(%0)" : : "r"(dst) : "memory")
+#define VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a) \
+    ABM_MUL_MATRIX_ROWS(dst, m, a, __asm__ volatile(ABM_MUL_MATRIX_ROW($vf24)); __asm__ volatile(ABM_MUL_MATRIX_ROW($vf25)))
+#define VU0_ABM_MUL_MATRIX_PAIRED_XY(dst, m, a) \
+    ABM_MUL_MATRIX_ROWS(dst, m, a, __asm__ volatile(ABM_MUL_MATRIX_ROW($vf24) "\n" ABM_MUL_MATRIX_ROW($vf25)))
 #define VU0_ABM_PERSP_DIV_TO(dst, src, w) \
     __asm__ volatile( \
         "lqc2 $vf4, 0x0(%1)\n" \
@@ -117,6 +114,7 @@
                      : "memory")
 #else
 #define VU0_ABM_MUL_MATRIX_SPLIT(dst, m, a) vu0m_mul_matrix(dst, m, a)
+#define VU0_ABM_MUL_MATRIX_PAIRED_XY(dst, m, a) vu0m_mul_matrix(dst, m, a)
 #define VU0_ABM_LOAD_PRODUCT(m, a) vu0m_mul_matrix(&vu0_regs.vf[28], m, a)
 #define VU0_ABM_PERSP_DIV_TO(dst, src, w) vu0m_scale(dst, src, vu0m_div(1.0f, VU0M_RAW(w)), 3)
 #define VU0_ABM_PERSP_DIV_Q(p, w, q) (VU0M_SET_RAW(q, vu0m_div(1.0f, VU0M_RAW(w))), vu0m_scale(p, p, VU0M_RAW(q), 4))

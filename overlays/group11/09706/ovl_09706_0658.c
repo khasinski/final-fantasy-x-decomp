@@ -20,11 +20,15 @@ void title_vram_swap_draw_cb(void *arg0, void *arg1) {
     sceGsSetDefStoreImage(g_vram_store_images + 0x70, 0x3200, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
     sceGsExecStoreImage(g_vram_store_images + 0x70, g_vram_backup_2);
+#ifdef FFX_EFFECT_EARLY_TITLE
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+#else
     { int c = g_title_draw_frame; if (c >= 302) {
         op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     } else {
         op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 14, 0x2000);
     } }
+#endif
     op_oef2_tex_clut_cue_trans(0x2000);
     op_oef2_tex_clut_ovl_trans(0x2000);
     op_oef2_tex_clut_ovl_clear(0x2000);
@@ -33,12 +37,18 @@ void title_vram_swap_draw_cb(void *arg0, void *arg1) {
     timed_effect_ring_update(g_tt_scene);
     sceGsSetDefLoadImage(g_vram_load_images, 0x2E00, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
+#ifndef FFX_EFFECT_EARLY_TITLE
     sceGsSyncPath(0, 0);
+#endif
     sceGsExecLoadImage(g_vram_load_images, g_vram_backup_1);
     sceGsSetDefLoadImage(g_vram_load_images + 0x60, 0x3200, 4, 0, 0, 0, 0x100, 0x100);
     FlushCache(0);
+#ifndef FFX_EFFECT_EARLY_TITLE
     sceGsSyncPath(0, 0);
+#endif
     sceGsExecLoadImage(g_vram_load_images + 0x60, g_vram_backup_2);
+#ifndef FFX_EFFECT_EARLY_TITLE
     sceGsSyncPath(0, 0);
     g_title_draw_frame++;
+#endif
 }

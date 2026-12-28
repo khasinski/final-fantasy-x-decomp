@@ -77,6 +77,7 @@ void MenuHdd_SleepNop(void) {
 void MenuHdd_RemoveNop(void) {
 }
 
+#ifndef FFX_TARGET_JP
 /* Save checksum: CRC-16/CCITT (poly 0x1021, init 0xFFFF, inverted result) over SaveData with its checksum
  * field cleared. The table loop stops at 254, so tab[255] stays zero; real memory card saves verify with it. */
 int TkCalcCrc16(int size, u8 *data)
@@ -110,3 +111,4 @@ int TkCalcCrc16(int size, u8 *data)
     }
     return (u16)~crc;
 }
+#endif

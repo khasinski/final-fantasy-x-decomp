@@ -9,6 +9,12 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/chr_gs_packet.h"
 #include "ffx/atel_actor_table.h"
+#include "ch_func_check.h"
+
+#ifdef FFX_TARGET_OPM
+CH_CHECK_STRINGS(g_ChAnim);
+extern char g_ChAnimAngleExpr[], g_ChAnimCommonSource[], g_ChAnimAngleFmt[];
+#endif
 
 s32 Ch_MotionGetFrame(Chr *chr)
 {
@@ -17,6 +23,14 @@ s32 Ch_MotionGetFrame(Chr *chr)
 
 static __inline__ float wrapMotionAngle(float radians)
 {
+#ifdef FFX_TARGET_OPM
+    if (!(radians < 62.83184f && radians > -62.83184f)) {
+        int caller;
+        MIPS_STORE_RA_T7(&caller);
+        Sg_AssertMsg(2, g_ChAnimAngleExpr, g_ChAnimCommonSource, 119, g_ChAnimAngleFmt, caller, radians);
+        return radians;
+    }
+#endif
     while (radians > 3.141592f) {
         radians -= 3.141592f * 2.0f;
     }
@@ -406,6 +420,7 @@ void Ch_MotionSetLoop(Chr *chr, int v)
 
 s16 Ch_MotionGetLoop(Chr *chr)
 {
+    CH_CHECK(g_ChAnim, chr, 399);
     return chr->vm.loopsLeft;
 }
 

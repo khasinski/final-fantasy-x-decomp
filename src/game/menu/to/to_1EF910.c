@@ -15,6 +15,12 @@
 #include "ffx/menu_layout.h"
 #include "ffx/menu_screens.h"
 
+#ifdef FFX_MSG_EARLY
+#define TO_GLYPH_OFFSET_Y(ci) 0
+#else
+#define TO_GLYPH_OFFSET_Y(ci) ((ci)->offsetY)
+#endif
+
 void TOInitScreen(void)
 {
     TOSetScreenWH(MENU_SCREEN_W, MENU_SCREEN_H);
@@ -243,6 +249,7 @@ void TOMakePktMovieFont1612(TextItem *it, TOGlyphInfo *ci)
     TextItem lowerItem = *it;
 
     lowerItem.box.y0++;
+#ifndef FFX_MSG_EARLY
     switch (it->fontMode) {
     case 1:
         TOMakePktMovieFont1612Edge(it, ci);
@@ -259,22 +266,25 @@ void TOMakePktMovieFont1612(TextItem *it, TOGlyphInfo *ci)
         it->box.x0 += ci->width + 4;
         break;
     default:
+#endif
         TOMakePktMovieFont1612Edge(it, ci);
         TOMakePktMovieFont1612Edge(&lowerItem, ci);
         TOMakePktMovieFont1612Font(it, ci);
         TOMakePktMovieFont1612Font(&lowerItem, ci);
         it->box.x0 += ci->width + 4;
+#ifndef FFX_MSG_EARLY
         break;
     }
+#endif
 }
 
 /* The character itself, and its edge: ten copies around it. The second uses i of the function. */
 #define DRAW_FONT_SPRITE(it, ci) \
     { \
         TOGsXY2(ci->u0, ci->v0); \
-        TOGsXYZOffset(it->box.x0, it->box.y0 + ci->offsetY, 1); \
+        TOGsXYZOffset(it->box.x0, it->box.y0 + TO_GLYPH_OFFSET_Y(ci), 1); \
         TOGsXY2(ci->u1, ci->v1); \
-        TOGsXYZ2Offset(it->box.x0 + ci->width, it->box.y0 + ci->offsetY + ci->height); \
+        TOGsXYZ2Offset(it->box.x0 + ci->width, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + ci->height); \
         TOCtrlPkt(); \
     }
 
@@ -283,9 +293,9 @@ void TOMakePktMovieFont1612(TextItem *it, TOGlyphInfo *ci)
         GIF_AD(SCE_GIF_SET_TAG(10, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 4), 0x4343UL); \
         for (i = 0; i < 10; i++) { \
             TOGsXY2(ci->u0, ci->v0); \
-            TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->offsetY + tbl.xy[i][1]); \
+            TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + tbl.xy[i][1]); \
             TOGsXY2(ci->u1, ci->v1); \
-            TOGsXYZ2Offset(it->box.x0 + ci->width + tbl.xy[i][0], it->box.y0 + ci->offsetY + ci->height + tbl.xy[i][1]); \
+            TOGsXYZ2Offset(it->box.x0 + ci->width + tbl.xy[i][0], it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + ci->height + tbl.xy[i][1]); \
         } \
     }
 
@@ -335,17 +345,30 @@ void TOMakePktMovieFont1612Edge(TextItem *it, TOGlyphInfo *ci)
 void TOMakePktFont1612(TextItem *it, TOGlyphInfo *ci)
 {
     switch (it->fontMode) {
+#ifdef FFX_TARGET_JP
+    case 0:
+        TOMakePktFont1612Shadow(it, ci);
+        TOMakePktFont1612Font(it, ci);
+        it->box.x0 += ci->width + 2;
+        break;
+#endif
     case 1:
         TOMakePktFont1612Edge(it, ci);
         TOMakePktFont1612Font(it, ci);
+#if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_JP)
+        /* DEBT(REG): keep the packet cursor in s0 across both draws. */
+        __asm__("" : : "r"(it));
+#endif
         it->box.x0 += ci->width + 4;
         break;
+#ifndef FFX_TARGET_JP
     case 3:
         TOMakePktFontLItalicEdge(it, ci);
         TOMakePktFontLItalicFont(it, ci);
         it->box.x0 += ci->width + 4;
         break;
     case 0:
+#endif
     default:
         TOMakePktFont1612Shadow(it, ci);
         TOMakePktFont1612Font(it, ci);
@@ -401,11 +424,11 @@ void TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *ci)
     GIF_CUR()->ui32[0] = (ci->u0 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->v0 << 4) + 8;
     GIF_NEXT();
-    TOGsXYZOffset(it->box.x0 + 2, it->box.y0 + ci->offsetY + 2, 1);
+    TOGsXYZOffset(it->box.x0 + 2, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + 2, 1);
     GIF_CUR()->ui32[0] = (ci->u1 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->v1 << 4) + 8;
     GIF_NEXT();
-    TOGsXYZ2Offset(it->box.x0 + ci->width + 2, it->box.y0 + ci->offsetY + ci->height + 2);
+    TOGsXYZ2Offset(it->box.x0 + ci->width + 2, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + ci->height + 2);
     TOCtrlPkt();
 }
 
@@ -421,11 +444,11 @@ void _TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *ci)
     GIF_CUR()->ui32[0] = (ci->u0 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->v0 << 4) + 8;
     GIF_NEXT();
-    TOGsXYZOffset(it->box.x0 + 2, it->box.y0 + ci->offsetY + 2, 1);
+    TOGsXYZOffset(it->box.x0 + 2, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + 2, 1);
     GIF_CUR()->ui32[0] = (ci->u1 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->v1 << 4) + 8;
     GIF_NEXT();
-    TOGsXYZ2Offset(it->box.x0 + ci->width + 2, it->box.y0 + ci->offsetY + ci->height + 2);
+    TOGsXYZ2Offset(it->box.x0 + ci->width + 2, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + ci->height + 2);
 }
 
 void TOMakePktFont1612Edge(TextItem *it, TOGlyphInfo *ci)
@@ -468,13 +491,13 @@ void TOMakePktFontLItalicFont(TextItem *it, TOGlyphInfo *ci)
     TOGsTEX0(ci->tbp, 2, ci->psm, 7, 0xA, 1, 0, cbp, SCE_GS_PSMCT32, 0, pal * 2 + ci->clut, 0);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     TOGsXYFrac(ci->u0, 8, ci->v0, 8);
-    TOGsXYZOffset(it->box.x0 + 5, it->box.y0 + ci->offsetY, 1);
+    TOGsXYZOffset(it->box.x0 + 5, it->box.y0 + TO_GLYPH_OFFSET_Y(ci), 1);
     TOGsXYFrac(ci->u1, -4, ci->v0, 8);
-    TOGsXYZOffset(it->box.x0 + ci->width + 5, it->box.y0 + ci->offsetY, 1);
+    TOGsXYZOffset(it->box.x0 + ci->width + 5, it->box.y0 + TO_GLYPH_OFFSET_Y(ci), 1);
     TOGsXYFrac(ci->u0, 8, ci->v1, 8);
-    TOGsXYZOffset(it->box.x0, it->box.y0 + ci->offsetY + ci->height, 1);
+    TOGsXYZOffset(it->box.x0, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + ci->height, 1);
     TOGsXYFrac(ci->u1, -4, ci->v1, 8);
-    TOGsXYZOffset(it->box.x0 + ci->width, it->box.y0 + ci->offsetY + ci->height, 1);
+    TOGsXYZOffset(it->box.x0 + ci->width, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + ci->height, 1);
     TOCtrlPkt();
 }
 
@@ -490,13 +513,13 @@ void TOMakePktFontLItalicEdge(TextItem *it, TOGlyphInfo *ci)
     GIF_AD(SCE_GIF_SET_TAG(10, 1, 1, MENU_PRIM_QUAD, 0, 8), 0x43434343UL);
     for (i = 0; i < 10; i++) {
         TOGsXYFrac(ci->u0, 8, ci->v0, 8);
-        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0] + 5, it->box.y0 + ci->offsetY + tbl.xy[i][1]);
+        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0] + 5, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + tbl.xy[i][1]);
         TOGsXYFrac(ci->u1, -4, ci->v0, 8);
-        TOGsXYZ2Offset(it->box.x0 + ci->width + tbl.xy[i][0] + 5, it->box.y0 + ci->offsetY + tbl.xy[i][1]);
+        TOGsXYZ2Offset(it->box.x0 + ci->width + tbl.xy[i][0] + 5, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + tbl.xy[i][1]);
         TOGsXYFrac(ci->u0, 8, ci->v1, 8);
-        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->offsetY + ci->height + tbl.xy[i][1]);
+        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + ci->height + tbl.xy[i][1]);
         TOGsXYFrac(ci->u1, -4, ci->v1, 8);
-        TOGsXYZ2Offset(it->box.x0 + ci->width + tbl.xy[i][0], it->box.y0 + ci->offsetY + ci->height + tbl.xy[i][1]);
+        TOGsXYZ2Offset(it->box.x0 + ci->width + tbl.xy[i][0], it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + ci->height + tbl.xy[i][1]);
     }
     TOCtrlPkt();
 }

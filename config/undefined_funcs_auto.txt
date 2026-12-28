@@ -1,11 +1,3 @@
-func_00100008 = 0x100008;
-func_001000B8 = 0x1000B8;
-func_001000C0 = 0x1000C0;
-SG_InitBoneIdentity = 0x100108;
-Ch_ModelGetData = 0x100178;
-Ch_ModelDataMapping = 0x1001B8;
-Ch_ModelPurgePacket = 0x100420;
-Ch_ModelCreatePacket = 0x100530;
 func_00123D60 = 0x123D60;
 func_00123E04 = 0x123E04;
 func_001240F4 = 0x1240F4;

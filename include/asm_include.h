@@ -17,7 +17,13 @@
 
 /* Genuinely handwritten assembly (config/handwritten.txt), the counterpart of a splat `hasm` segment: final, not
  * unfinished decompilation.  tools/eeasm.py writes these to build/ee_hasm/<unit>/ at build time (never committed). */
+#ifdef FFX_PARTIAL_EE
+/* Keep the surrounding C available without a PAL split. The marker prevents
+ * the partial linker from accepting this object as a complete unit. */
+#define INCLUDE_HASM(UNIT, NAME) __asm__(".section .ffx_omitted\n.text\n")
+#else
 #define INCLUDE_HASM(UNIT, NAME) INCLUDE_ASM("build/ee_hasm/" UNIT, NAME)
+#endif
 
 /* Same for the jump table(s) of such a function. Each table gets its own input section
  * (.rodata.jtbl_XXXXXXXX) because configure.py places it at its original address in

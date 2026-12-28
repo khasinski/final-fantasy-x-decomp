@@ -147,17 +147,93 @@ static inline int TkMenuMainOpenSelected(s32 *state)
     return 0x19;
 }
 
+#if defined(FFX_TARGET_SEP28) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
+#define TK_MENU_MAIN_DEBUG
+extern const char g_TkMenuDebugFullDaiji[];
+extern const char g_TkMenuDebugAddItem[];
+void MsDebugAddItem(int count);
+#endif
+
 void TkMenuCtrlMain(Task *task)
 {
     s32 *state;
     int st;
+#ifdef TK_MENU_MAIN_DEBUG
+    u16 rep;
+    u16 trg;
+    int held = TOMenuGetControlPad();
+#else
     int rep;
     int trg;
 
     TOMenuGetControlPad();
+#endif
     rep = TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
     g_TkMenuMainFade += 0xAA;
+#ifdef TK_MENU_MAIN_DEBUG
+    /* SELECT and START modify the debug shortcuts for party data. */
+    if (TkIsDebug()) {
+        int i;
+        int count;
+        int id;
+
+        if (held & OP_PAD_SELECT) {
+            if (trg & OP_PAD_L2) {
+                count = TkMenuGetPlayerListMax2();
+                for (i = 0; i < count; i++) {
+                    id = TkMenuGetPlayerFromIndex2(i);
+                    TkMenuSetHP(id, TkMenuGetHP(id) / 2);
+                    TkMenuSetMP(id, TkMenuGetMP(id) / 2);
+                }
+                count = TkMenuGetSummonListMax();
+                for (i = 0; i < count; i++) {
+                    id = TkMenuGetSummonFromIndex(i);
+                    TkMenuSetHP(id, TkMenuGetHP(id) / 2);
+                    TkMenuSetMP(id, TkMenuGetMP(id) / 2);
+                }
+            }
+            if (trg & OP_PAD_R2) {
+                printf(g_TkMenuDebugFullDaiji);
+                TkMenuFullDaiji();
+            }
+            if (trg & OP_PAD_R1) {
+                printf(g_TkMenuDebugAddItem);
+                MsDebugAddItem(9);
+            }
+            if (trg & OP_PAD_L1) {
+                count = TkMenuGetSummonListMax();
+                for (i = 0; i < count; i++) {
+                    id = TkMenuGetSummonFromIndex(i);
+                    TkMenuSetHP(id, 1);
+                    TkMenuSetMP(id, 1);
+                }
+                count = TkMenuGetPlayerListMax2();
+                for (i = 0; i < count; i++) {
+                    id = TkMenuGetPlayerFromIndex2(i);
+                    TkMenuSetHP(id, 1);
+                    TkMenuSetMP(id, 1);
+                }
+            }
+            if (trg & 0x200) {
+                MsDebugFullCommand();
+            }
+            if (trg & 0x400) {
+                MsDebugFullItem();
+            }
+        }
+        if (held & OP_PAD_START) {
+            if (trg & 0x400) {
+                MsDebugFullMember();
+            }
+            if (trg & 0x200) {
+                for (i = 0; i < 8; i++) {
+                    TkMenuSetSP(i, 99);
+                }
+            }
+        }
+    }
+#endif
     if (g_TkMenuMainFade >= 0x1000) {
         g_TkMenuMainFade = 0x1000;
     }
@@ -436,6 +512,12 @@ int TkMenuGetInPartyCount(void);
 int MenuPlayer_DamageClass2(int id);
 int TkMenuGetFrameCount(void);
 
+#ifdef FFX_TARGET_JP
+/* The original caller reserves the return register after these text draws. */
+#define TOMkpBaseMesFont EE_PROTO(int (*)(void *, int, int, int), TOMkpBaseMesFont)
+#define TOMkpFont3d80StringColour EE_PROTO(int (*)(char *, int, int, int), TOMkpFont3d80StringColour)
+#endif
+
 void TkMenuDrawMain(void)
 {
     char buf[16];
@@ -506,23 +588,43 @@ void TkMenuDrawMain(void)
     {
         u32 time = TkMenuGetTime();
         TOSeqGetPoint(1, g_TkMenuMainSeqPosTimeStr, &x2.low, &y2.low);
+#ifdef FFX_TARGET_JP
+        /* JP passes only the blinking colon color in the fourth argument. */
+        EE_PROTO(void (*)(u32, int, int, int), TOMenuDrawTimer)(
+            time, x2.word, y2.word, (time & 1) ? 0x25 : 1 HOST_ONLY(, 0x25));
+#else
         TOMenuDrawTimer(time, x2.word, y2.word, 0x25, (time & 1) ? 0x25 : 1);
+#endif
     }
     TOSeqGetPoint(1, g_TkMenuMainSeqPosGilShape, &x3.low, &y3.low);
+#ifndef FFX_MSG_LEGACY
     TOSeqGetPoint(1, g_TkMenuMainSeqPosGilShape2, &x2.low, &y2.low);
     TOMkpShapeXY(0xD5, x3.word, y3.word);
     TOMkpShapeXY(0xD6, x3.word + x2.word, y3.word + y2.word);
+#else
+    TOMkpShapeXY(0xD5, x3.word, y3.word);
+    TOMkpShapeXY(0xD6, x3.word, y3.word);
+#endif
     TOMkpShapePair(0xD2, 0xD3, g_TkMenuMainPlateAX, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
     TOMkpShapePair(0xD8, 0xD9, g_TkMenuMainPlateBX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
     TOMkpShapeXY(0x27, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
     {
+#ifndef FFX_MSG_EARLY
         u8 *placeName = AtelGetSaveDicName(AtelGetPlaceId(), MsGetSaveConfigEnglish());
+#else
+        u8 *placeName = EE_PROTO(u8 *(*)(int), AtelGetSaveDicName)(AtelGetPlaceId() HOST_ONLY(, 0));
+#endif
         TkMenuDraw1612Width(placeName);
         TODrawPlainTextDefault(placeName, g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
     }
     TOMenuDrawKickTmp();
     TkVU1SyncPath();
 }
+
+#ifdef FFX_TARGET_JP
+#undef TOMkpBaseMesFont
+#undef TOMkpFont3d80StringColour
+#endif
 
 void TkMenuOptionEnter(void)
 {
@@ -587,6 +689,10 @@ void TOMenuDrawTimer(u32 seconds, int x, int y, int digitColor, int colonColor)
     u32 minutes;
     u32 hours;
 
+#ifdef FFX_TARGET_JP
+    colonColor = digitColor;
+    digitColor = 0x25;
+#endif
     x -= 0x12;
     minutes = (seconds / 60) % 60;
     hours = seconds / 3600;
@@ -666,18 +772,40 @@ static inline int tk_lerp_4096(int a, int b, int ratio)
 
 void MenuMain_DrawOptionRow(int index, int x, int unusedY, int unusedStep, int ratio)
 {
-    int alpha = ratio / 32;
-    int py = tk_lerp_4096(g_MenuMainCmdWindowY + index * g_MenuMainOptionRowStep, 3, ratio);
+    int alpha;
+    int py;
     int menu;
     int disabled;
 
+#ifdef FFX_MSG_US
+    if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+        alpha = 0x80;
+    } else {
+        alpha = ratio / 32;
+    }
+#elif defined(FFX_TARGET_JP)
+    alpha = 0x80;
+#elif defined(FFX_MSG_EARLY)
+    alpha = FFXGetLang() == 0 ? 0x80 : ratio / 32;
+#else
+    alpha = ratio / 32;
+#endif
+    py = tk_lerp_4096(g_MenuMainCmdWindowY + index * g_MenuMainOptionRowStep, 3, ratio);
     TOMakePktBoxXYWHRGBA(x + g_MenuMainCmdWindowX + 4, py + 4, g_TOMesBoxW, g_TOMesBoxH, 0, 0, 0, alpha);
     TOMkpSheetABoxXYWHC2(x + g_MenuMainCmdWindowX, py, g_TOMesBoxW, g_TOMesBoxH,
+#ifdef FFX_TARGET_JP
+                  g_TOMesBoxColor0, g_TOMesBoxColor1);
+#else
                   (g_TOMesBoxColor0 & 0xFFFFFF) | (alpha << 24),
                   (g_TOMesBoxColor1 & 0xFFFFFF) | (alpha << 24));
+#endif
     menu = TkMenuMainGetOptionMenu(index);
     disabled = TkMenuMainGetOptionEnabled(index) == 0;
+#ifdef FFX_TARGET_JP
+    EE_PROTO(int (*)(void *, int, int, int), TOMkpBaseMesFont)(TkMenuMainMes(menu), x + g_MenuMainCmdWindowX + 0xF, py + 2, disabled);
+#else
     TOMkpBaseMesFontAlpha(TkMenuMainMes(menu), x + g_MenuMainCmdWindowX + 0xF, py + 2, disabled, alpha);
+#endif
     if (index == g_TkMenuMainOptionCursor && ratio == 0x1000) {
         TOMakePktShapeCursor(0, x + g_MenuMainCmdWindowX + 0xF, py + 2);
     }
@@ -759,7 +887,16 @@ void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode)
         if (story == 0 || story >= 0x448) {
             mask |= 1 << TK_OPTION_KAIZOU;
         }
+#ifdef TK_MENU_MAIN_DEBUG
+        mask |= 1 << TK_OPTION_ABILITY;
+        if (g_FFXPcFlag != 0) {
+            mask |= 1 << TK_OPTION_LOAD;
+        }
+        mask |= 1 << TK_OPTION_HDD;
+        mask |= 1 << TK_OPTION_CONFIG | 1 << TK_OPTION_HELP;
+#else
         mask |= 1 << TK_OPTION_ABILITY | 1 << TK_OPTION_CONFIG | 1 << TK_OPTION_HELP;
+#endif
         if (story == 0 || story >= 0xD9) {
             if ((AtelGetEffectFlags() & 0x40) == 0 && TkMenuGetPlayerListMax2() >= 2) {
                 mask |= 1 << TK_OPTION_FORMATION;

@@ -210,7 +210,9 @@ P8Node *effect_list_node_alloc(void)
     while ((node = &g_list_node_pool[idx])->val != 0) {
         idx = (idx + 2) % 1023;
     }
+#ifndef FFX_EFFECT_EARLY_POOL
     g_list_node_next_index = (g_list_node_next_index + 1) % 1023;
+#endif
     g_list_node_free_count--;
     return node;
 }

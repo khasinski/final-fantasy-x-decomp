@@ -22,7 +22,9 @@ int title_update(void) {
     MsCopyCameraMatrix(g_pppCameraMatrix);
     g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) && g_flag0_started == 0) {
+#ifndef FFX_EFFECT_EARLY_TITLE
         g_title_draw_frame = 0;
+#endif
         g_draw_hook_id = op_func_before_wot_set(title_vram_swap_draw_cb, 0, 0, 0);
         op_wot_triger(1);
         g_flag0_started++;

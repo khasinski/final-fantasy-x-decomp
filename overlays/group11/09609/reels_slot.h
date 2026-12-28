@@ -36,7 +36,9 @@ typedef struct {
     s32 strip_fade_timer;       /* 0x6C; frames until the small strip with the result is opaque */
     s32 is_match;               /* 0x70; 1: three equal symbols */
     s32 visible;                /* 0x74 */
+#ifndef FFX_EFFECT_EARLY_REELS
     float time_left;            /* 0x78; time left when the last reel stopped, of 20 */
+#endif
 } ReelGroup;
 
 typedef struct {

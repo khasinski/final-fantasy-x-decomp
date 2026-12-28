@@ -1,5 +1,6 @@
 /* tu_371 0x2fac88-0x2fbbe8: medium; unk_2FAC88 (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/ee_intr.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
@@ -24,15 +25,15 @@ void _request_bind(void *packet, void *context);
 void _request_call(void *packet, void *context);
 
 void sceSifInitRpc(int unused) {
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     if (g_SceSifRpcInitFlag != 0) {
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
         return;
     }
     g_SceSifRpcInitFlag = 1;
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     sceSifInitCmd();
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     g_SifRpcState.pkt_table = (SifRpcPkt *)((int)g_SifRpcPktTable | 0x20000000);
     g_SifRpcState.pkt_table_len = SIF_RPC_PACKET_COUNT;
     g_SifRpcState.unused0C = 0;
@@ -47,7 +48,7 @@ void sceSifInitRpc(int unused) {
     sceSifAddCmdHandler(SIF_RPC_BIND, _request_bind, &g_SifRpcState);
     sceSifAddCmdHandler(SIF_RPC_CALL, _request_call, &g_SifRpcState);
     sceSifAddCmdHandler(SIF_RPC_OTHER_DATA, _request_rdata, &g_SifRpcState);
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     if (sceSifGetReg(0x80000002) != 0) {
         return;
     }
@@ -68,7 +69,7 @@ SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd) {
     s32 i;
     s32 id;
 
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     p = rd->pkt_table;
     for (i = 0; i < rd->pkt_table_len; i++, p++) {
         if (!(p->rec_id & 1)) {
@@ -82,11 +83,11 @@ SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd) {
             }
             p->pkt_addr = p;
             p->rpc_id = id;
-            EIntr();
+            SDK_ENABLE_INTERRUPTS();
             return p;
         }
     }
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     return 0;
 }
 
@@ -375,7 +376,7 @@ void sceSifSetRpcQueue(SifQueueData *queue, s32 key)
     SifQueueData *cursor;
     SifQueueData *tail;
 
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     queue->key = key;
     queue->active = 0;
     queue->link = 0;
@@ -401,7 +402,7 @@ void sceSifSetRpcQueue(SifQueueData *queue, s32 key)
         }
         tail->next = queue;
     }
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
 }
 
 void sceSifRegisterRpc(SifServeData *server, u32 command,
@@ -413,7 +414,7 @@ void sceSifRegisterRpc(SifServeData *server, u32 command,
     SifServeData *next;
     SifServeData *current;
 
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     server->next = 0;
     server->link = 0;
     server->command = command;
@@ -437,15 +438,21 @@ void sceSifRegisterRpc(SifServeData *server, u32 command,
         }
         tail->link = server;
     }
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
 }
 
 SifServeData *sceSifRemoveRpc(SifServeData *sd, SifQueueData *qd)
 {
     SifServeData *s;
-
-    DIntr();
+#ifdef FFX_TARGET_JP
+    SifServeData *head = qd->link;
+    SDK_DISABLE_INTERRUPTS();
+    s = head;
+    __asm__("" : "+r"(s)); /* DEBT(ORDER): keep the queue snapshot separate from the cursor after DI. */
+#else
+    SDK_DISABLE_INTERRUPTS();
     s = qd->link;
+#endif
     if (s == sd) {
         qd->link = s->link;
     } else {
@@ -457,7 +464,7 @@ SifServeData *sceSifRemoveRpc(SifServeData *sd, SifQueueData *qd)
             s = s->link;
         }
     }
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     return s;
 }
 
@@ -465,7 +472,7 @@ SifQueueData *sceSifRemoveRpcQueue(SifQueueData *qd)
 {
     SifQueueData *q;
 
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     q = g_SifRpcState.active_queue;
     if (q == qd) {
         g_SifRpcState.active_queue = q->next;
@@ -478,7 +485,7 @@ SifQueueData *sceSifRemoveRpcQueue(SifQueueData *qd)
             q = q->next;
         }
     }
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     return q;
 }
 
@@ -486,7 +493,7 @@ SifServeData *sceSifGetNextRequest(SifQueueData *qd)
 {
     SifServeData *sd;
 
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     sd = qd->start;
     if (sd == 0) {
         qd->active = 0;
@@ -494,7 +501,7 @@ SifServeData *sceSifGetNextRequest(SifQueueData *qd)
         qd->active = 1;
         qd->start = sd->next;
     }
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     return sd;
 }
 
@@ -518,13 +525,13 @@ void sceSifExecRequest(SifServeData *sd) {
     if (rsize > 0) {
         sceSifWriteBackDCache(ret, rsize);
     }
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     if (sd->rid & 4) {
         pkt = _sceRpcGetFPacket2(&g_SifRpcState, (sd->rid >> 16) & 0xFFFF);
     } else {
         pkt = _sceRpcGetFPacket(&g_SifRpcState);
     }
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
     {
         SifClientData *client = sd->client;
         pkt->data.call.command = SIF_RPC_CALL;

@@ -11,6 +11,21 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsRewardApFmt[];
+extern char g_MsRewardGilFmt[];
+extern char g_MsRewardOwnerFmt[];
+extern char g_MsRewardGearFmt[];
+extern char g_MsRewardFixedAbilityFmt[];
+extern char g_MsRewardAbilityFmt[];
+extern char g_MsRewardOverkillFmt[];
+extern char g_MsRewardValueFmt[];
+extern char g_MsRewardItemRateFmt[];
+extern char g_MsRewardItemFmt[];
+extern char g_MsRewardNoItemFmt[];
+extern char g_MsRewardEquipRateFmt[];
+#endif
+
 #ifndef NULL
 #define NULL ((void *)0)
 #endif
@@ -57,8 +72,14 @@ void MsBtlGetTerm(void) {
         }
         if (btlgetdata.present[i] != 0) {
             MsSaveAddInfoData(i, 0);
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsRewardApFmt, i, btlgetdata.nextAP[i]);
+#endif
         }
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsRewardGilFmt, btlgetdata.gil);
+#endif
     for (i = 0; i < 8; i++) {
     }
     btlgetdata.valueC8 = 0;
@@ -133,7 +154,11 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
             }
         }
         if (is_ply) {
+#ifdef FFX_BTL_EARLY
+            joined++;
+#else
             joined += 3;
+#endif
             owner = chr_id;
         } else {
             owner = 0;
@@ -149,6 +174,9 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
                 }
             }
         }
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsRewardOwnerFmt, owner, chr_id, cnt, joined);
+#endif
         r->owner = owner;
         r->kind = brnd(12) & 1;
         r->equippedBy = 0xFF;
@@ -158,12 +186,19 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
         r1 = (brnd(12) & 7) + 1;
         r2 = (brnd(12) & 7) + 1;
         r->slots = MsCheckRange((tbl->slotRollBase + r1 - 5) / 4, 1, 4);
-        abil_tbl = abil_base + ((r->owner << 4) + (r->kind << 3));
         num_abil = (tbl->abilityRollBase + r2 - 5) / 8;
+        abil_tbl = abil_base + ((r->owner << 4) + (r->kind << 3));
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsRewardGearFmt, r->owner, r->kind, r->damageFormula, r->attackPower, r->critBonus,
+               r->slots, tbl->slotRollBase, r1, num_abil, tbl->abilityRollBase, r2);
+#endif
         slots = 0;
         a = abil_tbl[0];
         if (slots < r->slots) {
             if (a != 0) {
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsRewardFixedAbilityFmt, slots, a, MsGetAbilityGroup(a));
+#endif
                 r->abilities[0] = a;
                 slots = 1;
             }
@@ -184,6 +219,9 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
                         }
                     }
                     if (a != 0) {
+#ifdef FFX_TARGET_SEP28
+                        printf(g_MsRewardAbilityFmt, slots, a, idx, g);
+#endif
                         r->abilities[slots++] = a;
                     }
                 }
@@ -233,6 +271,8 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
     int gil;
     int r;
     int i;
+    int roll;
+    int rareRoll;
 
     if (a2 != 0) {
         if (a3 != 0) {
@@ -244,6 +284,12 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
             item_id = a2->drops[0].itemIds;
             item_cnt = a2->drops[0].quantities;
         }
+#ifdef FFX_TARGET_SEP28
+        if (a3 != 0) {
+            printf(g_MsRewardOverkillFmt);
+        }
+        printf(g_MsRewardValueFmt, a2->gil, ap);
+#endif
         if (btl.multiplyAP100 != 0) {
             ap *= 100;
         }
@@ -256,20 +302,29 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
             r = MsApUp(i, MsGetChr(i), ap, r);
         }
         if (a1->params.deathCause == 2) {
+#ifdef FFX_BTL_EARLY
+            int cnt = a2->bribeQuantity;
+#else
             int r1 = brnd(MsGetRndChr(a0, 0));
             int r2 = brnd(MsGetRndChr(a0, 0));
             int cnt = MsCheckRange((int)((a2->bribeQuantity * sqrtf((float)a1->params.bribeThreshold) * 0.0625f * ((r1 % 11) + 20)) / 25.0f + (r2 & 1)), 1, 99);
+#endif
             BattleRewards_AddItem(a2->bribeItem, cnt, &btlgetdata);
         } else {
             BattleRewards *bg = &btlgetdata;
             bg->gil = MsCheckRange(bg->gil + gil * r, 0, 999999999);
             for (i = 0; i < 2; i++) {
-                if (brnd(10) % 255 < a2->dropRates[i] || (btl.forceHit != 0 && a2->dropRates[i] != 0)) {
+                roll = brnd(10) % 255;
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsRewardItemRateFmt, i, roll, a2->dropRates[i]);
+#endif
+                if (roll < a2->dropRates[i] || (btl.forceHit != 0 && a2->dropRates[i] != 0)) {
                     int rare;
                     int idx;
                     u16 id;
                     int cnt;
-                    if ((brnd(11) & 0xFF) < 0x20 || btl.forceRareDrop != 0) {
+                    rareRoll = brnd(11) & 0xFF;
+                    if (rareRoll < 0x20 || btl.forceRareDrop != 0) {
                         rare = 1;
                     } else {
                         rare = 0;
@@ -288,11 +343,24 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
                         id = 0x2049;
                     }
                     BattleRewards_AddItem(id, cnt, &btlgetdata);
+#ifdef FFX_TARGET_SEP28
+                    printf(g_MsRewardItemFmt, rareRoll, rare, id, cnt);
+                } else {
+                    printf(g_MsRewardNoItemFmt);
+#endif
                 }
             }
         }
-        if (brnd(10) % 255 < a2->equipmentRate || (btl.forceHit != 0 && a2->equipmentRate != 0)) {
+        roll = brnd(10) % 255;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsRewardEquipRateFmt, roll, a2->equipmentRate);
+#endif
+        if (roll < a2->equipmentRate || (btl.forceHit != 0 && a2->equipmentRate != 0)) {
             BattleRewards_AddGear(a0, a2, &btlgetdata);
+#ifdef FFX_TARGET_SEP28
+        } else {
+            printf(g_MsRewardNoItemFmt);
+#endif
         }
     }
 }
@@ -343,11 +411,17 @@ void MsFieldItemRead(void) {
     g_MsFieldItemTable0 = user_malloc(g_MsFieldItemTable0Size, 5, g_MsFieldItemMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable0, g_MsFieldItemTable0Size);
     GetCD()->readFile(0x19, g_MsFieldItemTable0, 0, 0);
+#ifdef FFX_BTL_EARLY
+    GetCD()->f8(0);
+#endif
     g_MsFieldItemTable1Size = GetCD()->f14(0x1A);
     Sg_MemSetAlign(0x40);
     g_MsFieldItemTable1 = user_malloc(g_MsFieldItemTable1Size, 5, g_MsFieldItemWeaponMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable1, g_MsFieldItemTable1Size);
     GetCD()->readFile(0x1A, g_MsFieldItemTable1, 0, 0);
+#ifdef FFX_BTL_EARLY
+    GetCD()->f8(0);
+#endif
 }
 
 void MsFieldItemFree(void) {

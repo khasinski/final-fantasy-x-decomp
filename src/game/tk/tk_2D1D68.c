@@ -9,6 +9,21 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/op_sif_ext.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_TkPowerOffRequestMsg[];
+extern char g_TkThreadHandleErrorFmt[];
+extern char g_TkAddIntcHandlerErrorMsg[];
+extern char g_TkThreadPriorityFmt[];
+extern char g_TkBGThreadSemaIdFmt[];
+extern char g_TkBGThreadIdFmt[];
+extern char g_TkMainThreadSemaIdFmt[];
+extern char g_TkRegistPowerOffMsg[];
+extern char g_TkStartThreadMsg[];
+extern char g_TkStartThreadDoneMsg[];
+extern char g_TkStartSyncVCallbackMsg[];
+extern char g_TkStartSyncVCallbackDoneMsg[];
+#endif
+
 void TkBusyWait(s32 n) {
     s32 i;
 
@@ -31,6 +46,9 @@ void TkPowerOffThread(void *arg)
 
     while (1) {
         WaitSema((s32)(sptr)arg);
+#ifdef FFX_TARGET_SEP28
+        printf(g_TkPowerOffRequestMsg);
+#endif
         if (TkGetIopModLoadedMask() & 0x800) {
             sceDevctl(g_TkPowerOffPfsDeviceName, 0x5003, 0, 0, 0, 0);
         }
@@ -80,10 +98,14 @@ s32 TkGetThreadId(s32 mode) {
 }
 
 int TkSetThreadFunc(s32 mode, void (*v)(void)) {
-    if (mode < 3) {
-        mode = W10_CLAMP_IDX(mode);
-        g_TkThreadFuncs[mode] = v;
+    if (mode >= 3) {
+#ifdef FFX_TARGET_SEP28
+        printf(g_TkThreadHandleErrorFmt, mode);
+#endif
+        NO_RESULT;
     }
+    mode = W10_CLAMP_IDX(mode);
+    g_TkThreadFuncs[mode] = v;
     NO_RESULT;
 }
 
@@ -147,6 +169,11 @@ void TkSetVsyncHandler(void (*handler)(void))
     }
     if (handler && g_TkVsyncHandlerId == -1) {
         g_TkVsyncHandlerId = AddIntcHandler(2,handler,-1);
+#ifdef FFX_TARGET_SEP28
+        if (g_TkVsyncHandlerId == -1) {
+            printf(g_TkAddIntcHandlerErrorMsg);
+        }
+#endif
         EnableIntc(2);
     }
 }
@@ -162,7 +189,14 @@ void TkClearVsyncHandler(void) {
 s32 TkGetThreadStatus(void) {
     ThreadParam st;
 
+#ifdef FFX_TARGET_SEP28
+    s32 id = GetThreadId();
+
+    ReferThreadStatus(id, &st);
+    return printf(g_TkThreadPriorityFmt, id, st.currentPriority);
+#else
     return ReferThreadStatus(GetThreadId(), &st);
+#endif
 }
 
 void TkBGThreadEntry(ThreadParam *p) {
@@ -184,10 +218,15 @@ void TkInitBGThread(void)
     s32 i;
 
     for (i = 0; i < 1; i++) {
+        s32 tid;
+
         g_TkBGThreadSemaParams[i].initCount = 0;
         g_TkBGThreadSemaParams[i].maxCount = 0x10000;
         g_TkBGThreadSemaParams[i].option = i;
         g_TkBGThreadSemas[i] = CreateSema(&g_TkBGThreadSemaParams[i]);
+#ifdef FFX_TARGET_SEP28
+        printf(g_TkBGThreadSemaIdFmt, i, g_TkBGThreadSemas[i]);
+#endif
         th = &g_TkBGThreadParams[i];
         th->entry = (void (*)(void *))TkBGThreadEntry;
         th->stack = &g_TkBGThreadStack[i * 0x1000];
@@ -195,8 +234,12 @@ void TkInitBGThread(void)
         th->gpReg = g_GpValue;
         th->initPriority = 0x21;
         th->option = i;
-        g_TkBgThreadIds[i] = CreateThread(th);
-        StartThread(g_TkBgThreadIds[i], th);
+        tid = CreateThread(th);
+        g_TkBgThreadIds[i] = tid;
+        StartThread(tid, th);
+#ifdef FFX_TARGET_SEP28
+        printf(g_TkBGThreadIdFmt, i, tid);
+#endif
     }
 }
 
@@ -205,6 +248,9 @@ void TkInitSyncVSema(void) {
     g_TkSyncVSemaParam.initCount = 0;
     g_TkSyncVSemaParam.option = 0;
     g_TkSyncVSema = CreateSema(&g_TkSyncVSemaParam);
+#ifdef FFX_TARGET_SEP28
+    printf(g_TkMainThreadSemaIdFmt, g_TkSyncVSema);
+#endif
 }
 
 extern ThreadParam g_TkThreadParams[];
@@ -222,7 +268,13 @@ void TkInitThreads(void)
     for (j = 0; j >= 0; j--) {
         g_TkBgThreadFuncs[j] = 0;
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_TkRegistPowerOffMsg);
+#endif
     TkInitPowerOffThread();
+#ifdef FFX_TARGET_SEP28
+    printf(g_TkStartThreadMsg);
+#endif
     for (i = 0; i < 3; i++) {
         g_TkThreadSemaParams[i].initCount = 0;
         g_TkThreadSemaParams[i].maxCount = 0x10000;
@@ -240,8 +292,17 @@ void TkInitThreads(void)
     }
     TkInitBGThread();
     TkInitSyncVSema();
+#ifdef FFX_TARGET_SEP28
+    printf(g_TkStartThreadDoneMsg);
+#endif
     TkSyncVEI();
+#ifdef FFX_TARGET_SEP28
+    printf(g_TkStartSyncVCallbackMsg);
+#endif
     TkSetVsyncHandler(VsyncHandler);
+#ifdef FFX_TARGET_SEP28
+    printf(g_TkStartSyncVCallbackDoneMsg);
+#endif
 }
 
 

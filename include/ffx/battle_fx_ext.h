@@ -24,7 +24,11 @@ int MsBattleStartReady(void);
 int MsBattleLabelExe(int a, int b, int c);
 #endif
 
+#ifdef FFX_BTL_LEGACY
+int MsGetChrEventFlag(int a);
+#else
 int MsGetChrEventFlag(int a, int b);
+#endif
 int MsGetChrCommandFlag(int id, int n);
 int MsSetSaveCommandUse(int id, int cmd, int on);
 int MsEffectFileNumber(int a, int b);

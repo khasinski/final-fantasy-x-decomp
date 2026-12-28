@@ -17,7 +17,10 @@ void func_0143D8(void) {
                 ret = func_00F714(D_06D2E0, (u8 *)D_06D2E0[64], D_06D2E0[66], D_06D2E0[67]);
             } else {
                 ret = func_00F714(D_06D2E0, (u8 *)D_06D2E0[64], D_06D2E0[66], D_06D2E0[67]);
-                if (ret != 0) {
+#if IOP_SOUND_VERSION != 0x136
+                if (ret != 0)
+#endif
+                {
                     D_06D2E0[1] = 0;
                     D_06D2E0[0] = D_06D2E0[65];
                 }

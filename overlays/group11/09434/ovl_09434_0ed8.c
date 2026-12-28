@@ -128,9 +128,12 @@ void spiral_cut_impact_start(void)
     particle_mgr_start(g_mgr, obj, idx, 0.15f, 0, 2, effect_apply_damage_all);
     effect_target_get_pos(0, obj->trans.f, 6);
     obj->rot.v.y = w->yaw;
+#ifndef FFX_EFFECT_EARLY
     if (MsGetBattleScene() == 0x018B0046) {
         obj->trans.f[1] = w->origin[1] - 0.5f;
-    } else {
+    } else
+#endif
+    {
         obj->trans.f[1] -= 0.5f;
     }
     effect_sound_seq_init(&w->impactSound, g_res_data, tbl);

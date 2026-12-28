@@ -11,6 +11,11 @@
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_core_ext.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsEtEffectSizeFmt[], g_MsStatusEffectReflectFmt[], g_MsEternalEffectFmt[];
+extern char g_MsMagicEffectStartFmt[], g_MsMagicEffectEndFmt[];
+#endif
+
 s32 MsEffectGetLastMagicNum(void) {
     return g_BtlLastMagic2;
 }
@@ -78,7 +83,11 @@ void MsEffectSepClearAll(void) {
 }
 
 void MsEffectForceFree(int a) {
+#ifdef FFX_TARGET_INTL
+    if (a != 0x29F && a != 713) {
+#else
     if (a != 0x29F) {
+#endif
         op_ovl_effect_forced_free();
     } else {
         FlushCache(0);
@@ -141,8 +150,10 @@ void MsEtEffectReadTex(void) {
 
 void MsEtEffectRead(void)
 {
+    int size;
     GetCD()->f10(0xD);
-    if (GetCD()->f14(7) > 0x50FF0)
+    size = GetCD()->f14(7);
+    if (size > 0x50FF0)
     {
         MsBattleError(g_MsEtEffectMemOverErrMsg);
     }
@@ -151,6 +162,9 @@ void MsEtEffectRead(void)
     GetCD()->readFile(7, g_MsEtEffectBuf, 0, 0);
     GetCD()->f8(0);
     op_et_battle_init(g_MsEtEffectBuf);
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsEtEffectSizeFmt, size, 0x50FF0);
+#endif
 }
 
 void MsEtEffectSet(void) {
@@ -173,6 +187,10 @@ void MsEtEffectFree(void) {
     }
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsStatusEffectStartFmt[], g_MsStatusEffectEndFmt[];
+#endif
+
 void MsStatusEffect(int id, BtlChr *c, BattleStatusEffect *e, int on, s32 *w) {
     if (e->effectId != 0xFF) {
         u8 k = e->slot;
@@ -181,6 +199,9 @@ void MsStatusEffect(int id, BtlChr *c, BattleStatusEffect *e, int on, s32 *w) {
         if (on != 0) {
             if (eff == 0) {
                 u8 b;
+#ifdef FFX_TARGET_JP
+                GameState *game;
+#endif
                 eff = MsGetEffID(c->statusEffectSerial, 3, id);
                 c->statusEffectSerial++;
                 if (btl.underwater != 0) {
@@ -188,13 +209,28 @@ void MsStatusEffect(int id, BtlChr *c, BattleStatusEffect *e, int on, s32 *w) {
                 } else {
                     b = e->effectId;
                 }
+#ifdef FFX_TARGET_SEP28
+                if (btl.debugTrace != 0) {
+                    printf(g_MsStatusEffectStartFmt, id, eff, b, k, e);
+                }
+#endif
+#ifdef FFX_TARGET_JP
+                game = &btl;
+#endif
                 if ((flags & BTL_SKIP_EFFECT) == 0) {
+#ifdef FFX_TARGET_JP
+                    op_et_eff(game->battleEffect, 0, b, eff);
+#else
                     op_et_eff(btl.battleEffect, 0, b, eff);
+#endif
                     w[k] = eff;
                 }
             }
         } else {
             if (eff != 0) {
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsStatusEffectEndFmt, id, eff, k, flags, e);
+#endif
                 op_et_eff_off_signal(eff);
                 w[k] = 0;
             }
@@ -207,6 +243,9 @@ int MsStatusEffectReflect(int id) {
     BtlChr *c = MsGetChr(id);
     if (c->reflectEffectKey == 0) {
         r = MsGetEffID(c->reflectEffectSerial, 9, id);
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsStatusEffectReflectFmt, id, r);
+#endif
         c->reflectEffectSerial++;
         op_et_eff(g_BtlEffectData, 0, 0xF, r);
         c->reflectEffectKey = r;
@@ -242,7 +281,10 @@ void MsStatusEffectCheck(int id) {
     int i;
     int v;
 
-    if (c->condition.bytes.escaped == 0) {
+#ifndef FFX_BTL_LEGACY
+    if (c->condition.bytes.escaped == 0)
+#endif
+    {
         for (i = 0; i < 12; i++) {
             MsStatusEffect(id, c, &g_StatusTable[i], (c->params.statusFlags >> i) & 1, c->statusEffects);
         }
@@ -392,9 +434,11 @@ int MsSetStealEffect(int a, int b) {
     return MsSetChrEffectNext(a, 0, b == 0 ? 9 : 10);
 }
 
+#if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_SEP28)
 int MsSetStealGillEffect(int a, int b) {
     return MsSetChrEffectNext(a, 0, b == 0 ? 0x4C : 0x4D);
 }
+#endif
 
 s32 MsSetChrEffect(s32 a, s32 b, s32 c, s32 d, s32 e) {
     BtlChr *temp_16;
@@ -414,9 +458,18 @@ s32 MsSetChrEffect(s32 a, s32 b, s32 c, s32 d, s32 e) {
         }
         temp_17 = MsGetEffID((s32) var_4, c, a);
         var_4_2 = 0;
+#ifdef FFX_TARGET_SEP28
+        if ((e == 0) || ((s8)btl.noChrEffectResource == 0)) {
+#else
         if ((e == 0) || (g_BtlNoChrEffectResource == 0)) {
+#endif
             var_4_2 = temp_16->effectResource;
         }
+#ifdef FFX_TARGET_SEP28
+        if (btl.debugTrace != 0) {
+            printf(g_MsEternalEffectFmt, temp_17, var_4_2, a, b, d, temp_16->effectResource);
+        }
+#endif
         r = op_et_eff(var_4_2, b, d, (s32) temp_17);
         if (r > 0) {
             return (s32) temp_17;
@@ -521,7 +574,11 @@ s32 MsMagicEffectStart(s32 id, s32 v) {
     BtlChr *temp_2;
     BtlChr *var_20;
     s32 var_2;
+#ifdef FFX_TARGET_SEP28
+    register u32 temp_19 __asm__("$18"); /* DEBT(REG): keep the effect key in s2 across the trace. */
+#else
     u32 temp_19;
+#endif
     u32 var_17;
     u8 var_18;
 
@@ -585,6 +642,9 @@ s32 MsMagicEffectStart(s32 id, s32 v) {
                     if (var_20 != 0) {
                         var_20->magicSound = (u16) var_17;
                     }
+#ifdef FFX_TARGET_SEP28
+                    printf(g_MsMagicEffectStartFmt, temp_19, id, var_18, btl.battleEffect, var_17);
+#endif
                     op_et_eff(btl.battleEffect, 0, (s32) var_18, (s32) temp_19);
                     temp_2->prayerEffectId = (s32) temp_19;
                 }
@@ -609,6 +669,9 @@ int MsMagicEffectEnd(int id) {
         MsMagicEffectEnd(0x11);
     }
     if (c->prayerEffectId != 0) {
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsMagicEffectEndFmt, c->prayerEffectId);
+#endif
         op_et_prayeff_send_read_through(c->prayerEffectId);
         c->prayerEffectId = 0;
         return -1;
@@ -620,7 +683,10 @@ int MsSetWeaponEffectAttribute(int id, BtlChr *c) {
     int count = 0;
     int i;
 
-    if (c->condition.bytes.escaped == 0) {
+#ifndef FFX_BTL_LEGACY
+    if (c->condition.bytes.escaped == 0)
+#endif
+    {
         int attr = c->params.attackElements;
         for (i = 0; i < 4; i++) {
             int on = 0;

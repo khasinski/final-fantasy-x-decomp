@@ -649,7 +649,7 @@ void TOBtlScanCommandWH(BattleMenuWindow *window)
                 continue;
             }
         }
-        _TOGetMessageWH(-1, textBase + command->name.parts[0].offset, &width, &height, 0, 0);
+        _TOGetMessageWH(BTL_COMMAND_MESSAGE_ID, textBase + command->name.parts[0].offset, &width, &height, 0, 0);
         if (maxW < width) {
             maxW = width;
         }
@@ -666,7 +666,9 @@ void TOBtlScanCommandWH(BattleMenuWindow *window)
         case BTL_FIELD_ITEM_COUNT:
         case BTL_FIELD_MP_COST:
             width += param * 12;
+#ifndef FFX_MSG_EARLY
             width += 5;
+#endif
             break;
         case BTL_FIELD_ICON:
         case BTL_FIELD_EQUIPMENT_ICON:
@@ -680,7 +682,7 @@ void TOBtlScanCommandWH(BattleMenuWindow *window)
             i = 0;
             if (window->nlabels > 0) {
                 do {
-                    _TOGetMessageWH(-1, window->label[i], &labelTextW, &labelTextH, 0, 0);
+                    _TOGetMessageWH(BTL_COMMAND_MESSAGE_ID, window->label[i], &labelTextW, &labelTextH, 0, 0);
                     labelW = labelTextW;
                 } while (++i < window->nlabels);
             } else {
@@ -708,9 +710,30 @@ void TOBtlScanCommandWH(BattleMenuWindow *window)
 void TOBtlPadScrollDown(BattleMenuWindow *window);
 void TOBtlPadScrollUp(BattleMenuWindow *window);
 
-/* All four directions, but nothing while two are held. Left and right stop at the ends of the list. */
+/* The original Japanese release applies horizontal input first. Later builds ignore diagonals. */
 static inline void btlMoveCursor(BattleMenuWindow *window)
 {
+#ifdef FFX_TARGET_JP
+    if (toPad.repeat & OP_PAD_LEFT) {
+        window->cursor--;
+    }
+    if (toPad.repeat & OP_PAD_RIGHT) {
+        window->cursor++;
+    }
+    if (window->cursor < 0) {
+        window->cursor = 0;
+    }
+    if (window->cursor >= window->itemCount) {
+        window->cursor = window->itemCount - 1;
+    }
+    if (toPad.repeat & OP_PAD_UP) {
+        window->cursor -= window->cols;
+    }
+    if (toPad.repeat & OP_PAD_DOWN) {
+        window->cursor += window->cols;
+    }
+    btlWrapCursorRows(window);
+#else
     if ((toPad.hold & (OP_PAD_UP | OP_PAD_LEFT)) != (OP_PAD_UP | OP_PAD_LEFT)
         && (toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT)) != (OP_PAD_UP | OP_PAD_RIGHT)
         && (toPad.hold & (OP_PAD_DOWN | OP_PAD_LEFT)) != (OP_PAD_DOWN | OP_PAD_LEFT)
@@ -739,6 +762,7 @@ static inline void btlMoveCursor(BattleMenuWindow *window)
             }
         }
     }
+#endif
 }
 
 /* The page follows the cursor by one row; draw then moves it over in the next frame. */

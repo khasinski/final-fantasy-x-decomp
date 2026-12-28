@@ -13,9 +13,9 @@
 #include "opp_anim.h"
 
 #if VU0_ASM
-INCLUDE_HASM("game/op/opp_2AC750", opp_anmm_v);
-INCLUDE_HASM("game/op/opp_2AC750", opp_anmm_vran);
-INCLUDE_HASM("game/op/opp_2AC750", opp_anmm_vr);
+INCLUDE_HASM("game/op/opp_2AE320", opp_anmm_v);
+INCLUDE_HASM("game/op/opp_2AE320", opp_anmm_vran);
+INCLUDE_HASM("game/op/opp_2AE320", opp_anmm_vr);
 #else
 #include "op_vector_c.h"
 

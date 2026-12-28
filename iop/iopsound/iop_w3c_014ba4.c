@@ -22,6 +22,7 @@ void func_014BA4(void) {
                 ret = func_00F714(D_06D2E0, D_019384, 0, 0x8000);
             } else {
                 ret = func_00F714(D_06D2E0, D_019384, *(s32 *)(D_018754 + 220), 0x8000);
+#if IOP_SOUND_VERSION != 0x136
                 if (ret == 0) {
                     break;
                 }
@@ -32,6 +33,7 @@ void func_014BA4(void) {
                     D_06D2E0[1] = 0;
                     D_06D2E0[0] = D_019354;
                 }
+#endif
             }
         } while (ret != 0);
         D_018710 = 0;

@@ -11,9 +11,22 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/op_pad.h"
+#include "ffx/menu_queue.h"
+
+/* Early releases always show nine rows, including the HDD option. */
+#ifdef FFX_MSG_EARLY
+#define CONFIG_ROWS 9
+#define CONFIG_ITEMS g_TkMenuConfigRowListOtherLangHdd
+#else
+#define CONFIG_ROWS g_TkMenuConfigRows
+#define CONFIG_ITEMS g_TkMenuConfigRowList
+#endif
 
 void MenuConfig_LoadLayout(void)
 {
+#ifdef FFX_MSG_EARLY
+    TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, g_TkMenuConfigSeqRectCnameplt, g_TkMenuConfigSeqColCnameplt0, g_TkMenuConfigSeqColCnameplt1, 0xCC, 0xCD);
+#else
     if (FFXGetHddEnable() == 1) {
         TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, g_TkMenuConfigSeqRectCnameplt, g_TkMenuConfigSeqColCnameplt0, g_TkMenuConfigSeqColCnameplt1, 0xCC, 0xCD);
         g_TkMenuConfigRowStepY = TkMn2SeqGetNum(g_TkMenuConfigSeqNumCnameplt);
@@ -21,6 +34,7 @@ void MenuConfig_LoadLayout(void)
         TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, g_TkMenuConfigSeqRectCnamepltNonHdd, g_TkMenuConfigSeqColCnameplt0, g_TkMenuConfigSeqColCnameplt1, 0xCC, 0xCD);
         g_TkMenuConfigRowStepY = TkMn2SeqGetNum(g_TkMenuConfigSeqNumCnamepltNonHdd);
     }
+#endif
     TkMn2SeqGetRect(g_TkMenuConfigSeqRectCchoplt, g_TkMenuConfigRowRect);
     TkMn2SeqGetRect(g_TkMenuConfigSeqRectCbline, g_TkMenuConfigCbLineRect);
     TkMn2SeqGetRect(g_TkMenuConfigSeqRectCscroll, g_TkMenuConfigScrollRect);
@@ -29,6 +43,9 @@ void MenuConfig_LoadLayout(void)
     TkMn2SeqGetPos(g_TkMenuConfigSeqPosCbline, g_TkMenuConfigCbLinePos);
     g_TkMenuConfigCbLineColor0 = TkMn2SeqGetColor(g_TkMenuConfigSeqColCbline0);
     g_TkMenuConfigCbLineColor1 = TkMn2SeqGetColor(g_TkMenuConfigSeqColCbline1);
+#ifdef FFX_MSG_EARLY
+    g_TkMenuConfigRowStepY = TkMn2SeqGetNum(g_TkMenuConfigSeqNumCnameplt);
+#endif
     g_TkMenuConfigPlateColorA = TkMn2SeqGetColor(g_TkMenuConfigSeqColHelpplt0);
     g_TkMenuConfigPlateColorB = TkMn2SeqGetColor(g_TkMenuConfigSeqColHelpplt1);
 }
@@ -247,6 +264,7 @@ void MenuConfig_SetVibration(MenuConfigItem *item) {
     TkSetControlerActuatorMode();
 }
 
+#ifndef FFX_MSG_EARLY
 void MenuConfig_GetEnglish(MenuConfigItem *item) {
     if (MsGetSaveConfigEnglish() == 1) {
         item->selection = 0;
@@ -262,6 +280,7 @@ void MenuConfig_SetEnglish(MenuConfigItem *item) {
         MsSetSaveConfigEnglish(0);
     }
 }
+#endif
 
 void MenuConfig_GetHdd(MenuConfigItem *item) {
     SaveMenu *save = MsGetSaveMenu();
@@ -296,7 +315,7 @@ void MenuConfig_SetHdd(MenuConfigItem *item)
 }
 
 MenuConfigItem *MenuConfig_GetRow(int row) {
-    return g_TkMenuConfigRowList[row];
+    return CONFIG_ITEMS[row];
 }
 
 void MenuConfig_CursorPrev(void)
@@ -304,9 +323,9 @@ void MenuConfig_CursorPrev(void)
     do {
         g_TkMenuConfigCursor--;
         if ((s8)g_TkMenuConfigCursor < 0) {
-            g_TkMenuConfigCursor = g_TkMenuConfigRows - 1;
+            g_TkMenuConfigCursor = CONFIG_ROWS - 1;
         }
-    } while (g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor]->enabled != 1);
+    } while (CONFIG_ITEMS[(s8)g_TkMenuConfigCursor]->enabled != 1);
 }
 
 void MenuConfig_CursorNext(void)
@@ -317,11 +336,11 @@ void MenuConfig_CursorNext(void)
     {
         next = g_TkMenuConfigCursor + 1;
         g_TkMenuConfigCursor = (u8) next;
-        if ((s8) next >= g_TkMenuConfigRows)
+        if ((s8) next >= CONFIG_ROWS)
         {
             g_TkMenuConfigCursor = 0;
         }
-    } while (g_TkMenuConfigRowList[(s8) g_TkMenuConfigCursor]->enabled != 1);
+    } while (CONFIG_ITEMS[(s8) g_TkMenuConfigCursor]->enabled != 1);
 }
 
 extern s32 g_TkMenuConfigVibrationItemEnabled;
@@ -365,7 +384,7 @@ void TkMenuCtrlConfig(Task *task)
                 if (trg & OP_PAD_LEFT) {
                     MenuConfigItem *item;
                     SndSepPlaySimple(0x80000001);
-                    item = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
+                    item = CONFIG_ITEMS[(s8)g_TkMenuConfigCursor];
                     if (--item->selection < 0) {
                         item->selection = item->count - 1;
                     }
@@ -374,18 +393,29 @@ void TkMenuCtrlConfig(Task *task)
                 if (trg & OP_PAD_RIGHT) {
                     MenuConfigItem *item;
                     SndSepPlaySimple(0x80000001);
-                    item = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
+                    item = CONFIG_ITEMS[(s8)g_TkMenuConfigCursor];
                     if (++item->selection >= item->count) {
                         item->selection = 0;
                     }
                     item->apply(item);
                 }
                 if (trg & OP_PAD_CROSS) {
+#ifdef FFX_MSG_EARLY
+                    SndSepPlaySimple(0x80000004);
+#endif
                     *step = 4;
                 }
             }
             break;
         case 4:
+#ifdef FFX_MSG_EARLY
+            *step = 5;
+            break;
+        case 5:
+            *step = 6;
+            break;
+        case 6:
+#else
             if (g_TkMenuConfigEnglish != MsGetSaveConfigEnglish()) {
                 *step = 6;
             } else {
@@ -423,6 +453,7 @@ void TkMenuCtrlConfig(Task *task)
             *step = 11;
             break;
         case 11:
+#endif
             TkMenuMainSleepMenu(10);
             TkMenuMainActiveMenu(1, 0);
             TOClearAllEntries();
@@ -488,7 +519,7 @@ void MenuConfig_DrawRows(int unused)
 {
     int i;
 
-    for (i = 0; i < g_TkMenuConfigRows; i++) {
+    for (i = 0; i < CONFIG_ROWS; i++) {
         MenuConfig_DrawOptionRow(0, 0, i);
         TkMn2DrawKickSyncPacket2();
     }
@@ -504,7 +535,31 @@ void MenuConfig_Draw(int unused) {
 }
 
 void MenuConfig_SelectRowList(void) {
+#ifndef FFX_MSG_EARLY
+#ifdef FFX_TARGET_OCT26
+    if (FFXGetHddEnable() == 1) {
+        if (FFXGetLang() == 0) {
+            g_TkMenuConfigRows = 10;
+            g_TkMenuConfigRowList = g_TkMenuConfigRowListJpHdd;
+        } else {
+            g_TkMenuConfigRows = 9;
+            g_TkMenuConfigRowList = g_TkMenuConfigRowListOtherLangHdd;
+        }
+    } else {
+        if (FFXGetLang() == 0) {
+            g_TkMenuConfigRows = 9;
+            g_TkMenuConfigRowList = g_TkMenuConfigRowListJpNoHdd;
+        } else {
+            g_TkMenuConfigRows = 8;
+            g_TkMenuConfigRowList = g_TkMenuConfigRowListOtherLangNoHdd;
+        }
+    }
+#else
+#if defined(FFX_TARGET_JP_INTL) || defined(FFX_TARGET_USA)
+    if (g_TOLangSwapFlag == 1) {
+#else
     if (TOGetFFXLang() == 0) {
+#endif
         if (FFXGetHddEnable() == 1) {
             g_TkMenuConfigRows = 10;
             g_TkMenuConfigRowList = g_TkMenuConfigRowListJpHdd;
@@ -521,17 +576,21 @@ void MenuConfig_SelectRowList(void) {
             g_TkMenuConfigRowList = g_TkMenuConfigRowListOtherLangNoHdd;
         }
     }
+#endif
+#endif
     MenuConfig_LoadLayout();
 }
 
 void MenuConfig_Open(Task *task) {
     int row = 0;
 
+#ifndef FFX_MSG_EARLY
     g_TkMenuConfigEnglish = MsGetSaveConfigEnglish();
+#endif
     task->control.step = 0;
     g_TkMenuConfigCursor = 0;
-    for (; row < g_TkMenuConfigRows; row++) {
-        MenuConfigItem *item = g_TkMenuConfigRowList[row];
+    for (; row < CONFIG_ROWS; row++) {
+        MenuConfigItem *item = CONFIG_ITEMS[row];
         item->initialize(item);
     }
     TkMn2SeqStartScene("scene4");

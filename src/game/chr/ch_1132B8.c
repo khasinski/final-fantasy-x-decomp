@@ -86,6 +86,13 @@ s32 Ch_ReadSync(int unused)
     return g_CdReadSyncFunc();
 }
 
+#ifdef FFX_TARGET_OPM
+extern char g_ChrRomReadFmt[];
+#define CH_ROM_TRACE(index, mem) DebugPrintf(g_ChrRomReadFmt, g_CdSys.fileName.pc(index), mem)
+#else
+#define CH_ROM_TRACE(index, mem) ((void)0)
+#endif
+
 extern char g_ChrDataMemLabelFmt[];
 extern char g_ChrMgrpMemLabelFmt[];
 void *user_mallocTail(int size, int kind, const char *file, int line);
@@ -111,6 +118,7 @@ s32 Ch_DataRead(s32 id)
     mem = user_mallocTail(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x60);
     sprintf(buf, g_ChrDataMemLabelFmt, ch_create_section(id), ch_create_name(id));
     Sg_MemSetStr(mem, (u8 *)buf, -1);
+    CH_ROM_TRACE(idx, mem);
     req.kind = 1;
     req.key = id;
     req.value = (sptr)mem;
@@ -160,6 +168,7 @@ s32 Ch_MgrpRead(int id, int grp)
     sprintf(buf, g_ChrMgrpMemLabelFmt, ch_create_chrname(id), grp);
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     Sg_MemSetType(mem, 3);
+    CH_ROM_TRACE(idx, mem);
     req.kind = 2;
     req.key = key;
     req.value = (sptr)mem;
@@ -199,6 +208,7 @@ void *Ch_RomReadEventMGRP(int file, int x)
     sprintf(buf, g_ChrEventMgrpMemLabelFmt, x);
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     Sg_MemSetType(mem, 3);
+    CH_ROM_TRACE(file, mem);
     req.key = x;
     req.value = (sptr)mem;
     g_CdSys.readFile(file, mem, Ch_RomReadEventMGRPcb, &req);

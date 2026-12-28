@@ -156,6 +156,8 @@ void MovieCdCallback(int a);
 void CdEnvInit(int a);
 void MsEnvInit(void);
 void MsCameraShake(int h, int a, int b, int c, float f, int d, int e, int g);
+#ifndef FFX_BTL_LEGACY
 void MsScreenShake2(int a, int b, int c, int d, int e, float f, int g, float f2, int h);
+#endif
 
 #endif

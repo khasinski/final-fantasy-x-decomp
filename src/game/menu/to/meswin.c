@@ -15,6 +15,31 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 
+/* Allocation diagnostics record the line in the original message-window source. */
+#if defined(FFX_TARGET_JP)
+#define MESWIN_UPLOAD_LINE 0x995
+#elif defined(FFX_TARGET_OPM) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
+#define MESWIN_UPLOAD_LINE 0x999
+#elif defined(FFX_TARGET_SEP28)
+#define MESWIN_UPLOAD_LINE 0x99B
+#elif defined(FFX_TARGET_OCT26)
+#define MESWIN_UPLOAD_LINE 0xC04
+#elif defined(FFX_TARGET_USA)
+#define MESWIN_UPLOAD_LINE 0xC46
+#elif defined(FFX_TARGET_JP_INTL)
+#define MESWIN_UPLOAD_LINE 0xC85
+#else
+#define MESWIN_UPLOAD_LINE 0xCD5
+#endif
+
+#ifdef FFX_MSG_EARLY
+void TOReadMessageFileAsync(int id, void *buffer, int unused)
+{
+    g_TOCdLib = GetCD();
+    g_TOCdLib->f10(0x12);
+    g_TOCdLib->readFile(id, buffer, 0, 0);
+}
+#else
 void *TODVDFileReadAuto(int group, int id)
 {
     SysVt *vt = GetCD();
@@ -26,7 +51,7 @@ void *TODVDFileReadAuto(int group, int id)
     if (size == 0) {
         return 0;
     }
-    buf = user_malloc(size, 2, g_TOMeswinSrcFileName, 0xC67);
+    buf = user_malloc(size, 2, g_TOMeswinSrcFileName, MESWIN_UPLOAD_LINE - 110);
     if (buf == 0) {
         return 0;
     }
@@ -42,6 +67,8 @@ void TODVDFileStartRead(int group, int id, void *buffer)
         g_TOCdLib->readFile(id, buffer, 0, 0);
     }
 }
+
+#endif
 
 int TODVDFileReadPoll(void)
 {
@@ -59,7 +86,7 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
 
     vt->f10(0x12);
     size = vt->f14(id);
-    pkt = (Qword *)user_malloc(size + 0x70, 2, g_TOMeswinSrcFileName, 0xCD5);
+    pkt = (Qword *)user_malloc(size + 0x70, 2, g_TOMeswinSrcFileName, MESWIN_UPLOAD_LINE);
     if (pkt == 0) {
         return;
     }

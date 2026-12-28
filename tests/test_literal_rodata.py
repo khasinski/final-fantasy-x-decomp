@@ -12,7 +12,7 @@ CC = ROOT / "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
 
 @unittest.skipUnless(sys.platform == "linux" and CC.exists(), "requires the Linux EE compiler")
 class LiteralRodataTest(unittest.TestCase):
-    def compile_literal(self, mapped=True, altered=False):
+    def compile_literal(self, mapped=True, altered=False, target=False):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
             (work / "src").mkdir()
@@ -26,7 +26,8 @@ class LiteralRodataTest(unittest.TestCase):
                 'void probe(void) { sink("' + first + '"); sink("scene17"); }\n')
             result = subprocess.run(
                 [sys.executable, str(ROOT / "tools/ccwrap.py"), str(CC),
-                 "src/probe.c", "probe.o", "-O2", "-G0", "-g0"],
+                 "src/probe.c", "probe.o", "-O2", "-G0", "-g0",
+                 *(["--target-literals"] if target else [])],
                 cwd=work, capture_output=True, text=True)
             return result, (work / "probe.o").exists()
 
@@ -46,6 +47,11 @@ class LiteralRodataTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("non-jump-table .rodata", result.stderr)
         self.assertFalse(exists)
+
+    def test_release_only_literal_is_deferred_to_the_target_linker(self):
+        result, exists = self.compile_literal(mapped=False, target=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(exists)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,8 @@
 #include "ffx/assert_funcs.h"
 #include "ffx/movie_work.h"
 
+/* Single-language releases fold these constants into libmscd. */
+#ifndef FFX_MSG_LEGACY
 int dvd_cd_sizetbl_file_lang3(void) {
     return 15;
 }
@@ -261,6 +263,7 @@ int dvd_cd_fat_data_size_lang5(void) {
 int dvd_cd_modulesize_file_lang5(void) {
     return 16;
 }
+#endif
 
 void *sa_build_stamp_get(void) {
     return g_SaBuildStamp;

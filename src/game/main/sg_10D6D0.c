@@ -196,6 +196,13 @@ void Ch_PLightSetEnableMask(Chr *chr, s32 val, s32 mask)
 float sqrtf(float);
 double pow(double, double);
 
+#ifdef FFX_TARGET_OPM
+void Sg_DbSphere(float *v, float r);
+void Sg_DbNull(float *v, float r);
+void Sg_DbColor8(s32 color);
+void Sg_DbVertex(float *v);
+#endif
+
 void Ch_PLightCalc(Chr *chr)
 {
     SgPointLight *pl = g_SgPLightList;
@@ -222,6 +229,17 @@ void Ch_PLightCalc(Chr *chr)
             v[2] = chr->v6D0.z - pl->z;
             d = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
             att = pl->radius - d;
+#ifdef FFX_TARGET_OPM
+            /* OPM calls this with an implicit int result. */
+            EE_PROTO(int (*)(s32, s32, s32), Sg_DbColor)(
+                (s32)(pl->color[0] * 255.0f), (s32)(pl->color[1] * 255.0f), (s32)(pl->color[2] * 255.0f));
+            if (g_ChrDrawIcon) {
+                Sg_DbSphere(&pl->x, pl->radius);
+            }
+            if (g_ChrDrawIcon2) {
+                Sg_DbNull(&pl->x, pl->radius * 0.1f);
+            }
+#endif
             if (att < 0.0f) {
                 continue;
             }
@@ -239,6 +257,17 @@ void Ch_PLightCalc(Chr *chr)
             dr[0] += v[0] * att;
             dr[1] += v[1] * att;
             dr[2] += v[2] * att;
+#ifdef FFX_TARGET_OPM
+            if (g_ChrDrawIcon) {
+                v[0] += pl->x;
+                v[1] += pl->y;
+                v[2] += pl->z;
+                Sg_DbColor8(4);
+                Sg_DbLine();
+                Sg_DbVertex(&pl->x);
+                Sg_DbVertex(v);
+            }
+#endif
         }
     }
 }

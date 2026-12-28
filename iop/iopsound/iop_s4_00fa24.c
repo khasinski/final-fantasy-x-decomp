@@ -49,5 +49,9 @@ s32 func_00FB48(const char *str, char ch) {
 }
 
 s32 func_00FBC8(s32 x) {
+#if IOP_SOUND_VERSION == 0x136
+    return 0;
+#else
     return x;
+#endif
 }

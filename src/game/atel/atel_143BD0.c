@@ -7,6 +7,16 @@
 #include "ffx/atel_movie.h"
 #include "ffx/atel_actor_table.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceRecoverUC[];
+extern const char g_AtelTraceCtrlSeparator[];
+extern const char g_AtelTraceCtrlExec[];
+extern const char g_AtelTraceCtrlBasic[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void AtelClearCtrlBreakPointers(int id) {
     EvGameState *old = AtelChangeCurrentCtrl(id);
     int i;
@@ -576,7 +586,9 @@ void Atel_ResetMsgWindowBank(s32 mode) {
         win->width = 0x200;
         win->height = 0x1A0;
         win->col.w = 0x50000080;
+#ifndef FFX_ATEL_SHORT_WINDOW
         win->extraTypeFlags = 0;
+#endif
         win->message = g_AtelEmptyMessage;
         win->status = 0;
         win->options = 0;
@@ -604,7 +616,12 @@ int Atel_GetWindowStatus(int id) {
 
 void AtelUpdateWindowStatus(void)
 {
+#ifdef FFX_TARGET_SEP28
+    /* DEBT(REG): keep the active window in s6 across the recovery trace. */
+    register int activeWindow EE_ONLY(__asm__("$22")) = 0;
+#else
     int activeWindow = 0;
+#endif
     int refresh = 0;
     int hasSelection = 0;
     int i;
@@ -633,6 +650,7 @@ void AtelUpdateWindowStatus(void)
             if (c == 0) {
                 g_AtelCurCtrlWork->flags.init.b31 = 0;
                 refresh = 1;
+                ATEL_TRACE(g_AtelTraceRecoverUC);
             }
             if (c < 0) {
                 c = 0;
@@ -684,8 +702,14 @@ void AtelSetVibrateStreamExt(AtelRumbleBank *v) {
 
 EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorWorkSize)
 {
-    EvGameState *r = AtelGetCtrlWork(a0);
+    EvGameState *r;
     int i;
+
+    ATEL_TRACE(g_AtelTraceCtrlSeparator);
+    ATEL_TRACE(g_AtelTraceCtrlExec, a0);
+    ATEL_TRACE(g_AtelTraceCtrlBasic, actorWork);
+    ATEL_TRACE(g_AtelTraceCtrlSeparator);
+    r = AtelGetCtrlWork(a0);
 
     r->flags.init.b0 = 0;
     r->flags.init.b2 = 0;
@@ -719,7 +743,9 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->f210.b.b2 = 0;
     r->f210.b.b3 = 1;
     r->f210.b.b4 = 0;
+#ifndef FFX_TARGET_JP
     r->f210.b.b5 = 0;
+#endif
     r->actorWork = actorWork;
     r->actorWorkSize = actorWorkSize;
     r->onInit = AtelExecInitFunc;
@@ -757,8 +783,13 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->flags.init.b28 = 1;
     r->flags.init.b29 = 1;
     r->flags.init.b30 = 0;
+#ifdef FFX_TARGET_JP
+    r->f210.b.b5 = 0;
+#endif
     r->f210.b.b6 = 1;
+#ifndef FFX_TARGET_JP
     r->w214 = -1;
+#endif
     r->motion.current[0] = 0;
     r->motion.current[1] = 0;
     r->motion.current[2] = 0;

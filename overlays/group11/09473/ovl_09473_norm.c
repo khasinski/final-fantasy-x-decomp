@@ -5,8 +5,13 @@ extern double sqrt(double);
 
 float vec3_normalize_len(float *v)
 {
+#ifdef FFX_TARGET_INTL
+    float len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    len = (float)sqrt((double)len);
+#else
     double d = sqrt((double)(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]));
     float len = (float)d;
+#endif
     if (len != 0.0f) {
         float inv = 1.0f / len;
         v[0] *= inv;

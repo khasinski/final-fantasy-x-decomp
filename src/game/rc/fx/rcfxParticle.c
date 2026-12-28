@@ -1,7 +1,7 @@
 /* tu_171 0x1a43b0-0x1a4a38: medium; rcfxParticle (config/tu_map.tsv) */
 /* Particle system for simulated models: position, velocity and force of every particle, and a list of forces sorted
- * by priority (spring, nail, wind, gravity, damping in the other rcfx files). Each call advances the time by half a
- * unit in small steps: collect the forces, then update velocity and position. rcbgPSim.c makes one particle for each
+ * by priority (spring, nail, wind, gravity, damping in the other rcfx files). Each call advances to a target time
+ * in small steps: collect the forces, then update velocity and position. rcbgPSim.c makes one particle for each
  * vertex of a model and runs it every frame. */
 #include "common.h"
 #include "ffx/yi_map.h"
@@ -169,16 +169,24 @@ void rcfxParticleCalcForce(R2Obj1A44 *o)
 
 void rcfxParticleSetTime(struct R2Obj1A44 *o, float f)
 {
+#ifdef FFX_RCFX_EARLY
+    float end = f;
+#else
     int i = 0x20;
     float end = o->time + 0.5f;
+#endif
 
     o->endTime = end;
     while (o->time < end) {
         rcfxParticleCalcForce(o);
+#ifndef FFX_RCFX_EARLY
         i--;
+#endif
         o->time += o->step;
+#ifndef FFX_RCFX_EARLY
         if (i <= 0) {
             break;
         }
+#endif
     }
 }

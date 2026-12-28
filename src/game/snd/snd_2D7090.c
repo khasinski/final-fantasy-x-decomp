@@ -36,20 +36,30 @@ extern char g_SndStreamPcNameVeFmt[];
 extern char g_SndStreamPcNameVjFmt[];
 extern char g_SndStreamPcNameExt[];
 
+#ifdef FFX_TARGET_SEP28
+extern char g_SndStreamNameFmt[], g_SndStraightAlignment[], g_SndBattleAlignment[], g_SndShoutAlignment[];
+#endif
+
 void SndStreamPCName(u32 a, char *buf)
 {
     int c1 = (a >> 6) & 0x1F;
     int c2 = a & 0x1F;
     u32 id = a >> 12;
-    int lang;
+#ifdef FFX_TARGET_JP
+    sprintf(buf, g_SndStreamPcNameVjFmt, id);
+    c1 += 0x60;
+    c2 += 0x60;
+#else
+    int lang = FFXGetLang();
 
-    lang = FFXGetLang();
     c1 += 0x60;
     c2 += 0x60;
     switch (lang) {
+#ifndef FFX_MSG_EARLY
     case 0:
         sprintf(buf, g_SndStreamPcNameVeFmt, id);
         break;
+#endif
     case 1:
         sprintf(buf, g_SndStreamPcNameVeFmt, id);
         break;
@@ -60,10 +70,14 @@ void SndStreamPCName(u32 a, char *buf)
     case 6:
         sprintf(buf, g_SndStreamPcNameVeFmt, id);
         break;
+#ifdef FFX_MSG_EARLY
+    case 0:
+#endif
     default:
         sprintf(buf, g_SndStreamPcNameVjFmt, id);
         break;
     }
+#endif
     buf[8] = c1;
     buf[9] = c2;
     buf[10] = 0;
@@ -81,10 +95,12 @@ u32 SndStreamDVDPos(u32 a0)
     u16 *base;
     u16 *p;
     u32 res;
+#ifndef FFX_TARGET_JP
     u32 next;
     int i;
 
     g_SndStreamDVDSectorCount = 0;
+#endif
     base = g_SndStreamDVDPosTable;
     if (base != 0) {
         p = base;
@@ -105,6 +121,7 @@ u32 SndStreamDVDPos(u32 a0)
         }
         res &= 0xFFFF;
         res |= (hi << 16);
+#ifndef FFX_TARGET_JP
         i = 1;
         next = p[lo + 2];
         while (next == 0xFFFF) {
@@ -117,6 +134,7 @@ u32 SndStreamDVDPos(u32 a0)
             next = 0;
         }
         g_SndStreamDVDSectorCount = next;
+#endif
         return res;
     }
     return 0xFFFFFFFF;
@@ -139,6 +157,9 @@ s32 Atel_StreamSeek(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
     if (pos == 0xFFFFFFFF) {
         n = 1;
         SndStreamPCName(id, name);
+#ifdef FFX_TARGET_SEP28
+        printf(g_SndStreamNameFmt, name);
+#endif
         g_SndStreamFileNameTimer = 0x78;
         strcpy(g_SndStreamFileName, name);
         strcpy(g_SndCurStreamFileName, name);
@@ -194,6 +215,9 @@ void SndStandbyStreamMain(u32 id, int a1, int a2) {
     if (g_FFXPcFlag != 0 && g_HddMode == 0) {
         if (SndStreamDVDPos(id) == 0xFFFFFFFF) {
             SndStreamPCName(id, buf);
+#ifdef FFX_TARGET_SEP28
+            printf(g_SndStreamNameFmt, buf);
+#endif
             g_SndStreamFileNameTimer = 0x78;
             strcpy(g_SndStreamFileName, buf);
             id = 0x504;
@@ -250,6 +274,11 @@ void SndStopStraightStream(void)
 
 void SndDataSendStraightStream(void *a, void *b, void *c, int d)
 {
+#ifdef FFX_TARGET_SEP28
+    if (((uptr)a & 15) || ((uptr)b & 15) || ((uptr)c & 15)) {
+        printf(g_SndStraightAlignment);
+    }
+#endif
     SqsStraightStreamingDataSend((sptr)a, (sptr)b, (sptr)c, d);
 }
 
@@ -270,6 +299,11 @@ void SndSetStraightStreamVolumeTranslate(int a, int b)
 
 void SndStandbyBattleStream(sptr a, sptr b)
 {
+#ifdef FFX_TARGET_SEP28
+    if ((a & 15) || (b & 15)) {
+        printf(g_SndBattleAlignment);
+    }
+#endif
     SqsBattleStreamingDataSend(a, b);
 }
 
@@ -282,6 +316,11 @@ void SndStartBattleStream(int a, int b, int c)
 
 void SndStandbyShoutStream(void *buffer, int size)
 {
+#ifdef FFX_TARGET_SEP28
+    if ((uptr)buffer & 15) {
+        printf(g_SndShoutAlignment);
+    }
+#endif
     SqsShoutStreamingDataSend((sptr)buffer, size);
 }
 

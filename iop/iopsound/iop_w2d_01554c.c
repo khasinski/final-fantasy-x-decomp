@@ -1,5 +1,10 @@
 #include "iopsound.h"
 
+#if IOP_SOUND_VERSION <= 0x212
+extern char digitalArrangeFormat[];
+extern char D_0165F0[];
+#endif
+
 typedef struct {
     s32 f00;
     s32 f04;
@@ -24,6 +29,20 @@ void func_01554C(void) {
         s32 buf_sz;
 
         imp_thsemap_8(D_019368);
+#if IOP_SOUND_VERSION <= 0x212
+        imp_sysmem_14(digitalArrangeFormat, D_0165F0, st->f00 & 1, st->f08);
+#endif
+#if IOP_SOUND_VERSION == 0x136
+        {
+            s32 n = st->f08 % 6;
+            n = (n != 0) ? ((u32)(0x3000 - (n << 11)) >> 2) : 0;
+            st->f04 = n;
+            dst = D_06D3F0 + 0x3200;
+            if (st->f00 & 1) {
+                dst += 0x3200;
+            }
+            end_buf = dst + 0x3200;
+#else
         buf_sz = D_01934C;
         dst = (u32 *)((u8 *)D_06D3F0 + buf_sz);
         if (st->f00 & 1) {
@@ -35,6 +54,7 @@ void func_01554C(void) {
             s32 n = st->f08 % 6;
             n = (n != 0) ? ((u32)(0x3000 - (n << 11)) >> 2) : 0;
             st->f04 = n;
+#endif
             if (n != 0) {
                 u32 *pe;
                 src = (u32 *)(D_018FB4 + 0xd000);

@@ -79,6 +79,10 @@ extern ShapeMat g_AtelShapeBaseMatrix;
 struct OpTim2;
 void *op_tim2_upload_packet(u8 *arg0, int a1, struct OpTim2 *tim2, s16 tbp, s16 cbp);
 
+#ifdef FFX_TARGET_SEP28
+extern const char g_AtelTracePacketOver[];
+#endif
+
 void AtelExecDrawShape(void) {
     ShapeMat mat;
     ShapeDrawWork shapeWork;
@@ -137,6 +141,9 @@ void AtelExecDrawShape(void) {
             if (g_AtelShapeBufferLimit > (u8 *)ptr + op_shape_packet_size(shape)) {
                 ptr = op_shape_draw(shape, &shapeWork.draw);
             } else {
+#ifdef FFX_TARGET_SEP28
+                printf(g_AtelTracePacketOver);
+#endif
                 break;
             }
         }

@@ -12,11 +12,36 @@ extern char g_SceMcOldMcmanMsg[];
 int WaitSema(int);
 void sceSifInitRpc(int);
 
+/* The first Japanese library used the outstanding RPC command itself
+ * as the busy flag. Later versions serialise the request with a semaphore. */
+#ifdef FFX_TARGET_JP
+#define MC_VALIDATE_NAMES 0
+#define MC_BUSY() (g_SceMcCurrentCmd != 0)
+#define MC_BUSY_RESULT g_SceMcCurrentCmd
+#define MC_RELEASE() ((void)0)
+#else
+#define MC_VALIDATE_NAMES 1
+#define MC_BUSY() (PollSema(g_SceMcSema) < 0)
+#define MC_BUSY_RESULT (-200)
+#define MC_RELEASE() SignalSema(g_SceMcSema)
+#endif
+
+static inline void mcSpinWait(int i)
+{
+    do {
+        i--;
+        __asm__ volatile("nop");
+        __asm__ volatile("nop");
+        __asm__ volatile("nop");
+        __asm__ volatile("nop");
+    } while (i != 0);
+}
+
 int sceMcInit(void)
 {
-    SemaParam sema;
     int ret;
-    int i;
+#ifndef FFX_TARGET_JP
+    SemaParam sema;
 
     if (g_SceMcSema < 0) {
         sema.option = 0;
@@ -26,6 +51,7 @@ int sceMcInit(void)
     }
     sceMcSync(0, 0, 0);
     WaitSema(g_SceMcSema);
+#endif
     sceSifInitRpc(0);
     while (1) {
         if (sceSifBindRpc(&g_McRpcClient, 0x80000400, 0) < 0) {
@@ -41,17 +67,10 @@ int sceMcInit(void)
         if (g_McRpcClient.serve != 0) {
             break;
         }
-        i = 0x100000;
-        do {
-            i--;
-            __asm__ volatile("nop");
-            __asm__ volatile("nop");
-            __asm__ volatile("nop");
-            __asm__ volatile("nop");
-        } while (i != 0);
+        mcSpinWait(0x100000);
     }
     ret = sceSifCallRpc(&g_McRpcClient, 0xFE, 0, &g_McDescParam, 0x30, g_McRpcResult, 0xC, 0, 0);
-    SignalSema(g_SceMcSema);
+    MC_RELEASE();
     if (ret < 0) {
         g_McRpcClient.serve = 0;
         return ret - 100;
@@ -73,7 +92,9 @@ SifClientData *_lmcGetClientPtr(s32 **rdata, s32 **cmd)
 {
     *rdata = g_McRpcResult;
     *cmd = &g_SceMcCurrentCmd;
+#ifndef FFX_TARGET_JP
     g_McRpcResult[15] = g_SceMcSema;
+#endif
     return &g_McRpcClient;
 }
 
@@ -81,11 +102,11 @@ int sceMcChangeThreadPriority(int a)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
     g_McDescParam.origin = a;
@@ -93,7 +114,7 @@ int sceMcChangeThreadPriority(int a)
     if (ret == 0) {
         g_SceMcCurrentCmd = 0x14;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -102,20 +123,24 @@ int sceMcGetSlotMax(int port)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+#ifdef FFX_TARGET_JP
+        return -100 - g_SceMcCurrentCmd;
+#else
+        return MC_BUSY_RESULT;
+#endif
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
     g_McDescParam.port = port;
     ret = sceSifCallRpc(&g_McRpcClient, 0x15, 0, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret != 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return ret;
     }
-    SignalSema(g_SceMcSema);
+    MC_RELEASE();
     return g_McRpcResult[0];
 }
 
@@ -123,15 +148,15 @@ int sceMcOpen(int port, int slot, const char *path, int flags)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    if (path == 0 || *path == 0) {
-        SignalSema(g_SceMcSema);
+    if (MC_VALIDATE_NAMES && (path == 0 || *path == 0)) {
+        MC_RELEASE();
         return -210;
     }
     strncpy(g_McNameParam.name, path, 0x3FF);
@@ -143,7 +168,7 @@ int sceMcOpen(int port, int slot, const char *path, int flags)
     if (ret == 0) {
         g_SceMcCurrentCmd = 2;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -162,11 +187,11 @@ int sceMcClose(int fd)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
     g_McDescParam.fd = fd;
@@ -174,7 +199,7 @@ int sceMcClose(int fd)
     if (ret == 0) {
         g_SceMcCurrentCmd = 3;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -183,11 +208,11 @@ int sceMcSeek(int fd, int offset, int origin)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
     g_McDescParam.fd = fd;
@@ -197,7 +222,7 @@ int sceMcSeek(int fd, int offset, int origin)
     if (ret == 0) {
         g_SceMcCurrentCmd = 4;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -226,24 +251,29 @@ int sceMcRead(int fd, void *buf, int size)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
     g_McDescParam.fd = fd;
+#ifndef FFX_TARGET_JP
     g_McDescParam.param = &g_McReadCompletion;
+#endif
     g_McDescParam.buffer = buf;
     g_McDescParam.size = size;
+#ifdef FFX_TARGET_JP
+    g_McDescParam.param = &g_McReadCompletion;
+#endif
     sceSifWriteBackDCache(buf, size);
     sceSifWriteBackDCache(&g_McReadCompletion, 0xC0);
     ret = sceSifCallRpc(&g_McRpcClient, 5, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, mceIntrReadFixAlign, &g_McReadCompletion);
     if (ret == 0) {
         g_SceMcCurrentCmd = 5;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -254,11 +284,11 @@ int sceMcWrite(int fd, void *buf, int size)
     int ret;
     u32 i;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
     g_McDescParam.fd = fd;
@@ -279,11 +309,12 @@ int sceMcWrite(int fd, void *buf, int size)
     if (ret == 0) {
         g_SceMcCurrentCmd = 6;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
 
+#ifndef FFX_TARGET_JP
 extern int iWakeupThread(s32 sema);
 void mcHearAlarm_(s32 a, s32 b, s32 sema) __asm__("mcHearAlarm");
 void mcHearAlarm_(s32 a, s32 b, s32 sema)
@@ -298,6 +329,7 @@ void mcDelayThread(u16 id)
     SetAlarm(id, mcHearAlarm, GetThreadId());
     SleepThread();
 }
+#endif
 
 int sceMcSync(int mode, int *cmd, int *result)
 {
@@ -309,7 +341,11 @@ int sceMcSync(int mode, int *cmd, int *result)
     ret = sceSifCheckStatRpc(&g_McRpcClient);
     if (mode == 0 && ret != 0) {
         while (sceSifCheckStatRpc(&g_McRpcClient) != 0) {
+#ifdef FFX_TARGET_JP
+            mcSpinWait(100000);
+#else
             mcDelayThread(0x3C);
+#endif
         }
         ret = 0;
     }
@@ -322,7 +358,7 @@ int sceMcSync(int mode, int *cmd, int *result)
         if (result != 0) {
             *result = g_McRpcResult[0];
         }
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -346,11 +382,11 @@ int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
     g_McDescParam.port = port;
@@ -379,7 +415,7 @@ int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format)
     if (ret == 0) {
         g_SceMcCurrentCmd = 1;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -388,15 +424,15 @@ int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McT
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    if (name == 0 || *name == 0) {
-        SignalSema(g_SceMcSema);
+    if (MC_VALIDATE_NAMES && (name == 0 || *name == 0)) {
+        MC_RELEASE();
         return -210;
     }
     g_McNameParam.port = port;
@@ -406,14 +442,17 @@ int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McT
     g_McNameParam.table = table;
     strncpy(g_McNameParam.name, name, 0x3FF);
     g_McNameParam.name[0x3FF] = 0;
-    if (maxent >= 0) {
+#ifndef FFX_TARGET_JP
+    if (maxent >= 0)
+#endif
+    {
         sceSifWriteBackDCache(table, maxent * sizeof(McTblGetDir));
     }
     ret = sceSifCallRpc(&g_McRpcClient, 0xD, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
         g_SceMcCurrentCmd = 0xD;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -434,15 +473,15 @@ int sceMcChdir(int port, int slot, const char *path, char *dst)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    if (path == 0 || *path == 0) {
-        SignalSema(g_SceMcSema);
+    if (MC_VALIDATE_NAMES && (path == 0 || *path == 0)) {
+        MC_RELEASE();
         return -210;
     }
     g_McNameParam.port = port;
@@ -455,29 +494,39 @@ int sceMcChdir(int port, int slot, const char *path, char *dst)
     if (ret == 0) {
         g_SceMcCurrentCmd = 0xC;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
+}
+
+static inline void mcSetFormatTarget(int port, int slot)
+{
+#ifdef FFX_TARGET_JP
+    g_McDescParam.port = port;
+    g_McDescParam.slot = slot;
+#else
+    g_McDescParam.slot = slot;
+    g_McDescParam.port = port;
+#endif
 }
 
 int sceMcFormat(int port, int slot)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    g_McDescParam.slot = slot;
-    g_McDescParam.port = port;
+    mcSetFormatTarget(port, slot);
     ret = sceSifCallRpc(&g_McRpcClient, 0x10, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
         g_SceMcCurrentCmd = 0x10;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -486,15 +535,15 @@ int sceMcDelete(int port, int slot, const char *path)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    if (path == 0 || *path == 0) {
-        SignalSema(g_SceMcSema);
+    if (MC_VALIDATE_NAMES && (path == 0 || *path == 0)) {
+        MC_RELEASE();
         return -210;
     }
     strncpy(g_McNameParam.name, path, 0x3FF);
@@ -506,7 +555,7 @@ int sceMcDelete(int port, int slot, const char *path)
     if (ret == 0) {
         g_SceMcCurrentCmd = 0xF;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -515,11 +564,11 @@ int sceMcFlush(int fd)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
     g_McDescParam.fd = fd;
@@ -527,7 +576,7 @@ int sceMcFlush(int fd)
     if (ret == 0) {
         g_SceMcCurrentCmd = 0xA;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -536,15 +585,15 @@ int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u3
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    if (name == 0 || *name == 0) {
-        SignalSema(g_SceMcSema);
+    if (MC_VALIDATE_NAMES && (name == 0 || *name == 0)) {
+        MC_RELEASE();
         return -210;
     }
     g_McNameParam.port = port;
@@ -560,7 +609,7 @@ int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u3
     if (ret == 0) {
         g_SceMcCurrentCmd = 0xE;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -569,15 +618,15 @@ int sceMcRename(int port, int slot, const char *path, const char *dst)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    if (path == 0 || *path == 0 || dst == 0) {
-        SignalSema(g_SceMcSema);
+    if (MC_VALIDATE_NAMES && (path == 0 || *path == 0 || dst == 0)) {
+        MC_RELEASE();
         return -210;
     }
     g_McNameParam.port = port;
@@ -593,7 +642,7 @@ int sceMcRename(int port, int slot, const char *path, const char *dst)
     if (ret == 0) {
         g_SceMcCurrentCmd = 0x13;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -602,20 +651,19 @@ int sceMcUnformat(int port, int slot)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    g_McDescParam.slot = slot;
-    g_McDescParam.port = port;
+    mcSetFormatTarget(port, slot);
     ret = sceSifCallRpc(&g_McRpcClient, 0x11, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
         g_SceMcCurrentCmd = 0x11;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -624,15 +672,15 @@ int sceMcGetEntSpace(int port, int slot, const char *path)
 {
     int ret;
 
-    if (PollSema(g_SceMcSema) < 0) {
-        return -200;
+    if (MC_BUSY()) {
+        return MC_BUSY_RESULT;
     }
     if (g_McRpcClient.serve == 0) {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
         return -100;
     }
-    if (path == 0 || *path == 0) {
-        SignalSema(g_SceMcSema);
+    if (MC_VALIDATE_NAMES && (path == 0 || *path == 0)) {
+        MC_RELEASE();
         return -210;
     }
     g_McNameParam.port = port;
@@ -643,7 +691,7 @@ int sceMcGetEntSpace(int port, int slot, const char *path)
     if (ret == 0) {
         g_SceMcCurrentCmd = 0x12;
     } else {
-        SignalSema(g_SceMcSema);
+        MC_RELEASE();
     }
     return ret;
 }
@@ -652,6 +700,8 @@ void func_002E06A8_(s32 a, s32 b, s32 sema) __asm__("cdDelayThreadAlarm");
 void func_002E06A8_(s32 a, s32 b, s32 sema)
 {
     iSignalSema(sema);
+#ifndef FFX_TARGET_JP
     SYNC();
     EI();
+#endif
 }

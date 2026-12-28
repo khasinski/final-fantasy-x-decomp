@@ -9,6 +9,30 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 class LiteralSplitTest(unittest.TestCase):
+    def test_literal_names_start_at_the_compiler_block(self):
+        layout = json.loads((ROOT / "config/c_rodata.json").read_text())
+        for unit, item in layout.items():
+            pieces = item["piece"]
+            first = pieces[0] if isinstance(pieces, list) else pieces
+            self.assertEqual(first, f'piece_{item["address"]:08X}', unit)
+
+    def test_switch_tail_stays_in_compiler_table(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "asm/data").mkdir(parents=True)
+            (root / "config/funcs.txt").write_text("")
+            layout = ("jtbl jtbl_005697E0 game/chr/ch_113FF8 0x5697e0\n"
+                      "jtbl jtbl_005699D0 game/chr/ch_113FF8 0x5699d0\n")
+            (root / "config/rodata_layout.txt").write_text(layout)
+            blob = '.section .rodata, "a"\n'
+            for name in ("jtbl_005697E0", "D_005699AC", "jtbl_005699D0"):
+                blob += f"nonmatching {name}\ndlabel {name}\n.word 0\nenddlabel {name}\n"
+            (root / "asm/data/rodata.rodata.s").write_text(blob)
+            subprocess.run([sys.executable, str(ROOT / "tools/split_rodata.py")],
+                           cwd=root, check=True, capture_output=True)
+            self.assertEqual((root / "config/rodata_layout.txt").read_text(), layout)
+
     def test_literal_is_separate_from_neighboring_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

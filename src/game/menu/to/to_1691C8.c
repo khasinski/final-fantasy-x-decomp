@@ -609,7 +609,16 @@ void menu_list_step(void)
     if (g_SaMenuTaskGroup != 0) {
         g_SaMenuTaskGroup->enter.fn();
     }
+#ifdef FFX_MSG_US
+    if (TODebugGetPadPrintFlag()) {
+        extern s32 g_HddInstallStage;
+        extern s32 g_HddInstallResult;
+        TODapsSetPos(100, 160);
+        TODapsPrintf("hdd debug mode=%d (%d)\n", g_HddInstallStage, g_HddInstallResult);
+    }
+#elif !defined(FFX_MSG_EARLY)
     TODebugGetPadPrintFlag();
+#endif
     g_SaMenuPad = TOMenuGetControlPad();
     g_SaMenuPadTrg = TOMenuGetControlPadTrg();
     g_SaMenuPadRep = (TOMenuGetControlPadRep() & 0xFF0F) | (g_SaMenuPadTrg & 0xF0); /* TRIANGLE, CIRCLE, CROSS and SQUARE do not repeat */
@@ -1638,12 +1647,17 @@ void sa_menu_start(u32 mode)
     g_SaMenuMoveAllowed = 0;
     g_SaMenuRequest = 0;
     g_KernelPostRequestArg = 0;
+#ifndef FFX_MSG_EARLY
     if (MsGetSaveConfigEnglish() == 0) {
         _to_g_HddMenuEnterFunc.fileGroup = 0x30;
     } else {
         _to_g_HddMenuEnterFunc.fileGroup = 3;
     }
     g_CdSys.f10(_to_g_HddMenuEnterFunc.fileGroup);
+#else
+    /* The early build reads the CD callback before the preselected group. */
+    ((volatile SysVt *)&g_CdSys)->f10(((volatile SaMenuSetup *)&_to_g_HddMenuEnterFunc)->fileGroup);
+#endif
     size = g_CdSys.f14(_to_g_HddMenuEnterFunc.textureFile);
     g_SaMenuTexBuf = HelpMem_Get(0, size);
     g_CdSys.readFile(_to_g_HddMenuEnterFunc.textureFile, (void *)g_SaMenuTexBuf, 0, 0);

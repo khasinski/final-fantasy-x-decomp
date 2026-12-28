@@ -59,6 +59,8 @@ def load_main_elf():
                             depth -= 1
                         i += 1
                     bodies[fn] = t[m.end():i - 1]
+    for path in (ROOT / "src").rglob("*.S"):
+        inc_asm.update(re.findall(r"^\s*\.(?:globl|global)\s+(\w+)", path.read_text(), re.M))
     defined = {name for _, _, name in funcs if name not in inc_asm}
 
     def is_wrapper(fn):
@@ -108,7 +110,7 @@ def load_main_elf():
     for addr, size, name in funcs:
         u = unit_for(addr)
         sub = subsys_for(u)
-        if addr < 0x1008D8 or addr in DATA_ADDRS:
+        if addr in DATA_ADDRS:
             status = "data"
         elif name in defined and (name not in hand or not is_wrapper(name)):
             status = "c"
@@ -197,8 +199,8 @@ def build_svg():
     legend = [
         (C_MATCH, "Matched C"),
         (C_OPEN, "Open Decompilable"),
-        (C_POLICY, "Proven handwritten asm (INCLUDE_HASM)"),
-        (C_DATA, "Data / crt0"),
+        (C_POLICY, "Handwritten assembly"),
+        (C_DATA, "Data"),
     ]
     cx = leg_x
     for col, lbl in legend:
@@ -307,7 +309,7 @@ def build_svg():
     # Left card: Subsystem breakdown
     svg.append(f'<rect x="32" y="{y1}" width="{left_w}" height="{sec2_h}" rx="8" fill="{CARD}" stroke="{BORDER}"/>')
     svg.append(f'<text x="48" y="{y1+28}" class="h2">2. Main ELF Breakdown by Subsystem</text>')
-    svg.append(f'<text x="48" y="{y1+46}" class="small muted">Sorted by total code size. Percentage shown is C coverage excluding proven handwritten asm (INCLUDE_HASM).</text>')
+    svg.append(f'<text x="48" y="{y1+46}" class="small muted">Sorted by total code size. Percentage shown is C coverage excluding handwritten assembly.</text>')
 
     sorted_subs = sorted(subsys_stats.items(), key=lambda kv: sum(kv[1]), reverse=True)
     # Keep top 22 subsystems

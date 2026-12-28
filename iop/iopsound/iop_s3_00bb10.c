@@ -168,7 +168,13 @@ SebHdr *func_00BE50(SebHdr *src) {
         func_009834(D_01873C);
     }
 
+#if IOP_SOUND_VERSION <= 0x20d
+    if ((src->size & 3) != 0) {
+        src->size += 4 - (src->size & 3);
+    }
+#else
     src->size = (src->size + 3) & -4;
+#endif
     D_01873C = func_009948(src->size);
     if (D_01873C != NULL) {
         func_009360(src, D_01873C, src->size);

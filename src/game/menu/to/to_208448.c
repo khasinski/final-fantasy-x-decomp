@@ -20,7 +20,7 @@ void *TOGetChangeMacroTablePtr(void)
 void TOMesToSjis(u8 *src, u8 *dst)
 {
     int index;
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         while (*src != 0) {
             if (*src >= 0x30) {
                 index = (*src - 0x30) * 2;

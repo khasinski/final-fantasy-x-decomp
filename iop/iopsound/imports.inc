@@ -1,3 +1,7 @@
+#ifndef IOP_SOUND_VERSION
+#define IOP_SOUND_VERSION 0x214
+#endif
+
 IMPORT_LIBRARY(libsd, 1, 4)
 IMPORT_FUNCTION(libsd, 4)   /* sceSdInit */
 IMPORT_FUNCTION(libsd, 5)   /* sceSdSetParam */
@@ -17,7 +21,9 @@ IMPORT_FUNCTION(libsd, 24)  /* sceSdGetEffectAttr */
 IMPORT_FUNCTION(libsd, 25)  /* sceSdClearEffectWorkArea */
 IMPORT_FUNCTION(libsd, 26)  /* sceSdSetTransIntrHandler */
 IMPORT_FUNCTION(libsd, 27)  /* sceSdSetSpu2IntrHandler */
+#if IOP_SOUND_VERSION >= 0x212
 IMPORT_FUNCTION(libsd, 28)  /* sceSdGetTransIntrHandlerArgument */
+#endif
 END_IMPORT_LIBRARY()
 
 IMPORT_LIBRARY(cdvdman, 1, 1)
@@ -31,11 +37,15 @@ IMPORT_FUNCTION(cdvdman, 28)
 IMPORT_FUNCTION(cdvdman, 39)
 END_IMPORT_LIBRARY()
 
+#if IOP_SOUND_VERSION >= 0x212
 IMPORT_LIBRARY(sysmem, 1, 1)
+#if IOP_SOUND_VERSION >= 0x214
 IMPORT_FUNCTION(sysmem, 7)  /* QueryMaxFreeMemSize */
 IMPORT_FUNCTION(sysmem, 8)  /* QueryTotalFreeMemSize */
+#endif
 IMPORT_FUNCTION(sysmem, 14) /* Kprintf / printf */
 END_IMPORT_LIBRARY()
+#endif
 
 IMPORT_LIBRARY(intrman, 1, 2)
 IMPORT_FUNCTION(intrman, 6)
@@ -44,7 +54,11 @@ IMPORT_FUNCTION(intrman, 17) /* CpuSuspendIntr */
 IMPORT_FUNCTION(intrman, 18) /* CpuResumeIntr */
 END_IMPORT_LIBRARY()
 
+#if IOP_SOUND_VERSION == 0x136
+IMPORT_LIBRARY(ioman, 1, 3)
+#else
 IMPORT_LIBRARY(ioman, 1, 4)
+#endif
 IMPORT_FUNCTION(ioman, 4)   /* open */
 IMPORT_FUNCTION(ioman, 5)   /* close */
 IMPORT_FUNCTION(ioman, 6)   /* read */
@@ -52,7 +66,11 @@ IMPORT_FUNCTION(ioman, 7)   /* write */
 IMPORT_FUNCTION(ioman, 8)   /* lseek */
 END_IMPORT_LIBRARY()
 
+#if IOP_SOUND_VERSION == 0x136
+IMPORT_LIBRARY(loadcore, 1, 1)
+#else
 IMPORT_LIBRARY(loadcore, 1, 3)
+#endif
 IMPORT_FUNCTION(loadcore, 5) /* FlushIcache */
 END_IMPORT_LIBRARY()
 
@@ -71,7 +89,21 @@ IMPORT_FUNCTION(sifman, 7)  /* sceSifSetDma */
 IMPORT_FUNCTION(sifman, 8)  /* sceSifDmaStat */
 END_IMPORT_LIBRARY()
 
+#if IOP_SOUND_VERSION <= 0x212
+#if IOP_SOUND_VERSION == 0x136
+IMPORT_LIBRARY(stdio, 1, 2)
+#else
+IMPORT_LIBRARY(stdio, 1, 3)
+#endif
+IMPORT_FUNCTION(stdio, 4)   /* printf */
+END_IMPORT_LIBRARY()
+#endif
+
+#if IOP_SOUND_VERSION == 0x136
+IMPORT_LIBRARY(sysclib, 1, 1)
+#else
 IMPORT_LIBRARY(sysclib, 1, 3)
+#endif
 IMPORT_FUNCTION(sysclib, 19)
 IMPORT_FUNCTION(sysclib, 23)
 IMPORT_FUNCTION(sysclib, 27)
@@ -81,7 +113,9 @@ IMPORT_LIBRARY(thbase, 1, 1)
 IMPORT_FUNCTION(thbase, 4)  /* CreateThread */
 IMPORT_FUNCTION(thbase, 6)  /* StartThread */
 IMPORT_FUNCTION(thbase, 20) /* GetThreadId */
+#if IOP_SOUND_VERSION >= 0x214
 IMPORT_FUNCTION(thbase, 22) /* ReferThreadStatus */
+#endif
 IMPORT_FUNCTION(thbase, 24) /* SleepThread */
 IMPORT_FUNCTION(thbase, 33) /* DelayThread */
 IMPORT_FUNCTION(thbase, 34) /* GetSystemTime */

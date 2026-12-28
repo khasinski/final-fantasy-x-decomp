@@ -11,6 +11,12 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
+#if defined(FFX_TARGET_SEP28) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
+#include "ffx/op_pad.h"
+#include "ffx/globals.h"
+#define TK_HELP_DEBUG
+#endif
+
 extern void (*g_MenuHelpStartFunc)(int);
 extern void (*g_MenuHelpStepFunc)(void);
 
@@ -18,7 +24,11 @@ void TkMenuCtrlHelp(Task *task)
 {
     s32 *state = &task->control.step;
 
+#ifdef TK_HELP_DEBUG
+    u16 pad = TOMenuGetControlPad();
+#else
     TOMenuGetControlPad();
+#endif
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
     switch (task->control.step) {
@@ -27,7 +37,14 @@ void TkMenuCtrlHelp(Task *task)
     case 1:
         if (TOMenuGetFirstReadEndFlag() != 0) {
             if (g_TkMenuHelpParam == 0) {
-                g_MenuHelpStartFunc(1);
+#ifdef TK_HELP_DEBUG
+                if ((pad & OP_PAD_START) && g_FFXPcFlag) {
+                    g_MenuHelpStartFunc(0);
+                } else
+#endif
+                {
+                    g_MenuHelpStartFunc(1);
+                }
                 g_TkMenuHelpAppliedParam = 0;
             } else {
                 g_MenuHelpStartFunc(g_TkMenuHelpParam);
@@ -53,7 +70,9 @@ void TkMenuHelpDrawExt(void) {
     TkVU1SyncPath();
     g_MenuHelpDrawFunc();
     TkVU1SyncPath();
+#ifndef FFX_MSG_EARLY
     TODapsDraw();
+#endif
 }
 
 void HddMenuEnter(void)

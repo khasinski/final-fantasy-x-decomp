@@ -263,7 +263,11 @@ void Ch_MotionSetMoves(Chr *chr, s32 i, s32 v);
 s8 Ch_SetShadowMode(Chr *chr, int v);
 float Ch_SetWeight(Chr *chr, float v);
 s8 Ch_GetResHide(Chr *chr);
+#ifdef FFX_TARGET_OPM
+void Ch_SetResHide(Chr *chr, int v);
+#else
 void Ch_SetResHide(Chr *chr, s8 v);
+#endif
 float Ch_GetThickness(Chr *chr);
 float Ch_SetThickness(Chr *chr, float v);
 float Ch_GetThicknessBtlCam(Chr *chr);
@@ -495,7 +499,11 @@ s32 Ch_IdGetEncount(Chr *chr);
 s32 Ch_IdGetWater(Chr *chr);
 void Ch_IdSetDefPid(Chr *chr);
 s32 Ch_IdGetEffect(Chr *chr);
+#ifdef FFX_TARGET_OPM
+void Sg_IdSetEffectTableIndex(int v);
+#else
 void Sg_IdSetEffectTableIndex(s8 v);
+#endif
 void Sg_IdEventInitAll(void);
 s8 Sg_IdExistShade(void);
 s32 Sg_MapGetDirSelect(void);

@@ -5,6 +5,19 @@
 A C reconstruction of Final Fantasy X for PlayStation 2 (PAL, `SCES_504.90`).
 The code compiles to the same bytes as the original game.
 
+**Nine distinct resident EE executables match byte for byte across ten discs.**
+These cover PAL, Japan, both International editions, US retail, September 28,
+October 26, the OPM demo and the executable shared by the EU demo and beta.
+
+Across the eight distinct [non-PAL programs](docs/TARGETS.md), linking shared
+sources with release-specific variants accounts for 99.29% of EE `.text`.
+Reassembling 57 functions per program and checking alignment brings that
+to 100%. These builds use shared data and assembly from the verified PAL input.
+All six sound driver code sections match.
+The overlay check matches 99.29% of detected function bytes.
+Run `make targets` to see which releases are available locally.
+The progress figures below apply to PAL.
+
 **Status:** every function known to be compiled from C has matching C code. The work now is readability:
 naming things, recovering types and removing compiler workarounds.
 
@@ -15,7 +28,7 @@ naming things, recovering types and removing compiler workarounds.
 
 | Part | Matched | Coverage | Not in C |
 |---|---:|---:|---|
-| Main executable | 11,437 functions | 100% | 175 handwritten assembly functions (9,896 bytes) |
+| Main executable | 11,409 functions | 100% | 213 handwritten assembly functions (18,328 bytes) |
 | Battle-effect overlays (584) | 99,548 function instances | 100% | None |
 | Sound driver (`IOPSOUND.IRX`) | 422 functions | 100% | 67 SDK import stubs |
 | VU1 microcode | 1,788 instructions | 100% | Built from [`vu/*.vsm`](vu) |
@@ -30,9 +43,13 @@ The [code map](docs/codemap.svg) shows every part of the game as tiles. Open it 
 
 | Scope | Bytes matched in C | Known function bytes | C share |
 |---|---:|---:|---:|
-| Main executable | 2,061,032 | 2,070,928 | 99.52% |
+| Main executable | 2,054,844 | 2,073,172 | 99.12% |
 | Overlays, counting every copy | 17,342,680 | 17,342,680 | 100% |
-| Combined | 19,403,712 | 19,413,608 | 99.95% |
+| Combined | 19,397,524 | 19,415,852 | 99.91% |
+
+The main executable includes six C functions and four assembly entries at the start of `.text`.
+The assembly count includes 34 routines (8,240 bytes) with portable C alternatives.
+The PS2 build selects their assembly implementations.
 
 Many overlays share code. Counted once each, the overlays have 4,219 distinct function bodies, an estimated
 1,576,788 bytes ([report](docs/overlay-progress.json)).

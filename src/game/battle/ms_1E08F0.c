@@ -12,6 +12,23 @@
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_menu_ext.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsWeaponDisposeFmt[];
+extern char g_MsWeaponExchangeFmt[];
+extern char g_MsMemCheckSumFmt[];
+extern char g_MsEffectSignalFmt[];
+extern char g_MsRegMotionSetupFmt[];
+extern char g_MsRegMotionReadFmt[];
+extern char g_MsRegMotionDisposeFmt[];
+extern char g_MsMotBinHeaderFmt[];
+extern char g_MsMotBinEntryFmt[];
+extern char g_MsMotBinFrameFmt[];
+extern char g_MsMotBinIndent[];
+extern char g_MsMotBinValueFmt[];
+extern char g_MsMotBinRemoveSep[];
+extern char g_MsMotBinNewline[];
+#endif
+
 void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
     BtlChr *q;
     Chr *chr;
@@ -20,6 +37,9 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
         return;
     }
     chr = p->chr;
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsWeaponDisposeFmt, chr, p->modelId, p->motionGroupId, p->systemMotionType, p->ownsResources, flags);
+#endif
     if (chr != 0) {
         if (flags & 8) {
             Ch_ModelPurgePacket(chr, 1);
@@ -30,6 +50,17 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
             p->chr = 0;
         }
     }
+#ifdef FFX_BTL_EARLY
+    if (p->modelId != 0 && (flags & 2)) {
+        ChN_DataDispose(p->modelId, 0);
+        p->modelId = 0;
+    }
+    if (p->motionGroupId != 0 && (flags & 4)) {
+        ChN_DisposeSystemMGRP(p->motionGroupId, p->systemMotionType);
+        p->motionGroupId = 0;
+        p->motionReady = 0;
+    }
+#else
     if (p->motionGroupId != 0 && (flags & 4) && p->noDispose == 0) {
         ChN_DisposeSystemMGRP(p->motionGroupId, p->systemMotionType);
         p->motionGroupId = 0;
@@ -39,6 +70,7 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
         ChN_DataDispose(p->modelId, 0);
         p->modelId = 0;
     }
+#endif
     q = MsGetWeaponSpecial(kind, i);
     if (q != 0) {
         MsBtlChrInfoFree(q);
@@ -69,12 +101,14 @@ void MsWeaponRead(int id, int slot, int item) {
     item &= 0xFFF;
     if (c->effectState == 9) {
         u8 *wp = c->params.equipmentIds;
+        int old_item;
         int old_mdl;
         int new_mdl;
         BtlChr *w;
 
         wp += slot;
-        old_mdl = MsGetSaveWeaponModel(*wp);
+        old_item = *wp;
+        old_mdl = MsGetSaveWeaponModel(old_item);
         new_mdl = MsGetSaveWeaponModel(item);
 
         MsEquipSaveWeapon(id, slot, item);
@@ -83,8 +117,11 @@ void MsWeaponRead(int id, int slot, int item) {
         c->effectOverlay = 0;
         c->effectState = 10;
         MsSetSaveParam(id);
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsWeaponExchangeFmt, old_item, old_mdl, item, new_mdl, w->id, w->chr, w->modelId);
+#endif
         if (old_mdl != new_mdl) {
-            *((s8 *)c + 0xABD) = 1;
+            c->readPending = 1;
             MsWeaponDispose(id, slot, 7, w);
             if (slot == 0) {
                 MsEffectWeaponFree(id);
@@ -100,7 +137,7 @@ void MsWeaponRead(int id, int slot, int item) {
                 MsBtlReadCueRegist(3, id, id, 0, 9);
             }
         } else {
-            *((s8 *)c + 0xABD) = 0;
+            c->readPending = 0;
             MsWeaponFadeIn(id, slot, 8);
         }
     }
@@ -206,13 +243,25 @@ void MsMemCheckRegist(void *handle, int size) {
 }
 
 void MsMemCheckSum(int n) {
-    int sz = n - g_BtlMemCheck - 0x10;
-    if (sz > 0) {
-        g_BtlMemCheckBuf = (sptr)user_malloc(sz / 64 * 64, 5, g_MsMemReserveLabel, -1);
-    }
+    int sz;
+#ifdef FFX_TARGET_JP
     if (n < g_BtlMemCheck) {
         MsBattleError(g_MsMemOverErrMsg);
     }
+#endif
+    sz = n - g_BtlMemCheck - 0x10;
+    if (sz > 0) {
+        sz = sz / 64 * 64;
+        g_BtlMemCheckBuf = (sptr)user_malloc(sz, 5, g_MsMemReserveLabel, -1);
+    }
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsMemCheckSumFmt, g_BtlMemCheck, n, sz);
+#endif
+#ifndef FFX_TARGET_JP
+    if (n < g_BtlMemCheck) {
+        MsBattleError(g_MsMemOverErrMsg);
+    }
+#endif
 }
 
 void MsMemCheckFree(void) {
@@ -237,6 +286,11 @@ int MsEffectSignal(int id, int a, int b) {
             ch = c->ownerId;
             c = MsGetChr(ch);
         }
+#ifdef FFX_TARGET_SEP28
+        if (g_BtlDebugTrace != 0) {
+            printf(g_MsEffectSignalFmt, ch, a, b, c->commandType);
+        }
+#endif
         c->motionSignals |= 1 << a;
         switch (a) {
         case 3:
@@ -304,7 +358,11 @@ void MsEffectSignalDamage(int id, BtlChr *c, int a) {
             if ((fl & 7) != 0 && c->hitEffectOn != 0) {
                 s = c->effectHitCount;
                 if (s != 0) {
+#ifdef FFX_BTL_LEGACY
+                    if (r == 6) {
+#else
                     if (fl & 0x100) {
+#endif
                         MsEtCriticalEffect(id, 0);
                     }
                     MsSetChrEffect8(id, 0, s, 1);
@@ -435,6 +493,9 @@ int MsMessageCueRegist(int op, int arg0, int arg1, int skipBelow, int duration) 
 }
 
 int MsMessageCueProcess(void) {
+#ifdef FFX_TARGET_JP
+    int t;
+#endif
     if (btl.messages.remaining != 0) {
         btl.messages.remaining--;
     }
@@ -450,9 +511,11 @@ int MsMessageCueProcess(void) {
             case BTL_MSG_STOLEN_ITEM:
                 r = TOBtlDrawGetItemMessageWindow(c->arg0, c->arg1);
                 break;
+#ifndef FFX_BTL_EARLY
             case BTL_MSG_STOLEN_GIL:
                 r = TOBtlDrawGetMoneyMessageWindow(c->arg0);
                 break;
+#endif
             case BTL_MSG_CAPTURE:
                 r = TOBtlDrawCaptureMonsterMessageWindow(c->arg0, c->arg1);
                 break;
@@ -480,7 +543,11 @@ int MsMessageCueProcess(void) {
             if (r < 0) {
                 done = 1;
             } else {
+#ifdef FFX_TARGET_JP
+                t = g->messages.remaining;
+#else
                 int t = g->messages.remaining;
+#endif
                 if (((g->padButtons & 0x20) && !(g->previousPadButtons & 0x20) && t < g->messages.skipBelow) || t == 0) {
                     done = 1;
                 }
@@ -502,10 +569,17 @@ int MsMessageCueProcess(void) {
     return btl.messages.count;
 }
 
+#ifndef FFX_TARGET_JP
 int MsSystemMessageOpen(int a) {
     BattleTextOffset *p = btl.sceneBanks[0].messages;
+#ifndef FFX_BTL_LEGACY
     btl.lastMessage = a;
+#endif
+#ifdef FFX_BTL_EARLY
+    if (p != 0) {
+#else
     if (p != 0 && MsGetBattleMessageFlag() != 0) {
+#endif
         TODrawAMES_CENTERMES(7, (u8 *)p + p[a * 2 + MsGetSaveConfigHiragana()].offset);
     }
     return 0;
@@ -524,6 +598,7 @@ int MsSystemMessageCheck(void) {
     }
     return r;
 }
+#endif
 
 int MsGetMonsterCapture(int i)
 {
@@ -583,6 +658,9 @@ int MsMonsterCapture(int a, int id) {
 void MsRegMotionReadDone(CdReadRequest *req) {
     g_BtlRegMotionFlag = 1;
     Ch_RegMotionSetup(g_BtlRegMotion);
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsRegMotionSetupFmt);
+#endif
 }
 
 void MsRegMotionInit(void) {
@@ -593,6 +671,9 @@ void MsRegMotionInit(void) {
 int MsRegMotionRead(int a) {
     int size;
 
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsRegMotionReadFmt, a, ChN_SystemMgrpLoaded());
+#endif
     if (ChN_SystemMgrpLoaded()) {
         btl.regMotionFlag = 1;
     } else if (Ch_RegMotionGetExistMem() == 0) {
@@ -609,6 +690,9 @@ int MsRegMotionRead(int a) {
 
 void MsRegMotionDispose(void) {
     g_BtlRegMotionFlag = 0;
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsRegMotionDisposeFmt, g_BtlRegMotion, ChN_SystemMgrpLoaded());
+#endif
     if (g_BtlRegMotion != 0) {
         if (ChN_SystemMgrpLoaded() != 0) {
             g_BtlRegMotion = 0;
@@ -629,14 +713,67 @@ W5OffTbl *MsSetMotBinAddress(BtlChr *c, int idx)
     return (W5OffTbl *)t;
 }
 
-void func_001E1C68(void) {
-}
-
 /* Motion table of a character: sorted entries, each with the offset of a list of offsets to records. */
 typedef struct MotBinEntry {
     u16 id;
     u16 offset;
 } MotBinEntry;
+
+/* Dump the motion table. JP retains the traversal without the print calls. */
+void func_001E1C68(BtlChr *chr, int id) {
+#if defined(FFX_TARGET_JP) || defined(FFX_TARGET_SEP28)
+    int count;
+    u8 *base;
+    int i;
+    u16 *p;
+    MotBinEntry *entry;
+
+    p = chr->motionBinEntry;
+    if (p != 0) {
+        base = (u8 *)p;
+        count = *p++;
+        entry = (MotBinEntry *)p;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsMotBinHeaderFmt, chr->id, count, id);
+#endif
+        for (i = 0; i < count; i++, entry++) {
+            u8 *frames;
+            int n, j;
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsMotBinEntryFmt, i, count, (u8)entry->id, entry->offset);
+#endif
+            frames = base + entry->offset;
+            p = (u16 *)frames;
+            n = *p++;
+            for (j = 0; j < n; j++, p++) {
+                u8 *rec = frames + *p;
+                u16 *values = (u16 *)(rec + 4);
+                int k;
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsMotBinFrameFmt, j, n, rec[0], rec[1], rec[2], *p);
+                printf(g_MsMotBinIndent);
+#endif
+                for (k = 0; k < rec[1]; k++) {
+#ifdef FFX_TARGET_SEP28
+                    printf(g_MsMotBinValueFmt, (u8)*values++);
+#endif
+                }
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsMotBinRemoveSep);
+#endif
+                for (k = 0; k < rec[2]; k++) {
+#ifdef FFX_TARGET_SEP28
+                    printf(g_MsMotBinValueFmt, (u8)*values++);
+#endif
+                }
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsMotBinNewline);
+#endif
+            }
+        }
+    }
+#endif
+}
 
 int MsMotBinFrame(int arg0, BtlChr *chr, int key, int val)
 {
@@ -728,10 +865,12 @@ int MsVoiceStart(void)
             return -1;
         }
         SndStartStream();
+#ifndef FFX_TARGET_JP
         if (btl.pendingSystemMessage >= 0) {
             MsSystemMessageOpen(btl.pendingSystemMessage);
             btl.pendingSystemMessage = -1;
         }
+#endif
     }
     return 0;
 }
@@ -743,10 +882,14 @@ int MsVoiceStop(void)
 }
 
 int MsVoiceStatus(void) {
+#ifdef FFX_TARGET_JP
+    return SndGetStreamState();
+#else
     if (SndGetStreamState() != 0) {
         return 1;
     }
     return MsSystemMessageCheck() != 0;
+#endif
 }
 
 int MsSetVoiceWait(int v)
@@ -754,7 +897,9 @@ int MsSetVoiceWait(int v)
     return g_BtlVoiceStreamId = v;
 }
 
+#ifndef FFX_TARGET_JP
 int MsSetVoiceId(int v)
 {
     return g_MsVoiceSystemMessage = v;
 }
+#endif

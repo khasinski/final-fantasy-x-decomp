@@ -27,7 +27,7 @@ struct Track {
     s32 unk0c8;         /* 0x0c8 */
     u8 pad0cc[0x3c];    /* 0x0cc */
     s32 unk108;         /* 0x108 */
-    u8 pad10c[0x29];    /* 0x10c */
+    u8 pad10c[IOP_TRACK_TAIL(0x29)];    /* 0x10c */
     u8 unk135;          /* 0x135 */
     u8 unk136;          /* 0x136 */
 };

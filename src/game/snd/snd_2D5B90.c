@@ -7,7 +7,13 @@
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
+#include "ffx/snd_trace.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_SndTypeFmt[], g_SndMusicQueueFmt[], g_SndSepQueueFmt[], g_SndProjectBaseFmt[];
+#endif
+
+#ifndef FFX_TARGET_JP
 s32 SndGetStreamDVDSectorCount(void) {
     return g_SndStreamDVDSectorCount;
 }
@@ -30,6 +36,7 @@ s32 SndCalcVoiceWait(void)
     v = v * 4.9699993f;
     return (s32)v;
 }
+#endif
 
 char *SndGetStreamFileNameTimed(void) {
     if (g_SndStreamFileNameTimer > 0) {
@@ -110,6 +117,7 @@ s32 SndSqsSePlayStatus(int v) {
     return SqsSePlayStatus(v);
 }
 
+#ifndef FFX_TARGET_JP
 s32 SndGetDataSendingFlag(void) {
     return g_SndDataSendingFlag;
 }
@@ -117,6 +125,7 @@ s32 SndGetDataSendingFlag(void) {
 s32 SndGetStandbyBusy(void) {
     return g_SndStandbyBusy;
 }
+#endif
 
 s32 SndSyncStandby(s32 wait) {
     s32 v;
@@ -133,7 +142,18 @@ s32 SndSyncStandby(s32 wait) {
     return v;
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_SndStatusFmt[], g_SndSyncStandbyFmt[], g_SndReadShoutFmt[], g_SndReadVagFmt[];
+extern char g_SndReadVoiceFmt[], g_SndSendingFmt[];
+#endif
+
 void func_002D5F18(void) {
+    SND_TRACE(g_SndStatusFmt, g_SndStandbyBusy);
+    SND_TRACE(g_SndSyncStandbyFmt, SndSyncStandby(0));
+    SND_TRACE(g_SndReadShoutFmt, g_SndShoutStreamBusy);
+    SND_TRACE(g_SndReadVagFmt, g_SndVagStreamBusy);
+    SND_TRACE(g_SndReadVoiceFmt, g_SndStreamBusyFlags);
+    SND_TRACE(g_SndSendingFmt, g_SndDataSendingFlag);
 }
 
 s32 SndSqsVagStreamingPlayState(void) {
@@ -159,6 +179,7 @@ u8 SndGetSoundMode(void) {
 
 void SndSetSoundType(s32 mode) {
     mode = (mode < 0) ? 0 : (mode < 2 ? mode : 1);
+    SND_TRACE(g_SndTypeFmt, mode);
     g_SndSoundType = mode;
 }
 
@@ -166,8 +187,12 @@ u8 SndGetSoundType(void) {
     return g_SndSoundType;
 }
 
-void SndClearMusicMute(int unused) {
+void SndClearMusicMute(int mute) {
+#ifdef FFX_TARGET_SEP28
+    g_SndMusicMute = mute;
+#else
     g_SndMusicMute = 0;
+#endif
 }
 
 void SndClearMusicClearQue(void) {
@@ -183,9 +208,15 @@ void SndClearMusicClearQue(void) {
 void SndPushMusicClearQue(s32 music, s32 frames) {
     SndClearQueEntry *e = &g_SndClearQueue[g_SndClearQueueCount];
 
+#ifndef FFX_TARGET_SEP28
     g_SndClearQueueCount++;
+#endif
     e->music = music;
     e->frames = frames + 2;
+#ifdef FFX_TARGET_SEP28
+    printf(g_SndMusicQueueFmt, g_SndClearQueueCount, music, frames);
+    g_SndClearQueueCount++;
+#endif
 }
 
 void SndPushSepClearQue(int sep, int frames)
@@ -195,6 +226,7 @@ void SndPushSepClearQue(int sep, int frames)
     g_SndClearQueue[index].music = -1;
     g_SndClearQueue[index].sep = sep;
     g_SndClearQueue[index].frames = frames + 2;
+    SND_TRACE(g_SndSepQueueFmt, index, sep, frames);
     g_SndClearQueueCount++;
 }
 
@@ -307,12 +339,15 @@ void SndEventSetPcToActorFoot(s32 i, s32 v) {
 }
 
 s32 SsSetProjectBase(const char *a) {
+    SND_TRACE(g_SndProjectBaseFmt, a);
     return SqsSetProjectBase(a);
 }
 
+#ifndef FFX_TARGET_JP
 void SndSetCycleMode(int a) {
     SqsSetCycleMode(a);
 }
+#endif
 
 extern char g_SndProjectBasePath[];
 extern int g_SndIopErrorMask;
@@ -325,9 +360,13 @@ s32 SsInitIopSound(int unused)
     SndClearMusicMute(0);
     SndSetSoundMode(0);
     SndSetSoundType(1);
+#ifndef FFX_TARGET_JP
     g_SndStreamDVDSectorCount = 0;
+#endif
     SsSetProjectBase(g_SndProjectBasePath);
+#ifndef FFX_TARGET_JP
     SqsSetCycleMode(0);
+#endif
     g_SndHddEioHandledFlag = 0;
     g_SndStreamFileName[0] = 0;
     g_SndCurStreamFileName[0] = 0;

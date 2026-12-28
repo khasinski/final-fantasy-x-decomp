@@ -4,7 +4,9 @@ typedef struct {
     s32 unk00;
     u8 pad04[0x122];
     s16 unk126;
+#if IOP_SOUND_VERSION != 0x136
     s16 unk128;
+#endif
     s16 unk12A;
     u8 pad12C[4];
     s8 unk130;

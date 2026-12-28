@@ -57,7 +57,7 @@ typedef struct {
 } Entry126228;
 
 typedef struct {
-    u8 pad[0xA4];
+    u8 pad[offsetof(EvGameState, subA4)];
     Entry126228 e[32];
 } CtrlWork126228;
 

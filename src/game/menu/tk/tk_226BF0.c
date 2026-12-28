@@ -128,6 +128,7 @@ void TkMn2GetCommonPlate(void *plate_, const void *rectName, const void *color0N
     plate->shapeRight = shapeRight;
 }
 
+#ifndef FFX_MSG_EARLY
 void TkMn2GetCommonPlateCustom(int bank, FlagRec *plate, const void *rectName, const void *color0Name, const void *color1Name, int shapeLeft, int shapeRight) {
     TkMn2SeqGetRectCustom(bank, rectName, plate->rect);
     plate->color0 = TkMn2SeqGetColorCustom(bank, color0Name);
@@ -135,6 +136,7 @@ void TkMn2GetCommonPlateCustom(int bank, FlagRec *plate, const void *rectName, c
     plate->shapeLeft = shapeLeft;
     plate->shapeRight = shapeRight;
 }
+#endif
 
 void TkMn2SeqGetRect(const void *name, void *rect_) {
     s16 *rect = rect_;
@@ -142,7 +144,9 @@ void TkMn2SeqGetRect(const void *name, void *rect_) {
     TOSeqGetRect(1, name, rect, rect + 1, rect + 2, rect + 3);
 }
 
+#ifndef FFX_MSG_EARLY
 void TkMn2SeqGetRectCustom(int bank, const void *name, s16 *rect) { TOSeqGetRect(bank, name, rect, rect + 1, rect + 2, rect + 3); }
+#endif
 
 int TkMn2SeqGetColor(const void *name) {
     int color;
@@ -151,12 +155,14 @@ int TkMn2SeqGetColor(const void *name) {
     return color;
 }
 
+#ifndef FFX_MSG_EARLY
 int TkMn2SeqGetColorCustom(int bank, const void *name) {
     int color;
 
     TOSeqGetColor(bank, name, &color);
     return color;
 }
+#endif
 
 int TkMn2SeqGetNum(const void *name) {
     s16 value;
@@ -165,12 +171,14 @@ int TkMn2SeqGetNum(const void *name) {
     return value;
 }
 
+#ifndef FFX_MSG_EARLY
 s16 TkMn2SeqGetNumCustom(int bank, const void *name) {
     s16 value;
 
     TOSeqGetNum(bank, name, &value);
     return value;
 }
+#endif
 
 void TkMn2SeqGetPos(const void *name, void *pos_) {
     s16 *pos = pos_;
@@ -178,7 +186,9 @@ void TkMn2SeqGetPos(const void *name, void *pos_) {
     TOSeqGetPoint(1, name, pos, pos + 1);
 }
 
+#ifndef FFX_MSG_EARLY
 void TkMn2SeqGetPosCustom(int bank, const void *name, s16 *pos) { TOSeqGetPoint(bank, name, pos, pos + 1); }
+#endif
 
 void TkMn2SeqStartScene(const void *name) { TOSeqStartScene(1, name); }
 

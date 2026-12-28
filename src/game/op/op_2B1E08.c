@@ -4,6 +4,7 @@
  * (sg_11A538.c) and the Sphere Grid, sends these lists to the GS and runs the ppp callback list between them. Other
  * modules can register callbacks for four points of this pass; a counter can limit how many frames they run. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/gs_regs.h"
 #include "ffx/gs_psm.h"
 #include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG, SCE_GS_SET_* */
@@ -439,6 +440,7 @@ void op_texflush(void)
     op_spr_free(0x100);
 }
 
+#ifndef FFX_TARGET_INTL
 /* Sends the ordering tables of a frame: the main one, then the packets that belong after the ppp callbacks, then, if ordered by
  * op_wot_triger, the chain from g_OpWotBucket on once more, and the last buckets. The callbacks run between them. */
 void op_ot_draw(void) {
@@ -475,6 +477,7 @@ void op_ot_draw(void) {
     op_func_final_run();
     g_OpOtDrawTime[0] = EE_T0_COUNT - startTime;
 }
+#endif
 
 /* Link a bucket into the doubly linked chain: next is the following bucket, last points to the bucket itself (empty). */
 #define OP_BUCKET_LINK(bucket, following) \
@@ -495,6 +498,13 @@ static inline void op_tag_set(u_long128 *tag, u_long128 value)
     OP_TAG_STORE(tag, value);
 }
 
+/* The JP build finishes each chain update before the return instruction. */
+#ifdef FFX_TARGET_JP
+#define OP_CHAIN_COMMIT() __asm__ volatile("" : : : "memory")
+#else
+#define OP_CHAIN_COMMIT() ((void)0)
+#endif
+
 /* Every bucket starts as a DMA NEXT tag to the following one; END tags close the three tables. */
 void op_ot_chain_init(void)
 {
@@ -508,6 +518,7 @@ void op_ot_chain_init(void)
     op_tag_set(&g_OpModelOrderingTableEndTag, DMA_TAG_END(0));
     op_tag_set(&g_OpWotChainEndTag, DMA_TAG_END(0));
     op_tag_set(&g_OpOtBucketLastEndTag, DMA_TAG_END(0));
+    OP_CHAIN_COMMIT();
 }
 
 void op_wot_chain_init(void) {
@@ -519,6 +530,7 @@ void op_wot_chain_init(void) {
         OP_BUCKET_LINK(bucket, bucket + 1);
     }
     g_OpWotChainEndTag = DMA_TAG_END(0);
+    OP_CHAIN_COMMIT();
 }
 
 static inline int init_ordered_packet(OpChain10 *pkt, int qwc, int prio)
@@ -538,64 +550,34 @@ static inline int init_ordered_packet(OpChain10 *pkt, int qwc, int prio)
     return p;
 }
 
-/* OpChain10 with a typed next: the order of the two stores in OP_BUCKET_APPEND depends on it. */
-typedef struct OpBucket10 {
-    u32 tag;
-    struct OpBucket10 *next;
-    struct OpBucket10 *last;
-    u32 pad;
-} OpBucket10;
-
-/* Makes a packet the newest one of its bucket. */
-#define OP_BUCKET_APPEND(bucket, packet) \
-    do { \
-        (packet)->next = (bucket) + 1; \
-        (bucket)->last = (packet); \
-    } while (0)
-
-static inline void link_ordered_packet(OpChain10 *pkt_, int priority, OpChain10 *table, int limit)
-{
-    /* DEBT(REG): Scale the bucket index in v1. */
-    register int p __asm__("$3") = priority;
-    /* DEBT(REG): Form the bucket address in v0. */
-    register OpBucket10 *head __asm__("$2");
-    OpBucket10 *last;
-    OpBucket10 *pkt = (OpBucket10 *)pkt_;
-
-    if (p >= limit) {
-        p = limit - 1;
-    }
-    head = (OpBucket10 *)table;
-    p *= sizeof(OpBucket10);
-    head = (OpBucket10 *)((u8 *)head + p);
-
-    last = head->last;
-    last->next = pkt;
-    OP_BUCKET_APPEND(head, pkt);
-}
+#include "op_bucket.h"
 
 void op_packet_add_wot(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
     link_ordered_packet(pkt, priority, g_OpWotBucket, 0x10);
+    OP_CHAIN_COMMIT();
 }
 
 void op_packet_add_ot_after_ppp(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
     link_ordered_packet(pkt, priority, g_OpOtBucketAfterPpp, 0xF);
+    OP_CHAIN_COMMIT();
 }
 
 void op_packet_add_ot_model(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
     link_ordered_packet(pkt, priority, g_OpModelOrderingTable, 0x1000);
+    OP_CHAIN_COMMIT();
 }
 
 void op_packet_add_ot_main(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
     link_ordered_packet(pkt, priority, g_OpOtBucketMain, 0x103C);
+    OP_CHAIN_COMMIT();
 }
 
 extern char g_OpOtChainCodeErrMsg[];
@@ -609,18 +591,27 @@ void op_ot_chain_check(void)
     OpChain10 *previous = 0;
 
     do {
+#ifdef FFX_TARGET_JP
+        /* DEBT(REG): keep the tag bits in v1 across the chain validation. */
+        register u32 tag EE_ONLY(__asm__("$3")) = packet->tag & DMA_TAG_END(0);
+#else
         u32 tag = packet->tag & DMA_TAG_END(0);
+#endif
 
         if (tag == DMA_TAG_END(0)) {
             return;
         }
         if (tag != DMA_TAG_NEXT(0)) {
-            DebugPrintf(g_OpOtChainCodeErrMsg);
-            DebugPrintf(g_OpOtChainOldAddrFmt, previous);
-            DebugPrintf(g_OpOtChainNowAddrFmt, packet);
+            OpDebugPrintf(g_OpOtChainCodeErrMsg);
+            OpDebugPrintf(g_OpOtChainOldAddrFmt, previous);
+            OpDebugPrintf(g_OpOtChainNowAddrFmt, packet);
             *(OpChain10 **)0x70003F80 = previous; /* for the crash dump */
             *(OpChain10 **)0x70003F90 = packet;
+#ifdef FFX_TARGET_JP
+            *(volatile s32 *)0 = 0;
+#else
             MIPS_CRASH();
+#endif
         }
         previous = packet;
         packet = (OpChain10 *)packet->next;

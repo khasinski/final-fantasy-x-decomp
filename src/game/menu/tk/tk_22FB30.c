@@ -800,6 +800,13 @@ void MenuLimit_Open(Task *task, int startArg)
                 break;
             }
         }
+#ifdef FFX_TARGET_JP
+        if (g_TkMenuLimitCursors[player] >= 8) {
+            g_TkMenuLimitScrolls[player] = (g_TkMenuLimitCursors[player] - 8) / 2;
+        } else {
+            g_TkMenuLimitScrolls[player] = 0;
+        }
+#else
         g_TkMenuLimitScrolls[player] = 0;
         if (g_TkMenuLimitCursors[player] >= 7) {
             int row = g_TkMenuLimitCursors[player] / 2;
@@ -815,6 +822,7 @@ void MenuLimit_Open(Task *task, int startArg)
         } else {
             g_TkMenuLimitScrolls[player] = 0;
         }
+#endif
     }
     TkMenuSetCurrentPlayerPos(currentPos);
     TkMn2RefreshList(TK_LIST_COMMAND);

@@ -18,6 +18,13 @@ make build
 
 The build compares the main executable with the original (including VU1 microcode
 assembled from `vu/*.vsm` via `tools/vu1asm.py`).
+The stripped ELF and its verification report are in `build/targets/pal/`.
+With the PAL inputs in place, [extract the other releases](TARGETS.md#running-a-check)
+and run `make build TARGET=usa`, `make build TARGET=oct26`,
+`make build TARGET=jp-intl` or `make build TARGET=intl` to rebuild another
+complete resident executable. These builds use the local PAL split for
+assembly and the original PAL ELF for shared data.
+Other targets check only the linked ranges registered for that release.
 For overlays, see the [overlay guide](../overlays/README.md).
 
 ## IOP (`IOPSOUND.IRX`)

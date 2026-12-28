@@ -136,17 +136,21 @@ void TkClearControlerHist(int a, int b, int c)
     sample->held = 0;
     sample->trig = 0;
     sample->rept = 0;
+#ifndef FFX_TARGET_JP
     sample->rept2 = 0;
+#endif
 }
 
 u16 TkGetControlerReptHist(s32 a, s32 b, s32 c) {
     return Pad_GetFrame(a, b, c)->rept;
 }
 
+#ifndef FFX_TARGET_JP
 u16 TkGetControlerRept2Hist(s32 a, s32 b, s32 c) {
     return Pad_GetFrame(a, b, c)->rept2;
 }
 
+#endif
 u16 TkGetControlerTrigHist(s32 a, s32 b, s32 c) {
     return Pad_GetFrame(a, b, c)->trig;
 }
@@ -199,7 +203,9 @@ void Pad_ResetWork(TkControlerHist *e) {
     e->trig = 0;
     e->trigR = 0;
     e->rept = 0;
+#ifndef FFX_TARGET_JP
     e->rept2 = 0;
+#endif
     Pad_ResetAnalogAt0C(e);
 }
 
@@ -223,6 +229,15 @@ void op_slot_bytes_reset(TkControler *p) {
 
 void Pad_ResetSlots(TkControler *p) {
     TkControlerHist *e = p->ring;
+#ifdef FFX_TARGET_JP
+    TkControlerHist *end = e + 4;
+
+    do {
+        Pad_ResetWork(e);
+        e->buttons = 0;
+        e++;
+    } while ((sptr)e < (sptr)end);
+#else
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -231,12 +246,17 @@ void Pad_ResetSlots(TkControler *p) {
         e->buttonsStick = 0;
         e++;
     }
+#endif
 }
 
 /* button masks scanned by Pad_RepeatButtons */
 extern u16 g_PadRepeatMasks[4];
 
+#ifdef FFX_TARGET_JP
+void Pad_RepeatButtons(TkControler *p, TkControlerHist *entry, u16 now, u16 old)
+#else
 u16 Pad_RepeatButtons(TkControler *p, TkControlerHist *entry, u16 now, u16 old, s32 kind)
+#endif
 {
     u16 ret = 0;
     s32 i;
@@ -247,7 +267,11 @@ u16 Pad_RepeatButtons(TkControler *p, TkControlerHist *entry, u16 now, u16 old, 
         s32 b = now & mask;
         s32 rel = o & (o ^ b);
         s32 hit = 0;
+#ifdef FFX_TARGET_JP
+        s32 cnt = p->repCnt[i];
+#else
         s32 cnt = p->repCnt[kind][i];
+#endif
         long all; /* wider than 32 bits: retail keeps the `andi 0xffff` when it goes into ret, with an int the compiler drops it */
 
         if (b != 0) {
@@ -265,9 +289,17 @@ u16 Pad_RepeatButtons(TkControler *p, TkControlerHist *entry, u16 now, u16 old, 
         }
         all = hit | ret;
         ret = all;
+#ifdef FFX_TARGET_JP
+        p->repCnt[i] = cnt;
+#else
         p->repCnt[kind][i] = cnt;
+#endif
     }
+#ifdef FFX_TARGET_JP
+    entry->rept = ret;
+#else
     return ret;
+#endif
 }
 
 void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)
@@ -339,6 +371,7 @@ void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)
             p->analog[13] = 0xBF;
         }
     }
+#ifndef FFX_TARGET_JP
     if (p->analog[2] < 0x20) {
         p->buttonsStick = (p->buttonsStick | 0x8000) & 0xDFFF;
     } else if (p->analog[2] >= 0xE1) {
@@ -349,6 +382,7 @@ void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)
     } else if (p->analog[3] < 0x20) {
         p->buttonsStick = (p->buttonsStick | 0x1000) & 0xBFFF;
     }
+#endif
 }
 
 static inline TkControlerHist *_tk_pad_ring(TkControler *p, u8 idx)
@@ -363,7 +397,9 @@ void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf)
     TkControlerHist *prev;
     TkControlerHist *cur;
     u16 b0;
+#ifndef FFX_TARGET_JP
     u16 b1;
+#endif
     u8 st0;
     u8 st1;
 
@@ -371,7 +407,9 @@ void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf)
     st1 = p->result;
     b0 = p->buttons;
     p->head = (old_head + 1) & 3;
+#ifndef FFX_TARGET_JP
     b1 = p->buttonsStick;
+#endif
     prev = _tk_pad_ring(p, old_head);
     cur = _tk_pad_ring(p, p->head);
     cur->id = st0;
@@ -382,20 +420,30 @@ void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf)
     case 1:
         {
             u16 p_w2;
+#ifndef FFX_TARGET_JP
             u16 p_w1E;
+#endif
             s32 i;
             cur->buttons = b0;
             cur->held = b0;
+#ifndef FFX_TARGET_JP
             cur->buttonsStick = b1;
+#endif
             p_w2 = prev->buttons;
+#ifndef FFX_TARGET_JP
             p_w1E = prev->buttonsStick;
+#endif
             cur->trig = b0 & (p_w2 ^ b0);
             cur->trigR = p_w2 & (p_w2 ^ b0);
             for (i = 0; i < 16; i++) {
                 cur->analog[i] = p->analog[i];
             }
+#ifdef FFX_TARGET_JP
+            Pad_RepeatButtons(p, cur, b0, p_w2);
+#else
             cur->rept = Pad_RepeatButtons(p, cur, b0, p_w2, 0);
             cur->rept2 = Pad_RepeatButtons(p, cur, b1, p_w1E, 1);
+#endif
         }
         break;
     case 2:
@@ -403,7 +451,9 @@ void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf)
         cur->trig = 0;
         cur->trigR = 0;
         cur->rept = 0;
+#ifndef FFX_TARGET_JP
         cur->rept2 = 0;
+#endif
         break;
     }
     if (p->enabled == 0) {
@@ -499,7 +549,11 @@ void Pad_SetActuatorPair(TkControler *a, u8 b, u8 c) {
     a->actDirect[1] = 0;
 }
 
+#ifdef FFX_TARGET_JP
+void Pad_ReadCurrDevice(TkControler *a2, u8 *a3)
+#else
 void Pad_ReadCurrDevice(s32 a0, s32 a1, TkControler *a2, u8 *a3)
+#endif
 {
     u16 s0 = ~((a3[2] << 8) | a3[3]);
     s32 type;
@@ -529,7 +583,12 @@ void Pad_ReadCurrDevice(s32 a0, s32 a1, TkControler *a2, u8 *a3)
         a3[1] = 0x22;
         break;
     }
+#ifndef FFX_TARGET_JP
+#if defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA) || defined(FFX_TARGET_OPM)
+    if (FFXGetLang() != 0 && a0 == 0 && a1 == 0) {
+#else
     if (TkGetSavedLang() != 0 && a0 == 0 && a1 == 0) {
+#endif
         old = s0;
         s0 &= 0xFF9F;
         if (old & 0x40) {
@@ -539,8 +598,11 @@ void Pad_ReadCurrDevice(s32 a0, s32 a1, TkControler *a2, u8 *a3)
             s0 |= 0x40;
         }
     }
+#endif
     a2->buttons = s0;
+#ifndef FFX_TARGET_JP
     a2->buttonsStick = s0;
+#endif
 }
 
 int scePadRead(int port, int slot, void *buf); /* scePadRead (libpad.c) */
@@ -550,7 +612,11 @@ void Pad_ReadAndUpdate(s32 port, s32 slot, u8 *buf)
     TkControler *p = &g_TkControlerPads[port][slot];
 
     scePadRead(port, slot, buf);
+#ifdef FFX_TARGET_JP
+    Pad_ReadCurrDevice(p, buf);
+#else
     Pad_ReadCurrDevice(port, slot, p, buf);
+#endif
     Pad_UpdateAnalog(p, buf, p->buttons);
 }
 
@@ -716,16 +782,30 @@ void TkScanControler(void) {
     }
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_TkOpenControlerFmt[];
+extern char g_TkOpenControlerRedoMsg[];
+extern char g_TkOpenControlerDoneMsg[];
+#endif
+
 void TkOpenControler(s32 port, s32 slot) {
     s32 r;
 
-    if ((g_TkControlerOpenMask[port] >> slot) & 1) {
-        return;
+    if (((g_TkControlerOpenMask[port] >> slot) & 1) == 0) {
+#ifdef FFX_TARGET_SEP28
+        printf(g_TkOpenControlerFmt, port, slot);
+#endif
+        while ((r = scePadPortOpen(port, slot, &g_TkPadBuffers[port][slot])) != 1) {
+#ifdef FFX_TARGET_SEP28
+            printf(g_TkOpenControlerRedoMsg);
+#endif
+            TkSyncV(0);
+        }
+        g_TkControlerOpenMask[port] |= r << slot;
     }
-    while ((r = scePadPortOpen(port, slot, &g_TkPadBuffers[port][slot])) != 1) {
-        TkSyncV(0);
-    }
-    g_TkControlerOpenMask[port] |= r << slot;
+#ifdef FFX_TARGET_SEP28
+    printf(g_TkOpenControlerDoneMsg);
+#endif
 }
 
 void Pad_PortClose(s32 a, s32 b) {
@@ -762,11 +842,17 @@ void Pad_ClearAnalogWork(s32 port, s32 slot)
     TkControler *p = &g_TkControlerPads[port][slot];
     s32 i, j;
 
+#ifdef FFX_TARGET_JP
+    for (i = 0; i < 4; i++) {
+        p->repCnt[i] = 0;
+    }
+#else
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
             p->repCnt[i][j] = 0;
         }
     }
+#endif
 }
 
 void Pad_InitWork(s32 port, s32 slot)

@@ -89,10 +89,18 @@ void op_unit_m(float *m)
     int one = 0x3F800000;
 
     MMI_ZERO_MAT4(m);
+#ifdef FFX_TARGET_JP
+    /* DEBT(ORDER): keep the final diagonal store before the return in JP. */
+    ((volatile int *)m)[0] = one;
+    ((volatile int *)m)[5] = one;
+    ((volatile int *)m)[10] = one;
+    ((volatile int *)m)[15] = one;
+#else
     ((int *)m)[5] = one;
     ((int *)m)[10] = one;
     ((int *)m)[15] = one;
     ((int *)m)[0] = one;
+#endif
 }
 
 void op_unit_m_scale(float *m, float scale)

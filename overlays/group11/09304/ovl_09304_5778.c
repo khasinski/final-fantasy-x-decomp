@@ -30,7 +30,11 @@ void particle_projectile_move_task(P8Task *t)
         sceVu0AddVector(tmp, o->object.trans.f, o->velocity);
     }
 
+#ifdef FFX_EFFECT_EARLY
+    sceVu0SubVector(tmp, o->object.trans.f, o->target);
+#else
     sceVu0SubVector(tmp, tmp, o->target);
+#endif
     if (vu0_vec3_len(tmp) > o->speed) {
         if (o->delay == 0) {
             o->delay = -1;

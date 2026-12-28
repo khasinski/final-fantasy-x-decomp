@@ -9,8 +9,20 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/atel_actor_table.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceVibrateMask[];
+extern const char g_AtelTraceMenuEnter[];
+extern const char g_AtelTraceForcePlaceId[];
+extern const char g_AtelTraceClearPlaceId[];
+extern const char g_AtelTraceInvalidSaveDic[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void TkSetVibrateMask(int v)
 {
+    ATEL_TRACE(g_AtelTraceVibrateMask, v);
     TkSetVibrateMaskBit(1, v);
     TkSetVibrateMaskBit(2, v);
     TkSetVibrateMaskBit(3, v);
@@ -33,6 +45,7 @@ void AtelEnterMenuCallback(int unusedMode)
 {
     Yn_GuideMapSetDispProg(0);
     TkSetVibrateMask(0);
+    ATEL_TRACE(g_AtelTraceMenuEnter);
     MsEventEffectFree();
     AtelSetMenuExecStatus(1);
     Atel_ResetMsgWindowBank(1);
@@ -51,11 +64,13 @@ void AtelSetForcePlaceId(u16 v)
 
     r->areaOverride = v;
     r->hasAreaOverride = 1;
+    ATEL_TRACE(g_AtelTraceForcePlaceId, r->areaOverride);
 }
 
 void AtelClearForcePlaceId(void)
 {
     TkGetSaveEventAddress()->hasAreaOverride = 0;
+    ATEL_TRACE(g_AtelTraceClearPlaceId);
 }
 
 u16 AtelGetPlaceId(void)
@@ -71,10 +86,15 @@ u16 AtelGetPlaceId(void)
 u8 *AtelGetSaveDicName(int idx, int b)
 {
     int lang = AtelGetSaveConfigHiragana() != 0;
+#ifdef FFX_MSG_EARLY
+    u16 *p = EE_PROTO(u16 *(*)(void), MacroDic_SaveDicSection)(HOST_ONLY(0));
+#else
     u16 *p = MacroDic_SaveDicSection(b);
+#endif
     u8 *tbl = (u8 *)p;
 
     if (idx >= (*p >> 2)) {
+        ATEL_TRACE(g_AtelTraceInvalidSaveDic);
         idx = 0;
     }
     p += idx * 2 + lang;

@@ -1,6 +1,10 @@
 # Functions that ee-gcc 2.9 cannot produce from C (see docs/ASM_POLICY.md).
 # <function> <categories> [note].  Regenerate with `tools/classify_asm.py --write`;
 # the note column is kept.  These stay INCLUDE_ASM and are reported separately by status.py.
+func_00100000 convention leading pair of startup nops
+func_00100008 convention EE startup, thread and heap setup
+func_001000B8 convention exit trampoline
+func_001000C0 convention thread exit syscall
 Sg_Vu0LoadMatrices cop2
 sg_setvtex_and_normal convention handwritten (stores through $at assembler macros, gcc -G0 never uses $at)
 Sg_ExpandVtexNormStrips mmi,sdk

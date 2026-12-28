@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_transfer.h"
 
 extern void func_00FDF4(s32, s32, s32);
 
@@ -11,11 +12,11 @@ s32 func_00F34C(void) {
 
     imp_libsd_11(4, 0);
     imp_libsd_11(5, 0);
-    func_00FD60(0, 2, 0, 0, 0);
-    func_00FD60(1, 2, 0, 0, 0);
+    IOP_BLOCK_TRANSFER(0, 2, 0, 0, 0);
+    IOP_BLOCK_TRANSFER(1, 2, 0, 0, 0);
     imp_libsd_27(0, 0);
-    func_00FDF4(0, 0, 0);
-    func_00FDF4(1, 0, 0);
+    IOP_TRANSFER_HANDLER(0, IOP_EMPTY_HANDLER, 0);
+    IOP_TRANSFER_HANDLER(1, IOP_EMPTY_HANDLER, 0);
 
     p = (u8 *)D_0192F0;
     end = p + 5568;

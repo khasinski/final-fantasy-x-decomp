@@ -10,7 +10,20 @@
 #include "ffx/assert_funcs.h"
 #include "ffx/cd_hdd_install.h"
 #include "ffx/movie_work.h"
+#include "ffx/source_lines.h"
 
+/* Single-language releases use a fixed disc layout. */
+#if defined(FFX_MSG_US) || defined(FFX_MSG_EARLY)
+#define dvd_cd_modulesize_file() 16
+#define dvd_cd_sizetbl_file() 15
+#define dvd_cd_id_sector() 279
+#define dvd_cd_fat_sector() 280
+#define dvd_cd_fid_sector() 344
+#define dvd_cd_fat_size() 0x20000
+#define dvd_cd_id_size() 48
+#define dvd_cd_fid_size() 130
+#define dvd_cd_fat_data_size() 2
+#else
 int dvd_cd_modulesize_file(void) {
     if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
@@ -217,6 +230,7 @@ int dvd_cd_fat_data_size(void) {
     }
     return dvd_cd_fat_data_size_english();
 }
+#endif
 
 void disk_open_check_set(u8 v) {
     g_CdDiskOpenCheck = v;
@@ -224,16 +238,16 @@ void disk_open_check_set(u8 v) {
 
 void Cd_AllocHddInstallTable(void) {
     g_CdHddInstallCount = 0;
-    g_CdHddInstallTable = user_malloc(512 * sizeof(HddInstallEntry), 10, g_CdSrcFileName, 0x203);
+    g_CdHddInstallTable = user_malloc(512 * sizeof(HddInstallEntry), 10, g_CdSrcFileName, 0x203 + CD_PC_LINE);
     memset(g_CdHddInstallTable, 0, 512 * sizeof(HddInstallEntry));
 }
 
 void CdAssertPcFileTblSet(void) {
-    movie_err(g_CdAssertDvdModeOnlyPcFileTblSet, g_CdSrcFileName, 0x20C);
+    movie_err(g_CdAssertDvdModeOnlyPcFileTblSet, g_CdSrcFileName, 0x20C + CD_PC_LINE);
 }
 
 void CdAssertPcLoad(void) {
-    movie_err(g_CdAssertDvdModeOnlyPcLoad, g_CdSrcFileName, 0x211);
+    movie_err(g_CdAssertDvdModeOnlyPcLoad, g_CdSrcFileName, 0x211 + CD_PC_LINE);
 }
 
 u8 *get_read_buffer(void) {
@@ -371,7 +385,12 @@ int cd_size_from_table(int i)
 }
 
 int cd_file_sector(int index) {
-    return (g_CdFileSectorTable[index] & 0x3FFFFF) + g_CdSectorBase;
+    int sector = g_CdFileSectorTable[index] & 0x3FFFFF;
+#ifdef FFX_TARGET_JP
+    return sector;
+#else
+    return sector + g_CdSectorBase;
+#endif
 }
 
 int cd_module_file_sector(int i, int off) {
@@ -411,10 +430,26 @@ int CdReadDirect(int a0, int a1, void *a2, void *a3)
 }
 
 int read_err_disp_check(void) {
+#ifdef FFX_MSG_US
+    extern char g_CdShellOpenMsg[], g_CdReadErrorFmt[];
+
+    if (g_CdReadErrDisp != 0 && TODebugGetPadPrintFlag() != 0) {
+        TODapsSetPos(8, 404);
+        switch (g_CdReadErrDisp) {
+        case 1:
+            TODapsPrintf(g_CdShellOpenMsg);
+            break;
+        case 2:
+            TODapsPrintf(g_CdReadErrorFmt, g_CdReadRetryCount);
+            break;
+        }
+    }
+#else
     if (g_CdReadErrDisp != 0) {
         return TODebugGetPadPrintFlag();
     }
-    HOST_ONLY(return 0;) /* the zero of the test is in $v0 */
+#endif
+    HOST_ONLY(return 0;) /* EE callers ignore the result. */
 }
 
 extern u8 *dvd_hdd_copy_system_cnf_buff;
@@ -617,6 +652,19 @@ void cd_decode_data(CdReadRequest *rec)
 void sa_read_callback(CdReadRequest *o) {
     SaCallOnStack(g_SaReadBuf, 0x4000, o->completion.callback, o);
 }
+
+#ifdef FFX_TARGET_JP
+void CdWaitReadMode(int index)
+{
+    int mode = hdd_rmode_get(index);
+
+    if (g_HddMode == 0 || mode == 0) {
+        while (cd_CheckDisk() != 0) {
+            task_wait(1);
+        }
+    }
+}
+#endif
 
 extern char g_CdFileNameBuf[];
 extern char g_HddExFilePathFmt[];
@@ -860,7 +908,7 @@ s16 CdSetModule(s32 idx) {
     s16 v;
 
     if (g_CdSaFileReadInit == 0) {
-        movie_err(g_CdAssertSaFileReadInitSet, g_CdSrcFileName, 0x534);
+        movie_err(g_CdAssertSaFileReadInitSet, g_CdSrcFileName, 0x534 + CD_QUEUE_LINE);
     }
     v = g_CdSys.groupOffsets[idx];
     g_CdSys.group = idx;
@@ -884,7 +932,7 @@ int Cd_QueueRead(int a0, void *a1, CdCompletion a2, const CdReadArgs *a3)
     for (i = 0; i < 0x40 && g_CdChannels[i].active != 0; i++)
         ;
     if (i == 0x40) {
-        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x550);
+        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x550 + CD_QUEUE_LINE);
     }
     rec = &g_CdChannels[i];
     rec->active = 1;
@@ -959,7 +1007,7 @@ int cd_ModuleFileRead(int a0, u8 *a1, int a2, int a3, CdCompletion a4, const CdR
     for (i = 0; i < 0x40 && g_CdChannels[i].active != 0; i++)
         ;
     if (i == 0x40) {
-        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x5AA);
+        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x5AA + CD_QUEUE_LINE);
     }
     rec = &g_CdChannels[i];
     rec->active = 1;
@@ -1035,7 +1083,7 @@ int CDfileReadSector_CD(int a0, u8 *a1, int a2, CdCompletion a3, const CdReadArg
     for (i = 0; i < 0x40 && g_CdChannels[i].active != 0; i++)
         ;
     if (i == 0x40) {
-        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x604);
+        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x604 + CD_QUEUE_LINE);
     }
     rec = &g_CdChannels[i];
     rec->active = 1;
@@ -1081,6 +1129,14 @@ extern char g_CdAssertReadTaskBuffNotNull[];
 extern char g_CdAssertZeroStr[];
 int TkSndIsStandbyVoice(void);
 
+#ifdef FFX_TARGET_JP
+/* JP-only increment helper. Its original name and callers are unknown. */
+int CdNextReadIndex(int index)
+{
+    return index + 1;
+}
+#endif
+
 static __inline__ int check_4840(void)
 {
     int i;
@@ -1088,7 +1144,7 @@ static __inline__ int check_4840(void)
     for (i = 0; i < 0x40; i++) {
         if (g_CdChannels[i].active != 0) {
             if (TkSndIsStandbyVoice() != 0) {
-                movie_err(g_CdAssertZeroStr, (char *)g_CdSrcFileName, 0x642);
+                movie_err(g_CdAssertZeroStr, (char *)g_CdSrcFileName, 0x642 + CD_READ_LINE);
             }
             break;
         }
@@ -1099,7 +1155,7 @@ static __inline__ int check_4840(void)
 void MovieCdReadTaskLoop(void)
 {
     if (g_CdTaskGroup == 0) {
-        movie_err(g_CdAssertReadTaskBuffNotNull, (char *)g_CdSrcFileName, 0x63B);
+        movie_err(g_CdAssertReadTaskBuffNotNull, (char *)g_CdSrcFileName, 0x63B + CD_READ_LINE);
     }
     while (check_4840() != 0x40) {
         g_CdTaskGroup->enter.fn();
@@ -1138,7 +1194,7 @@ int CdReadSync(int mode)
         for (i = 0; i < 0x40; i++) {
             if (g_CdChannels[i].active != 0) {
                 if (TkSndIsStandbyVoice() != 0) {
-                    movie_err(g_CdAssertZeroStr, (char *)g_CdSrcFileName, 0x67E);
+                    movie_err(g_CdAssertZeroStr, (char *)g_CdSrcFileName, 0x67E + CD_READ_LINE);
                 }
                 return 1;
             }
@@ -1165,17 +1221,56 @@ int CdSetHddAvailable(int vArg) {
     NO_RESULT;
 }
 
+#ifndef FFX_MSG_EARLY
 void CdSetInitStandbyFlag(int v) {
     g_CdInitStandbyFlag = v;
 }
+#endif
+
+#ifdef FFX_MSG_US
+void TkConfig_SetByteC(s32 v);
+extern char g_CdEnvInitInMsg[], g_CdEnvInitOutMsg[];
+extern char g_CdStandbyStartMsg[], g_CdStandbyInMsg[], g_CdStandbyOutMsg[];
+extern char g_CdSyncInMsg[], g_CdSyncOutMsg[], g_CdDiskTypeCdMsg[];
+extern char g_CdIndexReadInMsg[], g_CdIndexReadOutMsg[];
+extern char g_CdInstallCheckInMsg[], g_CdInstallCheckOutMsg[];
+#define CD_TRACE(msg) TkPrintMsgStub(msg)
+#else
+#define CD_TRACE(msg) ((void)0)
+#endif
+
+/* The first Japanese disc has no directory search to override the
+ * default FAT and FID locations. */
+#ifdef FFX_TARGET_JP
+#define CD_SEARCH_INFO(i) 0
+#else
+#define CD_SEARCH_INFO(i) g_CdSearchFileInfo[i]
+#endif
+
+/* Diagnostic line shifts change as standby, tracing and file searching
+ * are introduced in successive versions of CdEnvInit. */
+#ifdef FFX_TARGET_JP
+enum { CD_INIT_LINE = -396, CD_HDD_LINE = -411, CD_FAT_LINE = -422,
+       CD_FID_LINE = -430, CD_SIZE_LINE = -439, CD_MODULE_LINE = -438 };
+#elif defined(FFX_MSG_EARLY)
+enum { CD_INIT_LINE = -379, CD_HDD_LINE = -393, CD_FAT_LINE = -394,
+       CD_FID_LINE = -394, CD_SIZE_LINE = -394, CD_MODULE_LINE = -393 };
+#else
+enum { CD_INIT_LINE = CD_READ_LINE, CD_HDD_LINE = CD_READ_LINE, CD_FAT_LINE = CD_READ_LINE,
+       CD_FID_LINE = CD_READ_LINE, CD_SIZE_LINE = CD_READ_LINE, CD_MODULE_LINE = CD_LOG_LINE };
+#endif
 
 void CdEnvInit(int mode)
 {
     SysVt *vt;
 
+#ifdef FFX_MSG_US
+    TkConfig_SetByteC(1);
+    CD_TRACE(g_CdEnvInitInMsg);
+#endif
     g_CdBGRequest = 0;
     if (g_CdSaFileReadInit != 0) {
-        movie_err(g_CdAssertSaFileReadInitClear, (char *)g_CdSrcFileName, 0x6B5);
+        movie_err(g_CdAssertSaFileReadInitClear, (char *)g_CdSrcFileName, 0x6B5 + CD_INIT_LINE);
     }
     g_CdSaFileReadInit = 1;
     g_CdTaskGroup = sa_task_init(1);
@@ -1191,7 +1286,7 @@ void CdEnvInit(int mode)
     vt->w4C = dvd_cd_fat_data_size();
     CdSetReadModeSpindle(0);
     Sg_MemSetAlign(0x40);
-    g_CdReadBuffer = user_malloc(0x1800, 10, (char *)g_CdSrcFileName, 0x6C9);
+    g_CdReadBuffer = user_malloc(0x1800, 10, (char *)g_CdSrcFileName, 0x6C9 + CD_INIT_LINE);
     hdd_head_reset();
     g_CdFatLoadedFromHdd = 0;
     g_CdDiskOpenCheck = 0;
@@ -1206,22 +1301,40 @@ void CdEnvInit(int mode)
         u32 sz;
         int sec;
 
+#ifdef FFX_MSG_EARLY
+#ifdef FFX_TARGET_JP
+        while (sceCdStandby() == 0) {
+            TkSyncV(0);
+        }
+#endif
+        sceCdSync(0);
+#else
         if (g_CdInitStandbyFlag != 0) {
+            CD_TRACE(g_CdStandbyStartMsg);
             while (sceCdSync(1) != 0) {
                 TkSyncV(0);
             }
+            CD_TRACE(g_CdStandbyInMsg);
             while (sceCdStandby() == 0) {
                 TkSyncV(0);
             }
+            CD_TRACE(g_CdStandbyOutMsg);
         }
+        CD_TRACE(g_CdSyncInMsg);
         while (sceCdSync(1) != 0) {
             TkSyncV(0);
         }
+        CD_TRACE(g_CdSyncOutMsg);
+#endif
         switch (sceCdGetDiskType()) {
         case 0x12:
         case 0x13:
+            CD_TRACE(g_CdDiskTypeCdMsg);
             if (hdd_mount_dev() == 0) {
-                g_CdFatLoadedFromHdd = 1;
+                /* Keep this flag separate from the earlier read-init flag. */
+                s8 loadedFromHdd = 1;
+
+                g_CdFatLoadedFromHdd = loadedFromHdd;
                 fd = sceOpen(g_HddCdromMdgPath, 1);
                 if (fd < 0) {
                     yiAssert(1, g_HddErrAssertTag, g_HddOpenErrCdromMdgMsg);
@@ -1229,7 +1342,7 @@ void CdEnvInit(int mode)
                 }
                 sz = sceLseek(fd, 0, 2);
                 Sg_MemSetAlign(0x40);
-                g_CdSys.fat = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x702);
+                g_CdSys.fat = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x702 + CD_HDD_LINE);
                 sceLseek(fd, 0, 0);
                 if (sceRead(fd, (char *)g_CdSys.fat, sz) != sz) {
                     BREAK();
@@ -1243,7 +1356,7 @@ void CdEnvInit(int mode)
                 }
                 sz = sceLseek(fd, 0, 2);
                 Sg_MemSetAlign(0x40);
-                g_CdSys.groupOffsets = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x712);
+                g_CdSys.groupOffsets = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x712 + CD_HDD_LINE);
                 sceLseek(fd, 0, 0);
                 if (sceRead(fd, (char *)g_CdSys.groupOffsets, sz) != sz) {
                     BREAK();
@@ -1257,7 +1370,7 @@ void CdEnvInit(int mode)
                 }
                 sz = sceLseek(fd, 0, 2);
                 Sg_MemSetAlign(0x40);
-                g_CdPackedSizes = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x722);
+                g_CdPackedSizes = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x722 + CD_HDD_LINE);
                 sceLseek(fd, 0, 0);
                 if (sceRead(fd, g_CdPackedSizes, sz) != sz) {
                     BREAK();
@@ -1271,7 +1384,7 @@ void CdEnvInit(int mode)
                 }
                 sz = sceLseek(fd, 0, 2);
                 Sg_MemSetAlign(0x40);
-                g_HddModuleSectorCounts = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x732);
+                g_HddModuleSectorCounts = user_malloc(sz, 10, (char *)g_CdSrcFileName, 0x732 + CD_HDD_LINE);
                 sceLseek(fd, 0, 0);
                 if (sceRead(fd, g_HddModuleSectorCounts, sz) != sz) {
                     BREAK();
@@ -1285,19 +1398,24 @@ void CdEnvInit(int mode)
             }
             break;
         default: {
-            int saved_de2c = g_CdSectorBase;
+#ifndef FFX_TARGET_JP
+            int savedSectorBase;
+
+            CD_TRACE(g_CdIndexReadInMsg);
+            savedSectorBase = g_CdSectorBase;
 
             g_CdSectorBase = 0;
-            if (g_CdSearchFileInfo[0] == 0) {
+#endif
+            if (CD_SEARCH_INFO(0) == 0) {
                 sz = dvd_cd_fat_size();
                 sec = dvd_cd_fat_sector();
             } else {
-                sz = g_CdSearchFileInfo[1];
-                sec = g_CdSearchFileInfo[0];
+                sz = CD_SEARCH_INFO(1);
+                sec = CD_SEARCH_INFO(0);
             }
             sz += 0x7FF;
             Sg_MemSetAlign(0x40);
-            g_CdSys.fat = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x75B);
+            g_CdSys.fat = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x75B + CD_FAT_LINE);
             while (CdReadDirect(sec, sz, g_CdSys.fat, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
@@ -1307,16 +1425,16 @@ void CdEnvInit(int mode)
                 TkSyncV(0);
             }
 
-            if (g_CdSearchFileInfo[2] == 0) {
+            if (CD_SEARCH_INFO(2) == 0) {
                 sz = dvd_cd_fid_size();
                 sec = dvd_cd_fid_sector();
             } else {
-                sz = g_CdSearchFileInfo[3];
-                sec = g_CdSearchFileInfo[2];
+                sz = CD_SEARCH_INFO(3);
+                sec = CD_SEARCH_INFO(2);
             }
             sz += 0x7FF;
             Sg_MemSetAlign(0x40);
-            g_CdSys.groupOffsets = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x772);
+            g_CdSys.groupOffsets = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x772 + CD_FID_LINE);
             while (CdReadDirect(sec, sz, g_CdSys.groupOffsets, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
@@ -1326,18 +1444,20 @@ void CdEnvInit(int mode)
                 TkSyncV(0);
             }
 
+#ifndef FFX_TARGET_JP
             {
                 int base = cd_module_file_sector(1, 0);
-                g_CdSectorBase = saved_de2c;
-                if (saved_de2c != 0) {
-                    g_CdSectorBase = saved_de2c - base;
+                g_CdSectorBase = savedSectorBase;
+                if (savedSectorBase != 0) {
+                    g_CdSectorBase = savedSectorBase - base;
                 }
             }
+#endif
             CdSetModule(1);
             sz = CDfileSize_CD(dvd_cd_sizetbl_file());
             Sg_MemSetAlign(0x40);
             sz += 0x7FF;
-            g_CdPackedSizes = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x78D);
+            g_CdPackedSizes = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x78D + CD_SIZE_LINE);
             while (CdReadDirect(cd_file_sector(dvd_cd_sizetbl_file()), sz, g_CdPackedSizes, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
@@ -1350,7 +1470,7 @@ void CdEnvInit(int mode)
             sz = CDfileSize_CD(dvd_cd_modulesize_file());
             Sg_MemSetAlign(0x40);
             sz += 0x7FF;
-            g_HddModuleSectorCounts = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x79C);
+            g_HddModuleSectorCounts = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x79C + CD_MODULE_LINE);
             while (CdReadDirect(cd_file_sector(dvd_cd_modulesize_file()), sz, g_HddModuleSectorCounts, &g_CdDefaultReadMode) == 0) {
                 do {
                     TkSyncV(0);
@@ -1360,13 +1480,19 @@ void CdEnvInit(int mode)
                 TkSyncV(0);
             }
             FlushCache(0);
+            CD_TRACE(g_CdIndexReadOutMsg);
             break;
         }
         }
         hdd_head_init();
     }
     Cd_AllocHddInstallTable();
-    g_CdHddInstallCount = hdd_install_check(g_CdHddInstallTable);
+    CD_TRACE(g_CdInstallCheckInMsg);
+    {
+        HddInstallEntry *entries = g_CdHddInstallTable;
+        g_CdHddInstallCount = hdd_install_check(entries);
+    }
+    CD_TRACE(g_CdInstallCheckOutMsg);
     hdd_install_init(0);
     g_CdSys.fd5C = -1;
     g_CdSys.request_index = -1;
@@ -1374,7 +1500,13 @@ void CdEnvInit(int mode)
     g_CdSys.resetQueue();
     g_CdTaskGroup->call.start(cd_read_thread_loop, 1, 0);
     hdd_mount_flg_get();
+#ifdef FFX_MSG_US
+    CD_TRACE(g_CdEnvInitOutMsg);
+    TkConfig_SetByteC(0);
+#endif
 }
+#undef CD_SEARCH_INFO
+#undef CD_TRACE
 
 void cd_read_q_clear(int id)
 {
@@ -1433,7 +1565,7 @@ s32 CdQueueSectorRead(s32 a, s32 b, s32 c) {
         } while (i < 0x40 && g_CdChannels[i].active != 0);
     }
     if (i == 0x40) {
-        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x816);
+        movie_err(g_CdAssertQueueCountNotFull, g_CdSrcFileName, 0x816 + CD_LOG_LINE);
     }
     rec = &g_CdChannels[i];
     rec->file_id = c;
@@ -1692,7 +1824,7 @@ void printf_write(void)
                 total += strlen(s0);
             }
             if (total != 0) {
-                buf = (char *)user_malloc(total, 10, (const char *)g_CdSrcFileName, 0x928);
+                buf = (char *)user_malloc(total, 10, (const char *)g_CdSrcFileName, 0x928 + CD_LOG_LINE);
                 idx = g_PrintfLogRingIndex;
                 p = buf;
                 for (i = 0; i < 0x80; i++) {
@@ -1747,6 +1879,7 @@ int Cd_GetHddInstallSize(int type, int id)
     return 0;
 }
 
+#ifndef FFX_TARGET_JP
 /* Same record as sceCdSearchFile in libcdvd. */
 struct CdFileInfo {
     u32 lsn;
@@ -1777,3 +1910,4 @@ void file_offset_get(const u8 **src)
         g_CdSearchFileInfo[3] = file.size;
     }
 }
+#endif

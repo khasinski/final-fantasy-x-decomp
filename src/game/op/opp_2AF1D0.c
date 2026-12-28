@@ -392,6 +392,29 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
 
 void op_rt_m(void *, void *, void *, void *);
 
+/* The Korean renderer keeps fractional texture offsets by scaling on VU0 before conversion. */
+#ifndef FFX_TARGET_INTL
+#define OPP_STORE_UV VU0_FTOI0_SHL16_SW
+#elif VU0_ASM
+#define OPP_STORE_UV(dst, doff, src, soff) \
+    __asm__ volatile( \
+        "lw $3, %3(%1)\n" \
+        "lui $2, 0x4780\n" \
+        "qmtc2.ni $3, $vf31\n" \
+        "qmtc2.ni $2, $vf30\n" \
+        "vmul.x $vf29, $vf30, $vf31\n" \
+        "vftoi0.xyzw $vf29, $vf29\n" \
+        "qmfc2.ni $2, $vf29\n" \
+        "sw $2, %2(%0)" \
+        : : "r"(dst), "r"(src), "i"(doff), "i"(soff) : "$2", "$3", "memory")
+#else
+static inline void OPP_STORE_UV(void *dst, int doff, const void *src, int soff)
+{
+    float value = *(const float *)((const u8 *)src + soff);
+    *(s32 *)((u8 *)dst + doff) = vu0m_ftoi(value * 65536.0f);
+}
+#endif
+
 /* Draw function 2, model of the effect file. Two modes say what params[0].w and params[1].w are: 1 scale (256 is 1), 2 alpha,
  * 3 and 4 the offset of the texture in u and v. */
 void opp_md(ScriptThread *o, OpusPool *pool)
@@ -420,10 +443,10 @@ void opp_md(ScriptThread *o, OpusPool *pool)
         VU0_FTOI0_CLAMP255_SB(d, offsetof(OpMdDrawReq, color.channel[3]), sub, offsetof(ScriptSub, params[0].w));
         break;
     case 3:
-        VU0_FTOI0_SHL16_SW(d, offsetof(OpMdDrawReq, uv.offset.u), sub, offsetof(ScriptSub, params[0].w));
+        OPP_STORE_UV(d, offsetof(OpMdDrawReq, uv.offset.u), sub, offsetof(ScriptSub, params[0].w));
         break;
     case 4:
-        VU0_FTOI0_SHL16_SW(d, offsetof(OpMdDrawReq, uv.offset.v), sub, offsetof(ScriptSub, params[0].w));
+        OPP_STORE_UV(d, offsetof(OpMdDrawReq, uv.offset.v), sub, offsetof(ScriptSub, params[0].w));
         break;
     }
     switch (mode[1]) {
@@ -434,10 +457,10 @@ void opp_md(ScriptThread *o, OpusPool *pool)
         VU0_FTOI0_CLAMP255_SB(d, offsetof(OpMdDrawReq, color.channel[3]), sub, offsetof(ScriptSub, params[1].w));
         break;
     case 3:
-        VU0_FTOI0_SHL16_SW(d, offsetof(OpMdDrawReq, uv.offset.u), sub, offsetof(ScriptSub, params[1].w));
+        OPP_STORE_UV(d, offsetof(OpMdDrawReq, uv.offset.u), sub, offsetof(ScriptSub, params[1].w));
         break;
     case 4:
-        VU0_FTOI0_SHL16_SW(d, offsetof(OpMdDrawReq, uv.offset.v), sub, offsetof(ScriptSub, params[1].w));
+        OPP_STORE_UV(d, offsetof(OpMdDrawReq, uv.offset.v), sub, offsetof(ScriptSub, params[1].w));
         break;
     }
     p80 = o->modelMatrix;
@@ -486,6 +509,68 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *pool)
     opps_md_point4_init(req, arg0, pool, sub, lights);
     pool->packetCursor = op1_md_draw(model, req);
 }
+
+#ifdef FFX_TARGET_INTL
+u8 *op_md_point4_overlay_draw(OmdH *model, OpMdDrawReq *req, float strength, float scale);
+
+/* Two model passes with optional texture overrides and a light-dependent overlay. */
+void opp_md_point4_overlay(ScriptThread *o, OpusPool *pool)
+{
+    void *p80 = o->modelMatrix;
+    void *pC0 = o->drawMatrix;
+    ScriptSub *sub = o->sub;
+    s16 *args = sub->a8.drawArgs;
+    float scale = sub->params[0].w;
+    Oef2Hdr *effect = pool->resources[sub->resourceIndex].effect;
+    OpMdDrawReq *req;
+    OmdH *model;
+    OmdH *textured;
+    Oef2Texture *tex;
+    u64 oldTex0;
+
+    MMI_COPY_VEC_V0_MEM(o->result.values[0], &sub->params[0]);
+    o->result.words[0] = 0;
+    req = &o->scratch.draw;
+    op_unit_m_scale(p80, scale * (1.0f / 2097152.0f));
+    op_rt_m(p80, p80, sub->params[0].xyz, sub->pos);
+    op_mul_m(pC0, opus_local_get(o, sub), p80);
+    op_mul_m(pC0, o->screenMatrix, pC0);
+    model = opps_md_init_notc(req, o, pool, sub, args[0]);
+    o->scratch.draw.flags |= 4;
+    if (args[1] >= 0) {
+        textured = op_oef2_a_get(effect, OEF2_TABLE_MODELS, args[0]);
+        tex = op_oef2_a_get(effect, OEF2_TABLE_TEXTURES, args[1]);
+        oldTex0 = op_md_tex0_change(textured, tex->header.tex0);
+    }
+    pool->packetCursor = op1_md_draw(model, req);
+    if (args[1] >= 0) {
+        op_md_tex0_change(textured, oldTex0);
+    }
+    opps_md_point4_init(req, o, pool, sub, args + 3);
+    model = opps_md_init_notc(req, o, pool, sub, args[2]);
+    o->scratch.draw.flags |= 0x44;
+    o->scratch.draw.flags &= ~0x20;
+    if (args[3] >= 0) {
+        textured = op_oef2_a_get(effect, OEF2_TABLE_MODELS, args[2]);
+        tex = op_oef2_a_get(effect, OEF2_TABLE_TEXTURES, args[3]);
+        oldTex0 = op_md_tex0_change(textured, tex->header.tex0);
+    }
+    {
+        float strength = args[8] * (1.0f / 4096.0f);
+        float radius = args[9] * (1.0f / 256.0f);
+
+        ((u8 *)&req->drawId)[0] = 104;
+        ((u8 *)&req->drawId)[1] = 80;
+        req->packet = op_md_point4_overlay_draw(model, req, strength, radius);
+    }
+    ((u8 *)&req->drawId)[0] = 98;
+    ((u8 *)&req->drawId)[1] = 80;
+    pool->packetCursor = op1_md_draw(model, req);
+    if (args[3] >= 0) {
+        op_md_tex0_change(textured, oldTex0);
+    }
+}
+#endif
 
 /* Two neighbouring words of a draw request cleared by one 64-bit store */
 static inline void opMdClearPair(unsigned long *pair)
@@ -657,9 +742,15 @@ void opp_mdc(ScriptThread *thread, OpusPool *drawPool) {
     op_mul_m(transform, opus_local_get(thread, sub), actorMatrix);
     op_mul_m(transform, cameraMatrix, transform);
     opps_mdc_init(draw, thread, pool, sub, -1);
-    model = opps_mdc_init(draw, thread, pool, sub, sub->a8.h);
+#ifdef FFX_OP_PRE_US
     draw->baseLevel = 0x80;
     draw->lightLevel = 0;
+#endif
+    model = opps_mdc_init(draw, thread, pool, sub, sub->a8.h);
+#ifndef FFX_OP_PRE_US
+    draw->baseLevel = 0x80;
+    draw->lightLevel = 0;
+#endif
     pool->packetCursor = op1_mdc_draw(model, draw, actorMatrix, thread->localMatrix, cameraMatrix);
 }
 

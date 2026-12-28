@@ -26,9 +26,30 @@ int AtelGetTextEntryOptions(AtelTextEntry *p, int i) {
     return entry->options;
 }
 
+#ifdef FFX_TARGET_JP
+extern const char g_AtelBrokenTextFmt[];
+
+void func_00139FD0(void) {
+}
+
+void AtelTextCheckBroken(int id, int index) {
+    if (g_AtelCurCtrlWork->messages && !((s8 *)g_AtelCurCtrlWork->messages)[0xE8]) {
+        printf(g_AtelBrokenTextFmt, id, index);
+    }
+}
+
+void func_0013A010(void) {
+}
+
+/* JP selects either string within one table. Later builds can also
+ * select a separate table of translated messages. */
+char *Msg_Get(int idx, int mode) {
+    void *t = AtelGetCurCtrlWork()->messages;
+#else
 char *Msg_Get(int idx, int mode, int which) {
     EvGameState *g = AtelGetCurCtrlWork();
     void *t = which ? g->alternateMessages : g->messages;
+#endif
 
     if (t != 0) {
         t = mode ? AtelGetTextEntryAltString(t, idx) : AtelGetTextEntryString(t, idx);
@@ -38,6 +59,17 @@ char *Msg_Get(int idx, int mode, int which) {
     return t;
 }
 
+#ifdef FFX_TARGET_JP
+char *Msg_Text(int a) {
+    return Msg_Get(a, 0);
+}
+
+char *Msg_Text1(int a) {
+    return Msg_Get(a, 1);
+}
+
+int AtelGetMessageOptions(int i) {
+#else
 char *Msg_Text(int a) {
     return Msg_Get(a, 0, 0);
 }
@@ -51,6 +83,7 @@ char *Msg_Text1(int a) {
 }
 
 int AtelGetMessageOptions(int i, int unused) {
+#endif
     EvGameState *g = AtelGetCurCtrlWork();
 
     return g->messages ? AtelGetTextEntryOptions(g->messages, i) : 0;

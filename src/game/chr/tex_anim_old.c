@@ -3,6 +3,7 @@
  * Each channel shows one image on a part of the character's texture: keys with a duration, a fixed key, keys played
  * after a random pause, or a scrolling image. Scrolled images are copied into the texture in memory, all others are
  * added to the upload packet. */
+#include "ffx/source_lines.h"
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"
@@ -55,7 +56,7 @@ void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
     int j;
     int cnt;
 
-    w = (TexAnimWorkOld *)user_malloc(sizeof(TexAnimWorkOld), 10, g_TexAnimOldSrcFileName, 0x69);
+    w = (TexAnimWorkOld *)user_malloc(sizeof(TexAnimWorkOld), 10, g_TexAnimOldSrcFileName, 0x69 + TEX_ANIM_LINE);
     g_TexAnimSlots[idx].work = w;
     g_TexAnimSlots[idx].animation = 0;
     ent = w->ent;

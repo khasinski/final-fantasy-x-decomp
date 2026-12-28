@@ -13,23 +13,40 @@
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
 #include "ffx/message_text.h"
-extern TOGlyphInfo g_TOGlyphInfo;
 
 int TOGetChangeMacroWidth(int id, u8 *s, int flags);
 int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win);
 
+#ifdef FFX_MSG_EARLY
+extern char g_TOAlbhedSrcFileName[];
+int TODVDFileGetSize(int id);
+void TOReadMessageFile(int id, void *buf, int unused);
+
+void TOLoadAlbhedTable(void)
+{
+#ifdef FFX_TARGET_JP
+    enum { allocLine = 132 };
+#else
+    enum { allocLine = 43 };
+#endif
+    AlbhedTbl *table = user_malloc(TODVDFileGetSize(5), 2, g_TOAlbhedSrcFileName, allocLine);
+    if (table) {
+        TOReadMessageFile(5, table, 0);
+        g_TOFFXToAlbhedTable = table;
+    }
+}
+#else
 void *TOGetFFXToAlbhedTblAdrs(void)
 {
     return g_TOFFXToAlbhedTable;
 }
-
-
+#endif
 
 s32 TOConvAlbhedWord(u8 *src, u8 *dst)
 {
     s32 ret;
 
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         if (*src >= 0xAF) {
             dst[0] = *src;
             dst[1] = 0;
@@ -185,13 +202,20 @@ u8 *TOSkipCode(u8 *text)
     return text;
 }
 
+/* E0 is a relative position only in the later message format. */
+#ifdef FFX_MSG_LEGACY
+#define MESSAGE_POSITION_MIN 0xE1
+#else
+#define MESSAGE_POSITION_MIN 0xE0
+#endif
+
 void TOScanDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
 {
     s16 size[2];
 
     switch (text[0]) {
     case MESSAGE_POSITION:
-        if ((u8)(text[1] + 0x20) < 0x10) {
+        if ((u8)(text[1] - MESSAGE_POSITION_MIN) < 0xF0 - MESSAGE_POSITION_MIN) {
             out->box.x0 += text[1] - 0xE0;
         } else {
             _TOGetMessageWH(win->id, text + 2, &size[0], &size[1], win->fontMode, 0x103);
@@ -228,7 +252,7 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
 
     switch (text[0]) {
     case MESSAGE_POSITION:
-        if ((u8)(text[1] + 0x20) < 0x10) {
+        if ((u8)(text[1] - MESSAGE_POSITION_MIN) < 0xF0 - MESSAGE_POSITION_MIN) {
             out->box.x0 += text[1] - 0xE0;
         } else {
             _TOGetMessageWH(win->id, text + 2, &size[0], &size[1], win->fontMode, 0x103);
@@ -260,7 +284,21 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
         }
         break;
     case MESSAGE_COLOR:
+#ifdef FFX_TARGET_JP
+        {
+            /* DEBT(REG): JP keeps the low palette nibble in v1. */
+            register int color __asm__("$3") = text[1] & 0xF;
+
+            if (color != 0) {
+                out->clut = (out->clut & 0xF0) | (color - 1);
+            }
+            if ((text[1] & 0xF0) >= 0x40) {
+                out->clut = (out->clut & 0xF) | ((text[1] & 0xF0) - 0x40);
+            }
+        }
+#else
         messageSetColor(out, text);
+#endif
         break;
     case MESSAGE_BUTTON:
         TOMkpButtonIcon(text[1], out->box.x0, out->box.y0);
@@ -270,6 +308,7 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
         }
         out->box.x0 += TOGetButtonIconWidth(text[1]);
         break;
+#ifndef FFX_TARGET_JP
     case MESSAGE_FONT:
         if ((u8)(text[1] - 0x30) < 4) {
             out->fontMode = text[1] - 0x30;
@@ -284,6 +323,7 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
             out->fontMode = 1;
         }
         break;
+#endif
     case 8:
     case 12:
     case 13:
@@ -300,10 +340,15 @@ void TOInitMessageCallBack(TOMsgWindow *win)
     win->fn[2] = g_TOMessageCallbackTable[win->type].fn[2];
     win->fn[3] = g_TOMessageCallbackTable[win->type].fn[3];
     win->fn[4] = g_TOMessageCallbackTable[win->type].fn[4];
+#ifdef FFX_MSG_EARLY
+    win->draw = g_TOMessageCallbackTable[win->type].draw;
+#endif
     if (TOGetMessageWindowMode() == 1) {
         win->draw = _TODrawMovieMessageWaitNamesp;
+#ifndef FFX_MSG_EARLY
     } else {
         win->draw = g_TOMessageCallbackTable[win->type].draw;
+#endif
     }
     win->initText = g_TOMessageCallbackTable[win->type].initText;
     win->initWindow = g_TOMessageCallbackTable[win->type].initWindow;
@@ -324,22 +369,36 @@ int _TOShiftUpMessageRestart(TOMsgWindow *win)
 
 static inline void resetTextColor(TOMsgWindow *win)
 {
+#ifdef FFX_MSG_EARLY
+    win->drawColor.c[0] = 0x80;
+    win->drawColor.c[1] = 0x80;
+    win->drawColor.c[2] = 0x80;
+    win->drawColor.c[3] = 0x80;
+#else
     win->color.c[0] = 0x80;
     win->color.c[1] = 0x80;
     win->color.c[2] = 0x80;
     win->color.c[3] = 0x80;
+#endif
 }
 
-int _TOInitMessageWaitNormal(TOMsgWindow *win)
+static inline void initMessageSpeed(TOMsgWindow *win)
 {
-    win->shownWords = 0;
-    win->wait = 0;
+#ifdef FFX_MSG_LEGACY
+    win->speed = 30;
+#else
+#ifdef FFX_TARGET_JP_INTL
+    switch (FFXGetLang()) {
+#else
     switch (TOGetFFXLang()) {
+#endif
     case 0:
     case 1:
+#ifndef FFX_TARGET_JP_INTL
     case 16:
     case 17:
     case 18:
+#endif
         win->speed = 30;
         break;
     case 2:
@@ -350,6 +409,14 @@ int _TOInitMessageWaitNormal(TOMsgWindow *win)
         win->speed = 25;
         break;
     }
+#endif
+}
+
+int _TOInitMessageWaitNormal(TOMsgWindow *win)
+{
+    win->shownWords = 0;
+    win->wait = 0;
+    initMessageSpeed(win);
     win->pageWords = TOGetWordCount(win->id, win->pageStart);
     win->fn[6] = _TOInitMessageWaitNormal;
     resetTextColor(win);
@@ -385,9 +452,11 @@ s32 TOTextScrollStepLang(TOMsgWindow *win) {
 s32 _TOWaitMessageWaitNormal(TOMsgWindow *win)
 {
     win->fn[8] = _TOWaitMessageWaitNormal;
+#ifndef FFX_MSG_LEGACY
     if (win->autoPage == 1) {
         TOSetNewPageMessage(win->id);
     }
+#endif
     return 0;
 }
 
@@ -424,7 +493,11 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
     win->cursor = win->pageStart;
     item = win->pageItem;
     item.box = win->box;
+#ifdef FFX_MSG_EARLY
+    item.col = win->drawColor;
+#else
     item.col = win->color;
+#endif
     item.fontMode = win->fontMode;
     win->wordIndex = 0;
     while (win->wordIndex < win->shownWords) {
@@ -451,7 +524,11 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
             break;
         case MESSAGE_GROUP_BREAK:
             item.box.x0 = win->box.x0;
+#if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_SEP28)
+            if (win->fontMode == 1) {
+#else
             if (win->fontMode == 1 || win->fontMode == 3) {
+#endif
                 item.box.y0 += 0x16;
             } else {
                 item.box.y0 += 0x14;
@@ -463,6 +540,10 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
         case MESSAGE_GROUP_CONTROL:
             if (win->cursor[0] == MESSAGE_INPUT && (u8)(win->cursor[1] - 0x50) < 8) {
                 TODrawChangeMacro2(win, win->cursor, &item);
+#ifdef FFX_MSG_LEGACY
+            } else if (win->wordIndex >= win->drawnWords || win->cursor[0] != MESSAGE_WAIT) {
+                TOSetDrawInfo(win->cursor, win, &item);
+#else
             } else if (win->cursor[0] == MESSAGE_WAIT) {
                 if (win->cursor[1] >= 0xC0) {
                     if (win->shownWords != win->drawnWords) {
@@ -476,6 +557,7 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
                 }
             } else {
                 TOSetDrawInfo(win->cursor, win, &item);
+#endif
             }
             break;
         case MESSAGE_GROUP_MACRO:
@@ -494,7 +576,15 @@ int _TODrawMessageWaitNormal(TOMsgWindow *win)
 
 int TOFirstInitMessageNormal(TOMsgWindow *win)
 {
+#ifdef FFX_MSG_LEGACY
+    _TOGetMessageWH(win->id, win->pageStart, &win->w, &win->h, win->fontMode, 0x100);
+#ifdef FFX_MSG_EARLY
+    win->textW = win->w;
+    win->textH = win->h;
+#endif
+#else
     _TOGetMessageWH(win->id, win->messageStart, &win->w, &win->h, win->fontMode, 0x100);
+#endif
     return 0;
 }
 
@@ -506,6 +596,7 @@ static inline void nextPageStart(TOMsgWindow *win)
     win->text = (u8 *)TOGetPageEndAddress(win->pageStart);
 }
 
+#ifndef FFX_MSG_EARLY
 /* The same page of the two other texts of the window */
 static inline void nextPrimaryAlternatePage(TOMsgWindow *win)
 {
@@ -518,6 +609,7 @@ static inline void nextPrimaryAlternatePage(TOMsgWindow *win)
     }
     win->alternateEnd = (u8 *)TOGetPageEndAddress(win->alternatePage);
 }
+#endif
 
 int _TOSetNewPageMessageNormal(TOMsgWindow *win)
 {
@@ -525,13 +617,18 @@ int _TOSetNewPageMessageNormal(TOMsgWindow *win)
     s16 y;
 
     nextPageStart(win);
+#ifndef FFX_MSG_LEGACY
     nextPrimaryAlternatePage(win);
+#endif
     win->shownWords = 0;
     win->drawnWords = 0;
     win->pageWords = TOGetWordCount(win->id, win->pageStart);
     if (win->speed == 0) {
         win->shownWords++;
     }
+#ifdef FFX_MSG_US
+    nextPrimaryAlternatePage(win);
+#endif
     _TOGetMessageWH(win->id, win->pageStart, &win->textW, &win->textH, win->fontMode, 1);
     if (TOGetMessageWindowMode() == 1) {
         x = win->x + (win->w - win->textW) / 2;
@@ -554,11 +651,15 @@ int _TOSetNewPageMessageNormal(TOMsgWindow *win)
 s32 _TOInitMessageNoWaitNormal(TOMsgWindow *win)
 {
     win->shownWords = 0;
+#if defined(FFX_MSG_LEGACY) || defined(FFX_TARGET_JP_INTL)
+    initMessageSpeed(win);
+#else
     if (TOGetFFXVideoMode()) {
         win->speed = 0x19;
     } else {
         win->speed = 0x1E;
     }
+#endif
     win->pageWords = TOGetWordCount(win->id, win->pageStart);
     win->fn[6] = _TOInitMessageNoWaitNormal;
     return 0;
@@ -609,11 +710,18 @@ int _TOFirstInitMessageNamesp(TOMsgWindow *win)
     u8 *text;
     s16 prefixWidth;
 
+#ifdef FFX_MSG_EARLY
+    text = win->pageStart;
+#endif
     win->w = 0;
     win->h = 0;
     win->textW = 0;
     win->textH = 0;
+#ifdef FFX_MSG_US
+    text = win->pageStart;
+#elif !defined(FFX_MSG_EARLY)
     text = win->messageStart;
+#endif
     while (*text != 0) {
         text = _TOGetMessageWH(win->id, text, &w, &h, win->fontMode, win->albhed | 3);
         if (win->creditName == 1) {
@@ -621,7 +729,9 @@ int _TOFirstInitMessageNamesp(TOMsgWindow *win)
                 w += TOGetChangeMacroWidth(0, g_TONameSeparatorMacro, win->fontMode);
             }
             prefixWidth = w;
+#ifndef FFX_MSG_LEGACY
             h = 0;
+#endif
         } else {
             h = 0;
             prefixWidth = 0;
@@ -642,11 +752,19 @@ int _TOInitMessageWaitNamesp(TOMsgWindow *win)
     win->shownWords = 0;
     win->revealTime = 0;
     win->wait = 0;
+#if defined(FFX_MSG_LEGACY) || defined(FFX_TARGET_JP_INTL)
+    initMessageSpeed(win);
+#else
     if (TOGetFFXVideoMode() != 0) {
         win->speed = 0x19;
     } else {
         win->speed = 0x1E;
     }
+#endif
+#ifdef FFX_MSG_EARLY
+    win->draw44 = 0;
+    win->revealStart = win->pageStart;
+#endif
     win->fn[6] = _TOInitMessageWaitNormal;
     resetTextColor(win);
     win->status = 1;
@@ -656,25 +774,31 @@ int _TOInitMessageWaitNamesp(TOMsgWindow *win)
 s32 TOTextScrollStep(TOMsgWindow *win)
 {
     win->shownWords = clamp_0(win->shownWords, win->pageWords);
+#ifdef FFX_MSG_LEGACY
+    if (win->shownWords >= win->pageWords) {
+#else
     if (win->shownWords >= win->pageWords && win->wait == 0) {
+#endif
         win->status = win->state = 2;
         if (*win->text == 0) {
             win->status = 3;
         }
         win->fn[5] = _TOWaitMessageWaitNormal;
+#ifdef FFX_MSG_LEGACY
+        win->fn[7] = TOTextScrollStepLang;
+#else
         win->fn[7] = TOTextScrollStep;
+#endif
     }
     TOTextScrollTick(win);
     win->shownWords = clamp_0(win->shownWords, win->pageWords);
     return 0;
 }
 
-extern TextItem g_TOTextItem;
-
 int _TODrawMessageWaitNamesp(TOMsgWindow *win)
 {
     /* DEBT(PADDING): the original frame has 64 unused bytes here, the size of the two locals of _TODrawMessageWaitNormal */
-    TOGlyphInfo unusedGlyph;
+    u32 unusedGlyph[8];
     TextItem unusedItem;
     u8 albhed_buf[0x10];
     int line = 0;
@@ -686,10 +810,20 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
     win->cursor = win->pageStart;
     g_TOTextItem = win->pageItem;
     it->box = win->box;
+#ifdef FFX_MSG_EARLY
+    g_TOTextItem.col = win->drawColor;
+#else
     g_TOTextItem.col = win->color;
+#endif
     it->fontMode = win->fontMode;
+#ifdef FFX_MSG_EARLY
+    start_x = win->box.x0;
+    win->draw44 = 0;
+    win->wordIndex = 0;
+#else
     win->wordIndex = 0;
     start_x = win->box.x0;
+#endif
     while (win->wordIndex < win->shownWords) {
         switch (TOGetGroup(*win->cursor)) {
         case MESSAGE_GROUP_CHARACTER:
@@ -723,8 +857,12 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
         case MESSAGE_GROUP_BREAK:
             if (line == 0) {
                 if (win->creditName == 1 && win->prefixWords > 0) {
+#ifdef FFX_MSG_LEGACY
+                    TODrawChangeMacro2(win, g_TONameSeparatorMacro, it);
+#else
                     macro = g_TONameSeparatorMacro;
                     TODrawChangeMacro2(win, macro, it);
+#endif
                 }
                 start_x = it->box.x0;
             } else {
@@ -741,6 +879,10 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
             }
             break;
         case MESSAGE_GROUP_CONTROL:
+#ifdef FFX_MSG_LEGACY
+            if (win->wordIndex >= win->drawnWords || win->cursor[0] != MESSAGE_WAIT) {
+                TOSetDrawInfo(win->cursor, win, it);
+#else
             if (win->cursor[0] == MESSAGE_WAIT) {
                 if (win->cursor[1] >= 0xC0) {
                     if (win->wordIndex >= win->drawnWords) {
@@ -754,6 +896,7 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
                 }
             } else {
                 TOSetDrawInfo(win->cursor, win, it);
+#endif
             }
             break;
         case MESSAGE_GROUP_MACRO:
@@ -778,7 +921,11 @@ int _TODrawMessageWaitNamesp(TOMsgWindow *win)
 s32 _TOCloseMessageWaitNamesp(TOMsgWindow *win)
 {
     win->fn[9] = _TOCloseMessageWaitNormal;
+#ifdef FFX_MSG_EARLY
+    win->drawColor.c[3] -= 0x10;
+#else
     win->color.c[3] -= 0x10;
+#endif
     win->state = 4;
     return 0;
 }
@@ -788,7 +935,7 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
     TOGlyphInfo glyph_buf;
     TextItem item;
     /* DEBT(PADDING): the original frame has 64 unused bytes here, as in _TODrawMessageWaitNamesp */
-    TOGlyphInfo unusedGlyph;
+    u32 unusedGlyph[8];
     TextItem unusedItem;
     u8 albhed_buf[0x10];
     int line = 0;
@@ -799,10 +946,20 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
     win->cursor = win->pageStart;
     item = win->pageItem;
     item.box = win->box;
+#ifdef FFX_MSG_EARLY
+    item.col = win->drawColor;
+#else
     item.col = win->color;
+#endif
     it->fontMode = win->fontMode;
+#ifdef FFX_MSG_EARLY
+    start_x = win->box.x0;
+    win->draw44 = 0;
+    win->wordIndex = 0;
+#else
     win->wordIndex = 0;
     start_x = win->box.x0;
+#endif
     while (win->wordIndex < win->shownWords) {
         switch (TOGetGroup(*win->cursor)) {
         case MESSAGE_GROUP_CHARACTER:
@@ -836,12 +993,20 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
         case MESSAGE_GROUP_BREAK:
             if (line == 0) {
                 if (win->creditName == 1 && win->prefixWords > 0) {
+#ifdef FFX_MSG_LEGACY
+                    TODrawMovieChangeMacro2(win, g_TONameSeparatorMacro, it);
+#else
                     TODrawChangeMacro2(win, g_TONameSeparatorMacro, it);
+#endif
                 }
                 start_x = it->box.x0;
             } else {
                 it->box.x0 = start_x;
+#if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_SEP28)
+                if (win->fontMode == 1) {
+#else
                 if (win->fontMode == 1 || win->fontMode == 3) {
+#endif
                     it->box.y0 += 0x16;
                 } else {
                     it->box.y0 += 0x16;
@@ -853,6 +1018,10 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
             }
             break;
         case MESSAGE_GROUP_CONTROL:
+#ifdef FFX_MSG_LEGACY
+            if (win->wordIndex >= win->drawnWords || win->cursor[0] != MESSAGE_WAIT) {
+                TOSetDrawInfo(win->cursor, win, it);
+#else
             if (win->cursor[0] == MESSAGE_WAIT) {
                 if (win->cursor[1] >= 0xC0) {
                     if (win->wordIndex >= win->drawnWords) {
@@ -866,6 +1035,7 @@ int _TODrawMovieMessageWaitNamesp(TOMsgWindow *win)
                 }
             } else {
                 TOSetDrawInfo(win->cursor, win, it);
+#endif
             }
             break;
         case MESSAGE_GROUP_MACRO:
@@ -896,12 +1066,20 @@ int _TOSetNewPageMessageNamesp(TOMsgWindow *win)
 
     nextPageStart(win);
     text = win->pageStart;
+#ifndef FFX_MSG_LEGACY
     nextPrimaryAlternatePage(win);
+#endif
     win->prefixWords = TOGetWordCountLimit(win->id, text, 3);
+#ifdef FFX_MSG_LEGACY
+    if (win->prefixWords > 0) {
+        win->prefixWords += TOGetWordCountLimit(win->id, g_TONameSeparatorMacro, 0);
+    }
+#else
     win->totalWords = win->prefixWords;
     if (win->prefixWords > 0) {
         win->totalWords += TOGetWordCountLimit(win->id, g_TONameSeparatorMacro, 0);
     }
+#endif
     if (win->creditName == 1) {
         text = _TOGetMessageWH(win->id, text, &w, &h, win->fontMode, win->albhed | 3);
         if (w > 0) {
@@ -910,22 +1088,40 @@ int _TOSetNewPageMessageNamesp(TOMsgWindow *win)
         win->prefixWidth = w;
         _TOGetMessageWH(win->id, text, &win->textW, &win->textH, win->fontMode, win->albhed | 1);
         win->textW += w;
+#ifdef FFX_MSG_LEGACY
+        win->shownWords = win->prefixWords;
+#else
         win->shownWords = win->totalWords;
+#endif
     } else {
         text = _TOGetMessageWH(win->id, text, &w, &h, win->fontMode, win->albhed | 3);
         _TOGetMessageWH(win->id, text, &win->textW, &win->textH, win->fontMode, win->albhed | 1);
+#ifdef FFX_MSG_LEGACY
+        win->shownWords = win->prefixWords;
+#else
         win->shownWords = win->totalWords;
+#endif
     }
+#ifdef FFX_MSG_EARLY
+    win->drawnWords = 0;
+#endif
     if (win->speed == 0) {
         win->shownWords++;
     }
+#ifndef FFX_MSG_EARLY
     win->drawnWords = 0;
+#endif
     win->pageWords = TOGetWordCount(win->id, win->pageStart);
     if (win->creditName == 1) {
+#ifdef FFX_MSG_LEGACY
+        if (win->prefixWidth > 0) {
+#else
         if (win->prefixWords > 0) {
+#endif
             win->pageWords += TOGetWordCount(0, TOGetChangeMacroAddress(0, g_TONameSeparatorMacro));
         }
     }
+#ifndef FFX_MSG_LEGACY
     if (win->prefixWords > 0) {
         s16 count = win->prefixWords;
         if (win->creditName == 1) {
@@ -935,10 +1131,15 @@ int _TOSetNewPageMessageNamesp(TOMsgWindow *win)
             win->hidden = 1;
         }
     }
+#endif
     x = win->x + (win->w - win->textW) / 2;
     y = win->y + (win->h - win->textH) / 2;
     TOSetRectDirect(&win->box.x0, x, y, win->textW, win->textH);
+#ifdef FFX_MSG_LEGACY
+    if (win->prefixWords > 0) {
+#else
     if (win->totalWords > 0) {
+#endif
         win->centered = 0;
     }
     if (win->hasInput == 1 && win->inputMode > 0) {

@@ -9,22 +9,33 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/atel_actor_table.h"
 
+/* The PAL build uses fixed addresses. The other link maps supply the same
+ * symbols used by the MFIFO accessors. The store immediate is signed. */
+#ifndef FFX_ADDR_g_SgMfifoSide
+#define FFX_ADDR_g_SgMfifoSide 0x57EB30
+#endif
+#ifndef FFX_ADDR_g_SgMfifoFullWaits
+#define FFX_ADDR_g_SgMfifoFullWaits 0x57EB3C
+#endif
+#define MFIFO_HI(addr) (((addr) + 0x8000) & 0xFFFF0000)
+#define MFIFO_LO(addr) ((s16)(addr))
+
 /* DEBT(FAKE): ee-gcc 2.9 schedules g_SgMfifoBase=a before g_SgMfifoBusyWaits=0 and lui v0,0x7000 before g_SgMfifoSide=0 when g_SgMfifoSide is non-volatile. */
 s32 Sg_MFIFOInitState(s32 a) {
 #if defined(_R5900) || defined(__R5900__)
     /* DEBT(REG): retain the g_SgMfifoSide base in a2 across the g_SgMfifoBase store; natural form 9 */
-    register s32 hi2 __asm__("$6") = 0x580000;
+    register s32 hi2 __asm__("$6") = MFIFO_HI(FFX_ADDR_g_SgMfifoSide);
     /* DEBT(REG): g_SgMfifoFullWaits clear uses a separate base in a1; natural form 9 */
     register s32 hi5 __asm__("$5");
     g_SgMfifoBusyWaits = 0;
     /* DEBT(ORDER): keep g_SgMfifoBusyWaits=0 ahead of g_SgMfifoBase=a and hi2 live in a2; natural form 9 */
     __asm__("" : "+r"(a) : "r"(hi2) : "memory");
     g_SgMfifoBase = a;
-    hi5 = 0x580000;
+    hi5 = MFIFO_HI(FFX_ADDR_g_SgMfifoFullWaits);
     /* DEBT(FAKE): prevent folding hi5 into hi2; natural form 9 */
     __asm__("" : : "r"(hi5));
-    *(s32 *)(uptr)(hi2 - 0x14d0) = 0; /* g_SgMfifoSide */
-    *(s32 *)(uptr)(hi5 - 0x14c4) = 0; /* g_SgMfifoFullWaits */
+    *(s32 *)(uptr)(hi2 + MFIFO_LO(FFX_ADDR_g_SgMfifoSide)) = 0;
+    *(s32 *)(uptr)(hi5 + MFIFO_LO(FFX_ADDR_g_SgMfifoFullWaits)) = 0;
 #else
     g_SgMfifoBusyWaits = 0;
     g_SgMfifoBase = a;
@@ -48,6 +59,12 @@ void *Sg_GetSpadPtr_thunk(void)
 {
     return Sg_GetSpadPtr();
 }
+
+#if defined(FFX_TARGET_OPM) && (defined(_R5900) || defined(__R5900__))
+/* Keep DMA writes before the branch, including the final channel-start store.
+ * The OPM timeout diagnostics below allow register reads in delay slots. */
+__asm__(".set volatile");
+#endif
 
 void Sg_MFIFOReset(void)
 {
@@ -134,6 +151,10 @@ void *SendSpadToMFIFO(void *addr)
     }
 }
 
+#if defined(FFX_TARGET_OPM) && (defined(_R5900) || defined(__R5900__))
+__asm__(".set novolatile");
+#endif
+
 void *Sg_MFIFOGetSpadPtr(void)
 {
     return Sg_GetSpadPtr();
@@ -147,11 +168,28 @@ void *Sg_MFIFOSendOrGetSpadPtr(void *addr)
     return Sg_GetSpadPtr();
 }
 
+#ifdef FFX_TARGET_OPM
+extern char g_SgMfifoLossFmt[], g_SgMfifoSeparator[], g_SgMfifoTimeoutFmt[];
+extern char g_SgVifStatFmt[], g_SgVifFbrstFmt[], g_SgVifErrFmt[], g_SgVifMarkFmt[];
+extern char g_SgVifCycleFmt[], g_SgVifModeFmt[], g_SgVifNumFmt[], g_SgVifMaskFmt[];
+extern char g_SgVifCodeFmt[], g_SgVifItopsFmt[], g_SgVifBaseFmt[], g_SgVifOfstFmt[];
+extern char g_SgVifTopsFmt[], g_SgVifItopFmt[], g_SgVifTopFmt[];
+
+/* volatile: the timeout dump samples the VIF1 and DMA registers in pairs (HW MMIO). */
+#define SG_DIAG_REG(offset) (*(volatile u32 *)(0x10000000 + (offset)))
+#endif
+
 void Sg_DbReport(void)
 {
+#ifdef FFX_TARGET_OPM
+    if (g_SgMfifoBusyWaits >= 4 || *(volatile s32 *)&g_SgMfifoFullWaits != 0) {
+        DebugPrintf(g_SgMfifoLossFmt, g_SgMfifoBusyWaits, *(volatile s32 *)&g_SgMfifoFullWaits);
+    }
+#else
     if (g_SgMfifoBusyWaits < 4) {
         *(volatile s32 *)&g_SgMfifoFullWaits; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
     }
+#endif
 }
 
 void Sg_MFIFOEnd(void)
@@ -189,6 +227,26 @@ void Sg_MFIFOSync(void)
         cnt--;
     }
     if (cnt == 0) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgMfifoSeparator);
+        DebugPrintf(g_SgMfifoTimeoutFmt, SG_DIAG_REG(0x9000));
+        DebugPrintf(g_SgVifStatFmt, SG_DIAG_REG(0x3C00), SG_DIAG_REG(0x9000));
+        DebugPrintf(g_SgVifFbrstFmt, SG_DIAG_REG(0x3C10), SG_DIAG_REG(0x9010));
+        DebugPrintf(g_SgVifErrFmt, SG_DIAG_REG(0x3C20), SG_DIAG_REG(0x9020));
+        DebugPrintf(g_SgVifMarkFmt, SG_DIAG_REG(0x3C30), SG_DIAG_REG(0x9030));
+        DebugPrintf(g_SgVifCycleFmt, SG_DIAG_REG(0x3C40), SG_DIAG_REG(0x9040));
+        DebugPrintf(g_SgVifModeFmt, SG_DIAG_REG(0x3C50), SG_DIAG_REG(0x9050));
+        DebugPrintf(g_SgVifNumFmt, SG_DIAG_REG(0x3C60), SG_DIAG_REG(0xE000));
+        DebugPrintf(g_SgVifMaskFmt, SG_DIAG_REG(0x3C70), SG_DIAG_REG(0xE010));
+        DebugPrintf(g_SgVifCodeFmt, SG_DIAG_REG(0x3C80), SG_DIAG_REG(0xE020));
+        DebugPrintf(g_SgVifItopsFmt, SG_DIAG_REG(0x3C90), SG_DIAG_REG(0xE030));
+        DebugPrintf(g_SgVifBaseFmt, SG_DIAG_REG(0x3CA0), SG_DIAG_REG(0xE040));
+        DebugPrintf(g_SgVifOfstFmt, SG_DIAG_REG(0x3CB0), SG_DIAG_REG(0xE050));
+        DebugPrintf(g_SgVifTopsFmt, SG_DIAG_REG(0x3CC0), SG_DIAG_REG(0xE060));
+        DebugPrintf(g_SgVifItopFmt, SG_DIAG_REG(0x3CD0), SG_DIAG_REG(0xF520));
+        DebugPrintf(g_SgVifTopFmt, SG_DIAG_REG(0x3CE0), SG_DIAG_REG(0xF590));
+        DebugPrintf(g_SgMfifoSeparator);
+#endif
         *(volatile s32 *)0x10003C10 = 9; /* volatile: VIF1_FBRST (HW MMIO) */
         ((struct { s32 x; } *)0x10009000)->x &= ~0x100;
         DebugPrintf(g_SgVifResetFmt, g_SgFrameCount);

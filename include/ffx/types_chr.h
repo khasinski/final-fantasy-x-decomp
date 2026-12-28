@@ -94,20 +94,24 @@ typedef struct {
 
 /* Header of a model file. Its u32 address words are relocated in place, read them with DISC_PTR. */
 struct ChrHdr {
-    u8 pad00[0x4];
+    u32 mappedBase;
     u16 version;
     u16 modelCount;
     u16 envelopeCount;
     u16 boneCount;
-    u8 pad0C[0x4];
+    u16 materialCount;
+    u16 pad0E;
     u32 models;      /* ChrSlotData[modelCount] */
     u32 positionEnvelopes;      /* ChrNormEntry[envelopeCount] */
     u32 materials;      /* addresses of the materials */
     u32 boneInit; /* ChrBoneInit[boneCount] */
-    u8 pad20[4];
+    u16 normalEnvelopeCount;
+    u16 pad22;
     u32 normalEnvelopes;      /* ChrNormEntry[envelopeCount] */
     u8 pad28[4];
     u16 collisionCount;
+    u16 pad2E;
+    u32 collisions;
 };
 
 typedef struct {
@@ -604,11 +608,15 @@ typedef struct ChrSlotData {
     u16 h2;
     u16 vertexCount;
     u16 partCount;
-    u8 pad08[8];
+    u32 positions; /* packed vertexCount triples */
+    u32 normals;   /* packed normalCount triples */
     u32 parts; /* ChrModelPart[partCount] */
     u8 pad14[2];
     u16 normalCount;
-    u16 h18;
+    u16 groupCount;
+    u16 pad1A;
+    u32 groups; /* cloth groups in 0x28-byte model records */
+    u8 pad20[8];
 } ChrSlotData;
 
 struct ChrEnt { /* size 0x30 */
@@ -616,7 +624,7 @@ struct ChrEnt { /* size 0x30 */
     Vec4 *normals;
     Vec4 *positions;
     void *work0C;
-    u8 pad10[4];
+    s32 clothVertexCount;
     float alpha;
     s8 hidden;
     u8 pad19[0x17];

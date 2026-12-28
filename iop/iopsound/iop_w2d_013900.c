@@ -36,9 +36,11 @@ s32 func_013900(void) {
     s32 max_free;
     s32 free_sz;
     u32 addr;
+#ifndef IOP_SOUND_EARLY
     u32 now_sp;
     u32 total_free;
     u32 max_cont;
+#endif
 
     imp_sysmem_14(D_016890, D_0165F0);
     imp_sysmem_14(D_0168BC, D_0165F0);
@@ -80,11 +82,13 @@ s32 func_013900(void) {
     }
 
     imp_sysmem_14(D_016958, D_0165F0, D_0165F0, total, max_free);
+#ifndef IOP_SOUND_EARLY
     imp_sysmem_14(D_016988);
     now_sp = func_00EFB0();
     total_free = imp_sysmem_8();
     max_cont = imp_sysmem_7();
     imp_sysmem_14(D_0169C4, D_06D26C, now_sp, total_free, max_cont);
     func_015AA0();
+#endif
     return total;
 }

@@ -9,10 +9,26 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
+#ifdef FFX_TARGET_OPM
+#include "vu0.h"
+extern char g_SgRadianError[];
+extern char g_SgCommonHeader[];
+extern char g_SgRadianErrorFmt[];
+void Sg_AssertMsg(int flag, const char *expr, const char *file, int line, char *fmt, int pc, ...);
+#endif
 
 static inline float sg_1201B0_deg2rad(float deg)
 {
     float rad = deg * 3.141592f / 180.0f;
+#ifdef FFX_TARGET_OPM
+    if (!(rad < 62.83184f && rad > -62.83184f)) {
+        s32 ra;
+
+        MIPS_STORE_RA_T7(&ra);
+        Sg_AssertMsg(2, g_SgRadianError, g_SgCommonHeader, 119, g_SgRadianErrorFmt, ra, rad);
+        return rad;
+    }
+#endif
     while (rad > 3.141592f) {
         rad -= 3.141592f * 2.0f;
     }

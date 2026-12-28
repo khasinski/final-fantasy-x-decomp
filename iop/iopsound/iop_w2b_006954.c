@@ -20,7 +20,7 @@ typedef struct Track {
     s32 wait_cnt;       /* 0x0F4 */
     u8 pad0F8[0x28];
     s16 gate_add;       /* 0x120 */
-    u8 pad122[0x0A];
+    u8 pad122[IOP_TRACK_TAIL(0x0A)];
     u16 cmd_cnt;        /* 0x12C */
     s16 tick_acc;       /* 0x12E */
     u8 pad130[0x07];
@@ -51,7 +51,11 @@ extern u8 func_009330(void);
 s32 func_006954(SeqCtrl *ctrl, void *arg1, Track *trk, s32 step) {
     do {
         if (trk->ptr != NULL && (trk->flagsE8 & 8) == 0) {
+#if IOP_SOUND_VERSION == 0x136
+            trk->tick_acc -= 120;
+#else
             trk->tick_acc -= (u16)D_019328;
+#endif
             if (trk->tick_acc <= 0) {
                 do {
                     s32 w;

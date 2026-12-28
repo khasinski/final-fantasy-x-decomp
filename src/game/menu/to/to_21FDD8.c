@@ -14,17 +14,31 @@
 
 void TOMenuInit(void)
 {
+#ifndef FFX_MSG_LEGACY
     g_TOMenuOpenFlag = 0;
     g_TkMenuTutoActive = 0;
+#endif
     g_TOMenuOpenParam = 0;
     g_TOMenuQueueA.count = 0;
     g_TOMenuQueueB.count = 0;
     TOMenuClearControlPadBuff();
 }
 
+#ifdef FFX_MSG_EARLY
+typedef struct MenuOpenTextIds {
+    u16 id[4];
+} MenuOpenTextIds;
+extern const MenuOpenTextIds g_TOMenuOpenTextIds;
+#endif
+
 int TOMenuOpen(int openParam)
 {
     u8 pad[0x90]; /* DEBT(PADDING): unused local area */
+#ifdef FFX_MSG_EARLY
+    /* The early code copies 0x601F, 0x6021, 0x6023 and a terminator
+     * to the stack even though it never reads the local copy. */
+    MenuOpenTextIds textIds = g_TOMenuOpenTextIds;
+#endif
 
     if (AtelGetHyoukaMenuEnable() != 1 && openParam == 0) {
         return 1;
@@ -32,20 +46,28 @@ int TOMenuOpen(int openParam)
     if (MsBattleGetStatus() != 0) {
         return 1;
     }
+#ifndef FFX_MSG_EARLY
     g_TOMenuOpenEnglish = MsGetSaveConfigEnglish();
     g_TOMenuOpenFlag = 1;
+#endif
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(2);
     g_TOMenuOpenParam = openParam;
     TOTransTextureMenu();
+#ifdef FFX_TARGET_SEP28
+    TOSeqInitScene(1);
+#else
     TOSeqBuffFlashScene(1);
+#endif
     TkMenuStart(openParam);
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(0);
+#ifndef FFX_MSG_EARLY
     if (g_TOMenuOpenEnglish != MsGetSaveConfigEnglish()) {
         TOSwapInternationalMessageWindow();
     }
     g_TOMenuOpenFlag = 0;
+#endif
     return 0;
 }
 

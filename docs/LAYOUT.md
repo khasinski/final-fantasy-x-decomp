@@ -13,7 +13,9 @@ The link order of the resident executable (`SCES_504.90`) is defined in `config/
 
 | `.text` Range | Tree | Description |
 |---|---|---|
-| `0x001008D8..0x002D9730` | `src/game/` | Core game subsystems |
+| `0x00100000..0x001000C8` | `src/sdk/crt0.S` | EE startup and exit stubs |
+| `0x001000C8..0x00100108` | `src/game/main/sg_1000C8.c` | Graphics setup and alignment |
+| `0x00100108..0x002D9730` | `src/game/` | Core game subsystems |
 | `0x002D9730..0x002D98A8` | `src/game/platform/` | `FFXIsPC`, `FFXIsDebug`, `FFXGetLang`, `FFXSetVideoMode`, `TkIsDebug` |
 | `0x002D98A8..0x002DBA00` | `src/sdk/libgraph/` | `sceGs*` graphics synthesiser library |
 | `0x002DBA00..0x002DC110` | `src/sdk/libdma/` | `sceDma*` DMA library |

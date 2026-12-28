@@ -10,6 +10,10 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsTransparentVisibleFmt[];
+#endif
+
 int MsSetChrFormation(int arg, int v) {
     u8 id = arg;
     BtlChr *c;
@@ -63,6 +67,15 @@ float MsGetChrGround(int arg) {
     return 0.0f;
 }
 
+#ifdef FFX_BTL_LEGACY
+int MsGetChrEventFlag(int a) {
+    u8 id = a;
+    if (MsBtlChrNumCheck(id)) {
+        return MsGetChr(id)->eventChr;
+    }
+    return 0;
+}
+#else
 int MsGetChrEventFlag(int a, int b) {
     int r = 0;
     u8 id = a;
@@ -77,6 +90,7 @@ int MsGetChrEventFlag(int a, int b) {
     }
     return r;
 }
+#endif
 
 int MsGetChrCursorFlag(int arg) {
     u8 id = arg;
@@ -377,6 +391,9 @@ int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags)
     r = 0;
     c = MsGetChr(id);
     chr = c->chr;
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsTransparentVisibleFmt, id, f1, f2, a, flags, chr);
+#endif
     if (chr != 0 && (flags & 1)) {
         c->opacity = f2;
         c->appearInvisibleFlag = 0;

@@ -10,12 +10,31 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceFieldEffectStart[];
+extern const char g_AtelTraceEffectStandby[];
+extern const char g_AtelTraceEffectStandbyDone[];
+extern const char g_AtelTraceEffectAppearError[];
+extern const char g_AtelTraceEventEffectStart[];
+extern const char g_AtelTraceEventEffectStartDone[];
+extern const char g_AtelTraceSepAlreadyPlaying[];
+extern const char g_AtelTraceSepVolumeTranslate[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void Native_00db_EventEffectRead(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    op->args.v0 = AtelPopStackInteger(a, ctx);
+    EvGameState *ctrl;
+    int id = AtelPopStackInteger(a, ctx);
+
+    ATEL_TRACE(g_AtelTraceFieldEffectStart, id);
+    op->args.v0 = id;
     AtelAllClearEffectFlag();
     AtelSetEffectState(1);
-    AtelGetCurCtrlWork();
+    ctrl = AtelGetCurCtrlWork();
+    ATEL_TRACE(g_AtelTraceEffectStandby, ctrl->activeFrames);
 }
 
 s32 Native_00db_EventEffectRead_Poll(Actor *a, s32 *op, ScriptCtx *ctx)
@@ -24,13 +43,17 @@ s32 Native_00db_EventEffectRead_Poll(Actor *a, s32 *op, ScriptCtx *ctx)
 
     AtelEventEffectRead(op[0]);
     if (MsEventEffectGetStat() == 1) {
-        AtelGetCurCtrlWork();
+        EvGameState *ctrl = AtelGetCurCtrlWork();
+        ATEL_TRACE(g_AtelTraceEffectStandbyDone, ctrl->activeFrames);
         r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+    } else {
+        ATEL_TRACE(g_AtelTraceEffectAppearError);
     }
     return r;
 }
 
 void Native_00dc_EventEffectStart(void) {
+    ATEL_TRACE(g_AtelTraceEventEffectStart);
 }
 
 s32 Native_00dc_EventEffectStart_Poll(Actor *a)
@@ -38,7 +61,8 @@ s32 Native_00dc_EventEffectStart_Poll(Actor *a)
     s32 v = AtelCheckEventEffectStart(a->id);
 
     if (v & ATEL_POLL_DONE) {
-        AtelGetCurCtrlWork();
+        EvGameState *ctrl = AtelGetCurCtrlWork();
+        ATEL_TRACE(g_AtelTraceEventEffectStartDone, ctrl->activeFrames);
     }
     return v;
 }
@@ -89,6 +113,7 @@ int Native_0193_SndTrackRequest(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     } else {
         flag = 0;
         b28 = TkGetSaveEventAddress()->effectMode;
+        ATEL_TRACE(g_AtelTraceSepAlreadyPlaying);
         i = 0;
         n = Atel_BinTableCount(a->blob);
         for (; i < n; i++) {
@@ -104,6 +129,7 @@ int Native_0193_SndTrackRequest(Actor *a, AtelOpState *op, ScriptCtx *ctx)
             vol = 0x3F;
         }
         if ((flag & 0x40) == 0) {
+            ATEL_TRACE(g_AtelTraceSepVolumeTranslate, v, 0xC, vol);
             SndSepVolumeTranslate(v, 0xC, vol);
         }
     }
@@ -127,6 +153,7 @@ int Native_01a0_SndSepPlay(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     } else {
         flag = 0;
         b28 = TkGetSaveEventAddress()->effectMode;
+        ATEL_TRACE(g_AtelTraceSepAlreadyPlaying);
         i = 0;
         n = Atel_BinTableCount(a->blob);
         for (; i < n; i++) {
@@ -141,6 +168,7 @@ int Native_01a0_SndSepPlay(Actor *a, AtelOpState *op, ScriptCtx *ctx)
             vol /= 2;
         }
         if ((flag & 0x40) == 0) {
+            ATEL_TRACE(g_AtelTraceSepVolumeTranslate, v, 0xC, vol);
             SndSepVolumeTranslate(v, 0xC, vol);
             SndSepPanTranslate(v, 0xC, pan);
         }

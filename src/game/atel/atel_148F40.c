@@ -5,10 +5,63 @@
  * for example party backup, shop price ratio, Al Bhed primers and help flags. */
 #include "common.h"
 #include "ffx/atel_rumble.h"
+#include "ffx/atel_expansion.h"
 #include "ffx/atel_movie.h"
 #include "ffx/chr_atel_ext.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/actor_resources.h"
+
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceQueueSepCount[];
+extern const char g_AtelTraceQueueSepContinue[];
+extern const char g_AtelTraceQueueSepFade[];
+extern const char g_AtelTraceSPKSync[];
+extern const char g_AtelTraceSPKMissing[];
+extern const char g_AtelTraceSPKVeryOld[];
+extern const char g_AtelTraceSPKOld[];
+extern const char g_AtelTraceSPKLoad[];
+extern const char g_AtelTraceSPKAddress[];
+extern const char g_AtelTraceSPKSize[];
+extern const char g_AtelTraceSPKDone[];
+extern const char g_AtelTraceClearSepLoads[];
+extern const char g_AtelTraceSepLoads[];
+extern const char g_AtelTraceSameSep[];
+extern const char g_AtelTraceRegistSep[];
+extern const char g_AtelTraceUnloadedSep[];
+extern const char g_AtelTraceStopSEB[];
+extern const char g_AtelTraceStopSEP[];
+extern const char g_AtelTraceWaterTrans[];
+extern const char g_AtelTraceWaterPlay[];
+extern const char g_AtelTraceEffectRead[];
+extern const char g_AtelTraceEffectUnknown[];
+extern const char g_AtelTraceBindFPTarget[];
+extern const char g_AtelTraceBindFPChr[];
+extern const char g_AtelTraceBindFPDObj[];
+extern const char g_AtelTraceBindFPGroup[];
+extern const char g_AtelTraceBindFPError[];
+extern const char g_AtelTraceRemoveFP[];
+extern const char g_AtelTraceAuronPatch[];
+extern const char g_AtelTraceAuronBody1[];
+extern const char g_AtelTraceAuronBody3[];
+extern const char g_AtelTraceSetBattleChrNum[];
+extern const char g_AtelTraceHideRikkuPart2[];
+extern const char g_AtelTraceActorPC[];
+extern const char g_AtelTraceMusicAuto[];
+extern const char g_AtelTraceReadMusic[];
+extern const char g_AtelTraceMusicSame[];
+extern const char g_AtelTraceMusicCross[];
+extern const char g_AtelTraceMusicStart[];
+extern const char g_AtelTraceMusicFade[];
+extern const char g_AtelTraceForceStopEffect[];
+extern const char g_AtelTraceInvalidHandle[];
+extern const char g_AtelTraceDisposeElem[];
+extern const char g_AtelTraceDisposedElem[];
+extern const char g_AtelTraceAlbhedRegist[];
+extern const char g_AtelTraceAlbhedDic[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
 
 void Atel_QueueSepLoads(ScrBlobQ *p);
 void AtelPushSepQueue(int a, int b);
@@ -27,6 +80,7 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
     int n = Atel_BinTableCount(p);
     int i;
 
+    ATEL_TRACE(g_AtelTraceQueueSepCount, g_AtelSepLoadCount);
     AtelClearSepQueue();
     for (i = 0; i < g_AtelSepLoadCount; i++) {
         int flags = g_AtelSepLoads[i].flags;
@@ -37,7 +91,9 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
             int j;
 
             for (j = 0; j < n; j++) {
-                if (Atel_BinTableEntryA(p, j) == id) {
+                int next = Atel_BinTableEntryA(p, j);
+                if (next == id) {
+                    ATEL_TRACE(g_AtelTraceQueueSepContinue, next);
                     found = 1;
                     break;
                 }
@@ -45,7 +101,9 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
             if (!found) {
                 int arg = (flags & 0x2000) ? 0x78 : 0xF0;
 
-                AtelPushSepQueue(g_AtelSepLoads[i].id, (flags & 0x4000) ? 0x168 : arg);
+                arg = (flags & 0x4000) ? 0x168 : arg;
+                ATEL_TRACE(g_AtelTraceQueueSepFade, g_AtelSepLoads[i].id, arg);
+                AtelPushSepQueue(g_AtelSepLoads[i].id, arg);
                 g_AtelSepLoads[i].flags &= ~0x8000;
             }
         }
@@ -59,6 +117,7 @@ int Atel_TransSepGroup(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, i
     int *q;
 
     while (SndSyncTrans(0) != 0) {
+        ATEL_TRACE(g_AtelTraceSPKSync);
         TkSyncV(0);
         TkSndUpdate2();
     }
@@ -68,34 +127,46 @@ int Atel_TransSepGroup(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, i
         flag = 1;
     }
     if (hdr == 0) {
+        ATEL_TRACE(g_AtelTraceSPKMissing);
         return 0;
     }
     q = hdr->sizes;
     {
         int w0 = *q++;
 
-        if ((w0 & 0xC0000000) != 0 && w0 >= 0) {
-            char *data = (char *)q + (sizeof(*hdr) - sizeof(*q));
-            int size = w0 & 0x3FFFFFFF;
+        if ((w0 & 0xC0000000) != 0) {
+            if (w0 < 0) {
+                ATEL_TRACE(g_AtelTraceSPKOld);
+            } else {
+                char *data = (char *)q + (sizeof(*hdr) - sizeof(*q));
+                int size;
 
-            while (idx > 0) {
-                data += size;
-                idx--;
-                size = *q++;
-            }
-            if (size != 0) {
-                ret = 1;
-                if (flag != 0 && sep_only != 0) {
-                    SndSepTransSepOnly(data, size);
-                } else {
-                    SndSepTransNonblock(data, size);
+                ATEL_TRACE(g_AtelTraceSPKLoad);
+                size = w0 & 0x3FFFFFFF;
+                while (idx > 0) {
+                    data += size;
+                    idx--;
+                    size = *q++;
+                }
+                ATEL_TRACE(g_AtelTraceSPKAddress, data);
+                ATEL_TRACE(g_AtelTraceSPKSize, size);
+                if (size != 0) {
+                    ret = 1;
+                    if (flag != 0 && sep_only != 0) {
+                        SndSepTransSepOnly(data, size);
+                    } else {
+                        SndSepTransNonblock(data, size);
+                    }
                 }
             }
+        } else {
+            ATEL_TRACE(g_AtelTraceSPKVeryOld);
         }
     }
     if (saved_idx >= 0) {
         AtelSetSepGroup(saved_idx);
     }
+    ATEL_TRACE(g_AtelTraceSPKDone);
     return ret;
 }
 
@@ -109,19 +180,23 @@ int AtelSndTransSepSPKDataGroup(ScrBlobQ *a, AtelSepHeader *b, int c)
 
 void AtelClearSepLoadCount(void)
 {
+    ATEL_TRACE(g_AtelTraceClearSepLoads);
     g_AtelSepLoadCount = 0;
 }
 
 int Atel_AddSepLoad(int id, int flags)
 {
-    int res = 1;
+    int res;
 
+    ATEL_TRACE(g_AtelTraceSepLoads, g_AtelSepLoadCount);
+    res = 1;
     if (g_AtelSepLoadCount < 8) {
         int i;
         int f;
 
         for (i = 0; i < g_AtelSepLoadCount; i++) {
             if (g_AtelSepLoads[i].id == id) {
+                ATEL_TRACE(g_AtelTraceSameSep, g_AtelSepLoads[i].id);
                 return -1;
             }
         }
@@ -130,13 +205,17 @@ int Atel_AddSepLoad(int id, int flags)
             f = flags | 0x10000;
         }
         if (f & (AtelGetSepGroupMask() << 16)) {
-            int idx = g_AtelSepLoadCount;
+            int idx;
+
+            ATEL_TRACE(g_AtelTraceRegistSep, id);
+            idx = g_AtelSepLoadCount;
 
             g_AtelSepLoads[idx].id = id;
             g_AtelSepLoads[idx].flags = flags | 0x8000;
             res = 0;
             g_AtelSepLoadCount = idx + 1;
         } else {
+            ATEL_TRACE(g_AtelTraceUnloadedSep, AtelGetSepGroupMask(), flags);
             res = 1;
         }
     }
@@ -466,16 +545,23 @@ void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
                         AtelScaleSepFadeFrames(0x7F);
                     }
                 } else {
+                    if (id < 0) {
+                        ATEL_TRACE(g_AtelTraceStopSEB, id & 0x7FFFFFFF);
+                    } else {
+                        ATEL_TRACE(g_AtelTraceStopSEP, id & 0x7FFFFFFF);
+                    }
                     SndSepStop(id);
                 }
             } else if (!play) {
                 int vol = (on != 0) ? 0x3F : 0x7F;
 
                 if ((flags & 0x40) == 0) {
+                    ATEL_TRACE(g_AtelTraceWaterTrans, id, 0xC, vol);
                     SndSepVolumeTranslate(id, 0xC, vol);
                 }
             }
             if (play) {
+                ATEL_TRACE(g_AtelTraceWaterPlay, id, 0x7F);
                 SndSepPlay(id, 0x3F, 0x7F);
             }
         }
@@ -646,20 +732,25 @@ void AtelSetBindObject(Actor *a)
 s32 AtelCheckEventEffectStart(s32 id)
 {
     s32 r = 0;
+    int status = MsEventEffectGetStat();
 
-    switch (MsEventEffectGetStat()) {
+    switch (status) {
     case 0:
     case 1:
     case 6:
         r = 0;
         break;
     case 3:
+        ATEL_TRACE(g_AtelTraceEffectRead);
         MsEventEffectStart(id);
         r = 0;
         break;
     case 5:
         AtelSetEffectState(0);
         r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+        break;
+    default:
+        ATEL_TRACE(g_AtelTraceEffectUnknown, status);
         break;
     }
     return r;
@@ -668,8 +759,9 @@ s32 AtelCheckEventEffectStart(s32 id)
 int Atel_EffectEndPoll(int id)
 {
     int r = 0;
+    int status = MsEventEffectGetStat();
 
-    switch (MsEventEffectGetStat()) {
+    switch (status) {
     case 0:
     case 6:
         r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
@@ -679,6 +771,9 @@ int Atel_EffectEndPoll(int id)
     case 3:
     case 5:
         r = 0;
+        break;
+    default:
+        ATEL_TRACE(g_AtelTraceEffectUnknown, status);
         break;
     }
     return r;
@@ -705,9 +800,12 @@ int Atel_EffectIdlePoll(int id)
 void AtelBindFp(Actor *a, int id, int target)
 {
     if (a->hdr->type == 1) {
-        int i = 0;
+        int i;
+        int bound;
 
-        for (; i < ATEL_PARTICLE_SLOTS; i++) {
+        ATEL_TRACE(g_AtelTraceBindFPTarget, id, target);
+        bound = 0;
+        for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
             u16 idAndFlags = a->particles[i].idAndFlags;
 
             if ((idAndFlags & ~ATEL_PARTICLE_HAS_POSITION) == 0) {
@@ -716,18 +814,27 @@ void AtelBindFp(Actor *a, int id, int target)
                 switch (a->bindingType) {
                 case ATEL_BIND_CHARACTER:
                     if (a->character != 0) {
+                        ATEL_TRACE(g_AtelTraceBindFPChr, i, id, target);
+                        bound = 1;
                         pppFpSetStickChr(id, a->character, target);
                     }
-                    return;
+                    break;
                 case ATEL_BIND_DOBJ:
+                    ATEL_TRACE(g_AtelTraceBindFPDObj, i, id, target);
+                    bound = 1;
                     pppFpSetStickMapDObj(id, target);
-                    return;
+                    break;
                 case ATEL_BIND_GROUP:
+                    ATEL_TRACE(g_AtelTraceBindFPGroup, i, id, target);
+                    bound = 1;
                     pppFpSetStickMap(id, target);
-                    return;
+                    break;
                 }
-                return;
+                break;
             }
+        }
+        if (!bound) {
+            do { ATEL_TRACE(g_AtelTraceBindFPError); } while (0);
         }
     }
 }
@@ -768,6 +875,7 @@ void AtelBindFpOff(Actor *a, s32 id) {
             for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
                 if (a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION) {
                     a->particles[i].idAndFlags = 0U;
+                    ATEL_TRACE(g_AtelTraceRemoveFP, i, id);
                     pppFpResetStick(id);
                 }
             }
@@ -776,6 +884,7 @@ void AtelBindFpOff(Actor *a, s32 id) {
         for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
             if ((a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION) == id) {
                 a->particles[i].idAndFlags = 0U;
+                ATEL_TRACE(g_AtelTraceRemoveFP, i, id);
                 pppFpResetStick(id);
             }
         }
@@ -785,6 +894,10 @@ void AtelBindFpOff(Actor *a, s32 id) {
 void TkChPatchM160(Chr *chr, int v)
 {
     if (chr != 0) {
+        ATEL_TRACE(g_AtelTraceAuronPatch);
+        ATEL_TRACE(g_AtelTraceAuronBody1, 2);
+        ATEL_TRACE(g_AtelTraceAuronBody3, 1);
+        ATEL_TRACE(g_AtelTraceAuronPatch);
         if (v != 0) {
             Ch_ModelSetHide(chr, 1, 1);
             Ch_ModelSetHide(chr, 2, 0);
@@ -805,6 +918,7 @@ void TkChSetBattleChrNum(Actor *a)
             v = 0xFF;
         }
         Ch_SetBattleChrNum(a->character, v);
+        ATEL_TRACE(g_AtelTraceSetBattleChrNum, a->character, v);
     }
 }
 
@@ -837,6 +951,7 @@ void TkCh_BindToElem(s32 a, Chr *b, Chr *c, s32 d, s32 e)
         {
             if (e == 0)
             {
+                ATEL_TRACE(g_AtelTraceHideRikkuPart2);
                 Ch_ModelSetHide(c, 1, 1);
             }
         }
@@ -847,8 +962,9 @@ void TkCh_BindToElem(s32 a, Chr *b, Chr *c, s32 d, s32 e)
 void func_0014A9D8(int id)
 {
     Actor *a = AtelGetBasicWork(id);
+    ActorBind *slot = AtelGetSlotBind(a, a->slotIdx);
 
-    AtelGetSlotBind(a, a->slotIdx);
+    ATEL_TRACE(g_AtelTraceActorPC, a->id, AtelGetBindPCOffset(a, slot), a->slotIdx);
 }
 
 void AtelAllClearEffectFlag(void)
@@ -874,9 +990,12 @@ int AtelGetEffectFlag(int bit)
 void AtelEventLoadMusic(ScrBlobQ *script)
 {
     int n = AtelGetBinHdrExpandMusic(script);
+    int autoPlay = n & 0x80000000;
 
-    if (n < 0) {
+    ATEL_TRACE(g_AtelTraceMusicAuto, n & 0xFFFF, ((u32)n >> 16) & 0x7FFF, autoPlay != 0);
+    if (autoPlay != 0) {
         n &= 0xFFFF;
+        ATEL_TRACE(g_AtelTraceReadMusic, n);
         AtelPs2DebugString(g_AtelStrLoadMusicStart);
         SndMusicRead(n);
         AtelPs2DebugString(g_AtelStrLoadMusicSyncWait);
@@ -894,20 +1013,26 @@ void AtelEventPlayMusic(ScrBlobQ *script)
         v &= 0xFFFF;
         if ((u32)v < 0x100) {
             if (SndGetNowPlayMusic() >= 0) {
-                if (SndGetNowPlayMusic() == v) {
+                if (SndGetNowPlayMusic() != v) {
+                    if (SndGetNowPlayMusic() >= 0) {
+                        ATEL_TRACE(g_AtelTraceMusicCross);
+                        SndMusicCrossStart(v, fade);
+                    } else {
+                        ATEL_TRACE(g_AtelTraceMusicStart);
+                        SndMusicStart(v);
+                    }
+                } else {
+                    do { ATEL_TRACE(g_AtelTraceMusicSame); } while (0);
                     return;
                 }
-                if (SndGetNowPlayMusic() >= 0) {
-                    SndMusicCrossStart(v, fade);
-                } else {
-                    SndMusicStart(v);
-                }
             } else {
+                ATEL_TRACE(g_AtelTraceMusicStart);
                 SndMusicStart(v);
             }
             AtelRegistMusicNumber(v);
         } else {
             if (SndGetNowPlayMusic() >= 0) {
+                ATEL_TRACE(g_AtelTraceMusicFade);
                 SndMusicVolumeFadeOut(SndGetNowPlayMusic(), fade);
             }
             AtelRegistMusicNumber(-1);
@@ -1052,6 +1177,7 @@ void AtelForceMusicAllStop(void)
 
 void AtelForceStopEffectOvl(void)
 {
+    ATEL_TRACE(g_AtelTraceForceStopEffect);
     opd_exit_from_ovl();
 }
 
@@ -1066,6 +1192,8 @@ void TkCh_Dispose(Chr *v)
 {
     if (!Ch_CheckHandle(v)) {
         Ch_Dispose(v);
+    } else {
+        ATEL_TRACE(g_AtelTraceInvalidHandle, v);
     }
 }
 
@@ -1138,9 +1266,15 @@ s32 Get_g_AtelShopRatio(void)
 
 void AtelBindElemOff(Actor *actor, s32 index)
 {
-    if (actor->attachments.bindings.parts.characters[index] != 0) {
-        TkCh_Dispose(actor->attachments.bindings.parts.characters[index]);
-        actor->attachments.bindings.parts.characters[index] = 0;
+    unsigned offset = index * sizeof(Chr *);
+    Chr **slots = actor->attachments.bindings.parts.characters;
+    Chr **slot = (Chr **)((char *)slots + offset);
+
+    if (*slot != 0) {
+        ATEL_TRACE(g_AtelTraceDisposeElem, actor->id, *slot);
+        TkCh_Dispose(*slot);
+        *slot = 0;
+        ATEL_TRACE(g_AtelTraceDisposedElem, actor->id, *slot);
     }
     if (index == 0 && actor->bindingId == 7 && actor->character != 0) {
         Ch_ModelSetHide(actor->character, 1, 0);
@@ -1168,12 +1302,16 @@ void AtelFlushAlbhedDic(void)
 
     if (g_AtelAlbhedDicFound != 0)
     {
+        ATEL_TRACE(g_AtelTraceAlbhedRegist);
         mask = g_TOAlbhedFlg;
         pending = g_AtelAlbhedDicBits;
         for (i = 0; i < 26; i++)
         {
             if (!((mask >> i) & 1) && ((pending >> i) & 1))
+            {
+                ATEL_TRACE(g_AtelTraceAlbhedDic, i);
                 TkMsImportantSet(i + 0xA004);
+            }
         }
     }
     g_AtelAlbhedDicFound = 0;

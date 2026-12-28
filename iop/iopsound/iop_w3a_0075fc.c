@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_log.h"
 
 typedef struct Track {
     u8 *ptr;            /* 0x000 */
@@ -55,7 +56,9 @@ typedef struct Track {
     s16 unk122;         /* 0x122 */
     s16 unk124;         /* 0x124 */
     s16 unk126;         /* 0x126 */
+#if IOP_SOUND_VERSION != 0x136
     s16 unk128;         /* 0x128 */
+#endif
     s16 unk12A;         /* 0x12A */
     s16 unk12C;         /* 0x12C */
     s16 unk12E;         /* 0x12E */
@@ -125,7 +128,7 @@ s32 func_0075FC(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (wave != NULL) {
         func_00B5EC(2, wave[1]);
     } else {
-        imp_sysmem_14(D_016080, D_0160A8, D_0160BC, count, D_0160C4);
+        IOP_LOG(D_016080, D_0160A8, D_0160BC, count, D_0160C4);
         func_00F0D4(0);
     }
 
@@ -193,9 +196,13 @@ s32 func_0075FC(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                     trk->unk104 = 0;
                     trk->unk124 = 0;
                     trk->unk12A = 0;
+#if IOP_SOUND_VERSION != 0x136
                     trk->unk133 = 2;
+#endif
                     trk->unk126 = 0;
+#if IOP_SOUND_VERSION != 0x136
                     trk->unk128 = 0;
+#endif
                     trk->unk130 = 0;
                     trk->unk0A4 = 0;
                     trk->unk084 = 0;
@@ -207,9 +214,14 @@ s32 func_0075FC(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                     trk->unk082 = 0;
                     trk->unk01C = 0;
                     trk->unk0F0 = 0;
+#if IOP_SOUND_VERSION != 0x136
                     trk->unk10C = -1;
+#endif
                     trk->unk122 = 0;
                     trk->unk120 = 0;
+#if IOP_SOUND_VERSION == 0x136
+                    trk->unk10C = -1;
+#endif
                     trk->unk0DC = 0;
                     trk->unk0D8 = 0;
                     trk->unk0D4 = 0;

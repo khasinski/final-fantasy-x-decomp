@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_log.h"
 
 typedef struct {
     void *entry;
@@ -14,6 +15,33 @@ typedef struct {
 extern S_ThreadDesc D_0191D4[];
 extern S_ThreadDesc D_0191E4[];
 extern s32 D_05A118;
+
+#if IOP_SOUND_VERSION <= 0x212
+extern s32 soundLogSema;
+
+void soundLogThread(void) {
+    while (1) {
+        imp_thsemap_8(soundLogSema);
+        imp_stdio_4(soundLogBuffer);
+        soundLogBuffer[0] = 0;
+    }
+}
+
+void soundLogAppend(char *message) {
+    if (imp_sysclib_27(message) != 0) {
+        imp_sysclib_23(soundLogBuffer + imp_sysclib_27(soundLogBuffer), message);
+        imp_thsemap_7(soundLogSema);
+    }
+}
+
+#if IOP_SOUND_VERSION <= 0x20d
+#define WORKER_THREADS 13
+#else
+#define WORKER_THREADS 17
+#endif
+#else
+#define WORKER_THREADS 16
+#endif
 
 s32 func_015B20(void) {
     S_ThreadParam tp;
@@ -43,7 +71,7 @@ s32 func_015B20(void) {
         }
         p->tid = tid;
         p++;
-    } while (p < D_0191E4 + 16);
+    } while (p < D_0191E4 + WORKER_THREADS);
 
     imp_sifcmd_14(0);
 

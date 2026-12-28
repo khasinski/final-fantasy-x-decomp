@@ -12,6 +12,69 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/globals.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceSaveIndex[];
+extern const char g_AtelTraceCrossPlay[];
+extern const char g_AtelTraceNoPlayMusic[];
+extern const char g_AtelTracePlayMusic[];
+extern const char g_AtelTraceMusicFadeOut[];
+extern const char g_AtelTraceBindDivider[];
+extern const char g_AtelTraceBindError[];
+extern const char g_AtelTraceAttach[];
+extern const char g_AtelTraceClearItem[];
+extern const char g_AtelTraceChangeWakka[];
+extern const char g_AtelTraceNoWakka[];
+extern const char g_AtelTraceCardMode[];
+extern const char g_AtelTraceCardUnregistered[];
+extern const char g_AtelTraceCardUnformatted[];
+extern const char g_AtelTraceCardCacheEntry[];
+extern const char g_AtelTraceCardNoEntry[];
+extern const char g_AtelTraceCardCheck[];
+extern const char g_AtelTraceCardNoFile[];
+extern const char g_AtelTraceCardFileExists[];
+extern const char g_AtelTraceCardErrorFile[];
+extern const char g_AtelTraceCardError[];
+extern const char g_AtelTraceCardNoDir[];
+extern const char g_AtelTraceCardOpenError[];
+extern const char g_AtelTraceCardOpen[];
+extern const char g_AtelTraceCardNotFound[];
+extern const char g_AtelTraceKeepBattlePos[];
+extern const char g_AtelTraceBindEffect[];
+extern const char g_AtelTraceBindEffectOn[];
+extern const char g_AtelTraceBindEffectOff[];
+extern const char g_AtelTraceNoResetMotion[];
+extern const char g_AtelTraceSeekModule[];
+extern const char g_AtelTraceSeekVoice[];
+extern const char g_AtelTraceSeekSector[];
+extern const char g_AtelTraceEffectLevel[];
+extern const char g_AtelTraceEffectError[];
+extern const char g_AtelTraceHamonOn[];
+extern const char g_AtelTraceHamonOff[];
+extern const char g_AtelTraceHamonWave[];
+extern const char g_AtelTraceHamonInit[];
+extern const char g_AtelTraceHamonColor[];
+extern const char g_AtelTraceHamonLimit[];
+extern const char g_AtelTraceHalfTurn[];
+extern const char g_AtelTraceSummonMask[];
+extern const char g_AtelTraceSummonId[];
+extern const char g_AtelTraceSummonInvalid[];
+extern const char g_AtelTraceAlreadyLearned[];
+extern const char g_AtelTraceLearnCommand[];
+extern const char g_AtelTraceChangeBattleField[];
+extern const char g_AtelTraceClearOtakaraItems[];
+extern const char g_AtelTraceEquipWakka[];
+extern const char g_AtelTraceMatchesSave[];
+extern const char g_AtelTraceSummonCurrentMask[];
+extern const char g_AtelTraceSummonTotalMask[];
+extern const char g_AtelTraceSummonMaskBit[];
+extern const char g_AtelTraceSummonState[];
+extern const char g_AtelTraceChoiceData[];
+extern const char g_AtelTraceChoiceList[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 int Native_013e_WorkerSetRunInBattleEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
@@ -19,12 +82,19 @@ int Native_013e_WorkerSetRunInBattleEnd(Actor *a, AtelOpState *op, ScriptCtx *ct
     return on;
 }
 
+#ifdef FFX_MSG_EARLY
+#define ATEL_MACRO_SECTION(id) EE_PROTO(u16 *(*)(int), MacroDic_Section)(id HOST_ONLY(, 0))
+#else
+#define ATEL_MACRO_SECTION(id) MacroDic_Section(id, TkGetSaveConfigEnglish())
+#endif
+
 u8 *Native_013f_MacroDicText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int k = AtelPopStackInteger(a, ctx) * 2;
+    int k = AtelPopStackInteger(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
-    u16 *t = MacroDic_Section(id, TkGetSaveConfigEnglish());
+    u16 *t = ATEL_MACRO_SECTION(id);
 
+    k *= 2;
     if (AtelGetSaveConfigHiragana()) {
         k++;
     }
@@ -56,7 +126,7 @@ int Native_0140_MsgBuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     dst = AtelGetRealVarAdrs(a, dst_var);
     arrVar.integer = AtelGetRealVarAdrs(a, arrVar.id);
     dst[0] = 0;
-    tab = MacroDic_Section(id, TkGetSaveConfigEnglish());
+    tab = ATEL_MACRO_SECTION(id);
     strcat(dst, g_AtelChoiceTextPrefixCode);
     for (i = 0; i < count; i++) {
         int k = *arrVar.integer++ * 2;
@@ -600,6 +670,7 @@ int Native_016f_BackupEventJump(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     r->resume.entry = v;
     r->resume.eventId = AtelGetNowEventJumpId();
+    ATEL_TRACE(g_AtelTraceSaveIndex, AtelGetNowEventJumpId(), v);
     TkBackupEventJump(r);
     return v;
 }
@@ -611,6 +682,7 @@ int Native_0170_BackupEventJump(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     r->resume.entry = x;
     r->resume.eventId = y;
+    ATEL_TRACE(g_AtelTraceSaveIndex, y, x);
     TkBackupEventJump(r);
     return x;
 }
@@ -695,8 +767,11 @@ int Native_017e_MusicCrossStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
 
     if (SndGetNowPlayMusic() >= 0) {
+        ATEL_TRACE(g_AtelTraceCrossPlay, y);
         SndMusicCrossStart(y, x);
     } else {
+        ATEL_TRACE(g_AtelTraceNoPlayMusic);
+        ATEL_TRACE(g_AtelTracePlayMusic, y);
         SndMusicReplayPointClear(y);
         SndMusicStart(y);
     }
@@ -786,6 +861,7 @@ int Native_0188_MusicFadeOut(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
     int id;
 
+    ATEL_TRACE(g_AtelTraceMusicFadeOut, AtelGetMusicNumber(), v);
     if (v <= 0) {
         id = AtelGetMusicNumber();
         SndMusicStop(id);
@@ -803,6 +879,7 @@ int Native_01f8_MusicFadeOutTrack(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int id;
 
+    ATEL_TRACE(g_AtelTraceMusicFadeOut, y, x);
     if (x <= 0) {
         id = AtelGetMusicNumber();
         SndMusicStop(id);
@@ -913,6 +990,13 @@ int Native_0196_FpBindAttached(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     case ATEL_BIND_GROUP:
     case ATEL_BIND_DOBJ:
         AtelBindFp(a, v, a->bindingId);
+#ifdef FFX_TARGET_SEP28
+        break;
+    default:
+        printf(g_AtelTraceBindDivider);
+        printf(g_AtelTraceBindError);
+        printf(g_AtelTraceBindDivider);
+#endif
     }
     return 1;
 }
@@ -967,6 +1051,7 @@ int Native_019a_AttachChrDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int z = AtelPopStackInteger(a, ctx);
 
     if (a->character != 0) {
+        ATEL_TRACE(g_AtelTraceAttach);
         yiAttachChrDObj(z, (sptr)a->character, x);
     }
     return 1;
@@ -1112,6 +1197,7 @@ void Native_01a7_BtlGet(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     st->reward.phase = 0;
     st->reward.inventoryFull = f;
     if (f == 0) {
+        ATEL_TRACE(g_AtelTraceClearItem);
         MsBtlGetInit();
     }
 }
@@ -1139,6 +1225,7 @@ int Native_01a7_BtlGet_Poll(Actor *a, AtelOpState *op) {
 
 int Native_01a7_BtlGet_Result(Actor *a, AtelOpState *op) {
     if (op->reward.inventoryFull != 0) {
+        ATEL_TRACE(g_AtelTraceClearItem);
         MsBtlGetInit();
     }
     return 1;
@@ -1214,7 +1301,10 @@ int Native_01b7_ChangeWeaponWakka(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     if (MsEquipmentHasUnmarked()) {
         MsChangeWeaponWakka(v);
+        ATEL_TRACE(g_AtelTraceChangeWakka, v);
         r = 1;
+    } else {
+        ATEL_TRACE(g_AtelTraceNoWakka);
     }
     return r;
 }
@@ -1304,6 +1394,7 @@ void Native_01c5_AlBhedDictionary(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     g->f210.w &= ~0x10;
     x = AtelPopStackInteger(a, ctx);
     y = AtelPopStackInteger(a, ctx);
+    ATEL_TRACE(g_AtelTraceCardMode, x);
     op->card.port = y;
     op->card.mode = x;
     op->card.phase = 0;
@@ -1384,6 +1475,7 @@ static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
             if (op->card.mode == 1) {
                 op->card.result = 4;
             } else {
+                ATEL_TRACE(g_AtelTraceCardUnregistered);
                 op->card.result = 2;
             }
             if (g_AtelCardType != 2) {
@@ -1409,6 +1501,7 @@ static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
                         op->card.result = 4;
                     }
                 } else {
+                    ATEL_TRACE(g_AtelTraceCardUnformatted);
                     if (g_AtelCardType != 2) {
                         op->card.result = 0;
                     } else {
@@ -1468,16 +1561,18 @@ static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
         }
         if (res6 == 1) {
             int idx = TkParseLast2Digits(g_AtelCardDirEntry.name);
+            ATEL_TRACE(g_AtelTraceCardCacheEntry, idx);
             g_AtelCardSlotUsedMask[idx / 32] |= 1 << idx;
             op->card.phase = 7;
             return AlBhedDictionary_Step(op, 7, ret);
         }
-        if (res6 != 0) {
-            op->card.phase = 2;
-            break;
+        if (res6 == 0) {
+            op->card.phase = 8;
+            return AlBhedDictionary_Step(op, 8, ret);
         }
-        op->card.phase = 8;
-        return AlBhedDictionary_Step(op, 8, ret);
+        ATEL_TRACE(g_AtelTraceCardNoEntry);
+        op->card.phase = 2;
+        break;
     }
     case 8: {
         int idx;
@@ -1491,6 +1586,7 @@ static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
             return AlBhedDictionary_Step(op, 8, ret);
         }
         TkMcMakeFilePath(g_AtelCardPathBuf, g_MenuSaveFilePath, idx);
+        ATEL_TRACE(g_AtelTraceCardCheck, g_AtelCardPathBuf);
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 9;
             return AlBhedDictionary_Step(op, 9, ret);
@@ -1507,11 +1603,13 @@ static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
             op->card.phase = 2;
         }
         if (res9 == 0) {
+            ATEL_TRACE(g_AtelTraceCardNoFile);
             op->card.phase = 8;
             op->card.slot++;
             break;
         }
         if (res9 == 1) {
+            ATEL_TRACE(g_AtelTraceCardFileExists);
             if (g_AtelCardDirEntry.size == sizeof(SaveFile)) {
                 if (op->card.mode == 1) {
                     op->card.result = 4;
@@ -1524,25 +1622,30 @@ static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
                 op->card.result = 4;
                 return AlBhedDictionary_Step(op, 0x12, ret);
             }
+            ATEL_TRACE(g_AtelTraceCardErrorFile);
             op->card.phase = 8;
             op->card.slot++;
             break;
         }
-        if (res9 != -4) {
-            op->card.phase = 2;
+        if (res9 == -4) {
+            ATEL_TRACE(g_AtelTraceCardNoDir);
+            op->card.phase = 8;
+            op->card.slot++;
             break;
         }
-        op->card.phase = 8;
-        op->card.slot++;
+        ATEL_TRACE(g_AtelTraceCardError);
+        op->card.phase = 2;
         break;
     }
     case 0xA:
-        if (TkMcOpen(g_AtelCardPathBuf, 1) != 0) {
-            op->card.phase = 2;
-            break;
+        if (TkMcOpen(g_AtelCardPathBuf, 1) == 0) {
+            ATEL_TRACE(g_AtelTraceCardOpen, g_AtelCardPathBuf);
+            op->card.phase = 0xB;
+            return AlBhedDictionary_Step(op, 0xB, ret);
         }
-        op->card.phase = 0xB;
-        return AlBhedDictionary_Step(op, 0xB, ret);
+        ATEL_TRACE(g_AtelTraceCardOpenError, g_AtelCardPathBuf);
+        op->card.phase = 2;
+        break;
     case 0xB: {
         int st = MenuSave_McSync(1, 0, &g_AtelCardFileHandle);
         if (st == 0) {
@@ -1662,6 +1765,7 @@ int Native_01c5_AlBhedDictionary_Result(Actor *a, AtelOpState *op)
     } else if (r == 6) {
         AtelRegistAlbhedDic(op->card.found, op->card.dictionary);
         if (op->card.found == 0) {
+            ATEL_TRACE(g_AtelTraceCardNotFound);
             r = 2;
         }
     }
@@ -1681,6 +1785,7 @@ int Native_01cb_SetKeepBattlePos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
     t->flags38.raw |= 4;
+    ATEL_TRACE(g_AtelTraceKeepBattlePos, t->id);
     return 1;
 }
 
@@ -1701,7 +1806,9 @@ int Native_01ce_BindEffDrawOn(Actor *a) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
             op_et_bindeff(a->character);
+            ATEL_TRACE(g_AtelTraceBindEffect, a->id, a->character);
             op_et_bindeff_draw_on(a->character);
+            ATEL_TRACE(g_AtelTraceBindEffectOn, a->id, a->character);
             a->flags38.raw |= 0x10;
         }
     }
@@ -1712,6 +1819,7 @@ int Native_01cf_BindEffDrawOff(Actor *a) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
             op_et_bindeff_draw_off(a->character);
+            ATEL_TRACE(g_AtelTraceBindEffectOff, a->id, a->character);
             a->flags38.raw &= ~0x10;
         }
     }
@@ -1776,6 +1884,7 @@ int Native_01df_SetKeepBattleMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
     if (t->bindingType == ATEL_BIND_CHARACTER) {
+        ATEL_TRACE(g_AtelTraceNoResetMotion, t->id);
         t->flags38.raw |= 8;
     }
     return 1;
@@ -1808,17 +1917,24 @@ int Native_01d2_MsgTextMatchesSave(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     char *s;
     int r;
 
+#ifdef FFX_TARGET_JP
+    s = Msg_Text1(v);
+#elif defined(FFX_MSG_EARLY)
+    s = Msg_TextAlt(v);
+#else
     if (TkGetSaveConfigEnglish()) {
         s = Msg_Text1(v);
     } else {
         s = Msg_TextAlt(v);
     }
+#endif
     r = strcmp(s, p->textEC);
     if (r != 0) {
         r = 0;
     } else {
         r = 1;
     }
+    ATEL_TRACE(g_AtelTraceMatchesSave, r);
     return r;
 }
 
@@ -1866,6 +1982,7 @@ int Native_01d5_CdQueueModuleRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
+    ATEL_TRACE(g_AtelTraceSeekModule, y, x);
     vt->f88(y, x);
     return 1;
 }
@@ -1882,6 +1999,7 @@ int Native_01d6_VoiceGetStreamPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         v = 0;
     } else {
         v = Atel_StreamSeek(0, &buf[1], &buf[0], v, t);
+        ATEL_TRACE(g_AtelTraceSeekVoice, v);
         vt->f8C(v);
     }
     return v;
@@ -1891,6 +2009,7 @@ int Native_01d7_CdQueueSector(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     SysVt *vt = GetCD();
     int v = AtelPopStackInteger(a, ctx);
 
+    ATEL_TRACE(g_AtelTraceSeekSector, v);
     vt->f8C(v);
     return v;
 }
@@ -1997,13 +2116,21 @@ u8 *AtelGetSaveMes(int x) {
 }
 
 int Native_01d9_SetChr6Name(void) {
+#ifndef FFX_MSG_EARLY
     char buf[256];
+#endif
     char *s = (char *)AtelGetSaveMes(0x202C);
 
+#ifndef FFX_MSG_EARLY
+#ifdef FFX_MSG_US
+    if (FFXGetLang() == 0 && TkGetSaveConfigEnglish() == 0) {
+#else
     if (TkGetSaveConfigEnglish() == 0) {
+#endif
         Atel_NameToLang1((u8 *)s, buf);
         s = buf;
     }
+#endif
     strcpy(MsGetSaveChrName(6), s);
     return 1;
 }
@@ -2014,9 +2141,11 @@ int Native_01e0_ChrSetEffectLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
             Ch_EffectSetEffectLevel(a->character, v);
+            ATEL_TRACE(g_AtelTraceEffectLevel, a->id, v);
             return 1;
         }
     }
+    ATEL_TRACE(g_AtelTraceEffectError, a->id);
     return 0;
 }
 
@@ -2030,10 +2159,12 @@ int Native_01e1_ChrGetEffectLevel(Actor *a) {
 }
 
 int Native_01e2_EnableHamonEffect(void) {
+    ATEL_TRACE(g_AtelTraceHamonOn);
     return yiScreff_enable();
 }
 
 int Native_01e3_DisableHamonEffect(void) {
+    ATEL_TRACE(g_AtelTraceHamonOff);
     return yiScreff_disable();
 }
 
@@ -2043,10 +2174,12 @@ int Native_01e4_SetHamonWave(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float frequency = AtelPopStackFloat(a, ctx);
     float phaseSpeed = AtelPopStackFloat(a, ctx);
 
+    ATEL_TRACE(g_AtelTraceHamonWave, phaseSpeed, frequency, amplitude, alpha);
     return yiScreff_setWave(phaseSpeed, frequency, amplitude, alpha);
 }
 
 int Native_021e_InitHamonParam(void) {
+    ATEL_TRACE(g_AtelTraceHamonInit);
     yiScreff_initParam();
     return 1;
 }
@@ -2056,6 +2189,7 @@ int Native_01e5_SetHamonColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int g = AtelPopStackInteger(a, ctx);
     int r = AtelPopStackInteger(a, ctx);
 
+    ATEL_TRACE(g_AtelTraceHamonColor, r, g, b);
     return yiScreff_setColor(r, g, b);
 }
 
@@ -2065,6 +2199,7 @@ int Native_01e6_SetHamonFadeLine(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
 
     yiScreff_setFadeLine(id, f1, f0);
+    ATEL_TRACE(g_AtelTraceHamonLimit, id, f1, f0);
     return id;
 }
 
@@ -2087,6 +2222,7 @@ float Native_01f0_SetHalfTurnAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
 
     AtelSetHalfTurnAngle(f);
+    ATEL_TRACE(g_AtelTraceHalfTurn, f);
     return f;
 }
 
@@ -2103,12 +2239,17 @@ int Native_01f2_GetSummonJoinMask(void) {
             mask |= 1 << i;
         }
     }
+    ATEL_TRACE(g_AtelTraceSummonMask, mask);
     return mask;
 }
 
 int Native_01f3_SummonChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
+#ifdef FFX_MSG_EARLY
+    char tmp[16];
+#else
     char tmp[32];
+#endif
     int n = 0;
     int cnt = 0;
     int i;
@@ -2120,6 +2261,8 @@ int Native_01f3_SummonChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     dstVar.id = AtelPopStackInteger(a, ctx);
     mask1 = AtelPopStackInteger(a, ctx);
     mask2 = AtelPopStackInteger(a, ctx);
+    ATEL_TRACE(g_AtelTraceSummonCurrentMask, mask2);
+    ATEL_TRACE(g_AtelTraceSummonTotalMask, mask1);
     mask = mask1 | mask2;
 
     dstVar.text = AtelGetRealVarAdrs(a, dstVar.id);
@@ -2129,13 +2272,14 @@ int Native_01f3_SummonChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         int st = 0;
 
         if ((mask >> i) & 1) {
+            st = 1;
             if ((mask2 >> i) & 1) {
+                ATEL_TRACE(g_AtelTraceSummonMaskBit, st << i);
                 st = 2;
-            } else {
-                st = 1;
             }
         }
         if (st != 0) {
+            ATEL_TRACE(g_AtelTraceSummonState, i, st);
             if (n != 0) {
                 strcat(dstVar.text, g_AtelChoiceNewlineCode);
             }
@@ -2168,11 +2312,13 @@ int Native_01f4_MaskNthBitHigh(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     for (i = 8; i < 16; i++) {
         if ((mask >> i) & 1) {
             if (want == n) {
+                ATEL_TRACE(g_AtelTraceSummonId, i);
                 return i;
             }
             n++;
         }
     }
+    ATEL_TRACE(g_AtelTraceSummonInvalid, want, n);
     return -1;
 }
 
@@ -2252,6 +2398,7 @@ void Native_0216_LearnCommandMsg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     if (MsGetSaveCommand(chr, cmd)) {
         op->learn.phase = 2;
+        ATEL_TRACE(g_AtelTraceAlreadyLearned, chr, cmd, cmd);
         return;
     }
     SndSepPlaySimple(0x80000026);
@@ -2260,7 +2407,11 @@ void Native_0216_LearnCommandMsg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     ev->flags.w |= 0x4000000;
     TOSetMacroCommandBaseType(win, 0, 0);
     TOSetMacroCommandBaseType(win, 1, 0);
+#if defined(FFX_MSG_US) || defined(FFX_TARGET_SEP28)
+    TOSetMacroCommandNumber(win, 0, (sptr)MsGetSaveChrName(chr));
+#else
     TOSetMacroCommandNumber(win, 0, (sptr)TOGetSaveChrName(chr));
+#endif
     TOSetMacroCommandNumber(win, 1, (sptr)TkMn2GetCommandName(cmd));
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0x100);
@@ -2313,8 +2464,10 @@ int Native_0216_LearnCommandMsg_Poll(Actor *a, AtelOpState *op) {
 int Native_0216_LearnCommandMsg_Result(Actor *a, AtelOpState *op) {
     int h = op->learn.character;
     int k = op->learn.command;
-    GameFlags *f = &AtelGetCurCtrlWork()->flags;
+    GameFlags *f;
 
+    ATEL_TRACE(g_AtelTraceLearnCommand, h, k, k);
+    f = &AtelGetCurCtrlWork()->flags;
     f->b.b26 = 0;
     Atel_UcResume();
     return MsSetSaveCommandWithPrefix(h, k, 1);
@@ -2364,6 +2517,7 @@ int Native_020f_SetForceBattleMap(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelSetForceBattleMapId(AtelPopStackInteger(a, ctx));
     v = Atel_GetBattleMapId(AtelGetNowEventJumpMapNo());
     Enc_ResetAll(v);
+    ATEL_TRACE(g_AtelTraceChangeBattleField, v);
     return v;
 }
 
@@ -2447,6 +2601,7 @@ int Native_0215_SetLegendAbility(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_0217_BtlGetInit(void) {
+    ATEL_TRACE(g_AtelTraceClearOtakaraItems);
     MsBtlGetInit();
     return 1;
 }
@@ -2491,6 +2646,7 @@ int Native_021d_PrimerHandOut(void) {
         int id = *p;
 
         if ((MsGetSaveWeapon(id, &buf.name)->flags >> 3) & 1) {
+            ATEL_TRACE(g_AtelTraceEquipWakka);
             MsEquipSaveWeapon(0, 0, id);
             r = 1;
             TkMsSetSaveParamAll();
@@ -2650,9 +2806,11 @@ int Native_0235_GetAlbhedDicBits(void) {
 char *Native_0236_MsgGetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
+#ifndef FFX_TARGET_JP
     if (TkGetSaveConfigEnglish()) {
         return Msg_Text1(v);
     }
+#endif
     return Msg_Text(v);
 }
 
@@ -2673,6 +2831,8 @@ int Native_0237_BuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     dstVar.text = AtelGetRealVarAdrs(a, dstVar.id);
     srcVar.strings = AtelGetRealVarAdrs(a, srcVar.id);
+    ATEL_TRACE(g_AtelTraceChoiceData, dstVar.text);
+    ATEL_TRACE(g_AtelTraceChoiceList, srcVar.strings);
     *dstVar.text = 0;
     strcat(dstVar.text, g_AtelChoiceTextPrefixCode);
     for (i = 0; i < cnt; i++) {
@@ -2701,6 +2861,8 @@ int Native_0237_BuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         }
     }
     strcat(dstVar.text, g_AtelChoiceEndColorCode);
+#ifndef FFX_TARGET_JP
     strcpy(dstVar.text + strlen(dstVar.text) + 1, dstVar.text);
+#endif
     return n << 8;
 }

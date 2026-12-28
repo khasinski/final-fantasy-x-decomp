@@ -2,7 +2,13 @@
 #include "ffx/dma_channel.h"
 #include "p4_overlay.h"
 
+#ifdef FFX_EFFECT_EARLY_SPRITES
+extern void func_002B37A0(void);
+
+void opus_scanline_sprites_draw_split(u_long64 *tex0)
+#else
 void opus_scanline_sprites_draw_split(u_long64 *tex0, int alpha)
+#endif
 {
     u_long64 *pkt;
     P4Sprite *verts;
@@ -22,7 +28,11 @@ void opus_scanline_sprites_draw_split(u_long64 *tex0, int alpha)
     for (i = 0; i < 26; i++) {
         pkt[0] = 0x700000A9;
         pkt[1] = 0;
+#ifdef FFX_EFFECT_EARLY_SPRITES
+        pkt[2] = 0x400B400000000001;
+#else
         pkt[2] = 0x4000000000000001;
+#endif
         pkt[3] = 0xEEEE;
         pkt[4] = *tex0;
         pkt[5] = GS_REG_TEX0_1;
@@ -30,10 +40,18 @@ void opus_scanline_sprites_draw_split(u_long64 *tex0, int alpha)
         pkt[7] = GS_REG_TEX1_1;
         pkt[8] = 0;
         pkt[9] = GS_REG_CLAMP_1;
+#ifdef FFX_EFFECT_EARLY_SPRITES
+        ((s32 *)pkt)[20] = 0xC8;
+#else
         ((s32 *)pkt)[20] = alpha;
+#endif
         ((s32 *)pkt)[21] = 0x80;
         pkt[11] = GS_REG_ALPHA_1;
+#ifdef FFX_EFFECT_EARLY_SPRITES
+        pkt[12] = 0x500B400000000020;
+#else
         pkt[12] = 0x502B400000000020;
+#endif
         pkt[13] = 0x42412;
         s = verts;
         for (j = 0; j < 16; j++, k++, y += dy) {
@@ -91,4 +109,7 @@ void opus_scanline_sprites_draw_split(u_long64 *tex0, int alpha)
         sceGsSyncPath(0, 0);
     }
     op_spr_free(0x1000);
+#ifdef FFX_EFFECT_EARLY_SPRITES
+    func_002B37A0();
+#endif
 }

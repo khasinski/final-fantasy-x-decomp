@@ -9,13 +9,25 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
+#ifdef FFX_TARGET_OPM
+extern char g_ChrEventLoadSystemStartFmt[], g_ChrEventLoadSystemEndFmt[];
+void DebugPrintf(char *fmt, ...);
+
+void Native_5010_ChrLoadSystemMgrp(Actor *a, int *p, ScriptCtx *ctx)
+#else
 int Native_5010_ChrLoadSystemMgrp(Actor *a, int *p, ScriptCtx *ctx)
+#endif
 {
     int v1 = AtelPopStackInteger(a, ctx);
     int v0 = AtelPopStackInteger(a, ctx);
 
     p[1] = v1;
+#ifdef FFX_TARGET_OPM
+    p[0] = v0;
+    DebugPrintf(g_ChrEventLoadSystemStartFmt, v0, v1);
+#else
     return p[0] = v0;
+#endif
 }
 
 int Native_5010_ChrLoadSystemMgrp_Poll(void) {
@@ -24,6 +36,9 @@ int Native_5010_ChrLoadSystemMgrp_Poll(void) {
 
 int Native_5010_ChrLoadSystemMgrp_Result(Actor *a, int *p, ScriptCtx *ctx)
 {
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrEventLoadSystemEndFmt, p[0], p[1]);
+#endif
     ChN_ReadSystemMGRP(p[0], p[1]);
     return 0;
 }

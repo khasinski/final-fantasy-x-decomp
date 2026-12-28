@@ -58,10 +58,14 @@ void func_0014B4(Voice *v, s32 mvol) {
     Track *trk;
     u32 voll, volr;
 
+#if IOP_SOUND_VERSION <= 0x212
+    vol = mvol + 1;
+#else
     vol = 0;
     if (mvol != 0) {
         vol = mvol + 1;
     }
+#endif
 
     vol *= (*v->unk0c >> 12) + 1;
     vol >>= 9;
@@ -73,9 +77,13 @@ void func_0014B4(Voice *v, s32 mvol) {
 
     trk = v->trk;
     tmp = trk->unk4c >> 12;
+#if IOP_SOUND_VERSION <= 0x212
+    tmp++;
+#else
     if (tmp != 0) {
         tmp++;
     }
+#endif
     vol *= tmp;
     vol >>= 7;
 
@@ -83,9 +91,13 @@ void func_0014B4(Voice *v, s32 mvol) {
     vol >>= 14;
 
     tmp = v->tone->vol & 0x7f;
+#if IOP_SOUND_VERSION <= 0x212
+    tmp++;
+#else
     if (tmp != 0) {
         tmp++;
     }
+#endif
     vol *= tmp;
     vol >>= 7;
 
@@ -93,10 +105,14 @@ void func_0014B4(Voice *v, s32 mvol) {
         s32 depth;
 
         tmp = trk->trm_depth >> 12;
+#if IOP_SOUND_VERSION <= 0x212
+        depth = vol * tmp + 1;
+#else
         if (tmp != 0) {
             tmp++;
         }
         depth = vol * tmp;
+#endif
         trm = depth >> 8;
         trm *= trk->trm_fn(v->trm_phase >> 12);
         depth = trm >> 16;
@@ -149,6 +165,11 @@ void func_0014B4(Voice *v, s32 mvol) {
 
     if (v->unk3c != 0) {
         vol += (vol * v->unk3c) >> 7;
+#if IOP_SOUND_VERSION <= 0x20d
+    }
+
+    voll = (vol * D_018D70[pan]) >> 8;
+#else
         if (vol >= 0x4000) {
             vol = 0x3fff;
         } else if (vol < -0x4000) {
@@ -157,6 +178,7 @@ void func_0014B4(Voice *v, s32 mvol) {
     }
 
     voll = (vol * D_018D70[pan]) >> 8;
+#endif
     voll &= 0x7fff;
     volr = (vol * D_018D70[(u8)~pan]) >> 8;
     volr &= 0x7fff;

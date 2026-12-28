@@ -10,19 +10,30 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
 
+#ifndef FFX_BTL_EARLY
 void MsImportantInit(void) {
     g_KernelImportantSize = 0;
     g_KernelImportant = 0;
 }
+#endif
 
 int MsImportantRead(void) {
+#ifdef FFX_BTL_EARLY
+    GetCD()->f10(0xD);
+    g_KernelImportantSize = GetCD()->f14(0x18);
+#else
     g_KernelImportantSize = MsGetFileSize(0xD, 7, 0x18);
-    if (g_KernelImportant == 0) {
+    if (g_KernelImportant == 0)
+#endif
+    {
         Sg_MemSetAlign(0x40);
         g_KernelImportant = user_malloc(g_KernelImportantSize, 5, g_MsImportantTextMemLabel, -1);
         MsMemCheckRegist(g_KernelImportant, g_KernelImportantSize);
     }
     GetCD()->readFile(0x18, g_KernelImportant, 0, 0);
+#ifdef FFX_BTL_EARLY
+    GetCD()->f8(0);
+#endif
     return 0;
 }
 
@@ -72,17 +83,24 @@ int MsImportantFree(void) {
     return 0;
 }
 
+#ifndef FFX_BTL_EARLY
 void MsWeaponNameInit(void) {
     g_WeaponNameTableSize = 0;
     g_WeaponNameTable = 0;
 }
+#endif
 
 void MsWeaponNameRead(void)
 {
     void *value0;
 
+#ifdef FFX_BTL_EARLY
+    GetCD()->f10(0xD);
+    g_WeaponNameTableSize = GetCD()->f14(0x1B);
+#else
     g_WeaponNameTableSize = MsGetFileSize(0xD, 7, 0x1B);
     if (g_WeaponNameTable == 0)
+#endif
     {
         Sg_MemSetAlign(0x40);
         value0 = user_malloc(g_WeaponNameTableSize, 5, g_MsWeaponNameMemLabel, -1);
@@ -90,6 +108,9 @@ void MsWeaponNameRead(void)
         MsMemCheckRegist(value0, g_WeaponNameTableSize);
     }
     GetCD()->readFile(0x1B, g_WeaponNameTable, 0, 0);
+#ifdef FFX_BTL_EARLY
+    GetCD()->f8(0);
+#endif
 }
 
 void MsWeaponNameFree(void) {
@@ -201,12 +222,26 @@ int MsWeaponNameNum_Weapon(SaveEquipment *r)
     if (MsGearHasAbility(r, 0x8010)) {
         return 0x500D;
     }
+#ifdef FFX_BTL_EARLY
+    if (MsGearHasAbility(r, 0x807C) && MsGearHasAbility(r, 0x807D) &&
+        MsGearHasAbility(r, 0x807E) && MsGearHasAbility(r, 0x807F)) {
+        return 0x500E;
+    }
+#endif
     if (MsGearHasAbility(r, 0x800D)) {
         return 0x500F;
     }
     if (stat >= 4) {
         return 0x5010;
     }
+#ifdef FFX_BTL_EARLY
+    if (MsGearHasAbility(r, 0x807C) && MsGearHasAbility(r, 0x807D)) {
+        return 0x5011;
+    }
+    if (MsGearHasAbility(r, 0x807E) && MsGearHasAbility(r, 0x807F)) {
+        return 0x5012;
+    }
+#endif
     if (atk >= 4) {
         return 0x5013;
     }
@@ -234,6 +269,20 @@ int MsWeaponNameNum_Weapon(SaveEquipment *r)
     if (MsGearHasAbility(r, 0x8003) || MsGearHasAbility(r, 0x8004)) {
         return 0x501B;
     }
+#ifdef FFX_BTL_EARLY
+    if (MsGearHasAbility(r, 0x807C)) {
+        return 0x501C;
+    }
+    if (MsGearHasAbility(r, 0x807D)) {
+        return 0x501D;
+    }
+    if (MsGearHasAbility(r, 0x807E)) {
+        return 0x501E;
+    }
+    if (MsGearHasAbility(r, 0x807F)) {
+        return 0x501F;
+    }
+#endif
     if (MsGearHasAbility(r, 0x8005)) {
         return 0x5020;
     }
@@ -340,6 +389,7 @@ int MsWeaponNameNum_Weapon(SaveEquipment *r)
     if (MsGearHasAbility(r, 0x802A)) {
         return 0x503B;
     }
+#ifndef FFX_BTL_EARLY
     if (MsGearHasAbility(r, 0x807C)) {
         return 0x501C;
     }
@@ -352,6 +402,7 @@ int MsWeaponNameNum_Weapon(SaveEquipment *r)
     if (MsGearHasAbility(r, 0x807F)) {
         return 0x501F;
     }
+#endif
     if (((u8 *)r)[0xB] >= 4) {
         return 0x503C;
     }
@@ -455,9 +506,11 @@ int MsWeaponNameNum_Armor(SaveEquipment *r)
     if (MsGearHasAbility(r, 0x8017) && MsGearHasAbility(r, 0x8018)) {
         return 0x504A;
     }
+#if !defined(FFX_BTL_EARLY)
     if (MsGearHasAbility(r, 0x8080)) {
         return 0x509E;
     }
+#endif
     if (MsGearHasAbility(r, 0x8017)) {
         return 0x504B;
     }

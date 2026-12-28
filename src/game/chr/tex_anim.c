@@ -3,6 +3,7 @@
  * file. For each of the 64 slots this file calls the code for the version of its animation file, the old one in
  * tex_anim_old.c or the new one, most of which is here. The character update steps the animations, and the texture
  * upload in ch_10AD70.c appends the new images. In between are a few movie debug text functions. */
+#include "ffx/source_lines.h"
 #include "common.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"
@@ -96,6 +97,10 @@ void ChrMovie_MainIfActive(void)
 }
 
 void MovieDebug_PrintStub(s32 x, s32 y, char *str) {
+#if defined(FFX_TARGET_USA) || defined(FFX_TARGET_OCT26)
+    TODapsSetPos(x, y);
+    TODapsPrintf("%s", str);
+#endif
 }
 
 void MovieDebug_ExpandFontChar(u8 *out, int ch);
@@ -226,7 +231,7 @@ void chr_texanim_set_new(int idx, Chr *owner, ChrParamSub *sub)
     int j;
     int cnt;
 
-    w = (TexAnimWorkNew *)user_malloc(sizeof(TexAnimWorkNew), 10, g_TexAnimNewSrcFileName, 0x90);
+    w = (TexAnimWorkNew *)user_malloc(sizeof(TexAnimWorkNew), 10, g_TexAnimNewSrcFileName, 0x90 + TEX_ANIM_LINE);
     g_TexAnimSlots[idx].work = w;
     g_TexAnimSlots[idx].animation = 0;
     for (i = 31; i >= 0; i--) {
@@ -582,7 +587,16 @@ sptr chr_texanim_draw_sub_new(int index, sptr value)
                     }
                 }
             } else {
+#if defined(FFX_TARGET_USA) || defined(FFX_TARGET_OCT26)
+                if (TODebugGetPadPrintFlag()) {
+                    extern char g_TexAnimErrorFmt[]; /* "tex anim err %d !!!" */
+
+                    TODapsSetPos(32, 198);
+                    TODapsPrintf(g_TexAnimErrorFmt, w->status);
+                }
+#else
                 TODebugGetPadPrintFlag();
+#endif
             }
             break;
         }

@@ -80,10 +80,22 @@ typedef struct PadOutput {
     int command;
     int length;
     u8 data[6];
+#ifdef FFX_TARGET_JP
+    u8 pad12[2];
+#else
     u8 pad12[14];
+#endif
 } PadOutput;
 
 typedef struct PadSlot {
+#ifdef FFX_TARGET_JP
+    int open;
+    int w14;
+    int w18;
+    PadBuffer *input;
+    PadOutput *iopBuffer;
+    u_long128 output[4]; /* Inline DMA buffer. The packet occupies the first 20 bytes. */
+#else
     PadBuffer *input;
     PadOutput *output;
     PadOutput *iopBuffer;
@@ -91,6 +103,7 @@ typedef struct PadSlot {
     int open;
     int w14;
     int w18;
+#endif
 } PadSlot;
 
 extern PadSlot g_PadSlots[2][4];

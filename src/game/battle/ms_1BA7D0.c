@@ -221,25 +221,45 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
     return g_BtlCtbList;
 }
 
+#ifndef FFX_BTL_EARLY
+#ifdef FFX_BTL_US
+int MsCheckRamChrNameConvert(int id) {
+    if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0 && MsGetRamChrMonster(id) == 0) {
+#else
 int MsCheckRamChrNameConvert(BtlChr *c) {
     if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0 && c->nameConvertOn != 0) {
+#endif
         return -1;
     }
     return 0;
 }
 
+#endif
+
 void *MsGetRamChrName(int id) {
     BtlChr *c = MsGetChr(id);
+#ifndef FFX_BTL_EARLY
+#ifdef FFX_BTL_US
+    if (MsCheckRamChrNameConvert(id) != 0) {
+#else
     if (MsCheckRamChrNameConvert(c) != 0) {
+#endif
         Atel_NameFromLang1(c->params.name, c->params.displayName);
         return c->params.displayName;
     }
+#endif
     return c->params.name;
 }
 
-int MsGetRamChrNameSize(void) {
-    return 0x28;
+#ifdef FFX_BTL_US
+int MsGetRamChrNameSize(int id) {
+    return MsCheckRamChrNameConvert(id) ? 40 : BTL_NAME_SIZE;
 }
+#else
+int MsGetRamChrNameSize(void) {
+    return BTL_NAME_SIZE;
+}
+#endif
 
 s32 MsGetRamChrHP(int id) {
     return MsGetChr(id)->params.currentHp;

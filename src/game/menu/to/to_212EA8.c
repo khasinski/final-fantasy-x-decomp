@@ -340,9 +340,11 @@ void TOBtlDrawCtbWindow(int x, int y)
             rowX = x + entry->x + 8;
             rowY = y + entry->y + g_TOBtlCtbScrollPos;
             if (entry->step != TOBtlCtbSlideIn) {
+#if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_OPM)
                 if (i == 0) {
                     TOMkpShapeXY(MENU_SHAPE_CTB_FIRST, rowX, rowY);
                 }
+#endif
                 TODrawBtlCtbParts(g_TOBtlCtbWindowPtrs[i]->id, g_TOBtlCtbWindowPtrs[i]->displayedCtb, rowX, rowY);
             }
         }

@@ -16,6 +16,20 @@
 #include "ffx/globals.h"
 #include "ffx/op_pad.h"
 
+#if defined(FFX_TARGET_SEP28) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
+#define ISHOP_TRACE
+extern char g_TkMenuIShopIdFmt[];
+extern char g_TkMenuIShopPriceFmt[];
+extern char g_TkMenuIShopPricesAddrFmt[];
+extern char g_TkMenuIShopStockAddrFmt[];
+extern char g_TkMenuIShopPricesStart[];
+extern char g_TkMenuIShopPricesDone[];
+extern char g_TkMenuIShopStockStart[];
+extern char g_TkMenuIShopStockDone[];
+extern char g_TkMenuIShopTerm[];
+extern char g_TkMenuIShopActivateFmt[];
+#endif
+
 
 void TkMn2GetIShopPos(void)
 {
@@ -111,9 +125,14 @@ int MenuShop_SellPrice(int id)
 void MenuIShop_CountSlots(void)
 {
     ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
-    int count = 0;
+    int count;
     int i;
 
+#ifdef ISHOP_TRACE
+    printf(g_TkMenuIShopIdFmt, g_TkMenuIShopShopId);
+    printf(g_TkMenuIShopPriceFmt, p->pricePercent);
+#endif
+    count = 0;
     for (i = 0; i < 16; i++) {
         if (p->ids[i] != 0xFF && p->ids[i] != 0) {
             count++;
@@ -782,25 +801,41 @@ again:
         g_TkMenuIShopPart3Size = TkCdSize(0x2F, 3);
         g_TkMenuIShopPriceTable = TOMenuGetAbilitymapWorkAdrs_thunk();
         g_TkMenuIShopStockTable = (ExcelTable *)((u8 *)TOMenuGetAbilitymapWorkAdrs_thunk() + ((g_TkMenuIShopStockSize + 0x3F) / 64) * 64);
+#ifdef ISHOP_TRACE
+        printf(g_TkMenuIShopPricesAddrFmt, g_TkMenuIShopPriceTable);
+        printf(g_TkMenuIShopStockAddrFmt, g_TkMenuIShopStockTable);
+#endif
         *state = 1;
     case 1:
         if (TkCdReadSync(1) != 0) {
             break;
         }
+#ifdef ISHOP_TRACE
+        printf(g_TkMenuIShopPricesStart);
+#endif
         MENU_READ_AND_SET_STATE(0x2F, 1, g_TkMenuIShopPriceTable, state, 2);
         break;
     case 2:
         if (TkCdReadSync(1) != 0) {
             break;
         }
+#ifdef ISHOP_TRACE
+        printf(g_TkMenuIShopPricesDone);
+#endif
         *state = 3;
         break;
     case 3:
+#ifdef ISHOP_TRACE
+        printf(g_TkMenuIShopStockStart);
+#endif
         MENU_READ_AND_SET_STATE(0x2F, 3, g_TkMenuIShopStockTable, state, 4);
     case 4:
         if (TkCdReadSync(1) != 0) {
             break;
         }
+#ifdef ISHOP_TRACE
+        printf(g_TkMenuIShopStockDone);
+#endif
         MenuIShop_CountSlots();
         TkMn2SetMainFrameRatioDiff(-0x10);
         MenuIShop_Start();
@@ -975,6 +1010,9 @@ again:
         *state = 0x20;
         break;
     case 0x20:
+#ifdef ISHOP_TRACE
+        printf(g_TkMenuIShopTerm);
+#endif
         TkMenuCloseSubCmdWindow();
         TkMenuMainSleepMenu(0xD);
         break;
@@ -993,6 +1031,9 @@ void TkMenuIShopDrawDebug(void) {
 void TkMenuIShopLoadLayout(void) { TkMn2GetIShopPos(); TkMn2GetWShopPos(); TkMn2GetStatusPos(); }
 
 void TkMenuIShopActivate(int unused, int shopId) {
+#ifdef ISHOP_TRACE
+    printf(g_TkMenuIShopActivateFmt, shopId);
+#endif
     g_TkMenuIShopShopId = shopId;
     TkMn2SeqStartScene(g_TkMn2IShopSeqScene0);
 }
@@ -1011,6 +1052,7 @@ void TkMenuIShopRemoveNop(void) {
 
 void TkMenuIShopDebugDraw(void)
 {
+#if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_OPM)
     s32 pad;
     s32 rep;
     s32 trg;
@@ -1036,4 +1078,5 @@ void TkMenuIShopDebugDraw(void)
         TkMenuDebugPrintTaskState(g_TkMenuIShopDebugSellNumLabel, g_TkMenuIShopSellWindow);
         TkMenuDebugPrintProcState(g_TkMenuIShopDebugCtrlLabel, &g_TkMenuIShopProcs);
     }
+#endif
 }

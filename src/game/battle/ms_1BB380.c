@@ -367,7 +367,11 @@ void MsSetAutoStatus(BtlChr *c) {
     c->params.autoStatus.flags = c->params.baseAutoStatus.flags;
     c->params.autoStatus.timed = c->params.baseAutoStatus.timed;
     c->params.autoStatus.flags2 = c->params.baseAutoStatus.flags2;
+#ifdef FFX_TARGET_JP
+    if (weakLevel == 2) {
+#else
     if ((u32)(weakLevel - 1) < 2) {
+#endif
         c->params.autoStatus.flags |= c->params.extraAutoStatus.flags;
         c->params.autoStatus.timed |= c->params.extraAutoStatus.timed;
         c->params.autoStatus.flags2 |= c->params.extraAutoStatus.flags2;

@@ -139,7 +139,9 @@ s32 func_0095C4(s32 addr, s32 size) {
             if (b->active != 0) {
                 func_009C14(b);
             }
+#if IOP_SOUND_VERSION > 0x20d
             func_00944C(hit);
+#endif
         }
     } while (hit >= 0);
 
@@ -169,6 +171,7 @@ s32 func_009698(s32 size) {
     return addr;
 }
 
+#if IOP_SOUND_VERSION != 0x136
 s32 func_00973C(s32 addr, s32 size) {
     if (size != 0) {
         MemBlock *p = D_019334;
@@ -185,6 +188,7 @@ s32 func_00973C(s32 addr, s32 size) {
 
     return size;
 }
+#endif
 
 void func_0097A8(void) {
     s32 eff_size;
@@ -242,8 +246,14 @@ void *func_009948(s32 size) {
         return 0;
     }
 
+#if IOP_SOUND_VERSION <= 0x20d
+    if ((size & 3) != 0) {
+        size += 4 - (size & 3);
+    }
+#else
     size += 3;
     size &= -4;
+#endif
     p = D_018730;
     addr = D_01872C;
     while (p->size != 0) {
@@ -263,6 +273,7 @@ void *func_009948(s32 size) {
     return (void *)addr;
 }
 
+#if IOP_SOUND_VERSION != 0x136
 s32 func_009A04(s32 addr, s32 size) {
     if (size != 0) {
         MemBlock *p = D_018730;
@@ -279,6 +290,7 @@ s32 func_009A04(s32 addr, s32 size) {
 
     return size;
 }
+#endif
 
 void func_009A70(void) {
     func_0093C8(D_018730, 2056, 0);

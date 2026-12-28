@@ -18,7 +18,7 @@ typedef struct Track {
     s32 adsr_ov[2];     /* 0x0c4 */
     u8 pad0cc[0x3c];
     u32 bank_addr;      /* 0x108 */
-    u8 pad10c[0x29];
+    u8 pad10c[IOP_TRACK_TAIL(0x29)];
     u8 unk135;          /* 0x135 */
     u8 unk136;          /* 0x136 */
 } Track;

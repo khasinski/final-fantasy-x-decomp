@@ -48,6 +48,7 @@ extern s32 func_006118(Track *);
 extern s32 func_002CC0(s32 *, u32, s32 *);
 extern s32 func_0013E4(s32, s32, s32, s32);
 
+#if IOP_SOUND_VERSION > 0x20d
 void func_00460C(Seq *seq, s32 a1, Track *trk) {
     s32 b0 = *trk->ptr++;
     s32 b1 = *trk->ptr++;
@@ -64,6 +65,7 @@ void func_00460C(Seq *seq, s32 a1, Track *trk) {
         }
     } while (++v < D_0192F0 + 48);
 }
+#endif
 
 void func_0046EC(Seq *seq, s32 a1, Track *trk) {
     Voice *v;

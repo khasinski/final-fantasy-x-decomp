@@ -8,6 +8,10 @@ int title_part0_start(Slot80 *p)
     _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
     SetPartPosition(p, -16.0f, -13.0f, 259.0f);
     SetPartAngles(p, 0, 0, 0);
+#ifdef FFX_TARGET_INTL
+    SetPartScale(p, 0.091646f);
+#else
     SetPartScale(p, 0.091646008f);
+#endif
     return 1;
 }

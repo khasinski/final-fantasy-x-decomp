@@ -137,7 +137,7 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 dst[3] = data;
                 addr++;
                 if (addr >= 0x400) {
-                    BREAK();
+                    YI_BREAK();
                 }
             }
             break;
@@ -151,7 +151,7 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 }
                 addr++;
                 if (addr >= 0x400) {
-                    BREAK();
+                    YI_BREAK();
                 }
             }
             break;
@@ -176,7 +176,7 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 dst[3] = data & 0xFFFF;
                 addr++;
                 if (addr >= 0x400) {
-                    BREAK();
+                    YI_BREAK();
                 }
             }
             break;
@@ -196,7 +196,7 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 }
                 addr++;
                 if (addr >= 0x400) {
-                    BREAK();
+                    YI_BREAK();
                 }
             }
             break;
@@ -221,7 +221,7 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 dst[3] = data & 0xFF;
                 addr++;
                 if (addr >= 0x400) {
-                    BREAK();
+                    YI_BREAK();
                 }
             }
             break;
@@ -241,7 +241,7 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
                 }
                 addr++;
                 if (addr >= 0x400) {
-                    BREAK();
+                    YI_BREAK();
                 }
             }
             break;
@@ -264,7 +264,7 @@ s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
             dst[3] = ((data >> 15) & 1) << 7;
             addr++;
             if (addr >= 0x400) {
-                BREAK();
+                YI_BREAK();
             }
         }
         break;
@@ -351,6 +351,11 @@ s32 yiExecVIFpacket(YiVifCtx *ctx, u32 *packet, u32 len)
             }
             continue;
         case 0x50:
+#ifdef FFX_TARGET_JP
+            /* DIRECT and DIRECTHL have separate handlers in the first release. */
+            p += code.s.imm * 4;
+            continue;
+#endif
         case 0x51:
             p += code.s.imm * 4;
             continue;
@@ -358,7 +363,7 @@ s32 yiExecVIFpacket(YiVifCtx *ctx, u32 *packet, u32 len)
             p += yiExecVIFpacketUNPACK(ctx, p, &code);
             continue;
         default:
-            BREAK();
+            YI_BREAK();
             continue;
         }
         break;
@@ -547,7 +552,7 @@ u32 yiPacketConvToOMD(u8 *arg0, void *buf, u32 idx)
                 sub->q18 = vu[5].w[0] | ((u64)vu[5].w[1] << 32);
             }
             col_idx = 0xA; uv_idx = vu[0].w[0] * 3 + 0xA; pos_idx = vu[0].w[0] * 6 + 0xA;
-            if (vu[0].w[0] >= 0x16) BREAK();
+            if (vu[0].w[0] >= 0x16) YI_BREAK();
             if (has_tex != 0) {
                 for (i = 0; i < vu[0].w[0]; i++) {
                     YiOmdTexTri *tri = (YiOmdTexTri *)p; p += 0x20;
@@ -703,6 +708,23 @@ static inline void yi_vu_colors(u8 (*rgba)[4], YiVuQ *v)
     rgba[2][0] = v[2].w[0]; rgba[2][1] = v[2].w[1]; rgba[2][2] = v[2].w[2]; rgba[2][3] = v[2].w[3];
 }
 
+#ifdef FFX_TARGET_JP
+/* One sub-header (two quadwords) plus up to 21 textured triangles,
+ * each with two record quadwords and three vertex quadwords.
+ * DEBT(ORDER): accumulating a quadword at a time preserves the EE
+ * compiler's stack slots for the loop index and clipping points. */
+#define YI_SPLIT_RESERVE(words) { \
+    (words) += 0x10;                 \
+    (words) += 0x10;                 \
+    (words) += 0x15 * 0x10;          \
+    (words) += 0x15 * 0x10;          \
+    (words) += 0x15 * 0x10;          \
+    (words) += 0x15 * 0x10;          \
+    (words) += 0x15 * 0x10;          \
+    (words) >>= 2;                   \
+}
+#endif
+
 int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1, u32 *size2, float *mtx, float *min, float *max, int flag)
 {
     YiOmdHdr hdr;
@@ -757,11 +779,11 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         hdr.h10 = 0;
         hdr.w1C = 0;
         if (*size1 < 0x20) {
-            BREAK();
+            YI_BREAK();
         }
         memcpy(p1, &hdr, 0x20);
         if (*size2 < 0x20) {
-            BREAK();
+            YI_BREAK();
         }
         memcpy(p2, &hdr, 0x20);
         return 0;
@@ -778,11 +800,11 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         hdr.h10 = 0;
         hdr.w1C = 0;
         if (*size1 < 0x20) {
-            BREAK();
+            YI_BREAK();
         }
         memcpy(p1, &hdr, 0x20);
         if (*size2 < 0x20) {
-            BREAK();
+            YI_BREAK();
         }
         memcpy(p2, &hdr, 0x20);
         return 0;
@@ -798,20 +820,20 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     hdr.h10 = 0;
     hdr.w1C = 0;
     if (*size1 < 0x20) {
-        BREAK();
+        YI_BREAK();
     }
     memcpy(dst1, &hdr, 0x20);
     p1 = (u8 *)dst1 + 0x20;
     if (*size2 < 0x20) {
-        BREAK();
+        YI_BREAK();
     }
     memcpy(dst2, &hdr, 0x20);
     p2 = (u8 *)dst2 + 0x20;
     if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
-        BREAK();
+        YI_BREAK();
     }
     if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
-        BREAK();
+        YI_BREAK();
     }
     for (; node != 0; node = *(u8 **)(node + 0x54)) {
         vptr = *(u32 **)(node + 0x44);
@@ -828,29 +850,43 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         sub.w10 = 0;
         sub.w14 = 0;
         if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
-            BREAK();
+            YI_BREAK();
         }
         dst1->h10++;
         memcpy(p1, &sub, 0x20);
         p1 += 0x20;
         subp2 = (YiOmdSub2 *)p2;
         if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
-            BREAK();
+            YI_BREAK();
         }
         dst2->h10++;
         memcpy(p2, &sub, 0x20);
         p2 += 0x20;
         if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
-            BREAK();
+            YI_BREAK();
         }
         if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
-            BREAK();
+            YI_BREAK();
         }
         started1 = 0;
         started2 = 0;
         has_tex = 0;
         while (rem > 0) {
             if (flag == 0) {
+#ifdef FFX_TARGET_JP
+                u32 est = ((p1 - (u8 *)dst1) >> 2) * 4;
+                est += (s16)dst1->h12 * 16;
+                YI_SPLIT_RESERVE(est);
+                if (*size1 <= est) {
+                    break;
+                }
+                est = ((p2 - (u8 *)dst2) >> 2) * 4;
+                est += (s16)dst2->h12 * 16;
+                YI_SPLIT_RESERVE(est);
+                if (*size2 <= est) {
+                    break;
+                }
+#else
                 t = (u32)(((p1 - (u8 *)dst1) >> 2) * 4 + (s16)dst1->h12 * 16 + 0x6B0) >> 2;
                 if (*size1 <= t) {
                     break;
@@ -859,6 +895,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                 if (*size2 <= t) {
                     break;
                 }
+#endif
             }
             n = yiExecVIFpacket(ctx, vptr, rem);
             rem -= n;
@@ -886,7 +923,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
             uv_idx = vu[0].w[0] * 3 + 0xA;
             pos_idx = vu[0].w[0] * 6 + 0xA;
             if (vu[0].w[0] >= 0x16 || vu[0].w[0] == 0) {
-                BREAK();
+                YI_BREAK();
             }
             if (has_tex != 0) {
                 for (i = 0; i < vu[0].w[0]; i++) {
@@ -914,7 +951,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                         if (started1 == 0) {
                             subp1 = (YiOmdSub2 *)p1;
                             if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
-                                BREAK();
+                                YI_BREAK();
                             }
                             started1 = 1;
                             dst1->h10++;
@@ -922,14 +959,14 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                             p1 += 0x20;
                         }
                         if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                         dst1->h10++;
                         subp1->h02++;
                         memcpy(p1, &tt, 0x20);
                         p1 += 0x20;
                         if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                     } else {
                         /* DEBT(ORDER): the pointer behind the next record is kept in its own variable so that it is
@@ -950,7 +987,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                         if (started2 == 0) {
                             subp2 = (YiOmdSub2 *)p2;
                             if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
-                                BREAK();
+                                YI_BREAK();
                             }
                             started2 = 1;
                             dst2->h10++;
@@ -959,14 +996,14 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                             e2 += 0x20;
                         }
                         if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                         dst2->h10++;
                         subp2->h02++;
                         memcpy(p2, &tt, 0x20);
                         p2 = e2;
                         if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                     }
                 }
@@ -990,14 +1027,14 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                             vout1 += 0x10;
                         }
                         if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x14)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                         dst1->h10++;
                         subp1->h02++;
                         memcpy(p1, &ct, 0x14);
                         p1 += 0x14;
                         if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                     } else {
                         ct.idx[0] = dst2->h12++;
@@ -1011,14 +1048,14 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                             vout2 += 0x10;
                         }
                         if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x14)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                         dst2->h10++;
                         subp2->h02++;
                         memcpy(p2, &ct, 0x14);
                         p2 += 0x14;
                         if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                     }
                 }
@@ -1032,25 +1069,25 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     sub.w10 = 0;
     sub.w14 = 0;
     if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
-        BREAK();
+        YI_BREAK();
     }
     dst1->h10++;
     memcpy(p1, &sub, 0x20);
     p1 += 0x20;
     if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
-        BREAK();
+        YI_BREAK();
     }
     dst2->h10++;
     memcpy(p2, &sub, 0x20);
     p2 += 0x20;
     if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
-        BREAK();
+        YI_BREAK();
     }
     if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
-        BREAK();
+        YI_BREAK();
     }
     if (*size1 < (u32)(((u32 *)p1 - (u32 *)dst1) + (s16)dst1->h12 * 4)) {
-        BREAK();
+        YI_BREAK();
     }
     dst1->w08 = ((u32 *)p1 - (u32 *)dst1) << 2;
     q = p1;
@@ -1068,7 +1105,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     }
     *size1 = ((u32 *)p1 - (u32 *)dst1) + (s16)dst1->h12 * 4;
     if (*size2 < (u32)(((u32 *)p2 - (u32 *)dst2) + (s16)dst2->h12 * 4)) {
-        BREAK();
+        YI_BREAK();
     }
     dst2->w08 = ((u32 *)p2 - (u32 *)dst2) << 2;
     q = p2;
@@ -1090,15 +1127,22 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     return 0;
 }
 
+#undef YI_SPLIT_RESERVE
+
 int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, float *min, float *max, int flag)
 {
     YiOmdHdr hdr;
     YiOmdSub2 sub;
     YiOmdColTri ct;
     YiOmdTexTri tt;
+#ifndef FFX_TARGET_JP
     u8 *p;
+#endif
     YiOmdSub2 *subp;
     u8 *vbase;
+#ifdef FFX_TARGET_JP
+    u8 *p;
+#endif
     int started;
     u32 *vptr;
     int rem;
@@ -1120,6 +1164,17 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     YiVifCtx *ctx;
 
     p = (u8 *)dst;
+#ifdef FFX_TARGET_JP
+    for (t = node; t != 0; t = *(u8 **)(t + 0x54)) {
+    }
+    /* DEBT(ORDER): keep the header skip after the list walk and before
+     * the address of the VIF context is loaded. */
+    if (t == 0) {
+        p = (u8 *)dst;
+    }
+    __asm__("");
+    p += 0x20;
+#else
     t = node;
     if (t != 0) {
         first = p + 0x20;
@@ -1129,6 +1184,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     } else {
         first = p + 0x20;
     }
+#endif
     yiVifCtx_Clear(&yiSplit_ctx);
     ctx = &yiSplit_ctx;
     vout = Sg_PacketGetPtr();
@@ -1142,12 +1198,14 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     hdr.h10 = 0;
     hdr.w1C = 0;
     if (*size < 0x20) {
-        BREAK();
+        YI_BREAK();
     }
     memcpy(dst, &hdr, 0x20);
+#ifndef FFX_TARGET_JP
     p = first;
+#endif
     if (*size < (u32)((u32 *)p - (u32 *)dst)) {
-        BREAK();
+        YI_BREAK();
     }
     /* DEBT(FAKE): dead initialisation.  With two assignments the compiler does not know which object `vu` points
      * into until this one has been removed as dead, so the early passes re-read vu[3] after the stores to `sub`
@@ -1168,13 +1226,13 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
         sub.w10 = 0;
         sub.w14 = 0;
         if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
-            BREAK();
+            YI_BREAK();
         }
         dst->h10++;
         memcpy(p, &sub, 0x20);
         p += 0x20;
         if (*size < (u32)((u32 *)p - (u32 *)dst)) {
-            BREAK();
+            YI_BREAK();
         }
         started = 0;
         has_tex = 0;
@@ -1184,8 +1242,12 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                  * DEBT(FAKE): the constants are added one by one (they fold back into single additions).  Written
                  * as one expression the second test is close enough to the loop top to be moved to the loop end
                  * together with the first one; the original keeps it at the top. */
+#ifdef FFX_TARGET_JP
+                est = ((p - (u8 *)dst) >> 2) * 4;
+#else
                 est = (p - (u8 *)dst) >> 2;
                 est *= 4;
+#endif
                 est += (s16)dst->h12 * 16;
                 est += 0x20;
                 est += 0x15 * 0x20;
@@ -1240,7 +1302,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
             uv_idx = col_idx + cnt * 3;
             pos_idx = uv_idx + cnt * 3;
             if (cnt >= 0x16 || cnt == 0) {
-                BREAK();
+                YI_BREAK();
             }
             if (has_tex != 0) {
                 for (i = 0; i < cnt; i++) {
@@ -1260,7 +1322,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                         tt.idx[2] = dst->h12++;
                         for (j = 0, first = p + 0x20; j < 3; j++) {
                             if (((vout - vbase) >> 4) > 0xFFFF) {
-                                BREAK();
+                                YI_BREAK();
                             }
                             ((u32 *)vout)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout)[1] = vu[pos_idx].w[1];
@@ -1272,26 +1334,26 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                         if (started == 0) {
                             subp = (YiOmdSub2 *)p;
                             if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
-                                BREAK();
+                                YI_BREAK();
                             }
                             dst->h10++;
                             memcpy(p, &sub, 0x20);
                             p = first;
                             if (*size < (u32)((u32 *)p - (u32 *)dst)) {
-                                BREAK();
+                                YI_BREAK();
                             }
                             started = 1;
                             first = p + 0x20;
                         }
                         if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                         dst->h10++;
                         subp->h02++;
                         memcpy(p, &tt, 0x20);
                         p = first;
                         if (*size < (u32)((u32 *)p - (u32 *)dst)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                     } else {
                         pos_idx += 3;
@@ -1313,7 +1375,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                         ct.idx[2] = dst->h12++;
                         for (j = 0, e = p + 0x14; j < 3; j++) {
                             if (((vout - vbase) >> 4) > 0xFFFF) {
-                                BREAK();
+                                YI_BREAK();
                             }
                             ((u32 *)vout)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout)[1] = vu[pos_idx].w[1];
@@ -1323,14 +1385,14 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                             vout += 0x10;
                         }
                         if (*size < (u32)((p - (u8 *)dst) + 0x14)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                         dst->h10++;
                         subp->h02++;
                         memcpy(p, &ct, 0x14);
                         p = e;
                         if (*size < (u32)((u32 *)p - (u32 *)dst)) {
-                            BREAK();
+                            YI_BREAK();
                         }
                     } else {
                         pos_idx += 3;
@@ -1346,16 +1408,16 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     sub.w10 = 0;
     sub.w14 = 0;
     if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
-        BREAK();
+        YI_BREAK();
     }
     dst->h10++;
     memcpy(p, &sub, 0x20);
     p += 0x20;
     if (*size < (u32)((u32 *)p - (u32 *)dst)) {
-        BREAK();
+        YI_BREAK();
     }
     if (*size < (u32)(((u32 *)p - (u32 *)dst) + (s16)dst->h12 * 4)) {
-        BREAK();
+        YI_BREAK();
     }
     dst->w08 = ((u32 *)p - (u32 *)dst) << 2;
     q = p;

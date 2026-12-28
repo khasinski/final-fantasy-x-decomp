@@ -10,7 +10,11 @@ extern s32 g_effect_id;
 extern ReelsSlot g_reels_slot;
 extern u8 g_tex_se_oef2_data[];
 
+#ifdef FFX_EFFECT_EARLY_REELS
+extern void MsSetReelResult(s32, u8 *);
+#else
 extern void MsSetReelResult(s32, u8 *, float, float);
+#endif
 extern void TOBtlInitLimitTimer(void);
 extern void TOBtlSetLimitTimerPos(short, short);
 extern void TOBtlSetLimitTimerDuration(float);
@@ -166,7 +170,9 @@ s32 reels_slot_group_step(ReelsSlot *slot) {
     case 1:
         if (reels_slot_group_spin_step(grp) == 1) {
             TOBtlStopLimitTimer();
+#ifndef FFX_EFFECT_EARLY_REELS
             grp->time_left = TOBtlGetLimitTimerNowTime();
+#endif
             if (reels_slot_group_check_match(grp) == 1) {
                 effect_se_play(g_tex_se_oef2_data, 1, 0x40, 0x100);
                 TOBtlStartWakkaSuccessAnm();
@@ -259,7 +265,11 @@ void reels_slot_commit_result(void) {
         }
     }
 
+#ifdef FFX_EFFECT_EARLY_REELS
+    MsSetReelResult(g_effect_id, res);
+#else
     MsSetReelResult(g_effect_id, res, slot->groups[0].time_left, 20.0f);
+#endif
 }
 
 void effect_gs_set_test_always(void) {

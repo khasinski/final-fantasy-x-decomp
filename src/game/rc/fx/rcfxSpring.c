@@ -1,6 +1,6 @@
 /* tu_172 0x1a4a38-0x1a4dd8: medium; rcfxSpring (config/tu_map.tsv) */
 /* Spring force of the particle simulation in rcfxParticle.c. Each spring joins two particles, pulls them back to its
- * rest length and damps their relative velocity; at most 256 springs are calculated. rcbgPSim.c makes one spring for
+ * rest length and damps their relative velocity; later versions limit the loop to 256 springs. rcbgPSim.c makes one spring for
  * every edge of the simulated model. */
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
@@ -70,7 +70,9 @@ void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles)
     Vec4 *pos;
     Vec4 *force;
     Vec4 *vel;
+#ifndef FFX_RCFX_EARLY
     s32 guard = 0x100;
+#endif
     s32 i;
 
     cnt = spring->count;
@@ -101,8 +103,10 @@ void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles)
         rc_vec3_add(&t1, &t1, &t2);
         rc_vec3_add(&force[i0], &force[i0], &t1);
         rc_vec3_sub(&force[i1], &force[i1], &t1);
+#ifndef FFX_RCFX_EARLY
         if (--guard <= 0) {
             break;
         }
+#endif
     }
 }

@@ -65,7 +65,9 @@ typedef struct Track {
     s16 unk122;         /* 0x122 */
     s16 unk124;         /* 0x124 */
     s16 unk126;         /* 0x126 */
+#if IOP_SOUND_VERSION != 0x136
     s16 unk128;         /* 0x128 */
+#endif
     s16 unk12A;         /* 0x12A */
     u8 pad12C[0x04];
     u8 unk130;          /* 0x130 */
@@ -133,7 +135,10 @@ s32 func_008214(s32 a0, ReverbArgs *a1) {
         if (a1->unk00 != 0) {
             func_00FDF4(0, NULL, NULL);
             func_00FDF4(1, NULL, NULL);
-            if (!(D_018708 & 0x100)) {
+#if IOP_SOUND_VERSION != 0x136
+            if (!(D_018708 & 0x100))
+#endif
+            {
                 imp_libsd_11(2, 1);
                 imp_libsd_11(3, 1);
             }
@@ -210,7 +215,9 @@ s32 func_008214(s32 a0, ReverbArgs *a1) {
             t->unk12A = 0;
             t->unk133 = 2;
             t->unk126 = 0;
+#if IOP_SOUND_VERSION != 0x136
             t->unk128 = 0;
+#endif
             t->unk130 = 0;
             t->unk0A4 = 0;
             t->unk084 = 0;

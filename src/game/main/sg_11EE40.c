@@ -35,22 +35,44 @@ extern char g_SgPcReadOpenErrorFmt[];
 int sceLseek(int fd, int offset, int whence);
 void *user_mallocTail(s32 size, s32 heap, const char *file, s32 line);
 
+#ifdef FFX_TARGET_OPM
+extern char g_SgPcReadLFmt[], g_SgPcReadOpenFailed[], g_SgPcReadIgnore[], g_SgDumpNewline[];
+extern char g_SgPcReadDone[], g_SgPcReadFmt[], g_SgPcReadD[], g_SgPcReadH[], g_SgAssertEmptyStr[];
+extern char g_SgPcReadSizeFmt[];
+void DebugPrintf(char *fmt, ...);
+#endif
+
 void *Sg_PcReadL(char *filename, void *buf, int offset, int len)
 {
     char path[0x80];
     int fd = 0;
 
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgPcReadLFmt, filename, offset, len);
+#endif
     if (ffx_debugmode == 0 || (sprintf(path, g_SgHostPathFmt, filename), (fd = sceOpen(path, 1)) < 0)) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgPcReadOpenFailed);
+#endif
         if (g_SgPcReadErrIgnore != 0) {
+#ifdef FFX_TARGET_OPM
+            DebugPrintf(g_SgPcReadIgnore);
+#endif
             g_SgPcReadErrIgnore = 1;
             return 0;
         }
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgDumpNewline);
+#endif
         yiAssert(0, g_SgPcReadLAssertName, g_SgPcReadLOpenErrorFmt, filename, offset, len);
     }
     sceLseek(fd, offset, 0);
     sceRead(fd, buf, len);
     sceClose(fd);
     g_SgPcReadErrIgnore = 1;
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgPcReadDone);
+#endif
     return buf;
 }
 
@@ -60,10 +82,19 @@ void *_Sg_PcRead(const char *filename, s32 mode)
     int fd;
     void *buf;
 
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgPcReadFmt, mode == 0 ? g_SgAssertEmptyStr : mode == 1 ? g_SgPcReadD : g_SgPcReadH, filename);
+#endif
     sprintf(path, g_SgHostPathFmt, filename);
     fd = sceOpen(path, 1);
     if (fd < 0) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgPcReadOpenFailed);
+#endif
         if (g_SgPcReadErrIgnore != 0) {
+#ifdef FFX_TARGET_OPM
+            DebugPrintf(g_SgPcReadIgnore);
+#endif
             g_SgPcReadErrIgnore = 1;
             return 0;
         }
@@ -83,8 +114,14 @@ void *_Sg_PcRead(const char *filename, s32 mode)
         buf = user_malloc(g_SgPcReadSize, 6, g_SgEmptyStr, 0x95);
         break;
     }
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgPcReadSizeFmt, g_SgPcReadSize, buf);
+#endif
     sceRead(fd, buf, g_SgPcReadSize);
     sceClose(fd);
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgPcReadDone);
+#endif
     g_SgPcReadErrIgnore = 1;
     return buf;
 }

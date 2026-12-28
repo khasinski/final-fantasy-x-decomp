@@ -8,6 +8,13 @@
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
 #include "ffx/sif_rpc.h"
+#include "ffx/snd_trace.h"
+
+#ifdef FFX_TARGET_SEP28
+extern char g_SndMusicStartFmt[], g_SndMultiStartFmt[], g_SndMusicFadeFmt[], g_SndSameMusicMsg[], g_SndCrossStartFmt[];
+extern char g_SndPointKeepMsg[], g_SndPointClearMsg[], g_SndVolumeTranslateFmt[], g_SndVolumeDirectFmt[];
+extern char g_SndVolumeTranslateErrFmt[], g_SndVolumeDirectErrFmt[], g_SndReverbOnMsg[], g_SndReverbOffMsg[];
+#endif
 
 int SndSyncMusicStandby(int a)
 {
@@ -17,6 +24,7 @@ int SndSyncMusicStandby(int a)
 void SndMusicStart(u32 id)
 {
     if (id < 0x100) {
+        SND_TRACE(g_SndMusicStartFmt, id);
         SndCancelMusicClear(id);
         SndSyncMusicStandby(1);
         SndRegistNowPlayMusic(id);
@@ -28,6 +36,7 @@ void SndMusicStart(u32 id)
 void SndMusicPhraseStart(u32 id, int a)
 {
     if (id < 0x100) {
+        SND_TRACE(g_SndMusicStartFmt, id);
         SndCancelMusicClear(id);
         SndSyncMusicStandby(1);
         SndRegistNowPlayMusic(id);
@@ -39,6 +48,7 @@ void SndMusicPhraseStart(u32 id, int a)
 void SndMusicMultiStart(u32 id)
 {
     if (id < 0x100) {
+        SND_TRACE(g_SndMultiStartFmt, id);
         SndCancelMusicClear(id);
         SndSyncMusicStandby(1);
         SndRegistNowPlayMusic(id);
@@ -52,6 +62,7 @@ void SndMusicMultiStart(u32 id)
 void SndMusicVolumeFadeOut(u32 id, int b)
 {
     if (id < 0x100) {
+        SND_TRACE(g_SndMusicFadeFmt, id, b);
         iMusicVolumeFadeOut(id, b);
         SndClearNowPlayMusic(id);
         SndCancelMusicClear(id);
@@ -65,17 +76,32 @@ void SndSepVolumeFadeOut(int handle, int a)
 
 void SndMusicCrossStart(u32 id, int a)
 {
+#ifdef FFX_TARGET_SEP28
+    if (id == (u32)SndGetNowPlayMusic()) {
+        printf(g_SndSameMusicMsg);
+    } else {
+#else
     if (id != (u32)SndGetNowPlayMusic()) {
+#endif
         if (id >= 0x100) {
+#ifdef FFX_TARGET_SEP28
+            EE_PROTO(void (*)(int, int), SndMusicVolumeFadeOut)(SndGetNowPlayMusic(), a);
+#else
             SndMusicVolumeFadeOut(SndGetNowPlayMusic(), *(u32 *)&a);
+#endif
         } else {
+            SND_TRACE(g_SndCrossStartFmt, id, a);
             if (SndGetNowPlayMusic() >= 0) {
                 SndGetNowPlayMusic();
             }
             SndCancelMusicClear(id);
             SndSyncMusicStandby(1);
             SndRegistNowPlayMusic(id);
+#ifdef FFX_TARGET_SEP28
+            EE_PROTO(int (*)(int, int), iMusicCrossPlay)(id, a);
+#else
             iMusicCrossPlay(id, a);
+#endif
         }
     }
 }
@@ -145,11 +171,13 @@ int SndDataSendSync(int a)
 
 void SndMusicReplayPointSet(void)
 {
+    SND_TRACE(g_SndPointKeepMsg);
     iMusicReplayPointSet();
 }
 
 void SndMusicReplayPointClear(u32 id)
 {
+    SND_TRACE(g_SndPointClearMsg);
     iMusicReplayPointClear(id);
 }
 
@@ -169,7 +197,12 @@ void SndMusicVolumeTranslate(u32 id, int b, int c)
         c = 0;
     }
     if (id < 0x100) {
+        SND_TRACE(g_SndVolumeTranslateFmt, id, c);
         iMusicVolumeTranslate(id, b, c);
+#ifdef FFX_TARGET_SEP28
+    } else {
+        printf(g_SndVolumeTranslateErrFmt, id, c);
+#endif
     }
 }
 
@@ -179,7 +212,12 @@ void SndMusicVolumeDirect(u32 id, int a)
         a = 0;
     }
     if (id < 0x100) {
+        SND_TRACE(g_SndVolumeDirectFmt, id, a);
         iMusicVolumeDirect(id, a);
+#ifdef FFX_TARGET_SEP28
+    } else {
+        printf(g_SndVolumeDirectErrFmt, id, a);
+#endif
     }
 }
 
@@ -210,5 +248,12 @@ void SndSePitchTranslate(int handle, int a, int pitch, int c)
 
 void SndSetReverbPlaySwitch(int a)
 {
+#ifdef FFX_TARGET_SEP28
+    if (a) {
+        printf(g_SndReverbOnMsg);
+    } else {
+        printf(g_SndReverbOffMsg);
+    }
+#endif
     SqsSetReverbPlaySwitch(a);
 }

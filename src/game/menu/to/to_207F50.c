@@ -10,8 +10,18 @@
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
 #include "ffx/message_text.h"
-extern TOGlyphInfo g_TOGlyphInfo;
 
+static inline void initPlainText(TextItem *item, int x, int y, int clut, int alpha)
+{
+    item->box.x0 = x;
+    item->box.y0 = y;
+    item->col.c[0] = 0x80;
+    item->col.c[1] = 0x80;
+    item->col.c[2] = 0x80;
+    item->col.c[3] = alpha;
+    item->clut = clut;
+    item->fontMode = 0;
+}
 
 void TODrawPlainTextDefault(u8 *name, int x, int y)
 {
@@ -23,16 +33,14 @@ void TODrawPlainTextStyle(u8 *text, int x, int y, u8 clut)
     TODrawPlainText(text, x, y, clut, 0x80);
 }
 
-extern TextItem g_TOTextItem;
-
 void TODrawPlainText(u8 *text, int x, int y, u8 clut, u8 alpha)
 {
     TextItem *item = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
-    memset(glyph, 0, 0x20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     memset(item, 0, 0x14);
-    messageItemInit(item, x, y, 0x80, 0x80, 0x80, alpha, 0, clut);
+    initPlainText(item, x, y, clut, alpha);
     while (*text != 0) {
         text = TOGetFontInfo(text, glyph);
         TOMakePktFont1612(item, glyph);
@@ -80,16 +88,9 @@ void TODrawMacroMessageText(s32 id, u8 *text, int x, int y, int clut)
     TextItem *item = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
-    memset(glyph, 0, 0x20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     memset(item, 0, 0x14);
-    item->box.x0 = x;
-    item->box.y0 = y;
-    g_TOTextItem.col.c[0] = 0x80;
-    item->col.c[1] = 0x80;
-    item->col.c[2] = 0x80;
-    item->col.c[3] = 0x80;
-    item->clut = clut;
-    item->fontMode = 0;
+    initPlainText(item, x, y, clut, 0x80);
     while (*text != 0) {
         switch (TOGetGroup(*text)) {
         case MESSAGE_GROUP_CHARACTER:
@@ -115,7 +116,7 @@ void TODrawMacroMessageText(s32 id, u8 *text, int x, int y, int clut)
 void TODrawMacroExpansion(s32 id, u8 *code, TextItem *item) {
     u8 *text;
 
-    memset(&g_TOGlyphInfo, 0, 0x20);
+    memset(&g_TOGlyphInfo, 0, sizeof(TOGlyphInfo));
     text = TOGetChangeMacroAddress(id, code);
     if (text != 0) {
         while (*text != 0) {

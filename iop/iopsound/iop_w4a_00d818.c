@@ -48,13 +48,20 @@ extern S00D818_Req D_06D2E0;
 extern s32 func_00C938(s32 mask, s32 no_notify);
 extern u32 func_00CFB4(S00D818_Stream *, u32 *);
 extern s32 func_00D760(s32 ch);
+#if IOP_SOUND_VERSION == 0x136
+extern s32 func_00DAC4(s32, s32 *);
+#else
 extern s32 func_00DAC4(void);
+#endif
 extern s32 func_00FC2C(s32, s32, void *, u32, u32);
 extern void func_00FDF4(s32, void *, void *);
 
 u32 func_00D818(s32 ch, u32 *a1) {
     S00D818_Stream *s = D_018754;
     S00D818_Block *blk;
+#if IOP_SOUND_VERSION == 0x136
+    u32 irq_addr;
+#endif
 
     if (ch != 0) {
         s = &s[1];
@@ -64,13 +71,20 @@ u32 func_00D818(s32 ch, u32 *a1) {
     }
 
     blk = (S00D818_Block *)s->unk04;
+#if IOP_SOUND_VERSION == 0x136
+    imp_libsd_11((u16)(ch | 4), 0);
+#endif
     if (s->unk10 == 0) {
         func_00CFB4(s, &s->unk44);
     }
 
     func_00FDF4(ch, func_00D760, 0);
+#if IOP_SOUND_VERSION == 0x136
+    func_00FC2C((s16)ch, 0, s->unk04, a1[0], a1[2]);
+#else
     func_00FC2C(ch, 0, s->unk04, a1[0], a1[2]);
     D_018F98++;
+#endif
     if (a1[3] == 0) {
         s->unk30 = blk->unk08;
     }
@@ -83,10 +97,17 @@ u32 func_00D818(s32 ch, u32 *a1) {
 
     a1[0] += 32;
     a1[1] += 32;
+#if IOP_SOUND_VERSION == 0x136
+    irq_addr = a1[0] + 128;
+#endif
     if (a1[3] != 0) {
         a1[4] = (u32)func_00C938;
+#if IOP_SOUND_VERSION == 0x136
+        irq_addr = a1[0] = a1[1] = 0x5030;
+#else
         a1[1] = 0x5030;
         a1[0] = 0x5030;
+#endif
     } else {
         if (blk->unk0C < 2U || blk->unk0C >= s->unk2C) {
             a1[3] = 1;
@@ -101,6 +122,9 @@ u32 func_00D818(s32 ch, u32 *a1) {
     imp_libsd_9((u16)(ch | (s->unk24 << 1) | 0x2140), a1[0]);
     imp_libsd_9((u16)(ch | ((s->unk24 + 1) << 1) | 0x2140), a1[1]);
 
+#if IOP_SOUND_VERSION == 0x136
+    imp_libsd_9((u16)(ch | 0x1f00), irq_addr);
+#endif
     if (a1[3] == 0 && s->unk10 == 0 && (s->unk44 & 7) == 0) {
         if (*D_018758 == 0) {
             S00D818_Req *req = &D_06D2E0;

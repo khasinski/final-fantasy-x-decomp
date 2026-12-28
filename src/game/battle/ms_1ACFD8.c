@@ -17,69 +17,105 @@ int MsBtlListFieldNum(int a);
 int FFXGetVideoMode(void);
 u8 FFXGetAsiaMode(void);
 void FFXSetLang(int a);
+#if defined(FFX_BTL_EARLY) || defined(FFX_TARGET_OCT26)
+int func_204CC78(void *path);
+#else
 int func_204CC78(void *a, int *b);
+#endif
 extern u8 g_MsDebugInfoHostPathFmt[];
 extern u8 g_MsDebugInfoUserPathFmt[];
 extern u8 g_MsBtlEnvPath[];
 extern u8 g_MsBtlEnvFileName[];
 extern s32 g_MsVideoMode;
 
+#ifdef FFX_TARGET_SEP28
+void FFXSetVideoMode(int mode);
+extern char g_MsBattleMemInitFmt[], g_MsEffectInitFmt[];
+extern char g_MsEncGroupsFmt[], g_MsEncMemberFmt[], g_MsEncTotalFmt[];
+extern char g_MsBattleEncountExeFmt[], g_MsBattleLabelExeFmt[], g_MsBattleExeClearFmt[];
+#endif
+
 void MsBattleMemInit(void) {
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsBattleMemInitFmt);
+#endif
     g_MsDebugBattleLabel = 0;
+#ifdef FFX_TARGET_JP
+    MsStructClear(&btl, 0x212C);
+#elif defined(FFX_BTL_LEGACY)
+    MsStructClear(&btl, 0x2130);
+#else
     MsStructClear(&btl, 0x2148);
+#endif
     MsEtEffectReadInit();
 }
 
+#ifdef FFX_BTL_EARLY
+#define MS_SET_COUNTRY_CODE(dst, code) sprintf(dst, code)
+#else
+#define MS_SET_COUNTRY_CODE(dst, code) ((dst) != 0 ? (void)sprintf(dst, code) : (void)0)
+#endif
+
 int MsSetCountryName(char *s) {
+#ifdef FFX_BTL_EARLY
+    int r HOST_ONLY(= 0);
+#else
     int r = 0;
-    switch (FFXGetLang()) {
+#endif
+    int lang = FFXGetLang();
+    switch (lang) {
     case 0:
         r = 0;
-        if (s != 0) {
-            sprintf(s, g_MsCountryNameJp);
-        }
+        MS_SET_COUNTRY_CODE(s, g_MsCountryNameJp);
         break;
     case 1:
         r = 0;
-        if (s != 0) {
-            sprintf(s, g_MsCountryNameUs);
-        }
+        MS_SET_COUNTRY_CODE(s, g_MsCountryNameUs);
         break;
     case 2:
         r = 1;
-        if (s != 0) {
-            sprintf(s, g_MsCountryNameDe);
-        }
+        MS_SET_COUNTRY_CODE(s, g_MsCountryNameDe);
         break;
     case 3:
         r = 1;
-        if (s != 0) {
-            sprintf(s, g_MsCountryNameFr);
-        }
+        MS_SET_COUNTRY_CODE(s, g_MsCountryNameFr);
         break;
     case 4:
         r = 1;
-        if (s != 0) {
-            sprintf(s, g_MsCountryNameIt);
-        }
+        MS_SET_COUNTRY_CODE(s, g_MsCountryNameIt);
         break;
     case 5:
         r = 1;
-        if (s != 0) {
-            sprintf(s, g_MsCountryNameEs);
-        }
+        MS_SET_COUNTRY_CODE(s, g_MsCountryNameEs);
         break;
     case 6:
         r = 1;
-        if (s != 0) {
-            sprintf(s, g_MsCountryNameUk);
-        }
+        MS_SET_COUNTRY_CODE(s, g_MsCountryNameUk);
         break;
     }
+#ifdef FFX_TARGET_OPM
+    return lang;
+#else
     return r;
+#endif
 }
 
+#undef MS_SET_COUNTRY_CODE
+
 void MsDebugInfoRead(void) {
+#if defined(FFX_BTL_EARLY) || defined(FFX_TARGET_OCT26)
+#ifdef FFX_TARGET_OCT26
+    g_MsVideoMode = FFXGetVideoMode();
+#endif
+    if (FFXIsDebug()) {
+        g_MsDebugBattleLabel = func_204CC78(g_MsBtlEnvFileName);
+#ifdef FFX_TARGET_SEP28
+        FFXSetVideoMode(MsSetCountryName(g_MsCountryName));
+#elif !defined(FFX_TARGET_OPM)
+        MsSetCountryName(g_MsCountryName);
+#endif
+    }
+#else
     int status;
     g_MsVideoMode = FFXGetVideoMode();
     if (FFXIsDebug() != 0) {
@@ -89,28 +125,71 @@ void MsDebugInfoRead(void) {
             sprintf((char *)g_MsBtlEnvPath, (char *)g_MsDebugInfoUserPathFmt, Sg_GetUserName(), g_MsBtlEnvFileName);
             g_MsDebugBattleLabel = func_204CC78(g_MsBtlEnvPath, &status);
         }
-        if (FFXGetAsiaMode() != 0) {
-            FFXSetLang(0);
-            MsSetSaveConfigEnglish(1);
-        }
-        MsSetCountryName(g_MsCountryName);
+#ifndef FFX_TARGET_INTL
+    } else {
+        return;
+#endif
     }
+    /* SLPM_675.13 also applies the country settings outside debug mode. */
+#if !defined(FFX_NO_ASIA_MODE) && !defined(FFX_TARGET_JP_INTL)
+    if (FFXGetAsiaMode() != 0) {
+        FFXSetLang(0);
+        MsSetSaveConfigEnglish(1);
+    }
+#endif
+    MsSetCountryName(g_MsCountryName);
+#endif
 }
+
+#ifdef FFX_TARGET_SEP28
+extern char g_MsCdFileModeFmt[], g_MsLocalFileModeFmt[];
+#endif
+
+#ifdef FFX_TARGET_JP
+/* The JP caller passes the table number and tail-calls the loader. */
+#if defined(_R5900) || defined(__R5900__)
+void MsPcFileTblSet(const char *path, int table) __asm__("PcFileTblSet");
+#else
+#define MsPcFileTblSet(path, table) PcFileTblSet(path)
+#endif
+#endif
 
 void MsEnvInit(void)
 {
+#ifdef FFX_BTL_EARLY
+    enum { fileTable = 7 };
+#else
+    enum { fileTable = 0xD };
+#endif
+#ifdef FFX_TARGET_JP
+    if (FFXIsDebug()) {
+        g_MsDebugBattleLabel = func_204CC78(g_MsBtlEnvFileName);
+        if (g_BtlDebugPcFileTblSelect == 1) {
+            MsPcFileTblSet(g_MsCdromCdFndPathFmt, fileTable);
+        } else if (g_BtlDebugPcFileTblSelect == 2) {
+            MsPcFileTblSet(g_MsCdromLcFndPathFmt, fileTable);
+        }
+    }
+#else
     char buf[0x80];
 
     if (FFXIsDebug()) {
         MsSetCountryName(g_MsCountryName);
         if (g_BtlDebugPcFileTblSelect == 1) {
             sprintf(buf, g_MsCdromCdFndPathFmt, g_MsCountryName);
-            S2_PcFileTblSet(buf, 0xD);
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsCdFileModeFmt, buf);
+#endif
+            S2_PcFileTblSet(buf, fileTable);
         } else if (g_BtlDebugPcFileTblSelect == 2) {
             sprintf(buf, g_MsCdromLcFndPathFmt, g_MsCountryName);
-            S2_PcFileTblSet(buf, 0xD);
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsLocalFileModeFmt, buf);
+#endif
+            S2_PcFileTblSet(buf, fileTable);
         }
     }
+#endif
 }
 
 
@@ -130,11 +209,36 @@ extern void func_204B058(int, int, int, int, int);
 extern void MsMemCheckSum(int);
 
 
+static __inline__ void loadCtbBase(void)
+{
+    btl.ctbBaseTableSize = GetCD()->f14(0xB);
+    Sg_MemSetAlign(0x40);
+    btl.ctbBaseTable = user_malloc(btl.ctbBaseTableSize, 5, g_MsCtbBaseMemLabel, -1);
+    MsMemCheckRegist(btl.ctbBaseTable, btl.ctbBaseTableSize);
+    GetCD()->readFile(0xB, btl.ctbBaseTable, 0, 0);
+    GetCD()->f8(0);
+}
+
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+extern char g_MsBattleInitFmt[];
+#endif
+
 void MsBattleInit(void)
 {
+#ifdef FFX_BTL_EARLY
+    int size;
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+    printf(g_MsBattleInitFmt, sizeof(BtlChr), sizeof(BtlWeapon), 0x1A8, sizeof(BtlDamageEntry));
+#endif
+#else
     int i = 0;
 
+#ifdef FFX_BTL_US
+    g_MsBattleDataLang = 0;
+#else
     g_MsBattleDataLang = MsGetSaveConfigEnglish();
+#endif
+#endif
     MsInitParamData();
     MsBtlReadInit();
     MsBtlInitItemMem();
@@ -147,8 +251,10 @@ void MsBattleInit(void)
     MsBattleSpecialInit(0);
     MsRegMotionInit();
     MsEventEffectInit();
+#ifndef FFX_BTL_EARLY
     MsImportantInit();
     MsWeaponNameInit();
+#endif
     MsEffectEnvInit();
     MsBtlGetInit();
     MsMemCheckInit();
@@ -161,12 +267,37 @@ void MsBattleInit(void)
     GetCD()->readFile(0, btl.btlSceneTable, 0, 0);
     GetCD()->f8(0);
 
-    btl.ctbBaseTableSize = GetCD()->f14(0xB);
+#ifdef FFX_BTL_EARLY
+    btl.commandTableSize = GetCD()->f14(2);
     Sg_MemSetAlign(0x40);
-    btl.ctbBaseTable = user_malloc(btl.ctbBaseTableSize, 5, g_MsCtbBaseMemLabel, -1);
-    MsMemCheckRegist(btl.ctbBaseTable, btl.ctbBaseTableSize);
-    GetCD()->readFile(0xB, btl.ctbBaseTable, 0, 0);
+    btl.commandTable = user_malloc(btl.commandTableSize, 5, g_MsCommandMemLabel, -1);
+    MsMemCheckRegist(btl.commandTable, btl.commandTableSize);
+    GetCD()->readFile(2, btl.commandTable, 0, 0);
     GetCD()->f8(0);
+
+    size = GetCD()->f14(0x13);
+    Sg_MemSetAlign(0x40);
+    btl.monsterCommand1Table = user_malloc(size, 5, g_MsMonMagic1MemLabel, -1);
+    MsMemCheckRegist(btl.monsterCommand1Table, size);
+    GetCD()->readFile(0x13, btl.monsterCommand1Table, 0, 0);
+    GetCD()->f8(0);
+
+    size = GetCD()->f14(0x14);
+    Sg_MemSetAlign(0x40);
+    btl.monsterCommand2Table = user_malloc(size, 5, g_MsMonMagic2MemLabel, -1);
+    MsMemCheckRegist(btl.monsterCommand2Table, size);
+    GetCD()->readFile(0x14, btl.monsterCommand2Table, 0, 0);
+    GetCD()->f8(0);
+
+    btl.autoAbilityTableSize = GetCD()->f14(9);
+    Sg_MemSetAlign(0x40);
+    btl.autoAbilityTable = user_malloc(btl.autoAbilityTableSize, 5, g_MsAutoAbilityMemLabel, -1);
+    MsMemCheckRegist(btl.autoAbilityTable, btl.autoAbilityTableSize);
+    GetCD()->readFile(9, btl.autoAbilityTable, 0, 0);
+    GetCD()->f8(0);
+#else
+    loadCtbBase();
+#endif
 
     btl.aeonMinimumTableSize = GetCD()->f14(0xE);
     Sg_MemSetAlign(0x40);
@@ -174,6 +305,24 @@ void MsBattleInit(void)
     MsMemCheckRegist(btl.aeonMinimumTable, btl.aeonMinimumTableSize);
     GetCD()->readFile(0xE, btl.aeonMinimumTable, 0, 0);
     GetCD()->f8(0);
+
+#ifdef FFX_BTL_EARLY
+    loadCtbBase();
+
+    btl.playerTableSize = GetCD()->f14(8);
+    Sg_MemSetAlign(0x40);
+    btl.playerTable = user_malloc(btl.playerTableSize, 5, g_MsPlyRomMemLabel, -1);
+    MsMemCheckRegist(btl.playerTable, btl.playerTableSize);
+    GetCD()->readFile(8, btl.playerTable, 0, 0);
+    GetCD()->f8(0);
+
+    btl.itemTableSize = GetCD()->f14(0xD);
+    Sg_MemSetAlign(0x40);
+    btl.itemTable = user_malloc(btl.itemTableSize, 5, g_MsItemMemLabel, -1);
+    MsMemCheckRegist(btl.itemTable, btl.itemTableSize);
+    GetCD()->readFile(0xD, btl.itemTable, 0, 0);
+    GetCD()->f8(0);
+#endif
 
     btl.effectFilesSize = GetCD()->f14(0x1C);
     Sg_MemSetAlign(0x40);
@@ -211,6 +360,25 @@ void MsBattleInit(void)
     GetCD()->readFile(6, btl.summonGrowTable, 0, 0);
     GetCD()->f8(0);
 
+#ifdef FFX_BTL_EARLY
+    GetCD()->f10(0xD);
+    MsMenuReadText(0);
+    MsMenuReadText(1);
+    MsMenuReadText(3);
+    MsMenuReadText(4);
+    MsMenuReadText(5);
+    MsMenuReadText(6);
+    MsMenuReadText(7);
+    MsMenuReadText(8);
+    MsMenuReadText(9);
+    MsMenuReadText(10);
+    MsMenuReadText(11);
+    MsMenuReadText(12);
+    GetCD()->f8(0);
+    MsImportantRead();
+    MsFieldItemRead();
+    MsWeaponNameRead();
+#else
     while (Kernel_LoadTables(i) != 0) {
         i++;
         GetCD()->f8(0);
@@ -218,11 +386,19 @@ void MsBattleInit(void)
 
     MsMenuReadText(7, 0);
     MsMenuReadText(9, 0);
+#ifndef FFX_TARGET_OCT26
     MsMenuReadText(3, 0);
+#endif
+#ifdef FFX_BTL_US
+    if (FFXGetLang() == 0) {
+#else
     if (MsGetCheckEnglish() != 0) {
+#endif
         MsMenuReadText(0xE, 0);
         MsMenuReadText(0xF, 0);
+#ifndef FFX_TARGET_OCT26
         MsMenuReadText(0x10, 0);
+#endif
     }
 
     i = 0;
@@ -237,6 +413,7 @@ void MsBattleInit(void)
     GetCD()->f8(0);
     MsWeaponNameRead();
     GetCD()->f8(0);
+#endif
     MsSetSaveStartGame();
     btl.commandQueue.ctbInterval = 1;
     btl.groundHeight = -14.0f;
@@ -249,7 +426,13 @@ void MsBattleInit(void)
     MsBattleExe(-1, 0, 0, 1);
     GetCD()->f8(0);
     MsBtlReadSetScene();
+#if defined(FFX_BTL_EARLY) || defined(FFX_TARGET_OCT26)
+    btl.sceneBanks[0] = btl.sceneBanks[1];
+    btl.battlePhase = 0;
+    btl.sceneBanks[1].handle = 0;
+#else
     MsBtlScriptRecordShift();
+#endif
     MsBattleInitAtEvent(0);
     Sg_EffectRoutineEnable(1);
     if (g_MsDebugBattleLabel != 0) {
@@ -261,7 +444,11 @@ void MsBattleInit(void)
     } else {
         btl.encountRequest = 0;
     }
+#ifdef FFX_TARGET_JP
+    MsMemCheckSum(0x60000);
+#else
     MsMemCheckSum(0x70000);
+#endif
     if (btl.debugFull != 0) {
         MsDebugFullItem();
         MsDebugFullCommand();
@@ -271,6 +458,9 @@ void MsBattleInit(void)
 }
 
 void MsEffectInit(void) {
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsEffectInitFmt);
+#endif
     MsEtEffectRead();
 }
 
@@ -296,17 +486,34 @@ void Enc_ResetWeights(int a, int b) {
     BattleEncounterTable *enc;
     if (fld >= 0) {
         enc = MsBtlListEncount(fld);
+#ifdef FFX_TARGET_SEP28
+        if (b) {
+            printf(g_MsEncGroupsFmt, enc->groupCount);
+        }
+#endif
         for (i = 0; i < enc->groupCount; i++) {
             BattleEncounterGroup *p = MsBtlListGroup(fld, i);
             BattleEncounterMember *q = p->members;
             int sum = 0;
             for (j = 0; j < p->memberCount; j++, q++) {
-                if (b == 0) {
+#ifdef FFX_TARGET_SEP28
+                if (b) {
+                    printf(g_MsEncMemberFmt, a, q->sceneId, q->weights >> 4, q->weights & 0xF, i);
+                } else
+#else
+                if (b == 0)
+#endif
+                {
                     q->weights = (q->weights & 0xF) | ((q->weights & 0xF) << 4);
                 }
                 sum += q->weights >> 4;
             }
             p->totalWeight = sum;
+#ifdef FFX_TARGET_SEP28
+            if (b) {
+                printf(g_MsEncTotalFmt, p->memberCount, p->totalWeight);
+            }
+#endif
         }
     }
 }
@@ -367,15 +574,25 @@ void MsBattleAllFree(void)
     MsMenuFreeText(4);
     MsMenuFreeText(5);
     MsMenuFreeText(6);
+#ifdef FFX_BTL_EARLY
+    MsMenuFreeText(7);
     MsMenuFreeText(8);
+    MsMenuFreeText(9);
+#else
+    MsMenuFreeText(8);
+#endif
     MsMenuFreeText(0xA);
     MsMenuFreeText(0xB);
     MsMenuFreeText(0xC);
+#ifndef FFX_BTL_EARLY
     MsMenuFreeText(7);
     MsMenuFreeText(0xE);
     MsMenuFreeText(9);
     MsMenuFreeText(0xF);
+#ifndef FFX_TARGET_OCT26
     MsMenuFreeText(0x10);
+#endif
+#endif
     MsFieldItemFree();
     MsWeaponNameFree();
     MsMemCheckFree();
@@ -468,6 +685,16 @@ extern u32 MsEtEffectEncount(int, int);
 extern void AtelEventSetUpForBattle(int);
 extern void MsBtlReadManage(void);
 
+#if defined(FFX_BTL_EARLY) || defined(FFX_TARGET_OCT26)
+#define MS_BATTLE_DIRECT_READ
+#endif
+#if defined(FFX_TARGET_JP_INTL) || defined(FFX_BTL_LEGACY)
+#define MS_BATTLE_FIXED_GAME_OVER
+#endif
+#ifdef FFX_TARGET_SEP28
+extern char g_MsBattleSceneMissingFmt[], g_MsBattleSceneLoadedFmt[];
+#endif
+
 void MsBattleExe(int flag, int field, int enc, int grp)
 {
     int file;
@@ -478,35 +705,61 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     int eff;
     int eff_arg;
 
+#ifndef FFX_BTL_LEGACY
     if (FFXIsDebug() != 0 && flag == 0) {
         sprintf(g_MsSoundProjectBase, g_MsSoundDirPathFmt, g_MsCountryName);
         SsSetProjectBase(g_MsSoundProjectBase);
     }
+#endif
     MsEventEffectFree();
     btl.encountRequest = 0;
+#ifdef MS_BATTLE_DIRECT_READ
+    GetCD()->f10(0xE);
+#endif
     file = MsBtlListCDpos(field, &enc, &grp);
+#ifdef MS_BATTLE_DIRECT_READ
+    sz = GetCD()->f14(file);
+#else
     sz = MsBattleExeSetIndex(flag, file);
+#endif
     if (sz == 0) {
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsBattleSceneMissingFmt, file, GetCD()->fileName.pc(file));
+#endif
         return;
     }
+#ifdef MS_BATTLE_DIRECT_READ
+    Sg_Blur(0);
+    Sg_EnFocus(0);
+    Sg_FadeIn(0);
+    Sg_SetExecFrames(1);
+    Sg_SetPlayer(0);
+    MsBattleFree();
+#endif
     {
         BattleEncounterGroup *e = MsBtlListGroup(field, enc);
         btl.battleMapNo = e->idLow + (e->idHigh << 8);
     }
     if (flag != 0) {
+#ifdef MS_BATTLE_DIRECT_READ
+        buf = 0;
+#else
         buf = btl.sceneBanks[0].handle;
+#endif
         if (buf == 0) {
             Sg_MemSetAlign(0x40);
             buf = user_malloc(sz, 5, g_MsBtlBinMemLabel, -1);
             MsMemCheckRegist(buf, sz);
         }
     } else {
+#ifndef MS_BATTLE_DIRECT_READ
         Sg_Blur(0);
         MsScreenFocusResetAll();
         Sg_FadeIn(0);
         Sg_SetExecFrames(1);
         Sg_SetPlayer(0);
         MsBattleFree();
+#endif
         Sg_MemSetAlign(0x40);
         buf = user_malloc(sz, 5, g_MsBtlBinMemLabel, -1);
     }
@@ -515,6 +768,9 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         bank->bufferSize = sz;
         bank->handle = buf;
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsBattleSceneLoadedFmt, file, GetCD()->fileName.pc(file), field, enc, grp, btl.battleMapNo, buf);
+#endif
     MsBtlReadInit();
     MsSEPtransInit();
     MsSEP3Dinit();
@@ -558,14 +814,25 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     btl.fieldIndex = field;
     btl.specialKind = 0;
     btl.specialCameraPaused = 0;
+#ifdef MS_BATTLE_FIXED_GAME_OVER
+    btl.specialCameraPauseSaved = 0;
+#endif
     btl.centerScale = 0.5f;
     btl.parsedCommandId = 0xFF;
+#ifndef FFX_TARGET_JP
     btl.pendingSystemMessage = -1;
+#endif
     btl.debugFrameCounter = -1;
+#ifdef MS_BATTLE_FIXED_GAME_OVER
+    btl.useDeathPosition = 1;
+    btl.menuSkipOn = 1;
+    btl.exchangedForSummonId = -1;
+#else
     btl.exchangedForSummonId = -1;
     btl.useDeathPosition = 1;
     btl.menuSkipOn = 1;
     btl.specialCameraPauseSaved = 0;
+#endif
     btl.selectedFormation = 0;
     btl.f151C = 0;
     btl.f151D = 0;
@@ -592,20 +859,31 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     btl.effects.bytes.actorId = 0;
     btl.effects.bytes.effectId = 0;
     btl.effects.bytes.cursorActive = 0;
+#ifndef MS_BATTLE_FIXED_GAME_OVER
     btl.counterOn = 1;
+#endif
     btl.chrMotionOutStarted = 0;
     btl.noSummonReturn = 0;
     btl.forceActionEndCamera = 0;
     btl.waitPartyDying = 0;
+#ifndef FFX_TARGET_JP
     btl.doublecastActions = 0;
     btl.pendingCameraRequest = 0;
+#endif
     btl.limitCommand = 0;
+#ifdef MS_BATTLE_FIXED_GAME_OVER
+    btl.gameOverEffect = 0x29E;
+#else
     if (FFXGetLang() == 5) {
         btl.gameOverEffect = 0x2C8;
     } else {
         btl.gameOverEffect = 0x29E;
     }
+#endif
     btl.readEffectId = -1;
+#ifdef MS_BATTLE_FIXED_GAME_OVER
+    btl.counterOn = 1;
+#endif
     btl.summonCameraOn = 1;
     btl.pauseCount = 0;
     btl.hitMotionActive = 0;
@@ -673,6 +951,9 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     }
     MsBtlReadManage();
 }
+
+#undef MS_BATTLE_FIXED_GAME_OVER
+#undef MS_BATTLE_DIRECT_READ
 
 int MsBattleExeSetIndex(int flag, int v) {
     if (flag) {
@@ -799,6 +1080,9 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
                 for (i = 0; i < p->memberCount; i++, q++) {
                     sum += q->weights >> 4;
                     if (r < sum) {
+#ifdef FFX_TARGET_SEP28
+                        printf(g_MsBattleEncountExeFmt, field_id, enc, dt);
+#endif
                         if (btl.encountFade != 0) {
                             EE_PROTO(s32 (*)(int), Sg_FadeInW)(3); /* an int result is reserved here; overlays declare it void */
                             g_SaveData.menu.battleCount++;
@@ -845,6 +1129,9 @@ int MsBattleLabelExe(int a, int b, int c) {
     int b2;
 
     if (MsBattleGetStatus() == 0 && MsFldGetScene(a, &h, &b1, &b2) != 0) {
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsBattleLabelExeFmt, h, b1, b2);
+#endif
         btl.encountRequest = 2;
         btl.fieldIndex = h;
         btl.groupIndex = b1;
@@ -860,6 +1147,11 @@ int MsBattleExeClear(void) {
 
     if (btl.f25 == 0) {
         btl.encountRequest = 0;
+#ifdef FFX_TARGET_SEP28
+        if (v != 0) {
+            printf(g_MsBattleExeClearFmt, v);
+        }
+#endif
     }
     return v;
 }
@@ -924,6 +1216,12 @@ int AtelGetHideStatusFromID(int id);
 int AtelGetKeepBattlePartyFromID(int id);
 float Ch_SetThickness(Chr *chr, float v);
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsBindWeapon[], g_MsBindBlank[], g_MsBindParty[], g_MsBindModel[], g_MsBindNewline[];
+extern char g_MsIntoWeaponFmt[], g_MsIntoActorFmt[], g_MsIntoIndexFmt[];
+extern char g_MsFromWeaponFmt[], g_MsFromActorFmt[], g_MsFromIndexFmt[];
+#endif
+
 void MsBtlBridgeEvent2Btl(void)
 {
     int not_found;
@@ -932,14 +1230,20 @@ void MsBtlBridgeEvent2Btl(void)
 
     for (i = 0; i < n; i++) {
         int bind_id;
-        Chr *handle;
-        int chr_idx;
         int char_id;
+        Chr *handle;
         int link;
         int pc;
+        int chr_idx;
+#ifdef FFX_TARGET_SEP28
+        int match;
+#endif
 
         not_found = -1;
         bind_id = AtelGetEventBindIdFromID(i);
+#ifdef FFX_TARGET_SEP28
+        match = 0;
+#endif
         chr_idx = 0xFF;
         char_id = AtelGetEventCharIDFromID(i);
         handle = AtelGetEventCharHandleFromID(i);
@@ -956,6 +1260,9 @@ void MsBtlBridgeEvent2Btl(void)
                         BtlChr *c = MsGetChr(pc);
                         int cid = c->modelId;
                         if (c->inUse != 0 && c->chr == 0 && cid == char_id) {
+#ifdef FFX_TARGET_SEP28
+                            match = 1;
+#endif
                             chr_idx = pc;
                             found = c;
                         }
@@ -968,6 +1275,9 @@ void MsBtlBridgeEvent2Btl(void)
                     BtlChr *c = MsGetChr(j);
                     int cid = c->modelId;
                     if (c->inUse != 0 && c->chr == 0 && cid == char_id) {
+#ifdef FFX_TARGET_SEP28
+                        match = 2;
+#endif
                         chr_idx = j;
                         found = c;
                         break;
@@ -982,9 +1292,15 @@ void MsBtlBridgeEvent2Btl(void)
                     ActorAttachment attachment;
                     attachment.value = AtelGetEventElemHandleFromID(i, w);
                     if (wid != 0 && attachment.character != 0) {
+#ifdef FFX_TARGET_SEP28
+                        int bound = 0;
+#endif
                         int ok = 0;
                         int st = AtelGetEventElemPosFromID(i, w);
                         if (wp->chr == 0) {
+#ifdef FFX_TARGET_SEP28
+                            bound = 1;
+#endif
                             ok = 1;
                             wp->chr = attachment.character;
                             wp->modelId = wid;
@@ -997,6 +1313,14 @@ void MsBtlBridgeEvent2Btl(void)
                                 link |= ATEL_RELEASE_ATTACHMENT_1;
                             }
                         }
+#ifdef FFX_TARGET_SEP28
+                        if (bound == 1) {
+                            printf(g_MsBindWeapon);
+                        } else {
+                            printf(g_MsBindBlank);
+                        }
+                        printf(g_MsIntoWeaponFmt, i, w, st, wid, attachment.value, link);
+#endif
                     }
                 }
                 not_found = 0;
@@ -1009,6 +1333,25 @@ void MsBtlBridgeEvent2Btl(void)
             }
         }
         AtelSetEventActorLinkWork(i, link & 0xFF);
+#ifdef FFX_TARGET_SEP28
+        switch (match) {
+        case 1:
+            printf(g_MsBindParty);
+            break;
+        case 2:
+            printf(g_MsBindModel);
+            break;
+        default:
+            printf(g_MsBindBlank);
+            break;
+        }
+        printf(g_MsIntoActorFmt, i, pc, bind_id, char_id, handle, link);
+        if (chr_idx != 0xFF) {
+            printf(g_MsIntoIndexFmt, chr_idx);
+        } else {
+            printf(g_MsBindNewline);
+        }
+#endif
     }
 }
 
@@ -1016,6 +1359,8 @@ void MsBtlBridgeBtl2Event(void) {
     int flag;
     int count;
     int i;
+    int bind_id;
+    int char_id;
     Chr *handle;
     BtlChr *tmp;
 
@@ -1037,16 +1382,20 @@ void MsBtlBridgeBtl2Event(void) {
     MsHideArm(6, 0);
     count = AtelGetEventActorTotal();
     for (i = 0; i < count; i++) {
-        int bind_id;
-        int chr_idx;
-        int char_id;
         int link;
         int pc;
+        int chr_idx;
+#ifdef FFX_TARGET_SEP28
+        int match;
+#endif
         int hide;
         int keep;
 
         flag = -1;
         bind_id = AtelGetEventBindIdFromID(i);
+#ifdef FFX_TARGET_SEP28
+        match = 0;
+#endif
         chr_idx = 0xFF;
         char_id = AtelGetEventCharIDFromID(i);
         handle = AtelGetEventCharHandleFromID(i);
@@ -1068,6 +1417,9 @@ void MsBtlBridgeBtl2Event(void) {
                         th = tmp->chr;
                         tid = tmp->modelId;
                         if (th != 0 && tid == char_id) {
+#ifdef FFX_TARGET_SEP28
+                            match = 1;
+#endif
                             chr_idx = pc;
                             c = tmp;
                         }
@@ -1083,6 +1435,9 @@ void MsBtlBridgeBtl2Event(void) {
                     th = tmp->chr;
                     tid = tmp->modelId;
                     if (th != 0 && tid == char_id) {
+#ifdef FFX_TARGET_SEP28
+                        match = 2;
+#endif
                         chr_idx = j;
                         c = tmp;
                         break;
@@ -1092,15 +1447,27 @@ void MsBtlBridgeBtl2Event(void) {
             if (c != 0) {
                 int k;
                 if (keep != 0) {
+#ifdef FFX_TARGET_SEP28
+                    keep = 0;
+#else
                     char_id = 0;
+#endif
                     for (j = 0; j < 3; j++) {
                         if (btl.activeParty[j] == c->id) {
+#ifdef FFX_TARGET_SEP28
+                            keep = 1;
+#else
                             char_id = 1;
+#endif
                             break;
                         }
                     }
                     hide = -2;
+#ifdef FFX_TARGET_SEP28
+                    if (keep != 0) {
+#else
                     if (char_id != 0) {
+#endif
                         hide = 0;
                     }
                 }
@@ -1112,12 +1479,18 @@ void MsBtlBridgeBtl2Event(void) {
                 }
                 for (k = 0; k < 2; k++) {
                     if (AtelGetEventElemStatus(i, k) != 0) {
+#ifdef FFX_TARGET_SEP28
+                        int bound = 0;
+#endif
                         BtlChr *w = MsGetWeapon(chr_idx, k);
                         ActorAttachment attachment;
                         int wid = w->modelId;
                         int pos = w->bindElement;
                         attachment.character = w->chr;
                         if (attachment.character != 0 && wid != 0) {
+#ifdef FFX_TARGET_SEP28
+                            bound = 1;
+#endif
                             AtelSetEventElemHandleFromID(i, k, attachment.value);
                             AtelSetEventElemPosFromID(i, k, pos);
                             AtelSetEventElemCharIDFromID(i, k, wid);
@@ -1136,6 +1509,14 @@ void MsBtlBridgeBtl2Event(void) {
                             AtelSetEventElemCharIDFromID(i, k, 0);
                             AtelSetEventElemStatus(i, k, 0);
                         }
+#ifdef FFX_TARGET_SEP28
+                        if (bound == 1) {
+                            printf(g_MsBindWeapon);
+                        } else {
+                            printf(g_MsBindBlank);
+                        }
+                        printf(g_MsFromWeaponFmt, i, k, pos, wid, attachment.value, link);
+#endif
                     }
                 }
                 AtelSetEventCharHandleFromID(i, c->chr);
@@ -1161,6 +1542,25 @@ void MsBtlBridgeBtl2Event(void) {
             }
         }
         AtelSetEventActorLinkWork(i, link & 0xFF);
+#ifdef FFX_TARGET_SEP28
+        switch (match) {
+        case 1:
+            printf(g_MsBindParty);
+            break;
+        case 2:
+            printf(g_MsBindModel);
+            break;
+        default:
+            printf(g_MsBindBlank);
+            break;
+        }
+        printf(g_MsFromActorFmt, i, pc, bind_id, char_id, handle, link, hide);
+        if (chr_idx != 0xFF) {
+            printf(g_MsFromIndexFmt, chr_idx);
+        } else {
+            printf(g_MsBindNewline);
+        }
+#endif
     }
 }
 
@@ -1207,7 +1607,11 @@ int MsGetFileSize(int a, int b, int c) {
     int sz1;
     GetCD()->f10(a);
     sz1 = GetCD()->f14(c);
+#ifdef FFX_BTL_US
+    if (TOGetFFXLang() == 0) {
+#else
     if (MsGetCheckEnglish() != 0) {
+#endif
         GetCD()->f10(b);
         sz2 = GetCD()->f14(c);
         if (MsGetSaveConfigEnglish() == 0) {
@@ -1229,9 +1633,18 @@ int MsBattleReadData(void) {
 }
 
 int MsBattleReadDataNB(int reset) {
+#ifdef FFX_TARGET_OCT26
+    enum { firstTableState = 0 };
+#else
+    enum { firstTableState = 2 };
+#endif
     int r = 0;
 
+#ifdef FFX_BTL_US
+    if (TOGetFFXLang() == 0) {
+#else
     if (MsGetCheckEnglish()) {
+#endif
         int cur = MsGetSaveConfigEnglish();
 
         if (cur != g_MsBattleDataLang) {
@@ -1241,6 +1654,7 @@ int MsBattleReadDataNB(int reset) {
                 g_MsBattleReadStep = 0;
             }
             switch (g_MsBattleReadState) {
+#ifndef FFX_TARGET_OCT26
             case 0:
                 MsBattleExe(-1, 0, 0, 1);
                 g_MsBattleReadState = 1;
@@ -1248,35 +1662,36 @@ int MsBattleReadDataNB(int reset) {
             case 1:
                 MsBtlReadSetScene();
                 MsBtlScriptRecordShift();
-                g_MsBattleReadState = 2;
+                g_MsBattleReadState = firstTableState;
                 break;
-            case 2:
+#endif
+            case firstTableState:
                 if (Kernel_LoadTables(g_MsBattleReadStep)) {
                     g_MsBattleReadStep++;
                 } else {
                     g_MsBattleReadStep = 0;
-                    g_MsBattleReadState = 3;
+                    g_MsBattleReadState = firstTableState + 1;
                 }
                 break;
-            case 3:
+            case firstTableState + 1:
                 if (MsBattlePreloadMenuText(g_MsBattleReadStep)) {
                     g_MsBattleReadStep++;
                 } else {
                     g_MsBattleReadStep = 0;
-                    g_MsBattleReadState = 4;
+                    g_MsBattleReadState = firstTableState + 2;
                 }
                 break;
-            case 4:
+            case firstTableState + 2:
                 MsImportantRead();
-                g_MsBattleReadState = 5;
+                g_MsBattleReadState = firstTableState + 3;
                 break;
-            case 5:
+            case firstTableState + 3:
                 MsWeaponNameRead();
-                g_MsBattleReadState = 6;
+                g_MsBattleReadState = firstTableState + 4;
                 break;
-            case 6:
+            case firstTableState + 4:
                 eiAbmSetLang();
-                g_MsBattleReadState = 7;
+                g_MsBattleReadState = firstTableState + 5;
                 break;
             default:
                 g_MsBattleDataLang = cur;
@@ -1359,7 +1774,11 @@ int MsBattlePreloadMenuText(int idx) {
     int r = 0;
     if (v >= 0) {
         r = -1;
+#ifdef FFX_BTL_EARLY
+        MsMenuReadText(v);
+#else
         MsMenuReadText(v, 1);
+#endif
     }
     return r;
 }

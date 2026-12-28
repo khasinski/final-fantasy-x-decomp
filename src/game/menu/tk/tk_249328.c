@@ -45,12 +45,16 @@ u8 *TkMenuSaveHelp(int id) { return MsMenuGetHelp(3, id, MsGetSaveConfigHiragana
 u8 *TkMenuBuildHelp(int id) { return MsMenuGetHelp(6, id, MsGetSaveConfigHiragana()); }
 
 u8 *TkMenuConfigHelp(int id) {
+#ifdef FFX_MSG_EARLY
+    return MsMenuGetHelp(7, id, MsGetSaveConfigHiragana());
+#else
     int hiragana = MsGetSaveConfigHiragana();
 
     if (MsGetSaveConfigEnglish() == 0) {
         return MsMenuGetHelp(7, id, hiragana);
     }
     return MsMenuGetHelp(0xE, id, hiragana);
+#endif
 }
 
 u8 *TkMenuItemHelp(int id) { return MsMenuGetHelp(8, id, MsGetSaveConfigHiragana()); }

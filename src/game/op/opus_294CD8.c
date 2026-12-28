@@ -4,6 +4,7 @@
  * calls it for lists 0, 1 and 2. The file also has the flow, wait and float commands, the functions that start, stop
  * and find slots, and lookups of monster and weapon effect files and character sizes. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/opus_operand.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_prog_ext.h"
@@ -247,17 +248,17 @@ u16 *opu_et_end(ScriptThread *th, u16 *pc)
         type = key & EFFECT_KEY_TYPE;
         if (type == 0) {
             status->terminationSent = 1;
-            DebugPrintf(g_OpuEtEndEffectTerminateFmt, key);
+            OpDebugPrintf(g_OpuEtEndEffectTerminateFmt, key);
             MsEffectTerminate(key);
         } else {
             if (type == EFFECT_KEY_BIND) {
-                DebugPrintf(g_OpuEtEndBindTerminateFmt, key);
+                OpDebugPrintf(g_OpuEtEndBindTerminateFmt, key);
             }
             if (type == EFFECT_KEY_BIND2) {
-                DebugPrintf(g_OpuEtEndBind2TerminateFmt, key);
+                OpDebugPrintf(g_OpuEtEndBind2TerminateFmt, key);
             }
             if (type == EFFECT_KEY_WEAPON) {
-                DebugPrintf(g_OpuEtEndWeaponTerminateFmt, key);
+                OpDebugPrintf(g_OpuEtEndWeaponTerminateFmt, key);
             }
         }
     }

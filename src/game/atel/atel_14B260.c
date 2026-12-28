@@ -10,18 +10,43 @@
 #include "ffx/chr_motion_names.h"
 #include "ffx/chr_atel_ext.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceNoHDD[];
+extern const char g_AtelTraceCharTotal[];
+extern const char g_AtelTraceCharRegistered[];
+extern const char g_AtelTraceNowMap[];
+extern const char g_AtelTraceNowEvent[];
+extern const char g_AtelTraceEventDispose[];
+extern const char g_AtelTraceEventDisposed[];
+extern const char g_AtelTraceBattleSetup[];
+extern const char g_AtelTraceBattleWork[];
+extern const char g_AtelTraceActorRemove[];
+extern const char g_AtelTraceActorDisposeElem[];
+extern const char g_AtelTraceActorDispose[];
+extern const char g_AtelTraceActorRemoved[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 int get_hdd_inst_info(void);
 void TkRefreshHDDMode(void);
 
 void TkRefreshHDD(void)
 {
+#ifdef FFX_TARGET_SEP28
+    /* DEBT(REG): keep the expected install status in s1 across the configuration calls. */
+    register int one EE_ONLY(__asm__("$17")) = 1;
+#else
     int one = 1;
+#endif
     SaveMenu *menu = MsGetSaveMenu();
     u8 *cfg = (u8 *)TkGetFFXCofingAdrs();
     s32 flag = (menu->options.flags >> 13) & 1;
 
     if (hdd_install_error_get() == 3 || get_hdd_inst_info() != one) {
         flag = 0;
+        ATEL_TRACE(g_AtelTraceNoHDD);
     }
     cfg[0xE] = flag;
     g_HddMode = flag;
@@ -374,13 +399,21 @@ void AtelCharSetUp(ScrBlobQ *p)
         n = 0x24;
     }
     AtelPs2DebugString(g_AtelStrSetupChar2);
+    ATEL_TRACE(g_AtelTraceCharTotal, n);
     Sg_EventjumpInit(n);
+    ATEL_TRACE(g_AtelTraceCharRegistered);
 }
 
+#ifdef FFX_TARGET_JP
+void AtelActorSetUp(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, int e, AtelDbgWork *dbg, int g)
+#else
 void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTextEntry *secondary, int e, AtelDbgWork *dbg, int g)
+#endif
 {
     ScrBlobQ *bin = b;
+#ifndef FFX_TARGET_JP
     AtelTextEntry *alternate = secondary ? secondary : messages;
+#endif
     int actor_num = AtelGetActorNumber(bin);
     int ns_num = AtelGetNamespaceNumber(bin);
     int i;
@@ -399,7 +432,9 @@ void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTe
     ctrl = AtelRequireCtrlWork(0, bin, actorWork, g);
     ctrl->onEvent = AtelExecCtrlEvent;
     ctrl->messages = messages;
+#ifndef FFX_TARGET_JP
     ctrl->alternateMessages = alternate;
+#endif
     ctrl->onInit = 0;
     AtelSetUpCtrlWork(0);
     AtelChangeCurrentCtrl(0);
@@ -430,20 +465,26 @@ void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTe
     AtelPs2DebugString(g_AtelStrSetupChar);
     AtelCharSetUp(bin);
     AtelPs2DebugString(g_AtelStrSetupCharDone);
+    ATEL_TRACE(g_AtelTraceNowEvent, AtelGetNowEventJumpId());
+    ATEL_TRACE(g_AtelTraceNowMap, AtelGetNowEventJumpMapNo());
     AtelRequestMapCamera(bin);
     AtelSetSaveDicIndex(0);
     AtelSetBattleSceneGroup(0);
     AtelInitActor();
 }
 
+#ifndef FFX_TARGET_JP
 void AtelActorSetUp(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *c, int d, AtelDbgWork *e, int f)
 {
     AtelActorSetUp2(actorWork, b, c, c, d, e, f);
 }
+#endif
 
 void AtelCharDispose(void)
 {
+    ATEL_TRACE(g_AtelTraceEventDispose);
     Sg_EventjumpDispose();
+    ATEL_TRACE(g_AtelTraceEventDisposed);
 }
 
 void AtelCtrlRemove(int a)
@@ -476,9 +517,11 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
     ScrBlobQ *bin;
     s32 sub;
 
+    ATEL_TRACE(g_AtelTraceBattleSetup, ctrl_id);
     ctrl = AtelRequireCtrlWork(ctrl_id, 0, actorWork, -1);
     ctrl->messages = 0;
     ctrl->resolveLocal = AtelGetActorLocalVarAdrs;
+    ATEL_TRACE(g_AtelTraceBattleWork, actorWork);
     total_actors = 0;
     total_lines = 0;
     total_elines = 0;
@@ -559,10 +602,12 @@ void AtelSetUpCtrlWork(int a);
 void AtelActorRemove(void)
 {
     int i = 0;
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old;
     EvGameState *ctrl;
     int n;
 
+    ATEL_TRACE(g_AtelTraceActorRemove);
+    old = AtelChangeCurrentCtrl(0);
     AtelSetUpCtrlWork(0);
     ctrl = AtelGetCurCtrlWork();
     n = ctrl->actorCount;
@@ -571,15 +616,17 @@ void AtelActorRemove(void)
 
         if (a->bindingType == ATEL_BIND_CHARACTER) {
             int j;
-            Chr **p = &a->attachments.bindings.parts.characters[0];
 
-            for (j = 1; j >= 0; j--, p++) {
+            for (j = 0; j < 2; j++) {
+                Chr **p = &a->attachments.bindings.parts.characters[j];
                 if (*p != 0) {
+                    ATEL_TRACE(g_AtelTraceActorDisposeElem, a->id, *p);
                     TkCh_Dispose(*p);
                     *p = 0;
                 }
             }
             if (a->character != 0) {
+                ATEL_TRACE(g_AtelTraceActorDispose, a->id, a->character);
                 TkCh_Dispose(a->character);
                 a->character = 0;
                 a->flags38.raw &= ~0x10;
@@ -587,4 +634,5 @@ void AtelActorRemove(void)
         }
     }
     AtelSetCurrentCtrl(old);
+    ATEL_TRACE(g_AtelTraceActorRemoved);
 }

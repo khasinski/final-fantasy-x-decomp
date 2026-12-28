@@ -71,7 +71,11 @@ typedef struct AlbhedTbl {
     u8 f3;
 } AlbhedTbl;
 
+#ifdef FFX_MSG_EARLY
+extern AlbhedTbl *g_TOFFXToAlbhedTable;
+#else
 extern AlbhedTbl g_TOFFXToAlbhedTable[];
+#endif
 
 
 extern u8 g_TOMesTextBuildDateString[];

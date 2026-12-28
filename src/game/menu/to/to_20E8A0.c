@@ -1,7 +1,7 @@
 /* tu_236 0x20e8a0-0x20ec90: medium; ~TODapsInit (config/tu_map.tsv) */
 /* Text buffer for debug output on the screen. The battle debug status, the shop debug page and the language reload
- * write positions, strings and formatted text into it. The function that would draw the buffer is not called; the
- * frame function TODapsDraw only empties it. */
+ * write positions, strings and formatted text into it. The September build draws the buffer before clearing it.
+ * Other builds only clear it. */
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -112,7 +112,23 @@ void TODapsMakePkt(void)
     }
 }
 
+#ifdef FFX_TARGET_SEP28
+void *TOGetFreeBuffAdrs(void);
+#endif
+
 void TODapsDraw(void)
 {
+#ifdef FFX_TARGET_SEP28
+    if (g_TODapsBufPos == 0) {
+        return;
+    }
+    TOSetAddPkt();
+    TOSetPktBuffAdrs((sptr)TOGetFreeBuffAdrs(), 0x4000, 0x1800);
+    TOOpenPktbuff();
+    TODapsMakePkt();
+    TOClosePktbuff();
+    TODrawKick();
+    TOInitAddPkt();
+#endif
     TODapsInit();
 }

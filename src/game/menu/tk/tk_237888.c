@@ -16,6 +16,22 @@
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
 
+#if defined(FFX_TARGET_SEP28) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
+#define WSHOP_TRACE
+extern char g_TkMenuWShopPricesAddrFmt[];
+extern char g_TkMenuWShopStockAddrFmt[];
+extern char g_TkMenuWShopWeaponsAddrFmt[];
+extern char g_TkMenuWShopPricesStart[];
+extern char g_TkMenuWShopPricesDone[];
+extern char g_TkMenuWShopStockStart[];
+extern char g_TkMenuWShopStockDone[];
+extern char g_TkMenuWShopWeaponsStart[];
+extern char g_TkMenuWShopWeaponsDone[];
+extern char g_TkMenuWShopWeaponNameFmt[];
+extern char g_TkMenuWShopWeaponClearFmt[];
+extern char g_TkMenuWShopWeaponClearResultFmt[];
+#endif
+
 /* Texts of the shop for TkMenuMainMes and TkMenuMainHelp, named after their use here */
 enum {
     WSHOP_TEXT_BUY = 0x16, WSHOP_TEXT_SELL = 0x17, WSHOP_TEXT_EXIT = 0x18, WSHOP_TEXT_NO_ROOM = 0x19, WSHOP_TEXT_NO_GIL = 0x1A,
@@ -960,6 +976,11 @@ static inline void MenuWShop_Step(V5Proc *task, int step)
             stockSize = g_TkMenuWShopPart2Size;
             g_MenuWShopStockTable = (ExcelTable *)((u8 *)g_MenuWShopAbilityPriceTable + ((g_TkMenuWShopPart0Size + 0x3F) / 64) * 64);
             g_MenuWShopWeaponTable = (ExcelTable *)((u8 *)g_MenuWShopStockTable + ((stockSize + 0x3F) / 64) * 64);
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopPricesAddrFmt, g_MenuWShopAbilityPriceTable);
+            printf(g_TkMenuWShopStockAddrFmt, g_MenuWShopStockTable);
+            printf(g_TkMenuWShopWeaponsAddrFmt, g_MenuWShopWeaponTable);
+#endif
             *state = WSHOP_READ_PRICES;
             return;
         }
@@ -967,32 +988,50 @@ static inline void MenuWShop_Step(V5Proc *task, int step)
             if (TkCdReadSync(1) != 0) {
                 return;
             }
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopPricesStart);
+#endif
             MENU_READ_AND_SET_STATE(WSHOP_FILE_GROUP, WSHOP_FILE_PRICES, g_MenuWShopAbilityPriceTable, state, WSHOP_WAIT_PRICES);
             return;
         case WSHOP_WAIT_PRICES:
             if (TkCdReadSync(1) != 0) {
                 return;
             }
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopPricesDone);
+#endif
             *state = WSHOP_READ_STOCK;
             MenuWShop_Step(task, WSHOP_READ_STOCK);
             return;
         case WSHOP_READ_STOCK:
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopStockStart);
+#endif
             MENU_READ_AND_SET_STATE(WSHOP_FILE_GROUP, WSHOP_FILE_STOCK, g_MenuWShopStockTable, state, WSHOP_WAIT_STOCK);
             return;
         case WSHOP_WAIT_STOCK:
             if (TkCdReadSync(1) != 0) {
                 return;
             }
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopStockDone);
+#endif
             *state = WSHOP_READ_WEAPONS;
             MenuWShop_Step(task, WSHOP_READ_WEAPONS);
             return;
         case WSHOP_READ_WEAPONS:
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopWeaponsStart);
+#endif
             MENU_READ_AND_SET_STATE(WSHOP_FILE_GROUP, WSHOP_FILE_WEAPONS, g_MenuWShopWeaponTable, state, WSHOP_WAIT_WEAPONS);
             return;
         case WSHOP_WAIT_WEAPONS:
             if (TkCdReadSync(1) != 0) {
                 return;
             }
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopWeaponsDone);
+#endif
             MenuWShop_InitList();
             TkMn2RefreshWeaponShopSell();
             TkMn2SetMainFrameRatioDiff(-0x10);
@@ -1255,12 +1294,22 @@ static inline void MenuWShop_Step(V5Proc *task, int step)
             u8 *name;
             u16 id;
             int price;
+            SaveEquipment *weapon;
+            int result;
             MenuListRow *rows;
             EE_PROTO(s32 (*)(int), SndSepPlaySimple)(MENU_SE_GIL);
             rows = SYS_TBL;
             id = rows[g_MenuWShopSubWindow1->selection].id;
-            price = MenuShop_WeaponSellPrice(MsGetSaveWeapon(id, &name));
-            MsRemoveSaveWeapon(id);
+            weapon = MsGetSaveWeapon(id, &name);
+            price = MenuShop_WeaponSellPrice(weapon);
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopWeaponNameFmt, weapon->nameId);
+            printf(g_TkMenuWShopWeaponClearFmt, id, id);
+#endif
+            result = MsRemoveSaveWeapon(id);
+#ifdef WSHOP_TRACE
+            printf(g_TkMenuWShopWeaponClearResultFmt, result);
+#endif
             MsPayGIL(-price);
         }
         case WSHOP_SELL_CANCELLED:
@@ -1325,6 +1374,7 @@ void TkMenuWShopRemoveNop(void) {
 
 void TkMenuDebugPrintTaskState(char *label, Task *task)
 {
+#if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_OPM)
     char buf[32];
     char *text;
 
@@ -1335,18 +1385,22 @@ void TkMenuDebugPrintTaskState(char *label, Task *task)
         text = g_TkMenuDebugNoTaskStr;
     }
     TODapsPrintf(g_TkMenuDebugLabelStateFmt, label, text);
+#endif
 }
 
 void TkMenuDebugPrintProcState(char *label, V5Proc *proc)
 {
+#if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_OPM)
     char buf[0x20];
 
     sprintf(buf, g_TkMenuDebugStateFmt, proc->state);
     TODapsPrintf(g_TkMenuDebugLabelStateFmt, label, buf);
+#endif
 }
 
 void TkMenuWShopDebugDraw(void)
 {
+#if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_OPM)
     s32 pad;
     s32 rep;
     s32 trg;
@@ -1373,4 +1427,5 @@ void TkMenuWShopDebugDraw(void)
         TkMenuDebugPrintTaskState(g_TkMenuWShopDebugShopLabel, g_TkMenuWShopSubWindow4);
         TkMenuDebugPrintProcState(g_TkMenuWShopDebugCtrlLabel, &g_TkMenuWShopProcs);
     }
+#endif
 }

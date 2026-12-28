@@ -1,0 +1,56 @@
+{
+  "regions": {
+    ".data": [
+      ["g_ChrFlag2Ids", "0x300500"],
+      ["g_TODebugPrintFlag", "0x323958"],
+      ["g_TOSwapEnvNBState", "0x3238a8"],
+      ["toPad", "0x3238d0"],
+      ["g_TOLang", null],
+      ["g_TOMenuOpenFlag", "0x323950"],
+      ["g_TOSjisConvTable", "0x323960"],
+      ["g_TOBtlWindowActive", "0x3249a0"],
+      ["g_MenuSaveFileSuffixFmt", "0x326ee0"],
+      ["g_OpPartHeapBuf", "0x373820"],
+      ["g_OpTexSizeTable", "0x3f3900"]
+    ],
+    ".rodata": [
+      ["g_ChrEmptyString", "0x568f00"],
+      ["0x56fe9c", "0x5702cc"],
+      ["0x570444", "0x57089c"],
+      ["0x570468", null],
+      ["g_TOMeswinSrcFileName", "0x570a38"],
+      ["g_TkLegendWeaponFoundFmt", "0x5713e0"],
+      ["0x572b18", null],
+      ["g_TkMenuBuildDateStringA", "0x572fd0"]
+    ],
+    ".lit4": [
+      ["0x57c200", "0x57c680"]
+    ]
+  },
+  "bss": [
+    ["0x57cbbc", "0x57cbc0", "0x57c73c"],
+    ["0x69c000", "0x69c944", "0x69bb00"],
+    ["0x6a3970", "0x6a3a74", "g_pppCameraMatrix"],
+    ["0x7953e8", "0x7953ec", "g_EeBssEnd"]
+  ],
+  "settings": {
+    "g_TkLang": 0,
+    "g_FFXVideoMode": 0,
+    "g_TkTGSFlag": 0,
+    "g_FFXAsiaMode": 0
+  },
+  "timestamps": {
+    "g_TkBuildDateStringA": "Dec  6 2001  00:08:37",
+    "g_TkBuildDateStringB": "Dec  6 2001  00:08:42",
+    "g_AtelBuildDateStringB": "Dec  6 2001  00:09:01",
+    "g_AtelVersionString": "Dec  6 2001  00:09:09",
+    "g_MsVectorBuildDateString": "Dec  5 2001  22:40:52",
+    "g_MsNativeBuildDateString": "Dec  6 2001  21:39:54",
+    "g_TOMesTextBuildDateString": "Dec  6 2001  21:40:07",
+    "g_TOMessageBuildDateString": "Dec  6 2001  21:40:10",
+    "g_TOWinBuildDateString": "Dec  6 2001  21:40:15",
+    "g_TOMeswinBuildDateString": "Dec  6 2001  21:40:21",
+    "g_TkMenuBuildDateStringA": "Dec  6 2001  21:39:19",
+    "g_TkMenuBuildDateStringB": "Dec  6 2001  21:39:24"
+  }
+}

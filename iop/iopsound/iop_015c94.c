@@ -19,6 +19,8 @@ s32 func_015C94(s32 argc) {
         func_00F0D4(30);
     }
 
+#ifndef IOP_SOUND_EARLY
     D_06D26C = func_00EFB0();
+#endif
     return ret;
 }

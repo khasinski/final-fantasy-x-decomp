@@ -252,6 +252,13 @@ void TOBtlMakeTargetChrStatusBit(void)
             if (MsGetChrCursorFlag(i) == 1) {
                 toTarget.cursorMask |= 1 << i;
             }
+#ifdef FFX_BTL_LEGACY
+            if (MsGetChrEventFlag(i) == 0) {
+                toTarget.event0Mask |= 1 << i;
+            } else {
+                toTarget.event1Mask |= 1 << i;
+            }
+#else
             switch (MsGetChrEventFlag(i, toTarget.commandId)) {
             case 0:
                 toTarget.event0Mask |= 1 << i;
@@ -262,6 +269,7 @@ void TOBtlMakeTargetChrStatusBit(void)
             case 2:
                 break;
             }
+#endif
             if (MsGetChrDist(i) == 0) {
                 toTarget.rangeMask |= 1 << i;
             }
@@ -305,7 +313,9 @@ typedef struct {
 
 extern PadDirTbl g_TOBtlTargetPadMasks;
 
+#ifndef FFX_MSG_LEGACY
 int TOBtlSearchRevNearTarget(void);
+#endif
 void MsSetBtlTarget(int chr, int mask);
 void MsResetBtlTarget(int chr);
 
@@ -416,6 +426,34 @@ int TOBtlMakeTargetTargetBit(void)
     NO_RESULT;
 }
 
+/* On a side change JP starts at the first group. The previews and US
+ * remember the cursor on each side. International and PAL select the
+ * opposing fighter using position and distance. */
+static inline void selectTargetSide(s16 side)
+{
+#ifdef FFX_MSG_LEGACY
+#ifndef FFX_TARGET_JP
+    register int old __asm__("$4") = toTarget.cursor; /* DEBT(REG): retain the signed cursor in a0 during the swap. */
+#endif
+    toTarget.activeGroups = side ? toTarget.enemyGroups : toTarget.allyGroups;
+    toTarget.groupCount = side ? toTarget.enemyCount : toTarget.allyCount;
+    toTarget.side = side;
+#ifdef FFX_TARGET_JP
+    toTarget.cursor = 0;
+#else
+    toTarget.cursor = toTarget.previousCursor;
+    toTarget.previousCursor = old;
+#endif
+#else
+    s16 old = toTarget.cursor;
+    toTarget.groupCount = side ? toTarget.enemyCount : toTarget.allyCount;
+    toTarget.activeGroups = side ? toTarget.enemyGroups : toTarget.allyGroups;
+    toTarget.cursor = TOBtlSearchRevNearTarget();
+    toTarget.previousCursor = old;
+    toTarget.side = side;
+#endif
+}
+
 void _TOBtlGetTargetPad(BattleMenuWindow *window)
 {
     PadDirTbl padMasks = g_TOBtlTargetPadMasks;
@@ -444,21 +482,11 @@ void _TOBtlGetTargetPad(BattleMenuWindow *window)
         if (toTarget.canSwitchSide == 1) {
             if (toTarget.side == 0) {
                 if (toTarget.enemyCount > 0) {
-                    s16 old = toTarget.cursor;
-                    toTarget.groupCount = toTarget.enemyCount;
-                    toTarget.activeGroups = toTarget.enemyGroups;
-                    toTarget.cursor = TOBtlSearchRevNearTarget();
-                    toTarget.previousCursor = old;
-                    toTarget.side = 1;
+                    selectTargetSide(1);
                 }
             } else {
                 if (toTarget.allyCount > 0) {
-                    s16 old = toTarget.cursor;
-                    toTarget.groupCount = toTarget.allyCount;
-                    toTarget.activeGroups = toTarget.allyGroups;
-                    toTarget.cursor = TOBtlSearchRevNearTarget();
-                    toTarget.previousCursor = old;
-                    toTarget.side = 0;
+                    selectTargetSide(0);
                 }
             }
         }
@@ -494,6 +522,7 @@ void _TOBtlGetTargetPad(BattleMenuWindow *window)
     }
 }
 
+#ifndef FFX_MSG_LEGACY
 extern double sqrt(double);
 extern double acos(double);
 
@@ -661,14 +690,18 @@ int TOBtlSearchRevNearTarget(void)
     }
     return best;
 }
-
+#endif
 
 void TOBtlMemoryCursorPos(void)
 {
     u16 commandId = g_TOBtlMenuWindowStack[1].commandId;
     int i, j;
 
+#ifdef FFX_TARGET_JP
+    if (commandId == BTL_OPEN_RIGHT_WINDOW || commandId == BTL_OPEN_LEFT_WINDOW) {
+#else
     if (commandId == BTL_OPEN_RIGHT_WINDOW || commandId == BTL_OPEN_LEFT_WINDOW || commandId == 0x3002) {
+#endif
         return;
     }
     for (i = 0; i <= g_BtlActionDepth; i++) {
@@ -856,17 +889,25 @@ void TOBtlAddCursorQueue(int kind, s16 x, s16 y)
 
 void TOBtlDrawDamageValue2(void)
 {
-    int sp;
+    char sp[4];
     int i;
 
-    memset(&sp, 0, 4);
+    memset(sp, 0, sizeof(sp));
     TOMkpSetEnvSubFont();
     for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
         BattleDamageGlyph *glyphs = g_TOBtlDamageGlyphs;
         BattleDamageGlyph *glyph = &glyphs[i];
 
         if ((u32)glyph->code < 10) {
+#ifdef FFX_MSG_LEGACY
+            sp[0] = glyph->code + '0';
+            TOMkpStrFontMRGBA(sp, glyph->x, glyph->y, 0, glyph->color.c[0], glyph->color.c[1], glyph->color.c[2], glyph->color.c[3]);
+        } else if ((u32)(glyph->code - 'A') <= 'z' - 'A') {
+            sp[0] = glyph->code;
+            TOMkpStrFontMRGBA(sp, glyph->x, glyph->y, 0, glyph->color.c[0], glyph->color.c[1], glyph->color.c[2], glyph->color.c[3]);
+#else
             TOMakePktBtlDamageNumRGBA(glyph->code, glyph->x, glyph->y, glyph->color.c[0], glyph->color.c[1], glyph->color.c[2], glyph->color.c[3]);
+#endif
         } else if (glyph->code == 0x3D) {
             TOMakePktBtlIconA(0, glyph->x, glyph->y, glyph->color.c[3]);
         } else if (glyph->code == 0x3C) {
@@ -963,7 +1004,9 @@ s32 TOBtlGetChrParamFontColor(int hp, int maxHp)
     switch (MsCalcWeakLevel(hp, maxHp)) {
     case 0:
         return 0;
+#ifndef FFX_MSG_EARLY
     case 1:
+#endif
     case 2:
         return 2;
     case 3:

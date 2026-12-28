@@ -459,7 +459,7 @@ void *TOAdpButtonIconRGBA(void *list, int id, int x, int y, u8 r, u8 g, u8 b, u8
         }
     }
     if (id >= 0x30 && id < 0x3A) {
-        if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1) {
+        if (TO_SWAP_PAD_ICONS()) {
             if (id >= 0x31 && id <= 0x32) {
                 if (id == 0x31) {
                     TOMkpShapeXYC2(MENU_SHAPE_PAD_CROSS, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));

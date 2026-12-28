@@ -4,6 +4,7 @@
  * replaces one (not a texture, palette or sound). It also changes the texture addresses in all models and shapes of a
  * file, for monsters with their own GS memory. Used by the effect scripts, the Sphere Grid and many overlays. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
@@ -13,7 +14,6 @@
 void *op_shape_entry_link(HeapCfg *resource, int index);
 
 extern char g_OpOef2SetAlignErrMsg[];
-void DebugPrintf(char *fmt, ...);
 void func_002EA328(s32 status) __attribute__((noreturn));
 
 /* Turns the offsets of a loaded file into addresses, once. src is its relocation header: its cnt[0] is the mark that this
@@ -30,7 +30,7 @@ void op_oef2_set(void *file, void *relocation)
     Oef2Clut *clut;
 
     if (((uptr)src & 0xF) != 0) {
-        DebugPrintf(g_OpOef2SetAlignErrMsg);
+        OpDebugPrintf(g_OpOef2SetAlignErrMsg);
         func_002EA328(1);
     }
     if (src->cnt[0] != 0) {

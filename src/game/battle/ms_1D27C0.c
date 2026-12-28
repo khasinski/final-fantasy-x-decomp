@@ -65,6 +65,10 @@ void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
 int MsGetChrMoveAccelPos(BtlChr *, float, int, float *, float *);
 int MsCameraMoveCalc(int, float *, R2Fade *, float);
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsDirectionStartFmt[], g_MsDirectionAngleFmt[], g_MsDirectionFramesFmt[];
+#endif
+
 void MsMoveChrOne(int arg0)
 {
     float pos[4];
@@ -247,6 +251,14 @@ void MsMoveChrOne(int arg0)
         chr->fixedDirection = ang;
         if (out_ok != 0) {
             MsCameraMoveCalc(out_ang_flag, &ang, &fade, chr->f150[0]);
+#ifdef FFX_TARGET_SEP28
+            if (ang < -62.831856f || ang > 62.831856f) {
+                printf(g_MsDirectionStartFmt, arg0, chr->directionMode, chr->fixedDirection, chr->f150[0]);
+                printf(g_MsDirectionAngleFmt, out_ang_flag, fade.mode, ang);
+                printf(g_MsDirectionFramesFmt, chr->directionRampFrames, chr->directionHoldFrames,
+                       chr->directionRampFrames, chr->directionFramesLeft);
+            }
+#endif
             Ch_SetDirF(obj, ang);
         }
     }
@@ -496,7 +508,9 @@ s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
     {
         saved_state = chr->heightOn;
         saved_flag = chr->waitMotionFlag;
+#ifndef FFX_TARGET_JP
         chr->doubleAttackDistance = chr->nextDoubleAttackDistance;
+#endif
         chr->heightOn = 0;
         chr->waitMotionFlag = 0;
         chr->motionSignalCount = 0;
@@ -512,13 +526,16 @@ s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
         if (MsGetRamChrMonster(a) != 0)
         {
             MsAtelRequestInit();
+#ifndef FFX_TARGET_JP
             if (chr->motionRequestOn == 1)
+#endif
             {
                 MsAtelRequestAdd(3, a, 0x40, b);
                 MsAtelRequestAdd(2, 1, 4, b);
                 MsAtelRequestAdd(3, a, 4, b);
                 MsAtelRequestAdd(2, 0, 4, b);
             }
+#ifndef FFX_TARGET_JP
             else
             {
                 MsAtelRequestAdd(3, a, 0x40, b);
@@ -526,6 +543,7 @@ s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
                 MsAtelRequestAdd(3, a, 4, b);
                 MsAtelRequestAdd(2, 0, 3, b);
             }
+#endif
             status = MsAtelRequestExe(2, 0, a + 5, e, f, g);
         }
         else

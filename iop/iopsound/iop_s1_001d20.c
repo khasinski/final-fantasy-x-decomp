@@ -67,7 +67,9 @@ struct Track {
     s32 last_note;      /* 0x10c */
     u8 pad110[0x16];    /* 0x110 */
     s16 unk126;         /* 0x126 */
+#if IOP_SOUND_VERSION != 0x136
     s16 unk128;         /* 0x128 */
+#endif
     s16 unk12a;         /* 0x12a */
     s16 unk12c;         /* 0x12c */
     s16 unk12e;         /* 0x12e */

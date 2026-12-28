@@ -42,7 +42,7 @@ def main():
     fl = sorted((int(a, 16), int(s, 16), n) for n, a, s in (l.split() for l in open(os.path.join(ROOT, "config/funcs.txt"))))
     bad, moved = [], None
     for i, (a, s, n) in enumerate(fl):
-        if a < 0x1008D8 or n not in syms:
+        if n not in syms:
             continue
         b = syms[n]
         if b != a and moved is None:

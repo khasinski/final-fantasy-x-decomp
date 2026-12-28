@@ -332,11 +332,13 @@ void TOMakePktBtlIconA(int icon, int x, int y, u8 alpha)
     TOCtrlPkt();
 }
 
+#ifndef FFX_MSG_LEGACY
 void TOMakePktBtlDamageNumRGBA(int digit, int x, int y, u8 r, u8 g, u8 b, u8 a)
 {
     g_TOPktCursor = TOAdpBtlDamageNumRGBA(g_TOPktCursor, digit, x, y, r, g, b, a);
     TOCtrlPkt();
 }
+#endif
 
 void TOMkpButtonIcon(int id, int x, int y)
 {

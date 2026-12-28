@@ -206,12 +206,8 @@ def plan(verbose=True):
         if kind == "func":
             if sym not in funcs:
                 skip("not-in-funcs.txt"); continue
-            if addr < 0x1008D8:
-                # asm/text.s (crt0 and the syscall stubs, one splat blob): only the game functions
-                # that it also holds (Ch_Model*: symbols of undefined_funcs_auto.txt, called from C)
-                if addr < 0x100420:
-                    skip("crt0"); continue
-                unit = "asm/text"
+            if addr < 0x1000C8:
+                skip("crt0"); continue
             elif library(r["source"], unit):
                 pass        # Sony library names from ICO's retail link map, newlib's own names (docs/NAMES.md)
             elif addr >= GAME_END or not unit or not unit.startswith("game/"):

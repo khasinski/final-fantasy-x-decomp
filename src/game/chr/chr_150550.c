@@ -9,6 +9,7 @@
 #include "ffx/atel_movie.h"
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
+#include "ffx/chr_event_assert.h"
 
 int Native_403a_AccSetDrawChr(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
@@ -114,7 +115,9 @@ int Native_5002_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 void Native_5003_ChrWaitMotion(Actor *a)
 {
-    AtelGetCharHandle(a);
+    Chr *c = AtelGetCharHandle(a);
+
+    CHR_EVENT_ASSERT(c, 66);
 }
 
 int Native_5003_ChrWaitMotion_Poll(Actor *a)

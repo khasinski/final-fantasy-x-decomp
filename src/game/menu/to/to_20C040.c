@@ -6,6 +6,7 @@
 #include "ffx/menu_queue.h"
 #include "ffx/menu_layout.h"
 
+#ifndef FFX_MSG_LEGACY
 static inline void set_message_text(TOMsgWindow *message, u8 *start, u8 *page, u8 *end)
 {
     message->messageStart = start;
@@ -38,3 +39,4 @@ void TOSwapInternationalMessageWindow(void)
         }
     }
 }
+#endif

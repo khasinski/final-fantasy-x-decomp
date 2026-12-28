@@ -140,7 +140,47 @@ int TkMenuGetHelpRatio(void) {
 
 void TkMenuSetSP(int idx, int sp) { MsGetSavePlayerPtr(idx)->sphereLevels = sp; }
 
-void TkMenuUpdateAllPara(void) { abmap_update_all_para(); }
+/* Debug text carried by the September build and both European demos. */
+#if defined(FFX_TARGET_SEP28) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
+#define TK_MENU_TRACE
+extern const char g_TkTraceTutorialMode[];
+extern const char g_TkTraceAtelBinAddress[];
+extern const char g_TkTraceAtelBinDone[];
+extern const char g_TkTraceAtelMsbAddress[];
+extern const char g_TkTraceAtelMsbDone[];
+extern const char g_TkTraceReadIcon[];
+extern const char g_TkTraceMenuSeparator[];
+extern const char g_TkTraceMenuType[];
+extern const char g_TkTraceMenuValue[];
+extern const char g_TkTraceMenuRegistDone[];
+extern const char g_TkTraceSetSaveParamAll[];
+extern const char g_TkTraceNoWindow[];
+extern const char g_TkTraceMenuCtrlFile[];
+extern const char g_TkTraceHelpJump[];
+extern const char g_TkTraceKeepFrameBuffer[];
+extern const char g_TkTraceBrushInit[];
+extern const char g_TkTraceBrushDone[];
+extern const char g_TkTraceRecoverFrameBuffer[];
+extern const char g_TkTracePauseTerm[];
+extern const char g_TkTraceSamePlayer[];
+extern const char g_TkTracePlayerSeparator[];
+extern const char g_TkTracePlayerMask[];
+extern const char g_TkTraceJoinedMask[];
+extern const char g_TkTracePlayerMax[];
+extern const char g_TkTracePlayerCount[];
+extern const char g_TkTracePlayerSlot[];
+extern const char g_TkTraceMemberListError[];
+extern char g_TkTraceDrawUsedMax[];
+extern u32 TkMn2GetDrawUsedMax(void);
+#endif
+
+void TkMenuUpdateAllPara(void)
+{
+#ifdef TK_MENU_TRACE
+    printf(g_TkTraceSetSaveParamAll);
+#endif
+    abmap_update_all_para();
+}
 
 BattleItemData *TkMsGetRomItem(int id, u8 **out)
 {
@@ -323,7 +363,11 @@ int MenuPlayer_DamageClass2(int id)
     if (MsGetSavePlyJoin(id) == 0 && MsGetSavePlyJoined(id) == 1) {
         return 1;
     }
+#ifdef FFX_MSG_EARLY
+    return MsCalcWeakLevel(hp, maxHp) > 1 ? 2 : 0;
+#else
     return MsCalcWeakLevel(hp, maxHp) > 0 ? 2 : 0;
+#endif
 }
 
 int MenuPlayer_DamageClass(int id)
@@ -337,7 +381,11 @@ int MenuPlayer_DamageClass(int id)
     if (MsGetSavePlyJoin(id) == 0 && MsGetSavePlyJoined(id) == 1) {
         return 1;
     }
+#ifdef FFX_MSG_EARLY
+    return MsCalcWeakLevel(hp, maxHp) > 1 ? 2 : 0;
+#else
     return MsCalcWeakLevel(hp, maxHp) > 0 ? 2 : 0;
+#endif
 }
 
 extern int g_TkMenuPlayerJoinedMask;
@@ -348,7 +396,7 @@ void TOPlayerListInit(int openMode)
 {
     int partyCount;
     int mode = openMode & TK_MENU_MODE_MASK;
-    int joined_mask = 0;
+    int joined_mask;
     int mask = 0;
     int count = 0;
     int i;
@@ -357,6 +405,7 @@ void TOPlayerListInit(int openMode)
     g_TkMenuPlayerListMask = 0;
     g_TkMenuPlayerJoinedMask = 0;
     party = MsGetSaveInParty(&partyCount);
+    joined_mask = 0;
     g_TkMenuPartyBits = 0;
     for (i = 0; i < partyCount; i++) {
         if (party[i] != 0xFF && party[i] != 7 && mode != TK_MENU_MODE_BTL_END) {
@@ -380,7 +429,13 @@ void TOPlayerListInit(int openMode)
     for (i = 0; i < 8; i++) {
         if (MsGetSavePlyJoined(i) && i != 7 && mode != TK_MENU_MODE_BTL_END) {
             joined_mask |= 1 << i;
+#ifdef TK_MENU_TRACE
+            if ((mask >> i) & 1) {
+                printf(g_TkTraceSamePlayer, i);
+            } else {
+#else
             if (!((mask >> i) & 1)) {
+#endif
                 g_TkMenuPlayerList[count] = i;
                 count++;
             }
@@ -388,7 +443,18 @@ void TOPlayerListInit(int openMode)
     }
     g_TkMenuPlayerCount = count;
     g_TkMenuPlayerJoinedMask = joined_mask | mask;
+#ifdef TK_MENU_TRACE
+    printf(g_TkTracePlayerSeparator);
+    printf(g_TkTracePlayerMask, g_TkMenuPlayerListMask);
+    printf(g_TkTraceJoinedMask, g_TkMenuPlayerJoinedMask);
+    printf(g_TkTracePlayerMax, g_TkMenuPlayerListMax);
+    printf(g_TkTracePlayerCount, g_TkMenuPlayerCount);
+    printf(g_TkTracePlayerSeparator);
+#endif
     for (i = 0; i < count; i++) {
+#ifdef TK_MENU_TRACE
+        printf(g_TkTracePlayerSlot, i, g_TkMenuPlayerList[i]);
+#endif
     }
     g_TkMenuCurrentPlayerPos = 0;
 }
@@ -419,7 +485,14 @@ void TkMenuExchangePlayerPos(int first, int target)
             if (player == in_party[i]) break;
         }
     }
-    if (position >= 0) {
+#ifdef TK_MENU_TRACE
+    if (position < 0) {
+        printf(g_TkTraceMemberListError);
+    } else
+#else
+    if (position >= 0)
+#endif
+    {
         u8 firstPlayer;
         u8 secondPlayer;
         MsExchangeSaveParty(player, position);
@@ -561,6 +634,9 @@ Task *TkMenuMainAllocWindow(void)
             return MenuMain_ResetWindowRet(&g_TkMenuMainWindows[i]);
         }
     }
+#ifdef TK_MENU_TRACE
+    printf(g_TkTraceNoWindow, g_TkTraceMenuCtrlFile, 1630);
+#endif
     return 0;
 }
 
@@ -700,11 +776,21 @@ void TkMenuHelpWindowDraw(Task *window)
         TOMenuOpenPktBuffTmp();
         TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
         TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, g_TOHelpPlateColor0, g_TOHelpPlateColor1);
+#ifdef FFX_TARGET_JP
+        EE_PROTO(int (*)(int, int, int), TOMkpShapeXY)(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
+#else
         TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
+#endif
         if (TkMenuHelpMessage != 0)
         {
             TOMkpBaseMesFontPlain(TkMenuHelpMessage, g_TOHelpPlateX + g_TOHelpTextOfsX, g_TOHelpPlateY + g_TOHelpTextOfsY);
         }
+#ifdef TK_MENU_TRACE
+        if (TODebugGetPadPrintFlag()) {
+            TODapsSetPos(312, 176);
+            TODapsPrintf(g_TkTraceDrawUsedMax, TkMn2GetDrawUsedMax());
+        }
+#endif
         TOMenuDrawKickTmp();
         TkVU1SyncPath();
     }
@@ -740,6 +826,18 @@ void TOMenuMainWindowOpen(void)
 void TOMenuFirstReadDrawNop(void) {
 }
 
+/* Early builds read the menu resources from a fixed file group. */
+#ifdef FFX_MSG_EARLY
+void TOReadMessageFileAsync(int id, void *buf, int unused);
+#ifdef FFX_TARGET_JP
+#define MENU_START_READ(group, id, buf) EE_PROTO(int (*)(int, void *, int), TOReadMessageFileAsync)(id, buf, 0)
+#else
+#define MENU_START_READ(group, id, buf) TOReadMessageFileAsync(id, buf, 0)
+#endif
+#else
+#define MENU_START_READ(group, id, buf) TODVDFileStartRead(group, id, buf)
+#endif
+
 void TOMenuFirstReadProc(Task *task)
 {
     s32 *state = &task->control.step;
@@ -753,6 +851,9 @@ void TOMenuFirstReadProc(Task *task)
     case 1:
         if (TkCdReadSync(1) == 0) {
             if ((g_TkMenuMainMode & TK_MENU_MODE_MASK) == TK_MENU_MODE_TUTO) {
+#ifdef TK_MENU_TRACE
+                printf(g_TkTraceTutorialMode);
+#endif
                 *state = 5;
             } else {
                 *state = 9;
@@ -768,25 +869,37 @@ void TOMenuFirstReadProc(Task *task)
         }
         break;
     case 5:
-        TODVDFileStartRead(0x12, 0xC, MENU_ATEL_SCRIPT);
+#ifdef TK_MENU_TRACE
+        printf(g_TkTraceAtelBinAddress, MENU_ATEL_SCRIPT);
+#endif
+        MENU_START_READ(0x12, 0xC, MENU_ATEL_SCRIPT);
         *state = 6;
         break;
     case 6:
         if (TODVDFileReadPoll() == 0) {
+#ifdef TK_MENU_TRACE
+            printf(g_TkTraceAtelBinDone);
+#endif
             *state = 7;
         }
         break;
     case 7:
-        TODVDFileStartRead(TOGetMenuLangFileGroup(), 0xD, MENU_ATEL_TEXT);
+#ifdef TK_MENU_TRACE
+        printf(g_TkTraceAtelMsbAddress, MENU_ATEL_TEXT);
+#endif
+        MENU_START_READ(TOGetMenuLangFileGroup(), 0xD, MENU_ATEL_TEXT);
         *state = 8;
         break;
     case 8:
         if (TODVDFileReadPoll() == 0) {
+#ifdef TK_MENU_TRACE
+            printf(g_TkTraceAtelMsbDone);
+#endif
             MENU_CALL_AND_SET_STATE(TOMenuAtelStart(), state, 9);
         }
         break;
     case 9:
-        TODVDFileStartRead(0x12, 0x12, (void *)TO_BUF_SMALL_FACE_ADDR);
+        MENU_START_READ(0x12, 0x12, (void *)TO_BUF_SMALL_FACE_ADDR);
         *state = 11;
         break;
     case 11:
@@ -797,7 +910,7 @@ void TOMenuFirstReadProc(Task *task)
         *state = 13;
         break;
     case 13:
-        TODVDFileStartRead(0x12, 0x10, (void *)TO_BUF_SUB0_ADDR);
+        MENU_START_READ(0x12, 0x10, (void *)TO_BUF_SUB0_ADDR);
         *state = 15;
         break;
     case 15:
@@ -806,7 +919,7 @@ void TOMenuFirstReadProc(Task *task)
         }
         break;
     case 17:
-        TODVDFileStartRead(0x12, 0x11, (void *)TO_BUF_SUB1_ADDR);
+        MENU_START_READ(0x12, 0x11, (void *)TO_BUF_SUB1_ADDR);
         *state = 19;
         break;
     case 19:
@@ -815,6 +928,9 @@ void TOMenuFirstReadProc(Task *task)
         }
         break;
     case 22:
+#ifdef TK_MENU_TRACE
+        printf(g_TkTraceReadIcon);
+#endif
         MENU_READ_AND_SET_STATE(0x2A, 0, MENU_SAVE_ICON, state, 23);
         break;
     case 23:
@@ -828,6 +944,8 @@ void TOMenuFirstReadProc(Task *task)
         break;
     }
 }
+
+#undef MENU_START_READ
 
 void TOMenuFirstReadRegistNop(void) {
 }
@@ -1057,6 +1175,12 @@ void TkMenuMainOpenMode(u32 mode, u32 arg)
         TkMenuMainRegistMenu(TK_MENU_KAIZOU, &g_TkMenuKaizouProcs);
         TOMenuMainWindowOpen();
     }
+#ifdef TK_MENU_TRACE
+    printf(g_TkTraceMenuSeparator);
+    printf(g_TkTraceMenuType, mode);
+    printf(g_TkTraceMenuValue, arg);
+    printf(g_TkTraceMenuSeparator);
+#endif
     switch (mode) {
     case TK_MENU_MODE_BTL_END:
         TkMenuMainRegistMenu(TK_MENU_BTL_END, &g_TkMenuBtlEndProcs);
@@ -1109,6 +1233,9 @@ void TkMenuMainOpenMode(u32 mode, u32 arg)
         TkMenuMainActiveMenu(TK_MENU_MAIN, 0);
         break;
     }
+#ifdef TK_MENU_TRACE
+    printf(g_TkTraceMenuRegistDone);
+#endif
 }
 
 void MenuMain_SaveVram(void) {
@@ -1263,6 +1390,12 @@ void TkMenuMainLoop(int mode)
     D_0032649C = 0;
     arg = mode & 0xFFFF;
     if (openMode != TK_MENU_MODE_BTL_END) {
+#ifdef TK_MENU_TRACE
+        if (openMode == TK_MENU_MODE_HELP) {
+            printf(g_TkTraceHelpJump);
+        }
+        printf(g_TkTraceKeepFrameBuffer);
+#endif
         MenuMain_SaveVram();
         MenuMain_SaveFrameBuffer();
     }
@@ -1273,7 +1406,13 @@ void TkMenuMainLoop(int mode)
     AtelEnterMenuCallback(mode);
     MenuMain_Reset(openMode, arg);
     TkMenuMainOpenMode(openMode, arg);
+#ifdef TK_MENU_TRACE
+    printf(g_TkTraceBrushInit);
+#endif
     TOClearAllEntries();
+#ifdef TK_MENU_TRACE
+    printf(g_TkTraceBrushDone);
+#endif
 
     while (MenuMain_BusyMask() != 0) {
         g_TkMenuDrawSkipMask = 0;
@@ -1291,6 +1430,9 @@ void TkMenuMainLoop(int mode)
         TkMenuSwapDBuffDc(Sg_GetDBuffDC(dc), g_TkMenuFrameCount);
         TOMenuGetPadStatus();
         FileReadMain();
+#ifdef FFX_MSG_EARLY
+        TOTransTextureMenu();
+#endif
         AtelExecMenuCtrl();
         TkMenuUpdateAll();
         g_TkMenuDrawShadeRatio += g_TkMenuDrawShadeRatioStep;
@@ -1308,7 +1450,9 @@ void TkMenuMainLoop(int mode)
             TOControlMessageWindowForMenu();
         }
         TkMenuSndUpdate();
+#ifndef FFX_MSG_EARLY
         TOTransTextureMenu();
+#endif
         TkMenuDrawAll();
         TkMenuDraw();
         if (g_TkMenuMainActiveMask & (1 << TK_MENU_MAIN)) {
@@ -1348,6 +1492,9 @@ void TkMenuMainLoop(int mode)
     sceGsSyncPath(0, 0);
     if (openMode != TK_MENU_MODE_BTL_END) {
         SgDBuffDc *db;
+#ifdef TK_MENU_TRACE
+        printf(g_TkTraceRecoverFrameBuffer);
+#endif
         sceGsSyncPath(0, 0);
         MenuMain_RestoreVram();
         TkMn2DrawScreenStrips(0x80, 0x80, 0, 0);
@@ -1486,6 +1633,9 @@ void TkMenuPause(int flag)
         TkSetVibrateOff(0);
     }
     AtelSetCurrentCtrl(prev);
+#ifdef TK_MENU_TRACE
+    printf(g_TkTracePauseTerm);
+#endif
 }
 
 extern char g_TkMenuSaTaskOverflowMsg[];

@@ -181,6 +181,15 @@ static inline void yi_vu0m_contrast_x4(void *px)
  *       c = (rgb * $vf1.x + max) * Q, hue = I * (c.b - c.g | c.r | c.g). The differences for max = g and b are lost in the original:
  *       the instruction after each subtraction writes the same register. Nothing calls the function that uses it. */
 #if VU0_ASM
+/* JP computes all three flags before testing the first one and leaves
+ * the branch delay slots empty when selecting the hue. */
+#ifdef FFX_TARGET_JP
+#define YI_HSV_TEST_RED "andi $10, $9, 0x8\n\t.set noreorder\n\tbne $0, $8, 1f\n\tnop\n\t.set reorder\n\tnop\n\t"
+#define YI_HUE_DONE ".set noreorder\n\tb 3f\n\tnop\n\t.set reorder\n\t"
+#else
+#define YI_HSV_TEST_RED ".set noreorder\n\tbne $0, $8, 1f\n\tandi $10, $9, 0x8\n\t.set reorder\n\t"
+#define YI_HUE_DONE "b 3f\n\t"
+#endif
 #define YI_RGB_TO_HSV(v, value, sat, hue, unused0, unused1, unused2) \
     __asm__ volatile( \
         "lqc2 $vf4, 0(%0)\n\tvitof12.xyz $vf4, $vf4\n\tvmaxy.x $vf8, $vf4, $vf4y\n\tvminiy.x $vf9, $vf4, $vf4y\n\t" \
@@ -188,9 +197,9 @@ static inline void yi_vu0m_contrast_x4(void *px)
         "vdiv Q, $vf10x, $vf8x\n\tvwaitq\n\tvaddq.x $vf11, $vf0, Q\n\tsqc2 $vf11, 0(%2)\n\tvdiv Q, $vf0w, $vf10x\n\t" \
         "vsubx.x $vf0, $vf8, $vf4x\n\tvsuby.x $vf0, $vf8, $vf4y\n\tvsubz.x $vf0, $vf8, $vf4z\n\tvnop\n\tvnop\n\t" \
         "cfc2.ni $8, $vi17\n\tcfc2.ni $9, $vi17\n\tcfc2.ni $10, $vi17\n\tandi $8, $8, 0x8\n\tandi $9, $9, 0x8\n\t" \
-        ".set noreorder\n\tbne $0, $8, 1f\n\tandi $10, $9, 0x8\n\t.set reorder\n\tbne $0, $9, 2f\n\tnop\n\t" \
-        "vsuby.x $vf12, $vf4, $vf4y\n\tvmulq.x $vf12, $vf12, Q\n\tvaddw.x $vf12, $vf12, $vf1w\n\tb 3f\n\tnop\n\t" \
-        "1:\n\tvsubz.y $vf12, $vf4, $vf4z\n\tvaddy.x $vf12, $vf0, $vf12y\n\tvmulq.x $vf12, $vf12, Q\n\tb 3f\n\t" \
+        YI_HSV_TEST_RED "bne $0, $9, 2f\n\tnop\n\t" \
+        "vsuby.x $vf12, $vf4, $vf4y\n\tvmulq.x $vf12, $vf12, Q\n\tvaddw.x $vf12, $vf12, $vf1w\n\t" YI_HUE_DONE "nop\n\t" \
+        "1:\n\tvsubz.y $vf12, $vf4, $vf4z\n\tvaddy.x $vf12, $vf0, $vf12y\n\tvmulq.x $vf12, $vf12, Q\n\t" YI_HUE_DONE \
         "nop\n\t2:\n\tvsubx.z $vf12, $vf4, $vf4x\n\tvaddz.x $vf12, $vf0, $vf12z\n\tvmulq.x $vf12, $vf12, Q\n\t" \
         "vaddz.x $vf12, $vf12, $vf1z\n\t3:\n\tvmulx.x $vf12, $vf12, $vf1x\n\tsqc2 $vf12, 0(%3)" \
         : : "r"(v), "r"(value), "r"(sat), "r"(hue), "r"(unused0), "r"(unused1), "r"(unused2) : "$8", "$9", "$10", "memory")
@@ -204,7 +213,7 @@ static inline void yi_vu0m_contrast_x4(void *px)
         "vsuby.x $vf0, $vf8, $vf4y\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2.ni $8, $vi16\n\tcfc2.ni $9, $vi16\n\t" \
         "vmulq.xyz $vf13, $vf13, Q\n\tandi $8, $8, 0x1\n\tbne $0, $8, 1f\n\tandi $9, $9, 0x1\n\tbne $0, $9, 2f\n\t" \
         "nop\n\tvsubx.y $vf15, $vf13, $vf13x\n\tvaddz.y $vf15, $vf13, $vf0z\n\tvaddy.x $vf15, $vf0, $vf15y\n\t" \
-        "b 3f\n\tnop\n\t1:\n\tvsuby.z $vf15, $vf13, $vf13y\n\tvaddz.x $vf15, $vf0, $vf15z\n\tb 3f\n\tnop\n\t2:\n\t" \
+        YI_HUE_DONE "nop\n\t1:\n\tvsuby.z $vf15, $vf13, $vf13y\n\tvaddz.x $vf15, $vf0, $vf15z\n\t" YI_HUE_DONE "nop\n\t2:\n\t" \
         "vsubz.x $vf15, $vf13, $vf13z\n\tvaddz.x $vf15, $vf13, $vf0z\n\t3:\n\tvmuli.x $vf15, $vf15, I\n\t" \
         "sqc2 $vf15, 0(%3)" \
         : : "r"(v), "r"(light), "r"(sat), "r"(hue) : "$8", "$9", "memory")

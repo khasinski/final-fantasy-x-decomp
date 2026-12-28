@@ -140,19 +140,35 @@ int Native_401c_AccEnableBG(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
+#ifdef FFX_TARGET_OPM
+extern s32 g_SgFrameCount;
+extern char g_SgMenuInitFmt[], g_SgMenuExecFmt[], g_SgMenuResultFmt[], g_SgPLightDefineFmt[];
+#endif
+
 int Native_401d_MenuOpen(Actor *a, void *op, ScriptCtx *ctx)
 {
-    Sg_MenuSetReserve(AtelPopStackInteger(a, ctx));
+    int menu = AtelPopStackInteger(a, ctx);
+
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgMenuInitFmt, g_SgFrameCount);
+#endif
+    Sg_MenuSetReserve(menu);
     g_AtelMenuOpenPollCount = 1;
     return 1;
 }
 
 int Native_401d_MenuOpen_Poll(void)
 {
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgMenuExecFmt, g_SgFrameCount);
+#endif
     return --g_AtelMenuOpenPollCount == -1;
 }
 
 int Native_401d_MenuOpen_Result(void) {
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgMenuResultFmt, g_SgFrameCount, Sg_MenuGetResult());
+#endif
     return Sg_MenuGetResult();
 }
 
@@ -202,6 +218,7 @@ int Native_4025_PLightDefine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float f2;
     float f3;
     float f4;
+    int idx;
 
     v1 = AtelPopStackInteger(a, ctx);
     v2 = AtelPopStackInteger(a, ctx);
@@ -211,7 +228,11 @@ int Native_4025_PLightDefine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     f2 = AtelPopStackFloat(a, ctx);
     f3 = AtelPopStackFloat(a, ctx);
     f4 = AtelPopStackFloat(a, ctx);
-    Sg_PLightDefine(AtelPopStackInteger(a, ctx), f4, f3, f2, f1, v4, v3, v2, v1);
+    idx = AtelPopStackInteger(a, ctx);
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_SgPLightDefineFmt, idx, f4, f3, f2, f1, v4, v3, v2, v1);
+#endif
+    Sg_PLightDefine(idx, f4, f3, f2, f1, v4, v3, v2, v1);
     return 0;
 }
 

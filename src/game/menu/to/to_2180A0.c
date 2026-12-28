@@ -141,17 +141,25 @@ void TOBtlSetCommandHelpMes(u16 id)
 
 void TOBtlSetTargetHelpMes(int id)
 {
+#ifdef FFX_TARGET_JP
+    char prefix[16] = {0x2C, 0x31, 0x2C, 0x3E, 0x2C, 0x42, 0x2C, 0x42};
+    char numberText[8] = {0x4C, 0x31, 0x4E};
+    char separator[2] = {0x4A};
+#else
     char prefix[0x10];
     char numberText[0x10];
     char separator[0x10];
+#endif
     char *name;
 
     if (id == 0xFF) {
         return;
     }
+#ifndef FFX_TARGET_JP
     strcpy(prefix, (char *)MsMenuGetText(1, 0x1047, 0));
     strcpy(numberText, (char *)MsMenuGetText(1, 0x1048, 0));
     strcpy(separator, (char *)MsMenuGetText(1, 0x1049, 0));
+#endif
     memset(g_TOBtlHelpMesText, 0, 0x80);
     name = (char *)MsGetRamChrName(id);
     if (id >= 0x14) {
@@ -160,15 +168,22 @@ void TOBtlSetTargetHelpMes(int id)
         if (kind == 0x14) {
             int number = MsGetRamChrIconNumber(id);
 
-            if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+            if (TO_USE_JAPANESE_FONT()) {
                 g_TOBtlHelpMesText[0] = 0x2C;
                 g_TOBtlHelpMesText[1] = number + 0x30;
+#ifdef FFX_TARGET_JP
+                g_TOBtlHelpMesText[2] = 0x4A;
+                g_TOBtlHelpMesText[3] = 0;
+#else
                 g_TOBtlHelpMesText[2] = 0;
+#endif
             } else {
                 g_TOBtlHelpMesText[0] = number + 0x50;
                 g_TOBtlHelpMesText[1] = 0;
             }
+#ifndef FFX_TARGET_JP
             strcat(g_TOBtlHelpMesText, separator);
+#endif
         }
         if (kind == 0x15) {
             strcpy(g_TOBtlHelpMesText, prefix);

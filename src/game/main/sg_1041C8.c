@@ -54,9 +54,17 @@ int Sg_RegGetValue(int i, int def)
     }
 }
 
+#ifdef FFX_TARGET_OPM
+extern char g_SgResClearFmt[], g_SgResInvalid[], g_SgResOk[];
+void DebugPrintf(char *fmt, ...);
+#endif
+
 void Sg_RegUploadVram(void) {
     GsLoadImage sp;
     if ((g_SgRegBytes[0] != 0x29) || (g_SgRegBytes[1] != 0xFF)) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgResClearFmt, g_SgRegBytes[0], g_SgRegBytes[1]);
+#endif
         CALL_bzero_INT(g_SgRegBytes, 0x400);
         g_SgRegBytes[0] = 0x29;
         g_SgRegBytes[1] = 0xFFU;
@@ -84,6 +92,11 @@ void Sg_LoadVramResource(void)
     FlushCache(0);
     if (g_SgRegBytes[0] != 0x29 || g_SgRegBytes[1] != 0xFF) {
         Sg_RegUploadVram();
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgResInvalid);
+    } else {
+        DebugPrintf(g_SgResOk);
+#endif
     }
 }
 

@@ -170,18 +170,20 @@ void TOMkpBaseMesFontLClutTypeRGBA(int id, void *text, int x, int y, int clut, i
     TOCtrlPkt();
 }
 
+#ifndef FFX_MSG_EARLY
 void TOMkpMesFont1612Grey(void *text, int x, int y, int clut, int inter)
 {
     g_TOPktCursor = TOAddPktMesFont1612Grey(g_TOPktCursor, text, x, y, clut, inter);
     TOCtrlPkt();
 }
+#endif
 
 void *TOAdpValueFontLClutRightRGBA(void *list, int value, int x, int y, int clut, int r, int g, int b, int a)
 {
     char buf[32];
 
     TOValueToMesFontL(value, buf, 0);
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         x -= strlen(buf) * 12;
     } else {
         x -= strlen(buf) * 9;
@@ -194,7 +196,7 @@ void *TOAdpValueFontLClutRight(void *list, int value, int x, int y, int clut)
     char buf[32];
 
     TOValueToMesFontL(value, buf, 0);
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         x -= strlen(buf) * 12;
     } else {
         x -= strlen(buf) * 9;
@@ -239,7 +241,7 @@ void *TOAdpValueFontLClutRightTypeRGBA(void *list, int digits, int value, int x,
     char buf[32];
 
     TOValueToMesFontL(value, buf, digits);
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         x -= strlen(buf) * 12;
     } else {
         x -= strlen(buf) * 9;
@@ -252,7 +254,7 @@ void *TOAdpValueFontLClutRightType(void *list, int digits, int value, int x, int
     char buf[32];
 
     TOValueToMesFontL(value, buf, digits);
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         x -= strlen(buf) * 12;
     } else {
         x -= strlen(buf) * 9;
@@ -305,8 +307,6 @@ void *TOAddPktBaseMesFontLClutRGBA_copy(void *list, int id, void *text, int x, i
     return TOAddPktBaseMesFontLClutTypeRGBA(list, id, text, x, y, clut, 0, r, g, b, a);
 }
 
-extern TOGlyphInfo g_TOGlyphInfo;
-extern TextItem g_TOTextItem;
 struct TextItem;
 void *TOAddPktChangeMacro(int id, u8 *s, struct TextItem *it);
 
@@ -316,7 +316,7 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int id, void *text, int x, in
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
-    memset(glyph, 0, 0x20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     memset(it, 0, 0x14);
     g_TOPktCursor = list;
     messageItemInit(it, x, y, r, g, b, a, fontMode, clut);
@@ -339,18 +339,20 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int id, void *text, int x, in
             }
             break;
         case MESSAGE_GROUP_CONTROL:
+#ifndef FFX_TARGET_JP
             if (*str == MESSAGE_POSITION) {
                 if ((u8)(str[1] + 0x1F) < 0xF) {
                     it->box.x0 += str[1] + 0xFF20;
                 }
-            } else {
-                if (*str == MESSAGE_COLOR) {
-                    messageSetColor(it, str);
-                }
-                if (*str == MESSAGE_BUTTON) {
-                    g_TOPktCursor = TOAdpButtonIconRGBA(g_TOPktCursor, str[1], it->box.x0, it->box.y0, (u8)r, (u8)g, (u8)b, (u8)a);
-                    it->box.x0 += TOGetButtonIconWidth(str[1]);
-                }
+                break;
+            }
+#endif
+            if (*str == MESSAGE_COLOR) {
+                messageSetColor(it, str);
+            }
+            if (*str == MESSAGE_BUTTON) {
+                g_TOPktCursor = TOAdpButtonIconRGBA(g_TOPktCursor, str[1], it->box.x0, it->box.y0, (u8)r, (u8)g, (u8)b, (u8)a);
+                it->box.x0 += TOGetButtonIconWidth(str[1]);
             }
             break;
         case MESSAGE_GROUP_MACRO:
@@ -364,6 +366,7 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int id, void *text, int x, in
     return g_TOPktCursor;
 }
 
+#ifndef FFX_MSG_EARLY
 void *TOAddPktMesFont1612Grey(void *list, u8 *text, int x, int y, int clut, int inter)
 {
     return TOAddPktMesFont1612(list, text, x, y, clut, 0x80, 0x80, 0x80, 0x80, inter);
@@ -376,7 +379,7 @@ void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, in
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
-    memset(glyph, 0, 0x20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     memset(it, 0, 0x14);
     g_TOPktCursor = list;
     messageItemInit(it, x, y, r, g, b, a, 0, clut);
@@ -387,3 +390,4 @@ void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, in
     }
     return g_TOPktCursor;
 }
+#endif

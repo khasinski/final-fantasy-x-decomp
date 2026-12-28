@@ -11,6 +11,14 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/menu_aeon.h"
 
+#ifdef FFX_BTL_EARLY
+enum { MENU_TEXT_COUNT = 14 };
+#elif defined(FFX_TARGET_OCT26)
+enum { MENU_TEXT_COUNT = 16 };
+#else
+enum { MENU_TEXT_COUNT = 17 };
+#endif
+
 int MsPaymentProcess(BtlChr *c)
 {
     return c->motionPlaying == 0;
@@ -18,26 +26,41 @@ int MsPaymentProcess(BtlChr *c)
 
 void MsMenuReadTextDone(CdReadRequest *req) {
     u32 i = req->user.battle.id;
-    if (i < 0x11) {
+    if (i < MENU_TEXT_COUNT) {
         g_BtlMenuText[i].loading = 0;
     }
 }
 
 void MsMenuInitText(void) {
     int i;
-    for (i = 0; i < 17; i++) {
+    for (i = 0; i < MENU_TEXT_COUNT; i++) {
         MsStructClear(&g_BtlMenuText[i], 0xC);
     }
 }
 
+#ifdef FFX_BTL_EARLY
+int MsMenuReadText(int i) {
+#else
 int MsMenuReadText(int i, int flag) {
-    if ((u32)i < 0x11) {
+#endif
+    if ((u32)i < MENU_TEXT_COUNT) {
         CdReadArgs arg;
         BattleExcelFile *r = &g_BtlMenuText[i];
+#ifdef FFX_BTL_EARLY
+        if (r->data != 0) {
+            return -1;
+        }
+        arg.key = i;
+        GetCD()->f10(0x27);
+        r->loading = 1;
+        r->size = GetCD()->f14(i);
+        {
+#else
         arg.key = i;
         r->loading = 1;
         r->size = MsGetFileSize(0x27, flag ? 9 : 0x27, i);
         if (r->data == 0) {
+#endif
             Sg_MemSetAlign(0x40);
             r->data = user_malloc(r->size, 5, g_MsMenuTextMemLabel, i);
             MsMemCheckRegist(r->data, r->size);
@@ -50,7 +73,7 @@ int MsMenuReadText(int i, int flag) {
 
 int MsMenuFreeText(u32 i) {
     BattleExcelFile *r;
-    if (i <= 16) {
+    if (i < MENU_TEXT_COUNT) {
         r = &g_BtlMenuText[i];
         if (r->data != 0) {
             if (r->loading != 0) {
@@ -65,7 +88,7 @@ int MsMenuFreeText(u32 i) {
 }
 
 int MsMenuGetTextStatus(u32 i) {
-    if (i < 0x11) {
+    if (i < MENU_TEXT_COUNT) {
         BattleExcelFile *r = &g_BtlMenuText[i];
         if (r->data != 0) {
             return r->loading;
@@ -84,32 +107,46 @@ u8 *MsMenuGetText(int kind, int id, int hira)
     res = 0;
     if (r->data != 0 && r->loading == 0) {
         switch (kind) {
+#ifndef FFX_BTL_EARLY
         case 3:
+#ifdef FFX_TARGET_OCT26
+            {
+#else
         case 16:
             if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[16];
             }
             if (r->data != 0 && r->loading == 0) {
+#endif
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
                 res = pos + p->name.parts[hira & 1].offset;
             }
             break;
+#endif
         case 7:
+#ifdef FFX_BTL_EARLY
+            {
+#else
         case 14:
             if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[14];
             }
             if (r->data != 0 && r->loading == 0) {
+#endif
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
                 res = pos + p->name.parts[hira & 1].offset;
             }
             break;
         case 9:
+#ifdef FFX_BTL_EARLY
+            {
+#else
         case 15:
             if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[15];
             }
             if (r->data != 0 && r->loading == 0) {
+#endif
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
                 res = pos + p->name.parts[hira & 1].offset;
             }
@@ -127,6 +164,9 @@ u8 *MsMenuGetText(int kind, int id, int hira)
             }
             break;
         case 2:
+#ifdef FFX_BTL_EARLY
+        case 3:
+#endif
         case 4:
         case 5:
         case 6:
@@ -164,32 +204,46 @@ u8 *MsMenuGetHelp(int kind, int id, int hira)
                 res = pos + p->name.parts[hira & 1].offset;
             }
             break;
+#ifndef FFX_BTL_EARLY
         case 3:
+#ifdef FFX_TARGET_OCT26
+            {
+#else
         case 16:
             if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[16];
             }
             if (r->data != 0 && r->loading == 0) {
+#endif
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
                 res = pos + p->help.parts[hira & 1].offset;
             }
             break;
+#endif
         case 7:
+#ifdef FFX_BTL_EARLY
+            {
+#else
         case 14:
             if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[14];
             }
             if (r->data != 0 && r->loading == 0) {
+#endif
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
                 res = pos + p->help.parts[hira & 1].offset;
             }
             break;
         case 9:
+#ifdef FFX_BTL_EARLY
+            {
+#else
         case 15:
             if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[15];
             }
             if (r->data != 0 && r->loading == 0) {
+#endif
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
                 res = pos + p->help.parts[hira & 1].offset;
             }
@@ -201,6 +255,9 @@ u8 *MsMenuGetHelp(int kind, int id, int hira)
             }
             break;
         case 2:
+#ifdef FFX_BTL_EARLY
+        case 3:
+#endif
         case 4:
         case 5:
         case 6:
@@ -237,10 +294,12 @@ MenuCommandEntry *MsMenuStatusNum(int a, u8 **b)
     return MsGetExcelData(a, g_StatusRom, b);
 }
 
+#ifndef FFX_BTL_EARLY
 int MsMenuStatusNumSize(void)
 {
     return MsGetExcelDataNum(g_StatusRom, 0);
 }
+#endif
 
 int MsMenuCheckLook(void) {
     int i;
@@ -402,7 +461,11 @@ void *MsGetMenuChrInfo(int id, int kind)
                 return result = base + p->help.parts[hira].offset;
             }
         } else if (chr != 0) {
+#ifdef FFX_BTL_EARLY
+            MonsterData *tbl = chr->monsterData[0];
+#else
             MonsterData *tbl = chr->monsterData[MsGetSaveConfigEnglish()];
+#endif
 
             switch (kind) {
             case 0:

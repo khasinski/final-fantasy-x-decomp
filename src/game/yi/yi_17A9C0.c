@@ -412,7 +412,7 @@ int yiArc_readmem(void *a, YiArcHeader *b)
         yiMapFileRead(a, (u8 *)b);
         break;
     default:
-        BREAK();
+        YI_BREAK();
         break;
     }
     NO_RESULT;
@@ -468,11 +468,11 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
     hdr = (u32 *)data;
     data += 0x40;
     if (hdr[0] != 0x214365) {
-        BREAK();
+        YI_BREAK();
         NO_RESULT;
     }
     if (hdr[1] != 0x110) {
-        BREAK();
+        YI_BREAK();
         NO_RESULT;
     }
     curEnt = 0;
@@ -483,7 +483,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
         case 0: {
             u32 idx = ctx->w687B8;
             if (idx > 0x80) {
-                BREAK();
+                YI_BREAK();
             }
             curIdx = idx;
             ctx->w687B8 = curIdx + 1;
@@ -500,7 +500,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             YiPacketNode *node;
             u32 qwc;
             if (idx > 0x800) {
-                BREAK();
+                YI_BREAK();
             }
             ctx->nodeCount = idx + 1;
             node = &ctx->nodes[idx];
@@ -524,11 +524,11 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             node->dobj = curIdx;
             data += qwc << 4;
             if (node->qwc != qwc) {
-                BREAK();
+                YI_BREAK();
                 NO_RESULT;
             }
             if ((uptr)node->packet & 0xF) {
-                BREAK();
+                YI_BREAK();
             }
             break;
         }
@@ -681,7 +681,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             data += chunk[1];
             break;
         default:
-            BREAK();
+            YI_BREAK();
             break;
         }
         hdr[3]--;
@@ -1110,7 +1110,11 @@ void yiExecStoreImage(const GsStoreImage *packet, void *a1)
     u64 v20, v40;
     s32 psm, w, h;
 
+#ifdef FFX_TARGET_JP
+    volatile u8 *csr = (volatile u8 *)0x12001000;
+#else
     u8 *csr = (u8 *)0x12001000;
+#endif
 
     sceGsSyncPath(0, 0);
     *csr &= 0xFD;

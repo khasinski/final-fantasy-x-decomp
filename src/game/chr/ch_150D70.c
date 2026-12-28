@@ -9,6 +9,7 @@
 #include "ffx/atel_movie.h"
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
+#include "ffx/chr_event_assert.h"
 
 int Native_5013_ChrSetFieldMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
@@ -17,6 +18,7 @@ int Native_5013_ChrSetFieldMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     r1 = AtelGetCharHandle(a);
     r2 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(r1, 220);
     if (r1 == 0) {
         return 0;
     }
@@ -31,6 +33,7 @@ int Native_5014_ChrSetShade(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int n = AtelPopStackInteger(a, ctx);
     float v = AtelPopStackFloat(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 230);
     if (c == 0) {
         return 0;
     }
@@ -46,6 +49,7 @@ int Native_5015_ChrSetShadeColor(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float y = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 241);
     if (c == 0) {
         return 0;
     }
@@ -64,6 +68,7 @@ int Native_5016_ChrSetOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     r2 = AtelPopStackFloat(a, ctx);
     r3 = AtelPopStackFloat(a, ctx);
     r4 = AtelPopStackFloat(a, ctx);
+    CHR_EVENT_ASSERT(r1, 252);
     if (r1 == 0) {
         return 0;
     }
@@ -78,6 +83,7 @@ int Native_5017_chSetGravMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     r1 = AtelGetCharHandle(a);
     r2 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(r1, 263);
     if (r1 == 0) {
         return 0;
     }
@@ -92,6 +98,7 @@ int Native_5018_ChrSetMotionSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     r1 = AtelGetCharHandle(a);
     r2 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(r1, 273);
     if (r1 == 0) {
         return 0;
     }
@@ -130,6 +137,7 @@ int Native_501e_ChrWaitMotion_Poll(Actor *a)
 {
     Chr *c = AtelGetCharHandle(a);
 
+    CHR_EVENT_ASSERT(c, 354);
     if (c == 0) {
         return 0;
     }
@@ -140,6 +148,7 @@ int Native_501f_ChrMotionActive(Actor *a)
 {
     Chr *c = AtelGetCharHandle(a);
 
+    CHR_EVENT_ASSERT(c, 369);
     if (c == 0) {
         return 0;
     }
@@ -150,6 +159,7 @@ int Native_5020_ChrReleaseMotion2(Actor *a)
 {
     Chr *c = AtelGetCharHandle(a);
 
+    CHR_EVENT_ASSERT(c, 379);
     if (!c) {
         return 0;
     }
@@ -164,6 +174,7 @@ int Native_5021_ChrSetMotionSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     r1 = AtelGetCharHandle(a);
     r2 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(r1, 389);
     if (r1 == 0) {
         return 0;
     }
@@ -178,6 +189,7 @@ int Native_5022_ChrSetMotionSeqLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     r1 = AtelGetCharHandle(a);
     r2 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(r1, 399);
     if (r1 == 0) {
         return 0;
     }
@@ -191,6 +203,7 @@ int Native_5023_NoOp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     AtelPopStackInteger(a, ctx);
     if (c == 0) {
+        CHR_EVENT_ASSERT(c, 409);
         return 0;
     }
     return 0;
@@ -202,6 +215,7 @@ int Native_5024_NoOp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     AtelPopStackInteger(a, ctx);
     if (c == 0) {
+        CHR_EVENT_ASSERT(c, 419);
         return 0;
     }
     return 0;
@@ -216,6 +230,7 @@ int Native_5025_ChrSetAutoMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     chr = AtelGetCharHandle(a);
     v1 = AtelPopStackInteger(a, ctx);
     v2 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(chr, 430);
     if (chr == 0) {
         return 0;
     }
@@ -242,6 +257,7 @@ int Native_5026_ChrGetElemPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     y.real = AtelGetRealVarAdrs(a, y.id);
     z.real = AtelGetRealVarAdrs(a, z.id);
     c = AtelGetCharHandle(AtelGetBasicWork(id));
+    CHR_EVENT_ASSERT(c, 453);
     if (c == 0) {
         return 0;
     }
@@ -284,6 +300,7 @@ int Native_5027_ChrElemPosOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     y.real = AtelGetRealVarAdrs(a, y.id);
     z.real = AtelGetRealVarAdrs(a, z.id);
     c = AtelGetCharHandle(AtelGetBasicWork(id));
+    CHR_EVENT_ASSERT(c, 481);
     if (c == 0) {
         return 0;
     }
@@ -309,6 +326,7 @@ float Native_5028_ChrSetChgRun(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Chr *c = AtelGetCharHandle(a);
     float v = AtelPopStackFloat(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 499);
     if (c == 0) {
         return 0.0f;
     }
@@ -320,6 +338,7 @@ int Native_5029_ChrSetShadowMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Chr *c = AtelGetCharHandle(a);
     int v = AtelPopStackInteger(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 508);
     if (c == 0) {
         return 0;
     }
@@ -333,6 +352,7 @@ int Native_502a_ChrSetDistanceCull(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     chr = AtelGetCharHandle(a);
     v1 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(chr, 517);
     if (chr == 0) {
         return 0;
     }
@@ -340,7 +360,12 @@ int Native_502a_ChrSetDistanceCull(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_502b_NoOp(Actor *a) {
-    AtelGetCharHandle(a);
+    Chr *c = AtelGetCharHandle(a);
+
+    if (c == 0) {
+        CHR_EVENT_ASSERT(c, 525);
+        return 0;
+    }
     return 0;
 }
 
@@ -350,11 +375,15 @@ int Native_502c_ChrAttachDirect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v = AtelPopStackInteger(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 558);
     if (c == 0) {
         return 0;
     }
     if (id != -1) {
-        Ch_BindToElemDirect(c, AtelGetCharHandle(AtelGetBasicWork(id)), v);
+        Chr *bound = AtelGetCharHandle(AtelGetBasicWork(id));
+
+        CHR_EVENT_ASSERT_BIND(bound, 562);
+        Ch_BindToElemDirect(c, bound, v);
     } else {
         Ch_BindToElemDirect(c, 0, 0);
     }
@@ -367,11 +396,15 @@ int Native_502d_ChrAttach(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v = AtelPopStackInteger(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 576);
     if (c == 0) {
         return 0;
     }
     if (id != -1) {
-        Ch_BindToElem(c, AtelGetCharHandle(AtelGetBasicWork(id)), v);
+        Chr *bound = AtelGetCharHandle(AtelGetBasicWork(id));
+
+        CHR_EVENT_ASSERT_BIND(bound, 580);
+        Ch_BindToElem(c, bound, v);
     } else {
         Ch_BindToElem(c, 0, 0);
     }
@@ -383,6 +416,7 @@ int Native_502e_ChrGetMapId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Chr *chr;
 
     chr = AtelGetCharHandle(a);
+    CHR_EVENT_ASSERT(chr, 593);
     if (chr == 0) {
         return 0;
     }
@@ -394,6 +428,7 @@ int Native_502f_ChrMapIdOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Chr *chr;
 
     chr = AtelGetCharHandle(AtelGetBasicWork(AtelPopStackInteger(a, ctx)));
+    CHR_EVENT_ASSERT(chr, 601);
     if (chr == 0) {
         return 0;
     }
@@ -405,6 +440,7 @@ int Native_5030_ChrGetSoundId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Chr *chr;
 
     chr = AtelGetCharHandle(a);
+    CHR_EVENT_ASSERT(chr, 609);
     if (chr == 0) {
         return 0;
     }
@@ -416,6 +452,7 @@ int Native_5031_ChrSoundIdOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Chr *chr;
 
     chr = AtelGetCharHandle(AtelGetBasicWork(AtelPopStackInteger(a, ctx)));
+    CHR_EVENT_ASSERT(chr, 617);
     if (chr == 0) {
         return 0;
     }
@@ -426,6 +463,7 @@ int Native_5032_ChrPlayDefaultMotion(Actor *a)
 {
     Chr *c = AtelGetCharHandle(a);
 
+    CHR_EVENT_ASSERT(c, 625);
     if (!c) {
         return 0;
     }
@@ -439,6 +477,7 @@ int Native_5033_ChrFadeAlpha(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int n = AtelPopStackInteger(a, ctx);
     float v = AtelPopStackFloat(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 636);
     if (c == 0) {
         return 0;
     }
@@ -453,6 +492,7 @@ int Native_5034_ChrSetMotionBlend(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     chr = AtelGetCharHandle(a);
     v1 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(chr, 646);
     if (chr == 0) {
         return 0;
     }
@@ -465,6 +505,7 @@ int Native_5035_ChrGetSeqFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Chr *chr;
 
     chr = AtelGetCharHandle(a);
+    CHR_EVENT_ASSERT(chr, 655);
     if (chr == 0) {
         return 0;
     }
@@ -492,6 +533,7 @@ int Ch_OptposGet_(Actor *actor, void *op, ScriptCtx *sc, int mode)
     y.real = AtelGetRealVarAdrs(actor, y.id);
     z.real = AtelGetRealVarAdrs(actor, z.id);
     c = AtelGetCharHandle(AtelGetBasicWork(id));
+    CHR_EVENT_ASSERT(c, 680);
     if (c == 0) {
         return 0;
     }
@@ -541,6 +583,7 @@ float Native_5039_ChrSetHitRadiusScale(Actor *a, AtelOpState *op, ScriptCtx *ctx
     Chr *c = AtelGetCharHandle(a);
     float v = AtelPopStackFloat(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 722);
     if (c == 0) {
         return 0.0f;
     }
@@ -552,6 +595,7 @@ float Native_503a_ChrSetClipZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Chr *c = AtelGetCharHandle(a);
     float v = AtelPopStackFloat(a, ctx);
 
+    CHR_EVENT_ASSERT(c, 731);
     if (c == 0) {
         return 0.0f;
     }
@@ -567,6 +611,7 @@ int Native_503b_ChrDisposeSystemMgrp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     chr = AtelGetCharHandle(a);
     v1 = AtelPopStackInteger(a, ctx);
     v2 = AtelPopStackInteger(a, ctx);
+    CHR_EVENT_ASSERT(chr, 741);
     if (chr == 0) {
         return 0;
     }
@@ -602,6 +647,7 @@ int Native_503f_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     v1 = AtelPopStackInteger(a, ctx);
     chr = AtelGetCharHandle(a);
+    CHR_EVENT_ASSERT(chr, 781);
     if (chr == 0) {
         return 0;
     }
@@ -616,6 +662,7 @@ int Native_5040_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     v1 = AtelPopStackInteger(a, ctx);
     chr = AtelGetCharHandle(a);
+    CHR_EVENT_ASSERT(chr, 792);
     if (chr == 0) {
         return 0;
     }
@@ -642,6 +689,7 @@ int Atel_ChrPlayMotionByMode(Actor *actor, ScriptCtx *sc, int mode, int other)
     } else {
         c = AtelGetCharHandle(actor);
     }
+    CHR_EVENT_ASSERT(c, 813);
     if (c == 0) {
         return 0;
     }
@@ -704,6 +752,7 @@ int Atel_ChrSetSequence(Actor *a, ScriptCtx *ctx, int other)
         a = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
     }
     c = AtelGetCharHandle(a);
+    CHR_EVENT_ASSERT(c, 866);
     if (c == 0) {
         return 0;
     }
@@ -732,6 +781,7 @@ int Native_5049_ChrWaitMotionOf_Poll(Actor *a, Chr **work)
 {
     Chr *c = *work;
 
+    CHR_EVENT_ASSERT(c, 897);
     if (c == 0) {
         return 0;
     }

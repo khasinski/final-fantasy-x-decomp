@@ -22,7 +22,7 @@ typedef struct Track {
     u8 unk026;          /* 0x026 */
     u8 pad027[0xB9];
     s32 unk0E0;         /* 0x0E0 */
-    u8 pad0E4[0x53];
+    u8 pad0E4[IOP_TRACK_TAIL(0x53)];
     u8 unk137;          /* 0x137 */
     u8 pad138[4];
 } Track; /* size 0x13C = 316 */
@@ -106,7 +106,11 @@ void func_000000(void) {
     D_01873C = 0;
     func_009A70();
 
+#if IOP_SOUND_VERSION == 0x136
+    D_0192F4 = func_009948(0xA000);
+#else
     D_0192F4 = func_009948(0x5000);
+#endif
     D_0192F8 = func_009948(0x800);
     D_019384 = func_009948(0x8000);
     D_019324 = func_009948(sizeof(Track) * 2);
@@ -147,7 +151,9 @@ void func_000000(void) {
     } while (++i < 24);
 
     i = 24;
+#if IOP_SOUND_VERSION != 0x136
     D_019328 = 120;
+#endif
     t = func_009948(sizeof(Track) * 24);
     D_01936C[2].tracks = t;
     do {
@@ -188,8 +194,10 @@ void func_000000(void) {
     {
         Seq *s0 = D_01936C;
         Seq *s1 = s0 + 1;
+#if IOP_SOUND_VERSION != 0x136
         s1->unk374 = -1;
         s0->unk374 = -1;
+#endif
         s0[1].unk38A = 0;
         s1->unk38D = 0;
         s0->unk38D = 0;
@@ -243,14 +251,18 @@ void func_000000(void) {
         st0->unk64 = 0;
     }
 
+#if IOP_SOUND_VERSION != 0x136
     D_01934C = 0xC800;
+#endif
     D_06D2A0[0] = 0x07FFF000;
     D_06D2A0[2] = 0;
+#if IOP_SOUND_VERSION != 0x136
     {
         s32 *p = D_019300;
         p[1] = 0;
         p[0] = 0;
     }
+#endif
     *D_018750 = 0;
 
     D_0193A4 = func_009948(1024);

@@ -271,8 +271,17 @@ EvGameState *AtelGetCurCtrlWork(void);
 ActorState *AtelGetPosWorkAdrs(Actor *a);
 void AtelCloseMesWinWork(int v);
 char *Msg_Text(int v);
+#ifdef FFX_TARGET_JP
+void AtelActorSetUp(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, int e, AtelDbgWork *dbg, int g);
+#else
+void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTextEntry *secondary, int e, AtelDbgWork *dbg, int g);
+#endif
 char *Msg_Text1(int v);
+#ifdef FFX_TARGET_JP
+int AtelGetMessageOptions(int index);
+#else
 int AtelGetMessageOptions(int index, int unused);
+#endif
 int AtelGetPadHeld(void);
 int AtelGetControlerRept(void);
 int AtelGetPadRept2(void);

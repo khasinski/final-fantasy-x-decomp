@@ -110,6 +110,7 @@ void func_0159E4(void) {
     }
 }
 
+#ifndef IOP_SOUND_EARLY
 void func_015AA0(void) {
     S_ThreadInfo info;
     S_ThreadDesc *t;
@@ -124,4 +125,5 @@ void func_015AA0(void) {
         t++;
     } while (--i != 0);
 }
+#endif
 

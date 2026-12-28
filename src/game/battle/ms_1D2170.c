@@ -10,6 +10,10 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsMotionSetFmt[], g_MsMotionReturnFmt[];
+#endif
+
 s32 MsCheckMotionPosEnable(BtlChr *c) {
     int r = 0;
     u8 id;
@@ -62,6 +66,11 @@ void MsMotionProcess(void) {
             continue;
         }
         if (k != 0xFF) {
+#ifdef FFX_TARGET_SEP28
+            if (btl.debugTrace != 0) {
+                printf(g_MsMotionSetFmt, i, k);
+            }
+#endif
             c->nextMotion = 0xFF;
             MsSetMotion(i, k, 0, 0, 1, 0, 0);
             continue;
@@ -71,6 +80,11 @@ void MsMotionProcess(void) {
         }
         n = c->idleFrames;
         if (c->adjustPos != 0) {
+#ifdef FFX_TARGET_SEP28
+            if (btl.debugTrace != 0) {
+                printf(g_MsMotionReturnFmt, i, c->blockedIdleFrames, n, c->adjustPos);
+            }
+#endif
             if (!MsCheckChrTouch(i, c)) {
                 continue;
             }

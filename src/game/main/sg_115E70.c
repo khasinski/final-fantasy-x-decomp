@@ -4,6 +4,7 @@
  * direction buttons into a speed and a direction relative to the camera for the character set with Sg_SetPlayer. The
  * small setters give scripts control over speed, fixed direction and diving. */
 #include "common.h"
+#include "vu0.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -203,10 +204,24 @@ void Sg_PlayerSetSpeed(s32 a, float v)
 extern s8 g_SgPlayerDirFixEnable;
 extern float g_SgPlayerDirFixAngle;
 
+#ifdef FFX_TARGET_OPM
+extern char g_SgPlayerAngleExpr[], g_SgPlayerCommonHeader[], g_SgPlayerAngleFmt[];
+void Sg_AssertMsg(int flag, const char *expr, const char *file, int line, char *fmt, int pc, ...);
+#endif
+
 static inline float player_direction_radians(float degrees)
 {
     float radians = degrees * 3.141592f / 180.0f;
 
+#ifdef FFX_TARGET_OPM
+    if (!(radians < 62.83184f && radians > -62.83184f)) {
+        int ra;
+
+        MIPS_STORE_RA_T7(&ra);
+        Sg_AssertMsg(2, g_SgPlayerAngleExpr, g_SgPlayerCommonHeader, 119, g_SgPlayerAngleFmt, ra, radians);
+        return radians;
+    }
+#endif
     while (radians > 3.141592f) {
         radians -= 3.141592f * 2.0f;
     }

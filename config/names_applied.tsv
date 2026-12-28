@@ -1,10 +1,10 @@
 # Real names applied to the tree by tools/apply_names.py (docs/NAMES.md, "Applied names").
 # addr	old (splat name)	new (real name)	kind (func|data)	unit (config/units.txt; data: section)
-0x00100108	func_00100108	SG_InitBoneIdentity	func	asm/text
-0x00100178	func_00100178	Ch_ModelGetData	func	asm/text
-0x001001B8	func_001001B8	Ch_ModelDataMapping	func	asm/text
-0x00100420	func_00100420	Ch_ModelPurgePacket	func	asm/text
-0x00100530	func_00100530	Ch_ModelCreatePacket	func	asm/text
+0x00100108	func_00100108	SG_InitBoneIdentity	func	game/chr/chr_model
+0x00100178	func_00100178	Ch_ModelGetData	func	game/chr/chr_model
+0x001001B8	func_001001B8	Ch_ModelDataMapping	func	game/chr/chr_model
+0x00100420	func_00100420	Ch_ModelPurgePacket	func	game/chr/chr_model
+0x00100530	func_00100530	Ch_ModelCreatePacket	func	game/chr/chr_model
 0x001008D8	func_001008D8	SG_InitBones	func	game/chr/chr
 0x00100F10	func_00100F10	Ch_ArcMapping	func	game/chr/chr
 0x00100FF0	func_00100FF0	Ch_CbArcMapping	func	game/chr/chr
@@ -4043,10 +4043,10 @@
 0x0017A368	func_0017A368	yiHighestBit	func	game/yi/yi_17A1B8
 0x0017A398	func_0017A398	yiDrawCaptureThumbnail	func	game/yi/yi_17A1B8
 0x0017A508	func_0017A508	yiPrintf	func	game/yi/yi_17A1B8
-0x0017A600	func_0017A600	g_YiAsciiFont8x8	func	game/yi/yi_17A1B8
-0x0017A800	func_0017A800	yiSplitPath	func	game/yi/yi_17A1B8
-0x0017A930	func_0017A930	yiStrToLower	func	game/yi/yi_17A1B8
-0x0017A978	func_0017A978	yiStrToUpper	func	game/yi/yi_17A1B8
+0x0017A600	func_0017A600	g_YiAsciiFont8x8	func	game/yi/yi_17A600
+0x0017A800	func_0017A800	yiSplitPath	func	game/yi/yi_17A600
+0x0017A930	func_0017A930	yiStrToLower	func	game/yi/yi_17A600
+0x0017A978	func_0017A978	yiStrToUpper	func	game/yi/yi_17A600
 0x0017A9C0	func_0017A9C0	yiObjInit	func	game/yi/yi_17A9C0
 0x0017AAE8	func_0017AAE8	yiPacketNodeInit	func	game/yi/yi_17A9C0
 0x0017AB10	func_0017AB10	yiCopyVec4	func	game/yi/yi_17A9C0
@@ -11419,8 +11419,8 @@
 0x003002E0	func_003002E0	supplement_crt0	func	sdk/libkernl/iopreset
 0x00300328	func_00300328	_InitSys	func	sdk/libkernl/iopreset
 0x003003B0	func_003003B0	__fixunsdfdi	func	sdk/libkernl/iopreset
-0x0206C3B8	func_206C3B8	opd_heap_display_set	func	asm/text
-0x0206C3F8	func_206C3F8	opd_heap_display_set_par	func	asm/text
+0x0206C3B8	func_206C3B8	opd_heap_display_set	func	game/chr/chr_model
+0x0206C3F8	func_206C3F8	opd_heap_display_set_par	func	game/chr/chr_model
 0x00300500	D_00300500	g_ChrFlag2Ids	data	data
 0x003005C8	D_003005C8	g_ChrIdFloats	data	data
 0x00300664	D_00300664	g_ChrPool	data	data
@@ -14382,6 +14382,8 @@
 0x0057F626	D_0057F626	g_EffectPacketPrevMat	data	bss
 0x0057F628	D_0057F628	g_EffectPacketPrg	data	bss
 0x0057F62A	D_0057F62A	g_EffectPacketPrevPrg	data	bss
+0x0057F62C	D_0057F62C	Ch_EffectTexAttr	data	bss
+0x0057F62E	D_0057F62E	Ch_EffectPrevTexAttr	data	bss
 0x0057F630	D_0057F630	g_EffectPacketTexInfo	data	bss
 0x0057F634	D_0057F634	g_SgWindSpeed	data	bss
 0x0057F638	D_0057F638	g_SgWindDirH	data	bss

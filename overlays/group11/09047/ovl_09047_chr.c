@@ -14,6 +14,9 @@ float ego_vec_angle_xz(P5Vec *v);
 float ego_dir_rad_to_yaw(float f);
 int ego_rad_to_angle16(float f);
 int ego_chr_get_yaw16(int id);
+#ifdef FFX_EFFECT_CLOTH_RESET
+void Ch_ClothReset(Chr *chr);
+#endif
 
 void EgoChr_cloth_reset(register EgoChrArgs *a)
 {
@@ -22,7 +25,11 @@ void EgoChr_cloth_reset(register EgoChrArgs *a)
     int r;
 
     c = a->c;
+#ifdef FFX_EFFECT_CLOTH_RESET
+    Ch_ClothReset((Chr *)c->chr);
+#else
     Ch_ClothReset2((Chr *)c->chr);
+#endif
     r = 0;
 }
 

@@ -1,8 +1,20 @@
 # Translation Units (`config/tu_map.tsv`)
 
-`config/tu_map.tsv` and `config/units.txt` reconstruct the original object boundaries (`.o` translation units) across `.text` (`0x001008D8..0x00300500`). Each unit in `config/units.txt` corresponds to a source file under `src/game/` or `src/sdk/` (see [docs/LAYOUT.md](LAYOUT.md)).
+`config/tu_map.tsv` and `config/units.txt` reconstruct the original object boundaries (`.o` translation units) across `.text` (`0x00100108..0x00300500`). Each unit in `config/units.txt` corresponds to a source file under `src/game/` or `src/sdk/` (see [docs/LAYOUT.md](LAYOUT.md)).
 
-The boundary analysis is implemented in `tools/find_tus.py` (`python3 -P tools/find_tus.py`), which partitions the 11,610 catalogued resident functions into **375 translation units** (median size `0xDE0` bytes).
+The boundary analysis is implemented in `tools/find_tus.py` (`python3 -P tools/find_tus.py`), which partitions the catalogued functions in this range into **375 translation units** (median size `0xDE0` bytes).
+
+The build places `sdk/crt0` and `game/main/sg_1000C8` before the inferred units.
+The first five functions of `tu_000` live in `game/chr/chr_model.c`, followed by
+the rest of the unit in `game/chr/chr.c`.
+
+The split in `tu_127` lets the linker align `game/yi/yi_17A600.c` to 256 bytes.
+Its 8×8 font and path helpers stay together when the preceding debug code
+changes size. The Korean International build adds the GIF DMA queue in
+`game/op/op_deferred.c` and the color, lighting and overlay filters in
+`game/op/op_filter_*.c`. [The extra unit list](../config/extra_units.txt)
+records each release, its source path and any additional handwritten
+functions to count separately. The color filter has a 528-byte VU0 routine.
 
 ## Signals Used for Boundary Detection
 

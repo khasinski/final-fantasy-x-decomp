@@ -1,5 +1,8 @@
-# Build objects of .text 0x1008D8-0x300500 in link (= address) order; written by tools/mk_units.py.
+# Build objects of .text 0x100000-0x300500 in link (= address) order; written by tools/mk_units.py.
 # name (src/<name>.c or .S, asm/nonmatchings/<name>/)	start	end (next unit start)	kind (tu|asm|chunk)	tu_map id	note
+sdk/crt0	0x100000	0x1000c8	asm	-	EE startup and exit stubs
+game/main/sg_1000C8	0x1000c8	0x100108	chunk	-	graphics setup
+game/chr/chr_model	0x100108	0x1008d8	chunk	tu_000	character model records and packets
 game/chr/chr	0x1008d8	0x103c28	tu	tu_000	low; chr
 game/chr/chr_103C28	0x103c28	0x1041c8	tu	tu_001	low; unk_103C28
 game/main/sg_1041C8	0x1041c8	0x104528	tu	tu_002	low; ~Sg
@@ -131,7 +134,8 @@ game/yi/yi_171EF0	0x171ef0	0x174ff8	tu	tu_123	low; ~yi
 game/yi/yirender_174FF8	0x174ff8	0x178648	tu	tu_124	low; ~yiRender
 game/yi/yi_178648	0x178648	0x1787e8	tu	tu_125	low; unk_178648
 game/yi/yi_1787E8	0x1787e8	0x17a1b8	tu	tu_126	low; ~yi
-game/yi/yi_17A1B8	0x17a1b8	0x17a9c0	tu	tu_127	low; unk_17A1B8
+game/yi/yi_17A1B8	0x17a1b8	0x17a600	chunk	tu_127	map debug helpers
+game/yi/yi_17A600	0x17a600	0x17a9c0	chunk	tu_127	aligned 8x8 font and path helpers
 game/yi/yi_17A9C0	0x17a9c0	0x17db20	tu	tu_128	low; unk_17A9C0
 game/yi/yiMemory	0x17db20	0x17dc98	tu	tu_129	low; yiMemory
 game/yi/yiimage_17DC98	0x17dc98	0x180618	tu	tu_130	low; ~yiImage

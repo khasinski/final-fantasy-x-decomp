@@ -34,11 +34,16 @@ errno = 0x0057CBC0;      /* a common symbol: the linker would place it at the en
 /* data inside .text that splat folds into padding: absolute aliases */
 func_0017A540 = 0x17A540;
 __fixdfdi = 0x300350;
+/* Runtime arguments and the end of the EE BSS cleared on entry. */
+g_EeArgs = 0x0057cc00;
+g_EeBssEnd = D_7953E8;
 SECTIONS
 {
     . = 0x100000;
     .text : {
-        build/asm/text.s.o(.text)
+        build/src/sdk/crt0.S.o(.text)
+        build/src/game/main/sg_1000C8.c.o(.text)
+        build/src/game/chr/chr_model.c.o(.text)
         build/src/game/chr/chr.c.o(.text)
         build/src/game/chr/chr_103C28.c.o(.text)
         build/src/game/main/sg_1041C8.c.o(.text)
@@ -171,6 +176,7 @@ SECTIONS
         build/src/game/yi/yi_178648.c.o(.text)
         build/src/game/yi/yi_1787E8.c.o(.text)
         build/src/game/yi/yi_17A1B8.c.o(.text)
+        build/src/game/yi/yi_17A600.c.o(.text)
         build/src/game/yi/yi_17A9C0.c.o(.text)
         build/src/game/yi/yiMemory.c.o(.text)
         build/src/game/yi/yiimage_17DC98.c.o(.text)
@@ -994,11 +1000,11 @@ SECTIONS
         . = 0x56f770 - 0x568f00;
         build/src/game/battle/ms_1DBB50.c.o(.rodata.cjt1)
         . = 0x56f7b8 - 0x568f00;
-        build/build/cut/piece_0056F7B8_0056F7B8.s.o(.rodata)
+        build/asm/data/rodata/piece_0056F7B8.s.o(.rodata)
         . = 0x56f7e8 - 0x568f00;
         build/src/game/battle/ms_1DFC50.c.o(.rodata)
         . = 0x56f7f8 - 0x568f00;
-        build/build/cut/piece_0056F7B8_0056F7F8.s.o(.rodata)
+        build/asm/data/rodata/piece_0056F7F8.s.o(.rodata)
         . = 0x56f810 - 0x568f00;
         build/src/game/battle/ms_1E08F0.c.o(.rodata.cjt0)
         . = 0x56f840 - 0x568f00;
@@ -1008,7 +1014,7 @@ SECTIONS
         . = 0x56f8b0 - 0x568f00;
         build/src/game/battle/ms_1E08F0.c.o(.rodata.cjt3)
         . = 0x56f8d0 - 0x568f00;
-        build/build/cut/piece_0056F8D0_0056F8D0.s.o(.rodata)
+        build/asm/data/rodata/piece_0056F8D0.s.o(.rodata)
         . = 0x56f8d8 - 0x568f00;
         build/src/game/battle/ms_1E2360.c.o(.rodata)
         . = 0x56f8e0 - 0x568f00;
@@ -1352,11 +1358,11 @@ SECTIONS
         . = 0x574408 - 0x568f00;
         build/src/game/particle/eiProg/ppp_2856F0.c.o(.rodata)
         . = 0x574418 - 0x568f00;
-        build/build/cut/piece_005743E8_00574418.s.o(.rodata)
+        build/asm/data/rodata/piece_00574418.s.o(.rodata)
         . = 0x5744a8 - 0x568f00;
         build/src/game/particle/eiProg/ppp_28B480.c.o(.rodata)
         . = 0x5744b0 - 0x568f00;
-        build/build/cut/piece_005743E8_005744B0.s.o(.rodata)
+        build/build/cut/piece_005744A8_005744B0.s.o(.rodata)
         . = 0x575470 - 0x568f00;
         build/src/game/op/opu/opu_29A8A8.c.o(.rodata.cjt0)
         . = 0x5754a0 - 0x568f00;
@@ -1398,17 +1404,17 @@ SECTIONS
         . = 0x575a90 - 0x568f00;
         build/src/game/op/opp_2AF1D0.c.o(.rodata.cjt0)
         . = 0x575aa8 - 0x568f00;
-        build/build/cut/piece_00575AA8_00575AA8.s.o(.rodata)
+        build/asm/data/rodata/piece_00575AA8.s.o(.rodata)
         . = 0x575b48 - 0x568f00;
         build/src/game/op/op_2B33F8.c.o(.rodata)
         . = 0x575b50 - 0x568f00;
-        build/build/cut/piece_00575AA8_00575B50.s.o(.rodata)
+        build/asm/data/rodata/piece_00575B50.s.o(.rodata)
         . = 0x575ca0 - 0x568f00;
         build/src/game/op/op_2B4FF8.c.o(.rodata.cjt0)
         . = 0x575cb8 - 0x568f00;
         build/src/game/op/op_2B4FF8.c.o(.rodata)
         . = 0x575cc8 - 0x568f00;
-        build/build/cut/piece_00575CB8_00575CC8.s.o(.rodata)
+        build/asm/data/rodata/piece_00575CC8.s.o(.rodata)
         . = 0x575d30 - 0x568f00;
         build/src/game/op/op_2B6B50.c.o(.rodata.cjt0)
         . = 0x575d50 - 0x568f00;

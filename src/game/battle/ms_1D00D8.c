@@ -28,6 +28,10 @@ extern void MsEscapeAll(void);
 extern void MsExchangeSummon(int, int);
 extern s32 MsInsertScriptCommand(int, int, int);
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsParseCommandFmt[], g_MsParseCameraFmt[];
+#endif
+
 int MsParseCommand(BattleCommand *ent)
 {
     int cmd_id;
@@ -45,8 +49,12 @@ int MsParseCommand(BattleCommand *ent)
     int m40;
     int flag44;
     int flag48;
+#ifdef FFX_TARGET_JP
+    enum { mot_atk = 2 };
+#else
     int mot_atk;
     int fBA;
+#endif
     int do_act = -1;
     int id = ent->id;
     BattleActionData *cmd;
@@ -71,11 +79,18 @@ int MsParseCommand(BattleCommand *ent)
         btl.effectTitle = cmd_id;
         btl.parsedCommandId = cmd_id;
         use_mp = -1;
-        mot = -1;
         f106 = 0;
+        mot = -1;
+#ifndef FFX_BTL_LEGACY
         mot_atk = 2;
+#endif
         req_mcam = 0;
+#ifndef FFX_TARGET_JP
         fBA = 0;
+#ifdef FFX_BTL_LEGACY
+        mot_atk = 2;
+#endif
+#endif
         mcam_a3 = 0xFFFF;
         mcam_t0 = 0xFFFF;
 
@@ -94,9 +109,11 @@ int MsParseCommand(BattleCommand *ent)
     if (idx == 0) {
         c->params.doublecast = MsCheckCommand3029(ent->actions[0].commandIds);
     }
+#ifndef FFX_TARGET_JP
     if (c->params.doublecast != 0) {
         btl.doublecastActions++;
     }
+#endif
     if (c->flags & 0x10000) {
         MsSetBtlChrWeight(id, -1);
     }
@@ -147,12 +164,30 @@ int MsParseCommand(BattleCommand *ent)
         c->fACF = 0;
     }
     for (i = 0; i < 4; i++) {
-        ((struct { u8 pad[0xAC0]; u8 b[4]; u16 h[4]; } *)c)->b[i] = 0xFF;
-        ((struct { u8 pad[0xAC0]; u8 b[4]; u16 h[4]; } *)c)->h[i] = 0xFFFF;
+        /* The reset also covers the motion padding and both camera arguments. */
+        struct PresentationReset {
+            u8 pad[offsetof(BtlChr, presentation)];
+            u8 motion[4];
+            u16 camera[4];
+        };
+        ((struct PresentationReset *)c)->motion[i] = 0xFF;
+        ((struct PresentationReset *)c)->camera[i] = 0xFFFF;
     }
     eff_num = MsGetMagicEffNum(id, cmd_id, cmd);
     MsSetSaveCommandUse(id, cmd_id, 1);
+#ifdef FFX_TARGET_SEP28
+    {
+#if defined(_R5900) || defined(__R5900__)
+        register int command __asm__("$5") = cmd_id; /* DEBT(REG): retain the full trace argument in a1 while narrowing the switch key. */
+#else
+        int command = cmd_id;
+#endif
+        cmd_u16 = command;
+        printf(g_MsParseCommandFmt, command, btl.touchIgnoredChrs);
+    }
+#else
     cmd_u16 = cmd_id;
+#endif
     switch (cmd_u16) {
     case 0x3026:
         MsSetVoiceCheck(id, 0xD, 1, 0, 0);
@@ -164,10 +199,12 @@ int MsParseCommand(BattleCommand *ent)
     MsLimitCommandProcess(id, c, ent, idx);
 
     switch (cmd->motionType) {
+#ifndef FFX_TARGET_JP
     case 30:
         fBA = 1;
         mot_atk = 0x50;
         /* fallthrough */
+#endif
     case 1:
         MsCheckChrNear(id, c);
         f106 = 1;
@@ -468,18 +505,15 @@ int MsParseCommand(BattleCommand *ent)
             MsSetVoiceCheck(id, 0xF, 1, 0, 0);
             break;
         case 0x3002:
-            {
-                int t;
-                flag44 = 0;
-                t = ent->actions[idx].commandIds[1];
-                do_act = 0;
-                req_mcam = 1;
-                btl.ending.bytes.checkPartyPosition = 1;
-                c->actionKind = 6;
-                MsExchangeChr(id, t, 0, 0);
-                mcam_a3 = 0x36;
-                MsSetVoiceCheck(t, 0xB, 1, 0, 0);
-            }
+            flag44 = 0;
+            cmd_u16 = ent->actions[idx].commandIds[1];
+            do_act = 0;
+            req_mcam = 1;
+            btl.ending.bytes.checkPartyPosition = 1;
+            c->actionKind = 6;
+            MsExchangeChr(id, cmd_u16, 0, 0);
+            mcam_a3 = 0x36;
+            MsSetVoiceCheck(cmd_u16, 0xB, 1, 0, 0);
             break;
         case 0x30FF:
             do_act = 0;
@@ -528,15 +562,24 @@ int MsParseCommand(BattleCommand *ent)
     if (show_title != 0) {
         MsMenuOpenTitleWindow(cmd_id, 0x3C);
     }
+#ifndef FFX_TARGET_JP
     c->nextDoubleAttackDistance = fBA;
+#endif
     if (mot >= 0) {
         c->attackMotionType = 0;
         MsResetChrPos(id, c);
         MsSetMotion(id, mot, 1, 1, 1, 0, 0);
     }
+#ifndef FFX_TARGET_JP
     c->nextDoubleAttackDistance = 0;
+#endif
     MsAtelRequestCamera(0, id, 0x3D, 0xFFFF, 0, 1, 0, 0);
     if (req_mcam != 0) {
+#ifdef FFX_TARGET_SEP28
+        if (btl.debugTrace != 0) {
+            printf(g_MsParseCameraFmt, c->id, c->currentCommandId, mcam_a3, mcam_t0);
+        }
+#endif
         MsAtelRequestMagicCamera(0, id, c->currentCommandId, mcam_a3, mcam_t0, 0, 1, 0, 0);
     }
     if (flag44 != 0 && id < 8) {
@@ -577,6 +620,10 @@ int MsCheckMegas(int x) {
 }
 
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsPartyChangeFmt[];
+#endif
+
 int MsExchangeChr(int a, int b, int mode, int arg3)
 {
     BtlChr *ca = MsGetChr(a);
@@ -584,9 +631,11 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
     int i;
 
     if (a != 0xFF && ca->inUse != 0) {
+#ifndef FFX_TARGET_JP
         ca->returnPosition.formation = ca->movePosition.formation;
         ca->returnPosition.kind = ca->movePosition.kind;
         ca->returnPosition.index = ca->movePosition.index;
+#endif
         if (ca->condition.bytes.escaped == 0) {
             ca->participation.bytes.active = 0;
             ca->fAB8 = 1;
@@ -594,6 +643,11 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
             MsProvOff(a);
             MsThreatOff(a, ca);
             MsCleanInputCue(a, 1);
+#ifdef FFX_TARGET_JP
+            ca->returnPosition.formation = ca->movePosition.formation;
+            ca->returnPosition.kind = ca->movePosition.kind;
+            ca->returnPosition.index = ca->movePosition.index;
+#endif
             if (mode > 0) {
                 ca->participation.bytes.fA8B = 1;
                 ca->f1A = 1;
@@ -633,13 +687,20 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
         ca = 0;
     }
 
+#ifdef FFX_TARGET_SEP28
+    if (btl.debugTrace != 0) {
+        printf(g_MsPartyChangeFmt, a, b, cb->inUse);
+    }
+#endif
     if (b != 0xFF && cb->inUse != 0) {
         s32 f04 = cb->modelId;
         s32 f08 = cb->motionGroupId;
         int cue_type;
         if (cb->condition.bytes.escaped != 0) {
             cue_type = 10;
+#ifndef FFX_TARGET_JP
             MsPushBtlPos(cb);
+#endif
         } else {
             if (mode <= 0 && ca != 0) {
                 cb->battlePosition.formation = ca->returnPosition.formation;
@@ -1089,6 +1150,7 @@ int MsGetMagicEffNum(int id, int cmd, BattleActionData *p) {
         idx = g_BtlUnderwater;
     }
     res = p->magicEffect[idx];
+#if !defined(FFX_TARGET_OPM) && !defined(FFX_TARGET_JP)
     if (p->overdriveKind == 0x24 || p->overdriveKind == 0x34 || p->overdriveKind == 0x44 || p->overdriveKind == 0x54) {
         int sp0[2];
         switch (FFXGetLang()) {
@@ -1115,7 +1177,9 @@ int MsGetMagicEffNum(int id, int cmd, BattleActionData *p) {
             break;
         }
         res = sp0[idx];
-    } else {
+    } else
+#endif
+    {
         int i;
         MagicEffectOverride *e = g_BtlComBufEntries;
         for (i = 0; i < g_BtlComBufCount; i++, e++) {

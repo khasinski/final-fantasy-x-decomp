@@ -62,10 +62,14 @@ typedef struct {
     u8 name[0x400];
 } PktChstat;
 
+/* Later versions of the IOP protocol append an EE slot index to the
+ * open, close, read, write and seek requests. */
 typedef struct {
     FioRequestHeader header;
     s32 fd;
+#ifndef FFX_TARGET_JP
     s32 slot;
+#endif
 } PktClose;
 
 typedef struct {
@@ -73,7 +77,9 @@ typedef struct {
     s32 fd;
     s32 offset;
     s32 whence;
+#ifndef FFX_TARGET_JP
     s32 slot;
+#endif
 } PktLseek;
 
 typedef struct {
@@ -82,7 +88,9 @@ typedef struct {
     void *buf;
     s32 len;
     s32 pad18;
+#ifndef FFX_TARGET_JP
     s32 slot;
+#endif
 } PktRead;
 
 typedef struct {
@@ -124,7 +132,9 @@ typedef struct {
     s32 fd;
     s64 offset;
     s32 whence;
+#ifndef FFX_TARGET_JP
     s32 slot;
+#endif
 } PktLseek64;
 
 typedef struct {
@@ -152,7 +162,9 @@ typedef struct {
     s32 len;
     s32 prefixLength;
     u8 data[16];
+#ifndef FFX_TARGET_JP
     s32 slot;
+#endif
 } PktWrite;
 
 typedef struct {
@@ -160,7 +172,9 @@ typedef struct {
     s32 flags;
     s32 mode;
     char name[0x400];
+#ifndef FFX_TARGET_JP
     s32 slot;
+#endif
 } PktOpen;
 
 /* The request semaphore serializes access to the shared RPC buffer. */
@@ -262,9 +276,13 @@ void _sceFs_Rcv_Intr(void *packet, void *context) {
     __builtin_memcpy(&hdr.cmd, UNCACHED(&p->cmd), 4);
     __builtin_memcpy(&hdr.result, UNCACHED(&p->result), 4);
     __builtin_memcpy(&hdr.resultSize, UNCACHED(&p->resultSize), 4);
+#ifdef FFX_TARGET_JP
+    memcpy(hdr.result, UNCACHED(p + 1), hdr.resultSize);
+#else
     if (hdr.sema >= 0) {
         memcpy(hdr.result, UNCACHED(p + 1), hdr.resultSize);
     }
+#endif
     switch (hdr.cmd) {
     case 2: {
         SifReadCompletion *rd = UNCACHED(&g_FioCompletionData.read);
@@ -344,6 +362,7 @@ void _sceFsSigSema(void)
     SignalSema(g_SceFsSema);
 }
 
+#ifndef FFX_TARGET_JP
 SifFileCallback scePowerOffHandler(SifFileCallback func, void *arg)
 {
     FioCallback *cb = &g_FioCallbacks;
@@ -372,19 +391,37 @@ void _sceFs_Poff_Intr(void *packet, void *context)
     SYNC();
     EI();
 }
+#endif
 
 int sceFsInit(void) {
+#ifdef FFX_TARGET_JP
+    void *initArg;
+    int status;
+#else
     FioCallback *cb = &g_FioCallbacks;
+#endif
     FioSlot *p;
     int i;
 
     sceSifInitRpc(0);
+#ifdef FFX_TARGET_JP
+    do {
+        DI();
+        SYNC_P();
+        __asm__ volatile("mfc0 %0, $12" : "=r"(status));
+    } while (status & 0x10000);
+#else
     cb->func = NULL;
     cb->arg = NULL;
     DIntr();
+#endif
     sceSifAddCmdHandler(0x80000011, _sceFs_Rcv_Intr, &g_FioRcvIntrArg);
+#ifdef FFX_TARGET_JP
+    EI();
+#else
     sceSifAddCmdHandler(0x80000013, _sceFs_Poff_Intr, cb);
     EIntr();
+#endif
     while (1) {
         if (sceSifBindRpc(&g_FioRpcClient, 0x80000001, 0) < 0) {
             return -1;
@@ -402,8 +439,13 @@ int sceFsInit(void) {
         p->flags = 0;
     }
     SignalSema(g_SceFsIobSema);
+#ifdef FFX_TARGET_JP
+    initArg = &g_FioCompletionHeader;
+    if (sceSifCallRpc(&g_FioRpcClient, 0xFF, 0, &initArg, 4, &g_FioRpcResult, 4, NULL, NULL) < 0) {
+#else
     g_FioInitArg = &g_FioCompletionHeader;
     if (sceSifCallRpc(&g_FioRpcClient, 0xFF, 0, &g_FioInitArg, 4, &g_FioRpcResult, 4, NULL, NULL) < 0) {
+#endif
         return -0x10001;
     }
     __builtin_memcpy(g_FioVersion, UNCACHED(&g_FioRpcResult), 4);
@@ -417,9 +459,15 @@ int _fs_version(void)
     u8 *cur = g_FioVersion;
     int ret = 0;
 
+#ifdef FFX_TARGET_JP
+    if (memcmp(cur, ver, 4) != 0) {
+        ret = memcmp(cur, g_SceFsVersionString, 4) != 0;
+    }
+#else
     if (memcmp(cur, ver, 4) != 0 && memcmp(cur, g_SceFsVersionString, 4) != 0) {
         ret = memcmp(ver, g_SceFsVersionString, 4) != 0;
     }
+#endif
     return ret;
 }
 
@@ -437,7 +485,10 @@ s32 sceOpen(const char *name, s32 flags, ...) {
     FioSlot *slot;
     s32 i;
     s32 mode;
+    s32 requestSize;
+#ifndef FFX_TARGET_JP
     s32 idx;
+#endif
     s32 sema;
     s32 res2;
     s32 *ap;
@@ -463,12 +514,19 @@ s32 sceOpen(const char *name, s32 flags, ...) {
         }
     }
     if (i == 0x400) {
-        pkt->name[0x3FF] = 0;
+        i = 0x3FF;
+        pkt->name[i] = 0;
     }
+#ifdef FFX_TARGET_JP
+    pkt->flags = flags & 0x0FFFFFFF;
+#else
     idx = slot - g_FioSlots;
     pkt->flags = flags & 0x6FFFFFFF;
+#endif
     pkt->mode = mode;
+#ifndef FFX_TARGET_JP
     pkt->slot = idx;
+#endif
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
@@ -476,7 +534,12 @@ s32 sceOpen(const char *name, s32 flags, ...) {
     pkt->header.sema = sema;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
-    if (sceSifCallRpc(&g_FioRpcClient, 0, 0, &g_FioRequest, sizeof(*pkt), &g_FioRpcResult, 4, NULL, NULL) < 0) {
+#ifdef FFX_TARGET_JP
+    requestSize = offsetof(PktOpen, name) + i + 1;
+#else
+    requestSize = sizeof(*pkt);
+#endif
+    if (sceSifCallRpc(&g_FioRpcClient, 0, 0, &g_FioRequest, requestSize, &g_FioRpcResult, 4, NULL, NULL) < 0) {
         DeleteSema(sema);
         _sceFsSigSema();
         return -0xB;
@@ -495,10 +558,15 @@ s32 sceOpen(const char *name, s32 flags, ...) {
         SignalSema(g_SceFsIobSema);
         return sp30;
     }
+#ifndef FFX_TARGET_JP
     res2 = idx;
+#endif
     WaitSema(g_SceFsIobSema);
     slot->fd = sp30;
     slot->flags |= flags;
+#ifdef FFX_TARGET_JP
+    res2 = slot - g_FioSlots;
+#endif
     SignalSema(g_SceFsIobSema);
     return res2;
 }
@@ -523,7 +591,9 @@ s32 sceClose(s32 fd) {
     }
     pkt->fd = slot->fd;
     sp10.maxCount = 1;
+#ifndef FFX_TARGET_JP
     pkt->slot = slot - g_FioSlots;
+#endif
     sp10.initCount = 0;
     sp10.option = 0;
     temp_2 = CreateSema(&sp10);
@@ -547,7 +617,14 @@ s32 sceClose(s32 fd) {
     if (sp30 < 0) {
         return sp30;
     }
+#ifdef FFX_TARGET_JP
+    WaitSema(g_SceFsIobSema);
+    temp_16_2 = slot - g_FioSlots;
+    SignalSema(g_SceFsIobSema);
+    return temp_16_2;
+#else
     return 0;
+#endif
 }
 
 enum { FIO_ASYNC = 0x8000, FIO_SKIP_CACHE_SYNC = 0x20000000 };
@@ -593,7 +670,9 @@ s32 sceLseek(s32 fd, s32 b, s32 c) {
     pkt->fd = slot->fd;
     pkt->offset = b;
     pkt->whence = c;
+#ifndef FFX_TARGET_JP
     pkt->slot = slot - g_FioSlots;
+#endif
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
@@ -647,7 +726,9 @@ s32 sceRead(s32 fd, void *buf, s32 size) {
         return -9;
     }
     pkt->fd = slot->fd;
+#ifndef FFX_TARGET_JP
     pkt->slot = slot - g_FioSlots;
+#endif
     sp10.maxCount = 1;
     pkt->buf = buf;
     pkt->len = size;
@@ -665,7 +746,7 @@ s32 sceRead(s32 fd, void *buf, s32 size) {
         sceSifWriteBackDCache(buf, size);
     }
     sceSifWriteBackDCache(&g_FioCompletionHeader, 0xA4);
-    sceSifWriteBackDCache(pkt, 0x20);
+    sceSifWriteBackDCache(pkt, sizeof(*pkt));
     if (sceSifCallRpc(&g_FioRpcClient, 2, 0, &g_FioRequest, sizeof(*pkt), &g_FioRpcResult, 4, NULL, NULL) < 0) {
         DeleteSema(temp_18);
         _sceFsSigSema();
@@ -711,7 +792,9 @@ s32 sceWrite(s32 fd, void *buf, s32 size) {
         return -9;
     }
     pkt->fd = slot->fd;
+#ifndef FFX_TARGET_JP
     pkt->slot = slot - g_FioSlots;
+#endif
     sp10.maxCount = 1;
     pkt->len = size;
     pkt->buf = buf;
@@ -1086,7 +1169,7 @@ s32 sceAddDrv(s32 arg0) {
     pkt->header.sema = temp_2;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
-    if (sceSifCallRpc(&g_FioRpcClient, 0xF, 0, &g_FioRequest, offsetof(PktClose, slot), &g_FioRpcResult, 4, NULL, NULL) < 0) {
+    if (sceSifCallRpc(&g_FioRpcClient, 0xF, 0, &g_FioRequest, offsetof(PktClose, fd) + sizeof(pkt->fd), &g_FioRpcResult, 4, NULL, NULL) < 0) {
         DeleteSema(temp_2);
         _sceFsSigSema();
         return -1;
@@ -1111,11 +1194,13 @@ s32 sceDopen(s8 *path) {
     s32 var_17;
     FioSlot *slot;
 
+#ifndef FFX_TARGET_JP
     _sceFsWaitS(9);
     if (g_SceFsInitFlag == 0) {
         sceFsInit();
     }
     _sceFsSigSema();
+#endif
     slot = new_iob();
     if (slot == NULL) {
         return -0x13;
@@ -1177,7 +1262,14 @@ s32 sceDclose(s32 fd) {
     if (sp30 < 0) {
         return sp30;
     }
+#ifdef FFX_TARGET_JP
+    WaitSema(g_SceFsIobSema);
+    temp_16_2 = slot - g_FioSlots;
+    SignalSema(g_SceFsIobSema);
+    return temp_16_2;
+#else
     return 0;
+#endif
 }
 
 s32 sceDread(s32 fd, void *ent) {
@@ -1508,7 +1600,9 @@ s64 sceLseek64(s32 fd, s64 b, s32 c) {
     pkt->fd = slot->fd;
     pkt->offset = b;
     pkt->whence = c;
+#ifndef FFX_TARGET_JP
     pkt->slot = slot - g_FioSlots;
+#endif
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;

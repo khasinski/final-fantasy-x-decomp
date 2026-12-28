@@ -29,7 +29,9 @@ typedef struct Seq {
     s32 unk358[3];      /* 0x358 */
     u8 pad364[0x0c];
     u32 unk370;         /* 0x370 */
-    u8 pad374[0x16];
+    u8 pad374[4];
+    s32 tick;           /* 0x378 */
+    u8 pad37c[0xe];
     s16 unk38a;         /* 0x38a */
     u8 unk38c;          /* 0x38c */
     u8 num_tracks;      /* 0x38d */
@@ -45,15 +47,20 @@ extern s32 func_006118(u8 **);
 void func_0033BC(Seq *seq, void *q, Track *trk) {
     s32 tick;
 
+#if IOP_SOUND_VERSION != 0x136
     if (seq == &D_01936C[3]) {
         tick = D_019344;
     } else {
         tick = D_019340;
     }
+#endif
     if (trk == &seq->tracks[1]) {
         Track *t;
         SaveData *sd = &seq->save;
         s32 delta;
+#if IOP_SOUND_VERSION == 0x136
+        s32 before, after, offset;
+#endif
         s32 idx = 0;
         s32 n;
         u8 *tmp_ptr;
@@ -61,11 +68,19 @@ void func_0033BC(Seq *seq, void *q, Track *trk) {
 
         seq->unk370 |= 1;
         t = seq->tracks;
+#if IOP_SOUND_VERSION != 0x136
         delta = -trk->unk0f4 + 1;
+#endif
         n = trk - t;
         while (n != 0) {
             sd->ptr[idx] = t->ptr;
+#if IOP_SOUND_VERSION == 0x136
+            before = t->unk0f4 + 1;
+            before -= trk->unk0f4;
+            sd->f4[idx] = before;
+#else
             sd->f4[idx] = t->unk0f4 + delta;
+#endif
             sd->f0[idx] = t->flags;
             sd->u24[idx] = t->unk024_w;
             idx++;
@@ -75,15 +90,30 @@ void func_0033BC(Seq *seq, void *q, Track *trk) {
         tmp_ptr = t->ptr;
         vlq = func_006118(&tmp_ptr);
         sd->ptr[idx] = tmp_ptr;
+#if IOP_SOUND_VERSION == 0x136
+        delta = t->unk0f4 + vlq;
+        delta++;
+        delta -= trk->unk0f4;
+        sd->f4[idx] = delta;
+#else
         sd->f4[idx] = t->unk0f4 + vlq + delta;
+#endif
         sd->f0[idx] = t->flags;
         sd->u24[idx] = t->unk024_w;
         t++;
         idx++;
         n = seq->num_tracks - (t - seq->tracks);
+#if IOP_SOUND_VERSION == 0x136
+        after = seq->tick - 1;
+        tick = after + trk->unk0f4;
+#endif
         while (n != 0) {
             sd->ptr[idx] = t->ptr;
+#if IOP_SOUND_VERSION == 0x136
+            sd->f4[idx] = t->unk0f4 - tick;
+#else
             sd->f4[idx] = t->unk0f4 - tick + delta;
+#endif
             sd->f0[idx] = t->flags;
             sd->u24[idx] = t->unk024_w;
             idx++;
@@ -92,7 +122,13 @@ void func_0033BC(Seq *seq, void *q, Track *trk) {
         }
         seq->unk344 = seq->unk38a;
         func_009360(seq->unk00c, seq->unk348, 16);
+#if IOP_SOUND_VERSION == 0x136
+        offset = seq->unk348[1] - 1;
+        offset += trk->unk0f4;
+        seq->unk348[1] = offset;
+#else
         seq->unk348[1] -= delta;
+#endif
         func_009360(seq->unk358, seq->unk338, 12);
     }
 }

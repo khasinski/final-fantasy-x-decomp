@@ -9,6 +9,14 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceReadSepGroup[];
+extern const char g_AtelTraceReadSepGroupDone[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void Atel_MsgSelectStart(Actor *a, void *b, ScriptCtx *c, s32 d)
 {
     s32 saved0;
@@ -85,7 +93,10 @@ s32 Native_013c_MsgChoiceEx_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 void Native_013d_SndTransSepGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    op->sound.group = AtelPopStackInteger(a, ctx);
+    int group = AtelPopStackInteger(a, ctx);
+
+    ATEL_TRACE(g_AtelTraceReadSepGroup, group);
+    op->sound.group = group;
     op->sound.delay = 2;
     op->sound.phase = 0;
 }
@@ -124,6 +135,7 @@ int Native_013d_SndTransSepGroup_Poll(Actor *a, AtelOpState *op)
         break;
     case 3:
         if (--op->sound.delay <= -1) {
+            ATEL_TRACE(g_AtelTraceReadSepGroupDone);
             ret = ATEL_POLL_DONE;
         }
         break;

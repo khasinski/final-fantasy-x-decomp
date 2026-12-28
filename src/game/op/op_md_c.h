@@ -25,6 +25,7 @@ enum {
     MD_CLOCKWISE = 0x100,   /* the visible side is the other one */
     MD_WIDE_VERTEX = 0x200, /* vertices of OP_MD_TRANSFORM_VERTS: 0x20 bytes, with the fog value */
     MD_FACE20 = 0x400,      /* OmdTriangle20 records, 9 quadwords of packet per face */
+    MD_OVERLAY = 0x800,     /* second quadword of the projected vertex holds UV offsets */
 };
 
 #define MD_BATCH_FACES 8
@@ -64,14 +65,19 @@ static inline u32 opMdWaitDma(DmaChannel *channel)
     return control;
 }
 
-/* Starts the GIF chain at the scratchpad address chain. control is the value from opMdWaitDma. */
-static inline void opMdStartGif(const void *chain, u32 control)
+/* control is the value from opMdWaitDma. The strip ends with a chain in main memory. */
+static inline void opMdStartGifChain(u32 address, u32 control)
 {
     if (DMA_GIF_CHANNEL->tadr != 0xFFFFFFFFU) {
-        DMA_GIF_CHANNEL->tadr = DMA_SCRATCHPAD_ADDR(chain);
+        DMA_GIF_CHANNEL->tadr = address;
     }
     DMA_GIF_CHANNEL->qwc = 0;
     DMA_GIF_CHANNEL->chcr.word = (control & ~0xCU) | MD_DMA_SEND_CHAIN;
+}
+
+static inline void opMdStartGif(const void *chain, u32 control)
+{
+    opMdStartGifChain(DMA_SCRATCHPAD_ADDR(chain), control);
 }
 
 /* Copies qwc quadwords from the scratchpad to memory. The transfer runs on after the return. */
@@ -259,7 +265,7 @@ static inline u8 *opMdWriteFace(u8 *out, const u8 **record, const ModelRenderScr
 
     *record = opMdReadFace(*record, form, &face);
     for (k = 0; k < corners; k++) {
-        p[k] = vu0m_load(vtx + face.v[k] * (form & MD_WIDE_VERTEX ? 0x20 : 0x10));
+        p[k] = vu0m_load(vtx + face.v[k] * (form & (MD_WIDE_VERTEX | MD_OVERLAY) ? 0x20 : 0x10));
     }
     if (opMdBackFace(scratch, form, p) || opMdOutside(p, corners, bounds)) {
         return 0;
@@ -270,7 +276,13 @@ static inline u8 *opMdWriteFace(u8 *out, const u8 **record, const ModelRenderScr
 
         *depth = (s32)((u32)*depth + (u32)xyz.i[2]);
         if (form & MD_TEX) {
-            vu0m_store(out, vu0m_scalev(opMdFaceUv(scratch, form, &face, k, 1), p[k].f[3], 3));
+            Vu0Vec uv = opMdFaceUv(scratch, form, &face, k, 1);
+
+            if (form & MD_OVERLAY) {
+                Vu0Vec offset = vu0m_load(vtx + face.v[k] * 0x20 + 0x10);
+                uv = vu0m_addv(uv, offset, 2);
+            }
+            vu0m_store(out, vu0m_scalev(uv, p[k].f[3], 3));
             out += 0x10;
         }
         vu0m_store(out, vu0m_ftoiv(opMdFaceColor(scratch, form, &face, k, rows), 0, 4));
@@ -348,6 +360,106 @@ static inline const u8 *opMdDrawDirect(const void *prim, s32 count, void *spr, c
         __builtin_memcpy(base, tag, sizeof(tag));
         opMdStartGif(base, control);
     }
+    return record;
+}
+
+/* The strip uses scratchpad bytes 0x1A0..0x1D7 in front of the counters. */
+typedef struct {
+    Vu0Vec last, before;
+    u32 lastFlags, beforeFlags;
+    u16 noKick;
+    u8 pad[2];
+    u8 restart, winding, reserved[2];
+    u64 continuation;
+} OpMdStripState;
+
+static inline u32 opMdClipXY(Vu0Vec d, float limit)
+{
+    return (d.f[0] > limit) | (d.f[0] < -limit) << 1 | (d.f[1] > limit) << 2 | (d.f[1] < -limit) << 3;
+}
+
+/* A strip record is one colour, a vertex index with the no-kick bit and two unused bytes.
+ * Keep the previous two vertices across packets. A vertex outside the outer box is absent
+ * from the packet, so the two vertices after it must start a new strip. */
+static inline const u8 *opMdDrawDirectStrip(const void *prim, s32 count, void *spr, const u8 *vtx, const void *endPacket)
+{
+    ModelRenderScratch *scratch = spr;
+    const Vu0Vec *bounds = &vu0_regs.vf[27];
+    const u8 *record = prim;
+    float inner = __builtin_fabsf(bounds[1].f[3]), outer = __builtin_fabsf(bounds[2].f[3]);
+    float depth = __builtin_fabsf(bounds[0].f[3]);
+    OpMdStripState *strip = (OpMdStripState *)((u8 *)spr + 0x1A0);
+    int buffer = 0;
+
+    opMdSetPacketSize(scratch, 2);
+    while (count > 0) {
+        u8 *base, *out;
+        u32 vertices = 0, control, tag[4] = { 0, 0, 0, 0 };
+
+        buffer ^= 1;
+        base = (u8 *)spr + MD_BUFFERS + buffer * MD_BUFFER_SIZE;
+        out = base + 0x20;
+        vu0m_copy(base + 0x10, &scratch->primitiveTag);
+        do {
+            u16 index = *(const u16 *)(record + 4);
+            u32 noKick = index & MD_NO_KICK;
+            Vu0Vec p = vu0m_load(vtx + (index & 0x7FFF) * 16);
+            Vu0Vec d = vu0m_subv(p, bounds[0], 3);
+            /* Three vclipw results, six bits each. Retain the previous Z result above them. */
+            u32 flags = ((strip->lastFlags & 63) << 18) | (opMdClipXY(d, inner) << 12) | (opMdClipXY(d, outer) << 6) |
+                        ((d.f[2] > depth) << 4) | ((d.f[2] < -depth) << 5);
+            u32 sameSide = flags & strip->lastFlags & strip->beforeFlags & 0xF000;
+            OpMdFace face;
+            Vu0Vec xyz;
+
+            if (scratch->state.request.flags & MODEL_REQ_CULL_BACK) {
+                Vu0Vec last = strip->last, before = strip->before;
+                int winding = noKick ? 0 : strip->winding & 1;
+                s32 side = vu0m_ftoi(((p.f[0] - last.f[0]) * (before.f[1] - last.f[1]) -
+                                      (before.f[0] - last.f[0]) * (p.f[1] - last.f[1])) * 16.0f);
+                strip->winding = winding + 1;
+                if (winding ? side < 0 : side > 0) {
+                    noKick = MD_NO_KICK;
+                }
+            }
+            strip->before = strip->last;
+            strip->last = p;
+            strip->beforeFlags = strip->lastFlags;
+            strip->lastFlags = flags;
+            strip->noKick = noKick;
+            __builtin_memcpy(&face.color[0], record, sizeof(u32));
+            record += 8;
+            count--;
+            if (flags & 0x3F0) {
+                strip->restart = 3; /* suppress the next two drawing kicks */
+                continue;
+            }
+            if (sameSide || strip->restart) {
+                strip->noKick = MD_NO_KICK;
+                strip->restart >>= 1;
+            }
+            vu0m_store(out, vu0m_ftoiv(opMdFaceColor(scratch, 0, &face, 0, 0), 0, 4));
+            xyz = vu0m_ftoiv(p, 4, 3);
+            xyz.i[3] = strip->noKick;
+            vu0m_store(out + 0x10, xyz);
+            if (!strip->noKick) {
+                scratch->triangles++;
+            }
+            out += 0x20;
+            vertices++;
+        } while (vertices < MD_BATCH_FACES && count > 0);
+        if (!vertices) {
+            continue;
+        }
+        control = opMdWaitDma(DMA_GIF_CHANNEL);
+        __builtin_memcpy(base + 0x10, &vertices, sizeof(vertices));
+        /* Only the first packet of the strip sets PRIM. */
+        scratch->primitiveTag.control = strip->continuation;
+        tag[0] = DMA_TAG_END(opMdTagRegisters(base + 0x10) * vertices + 1);
+        __builtin_memcpy(base, tag, sizeof(tag));
+        opMdStartGif(base, control);
+    }
+    opMdStartGifChain((u32)(uptr)endPacket, opMdWaitDma(DMA_GIF_CHANNEL));
     return record;
 }
 
@@ -698,6 +810,8 @@ static inline const u8 *opMdDrawClipped(const void *prim, s32 count, void *spr, 
 #define OP_MD_DRAW_SHADOW_QUAD_TEX(prim, count, spr, vtx, rows) OP_MD_DIRECT(prim, count, spr, vtx, rows, MD_QUAD | MD_TEX)
 
 #define OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, 0)
+#define OP_MD_DRAW_DIRECT_STRIP(prim, count, spr, vtx, endPacket) \
+    OP_MD_RUN(prim, count, opMdDrawDirectStrip(prim, count, spr, vtx, endPacket))
 #define OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_TEX)
 #define OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_QUAD)
 #define OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr, vtx) OP_MD_DIRECT(prim, count, spr, vtx, 0, MD_QUAD | MD_TEX)

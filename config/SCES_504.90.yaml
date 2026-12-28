@@ -13,8 +13,9 @@ options:
   create_c_files: False
   build_path: build
   symbol_addrs_path: config/symbol_addrs.txt
-  undefined_funcs_auto_path: config/undefined_funcs_auto.txt
-  undefined_syms_auto_path: config/undefined_syms_auto.txt
+  # The linker uses the named versions in config/. Keep splat's raw output separate.
+  undefined_funcs_auto_path: build/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/undefined_syms_auto.txt
   find_file_boundaries: True
   use_legacy_include_asm: False
   asm_function_macro: glabel
@@ -30,6 +31,8 @@ segments:
     bss_size: 0x2187e8
     subsegments:
       - [0x1000, asm, text]
+      - [0x10c8, c, game/main/sg_1000C8]
+      - [0x1108, c, game/chr/chr_model]
       - [0x18d8, c, game/chr/chr]
       - [0x4c28, c, game/chr/chr_103C28]
       - [0x51c8, c, game/main/sg_1041C8]
@@ -162,6 +165,7 @@ segments:
       - [0x79648, c, game/yi/yi_178648]
       - [0x797e8, c, game/yi/yi_1787E8]
       - [0x7b1b8, c, game/yi/yi_17A1B8]
+      - [0x7b600, c, game/yi/yi_17A600]
       - [0x7b9c0, c, game/yi/yi_17A9C0]
       - [0x7eb20, c, game/yi/yiMemory]
       - [0x7ec98, c, game/yi/yiimage_17DC98]

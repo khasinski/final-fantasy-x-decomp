@@ -8,6 +8,13 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceLightSeparator[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void AtelDebugPrintLightColor(const char *s, float *v) {
 }
 
@@ -29,6 +36,7 @@ void Atel_SaveLights(void) {
     AtelDebugPrintLightDir(g_AtelSavedLightDir1Label, g_AtelSavedLightDir1);
     Sg_LightGetDir(2, g_AtelSavedLightDir2);
     AtelDebugPrintLightDir(g_AtelSavedLightDir2Label, g_AtelSavedLightDir2);
+    ATEL_TRACE(g_AtelTraceLightSeparator);
 }
 
 void Atel_RestoreLights(void) {
@@ -46,6 +54,7 @@ void Atel_RestoreLights(void) {
     AtelDebugPrintLightDir(g_AtelSavedLightDir1Label, g_AtelSavedLightDir1);
     Sg_LightSetDir(2, g_AtelSavedLightDir2);
     AtelDebugPrintLightDir(g_AtelSavedLightDir2Label, g_AtelSavedLightDir2);
+    ATEL_TRACE(g_AtelTraceLightSeparator);
 }
 
 int AtelGetMaxLoveParamIndex(void) {

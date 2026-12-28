@@ -9,6 +9,20 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_fx_slot.h"
 #include "ffx/movie_work.h"
+#ifdef FFX_TARGET_SEP28
+extern char g_AtelAcrossRequest[], g_AtelForcePosFmt[], g_AtelForcePosX[], g_AtelForcePosY[], g_AtelForcePosZ[];
+extern char g_AtelMoveWarningFmt[], g_AtelExecSpaceFmt[], g_AtelExecCharFmt[], g_AtelExecPcFmt[];
+extern char g_AtelSystemCommandFmt[], g_AtelBadOpcodeFmt[];
+
+#define ATEL_TRACE_CROSS() { \
+    if (g_AtelCurCtrlWork->flags.w & 0x100000) { \
+        printf(g_AtelAcrossRequest); \
+    } \
+}
+#else
+#define ATEL_TRACE_CROSS() ((void)0)
+#endif
+
 int Math_FacingWithin(float a, float b, float c, float d, float e, float f);
 void Ch_SetVelY(Chr *chr, float v);
 
@@ -1252,6 +1266,7 @@ void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *en
                         a->flags34.w &= ~0x60000;
                     }
                     AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 4);
+                    ATEL_TRACE_CROSS();
                 } else {
                     if (res > 0) {
                         entry->side = ATEL_CROSSING_POSITIVE;
@@ -1259,6 +1274,7 @@ void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *en
                         entry->side = ATEL_CROSSING_NONPOSITIVE;
                     }
                     AtelEventSystemRequestQueueEntry(0xFFFF, a->id, 4, entry->signalEntry);
+                    ATEL_TRACE_CROSS();
                 }
             }
         }
@@ -1325,6 +1341,7 @@ void Atel_CheckLineTouch(Actor *a, ActorBind *op, Actor *target) {
                 }
                 crossed = 1;
                 AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 4);
+                ATEL_TRACE_CROSS();
             } else {
                 crossed = 0;
             }
@@ -1797,6 +1814,12 @@ void Atel_WorkerPlaceChr(Actor *a, ActorBind *op)
 
         Ch_SetPos3_thunk(a->character, pos->x, pos->y - 0.1f, pos->z);
         EE_PROTO(s32 (*)(void *), Ch_ClothReset)(a->character);
+#ifdef FFX_TARGET_SEP28
+        printf(g_AtelForcePosFmt, a->id);
+        printf(g_AtelForcePosX, pos->x);
+        printf(g_AtelForcePosY, pos->y - 0.1f);
+        printf(g_AtelForcePosZ, pos->z);
+#endif
         a->flags38.raw &= ~1;
     }
     Atel_SyncWorkerPos(a, op);
@@ -1843,6 +1866,11 @@ void Atel_WorkerFrame(Actor *a, ActorBind *op)
             AtelApplyChrRot(a, op);
             Atel_ApplyPolarMove(a, op);
         } else {
+#ifdef FFX_TARGET_SEP28
+            if (op->movement->flags) {
+                printf(g_AtelMoveWarningFmt, a->id);
+            }
+#endif
             Atel_SyncChrDir(a);
             Atel_SyncChrRot(a);
         }
@@ -1991,6 +2019,18 @@ int AtelGetEntryPoint(Actor *a, int n);
 int AtelGetPartyWorker(int id);
 int Script_Op7a(Actor *a, int id, int signalEntry);
 
+#ifdef FFX_TARGET_SEP28
+/* DEBT(TYPE): preserve the preview's distinct calls for array and table opcodes. */
+#define ATEL_STORE_FLOAT_ELEM EE_PROTO(int (*)(Actor *, int, int, int, float), AtelSetValueFloat)
+#define ATEL_PUSH_TABLE_INT EE_PROTO(int (*)(Actor *, ScriptCtx *, sptr), AtelPushStackInteger)
+/* DEBT(REG): keep the constant pool offset in v1 across the indexed load. */
+#define ATEL_CONST_OFFSET(name) register int name EE_ONLY(__asm__("$3"))
+#else
+#define ATEL_STORE_FLOAT_ELEM AtelSetValueFloat
+#define ATEL_PUSH_TABLE_INT AtelPushStackInteger
+#define ATEL_CONST_OFFSET(name) int name
+#endif
+
 int Script_Run(Actor *a, int mode, int cbFlag)
 {
     ActorBind *bind;
@@ -2071,10 +2111,21 @@ check_wait:
     }
 
     a->flags34.w = (a->flags34.w & ~0x1C00) | 0x400;
-    for (steps = 0;;) {
+#ifdef FFX_TARGET_SEP28
+    steps = 0;
+next_step:
+#else
+    for (steps = 0;;)
+#endif
+    {
         if (++steps > 0x10000) {
             running = 0;
             a->flags34.w = (a->flags34.w & ~0x1C00) | 0x1400;
+#ifdef FFX_TARGET_SEP28
+            printf(g_AtelExecSpaceFmt, g_AtelCurCtrlWork->controllerId);
+            printf(g_AtelExecCharFmt, a->id);
+            printf(g_AtelExecPcFmt, AtelGetBindPCOffset(a, bind));
+#endif
             AtelReportError(a, 6);
         }
         if (mode == 1) {
@@ -2082,11 +2133,19 @@ check_wait:
                 if (AtelGetStackCount(ctx)) {
                     flag10 = 0;
                 }
+#ifdef FFX_TARGET_SEP28
+                goto done;
+#else
                 break;
+#endif
             }
         } else {
             if (!running && !AtelGetStackCount(ctx)) {
+#ifdef FFX_TARGET_SEP28
+                goto done;
+#else
                 break;
+#endif
             }
         }
 
@@ -2376,6 +2435,11 @@ check_wait:
         AtelPushStackFloat(a, ctx, -xf);
         break;
     }
+#ifdef FFX_TARGET_SEP28
+    case 0x76:
+        printf(g_AtelSystemCommandFmt, arg);
+        break;
+#endif
     case 0x22:
         Script_PushVarElem(a, ctx, arg);
         break;
@@ -2394,7 +2458,7 @@ check_wait:
         } else {
             float f = AtelPopStackFloat(a, ctx);
             int idx = AtelPopStackInteger(a, ctx);
-            AtelSetValueFloat(a, arg, idx, 0, f);
+            ATEL_STORE_FLOAT_ELEM(a, arg, idx, 0, f);
         }
         break;
     }
@@ -2410,7 +2474,7 @@ check_wait:
         } else {
             float f = AtelPopStackFloat(a, ctx);
             int idx = AtelPopStackInteger(a, ctx);
-            AtelSetValueFloat(a, arg, idx, 1, f);
+            ATEL_STORE_FLOAT_ELEM(a, arg, idx, 1, f);
         }
         break;
     }
@@ -2485,7 +2549,7 @@ check_wait:
         a->floatRegs[op - 0x5D] = AtelPopStackFloat(a, ctx);
         break;
     case 0x75:
-        AtelPushStackInteger(a, ctx, g_ScriptOp75ConstTable[arg]);
+        ATEL_PUSH_TABLE_INT(a, ctx, g_ScriptOp75ConstTable[arg]);
         break;
     case 0x28:
         AtelPushStackInteger(a, ctx, bind->intRegs[0]);
@@ -2503,13 +2567,19 @@ check_wait:
         AtelPushStackInteger(a, ctx, AtelFetchStackInteger(a, ctx));
         break;
     case 0x2D:
-        AtelPushStackInteger(a, ctx, ((int *)((u8 *)a->blob + a->hdr->intConstantsOffset))[arg]);
+        {
+            ATEL_CONST_OFFSET(offset) = a->hdr->intConstantsOffset;
+            AtelPushStackInteger(a, ctx, ((int *)((u8 *)a->blob + offset))[arg]);
+        }
         break;
     case 0x2E:
         AtelPushStackInteger(a, ctx, (s16)arg);
         break;
     case 0x2F:
-        AtelPushStackFloat(a, ctx, ((float *)((u8 *)a->blob + a->hdr->floatConstantsOffset))[arg]);
+        {
+            ATEL_CONST_OFFSET(offset) = a->hdr->floatConstantsOffset;
+            AtelPushStackFloat(a, ctx, ((float *)((u8 *)a->blob + offset))[arg]);
+        }
         break;
     case 0x55:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
@@ -2770,9 +2840,14 @@ check_wait:
     case 0x00:
     case 0x1D:
     case 0x1E:
+#ifndef FFX_TARGET_SEP28
     case 0x76:
+#endif
         break;
     default:
+#ifdef FFX_TARGET_SEP28
+        printf(g_AtelBadOpcodeFmt, AtelGetBindPCOffset(a, bind), op);
+#endif
         AtelReportError(a, 7);
         advance = 0;
         break;
@@ -2789,6 +2864,9 @@ check_wait:
             running = 0;
             ret &= 0xC000;
         }
+#ifdef FFX_TARGET_SEP28
+        goto next_step; /* DEBT(GOTO): keep the preview's execution limit check at the top. */
+#endif
     }
 
 done:

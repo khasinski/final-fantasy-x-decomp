@@ -122,7 +122,11 @@ s32 func_00F714(void *file, u8 *buf, s32 offset, s32 size) {
                 D_122570 = 0;
                 break;
             }
+#if IOP_SOUND_VERSION == 0x136
+        } while (fd < 0);
+#else
         } while (fd < 0 && fd != -2 && fd != -5);
+#endif
     }
 
     D_05A144 = 0;

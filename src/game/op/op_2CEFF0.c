@@ -4,6 +4,7 @@
  * it overlaps in GS memory. op_2B1720.c sends both. Other functions upload TIM2 pictures, read GS memory back, draw a
  * texture into another place of GS memory, and describe the frame buffer as a texture. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/gs_regs.h"
 #include "ffx/gs_psm.h"
 #include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG, SCE_GS_SET_* */
@@ -249,7 +250,7 @@ void op_oef2_texture_load(Oef2Texture *tex, int flushTextures)
         /* debug register dump to the scratchpad (one instruction per macro) */
         u32 *dump = (u32 *)0x70003F00;
         MIPS_DUMP_GPRS(dump);
-        DebugPrintf(g_OpOef2TextureLoadErrMsg);
+        OpDebugPrintf(g_OpOef2TextureLoadErrMsg);
         op_dump_words_32(&g_OpOef2TexClutOvlSet, g_OpTexcuevDumpLabel);
         op_dump_words_256(g_OpOef2TexClutOvlSet.masks, g_OpTexcuevDumpLabel10);
         op_dump_words_64(g_OpOef2TexClutOvlSet.kinds, g_OpTexcuevDumpLabel110);
@@ -307,7 +308,7 @@ extern char g_OpOef2ClutLoadErrMsg[];
 void op_oef2_clut_load(Oef2Clut *clut, int flushTextures)
 {
     if (clut->data == 0) {
-        DebugPrintf(g_OpOef2ClutLoadErrMsg);
+        OpDebugPrintf(g_OpOef2ClutLoadErrMsg);
         func_002EA328(1);
     }
     op_clut_dma_upload(DISC_PTR(u8, clut->data), clut->paletteCount, clut->address, flushTextures);
@@ -690,12 +691,27 @@ int op_oef2_tex_cue(Oef2Texture *tex, int mask)
     return 0;
 }
 
+#ifdef FFX_TARGET_INTL
+/* Palette requests survive draining the upload queue until their owner clears them. */
+typedef struct Oef2ClutHistory {
+    Oef2Clut *palettes[OEF2_QUEUE_CAPACITY];
+    u32 masks[OEF2_QUEUE_CAPACITY];
+    volatile u16 count;
+} Oef2ClutHistory;
+
+extern Oef2ClutHistory g_OpOef2ClutHistory;
+#endif
+
 /* The same for palettes. */
 int op_oef2_clut_cue(Oef2Clut *clut, int mask)
 {
     Oef2UploadQueue *queue;
     u16 count;
     int slot;
+#ifdef FFX_TARGET_INTL
+    Oef2ClutHistory *history;
+    int index;
+#endif
 
     if (clut == 0) {
         return -1;
@@ -713,11 +729,24 @@ int op_oef2_clut_cue(Oef2Clut *clut, int mask)
         if (count >= OEF2_QUEUE_CAPACITY) {
             return -1;
         }
+#ifdef FFX_TARGET_INTL
+        history = &g_OpOef2ClutHistory;
+#else
         queue->count = count + 1;
+#endif
         slot = (queue->head + count) & (OEF2_QUEUE_CAPACITY - 1);
+#ifdef FFX_TARGET_INTL
+        index = history->count & (OEF2_QUEUE_CAPACITY - 1);
+#endif
         queue->textures[slot] = 0;
         queue->palettes[slot] = clut;
         queue->masks[slot] = mask;
+#ifdef FFX_TARGET_INTL
+        queue->count = count + 1;
+        history->palettes[index] = clut;
+        history->masks[index] = mask;
+        history->count++;
+#endif
     }
     return 0;
 }
@@ -729,7 +758,12 @@ int op_oef2_tex_clut_cue_multi(Oef2Hdr *resource, u16 start, u16 end, int mask)
     u16 clutEnd;
     int i;
 
+#ifdef FFX_TARGET_JP
+    /* Both counts occupy the same word in the OEF2 header. */
+    if (*(u32 *)&resource->cnt[OEF2_TABLE_TEXTURES] == 0) {
+#else
     if (resource->cnt[OEF2_TABLE_TEXTURES] == 0 && resource->cnt[OEF2_TABLE_CLUTS] == 0) {
+#endif
         return 0;
     }
     textureEnd = end + 1;
@@ -869,6 +903,20 @@ void op_oef2_tex_clut_ovl_clear(u32 mask)
         }
     }
     slots->limit = last + 1;
+#ifdef FFX_TARGET_INTL
+    {
+        Oef2ClutHistory *history = &g_OpOef2ClutHistory;
+        Oef2Clut **palette = history->palettes;
+        u32 *owner = history->masks;
+
+        for (i = 0; i < OEF2_QUEUE_CAPACITY; i++) {
+            if (owner[i] & mask) {
+                palette[i] = 0;
+                owner[i] = 0;
+            }
+        }
+    }
+#endif
 }
 
 extern u8 g_OpFrameTexFullSize;
@@ -1002,3 +1050,11 @@ void op_gs1_transfer_flush(void)
     op_gs1_transfer();
     op_oef2_tex_clut_cue_trans(0xFFFF);
 }
+
+#ifdef FFX_TARGET_INTL
+struct YiRenderWork;
+
+void op_map_mode16(struct YiRenderWork *ctx)
+{
+}
+#endif

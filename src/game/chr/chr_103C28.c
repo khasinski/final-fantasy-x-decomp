@@ -3,6 +3,7 @@
  * to powers of two, converts the 15-bit colors to 32 bits in GS palette order, assigns the next free place in video
  * memory and builds the two load packets; a second function sends image and palette. No C code in the game calls
  * these functions. */
+#include "ffx/source_lines.h"
 #include "common.h"
 #include "ffx/gs_psm.h"
 #include "ffx/gs_image.h"
@@ -40,6 +41,11 @@ ChrTimView *Ch_TimGetView(ChrTimView *out)
 
     block += sizeof(*hdr);
     if (hdr->magic != 0x10) {
+#ifdef FFX_TARGET_OPM
+        extern char g_ChrReadTimError[];
+        void DebugPrintf(char *fmt, ...);
+        DebugPrintf(g_ChrReadTimError);
+#endif
         func_002EA328(-1);
     }
     out->flags = hdr->flags;
@@ -127,7 +133,7 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
     } else {
         tex->stride = tex->tex_w;
     }
-    dst = user_malloc(tex->stride * tex->src_h, 6, g_ChrTexEmptyName, 0x9C);
+    dst = user_malloc(tex->stride * tex->src_h, 6, g_ChrTexEmptyName, 0x9C + CHR_TIM_LINE);
     tex->img_buf = dst;
     src = rp.pixels;
     if (tex->bpp == 4) {
@@ -152,12 +158,12 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
         tex->clut_h = 2;
         clut_cnt = 16;
         g_ChrTexCbp += 1;
-        tex->clut_buf = user_malloc(0x80, 6, g_ChrTexEmptyName, 0xC3);
+        tex->clut_buf = user_malloc(0x80, 6, g_ChrTexEmptyName, 0xC3 + CHR_TIM_LINE);
     } else {
         tex->clut_h = 16;
         clut_cnt = 256;
         g_ChrTexCbp += 4;
-        tex->clut_buf = user_malloc(0x400, 6, g_ChrTexEmptyName, 0xC8);
+        tex->clut_buf = user_malloc(0x400, 6, g_ChrTexEmptyName, 0xC8 + CHR_TIM_LINE);
     }
     cdst = tex->clut_buf;
     csrc = rp.colors;

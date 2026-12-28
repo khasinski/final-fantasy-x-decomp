@@ -10,7 +10,9 @@ typedef struct {
     u32 f00;
     u8 pad04[0x126 - 0x04];
     s16 f126;
+#if IOP_SOUND_VERSION != 0x136
     u8 pad128[0x12A - 0x128];
+#endif
     s16 f12A;
     u8 pad12C[0x130 - 0x12C];
     s8 f130;

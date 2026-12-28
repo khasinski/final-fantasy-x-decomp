@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_log.h"
 
 typedef struct SeHeader {
     u8 pad00[0x0A];
@@ -22,7 +23,7 @@ typedef struct Track {
     s32 vol_cnt;        /* 0x054 */
     u8 pad058[0x88];
     s32 se_id;          /* 0x0E0 */
-    u8 pad0E4[0x53];
+    u8 pad0E4[IOP_TRACK_TAIL(0x53)];
     u8 voice_idx;       /* 0x137 */
     u8 pad138[0x04];
 } Track; /* size 0x13C = 316 */
@@ -56,7 +57,7 @@ s32 func_0079A0(s32 a0, s32 a1, s32 a2, s32 a3) {
             return a1;
         }
     }
-    imp_sysmem_14(D_0160CC, D_0160A8, D_0160BC, a1, D_0160C4);
+    IOP_LOG(D_0160CC, D_0160A8, D_0160BC, a1, D_0160C4);
     func_00F0D4(16);
     return -1;
 }
@@ -77,7 +78,7 @@ s32 func_007A84(s32 a0, s32 a1, s32 a2, s32 a3) {
         func_0075FC(p->data + 16, a0, a1, a2, a3);
         return a1;
     }
-    imp_sysmem_14(D_0160F4, D_0160A8, D_0160BC, a1 & 0x7FFFFFFF, D_0160C4);
+    IOP_LOG(D_0160F4, D_0160A8, D_0160BC, a1 & 0x7FFFFFFF, D_0160C4);
     func_00F0D4(16);
     return -1;
 }

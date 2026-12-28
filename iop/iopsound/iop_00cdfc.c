@@ -17,6 +17,15 @@ typedef struct {
     u8 pad6A[0x70 - 0x6A];
 } StreamCh;
 
+#if IOP_SOUND_VERSION == 0x136
+void func_00CDFC(StreamCh *s, s32 voice, s32 mode, s32 addr, s32 loop_addr) {
+    s32 vol, volL, volR, tmp;
+
+    volR = 0;
+    if (s->f28 < 2) {
+        loop_addr = 0x5030;
+    }
+#else
 void func_00CDFC(StreamCh *s, s32 voice, s32 mode, s32 addr) {
     s32 vol, volL, volR, loop_addr, tmp;
 
@@ -25,6 +34,7 @@ void func_00CDFC(StreamCh *s, s32 voice, s32 mode, s32 addr) {
     if (s->f28 >= 2) {
         loop_addr = addr;
     }
+#endif
 
     vol = 128;
     if (s->f14 != 0) {

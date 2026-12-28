@@ -197,7 +197,11 @@ void TODrawAMES_EVJIMAKU(int window, u8 *text)
 void TODrawAMES_CENTERMES(int window, u8 *text)
 {
     TOInitMessageWindow(window);
+#ifdef FFX_MSG_LEGACY
+    TOSetMessageWindowType(window, 1, 0x2002);
+#else
     TOSetMessageWindowType(window, 1, 0x2402);
+#endif
     TOSetMessageAuto(window, text, text);
     TOSetMessageWindowPosition(window, 4, 0x100, 0xE0);
     TOSetMessageWindowPriority(window, 4);

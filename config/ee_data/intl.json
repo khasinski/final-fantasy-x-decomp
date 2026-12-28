@@ -1,0 +1,56 @@
+{
+  "regions": {
+    ".data": [
+      ["g_ChrFlag2Ids", "0x300500"],
+      ["g_OpFilterTileX", null],
+      ["g_OpuMdEtcVnIndexDone", "0x373684"],
+      ["0x37552c", null],
+      ["g_OpuVEnBoneAxisOrderTable", "0x373688"],
+      ["g_OpusCallbacks", "0x3737a0"],
+      ["g_OpPartHeapBuf", null],
+      ["g_OpTexSizeTable", "0x3f3900"],
+      ["g_OpMdStripEndPacket", null],
+      ["0x4f6260", "0x4f4440"],
+      ["0x4f6430", null],
+      ["eff_sin_t", "0x4f4610"],
+      ["g_OpuDebugCamPos", "0x54b780"],
+      ["g_OpDeferredQueue", null],
+      ["owu_chr_status", "0x54b7e0"],
+      ["g_OpuCurrentScriptSub", "0x551f00"]
+    ],
+    ".rodata": [
+      ["g_ChrEmptyString", "0x568f00"]
+    ],
+    ".lit4": [
+      ["0x57e500", "0x57c680"]
+    ]
+  },
+  "bss": [
+    ["0x57cbbc", "0x57cbc0", "0x57ea3c"],
+    ["0x69c000", "0x69c944", "0x69de00"],
+    ["0x6a3970", "0x6a3a74", "g_pppCameraMatrix"],
+    ["0x7953e8", "0x7953ec", "g_EeBssEnd"]
+  ],
+  "settings": {
+    "g_TkLang": 0,
+    "g_FFXVideoMode": 0,
+    "g_TkTGSFlag": 0,
+    "g_FFXAsiaMode": 2
+  },
+  "save_product": "BKSLPM-67513",
+  "draw_handlers": {
+    "19": "opp_md_point4_overlay"
+  },
+  "strip_end_packet": "g_OpMdStripEndPacket",
+  "timestamps": {
+    "g_SaBuildStamp": "Feb 26 2002  12:17:45",
+    "g_MsVectorBuildDateString": "Mar  7 2002  21:01:12",
+    "g_MsNativeBuildDateString": "Mar  7 2002  21:21:25",
+    "g_TOMesTextBuildDateString": "Mar  7 2002  21:21:38",
+    "g_TOMessageBuildDateString": "Mar  7 2002  21:21:40",
+    "g_TOWinBuildDateString": "Mar  7 2002  21:21:46",
+    "g_TOMeswinBuildDateString": "Mar  7 2002  21:21:52",
+    "g_TkMenuBuildDateStringA": "Mar  7 2002  21:20:49",
+    "g_TkMenuBuildDateStringB": "Mar  7 2002  21:20:54"
+  }
+}

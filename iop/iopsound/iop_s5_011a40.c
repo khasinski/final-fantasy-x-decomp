@@ -179,21 +179,35 @@ s32 func_011CA4(void) {
 
 s32 func_011CCC(s32 *arg) {
     s32 oldstat;
+#if IOP_SOUND_VERSION <= 0x20d
+
+    imp_intrman_17(&oldstat);
+#else
     s32 res;
 
     res = imp_intrman_17(&oldstat);
+#endif
     func_00BC2C(arg[0], 0);
+#if IOP_SOUND_VERSION <= 0x20d
+    imp_intrman_18(oldstat);
+#else
     if (res == 0) {
         imp_intrman_18(oldstat);
     }
+#endif
     return 0;
 }
 
 s32 func_011D1C(u32 *arg) {
     s32 oldstat;
+#if IOP_SOUND_VERSION <= 0x20d
+
+    imp_intrman_17(&oldstat);
+#else
     s32 res;
 
     res = imp_intrman_17(&oldstat);
+#endif
     if (arg >= D_018FA8 + 0x2100 / 4) {
         arg = D_018FA8;
     }
@@ -206,9 +220,13 @@ s32 func_011D1C(u32 *arg) {
     D_122410[6] = arg[6] | 0x80000000;
     D_122410[7] = arg[7] | 0x80000000;
     func_00BC2C(0, 1);
+#if IOP_SOUND_VERSION <= 0x20d
+    imp_intrman_18(oldstat);
+#else
     if (res == 0) {
         imp_intrman_18(oldstat);
     }
+#endif
     return 0;
 }
 

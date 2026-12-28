@@ -42,6 +42,28 @@ class ProgressScopeTests(unittest.TestCase):
             self.assertIsNone(r['other_scopes']['IOP']['coverage_percent'])
             self.assertFalse(r['rom_verified'])
 
+    def test_host_fallback_does_not_count_as_compiled_ee_code(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.fixture(root)
+            (root / "config/handwritten.txt").write_text("func_00101000 convention\n")
+            (root / "src/sample.c").write_text(
+                '#ifdef __R5900__\nINCLUDE_HASM("sample", func_00101000);\n#else\n'
+                'void func_00101000(void) {}\n#endif\nvoid func_00102000(void) {}\n')
+            metrics = self.run_status(root)["resident_elf"]
+            self.assertEqual(metrics["policy_assembly_bytes"], 100)
+            self.assertEqual(metrics["c_function_bytes"], 300)
+
+    def test_release_signatures_with_a_shared_body(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.fixture(root)
+            (root / "src/sample.c").write_text(
+                "#ifdef FFX_TARGET_JP\nvoid earlier(void)\n#else\n"
+                "void func_00101000(int value)\n#endif\n{\n}\n"
+                "void func_00102000(void);\n")
+            self.assertEqual(self.run_status(root)["resident_elf"]["c_functions"], 1)
+
     def test_nested_function_has_its_own_catalogue_entry(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

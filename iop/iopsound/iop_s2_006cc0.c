@@ -41,7 +41,7 @@ typedef struct Track {
     s32 unkF0;          /* 0x0F0 */
     u8 pad0F4[0x04];
     s32 unkF8;          /* 0x0F8 */
-    u8 pad0FC[0x3B];
+    u8 pad0FC[IOP_TRACK_TAIL(0x3B)];
     u8 voice_idx;       /* 0x137 */
     u8 prio;            /* 0x138 */
     u8 group;           /* 0x139 */

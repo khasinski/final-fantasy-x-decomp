@@ -3,6 +3,7 @@
  * place in the character pool and shares the model data of its id, held in a table of 40 blocks loaded through the
  * cache. When something was freed, the memory move at the end of the main loop pass closes the gaps in the heap. The
  * file also sets up character drawing at boot and resets it when an event is loaded or removed. */
+#include "ffx/source_lines.h"
 #include "common.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
@@ -13,11 +14,52 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
 
+#ifdef FFX_TARGET_OPM
+extern char g_ChrRemapHit[], g_ChrPacketSource[];
+extern char g_ChrAngleExpr[], g_ChrCommonSource[], g_ChrAngleFmt[];
+extern char g_ChrVersionExpr[], g_ChrBlockExpr[], g_ChrBlocksFull[], g_ChrAllocBlockFmt[], g_ChrEffectSizeFmt[];
+extern char g_ChrVersionError[], g_ChrVersionFmt[], g_ChrMissingFmt[];
+extern char g_ChrDisposeDataFmt[], g_ChrDisposeFail[], g_ChrInUseFmt[];
+extern char g_ChrHandleExpr[], g_ChrPoolFull[], g_ChrAllocTagFmt[], g_ChrAllocFmt[];
+extern char g_ChrViewerM136[], g_ChrViewerM137[], g_ChrViewerM140[];
+extern char g_ChrHandleInvalid[], g_ChrModelsExpr[], g_ChrDisposeFmt[];
+extern char g_ChrMoveFmt[], g_ChrMoveEventFmt[], g_ChrMoveLightFmt[], g_ChrSizeFmt[];
+extern char g_ChrHistoryTitle[], g_ChrHistoryFmt[];
+extern char g_ChrJumpDispose[], g_ChrJumpDisposeDone[], g_ChrJumpInitFmt[], g_ChrJumpInitDone[];
+extern int g_ChrDisposeCaller;
+void Ch_FunctionHistoryPush(s32 *a0);
+void DebugPrintfEuc(char *fmt, ...);
+char *Sg_GetFuncName(uptr a);
+void Sg_AssertMsg(int flag, const char *expr, const char *file, int line, char *fmt, int pc, ...);
+#define CHR_ASSERT(cond, expr, line, msg) if (!(cond)) { \
+        int ra; \
+        MIPS_STORE_RA_T7(&ra); \
+        Sg_AssertMsg(1, expr, g_ChrPacketSource, line, msg, ra); \
+}
+#define checkChrVersion(r) if ((r)->version < 0x1621) { \
+        yiAssert(1, g_ChrVersionError, g_ChrVersionFmt, (r)->identity.text.section, (r)->identity.text.name, (r)->version); \
+}
+#define CHR_ALLOC_FILE g_ChrPacketSource
+#else
+#define CHR_ALLOC_FILE g_ChrEmptyString
+#define checkChrVersion(r) ((void)0)
+#endif
+
+#ifdef FFX_TARGET_OPM
+#define CHR_VALIDATE_ANGLE(angle) if (!((angle) < 62.83184f && (angle) > -62.83184f)) { \
+    int ra; \
+    MIPS_STORE_RA_T7(&ra); \
+    Sg_AssertMsg(2, g_ChrAngleExpr, g_ChrCommonSource, 119, g_ChrAngleFmt, ra, angle); \
+} else
+#else
+#define CHR_VALIDATE_ANGLE(angle)
+#endif
+
 extern char g_ChrFmtElem[];
 extern char g_ChrFmtFcv[];
 extern char g_ChrFmtMdl[];
 extern char g_ChrFmtCollision[];
-void SG_InitBoneIdentity(void *);
+void SG_InitBoneIdentity(ChrSlot *slot);
 void *SgRealloc(void *a, s32 b);
 
 void SG_InitBones(Chr *chr)
@@ -26,26 +68,26 @@ void SG_InitBones(Chr *chr)
     ChrHdr *hdr = chr->hdr;
     s32 i;
 
-    chr->slots = user_malloc(hdr->boneCount * sizeof(ChrSlot), 6, g_ChrEmptyString, 0xE1);
+    chr->slots = user_malloc(hdr->boneCount * sizeof(ChrSlot), 6, CHR_ALLOC_FILE, 0xE1 + CHR_INIT_LINE);
     sprintf(buf, g_ChrFmtElem, chr->name);
     Sg_MemSetStr(chr->slots, buf, -1);
     Sg_MemSetType(chr->slots, 1);
     CALL_bzero_INT(chr->slots, hdr->boneCount * sizeof(ChrSlot));
 
-    chr->channels = user_malloc(hdr->boneCount * 9 * sizeof(ChrFcurve), 6, g_ChrEmptyString, 0xE7);
+    chr->channels = user_malloc(hdr->boneCount * 9 * sizeof(ChrFcurve), 6, CHR_ALLOC_FILE, 0xE7 + CHR_INIT_LINE);
     sprintf(buf, g_ChrFmtFcv, chr->name);
     Sg_MemSetStr(chr->channels, buf, -1);
     Sg_MemSetType(chr->channels, 1);
     bzero((u8 *)chr->channels, hdr->boneCount * 9 * sizeof(ChrFcurve));
 
-    chr->ents = user_malloc(hdr->modelCount * sizeof(ChrEnt), 6, g_ChrEmptyString, 0xED);
+    chr->ents = user_malloc(hdr->modelCount * sizeof(ChrEnt), 6, CHR_ALLOC_FILE, 0xED + CHR_INIT_LINE);
     sprintf(buf, g_ChrFmtMdl, chr->name);
     Sg_MemSetStr(chr->ents, buf, -1);
     Sg_MemSetType(chr->ents, 1);
     CALL_bzero_INT(chr->ents, hdr->modelCount * sizeof(ChrEnt));
 
     if (hdr->collisionCount != 0) {
-        chr->collisionWork = user_malloc(hdr->collisionCount * 0x60, 6, g_ChrEmptyString, 0xF4);
+        chr->collisionWork = user_malloc(hdr->collisionCount * 0x60, 6, CHR_ALLOC_FILE, 0xF4 + CHR_INIT_LINE);
         sprintf(buf, g_ChrFmtCollision, chr->name);
         Sg_MemSetStr(chr->collisionWork, buf, -1);
         Sg_MemSetType(chr->collisionWork, 1);
@@ -71,29 +113,35 @@ void SG_InitBones(Chr *chr)
         }
 
         rx = ((float)bi->rotX / 100.0f) * 3.141592f / 180.0f;
-        while (rx > 3.141592f) {
-            rx -= 6.283184f;
-        }
-        while (rx < -3.141592f) {
-            rx += 6.283184f;
+        CHR_VALIDATE_ANGLE(rx) {
+            while (rx > 3.141592f) {
+                rx -= 6.283184f;
+            }
+            while (rx < -3.141592f) {
+                rx += 6.283184f;
+            }
         }
         b->rotation[0] = rx;
 
         ry = ((float)bi->rotY / 100.0f) * 3.141592f / 180.0f;
-        while (ry > 3.141592f) {
-            ry -= 6.283184f;
-        }
-        while (ry < -3.141592f) {
-            ry += 6.283184f;
+        CHR_VALIDATE_ANGLE(ry) {
+            while (ry > 3.141592f) {
+                ry -= 6.283184f;
+            }
+            while (ry < -3.141592f) {
+                ry += 6.283184f;
+            }
         }
         b->rotation[1] = ry;
 
         rz = ((float)bi->rotZ / 100.0f) * 3.141592f / 180.0f;
-        while (rz > 3.141592f) {
-            rz -= 6.283184f;
-        }
-        while (rz < -3.141592f) {
-            rz += 6.283184f;
+        CHR_VALIDATE_ANGLE(rz) {
+            while (rz > 3.141592f) {
+                rz -= 6.283184f;
+            }
+            while (rz < -3.141592f) {
+                rz += 6.283184f;
+            }
         }
         b->rotation[2] = rz;
 
@@ -113,7 +161,7 @@ void SG_InitBones(Chr *chr)
         p->data = res = Ch_ModelGetData(i, hdr->models, hdr->version);
         p->alpha = 1.0f;
         flag = FLAGS_BIT(chr, 21);
-        if (res->h18 != 0) {
+        if (res->groupCount != 0) {
             flag |= 1;
         }
         FLAGS_SET(chr, 21, flag);
@@ -242,8 +290,11 @@ void Ch_CbArcMapping(ChrParam *r, ParamTbl *arc_in)
     if (arc->count >= 10) {
         CbParamData *pa = DISC_PTR(CbParamData, arc->p58);
 
-        r->dataScale = pa->dataScale;
         r->version = pa->version;
+#ifdef FFX_TARGET_OPM
+        CHR_ASSERT(pa->version >= 0x1621, g_ChrVersionExpr, 362, 0);
+#endif
+        r->dataScale = pa->dataScale;
         r->invDataScale = 1000.0f / r->dataScale;
         r->fixHeight = pa->fixHeight;
         r->camHeight = pa->camHeight;
@@ -285,6 +336,10 @@ ChrParam *Ch_BlkAllocate(s32 id, ParamTbl *arc)
             break;
         }
     }
+#ifdef FFX_TARGET_OPM
+    CHR_ASSERT(i != 40, g_ChrBlockExpr, 406, g_ChrBlocksFull);
+    DebugPrintf(g_ChrAllocBlockFmt, id);
+#endif
     CALL_bzero_INT((u8 *)r, sizeof(ChrParam));
     r->id = id;
     r->identity.flagsWord |= 1;
@@ -293,7 +348,10 @@ ChrParam *Ch_BlkAllocate(s32 id, ParamTbl *arc)
         s32 size = Sg_MemGetSize((u8 *)arc) - (r->effectSource - (u8 *)arc);
 
         r->effectSize = size;
-        r->residentEffect = user_malloc(size, 6, g_ChrEmptyString, 0x19E);
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_ChrEffectSizeFmt, ch_create_chrname(id), r->effectSize);
+#endif
+        r->residentEffect = user_malloc(r->effectSize, 6, CHR_ALLOC_FILE, 0x19E + CHR_INIT_LINE);
         sprintf(g_SgStringWorkBuf, g_ChrFmtEffectData, ch_create_chrname(id));
         Sg_MemSetStr(r->residentEffect, g_SgStringWorkBuf, -1);
         Sg_MemSetType(r->residentEffect, 5);
@@ -313,6 +371,9 @@ ChrParam *Ch_BlkNew(s32 id, ChrHdr *hdr, ChrParamSub *tex)
             break;
         }
     }
+#ifdef FFX_TARGET_OPM
+    CHR_ASSERT(i != 40, g_ChrBlockExpr, 436, g_ChrBlocksFull);
+#endif
     CALL_bzero_INT((u8 *)r, sizeof(ChrParam));
     r->id = id;
     r->hdr = hdr;
@@ -441,6 +502,9 @@ typedef struct {
 } ChrDbEnt;
 
 extern char g_ChrPathFmtProt[];
+#ifdef FFX_MSG_EARLY
+extern char *g_ChrViewerRoot;
+#endif
 extern char g_ChrViewerName[];
 extern char g_ChrFmtMdlChrFile[];
 extern char g_ChrFmtTexFile[];
@@ -478,7 +542,11 @@ ChrParam *Ch_BlkGetHandle(s32 id)
         num = id & 0xFFF;
         name = g_ChrNameTable[num * CHR_NAME_STRIDE + CHR_NAME];
         section = g_ChrNameTable[num * CHR_NAME_STRIDE + CHR_SECTION];
+#ifdef FFX_MSG_EARLY
+        sprintf(dir, g_ChrPathFmtProt, g_ChrViewerRoot, section, name);
+#else
         sprintf(dir, g_ChrPathFmtProt, section, name);
+#endif
         tag = g_ChrViewerName;
         sprintf(path, g_ChrFmtMdlChrFile, dir, name);
         data = Sg_PcRead(path);
@@ -499,6 +567,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
             strcpy(r->motionName, dir);
             strcpy(r->identity.text.name, name);
             strcpy(r->identity.text.section, section);
+            checkChrVersion(r);
             sprintf(path, g_ChrFmtViewChrData, r->identity.text.section, r->identity.text.name);
             Sg_MemSetStr(data, path, -1);
         } else {
@@ -518,6 +587,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
             strcpy(r->motionName, dir);
             strcpy(r->identity.text.name, name);
             strcpy(r->identity.text.section, section);
+            checkChrVersion(r);
             Chb_AttachMotionTBL_OLD(r);
             sprintf(path, g_ChrFmtMdlData, section, name);
             Sg_MemSetStr(data, path, -1);
@@ -534,6 +604,9 @@ ChrParam *Ch_BlkGetHandle(s32 id)
                 }
             }
             if (ent == 0) {
+#ifdef FFX_TARGET_OPM
+                DebugPrintf(g_ChrMissingFmt, id);
+#endif
                 return 0;
             }
             tag = ent->s30;
@@ -565,6 +638,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
         }
         strcpy(r->identity.text.name, ch_create_name(id));
         strcpy(r->identity.text.section, ch_create_section(id));
+        checkChrVersion(r);
     }
     return r;
 }
@@ -624,7 +698,14 @@ int ChN_DataDispose(int id, int quiet)
     ChrParam *r;
     s32 w;
 
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrDisposeDataFmt, ch_create_chrname(id));
+#endif
     if (Ch_HandleFromId(id) != 0) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_ChrDisposeFail);
+        DebugPrintfEuc(g_ChrInUseFmt, ch_create_chrname(id));
+#endif
         if (quiet != 0) {
             yiAssert(0, g_ChrAssertDisposeFunc, g_ChrAssertDisposeMsg, ch_create_chrname(id));
         }
@@ -669,24 +750,36 @@ void Ch_BlkDisposeHandle(int id)
 extern char g_ChrFmtAnmFile[];
 extern char g_ChrPathFmtAnmFile[];
 
+#ifdef FFX_TARGET_JP
+void Ch_ReadMotionViewer(Chr *chr, char *a3)
+#else
 void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
+#endif
 {
     char path[0x80];
-    ChrParam *r = chr->param;
     ChrViewerSlot *slot;
+    ChrParam *r = chr->param;
     u16 *data;
+#ifndef FFX_TARGET_JP
     s32 num;
     s32 i;
+#endif
 
     chr->flags.raw &= ~0x80000000ULL;
     if (r->isFallback != 0) {
         return;
     }
+#ifdef FFX_TARGET_JP
+    sprintf(path, g_ChrFmtAnmFile, r->motionName, a3);
+#elif defined(FFX_MSG_EARLY)
+    sprintf(path, g_ChrPathFmtAnmFile, a1, a2, a3);
+#else
     if ((chr->id & 0xF000) == 0xF000) {
         sprintf(path, g_ChrFmtAnmFile, r->motionName, a3);
     } else {
         sprintf(path, g_ChrPathFmtAnmFile, a1, a2, a3);
     }
+#endif
     data = Sg_PcRead(path);
     if (data == 0) {
         return;
@@ -699,13 +792,14 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
     slot->clip.samples = (s16 *)data;
     slot->name = Sg_StrDup(a3);
     if (data[4] < 2) {
-        r->viewer.clip.frameCount = data[0];
+        slot->clip.frameCount = data[0];
         chr->motionFrame = 0;
         chr->frameStep = 0x100;
         chr->flags.raw |= 0x80000000ULL;
     } else {
         Ch_SetMotionSeq(chr, slot->clip.samples, 0, 0, -1);
     }
+#ifndef FFX_TARGET_JP
     num = (sg_getdbnum(a2[0]) << 12) | atoi(a2 + 1);
     chr->boneRemap = 0;
     if (r->boneRemaps != 0) {
@@ -713,10 +807,14 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
             ChrBoneRemap *map = DISC_PTR(ChrBoneRemap, r->boneRemaps[i]);
             if (map->group == num) {
                 chr->boneRemap = map;
+#ifdef FFX_TARGET_OPM
+                DebugPrintf(g_ChrRemapHit);
+#endif
                 break;
             }
         }
     }
+#endif
     chr->flags.raw |= 0x40;
     chr->hokanFrames = 4;
     chr->motionClip = &slot->clip;
@@ -724,7 +822,11 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
 
 void Ch_ChrMemHeapSet(void)
 {
-    void *h = user_malloc(0x1000, 6, g_ChrEmptyString, 0x31A);
+#ifdef FFX_TARGET_JP
+    void *h = user_malloc(0x1000, 6, CHR_ALLOC_FILE, 0x317);
+#else
+    void *h = user_malloc(0x1000, 6, CHR_ALLOC_FILE, 0x31A + CHR_POOL_LINE);
+#endif
 
     SgRealloc(h, 0);
     Sg_MemSetStr(h, g_ChrHeapMarkerLabel, -1);
@@ -753,7 +855,7 @@ void Ch_Allocate_InitAll(int n)
 
     g_ChrAllocateErr = 0;
     g_ChrPoolCount = n;
-    g_ChrPool = user_malloc(n * 0x1080, 6, g_ChrEmptyString, 0x332);
+    g_ChrPool = user_malloc(n * 0x1080, 6, CHR_ALLOC_FILE, 0x332 + CHR_POOL_LINE);
     for (i = 0; i < g_ChrPoolCount; i++) {
         g_ChrPool[i].active = 0;
     }
@@ -1014,8 +1116,13 @@ void Ch_SetThicknessBtlCam(Chr *chr, float v);
 float Ch_MoveSetChgRun(Chr *chr, float v);
 void Ch_NeckSetSpeed(Chr *chr, float v);
 
-Chr *Ch_Allocate(s32 id)
+Chr *Ch_Allocate(s32 inputId)
 {
+#if defined(FFX_TARGET_OPM) && VU0_ASM
+    register s32 id __asm__("$18") = inputId; /* DEBT(REG): keep the id in s2 through allocation. */
+#else
+    s32 id = inputId;
+#endif
     u8 pad[0x40];
     Chr *chr = 0;
     ChrParam *blk;
@@ -1028,6 +1135,9 @@ Chr *Ch_Allocate(s32 id)
             break;
         }
     }
+#ifdef FFX_TARGET_OPM
+    CHR_ASSERT(chr != 0, g_ChrHandleExpr, 957, g_ChrPoolFull);
+#endif
     blk = Ch_BlkGetHandle(id);
     if (blk == 0) {
         if (g_ChrAllocateErr != 0) {
@@ -1038,6 +1148,13 @@ Chr *Ch_Allocate(s32 id)
         blk->isFallback = 1;
     }
     g_ChrAllocateErr = 0;
+#ifdef FFX_TARGET_OPM
+    if (ffx_debugmode) {
+        DebugPrintfEuc(g_ChrAllocTagFmt, blk->identity.text.section, blk->identity.text.name, blk->tag);
+    } else {
+        DebugPrintf(g_ChrAllocFmt, blk->identity.text.section, blk->identity.text.name);
+    }
+#endif
     memset(chr, 0, sizeof(Chr));
     chr->param = blk;
     chr->active = 1;
@@ -1159,6 +1276,13 @@ Chr *Ch_Allocate(s32 id)
         chr->flags.raw |= (1ULL << 41);
         break;
     }
+#ifdef FFX_TARGET_OPM
+    if (Sg_GetViewerMode() && (strcmp(chr->name, g_ChrViewerM136) == 0 ||
+                               strcmp(chr->name, g_ChrViewerM137) == 0 ||
+                               strcmp(chr->name, g_ChrViewerM140) == 0)) {
+        chr->flags.raw |= (1ULL << 39);
+    }
+#endif
     return chr;
 }
 
@@ -1190,6 +1314,24 @@ void Ch_Dispose(Chr *chr)
     int i;
 
     if (Ch_CheckHandle(chr) == 0) {
+#ifdef FFX_TARGET_OPM
+#if VU0_ASM
+        /* DEBT(REG): keep the caller address store in the branch delay slot. */
+        register int *pc __asm__("$15");
+        register int ra __asm__("$31");
+        register int *dest __asm__("$2") = &g_ChrDisposeCaller;
+        __asm__("" : "+r"(dest));
+        pc = dest;
+        __asm__("" : "+r"(pc), "=r"(ra));
+        *pc = ra;
+#else
+        MIPS_STORE_RA_T7(&g_ChrDisposeCaller);
+#endif
+        CHR_ASSERT(chr != 0, g_ChrHandleExpr, 1150, g_ChrHandleInvalid);
+        Ch_FunctionHistoryPush((s32 *)chr);
+        CHR_ASSERT(chr->hdr->modelCount != 0, g_ChrModelsExpr, 1150, 0);
+        DebugPrintf(g_ChrDisposeFmt, chr->name);
+#endif
         Ch_ClutDispose(chr);
         if (!(chr->param->identity.flagsWord & 2)) {
             op_et_monster_free(chr);
@@ -1244,7 +1386,7 @@ s32 Ch_MemMove(void)
     if (g_ChrMemMoveTrigger == 0) {
         return 0;
     }
-    Ch_Check(g_ChrSourceFileName, 0x4ED);
+    Ch_Check(g_ChrSourceFileName, 0x4ED + CHR_MOVE_LINE);
     moved = 0;
     for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
         if (c->active == 0) {
@@ -1295,16 +1437,25 @@ s32 Ch_MemMove(void)
             Ch_ClutEnable(c, c->clutEnabled);
         }
         if (moved != 0) {
+#ifdef FFX_TARGET_OPM
+            DebugPrintf(g_ChrMoveFmt, g_SgFrameCount, c->name, moved);
+#endif
             op_mdc_mem_transfer();
             moved = 0;
             return 1;
         }
     }
-    Ch_Check(g_ChrSourceFileName, 0x520);
+    Ch_Check(g_ChrSourceFileName, 0x520 + CHR_MOVE_LINE);
     if (Ch_MemMoveEventMgrp() != 0) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_ChrMoveEventFmt, g_SgFrameCount);
+#endif
         return 1;
     }
     if (Sg_MemMoveWork(Sg_PLightGetPtr(), &moved) != 0) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_ChrMoveLightFmt, g_SgFrameCount);
+#endif
         return 1;
     }
     g_ChrMemMoveTrigger = 0;
@@ -1351,6 +1502,9 @@ void Ch_InitAll(void)
             g_ChrDbCounts[i] = 0;
         }
     }
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrSizeFmt, sizeof(Chr));
+#endif
     Ch_DisposeAll();
     Sg_InitLight();
     Sg_InitCamera();
@@ -1385,10 +1539,17 @@ void Ch_FunctionHistoryDump(void)
     int idx = g_ChrFunctionHistoryIdx - 1;
     int i;
 
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrHistoryTitle);
+#endif
     for (i = 0; i < 0x7F; i++) {
-        if (g_ChrFunctionHistory[idx & 0x7F].name[0] == 0) {
+        ChrFunctionHistory *entry = &g_ChrFunctionHistory[idx & 0x7F];
+        if (entry->name[0] == 0) {
             break;
         }
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_ChrHistoryFmt, entry->arg, entry->name, Sg_GetFuncName(entry->ra));
+#endif
         idx--;
     }
 }
@@ -1462,15 +1623,24 @@ void Sg_EventjumpCacheChrs(void)
 
 void Sg_EventjumpDispose(void)
 {
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrJumpDispose);
+#endif
     Sg_MemSetFast(0);
     Ch_DisposeAll();
     Ch_BlkDisposeAll();
     Ch_DisposeAllMGRP();
     Sg_PLightDispose();
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrJumpDisposeDone);
+#endif
 }
 
 void Sg_EventjumpInit(s32 n)
 {
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrJumpInitFmt, n);
+#endif
     if (n < 10) {
         n = 10;
     }
@@ -1504,4 +1674,7 @@ void Sg_EventjumpInit(s32 n)
     Sg_SetKeepFps(1);
     Sg_EventjumpCacheChrs();
     Ch_Allocate_InitAll(n);
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrJumpInitDone);
+#endif
 }

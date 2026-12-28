@@ -169,6 +169,10 @@ int MsActionRequestSet(int a) {
 int MsSetChrTarget(int id, int mask);
 void *MsGetReelEntry(u32 i);
 
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+extern char g_MsInvalidTargetsFmt[];
+#endif
+
 int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
     int res = -1;
     if (ZanmatoSep != -1) {
@@ -178,6 +182,10 @@ int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
             int valid_mask;
             int i;
             int allow_dead;
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+            int invalid_mask;
+            int last_invalid;
+#endif
 
             sub->commandIds[0] = cmd;
             sub->commandIds[1] = 0;
@@ -187,12 +195,21 @@ int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
                     g_MsActionRequestSlot = e;
                 }
                 valid_mask = 0;
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+                invalid_mask = 0;
+                last_invalid = 0xFF;
+#endif
                 allow_dead = (cmd_obj->targeting >> 6) & 1;
                 for (i = 0; i < 0x1F; i++) {
                     BtlChr *c = MsGetChr(i);
                     if ((mask >> i) & 1) {
                         if ((c->condition.bytes.death == 0) ? (c->participation.bytes.active != 0) : (allow_dead != 0)) {
                             valid_mask |= 1 << i;
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+                        } else {
+                            last_invalid = i;
+                            invalid_mask |= 1 << last_invalid;
+#endif
                         }
                     }
                 }
@@ -202,6 +219,10 @@ int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
                     res = 0;
                     g_MsActionRequestForceInsert = d;
                     g_MsActionRequestCommand.actionCount++;
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+                } else if (invalid_mask != 0) {
+                    printf(g_MsInvalidTargetsFmt, id, invalid_mask, last_invalid);
+#endif
                 }
             }
         }
@@ -323,6 +344,13 @@ int MsChrDelExtraCommand(int id, int a, int b) {
     return count;
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsTargetSearchMaskFmt[];
+extern char g_MsTargetSearchStatFmt[];
+extern char g_MsTargetSearchRandomFmt[];
+extern char g_MsTargetSearchResultFmt[];
+#endif
+
 int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out) {
     int sp0;
     int mask;
@@ -338,6 +366,11 @@ int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out)
     } else {
         mask = MsGetChrBit(a, b, 0, 1);
     }
+#ifdef FFX_TARGET_SEP28
+    if (out != 0) {
+        printf(g_MsTargetSearchMaskFmt, mask, b);
+    }
+#endif
     inv = f & 0x80;
     res_mask = 0;
     count = 0;
@@ -348,6 +381,11 @@ int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out)
         if ((mask >> i) & 1) {
             int hit = MsGetChrStatInfo(a, c, i, &sp0);
 
+#ifdef FFX_TARGET_SEP28
+            if (out != 0) {
+                printf(g_MsTargetSearchStatFmt, i, hit, sp0);
+            }
+#endif
             if (!((hit != 0 && inv == 0) || (hit == 0 && inv != 0))) {
                 continue;
             }
@@ -370,6 +408,9 @@ int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out)
     if (count >= 2) {
         if (out != 0) {
             sp0 = brnd(e) % count;
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsTargetSearchRandomFmt, res_mask, sp0, count);
+#endif
             count = 0;
             for (i = 0; i < 0x1F; i++) {
                 if ((res_mask >> i) & 1) {
@@ -384,15 +425,27 @@ int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out)
     }
     if (out != 0) {
         *out = best_chr;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsTargetSearchResultFmt, best_chr, res_mask);
+#endif
     }
     return res_mask;
 }
+
+#ifdef FFX_TARGET_JP
+/* The original release reads the movement flags directly. */
+#define STAT_MOVE_FLAGS(c) ((c)->flags)
+#else
+#define STAT_MOVE_FLAGS(c) Battle_ChrMoveFlags(c)
 
 u32 Battle_ChrMoveFlags(BtlChr *c)
 {
     u32 flags = c->flags;
 
     if (c->doubleAttackDistance != 0) {
+#ifdef FFX_TARGET_OPM
+        flags &= ~3;
+#endif
         flags |= 8;
     }
     return flags;
@@ -405,6 +458,7 @@ float Battle_ChrAttackDistance(BtlChr *c) {
     }
     return f;
 }
+#endif
 
 extern s8 g_BtlStatInvert1B;
 extern s8 g_BtlDebugNoCost;
@@ -877,7 +931,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (c->params.statusFlags2 >> BTL_ST2_DOOM) & 1;
                 break;
             case 158:
-                sum += Battle_ChrMoveFlags(c);
+                sum += STAT_MOVE_FLAGS(c);
                 break;
             case 159:
                 sum += c->params.doomDuration;
@@ -1249,7 +1303,12 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if ((u32)c->params.currentHp < ((u32)c->params.maxHp >> 1)) sum++;
                 break;
             case 282:
-                if ((u32)(i - 0xF) < 3 && (c->params.overdrive >= c->params.maxOverdrive || g_BtlDebugNoCost != 0) && c->condition.bytes.death == 0 && ((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) sum++;
+                if ((u32)(i - 0xF) < 3 && (c->params.overdrive >= c->params.maxOverdrive || g_BtlDebugNoCost != 0) &&
+                    c->condition.bytes.death == 0 &&
+#ifndef FFX_TARGET_JP
+                    ((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) == 0 &&
+#endif
+                    MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) sum++;
                 break;
             case 283:
                 if ((u32)c->params.currentHp >= (u32)c->params.maxHp) sum++;
@@ -1282,10 +1341,10 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->attackMotionFrame;
                 break;
             case 292:
-                sum += Battle_ChrMoveFlags(c);
+                sum += STAT_MOVE_FLAGS(c);
                 break;
             case 293:
-                sum += Battle_ChrMoveFlags(c);
+                sum += STAT_MOVE_FLAGS(c);
                 break;
             case 294:
                 sum += c->params.deathStatus;
@@ -1414,11 +1473,12 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->visibleOutOn;
                 break;
             case 337:
-                sum += c->regenDamageFlag;
+                sum += BTL_REGEN_DAMAGE_FLAG(c);
                 break;
             case 338:
                 sum += c->numberPrintElement;
                 break;
+#ifndef FFX_TARGET_JP
             case 339:
                 sum += c->motionRequestOn;
                 break;
@@ -1428,6 +1488,8 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
             case 341:
                 if (c->participation.bytes.active != 0 && MsGetChrStatStone(i) == 0 && ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) == 0) sum++;
                 break;
+#endif
+#ifndef FFX_BTL_LEGACY
             case 342:
                 sum += c->captureResult;
                 break;
@@ -1440,6 +1502,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
             case 345:
                 sum += c->eventFlag;
                 break;
+#endif
             }
         }
     }
@@ -2424,17 +2487,24 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->visibleOutOn = bit;
                 break;
             case 337:
-                c->regenDamageFlag = bit;
+                BTL_REGEN_DAMAGE_FLAG(c) = bit;
                 break;
             case 338:
                 c->numberPrintElement = val;
                 break;
+#ifndef FFX_TARGET_JP
             case 339:
                 c->motionRequestOn = val;
                 break;
             case 340:
                 c->doubleAttackDistance = val;
                 break;
+#ifdef FFX_BTL_LEGACY
+            case 341: /* read-only */
+                break;
+#endif
+#endif
+#ifndef FFX_BTL_LEGACY
             case 343:
                 c->f1C6 = bit;
                 break;
@@ -2444,6 +2514,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
             case 345:
                 c->eventFlag = val;
                 break;
+#endif
             }
             count++;
             if (eff != 0) {

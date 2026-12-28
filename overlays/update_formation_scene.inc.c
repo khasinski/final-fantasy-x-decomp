@@ -1061,7 +1061,11 @@ int UPDATE_FORMATION_SCENE(void)
             } else if (frame >= delay + 55) {
                 float fade = 1.0f - (frame / 150);
                 effect_camera_shake_start(scene_camera_get_slot(0), 1, 1, fade, fade);
+#ifdef FFX_TARGET_JP_INTL
+                if (FFXGetLang() == 0) {
+#else
                 if (FFXGetLang() != 1) {
+#endif
                     if (!g_burst_hit_delay_frames && (s16)g_burst_hits_left > 0) {
                         g_burst_hit_delay_frames = (int)(((frnd() - 1.0f) * 10.0f + 20.0f) / g_target_count);
                         MsSetDamage(g_effect_id,

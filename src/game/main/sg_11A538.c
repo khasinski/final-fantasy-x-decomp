@@ -71,16 +71,22 @@ void Sg_SetDBuffDc(int side)
 {
   int odd;
   int ztest = 3;
+#ifdef FFX_TARGET_JP
+  enum { dy = 0xE };
+#else
   int dy = 0xE;
+#endif
   int w;
   int h;
   u32 fbp;
   u32 fbp0;
   unsigned short zbp;
+#ifndef FFX_TARGET_JP
   if (FFXGetVideoMode() == 1)
   {
     dy = 0x34;
   }
+#endif
   Sg_SetScreenWH(g_SgScreenSizeTable[g_SgDispMode * 2], g_SgScreenSizeTable[(g_SgDispMode * 2) + 1]);
   if (g_SgDispMode != 0)
   {
@@ -426,6 +432,13 @@ void op_loop_ffx_after();
 void yiInit();
 extern DmaChannel *g_SgDmaVif0Chan;
 extern DmaChannel *dmaVif1;
+#ifdef FFX_TARGET_OPM
+extern const s8 g_FFXPcFlag;
+extern char g_SgProjectSoundPath[], g_SgMainRoutineMsg[];
+s32 SsSetProjectBase(const char *path);
+void DebugPrintf(char *fmt, ...);
+#endif
+
 void Sg_MainInit(void) {
     s32 temp_16;
 
@@ -434,9 +447,15 @@ void Sg_MainInit(void) {
     sceDevVu1Reset();
     sceVpu0Reset();
     sceDmaReset(1);
+#if !defined(FFX_BTL_EARLY) || defined(FFX_TARGET_SEP28)
     MsBattleMemInit();
     MsDebugInfoRead();
+#endif
+#ifdef FFX_TARGET_JP
+    temp_16 = 2;
+#else
     temp_16 = FFXGetVideoMode() != 1 ? 2 : 3;
+#endif
     sceGsResetGraph(0, 1, temp_16, 0);
     sceGsResetPath();
     dmaGif = sceDmaGetChan(2);
@@ -452,9 +471,17 @@ void Sg_MainInit(void) {
     Sg_DebugFill(-1);
     TkSg_IOPInit();
     SsInitIopSound(0);
+#ifdef FFX_TARGET_OPM
+    if (g_FFXPcFlag != 0) {
+        SsSetProjectBase(g_SgProjectSoundPath);
+    }
+#endif
     Cache_Init();
     scePadInit(0);
     MovieSysInit();
+#if defined(FFX_BTL_EARLY) && !defined(FFX_TARGET_SEP28)
+    MsBattleMemInit();
+#endif
     TkInit();
     Sg_InitAll();
     Ch_InitAll();
@@ -492,7 +519,9 @@ void Sg_MainInit(void) {
     Sg_SetEnableChDrawMain(1);
     Sg_GuiSetTextureAnim(1);
     Sg_SetPause(0);
+#ifndef FFX_MSG_EARLY
     Sg_MenuSetReserve(-1);
+#endif
     TkSetSyncVCallback(1, &Sg_SyncVCallback);
     Sg_SetMovieGomiAvoid(0);
     g_SgMainPrevCount = g_SgVCount;
@@ -500,6 +529,11 @@ void Sg_MainInit(void) {
     TkSetupScene(ffx_debugmode != 0 ? 0 : 0x17);
     Sg_SetScreenCenter(0x100, 0xD0);
     EE_PROTO(s32 (*)(void), Sg_CalcScreenMatrix)(); /* a plain call at the end becomes a jump */
+#ifdef FFX_TARGET_OPM
+    if (ffx_debugmode != 0) {
+        DebugPrintf(g_SgMainRoutineMsg);
+    }
+#endif
 }
 
 int Sg_MenuSetReserve(s32 a)

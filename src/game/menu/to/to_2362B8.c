@@ -436,7 +436,9 @@ void MenuSubCmd_DrawRow(Task *window)
     clipX = windowX + 0xC;
     y = windowY + 2;
     startX = (windowX * open + (windowX - skipped - 0x24) * (0x1000 - open)) / 0x1000;
+#if !defined(FFX_MSG_LEGACY) && !defined(FFX_TARGET_JP_INTL)
     TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
+#endif
     if (window->data.list.hidePlate != 1) {
         TOMkpShapePair(MENU_SHAPE_PLACE_PLATE_A2, MENU_SHAPE_PLACE_PLATE_BAR_A2, windowX, windowY, window->width, 0x80101010, 0x80101010);
     }
@@ -542,7 +544,9 @@ Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck check, u8 **labels, u8 **hel
     Task *window;
     s32 i;
     s32 total;
+#if !defined(FFX_MSG_LEGACY) && !defined(FFX_TARGET_JP_INTL)
     s32 gaps;
+#endif
 
     total = 0;
     window = TkMenuMainAllocWindow();
@@ -574,6 +578,7 @@ Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck check, u8 **labels, u8 **hel
 
     window->data.list.cursorOffset = 0;
     window->extent = total;
+#if !defined(FFX_MSG_LEGACY) && !defined(FFX_TARGET_JP_INTL)
     gaps = (count - 1) * 0x20 + 0x60;
     if (window->width < total + gaps) {
         window->width = total + gaps;
@@ -581,6 +586,7 @@ Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck check, u8 **labels, u8 **hel
             window->width = 0x1F0;
         }
     }
+#endif
 
     if (count >= 2) {
         int used = total + 0x60;

@@ -34,6 +34,9 @@ errno = 0x0057CBC0;      /* a common symbol: the linker would place it at the en
 /* data inside .text that splat folds into padding: absolute aliases */
 func_0017A540 = 0x17A540;
 __fixdfdi = 0x300350;
+/* Runtime arguments and the end of the EE BSS cleared on entry. */
+g_EeArgs = 0x0057cc00;
+g_EeBssEnd = D_7953E8;
 SECTIONS
 {
     . = 0x100000;

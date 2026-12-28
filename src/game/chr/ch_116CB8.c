@@ -3,7 +3,14 @@
  * images and palettes (CLUTs) and GS TEX0 settings, and prepares the shared specular texture, which Ch_DrawMain sends
  * when needed. It also makes a private copy of a character's palettes, so that effects can recolor it; op_2A2220.c
  * changes hue, saturation and value of the copy. A petrified character gets no new copy. */
+#include "ffx/source_lines.h"
 #include "common.h"
+#include "ch_func_check.h"
+#ifdef FFX_TARGET_OPM
+extern char g_ChTextureIndexExpr[], g_ChTextureWidthExpr[], g_ChTextureHeightExpr[];
+extern char g_ChTextureClutIndexExpr[], g_ChTextureSizeExpr[];
+extern char g_ChrClutDisposeFmt[], g_ChrClutCreateFmt[];
+#endif
 #include "ffx/gs_psm.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -223,8 +230,10 @@ void Ch_TextureReMapping(Chr *chr)
 
 u16 Ch_TextureGetNbImage(Chr *chr)
 {
-    ChrParamSub *s = chr->param->textures;
+    ChrParamSub *s;
 
+    CH_CHECK(g_ChTexture, chr, 215);
+    s = chr->param->textures;
     if (s == 0) {
         return 0;
     }
@@ -233,8 +242,10 @@ u16 Ch_TextureGetNbImage(Chr *chr)
 
 u16 Ch_TextureGetNbClut(Chr *chr)
 {
-    ChrParamSub *s = chr->param->textures;
+    ChrParamSub *s;
 
+    CH_CHECK(g_ChTexture, chr, 223);
+    s = chr->param->textures;
     if (s == 0) {
         return 0;
     }
@@ -243,12 +254,19 @@ u16 Ch_TextureGetNbClut(Chr *chr)
 
 void *Ch_TextureGetImagePtr(Chr *chr, s32 i, s32 *width, s32 *height)
 {
-    ChrParamSub *s = chr->param->textures;
+    ChrParamSub *s;
     ChrTextureImage *e;
 
+    CH_CHECK(g_ChTexture, chr, 232);
+    s = chr->param->textures;
     if (s == 0) {
         return 0;
     }
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_ChTexture, i < s->imageCount, g_ChTextureIndexExpr, 235, 0);
+    CH_ASSERT(g_ChTexture, width, g_ChTextureWidthExpr, 236, 0);
+    CH_ASSERT(g_ChTexture, height, g_ChTextureHeightExpr, 237, 0);
+#endif
     e = &CHR_TEX_IMAGES(s)[i];
     *width = e->w;
     *height = e->h;
@@ -257,13 +275,19 @@ void *Ch_TextureGetImagePtr(Chr *chr, s32 i, s32 *width, s32 *height)
 
 void *Ch_TextureGetClutPtr(Chr *chr, int i, s32 *out)
 {
-    ChrParamSub *sub = chr->param->textures;
+    ChrParamSub *sub;
     ChrPaletteSource *p;
     void *data;
 
+    CH_CHECK(g_ChTexture, chr, 247);
+    sub = chr->param->textures;
     if (sub == 0) {
         return 0;
     }
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_ChTexture, i < sub->paletteCount, g_ChTextureClutIndexExpr, 250, 0);
+    CH_ASSERT(g_ChTexture, out, g_ChTextureSizeExpr, 251, 0);
+#endif
     p = &CHR_TEX_PALETTES(sub)[i];
     data = DISC_PTR(void, p->data);
     *out = p->count;
@@ -375,10 +399,15 @@ void Ch_ClutDispose(void *p)
 {
     Chr *chr = p;
 
-    if (chr->cluts && op_get_chr_status_stone(chr) == 0) {
-        Ch_ClutEnable(chr, 0);
-        user_free(chr->cluts, 6);
-        chr->cluts = 0;
+    if (chr->cluts) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_ChrClutDisposeFmt, chr->name, op_get_chr_status_stone(chr));
+#endif
+        if (op_get_chr_status_stone(chr) == 0) {
+            Ch_ClutEnable(chr, 0);
+            user_free(chr->cluts, 6);
+            chr->cluts = 0;
+        }
     }
 }
 
@@ -424,6 +453,9 @@ void Ch_ClutCreate(Chr *chr)
     ChrParamSub *sub = chr->param->textures;
     s32 i, off, dataOff;
 
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_ChrClutCreateFmt, chr->name, op_get_chr_status_stone(chr));
+#endif
     if (op_get_chr_status_stone(chr) == 0) {
         Ch_ClutDispose(chr);
         off = chr->clutCount * sizeof(ChrClut);
@@ -438,7 +470,7 @@ void Ch_ClutCreate(Chr *chr)
             off = dataOff + clutCopySize(src);
         }
         Sg_MemSetAlign(0x40);
-        chr->cluts = user_malloc(off, 6, g_ChrTextureSrcFileName, 0x1CA);
+        chr->cluts = user_malloc(off, 6, g_ChrTextureSrcFileName, 0x1CA + CHR_CLUT_LINE);
         sprintf(name, g_ChrClutMemLabelFmt, chr->name);
         Sg_MemSetStr(chr->cluts, (u8 *)name, -1);
         Ch_ClutMapping(chr, 1);

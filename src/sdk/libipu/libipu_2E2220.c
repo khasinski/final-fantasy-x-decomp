@@ -1,25 +1,32 @@
 /* tu_355 0x2e2220-0x2e4250: medium; unk_2E2220 (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/ee_intr.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/sif_rpc.h"
 
-void setD3_CHCR(u32 chcr)
+#ifdef FFX_TARGET_JP
+#define IPU_SETTER static inline
+#else
+#define IPU_SETTER
+#endif
+
+IPU_SETTER void setD3_CHCR(u32 chcr)
 {
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     DMAC_ENABLEW = DMAC_ENABLER | 0x10000;
     D8_CHCR = chcr;
     DMAC_ENABLEW = DMAC_ENABLER & 0xFFFEFFFF;
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
 }
 
-void func_002E2288(u32 chcr)
+IPU_SETTER void func_002E2288(u32 chcr)
 {
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     DMAC_ENABLEW = DMAC_ENABLER | 0x10000;
     D9_CHCR = chcr;
     DMAC_ENABLEW = DMAC_ENABLER & 0xFFFEFFFF;
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
 }
 
 typedef struct {
@@ -98,13 +105,13 @@ u32 sceIpuSync(int mode, int timeout)
     return ret;
 }
 
-void func_002E2590(u32 chcr)
+IPU_SETTER void func_002E2590(u32 chcr)
 {
-    DIntr();
+    SDK_DISABLE_INTERRUPTS();
     DMAC_ENABLEW = DMAC_ENABLER | 0x10000;
     D9_CHCR = chcr;
     DMAC_ENABLEW = DMAC_ENABLER & 0xFFFEFFFF;
-    EIntr();
+    SDK_ENABLE_INTERRUPTS();
 }
 
 extern volatile u_long128 g_IpuIntraQuantMatrix[]; /* DEBT(FAKE): plain source table; volatile keeps the four FIFO loads in order */

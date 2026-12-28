@@ -305,8 +305,12 @@ void KeLnsScaleOt_Draw(void *context, int index, int frame);
 void op_oef2_sound_cue_loop(void);
 void opus_draw_on(IdList *slots, s16 slot); /* id list add */
 void opus_draw_off(IdList *slots, s16 slot); /* id list remove */
-/* Declared int, as its callers show, but it returns no value. */
+/* The Japanese definition returns void. Its callers still see the int declaration and ignore the result. */
+#ifdef FFX_OPU_VOID_CODE_NAME_PRINT
+void opu_code_name_print(void *thread, u16 *pc);
+#else
 int opu_code_name_print(void *thread, u16 *pc);
+#endif
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey);
 void opu_et_oef2_free(struct Oef2Hdr *effect);
 void op_et_monster_free(Chr *key);
@@ -384,7 +388,14 @@ void op_unit_m(float *m);
 float op_deg_get(float *dist, float x0, float y0, float x1, float y1);
 void op_vector_m(float *dst, void *position, float *direction);
 void op_md_copy(u_long128 *src, u_long128 *dst);
-void op_md_tex0_change(OmdH *model, u64 b); /* packed coordinates, including bits 37..50 */
+/* Korean International saves the original bases to undo temporary texture overrides. */
+#ifdef FFX_TARGET_INTL
+typedef u64 OpTex0Result;
+#else
+typedef void OpTex0Result;
+#endif
+OpTex0Result op_md_tex0_change(OmdH *model, u64 tex0);
+OpTex0Result op_md_tex0_change_tbp_cbp(OmdH *model, u16 tbp, u16 cbp);
 void op_md_tex0_reset(void *p, u64 v);
 void op_md_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4);
 s32 op_md_packet_size_check(OmdH *model, u8 *packet, int count);
@@ -587,7 +598,7 @@ void op_frame_fill_rgb(s32 color, s32 other);
 void op_flash_path3(s32 color, s32 blend, s32 fix);
 void op_dump_words(const int *p, const char *label, int size);
 void op_oef2_set(void *file, void *relocation);
-void op_md_tex0_change_limit(OmdH *model, u64 b, s32 c, s32 d); /* DS(R)L32 extracts the second coordinate. */
+OpTex0Result op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last);
 void *op_shape_draw(OpShapePacket *shape, ShapeDrawParams *draw);
 void op_shape_tex0_set_range(ShapeAnimation *animation, s64 tex0, int first, int last);
 void op_shape_tex0_set_uv_range(ShapeAnimation *animation, s32 tbp, s32 cbp, s32 first, s32 last);

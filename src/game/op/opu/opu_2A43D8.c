@@ -259,7 +259,6 @@ u16 *ope_md(ScriptThread *th, u16 *pc)
     return pc + 2;
 }
 
-void op_md_tex0_change_tbp_cbp(OmdH *a0, u16 a1, u16 a2);
 void opus_md_tex0_reset_multi(Oef2Hdr *a, int lo, int hi, u64 arg);
 extern int g_OpuMdEtcVnIndexDone;
 extern float g_OpScreenMatrix[];

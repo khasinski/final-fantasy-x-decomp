@@ -31,7 +31,11 @@ void func_00DDA0(char *name, s32 a1, s32 a2) {
         D_06D2E0[1] = 0;
     } else {
         if (func_00FB48(name, ':') == 0) {
+#if IOP_SOUND_VERSION == 0x136
+            if (name[0] == 'v' && name[1] == 'j') {
+#else
             if (name[0] == 'v' && (name[1] == 'j' || name[1] == 'e' || name[1] == 'p')) {
+#endif
                 imp_sysclib_19(D_018758, D_0163F0, D_018FB8, name);
             } else {
                 imp_sysclib_19(D_018758, D_016400, D_018FB8, name);

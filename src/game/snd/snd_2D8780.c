@@ -8,8 +8,19 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/sif_rpc.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_SndSortOffMsg[], g_SndSortOnMsg[];
+#endif
+
 void SndSpuMemorySortSwitch(int a)
 {
+#ifdef FFX_TARGET_SEP28
+    if (a) {
+        printf(g_SndSortOffMsg);
+    } else {
+        printf(g_SndSortOnMsg);
+    }
+#endif
     g_SndSpuMemorySortSwitch = a;
     SqsSpuMemorySortSwitch(a);
 }
@@ -72,6 +83,32 @@ void SndSqsAllVoiceTerminate(void)
 {
     SqsAllVoiceTerminate();
 }
+
+#ifdef FFX_TARGET_SEP28
+extern void *g_TkDebugFontBuffer;
+extern u8 g_TkDebugFontFile[];
+extern void *user_mallocD(s32, s32, u8 *, s32);
+#if defined(_R5900) || defined(__R5900__)
+extern void TkFreeDebugFont(void *) __asm__("user_free");
+#else
+extern void user_free(void *, int);
+#define TkFreeDebugFont(ptr) user_free(ptr, 4)
+#endif
+extern void TkDebugFontInit(void *, int, int, int, int);
+
+void TkDisableDebugFont(void)
+{
+    /* The preview passes only the payload to user_free. */
+    TkFreeDebugFont(g_TkDebugFontBuffer);
+}
+
+void TkEnableDebugFont(void)
+{
+    void **buf = &g_TkDebugFontBuffer;
+    *buf = user_mallocD(0x80000, 4, g_TkDebugFontFile, 29);
+    TkDebugFontInit(*buf, 0x80000, 0x68000, 0x700, 0x730);
+}
+#endif
 
 int func_20645B0(void);
 int func_2064500(TkDeci2Packet *packet, int len);

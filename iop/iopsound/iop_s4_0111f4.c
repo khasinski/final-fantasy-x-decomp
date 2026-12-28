@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_log.h"
 
 extern s32 func_008AC4(s32);
 extern s32 func_008D48(s32, s32);
@@ -24,14 +25,14 @@ s32 func_0111F4(s32 id) {
     func_00F120(0);
     idx = func_00C054(id);
     if (idx < 0) {
-        imp_sysmem_14(D_0165B0, D_0165F0, D_016604, id, D_01660C);
+        IOP_LOG(D_0165B0, D_0165F0, D_016604, id, D_01660C);
         func_00F0D4(8);
         return -1;
     }
     hdr = *(u8 **)(D_019338 + idx * 24 + 12);
     ret = func_009BB0(*(s16 *)(hdr + 6));
     if (ret < 0) {
-        imp_sysmem_14(D_016614, D_0165F0, D_016604, id, D_01660C);
+        IOP_LOG(D_016614, D_0165F0, D_016604, id, D_01660C);
         func_00F0D4(0);
     }
     return ret;

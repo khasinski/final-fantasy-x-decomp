@@ -22,9 +22,16 @@ s8 MsSetNoEffectLoad(int flag) {
     return old;
 }
 
+#ifndef FFX_BTL_LEGACY
 int MsGetAsiaMode(void) {
+#ifdef FFX_TARGET_JP_INTL
+    GetCD()->f10(0xD);
+    return GetCD()->f14(0x21) != 0 ? -1 : 0;
+#else
     return FFXGetAsiaMode();
+#endif
 }
+#endif
 
 void MsDebugFill(int n) {
     if (TODebugGetPadPrintFlag()) {
@@ -92,7 +99,11 @@ void MsBtlReadManage(void)
         {
             void *p = s->handle;
             btl.battlePhase = 6;
+#if defined(FFX_BTL_EARLY) || defined(FFX_TARGET_OCT26)
+            GetCD()->f10(0xE);
+#else
             MsBattleExeSetIndex(btl.f2109, btl.battleSceneFile);
+#endif
             GetCD()->readFile(btl.battleSceneFile, p, MsBtlReadFileDone, 0);
         }
         break;
@@ -131,9 +142,11 @@ void MsBtlReadManage(void)
             btl.firstAttackMode = btl.firstAttackSet;
         }
         SndSetReverbPlaySwitch(btl.sceneBanks[1].scene->b1 == 1);
+#ifndef FFX_TARGET_JP
         if ((u32)g_SaveData.menu.battleCount < 0xFFFFFFFU && btl.battleType != 2) {
             g_SaveData.menu.battleCount++;
         }
+#endif
         MsAtelRequestCamera(0, 0xFF, 0x18, 0xFFFF, 0, 1, 0, 0);
         btl.readDelay = 0x3C;
         for (i = 0; i < 18; i++) {
@@ -259,6 +272,10 @@ void AtelEventRemoveForBattle(int v);
 extern char g_MsMonDataMemLabel[];
 void MsBtlReadMonsterDone(CdReadRequest *req);
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsSceneMessageFmt[], g_MsSceneLandFmt[], g_MsSceneWaterFmt[];
+#endif
+
 int MsBtlReadSetScene(void) {
     s8 flag = btl.f2109;
     BattleSceneBank *s = &btl.sceneBanks[1];
@@ -275,20 +292,40 @@ int MsBtlReadSetScene(void) {
     s->transferData = 0;
     off1 = p->messageOffset;
     off2 = p->transferOffset;
+#ifndef FFX_BTL_EARLY
+#ifdef FFX_TARGET_OCT26
+    if (MsGetSaveConfigEnglish() != 0) {
+#else
     if (flag == 0 && MsGetSaveConfigEnglish() != 0) {
+#endif
         off1 = p->alternateMessageOffset;
         off2 = 0;
     }
+#endif
     if (off1 != 0) {
         s->messages = (BattleTextOffset *)((u8 *)p + off1);
+#ifdef FFX_TARGET_JP
+        if (off2 != 0) {
+#else
         if (off2 != 0 && flag == 0) {
+#endif
             u8 *ptr = (u8 *)p + off2;
             s->transferData = ptr;
             TOFTCTransfer(ptr);
         }
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsSceneMessageFmt, off1, off2, btl.sceneBanks[0].messages, flag);
+#endif
     s->actorCount = s->requests->actorCount;
     btl.underwater = s->scene->mode;
+#ifdef FFX_TARGET_SEP28
+    if (btl.underwater == 0) {
+        printf(g_MsSceneLandFmt);
+    } else {
+        printf(g_MsSceneWaterFmt);
+    }
+#endif
     if (flag == 0 && FFXIsDebug() != 0) {
         func_20471E0();
     }
@@ -297,6 +334,11 @@ int MsBtlReadSetScene(void) {
         MsActionInit();
         MsSetRamChrData();
         MsPushBtlPosAll();
+#ifdef FFX_TARGET_JP
+        if ((u32)g_SaveData.menu.battleCount < 0xFFFFFFFU) {
+            g_SaveData.menu.battleCount++;
+        }
+#endif
         MsBtlBridgeEvent2Btl();
         AtelEventRemoveForBattle(btl.battleMapNo);
         Sg_SetPlayer(0);
@@ -311,6 +353,18 @@ int MsBtlReadSetScene(void) {
     return next;
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsMonsterFileMissingFmt[];
+extern char g_MsMonsterFileSharedFmt[];
+extern char g_MsMonsterFileReadFmt[];
+extern char g_MsMonsterAttachFmt[];
+extern char g_MsWeaponReadFileFmt[];
+extern char g_MsFootReadFileFmt[];
+extern char g_MsPlayerReadModelFmt[];
+extern char g_MsPlayerReadFmt[];
+extern char g_MsMonsterRegistEndFmt[];
+#endif
+
 int MsBtlReadMonster(void) {
     int i = (s8)btl.monsterReadIndex;
     CdReadArgs sp0;
@@ -324,7 +378,13 @@ int MsBtlReadMonster(void) {
             GetCD()->f10(0x10);
             id = MsGetChrID(m);
             sz = GetCD()->f14(id);
+#ifdef FFX_TARGET_SEP28
+            if (sz == 0) {
+                printf(g_MsMonsterFileMissingFmt, id, GetCD()->fileName.pc(id));
+            } else {
+#else
             if (sz != 0) {
+#endif
                 void *buf = 0;
                 int j;
                 for (j = 0; j < i; j++) {
@@ -334,6 +394,9 @@ int MsBtlReadMonster(void) {
                         m->ownsResources = 0;
                         m->ownerId = j + 20;
                         buf = sharedFile;
+#ifdef FFX_TARGET_SEP28
+                        printf(g_MsMonsterFileSharedFmt, m->chrNum, i, j);
+#endif
                         break;
                     }
                 }
@@ -343,6 +406,9 @@ int MsBtlReadMonster(void) {
                     sp0.key = i;
                     m->file.buffer = buf;
                     btl.monsterReadIndex = i + 1;
+#ifdef FFX_TARGET_SEP28
+                    printf(g_MsMonsterFileReadFmt, id, GetCD()->fileName.pc(id), m->scriptActorCount, m->scriptBin, m, buf);
+#endif
                     GetCD()->readFile(id, buf, MsBtlReadMonsterDone, &sp0);
                     return -1;
                 } else {
@@ -365,14 +431,19 @@ void MsBtlReadMonsterDone(CdReadRequest *req) {
 void Mon_AttachData(int id) {
     BtlChr *c = MsGetMon(id);
     BattleMonsterFile *h = c->file.monsterFile;
-    s8 se = c->ownsResources;
     int n = h->sectionCount;
+
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsMonsterAttachFmt, c->id, c->modelId);
+#endif
 
     c->battleScript = (ScrBlobQ *)((u8 *)h + h->scriptOffset);
     c->requests = (MsAtelRequestTable *)((u8 *)h + h->requestsOffset);
     c->monsterData[0] = (MonsterData *)((u8 *)h + h->dataOffset);
+#ifndef FFX_BTL_EARLY
     c->monsterData[1] = (MonsterData *)((u8 *)h + h->alternateDataOffset);
-    if (se != 0) {
+#endif
+    if (c->ownsResources != 0) {
         int off = h->soundOffset;
 
         if (n >= 7 && off != 0) {
@@ -471,15 +542,20 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
         int sz;
         void *buf;
 
+        int group, variant;
+
         if (id < 7) {
-            int val;
             int q;
             GetCD()->f10(0x28);
-            val = (u8)MsGetSaveWeapon(c->params.equipmentIds[0], 0)->model;
-            q = (val / 10) * 8 - 1;
-            file = q + (val % 10);
+            variant = (u8)MsGetSaveWeapon(c->params.equipmentIds[0], 0)->model;
+            group = variant / 10;
+            variant %= 10;
+            q = group * 8 - 1;
+            file = q + variant;
         } else {
-            file = id - 7;
+            group = id - 7;
+            variant = 0;
+            file = group;
             GetCD()->f10(0x2B);
         }
         sz = GetCD()->f14(file);
@@ -488,6 +564,9 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
         sp0.key = id;
         c->file.buffer = buf;
         sp0.value = mode;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsWeaponReadFileFmt, GetCD()->fileName.pc(file), GetCD()->f14(file), id, group, variant);
+#endif
         GetCD()->readFile(file, buf, MsCDreadWeaponDone, &sp0);
         return 0;
     } else {
@@ -547,6 +626,9 @@ void MsBtlReadScene(int arg) {
     Sg_MemSetAlign(0x40);
     g_MsBtlReadSoundBank = user_malloc(sz, 5, g_MsFootDataMemLabel, -1);
     GetCD()->readFile(arg, g_MsBtlReadSoundBank, MsBtlReadSceneDone, 0);
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsFootReadFileFmt, arg, GetCD()->fileName.pc(arg));
+#endif
 }
 
 void MsBtlReadSceneDone(CdReadRequest *req) {
@@ -569,8 +651,12 @@ void MsBtlReadSceneFree(void) {
 }
 
 void MsBtlReadPlayerModelProcess(int id) {
-    MsBtlChrRegist(id, MsGetChr(id)->modelId);
+    int model = MsGetChr(id)->modelId;
+    MsBtlChrRegist(id, model);
     MsStatusEffectCheck(id);
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsPlayerReadModelFmt, id, model);
+#endif
 }
 
 
@@ -583,8 +669,10 @@ void MsBtlReadPlayerProcess(int id, int mode) {
 
     c->motionReady = 1;
     c->specialWeaponMotionPending = 0;
+#ifndef FFX_TARGET_JP
     c->opacity = 1.0f;
     c->params.shownStatusColor = -1;
+#endif
     MsEffectResetMotionDisable(c);
     f04 = c->modelId;
     if (mode != 2) {
@@ -633,11 +721,17 @@ void MsBtlReadPlayerProcess(int id, int mode) {
         c->adjustPos = MsCheckBtlPos(id, c, c->gravityMode);
         MsSetMotion(id, mot, 0, 0, 1, 0, 0);
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsPlayerReadFmt, id, f04, c->systemMotionType, c->gravityMode, c->adjustPos);
+#endif
 }
 
 void MsBtlReadMonsterProcess(int id, int mode) {
     BtlChr *c = MsGetChr(id);
     int f04 = c->modelId;
+#ifdef FFX_TARGET_SEP28
+    int motion = c->motionGroupId;
+#endif
     if (c->chrNum != 0xFFFF && c->modelOn != 0) {
         int mot;
         c->motionReady = 1;
@@ -677,6 +771,9 @@ void MsBtlReadMonsterProcess(int id, int mode) {
         }
         MsSetMotion(id, mot, 0, 0, 1, 0, 0);
         MsStatusEffectCheck(id);
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsMonsterRegistEndFmt, id, c->chrNum, (u8)f04, (u8)motion);
+#endif
     }
 }
 
@@ -820,12 +917,12 @@ void MsBtlReadCueManage(void)
                     MsBtlReadMonsterProcess(id, mode);
                     break;
                 case 4:
-                    MsBtlWeaponRegist(q->ownerId, ((s8 *)c2)[0xABD], 0);
-                    ((s8 *)c2)[0xABD] = 0;
+                    MsBtlWeaponRegist(q->ownerId, c2->readPending, 0);
+                    c2->readPending = 0;
                     break;
                 case 5:
-                    MsBtlWeaponRegist(q->ownerId, ((s8 *)c2)[0xABD], 1);
-                    ((s8 *)c2)[0xABD] = 0;
+                    MsBtlWeaponRegist(q->ownerId, c2->readPending, 1);
+                    c2->readPending = 0;
                     break;
                 case 0:
                 case 9:
@@ -871,9 +968,13 @@ int MsBtlReadCueRegistWeapon(int id) {
     return r;
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsWeaponMotionFmt[], g_MsWeaponModelFmt[];
+#endif
+
 void MsBtlReadCueRegistChrWeapon(int id, int mask)
 {
-    u8 *p = (u8 *)MsGetChr(id) + 0x252;
+    u8 *p = MsGetChr(id)->params.equipmentIds;
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -882,10 +983,16 @@ void MsBtlReadCueRegistChrWeapon(int id, int mask)
             if (model != 0) {
                 u32 *wpn = (u32 *)MsGetWeapon(id, i);
                 if (MsBtlReadCueRegistWeapon(model) != 0) {
+#ifdef FFX_TARGET_SEP28
+                    printf(g_MsWeaponMotionFmt, id, i, model);
+#endif
                     wpn[2] = model;
                     MsBtlReadCueRegist(0, id + 0x1F + i * 0x1F, id, model, 0);
                     MsBtlReadCueRegist(2, id + 0x1F + i * 0x1F, id, model, i + 4);
                 } else {
+#ifdef FFX_TARGET_SEP28
+                    printf(g_MsWeaponModelFmt, id, i, model);
+#endif
                     wpn[2] = 0;
                     MsBtlReadCueRegist(0, id + 0x1F + i * 0x1F, id, model, i + 4);
                 }

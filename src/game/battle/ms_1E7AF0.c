@@ -380,6 +380,7 @@ int Native_7045_btlDistTargetFrame(Actor *a, AtelOpState *b, ScriptCtx *c) {
     return f;
 }
 
+#ifndef FFX_TARGET_JP
 float MsCueMoveSpeed(BtlChr *c) {
     float f = c->cueMoveSpeed;
     if (c->id == 0x1D) {
@@ -389,16 +390,21 @@ float MsCueMoveSpeed(BtlChr *c) {
     }
     return f;
 }
+#endif
 
 int Native_70b0_btlDistTargetFrame2(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     int v = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1);
     float dist = MsGetChrTargetDist(v, 12);
     BtlChr *c = MsGetChr(v);
+#ifdef FFX_TARGET_JP
+    int r = c->flags;
+#else
     int r = Battle_ChrMoveFlags(c);
+#endif
     int count = c->attackMotionFrame;
 
-    if (c->motionSpeed < c->motionSpeedNormal) {
+    if (c->motionSpeedNormal > c->motionSpeed) {
         count = (count * c->motionSpeed) / c->motionSpeedNormal;
     }
     if (r & 3) {
@@ -407,7 +413,11 @@ int Native_70b0_btlDistTargetFrame2(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
         float accel;
         dist -= c->attackDistance;
         step = c->cueMoveInitialSpeed;
+#ifdef FFX_TARGET_JP
+        max_step = c->cueMoveSpeed;
+#else
         max_step = MsCueMoveSpeed(c);
+#endif
         accel = c->cueMoveAccel;
         while ((double)dist > 0.0) {
             step += accel;
@@ -425,8 +435,12 @@ int Native_70b6_btlDistTargetFrameSpd(Actor *a, AtelOpState *unused, ScriptCtx *
     int id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c = MsGetChr(id);
     int h = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1);
+#ifdef FFX_TARGET_JP
+    return (int)(MsGetChrTargetDist(h, 12) / c->cueMoveSpeed);
+#else
     float d = MsCueMoveSpeed(c);
     return (int)(MsGetChrTargetDist(h, 12) / d);
+#endif
 }
 
 int Native_7077_btlDistTargetFrameBall(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
@@ -912,6 +926,7 @@ int Native_7073_btlAttachWeapon(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     return MsAttachWeapon(*AtelGetBattleIdAdrs2(a), v);
 }
 
+#ifndef FFX_TARGET_JP
 int Native_7125_ChrAttachWeapon(Actor *ctx)
 {
     if (*AtelGetBattleIdAdrs2(ctx) == 4) {
@@ -924,6 +939,7 @@ int Native_7123_ChrAttachWeapon(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     return MsAttachWeapon(5, AtelPopStackInteger(ctx, arg));
 }
+#endif
 
 int Native_7074_btlDetachWeapon(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);

@@ -10,6 +10,14 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTracePayGil[];
+extern const char g_AtelTracePayGilResult[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void Native_0105_MusicWaitLoaded(void) {
 }
 
@@ -547,7 +555,11 @@ s32 Native_0136_GiveGil(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
 s32 Native_0137_PayGil(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     s32 _r;
     s32 _m1;
-    _r = MsPayGIL(AtelPopStackInteger(arg0, arg2));
+    s32 amount = AtelPopStackInteger(arg0, arg2);
+
+    ATEL_TRACE(g_AtelTracePayGil, MsGetGIL(), amount);
+    _r = MsPayGIL(amount);
+    ATEL_TRACE(g_AtelTracePayGilResult, MsGetGIL(), _r);
     _m1 = -1;
     return _m1 < _r;
 }

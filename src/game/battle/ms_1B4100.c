@@ -11,6 +11,16 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsFreeChrFmt[];
+extern char g_MsCreatePacketFmt[];
+extern char g_MsCreatedPacketFmt[];
+extern char g_MsChrInfoFreeFmt[];
+extern char g_MsChrRegistFmt[];
+extern char g_MsChrHandleWarningFmt[];
+extern char g_MsDetachWeaponFmt[];
+#endif
+
 void MsBtlChrInit(void);
 
 void MsBtlChrInitMem(void) {
@@ -59,6 +69,15 @@ int MsBtlChrNumCheck(int id) {
 }
 
 BtlChr *MsGetChr(int id) {
+#if defined(FFX_TARGET_JP) || defined(FFX_TARGET_SEP28)
+    if (g_MsBtlChrMemBase == 0) {
+#ifdef FFX_TARGET_SEP28
+        extern const char g_MsNotBattleMessage[];
+        printf(g_MsNotBattleMessage);
+#endif
+        return 0;
+    }
+#endif
     id &= 0xFF;
     if (id < BTL_CHR_MAX) {
         return &g_MsBtlChrMemBase[id];
@@ -85,6 +104,10 @@ BtlChr *MsGetWeapon(int id, int flag) {
     return 0;
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsChrPurgeFmt[], g_MsChrDisposeFmt[], g_MsChrDisposeResourcesFmt[];
+#endif
+
 int MsChrDispose(int id, BtlChr *p, int flags) {
     int r = 0;
     Chr *chr = p->chr;
@@ -94,10 +117,16 @@ int MsChrDispose(int id, BtlChr *p, int flags) {
 
     if (chr != 0) {
         if (flags & 8) {
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsChrPurgeFmt, id);
+#endif
             Ch_ModelPurgePacket(chr, 1);
             p->packetPending = 1;
         }
         if (flags & 1) {
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsChrDisposeFmt, id, chr);
+#endif
             Ch_Dispose(chr);
             p->chr = 0;
         }
@@ -108,11 +137,22 @@ int MsChrDispose(int id, BtlChr *p, int flags) {
         m = p->modelId;
         a = p->motionGroupId;
         b = p->systemMotionType;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsChrDisposeResourcesFmt, id, flags, flags & 2, m, flags & 4, a, b);
+#endif
+#ifdef FFX_BTL_EARLY
+        if (a != 0 && (flags & 4)) {
+            p->motionReady = 0;
+            ChN_DisposeSystemMGRP(a, b);
+        }
+        if (m != 0 && (flags & 2)) {
+#else
         if (a != 0 && (flags & 4) && p->noDispose == 0) {
             ChN_DisposeSystemMGRP(a, b);
             p->motionReady = 0;
         }
         if (m != 0 && (flags & 2) && p->noDispose == 0) {
+#endif
             ChN_DataDispose(m, 0);
         }
         if (p->file.buffer != 0) {
@@ -135,7 +175,11 @@ void MsBtlChrFreeAll(void)
     for (i = 0; i < 0x5D; i++) {
         c = MsGetChr(i);
         if (c->chr != 0 && c->isSpecialWeapon == 0) {
-            Ch_Dispose(c->chr);
+            Chr *chr = c->chr;
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsFreeChrFmt, i, c->modelId, c->motionGroupId, chr);
+#endif
+            Ch_Dispose(chr);
         }
     }
     for (i = 0; i < 0x5D; i++) {
@@ -147,7 +191,9 @@ void MsBtlChrFreeAll(void)
         if (c->motionDisposeFlag != 0) {
             flags |= 4;
         }
+#ifndef FFX_BTL_EARLY
         c->noDispose = 0;
+#endif
         MsChrDispose(i, c, flags);
     }
 }
@@ -156,10 +202,16 @@ int MsChrCreatePacket(BtlChr *c) {
     Chr *chr = c->chr;
     int r = 0;
 
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsCreatePacketFmt, c->id, chr, c->packetPending);
+#endif
     if (c->packetPending != 0 && chr != 0) {
         r = 1;
         Ch_ModelCreatePacket(chr);
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsCreatedPacketFmt);
+#endif
     c->packetPending = 0;
     return r;
 }
@@ -185,6 +237,9 @@ void MsBtlChrFree(s32 id, s32 v)
 }
 
 void MsBtlChrInfoFree(BtlChr *chr) {
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsChrInfoFreeFmt, chr->id);
+#endif
     chr->adjustPos = 0;
     chr->motionPlaying = 0;
     chr->directionFramesLeft = 0;
@@ -206,6 +261,7 @@ Chr *MsBtlChrRegist(int a, s32 model)
     Chr *chr;
     float weight;
     int show;
+    int fd;
 
     MsChrCreatePacket(c);
     chr = c->chr;
@@ -216,7 +272,11 @@ Chr *MsBtlChrRegist(int a, s32 model)
     }
     Ch_SetBattleChrNum(chr, id);
     MsSetChrHeight(id);
+#ifdef FFX_BTL_LEGACY
+    if (created != 0 || g_BtlPlaceChrsOnRead != 0) {
+#else
     if (created != 0 || g_BtlPlaceChrsOnRead != 0 || c->f1C6 != 0) {
+#endif
         MsGetChrBtlPos(id, pos);
         Ch_SetPos3(chr, pos[0], pos[1], pos[2]);
         Ch_ClothReset(chr);
@@ -250,30 +310,40 @@ Chr *MsBtlChrRegist(int a, s32 model)
     }
     op_et_chrhd_bind_en();
     show = 1;
-    {
-        int fd = c->appearMotionFlag;
-        if (fd & 1) {
-            c->appearInvisibleFlag |= 1;
-            show = 0;
-        }
-        if (fd & 4) {
-            show = 0;
-        }
-        if (created != 0 && (fd & 8)) {
-            c->appearInvisibleFlag |= 1;
-            show = 0;
-        }
+    fd = c->appearMotionFlag;
+    if (fd & 1) {
+        c->appearInvisibleFlag |= 1;
+        show = 0;
+    }
+    if (fd & 4) {
+        show = 0;
+    }
+    if (created != 0 && (fd & 8)) {
+        c->appearInvisibleFlag |= 1;
+        show = 0;
     }
     if (c->bindEffectPending != 0) {
         c->bindEffectActive = 1;
         op_et_bindeff(chr);
     }
     MsSetChrVisibleAppear(id, show);
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsChrRegistFmt, id, c->modelId, c->motionGroupId, c->chr, created, c->shown, fd, c->appearInvisibleFlag,
+           c->bodyHitRequests[0], c->battlePosition.kind, c->battlePosition.index, pos[0], pos[1], pos[2],
+           c->flying, c->battleHeight, c->enMapId);
+#endif
     return chr;
 }
 
 int MsSetNormalCalc(BtlChr *p) {
+#ifdef FFX_TARGET_JP
+    int r = 0;
+    if (p->normalCalc.bytes.base != 0 || p->normalCalc.bytes.temporary != 0) {
+        r = 1;
+    }
+#else
     int r = p->normalCalc.flags != 0;
+#endif
     if (p->chr != 0) {
         Ch_SetCalcNorm2(p->chr, r);
     }
@@ -441,10 +511,19 @@ s32 MsGetChrModelID(int arg) {
 }
 
 Chr *MsGetChrHandle(int arg) {
-    u8 id = arg;
-    Chr *r = 0;
-    if (MsBtlChrNumCheck(id)) {
-        r = MsGetChr(id)->chr;
+    Chr *r;
+#ifdef FFX_TARGET_SEP28
+    int original = arg;
+#endif
+    r = 0;
+    arg &= 0xFF;
+    if (MsBtlChrNumCheck(arg)) {
+        r = MsGetChr(arg)->chr;
+#ifdef FFX_TARGET_SEP28
+        if (r == 0 && original != arg) {
+            printf(g_MsChrHandleWarningFmt, original, arg);
+        }
+#endif
     }
     return r;
 }
@@ -483,7 +562,9 @@ int MsAttachWeapon(int id, int i)
     BtlChr *b;
     Chr *chr;
     Chr *t;
+#ifndef FFX_TARGET_JP
     int out;
+#endif
 
     id &= 0xFF;
     c = MsGetChr(id);
@@ -498,9 +579,14 @@ int MsAttachWeapon(int id, int i)
             if (id == 5) {
                 b = MsGetWeaponSpecial(5, i);
                 if (b != 0) {
+#ifdef FFX_TARGET_JP
+                    b->motionLevel = 1;
+                    MsSetMotion(b->id, 0x14, 0, 0, 1, 0, 0);
+#else
                     MsGetChrStatInfo(5, 0xDB, -0xD, &out);
                     MsSetChrDirTarget(5, 1, 0, -1, out, 0);
                     b->motionLevel = 2;
+#endif
                 }
             }
         }
@@ -518,6 +604,9 @@ int MsDetachWeapon(int id, int i)
     float pos[4];
     float f;
 
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsDetachWeaponFmt, id, i);
+#endif
     id &= 0xFF;
     c = MsGetChr(id);
     s = MsGetWeaponSpecial(id, i);

@@ -8,6 +8,30 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char *g_AtelErrorNames[];
+extern const char g_AtelTraceActorRange[];
+extern const char g_AtelTraceNoBindPC[];
+extern const char g_AtelTraceNoPC[];
+extern const char g_AtelTraceNoElem[];
+extern const char g_AtelTraceTalkRegist[];
+extern const char g_AtelTraceInitDecode[];
+extern const char g_AtelTraceEffectInit[];
+extern char g_AtelTraceEventStart[];
+extern const char g_AtelTraceEffectInitialized[];
+extern const char g_AtelTraceFatal[];
+extern const char g_AtelTraceActorFatal[];
+extern const char g_AtelTraceActorMode[];
+extern const char g_AtelTraceActorAccess[];
+extern const char g_AtelTraceNoLocal[];
+extern const char g_AtelTraceVarMode[];
+extern const char g_AtelTraceVarFatal[];
+extern const char g_AtelTraceVarAccess[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void AtelUpdatePadState(void)
 {
     if (func_00124B50 != 0) {
@@ -16,21 +40,27 @@ void AtelUpdatePadState(void)
         g_AtelPadHeld = 0;
         i = -i;
         g_AtelPadRept = 0;
+#ifndef FFX_TARGET_JP
         g_AtelPadRept2 = 0;
+#endif
         g_AtelPadTrig = 0;
         g_AtelPadTrigR = 0;
         for (; i <= 0; i++) {
             g_AtelPadHeld2 |= TkGetControlerHist(1, 0, i);
             g_AtelPadHeld |= TkGetControlerHist(0, 0, i);
             g_AtelPadRept |= TkGetControlerReptHist(0, 0, i);
+#ifndef FFX_TARGET_JP
             g_AtelPadRept2 |= TkGetControlerRept2Hist(0, 0, i);
+#endif
             g_AtelPadTrig |= TkGetControlerTrigHist(0, 0, i);
             g_AtelPadTrigR |= TkGetControlerTrigRHist(0, 0, i);
         }
     } else {
         g_AtelPadHeld2 = 0;
         g_AtelPadRept = 0;
+#ifndef FFX_TARGET_JP
         g_AtelPadRept2 = 0;
+#endif
         g_AtelPadTrig = 0;
         g_AtelPadTrigR = 0;
     }
@@ -61,10 +91,21 @@ int AtelGetPadTrigR(void) {
 }
 
 s32 AtelReportError(Actor *a, s32 b) {
+#ifndef FFX_TARGET_SEP28
     s32 v0;
+#endif
     if (b != 0xA) {
         g_AtelErrorCount = 0;
     }
+#ifdef FFX_TARGET_SEP28
+    if (g_AtelErrorCount == 0) {
+        printf(g_AtelTraceFatal, g_AtelCurCtrlWork->controllerId, g_AtelErrorNames[b]);
+    }
+    if (b == 0xA) {
+        g_AtelErrorCount = (g_AtelErrorCount + 1) & 0xFF;
+    }
+    NO_RESULT;
+#else
     /* DEBT(ORDER): keeps the second test of the error code apart from the first, 15 off without it */
     __asm__("");
     if (b == 0xA) {
@@ -76,6 +117,7 @@ s32 AtelReportError(Actor *a, s32 b) {
         v0 = g_AtelErrorCount;
     }
     return v0;
+#endif
 }
 
 AtelMessageWindow *AtelGetMesWinWork(int id)
@@ -112,6 +154,10 @@ Actor *AtelGetBasicWork(int id) {
     u8 *base;
     u8 *res;
     int lines, backgrounds, eventLines, fullActors;
+#ifdef FFX_TARGET_SEP28
+    int originalId = id;
+    int size;
+#endif
 
     if (g_AtelBasicWorkCacheActor != 0 && g_AtelCurCtrlWork->controllerId == g_AtelBasicWorkCacheCtrlId && id == g_AtelBasicWorkCacheId) {
         return g_AtelBasicWorkCacheActor;
@@ -120,10 +166,12 @@ Actor *AtelGetBasicWork(int id) {
     base = g_AtelCurCtrlWork->actorWork;
     g_AtelBasicWorkCacheId = id;
     if (id < 0) {
+        ATEL_TRACE(g_AtelTraceActorRange, g_AtelCurCtrlWork->controllerId, g_AtelCurCtrlWork->namespaceCount, id);
         id = 0;
         AtelReportError(0, 9);
     }
     if (id >= g_AtelCurCtrlWork->namespaceCount) {
+        ATEL_TRACE(g_AtelTraceActorRange, g_AtelCurCtrlWork->controllerId, g_AtelCurCtrlWork->namespaceCount, id);
         id = 0;
         AtelReportError(0, 10);
     }
@@ -133,30 +181,59 @@ Actor *AtelGetBasicWork(int id) {
     fullActors = g_AtelCurCtrlWork->actorCount - (lines + eventLines + backgrounds);
     if (id < fullActors) {
         res = base + id * ATEL_ACTOR_BYTES;
+#ifdef FFX_TARGET_SEP28
+        size = ATEL_ACTOR_BYTES;
+#endif
     } else {
         id -= fullActors;
         res = base + fullActors * ATEL_ACTOR_BYTES;
         if (id < backgrounds) {
             res += id * ATEL_BACKGROUND_BYTES;
+#ifdef FFX_TARGET_SEP28
+            size = ATEL_BACKGROUND_BYTES;
+#endif
         } else {
             id -= backgrounds;
             res += backgrounds * ATEL_BACKGROUND_BYTES;
             if (id < lines) {
                 res += id * ATEL_LINE_BYTES;
+#ifdef FFX_TARGET_SEP28
+                size = ATEL_LINE_BYTES;
+#endif
             } else {
                 id -= lines;
                 res += lines * ATEL_LINE_BYTES;
                 if (id < eventLines) {
                     res += id * ATEL_EVENT_LINE_BYTES;
+#ifdef FFX_TARGET_SEP28
+                    size = ATEL_EVENT_LINE_BYTES;
+#endif
                 } else {
                     id -= eventLines;
                     res += eventLines * ATEL_EVENT_LINE_BYTES;
                     res += id * ATEL_NAMESPACE_BYTES;
+#ifdef FFX_TARGET_SEP28
+                    size = 4;
+#endif
                 }
             }
         }
     }
     g_AtelBasicWorkCacheActor = (Actor *)res;
+#ifdef FFX_TARGET_SEP28
+    if (g_AtelCurCtrlWork->actorWorkSize > 0) {
+        u8 *end = g_AtelCurCtrlWork->actorWork;
+        end += g_AtelCurCtrlWork->actorWorkSize;
+        if (size == 0) {
+            printf(g_AtelTraceActorFatal);
+            printf(g_AtelTraceActorMode, originalId);
+        }
+        if (res + size > end) {
+            printf(g_AtelTraceActorFatal);
+            printf(g_AtelTraceActorAccess, originalId);
+        }
+    }
+#endif
     return (Actor *)res;
 }
 
@@ -172,6 +249,11 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
         res = (char *)g_AtelCurCtrlWork->saveVars->bytes + uvar;
         break;
     case ATEL_BANK_EXTERNAL:
+#ifdef FFX_TARGET_SEP28
+        if (!g_AtelCurCtrlWork->externalVars) {
+            printf(g_AtelTraceNoLocal);
+        }
+#endif
         uvar &= ATEL_VAR_CLEAR_BANK;
         res = g_AtelCurCtrlWork->externalVars + uvar;
         break;
@@ -204,7 +286,10 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
         res = (char *)a + (uvar + offsetof(Actor, intRegs));
         break;
     default:
-        AtelGetSlotBind(a, a->slotIdx);
+    {
+        ActorBind *bind = AtelGetSlotBind(a, a->slotIdx);
+        ATEL_TRACE(g_AtelTraceVarMode, a->id, AtelGetBindPCOffset(a, bind));
+    }
         break;
     }
     if (g_AtelCurCtrlWork->controllerId == 0) {
@@ -212,7 +297,9 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
         char *blob = (char *)a->blob;
         if (!(res < blob + a->blob->byteSize && res >= blob)) {
             if (!(res >= base && res < base + 0x2000)) {
-                AtelGetSlotBind(a, a->slotIdx);
+                ActorBind *bind = AtelGetSlotBind(a, a->slotIdx);
+                ATEL_TRACE(g_AtelTraceVarFatal);
+                ATEL_TRACE(g_AtelTraceVarAccess, a->id, AtelGetBindPCOffset(a, bind), a->blob, res);
             }
         }
     }
@@ -278,12 +365,14 @@ Chr *AtelGetCharHandleFromBindPC(int id) {
     Actor *a;
 
     if (i < 0) {
+        ATEL_TRACE(g_AtelTraceNoBindPC, id);
         return 0;
     }
     a = AtelGetBasicWork(i);
     if (AtelIsBind(i)) {
         return a->character;
     }
+    ATEL_TRACE(g_AtelTraceNoBindPC, id);
     return 0;
 }
 
@@ -304,11 +393,13 @@ Chr *AtelGetCharHandleFromBindPC2(int id) {
 int AtelGetElemHandleFromBindPC(int id, int idx) {
     int i = AtelGetIDFromBindPC(id);
 
-    if (i < 0) {
-        return 0;
-    }
-    if (AtelIsElemBind(i, idx)) {
-        return AtelGetElemHandle(AtelGetBasicWork(i), idx);
+    if (i >= 0) {
+        if (AtelIsElemBind(i, idx)) {
+            return AtelGetElemHandle(AtelGetBasicWork(i), idx);
+        }
+        ATEL_TRACE(g_AtelTraceNoElem, i, idx);
+    } else {
+        ATEL_TRACE(g_AtelTraceNoPC, i);
     }
     return 0;
 }
@@ -865,6 +956,9 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
     int res;
     int i;
     u16 trig;
+#ifdef FFX_TARGET_SEP28
+    u16 held;
+#endif
 
     save = TkGetSaveEventAddress();
     total = AtelGetCtrlworkActorTotal(w);
@@ -878,13 +972,43 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
             if (g_AtelCtrlWorkIndex < 2) {
                 trig = TkGetControlerBind(0, 0, AtelGetControler());
                 TkGetControlerBind(0, 0, AtelGetPadHeld());
+#ifdef FFX_TARGET_SEP28
+                held = TkGetControlerBind(0, 0, AtelGetPadHeld2());
+#else
                 TkGetControlerBind(0, 0, AtelGetPadHeld2());
+#endif
             } else {
                 trig = 0;
+#ifdef FFX_TARGET_SEP28
+                held = 0;
+#endif
             }
+#ifdef FFX_TARGET_SEP28
+            if (save->control10.flags & 0x04000000) {
+                g_AtelCurCtrlWork->flags.w &= ~0x10;
+                MsBattleEncountFlag(1);
+            } else {
+                MsBattleEncountFlag(0);
+                if (TkIsDebug()) {
+                    if (held & 0xA0) {
+                        if (save->control10.flags & 0x02000000) {
+                            g_AtelCurCtrlWork->flags.w &= ~0x10;
+                            MsBattleEncountFlag(1);
+                        } else {
+                            g_AtelCurCtrlWork->flags.w |= 0x10;
+                        }
+                    } else {
+                        g_AtelCurCtrlWork->flags.w &= ~0x10;
+                    }
+                } else {
+                    g_AtelCurCtrlWork->flags.w &= ~0x10;
+                }
+            }
+#else
             MsBattleEncountFlag(0);
             save->control10.flags = (save->control10.flags | 0x02000000) & ~0x04000000;
             g_AtelCurCtrlWork->flags.w &= ~0x10;
+#endif
             if (trig & 0xA0) {
                 switch (Atel_WindowsBusy()) {
                     case 0:
@@ -924,6 +1048,7 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
 
         g_AtelCurCtrlWork->flags.w &= ~0x00100000;
         if (g_AtelCurCtrlWork->interactionActive == 1 && g_AtelCurCtrlWork->interactionActorId != 0xFFFF && (g_AtelCurCtrlWork->flags.w & 0x22) && flag != 0) {
+            ATEL_TRACE(g_AtelTraceTalkRegist, g_AtelCurCtrlWork->interactionActorId);
             Atel_AddLoveParam(g_AtelCurCtrlWork->interactionActorId, g_AtelCurCtrlWork->interactionEvent);
             AtelEventSystemRequestFreeLevel(0xFFFF, g_AtelCurCtrlWork->interactionActorId, g_AtelCurCtrlWork->interactionEvent);
         }
@@ -1007,13 +1132,20 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     }
     w->flags.init.b3 = done;
     if (done != 0) {
-        i = 0;
         AtelPs2DebugString(g_AtelMsgDecodeSignal);
-        for (; i < total; i++) {
+        ATEL_TRACE(g_AtelTraceInitDecode);
+        for (i = 0; i < total; i++) {
             AtelDecodeSignal(i, -1);
         }
+#ifdef FFX_TARGET_SEP28
+        AtelPs2DebugString("EVENT START");
+#else
         AtelPs2DebugString(g_AtelMsgEventStart);
+#endif
+        ATEL_TRACE(g_AtelTraceEventStart);
+        ATEL_TRACE(g_AtelTraceEffectInit);
         op_event_effect_init();
+        ATEL_TRACE(g_AtelTraceEffectInitialized);
         AtelClearPauseFlag();
         w->f210.b.b4 = 1;
     } else {

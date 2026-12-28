@@ -72,7 +72,9 @@ void audioInit(MovieStrWork *s)
     s->w50724[0] = -1;
     s->w50724[1] = -1;
     s->w5072C = -1;
+#ifndef FFX_TARGET_JP
     SqsSetStraightStreamAreaSize(s->w50758 * 2);
+#endif
     SndSetStraightStreamVolumeDirect(0);
 }
 
@@ -143,7 +145,7 @@ void audioDma(s16 *buf, void *sub, MovieStrWork *s)
         }
         idx = (s->w50724[0] > s->w50724[1]);
         s->b5076A[idx] = 1;
-        memcpy(s->buf3CDC0[idx], buf, s->w50758);
+        memcpy(s->buf3CDC0[idx], buf, MOVIE_PCM_BYTES(s));
         if (s->w50714 != 0 && sub != 0) {
             s->buf4BDC0[idx] = *(MovieAc3Block *)sub;
             s->b50768[idx] = 1;
@@ -163,7 +165,7 @@ void audioDma(s16 *buf, void *sub, MovieStrWork *s)
             sub_ptr = &s->buf4BDC0[idx];
         }
         SndDataSendStraightStream_sub(s->buf3CDC0[idx], sub_ptr, 0, s->w50724[idx], s);
-        memcpy(s->buf3CDC0[idx], buf, s->w50758);
+        memcpy(s->buf3CDC0[idx], buf, MOVIE_PCM_BYTES(s));
         if (s->w50714 != 0 && sub != 0) {
             s->buf4BDC0[idx] = *(MovieAc3Block *)sub;
             s->b50768[idx] = 1;
@@ -305,7 +307,7 @@ void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, MovieStrWork *s)
 
 void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, MovieStrWork *s)
 {
-    u8 *buf = s->buf2DDC0 + 0x7800;
+    u8 *buf = s->buf2DDC0 + MOVIE_PCM_CAPACITY;
     int prev;
     s16 cur;
     int i;
@@ -353,7 +355,7 @@ void null_ac3_data_ten(int frames, MovieStrWork *s)
     Ac3NullBlk *ac3;
     int i;
 
-    for (i = 0; i < s->w50758 / 2; i++) {
+    for (i = 0; i < MOVIE_PCM_BYTES(s) / 2; i++) {
         pcm[i].value = -(i & 1);
     }
     ac3 = (Ac3NullBlk *)s->buf4BDC0;

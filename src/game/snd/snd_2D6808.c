@@ -7,6 +7,11 @@
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
+#include "ffx/snd_trace.h"
+
+#ifdef FFX_TARGET_SEP28
+extern char g_SndKickMaskFmt[], g_SndKickEventErrFmt[], g_SndFootLargeFmt[], g_SndFootMinusFmt[];
+#endif
 
 s32 *SndGetFootSepWork(s32 a, s32 b, s32 c);
 
@@ -193,6 +198,7 @@ void SndSetFootStatus(s32 bit, s32 on) {
     } else {
         g_SndFootMask.cur &= ~mask;
     }
+    SND_TRACE(g_SndKickMaskFmt, g_SndFootMask.cur);
 }
 
 s32 SndGetFootMask(void) {
@@ -242,6 +248,7 @@ s32 SndKickFootEvent(u32 idx) {
         return 0;
     }
     if (idx >= tbl[0]) {
+        SND_TRACE(g_SndKickEventErrFmt, idx);
         return 0;
     }
     return tbl[idx + 1];
@@ -263,9 +270,11 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
         sep = SndKickFootEvent(var);
     } else {
         if (ch >= 16) {
+            SND_TRACE(g_SndFootLargeFmt, ch);
             return;
         }
         if (ch < 0) {
+            SND_TRACE(g_SndFootMinusFmt, ch);
             return;
         }
         AtelClearCameraMatrixFlag();

@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_log.h"
 
 typedef struct {
     u8 pad00[0xC];
@@ -41,7 +42,7 @@ extern void func_00EFBC(s32, s32);
 
 void func_00DEE4(s32 a0, s32 a1) {
     if ((D_019350 & 3) != 0) {
-        imp_sysmem_14(D_016418, D_016444, D_016458, D_016460);
+        IOP_STREAM_LOG(D_016418, D_016444, D_016458, D_016460);
         func_00F0D4(22);
         return;
     }
@@ -79,7 +80,7 @@ void func_00DEE4(s32 a0, s32 a1) {
             s->unk58 = 0;
             func_00D014(0, s->unk3C);
         } else {
-            imp_sysmem_14(D_016468, D_016444, D_0164A8, D_016460);
+            IOP_STREAM_LOG(D_016468, D_016444, D_0164A8, D_016460);
             func_00F0D4(21);
         }
     }

@@ -36,8 +36,18 @@ s32 func_010028(void *src, void *dst, s32 size, s32 attr);
 #define IMPORT_FUNCTION(name, ordinal) extern s32 imp_##name##_##ordinal();
 #define END_IMPORT_LIBRARY()
 #include "imports.inc"
+
+#define IOP_SOUND_SEPTEMBER (IOP_SOUND_VERSION == 0x20b || IOP_SOUND_VERSION == 0x20d)
 #undef END_IMPORT_LIBRARY
 #undef IMPORT_FUNCTION
 #undef IMPORT_LIBRARY
+
+/* The first Japanese driver has no 16-bit field at Track + 0x128.
+ * Later fields move by two bytes, while the aligned stride stays 0x13c. */
+#if IOP_SOUND_VERSION == 0x136
+#define IOP_TRACK_TAIL(offset) ((offset) - 2)
+#else
+#define IOP_TRACK_TAIL(offset) (offset)
+#endif
 
 #endif /* FFX_IOPSOUND_H */

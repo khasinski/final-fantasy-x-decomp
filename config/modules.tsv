@@ -4,7 +4,7 @@
 # name family of its TU (config/names_map.tsv) has one and that subdirectory gets >= 3 units.
 # __FILE__ names with a directory win (src/chr/chr.c, src/main/mem.c, eiProg/pppYanagi.c).
 # game/ = everything the HD ports also contain (their names); sdk/ = Sony libraries, newlib, libgcc.
-0x1008D8	0x124440	game/chr	sg=game/main	Ch_/ChN_/Cache_ names; __FILE__ src/chr/chr.c, src/chr/cache.c; Sg_ TUs go to game/main (src/main/mem.c and mem2.c are the Sg_ files with a recorded path)
+0x100108	0x124440	game/chr	sg=game/main	Ch_/ChN_/Cache_ names; __FILE__ src/chr/chr.c, src/chr/cache.c; Sg_ TUs go to game/main (src/main/mem.c and mem2.c are the Sg_ files with a recorded path)
 0x124440	0x126D68	game/tk	-	tklib.c; Tk* names (TkGetTGS..TkInitSaveWork)
 0x126D68	0x14F3E0	game/atel	-	Atel* names (AtelBindElemOff..AtelGetSummonNameforFinalBattleSelector)
 0x14F3E0	0x153EA0	game/chr	sg=game/main	Sg_PLightInit, Ch_OptposGet_, Ch_DisableID (few names; region kept from the chr area)

@@ -15,7 +15,9 @@ typedef struct Track {
     s32 vib_depth;      /* 0x070 */
     u8 pad074[0xb2];
     s16 unk126;         /* 0x126 */
+#if IOP_SOUND_VERSION != 0x136
     s16 unk128;         /* 0x128 */
+#endif
     s16 unk12a;         /* 0x12a */
     u8 pad12c[4];
     s8 unk130;          /* 0x130 */

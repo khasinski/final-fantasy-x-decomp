@@ -392,7 +392,12 @@ void TOOpenMessageWindow(int id);
 void TOSetMessageWindowPosition(int id, int align, int x, int y);
 void TOSetMessageWindowPriority(int id, int priority);
 void TOSetMessageWindowFocus(int id);
+#if defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
+/* These menus query the platform language directly. */
+#define TOGetFFXLang FFXGetLang
+#else
 int TOGetFFXLang(void);
+#endif
 int TOGetFFXLangSwapFlag(void);
 void *TOGetBtlMenuTexAdrs(void); /* EE memory address of a GS upload buffer */
 u8 *TOGetSaveChrName(int chr);
@@ -651,7 +656,11 @@ void MenuSaveLoad_ClearDebugLock(void);
 void TkMenuClearLoadFilePos(int port);
 void TkMenuClearLoadFilePosAll(void);
 void func_002413C8(void);
+#if defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
+void TOMenuMakeSaveFileName(int language);
+#else
 void TOMenuMakeSaveFileName(void);
+#endif
 int TkMenuGetDummyControler(void);
 int TkMenuGetDummyControlerR(void);
 int TkMenuGetDummyControlerT(void);

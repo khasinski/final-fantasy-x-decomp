@@ -57,7 +57,9 @@ extern s8 g_HddMode;
 
 int TkTakeFirstCallFlag(void);
 void AtelBindEff2OffSome(Actor *a, int v);
+#ifndef FFX_TARGET_JP
 char *Msg_TextAlt(int v);
+#endif
 void SndSetReverbPlaySwitch(int v);
 void Ch_Vu1SetClipmode(Chr *chr, int v);
 
@@ -313,7 +315,11 @@ extern int g_AtelErrorCount;
 #define ATEL_NAMESPACE_BYTES ((int)offsetof(Actor, h30))
 
 extern Actor *g_AtelBasicWorkCacheActor;
+#ifdef FFX_TARGET_JP
+char *Msg_Get(int idx, int mode);
+#else
 char *Msg_Get(int a, int b, int c);
+#endif
 
 extern AtelMessageWindow g_AtelMesWinWorks[][8];
 extern char g_AtelEmptyMessage[];

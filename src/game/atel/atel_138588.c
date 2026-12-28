@@ -9,6 +9,39 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceEndMovieFade[];
+extern const char g_AtelTraceFadeQueuedSep[];
+extern const char g_AtelTraceEff2Bind[];
+extern const char g_AtelTraceEff2DrawOn[];
+extern const char g_AtelTraceEff2WalkOn[];
+extern const char g_AtelTraceEff2BreathOn[];
+extern const char g_AtelTraceEff2WalkOff[];
+extern const char g_AtelTraceEff2BreathOff[];
+extern const char g_AtelTraceEff2DrawOff[];
+extern const char g_AtelTraceEff2Off[];
+extern const char g_AtelTraceClearSepGroups[];
+extern const char g_AtelTraceClearSepGroup[];
+extern const char g_AtelTraceSetSepGroup[];
+extern const char g_AtelTraceAddChrCount[];
+extern const char g_AtelTraceBindTotal[];
+extern const char g_AtelTraceBindChar[];
+extern const char g_AtelTraceSepClearMask[];
+extern const char g_AtelTraceSepClearAll[];
+extern const char g_AtelTraceSepRegistDone[];
+extern const char g_AtelTraceBGSepTotal[];
+extern const char g_AtelTraceBGSepMatch[];
+extern const char g_AtelTraceBGSepPlay[];
+extern const char g_AtelTraceBGSepFade[];
+extern const char g_AtelTraceBGSepNoFade[];
+extern const char g_AtelTraceBGSepContinue[];
+extern const char g_AtelTraceBGSepTrans[];
+extern const char g_AtelTraceEventJump[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 void AtelClearLoveParamDisable(void) {
     g_AtelLoveParamDisable = 0;
 }
@@ -89,6 +122,7 @@ void AtelRegistBattleEndMovieFadeout(int a, int b, int c) {
     g_AtelBattleEndMovieFadeoutTime = a;
     g_AtelBattleEndMovieFadeoutFrames = b;
     g_AtelBattleEndMovieFadeoutWait = c;
+    ATEL_TRACE(g_AtelTraceEndMovieFade, a, b, c);
 }
 
 void AtelClearSepQueue(void) {
@@ -107,6 +141,7 @@ void Atel_FadeOutQueuedSeps(void) {
     int i;
 
     for (i = 0; i < g_AtelSepQueueCount; i++) {
+        ATEL_TRACE(g_AtelTraceFadeQueuedSep, g_AtelSepQueueIds[i], g_AtelSepQueueFades[i]);
         SndSepVolumeFadeOut(g_AtelSepQueueIds[i], g_AtelSepQueueFades[i]);
     }
     AtelClearSepQueue();
@@ -114,18 +149,23 @@ void Atel_FadeOutQueuedSeps(void) {
 
 void AtelBindEff2On(Actor *a, int mode) {
     op_et_bindeff2(a->character);
+    ATEL_TRACE(g_AtelTraceEff2Bind, a->id, a->character);
     op_et_bindeff2_draw_on(a->character);
+    ATEL_TRACE(g_AtelTraceEff2DrawOn, a->id, a->character);
     switch (mode) {
     case 0:
         op_et_bindeff2_walk_on(a->character);
+        ATEL_TRACE(g_AtelTraceEff2WalkOn, a->id, a->character);
         a->flags38.raw |= 0x20;
         break;
     case 1:
         op_et_bindeff2_breath_on(a->character);
+        ATEL_TRACE(g_AtelTraceEff2BreathOn, a->id, a->character);
         a->flags38.raw |= 0x40;
         break;
     case 2:
         op_et_bindeff2_water_on(a->character);
+        ATEL_TRACE(g_AtelTraceEff2BreathOn, a->id, a->character);
         a->flags38.raw |= 0x80;
         break;
     }
@@ -135,20 +175,25 @@ void AtelBindEff2OffSome(Actor *a, int mode) {
     switch (mode) {
     case 0:
         op_et_bindeff2_walk_off(a->character);
+        ATEL_TRACE(g_AtelTraceEff2WalkOff, a->id, a->character);
         a->flags38.raw &= ~0x20;
         break;
     case 1:
         op_et_bindeff2_breath_off(a->character);
+        ATEL_TRACE(g_AtelTraceEff2BreathOff, a->id, a->character);
         a->flags38.raw &= ~0x40;
         break;
     case 2:
         op_et_bindeff2_water_off(a->character);
+        ATEL_TRACE(g_AtelTraceEff2BreathOff, a->id, a->character);
         a->flags38.raw &= ~0x80;
         break;
     }
     if ((a->flags38.bits.b5 | a->flags38.bits.b6 | a->flags38.bits.b7) == 0) {
         op_et_bindeff2_draw_off(a->character);
+        ATEL_TRACE(g_AtelTraceEff2DrawOff, a->id, a->character);
         op_et_bindeff2_off(a->character);
+        ATEL_TRACE(g_AtelTraceEff2Off, a->id, a->character);
     }
 }
 
@@ -175,7 +220,11 @@ void Atel_PlayTimeUpdate(void)
     int v;
 
     g_AtelPlayTimeFrames++;
+#ifdef FFX_ATEL_FIXED_60
+    limit = 60;
+#else
     limit = FFXGetVideoMode() ? 50 : 60;
+#endif
     if (g_AtelPlayTimeFrames >= limit) {
         v = r->playSeconds;
         if (v < 0) {
@@ -228,14 +277,17 @@ void AtelSetEffectState(int v) {
 }
 
 void AtelClearSepGroupMask(void) {
+    ATEL_TRACE(g_AtelTraceClearSepGroups);
     g_AtelSepGroupMask = 0;
 }
 
 void AtelClearSepGroup(int bit) {
+    ATEL_TRACE(g_AtelTraceClearSepGroup, bit);
     g_AtelSepGroupMask &= ~(1 << bit);
 }
 
 void AtelSetSepGroup(int bit) {
+    ATEL_TRACE(g_AtelTraceSetSepGroup, bit);
     g_AtelSepGroupMask |= 1 << bit;
 }
 
@@ -298,6 +350,7 @@ int AtelGetBinHdrExpandAddChr(ScrBlobQ *p) {
     if (q != 0) {
         v = q->addChr;
     }
+    ATEL_TRACE(g_AtelTraceAddChrCount, v);
     return v;
 }
 
@@ -546,7 +599,13 @@ u16 *AtelGetEventExpandList(int dump) {
     }
     AtelSetCurrentCtrl(old);
     if (dump != 0) {
-        for (n = *tbl; n != 0; n--) {
+        u16 *entry = tbl;
+        int i;
+
+        n = *entry++;
+        ATEL_TRACE(g_AtelTraceBindTotal, n);
+        for (i = 0; i < n; i++) {
+            ATEL_TRACE(g_AtelTraceBindChar, *entry++);
         }
     }
     return tbl;
@@ -710,10 +769,13 @@ void Atel_LoadEventSeps(ScrBlobQ *unused, int mode, int bit) {
     }
     AtelSetCurrentCtrl(old);
     if (arr[0] != -1) {
+        ATEL_TRACE(g_AtelTraceSepClearMask);
         SndSepClearMask(arr[0], arr[1], arr[2], arr[3], arr[4], arr[5], arr[6], arr[7]);
     } else {
+        ATEL_TRACE(g_AtelTraceSepClearAll);
         SndSepClearAll();
     }
+    ATEL_TRACE(g_AtelTraceSepRegistDone);
     AtelClearSepGroupMask();
 }
 
@@ -768,6 +830,7 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
     int n = Atel_BinTableCount(p);
     int i;
 
+    ATEL_TRACE(g_AtelTraceBGSepTotal, n);
     if (flag != 0) {
         Atel_FadeOutQueuedSeps();
     }
@@ -808,9 +871,21 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
             playVol = (bits & 0x1C00) ? 0 : vol;
             for (j = 0; j < g_AtelSepLoadCount; j++) {
                 if (g_AtelSepLoads[j].flags & 0x8000) {
+#ifdef FFX_TARGET_SEP28
+                    int different;
+
+                    {
+                        /* DEBT(REG): release v0 before the matching sound is logged. */
+                        register int kept EE_ONLY(__asm__("$2")) = g_AtelSepLoads[j].id;
+                        different = id != kept;
+                    }
+                    if (different) {
+#else
                     if (id != g_AtelSepLoads[j].id) {
+#endif
                         ok = 1;
                     } else {
+                        ATEL_TRACE(g_AtelTraceBGSepMatch, id, id);
                         ok = 0;
                         break;
                     }
@@ -819,6 +894,7 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
             if (ok != 0) {
                 int fade;
 
+                ATEL_TRACE(g_AtelTraceBGSepPlay, id, playVol);
                 SndSepPlay(id, 0x3F, playVol);
                 fade = 0;
                 if (bits & 0x400) {
@@ -831,8 +907,13 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
                     fade = 0x168;
                 }
                 if (fade != 0) {
+                    ATEL_TRACE(g_AtelTraceBGSepFade, id, fade, vol);
                     SndSepVolumeTranslate(id, fade, vol);
+                } else {
+                    ATEL_TRACE(g_AtelTraceBGSepNoFade);
                 }
+            } else {
+                ATEL_TRACE(g_AtelTraceBGSepContinue, id);
             }
         }
     }
@@ -869,6 +950,7 @@ void Atel_TranslateBGSeps(int a, int b, int c) {
                     } else {
                         vol = AtelScaleSepFadeFrames(b);
                     }
+                    ATEL_TRACE(g_AtelTraceBGSepTrans, id, a, vol);
                     SndSepVolumeTranslate(id, a, vol);
                 }
             }
@@ -890,6 +972,12 @@ void AtelClearCtrlSepHeader(int id) {
 
 int AtelGetMapIndex(ScrBlobQ *p, int i) {
     int v = p->cameraOffset;
+#ifdef FFX_TARGET_JP
+    if (v == 0) {
+        return -1;
+    }
+    return ((CamInfo *)((char *)p + v))[i].mapIndex;
+#else
     AtelExpansionExtra *s;
 
     if (v == 0) {
@@ -902,9 +990,15 @@ int AtelGetMapIndex(ScrBlobQ *p, int i) {
         if (s->localizedMapsOffset != 0) {
             int lang = FFXGetLang();
 
+#ifndef FFX_MSG_EARLY
+#ifdef FFX_MSG_US
+            if (FFXGetLang() == 0 && TkGetSaveConfigEnglish() != 0) {
+#else
             if (TkGetSaveConfigEnglish() != 0) {
+#endif
                 lang = 1;
             }
+#endif
             if (lang >= 16) {
                 lang = 0;
             }
@@ -920,6 +1014,7 @@ int AtelGetMapIndex(ScrBlobQ *p, int i) {
         printf(g_AtelMapIndexDefaultFmt, v);
     }
     return v;
+#endif
 }
 
 int AtelGetMapFileCdPos(int n) {
@@ -949,6 +1044,7 @@ int AtelGetMapFadeType(void) {
 void AtelSetEventJump2(int a, int b, int c) {
     int s;
 
+    ATEL_TRACE(g_AtelTraceEventJump);
     if (g_AtelCurCtrlWork->flags.w & 0x80) {
         AtelUcOff();
         TkSetEventJump(a, b);

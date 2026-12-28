@@ -65,7 +65,7 @@ void func_00E394(s32 ch, s32 pause) {
         return;
     }
     D_018724++;
-    v = (VoiceInfo *)D_0192F0 + *(u8 *)(s->f0 + 311);
+    v = (VoiceInfo *)D_0192F0 + *(u8 *)(s->f0 + IOP_TRACK_TAIL(311));
     if (pause != 0) {
         v->f4C |= 8;
         imp_libsd_5(v->f58 | 0x0300, 0x7fff);

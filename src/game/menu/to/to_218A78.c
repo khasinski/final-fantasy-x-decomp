@@ -59,7 +59,7 @@ void TOBtlDrawInfoWin(int chr, int x, int y)
         if (halved != 0) {
             h += 0x10;
         }
-        if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+        if (TO_USE_JAPANESE_FONT()) {
             if (g_TOBtlInfoWinParam.statusCount > 0) {
                 h += 0x12;
             }
@@ -105,7 +105,7 @@ void TOBtlDrawInfoWin(int chr, int x, int y)
         }
         if (g_TOBtlInfoWinParam.statusCount > 0) {
             rowY += 2;
-            if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+            if (TO_USE_JAPANESE_FONT()) {
                 TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x10, 5);
             } else {
                 TOBtlDrawGradientBarThreePart(rowX, rowY, 0xA3, 0x16, 5);
@@ -334,7 +334,7 @@ void TOBtlDrawInfoWinStatus(int unusedChr, int x, int y)
         }
     }
     text = MsMenuGetText(1, g_TOBtlInfoWinParam.statusText[g_TOBtlInfoWinParam.statusIndex], 1);
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         TOTextWidth12Out(text, &size[0]);
         TOMkpStrFontMCode(text, x + (0xA9 - size[0]) / 2, y);
     } else {
@@ -640,11 +640,19 @@ void TOBtlCtrlLimitTimer(void)
 
     if (g_TOBtlLimitTimer.state == 2) {
         g_TOBtlLimitTimer.elapsedFrames += 1.0f;
+#ifdef FFX_MSG_LEGACY
+        g_TOBtlLimitTimer.remaining = g_TOBtlLimitTimer.duration - g_TOBtlLimitTimer.elapsedFrames / 30.0f;
+#else
+#ifdef FFX_TARGET_JP_INTL
+        if (FFXGetLang() == 0 || FFXGetLang() == 1) {
+#else
         if (TOGetFFXVideoMode() == 0) {
+#endif
             g_TOBtlLimitTimer.remaining = g_TOBtlLimitTimer.duration - g_TOBtlLimitTimer.elapsedFrames / 30.0f;
         } else {
             g_TOBtlLimitTimer.remaining = g_TOBtlLimitTimer.duration - g_TOBtlLimitTimer.elapsedFrames / 25.0f;
         }
+#endif
         if (g_TOBtlLimitTimer.remaining <= 0.0) {
             g_TOBtlLimitTimer.remaining = 0.0f;
             g_TOBtlLimitTimer.displayed = 0.0f;
@@ -1481,17 +1489,34 @@ void TOBtlDrawStatusLimitGauge(int fillW, int x, int y);
         ToMakeBtlEasyEdgeFontChrName(x + 0x32, y + 0x13, x + 0x32 + width, y + 0x13, 0x80000000, 0x80000000); \
     }
 
+#ifdef FFX_MSG_EARLY
+#define DRAW_ROW_NAME_JP(i, x, y) \
+    { \
+        w = TOTextWidth12Raw(MsGetRamChrName(g_TOBtlStatusWinChrIds[i])); \
+        TOMkpStrFontMCodeColour(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color); \
+    }
+#else
+#define DRAW_ROW_NAME_JP(i, x, y) \
+    { \
+        w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1); \
+        TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color, 1); \
+    }
+#endif
+
 /* Name of the character in row i, its right end at x. Uses w and h. */
+#ifdef FFX_TARGET_JP
+#define DRAW_ROW_NAME DRAW_ROW_NAME_JP
+#else
 #define DRAW_ROW_NAME(i, x, y) \
     { \
-        if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) { \
-            w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1); \
-            TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color, 1); \
+        if (TO_USE_JAPANESE_FONT()) { \
+            DRAW_ROW_NAME_JP(i, x, y); \
         } else { \
             _TOGetMessageWH(0, MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), &w, &h, 0, 0); \
             TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlStatusWinChrIds[i]), x - w, y, g_TOBtlStatusWinEnt[i].hp_color); \
         } \
     }
+#endif
 
 void TOBtlDrawStatusWin(void)
 {
@@ -1593,7 +1618,7 @@ void TOBtlDrawStatusWin(void)
                             g_TOBtlStatusWinEnt[i].st_index = 0;
                         }
                     }
-                    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+                    if (TO_USE_JAPANESE_FONT()) {
                         TOMkpStrFontMCode(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].st_index], 1), hpIconPos[0], hpValuePos[1]);
                     } else {
                         TOMkpBaseMesFontPlain(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].st_index], 1), hpIconPos[0], hpValuePos[1]);

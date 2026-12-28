@@ -180,5 +180,7 @@ void MsBattleCameraFree(void)
         MsAtelFreeCameraID(2, i);
         MsAtelFreeCameraID(3, i);
     }
+#if !defined(FFX_BTL_LEGACY) || defined(FFX_TARGET_USA)
     MsScreenFocusReset();
+#endif
 }

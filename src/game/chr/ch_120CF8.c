@@ -9,6 +9,12 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
+#ifdef FFX_TARGET_OPM
+#include "ch_func_check.h"
+extern char g_MapIdSource[], g_MapIdEventExpr[], g_MapIdEventSetError[], g_MapIdEventGetError[];
+extern char g_MapIdDumpHeader[], g_MapIdDumpFmt[], g_MapIdDumpEnd[];
+extern char g_MapIdEffectTableExpr[], g_MapIdEffectExpr[];
+#endif
 
 float Sg_IdGetZoom(void)
 {
@@ -429,23 +435,36 @@ u32 Ch_IdGetShade2(Chr *chr)
 
 void Sg_IdSetMapTable(s32 i, s32 v)
 {
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_MapId, i >= 0x30 && i <= 0x3F, g_MapIdEventExpr, 518, g_MapIdEventSetError);
+#endif
     g_ChrIdMapTable[i - 0x30] = v;
 }
 
 s32 Sg_IdGetMapTable(s32 i)
 {
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_MapId, i >= 0x30 && i <= 0x3F, g_MapIdEventExpr, 523, g_MapIdEventGetError);
+#endif
     return g_ChrIdMapTable[i - 0x30];
 }
 
+/* Dump the sixteen event IDs. Retail builds keep the loop without the prints. */
 void func_00121BC8(void)
 {
-    s32 remaining;
+    s32 i;
 
-    remaining = 0xF;
-    do
-    {
-        remaining -= 1;
-    } while (remaining >= 0);
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_MapIdDumpHeader);
+#endif
+    for (i = 0; i < 16; i++) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_MapIdDumpFmt, i + 1, g_ChrIdMapTable[i]);
+#endif
+    }
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_MapIdDumpEnd);
+#endif
 }
 
 void Ch_IdSetDefPid(Chr *chr)
@@ -458,14 +477,23 @@ s32 Ch_IdGetEffect(Chr *chr)
     return (chr->surface >> 9) & 0x3;
 }
 
+#ifdef FFX_TARGET_OPM
+void Sg_IdSetEffectTableIndex(int v)
+#else
 void Sg_IdSetEffectTableIndex(s8 v)
+#endif
 {
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_MapId, v == 0 || v == 1, g_MapIdEffectTableExpr, 552, 0);
+#endif
     g_SgIdEffectTableIndex = v;
 }
 
-void Sg_IdSetEffectTable(s32 i, int vArg)
+void Sg_IdSetEffectTable(s32 i, int v)
 {
-    u8 v = vArg;
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_MapId, i <= 3, g_MapIdEffectExpr, 557, 0);
+#endif
     g_SgIdEffectTables[i + g_SgIdEffectTableIndex * 4] = v;
 }
 

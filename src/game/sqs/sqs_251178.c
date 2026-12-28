@@ -13,6 +13,73 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 
+/* Packet IDs sent to IOPSOUND. The original Japanese driver numbers the
+ * contiguous group starting at SoundMuteSet two slots earlier. The sort
+ * switch moves by one. Direct SIF RPC numbers are independent. */
+enum {
+#ifdef FFX_TARGET_JP
+    SQS_CMD_SPU_MEMORY_SORT_SWITCH = 4,
+    SQS_CMD_SOUND_MUTE_SET = 7,
+#else
+    SQS_CMD_SPU_MEMORY_SORT_SWITCH = 5,
+    SQS_CMD_SOUND_MUTE_SET = 9,
+#endif
+    SQS_CMD_SET_REVERB,
+    SQS_CMD_SET_REVERB_DEPTH,
+    SQS_CMD_SET_REVERB_PLAY_SWITCH,
+    SQS_CMD_WAVE_FREE,
+    SQS_CMD_WAVE_SLOT_FREE_ALL,
+    SQS_CMD_WAVE_SLOT_LOAD,
+    SQS_CMD_WAVE_QUEUE_LOAD,
+    SQS_CMD_BATTLE_WAVE_DATA_SEND,
+    SQS_CMD_MUSIC_STOP,
+    SQS_CMD_MUSIC_CLEAR,
+    SQS_CMD_MUSIC_DATA_SEND,
+    SQS_CMD_MUSIC_DATA_READ,
+    SQS_CMD_MUSIC_START,
+    SQS_CMD_MUSIC_PHRASE_PLAY,
+    SQS_CMD_MUSIC_PLAY_FAST,
+    SQS_CMD_MUSIC_CROSS_PLAY,
+    SQS_CMD_MUSIC_REPLAY_POINT_CLEAR,
+    SQS_CMD_MUSIC_REPLAY_POINT_SET,
+    SQS_CMD_MUSIC_VOLUME_DIRECT,
+    SQS_CMD_MUSIC_VOLUME_TRANSLATE,
+    SQS_CMD_MUSIC_TEMPO_DIRECT,
+    SQS_CMD_MUSIC_TEMPO_TRANSLATE,
+    SQS_CMD_MUSIC_PITCH_DIRECT,
+    SQS_CMD_MUSIC_PITCH_TRANSLATE,
+    SQS_CMD_MUSIC_MUTE_SET,
+    SQS_CMD_MUSIC_MULTI_PLAY,
+    SQS_CMD_MUSIC_VOLUME_FADE_OUT,
+    SQS_CMD_SE_STOP,
+    SQS_CMD_SE_BLOCK_DATA_SEND,
+    SQS_CMD_SE_SEPARATE_DATA_SEND,
+    SQS_CMD_SE_BLOCK_WAVE_LOAD,
+    SQS_CMD_SE_PLAY,
+    SQS_CMD_SE_TIME_PLAY,
+    SQS_CMD_SE_VOLUME_DIRECT,
+    SQS_CMD_SE_VOLUME_TRANSLATE,
+    SQS_CMD_SE_PAN_DIRECT,
+    SQS_CMD_SE_PAN_TRANSLATE,
+    SQS_CMD_SE_PITCH_DIRECT,
+    SQS_CMD_SE_PITCH_TRANSLATE,
+    SQS_CMD_SE_VOLUME_FADE_OUT,
+    SQS_CMD_VOICE_STOP,
+    SQS_CMD_STRAIGHT_STREAMING_STOP,
+    SQS_CMD_VOICE_STANDBY,
+    SQS_CMD_VOICE_START,
+    SQS_CMD_BATTLE_STREAMING_START,
+    SQS_CMD_SHOUT_STREAMING_START,
+    SQS_CMD_STRAIGHT_STREAMING_START,
+    SQS_CMD_STRAIGHT_STREAMING_DIGITAL_MODE_SET,
+    SQS_CMD_VOICE_VOLUME_DIRECT,
+    SQS_CMD_VOICE_VOLUME_TRANSLATE,
+    SQS_CMD_VOICE_PAN_DIRECT,
+    SQS_CMD_VOICE_PAN_TRANSLATE,
+    SQS_CMD_STRAIGHT_STREAMING_VOLUME_DIRECT,
+    SQS_CMD_STRAIGHT_STREAMING_VOLUME_TRANSLATE,
+};
+
 int SqsIopCommandSend(void);
 
 int Sqs_CallRpc(int cmd, int nowait)
@@ -52,7 +119,7 @@ void SqsIopCommandAppend(int cmd, sptr a, int b, int c, int d, int e, int f, int
     u16 *dst;
 
     switch (cmd) {
-    case 0x34:
+    case SQS_CMD_VOICE_STANDBY:
         if ((int *)(g_SqsCmdPacketCursor + 4) > &g_SqsIopWaveInfoBuf) {
             if (g_SqsDebugFlags & 1) {
                 printf(g_SqsRequestOverMsg);
@@ -65,7 +132,7 @@ void SqsIopCommandAppend(int cmd, sptr a, int b, int c, int d, int e, int f, int
         strcpy((char *)&g_SqsCmdPacketCursor->wC, (const char *)a);
         g_SqsCmdPacketCursor += 4;
         break;
-    case 0xE:
+    case SQS_CMD_WAVE_SLOT_FREE_ALL:
         if ((int *)(g_SqsCmdPacketCursor + 2) > &g_SqsIopWaveInfoBuf) {
             if (g_SqsDebugFlags & 1) {
                 printf(g_SqsRequestOverMsg);
@@ -285,9 +352,21 @@ void SqsSetPlayMode(int a)
 
 void SqsSpuMemorySortSwitch(int a)
 {
-    SqsIopCommandAppend(0x5, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SPU_MEMORY_SORT_SWITCH, a, 0, 0, 0, 0, 0, 0);
 }
 
+#ifdef FFX_TARGET_JP
+/* No EE callers remain to identify these two one-argument commands. */
+void SqsCommand05(int a)
+{
+    SqsIopCommandAppend(5, a, 0, 0, 0, 0, 0, 0);
+}
+
+void SqsCommand06(int a)
+{
+    SqsIopCommandAppend(6, a, 0, 0, 0, 0, 0, 0);
+}
+#else
 void SqsSetSeAllTrackAlloc(int a)
 {
     SqsIopCommandAppend(0x6, a, 0, 0, 0, 0, 0, 0);
@@ -302,10 +381,11 @@ void SqsSetMusicKeyScaleSwitch(int a)
 {
     SqsIopCommandAppend(0x8, a, 0, 0, 0, 0, 0, 0);
 }
+#endif
 
 void SqsSoundMuteSet(int a, int b)
 {
-    SqsIopCommandAppend(0x9, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SOUND_MUTE_SET, a, b, 0, 0, 0, 0, 0);
 }
 
 void SqsSetReverb(int a, int b, int c, int d, int e)
@@ -318,7 +398,7 @@ void SqsSetReverb(int a, int b, int c, int d, int e)
     } else {
         c = c << 8;
     }
-    SqsIopCommandAppend(10, a, b, c & 0xFFFF, d & 0x7F, e & 0x7F, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SET_REVERB, a, b, c & 0xFFFF, d & 0x7F, e & 0x7F, 0, 0);
     SqsIopCommandSend();
 }
 
@@ -332,30 +412,30 @@ void SqsSetReverbDepth(int a, int b)
     } else {
         b <<= 8;
     }
-    SqsIopCommandAppend(0xB, a, (u16)b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SET_REVERB_DEPTH, a, (u16)b, 0, 0, 0, 0, 0);
 }
 
 void SqsSetReverbPlaySwitch(int a)
 {
-    SqsIopCommandAppend(0xC, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SET_REVERB_PLAY_SWITCH, a, 0, 0, 0, 0, 0, 0);
 }
 
 int SqsWaveFree(int a)
 {
-    SqsIopCommandAppend(0xD, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_WAVE_FREE, a, 0, 0, 0, 0, 0, 0);
     return *g_SqsRpcRecvBuf;
 }
 
 int SqsWaveSlotFreeAll(void *list)
 {
-    SqsIopCommandAppend(0xE, (sptr)list, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_WAVE_SLOT_FREE_ALL, (sptr)list, 0, 0, 0, 0, 0, 0);
     return *g_SqsRpcRecvBuf;
 }
 
 int SqsWaveSlotLoad(int a, int b)
 {
     SqsReportStandby();
-    SqsIopCommandAppend(0xF, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_WAVE_SLOT_LOAD, a, b, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
     SqsReportStandbyStatus(1);
     return *g_SqsRpcRecvBuf;
@@ -364,7 +444,7 @@ int SqsWaveSlotLoad(int a, int b)
 void SqsWaveQueueLoad(void)
 {
     SqsReportStandby();
-    SqsIopCommandAppend(0x10, 0, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_WAVE_QUEUE_LOAD, 0, 0, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
 
@@ -393,15 +473,24 @@ void SqsBattleWaveDataSend(SqsBankHdr *p, int unusedSize)
         size = 0x31000;
     }
     SqsSifDmaStart(1, p, g_SqsIopWaveBufAddr, size);
-    SqsIopCommandAppend(0x11, 0, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_BATTLE_WAVE_DATA_SEND, 0, 0, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
 
-void SqsInitWaveInfo(void *src, int unused, int v)
+/* JP passes the actual transfer size, later drivers use fixed buffers. */
+#ifdef FFX_TARGET_JP
+#define SQS_INFO_SIZE(size, fixed) (size)
+#define SQS_STREAM_SIZE 0xC800
+#else
+#define SQS_INFO_SIZE(size, fixed) (fixed)
+#define SQS_STREAM_SIZE g_SqsStraightStreamAreaSize
+#endif
+
+void SqsInitWaveInfo(void *src, int size, int v)
 {
     if (g_SqsIopInitArg == 0) {
         if (src != 0) {
-            SqsSifDmaStart(1, src, g_SqsIopWaveInfoBuf, 0x5000);
+            SqsSifDmaStart(1, src, g_SqsIopWaveInfoBuf, SQS_INFO_SIZE(size, 0x5000));
             SqsSifDmaState(1, 1);
         }
         *g_SqsRpcSendBuf = v;
@@ -412,7 +501,7 @@ void SqsInitWaveInfo(void *src, int unused, int v)
 void SqsInitMusicInfo(void *a, int b, int c) {
     if (g_SqsIopInitArg == 0) {
         if (a != 0) {
-            SqsSifDmaStart(1, a, g_SqsMusicInfoDst, 0x800);
+            SqsSifDmaStart(1, a, g_SqsMusicInfoDst, SQS_INFO_SIZE(b, 0x800));
             SqsSifDmaState(1, 1);
         }
         g_SqsRpcSendBuf[0] = c;
@@ -434,7 +523,7 @@ void SqsInitMusicInfoHdd(const char *a)
 
 void iMusicClear(int a)
 {
-    SqsIopCommandAppend(0x13, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_CLEAR, a, 0, 0, 0, 0, 0, 0);
 }
 
 int SqsMusicDataSend(SqsMusicHeader *m)
@@ -452,7 +541,7 @@ int SqsMusicDataSend(SqsMusicHeader *m)
     } else if (size > 0 && size <= 0x10000) {
         SqsReportStandby();
         SqsSifDmaStart(1, m, g_SqsIopMusicBufAddr, size);
-        SqsIopCommandAppend(0x14, 0, 0, 0, 0, 0, 0, 0);
+        SqsIopCommandAppend(SQS_CMD_MUSIC_DATA_SEND, 0, 0, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
         printf(g_SqsMusicSizeErrFmt, size);
@@ -463,92 +552,92 @@ int SqsMusicDataSend(SqsMusicHeader *m)
 void SqsMusicDataRead(int a)
 {
     SqsReportStandby();
-    SqsIopCommandAppend(0x15, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_DATA_READ, a, 0, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
 
 void iMusicStop(int a)
 {
-    SqsIopCommandAppend(0x12, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_STOP, a, 0, 0, 0, 0, 0, 0);
 }
 
 void iMusicStart(int a)
 {
-    SqsIopCommandAppend(0x16, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_START, a, 0, 0, 0, 0, 0, 0);
     g_SqsMusicStartFlag = 1;
 }
 
 void iMusicPhrasePlay(int a, int b)
 {
-    SqsIopCommandAppend(0x17, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_PHRASE_PLAY, a, b, 0, 0, 0, 0, 0);
     g_SqsMusicStartFlag = 1;
 }
 
 void iMusicPlayFast(int a)
 {
-    SqsIopCommandAppend(0x18, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_PLAY_FAST, a, 0, 0, 0, 0, 0, 0);
     g_SqsMusicStartFlag = 1;
 }
 
 void iMusicCrossPlay(int a, int b)
 {
-    SqsIopCommandAppend(0x19, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_CROSS_PLAY, a, b, 0, 0, 0, 0, 0);
     g_SqsMusicStartFlag = 1;
 }
 
 void iMusicMultiPlay(int a)
 {
-    SqsIopCommandAppend(0x23, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_MULTI_PLAY, a, 0, 0, 0, 0, 0, 0);
 }
 
 void iMusicMuteSet(int a, int b)
 {
-    SqsIopCommandAppend(0x22, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_MUTE_SET, a, b, 0, 0, 0, 0, 0);
 }
 
 void iMusicVolumeDirect(int a, int b)
 {
-    SqsIopCommandAppend(0x1C, a, b & 0x7F, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_VOLUME_DIRECT, a, b & 0x7F, 0, 0, 0, 0, 0);
 }
 
 void iMusicVolumeTranslate(int a, int b, int c)
 {
-    SqsIopCommandAppend(0x1D, a, b, c & 0x7F, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_VOLUME_TRANSLATE, a, b, c & 0x7F, 0, 0, 0, 0);
 }
 
 void iMusicVolumeFadeOut(int a, int b)
 {
-    SqsIopCommandAppend(0x24, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_VOLUME_FADE_OUT, a, b, 0, 0, 0, 0, 0);
 }
 
 void iMusicTempoDirect(u8 a)
 {
-    SqsIopCommandAppend(0x1E, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_TEMPO_DIRECT, a, 0, 0, 0, 0, 0, 0);
 }
 
 void iMusicTempoTranslate(int a, u8 b)
 {
-    SqsIopCommandAppend(0x1F, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_TEMPO_TRANSLATE, a, b, 0, 0, 0, 0, 0);
 }
 
 void iMusicPitchDirect(int a, int b)
 {
-    SqsIopCommandAppend(0x20, ((a << 8) | b) & 0xFFFF, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_PITCH_DIRECT, ((a << 8) | b) & 0xFFFF, 0, 0, 0, 0, 0, 0);
 }
 
 void iMusicPitchTranslate(int a, int b, int c)
 {
-    SqsIopCommandAppend(0x21, a, ((b << 8) | c) & 0xFFFF, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_PITCH_TRANSLATE, a, ((b << 8) | c) & 0xFFFF, 0, 0, 0, 0, 0);
 }
 
 void iMusicReplayPointSet(void)
 {
-    SqsIopCommandAppend(0x1B, 0, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_REPLAY_POINT_SET, 0, 0, 0, 0, 0, 0, 0);
 }
 
 void iMusicReplayPointClear(int a)
 {
-    SqsIopCommandAppend(0x1A, a > 0xFF ? -1 : a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_MUSIC_REPLAY_POINT_CLEAR, a > 0xFF ? -1 : a, 0, 0, 0, 0, 0, 0);
 }
 
 int iMusicPlayStatus(int shift)
@@ -587,7 +676,7 @@ void SqsSeBlockDataSend(SqsSeBlockHeader *data)
     if (data->size > 0 && data->size <= 0x10000) {
         SqsReportStandby();
         SqsSifDmaStart(1, data, g_SqsIopMusicBufAddr, data->size);
-        SqsIopCommandAppend(0x26, 0, 0, 0, 0, 0, 0, 0);
+        SqsIopCommandAppend(SQS_CMD_SE_BLOCK_DATA_SEND, 0, 0, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
         printf(g_SqsSeBlockSendSizeErrFmt, g_SqsSoundTagStr, data->size);
@@ -608,7 +697,7 @@ void SqsSeSeparateDataSend(void *a, int b, int c)
     if (b > 0 && b <= 0x10000) {
         SqsReportStandby();
         SqsSifDmaStart(1, a, g_SqsIopMusicBufAddr, b);
-        SqsIopCommandAppend(0x27, b, c, 0, 0, 0, 0, 0);
+        SqsIopCommandAppend(SQS_CMD_SE_SEPARATE_DATA_SEND, b, c, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
         printf(g_SqsSeSepSendSizeErrFmt, g_SqsSoundTagStr, b);
@@ -620,7 +709,7 @@ void SqsSeBlockWaveLoad(int a, int b)
     if (b == 1) {
         SqsReportStandby();
     }
-    SqsIopCommandAppend(0x28, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_BLOCK_WAVE_LOAD, a, b, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
     if (b == 1) {
         SqsReportStandbyStatus(1);
@@ -652,7 +741,7 @@ int SqsSePlay(s32 a, s32 b, s32 c, s32 d)
     if (g_SqsSeTimePlayCounter == 0) {
         g_SqsSeTimePlayCounter = 1;
     }
-    SqsIopCommandAppend(0x29, a, g_SqsSeTimePlayCounter, b, c & 0x7F, d & 0x7F, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_PLAY, a, g_SqsSeTimePlayCounter, b, c & 0x7F, d & 0x7F, 0, 0);
     g_SqsStatusHistoryReply6.current |= 1;
     return g_SqsSeTimePlayCounter;
 }
@@ -662,51 +751,51 @@ int SqsSeTimePlay(int a, int b, int c, int d, int e) {
     if (g_SqsSeTimePlayCounter == 0) {
         g_SqsSeTimePlayCounter = 1;
     }
-    SqsIopCommandAppend(0x2A, a, g_SqsSeTimePlayCounter, b, c & 0x7F, d & 0x7F, e, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_TIME_PLAY, a, g_SqsSeTimePlayCounter, b, c & 0x7F, d & 0x7F, e, 0);
     g_SqsStatusHistoryReply6.current |= 1;
     return g_SqsSeTimePlayCounter;
 }
 
 void SqsSeStop(int a, int b)
 {
-    SqsIopCommandAppend(0x25, a, b, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_STOP, a, b, 0, 0, 0, 0, 0);
 }
 
 void SqsSeVolumeDirect(int a, int b, int c)
 {
-    SqsIopCommandAppend(0x2B, a, b, c & 0x7F, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_VOLUME_DIRECT, a, b, c & 0x7F, 0, 0, 0, 0);
 }
 
 void SqsSeVolumeTranslate(int a, int b, int c, int d)
 {
-    SqsIopCommandAppend(0x2C, a, b, c, d & 0x7F, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_VOLUME_TRANSLATE, a, b, c, d & 0x7F, 0, 0, 0);
 }
 
 void SqsSeVolumeFadeOut(int a, int b, int c)
 {
-    SqsIopCommandAppend(0x31, a, b, c, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_VOLUME_FADE_OUT, a, b, c, 0, 0, 0, 0);
 }
 
 void SqsSePanDirect(int a, int b, int c)
 {
-    SqsIopCommandAppend(0x2D, a, b, c & 0x7F, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_PAN_DIRECT, a, b, c & 0x7F, 0, 0, 0, 0);
 }
 
 void SqsSePanTranslate(int a, int b, int c, int d)
 {
-    SqsIopCommandAppend(0x2E, a, b, c, d & 0x7F, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_PAN_TRANSLATE, a, b, c, d & 0x7F, 0, 0, 0);
 }
 
 void SqsSePitchDirect(int a, int b, int c, int d)
 {
-    SqsIopCommandAppend(0x2F, a, b, ((c << 8) | d) & 0xFFFF, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_PITCH_DIRECT, a, b, ((c << 8) | d) & 0xFFFF, 0, 0, 0, 0);
 }
 
 void SqsSePitchTranslate(int a, int b, int c, int d, int e)
 {
     d <<= 8;
     d |= e;
-    SqsIopCommandAppend(0x30, a, b, c, d & 0xFFFF, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SE_PITCH_TRANSLATE, a, b, c, d & 0xFFFF, 0, 0, 0);
 }
 
 int SqsSePlayStatus(int shift)
@@ -723,7 +812,7 @@ int SqsSePlayStatus(int shift)
 
 void iVoiceStop(void)
 {
-    SqsIopCommandAppend(0x32, 0, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_VOICE_STOP, 0, 0, 0, 0, 0, 0, 0);
 }
 
 int iVoicePlayStatus(int a)
@@ -734,35 +823,35 @@ int iVoicePlayStatus(int a)
 void iVoiceStandby(const char *name, int b, int c)
 {
     SqsReportStandby();
-    SqsIopCommandAppend(0x34, (sptr)name, b, c, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_VOICE_STANDBY, (sptr)name, b, c, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
 
 void iVoiceStart(int a, int b)
 {
-    SqsIopCommandAppend(0x35, a & 0x7F, b & 0x7F, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_VOICE_START, a & 0x7F, b & 0x7F, 0, 0, 0, 0, 0);
     g_SqsVoiceStartFlag = 1;
     g_SqsVoicePlayFlag = 1;
 }
 
 void iVoiceVolumeDirect(int a)
 {
-    SqsIopCommandAppend(0x3A, a & 0x7F, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_VOICE_VOLUME_DIRECT, a & 0x7F, 0, 0, 0, 0, 0, 0);
 }
 
 void iVoiceVolumeTranslate(int a, int b)
 {
-    SqsIopCommandAppend(0x3B, a, b & 0x7F, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_VOICE_VOLUME_TRANSLATE, a, b & 0x7F, 0, 0, 0, 0, 0);
 }
 
 void iVoicePanDirect(int a)
 {
-    SqsIopCommandAppend(0x3C, a & 0x7F, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_VOICE_PAN_DIRECT, a & 0x7F, 0, 0, 0, 0, 0, 0);
 }
 
 void iVoicePanTranslate(int a, int b)
 {
-    SqsIopCommandAppend(0x3D, a, b & 0x7F, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_VOICE_PAN_TRANSLATE, a, b & 0x7F, 0, 0, 0, 0, 0);
 }
 
 typedef struct {
@@ -850,15 +939,17 @@ void func_00252F10(int a, int b) {
 
 void SqsStraightStreamingStop(void)
 {
-    SqsIopCommandAppend(0x33, 0, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_STRAIGHT_STREAMING_STOP, 0, 0, 0, 0, 0, 0, 0);
     g_SqsStraightHalfReadyMask = 3;
     g_SqsStraightStreamActive = 0;
 }
 
+#ifndef FFX_TARGET_JP
 void SqsStraightStreamingStopKeepPos(void)
 {
-    SqsIopCommandAppend(0x33, 1, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_STRAIGHT_STREAMING_STOP, 1, 0, 0, 0, 0, 0, 0);
 }
+#endif
 
 int SqsStraightStreamingNextHalf(void)
 {
@@ -882,7 +973,7 @@ int SqsStraightStreamingDigitalModeSet(int a)
 {
     SqsIopCommandSend();
     SqsReportStandby();
-    SqsIopCommandAppend(0x39, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_STRAIGHT_STREAMING_DIGITAL_MODE_SET, a, 0, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
     return 0;
 }
@@ -961,7 +1052,7 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
     } else {
         mode = 1;
         half = (g_SqsStraightPlaybackIndex & 1) ^ 1;
-        dst += half * (g_SqsStraightStreamAreaSize / 2);
+        dst += half * (SQS_STREAM_SIZE / 2);
     }
     g_SqsStraightHalfReadyMask &= ~(1 << half);
     FlushCache(0);
@@ -974,12 +1065,13 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
         }
     }
     if (a0 != 0 && g_SqsPlayMode == 2) {
-        s16 *p = (s16 *)a0;
+        s16 *block = (s16 *)a0;
         s16 *end;
-        n = g_SqsStraightStreamAreaSize / 2;
+        n = SQS_STREAM_SIZE / 2;
         end = (s16 *)(a0 + n);
 
         do {
+            s16 *p = block;
             s16 *next = p + 0x200;
             s16 *blk_end = p + 0x100;
 
@@ -987,8 +1079,8 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
                 p[0] = p[0x100] = (u32)(p[0] + p[0x100]) >> 1;
                 p++;
             } while (p < blk_end);
-            p = next;
-        } while (p < end);
+            block = next;
+        } while (block < end);
     }
     n = 0;
     transfer = g_SqsSifDmaTransfers;
@@ -996,10 +1088,10 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
         g_SqsSifDmaTransfers[0].eeAddress = a1;
         transfer->iopAddress = buf_addr;
         n = 1;
-        if (g_SqsStraightStreamAreaSize % 0x3000 != 0) {
+        if (SQS_STREAM_SIZE % 0x3000 != 0) {
             transfer->size = (a3 % 6 == 0) ? 0x2300 : 0x1C00;
         } else {
-            transfer->size = (g_SqsStraightStreamAreaSize / 0x3000) * 0x700;
+            transfer->size = (SQS_STREAM_SIZE / 0x3000) * 0x700;
         }
         transfer->attributes.word = SIF_DMA_NORMAL;
         transfer++;
@@ -1008,7 +1100,7 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
         transfer->eeAddress = a0;
         transfer->iopAddress = dst;
         n++;
-        transfer->size = g_SqsStraightStreamAreaSize / 2;
+        transfer->size = SQS_STREAM_SIZE / 2;
         transfer->attributes.word = SIF_DMA_NORMAL;
     } else if (a2 != 0) {
         transfer->eeAddress = a2;
@@ -1042,7 +1134,7 @@ void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
 
 void SqsStraightStreamingStart(void)
 {
-    SqsIopCommandAppend(0x38, g_SqsStraightStreamSendFlags, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_STRAIGHT_STREAMING_START, g_SqsStraightStreamSendFlags, 0, 0, 0, 0, 0, 0);
     g_SqsStraightIopPlaybackIndex = 0;
     g_SqsStraightStreamActive = 1;
     g_SqsStraightStreamStatus.missedHalf = 0;
@@ -1050,12 +1142,12 @@ void SqsStraightStreamingStart(void)
 
 void SqsStraightStreamingVolumeDirect(int a)
 {
-    SqsIopCommandAppend(0x3E, a & 0x7F, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_STRAIGHT_STREAMING_VOLUME_DIRECT, a & 0x7F, 0, 0, 0, 0, 0, 0);
 }
 
 void SqsStraightStreamingVolumeTranslate(int a, int b)
 {
-    SqsIopCommandAppend(0x3F, a, b & 0x7F, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_STRAIGHT_STREAMING_VOLUME_TRANSLATE, a, b & 0x7F, 0, 0, 0, 0, 0);
 }
 
 
@@ -1099,7 +1191,7 @@ void SqsBattleStreamingDataSend(sptr a, sptr b)
 
 void SqsBattleStreamingStart(int a, int b, int c)
 {
-    SqsIopCommandAppend(0x36, a & 1, b & 0x7F, c & 0x7F, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_BATTLE_STREAMING_START, a & 1, b & 0x7F, c & 0x7F, 0, 0, 0, 0);
     g_SqsVoiceStartFlag = 1;
     g_SqsVoicePlayFlag = 1;
 }
@@ -1138,7 +1230,7 @@ void SqsShoutStreamingDataSend(sptr a, int b) {
 
 void SqsShoutStreamingStart(int a, int unusedB, int unusedC)
 {
-    SqsIopCommandAppend(0x37, a, 0x40, 0x7F, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SHOUT_STREAMING_START, a, 0x40, 0x7F, 0, 0, 0, 0);
     g_SqsShoutStartFlag = 1;
     g_SqsShoutPlayState = 1;
 }
@@ -1326,6 +1418,7 @@ void SqsPrintSePlayInfo(void)
     Sqs_CallRpc(0x26, 0);
 }
 
+#ifndef FFX_TARGET_JP
 void SqsSetCycleMode(int a)
 {
     SqsIopCommandAppend(0x4, a, 0, 0, 0, 0, 0, 0);
@@ -1336,6 +1429,7 @@ void SqsSetStraightStreamAreaSize(int a)
     g_SqsStraightStreamAreaSize = a;
     SqsIopCommandAppend(0x40, a, 0, 0, 0, 0, 0, 0);
 }
+#endif
 
 int SqsInitIop(int a)
 {
@@ -1371,7 +1465,9 @@ int SqsInitIop(int a)
     g_SqsMusicInfoDst = g_SqsRpcRecvBuf[2];
     g_SqsIopWaveBufAddr = g_SqsRpcRecvBuf[3];
     g_SqsIopShoutBufAddr = g_SqsRpcRecvBuf[4];
+#ifndef FFX_TARGET_JP
     g_SqsStraightStreamAreaSize = 0xC800;
+#endif
     g_SqsDebugFlags = 1;
     p = &g_SqsIopStatus[15];
     for (i = 16; i != 0; i--) {

@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_log.h"
 
 typedef struct {
     u8 *f0;
@@ -52,7 +53,7 @@ void func_00E54C(s32 idx, s32 pan, s32 vol) {
     s8 *buf;
 
     if (D_019350 & 3) {
-        imp_sysmem_14(D_016418, D_016444, D_016458, D_016460);
+        IOP_LOG(D_016418, D_016444, D_016458, D_016460);
         return;
     }
     buf = &D_06D3F0[(idx & 1) << 16];
@@ -84,7 +85,7 @@ void func_00E54C(s32 idx, s32 pan, s32 vol) {
         s->f58 = 0;
         func_00D014(1, s->f3C);
     } else {
-        imp_sysmem_14(D_0164B0, D_016444, D_0164A8, D_016460);
+        IOP_LOG(D_0164B0, D_016444, D_0164A8, D_016460);
     }
     func_00EFBC(6, D_018754[1].f1C);
 }
@@ -93,7 +94,7 @@ void func_00E6D0(s32 idx, s32 pan, s32 vol) {
     s8 *buf;
 
     if (D_019350 & 3) {
-        imp_sysmem_14(D_016418, D_016444, D_016458, D_016460);
+        IOP_LOG(D_016418, D_016444, D_016458, D_016460);
         return;
     }
     buf = D_09E3F0 + ((s32 *)D_09E3F0)[idx];
@@ -125,7 +126,7 @@ void func_00E6D0(s32 idx, s32 pan, s32 vol) {
         s->f58 = 0;
         func_00D014(2, s->f3C);
     } else {
-        imp_sysmem_14(D_0164F4, D_016444, D_0164A8, D_016460);
+        IOP_LOG(D_0164F4, D_016444, D_0164A8, D_016460);
     }
     func_00EFBC(5, D_018754[0].f1C);
 }

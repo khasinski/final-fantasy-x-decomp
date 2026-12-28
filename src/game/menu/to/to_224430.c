@@ -15,6 +15,10 @@
 #include "ffx/globals.h"
 #include "ffx/menu_screens.h"
 
+#ifdef FFX_MSG_EARLY
+void TOReadMessageFileAsync(int id, void *buf, int unused);
+#endif
+
 void TkMenuCtrlWorldMap(Task *window)
 {
     s32 *state = &window->control.step;
@@ -33,7 +37,11 @@ void TkMenuCtrlWorldMap(Task *window)
         }
         break;
     case 2:
+#ifdef FFX_MSG_EARLY
+        TOReadMessageFileAsync(0x17, (void *)0x800000, 0);
+#else
         TODVDFileStartRead(0x12, 0x17, (void *)0x800000);
+#endif
         *state = 3;
         break;
     case 3:
@@ -155,6 +163,7 @@ void TOMenuDrawWorldMapWindow(Task *window)
         int rightA;
         int rightB;
         int place;
+        u8 *placeName;
 
         if (mapX != 0 || mapY != 0) {
             mapX /= 2;
@@ -174,7 +183,12 @@ void TOMenuDrawWorldMapWindow(Task *window)
         TOMkpShapePair(MENU_SHAPE_PLACE_PLATE_A2, MENU_SHAPE_PLACE_PLATE_BAR_A2, g_TkMenuMainPlateBX + minX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
         TOMkpShapeXY(0xEF, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX + minX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
         place = AtelGetPlaceId();
-        TODrawPlainTextDefault(AtelGetSaveDicName(place, MsGetSaveConfigEnglish()), g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX + minX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
+#ifdef FFX_MSG_EARLY
+        placeName = EE_PROTO(u8 *(*)(int), AtelGetSaveDicName)(place HOST_ONLY(, 0));
+#else
+        placeName = AtelGetSaveDicName(place, MsGetSaveConfigEnglish());
+#endif
+        TODrawPlainTextDefault(placeName, g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX + minX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
     }
     TOMenuDrawKickTmp();
 }

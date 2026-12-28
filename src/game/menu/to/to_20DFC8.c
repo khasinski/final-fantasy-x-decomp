@@ -1,6 +1,6 @@
 /* tu_234 0x20dfc8-0x20e248: low; ~TOSeqGetRect (config/tu_map.tsv) */
 /* Reads layout values by name from the scene data of the menu and battle windows: a rectangle, a point, a color or a
- * single number. A name that is not found gives zeros. The TO code fills its layout variables with them at boot and
+ * single number. Later releases return zeros for missing names. The TO code fills its layout variables with them at boot and
  * after a language change, and the TK menus read positions with them while they draw. */
 #include "common.h"
 #include "ffx/menu_queue.h"
@@ -13,6 +13,7 @@ void TOSeqGetRect(int bank, const char *name, s16 *x, s16 *y, s16 *w, s16 *h)
 {
     int handle = TkMenuGetParamHandle(bank, name);
 
+#ifndef FFX_MSG_LEGACY
     if (handle == 0) {
         *x = 0;
         *y = 0;
@@ -20,6 +21,7 @@ void TOSeqGetRect(int bank, const char *name, s16 *x, s16 *y, s16 *w, s16 *h)
         *h = 0;
         return;
     }
+#endif
     *x = TkMenuGetParamOffset(bank, handle, 0);
     *y = TkMenuGetParamOffset(bank, handle, 1);
     *w = TkMenuGetParamOffset(bank, handle, 2);
@@ -31,6 +33,7 @@ void TOSeqGetColorRGBA(int bank, const char *name, u8 *outR, u8 *outG, u8 *outB,
     int handle = TkMenuGetParamHandle(bank, name);
     u32 rgba;
 
+#ifndef FFX_MSG_LEGACY
     if (handle == 0) {
         *outR = 0;
         *outG = 0;
@@ -38,6 +41,7 @@ void TOSeqGetColorRGBA(int bank, const char *name, u8 *outR, u8 *outG, u8 *outB,
         *outA = 0;
         return;
     }
+#endif
     rgba = TkMenuGetParamOffset(bank, handle, 0);
     *outR = rgba;
     *outG = rgba >> 8;
@@ -49,9 +53,12 @@ void TOSeqGetColor(int bank, const char *name, int *out)
 {
     int handle = TkMenuGetParamHandle(bank, name);
 
+#ifndef FFX_MSG_LEGACY
     if (handle == 0) {
         *out = 0;
-    } else {
+    } else
+#endif
+    {
         *out = TkMenuGetParamOffset(bank, handle, 0);
     }
 }
@@ -60,10 +67,13 @@ void TOSeqGetPoint(int bank, const char *name, s16 *x, s16 *y)
 {
     int handle = TkMenuGetParamHandle(bank, name);
 
+#ifndef FFX_MSG_LEGACY
     if (handle == 0) {
         *x = 0;
         *y = 0;
-    } else {
+    } else
+#endif
+    {
         *x = TkMenuGetParamOffset(bank, handle, 0);
         *y = TkMenuGetParamOffset(bank, handle, 1);
     }
@@ -73,9 +83,12 @@ void TOSeqGetNum(int bank, const char *name, s16 *out)
 {
     int handle = TkMenuGetParamHandle(bank, name);
 
+#ifndef FFX_MSG_LEGACY
     if (handle == 0) {
         *out = 0;
-    } else {
+    } else
+#endif
+    {
         *out = TkMenuGetParamOffset(bank, handle, 0);
     }
 }

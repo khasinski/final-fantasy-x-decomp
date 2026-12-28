@@ -81,8 +81,13 @@ typedef struct DmaRegisterMap {
 /* DEBT(ORDER): the menu writes CHCR in the delay slot of the following call. */
 #define DMA_ENABLE_TAG_TRANSFER(channel) (((DmaChannelRegs *)(channel))->chcr.word |= 0x40)
 
+#ifdef FFX_TARGET_JP
+/* JP keeps the volatile mode write before the next SDK call. */
+#define DMA_SET_NORMAL_MODE(channel) ((channel)->chcr.bytes[0] &= 0xF3)
+#else
 /* DEBT(ORDER): the final mode byte store fills the next call's delay slot. */
 #define DMA_SET_NORMAL_MODE(channel) (((DmaChannelRegs *)(channel))->chcr.bytes[0] &= 0xF3)
+#endif
 
 /* The ABM and particle renderers load individual register addresses. */
 #define DMA_GIF_MADR (*(volatile u32 *)0x1000A010) /* volatile: DMA D2_MADR (GIF) (HW MMIO) */

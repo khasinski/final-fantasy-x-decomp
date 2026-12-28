@@ -10,10 +10,16 @@ extern DriverState *D_01936C;
 extern Voice *D_0192F0;
 extern s32 D_019328;
 
+#if IOP_SOUND_VERSION == 0x136
+s32 func_007D38(s32 se_id, s32 ticks) {
+    Track *trk;
+    ticks *= 96;
+    ticks /= 60;
+    trk = D_01936C->se_tracks;
+#else
 s32 func_007D38(s32 se_id, s32 time) {
     Track *trk;
     s32 ticks;
-
     time *= 3;
     trk = D_01936C->se_tracks;
     ticks = time * 32;
@@ -22,6 +28,7 @@ s32 func_007D38(s32 se_id, s32 time) {
         ticks /= 50;
     }
     ticks /= 60;
+#endif
 
     do {
         if (trk->ptr != NULL) {

@@ -42,7 +42,48 @@ void SetUpDamageInfo(BtlDamageEntry *dst, BtlDamageEntry *src, BtlChr *c) {
     }
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsReflectStatusFmt[], g_MsReflectCasterFmt[], g_MsReflectTargetFmt[];
+extern char g_DmgCalcStatusFmt[], g_DmgCalcCommandFmt[], g_DmgCalcValuesFmt[];
+extern char g_DmgBerserkFmt[], g_DmgAlchemyFmt[], g_DmgCommandErrorFmt[];
+extern char g_DmgArmorBreakFmt[], g_DmgMentalBreakFmt[], g_DmgPhysicalFmt[];
+extern char g_DmgPhysicalIgnoreFmt[], g_DmgMagicFmt[], g_DmgMagicIgnoreFmt[];
+extern char g_DmgCurrentRatioFmt[], g_DmgFixedFmt[], g_DmgMagicRecoveryFmt[];
+extern char g_DmgMaxRatioFmt[], g_DmgFixedRandomFmt[], g_DmgMaxMpRatioFmt[];
+extern char g_DmgMaxCtbRatioFmt[], g_DmgCurrentMpRatioFmt[], g_DmgCurrentCtbRatioFmt[];
+extern char g_DmgPhysicalLimitFmt[], g_DmgMagicLimitFmt[], g_DmgMagic2Fmt[];
+extern char g_DmgSourceHpRatioFmt[], g_DmgPropHpFmt[], g_DmgPropMpFmt[];
+extern char g_DmgPropHpInverseFmt[], g_DmgConfuseOffFmt[], g_DmgSleepOffFmt[];
+extern char g_DmgShellFmt[], g_DmgProtectFmt[], g_DmgCritFmt[];
+extern char g_DmgCritMissFmt[], g_DmgGravImmunityFmt[], g_DmgZombieDrainFmt[];
+extern char g_DmgWeakFmt[], g_DmgSameFmt[], g_DmgHalfFmt[];
+extern char g_DmgNullFmt[], g_DmgAbsorbFmt[], g_DmgArmoredFmt[];
+extern char g_DmgDefendFmt[], g_DmgBoostFmt[], g_DmgPowerBreakFmt[];
+extern char g_DmgMagicBreakFmt[], g_DmgInvalidPhysicalFmt[], g_DmgInvalidMagicFmt[];
+extern char g_DmgInvincibleFmt[], g_DmgReelStartFmt[], g_DmgReelBonusFmt[];
+extern char g_DmgShatterFailFmt[], g_DmgPhysicalBoostFmt[], g_DmgPhysicalReductionFmt[];
+extern char g_DmgMagicBoostFmt[], g_DmgMagicReductionFmt[], g_DmgHitSleepFmt[];
+extern char g_DmgHitStoneFmt[], g_DmgHitDarkFmt[], g_DmgHitTableFmt[];
+extern char g_DmgHitCalcFmt[], g_DmgHitFmt[], g_DmgMissFmt[];
+extern char g_DmgThreatInvalidFmt[], g_DmgThreatCheckFmt[], g_DmgStatusCheckFmt[];
+extern char g_DmgStoneRecoverMissFmt[], g_DmgZombieImmuneFmt[], g_DmgZombieDeathFmt[];
+extern char g_DmgRelifeFmt[], g_DmgRecoverFmt[], g_DmgRecoverMissFmt[];
+extern char g_DmgStoneSetMissFmt[], g_DmgConfuseFmt[], g_DmgProvokeFmt[];
+extern char g_DmgThreatenFmt[], g_DmgBerserkStatusFmt[], g_DmgStoneFmt[];
+extern char g_DmgSetFmt[], g_DmgSetMissFmt[], g_DmgCountRecoverFmt[];
+extern char g_DmgCountRecoverMissFmt[], g_DmgCountMissFmt[], g_DmgCountSetFmt[];
+extern char g_DmgGuardFmt[], g_DmgStatusMissFmt[], g_DmgCtbResetFmt[];
+extern char g_DmgShatterRollFmt[], g_DmgExtraStatusFmt[], g_DmgSetMiss2Fmt[];
+extern char g_DmgDelayImmunityFmt[], g_DmgStatUpFmt[], g_DmgStealRollFmt[];
+extern char g_DmgStealItemFmt[], g_DmgStealEndFmt[], g_DmgDrainResultFmt[];
+extern char g_DmgResultFmt[];
+#endif
+
+#ifdef FFX_BTL_LEGACY
+int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int *a5, int *a6);
+#else
 int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int a4, int *a5, int *a6);
+#endif
 int Battle_Steal(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int a4);
 int Battle_StealGil(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int a4);
 
@@ -78,7 +119,11 @@ int MsCalcCommand(BattleCommand *a0, int a1) {
                     drain_slot->sub = a1;
                 }
             }
+#ifdef FFX_BTL_LEGACY
+            a0->actions[a1].result = MsCalcCommandTarget(caster_id, target_flag, reflect_flag, cmd, &a0->actions[a1].targets, &ret);
+#else
             a0->actions[a1].result = MsCalcCommandTarget(caster_id, target_flag, reflect_flag, cmd, cmd_id, &a0->actions[a1].targets, &ret);
+#endif
             for (i = 0; i < 0x1F; i++) {
                 if (target_flag[i] != 0) {
                     if (drain_slot == 0 || i != caster_id) {
@@ -90,7 +135,9 @@ int MsCalcCommand(BattleCommand *a0, int a1) {
                         tgt = MsGetChr(last_tgt);
                         slot = MsAllocDamageSlot(tgt);
                         if (slot != 0) {
+#ifndef FFX_TARGET_JP
                             tgt->overkillRemaining = tgt->params.overkillThreshold;
+#endif
                             MsCalcDamage(caster_id, caster, last_tgt, tgt, cmd, cmd_id, slot, drain_vals, &hit_cnt, &dmg_flag, reflect_flag[last_tgt]);
                             slot->overdriveKind = cmd->overdriveKind;
                             slot->id = caster_id;
@@ -108,12 +155,14 @@ int MsCalcCommand(BattleCommand *a0, int a1) {
                                 slot->stolenQuantity = 0;
                                 slot->stolenItem = 0;
                             }
+#ifndef FFX_BTL_EARLY
                             if ((cmd->attackFlags >> 8) & 1) {
                                 Battle_StealGil(caster, tgt, tgt->items, slot, dmg_flag);
                             } else {
                                 slot->gilPending = 0;
                                 slot->stolenGil = 0;
                             }
+#endif
                             if (((cmd->flags >> 18) & 1) && ((caster->params.abilityFlags[2] >> BTL_AB2_CAPTURE) & 1) && btl.battleType == 0) {
                                 tgt->captureOnDeath = 1;
                             } else {
@@ -158,6 +207,9 @@ int MsCalcDamage(int a0, BtlChr *a1, int a2, BtlChr *a3, BattleActionData *a4, i
     a3->params.hpBeforeDamage = a3->params.currentHp;
     a3->params.mpBeforeDamage = a3->params.currentMp;
     a3->params.ctbBeforeDamage = a3->params.ctb;
+#ifdef FFX_TARGET_JP
+    a3->overkillRemaining = a3->params.overkillThreshold;
+#endif
     a3->damageHp = 0;
     a3->damageMp = 0;
     a3->damageCtb = 0;
@@ -228,15 +280,11 @@ int MsGetGuardChr(int id1, int id2) {
     return (best_id < 0) ? id2 : best_id;
 }
 
-typedef struct {
-    u8 pad0[0x1FF8];
-    s32 w1FF8;
-    u8 pad1FFC[0x212A - 0x1FFC];
-    u8 b212A;
-    u8 b212B;
-} BtlWork14F0;
-
+#ifdef FFX_BTL_LEGACY
+int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int *a5, int *a6) {
+#else
 int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int a4, int *a5, int *a6) {
+#endif
     int sp0;
     int hit_total = *a6;
     int tgt_mask = *a5;
@@ -290,7 +338,7 @@ int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int a4, in
                 }
                 new_mask |= 1 << cover_id;
                 if (i != cover_id) {
-                    ((BtlWork14F0 *)&btl)->b212B = 1;
+                    btl.defenseState = 1;
                     chr = MsGetChr(cover_id);
                     chr->params.guardAttackerId = a0;
                     chr->params.guardedId = i;
@@ -316,14 +364,30 @@ int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int a4, in
             chr = MsGetChr(i);
             if (can_reflect != 0 && (chr->params.statusTurns[BTL_REFLECT] != 0 || ((chr->params.autoStatus.timed >> BTL_REFLECT) & 1))) {
                 reflect_mask |= 1 << i;
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsReflectStatusFmt, can_reflect, chr->params.statusTurns[BTL_REFLECT], (chr->params.autoStatus.timed >> BTL_REFLECT) & 1);
+#endif
                 if (is_monster != MsGetRamChrMonster(i)) {
+#ifdef FFX_TARGET_SEP28
+                    printf(g_MsReflectCasterFmt, a0, i, a0);
+#endif
                     sp0 = a0;
                     a2[sp0] += a2[i];
                     a2[i] = 0;
                 } else {
+#ifdef FFX_TARGET_SEP28
+                    int cursor = is_monster == 0 ? -0xF : -0xE;
+                    cursor = MsGetCursorTarget(a0, cursor, a3, 1);
+#elif defined(FFX_BTL_LEGACY)
+                    int cursor = MsGetCursorTarget(a0, is_monster == 0 ? -0xF : -0xE, a3, 1);
+#else
                     int cursor = MsGetCursorTarget(a0, is_monster == 0 ? -0xF : -0xE, a3, a4, 1);
+#endif
                     MsActTargetSearch(a0, cursor, 0x5C, 0, 6, 0, 1, &sp0);
                     if (sp0 != 0xFF) {
+#ifdef FFX_TARGET_SEP28
+                        printf(g_MsReflectTargetFmt, a0, i, sp0, cursor);
+#endif
                         a2[sp0] += a2[i];
                     }
                     a2[i] = 0;
@@ -337,9 +401,9 @@ int MsCalcCommandTarget(int a0, u8 *a1, u8 *a2, BattleActionData *a3, int a4, in
         }
     }
     if (reflect_mask != 0) {
-        ((BtlWork14F0 *)&btl)->b212A = 1;
+        btl.reflected = 1;
     }
-    ((BtlWork14F0 *)&btl)->w1FF8 = new_mask;
+    btl.requestedTargets = new_mask;
     *a5 = new_mask;
     *a6 = hit_total;
     return reflect_mask;
@@ -376,9 +440,17 @@ void DmgCalc_ShatterFail(BtlChr *unused, BtlDamageEntry *a, int b, int *p, Battl
 int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cmd, BattleEffectCounts *applied, BattleEffectCounts *removed, BtlDamageEntry *res, int flags, int *p_dmg, int *pvar);
 int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, BattleActionData *cmd, BattleEffectCounts *applied, BattleEffectCounts *cleared, BtlDamageEntry *out,
                   int ret_val, int *damage, int mask);
+#ifdef FFX_BTL_EARLY
+s32 DmgCalc_Bribe(BtlChr *target, BattleActionData *command, BattleEffectCounts *counts, BtlDamageEntry *hit);
+#else
 s32 DmgCalc_Bribe(int casterId, BtlChr *target, BattleActionData *command, BattleEffectCounts *counts, BtlDamageEntry *hit);
+#endif
 int DmgCalc_DelayImmunity(BtlChr *c, int *t, BattleEffectCounts *n, BattleEffectCounts *unused, int t0, int t1);
-int DmgCalc_ResultType(int casterId, int targetId, int mode, int critical, int defense, int magicDefense, int *damage, BattleEffectCounts *applied, BattleEffectCounts *removed, BattleActionData *command, int statusFlags, int sleepTurns, int hitFlags, int effectFlags, BattleHitFailures *failures);
+int DmgCalc_ResultType(int casterId, int targetId, int mode, int critical, int defense, int magicDefense, int *damage, BattleEffectCounts *applied, BattleEffectCounts *removed, BattleActionData *command,
+#ifndef FFX_BTL_LEGACY
+    int statusFlags,
+#endif
+    int sleepTurns, int hitFlags, int effectFlags, BattleHitFailures *failures);
 int DmgCalc_HitKind(int a, BattleHitFailures *failures);
 int DmgCalc_Threaten(BtlChr *target, BtlDamageEntry *act, u32 *flags, u32 mask, int t0, BattleHitFailures *cnt, int *t2);
 int DmgCalc_GravImmunity(BtlChr *c, int kind, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret);
@@ -425,7 +497,9 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
     int param_d0;
     int param_d4;
     int status_mask;
+#ifndef FFX_BTL_LEGACY
     int tmp_mask;
+#endif
     int var_dc;
     int orig_hit_flags;
     int ret_b0;
@@ -434,6 +508,11 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
     int i;
     int flag18;
     int *p_dmg;
+#ifdef FFX_BTL_LEGACY
+    enum { forcedDamageCount = 3 }; /* HP, MP and CTB */
+#else
+    enum { forcedDamageCount = 2 }; /* HP and MP */
+#endif
 
     for (i = 0; i < 8; i++) {
         applied.all[i] = 0;
@@ -447,7 +526,9 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
     t4_val = target->params.defense;
     t0_val = target->params.magicDefense;
     flag18 = (cmd->flags >> 18) & 1;
+#ifndef FFX_BTL_LEGACY
     tmp_mask = cmd->statusMask;
+#endif
     varBC = 0;
     orig_hit_flags = 0;
     hit_flags = 0;
@@ -458,10 +539,15 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
     dmg_arr[2] = 0;
     mode_flag = 0;
     if (flag18) {
+#ifndef FFX_BTL_LEGACY
         u32 w_stat;
+#endif
         param_cc = caster->params.damageFormula;
         param_d4 = cmd->elements | caster->params.attackElements;
         param_d0 = caster->params.attackPower;
+#ifdef FFX_BTL_LEGACY
+        status_mask = cmd->statusMask | caster->params.attackStatusFlags;
+#else
         w_stat = caster->params.attackStatusFlags;
         if (((tmp_mask >> BTL_ST2_DISTILL_POWER) & 1) || ((tmp_mask >> BTL_ST2_DISTILL_MANA) & 1) || ((tmp_mask >> BTL_ST2_DISTILL_SPEED) & 1) || ((tmp_mask >> BTL_ST2_DISTILL_MOVE) & 1) || ((tmp_mask >> BTL_ST2_DISTILL_ABILITY) & 1)) {
             w_stat &= ~2U;
@@ -471,11 +557,17 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
             w_stat &= ~0x20U;
         }
         status_mask = tmp_mask | w_stat;
+#endif
     } else {
+#ifndef FFX_BTL_LEGACY
         status_mask = tmp_mask;
+#endif
         param_cc = cmd->damageFormula;
         param_d0 = cmd->power;
         param_d4 = cmd->elements;
+#ifdef FFX_BTL_LEGACY
+        status_mask = cmd->statusMask;
+#endif
     }
 
     var_dc = DmgCalc_CheckCounter(0, a0, caster, a2, target, cmd, 0);
@@ -483,7 +575,11 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
         failures.byType.blocked++;
         mode_flag = 2;
         hit_flags = cmd->damageFlags;
-        ret_b0 = DmgCalc_ResultType(a0, a2, cmd->attackFlags & 3, 0, 0, 0, dmg_arr, &applied.counts, &removed.counts, cmd, 0, res->statusTurns[BTL_SLEEP], hit_flags, eff_flags, &failures);
+        ret_b0 = DmgCalc_ResultType(a0, a2, cmd->attackFlags & 3, 0, 0, 0, dmg_arr, &applied.counts, &removed.counts, cmd,
+#ifndef FFX_BTL_LEGACY
+            0,
+#endif
+            res->statusTurns[BTL_SLEEP], hit_flags, eff_flags, &failures);
     } else {
         int r = DmgCalc_CheckHit(caster, target, cmd, res, var_dc);
         var_dc = 1;
@@ -498,8 +594,13 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
             failures.byType.missed++;
         } else if (r == 2) {
             (*a9)++;
+#ifdef FFX_TARGET_SEP28
+            var_dc = 0;
+            ret_b0 = 0;
+#else
             ret_b0 = 0;
             var_dc = 0;
+#endif
             failures.byType.missed++;
         } else {
             int res14;
@@ -566,8 +667,16 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
             orig_hit_flags = hit_flags;
             hit_flags = DmgCalc_NoDamageDeath(target, res, res14, orig_hit_flags, dmg_arr);
             DmgCalc_ApplyStatUpBuffs(caster, target, cmd);
+#ifdef FFX_BTL_EARLY
+            DmgCalc_Bribe(target, cmd, &applied.counts, res);
+#else
             DmgCalc_Bribe(a2, target, cmd, &applied.counts, res);
-            ret_b0 = DmgCalc_ResultType(a0, a2, cmd->attackFlags & 3, crit_flag, t4_val, t0_val, dmg_arr, &applied.counts, &removed.counts, cmd, res->statusFlags, res->statusTurns[BTL_SLEEP], hit_flags, eff_flags, &failures);
+#endif
+            ret_b0 = DmgCalc_ResultType(a0, a2, cmd->attackFlags & 3, crit_flag, t4_val, t0_val, dmg_arr, &applied.counts, &removed.counts, cmd,
+#ifndef FFX_BTL_LEGACY
+                res->statusFlags,
+#endif
+                res->statusTurns[BTL_SLEEP], hit_flags, eff_flags, &failures);
         }
     }
 
@@ -575,21 +684,21 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
         DmgCalc_CheckCounter(1, a0, caster, a2, target, cmd, dmg_arr);
     }
     if (btl.forceDamage1 != 0) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < forcedDamageCount; i++) {
             if ((hit_flags >> i) & 1) {
                 p_dmg[i] = 1;
             }
         }
     }
     if (btl.forceDamage10000 != 0) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < forcedDamageCount; i++) {
             if ((hit_flags >> i) & 1) {
                 p_dmg[i] = 10000;
             }
         }
     }
     if (btl.forceDamage100000 != 0) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < forcedDamageCount; i++) {
             if ((hit_flags >> i) & 1) {
                 p_dmg[i] = 100000;
             }
@@ -651,6 +760,14 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
     if (a10 != 0) {
         *a10 = applied.counts.changed;
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_DmgCalcStatusFmt, applied.counts.withoutFlag40, removed.counts.withoutFlag40,
+           applied.counts.withFlag40, removed.counts.withFlag40, applied.counts.withFlag20, removed.counts.withFlag20,
+           applied.counts.death, removed.counts.death, applied.counts.changed, applied.counts.immune,
+           applied.counts.missed, applied.counts.withFlag80, failures.byType.blocked, failures.byType.missed);
+    printf(g_DmgCalcCommandFmt, a0, a2, param_cc, param_d0, ret_b0, res->hitKind, hit_flags, eff_flags);
+    printf(g_DmgCalcValuesFmt, res->value[0], res->value[1], res->value[2]);
+#endif
     return res->value[0];
 }
 
@@ -734,6 +851,9 @@ int DmgCalc_ShieldBoost(BtlChr *c, u32 *flags, int dmg) {
 int DmgCalc_Berserk(BtlChr *c, int v) {
     if (((c->params.statusFlags >> BTL_ST_BERSERK) & 1) && c->currentCommandId == c->params.forcedCommand) {
         v = v * 3 / 2;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgBerserkFmt, v);
+#endif
     }
     return v;
 }
@@ -760,6 +880,9 @@ int DmgCalc_Alchemy(BtlChr *c, BattleActionData *act, int b, int kind, int dmg) 
     if (((c->params.abilityFlags[0] >> BTL_AB0_ALCHEMY) & 1) && (b >> 12) == 2 && ((act->attackFlags >> 4) & 1)) {
         if (kind == 6 || kind == 8) {
             dmg <<= 1;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgAlchemyFmt, dmg, kind);
+#endif
         }
     }
     return dmg;
@@ -866,7 +989,11 @@ BattleActionData *MsGetCommand(int id, int a, int stop_cmd, const BattleAction *
                 found_cmd = cmd;
             }
         }
+#ifdef FFX_BTL_LEGACY
+        if (cmd == 0x311E || cmd == 0x3024 || cmd == 0x302A) {
+#else
         if (cmd == 0x311E || cmd == 0x3024 || cmd == 0x302A || cmd == stop_cmd) {
+#endif
             break;
         }
     }
@@ -877,6 +1004,11 @@ BattleActionData *MsGetCommand(int id, int a, int stop_cmd, const BattleAction *
             *io_cmd = 0;
         }
     }
+#ifdef FFX_TARGET_SEP28
+    if (res == 0 && a != 0) {
+        printf(g_DmgCommandErrorFmt, (u32)res, id, cmd_list->commandIds[0], cmd_list->commandIds[1], cmd_list->targets);
+    }
+#endif
     return res;
 }
 
@@ -995,9 +1127,15 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
     if (cmd != 0 && (cmd->damageFlags & 1)) {
         if ((flags >> BTL_ST_ARMOR_BREAK) & 1) {
             def = 0;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgArmorBreakFmt);
+#endif
         }
         if ((flags >> BTL_ST_MENTAL_BREAK) & 1) {
             mdef = 0;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgMentalBreakFmt);
+#endif
         }
     }
     if (h != 0) {
@@ -1017,11 +1155,21 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
         v = base * d_num / 730;
         v = v * (15 - dst->params.statLevels[0]) / 15;
         ret = (v * e / 16) * rnd / 256;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgPhysicalFmt, ret, e, src->params.strength, src->params.statLevels[0], def, dst->params.statLevels[0]);
+        }
+#endif
         break;
     }
     case 2:
         s = src->params.strength + src->params.statLevels[0];
         ret = ((((s * s * s) / 32 + 30) * e) / 16) * rnd / 256;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgPhysicalIgnoreFmt, ret, e, src->params.strength, src->params.statLevels[0]);
+        }
+#endif
         break;
     case 3: {
         int base;
@@ -1034,54 +1182,131 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
         v = base * d_num / 730;
         v = v * (15 - dst->params.statLevels[2]) / 15;
         ret = v * rnd / 256;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgMagicFmt, ret, e, src->params.magic, src->params.statLevels[2], mdef, dst->params.statLevels[2]);
+        }
+#endif
         break;
     }
     case 4:
         s = src->params.magic + src->params.statLevels[2];
         ret = ((((s * s) / 6 + e) * e) / 4) * rnd / 256;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgMagicIgnoreFmt, ret, e, src->params.magic, src->params.statLevels[2]);
+        }
+#endif
         break;
     case 5:
         ret = cur_val * e / 16;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgCurrentRatioFmt, ret, e, cur_val);
+        }
+#endif
         break;
     case 6:
         ret = e * 50;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgFixedFmt, ret, e);
+        }
+#endif
         break;
     case 7:
         ret = ((src->params.magic + src->params.statLevels[2] + e) / 2) * e * rnd / 256;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgMagicRecoveryFmt, ret, e, src->params.magic, src->params.statLevels[2]);
+        }
+#endif
         break;
     case 8:
         ret = max_val * e / 16;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgMaxRatioFmt, ret, e, max_val);
+        }
+#endif
         break;
     case 9: {
         int tmp = rnd * 50;
 
         ret = e * tmp / 256;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgFixedRandomFmt, ret, e);
+        }
+#endif
         break;
     }
     case 10:
         ret = (u32)(dst->params.maxMp * e) / 16;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgMaxMpRatioFmt, ret, e, dst->params.maxMp);
+        }
+#endif
         break;
     case 11:
         ret = dst->params.baseCtb * e / 16;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgMaxCtbRatioFmt, ret, e, dst->params.baseCtb);
+        }
+#endif
         break;
     case 12:
         ret = dst->params.mpBeforeDamage * e / 16;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgCurrentMpRatioFmt, ret, e, dst->params.mpBeforeDamage);
+        }
+#endif
         break;
     case 13:
         ret = dst->params.ctbBeforeDamage * e / 16;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgCurrentCtbRatioFmt, ret, e, dst->params.ctbBeforeDamage);
+        }
+#endif
         break;
     case 14:
         s = src->params.strength;
-        return (((s * s * s) / 32 + 30) * e) / 16;
+        ret = (((s * s * s) / 32 + 30) * e) / 16;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgPhysicalLimitFmt, ret, e, src->params.strength);
+        }
+#endif
+        return ret;
     case 20:
         s = src->params.magic;
-        return (((s * s * s) / 32 + 30) * e) / 16;
+        ret = (((s * s * s) / 32 + 30) * e) / 16;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgMagicLimitFmt, ret, e, src->params.magic);
+        }
+#endif
+        return ret;
     case 15:
         s = src->params.magic + src->params.statLevels[2];
         ret = ((((s * s * s) / 32 + 30) * e) / 16) * rnd / 256;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgMagic2Fmt, ret, e, src->params.magic, src->params.statLevels[2]);
+        }
+#endif
         break;
     case 16:
         ret = (u32)(src->params.maxHp * e) / 10U;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgSourceHpRatioFmt, ret, e, src->params.maxHp);
+        }
+#endif
         break;
     case 17: {
         u32 pct;
@@ -1091,6 +1316,11 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
         pct = (u32)(src->params.currentHp * 100) / (u32)src->params.maxHp + 10;
         v = (u32)(((s * s * s) / 32 + 30) * pct) / 110U;
         ret = (u32)((u32)(v * e) >> 4) * rnd >> 8;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgPropHpFmt, ret, e, src->params.strength, src->params.statLevels[0], src->params.currentHp, src->params.maxHp);
+        }
+#endif
         break;
     }
     case 18: {
@@ -1101,6 +1331,11 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
         pct = (u32)(src->params.currentMp * 100) / (u32)src->params.maxMp + 10;
         v = (u32)(((s * s * s) / 32 + 30) * pct) / 110U;
         ret = (u32)((u32)(v * e) >> 4) * rnd >> 8;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgPropMpFmt, ret, e, src->params.strength, src->params.statLevels[0], src->params.currentMp, src->params.maxMp);
+        }
+#endif
         break;
     }
     case 19: {
@@ -1109,8 +1344,17 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
 
         s = src->params.strength + src->params.statLevels[0];
         pct = 130 - (u32)(src->params.currentHp * 100) / (u32)src->params.maxHp;
+#ifdef FFX_TARGET_JP
+        v = (u32)(((s * s * s) / 32 + 30) * pct) / 30U;
+#else
         v = (u32)(((s * s * s) / 32 + 30) * pct) / 60U;
+#endif
         ret = (u32)((u32)(v * e) >> 4) * rnd >> 8;
+#ifdef FFX_TARGET_SEP28
+        if (h != 0) {
+            printf(g_DmgPropHpInverseFmt, ret, e, src->params.strength, src->params.statLevels[0], src->params.currentHp, src->params.maxHp);
+        }
+#endif
         break;
     }
     case 21:
@@ -1247,11 +1491,17 @@ void DmgCalc_QueueRemoveStatusOnHit(int unused, BtlChr *c, BattleActionData *act
         if (((b->statusFlags >> BTL_ST_CONFUSE) & 1) && !((c->params.autoStatus.flags >> BTL_ST_CONFUSE) & 1)) {
             b->statusFlags &= ~0x100;
             cnt->withFlag40++;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgConfuseOffFmt);
+#endif
         }
         if ((u32)(b->statusTurns[BTL_SLEEP] - 1) < 0xFE) {
             c->sleepRecoverNext = 1;
             b->statusTurns[BTL_SLEEP] = 0;
             cnt->withFlag20++;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgSleepOffFmt);
+#endif
         }
     }
 }
@@ -1262,6 +1512,9 @@ int DmgCalc_Shell(BattleActionData *act, u32 *flags, int *mode, BtlDamageEntry *
         *mode = m;
         dmg /= 2;
         *flags |= 0x20;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgShellFmt, dmg);
+#endif
     }
     return dmg;
 }
@@ -1271,6 +1524,9 @@ int DmgCalc_Protect(BattleActionData *act, u32 *flags, int *mode, BtlDamageEntry
         *mode = 2;
         dmg /= 2;
         *flags |= 0x40;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgProtectFmt, dmg);
+#endif
     }
     return dmg;
 }
@@ -1290,6 +1546,13 @@ int DmgCalc_Crit(BtlChr *c, BtlChr *c2, BattleActionData *act, u32 *flags, int d
         if (r < v || ((c->params.specialBuffs >> 4) & 1) || g_BtlDebugAlwaysCrit != 0) {
             dmg *= 2;
             *flags |= 0x100;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgCritFmt, dmg, r, v, (act->attackFlags >> 3) & 1,
+                   c->params.luck, c->params.statLevels[4], c2->params.luck, c2->params.statLevels[5]);
+        } else {
+            printf(g_DmgCritMissFmt, dmg, r, v, (act->attackFlags >> 3) & 1,
+                   c->params.luck, c->params.statLevels[4], c2->params.luck, c2->params.statLevels[5]);
+#endif
         }
     }
     return dmg;
@@ -1297,10 +1560,14 @@ int DmgCalc_Crit(BtlChr *c, BtlChr *c2, BattleActionData *act, u32 *flags, int d
 
 int DmgCalc_GravImmunity(BtlChr *c, int kind, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret) {
     if (kind == 8 || kind == 5) {
-        if ((c->params.specialFlags >> 1) & 1) {
+        int immune = (c->params.specialFlags >> 1) & 1;
+        if (immune) {
             *flags &= ~mask;
             ret = 0;
             cnt->byType.blocked++;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgGravImmunityFmt, kind, immune);
+#endif
         }
     }
     return ret;
@@ -1311,6 +1578,10 @@ int DmgCalc_ApplyZombieDrainInteraction(BtlChr *c, BattleActionData *a, BtlDamag
     if ((a->flags >> 8) & 1) {
         if (s == 1) {
             dmg = -dmg;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgZombieDrainFmt, (a->flags >> 8) & 1, (c->params.statusFlags >> BTL_ST_ZOMBIE) & 1,
+                   (b->statusFlags >> BTL_ST_ZOMBIE) & 1);
+#endif
         }
     }
     return dmg;
@@ -1336,6 +1607,9 @@ int DmgCalc_Elem(BtlChr *c, BattleActionData *unused_a1, int mask, int dmg) {
         if (((mask >> i) & 1) && ((weak >> i) & 1)) {
             found = 1;
             dmg = dmg * 3 / 2;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgWeakFmt, i, dmg);
+#endif
         }
     }
     if (found) {
@@ -1344,6 +1618,9 @@ int DmgCalc_Elem(BtlChr *c, BattleActionData *unused_a1, int mask, int dmg) {
     for (i = 0; i < 8; i++) {
         if (((mask >> i) & 1) && !((null >> i) & 1) && !((resist >> i) & 1) && !((absorb >> i) & 1)) {
             found = 1;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgSameFmt, i, dmg);
+#endif
         }
     }
     if (found) {
@@ -1352,6 +1629,9 @@ int DmgCalc_Elem(BtlChr *c, BattleActionData *unused_a1, int mask, int dmg) {
     for (i = 0; i < 8; i++) {
         if (((mask >> i) & 1) && ((resist >> i) & 1) && !((null >> i) & 1) && !((absorb >> i) & 1)) {
             found = 1;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgHalfFmt, i, dmg);
+#endif
         }
     }
     if (found) {
@@ -1361,6 +1641,9 @@ int DmgCalc_Elem(BtlChr *c, BattleActionData *unused_a1, int mask, int dmg) {
         if (((mask >> i) & 1) && ((null >> i) & 1) && !((absorb >> i) & 1)) {
             dmg = 0;
             found = 1;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgNullFmt, i, dmg);
+#endif
         }
     }
     if (found) {
@@ -1369,6 +1652,9 @@ int DmgCalc_Elem(BtlChr *c, BattleActionData *unused_a1, int mask, int dmg) {
     for (i = 0; i < 8; i++) {
         if (((mask >> i) & 1) && ((absorb >> i) & 1)) {
             found = 1;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgAbsorbFmt, i, dmg);
+#endif
         }
     }
     if (found) {
@@ -1382,6 +1668,10 @@ int DmgCalc_Armored(BtlChr *c, BtlChr *c2, BattleActionData *a2, BtlDamageEntry 
         if (((c->params.abilityFlags[0] >> BTL_AB0_PIERCING) & 1) == 0 && ((a3->statusFlags >> BTL_ST_ARMOR_BREAK) & 1) == 0) {
             dmg /= 3;
             *out = 1;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgArmoredFmt, dmg, (c->params.abilityFlags[0] >> BTL_AB0_PIERCING) & 1,
+                   c2->params.specialFlags & 1, (a3->statusFlags >> BTL_ST_ARMOR_BREAK) & 1);
+#endif
         }
     }
     return dmg;
@@ -1396,6 +1686,9 @@ int DmgCalc_Defend(BtlChr *c, BattleActionData *a, u32 *flags, BtlDamageEntry *b
         } else {
             *flags |= 0x10;
         }
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgDefendFmt, dmg, (b->statusFlags2 >> BTL_ST2_DEFEND) & 1, (b->statusFlags2 >> BTL_ST2_SENTINEL) & 1);
+#endif
     }
     return dmg;
 }
@@ -1403,6 +1696,9 @@ int DmgCalc_Defend(BtlChr *c, BattleActionData *a, u32 *flags, BtlDamageEntry *b
 int DmgCalc_Boost(BattleActionData *a, BtlDamageEntry *b, int dmg) {
     if ((a->attackFlags & 3) != 1 && ((b->statusFlags2 >> BTL_ST2_BOOST) & 1) != 0) {
         dmg /= 5;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgBoostFmt, dmg, (b->statusFlags2 >> BTL_ST2_BOOST) & 1);
+#endif
     }
     return dmg;
 }
@@ -1412,11 +1708,17 @@ int DmgCalc_PowerMagicBreak(BtlChr *c, BattleActionData *act, int dmg) {
     if (m == 1) {
         if ((c->params.statusFlags >> BTL_ST_POWER_BREAK) & 1) {
             dmg /= 2;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgPowerBreakFmt, dmg);
+#endif
         }
     }
     if (m == 2) {
         if ((c->params.statusFlags >> BTL_ST_MAGIC_BREAK) & 1) {
             dmg /= 2;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgMagicBreakFmt, dmg);
+#endif
         }
     }
     return dmg;
@@ -1425,9 +1727,24 @@ int DmgCalc_PowerMagicBreak(BtlChr *c, BattleActionData *act, int dmg) {
 int DmgCalc_DmgImmunity(BtlChr *c, BattleActionData *act, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret) {
     int r = 0;
     int m = act->attackFlags & 3;
-    if (m == 1 && ((c->params.specialFlags >> 5) & 1)) r = 1;
-    if (m == 2 && ((c->params.specialFlags >> 6) & 1)) r = 1;
-    if ((c->params.specialFlags >> 7) & 1) r = 1;
+    if (m == 1 && ((c->params.specialFlags >> 5) & 1)) {
+        r = 1;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgInvalidPhysicalFmt);
+#endif
+    }
+    if (m == 2 && ((c->params.specialFlags >> 6) & 1)) {
+        r = 1;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgInvalidMagicFmt);
+#endif
+    }
+    if ((c->params.specialFlags >> 7) & 1) {
+        r = 1;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgInvincibleFmt);
+#endif
+    }
     if (r) {
         *flags &= ~mask;
         ret = 0;
@@ -1438,8 +1755,15 @@ int DmgCalc_DmgImmunity(BtlChr *c, BattleActionData *act, u32 *flags, u32 mask, 
 
 int DmgCalc_ReelBonus(BtlChr *c, int v) {
     if (c->limitBonusOn != 0) {
-        float d = c->limitBonusBase + c->limitBonusBase;
+        float d;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgReelStartFmt, v);
+#endif
+        d = c->limitBonusBase + c->limitBonusBase;
         v = v * (d + c->limitBonusValue) / d;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgReelBonusFmt, v, c->limitBonusValue, c->limitBonusBase);
+#endif
     }
     return v;
 }
@@ -1452,6 +1776,9 @@ void DmgCalc_ShatterFail(BtlChr *unused, BtlDamageEntry *a, int b, int *p, Battl
             arr[i] = 0;
         }
         cnt->missed++;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgShatterFailFmt);
+#endif
     }
 }
 
@@ -1463,16 +1790,28 @@ int DmgCalc_StatBoostAbility(int a, int b, BattleActionData *act, int dmg) {
     if (m == 1) {
         if (p1->physicalBoost != 0) {
             dmg += dmg * p1->physicalBoost / 100;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgPhysicalBoostFmt, a, p1->physicalBoost, dmg);
+#endif
         }
         if (p2->physicalReduction != 0) {
             dmg -= dmg * p2->physicalReduction / 100;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgPhysicalReductionFmt, b, p2->physicalReduction, dmg);
+#endif
         }
     } else if (m == 2) {
         if (p1->magicBoost != 0) {
             dmg += dmg * p1->magicBoost / 100;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgMagicBoostFmt, a, p1->magicBoost, dmg);
+#endif
         }
         if (p2->magicReduction != 0) {
             dmg -= dmg * p2->magicReduction / 100;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgMagicReductionFmt, b, p2->magicReduction, dmg);
+#endif
         }
     }
     return dmg;
@@ -1485,6 +1824,7 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
     int type;
     int acc;
     int hit;
+    int base_hit;
     int r;
 
     if (((flags >> 23) & 1) && !(dst->params.statusFlags & 1) && !((dst->params.statusFlags >> BTL_ST_ZOMBIE) & 1)) {
@@ -1516,10 +1856,16 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
     {
         int sleep = b->statusTurns[BTL_SLEEP];
         if (sleep > 0) {
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgHitSleepFmt);
+#endif
             return 0;
         }
     }
     if ((b->statusFlags >> BTL_ST_STONE) & 1) {
+#ifdef FFX_TARGET_SEP28
+    printf(g_DmgHitStoneFmt);
+#endif
         return 0;
     }
     if (btl.f4F != 0) {
@@ -1544,33 +1890,53 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
         if (idx > 8) {
             idx = 8;
         }
-        hit = g_BtlAccuracyTable[idx];
+        base_hit = g_BtlAccuracyTable[idx];
         if (((act->flags >> 6) & 1) && src->params.statusTurns[BTL_DARKNESS] != 0) {
-            hit /= 10;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgHitDarkFmt);
+#endif
+            base_hit /= 10;
         }
         {
-            int a = src->params.statLevels[1] * 10 + hit;
+            int a = src->params.statLevels[1] * 10 + base_hit;
             int b = src->params.statLevels[4] + src->params.luck;
             hit = a + b - dst->params.luck + dst->params.statLevels[5] - dst->params.statLevels[3] * 10;
         }
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgHitTableFmt, idx, base_hit, acc, src->params.luck, src->params.statLevels[4], src->params.statLevels[1],
+               dst->params.evasion, dst->params.luck, dst->params.statLevels[5], dst->params.statLevels[3]);
+#endif
         break;
     }
     case 2:
     case 4:
-        hit = acc - dst->params.evasion;
+        base_hit = acc - dst->params.evasion;
         if (((act->flags >> 6) & 1) && src->params.statusTurns[BTL_DARKNESS] != 0) {
-            hit /= 10;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgHitDarkFmt);
+#endif
+            base_hit /= 10;
         }
         {
-            int a = src->params.statLevels[1] * 10 + hit;
+            int a = src->params.statLevels[1] * 10 + base_hit;
             int b = src->params.statLevels[4] + src->params.luck;
             hit = a + b - dst->params.luck + dst->params.statLevels[5] - dst->params.statLevels[3] * 10;
         }
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgHitCalcFmt, acc, src->params.luck, src->params.statLevels[4], src->params.statLevels[1],
+               dst->params.evasion, dst->params.luck, dst->params.statLevels[5], dst->params.statLevels[3]);
+#endif
         break;
     }
     if ((r < hit && mode != 2) || btl.forceHit != 0) {
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgHitFmt, r, hit);
+#endif
         return 0;
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_DmgMissFmt, r, hit);
+#endif
     return 1;
 }
 
@@ -1595,6 +1961,9 @@ int DmgCalc_Threaten(BtlChr *target, BtlDamageEntry *act, u32 *flags, u32 mask, 
         t2[2] = 0;
         *flags &= ~mask;
         cnt->byType.missed += 1;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgThreatInvalidFmt);
+#endif
     }
     return t0;
 }
@@ -1605,6 +1974,7 @@ extern s8 g_BtlDebugAlwaysHit;
 int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cmd, BattleEffectCounts *applied, BattleEffectCounts *removed, BtlDamageEntry *res, int flags, int *p_dmg, int *pvar)
 {
     int i;
+    int mask;
     int did, undid, immune;
     int flag18 = (cmd->flags >> 18) & 1;
     u8 *cmd_rate = cmd->status.rate;
@@ -1614,12 +1984,12 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
     u8 *res_t = res->statusTurns;
 
     for (i = 0; i < 25; i++) {
-        int mask = 0;
         u8 rate = cmd_rate[i];
         int j, hit, resist, st, bit;
         int f;   /* shared by both status branches (one pseudo, as in the original register allocation) */
         int imm;
 
+        mask = 0;
         if (flag18 && rate < cst_rate[i]) {
             rate = cst_rate[i];
         }
@@ -1627,9 +1997,14 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
             j = i - 12;
             hit = 0;
             resist = target->params.statusResist[i];
-            if (!((cmd->attackFlags >> 5) & 1)) {
+            if ((cmd->attackFlags >> 5) & 1) {
+                hit = 1;
+            } else {
                 if (j < 0 && (((1 << i) >> BTL_ST_THREATEN) & 1)) {
                     int r = brnd(MsGetRndChr(a0, 2)) % 100;
+#ifdef FFX_TARGET_SEP28
+                    printf(g_DmgThreatCheckFmt, r, resist);
+#endif
                     if (r < resist) {
                         hit = 1;
                     } else if (resist == 0) {
@@ -1648,9 +2023,10 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     } else if (rate == 0xFE || r < rate - resist || g_BtlDebugAlwaysHit != 0) {
                         hit = 1;
                     }
+#ifdef FFX_TARGET_SEP28
+                    printf(g_DmgStatusCheckFmt, i, r, rate, resist);
+#endif
                 }
-            } else {
-                hit = 1;
             }
             did = 0;
             undid = 0;
@@ -1662,26 +2038,44 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     st = MsCheckStat(i);
                     if ((cmd->attackFlags >> 5) & 1) {
                         if (((res->statusFlags >> BTL_ST_STONE) & 1) && !((bit >> BTL_ST_STONE) & 1)) {
+#ifdef FFX_TARGET_SEP28
+                            printf(g_DmgStoneRecoverMissFmt);
+#endif
                         } else if (i == BTL_ST_DEATH && ((res->statusFlags >> BTL_ST_ZOMBIE) & 1)) {
                             if ((target->params.specialFlags >> 2) & 1) {
                                 immune++;
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgZombieImmuneFmt);
+#endif
                             } else {
                                 res->statusFlags |= bit;
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgZombieDeathFmt);
+#endif
                                 did++;
                             }
-                        } else if (res->statusFlags & bit) {
-                            if (!(target->params.autoStatus.flags & bit)) {
-                                res->statusFlags &= ~bit;
-                                undid++;
-                                if (bit & 1) {
-                                    removed->death++;
-                                }
+                        } else if ((res->statusFlags & bit) && !(target->params.autoStatus.flags & bit)) {
+                            res->statusFlags &= ~bit;
+                            undid++;
+                            if (bit & 1) {
+                                removed->death++;
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgRelifeFmt);
+                            } else {
+                                printf(g_DmgRecoverFmt);
+#endif
                             }
+#ifdef FFX_TARGET_SEP28
+                        } else {
+                            printf(g_DmgRecoverMissFmt);
+#endif
                         }
                     } else {
                         if ((res->statusFlags >> BTL_ST_STONE) & 1) {
-                        } else if (target->params.statusFlags & bit) {
-                        } else {
+#ifdef FFX_TARGET_SEP28
+                            printf(g_DmgStoneSetMissFmt);
+#endif
+                        } else if (!(target->params.statusFlags & bit)) {
                             int ok;
                             u16 e = target->params.autoStatus.flags;
                             if (((e >> BTL_ST_CONFUSE) & 1) || ((e >> BTL_ST_PROVOKE) & 1) || ((e >> BTL_ST_THREATEN) & 1) || ((e >> BTL_ST_BERSERK) & 1)) {
@@ -1701,11 +2095,17 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                 res->statusFlags |= bit;
                                 did++;
                             } else if ((bit >> 8) & 1) {
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgConfuseFmt, ok);
+#endif
                                 if (ok) {
                                     res->statusFlags = (res->statusFlags | bit) & 0xF1FF;
                                     did++;
                                 }
                             } else if ((bit >> BTL_ST_PROVOKE) & 1) {
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgProvokeFmt, ok, a0);
+#endif
                                 if (ok) {
                                     res->statusFlags |= bit;
                                     did++;
@@ -1718,6 +2118,9 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                 } else {
                                     f = 1;
                                 }
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgThreatenFmt, ok, f, a0);
+#endif
                                 if (ok) {
                                     if (f) {
                                         *pvar = 1;
@@ -1739,12 +2142,18 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                     }
                                 }
                             } else if ((bit >> 9) & 1) {
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgBerserkStatusFmt, ok);
+#endif
                                 if (ok) {
                                     res->statusFlags = (res->statusFlags | bit) & 0xF2FF;
                                     did++;
                                 }
                             } else if ((bit >> 2) & 1) {
                                 int k;
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgStoneFmt);
+#endif
                                 res->statusFlags = bit;
                                 did++;
                                 for (k = 0; k < BTL_TIMED_COUNT; k++) {
@@ -1756,9 +2165,16 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                     res->statusFlags |= 1;
                                 }
                             } else {
+#ifdef FFX_TARGET_SEP28
+                                printf(g_DmgSetFmt);
+#endif
                                 res->statusFlags |= bit;
                                 did++;
                             }
+#ifdef FFX_TARGET_SEP28
+                        } else {
+                            printf(g_DmgSetMissFmt);
+#endif
                         }
                     }
                 } else {
@@ -1771,14 +2187,23 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     }
                     st = MsCheckStatCount(j);
                     if ((res->statusFlags >> BTL_ST_STONE) & 1) {
+#ifdef FFX_TARGET_SEP28
+                        printf(g_DmgStoneSetMissFmt);
+#endif
                         mask = bit;
                     } else if ((cmd->attackFlags >> 5) & 1) {
                         u8 *p = &res_t[j];
                         if ((u8)(*p - 1) < 0xFE) {
                             *p = MsCheckRange(*p - dur, 0, 0xFF);
                             undid++;
+#ifdef FFX_TARGET_SEP28
+                            printf(g_DmgCountRecoverFmt, j, dur, *p);
+#endif
                         } else {
                             mask = bit;
+#ifdef FFX_TARGET_SEP28
+                            printf(g_DmgCountRecoverMissFmt, j, dur, *p);
+#endif
                         }
                     } else {
                         if (a0 == a2) {
@@ -1791,6 +2216,9 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                         imm = target->params.statusTurns[j];
                         if (imm > 0) {
                             mask = bit;
+#ifdef FFX_TARGET_SEP28
+                            printf(g_DmgCountMissFmt, j, dur, imm);
+#endif
                         } else {
                             if (res->statusTurns[BTL_HASTE] == 0xFF || res->statusTurns[BTL_SLOW] == 0xFF || ((res->statusFlags >> BTL_ST_THREATEN) & 1)) {
                                 f = 0;
@@ -1823,6 +2251,9 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                                 res_t[j] = dur;
                                 did++;
                             }
+#ifdef FFX_TARGET_SEP28
+                            printf(g_DmgCountSetFmt, j, dur, imm, f);
+#endif
                         }
                     }
                 }
@@ -1831,6 +2262,9 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     mask = 1 << j;
                 }
                 if (resist == 0xFF) {
+#ifdef FFX_TARGET_SEP28
+                    printf(g_DmgGuardFmt);
+#endif
                     immune++;
                     if (j < 0) {
                         bit = 1 << i;
@@ -1852,6 +2286,10 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                             flags |= 0x800;
                         }
                     }
+#ifdef FFX_TARGET_SEP28
+                } else {
+                    printf(g_DmgStatusMissFmt);
+#endif
                 }
             }
             if (!did && !undid) {
@@ -1880,6 +2318,9 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
             }
             if (((mask >> BTL_HASTE) & 1) || ((mask >> BTL_SLOW) & 1)) {
                 p_dmg[2] = 0;
+#ifdef FFX_TARGET_SEP28
+                printf(g_DmgCtbResetFmt);
+#endif
             }
         }
     }
@@ -1901,7 +2342,12 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
     int resisted;
 
     if ((out->statusFlags >> BTL_ST_STONE) & 1) {
-        if ((brnd(MsGetRndChr(id, 2)) % 0x65) < cmd->shatterChance) {
+        int roll = brnd(MsGetRndChr(id, 2)) % 0x65;
+        int chance = cmd->shatterChance;
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgShatterRollFmt, roll, chance);
+#endif
+        if (roll < chance) {
             mask |= 1 << BTL_ST2_EJECT;
             out->statusFlags |= 1;
         }
@@ -1911,13 +2357,24 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
         if (mask & bit) {
             int added = 0;
             int removed = 0;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgExtraStatusFmt, i);
+#endif
             st = MsCheckStat2(i);
             resisted = 0;
 
             if (btl.f4F == 0) {
-                if (!((out->statusFlags >> BTL_ST_STONE) & 1) ||
-                    ((mask >> BTL_ST2_EJECT) & 1) || (mask & 1) || ((mask >> BTL_ST2_DISTILL_POWER) & 1) || ((mask >> BTL_ST2_DISTILL_MANA) & 1) ||
-                    ((mask >> BTL_ST2_DISTILL_SPEED) & 1) || ((mask >> BTL_ST2_DISTILL_MOVE) & 1) || ((mask >> BTL_ST2_DISTILL_ABILITY) & 1)) {
+                if (((out->statusFlags >> BTL_ST_STONE) & 1) &&
+#ifdef FFX_BTL_LEGACY
+                    !((mask >> BTL_ST2_EJECT) & 1) && !(mask & 1)) {
+#else
+                    !((mask >> BTL_ST2_EJECT) & 1) && !(mask & 1) && !((mask >> BTL_ST2_DISTILL_POWER) & 1) && !((mask >> BTL_ST2_DISTILL_MANA) & 1) &&
+                    !((mask >> BTL_ST2_DISTILL_SPEED) & 1) && !((mask >> BTL_ST2_DISTILL_MOVE) & 1) && !((mask >> BTL_ST2_DISTILL_ABILITY) & 1)) {
+#endif
+#ifdef FFX_TARGET_SEP28
+                    printf(g_DmgStoneSetMissFmt);
+#endif
+                } else {
                     if ((cmd->attackFlags >> 5) & 1) {
                         if ((out->statusFlags2 & bit) && !(c->params.autoStatus.flags2 & bit)) {
                             if ((bit >> BTL_ST2_AUTO_LIFE) & 1) {
@@ -1925,10 +2382,24 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
                             }
                             removed++;
                             out->statusFlags2 &= ~bit;
+#ifdef FFX_TARGET_SEP28
+                            printf(g_DmgRecoverFmt);
+                        } else {
+                            printf(g_DmgRecoverMissFmt);
+#endif
                         }
                     } else if (c->params.extraStatusResist & bit) {
                         resisted = 1;
+#ifdef FFX_TARGET_SEP28
+                        printf(g_DmgGuardFmt);
+#endif
+#ifdef FFX_TARGET_SEP28
+                    } else if ((c->params.statusFlags2 & bit) && !(bit & 1)) {
+                        printf(g_DmgSetMissFmt);
+                    } else {
+#else
                     } else if (!((c->params.statusFlags2 & bit) && !(bit & 1))) {
+#endif
                         if (DmgCalc_IsDistill(c->params.autoStatus.flags2) == 0 || DmgCalc_IsDistill(bit) == 0) {
                             added++;
                             if ((bit >> BTL_ST2_DISTILL_POWER) & 1) {
@@ -1966,6 +2437,11 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
                                 }
                             }
                             out->statusFlags2 |= bit;
+#ifdef FFX_TARGET_SEP28
+                            printf(g_DmgSetFmt);
+                        } else {
+                            printf(g_DmgSetMiss2Fmt);
+#endif
                         }
                     }
                 }
@@ -1995,6 +2471,40 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
     return ret_val;
 }
 
+/* The early releases use a fixed gil threshold. Only the original JP
+ * release ignores previous bribes. */
+#ifdef FFX_BTL_EARLY
+s32 DmgCalc_Bribe(BtlChr *target, BattleActionData *command, BattleEffectCounts *counts, BtlDamageEntry *hit) {
+    int success = 0;
+
+    if ((s32)command->flags < 0) {
+        if (((target->params.specialFlags >> 10) & 1) || hit->statusTurns[BTL_SLEEP] != 0) {
+            counts->immune++;
+#ifdef FFX_TARGET_JP
+        } else if ((u32)btl.commandGil < target->params.maxHp * 20U) {
+#else
+        } else if ((u32)(btl.commandGil + target->params.bribeGil) < target->params.maxHp * 20U) {
+#endif
+            counts->missed++;
+        } else {
+            target->params.deathCause = 2;
+            success = 1;
+            hit->statusFlags2 |= 0x100;
+            counts->changed++;
+        }
+#ifndef FFX_TARGET_JP
+        target->params.bribeGil = MsCheckRange(target->params.bribeGil + btl.commandGil, 0, 0x3B9AC9FF);
+#endif
+#ifdef FFX_TARGET_SEP28
+        {
+            extern const char g_MsBribeFormat[];
+            printf(g_MsBribeFormat, btl.commandGil, target->params.maxHp * 10, (target->params.specialFlags >> 10) & 1);
+        }
+#endif
+    }
+    return success;
+}
+#else
 s32 DmgCalc_Bribe(int casterId, BtlChr *target, BattleActionData *command, BattleEffectCounts *counts, BtlDamageEntry *hit) {
     int success = 0;
 
@@ -2003,7 +2513,11 @@ s32 DmgCalc_Bribe(int casterId, BtlChr *target, BattleActionData *command, Battl
         int roll = brnd(MsGetRndChr(casterId, 2)) & 0xFF;
         if (((target->params.specialFlags >> 10) & 1) || hit->statusTurns[BTL_SLEEP] != 0) {
             counts->immune++;
+#ifdef FFX_BTL_US
+        } else if (roll < threshold || btl.forceHit != 0) {
+#else
         } else if ((roll < threshold && btl.commandGil > 0) || btl.forceHit != 0) {
+#endif
             target->params.bribeThreshold = threshold;
             target->params.deathCause = 2;
             success = 1;
@@ -2016,12 +2530,16 @@ s32 DmgCalc_Bribe(int casterId, BtlChr *target, BattleActionData *command, Battl
     }
     return success;
 }
+#endif
 
 int DmgCalc_DelayImmunity(BtlChr *c, int *t, BattleEffectCounts *n, BattleEffectCounts *unused, int t0, int t1) {
     if (t0 & 4) {
         if (((c->params.specialFlags >> 8) & 1) && t1 == 0) {
             n->immune++;
             t[2] = 0;
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgDelayImmunityFmt);
+#endif
         } else if (t[2] != 0) {
             n->changed++;
         }
@@ -2046,12 +2564,16 @@ void DmgCalc_ApplyStatUpBuffs(BtlChr *unused, BtlChr *chr, const BattleActionDat
 
     do {
         int amount = effect->statIncrement;
-        if ((mask & (1 << i++)) != 0U) {
+        if ((mask & (1 << i)) != 0U) {
             if (!amount) {
                 amount = 1;
             }
             *stat = MsCheckRange(*stat + amount, 0, 5);
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgStatUpFmt, i, *stat);
+#endif
         }
+        i++;
         stat++;
     } while (i < 6);
 }
@@ -2079,6 +2601,9 @@ int Battle_Steal(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int
         } else if ((a0->params.abilityFlags[1] >> BTL_AB1_PICKPOCKET) & 1) {
             lim = 0x80;
         }
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgStealRollFmt, r, stealRate, a4);
+#endif
         if ((r < stealRate || g_BtlDebugAlwaysHit != 0) && a4 == 0) {
             int v = a2->stealRate;
             int r2;
@@ -2103,17 +2628,28 @@ int Battle_Steal(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int
                     a1->stealCount++;
                 }
             }
+#ifdef FFX_TARGET_SEP28
+            printf(g_DmgStealItemFmt, idx, r2, lim, a3->stolenItem, a3->stolenQuantity, a3->itemPending);
+#endif
             MsSaveItemUse(a3->stolenItem, a3->stolenQuantity);
         }
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgStealEndFmt);
+#endif
     }
     return 0;
 }
 
 
+#ifndef FFX_BTL_EARLY
 int Battle_StealGil(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int a4) {
     if (a2 != 0) {
         a3->gilPending = 1;
+#ifdef FFX_BTL_US
+        if (a2->gilStealBase == 0) {
+#else
         if (a2->gilStealBase == 0 || btl.battleType == 2) {
+#endif
             a3->stolenGil = -1;
         } else {
             s16 r = a1->params.gilStealRate;
@@ -2135,14 +2671,16 @@ int Battle_StealGil(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, 
     return 0;
 }
 
+#endif
+
 void MsCalcDrainResult(int a0, BtlChr *a1, BattleActionData *a2, BtlDamageSlot *a3, int *a4, int a5) {
     if (a3->count < 0x10) {
         BattleEffectBuffer effects;
         BattleHitFailures failures;
         int i;
+        BattleEffectBuffer *p40 = &effects;
         int orig_kind = a2->damageFlags;
         int b2C8 = a1->params.statusTurns[BTL_SLEEP];
-        BattleEffectBuffer *p40 = &effects;
         BattleHitFailures *p60 = &failures;
         int kind;
         int res;
@@ -2160,7 +2698,11 @@ void MsCalcDrainResult(int a0, BtlChr *a1, BattleActionData *a2, BtlDamageSlot *
             failures.byType.missed++;
             kind = 0;
         }
-        res = DmgCalc_ResultType(a0, a0, 0, 0, 0, 0, a4, &p40->counts, &p40->counts, a2, 0, b2C8, kind, kind, p60);
+        res = DmgCalc_ResultType(a0, a0, 0, 0, 0, 0, a4, &p40->counts, &p40->counts, a2,
+#ifndef FFX_BTL_LEGACY
+            0,
+#endif
+            b2C8, kind, kind, p60);
         idx = a3->count;
         a3->flags |= 4;
         a3->count = idx + 1;
@@ -2173,6 +2715,9 @@ void MsCalcDrainResult(int a0, BtlChr *a1, BattleActionData *a2, BtlDamageSlot *
             ent->value[i] = a4[i];
         }
         SetUpDamageInfo(ent, 0, a1);
+#ifdef FFX_TARGET_SEP28
+        printf(g_DmgDrainResultFmt, kind, a4[0], a4[1], a4[2], res, ent->hitKind);
+#endif
     }
 }
 
@@ -2191,7 +2736,11 @@ int MsResetAvoidFlag(int a, int b) {
     return n;
 }
 
-int DmgCalc_ResultType(int casterId, int targetId, int mode, int critical, int defense, int magicDefense, int *damage, BattleEffectCounts *applied, BattleEffectCounts *removed, BattleActionData *command, int statusFlags, int sleepTurns, int hitFlags, int effectFlags, BattleHitFailures *failures)
+int DmgCalc_ResultType(int casterId, int targetId, int mode, int critical, int defense, int magicDefense, int *damage, BattleEffectCounts *applied, BattleEffectCounts *removed, BattleActionData *command,
+#ifndef FFX_BTL_LEGACY
+    int statusFlags,
+#endif
+    int sleepTurns, int hitFlags, int effectFlags, BattleHitFailures *failures)
 {
     int i;
     int max_val;
@@ -2252,11 +2801,19 @@ int DmgCalc_ResultType(int casterId, int targetId, int mode, int critical, int d
         ret = 5;
         unused = max_val / denom;
         if (critical != 0 || (magicDefense >= 100 && mode == 2) || (defense >= 100 && mode == 1)) {
+#ifdef FFX_BTL_LEGACY
+            if (mode == 2 && (reactionFlags & 2)) {
+#else
             if (mode == 2 && (reactionFlags & 2) && !((statusFlags >> BTL_ST_MENTAL_BREAK) & 1)) {
+#endif
                 flag = 1;
                 ret = 3;
             }
+#ifdef FFX_BTL_LEGACY
+            if (mode == 1 && (reactionFlags & 1)) {
+#else
             if (mode == 1 && (reactionFlags & 1) && !((statusFlags >> BTL_ST_ARMOR_BREAK) & 1)) {
+#endif
                 flag = 1;
                 ret = 4;
             }
@@ -2293,6 +2850,9 @@ int DmgCalc_ResultType(int casterId, int targetId, int mode, int critical, int d
     } else {
         ret = removed->withoutFlag40 ? 10 : 0;
     }
+#ifdef FFX_TARGET_SEP28
+    printf(g_DmgResultFmt, ret, hitFlags, critical, magicDefense, defense, min_val, max_val);
+#endif
     return ret;
 }
 

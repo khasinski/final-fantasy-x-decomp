@@ -16,7 +16,7 @@ typedef struct {
     s32 fe4;
     u8 padE8[0x10];
     s32 ff8;
-    u8 padFC[0x30];
+    u8 padFC[IOP_TRACK_TAIL(0x30)];
     s16 f12c;
     u8 pad12e[0x09];
     u8 f137;
@@ -126,7 +126,9 @@ s32 func_012FF0(s32 *arg) {
 s32 func_013060(void) {
     s32 ret;
 
+#if IOP_SOUND_VERSION > 0x20d
     func_00FDF4(1, NULL, 0);
+#endif
     func_00FC2C(1, 1, D_05A220, 6144, 2048);
     ret = imp_libsd_20(1, 0);
     while (func_00FE3C(1, 0) == 0) {

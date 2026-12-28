@@ -55,6 +55,11 @@ typedef struct ChrSeView {
 void SndKickFoot(int a, int b, int c, int d);
 int MsChrSEplayMotion(s32 a, s32 b);
 
+#ifdef FFX_TARGET_OPM
+extern char g_ChSoundSwimFmt[], g_ChSoundEventFmt[];
+void DebugPrintf(char *fmt, ...);
+#endif
+
 void Ch_Sound(Chr *chr, s32 arg1)
 {
     ChrSeView *v = (ChrSeView *)chr;
@@ -80,7 +85,14 @@ void Ch_Sound(Chr *chr, s32 arg1)
             SndKickFoot(4, v->b190, Ch_IdGetSound(chr), v->f830.bf34++);
             break;
         case 4:
+#ifdef FFX_TARGET_OPM
+            if (Ch_GetDumpMotEv()) {
+                DebugPrintf(g_ChSoundSwimFmt, chr->name, g_SgFrameCount, v->f1A0.bit29 ? '2' : '1',
+                            v->b190, Ch_IdGetSound(chr), v->f830.bf35);
+            }
+#else
             Ch_GetDumpMotEv();
+#endif
             if (v->f1A0.bit29 != 0) {
                 SndKickFoot(3, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
             } else {
@@ -102,7 +114,13 @@ void Ch_Sound(Chr *chr, s32 arg1)
             cnt++;
         case 12:
             cnt += 2;
+#ifdef FFX_TARGET_OPM
+            if (Ch_GetDumpMotEv()) {
+                DebugPrintf(g_ChSoundEventFmt, chr->name, g_SgFrameCount, v->b190, cnt);
+            }
+#else
             Ch_GetDumpMotEv();
+#endif
             SndKickFoot(0xFF, v->b190, 0, cnt);
             break;
         }

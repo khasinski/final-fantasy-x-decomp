@@ -535,15 +535,12 @@ void *TOAdpWindowFrameSheet3F00(void *list, int x0, int y0, int x1, int y1)
     return g_TOPktCursor;
 }
 
-extern TOGlyphInfo g_TOGlyphInfo;
-extern TextItem g_TOTextItem;
-
 void *TOAddPktMesFontLChar(void *list, u8 *text, int x, int y)
 {
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it;
 
-    memset(glyph, 0, 0x20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     memset(&g_TOTextItem, 0, 0x14);
     g_TOPktCursor = list;
     it = &g_TOTextItem;
@@ -581,14 +578,18 @@ void *TOAddPktMesFontLRGBA(void *list, u8 *text, int x, int y, int clut, int r, 
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
     TextItem *it = &g_TOTextItem;
 
-    memset(glyph, 0, 0x20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     memset(it, 0, 0x14);
     g_TOPktCursor = list;
     messageItemInit(it, rx, y, r, g, b, a, 0, clut);
     while (*text != 0) {
         switch (TOGetGroup(*text)) {
         case MESSAGE_GROUP_CHARACTER:
+#ifdef FFX_MSG_EARLY
+            TOGetFontInfo12(text, glyph);
+#else
             TOGetFontInfo(text, glyph);
+#endif
             messageAddChar(it, glyph);
             break;
         case MESSAGE_GROUP_CONTROL:
@@ -629,14 +630,18 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int id, u8 *text, int x, int y, int cl
     TextItem *it = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
-    memset(glyph, 0, 0x20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     memset(it, 0, 0x14);
     g_TOPktCursor = list;
     messageItemInit(it, x, y, r, g, b, a, 0, clut);
     while (*text != 0) {
         switch (TOGetGroup(*text)) {
         case MESSAGE_GROUP_CHARACTER:
+#ifdef FFX_MSG_EARLY
+            TOGetFontInfo12(text, glyph);
+#else
             TOGetFontInfo(text, glyph);
+#endif
             messageAddChar(it, glyph);
             break;
         case MESSAGE_GROUP_BREAK:
@@ -669,7 +674,7 @@ void *TOAddPktChangeMacro(int id, u8 *text, TextItem *it)
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
     u8 code;
 
-    memset(glyph, 0, 0x20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     text = TOGetChangeMacroAddress(id, text);
     if (text == 0) {
         return g_TOPktCursor;
@@ -700,7 +705,7 @@ void *TOAdpStrFontS(void *list, u8 *text, int x, int y, int clut)
     TextItem *it = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
 
-    memset(glyph, 0, 32);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
     memset(it, 0, 20);
     g_TOPktCursor = list;
     messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, 0, clut);
@@ -723,13 +728,12 @@ void *TOAdpValueFontS(void *list, int value, int x, int y, int clut)
 {
     char buf[32];
     u8 *digit;
-    TextItem *it;
+    TextItem *it = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
-    memset(glyph, 0, 32);
-    memset(&g_TOTextItem, 0, 20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
+    memset(it, 0, 20);
     g_TOPktCursor = list;
     sprintf(buf, g_TOFmtDecimal, value);
-    it = &g_TOTextItem;
     messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, 0, clut);
     for (digit = (u8 *)buf; *digit; digit = TOSkipCode(digit)) {
         TOFontGlyphSprite(digit, glyph);
@@ -742,14 +746,13 @@ void *TOAdpValueFontSRight(void *list, int value, int x, int y, int clut)
 {
     char buf[32];
     u8 *digit;
-    TextItem *it;
+    TextItem *it = &g_TOTextItem;
     TOGlyphInfo *glyph = &g_TOGlyphInfo;
-    memset(glyph, 0, 32);
-    memset(&g_TOTextItem, 0, 20);
+    memset(glyph, 0, sizeof(TOGlyphInfo));
+    memset(it, 0, 20);
     g_TOPktCursor = list;
     sprintf(buf, g_TOFmtDecimal, value);
     x -= strlen(buf) * 11;
-    it = &g_TOTextItem;
     messageItemInit(it, x, y, 0x80, 0x80, 0x80, 0x80, 0, clut);
     for (digit = (u8 *)buf; *digit; digit = TOSkipCode(digit)) {
         TOFontGlyphSprite(digit, glyph);

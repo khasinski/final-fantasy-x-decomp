@@ -3,6 +3,7 @@
  * enters a file when its read starts; entries in use are kept, and when memory runs out mem.c frees the unused entry
  * with the lowest age. Cache_SweepBG, called every frame by Sg_MainLoop, moves one block at a time to close gaps and
  * has the characters' pointers corrected. */
+#include "ffx/source_lines.h"
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -10,16 +11,57 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_fx_slot.h"
 
+extern char g_CacheSrcPath[];
+
+#ifdef FFX_TARGET_OPM
+#include "ch_func_check.h"
+
+extern char g_CacheEntryFmt[], g_CacheDumpTitle[], g_CacheDumpEnd[], g_CacheNewline[];
+extern char g_CacheEntryChr[], g_CacheEntryMot[], g_CacheEntryMap[], g_CacheEntryBgm[];
+extern char g_CacheOverflowMsg[], g_CacheOverflowFmt[];
+extern char g_CacheOverflowChr[], g_CacheOverflowMot[], g_CacheOverflowMap[], g_CacheOverflowBgm[];
+#define g_CacheSource g_CacheSrcPath
+extern char g_CacheDisposeExpr[], g_CacheDisposeError[], g_CacheDisposeAllError[];
+extern char g_CacheSlideFmt[], g_CacheMoveFmt[], g_CacheAtBg[];
+#endif
+
 void Cache_DumpEntryStub(CacheEntry *h) {
+#ifdef FFX_TARGET_OPM
+    if (h->payload != 0) {
+        DebugPrintf(g_CacheEntryFmt, h->payload, Sg_MemGetSize(h->payload), h->inUse, h->state.b.age,
+                    h->state.b.wait, h->notYet, ch_create_name(h->id), h->id >> 16);
+        switch (h->kind) {
+        case 1:
+            DebugPrintf(g_CacheEntryChr);
+            break;
+        case 2:
+            DebugPrintf(g_CacheEntryMot);
+            break;
+        case 3:
+            DebugPrintf(g_CacheEntryMap);
+            break;
+        case 4:
+            DebugPrintf(g_CacheEntryBgm);
+            break;
+        }
+        DebugPrintf(g_CacheNewline);
+    }
+#endif
 }
 
 void Cache_Dump(const char *title)
 {
     int i;
 
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_CacheDumpTitle, title);
+#endif
     for (i = 0; i < 100; i++) {
         Cache_DumpEntryStub(g_CacheHandleList[i]);
     }
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_CacheDumpEnd);
+#endif
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
@@ -66,12 +108,30 @@ s32 Cache_OverFlow(void)
             }
         }
     }
-    if (best != 0) {
-        Cache_FreeEntry(best);
-        Cache_SweepBGAll();
-        return 0;
+    if (best == 0) {
+        return 1;
     }
-    return 1;
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(g_CacheOverflowMsg);
+    switch (best->kind) {
+    case 1:
+        DebugPrintf(g_CacheOverflowChr);
+        break;
+    case 2:
+        DebugPrintf(g_CacheOverflowMot);
+        break;
+    case 3:
+        DebugPrintf(g_CacheOverflowMap);
+        break;
+    case 4:
+        DebugPrintf(g_CacheOverflowBgm);
+        break;
+    }
+    DebugPrintf(g_CacheOverflowFmt, ch_create_name(best->id), best->id >> 16);
+#endif
+    Cache_FreeEntry(best);
+    Cache_SweepBGAll();
+    return 0;
 }
 
 s32 Cache_Dispose(s32 kind, s32 id, s32 force)
@@ -85,6 +145,9 @@ s32 Cache_Dispose(s32 kind, s32 id, s32 force)
             if (h->inUse != 0 && force != 0) {
                 return -1;
             }
+#ifdef FFX_TARGET_OPM
+            CH_ASSERT(g_Cache, !h->inUse, g_CacheDisposeExpr, 151, g_CacheDisposeError);
+#endif
             Cache_FreeEntry(h);
             return 0;
         }
@@ -100,6 +163,9 @@ void Cache_DisposeAll(s32 kind, s32 force)
     for (i = 0; i < 100; i++) {
         h = g_CacheHandleList[i];
         if (h->payload != 0 && h->kind == kind && (h->inUse == 0 || force == 0)) {
+#ifdef FFX_TARGET_OPM
+            CH_ASSERT(g_Cache, !h->inUse, g_CacheDisposeExpr, 171, g_CacheDisposeAllError);
+#endif
             Cache_FreeEntry(h);
         }
     }
@@ -384,7 +450,6 @@ void Cache_SortSweepList(int n, int desc)
     }
 }
 
-extern char g_CacheSrcPath[];
 void *Sg_MemCache_SerchFree(void *mem);
 
 s32 Cache_SweepBG(s32 flag)
@@ -415,7 +480,7 @@ s32 Cache_SweepBG(s32 flag)
     if (count == 0) {
         return 0;
     }
-    Ch_Check(g_CacheSrcPath, 0x1F9);
+    Ch_Check(g_CacheSrcPath, 0x1F9 + CACHE_SWEEP_LINE);
     Sg_MemRelinkHeap0();
     Cache_SortSweepList(count, 1);
     for (i = 0; i < count; i++) {
@@ -423,6 +488,9 @@ s32 Cache_SweepBG(s32 flag)
         old = h->payload;
         h->payload = Sg_MemCache_SlideNextFree(old);
         if (old != h->payload) {
+#ifdef FFX_TARGET_OPM
+            DebugPrintf(g_CacheSlideFmt, g_SgFrameCount, flag ? g_CacheAtBg : g_CacheAssertEmptyTypeName);
+#endif
             Cache_DumpEntryStub(h);
             if (h->kind == 1) {
                 Ch_MoveChrBlk(h->payload, old);
@@ -432,12 +500,15 @@ s32 Cache_SweepBG(s32 flag)
             return 1;
         }
     }
-    Ch_Check(g_CacheSrcPath, 0x20B);
+    Ch_Check(g_CacheSrcPath, 0x20B + CACHE_SWEEP_LINE);
     for (i = count - 1; i != 0; i--) {
         h = g_CacheSweepList[i];
         free_ptr = Sg_MemCache_SerchFree(h->payload);
         if (free_ptr != 0) {
             old = h->payload;
+#ifdef FFX_TARGET_OPM
+            DebugPrintf(g_CacheMoveFmt, g_SgFrameCount, flag ? g_CacheAtBg : g_CacheAssertEmptyTypeName);
+#endif
             Cache_DumpEntryStub(h);
             h->payload = Sg_MemCache_MoveToFree(free_ptr, h->payload);
             if (h->kind == 1) {
@@ -448,7 +519,7 @@ s32 Cache_SweepBG(s32 flag)
             return 1;
         }
     }
-    Ch_Check(g_CacheSrcPath, 0x21B);
+    Ch_Check(g_CacheSrcPath, 0x21B + CACHE_SWEEP_LINE);
     return 0;
 }
 

@@ -118,6 +118,11 @@ void Sg_SjisToEucStr_thunk(const char *src, char *dst)
     Sg_SjisToEucStr(src, dst);
 }
 
+#ifdef FFX_TARGET_OPM
+extern char g_SgAssertEmptyStr[];
+#else
+#define g_SgAssertEmptyStr g_SgEmptyStr
+#endif
 extern char g_SgAssertConsoleFmt[];
 extern char g_SgAssertDetailFmt[];
 extern char g_SgAssertTitleFmt[];
@@ -138,15 +143,21 @@ void Sg_Assert(int flag, const char *msg, const char *file, int line, char *expr
     if (g_SgAssertCurFunc != 0) {
         s_cur = Sg_GetFuncName((uptr)g_SgAssertCurFunc);
     } else {
-        s_cur = g_SgEmptyStr;
+        s_cur = g_SgAssertEmptyStr;
     }
     s_ra = Sg_GetFuncName(ra);
-    sprintf(buf1, g_SgAssertConsoleFmt, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
+    sprintf(buf1, g_SgAssertConsoleFmt, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgAssertEmptyStr);
     Sg_SjisToEucStr_thunk(buf1, buf2);
+#ifdef FFX_TARGET_OPM
+    DebugPrintf(buf2);
+#endif
     if (flag != 0) {
         Ch_FunctionHistoryDump();
         Sg_MemDump(0);
-        sprintf(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(buf2);
+#endif
+        sprintf(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgAssertEmptyStr);
         Sg_SjisToEucStr_thunk(buf1, buf2);
         sprintf(buf1, g_SgAssertTitleFmt, s_ra, msg);
         yiAssert(flag == 2, buf1, buf2);

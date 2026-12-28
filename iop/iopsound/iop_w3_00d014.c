@@ -54,7 +54,12 @@ extern u8 D_06D2B0[];
 extern s32 D_018F88[];
 
 extern s32 func_00CBB4(StreamCtrl *, s32);
+#if IOP_SOUND_VERSION == 0x136
+extern s32 func_00E9A0(void);
+extern s32 func_00DAC4(s32, s32 *);
+#else
 extern s32 func_00E9A0(s32);
+#endif
 extern void func_00FDF4(s32, void *, s32);
 extern s32 func_00FC2C(s32, s32, void *, s32, s32);
 extern u32 func_00CFB4(StreamCtrl *, u32 *);
@@ -115,12 +120,32 @@ void func_00D014(s32 arg0, void *arg1) {
 
     mask = (1 << voice) | (1 << v2);
     imp_libsd_7(core | 0x1600, mask);
+#if IOP_SOUND_VERSION <= 0x20d
+    tmp = imp_libsd_20((s16)core, 0);
+    if (tmp & 0xffffff) {
+#else
     if (imp_libsd_20(core, 0) & 0xffffff) {
+#endif
         func_00F0D4(24);
     }
+#if IOP_SOUND_VERSION == 0x136
+    func_00E9A0();
+#else
     func_00E9A0(0);
+#endif
+#if IOP_SOUND_VERSION <= 0x20d
+    imp_libsd_18((s16)core, 2, 0, 0, 0);
+#else
     func_00FD60(core, 2, 0, 0, 0);
+#endif
+#if IOP_SOUND_VERSION == 0x136
+    imp_libsd_11(core | 4, 0);
+#endif
     func_00FDF4(core, NULL, 0);
+#if IOP_SOUND_VERSION == 0x136
+    imp_libsd_9(core | 0x1f00, 0x400000);
+    imp_libsd_27(func_00DAC4, D_018F88);
+#endif
 
     {
         u8 *p = D_06D2B0;
@@ -161,16 +186,24 @@ void func_00D014(s32 arg0, void *arg1) {
     if (s->f18 & 1) {
         D_018F88[core] = 1;
         func_00FDF4(core, func_00D6B4, 0);
+#if IOP_SOUND_VERSION <= 0x20d
+        func_00FC2C(core, 0, s->f04, tmp + 0x5100, 0x1000);
+#else
         while (func_00FC2C(core, 0, s->f04, tmp + 0x5100, 0x1000) <= 0) {
             imp_thbase_33(1000);
         }
+#endif
         func_00CFB4(s, &s->f44);
     } else {
         D_018F88[core] = 17;
         func_00FDF4(core, func_00D5EC, 0);
+#if IOP_SOUND_VERSION <= 0x20d
+        func_00FC2C(core, 0, s->f04, tmp + 0x5100, 0x800);
+#else
         while (func_00FC2C(core, 0, s->f04, tmp + 0x5100, 0x800) <= 0) {
             imp_thbase_33(1000);
         }
+#endif
         func_00CFB4(s, &s->f44);
     }
 }

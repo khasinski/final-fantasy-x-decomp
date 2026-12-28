@@ -16,10 +16,12 @@ void func_009148(s32 time, s32 target) {
     val <<= 12;
     val |= 0x800;
 
+#if IOP_SOUND_VERSION != 0x136
     if (D_019328 != 120) {
         time *= 60;
         time /= 50;
     }
+#endif
 
     p = &D_122450;
     val -= p->val;

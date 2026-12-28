@@ -39,7 +39,17 @@
  * SOFTWARE.
  */
 
+/* Padman 3 accepts requests before the port has been opened. */
+#ifdef FFX_TARGET_JP
+#define PAD_VERSION 3
+#define PAD_CLOSED(a, b) 0
+#define PAD_DIAGNOSTICS 1
+#else
+#define PAD_VERSION 4
+#define PAD_CLOSED(a, b) (g_PadSlots[a][b].open == 0)
+#define PAD_DIAGNOSTICS (g_ScePadDebugFlag != 0)
 extern int g_ScePadDebugFlag;
+#endif
 extern char g_ScePadSifSetDmaErrMsg[];
 int sceSifDmaStat(int id);
 
@@ -65,13 +75,24 @@ extern PadRpc g_PadRpcBuf;
 void _send_to_iop(int port, int slot)
 {
     SifDmaTransfer dma[16];
+#ifdef FFX_TARGET_JP
+    PadOutput *p = (PadOutput *)g_PadSlots[port][slot].output;
+    p->sequence++;
+    dma[0].eeAddress = (u32)p;
+    dma[0].iopAddress = (u32)g_PadSlots[port][slot].iopBuffer;
+    dma[0].size = sizeof(*p);
+    dma[0].attributes.word = SIF_DMA_NORMAL;
+    if (sceSifSetDma(dma, 1) == 0) {
+        printf(g_ScePadSifSetDmaErrMsg);
+    }
+#else
     PadOutput *p = g_PadSlots[port][slot].output;
     PadOutput *dst;
     int cnt;
     int id;
 
     if (sceSifDmaStat(g_PadSlots[port][slot].dmaId) >= 0) {
-        if (g_ScePadDebugFlag != 0) {
+        if (PAD_DIAGNOSTICS) {
             printf(g_ScePadSifSetDmaErrMsg);
         }
         return;
@@ -86,11 +107,12 @@ void _send_to_iop(int port, int slot)
     dma[0].attributes.word = SIF_DMA_NORMAL;
     id = sceSifSetDma(dma, 1);
     if (id == 0) {
-        if (g_ScePadDebugFlag != 0) {
+        if (PAD_DIAGNOSTICS) {
             printf(g_ScePadSifSetDmaErrMsg);
         }
     }
     g_PadSlots[port][slot].dmaId = id;
+#endif
 }
 
 extern s32 g_ScePadInitFlag;
@@ -124,10 +146,10 @@ int scePadInit(int mode)
         }
     }
     ver = scePadGetModVersion();
-    if ((ver >> 8) != 4) {
-        if (g_ScePadDebugFlag != 0) {
+    if ((ver >> 8) != PAD_VERSION) {
+        if (PAD_DIAGNOSTICS) {
             printf(g_ScePadVersionMismatchMsg);
-            printf(g_ScePadVersionFmt, 4, 0, ver >> 8, ver & 0xFF);
+            printf(g_ScePadVersionFmt, PAD_VERSION, 0, ver >> 8, ver & 0xFF);
         }
         return 0;
     }
@@ -136,6 +158,8 @@ int scePadInit(int mode)
 
 s32 scePadInit2(int mode) {
     s32 i;
+    PadRpc *req;
+    int command;
     (void)mode;
 
     for (i = 0; i < 4; i++) {
@@ -146,12 +170,17 @@ s32 scePadInit2(int mode) {
         g_PadSlots[1][i].w18 = 0;
         g_PadSlots[1][i].w14 = 0;
     }
-    g_PadRpcBuf.command = 0x10;
-    g_PadRpcBuf.payload.words[1] = 0;
-    if (sceSifCallRpc(g_PadRpcClients, 1, 0, &g_PadRpcBuf, sizeof(PadRpc), &g_PadRpcBuf, sizeof(PadRpc), 0, 0) < 0) {
+    req = &g_PadRpcBuf;
+    command = 0x10;
+#ifdef FFX_TARGET_JP
+    __asm__(""); /* DEBT(ORDER): form the request pointer before the initialization command. */
+#endif
+    req->command = command;
+    req->payload.words[1] = 0;
+    if (sceSifCallRpc(g_PadRpcClients, 1, 0, req, sizeof(PadRpc), req, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
-    return g_PadRpcBuf.payload.words[0];
+    return req->payload.words[0];
 }
 
 s32 scePadEnd(void) {
@@ -179,20 +208,24 @@ s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf)
     PadOutput *val;
     int i;
     PadFrame *p;
+#ifndef FFX_TARGET_JP
     PadOutput *q;
+#endif
 
     if (((unsigned int)buf & 0x3F) != 0) {
-        if (g_ScePadDebugFlag != 0) {
+        if (PAD_DIAGNOSTICS) {
             printf(g_ScePadBufAlignErrFmt, buf);
         }
         return 0;
     }
+#ifndef FFX_TARGET_JP
     if (g_PadSlots[port][slot].open == 1) {
-        if (g_ScePadDebugFlag != 0) {
+        if (PAD_DIAGNOSTICS) {
             printf(g_ScePadAlreadyOpenErrFmt, port, slot);
         }
         return 0;
     }
+#endif
     p = buf->frames;
     for (i = 0; i < 2; i++) {
         p->frame = 0;
@@ -211,21 +244,27 @@ s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf)
     if (ret < 0) {
         return 0;
     }
+#ifndef FFX_TARGET_JP
     q = g_PadOutputs[port][slot];
+#endif
     reply = &g_PadRpcBuf.payload.open;
     val = reply->iopBuffer;
     g_PadSlots[port][slot].open = 1;
-    g_PadSlots[port][slot].iopBuffer = val;
     g_PadSlots[port][slot].input = buf;
+    g_PadSlots[port][slot].iopBuffer = val;
+#ifdef FFX_TARGET_JP
+    g_PadSlots[port][slot].output[0] = 0;
+#else
     g_PadSlots[port][slot].output = q;
     q->sequence = 0;
     g_PadSlots[port][slot].dmaId = 0;
+#endif
     return reply->result;
 }
 
 int scePadPortClose(int a, int b)
 {
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     g_PadRpcBuf.command = 0xE;
@@ -235,7 +274,9 @@ int scePadPortClose(int a, int b)
     if (sceSifCallRpc(g_PadRpcClients, 1, 0, &g_PadRpcBuf, sizeof(PadRpc), &g_PadRpcBuf, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
+#ifndef FFX_TARGET_JP
     g_PadSlots[a][b].open = 0;
+#endif
     return g_PadRpcBuf.payload.words[0];
 }
 
@@ -251,7 +292,7 @@ PadFrame *scePadGetDmaStr(int a, int b)
 
 int scePadGetFrameCount(int a, int b)
 {
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     return scePadGetDmaStr(a, b)->frame;
@@ -261,7 +302,7 @@ int scePadRead(int a, int b, void *dst)
 {
     PadFrame *h;
 
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     h = scePadGetDmaStr(a, b);
@@ -273,7 +314,7 @@ int scePadGetState(int a, int b)
 {
     PadFrame *h;
 
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 99;
     }
     h = scePadGetDmaStr(a, b);
@@ -294,7 +335,7 @@ void scePadStateIntToStr(unsigned int i, char *dst)
 
 int scePadSetReqState(int a, int b, int c)
 {
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     scePadGetDmaStr(a, b)->requestState = c;
@@ -303,7 +344,7 @@ int scePadSetReqState(int a, int b, int c)
 
 int scePadGetReqState(int a, int b)
 {
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     return scePadGetDmaStr(a, b)->requestState;
@@ -324,7 +365,7 @@ s32 scePadInfoAct(s32 a, s32 b, s32 c, s32 d)
 {
     PadFrame *h;
 
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     h = scePadGetDmaStr(a, b);
@@ -357,7 +398,7 @@ int scePadInfoComb(int a, int b, int c, int d)
 {
     PadFrame *h;
 
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     h = scePadGetDmaStr(a, b);
@@ -390,7 +431,7 @@ int scePadInfoMode(int a, int b, int c, int d)
 {
     PadFrame *h;
 
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     h = scePadGetDmaStr(a, b);
@@ -449,6 +490,23 @@ int scePadSetMainMode(int a, int b, int c, int d)
 
 int scePadSetActDirect(int a, int b, u8 *src)
 {
+#ifdef FFX_TARGET_JP
+    PadRpc *buf = &g_PadRpcBuf;
+    u8 *dst;
+    int i;
+
+    buf->command = 7;
+    buf->port = a;
+    buf->slot = b;
+    dst = buf->payload.bytes;
+    for (i = 0; i < 6; i++) {
+        dst[i] = src[i];
+    }
+    if (sceSifCallRpc(g_PadRpcClients, 1, 0, buf, sizeof(*buf), buf, sizeof(*buf), 0, 0) < 0) {
+        return 0;
+    }
+    return buf->payload.words[2];
+#else
     PadOutput *p;
     u8 *dst;
     int i;
@@ -465,6 +523,7 @@ int scePadSetActDirect(int a, int b, u8 *src)
     p->command = 1;
     _send_to_iop(a, b);
     return 1;
+#endif
 }
 
 int scePadSetActAlign(int a, int b, u8 *src)
@@ -491,9 +550,18 @@ int scePadSetActAlign(int a, int b, u8 *src)
 
 int scePadGetButtonMask(int a, int b)
 {
+#ifdef FFX_TARGET_JP
+    g_PadRpcBuf.command = 9;
+    g_PadRpcBuf.port = a;
+    g_PadRpcBuf.slot = b;
+    if (sceSifCallRpc(g_PadRpcClients, 1, 0, &g_PadRpcBuf, sizeof(PadRpc), &g_PadRpcBuf, sizeof(PadRpc), 0, 0) < 0) {
+        return 0;
+    }
+    return g_PadRpcBuf.payload.words[0];
+#else
     PadFrame *h;
 
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     h = scePadGetDmaStr(a, b);
@@ -507,6 +575,7 @@ int scePadGetButtonMask(int a, int b)
         return 0;
     }
     return h->status[0] + ((u64)h->status[1] << 8) + ((u64)h->status[2] << 16) + ((u64)h->status[3] << 24);
+#endif
 }
 
 int scePadSetButtonInfo(int a, int b, int c)
@@ -526,7 +595,7 @@ int scePadSetButtonInfo(int a, int b, int c)
 
 int scePadInfoPressMode(int a, int b)
 {
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     return scePadGetButtonMask(a, b) == 0x3FFFF;
@@ -534,7 +603,7 @@ int scePadInfoPressMode(int a, int b)
 
 int scePadEnterPressMode(int a, int b)
 {
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     return scePadSetButtonInfo(a, b, 0xFFF);
@@ -542,7 +611,7 @@ int scePadEnterPressMode(int a, int b)
 
 int scePadExitPressMode(int a, int b)
 {
-    if (g_PadSlots[a][b].open == 0) {
+    if (PAD_CLOSED(a, b)) {
         return 0;
     }
     return scePadSetButtonInfo(a, b, 0);
@@ -591,6 +660,18 @@ int scePadGetModVersion(void)
     return g_PadRpcBuf.payload.words[0];
 }
 
+#ifdef FFX_TARGET_JP
+int scePadRpc13(int a, int b)
+{
+    g_PadRpcBuf.command = 0x13;
+    g_PadRpcBuf.payload.words[1] = a;
+    g_PadRpcBuf.payload.words[2] = b;
+    if (sceSifCallRpc(g_PadRpcClients, 1, 0, &g_PadRpcBuf, sizeof(PadRpc), &g_PadRpcBuf, sizeof(PadRpc), 0, 0) < 0) {
+        return 0;
+    }
+    return g_PadRpcBuf.payload.words[0];
+}
+#else
 int scePadSetWarningLevel(int a)
 {
     g_PadRpcBuf.port = a;
@@ -600,3 +681,4 @@ int scePadSetWarningLevel(int a)
     }
     return g_PadRpcBuf.slot;
 }
+#endif

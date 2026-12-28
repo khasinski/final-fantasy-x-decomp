@@ -117,10 +117,16 @@ int MsLimitTypeExpGet(int i, int k, int force) {
 }
 
 extern s8 g_BtlLimitFrozen;
+#ifdef FFX_TARGET_SEP28
+extern char g_MsLimitToApFmt[];
+#endif
 
 int MsLimitUp(int a, BtlChr *c, int b) {
     u8 old;
     int val;
+#ifdef FFX_BTL_EARLY
+    int gain = 0;
+#endif
 
     if (g_BtlLimitFrozen == 0 && !((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
         if ((c->params.abilityFlags[1] >> BTL_AB1_TRIPLE_OVERDRIVE) & 1) {
@@ -128,7 +134,13 @@ int MsLimitUp(int a, BtlChr *c, int b) {
         } else if (c->params.abilityFlags[1] & 1) {
             b *= 2;
         } else if ((c->params.abilityFlags[1] >> BTL_AB1_SOS_OVERDRIVE) & 1) {
+#ifdef FFX_BTL_EARLY
+            if (MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) >= 2) {
+                b *= 2;
+            }
+#else
             b <<= MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) > 0;
+#endif
         }
         if ((c->params.specialBuffs >> 5) & 1) {
             b = (b * 3) / 2;
@@ -139,9 +151,18 @@ int MsLimitUp(int a, BtlChr *c, int b) {
         }
         b <<= (c->params.statusFlags2 >> BTL_ST2_BOOST) & 1;
         if ((c->params.abilityFlags[1] >> BTL_AB1_OVERDRIVE_TO_AP) & 1) {
+#ifdef FFX_BTL_EARLY
+            gain = MsGetNextAP(a) * b / c->params.maxOverdrive;
+            MsApUp(a, c, gain, 0);
+#ifdef FFX_TARGET_SEP28
+            printf(g_MsLimitToApFmt, gain, MsGetNextAP(a), b, c->params.maxOverdrive);
+#endif
+            b = 0;
+#else
             MsApUp(a, c, (int)((MsGetNextAP(a) * b / c->params.maxOverdrive) * c->params.apMultiplier), 0);
             b = 0;
             c->params.apMultiplier *= 0.9;
+#endif
         }
         old = c->params.overdrive;
         val = MsCheckRange(old + b, 0, c->params.maxOverdrive);
@@ -184,7 +205,10 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
             if (flag != 0) {
                 MsLimitTypeExpGet(src_id, 0, 0);
                 if (src->params.overdriveMode == 0) {
-                    int v = (dmg * 10) / src->params.expectedDamage + 1;
+                    int v = (dmg * 10) / src->params.expectedDamage;
+#ifndef FFX_TARGET_JP
+                    v++;
+#endif
                     if (v > 16) {
                         v = 16;
                     }
@@ -306,6 +330,11 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
 }
 
 int MsLimitTypeTurnCheck(int id, BtlChr *c) {
+#ifdef FFX_BTL_EARLY
+    enum { turnGain = 4, weakLevel = 2, weakGain = 16 };
+#else
+    enum { turnGain = 3, weakLevel = 1, weakGain = 5 };
+#endif
     int count = 0;
     int n;
     int i;
@@ -315,13 +344,13 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
         count = 1;
         MsLimitTypeExpGet(id, 0xD, 0);
         if (c->params.overdriveMode == 0xD) {
-            MsLimitUp(id, c, 3);
+            MsLimitUp(id, c, turnGain);
         }
-        if (MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) > 0) {
+        if (MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) >= weakLevel) {
             count = 2;
             MsLimitTypeExpGet(id, 0xF, 0);
             if (c->params.overdriveMode == 0xF) {
-                MsLimitUp(id, c, 5);
+                MsLimitUp(id, c, weakGain);
             }
         }
         n = 0;
@@ -575,6 +604,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
             diff = t->hitCount - u->hitCount;
         }
         break;
+#if !defined(FFX_BTL_LEGACY)
     case 0x52:
         if (flag == 0) {
             sub_cmd_id = 0x310D;
@@ -582,6 +612,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
             diff = t->hitCount - u->hitCount;
         }
         break;
+#endif
     case 0x25:
         u = t;
         if (flag <= 0) {
@@ -776,9 +807,16 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
     return n;
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsRikkuPrepareReadFmt[], g_MsRikkuPrepareReadEnd[];
+#endif
+
 void MsRikkuLimitReadDone(CdReadRequest *req)
 {
     MsGetChr(req->user.character.id)->readPending = 0;
+#ifdef FFX_TARGET_SEP28
+    printf(g_MsRikkuPrepareReadEnd);
+#endif
 }
 
 int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
@@ -787,6 +825,9 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
     int r = 0;
     MsGetCommand(id, 0, -1, &e->actions[e->actionIndex], &tmp);
     if (tmp == 0x311E) {
+#ifdef FFX_TARGET_SEP28
+        int size;
+#endif
         r = 1;
         msSetEndDir(c);
         arg.key = id;
@@ -794,8 +835,15 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
         c->readPending = 1;
         c->params.usingOverdrive = 1;
         GetCD()->f10(0xD);
+#ifdef FFX_TARGET_SEP28
+        size = GetCD()->f14(0x20);
+#else
         GetCD()->f14(0x20);
+#endif
         GetCD()->readFile(0x20, (void *)0x1EF0000, MsRikkuLimitReadDone, &arg);
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsRikkuPrepareReadFmt, size);
+#endif
     }
     return r;
 }
@@ -897,36 +945,42 @@ void MsSetLimitParty(int id, BtlChr *c) {
 }
 
 extern u16 g_ReelCommands[];
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+extern char g_MsReelResultFmt[];
+#endif
 int MsGetReelResultKind(u8 *symbols, s32 *out_value);
 void *MsGetReelEntry(u32 i);
 
 void MsSetReelResult(int id, u8 *reels, float f0, float f1)
 {
+    u8 *hit_list;
     u8 ids[0x20];
     BtlDamageSlot *ptrs[0x20];
     s32 cnt;
     s32 cmd_id;
     s32 out1;
     s32 out2;
+    int res;
     int n = 0;
     int i;
     int j;
-    int res;
     int hit_idx;
+    u8 *symbols;
     BtlChr *chr;
     u8 cmd_idx;
     BtlDamageSlot *slot;
     BattleActionData *cmd;
     u8 *rec;
-    u8 *hit_list;
 
     id = (u8)id;
     chr = MsGetChr(id);
+#ifndef FFX_BTL_LEGACY
     if (id == 4) {
         chr->limitBonusValue = f0;
         chr->limitBonusOn = 1;
         chr->limitBonusBase = f1;
     }
+#endif
     cmd_idx = MsGetChrCommand(id)->actionIndex;
     for (i = 0; i < 0x1F; i++) {
         BtlChr *c = MsGetChr(i);
@@ -946,7 +1000,8 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
     hit_idx = 0;
     for (i = 0; i < 4; i++) {
         rec = (u8 *)MsGetReelEntry(i);
-        res = MsGetReelResultKind(reels + i * 3, &cnt);
+        symbols = reels + i * 3;
+        res = MsGetReelResultKind(symbols, &cnt);
 
         cmd_id = 0;
         if (res != 0 && n != 0) {
@@ -990,12 +1045,17 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
         rec[0] = res;
         rec[1] = cnt;
         *(u16 *)(rec + 2) = cmd_id;
+#if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
+        printf(g_MsReelResultFmt, i, symbols[0], symbols[1], symbols[2], res, cnt, cmd_id);
+#endif
     }
     for (j = 0; j < n; j++) {
         slot = ptrs[j];
         slot->first = 0;
     }
+#ifndef FFX_BTL_LEGACY
     chr->limitBonusOn = 0;
+#endif
 }
 
 int MsRestartMagicCamera(int arg)

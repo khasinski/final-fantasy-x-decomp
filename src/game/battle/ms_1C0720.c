@@ -9,8 +9,12 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsPlayerFirstAttackFmt[], g_MsMonsterFirstAttackFmt[];
+#endif
+
 int MsGetFirstAttack(int rate) {
-    int r = 2;
+    int r = 0;
     int rnd = (u8)brnd(1);
     int i;
 
@@ -21,8 +25,17 @@ int MsGetFirstAttack(int rate) {
             break;
         }
     }
-    if (rnd < 0xFF - rate) {
-        r = rnd < rate;
+    if (rnd < rate) {
+        r = 1;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsPlayerFirstAttackFmt);
+#endif
+    }
+    if (rnd >= 0xFF - rate) {
+        r = 2;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsMonsterFirstAttackFmt);
+#endif
     }
     return r;
 }

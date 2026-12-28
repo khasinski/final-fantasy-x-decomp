@@ -13,9 +13,9 @@ struct Track {
     s32 unk120;         /* 0x120 */
     s16 loop_idx;       /* 0x124 */
     s16 unk126;         /* 0x126 */
-    s32 unk128;         /* 0x128 */
+    u8 pad128[IOP_TRACK_TAIL(0x12c) - 0x128];
     s16 unk12c;         /* 0x12c */
-    u8 pad12e[0x0e];    /* 0x12e */
+    u8 pad12e[0x13c - IOP_TRACK_TAIL(0x12e)];
 }; /* size 0x13c = 316 */
 
 struct Seq {

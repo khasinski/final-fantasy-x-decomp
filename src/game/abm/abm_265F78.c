@@ -396,9 +396,37 @@ int abmap_para_get_special(int action, int nodeIndex, int player)
     return 0;
 }
 
+#if defined(FFX_TARGET_OCT26) || defined(FFX_MSG_EARLY)
+/* Before the square-root formulas, HP and MP used the same per-aeon
+ * switch as the other stats. Separate cases preserve the jump table. */
+#define EARLY_AEON_GAIN(result, aeon, gain)     \
+    switch (aeon) {                             \
+    case 8: result = (gain); break;             \
+    case 9: result = (gain); break;             \
+    case 10: result = (gain); break;            \
+    case 11: result = (gain); break;            \
+    case 12: result = (gain); break;            \
+    case 13: result = (gain); break;            \
+    case 14: result = (gain); break;            \
+    case 15: result = (gain); break;            \
+    case 16: result = (gain); break;            \
+    case 17: result = (gain); break;            \
+    default:                                    \
+        printf(g_NkzIllegalPcNumberFmt, aeon);  \
+        result = 100;                           \
+        break;                                  \
+    }
+#endif
+
 int NkzAeonGainHp(int a, int n)
 {
+#ifdef EARLY_AEON_GAIN
+    int r;
+
+    EARLY_AEON_GAIN(r, a, n / 50);
+#else
     int r = sqrt(n) * 0.25 + 16.0;
+#endif
 
     if (r == 0) {
         r = 1;
@@ -408,7 +436,13 @@ int NkzAeonGainHp(int a, int n)
 
 int NkzAeonGainMp(int a, int n)
 {
+#ifdef EARLY_AEON_GAIN
+    int r;
+
+    EARLY_AEON_GAIN(r, a, n / 10);
+#else
     int r = sqrt(n) * 2.0 / 3.0 + 10.0;
+#endif
 
     if (r == 0) {
         r = 1;

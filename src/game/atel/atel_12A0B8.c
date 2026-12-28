@@ -66,7 +66,11 @@ int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     al = w >> 24;
     TOInitMessageWindow(id);
     TOSetWindowRGBA(id, b, g, r, al);
+#ifdef FFX_ATEL_SHORT_WINDOW
+    TOSetMessageWindowType(id, e->mode, e->messageType);
+#else
     TOSetMessageWindowType(id, e->mode, e->messageType | e->extraTypeFlags);
+#endif
     hasInput = flags & 0x40;
     if (hasInput) {
         TOSetInputValueMessageWindow(id, e->initialDigit, e->cancelDigit, e->initialValue);

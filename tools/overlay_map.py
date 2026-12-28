@@ -522,15 +522,11 @@ def handwritten_evidence(words):
     return None
 
 
-def analyze(arg):
-    cid, end, ranges = arg
-    b = (AUDIT / f"overlay-group11-file{cid:05d}.bin").read_bytes()
-    n = len(b) // 4
-    w = struct.unpack("<%dI" % n, b[:n * 4])
-    end = min(end, n * 4)
+def function_ranges(w, end):
+    """Return the common code discovery and function boundaries for one effect."""
     seen, entries, _ = discover(w, end)
     if not seen:
-        return cid, []
+        return seen, entries, []
     lo, hi = min(seen), max(seen) + 4
     for _ in range(3):   # instructions scheduled before the first (unreferenced) prologue
         x = w[lo // 4 - 1]
@@ -538,8 +534,17 @@ def analyze(arg):
             lo -= 4
         else:
             break
+    return seen, entries, split(w, lo, hi, entries | {lo})
+
+
+def analyze(arg):
+    cid, end, ranges = arg
+    b = (AUDIT / f"overlay-group11-file{cid:05d}.bin").read_bytes()
+    n = len(b) // 4
+    w = struct.unpack("<%dI" % n, b[:n * 4])
+    seen, entries, spans = function_ranges(w, min(end, n * 4))
     out = []
-    for start, stop in split(w, lo, hi, entries | {lo}):
+    for start, stop in spans:
         if stop <= start:
             continue
         loose, strict, callees, internal = normalize(w, start, stop)

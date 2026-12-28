@@ -1,4 +1,5 @@
 #include "iopsound.h"
+#include "sound_log.h"
 
 typedef struct {
     s32 unk00;
@@ -48,7 +49,7 @@ void func_008824(s8 *a0, s32 a1, s32 a2, s32 a3) {
     imp_libsd_24(0, D_018728);
     if (D_018728->unk04 != a0[9]) {
         if (D_019350 != 0) {
-            imp_sysmem_14(D_016120, D_0160A8, D_016148, D_0160C4);
+            IOP_LOG(D_016120, D_0160A8, D_016148, D_0160C4);
             func_00F0D4(12);
         }
     }

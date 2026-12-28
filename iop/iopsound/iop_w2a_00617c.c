@@ -65,15 +65,21 @@ s32 func_00617C(Seq *seq, void *q, Track *trk, s32 step) {
     s32 v0;
     s32 r;
 
+#if IOP_SOUND_VERSION == 0x136
+    bar = &seq->unk00c;
+    step <<= *D_018750;
+#else
     step <<= *D_018750;
     D_019340[0] = step;
     bar = &seq->unk00c;
+#endif
     bar[1] += step;
     while (bar[1] >= bar[2]) {
         bar[0]++;
         bar[1] -= bar[2];
     }
 
+#if IOP_SOUND_VERSION != 0x136
     {
         s32 rem = seq->unk36c;
         if (rem != 0) {
@@ -87,6 +93,7 @@ s32 func_00617C(Seq *seq, void *q, Track *trk, s32 step) {
             D_01931C.flags |= 4;
         }
     }
+#endif
 
     cnt = seq->unk38a;
     {

@@ -17,7 +17,7 @@ DATA = {0x17A600, 0x186C00}          # font bitmaps stored inside .text (by addr
 funcs, address = {}, {}
 for l in open(f"{root}/config/funcs.txt"):
     n, a, s = l.split()
-    if int(a, 16) not in DATA and int(a, 16) >= 0x1008D8:      # earlier code (crt0, syscall stubs) is not in a C chunk
+    if int(a, 16) not in DATA:
         funcs[n] = int(s, 16)
         address[n] = int(a, 16)
 total = sum(funcs.values())
@@ -27,11 +27,16 @@ r5900 = {os.path.basename(p)[:-2] for p in glob.glob(f"{root}/src/sdk/newlib/lib
 src_files = [p for p in src_files if not (p.endswith(".c") and "/newlib/libc/string/" in p and os.path.basename(p)[:-2] in r5900)]
 aliases = {}         # symbol -> C name of a body defined under an __asm__ alias
 defined = set()      # functions with a C body in src/ (a name may be merged into its neighbour's INCLUDE_ASM otherwise)
+hasm_inc = set()
 for p in src_files:
     # `name(...) {` or an old-style `name(a, b)  T a; T b; {`
     # (any identifier: func_XXXXXXXX or an applied real name such as _rcFree, config/names_applied.tsv)
     # a trailing comment between `)` and `{` (e.g. `void f(int a) /* DEBT(TYPE): ... */`) is allowed
     text = open(p).read()
+    hasm_inc.update(re.findall(r'INCLUDE_HASM\(\s*"[^"]*"\s*,\s*(\w+)\s*\)', text))
+    # Release-specific signatures can share the body after the closing directive.
+    text = re.sub(r"^#ifdef FFX_\w+\n[^;{}\n]+\)\n#else\n([^;{}\n]+\))\n#endif\n(?=\s*\{)",
+                  r"\1\n", text, flags=re.M)
     names = set(re.findall(r"^[A-Za-z_][\w \*]*?\b([A-Za-z_]\w*)\s*\([^;{]*\)(?:\s*/\*(?:[^*]|\*(?!/))*\*/)*(?:[^;{}()]*;)*\s*\{", text, re.M))
     # Single-argument macros that define a function named by their argument,
     # e.g. DEFINE_MODEL_LIGHT. Require the opening brace in the macro body.
@@ -91,7 +96,8 @@ def _is_wrapper(name):
     rest = re.sub(r'__asm__\s+volatile\s*\((?:[^;]|"(?:\\.|[^"\\])*")*\)\s*;', "", body, flags=re.S)
     return rest.strip() == ""
 wrapped = {n: s for n, s in funcs.items() if n in hand and n in defined and _is_wrapper(n)}
-tier1 = {n for n in hand if n in defined and n not in wrapped}
+# A portable implementation behind an INCLUDE_HASM branch is not the PAL object.
+tier1 = {n for n in hand if n in defined and n not in wrapped and n not in hasm_inc}
 for n in tier1:
     hand.pop(n)
 done = {n: s for n, s in funcs.items() if n in defined and (n not in hand or n in tier1)}
@@ -109,10 +115,9 @@ if hand and not json_output:
     print(f"    of which as inline-asm wrappers (byte-exact, not counted as C): {len(wrapped)} functions, {sum(wrapped.values()):#x} bytes")
     print(f"  resident decompilable C coverage: {100*dbytes/max(total-hbytes,1):.2f}% of {total-hbytes:#x} bytes")
 # handwritten asm is included with INCLUDE_HASM (splat `hasm` style); any INCLUDE_ASM left in src/ is unfinished
-hasm_inc = set(); asm_inc = set()
+asm_inc = set()
 for p in src_files:
     t = open(p).read()
-    hasm_inc.update(re.findall(r"INCLUDE_HASM\(\s*\"[^\"]*\"\s*,\s*(\w+)\s*\)", t))
     asm_inc.update(n for n in re.findall(r"INCLUDE_ASM\(\s*\"build/ee_asm/[^\"]*\"\s*,\s*(\w+)\s*\)", t) if n in funcs)
 if not json_output:
     print(f"  INCLUDE_HASM (handwritten, final): {len(hasm_inc & set(funcs))} functions; INCLUDE_ASM (unfinished): {len(asm_inc)} functions")

@@ -28,11 +28,20 @@ void TkMenuOpenNameEntry(int unused, int chr)
 
     if (chr == 11) {
         name = MsGetSaveChrName(11);
+#ifdef FFX_TARGET_JP
+        strcpy(name, (char *)TOMenuGetNameMes(g_TkMenuNameEntryCharInfoJp[11].id));
+#else
+#ifdef FFX_MSG_EARLY
+        if (FFXGetLang() == 0) {
+            strcpy(name, (char *)TOMenuGetNameMes(g_TkMenuNameEntryCharInfoJp[11].id));
+#else
         if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             Atel_NameToLang1(TOMenuGetNameMes(g_TkMenuNameEntryCharInfoJp[11].id), name);
+#endif
         } else {
             strcpy(name, (char *)TOMenuGetNameMes(g_TkMenuNameEntryCharInfoIntl[11].id));
         }
+#endif
     }
     TkMenuOpenNameEntryWindow(0, chr);
     TkMn2SeqStartScene(g_TkMenuNameEntrySeqScene0);

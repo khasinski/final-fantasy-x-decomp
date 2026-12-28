@@ -48,7 +48,9 @@ s32 yiClutAlloc_get256(s32 mode) {
     s32 addr;
 
     if ((u32)g_YiClutAllocCount >= YI_PALETTE_COUNT) {
+#ifndef FFX_TARGET_JP
         BREAK();
+#endif
         return -1;
     }
     if (mode == 2) {

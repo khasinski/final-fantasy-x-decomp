@@ -13,10 +13,12 @@ s32 func_00810C(s32 se_id, s32 time, s32 target) {
     target <<= 12;
     target |= 0x800;
     time *= 96;
+#if IOP_SOUND_VERSION != 0x136
     if (D_019328 != 120) {
         time *= 60;
         time /= 50;
     }
+#endif
     time /= 60;
 
     trk = D_01936C->se_tracks;

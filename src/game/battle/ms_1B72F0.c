@@ -12,6 +12,10 @@
 #include "ffx/yi_image.h"
 #include "ffx/battle_party_stats.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsTargetDirFmt[];
+#endif
+
 void MsDivVector(float *v, float f);
 int MsAtelChrInfo(int a, int b, float *out);
 int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out);
@@ -597,13 +601,16 @@ int MsSetChrTargetDir(int id, int on, float f) {
     BtlChr *c;
 
     id &= 0xFF;
-    if (!MsBtlChrNumCheck(id)) {
-        return 0;
+    if (MsBtlChrNumCheck(id)) {
+        c = MsGetChr(id);
+        c->targetDirectionForced = on & 1;
+        c->forcedTargetDirection = f;
+#ifdef FFX_TARGET_SEP28
+        printf(g_MsTargetDirFmt, id, f, c->targetDirectionForced);
+#endif
+        return -1;
     }
-    c = MsGetChr(id);
-    c->targetDirectionForced = on & 1;
-    c->forcedTargetDirection = f;
-    return -1;
+    return 0;
 }
 
 void MsSetChrTargetDirFlagAll(int on) {
@@ -624,7 +631,11 @@ void MsClearChrMotionSignalAll(void) {
     }
 }
 
+#ifdef FFX_BTL_LEGACY
+void MsCommandReturnChrStatusAll(void)
+#else
 void MsCommandReturnChrStatusAll(s32 reset)
+#endif
 {
     BtlChr *chr;
     Chr *model;
@@ -638,7 +649,9 @@ void MsCommandReturnChrStatusAll(s32 reset)
         chr->shadowRequests[2] = -1;
         if (id < 0x1F)
         {
+#ifndef FFX_BTL_LEGACY
             if (reset != 0)
+#endif
             {
                 msResetHeadTarget(chr);
                 MsEffectEndMotion(id, 0);
@@ -697,7 +710,11 @@ void MsChangeMonsterDir(void)
 
     do {
         chr = MsGetChr(i);
-        if (chr->inUse != 0 && chr->condition.bytes.escaped == 0 && (chr->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) && chr->condition.bytes.death == 0 && chr->battleDirectionFixed == 0) {
+        if (chr->inUse != 0 && chr->condition.bytes.escaped == 0 && (chr->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK)
+#ifndef FFX_TARGET_JP
+            && chr->condition.bytes.death == 0
+#endif
+            && chr->battleDirectionFixed == 0) {
             MsSetDirThetaMode(chr);
             chr->directionChangeFlag = 1;
             if (enabled != 0) {

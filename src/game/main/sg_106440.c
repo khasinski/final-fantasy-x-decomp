@@ -4,6 +4,7 @@
  * character drawn, Sg_LightSetChr replaces the lights named in the character's mask with its own light values, which
  * Ch_PLightCalc in sg_10D6D0.c computes from the point lights. */
 #include "common.h"
+#include "../chr/ch_func_check.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -183,6 +184,7 @@ void func_20271A0(s32, s32, s32, s32, s32, s32);
 static inline float sg_106440_deg2rad(float deg)
 {
     float rad = deg * 3.141592f / 180.0f;
+    CH_RETURN_IF_INVALID_ANGLE(rad);
     while (rad > 3.141592f) {
         rad -= 3.141592f * 2.0f;
     }
@@ -208,6 +210,10 @@ void Light_Set(s32 idx, s32 r, s32 g, s32 b, s32 a, s32 e)
     v[0] = sinf(sg_106440_deg2rad(fa)) * cosf(sg_106440_deg2rad(fe));
     v[2] = cosf(sg_106440_deg2rad(fa)) * cosf(sg_106440_deg2rad(fe));
     Sg_LightSetDir(idx, v);
+#if defined(FFX_TARGET_OPM) && VU0_ASM
+    /* DEBT(REG): keep the azimuth live through the last lighting call. */
+    __asm__("" : : "r"(a));
+#endif
     if (ffx_debugmode != 0) {
         func_20271A0(idx, r, g, b, a, e);
     }

@@ -4,7 +4,9 @@ typedef struct {
     s32 unk00;
     u8 pad04[0x122];
     s16 unk126;
+#if IOP_SOUND_VERSION != 0x136
     s16 unk128;
+#endif
     s16 unk12A;
     u8 pad12C[4];
     s8 unk130;
@@ -100,10 +102,12 @@ s32 func_008F64(s32 arg0, s32 arg1, s32 arg2) {
     }
     arg2 |= 0x800;
 
+#if IOP_SOUND_VERSION != 0x136
     if (D_019328 != 120) {
         arg1 *= 60;
         arg1 /= 50;
     }
+#endif
 
     ctrl = D_01936C;
     ctrl_end = ctrl + 2;
@@ -122,10 +126,12 @@ s32 func_009040(s32 arg0, s32 arg1) {
     SeqCtrl *ctrl;
     SeqCtrl *ctrl_end;
 
+#if IOP_SOUND_VERSION != 0x136
     if (D_019328 != 120) {
         arg1 *= 60;
         arg1 /= 50;
     }
+#endif
 
     ctrl = D_01936C;
     ctrl_end = ctrl + 2;

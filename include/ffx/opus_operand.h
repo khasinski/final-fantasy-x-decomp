@@ -3,6 +3,17 @@
 
 #include "ffx/types.h"
 
+/* The discs before International use the earlier OP script command set. */
+#if defined(FFX_TARGET_JP) || defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28) || \
+    defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA) || defined(FFX_TARGET_OCT26) || defined(FFX_TARGET_USA)
+#define FFX_OP_EARLY
+#endif
+
+/* The North American retail build added palette scaling and weapon tint commands. */
+#if defined(FFX_OP_EARLY) && !defined(FFX_TARGET_USA)
+#define FFX_OP_PRE_US
+#endif
+
 /* The top bit of a stored task pc marks an instruction of the second pass. No valid pointer has this bit. */
 #define OPUS_PC_SECOND_PASS ((uptr)1 << (sizeof(uptr) * 8 - 1))
 

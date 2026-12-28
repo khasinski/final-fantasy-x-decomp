@@ -185,7 +185,7 @@ void _sceCd_Poff_Intr(void *packet, void *context);
 void _Cdvd_cbLoop(void *arg);  /* callback thread entry */
 int PowerOffCB(void);
 extern int g_SceCdPowerOffHandlerState;
-extern int g_SceCdNcmdDiskReadyRecvBuf;
+extern int g_SceCdNcmdDiskReadyRecvBuf[];
 extern char g_SceCdNCmdWaitMsg[];
 extern char g_SceCdSCmdWaitMsg[];
 void sceCdDelayThread(u16 ms);

@@ -8,12 +8,22 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceDebugString[];
+extern const char g_AtelTraceStreamNotRunning[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 char *AtelGetBuildDateStringB(void) {
     return g_AtelBuildDateStringB;
 }
 
 int Native_c008_VarAddressDropOne(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx));
+    void *ptr = AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx));
+
+    ATEL_TRACE(g_AtelTraceDebugString, ptr);
     return 1;
 }
 
@@ -150,7 +160,9 @@ int Native_c00e_SqsSePlay(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_c00f_VarAddressDropZero(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
+
     AtelGetRealVarAdrs(a, v);
+    ATEL_TRACE(g_AtelTraceStreamNotRunning);
     return 0;
 }
 

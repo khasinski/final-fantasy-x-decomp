@@ -7,6 +7,14 @@
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceDebugFrame[];
+extern const char g_AtelTraceBindPcHandle[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 int Native_c025_SetChrName(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int ok = 0;
     const char *s = Msg_Text(AtelPopStackInteger(a, ctx));
@@ -83,11 +91,19 @@ int Native_c02a_OutputEncountStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_c02b_NoOp(void) {
+#ifdef FFX_TARGET_SEP28
+    return AtelGetBattleStatusDummyEnc();
+#else
     return 0;
+#endif
 }
 
 int Native_c02c_Echo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelPopStackInteger(a, ctx);
+    int v = AtelPopStackInteger(a, ctx);
+#ifdef FFX_TARGET_SEP28
+    AtelSetBattleStatusDummyEnc(v);
+#endif
+    return v;
 }
 
 int Native_c02f_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -104,7 +120,9 @@ int Native_c02f_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 int Native_c030_CtrlGetRemoveClearsDebug(void) {
     EvGameState *g = AtelGetCurCtrlWork();
 
-    TkIsDebug();
+    if (TkIsDebug()) {
+        ATEL_TRACE(g_AtelTraceDebugFrame, g->activeFrames);
+    }
     return g->activeFrames;
 }
 
@@ -126,7 +144,11 @@ int Native_c034_EnableSetTexture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 sptr Native_c035_GetBindPcChr(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return (sptr)AtelGetCharHandleFromBindPC(AtelPopStackInteger(a, ctx)); /* the opcode result is the address */
+    int pc = AtelPopStackInteger(a, ctx);
+    sptr chr = (sptr)AtelGetCharHandleFromBindPC(pc);
+
+    ATEL_TRACE(g_AtelTraceBindPcHandle, pc, chr);
+    return chr;
 }
 
 int Native_c036_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

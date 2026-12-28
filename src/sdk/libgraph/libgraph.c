@@ -42,6 +42,7 @@ void sceGsResetGraph(int mode, int interlace, int omode, int ffmode)
     case 1:
         *(volatile unsigned long *)0x12001000 = 0x100; /* volatile: GS CSR (HW MMIO) */
         break;
+#ifndef FFX_TARGET_JP
     case 5:
         gp = &sceGsGetGParam()->fields;
         gp->ffmode = (ffmode != 0);
@@ -50,6 +51,7 @@ void sceGsResetGraph(int mode, int interlace, int omode, int ffmode)
         gp->version = (s16)((*(volatile unsigned long *)0x12001000 >> 16) & 0xFF); /* volatile: GS CSR (HW MMIO) */
         SetGsCrt(interlace & 1, omode & 0xFF, ffmode & 1);
         break;
+#endif
     }
 }
 

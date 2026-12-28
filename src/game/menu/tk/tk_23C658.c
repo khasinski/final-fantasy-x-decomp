@@ -23,7 +23,11 @@ void MenuTuto_RestoreNames(void)
     int chr;
 
     for (chr = 0; chr < 18; chr++) {
+#ifdef FFX_MSG_US
+        name = (char *)TOGetSaveChrName(chr);
+#else
         name = MsGetSaveChrName(chr);
+#endif
         offset = name - (char *)&g_SaveData;
         strcpy(name, (char *)g_MenuTutoSaveBackupPtr + offset); /* DEBT(CAST): the same bytes in the backup copy of g_SaveData */
     }
@@ -86,13 +90,17 @@ void TkMenuCtrlTuto(Task *task)
         break;
     case 4:
         {
+#ifndef FFX_MSG_LEGACY
             int english = MsGetSaveConfigEnglish();
+#endif
             if (TkCdReadSync(1) != 0) {
                 break;
             }
             printf(g_TkMenuTutoSaveReadDoneMsg);
             __builtin_memcpy(&g_SaveData, &g_TkMenuTutoBuffer->body, sizeof(SaveData));
+#ifndef FFX_MSG_LEGACY
             MsSetSaveConfigEnglish(english);
+#endif
             MenuTuto_RestoreNames();
             TkMenuRefreshPartyList();
             TkMenuUpdateAllPara();
@@ -146,7 +154,9 @@ void MenuTuto_DrawNop(void) {
 void MenuTuto_ResetStep(Task *task) { task->control.step = 0; }
 
 void MenuTuto_SetChoice(int unused, int index) {
+#ifndef FFX_MSG_LEGACY
     g_TkMenuTutoActive = 1;
+#endif
     g_TkMenuTutoIndex = index;
 }
 
@@ -154,5 +164,7 @@ void MenuTuto_SleepNop(void) {
 }
 
 void MenuTuto_ClearChosen(void) {
+#ifndef FFX_MSG_LEGACY
     g_TkMenuTutoActive = 0;
+#endif
 }

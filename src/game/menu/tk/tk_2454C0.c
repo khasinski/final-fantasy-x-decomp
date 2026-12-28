@@ -51,11 +51,28 @@ void TkMenuDrawEndTag(void)
 {
     TkDmaTag *tag = (TkDmaTag *)g_TkMenuPacketPtr;
 
+#ifdef FFX_TARGET_JP
+    /* JP ends the chain with a quadword of VIF NOPs.
+     * DEBT(ORDER): keep the final QWC store before the address store. */
+    volatile TkDmaTag *header = tag;
+    u32 *padding = (u32 *)(tag + 1);
+
+    tag->control = 0x70;
+    padding[0] = 0;
+    tag->vifNop = 0;
+    tag->vifDirect = 0;
+    padding[3] = 0;
+    header->qwc = 1;
+    header->address = 0;
+    padding[2] = 0;
+    padding[1] = 0;
+#else
     tag->control = 0x70;
     tag->qwc = 0;
     tag->address = 0;
     tag->vifNop = 0;
     tag->vifDirect = 0;
+#endif
 }
 
 void TkMenuDrawEnv(void)

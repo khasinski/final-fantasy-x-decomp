@@ -3,9 +3,9 @@
 typedef struct {
     u8 pad0[0x26];
     u8 f26;
-    u8 pad27[0x137 - 0x27];
+    u8 pad27[IOP_TRACK_TAIL(0x137) - 0x27];
     u8 f137;
-    u8 pad138[0x162 - 0x138];
+    u8 pad138[0x162 - IOP_TRACK_TAIL(0x138)];
     u8 f162;
 } StreamTrack;
 
@@ -37,7 +37,11 @@ typedef struct {
 } DmaState;
 
 extern StreamCh *D_018754;
+#if IOP_SOUND_VERSION == 0x136
+extern volatile s32 D_018710;
+#else
 extern s32 D_018710;
+#endif
 extern Voice *D_0192F0;
 extern s32 D_019350;
 extern DmaState D_06D2B0;
@@ -54,6 +58,9 @@ s32 func_00C938(s32 mask, s32 no_notify) {
         s = D_018754;
         D_06D2B0.slot[0].cb = NULL;
         if (s->f1C != 0) {
+#if IOP_SOUND_VERSION == 0x136
+            imp_libsd_11(4, 0);
+#endif
             func_00FDF4(0, 0, 0);
             imp_libsd_7(0x1600, s->f1C);
             imp_libsd_9((((u16)s->f24 << 1) | 0x2140) & 0xfffe, 0x5030);
@@ -78,9 +85,17 @@ s32 func_00C938(s32 mask, s32 no_notify) {
         D_06D2B0.slot[1].cb = NULL;
         s = base + 1;
         if (s->f1C != 0) {
+#if IOP_SOUND_VERSION == 0x136
+            imp_libsd_11(5, 0);
+#endif
             func_00FDF4(1, 0, 0);
+#if IOP_SOUND_VERSION == 0x136
+            D_018710 = 0;
+            imp_libsd_7(0x1601, s->f1C);
+#else
             imp_libsd_7(0x1601, s->f1C);
             D_018710 = 0;
+#endif
             imp_libsd_9((u16)(((u16)s->f24 << 1) | 0x2141), 0x5030);
             {
                 StreamTrack *tr = base[1].f0;

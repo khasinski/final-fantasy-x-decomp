@@ -136,12 +136,21 @@ void TOMovieMessageEnd(void)
 
 void TODebugClearPrintFlag(void)
 {
+#ifdef FFX_TARGET_SEP28
+    g_TODebugPrintFlag++;
+    g_TODebugPrintFlag %= 4;
+#else
     g_TODebugPrintFlag = 0;
+#endif
 }
 
 int TODebugGetPadPrintFlag(void)
 {
+#ifdef FFX_TARGET_SEP28
+    return g_TODebugPrintFlag;
+#else
     return 0;
+#endif
 }
 
 /* Starts, watches and stops the scenes of a bank, then moves the used slots to the front. */
@@ -193,9 +202,17 @@ void TOSeqDraw(int bank, int layer)
     }
 }
 
+#ifdef FFX_MSG_LEGACY
+void TkMenuExecLayer(int bank, int layer);
+#endif
+
 void TOSeqDrawLayer(int bank, int layer)
 {
+#ifdef FFX_MSG_LEGACY
+    TkMenuExecLayer(bank, layer);
+#else
     TOSeqDraw(bank, layer);
+#endif
 }
 
 /* Asks for a scene by name. 0: it is in a slot already, unknown, or no slot is free. */
@@ -355,6 +372,7 @@ void TOSeqClearSlots(void)
     }
 }
 
+#ifndef FFX_TARGET_SEP28
 /* Frees the slots without stopping their scenes. */
 void TOSeqBuffFlashScene(int bank)
 {
@@ -367,6 +385,7 @@ void TOSeqBuffFlashScene(int bank)
         entry++;
     }
 }
+#endif
 
 int TOSeqGetSceneStatus(int bank, const char *name)
 {

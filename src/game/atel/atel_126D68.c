@@ -11,6 +11,22 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/atel_misc_ext.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceChDispose[];
+extern const char g_AtelTraceChDisposeDone[];
+extern const char g_AtelTraceChAllocate[];
+extern const char g_AtelTraceChAllocateDone[];
+extern const char g_AtelTraceChSoundSetId[];
+extern const char g_AtelTraceSetFootIndex[];
+extern const char g_AtelTraceChAllocateElem[];
+extern const char g_AtelTraceChAllocateElemDone[];
+extern const char g_AtelTraceSgSetPlayer[];
+extern const char g_AtelTraceSgSetPlayerDone[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 Chr *TkCh_Allocate2(int id, int v);
 
 s32 Native_0007_ChrDetachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -45,7 +61,9 @@ s32 Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
                 AtelPushStackInteger(a, ctx, var_17);
                 Native_0007_ChrDetachModel(a, op, ctx);
             }
+            ATEL_TRACE(g_AtelTraceChDispose, a->id, a->character);
             TkCh_Dispose(a->character);
+            ATEL_TRACE(g_AtelTraceChDisposeDone);
             a->flags38.raw &= ~0x10;
             if (temp_20 != 0) {
                 ChN_DataDispose((s32) a->bindingId, 0);
@@ -72,7 +90,6 @@ int Native_0005_WorkerDetach(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 s32 Native_0001_SetModel(Actor *actor, AtelOpState *op, ScriptCtx *script)
 {
     ActorState *state;
-    Chr *chr;
     EvGameState *game;
     s32 resource;
 
@@ -80,9 +97,12 @@ s32 Native_0001_SetModel(Actor *actor, AtelOpState *op, ScriptCtx *script)
     state = AtelGetPosWorkAdrs(actor);
     Native_0005_WorkerDetach(actor, op, script);
     resource = AtelPopStackInteger(actor, script);
+    ATEL_TRACE(g_AtelTraceChAllocate, actor->id, resource);
     actor->character = TkCh_Allocate2(resource, actor->id);
+    ATEL_TRACE(g_AtelTraceChAllocateDone);
     TkChSetBattleChrNum(actor);
     Ch_SoundSetId(actor->character, actor->config.bytes.soundId);
+    ATEL_TRACE(g_AtelTraceChSoundSetId, actor->config.bytes.soundId);
     Ch_SetDirF(actor->character, state->moveYaw);
     Ch_SetRot(actor->character, state->moveYaw);
     actor->bindingId = (u16) resource;
@@ -92,10 +112,10 @@ s32 Native_0001_SetModel(Actor *actor, AtelOpState *op, ScriptCtx *script)
     {
         if (actor->bindingType == ATEL_BIND_CHARACTER)
         {
-            chr = actor->character;
-            if (chr != 0)
+            if (actor->character != 0)
             {
-                Ch_SoundSetId(chr, actor->config.bytes.soundId);
+                ATEL_TRACE(g_AtelTraceSetFootIndex, resource, actor->config.bytes.soundId);
+                Ch_SoundSetId(actor->character, actor->config.bytes.soundId);
             }
         }
         SndEventSetPcToActorFoot((s32) actor->config.bytes.soundId, (s32) actor->id);
@@ -198,6 +218,7 @@ s32 Native_0006_ChrAttachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     if (modelId == 0) {
         return 0;
     }
+    ATEL_TRACE(g_AtelTraceChAllocateElem, a->id, modelId);
     character = TkCh_Allocate(modelId);
     {
         ActorAttachment *characters = a->attachments.bindings.entries;
@@ -215,6 +236,7 @@ s32 Native_0006_ChrAttachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         Ch_SetShadowMode(characterEntry->character, 0);
         Ch_EnClip(characterEntry->character, a->attachments.clipFlags[slot].enabled);
         Ch_Vu1SetClipmode(characterEntry->character, a->attachments.clipFlags[slot].mode);
+        ATEL_TRACE(g_AtelTraceChAllocateElemDone);
         a->attachmentMask |= 1 << slot;
         a->attachments.modelIds[slot] = modelId;
     }
@@ -301,7 +323,9 @@ sptr Native_000c_SgSetPlayer(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     sptr v = AtelPopStackInteger(a, ctx);
 
+    ATEL_TRACE(g_AtelTraceSgSetPlayer, v);
     Sg_SetPlayer((Chr *)v);
+    ATEL_TRACE(g_AtelTraceSgSetPlayerDone);
     return v;
 }
 

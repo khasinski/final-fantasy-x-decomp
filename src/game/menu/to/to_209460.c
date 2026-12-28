@@ -15,6 +15,7 @@
 #include "ffx/menu_tk_ui_ext.h"
 #include "ffx/globals.h"
 #include "ffx/menu_screens.h"
+#include "ffx/op_pad.h"
 
 void TOSortMessageWindowPriority(s16 *order);
 
@@ -147,35 +148,109 @@ void TOSetWindowRGBA(s32 id, u8 r, u8 g, u8 b, u8 a)
     g_TOWindows[id]->color.c[3] = a;
 }
 
+#if !defined(FFX_TARGET_JP_INTL) && !defined(FFX_MSG_LEGACY)
 void TOInitLanguage(void);
+#endif
+
+#ifdef FFX_MSG_EARLY
+void TOReadMessageFile(int id, void *buf, int unused);
+void *TOReadMessageFileAuto(int id, int option);
+void TOLoadChangeMacroTable(void);
+void TOLoadAlbhedTable(void);
+void *TOGetSjisConvTable(void);
+#endif
+#ifdef FFX_MSG_LEGACY
+extern u8 *g_TOSeqSysPtr;
+extern u8 *g_TOSeqMenuPtr;
+extern u8 *g_TOSeqBattlePtr;
+#endif
 
 void TOInit(void)
 {
+#ifndef FFX_MSG_EARLY
     void *file;
+#if defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
+    enum { lang = 0x12 };
+#else
     int lang;
+#endif
+#endif
     int i;
 
+#ifdef FFX_MSG_EARLY
+#ifndef FFX_TARGET_JP
+    g_TOLang = FFXGetLang();
+#endif
+#elif defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
+    g_TOLang = FFXGetLang();
+#ifdef FFX_TARGET_USA
+    if (FFXGetLang() != 1 && FFXGetLang() != 6) {
+        g_TOLangSwapFlag = 1;
+    } else {
+        g_TOLangSwapFlag = 0;
+    }
+#elif defined(FFX_TARGET_JP_INTL)
+    if (FFXGetLang() == 1 || FFXGetLang() == 6) {
+        g_TOLangSwapFlag = 0;
+    } else {
+        g_TOLangSwapFlag = 1;
+    }
+#endif
+    TOMenuMakeSaveFileName(g_TOLang);
+#ifdef FFX_MSG_US
+    g_TOMenuOpenFlag = 0;
+#endif
+#else
     TOInitLanguage();
     TOMenuMakeSaveFileName();
+#endif
     TOInitPadData();
     TOInitScreen();
     g_TOExeMessageWindowArea = 0;
     g_TOMessageWindowMode = 0;
+#ifdef FFX_MSG_EARLY
+    g_TOMenuTexAdrs = TOReadMessageFileAuto(0xB, 0);
+    g_TOBtlMenuTexAdrs = TOReadMessageFileAuto(0xA, 0);
+    g_TOTextureImage = TOReadMessageFileAuto(0x13, 0);
+    g_TOIconTexAdrs = TOReadMessageFileAuto(0xE, 0);
+    g_TOStrTexAdrs = TOReadMessageFileAuto(0xF, 0);
+    g_TOClutPackAdrs = TOReadMessageFileAuto(8, 0);
+    g_TOSeqSysPtr = TOReadMessageFileAuto(0x14, 0);
+    g_TOSeqMenuPtr = TOReadMessageFileAuto(0x15, 0);
+    g_TOSeqBattlePtr = TOReadMessageFileAuto(0x16, 0);
+#else
     file = TODVDFileReadAuto(0x12, 0);
     TOFTCTransfer(file);
     user_free(file, 2);
+#ifdef FFX_TARGET_JP_INTL
+    if (g_TOLangSwapFlag == 1) {
+#elif defined(FFX_MSG_US)
+    if (FFXGetLang() == 0) {
+#else
     if (TOGetFFXLangSwapFlag() == 1) {
+#endif
         file = TODVDFileReadAuto(4, 0);
         TOFTCTransfer(file);
         user_free(file, 2);
     }
+#if !defined(FFX_TARGET_JP_INTL) && !defined(FFX_MSG_US)
     if (TOGetFFXLang() == 0x11 || TOGetFFXLang() == 0x12) {
         lang = 4;
     } else {
         lang = 0x12;
     }
+#endif
     g_TOMenuTexAdrs = TODVDFileReadAuto(lang, 0xB);
     g_TOBtlMenuTexAdrs = TODVDFileReadAuto(lang, 0xA);
+#if defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
+    g_TOTextureImage = TODVDFileReadAuto(lang, 0x13);
+    g_TOIconTexAdrs = TODVDFileReadAuto(lang, 0xE);
+    g_TOStrTexAdrs = TODVDFileReadAuto(lang, 0xF);
+    g_TOClutPackAdrs = TODVDFileReadAuto(lang, 8);
+    TODVDFileRead(lang, 0x14, g_TOSeqSysData);
+    TODVDFileRead(lang, 0x15, g_TOSeqMenuData);
+    TODVDFileRead(lang, 0x16, g_TOSeqBattleData);
+#else
     g_TOStrTexAdrs = TODVDFileReadAuto(lang, 0xF);
     g_TOIconTexAdrs = TODVDFileReadAuto(lang, 0xE);
     g_TOClutPackAdrs = TODVDFileReadAuto(lang, 8);
@@ -187,16 +262,41 @@ void TOInit(void)
     g_TOTextureImage = TODVDFileReadAuto(0x12, 0x13);
     TODVDFileRead(0x12, 0x14, g_TOSeqSysData);
     TODVDFileRead(0x12, 0x15, g_TOSeqMenuData);
+#endif
+#ifdef FFX_MSG_US
+    g_TOSeqSysPtr = g_TOSeqSysData;
+    g_TOSeqMenuPtr = g_TOSeqMenuData;
+    g_TOSeqBattlePtr = g_TOSeqBattleData;
+#endif
+#endif
+#ifdef FFX_MSG_LEGACY
+    TkMenuInitSeq();
+    TkMenuSetSceneDataAdrs(0, g_TOSeqSysPtr);
+    TkMenuSetSceneDataAdrs(1, g_TOSeqMenuPtr);
+    TkMenuSetSceneDataAdrs(2, g_TOSeqBattlePtr);
+    TOSeqClearSlots();
+#else
     TOSeqClearSlots();
     TkMenuInitSeq();
     TkMenuSetSceneDataAdrs(0, g_TOSeqSysData);
     TkMenuSetSceneDataAdrs(1, g_TOSeqMenuData);
     TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
     TOSeqInitParam();
+#endif
     MacroDic_Load();
     g_TONameSeparatorMacro[0] = 0x12;
     g_TONameSeparatorMacro[1] = 0x50;
     g_TONameSeparatorMacro[2] = 0;
+#ifdef FFX_MSG_EARLY
+    TOLoadChangeMacroTable();
+    TOLoadAlbhedTable();
+    TOReadMessageFile(7, TOGetSjisConvTable(), 0);
+#elif defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
+    TODVDFileRead(lang, 6, g_TOChangeMacroBuf);
+    g_TOChangeMacroTablePtr = g_TOChangeMacroBuf;
+    TODVDFileRead(lang, 5, TOGetFFXToAlbhedTblAdrs());
+    TODVDFileRead(lang, 7, g_TOSjisConvTable);
+#endif
     TOSetExeMessageWindowArea(1);
     for (i = 0; i < 8; i++) {
         TOInitMessageWindow(i);
@@ -214,11 +314,20 @@ void TOInit(void)
     TODapsInit();
     TOMenuInit();
     TOBtlInit();
+#ifdef FFX_MSG_LEGACY
+    TOSeqInitParam();
+#elif !defined(FFX_TARGET_JP_INTL)
     g_TODebugPrintFlag = 0;
+#endif
 }
 
 void TOReset1(void)
 {
+#ifdef FFX_MSG_LEGACY
+    TOInitPadData();
+    TOBtlInit();
+    TODapsInit();
+#else
     int i;
 
     TOInitPadData();
@@ -241,6 +350,7 @@ void TOReset1(void)
     TOMenuInit();
     TOBtlInit();
     TODapsInit();
+#endif
 }
 
 void TOReset2(void)
@@ -460,7 +570,12 @@ void TOSeqInitParam(void)
     TOSeqGetRect(1, g_TOSeqKeyRectPlacePlt, &g_TkMenuMainPlateBX, &g_TkMenuMainPlateBY, &g_TkMenuMainPlateBW, &unusedH);
     TOSeqGetColor(1, g_TOSeqKeyColPlacePlt0, &g_TkMenuMainPlateBColor0);
     TOSeqGetColor(1, g_TOSeqKeyColPlacePlt1, &g_TkMenuMainPlateBColor1);
+#ifdef FFX_TARGET_JP
+    /* Both place keys write the same offset pair in the original Japanese release. */
+    TOSeqGetPoint(1, g_TOSeqKeyPosPlaceShape, &g_TkMenuMainPlateBTextOfsX, &g_TkMenuMainPlateBTextOfsY);
+#else
     TOSeqGetPoint(1, g_TOSeqKeyPosPlaceShape, &g_TkMenuMainPlateBIconOfsX, &g_TkMenuMainPlateBIconOfsY);
+#endif
     TOSeqGetPoint(1, g_TOSeqKeyPosPlaceStr, &g_TkMenuMainPlateBTextOfsX, &g_TkMenuMainPlateBTextOfsY);
     TOSeqGetColor(1, g_TOSeqKeyColIsnmPlt, &g_MenuItemTargetShadowColor0);
     TOSeqGetColor(1, g_TOSeqKeyColIsnmPlt, &g_MenuItemTargetShadowColor1);
@@ -612,6 +727,10 @@ void TOClearMessageSlot(int id)
     R4PT(id)->input->state = 0;
 }
 
+#ifdef FFX_MSG_EARLY
+void TODebugClearPrintFlag(void);
+#endif
+
 void TOControlMessageWindow(void)
 {
     int i;
@@ -630,6 +749,11 @@ void TOControlMessageWindow(void)
             }
         }
     }
+#ifdef FFX_MSG_EARLY
+    if (toPad.hold == OP_PAD_SELECT && toPad.trigger == OP_PAD_SELECT) {
+        TODebugClearPrintFlag();
+    }
+#endif
 }
 
 void TODrawMessageWindow(void)
@@ -646,7 +770,12 @@ void TODrawMessageWindow(void)
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
         if ((MsGetSaveMenu()->options.flags >> 9 & 1) || g_TOMessageWindows[i]->message->type != 2
-            || (g_TOMessageWindows[i]->message->fontMode != 1 && g_TOMessageWindows[i]->message->fontMode != 3) || g_TOMessageWindows[i]->message->albhed == 0x4000
+#if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_SEP28)
+            || g_TOMessageWindows[i]->message->fontMode != 1
+#else
+            || (g_TOMessageWindows[i]->message->fontMode != 1 && g_TOMessageWindows[i]->message->fontMode != 3)
+#endif
+            || g_TOMessageWindows[i]->message->albhed == 0x4000
             || g_TOMessageWindows[i]->message->alwaysDraw != 0 || g_TOExeMessageWindowArea != 0) {
             TODrawWindow(i);
             TODrawMessage(i);
@@ -684,6 +813,11 @@ void TOControlMessageWindowForMenu(void)
             }
         }
     }
+#ifdef FFX_MSG_EARLY
+    if (toPad.hold == OP_PAD_SELECT && toPad.trigger == OP_PAD_SELECT) {
+        TODebugClearPrintFlag();
+    }
+#endif
 }
 
 void TODrawMessageWindowForMenu(void)
@@ -698,7 +832,12 @@ void TODrawMessageWindowForMenu(void)
     TOBtlInitGS();
     for (i = 0; i < 8; i++) {
         if ((MsGetSaveMenu()->options.flags >> 9 & 1) || g_TOMessageWindows[i]->message->type != 2
-            || (g_TOMessageWindows[i]->message->fontMode != 1 && g_TOMessageWindows[i]->message->fontMode != 3) || g_TOMessageWindows[i]->message->albhed == 0x4000
+#if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_SEP28)
+            || g_TOMessageWindows[i]->message->fontMode != 1
+#else
+            || (g_TOMessageWindows[i]->message->fontMode != 1 && g_TOMessageWindows[i]->message->fontMode != 3)
+#endif
+            || g_TOMessageWindows[i]->message->albhed == 0x4000
             || g_TOMessageWindows[i]->message->alwaysDraw != 0 || g_TOExeMessageWindowArea != 0) {
             TODrawWindow(i);
             TODrawMessage(i);
@@ -751,9 +890,11 @@ void TOSetMessageWindowPosition(int id, int align, int x, int y)
     R4PT(id)->align = align;
     R4PT(id)->x = x;
     R4PT(id)->y = y;
+#ifndef FFX_MSG_EARLY
     R4PT(id)->message->align = align;
     R4PT(id)->message->posX = x;
     R4PT(id)->message->posY = y;
+#endif
 
     style = R4PT(id)->window->style;
     textW = R4PT(id)->message->w;
@@ -931,6 +1072,7 @@ s32 TOGetMessageWindowMode(void)
     return g_TOMessageWindowMode;
 }
 
+#if !defined(FFX_TARGET_JP_INTL) && !defined(FFX_MSG_LEGACY)
 void TOInitLanguage(void)
 {
     switch (FFXGetLang()) {
@@ -1000,6 +1142,7 @@ s32 TOGetFFXVideoMode(void)
 {
     return g_TOVideoMode;
 }
+#endif
 
 u8 *TOGetFontImageAdrs(int font)
 {
@@ -1008,7 +1151,22 @@ u8 *TOGetFontImageAdrs(int font)
 
 u8 *TOGetFontWidthTblAdrs(int font)
 {
+#ifdef FFX_MSG_EARLY
+    switch (font) {
+    case 0:
+        return g_TOFont0Widths;
+    case 1:
+        return g_TOFont1Widths;
+    case 2:
+        return g_TOFont2Widths;
+    case 3:
+        return g_TOFont3Widths;
+    default:
+        return 0;
+    }
+#else
     return g_TOFonts[font].widths;
+#endif
 }
 
 void *TOGetMenuTexAdrs(void)
@@ -1038,17 +1196,29 @@ void *TOGetClutPackAdrs(void)
 
 void *TOGetSeqSysAdrs(void)
 {
+#ifdef FFX_MSG_LEGACY
+    return g_TOSeqSysPtr;
+#else
     return &g_TOSeqSysData;
+#endif
 }
 
 void *TOGetSeqMenuAdrs(void)
 {
+#ifdef FFX_MSG_LEGACY
+    return g_TOSeqMenuPtr;
+#else
     return &g_TOSeqMenuData;
+#endif
 }
 
 void *TOGetSeqBattleAdrs(void)
 {
+#ifdef FFX_MSG_LEGACY
+    return g_TOSeqBattlePtr;
+#else
     return &g_TOSeqBattleData;
+#endif
 }
 
 void TOSwapInternationalEnvInit(int english)
@@ -1068,6 +1238,7 @@ void TOSwapInternationalEnvInit(int english)
     g_TOSwapEnvBattleReadIdx = 0;
 }
 
+#ifndef FFX_TARGET_OCT26
 s32 TOSwapInternationalEnvExec(void)
 {
     g_TOSwapEnvExecFlag = 1;
@@ -1088,6 +1259,8 @@ s32 TOSwapInternationalEnvExec(void)
     g_TOSwapEnvDone = 1;
     return 1;
 }
+
+#endif
 
 s32 TOSwapInternationalEnvExecNonBlock(void)
 {
@@ -1190,7 +1363,11 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
         TOSeqInitParam();
         *state = 22;
+#ifdef FFX_TARGET_OCT26
+        /* fallthrough */
+#else
         break;
+#endif
     case 22:
         *state = 23;
         g_TOSwapEnvBattleReadIdx = 0;
@@ -1237,9 +1414,17 @@ s32 TOGetSwapEnvExecFlag(void)
 
 int TOGetMenuLangFileGroup(void)
 {
+#ifdef FFX_TARGET_OCT26
+    if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 1) {
+#else
+#if defined(FFX_TARGET_JP_INTL) || defined(FFX_TARGET_USA)
+    int swapFlag = g_TOLangSwapFlag;
+#else
     int swapFlag = TOGetFFXLangSwapFlag();
+#endif
 
     if (swapFlag == 1 && MsGetSaveConfigEnglish() == swapFlag) {
+#endif
         return 4;
     }
     return 0x12;

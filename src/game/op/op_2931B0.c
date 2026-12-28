@@ -4,6 +4,7 @@
  * stream cues of an OEF2 effect resource, moves them to sound memory step by step and plays them with volume and pan
  * from the 3D position. Also here: the heap of the effect scripts and the fog values. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/oef2_sound.h"
 #include "ffx/oef2_range.h"
@@ -194,13 +195,23 @@ void op_loop_ffx_before(void)
 {
     HwRegs2008250 *controls = &g_OpDebugControls;
 
+#if defined(FFX_TARGET_JP) || defined(FFX_TARGET_OPM) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
+    if (g_OpDebugMode != 0 && controls->b2 != 0) {
+        func_002B4340();
+    }
+#else
     if (g_OpRuntimeState.mirror != 0 && controls->b2 != 0) {
         func_002B4340();
     }
     if (g_OpRuntimeState.primary != 0) {
         func_002B4340();
     }
+#endif
 }
+
+#ifdef FFX_TARGET_INTL
+int op_deferred_reset(void);
+#endif
 
 void op_loop_ffx_after(void)
 {
@@ -219,6 +230,9 @@ void op_loop_ffx_after(void)
     op_random_seed();
     g_OpEffectPacketCursor = g_OpEffectPacketBufPtr;
     g_OpGlobalPacketCursor = g_OpGlobalPacketBufPtr;
+#ifdef FFX_TARGET_INTL
+    op_deferred_reset();
+#endif
     if (g_OpRuntimeState.mirror != 0) {
         opu_debug_check();
         if (g_OpRuntimeState.mirror != 0) {
@@ -408,7 +422,7 @@ void *op_malloc(void *a, int size)
             prev_idx = (heap - (u8 *)seg) / (int)sizeof(OpHeapSeg);
             start = seg->end;
             if (start + size >= heap) {
-                DebugPrintf(g_OpMallocHeapOverMsg);
+                OpDebugPrintf(g_OpMallocHeapOverMsg);
                 *(int *)0 = 0;
             }
             break;
@@ -473,7 +487,7 @@ void op_free(void *a, void *ptr)
             return;
         }
     }
-    DebugPrintf(g_OpFreeNoAddressMsg);
+    OpDebugPrintf(g_OpFreeNoAddressMsg);
     *(void **)0 = ptr;
 }
 
@@ -740,7 +754,9 @@ void op_oef2_stream_load(Oef2SoundCue *cue, int channel, int unused)
     if (cue != 0) {
         stream = DISC_PTR(void, cue->data.address);
         if (cue->type == OEF2_CUE_STREAM) {
+#ifndef FFX_TARGET_JP
             g_OpBattleStreamOn = 1;
+#endif
             if (channel == 0) {
                 V6_D76F0((sptr)stream, 0);
                 g_OpOef2StreamCueRefs[0] = cue;
@@ -1013,7 +1029,9 @@ int op_oef2_se_3d_on(Oef2SoundCue *cue, const float *position, int volumeScale)
     }
     if (cue->type == OEF2_CUE_STREAM) {
         started = 0;
+#ifndef FFX_TARGET_JP
         g_OpBattleStreamOn = 1;
+#endif
         SndStopBattleStream();
         if (g_OpOef2StreamCueRefs[0] == cue) {
             SndStartBattleStream(0, pan, volume);
@@ -1024,7 +1042,7 @@ int op_oef2_se_3d_on(Oef2SoundCue *cue, const float *position, int volumeScale)
             started++;
         }
         if (started == 0) {
-            DebugPrintf(g_OpStreamFalseFmt, cue);
+            OpDebugPrintf(g_OpStreamFalseFmt, cue);
         }
         return 1;
     }
@@ -1077,7 +1095,9 @@ int op_oef2_se_on(Oef2SoundCue *cue, int pan, int volumeScale)
     }
     if (cue->type == OEF2_CUE_STREAM) {
         started = 0;
+#ifndef FFX_TARGET_JP
         g_OpBattleStreamOn = 1;
+#endif
         SndStopBattleStream();
         if (g_OpOef2StreamCueRefs[0] == cue) {
             SndStartBattleStream(0, pan, volume);
@@ -1088,7 +1108,7 @@ int op_oef2_se_on(Oef2SoundCue *cue, int pan, int volumeScale)
             started++;
         }
         if (started == 0) {
-            DebugPrintf(g_OpStreamFalseFmt, cue);
+            OpDebugPrintf(g_OpStreamFalseFmt, cue);
         }
         return 1;
     }
@@ -1102,6 +1122,8 @@ void op_oef2_se_fade_out(Oef2SoundCue *cue, int duration)
     }
 }
 
+#ifndef FFX_TARGET_JP
 u8 op_battle_stream_on_get(void) {
     return g_OpBattleStreamOn;
 }
+#endif

@@ -4,6 +4,7 @@
  * draws trails. Most of the rest is for debugging: pad state, reading test files, memory dumps, text output and
  * drawing a spline on the screen. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG */
 #include "ffx/assert_funcs.h"
 #include "ffx/dma_channel.h"
@@ -190,7 +191,7 @@ void *op_spr_alloc(s32 size) {
     }
     *(s32 *)0x70003FE0 = size; /* for the crash dump */
     MIPS_STORE_RA_SPR(0x3FF0);
-    DebugPrintf(g_OpSprAllocErrMsg);
+    OpDebugPrintf(g_OpSprAllocErrMsg);
     func_002EA328(1);
 }
 
@@ -210,7 +211,7 @@ sptr op_spr_rev_alloc(s32 size) {
             return address;
         }
     }
-    DebugPrintf(g_OpSprRevAllocErrMsg);
+    OpDebugPrintf(g_OpSprRevAllocErrMsg);
     *(s32 *)0 = 0;
     NO_RESULT;
 }
@@ -227,7 +228,7 @@ void op_spr_free(s32 size) {
     }
     *(s32 *)0x70003FE0 = size; /* for the crash dump */
     MIPS_STORE_RA_SPR(0x3FF0);
-    DebugPrintf(g_OpSprFreeErrMsg);
+    OpDebugPrintf(g_OpSprFreeErrMsg);
     func_002EA328(1);
 }
 
@@ -243,7 +244,7 @@ void op_spr_rev_free(s32 size) {
         }
     }
     MIPS_STORE_RA_NOP(0x70003F00);
-    DebugPrintf(g_OpSprRevFreeErrMsg);
+    OpDebugPrintf(g_OpSprRevFreeErrMsg);
     *(s32 *)0 = 0;
 }
 
@@ -285,13 +286,13 @@ int op_file_read(const char *path, void *buffer)
     }
     fd = sceOpen(path, 1);
     if (fd < 0) {
-        DebugPrintf(g_OpFileOpenErrFmt, path);
+        OpDebugPrintf(g_OpFileOpenErrFmt, path);
         func_002EA328(1);
     }
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
     sprintf(msg, g_OpFileReadFmt, path, buffer, size);
-    DebugPrintf(msg);
+    OpDebugPrintf(msg);
     if (size != sceRead(fd, buffer, size)) {
         size = 0;
     }
@@ -312,7 +313,7 @@ int op_debug_file_size_get(const char *path)
     }
     fd = sceOpen(path, 1);
     if (fd < 0) {
-        DebugPrintf(g_OpFileOpenErrFmt, path);
+        OpDebugPrintf(g_OpFileOpenErrFmt, path);
         return 0;
     }
     size = sceLseek(fd, 0, 2);
@@ -471,9 +472,9 @@ void op_dump_words(const int *p, const char *label, int size)
 {
     int n = size / 32;
 
-    DebugPrintf(g_OpDumpWordsHeaderFmt, size, label, p);
+    OpDebugPrintf(g_OpDumpWordsHeaderFmt, size, label, p);
     for (; n > 0; n--, p += 8) {
-        DebugPrintf(g_OpDumpWordsRowFmt, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
+        OpDebugPrintf(g_OpDumpWordsRowFmt, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
     }
 }
 
@@ -494,13 +495,34 @@ void op_dump_words_32(const void *data, const char *label) {
 }
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for assembler delay-slot control, hand-managed return address, hand-managed stack pointer. */
+#if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_SEP28)
+#define OP_PRIMARY_ENABLED 0
+#if VU0_ASM
+extern u8 g_OpNumEnabled __asm__("g_OpRuntimeState+16");
+#endif
+#else
+#define OP_PRIMARY_ENABLED g_OpRuntimeState.primary
+#endif
 void op_num(const char *fmt, ...)
 {
+#if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_SEP28)
+#if VU0_ASM
+    register u8 enabled __asm__("$2"); /* DEBT(REG): test the single channel in v0. */
+    __asm__ volatile("" : : "m"(g_OpNumEnabled) : "memory"); /* DEBT(ORDER): save variadic arguments before testing the flag. */
+    enabled = *(volatile u8 *)&g_OpNumEnabled;
+#else
+    u8 enabled = g_OpRuntimeState.mirror;
+#endif
+    if (enabled) {
+        OP_NUM_FORWARD_SINGLE(fmt);
+    }
+#else
     OP_NUM_FORWARD(&g_OpRuntimeState, fmt);
+#endif
 }
 
 void func_002B4220(s32 address) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_20662E8(address);
     }
     if (g_OpRuntimeState.mirror) {
@@ -509,7 +531,7 @@ void func_002B4220(s32 address) {
 }
 
 void func_002B4280(s32 address) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_20663D0(address);
     }
     if (g_OpRuntimeState.mirror) {
@@ -518,7 +540,7 @@ void func_002B4280(s32 address) {
 }
 
 void func_002B42E0(s32 a) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_2066450(a);
     }
     if (g_OpRuntimeState.mirror) {
@@ -527,7 +549,7 @@ void func_002B42E0(s32 a) {
 }
 
 void func_002B4340(void) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_2066460();
     }
     if (g_OpRuntimeState.mirror) {
@@ -536,7 +558,7 @@ void func_002B4340(void) {
 }
 
 void op_num_xy_set(s32 x, s32 y) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_20675D8(x, y);
     }
     if (g_OpRuntimeState.mirror) {
@@ -545,7 +567,7 @@ void op_num_xy_set(s32 x, s32 y) {
 }
 
 void func_002B4400(s32 a) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_2067610(a);
     }
     if (g_OpRuntimeState.mirror) {
@@ -554,7 +576,7 @@ void func_002B4400(s32 a) {
 }
 
 void func_002B4460(s32 a) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_2067700(a);
     }
     if (g_OpRuntimeState.mirror) {
@@ -563,7 +585,7 @@ void func_002B4460(s32 a) {
 }
 
 void func_002B44C0(s32 a) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_2067808(a);
     }
     if (g_OpRuntimeState.mirror) {
@@ -572,7 +594,7 @@ void func_002B44C0(s32 a) {
 }
 
 void func_002B4520(s32 a) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_20679D8(a);
     }
     if (g_OpRuntimeState.mirror) {
@@ -581,7 +603,7 @@ void func_002B4520(s32 a) {
 }
 
 void func_002B4580(s8 a) {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_20675F0(a);
     }
     if (g_OpRuntimeState.mirror) {
@@ -591,7 +613,7 @@ void func_002B4580(s8 a) {
 
 void func_002B45E0(void)
 {
-    if (g_OpRuntimeState.primary) {
+    if (OP_PRIMARY_ENABLED) {
         func_2067600();
     }
     if (g_OpRuntimeState.mirror) {

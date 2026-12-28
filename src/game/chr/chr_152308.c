@@ -8,11 +8,13 @@
 #include "ffx/atel_movie.h"
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
+#include "ffx/chr_event_assert.h"
 
 int Native_504a_ChrMotionActiveOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(AtelGetBasicWork(AtelPopStackInteger(a, ctx)));
 
+    CHR_EVENT_ASSERT(c, 911);
     if (c == 0) {
         return 0;
     }
@@ -23,6 +25,7 @@ int Native_504b_ChrResetMotionOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(AtelGetBasicWork(AtelPopStackInteger(a, ctx)));
 
+    CHR_EVENT_ASSERT(c, 922);
     if (c == 0) {
         return 0;
     }
@@ -41,6 +44,7 @@ int Native_504c_ChrMotionSpeedOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     r2 = AtelPopStackInteger(a, ctx);
     r3 = AtelGetBasicWork(r2);
     r4 = AtelGetCharHandle(r3);
+    CHR_EVENT_ASSERT(r4, 934);
     if (r4 == 0) {
         return 0;
     }

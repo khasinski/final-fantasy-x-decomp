@@ -42,7 +42,9 @@ int sceSifResetIop(const char *arg, int mode)
     dma.size = sizeof(D_795380);
     dma.attributes.word = SIF_DMA_COMMAND;
     sceSifWriteBackDCache(&D_795380, sizeof(D_795380));
+#ifndef FFX_TARGET_JP
     sceSifSetReg(4, 0x40000);
+#endif
     if (sceSifSetDma(&dma, 1) != 0) {
         sceSifSetReg(4, 0x10000);
         sceSifSetReg(4, 0x20000);
@@ -64,6 +66,9 @@ int sceSifIsAliveIop(void)
 int sceSifSyncIop(void)
 {
     if (sceSifGetReg(4) & 0x40000) {
+#ifdef FFX_TARGET_JP
+        sceSifSetReg(4, 0x40000);
+#endif
         sceResetttyinit();
         return 1;
     }

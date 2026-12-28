@@ -30,12 +30,17 @@ void TOValueToMesFontL(int value, void *out, int width)
         if (buf[i] >= '0' && buf[i] <= '9') {
             *dst++ = buf[i];
         } else if (buf[i] == ' ') {
+#ifdef FFX_MSG_EARLY
+            if (TO_USE_JAPANESE_FONT()) {
+                *dst = 0x5E;
+#else
             if (TOGetFFXLang() == 0) {
                 if (MsGetSaveConfigEnglish() == 0) {
                     *dst = 0x5E;
                 } else {
                     *dst = 0xFE;
                 }
+#endif
             } else {
                 *dst = 0xFE;
             }
@@ -66,7 +71,7 @@ int TOIntToMes(int value, u8 *dst, int width, int mode)
             len = strlen(buf);
         }
         for (; len < width; len++) {
-            if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+            if (TO_USE_JAPANESE_FONT()) {
                 *dst = 0x5D;
             } else {
                 *dst = 0xFE;

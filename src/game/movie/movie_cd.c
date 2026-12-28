@@ -244,7 +244,7 @@ int hdd_MovieDiscWait(int a0, MovieStrWork *s)
                         audioStop(s);
                     }
                     MovieViewer_FrameOutWithMessage();
-                    MovieDebug_SyncWaitMsgStub();
+                    MOVIE_CALL(s, MovieDebug_SyncWaitMsgStub);
                 }
                 cnt++;
             }

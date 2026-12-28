@@ -43,9 +43,12 @@ void energy_rain_plan_backflip(void) {
     w->backflipFrames = n;
     w->backflipDuration = n;
     effect_targets_get_center_pos(&w->center);
+#ifndef FFX_EFFECT_EARLY
     if (MsGetBattleScene() == 0x018B0046) {
         w->center.f[1] = w->origin.f[1];
-    } else {
+    } else
+#endif
+    {
         w->center.f[1] = effect_target_get_ground_y(0);
     }
     vec3_dir_to_pitch_yaw(&w->backflipRotation, dest_pos, &w->center);

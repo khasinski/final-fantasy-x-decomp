@@ -76,6 +76,10 @@ extern char g_SgCaptureMkdirCmdFmt[];
 extern char g_SgCaptureChmodCmdFmt[];
 extern char g_SgCaptureUserPathFmt[];
 extern char g_SgCapturePathFmt[];
+#ifdef FFX_TARGET_OPM
+extern char g_SgCaptureCmdFmt[], g_SgCaptureContinuousFmt[], g_SgCaptureFileFmt[];
+void DebugPrintf(char *fmt, ...);
+#endif
 s32 Sg_Capture(void) {
     char buf[0x200];
 
@@ -85,8 +89,14 @@ s32 Sg_Capture(void) {
     if (Sg_GetUserName() != 0) {
         if (g_SgCaptureNeedMkdir != 0) {
             sprintf(buf, g_SgCaptureMkdirCmdFmt, Sg_GetUserName());
+#ifdef FFX_TARGET_OPM
+            DebugPrintf(g_SgCaptureCmdFmt, buf);
+#endif
             func_202CF08(buf, buf);
             sprintf(buf, g_SgCaptureChmodCmdFmt, Sg_GetUserName());
+#ifdef FFX_TARGET_OPM
+            DebugPrintf(g_SgCaptureCmdFmt, buf);
+#endif
             func_202CF08(buf, buf);
             g_SgCaptureNeedMkdir = 0;
         }
@@ -95,9 +105,15 @@ s32 Sg_Capture(void) {
         sprintf(buf, g_SgCapturePathFmt, g_SgCaptureId, (s32) g_SgCaptureTimestamp[0], g_SgCaptureTimestamp[1], g_SgCaptureTimestamp[2], g_SgCaptureTimestamp[3], g_SgCaptureTimestamp[4], g_SgCaptureCounter);
     }
     if (g_SgCaptureContinuous != 0) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgCaptureContinuousFmt, buf);
+#endif
         Sg_CaptureToFile(buf);
         g_SgCaptureCounter += 1;
     } else if (g_SgCaptureDelay == 0) {
+#ifdef FFX_TARGET_OPM
+        DebugPrintf(g_SgCaptureFileFmt, buf);
+#endif
         Sg_CaptureToFile(buf);
         g_SgCaptureCounter += 1;
         g_SgCaptureFramesLeft -= 1;

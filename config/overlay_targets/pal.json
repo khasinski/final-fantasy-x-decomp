@@ -1,0 +1,14 @@
+{
+  "first": 9044,
+  "sha256": "122275f9ba9ada937a603e264c0b2de89c3d80d85a205a31ddb07fdd48f4f794",
+  "expected": {
+    "ranges_sha256": "0b3dee7207d927db13a8cbf15754347180ac45b69440f5617acd5e83eec7f58f",
+    "units": 58982,
+    "containers": 584,
+    "complete": 584,
+    "functions": 99548,
+    "matched": 99548,
+    "code_bytes": 17342680,
+    "matched_bytes": 17342680
+  }
+}

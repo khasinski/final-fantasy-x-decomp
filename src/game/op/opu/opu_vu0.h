@@ -78,6 +78,11 @@
                      : \
                      : "r"(th) \
                      : "memory")
+#ifdef FFX_TARGET_JP
+#define OPU_NEXT_BASIS_ROW "addiu $2, $2, 16\n\tbnez $3, 1b\n\tnop\n\t"
+#else
+#define OPU_NEXT_BASIS_ROW "bnez $3, 1b\n\taddiu $2, $2, 16\n\t"
+#endif
 #define OPU_NORMALIZE_BASIS(m) \
     __asm__ volatile( \
         "move $2, %0\n\t" \
@@ -96,8 +101,7 @@
         "sqc2 $vf29, 0($2)\n\t" \
         ".set noreorder\n\t" \
         "addi $3, $3, -1\n\t" \
-        "bnez $3, 1b\n\t" \
-        "addiu $2, $2, 16\n\t" \
+        OPU_NEXT_BASIS_ROW \
         "nop\n\t" \
         ".set reorder" \
         : : "r"(m) : "$2", "$3", "memory")

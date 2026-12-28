@@ -36,7 +36,13 @@ void *func_00C348(BgmHdr *hdr) {
             slot = func_00C170();
         }
         if (slot != NULL) {
+#if IOP_SOUND_VERSION <= 0x20d
+            if ((hdr->size & 3) != 0) {
+                hdr->size += 4 - (hdr->size & 3);
+            }
+#else
             hdr->size = (hdr->size + 3) & ~3;
+#endif
             buf = func_009948(hdr->size);
             if (buf != NULL) {
                 slot->data = buf;

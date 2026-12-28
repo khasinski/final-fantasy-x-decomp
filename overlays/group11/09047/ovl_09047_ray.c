@@ -1,4 +1,5 @@
 #include "p6_overlay.h"
+#include "ffx/op_debug.h"
 
 /* F7 TU rank 5: ray / sphere intersection, direction angles and an orbit solver. Compiled
  * with -O0. The TU's next function ego_sqrtf (sqrtf through VU0 vsqrt, inline asm in the
@@ -150,10 +151,15 @@ int ego_solve_arc_intercept(int far, float a, float b, float c, float d, float *
         } else {
             t = t2;
         }
-    } else if (t1 > 0.0f && t1 <= t2) {
-        t = t1;
     } else {
-        t = t2;
+#ifdef FFX_EFFECT_JP
+        OpDebugPrintf("[ EGG ] t0= %f, t1= %f\n", t1, t2);
+#endif
+        if (t1 > 0.0f && t1 <= t2) {
+            t = t1;
+        } else {
+            t = t2;
+        }
     }
     r = ego_sqrtf(t);
     *dist = r;

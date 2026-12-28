@@ -11,7 +11,11 @@ typedef struct {
     s32 f00;
     u8 pad04[0xe4];
     u32 f0e8;
+#if IOP_SOUND_VERSION == 0x136
+    u8 padec[0x49];
+#else
     u8 padec[0x4b];
+#endif
     u8 f137;
     u8 pad138[0x04];
 } S_Voice; /* size 0x13c = 316 */

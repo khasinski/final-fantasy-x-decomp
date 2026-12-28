@@ -1,5 +1,6 @@
 /* tu_369 0x2f8000-0x2fac84: low; libkernl/tty (config/tu_map.tsv) */
 #include "common.h"
+#include "ffx/ee_intr.h"
 #include "vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
@@ -9,6 +10,13 @@
 void deci2Putchar(int c);
 #include "ffx/platform_cd.h"
 #include "ffx/op_sif_ext.h"
+
+/* Every handwritten entry in this unit is a kernel service wrapper. */
+#ifdef FFX_PARTIAL_EE
+#include "ee_syscalls.h"
+#undef INCLUDE_HASM
+#define INCLUDE_HASM(unit, name) EE_SERVICE(name, EE_NR_##name)
+#endif
 
 void RFU000_FullReset(void);
 INCLUDE_HASM("sdk/libkernl/tty", RFU000_FullReset);
@@ -88,11 +96,19 @@ INCLUDE_HASM("sdk/libkernl/tty", _EnableDmac);
 int _DisableDmac(int channel);
 INCLUDE_HASM("sdk/libkernl/tty", _DisableDmac);
 
+#ifdef FFX_TARGET_JP
+int _SetAlarm(u16 delay, void (*fn)(void), int arg);
+INCLUDE_HASM("sdk/libkernl/tty", _SetAlarm);
+
+int _ReleaseAlarm(int id);
+INCLUDE_HASM("sdk/libkernl/tty", _ReleaseAlarm);
+#else
 void SetAlarm(int a, void (*fn)(void), int b);
 INCLUDE_HASM("sdk/libkernl/tty", SetAlarm);
 
 void ReleaseAlarm(void);
 INCLUDE_HASM("sdk/libkernl/tty", ReleaseAlarm);
+#endif
 
 int _iEnableIntc(int cause);
 INCLUDE_HASM("sdk/libkernl/tty", _iEnableIntc);
@@ -106,11 +122,19 @@ INCLUDE_HASM("sdk/libkernl/tty", _iEnableDmac);
 int _iDisableDmac(int channel);
 INCLUDE_HASM("sdk/libkernl/tty", _iDisableDmac);
 
+#ifdef FFX_TARGET_JP
+int _iSetAlarm(u16 delay, void (*fn)(void), int arg);
+INCLUDE_HASM("sdk/libkernl/tty", _iSetAlarm);
+
+int _iReleaseAlarm(int id);
+INCLUDE_HASM("sdk/libkernl/tty", _iReleaseAlarm);
+#else
 void iSetAlarm(void);
 INCLUDE_HASM("sdk/libkernl/tty", iSetAlarm);
 
 void iReleaseAlarm(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReleaseAlarm);
+#endif
 
 INCLUDE_HASM("sdk/libkernl/tty", CreateThread);
 
@@ -419,6 +443,9 @@ INCLUDE_HASM("sdk/libkernl/tty", GetMemorySize);
 void sceResetttyinit(void)
 {
     g_SceTtyInitFlag = 0;
+#ifdef FFX_TARGET_JP
+    sceTtyInit();
+#endif
 }
 
 void VSync(void)
@@ -438,8 +465,13 @@ long VSync2(void)
     volatile int flag; /* volatile: IRQ completion flag */
     volatile long val; /* volatile: IRQ completion value */
 
+#ifdef FFX_TARGET_JP
+    SetVSyncFlag(&flag, &val);
+    flag = 0;
+#else
     flag = 0;
     SetVSyncFlag(&flag, &val);
+#endif
     p = (volatile u32 *)0x1000F000; /* volatile: INTC_STAT (HW MMIO) */
     *p = 4;
     while (!(*p & 4) && flag == 0) {
@@ -591,11 +623,11 @@ void SyncDCache(void *start, void *end)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        DIntr();
+        SDK_DISABLE_INTERRUPTS();
     }
     _sceSDC((u32)start & 0xFFFFFFC0, (u32)end & 0xFFFFFFC0);
     if (en) {
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
     }
 }
 
@@ -641,11 +673,11 @@ void InvalidDCache_(u32 a, u32 b)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        DIntr();
+        SDK_DISABLE_INTERRUPTS();
     }
     _sceIDC(a & 0xFFFFFFC0, b & 0xFFFFFFC0);
     if (en) {
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
     }
 }
 
@@ -660,12 +692,12 @@ int DisableIntc(int cause)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        DIntr();
+        SDK_DISABLE_INTERRUPTS();
     }
     r = _DisableIntc(cause);
     SYNC();
     if (en) {
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
     }
     return r;
 }
@@ -676,12 +708,12 @@ int EnableIntc(int cause)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        DIntr();
+        SDK_DISABLE_INTERRUPTS();
     }
     r = _EnableIntc(cause);
     SYNC();
     if (en) {
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
     }
     return r;
 }
@@ -692,12 +724,12 @@ int DisableDmac(int channel)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        DIntr();
+        SDK_DISABLE_INTERRUPTS();
     }
     r = _DisableDmac(channel);
     SYNC();
     if (en) {
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
     }
     return r;
 }
@@ -708,15 +740,53 @@ int EnableDmac(int channel)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        DIntr();
+        SDK_DISABLE_INTERRUPTS();
     }
     r = _EnableDmac(channel);
     SYNC();
     if (en) {
-        EIntr();
+        SDK_ENABLE_INTERRUPTS();
     }
     return r;
 }
+
+#ifdef FFX_TARGET_JP
+/* This kernel revision wraps the alarm services in the same interrupt
+ * protocol as the INTC and DMAC calls. */
+int SetAlarm_(u16 delay, void (*fn)(void), int arg) __asm__("SetAlarm");
+int SetAlarm_(u16 delay, void (*fn)(void), int arg)
+{
+    int en, r;
+    __asm__ volatile("mfc0 %0, $12" : "=r"(en));
+    en &= 0x10000;
+    if (en) {
+        SDK_DISABLE_INTERRUPTS();
+    }
+    r = _SetAlarm(delay, fn, arg);
+    SYNC();
+    if (en) {
+        SDK_ENABLE_INTERRUPTS();
+    }
+    return r;
+}
+
+int ReleaseAlarm(int id)
+{
+    int en, r;
+    __asm__ volatile("mfc0 %0, $12" : "=r"(en));
+    en &= 0x10000;
+    if (en) {
+        SDK_DISABLE_INTERRUPTS();
+    }
+    r = _ReleaseAlarm(id);
+    SYNC();
+    if (en) {
+        SDK_ENABLE_INTERRUPTS();
+    }
+    return r;
+}
+
+#endif
 
 int iEnableIntc(int cause)
 {
@@ -748,6 +818,21 @@ int iDisableDmac(int channel)
     return result;
 }
 
+#ifdef FFX_TARGET_JP
+int iSetAlarm(u16 delay, void (*fn)(void), int arg)
+{
+    int result = _iSetAlarm(delay, fn, arg);
+    SYNC();
+    return result;
+}
+
+int iReleaseAlarm(int id)
+{
+    int result = _iReleaseAlarm(id);
+    SYNC();
+    return result;
+}
+#else
 void func_002F9028(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F9028);
 
@@ -767,3 +852,4 @@ int kCopy(u32 *dst, u32 *src, u32 n)
 
 void GetEntryAddress(void);
 INCLUDE_HASM("sdk/libkernl/tty", GetEntryAddress);
+#endif

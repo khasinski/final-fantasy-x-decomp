@@ -3,7 +3,9 @@
  * turns and moves the characters, handles gravity and water and advances the animation. ch_neck.c then calls the
  * other parts: mouth, bone matrices, positions of body points and motion events (sounds, battle signals, texture
  * changes). Apply_Envelope skins the vertices and normals for Ch_DrawMain. */
+#include "ffx/source_lines.h"
 #include "common.h"
+#include "ch_func_check.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -11,6 +13,13 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
 #include "vu0.h"
+
+#ifdef FFX_TARGET_OPM
+void DebugPrintf(char *fmt, ...);
+extern char g_ChCalcMotionEventFmt[], g_ChCalcMouthVersionExpr[];
+extern char g_ChCalcEventBattle[], g_ChCalcEventSound[], g_ChCalcEventTexture[];
+extern char g_ChCalcEventEffect[], g_ChCalcEventUnknown[];
+#endif
 
 s32 Ch_GetFuka(s32 i)
 {
@@ -25,6 +34,7 @@ int Ch_SetFuka(s32 i, s32 v)
 
 static inline float wrap_angle(float angle)
 {
+    CH_RETURN_IF_INVALID_ANGLE(angle);
     while (angle > 3.141592f) {
         angle -= 2.0f * 3.141592f;
     }
@@ -197,6 +207,7 @@ s32 Ch_GuiGetCalcNormal(void)
 
 void Ch_ReserveCalcNorm(Chr *chr)
 {
+    CH_CHECK(g_ChCalc, chr, 527);
     if (!((s32)chr->flags.raw & 1)) {
         chr->flags.raw |= 8;
     }
@@ -204,6 +215,7 @@ void Ch_ReserveCalcNorm(Chr *chr)
 
 void Ch_ReserveCalcNorm2(Chr *chr)
 {
+    CH_CHECK(g_ChCalc, chr, 533);
     if (!((s32)chr->flags.raw & 1)) {
         chr->flags.raw |= 0x10;
     }
@@ -219,11 +231,18 @@ s32 Ch_SetCalcNorm(Chr *chr, s32 v)
 
 s32 Ch_GetCalcNorm(Chr *chr)
 {
+    CH_CHECK(g_ChCalc, chr, 545);
     return (s32)chr->flags.raw & 0x1;
 }
 
 void Ch_SetCalcNorm2(Chr *chr, s32 v)
 {
+#ifdef FFX_TARGET_OPM
+    extern char g_ChCalcNorm2Fmt[];
+
+    CH_CHECK(g_ChCalc, chr, 550);
+    DebugPrintf(g_ChCalcNorm2Fmt, g_SgFrameCount, chr->name, v);
+#endif
     FLAGS_SET(chr, 2, v);
 }
 
@@ -355,6 +374,7 @@ void Apply_Envelope(Chr *chr)
 
 void Ch_SetRotX(Chr *chr, float a, float b)
 {
+    CH_CHECK(g_ChCalc, chr, 664);
     if (b != 0.0f) {
         chr->rotXTarget = wrap_angle(a);
         chr->rotXStep = b * 3.141592f / 180.0f;
@@ -365,6 +385,9 @@ void Ch_SetRotX(Chr *chr, float a, float b)
 }
 
 extern char g_ChrRadianErrorFmt[];
+#ifdef FFX_TARGET_OPM
+extern char g_ChCalcRadianExpr[], g_ChCalcModelExpr[], g_ChCalcElementExpr[];
+#endif
 void sceVu0UnitMatrix(void *);
 void sceVu0CopyMatrix(void *, void *);
 void sceVu0RotMatrixX(void *, void *, float);
@@ -385,6 +408,13 @@ static inline float check_angle(float angle)
 {
     if (!(angle < 62.83184f && angle > -62.83184f)) {
         sprintf(g_SgStringWorkBuf, g_ChrRadianErrorFmt, angle);
+#ifdef FFX_TARGET_OPM
+        if (!(angle < 62.83184f && angle > -62.83184f)) {
+            int ra;
+            MIPS_STORE_RA_T7(&ra);
+            Sg_Assert(0, g_ChCalcRadianExpr, g_ChCalcSource, 680, g_SgStringWorkBuf, ra);
+        }
+#endif
     }
     while (angle > 3.141592f) {
         angle -= 2.0f * 3.141592f;
@@ -402,11 +432,17 @@ void Ch_CalcElement(Chr *chr)
     float m40[4][4];
     Vec4CE v80;
     s32 i;
-    ChrSlot *slot = &chr->rootBone;
+    ChrSlot *slot;
 
+    CH_CHECK_LOCAL(g_ChCalc, chr, 696);
+    slot = &chr->rootBone;
     sceVu0UnitMatrix(slot->baseMatrix);
     sceVu0UnitMatrix(slot->matrix10);
     sceVu0UnitMatrix(slot->matrix50);
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_ChCalc, chr->ents, g_ChCalcModelExpr, 703, 0);
+    CH_ASSERT(g_ChCalc, chr->slots, g_ChCalcElementExpr, 704, 0);
+#endif
     if (chr->bindTarget != 0) {
         Chr *parent;
         ChrParam *p;
@@ -692,13 +728,29 @@ void Ch_OptposCalc(Chr *chr)
     chr->v6D0 = v2;
 }
 
+#ifdef FFX_TARGET_OPM
+extern char g_ChCalcReplaceMatrixFmt[], g_ChCalcQuatMatrixFmt[];
+#endif
+
 void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, void *v)
 {
+#ifdef FFX_TARGET_OPM
+    if ((u32)v & 15) {
+        DebugPrintf(g_ChCalcReplaceMatrixFmt, chr->name, i, v);
+        BREAK();
+    }
+#endif
     chr->slots[i].replaceMatrix = v;
 }
 
 void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float f, void *v)
 {
+#ifdef FFX_TARGET_OPM
+    if ((u32)v & 15) {
+        DebugPrintf(g_ChCalcQuatMatrixFmt, chr->name, i, v);
+        BREAK();
+    }
+#endif
     chr->slots[i].quatMatrix = v;
     chr->slots[i].quatRatio = f;
 }
@@ -796,25 +848,51 @@ void Ch_MotEvent(Chr *chr)
     if (prev < cur) {
         for (i = 0, ev = chr->events; i < chr->eventCount; i++) {
             s32 step;
+#ifdef FFX_TARGET_OPM
+            const char *name;
+#endif
             if (prev < ev->endFrame && cur >= ev->startFrame) {
                 switch (ev->kind) {
                 case 5:
                     MsEffectSignal(chr->battleChrNum, ev->value, 0);
+#ifdef FFX_TARGET_OPM
+                    name = g_ChCalcEventBattle;
+#endif
                     break;
                 case 1:
                     Ch_Sound(chr, ev->value);
+#ifdef FFX_TARGET_OPM
+                    name = g_ChCalcEventSound;
+#endif
                     break;
                 case 3:
                     if (chr->textureAnim != 0) {
                         tex_anim_no_set(chr->textureAnimSlot, (u16)ev->value >> 8, (u16)ev->value & 0xFF);
                     }
+#ifdef FFX_TARGET_OPM
+                    name = g_ChCalcEventTexture;
+#endif
                     break;
                 case 2:
                     if (chr->eventCallback != 0) {
                         chr->eventCallback(chr->eventContext, ev->value);
                     }
+#ifdef FFX_TARGET_OPM
+                    name = g_ChCalcEventEffect;
+#endif
                     break;
+#ifdef FFX_TARGET_OPM
+                default:
+                    name = g_ChCalcEventUnknown;
+                    break;
+#endif
                 }
+#ifdef FFX_TARGET_OPM
+                if (g_ChrDumpMotEv) {
+                    DebugPrintf(g_ChCalcMotionEventFmt, g_SgFrameCount, chr->name, name, ev->kind, i, cur,
+                                chr->previousEventFrame, ev->value, ev->startFrame, ev->endFrame);
+                }
+#endif
             }
             step = ev->extraWords * 4 + (s32)sizeof(*ev);
             ev = (ChrMotionEvent *)((u8 *)ev + step);
@@ -903,7 +981,7 @@ void MoveChrBlk_(void)
             ParamTbl *mem;
 
             Sg_MemSetAlign(0x80);
-            mem = user_malloc(size, 6, g_ChrBlkSrcFileName, 0x4B8);
+            mem = user_malloc(size, 6, g_ChrBlkSrcFileName, 0x4B8 + CHR_BLOCK_LINE);
             memcpy(mem, old, size);
             user_free(old, 6);
             Ch_MoveChrBlk(mem, old);
@@ -1192,6 +1270,9 @@ void Ch_Mouth(Chr *chr)
         float angle = w->h08;
 
         angle /= 10.0f;
+#ifdef FFX_TARGET_OPM
+        CH_ASSERT(g_ChCalc, chr->param->version >= 0x1611, g_ChCalcMouthVersionExpr, 1441, 0);
+#endif
         if (chr->param->mouthReverse != 0) {
             angle = -angle;
         }

@@ -9,6 +9,11 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsChrSoundFmt[], g_MsChrSoundSameFmt[], g_MsRegSoundFmt[];
+extern char g_MsRegSoundSameFmt[];
+#endif
+
 int MsMusicSync(int a)
 {
     int h;
@@ -52,19 +57,6 @@ extern u16 g_BtlChrSeTableOther[];
 extern u16 g_BtlChrSeTableMonster[];
 
 typedef struct {
-    u8 pad0[0x14];
-    u8 b14;
-    u8 pad15[0xBA];
-    s8 bCF;
-    s8 bD0;
-    u8 padD1[0x9BB];
-    s8 bA8C;
-    u8 padA8D[0xDF];
-    u32 wB6C[32];
-    u8 bBEC;
-} BtlChr1DFD60;
-
-typedef struct {
     u8 pad0[0x1759];
     u8 b1759;
     u8 pad175A[2];
@@ -75,7 +67,7 @@ u32 MsChrSeGet(u32 id, int idx)
 {
     u32 res = 0;
     u16 *tbl;
-    BtlChr1DFD60 *chr;
+    BtlChr *chr;
     int ok;
 
     if ((s32)id < 8) {
@@ -88,10 +80,10 @@ u32 MsChrSeGet(u32 id, int idx)
         tbl = g_BtlChrSeTableOther;
     }
 
-    chr = (BtlChr1DFD60 *)MsGetChr(id);
+    chr = MsGetChr(id);
     ok = 1;
     if (idx == 6) {
-        if (chr->bCF == 0 || chr->bA8C != 0) {
+        if (chr->footSoundOn == 0 || chr->condition.bytes.death != 0) {
             ok = 0;
         }
     }
@@ -101,12 +93,12 @@ u32 MsChrSeGet(u32 id, int idx)
         int add = 0;
 
         if ((v & 0x100) != 0) {
-            add = (s8)(chr->bD0 % 4);
-            chr->bD0 = (chr->bD0 % 4) + 1;
+            add = (s8)(chr->footSoundVariant % 4);
+            chr->footSoundVariant = (chr->footSoundVariant % 4) + 1;
         }
         if ((v & 0x200) != 0) {
-            add = (s8)((s8)(u8)chr->bD0 % 2);
-            chr->bD0 = ((s8)(u8)chr->bD0 % 2) + 1;
+            add = (s8)((s8)(u8)chr->footSoundVariant % 2);
+            chr->footSoundVariant = ((s8)(u8)chr->footSoundVariant % 2) + 1;
         }
         if ((v & 0x400) != 0) {
             add = (u8)g_BtlUnderwater & 1;
@@ -135,9 +127,9 @@ u32 MsChrSeGet(u32 id, int idx)
         default:
             v &= 0xFF;
             v += add;
-            chr = (BtlChr1DFD60 *)MsGetChr(chr->b14);
-            if (chr->bBEC != 0 && v < 0x20) {
-                res = chr->wB6C[v];
+            chr = MsGetChr(chr->ownerId);
+            if (chr->soundReady != 0 && v < 0x20) {
+                res = chr->sepIds[v];
             }
             break;
         }
@@ -156,10 +148,22 @@ int MsChrSePlay(int id, int b) {
     if (MsGetChrTop() != 0) {
         id &= 0xFF;
         r = MsChrSeGet(id, b);
-        if (r != 0 && btl.lastChrSound != r) {
-            MsSEP3Dregist(3, id, r, 0, 0);
-            btl.lastChrSound = r;
-            return r;
+        if (r != 0) {
+            if (btl.lastChrSound != r) {
+#ifdef FFX_TARGET_SEP28
+                if (btl.debugTrace != 0) {
+                    printf(g_MsChrSoundFmt, r & 0x7FFFFFFF, id, b);
+                }
+#endif
+                MsSEP3Dregist(3, id, r, 0, 0);
+                btl.lastChrSound = r;
+                return r;
+            }
+#ifdef FFX_TARGET_SEP28
+            else if (btl.debugTrace != 0) {
+                printf(g_MsChrSoundSameFmt, r, id);
+            }
+#endif
         }
     }
     return 0;
@@ -218,10 +222,20 @@ int MsRegSEplay(int id, u32 key) {
         key |= 0x80000000;
         id = (u8)id;
         if (btl.lastRegSound != key) {
+#ifdef FFX_TARGET_SEP28
+            if (btl.debugTrace != 0) {
+                printf(g_MsRegSoundFmt, key, id);
+            }
+#endif
             MsSEP3Dregist(3, id, key, 0, 0);
             btl.lastRegSound = key;
             return key;
         }
+#ifdef FFX_TARGET_SEP28
+        else if (btl.debugTrace != 0) {
+            printf(g_MsRegSoundSameFmt, btl.lastRegSound, id);
+        }
+#endif
     }
     return 0;
 }

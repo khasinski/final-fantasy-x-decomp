@@ -11,12 +11,37 @@
 #include "ffx/gs_image.h"
 #include "ffx/menu_queue.h"
 
+/* JP always uses Japanese text. Early localized releases select it by language. */
+#ifdef FFX_TARGET_JP
+#define TO_USE_JAPANESE_FONT() 1
+#elif defined(FFX_MSG_EARLY)
+#define TO_USE_JAPANESE_FONT() (FFXGetLang() == 0)
+#else
+#define TO_USE_JAPANESE_FONT() (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0)
+#endif
+
+/* Cross and circle swap places in the English mode of the Japanese release
+ * and in the two Asian locales of the International release. */
+#ifdef FFX_MSG_EARLY
+#define TO_SWAP_PAD_ICONS() 0
+#elif defined(FFX_TARGET_INTL)
+#define TO_SWAP_PAD_ICONS() ((TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1) || \
+                             TOGetFFXLang() == 0x11 || TOGetFFXLang() == 0x12)
+#else
+#define TO_SWAP_PAD_ICONS() (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1)
+#endif
+
 typedef struct MenuFont {
     u8 *pixels;
+#ifndef FFX_MSG_EARLY
     u8 *widths;
     u32 pixelSize; /* bytes */
     s16 width;
     s16 height;
+#else
+    u32 pixelSize;
+    s32 width, height;
+#endif
 } MenuFont;
 
 typedef struct MenuCaption {
@@ -323,7 +348,16 @@ extern s32 g_TOBtlPadScrollStart;
 
 /* One character of a font texture, filled by TOFontGlyphSprite and TOGetFontInfo. */
 typedef struct TOGlyphInfo {
-    s16 tbp; /* TEX0 fields: texture address, format */
+#ifdef FFX_MSG_EARLY
+    u16 tbp;
+    u8 psm;
+    u8 clut;
+    u16 u0, v0, u1, v1;
+    u8 width, height;
+    s8 offsetY;
+    u8 marks;
+#else
+    s16 tbp;
     s16 psm;
     s16 clut; /* each cell holds two glyphs, which the palette separates */
     s16 u0;
@@ -336,12 +370,25 @@ typedef struct TOGlyphInfo {
     u8 pad14[2];
     s16 marks; /* 1 or 2: TOAdpGlyphDraw adds a mark above the glyph; 8 selects the second palette */
     u8 pad18[8];
+#endif
 } TOGlyphInfo;
+
+/* The earliest releases drew text using fixed EE scratchpad buffers. */
+#if defined(FFX_TARGET_JP) || defined(FFX_TARGET_OPM)
+#define g_TOGlyphInfo (*(TOGlyphInfo *)0x70000000)
+#define g_TOTextItem (*(TextItem *)0x70000100)
+#else
+extern TOGlyphInfo g_TOGlyphInfo;
+extern TextItem g_TOTextItem;
+#endif
 
 void _TOMakePktFont1612Font(TextItem *it, TOGlyphInfo *ci);
 void _TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *ci);
 void _TOMakePktFont1612Edge(TextItem *it, TOGlyphInfo *ci);
 
+#ifdef FFX_MSG_EARLY
+u8 *TOGetFontInfo12(u8 *text, void *out);
+#endif
 u8 *TOFontGlyphSprite(u8 *text, TOGlyphInfo *out);
 
 extern CtbSlideSteps g_TOBtlCtbAnimInSteps, g_TOBtlCtbAnimOutStepsX;

@@ -71,9 +71,12 @@ retry:
             }
         }
 
+#if IOP_SOUND_VERSION != 0x136
         if (hdr->spu_addr != 0) {
             spu_addr = func_0095C4(hdr->spu_addr, hdr->spu_size);
-        } else {
+        } else
+#endif
+        {
             spu_addr = func_009698(hdr->spu_size);
         }
 

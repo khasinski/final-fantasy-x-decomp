@@ -4,6 +4,7 @@
  * without fog; the seventh clips. Others draw all meshes of a character model, a reflection map or a shape. The first
  * part changes texture addresses in models. Used by the effect scripts, particles, Sphere Grid and overlays. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/gs_regs.h"
 #include "ffx/gs_prim.h"
 #include "ffx/disc_ptr.h"
@@ -19,6 +20,9 @@
 #include "ffx/platform_cd.h"
 #include "op_vu0.h"
 #include "op_md_scratch.h"
+#ifdef FFX_TARGET_INTL
+#include "op_deferred.h"
+#endif
 
 extern s32 g_OpMdPrimSizeTable[];
 
@@ -151,7 +155,7 @@ void op_md_copy(u_long128 *src, u_long128 *dst)
     u_long128 *d;
 
     if (n == 0) {
-        DebugPrintf(g_OpMdCopyZeroSizeErrMsg);
+        OpDebugPrintf(g_OpMdCopyZeroSizeErrMsg);
         func_002EA328(1);
     }
     s = src;
@@ -166,7 +170,7 @@ void op_md_copy(u_long128 *src, u_long128 *dst)
  * DEBT(FAKE): tex0 split via a real-instruction asm. Every C form of the TBP/CBP
  * extraction either truncates the u64 (dsll32/dsra32 or andi 0xffff) before the
  * s16 subtraction or ties tbp to a1; the target does andi/dsrl32/andi straight on a1. */
-void op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
+OpTex0Result op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
 {
     u16 firstTbp = first;
     u16 lastTbp = last;
@@ -175,8 +179,14 @@ void op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
     int tbp;
     int cbp;
     s16 base;
+#ifdef FFX_TARGET_INTL
+    /* DEBT(REG): keep the signed offsets live in t5 and t6 for the return value. */
+    register int minTbp __asm__("$13");
+    register int minCbp __asm__("$14");
+#else
     s16 minTbp;
     s16 minCbp;
+#endif
     u8 type;
     u8 moveType;
     s32 recordSize;
@@ -217,7 +227,13 @@ void op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
     while (1) {
         moveType = (u8)group->ptype;
         if (group->ptype == OMD_PRIM_END) {
+#ifdef FFX_TARGET_INTL
+            u64 original;
+            OP_TEX0_ORIGINAL(original, tex0, tbp, minTbp, cbp, minCbp);
+            return original;
+#else
             return;
+#endif
         }
         if (moveType & OMD_PRIM_TEXTURED) {
             base = group->tex0.halves[0] & TEX0_BASE_MASK;
@@ -243,16 +259,24 @@ void op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
 }
 
 /* The same for all textures of the model. */
-void op_md_tex0_change(OmdH *model, u64 tex0) {
+OpTex0Result op_md_tex0_change(OmdH *model, u64 tex0) {
+#ifdef FFX_TARGET_INTL
+    return op_md_tex0_change_limit(model, tex0, 0, TEX0_BASE_MASK + 1);
+#else
     op_md_tex0_change_limit(model, tex0, 0, TEX0_BASE_MASK + 1);
+#endif
 }
 
 /* op_md_tex0_change with the two bases as numbers instead of a TEX0. */
-void op_md_tex0_change_tbp_cbp(OmdH *model, u16 tbp, u16 cbp) {
+OpTex0Result op_md_tex0_change_tbp_cbp(OmdH *model, u16 tbp, u16 cbp) {
     u64 tex0;
 
     OP_TEX0_FROM_BASES(tex0, tbp, cbp);
+#ifdef FFX_TARGET_INTL
+    return op_md_tex0_change(model, tex0);
+#else
     op_md_tex0_change(model, tex0);
+#endif
 }
 
 /* The same for the textures between firstTbp and lastTbp. */
@@ -648,10 +672,112 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req);
 u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
 {
     u32 flags;
+#ifdef FFX_TARGET_INTL
+    /* DEBT(REG): test PATH3 on the signed request word. Save the clip
+     * test's input in a0 and its result in v0 for the normal draw. */
+    s32 mode;
+    register u32 clip __asm__("$4");
+    register u32 doClip __asm__("$2");
+#endif
 
     MIPS_STORE_RA(&g_Op1MdDrawSavedRa);
+#ifdef FFX_TARGET_INTL
+    clip = flags = mode = req->flags;
+    if (!(mode & MODEL_REQ_PATH3) && (flags & OP_DRAW_DEFERRED)) {
+        /* DEBT(REG): retain the packet and saved request across the
+         * ordering table call. The transform stores use s0 as their base. */
+        register u8 *pkt __asm__("$19");
+        u_long128 header;
+        register OpMdDrawReq *copy __asm__("$16");
+        register OpMdDrawReq *saved __asm__("$20");
+        void *secondMatrix;
+        const u_long128 *in;
+        s32 scale;
+        s32 depth;
+        u8 *next;
+
+        /* Queue eight quadwords of request data after the packet header. */
+        in = (const u_long128 *)req;
+        header = in[0];
+        pkt = req->packet;
+        secondMatrix = req->secondMatrix;
+        *(u_long128 *)(pkt + 32) = header;
+        /* DEBT(ORDER): write the first quadword relative to pkt before
+         * deriving the two request pointers for the remaining stores. */
+        __asm__ volatile("" : "+r"(pkt));
+        copy = (OpMdDrawReq *)(pkt + 32);
+        saved = copy;
+        __asm__ volatile("" : "+r"(copy), "+r"(saved));
+        ((u_long128 *)copy)[1] = in[1];
+        ((u_long128 *)copy)[2] = in[2];
+        ((u_long128 *)copy)[3] = in[3];
+        ((u_long128 *)copy)[4] = in[4];
+        ((u_long128 *)copy)[5] = in[5];
+        ((u_long128 *)copy)[6] = in[6];
+        ((u_long128 *)copy)[7] = in[7];
+        OP_SAVE_TRANSFORMS(copy, req, secondMatrix, 128, 192, 32, 68);
+        /* The original cursor is relative to pkt even when a second
+         * transform extends past that offset. */
+        next = pkt + 256;
+        __asm__ volatile("" : "+r"(next)); /* DEBT(ORDER): advance before projecting the origin. */
+        scale = 0x3000;
+        OP_DRAW_DEPTH(depth, saved, scale);
+        op_packet_add_ot_deferred(pkt, depth / scale, 0, 0, 0);
+        *(OmdH **)(pkt + 28) = omd;
+        saved->flags |= MODEL_REQ_PATH3;
+        saved->flags &= ~(OP_DRAW_DEFERRED | MODEL_REQ_ORDERED);
+
+        if (omd->nc != 0) {
+            /* DEBT(REG): keep the final row of light positions in v1. */
+            register u_long128 last __asm__("$3");
+            Vec4 *pos = (Vec4 *)(next + 64);
+            void *local = next + 128;
+            u_long128 *out = (u_long128 *)next;
+
+            in = (const u_long128 *)req->lightColors;
+            out[0] = in[0];
+            out[1] = in[1];
+            out[2] = in[2];
+            out[3] = in[3];
+
+            in = (const u_long128 *)req->lightPositions;
+            out[4] = in[0];
+            out[5] = in[1];
+            out[6] = in[2];
+            __asm__ volatile("" : "+r"(saved)); /* DEBT(ORDER): defer updating the saved pointers. */
+            last = in[3];
+            out[7] = last;
+
+            in = (const u_long128 *)req->localMatrix;
+            out[8] = in[0];
+            out[9] = in[1];
+            out[10] = in[2];
+            out[11] = in[3];
+
+            saved->lightColors = (Vec4 *)next;
+            saved->lightPositions = pos;
+            saved->localMatrix = local;
+            next += 192;
+        }
+        if (req->flags & MODEL_REQ_CLIP) {
+            u_long128 *out = (u_long128 *)next;
+
+            in = (const u_long128 *)req->viewMatrix;
+            out[0] = in[0];
+            out[1] = in[1];
+            out[2] = in[2];
+            out[3] = in[3];
+            saved->viewMatrix = next;
+            next += 64;
+        }
+        return next;
+    }
+    doClip = clip & MODEL_REQ_CLIP;
+    if (doClip) {
+#else
     flags = req->flags;
     if (flags & MODEL_REQ_CLIP) {
+#endif
         return op_md_path3_clip(omd, req);
     } else if (flags & MODEL_REQ_PATH3) {
         if (flags & MODEL_REQ_FOG) {
@@ -1357,6 +1483,19 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
     return MODEL_RENDER(spr)->state.request.packet + 0x40;
 }
 
+#ifdef FFX_TARGET_INTL
+/* Group 8 contains one strip. The header counts vertices and completed triangles separately. */
+enum { OMD_G3_STRIP = 8 };
+typedef struct {
+    u8 prefix[6];
+    u16 triangles;
+    u8 reserved[8];
+} OmdStripGroup;
+
+extern s32 g_OpMdStripVertexCount;
+extern u_long128 g_OpMdStripEndPacket[2];
+#endif
+
 /* Draws a model at once over PATH3, in the order of its groups. The settings are sent once per group, the faces follow
  * in batches from the scratchpad. Lights as in op_md_prim_ot; also draws the extended groups, of which OMD_EXTENDED_GT3
  * brings a second TEX0 and a PRIM value. Nothing goes to memory: request.packet is returned as it came. */
@@ -1532,6 +1671,23 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
             OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr2, vtxBuf);
             break;
 
+#ifdef FFX_TARGET_INTL
+        case OMD_G3_STRIP:
+            MODEL_RENDER(spr)->primitiveTag.control = SCE_GIF_SET_TAG(1, 0, 1, MODEL_QUAD, 0, 2);
+            MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_VERTEX;
+            /* Subsequent packets continue the same strip without setting PRIM again. */
+            *(u64 *)(spr + 0x1D0) = SCE_GIF_SET_TAG(1, 0, 0, MODEL_QUAD, 0, 2);
+            MMI_SQ_ZERO(0x1C0, spr2); /* clip history, restart and winding */
+            OP_MD_KICK_STATE(spr2);
+            count = prim->pc;
+            if (g_OpMdStripVertexCount != 0) {
+                /* DEBT(ORDER): ee-gcc replaces this branch with movn without the empty barrier. */
+                __asm__ volatile("" : : );
+                count = g_OpMdStripVertexCount;
+            }
+            goto draw_strip;
+#endif
+
         case OMD_EXTENDED_G3:
             {
                 s32 records = prim->pc;
@@ -1552,7 +1708,12 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
             break;
 
         case OMD_EXTENDED_GT3:
+#ifdef FFX_TARGET_INTL
+            count = omdPrimCount(prim);
+            if (count == 0) {
+#else
             if (prim->pc == 0) {
+#endif
                 prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
                 break;
             }
@@ -1575,10 +1736,14 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
                 MODEL_EXTRA(spr)->tex0.data = secondTex0;
                 MODEL_EXTRA(spr)->tex0.reg = GS_REG_TEX0_1;
             }
+#ifndef FFX_TARGET_INTL
             func_002B37A0();
+#endif
             OP_MD_KICK_STATE(spr2);
             {
+#ifndef FFX_TARGET_INTL
                 count = omdPrimCount(prim);
+#endif
                 prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
                 g_OpDrawStats.submittedTriangles += count;
             }
@@ -1601,6 +1766,13 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
             OP_MD_DRAW_DIRECT_QUAD_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
             break;
 
+#ifdef FFX_TARGET_INTL
+        draw_strip:
+            g_OpDrawStats.submittedTriangles += ((OmdStripGroup *)prim)->triangles;
+            prim++;
+            OP_MD_DRAW_DIRECT_STRIP(prim, count, spr2, vtxBuf, g_OpMdStripEndPacket);
+            /* The strip terminates the model. */
+#endif
         default:
             g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
             g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
@@ -2224,7 +2396,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
                 break;
             }
         prim_err:
-            DebugPrintf(g_OpMdOne8LightErrMsg);
+            OpDebugPrintf(g_OpMdOne8LightErrMsg);
             func_002EA328(1); /* does not return */
 
         default:
@@ -2385,7 +2557,7 @@ next_prim:
     case OMD_GT3L:
     case OMD_G4L:
     case OMD_GT4L:
-        DebugPrintf(g_OpMdOnefLightErrMsg);
+        OpDebugPrintf(g_OpMdOnefLightErrMsg);
         func_002EA328(1);
         break;
 
@@ -2520,7 +2692,7 @@ next_prim:
     case OMD_G3L:
         MODEL_RENDER(spr)->primitiveTag.control = MODEL_PRIM_TAG(GS_PRIM_TRIANGLE | GS_PRIM_GOURAUD, 6);
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TRI;
-        DebugPrintf(g_OpMdCharaPath3Fmt, prim);
+        OpDebugPrintf(g_OpMdCharaPath3Fmt, prim);
         func_002EA328(1);
         break;
 
@@ -2793,7 +2965,7 @@ next_prim:
     case OMD_GT3L:
     case OMD_G4L:
     case OMD_GT4L:
-        DebugPrintf(g_OpMdDrawZbufLightErrMsg);
+        OpDebugPrintf(g_OpMdDrawZbufLightErrMsg);
         func_002EA328(1);
         break;
 
@@ -2875,7 +3047,9 @@ enum {
  * over PATH3 draw->packet as it came. */
 void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
 {
+#ifndef FFX_TARGET_INTL
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x80 stack frame */
+#endif
     u8 *cursor; /* end of the packet so far */
     register OpShapePacket *shape __asm__("$17") = shapeArg; /* DEBT(REG): shape gets s0 and cursor s1, retail has them the other way round */
     ShapeHead *hdr;
@@ -2889,8 +3063,40 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     s32 qwc;
     s32 otIdx;
 
+#ifdef FFX_TARGET_INTL
+    s32 lastDepth;
+#else
     (void)stackPad;
+#endif
     if (!(draw->flags & SHAPE_DRAW_PATH3)) {
+#ifdef FFX_TARGET_INTL
+        if (draw->flags & OP_DRAW_DEFERRED) {
+            /* DEBT(REG): pkt and copy must survive the bucket insertion.
+             * The middle quadword uses v1 between the two transfers via v0. */
+            register u8 *pkt __asm__("$18") = draw->packet;
+            register ShapeDrawParams *copy __asm__("$16") = (ShapeDrawParams *)(pkt + 32);
+            s32 scale;
+            register u_long128 middle __asm__("$3");
+            void *secondMatrix = draw->secondMatrix;
+            /* The packet snapshots three quadwords, including 16 bytes
+             * beyond the fixed fields of ShapeDrawParams on EE. */
+            ((u_long128 *)copy)[0] = ((u_long128 *)draw)[0];
+            middle = ((u_long128 *)draw)[1];
+            ((u_long128 *)copy)[1] = middle;
+            ((u_long128 *)copy)[2] = ((u_long128 *)draw)[2];
+            OP_SAVE_TRANSFORMS(copy, draw, secondMatrix, 48, 112, 16, 28);
+            scale = 0x3000;
+            OP_DRAW_DEPTH(lastDepth, copy, scale);
+            op_packet_add_ot_deferred(pkt, lastDepth / scale, 0, 1, 1);
+            *(OpShapePacket **)(pkt + 28) = shape;
+            copy->flags |= SHAPE_DRAW_PATH3;
+            copy->flags &= ~OP_DRAW_DEFERRED;
+            if (draw->secondMatrix == 0) {
+                return (u8 *)draw->packet + 144;
+            }
+            return (u8 *)draw->packet + 208;
+        }
+#endif
         cursor = (u8 *)(((uptr)draw->packet + 0xF) & ~(uptr)0xF);
     } else {
         cursor = (u8 *)op_spr_alloc(SHAPE_SCRATCH_SIZE);
@@ -3020,7 +3226,12 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
                 return cursor;
             } else {
                 /* z of the last corner; behind a ShapeRestore it is the register number of ZBUF, which gives bucket 0 */
+#ifdef FFX_TARGET_INTL
+                lastDepth = *(s32 *)(cursor - 8);
+                otIdx = lastDepth / 0x3000;
+#else
                 otIdx = *(s32 *)(cursor - 8) / 0x3000;
+#endif
                 if (otIdx < 0) {
                     otIdx = 0;
                 } else if (otIdx >= SHAPE_MODEL_BUCKETS) {

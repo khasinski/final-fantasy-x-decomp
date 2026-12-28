@@ -9,6 +9,10 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsSepTransferSizeFmt[], g_MsWdTransferSizeFmt[], g_MsSoundStreamPlayFmt[];
+#endif
+
 void MsSEPtransInit(void) {
     int i;
     g_SepTransHead = 0;
@@ -54,6 +58,10 @@ void MsSEPtransRegist(s32 owner, void *data, s32 size, s32 wave) {
     entry->status.fields.state = 0;
 }
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsSepTransferFmt[], g_MsWaveTransferFmt[], g_MsWaveStandbyFmt[], g_MsSoundTransferDoneFmt[];
+#endif
+
 int MsSEPtransProcess(void)
 {
     if (g_SepTransCount > 0) {
@@ -61,16 +69,28 @@ int MsSEPtransProcess(void)
         if (e->status.fields.state == 0) {
             e->status.fields.state = 1;
             if (e->status.fields.wave == 0) {
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsSepTransferFmt, e->status.fields.owner, e->data, e->size, *(s8 *)e->data);
+#endif
                 SndSepTransSepOnly(e->data, e->size);
             } else {
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsWaveTransferFmt, e->status.fields.owner, e->data, e->size, *(s8 *)e->data);
+#endif
                 SndStandbyBattleWave(e->data, e->size);
             }
         } else if (SndSyncWaveTrans(0) == 0) {
             if ((e->status.flags & 0xFF00FF) == 0x10001) { /* wave == 1 and state == 1 */
                 e->status.fields.state = 2;
                 SndStandbySepWave();
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsWaveStandbyFmt, e->status.fields.owner);
+#endif
             } else {
                 g_SepTransCount--;
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsSoundTransferDoneFmt, e->status.fields.owner, e->status.fields.wave, 0, g_SepTransCount);
+#endif
                 if (e->status.fields.owner != 0xFF) {
                     BtlChr *c = MsGetChr(e->status.fields.owner);
                     if (--c->pendingSoundTransfers == 0) {
@@ -139,6 +159,9 @@ int MsRegistSEdata(BtlChr *chr, u8 *data) {
                             btl.pendingCommonSoundTransfers++;
                             MsSEPtransRegist(0xFF, data + first, off - first, i);
                         }
+#ifdef FFX_TARGET_SEP28
+                        printf(g_MsSepTransferSizeFmt, found, sub_cnt, data + first, off - first, *(s8 *)(data + first));
+#endif
                     }
                 } else {
                     sub_cnt = sub[0];
@@ -162,6 +185,9 @@ int MsRegistSEdata(BtlChr *chr, u8 *data) {
                             btl.pendingCommonSoundTransfers++;
                             MsSEPtransRegist(0xFF, data + first, off - first, i);
                         }
+#ifdef FFX_TARGET_SEP28
+                        printf(g_MsWdTransferSizeFmt, found, sub_cnt, data + first, off - first, *(s8 *)(data + first));
+#endif
                     }
                 }
             }
@@ -255,6 +281,11 @@ int MsSoundStreamPlay(int a, int b) {
     if (SndIsReadShoutVoiceStatus() != 0) return -1;
     if ((u32)a < 8 && (u32)b < 8) {
         u8 v = *(g_BtlShoutStreams[a] + b);
+#ifdef FFX_TARGET_SEP28
+        if (g_BtlDebugTrace != 0) {
+            printf(g_MsSoundStreamPlayFmt, a, b, v);
+        }
+#endif
         if (v != 0xFF) {
             SndStartShoutStream(v, 0x3F, 0x7F);
             return 0;

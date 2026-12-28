@@ -70,7 +70,9 @@ void TkMn2BuildItemList(int mode, sptr arg)
 {
     int groups[4];
     u32 ranks[4];
+#ifndef FFX_MSG_EARLY
     int variants[4];
+#endif
     u8 *commandText;
     int i;
     MenuListRow *row;
@@ -352,7 +354,9 @@ void TkMn2BuildItemList(int mode, sptr arg)
         int count = TkMn2GetKaizouMax();
         int slotCount;
         int kindMask = 1;
+#ifndef FFX_MSG_LEGACY
         int hasFinalVariant = 0;
+#endif
         int hidden;
         SaveEquipment *equipment = (SaveEquipment *)arg;
         u16 *slots = equipment->abilities;
@@ -375,11 +379,15 @@ void TkMn2BuildItemList(int mode, sptr arg)
 
                 groups[slotCount] = data->group;
                 ranks[slotCount] = data->rank;
+#ifndef FFX_MSG_EARLY
                 variants[slotCount] = data->variant;
+#endif
                 slotCount++;
+#ifndef FFX_MSG_LEGACY
                 if (data->variant == 0xFF) {
                     hasFinalVariant = 1;
                 }
+#endif
             }
         }
         hidden = 0;
@@ -399,12 +407,18 @@ void TkMn2BuildItemList(int mode, sptr arg)
                                 state = TK_ROW_KAIZOU_WEAKER;
                             }
                             if (ranks[j] == data->rank) {
+#ifndef FFX_MSG_EARLY
                                 state = (variants[j] == data->variant) ? TK_ROW_KAIZOU_PRESENT : TK_ROW_KAIZOU_WEAKER;
+#else
+                                state = TK_ROW_KAIZOU_PRESENT;
+#endif
                             }
                         }
+#ifndef FFX_MSG_LEGACY
                         if (hasFinalVariant != 0 && data->variant == 0xFE) {
                             state = TK_ROW_KAIZOU_WEAKER;
                         }
+#endif
                     }
                     if (state == TK_ROW_KAIZOU && have < upgrade->amount) {
                         state = TK_ROW_KAIZOU_TOO_FEW;
@@ -640,12 +654,30 @@ void TkMn2DrawEndTag(void)
 {
     TkDmaTag *tag = (TkDmaTag *)g_TkMn2DrawCursor;
 
+#ifdef FFX_TARGET_JP
+    /* JP ends the chain with a quadword of VIF NOPs. */
+    u32 *padding;
+
+    tag->control = 0x70;
+    tag->vifNop = 0;
+    tag->vifDirect = 0;
+    padding = (u32 *)(tag + 1);
+    padding[0] = 0;
+    padding[1] = 0;
+    padding[2] = 0;
+    padding[3] = 0;
+    padding += 4;
+    g_TkMn2DrawCursor = (GsAdPacket *)padding;
+    tag->qwc = 1;
+    tag->address = 0;
+#else
     tag->control = 0x70;
     g_TkMn2DrawCursor = (GsAdPacket *)(tag + 1);
     tag->address = 0;
     tag->vifNop = 0;
     tag->vifDirect = 0;
     tag->qwc = 0;
+#endif
 }
 
 void TkMn2SendDmaVif1(const void *chain) {

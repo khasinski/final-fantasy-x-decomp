@@ -1,0 +1,121 @@
+{
+  "pal": {
+    "title": "Europe / Australia",
+    "elf": "SCES_504.90",
+    "elf_sha256": "ea9e5039403d98aef21fb9158196b84e39a286b45400693014f5e3bceff94089",
+    "sound_sha256": "2d70ed6a16d44a2ed9916bbb46c992a8fb83015d797ca7c2ffa211bfcf3541d9"
+  },
+  "intl": {
+    "title": "International (Korea)",
+    "full_text": true,
+    "full_image": true,
+    "elf": "SLPM_675.13",
+    "elf_sha256": "af5ab6f39e848b575000f1e9f167def93e23bf222c7ef504ddd8874326d23f1c",
+    "sound_sha256": "2d70ed6a16d44a2ed9916bbb46c992a8fb83015d797ca7c2ffa211bfcf3541d9"
+  },
+  "usa": {
+    "title": "USA / Canada",
+    "full_text": true,
+    "full_image": true,
+    "elf": "SLUS_203.12",
+    "elf_sha256": "0fb25540f918e2ea0351a969b8a6267eb10ed5055b7057d30f3c845db862eb68",
+    "sound_sha256": "2d70ed6a16d44a2ed9916bbb46c992a8fb83015d797ca7c2ffa211bfcf3541d9"
+  },
+  "oct26": {
+    "title": "US preview 2001-10-26",
+    "full_text": true,
+    "full_image": true,
+    "elf": "SLUS_203.12",
+    "elf_sha256": "a95ae62e5206988b335ed4075c0415f12302d794ca8b2609be1098fde4e47b83",
+    "sound_sha256": "10471b2f763b91dd39366e54543a8f98f8107e7f33ee3ce8f74ddf76b5a44de6"
+  },
+  "sep28": {
+    "title": "US alpha 2001-09-28",
+    "full_text": true,
+    "full_image": true,
+    "elf": "SLUS_203.12",
+    "elf_sha256": "c6a9a876b51063bb1f5251e56e8be319d13b9ce5d7eddaf193c932a142956af7",
+    "sound_sha256": "d87ea9d32693551b68cd40700cf3cf7bd06913f33e800256db2a298e3afed49f"
+  },
+  "eudemo": {
+    "title": "Europe demo",
+    "full_text": true,
+    "full_image": true,
+    "elf": "SCED_506.42",
+    "elf_sha256": "20373eff01c39a7334e1cee529e496e9da01cd18098bce002e75051ce04ce64b",
+    "sound_sha256": "8bed820114b3bb5357ba87b71a381e968d4e8be83591598cc1a29972a8043558",
+    "sound": "FFXDEMO/IOPSOUND.IRX",
+    "iso_sha256": "a413a561ef1bc4696b4c154bfee7d0523e8b5828eee22d677d67a782ddebdd82"
+  },
+  "eubeta": {
+    "title": "Europe beta 2001-10-23",
+    "full_text": true,
+    "full_image": true,
+    "elf": "SCED_506.42",
+    "elf_sha256": "20373eff01c39a7334e1cee529e496e9da01cd18098bce002e75051ce04ce64b",
+    "sound_sha256": "8bed820114b3bb5357ba87b71a381e968d4e8be83591598cc1a29972a8043558",
+    "sound": "FFXDEMO/IOPSOUND.IRX",
+    "layout": "eudemo",
+    "iso_sha256": "1855b5e23da33e583228ea5a416c8be852139a837004aa11a6549978be210c5f"
+  },
+  "opm": {
+    "title": "US Official PlayStation Magazine 53 demo",
+    "full_text": true,
+    "full_image": true,
+    "elf": "FFXDEMO/FFX.ELF",
+    "elf_sha256": "8ee9a9e5e8e330ad23d31654d212f0660b9f053d7994962c9c692bd8348b5aac",
+    "sound_sha256": "a76f621ff8a6da41bafe0dcbf623e7a4a20607b684ebaebdaf0e9ff22de53d0c",
+    "sound": "FFXDEMO/IOPSOUND.IRX"
+  },
+  "sep26": {
+    "alias": "eubeta"
+  },
+  "jp": {
+    "title": "Japan",
+    "full_text": true,
+    "full_image": true,
+    "elf": "SLPS_250.50",
+    "elf_sha256": "6222160896e40946d526af5c33608269758fe6f134f8c36f99d2bd3458327eb7",
+    "sound_sha256": "58fffcdb8f4603699de23228ca89411b84ec3580f8589306f5511390c9188e71"
+  },
+  "jp-intl": {
+    "title": "Japan International",
+    "full_text": true,
+    "full_image": true,
+    "elf": "SLPS_250.88",
+    "elf_sha256": "1db63a575b0987d7f35fa765a6cbbd7aefb115d9271d1b54ff8bdd2a120e1f92",
+    "sound_sha256": "2d70ed6a16d44a2ed9916bbb46c992a8fb83015d797ca7c2ffa211bfcf3541d9"
+  },
+  "jp-intl-slpm": {
+    "title": "Japan International (SLPM)",
+    "elf": "SLPM_651.15"
+  },
+  "jp-mega": {
+    "title": "Japan Mega Hits",
+    "elf": "SLPS_725.01"
+  },
+  "jp-hits": {
+    "title": "Japan Ultimate Hits",
+    "elf": "SLPM_661.24"
+  },
+  "jp-intl-hits": {
+    "title": "Japan International Ultimate Hits",
+    "elf": "SLPM_666.77"
+  },
+  "pal-fr": {
+    "title": "France",
+    "elf": "SCES_504.91"
+  },
+  "pal-de": {
+    "title": "Germany",
+    "elf": "SCES_504.92"
+  },
+  "pal-it": {
+    "title": "Italy",
+    "elf": "SCES_504.93"
+  },
+  "pal-es": {
+    "title": "Spain",
+    "elf": "SCES_504.94"
+  }
+}

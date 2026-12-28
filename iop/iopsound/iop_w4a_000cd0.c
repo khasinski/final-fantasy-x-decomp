@@ -14,7 +14,7 @@ typedef struct {
 } S000CD0_A; /* size 0x390 = 912 */
 
 typedef struct {
-    u8 pad00[0x137];
+    u8 pad00[IOP_TRACK_TAIL(0x137)];
     u8 unk137;
 } S000CD0_B;
 
@@ -131,13 +131,16 @@ void func_000CD0(void) {
     }
     func_013D8C();
 
+#if IOP_SOUND_VERSION != 0x136
     c = D_018754;
     if (c->unk1C != 0 || c->unk8C != 0) {
         func_00DAC4();
     }
+#endif
     func_00EFEC();
 
     if (D_018700 == 0 && *D_018758 == 0) {
+#if IOP_SOUND_VERSION > 0x20d
         c = D_018754;
         if (c->unk8C != 0 && c->unk80 == 0 && !(D_0192F0[c->unk70->unk137].unk4C & 8)) {
             D_016CB4 = 1;
@@ -145,22 +148,45 @@ void func_000CD0(void) {
             D_016CB4 = 0;
         }
         if (D_016CB4 != 0) {
+#endif
+#if IOP_SOUND_VERSION == 0x136
+            s32 status = imp_cdvdman_28();
+            if (status == 1) {
+#else
             if ((u32)imp_cdvdman_28() < 2U) {
+#endif
                 c = D_018754;
                 if (c->unk8C != 0 && c->unk80 == 0 && !(D_0192F0[c->unk70->unk137].unk4C & 8)) {
                     func_00E394(1, 1);
+#if IOP_SOUND_VERSION == 0x136
+                    D_018720 = status;
+#else
                     D_018720 = 1;
+#endif
                 }
             } else if (D_018720 != 0) {
                 if (imp_cdvdman_13(1) == 2 &&
+#if IOP_SOUND_VERSION <= 0x20d
+                    imp_cdvdman_12() == 20 &&
+#else
                     imp_cdvdman_12() == D_019380 &&
+#endif
+#if IOP_SOUND_VERSION != 0x136
                     imp_cdvdman_28() == 10 &&
+#endif
                     imp_cdvdman_8() == 0) {
+#if IOP_SOUND_VERSION == 0x136
+                    func_00E394(1, 0);
+                    D_018720 = 0;
+#else
                     D_018720 = 0;
                     func_00E394(1, 0);
+#endif
                     D_01931C[0] |= 1;
                 }
             }
+#if IOP_SOUND_VERSION > 0x20d
         }
+#endif
     }
 }

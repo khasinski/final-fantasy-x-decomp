@@ -10,6 +10,15 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceSetPc[];
+extern const char g_AtelTracePartyFootIndex[];
+extern const char g_AtelTraceSameLinePos[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 int Native_0036_WorkerStopMoveAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
     int i;
@@ -122,6 +131,7 @@ int Native_0042_SetPartyIndex(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     }
     AtelSetActorUcEnable(a, z);
     Atel_UcRestore();
+    ATEL_TRACE(g_AtelTraceSetPc, v);
     if (v < 0 || v >= 8) {
         s = 0xF;
     } else {
@@ -129,6 +139,7 @@ int Native_0042_SetPartyIndex(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     }
     if (g->controllerId == 0) {
         if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
+            ATEL_TRACE(g_AtelTracePartyFootIndex, s);
             Ch_SoundSetId(a->character, s);
         }
         a->config.bytes.soundId = s;
@@ -286,7 +297,11 @@ int Native_0054_TriggerSetLine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float x, y, ry, rz;
+#ifdef FFX_TARGET_SEP28
+    float z;
+#else
     register float z __asm__("$f22"); /* DEBT(REG): 4 off without it, the start Z and the end X change registers */
+#endif
     float rx;
 
     rz = AtelPopStackFloat(a, ctx);
@@ -298,7 +313,13 @@ int Native_0054_TriggerSetLine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     {
         register ActorHdr *hdr __asm__("$2") = a->hdr; /* DEBT(REG): 3 off without it */
         int kind = hdr->type;
-        register int lineType __asm__("$2") = 2; /* DEBT(REG): 4 off without it, the constant is loaded before the type */
+        register int lineType __asm__("$2"); /* DEBT(REG): keep the type load before the constant. */
+#ifdef FFX_TARGET_SEP28
+        if (x == rx && z == rz) {
+            ATEL_TRACE(g_AtelTraceSameLinePos, x, y, z, a->id);
+        }
+#endif
+        lineType = 2;
 
         if (kind == lineType || kind == 5) {
             st->x = x;
@@ -521,7 +542,11 @@ int Native_0064_MsgSetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     e->message = Msg_Text(src);
     e->alternateMessage = Msg_Text1(src);
+#ifdef FFX_TARGET_JP
+    e->options = AtelGetMessageOptions(src);
+#else
     e->options = AtelGetMessageOptions(src, TkGetSaveConfigEnglish());
+#endif
     return 0;
 }
 
@@ -552,7 +577,11 @@ int Native_007b_MsgGetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
     char *v;
 
+#ifdef FFX_TARGET_JP
+    if (AtelGetSaveConfigHiragana()) {
+#else
     if (TkGetSaveConfigEnglish()) {
+#endif
         v = Msg_Text1(id);
     } else {
         v = Msg_Text(id);

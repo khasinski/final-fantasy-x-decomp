@@ -297,7 +297,7 @@ void abmap_draw_shape(u8 *arg0, float x, float y, float z)
 
     shapeWork.draw.flags = 0x90;
     shapeWork.draw.color = 0x80808080;
-    SHAPE_RGBA(shapeWork.draw)[3] = *((u8 *)lpamng + 0x11569);
+    SHAPE_RGBA(shapeWork.draw)[3] = lpamng->textAlpha;
     shapeWork.draw.matrix = mat;
     shapeWork.draw.secondMatrix = m2;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
@@ -516,12 +516,17 @@ void abmap_draw_str_font_mcode(u8 *a, int b, int c)
 void abmap_draw_mes_font1612_wot(u8 *a, int b, int c)
 {
     u8 *start = g_pppPacketPtr;
+#ifdef FFX_ABM_FIXED_TAGS
+    u8 *end = TOAdpStrFontMCode(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
+#else
     u8 *end = TOAddPktMesFont1612(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->textAlpha, 1);
+#endif
 
     g_pppPacketPtr = end;
     op_packet_add_wot((OpChain10 *)start, (end - start) >> 4, 1, 0);
 }
 
+#ifndef FFX_TARGET_JP
 void abmap_draw_mes_font_wot(u8 *a, int b, int c)
 {
     u8 *start = g_pppPacketPtr;
@@ -530,6 +535,7 @@ void abmap_draw_mes_font_wot(u8 *a, int b, int c)
     g_pppPacketPtr = end;
     op_packet_add_wot((OpChain10 *)start, (end - start) >> 4, 1, 0);
 }
+#endif
 
 void abmap_draw_item_icon_name(int a, int b, int c, int d)
 {

@@ -71,13 +71,16 @@ s32 func_006530(Seq *seq, void *q, Track *trk, s32 step) {
         Track *t;
 
         seq->unk378 = ticks;
+#if IOP_SOUND_VERSION != 0x136
         D_019344[0] = ticks;
+#endif
         bar[1] += ticks;
         while (bar[1] >= bar[2]) {
             bar[0]++;
             bar[1] -= bar[2];
         }
 
+#if IOP_SOUND_VERSION != 0x136
         {
             s32 rem = seq->unk36c;
             if (rem != 0) {
@@ -90,6 +93,7 @@ s32 func_006530(Seq *seq, void *q, Track *trk, s32 step) {
                 D_01931C.flags |= 4;
             }
         }
+#endif
 
         cnt = seq->unk38a;
         t = trk;

@@ -7,6 +7,7 @@ Run the generated build inside the Docker image: `make build`.
 """
 import glob, os, re, json
 import ninja_syntax
+from tools.ffxsyms import load_applied
 
 CC = "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
 CROSS = "mipsel-linux-gnu-"
@@ -21,13 +22,16 @@ chunks = [l.split("\t")[0] for l in open("config/units.txt") if l.strip() and no
 R5900 = "sdk/newlib/libc/machine/r5900/"
 PORTABLE = {c for c in (f"src/sdk/newlib/libc/string/{os.path.basename(f)[:-2]}.c" for f in glob.glob(f"src/{R5900}*.S"))
             if os.path.exists(c)}
-SOURCES = [c for c in sorted(glob.glob("src/**/*.[cS]", recursive=True)) if c not in PORTABLE]
+OTHER_RELEASES = {"src/" + line.split()[1] + ".c" for line in open("config/extra_units.txt")
+                  if line.strip() and not line.startswith("#")}
+NON_PAL = PORTABLE | OTHER_RELEASES
+SOURCES = [c for c in sorted(glob.glob("src/**/*.[cS]", recursive=True)) if c not in NON_PAL]
 SOURCE = {os.path.relpath(c, "src")[:-2]: c for c in SOURCES}
 _srcs = set(SOURCE)
 if _srcs != set(chunks):
     raise SystemExit(f"configure.py: src/ and config/units.txt disagree: only in src {sorted(_srcs - set(chunks))[:5]}, "
                      f"only in units {sorted(set(chunks) - _srcs)[:5]}")
-text_inputs = ["        build/asm/text.s.o(.text)"]
+text_inputs = []
 for chunk in chunks:
     if chunk == "sdk/libgraph/libgraph_2E9828":
         # The original archive leaves 12 zero bytes after sqrtf (ends at 0x2e981c).
@@ -191,7 +195,16 @@ def rodata_objs():
 
 
 # C_RODATA has the original D_ labels: use the names that tools/apply_names.py gave them.
-APPLIED = {c[1]: c[2] for c in (l.rstrip("\n").split("\t") for l in open("config/names_applied.tsv")) if len(c) > 2}
+names = load_applied()
+APPLIED = {row["old"]: row["new"] for row in names}
+
+# A fresh split may emit an original D_ label or an unnamed offset in a
+# larger data object. Keep real definitions in preference to these aliases.
+os.makedirs("build", exist_ok=True)
+with open("build/pal_data.ld", "w") as data_symbols:
+    for row in names:
+        if row["kind"] == "data":
+            data_symbols.write(f'PROVIDE({row["new"]} = {row["addr"]:#x});\n')
 
 open("config/SCES_504.90.link.ld", "w").write(
     open("config/SCES_504.90.link.ld.in").read().replace("@TEXT_OBJS@", text_objs)
@@ -221,7 +234,7 @@ n.rule("as", command=f"{CROSS}as {ASFLAGS} $in -o $out", description="as $in")
 n.rule("cc", command=f"python3 tools/ccwrap.py $cc $in $out {CFLAGS} $extra && {CROSS}objcopy $out $out", description="cc $in")
 # Newlib objects, C or assembly: the compiler driver alone, as in newlib's own makefile
 n.rule("newlib", command=f"{CC} -c $in -o $out -O2 -G0 $extra && {CROSS}objcopy $out $out", description="newlib $in")
-n.rule("ld", command=f"{CROSS}ld -EL -T $ld_script -Map $map --no-check-sections -o $out",
+n.rule("ld", command=f"{CROSS}ld -EL -T $ld_script -T build/pal_data.ld -Map $map --no-check-sections -o $out",
        description="ld $out")
 # gas rounds the last .data object up to 16 bytes (lit4 is 0x48c long), so cut the
 # image to the original LOAD segment size.
@@ -233,12 +246,14 @@ n.rule("check", command="python3 tools/check.py $in", description="sha1 check")
 
 objs = []
 for s in sorted(glob.glob("asm/**/*.s", recursive=True)):
+    if s == "asm/text.s":
+        continue  # The EE startup is assembled from src/sdk/crt0.S.
     if s in {f"asm/data/rodata/{piece}.s" for piece in (set(C_PIECES) | C_SKIP_PIECES)}:
         continue  # this exact block now comes from the compiler
     if C_LIT4 and s == "asm/data/lit4.data.s":
         continue  # replaced by c_lit4.json slices + gap blobs
-    if s.startswith("asm/nonmatchings/"):
-        continue  # pulled into src/*.c through INCLUDE_ASM
+    if s.startswith(("asm/nonmatchings/", "asm/matchings/")):
+        continue  # C units include any required assembly through INCLUDE_ASM or INCLUDE_HASM
     if s in CUT:
         continue  # overlaps newlib objects: the rest of it is in build/cut
     o = f"build/{s}.o"; n.build(o, "as", s); objs.append(o)
@@ -249,6 +264,10 @@ for gap_s in LIT4_GAPS:
 NEWLIB_DEPS = sorted(glob.glob("src/sdk/newlib/**/*.h", recursive=True)) + ["src/sdk/newlib/libc/stdlib/mallocr.c"]
 for stem, c in sorted(SOURCE.items()):
     o = f"build/{c}.o"
+    if stem == "sdk/crt0":
+        n.build(o, "newlib", c, implicit=["config/cflags.txt"], variables={"extra": extra(stem)})
+        objs.append(o)
+        continue
     if stem.startswith("sdk/newlib/"):
         n.build(o, "newlib", c, implicit=[d for d in NEWLIB_DEPS if d != c] + ["config/cflags.txt"], variables={"extra": extra(stem)})
         objs.append(o)
@@ -256,7 +275,9 @@ for stem, c in sorted(SOURCE.items()):
     deps = ["include/ee_labels.inc"] + glob.glob("include/*.h") + glob.glob("include/ffx/*.h")
     deps += glob.glob(os.path.join(os.path.dirname(c), "*.h"))
     # A split chunk may retain INCLUDE_ASM bodies in its original folder.
-    folders = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("([^\"]+)"', open(c).read()))
+    source = open(c).read()
+    folders = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("([^\"]+)"', source))
+    folders.update("build/ee_hasm/" + name for name in re.findall(r'INCLUDE_HASM\("([^"]+)"', source))
     for folder in folders:
         deps += glob.glob(f"{folder}/**/*.s", recursive=True)
     if "-Btools/cc/ee-as-delay/" in extra(stem):
@@ -278,7 +299,7 @@ for b in sorted(glob.glob("assets/*.bin")):
         f.write(f'.section .data\n.incbin "{src_bin}"\n')
     o = f"build/{b}.o"; n.build(o, "as", wrap, implicit=[src_bin]); objs.append(o)
 
-n.build("build/SCES_504.90.elf", "ld", objs, implicit=["config/SCES_504.90.link.ld",
+n.build("build/SCES_504.90.elf", "ld", objs, implicit=["config/SCES_504.90.link.ld", "build/pal_data.ld",
         "config/undefined_syms_auto.txt", "config/undefined_funcs_auto.txt"],
         variables={"map": "build/SCES_504.90.map"})
 n.build("build/SCES_504.90.rom", "rom", "build/SCES_504.90.elf")

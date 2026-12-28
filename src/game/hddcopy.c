@@ -15,6 +15,7 @@
 #include "ffx/chr_menu_ext.h"
 #include "ffx/globals.h"
 #include "vu0.h"
+#include "ffx/source_lines.h"
 
 extern s8 g_CdBGRequest; /* DEBT(TYPE): the HDD functions read this flag without volatile, the header has it volatile. */
 int hdd_ReadModuleFiles(void);
@@ -52,12 +53,16 @@ void HddKabe_FramePacket(u32 *pkt, int x, int y, int w, int h);
 void hdd_DrawBarSprite(void);
 void hdd_DrawWallSprite(void);
 
+#ifdef FFX_HDD_NO_TRACE
+#define TkyiAssert(msg) ((void)0)
+#else
 void TkyiAssert(const char *msg)
 {
     if (g_HddInstallBusy == 0) {
         TkPrintMsgStub(msg);
     }
 }
+#endif
 
 int get_hdd_err(void) {
     return g_HddErr;
@@ -218,6 +223,16 @@ void hdd_PathModeToString(u8 *path) {
     }
 }
 
+#ifdef FFX_HDD_NO_TRACE
+/* Early installers use the original Japanese partition name even on demo discs. */
+extern char g_HddProductCodeSlps25050[];
+#define HDD_PRODUCT_CODE g_HddProductCodeSlps25050
+#define HDD_SUBPARTITION_MB 256
+#else
+#define HDD_PRODUCT_CODE GetSaveProductCode()
+#define HDD_SUBPARTITION_MB 128
+#endif
+
 int hdd_mount_flg_get(void) {
     return g_HddMounted;
 }
@@ -228,7 +243,7 @@ int hdd_mount_dev(void)
 
     if (g_HddMounted == 0) {
         hdd_set_pass_names_x();
-        sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
+        sprintf(path, g_HddPartitionNameFmt, HDD_PRODUCT_CODE, g_HddPassNameF);
         hdd_set_pass_names();
         TkyiAssert(g_HddMountInMsg);
         if (sceMount(g_HddPfsMountPoint, path, 0, 0, 0) < 0) {
@@ -253,8 +268,10 @@ int hdd_unmount_dev(void)
             g_HddMounted = 0;
             return 0;
         }
+#ifndef FFX_HDD_NO_TRACE
         TkyiAssert(g_HddUnmountOutErrMsg);
         return r;
+#endif
     }
     return 1;
 }
@@ -447,7 +464,7 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
     if (fd < 0) {
         return 1;
     }
-    list = (DirListEnt *)user_malloc(n * sizeof(DirListEnt), 10, g_HddCopySrcFileName, 0x480);
+    list = (DirListEnt *)user_malloc(n * sizeof(DirListEnt), 10, g_HddCopySrcFileName, 0x480 + HDD_DIR_LINE);
     n = 0;
     while (sceDread(fd, &dent) > 0) {
         list[n].is_dir = dent.attr & 0x20;
@@ -460,7 +477,7 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
         n++;
     }
     sceDclose(fd);
-    tmp = (char *)user_malloc(0x100, 10, g_HddCopySrcFileName, 0x48C);
+    tmp = (char *)user_malloc(0x100, 10, g_HddCopySrcFileName, 0x48C + HDD_DIR_LINE);
     for (i = 0; i < n; i++) {
         if (list[i].is_dir != 0) {
             if (list[i].name[0] != '.') {
@@ -518,7 +535,7 @@ int hdd_ins_check(HddInstallEntry *out)
     if (count == 0) {
         return 0;
     }
-    tmp = (HddInstallEntry *)user_malloc(count * sizeof(HddInstallEntry), 10, g_HddCopySrcFileName, 0x4BA);
+    tmp = (HddInstallEntry *)user_malloc(count * sizeof(HddInstallEntry), 10, g_HddCopySrcFileName, 0x4BA + HDD_CHECK_LINE);
     memcpy(tmp, out, count * sizeof(HddInstallEntry));
     for (i = 0; i < count; i++) {
         sprintf(buf, g_HddExFilePathFmt2, tmp[i].name);
@@ -559,31 +576,63 @@ extern char g_HddPfsDeviceName[];
 extern char g_HddSubPartitionSize[];
 int sceSync(const char *path, int arg);
 
+#if defined(FFX_TARGET_USA) || defined(FFX_TARGET_OCT26)
+/* The US installer records a stage number and the last result for diagnostics. */
+extern s32 g_HddInstallStage;
+extern s32 g_HddInstallResult;
+#define HDD_INSTALL_TRACE(stage, result) (g_HddInstallStage = (stage), g_HddInstallResult = (result))
+#else
+#define HDD_INSTALL_TRACE(stage, result) ((void)(result))
+#endif
+
+#if defined(FFX_HDD_NO_TRACE) || defined(FFX_TARGET_USA) || defined(FFX_TARGET_OCT26)
+#define HDD_ICON_PATCH_SIZE 20
+#define HDD_ICON_PATCH g_HddResourcePatch20
+#else
+#define HDD_ICON_PATCH_SIZE 31
+#define HDD_ICON_PATCH g_HddResourcePatch31
+#endif
+
 int hdd_init_sub(void)
 {
     char path[0x80];
+#ifdef FFX_HDD_NO_TRACE
+    int arg;
+#else
     int arg = 0x2000;
+#endif
     int fd;
     int retry_busy;
     int retry_io;
     int i;
     int n;
+    int ret;
 
+    HDD_INSTALL_TRACE(1, 0);
     hdd_set_pass_names_x();
-    hdd_unmount_dev();
-    sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
+    ret = hdd_unmount_dev();
+    HDD_INSTALL_TRACE(12, ret);
+    sprintf(path, g_HddPartitionNameFmt, HDD_PRODUCT_CODE, g_HddPassNameF);
     fd = sceOpen(path, 2);
     if (fd >= 0) {
-        sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
+        HDD_INSTALL_TRACE(13, fd);
+        ret = sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
+        HDD_INSTALL_TRACE(14, ret);
         sceClose(fd);
-        sceRemove(path);
+        HDD_INSTALL_TRACE(15, 0);
+        ret = sceRemove(path);
+        HDD_INSTALL_TRACE(16, ret);
+    } else {
+        HDD_INSTALL_TRACE(2, fd);
     }
     retry_busy = 0;
     retry_io = 0;
 retry: /* DEBT(GOTO): original retries partition open/create via backward goto (no loop hoisting) */
-    sprintf(path, g_HddFormatPartitionFmt, GetSaveProductCode(), g_HddPassNameF, g_HddPassNameR);
+    sprintf(path, g_HddFormatPartitionFmt, HDD_PRODUCT_CODE, g_HddPassNameF, g_HddPassNameR);
+    HDD_INSTALL_TRACE(17, 0);
     fd = sceOpen(path, 0x203);
     if (fd < 0) {
+        HDD_INSTALL_TRACE(3, fd);
         switch (fd) {
         case -0x10:
             hdd_unmount_dev();
@@ -602,30 +651,44 @@ retry: /* DEBT(GOTO): original retries partition open/create via backward goto (
             return 1;
         }
     }
-    n = hdd_InstalledMb(0) / 128;
+    HDD_INSTALL_TRACE(4, fd);
+    n = hdd_InstalledMb(0) / HDD_SUBPARTITION_MB;
     for (i = 0; i < n; i++) {
         if (sceIoctl2(fd, 0x6801, g_HddSubPartitionSize, strlen(g_HddSubPartitionSize) + 1, 0, 0) < 0) {
-            sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
             retry_io++;
+            HDD_INSTALL_TRACE(18, 0);
+            ret = sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
+            HDD_INSTALL_TRACE(5, ret);
             sceClose(fd);
-            sceRemove(path);
+            HDD_INSTALL_TRACE(19, 0);
+            ret = sceRemove(path);
+            HDD_INSTALL_TRACE(20, ret);
             if (retry_io < 2) {
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             return 2;
         }
+        HDD_INSTALL_TRACE(100, i);
     }
     sceClose(fd);
-    sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
-    if (sceFormat(g_HddPfsDeviceName, path, (u8 *)&arg, 4) < 0) {
+    HDD_INSTALL_TRACE(21, 0);
+#ifdef FFX_HDD_NO_TRACE
+    arg = 0x2000;
+#endif
+    sprintf(path, g_HddPartitionNameFmt, HDD_PRODUCT_CODE, g_HddPassNameF);
+    ret = sceFormat(g_HddPfsDeviceName, path, (u8 *)&arg, 4);
+    if (ret < 0) {
         hdd_set_pass_names();
+        HDD_INSTALL_TRACE(6, ret);
         return 1;
     }
     sceSync(path, 0);
     hdd_set_pass_names();
+    HDD_INSTALL_TRACE(7, 0);
     return 0;
 }
 
+#ifndef FFX_HDD_NO_TRACE
 char *GetSaveProductCode(void)
 {
     switch (FFXGetLang()) {
@@ -646,6 +709,7 @@ char *GetSaveProductCode(void)
         return g_SaveProductCodeSlps25088;
     }
 }
+#endif
 
 void hdd_DvdReadThreadMain(void)
 {
@@ -694,7 +758,7 @@ int hdd_CopyDvdFiles(void)
     s64 rem;
     s64 lba;
 
-    sprintf(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
+    sprintf(path, g_HddPartitionNameFmt, HDD_PRODUCT_CODE, g_HddPassNameF);
     n = g_HddHeadCount;
     for (i = 0; i < n; i++) {
         if (hdd_rmode_get(i) != 0) {
@@ -723,6 +787,7 @@ int hdd_CopyDvdFiles(void)
             i = 0;
             goto restart_file; /* DEBT(GOTO): another disc, start again with the first file */
         }
+        HDD_INSTALL_TRACE(10, 0);
         fname = get_hdd_name(i);
         fd = sceOpen(fname, 0x603, 0x1FF);
         if (fd < 0) {
@@ -813,6 +878,7 @@ int hdd_CopyDvdFiles(void)
                     goto retry_file; /* DEBT(GOTO): copy the file again */
                 }
                 rem -= 0x100000;
+                HDD_INSTALL_TRACE(11, 0);
                 lba += 0x200;
                 if (rem <= 0) {
                     break;
@@ -852,7 +918,7 @@ int hdd_InstalledMb(int unused)
             total += (u32)g_HddHeads[i].size;
         }
     }
-    return ((total >> 20) + 0xFF & 0x1F80) + 0x80;
+    return (((total >> 20) + 0xFF) & (0x2000 - HDD_SUBPARTITION_MB)) + HDD_SUBPARTITION_MB;
 }
 
 int hdd_InstalledMb2(int unused)
@@ -866,7 +932,7 @@ int hdd_InstalledMb2(int unused)
             total += (u32)g_HddHeads[i].size;
         }
     }
-    return ((total >> 20) + 0xFF & 0x1F80) + 0x100;
+    return (((total >> 20) + 0xFF) & (0x2000 - HDD_SUBPARTITION_MB)) + 2 * HDD_SUBPARTITION_MB;
 }
 
 int hdd_CountDirMode0BySize(char *path, int mode)
@@ -888,6 +954,23 @@ int hdd_CountDirMode0BySize(char *path, int mode)
     return n;
 }
 
+#ifdef FFX_HDD_NO_TRACE
+void hdd_ListPartitionSizes(char *dev)
+{
+    char label[16];
+    u32 sectors;
+
+    for (sectors = sceDevctl(dev, 0x4801, 0, 0, 0, 0); sectors >= 0x40000; sectors >>= 1) {
+        if (sectors >= 0x200000) {
+            sprintf(label, "%4dGB", sectors >> 21);
+        } else {
+            sprintf(label, "%4dMB", sectors >> 11);
+        }
+        hdd_CountDirMode0BySize(dev, sectors);
+    }
+}
+#endif
+
 int hdd_SumDirSizes(char *path)
 {
     DirEnt ent;
@@ -905,6 +988,58 @@ int hdd_SumDirSizes(char *path)
     return total;
 }
 
+#ifdef FFX_HDD_NO_TRACE
+/* Simulate allocation of aligned, power-of-two partitions from the
+ * first free sector and count how many 256 MiB units they provide. */
+int hdd_FreeSpaceOk(char *dev, int need)
+{
+    struct {
+        int count;
+        int mb;
+    } partitions[58]; /* extent inferred from the stack frame */
+    u32 n = 0;
+    u32 total = sceDevctl(dev, 0x4802, 0, 0, 0, 0);
+    u32 max = sceDevctl(dev, 0x4801, 0, 0, 0, 0);
+    u32 used = hdd_SumDirSizes(dev);
+    u32 i, slot; /* i steps through sector sizes, then indexes the finished table. */
+    int units;
+
+    for (i = 0x40000; i <= max; i <<= 1) {
+        partitions[n].count = 0;
+        partitions[n].mb = i >> 11;
+        n++;
+    }
+    do {
+        for (slot = n - 1, i = max; i >= 0x40000; i >>= 1, slot--) {
+            if (used % i == 0 && used + i < total) {
+                partitions[slot].count++;
+                used += i;
+                break;
+            }
+        }
+    } while (i >= 0x40000);
+
+    units = 0;
+    for (i = 0; i < n; i++) {
+        int count = partitions[i].count;
+
+        switch (partitions[i].mb) {
+        case 128:
+            break;
+        case 256:
+            units += count;
+            break;
+        case 512:
+            units += count * 2;
+            break;
+        case 1024:
+            units += count * 4;
+            break;
+        }
+    }
+    return units >= need;
+}
+#else
 int hdd_FreeSpaceOk(char *dev, u32 need)
 {
     u32 st[4];
@@ -914,6 +1049,7 @@ int hdd_FreeSpaceOk(char *dev, u32 need)
     }
     return (st[0] >> 18) >= need;
 }
+#endif
 
 void hdd_ins_size_check(void)
 {
@@ -928,7 +1064,7 @@ void hdd_ins_size_check(void)
         hdd_unmount_dev();
     }
     hdd_set_pass_names_x();
-    sprintf(path, g_HddProductPassPathFmt, GetSaveProductCode(), g_HddPassNameR);
+    sprintf(path, g_HddProductPassPathFmt, HDD_PRODUCT_CODE, g_HddPassNameR);
     fd = sceOpen(path, 1);
     if (fd >= 0) {
         cur_size = sceIoctl2(fd, 0x6803, 0, 0, 0, 0);
@@ -939,7 +1075,7 @@ void hdd_ins_size_check(void)
         cur_size++;
     }
     hdd_set_pass_names();
-    need = ((u32)hdd_InstalledMb2(0) >> 7) - cur_size;
+    need = ((u32)hdd_InstalledMb2(0) / HDD_SUBPARTITION_MB) - cur_size;
     if (!hdd_FreeSpaceOk(g_HddDeviceName, need)) {
         g_HddFreeSpaceError = -1;
     }
@@ -1089,8 +1225,8 @@ int hdd_install_check(HddInstallEntry *a)
 }
 
 typedef struct {
-    u8 b[31];
-} HddPatch31;
+    u8 b[HDD_ICON_PATCH_SIZE];
+} HddIconPatch;
 
 typedef struct {
     char magic[12];
@@ -1106,14 +1242,14 @@ typedef struct {
 
 extern char g_HddIconMagic[];
 extern char g_HddIconSysText[];
-extern HddPatch31 g_HddResourcePatch31;
+extern HddIconPatch HDD_ICON_PATCH;
 extern void *g_HddResourceData;
 int sceLseek(int, int, int);
 
-/* Overwrites 31 bytes of the icon text, from byte 14 on. */
-static inline void hdd_PatchIconText(u8 *text, const HddPatch31 *patch)
+/* Replace the title in the browser icon text starting at byte 14. */
+static inline void hdd_PatchIconText(u8 *text, const HddIconPatch *patch)
 {
-    *(HddPatch31 *)(text + 0xE) = *patch;
+    *(HddIconPatch *)(text + 0xE) = *patch;
 }
 
 int HddResourceWrite(int fd)
@@ -1157,7 +1293,7 @@ int HddResourceWrite(int fd)
             break;
         case 1:
             memcpy(buf, g_HddIconSysText, sz);
-            hdd_PatchIconText(buf, &g_HddResourcePatch31);
+            hdd_PatchIconText(buf, &HDD_ICON_PATCH);
             break;
         case 2:
             memcpy(buf, g_HddResourceData, sz);
@@ -1182,7 +1318,9 @@ void hdd_thread_main(void)
     int ret;
 
     g_HddInstallState = 1;
+#ifndef FFX_HDD_NO_TRACE
     g_HddInstallBusy = 1;
+#endif
     ret = hdd_init_sub();
     if (ret == 0) {
         int saved = g_CdSys.mode;
@@ -1190,12 +1328,13 @@ void hdd_thread_main(void)
         g_CdSys.setMode(1);
         hdd_mount_dev();
         ret = hdd_CopyDvdFiles();
+        HDD_INSTALL_TRACE(9, ret);
         if (ret == 0) {
             int fd;
 
             hdd_unmount_dev();
             hdd_set_pass_names_x();
-            sprintf(path, g_HddFormatPartitionFmt, GetSaveProductCode(), g_HddPassNameF, g_HddPassNameR);
+            sprintf(path, g_HddFormatPartitionFmt, HDD_PRODUCT_CODE, g_HddPassNameF, g_HddPassNameR);
             hdd_set_pass_names();
             fd = sceOpen(path, 3);
             if (fd >= 0) {
@@ -1205,6 +1344,8 @@ void hdd_thread_main(void)
             hdd_mount_dev();
         }
         g_CdSys.setMode(saved);
+    } else {
+        HDD_INSTALL_TRACE(8, ret);
     }
     if (g_HddCopyBuf0 != 0) {
         user_free(g_HddCopyBuf0, 10);
@@ -1228,7 +1369,9 @@ void hdd_thread_main(void)
         break;
     }
     disk_open_check_set(0);
+#ifndef FFX_HDD_NO_TRACE
     g_HddInstallBusy = 0;
+#endif
 }
 
 extern void hdd_DvdReadThreadMain(void);
@@ -1244,9 +1387,9 @@ void hdd_inst_start_sub(void)
     g_HddInstallTotal = 0;
     g_HddDvdReadCmd = 0;
     Sg_MemSetAlign(0x40);
-    g_HddCopyBuf0 = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0x9B2);
+    g_HddCopyBuf0 = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0x9B2 + HDD_INSTALL_LINE);
     Sg_MemSetAlign(0x40);
-    g_HddCopyBuf1 = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0x9B4);
+    g_HddCopyBuf1 = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0x9B4 + HDD_INSTALL_LINE);
     menu_task_set(hdd_DvdReadThreadMain);
     TkRegistBGThreadFunc(hdd_thread_main);
     TkSignalSemaBGThread();
@@ -1363,7 +1506,8 @@ void hdd_kabe_disp(void)
     hdd_DrawWallSprite();
 }
 
-/* DEBT(FAKE): the status loop reads the completion byte and discards it (REG and ORDER markers below). */
+/* The US builds display the test results. Other builds retain the
+ * status loop even though the calls to the debug font are gone. */
 void hdd_VerifyDispThreadMain(void)
 {
     int cnt = g_HddHeadCount;
@@ -1372,6 +1516,9 @@ void hdd_VerifyDispThreadMain(void)
         u32 *pkt;
         DmaChannel *ch;
         int i;
+#ifdef FFX_MSG_US
+        int x, y;
+#endif
 
         if (g_HddVerifyResults == 0) {
             return;
@@ -1382,6 +1529,44 @@ void hdd_VerifyDispThreadMain(void)
         FlushCache(0);
         sceDmaSend(ch, pkt);
         sceGsSyncPath(0, 0);
+#ifdef FFX_MSG_US
+        y = 40;
+        x = 0;
+        for (i = 0; i < cnt; i++) {
+            if (g_HddVerifyResults[i].complete != 0) {
+                TODapsSetPos(x + 16, y);
+                TODapsPrintf("ffx%d", i);
+                TODapsSetPos(x + 86, y);
+                if (g_HddVerifyResults[i].readError == 0 && g_HddVerifyResults[i].mismatch == 0) {
+                    TODapsPrintf("ok");
+                } else {
+                    int off = 0;
+
+                    TODapsPrintf("ng");
+                    if (g_HddVerifyResults[i].readError) {
+                        TODapsSetPos(x + 116, y);
+                        TODapsPrintf("r");
+                        off += 16;
+                    }
+                    if (g_HddVerifyResults[i].mismatch) {
+                        TODapsSetPos(x + 116 + off, y);
+                        TODapsPrintf("c");
+                        off += 16;
+                    }
+                    if (g_HddVerifyResults[i].sizeMismatch) {
+                        TODapsSetPos(x + 116 + off, y);
+                        TODapsPrintf("s");
+                    }
+                }
+                y += 16;
+                if (y >= 272) {
+                    x = 256;
+                    y = 40;
+                }
+            }
+        }
+#else
+        /* DEBT(FAKE): retain the status read after debug printing was removed. */
         i = 0;
         if (cnt > 0) {
             do {
@@ -1397,9 +1582,13 @@ void hdd_VerifyDispThreadMain(void)
             } while (++i < cnt);
             __asm__(""); /* DEBT(ORDER): keep the message check after the status loop */
         }
+#endif
         if (*g_HddVerifyMarks != 0) {
-            /* One round for each line of marks. What the original drew there is not in the program. */
             for (i = 0; i <= g_HddVerifyMarkLine; i++) {
+#ifdef FFX_MSG_US
+                TODapsSetPos(16, 400 + 16 * i - g_HddVerifyMarkLine * 16);
+                TODapsPrintf((char *)g_HddVerifyMarks + i * 42);
+#endif
             }
         }
         task_wait(1);
@@ -1420,7 +1609,7 @@ int hdd_ReadModuleFiles(void)
 
     hdd_mount_dev();
     n = g_HddHeadCount;
-    g_HddVerifyResults = user_malloc(n * sizeof(HddVerifyEnt), 10, g_HddCopySrcFileName, 0xAA2);
+    g_HddVerifyResults = user_malloc(n * sizeof(HddVerifyEnt), 10, g_HddCopySrcFileName, 0xAA2 + HDD_VERIFY_LINE);
     for (i = 0; i < n; i++) {
         g_HddVerifyResults[i].complete = 0;
         g_HddVerifyResults[i].failed = 0;
@@ -1429,10 +1618,10 @@ int hdd_ReadModuleFiles(void)
         g_HddVerifyResults[i].sizeMismatch = 0;
     }
     Sg_MemSetAlign(0x40);
-    buf_dvd = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0xAAD);
+    buf_dvd = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0xAAD + HDD_VERIFY_LINE);
     Sg_MemSetAlign(0x40);
-    buf_hdd = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0xAAF);
-    g_HddVerifyMarks = user_malloc(0x1000, 10, g_HddCopySrcFileName, 0xAB0);
+    buf_hdd = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0xAAF + HDD_VERIFY_LINE);
+    g_HddVerifyMarks = user_malloc(0x1000, 10, g_HddCopySrcFileName, 0xAB0 + HDD_VERIFY_LINE);
     *g_HddVerifyMarks = 0;
     g_HddVerifyMarkLine = 0;
     task_create_asm_thunk(hdd_VerifyDispThreadMain, 0, 0);

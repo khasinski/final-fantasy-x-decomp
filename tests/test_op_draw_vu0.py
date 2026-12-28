@@ -43,6 +43,7 @@ for name in MACROS:
         body += " OP_MD_FLUSH_ONE8_OT(spr);"
     CASES[name] = body
 CASES.update({
+    "DIRECT_STRIP": "OP_MD_LOAD_CLIP_BOUNDS(bounds); OP_MD_DRAW_DIRECT_STRIP(prim, count, spr, vtx, stripEnd);",
     "TRANSFORM_VERTS": "OP_MD_TRANSFORM_VERTS(omd, req, spr);",
     "TRANSFORM_VERTS_DUAL": "OP_MD_TRANSFORM_VERTS_DUAL(omd, req, spr);",
     "TRANSFORM_VERTS_S16_DUAL": "OP_MD_TRANSFORM_VERTS_S16_DUAL(omd, req, spr);",
@@ -74,7 +75,7 @@ for name in "SPRITE SPRITE_DUAL SPRITE_FOG QUAD QUAD_DUAL QUAD_FOG".split():
     CASES["SHAPE_" + name] = ("OP_VU0_LOAD_CLIP_BOUNDS(bounds); "
                               "OP_SHAPE_TRANSFORM_%s(shape, draw, verts, attrs, pkt, drawn);" % name)
 
-POINTERS = {"prim": PRIM, "vtx": VTX, "rows": ROWS, "clip": CLIP, "spr": SPR, "omd": OMD, "bounds": BOUNDS, "sizes": TEXSIZE,
+POINTERS = {"stripEnd": SYMS + 0x300, "prim": PRIM, "vtx": VTX, "rows": ROWS, "clip": CLIP, "spr": SPR, "omd": OMD, "bounds": BOUNDS, "sizes": TEXSIZE,
             "fogParam": FOG, "mat": MATS, "mat2": MATS + 0x40, "points": VIEW, "packed": MATS + 0x400, "out": MATS + 0x800,
             "table": TABLE, "pkt": PACKET, "vna": OMD + 0x410, "shape": OMD + 0x1000, "draw": OMD + 0x2000,
             "verts": OMD + 0x1020, "attrs": OMD + 0x1800, "savedRows": OMD + 0x3100}
@@ -135,6 +136,7 @@ static void convert(u8 *m, ModelRenderScratch *s, u8 *ee, int in)
 {
     OpMdDrawReq *r = &s->state.request;
     if (in) __builtin_memcpy(s, ee, 0x180);
+    DATA(*((u8 *)s + 0x1A0), 0x1A0, 0x38);
     PTR(s->orderingTable, 0x180); DATA(s->triangles, 0x1E0, 8); DATA(s->primitiveTag, 0x1F0, 16); DATA(s->clipMatrix, 0x200, 64);
     DATA(s->modelMatrix, 0x240, 64); DATA(s->clipTag, 0x280, 16); PTR(s->activeTag, 0x290); DATA(s->packetBytes, 0x2C0, 4);
     PTR(s->dmaStart, 0x2D0); PTR(s->primitiveStart, 0x2D4); PTR(s->bucket, 0x2D8); DATA(s->adTag, 0x2E0, 16);
@@ -374,6 +376,8 @@ class DrawMachine(Machine):
             self.store(addr(args[1]), reg(args[0])[:{"sq": 4, "sd": 2, "sw": 1}[op]])
         elif op in ("sh", "sb"):
             self.store_bytes(addr(args[1]), struct.pack("<I", reg(args[0])[0])[:1 + (op == "sh")])
+        elif op == "la":
+            set32(args[0], imm(args[1]))
         elif op == "lui":
             set32(args[0], imm(args[1]) << 16)
         elif op in ("addi", "addiu"):
@@ -624,7 +628,11 @@ def build(name, rng):
         uv = [rng.randint(0, 0xFFFFFFFF) for _ in range(n)] if not name.startswith("CLIP") else [rng.randint(0, 0x7FFF7FFF) & 0x7FFF7FFF for _ in range(n)]
         col = [rng.randint(0, 0xFFFFFFFF) for _ in range(n)]
         nrm = [rng.randrange(VERTICES) for _ in range(4)]
-        if flat:
+        if name == "DIRECT_STRIP":
+            # Restart the strip at boundaries that may cross a GIF packet.
+            vertex = rng.randrange(VERTICES)
+            rec = struct.pack("<IHH", col[0], vertex | (0x8000 if (p - PRIM) // 8 % 11 < 2 else 0), 0)
+        elif flat:
             rec = struct.pack("<4H3I4H", *ids, *uv, *nrm)
         else:
             rec = struct.pack("<%dI4H" % n, *col, *ids)
@@ -654,6 +662,10 @@ def build(name, rng):
     if name.startswith("CLIP"):
         nreg = 3 if tex else 2
     put(mem, ee + 0x1F0, "2Q", (nreg << 60) | 0x8001, rng.getrandbits(64))
+    if name == "DIRECT_STRIP":
+        put(mem, ee + 0x1D0, "Q", 0x2026000000000001)
+        put(mem, ee + 0x1F0, "2Q", 0x2026400000000001, 0x41)
+        put(mem, POINTERS["stripEnd"], "4Q", 0x70000001, 0, 0x8000, 0)
     put(mem, ee + 0x200, "32f", *clip, *screen)
     put(mem, ee + 0x280, "2Q", ((3 if tex else 2) << 60) | 0x8000, rng.getrandbits(64))
     put(mem, ee + 0x2E0, "4f", *[rng.uniform(0, 255) for _ in range(4)])
@@ -796,6 +808,8 @@ class OpDraw(unittest.TestCase):
             temp |= set(range(0x200, 0x2A0, 4))
         for a, b in ((0x1E0, 0x294), (0x2C0, 0x2DC), (0x2E0, 0x2F0), (0x334, 0x338), (0x344, 0x348), (0x350, 0x380)):
             self.compare(where + "scratch", mem[a:b], got[IMAGE + a:IMAGE + b], {o - a for o in temp | bad})
+        if name == "DIRECT_STRIP":
+            self.assertEqual(mem[0x1A0:0x1D8], got[IMAGE + 0x1A0:IMAGE + 0x1D8], where + "strip state")
         # what went to the GIF
         size = ctypes.c_int.in_dll(self.lib, "testLogSize").value
         log = ctypes.string_at(ctypes.addressof(ctypes.c_char.in_dll(self.lib, "testLog")), size)
@@ -809,7 +823,7 @@ class OpDraw(unittest.TestCase):
             self.compare(where + "GIF packet %d" % n, data, log[o + 16:o + 16 + head[3]], {u & ~3 for u in unknown})
             o += 16 + head[3]
         self.assertEqual(o, size, where + "extra GIF packet")
-        if name in MACROS:
+        if name in MACROS or name == "DIRECT_STRIP":
             self.assertEqual((env["prim"][0] - ORIGIN, env["count"][0]), (out[0], out[1]), where + "end of the records")
             return struct.unpack_from("<2i", mem, SPR + 0x1E0)[quad_index(name)]
         if name.startswith("SHAPE"):

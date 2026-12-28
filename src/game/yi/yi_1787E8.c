@@ -342,6 +342,7 @@ static inline void yi_set_gs_rgbaq(R2Qw *p, YiColor *c, u32 q)
 
 void yiAssert(int cont, char *file, char *fmt, ...)
 {
+  va_list ap;
   char buf[0x1000];
   SgSmode2 smode2;
   u8 pad[0x20];
@@ -357,7 +358,6 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   s32 dbuf;
   int x0;
   int y0;
-  va_list ap;
   int i;
   int cx;
   int cy;
@@ -370,6 +370,10 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   R2Qw *p;
   fg = g_YiAssertTextColor;
   frame = g_YiAssertFrameColor;
+#if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_JP_INTL) && !defined(FFX_TARGET_USA) && \
+    !defined(FFX_TARGET_OCT26) && !defined(FFX_TARGET_SEP28) && !defined(FFX_TARGET_OPM) && \
+    !defined(FFX_TARGET_EUDEMO) && !defined(FFX_TARGET_EUBETA)
+  /* PAL and Korean International print once and wait 120 fields before the first break. */
   printf(g_YiAssertBannerStr);
   printf(g_YiAssertFileFmt, file);
   printf(g_YiAssertMsgBeginStr);
@@ -381,6 +385,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   {
     sceGsSyncV(0);
   }
+#endif
 
   BREAK();
   g_YiGsPrintDbuff = Sg_GetDBuffDC(&dbuf);

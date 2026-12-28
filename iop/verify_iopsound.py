@@ -514,19 +514,15 @@ def cmd_disasm(query: str) -> int:
     return 0
 
 
-def _compile_and_link_unit(
+def _compile_object(
     unit: dict,
     out_dir: Path,
-    sym_table: dict[str, int],
     rodata_range: tuple[int, int] = (0, 0),
-) -> tuple[bytes, bytes | None]:
+) -> Path:
     src = Path(unit["src"])
     stem = src.stem
     asm_s = out_dir / f"{stem}.s"
     obj = out_dir / f"{stem}.o"
-    ld_path = out_dir / f"{stem}.ld"
-    elf = out_dir / f"{stem}.elf"
-    text_bin = out_dir / f"{stem}.text.bin"
 
     cflags = list(unit.get("cflags", ["-O2"]))
     if "-G0" not in cflags:
@@ -584,6 +580,21 @@ def _compile_and_link_unit(
         ["mipsel-linux-gnu-objcopy", "--set-section-alignment", ".text=4", str(obj), str(obj)],
         check=True,
     )
+
+    return obj
+
+
+def _compile_and_link_unit(
+    unit: dict,
+    out_dir: Path,
+    sym_table: dict[str, int],
+    rodata_range: tuple[int, int] = (0, 0),
+) -> tuple[bytes, bytes | None]:
+    obj = _compile_object(unit, out_dir, rodata_range)
+    stem = obj.stem
+    ld_path = out_dir / f"{stem}.ld"
+    elf = out_dir / f"{stem}.elf"
+    text_bin = out_dir / f"{stem}.text.bin"
 
     # Resolve undefined symbols
     nm_out = subprocess.run(
@@ -669,11 +680,11 @@ def _print_side_by_side_diff(
     print(f"\nTotal mismatched words: {mismatches} (expected {len(expected)} B, actual {len(actual)} B)")
 
 
-def _assemble_imports(out_dir: Path) -> bytes:
+def _assemble_imports(out_dir: Path, version: int = 0x214) -> bytes:
     asm_s = out_dir / "imports.s"
     obj = out_dir / "imports.o"
     raw = out_dir / "imports.bin"
-    subprocess.run(["cpp", "-P", IOP_DIR / "imports.S", "-o", asm_s], check=True)
+    subprocess.run(["cpp", "-P", f"-DIOP_SOUND_VERSION={version}", IOP_DIR / "imports.S", "-o", asm_s], check=True)
     subprocess.run([IOP_AS, "-EL", "-mcpu=r3000", "-G0", asm_s, "-o", obj], check=True)
     subprocess.run(["mipsel-linux-gnu-objcopy", "-j", ".text", "-O", "binary", obj, raw], check=True)
     return raw.read_bytes()
@@ -747,6 +758,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     ap.add_argument("--unit", action="append", default=[], help="Verify only units matching this name/stem (repeatable)")
     ap.add_argument("--diff", metavar="UNIT", help="Compile a unit and print side-by-side disassembly diff")
     ap.add_argument("--write-progress", action="store_true", help="Write docs/iopsound-progress.json")
+    ap.add_argument("--reference", type=Path, help="Verify against this IRX without updating PAL progress")
     return ap.parse_args(argv)
 
 
@@ -754,6 +766,8 @@ def main(argv: list[str] | None = None) -> int:
     os.chdir(ROOT)
     argv = sys.argv[1:] if argv is None else argv
     args = parse_args(argv)
+    if args.reference and (args.scan or args.disasm or args.write_progress):
+        raise SystemExit("--reference is for verification only")
 
     if args.scan:
         return cmd_scan()
@@ -778,7 +792,16 @@ def main(argv: list[str] | None = None) -> int:
         ]
         return subprocess.run(cmd).returncode
 
-    irx = IrxImage()
+    irx = IrxImage(args.reference or IRX_PATH)
+    if args.reference and irx.iopmod.get("version") != 0x214:
+        if args.unit or args.units_file or args.diff:
+            raise SystemExit("Partial IOP driver layouts require verification of all registered units")
+        # Also support invocation as a script from the release target tool.
+        if not __package__:
+            sys.path.append(str(ROOT))
+        from iop.port_sound import run
+        run(irx, units)
+        return 0
     rodata_range = (irx.rodata_vma, irx.rodata_vma + len(irx.rodata))
     funcs = load_funcs_tsv()
     sym_table = {f["name"]: f["addr"] for f in funcs}
@@ -869,7 +892,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         rebuilt_text_bytes = len(rebuilt_text)
         print(f"MATCH: complete IOPSOUND.IRX .text ({rebuilt_text_bytes:,} B, including {len(imports)} B SDK import tables).")
-    if full_build or args.write_progress:
+    if not args.reference and (full_build or args.write_progress):
         _write_progress(irx, funcs, matched_units, rebuilt_text_bytes)
     return 0
 

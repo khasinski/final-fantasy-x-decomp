@@ -132,7 +132,11 @@ void *MsGetReelEntry(u32 i);
 
 /* c_1BF2B8, c_1CB4E0 */
 u16 *MsSaveItemTypeBuffer(int *n);
+#ifdef FFX_BTL_LEGACY
+int MsGetCursorTarget(int id, int kind, BattleActionData *t, int arg);
+#else
 int MsGetCursorTarget(int id, int kind, BattleActionData *t, int k, int arg);
+#endif
 int MsGetRandomGroupTarget(int r);
 
 

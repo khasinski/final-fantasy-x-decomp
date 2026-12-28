@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rewrite splat asm into the dialect of the period ee-as (numeric GPR names).
 
-usage: eeasm.py <in_dir> <out_dir> [--prune]
+usage: eeasm.py <in_dir> <out_dir> [--prune] [--handwritten-only]
 """
 import os, re, sys
 
@@ -41,6 +41,9 @@ if "--prune" in sys.argv and os.path.isdir(dst):
 for root, _, files in os.walk(src):
     for f in files:
         if not f.endswith(".s"):
+            continue
+        # splat classifies INCLUDE_HASM as matching C.
+        if "--handwritten-only" in sys.argv and f[:-2] not in HANDWRITTEN:
             continue
         p = os.path.join(root, f)
         rel = os.path.relpath(p, src)

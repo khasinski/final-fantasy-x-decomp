@@ -1,5 +1,10 @@
 #include "iopsound.h"
 
+#if IOP_SOUND_VERSION <= 0x212
+extern char sepStartFormat[];
+extern char sepEndFormat[];
+#endif
+
 extern s32 D_05A124;
 extern s32 D_018FCC;
 extern s32 *D_018FB4;
@@ -25,6 +30,9 @@ void func_0149F4(void) {
         imp_thsemap_8(D_05A124);
         func_00F038(13);
         func_00F120(17);
+#if IOP_SOUND_VERSION <= 0x212
+        imp_sysmem_14(sepStartFormat, D_0165F0, D_018FCC);
+#endif
         rem = D_018FCC;
         p = D_018FB4;
         while (rem > 0) {
@@ -52,6 +60,9 @@ void func_0149F4(void) {
             }
             p = (s32 *)((u8 *)p + sz);
         }
+#if IOP_SOUND_VERSION <= 0x212
+        imp_sysmem_14(sepEndFormat, D_0165F0);
+#endif
         if (D_018FD0 != 0) {
             D_01870C = 2;
             imp_thsemap_6(D_019320);

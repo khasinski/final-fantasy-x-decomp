@@ -8,17 +8,26 @@ typedef struct {
 extern S_019300 D_019300;
 extern s32 D_122400[];
 
+#if IOP_SOUND_VERSION == 0x136
+extern s32 func_00E9A0(void);
+#else
 extern s32 func_00E9A0(s32);
+#endif
 extern s32 func_00EE2C(void);
 extern s32 func_00EECC(s32);
 extern s32 func_00EF44(s32, s32);
 
 s32 func_0126B4(s32 *arg) {
+#if IOP_SOUND_VERSION == 0x136
+    func_00E9A0();
+    D_122400[0] = 0;
+#else
     func_00E9A0(arg[0]);
     if (arg[0] == 0) {
         D_122400[0] = 0;
         D_019300.a = D_019300.b = 0;
     }
+#endif
     return 0;
 }
 

@@ -3,6 +3,7 @@
  * disc sector. It installs itself in the function table of libmscd.c, loads the file index and file name tables for
  * the language, and turns a file number into a name. Its read loop serves the read queue: first from files installed
  * on the hard disk, then through the CD and HDD reader or from the named file. */
+#include "ffx/source_lines.h"
 #include "common.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
@@ -40,7 +41,7 @@ s32 set_read_chgname(char *arg0, char *arg1) {
         }
     }
     if (i == 16) {
-        movie_err(g_ReadChgNameAssertTblNotFull, g_ReadDebugSrcFileName, 0x50);
+        movie_err(g_ReadChgNameAssertTblNotFull, g_ReadDebugSrcFileName, 0x50 + READ_DEBUG_LINE);
     }
     g_ReadChgNamePatterns[i] = arg0;
     g_ReadChgNameReplacements[i] = arg1;
@@ -176,7 +177,7 @@ int pc_module_file_sector_rel(int a)
 void HddRead_Check(int fd, const char *name)
 {
     if (fd < 0) {
-        movie_err(g_ReadDebugAssertFdValid, g_ReadDebugSrcFileName, 0x14D);
+        movie_err(g_ReadDebugAssertFdValid, g_ReadDebugSrcFileName, 0x14D + READ_DEBUG_LINE);
     }
 }
 
@@ -189,7 +190,7 @@ void *pc_ReadWholeFile(const char *name, s32 *size_out) {
     HddRead_Check(fd, name);
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
-    buf = user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x165);
+    buf = user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x165 + READ_DEBUG_LINE);
     FlushCache(0);
     sceRead(fd, buf, size);
     sceClose(fd);
@@ -209,9 +210,9 @@ void *pc_ReadWholeFileDebugMem(const char *name, s32 *size_out) {
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
     if (FFXIsPC() == 1 && ffx_debugmode == 0) {
-        buf = user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x188);
+        buf = user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x188 + READ_DEBUG_LINE);
     } else {
-        buf = user_mallocD((size + 3) / 4 * 4, 0xA, (u8 *)g_ReadDebugSrcFileName, 0x18A);
+        buf = user_mallocD((size + 3) / 4 * 4, 0xA, (u8 *)g_ReadDebugSrcFileName, 0x18A + READ_DEBUG_LINE);
     }
     FlushCache(0);
     sceRead(fd, buf, size);
@@ -408,25 +409,31 @@ void PcFileTblSet(const char *name)
 
 void pc_fat_index_filename_set(void)
 {
+#ifndef FFX_TARGET_JP
     u8 language[3]; /* two-letter code and the terminating NUL */
     MsSetCountryName(language);
+#endif
     if (g_HddMode == 0)
     {
+#ifndef FFX_TARGET_JP
         g_BtlFatIndexFileName[BATTLE_LANG_OFFSET] = language[0];
         g_BtlFatIndexFileName[BATTLE_LANG_OFFSET + 1] = language[1];
         g_BtlGroupOffsetsFileName[BATTLE_LANG_OFFSET] = language[0];
         g_BtlGroupOffsetsFileName[BATTLE_LANG_OFFSET + 1] = language[1];
         g_BtlFileNamesFileName[BATTLE_LANG_OFFSET] = language[0];
         g_BtlFileNamesFileName[BATTLE_LANG_OFFSET + 1] = language[1];
+#endif
         g_CdSys.fat = pc_ReadWholeFile(g_BtlFatIndexFileName, 0);
         g_CdSys.groupOffsets = pc_ReadWholeFile(g_BtlGroupOffsetsFileName, 0);
         g_CdSys.fileNames = pc_ReadWholeFileDebugMem(g_BtlFileNamesFileName, 0);
         return;
     }
+#ifndef FFX_TARGET_JP
     g_CdIdxFatFileName[CDIDX_LANG_OFFSET] = language[0];
     g_CdIdxFatFileName[CDIDX_LANG_OFFSET + 1] = language[1];
     g_CdIdxGroupOffsetsFileName[CDIDX_LANG_OFFSET] = language[0];
     g_CdIdxGroupOffsetsFileName[CDIDX_LANG_OFFSET + 1] = language[1];
+#endif
     g_CdSys.fat = pc_ReadWholeFile(g_CdIdxFatFileName, 0);
     g_CdSys.groupOffsets = pc_ReadWholeFile(g_CdIdxGroupOffsetsFileName, 0);
     g_CdSys.fileNames = 0;
@@ -434,6 +441,7 @@ void pc_fat_index_filename_set(void)
 
 u8 *pc_module_sizetbl_set(void)
 {
+#ifndef FFX_TARGET_JP
     u8 buf[2];
 
     MsSetCountryName(buf);
@@ -442,11 +450,13 @@ u8 *pc_module_sizetbl_set(void)
         g_CdIdxSizeTblFileName[CDIDX_LANG_OFFSET] = first;
     }
     g_CdIdxSizeTblFileName[CDIDX_LANG_OFFSET + 1] = buf[1];
+#endif
     return pc_ReadWholeFile(g_CdIdxSizeTblFileName, 0);
 }
 
 s32 *pc_sizetbl_set(void)
 {
+#ifndef FFX_TARGET_JP
     u8 buf[2];
 
     MsSetCountryName(buf);
@@ -455,6 +465,7 @@ s32 *pc_sizetbl_set(void)
         g_CdIdxModuleSizeFileName[CDIDX_LANG_OFFSET] = first;
     }
     g_CdIdxModuleSizeFileName[CDIDX_LANG_OFFSET + 1] = buf[1];
+#endif
     return pc_ReadWholeFile(g_CdIdxModuleSizeFileName, 0);
 }
 

@@ -810,7 +810,9 @@ typedef struct AtelMessageWindow {
     /* 0x22 */ u8 initialDigit;
     /* 0x23 */ u8 cancelDigit;
     /* 0x24 */ int initialValue;
+#ifndef FFX_ATEL_SHORT_WINDOW
     /* 0x28 */ int extraTypeFlags;
+#endif
 } AtelMessageWindow;
 
 typedef struct CamInfo {
@@ -941,8 +943,10 @@ typedef struct EvGameState {
     union AtelSaveVars *saveVars;
     char *externalVars;
     AtelTextEntry *messages;
+#ifndef FFX_TARGET_JP
     AtelTextEntry *alternateMessages;
     u8 pad3C[8];
+#endif
     AtelRumbleBank *rumbleBank;
     ScrBlobQ *script;
     AtelCtrlHook onEvent;

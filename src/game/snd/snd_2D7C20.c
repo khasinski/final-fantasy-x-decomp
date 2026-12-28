@@ -8,6 +8,19 @@
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
 
+#include "ffx/snd_trace.h"
+
+#ifdef FFX_TARGET_SEP28
+extern char g_SndStandbyWaveMsg[], g_SndBlockAlignMsg[], g_SndWaveAlignMsg[];
+extern char g_SndWaveRegMsg[], g_SndWaveTooLargeFmt[], g_SndBlockRegFmt[], g_SndWaveRegFmt[];
+extern char g_SndBlockWaitMsg[], g_SndWaveWaitMsg[], g_SndDataStartMsg[], g_SndDataDoneMsg[], g_SndDataSyncMsg[];
+extern char g_SndSortExecMsg[], g_SndSortDoneMsg[], g_SndWaveStartFmt[], g_SndWaveDoneFmt[];
+extern char g_SndSortCommonMsg[], g_SndSetWaveMsg[], g_SndSortSetDoneMsg[];
+extern char g_SndClearFootMsg[], g_SndClearStatusMsg[], g_SndMusicStandbyFmt[], g_SndMusicAlignMsg[];
+extern char g_SndBattleMusicSizeFmt[], g_SndMusicNoFmt[], g_SndMusicReadClearFmt[], g_SndMusicClearDoneMsg[];
+extern char g_SndMusicWaitMsg[], g_SndMusicExecMsg[], g_SndMusicDataReadFmt[], g_SndMusicReadDoneMsg[];
+#endif
+
 void SndSepClearAll(void)
 {
     SqsSeSeparateClear(-1);
@@ -75,6 +88,7 @@ void SndSepTransSepOnly(void *a, int b)
 void SndStandbySepWave(void)
 {
     g_SndStandbyBusy = 1;
+    SND_TRACE(g_SndStandbyWaveMsg);
     SqsWaveQueueLoad();
 }
 
@@ -82,19 +96,39 @@ void SndStandbyBattleWaveBlock(SqsBankHdr *bank, int size)
 {
     g_SndStandbyBusy = 1;
     g_SndDataSendingFlag = 1;
+#ifdef FFX_TARGET_SEP28
+    if ((uptr)bank & 15) {
+        printf(g_SndBlockAlignMsg);
+    }
+    if (size > 0x2FFFF) {
+        printf(g_SndWaveRegMsg);
+        printf(g_SndWaveTooLargeFmt, size, 0x30000);
+        return;
+    }
+#else
     if (size <= 0x2FFFF)
+#endif
     {
-        if ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0)
-        {
-            do
-            {
-                TkSndUpdateMain();
-                TkSyncV(0);
-            } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
+#ifdef FFX_TARGET_SEP28
+        int warned = 0;
+        printf(g_SndBlockRegFmt, bank, size);
+#endif
+        while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0) {
+#ifdef FFX_TARGET_SEP28
+            if (!warned) {
+                warned = 1;
+                printf(g_SndBlockWaitMsg);
+            }
+#endif
+            TkSndUpdateMain();
+            TkSyncV(0);
         }
+        SND_TRACE(g_SndDataStartMsg);
         SqsBattleWaveDataSend(bank, size);
         SndSqsIopFrame();
+        SND_TRACE(g_SndDataDoneMsg);
         SndSyncWaveTrans(1);
+        SND_TRACE(g_SndDataSyncMsg);
     }
 }
 
@@ -102,22 +136,46 @@ void SndStandbyBattleWave(SqsBankHdr *bank, int size)
 {
     u32 pending;
 
+#ifdef FFX_TARGET_SEP28
+    g_SndStandbyBusy = 1;
+    g_SndDataSendingFlag = 1;
+#else
     g_SndDataSendingFlag = g_SndStandbyBusy = 1;
+#endif
+#ifdef FFX_TARGET_SEP28
+    if ((uptr)bank & 15) {
+        printf(g_SndWaveAlignMsg);
+    }
+    if (size > 0x2FFFF) {
+        printf(g_SndWaveRegMsg);
+        printf(g_SndWaveTooLargeFmt, size, 0x30000);
+        return;
+    }
+#else
     if (size <= 0x2FFFF)
+#endif
     {
-        if ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0)
-        {
-            do
-            {
-                TkSndUpdateMain();
-                TkSyncV(0);
-            } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
+#ifdef FFX_TARGET_SEP28
+        int warned = 0;
+        printf(g_SndWaveRegFmt, bank, size);
+#endif
+        while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0) {
+#ifdef FFX_TARGET_SEP28
+            if (!warned) {
+                warned = 1;
+                printf(g_SndWaveWaitMsg);
+            }
+#endif
+            TkSndUpdateMain();
+            TkSyncV(0);
         }
+        SND_TRACE(g_SndDataStartMsg);
         SqsBattleWaveDataSend(bank, size);
         SndSqsIopFrame();
         pending = g_SndStandbyState.pend | 1;
         g_SndStandbyState.pend = pending;
         g_SndStandbyBusy |= pending;
+        SND_TRACE(g_SndDataDoneMsg);
     }
 }
 
@@ -126,7 +184,9 @@ void SndSortCommonWave(void *p)
     if (p == 0) {
         p = g_SndDefaultCommonWaveList;
     }
+    SND_TRACE(g_SndSortExecMsg);
     SqsWaveSlotFreeAll(p);
+    SND_TRACE(g_SndSortDoneMsg);
 }
 
 void SndSetWaveData(void *arg0)
@@ -141,15 +201,20 @@ void SndSetWaveData(void *arg0)
     p = arg0;
     for (i = 0; i < 16; i++, p++) {
         if (*p != -1) {
+            SND_TRACE(g_SndWaveStartFmt, i);
             SqsWaveSlotLoad(i, *p);
+            SND_TRACE(g_SndWaveDoneFmt, i);
         }
     }
 }
 
 void SndSortCommonWaveWithSet(void *p)
 {
+    SND_TRACE(g_SndSortCommonMsg);
     SndSortCommonWave(p);
+    SND_TRACE(g_SndSetWaveMsg);
     SndSetWaveData(p);
+    SND_TRACE(g_SndSortSetDoneMsg);
 }
 
 int SndGetSepNumber(SepHeader *sep)
@@ -173,7 +238,9 @@ int SndGetWaveSize(SqsBankHdr *bank)
 
 void SndInitWork(void)
 {
+    SND_TRACE(g_SndClearFootMsg);
     SndInitFootSepWork();
+    SND_TRACE(g_SndClearStatusMsg);
     g_SndStandbyBusy = 0;
     g_SndStreamBusyFlags = 0;
     g_SndStandbyVoiceFlag = 0;
@@ -192,7 +259,14 @@ void SndInitWork(void)
 
 void SndMusicStandby(SqsMusicHeader *music, int size)
 {
+#ifdef FFX_TARGET_SEP28
+    printf(g_SndMusicStandbyFmt, music, size);
+    if ((uptr)music & 15) {
+        printf(g_SndMusicAlignMsg);
+    }
+#endif
     g_SndBattleMusicDataSize = SqsMusicDataSend(music);
+    SND_TRACE(g_SndBattleMusicSizeFmt, g_SndBattleMusicDataSize, g_SndBattleMusicDataSize);
 }
 
 int SndGetBattleMusicDataSize(void)
@@ -206,16 +280,35 @@ void SndMusicRead(u32 id)
 
     if (id < 0x100U)
     {
+#ifdef FFX_TARGET_SEP28
+        int warned = 0;
+        printf(g_SndMusicNoFmt, id);
+        printf(g_SndMusicReadClearFmt, id);
+#endif
         SndCancelMusicClear(id);
+        SND_TRACE(g_SndMusicClearDoneMsg);
         if ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0)
         {
             do
             {
+#ifdef FFX_TARGET_SEP28
+                if (!warned) {
+                    warned = 1;
+                    printf(g_SndMusicWaitMsg);
+                }
+#endif
                 TkSndUpdateMain();
                 TkSyncV(0);
+                SND_TRACE(g_SndMusicExecMsg);
             } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
         }
+        SND_TRACE(g_SndMusicDataReadFmt, id);
         SqsMusicDataRead(id);
+        SND_TRACE(g_SndMusicReadDoneMsg);
+#ifdef FFX_TARGET_SEP28
+        /* DEBT(ORDER): keep the address of the completion message in s7. */
+        EE_ONLY(__asm__ volatile("");)
+#endif
         pending = g_SndStandbyState.pend | 1;
         g_SndStandbyState.pend = pending;
         g_SndStandbyBusy |= pending;

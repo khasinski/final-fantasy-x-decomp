@@ -790,6 +790,11 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             if ((part->flags & 8) && g_ChrPacketSpecular != 0) {
                 mode |= 2;
             }
+#ifdef FFX_TARGET_OPM
+            if (g_ChrPacketFSpecular != 0) {
+                mode |= 2;
+            }
+#endif
             if (g_ChrPacketShadow != 0) {
                 mode |= 4;
             }

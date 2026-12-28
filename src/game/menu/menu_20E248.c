@@ -101,7 +101,11 @@ u8 *TOFontGlyphSprite(u8 *text, TOGlyphInfo *out)
     u = g_TOFontGlyphTable[glyph][0];
     out->u0 = u;
     v = g_TOFontGlyphTable[glyph][1];
+#ifdef FFX_MSG_EARLY
+    out->u1 = out->u0 + out->width;
+#else
     out->u1 = u + width;
+#endif
     out->v0 = v;
     out->v1 = v + 8;
     out->marks = g_TOFontGlyphTable[glyph][2];

@@ -4,6 +4,7 @@
  * Before them comes the debug mode for effects: it loads test files and lets the pad restart, pause and move effects
  * and steer a camera. Between the two are a few helpers called by the battle code and the effect overlays. */
 #include "common.h"
+#include "ffx/op_debug.h"
 #include "ffx/gs_regs.h"
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
@@ -560,7 +561,7 @@ int op_et_cue_busy_check(int cue) {
 }
 
 void op_et_prayeff_send_read_through(int key) {
-    DebugPrintf(g_OpEtPrayEffSendReadThroughMsg);
+    OpDebugPrintf(g_OpEtPrayEffSendReadThroughMsg);
     op_et_eff_send_signal(key, 0x1000);
 }
 
@@ -695,8 +696,12 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
     case 0x7000:
     case 0x8000: {
         int status = opus_get_chr_status_index(owu_chr_hd[sub->characterId], 0, 0);
+#ifdef FFX_TARGET_JP
+        value = owu_chr_status[status].key;
+#else
         OpCharacterStatus *record = &owu_chr_status[status];
         value = record->key;
+#endif
         target = (s16)pc[1];
         if (th->flags & 0x1000) {
             if (value != target) {
@@ -932,6 +937,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
             pc = opusJumpAt(pc, 1);
         }
         break;
+#ifndef FFX_OP_PRE_US
     case 0x6000:
         opu_code_name_print(th, pc);
         status = opus_get_chr_status_index(owu_chr_hd[sub->characterId], 0, 0);
@@ -942,6 +948,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
             pc += 2;
         }
         break;
+#endif
     }
 done:
     return pc;
@@ -1071,7 +1078,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
             character = (u8)pc[1];
             sub->characterId = character;
         } else {
-            DebugPrintf(g_OpuEnLockFieldErrMsg);
+            OpDebugPrintf(g_OpuEnLockFieldErrMsg);
         }
         pc += 2;
         break;
@@ -1101,7 +1108,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
             record = &owu_chr_status[status];
             sub->characterId = record->characterIndex;
         } else {
-            DebugPrintf(g_OpuEnLockNoChrNoFmt, number);
+            OpDebugPrintf(g_OpuEnLockNoChrNoFmt, number);
         }
         pc += 2;
         break;
@@ -1131,7 +1138,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
                 record = &owu_chr_status[status];
                 sub->characterId = record->characterIndex;
             } else {
-                DebugPrintf(g_OpuEnLockNoWeaponHandleMsg);
+                OpDebugPrintf(g_OpuEnLockNoWeaponHandleMsg);
             }
             pc += 2;
         }
@@ -1345,16 +1352,26 @@ u16 *opu_camera(ScriptThread *th, u16 *pc)
     case 10:
         g_OpCameraLimit = 0;
         break;
+#ifndef FFX_TARGET_JP
     case 11:
         MsBattleSpecialCameraPause(0);
         MsEffectCameraEnd(0);
         th->pool.camera = 0;
         break;
+#endif
+#if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_SEP28) && !defined(FFX_TARGET_OCT26) && \
+    !defined(FFX_TARGET_OPM) && !defined(FFX_TARGET_EUDEMO) && !defined(FFX_TARGET_EUBETA)
     case 12:
         if (camera != 0 && MsCameraIsCurrentID(camera) != 0) {
+#ifdef FFX_TARGET_USA
+            /* The US release adds the instruction length after applying the displacement. */
+            pc = opusJumpAt(pc, 1);
+#else
             return opusJumpAt(pc, 1);
+#endif
         }
         break;
+#endif
     }
     return pc + 2;
 }
@@ -1466,10 +1483,10 @@ u16 *opu_damage(ScriptThread *th, u16 *pc)
     effect = &owu_eff_status[sub->effectIndex];
     if (th->flags & 0x800) {
         mode = 2;
-        DebugPrintf(g_OpuDamageSetMotionCancelFmt, effect->key, sub->characterId);
+        OpDebugPrintf(g_OpuDamageSetMotionCancelFmt, effect->key, sub->characterId);
     } else {
         mode = 0;
-        DebugPrintf(g_OpuDamageSetFmt, effect->key, sub->characterId);
+        OpDebugPrintf(g_OpuDamageSetFmt, effect->key, sub->characterId);
     }
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
@@ -1480,10 +1497,12 @@ u16 *opu_damage(ScriptThread *th, u16 *pc)
         MsSetDamage(effect->key, sub->characterId, mode);
         pc++;
         break;
+#ifndef FFX_OP_EARLY
     case 0x2000:
         MsMergeDamage(effect->key, sub->characterId);
         pc++;
         break;
+#endif
     }
     return pc;
 }

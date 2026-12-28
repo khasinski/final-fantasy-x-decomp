@@ -4,6 +4,20 @@
  * builds the VU1 packets of its models with color, specular, light and shadow settings. The simple round shadow is a
  * dark circle at ground height; the other shadow is the model projected flat. */
 #include "common.h"
+#include "ch_func_check.h"
+#ifdef FFX_TARGET_OPM
+extern char g_ChDrawIndexExpr[], g_ChDrawAlphaError[];
+extern char g_ChCalcPoolFmt[], g_ChCalcPoolWarning[], g_ChCalcPoolDetailFmt[], g_ChCalcPoolTitle[];
+extern char g_ChDrawEntitiesExpr[], g_ChDrawModelDataExpr[], g_ChDrawSlotsExpr[], g_ChDrawHeaderExpr[];
+extern char g_ChDrawIndexFmt[], g_ChDrawIndexError[], g_ChDrawShadeRExpr[], g_ChDrawShadeGExpr[], g_ChDrawShadeBExpr[];
+extern char g_ChDrawShadowLowExpr[], g_ChDrawShadowHighExpr[], g_ChDrawShadowError[], g_ChDrawVif1HandlerFmt[];
+void DebugPrintfEuc(char *fmt, ...);
+void Sg_DbBoxX(s32 left, s32 top, s32 right, s32 bottom);
+int AddDmacHandler(int channel, int (*handler)(void), int next);
+int Ch_Vif1ChainEndHandler(void);
+int EnableDmac(int channel);
+int EnableIntc(int cause);
+#endif
 #include "ffx/dma_channel.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -21,11 +35,43 @@ void Ch_Check(const char *file, s32 line)
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && p->hdr->modelCount == 0) {
             sprintf(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->name, file, line);
+#ifdef FFX_TARGET_OPM
+            CH_ASSERT(g_ChCalc, p->hdr->modelCount, g_ChCalcModelsExpr, 1801, g_SgStringWorkBuf);
+#endif
         }
     }
 }
 
-int func_0010AE48(void) {
+int func_0010AE48(void)
+{
+#ifdef FFX_TARGET_OPM
+    Chr *p;
+    int players = 0;
+    int freeSlots = 0;
+    int gap;
+
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
+        if (!p->active) {
+            freeSlots++;
+        } else {
+            if (p->id <= 9) {
+                players++;
+            }
+            if (p->bindTarget && p->bindTarget->id <= 9) {
+                players++;
+            }
+        }
+    }
+    gap = freeSlots - 21;
+    freeSlots = gap + players;
+    freeSlots -= 7;
+    DebugPrintf(g_ChCalcPoolFmt, g_ChrPoolCount, players, freeSlots);
+    if (freeSlots < 0) {
+        DebugPrintfEuc(g_ChCalcPoolWarning);
+        sprintf(g_SgStringWorkBuf, g_ChCalcPoolDetailFmt, g_ChrPoolCount, players, freeSlots);
+        yiAssert(1, g_ChCalcPoolTitle, g_SgStringWorkBuf);
+    }
+#endif
     NO_RESULT;
 }
 
@@ -75,6 +121,7 @@ void Ch_InitCircleTable(void)
 
 void Ch_ShadowSetHeight(Chr *chr, float v)
 {
+    CH_CHECK(g_ChDraw, chr, 98);
     chr->shadowHeight = v;
 }
 
@@ -281,7 +328,11 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m)
     if (max_x <= 0x918F && min_x >= 0x6E71 && max_y <= 0x8E3F && min_y >= 0x71C1) {
         vis = 1;
     }
+#ifdef FFX_TARGET_OPM
+    ((struct { unsigned long padding:28, visible:1; } *)&chr->flags)->visible = vis;
+#else
     chr->flags.raw = (chr->flags.raw & 0xFFFFFFFFEFFFFFFFULL) | (vis << 28);
+#endif
 
     if (max_x < 0x6E70) {
         return 6;
@@ -295,7 +346,20 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m)
     if (min_y > 0x8E40) {
         return 3;
     }
-    return (min_z > 0x8000000U) ? 2 : 0;
+    if (min_z > 0x8000000U) {
+        return 2;
+    }
+#ifdef FFX_TARGET_OPM
+    if (g_ChrDrawIcon) {
+        if ((s32)(chr->flags.raw >> 28) & 1) {
+            Sg_DbColor(255, 0, 255);
+        } else {
+            Sg_DbColor(255, 0, 0);
+        }
+        Sg_DbBoxX(min_x, min_y, max_x, max_y);
+    }
+#endif
+    return 0;
 }
 
 s32 Ch_CalcScreenBounds(Chr *chr, void *m);
@@ -372,8 +436,21 @@ void Ch_ModelGetMatrix(Chr *chr, s32 i, void *dst)
 
 void *Ch_ModelGetBaseMatrix(Chr *chr, s32 i, void *dst)
 {
-    ChrSlotData *d = chr->ents[i].data;
-    u8 *p = chr->slots[d->boneIndex].baseMatrix;
+    ChrSlotData *d;
+    u8 *p;
+
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_ChDraw, chr->ents, g_ChDrawEntitiesExpr, 372, 0);
+    CH_ASSERT(g_ChDraw, chr->ents[i].data, g_ChDrawModelDataExpr, 373, 0);
+    CH_ASSERT(g_ChDraw, chr->slots, g_ChDrawSlotsExpr, 374, 0);
+    CH_ASSERT(g_ChDraw, chr->hdr, g_ChDrawHeaderExpr, 375, 0);
+    if (i >= chr->hdr->modelCount) {
+        DebugPrintf(g_ChDrawIndexFmt, chr->name, i, chr->hdr->modelCount);
+        CH_ASSERT(g_ChDraw, i < chr->hdr->modelCount, g_ChDrawIndexExpr, 381, g_ChDrawIndexError);
+    }
+#endif
+    d = chr->ents[i].data;
+    p = chr->slots[d->boneIndex].baseMatrix;
 
     if (dst) {
         sceVu0CopyMatrix(dst, p);
@@ -439,6 +516,7 @@ ChrDmaTag *Ch_EffectPacketAddRefTag(Chr *unused, ChrDmaTag *p)
 
 void Ch_TextureAnimSetEnable(Chr *chr, s32 v)
 {
+    CH_CHECK(g_ChDraw, chr, 459);
     FLAGS_SET(chr, 40, v);
 }
 
@@ -763,6 +841,11 @@ void Ch_DrawGetShadowDir(s32 *a, s32 *b)
 
 void Ch_SetShadowDirH(Chr *chr, s32 v)
 {
+#ifdef FFX_TARGET_OPM
+    /* Both checks are present in the magazine demo, even though no angle satisfies both. */
+    CH_ASSERT(g_ChDraw, v < 0, g_ChDrawShadowLowExpr, 751, g_ChDrawShadowError);
+    CH_ASSERT(g_ChDraw, v > 90, g_ChDrawShadowHighExpr, 752, g_ChDrawShadowError);
+#endif
     chr->shadowDirH = v;
 }
 
@@ -775,6 +858,11 @@ void Ch_DrawCalcShade(Chr *chr, float *x, float *y, float *z)
 {
     float s;
 
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_ChDraw, x, g_ChDrawShadeRExpr, 763, 0);
+    CH_ASSERT(g_ChDraw, y, g_ChDrawShadeGExpr, 764, 0);
+    CH_ASSERT(g_ChDraw, z, g_ChDrawShadeBExpr, 765, 0);
+#endif
     if (EnableClothSystem) {
         s = chr->tweens[CHR_TWEEN_SHADE_SCALE].cur * chr->tweens[CHR_TWEEN_LINKED_SCALE].cur;
     } else {
@@ -787,9 +875,13 @@ void Ch_DrawCalcShade(Chr *chr, float *x, float *y, float *z)
 
 float Ch_DrawGetModelAlpha(Chr *chr, s32 i)
 {
+    CH_CHECK(g_ChDraw, chr, 778);
     if (i == -1) {
         return chr->tweens[CHR_TWEEN_ALPHA].cur;
     }
+#ifdef FFX_TARGET_OPM
+    CH_ASSERT(g_ChDraw, i < chr->hdr->modelCount, g_ChDrawIndexExpr, 782, g_ChDrawAlphaError);
+#endif
     return chr->ents[i].alpha * chr->tweens[CHR_TWEEN_ALPHA].cur;
 }
 
@@ -836,10 +928,17 @@ void Ch_DrawSetPacketParams(Chr *chr, void *unused)
         mode = 3;
     }
     Ch_TextureSetTex0(chr);
+#ifdef FFX_TARGET_OPM
+    func_0010EA50((sptr)chr->name);
+#endif
     Ch_PacketSetCull((s32)(chr->flags.raw >> 19) & 1);
     Ch_PacketSetTexture(Ch_EnableGetTexture());
     if (mode == 2 || mode == 3) {
+#ifdef FFX_TARGET_OPM
+        Ch_PacketSetShadow(Sg_CaptureGetFilter());
+#else
         Ch_PacketSetShadow(1);
+#endif
         Ch_PacketSetShadowTexture(chr->param->shadowTexture);
         Ch_PacketSetShadowColor(g_ChrShadowColor, g_ChrShadowColorG, g_ChrShadowColorB);
         Ch_PacketSetShadowSemi(g_ChrShadowSemi);
@@ -926,6 +1025,13 @@ void Ch_DrawIcons(Chr *c)
 
 void Ch_DrawInitAll(void)
 {
+#ifdef FFX_TARGET_OPM
+    int handler = AddDmacHandler(1, Ch_Vif1ChainEndHandler, 0);
+
+    DebugPrintf(g_ChDrawVif1HandlerFmt, handler);
+    EnableDmac(1);
+    EnableIntc(7);
+#endif
     Ch_EnableSetTexture(1);
     Ch_GuiSetCalcNormAll(0);
     Ch_InitCircleTable();

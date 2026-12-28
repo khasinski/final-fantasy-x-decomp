@@ -233,12 +233,12 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
         if (s->anim.keys[animIdx] != 0) {
             key = 1;
         } else {
-            BREAK();
+            YI_BREAK();
             return 0;
         }
     }
     if ((u32)id >= s->w687B8) {
-        BREAK();
+        YI_BREAK();
         return 0;
     }
     for (i = 0; i < 0x40; i++) {
@@ -273,7 +273,7 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
         }
     }
     if (i >= 0x40) {
-        BREAK();
+        YI_BREAK();
         return 0;
     }
     NO_RESULT;
@@ -291,11 +291,11 @@ int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
         t = yiGetVCount();
     }
     if (s->anim.headers[animIdx] == 0) {
-        BREAK();
+        YI_BREAK();
         return 0;
     }
     if ((u32)grpIdx >= s->wA0108) {
-        BREAK();
+        YI_BREAK();
         return 0;
     }
     for (i = 0; i < 0x40; i++) {
@@ -314,7 +314,7 @@ int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
         }
     }
     if (i >= 0x40) {
-        BREAK();
+        YI_BREAK();
         return 0;
     }
     NO_RESULT;
@@ -327,7 +327,7 @@ int yiKeyFrame_attachChrDObj(void *arg0, int id, sptr a, int b)
     int i;
 
     if ((u32)id >= s->w687B8) {
-        BREAK();
+        YI_BREAK();
         return 0;
     }
     for (i = 0; i < 0x40; i++) {
@@ -359,7 +359,7 @@ int yiKeyFrame_attachChrDObj(void *arg0, int id, sptr a, int b)
         }
     }
     if (i >= 0x40) {
-        BREAK();
+        YI_BREAK();
         return 0;
     }
     NO_RESULT;
@@ -657,7 +657,7 @@ void yiAnim_UpdateAll(void *arg0)
             }
             break;
         default:
-            BREAK();
+            YI_BREAK();
             break;
         }
     }

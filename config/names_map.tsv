@@ -9950,7 +9950,7 @@ func_001EEDF8	Native_711b_btlSetCameraStandard	ffxparser	native-table	high	inter
 func_001E78F0	Native_711c_btlSetGameOverEffNum	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
 func_001EA7E0	Native_711d_btlSetShadowHeight	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
 func_0018D4C0	Native_800a_mpfpbindpos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
-func_00100108	SG_InitBoneIdentity	ps2	agent-review	high	sets parent and links to NULL and the matrices to identity (asm only)
+func_00100108	SG_InitBoneIdentity	ps2	agent-review	high	clears parent, initializes transform matrices and resets rotation, translation and scale
 func_001001B8	Ch_ModelDataMapping	ps2	agent-review	high	relocates all pointers in the model header, parts, strips and envelope tables by (self - stored base); like Ch_TexDataMapping
 func_00103788	Ch_DrawMainSituation	ps2	agent-review	high	sets g_ChrDrawSituation = mode, Ch_DrawMain between MFIFO reset/end/sync, resets situation to 0
 func_0010D048	Ch_Vif1ChainEndHandler	ps2	agent-review	high	interrupt style: if D1_CHCR tag is IRQ+END, g_ChrVif1ChainEndCount++ and time stamp; SYNC, EI

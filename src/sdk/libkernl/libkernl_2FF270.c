@@ -40,9 +40,13 @@ int _lf_version(void)
     int ret = 0;
 
     if (memcmp(D_795368, p, 4) != 0) {
+#ifdef FFX_TARGET_JP
+        ret = memcmp(D_795368, g_SceLoadFileVersionString, 4) != 0;
+#else
         if (memcmp(D_795368, g_SceLoadFileVersionString, 4) != 0) {
             ret = memcmp(p, g_SceLoadFileVersionString, 4) != 0;
         }
+#endif
     }
     return ret;
 }
@@ -57,6 +61,11 @@ int sceSifLoadFileReset(void)
 int _sceSifLoadModuleBuffer(int id, int arglen, int args_i, int *res)
 {
     const char *args = (const char *)args_i;
+#ifdef FFX_TARGET_JP
+    enum { reply_size = 4 };
+#else
+    enum { reply_size = 8 };
+#endif
 
     if (_lf_bind() < 0) {
         return -0x10000;
@@ -76,7 +85,7 @@ int _sceSifLoadModuleBuffer(int id, int arglen, int args_i, int *res)
     } else {
         g_LoadFileBuf.w4 = 0;
     }
-    if (sceSifCallRpc(&D_795340, 6, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, 8, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 6, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, reply_size, 0, 0) < 0) {
         return -0x10001;
     }
     {
@@ -86,8 +95,7 @@ int _sceSifLoadModuleBuffer(int id, int arglen, int args_i, int *res)
     }
 }
 
-/* Module: EE kernel/syscall wrapper library, SIO, misc libc */
-
+#ifndef FFX_TARGET_JP
 int sceSifStopModule(int id, int arglen, const char *args, int *res)
 {
     if (_lf_bind() < 0) {
@@ -175,6 +183,7 @@ int sceSifLoadStartModuleBuffer(int a, int b, int c, int *d)
 {
     return _sceSifLoadModuleBuffer(a, b, c, d);
 }
+#endif
 
 int _sceSifLoadModule(const char *path, int arglen, const char *args, int *res, int rpc)
 {

@@ -3,6 +3,15 @@
 
 #include "ffx/effect_overlay.h"
 
+/* Field offsets in comments refer to PAL. The US builds keep a converted
+ * name alongside the shorter script name. Earlier builds only use the latter. */
+#if defined(FFX_BTL_EARLY) || defined(FFX_BTL_US)
+#define FFX_BTL_LEGACY
+#define BTL_NAME_SIZE 20
+#else
+#define BTL_NAME_SIZE 40
+#endif
+
 /* ======== types from the 0x1A8850-0x1D0D48 battle/party/system code (w4) ======== */
 
 /* Worker 4 header: 0x1A8850-0x1D0D48. This range looks like the battle character / party / system
@@ -273,9 +282,11 @@ typedef struct BtlDamageSlot {
     u8 itemPending;
     s16 stolenQuantity;
     u16 stolenItem;
+#ifndef FFX_BTL_EARLY
     u8 gilPending;
     u8 padD[3];
     s32 stolenGil;
+#endif
     u8 overdriveKind;
     u8 limitMode;
     u8 b16;
@@ -407,8 +418,10 @@ typedef struct BattleMonsterFile {
 
 /* The block cleared by MsSetRamChr at BtlChr + 0x200. */
 typedef struct BattleChrParams {
-    u8 name[0x28];
+    u8 name[BTL_NAME_SIZE];
+#ifndef FFX_BTL_EARLY
     u8 displayName[0x28];
+#endif
     u8 flags250;
     u8 partyFlags;
     u8 equipmentIds[2]; /* weapon, armor */
@@ -513,11 +526,30 @@ typedef struct BattleChrParams {
     u8 deathCause; /* 2 bribe, 3 command 0x30E2, 4 command 0x3120 */
     u8 deathMode;
     u8 pad3C3;
+#if defined(FFX_BTL_EARLY)
+#ifndef FFX_TARGET_JP
+    s32 bribeGil;
+#endif
+    s8 regenDamageFlag;
+#ifdef FFX_TARGET_JP
+    u8 pad389[7];
+#else
+    u8 pad38D[3];
+#endif
+#else
     s32 bribeGil;
     s32 bribeThreshold;
     float apMultiplier;
+#ifdef FFX_BTL_US
+    s8 regenDamageFlag;
+    u8 pad3BD;
+    s16 gilStealRate;
+    u8 pad3C0[12];
+#else
     u8 pad3D0[2];
     s16 gilStealRate;
+#endif
+#endif
     u8 gainPending; /* btlSetUpLimit */
     u8 gainHit; /* the action did something: use entry 1 of the gains */
     u8 commandInputActive;
@@ -582,13 +614,22 @@ typedef struct BtlChr {
     u8 bindEffectRequested;
     s8 hideCalc;
     s8 motionReady;
+#ifndef FFX_TARGET_JP
     s8 motionRequestOn;
+#endif
     s8 packetPending;
     u8 eternalRelife; /* stat_eternal_relife */
+#ifdef FFX_TARGET_JP
+    struct {
+        struct { s8 base; s8 temporary; } bytes;
+    } normalCalc;
+    u8 pad3D;
+#else
     union {
         u16 flags;
         struct { u8 base; s8 temporary; } bytes;
     } normalCalc;
+#endif
     u8 noDispose;
     u8 pad3F[0x1];
     float opacity;
@@ -636,8 +677,8 @@ typedef struct BtlChr {
     u8 attackNormalFrame; /* stat_attack_normal_frame */
     u8 attackNearFrame; /* stat_attack_near_frame */
     u8 attackMotionFrame; /* stat_attack_motion_frame */
-    u8 footSoundOn;
-    u8 padD0[0x1];
+    s8 footSoundOn;
+    s8 footSoundVariant;
     u8 defensePosOn;
     u8 moveFlag; /* stat_move_flag */
     u8 fD3;
@@ -789,21 +830,32 @@ typedef struct BtlChr {
     BattleParticipation participation;
     BattleCondition condition;
     s8 captureOnDeath;
+#ifndef FFX_BTL_LEGACY
     s8 captureResult;
+#endif
     s8 existFlag; /* stat_exist_flag */
     s8 blowExistFlag; /* stat_blow_exist_flag */
     s8 commandUseOn;
+#ifdef FFX_BTL_LEGACY
+    u8 padAfterCommand[2];
+#else
     s8 nameConvertOn;
+#endif
     s8 actionOn; /* stat_action */
     s8 ctbListOn; /* stat_ctb_list */
     s8 hpListOn; /* stat_hp_list */
     s8 cursorOn; /* stat_cursor */
+#ifdef FFX_BTL_LEGACY
+    s8 eventChr; /* stat_event_chr */
+    s8 effectTargetFlag;
+#else
     s8 effectTargetFlag; /* stat_effect_target_flag */
     s8 regenDamageFlag; /* stat_regen_damage_flag */
     u8 padA9C[0x1];
     s8 eventChr; /* stat_event_chr */
     u16 eventFlag;
     u8 padAA0[0x4];
+#endif
     u8 inputCueIndex;
     u8 commandCueIndex;
     u8 inputCueCount;
@@ -886,13 +938,24 @@ typedef struct BtlChr {
     u16 magicSound;
     ScrBlobQ *battleScript;
     MsAtelRequestTable *requests;
+#ifdef FFX_BTL_EARLY
+    MonsterData *monsterData[1];
+#else
     MonsterData *monsterData[2];
+#endif
     BtlItemSlot *items;
     /* Address of the BattleEffectOverlay. An integer in the original: in MsEffectRead retail stores effectOverlay before
        readPending, which gcc does only when the store of the address may alias the following int store of req.key. With any
        pointer type the two stores change places (distance 2, every order of the statements measured). */
     sptr effectOverlay;
 } BtlChr;
+
+/* The older stat 337 lives among the character parameters. */
+#ifdef FFX_BTL_LEGACY
+#define BTL_REGEN_DAMAGE_FLAG(c) ((c)->params.regenDamageFlag)
+#else
+#define BTL_REGEN_DAMAGE_FLAG(c) ((c)->regenDamageFlag)
+#endif
 
 /* Record of a held weapon. Laid out like the first 0x50 bytes of BtlChr: MsGetChr and MsGetWeapon return it as a BtlChr, and
    functions like msSetChrShadowReq take both. */

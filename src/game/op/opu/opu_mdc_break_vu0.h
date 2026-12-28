@@ -246,10 +246,10 @@ typedef char MdcBreakMatrixLayoutCheck[
         "ori $2, $2, 0xA000\n\t" \
         "1:\n\t" \
         "lw $3, 0x0($2)\n\t" \
-        ".word 0\n\t" \
-        ".word 0\n\t" \
-        ".word 0\n\t" \
-        ".word 0\n\t" \
+        "nop\n\t" \
+        "nop\n\t" \
+        "nop\n\t" \
+        "nop\n\t" \
         "andi $3, $3, 0x100\n\t" \
         "bne $0, $3, 1b\n\t" \
         "lw $4, %8(%1)\n\t" \

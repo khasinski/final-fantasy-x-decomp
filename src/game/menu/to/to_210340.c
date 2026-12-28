@@ -366,7 +366,7 @@ int TODrawWaitBtlWinMain(BattleMenuWindow *window)
         } else {
             color = 0;
         }
-        _TOGetMessageWH(-1, name, &w, &h, 0, 0);
+        _TOGetMessageWH(BTL_COMMAND_MESSAGE_ID, name, &w, &h, 0, 0);
         x = window->area[0] + (window->colWidth - w) / 2 + (i % window->cols) * (window->colWidth + 16);
         y = window->area[1] + ((i - window->top) / window->cols) * 20;
         TODrawPlainTextStyle(name, x, y, color);
@@ -772,7 +772,9 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *window)
                 x += 20;
                 break;
             case BTL_FIELD_ITEM_COUNT:
+#ifndef FFX_MSG_EARLY
                 x += 5;
+#endif
                 value = MsGetSaveItemNum(window->items[i]);
                 if (value > 0 || window->showZero == 1) {
                     TOMkpMesValueType(digits, value, x, y, color);
@@ -780,7 +782,9 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *window)
                 x += digits * 12;
                 break;
             case BTL_FIELD_MP_COST:
+#ifndef FFX_MSG_EARLY
                 x += 5;
+#endif
                 value = MsGetCommandMP(window->owner, command);
                 if (value > 0 || window->showZero == 1) {
                     TOMkpMesValueType(digits, value, x, y, color);
@@ -1119,7 +1123,7 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *window)
     if (textW > labelW) {
         labelW = textW;
     }
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         totalW = labelW + 0x6C;
         totalH = window->rows * 20;
     } else {
@@ -1145,7 +1149,7 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *window)
     x = window->area[2];
     y = window->area[1];
     TOMkpBaseMesFontPlain(window->label[0], window->area[0] - 20, y + 4);
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+    if (TO_USE_JAPANESE_FONT()) {
         int cursorOfs = g_TOBtlGilInputBox.digit * 12 + 12;
         TODrawBoxXYWHC2(x - cursorOfs, y + 4, 12, 20, 0x80008080, 0x80008080);
     } else {

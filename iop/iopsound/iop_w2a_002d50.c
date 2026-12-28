@@ -9,7 +9,7 @@ typedef struct Track {
     } unk024;           /* 0x024 */
     u8 pad028[0xc0];
     u32 unk0e8;         /* 0x0e8 */
-    u8 pad0ec[0x4b];
+    u8 pad0ec[IOP_TRACK_TAIL(0x4b)];
     u8 unk137;          /* 0x137 */
     u8 pad138[0x04];
 } Track; /* size 0x13c = 316 */

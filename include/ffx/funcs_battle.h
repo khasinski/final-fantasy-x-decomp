@@ -16,7 +16,9 @@ int MsGetScreenData(int *a, int *b, int *c, int *d, s32 *unused);
 void *MsGetScreenMatrix(void);
 void MsCopyScreenMatrix(void *a0);
 void MsScreenLinkSet(u32 idx, int i, int v);
+#if !defined(FFX_BTL_LEGACY) || defined(FFX_TARGET_USA)
 void MsScreenFocusReset(void);
+#endif
 void MsScreenFocusResetAll(void);
 void MsCameraShakeProcess(MsShakeParam *s, float *out, float t);
 void MsCameraMatrix(float *dst, float *eye, float *at, float *up, float roll);
@@ -134,8 +136,15 @@ void MsClearDamageSlots(BtlChr *p);
 void MsSetRamChrAbility(int id, BtlChr *chr);
 CtbListEntry *MsGetCTBlist(s32 *out_cnt);
 void MsSetCTBlistEntry(int slot, int id, const s32 *ctb);
+#ifdef FFX_BTL_US
+int MsCheckRamChrNameConvert(int id);
+int MsGetRamChrNameSize(int id);
+#else
+#ifndef FFX_BTL_EARLY
 int MsCheckRamChrNameConvert(BtlChr *c);
+#endif
 int MsGetRamChrNameSize(void);
+#endif
 s32 MsGetRamChrHP(int id);
 s32 MsGetRamChrMP(int id);
 u8 MsGetRamChrStr(int id);
@@ -273,6 +282,11 @@ int MsSetBerserkCommand(int id, BtlChr *c, BattleCommand *e, int arg, int mode);
 int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int arg);
 int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int arg);
 void MsInitMimic(void);
+/* The earlier interface has no caller-specified stop command. Drop that
+ * constant in both the declaration/definition and the calls. */
+#ifdef FFX_BTL_LEGACY
+#define MsGetCommand(id, mode, stop, list, out) MsGetCommand(id, mode, list, out)
+#endif
 BattleActionData *MsGetCommand(int id, int a, int stop_cmd, const BattleAction *cmd_list, int *io_cmd);
 int MsUseItem(int id, BattleCommand *command, int mode);
 int MsCalcCommand(BattleCommand *command, int index);
@@ -390,7 +404,11 @@ void MsStatusEffectCheck(int id);
 int MsSetChrEffectNext(int, int, int);
 void MsCalcCursorPos(void);
 void MsNumberDrawProcess(void);
+#ifdef FFX_BTL_EARLY
+int MsMenuReadText(int);
+#else
 int MsMenuReadText(int, int);
+#endif
 void op_oef2_sep_free_all(int);
 void op_et_weapon_init(struct Oef2Hdr *effect, int flag);
 void op_et_weapon_free(struct Oef2Hdr *effect);
@@ -512,7 +530,7 @@ u16 *MsGetSaveMonsterDefeat(void);
 int AddMonsterCapture(int idx, int delta);
 int MsMonsterCapture(int a, int id);
 W5OffTbl *MsSetMotBinAddress(BtlChr *c, int idx);
-void func_001E1C68(void);
+void func_001E1C68(BtlChr *chr, int id);
 int msVoiceCheckStanby(int a);
 int MsVoiceStop(void);
 int MsSetVoiceWait(int v);
@@ -532,7 +550,7 @@ s32 msResetHeadTarget(BtlChr *c);
 void MsEffectChrMotionOut(u8 id);
 void *MsGetEffectMemory(int *out);
 int MsGetBtlGilAmount(int unused);
-void func_001E4F50(void);
+void func_001E4F50(int id);
 u8 *MsGetTargetRandomList2(int id, int *out);
 int MsGetYoujinbouCom(void);
 void MsAddYoujinbouCom(int delta);

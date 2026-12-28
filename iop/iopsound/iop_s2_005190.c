@@ -33,8 +33,20 @@ void func_0051B0(Seq *seq, s32 a1, Track *trk) {
     trk->unk12A += b << 8;
 }
 
+#if IOP_SOUND_VERSION == 0x136
+void func_0052B0(void *seq, void *q, Track *trk) {
+    s32 pitch = trk->ptr[0] + (trk->ptr[1] << 7);
+    Voice *v;
+    pitch -= 8192;
+    pitch *= trk->unk133;
+    pitch >>= 5;
+    trk->unk126 = pitch;
+    trk->ptr += 2;
+    v = D_0192F0;
+#else
 void func_0051DC(Track *trk, s32 pitch) {
     Voice *v = D_0192F0;
+#endif
 
     do {
         if (v->trk == trk) {

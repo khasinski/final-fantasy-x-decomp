@@ -278,8 +278,12 @@ typedef struct TextItem {
 /* CTB window rows move horizontally and vertically in four-frame steps. */
 typedef struct CtbWindowEntry {
     s8 active, id;
+#if !defined(FFX_MSG_US) && !defined(FFX_MSG_EARLY)
     u8 pad2[2];
     s32 displayedCtb, targetCtb;
+#else
+    u16 displayedCtb, targetCtb;
+#endif
     s8 targetRow, previousRow;
     u8 flags;
     s8 frame;

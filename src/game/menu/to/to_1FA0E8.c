@@ -770,7 +770,7 @@ void TOMkpPadButtonState(int x, int y)
     if (toPad.hold & OP_PAD_TRIANGLE) {
         TOMkpShapeXY(MENU_SHAPE_PAD_TRIANGLE, bx, by);
     }
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1) {
+    if (TO_SWAP_PAD_ICONS()) {
         if (toPad.hold & OP_PAD_CIRCLE) {
             TOMkpShapeXY(MENU_SHAPE_PAD_CROSS, bx + 0x12, by);
         }
@@ -840,7 +840,7 @@ void TOMkpPadButtonData(int buttons, int x, int y)
     if (pad & OP_PAD_TRIANGLE) {
         TOMkpShapeXY(MENU_SHAPE_PAD_TRIANGLE, x, y);
     }
-    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1) {
+    if (TO_SWAP_PAD_ICONS()) {
         if (pad & OP_PAD_CIRCLE) {
             TOMkpShapeXY(MENU_SHAPE_PAD_CROSS, x, y);
         }
@@ -1886,6 +1886,7 @@ void TOMkpFacePlySmnSprite(int id, int x, int y)
 }
 
 extern u8 AtelGetAlbhedRikku(void);
+extern int AtelGetScenarioFlag(void);
 
 void *TOAdpFacePlySmnSprite(void *list, int id, int x, int y, int r, int g, int b, int a)
 {
@@ -1903,7 +1904,11 @@ void *TOAdpFacePlySmnSprite(void *list, int id, int x, int y, int r, int g, int 
     p++;
     if ((u32)id < 7) {
         p = TOAdpTEX0(p, TO_VRAM_FACE, 8, SCE_GS_PSMT8, 9, 8, 1, 0, TO_CLUT_FACE, SCE_GS_PSMCT32, 0, 0, 2);
+#ifdef FFX_TARGET_JP
+        if (id == 6 && AtelGetScenarioFlag() <= 1075) {
+#else
         if (id == 6 && AtelGetAlbhedRikku() == 1) {
+#endif
             id = 7;
         }
         p = (GsAdPacket *)TOAdpWords4((Quad32 *)p, r, g, b, a);

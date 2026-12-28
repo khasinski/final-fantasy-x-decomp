@@ -21,7 +21,9 @@ extern s32 D_018724;
 void func_000914(void) {
     Seq *seq = D_01936C;
     s32 oldstat;
+#if IOP_SOUND_VERSION > 0x20d
     s32 intr;
+#endif
     u32 *src;
     volatile u32 *dst;
 
@@ -29,7 +31,11 @@ void func_000914(void) {
         return;
     }
 
+#if IOP_SOUND_VERSION <= 0x20d
+    imp_intrman_17(&oldstat);
+#else
     intr = imp_intrman_17(&oldstat);
+#endif
 
     src = D_0192FC;
     dst = D_019314;
@@ -88,7 +94,11 @@ void func_000914(void) {
     D_01931C[0] |= 7;
     D_018724++;
 
+#if IOP_SOUND_VERSION <= 0x20d
+    imp_intrman_18(oldstat);
+#else
     if (intr == 0) {
         imp_intrman_18(oldstat);
     }
+#endif
 }

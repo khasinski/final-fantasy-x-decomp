@@ -705,9 +705,11 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
         }
         sub->a8.operands[0] = pc[3];
         sub->a8.operands[1] = pc[4];
+#if !(defined(FFX_TARGET_JP) || defined(FFX_TARGET_OPM) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA))
         if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
             sub->flags.events |= 1;
         }
+#endif
         pc += 5;
         break;
     }
@@ -868,6 +870,7 @@ void yiSetPaletteHsv(float a, float b, float c, float d);
 void yiSetPaletteMulAdd(float a, float b, float c, float d, float e, float f);
 void YiRenderStatus_clearBit8(void);
 void yiApplyPaletteMulAdd(const float *mul, const float *add);
+void yiSetPaletteHsvInt(int h, int s, int v, int a);
 void opus_map_rgba_free(void);
 void opus_map_back_color_restore(void);
 void opus_map_back_color_set(const float *rgba);
@@ -899,6 +902,15 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         opus_map_back_color_set(th->result.values[0]);
         return pc + 1;
     case 0x4000:
+#ifdef FFX_OP_PRE_US
+        yiRenderEnable(0x100);
+        yiSetPaletteHsvInt((int)sub->params[1].xyz[0], (int)sub->params[1].xyz[1],
+                           (int)sub->params[1].xyz[2], (int)sub->params[0].w);
+        return pc + 1;
+    case 0x5000:
+        yiRenderDisable(0x100);
+        return pc + 1;
+#else
         yiSetRenderParam(4);
         yiSetPaletteHsv(
             sub->params[1].xyz[0] * (1.0f / 4096.0f),
@@ -906,10 +918,13 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
             sub->params[1].xyz[2] * (1.0f / 4096.0f),
             sub->params[0].w * (1.0f / 4096.0f));
         return pc + 1;
+#ifndef FFX_OP_EARLY
     case 0x5000:
     case 0xA000:
         YiRenderStatus_clearBit8();
         return pc + 1;
+#endif
+#endif
     case 0x6000:
         opus_map_back_color_set(sub->params[1].xyz);
         return pc + 1;
@@ -919,16 +934,29 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
     case 0x8000:
         yiSetDrawMask(yiGetDrawMask() & 0xFFFFFFFBu);
         return pc + 1;
-    case 0x9000:
+#ifndef FFX_OP_PRE_US
+    case 0x9000: {
+#ifdef FFX_OP_EARLY
+        const float biasScale = 1.0f / 256.0f;
+#else
+        const float biasScale = 1.0f / 16.0f;
+#endif
         yiSetRenderParam(8);
         yiSetPaletteMulAdd(
             sub->params[1].xyz[0] * (1.0f / 256.0f),
             sub->params[1].xyz[1] * (1.0f / 256.0f),
             sub->params[1].xyz[2] * (1.0f / 256.0f),
-            sub->params[0].xyz[0] * (1.0f / 16.0f),
-            sub->params[0].xyz[1] * (1.0f / 16.0f),
-            sub->params[0].xyz[2] * (1.0f / 16.0f));
+            sub->params[0].xyz[0] * biasScale,
+            sub->params[0].xyz[1] * biasScale,
+            sub->params[0].xyz[2] * biasScale);
         return pc + 1;
+    }
+#ifdef FFX_OP_EARLY
+    case 0x5000:
+    case 0xA000:
+        YiRenderStatus_clearBit8();
+        return pc + 1;
+#else
     case 0xB000: {
         float mul[4];
         float add[4];
@@ -944,6 +972,8 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         YiRenderStatus_clearBit8();
         return pc + 1;
     }
+#endif
+#endif
     }
     OPU_COLOR_STORE_UNIT(th);
     yiRenderEnable(4);

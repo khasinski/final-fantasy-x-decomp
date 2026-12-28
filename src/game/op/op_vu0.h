@@ -379,6 +379,22 @@ static inline float vu0m_op_rand(int signedRange)
 /* The body of op_num: hands its arguments on to the debug text function of the overlay, if debug text is on.
  * The original passes the argument registers through untouched, which C cannot do. */
 #if VU0_ASM
+#define OP_NUM_OVERLAY_CALL \
+        "addiu $29, $29, -0x10\n\t" \
+        "sd $31, 0x0($29)\n\t" \
+        "jal func_20673A0\n\t" \
+        " nop\n\t" \
+        "nop\n\t" \
+        "ld $31, 0x0($29)\n\t" \
+        "addiu $29, $29, 0x10\n"
+
+#define OP_NUM_FORWARD_SINGLE(fmt) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" \
+        "nop\n\t" \
+        OP_NUM_OVERLAY_CALL \
+        ".set reorder" \
+        : : : "$2", "memory")
 #define OP_NUM_FORWARD(state, fmt) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
@@ -391,27 +407,25 @@ static inline float vu0m_op_rand(int signedRange)
         " nop\n\t" \
         "nop\n" \
         "1:\n\t" \
-        "addiu $29, $29, -0x10\n\t" \
-        "sd $31, 0x0($29)\n\t" \
-        "jal func_20673A0\n\t" \
-        " nop\n\t" \
-        "nop\n\t" \
-        "ld $31, 0x0($29)\n\t" \
-        "addiu $29, $29, 0x10\n" \
+        OP_NUM_OVERLAY_CALL \
         "2:\n\t" \
         ".set reorder" \
         : : "r"(state) : "$2", "memory")
 #else
 extern void func_20673A0(const char *fmt, ...);
+#define OP_NUM_FORWARD_SINGLE(fmt) \
+    do { \
+        char _text[0x400]; \
+        va_list _ap; \
+        va_start(_ap, fmt); \
+        __builtin_vsnprintf(_text, sizeof(_text), fmt, _ap); \
+        va_end(_ap); \
+        func_20673A0("%s", _text); \
+    } while (0)
 #define OP_NUM_FORWARD(state, fmt) \
     do { \
         if ((state)->primary || (state)->mirror) { \
-            char _text[0x400]; \
-            va_list _ap; \
-            va_start(_ap, fmt); \
-            __builtin_vsnprintf(_text, sizeof(_text), fmt, _ap); \
-            va_end(_ap); \
-            func_20673A0("%s", _text); \
+            OP_NUM_FORWARD_SINGLE(fmt); \
         } \
     } while (0)
 #endif
@@ -552,6 +566,31 @@ static inline void op_store_rgba_words(u_long128 *dst, u32 color)
 #else
 #define OP_TEX0_SET_BASES(tex0, tbp, cbp) \
     ((tex0) = ((tex0) & ~(0x3FFFULL << 37 | 0x3FFF)) | ((u64)(tbp) & 0x3FFF) | ((u64)(cbp) & 0x3FFF) << 37)
+#endif
+
+/* Korean International returns the original bases so the next pass can restore them.
+ * Both signed displacements use trapping ADD, which EE GCC never emits for C addition. */
+#if VU0_ASM
+#define OP_TEX0_ORIGINAL(original, tex0, tbp, deltaTbp, cbp, deltaCbp) \
+    __asm__("dli $2, 0xfff8001fffffc000\n\t" \
+            "and $2, $2, %1\n\t" \
+            "add $3, %2, %3\n\t" \
+            "andi $3, $3, 0x3fff\n\t" \
+            "add $4, %4, %5\n\t" \
+            "andi $4, $4, 0x3fff\n\t" \
+            "dsll32 $4, $4, 5\n\t" \
+            "or $2, $2, $3\n\t" \
+            "or $2, $2, $4\n\t" \
+            "move %0, $2" \
+            : "=&r"(original) \
+            : "r"(tex0), "r"(tbp), "r"(deltaTbp), "r"(cbp), "r"(deltaCbp) \
+            : "$2", "$3", "$4")
+#else
+#define OP_TEX0_ORIGINAL(original, tex0, tbp, deltaTbp, cbp, deltaCbp) \
+    do { \
+        (original) = (tex0); \
+        OP_TEX0_SET_BASES(original, (tbp) + (deltaTbp), (cbp) + (deltaCbp)); \
+    } while (0)
 #endif
 
 /* tex0 (a u64 variable) = a TEX0 with only the texture and palette base address, the low 14 bits of tbp and cbp: the last lines of

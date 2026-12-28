@@ -170,6 +170,7 @@ int Native_7110_btlMouseOn(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     return r;
 }
 
+#ifndef FFX_TARGET_JP
 int Native_7122_ChrSetAutoTalk(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     u8 id = *AtelGetBattleIdAdrs2(ctx);
@@ -182,6 +183,7 @@ int Native_7122_ChrSetAutoTalk(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     }
     return r;
 }
+#endif
 
 int Native_7111_btlMouseOff(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
@@ -221,6 +223,13 @@ int Native_711d_btlSetShadowHeight(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     return 0;
 }
 
+#if !defined(FFX_BTL_LEGACY) || defined(FFX_TARGET_SEP28)
+#define BTL_NATIVE_TRACE
+#endif
+#if defined(BTL_NATIVE_TRACE) || defined(FFX_TARGET_OPM)
+#define BTL_COMMAND_TRACE
+#endif
+
 int Native_700b_btlSetDirectCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -232,7 +241,9 @@ int Native_700b_btlSetDirectCommand(Actor *a, AtelOpState *unused, ScriptCtx *ct
     if (id != 0xFF) {
         c = MsGetChr(id);
         v = MsAutoCommandStatusCheck(c, 0, c->params.provokeCommandFlag == 0, 1);
+#ifdef BTL_NATIVE_TRACE
         printf(g_MsDirectCommandFmt, id, x, MsGetChrBit(id, y, 0, 1), v);
+#endif
         if (v != 0 && g_BtlAutoOff == 0) {
             MsActCommandAdd(id, x, MsGetChrBit(id, y, 0, 1), 0, -1);
             r = 1;
@@ -255,7 +266,9 @@ int Native_705a_btlSetAbsCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
 
 s32 Native_7117_btlSetDeathCommand(Actor *arg0, AtelOpState *unused1, ScriptCtx *arg2)
 {
+#ifndef FFX_BTL_LEGACY
     BtlChr *chr;
+#endif
     s32 target;
     s32 cmd;
     s32 ok;
@@ -267,10 +280,12 @@ s32 Native_7117_btlSetDeathCommand(Actor *arg0, AtelOpState *unused1, ScriptCtx 
     id = *AtelGetBattleIdAdrs2(arg0);
     if (id != 0xFF) {
         ok = 1;
+#ifndef FFX_BTL_LEGACY
         chr = MsGetChr(id);
         if (chr->deathReturn != 0) {
             MsMotionPosCheck(id, chr);
         }
+#endif
         MsActCommandAdd(id, cmd, MsGetChrBit(id, target, 0, 1), 1, 0x40);
     }
     return ok;
@@ -529,11 +544,20 @@ int Native_704f_btlSetEventChrFlag(Actor *a, AtelOpState *unused, ScriptCtx *ctx
 extern char g_MsChrStatusResetFmt[];
 extern char g_MsEffectCheckFmt[];
 
+/* International and PAL split the reset loop out of the script handler. */
+#ifdef FFX_BTL_LEGACY
+void Native_7050_btlResetParam(Actor *a0, int *result, ScriptCtx *ctx)
+#else
 int MsChrRelifeByMask(Actor *a0, int mask, int a2)
+#endif
 {
     int ret = 0;
     int i;
 
+#ifdef FFX_BTL_LEGACY
+    int mask = AtelPopStackInteger(a0, ctx);
+    mask = MsGetChrBit(*AtelGetBattleIdAdrs2(a0), mask, 0, 1);
+#endif
     for (i = 0; i < 31; i++) {
         if ((mask >> i) & 1) {
             BtlChr *c = MsGetChr(i);
@@ -556,11 +580,15 @@ int MsChrRelifeByMask(Actor *a0, int mask, int a2)
                 Ch_SetShadeCol(chr, 1.0f, 1.0f, 1.0f, 0);
                 Ch_SetTransparent(chr, 1.0f, 0);
                 Ch_SetHideEffect(chr, 0);
+#ifdef FFX_BTL_LEGACY
+                op_chr_status_reset_exception(chr);
+#else
                 if (a2 != 0) {
                     printf(g_MsChrStatusResetFmt, chr);
                     op_chr_status_reset_exception_wrap(chr);
                     printf(g_MsEffectCheckFmt, i);
                 }
+#endif
             }
             MsStatusEffectCheck(i);
             MsSetMotion(i, 0x27, 0, 0, 1, a0, &out);
@@ -569,15 +597,21 @@ int MsChrRelifeByMask(Actor *a0, int mask, int a2)
             }
         }
     }
+#ifdef FFX_BTL_LEGACY
+    *result = ret;
+#else
     return ret;
+#endif
 }
 
+#ifndef FFX_BTL_LEGACY
 int Native_7050_btlResetParam(Actor *a, int *out, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
     int r = MsChrRelifeByMask(a, MsGetChrBit(*AtelGetBattleIdAdrs2(a), v, 0, 1), -1);
     *out = r;
     return r;
 }
+#endif
 
 int Native_7050_btlResetParam_Poll(int a, int *b) {
     return MsGetNativePollResult(b);
@@ -613,10 +647,12 @@ int Native_7091_btlChangeChrName(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
     x = Battle_FirstSelectedActor(id, x, 0, 1);
     dst = MsGetChr(y);
     src = MsGetChr(x);
-    for (i = 0; i < 0x28; i++) {
+    for (i = 0; i < BTL_NAME_SIZE; i++) {
         dst->params.name[i] = src->params.name[i];
     }
+#ifndef FFX_BTL_LEGACY
     dst->nameConvertOn = src->nameConvertOn;
+#endif
     return 0;
 }
 
@@ -631,7 +667,7 @@ int Native_70dc_btlChangeChrNameID(Actor *a, AtelOpState *unused, ScriptCtx *ctx
         src = t + ((BattleTextOffset *)t)[x * 2 + MsGetSaveConfigHiragana()].offset;
     }
     if (src != 0) {
-        for (i = 0; i < 0x28; i++) {
+        for (i = 0; i < BTL_NAME_SIZE; i++) {
             c->params.name[i] = src[i];
         }
     }
@@ -743,13 +779,19 @@ int MsSetCommandScriptTarget(int id, int a, int b)
     if (v < 0) {
         mask = 0;
     }
+#ifdef BTL_COMMAND_TRACE
     printf(g_MsCommandTargetDebugFmt, id, a, v, c->targets, mask);
+#endif
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
+#ifdef BTL_COMMAND_TRACE
             printf(g_MsCommandTargetIdFmt, i);
+#endif
         }
     }
+#ifdef BTL_COMMAND_TRACE
     printf(g_MsCommandScriptTargetNewlineStr);
+#endif
     return mask;
 }
 
@@ -798,10 +840,14 @@ int Native_70f2_btlCommandSet(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 
 int Native_70f5_btlCheckUseCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int h = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), y, 0, 1);
-    int v = MsCheckUseCommand(h, MsGetComData(x, 0), 0);
+    int h = AtelPopStackInteger(a, ctx);
+    int v;
+
+    h = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), h, 0, 1);
+    v = MsCheckUseCommand(h, MsGetComData(x, 0), 0);
+#ifdef BTL_COMMAND_TRACE
     printf(g_MsUseCommandDebugFmt, h, x, v);
+#endif
     return v;
 }
 
@@ -820,7 +866,9 @@ int MsRandCheck(int a, int b)
     }
     if (a == 0 || g_BtlRandFixed == 0) {
         n = (u8)brnd(0x12);
+#ifdef BTL_COMMAND_TRACE
         printf(g_MsRandCheckDebugFmt, a, n, b);
+#endif
         return n < b;
     }
     return a == g_BtlRandFixed;
@@ -1291,7 +1339,9 @@ void Native_7064_btlVoiceStandby(Actor *ctx, int *out, ScriptCtx *arg)
     int v = AtelPopStackInteger(ctx, arg);
 
     *out = v;
+#ifndef FFX_BTL_LEGACY
     g_BtlStreamStandbyId = v;
+#endif
 }
 
 int Native_7064_btlVoiceStandby_Poll(void) {
@@ -1368,9 +1418,14 @@ int Native_706c_btlSoundEffectNormal(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         c = MsGetChr(owner);
         if (c->soundReady != 0 && slot >= 0 && slot < 0x20) {
             h = c->sepIds[slot];
+            /* JP retains the trace check with the print removed. */
+#if defined(BTL_NATIVE_TRACE) || defined(FFX_TARGET_JP)
             if (btl.debugTrace != 0) {
+#ifdef BTL_NATIVE_TRACE
                 printf(g_MsSePlayDebugFmt, h, target, owner);
+#endif
             }
+#endif
             if (h != 0 && btl.lastChrSound != h) {
                 MsSEP3Dregist(3, target, h, 0, 0);
                 btl.lastChrSound = h;
@@ -1547,16 +1602,24 @@ int Native_70b3_btlVoiceSet(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return MsSetVoiceWait(AtelPopStackInteger(a, ctx));
 }
 
+#ifndef FFX_TARGET_JP
 int Native_7124_SetVoiceId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
+#ifndef FFX_BTL_LEGACY
     g_BtlMessageLast = v;
+#endif
+#ifdef FFX_BTL_EARLY
+    return MsSetVoiceId(v);
+#else
     if (MsGetBattleMessageFlag() != 0) {
         MsSetVoiceId(v);
     }
     return v;
+#endif
 }
+#endif
 
 s8 Native_70cf_btlGetReverbe(void)
 {

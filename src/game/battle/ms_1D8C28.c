@@ -10,6 +10,10 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_party_stats.h"
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsInputCuePosFmt[], g_MsRegenFmt[], g_MsProtectActorFmt[];
+#endif
+
 extern char g_MsSpecialMemLabel[];
 extern s8 g_BtlSpecialKind;
 void yiDisposeAnimDObj(int a, int b);
@@ -74,6 +78,12 @@ int MsCheckCommandCueExe(int id) {
 }
 
 
+#ifdef FFX_TARGET_SEP28
+extern char g_MsBadInputCueFmt[], g_MsBadCommandCueFmt[];
+extern char g_MsCommandCueRegistFmt[], g_MsCommandCueInsertFmt[], g_MsCommandCueDeleteFmt[];
+extern char g_MsInputCueRegistFmt[], g_MsInputCueInsertFmt[], g_MsInputCueDeleteFmt[];
+#endif
+
 int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c)
 {
     int n = btl.commandQueue.count;
@@ -91,6 +101,11 @@ int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c)
         e->id = id;
         MsUseItem(id, p, -1);
         btl.commandQueue.count = n + 1;
+#ifdef FFX_TARGET_SEP28
+        if (btl.debugTrace != 0) {
+            printf(g_MsCommandCueRegistFmt, id, c, n, btl.commandQueue.count);
+        }
+#endif
         return -1;
     }
     return 0;
@@ -157,6 +172,11 @@ int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int
         ent->id = id;
         MsUseItem(id, (BattleCommand *)p, -1);
         btl.commandQueue.count = n + 1;
+#ifdef FFX_TARGET_SEP28
+        if (btl.debugTrace != 0) {
+            printf(g_MsCommandCueInsertFmt, id, c, n, btl.commandQueue.count, pos);
+        }
+#endif
         return -1;
     }
     return 0;
@@ -172,8 +192,13 @@ BattleCommand *MsGetCommandCue(void)
 
 int MsDeleteCommandCue(int id, int idx, int flag)
 {
+#ifdef FFX_TARGET_SEP28
+    BattleCommandQueue *tbl = &btl.commandQueue;
+    int n = btl.commandQueue.count;
+#else
     BattleCommandQueue *tbl = &g_BtlCommandCue;
     int n = tbl->count;
+#endif
     BtlChr *chr;
     int i;
     int dst;
@@ -187,10 +212,18 @@ int MsDeleteCommandCue(int id, int idx, int flag)
                     chr->commandCueIndex = 0xFF;
                 }
                 chr->params.mimicPending = 0;
+#ifndef FFX_TARGET_SEP28
                 deleted++;
+#endif
                 chr->params.mixResolved = 0;
                 chr->commandCueCount--;
                 chr->commandType = 0;
+#ifdef FFX_TARGET_SEP28
+                if (btl.debugTrace != 0) {
+                    printf(g_MsCommandCueDeleteFmt, id, idx, n, n - 1, chr->commandCueCount);
+                }
+                deleted++;
+#endif
             } else {
                 if (i != dst) {
                     tbl->entries[dst] = tbl->entries[i];
@@ -204,6 +237,11 @@ int MsDeleteCommandCue(int id, int idx, int flag)
         }
         return deleted;
     }
+#ifdef FFX_TARGET_SEP28
+    if (btl.debugTrace != 0) {
+        printf(g_MsBadCommandCueFmt, id, n, idx);
+    }
+#endif
     return 0;
 }
 
@@ -305,15 +343,31 @@ int MsRegistInputCue(int id, int a, int b, int c) {
         GsEnt8 *e = &btl.ent8[n];
         ch->inputCueCount++;
         e->f4 = a;
+#ifndef FFX_TARGET_SEP28
         e->id = id;
+#endif
         e->sub = c;
         e->f2 = b;
         e->f3 = 0;
+#ifdef FFX_TARGET_SEP28
+        e->id = id;
+#endif
         btl.commandQueue.inputCount = n + 1;
+#ifdef FFX_TARGET_SEP28
+        if (btl.debugTrace != 0) {
+            printf(g_MsInputCueRegistFmt, id, c, n, btl.commandQueue.inputCount);
+        }
+#endif
         return -1;
     }
     return 0;
 }
+
+#ifdef FFX_TARGET_SEP28
+#define BTL_INPUT_ENTRIES btl.ent8
+#else
+#define BTL_INPUT_ENTRIES g_BtlInputCue.inputs
+#endif
 
 int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
 {
@@ -336,7 +390,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
             }
         }
         if (found != 0) {
-            ent = g_BtlInputCue.inputs;
+            ent = BTL_INPUT_ENTRIES;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
                 if (ent->f3 == 0) {
@@ -346,7 +400,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
             }
         }
         if ((a & 0xF0) != 0) {
-            ent = &g_BtlInputCue.inputs[pos];
+            ent = &BTL_INPUT_ENTRIES[pos];
             for (i = pos; i < n; i++, ent++) {
                 if ((ent->f4 & 0xF0) == 0 || ent->f4 > a) {
                     pos = i;
@@ -357,26 +411,42 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
                 pos = i;
             }
         }
-        ent = g_BtlInputCue.inputs;
+        ent = BTL_INPUT_ENTRIES;
         for (i = n; i > pos; i--) {
             ent[i] = ent[i - 1];
         }
         ch = MsGetChr(id);
         ch->inputCueCount++;
-        ent = &g_BtlInputCue.inputs[pos];
+        ent = &BTL_INPUT_ENTRIES[pos];
         ent->f4 = a;
+#ifdef FFX_TARGET_SEP28
+        ent->sub = c;
+        ent->f2 = b;
+        ent->f3 = e;
+        ent->id = id;
+#else
         ent->id = id;
         ent->f2 = b;
         ent->f3 = e;
         ent->sub = c;
+#endif
         if (c == 0) {
             ch->params.ctb = 0;
         }
+#ifdef FFX_TARGET_SEP28
+        btl.commandQueue.inputCount = n + 1;
+        if (btl.debugTrace != 0) {
+            printf(g_MsInputCueInsertFmt, id, c, n, btl.commandQueue.inputCount, pos);
+        }
+#else
         g_BtlInputCue.commands.inputCount = n + 1;
+#endif
         return -1;
     }
     return 0;
 }
+
+#undef BTL_INPUT_ENTRIES
 
 GsEnt8 *MsGetInputCue(void)
 {
@@ -391,11 +461,17 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
     GsEnt8 *tbl = g_BtlInputCue.inputs;
     int n = g_BtlInputCue.commands.inputCount;
     if (n > 0 && idx != 0xFF) {
+#ifndef FFX_TARGET_SEP28
         int act = 0;
         BtlChr *chr = MsGetChr(id);
+#endif
         int i;
         int dst;
         int deleted;
+#ifdef FFX_TARGET_SEP28
+        int act = 0;
+        BtlChr *chr = MsGetChr(id);
+#endif
 
         for (i = 0, dst = 0, deleted = 0; i < n; i++) {
             if (i == idx && tbl[i].id == id && (i != chr->inputCueIndex || flag == 0)) {
@@ -416,6 +492,9 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
                         btl.turnEndActor = id;
                     }
                 }
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsInputCueDeleteFmt, id, idx, n, n - 1, chr->inputCueCount, chr->params.ctb);
+#endif
                 deleted++;
             } else {
                 if (i != dst) {
@@ -433,6 +512,11 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
         }
         return deleted;
     }
+#ifdef FFX_TARGET_SEP28
+    if (btl.debugTrace != 0) {
+        printf(g_MsBadInputCueFmt, id, n, idx);
+    }
+#endif
     return 0;
 }
 
@@ -482,6 +566,11 @@ void MsCheckInputCuePos(int id) {
             BtlChr *c = MsGetChr(id);
             if (c->inputCueIndex == 0xFF) {
                 c->inputCueIndex = 0;
+#ifdef FFX_TARGET_SEP28
+                if (g->debugTrace != 0) {
+                    printf(g_MsInputCuePosFmt, id, c->inputCueIndex);
+                }
+#endif
             }
         }
     }
@@ -919,19 +1008,21 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
             BtlChr *d = MsGetChr(i);
             if (d->params.statusTurns[BTL_REGEN] != 0 && d->participation.bytes.active != 0 && d->params.currentHp > 0 && (d->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
                 int val = ((u32)(d->params.maxHp * d->params.regenCounter) >> 8) + 100;
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsRegenFmt, d->params.currentHp, d->params.maxHp, d->params.regenCounter, val, d->params.statusTurns[BTL_REGEN]);
+#endif
                 if (val > 0) {
                     d->captureOnDeath = 0;
                     if ((d->params.statusFlags >> BTL_ST_ZOMBIE) & 1) {
                         d->actionSourceId = i;
-                        MsSubHP(i, d, val, val, 0, 1, d->regenDamageFlag != 0 ? 0x81 : 1);
+                        MsSubHP(i, d, val, val, 0, 1, BTL_REGEN_DAMAGE_FLAG(d) != 0 ? 0x81 : 1);
                         MsSetChrWeak(i, -1);
                         MsCheckAutoStatus(i, d);
                         if (MsDamageCheckDeath(i, i, 0, 1) == 0) {
                             MsDamageSetMotion(i, 8, 1);
                         }
                     } else {
-                        val = -val;
-                        MsSubHP(i, d, val, val, 0, 1, 3);
+                        MsSubHP(i, d, -val, -val, 0, 1, 3);
                         MsSetChrWeak(i, -1);
                         MsCheckAutoStatus(i, d);
                         if (MsCheckSetMotion(d, 2) != 0) {
@@ -1109,6 +1200,9 @@ void MsDefenseStartProcess(void)
                 if (MsCheckSetMotion(MsGetChr(s2), 0)) {
                     MsSetMotion(s2, 0x34, 0, 0, 1, 0, 0);
                 }
+#ifdef FFX_TARGET_SEP28
+                printf(g_MsProtectActorFmt, i, s0, s2);
+#endif
             }
         }
     }

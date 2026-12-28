@@ -8,15 +8,43 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceCreateActorBuffer[];
+extern const char g_AtelTraceLocalOffset[];
+extern const char g_AtelTraceLocalAddress[];
+extern const char g_AtelTraceActorCount[];
+extern const char g_AtelTraceLineCount[];
+extern const char g_AtelTraceEventLineCount[];
+extern const char g_AtelTraceControlCount[];
+extern const char g_AtelTraceFunctionCount[];
+extern const char g_AtelTraceActorBufferSize[];
+extern const char g_AtelTraceActorBufferBase[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
+char *Atel_GetBinHdrExpandName(ScrBlobQ *script);
+
 int AtelGetActorBufferSize(ScrBlobQ *bin)
 {
     int actors = AtelGetActorNumber(bin);
     int lines = AtelGetLineNumber(bin);
     int event_lines = AtelGetELineNumber(bin);
     int backgrounds = AtelGetBgNumber(bin);
-    int namespaces = AtelGetNamespaceNumber(bin);
+    int namespaces;
+
+    ATEL_TRACE(g_AtelTraceCreateActorBuffer, Atel_GetBinHdrExpandName(bin));
+    ATEL_TRACE(g_AtelTraceLocalOffset, bin->sharedVarsOffset);
+    ATEL_TRACE(g_AtelTraceLocalAddress, (u8 *)bin + bin->sharedVarsOffset);
+    ATEL_TRACE(g_AtelTraceActorCount, actors);
+    ATEL_TRACE(g_AtelTraceLineCount, lines);
+    ATEL_TRACE(g_AtelTraceEventLineCount, event_lines);
+    ATEL_TRACE(g_AtelTraceControlCount, backgrounds);
+    namespaces = AtelGetNamespaceNumber(bin);
     namespaces -= actors;
     actors -= event_lines + lines + backgrounds;
+    ATEL_TRACE(g_AtelTraceFunctionCount, namespaces);
     actors *= ATEL_ACTOR_BYTES;
     lines *= ATEL_LINE_BYTES;
     event_lines *= ATEL_EVENT_LINE_BYTES;
@@ -25,7 +53,10 @@ int AtelGetActorBufferSize(ScrBlobQ *bin)
     actors += lines;
     actors += event_lines;
     actors += backgrounds;
-    return actors + namespaces;
+    actors += namespaces;
+    ATEL_TRACE(g_AtelTraceActorBufferSize, actors);
+    ATEL_TRACE(g_AtelTraceActorBufferBase, bin);
+    return actors;
 }
 
 ActorState *AtelGetPosWorkAdrs(Actor *a) {

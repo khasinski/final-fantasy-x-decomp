@@ -625,14 +625,14 @@
 /* Project the vertices and light the normals with the same index by four point lights, after OP_MD_POINT_LIGHT_LOAD:
  * scratch->vertices[i] = (xyz / w, 1 / w), scratch->normals[i] = light * lightLevel / 128 + baseLevel / 128. The points are
  * s16[3] and the normals 4.12 fixed point (OP_MD_POINT_LIGHT_FLOAT: rows of four floats). scratch is left undefined.
+ * The overlay variant saves the fourth light before attenuation, then writes UVs after the projected position.
  * INLINE_ASM: evidence: .set noreorder loop with trapping addi and a filled delay slot. */
-#define OP_MD_POINT_LIGHT_S16(omd, req, scratch) \
-    __asm__ volatile( \
+#define OP_MD_POINT_LIGHT_S16_LOOP(model, request, lit, points, normals, projected, stride, saveLight, writeUV) \
         ".set noreorder\n\t" \
-        "lw       $17, 0x390(%0)\n\t" \
-        "lw       $16, 0x38(%1)\n\t" \
-        "lw       $15, 0x3c(%1)\n\t" \
-        "lw       $14, 0x394(%0)\n\t" \
+        "lw       " lit ", 0x390(%0)\n\t" \
+        "lw       " points ", 0x38(" request ")\n\t" \
+        "lw       " normals ", 0x3c(" request ")\n\t" \
+        "lw       " projected ", 0x394(%0)\n\t" \
         "vmul.xyz    $vf1, $vf28, $vf28\n\t" \
         "vaddy.x     $vf1, $vf1, $vf1y\n\t" \
         "vaddz.x     $vf1, $vf1, $vf1z\n\t" \
@@ -663,8 +663,8 @@
         "vsub.xyzw   $vf2, $vf0, $vf0\n\t" \
         "vwaitq\n\t" \
         "vmulq.xyz   $vf14, $vf30, Q\n\t" \
-        "lbu      $2, 0x4c(%1)\n\t" \
-        "lbu      $3, 0x4d(%1)\n\t" \
+        "lbu      $2, 0x4c(" request ")\n\t" \
+        "lbu      $3, 0x4d(" request ")\n\t" \
         "pextlw   $2, $3, $2\n\t" \
         "lui      $3, 0x3c00\n\t" \
         "qmtc2.ni $2, $vf15\n\t" \
@@ -675,14 +675,14 @@
         "dsrl32   $11, $11, 0\n\t" \
         "addiu    $10, $0, 1\n\t" \
         "dsll32   $10, $10, 0\n\t" \
-        "lhu      $12, 0x12(%2)\n" \
+        "lhu      $12, 0x12(" model ")\n" \
         "1:\n\t" \
         "blez     $12, 2f\n\t" \
         "nop\n\t" \
         "addi     $12, $12, -1\n\t" \
-        "lh       %0, 0x4($16)\n\t" \
-        "lh       $7, 0x2($16)\n\t" \
-        "lh       $8, 0x0($16)\n\t" \
+        "lh       %0, 0x4(" points ")\n\t" \
+        "lh       $7, 0x2(" points ")\n\t" \
+        "lh       $8, 0x0(" points ")\n\t" \
         "and      %0, %0, $11\n\t" \
         "or       %0, $10, %0\n\t" \
         "and      $8, $8, $11\n\t" \
@@ -699,6 +699,7 @@
         "vsub.xyz    $vf9, $vf25, $vf2\n\t" \
         "vsub.xyz    $vf10, $vf26, $vf2\n\t" \
         "vsub.xyz    $vf11, $vf27, $vf2\n\t" \
+        saveLight \
         "vmul.xyz    $vf4, $vf8, $vf8\n\t" \
         "vmul.xyz    $vf5, $vf9, $vf9\n\t" \
         "vmul.xyz    $vf6, $vf10, $vf10\n\t" \
@@ -765,10 +766,10 @@
         "vwaitq\n\t" \
         "vmulq.xyz   $vf2, $vf2, Q\n\t" \
         "vmulq.w     $vf2, $vf0, Q\n\t" \
-        "sqc2     $vf2, 0x0($14)\n\t" \
-        "lh       %0, 0x4($15)\n\t" \
-        "lh       $7, 0x2($15)\n\t" \
-        "lh       $8, 0x0($15)\n\t" \
+        "sqc2     $vf2, 0x0(" projected ")\n\t" \
+        "lh       %0, 0x4(" normals ")\n\t" \
+        "lh       $7, 0x2(" normals ")\n\t" \
+        "lh       $8, 0x0(" normals ")\n\t" \
         "and      %0, %0, $11\n\t" \
         "or       %0, $10, %0\n\t" \
         "and      $8, $8, $11\n\t" \
@@ -790,14 +791,19 @@
         "vmax.xyzw   $vf1, $vf1, $vf3\n\t" \
         "vmuly.xyzw  $vf1, $vf1, $vf15y\n\t" \
         "vaddx.xyzw  $vf1, $vf1, $vf15x\n\t" \
-        "sqc2     $vf1, 0x0($17)\n\t" \
-        "addiu    $16, $16, 6\n\t" \
-        "addiu    $14, $14, 0x10\n\t" \
-        "addiu    $15, $15, 6\n\t" \
+        "sqc2     $vf1, 0x0(" lit ")\n\t" \
+        writeUV \
+        "addiu    " points ", " points ", 6\n\t" \
+        "addiu    " projected ", " projected ", " stride "\n\t" \
+        "addiu    " normals ", " normals ", 6\n\t" \
         "b        1b\n\t" \
-        "addiu    $17, $17, 0x10\n" \
+        "addiu    " lit ", " lit ", 0x10\n" \
         "2:\n\t" \
-        ".set reorder" \
+        ".set reorder"
+
+#define OP_MD_POINT_LIGHT_S16(omd, req, scratch) \
+    __asm__ volatile( \
+        OP_MD_POINT_LIGHT_S16_LOOP("%2", "%1", "$17", "$16", "$15", "$14", "0x10", "", "") \
         : "+r"(scratch) \
         : "r"(req), "r"(omd) \
         : "$2", "$3", "$4", "$5", "$7", "$8", "$9", "$10", "$11", "$12", "$14", "$15", "$16", "$17", "memory")
@@ -1245,19 +1251,41 @@ static inline Vu0Vec opMdPackedVector(const s16 *v, int frac)
     return vu0m_vec(v[0] * unit, v[1] * unit, v[2] * unit, unit);
 }
 
-static inline void opMdPointLight(const OmdH *omd, const OpMdDrawReq *req, const ModelRenderScratch *scratch, int packed)
+/* Project and shade a single vertex. Keep its world position for effects driven by the light direction. */
+static inline Vu0Vec opMdPointLightVertex(const OpMdDrawReq *req, const Vu0Vec *axis, Vu0Vec point, Vu0Vec normal,
+                                         Vu0Vec *vertex, Vu0Vec *out)
 {
     const Vu0Vec *projection = &vu0_regs.vf[16], *color = &vu0_regs.vf[20], *light = &vu0_regs.vf[24], *local = &vu0_regs.vf[28];
+    float baseLevel = req->baseLevel / 128.0f, lightLevel = req->lightLevel / 128.0f;
+    Vu0Vec row[4], world, p;
+    float q;
+    int k;
+
+    vu0m_apply(&world, local, &point);
+    opMdPointLightRows(row, light, axis, world);
+    vu0m_apply(&p, projection, &point);
+    q = vu0m_div(1.0f, p.f[3]);
+    p = vu0m_scalev(p, q, 3);
+    p.f[3] = q;
+    vu0m_store(vertex, p);
+    normal = vu0m_scalev(opMdShade(color, row, normal), lightLevel, 4);
+    for (k = 0; k < 4; k++) {
+        normal.f[k] += baseLevel;
+    }
+    vu0m_store(out, normal);
+    return world;
+}
+
+static inline void opMdPointLight(const OmdH *omd, const OpMdDrawReq *req, const ModelRenderScratch *scratch, int packed)
+{
     const u8 *points = (const u8 *)req->geometry.points, *normals = req->geometry.normals;
     Vu0Vec *vertex = (Vu0Vec *)scratch->vertices, *out = (Vu0Vec *)scratch->normals;
     Vu0Vec axis[3];
-    float baseLevel = req->baseLevel / 128.0f, lightLevel = req->lightLevel / 128.0f;
-    int i, k;
+    int i;
 
-    opMdLoadAxes(axis, local);
+    opMdLoadAxes(axis, &vu0_regs.vf[28]);
     for (i = 0; i < (u16)omd->vc; i++) {
-        Vu0Vec row[4], point, p, n;
-        float q;
+        Vu0Vec point, n;
 
         if (packed) {
             point = opMdPackedVector((const s16 *)points + i * 3, 0);
@@ -1267,18 +1295,7 @@ static inline void opMdPointLight(const OmdH *omd, const OpMdDrawReq *req, const
             point = vu0m_load((const Vu0Vec *)points + i);
             n = vu0m_load((const Vu0Vec *)normals + i);
         }
-        vu0m_apply(&p, local, &point);
-        opMdPointLightRows(row, light, axis, p);
-        vu0m_apply(&p, projection, &point);
-        q = vu0m_div(1.0f, p.f[3]);
-        p = vu0m_scalev(p, q, 3);
-        p.f[3] = q;
-        vu0m_store(&vertex[i], p);
-        n = vu0m_scalev(opMdShade(color, row, n), lightLevel, 4);
-        for (k = 0; k < 4; k++) {
-            n.f[k] += baseLevel;
-        }
-        vu0m_store(&out[i], n);
+        opMdPointLightVertex(req, axis, point, n, &vertex[i], &out[i]);
     }
 }
 #define OP_MD_POINT_LIGHT_S16(omd, req, scratch) opMdPointLight(omd, req, scratch, 1)

@@ -602,6 +602,9 @@ int AbmapCalcMoveCost(u16 id, u16 dist);
 /* ---- AbmapCalcLinkPoints ---- */
 AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4);
 AbmGridPoint *AbmapPositionPlyTag(int i);
+#ifdef FFX_ABM_FIXED_TAGS
+void AbmapRefreshTagShapes(void);
+#endif
 u16 AbmapFindNextConnectingNode(u16 start, u16 cur, AbmLink **out);
 AbmLinkSample *abmap_calc_one_link_points(AbmLink *l);
 
@@ -624,7 +627,10 @@ void abmap_draw_chr_rings_and_labels(void);
 void AbmapDrawPanels(void);
 
 /* ---- AbmapPadCommandHandler ---- */
+#if !defined(FFX_ABM_FOUR_LINKS) && !defined(FFX_TARGET_JP_INTL)
+#define FFX_ABM_LANGUAGE_WINDOWS
 extern int g_AbmapCjkText;
+#endif
 void AbmapInitChoosingMoveTarget(void);
 void AbmapEnterItemMenu(void);
 void abmap_start_window_tween(int i, int a, int b, int c, int d);

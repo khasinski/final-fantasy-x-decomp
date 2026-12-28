@@ -11,6 +11,9 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/globals.h"
+#ifdef FFX_TARGET_OPM
+extern char g_SgIdInitName[], g_SgIdVersionError[], g_SgMapShadePathFmt[];
+#endif
 
 u32 Sg_IdGetShade(u32 v)
 {
@@ -44,6 +47,11 @@ void Sg_IdFixupAndSet(GuideSrc *m)
         Sg_IdSetPtr(0);
         return;
     }
+#ifdef FFX_TARGET_OPM
+    if (m->version < 0x723) {
+        yiAssert(0, g_SgIdInitName, g_SgIdVersionError);
+    }
+#endif
     g_SgIdShadeFlag = (m->version >= 0x1203);
     diff = DISC_ADDR(m) - m->base;
     if (diff != 0) {
@@ -209,6 +217,9 @@ void Sg_MapInit(void)
             path0[4] = 0;
             path1[6] = 0;
             sprintf(base, g_SgMapPathMasterFmt, path0, path1);
+#ifdef FFX_TARGET_OPM
+            DebugPrintf(g_SgMapShadePathFmt, g_SgStringWorkBuf, base);
+#endif
         } else {
             sprintf(base, g_SgMapPathSugiDataFmt, g_SgMapCurDirName, g_SgMapCurName);
         }

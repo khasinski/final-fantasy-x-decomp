@@ -50,7 +50,9 @@ Voice *func_001140(Track *trk) {
             v++;
         } while (v < D_0192F0 + 48);
         if (v == D_0192F0 + 48) {
+#if IOP_SOUND_VERSION != 0x136
             D_019374->unk384 |= 2;
+#endif
             if (min_env != 0x7fff) {
                 v = best;
             } else {

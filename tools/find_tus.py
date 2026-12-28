@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recover the original translation units (TUs) of .text 0x1008D8-0x300500.
+"""Recover the original translation units (TUs) of .text 0x100108-0x300500.
 
 Analysis only: reads asm/, build/ee_asm/, config/funcs.txt, config/handwritten.txt and the ELF,
 writes config/tu_map.tsv (and, with --debug DIR, intermediate JSON).  Method: docs/TU.md.
@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(os.path.join(ROOT, 'tools'))     # append: tools/dis.py must not shadow `dis`
 import ffxsyms                                    # noqa: E402  name <-> address (real names too)
 SYMS = ffxsyms.Syms(ROOT)
-TEXT0, TEXT1 = 0x1008D8, 0x300500
+TEXT0, TEXT1 = 0x100108, 0x300500
 VRAM_OFF = 0xFF000                      # .text vram - file offset
 GP = 0x584670                           # crt0: la $gp, D_00584670 (.lit4 = gp-0x7ff0)
 SECS = [('data', 0x300500, 0x300500 + 0x26899c, 0x201500),

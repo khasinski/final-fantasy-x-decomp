@@ -9,6 +9,14 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
+#ifdef FFX_TARGET_SEP28
+#define ATEL_TRACE(args...) printf(args)
+extern const char g_AtelTraceVoiceAlreadyStandby[];
+extern const char g_AtelTraceVoiceWait[];
+#else
+#define ATEL_TRACE(args...) ((void)0)
+#endif
+
 int Native_00ca_PartyAdd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
@@ -129,12 +137,15 @@ s32 Native_00d5_VoiceStandby_Result(Actor *a, s32 *p, ScriptCtx *ctx)
 {
     s32 v = *p;
 
-    if (TkSndIsStandbyVoice() == 0) {
+    if (TkSndIsStandbyVoice() != 0) {
+        ATEL_TRACE(g_AtelTraceVoiceAlreadyStandby);
+    } else {
         SndStandbyStream(v);
     }
     return 0;
 }
 
+#ifndef FFX_TARGET_JP
 void Native_024e_SetVoiceWait(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     EvGameState *g = AtelGetCurCtrlWork();
 
@@ -154,9 +165,12 @@ void Native_00d6_VoiceStart(Actor *a, AtelOpState *op)
     } else {
         v = 0;
     }
+    ATEL_TRACE(g_AtelTraceVoiceWait, v);
     op->args.v0 = v;
     g->w214 = -1;
 }
+
+#endif
 
 int Native_00d6_VoiceStart_Poll(Actor *a, AtelOpState *op)
 {
@@ -164,6 +178,11 @@ int Native_00d6_VoiceStart_Poll(Actor *a, AtelOpState *op)
     SysVt *cd = GetCD();
     int v = SndSqsIopSoundSystemStatus();
 
+#ifdef FFX_TARGET_JP
+    if (!(v & 0x10000) && cd->f8(1) == 0 && TkSndReportStatus() == 0 && MovieIsActive() == 0) {
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+    }
+#else
     switch (op->args.v1) {
     case 0:
         if (!(v & 0x10000) && cd->f8(1) == 0 && TkSndReportStatus() == 0 && MovieIsActive() == 0) {
@@ -177,6 +196,7 @@ int Native_00d6_VoiceStart_Poll(Actor *a, AtelOpState *op)
         }
         break;
     }
+#endif
     return r;
 }
 
