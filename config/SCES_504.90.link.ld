@@ -990,6 +990,11 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x6e498, "Wrong size: build/src/game/menu/tk/tk_227C88.c.o(.data.legend17)");
         . = 0x36e998 - 0x300500;
         build/build/cut/data.data_0036E998.s.o(.data)
+        . = 0x36f0f0 - 0x300500;
+        build/src/game/menu/tk/tk_24B828.c.o(.data.item_order)
+        ASSERT(. == ADDR(.data) + 0x6ecd2, "Wrong size: build/src/game/menu/tk/tk_24B828.c.o(.data.item_order)");
+        . = 0x36f1d2 - 0x300500;
+        build/build/cut/data.data_0036F1D2.s.o(.data)
         . = 0x36f210 - 0x300500;
         D_0036F210 = . + 0x0;
         D_00370000 = . + 0xdf0;
