@@ -2624,7 +2624,19 @@ SECTIONS
         build/src/game/op/op_2967E8.c.o(.data.op_chr_status)
         ASSERT(. == ADDR(.data) + 0x24d0e0, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_chr_status)");
         . = 0x54d5e0 - 0x300500;
-        build/build/cut/data.data_0054D5E0.s.o(.data)
+        D_0054D5E0 = . + 0x0;
+        build/src/game/op/op_2967E8.c.o(.data.op_active_thread)
+        ASSERT(. == ADDR(.data) + 0x24d0e4, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_active_thread)");
+        . = 0x54d5e4 - 0x300500;
+        build/build/cut/data.data_0054D5E4.s.o(.data)
+        . = 0x54d5e8 - 0x300500;
+        D_0054D5E8 = . + 0x0;
+        D_0054D5EC = . + 0x4;
+        g_OpusOverlayPool = . + 0x4;
+        build/src/game/op/op_2967E8.c.o(.data.op_pool_pointers)
+        ASSERT(. == ADDR(.data) + 0x24d0f0, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_pool_pointers)");
+        . = 0x54d5f0 - 0x300500;
+        build/build/cut/data.data_0054D5F0.s.o(.data)
         . = 0x54d630 - 0x300500;
         build/src/game/op/op_2967E8.c.o(.data.op_eff_status)
         ASSERT(. == ADDR(.data) + 0x251130, "Wrong size: build/src/game/op/op_2967E8.c.o(.data.op_eff_status)");

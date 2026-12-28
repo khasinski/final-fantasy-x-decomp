@@ -447,6 +447,8 @@ game/op/opu/opu_29A8A8	.data.op_debug_dist	0x54b7d0	0x4
 game/op/opu/opu_29A8A8	.data.op_debug_height	0x54b7d4	0x4
 game/op/opu/opu_29A8A8	.data.op_debug_angle	0x54b7d8	0x4
 game/op/op_2967E8	.data.op_chr_status	0x54b7e0	0x1e00
+game/op/op_2967E8	.data.op_active_thread	0x54d5e0	0x4	D_0054D5E0=0
+game/op/op_2967E8	.data.op_pool_pointers	0x54d5e8	0x8	D_0054D5E8=0	D_0054D5EC=4	g_OpusOverlayPool=4
 game/op/op_2967E8	.data.op_eff_status	0x54d630	0x4000
 game/op/op_2967E8	.data.op_chr_handles	0x551630	0x3c0
 game/op/op_2967E8	.data.op_hide_back	0x5519f0	0xf0

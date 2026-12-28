@@ -2370,3 +2370,10 @@ u8 owu_chr_drawoff[OP_CHARACTER_COUNT] PAL_DATA("op_hide") = { 0 };
 /* opu_init and the effect entry path store just one pointer here. */
 ScriptSub *g_OpuCurrentScriptSub PAL_DATA("op_current_sub") = 0;
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* opu_init installs the resident pool at index 0 and the overlay pool at
+ * index 1. The latter is also addressed by name from the effect files. */
+ScriptThread *g_OpActiveThread PAL_DATA("op_active_thread") = 0;
+OpusPool *g_OpusPools[2] PAL_DATA("op_pool_pointers") = { 0 };
+#endif
