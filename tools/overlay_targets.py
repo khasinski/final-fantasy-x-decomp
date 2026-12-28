@@ -10,7 +10,7 @@ import struct
 import subprocess
 import tempfile
 
-from overlays.verify_overlays import BASE, OVERLAY_UNITS, load_funcs_txt, resident_symbol, unit_layouts
+from overlays.verify_overlays import BASE, OVERLAY_UNITS, load_funcs_txt, resident_symbol, unit_layouts, unit_stem
 from tools.overlay_disc import bundle_digest, read_bundle, reference_path
 from tools.overlay_map import function_ranges
 from tools.port_units import (Object, candidates, read_object, relocate,
@@ -34,7 +34,9 @@ JP_SOURCES = {
     "ovl_09065_draw_shards": "ovl_09044_draw_shards",
     "ovl_09065_p1_7938": "ovl_09044_p1_7518",
 }
-SOURCE_INDEX = {Path(u["src"]).stem: i for i, u in enumerate(OVERLAY_UNITS)}
+SOURCE_INDEX = {unit_stem(u): i for i, u in enumerate(OVERLAY_UNITS)}
+if len(SOURCE_INDEX) != len({u["src"] for u in OVERLAY_UNITS}):
+    raise ValueError("Overlay source name collision")
 
 # Korean effect 662 uses the earlier compiler for these shared units.
 TITLE = {

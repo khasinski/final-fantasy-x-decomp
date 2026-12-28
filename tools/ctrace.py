@@ -28,11 +28,12 @@ def overlay_unit(path):
     path = pathlib.Path(path)
     if path.parts[0] != "overlays":
         return {}
-    for table in [ROOT / path.parent / "units.json", *sorted((ROOT / "overlays/group11").glob("*/units.json"))]:
+    source = (ROOT / path).resolve()
+    for table in sorted((ROOT / "overlays/group11").glob("*/units.json")):
         if table.exists():
             units = json.loads(table.read_text())
             for unit in units if isinstance(units, list) else units.get("units", []):
-                if pathlib.Path(unit.get("src", "")).name == path.name:
+                if (table.parent / unit["src"]).resolve() == source:
                     return unit
     return {}
 

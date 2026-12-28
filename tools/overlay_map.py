@@ -139,7 +139,7 @@ def unit_ranges(vo):
     """{cid: [(start_off, end_off, unit_stem)]} of matched .text ranges."""
     cov = collections.defaultdict(set)
     for unit in vo.OVERLAY_UNITS:
-        stem = Path(unit["src"]).stem
+        stem = vo.unit_stem(unit)
         layouts = unit.get("container_layouts") or [
             {"cid": c, "text_start": unit["text_start"], "text_end": unit["text_end"]} for c in unit["containers"]]
         for item in layouts:

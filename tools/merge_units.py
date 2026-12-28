@@ -59,7 +59,7 @@ def plan():
     by_src = {}
     for p, entries in man.items():
         for e in entries:
-            by_src.setdefault(str((p.parent / e["src"]).relative_to(ROOT)), []).append((p, e))
+            by_src.setdefault(str((p.parent / e["src"]).resolve().relative_to(ROOT)), []).append((p, e))
     included = set()
     for f in list(ROOT.glob("overlays/**/*.c")) + list(ROOT.glob("overlays/**/*.h")):
         if f.name.startswith("."):

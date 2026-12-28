@@ -41,8 +41,9 @@ def norm(text, name):
 
 def plan():
     groups = collections.defaultdict(list)
-    for p in sorted(ROOT.glob("overlays/group11/*/*.c")):
-        if p.name.startswith("."):
+    sources = [*ROOT.glob("overlays/group11/*/*.c"), *ROOT.glob("overlays/shared/**/*.c")]
+    for p in sorted(sources):
+        if p.name.startswith(".") or p.name.endswith(".inc.c"):
             continue
         for k, i, j, name, L in functions(p):
             body = "\n".join(L[i:j + 1])

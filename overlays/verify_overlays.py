@@ -36,7 +36,10 @@ def load_registry():
     units = []
     for path in sorted((ROOT / "overlays/group11").glob("*/units.json")):
         for unit in _decode_addresses(json.loads(path.read_text())):
-            unit["src"] = (path.parent / unit["src"]).relative_to(ROOT).as_posix()
+            # Shared files stay registered in the same manifest and link order.
+            source = (path.parent / unit["src"]).resolve()
+            source.relative_to(ROOT / "overlays")
+            unit["src"] = source.relative_to(ROOT).as_posix()
             if not (ROOT / unit["src"]).is_file():
                 raise ValueError(f"{path}: missing source {unit['src']}")
             units.append(unit)
@@ -79,7 +82,11 @@ def load_funcs_txt() -> dict[str, int]:
 
 
 def unit_stem(unit: dict) -> str:
-    return Path(unit["src"]).stem
+    """Give equally named files in different effect directories separate outputs."""
+    src = Path(unit["src"])
+    if src.stem.startswith("ovl_"):
+        return src.stem
+    return src.parent.name + "__" + src.stem
 
 
 def unit_layouts(unit):
@@ -99,7 +106,7 @@ def parse_args(argv: list[str]):
     import argparse
     ap = argparse.ArgumentParser(description="Verify decompiled group 0x11 overlay units byte-for-byte.")
     ap.add_argument("--unit", action="append", default=[],
-                    help="only units whose source stem contains this text (e.g. ovl_09403, 09053_pool); repeatable")
+                    help="filter by unit name or source path (repeatable)")
     ap.add_argument("--container", action="append", type=int, default=[],
                     help="only check these container ids (e.g. 9053); repeatable")
     ap.add_argument("--list", action="store_true", help="list registered units and exit (no compiler needed)")
@@ -148,7 +155,8 @@ def main(argv=None) -> int:
         ]
         return subprocess.run(cmd).returncode
 
-    units = [u for u in OVERLAY_UNITS if not args.unit or any(k in unit_stem(u) for k in args.unit)]
+    units = [u for u in OVERLAY_UNITS if not args.unit or any(
+        k in unit_stem(u) or k in u["src"] for k in args.unit)]
     if args.container:
         selected = set(args.container)
         units = [u for u in units if any(layout["cid"] in selected for layout in unit_layouts(u))]
@@ -172,7 +180,7 @@ def main(argv=None) -> int:
 
     for unit in units:
         src = Path(unit["src"])
-        stem = src.stem
+        stem = unit_stem(unit)
         obj = out_dir / f"{stem}.o"
         ld = out_dir / f"{stem}.ld"
         elf = out_dir / f"{stem}.elf"
