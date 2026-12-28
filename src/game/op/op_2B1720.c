@@ -266,3 +266,9 @@ OpusCallbacks g_OpusCallbacks PAL_DATA("opus_callbacks") = {
 };
 #undef OP_NOP
 #endif
+
+#ifndef FFX_PARTIAL_EE
+/* The draw pass copies four quadwords from each battle matrix. */
+u8 g_OpCameraMatrix[4 * sizeof(Vec4)] PAL_DATA("op_camera_matrix") __attribute__((aligned(16))) = { 0 };
+u8 g_OpScreenMatrix[4 * sizeof(Vec4)] PAL_DATA("op_screen_matrix") __attribute__((aligned(16))) = { 0 };
+#endif

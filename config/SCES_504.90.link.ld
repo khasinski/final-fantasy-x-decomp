@@ -2510,6 +2510,12 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x1f3a81, "Wrong size: build/src/game/op/op_2B33F8.c.o(.data.op_stack_index)");
         . = 0x4f3f81 - 0x300500;
         build/build/cut/data.data_004F3F81.s.o(.data)
+        . = 0x4f3fd0 - 0x300500;
+        build/src/game/op/op_2B1720.c.o(.data.op_camera_matrix)
+        ASSERT(. == ADDR(.data) + 0x1f3b10, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.op_camera_matrix)");
+        . = 0x4f4010 - 0x300500;
+        build/src/game/op/op_2B1720.c.o(.data.op_screen_matrix)
+        ASSERT(. == ADDR(.data) + 0x1f3b50, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.op_screen_matrix)");
         . = 0x4f4050 - 0x300500;
         build/src/game/op/op_2B33F8.c.o(.data.op_view_screen)
         ASSERT(. == ADDR(.data) + 0x1f3b90, "Wrong size: build/src/game/op/op_2B33F8.c.o(.data.op_view_screen)");

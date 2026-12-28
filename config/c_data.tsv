@@ -420,6 +420,8 @@ game/op/op_2B1E08	.data.op_dma_from_spr	0x3f3960	0x4
 game/op/op_2B1E08	.data.op_dma_to_spr	0x3f3964	0x4
 game/op/op_2B1720	.data.op_effect_packets	0x3f3a00	0xf0000
 game/op/op_2B33F8	.data.op_stack_index	0x4f3f80	0x1
+game/op/op_2B1720	.data.op_camera_matrix	0x4f3fd0	0x40
+game/op/op_2B1720	.data.op_screen_matrix	0x4f4010	0x40
 game/op/op_2B33F8	.data.op_view_screen	0x4f4050	0x40
 game/op/op_2B33F8	.data.op_tail_index	0x4f4110	0x1
 game/op/op_2B4FF8	.data.op_axis_y	0x4f4120	0x10
