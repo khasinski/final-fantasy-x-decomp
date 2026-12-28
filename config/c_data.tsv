@@ -157,6 +157,8 @@ game/battle/ms_1D8078	.data.btl_number_label4	0x31fb78	0x2
 game/battle/ms_1D8078	.data.btl_number_label1	0x31fb80	0x2
 game/battle/ms_1D8078	.data.btl_number_label5	0x31fb88	0x2
 game/battle/ms_1D8078	.data.btl_number_frames	0x31fb90	0x60
+game/battle/ms_1DC7A0	.data.ms_rewards	0x31fbf0	0x1b0	g_BtlGetDataGil=0xcc	g_BtlGetDataCounts=0xd0	g_BtlGetDataEquipment=0xfe
+game/battle/ms_1DC7A0	.data.ms_message_rewards	0x31fda0	0x1b0	g_BtlGetDataMesEquipment=0xfe
 game/battle/ms_1DF1C0	.data.btl_shout_streams	0x31ff50	0x40
 game/battle/ms_1DFC50	.data.btl_chr_se	0x31ff90	0x42
 game/battle/ms_1DFC50	.data.btl_chr_se_other	0x31ffd8	0x42	D_00320000=0x28

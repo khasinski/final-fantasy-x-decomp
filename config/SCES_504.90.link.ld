@@ -1240,7 +1240,15 @@ SECTIONS
         build/src/game/battle/ms_1D8078.c.o(.data.btl_number_frames)
         ASSERT(. == ADDR(.data) + 0x1f6f0, "Wrong size: build/src/game/battle/ms_1D8078.c.o(.data.btl_number_frames)");
         . = 0x31fbf0 - 0x300500;
-        build/build/cut/data.data_0031FBF0.s.o(.data)
+        g_BtlGetDataGil = . + 0xcc;
+        g_BtlGetDataCounts = . + 0xd0;
+        g_BtlGetDataEquipment = . + 0xfe;
+        build/src/game/battle/ms_1DC7A0.c.o(.data.ms_rewards)
+        ASSERT(. == ADDR(.data) + 0x1f8a0, "Wrong size: build/src/game/battle/ms_1DC7A0.c.o(.data.ms_rewards)");
+        . = 0x31fda0 - 0x300500;
+        g_BtlGetDataMesEquipment = . + 0xfe;
+        build/src/game/battle/ms_1DC7A0.c.o(.data.ms_message_rewards)
+        ASSERT(. == ADDR(.data) + 0x1fa50, "Wrong size: build/src/game/battle/ms_1DC7A0.c.o(.data.ms_message_rewards)");
         . = 0x31ff50 - 0x300500;
         build/src/game/battle/ms_1DF1C0.c.o(.data.btl_shout_streams)
         ASSERT(. == ADDR(.data) + 0x1fa90, "Wrong size: build/src/game/battle/ms_1DF1C0.c.o(.data.btl_shout_streams)");

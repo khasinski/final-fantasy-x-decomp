@@ -504,3 +504,10 @@ void MsFieldItemGetRewards(int idx, BattleRewards *buf)
         break;
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* MsBtlGetClear resets the complete record before filling equipment IDs.
+ * Battle drops use category 7 and field messages use category 11. */
+BattleRewards btlgetdata PAL_DATA("ms_rewards") = { 0 };
+BattleRewards btlgetdata_mes PAL_DATA("ms_message_rewards") = { 0 };
+#endif
