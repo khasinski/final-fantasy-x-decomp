@@ -624,6 +624,14 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x130b0, "Wrong size: build/src/game/yi/yi_18D0F8.c.o(.data.atel8)");
         . = 0x3135b0 - 0x300500;
         build/build/cut/data.data_003135B0.s.o(.data)
+        . = 0x313990 - 0x300500;
+        build/src/game/rc/bg/rcbgFP.c.o(.data.map097)
+        ASSERT(. == ADDR(.data) + 0x136d0, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.map097)");
+        . = 0x313bd0 - 0x300500;
+        build/src/game/rc/bg/rcbgFP.c.o(.data.map565)
+        ASSERT(. == ADDR(.data) + 0x13790, "Wrong size: build/src/game/rc/bg/rcbgFP.c.o(.data.map565)");
+        . = 0x313c90 - 0x300500;
+        build/build/cut/data.data_00313C90.s.o(.data)
         . = 0x3200a8 - 0x300500;
         build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)
         ASSERT(. == ADDR(.data) + 0x20e18, "Wrong size: build/src/game/battle/ms_1E4CD0.c.o(.data.atel7)");
