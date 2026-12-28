@@ -91,6 +91,8 @@ game/op/opus_294CD8	.data	0x373118	0x430
 game/op/opp_2AC750	.data.opp_draw	0x3736c0	0x4c
 game/op/opp_2AC750	.data.opp_anim	0x373728	0x68
 game/op/op_2B1720	.data.opus_callbacks	0x3737a0	0x80
+game/tk/tk_2D25C8	.data.tk_pad_bits	0x561f10	0x9
+game/tk/tk_2D25C8	.data.tk_pad_repeat	0x561f20	0x8
 sdk/libpad/libpad	.data.pad_debug	0x566344	0x4
 sdk/libpad/libpad	.data.pad_state_names	0x566348	0x20
 sdk/libpad/libpad	.data.pad_request_names	0x566368	0x10

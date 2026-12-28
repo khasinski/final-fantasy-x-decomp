@@ -884,3 +884,9 @@ void Pad_InitWorks(void) {
         }
     }
 }
+
+#ifndef FFX_PARTIAL_EE
+/* Logical button slots map to input bits. The remapping loop stops on -1. */
+s8 g_TkPadButtonBitTable[9] PAL_DATA("tk_pad_bits") = { 4, 5, 6, 7, 2, 3, 0, 1, -1 };
+u16 g_PadRepeatMasks[4] PAL_DATA("tk_pad_repeat") = { 0x5000, 0xA000, 0x00F0, 0x060F };
+#endif

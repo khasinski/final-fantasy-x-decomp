@@ -984,6 +984,16 @@ SECTIONS
         ASSERT(. == ADDR(.data) + 0x73320, "Wrong size: build/src/game/op/op_2B1720.c.o(.data.opus_callbacks)");
         . = 0x373820 - 0x300500;
         build/build/cut/data.data_00373820.s.o(.data)
+        . = 0x561f10 - 0x300500;
+        build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_bits)
+        ASSERT(. == ADDR(.data) + 0x261a19, "Wrong size: build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_bits)");
+        . = 0x561f19 - 0x300500;
+        build/build/cut/data.data_00561F19.s.o(.data)
+        . = 0x561f20 - 0x300500;
+        build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_repeat)
+        ASSERT(. == ADDR(.data) + 0x261a28, "Wrong size: build/src/game/tk/tk_2D25C8.c.o(.data.tk_pad_repeat)");
+        . = 0x561f28 - 0x300500;
+        build/build/cut/data.data_00561F28.s.o(.data)
         . = 0x566344 - 0x300500;
         build/src/sdk/libpad/libpad.c.o(.data.pad_debug)
         ASSERT(. == ADDR(.data) + 0x265e48, "Wrong size: build/src/sdk/libpad/libpad.c.o(.data.pad_debug)");
