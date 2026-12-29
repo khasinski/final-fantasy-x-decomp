@@ -11,6 +11,21 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/field_particle.h"
+#include "ffx/effect_overlay.h"
+#include "ms_move.h"
+
+enum {
+    MOVE_SPLINE_COUNT = 3,
+    BALL_SPLINE = 2,
+    MOVE_SPLINE_POINTS = 32,
+    MOVE_PHASE_SCALE = 128,
+    TARGET_LOOKAHEAD_FRAMES = 4,
+    MOTION_TAG_COMMON = 3,
+    MOTION_TAG_MONSTER = 4,
+    MOTION_TAG_ACTOR_BASE = 5,
+    MOTION_TAG_MONSTER_OVERRIDE = 0x40
+};
+
 float MsNearRag(float, float);
 float MsVectorLen2D(float *);
 void MsVectorNormal2(float *dst, float *a, float *b, float t);
@@ -19,7 +34,7 @@ void MsTurnMoveVector(int id, void *c, float *pos, float ang);
 int MsCheckStartEffect(int id, int mask) {
     int n = 0;
     int i;
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             BtlChr *c = MsGetChr(i);
             if ((id != i && c->adjustPos != 0) || c->dying != 0) {
@@ -34,7 +49,8 @@ int MsCheckStartEffect(int id, int mask) {
 
 s32 MsGetChrTargetInfo(s32 id, s32 kind, float *out, float *width, float *height)
 {
-    float value;
+    /* Even scalar properties pass through the vector accumulator in MsGetChrInfo. */
+    float value[4];
     BtlChr *chr;
     s32 result;
     s32 targets;
@@ -43,15 +59,15 @@ s32 MsGetChrTargetInfo(s32 id, s32 kind, float *out, float *width, float *height
     targets = MsEffectCheckTarget(chr->targets);
     result = msCheckSameTarget(id, chr, targets);
     MsGetChrInfo(kind, targets, 0, out);
-    MsGetChrInfo(4, targets, 0, &value);
+    MsGetChrInfo(BTL_INFO_WIDTH, targets, 0, value);
     if (width != 0)
     {
-        *width = value;
+        *width = value[0];
     }
-    MsGetChrInfo(3, targets, 0, &value);
+    MsGetChrInfo(BTL_INFO_HEIGHT, targets, 0, value);
     if (height != 0)
     {
-        *height = value;
+        *height = value[0];
     }
     return result;
 }
@@ -81,23 +97,24 @@ void MsMoveChrOne(int id)
     s32 out_ok;
     s32 out_ang_flag;
     BtlChr *chr = MsGetChr(id);
-    void *obj = *(void **)chr;
+    Chr *obj = chr->chr;
 
     if (obj == 0) {
         return;
     }
-    switch (chr->moveMode & 0x7F) {
-    case 0:
+    switch (chr->moveMode & BTL_MOVE_WITHOUT_HOMING) {
+    case BTL_MOVE_IDLE:
         break;
-    case 7: {
+    case BTL_MOVE_SPLINE: {
         ScriptSpline *sp;
         u16 cnt = ++chr->moveFrame;
 
         if (cnt >= chr->moveFrames) {
-            chr->moveMode = 0;
+            chr->moveMode = BTL_MOVE_IDLE;
             chr->moveAttack = 0;
         }
-        if (chr->accelFrames == 2) {
+        /* Spline playback stores the path index in accelFrames. */
+        if (chr->accelFrames == BALL_SPLINE) {
             MsSetBallSpline(id);
         }
         sp = &g_BtlMoveSplineData[chr->accelFrames].path;
@@ -107,8 +124,8 @@ void MsMoveChrOne(int id)
             int frame = chr->moveFrame;
             TkMtCalcSplineTangent(pos, sp->points, sp->count, (float)frame / (float)chr->moveFrames);
         }
-        if ((double)chr->homingRate != 0.0) {
-            if ((double)MsVectorLen(pos) != 0.0) {
+        if (chr->homingRate != 0.0) {
+            if (MsVectorLen(pos) != 0.0) {
                 float d;
                 s8 flg;
 
@@ -127,7 +144,7 @@ void MsMoveChrOne(int id)
         }
         break;
     }
-    case 0x10: {
+    case BTL_MOVE_VELOCITY: {
         u16 cnt;
 
         MsGetChrPos(id, pos);
@@ -136,7 +153,7 @@ void MsMoveChrOne(int id)
         MsSetChrPos(id, pos);
         cnt = ++chr->moveFrame;
         if (cnt >= chr->moveFrames) {
-            chr->moveMode = 0;
+            chr->moveMode = BTL_MOVE_IDLE;
             chr->moveAttack = 0;
         }
         break;
@@ -148,7 +165,7 @@ void MsMoveChrOne(int id)
         if (id == 0) {
             MMI_COPY_VEC_T0(g_BtlMoveTarget, tp);
         }
-        if (chr->moveMode & 0x80) {
+        if (chr->moveMode & BTL_MOVE_HOMING) {
             float d;
 
             MsGetChrPos(id, pos);
@@ -188,7 +205,7 @@ void MsMoveChrOne(int id)
             }
             MsVectorPolar2Rect(vel, 0, chr->moveYaw, chr->movePitch, chr->moveSpeed);
             MsAddPoint(pos, pos, vel);
-            if ((double)chr->homingRate != 0.0) {
+            if (chr->homingRate != 0.0) {
                 ang = MsNearRag(chr->f150[0], chr->moveYaw);
                 d = ang - chr->f150[0];
                 if (d > chr->homingRate) {
@@ -208,8 +225,10 @@ void MsMoveChrOne(int id)
                     float dist = (chr->gravityMode != 0) ? MsPointLen2D(pos, tp) : MsPointLen(pos, tp);
                     frames = (int)(dist / chr->maxSpeed) | 1;
 
-                    MsSetChrDirTarget(id, 8, 0, 0, frames / 4, 1);
-                    MsSetMove(id, chr->moveMode & 0x7F, chr->moveTargetId, chr->moveSpeed, frames, 0, 0x20, chr->targetOffset, chr->f14C, chr->f150[2], chr->verticalAccel);
+                    /* After twice the allotted time, finish with a straight approach and brake for its final quarter. */
+                    MsSetChrDirTarget(id, BTL_DIR_POINT, 0, 0, frames / 4, 1);
+                    MsSetMove(id, chr->moveMode & BTL_MOVE_WITHOUT_HOMING, chr->moveTargetId, chr->moveSpeed, frames,
+                              0, MOVE_PHASE_SCALE / 4, chr->targetOffset, chr->f14C, chr->f150[2], chr->verticalAccel);
                 }
             }
         } else {
@@ -219,7 +238,7 @@ void MsMoveChrOne(int id)
                 MsSetChrPos(id, pos);
             }
             if (frames >= chr->moveFrames) {
-                chr->moveMode = 0;
+                chr->moveMode = BTL_MOVE_IDLE;
                 chr->moveAttack = 0;
             }
         }
@@ -281,28 +300,28 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int cacheSource, s32 *outValid
     MsGetChrPos(id, self_pos);
     wrapAngle = 1;
     switch (c->directionMode) {
-    case 1:
+    case BTL_DIR_BATTLE:
         r = -1;
         ang = c->battleDirections[c->battleDirectionIndex];
         break;
-    case 6: {
+    case BTL_DIR_SUMMONER: {
         BtlChr *p = MsGetChr(g_BtlSummoner);
         r = -1;
         ang = p->battleDirections[p->battleDirectionIndex];
         break;
     }
-    case 3:
+    case BTL_DIR_BATTLE_POSITION:
         MsGetChrBtlPos(id, pos);
         r = -1;
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
-    case 9:
+    case BTL_DIR_AWAY_FROM_TARGET:
         add_ang = 3.1415927f;
         /* fallthrough */
-    case 2:
-        if (c->directionTargetId == 0xFF) {
-            g_BtlMoveFrame = 4;
-            r = MsGetChrTargetInfo(id, 12, pos, 0, 0);
+    case BTL_DIR_TARGET:
+        if (c->directionTargetId == BTL_NO_ACTOR) {
+            g_BtlMoveFrame = TARGET_LOOKAHEAD_FRAMES;
+            r = MsGetChrTargetInfo(id, BTL_INFO_PREDICTED_POSITION, pos, 0, 0);
         } else if (id != c->directionTargetId) {
             MsGetChrPos(c->directionTargetId, pos);
             r = -1;
@@ -314,35 +333,35 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int cacheSource, s32 *outValid
             MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         }
         break;
-    case 7:
-        g_BtlMoveFrame = 4;
-        r = MsGetChrTargetInfo(g_BtlCommandActor, 12, pos, 0, 0);
+    case BTL_DIR_COMMAND_TARGET:
+        g_BtlMoveFrame = TARGET_LOOKAHEAD_FRAMES;
+        r = MsGetChrTargetInfo(g_BtlCommandActor, BTL_INFO_PREDICTED_POSITION, pos, 0, 0);
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
-    case 4:
+    case BTL_DIR_MOVE_TARGET:
         MsGetChrPos(c->moveTargetId, pos);
         r = -1;
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
-    case 10:
+    case BTL_DIR_AWAY_FROM_SOURCE:
         add_ang = 3.1415927f;
         /* fallthrough */
-    case 5:
+    case BTL_DIR_ACTION_SOURCE:
         MsGetChrPos(c->actionSourceId, pos);
         r = -1;
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
-    case 13:
+    case BTL_DIR_AWAY_FROM_ESCAPE:
         MsGetChrEscapePos(id, pos);
         add_ang = 3.1415927f;
         r = -1;
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
-    case 8:
+    case BTL_DIR_POINT:
         r = -1;
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
-    case 11:
+    case BTL_DIR_CACHED_SOURCE:
         r = -1;
         if (c->directionCached == 0 && cacheSource != 0) {
             c->directionCached = 1;
@@ -353,7 +372,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int cacheSource, s32 *outValid
         }
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
-    case 12:
+    case BTL_DIR_FIXED:
         ang = c->fixedDirection;
         r = -1;
         break;
@@ -373,6 +392,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int cacheSource, s32 *outValid
     return ang;
 }
 
+/* Keep the original turn direction when both deltas cross 120 degrees on opposite sides. */
 float MsDirTurn(BtlChr *chr, float angle)
 {
     float current, delta;
@@ -394,7 +414,7 @@ float MsDirTurn(BtlChr *chr, float angle)
 void MsResetDirMove(BtlChr *c)
 {
     c->directionFramesLeft = 0;
-    c->directionMode = 0;
+    c->directionMode = BTL_DIR_NONE;
     c->fEC = 0;
 }
 
@@ -406,7 +426,7 @@ void MsMotionSpeedResetChr(int arg)
 
 void MsMotionSpeedReset(BtlChr *c)
 {
-    c->moveMode = 0;
+    c->moveMode = BTL_MOVE_IDLE;
     c->moveTargetPosSet = 0;
     c->moveAttack = 0;
 }
@@ -431,7 +451,7 @@ int MsGetChrMoveAccelPos(BtlChr *chr, float offset, int frame, float *target, fl
         vec[1] = 0.0f;
     }
     rem = chr->moveDistance - chr->distanceMoved;
-    if ((double)rem == 0.0) {
+    if (rem == 0.0) {
         total_dist = 0.0f;
     } else {
         total_dist = (dist * chr->moveDistance) / rem;
@@ -439,7 +459,7 @@ int MsGetChrMoveAccelPos(BtlChr *chr, float offset, int frame, float *target, fl
     MsVectorNormal(vec, vec);
     MsMulVector(vec, total_dist);
     MsSubPoint(pos, target, vec);
-    if ((double)total_dist != 0.0) {
+    if (total_dist != 0.0) {
         float move_dist = total_dist - offset;
         float acceleration;
         float distance;
@@ -493,6 +513,7 @@ int MsGetChrMoveAccelPos(BtlChr *chr, float offset, int frame, float *target, fl
     return ret;
 }
 
+/* Try the motion handlers in order. Scene bank 1 belongs to this encounter, bank 0 holds common scripts. */
 s32 MsSetMotion(s32 id, s32 motion, s32 trackMotion, s32 actionPending, s32 flags, Actor *caller, s32 *sameActor)
 {
     s32 result;
@@ -530,31 +551,31 @@ s32 MsSetMotion(s32 id, s32 motion, s32 trackMotion, s32 actionPending, s32 flag
             if (chr->motionRequestOn == 1)
 #endif
             {
-                MsAtelRequestAdd(3, id, 0x40, motion);
-                MsAtelRequestAdd(2, 1, 4, motion);
-                MsAtelRequestAdd(3, id, 4, motion);
-                MsAtelRequestAdd(2, 0, 4, motion);
+                MsAtelRequestAdd(BTL_SCRIPT_MONSTER, id, MOTION_TAG_MONSTER_OVERRIDE, motion);
+                MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, MOTION_TAG_MONSTER, motion);
+                MsAtelRequestAdd(BTL_SCRIPT_MONSTER, id, MOTION_TAG_MONSTER, motion);
+                MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, MOTION_TAG_MONSTER, motion);
             }
 #ifndef FFX_TARGET_JP
             else
             {
-                MsAtelRequestAdd(3, id, 0x40, motion);
-                MsAtelRequestAdd(2, 1, 3, motion);
-                MsAtelRequestAdd(3, id, 4, motion);
-                MsAtelRequestAdd(2, 0, 3, motion);
+                MsAtelRequestAdd(BTL_SCRIPT_MONSTER, id, MOTION_TAG_MONSTER_OVERRIDE, motion);
+                MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, MOTION_TAG_COMMON, motion);
+                MsAtelRequestAdd(BTL_SCRIPT_MONSTER, id, MOTION_TAG_MONSTER, motion);
+                MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, MOTION_TAG_COMMON, motion);
             }
 #endif
-            status = MsAtelRequestExe(2, 0, id + 5, flags, caller, sameActor);
+            status = MsAtelRequestExe(BTL_SCRIPT_SCENE, 0, id + MOTION_TAG_ACTOR_BASE, flags, caller, sameActor);
         }
         else
         {
-            event = id + 5;
+            event = id + MOTION_TAG_ACTOR_BASE;
             MsAtelRequestInit();
-            MsAtelRequestAdd(2, 1, event, motion);
-            MsAtelRequestAdd(2, 1, 3, motion);
-            MsAtelRequestAdd(2, 0, event, motion);
-            MsAtelRequestAdd(2, 0, 3, motion);
-            status = MsAtelRequestExe(2, 0, event, flags, caller, sameActor);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, event, motion);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, MOTION_TAG_COMMON, motion);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, event, motion);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, MOTION_TAG_COMMON, motion);
+            status = MsAtelRequestExe(BTL_SCRIPT_SCENE, 0, event, flags, caller, sameActor);
         }
         if (status < 0)
         {
@@ -585,11 +606,11 @@ int MsGetMotionNum(int arg)
 }
 
 void MsSetMotionReturn(int id) {
-    MsGetChr(id)->effectState = 7;
+    MsGetChr(id)->effectState = EFFECT_STATE_MOTION_RETURN;
 }
 
 void MsSetMotionAttackWait(int id) {
-    MsGetChr(id)->effectState = 0xF;
+    MsGetChr(id)->effectState = EFFECT_STATE_ATTACK_WAIT;
 }
 
 void MsTerminateMotion(BtlChr *c)
@@ -599,8 +620,8 @@ void MsTerminateMotion(BtlChr *c)
     c->liveMotion = 0;
     c->effectMotionSpeedOn = 0;
     c->motionSpeedNormalStart = 0;
-    if (c->effectState == 2) {
-        c->effectState = 3;
+    if (c->effectState == EFFECT_STATE_WAIT_MOTION) {
+        c->effectState = EFFECT_STATE_WAIT_READY;
     }
 }
 
@@ -630,39 +651,39 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
     float ret = 0.0f;
     int flag = 0;
 
-    switch (mode & 0x7F) {
-    case 3:
+    switch (mode & BTL_MOVE_WITHOUT_HOMING) {
+    case BTL_MOVE_ESCAPE:
         MsGetChrEscapePos(id, pos);
         break;
-    case 4:
+    case BTL_MOVE_SUMMONER_BATTLE_POSITION:
         c = MsGetChr(g_BtlSummoner);
         MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, pos);
         break;
-    case 18:
+    case BTL_MOVE_SUMMONER_POSITION:
         MsGetSummonerPos(MsGetChr(btl.summoner), btl.summoner, 3, pos);
         break;
-    case 5:
+    case BTL_MOVE_SUMMONER_ESCAPE:
         c = MsGetChr(g_BtlSummoner);
         MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind + BTL_POS_ESCAPE_DELTA, c->battlePosition.index, pos);
         break;
-    case 1:
+    case BTL_MOVE_BATTLE_POSITION:
         MsGetChrBtlPos(id, pos);
         break;
-    case 6:
+    case BTL_MOVE_CURRENT_POSITION:
         MsGetChrPos(id, pos);
         break;
-    case 15:
+    case BTL_MOVE_OWNER_ATTACHMENT:
         Ch_OptposGet(MsGetChrHandle(c->ownerId), 0xE, pos);
         break;
-    case 8:
+    case BTL_MOVE_ACTION_SOURCE:
         MsGetChrPos(c->actionSourceId, pos);
         break;
-    case 9:
+    case BTL_MOVE_STEP_TOWARD_SOURCE:
         if (c->moveTargetPosSet == 0) {
             c->moveTargetPosSet = 1;
             MsGetChrPos(c->actionSourceId, c->moveTargetPos);
         }
-        if (c->moveMode == 0) {
+        if (c->moveMode == BTL_MOVE_IDLE) {
             MsGetChrPos(id, tmp);
             MsVectorNormal2(pos, tmp, c->moveTargetPos, 10.0f);
             if (c->defensePosOn != 0) {
@@ -677,8 +698,8 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
             MsAddPoint(pos, c->moveStartPos, pos);
         }
         break;
-    case 2:
-        MsGetChrTargetInfo(id, 1, pos, &w, &h);
+    case BTL_MOVE_TARGET_EDGE:
+        MsGetChrTargetInfo(id, BTL_INFO_POSITION, pos, &w, &h);
         if ((1 << id) != c->targets) {
             float cw = MsGetChrWidth(id);
             float py = pos[1] - h * c->f150[2];
@@ -688,8 +709,8 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
             ret = 0.0f;
         }
         break;
-    case 11:
-        MsGetChrTargetInfo(id, 1, pos, &w, &h);
+    case BTL_MOVE_TARGET_CENTER:
+        MsGetChrTargetInfo(id, BTL_INFO_POSITION, pos, &w, &h);
         if ((1 << id) != c->targets) {
             ret = c->targetOffset;
             pos[1] -= h * c->f150[2];
@@ -697,17 +718,17 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
             ret = 0.0f;
         }
         break;
-    case 10:
+    case BTL_MOVE_CHARACTER_EDGE:
         MsGetChrPos(c->moveTargetId, pos);
         ret = MsGetChrWidth(c->moveTargetId) + MsGetChrWidth(id) + c->targetOffset;
         break;
-    case 12:
+    case BTL_MOVE_PREDICTED_TARGET:
         if ((1 << id) != c->targets) {
             g_BtlMoveFrame = c->attackNormalFrame + 1;
             if ((s8)c->moveAttack != 0) {
                 g_BtlMoveFrame -= c->moveFrame;
             }
-            MsGetChrTargetInfo(id, 12, pos, &w, &h);
+            MsGetChrTargetInfo(id, BTL_INFO_PREDICTED_POSITION, pos, &w, &h);
             {
                 float cw = MsGetChrWidth(id);
                 float py = pos[1] - h * c->f150[2];
@@ -716,19 +737,19 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
             }
         } else {
             ret = 0.0f;
-            MsGetChrTargetInfo(id, 1, pos, &w, &h);
+            MsGetChrTargetInfo(id, BTL_INFO_POSITION, pos, &w, &h);
             flag = -1;
         }
         break;
-    case 13:
+    case BTL_MOVE_ABOVE_BATTLE_POSITION:
         MsGetChrBtlPos(id, pos);
         pos[1] = MsGetChrGround(id) - MsGetChrHeight(id) * 0.25f;
         break;
-    case 14:
+    case BTL_MOVE_GROUND:
         MsGetChrPos(id, pos);
         pos[1] = MsGetChrGround(id);
         break;
-    case 17: {
+    case BTL_MOVE_AHEAD_OF_OWNER: {
         id = c->ownerId;
         MsGetChrPos(id, tmp);
         MsGetChrDir(id, &w);
@@ -736,8 +757,8 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
         MsAddPoint(pos, tmp, pos);
         break;
     }
-    case 7:
-    case 16:
+    case BTL_MOVE_SPLINE:
+    case BTL_MOVE_VELOCITY:
         break;
     }
     if (out_flag != 0) {
@@ -792,16 +813,16 @@ void MsSetMove(int id, int mode, int targetId, float initialSpeed, int frames, i
     float pos[4];
     float target[4];
     BtlChr *chr = MsGetChr(id);
-    int accelFrames = (frames * accelRatio) / 128;
-    int brakeFrames = (frames * brakeRatio) / 128;
+    int accelFrames = (frames * accelRatio) / MOVE_PHASE_SCALE;
+    int brakeFrames = (frames * brakeRatio) / MOVE_PHASE_SCALE;
 
-    chr->moveMode = mode & 0x3F;
+    chr->moveMode = mode & BTL_MOVE_MODE_MASK;
     chr->moveTargetPosSet = 0;
     chr->moveFrame = 0;
     chr->accelFrames = accelFrames;
     chr->brakeFrames = brakeFrames;
     chr->cruiseFrames = frames - accelFrames - brakeFrames;
-    if (mode & 0x40) {
+    if (mode & BTL_MOVE_KEEP_SPEED) {
         chr->initialSpeed = chr->moveSpeed;
     } else {
         chr->initialSpeed = initialSpeed;
@@ -815,7 +836,7 @@ void MsSetMove(int id, int mode, int targetId, float initialSpeed, int frames, i
     chr->moveStartPos[0] = pos[0];
     chr->moveStartPos[1] = pos[1];
     chr->moveStartPos[2] = pos[2];
-    if ((double)verticalAccel != 0.0) {
+    if (verticalAccel != 0.0) {
         chr->verticalAccel = verticalAccel;
         chr->moveArc = -1;
     } else {
@@ -824,7 +845,7 @@ void MsSetMove(int id, int mode, int targetId, float initialSpeed, int frames, i
     }
     MsGetMoveTargetPos(id, chr, chr->moveMode, target, 0);
     MsSubPoint(pos, target, pos);
-    if (((s8 *)chr)[0x34] == 0) {
+    if (chr->gravityMode == 0) {
         chr->moveDistance = MsVectorLen(pos);
     } else {
         chr->moveDistance = MsVectorLen2D(pos);
@@ -833,23 +854,25 @@ void MsSetMove(int id, int mode, int targetId, float initialSpeed, int frames, i
 }
 
 void MsMoveSplineSet(u32 i) {
-    if (i < 3) {
+    if (i < MOVE_SPLINE_COUNT) {
         g_BtlMoveSplineCounts[i] = 0;
     }
 }
 
 void MsMoveSplineRegist(u32 idx, int chr_id, int mode, const float *pos)
 {
-    if (idx < 3) {
+    if (idx < MOVE_SPLINE_COUNT) {
         int cnt = g_BtlMoveSplineCounts[idx];
-        if (cnt < 0x20) {
-            u_long128 *dst;
-            g_BtlMoveSplineCounts[idx] = cnt + 1;
-            dst = (u_long128 *)((u8 *)&g_BtlMoveSplineData[idx] + (cnt + 1) * sizeof(Vec4));
+        if (cnt < MOVE_SPLINE_POINTS) {
+            float *dst;
+            /* Slot zero holds ScriptSpline's header. */
+            int slot = cnt + 1;
+            g_BtlMoveSplineCounts[idx] = slot;
+            dst = g_BtlMoveSplineData[idx].slots[slot];
             if (pos != 0) {
                 MMI_COPY_VEC_T0(dst, pos);
             }
-            MsGetMoveTargetPos(chr_id, MsGetChr(chr_id), mode, (float *)dst, 0);
+            MsGetMoveTargetPos(chr_id, MsGetChr(chr_id), mode, dst, 0);
         }
     }
 }
@@ -861,14 +884,14 @@ void MsMoveSpline(s32 spline, s32 id, s32 frames, float homingRate, s32 turnSign
     s32 count;
 
     rate = homingRate;
-    if (spline >= 0 && spline < 3)
+    if (spline >= 0 && spline < MOVE_SPLINE_COUNT)
     {
         count = g_BtlMoveSplineCounts[spline];
         if (count > 0)
         {
             g_BtlMoveSplineData[spline].path.count = count;
             chr = MsGetChr(id);
-            chr->moveMode = 7;
+            chr->moveMode = BTL_MOVE_SPLINE;
             chr->moveFrames = frames;
             chr->accelFrames = spline;
             chr->moveTargetPosSet = 0;
@@ -885,7 +908,7 @@ void MsMoveSpline(s32 spline, s32 id, s32 frames, float homingRate, s32 turnSign
 }
 
 int MsMoveCheck(int id) {
-    return MsGetChr(id)->moveMode != 0;
+    return MsGetChr(id)->moveMode != BTL_MOVE_IDLE;
 }
 
 void MsSetChrHeight(int id) {
@@ -913,9 +936,9 @@ void MsGetChrPredictPos(int id, float *out)
         return;
     }
     MsGetChrPos(id, out);
-    mode = chr->moveMode & 0x7F;
+    mode = chr->moveMode & BTL_MOVE_WITHOUT_HOMING;
     cnt = chr->moveFrame;
-    if (mode == 7) {
+    if (mode == BTL_MOVE_SPLINE) {
         ScriptSpline *sp;
         cnt += g_BtlMoveFrame;
         if (cnt > chr->moveFrames) {
@@ -924,13 +947,13 @@ void MsGetChrPredictPos(int id, float *out)
         sp = &g_BtlMoveSplineData[chr->accelFrames].path;
         TkMtCalcSpline(tmp, sp->points, sp->count, (float)cnt / (float)chr->moveFrames);
         MsAddPoint(out, out, tmp);
-    } else if (mode != 0) {
+    } else if (mode != BTL_MOVE_IDLE) {
         float ret = MsGetMoveTargetPos(id, chr, chr->moveMode, tmp, &flag);
         if (flag == 0) {
             float dist;
             float len;
 
-            if (chr->moveMode & 0x80) {
+            if (chr->moveMode & BTL_MOVE_HOMING) {
                 float spd;
                 float accel;
                 float max_spd;
@@ -971,12 +994,12 @@ int MsGetChrMoveFrameRest(int id) {
     int r;
     int k;
     MsGetChrPos(id, pos);
-    k = c->moveMode & 0x7F;
+    k = c->moveMode & BTL_MOVE_WITHOUT_HOMING;
     r = 0;
-    if (k != 7) {
-        if (k != 0) {
+    if (k != BTL_MOVE_SPLINE) {
+        if (k != BTL_MOVE_IDLE) {
             MsGetMoveTargetPos(id, c, c->moveMode, tmp, 0);
-            if (c->moveMode & 0x80) {
+            if (c->moveMode & BTL_MOVE_HOMING) {
                 r = (int)(MsPointLen(pos, tmp) / c->maxSpeed);
             } else {
                 r = c->moveFrames - c->moveFrame;

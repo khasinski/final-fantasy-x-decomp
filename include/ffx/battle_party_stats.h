@@ -38,7 +38,13 @@ extern s8 g_BtlDebugFreeMp; /* also in s4.h */
 
 /* c_1B8BC8, c_1DF4E8, c_1E08F0 */
 int MsChrUnableToAct(int n);
-void MsAtelRequestAdd(int a, int b, int c, int d);
+/* MsAtelRequestExe uses the controller to select a scene bank, monster or camera request table. */
+enum BattleScriptController {
+    BTL_SCRIPT_SCENE = 2,
+    BTL_SCRIPT_MONSTER = 3,
+    BTL_SCRIPT_CAMERA = 4
+};
+void MsAtelRequestAdd(int controller, int source, int tag, int index);
 int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *caller, int *sameActor);
 void MsClearBodyHitBits(s32 h);
 
