@@ -12,6 +12,15 @@ enum {
     ATEL_PC_COUNT = 8
 };
 
+/* Native operations use a 4-bit table number and 12-bit index. */
+enum {
+    ATEL_NATIVE_TABLE_SHIFT = 12, ATEL_NATIVE_INDEX_MASK = 0xfff,
+    ATEL_NATIVE_FIELD = 0, ATEL_NATIVE_MATH = 1, ATEL_NATIVE_SCREEN = 4,
+    ATEL_NATIVE_CHARACTER = 5, ATEL_NATIVE_CAMERA = 6, ATEL_NATIVE_BATTLE = 7,
+    ATEL_NATIVE_MAP = 8, ATEL_NATIVE_PRINT = 9, ATEL_NATIVE_MOVIE = 11,
+    ATEL_NATIVE_DEBUG = 12, ATEL_NATIVE_ABILITY_MAP_DEBUG = 13, ATEL_NATIVE_TABLE_COUNT = 16
+};
+
 /* EvGameState.flags, shared by the script commands and the field loop. */
 enum {
     ATEL_CTRL_UC_SHIFT = 1,

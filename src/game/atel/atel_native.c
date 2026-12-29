@@ -32,35 +32,41 @@ extern const char g_AtelTraceActorRemoved[];
 int get_hdd_inst_info(void);
 void TkRefreshHDDMode(void);
 
+enum {
+    CONFIG_HDD_MODE = 0xE, HDD_INSTALLED = 1, HDD_FORMAT_ERROR_3 = 3,
+    DOLBY_OPTION_MASK = 1 << 7
+};
+
 void TkRefreshHDD(void)
 {
+    /* A literal in the test drops a saved register and shrinks the frame. */
 #ifdef FFX_TARGET_SEP28
-    /* DEBT(REG): keep the expected install status in s1 across the configuration calls. */
-    register int one EE_ONLY(__asm__("$17")) = 1;
+    /* The preview keeps the expected status in s1 across the configuration calls. */
+    register int installed EE_ONLY(__asm__("$17")) = HDD_INSTALLED;
 #else
-    int one = 1;
+    int installed = HDD_INSTALLED;
 #endif
     SaveMenu *menu = MsGetSaveMenu();
-    u8 *cfg = (u8 *)TkGetFFXCofingAdrs();
-    s32 flag = (menu->options.flags >> 13) & 1;
+    u8 *cfg = TkGetFFXCofingAdrs();
+    s32 enabled = (menu->options.flags >> SAVE_OPTION_HDD) & 1;
 
-    if (hdd_install_error_get() == 3 || get_hdd_inst_info() != one) {
-        flag = 0;
+    if (hdd_install_error_get() == HDD_FORMAT_ERROR_3 || get_hdd_inst_info() != installed) {
+        enabled = 0;
         ATEL_TRACE(g_AtelTraceNoHDD);
     }
-    cfg[0xE] = flag;
-    g_HddMode = flag;
+    cfg[CONFIG_HDD_MODE] = enabled;
+    g_HddMode = enabled;
     TkRefreshHDDMode();
 }
 
-void AtelSetDolby(int v)
+void AtelSetDolby(int enabled)
 {
     u32 *flags = &MsGetSaveMenu()->options.mask;
 
-    if (v) {
-        *flags |= 0x80;
+    if (enabled) {
+        *flags |= DOLBY_OPTION_MASK;
     } else {
-        *flags &= ~0x80;
+        *flags &= ~DOLBY_OPTION_MASK;
     }
     TkRefreshSoundMode();
 }
@@ -68,6 +74,7 @@ void AtelSetDolby(int v)
 void TkSndUpdate(void);
 void SndSqsAllVoiceTerminate(void);
 
+/* Drain sound commands every sixteen effects and every eight music IDs. */
 void AtelStopSoundAll(void)
 {
     int i;
@@ -79,8 +86,8 @@ void AtelStopSoundAll(void)
             TkSndUpdate();
         }
     }
-    SndMusicStop(-1);
-    SndMusicClear(-1);
+    SndMusicStop(ATEL_MUSIC_NONE);
+    SndMusicClear(ATEL_MUSIC_NONE);
     TkSyncV(0);
     TkSndUpdate();
     for (i = 0; i < 0x100; i++) {
@@ -93,8 +100,8 @@ void AtelStopSoundAll(void)
     }
     TkSyncV(0);
     TkSndUpdate();
-    SndMusicStop(-1);
-    SndMusicClear(-1);
+    SndMusicStop(ATEL_MUSIC_NONE);
+    SndMusicClear(ATEL_MUSIC_NONE);
     TkSyncV(0);
     TkSndUpdate();
     SndSqsAllVoiceTerminate();
@@ -112,49 +119,51 @@ float AtelGetActorFloatConstant(Actor *a, int i)
     return ((float *)((u8 *)a->blob + a->hdr->floatConstantsOffset))[i];
 }
 
-int AtelGetCommandSize(u8 a)
+int AtelGetCommandSize(u8 opcode)
 {
-    if (AtelCommandHasOperand(a)) {
+    if (AtelCommandHasOperand(opcode)) {
         return 3;
     }
     return 1;
 }
 
-u8 AtelGetSystemEventLevel(int type, int i)
+enum { SYSTEM_NO_LEVEL = 0xff, SYSTEM_NO_ENTRY = 0xffff, SYSTEM_DEFAULT_ENTRY = -1 };
+
+u8 AtelGetSystemEventLevel(int type, int event)
 {
-    u8 r = 0xFF;
+    u8 level = SYSTEM_NO_LEVEL;
 
     switch (type) {
-    case 1:
-        r = g_AtelSystemEventLevelsType1[i];
+    case ATEL_ACTOR_CHARACTER:
+        level = g_AtelSystemEventLevelsType1[event];
         break;
-    case 2:
-    case 3:
-        r = g_AtelSystemEventLevelsType2[i];
+    case ATEL_ACTOR_LINE:
+    case ATEL_ACTOR_BOX:
+        level = g_AtelSystemEventLevelsType2[event];
         break;
-    case 5:
-    case 6:
-        r = g_AtelSystemEventLevelsType5[i];
+    case ATEL_ACTOR_COMPACT_LINE:
+    case ATEL_ACTOR_COMPACT_BOX:
+        level = g_AtelSystemEventLevelsType5[event];
         break;
-    case 4:
+    case ATEL_ACTOR_NO_POSITION:
     default:
         break;
     }
-    return r;
+    return level;
 }
 
 AtelSystemEntries *AtelGetSystemEntriesByType(int type)
 {
     switch (type) {
-    case 2:
-    case 3:
+    case ATEL_ACTOR_LINE:
+    case ATEL_ACTOR_BOX:
         return &g_AtelSystemEntriesType2;
-    case 5:
+    case ATEL_ACTOR_COMPACT_LINE:
         return &g_AtelSystemEntriesType5;
-    case 6:
+    case ATEL_ACTOR_COMPACT_BOX:
         return &g_AtelSystemEntriesType6;
-    case 1:
-    case 4:
+    case ATEL_ACTOR_CHARACTER:
+    case ATEL_ACTOR_NO_POSITION:
     default:
         return &g_AtelSystemEntriesDefault;
     }
@@ -162,7 +171,7 @@ AtelSystemEntries *AtelGetSystemEntriesByType(int type)
 
 u16 AtelGetSystemEventEntry(int type, int event, AtelSystemEntries *entries)
 {
-    u16 entry = 0xFFFF;
+    u16 entry = SYSTEM_NO_ENTRY;
 
     if (entries == 0) {
         entries = AtelGetSystemEntriesByType(type);
@@ -182,23 +191,23 @@ int AtelEventSystemRequestDirectMain(int sender, int receiver, int event, int mo
     int type;
     int result = 0;
 
-    saved = AtelChangeCurrentCtrl(0);
+    saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     actor = AtelGetBasicWork(receiver);
     type = AtelGetActorType(receiver);
     level = AtelGetSystemEventLevel(type, event);
     if (entry < 0) {
         entry = AtelGetSystemEventEntry(type, event, actor->systemEntries);
     }
-    if (level != 0xFF && entry != 0xFFFF && ((actor->systemEventMask >> event) & 1)) {
+    if (level != SYSTEM_NO_LEVEL && entry != SYSTEM_NO_ENTRY && ((actor->systemEventMask >> event) & 1)) {
         switch (mode) {
         case ATEL_REQUIRE_FREE_LEVEL:
-            result = AtelRegistSignalWithoutSameLevel(sender, receiver, 0, level, entry);
+            result = AtelRegistSignalWithoutSameLevel(sender, receiver, ATEL_SIGNAL_REQUEST, level, entry);
             break;
         case ATEL_REQUIRE_FREE_ENTRY:
-            result = AtelRegistSignalWithoutSameTag(sender, receiver, 0, level, entry);
+            result = AtelRegistSignalWithoutSameTag(sender, receiver, ATEL_SIGNAL_REQUEST, level, entry);
             break;
         case ATEL_QUEUE_SIGNAL:
-            result = AtelRegistSignal(sender, receiver, 0, level, entry);
+            result = AtelRegistSignal(sender, receiver, ATEL_SIGNAL_REQUEST, level, entry);
             break;
         }
     }
@@ -208,17 +217,17 @@ int AtelEventSystemRequestDirectMain(int sender, int receiver, int event, int mo
 
 int AtelEventSystemRequestFreeLevel(int sender, int receiver, int event)
 {
-    return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_REQUIRE_FREE_LEVEL, -1);
+    return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_REQUIRE_FREE_LEVEL, SYSTEM_DEFAULT_ENTRY);
 }
 
 int AtelEventSystemRequestFreeEntry(int sender, int receiver, int event)
 {
-    return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_REQUIRE_FREE_ENTRY, -1);
+    return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_REQUIRE_FREE_ENTRY, SYSTEM_DEFAULT_ENTRY);
 }
 
 int AtelEventSystemRequestQueue(int sender, int receiver, int event)
 {
-    return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_QUEUE_SIGNAL, -1);
+    return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_QUEUE_SIGNAL, SYSTEM_DEFAULT_ENTRY);
 }
 
 int AtelEventSystemRequestQueueEntry(int sender, int receiver, int event, int entry)
@@ -247,10 +256,10 @@ int AtelEventSystemRequestByChar(Chr *chr, int event)
     int receiver;
     int result = 0;
 
-    saved = AtelChangeCurrentCtrl(0);
+    saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     receiver = AtelGetIDFromCharHandle(chr);
     if (receiver >= 0) {
-        result = AtelEventSystemRequestFreeLevel(0xFFFF, receiver, event);
+        result = AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, receiver, event);
     }
     AtelSetCurrentCtrl(saved);
     return result;
@@ -273,20 +282,21 @@ AtelOperation g_AtelOperationsEmpty[8] PAL_DATA("atel_empty") = {
 #undef EMPTY_OPERATION
 #endif
 
-AtelOperation *AtelGetOperation(u32 v)
+AtelOperation *AtelGetOperation(u32 opcode)
 {
-    return g_AtelNativeTables[v >> 12] + (v & 0xFFF);
+    return g_AtelNativeTables[opcode >> ATEL_NATIVE_TABLE_SHIFT] + (opcode & ATEL_NATIVE_INDEX_MASK);
 }
 
-void AtelSetNativeTable(int i, AtelOperation *p)
+void AtelSetNativeTable(int tableId, AtelOperation *operations)
 {
-    if (p) {
-        g_AtelNativeTables[i] = p;
+    if (operations) {
+        g_AtelNativeTables[tableId] = operations;
     } else {
-        g_AtelNativeTables[i] = g_AtelOperationsEmpty;
+        g_AtelNativeTables[tableId] = g_AtelOperationsEmpty;
     }
 }
 
+/* Every completed native leaves one result. A missing result handler supplies integer zero. */
 void AtelCallNativeWithResult(u32 opcode, Actor *a, AtelOpState *operand, ScriptCtx *ctx)
 {
     AtelFloatResult floatResult;
@@ -322,7 +332,7 @@ void AtelCallNative(u32 opcode, Actor *actor, AtelOpState *state, ScriptCtx *ctx
     AtelInvoke invoke;
     int flags;
 
-    if ((opcode >> 12) == 6) {
+    if ((opcode >> ATEL_NATIVE_TABLE_SHIFT) == ATEL_NATIVE_CAMERA) {
         flags = actor->flags34.w;
         if (!(flags & ATEL_CAMERA_ATTACHED)) {
             actor->flags34.w = flags | ATEL_CAMERA_OP_UNATTACHED;
@@ -334,7 +344,8 @@ void AtelCallNative(u32 opcode, Actor *actor, AtelOpState *state, ScriptCtx *ctx
     }
 }
 
-void func_20594F8(char *source, int size, int c, void *buffer, int capacity);
+enum { EVENT_DEBUG_BYTES = 0x100000, OTHER_DEBUG_BYTES = 0x20000 };
+void func_20594F8(char *source, int size, int scriptFlags, void *buffer, int capacity);
 void AtelSetUpCtrlWork(int id);
 void AtelInitSourceCodeDebugWork(int i, AtelDbgWork *dbg);
 void AtelInitActor(void);
@@ -344,7 +355,8 @@ void AtelSetBattleSceneGroup(int i);
 extern char g_AtelStrSetupChar[];
 extern char g_AtelStrSetupCharDone[];
 
-void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *messages, int arg4, AtelDbgWork *dbg)
+/* Only actor namespaces get execution state. The remaining namespaces still need their headers. */
+void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *messages, int scriptFlags, AtelDbgWork *dbg)
 {
     int actor_num = AtelGetActorNumber(bin);
     int ns_num = AtelGetNamespaceNumber(bin);
@@ -358,10 +370,10 @@ void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *m
             void *buffer = dbg->entries[i].buffer;
             int size = dbg->entries[i].size;
 
-            if (ctrl_id == 0) {
-                func_20594F8(source, size, arg4, buffer, 0x100000);
+            if (ctrl_id == ATEL_EVENT_CTRL) {
+                func_20594F8(source, size, scriptFlags, buffer, EVENT_DEBUG_BYTES);
             } else {
-                func_20594F8(source, size, arg4, buffer, 0x20000);
+                func_20594F8(source, size, scriptFlags, buffer, OTHER_DEBUG_BYTES);
             }
         }
     }
@@ -373,7 +385,7 @@ void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *m
     info.controller = ctrl_id;
     info.bin = 0;
     info.blob = bin;
-    info.scriptFlags = arg4;
+    info.scriptFlags = scriptFlags;
     for (i = 0; i < actor_num; i++) {
         ActorHdr *idx_work = AtelGetIndexWork(bin, i);
 
@@ -396,30 +408,33 @@ void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *m
     AtelInitActor();
 }
 
-void AtelCharSetUp(ScrBlobQ *p)
+/* Reserve space for extra characters after excluding line and background actors. */
+void AtelCharSetUp(ScrBlobQ *bin)
 {
-    EvGameState *res = AtelGetCtrlWork(0);
-    int n = res->actorCount;
+    enum { EXTRA_CHARACTERS = 8, MIN_CHARACTERS = 36 };
+    EvGameState *ctrl = AtelGetCtrlWork(ATEL_EVENT_CTRL);
+    int capacity = ctrl->actorCount;
 
-    n -= res->lineCount + res->eventLineCount + res->backgroundCount;
-    n += AtelGetBinHdrExpandAddChr(p);
-    n += 8;
-    if (n < 0x24) {
-        n = 0x24;
+    capacity -= ctrl->lineCount + ctrl->eventLineCount + ctrl->backgroundCount;
+    capacity += AtelGetBinHdrExpandAddChr(bin);
+    capacity += EXTRA_CHARACTERS;
+    if (capacity < MIN_CHARACTERS) {
+        capacity = MIN_CHARACTERS;
     }
     AtelPs2DebugString(g_AtelStrSetupChar2);
-    ATEL_TRACE(g_AtelTraceCharTotal, n);
-    Sg_EventjumpInit(n);
+    ATEL_TRACE(g_AtelTraceCharTotal, capacity);
+    Sg_EventjumpInit(capacity);
     ATEL_TRACE(g_AtelTraceCharRegistered);
 }
 
 #ifdef FFX_TARGET_JP
-void AtelActorSetUp(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, int e, AtelDbgWork *dbg, int g)
+void AtelActorSetUp(u8 *actorWork, ScrBlobQ *script, AtelTextEntry *messages, int scriptFlags, AtelDbgWork *dbg, int actorWorkSize)
 #else
-void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTextEntry *secondary, int e, AtelDbgWork *dbg, int g)
+void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *script, AtelTextEntry *messages, AtelTextEntry *secondary,
+                    int scriptFlags, AtelDbgWork *dbg, int actorWorkSize)
 #endif
 {
-    ScrBlobQ *bin = b;
+    ScrBlobQ *bin = script;
 #ifndef FFX_TARGET_JP
     AtelTextEntry *alternate = secondary ? secondary : messages;
 #endif
@@ -435,23 +450,23 @@ void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTe
             void *buffer = dbg->entries[i].buffer;
             int size = dbg->entries[i].size;
 
-            func_20594F8(source, size, e, buffer, 0x100000);
+            func_20594F8(source, size, scriptFlags, buffer, EVENT_DEBUG_BYTES);
         }
     }
-    ctrl = AtelRequireCtrlWork(0, bin, actorWork, g);
+    ctrl = AtelRequireCtrlWork(ATEL_EVENT_CTRL, bin, actorWork, actorWorkSize);
     ctrl->onEvent = AtelExecCtrlEvent;
     ctrl->messages = messages;
 #ifndef FFX_TARGET_JP
     ctrl->alternateMessages = alternate;
 #endif
     ctrl->onInit = 0;
-    AtelSetUpCtrlWork(0);
-    AtelChangeCurrentCtrl(0);
+    AtelSetUpCtrlWork(ATEL_EVENT_CTRL);
+    AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     info.initialize = 1;
-    info.controller = 0;
+    info.controller = ATEL_EVENT_CTRL;
     info.bin = 0;
     info.blob = bin;
-    info.scriptFlags = e;
+    info.scriptFlags = scriptFlags;
     for (i = 0; i < actor_num; i++) {
         ActorHdr *idx_work = AtelGetIndexWork(bin, i);
 
@@ -483,9 +498,9 @@ void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTe
 }
 
 #ifndef FFX_TARGET_JP
-void AtelActorSetUp(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *c, int d, AtelDbgWork *e, int f)
+void AtelActorSetUp(u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *messages, int scriptFlags, AtelDbgWork *dbg, int actorWorkSize)
 {
-    AtelActorSetUp2(actorWork, b, c, c, d, e, f);
+    AtelActorSetUp2(actorWork, bin, messages, messages, scriptFlags, dbg, actorWorkSize);
 }
 #endif
 
@@ -496,9 +511,9 @@ void AtelCharDispose(void)
     ATEL_TRACE(g_AtelTraceEventDisposed);
 }
 
-void AtelCtrlRemove(int a)
+void AtelCtrlRemove(int controllerId)
 {
-    AtelClearCtrlWorkActive(a);
+    AtelClearCtrlWorkActive(controllerId);
 }
 
 char *AtelGetActorLocalVarAdrs(Actor *actor, u32 off)
@@ -510,6 +525,7 @@ void AtelSetMyWorkAdrs(int idx, char *work_ptr);
 int AtelGetMyWorkSize(int idx);
 int MsAtelChrInit(int ctrl_id);
 
+/* Number the active actors across all binaries before appending the non-actor namespaces. */
 void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, void *localWork, void *actorWork, int ctrl_id, AtelCtrlHook onEvent)
 {
     AtelBasicInitInfo info;
@@ -524,7 +540,7 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
     int i;
     int j;
     ScrBlobQ *bin;
-    s32 sub;
+    s32 binFlags;
 
     ATEL_TRACE(g_AtelTraceBattleSetup, ctrl_id);
     ctrl = AtelRequireCtrlWork(ctrl_id, 0, actorWork, -1);
@@ -562,10 +578,10 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
     info.controller = ctrl_id;
     for (i = 0; i < count; i++) {
         bin = bins[i];
-        sub = scriptFlags ? scriptFlags[i] : 0;
+        binFlags = scriptFlags ? scriptFlags[i] : 0;
         total_actors = AtelGetActorNumber(bin);
         total_ns = AtelGetNamespaceNumber(bin);
-        info.scriptFlags = sub;
+        info.scriptFlags = binFlags;
         info.bin = i;
         info.blob = bin;
         for (j = 0; j < total_actors; j++) {
@@ -584,10 +600,10 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
     info.initialize = 0;
     for (i = 0; i < count; i++) {
         bin = bins[i];
-        sub = scriptFlags ? scriptFlags[i] : 0;
+        binFlags = scriptFlags ? scriptFlags[i] : 0;
         total_actors = AtelGetActorNumber(bin);
         total_ns = AtelGetNamespaceNumber(bin);
-        info.scriptFlags = sub;
+        info.scriptFlags = binFlags;
         info.bin = i;
         info.blob = bin;
         for (j = total_actors; j < total_ns; j++) {
@@ -603,10 +619,8 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
 
     MsAtelChrInit(ctrl_id);
     AtelInitActor();
-    AtelChangeCurrentCtrl(0);
+    AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 }
-
-void AtelSetUpCtrlWork(int a);
 
 void AtelActorRemove(void)
 {
@@ -616,8 +630,8 @@ void AtelActorRemove(void)
     int n;
 
     ATEL_TRACE(g_AtelTraceActorRemove);
-    old = AtelChangeCurrentCtrl(0);
-    AtelSetUpCtrlWork(0);
+    old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    AtelSetUpCtrlWork(ATEL_EVENT_CTRL);
     ctrl = AtelGetCurCtrlWork();
     n = ctrl->actorCount;
     for (; i < n; i++) {
@@ -638,7 +652,7 @@ void AtelActorRemove(void)
                 ATEL_TRACE(g_AtelTraceActorDispose, a->id, a->character);
                 TkCh_Dispose(a->character);
                 a->character = 0;
-                a->flags38.raw &= ~0x10;
+                a->flags38.raw &= ~ATEL_BIND_EFFECT;
             }
         }
     }
