@@ -19,12 +19,12 @@
 void func_002207E8(void) {
 }
 
-uptr func_002207F0(void)
+uptr TOMenuGetMainWorkAdrs(void)
 {
     return TO_BUF_MAIN_ADDR;
 }
 
-u32 func_002207F8(void)
+u32 TOMenuGetMainWorkSize(void)
 {
     return TO_BUF_MAIN_SIZE;
 }

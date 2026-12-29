@@ -306,8 +306,8 @@ int TOMenuAtelStart(void); /* no return value */
 void TOMenuAtelReq(int level, int receiver, int entry);
 void TOMenuToggleOpenParamHigh(s32 bits);
 void func_002207E8(void);
-uptr func_002207F0(void);
-u32 func_002207F8(void);
+uptr TOMenuGetMainWorkAdrs(void);
+u32 TOMenuGetMainWorkSize(void);
 uptr TOMenuGetHelpWorkAdrs(void);
 u32 TOMenuGetHelpWorkSize(void);
 uptr TOMenuGetPacketBuffTmpAdrs(void);

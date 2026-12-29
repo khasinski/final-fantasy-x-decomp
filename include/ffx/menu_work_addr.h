@@ -9,7 +9,7 @@
 /* Fixed work memory of the menus, between the battle overlay and the end of main memory. The original has the
    addresses as numbers in the code; the names are guessed from the use. The include of the type is up to the user.
    TO_BUF_*: integer addresses, see to_menu_data.c. The packet areas belong to TOSetPktBuffAdrs. */
-#define TO_BUF_MAIN_ADDR     0x1C80000 /* area of func_002207F0 */
+#define TO_BUF_MAIN_ADDR     0x1C80000 /* area of TOMenuGetMainWorkAdrs */
 #define TO_BUF_MAIN_SIZE     0x100000
 #define TO_BUF_SUB0_ADDR     0x1C80000 /* texture of the player faces */
 #define TO_BUF_SUB0_SIZE     0x20000
