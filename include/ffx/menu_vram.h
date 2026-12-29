@@ -34,6 +34,8 @@ enum {
     TO_VRAM_SUMMON_FACE = 0x3800, /* also the picture of TODrawUIPicture */
     TO_VRAM_FACE = 0x3A00,
     TO_VRAM_FONT = 0x3C00,
+    TO_VRAM_FONT_EXTRA = 0x3D00, /* glyphs from width tables 1 to 3 */
+    TO_VRAM_FONT_ALT = 0x3D40,   /* table 4 in TOGetFontInfoInterMode */
     TO_VRAM_ASCII_FONT = 0x3D80, /* g_TOTextureImage */
     TO_VRAM_ICON = 0x3DC0,       /* g_TOIconTexAdrs */
     TO_VRAM_MENU = 0x3E00,       /* g_TOMenuTexAdrs, shapes of sheet A */

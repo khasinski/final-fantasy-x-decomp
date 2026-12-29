@@ -22,7 +22,12 @@ enum {
 
 /* MESSAGE_INPUT encodes one to eight digits starting here. Width measurement
  * also accepts 0x58 through 0x5F, which the drawing code skips. */
-enum { MESSAGE_INPUT_ONE_DIGIT = 0x50, MESSAGE_INPUT_DIGITS = 8 };
+enum {
+    MESSAGE_INPUT_FIRST_CHOICE = 0x30, MESSAGE_INPUT_ONE_DIGIT = 0x50,
+    MESSAGE_INPUT_DIGITS = 8, MESSAGE_INPUT_END = 0xFF
+};
+enum { MESSAGE_SCAN_TEXT = 0, MESSAGE_SCAN_PAGE = 1, MESSAGE_SCAN_LINE = 3 };
+enum { MESSAGE_FONT_ITALIC = 0x40, MESSAGE_FONT_EDGE = 0x41 };
 
 /* Second byte of MESSAGE_POSITION. From 0x40 on: four times the rest is the new x; 0xE1 to 0xEF: 1 to 15 further. */
 enum {
