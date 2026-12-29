@@ -10,6 +10,37 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_core_ext.h"
+#include "ffx/battle_ids.h"
+#include "ffx/effect_overlay.h"
+#include "ms_move.h"
+
+enum BattleListMode {
+    LIST_AEONS = 5,
+    LIST_PLAYERS = 8,
+    LIST_PARTICIPATING_PLAYERS = 9,
+    LIST_SWITCH_CANDIDATES = 10,
+    LIST_PARTICIPATING_MONSTERS = 11,
+    LIST_BOTH_SIDES = 16,
+    LIST_MONSTERS_WITH_CURSOR = 19
+};
+
+enum {
+    PARTY_ORDER_SLOTS = 7,
+    EFFECT_EXIT_MOTION = 0x12,
+    EFFECT_RETURN_MOTION = 0x32,
+    STONE_MOTION = 0x4F,
+    STONE_DEATH_EFFECT = 7,
+    RNG_HIT_ORDER = 16,
+    RNG_YOJIMBO = 17
+};
+
+/* When the script cannot continue, the debugger reports the wait reason
+ * in the effect ID slot and the actor responsible, if any. */
+enum BattleWaitReason {
+    WAIT_DEATH_OR_ACTION = 0xDD,
+    WAIT_BATTLE_QUEUE = 0xDE,
+    WAIT_MOTION_OR_EFFECT = 0xDF
+};
 
 void MsEffectChrMotionOut(u8 id)
 {
@@ -21,7 +52,7 @@ void MsEffectChrMotionOut(u8 id)
         c->dying = 0;
         c->battlePosition.kind += BTL_POS_ESCAPE_DELTA;
         c->movePosition.kind = c->battlePosition.kind;
-        MsSetMotion(id, 0x12, 1, 0, 1, 0, 0);
+        MsSetMotion(id, EFFECT_EXIT_MOTION, 1, 0, 1, 0, 0);
     }
 }
 
@@ -41,7 +72,7 @@ void MsEffectChrMotionIn(u8 id)
         MsSetChrPosReset(id, pos);
         MsStatusEffectCheck(id);
         MsSetWeaponEffectAttribute(id, c);
-        MsSetMotion(id, 0x32, 1, 0, 1, 0, 0);
+        MsSetMotion(id, EFFECT_RETURN_MOTION, 1, 0, 1, 0, 0);
     }
 }
 
@@ -59,7 +90,7 @@ int MsEffectChrGetLoveLoveMax(void) {
     int best_id = -1;
     int best_val = -1;
     int i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i <= BTL_RIKKU; i++) {
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
             printf(g_MsLoveDebugFmt, i, MsGetRamChrFemale(i), MsGetSavePlyJoin(i),
@@ -68,7 +99,7 @@ int MsEffectChrGetLoveLoveMax(void) {
 #endif
         if (MsGetRamChrFemale(i) != 0 && MsGetSavePlyJoin(i) != 0 &&
             MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 &&
-            (btl.underwater == 0 || i == 6)) {
+            (btl.underwater == 0 || i == BTL_RIKKU)) {
             int val = g_SaveData.loveParams[i];
             if (best_val < val) {
                 best_val = val;
@@ -115,6 +146,10 @@ void func_001E4F50(int id) {
 
 extern u8 g_BtlBattleList[];
 
+/* An inline function here increases the MsGetBattleList stack frame. */
+#define LIST_PARTICIPANT(c) ((c)->inUse != 0 && (c)->condition.bytes.escaped == 0 && \
+                             ((c)->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0)
+
 u8 *MsGetBattleList(int mode, int *out) {
     int count = 0;
     int total;
@@ -124,33 +159,34 @@ u8 *MsGetBattleList(int mode, int *out) {
     u8 *res = g_BtlBattleList;
 
     switch (mode) {
-    case 5:
-        for (i = 0; i < 0x12; i++) {
+    case LIST_AEONS:
+        for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
             if (MsGetChr(i)->inUse != 0 && MsGetRamChrSummon(i) != 0) {
                 res[count++] = i;
             }
         }
         break;
-    case 8:
-        for (i = 0; i < 0x12; i++) {
+    case LIST_PLAYERS:
+        for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
             if (MsGetChr(i)->inUse != 0) {
                 res[count++] = i;
             }
         }
         break;
-    case 9:
-    case 16:
-        for (i = 0; i < 7; i++) {
+    case LIST_PARTICIPATING_PLAYERS:
+    case LIST_BOTH_SIDES:
+        /* Preserve party order, then append missing players by actor ID. */
+        for (i = 0; i < PARTY_ORDER_SLOTS; i++) {
             BtlChr *c;
             id = g_BtlParty[i];
             c = MsGetChr(id);
-            if (id != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (id != BTL_NO_ACTOR && LIST_PARTICIPANT(c)) {
                 res[count++] = id;
             }
         }
-        for (i = 0; i < 0x12; i++) {
+        for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
             BtlChr *c = MsGetChr(i);
-            if ((c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) || btl.exchangedForSummonId == i) {
+            if (LIST_PARTICIPANT(c) || btl.exchangedForSummonId == i) {
                 int add = 1;
                 for (j = 0; j < count; j++) {
                     if (res[j] == i) {
@@ -163,37 +199,38 @@ u8 *MsGetBattleList(int mode, int *out) {
                 }
             }
         }
-        if (mode == 9) {
+        if (mode == LIST_PARTICIPATING_PLAYERS) {
             break;
         }
-    case 11:
-        for (i = 0; i < 8; i++) {
+        /* fall through */
+    case LIST_PARTICIPATING_MONSTERS:
+        for (i = 0; i < BTL_MON_COUNT; i++) {
             BtlChr *c = MsGetMon(i);
-            if (c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
-                res[count++] = i + 0x14;
+            if (LIST_PARTICIPANT(c)) {
+                res[count++] = i + BTL_MON_TOP;
             }
         }
         break;
-    case 19:
-        for (i = 0; i < 8; i++) {
+    case LIST_MONSTERS_WITH_CURSOR:
+        for (i = 0; i < BTL_MON_COUNT; i++) {
             BtlChr *c = MsGetMon(i);
             if (c->chrNum != 0xFFFF && c->cursorOn != 0) {
-                res[count++] = i + 0x14;
+                res[count++] = i + BTL_MON_TOP;
             }
         }
         break;
-    case 10:
-        for (i = 0; i < 0x11; i++) {
+    case LIST_SWITCH_CANDIDATES:
+        for (i = 0; i < (int)sizeof(btl.reserves); i++) {
             BtlChr *c;
             id = btl.reserves[i];
             c = MsGetChr(id);
-            if (id != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && btl.exchangedForSummonId != i) {
+            if (id != BTL_NO_ACTOR && LIST_PARTICIPANT(c) && btl.exchangedForSummonId != i) {
                 res[count++] = id;
             }
         }
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < BTL_VALEFOR; i++) {
             BtlChr *c = MsGetChr(i);
-            if (c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0 && btl.exchangedForSummonId != i) {
+            if (LIST_PARTICIPANT(c) && btl.exchangedForSummonId != i) {
                 int add = 1;
                 for (j = 0; j < count; j++) {
                     if (res[j] == i) {
@@ -208,14 +245,16 @@ u8 *MsGetBattleList(int mode, int *out) {
         }
         break;
     }
-    for (total = count; count < 0x1F; count++) {
-        res[count] = 0xFF;
+    for (total = count; count < BTL_CHR_MAX; count++) {
+        res[count] = BTL_NO_ACTOR;
     }
     if (out != 0) {
         *out = total;
     }
     return res;
 }
+
+#undef LIST_PARTICIPANT
 
 u8 *MsGetTargetList(int characterId, int *out) {
     u8 id = (u8)characterId;
@@ -237,15 +276,15 @@ u8 *MsGetTargetList(int characterId, int *out) {
             mask = c->targets;
         }
         seen = 0;
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < PARTY_ORDER_SLOTS; i++) {
             u8 chr_id = g_BtlParty[i];
-            if (chr_id != 0xFF && ((mask >> chr_id) & 1)) {
+            if (chr_id != BTL_NO_ACTOR && ((mask >> chr_id) & 1)) {
                 res[count] = chr_id;
                 seen |= 1 << chr_id;
                 count++;
             }
         }
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             if ((mask >> i) & 1) {
                 if (!((seen >> i) & 1)) {
                     res[count] = i;
@@ -253,8 +292,8 @@ u8 *MsGetTargetList(int characterId, int *out) {
                 }
             }
         }
-        for (total = count; count < 0x1F; count++) {
-            res[count] = 0xFF;
+        for (total = count; count < BTL_CHR_MAX; count++) {
+            res[count] = BTL_NO_ACTOR;
         }
     }
     if (out != 0) {
@@ -268,12 +307,12 @@ int MsGetChrLinkSet(int id, int mask) {
         BtlChr *c = MsGetChr(id);
         int parent = c->linkParent;
         mask |= 1 << id;
-        if (parent != 0xFF) {
+        if (parent != BTL_NO_ACTOR) {
             mask = MsGetChrLinkSet(parent, mask);
         }
         if (c->linkCount != 0) {
             int i;
-            for (i = 0; i < 31; i++) {
+            for (i = 0; i < BTL_CHR_MAX; i++) {
                 parent = MsGetChr(i)->linkParent;
                 if (parent == id) {
                     mask = MsGetChrLinkSet(i, mask);
@@ -297,15 +336,15 @@ u8 *MsGetTargetLinkList(u8 id, int *out) {
 
         res = c->linkedTargets;
         linked = 0;
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             id = list[i];
-            if (id != 0xFF) {
+            if (id != BTL_NO_ACTOR) {
                 direct |= 1 << id;
                 linked = MsGetChrLinkSet(id, linked);
             }
             res[i] = id;
         }
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             if (!((direct >> i) & 1)) {
                 if ((linked >> i) & 1) {
                     res[count] = i;
@@ -320,7 +359,6 @@ u8 *MsGetTargetLinkList(u8 id, int *out) {
     return res;
 }
 
-int MsGetDamageInfo(int a, int b, int *x, int *y, int *z);
 extern char g_MsTargetListOverErrMsg[];
 
 u8 *MsGetTargetRandomList(int characterId, int *out, int shuffle) {
@@ -341,7 +379,7 @@ u8 *MsGetTargetRandomList(int characterId, int *out, int shuffle) {
             int hitCount = MsGetDamageInfo(id, target, 0, 0, 0);
 
             for (j = 0; j < hitCount; j++) {
-                if (count < 0x40) {
+                if (count < (int)sizeof(MsGetChr(id)->hitTargets)) {
                     res[count] = target;
                     count++;
                 } else {
@@ -351,8 +389,8 @@ u8 *MsGetTargetRandomList(int characterId, int *out, int shuffle) {
         }
         if (shuffle != 0) {
             for (i = 0; i < count; i++) {
-                int idx1 = brnd(0x10) % count;
-                int off = count >= 3 ? brnd(0x10) % (count - 2) : 0;
+                int idx1 = brnd(RNG_HIT_ORDER) % count;
+                int off = count >= 3 ? brnd(RNG_HIT_ORDER) % (count - 2) : 0;
                 int idx2 = (idx1 + off + 1) % count;
                 u8 tmp = res[idx1];
 
@@ -395,8 +433,8 @@ u8 *MsGetTargetSortList(int chr_id, int *out_cnt, int mode) {
 
     if (MsBtlChrNumCheck(id) != 0) {
         list = MsGetTargetList(id, &cnt);
-        MsGetChrInfo(1, MsGetChrBit(id, -14, 0, 1), 0, partyCenter);
-        MsGetChrInfo(1, MsGetChrBit(id, -15, 0, 1), 0, monsterCenter);
+        MsGetChrInfo(BTL_INFO_POSITION, MsGetChrBit(id, BTL_SELECT_PARTY, 0, 1), 0, partyCenter);
+        MsGetChrInfo(BTL_INFO_POSITION, MsGetChrBit(id, BTL_SELECT_MONSTERS, 0, 1), 0, monsterCenter);
         for (i = 0; i < cnt; i++) {
             u8 t = list[i];
             chr = MsGetChr(t);
@@ -428,6 +466,8 @@ u8 *MsGetTargetSortList(int chr_id, int *out_cnt, int mode) {
 
 float sqrtf(float x);
 
+/* Signed projection in the XZ plane, along the line in nonzero modes
+ * and perpendicular to it in mode zero. */
 float MsLineSideDist(int mode, float *origin, float *end, float *point) {
     float dx, dz, d, len;
 
@@ -478,18 +518,18 @@ int MsCheckSummon(int id, BtlChr *c, int mode, BattleCommand *command) {
         int i;
         u16 commandId;
         switch (id) {
-        case 14:
+        case BTL_YOJIMBO:
             for (i = 0; i < 2; i++) {
                 commandId = command->actions[actionIndex].commandIds[i];
                 switch (commandId) {
-                case 0x3123:
+                case BTL_CMD_PAY:
                     c->fAB4 = 1;
                     ret = 0;
-                    MsActionRequest(id, 0xFF, 9, 1, mode, command);
+                    MsActionRequest(id, BTL_NO_ACTOR, 9, 1, mode, command);
                     break;
-                case 0x3057:
+                case BTL_CMD_DISMISS_ALT:
                     ret = 0;
-                    MsActionRequest(id, 0xFF, 0xA, 1, 2, 0);
+                    MsActionRequest(id, BTL_NO_ACTOR, 0xA, 1, 2, 0);
                     break;
                 }
                 if (ret == 0) {
@@ -497,42 +537,42 @@ int MsCheckSummon(int id, BtlChr *c, int mode, BattleCommand *command) {
                 }
             }
             break;
-        case 15:
-        case 16:
-        case 17:
+        case BTL_CINDY:
+        case BTL_SANDY:
+        case BTL_MINDY:
             for (i = 0; i < 2; i++) {
                 int act = 0;
                 commandId = command->actions[actionIndex].commandIds[i];
                 switch (commandId) {
-                case 0x3124:
+                case BTL_CMD_DO_AS_YOU_WILL:
                     act = 0xD;
                     break;
-                case 0x3125:
+                case BTL_CMD_ONE_MORE_TIME:
                     act = 0xE;
                     break;
-                case 0x3126:
+                case BTL_CMD_FIGHT:
                     act = 0xF;
                     break;
-                case 0x3127:
+                case BTL_CMD_GO_GO:
                     act = 0x10;
                     break;
-                case 0x3128:
+                case BTL_CMD_HELP_EACH_OTHER:
                     act = 0x11;
                     break;
-                case 0x3129:
+                case BTL_CMD_COMBINE_POWERS:
                     act = 0x12;
                     break;
-                case 0x312A:
+                case BTL_CMD_DEFENSE:
                     act = 0x13;
                     break;
-                case 0x312B:
+                case BTL_CMD_ARE_YOU_ALL_RIGHT:
                     act = 0x14;
                     break;
                 }
                 if (act != 0) {
                     c->fAB4 = 1;
                     ret = 0;
-                    MsActionRequest(id, 0xFF, act, 1, mode, command);
+                    MsActionRequest(id, BTL_NO_ACTOR, act, 1, mode, command);
                     break;
                 }
             }
@@ -544,8 +584,8 @@ int MsCheckSummon(int id, BtlChr *c, int mode, BattleCommand *command) {
 
 int MsDeathYoujinbou(int id) {
     int r = -1;
-    if (id == 0xE) {
-        r = MsActionRequest(0xE, 0xFF, 0xB, 1, 2, 0);
+    if (id == BTL_YOJIMBO) {
+        r = MsActionRequest(BTL_YOJIMBO, BTL_NO_ACTOR, 0xB, 1, 2, 0);
     }
     return r;
 }
@@ -592,7 +632,7 @@ int MsStoneEffectProcess(void) {
             for (k = 0; k < btl.effects.bytes.stoneCount; k++) {
                 btl.stoneQueue[k] = btl.stoneQueue[k + 1];
             }
-            if (MsDeathEffectStart(i, 7)) {
+            if (MsDeathEffectStart(i, STONE_DEATH_EFFECT)) {
                 btl.effects.bytes.stoneActive++;
             }
         }
@@ -608,7 +648,7 @@ int MsStoneEffectCheck(void)
 void MsStoneMove(int id, BtlChr *c)
 {
     btl.effects.bytes.stoneMoves++;
-    MsSetMotion(id, 0x4F, 1, 0, 1, 0, 0);
+    MsSetMotion(id, STONE_MOTION, 1, 0, 1, 0, 0);
 }
 
 int MsGetNativePollResult(int *sameActor)
@@ -674,7 +714,7 @@ int Native_7009_ChrSetGravMode(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     int flag = AtelPopStackInteger(ctx, arg) & 1;
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id);
         if (flag) {
             MsSetChrGravity(id, 0);
@@ -690,7 +730,7 @@ int Native_7033_btlSetEnMapID(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     int flag = AtelPopStackInteger(ctx, arg) & 1;
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id)->enMapId = flag;
     }
     return 0;
@@ -701,7 +741,7 @@ int Native_7055_btlSetBodyHit(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     int flag = AtelPopStackInteger(ctx, arg) & 1;
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         msSetChrBodyHit(MsGetChr(id), 0, flag);
     }
     return 0;
@@ -712,7 +752,7 @@ int Native_7029_btlSetFlying(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     int flag = AtelPopStackInteger(ctx, arg) & 1;
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id)->flying = flag;
     }
     return 0;
@@ -722,7 +762,7 @@ int Native_700a_btlSetHeight(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     float offset = AtelPopStackFloat(a, ctx);
     int mode = AtelPopStackInteger(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         BtlChr *c = MsGetChr(id);
         c->heightMode = mode;
         c->battleHeightOffset = offset;
@@ -818,7 +858,7 @@ int Native_70df_btlCheckBtlScene(Actor *ctx, AtelOpState *unused, ScriptCtx *arg
 int Native_702f_btlOut(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
     u8 id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         BtlChr *c = MsGetChr(id);
         Chr *chr;
         c->adjustPos = 0;
@@ -915,20 +955,21 @@ int Native_703e_btlWait_Poll(void) {
     if (btl.turnEndActor >= 0 || btl.pauseCount != 0 || btl.effectOverlayBusy != 0 || btl.commandQueue.count != 0 || btl.messages.count != 0) {
         btl.effects.bytes.actorId = -1;
         ret = 0;
-        btl.effects.bytes.effectId = 0xDE;
+        btl.effects.bytes.effectId = WAIT_BATTLE_QUEUE;
 #ifdef BTL_NATIVE_TRACE
         if (btl.debugTrace != 0) {
             printf(g_MsWaitIdleCountsFmt, btl.turnEndActor, btl.pauseCount, btl.effectOverlayBusy, btl.commandQueue.count);
         }
 #endif
     } else {
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             BtlChr *c = MsGetChr(i);
             int hit = 0;
 
-            if (c->participation.bytes.active != 0 && (c->adjustPos != 0 || c->motionPlaying != 0 || c->effectState != 0)) {
+            if (c->participation.bytes.active != 0 &&
+                (c->adjustPos != 0 || c->motionPlaying != 0 || c->effectState != EFFECT_STATE_IDLE)) {
                 btl.effects.bytes.actorId = i;
-                btl.effects.bytes.effectId = 0xDF;
+                btl.effects.bytes.effectId = WAIT_MOTION_OR_EFFECT;
 #ifdef BTL_NATIVE_TRACE
                 if (btl.debugTrace != 0) {
                     printf(g_MsWaitIdleChrMotionFmt, i, c->adjustPos, c->motionPlaying, c->effectState);
@@ -937,7 +978,7 @@ int Native_703e_btlWait_Poll(void) {
                 hit = 1;
             } else if (c->inUse != 0 && (c->dying != 0 || c->actionState != 0)) {
                 btl.effects.bytes.actorId = i;
-                btl.effects.bytes.effectId = 0xDD;
+                btl.effects.bytes.effectId = WAIT_DEATH_OR_ACTION;
 #ifdef BTL_NATIVE_TRACE
                 if (btl.debugTrace != 0) {
                     printf(g_MsWaitIdleChrDeathFmt, i, c->dying, c->actionState);
@@ -975,7 +1016,7 @@ int Native_703f_camReq(Actor *actor, int *out, ScriptCtx *ctx) {
         printf(g_MsScriptCallFmt, request);
     }
 #endif
-    r = MsAtelRequestCamera(tag, 0xFF, request, 0xFFFF, 1, 2, actor, &sameActor);
+    r = MsAtelRequestCamera(tag, BTL_NO_ACTOR, request, 0xFFFF, 1, 2, actor, &sameActor);
     *out = sameActor;
     return r;
 }
@@ -1187,7 +1228,7 @@ int Native_70b4_btlFadeOutWeapon(Actor *ctx)
     u8 id = *AtelGetBattleIdAdrs2(ctx);
     BtlChr *c;
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         c = MsGetChr(id);
         c->weaponFadeFrames = 8;
         MsResetWeaponEffectAttribute(id, c);
@@ -1198,7 +1239,7 @@ int Native_70b4_btlFadeOutWeapon(Actor *ctx)
 
 int Native_7079_btlResetWeapon(Actor *a) {
     u8 id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         BtlChr *c;
 #ifdef BTL_NATIVE_TRACE
         printf(g_MsResetWeaponFmt, id);
@@ -1296,15 +1337,15 @@ int Native_70ee_btlGetYoujinboCommand(Actor *a, AtelOpState *unused, ScriptCtx *
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     int sum = y + x;
-    int command = 0x30E2;
-    if (sum < 0x20) {
-        command = 0x30DE;
-    } else if (sum < 0x30) {
-        command = 0x30DF;
-    } else if (sum < 0x3F) {
-        command = 0x30E0;
-    } else if (sum <= 0x4F) {
-        command = 0x30E1;
+    int command = BTL_CMD_ZANMATO;
+    if (sum < 32) {
+        command = BTL_CMD_DAIGORO;
+    } else if (sum < 48) {
+        command = BTL_CMD_KOZUKA;
+    } else if (sum < 63) {
+        command = BTL_CMD_WAKIZASHI;
+    } else if (sum <= 79) {
+        command = BTL_CMD_WAKIZASHI_ALT;
     }
 #ifdef BTL_NATIVE_TRACE
     printf(g_MsSetCommandFmt, command, y, x);
@@ -1313,7 +1354,7 @@ int Native_70ee_btlGetYoujinboCommand(Actor *a, AtelOpState *unused, ScriptCtx *
 }
 
 int Native_70eb_btlGetYoujinboRandom(void) {
-    return brnd(0x11);
+    return brnd(RNG_YOJIMBO);
 }
 
 int Native_70e3_btlGetEffectMemory(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
@@ -1369,7 +1410,7 @@ int Native_7126_btlSetChrNoDispose(Actor *ctx, AtelOpState *unused, ScriptCtx *a
     int i;
 
     if (id < 0) {
-        id = 0xFF;
+        id = BTL_NO_ACTOR;
     } else {
         MsGetChr(id)->noDispose = 1;
         for (i = 0; i < 2; i++) {
@@ -1384,7 +1425,7 @@ int Native_7000_btlTerminateAction(Actor *ctx)
 {
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id)->fAB2 = 0;
     }
     return 0;
@@ -1395,14 +1436,14 @@ int Native_7012_btlTerminateEffect(Actor *ctx)
     u8 id = *AtelGetBattleIdAdrs2(ctx);
     BtlChr *c;
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         c = MsGetChr(id);
         c->fF5 = 0;
         switch (c->effectState) {
-        case 2:
-            c->effectState = 3;
+        case EFFECT_STATE_WAIT_MOTION:
+            c->effectState = EFFECT_STATE_WAIT_READY;
             break;
-        case 9:
+        case EFFECT_STATE_WEAPON_FADE:
             c->motionPlaying = 0;
             break;
         default:
@@ -1419,7 +1460,7 @@ int Native_7016_btlTerminateMotion(Actor *a, void *op, ScriptCtx *ctx) {
     u32 id = *idp;
     BtlChr *c = MsGetChr(id);
 
-    if (id != 0xFF && c->motionDisabled == 0) {
+    if (id != BTL_NO_ACTOR && c->motionDisabled == 0) {
         MsTerminateMotion(c);
         c->nextMotion = motion;
 #ifdef BTL_NATIVE_TRACE
