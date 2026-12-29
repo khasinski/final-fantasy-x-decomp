@@ -69,6 +69,8 @@ enum AtelControlFlags {
 #define ATEL_CTRL_UC_RECOVERY 0x80000000U
 #define ATEL_CTRL_UC_BLOCKED (ATEL_CTRL_UC_RECOVERY | ATEL_CTRL_REWARD_MESSAGE | ATEL_CTRL_SELECTING)
 
+enum { ATEL_BATTLE_NONE, ATEL_BATTLE_ACTIVE, ATEL_BATTLE_END };
+
 /* The September overlay status display names the three users of the
  * shared area and their completion states in the same order. */
 enum AtelOverlayStatus {
@@ -84,12 +86,13 @@ enum AtelOverlayStatus {
 /* The event loop gates encounters, pause and reset separately. */
 enum {
     ATEL_JUMP_PENDING_SHIFT = 1,
+    ATEL_PAUSE_REQUEST_SHIFT = 2,
     ATEL_PAUSE_ENABLE_SHIFT = 3,
     ATEL_INPUT_READY_SHIFT = 4,
     ATEL_RESET_ENABLE_SHIFT = 6,
     ATEL_ENCOUNTERS = 1,
     ATEL_JUMP_PENDING = 1 << ATEL_JUMP_PENDING_SHIFT,
-    ATEL_PAUSE_REQUEST = 1 << 2,
+    ATEL_PAUSE_REQUEST = 1 << ATEL_PAUSE_REQUEST_SHIFT,
     ATEL_PAUSE_ENABLE = 1 << ATEL_PAUSE_ENABLE_SHIFT,
     ATEL_INPUT_READY = 1 << ATEL_INPUT_READY_SHIFT,
     ATEL_RESET_ENABLE = 1 << ATEL_RESET_ENABLE_SHIFT
@@ -167,6 +170,15 @@ enum {
 enum { ATEL_SIGNAL_LEVEL_MASK = 0xf, ATEL_DECODE_ANY_LEVEL = 10 };
 enum { ATEL_DEBUG_NORMAL, ATEL_DEBUG_STEP, ATEL_DEBUG_RUN_TO_PAUSE, ATEL_DEBUG_PAUSED };
 enum { ATEL_EXEC_STEP = 0x4000, ATEL_EXEC_BREAKPOINT = 0x8000 };
+
+/* ActorFlags.execState records where the interpreter yielded. */
+enum {
+    ATEL_EXEC_RUNNING = 1,
+    ATEL_EXEC_WAIT_SIGNAL,
+    ATEL_EXEC_RETURN,
+    ATEL_EXEC_RETURN_BASE,
+    ATEL_EXEC_LIMIT
+};
 
 /* Indices in g_AtelErrorNames. */
 enum AtelError {

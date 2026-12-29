@@ -376,7 +376,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     a->flags34.b.b0 = 0;
     a->flags34.b.ucEnabled = 0;
     a->flags34.b.ucCtrlCharEnabled = 0;
-    a->flags34.b.execState = 1;
+    a->flags34.b.execState = ATEL_EXEC_RUNNING;
     a->flags34.b.triggerMode = 0;
     a->flags34.b.b15 = 0;
     a->flags34.b.triggerDirty = 0;
@@ -733,7 +733,7 @@ EvGameState *AtelRequireCtrlWork(int controllerId, ScrBlobQ *script, u8 *actorWo
     r->flags.init.rewardMessage = 0;
     r->flags.init.ucRecovery = 0;
     r->flags.init.blockOnChoice = 1;
-    r->flags.init.battleState = 0;
+    r->flags.init.battleState = ATEL_BATTLE_NONE;
     r->flags.init.interactLove = 1;
     r->flags.init.userControl = 0;
     r->flags.init.controlCharacter = 0;
