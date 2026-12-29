@@ -289,12 +289,12 @@ void MsSetWeaponName(SaveEquipment *r)
     MsWeaponName(r->nameId, r->owner, 0, &r->model);
 }
 
-int MsApUp(int idx, BtlChr *c, int v, int r) {
+int MsApUp(int idx, BtlChr *c, int ap, int gilMultiplier) {
     if (c->condition.bytes.escaped == 0) {
         int add = 0;
-        if (!((c->params.abilityFlags[1] >> BTL_AB1_NO_AP) & 1)) add = v;
+        if (!((c->params.abilityFlags[1] >> BTL_AB1_NO_AP) & 1)) add = ap;
         if (c->participation.bytes.active != 0 && c->condition.bytes.death == 0) {
-            if ((c->params.abilityFlags[1] >> BTL_AB1_GILLIONAIRE) & 1) r = 2;
+            if ((c->params.abilityFlags[1] >> BTL_AB1_GILLIONAIRE) & 1) gilMultiplier = 2;
             if ((c->params.abilityFlags[1] >> BTL_AB1_TRIPLE_AP) & 1) {
                 add *= 3;
             } else {
@@ -303,68 +303,68 @@ int MsApUp(int idx, BtlChr *c, int v, int r) {
         }
         btlgetdata.nextAP[idx] = MsCheckRange(btlgetdata.nextAP[idx] + add, 0, MAX_REWARD_AP);
     }
-    return r;
+    return gilMultiplier;
 }
 
 float sqrtf(float x);
 
-void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
+void MsGetItem(int attacker, BtlChr *target, BtlItemSlot *items, int overkill, int savedFlags2) {
     u16 *item_id;
     u8 *item_cnt;
     int ap;
     int gil;
-    int r;
+    int gilMultiplier;
     int i;
     int roll;
     int rareRoll;
 
-    if (a2 != 0) {
-        if (a3 != 0) {
-            ap = a2->ap[1];
-            item_id = a2->drops[1].itemIds;
-            item_cnt = a2->drops[1].quantities;
+    if (items != 0) {
+        if (overkill != 0) {
+            ap = items->ap[1];
+            item_id = items->drops[1].itemIds;
+            item_cnt = items->drops[1].quantities;
         } else {
-            ap = a2->ap[0];
-            item_id = a2->drops[0].itemIds;
-            item_cnt = a2->drops[0].quantities;
+            ap = items->ap[0];
+            item_id = items->drops[0].itemIds;
+            item_cnt = items->drops[0].quantities;
         }
 #ifdef FFX_TARGET_SEP28
-        if (a3 != 0) {
+        if (overkill != 0) {
             printf(g_MsRewardOverkillFmt);
         }
-        printf(g_MsRewardValueFmt, a2->gil, ap);
+        printf(g_MsRewardValueFmt, items->gil, ap);
 #endif
         if (btl.multiplyAP100 != 0) {
             ap *= 100;
         }
-        gil = a2->gil;
-        r = 1;
+        gil = items->gil;
+        gilMultiplier = 1;
         if (btl.multiplyGil100 != 0) {
             gil *= 100;
         }
         for (i = 0; i < REWARD_CHARACTERS; i++) {
-            r = MsApUp(i, MsGetChr(i), ap, r);
+            gilMultiplier = MsApUp(i, MsGetChr(i), ap, gilMultiplier);
         }
-        if (a1->params.deathCause == DEATH_BY_BRIBE) {
+        if (target->params.deathCause == DEATH_BY_BRIBE) {
 #ifdef FFX_BTL_EARLY
-            int cnt = a2->bribeQuantity;
+            int cnt = items->bribeQuantity;
 #else
-            int r1 = brnd(MsGetRndChr(a0, 0));
-            int r2 = brnd(MsGetRndChr(a0, 0));
-            int cnt = MsCheckRange((int)((a2->bribeQuantity * sqrtf((float)a1->params.bribeThreshold)
+            int r1 = brnd(MsGetRndChr(attacker, 0));
+            int r2 = brnd(MsGetRndChr(attacker, 0));
+            int cnt = MsCheckRange((int)((items->bribeQuantity * sqrtf((float)target->params.bribeThreshold)
                                           * 0.0625f * ((r1 % 11) + 20)) / 25.0f + (r2 & 1)),
                                    1, MAX_ITEM_QUANTITY);
 #endif
-            BattleRewards_AddItem(a2->bribeItem, cnt, &btlgetdata);
+            BattleRewards_AddItem(items->bribeItem, cnt, &btlgetdata);
         } else {
             BattleRewards *bg = &btlgetdata;
-            bg->gil = MsCheckRange(bg->gil + gil * r, 0, MAX_REWARD_GIL);
+            bg->gil = MsCheckRange(bg->gil + gil * gilMultiplier, 0, MAX_REWARD_GIL);
             for (i = 0; i < 2; i++) {
                 roll = brnd(RNG_DROP) % 255;
 #ifdef FFX_TARGET_SEP28
-                printf(g_MsRewardItemRateFmt, i, roll, a2->dropRates[i]);
+                printf(g_MsRewardItemRateFmt, i, roll, items->dropRates[i]);
 #endif
-                if (roll < a2->dropRates[i] || (btl.forceHit != 0 && a2->dropRates[i] != 0)) {
+                if (roll < items->dropRates[i] || (btl.forceHit != 0 && items->dropRates[i] != 0)) {
                     int rare;
                     int idx;
                     u16 id;
@@ -378,15 +378,15 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
                     idx = i * 2 + rare;
                     id = item_id[idx];
                     cnt = item_cnt[idx];
-                    if ((a4 >> BTL_ST2_DISTILL_POWER) & 1) {
+                    if ((savedFlags2 >> BTL_ST2_DISTILL_POWER) & 1) {
                         id = DROP_POWER_SPHERE;
-                    } else if ((a4 >> BTL_ST2_DISTILL_MANA) & 1) {
+                    } else if ((savedFlags2 >> BTL_ST2_DISTILL_MANA) & 1) {
                         id = DROP_MANA_SPHERE;
-                    } else if ((a4 >> BTL_ST2_DISTILL_SPEED) & 1) {
+                    } else if ((savedFlags2 >> BTL_ST2_DISTILL_SPEED) & 1) {
                         id = DROP_SPEED_SPHERE;
-                    } else if ((a4 >> BTL_ST2_DISTILL_MOVE) & 1) {
+                    } else if ((savedFlags2 >> BTL_ST2_DISTILL_MOVE) & 1) {
                         /* Keep the original drop and skip the Ability test. */
-                    } else if ((a4 >> BTL_ST2_DISTILL_ABILITY) & 1) {
+                    } else if ((savedFlags2 >> BTL_ST2_DISTILL_ABILITY) & 1) {
                         id = DROP_ABILITY_SPHERE;
                     }
                     BattleRewards_AddItem(id, cnt, &btlgetdata);
@@ -400,10 +400,10 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
         }
         roll = brnd(RNG_DROP) % 255;
 #ifdef FFX_TARGET_SEP28
-        printf(g_MsRewardEquipRateFmt, roll, a2->equipmentRate);
+        printf(g_MsRewardEquipRateFmt, roll, items->equipmentRate);
 #endif
-        if (roll < a2->equipmentRate || (btl.forceHit != 0 && a2->equipmentRate != 0)) {
-            BattleRewards_AddGear(a0, a2, &btlgetdata);
+        if (roll < items->equipmentRate || (btl.forceHit != 0 && items->equipmentRate != 0)) {
+            BattleRewards_AddGear(attacker, items, &btlgetdata);
 #ifdef FFX_TARGET_SEP28
         } else {
             printf(g_MsRewardNoItemFmt);
@@ -482,16 +482,16 @@ void MsFieldItemFree(void) {
     }
 }
 
-BattleRewards *MsFieldItemGet(int a)
+BattleRewards *MsFieldItemGet(int index)
 {
-    MsFieldItemGetRewards(a, &btlgetdata);
+    MsFieldItemGetRewards(index, &btlgetdata);
     return &btlgetdata;
 }
 
-BattleRewards *MsFieldItemGetMes(int a)
+BattleRewards *MsFieldItemGetMes(int index)
 {
     MsBtlGetClear(&btlgetdata_mes, MESSAGE_GEAR_CATEGORY);
-    MsFieldItemGetRewards(a, &btlgetdata_mes);
+    MsFieldItemGetRewards(index, &btlgetdata_mes);
     return &btlgetdata_mes;
 }
 
