@@ -894,8 +894,8 @@ void TOSetMessageWindowPosition(int id, int align, int x, int y)
     style = R4PT(id)->window->style;
     textW = R4PT(id)->message->w;
     textH = R4PT(id)->message->h;
-    w = g_TOMessageWindowFrameTable[style].x + g_TOMessageWindowFrameTable[style].w;
-    h = g_TOMessageWindowFrameTable[style].y + g_TOMessageWindowFrameTable[style].h;
+    w = g_TOMessageWindowFrameTable[style].left + g_TOMessageWindowFrameTable[style].right;
+    h = g_TOMessageWindowFrameTable[style].top + g_TOMessageWindowFrameTable[style].bottom;
     w += textW;
     h += textH;
 
@@ -959,8 +959,8 @@ int TOGetMessageWindowWH(int id, u8 *text)
 {
     s16 size[2];
     int style = R4PT(id)->window->style;
-    s16 w = g_TOMessageWindowFrameTable[style].x + g_TOMessageWindowFrameTable[style].w;
-    s16 h = g_TOMessageWindowFrameTable[style].y + g_TOMessageWindowFrameTable[style].h;
+    s16 w = g_TOMessageWindowFrameTable[style].left + g_TOMessageWindowFrameTable[style].right;
+    s16 h = g_TOMessageWindowFrameTable[style].top + g_TOMessageWindowFrameTable[style].bottom;
 
     _TOGetMessageWH(id, text, &size[0], &size[1], R4PT(id)->message->fontMode, 0);
     w += R4PT(id)->message->textW;
@@ -975,10 +975,10 @@ void TOPlaceMessageWindow(int id, int x, int y, int w, int h)
         TOSetMessageArea(id, x, y, w, h);
     } else {
         int style = R4PT(id)->window->style;
-        int dx = (s16)g_TOMessageWindowFrameTable[style].x;
-        int dy = (s16)g_TOMessageWindowFrameTable[style].y;
+        int dx = (s16)g_TOMessageWindowFrameTable[style].left;
+        int dy = (s16)g_TOMessageWindowFrameTable[style].top;
 
-        TOSetMessageArea(id, x + dx, y + dy, w - (dx + (s16)g_TOMessageWindowFrameTable[style].w), h - (dy + (s16)g_TOMessageWindowFrameTable[style].h));
+        TOSetMessageArea(id, x + dx, y + dy, w - (dx + (s16)g_TOMessageWindowFrameTable[style].right), h - (dy + (s16)g_TOMessageWindowFrameTable[style].bottom));
     }
 }
 
@@ -1468,7 +1468,7 @@ int TOSwapInternationalEnvExecMenu(void)
 }
 
 #ifndef FFX_PARTIAL_EE
-R4Frame g_TOMessageWindowFrameTable[12] PAL_DATA("message_frame") = {
+MessageFrameInsets g_TOMessageWindowFrameTable[12] PAL_DATA("message_frame") = {
     {20, 10, 20, 10}, {32, 12, 32, 12}, {16, 8, 16, 8}, {0, 0, 0, 0},
     {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8},
     {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8}, {16, 8, 16, 8}

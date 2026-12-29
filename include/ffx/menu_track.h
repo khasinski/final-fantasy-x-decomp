@@ -110,14 +110,14 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *from, UiPrim *to, float ratio);
 float cosf(float x);
 float MenuScene_KeyEase(u16 mode, int remaining, int duration);
 
-/* window frame metrics, indexed by R4Hdr.h4 */
-typedef struct R4Frame {
-    u16 x;
-    u16 y;
-    u16 w;
-    u16 h;
-} R4Frame;
-extern R4Frame g_TOMessageWindowFrameTable[];
+/* Margins between the frame and the text, indexed by MenuSlot.style. */
+typedef struct MessageFrameInsets {
+    u16 left;
+    u16 top;
+    u16 right;
+    u16 bottom;
+} MessageFrameInsets;
+extern MessageFrameInsets g_TOMessageWindowFrameTable[];
 
 /* Limit of a window position; the upper bound is tested first. */
 #define MENU_CLAMP(v, lo, hi) ((v) > (hi) ? (hi) : (v) < (lo) ? (lo) : (v))
