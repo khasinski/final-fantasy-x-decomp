@@ -6,6 +6,7 @@
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"
+#include "ffx/battle_ids.h"
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -16,36 +17,38 @@ extern const char g_AtelTraceBindPcHandle[];
 #endif
 
 int Native_c025_SetChrName(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int ok = 0;
-    const char *s = Msg_Text(AtelPopStackInteger(a, ctx));
-    int room = MsGetSaveChrNameSize(0);
+    int copied = 0;
+    int messageId = AtelPopStackInteger(a, ctx);
+    const char *name = Msg_Text(messageId);
+    int capacity = MsGetSaveChrNameSize(BTL_TIDUS);
 
-    if ((u32)strlen(s) < (u32)room) {
-        char *r = MsGetSaveChrName(0);
+    if (strlen(name) < (u32)capacity) {
+        char *savedName = MsGetSaveChrName(BTL_TIDUS);
 
-        if (r != 0) {
-            strcpy(r, s);
-            ok = 1;
+        if (savedName != 0) {
+            strcpy(savedName, name);
+            copied = 1;
         }
     }
-    return ok;
+    return copied;
 }
 
 int Native_c026_MusicStandby(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int size = AtelPopStackInteger(a, ctx);
+    int musicVar = AtelPopStackInteger(a, ctx);
 
-    SndMusicStandby(AtelGetRealVarAdrs(a, y), x);
+    SndMusicStandby(AtelGetRealVarAdrs(a, musicVar), size);
     return 1;
 }
 
+/* Clear the translation mask and remove all Al Bhed primers from key items. */
 int Native_c027_DebugCollectBits(void) {
     int i;
 
     if (TkIsDebug() != 0) {
         TOSetAlbhedFlg(-1);
-        for (i = 0; i < 0x1A; i++) {
-            TkMsImportantClear(i + 0xA004);
+        for (i = 0; i < ITEM_PRIMER_COUNT; i++) {
+            TkMsImportantClear(i + ITEM_PRIMER_FIRST);
         }
     }
     return 0;
@@ -55,41 +58,41 @@ int Native_c028_ImportantSetAll(void) {
     int i;
 
     if (TkIsDebug() != 0) {
-        for (i = 0; i < 0x1A; i++) {
-            TkMsImportantSet(i + 0xA004);
+        for (i = 0; i < ITEM_PRIMER_COUNT; i++) {
+            TkMsImportantSet(i + ITEM_PRIMER_FIRST);
         }
     }
     return 1;
 }
 
+/* The wrapped angle is discarded. The script supplies the turn kind. */
 int Native_c029_TurnSelectAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    ActorState *st = AtelGetPosWorkAdrs(a);
-    ActorRotation *s = &a->rotations[a->slotIdx];
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int flags = AtelPopStackInteger(a, ctx);
+    ActorState *position = AtelGetPosWorkAdrs(a);
+    ActorRotation *turn = &a->rotations[a->slotIdx];
+    int halfAngle = AtelPopStackInteger(a, ctx);
+    int quarterAngle = AtelPopStackInteger(a, ctx);
+    int kind = AtelPopStackInteger(a, ctx);
 
-    Math_WrapAngle(s->target.yaw - st->pose.rotation.yaw);
-    if (flags & 2) {
-        return x;
+    Math_WrapAngle(turn->target.yaw - position->pose.rotation.yaw);
+    if (kind & ATEL_TURN_HALF) {
+        return halfAngle;
     }
-    return y;
+    return quarterAngle;
 }
 
 int Native_c02a_OutputEncountStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int enable = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug() != 0) {
-        TkSetOutputEncount(v);
-        if (TkIsDebug() != 0) {
-            if (v != 0) {
-                func_2059B48();
-            }
+        TkSetOutputEncount(enable);
+        if (TkIsDebug() != 0 && enable != 0) {
+            func_2059B48();
         }
     }
-    return v;
+    return enable;
 }
 
+/* These two commands only access the dummy encounter setting in September. */
 int Native_c02b_NoOp(void) {
 #ifdef FFX_TARGET_SEP28
     return AtelGetBattleStatusDummyEnc();
@@ -99,20 +102,20 @@ int Native_c02b_NoOp(void) {
 }
 
 int Native_c02c_Echo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int dummyEncounter = AtelPopStackInteger(a, ctx);
 #ifdef FFX_TARGET_SEP28
-    AtelSetBattleStatusDummyEnc(v);
+    AtelSetBattleStatusDummyEnc(dummyEncounter);
 #endif
-    return v;
+    return dummyEncounter;
 }
 
 int Native_c02f_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     EvGameState *g = AtelGetCurCtrlWork();
-    float f = AtelPopStackFloat(a, ctx);
+    float waterLevel = AtelPopStackFloat(a, ctx);
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    g->cameraWaterLevel = f;
+    g->cameraWaterLevel = waterLevel;
     g->flags.init.cameraWater = on;
     return on;
 }
@@ -135,6 +138,7 @@ int Native_c033_EnableGetTexture(void) {
     return Ch_EnableGetTexture();
 }
 
+/* Consume the switch argument even though the debug path always enables it. */
 int Native_c034_EnableSetTexture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPopStackInteger(a, ctx);
     if (TkIsDebug() != 0) {
@@ -159,41 +163,45 @@ int Native_c036_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 sptr Native_c037_ChangeMacroText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
-    u16 *t = TOGetChangeMacroTablePtr();
-    int i = v * 2;
+    int macroId = AtelPopStackInteger(a, ctx);
+    u16 *offsets = TOGetChangeMacroTablePtr();
+    int index = macroId * 2;
 
     if (AtelGetSaveConfigHiragana() != 0) {
-        i++;
+        index++;
     }
-    return (sptr)t + t[i];
+    /* Each macro has two byte offsets, with hiragana second. */
+    return (sptr)offsets + offsets[index];
 }
 
 int Native_c038_CdCallPair(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    sptr x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
-    SysVt *vt;
+    /* Reuse the ID's register for its address. Separate locals or
+     * AtelVarRef put the buffer in s1 and swap the file and ID registers. */
+    sptr buffer = AtelPopStackInteger(a, ctx);
+    int file = AtelPopStackInteger(a, ctx);
+    int module = AtelPopStackInteger(a, ctx);
+    SysVt *cd;
 
-    x = (sptr)AtelGetRealVarAdrs(a, x);
-    vt = GetCD();
-    vt->f10(z);
-    vt->readFile(y, (void *)x, 0, 0);
+    buffer = (sptr)AtelGetRealVarAdrs(a, buffer);
+    cd = GetCD();
+    cd->f10(module);
+    cd->readFile(file, (void *)buffer, 0, 0);
     return 1;
 }
 
 int Native_c039_CdCall8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    SysVt *vt = GetCD();
-
-    return vt->f8(AtelPopStackInteger(a, ctx));
+    SysVt *cd = GetCD();
+    int syncMode = AtelPopStackInteger(a, ctx);
+    return cd->f8(syncMode);
 }
 
 int Native_c03a_ShoutStreamStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
+    int volume = AtelPopStackInteger(a, ctx);
+    int pan = AtelPopStackInteger(a, ctx);
+    int streamId = AtelPopStackInteger(a, ctx);
 
-    SndStartShoutStream(z, y, x);
+    /* SqsShoutStreamingStart supplies fixed pan and volume to the IOP. */
+    SndStartShoutStream(streamId, pan, volume);
     return 1;
 }
 
@@ -208,26 +216,27 @@ int Native_c03c_FullCommand(void) {
 }
 
 int Native_c03d_SetEffectFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int flag = AtelPopStackInteger(a, ctx);
-    int v = AtelPopStackInteger(a, ctx);
+    int enable = AtelPopStackInteger(a, ctx);
+    int effect = AtelPopStackInteger(a, ctx);
 
-    if (flag != 0) {
-        AtelSetEffectFlag(v);
+    if (enable != 0) {
+        AtelSetEffectFlag(effect);
     } else {
-        AtelClearEffectFlag(v);
+        AtelClearEffectFlag(effect);
     }
-    return flag;
+    return enable;
 }
 
 int Native_c03e_SepIsPlaying(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return SndIsSepPlay(AtelPopStackInteger(a, ctx));
+    int sepId = AtelPopStackInteger(a, ctx);
+    return SndIsSepPlay(sepId);
 }
 
 int Native_c03f_SetSoundMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int m = AtelPopStackInteger(a, ctx);
+    int mode = AtelPopStackInteger(a, ctx);
 
-    SndSetSoundMode(m);
-    return m;
+    SndSetSoundMode(mode);
+    return mode;
 }
 
 int Native_c040_GetSoundMode(void) {
@@ -235,8 +244,8 @@ int Native_c040_GetSoundMode(void) {
 }
 
 int Native_c041_SetSoundType(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int m = AtelPopStackInteger(a, ctx);
+    int type = AtelPopStackInteger(a, ctx);
 
-    SndSetSoundType(m);
-    return m;
+    SndSetSoundType(type);
+    return type;
 }

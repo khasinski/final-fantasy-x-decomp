@@ -13,6 +13,8 @@ enum {
 };
 
 enum {
+    ITEM_PRIMER_FIRST = 0xa004, /* TkMsImportantSet maps the 26 books to Al Bhed letters. */
+    ITEM_PRIMER_COUNT = 26,
     ITEM_SLOTS = 112,
     EQUIPMENT_SLOTS = 200,
     ITEM_STACK_MAX = 99,
