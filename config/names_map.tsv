@@ -5622,7 +5622,7 @@ func_00204FB8	TOGetFontInfoInterMode	switch	xport	high	sw@71004ef010 via bridge 
 func_00205228	TOGetFontWidthInterMode	ffxsym	agent-pc	high	pc@0x8b7be0 TOGetFontWidth(.., TOGetInternationalBaseDicType())
 func_00205278	TOGetFontWidthForLang	ffxsym	agent-pc	high	pc@0x8b7c00 TOGetFontWidth with dict 0 for lang 0 (and d 0) else 4
 func_002052F8	TOGetFontWidth	ffxsym	agent-pc	high	pc@0x8b9330 width tables by lead code 0x26..0x30, flags add 2/4, advances 1 or 2 bytes; was _TOGetFontWidth (medium)
-func_00205480	TOCountLineBreaks	ffxsym	agent-pc	high	pc@0x8b7f80 counts 0x10 codes not followed by 0xff, stepping TOSkipCode
+func_00205480	TOCountMessageInputFields	ffxsym	agent-pc	high	pc@0x8b7f80 counts 0x10 codes not followed by 0xff, stepping TOSkipCode
 func_002054E8	TOSetMessageAuto	switch	xport	high	sw@71004ef760 via bridge steam callgraph(high); steam@8b8980 callgraph+bridge agrees
 func_00205630	TOSwapRenewMessage	switch	xport	high	sw@71004ef8a0 via bridge steam callgraph(high); steam@8b8d90 callgraph+bridge agrees
 func_002059C8	TOSetMessageText	ffxsym	agent-review	high	name checked against the C body; pc@0x8b89a0 stores text and its page-end into window (+0x94/+0x98 in PC)

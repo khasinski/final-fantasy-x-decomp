@@ -7336,7 +7336,7 @@
       "start": "0x20e650",
       "size": "0xa8"
     },
-    "TOCountLineBreaks": {
+    "TOCountMessageInputFields": {
       "unit": "game/menu/to/mes",
       "start": "0x20d0b0",
       "size": "0x64"

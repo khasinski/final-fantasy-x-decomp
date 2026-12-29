@@ -6941,7 +6941,7 @@
 0x00205228	func_00205228	TOGetFontWidthInterMode	func	game/menu/to/mes
 0x00205278	func_00205278	TOGetFontWidthForLang	func	game/menu/to/mes
 0x002052F8	func_002052F8	TOGetFontWidth	func	game/menu/to/mes
-0x00205480	func_00205480	TOCountLineBreaks	func	game/menu/to/mes
+0x00205480	func_00205480	TOCountMessageInputFields	func	game/menu/to/mes
 0x002054E8	func_002054E8	TOSetMessageAuto	func	game/menu/to/mes_draw
 0x00205630	func_00205630	TOSwapRenewMessage	func	game/menu/to/mes_draw
 0x002059C8	func_002059C8	TOSetMessageText	func	game/menu/to/mes

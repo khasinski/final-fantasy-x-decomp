@@ -123,7 +123,7 @@ void TOInitMacroCmd(int r);
 u8 *TOGetPageEndAddress(u8 *text);
 u8 *TOGetFontWidthInterMode(u8 *text, int flags, int *width);
 u8 *TOGetFontWidthForLang(u8 *text, int flags, int *width, int mode);
-int TOCountLineBreaks(u8 *text);
+int TOCountMessageInputFields(u8 *text);
 void TOSetRectDirect(s16 *rect, int x, int y, int w, int h);
 int TOGetTableKind2Byte7(int id);
 int TOGetTableKind(int id);

@@ -667,7 +667,7 @@ u8 *TOGetFontWidthInterMode(u8 *text, int flags, int *width)
 
 #undef FONT_WIDTHS
 
-int TOCountLineBreaks(u8 *text)
+int TOCountMessageInputFields(u8 *text)
 {
     int count = 0;
 
