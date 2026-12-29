@@ -170,12 +170,12 @@ OpusUpdateHandler jtbl_00373518[12] = {
 
 /* 4x4 matrix copy with the scratch registers $2..$5: the original keeps both addresses out of them. */
 #if VU0_ASM
-#define O4_M_COPY(d, s) \
+#define OPUS_COPY_MATRIX(d, s) \
     __asm__ volatile("lq $2, 0x00(%1)\n\tlq $3, 0x10(%1)\n\tlq $4, 0x20(%1)\n\tlq $5, 0x30(%1)\n\t" \
                      "sq $2, 0x00(%0)\n\tsq $3, 0x10(%0)\n\tsq $4, 0x20(%0)\n\tsq $5, 0x30(%0)" \
                      : : "r"(d), "r"(s) : "$2", "$3", "$4", "$5", "memory")
 #else
-#define O4_M_COPY(d, s) memcpy(d, s, 0x40)
+#define OPUS_COPY_MATRIX(d, s) memcpy(d, s, 0x40)
 #endif
 
 /* Life of a unit. A unit is one of the 0x100-byte slots of a pool (ScriptSub).
@@ -331,8 +331,8 @@ void opu_main_host(int poolIndex_, int list_)
 
     g_OpActiveThread = th;
     original = g_OpusPools[poolIndex]; /* the original of the copy in th->pool */
-    O4_M_COPY(th->localMatrix, g_OpCameraMatrix);
-    O4_M_COPY(th->screenMatrix, g_OpScreenMatrix);
+    OPUS_COPY_MATRIX(th->localMatrix, g_OpCameraMatrix);
+    OPUS_COPY_MATRIX(th->screenMatrix, g_OpScreenMatrix);
     pool = &th->pool;
     OPUS_POOL_COPY(pool, original);
     MMI_SQ_ZERO(0, &th->yieldTicks);
@@ -560,8 +560,8 @@ u16 *opu_gw(ScriptThread *th, u16 *pc)
     int operandOffset;
     ScriptSub *src;
     ScriptSub *dst;
-    float a;
-    float b;
+    float left;
+    float right;
     float *result;
 
     if (flags & 0x400) {
@@ -581,31 +581,31 @@ u16 *opu_gw(ScriptThread *th, u16 *pc)
     if (flags & 0x800) {
         resultOffset = operands[2];
         operandOffset = operands[3];
-        a = *OPUS_FLOAT_AT(dst, operandOffset);
-        b = *OPUS_FLOAT_AT(src, operands[4]);
+        left = *OPUS_FLOAT_AT(dst, operandOffset);
+        right = *OPUS_FLOAT_AT(src, operands[4]);
         result = OPUS_FLOAT_AT(dst, resultOffset);
     } else {
-        b = (float)(s16)pc[1];
+        right = (float)(s16)pc[1];
         resultOffset = operands[4];
         operandOffset = operands[5];
-        a = *OPUS_FLOAT_AT(src, operandOffset);
+        left = *OPUS_FLOAT_AT(src, operandOffset);
         result = OPUS_FLOAT_AT(dst, resultOffset);
     }
     switch (flags & 0xF000) {
     case 0x0000:
-        *result = a + b;
+        *result = left + right;
         break;
     case 0x1000:
-        *result = a - b;
+        *result = left - right;
         break;
     case 0x2000:
-        *result = a * b;
+        *result = left * right;
         break;
     case 0x3000:
-        if (b == 0.0f) {
+        if (right == 0.0f) {
             *result = 0.0f;
         } else {
-            *result = a / b;
+            *result = left / right;
         }
         break;
     }
@@ -628,8 +628,8 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *pc)
     u16 *start = pc;
     ScriptSub *sub;
     int step; /* length of the instruction without the slot number, in bytes */
-    float a;
-    float b;
+    float left;
+    float right;
 
     if (flags & 0x400) {
         s16 no = pc[2];
@@ -642,45 +642,45 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *pc)
     }
     if (flags & 0x800) {
         step = 6;
-        a = *OPUS_FLOAT_AT(sub, ((u8 *)pc)[4]);
-        b = *OPUS_FLOAT_AT(sub, ((u8 *)pc)[5]);
+        left = *OPUS_FLOAT_AT(sub, ((u8 *)pc)[4]);
+        right = *OPUS_FLOAT_AT(sub, ((u8 *)pc)[5]);
     } else {
         step = 8;
-        b = (float)(s16)pc[3];
-        a = *OPUS_FLOAT_AT(sub, pc[2]);
+        right = (float)(s16)pc[3];
+        left = *OPUS_FLOAT_AT(sub, pc[2]);
     }
     switch (flags & 0xF000) {
     case 0x0000:
-        if (a != b) {
+        if (left != right) {
             break;
         }
         return (u16 *)((u8 *)pc + step);
     case 0x1000:
-        if (a == b) {
+        if (left == right) {
             break;
         }
         OPUS_SEPARATE_RETURN(); /* DEBT(ORDER): keeps this return apart from the other cases */
         return (u16 *)((u8 *)pc + step);
     case 0x2000:
-        if (a <= b) {
+        if (left <= right) {
             break;
         }
         OPUS_SEPARATE_RETURN(); /* DEBT(ORDER): keeps this return apart from the other cases */
         return (u16 *)((u8 *)pc + step);
     case 0x3000:
-        if (a < b) {
+        if (left < right) {
             break;
         }
         OPUS_SEPARATE_RETURN(); /* DEBT(ORDER): keeps this return apart from the other cases */
         return (u16 *)((u8 *)pc + step);
     case 0x4000:
-        if (a >= b) {
+        if (left >= right) {
             break;
         }
         OPUS_SEPARATE_RETURN(); /* DEBT(ORDER): keeps this return apart from the other cases */
         return (u16 *)((u8 *)pc + step);
     case 0x5000:
-        if (a > b) {
+        if (left > right) {
             break;
         }
         return (u16 *)((u8 *)pc + step);
@@ -700,53 +700,53 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-int MsGetDamageInfo(int a, int b, int *x, int *y, int *z);
+int MsGetDamageInfo(int effectKey, int characterId, int *outA, int *outB, int *outC);
 
 u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     s32 op = (s16)th->flags & 0xF000;
-    OpEffectStatus *es = &owu_eff_status[sub->effectIndex];
-    s32 off = ((u8 *)pc)[2];
-    float *dp = OPUS_FLOAT_AT(sub, off);
-    s32 val;
+    OpEffectStatus *status = &owu_eff_status[sub->effectIndex];
+    s32 offset = ((u8 *)pc)[2];
+    float *destination = OPUS_FLOAT_AT(sub, offset);
+    s32 result;
     float value;
     float lower;
     float range; /* 0x1000: the random range; 0x4000: the upper bound */
 
     switch (op) {
     case 0x0000: {
-        off = es->targetCount;
+        offset = status->targetCount;
         pc += 2;
-        *dp = (float)off;
+        *destination = (float)offset;
         break;
     }
     case 0x1000: {
         range = (float)(s16)pc[2];
         pc += 3;
-        *dp += op_random(range * 0.00390625f);
+        *destination += op_random(range * 0.00390625f);
         break;
     }
     case 0x2000:
     case 0x3000:
         if (op == 0x2000) {
-            val = MsGetDamageInfo(es->key, sub->characterId, 0, 0, 0);
+            result = MsGetDamageInfo(status->key, sub->characterId, 0, 0, 0);
             pc += 2;
         } else {
-            u8 *tbl = (u8 *)pc + (s16)pc[2];
-            s16 n = *(s16 *)tbl;
-            s16 r = op_irandom_p(n);
-            if (r >= n) {
-                r = n - 1;
+            u8 *choices = (u8 *)pc + (s16)pc[2];
+            s16 count = *(s16 *)choices;
+            s16 index = op_irandom_p(count);
+            if (index >= count) {
+                index = count - 1;
             }
             pc += 3;
-            tbl += (r + 1) * 2;
-            val = *(s16 *)tbl;
+            choices += (index + 1) * 2;
+            result = *(s16 *)choices;
         }
-        *dp = (float)val;
+        *destination = (float)result;
         break;
     case 0x4000:
-        value = *dp;
+        value = *destination;
         lower = (s16)pc[2];
         range = (s16)pc[3];
         if (value < lower) {
@@ -755,7 +755,7 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
         if (value > range) {
             value = range;
         }
-        *dp = value;
+        *destination = value;
         pc += 4;
         break;
     }
@@ -1209,47 +1209,47 @@ static inline float opus_fix_height(Chr *chr)
     return T6_INTCALL(Ch_GetFixHeight, chr);
 }
 
-float opus_cscale_get(int id, int live)
+float opus_cscale_get(int id, int inBattle)
 {
     Chr *chr = owu_chr_hd[id];
-    float a;
-    float b;
-    float m;
+    float height;
+    float width;
+    float larger;
 
-    if (live) {
-        a = MsGetChrHeight(id);
-        b = MsGetChrWidth(id);
+    if (inBattle) {
+        height = MsGetChrHeight(id);
+        width = MsGetChrWidth(id);
     } else {
-        a = opus_fix_height(chr);
-        b = EE_PROTO(int (*)(Chr *), Ch_GetThickness)(chr);
+        height = opus_fix_height(chr);
+        width = EE_PROTO(int (*)(Chr *), Ch_GetThickness)(chr);
     }
-    m = a < b ? b : a;
-    return m / 18.0f;
+    larger = height < width ? width : height;
+    return larger / 18.0f;
 }
 
 /* Height and width of a character: from the battle data, or from the model */
-float opus_cheight_get(int id, int live)
+float opus_cheight_get(int id, int inBattle)
 {
-    if (live) {
+    if (inBattle) {
         return MsGetChrHeight(id);
     }
     return opus_fix_height(owu_chr_hd[id]);
 }
 
-float opus_cwidth_get(int id, int in_battle)
+float opus_cwidth_get(int id, int inBattle)
 {
-    if (in_battle) {
+    if (inBattle) {
         return MsGetChrWidth(id);
     } else {
         return EE_PROTO(int (*)(Chr *), Ch_GetThickness)(owu_chr_hd[id]);
     }
 }
 
-float opus_cwidth_scale_get(int id, int in_battle)
+float opus_cwidth_scale_get(int id, int inBattle)
 {
     float width;
 
-    if (in_battle) {
+    if (inBattle) {
         width = MsGetChrWidth(id);
     } else {
         width = EE_PROTO(int (*)(Chr *), Ch_GetThickness)(owu_chr_hd[id]);
