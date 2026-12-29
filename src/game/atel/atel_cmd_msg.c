@@ -9,35 +9,37 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
+#include "ffx/menu_queue.h"
 
 u8 *TOGetTableKind2Data(int i);
 
 int Native_0068_MsgSetSize(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int p = AtelPopStackInteger(a, ctx);
-    int q = AtelPopStackInteger(a, ctx);
-    AtelMessageWindow *e = AtelGetMesWinWork(AtelPopStackInteger(a, ctx));
+    int height = AtelPopStackInteger(a, ctx);
+    int width = AtelPopStackInteger(a, ctx);
+    int windowId = AtelPopStackInteger(a, ctx);
+    AtelMessageWindow *window = AtelGetMesWinWork(windowId);
 
-    e->width = q;
-    e->height = p;
+    window->width = width;
+    window->height = height;
     return 0;
 }
 
 int Native_0067_MsgSetSizePacked(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int packedSize = AtelPopStackInteger(a, ctx);
 
-    AtelPushStackInteger(a, ctx, v & 0xFFFF);
-    AtelPushStackInteger(a, ctx, (u32)v >> 16);
+    AtelPushStackInteger(a, ctx, packedSize & 0xFFFF);
+    AtelPushStackInteger(a, ctx, (u32)packedSize >> 16);
     return Native_0068_MsgSetSize(a, op, ctx);
 }
 
 int Native_0069_MsgSetInitialCancelChoice(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int p = AtelPopStackInteger(a, ctx);
-    int q = AtelPopStackInteger(a, ctx);
+    int cancelChoice = AtelPopStackInteger(a, ctx);
+    int initialChoice = AtelPopStackInteger(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
-    AtelMessageWindow *e = AtelGetMesWinWork(id);
+    AtelMessageWindow *window = AtelGetMesWinWork(id);
 
-    e->initialChoice = q;
-    e->cancelChoice = p;
+    window->initialChoice = initialChoice;
+    window->cancelChoice = cancelChoice;
     return id;
 }
 
@@ -50,41 +52,43 @@ extern void TOSetSelectMessageWindow(int, int, int, int);
 int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int flags = AtelPopStackInteger(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
-    AtelMessageWindow *e = AtelGetMesWinWork(id);
+    AtelMessageWindow *window = AtelGetMesWinWork(id);
     int hasInput;
-    u32 w;
-    int al, b, r, g;
+    u32 color;
+    int alpha, red, blue, green;
 
-    e->status = 1;
-    flags = AtelSetUpMesWin(e, flags);
-    w = e->col.w;
-    e->requiredChoices = 1;
-    e->flags = flags;
-    b = e->col.c[2];
-    g = e->col.c[1];
-    r = w & 0xFF;
-    al = w >> 24;
+    window->status = TO_MSG_OPENING;
+    flags = AtelSetUpMesWin(window, flags);
+    color = window->col.w;
+    window->requiredChoices = 1;
+    window->flags = flags;
+    /* ATEL keeps blue in the low byte. TO takes red first. */
+    red = window->col.c[2];
+    green = window->col.c[1];
+    blue = color & 0xFF;
+    alpha = color >> 24;
     TOInitMessageWindow(id);
-    TOSetWindowRGBA(id, b, g, r, al);
+    TOSetWindowRGBA(id, red, green, blue, alpha);
 #ifdef FFX_ATEL_SHORT_WINDOW
-    TOSetMessageWindowType(id, e->mode, e->messageType);
+    TOSetMessageWindowType(id, window->mode, window->messageType);
 #else
-    TOSetMessageWindowType(id, e->mode, e->messageType | e->extraTypeFlags);
+    TOSetMessageWindowType(id, window->mode, window->messageType | window->extraTypeFlags);
 #endif
-    hasInput = flags & 0x40;
+    hasInput = flags & ATEL_MSG_INPUT;
     if (hasInput) {
-        TOSetInputValueMessageWindow(id, e->initialDigit, e->cancelDigit, e->initialValue);
+        TOSetInputValueMessageWindow(id, window->initialDigit, window->cancelDigit, window->initialValue);
     }
-    EE_PROTO(void (*)(int, u8 *, u8 *), TOSetMessageAuto)(id, e->message, e->alternateMessage);
-    if (flags & 8) {
-        TOSetMessageWindowPositionRect(id, e->alignment, e->x, e->y, e->width, e->height);
+    /* A visible return value moves the rectangle test from v0 to v1 on EE. */
+    EE_PROTO(void (*)(int, u8 *, u8 *), TOSetMessageAuto)(id, window->message, window->alternateMessage);
+    if (flags & ATEL_MSG_RECT) {
+        TOSetMessageWindowPositionRect(id, window->alignment, window->x, window->y, window->width, window->height);
     } else {
-        TOSetMessageWindowPosition(id, e->alignment, e->x, e->y);
+        TOSetMessageWindowPosition(id, window->alignment, window->x, window->y);
     }
     TOSetMessageWindowPriority(id, id);
     TOSetMessageWindowFocus(id);
-    if (!hasInput && (flags & 2)) {
-        TOSetSelectMessageWindow(id, e->initialChoice, e->cancelChoice, e->requiredChoices);
+    if (!hasInput && (flags & ATEL_MSG_CHOICE)) {
+        TOSetSelectMessageWindow(id, window->initialChoice, window->cancelChoice, window->requiredChoices);
     }
     TOOpenMessageWindow(id);
     return id;
@@ -99,144 +103,145 @@ int Native_006b_MsgClose(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 void Native_01e9_MsgCloseWait(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v1 = AtelPopStackInteger(a, ctx);
+    int waitForClose = AtelPopStackInteger(a, ctx);
 
-    op->args.v0 = AtelPopStackInteger(a, ctx);
-    op->args.v1 = v1;
-    AtelCloseMesWinWork(op->args.v0);
+    op->close.window = AtelPopStackInteger(a, ctx);
+    op->close.waitForClose = waitForClose;
+    AtelCloseMesWinWork(op->close.window);
 }
 
 int Native_01e9_MsgCloseWait_Poll(Actor *a, AtelOpState *op) {
-    int kind = AtelGetMesWinWork(op->args.v0)->status;
-    int ret = 0;
+    int status = AtelGetMesWinWork(op->close.window)->status;
+    int poll = 0;
 
-    if (op->args.v1 == 0) {
-        ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+    if (op->close.waitForClose == 0) {
+        poll = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     } else {
-        switch (kind) {
-        case 0:
-        case 4:
-            ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+        switch (status) {
+        case TO_MSG_IDLE:
+        case TO_MSG_CLEAR:
+            poll = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
             break;
-        case 3:
-            ret = 0;
+        case TO_MSG_CLOSING:
+            poll = 0;
             break;
         }
     }
-    return ret;
+    return poll;
 }
 
 int Native_01e9_MsgCloseWait_Result(Actor *a, AtelOpState *op) {
-    return op->args.v0;
+    return op->close.window;
 }
 
+/* Save up to two pending stack values and restore their order after the choice. */
 void Native_007d_MsgSelect(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelMessageState *message = &op->message;
-    int n = AtelPopStackInteger(a, ctx);
-    int cnt;
+    int window = AtelPopStackInteger(a, ctx);
+    int pending;
     int i;
 
-    n = (n < 0) ? 0 : (n >= 8) ? 7 : n;
-    message->window = n;
+    window = (window < 0) ? 0 : (window >= TO_MESSAGE_SLOTS) ? TO_MESSAGE_SLOTS - 1 : window;
+    message->window = window;
     message->count = 0;
-    cnt = ctx->argc;
-    if (cnt != 0) {
-        if (cnt >= 3) {
-            cnt = 2;
+    pending = ctx->argc;
+    if (pending != 0) {
+        if (pending > 2) {
+            pending = 2;
         }
-        for (i = 0; i < cnt; i++) {
+        for (i = 0; i < pending; i++) {
             message->saved[i] = AtelPopStackInteger(a, ctx);
             message->count++;
         }
     }
-    AtelGetMesWinWork(n)->flags |= 0x20;
+    AtelGetMesWinWork(window)->flags |= ATEL_MSG_WAIT_CHOICE;
 }
 
 int Native_007d_MsgSelect_Poll(Actor *a, AtelOpState *op)
 {
-    int h = -1;
-    int r = 0;
+    int selection = -1;
+    int poll = 0;
     int id = op->message.window;
-    int kind = AtelGetMesWinWork(id)->status;
+    int status = AtelGetMesWinWork(id)->status;
 
-    switch (kind) {
-    case 2:
-        if (TOGetMessageStatus(id) == 3 && TOGetTableKind(id) == kind) {
-            u8 *p = TOGetTableKind2Data(id);
+    switch (status) {
+    case TO_MSG_OPEN:
+        if (TOGetMessageStatus(id) == TO_MSG_DONE && TOGetTableKind(id) == TO_INPUT_DONE) {
+            u8 *choices = TOGetTableKind2Data(id);
 
             if (TOGetTableKind2Byte7(id) > 0) {
-                h = *p;
+                selection = choices[0];
             }
-            op->message.selection = h;
-            r = ATEL_POLL_DONE;
+            op->message.selection = selection;
+            poll = ATEL_POLL_DONE;
         }
         break;
-    case 0:
-    case 3:
-    case 4:
-        op->message.selection = h;
-        r = ATEL_POLL_DONE;
+    case TO_MSG_IDLE:
+    case TO_MSG_CLOSING:
+    case TO_MSG_CLEAR:
+        op->message.selection = selection;
+        poll = ATEL_POLL_DONE;
         break;
     }
-    return r;
+    return poll;
 }
 
 s32 Native_007d_MsgSelect_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int i;
-    int r;
+    int pending;
+    int selection;
 
     AtelPushStackInteger(a, ctx, op->message.window);
     Native_006b_MsgClose(a, op, ctx);
-    i = op->message.count;
-    r = op->message.selection;
-    while (i > 0) {
-        i--;
-        AtelPushStackInteger(a, ctx, op->message.saved[i]);
+    pending = op->message.count;
+    selection = op->message.selection;
+    while (pending > 0) {
+        pending--;
+        AtelPushStackInteger(a, ctx, op->message.saved[pending]);
     }
-    return r;
+    return selection;
 }
 
 void Native_0084_MsgWaitEx(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int n = AtelPopStackInteger(a, ctx);
+    int waitForClose = AtelPopStackInteger(a, ctx);
+    int window = AtelPopStackInteger(a, ctx);
 
-    n = (n < 0) ? 0 : (n < 8) ? n : 7;
-    op->args.v0 = n;
-    op->args.v1 = x;
-    AtelGetMesWinWork(n)->flags |= 0x10;
+    window = (window < 0) ? 0 : (window < TO_MESSAGE_SLOTS) ? window : TO_MESSAGE_SLOTS - 1;
+    op->close.window = window;
+    op->close.waitForClose = waitForClose;
+    AtelGetMesWinWork(window)->flags |= ATEL_MSG_WAIT;
 }
 
 int Native_0084_MsgWaitEx_Poll(Actor *a, AtelOpState *op)
 {
-    int r = 0;
-    int id = op->args.v0;
+    int poll = 0;
+    int id = op->close.window;
 
     switch (AtelGetMesWinWork(id)->status) {
-    case 2:
-        if (TOGetMessageStatus(id) == 3) {
-            EvGameState *g = AtelGetCurCtrlWork();
+    case TO_MSG_OPEN:
+        if (TOGetMessageStatus(id) == TO_MSG_DONE) {
+            EvGameState *game = AtelGetCurCtrlWork();
 
-            if (g->flags.w & 4) {
+            if (game->flags.w & ATEL_CTRL_CLOSE_MESSAGE) {
                 AtelCloseMesWinWork(id);
-                g->flags.w &= ~4;
+                game->flags.w &= ~ATEL_CTRL_CLOSE_MESSAGE;
             }
         }
         break;
-    case 3:
-        r = op->args.v1 == 0;
+    case TO_MSG_CLOSING:
+        poll = op->close.waitForClose == 0;
         break;
-    case 0:
-    case 4:
-        r = ATEL_POLL_DONE;
+    case TO_MSG_IDLE:
+    case TO_MSG_CLEAR:
+        poll = ATEL_POLL_DONE;
         break;
     }
-    return r;
+    return poll;
 }
 
 int Native_0084_MsgWaitEx_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    AtelPushStackInteger(a, ctx, op->args.v0); /* op was filled by Native_0084_MsgWaitEx (same opcode record) */
+    AtelPushStackInteger(a, ctx, op->close.window);
     Native_006b_MsgClose(a, op, ctx);
     return 0;
 }
@@ -255,31 +260,31 @@ int Native_007c_MsgWait_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_0072_MoveSetFrameLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int frames = AtelPopStackInteger(a, ctx);
 
-    AtelSetMoveFrameLimit(a, a->slotIdx, v);
-    return v;
+    AtelSetMoveFrameLimit(a, a->slotIdx, frames);
+    return frames;
 }
 
 int Native_0073_TurnSetFrameLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int frames = AtelPopStackInteger(a, ctx);
 
-    AtelSetTurnFrameLimit(a, a->slotIdx, v);
-    return v;
+    AtelSetTurnFrameLimit(a, a->slotIdx, frames);
+    return frames;
 }
 
 int Native_0074_MoveSetFrameLimitAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int frames = AtelPopStackInteger(a, ctx);
 
-    AtelSetMoveFrameLimitAll(a, v);
-    return v;
+    AtelSetMoveFrameLimitAll(a, frames);
+    return frames;
 }
 
 int Native_0075_TurnSetFrameLimitAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int frames = AtelPopStackInteger(a, ctx);
 
-    AtelSetTurnFrameLimitAll(a, v);
-    return v;
+    AtelSetTurnFrameLimitAll(a, frames);
+    return frames;
 }
 
 int Native_0079_Echo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -288,11 +293,11 @@ int Native_0079_Echo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_007a_LineExtend(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *pos = AtelGetPosWorkAdrs(a);
-    float f30 = AtelPopStackFloat(a, ctx);
-    float f29 = AtelPopStackFloat(a, ctx);
+    float extendEnd = AtelPopStackFloat(a, ctx);
+    float extendStart = AtelPopStackFloat(a, ctx);
     int type = a->hdr->type;
 
-    if (type == 2 || type == 5) {
+    if (type == ATEL_ACTOR_LINE || type == ATEL_ACTOR_COMPACT_LINE) {
         float x0 = pos->x;
         float y0 = pos->y;
         float z0 = pos->z;
@@ -305,14 +310,14 @@ int Native_007a_LineExtend(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         float len = TkMtSquareRoot(TkMtSquareAdd(dx, dy, dz));
 
         if (len > 0.0f) {
-            float s1 = f29 / len;
-            float s0 = f30 / len;
-            x0 -= s1 * dx;
-            y0 -= s1 * dy;
-            z0 -= s1 * dz;
-            x1 += s0 * dx;
-            y1 += s0 * dy;
-            z1 += s0 * dz;
+            float startScale = extendStart / len;
+            float endScale = extendEnd / len;
+            x0 -= startScale * dx;
+            y0 -= startScale * dy;
+            z0 -= startScale * dz;
+            x1 += endScale * dx;
+            y1 += endScale * dy;
+            z1 += endScale * dz;
             pos->x = x0;
             pos->y = y0;
             pos->z = z0;
@@ -331,11 +336,12 @@ int Native_007e_GetCtrlTopId(void) {
 }
 
 int Native_007f_SetTriggerMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int mode = AtelPopStackInteger(a, ctx);
     int type = a->hdr->type;
 
-    if (type == 2 || type == 3 || type == 5 || type == 6) {
-        a->flags34.b.triggerMode = v;
+    if (type == ATEL_ACTOR_LINE || type == ATEL_ACTOR_BOX ||
+        type == ATEL_ACTOR_COMPACT_LINE || type == ATEL_ACTOR_COMPACT_BOX) {
+        a->flags34.b.triggerMode = mode;
         return 1;
     }
     return 0;
@@ -379,34 +385,34 @@ int Native_008a_GetMapCameraId(void) {
 
 int Native_008b_LineGetCrossSide(Actor *a)
 {
-    int v = Script_LineActorSide(a, -1);
-    int r;
+    int side = Script_LineActorSide(a, -1);
+    int crossingSide;
 
-    if (v >= 0) {
-        return v;
+    if (side >= 0) {
+        return side;
     }
-    r = a->flags34.b.crossingSide;
-    return r != ATEL_CROSSING_UNSET ? r : -1;
+    crossingSide = a->flags34.b.crossingSide;
+    return crossingSide != ATEL_CROSSING_UNSET ? crossingSide : -1;
 }
 
 int Native_00f1_LineGetActorSide(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int id = AtelPopStackInteger(a, ctx);
-    int r = Script_LineActorSide(a, id);
+    int actorId = AtelPopStackInteger(a, ctx);
+    int side = Script_LineActorSide(a, actorId);
 
-    if (r < 0) {
-        ActorState *st = AtelGetPosWorkAdrs(a);
+    if (side < 0) {
+        ActorState *position = AtelGetPosWorkAdrs(a);
 
-        if (id == st->targetActor || st->targetActor == 0xFFFF) {
-            int f = a->flags34.b.crossingSide;
+        if (actorId == position->targetActor || position->targetActor == ATEL_NO_ACTOR) {
+            int crossingSide = a->flags34.b.crossingSide;
 
-            r = f;
-            if (f == ATEL_CROSSING_UNSET) {
-                r = -1;
+            side = crossingSide;
+            if (crossingSide == ATEL_CROSSING_UNSET) {
+                side = -1;
             }
         }
     }
-    return r;
+    return side;
 }
 
 int Native_008c_CtrlGetRemoveClears(void) {
