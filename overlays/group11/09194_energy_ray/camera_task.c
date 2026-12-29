@@ -228,7 +228,7 @@ retry:
             Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
             m20.p0 = (Obj12E0 *)&g_camera_look_at;
             p->p4 = &g_precam_scene_root;
-            func_01B10348(p);
+            EgoVec_init(p);
         }
         sceVu0CopyVector(&g_camera_look_at.v, g_beam_sweep_start);
         g_camera_look_at.v.y = g_caster_ground_y;
@@ -326,7 +326,7 @@ retry:
             Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
             p->p4 = &g_precam_scene_root;
             m20.p0 = (Obj12E0 *)&g_camera_look_at;
-            func_01B10348(p);
+            EgoVec_init(p);
         }
         sceVu0CopyVector(&g_camera_look_at.v, g_target_center_vec);
         MsCameraSetScrDpt(g_camera.id, 800.0f);

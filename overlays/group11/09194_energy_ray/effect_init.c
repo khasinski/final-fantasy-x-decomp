@@ -66,19 +66,19 @@ void sceVu0AddVector(float *, float *, float *);
 void sceVu0SubVector(float *, float *, float *);
 
 void energy_ray_camera_start(void);
-void func_01B0BAC0(void *);
-void func_01B10348(void *);
-void func_01B10EB0(void *);
+void EgoCtrl_init(void *);
+void EgoVec_init(void *);
+void EgoIVec_init(void *);
 void EgoChrMat_init(void *);
 void EgoChrMat_visit_thunk(void *);
-void func_01B13FF8(void *);
+void EgoBoneMat_init(void *);
 
-static __inline__ void call_func_01B0BAC0(EgoNode *node, EgoNode *parent)
+static __inline__ void init_scene_root(EgoNode *node, EgoNode *parent)
 {
     EgoAttachArg m;
     m.node = node;
     m.parent = parent;
-    func_01B0BAC0(&m);
+    EgoCtrl_init(&m);
 }
 
 /* Both vector constructors take the address of the whole object. */
@@ -87,23 +87,23 @@ typedef struct {
     EgoNode *parent;
 } RayAttach;
 
-static __inline__ void call_func_01B10348(void *node, EgoNode *parent)
+static __inline__ void init_scene_vector(void *node, EgoNode *parent)
 {
     RayAttach m;
     m.obj = node;
     m.parent = parent;
-    func_01B10348(&m);
+    EgoVec_init(&m);
 }
 
-static __inline__ void call_func_01B10EB0(EgoIVec *rotation, EgoNode *parent)
+static __inline__ void init_scene_rotation(EgoIVec *rotation, EgoNode *parent)
 {
     RayAttach m;
     m.obj = rotation;
     m.parent = parent;
-    func_01B10EB0(&m);
+    EgoIVec_init(&m);
 }
 
-static __inline__ void call_func_01B13FF8(EgoBoneMat *mat, EgoNode *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scale)
+static __inline__ void init_bone_matrix(EgoBoneMat *mat, EgoNode *parent, EgoVec *pos, EgoIVec *rot, EgoVec *scale)
 {
     struct {
         EgoBoneMat *object;
@@ -117,10 +117,10 @@ static __inline__ void call_func_01B13FF8(EgoBoneMat *mat, EgoNode *parent, EgoV
     m.position = pos;
     m.rotation = rot;
     m.scale = scale;
-    func_01B13FF8(&m);
+    EgoBoneMat_init(&m);
 }
 
-static __inline__ void call_func_01B11A28(EgoStdMat *mat, EgoNode *parent, EgoStdMat *base,
+static __inline__ void init_character_matrix(EgoStdMat *mat, EgoNode *parent, EgoStdMat *base,
                                          EgoVec *pos, EgoIVec *rot, EgoVec *scale)
 {
     struct {
@@ -140,7 +140,7 @@ static __inline__ void call_func_01B11A28(EgoStdMat *mat, EgoNode *parent, EgoSt
     EgoChrMat_init(&m);
 }
 
-static __inline__ void call_func_01B11AB0(EgoStdMat *node, u8 mark)
+static __inline__ void visit_character_matrix(EgoStdMat *node, u8 mark)
 {
     EgoChrMatVisit m;
     m.node = node;
@@ -169,54 +169,54 @@ s32 energy_ray_init(int id)
 
     ego_task_tag_init(&g_precam_task_tag);
 
-    call_func_01B0BAC0(&g_scene_root, 0);
+    init_scene_root(&g_scene_root, 0);
     g_scene_root.b1B = 1;
 
-    call_func_01B0BAC0(&g_precam_scene_root, 0);
+    init_scene_root(&g_precam_scene_root, 0);
     g_precam_scene_root.b1B = 1;
 
-    call_func_01B0BAC0(&g_effect_root, 0);
+    init_scene_root(&g_effect_root, 0);
 
-    call_func_01B0BAC0(&g_precam_effect_root, 0);
+    init_scene_root(&g_precam_effect_root, 0);
 
     MsGetChrPos(g_caster_id, g_caster_start_pos);
     g_caster_start_pos[3] = 1.0f;
 
-    call_func_01B10348(&g_caster_ground_pos, &g_scene_root);
+    init_scene_vector(&g_caster_ground_pos, &g_scene_root);
 
     sceVu0CopyVector(g_caster_ground_pos.vec20, g_caster_start_pos);
     g_caster_ground_pos.vec20[1] = g_caster_ground_y;
 
     g_caster_chr = MsGetChrHandle(g_caster_id);
 
-    call_func_01B10348(&g_target_center, &g_scene_root);
+    init_scene_vector(&g_target_center, &g_scene_root);
 
     calc_center(g_target_center.vec20);
 
-    call_func_01B10EB0(&g_caster_rot, &g_scene_root);
+    init_scene_rotation(&g_caster_rot, &g_scene_root);
     g_caster_rot.v.x = 0;
 
     MsGetChrDir(g_caster_id, &angle);
     g_caster_rot.v.z = 0;
     g_caster_rot.v.y = (s32)((4.712389f - angle) * 32768.0f / 3.1415927f);
 
-    call_func_01B10348(&g_caster_pos, &g_scene_root);
+    init_scene_vector(&g_caster_pos, &g_scene_root);
 
     Ch_GetPos(g_caster_chr, &g_caster_pos.v.x, &g_caster_pos.v.y, &g_caster_pos.v.z);
     g_caster_pos.v.w = 1.0f;
 
-    call_func_01B10348(&g_caster_scale, &g_scene_root);
+    init_scene_vector(&g_caster_scale, &g_scene_root);
     g_caster_scale.v.x = Ch_GetScaleX(g_caster_chr);
     g_caster_scale.v.y = Ch_GetScaleY(g_caster_chr);
     g_caster_scale.v.z = Ch_GetScaleZ(g_caster_chr);
     g_caster_scale.v.w = Ch_GetDataScale(g_caster_chr);
 
-    call_func_01B11A28(&g_caster_mat, &g_scene_root, &g_root_mat, &g_caster_pos, &g_caster_rot, &g_caster_scale);
+    init_character_matrix(&g_caster_mat, &g_scene_root, &g_root_mat, &g_caster_pos, &g_caster_rot, &g_caster_scale);
     g_caster_mat.order = 1;
 
-    call_func_01B11AB0(&g_caster_mat, g_ego_visit_mark);
+    visit_character_matrix(&g_caster_mat, g_ego_visit_mark);
 
-    call_func_01B13FF8(&g_caster_bone_mat, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
+    init_bone_matrix(&g_caster_bone_mat, &g_scene_root, &g_root_pos, &g_root_rot, &g_ego_unit_scale);
     g_caster_bone_mat.bone = 0x10;
     g_caster_bone_mat.chr = g_caster_chr;
 
@@ -227,7 +227,7 @@ s32 energy_ray_init(int id)
 
     sceVu0SubVector(g_caster_to_target, g_target_center.vec20, g_caster_start_pos);
 
-    call_func_01B10348(&g_beam_aim_pos, &g_scene_root);
+    init_scene_vector(&g_beam_aim_pos, &g_scene_root);
 
     sceVu0Normalize(dir, g_caster_to_target);
     dir[3] = dir[0];

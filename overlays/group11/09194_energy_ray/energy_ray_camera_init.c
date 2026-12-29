@@ -58,7 +58,7 @@ void EgoCamera_init(EgoCameraInit *a0)
     m1.position = &s0->position;
     m1.rotation = &s0->rotation;
     m1.scale = &s0->scale;
-    fn_01b12740(&m1);
+    EgoStdMat_init(&m1);
 
     MsBattleSpecialCameraPause(1);
     s0->id = MsEffectCameraGet(1, 0, 7);

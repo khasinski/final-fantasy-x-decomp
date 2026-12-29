@@ -462,7 +462,7 @@
       "g_ego_camera_class": "0x01B048F0",
       "EgoVec_init": "0x01B10348",
       "EgoIVec_init": "0x01B10EB0",
-      "fn_01b12740": "0x01B12740",
+      "EgoStdMat_init": "0x01B12740",
       "MsBattleSpecialCameraPause": "0x001D9F08",
       "MsEffectCameraGet": "0x001CEA70",
       "MsCameraResetMove": "0x001A9DB8"
@@ -477,7 +477,7 @@
           "g_ego_camera_class": "0x01B048F0",
           "EgoVec_init": "0x01B10348",
           "EgoIVec_init": "0x01B10EB0",
-          "fn_01b12740": "0x01B12740",
+          "EgoStdMat_init": "0x01B12740",
           "MsBattleSpecialCameraPause": "0x001D9F08",
           "MsEffectCameraGet": "0x001CEA70",
           "MsCameraResetMove": "0x001A9DB8"
@@ -492,7 +492,7 @@
           "g_ego_camera_class": "0x01B047A0",
           "EgoVec_init": "0x01B0FC38",
           "EgoIVec_init": "0x01B107A0",
-          "fn_01b12740": "0x01B12030",
+          "EgoStdMat_init": "0x01B12030",
           "MsBattleSpecialCameraPause": "0x001D9F08",
           "MsEffectCameraGet": "0x001CEA70",
           "MsCameraResetMove": "0x001A9DB8"
@@ -997,7 +997,7 @@
       "EgoChr_get_btl_pos_thunk": "0x01B0C6C0",
       "EgoBgVal_start_fade": "0x01B0F7C0",
       "EgoBgVal_start_fade_with_threshold": "0x01B0F8A0",
-      "func_01B10348": "0x01B10348",
+      "EgoVec_init": "0x01B10348",
       "EgoListItm_unlink": "0x01B16770"
     }
   },
@@ -1235,13 +1235,13 @@
       "ego_targets_init_battle": "0x01B04E80",
       "energy_ray_camera_start": "0x01B067D0",
       "energy_ray_scene_start": "0x01B06DB8",
-      "func_01B0BAC0": "0x01B0BAC0",
-      "func_01B10348": "0x01B10348",
+      "EgoCtrl_init": "0x01B0BAC0",
+      "EgoVec_init": "0x01B10348",
       "EgoRtPos2_init": "0x01B10818",
-      "func_01B10EB0": "0x01B10EB0",
+      "EgoIVec_init": "0x01B10EB0",
       "EgoChrMat_init": "0x01B11A28",
       "EgoChrMat_visit_thunk": "0x01B11AB0",
-      "func_01B13FF8": "0x01B13FF8",
+      "EgoBoneMat_init": "0x01B13FF8",
       "EgoTaskTag_init": "0x01B16A18"
     },
     "container_layouts": [
@@ -1293,13 +1293,13 @@
           "ego_targets_init_battle": "0x01B04E80",
           "energy_ray_camera_start": "0x01B067D0",
           "energy_ray_scene_start": "0x01B06DB8",
-          "func_01B0BAC0": "0x01B0BAC0",
-          "func_01B10348": "0x01B10348",
+          "EgoCtrl_init": "0x01B0BAC0",
+          "EgoVec_init": "0x01B10348",
           "EgoRtPos2_init": "0x01B10818",
-          "func_01B10EB0": "0x01B10EB0",
+          "EgoIVec_init": "0x01B10EB0",
           "EgoChrMat_init": "0x01B11A28",
           "EgoChrMat_visit_thunk": "0x01B11AB0",
-          "func_01B13FF8": "0x01B13FF8",
+          "EgoBoneMat_init": "0x01B13FF8",
           "EgoTaskTag_init": "0x01B16A18"
         },
         "rodata_start": "0x01B17AD0"
