@@ -4,6 +4,10 @@
  * changing a node; plus zoom, tilt and the command, item and quit menus. It also builds the grid of a new save, and
  * ends with small functions that read the overdrive tables of Auron and Tidus. */
 #include "common.h"
+#include "ffx/abmap_ids.h"
+#include "ffx/battle_ids.h"
+#include "ffx/menu_work_addr.h"
+#include "ffx/op_pad.h"
 #include "ffx/particle_step.h"
 #include "ffx/menu_sound.h"
 #include "ffx/particle_slot.h"
@@ -16,6 +20,49 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/particle_vector.h"
 
+/* Text rows in the main menu bank (PAL file 7850). */
+enum {
+    ABM_TEXT_USE = 0x1e, ABM_TEXT_MOVE = 0x1f,
+    ABM_TEXT_LEARNED = 0x20, ABM_TEXT_INCREASED = 0x21, ABM_TEXT_CHANGED = 0x22,
+    ABM_TEXT_DISPLAY_STATUS = 0x23,
+    ABM_TEXT_PROCEED = 0x2b, ABM_TEXT_YES = 0x2c, ABM_TEXT_NO = 0x2d, ABM_TEXT_EXIT = 0x2e
+};
+
+/* The labels for HP and MP precede the eight base stats in the status bank. */
+enum {
+    ABM_STATUS_HP, ABM_STATUS_MP,
+    ABM_STATUS_STRENGTH = 7, ABM_STATUS_DEFENSE, ABM_STATUS_MAGIC, ABM_STATUS_MAGIC_DEFENSE,
+    ABM_STATUS_AGILITY, ABM_STATUS_LUCK, ABM_STATUS_EVASION, ABM_STATUS_ACCURACY
+};
+
+/* MenuCommandEntry.group in PAL file 7750. */
+enum {
+    ABM_GROUP_SKILLS = 0x40, ABM_GROUP_SPECIAL = 0x41,
+    ABM_GROUP_BLACK_MAGIC = 0x44, ABM_GROUP_WHITE_MAGIC = 0x45
+};
+
+enum {
+    ABM_PAGE_CURSOR, ABM_PAGE_STATS, ABM_PAGE_SKILLS, ABM_PAGE_SPECIAL,
+    ABM_PAGE_WHITE_MAGIC, ABM_PAGE_BLACK_MAGIC, ABM_PAGE_COUNT
+};
+
+enum {
+    ABM_PART_ACTIVATE, ABM_PART_ARRIVE, ABM_PART_DEPART, ABM_PART_CHANGE,
+    ABM_PART_ACTIVATE_TYPE_2, ABM_PART_CHANGE_TYPE_2
+};
+
+enum {
+    ABM_COMMAND_MOVE, ABM_COMMAND_USE,
+    ABM_FILTER_SPHERES = 3,
+    ABM_NOTICE_FRAMES = 120,
+    ABM_STICK_THRESHOLD = 64,
+    ABM_STICK_FAST = 120,
+    ABM_PPP_HEAP_BYTES = 0x7d000,
+    ABM_TABLE_DEFAULT = 13, ABM_TABLE_ENGLISH = 7,
+    ABM_TABLE_NODES = 17, ABM_TABLE_SPHERES = 18
+};
+
+#define ABM_PPP_HEAP ((HBlk *)(TO_BUF_TK_MENU_ADDR + 0x81000))
 
 AbmGridPoint *AbmapSetChrMarker(int i);
 
@@ -42,6 +89,8 @@ extern AbmapLightColor g_AbmapPlayerLightColors[];
 extern float eff_sin_t[];
 
 
+/* The EE build preserves all 128 bits of s3 from this point on.
+ * The default generates sd/ld instead of sq/lq in the affected functions. */
 void AbmapRunPart(Slot80 *slot) __attribute__((register_precision(s3, 128)));
 void AbmapRunPart(Slot80 *slot) {
     if (slot->slotIndex != 0) {
@@ -82,12 +131,12 @@ void AbmapCtrlZoom(void)
     AbmWork *w;
 
     if (g_AbmapMenuState->activeSlot < 0) {
-        if (lpamng->input.pressed & 0x100) {
+        if (lpamng->input.pressed & OP_PAD_SELECT) {
             lpamng->zoomPreset++;
             if (lpamng->zoomPreset >= 3) {
                 lpamng->zoomPreset = 0;
             }
-            lpamng->zoomFrames = 30;
+            lpamng->zoomFrames = ABM_VIEW_FRAMES;
             lpamng->zoom.start = lpamng->scale[0];
             lpamng->zoom.target = AbmapZoomScale();
         }
@@ -101,7 +150,7 @@ void AbmapCtrlZoom(void)
             w->scale[1] = v;
             w->scale[0] = v;
         } else {
-            int angle = ((30 - w->zoomFrames) * 0x4000) / 30;
+            int angle = ((ABM_VIEW_FRAMES - w->zoomFrames) * 0x4000) / ABM_VIEW_FRAMES;
             float v = eff_sin_t[((u32)angle >> 4) & 0xFFF];
             v = (w->zoom.target - w->zoom.start) * v + w->zoom.start;
             w->scale[2] = v;
@@ -131,19 +180,19 @@ static inline void abmap_ReadTiltButtons(void)
     if (g_AbmapMenuState->activeSlot >= 0) {
         return;
     }
-    if (lpamng->input.pressed & 2) {
+    if (lpamng->input.pressed & OP_PAD_R2) {
         if (++lpamng->tiltPreset >= 3) {
             lpamng->tiltPreset = 0;
         }
-    } else if (lpamng->input.pressed & 1) {
+    } else if (lpamng->input.pressed & OP_PAD_L2) {
         if (--lpamng->tiltPreset >= 3) {
             lpamng->tiltPreset = 2;
         }
     } else {
         return;
     }
-    lpamng->tiltFrames = 30;
-    lpamng->tilt.start = (float)lpamng->rotation[0];
+    lpamng->tiltFrames = ABM_VIEW_FRAMES;
+    lpamng->tilt.start = lpamng->rotation[0];
     lpamng->tilt.target = abmap_get_tilt_angle();
 }
 
@@ -156,24 +205,25 @@ void AbmapCtrlTilt(void)
     if (w->tiltFrames > 0) {
         if (--w->tiltFrames == 0) {
             w->labelLayoutDirty = 1;
-            w->rotation[0] = (int)w->tilt.target;
+            w->rotation[0] = w->tilt.target;
         } else {
-            int angle = ((30 - w->tiltFrames) * 0x4000) / 30;
+            int angle = ((ABM_VIEW_FRAMES - w->tiltFrames) * 0x4000) / ABM_VIEW_FRAMES;
             float v = eff_sin_t[((u32)angle >> 4) & 0xFFF];
             v = (w->tilt.target - w->tilt.start) * v + w->tilt.start;
-            w->rotation[0] = (int)v;
+            w->rotation[0] = v;
         }
     }
 }
 
 void abmap_sync_cursor_position(void)
 {
-    AbmGridPoint *cursor = &lpamng->points[7];
+    AbmGridPoint *cursor = &lpamng->points[ABM_CURSOR];
     ABM_QUAD(lpamng->position) = ABM_QUAD(cursor);
 }
 
 float sceVu0InnerProduct(float *, float *);
 
+/* Rank forward nodes by their alignment with the stick and inverse distance. */
 AbmNode *AbmapFindNodeInDirection(AbmGridPoint *pt, float *dir, EntFilterFn cb)
 {
     float v[4];
@@ -190,7 +240,7 @@ AbmNode *AbmapFindNodeInDirection(AbmGridPoint *pt, float *dir, EntFilterFn cb)
         float dist;
         float score;
 
-        if (e->parameterId == 0xFFFF) {
+        if (e->parameterId == ABM_NO_PARAM) {
             continue;
         }
         if (cb != 0 && cb(e) == 0) {
@@ -199,8 +249,8 @@ AbmNode *AbmapFindNodeInDirection(AbmGridPoint *pt, float *dir, EntFilterFn cb)
         {
             float px = pt->x;
             float py = pt->y;
-            v[0] = (float)e->x - px;
-            v[1] = (float)e->y - py;
+            v[0] = e->x - px;
+            v[1] = e->y - py;
         }
         dot = sceVu0InnerProduct(v, dir);
         if (dot > 0.5f) {
@@ -230,14 +280,14 @@ AbmNode *AbmapFindNearestNode(float *out_dist, AbmGridPoint *pt, EntFilterFn cb)
     for (; e < end; e++) {
         float dist;
 
-        if (e->parameterId == 0xFFFF) {
+        if (e->parameterId == ABM_NO_PARAM) {
             continue;
         }
         if (cb != 0 && cb(e) == 0) {
             continue;
         }
-        v[0] = (float)e->x - pt->x;
-        v[1] = (float)e->y - pt->y;
+        v[0] = e->x - pt->x;
+        v[1] = e->y - pt->y;
         {
             VU0_ABM_LENGTH_XYZ(dist, v);
         }
@@ -254,7 +304,7 @@ void AbmapState_HomeOnNode(void)
 {
     float v0[4];
     float v1[4];
-    AbmGridPoint *p = &lpamng->points[7];
+    AbmGridPoint *p = &lpamng->points[ABM_CURSOR];
     AbmNode *e = &lpamng->nodes[lpamng->moveTarget];
 
     v0[0] = e->x;
@@ -283,14 +333,14 @@ void AbmapInitHoming(int id, float step)
     AbmWork *w;
     float v;
 
-    ABM_QUAD(lpamng->moveStart) = ABM_QUAD(&lpamng->points[7]);
+    ABM_QUAD(lpamng->moveStart) = ABM_QUAD(&lpamng->points[ABM_CURSOR]);
     lpamng->moveStep = step;
-    lpamng->startRadius = lpamng->points[7].radius;
+    lpamng->startRadius = lpamng->points[ABM_CURSOR].radius;
     lpamng->moveProgress = 0.0f;
     v = AbmapNodeRadius(id);
     w = lpamng;
     w->moveTarget = id;
-    w->points[7].nodeIndex = id;
+    w->points[ABM_CURSOR].nodeIndex = id;
     w->targetRadius = v;
 }
 
@@ -322,7 +372,6 @@ void abmap_draw_active_part(void)
     AbmapRunPart(&g_AbmapPppMng);
 }
 
-void AbmapShowNodeMessage(int ch, int idx) __attribute__((register_precision(s3, 128)));
 void AbmapShowNodeMessage(int ch, int idx)
 {
     u8 *out;
@@ -330,40 +379,40 @@ void AbmapShowNodeMessage(int ch, int idx)
     AbmNodeParam *ent = abmap_get_node_param(lpamng->nodes[idx].parameterId, &out);
     u16 f = ent->flags;
 
-    lpamng->notice.framesLeft = 0x78;
+    lpamng->notice.framesLeft = ABM_NOTICE_FRAMES;
     lpamng->notice.secondText = 0;
     lpamng->notice.firstText = 0;
     lpamng->notice.amount = ent->amount;
-    lpamng->notice.text = abmap_get_main_mes(0x21);
+    lpamng->notice.text = abmap_get_main_mes(ABM_TEXT_INCREASED);
     lpamng->notice.firstText = TOGetSaveChrName(ch);
-    lpamng->notice.kind = 0;
-    if (f & 1) {
-        lpamng->notice.secondText = abmap_get_status_mes(7);
-    } else if (f & 2) {
-        lpamng->notice.secondText = abmap_get_status_mes(8);
-    } else if (f & 4) {
-        lpamng->notice.secondText = abmap_get_status_mes(9);
-    } else if (f & 8) {
-        lpamng->notice.secondText = abmap_get_status_mes(10);
-    } else if (f & 0x10) {
-        lpamng->notice.secondText = abmap_get_status_mes(11);
-    } else if (f & 0x20) {
-        lpamng->notice.secondText = abmap_get_status_mes(12);
-    } else if (f & 0x40) {
-        lpamng->notice.secondText = abmap_get_status_mes(13);
-    } else if (f & 0x80) {
-        lpamng->notice.secondText = abmap_get_status_mes(14);
-    } else if (f & 0x100) {
-        lpamng->notice.secondText = abmap_get_status_mes(0);
+    lpamng->notice.kind = ABM_NOTICE_STAT;
+    if (f & ABM_NODE_STRENGTH) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_STRENGTH);
+    } else if (f & ABM_NODE_DEFENSE) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_DEFENSE);
+    } else if (f & ABM_NODE_MAGIC) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_MAGIC);
+    } else if (f & ABM_NODE_MAGIC_DEFENSE) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_MAGIC_DEFENSE);
+    } else if (f & ABM_NODE_AGILITY) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_AGILITY);
+    } else if (f & ABM_NODE_LUCK) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_LUCK);
+    } else if (f & ABM_NODE_EVASION) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_EVASION);
+    } else if (f & ABM_NODE_ACCURACY) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_ACCURACY);
+    } else if (f & ABM_NODE_HP) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_HP);
         lpamng->notice.amount *= 50;
-    } else if (f & 0x200) {
-        lpamng->notice.secondText = abmap_get_status_mes(1);
+    } else if (f & ABM_NODE_MP) {
+        lpamng->notice.secondText = abmap_get_status_mes(ABM_STATUS_MP);
         lpamng->notice.amount *= 5;
     } else if (ent->commandId != 0) {
         PlayerCommandData *cmd = MsGetRomPlyCommand(ent->commandId, &pos);
-        lpamng->notice.text = abmap_get_main_mes(0x20);
+        lpamng->notice.text = abmap_get_main_mes(ABM_TEXT_LEARNED);
         lpamng->notice.secondText = abmap_get_text_by_hiragana(pos, cmd->action.name.parts);
-        lpamng->notice.kind = 1;
+        lpamng->notice.kind = ABM_NOTICE_ABILITY;
     }
 }
 
@@ -371,9 +420,6 @@ void AbmapShowNodeMessage(int ch, int idx);
 void AbmapState_Warping(void);
 void abmap_reset_link_points(void);
 
-#ifdef FFX_TARGET_JP
-void AbmapGetNodePanel(int ch, int idx) __attribute__((register_precision(s3, 128)));
-#endif
 void AbmapGetNodePanel(int ch, int idx)
 {
     AbmNode *e = &lpamng->nodes[idx];
@@ -381,14 +427,14 @@ void AbmapGetNodePanel(int ch, int idx)
     SaveMenu *menu = MsGetSaveMenu();
 #endif
 
-    pppCreateHeap(&g_AbmapHeapMgr->main, (HBlk *)0x1E81000, 0x7D000);
+    pppCreateHeap(&g_AbmapHeapMgr->main, ABM_PPP_HEAP, ABM_PPP_HEAP_BYTES);
 #ifndef FFX_TARGET_JP
-    if (((menu->options.flags >> 14) & 3) != 2) {
+    if (((menu->options.flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK) != ABM_GRID_TYPE_2) {
 #endif
-        abmap_start_effect_part(&g_AbmapPppMng, 0, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
+        abmap_start_effect_part(&g_AbmapPppMng, ABM_PART_ACTIVATE, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
 #ifndef FFX_TARGET_JP
     } else {
-        abmap_start_effect_part(&g_AbmapPppMng, 4, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
+        abmap_start_effect_part(&g_AbmapPppMng, ABM_PART_ACTIVATE_TYPE_2, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
     }
 #endif
     e->activatedBy |= 1 << ch;
@@ -422,8 +468,11 @@ void AbmapState_Warping(void)
             lpamng->pulseScale = 0x80;
         }
         if (g_AbmapPppMng.slotIndex == 0) {
-            s32 off = lpamng->movingPlayer * sizeof(AbmGridPoint) + offsetof(AbmWork, points);
-            ((AbmGridPoint *)((u8 *)lpamng + off))->radius = 0.0f;
+            /* Direct indexing folds the member offset into the store, changing
+             * the address calculation in both phases of the warp. */
+            s32 offset = lpamng->movingPlayer * sizeof(AbmGridPoint) + offsetof(AbmWork, points);
+            AbmGridPoint *point = (AbmGridPoint *)((u8 *)lpamng + offset);
+            point->radius = 0.0f;
             lpamng->transition.move.phase = ABM_MOVE_TRAVEL;
             lpamng->pulseScale = 0;
         }
@@ -439,13 +488,14 @@ void AbmapState_Warping(void)
         if (lpamng->moveProgress >= 1.0f) {
             lpamng->transition.move.phase = ABM_MOVE_FADE_IN;
             lpamng->transition.move.frame = 0;
-            PLAY_SE(0x80000070);
+            PLAY_SE(MENU_SE_GRID_WARP);
             ABM_QUAD(lpamng->position) = ABM_QUAD(v0);
-            pppCreateHeap(&g_AbmapHeapMgr->main, (HBlk *)0x1E81000, 0x7D000);
-            abmap_start_effect_part(&g_AbmapPppMng, 1, v0[0], v0[1], 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
+            pppCreateHeap(&g_AbmapHeapMgr->main, ABM_PPP_HEAP, ABM_PPP_HEAP_BYTES);
+            abmap_start_effect_part(&g_AbmapPppMng, ABM_PART_ARRIVE, v0[0], v0[1], 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
             {
-                s32 off = lpamng->movingPlayer * sizeof(AbmGridPoint) + offsetof(AbmWork, points);
-                ((AbmGridPoint *)((u8 *)lpamng + off))->nodeIndex = lpamng->moveTarget;
+                s32 offset = lpamng->movingPlayer * sizeof(AbmGridPoint) + offsetof(AbmWork, points);
+                AbmGridPoint *point = (AbmGridPoint *)((u8 *)lpamng + offset);
+                point->nodeIndex = lpamng->moveTarget;
             }
             AbmapSetChrMarker(lpamng->movingPlayer);
             AbmapPositionPlyTag(lpamng->movingPlayer);
@@ -488,7 +538,7 @@ void AbmapStartWarp(int ch, int idx)
 {
     AbmNode *e = &lpamng->nodes[lpamng->points[ch].nodeIndex];
 
-    PLAY_SE(0x80000070);
+    PLAY_SE(MENU_SE_GRID_WARP);
     lpamng->transition.move.phase = ABM_MOVE_FADE_OUT;
     lpamng->transition.move.frame = 0;
     lpamng->moveStart[0] = lpamng->position[0] = e->x;
@@ -496,8 +546,8 @@ void AbmapStartWarp(int ch, int idx)
     lpamng->moveTarget = idx;
     lpamng->moveProgress = 0.0f;
     lpamng->movingPlayer = ch;
-    pppCreateHeap(&g_AbmapHeapMgr->main, (HBlk *)0x1E81000, 0x7D000);
-    abmap_start_effect_part(&g_AbmapPppMng, 2, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
+    pppCreateHeap(&g_AbmapHeapMgr->main, ABM_PPP_HEAP, ABM_PPP_HEAP_BYTES);
+    abmap_start_effect_part(&g_AbmapPppMng, ABM_PART_DEPART, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
     if (lpamng->resume.draw == 0) {
         lpamng->resume.draw = lpamng->active.draw;
         lpamng->active.draw = abmap_draw_warp_hook;
@@ -508,7 +558,6 @@ void AbmapStartWarp(int ch, int idx)
     }
 }
 
-void AbmapShowChangeMessage(int parameterId, int nodeIndex) __attribute__((register_precision(s3, 128)));
 void AbmapShowChangeMessage(int parameterId, int nodeIndex)
 {
     u8 *oldText, *newText;
@@ -516,12 +565,12 @@ void AbmapShowChangeMessage(int parameterId, int nodeIndex)
 
     before = abmap_get_node_param(lpamng->nodes[nodeIndex].parameterId, &oldText);
     after = abmap_get_node_param(parameterId, &newText);
-    lpamng->notice.framesLeft = 0x78;
+    lpamng->notice.framesLeft = ABM_NOTICE_FRAMES;
     lpamng->notice.amount = 0;
-    lpamng->notice.text = abmap_get_main_mes(0x22);
+    lpamng->notice.text = abmap_get_main_mes(ABM_TEXT_CHANGED);
     lpamng->notice.firstText = abmap_get_text_by_hiragana(oldText, before->name.parts);
     lpamng->notice.secondText = abmap_get_text_by_hiragana(newText, after->name.parts);
-    lpamng->notice.kind = 2;
+    lpamng->notice.kind = ABM_NOTICE_CHANGE;
 }
 
 void AbmapState_ChangingNode(void)
@@ -533,7 +582,7 @@ void AbmapState_ChangingNode(void)
     p = lpamng->points;
     r = lpamng->transition.panel.frame / 40.0f;
     r = (lpamng->targetRadius - lpamng->startRadius) * r + lpamng->startRadius;
-    for (i = 0; i < 8; i++, p++) {
+    for (i = 0; i < ABM_POINT_COUNT; i++, p++) {
         if (p->radius > 0.0f && p->nodeIndex == lpamng->transition.panel.nodeIndex) {
             p->radius = r;
             AbmapPositionPlyTag(i);
@@ -546,7 +595,7 @@ void AbmapState_ChangingNode(void)
     }
     if (g_AbmapPppMng.slotIndex == 0) {
         p = lpamng->points;
-        for (i = 0; i < 8; i++, p++) {
+        for (i = 0; i < ABM_POINT_COUNT; i++, p++) {
             if (p->radius > 0.0f && p->nodeIndex == lpamng->transition.panel.nodeIndex) {
                 p->radius = lpamng->targetRadius;
                 AbmapPositionPlyTag(i);
@@ -559,9 +608,6 @@ void AbmapState_ChangingNode(void)
     }
 }
 
-#ifdef FFX_ABM_FIXED_TAGS
-void abmap_cheng_panel(int parameterId, int nodeIndex) __attribute__((register_precision(s3, 128)));
-#endif
 void abmap_cheng_panel(int parameterId, int nodeIndex)
 {
     AbmNode *e = &lpamng->nodes[nodeIndex];
@@ -569,14 +615,14 @@ void abmap_cheng_panel(int parameterId, int nodeIndex)
     SaveMenu *menu = MsGetSaveMenu();
 #endif
 
-    pppCreateHeap(&g_AbmapHeapMgr->main, (HBlk *)0x1E81000, 0x7D000);
+    pppCreateHeap(&g_AbmapHeapMgr->main, ABM_PPP_HEAP, ABM_PPP_HEAP_BYTES);
 #ifndef FFX_ABM_FIXED_TAGS
-    if (((menu->options.flags >> 14) & 3) != 2) {
+    if (((menu->options.flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK) != ABM_GRID_TYPE_2) {
 #endif
-        abmap_start_effect_part(&g_AbmapPppMng, 3, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
+        abmap_start_effect_part(&g_AbmapPppMng, ABM_PART_CHANGE, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
 #ifndef FFX_ABM_FIXED_TAGS
     } else {
-        abmap_start_effect_part(&g_AbmapPppMng, 5, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
+        abmap_start_effect_part(&g_AbmapPppMng, ABM_PART_CHANGE_TYPE_2, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
     }
 #endif
     lpamng->startRadius = AbmapNodeRadius(nodeIndex);
@@ -625,7 +671,8 @@ void AbmapResetCursorCamera(void)
 
 extern void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, float t);
 
-void AbmapState_MovingToTarget(void) __attribute__((register_precision(s3, 128)));
+/* A short link may finish within the same frame. Keep the fractional
+ * progress when advancing to the next link. */
 void AbmapState_MovingToTarget(void)
 {
     float v0[4] __attribute__((aligned(16)));
@@ -650,15 +697,15 @@ loop:
             lpamng->animatingLink = 0;
             if (lpamng->moveNode == lpamng->moveTarget) {
 finish:
-                *(u_long128 *)pt = ABM_QUAD(v0);
+                ABM_QUAD(pt) = ABM_QUAD(v0);
                 lpamng->labelLayoutDirty = 1;
                 lpamng->active.update = lpamng->resume.update;
                 lpamng->resume.update = 0;
                 return;
             }
             lpamng->moveNode = AbmapFindNextConnectingNode(cur, lpamng->moveTarget, &nextLink);
-            if (lpamng->moveNode == 0xFFFF) {
-                goto finish; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (lpamng->moveNode == ABM_NO_NODE) {
+                goto finish; /* DEBT(GOTO): combining the tests changes the branch to the final position copy. */
             }
             lpamng->arcCenter = nextLink->centerNode;
             if (!((nextLink->traversedMask >> lpamng->movingPlayer) & 1)) {
@@ -668,7 +715,7 @@ finish:
             }
             {
                 AbmWork *v = lpamng;
-                *(u_long128 *)v->moveStart = *(u_long128 *)pt;
+                ABM_QUAD(v->moveStart) = ABM_QUAD(pt);
                 pt->nodeIndex = v->moveNode;
             }
             {
@@ -688,13 +735,13 @@ finish:
             lpamng->moveProgress -= 1.0f;
             lpamng->startRadius = pt->radius;
             lpamng->targetRadius = AbmapNodeRadius(pt->nodeIndex);
-            goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto loop; /* DEBT(GOTO): a structured loop changes the progress branch and vector loads. */
         }
     }
-    if (lpamng->arcCenter == 0xFFFF) {
+    if (lpamng->arcCenter == ABM_NO_NODE) {
         sceVu0InterVectorXYZ(v1, v0, lpamng->moveStart, lpamng->moveProgress);
-        ((float *)pt)[0] = v1[0];
-        ((float *)pt)[1] = v1[1];
+        pt->x = v1[0];
+        pt->y = v1[1];
     } else {
         AbmNode *e2 = &lpamng->nodes[lpamng->arcCenter];
         v2[0] = e2->x;
@@ -723,7 +770,7 @@ void AbmapInitMovingToTarget(int player, int nodeIndex)
 
 void abmap_state_lerp_radius(void)
 {
-    u16 target = lpamng->points[7].nodeIndex;
+    u16 target = lpamng->points[ABM_CURSOR].nodeIndex;
     AbmGridPoint *p;
     int i;
     float t;
@@ -731,7 +778,7 @@ void abmap_state_lerp_radius(void)
     lpamng->moveProgress += 0.125f;
     if (lpamng->moveProgress >= 1.0f) {
         p = lpamng->points;
-        for (i = 7; i >= 0; i--, p++) {
+        for (i = ABM_POINT_COUNT - 1; i >= 0; i--, p++) {
             if (p->radius > 0.0f && p->nodeIndex == target) {
                 p->radius = lpamng->targetRadius;
             }
@@ -743,7 +790,7 @@ void abmap_state_lerp_radius(void)
         VU0_ABM_SQRT_SPLIT(t, lpamng->moveProgress);
         t = (lpamng->targetRadius - lpamng->startRadius) * t + lpamng->startRadius;
         p = lpamng->points;
-        for (i = 7; i >= 0; i--, p++) {
+        for (i = ABM_POINT_COUNT - 1; i >= 0; i--, p++) {
             if (p->radius > 0.0f && p->nodeIndex == target) {
                 p->radius = t;
             }
@@ -754,9 +801,9 @@ void abmap_state_lerp_radius(void)
 
 void abmap_start_radius_lerp(void)
 {
-    lpamng->startRadius = lpamng->points[7].radius;
+    lpamng->startRadius = lpamng->points[ABM_CURSOR].radius;
     lpamng->moveProgress = 0.0f;
-    lpamng->targetRadius = AbmapNodeRadius(lpamng->points[7].nodeIndex);
+    lpamng->targetRadius = AbmapNodeRadius(lpamng->points[ABM_CURSOR].nodeIndex);
     if (lpamng->resume.update == 0) {
         lpamng->resume.update = lpamng->active.update;
         lpamng->active.update = abmap_state_lerp_radius;
@@ -779,15 +826,16 @@ void AbmapShowItemTargets(int player, int nodeIndex, int itemId)
     AbmNode *p;
     int idx;
 
-    AbmapMaskNodeFlags(0xFC);
-    AbmapItemApplyAt(player, nodeIndex, itemId, 3);
+    AbmapMaskNodeFlags(~ABM_TARGET);
+    AbmapItemApplyAt(player, nodeIndex, itemId, ABM_TARGET);
     lpamng->active.update = abmap_state_choosing_item_target;
     lpamng->active.draw = abmap_help_hook_item_target;
     lpamng->pulseFrame = lpamng->fadeFrame = 0;
     p = AbmapFindNearestNode(&distance, &lpamng->points[lpamng->currentPlayer], abmCalcChrMoveCurMoveCheck);
+    /* The EE subtracts the table base before it tests for a candidate. */
     idx = p - lpamng->nodes;
     if (p != 0) {
-        if (idx != lpamng->points[7].nodeIndex) {
+        if (idx != lpamng->points[ABM_CURSOR].nodeIndex) {
             AbmapTransitionToHoming(idx, 0.5f);
         }
     }
@@ -804,8 +852,8 @@ void AbmapInitChoosingMoveTarget(void)
     lpamng->active.update = abmap_state_choosing_move_target;
     lpamng->active.draw = abmap_help_hook_move_target;
     AbmapCalcMoveCosts(start, MsGetSaveSP(lpamng->currentPlayer), lpamng->currentPlayer);
-    AbmapMaskNodeFlags(0xFC);
-    abmap_select_nodes_by_cost((u16)MsGetSaveSP(lpamng->currentPlayer), 3);
+    AbmapMaskNodeFlags(~ABM_TARGET);
+    abmap_select_nodes_by_cost((u16)MsGetSaveSP(lpamng->currentPlayer), ABM_TARGET);
     lpamng->moveCost = lpamng->pulseFrame = lpamng->fadeFrame = 0;
     AbmapTransitionToHoming(start, 0.25f);
     lpamng->nodeHighlightShown = 1;
@@ -906,8 +954,8 @@ void abmap_restore_window_rect(int slot)
 void AbmapPadItemHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok)
 {
     if (ok != 0) {
-        abmap_menu_show_window(8);
-        abmap_start_window_tween(8, 10, 0x174, 0xC, 1);
+        abmap_menu_show_window(ABM_WIN_ITEMS);
+        abmap_start_window_tween(ABM_WIN_ITEMS, 10, 0x174, 0xC, 1);
         AbmapShowItemTargets(lpamng->currentPlayer, lpamng->points[lpamng->currentPlayer].nodeIndex, sub->arg.itemId);
     } else {
         AbmapEnterCommandMenu();
@@ -917,20 +965,20 @@ void AbmapPadItemHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok)
 void AbmapPadCommandHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok)
 {
     if (ok != 0) {
-        if (sel == 0) {
-            PLAY_SE(0x80000051);
+        if (sel == ABM_COMMAND_MOVE) {
+            PLAY_SE(MENU_SE_GRID_CHOOSE_MOVE);
             AbmapInitChoosingMoveTarget();
-            abmap_menu_show_window(7);
+            abmap_menu_show_window(ABM_WIN_COMMAND);
 #ifdef FFX_ABM_LANGUAGE_WINDOWS
             if (g_AbmapCjkText != 0) {
-                abmap_start_window_tween(7, 10, 0x174, 4, 1);
+                abmap_start_window_tween(ABM_WIN_COMMAND, 10, 0x174, 4, 1);
             } else
 #endif
             {
-                abmap_start_window_tween(7, 10, 0x174, 2, 1);
+                abmap_start_window_tween(ABM_WIN_COMMAND, 10, 0x174, 2, 1);
             }
-        } else if (sel == 1) {
-            PLAY_SE(0x80000001);
+        } else if (sel == ABM_COMMAND_USE) {
+            PLAY_SE(MENU_SE_CURSOR);
             AbmapEnterItemMenu();
         }
     } else {
@@ -938,7 +986,8 @@ void AbmapPadCommandHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int 
     }
 }
 
-int AbmapReadCursorStick(float *out) __attribute__((register_precision(s3, 128)));
+/* Digital directions choose a node. Analog input outside the dead zone
+ * moves the cursor freely and accelerates near full deflection. */
 int AbmapReadCursorStick(float *out)
 {
     s8 x, y;
@@ -946,21 +995,22 @@ int AbmapReadCursorStick(float *out)
     int dy = 0;
 
     out[0] = out[1] = 0.0f;
-    x = (u32)TOMenuGetControlPadAnalogHist(0, 0, 2, -1) + 0x80;
-    y = (u32)TOMenuGetControlPadAnalogHist(0, 0, 3, -1) + 0x80;
+    /* With a signed bias the compiler subtracts 128 before narrowing. */
+    x = TOMenuGetControlPadAnalogHist(0, 0, OP_PAD_LEFT_X, -1) + 0x80u;
+    y = TOMenuGetControlPadAnalogHist(0, 0, OP_PAD_LEFT_Y, -1) + 0x80u;
 
-    if (x >= -63 && x <= 63 && y <= 63 && y >= -63) {
-        if (lpamng->input.held & 0x8000) {
+    if (x > -ABM_STICK_THRESHOLD && x < ABM_STICK_THRESHOLD && y < ABM_STICK_THRESHOLD && y > -ABM_STICK_THRESHOLD) {
+        if (lpamng->input.held & OP_PAD_LEFT) {
             out[0] = -1.0f;
             dx = 1;
-        } else if (lpamng->input.held & 0x2000) {
+        } else if (lpamng->input.held & OP_PAD_RIGHT) {
             out[0] = 1.0f;
             dx = 1;
         }
-        if (lpamng->input.held & 0x1000) {
+        if (lpamng->input.held & OP_PAD_UP) {
             out[1] = -1.0f;
             dy = 1;
-        } else if (lpamng->input.held & 0x4000) {
+        } else if (lpamng->input.held & OP_PAD_DOWN) {
             out[1] = 1.0f;
             dy = 1;
         }
@@ -978,45 +1028,44 @@ int AbmapReadCursorStick(float *out)
         return 0;
     }
 
-    if (x * x + y * y > 14400) {
-        lpamng->cursorSpeed = (double)lpamng->cursorSpeed + 0.1;
-        if ((double)lpamng->cursorSpeed > 2.0) {
+    if (x * x + y * y > ABM_STICK_FAST * ABM_STICK_FAST) {
+        lpamng->cursorSpeed += 0.1;
+        if (lpamng->cursorSpeed > 2.0) {
             lpamng->cursorSpeed = 2.0f;
         }
     } else {
-        lpamng->cursorSpeed = (double)lpamng->cursorSpeed - 0.1;
-        if ((double)lpamng->cursorSpeed < 1.0) {
+        lpamng->cursorSpeed -= 0.1;
+        if (lpamng->cursorSpeed < 1.0) {
             lpamng->cursorSpeed = 1.0f;
         }
     }
 
-    if (x > 64) {
-        x -= 64;
-    } else if (x < -64) {
-        x += 64;
+    if (x > ABM_STICK_THRESHOLD) {
+        x -= ABM_STICK_THRESHOLD;
+    } else if (x < -ABM_STICK_THRESHOLD) {
+        x += ABM_STICK_THRESHOLD;
     } else {
         x = 0;
     }
 
-    if (y > 64) {
-        y -= 64;
-    } else if (y < -64) {
-        y += 64;
+    if (y > ABM_STICK_THRESHOLD) {
+        y -= ABM_STICK_THRESHOLD;
+    } else if (y < -ABM_STICK_THRESHOLD) {
+        y += ABM_STICK_THRESHOLD;
     } else {
         y = 0;
     }
 
-    out[0] = (float)x * 0.125f * lpamng->cursorSpeed;
-    out[1] = (float)y * 0.125f * lpamng->cursorSpeed;
+    out[0] = x * 0.125f * lpamng->cursorSpeed;
+    out[1] = y * 0.125f * lpamng->cursorSpeed;
     return 1;
 }
 
-void AbmapFreeCursorStep(EntFilterFn cb) __attribute__((register_precision(s3, 128)));
 void AbmapFreeCursorStep(EntFilterFn cb)
 {
     float vec[4];
     float dist;
-    AbmGridPoint *pt = &lpamng->points[7];
+    AbmGridPoint *pt = &lpamng->points[ABM_CURSOR];
     AbmNode *p;
 
     if (lpamng->resume.update != 0) {
@@ -1030,13 +1079,13 @@ void AbmapFreeCursorStep(EntFilterFn cb)
             lpamng->cursorMoving = 0;
             p = AbmapFindNearestNode(&dist, pt, cb);
             if (p != 0) {
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 AbmapTransitionToHoming(p - lpamng->nodes, 0.5f);
             }
         } else if (vec[0] != 0.0f || vec[1] != 0.0f) {
             p = AbmapFindNodeInDirection(pt, vec, cb);
             if (p != 0) {
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 AbmapTransitionToHoming(p - lpamng->nodes, 0.25f);
             }
         }
@@ -1084,28 +1133,28 @@ void AbmapTryChangePlayer(void)
     if (lpamng->resume.update != 0) {
         return;
     }
-    if (lpamng->input.repeat & 4) {
+    if (lpamng->input.repeat & OP_PAD_L1) {
         TkMenuSetPrevPlayer();
-        lpamng->portraitSlideMode = 1;
+        lpamng->portraitSlideMode = ABM_PORTRAIT_PREVIOUS;
     changed:
         lpamng->portraitSlideStep = 0;
         lpamng->previousPlayer = lpamng->currentPlayer;
         lpamng->currentPlayer = TkMenuGetCurrentPlayer();
         if (lpamng->previousPlayer == lpamng->currentPlayer) {
-            lpamng->portraitSlideMode = 0;
+            lpamng->portraitSlideMode = ABM_PORTRAIT_IDLE;
         } else {
 #ifdef FFX_ABM_FIXED_TAGS
             AbmapRefreshTagShapes();
 #endif
-            PLAY_SE(0x80000004);
+            PLAY_SE(MENU_SE_CANCEL);
         }
         AbmapTransitionToHoming(lpamng->points[lpamng->currentPlayer].nodeIndex, 0.25f);
         AbmapMarkCommandMenusLocked();
         AbmapMarkEmptyMenus();
-    } else if (lpamng->input.repeat & 8) {
-        lpamng->portraitSlideMode = 2;
+    } else if (lpamng->input.repeat & OP_PAD_R1) {
+        lpamng->portraitSlideMode = ABM_PORTRAIT_NEXT;
         TkMenuSetNextPlayer();
-        goto changed; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto changed; /* DEBT(GOTO): joining the shoulder tests moves the R1 path ahead of the common update. */
     }
     AbmapResetCursorCamera();
 }
@@ -1116,14 +1165,14 @@ void AbmapPadActivateHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int
 {
     abmap_enter_cursor_mode();
     if (sel == 0) {
-        PLAY_SE(0x80000052);
+        PLAY_SE(MENU_SE_GRID_CONFIRM_MOVE);
         MsPaySaveSP(lpamng->currentPlayer, lpamng->moveCost);
     } else if (sel == 1) {
         AbmLink *e = lpamng->links;
         int n = lpamng->linkCount;
         AbmGridPoint *p;
 
-        PLAY_SE(0x80000004);
+        PLAY_SE(MENU_SE_CANCEL);
         while (--n != -1) {
             if (e->linkFlags & ABM_LINK_PENDING) {
                 e->traversedMask &= ~(1 << lpamng->currentPlayer);
@@ -1139,8 +1188,8 @@ void AbmapPadActivateHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int
         AbmapTransitionToHoming(p->nodeIndex, 0.5f);
     }
     abmap_mask_link_flags(~(ABM_LINK_VISITING | ABM_LINK_BLOCKED | ABM_LINK_REACHABLE | ABM_LINK_PENDING));
-    abmap_menu_hide_window(9);
-    abmap_restore_window_rect(7);
+    abmap_menu_hide_window(ABM_WIN_CONFIRM_MOVE);
+    abmap_restore_window_rect(ABM_WIN_COMMAND);
     lpamng->moveCost = 0;
 }
 
@@ -1148,9 +1197,9 @@ void abmap_open_activate_menu(void)
 {
     AbmMenuWindow *chr;
 
-    abmap_menu_hide_window(7);
-    abmap_menu_show_window(9);
-    chr = abmap_menu_activate_window(0xB, AbmapPadActivateHandler);
+    abmap_menu_hide_window(ABM_WIN_COMMAND);
+    abmap_menu_show_window(ABM_WIN_CONFIRM_MOVE);
+    chr = abmap_menu_activate_window(ABM_WIN_YES_NO, AbmapPadActivateHandler);
     chr->selection = 0;
     chr->inputFlags |= ABM_MENU_CANCEL_SELECT_SECOND | ABM_MENU_SILENT_CONFIRM;
 }
@@ -1166,7 +1215,7 @@ void abmap_enter_activate_state(void)
 
 int abmCalcChrMoveCurMoveCheck(AbmNode *p)
 {
-    return p->selectionFlags & 1;
+    return p->selectionFlags & ABM_SELECTABLE;
 }
 
 void AbmapInitMovingToTarget(int, int);
@@ -1183,19 +1232,20 @@ void abmap_state_choosing_move_target(void)
     if (w->cursorMoving != 0 || w->resume.update != 0) {
         return;
     }
-    w->moveCost = (w->nodes[w->points[7].nodeIndex].quarterCost + 3) >> 2;
+    /* Round up from quarter levels. */
+    w->moveCost = (w->nodes[w->points[ABM_CURSOR].nodeIndex].quarterCost + ABM_COST_PER_LEVEL - 1) >> 2;
     f = w->input.pressed;
-    if (f & 0x20) {
+    if (f & OP_PAD_CIRCLE) {
         abmap_mask_link_flags(~(ABM_LINK_VISITING | ABM_LINK_BLOCKED | ABM_LINK_REACHABLE));
         abmap_enter_activate_state();
-        AbmapInitMovingToTarget(lpamng->currentPlayer, lpamng->points[7].nodeIndex);
-    } else if (f & 0x40) {
+        AbmapInitMovingToTarget(lpamng->currentPlayer, lpamng->points[ABM_CURSOR].nodeIndex);
+    } else if (f & OP_PAD_CROSS) {
         abmap_mask_link_flags(~(ABM_LINK_VISITING | ABM_LINK_BLOCKED | ABM_LINK_REACHABLE | ABM_LINK_PENDING));
-        PLAY_SE(0x80000004);
+        PLAY_SE(MENU_SE_CANCEL);
         lpamng->nodeHighlightShown = 0;
         lpamng->moveCost = 0;
         AbmapEnterCommandMenu();
-        abmap_start_window_shrink(7);
+        abmap_start_window_shrink(ABM_WIN_COMMAND);
     }
 }
 
@@ -1204,18 +1254,20 @@ void AbmapTryUseItem(int ch, int idx, int item);
 void abmap_state_choosing_item_target(void)
 {
     AbmapFreeCursorStep(abmCalcChrMoveCurMoveCheck);
-    if (lpamng->cursorMoving != 0 || lpamng->resume.update != 0 || g_AbmapMenuState->windows[8].update != 0) {
+    if (lpamng->cursorMoving != 0 || lpamng->resume.update != 0 || g_AbmapMenuState->windows[ABM_WIN_ITEMS].update != 0) {
         return;
     }
-    if (lpamng->input.pressed & 0x20) {
-        AbmMenuEntry *sub = abmap_menu_get_selected_entry(8);
-        AbmMenuWindow *chr = &g_AbmapMenuState->windows[8];
-        u32 arg = sub->arg.word;
+    if (lpamng->input.pressed & OP_PAD_CIRCLE) {
+        AbmMenuEntry *sub = abmap_menu_get_selected_entry(ABM_WIN_ITEMS);
+        AbmMenuWindow *chr = &g_AbmapMenuState->windows[ABM_WIN_ITEMS];
+        /* Taking the low halfword here emits lhu instead of the original
+         * word load followed by truncation after restoring the window. */
+        u32 itemId = sub->arg.word;
 
-        abmap_menu_hide_window(8);
-        abmap_restore_window_rect(8);
+        abmap_menu_hide_window(ABM_WIN_ITEMS);
+        abmap_restore_window_rect(ABM_WIN_ITEMS);
         abmap_enter_cursor_mode();
-        AbmapTryUseItem(lpamng->currentPlayer, lpamng->points[7].nodeIndex, (u16)arg);
+        AbmapTryUseItem(lpamng->currentPlayer, lpamng->points[ABM_CURSOR].nodeIndex, (u16)itemId);
         AbmapRefreshItems();
         if (chr->selection >= chr->entryCount) {
             chr->selection = chr->entryCount - 1;
@@ -1229,12 +1281,12 @@ void abmap_state_choosing_item_target(void)
         if (chr->topRow < 0) {
             chr->topRow = 0;
         }
-        AbmapMaskNodeFlags(0xFC);
-    } else if (lpamng->input.pressed & 0x40) {
+        AbmapMaskNodeFlags(~ABM_TARGET);
+    } else if (lpamng->input.pressed & OP_PAD_CROSS) {
         AbmapEnterItemMenu();
-        abmap_start_window_shrink(8);
-        AbmapMaskNodeFlags(0xFC);
-        PLAY_SE(0x80000004);
+        abmap_start_window_shrink(ABM_WIN_ITEMS);
+        AbmapMaskNodeFlags(~ABM_TARGET);
+        PLAY_SE(MENU_SE_CANCEL);
     }
 }
 
@@ -1290,7 +1342,7 @@ void AbmapWaitMoveEnterCommandMenu(void) {
 
 void AbmapSelectNode(int id, float step)
 {
-    if (id == lpamng->points[7].nodeIndex) {
+    if (id == lpamng->points[ABM_CURSOR].nodeIndex) {
         AbmapEnterCommandMenu();
         return;
     }
@@ -1303,10 +1355,10 @@ void AbmapSelectNode(int id, float step)
 
 void AbmapPadQuitHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok)
 {
-    abmap_menu_hide_window(10);
+    abmap_menu_hide_window(ABM_WIN_CONFIRM_QUIT);
     if (ok == 0 || sel != 0) {
-        PLAY_SE(0x80000004);
-        AbmapPadStartSlideIn(6);
+        PLAY_SE(MENU_SE_CANCEL);
+        AbmapPadStartSlideIn(ABM_WIN_CURSOR);
         return;
     }
     abmap_store_save_and_para();
@@ -1328,82 +1380,82 @@ void abmap_state_cursor_mode(void)
     }
     if (lpamng->cursorWindowShown == 0) {
         lpamng->cursorWindowShown = 1;
-        AbmapPadStartSlideIn(6);
+        AbmapPadStartSlideIn(ABM_WIN_CURSOR);
     }
     pad = lpamng->input.pressed;
-    if (pad & 0x20) {
-        PLAY_SE(0x80000001);
+    if (pad & OP_PAD_CIRCLE) {
+        PLAY_SE(MENU_SE_CURSOR);
         lpamng->notice.framesLeft = 0;
-        AbmapPadStartSlideOut(6);
-        AbmapPadStartSlideOut(1);
-        AbmapPadStartSlideOut(2);
-        AbmapPadStartSlideOut(3);
-        AbmapPadStartSlideOut(4);
-        AbmapPadStartSlideOut(5);
-        lpamng->statusPage = 0;
+        AbmapPadStartSlideOut(ABM_WIN_CURSOR);
+        AbmapPadStartSlideOut(ABM_WIN_STATS);
+        AbmapPadStartSlideOut(ABM_WIN_SPECIAL);
+        AbmapPadStartSlideOut(ABM_WIN_SKILLS);
+        AbmapPadStartSlideOut(ABM_WIN_WHITE_MAGIC);
+        AbmapPadStartSlideOut(ABM_WIN_BLACK_MAGIC);
+        lpamng->statusPage = ABM_PAGE_CURSOR;
         AbmapSelectNode(lpamng->points[lpamng->currentPlayer].nodeIndex, 0.25f);
         return;
     }
-    if (pad & 0x40) {
+    if (pad & OP_PAD_CROSS) {
         AbmMenuWindow *w;
-        PLAY_SE(0x80000001);
-        AbmapPadStartSlideOut(6);
-        AbmapPadStartSlideOut(1);
-        AbmapPadStartSlideOut(2);
-        AbmapPadStartSlideOut(3);
-        AbmapPadStartSlideOut(4);
-        AbmapPadStartSlideOut(5);
-        lpamng->statusPage = 0;
-        abmap_menu_show_window(10);
-        w = abmap_menu_activate_window(11, AbmapPadQuitHandler);
+        PLAY_SE(MENU_SE_CURSOR);
+        AbmapPadStartSlideOut(ABM_WIN_CURSOR);
+        AbmapPadStartSlideOut(ABM_WIN_STATS);
+        AbmapPadStartSlideOut(ABM_WIN_SPECIAL);
+        AbmapPadStartSlideOut(ABM_WIN_SKILLS);
+        AbmapPadStartSlideOut(ABM_WIN_WHITE_MAGIC);
+        AbmapPadStartSlideOut(ABM_WIN_BLACK_MAGIC);
+        lpamng->statusPage = ABM_PAGE_CURSOR;
+        abmap_menu_show_window(ABM_WIN_CONFIRM_QUIT);
+        w = abmap_menu_activate_window(ABM_WIN_YES_NO, AbmapPadQuitHandler);
         w->selection = 0;
         w->inputFlags |= ABM_MENU_CANCEL_SELECT_SECOND | ABM_MENU_SILENT_CONFIRM;
         return;
     }
-    if (g_AbmapMenuState->windows[6].update != 0 ||
-        g_AbmapMenuState->windows[1].update != 0 ||
-        g_AbmapMenuState->windows[3].update != 0 ||
-        g_AbmapMenuState->windows[2].update != 0 ||
-        g_AbmapMenuState->windows[4].update != 0 ||
-        g_AbmapMenuState->windows[5].update != 0) {
+    if (g_AbmapMenuState->windows[ABM_WIN_CURSOR].update != 0 ||
+        g_AbmapMenuState->windows[ABM_WIN_STATS].update != 0 ||
+        g_AbmapMenuState->windows[ABM_WIN_SKILLS].update != 0 ||
+        g_AbmapMenuState->windows[ABM_WIN_SPECIAL].update != 0 ||
+        g_AbmapMenuState->windows[ABM_WIN_WHITE_MAGIC].update != 0 ||
+        g_AbmapMenuState->windows[ABM_WIN_BLACK_MAGIC].update != 0) {
         return;
     }
-    if (!(pad & 0x10)) {
+    if (!(pad & OP_PAD_TRIANGLE)) {
         return;
     }
-    PLAY_SE(0x80000001);
+    PLAY_SE(MENU_SE_CURSOR);
     lpamng->statusPage++;
-    if (lpamng->statusPage >= 6) {
-        lpamng->statusPage = 0;
+    if (lpamng->statusPage >= ABM_PAGE_COUNT) {
+        lpamng->statusPage = ABM_PAGE_CURSOR;
     }
     switch (lpamng->statusPage) {
-    case 0:
-        AbmapPadStartSlideOut(5);
-        AbmapPadStartSlideIn(6);
+    case ABM_PAGE_CURSOR:
+        AbmapPadStartSlideOut(ABM_WIN_BLACK_MAGIC);
+        AbmapPadStartSlideIn(ABM_WIN_CURSOR);
         break;
-    case 1:
-        abmap_menu_hide_window(6);
-        AbmapPadStartSlideIn(1);
+    case ABM_PAGE_STATS:
+        abmap_menu_hide_window(ABM_WIN_CURSOR);
+        AbmapPadStartSlideIn(ABM_WIN_STATS);
         break;
-    case 2:
-        AbmapMarkLockedEntries(3);
-        abmap_menu_hide_window(1);
-        AbmapPadStartSlideIn(3);
+    case ABM_PAGE_SKILLS:
+        AbmapMarkLockedEntries(ABM_WIN_SKILLS);
+        abmap_menu_hide_window(ABM_WIN_STATS);
+        AbmapPadStartSlideIn(ABM_WIN_SKILLS);
         break;
-    case 3:
-        AbmapMarkLockedEntries(2);
-        abmap_menu_hide_window(3);
-        AbmapPadStartSlideIn(2);
+    case ABM_PAGE_SPECIAL:
+        AbmapMarkLockedEntries(ABM_WIN_SPECIAL);
+        abmap_menu_hide_window(ABM_WIN_SKILLS);
+        AbmapPadStartSlideIn(ABM_WIN_SPECIAL);
         break;
-    case 4:
-        AbmapMarkLockedEntries(4);
-        abmap_menu_hide_window(2);
-        AbmapPadStartSlideIn(4);
+    case ABM_PAGE_WHITE_MAGIC:
+        AbmapMarkLockedEntries(ABM_WIN_WHITE_MAGIC);
+        abmap_menu_hide_window(ABM_WIN_SPECIAL);
+        AbmapPadStartSlideIn(ABM_WIN_WHITE_MAGIC);
         break;
-    case 5:
-        AbmapMarkLockedEntries(5);
-        abmap_menu_hide_window(4);
-        AbmapPadStartSlideIn(5);
+    case ABM_PAGE_BLACK_MAGIC:
+        AbmapMarkLockedEntries(ABM_WIN_BLACK_MAGIC);
+        abmap_menu_hide_window(ABM_WIN_WHITE_MAGIC);
+        AbmapPadStartSlideIn(ABM_WIN_BLACK_MAGIC);
         break;
     }
 }
@@ -1415,23 +1467,22 @@ void AbmapCallActiveUpdate(void)
     }
 }
 
-void AbmapMarkEmptyMenus(void) __attribute__((register_precision(s3, 128)));
 void AbmapMarkEmptyMenus(void)
 {
     int i;
-    AbmMenuWindow *w = &g_AbmapMenuState->windows[7];
+    AbmMenuWindow *w = &g_AbmapMenuState->windows[ABM_WIN_COMMAND];
     AbmMenuEntry *sub = w->entries;
 
     for (i = 0; i < w->entryCount; i++, sub++) {
         sub->disabled = 0;
         switch (i) {
-        case 0:
+        case ABM_COMMAND_MOVE:
             if (MsGetSaveSP(lpamng->currentPlayer) == 0) {
                 sub->disabled = 1;
             }
             break;
-        case 1:
-            TOAmapMakeItemList(3);
+        case ABM_COMMAND_USE:
+            TOAmapMakeItemList(ABM_FILTER_SPHERES);
             if (TOAmapGetItemListMax_thunk() == 0) {
                 sub->disabled = 1;
             }
@@ -1445,15 +1496,12 @@ void AbmapEnterCommandMenu(void)
     AbmMenuWindow *chr;
 
     AbmapMarkEmptyMenus();
-    chr = abmap_menu_activate_window(7, AbmapPadCommandHandler);
+    chr = abmap_menu_activate_window(ABM_WIN_COMMAND, AbmapPadCommandHandler);
     chr->inputFlags |= ABM_MENU_SILENT_CONFIRM;
 }
 
-#ifndef ATTR_REG_PREC_S3
-#define ATTR_REG_PREC_S3 __attribute__((register_precision(s3, 128)))
-#endif
-void ATTR_REG_PREC_S3 AbmapEnterItemMenu(void) {
-    AbmMenuWindow *w = &g_AbmapMenuState->windows[8];
+void AbmapEnterItemMenu(void) {
+    AbmMenuWindow *w = &g_AbmapMenuState->windows[ABM_WIN_ITEMS];
     AbmMenuEntry *sub = w->entries;
     u16 cur = lpamng->points[lpamng->currentPlayer].nodeIndex;
     int i;
@@ -1465,13 +1513,10 @@ void ATTR_REG_PREC_S3 AbmapEnterItemMenu(void) {
             sub->disabled = 1;
         }
     }
-    abmap_menu_activate_window(8, AbmapPadItemHandler);
+    abmap_menu_activate_window(ABM_WIN_ITEMS, AbmapPadItemHandler);
 }
 
-#ifndef ATTR_REG_PREC_S3
-#define ATTR_REG_PREC_S3 __attribute__((register_precision(s3, 128)))
-#endif
-void ATTR_REG_PREC_S3 AbmapFillUseItemMenu(int slot, int filter)
+void AbmapFillUseItemMenu(int slot, int filter)
 {
     u8 *pos;
     int count;
@@ -1483,7 +1528,7 @@ void ATTR_REG_PREC_S3 AbmapFillUseItemMenu(int slot, int filter)
     for (i = 0; i < count; i++) {
         int item = TOAmapGetItemType(i);
 
-        if (MsGetSaveItemNum(item) > 0 && MsGetRomItem(item, &pos)->sphereIndex != 0xFF) {
+        if (MsGetSaveItemNum(item) > 0 && MsGetRomItem(item, &pos)->sphereIndex != SLOT_EMPTY) {
             packed.id = item;
             addMenuPrim(slot, 0, packed.w);
         }
@@ -1492,14 +1537,11 @@ void ATTR_REG_PREC_S3 AbmapFillUseItemMenu(int slot, int filter)
 
 void AbmapRefreshItems(void)
 {
-    g_AbmapMenuState->windows[8].entryCount = 0;
-    AbmapFillUseItemMenu(8, 3);
+    g_AbmapMenuState->windows[ABM_WIN_ITEMS].entryCount = 0;
+    AbmapFillUseItemMenu(ABM_WIN_ITEMS, ABM_FILTER_SPHERES);
 }
 
-#ifndef ATTR_REG_PREC_S3
-#define ATTR_REG_PREC_S3 __attribute__((register_precision(s3, 128)))
-#endif
-void ATTR_REG_PREC_S3 AbmapFillCommandMenu(int slot, int group)
+void AbmapFillCommandMenu(int slot, int group)
 {
     u8 *pos;
     int i;
@@ -1515,7 +1557,7 @@ void ATTR_REG_PREC_S3 AbmapFillCommandMenu(int slot, int group)
             u16 id;
             MsGetRomPlyCommand(entry->id, &pos);
             id = entry->id;
-            addMenuPrim(slot, id, id - 0x3000);
+            addMenuPrim(slot, id, id - (TABLE_COMMAND << 12));
         }
     }
 }
@@ -1538,10 +1580,10 @@ void AbmapMarkLockedEntries(int slot)
 
 void AbmapMarkCommandMenusLocked(void)
 {
-    AbmapMarkLockedEntries(3);
-    AbmapMarkLockedEntries(2);
-    AbmapMarkLockedEntries(4);
-    AbmapMarkLockedEntries(5);
+    AbmapMarkLockedEntries(ABM_WIN_SKILLS);
+    AbmapMarkLockedEntries(ABM_WIN_SPECIAL);
+    AbmapMarkLockedEntries(ABM_WIN_WHITE_MAGIC);
+    AbmapMarkLockedEntries(ABM_WIN_BLACK_MAGIC);
 }
 
 void AbmapPadEntryDrawHelp_e(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
@@ -1598,10 +1640,7 @@ void AbmapPadEntryDrawText(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, 
     abmap_draw_mes_font_rgba((u8 *)entry->label, x + 4, y - 4, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
 }
 
-#ifndef ATTR_REG_PREC_S3
-#define ATTR_REG_PREC_S3 __attribute__((register_precision(s3, 128)))
-#endif
-void ATTR_REG_PREC_S3 AbmapPadEntryDrawStat(AbmMenuWindow *menu, AbmMenuEntry *entry, s32 index, s32 x, s32 rowY) {
+void AbmapPadEntryDrawStat(AbmMenuWindow *menu, AbmMenuEntry *entry, s32 index, s32 x, s32 rowY) {
     PartySlot *player;
     s32 y;
     s32 value;
@@ -1731,7 +1770,6 @@ extern void abmap_reset_link_points(void);
 extern void abmap_clear_lights(void);
 extern void AbmapResetCursorCamera(void);
 
-void eiAbmStart(void) __attribute__((register_precision(s3, 128)));
 void eiAbmStart(void)
 {
 #ifdef FFX_ABM_LANGUAGE_WINDOWS
@@ -1755,7 +1793,7 @@ void eiAbmStart(void)
     LoadAbmap();
     TOMenuTransFacePlyTex();
     lpamng->joinedMask = 0;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         int joined = MsGetSavePlyJoined(i);
         if (joined == 1) {
             lpamng->joinedMask |= joined << i;
@@ -1763,7 +1801,8 @@ void eiAbmStart(void)
         }
     }
     LoadSaveAbmap();
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
+        /* Index first. Direct points[i] adds the field offset before the stride. */
         u8 *p = (u8 *)lpamng;
         p += i * sizeof(AbmGridPoint);
         if (((AbmGridPoint *)(p + offsetof(AbmWork, points)))->radius > 0.0f) {
@@ -1772,127 +1811,127 @@ void eiAbmStart(void)
         }
     }
     lpamng->labelLayoutDirty = 1;
-    AbmapInitPlyTag(7, lpamng->points[lpamng->currentPlayer].nodeIndex, 2.0f, 0x80808080, 0x80808080, 0x80FFFFFF);
+    AbmapInitPlyTag(ABM_CURSOR, lpamng->points[lpamng->currentPlayer].nodeIndex, 2.0f, 0x80808080, 0x80808080, 0x80FFFFFF);
     abmap_sync_cursor_position();
     abmap_reset_link_points();
     abmap_clear_lights();
     AbmapResetCursorCamera();
-    pppInitEnv(g_AbmapHeapMgr, &g_AbmapPppHeapCfg, (void *)0x1E81000, 0x7D000);
-    abmap_menu_setup_window(0, 0x12, 0, 0x1E, 1, 1, 0, 0, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
-    abmap_menu_show_window(0);
+    pppInitEnv(g_AbmapHeapMgr, &g_AbmapPppHeapCfg, ABM_PPP_HEAP, ABM_PPP_HEAP_BYTES);
+    abmap_menu_setup_window(ABM_WIN_HELP, 0x12, 0, 0x1E, 1, 1, 0, 0, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
+    abmap_menu_show_window(ABM_WIN_HELP);
 #ifdef FFX_ABM_LANGUAGE_WINDOWS
     if (g_AbmapCjkText != 0) {
-        abmap_menu_setup_window(7, 0xA, 0x118, 4, 2, 1, 1, 2, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
+        abmap_menu_setup_window(ABM_WIN_COMMAND, 0xA, 0x118, 4, 2, 1, 1, 2, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
     } else
 #endif
     {
-        abmap_menu_setup_window(7, 0xA, 0x118, 2, 2, 1, 1, 2, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
+        abmap_menu_setup_window(ABM_WIN_COMMAND, 0xA, 0x118, 2, 2, 1, 1, 2, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
     }
-    addMenuPrim(7, (sptr)abmap_get_main_mes(0x1F), 0x1F);
-    addMenuPrim(7, (sptr)abmap_get_main_mes(0x1E), 0x1E);
-    abmap_menu_setup_window(8, 0xA, 0x118, 0xC, 4, 1, 1, 0, AbmapPadEntryDrawItem, AbmapPadSphereShowHelp);
+    addMenuPrim(ABM_WIN_COMMAND, (sptr)abmap_get_main_mes(ABM_TEXT_MOVE), ABM_TEXT_MOVE);
+    addMenuPrim(ABM_WIN_COMMAND, (sptr)abmap_get_main_mes(ABM_TEXT_USE), ABM_TEXT_USE);
+    abmap_menu_setup_window(ABM_WIN_ITEMS, 0xA, 0x118, 0xC, 4, 1, 1, 0, AbmapPadEntryDrawItem, AbmapPadSphereShowHelp);
     AbmapRefreshItems();
 #ifdef FFX_ABM_LANGUAGE_WINDOWS
     if (g_AbmapCjkText != 0) {
-        abmap_menu_setup_window(6, 0x1A, 0x18C, 0xC, 1, 1, 0, 0, AbmapPadEntryDrawText, 0);
+        abmap_menu_setup_window(ABM_WIN_CURSOR, 0x1A, 0x18C, 0xC, 1, 1, 0, 0, AbmapPadEntryDrawText, 0);
     } else
 #endif
     {
-        abmap_menu_setup_window(6, 0x1A, 0x18C, 9, 1, 1, 0, 0, AbmapPadEntryDrawText, 0);
+        abmap_menu_setup_window(ABM_WIN_CURSOR, 0x1A, 0x18C, 9, 1, 1, 0, 0, AbmapPadEntryDrawText, 0);
     }
-    addMenuPrim(6, (sptr)abmap_get_main_mes(0x23), 0x23);
-    abmap_menu_setup_window(1, 0x1A, 0x13C, 0x1D, 5, 2, 0, 0x20, AbmapPadEntryDrawStat, 0);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(0), 0);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(1), 1);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(7), 2);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(0xB), 3);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(8), 4);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(0xC), 5);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(9), 6);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(0xD), 7);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(0xA), 8);
-    addMenuPrim(1, (sptr)abmap_get_status_mes(0xE), 9);
+    addMenuPrim(ABM_WIN_CURSOR, (sptr)abmap_get_main_mes(ABM_TEXT_DISPLAY_STATUS), ABM_TEXT_DISPLAY_STATUS);
+    abmap_menu_setup_window(ABM_WIN_STATS, 0x1A, 0x13C, 0x1D, 5, 2, 0, 0x20, AbmapPadEntryDrawStat, 0);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_HP), 0);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_MP), 1);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_STRENGTH), 2);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_AGILITY), 3);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_DEFENSE), 4);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_LUCK), 5);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_MAGIC), 6);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_EVASION), 7);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_MAGIC_DEFENSE), 8);
+    addMenuPrim(ABM_WIN_STATS, (sptr)abmap_get_status_mes(ABM_STATUS_ACCURACY), 9);
 #ifndef FFX_ABM_FIXED_TAGS
     if (FFXGetLang() == 0) {
-        abmap_menu_setup_window(3, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+        abmap_menu_setup_window(ABM_WIN_SKILLS, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
     } else
 #endif
     {
 #ifdef FFX_ABM_FOUR_LINKS
-        abmap_menu_setup_window(3, 0x1A, 0x100, 0x1D, 8, 2, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+        abmap_menu_setup_window(ABM_WIN_SKILLS, 0x1A, 0x100, 0x1D, 8, 2, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
 #else
-        abmap_menu_setup_window(3, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+        abmap_menu_setup_window(ABM_WIN_SKILLS, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
 #endif
     }
-    AbmapFillCommandMenu(3, 0x40);
+    AbmapFillCommandMenu(ABM_WIN_SKILLS, ABM_GROUP_SKILLS);
 #ifdef FFX_TARGET_JP
-    abmap_menu_setup_window(2, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+    abmap_menu_setup_window(ABM_WIN_SPECIAL, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
 #elif defined(FFX_ABM_FIXED_TAGS)
     if (FFXGetLang() == 0) {
-        abmap_menu_setup_window(2, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+        abmap_menu_setup_window(ABM_WIN_SPECIAL, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
     } else {
-        abmap_menu_setup_window(2, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol4, 0);
+        abmap_menu_setup_window(ABM_WIN_SPECIAL, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol4, 0);
     }
 #else
     if (FFXGetLang() == 0) {
         if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-            abmap_menu_setup_window(2, 0x1A, 0x128, 0x1D, 6, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol4, 0);
+            abmap_menu_setup_window(ABM_WIN_SPECIAL, 0x1A, 0x128, 0x1D, 6, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol4, 0);
 #ifndef FFX_ABM_FOUR_LINKS
         } else if (FFXGetLang() == 0) {
-            abmap_menu_setup_window(2, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+            abmap_menu_setup_window(ABM_WIN_SPECIAL, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
 #endif
         } else {
-            abmap_menu_setup_window(2, 0x1A, 0x128, 0x1D, 6, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol3, 0);
+            abmap_menu_setup_window(ABM_WIN_SPECIAL, 0x1A, 0x128, 0x1D, 6, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol3, 0);
         }
     } else {
 #ifdef FFX_ABM_FOUR_LINKS
-        abmap_menu_setup_window(2, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol3, 0);
+        abmap_menu_setup_window(ABM_WIN_SPECIAL, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol3, 0);
 #else
-        abmap_menu_setup_window(2, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+        abmap_menu_setup_window(ABM_WIN_SPECIAL, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
 #endif
     }
 #endif
-    AbmapFillCommandMenu(2, 0x41);
-    abmap_menu_setup_window(4, 0x1A, 0x128, 0x1D, 6, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
-    AbmapFillCommandMenu(4, 0x45);
-    abmap_menu_setup_window(5, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
-    AbmapFillCommandMenu(5, 0x44);
+    AbmapFillCommandMenu(ABM_WIN_SPECIAL, ABM_GROUP_SPECIAL);
+    abmap_menu_setup_window(ABM_WIN_WHITE_MAGIC, 0x1A, 0x128, 0x1D, 6, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+    AbmapFillCommandMenu(ABM_WIN_WHITE_MAGIC, ABM_GROUP_WHITE_MAGIC);
+    abmap_menu_setup_window(ABM_WIN_BLACK_MAGIC, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
+    AbmapFillCommandMenu(ABM_WIN_BLACK_MAGIC, ABM_GROUP_BLACK_MAGIC);
 #ifdef FFX_ABM_LANGUAGE_WINDOWS
     if (g_AbmapCjkText != 0) {
-        abmap_menu_setup_window(9, 0x1E, 0x118, 0xD, 1, 1, 0, 4, AbmapPadEntryDrawLabel, 0);
+        abmap_menu_setup_window(ABM_WIN_CONFIRM_MOVE, 0x1E, 0x118, 0xD, 1, 1, 0, 4, AbmapPadEntryDrawLabel, 0);
     } else
 #endif
     {
-        abmap_menu_setup_window(9, 0x1E, 0x118, 8, 1, 1, 0, 4, AbmapPadEntryDrawLabel, 0);
+        abmap_menu_setup_window(ABM_WIN_CONFIRM_MOVE, 0x1E, 0x118, 8, 1, 1, 0, 4, AbmapPadEntryDrawLabel, 0);
     }
-    addMenuPrim(9, (sptr)abmap_get_main_mes(0x2B), 0x2B);
+    addMenuPrim(ABM_WIN_CONFIRM_MOVE, (sptr)abmap_get_main_mes(ABM_TEXT_PROCEED), ABM_TEXT_PROCEED);
 #ifndef FFX_ABM_FIXED_TAGS
     if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0)
 #endif
     {
-        abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xA, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
+        abmap_menu_setup_window(ABM_WIN_CONFIRM_QUIT, 0x1E, 0x118, 0xA, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     }
 #ifndef FFX_ABM_FIXED_TAGS
 #ifdef FFX_ABM_LANGUAGE_WINDOWS
     else if (g_AbmapCjkText != 0) {
-        abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xB, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
+        abmap_menu_setup_window(ABM_WIN_CONFIRM_QUIT, 0x1E, 0x118, 0xB, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     }
 #endif
     else {
-        abmap_menu_setup_window(0xA, 0x1E, 0x118, 7, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
+        abmap_menu_setup_window(ABM_WIN_CONFIRM_QUIT, 0x1E, 0x118, 7, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     }
 #endif
-    addMenuPrim(0xA, (sptr)abmap_get_main_mes(0x2E), 0x2E);
+    addMenuPrim(ABM_WIN_CONFIRM_QUIT, (sptr)abmap_get_main_mes(ABM_TEXT_EXIT), ABM_TEXT_EXIT);
 #ifdef FFX_ABM_LANGUAGE_WINDOWS
     if (g_AbmapCjkText != 0) {
-        abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
+        abmap_menu_setup_window(ABM_WIN_YES_NO, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     } else
 #endif
     {
-        abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
+        abmap_menu_setup_window(ABM_WIN_YES_NO, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     }
-    addMenuPrim(0xB, (sptr)abmap_get_main_mes(0x2C), 0x2C);
-    addMenuPrim(0xB, (sptr)abmap_get_main_mes(0x2D), 0x2D);
+    addMenuPrim(ABM_WIN_YES_NO, (sptr)abmap_get_main_mes(ABM_TEXT_YES), ABM_TEXT_YES);
+    addMenuPrim(ABM_WIN_YES_NO, (sptr)abmap_get_main_mes(ABM_TEXT_NO), ABM_TEXT_NO);
 }
 
 void eiAbmExitNop(void) {
@@ -1909,7 +1948,6 @@ static inline int AbmapTryChangePlayerAndCheckHoming(void)
     return lpamng->active.update == AbmapState_HomeOnNode;
 }
 
-void eiAbmCalc(void) __attribute__((register_precision(s3, 128)));
 void eiAbmCalc(void)
 {
     Vec4 v0;
@@ -1918,7 +1956,7 @@ void eiAbmCalc(void)
     g_AbmapRunning = 1;
     ABM_QUAD(lpamng->previousPosition) = ABM_QUAD(lpamng->position);
     if (lpamng->openingFrame == 0) {
-        abmap_menu_show_window(6);
+        abmap_menu_show_window(ABM_WIN_CURSOR);
     }
     if (lpamng->openingFrame < 0x15) {
         AbmWork *p = lpamng;
@@ -1956,7 +1994,7 @@ void eiAbmCalc(void)
         if (g_AbmapMenuState->activeSlot < 0) {
             AbmapCallActiveUpdate();
         } else {
-            if (g_AbmapMenuState->activeSlot == 7 && AbmapTryChangePlayerAndCheckHoming()) {
+            if (g_AbmapMenuState->activeSlot == ABM_WIN_COMMAND && AbmapTryChangePlayerAndCheckHoming()) {
                 lpamng->active.update();
             } else {
                 AbmapPadCtrl();
@@ -1978,15 +2016,15 @@ void eiAbmCalc(void)
     v1.w = 1.0f;
     sceVu0ScaleVector(&v1, &v1, 1.0f / lpamng->scale[0]);
     if (v0.x < lpamng->gridMinX + 128.0f + v1.x) {
-        if (lpamng->windowSide != 1) {
-            lpamng->windowSide = 1;
+        if (lpamng->windowSide != ABM_WINDOWS_RIGHT) {
+            lpamng->windowSide = ABM_WINDOWS_RIGHT;
             if (lpamng->drawBlocked == 0) {
                 lpamng->windowSliding = 1;
             }
         }
     } else if (lpamng->gridMaxX - 128.0f - v1.x < v0.x) {
-        if (lpamng->windowSide != 0) {
-            lpamng->windowSide = 0;
+        if (lpamng->windowSide != ABM_WINDOWS_LEFT) {
+            lpamng->windowSide = ABM_WINDOWS_LEFT;
             if (lpamng->drawBlocked == 0) {
                 lpamng->windowSliding = 1;
             }
@@ -2075,52 +2113,56 @@ extern u16 *g_AbmapStartNodeListsType0[];
 extern u16 *g_AbmapStartNodeListsType1[];
 extern u16 *g_AbmapStartNodeListsType2[];
 
+/* The initial contents file stores one byte per node after an eight-byte
+ * header. The player's active nodes and position come from separate lists. */
 void AbmapBuildInitialSave(SaveSphereGrid *dst)
 {
-    u8 buf[0x500];
-    u16 *hdr = (u16 *)buf;
+    /* Walk the header by halfwords. A struct drops the post-increment
+     * and changes the register saved across the disc read. */
+    u16 buf[0x500 / sizeof(u16)];
+    u16 *hdr = buf;
     int i;
 #ifndef FFX_TARGET_JP
     s32 *flags = &MsGetSaveMenu()->options.flags;
-    int mode = (*flags >> 14) & 3;
+    int mode = (*flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK;
 
     g_AbmapRunning = 0;
     switch (mode) {
-    case 0:
-        abmap_load_cd_file(9, buf);
+    case ABM_GRID_TYPE_0:
+        abmap_load_cd_file(ABM_FILE_INITIAL_0, buf);
         break;
-    case 1:
-        abmap_load_cd_file(10, buf);
+    case ABM_GRID_TYPE_1:
+        abmap_load_cd_file(ABM_FILE_INITIAL_1, buf);
         break;
     default:
-        abmap_load_cd_file(11, buf);
+        abmap_load_cd_file(ABM_FILE_INITIAL_2, buf);
         break;
     }
 #ifndef FFX_ABM_FOUR_LINKS
-    memset(dst, 0, 0x1320);
+    memset(dst, 0, sizeof(*dst));
 #endif
 #else
     g_AbmapRunning = 0;
-    abmap_load_cd_file(9, buf);
+    abmap_load_cd_file(ABM_FILE_INITIAL_0, buf);
 #endif
-    if (*hdr++ == 0x31) {
+    if (*hdr++ == ABM_MAP_MAGIC) {
         int n = *hdr;
-        u8 *src = (u8 *)hdr + 6;
+        u8 *src = (u8 *)(hdr + 3);
         int j;
         for (j = 0; j < n; j++) {
             dst->nodes[j].content = *src++;
         }
     }
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u16 *p;
 #ifdef FFX_TARGET_JP
         p = g_AbmapStartNodeListsType0[i];
 #else
-        switch ((*flags >> 14) & 3) {
-        case 0:
+        switch ((*flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK) {
+        case ABM_GRID_TYPE_0:
             p = g_AbmapStartNodeListsType0[i];
             break;
-        case 1:
+        case ABM_GRID_TYPE_1:
             p = g_AbmapStartNodeListsType1[i];
             break;
         default:
@@ -2128,7 +2170,7 @@ void AbmapBuildInitialSave(SaveSphereGrid *dst)
             break;
         }
 #endif
-        while (*p != 0xFFFF) {
+        while (*p != ABM_NO_NODE) {
             dst->nodes[*p].activatedBy |= 1 << i;
             p++;
         }
@@ -2137,16 +2179,16 @@ void AbmapBuildInitialSave(SaveSphereGrid *dst)
         u16 *out = dst->position;
 #ifdef FFX_TARGET_JP
         int j;
-        for (j = 0; j < 7; j++) {
+        for (j = 0; j < BTL_MAIN_PARTY; j++) {
             *out++ = g_AbmapStartPositionType0[j];
         }
 #else
-        for (i = 0; i < 7; i++) {
-            switch ((*flags >> 14) & 3) {
-            case 0:
+        for (i = 0; i < BTL_MAIN_PARTY; i++) {
+            switch ((*flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK) {
+            case ABM_GRID_TYPE_0:
                 out[i] = g_AbmapStartPositionType0[i];
                 break;
-            case 1:
+            case ABM_GRID_TYPE_1:
                 out[i] = g_AbmapStartPositionType1[i];
                 break;
             default:
@@ -2163,12 +2205,12 @@ void AbmapBuildInitialSave(SaveSphereGrid *dst)
 void eiAbmSetLang(void)
 {
     if (MsGetSaveConfigEnglish() == 0) {
-        T6_VT->f10(0xD);
+        T6_VT->f10(ABM_TABLE_DEFAULT);
     } else {
-        T6_VT->f10(7);
+        T6_VT->f10(ABM_TABLE_ENGLISH);
     }
-    T6_VT->readFile(0x12, g_AbmapSphereParams, 0, 0);
-    T6_VT->readFile(0x11, g_AbmapExcelTable, 0, 0);
+    T6_VT->readFile(ABM_TABLE_SPHERES, g_AbmapSphereParams, 0, 0);
+    T6_VT->readFile(ABM_TABLE_NODES, g_AbmapExcelTable, 0, 0);
     T6_VT->f8(0);
     FlushCache(0);
 }
@@ -2176,27 +2218,24 @@ void eiAbmSetLang(void)
 
 void *Sg_MemGetTmp(s32 size);
 
-#ifdef FFX_ABM_FIXED_TAGS
-void eiAbmLoad(void) __attribute__((register_precision(s3, 128)));
-#endif
 void eiAbmLoad(void) {
 #ifdef FFX_ABM_FIXED_TAGS
-    g_CdSys.f10(0xD);
-    g_AbmapSphereParams = Sg_MemGetTmp(g_CdSys.f14(0x12));
-    g_CdSys.readFile(0x12, g_AbmapSphereParams, 0, 0);
-    g_AbmapExcelTable = Sg_MemGetTmp(g_CdSys.f14(0x11));
-    g_CdSys.readFile(0x11, g_AbmapExcelTable, 0, 0);
+    g_CdSys.f10(ABM_TABLE_DEFAULT);
+    g_AbmapSphereParams = Sg_MemGetTmp(g_CdSys.f14(ABM_TABLE_SPHERES));
+    g_CdSys.readFile(ABM_TABLE_SPHERES, g_AbmapSphereParams, 0, 0);
+    g_AbmapExcelTable = Sg_MemGetTmp(g_CdSys.f14(ABM_TABLE_NODES));
+    g_CdSys.readFile(ABM_TABLE_NODES, g_AbmapExcelTable, 0, 0);
     g_CdSys.f8(0);
     FlushCache(0);
 #else
     int sphereBytes, nodeBytes, englishSphereBytes, englishNodeBytes, maxNodeBytes;
 
-    g_CdSys.f10(0xD);
-    sphereBytes = g_CdSys.f14(0x12);
-    nodeBytes = g_CdSys.f14(0x11);
-    g_CdSys.f10(7);
-    englishSphereBytes = g_CdSys.f14(0x12);
-    englishNodeBytes = g_CdSys.f14(0x11);
+    g_CdSys.f10(ABM_TABLE_DEFAULT);
+    sphereBytes = g_CdSys.f14(ABM_TABLE_SPHERES);
+    nodeBytes = g_CdSys.f14(ABM_TABLE_NODES);
+    g_CdSys.f10(ABM_TABLE_ENGLISH);
+    englishSphereBytes = g_CdSys.f14(ABM_TABLE_SPHERES);
+    englishNodeBytes = g_CdSys.f14(ABM_TABLE_NODES);
     maxNodeBytes = nodeBytes < englishNodeBytes ? englishNodeBytes : nodeBytes;
     g_AbmapSphereParams = Sg_MemGetTmp(sphereBytes >= englishSphereBytes ? sphereBytes : englishSphereBytes);
     g_AbmapExcelTable = Sg_MemGetTmp(maxNodeBytes);
@@ -2244,10 +2283,8 @@ float NkzGetTidusLimitTime(int level) {
 }
 
 #ifndef FFX_PARTIAL_EE
-#include "ffx/op_pad.h"
-
 /* The cursor light takes the current player's four components in one load. */
-AbmapLightColor g_AbmapPlayerLightColors[7] PAL_DATA("player_lights") = {
+AbmapLightColor g_AbmapPlayerLightColors[BTL_MAIN_PARTY] PAL_DATA("player_lights") = {
     { { 0.625f,    0.875f,    1.0f,   1.0f } },
     { { 0.8203125f, 0.8203125f, 1.0f,   1.0f } },
     { { 1.0f,      0.625f,    0.5f,   1.0f } },

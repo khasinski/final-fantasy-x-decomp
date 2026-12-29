@@ -60,6 +60,17 @@ enum AbmSphereAction {
 
 enum AbmNoticeKind { ABM_NOTICE_STAT, ABM_NOTICE_ABILITY, ABM_NOTICE_CHANGE };
 
+/* Window order differs from the order used when paging through commands. */
+enum AbmWindowSlot {
+    ABM_WIN_HELP, ABM_WIN_STATS, ABM_WIN_SPECIAL, ABM_WIN_SKILLS,
+    ABM_WIN_WHITE_MAGIC, ABM_WIN_BLACK_MAGIC, ABM_WIN_CURSOR,
+    ABM_WIN_COMMAND, ABM_WIN_ITEMS, ABM_WIN_CONFIRM_MOVE,
+    ABM_WIN_CONFIRM_QUIT, ABM_WIN_YES_NO
+};
+
+enum AbmPortraitSlide { ABM_PORTRAIT_IDLE, ABM_PORTRAIT_PREVIOUS, ABM_PORTRAIT_NEXT };
+enum AbmWindowSide { ABM_WINDOWS_LEFT, ABM_WINDOWS_RIGHT };
+
 /* Node selection is independent of which players have already activated it. */
 enum {
     ABM_SELECTABLE = 1,
@@ -101,6 +112,10 @@ enum {
     ABM_UNREACHABLE = 0xffff,
     ABM_NO_PLAYER_MARKS = 0x1000,
     ABM_CURSOR = 7, /* follows the playable characters in AbmWork.points */
+    ABM_POINT_COUNT = ABM_CURSOR + 1,
+    ABM_ROW_HEIGHT = 20,
+    ABM_COLUMN_WIDTH = 16,
+    ABM_VIEW_FRAMES = 30,
     ABM_CELL_SIZE = 256,
     ABM_GRID_LEFT = -2560,
     ABM_GRID_TOP = -2336,
