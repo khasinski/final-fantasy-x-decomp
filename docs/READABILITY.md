@@ -572,3 +572,38 @@ Two sound driver queries have names that do not fit their behavior. The
 driver marks a separately loaded effect with bit 31 of its number.
 SqsSeSeparatePlaying looks for the number without that bit, and
 SqsSeBlockPlaying sets it. The names stay and a comment says so.
+
+## Batch 7 · Field names
+
+From `60f8f3318c`, 18 files. The ten counters do not see fields that are
+named after their offset, for example `v50` or `f6C`. This batch counts
+them: uses of a field with one or two letters and a hexadecimal offset, outside
+comments. They fell from **1451 to 150**. No time was recorded per file.
+Other files changed only because they use the same types.
+
+| File under src/game | Offset-named field uses | Finding or constraint |
+|---|---:|---|
+| battle/ms_camera.c | 405 → 0 | Points, goals, fades, shake and roll. The look-at point and the eye share one type. |
+| battle/ms_move.c | 30 → 2 | Direction, turn delta and the height share of a move. |
+| chr/ch_bind.c | 27 → 0 | Counters that alternate step sounds. |
+| chr/ch_calc.c | 48 → 1 | Mouth work and ground distance. |
+| chr/ch_neck.c | 54 → 0 | Goal, weight, limits and blend of the neck. |
+| chr/ch_physics.c | 47 → 0 | Cloth groups, colliders and anchors. One set of types replaces two, and no field is read by offset. |
+| chr/ch_seq.c | 15 → 3 | Motion tables. |
+| chr/chr.c | 33 → 16 | The rest belongs to file headers with unknown fields. |
+| id/map_id.c | 17 → 4 | The cached triangle. |
+| rc/bg/rcbgDebug.c | 98 → 1 | Layer size, scale, movement and parallax. |
+| rc/bg/rcbgLoad.c | 20 → 2 | Layer and scene records. |
+| rc/bg/rcbgScene.c | 63 → 0 | Shake and roll of the scene. Two duplicate types removed. |
+| rc/ynBg.c | 68 → 0 | Script access to layers and scenes. |
+| yi/yiAnim.c | 83 → 10 | Key frames and their targets. |
+| yi/yiArc.c | 171 → 57 | File records. The unknown fields are only copied. |
+| yi/yiMap.c | 96 → 3 | Object placement and saved state. |
+| yi/yiOmd.c | 20 → 1 | Uses of the shared types. |
+| yi/yiRender.c | 156 → 50 | Objects, packet nodes, fog and packets. Constants sent to VU1 keep offset names. |
+| Total | 1451 → 150 | |
+
+The flags of a background layer are unsigned in the script interface and
+signed in the depth sort, so the sort has a cast. A name is given only if the
+code shows what a field does. Fields that are copied or cleared but never
+used keep their offset.
