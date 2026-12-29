@@ -10,11 +10,24 @@
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
+#include "ffx/battle_ids.h"
+#include "ms_move.h"
+
+enum {
+    MOTION_WAIT = 1,
+    MOTION_RETURN_FIRST = 12,
+    MOTION_RETURN_SECOND = 13,
+    MOTION_NO_BLEND = 0x8000,
+    MOTION_SPEED_SHIFT = 8,
+    SCALE_ALL_AXES = 7,
+    BALL_MIN_FRAMES = 4,
+    BALL_MAX_FRAMES = 20
+};
 
 int Native_7039_btlTerminateDeath(Actor *a) {
     int id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c = MsGetChr(id);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsDeathTerminate(id, c);
     }
     return 0;
@@ -22,7 +35,7 @@ int Native_7039_btlTerminateDeath(Actor *a) {
 
 int Native_710c_btlTerminateStone(Actor *a) {
     u8 id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id);
         if (btl.effects.bytes.stoneMoves > 0) {
             btl.effects.bytes.stoneMoves--;
@@ -34,19 +47,21 @@ int Native_710c_btlTerminateStone(Actor *a) {
 int Native_7031_btlStartMotion(Actor *a) {
     int id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c = MsGetChr(id);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         c->motionPlaying = 1;
     }
     return 0;
 }
 
+/* Attack types 2 to 5 use groups of four clips starting at B0, B8, C0 and C8.
+ * The two return selectors reuse the last two clips of the return motion type. */
 int ms_motion_trans(BtlChr *c, int motion) {
     int r = motion;
     int motionType = c->attackMotionType;
     int returnType = c->returnMotionType;
 
     switch (motion) {
-    case 1:
+    case MOTION_WAIT:
         r = c->waitMotion;
         break;
     case 2:
@@ -93,8 +108,9 @@ int ms_motion_trans(BtlChr *c, int motion) {
             break;
         }
         break;
-    case 12:
+    case MOTION_RETURN_FIRST:
         motionType = returnType;
+        /* fallthrough */
     case 4:
         switch (motionType) {
         case 2:
@@ -115,8 +131,9 @@ int ms_motion_trans(BtlChr *c, int motion) {
             break;
         }
         break;
-    case 13:
+    case MOTION_RETURN_SECOND:
         motionType = returnType;
+        /* fallthrough */
     case 5:
         switch (motionType) {
         case 2:
@@ -152,13 +169,13 @@ int Battle_ScriptPlayMotion(Actor *a, void *unused, ScriptCtx *ctx, int attackRe
     int mot = AtelPopStackInteger(a, ctx);
     u8 id = *AtelGetBattleIdAdrs2(a);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         BtlChr *c = MsGetChr(id);
         Chr *w = c->chr;
         c->fF4 = 1;
         if (w != 0 && c->motionReady != 0) {
-            int noBlend = mot & 0x8000;
-            mot = ms_motion_trans(c, mot & ~0x8000);
+            int noBlend = mot & MOTION_NO_BLEND;
+            mot = ms_motion_trans(c, mot & ~MOTION_NO_BLEND);
             if (c->motionDisabled == 0 && mot >= 0) {
                 Ch_ResetMotion(w);
                 Ch_SetSysMotion(w, c->systemMotionType, mot);
@@ -187,7 +204,7 @@ int Battle_ScriptPlayMotion(Actor *a, void *unused, ScriptCtx *ctx, int attackRe
                         speed = (c->motionSpeed * c->scaleMultiplier) / 8;
                     }
                     if (speed != 0) {
-                        frames = (frames << 8) / speed;
+                        frames = (frames << MOTION_SPEED_SHIFT) / speed;
                     }
                     c->fF4 = 0;
                 } else {
@@ -235,7 +252,7 @@ int Native_7008_btlWaitMotion(Actor *ctx)
     BtlChr *c;
     Chr *w;
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         c = MsGetChr(id);
         w = c->chr;
         if (c->motionDisabled != 0) {
@@ -250,7 +267,7 @@ int Native_7008_btlWaitMotion(Actor *ctx)
 int Native_709d_btlWaitMotion_avoid(Actor *a) {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     int id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         if (MsGetChr(id)->avoidFlag != 0) {
             r = 0;
         }
@@ -263,7 +280,7 @@ int Native_702b_btlCheckMotion(Actor *ctx)
     u8 id = *AtelGetBattleIdAdrs2(ctx);
     Chr *w;
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         w = MsGetChr(id)->chr;
         if (w != 0) {
             if (Ch_GetWaitMotion(w) != 0) {
@@ -280,7 +297,7 @@ int Native_7003_btlDirTarget(Actor *actor, AtelOpState *unused, ScriptCtx *ctx)
     int ramp = AtelPopStackInteger(actor, ctx);
     u8 id = *AtelGetBattleIdAdrs2(actor);
 
-    MsSetChrDirTarget(id, 2, 0, -1, ramp, hold);
+    MsSetChrDirTarget(id, BTL_DIR_TARGET, 0, -1, ramp, hold);
     return 0;
 }
 
@@ -289,7 +306,7 @@ int Native_7006_btlDirBasic(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int ramp = AtelPopStackInteger(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
     if (MsGetChr(id)->directionChangeEffect != 0) {
-        MsSetChrDirTarget(id, 1, 0, -1, ramp, hold);
+        MsSetChrDirTarget(id, BTL_DIR_BATTLE, 0, -1, ramp, hold);
     }
     return 0;
 }
@@ -299,7 +316,7 @@ int Native_7108_btlDirBasic2(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int ramp = AtelPopStackInteger(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
     if (MsGetChr(id)->directionChangeEffect != 0) {
-        MsSetChrDirTarget(id, 1, 1, -1, ramp, hold);
+        MsSetChrDirTarget(id, BTL_DIR_BATTLE, 1, -1, ramp, hold);
     }
     return 0;
 }
@@ -329,32 +346,33 @@ int Native_7115_btlDirResetLeave(Actor *a) {
     return 0;
 }
 
+/* Average each selected character's distance to its own targets. */
 s32 Native_7023_btlDistTarget(Actor *actor, AtelOpState *unused, ScriptCtx *ctx) {
     float distance;
     s32 mask;
     s32 id;
     s32 count;
-    s32 unusedResult;
     u8 caller;
 
     count = 0;
     distance = 0.0f;
     caller = *AtelGetBattleIdAdrs2(actor);
     id = 0;
-    mask = MsGetChrBit((s32) caller, AtelPopStackInteger(actor, ctx), 0, 1);
+    mask = MsGetChrBit(caller, AtelPopStackInteger(actor, ctx), 0, 1);
     do {
         if ((mask >> id) & 1) {
             count += 1;
-            distance += MsGetChrTargetDist(id, 1);
+            distance += MsGetChrTargetDist(id, BTL_INFO_POSITION);
         }
         id += 1;
-    } while (id < 0x1F);
+    } while (id < BTL_CHR_MAX);
     if (count > 0) {
         distance /= (float) count;
     }
     return (s32) distance;
 }
 
+/* Measure horizontal distance between the centers of two selected groups. */
 s32 Native_70c1_btlDistTarget2(Actor *actor, AtelOpState *unused, ScriptCtx *ctx) {
     float start[4];
     float end[4];
@@ -363,10 +381,10 @@ s32 Native_70c1_btlDistTarget2(Actor *actor, AtelOpState *unused, ScriptCtx *ctx
     u8 caller;
 
     caller = *AtelGetBattleIdAdrs2(actor);
-    startMask = MsGetChrBit((s32) caller, AtelPopStackInteger(actor, ctx), 0, 1);
-    endMask = MsGetChrBit((s32) caller, AtelPopStackInteger(actor, ctx), 0, 1);
-    MsGetChrInfo(1, startMask, -1, start);
-    MsGetChrInfo(1, endMask, -1, end);
+    startMask = MsGetChrBit(caller, AtelPopStackInteger(actor, ctx), 0, 1);
+    endMask = MsGetChrBit(caller, AtelPopStackInteger(actor, ctx), 0, 1);
+    MsGetChrInfo(BTL_INFO_POSITION, startMask, -1, start);
+    MsGetChrInfo(BTL_INFO_POSITION, endMask, -1, end);
     return (s32) MsPointLen2D(start, end);
 }
 
@@ -376,14 +394,14 @@ int Native_7045_btlDistTargetFrame(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     float frames;
     MsGetChr(id);
     selected = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1);
-    frames = dptofp(dpdiv(fptodp(MsGetChrTargetDist(selected, 12)), 2.5));
+    frames = dptofp(dpdiv(fptodp(MsGetChrTargetDist(selected, BTL_INFO_PREDICTED_POSITION)), 2.5));
     return frames;
 }
 
 #ifndef FFX_TARGET_JP
 float MsCueMoveSpeed(BtlChr *c) {
     float f = c->cueMoveSpeed;
-    if (c->id == 0x1D) {
+    if (c->id == BTL_LULU_WEAPON) {
         if (MsGetChr(c->ownerId)->doubleAttackDistance != 0) {
             f += f;
         }
@@ -392,10 +410,11 @@ float MsCueMoveSpeed(BtlChr *c) {
 }
 #endif
 
+/* Add the time to close the gap to attack range, accelerating up to the cue speed. */
 int Native_70b0_btlDistTargetFrame2(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     int selected = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1);
-    float dist = MsGetChrTargetDist(selected, 12);
+    float dist = MsGetChrTargetDist(selected, BTL_INFO_PREDICTED_POSITION);
     BtlChr *c = MsGetChr(selected);
 #ifdef FFX_TARGET_JP
     int moveFlags = c->flags;
@@ -419,7 +438,7 @@ int Native_70b0_btlDistTargetFrame2(Actor *a, AtelOpState *unused, ScriptCtx *ct
         max_step = MsCueMoveSpeed(c);
 #endif
         accel = c->cueMoveAccel;
-        while ((double)dist > 0.0) {
+        while (dist > 0.0) {
             step += accel;
             if (max_step < step) {
                 step = max_step;
@@ -436,10 +455,10 @@ int Native_70b6_btlDistTargetFrameSpd(Actor *a, AtelOpState *unused, ScriptCtx *
     BtlChr *c = MsGetChr(id);
     int selected = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1);
 #ifdef FFX_TARGET_JP
-    return (int)(MsGetChrTargetDist(selected, 12) / c->cueMoveSpeed);
+    return (int)(MsGetChrTargetDist(selected, BTL_INFO_PREDICTED_POSITION) / c->cueMoveSpeed);
 #else
     float speed = MsCueMoveSpeed(c);
-    return (int)(MsGetChrTargetDist(selected, 12) / speed);
+    return (int)(MsGetChrTargetDist(selected, BTL_INFO_PREDICTED_POSITION) / speed);
 #endif
 }
 
@@ -449,12 +468,12 @@ int Native_7077_btlDistTargetFrameBall(Actor *a, AtelOpState *unused, ScriptCtx 
     int selector = AtelPopStackInteger(a, ctx);
     int id = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), selector, 0, 1);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         frames = MsGetMoveTargetDist(id, mode, 0);
     }
-    frames = dptofp(dpadd(dpdiv(fptodp(frames), 20.0), 4.0));
-    if (frames > 20.0f) {
-        frames = 20.0f;
+    frames = dptofp(dpadd(dpdiv(fptodp(frames), 20.0), BALL_MIN_FRAMES));
+    if (frames > BALL_MAX_FRAMES) {
+        frames = BALL_MAX_FRAMES;
     }
     return frames;
 }
@@ -464,7 +483,7 @@ int Native_700e_btlSetDamage(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     int v = AtelPopStackInteger(ctx, arg);
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsSetDamage(id, v, 0);
     }
     return 0;
@@ -473,7 +492,7 @@ int Native_700e_btlSetDamage(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 int Native_7013_btlChrSp(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         BtlChr *c = MsGetChr(id);
         if (c->chr != 0) {
             Ch_SetSp(c->chr, f);
@@ -487,7 +506,7 @@ int Native_701c_btlSetMotionLevel(Actor *ctx, AtelOpState *unused, ScriptCtx *ar
     int v = AtelPopStackInteger(ctx, arg);
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id)->motionLevel = v;
     }
     return 0;
@@ -496,7 +515,7 @@ int Native_701c_btlSetMotionLevel(Actor *ctx, AtelOpState *unused, ScriptCtx *ar
 int Native_701d_btlGetMotionLevel(Actor *a) {
     int r = 0;
     int id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         r = MsGetChr(id)->motionLevel;
     }
     return r;
@@ -507,7 +526,7 @@ int Native_7026_btlSetWeak(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     int v = AtelPopStackInteger(ctx, arg);
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id)->weakMotion = v;
     }
     return 0;
@@ -516,7 +535,7 @@ int Native_7026_btlSetWeak(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 int Native_7027_btlGetWeak(Actor *a) {
     int r = 0;
     int id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         r = MsGetChr(id)->weakMotion;
     }
     return r;
@@ -527,12 +546,14 @@ int Native_701f_btlChgWaitMotion(Actor *ctx, AtelOpState *unused, ScriptCtx *arg
     int v = AtelPopStackInteger(ctx, arg);
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id)->waitMotion = v;
     }
     return 0;
 }
 
+/* Return the angular sector relative to the character's facing. The second mode
+ * offsets the boundaries by half a sector so that sector zero faces forward. */
 int MsGetDirDivide(float *from, float *to, int id, int div, int full) {
     float base;
     float ang;
@@ -589,7 +610,7 @@ int Native_700d_btlDirPos(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     BtlChr *c;
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         c = MsGetChr(id);
         if (c->damageDirection != 0 && x < 0) {
             if (c->damageDirection < 0) {
@@ -626,13 +647,13 @@ int Native_7028_btlSetScale(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     float y = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         BtlChr *c = MsGetChr(id);
         c->scaleX = x;
         c->scaleY = y;
         c->scaleZ = z;
         if (c->chr != 0) {
-            Ch_SetScale(c->chr, 7, x, y, z);
+            Ch_SetScale(c->chr, SCALE_ALL_AXES, x, y, z);
         }
     }
     return 0;
@@ -641,7 +662,7 @@ int Native_7028_btlSetScale(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 int Native_70bf_btlSetBindScale(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         BtlChr *c = MsGetChr(id);
         c->bindScale = f;
         if (c->chr != 0) {
@@ -662,7 +683,7 @@ float Native_70c0_btlGetHeight(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 float Native_702e_btlMoveTargetDist(Actor *a, AtelOpState *u, ScriptCtx *c) {
     int v = AtelPopStackInteger(a, c);
     u8 id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         return MsGetMoveTargetDist(id, v, 0);
     }
     return 0.0f;
@@ -671,7 +692,7 @@ float Native_702e_btlMoveTargetDist(Actor *a, AtelOpState *u, ScriptCtx *c) {
 float Native_7059_btlMoveTargetDist2D(Actor *a, AtelOpState *u, ScriptCtx *c) {
     int v = AtelPopStackInteger(a, c);
     u8 id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         return MsGetMoveTargetDist(id, v, 1);
     }
     return 0.0f;
@@ -686,7 +707,7 @@ s32 Native_7032_btlSetChrBtlDir(Actor *actor, AtelOpState *unused, ScriptCtx *ct
     id = 0;
     angle = MsNearRag(0.0f, (AtelPopStackFloat(actor, ctx) * 3.1415927f) / 180.0f);
     mask = AtelPopStackInteger(actor, ctx);
-    mask = MsGetChrBit((s32) *AtelGetBattleIdAdrs2(actor), mask, 0, 1);
+    mask = MsGetChrBit(*AtelGetBattleIdAdrs2(actor), mask, 0, 1);
     do {
         if ((mask >> id) & 1) {
             chr = MsGetChr(id);
@@ -695,7 +716,7 @@ s32 Native_7032_btlSetChrBtlDir(Actor *actor, AtelOpState *unused, ScriptCtx *ct
             chr->battleDirections[1] = angle;
         }
         id += 1;
-    } while (id < 0x1F);
+    } while (id < BTL_CHR_MAX);
     return 0;
 }
 
@@ -704,7 +725,7 @@ int Native_7036_btlSetTrans(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int frames = AtelPopStackInteger(a, ctx);
     float endOpacity = AtelPopStackFloat(a, ctx);
     float startOpacity = AtelPopStackFloat(a, ctx);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsSetChrTransparentVisible(id, startOpacity, endOpacity, frames, 1);
     }
     return 0;
@@ -721,9 +742,9 @@ s32 Native_7094_btlSetTransVisible(Actor *actor, AtelOpState *unused, ScriptCtx 
     frames = AtelPopStackInteger(actor, ctx);
     endOpacity = AtelPopStackFloat(actor, ctx);
     startOpacity = AtelPopStackFloat(actor, ctx);
-    if (id != 0xFF)
+    if (id != BTL_NO_ACTOR)
     {
-        MsSetChrTransparentVisible((s32) id, startOpacity, endOpacity, frames, (s32) MsGetChr((s32) id)->appearInvisibleFlag);
+        MsSetChrTransparentVisible(id, startOpacity, endOpacity, frames, MsGetChr(id)->appearInvisibleFlag);
     }
     return 0;
 }
@@ -731,7 +752,7 @@ s32 Native_7094_btlSetTransVisible(Actor *actor, AtelOpState *unused, ScriptCtx 
 int Native_703a_btlSetSpeed(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
     float v = AtelPopStackInteger(a, ctx);
     u8 id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         MsGetChr(id)->motionSpeed = v;
     }
     return 0;
@@ -747,7 +768,7 @@ int Native_704e_btlSetDeathPattern(Actor *ctx, AtelOpState *unused, ScriptCtx *a
     int v = AtelPopStackInteger(ctx, arg);
     BtlChr *c;
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         c = MsGetChr(id);
         c->deathPattern = v;
         c->defaultDeathPattern = v;
@@ -764,7 +785,7 @@ void Native_704b_btlReqMotion(Actor *a, int *out, ScriptCtx *ctx) {
     int i;
     int sameActor;
 
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             MsSetMotion(i, motion, trackMotion, 0, 1, a, &sameActor);
             if (sameActor) {
@@ -793,7 +814,7 @@ void Native_7075_btlReqWeaponMotion(Actor *a, int *out, ScriptCtx *ctx) {
     trackMotion = AtelPopStackInteger(a, ctx);
     motion = AtelPopStackInteger(a, ctx);
     mask = MsGetChrBit(id, AtelPopStackInteger(a, ctx), 0, 1);
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             weapon = MsGetWeaponSpecial(i, 0);
             if (weapon != 0) {
@@ -816,7 +837,7 @@ int MsAnyChrMotion(int mask)
     int r = 0;
     int i;
 
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             if (MsGetChr(i)->motionPlaying != 0) {
                 r = 1;
@@ -929,15 +950,15 @@ int Native_7073_btlAttachWeapon(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 #ifndef FFX_TARGET_JP
 int Native_7125_ChrAttachWeapon(Actor *ctx)
 {
-    if (*AtelGetBattleIdAdrs2(ctx) == 4) {
-        MsAttachWeapon(4, 0);
+    if (*AtelGetBattleIdAdrs2(ctx) == BTL_WAKKA) {
+        MsAttachWeapon(BTL_WAKKA, 0);
     }
     return 0;
 }
 
 int Native_7123_ChrAttachWeapon(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
-    return MsAttachWeapon(5, AtelPopStackInteger(ctx, arg));
+    return MsAttachWeapon(BTL_LULU, AtelPopStackInteger(ctx, arg));
 }
 #endif
 
@@ -951,7 +972,7 @@ int Native_707a_btlGetCalcResult(Actor *ctx, AtelOpState *unused, ScriptCtx *arg
     int v = AtelPopStackInteger(ctx, arg);
     u8 id = *AtelGetBattleIdAdrs2(ctx);
     int source = Battle_FirstSelectedActor(id, v, 0, 1);
-    int target = Battle_FirstSelectedActor(source, -0x10, 0, 1);
+    int target = Battle_FirstSelectedActor(source, BTL_SELECT_TARGETS, 0, 1);
 
     return MsGetDamageResult(source, target, 0, 0, 0);
 }
