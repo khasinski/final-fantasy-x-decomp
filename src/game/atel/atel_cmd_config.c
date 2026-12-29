@@ -169,14 +169,14 @@ int Native_0253_GetLang(void) {
     return FFXGetLang();
 }
 
-int Native_0255_SaveMenuGetBits1415(void) {
+int Native_0255_GetSphereGridType(void) {
     SaveMenu *menu = MsGetSaveMenu();
 
     return (menu->options.flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK;
 }
 
 /* Rebuild the Sphere Grid immediately. Return the original script value. */
-int Native_0254_SaveMenuSetBits1415(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0254_SetSphereGridType(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     u32 *flags = &MsGetSaveMenu()->options.mask;
     int grid = AtelPopStackInteger(a, ctx);
 
@@ -190,14 +190,14 @@ int Native_0254_SaveMenuSetBits1415(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 #endif
 
 #ifndef FFX_ATEL_SHORT_WINDOW
-int Native_0256_MsgWinSetFlag28(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0256_MsgWinSetItalic(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int window = AtelPopStackInteger(a, ctx);
 
     AtelGetMesWinWork(window)->extraTypeFlags = TO_MSG_ITALIC;
     return window;
 }
 
-int Native_0257_MsgWinClearField28(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0257_MsgWinClearExtraFlags(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int window = AtelPopStackInteger(a, ctx);
 
     AtelGetMesWinWork(window)->extraTypeFlags = 0;
@@ -236,7 +236,7 @@ int Native_0258_SetEnglishMode_Poll(Actor *a, AtelOpState *op) {
 #endif
 
 #ifndef FFX_MSG_LEGACY
-float Native_0259_SetScale(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0259_SetMessageSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float speed = AtelPopStackFloat(a, ctx);
     int language = AtelPopStackInteger(a, ctx);
 

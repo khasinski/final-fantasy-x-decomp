@@ -173,7 +173,7 @@ s32 Native_0113_PartyHasBackup(void)
     return AtelIsPartyBackupValid();
 }
 
-int Native_0114_CtrlSetByte2Bits(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0114_SetWaterOverride(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     EvGameState *game = AtelGetCurCtrlWork();
     int water = AtelPopStackInteger(a, ctx);
@@ -355,7 +355,7 @@ int Native_0120_SpriteSetScale(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return sprite;
 }
 
-int Native_0121_PadGetBindFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0121_PadGetBoundAnalog(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int button = AtelPopStackInteger(a, ctx);
 
     if (button < 0) {

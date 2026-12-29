@@ -167,7 +167,7 @@ int Native_0042_SetPartyIndex(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return pcId;
 }
 
-int Native_0158_PartySlotSet(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0158_SetFootSoundId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int footId = AtelPopStackInteger(a, ctx);
 
@@ -181,7 +181,7 @@ int Native_0158_PartySlotSet(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return footId;
 }
 
-int Native_0159_PartySlotSetOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0159_WorkerSetFootSoundId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     EvGameState *game = AtelGetCurCtrlWork();
     int footId = AtelPopStackInteger(a, ctx);
@@ -377,7 +377,7 @@ int Native_009b_TriggerSetLineVec(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return Native_0054_TriggerSetLine(a, op, ctx);
 }
 
-int Native_0055_TriggerSetRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0055_TriggerSetHalfHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float halfHeight = AtelPopStackFloat(a, ctx);
@@ -458,7 +458,7 @@ s32 Native_0057_TriggerSetPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-s32 Native_0059_TriggerSetPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+s32 Native_0059_TriggerSetBoxSize(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float halfWidth;
     float halfDepth;
     float halfHeight;
@@ -480,9 +480,9 @@ s32 Native_0059_TriggerSetPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int Native_0058_TriggerSetPointDefault(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0058_TriggerSetBoxSizeXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackFloat(a, ctx, -1.0f);
-    return Native_0059_TriggerSetPoint(a, op, ctx);
+    return Native_0059_TriggerSetBoxSize(a, op, ctx);
 }
 
 int Native_005a_TriggerSetPointYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -607,7 +607,7 @@ int Native_015a_MsgSetTextRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int Native_007b_MsgGetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_007b_MsgGetSizePacked(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int messageId = AtelPopStackInteger(a, ctx);
     char *text;
 

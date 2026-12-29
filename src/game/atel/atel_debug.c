@@ -368,7 +368,7 @@ extern int Native_c027_DebugCollectBits(void), Native_c028_ImportantSetAll(void)
 extern AtelIntHandler Native_c029_TurnSelectAngle, Native_c02a_OutputEncountStart;
 extern int Native_c02b_NoOp(void);
 extern AtelIntHandler Native_c02c_Echo, Native_c02f_SetCameraWaterLevel;
-extern int Native_c030_CtrlGetRemoveClearsDebug(void), Native_c033_EnableGetTexture(void);
+extern int Native_c030_GetActiveFramesDebug(void), Native_c033_EnableGetTexture(void);
 extern AtelIntHandler Native_c032_AlwaysTrue, Native_c034_EnableSetTexture, Native_c036_FpSetDisp;
 extern sptr Native_c035_GetBindPcChr(Actor *, AtelOpState *, ScriptCtx *);
 extern sptr Native_c037_ChangeMacroText(Actor *, AtelOpState *, ScriptCtx *);
@@ -437,7 +437,7 @@ AtelOperation g_AtelNativeTableId12[94] PAL_DATA("atel12") = {
     ATEL_INT(Native_c02d_SndKickFoot),
     ATEL_INT(Native_c02e_SndKickFoot),
     ATEL_INT(Native_c02f_SetCameraWaterLevel),
-    ATEL_INT(Native_c030_CtrlGetRemoveClearsDebug),
+    ATEL_INT(Native_c030_GetActiveFramesDebug),
     ATEL_INT(Native_c031_MapLoadBtl),
     ATEL_INT(Native_c032_AlwaysTrue),
     ATEL_INT(Native_c033_EnableGetTexture),

@@ -120,7 +120,7 @@ int Native_c02f_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return on;
 }
 
-int Native_c030_CtrlGetRemoveClearsDebug(void) {
+int Native_c030_GetActiveFramesDebug(void) {
     EvGameState *g = AtelGetCurCtrlWork();
 
     if (TkIsDebug()) {

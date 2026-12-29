@@ -853,8 +853,8 @@
 <rect x="697.10" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0041_TurnGetSavedRoll | atel | 0x128D90 (36 B) | C</title></rect>
 <rect x="697.73" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0043_SetPlayer | atel | 0x128DB8 (44 B) | C</title></rect>
 <rect x="698.49" y="308" width="3.49" height="13" fill="#22c55e"><title>Native_0042_SetPartyIndex | atel | 0x128DE8 (220 B) | C</title></rect>
-<rect x="702.05" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_0158_PartySlotSet | atel | 0x128EC8 (124 B) | C</title></rect>
-<rect x="704.08" y="308" width="3.49" height="13" fill="#22c55e"><title>Native_0159_PartySlotSetOf (+1 more) | atel | 0x128F48 (220 B) | C</title></rect>
+<rect x="702.05" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_0158_SetFootSoundId | atel | 0x128EC8 (124 B) | C</title></rect>
+<rect x="704.08" y="308" width="3.49" height="13" fill="#22c55e"><title>Native_0159_WorkerSetFootSoundId (+1 more) | atel | 0x128F48 (220 B) | C</title></rect>
 <rect x="707.63" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0045_PadRepeat | atel | 0x129028 (44 B) | C</title></rect>
 <rect x="708.40" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_024f_PadRepeat2 | atel | 0x129058 (44 B) | C</title></rect>
 <rect x="709.16" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0046_PadPressed | atel | 0x129088 (44 B) | C</title></rect>
@@ -881,7 +881,7 @@
 <rect x="739.25" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_005c_TriggerSetActive2 | atel | 0x1297F0 (28 B) | C</title></rect>
 <rect x="739.75" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0133_WorkerTriggerSetActive | atel | 0x129810 (28 B) | C</title></rect>
 <rect x="740.26" y="308" width="5.78" height="13" fill="#22c55e"><title>Native_0057_TriggerSetPoint (+1 more) | atel | 0x129830 (364 B) | C</title></rect>
-<rect x="746.10" y="308" width="3.36" height="13" fill="#22c55e"><title>Native_0058_TriggerSetPointDefault (+1 more) | atel | 0x1299A0 (212 B) | C</title></rect>
+<rect x="746.10" y="308" width="3.36" height="13" fill="#22c55e"><title>Native_0058_TriggerSetBoxSizeXZ (+1 more) | atel | 0x1299A0 (212 B) | C</title></rect>
 <rect x="749.53" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_0085_SetTouchRange (+1 more) | atel | 0x129A78 (124 B) | C</title></rect>
 <rect x="751.56" y="308" width="5.01" height="13" fill="#22c55e"><title>Native_005d_ControlEnable (+5 more) | atel | 0x129AF8 (316 B) | C</title></rect>
 <rect x="756.64" y="308" width="1.71" height="13" fill="#22c55e"><title>func_00129C38 | atel | 0x129C38 (108 B) | C</title></rect>
@@ -910,7 +910,7 @@
 <rect x="829.26" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_008a_GetMapCameraId | atel | 0x12AE18 (28 B) | C</title></rect>
 <rect x="829.76" y="308" width="1.08" height="13" fill="#22c55e"><title>Native_008b_LineGetCrossSide | atel | 0x12AE38 (68 B) | C</title></rect>
 <rect x="830.91" y="308" width="2.22" height="13" fill="#22c55e"><title>Native_00f1_LineGetActorSide | atel | 0x12AE80 (140 B) | C</title></rect>
-<rect x="833.19" y="308" width="1.71" height="13" fill="#22c55e"><title>Native_008c_CtrlGetRemoveClears (+1 more) | atel | 0x12AF10 (108 B) | C</title></rect>
+<rect x="833.19" y="308" width="1.71" height="13" fill="#22c55e"><title>Native_008c_GetActiveFrames (+1 more) | atel | 0x12AF10 (108 B) | C</title></rect>
 <rect x="834.97" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_0204_SetInteractionHalfHeight | atel | 0x12AF80 (76 B) | C | src/game/atel/atel_cmd_angle.c</title></rect>
 <rect x="836.24" y="308" width="5.90" height="13" fill="#22c55e"><title>Native_008f_MsgIsReady (+6 more) | atel | 0x12AFD0 (372 B) | C</title></rect>
 <rect x="842.21" y="308" width="1.21" height="13" fill="#22c55e"><title>Native_0092_GetMoveYawOf | atel | 0x12B148 (76 B) | C</title></rect>
@@ -973,9 +973,9 @@
 <rect x="987.31" y="308" width="3.87" height="13" fill="#22c55e"><title>Native_00e8_PartyGetMembers | atel | 0x12D500 (244 B) | C</title></rect>
 <rect x="991.25" y="308" width="1.59" height="13" fill="#22c55e"><title>Native_00e9_SetHyoukaMenuEnable | atel | 0x12D5F8 (100 B) | C</title></rect>
 <rect x="992.90" y="308" width="5.90" height="13" fill="#22c55e"><title>Native_00ea_GetHyoukaMenuEnable (+6 more) | atel | 0x12D660 (372 B) | C</title></rect>
-<rect x="998.87" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00f2_MinimapSetDrawFlag | atel | 0x12D7D8 (36 B) | C</title></rect>
-<rect x="999.50" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_015e_MinimapSetForceDraw | atel | 0x12D800 (36 B) | C</title></rect>
-<rect x="1000.13" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_015d_MinimapSetBlizFlag | atel | 0x12D828 (36 B) | C</title></rect>
+<rect x="998.87" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_00f2_MinimapSetBlizFlag | atel | 0x12D7D8 (36 B) | C</title></rect>
+<rect x="999.50" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_015e_MinimapSetDrawFlag | atel | 0x12D800 (36 B) | C</title></rect>
+<rect x="1000.13" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_015d_MinimapSetForceDraw | atel | 0x12D828 (36 B) | C</title></rect>
 <rect x="1000.77" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_00f3_MinimapSetCorner | atel | 0x12D850 (52 B) | C</title></rect>
 <rect x="1001.66" y="308" width="1.71" height="13" fill="#22c55e"><title>Native_00f6_WaitWorkerSignal | atel | 0x12D888 (108 B) | C</title></rect>
 <rect x="1003.44" y="308" width="0.95" height="13" fill="#22c55e"><title>Native_00f6_WaitWorkerSignal_Poll | atel | 0x12D8F8 (60 B) | C</title></rect>
@@ -999,7 +999,7 @@
 <rect x="1037.71" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0111_PartyPushMembers | atel | 0x12E168 (28 B) | C</title></rect>
 <rect x="1038.22" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0112_PartyPopMembers | atel | 0x12E188 (28 B) | C</title></rect>
 <rect x="1038.73" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0113_PartyHasBackup | atel | 0x12E1A8 (28 B) | C</title></rect>
-<rect x="1039.24" y="308" width="2.60" height="13" fill="#22c55e"><title>Native_0114_CtrlSetByte2Bits | atel | 0x12E1C8 (164 B) | C</title></rect>
+<rect x="1039.24" y="308" width="2.60" height="13" fill="#22c55e"><title>Native_0114_SetWaterOverride | atel | 0x12E1C8 (164 B) | C</title></rect>
 <rect x="1041.90" y="308" width="2.98" height="13" fill="#22c55e"><title>Native_0115_BgSepSetWaterKickEnable (+1 more) | atel | 0x12E270 (188 B) | C</title></rect>
 <rect x="1044.95" y="308" width="1.33" height="13" fill="#22c55e"><title>Native_0118_WorkerQueueTwoCycles | atel | 0x12E330 (84 B) | C</title></rect>
 <rect x="1046.35" y="308" width="1.46" height="13" fill="#22c55e"><title>Native_0117_WorkerQueueCyclePropagate | atel | 0x12E388 (92 B) | C</title></rect>
@@ -1009,7 +1009,7 @@
 <rect x="1055.74" y="308" width="0.83" height="13" fill="#22c55e"><title>Native_011c_SpriteHide | atel | 0x12E5D8 (52 B) | C</title></rect>
 <rect x="1056.63" y="308" width="8.95" height="13" fill="#22c55e"><title>Native_011d_SpriteSetAlpha (+4 more) | atel | 0x12E610 (564 B) | C</title></rect>
 <rect x="1065.64" y="308" width="1.97" height="13" fill="#22c55e"><title>Native_0120_SpriteSetScale | atel | 0x12E848 (124 B) | C</title></rect>
-<rect x="1067.67" y="308" width="2.73" height="13" fill="#22c55e"><title>Native_0121_PadGetBindFlag (+2 more) | atel | 0x12E8C8 (172 B) | C</title></rect>
+<rect x="1067.67" y="308" width="2.73" height="13" fill="#22c55e"><title>Native_0121_PadGetBoundAnalog (+2 more) | atel | 0x12E8C8 (172 B) | C</title></rect>
 <rect x="1070.47" y="308" width="0.80" height="13" fill="#22c55e"><title>Native_0124_Echo | atel | 0x12E978 (28 B) | C</title></rect>
 <rect x="1070.97" y="308" width="3.87" height="13" fill="#22c55e"><title>Native_0128_WorkerInRadius (+1 more) | atel | 0x12E998 (244 B) | C</title></rect>
 <rect x="1074.91" y="308" width="3.36" height="13" fill="#22c55e"><title>Native_012b_SetInteractLoveParamEnable (+1 more) | atel | 0x12EA90 (212 B) | C</title></rect>
@@ -1041,7 +1041,7 @@
 <rect x="1156.16" y="308" width="3.11" height="13" fill="#22c55e"><title>Native_014e_GetAngleFromCenter | atel | 0x12FE90 (196 B) | C</title></rect>
 <rect x="1159.33" y="308" width="2.67" height="13" fill="#22c55e"><title>Native_014f_AngleDiffWithin (+1 more) | atel | 0x12FF58 (168 B) | C</title></rect>
 <rect x="122.00" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_0150_SndFoot3dOn | atel | 0x130000 (20 B) | C</title></rect>
-<rect x="122.38" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_0151_FootstepHookEnable | atel | 0x130018 (44 B) | C</title></rect>
+<rect x="122.38" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_0151_SndFoot3dOnSlot | atel | 0x130018 (44 B) | C</title></rect>
 <rect x="123.14" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_0152_SndFoot3dOff | atel | 0x130048 (36 B) | C</title></rect>
 <rect x="123.78" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_0153_SndFoot3dOffSlot | atel | 0x130070 (44 B) | C</title></rect>
 <rect x="124.54" y="323" width="0.83" height="13" fill="#22c55e"><title>Native_0154_SndFootOn | atel | 0x1300A0 (52 B) | C</title></rect>
@@ -1138,12 +1138,12 @@
 <rect x="346.20" y="323" width="1.33" height="13" fill="#22c55e"><title>Native_01dc_VibrateStop3 | atel | 0x133730 (84 B) | C</title></rect>
 <rect x="347.60" y="323" width="1.33" height="13" fill="#22c55e"><title>Native_01ef_VibrateStop2 | atel | 0x133788 (84 B) | C</title></rect>
 <rect x="348.99" y="323" width="1.33" height="13" fill="#22c55e"><title>Native_01ee_VibrateStop1 | atel | 0x1337E0 (84 B) | C</title></rect>
-<rect x="350.39" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_01dd_VibrateWait3Arg | atel | 0x133838 (44 B) | C</title></rect>
-<rect x="351.15" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_01dd_VibrateWait3Arg_Poll | atel | 0x133868 (44 B) | C</title></rect>
+<rect x="350.39" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_01dd_VibrateWaitSlot | atel | 0x133838 (44 B) | C</title></rect>
+<rect x="351.15" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_01dd_VibrateWaitSlot_Poll | atel | 0x133868 (44 B) | C</title></rect>
 <rect x="351.91" y="323" width="1.71" height="13" fill="#22c55e"><title>Native_01de_VibrateWait3 (+1 more) | atel | 0x133898 (108 B) | C</title></rect>
 <rect x="353.69" y="323" width="2.73" height="13" fill="#22c55e"><title>Native_01ea_VibrateSetStreamExt (+1 more) | atel | 0x133908 (172 B) | C</title></rect>
 <rect x="356.48" y="323" width="3.24" height="13" fill="#22c55e"><title>Native_01ed_DebugHang (+2 more) | atel | 0x1339B8 (204 B) | C</title></rect>
-<rect x="359.78" y="323" width="2.73" height="13" fill="#22c55e"><title>Native_01d9_SetChr6Name (+1 more) | atel | 0x133A88 (172 B) | C</title></rect>
+<rect x="359.78" y="323" width="2.73" height="13" fill="#22c55e"><title>Native_01d9_SetRikkuName (+1 more) | atel | 0x133A88 (172 B) | C</title></rect>
 <rect x="362.58" y="323" width="1.46" height="13" fill="#22c55e"><title>Native_01e1_ChrGetEffectLevel (+1 more) | atel | 0x133B38 (92 B) | C</title></rect>
 <rect x="364.10" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_01e3_DisableHamonEffect | atel | 0x133B98 (28 B) | C</title></rect>
 <rect x="364.61" y="323" width="4.63" height="13" fill="#22c55e"><title>Native_01e4_SetHamonWave (+2 more) | atel | 0x133BB8 (292 B) | C</title></rect>
@@ -1192,9 +1192,9 @@
 <rect x="475.95" y="323" width="7.30" height="13" fill="#22c55e"><title>Native_0244_ChrFieldModeUpdate (+7 more) | atel | 0x135720 (460 B) | C</title></rect>
 <rect x="483.31" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_024c_ForceDisableHide | atel | 0x1358F0 (20 B) | C</title></rect>
 <rect x="483.69" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_0253_GetLang | atel | 0x135908 (28 B) | C</title></rect>
-<rect x="484.20" y="323" width="2.60" height="13" fill="#22c55e"><title>Native_0255_SaveMenuGetBits1415 (+1 more) | atel | 0x135928 (164 B) | C</title></rect>
-<rect x="486.86" y="323" width="0.95" height="13" fill="#22c55e"><title>Native_0256_MsgWinSetFlag28 | atel | 0x1359D0 (60 B) | C</title></rect>
-<rect x="487.88" y="323" width="5.52" height="13" fill="#22c55e"><title>Native_0257_MsgWinClearField28 (+3 more) | atel | 0x135A10 (348 B) | C</title></rect>
+<rect x="484.20" y="323" width="2.60" height="13" fill="#22c55e"><title>Native_0255_GetSphereGridType (+1 more) | atel | 0x135928 (164 B) | C</title></rect>
+<rect x="486.86" y="323" width="0.95" height="13" fill="#22c55e"><title>Native_0256_MsgWinSetItalic | atel | 0x1359D0 (60 B) | C</title></rect>
+<rect x="487.88" y="323" width="5.52" height="13" fill="#22c55e"><title>Native_0257_MsgWinClearExtraFlags (+3 more) | atel | 0x135A10 (348 B) | C</title></rect>
 <rect x="493.46" y="323" width="0.80" height="13" fill="#22c55e"><title>Native_025a_GetAsiaMode | atel | 0x135B70 (28 B) | C</title></rect>
 <rect x="493.97" y="323" width="0.95" height="13" fill="#22c55e"><title>AtelClearCallbackQue | atel | 0x135B90 (60 B) | C | src/game/atel/atel_callback.c</title></rect>
 <rect x="494.99" y="323" width="0.83" height="13" fill="#22c55e"><title>AtelClearCallbackQueAll | atel | 0x135BD0 (52 B) | C</title></rect>
@@ -1232,7 +1232,7 @@
 <rect x="591.73" y="323" width="4.13" height="13" fill="#22c55e"><title>Native_c028_ImportantSetAll (+1 more) | atel | 0x1373A0 (260 B) | C</title></rect>
 <rect x="595.92" y="323" width="2.09" height="13" fill="#22c55e"><title>Native_c02a_OutputEncountStart (+2 more) | atel | 0x1374A8 (132 B) | C</title></rect>
 <rect x="598.07" y="323" width="2.09" height="13" fill="#22c55e"><title>Native_c02f_SetCameraWaterLevel | atel | 0x137530 (132 B) | C</title></rect>
-<rect x="600.23" y="323" width="1.71" height="13" fill="#22c55e"><title>Native_c030_CtrlGetRemoveClearsDebug (+2 more) | atel | 0x1375B8 (108 B) | C</title></rect>
+<rect x="600.23" y="323" width="1.71" height="13" fill="#22c55e"><title>Native_c030_GetActiveFramesDebug (+2 more) | atel | 0x1375B8 (108 B) | C</title></rect>
 <rect x="602.01" y="323" width="1.46" height="13" fill="#22c55e"><title>Native_c034_EnableSetTexture (+1 more) | atel | 0x137628 (92 B) | C</title></rect>
 <rect x="603.53" y="323" width="0.83" height="13" fill="#22c55e"><title>Native_c036_FpSetDisp | atel | 0x137688 (52 B) | C</title></rect>
 <rect x="604.42" y="323" width="5.52" height="13" fill="#22c55e"><title>Native_c037_ChangeMacroText (+2 more) | atel | 0x1376C0 (348 B) | C</title></rect>

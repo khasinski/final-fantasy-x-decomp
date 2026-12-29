@@ -1064,8 +1064,8 @@ func_00128D68	Native_0040_TurnGetSavedPitch	ps2	agent-review	high	slot 2 of 0x00
 func_00128D90	Native_0041_TurnGetSavedRoll	ps2	agent-review	high	slot 2 of 0x0041 in the ROM table; named from the code
 func_00128DB8	Native_0043_SetPlayer	ffxsym	agent-review	high	slot 3 of 0x0043 in the ROM table; same id as FFX.exe
 func_00128DE8	Native_0042_SetPartyIndex	ffxsym	agent-review	high	slot 3 of 0x0042 in the ROM table; same id as FFX.exe
-func_00128EC8	Native_0158_PartySlotSet	ffxsym	agent-review	high	slot 3 of 0x0158 in the ROM table; same id as FFX.exe
-func_00128F48	Native_0159_PartySlotSetOf	ffxsym	agent-review	high	slot 3 of 0x0159 in the ROM table; same id as FFX.exe
+func_00128EC8	Native_0158_SetFootSoundId	ffxsym	agent-review	high	slot 3 of 0x0158 in the ROM table; same id as FFX.exe
+func_00128F48	Native_0159_WorkerSetFootSoundId	ffxsym	agent-review	high	slot 3 of 0x0159 in the ROM table; same id as FFX.exe
 func_00128FF8	Native_0044_PadHeld	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0044_PadHeld
 func_00129028	Native_0045_PadRepeat	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0045_PadRepeat
 func_00129088	Native_0046_PadPressed	ffxsym	agent-review	high	slot 3 of 0x0046 in the ROM table; same id as FFX.exe
@@ -1084,14 +1084,14 @@ func_00129398	Native_0051_PadIsPressedRaw	ffxsym	agent-pc	high	script native han
 func_001293D0	Native_0052_PadTestButtonBit	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0052_PadTestButtonBit
 func_00129408	Native_0054_TriggerSetLine	ffxsym	agent-review	high	slot 3 of 0x0054 in the ROM table; same id as FFX.exe
 func_00129528	Native_009b_TriggerSetLineVec	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_009b_TriggerSetLineVec
-func_00129628	Native_0055_TriggerSetRadius	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0055_TriggerSetRadius
+func_00129628	Native_0055_TriggerSetHalfHeight	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0055_TriggerSetHalfHeight
 func_001296B8	Native_0056_TriggerSetActive	ffxsym	agent-review	high	slot 3 of 0x0056 in the ROM table; same id as FFX.exe
 func_00129738	Native_0132_WorkerTriggerSetActive	ffxsym	agent-review	high	slot 3 of 0x0132 in the ROM table; same id as FFX.exe
 func_001297F0	Native_005c_TriggerSetActive2	ffxsym	agent-review	high	slot 3 of 0x005c in the ROM table; same id as FFX.exe
 func_00129810	Native_0133_WorkerTriggerSetActive	ffxsym	agent-review	high	slot 3 of 0x0133 in the ROM table; same id as FFX.exe
 func_00129830	Native_0057_TriggerSetPoint	ffxsym	agent-review	high	slot 3 of 0x0057 in the ROM table; same id as FFX.exe
-func_001298E8	Native_0059_TriggerSetPoint	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0059_TriggerSetPoint
-func_001299A0	Native_0058_TriggerSetPointDefault	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0058_TriggerSetPointDefault
+func_001298E8	Native_0059_TriggerSetBoxSize	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0059_TriggerSetBoxSize
+func_001299A0	Native_0058_TriggerSetBoxSizeXZ	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0058_TriggerSetBoxSizeXZ
 func_001299F8	Native_005a_TriggerSetPointYaw	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_005a_TriggerSetPointYaw
 func_00129A78	Native_0085_SetTouchRange	ffxsym	agent-review	high	slot 3 of 0x0085 in the ROM table; same id as FFX.exe
 func_00129AD8	Native_005b_SetTouchRange	ffxsym	agent-review	high	slot 3 of 0x005b in the ROM table; same id as FFX.exe
@@ -1102,7 +1102,7 @@ func_00129CA8	Native_0063_SetTalkAngle	ffxsym	agent-review	high	slot 2 of 0x0063
 func_00129D68	Native_0064_MsgSetText	ffxsym	agent-review	high	slot 3 of 0x0064 in the ROM table; same id as FFX.exe
 func_00129DF0	Native_0141_MsgSetTextVar	ffxsym	agent-review	high	slot 3 of 0x0141 in the ROM table; same id as FFX.exe
 func_00129E88	Native_015a_MsgSetTextRaw	ffxsym	agent-review	high	slot 3 of 0x015a in the ROM table; same id as FFX.exe
-func_00129F08	Native_007b_MsgGetText	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_007b_MsgGetText
+func_00129F08	Native_007b_MsgGetSizePacked	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_007b_MsgGetSizePacked
 func_00129F60	Native_0065_MsgSetPos	ffxsym	agent-review	high	slot 3 of 0x0065 in the ROM table; same id as FFX.exe
 func_00129FF8	Native_0066_MsgSetStyle	ffxsym	agent-review	high	slot 3 of 0x0066 in the ROM table; same id as FFX.exe
 func_0012A058	Native_009d_MsgSetFlags	ffxsym	agent-review	high	slot 3 of 0x009d in the ROM table; same id as FFX.exe
@@ -1139,7 +1139,7 @@ func_0012ADF8	Native_0089_GetLastEventJumpId	ffxsym	agent-pc	high	script native 
 func_0012AE18	Native_008a_GetMapCameraId	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_008a_GetMapCameraId
 func_0012AE38	Native_008b_LineGetCrossSide	ffxsym	agent-review	high	slot 3 of 0x008b in the ROM table; same id as FFX.exe
 func_0012AE80	Native_00f1_LineGetActorSide	ffxsym	agent-review	high	slot 3 of 0x00f1 in the ROM table; same id as FFX.exe
-func_0012AF10	Native_008c_CtrlGetRemoveClears	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_008c_CtrlGetRemoveClears
+func_0012AF10	Native_008c_GetActiveFrames	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_008c_GetActiveFrames
 func_0012AF30	Native_008e_SetHalfHeight	ps2	agent-review	high	slot 2 of 0x008e in the ROM table; named from the code
 func_0012AF80	Native_0204_SetInteractionHalfHeight	ps2	agent-review	high	slot 2 of 0x0204 in the ROM table; named from the code
 func_0012AFD0	Native_008f_MsgIsReady	ffxsym	agent-review	high	slot 3 of 0x008f in the ROM table; same id as FFX.exe
@@ -1247,9 +1247,9 @@ func_0012D688	Native_00eb_GetSlotIndex	ps2	agent-review	high	slot 3 of 0x00eb in
 func_0012D690	Native_00ec_PartyGetSlot	ffxsym	agent-review	high	slot 3 of 0x00ec in the ROM table; same id as FFX.exe
 func_0012D710	Native_00ed_GetBoundPcId	ps2	agent-review	high	slot 3 of 0x00ed in the ROM table; named from the code
 func_0012D790	Native_00f0_LineSetTable	ffxsym	agent-review	high	slot 3 of 0x00f0 in the ROM table; same id as FFX.exe
-func_0012D7D8	Native_00f2_MinimapSetDrawFlag	ffxsym	agent-review	high	slot 3 of 0x00f2 in the ROM table; same id as FFX.exe
-func_0012D800	Native_015e_MinimapSetForceDraw	ffxsym	agent-review	high	slot 3 of 0x015e in the ROM table; same id as FFX.exe
-func_0012D828	Native_015d_MinimapSetBlizFlag	ffxsym	agent-review	high	slot 3 of 0x015d in the ROM table; same id as FFX.exe
+func_0012D7D8	Native_00f2_MinimapSetBlizFlag	ffxsym	agent-review	high	slot 3 of 0x00f2 in the ROM table; same id as FFX.exe
+func_0012D800	Native_015e_MinimapSetDrawFlag	ffxsym	agent-review	high	slot 3 of 0x015e in the ROM table; same id as FFX.exe
+func_0012D828	Native_015d_MinimapSetForceDraw	ffxsym	agent-review	high	slot 3 of 0x015d in the ROM table; same id as FFX.exe
 func_0012D850	Native_00f3_MinimapSetCorner	ffxsym	agent-review	high	slot 3 of 0x00f3 in the ROM table; same id as FFX.exe
 func_0012D888	Native_00f6_WaitWorkerSignal	ffxsym	agent-review	high	slot 0 of 0x00f6 in the ROM table; same id as FFX.exe
 func_0012D8F8	Native_00f6_WaitWorkerSignal_Poll	ffxsym	agent-review	high	slot 1 of 0x00f6 in the ROM table; same id as FFX.exe
@@ -1283,7 +1283,7 @@ func_0012E140	Native_0110_MsgGetInputValue	ps2	agent-review	high	slot 3 of 0x011
 func_0012E168	Native_0111_PartyPushMembers	ffxsym	agent-review	high	slot 3 of 0x0111 in the ROM table; same id as FFX.exe
 func_0012E188	Native_0112_PartyPopMembers	ffxsym	agent-review	high	slot 3 of 0x0112 in the ROM table; same id as FFX.exe
 func_0012E1A8	Native_0113_PartyHasBackup	ps2	agent-review	high	slot 3 of 0x0113 in the ROM table; named from the code
-func_0012E1C8	Native_0114_CtrlSetByte2Bits	ffxsym	agent-review	high	slot 3 of 0x0114 in the ROM table; same id as FFX.exe
+func_0012E1C8	Native_0114_SetWaterOverride	ffxsym	agent-review	high	slot 3 of 0x0114 in the ROM table; same id as FFX.exe
 func_0012E2D8	Native_0116_WorkerQueueOneCycle	ps2	agent-review	high	slot 3 of 0x0116 in the ROM table; named from the code
 func_0012E330	Native_0118_WorkerQueueTwoCycles	ps2	agent-review	high	slot 3 of 0x0118 in the ROM table; named from the code
 func_0012E388	Native_0117_WorkerQueueCyclePropagate	ps2	agent-review	high	slot 3 of 0x0117 in the ROM table; named from the code
@@ -1298,7 +1298,7 @@ func_0012E708	Native_012a_SpriteSetFlag	ffxsym	agent-review	high	slot 3 of 0x012
 func_0012E768	Native_011e_SpriteSetBrightness	ps2	agent-review	high	slot 3 of 0x011e in the ROM table; named from the code
 func_0012E7C8	Native_011f_SpriteSetPos	ffxsym	agent-review	high	slot 3 of 0x011f in the ROM table; same id as FFX.exe
 func_0012E848	Native_0120_SpriteSetScale	ffxsym	agent-review	high	slot 3 of 0x0120 in the ROM table; same id as FFX.exe
-func_0012E8C8	Native_0121_PadGetBindFlag	ffxsym	agent-review	high	slot 3 of 0x0121 in the ROM table; same id as FFX.exe
+func_0012E8C8	Native_0121_PadGetBoundAnalog	ffxsym	agent-review	high	slot 3 of 0x0121 in the ROM table; same id as FFX.exe
 func_0012E918	Native_0122_PadGetAnalog	ffxsym	agent-review	high	slot 3 of 0x0122 in the ROM table; same id as FFX.exe
 func_0012E958	Native_0123_Echo	ffxsym	agent-review	high	slot 3 of 0x0123 in the ROM table; same id as FFX.exe
 func_0012E978	Native_0124_Echo	ffxsym	agent-review	high	slot 3 of 0x0124 in the ROM table; same id as FFX.exe
@@ -1333,7 +1333,7 @@ func_0012FE70	Native_014d_GetMaxLoveParamIndex	ps2	agent-review	high	slot 3 of 0
 func_0012FE90	Native_014e_GetAngleFromCenter	ffxsym	agent-review	high	slot 2 of 0x014e in the ROM table; same id as FFX.exe
 func_0012FF58	Native_014f_AngleDiffWithin	ffxsym	agent-review	high	slot 3 of 0x014f in the ROM table; same id as FFX.exe
 func_0012FFF0	Native_0150_SndFoot3dOn	ffxsym	agent-review	high	slot 3 of 0x0150 in the ROM table; same id as FFX.exe
-func_00130018	Native_0151_FootstepHookEnable	ffxsym	agent-review	high	slot 3 of 0x0151 in the ROM table; same id as FFX.exe
+func_00130018	Native_0151_SndFoot3dOnSlot	ffxsym	agent-review	high	slot 3 of 0x0151 in the ROM table; same id as FFX.exe
 func_00130048	Native_0152_SndFoot3dOff	ffxsym	agent-review	high	slot 3 of 0x0152 in the ROM table; same id as FFX.exe
 func_00130070	Native_0153_SndFoot3dOffSlot	ffxsym	agent-review	high	slot 3 of 0x0153 in the ROM table; same id as FFX.exe
 func_001300A0	Native_0154_SndFootOn	ffxsym	agent-review	high	slot 3 of 0x0154 in the ROM table; same id as FFX.exe
@@ -1462,14 +1462,14 @@ func_001336F8	Native_01db_VibrateStop	ffxsym	agent-review	high	slot 3 of 0x01db 
 func_00133730	Native_01dc_VibrateStop3	ffxsym	agent-review	high	slot 3 of 0x01dc in the ROM table; same id as FFX.exe
 func_00133788	Native_01ef_VibrateStop2	ffxsym	agent-review	high	slot 3 of 0x01ef in the ROM table; same id as FFX.exe
 func_001337E0	Native_01ee_VibrateStop1	ffxsym	agent-review	high	slot 3 of 0x01ee in the ROM table; same id as FFX.exe
-func_00133838	Native_01dd_VibrateWait3Arg	ffxsym	agent-review	high	slot 0 of 0x01dd in the ROM table; same id as FFX.exe
-func_00133868	Native_01dd_VibrateWait3Arg_Poll	ffxsym	agent-review	high	slot 1 of 0x01dd in the ROM table; same id as FFX.exe
+func_00133838	Native_01dd_VibrateWaitSlot	ffxsym	agent-review	high	slot 0 of 0x01dd in the ROM table; same id as FFX.exe
+func_00133868	Native_01dd_VibrateWaitSlot_Poll	ffxsym	agent-review	high	slot 1 of 0x01dd in the ROM table; same id as FFX.exe
 func_00133898	Native_01de_VibrateWait3	ffxsym	agent-review	high	slot 0 of 0x01de in the ROM table; same id as FFX.exe
 func_001338E8	Native_01de_VibrateWait3_Poll	ffxsym	agent-review	high	slot 1 of 0x01de in the ROM table; same id as FFX.exe
 func_00133908	Native_01ea_VibrateSetStreamExt	ffxsym	agent-review	high	slot 3 of 0x01ea in the ROM table; same id as FFX.exe
 func_00133948	Native_01ec_VibrateSetStream	ffxsym	agent-review	high	slot 3 of 0x01ec in the ROM table; same id as FFX.exe
 func_001339B8	Native_01ed_DebugHang	ffxsym	agent-review	high	slot 3 of 0x01ed in the ROM table; same id as FFX.exe
-func_00133A88	Native_01d9_SetChr6Name	ffxsym	agent-review	high	slot 3 of 0x01d9 in the ROM table; same id as FFX.exe
+func_00133A88	Native_01d9_SetRikkuName	ffxsym	agent-review	high	slot 3 of 0x01d9 in the ROM table; same id as FFX.exe
 func_00133AE0	Native_01e0_ChrSetEffectLevel	ffxsym	agent-review	high	slot 3 of 0x01e0 in the ROM table; same id as FFX.exe
 func_00133B38	Native_01e1_ChrGetEffectLevel	ffxsym	agent-review	high	slot 3 of 0x01e1 in the ROM table; same id as FFX.exe
 func_00133B78	Native_01e2_EnableHamonEffect	ps2	agent-review	high	slot 3 of 0x01e2 in the ROM table; named from the code
@@ -1506,10 +1506,10 @@ func_00134B68	Native_0215_SetLegendAbility	ffxsym	agent-review	high	slot 3 of 0x
 func_00134BF0	Native_0217_BtlGetInit	ffxsym	agent-review	high	slot 3 of 0x0217 in the ROM table; same id as FFX.exe
 func_00134C10	Native_0218_GetMonsterCapture	ffxsym	agent-review	high	slot 3 of 0x0218 in the ROM table; same id as FFX.exe
 func_00134C38	Native_0219_AddMonsterCaptureN	ffxsym	agent-review	high	slot 3 of 0x0219 in the ROM table; same id as FFX.exe
-func_00134C90	Native_021a_CheckCaptMonster	ffxsym	agent-review	high	slot 3 of 0x021a in the ROM table; same id as FFX.exe
-func_00134CF0	Native_021b_CheckCaptMonster	ffxsym	agent-review	high	slot 3 of 0x021b in the ROM table; same id as FFX.exe
-func_00134D50	Native_021c_CheckCaptMonster	ffxsym	agent-review	high	slot 3 of 0x021c in the ROM table; same id as FFX.exe
-func_00134D80	Native_021d_PrimerHandOut	ffxsym	agent-review	high	slot 3 of 0x021d in the ROM table; same id as FFX.exe
+func_00134C90	Native_021a_CountCapturesGroup0	ffxsym	agent-review	high	slot 3 of 0x021a in the ROM table; same id as FFX.exe
+func_00134CF0	Native_021b_CountCapturesGroup1	ffxsym	agent-review	high	slot 3 of 0x021b in the ROM table; same id as FFX.exe
+func_00134D50	Native_021c_CountCapturesAll	ffxsym	agent-review	high	slot 3 of 0x021c in the ROM table; same id as FFX.exe
+func_00134D80	Native_021d_EquipBrotherhood	ffxsym	agent-review	high	slot 3 of 0x021d in the ROM table; same id as FFX.exe
 func_00134E40	Native_021f_EnableLoveParam	ffxsym	agent-review	high	slot 3 of 0x021f in the ROM table; same id as FFX.exe
 func_00134E78	Native_0220_DisableLoveParam	ffxsym	agent-review	high	slot 3 of 0x0220 in the ROM table; same id as FFX.exe
 func_00134F10	Native_0223_SetVibrateConfig	ffxsym	agent-review	high	slot 3 of 0x0223 in the ROM table; same id as FFX.exe
@@ -1532,13 +1532,13 @@ func_00135720	Native_0244_ChrFieldModeUpdate	ps2	agent-review	high	slot 3 of 0x0
 func_001357E0	Native_024a_SetHddConfig	ffxsym	agent-pc	high	pc@0x857cb0 save menu bit 13 = on, TkRefreshHDD
 func_00135850	Native_024b_ChrSetHideEvent	ffxsym	agent-pc	high	pc@0x857e30 slot attachment chr hide event(on)
 func_00135908	Native_0253_GetLang	ps2	agent-review	high	slot 3 of 0x0253 in the ROM table; named from the code
-func_00135928	Native_0255_SaveMenuGetBits1415	ffxsym	agent-pc	high	pc@0x858430 (options>>14)&3
-func_00135950	Native_0254_SaveMenuSetBits1415	ffxsym	agent-pc	high	pc@0x8585d0 options bits 14-15 = v
-func_001359D0	Native_0256_MsgWinSetFlag28	ffxsym	agent-pc	high	pc@0x858710 mes window extraTypeFlags = 0x8000
-func_00135A10	Native_0257_MsgWinClearField28	ffxsym	agent-pc	high	pc@0x8588b0 mes window extraTypeFlags = 0
+func_00135928	Native_0255_GetSphereGridType	ffxsym	agent-pc	high	pc@0x858430 (options>>14)&3
+func_00135950	Native_0254_SetSphereGridType	ffxsym	agent-pc	high	pc@0x8585d0 options bits 14-15 = v
+func_001359D0	Native_0256_MsgWinSetItalic	ffxsym	agent-pc	high	pc@0x858710 mes window extraTypeFlags = 0x8000
+func_00135A10	Native_0257_MsgWinClearExtraFlags	ffxsym	agent-pc	high	pc@0x8588b0 mes window extraTypeFlags = 0
 func_00135A48	Native_0258_SetEnglishMode	ffxsym	agent-pc	high	pc@0x858a60 SetSaveConfigEnglish + TOSwapInternationalEnvInit
 func_00135AB8	Native_0258_SetEnglishMode_Poll	ffxsym	agent-pc	high	pc@0x858da0 TOSwapInternationalEnvExec poll
-func_00135B10	Native_0259_SetScale	ffxsym	agent-pc	high	pc@0x858fc0 (i, float v) Tk_SetScale, returns v
+func_00135B10	Native_0259_SetMessageSpeed	ffxsym	agent-pc	high	pc@0x858fc0 (i, float v) Tk_SetScale, returns v
 func_00135B70	Native_025a_GetAsiaMode	ffxsym	agent-review	high	slot 3 of 0x025a in the ROM table; same id as FFX.exe
 func_00135B90	AtelClearCallbackQue	ps2	agent-review	high	name checked against the C body; zeroes fn/state/name of all slots of queue i
 func_00135BD0	AtelClearCallbackQueAll	ps2	agent-review	high	name checked against the C body; calls clear for each queue
@@ -1608,7 +1608,7 @@ func_001373F0	Native_c029_TurnSelectAngle	ffxsym	agent-pc	high	script native han
 func_001374A8	Native_c02a_OutputEncountStart	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_c02a_OutputEncountStart
 func_00137508	Native_c02b_NoOp	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_c02b_NoOp
 func_00137510	Native_c02c_Echo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_c02c_Echo
-func_001375B8	Native_c030_CtrlGetRemoveClearsDebug	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_c030_CtrlGetRemoveClearsDebug
+func_001375B8	Native_c030_GetActiveFramesDebug	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_c030_GetActiveFramesDebug
 func_001375E8	Native_c032_AlwaysTrue	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_c032_AlwaysTrue
 func_00137608	Native_c033_EnableGetTexture	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_c033_EnableGetTexture
 func_00137628	Native_c034_EnableSetTexture	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_c034_EnableSetTexture

@@ -118,7 +118,7 @@ the resource boundary at +0xf530. The code at the front still matched.
   With 0x140 inserted, that address runs the epilogue of
   `Native_01de_VibrateWait3` (retail 0x1338d0), including a load of
   the return address from sp+0x30 and a tail jump to
-  `Native_01dd_VibrateWait3Arg`. The stack also contained 0x133990,
+  `Native_01dd_VibrateWaitSlot`. The stack also contained 0x133990,
   a return inside that wrapper. This explains the malformed return.
 * The function list treated the preceding endless `Native_01ed_DebugHang`
   and the vibration handler as one 0x98-byte routine. Splitting it at the

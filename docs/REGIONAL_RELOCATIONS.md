@@ -90,7 +90,7 @@ callbacks still required by table 6.
 ## Which records need variants or better maps
 
 * **USA and October 26.** The two last handlers in `g_AtelNativeTableId0`,
-  `Native_0259_SetScale` and `Native_025a_GetAsiaMode`, have zero slots
+  `Native_0259_SetMessageSpeed` and `Native_025a_GetAsiaMode`, have zero slots
   at the projections of PAL `0x30b158` and `0x30b16c`. Table 6 maps only
   2,192 of 2,208 bytes and lacks `Native_6089_ScreenShakeKind9`.
   October 26 also reorders the primary IOP module list, moving the

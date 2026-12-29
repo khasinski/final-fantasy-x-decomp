@@ -415,7 +415,7 @@ int Native_00f1_LineGetActorSide(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return side;
 }
 
-int Native_008c_CtrlGetRemoveClears(void) {
+int Native_008c_GetActiveFrames(void) {
     return AtelGetCurCtrlWork()->activeFrames;
 }
 

@@ -137,7 +137,7 @@ class EeImageTest(unittest.TestCase):
         spans = {".data": (0x3000, 4), ".rodata": (0x4000, 4), ".lit4": (0x5000, 4)}
         source = {".data": (0x100, struct.pack("<I", 0x135b10))}
         source.update({".rodata": (0x200, bytes(4)), ".lit4": (0x300, bytes(4))})
-        name = "Native_0259_SetScale"
+        name = "Native_0259_SetMessageSpeed"
         recipe = dict(regions={".data": [["0x3000", "0x100"]], ".rodata": [["0x4000", None]],
                                ".lit4": [["0x5000", None]]},
                       settings={}, timestamps={}, bss=[], unused_natives=[name])

@@ -102,19 +102,19 @@ int Native_00f0_LineSetTable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int Native_00f2_MinimapSetDrawFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00f2_MinimapSetBlizFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int enabled = AtelPopStackInteger(a, ctx);
 
     return AtelSetGuideMapDrawBlizFlag(enabled);
 }
 
-int Native_015e_MinimapSetForceDraw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_015e_MinimapSetDrawFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int enabled = AtelPopStackInteger(a, ctx);
 
     return AtelSetGuideMapDrawFlag(enabled);
 }
 
-int Native_015d_MinimapSetBlizFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_015d_MinimapSetForceDraw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int enabled = AtelPopStackInteger(a, ctx);
 
     return AtelSetGuideMapForceDrawFlag(enabled);

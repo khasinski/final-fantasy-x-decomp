@@ -126,5 +126,5 @@
     ["0x7953e8", "0x7953ec", "g_EeBssEnd"]
   ],
   "us_initializers": "retail",
-  "unused_natives": ["Native_0259_SetScale", "Native_025a_GetAsiaMode"]
+  "unused_natives": ["Native_0259_SetMessageSpeed", "Native_025a_GetAsiaMode"]
 }

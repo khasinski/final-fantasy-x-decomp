@@ -366,7 +366,7 @@ s32 Native_0150_SndFoot3dOn(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 1;
 }
 
-s32 Native_0151_FootstepHookEnable(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_0151_SndFoot3dOnSlot(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     int slot = AtelPopStackInteger(a, ctx);
 
@@ -2161,23 +2161,23 @@ int Native_01ee_VibrateStop1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Native_01db_VibrateStop(a, op, ctx);
 }
 
-void Native_01dd_VibrateWait3Arg(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_01dd_VibrateWaitSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int slot = AtelPopStackInteger(a, ctx);
 
     op->args.v0 = slot;
 }
 
-int Native_01dd_VibrateWait3Arg_Poll(Actor *a, AtelOpState *op) {
+int Native_01dd_VibrateWaitSlot_Poll(Actor *a, AtelOpState *op) {
     return TkGetVibrateOn(op->args.v0) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
 void Native_01de_VibrateWait3(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, 3);
-    Native_01dd_VibrateWait3Arg(a, op, ctx);
+    Native_01dd_VibrateWaitSlot(a, op, ctx);
 }
 
 int Native_01de_VibrateWait3_Poll(Actor *a, AtelOpState *op) {
-    return Native_01dd_VibrateWait3Arg_Poll(a, op);
+    return Native_01dd_VibrateWaitSlot_Poll(a, op);
 }
 
 int Native_01ea_VibrateSetStreamExt(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -2219,7 +2219,7 @@ u8 *AtelGetSaveMes(int textId) {
     return MsMenuGetText(MENU_TEXT_SAVE, textId, MsGetSaveConfigHiragana());
 }
 
-int Native_01d9_SetChr6Name(void) {
+int Native_01d9_SetRikkuName(void) {
 #ifndef FFX_MSG_EARLY
     char buf[256];
 #endif
@@ -2734,28 +2734,28 @@ int Native_0219_AddMonsterCaptureN(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 enum { CAPTURE_GROUP0, CAPTURE_GROUP1, CAPTURE_ALL };
 
-int Native_021a_CheckCaptMonster(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_021a_CountCapturesGroup0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int minimum = AtelPopStackInteger(a, ctx);
     int group = AtelPopStackInteger(a, ctx);
 
     return AtelCheckCaptMonster(CAPTURE_GROUP0, group, minimum, 0);
 }
 
-int Native_021b_CheckCaptMonster(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_021b_CountCapturesGroup1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int minimum = AtelPopStackInteger(a, ctx);
     int group = AtelPopStackInteger(a, ctx);
 
     return AtelCheckCaptMonster(CAPTURE_GROUP1, group, minimum, 0);
 }
 
-int Native_021c_CheckCaptMonster(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_021c_CountCapturesAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int minimum = AtelPopStackInteger(a, ctx);
 
     return AtelCheckCaptMonster(CAPTURE_ALL, 0, minimum, 0);
 }
 
 /* The September trace identifies the weapon as Wakka's brother's sword. */
-int Native_021d_PrimerHandOut(void) {
+int Native_021d_EquipBrotherhood(void) {
     struct { int count; u8 *name; } weapons;
     u16 *ids;
     int i;
