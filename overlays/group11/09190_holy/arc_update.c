@@ -4,4 +4,4 @@
 #define OVL_9190_DATA1 g_ego_packet_ptr
 #define OVL_9190_HELPER EgoThCst_add_bp
 #define OVL_9190_DIR_INIT 0.0f, 1.0f, 0.0f, 1.0f
-#include "shared/ego/homing_path_update.inc.c"
+#include "shared/ego/particle/homing_path_update.inc.c"

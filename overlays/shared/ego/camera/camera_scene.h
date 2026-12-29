@@ -1,7 +1,7 @@
 #ifndef FFX_THORS_HAMMER_SCENE_H
 #define FFX_THORS_HAMMER_SCENE_H
 
-#include "shared/target/target_group.h"
+#include "shared/ego/character/target_group.h"
 #include "shared/task/scene_translation.h"
 #include "shared/particle/particle_tracker.h"
 #include "shared/battle/effect_resource_nodes.h"

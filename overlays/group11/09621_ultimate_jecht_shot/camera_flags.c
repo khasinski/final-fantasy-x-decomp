@@ -1,4 +1,4 @@
-#include "shared/camera/camera_types.h"
+#include "shared/ego/camera/camera_types.h"
 
 typedef struct {
     EgoCam *cam;

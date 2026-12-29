@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego/node/append_child.c",
+    "src": "../../shared/ego/node/attach_arg_append_child_o0.c",
     "containers": [
       9047,
       9048,
@@ -4397,7 +4397,7 @@
     ]
   },
   {
-    "src": "../../shared/task/control_visit.c",
+    "src": "../../shared/ego/node/control_visit.c",
     "containers": [
       9047,
       9048,
@@ -5575,7 +5575,7 @@
     ]
   },
   {
-    "src": "../../shared/math/vector_length.c",
+    "src": "../../shared/ego/math/vector_length.c",
     "containers": [
       9047,
       9048,
@@ -6381,7 +6381,7 @@
     ]
   },
   {
-    "src": "../../shared/math/matrix_rotate_thunk.c",
+    "src": "../../shared/ego/math/matrix_rotate_thunk.c",
     "containers": [
       9047,
       9048,
@@ -12107,7 +12107,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/particle_update.c",
+    "src": "../../shared/ego/particle/particle_update.c",
     "containers": [
       9047,
       9048,
@@ -13623,7 +13623,7 @@
     ]
   },
   {
-    "src": "../../shared/math/scale_vector.c",
+    "src": "../../shared/ego/math/scale_vector.c",
     "containers": [
       9047,
       9048,
@@ -14461,7 +14461,7 @@
     ]
   },
   {
-    "src": "../../shared/math/square_root.c",
+    "src": "../../shared/ego/math/square_root.c",
     "containers": [
       9047,
       9048,
@@ -18787,7 +18787,7 @@
     ]
   },
   {
-    "src": "../../shared/task/callback/free_stub.c",
+    "src": "../../shared/ego/node/free_stub.c",
     "containers": [
       9047,
       9048,
@@ -31772,7 +31772,7 @@
     ]
   },
   {
-    "src": "../../shared/ego/node_attach.c",
+    "src": "../../shared/ego/node/node_attach.c",
     "containers": [
       9047,
       9048,
@@ -36805,7 +36805,7 @@
     ]
   },
   {
-    "src": "../../shared/task/node_visit.c",
+    "src": "../../shared/ego/node/node_visit_o0.c",
     "containers": [
       9047,
       9048,
@@ -41838,7 +41838,7 @@
     ]
   },
   {
-    "src": "../../shared/task/node_detach.c",
+    "src": "../../shared/ego/node/node_detach_o0.c",
     "containers": [
       9047,
       9048,
@@ -46871,7 +46871,7 @@
     ]
   },
   {
-    "src": "../../shared/math/vector_sum.c",
+    "src": "../../shared/ego/math/vector_sum.c",
     "containers": [
       9047,
       9048,
@@ -47722,7 +47722,7 @@
     ]
   },
   {
-    "src": "../../shared/target/flying_target.c",
+    "src": "../../shared/ego/character/flying_target.c",
     "containers": [
       9047,
       9048,

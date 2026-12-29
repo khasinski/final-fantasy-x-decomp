@@ -3,7 +3,7 @@
 #include "shared/character/chr_vu0.h"
 #include "ffx/dma_channel.h"
 #include "shared/script/opus/lists_draw.h"
-#include "shared/draw/overlay/smoke_character_overlay.h"
+#include "shared/ego/draw/smoke_character_overlay.h"
 #include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 

@@ -17,7 +17,7 @@
     }
   },
   {
-    "src": "../../shared/math/seed_cannon_multiply_matrix.c",
+    "src": "../../shared/ego/math/seed_matrix_multiply.c",
     "containers": [
       9251,
       9433

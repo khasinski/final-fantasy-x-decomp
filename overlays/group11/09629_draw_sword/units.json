@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/draw/overlay/overlay_texture.c",
+    "src": "../../shared/ego/draw/overlay_texture.c",
     "containers": [
       9629,
       9693
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "src": "../../shared/draw/overlay/overlay_enable.c",
+    "src": "../../shared/ego/draw/overlay_enable.c",
     "containers": [
       9629,
       9693
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "src": "../../shared/ego/overlay_blend.c",
+    "src": "../../shared/ego/draw/overlay_blend.c",
     "containers": [
       9629,
       9693

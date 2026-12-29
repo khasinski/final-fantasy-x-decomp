@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/particle/beam/breath_target_update.c",
+    "src": "../../shared/ego/particle/breath_target_update.c",
     "containers": [
       9217,
       9190
@@ -29,7 +29,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/beam/breath_target_init.c",
+    "src": "../../shared/ego/particle/breath_target_init.c",
     "containers": [
       9217,
       9190
@@ -59,7 +59,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/beam/breath_emitter_init.c",
+    "src": "../../shared/ego/particle/breath_emitter_init.c",
     "containers": [
       9217,
       9190

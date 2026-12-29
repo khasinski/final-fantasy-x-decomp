@@ -54,7 +54,7 @@ overlays/draw_two_pass_mesh.inc.c	overlays/group11/09206_shiva_summon/two_pass_m
 overlays/dual_texture_mesh.h	overlays/group11/09517_giga_graviton/dual_texture_mesh.h	descriptive	Declares mesh_draw_dual_scrolling_uv and the packed MeshColor type.	high	1	7		renamed
 overlays/effect_camera.h	overlays/shared/camera/effect_camera.h	descriptive	EffectCamera combines motion tracks, ramps and shake state.	medium	165	1204	overlays/shared/effect_camera.h	renamed
 overlays/effect_camera_shake.inc.c	overlays/shared/camera/effect_camera_shake.inc.c	descriptive	CAMERA_SHAKE samples the position and target amplitudes of EffectCameraShake.	high	80	595	overlays/shared/effect_camera_shake.inc.c	renamed
-overlays/effect_character.h	overlays/shared/character/effect_character.h	descriptive	Defines EgoChr and its origin transform and visit records.	high	117	837	overlays/shared/effect_character.h	renamed
+overlays/effect_character.h	overlays/shared/ego/character/effect_character.h	descriptive	Defines EgoChr and its origin transform and visit records.	high	117	837	overlays/shared/effect_character.h	renamed
 overlays/effect_debug_draw_line_3d.inc.c	overlays/shared/debug/effect_debug_line_3d_draw.inc.c	descriptive	effect_debug_draw_line_3d splits a line into eight pieces and skips clipped ones.	high	10	40	overlays/shared/effect_debug_draw_line_3d.inc.c	renamed
 overlays/effect_debug_output.inc.c	overlays/shared/debug/effect_debug_output.inc.c	descriptive	Supplies the effect_debug_log, error and screen output entry points.	high	46	257	overlays/shared/effect_debug_output.inc.c	renamed
 overlays/effect_motion_types.h	overlays/shared/motion/effect_motion_types.h	descriptive	Defines shape animation frames, trail samples, EffectVec and ShapeColor.	high	167	1218	overlays/shared/effect_motion_types.h	renamed
@@ -85,11 +85,11 @@ overlays/ego_ofs_vec.h	overlays/shared/ego/math/ofs_vec.h	original	EgoOfsVec in 
 overlays/ego_scene_calls.h	overlays/group11/09114_ixion_summon/ego_scene_calls.h	family	Wraps Ego camera ramps, character motion and cloth calls for scenes.	high	3	21	overlays/shared/ego_scene_calls.h	renamed
 overlays/ego_screen_blur.h	overlays/shared/ego/camera/screen_blur.h	family	The screen blur wrappers initialize and detach EgdBlur.	high	8	62	overlays/shared/ego_screen_blur.h	renamed
 overlays/ego_screen_shake.h	overlays/shared/ego/camera/screen_shake.h	family	screen_shake_start initializes the ScreenShake state.	high	2	14	overlays/shared/ego_screen_shake.h	renamed
-overlays/ego_se.h	overlays/shared/ego/se.h	original	EgoSe in PAL 09047. EgoSeInit and EgoSeStart pass frame and sound requests to EgoSe.	high	114	822	overlays/shared/ego_se.h	renamed
+overlays/ego_se.h	overlays/shared/ego/sound/se.h	original	EgoSe in PAL 09047. EgoSeInit and EgoSeStart pass frame and sound requests to EgoSe.	high	114	822	overlays/shared/ego_se.h	renamed
 overlays/ego_targets_init.h	overlays/shared/ego/character/targets_init.h	family	Declares ego_targets_init_battle and ego_targets_init_simple.	high	117	837	overlays/shared/ego_targets_init.h	renamed
 overlays/ego_tgts.h	overlays/shared/ego/character/tgts.h	original	EgoTgts in PAL 09047. EgoTgts owns the character group initialized and detached by these helpers.	high	48	345	overlays/shared/ego_tgts.h	renamed
-overlays/ego_th.h	overlays/shared/ego/th.h	family	Groups the EgoThTgt homing target, EgoThPaths list and EgoThCst emitter.	high	2	14	overlays/shared/ego_th.h	renamed
-overlays/ego_th_cst.h	overlays/shared/ego/th_cst.h	original	EgoThCst in PAL 09114. EgoThCstAddBp passes position and direction to the EgoThCst path emitter.	high	10	70	overlays/shared/ego_th_cst.h	renamed
+overlays/ego_th.h	overlays/shared/ego/particle/th.h	family	Groups the EgoThTgt homing target, EgoThPaths list and EgoThCst emitter.	high	2	14	overlays/shared/ego_th.h	renamed
+overlays/ego_th_cst.h	overlays/shared/ego/particle/th_cst.h	original	EgoThCst in PAL 09114. EgoThCstAddBp passes position and direction to the EgoThCst path emitter.	high	10	70	overlays/shared/ego_th_cst.h	renamed
 overlays/ego_trail.h	overlays/shared/ego/trail.h	family	EgoVecStk records positions and EgoDttTail draws the ribbon.	high	4	28	overlays/shared/ego_trail.h	renamed
 overlays/ego_trw_gd_hit.h	overlays/group11/09222_seed_cannon/ego_trw_gd_hit.h	original	EgoTrwGdHit in PAL 09222. EgoTrwGdHit moves the parent vector and handles ground bounces.	high	2	14	overlays/shared/ego_trw_gd_hit.h	renamed
 overlays/ego_vector_copy.h	overlays/shared/ego/math/vector_copy.h	family	Provides ego_copy_vector and ego_root_rotation.	high	117	837	overlays/shared/ego_vector_copy.h	renamed
@@ -152,22 +152,22 @@ overlays/group11/09044/ovl_09044_ringmesh.c	overlays/shared/draw/mesh/twist_ring
 overlays/group11/09044/ovl_09044_shard_cmd.c	overlays/shared/script/opus/shards_command.c	descriptive	Defines opus_cmd_shards.	high	132	927	overlays/shared/shards_command.c	renamed
 overlays/group11/09044/ovl_09044_vertex_fade.c	overlays/shared/draw/dissolve/vertex_height_fade.c	descriptive	Defines opus_md_vertex_y_fade.	high	132	927	overlays/shared/vertex_height_fade.c	renamed
 overlays/group11/09047/externs.h	overlays/shared/ego/scene_globals.h	descriptive	Declares g_task_tag, g_effect_oef2 and g_update_paused.	high	117	837	overlays/shared/ego_scene_globals.h	renamed
-overlays/group11/09047/ovl_09047_angle.c	overlays/shared/math/angle_conversion.c	descriptive	Defines ego_dir_rad_to_yaw, ego_rad_to_angle16.	high	114	822	overlays/shared/angle_conversion.c	renamed
+overlays/group11/09047/ovl_09047_angle.c	overlays/shared/ego/math/angle_conversion.c	descriptive	Defines ego_dir_rad_to_yaw, ego_rad_to_angle16.	high	114	822	overlays/shared/angle_conversion.c	renamed
 overlays/group11/09047/ovl_09047_base.c	overlays/shared/ego/base.c	family	Initializes EgoBs2 and EgoNode and resets the base object count.	high	117	837	overlays/shared/ego_base.c	renamed
 overlays/group11/09047/ovl_09047_chr.c	overlays/shared/ego/character/chr.c	original	EgoChr in PAL 09047. The EgoChr descriptor names the class with cloth, scale, transform and draw methods.	high	113	815	overlays/shared/ego_chr.c	renamed
-overlays/group11/09047/ovl_09047_chrdir.c	overlays/shared/character/character_yaw.c	descriptive	Defines ego_chr_get_yaw16.	high	114	822	overlays/shared/character_yaw.c	renamed
-overlays/group11/09047/ovl_09047_fwd.c	overlays/shared/task/forward_message.c	descriptive	ego_forward_method passes the message to ego_forward_target, bound here to EgoNode_visit.	high	117	837	overlays/shared/forward_message.c	renamed
+overlays/group11/09047/ovl_09047_chrdir.c	overlays/shared/ego/character/character_yaw.c	descriptive	Defines ego_chr_get_yaw16.	high	114	822	overlays/shared/character_yaw.c	renamed
+overlays/group11/09047/ovl_09047_fwd.c	overlays/shared/ego/node/forward_message.c	descriptive	ego_forward_method passes the message to ego_forward_target, bound here to EgoNode_visit.	high	117	837	overlays/shared/forward_message.c	renamed
 overlays/group11/09047/ovl_09047_link.c	overlays/shared/ego/task/task_queue.c	descriptive	EgoTaskTag_push_back and EgoTaskTag_run_tasks maintain and walk the task ring.	high	117	837	overlays/shared/ego_task_queue.c	renamed
 overlays/group11/09047/ovl_09047_linkinit.c	overlays/shared/ego/node/list_itm.c	original	EgoListItm in PAL 09047. ego_itm_init links the EgoListItm to itself and installs its class descriptor.	high	117	837	overlays/shared/ego_list_itm.c	renamed
-overlays/group11/09047/ovl_09047_more500_b_forward_3670.c	overlays/shared/task/node_visit_thunk.c	family	ego_forward_method dispatches the EgoNode visit slot in the base scene.	high	115	823	overlays/shared/node_visit_thunk.c	renamed
-overlays/group11/09047/ovl_09047_more500_b_forward_3740.c	overlays/shared/task/node_detach_thunk.c	family	ego_forward_target resolves to EgoNode_detach in this scene.	high	2	14	overlays/shared/node_detach_thunk.c	renamed
-overlays/group11/09047/ovl_09047_more500_b_forward_3bc0.c	overlays/shared/battle/object_detach_thunk.c	family	In this scene ego_forward_target is ego_obj_detach, which calls EgoNode_detach.	high	2	14	overlays/shared/control_detach_thunk.c	renamed
+overlays/group11/09047/ovl_09047_more500_b_forward_3670.c	overlays/shared/ego/node/node_visit_thunk.c	family	ego_forward_method dispatches the EgoNode visit slot in the base scene.	high	115	823	overlays/shared/node_visit_thunk.c	renamed
+overlays/group11/09047/ovl_09047_more500_b_forward_3740.c	overlays/shared/ego/node/node_detach_thunk.c	family	ego_forward_target resolves to EgoNode_detach in this scene.	high	2	14	overlays/shared/node_detach_thunk.c	renamed
+overlays/group11/09047/ovl_09047_more500_b_forward_3bc0.c	overlays/shared/ego/node/object_detach_thunk.c	family	In this scene ego_forward_target is ego_obj_detach, which calls EgoNode_detach.	high	2	14	overlays/shared/control_detach_thunk.c	renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_3f08.c	overlays/group11/09047_cheer/character_control_thunks.c	descriptive	Defines EgoChr_cloth_reset_thunk, EgoChr_calc_elements_thunk, EgoChr_get_scale_thunk and EgoChr_get_yaw16_to_pos_thunk.	high	1	7		renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_4910.c	overlays/group11/09047_cheer/character_visit_thunks.c	descriptive	Defines EgoChr_restore_thunk, EgoChr_visit_thunk.	high	1	7		renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_4a18.c	overlays/group11/09047_cheer/character_detach_thunk.c	descriptive	Defines EgoChr_detach_thunk.	high	1	7		renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_7688.c	overlays/group11/09047_cheer/vector_visit_thunk.c	descriptive	Defines EgoVec_visit_thunk.	high	1	7		renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_7758.c	overlays/group11/09047_cheer/vector_detach_thunk.c	descriptive	Defines EgoVec_detach_thunk.	high	1	7		renamed
-overlays/group11/09047/ovl_09047_more500_b_forward_7b30.c	overlays/shared/math/integer_vector_thunks.c	descriptive	Defines EgoIVec_free_thunk, EgoIVec_visit_thunk, EgoIVec_append_child_thunk and EgoIVec_detach_thunk.	high	2	8	overlays/shared/integer_vector_thunks.c	renamed
+overlays/group11/09047/ovl_09047_more500_b_forward_7b30.c	overlays/shared/ego/math/integer_vector_thunks.c	descriptive	Defines EgoIVec_free_thunk, EgoIVec_visit_thunk, EgoIVec_append_child_thunk and EgoIVec_detach_thunk.	high	2	8	overlays/shared/integer_vector_thunks.c	renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_80e8.c	overlays/group11/09047_cheer/matrix_thunks.c	descriptive	Defines EgoMat_free_thunk, EgoMat_visit_thunk, EgoMat_append_child_thunk and EgoMat_detach_thunk.	high	1	7		renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_87e8.c	overlays/group11/09047_cheer/standard_matrix_thunks.c	descriptive	Defines EgoStdMat_free_thunk, EgoStdMat_visit_thunk, EgoStdMat_append_child_thunk and EgoStdMat_detach_thunk.	high	1	7		renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_a050.c	overlays/group11/09047_cheer/sound_start_thunk.c	descriptive	Defines EgoSe_start_thunk.	high	1	7		renamed
@@ -175,35 +175,35 @@ overlays/group11/09047/ovl_09047_more500_b_forward_a0d8.c	overlays/group11/09047
 overlays/group11/09047/ovl_09047_more500_b_forward_a1e0.c	overlays/group11/09047_cheer/sound_detach_thunk.c	descriptive	Defines EgoSe_detach_thunk.	high	1	7		renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_a818.c	overlays/group11/09047_cheer/particle_control_thunks.c	descriptive	Defines EgoNdPart_set_delay_thunk, EgoNdPart_set_active_thunk, EgoNdPart_start_color_fade_thunk and EgoNdPart_stub_thunk.	high	1	7		renamed
 overlays/group11/09047/ovl_09047_more500_b_forward_a948.c	overlays/group11/09047_cheer/particle_visit_thunks.c	descriptive	Defines EgoNdPart_stop_thunk, EgoNdPart_visit_thunk.	high	1	7		renamed
-overlays/group11/09047/ovl_09047_msg0.c	overlays/shared/task/object_detach.c	descriptive	Defines ego_obj_detach.	high	116	836	overlays/shared/detach_object.c	renamed
+overlays/group11/09047/ovl_09047_msg0.c	overlays/shared/ego/node/object_detach.c	descriptive	Defines ego_obj_detach.	high	116	836	overlays/shared/detach_object.c	renamed
 overlays/group11/09047/ovl_09047_node.c	overlays/shared/ego/node/node.c	original	EgoNode in PAL 09047. The EgoNode methods attach, visit and detach children under the named class descriptor.	high	116	836	overlays/shared/ego_node.c	renamed
 overlays/group11/09047/ovl_09047_node2.c	overlays/shared/ego/node/node_append_child.c	descriptive	Defines EgoNode_append_child.	high	117	837	overlays/shared/ego_node_append_child.c	renamed
-overlays/group11/09047/ovl_09047_nop.c	overlays/shared/task/callback/method_stub.c	descriptive	Defines ego_method_stub.	high	117	837	overlays/shared/method_stub.c	renamed
+overlays/group11/09047/ovl_09047_nop.c	overlays/shared/ego/node/method_stub.c	descriptive	Defines ego_method_stub.	high	117	837	overlays/shared/method_stub.c	renamed
 overlays/group11/09047/ovl_09047_open_2be8.c	overlays/group11/09047_cheer/scene_task.c	descriptive	ego_group_effect_task initializes the target group and drives the scene on the task queue.	high	1	7	overlays/group11/09047_cheer/scene.c	renamed
 overlays/group11/09047/ovl_09047_p6_2f38.c	overlays/shared/ego/group_scene_start.c	descriptive	Defines ego_group_effect_start.	high	26	176	overlays/shared/ego_group_start_scene.c	renamed
 overlays/group11/09047/ovl_09047_p6_2fa0.c	overlays/shared/ego/base_effect_init.c	descriptive	Defines ego_effect_init.	high	56	398	overlays/shared/ego_base_init_effect.c	renamed
-overlays/group11/09047/ovl_09047_p6_32c0.c	overlays/shared/target/targets_init.c	descriptive	Defines EgoTgts_init.	high	60	423	overlays/shared/init_targets.c	renamed
-overlays/group11/09047/ovl_09047_p6_33d0.c	overlays/shared/target/target_free_stub.c	descriptive	EgoTgts_free ignores its message and returns without releasing resources.	high	93	660	overlays/shared/target_free_stub.c	renamed
-overlays/group11/09047/ovl_09047_p6_33d8.c	overlays/shared/task/children_visit.c	descriptive	Defines EgoNode_visit.	high	78	555	overlays/shared/visit_children.c	renamed
-overlays/group11/09047/ovl_09047_p6_3468.c	overlays/shared/task/link_child.c	descriptive	Defines EgoNode_append_child.	high	91	646	overlays/shared/link_child.c	renamed
-overlays/group11/09047/ovl_09047_p6_34a0.c	overlays/shared/task/child_detach.c	descriptive	Defines EgoNode_detach.	high	91	646	overlays/shared/detach_child.c	renamed
-overlays/group11/09047/ovl_09047_p6_f8e0.c	overlays/shared/target/random_targets_init.c	descriptive	Defines EgoTgts64_init_random.	high	3	21	overlays/shared/init_random_targets.c	renamed
-overlays/group11/09047/ovl_09047_ppp.c	overlays/shared/particle/particle_node.c	descriptive	Defines EgoNdPart_init_base, EgoNdPart_stop.	high	115	829	overlays/shared/particle_node.c	renamed
-overlays/group11/09047/ovl_09047_pppctl.c	overlays/shared/particle/particle_controls.c	descriptive	Defines EgoNdPart_set_delay, EgoNdPart_set_active, EgoNdPart_start_color_fade.	high	115	829	overlays/shared/particle_controls.c	renamed
-overlays/group11/09047/ovl_09047_pppdel.c	overlays/shared/particle/particle_ref_release.c	descriptive	ego_obj_send wraps its EgoNdPart in an EgoPartRef and forwards it to EgoNdPart_free.	high	117	837	overlays/shared/release_particle_ref.c	renamed
-overlays/group11/09047/ovl_09047_pppfree.c	overlays/shared/particle/ego_particle_node_free.c	descriptive	Defines EgoNdPart_free.	high	115	829	overlays/shared/free_particle.c	renamed
-overlays/group11/09047/ovl_09047_pprun.c	overlays/shared/particle/particle_run.c	descriptive	Defines ego_ppp_run_part.	high	116	830	overlays/shared/run_particle.c	renamed
-overlays/group11/09047/ovl_09047_ray.c	overlays/shared/math/trajectory_math.c	descriptive	Defines ego_ray_sphere_hit, ego_vec_diff_angle_xz, ego_vec_angle_xz and ego_solve_arc_intercept.	high	115	829	overlays/shared/trajectory_math.c	renamed
-overlays/group11/09047/ovl_09047_ringadd.c	overlays/shared/task/list_append.c	descriptive	Defines EgoListTag_push_back.	high	117	837	overlays/shared/list_append.c	renamed
-overlays/group11/09047/ovl_09047_rot.c	overlays/shared/math/matrix_rotation.c	descriptive	Defines ego_mtx_rot_yxz, ego_mtx_rot_yzx, ego_mtx_rot_zyx and ego_mtx_rot_xyz.	high	117	837	overlays/shared/matrix_rotation.c	renamed
-overlays/group11/09047/ovl_09047_se.c	overlays/shared/sound/sound_visit.c	descriptive	Defines EgoSe_visit.	high	114	822	overlays/shared/visit_sound.c	renamed
-overlays/group11/09047/ovl_09047_se2.c	overlays/shared/sound/sound_init.c	descriptive	Defines EgoSe_start, EgoSe_init_base.	high	114	822	overlays/shared/init_sound.c	renamed
+overlays/group11/09047/ovl_09047_p6_32c0.c	overlays/shared/ego/character/targets_init.c	descriptive	Defines EgoTgts_init.	high	60	423	overlays/shared/init_targets.c	renamed
+overlays/group11/09047/ovl_09047_p6_33d0.c	overlays/shared/ego/character/target_free_stub.c	descriptive	EgoTgts_free ignores its message and returns without releasing resources.	high	93	660	overlays/shared/target_free_stub.c	renamed
+overlays/group11/09047/ovl_09047_p6_33d8.c	overlays/shared/ego/node/node_visit.c	descriptive	Defines EgoNode_visit.	high	78	555	overlays/shared/visit_children.c	renamed
+overlays/group11/09047/ovl_09047_p6_3468.c	overlays/shared/ego/node/node_append_child_o2.c	descriptive	Defines EgoNode_append_child.	high	91	646	overlays/shared/link_child.c	renamed
+overlays/group11/09047/ovl_09047_p6_34a0.c	overlays/shared/ego/node/node_detach.c	descriptive	Defines EgoNode_detach.	high	91	646	overlays/shared/detach_child.c	renamed
+overlays/group11/09047/ovl_09047_p6_f8e0.c	overlays/shared/ego/character/random_targets_init.c	descriptive	Defines EgoTgts64_init_random.	high	3	21	overlays/shared/init_random_targets.c	renamed
+overlays/group11/09047/ovl_09047_ppp.c	overlays/shared/ego/particle/particle_node.c	descriptive	Defines EgoNdPart_init_base, EgoNdPart_stop.	high	115	829	overlays/shared/particle_node.c	renamed
+overlays/group11/09047/ovl_09047_pppctl.c	overlays/shared/ego/particle/particle_controls.c	descriptive	Defines EgoNdPart_set_delay, EgoNdPart_set_active, EgoNdPart_start_color_fade.	high	115	829	overlays/shared/particle_controls.c	renamed
+overlays/group11/09047/ovl_09047_pppdel.c	overlays/shared/ego/particle/particle_ref_release.c	descriptive	ego_obj_send wraps its EgoNdPart in an EgoPartRef and forwards it to EgoNdPart_free.	high	117	837	overlays/shared/release_particle_ref.c	renamed
+overlays/group11/09047/ovl_09047_pppfree.c	overlays/shared/ego/particle/particle_node_free.c	descriptive	Defines EgoNdPart_free.	high	115	829	overlays/shared/free_particle.c	renamed
+overlays/group11/09047/ovl_09047_pprun.c	overlays/shared/ego/particle/particle_run.c	descriptive	Defines ego_ppp_run_part.	high	116	830	overlays/shared/run_particle.c	renamed
+overlays/group11/09047/ovl_09047_ray.c	overlays/shared/ego/math/trajectory_math.c	descriptive	Defines ego_ray_sphere_hit, ego_vec_diff_angle_xz, ego_vec_angle_xz and ego_solve_arc_intercept.	high	115	829	overlays/shared/trajectory_math.c	renamed
+overlays/group11/09047/ovl_09047_ringadd.c	overlays/shared/ego/node/list_append.c	descriptive	Defines EgoListTag_push_back.	high	117	837	overlays/shared/list_append.c	renamed
+overlays/group11/09047/ovl_09047_rot.c	overlays/shared/ego/math/matrix_rotation.c	descriptive	Defines ego_mtx_rot_yxz, ego_mtx_rot_yzx, ego_mtx_rot_zyx and ego_mtx_rot_xyz.	high	117	837	overlays/shared/matrix_rotation.c	renamed
+overlays/group11/09047/ovl_09047_se.c	overlays/shared/ego/sound/sound_visit.c	descriptive	Defines EgoSe_visit.	high	114	822	overlays/shared/visit_sound.c	renamed
+overlays/group11/09047/ovl_09047_se2.c	overlays/shared/ego/sound/sound_init.c	descriptive	Defines EgoSe_start, EgoSe_init_base.	high	114	822	overlays/shared/init_sound.c	renamed
 overlays/group11/09047/ovl_09047_task.c	overlays/shared/ego/task/task.c	original	EgoTask in PAL 09047. EgoTask_run dispatches the task callback from the named EgoTask class.	high	117	837	overlays/shared/ego_task.c	renamed
-overlays/group11/09047/ovl_09047_task2.c	overlays/shared/task/task_init.c	descriptive	EgoTask_init installs the task descriptor and EgoTaskItm_run handles the task item.	high	117	837	overlays/shared/init_task.c	renamed
-overlays/group11/09047/ovl_09047_task3.c	overlays/shared/task/task_queue_init.c	descriptive	Defines EgoTaskTag_init.	high	117	837	overlays/shared/init_task_queue.c	renamed
-overlays/group11/09047/ovl_09047_tgt.c	overlays/shared/target/battle_targets.c	descriptive	Defines ego_targets_update_btl_pos, init_root_transform, ego_root_mat_init and ego_sync_camera_and_pause.	high	117	837	overlays/shared/battle_targets.c	renamed
-overlays/group11/09047/ovl_09047_unlink.c	overlays/shared/task/unlink_item.c	descriptive	Defines EgoListItm_unlink.	high	117	837	overlays/shared/unlink_item.c	renamed
-overlays/group11/09047/ovl_09047_xform.c	overlays/shared/motion/transform_update.c	descriptive	Defines EgoStdMat_visit.	high	117	837	overlays/shared/update_transform.c	renamed
+overlays/group11/09047/ovl_09047_task2.c	overlays/shared/ego/task/task_init.c	descriptive	EgoTask_init installs the task descriptor and EgoTaskItm_run handles the task item.	high	117	837	overlays/shared/init_task.c	renamed
+overlays/group11/09047/ovl_09047_task3.c	overlays/shared/ego/task/task_queue_init.c	descriptive	Defines EgoTaskTag_init.	high	117	837	overlays/shared/init_task_queue.c	renamed
+overlays/group11/09047/ovl_09047_tgt.c	overlays/shared/ego/character/battle_targets.c	descriptive	Defines ego_targets_update_btl_pos, init_root_transform, ego_root_mat_init and ego_sync_camera_and_pause.	high	117	837	overlays/shared/battle_targets.c	renamed
+overlays/group11/09047/ovl_09047_unlink.c	overlays/shared/ego/node/unlink_item.c	descriptive	Defines EgoListItm_unlink.	high	117	837	overlays/shared/unlink_item.c	renamed
+overlays/group11/09047/ovl_09047_xform.c	overlays/shared/ego/math/transform_update.c	descriptive	Defines EgoStdMat_visit.	high	117	837	overlays/shared/update_transform.c	renamed
 overlays/group11/09047/ovl_09047_xnode.c	overlays/shared/ego/transform_init.c	descriptive	ego_obj_init_class_last installs the class on TransformNodeInit after calling the base constructor.	high	117	837	overlays/shared/init_transform.c	renamed
 overlays/group11/09048/ovl_09048_more500_b_forward_3790.c	overlays/group11/09048_focus/node_visit_thunk.c	family	Defines EgoNode_visit_thunk.	high	1	7		renamed
 overlays/group11/09048/ovl_09048_more500_b_forward_3860.c	overlays/group11/09048_focus/node_detach_thunk.c	family	Defines EgoNode_detach_thunk.	high	1	7		renamed
@@ -224,8 +224,8 @@ overlays/group11/09048/ovl_09048_more500_b_forward_b3a8.c	overlays/group11/09048
 overlays/group11/09048/ovl_09048_more500_b_forward_b4d8.c	overlays/group11/09048_focus/particle_visit_thunks.c	descriptive	Defines EgoNdPart_stop_thunk, EgoNdPart_visit_thunk.	high	1	7		renamed
 overlays/group11/09048/ovl_09048_o0_7d30.c	overlays/shared/ego/math/base_character_position_init.c	descriptive	Defines EgoChrPos2_init_base.	high	13	85	overlays/shared/ego_base_init_character_position.c	renamed
 overlays/group11/09048/ovl_09048_o0_7de8.c	overlays/shared/ego/math/base_character_position_update.c	descriptive	Defines EgoChrPos2_visit.	high	13	85	overlays/shared/ego_base_update_character_position.c	renamed
-overlays/group11/09048/ovl_09048_o0_8220.c	overlays/shared/character/character_point.c	descriptive	Defines ego_chr_get_point.	high	13	85	overlays/shared/character_point.c	renamed
-overlays/group11/09048/ovl_09048_o0_82d0.c	overlays/shared/character/character_option_position.c	descriptive	Defines ego_chr_get_optpos.	high	13	85	overlays/shared/character_option_position.c	renamed
+overlays/group11/09048/ovl_09048_o0_8220.c	overlays/shared/ego/character/character_point.c	descriptive	Defines ego_chr_get_point.	high	13	85	overlays/shared/character_point.c	renamed
+overlays/group11/09048/ovl_09048_o0_82d0.c	overlays/shared/ego/character/character_option_position.c	descriptive	Defines ego_chr_get_optpos.	high	13	85	overlays/shared/character_option_position.c	renamed
 overlays/group11/09048/ovl_09048_open_2d08.c	overlays/group11/09048_focus/scene_task.c	descriptive	Defines ego_tgts_init_group, ego_chr_pos2_init, ego_group_effect_task.	high	1	7	overlays/group11/09048_focus/scene.c	renamed
 overlays/group11/09049/ovl_09049_open_2da8.c	overlays/group11/09049_reflex/scene_task.c	descriptive	Defines ego_tgts_init_group, ego_chr_pos2_init, reflex_scene_task.	high	1	7	overlays/group11/09049_reflex/scene.c	renamed
 overlays/group11/09050/ovl_09050_2f08.c	overlays/group11/09050_aim/scene_task.c	descriptive	Defines ego_tgts_init_group, ego_chr_pos2_init, aim_scene_task.	high	1	7	overlays/group11/09050_aim/scene.c	renamed
@@ -387,20 +387,20 @@ overlays/group11/09086/ovl_09086_01b06a10.c	overlays/group11/09086/camera_start.
 overlays/group11/09086/ovl_09086_01b07e68.c	overlays/group11/09086/effect_init.c	descriptive	Defines init_origin_matrix, anima_summon_event_init.	high	1	7	overlays/group11/09086/init_scene.c	renamed
 overlays/group11/09086/ovl_09086_01b085a8.c	overlays/shared/draw/screen/screen_blur.c	descriptive	Defines EgdBlur_visit.	high	6	42	overlays/shared/screen_blur.c	renamed
 overlays/group11/09086/ovl_09086_01b08a98.c	overlays/shared/draw/blur/projected_blur.c	descriptive	Defines EgdBlur2_visit.	high	4	28	overlays/shared/projected_blur.c	renamed
-overlays/group11/09086/ovl_09086_01b0a330.c	overlays/shared/ego/ego_camera_matrix_visit.c	descriptive	Defines call_update, update_base, EgoCamMat_visit.	high	4	28	overlays/shared/camera_matrix.c	renamed
+overlays/group11/09086/ovl_09086_01b0a330.c	overlays/shared/ego/camera/matrix_visit.c	descriptive	Defines call_update, update_base, EgoCamMat_visit.	high	4	28	overlays/shared/camera_matrix.c	renamed
 overlays/group11/09086/ovl_09086_01b102d8.c	overlays/shared/ego/math/vector_add_visit.c	descriptive	Defines EgoAddVec_visit.	high	6	42	overlays/shared/add_vector.c	renamed
-overlays/group11/09086/ovl_09086_01b106b8.c	overlays/shared/math/vector_pair_init.c	descriptive	ego_obj_init_base takes EgoVectorPairInit to bind a pair of source nodes.	high	7	49	overlays/shared/init_vector_pair.c	renamed
-overlays/group11/09086/ovl_09086_01b10738.c	overlays/shared/math/sum_vectors.c	descriptive	Defines EgoSumVec_visit.	high	4	28	overlays/shared/sum_vectors.c	renamed
-overlays/group11/09086/ovl_09086_01b10df8.c	overlays/shared/math/transform_position.c	descriptive	EgoRtPos_visit applies the source matrix to the local vector with sceVu0ApplyMatrix.	high	6	42	overlays/shared/transform_position.c	renamed
+overlays/group11/09086/ovl_09086_01b106b8.c	overlays/shared/ego/math/vector_pair_init.c	descriptive	ego_obj_init_base takes EgoVectorPairInit to bind a pair of source nodes.	high	7	49	overlays/shared/init_vector_pair.c	renamed
+overlays/group11/09086/ovl_09086_01b10738.c	overlays/shared/ego/math/sum_vectors.c	descriptive	Defines EgoSumVec_visit.	high	4	28	overlays/shared/sum_vectors.c	renamed
+overlays/group11/09086/ovl_09086_01b10df8.c	overlays/shared/ego/math/transform_position.c	descriptive	EgoRtPos_visit applies the source matrix to the local vector with sceVu0ApplyMatrix.	high	6	42	overlays/shared/transform_position.c	renamed
 overlays/group11/09086/ovl_09086_01b11a78.c	overlays/shared/ego/math/integer_vector_add_visit.c	descriptive	Defines EgoAddIVec_visit.	high	7	49	overlays/shared/add_integer_vector.c	renamed
-overlays/group11/09086/ovl_09086_01b14148.c	overlays/shared/draw/model/model_init.c	descriptive	Defines EgoOmd_init_base.	high	5	35	overlays/shared/init_model.c	renamed
-overlays/group11/09086/ovl_09086_01b141e8.c	overlays/shared/ego/omd_visit.c	descriptive	Defines EgoOmd_visit.	high	5	35	overlays/shared/update_model.c	renamed
+overlays/group11/09086/ovl_09086_01b14148.c	overlays/shared/ego/draw/model_init.c	descriptive	Defines EgoOmd_init_base.	high	5	35	overlays/shared/init_model.c	renamed
+overlays/group11/09086/ovl_09086_01b141e8.c	overlays/shared/ego/draw/omd_visit.c	descriptive	Defines EgoOmd_visit.	high	5	35	overlays/shared/update_model.c	renamed
 overlays/group11/09086/ovl_09086_7df8.c	overlays/group11/09086/scene_start.c	descriptive	Defines anima_summon_event_scene_start.	high	1	7	overlays/group11/09086/start_scene.c	renamed
 overlays/group11/09086/ovl_09086_82e0.c	overlays/group11/09086/character_restore.c	descriptive	anima_summon_event_cleanup restores both characters and re-enables clipping on the first.	high	1	7	overlays/group11/09086/cleanup.c	renamed
-overlays/group11/09086/ovl_09086_89e8.c	overlays/shared/target/deactivate_target.c	descriptive	Defines EgoThTgt_clear_active.	high	12	84	overlays/shared/deactivate_target.c	renamed
+overlays/group11/09086/ovl_09086_89e8.c	overlays/shared/ego/particle/deactivate_target.c	descriptive	Defines EgoThTgt_clear_active.	high	12	84	overlays/shared/deactivate_target.c	renamed
 overlays/group11/09086/ovl_09086_a180.c	overlays/group11/09086/camera_matrix_init.c	descriptive	Defines ego_node_append_child, EgoCamMat_init.	high	1	7	overlays/group11/09086/init_camera_matrix.c	renamed
 overlays/group11/09086/ovl_09086_effect_sequence.c	overlays/group11/09086/scene_task.c	descriptive	Defines free_particles, ego_chr_play_motion, ego_add_vec_init and anima_summon_event_scene_task.	high	1	7	overlays/group11/09086/scene.c	renamed
-overlays/group11/09086/ovl_09086_mdlflag.c	overlays/shared/ego/background_threshold_fade.c	descriptive	Defines EgoBgVal_start_fade_with_threshold.	high	73	517	overlays/shared/ego_background_threshold_fade.c	renamed
+overlays/group11/09086/ovl_09086_mdlflag.c	overlays/shared/ego/draw/background_threshold_fade.c	descriptive	Defines EgoBgVal_start_fade_with_threshold.	high	73	517	overlays/shared/ego_background_threshold_fade.c	renamed
 overlays/group11/09086/ovl_09086_point_fan.c	overlays/group11/09086/trail_fan_draw.c	descriptive	DRAW_FAN binds EgoDttTail_visit and the vertical fan offset.	high	1	7	overlays/group11/09086/draw_trail_fan.c	renamed
 overlays/group11/09086/scene.h	overlays/group11/09086/scene.h	descriptive	AnimaScene holds offsetStep, offsetAcceleration and rotationStep.	high	1	7		keep
 overlays/group11/09088/externs.h	overlays/group11/09088/target_mode.h	descriptive	Declares g_targets_mode for the effect.	high	1	7		renamed
@@ -504,38 +504,38 @@ overlays/group11/09114/ovl_09114_01b0fef8.c	overlays/group11/09114_ixion_summon/
 overlays/group11/09114/ovl_09114_01b10110.c	overlays/group11/09114_ixion_summon/pop_ring_front.c	descriptive	Defines EgoRing_pop_front.	high	1	7		renamed
 overlays/group11/09114/ovl_09114_01b10838.c	overlays/group11/09114_ixion_summon/blur_init.c	descriptive	Defines EgdBlur_init_zero_flag.	high	1	7	overlays/group11/09114_ixion_summon/init_blur.c	renamed
 overlays/group11/09114/ovl_09114_01b10ce8.c	overlays/shared/ego/camera/camera_sources.c	descriptive	Defines EgoCam_set_eye_src, EgoCam_set_target_src.	high	6	42	overlays/shared/ego_camera_sources.c	renamed
-overlays/group11/09114/ovl_09114_01b10d88.c	overlays/shared/camera/camera_eye_damping.c	descriptive	Defines EgoCam_set_eye_damp.	high	6	42	overlays/shared/camera_eye_damping.c	renamed
-overlays/group11/09114/ovl_09114_01b10da0.c	overlays/shared/camera/camera_target_damping.c	descriptive	Defines EgoCam_set_target_damp.	high	6	42	overlays/shared/camera_target_damping.c	renamed
-overlays/group11/09114/ovl_09114_01b10db8.c	overlays/shared/camera/camera_orbit.c	descriptive	Defines EgoCam_start_orbit, EgoCam_set_roll.	high	8	56	overlays/shared/camera_orbit.c	renamed
-overlays/group11/09114/ovl_09114_01b10f88.c	overlays/shared/camera/camera_offset.c	descriptive	Defines EgoCam_set_screen_offset, EgoCam_start_screen_offset, subtract_vector and EgoCam_start_eye_ramp.	high	8	56	overlays/shared/camera_offset.c	renamed
-overlays/group11/09114/ovl_09114_01b110d8.c	overlays/shared/ego/camera_init.c	descriptive	Defines EgoCam_start_depth_ramp, EgoCam_set_flag, EgoCam_init.	high	6	42	overlays/shared/ego_init_camera.c	renamed
-overlays/group11/09114/ovl_09114_01b119d8.c	overlays/shared/particle/path/arc_emitter_init.c	descriptive	Defines EgoThCst_init.	high	5	35	overlays/shared/init_arc_emitter.c	renamed
+overlays/group11/09114/ovl_09114_01b10d88.c	overlays/shared/ego/camera/command_eye_damping.c	descriptive	Defines EgoCam_set_eye_damp.	high	6	42	overlays/shared/camera_eye_damping.c	renamed
+overlays/group11/09114/ovl_09114_01b10da0.c	overlays/shared/ego/camera/command_target_damping.c	descriptive	Defines EgoCam_set_target_damp.	high	6	42	overlays/shared/camera_target_damping.c	renamed
+overlays/group11/09114/ovl_09114_01b10db8.c	overlays/shared/ego/camera/camera_orbit.c	descriptive	Defines EgoCam_start_orbit, EgoCam_set_roll.	high	8	56	overlays/shared/camera_orbit.c	renamed
+overlays/group11/09114/ovl_09114_01b10f88.c	overlays/shared/ego/camera/camera_offset.c	descriptive	Defines EgoCam_set_screen_offset, EgoCam_start_screen_offset, subtract_vector and EgoCam_start_eye_ramp.	high	8	56	overlays/shared/camera_offset.c	renamed
+overlays/group11/09114/ovl_09114_01b110d8.c	overlays/shared/ego/camera/camera_init.c	descriptive	Defines EgoCam_start_depth_ramp, EgoCam_set_flag, EgoCam_init.	high	6	42	overlays/shared/ego_init_camera.c	renamed
+overlays/group11/09114/ovl_09114_01b119d8.c	overlays/shared/ego/particle/arc_emitter_init.c	descriptive	Defines EgoThCst_init.	high	5	35	overlays/shared/init_arc_emitter.c	renamed
 overlays/group11/09114/ovl_09114_01b11aa0.c	overlays/group11/09114_ixion_summon/arc_emitter_update.c	descriptive	EgoThCst_visit uses the arc start direction and calls KeThCp_Update and KeThCp_Draw.	high	1	7	overlays/group11/09114_ixion_summon/update_arc_emitter.c	renamed
-overlays/group11/09114/ovl_09114_01b11ce0.c	overlays/shared/particle/path/arc_target_init.c	descriptive	Defines EgoThTgt_init.	high	6	42	overlays/shared/init_arc_target.c	renamed
-overlays/group11/09114/ovl_09114_01b11d58.c	overlays/shared/particle/path/arc_target_update.c	descriptive	EgoThTgt_visit copies the source position and updates an optional link position.	high	8	56	overlays/shared/update_arc_target.c	renamed
+overlays/group11/09114/ovl_09114_01b11ce0.c	overlays/shared/ego/particle/arc_target_init.c	descriptive	Defines EgoThTgt_init.	high	6	42	overlays/shared/init_arc_target.c	renamed
+overlays/group11/09114/ovl_09114_01b11d58.c	overlays/shared/ego/particle/arc_target_update.c	descriptive	EgoThTgt_visit copies the source position and updates an optional link position.	high	8	56	overlays/shared/update_arc_target.c	renamed
 overlays/group11/09114/ovl_09114_01b11f08.c	overlays/group11/09114_ixion_summon/moving_vector_init.c	descriptive	Defines EgoMoveVec_reset, EgoMoveVec_init.	high	1	7	overlays/group11/09114_ixion_summon/init_moving_vector.c	renamed
 overlays/group11/09114/ovl_09114_01b121d0.c	overlays/shared/ego/camera/camera_projected_blur_init.c	descriptive	Defines EgdBlur2_init.	high	5	35	overlays/shared/ego_camera_init_projected_blur.c	renamed
-overlays/group11/09114/ovl_09114_01b12998.c	overlays/shared/color/flash_update.c	descriptive	Defines EgoFlash_visit.	high	9	63	overlays/shared/update_flash.c	renamed
+overlays/group11/09114/ovl_09114_01b12998.c	overlays/shared/ego/draw/flash_update.c	descriptive	Defines EgoFlash_visit.	high	9	63	overlays/shared/update_flash.c	renamed
 overlays/group11/09114/ovl_09114_10198.c	overlays/group11/09114_ixion_summon/particles_emit.c	descriptive	ixion_summon_spawn_particles_step reserves batches with EgoRing_reserve.	high	1	7	overlays/group11/09114_ixion_summon/emit_particles.c	renamed
 overlays/group11/09114/ovl_09114_11280.c	overlays/shared/ego/camera/camera_update.c	descriptive	Defines make_rot_zxy, EgoCam_visit.	high	7	49	overlays/shared/ego_update_camera.c	renamed
 overlays/group11/09114/ovl_09114_118e0.c	overlays/shared/ego/math/matrix_multiply.c	descriptive	Defines ego_mtx_mul.	high	11	66	overlays/shared/ego_multiply_matrix.c	renamed
-overlays/group11/09114/ovl_09114_11990.c	overlays/shared/particle/path/arc_flags.c	descriptive	Defines EgoThCst_get_flag_800.	high	10	70	overlays/shared/arc_flags.c	renamed
-overlays/group11/09114/ovl_09114_119a8.c	overlays/shared/ego/arc_point_add.c	descriptive	Defines add_bp, EgoThCst_add_bp.	high	10	70	overlays/shared/add_arc_point.c	renamed
-overlays/group11/09114/ovl_09114_12918.c	overlays/shared/color/flash_init.c	descriptive	Defines EgoFlash_init.	high	16	112	overlays/shared/init_flash.c	renamed
-overlays/group11/09114/ovl_09114_12b70.c	overlays/shared/color/fade_flash.c	descriptive	Defines EgoFlash_start_fade_and_detach.	high	16	112	overlays/shared/fade_flash.c	renamed
-overlays/group11/09114/ovl_09114_18598.c	overlays/shared/math/translation_init.c	descriptive	Defines EgoRtPos2_init_base.	high	19	139	overlays/shared/init_translation.c	renamed
-overlays/group11/09114/ovl_09114_1b1a0.c	overlays/shared/character/bone_matrix_init.c	descriptive	Defines EgoBoneMat_init_base.	high	21	153	overlays/shared/init_bone_matrix.c	renamed
+overlays/group11/09114/ovl_09114_11990.c	overlays/shared/ego/particle/arc_flags.c	descriptive	Defines EgoThCst_get_flag_800.	high	10	70	overlays/shared/arc_flags.c	renamed
+overlays/group11/09114/ovl_09114_119a8.c	overlays/shared/ego/particle/arc_point_add.c	descriptive	Defines add_bp, EgoThCst_add_bp.	high	10	70	overlays/shared/add_arc_point.c	renamed
+overlays/group11/09114/ovl_09114_12918.c	overlays/shared/ego/draw/flash_init.c	descriptive	Defines EgoFlash_init.	high	16	112	overlays/shared/init_flash.c	renamed
+overlays/group11/09114/ovl_09114_12b70.c	overlays/shared/ego/draw/fade_flash.c	descriptive	Defines EgoFlash_start_fade_and_detach.	high	16	112	overlays/shared/fade_flash.c	renamed
+overlays/group11/09114/ovl_09114_18598.c	overlays/shared/ego/math/translation_init.c	descriptive	Defines EgoRtPos2_init_base.	high	19	139	overlays/shared/init_translation.c	renamed
+overlays/group11/09114/ovl_09114_1b1a0.c	overlays/shared/ego/character/bone_matrix_init.c	descriptive	Defines EgoBoneMat_init_base.	high	21	153	overlays/shared/init_bone_matrix.c	renamed
 overlays/group11/09114/ovl_09114_1b7c0.c	overlays/shared/ego/math/vector_visit.c	family	ego_component_visit calls the visit slot of the EgoVec descriptor.	high	21	153	overlays/shared/visit_vector.c	renamed
-overlays/group11/09114/ovl_09114_8620.c	overlays/shared/math/translation_update.c	descriptive	Defines EgoRtPos2_visit.	high	19	139	overlays/shared/update_translation.c	renamed
-overlays/group11/09114/ovl_09114_b280.c	overlays/shared/character/bone_matrix_update.c	descriptive	Defines EgoBoneMat_visit.	high	21	153	overlays/shared/update_bone_matrix.c	renamed
+overlays/group11/09114/ovl_09114_8620.c	overlays/shared/ego/math/translation_update.c	descriptive	Defines EgoRtPos2_visit.	high	19	139	overlays/shared/update_translation.c	renamed
+overlays/group11/09114/ovl_09114_b280.c	overlays/shared/ego/character/bone_matrix_update.c	descriptive	Defines EgoBoneMat_visit.	high	21	153	overlays/shared/update_bone_matrix.c	renamed
 overlays/group11/09114/ovl_09114_b778.c	overlays/group11/09114_ixion_summon/camera_task.c	descriptive	Defines ego_chr_cloth_reset_t, ego_chr_set_pos_t, ego_chr_set_rot_t and ixion_summon_camera_task.	high	1	7		renamed
 overlays/group11/09114/ovl_09114_b820.c	overlays/shared/ego/math/integer_vector_visit.c	family	The EgoShortVisit argument goes to the EgoIVec visit slot.	high	21	153	overlays/shared/visit_integer_vector.c	renamed
-overlays/group11/09114/ovl_09114_b880.c	overlays/shared/math/matrix_rotate.c	descriptive	Defines ego_mtx_rot_xyz.	high	21	153	overlays/shared/rotate_matrix.c	renamed
+overlays/group11/09114/ovl_09114_b880.c	overlays/shared/ego/math/matrix_rotate.c	descriptive	Defines ego_mtx_rot_xyz.	high	21	153	overlays/shared/rotate_matrix.c	renamed
 overlays/group11/09114/ovl_09114_blur_children.c	overlays/shared/draw/blur/projected_blur_draw.c	descriptive	EgdBlur2_visit tests the fade alpha and uses g_ego_world_screen_mtx.	high	8	56	overlays/shared/draw_projected_blur.c	renamed
 overlays/group11/09114/ovl_09114_d258.c	overlays/group11/09114_ixion_summon/scene_task.c	descriptive	Defines ego_optpos_init, ego_move_vec_init, ego_chr_reset_cloth and ixion_summon_scene_task.	high	1	7	overlays/group11/09114_ixion_summon/scene.c	renamed
-overlays/group11/09114/ovl_09114_fd40.c	overlays/shared/task/timed/pop_ring.c	descriptive	Defines EgoRing_pop.	high	8	56	overlays/shared/pop_ring.c	renamed
+overlays/group11/09114/ovl_09114_fd40.c	overlays/shared/ego/node/pop_ring.c	descriptive	Defines EgoRing_pop.	high	8	56	overlays/shared/pop_ring.c	renamed
 overlays/group11/09114/ovl_09114_random_particle_update.c	overlays/group11/09114_ixion_summon/debris_update.c	descriptive	ego_random_debris_particle_step uses g_debris_particles and g_debris_particle_index.	high	1	7	overlays/group11/09114_ixion_summon/update_debris.c	renamed
-overlays/group11/09114/ovl_09114_vector_commands.c	overlays/shared/camera/camera_positions.c	descriptive	Defines EgoCam_set_target, EgoCam_set_target_goal, EgoCam_set_eye.	high	8	56	overlays/shared/camera_positions.c	renamed
+overlays/group11/09114/ovl_09114_vector_commands.c	overlays/shared/ego/camera/camera_positions.c	descriptive	Defines EgoCam_set_target, EgoCam_set_target_goal, EgoCam_set_eye.	high	8	56	overlays/shared/camera_positions.c	renamed
 overlays/group11/09115/externs.h	overlays/group11/09115_aerospark/scene_globals.h	descriptive	Declares g_caster_id, g_root_pos and g_root_rot.	medium	0	0		renamed
 overlays/group11/09115/ovl_09115_01b05698.c	overlays/group11/09115_aerospark/orbit_streams.c	descriptive	aerospark_orbit_streams_task drives the particle streams, sound and vibration.	high	1	7		renamed
 overlays/group11/09115/ovl_09115_01b05fc0.c	overlays/group11/09115_aerospark/orbit_streams_start.c	descriptive	Defines aerospark_orbit_streams_start.	high	1	7	overlays/group11/09115_aerospark/start_orbit_streams.c	renamed
@@ -576,21 +576,21 @@ overlays/group11/09125/ovl_09125_1298.c	overlays/group11/09124_water/strike_dama
 overlays/group11/09125/ovl_09125_1318.c	overlays/group11/09125_water_underwater/scene_init.c	descriptive	Defines elemental_spell_ego_scene_init.	high	1	7	overlays/group11/09125_water_underwater/init_scene.c	renamed
 overlays/group11/09125/ovl_09125_1530.c	overlays/families/elemental_spells/ego_stream_1m_init.c	descriptive	Defines ego_effect_init_with_stream_1m.	high	3	24	overlays/shared/ego_1m_init_stream.c	renamed
 overlays/group11/09125/ovl_09125_o0_1668.c	overlays/shared/task/callback/zero_stub.c	descriptive	Defines effect_stub_return_0.	high	117	837	overlays/shared/zero_stub.c	renamed
-overlays/group11/09125/ovl_09125_o0_19b0.c	overlays/shared/task/callback/free_stub.c	descriptive	Defines ego_free_stub.	high	117	837	overlays/shared/free_stub.c	renamed
-overlays/group11/09125/ovl_09125_o0_1a10.c	overlays/shared/ego/node/append_child.c	descriptive	Defines EgoNode_append_child.	high	117	837	overlays/shared/ego_append_child.c	renamed
+overlays/group11/09125/ovl_09125_o0_19b0.c	overlays/shared/ego/node/free_stub.c	descriptive	Defines ego_free_stub.	high	117	837	overlays/shared/free_stub.c	renamed
+overlays/group11/09125/ovl_09125_o0_1a10.c	overlays/shared/ego/node/attach_arg_append_child_o0.c	descriptive	Defines EgoNode_append_child.	high	117	837	overlays/shared/ego_append_child.c	renamed
 overlays/group11/09125/ovl_09125_o0_1da8.c	overlays/shared/ego/object_init.c	descriptive	Defines ego_obj_init.	high	117	837	overlays/shared/init_object.c	renamed
-overlays/group11/09125/ovl_09125_o0_1e20.c	overlays/shared/task/control_visit.c	descriptive	Defines EgoCtrl_visit.	high	116	836	overlays/shared/visit_control.c	renamed
-overlays/group11/09125/ovl_09125_o0_1f60.c	overlays/shared/ego/node_attach.c	descriptive	Defines EgoNode_attach.	high	117	837	overlays/shared/attach_node.c	renamed
-overlays/group11/09125/ovl_09125_o0_2050.c	overlays/shared/task/node_visit.c	descriptive	Defines EgoNode_visit.	high	117	837	overlays/shared/visit_node.c	renamed
-overlays/group11/09125/ovl_09125_o0_2170.c	overlays/shared/task/node_detach.c	descriptive	Defines EgoNode_detach.	high	117	837	overlays/shared/detach_node.c	renamed
-overlays/group11/09125/ovl_09125_o0_5540.c	overlays/shared/math/vector_length.c	descriptive	Defines ego_vec3_len.	high	113	815	overlays/shared/vector_length.c	renamed
-overlays/group11/09125/ovl_09125_o0_69c0.c	overlays/shared/math/matrix_rotate_thunk.c	descriptive	Defines ego_mtx_rot_thunk.	high	117	837	overlays/shared/rotate_matrix_thunk.c	renamed
+overlays/group11/09125/ovl_09125_o0_1e20.c	overlays/shared/ego/node/control_visit.c	descriptive	Defines EgoCtrl_visit.	high	116	836	overlays/shared/visit_control.c	renamed
+overlays/group11/09125/ovl_09125_o0_1f60.c	overlays/shared/ego/node/node_attach.c	descriptive	Defines EgoNode_attach.	high	117	837	overlays/shared/attach_node.c	renamed
+overlays/group11/09125/ovl_09125_o0_2050.c	overlays/shared/ego/node/node_visit_o0.c	descriptive	Defines EgoNode_visit.	high	117	837	overlays/shared/visit_node.c	renamed
+overlays/group11/09125/ovl_09125_o0_2170.c	overlays/shared/ego/node/node_detach_o0.c	descriptive	Defines EgoNode_detach.	high	117	837	overlays/shared/detach_node.c	renamed
+overlays/group11/09125/ovl_09125_o0_5540.c	overlays/shared/ego/math/vector_length.c	descriptive	Defines ego_vec3_len.	high	113	815	overlays/shared/vector_length.c	renamed
+overlays/group11/09125/ovl_09125_o0_69c0.c	overlays/shared/ego/math/matrix_rotate_thunk.c	descriptive	Defines ego_mtx_rot_thunk.	high	117	837	overlays/shared/rotate_matrix_thunk.c	renamed
 overlays/group11/09125/ovl_09125_o0_7f98.c	overlays/shared/ego/math/matrix_multiply_o0.c	descriptive	Defines ego_mtx_mul.	high	117	837	overlays/shared/ego_multiply_matrix_o0.c	renamed
-overlays/group11/09125/ovl_09125_o0_8068.c	overlays/shared/math/vector_sum.c	descriptive	Defines ego_vec3_add.	high	117	837	overlays/shared/add_vectors.c	renamed
-overlays/group11/09125/ovl_09125_o0_91b8.c	overlays/shared/particle/particle_update.c	descriptive	Defines EgoNdPart_visit.	high	115	829	overlays/shared/update_particle.c	renamed
-overlays/group11/09125/ovl_09125_o0_9888.c	overlays/shared/math/scale_vector.c	descriptive	Defines ego_vec3_scale.	high	116	830	overlays/shared/scale_vector.c	renamed
-overlays/group11/09125/ovl_09125_o0_af38.c	overlays/shared/math/square_root.c	descriptive	Defines ego_sqrtf.	high	115	829	overlays/shared/square_root.c	renamed
-overlays/group11/09125/ovl_09125_open_0f48.c	overlays/shared/target/flying_target.c	descriptive	Defines ego_chr_is_flying.	high	116	836	overlays/shared/flying_target.c	renamed
+overlays/group11/09125/ovl_09125_o0_8068.c	overlays/shared/ego/math/vector_sum.c	descriptive	Defines ego_vec3_add.	high	117	837	overlays/shared/add_vectors.c	renamed
+overlays/group11/09125/ovl_09125_o0_91b8.c	overlays/shared/ego/particle/particle_update.c	descriptive	Defines EgoNdPart_visit.	high	115	829	overlays/shared/update_particle.c	renamed
+overlays/group11/09125/ovl_09125_o0_9888.c	overlays/shared/ego/math/scale_vector.c	descriptive	Defines ego_vec3_scale.	high	116	830	overlays/shared/scale_vector.c	renamed
+overlays/group11/09125/ovl_09125_o0_af38.c	overlays/shared/ego/math/square_root.c	descriptive	Defines ego_sqrtf.	high	115	829	overlays/shared/square_root.c	renamed
+overlays/group11/09125/ovl_09125_open_0f48.c	overlays/shared/ego/character/flying_target.c	descriptive	Defines ego_chr_is_flying.	high	116	836	overlays/shared/flying_target.c	renamed
 overlays/group11/09125/ovl_09125_open_1678.c	overlays/shared/ego/effect_tick.c	descriptive	Defines ego_effect_wait_ready, ego_effect_tick.	high	55	394	overlays/shared/ego_runtime.c	renamed
 overlays/group11/09126/externs.h	overlays/group11/09126_fira/scene_globals.h	descriptive	Declares g_caster_id, g_target_ang and g_effect_root.	high	1	7		pilot
 overlays/group11/09126/ovl_09126_1918.c	overlays/group11/09126_fira/airborne_burst.c	descriptive	fira_start schedules fira_single_task when ego_chr_is_flying succeeds.	high	1	7		pilot
@@ -638,11 +638,11 @@ overlays/group11/09141/ovl_09141_1778.c	overlays/group11/09141_waterga_underwate
 overlays/group11/09141/ovl_09141_19e8.c	overlays/families/elemental_spells/tier_three_stream_init.c	descriptive	Defines ego_effect_init_with_stream.	high	3	21	overlays/shared/ego_init_stream.c	renamed
 overlays/group11/09141/ovl_09141_o0_7190.c	overlays/shared/ego/math/follow_character_position_init.c	descriptive	Defines EgoChrPos_init_base.	high	16	112	overlays/shared/ego_follow_init_character_position.c	renamed
 overlays/group11/09141/ovl_09141_o0_7210.c	overlays/shared/ego/math/follow_character_position_update.c	descriptive	Defines EgoChrPos_visit.	high	16	112	overlays/shared/ego_follow_update_character_position.c	renamed
-overlays/group11/09141/ovl_09141_o0_7838.c	overlays/shared/character/character_scale_init.c	descriptive	Defines EgoChrScl_init_base.	high	15	105	overlays/shared/init_character_scale.c	renamed
-overlays/group11/09141/ovl_09141_o0_78e0.c	overlays/shared/character/character_scale_update.c	descriptive	Defines EgoChrScl_visit.	high	15	105	overlays/shared/update_character_scale.c	renamed
-overlays/group11/09141/ovl_09141_o0_8398.c	overlays/shared/character/character_angle_init.c	descriptive	Defines EgoChrAng_init.	high	21	147	overlays/shared/init_character_angle.c	renamed
-overlays/group11/09141/ovl_09141_o0_84e0.c	overlays/shared/math/angle_base_init.c	descriptive	Defines EgoChrAng_init_base.	high	21	147	overlays/shared/init_angle_base.c	renamed
-overlays/group11/09141/ovl_09141_o0_8580.c	overlays/shared/character/character_angle_update.c	descriptive	Defines EgoChrAng_visit.	high	21	147	overlays/shared/update_character_angle.c	renamed
+overlays/group11/09141/ovl_09141_o0_7838.c	overlays/shared/ego/character/character_scale_init.c	descriptive	Defines EgoChrScl_init_base.	high	15	105	overlays/shared/init_character_scale.c	renamed
+overlays/group11/09141/ovl_09141_o0_78e0.c	overlays/shared/ego/character/character_scale_update.c	descriptive	Defines EgoChrScl_visit.	high	15	105	overlays/shared/update_character_scale.c	renamed
+overlays/group11/09141/ovl_09141_o0_8398.c	overlays/shared/ego/character/character_angle_init.c	descriptive	Defines EgoChrAng_init.	high	21	147	overlays/shared/init_character_angle.c	renamed
+overlays/group11/09141/ovl_09141_o0_84e0.c	overlays/shared/ego/character/angle_base_init.c	descriptive	Defines EgoChrAng_init_base.	high	21	147	overlays/shared/init_angle_base.c	renamed
+overlays/group11/09141/ovl_09141_o0_8580.c	overlays/shared/ego/character/character_angle_update.c	descriptive	Defines EgoChrAng_visit.	high	21	147	overlays/shared/update_character_angle.c	renamed
 overlays/group11/09142/externs.h	overlays/families/death_magic/reaper_scene_globals.h	descriptive	Declares g_reaper_pos, g_reaper_org_mtx and g_target_dies_motion_seq.	high	2	14	overlays/shared/reaper_scene_globals.h	renamed
 overlays/group11/09142/line_packet.h	overlays/shared/draw/packet/line_packet.h	descriptive	emitLine alternates two DebugLinePacket buffers and writes GIF line and color fields.	high	6	36	overlays/shared/line_packet.h	renamed
 overlays/group11/09142/ovl_09142_01b01040.c	overlays/group11/09142_death_spell/target_offsets.c	descriptive	Defines death_compute_cardinal_offsets, death_compute_target_front_pos, death_compute_caster_to_target_pos.	high	1	7		renamed
@@ -709,7 +709,7 @@ overlays/group11/09149/ovl_09149_0aa8.c	overlays/group11/09149_flare_underwater/
 overlays/group11/09150/ovl_09150_1e68.c	overlays/group11/09150_ultima/scene_task.c	descriptive	Defines ego_ofs_vec_init, calc_center, hide_bystander and ultima_scene_task.	high	1	7	overlays/group11/09150_ultima/scene.c	renamed
 overlays/group11/09150/ovl_09150_27e0.c	overlays/group11/09150_ultima/effect_init.c	descriptive	Defines ultima_init.	high	1	7	overlays/group11/09150_ultima/init_scene.c	renamed
 overlays/group11/09150/ovl_09150_2920.c	overlays/group11/09150_ultima/origin_restore.c	descriptive	ultima_cleanup restores the origin flag via op_et_notice3_origin_on.	high	1	7	overlays/group11/09150_ultima/cleanup.c	renamed
-overlays/group11/09150/ovl_09150_2d48.c	overlays/shared/color/flash_fade_start.c	descriptive	Defines EgoFlash_start_fade.	high	15	105	overlays/shared/start_flash_fade.c	renamed
+overlays/group11/09150/ovl_09150_2d48.c	overlays/shared/ego/draw/flash_fade_start.c	descriptive	Defines EgoFlash_start_fade.	high	15	105	overlays/shared/start_flash_fade.c	renamed
 overlays/group11/09150/ovl_09150_8478.c	overlays/group11/09150_ultima/offset_vector_init.c	descriptive	Defines EgoOfsVec_init_base.	high	1	7	overlays/group11/09150_ultima/init_offset_vector.c	renamed
 overlays/group11/09150/ovl_09150_8500.c	overlays/group11/09150_ultima/offset_vector_update.c	descriptive	Defines EgoOfsVec_visit.	high	1	7	overlays/group11/09150_ultima/update_offset_vector.c	renamed
 overlays/group11/09152/ovl_09152_0858.c	overlays/group11/09152_cure/scene_init.c	descriptive	Defines cure_scene_init.	high	1	10	overlays/group11/09152_cure/scene.c	pilot
@@ -778,18 +778,18 @@ overlays/group11/09194/ovl_09194_01b06f20.c	overlays/group11/09194_energy_ray/ef
 overlays/group11/09194/ovl_09194_01b077b8.c	overlays/shared/ego/task/step_wait_ready.c	descriptive	Defines ego_effect_wait_ready_and_step.	high	3	24	overlays/shared/ego_step_wait_ready.c	renamed
 overlays/group11/09194/ovl_09194_01b078f8.c	overlays/shared/ego/task/priority_run_tasks.c	descriptive	Defines ego_effect_tick_tasks_first.	high	4	31	overlays/shared/ego_priority_run_tasks.c	renamed
 overlays/group11/09194/ovl_09194_01b07f40.c	overlays/shared/ego/node/wrap_ring_children.c	descriptive	Defines EgoRing_visit_children, EgoRing_append_child, EgoRing_detach and EgoRing_free.	high	3	27	overlays/shared/ego_wrap_ring_children.c	renamed
-overlays/group11/09194/ovl_09194_01b08310.c	overlays/shared/task/timed/ring_spans.c	descriptive	EgoRing_get_spans splits a wrapped trail into contiguous point and count pairs.	high	3	27	overlays/shared/ring_spans.c	renamed
+overlays/group11/09194/ovl_09194_01b08310.c	overlays/shared/ego/node/ring_spans.c	descriptive	EgoRing_get_spans splits a wrapped trail into contiguous point and count pairs.	high	3	27	overlays/shared/ring_spans.c	renamed
 overlays/group11/09194/ovl_09194_01b08390.c	overlays/group11/09194_energy_ray/energy_ray_camera_init.c	descriptive	Defines EgoCamera_init, EgoCamera_free.	high	2	20	overlays/shared/energy_ray_init_camera.c	renamed
 overlays/group11/09194/ovl_09194_01b08540.c	overlays/group11/09194_energy_ray/camera_and_look_angle.c	descriptive	Defines EgoCamera_visit, EgoCamera_push_front, EgoCamera_detach and EgoLookAng_free.	high	2	20	overlays/shared/camera_and_look_angle.c	renamed
-overlays/group11/09194/ovl_09194_01b087d0.c	overlays/shared/math/look_angle_update.c	descriptive	Defines EgoLookAng_visit.	high	4	34	overlays/shared/update_look_angle.c	renamed
+overlays/group11/09194/ovl_09194_01b087d0.c	overlays/shared/ego/math/look_angle_update.c	descriptive	Defines EgoLookAng_visit.	high	4	34	overlays/shared/update_look_angle.c	renamed
 overlays/group11/09194/ovl_09194_01b09360.c	overlays/group11/09194_energy_ray/laser_strip_draw.c	descriptive	Defines stripColor, EgoLzr_draw_strip.	high	2	20	overlays/shared/draw_laser_strip.c	renamed
 overlays/group11/09194/ovl_09194_01b0a078.c	overlays/group11/09194_energy_ray/laser_init.c	descriptive	Defines EgoLzr_init.	high	2	20	overlays/shared/init_laser.c	renamed
 overlays/group11/09194/ovl_09194_01b0ad28.c	overlays/group11/09194_energy_ray/laser_motion_init.c	descriptive	Defines EgoLzrMv_init_with_mdc.	high	2	20	overlays/shared/init_laser_motion.c	renamed
 overlays/group11/09194/ovl_09194_01b0ae80.c	overlays/group11/09194_energy_ray/laser_motion_update.c	descriptive	Defines vu0_invers, vu0_apply, vu0_scale and EgoLzrMv_visit.	high	2	20	overlays/shared/update_laser_motion.c	renamed
 overlays/group11/09194/ovl_09194_01b0b390.c	overlays/group11/09194_energy_ray/node_links.c	descriptive	Defines EgoNode_push_front, EgoNode_detach.	high	2	20	overlays/shared/node_links.c	renamed
 overlays/group11/09194/ovl_09194_01b0b430.c	overlays/shared/ego/node/wrap_reserve_ring.c	descriptive	Defines EgoRing_reserve_full_wrap.	high	3	27	overlays/shared/ego_wrap_reserve_ring.c	renamed
-overlays/group11/09194/ovl_09194_01b11b58.c	overlays/shared/character/character_matrix_init.c	descriptive	Defines EgoChrMat_init_base.	high	3	27	overlays/shared/init_character_matrix.c	renamed
-overlays/group11/09194/ovl_09194_01b11c40.c	overlays/shared/character/character_matrix_update.c	descriptive	Defines EgoChrMat_visit.	high	3	27	overlays/shared/update_character_matrix.c	renamed
+overlays/group11/09194/ovl_09194_01b11b58.c	overlays/shared/ego/character/character_matrix_init.c	descriptive	Defines EgoChrMat_init_base.	high	3	27	overlays/shared/init_character_matrix.c	renamed
+overlays/group11/09194/ovl_09194_01b11c40.c	overlays/shared/ego/character/character_matrix_update.c	descriptive	Defines EgoChrMat_visit.	high	3	27	overlays/shared/update_character_matrix.c	renamed
 overlays/group11/09194/ovl_09194_draw_model_emitter.c	overlays/group11/09194_energy_ray/model_emitter_draw.c	descriptive	model_emitter_draw visits the attachment and EgoLzrMv trail and queries ring spans.	high	2	20	overlays/shared/draw_model_emitter.c	renamed
 overlays/group11/09194/ovl_09194_gap_trail.c	overlays/group11/09194_energy_ray/gap_trail_draw.c	descriptive	EgoLzr_draw_gap_trail reads EgoRing_get_spans and g_lzr_trail_model.	high	1	10	overlays/group11/09194_energy_ray/draw_gap_trail.c	renamed
 overlays/group11/09194/ovl_09194_graded_strip.c	overlays/group11/09194_energy_ray/graded_strip_draw.c	descriptive	EgoLzr_draw_graded_strip reads EgoRing_get_spans and g_lzr_trail_model.	high	1	10	overlays/group11/09194_energy_ray/draw_graded_strip.c	renamed
@@ -822,7 +822,7 @@ overlays/group11/09197/ovl_09197_01b0c680.c	overlays/group11/09197_pain/ambient_
 overlays/group11/09197/ovl_09197_9308.c	overlays/group11/09197_pain/scene_task.c	descriptive	Defines call_optpos_init, call_bgamb_init, call_bgamb_fade and pain_scene_task.	high	1	7	overlays/group11/09197_pain/scene.c	renamed
 overlays/group11/09197/ovl_09197_9cd8.c	overlays/group11/09197_pain/effect_init.c	descriptive	Defines pain_init.	high	1	7	overlays/group11/09197_pain/init_scene.c	renamed
 overlays/group11/09197/ovl_09197_9e20.c	overlays/shared/ego/task/hooked_wait_ready.c	descriptive	Defines ego_effect_wait_ready_hooked.	high	3	21	overlays/shared/ego_hooked_wait_ready.c	renamed
-overlays/group11/09197/ovl_09197_a000.c	overlays/shared/math/look_angle_init.c	descriptive	Defines EgoLookAng_init.	high	2	14	overlays/shared/init_look_angle.c	renamed
+overlays/group11/09197/ovl_09197_a000.c	overlays/shared/ego/math/look_angle_init.c	descriptive	Defines EgoLookAng_init.	high	2	14	overlays/shared/init_look_angle.c	renamed
 overlays/group11/09197/ovl_09197_a4f8.c	overlays/group11/09197_pain/ring_reservation.c	descriptive	Defines EgoRing_init, EgoRing_reserve.	high	1	7		renamed
 overlays/group11/09197/ovl_09197_a870.c	overlays/group11/09197_pain/anchor_emitter_init.c	descriptive	Defines EgoAncBld_init_anchor.	high	1	7	overlays/group11/09197_pain/init_anchor_emitter.c	renamed
 overlays/group11/09197/ovl_09197_a928.c	overlays/group11/09197_pain/emitter_slots.c	descriptive	Defines EgoAncBld_reserve, EgoAncBld_pop.	high	1	7		renamed
@@ -845,7 +845,7 @@ overlays/group11/09199/ovl_09199_01b0d7f0.c	overlays/group11/09199_thors_hammer/
 overlays/group11/09199/ovl_09199_01b0d980.c	overlays/group11/09199_thors_hammer/ixion_hammer_cleanup.c	descriptive	Defines ixion_thors_hammer_cleanup.	high	2	14	overlays/shared/ixion_hammer_cleanup.c	renamed
 overlays/group11/09199/ovl_09199_01b0db18.c	overlays/shared/ego/scene_tick.c	descriptive	Defines ego_effect_tick.	high	4	28	overlays/shared/update_scene.c	renamed
 overlays/group11/09199/ovl_09199_01b0dc20.c	overlays/group11/09199_thors_hammer/arc_line_init.c	descriptive	Defines EgoThLine_init.	high	3	21	overlays/shared/init_arc_line.c	renamed
-overlays/group11/09199/ovl_09199_01b0dca8.c	overlays/shared/particle/path/arc_line_update.c	descriptive	EgoThLine_visit advances the line with UpdateParticleTracker.	high	6	42	overlays/shared/update_arc_line.c	renamed
+overlays/group11/09199/ovl_09199_01b0dca8.c	overlays/shared/ego/particle/arc_line_update.c	descriptive	EgoThLine_visit advances the line with UpdateParticleTracker.	high	6	42	overlays/shared/update_arc_line.c	renamed
 overlays/group11/09199/ovl_09199_01b0de30.c	overlays/group11/09199_thors_hammer/group_position_init.c	descriptive	Defines EgoGrpPos_init.	high	4	28	overlays/shared/init_group_position.c	renamed
 overlays/group11/09199/ovl_09199_01b0dea8.c	overlays/group11/09199_thors_hammer/group_position_update.c	descriptive	Defines update_group_position, EgoGrpPos_visit.	high	4	28	overlays/shared/update_group_position.c	renamed
 overlays/group11/09199/ovl_09199_01b0e040.c	overlays/group11/09199_thors_hammer/ixion_hammer_target_center.c	descriptive	Defines EgoTgts_get_center.	high	2	14	overlays/shared/ixion_hammer_target_center.c	renamed
@@ -854,7 +854,7 @@ overlays/group11/09199/ovl_09199_01b0e600.c	overlays/group11/09199_thors_hammer/
 overlays/group11/09199/ovl_09199_01b0e6b8.c	overlays/group11/09199_thors_hammer/ixion_hammer_fall_update.c	descriptive	Defines EgoTgts_visit_fall, EgoTgts_push_front.	high	2	14	overlays/shared/ixion_hammer_update_fall.c	renamed
 overlays/group11/09199/ovl_09199_01b0e9a0.c	overlays/group11/09199_thors_hammer/ixion_hammer_detach_targets.c	descriptive	Defines EgoTgts_detach_children.	high	2	14	overlays/shared/ixion_hammer_detach_targets.c	renamed
 overlays/group11/09199/ovl_09199_01b0ecc8.c	overlays/shared/ego/camera/camera_roll.c	descriptive	Defines EgoCam_set_roll_rad.	high	5	35	overlays/shared/ego_camera_roll.c	renamed
-overlays/group11/09199/ovl_09199_01b0f768.c	overlays/shared/particle/path/arc_position_sample.c	descriptive	Defines EgoThCst_sample_pos.	high	4	28	overlays/shared/sample_arc_position.c	renamed
+overlays/group11/09199/ovl_09199_01b0f768.c	overlays/shared/ego/particle/arc_position_sample.c	descriptive	Defines EgoThCst_sample_pos.	high	4	28	overlays/shared/sample_arc_position.c	renamed
 overlays/group11/09199/ovl_09199_01b0f8c0.c	overlays/group11/09199_thors_hammer/arc_emitter_update.c	descriptive	Defines normalize_vec, ego_th_cst_add_bp, EgoThCst_visit.	high	4	28	overlays/shared/update_arc_emitter.c	renamed
 overlays/group11/09199/ovl_09199_01b10518.c	overlays/group11/09199_thors_hammer/flash_clamp.c	descriptive	Defines EgoFlash_visit_clamp.	high	4	28	overlays/shared/flash_clamp.c	renamed
 overlays/group11/09199/ovl_09199_b098.c	overlays/group11/09199_thors_hammer/camera_task.c	descriptive	Defines call_chr_play_motion, call_target_group_init, hide_bystander and ixion_thors_hammer_camera_task.	high	1	7		renamed
@@ -999,9 +999,9 @@ overlays/group11/09215/ovl_09215_sequence.c	overlays/group11/09215_burst_breath/
 overlays/group11/09215/sequence.h	overlays/group11/09215_burst_breath/target_sequence.h	descriptive	Sequence stores a P8Motion plus the current index, delay, phase and completion flag.	high	1	7		renamed
 overlays/group11/09216/ovl_09216_0970.c	overlays/group11/09216_stream_breath/scene.c	descriptive	Defines copy_vec, stream_breath_scene_init, stream_breath_main_task and stream_breath_attach_mouth_cb.	high	1	7		renamed
 overlays/group11/09217/ovl_09217_9828.c	overlays/group11/09217_breath_emitter/scene_task.c	descriptive	Defines ego_tgts_init, breath_origin_pos_init, ego_chr_pos2_init and ego_breath_scene_task.	high	1	7	overlays/group11/09217_breath_emitter/scene.c	renamed
-overlays/group11/09217/ovl_09217_a318.c	overlays/shared/particle/beam/breath_target_init.c	descriptive	Defines EgoThTgt_init_with_aux.	high	2	14	overlays/shared/init_breath_target.c	renamed
-overlays/group11/09217/ovl_09217_a3a8.c	overlays/shared/particle/beam/breath_target_update.c	descriptive	Defines EgoThTgt_visit_with_aux.	high	2	14	overlays/shared/update_breath_target.c	renamed
-overlays/group11/09217/ovl_09217_a598.c	overlays/shared/particle/beam/breath_emitter_init.c	descriptive	Defines EgoThCst_init.	high	2	14	overlays/shared/init_breath_emitter.c	renamed
+overlays/group11/09217/ovl_09217_a318.c	overlays/shared/ego/particle/breath_target_init.c	descriptive	Defines EgoThTgt_init_with_aux.	high	2	14	overlays/shared/init_breath_target.c	renamed
+overlays/group11/09217/ovl_09217_a3a8.c	overlays/shared/ego/particle/breath_target_update.c	descriptive	Defines EgoThTgt_visit_with_aux.	high	2	14	overlays/shared/update_breath_target.c	renamed
+overlays/group11/09217/ovl_09217_a598.c	overlays/shared/ego/particle/breath_emitter_init.c	descriptive	Defines EgoThCst_init.	high	2	14	overlays/shared/init_breath_emitter.c	renamed
 overlays/group11/09217/ovl_09217_a660.c	overlays/group11/09217_breath_emitter/breath_emitter_update.c	descriptive	Defines EgoThCst_visit.	high	1	7	overlays/group11/09217_breath_emitter/update_breath_emitter.c	renamed
 overlays/group11/09218/ovl_09218_0970.c	overlays/group11/09218_shade_breath/scene.c	descriptive	Defines copy_vec, shade_breath_scene_init, shade_breath_main_task and shade_breath_attach_ground_cb.	high	1	7		renamed
 overlays/group11/09220/ovl_09220_0af8.c	overlays/group11/09220_gaze/scene_init.c	descriptive	Defines gaze_scene_init.	high	1	7	overlays/group11/09220_gaze/scene.c	renamed
@@ -1078,7 +1078,7 @@ overlays/group11/09230/ovl_09230_01b042b8.c	overlays/group11/09230_blast_punch/o
 overlays/group11/09230/ovl_09230_27d8.c	overlays/group11/09230_blast_punch/scene_task.c	descriptive	Defines ego_fix_mat_init, ego_fix_mat_copy_from, ego_go_tgt_init and blast_punch_scene_task.	high	1	7	overlays/group11/09230_blast_punch/scene.c	renamed
 overlays/group11/09230/ovl_09230_3610.c	overlays/group11/09230_blast_punch/spin_update.c	descriptive	Defines EgoSpinVec_visit.	high	1	7	overlays/group11/09230_blast_punch/update_spin.c	renamed
 overlays/group11/09230/ovl_09230_37a0.c	overlays/group11/09230_blast_punch/fixed_matrix_rotations.c	family	EgoFixMat points to this pair of ego_mtx_rot_xyz and ego_mtx_rot_zyx routines.	high	1	7		renamed
-overlays/group11/09230/ovl_09230_3ae0.c	overlays/shared/math/fixed_matrix_init.c	descriptive	Defines EgoFixMat_init.	high	2	14	overlays/shared/init_fixed_matrix.c	renamed
+overlays/group11/09230/ovl_09230_3ae0.c	overlays/shared/ego/math/fixed_matrix_init.c	descriptive	Defines EgoFixMat_init.	high	2	14	overlays/shared/init_fixed_matrix.c	renamed
 overlays/group11/09230/ovl_09230_3e08.c	overlays/group11/09230_blast_punch/override_matrix_rotations.c	family	EgoOvrMat points to this pair of ego_mtx_rot_xyz and ego_mtx_rot_zyx routines.	high	1	7		renamed
 overlays/group11/09230/ovl_09230_4148.c	overlays/group11/09230_blast_punch/override_fade_start.c	descriptive	Defines EgoOvrMat_start_lerp.	high	1	7	overlays/group11/09230_blast_punch/start_override_fade.c	renamed
 overlays/group11/09230/ovl_09230_4178.c	overlays/group11/09230_blast_punch/override_matrix_init.c	descriptive	Defines scale_vec_1e6, EgoOvrMat_init.	high	1	7	overlays/group11/09230_blast_punch/init_override_matrix.c	renamed
@@ -1142,8 +1142,8 @@ overlays/group11/09244/ovl_09244_0820.c	overlays/group11/09244_blades/scene_init
 overlays/group11/09244/ovl_09244_0af8.c	overlays/group11/09244_blades/scene_task.c	descriptive	Defines blades_main_task.	high	1	7	overlays/group11/09244_blades/scene.c	renamed
 overlays/group11/09245/externs.h	overlays/group11/09245_heave/scene_globals.h	descriptive	Declares g_caster_id, g_root_pos and g_ego_unit_scale.	high	1	7		renamed
 overlays/group11/09245/ovl_09245_01b03308.c	overlays/group11/09245_heave/launch_start.c	descriptive	Defines ego_chr_play_motion_loop, ego_chr_draw_init, heave_launch_start.	high	1	7	overlays/group11/09245_heave/start_launch.c	renamed
-overlays/group11/09245/ovl_09245_01b044d0.c	overlays/shared/camera/shake_init.c	descriptive	Defines EgoShake_start, EgoShake_init.	high	4	28	overlays/shared/init_shake.c	renamed
-overlays/group11/09245/ovl_09245_01b045b8.c	overlays/shared/camera/shake_update.c	descriptive	Defines EgoShake_visit.	high	3	21	overlays/shared/update_shake.c	renamed
+overlays/group11/09245/ovl_09245_01b044d0.c	overlays/shared/ego/camera/shake_init.c	descriptive	Defines EgoShake_start, EgoShake_init.	high	4	28	overlays/shared/init_shake.c	renamed
+overlays/group11/09245/ovl_09245_01b045b8.c	overlays/shared/ego/camera/shake_update.c	descriptive	Defines EgoShake_visit.	high	3	21	overlays/shared/update_shake.c	renamed
 overlays/group11/09245/ovl_09245_2c08.c	overlays/group11/09245_heave/delay_task.c	descriptive	Defines heave_delay_task.	high	1	7		renamed
 overlays/group11/09245/ovl_09245_2c90.c	overlays/group11/09245_heave/build_ground.c	descriptive	Defines heave_build_ground_omd.	high	1	7		renamed
 overlays/group11/09245/ovl_09245_2e70.c	overlays/group11/09245_heave/launch_task.c	descriptive	Defines ego_chr_draw_mark_done, heave_launch_task.	high	1	7		renamed
@@ -1194,7 +1194,7 @@ overlays/group11/09250/ovl_09250_open_1868.c	overlays/group11/09250_shield_break
 overlays/group11/09251/electrocute.h	overlays/group11/09251_electrocute/scene.h	descriptive	ElectrocuteTask combines an EgoTask with sequence state and timer.	medium	1	7		renamed
 overlays/group11/09251/ovl_09251_2a78.c	overlays/group11/09251_electrocute/scene_task.c	descriptive	Defines ego_tgts_init, ego_chr_pos2_init, ego_fix_mat_init and electrocute_scene_task.	high	1	7	overlays/group11/09251_electrocute/scene.c	renamed
 overlays/group11/09251/ovl_09251_3868.c	overlays/group11/09251_electrocute/fixed_matrix_rotations.c	family	EgoFixMat points to this pair of ego_mtx_rot_xyz and ego_mtx_rot_zyx routines.	high	1	7		renamed
-overlays/group11/09251/ovl_09251_3da8.c	overlays/shared/math/seed_cannon_multiply_matrix.c	descriptive	Defines ego_mtx_mul.	high	2	12	overlays/shared/seed_cannon_multiply_matrix.c	renamed
+overlays/group11/09251/ovl_09251_3da8.c	overlays/shared/ego/math/seed_matrix_multiply.c	descriptive	Defines ego_mtx_mul.	high	2	12	overlays/shared/seed_cannon_multiply_matrix.c	renamed
 overlays/group11/09251/ovl_09251_d328.c	overlays/group11/09251_electrocute/integer_rotation.c	descriptive	Defines ego_ivec_visit, ego_mtx_rot_xyz.	high	1	7		renamed
 overlays/group11/09261/ovl_09261_0880.c	overlays/shared/battle/item/ether_scene.c	descriptive	Defines item_distiller_scene_init.	high	2	16	overlays/shared/ether_scene.c	renamed
 overlays/group11/09265/ovl_09265_09c0.c	overlays/group11/09265_elixir/scene_init.c	descriptive	Defines elixir_scene_init.	high	1	7	overlays/group11/09265_elixir/scene.c	renamed
@@ -1268,7 +1268,7 @@ overlays/group11/09306/ovl_09306_1f48.c	overlays/group11/09306_geosgaeno_swallow
 overlays/group11/09306/ovl_09306_2470.c	overlays/group11/09306_geosgaeno_swallow/pull_start.c	descriptive	Defines ego_swallow_pull_start.	high	1	7	overlays/group11/09306_swallow/pull_start.c	renamed
 overlays/group11/09306/ovl_09306_2500.c	overlays/group11/09306_geosgaeno_swallow/scene_task.c	descriptive	Defines ego_swallow_scene_task.	high	1	7	overlays/group11/09306_swallow/scene.c	renamed
 overlays/group11/09306/ovl_09306_2d68.c	overlays/group11/09306_geosgaeno_swallow/move_vector_bind.c	descriptive	Defines EgoMoveVec_rebind, EgoMoveVec_init.	high	2	14	overlays/shared/move_vector_bind.c	renamed
-overlays/group11/09306/ovl_09306_2e20.c	overlays/shared/math/move_vector_update.c	descriptive	Defines EgoMoveVec_visit.	high	3	21	overlays/shared/move_vector_update.c	renamed
+overlays/group11/09306/ovl_09306_2e20.c	overlays/shared/ego/math/move_vector_update.c	descriptive	Defines EgoMoveVec_visit.	high	3	21	overlays/shared/move_vector_update.c	renamed
 overlays/group11/09306/ovl_09306_3010.c	overlays/group11/09306_geosgaeno_swallow/spin_init.c	descriptive	Defines EgoSpinAng_init.	high	2	14	overlays/shared/spin_init.c	renamed
 overlays/group11/09306/ovl_09306_3088.c	overlays/group11/09306_geosgaeno_swallow/spin_update.c	descriptive	Defines EgoSpinAng_visit.	high	2	14	overlays/shared/spin_update.c	renamed
 overlays/group11/09306/ovl_09306_3348.c	overlays/group11/09306_geosgaeno_swallow/target_restore.c	descriptive	Defines EgoTgts_cleanup_simple.	high	1	7	overlays/group11/09306_swallow/target_restore.c	renamed
@@ -1318,8 +1318,8 @@ overlays/group11/09316/ovl_09316_2438.c	overlays/group11/09316_leaping_swing/del
 overlays/group11/09316/ovl_09316_24c0.c	overlays/shared/draw/mesh/ground_mesh.c	descriptive	Defines ego_build_ground_omd_256.	high	2	14	overlays/shared/ground_mesh.c	renamed
 overlays/group11/09316/ovl_09316_26a0.c	overlays/group11/09316_leaping_swing/scene_task.c	descriptive	Defines leaping_swing_scene_task.	high	1	7	overlays/group11/09316_leaping_swing/scene.c	renamed
 overlays/group11/09316/ovl_09316_2da0.c	overlays/group11/09316_leaping_swing/effect_init.c	descriptive	Defines leaping_swing_init.	high	1	7	overlays/group11/09316_leaping_swing/scene_init.c	renamed
-overlays/group11/09316/ovl_09316_3200.c	overlays/shared/battle/battle_party.c	descriptive	Defines EgoChrs_init, EgoChrs_cleanup.	high	4	28	overlays/shared/battle_party.c	renamed
-overlays/group11/09316/ovl_09316_34b0.c	overlays/shared/character/character_draw.c	descriptive	Defines EgoChrDraw_mark_done, EgoChrDraw_init.	high	4	28	overlays/shared/character_draw.c	renamed
+overlays/group11/09316/ovl_09316_3200.c	overlays/shared/ego/character/battle_party.c	descriptive	Defines EgoChrs_init, EgoChrs_cleanup.	high	4	28	overlays/shared/battle_party.c	renamed
+overlays/group11/09316/ovl_09316_34b0.c	overlays/shared/ego/character/character_draw.c	descriptive	Defines EgoChrDraw_mark_done, EgoChrDraw_init.	high	4	28	overlays/shared/character_draw.c	renamed
 overlays/group11/09316/scene.h	overlays/shared/battle/attack/leaping_swing_scene.h	descriptive	Declares LeapingSwingDelayWork, LeapingSwingScene.	high	4	28	overlays/shared/leaping_swing_scene.h	renamed
 overlays/group11/09317/externs.h	overlays/group11/09317_double_reaper/scene_task.h	descriptive	Declares SceneTask09317, g_task_tag.	high	1	7	overlays/group11/09317_double_reaper/scene_state.h	renamed
 overlays/group11/09317/ovl_09317_2ee8.c	overlays/group11/09317_double_reaper/delay.c	descriptive	Defines double_reaper_delay_unlink_task.	high	1	7		renamed
@@ -1382,19 +1382,19 @@ overlays/group11/09337/ovl_09337.c	overlays/group11/09337_smoke_plume/scene.c	de
 overlays/group11/09339/ego_optpos.h	overlays/shared/ego/position_node.h	descriptive	Declares Chr, EgoOptpos.	high	6	42	overlays/shared/position_node.h	renamed
 overlays/group11/09339/ovl_09339_1498.c	overlays/group11/09339_venom/scene_task.c	descriptive	Defines contamination_scene_task.	high	1	7	overlays/group11/09339_venom/scene.c	renamed
 overlays/group11/09339/ovl_09339_33c8.c	overlays/shared/ego/math/option_position_init.c	descriptive	Defines EgoOptpos_init.	high	6	42	overlays/shared/ego_option_position_init.c	renamed
-overlays/group11/09339/ovl_09339_36b8.c	overlays/shared/motion/position_update.c	descriptive	Defines EgoOptpos_visit.	high	6	42	overlays/shared/position_update.c	renamed
+overlays/group11/09339/ovl_09339_36b8.c	overlays/shared/ego/character/position_update.c	descriptive	Defines EgoOptpos_visit.	high	6	42	overlays/shared/position_update.c	renamed
 overlays/group11/09341/ego_chr_mat2.h	overlays/group11/09341/character_matrix.h	descriptive	Declares EgoChrMat2, EgoChrMat2Init.	high	1	7		renamed
-overlays/group11/09341/ego_chr_ovr.h	overlays/shared/draw/overlay/smoke_character_overlay.h	descriptive	Declares EgoChrOvr, EgoChrOvrInit.	high	2	14	overlays/shared/smoke_character_overlay.h	renamed
+overlays/group11/09341/ego_chr_ovr.h	overlays/shared/ego/draw/smoke_character_overlay.h	descriptive	Declares EgoChrOvr, EgoChrOvrInit.	high	2	14	overlays/shared/smoke_character_overlay.h	renamed
 overlays/group11/09341/externs.h	overlays/group11/09341/scene_roots.h	descriptive	Declares g_scene_root, g_effect_root and the particle heap manager.	medium	0	0	overlays/group11/09341/scene_state.h	renamed
 overlays/group11/09341/ovl_09341_1b78.c	overlays/group11/09341/scene_task.c	descriptive	Defines ego_chr_ovr_death_scene_task.	high	1	7	overlays/group11/09341/scene.c	renamed
 overlays/group11/09341/ovl_09341_2270.c	overlays/group11/09341/effect_init.c	descriptive	Defines ego_chr_ovr_death_init.	high	1	7	overlays/group11/09341/scene_init.c	renamed
 overlays/group11/09341/ovl_09341_2580.c	overlays/group11/09341/matrix_init.c	descriptive	Defines EgoChrMat2_init.	high	1	7		renamed
 overlays/group11/09341/ovl_09341_2610.c	overlays/group11/09341/matrix_update.c	descriptive	Defines EgoChrMat2_visit.	high	1	7		renamed
-overlays/group11/09341/ovl_09341_2878.c	overlays/shared/color/fade_range.c	descriptive	Defines EgoChrOvr_set_fade_range.	high	2	14	overlays/shared/fade_range.c	renamed
+overlays/group11/09341/ovl_09341_2878.c	overlays/shared/ego/draw/fade_range.c	descriptive	Defines EgoChrOvr_set_fade_range.	high	2	14	overlays/shared/fade_range.c	renamed
 overlays/group11/09341/ovl_09341_28b0.c	overlays/group11/09341/overlay_mesh.c	descriptive	Defines EgoChrOvr_build_mdc, EgoChrOvr_set_tex_mode.	high	1	7		renamed
-overlays/group11/09341/ovl_09341_29b8.c	overlays/shared/draw/overlay/smoke_overlay_blend.c	descriptive	Defines EgoChrOvr_set_blend_params, EgoChrOvr_start_alpha_fade.	high	2	14	overlays/shared/smoke_overlay_blend.c	renamed
+overlays/group11/09341/ovl_09341_29b8.c	overlays/shared/ego/draw/smoke_overlay_blend.c	descriptive	Defines EgoChrOvr_set_blend_params, EgoChrOvr_start_alpha_fade.	high	2	14	overlays/shared/smoke_overlay_blend.c	renamed
 overlays/group11/09341/ovl_09341_2a40.c	overlays/group11/09341/overlay_init.c	descriptive	Defines EgoChrOvr_init.	high	1	7		renamed
-overlays/group11/09341/ovl_09341_2ae0.c	overlays/shared/draw/overlay/overlay_cleanup.c	descriptive	Defines EgoChrOvr_cleanup.	high	2	14	overlays/shared/overlay_cleanup.c	renamed
+overlays/group11/09341/ovl_09341_2ae0.c	overlays/shared/ego/draw/overlay_cleanup.c	descriptive	Defines EgoChrOvr_cleanup.	high	2	14	overlays/shared/overlay_cleanup.c	renamed
 overlays/group11/09341/ovl_09341_2b28.c	overlays/group11/09341/overlay_draw.c	descriptive	Defines EgoChrOvr_visit.	high	1	7		renamed
 overlays/group11/09342/ovl_09342_0990.c	overlays/group11/09342_earthquake_cracks/scene_init.c	descriptive	Defines earthquake_crack_scene_init, earthquake_crack_build_omd.	high	1	7		renamed
 overlays/group11/09342/ovl_09342_0ed0.c	overlays/group11/09342_earthquake_cracks/scene.c	descriptive	Defines earthquake_crack_main_task, earthquake_crack_target_launch_task.	high	1	7		renamed
@@ -1511,15 +1511,15 @@ overlays/group11/09382/ovl_09382_4530.c	overlays/shared/battle/effect_pool_init.
 overlays/group11/09382/ovl_09382_4580.c	overlays/shared/task/pool_alloc.c	descriptive	Defines particle_obj_pool_alloc.	high	14	104	overlays/shared/pool_alloc.c	renamed
 overlays/group11/09383/ovl_09383.c	overlays/group11/09383_silence/silence_scene.c	descriptive	Runs rcef_par_target_opt3_mode40_scale01 in the target sequence.	high	2	14	overlays/shared/silence_scene.c	renamed
 overlays/group11/09385/ovl_09385.c	overlays/group11/09385_seymour_monster_particles/event_particles.c	descriptive	Atel flags switch particle attachments between two characters.	high	1	7	overlays/group11/09385/event_particles.c	renamed
-overlays/group11/09386/ego_bone_pos.h	overlays/shared/character/bone_position.h	descriptive	Declares Chr, EgoBonePosNode.	high	10	70	overlays/shared/bone_position.h	renamed
+overlays/group11/09386/ego_bone_pos.h	overlays/shared/ego/character/bone_position.h	descriptive	Declares Chr, EgoBonePosNode.	high	10	70	overlays/shared/bone_position.h	renamed
 overlays/group11/09386/externs.h	overlays/shared/ego/packet_globals.h	descriptive	Declares g_effect_id, g_packet_buf_start.	high	59	422	overlays/shared/ego_effect_runtime.h	renamed
 overlays/group11/09386/ovl_09386_35d8.c	overlays/group11/09386_elemental_shift/scene_task.c	descriptive	Defines elemental_shift_scene_task.	high	1	7	overlays/group11/09386_elemental_shift/scene.c	renamed
-overlays/group11/09386/ovl_09386_3b00.c	overlays/shared/battle/heap_init.c	descriptive	Defines ego_effect_init_512k.	high	3	21	overlays/shared/heap_init.c	renamed
+overlays/group11/09386/ovl_09386_3b00.c	overlays/shared/ego/heap_init.c	descriptive	Defines ego_effect_init_512k.	high	3	21	overlays/shared/heap_init.c	renamed
 overlays/group11/09386/ovl_09386_3c28.c	overlays/shared/ego/task/wait_ready.c	descriptive	Defines ego_effect_wait_ready.	high	59	422	overlays/shared/ego_wait_ready.c	renamed
 overlays/group11/09386/ovl_09386_3d08.c	overlays/group11/09386_elemental_shift/scene_update.c	descriptive	elemental_shift_update runs the task queue and visits both roots until the effect can terminate.	high	1	7	overlays/group11/09386_elemental_shift/update.c	renamed
 overlays/group11/09386/ovl_09386_3fb0.c	overlays/group11/09386_elemental_shift/node_attach.c	descriptive	Defines EgoNode_prepend_child.	high	1	7		renamed
-overlays/group11/09386/ovl_09386_83e8.c	overlays/shared/character/bone_init.c	descriptive	Defines EgoBonePos_init.	high	10	70	overlays/shared/bone_init.c	renamed
-overlays/group11/09386/ovl_09386_84c8.c	overlays/shared/character/bone_visit.c	descriptive	Defines EgoBonePos_visit.	high	10	70	overlays/shared/bone_visit.c	renamed
+overlays/group11/09386/ovl_09386_83e8.c	overlays/shared/ego/character/bone_init.c	descriptive	Defines EgoBonePos_init.	high	10	70	overlays/shared/bone_init.c	renamed
+overlays/group11/09386/ovl_09386_84c8.c	overlays/shared/ego/character/bone_visit.c	descriptive	Defines EgoBonePos_visit.	high	10	70	overlays/shared/bone_visit.c	renamed
 overlays/group11/09387/ovl_09387_20b8.c	overlays/group11/09387_vanish_death/scene_task.c	descriptive	Defines ego_vanish_death_scene_task.	high	1	7	overlays/group11/09387_vanish_death/scene.c	renamed
 overlays/group11/09387/ovl_09387_28d8.c	overlays/group11/09387_vanish_death/effect_init.c	descriptive	Defines ego_vanish_death_init.	high	1	7	overlays/group11/09387_vanish_death/init.c	renamed
 overlays/group11/09391/externs.h	overlays/families/fury/fury_packet_globals.h	descriptive	Declares g_effect_id, g_ppp_packet_buf.	high	2	14	overlays/shared/drain_fury_effect_runtime.h	renamed
@@ -1963,10 +1963,10 @@ overlays/group11/09443/ovl_09443_open_2d98.c	overlays/group11/09443_panacea/scen
 overlays/group11/09444/ovl_09444_open_2c78.c	overlays/group11/09444_hot_spurs/scene_task.c	descriptive	Defines hot_spurs_scene_task.	high	1	7	overlays/group11/09444_hot_spurs/scene.c	renamed
 overlays/group11/09445/ovl_09445_open_2c78.c	overlays/shared/battle/item/eccentrick_scene_task.c	descriptive	Defines eccentrick_scene_task.	high	2	14	overlays/shared/mix_scene.c	renamed
 overlays/group11/09446/ovl_09446_open_2d18.c	overlays/group11/09446_nul_all/scene_task.c	descriptive	Defines nul_all_scene_task.	high	1	7	overlays/group11/09446_nul_all/scene.c	renamed
-overlays/group11/09448/ovl_09448_o0_7ac0.c	overlays/shared/ego/background_fade.c	descriptive	Defines EgoBgVal_start_fade.	high	73	517	overlays/shared/ego_background_fade.c	renamed
-overlays/group11/09448/ovl_09448_o0_7c08.c	overlays/shared/draw/screen/background_init.c	descriptive	Defines EgoBgVal_init_base.	high	73	517	overlays/shared/background_init.c	renamed
-overlays/group11/09448/ovl_09448_o0_7d40.c	overlays/shared/draw/screen/background_restore.c	descriptive	Defines EgoBgVal_restore.	high	73	517	overlays/shared/background_restore.c	renamed
-overlays/group11/09448/ovl_09448_o0_7df0.c	overlays/shared/draw/screen/background_visit.c	descriptive	Defines EgoBgVal_visit.	high	73	517	overlays/shared/background_visit.c	renamed
+overlays/group11/09448/ovl_09448_o0_7ac0.c	overlays/shared/ego/draw/background_fade.c	descriptive	Defines EgoBgVal_start_fade.	high	73	517	overlays/shared/ego_background_fade.c	renamed
+overlays/group11/09448/ovl_09448_o0_7c08.c	overlays/shared/ego/draw/background_init.c	descriptive	Defines EgoBgVal_init_base.	high	73	517	overlays/shared/background_init.c	renamed
+overlays/group11/09448/ovl_09448_o0_7d40.c	overlays/shared/ego/draw/background_restore.c	descriptive	Defines EgoBgVal_restore.	high	73	517	overlays/shared/background_restore.c	renamed
+overlays/group11/09448/ovl_09448_o0_7df0.c	overlays/shared/ego/draw/background_visit.c	descriptive	Defines EgoBgVal_visit.	high	73	517	overlays/shared/background_visit.c	renamed
 overlays/group11/09448/ovl_09448_open_2ed8.c	overlays/shared/ego/group_burst.c	descriptive	Defines ego_group_staggered_burst_task.	high	3	21	overlays/shared/ego_group_burst.c	renamed
 overlays/group11/09455/ovl_09455_4050.c	overlays/group11/09455_fira_fury/scene_task.c	descriptive	Instantiates fira_fury_scene_task from the multi hit director.	high	1	7	overlays/group11/09455_fira_fury/scene.c	renamed
 overlays/group11/09456/fury_scene.h	overlays/group11/09456_thundara_fury/hit_sequence.h	descriptive	FuryScene holds eight target chances, remaining counts and six FuryHit slots.	medium	0	0	overlays/group11/09456_thundara_fury/scene.h	renamed
@@ -2652,8 +2652,8 @@ overlays/group11/09577/ovl_09577_12320.c	overlays/shared/ego/math/relative_posit
 overlays/group11/09577/ovl_09577_72d0.c	overlays/group11/09577_enemy_anima_summon/camera_start.c	descriptive	Defines dark_anima_summon_camera_start.	high	1	7	overlays/group11/09577_anima_summon/camera_start.c	renamed
 overlays/group11/09577/ovl_09577_9ac0.c	overlays/shared/draw/blur/blur_clear.c	descriptive	Defines EgdBlur_init_zero_flag.	high	2	14	overlays/shared/blur_clear.c	renamed
 overlays/group11/09577/ovl_09577_9f90.c	overlays/shared/ego/blur_init.c	descriptive	Defines EgdBlur2_init.	high	5	35	overlays/shared/ego_blur_init.c	renamed
-overlays/group11/09577/ovl_09577_abc8.c	overlays/shared/math/vector_stack_init.c	descriptive	Defines EgoVecStk_init.	high	2	14	overlays/shared/vector_stack_init.c	renamed
-overlays/group11/09577/ovl_09577_ad98.c	overlays/shared/math/vector_stack.c	descriptive	Defines EgoVecStk_consume, EgoVecStk_free.	high	2	14	overlays/shared/vector_stack.c	renamed
+overlays/group11/09577/ovl_09577_abc8.c	overlays/shared/ego/math/vector_stack_init.c	descriptive	Defines EgoVecStk_init.	high	2	14	overlays/shared/vector_stack_init.c	renamed
+overlays/group11/09577/ovl_09577_ad98.c	overlays/shared/ego/math/vector_stack.c	descriptive	Defines EgoVecStk_consume, EgoVecStk_free.	high	2	14	overlays/shared/vector_stack.c	renamed
 overlays/group11/09577/ovl_09577_afa8.c	overlays/shared/ego/node/dtt_tail_init.c	descriptive	Defines EgoDttTail_init.	high	2	14	overlays/shared/tail_init.c	renamed
 overlays/group11/09577/ovl_09577_b708.c	overlays/group11/09196_anima_summon/anima_summon_init.c	descriptive	Defines dark_anima_summon_battle_effect_init.	high	2	14	overlays/shared/anima_summon_init.c	renamed
 overlays/group11/09577/ovl_09577_point_fan.c	overlays/group11/09577_enemy_anima_summon/point_fan.c	descriptive	EgoDttTail_visit draws a point fan with FAN_OFFSET_Y.	high	1	7	overlays/group11/09577_anima_summon/point_fan.c	renamed
@@ -2820,7 +2820,7 @@ overlays/group11/09617/ovl_09617_3740.c	overlays/group11/09617_triumphant_grasp/
 overlays/group11/09617/ovl_09617_3900.c	overlays/group11/09617_triumphant_grasp/character_draw.c	descriptive	Defines ego_chr_draw_mark_done, ego_chr_draw_init.	high	1	7		renamed
 overlays/group11/09617/ovl_09617_4698.c	overlays/shared/ego/character/motion_target_scale.c	descriptive	Defines EgoMovMat_set_target_scale.	high	2	14	overlays/shared/ego_motion_target_scale.c	renamed
 overlays/group11/09617/triumphant_grasp.h	overlays/group11/09617_triumphant_grasp/grasp_work.h	descriptive	Declares GraspCasterMotion, GraspGrab, GraspScale.	high	1	7		renamed
-overlays/group11/09621/ego_cam_state.h	overlays/shared/camera/camera_types.h	descriptive	Declares EgoCam.	high	2	14	overlays/shared/camera_types.h	renamed
+overlays/group11/09621/ego_cam_state.h	overlays/shared/ego/camera/camera_types.h	descriptive	Declares EgoCam.	high	2	14	overlays/shared/camera_types.h	renamed
 overlays/group11/09621/jecht_shot.h	overlays/group11/09621_ultimate_jecht_shot/shot_work.h	descriptive	Declares JechtShotCamera, DebrisPiece, Meteor.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_01b06960.c	overlays/group11/09621_ultimate_jecht_shot/camera_start.c	descriptive	Defines jecht_shot_camera_start.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_01b06da8.c	overlays/group11/09621_ultimate_jecht_shot/target_hit.c	descriptive	Defines jecht_shot_target_hit_task, jecht_shot_target_hit_start.	high	1	7		renamed
@@ -2841,18 +2841,18 @@ overlays/group11/09621/ovl_09621_9ae0.c	overlays/group11/09621_ultimate_jecht_sh
 overlays/group11/09621/ovl_09621_9d38.c	overlays/group11/09621_ultimate_jecht_shot/scene_cleanup.c	descriptive	Defines screen_shake_free, jecht_shot_cleanup.	high	1	7	overlays/group11/09621_ultimate_jecht_shot/cleanup.c	renamed
 overlays/group11/09621/ovl_09621_9db8.c	overlays/group11/09621_ultimate_jecht_shot/pre_update.c	descriptive	Defines jecht_shot_pre_update.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_9ec8.c	overlays/group11/09621_ultimate_jecht_shot/scene_update.c	descriptive	Defines jecht_shot_update.	high	1	7	overlays/group11/09621_ultimate_jecht_shot/update.c	renamed
-overlays/group11/09621/ovl_09621_a6c8.c	overlays/shared/color/color_fade.c	descriptive	Defines ego_color_scalar_fade_start.	high	12	84	overlays/shared/color_fade.c	renamed
+overlays/group11/09621/ovl_09621_a6c8.c	overlays/shared/ego/draw/color_fade.c	descriptive	Defines ego_color_scalar_fade_start.	high	12	84	overlays/shared/color_fade.c	renamed
 overlays/group11/09621/ovl_09621_aa80.c	overlays/group11/09621_ultimate_jecht_shot/background_color.c	descriptive	Defines EgoBgValL_start_color_fade.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_aba0.c	overlays/group11/09621_ultimate_jecht_shot/background_init.c	descriptive	Defines EgoBgValL_init.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_b1a0.c	overlays/group11/09621_ultimate_jecht_shot/background_fade.c	descriptive	Defines EgoBgValL_start_fade.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_b220.c	overlays/group11/09621_ultimate_jecht_shot/threshold_fade.c	descriptive	Defines EgoBgValL_start_fade_with_threshold.	high	1	7		renamed
-overlays/group11/09621/ovl_09621_b280.c	overlays/shared/math/scaled_matrix.c	descriptive	Defines EgoMovMat_init_scaled, mov_mat_set_components.	high	2	14	overlays/shared/scaled_matrix.c	renamed
+overlays/group11/09621/ovl_09621_b280.c	overlays/shared/ego/math/scaled_matrix.c	descriptive	Defines EgoMovMat_init_scaled, mov_mat_set_components.	high	2	14	overlays/shared/scaled_matrix.c	renamed
 overlays/group11/09621/ovl_09621_b758.c	overlays/group11/09621_ultimate_jecht_shot/shake_init.c	descriptive	Defines EgoShake_start, EgoShake_init.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_b860.c	overlays/group11/09621_ultimate_jecht_shot/screen_shake.c	descriptive	Defines EgoShake_visit.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_bbd8.c	overlays/group11/09621_ultimate_jecht_shot/targets_cleanup.c	descriptive	Defines EgoTgts_cleanup.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_bd80.c	overlays/shared/ego/camera/dual_camera_sources.c	descriptive	Defines EgoCam_set_eye_src, EgoCam_set_target_src.	high	2	14	overlays/shared/ego_dual_camera_sources.c	renamed
-overlays/group11/09621/ovl_09621_be20.c	overlays/shared/camera/target_damping.c	descriptive	Defines EgoCam_set_target_damp.	high	2	14	overlays/shared/target_damping.c	renamed
-overlays/group11/09621/ovl_09621_be38.c	overlays/shared/camera/eye_damping.c	descriptive	Defines EgoCam_set_eye_damp.	high	2	14	overlays/shared/eye_damping.c	renamed
+overlays/group11/09621/ovl_09621_be20.c	overlays/shared/ego/camera/target_damping.c	descriptive	Defines EgoCam_set_target_damp.	high	2	14	overlays/shared/target_damping.c	renamed
+overlays/group11/09621/ovl_09621_be38.c	overlays/shared/ego/camera/eye_damping.c	descriptive	Defines EgoCam_set_eye_damp.	high	2	14	overlays/shared/eye_damping.c	renamed
 overlays/group11/09621/ovl_09621_c1c0.c	overlays/group11/09621_ultimate_jecht_shot/camera_depth.c	descriptive	Defines ego_cam_apply_depth, EgoCam_start_depth_ramp_apply.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_c228.c	overlays/group11/09621_ultimate_jecht_shot/camera_flags.c	descriptive	Defines EgoCam_set_flag.	high	1	7		renamed
 overlays/group11/09621/ovl_09621_c270.c	overlays/group11/09621_ultimate_jecht_shot/camera_init.c	descriptive	Defines EgoCam_init_no_pause.	high	1	7		renamed
@@ -2868,17 +2868,17 @@ overlays/group11/09622/ovl_09622_01b0b880.c	overlays/group11/09622_power_wave/be
 overlays/group11/09622/ovl_09622_01b0bda8.c	overlays/group11/09622_power_wave/character_glow.c	descriptive	Defines power_wave_chr_glow_task.	high	1	7		renamed
 overlays/group11/09622/ovl_09622_01b0bf88.c	overlays/group11/09622_power_wave/glow_start.c	descriptive	Defines power_wave_chr_glow_start.	high	1	7		renamed
 overlays/group11/09622/ovl_09622_01b0c0b8.c	overlays/group11/09622_power_wave/scene_task.c	descriptive	Defines power_wave_scene_task.	high	1	7	overlays/group11/09622_power_wave/scene.c	renamed
-overlays/group11/09622/ovl_09622_01b0ce90.c	overlays/shared/draw/overlay/overlay_mesh.c	descriptive	Defines EgoChrOvr_build_mdc and EgoChrOvr_set_fade_range.	high	3	21	overlays/shared/overlay_mesh.c	renamed
+overlays/group11/09622/ovl_09622_01b0ce90.c	overlays/shared/ego/draw/overlay_mesh.c	descriptive	Defines EgoChrOvr_build_mdc and EgoChrOvr_set_fade_range.	high	3	21	overlays/shared/overlay_mesh.c	renamed
 overlays/group11/09622/ovl_09622_01b0cfd8.c	overlays/group11/09622_power_wave/overlay_mode.c	descriptive	Defines EgoChrOvr_set_tex_mode, EgoChrOvr_set_blend_params.	high	1	7		renamed
 overlays/group11/09622/ovl_09622_01b0d080.c	overlays/shared/ego/character/power_overlay_fade.c	descriptive	Defines EgoChrOvr_start_alpha_fade.	high	3	21	overlays/shared/ego_power_overlay_fade.c	renamed
 overlays/group11/09622/ovl_09622_01b0d0c0.c	overlays/group11/09622_power_wave/overlay_enable.c	descriptive	Defines EgoChrOvr_enable.	high	1	7		renamed
-overlays/group11/09622/ovl_09622_01b0d0d8.c	overlays/shared/draw/overlay/overlay_init.c	descriptive	Defines EgoChrOvr_init.	high	3	21	overlays/shared/overlay_init.c	renamed
+overlays/group11/09622/ovl_09622_01b0d0d8.c	overlays/shared/ego/draw/overlay_init.c	descriptive	Defines EgoChrOvr_init.	high	3	21	overlays/shared/overlay_init.c	renamed
 overlays/group11/09622/ovl_09622_01b0d1c8.c	overlays/group11/09622_power_wave/overlay_draw.c	descriptive	Defines ego_chr_ovr_free, EgoChrOvr_visit.	high	1	7		renamed
-overlays/group11/09622/ovl_09622_01b0d3f8.c	overlays/shared/ego/projectile_path_target.c	descriptive	EgoThTgt_init stores the source position and link to the next target.	high	2	14	overlays/shared/ego_projectile_path_target.c	renamed
-overlays/group11/09622/ovl_09622_01b0d668.c	overlays/shared/particle/path/path_sample.c	descriptive	Defines EgoThCst_sample_pos.	high	2	14	overlays/shared/path_sample.c	renamed
-overlays/group11/09622/ovl_09622_01b0d6f8.c	overlays/shared/particle/path/arc_path_init.c	descriptive	Defines particle_clear_path, EgoThCst_init.	high	2	14	overlays/shared/path_init.c	renamed
-overlays/group11/09622/ovl_09622_01b0d7c0.c	overlays/shared/particle/path/path_update.c	descriptive	EgoThCst_visit extends the beam path via ego_th_cst_add_bp.	high	2	14	overlays/shared/path_update.c	renamed
-overlays/group11/09622/ovl_09622_01b0da18.c	overlays/shared/ego/projectile_particle_tracker.c	descriptive	EgoThLine_init links a ParticleTracker to its parent and particle.	high	2	14	overlays/shared/ego_projectile_particle_tracker.c	renamed
+overlays/group11/09622/ovl_09622_01b0d3f8.c	overlays/shared/ego/particle/projectile_path_target.c	descriptive	EgoThTgt_init stores the source position and link to the next target.	high	2	14	overlays/shared/ego_projectile_path_target.c	renamed
+overlays/group11/09622/ovl_09622_01b0d668.c	overlays/shared/ego/particle/path_sample.c	descriptive	Defines EgoThCst_sample_pos.	high	2	14	overlays/shared/path_sample.c	renamed
+overlays/group11/09622/ovl_09622_01b0d6f8.c	overlays/shared/ego/particle/arc_path_init.c	descriptive	Defines particle_clear_path, EgoThCst_init.	high	2	14	overlays/shared/path_init.c	renamed
+overlays/group11/09622/ovl_09622_01b0d7c0.c	overlays/shared/ego/particle/path_update.c	descriptive	EgoThCst_visit extends the beam path via ego_th_cst_add_bp.	high	2	14	overlays/shared/path_update.c	renamed
+overlays/group11/09622/ovl_09622_01b0da18.c	overlays/shared/ego/particle/projectile_particle_tracker.c	descriptive	EgoThLine_init links a ParticleTracker to its parent and particle.	high	2	14	overlays/shared/ego_projectile_particle_tracker.c	renamed
 overlays/group11/09622/paired_effect.h	overlays/group11/09622_power_wave/paired_effect.h	descriptive	Declares PairedEffect.	high	1	7		renamed
 overlays/group11/09629/draws_sword_tasks.h	overlays/group11/09629_draw_sword/blade_work.h	descriptive	Declares TrailWork, FpEnableWork, AuraFpWork.	high	1	7		renamed
 overlays/group11/09629/externs.h	overlays/group11/09629_draw_sword/scene_links.h	descriptive	Declares the packet pointer g_SgPacketPtr and EgoSe_init.	high	1	7		renamed
@@ -2895,9 +2895,9 @@ overlays/group11/09629/ovl_09629_01b03a28.c	overlays/group11/09629_draw_sword/li
 overlays/group11/09629/ovl_09629_01b043f8.c	overlays/group11/09629_draw_sword/effect_init.c	descriptive	Defines draws_sword_init.	high	1	7	overlays/group11/09629_draw_sword/init.c	renamed
 overlays/group11/09629/ovl_09629_01b04a80.c	overlays/group11/09629_draw_sword/overlay_draw.c	descriptive	Defines ego_chr_ovr_free, EgoChrOvr_visit.	high	1	7		renamed
 overlays/group11/09629/ovl_09629_3bf8.c	overlays/group11/09629_draw_sword/scene_task.c	descriptive	Defines draws_sword_scene_task.	high	1	7	overlays/group11/09629_draw_sword/scene.c	renamed
-overlays/group11/09629/ovl_09629_4890.c	overlays/shared/draw/overlay/overlay_texture.c	descriptive	Defines EgoChrOvr_set_tex_mode.	high	2	14	overlays/shared/overlay_texture.c	renamed
-overlays/group11/09629/ovl_09629_4908.c	overlays/shared/ego/overlay_blend.c	descriptive	Defines EgoChrOvr_set_blend_params.	high	2	14	overlays/shared/ego_overlay_blend.c	renamed
-overlays/group11/09629/ovl_09629_4978.c	overlays/shared/draw/overlay/overlay_enable.c	descriptive	Defines EgoChrOvr_enable.	high	2	14	overlays/shared/overlay_enable.c	renamed
+overlays/group11/09629/ovl_09629_4890.c	overlays/shared/ego/draw/overlay_texture.c	descriptive	Defines EgoChrOvr_set_tex_mode.	high	2	14	overlays/shared/overlay_texture.c	renamed
+overlays/group11/09629/ovl_09629_4908.c	overlays/shared/ego/draw/overlay_blend.c	descriptive	Defines EgoChrOvr_set_blend_params.	high	2	14	overlays/shared/ego_overlay_blend.c	renamed
+overlays/group11/09629/ovl_09629_4978.c	overlays/shared/ego/draw/overlay_enable.c	descriptive	Defines EgoChrOvr_enable.	high	2	14	overlays/shared/overlay_enable.c	renamed
 overlays/group11/09629/ovl_09629_joint_trail.c	overlays/group11/09629_draw_sword/blade_trail.c	descriptive	Defines clear_frame, draws_sword_blade_trail_task.	high	1	7		renamed
 overlays/group11/09630/externs.h	overlays/group11/09630_enemy_shiva_summon/scene_resources.h	descriptive	Declares g_effect_id, g_effect_oef2_data.	high	1	7	overlays/group11/09630_shiva_summon/scene_state.h	renamed
 overlays/group11/09630/ovl_09630_01b00e50.c	overlays/group11/09630_enemy_shiva_summon/effect_init.c	descriptive	Defines dark_shiva_summon_effect_init.	high	1	7	overlays/group11/09630_shiva_summon/init.c	renamed
@@ -3050,7 +3050,7 @@ overlays/group11/09647/ovl_09647_01b071e8.c	overlays/group11/09647_energy_ray_sh
 overlays/group11/09647/ovl_09647_01b072f0.c	overlays/group11/09194_energy_ray/energy_ray_blur_init.c	descriptive	Defines EgdBlur_init.	high	2	20	overlays/shared/energy_ray_blur_init.c	renamed
 overlays/group11/09647/ovl_09647_01b07360.c	overlays/group11/09194_energy_ray/blur_draw.c	descriptive	Defines build_blur_pkt, EgdBlur_visit.	high	2	20	overlays/shared/blur_draw.c	renamed
 overlays/group11/09647/ovl_09647_01b077a8.c	overlays/shared/ego/node/table_view_init.c	descriptive	Defines EgoTbl_init.	high	3	27	overlays/shared/table_init.c	renamed
-overlays/group11/09647/ovl_09647_01b07960.c	overlays/shared/task/timed/ring_init.c	descriptive	Defines EgoRing_init.	high	3	27	overlays/shared/ring_init.c	renamed
+overlays/group11/09647/ovl_09647_01b07960.c	overlays/shared/ego/node/ring_storage_init.c	descriptive	Defines EgoRing_init.	high	3	27	overlays/shared/ring_init.c	renamed
 overlays/group11/09647/ovl_09647_01b08028.c	overlays/group11/09194_energy_ray/look_angle.c	descriptive	Defines EgoLookAng_init.	high	2	20	overlays/shared/look_angle.c	renamed
 overlays/group11/09647/ovl_09647_gap_trail.c	overlays/group11/09647_energy_ray_short/trail_gaps.c	descriptive	EgoLzr_draw_gap_trail uses EgoRing_get_spans to handle breaks in a trail.	high	1	10		renamed
 overlays/group11/09647/ovl_09647_graded_strip.c	overlays/group11/09647_energy_ray_short/graded_strip.c	descriptive	EgoLzr_draw_graded_strip builds a ten-vertex cross section with three color bands.	high	1	10		renamed
@@ -3119,7 +3119,7 @@ overlays/group11/09653/ovl_09653_01b0cf58.c	overlays/group11/09199_thors_hammer/
 overlays/group11/09653/ovl_09653_01b0d238.c	overlays/group11/09199_thors_hammer/thors_hammer_particle_tracker.c	descriptive	EgoThLine_visit calls UpdateParticleTracker.	high	4	28	overlays/shared/thors_hammer_particle_tracker.c	renamed
 overlays/group11/09653/ovl_09653_01b0d438.c	overlays/group11/09199_thors_hammer/group_center.c	descriptive	EgoGrpPos_visit follows the target group using EgoTgts_get_center.	high	4	28	overlays/shared/group_center.c	renamed
 overlays/group11/09653/ovl_09653_01b0f148.c	overlays/group11/09199_thors_hammer/thors_hammer_path_target.c	descriptive	EgoThTgt_visit copies the source position and visits a linked target.	high	4	28	overlays/shared/thors_hammer_path_target.c	renamed
-overlays/group11/09653/ovl_09653_01b0fca8.c	overlays/shared/color/flash_detach.c	descriptive	Defines EgoFlash_start_fade_and_detach, EgoNode_detach.	high	6	42	overlays/shared/flash_detach.c	renamed
+overlays/group11/09653/ovl_09653_01b0fca8.c	overlays/shared/ego/draw/flash_detach.c	descriptive	Defines EgoFlash_start_fade_and_detach, EgoNode_detach.	high	6	42	overlays/shared/flash_detach.c	renamed
 overlays/group11/09653/ovl_09653_01b0ff20.c	overlays/group11/09199_thors_hammer/thors_hammer_short_append_child.c	descriptive	Defines EgoNode_append_child.	high	2	14	overlays/shared/thors_hammer_short_append_child.c	renamed
 overlays/group11/09653/ovl_09653_target_init.c	overlays/group11/09653_thors_hammer_short/target_group.c	descriptive	EgoTgts_init links transforms and initializes the target group.	high	1	7		renamed
 overlays/group11/09653/thors_hammer.h	overlays/group11/09199_thors_hammer/thors_hammer_short_scene_work.h	descriptive	Declares ShortArcs, ShortCamera, ShortCaster.	high	2	14	overlays/shared/thors_hammer_short_scene_work.h	renamed
@@ -3261,7 +3261,7 @@ overlays/group11/09693/ovl_09693_baa8.c	overlays/group11/09693_power_wave/beam_s
 overlays/group11/09693/ovl_09693_bd88.c	overlays/group11/09693_power_wave/character_glow.c	descriptive	Defines power_wave_chr_glow_task.	high	1	7		renamed
 overlays/group11/09693/ovl_09693_bf68.c	overlays/group11/09693_power_wave/glow_start.c	descriptive	Defines power_wave_chr_glow_start.	high	1	7		renamed
 overlays/group11/09693/ovl_09693_c098.c	overlays/group11/09693_power_wave/scene_task.c	descriptive	Defines power_wave_parented_scene_task.	high	1	7	overlays/group11/09693_power_wave/scene.c	renamed
-overlays/group11/09693/ovl_09693_cc18.c	overlays/shared/ego/flash.c	descriptive	Defines EgoFlash_visit.	high	2	14	overlays/shared/ego_flash.c	renamed
+overlays/group11/09693/ovl_09693_cc18.c	overlays/shared/ego/draw/flash.c	descriptive	Defines EgoFlash_visit.	high	2	14	overlays/shared/ego_flash.c	renamed
 overlays/group11/09693/ovl_09693_d200.c	overlays/group11/09693_power_wave/overlay_draw.c	descriptive	Defines ego_chr_ovr_free, EgoChrOvr_visit.	high	1	7		renamed
 overlays/group11/09693/ovl_09693_d6a0.c	overlays/group11/09693_power_wave/path_sample.c	descriptive	Defines EgoThCst_sample_pos.	high	1	7		renamed
 overlays/group11/09693/ovl_09693_d730.c	overlays/group11/09693_power_wave/path_init.c	descriptive	Defines EgoThCst_init, set_path.	high	1	7		renamed
@@ -3546,7 +3546,7 @@ overlays/group11/beam_path.inc	overlays/group11/09351_hellfire/beam_path.inc	des
 overlays/group11/frame_particle.h	overlays/shared/particle/frame_particle.h	descriptive	Defines FrameParticle and the free_frame_particle slot helper.	high	2	14	overlays/shared/frame_particle.h	renamed
 overlays/group11/jp_060/chara.c	overlays/group11/jp_060/character_positions.c	descriptive	Defines EgoChr_get_center_pos, EgoChr_get_bottom_pos.	high	1	1		renamed
 overlays/group11/jp_060/early_part.h	overlays/group11/jp_060/particle_types.h	descriptive	Declares the EarlyPart particle node, its EarlyPartArg inputs and layout check.	high	1	1		renamed
-overlays/group11/jp_060/group.h	overlays/shared/target/target_types.h	descriptive	Declares EgoEarlyChr, EgoEarlyChrArg, EgoEarlyTgts.	high	60	423	overlays/shared/target_types.h	renamed
+overlays/group11/jp_060/group.h	overlays/shared/ego/character/target_types.h	descriptive	Declares EgoEarlyChr, EgoEarlyChrArg, EgoEarlyTgts.	high	60	423	overlays/shared/target_types.h	renamed
 overlays/group11/jp_060/init.c	overlays/group11/jp_060/effect_init.c	descriptive	Defines ego_effect_init.	high	1	1		renamed
 overlays/group11/jp_060/node.c	overlays/group11/jp_060/node_init.c	descriptive	Defines EgoNode_init.	high	1	1		renamed
 overlays/group11/jp_060/particle.c	overlays/group11/jp_060/particle_node.c	descriptive	Defines EgoNdPart_init, EgoNdPart_visit.	high	1	1		renamed
@@ -3555,7 +3555,7 @@ overlays/group11/jp_060/tick.c	overlays/group11/jp_060/scene_update.c	descriptiv
 overlays/group11/mesh_centroids.inc	overlays/group11/09351_hellfire/mesh_centroids.inc	descriptive	MESH_CENTROID_INIT reads mesh triangles and quads to locate their centers.	high	4	28	overlays/shared/mesh_centroids.inc	renamed
 overlays/group11/particle_frame_draw.inc	overlays/shared/particle/particle_frame_draw.inc	descriptive	PARTICLE_FRAME_RENDER draws the active FrameParticle slots in the debris pool.	high	2	14	overlays/shared/particle_frame_draw.inc	renamed
 overlays/group11/particle_random.h	overlays/group11/09229_worm_earthquake/particle_random.h	descriptive	PARTICLE_RANDOM_FLOAT wraps OVL_RANDOM_FLOAT for a VU-to-FPU transfer.	medium	0	0		renamed
-overlays/group11/transform_copy.h	overlays/shared/math/transform_copy.h	descriptive	TransformCopy gives EgoFixMat_init the source, parent and destination.	high	2	14	overlays/shared/transform_copy.h	renamed
+overlays/group11/transform_copy.h	overlays/shared/ego/math/transform_copy.h	descriptive	TransformCopy gives EgoFixMat_init the source, parent and destination.	high	2	14	overlays/shared/transform_copy.h	renamed
 overlays/group11/transform_copy.inc	overlays/shared/math/transform_copy.inc	descriptive	Attaches the fixed transform and copies three matrices and the scale.	high	2	14	overlays/shared/transform_copy.inc	renamed
 overlays/gs_packet.h	overlays/shared/draw/packet/gs_packet.h	descriptive	GS_PACKET_BEGIN, GS_PACKET_ADD and GS_PACKET_SEND build and submit GS register lists.	high	53	376	overlays/shared/gs_packet.h	renamed
 overlays/gs_primitive.h	overlays/shared/draw/packet/gs_primitive.h	descriptive	GS_PRIMITIVE_BEGIN and GS_PRIMITIVE_TAG set up primitive packets and screen coordinates.	high	30	208	overlays/shared/gs_primitive.h	renamed
@@ -3598,7 +3598,7 @@ overlays/ovl_68a0_scene.inc.c	overlays/group11/09196_anima_summon/anima_summon_c
 overlays/ovl_9076_init.inc.c	overlays/shared/battle/item/item_distiller_scene.inc.c	family	item_distiller_scene_init places the hit particle at the target and binds effect_apply_damage_all.	high	7	51	overlays/shared/item_distiller_scene.inc.c	renamed
 overlays/ovl_9130_eff.inc.c	overlays/families/elemental_spells/elemental_spell_scene.inc.c	family	Thunder, Thundara, Water and Watera instantiate elemental_spell_ego_scene_init with different scales.	high	6	45	overlays/shared/elemental_spell_scene.inc.c	pilot
 overlays/ovl_9141_types.h	overlays/families/elemental_spells/elemental_spell.h	descriptive	ElementalSpell combines one EgoNdPart with two vectors, a transform and the spell timer.	medium	13	97	overlays/shared/elemental_spell.h	pilot
-overlays/ovl_9190_3270.inc.c	overlays/shared/ego/homing_path_update.inc.c	family	EgoThCst_visit in Holy and the breath attack calls KeThCp_Update and KeThCp_Draw.	high	2	14	overlays/shared/ego_homing_path_update.inc.c	renamed
+overlays/ovl_9190_3270.inc.c	overlays/shared/ego/particle/homing_path_update.inc.c	family	EgoThCst_visit in Holy and the breath attack calls KeThCp_Update and KeThCp_Draw.	high	2	14	overlays/shared/ego_homing_path_update.inc.c	renamed
 overlays/ovl_9230_37a0.inc.c	overlays/shared/ego/math/matrix_rotations.inc.c	family	Builds XYZ and ZYX rotations for the EgoFixMat and EgoOvrMat method tables.	high	2	14	overlays/shared/ego_matrix_rotations.inc.c	renamed
 overlays/ovl_9437_bind.inc.c	overlays/group11/09437_blitz_ace/blitz_ace_ball_binding.inc.c	family	blitz_ace_bind_ball_props binds the model with Ch_BindToElem and a scene-specific bone.	high	2	17	overlays/shared/blitz_ace_ball_binding.inc.c	renamed
 overlays/ovl_9458_eff.inc.c	overlays/shared/battle/damage/fury_hit_start.inc.c	family	Starts ego_multi_hit_strike_damage_task and selects the Fury particle based on flight.	high	6	45	overlays/shared/fury_strike_start.inc.c	renamed
@@ -3609,7 +3609,7 @@ overlays/ovl_9622_d080.inc.c	overlays/shared/ego/character/ego_character_alpha_f
 overlays/ovl_9664_types.h	overlays/shared/battle/damage/multi_hit_director_state.h	descriptive	Eight weights and six 800-byte slots match the DirectorWork and MultiHitStrike layouts.	medium	0	0	overlays/multi_hit_director_state.h	renamed
 overlays/ovl_globals.h	overlays/shared/battle/resident_globals.h	descriptive	Declares g_RcefMainCaster, eff_sin_t and the resident particle matrices.	high	209	1475	overlays/shared/resident_globals.h	renamed
 overlays/ovl_msg_types.h	overlays/group11/09615_mighty_guard/effect_messages.h	descriptive	Groups argument records and CtxTick with node, dirty and tick fields.	high	2	14	overlays/shared/effect_messages.h	renamed
-overlays/ovl_node_init_b.inc.c	overlays/shared/ego/homing_path_init.inc.c	family	EgoThCst_init attaches a particle path with origin, target, transform and timing.	high	8	56	overlays/shared/ego_homing_path_init.inc.c	renamed
+overlays/ovl_node_init_b.inc.c	overlays/shared/ego/particle/homing_path_init.inc.c	family	EgoThCst_init attaches a particle path with origin, target, transform and timing.	high	8	56	overlays/shared/ego_homing_path_init.inc.c	renamed
 overlays/ovl_qword.h	overlays/shared/draw/packet/qword.h	descriptive	Qword views a 128-bit value as two doublewords, four words or four floats.	high	55	390	overlays/shared/qword.h	renamed
 overlays/ovl_resident.h	overlays/shared/battle/resident_api.h	descriptive	Declares the resident vector, matrix and battle helpers called from the overlays.	high	537	3844	overlays/shared/resident_api.h	renamed
 overlays/ovl_vec.h	overlays/shared/math/vector_types.h	descriptive	Defines Vec3 and Vec4 with floating-point components.	high	110	805	overlays/shared/vector_types.h	renamed
@@ -3857,7 +3857,7 @@ overlays/shared/pool_part_09286_body.inc.c	overlays/shared/particle/simple_parti
 overlays/shared/slot80_09419_body.inc.c	overlays/group11/09419_baaj_escape/atel_particle_step.inc.c	descriptive	Steps _pppRunPart until completion or AtelGetEffectFlag signals the end.	high	1	7	overlays/shared/atel_particle_step.inc.c	renamed
 overlays/shared/splash_bubble_update.inc.c	overlays/shared/battle/environment/splash_bubble_update.inc.c	descriptive	Tracks Tidus with Ch_ElemGetPos and moves g_bubble_part before RunPart.	high	2	14		renamed
 overlays/shared/start_group_09150.inc.c	overlays/shared/ego/character/target_group_message.inc.c	descriptive	No current include. Packs the group selector, context and flags for EgoTgts_init.	medium	0	0	overlays/shared/ego_target_group_message.inc.c	renamed
-overlays/shared/start_particles_09150.inc.c	overlays/shared/ego/node/particle_node_message.inc.c	descriptive	No current include. Packs the parent, transform, resources and particle index for EgoNdPart_init.	medium	0	0	overlays/shared/ego_particle_node_message.inc.c	renamed
+overlays/shared/start_particles_09150.inc.c	overlays/shared/ego/particle/particle_node_message.inc.c	descriptive	No current include. Packs the parent, transform, resources and particle index for EgoNdPart_init.	medium	0	0	overlays/shared/ego_particle_node_message.inc.c	renamed
 overlays/shared/start_transform_09150.inc.c	overlays/shared/ego/math/matrix_message.inc.c	descriptive	No current include. Packs six arguments including position, rotation and scale for EgoStdMat_init.	medium	0	0	overlays/shared/ego_matrix_message.inc.c	renamed
 overlays/shared/vec_polar_09559_body.inc.c	overlays/shared/math/vector_from_yaw.inc.c	descriptive	Builds a vector from yaw and length with pppGetRotMatrixY and sceVu0ApplyMatrix.	high	8	44	overlays/shared/vector_from_yaw.inc.c	renamed
 overlays/simple_particle.h	overlays/shared/particle/simple_particle.h	descriptive	SimpleParticle adds an active flag and state bits to ShapeParticle.	high	16	112	overlays/shared/simple_particle.h	renamed
@@ -3869,7 +3869,7 @@ overlays/sprite_ring.h	overlays/shared/draw/sprite_ring.h	descriptive	Defines th
 overlays/start_trails.inc.c	overlays/group11/09212_bahamut_summon/trails_start.inc.c	descriptive	START_TRAILS starts the wing emitters using the supplied scene and particle manager.	high	2	14	overlays/shared/start_trails.inc.c	renamed
 overlays/target_burst_scene.inc.c	overlays/shared/target/target_burst_scene.inc.c	descriptive	TargetBurstScene darkens the map and applies a particle to each target in turn.	high	11	77	overlays/shared/target_burst_scene.inc.c	renamed
 overlays/target_center.inc.c	overlays/shared/target/target_center.inc.c	descriptive	compute_target_center collects actor positions from the target group.	high	9	63	overlays/shared/target_center.inc.c	renamed
-overlays/target_group.h	overlays/shared/target/target_group.h	descriptive	Each Target pairs an EgoChr with its drawable transform.	high	115	829	overlays/shared/target_group.h	renamed
+overlays/target_group.h	overlays/shared/ego/character/target_group.h	descriptive	Each Target pairs an EgoChr with its drawable transform.	high	115	829	overlays/shared/target_group.h	renamed
 overlays/target_group_init.inc.c	overlays/group11/09199_thors_hammer/target_group_init.inc.c	descriptive	Attaches character, vector and rotation nodes and selects the target position source.	high	4	28	overlays/shared/target_group_init.inc.c	renamed
 overlays/target_shade_pulse.h	overlays/shared/target/target_shade_pulse.h	descriptive	TargetShadePulse tints a target and returns its shade to the original color.	high	6	42	overlays/shared/target_shade_pulse.h	renamed
 overlays/target_spread.h	overlays/shared/target/target_spread.h	descriptive	targetSpread expands the angular range to include another target.	medium	0	0		renamed
@@ -3965,7 +3965,7 @@ overlays/types/Msg2c88.h	overlays/types/water_character_args.h	descriptive	Water
 overlays/types/Msg3.h	overlays/types/task_message_start.h	descriptive	Razzia task setup fills the object, callback and context pointers.	medium	0	0	overlays/types/task_start_message.h	renamed
 overlays/types/Msg3E30.h	overlays/types/sisters_animation_args.h	descriptive	Sandy and Mindy animation starts use the four pointer fields.	medium	0	0		renamed
 overlays/types/Msg6.h	overlays/types/six_pointer_message.h	descriptive	The call wrappers in Cross Cleave pass all six pointer slots a0 through a5.	medium	0	0		renamed
-overlays/types/MsgB860.h	overlays/shared/camera/shake_visit_message.h	descriptive	EgoShake_visit consumes the node with its flags and tag.	high	2	14	overlays/shared/shake_visit_message.h	renamed
+overlays/types/MsgB860.h	overlays/shared/ego/camera/shake_visit_message.h	descriptive	EgoShake_visit consumes the node with its flags and tag.	high	2	14	overlays/shared/shake_visit_message.h	renamed
 overlays/types/MtxNode5008.h	overlays/types/energy_ray_matrix_slot.h	descriptive	Energy Ray stores ten matrix entries with a 0x150 stride.	medium	0	0		renamed
 overlays/types/Node.h	overlays/types/blur_node.h	descriptive	The blur node has linked siblings, children, a parent and a count.	medium	0	0		renamed
 overlays/types/Node5E20.h	overlays/types/overlay_enable_flags.h	descriptive	EgoChrOvr_enable accesses the halfword flagsA4.	medium	0	0		renamed

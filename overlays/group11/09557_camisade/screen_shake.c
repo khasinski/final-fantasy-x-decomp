@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/camera/shake_visit_message.h"
+#include "shared/ego/camera/shake_visit_message.h"
 
 extern void MsScreenOffset(float, float);
 extern void EgoNode_detach(void *);

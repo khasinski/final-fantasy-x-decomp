@@ -1,5 +1,5 @@
 #define TARGET_GROUP_SPECIAL_CENTER
-#include "shared/target/target_group.h"
+#include "shared/ego/character/target_group.h"
 #include "shared/math/vector_ops.h"
 #include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"

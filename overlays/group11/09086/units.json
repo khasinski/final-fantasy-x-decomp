@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego/background_threshold_fade.c",
+    "src": "../../shared/ego/draw/background_threshold_fade.c",
     "containers": [
       9086,
       9114,
@@ -674,7 +674,7 @@
     ]
   },
   {
-    "src": "../../shared/target/deactivate_target.c",
+    "src": "../../shared/ego/particle/deactivate_target.c",
     "containers": [
       9086,
       9114,
@@ -773,7 +773,7 @@
     ]
   },
   {
-    "src": "../../shared/ego/ego_camera_matrix_visit.c",
+    "src": "../../shared/ego/camera/matrix_visit.c",
     "containers": [
       9086,
       9196,
@@ -823,7 +823,7 @@
     ]
   },
   {
-    "src": "../../shared/ego/omd_visit.c",
+    "src": "../../shared/ego/draw/omd_visit.c",
     "containers": [
       9086,
       9196,
@@ -977,7 +977,7 @@
     ]
   },
   {
-    "src": "../../shared/math/transform_position.c",
+    "src": "../../shared/ego/math/transform_position.c",
     "containers": [
       9086,
       9196,
@@ -1048,7 +1048,7 @@
     ]
   },
   {
-    "src": "../../shared/math/sum_vectors.c",
+    "src": "../../shared/ego/math/sum_vectors.c",
     "containers": [
       9086,
       9196,
@@ -1172,7 +1172,7 @@
     ]
   },
   {
-    "src": "../../shared/math/vector_pair_init.c",
+    "src": "../../shared/ego/math/vector_pair_init.c",
     "containers": [
       9086,
       9196,
@@ -1252,7 +1252,7 @@
     ]
   },
   {
-    "src": "../../shared/draw/model/model_init.c",
+    "src": "../../shared/ego/draw/model_init.c",
     "containers": [
       9086,
       9196,

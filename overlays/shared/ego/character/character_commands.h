@@ -6,7 +6,7 @@
  * This code is compiled with -O0 (s8 frame pointer, unfilled delay slots, every local on the
  * stack); the first parameter of every function is declared `register` (kept in s0). */
 
-#include "shared/character/effect_character.h"
+#include "effect_character.h"
 #include "ffx/chr_shade.h"
 
 extern float eff_sin_t[];

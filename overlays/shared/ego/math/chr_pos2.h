@@ -2,7 +2,7 @@
 #define FFX_EGO_CHR_POS2_H
 
 #include "shared/ego/effect_scheduler.h"
-#include "shared/character/effect_character.h"
+#include "shared/ego/character/effect_character.h"
 
 /* EgoChrPos2_visit samples a character position, then adds a world-space offset. */
 typedef struct EgoChrPos2 {

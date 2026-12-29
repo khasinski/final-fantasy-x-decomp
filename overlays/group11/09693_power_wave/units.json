@@ -74,7 +74,7 @@
     }
   },
   {
-    "src": "../../shared/ego/flash.c",
+    "src": "../../shared/ego/draw/flash.c",
     "functions": 1,
     "discovered_code_bytes": 388,
     "container_layouts": [

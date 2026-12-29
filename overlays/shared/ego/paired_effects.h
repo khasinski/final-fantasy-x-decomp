@@ -1,7 +1,7 @@
 #ifndef FFX_P6_PAIR_H
 #define FFX_P6_PAIR_H
 
-#include "shared/character/effect_character.h"
+#include "shared/ego/character/effect_character.h"
 #include "effect_scheduler.h"
 
 /* Animations 178 through 180 trigger two effects for each side. */

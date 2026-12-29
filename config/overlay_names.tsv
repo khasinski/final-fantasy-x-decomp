@@ -532,68 +532,68 @@ overlays/shared/ego/base.c	func_01B03548	EgoBs2_init	Installs EgoBs2 class point
 overlays/shared/ego/base.c	func_01B035C8	EgoBs2_reset_count	Resets EgoCounter::count to 0.
 overlays/shared/ego/base.c	func_01B035F8	EgoNode_init	Installs EgoNode class pointer (D_01B02610) and attaches node via EgoNode_attach.
 overlays/shared/ego/node/node.c	func_01B03778	EgoNode_attach	Initializes EgoNode child ring/mark=255 and appends node to parent child list if parent != NULL (shared/ego/node/node_attach.inc.c).
-overlays/shared/ego/node_attach.c	func_01B01F60	EgoNode_attach	Initializes EgoNode child ring/mark=255 and appends node to parent child list if parent != NULL (shared/ego/node/node_attach.inc.c).
+overlays/shared/ego/node/node_attach.c	func_01B01F60	EgoNode_attach	Initializes EgoNode child ring/mark=255 and appends node to parent child list if parent != NULL (shared/ego/node/node_attach.inc.c).
 overlays/shared/ego/node/node.c	func_01B03868	EgoNode_visit	Visits EgoNode children in reverse order when root->mark != it->mark, updates mark, and sets it->done = 1 (shared/ego/node/node_visit.inc.c).
-overlays/shared/task/node_visit.c	func_01B02050	EgoNode_visit	Visits EgoNode children in reverse order when root->mark != it->mark, updates mark, and sets it->done = 1 (shared/ego/node/node_visit.inc.c).
-overlays/shared/task/children_visit.c	func_01B033D8	EgoNode_visit	Optimized (-O2) copy of EgoNode_visit: visits children reverse-order when root->mark != it->mark and updates mark/done.
+overlays/shared/ego/node/node_visit_o0.c	func_01B02050	EgoNode_visit	Visits EgoNode children in reverse order when root->mark != it->mark, updates mark, and sets it->done = 1 (shared/ego/node/node_visit.inc.c).
+overlays/shared/ego/node/node_visit.c	func_01B033D8	EgoNode_visit	Optimized (-O2) copy of EgoNode_visit: visits children reverse-order when root->mark != it->mark and updates mark/done.
 overlays/shared/ego/node/node.c	func_01B03940	EgoNode_detach	Unlinks EgoNode from its parent circular child list and clears node->parent (shared/ego/node/node_detach.inc.c).
-overlays/shared/task/node_detach.c	func_01B02170	EgoNode_detach	Unlinks EgoNode from its parent circular child list and clears node->parent (shared/ego/node/node_detach.inc.c).
-overlays/shared/task/child_detach.c	func_01B034A0	EgoNode_detach	Optimized (-O2) copy of EgoNode_detach: unlinks EgoNode from its parent circular child list.
+overlays/shared/ego/node/node_detach_o0.c	func_01B02170	EgoNode_detach	Unlinks EgoNode from its parent circular child list and clears node->parent (shared/ego/node/node_detach.inc.c).
+overlays/shared/ego/node/node_detach.c	func_01B034A0	EgoNode_detach	Optimized (-O2) copy of EgoNode_detach: unlinks EgoNode from its parent circular child list.
 overlays/shared/ego/node/node_append_child.c	func_01B07CB8	EgoNode_append_child	Appends a child node to the tail of parent circular child list and increments parent->count.
-overlays/shared/ego/node/append_child.c	func_01B01A10	EgoNode_append_child	Appends a child node to the tail of parent circular child list and increments parent->count.
-overlays/shared/task/link_child.c	func_01B03468	EgoNode_append_child	Optimized (-O2) copy of EgoNode_append_child: appends child node to parent circular child list.
-overlays/shared/task/control_visit.c	func_01B01E20	EgoCtrl_visit	EgoCtrl visit method (docs/ego-methods.tsv): skips traversal when cur->b1B != 0 and global pause D_01B00040 != 0, else calls EgoNode_visit.
-overlays/shared/target/targets_init.c	func_01B032C0	EgoTgts_init	Initializes EgoTgts node (klass = D_01B025B0), attaches to parent, fetches MsGetTargetList, and initializes per-target EgoChr slots.
+overlays/shared/ego/node/attach_arg_append_child_o0.c	func_01B01A10	EgoNode_append_child	Appends a child node to the tail of parent circular child list and increments parent->count.
+overlays/shared/ego/node/node_append_child_o2.c	func_01B03468	EgoNode_append_child	Optimized (-O2) copy of EgoNode_append_child: appends child node to parent circular child list.
+overlays/shared/ego/node/control_visit.c	func_01B01E20	EgoCtrl_visit	EgoCtrl visit method (docs/ego-methods.tsv): skips traversal when cur->b1B != 0 and global pause D_01B00040 != 0, else calls EgoNode_visit.
+overlays/shared/ego/character/targets_init.c	func_01B032C0	EgoTgts_init	Initializes EgoTgts node (klass = D_01B025B0), attaches to parent, fetches MsGetTargetList, and initializes per-target EgoChr slots.
 overlays/shared/ego/base_effect_init.c	func_01B02FA0	ego_effect_init	Initializes Ego effect runtime: targets, root EgoTaskTag and EgoNodes, OEF2 header/PPP heap, texture/sound cues, and group effect.
-overlays/shared/task/unlink_item.c	func_01B0B6A8	EgoListItm_unlink	EgoListItm/EgoTaskItm/EgoTask unlink method (docs/ego-methods.tsv): removes item from its doubly-linked ring.
-overlays/shared/task/task_init.c	func_01B0B818	EgoTaskItm_run	EgoTaskItm run method (docs/ego-methods.tsv): unlinks self and sets removed=1 when flags & 1, else removed=0.
-overlays/shared/task/task_init.c	func_01B0B8A8	EgoTask_init	Initializes EgoTask (klass = D_01B02790, self-linked ring, callback func and context).
+overlays/shared/ego/node/unlink_item.c	func_01B0B6A8	EgoListItm_unlink	EgoListItm/EgoTaskItm/EgoTask unlink method (docs/ego-methods.tsv): removes item from its doubly-linked ring.
+overlays/shared/ego/task/task_init.c	func_01B0B818	EgoTaskItm_run	EgoTaskItm run method (docs/ego-methods.tsv): unlinks self and sets removed=1 when flags & 1, else removed=0.
+overlays/shared/ego/task/task_init.c	func_01B0B8A8	EgoTask_init	Initializes EgoTask (klass = D_01B02790, self-linked ring, callback func and context).
 overlays/shared/ego/task/task.c	func_01B0B9C8	EgoTask_run	EgoTask run method (docs/ego-methods.tsv): unlinks self if flags & 1, otherwise invokes a->obj->func(&call).
 overlays/shared/ego/task/task.c	func_01B0BAB0	EgoListTag_init	Initializes EgoListTag (klass = D_01B027B8) and initializes its empty ring.
-overlays/shared/task/list_append.c	func_01B0BB38	EgoListTag_push_back	Inserts an EgoListItm at the tail of an EgoListTag circular ring.
-overlays/shared/task/task_queue_init.c	func_01B0BBF8	EgoTaskTag_init	Initializes EgoTaskTag (klass = D_01B027D8), empties its ring, and sets idle flag=1.
+overlays/shared/ego/node/list_append.c	func_01B0BB38	EgoListTag_push_back	Inserts an EgoListItm at the tail of an EgoListTag circular ring.
+overlays/shared/ego/task/task_queue_init.c	func_01B0BBF8	EgoTaskTag_init	Initializes EgoTaskTag (klass = D_01B027D8), empties its ring, and sets idle flag=1.
 overlays/shared/ego/task/task_queue.c	func_01B0BCB0	EgoTaskTag_push_back	Appends a task item to EgoTaskTag ring and clears the idle bit (flags &= ~1).
 overlays/shared/ego/task/task_queue.c	func_01B0BD50	EgoTaskTag_run_tasks	EgoTaskTag runTasks method (docs/ego-methods.tsv): dispatches EGO_TASK_RUN across ring items when unpaused and marks idle when empty.
-overlays/shared/sound/sound_init.c	func_01B0A260	EgoSe_start	Sets EgoSe delay and arms pending sound trigger flag (flags |= 1).
-overlays/shared/sound/sound_init.c	func_01B0A2A8	EgoSe_init_base	ROM 09047 0x01B0A2A8: inner constructor, installs no other class; called only from 0x01B0A088 (EgoSe_init), the outer constructor of "EgoSe" (same role at all 114 addresses, 114 containers). ORDER: apply before any ready or R90x row that gives EgoSe_init to the outer constructor [here: line 28; 09047 0x01B0A2A8]
-overlays/shared/sound/sound_visit.c	func_01B0A370	EgoSe_visit	Visits EgoSe position/frame, counts down delay to trigger op_oef2_se_on/op_oef2_se_3d_on, or updates 3D sound position via op_oef2_se_3d_move.
-overlays/shared/particle/ego_particle_node_free.c	func_01B0AA50	EgoNdPart_free	Frees EgoNdPart particle via _pppAllFreePObject on its HeapMgr and invokes parent cleanup.
-overlays/shared/particle/particle_controls.c	func_01B0AB00	EgoNdPart_set_delay	Sets EgoNdPart start delay field from control message.
-overlays/shared/particle/particle_controls.c	func_01B0AB38	EgoNdPart_set_active	Clears or sets EgoNdPart suspended flag (bit 2) based on a->val.
-overlays/shared/particle/particle_controls.c	func_01B0ABA8	EgoNdPart_start_color_fade	Starts linear color fade on EgoNdPart from current particle.scale/4096 to targetColor over a->time frames.
-overlays/shared/particle/particle_node.c	func_01B0ACD8	EgoNdPart_init_base	ROM 09047 0x01B0ACD8: inner constructor, installs no other class; called only from 0x01B0A8F8 (EgoNdPart_init), the outer constructor of "EgoNdPart" (same role at all 115 addresses, 115 containers). ORDER: apply before any ready or R90x row that gives EgoNdPart_init to the outer constructor [here: line 11; 09047 0x01B0ACD8]
-overlays/shared/particle/particle_node.c	func_01B0ADE0	EgoNdPart_stop	Stops EgoNdPart particle via _pppAllFreePObject unless already finished (flags & 4).
-overlays/shared/particle/particle_update.c	func_01B091B8	EgoNdPart_visit	EgoNdPart visit method: steps delay/color fade, builds world/view/screen matrices, runs _pppRunPart, destroys when done, and fires callbacks.
-overlays/shared/particle/particle_run.c	func_01B0B568	ego_ppp_run_part	Selects g_PppCurrentHeapMgr = heap and invokes _pppRunPart(part, flags).
-overlays/shared/math/vector_length.c	func_01B05540	ego_vec3_len	Computes 3-component vector length sqrt(x^2 + y^2 + z^2) in VU0.
+overlays/shared/ego/sound/sound_init.c	func_01B0A260	EgoSe_start	Sets EgoSe delay and arms pending sound trigger flag (flags |= 1).
+overlays/shared/ego/sound/sound_init.c	func_01B0A2A8	EgoSe_init_base	ROM 09047 0x01B0A2A8: inner constructor, installs no other class; called only from 0x01B0A088 (EgoSe_init), the outer constructor of "EgoSe" (same role at all 114 addresses, 114 containers). ORDER: apply before any ready or R90x row that gives EgoSe_init to the outer constructor [here: line 28; 09047 0x01B0A2A8]
+overlays/shared/ego/sound/sound_visit.c	func_01B0A370	EgoSe_visit	Visits EgoSe position/frame, counts down delay to trigger op_oef2_se_on/op_oef2_se_3d_on, or updates 3D sound position via op_oef2_se_3d_move.
+overlays/shared/ego/particle/particle_node_free.c	func_01B0AA50	EgoNdPart_free	Frees EgoNdPart particle via _pppAllFreePObject on its HeapMgr and invokes parent cleanup.
+overlays/shared/ego/particle/particle_controls.c	func_01B0AB00	EgoNdPart_set_delay	Sets EgoNdPart start delay field from control message.
+overlays/shared/ego/particle/particle_controls.c	func_01B0AB38	EgoNdPart_set_active	Clears or sets EgoNdPart suspended flag (bit 2) based on a->val.
+overlays/shared/ego/particle/particle_controls.c	func_01B0ABA8	EgoNdPart_start_color_fade	Starts linear color fade on EgoNdPart from current particle.scale/4096 to targetColor over a->time frames.
+overlays/shared/ego/particle/particle_node.c	func_01B0ACD8	EgoNdPart_init_base	ROM 09047 0x01B0ACD8: inner constructor, installs no other class; called only from 0x01B0A8F8 (EgoNdPart_init), the outer constructor of "EgoNdPart" (same role at all 115 addresses, 115 containers). ORDER: apply before any ready or R90x row that gives EgoNdPart_init to the outer constructor [here: line 11; 09047 0x01B0ACD8]
+overlays/shared/ego/particle/particle_node.c	func_01B0ADE0	EgoNdPart_stop	Stops EgoNdPart particle via _pppAllFreePObject unless already finished (flags & 4).
+overlays/shared/ego/particle/particle_update.c	func_01B091B8	EgoNdPart_visit	EgoNdPart visit method: steps delay/color fade, builds world/view/screen matrices, runs _pppRunPart, destroys when done, and fires callbacks.
+overlays/shared/ego/particle/particle_run.c	func_01B0B568	ego_ppp_run_part	Selects g_PppCurrentHeapMgr = heap and invokes _pppRunPart(part, flags).
+overlays/shared/ego/math/vector_length.c	func_01B05540	ego_vec3_len	Computes 3-component vector length sqrt(x^2 + y^2 + z^2) in VU0.
 overlays/shared/ego/math/matrix_multiply_o0.c	func_01B07F98	ego_mtx_mul	Computes 4x4 matrix product out = m0 * m1 in VU0 bracketed by DIntr/EIntr.
-overlays/shared/math/vector_sum.c	func_01B08068	ego_vec3_add	Adds 3-component vectors v0.xyz = v1.xyz + v2.xyz in VU0.
-overlays/shared/math/scale_vector.c	func_01B09888	ego_vec3_scale	Scales a 3-component vector dst.xyz = src.xyz * s in VU0.
-overlays/shared/math/square_root.c	func_01B0AF38	ego_sqrtf	Computes scalar float square root using VU0 vsqrt.
-overlays/shared/target/flying_target.c	func_01B00F48	ego_chr_is_flying	Returns 1 if MsGetChrModelID(chr_id) is in the flying-model whitelist (0x1071..0x108C), else MsGetChrFly(chr_id) != 0.
-overlays/shared/math/angle_conversion.c	func_01B07238	ego_dir_rad_to_yaw	Converts battle character facing radians to Ego yaw radians (3*pi/2 - rad).
-overlays/shared/math/angle_conversion.c	func_01B07278	ego_rad_to_angle16	Converts radians to 16-bit full-turn angle units (rad * 32768 / pi).
-overlays/shared/character/character_yaw.c	func_01B072D8	ego_chr_get_yaw16	Reads MsGetChrDir(id) and converts it to a 16-bit Ego yaw angle.
-overlays/shared/target/battle_targets.c	func_01B028F8	ego_targets_update_btl_pos	Populates target battle positions D_01B00500[i] via MsGetChrBtlPos for all D_01B004E4 targets.
-overlays/shared/target/battle_targets.c	func_01B02980	ego_root_mat_init	Initializes the root identity EgoStdMat (D_01B00690) with zero pos/rot and unit scale nodes.
-overlays/shared/target/battle_targets.c	func_01B02A60	ego_targets_init_battle	Initializes battle effect targets (MsGetEff2Chr, MsGetTargetList, target positions, ground Y, and root EgoStdMat).
-overlays/shared/target/battle_targets.c	func_01B02B28	ego_targets_init_simple	Stores effect id and initializes root EgoStdMat without querying battle target lists.
-overlays/shared/target/battle_targets.c	func_01B02B38	ego_sync_camera_and_pause	Copies screen/camera matrices into Ego and PPP globals and updates pause flags from Sg_GetCurExecFrames().
-overlays/shared/math/matrix_rotation.c	func_01B088C8	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (shared/ego/math/rotation_xyz.inc.c).
+overlays/shared/ego/math/vector_sum.c	func_01B08068	ego_vec3_add	Adds 3-component vectors v0.xyz = v1.xyz + v2.xyz in VU0.
+overlays/shared/ego/math/scale_vector.c	func_01B09888	ego_vec3_scale	Scales a 3-component vector dst.xyz = src.xyz * s in VU0.
+overlays/shared/ego/math/square_root.c	func_01B0AF38	ego_sqrtf	Computes scalar float square root using VU0 vsqrt.
+overlays/shared/ego/character/flying_target.c	func_01B00F48	ego_chr_is_flying	Returns 1 if MsGetChrModelID(chr_id) is in the flying-model whitelist (0x1071..0x108C), else MsGetChrFly(chr_id) != 0.
+overlays/shared/ego/math/angle_conversion.c	func_01B07238	ego_dir_rad_to_yaw	Converts battle character facing radians to Ego yaw radians (3*pi/2 - rad).
+overlays/shared/ego/math/angle_conversion.c	func_01B07278	ego_rad_to_angle16	Converts radians to 16-bit full-turn angle units (rad * 32768 / pi).
+overlays/shared/ego/character/character_yaw.c	func_01B072D8	ego_chr_get_yaw16	Reads MsGetChrDir(id) and converts it to a 16-bit Ego yaw angle.
+overlays/shared/ego/character/battle_targets.c	func_01B028F8	ego_targets_update_btl_pos	Populates target battle positions D_01B00500[i] via MsGetChrBtlPos for all D_01B004E4 targets.
+overlays/shared/ego/character/battle_targets.c	func_01B02980	ego_root_mat_init	Initializes the root identity EgoStdMat (D_01B00690) with zero pos/rot and unit scale nodes.
+overlays/shared/ego/character/battle_targets.c	func_01B02A60	ego_targets_init_battle	Initializes battle effect targets (MsGetEff2Chr, MsGetTargetList, target positions, ground Y, and root EgoStdMat).
+overlays/shared/ego/character/battle_targets.c	func_01B02B28	ego_targets_init_simple	Stores effect id and initializes root EgoStdMat without querying battle target lists.
+overlays/shared/ego/character/battle_targets.c	func_01B02B38	ego_sync_camera_and_pause	Copies screen/camera matrices into Ego and PPP globals and updates pause flags from Sg_GetCurExecFrames().
+overlays/shared/ego/math/matrix_rotation.c	func_01B088C8	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (shared/ego/math/rotation_xyz.inc.c).
 overlays/group11/09251_electrocute/integer_rotation.c	func_01B0D388	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (shared/ego/math/rotation_xyz.inc.c).
 overlays/shared/ego/math/vector_math.c	func_01B0B768	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (shared/ego/math/rotation_xyz.inc.c).
-overlays/shared/math/matrix_rotation.c	func_01B08B50	ego_mtx_rot_yxz	Builds 4x4 Euler rotation matrix Ry * Rx * Rz from 16-bit angles.
-overlays/shared/math/matrix_rotation.c	func_01B08DD8	ego_mtx_rot_yzx	Builds 4x4 Euler rotation matrix Ry * Rz * Rx from 16-bit angles.
-overlays/shared/math/matrix_rotation.c	func_01B09060	ego_mtx_rot_zyx	Builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles.
-overlays/shared/math/matrix_rotation.c	func_01B092E8	ego_mtx_rot_xzy	Builds 4x4 Euler rotation matrix Rx * Rz * Ry from 16-bit angles.
-overlays/shared/math/matrix_rotation.c	func_01B09570	EgoStdMat_init_base	ROM 09047 0x01B09570: inner constructor, installs no other class; called only from 0x01B08798 (EgoStdMat_init), the outer constructor of "EgoStdMat" (same role at all 116 addresses, 116 containers). ORDER: apply before any ready or R90x row that gives EgoStdMat_init to the outer constructor [here: line 263; 09047 0x01B09570]
-overlays/shared/motion/transform_update.c	func_01B09630	EgoStdMat_visit	EgoStdMat visit method: visits pos/rot/scale/parent nodes and composes local and world rotation/transform matrices.
-overlays/shared/math/trajectory_math.c	func_01B0BE70	ego_ray_sphere_hit	Tests ray-sphere intersection and writes nearest hit distance to ray->t, returning 1 on hit.
-overlays/shared/math/trajectory_math.c	func_01B0C080	ego_vec_diff_angle_xz	Subtracts a - b and returns its XZ plane angle via ego_vec_angle_xz.
-overlays/shared/math/trajectory_math.c	func_01B0C0E8	ego_vec_angle_xz	Computes quadrant-aware atan2(v[2], v[0]) in radians (or 2*pi if both are zero).
-overlays/shared/math/trajectory_math.c	func_01B0C390	ego_vec_angle_yw	Computes quadrant-aware atan2(v[3], v[1]) in radians (or 2*pi if both are zero).
-overlays/shared/math/trajectory_math.c	func_01B0C650	ego_vec_angle_wy	Computes quadrant-aware atan2(v[1], v[3]) in radians (or 2*pi if both are zero).
-overlays/shared/math/trajectory_math.c	func_01B0C910	ego_solve_arc_intercept	Solves quadratic orbit/arc intercept equation returning nearest/farthest distance *dist and -atan2(y, x) into *angle.
+overlays/shared/ego/math/matrix_rotation.c	func_01B08B50	ego_mtx_rot_yxz	Builds 4x4 Euler rotation matrix Ry * Rx * Rz from 16-bit angles.
+overlays/shared/ego/math/matrix_rotation.c	func_01B08DD8	ego_mtx_rot_yzx	Builds 4x4 Euler rotation matrix Ry * Rz * Rx from 16-bit angles.
+overlays/shared/ego/math/matrix_rotation.c	func_01B09060	ego_mtx_rot_zyx	Builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles.
+overlays/shared/ego/math/matrix_rotation.c	func_01B092E8	ego_mtx_rot_xzy	Builds 4x4 Euler rotation matrix Rx * Rz * Ry from 16-bit angles.
+overlays/shared/ego/math/matrix_rotation.c	func_01B09570	EgoStdMat_init_base	ROM 09047 0x01B09570: inner constructor, installs no other class; called only from 0x01B08798 (EgoStdMat_init), the outer constructor of "EgoStdMat" (same role at all 116 addresses, 116 containers). ORDER: apply before any ready or R90x row that gives EgoStdMat_init to the outer constructor [here: line 263; 09047 0x01B09570]
+overlays/shared/ego/math/transform_update.c	func_01B09630	EgoStdMat_visit	EgoStdMat visit method: visits pos/rot/scale/parent nodes and composes local and world rotation/transform matrices.
+overlays/shared/ego/math/trajectory_math.c	func_01B0BE70	ego_ray_sphere_hit	Tests ray-sphere intersection and writes nearest hit distance to ray->t, returning 1 on hit.
+overlays/shared/ego/math/trajectory_math.c	func_01B0C080	ego_vec_diff_angle_xz	Subtracts a - b and returns its XZ plane angle via ego_vec_angle_xz.
+overlays/shared/ego/math/trajectory_math.c	func_01B0C0E8	ego_vec_angle_xz	Computes quadrant-aware atan2(v[2], v[0]) in radians (or 2*pi if both are zero).
+overlays/shared/ego/math/trajectory_math.c	func_01B0C390	ego_vec_angle_yw	Computes quadrant-aware atan2(v[3], v[1]) in radians (or 2*pi if both are zero).
+overlays/shared/ego/math/trajectory_math.c	func_01B0C650	ego_vec_angle_wy	Computes quadrant-aware atan2(v[1], v[3]) in radians (or 2*pi if both are zero).
+overlays/shared/ego/math/trajectory_math.c	func_01B0C910	ego_solve_arc_intercept	Solves quadratic orbit/arc intercept equation returning nearest/farthest distance *dist and -atan2(y, x) into *angle.
 overlays/shared/ego/character/chr.c	func_01B04A98	EgoChr_cloth_reset	Resets character cloth simulation via Ch_ClothReset2(c->chr).
 overlays/shared/ego/character/chr.c	func_01B04AE8	EgoChr_calc_elements	Updates skeleton elements via Ch_CalcElement on the character and its two weapon handles.
 overlays/shared/ego/character/chr.c	func_01B04BB0	EgoChr_get_scale	Reads character XYZ scale and Ch_GetDataScale(c->chr) * 0.001f into output vec4.
@@ -773,11 +773,11 @@ overlays/shared/battle/cast_motion_wait.c	func_01B00938	effect_run_camera_tasks	
 overlays/shared/battle/cast_motion_wait.c	func_01B00988	effect_run_update_tasks	Identical body to shared/task/tasks_update.c (runs task group 0 then task group 2).
 overlays/shared/particle/particles_wait.c	func_01B00CE8	effect_poll_particles_and_terminate	Polls particle_mgr_update; once it returns 1, switches task to effect_task_terminate_after_delay with a 3-frame delay.
 overlays/shared/particle/particles_poll.c	ovl_09062_0e08	effect_script_particles_poll	Polls both EffectScript and particle_mgr_update; once both return 1, switches task to effect_task_terminate_after_delay with a 3-frame delay.
-overlays/shared/ego/background_fade.c	func_01B07AC0	EgoBgVal_start_fade	Starts a background/fog color fade on EgoBgVal (mode!=0 exponential approach, mode==0 linear delta).
-overlays/shared/ego/background_threshold_fade.c	func_01B0EAF8	EgoBgVal_start_fade_with_threshold	Starts an EgoBgVal fade, sets bit 2 (auto-detach on threshold), and stores endThreshold.
-overlays/shared/draw/screen/background_init.c	func_01B07C08	EgoBgVal_init_base	ROM 09086 0x01B0EB60: inner constructor, installs no other class; called only from 0x01B0E8E8 (EgoBgVal_init), the outer constructor of "EgoBgVal" (same role at all 73 addresses, 73 containers). ORDER: apply before any ready or R90x row that gives EgoBgVal_init to the outer constructor [here: line 11; 09086 0x01B0EB60]
-overlays/shared/draw/screen/background_restore.c	func_01B07D40	EgoBgVal_restore	Detaches EgoBgVal node and restores original back color, fog color, color scale (1.0), and render flags.
-overlays/shared/draw/screen/background_visit.c	func_01B07DF0	EgoBgVal_visit	Visits EgoBgVal children, steps color/ambient fade via VU0, updates yiSetColorScale/BackColor/FogColor, and toggles map render below darkThreshold.
+overlays/shared/ego/draw/background_fade.c	func_01B07AC0	EgoBgVal_start_fade	Starts a background/fog color fade on EgoBgVal (mode!=0 exponential approach, mode==0 linear delta).
+overlays/shared/ego/draw/background_threshold_fade.c	func_01B0EAF8	EgoBgVal_start_fade_with_threshold	Starts an EgoBgVal fade, sets bit 2 (auto-detach on threshold), and stores endThreshold.
+overlays/shared/ego/draw/background_init.c	func_01B07C08	EgoBgVal_init_base	ROM 09086 0x01B0EB60: inner constructor, installs no other class; called only from 0x01B0E8E8 (EgoBgVal_init), the outer constructor of "EgoBgVal" (same role at all 73 addresses, 73 containers). ORDER: apply before any ready or R90x row that gives EgoBgVal_init to the outer constructor [here: line 11; 09086 0x01B0EB60]
+overlays/shared/ego/draw/background_restore.c	func_01B07D40	EgoBgVal_restore	Detaches EgoBgVal node and restores original back color, fog color, color scale (1.0), and render flags.
+overlays/shared/ego/draw/background_visit.c	func_01B07DF0	EgoBgVal_visit	Visits EgoBgVal children, steps color/ambient fade via VU0, updates yiSetColorScale/BackColor/FogColor, and toggles map render below darkThreshold.
 overlays/shared/ego/effect_tick.c	func_01B01678	ego_effect_wait_ready	Polls et/tex/sound cues, signals MsEffectReady(handle, 1), and waits for MsEffectMotionLevel>0 before entering state 4.
 overlays/shared/ego/task/wait_ready.c	ovl_09386_3c28	ego_effect_wait_ready	Identical body to shared/ego/effect_tick.c:func_01B01678 (waits for cues, MsEffectReady(h,1), MsEffectMotionLevel>0).
 overlays/shared/ego/task/immediate_ready.c	func_01B031B8	ego_effect_wait_ready_immediate	Polls et/tex/sound cues, calls MsEffectReady(handle, 0), and enters state 4 immediately without waiting for MsEffectMotionLevel.
@@ -785,28 +785,28 @@ overlays/shared/ego/effect_tick.c	func_01B01758	ego_effect_tick	Main Ego overlay
 overlays/shared/ego/task/tick.c	ovl_09539_p6_3278	ego_effect_tick	Identical body to shared/ego/effect_tick.c:func_01B01758 (main Ego overlay per-frame tick).
 overlays/shared/ego/task/task_start.c	func_01B031D8	ego_effect_start_task	Initializes an EgoTask with the overlay's main task callback, pushes it to EgoTaskTag, and resets state=0.
 overlays/shared/ego/group_scene_start.c	func_01B02F38	ego_group_effect_start	Initializes EgoGroupEffect's embedded EgoTask, pushes it to EgoTaskTag, and clears state and elapsed timers.
-overlays/shared/character/bone_matrix_init.c	ovl_09114_1b1a0	EgoBoneMat_init_base	ROM 09114 0x01B1B1A0: inner constructor, installs no other class; called only from 0x01B1B070 (EgoBoneMat_init), the outer constructor of "EgoBoneMat" (same role at all 21 addresses, 21 containers). ORDER: apply before any ready or R90x row that gives EgoBoneMat_init to the outer constructor [here: line 6; 09114 0x01B1B1A0]
-overlays/shared/character/bone_matrix_update.c	func_01B1B280	EgoBoneMat_visit	Visits EgoBoneMat position/rotation/scale tracks, fetches character bone matrix via Ch_ElemGetMatrix, and builds combined world/rotation matrices.
-overlays/shared/math/translation_init.c	ovl_09114_18598	EgoRtPos2_init_base	ROM 09114 0x01B18598: inner constructor, installs no other class; called only from 0x01B18468 (EgoRtPos2_init), the outer constructor of "EgoRtPos2" (same role at all 19 addresses, 19 containers). ORDER: apply before any ready or R90x row that gives EgoRtPos2_init to the outer constructor [here: line 4; 09114 0x01B18598]
-overlays/shared/math/translation_update.c	func_01B18620	EgoRtPos2_visit	Visits EgoRtPos2 parent matrix node and transforms local offset by parent matrix via sceVu0ApplyMatrix.
-overlays/shared/ego/translation_visit.c	func_01B08508	EgoRtPos2_visit	Identical body to shared/math/translation_update.c (EgoRtPos2_visit).
-overlays/shared/character/character_angle_init.c	func_01B08398	EgoChrAng_init	Calls EgoIVec_init, assigns EgoChrAng vtable, and clears angle fields.
-overlays/shared/math/angle_base_init.c	func_01B084E0	EgoIVec_init	Attaches EgoIVec base node and zeroes its integer vector components (w20, w24, w28, w30).
-overlays/shared/character/character_angle_update.c	func_01B08580	EgoChrAng_visit	Visits EgoChrAng children and sets yaw component w24 = ego_chr_get_yaw16(chr) + offset.
+overlays/shared/ego/character/bone_matrix_init.c	ovl_09114_1b1a0	EgoBoneMat_init_base	ROM 09114 0x01B1B1A0: inner constructor, installs no other class; called only from 0x01B1B070 (EgoBoneMat_init), the outer constructor of "EgoBoneMat" (same role at all 21 addresses, 21 containers). ORDER: apply before any ready or R90x row that gives EgoBoneMat_init to the outer constructor [here: line 6; 09114 0x01B1B1A0]
+overlays/shared/ego/character/bone_matrix_update.c	func_01B1B280	EgoBoneMat_visit	Visits EgoBoneMat position/rotation/scale tracks, fetches character bone matrix via Ch_ElemGetMatrix, and builds combined world/rotation matrices.
+overlays/shared/ego/math/translation_init.c	ovl_09114_18598	EgoRtPos2_init_base	ROM 09114 0x01B18598: inner constructor, installs no other class; called only from 0x01B18468 (EgoRtPos2_init), the outer constructor of "EgoRtPos2" (same role at all 19 addresses, 19 containers). ORDER: apply before any ready or R90x row that gives EgoRtPos2_init to the outer constructor [here: line 4; 09114 0x01B18598]
+overlays/shared/ego/math/translation_update.c	func_01B18620	EgoRtPos2_visit	Visits EgoRtPos2 parent matrix node and transforms local offset by parent matrix via sceVu0ApplyMatrix.
+overlays/shared/ego/translation_visit.c	func_01B08508	EgoRtPos2_visit	Identical body to shared/ego/math/translation_update.c (EgoRtPos2_visit).
+overlays/shared/ego/character/character_angle_init.c	func_01B08398	EgoChrAng_init	Calls EgoIVec_init, assigns EgoChrAng vtable, and clears angle fields.
+overlays/shared/ego/character/angle_base_init.c	func_01B084E0	EgoIVec_init	Attaches EgoIVec base node and zeroes its integer vector components (w20, w24, w28, w30).
+overlays/shared/ego/character/character_angle_update.c	func_01B08580	EgoChrAng_visit	Visits EgoChrAng children and sets yaw component w24 = ego_chr_get_yaw16(chr) + offset.
 overlays/shared/ego/math/follow_character_position_init.c	func_01B07190	EgoChrPos_init_base	ROM 09126 0x01B07788: inner constructor, installs no other class; called only from 0x01B07658 (EgoChrPos_init), the outer constructor of "EgoChrPos" (same role at all 16 addresses, 16 containers). ORDER: apply before any ready or R90x row that gives EgoChrPos_init to the outer constructor [here: line 19; 09126 0x01B07788]
 overlays/shared/ego/math/follow_character_position_update.c	func_01B07210	EgoChrPos_visit	Visits EgoChrPos and queries character position via MsGetChrCenterPos (if flag bit 0 set) or MsGetChrPos.
-overlays/shared/character/character_scale_init.c	func_01B07838	EgoChrScl_init_base	ROM 09126 0x01B07E30: inner constructor, installs no other class; called only from 0x01B07D00 (EgoChrScl_init), the outer constructor of "EgoChrScl" (same role at all 15 addresses, 15 containers). ORDER: apply before any ready or R90x row that gives EgoChrScl_init to the outer constructor [here: line 20; 09126 0x01B07E30]
-overlays/shared/character/character_scale_update.c	func_01B078E0	EgoChrScl_visit	Visits EgoChrScl, reads MsGetChrScale(chr), and scales XYZ by the stored multiplier.
-overlays/shared/color/flash_init.c	ovl_09114_12918	EgoFlash_init	Initializes EgoFlash node (assigns EgoFlash vtable, links into parent, zeroes transition state, sets drawMode=72).
-overlays/shared/color/flash_fade_start.c	func_01B02D48	EgoFlash_start_fade	Computes delta = target - current via sceVu0SubVector and sets remaining repetitions, step, and phase=0 on EgoFlash.
-overlays/group11/09489_ultima_fury/flash.c	func_01B042A8	EgoFlash_start_fade	Identical body to shared/color/flash_fade_start.c (starts color fade on EgoFlash).
-overlays/shared/color/fade_flash.c	ovl_09114_12b70	EgoFlash_start_fade_and_detach	Calls EgoFlash_start_fade and sets flags |= 1 so EgoFlash_visit auto-detaches the node upon completion.
-overlays/shared/color/flash_update.c	ovl_09114_01b12998	EgoFlash_visit	Visits EgoFlash, steps RGBA via VU0, submits op_flash_ot, resets to start (target-delta) per cycle, and detaches if flags&1.
+overlays/shared/ego/character/character_scale_init.c	func_01B07838	EgoChrScl_init_base	ROM 09126 0x01B07E30: inner constructor, installs no other class; called only from 0x01B07D00 (EgoChrScl_init), the outer constructor of "EgoChrScl" (same role at all 15 addresses, 15 containers). ORDER: apply before any ready or R90x row that gives EgoChrScl_init to the outer constructor [here: line 20; 09126 0x01B07E30]
+overlays/shared/ego/character/character_scale_update.c	func_01B078E0	EgoChrScl_visit	Visits EgoChrScl, reads MsGetChrScale(chr), and scales XYZ by the stored multiplier.
+overlays/shared/ego/draw/flash_init.c	ovl_09114_12918	EgoFlash_init	Initializes EgoFlash node (assigns EgoFlash vtable, links into parent, zeroes transition state, sets drawMode=72).
+overlays/shared/ego/draw/flash_fade_start.c	func_01B02D48	EgoFlash_start_fade	Computes delta = target - current via sceVu0SubVector and sets remaining repetitions, step, and phase=0 on EgoFlash.
+overlays/group11/09489_ultima_fury/flash.c	func_01B042A8	EgoFlash_start_fade	Identical body to shared/ego/draw/flash_fade_start.c (starts color fade on EgoFlash).
+overlays/shared/ego/draw/fade_flash.c	ovl_09114_12b70	EgoFlash_start_fade_and_detach	Calls EgoFlash_start_fade and sets flags |= 1 so EgoFlash_visit auto-detaches the node upon completion.
+overlays/shared/ego/draw/flash_update.c	ovl_09114_01b12998	EgoFlash_visit	Visits EgoFlash, steps RGBA via VU0, submits op_flash_ot, resets to start (target-delta) per cycle, and detaches if flags&1.
 overlays/group11/09489_ultima_fury/flash.c	func_01B04120	EgoFlash_visit	Identical EgoFlash_visit body via shared/color/color_transition_update.h.
-overlays/shared/ego/flash.c	func_01B0CC18	EgoFlash_visit	Identical EgoFlash_visit body via shared/color/color_transition_update.h.
+overlays/shared/ego/draw/flash.c	func_01B0CC18	EgoFlash_visit	Identical EgoFlash_visit body via shared/color/color_transition_update.h.
 overlays/group11/09199_thors_hammer/flash_clamp.c	ovl_09199_01b10518	EgoFlash_visit_clamp	EgoFlash visit variant that clamps color to target via sceVu0CopyVector on phase>=0.999 instead of resetting to target-delta.
 overlays/shared/ego/math/matrix_multiply.c	func_01B118E0	ego_mtx_mul	Identical VU0 DIntr/EIntr 4x4 matrix multiply to ovl_09047_math.c:ego_mtx_mul.
-overlays/shared/math/matrix_rotate.c	func_01B1B880	ego_mtx_rot_xyz	Identical 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles to shared/math/matrix_rotation.c:ego_mtx_rot_xyz.
+overlays/shared/ego/math/matrix_rotate.c	func_01B1B880	ego_mtx_rot_xyz	Identical 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles to shared/ego/math/matrix_rotation.c:ego_mtx_rot_xyz.
 overlays/group11/09231_rifle/scene.c	func_01B008A8	rcef_ovl_init	RCEF overlay init entrypoint: calls rcefMainInit and spawns root task via rcefMainCreateTask.
 overlays/group11/09231_rifle/scene.c	func_01B00918	rcef_ovl_fini	RCEF overlay teardown entrypoint: calls rcefMainFini(&D_00313CB0) and returns 0.
 overlays/group11/09231_rifle/scene.c	func_01B00940	rcef_ovl_set_env	RCEF overlay pre-draw env entrypoint: calls rcefMainSetEnv(&D_00313CB0) and returns 0.
@@ -1078,9 +1078,9 @@ overlays/group11/09609_wakka_reels/cleanup.c	func_01B06980	reels_scene_cleanup_u
 overlays/group11/09609_wakka_reels/weapon_fade.c	func_01B071E0	effect_caster_weapon_fade_in	Shows caster weapon and fades transparency to 1.0f over 10 frames via Ch_SetTransparent
 overlays/shared/ego/math/base_character_position_init.c	func_01B07D30	EgoChrPos2_init_base	ROM 09048 0x01B07D30: inner constructor, installs no other class; called only from 0x01B07C00 (EgoChrPos2_init), the outer constructor of "EgoChrPos2" (same role at all 12 addresses, 12 containers). ORDER: apply before any ready or R90x row that gives EgoChrPos2_init to the outer constructor [here: line 14; 09048 0x01B07D30]
 overlays/shared/ego/math/base_character_position_update.c	func_01B07DE8	EgoChrPos2_visit	Visits EgoChrPos2 node, dispatches modes 0..6 to query target character/bone position and adds off_x/y/z
-overlays/shared/character/bone_init.c	ovl_09386_83e8	EgoBonePos_init	Initializes EgoBonePos node (attaches via EgoNode_attach, sets f2c=1, stores chr/bone args, sets EgoBonePos vtable)
-overlays/shared/character/bone_visit.c	ovl_09386_84c8	EgoBonePos_visit	EgoBonePos::visit (docs/ego-methods.tsv): queries bone position via Ch_ElemGetPos and adds local offset
-overlays/shared/task/timed/pop_ring.c	func_01B0FD40	EgoRing_pop	Consumes cnt entries from EgoRing circular buffer, advancing head byte offset and wrapping secondary segment count
+overlays/shared/ego/character/bone_init.c	ovl_09386_83e8	EgoBonePos_init	Initializes EgoBonePos node (attaches via EgoNode_attach, sets f2c=1, stores chr/bone args, sets EgoBonePos vtable)
+overlays/shared/ego/character/bone_visit.c	ovl_09386_84c8	EgoBonePos_visit	EgoBonePos::visit (docs/ego-methods.tsv): queries bone position via Ch_ElemGetPos and adds local offset
+overlays/shared/ego/node/pop_ring.c	func_01B0FD40	EgoRing_pop	Consumes cnt entries from EgoRing circular buffer, advancing head byte offset and wrapping secondary segment count
 overlays/shared/ego/node/reserve_ring.c	func_01B0FC10	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
 overlays/group11/09433_ring_appearance/ring_reserve.c	func_01B03E28	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
 overlays/shared/ego/node/full_reserve_ring.c	func_01B0A8D8	EgoRing_reserve_full_wrap	Reserves slots in EgoRing circular buffer with P6_FULL_WRAP wraparound semantics via ReserveRing
@@ -1088,7 +1088,7 @@ overlays/group11/09197_pain/ring_reservation.c	func_01B0A4F8	EgoRing_init	Attach
 overlays/group11/09197_pain/ring_reservation.c	func_01B0A588	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
 overlays/group11/09197_pain/emitter_slots.c	func_01B0A928	EgoAncBld_reserve	EgoAncBld (EgoRing subclass) ring-buffer slot reservation via ReserveRing immediately preceding EgoAncBld::visit
 overlays/group11/09197_pain/emitter_slots.c	func_01B0AA58	EgoAncBld_pop	EgoAncBld (EgoRing subclass) ring-buffer consumption via ConsumeRingSegments immediately preceding EgoAncBld::visit
-overlays/shared/ego/arc_point_add.c	ovl_09114_119a8	EgoThCst_add_bp	Calls KeThCp_AddBp on EgoThCst thunderbolt control point (p+0x30) and node buffer (p+0x50); called by EgoThCst::visit
+overlays/shared/ego/particle/arc_point_add.c	ovl_09114_119a8	EgoThCst_add_bp	Calls KeThCp_AddBp on EgoThCst thunderbolt control point (p+0x30) and node buffer (p+0x50); called by EgoThCst::visit
 overlays/shared/ego/task/hooked_tick.c	ovl_09522_2a28	ego_effect_tick_hooked	Same main Ego overlay per-frame tick as ego_effect_tick, plus timing hook call func_002B37A0() at entry
 overlays/shared/ego/task/summon_task_start.c	func_01B01AC8	ego_effect_start_task_reset_frame	Same EgoTask init/push as ego_effect_start_task, plus clears frame counter w28=0 before state=0
 overlays/shared/character/caster_bone_position.c	ovl_09285_0d98	effect_get_caster_bone_pos_indexed	Queries caster (-1) bone world position using bone index looked up from g_ovl_tbl[idx]
@@ -1138,38 +1138,38 @@ overlays/group11/09609_wakka_reels/result_strip.c	func_01B036E0	reels_slot_draw	
 overlays/group11/09609_wakka_reels/elemental_hit.c	func_01B04478	reels_elem_hit_start_with_se	Variant of reels_elem_hit_start that also triggers 3D SE (effect_se_3d_play) and controller vibration
 overlays/shared/ego/camera/camera_sources.c	func_01B10CE8	EgoCam_set_eye_src	Sets or clears EgoCam vector30Source (unk128) node providing eye target position
 overlays/shared/ego/camera/camera_sources.c	func_01B10D08	EgoCam_set_target_src	Sets or clears EgoCam vector50Source (unk12C) node providing look-at target position
-overlays/shared/camera/camera_positions.c	func_01B10D28	EgoCam_set_target	Writes command->vector to both current (vec40) and goal (vec50) look-at target slots of EgoCam
-overlays/shared/camera/camera_positions.c	func_01B10D48	EgoCam_set_target_goal	Writes command->vector to goal look-at target slot (vec50) of EgoCam for smooth damping
-overlays/shared/camera/camera_positions.c	func_01B10D68	EgoCam_set_eye	Writes command->vector to both current (vec20) and goal (vec30) eye position slots of EgoCam
-overlays/shared/camera/camera_eye_damping.c	func_01B10D88	EgoCam_set_eye_damp	Selects exponential damping mode (b13A=0) and sets eye damping factor vec60[0] on EgoCam
-overlays/shared/camera/camera_target_damping.c	func_01B10DA0	EgoCam_set_target_damp	Selects exponential damping mode (b139=0) and sets look-at target damping factor vec60[1] on EgoCam
-overlays/shared/camera/camera_orbit.c	func_01B10DB8	EgoCam_start_orbit	Starts 3-axis orbit/roll interpolation (mode 0 exponential, mode 1 linear), sets u130|=9, and caches eye-target delta vA0
-overlays/shared/camera/camera_orbit.c	func_01B10F48	EgoCam_set_roll	Sets EgoCam roll angle (f7C=f8C) from s16 angle * pi/32768 and clears z-orbit progress
+overlays/shared/ego/camera/camera_positions.c	func_01B10D28	EgoCam_set_target	Writes command->vector to both current (vec40) and goal (vec50) look-at target slots of EgoCam
+overlays/shared/ego/camera/camera_positions.c	func_01B10D48	EgoCam_set_target_goal	Writes command->vector to goal look-at target slot (vec50) of EgoCam for smooth damping
+overlays/shared/ego/camera/camera_positions.c	func_01B10D68	EgoCam_set_eye	Writes command->vector to both current (vec20) and goal (vec30) eye position slots of EgoCam
+overlays/shared/ego/camera/command_eye_damping.c	func_01B10D88	EgoCam_set_eye_damp	Selects exponential damping mode (b13A=0) and sets eye damping factor vec60[0] on EgoCam
+overlays/shared/ego/camera/command_target_damping.c	func_01B10DA0	EgoCam_set_target_damp	Selects exponential damping mode (b139=0) and sets look-at target damping factor vec60[1] on EgoCam
+overlays/shared/ego/camera/camera_orbit.c	func_01B10DB8	EgoCam_start_orbit	Starts 3-axis orbit/roll interpolation (mode 0 exponential, mode 1 linear), sets u130|=9, and caches eye-target delta vA0
+overlays/shared/ego/camera/camera_orbit.c	func_01B10F48	EgoCam_set_roll	Sets EgoCam roll angle (f7C=f8C) from s16 angle * pi/32768 and clears z-orbit progress
 overlays/shared/ego/camera/camera_roll.c	func_01B0ECC8	EgoCam_set_roll_rad	Sets EgoCam roll angle (0x7C=0x8C) directly from radian value and converts to s16 angle at 0x94
-overlays/shared/camera/camera_offset.c	func_01B10F88	EgoCam_set_screen_offset	Sets both current (vB0) and goal (vC0) screen offset vectors on EgoCam
-overlays/shared/camera/camera_offset.c	func_01B10FB8	EgoCam_start_screen_offset	Starts damped screen-offset transition toward p04 with rates p08 in mode 0 or 1 on EgoCam
-overlays/shared/camera/camera_offset.c	func_01B11078	EgoCam_start_eye_ramp	Starts linear eye position ramp (b13A=1) from current vec20 to target vector over rate seconds on EgoCam
-overlays/shared/ego/camera_init.c	func_01B110D8	EgoCam_start_depth_ramp	Starts screen-depth (ScrDpt) transition from current f68 to distance with rate for mode < 2 on EgoCam
-overlays/shared/ego/camera_init.c	func_01B11120	EgoCam_set_flag	Sets or clears bit (1 << shift) in EgoCam flags word w130
-overlays/shared/ego/camera_init.c	func_01B11168	EgoCam_init	Initializes EgoCam node, acquires MsEffectCameraGet(1,0,7), queries ScrDpt, pauses special camera, and resets camera move
+overlays/shared/ego/camera/camera_offset.c	func_01B10F88	EgoCam_set_screen_offset	Sets both current (vB0) and goal (vC0) screen offset vectors on EgoCam
+overlays/shared/ego/camera/camera_offset.c	func_01B10FB8	EgoCam_start_screen_offset	Starts damped screen-offset transition toward p04 with rates p08 in mode 0 or 1 on EgoCam
+overlays/shared/ego/camera/camera_offset.c	func_01B11078	EgoCam_start_eye_ramp	Starts linear eye position ramp (b13A=1) from current vec20 to target vector over rate seconds on EgoCam
+overlays/shared/ego/camera/camera_init.c	func_01B110D8	EgoCam_start_depth_ramp	Starts screen-depth (ScrDpt) transition from current f68 to distance with rate for mode < 2 on EgoCam
+overlays/shared/ego/camera/camera_init.c	func_01B11120	EgoCam_set_flag	Sets or clears bit (1 << shift) in EgoCam flags word w130
+overlays/shared/ego/camera/camera_init.c	func_01B11168	EgoCam_init	Initializes EgoCam node, acquires MsEffectCameraGet(1,0,7), queries ScrDpt, pauses special camera, and resets camera move
 overlays/group11/09641_ixion_summon_short/camera_setup.c	func_01B110D8	EgoCam_start_depth_ramp	Identical EgoCam_start_depth_ramp body in 09641
 overlays/group11/09641_ixion_summon_short/camera_setup.c	func_01B11120	EgoCam_set_flag	Identical EgoCam_set_flag body in 09641
 overlays/group11/09641_ixion_summon_short/camera_setup.c	func_01B11168	EgoCam_init	Identical EgoCam_init body in 09641
 overlays/group11/09621_ultimate_jecht_shot/camera_init.c	func_01B0C270	EgoCam_init_no_pause	Variant of EgoCam_init without MsBattleSpecialCameraPause(1)
 overlays/shared/ego/camera/camera_update.c	func_01B11280	EgoCam_visit	EgoCam::visit (docs/ego-methods.tsv): visits children/sources, steps damping/orbit/depth/offset, and pushes MsCameraSet* and MsScreenOffsetID
 overlays/group11/09621_ultimate_jecht_shot/camera_update.c	func_01B0C380	EgoCam_visit_no_screen_offset	Variant of EgoCam_visit (docs/ego-methods.tsv, 09621) omitting MsScreenOffsetID
-overlays/shared/particle/path/arc_target_init.c	func_01B11CE0	EgoThTgt_init	Initializes EgoThTgt node with g_vtable_1ce0 (EgoThTgt), links into parent, and stores target/aux nodes p40/p44
-overlays/shared/particle/path/arc_target_update.c	func_01B11D58	EgoThTgt_visit	EgoThTgt::visit: visits children and p40/p44 nodes, copies p40->v20 to v20 and stores p44->v20 pointer in p3C
-overlays/shared/particle/path/arc_line_update.c	func_01B0DCA8	EgoThLine_visit	EgoThLine::visit (docs/ego-methods.tsv): updates thunderbolt line particle tracker via UpdateParticleTracker
+overlays/shared/ego/particle/arc_target_init.c	func_01B11CE0	EgoThTgt_init	Initializes EgoThTgt node with g_vtable_1ce0 (EgoThTgt), links into parent, and stores target/aux nodes p40/p44
+overlays/shared/ego/particle/arc_target_update.c	func_01B11D58	EgoThTgt_visit	EgoThTgt::visit: visits children and p40/p44 nodes, copies p40->v20 to v20 and stores p44->v20 pointer in p3C
+overlays/shared/ego/particle/arc_line_update.c	func_01B0DCA8	EgoThLine_visit	EgoThLine::visit (docs/ego-methods.tsv): updates thunderbolt line particle tracker via UpdateParticleTracker
 overlays/shared/draw/screen/screen_blur.c	ovl_09086_01b085a8	EgdBlur_visit	EgdBlur::visit (docs/ego-methods.tsv): visits children and submits fullscreen zoom-blur packet via build_blur_pkt and op_packet_add_ot_model
 overlays/shared/ego/camera/camera_projected_blur_init.c	func_01B121D0	EgdBlur2_init	Initializes EgdBlur2 node with g_vtable_21d0 (EgdBlur2), links into parent, stores transform/position, and sets fade.flags=2
 overlays/shared/ego/math/integer_vector_add_visit.c	func_01B11A78	EgoAddIVec_visit	EgoAddIVec::visit (7 EgoAddIVec containers): adds integer 4-vector n->v[0..3] into parent->v[0..3]
 overlays/shared/ego/math/vector_add_visit.c	func_01B102D8	EgoAddVec_visit	EgoAddVec::visit (6 EgoAddVec containers): adds float vector n->v20 into parent->v20 via sceVu0AddVector
-overlays/shared/math/vector_pair_init.c	func_01B106B8	ego_obj_init_base	neutral on purpose: this source is the inner constructor of EgoRtPos in 09306, 09307, 09693 and of EgoSumVec in 09086, 09196, 09577, 09645 (ROM: its only caller there installs that record), so no class name is true; same neutral name as the callee in shared/ego/object_init.c. Replaces C028 [here: line 18; 09086 0x01B106B8]
-overlays/shared/math/transform_position.c	func_01B10DF8	EgoRtPos_visit	EgoRtPos::visit (6 EgoRtPos containers): visits vector p30 and matrix p34 and transforms via sceVu0ApplyMatrix
-overlays/shared/color/flash_detach.c	ovl_09653_01b0fca8	EgoFlash_start_fade_and_detach	Identical body to shared/color/fade_flash.c: calls EgoFlash_start_fade and sets auto-detach bit 1 in f5C
-overlays/shared/color/flash_detach.c	ovl_09653_01b0fce0	EgoNode_push_front	Prepends a child node at the head of parent's circular child list and increments child_count
-overlays/shared/color/flash_detach.c	ovl_09653_01b0fd18	EgoNode_detach	Identical body to EgoNode_detach: unlinks node from parent's circular child list and clears parent pointer
+overlays/shared/ego/math/vector_pair_init.c	func_01B106B8	ego_obj_init_base	neutral on purpose: this source is the inner constructor of EgoRtPos in 09306, 09307, 09693 and of EgoSumVec in 09086, 09196, 09577, 09645 (ROM: its only caller there installs that record), so no class name is true; same neutral name as the callee in shared/ego/object_init.c. Replaces C028 [here: line 18; 09086 0x01B106B8]
+overlays/shared/ego/math/transform_position.c	func_01B10DF8	EgoRtPos_visit	EgoRtPos::visit (6 EgoRtPos containers): visits vector p30 and matrix p34 and transforms via sceVu0ApplyMatrix
+overlays/shared/ego/draw/flash_detach.c	ovl_09653_01b0fca8	EgoFlash_start_fade_and_detach	Identical body to shared/ego/draw/fade_flash.c: calls EgoFlash_start_fade and sets auto-detach bit 1 in f5C
+overlays/shared/ego/draw/flash_detach.c	ovl_09653_01b0fce0	EgoNode_push_front	Prepends a child node at the head of parent's circular child list and increments child_count
+overlays/shared/ego/draw/flash_detach.c	ovl_09653_01b0fd18	EgoNode_detach	Identical body to EgoNode_detach: unlinks node from parent's circular child list and clears parent pointer
 overlays/shared/particle/projectile/projectile_launch.c	ovl_09304_56a8	particle_projectile_start	Computes velocity from ParticleProjectile trans toward target at speed, optionally sets rot X/Y, and enqueues move task
 overlays/shared/particle/projectile/projectile_move.c	ovl_09304_5778	particle_projectile_move_task	Task advancing ParticleProjectile P8PObj toward target, invoking onMove/onHit, freeing P8PObj, drawing AnimatedTrail, and switching to trail fade
 overlays/shared/particle/trail/trail_fade.c	ovl_09304_5938	particle_projectile_trail_fade_task	Task halving ParticleProjectile AnimatedTrail steps each frame at target until 0, then marking flags|=0x8000 and freeing task
@@ -1181,7 +1181,7 @@ overlays/shared/draw/vu0_project_points.c	func_01B02AF0	vu0_project_points	Trans
 overlays/shared/ego/table_node_init.c	func_01B0A340	EgoTbl_init	Attaches and initializes an EgoTbl node with EgoTbl class vtable via EgoAttachBuffer
 overlays/shared/ego/node/ring_init.c	func_01B03D98	EgoRing_init	Attaches and initializes an EgoRing node with EgoRing class vtable via EgoAttachRing
 overlays/shared/ego/math/option_position_init.c	ovl_09339_33c8	EgoOptpos_init	Initializes EgoOptpos node (sets EgoOptpos vtable, attaches via EgoNode_attach, f2c=1, stores chr/index)
-overlays/shared/motion/position_update.c	ovl_09339_36b8	EgoOptpos_visit	EgoOptpos::visit (6 EgoOptpos containers): queries optional character point via Ch_OptposGet(chr, idx, pos20)
+overlays/shared/ego/character/position_update.c	ovl_09339_36b8	EgoOptpos_visit	EgoOptpos::visit (6 EgoOptpos containers): queries optional character point via Ch_OptposGet(chr, idx, pos20)
 overlays/shared/color/shade_pulse_start.c	ovl_09145_44b8	effect_target_shade_pulse_start	Clears flags, sets restore target RGB=(1,1,1), and enqueues effect_target_shade_pulse_task
 overlays/shared/color/shade_pulse_update.c	ovl_09145_4508	effect_target_shade_pulse_task	Two-phase shade color task: delays d0, sets target shade to (r0,g0,b0) over t0, holds d1, restores to (r1,g1,b1) over t1, then frees task
 overlays/shared/draw/screen/screen_offset_clear.c	func_01B04598	effect_clear_screen_offset	Resets screen offset to (0.0f, 0.0f) via MsScreenOffset
@@ -1240,8 +1240,8 @@ overlays/shared/light/light_control.c	ovl_09524_6c30	effect_light_mgr_task	Task 
 overlays/shared/math/look_direction.c	ovl_09525_01b035d0	mtx_look_dir	Builds orthonormal 4x4 basis matrix with normalized forward dir in row 2, horizontal right in row 0, and cross(v2,v0) in row 1
 overlays/shared/task/timed/timed_ready.c	ovl_09473_0c58	effect_wait_ready_gated	Sg_GetCurExecFrames-gated readiness check waiting on op_et_cue_busy_check(0x2000), MsEffectReady(id,0), and MsEffectMotionLevel>0
 overlays/shared/battle/overdrive/limit_draw.c	func_01B00F28	effect_limit_overlay_draw	After-OT3D draw callback capturing/restoring framebuffer, pausing scene, and drawing dim + letterbox fade for overdrive limit overlays
-overlays/shared/draw/model/model_init.c	func_01B14148	EgoOmd_init_base	ROM 09086 0x01B14148: inner constructor, installs no other class; called only from 0x01B14018 (EgoOmd_init), the outer constructor of "EgoOmd" (same role at all 5 addresses, 5 containers). ORDER: apply before any ready or R90x row that gives EgoOmd_init to the outer constructor [here: line 19; 09086 0x01B14148]
-overlays/shared/ego/omd_visit.c	func_01B141E8	EgoOmd_visit	EgoOmd::visit (docs/ego-methods.tsv, 5 containers): multiplies view matrix with node transform and submits OMD via op1_md_draw
+overlays/shared/ego/draw/model_init.c	func_01B14148	EgoOmd_init_base	ROM 09086 0x01B14148: inner constructor, installs no other class; called only from 0x01B14018 (EgoOmd_init), the outer constructor of "EgoOmd" (same role at all 5 addresses, 5 containers). ORDER: apply before any ready or R90x row that gives EgoOmd_init to the outer constructor [here: line 19; 09086 0x01B14148]
+overlays/shared/ego/draw/omd_visit.c	func_01B141E8	EgoOmd_visit	EgoOmd::visit (docs/ego-methods.tsv, 5 containers): multiplies view matrix with node transform and submits OMD via op1_md_draw
 overlays/shared/ego/node/ring_children.c	ovl_09114_01b0fdc8	EgoRing_visit_children	Visits EgoRing short children list via EgoVisitShortChildren
 overlays/shared/ego/node/ring_children.c	ovl_09114_01b0fe58	EgoRing_append_child	Appends a child node to EgoRing via EgoAppendChild
 overlays/shared/ego/node/ring_children.c	ovl_09114_01b0fe90	EgoRing_detach	Detaches an EgoRing child node via EgoDetachChild
@@ -1353,33 +1353,33 @@ overlays/shared/debug/packet_debug_lines.c	func_01B01CB0	vu0_ftoi4_xy	Identical 
 overlays/shared/debug/packet_debug_lines.c	func_01B01CC8	effect_debug_draw_line_3d	Subdivides a 3D line into 8 segments, projects and clips via sceVu0ClipScreen, and draws visible segments with effect_debug_draw_line_3d_gs
 overlays/shared/debug/packet_debug_lines.c	func_01B01E78	effect_debug_draw_axis_cross	Draws +/-50 X/Y/Z axis debug lines around SHARED_S1 via shared/debug/debug_axis_cross_draw.inc.c
 overlays/shared/debug/spatial_debug_vectors.c	func_01B01FA8	effect_debug_print_vec4_array	Prints n rows of 4 floats via func_002EF240
-overlays/shared/ego/ego_camera_matrix_visit.c	func_01B0A330	EgoCamMat_visit	EgoCamMat::visit (docs/ego-methods.tsv): updates camera-oriented EgoStdMat transform matrix from camera/parent/target nodes
+overlays/shared/ego/camera/matrix_visit.c	func_01B0A330	EgoCamMat_visit	EgoCamMat::visit (docs/ego-methods.tsv): updates camera-oriented EgoStdMat transform matrix from camera/parent/target nodes
 overlays/shared/draw/blur/projected_blur.c	func_01B08A98	EgdBlur2_visit	EgdBlur2::visit (docs/ego-methods.tsv): visits children and submits fullscreen GS blur overlay passes
-overlays/shared/math/sum_vectors.c	func_01B10738	EgoSumVec_visit	EgoSumVec::visit (same 4 containers as EgoSumVec): visits operand nodes p30 and p34 and stores sceVu0AddVector(v20, p30->v20, p34->v20)
+overlays/shared/ego/math/sum_vectors.c	func_01B10738	EgoSumVec_visit	EgoSumVec::visit (same 4 containers as EgoSumVec): visits operand nodes p30 and p34 and stores sceVu0AddVector(v20, p30->v20, p34->v20)
 overlays/shared/ego/task/priority_run_tasks.c	func_01B078F8	ego_effect_tick_tasks_first	Variant of ego_effect_tick that runs EgoTaskTag_run_tasks before visiting the root EgoCtrl tree
-overlays/shared/math/look_angle_update.c	ovl_09194_01b087d0	EgoLookAng_visit	EgoLookAng::visit (docs/ego-methods.tsv): computes look-at pitch/yaw from src0-src1 vector and lerps parent Euler angles by rate
+overlays/shared/ego/math/look_angle_update.c	ovl_09194_01b087d0	EgoLookAng_visit	EgoLookAng::visit (docs/ego-methods.tsv): computes look-at pitch/yaw from src0-src1 vector and lerps parent Euler angles by rate
 overlays/shared/ego/scene_tick.c	func_01B0DB18	ego_effect_tick	Identical body to ego_effect_tick: syncs camera/pause, visits root EgoCtrl, runs EgoTaskTag tasks, visits two EgoCtrl trees, calls MsEffectTerminate when done
 overlays/group11/09199_thors_hammer/group_position_init.c	func_01B0DE30	EgoGrpPos_init	Initializes EgoGrpPos node with g_vt_de30 (EgoGrpPos), links into parent, and stores target group pointer p30
 overlays/group11/09199_thors_hammer/group_position_update.c	func_01B0DEA8	EgoGrpPos_visit	EgoGrpPos::visit (docs/ego-methods.tsv): visits children and updates position from target group
-overlays/shared/particle/path/arc_position_sample.c	func_01B0F768	EgoThCst_sample_pos	Samples EgoThCst ParticlePath position at sampleTime/samplePeriod, clamping to lastSample and setting atEnd
+overlays/shared/ego/particle/arc_position_sample.c	func_01B0F768	EgoThCst_sample_pos	Samples EgoThCst ParticlePath position at sampleTime/samplePeriod, clamping to lastSample and setting atEnd
 overlays/group11/09199_thors_hammer/arc_emitter_update.c	func_01B0F8C0	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv): visits children and updates thunderbolt caster path control points
-overlays/group11/09199_thors_hammer/thors_hammer_particle_tracker.c	ovl_09653_01b0d238	EgoThLine_visit	EgoThLine::visit (same address as shared/particle/path/arc_line_update.c:EgoThLine_visit): calls UpdateParticleTracker
+overlays/group11/09199_thors_hammer/thors_hammer_particle_tracker.c	ovl_09653_01b0d238	EgoThLine_visit	EgoThLine::visit (same address as shared/ego/particle/arc_line_update.c:EgoThLine_visit): calls UpdateParticleTracker
 overlays/group11/09199_thors_hammer/thors_hammer_particle_tracker.c	ovl_09653_01b0d320	EgoThLine_append_child	Appends child EgoNode to tail of parent doubly-linked child list and increments parent->count
 overlays/group11/09199_thors_hammer/thors_hammer_particle_tracker.c	ovl_09653_01b0d358	EgoThLine_detach	Unlinks EgoNode from its parent doubly-linked child list, decrements parent->count, and resets links
 overlays/group11/09199_thors_hammer/thors_hammer_particle_tracker.c	ovl_09653_01b0d3c0	EgoGrpPos_init	Identical body and address to group11/09199_thors_hammer/group_position_init.c:EgoGrpPos_init: links node into parent, stores group, sets EgoGrpPos klass
 overlays/group11/09199_thors_hammer/group_center.c	ovl_09653_01b0d438	EgoGrpPos_visit	Identical body and address to group11/09199_thors_hammer/group_position_update.c:EgoGrpPos_visit
 overlays/group11/09199_thors_hammer/group_center.c	ovl_09653_01b0d530	EgoGrpPos_push_front	Inserts child EgoNode at head of parent doubly-linked child list and increments parent->child_count
 overlays/group11/09199_thors_hammer/group_center.c	ovl_09653_01b0d568	EgoGrpPos_detach	Unlinks EgoNode from its parent doubly-linked child list, decrements parent->child_count, and resets links
-overlays/group11/09199_thors_hammer/thors_hammer_path_target.c	ovl_09653_01b0f148	EgoThTgt_visit	Identical body to shared/particle/path/arc_target_update.c:EgoThTgt_visit: visits children and f40/f44, copies f40->f20..28, stores f44 pointer in f3C
+overlays/group11/09199_thors_hammer/thors_hammer_path_target.c	ovl_09653_01b0f148	EgoThTgt_visit	Identical body to shared/ego/particle/arc_target_update.c:EgoThTgt_visit: visits children and f40/f44, copies f40->f20..28, stores f44 pointer in f3C
 overlays/group11/09199_thors_hammer/thors_hammer_path_target.c	ovl_09653_01b0f258	EgoThTgt_push_front	Inserts child EgoNode at head of parent doubly-linked child list and increments parent->child_count
 overlays/group11/09199_thors_hammer/thors_hammer_path_target.c	ovl_09653_01b0f290	EgoThTgt_detach	Unlinks EgoNode from its parent doubly-linked child list, decrements parent->child_count, and resets links
-overlays/shared/camera/shake_init.c	func_01B044D0	EgoShake_start	Configures EgoShake node range/delta/decay parameters f1C..f2C and sets active bit f30|=1 (and f30|=2 if f18!=0)
-overlays/shared/camera/shake_init.c	func_01B04530	EgoShake_init	Initializes EgoShake node with D_01B025B0 (EgoShake), links into parent, and clears f30=0
-overlays/shared/battle/battle_party.c	func_01B03200	EgoChrs_init	Initializes EgoChrs node with D_01B01DA0 (EgoChrs), queries MsGetBattleList, and initializes each EgoChr item
-overlays/shared/battle/battle_party.c	func_01B03308	EgoChrs_cleanup	EgoChrs class-specific teardown (docs/ego-methods.tsv): iterates s->count EgoChr items invoking cleanup and detach helpers
-overlays/shared/character/character_draw.c	func_01B034B0	EgoChrDraw_mark_done	Sets (*a0)->flags |= 1 on EgoChrDraw so next EgoChrDraw_visit tears down p1C and detaches the node
-overlays/shared/character/character_draw.c	func_01B034C8	EgoChrDraw_init	Initializes EgoChrDraw node with D_01B01DC0 (EgoChrDraw), links into parent, and stores p1C and situation f20
-overlays/shared/character/character_draw.c	func_01B03540	EgoChrDraw_visit	EgoChrDraw::visit (docs/ego-methods.tsv): visits children, calls Ch_DrawMainSituation(f20), and tears down/detaches when flags&1
+overlays/shared/ego/camera/shake_init.c	func_01B044D0	EgoShake_start	Configures EgoShake node range/delta/decay parameters f1C..f2C and sets active bit f30|=1 (and f30|=2 if f18!=0)
+overlays/shared/ego/camera/shake_init.c	func_01B04530	EgoShake_init	Initializes EgoShake node with D_01B025B0 (EgoShake), links into parent, and clears f30=0
+overlays/shared/ego/character/battle_party.c	func_01B03200	EgoChrs_init	Initializes EgoChrs node with D_01B01DA0 (EgoChrs), queries MsGetBattleList, and initializes each EgoChr item
+overlays/shared/ego/character/battle_party.c	func_01B03308	EgoChrs_cleanup	EgoChrs class-specific teardown (docs/ego-methods.tsv): iterates s->count EgoChr items invoking cleanup and detach helpers
+overlays/shared/ego/character/character_draw.c	func_01B034B0	EgoChrDraw_mark_done	Sets (*a0)->flags |= 1 on EgoChrDraw so next EgoChrDraw_visit tears down p1C and detaches the node
+overlays/shared/ego/character/character_draw.c	func_01B034C8	EgoChrDraw_init	Initializes EgoChrDraw node with D_01B01DC0 (EgoChrDraw), links into parent, and stores p1C and situation f20
+overlays/shared/ego/character/character_draw.c	func_01B03540	EgoChrDraw_visit	EgoChrDraw::visit (docs/ego-methods.tsv): visits children, calls Ch_DrawMainSituation(f20), and tears down/detaches when flags&1
 overlays/shared/math/vectors_subtract.c	func_01B08A60	vu0_vec3_sub	Computes 3-component vector difference dst = left - right via OVL_VEC3_SUB
 overlays/families/drain/beam_scene_init.c	ovl_09176_0948	drain_beam_scene_init	Initializes Drain/Osmose beam-projectile battle-effect scene (PPP mgr, MsGetDamageInfo, beam task, gray screen fades, animated particle pool)
 overlays/families/drain/beam_particles.c	ovl_09176_0b58	drain_beam_particles_task	Group-2 task polling particle_mgr_update and animated_particle_pool_get_active_count, switching to effect_task_terminate_after_delay(3) when done
@@ -1397,7 +1397,7 @@ overlays/shared/debug/debug_print.c	func_01B03348	vec3_normalize_len	Identical b
 overlays/shared/battle/damage/strike_cleanup.c	ovl_09664_p6_29d8	ego_multi_hit_strike_cleanup_task	Multi-hit Ego Mix strike task waiting for particle done bit (ctx+264 & 4), detaching 4 Ego nodes, unlinking itself, and setting state 255
 overlays/shared/battle/damage/elemental_hit_director.c	ovl_09664_p6_2d50	ego_multi_hit_director_task	Multi-hit Ego Mix director task querying MsGetDamageInfo hit counts, fading BG via EgoBgVal, spawning weighted-random strikes across 5 slots, and unlinking
 overlays/shared/battle/damage/waterfall_damage_half_second.c	ovl_09665_p6_2848	ego_multi_hit_strike_damage_task_05s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.5s, then waiting for done bit (ctx+264 & 4), tearing down 4 Ego nodes, and unlinking
-overlays/shared/target/random_targets_init.c	func_01B0F8E0	EgoTgts64_init_random	Initializes 64-slot EgoTgts node via MsGetTargetRandomList and attaches each EgoChr slot
+overlays/shared/ego/character/random_targets_init.c	func_01B0F8E0	EgoTgts64_init_random	Initializes 64-slot EgoTgts node via MsGetTargetRandomList and attaches each EgoChr slot
 overlays/shared/ego/stream_2m_init.c	ovl_09124_15e0	ego_effect_init_with_stream_2m	Initializes Ego battle scene without chr nodes using 0x200000 PPP heap and OEF2 tex/sound/stream cues
 overlays/families/elemental_spells/ego_stream_1m_init.c	func_01B01530	ego_effect_init_with_stream_1m	Initializes Ego battle scene without chr nodes using 0x100000 PPP heap and OEF2 tex/sound/stream cues
 overlays/families/elemental_spells/tier_three_stream_init.c	func_01B019E8	ego_effect_init_with_stream	Identical body to 09127 ego_effect_init_with_stream: sets up chr pos/ang/scale/mat nodes, 0x200000 PPP heap, and OEF2 tex/sound/stream cues
@@ -1408,21 +1408,21 @@ overlays/shared/ego/node/wrap_ring_children.c	ovl_09194_01b07f40	EgoRing_visit_c
 overlays/shared/ego/node/wrap_ring_children.c	ovl_09194_01b07fd0	EgoRing_append_child	Appends child EgoNode to tail of parent list via EgoAppendChild
 overlays/shared/ego/node/wrap_ring_children.c	ovl_09194_01b08008	EgoRing_detach	Detaches EgoNode from parent list via EgoDetachChild
 overlays/shared/ego/node/wrap_ring_children.c	ovl_09194_01b08070	EgoRing_init	Initializes EgoRing node with g_vtbl_7f40 (EgoRing), capacity, storage, stride, and zeroes read/used/write indices
-overlays/shared/task/timed/ring_spans.c	func_01B08310	EgoRing_get_spans	Computes 1 or 2 contiguous read spans (points[0..1], count[0..1]) for a TrailRing circular buffer
+overlays/shared/ego/node/ring_spans.c	func_01B08310	EgoRing_get_spans	Computes 1 or 2 contiguous read spans (points[0..1], count[0..1]) for a TrailRing circular buffer
 overlays/shared/ego/node/wrap_reserve_ring.c	ovl_09194_01b0b430	EgoRing_reserve_full_wrap	Identical body to EgoRing_reserve_full_wrap: reserves requested slots in TrailRing reporting remaining capacity on wrap
-overlays/shared/character/character_matrix_init.c	func_01B11B58	EgoChrMat_init_base	ROM 09194 0x01B11B58: inner constructor, installs no other class; called only from 0x01B11A28 (EgoChrMat_init), the outer constructor of "EgoChrMat" (same role at all 3 addresses, 3 containers). ORDER: apply before any ready or R90x row that gives EgoChrMat_init to the outer constructor [here: line 25; 09194 0x01B11B58]
-overlays/shared/character/character_matrix_update.c	func_01B11C40	EgoChrMat_visit	EgoChrMat::visit (same 3 containers as EgoChrMat): visits pos/rot/scale/parent nodes, applies character scale (w*0.001f), and builds world/local matrices
+overlays/shared/ego/character/character_matrix_init.c	func_01B11B58	EgoChrMat_init_base	ROM 09194 0x01B11B58: inner constructor, installs no other class; called only from 0x01B11A28 (EgoChrMat_init), the outer constructor of "EgoChrMat" (same role at all 3 addresses, 3 containers). ORDER: apply before any ready or R90x row that gives EgoChrMat_init to the outer constructor [here: line 25; 09194 0x01B11B58]
+overlays/shared/ego/character/character_matrix_update.c	func_01B11C40	EgoChrMat_visit	EgoChrMat::visit (same 3 containers as EgoChrMat): visits pos/rot/scale/parent nodes, applies character scale (w*0.001f), and builds world/local matrices
 overlays/group11/09199_thors_hammer/arc_line_init.c	func_01B0DC20	EgoThLine_init	Initializes EgoThLine node with g_vt_dc20 (EgoThLine), links into parent, stores tracked particle, sets position.w=1.0f and flags=0
 overlays/shared/ego/task/frame_clear_task_start.c	ovl_09222_2690	ego_effect_start_task_clear_frame	Identical body to ego_effect_start_task_clear_frame: initializes EgoTask, pushes onto EgoTaskTag, and zeroes frame counter
 overlays/shared/math/vector_length_xz.c	ovl_09222_01b08a00	vu0_vec3_length_xz	Computes XZ-plane Euclidean length via OVL_LENGTH_XZ
-overlays/shared/camera/shake_update.c	func_01B045B8	EgoShake_visit	EgoShake::visit (docs/ego-methods.tsv): visits children and updates screen shake offset
-overlays/shared/math/move_vector_update.c	func_01B02E20	EgoMoveVec_visit	EgoMoveVec::visit (docs/ego-methods.tsv): visits children and advances moving vector node
-overlays/shared/battle/heap_init.c	ovl_09386_3b00	ego_effect_init_512k	Initializes Ego battle scene without chr nodes using 0x80000 PPP heap and OEF2 tex/sound cues
-overlays/shared/draw/overlay/overlay_mesh.c	func_01B0CE90	EgoChrOvr_mark_done	Sets (*a0)->fA4 |= 0x10 so next EgoChrOvr_visit detaches and tears down the character overlay node
-overlays/shared/draw/overlay/overlay_mesh.c	func_01B0CEE0	EgoChrOvr_build_mdc	Sets Ch_TextureSetImageBase/ClutBase from EgoChrOvr->p70, builds MDC via op_mdc_all_make(_delhide), and restores texture bases
-overlays/shared/draw/overlay/overlay_init.c	func_01B0D0D8	EgoChrOvr_init	Initializes EgoChrOvr node with D_01B0A770 (EgoChrOvr), sets identity mat20, binds chr/mtx/tex pointers, and sets default color/flags
+overlays/shared/ego/camera/shake_update.c	func_01B045B8	EgoShake_visit	EgoShake::visit (docs/ego-methods.tsv): visits children and updates screen shake offset
+overlays/shared/ego/math/move_vector_update.c	func_01B02E20	EgoMoveVec_visit	EgoMoveVec::visit (docs/ego-methods.tsv): visits children and advances moving vector node
+overlays/shared/ego/heap_init.c	ovl_09386_3b00	ego_effect_init_512k	Initializes Ego battle scene without chr nodes using 0x80000 PPP heap and OEF2 tex/sound cues
+overlays/shared/ego/draw/overlay_mesh.c	func_01B0CE90	EgoChrOvr_mark_done	Sets (*a0)->fA4 |= 0x10 so next EgoChrOvr_visit detaches and tears down the character overlay node
+overlays/shared/ego/draw/overlay_mesh.c	func_01B0CEE0	EgoChrOvr_build_mdc	Sets Ch_TextureSetImageBase/ClutBase from EgoChrOvr->p70, builds MDC via op_mdc_all_make(_delhide), and restores texture bases
+overlays/shared/ego/draw/overlay_init.c	func_01B0D0D8	EgoChrOvr_init	Initializes EgoChrOvr node with D_01B0A770 (EgoChrOvr), sets identity mat20, binds chr/mtx/tex pointers, and sets default color/flags
 overlays/shared/ego/node/table_view_init.c	func_01B077A8	EgoTbl_init	Initializes EgoTbl node with g_vt_77a8 (EgoTbl), links into parent, and stores buffer pointer/capacity/stride
-overlays/shared/task/timed/ring_init.c	func_01B07960	EgoRing_init	Initializes EgoRing node with g_vt_7960 (EgoRing), links into parent, stores buffer/capacity/stride, and zeroes indices
+overlays/shared/ego/node/ring_storage_init.c	func_01B07960	EgoRing_init	Initializes EgoRing node with g_vt_7960 (EgoRing), links into parent, stores buffer/capacity/stride, and zeroes indices
 overlays/families/elemental_magic/triangle_shapes_draw.c	ovl_09128_0bf0	effect_env_tri_draw_shape1	Draw callback rendering resources[1].shape via vu0_env_tri_draw using OEF2 texture 3 and ScriptWork alpha
 overlays/families/elemental_magic/triangle_shapes_draw.c	ovl_09128_0c68	effect_env_tri_draw_shape8	Draw callback rendering resources[8].shape via vu0_env_tri_draw using OEF2 texture 3 and ScriptWork alpha
 overlays/families/elemental_magic/blizzaga_triangle_particles.c	ovl_09136_0cf0	effect_env_tri_particles_task_slow	Variant of effect_env_tri_particles_task rotating vu0_env_tri by PI/20 (0.15707964f) instead of PI/10
@@ -1604,19 +1604,19 @@ overlays/shared/color/flash_callbacks.c	ovl_09715_0b20	screen_overlay_sync_cam_c
 overlays/shared/color/flash_callbacks.c	ovl_09715_0bd0	screen_overlay_start_flash_cb	Calls Sg_FadeInW(1), starts camera-locked overlay particle 0, and registers screen_overlay_draw_white_flash_cb
 overlays/shared/color/flash_callbacks.c	ovl_09715_0c60	screen_overlay_wait_end_cb	Waits until g_ovl_w6a18 == 1, then frees all particles, unregisters after-OT3D callback, and resumes EffectScript
 overlays/shared/draw/blur/blur_clear.c	func_01B09AC0	EgdBlur_init_zero_flag	Initializes EgdBlur node with D_01B05A40 (EgdBlur), links into parent, and zeroes w24
-overlays/shared/math/vector_stack_init.c	func_01B0ABC8	EgoVecStk_init	Initializes EgoVecStk ring node with D_01B05AC0 (EgoVecStk), buffer, capacity, stride, and source node
-overlays/shared/math/vector_stack.c	func_01B0AD98	EgoVecStk_consume	Consumes ring buffer segments from EgoVecStk via ConsumeRingSegments
-overlays/shared/math/vector_stack.c	func_01B0AE20	EgoVecStk_visit	EgoVecStk::visit (docs/ego-methods.tsv): visits source node, reserves one ring slot via EgoRing_reserve_full_wrap, and copies source vector
+overlays/shared/ego/math/vector_stack_init.c	func_01B0ABC8	EgoVecStk_init	Initializes EgoVecStk ring node with D_01B05AC0 (EgoVecStk), buffer, capacity, stride, and source node
+overlays/shared/ego/math/vector_stack.c	func_01B0AD98	EgoVecStk_consume	Consumes ring buffer segments from EgoVecStk via ConsumeRingSegments
+overlays/shared/ego/math/vector_stack.c	func_01B0AE20	EgoVecStk_visit	EgoVecStk::visit (docs/ego-methods.tsv): visits source node, reserves one ring slot via EgoRing_reserve_full_wrap, and copies source vector
 overlays/shared/ego/node/dtt_tail_init.c	func_01B0AFA8	EgoDttTail_init	Initializes EgoDttTail node with D_01B05AE0 (EgoDttTail) via EgoAttachNode and stores source p1C
 overlays/group11/09222_seed_cannon/flight_time_vu0.c	ovl_09222_01b01db8	ballistic_solve_time_vu0	Solves 0.5*a*t^2 + b*t - c = 0 for positive flight time using inline VU0 sqrt (OVL_SQRT_Y_BEGIN)
 overlays/group11/09222_seed_cannon/flight_time.c	func_01B07FD8	ballistic_solve_time	Solves 0.5*g*t^2 + vy*t - y = 0 for positive flight time using ego_sqrtf
 overlays/group11/09222_seed_cannon/trajectory_init.c	func_01B08458	EgoTrwGdHit_init_base	ROM 09222 0x01B08458: inner constructor, installs no other class; called only from 0x01B082E0 (EgoTrwGdHit_init), the outer constructor of "EgoTrwGdHit" (same role at all 2 addresses, 2 containers). ORDER: apply before any ready or R90x row that gives EgoTrwGdHit_init to the outer constructor [here: line 43; 09222 0x01B08458]
 overlays/group11/09222_seed_cannon/bounce_update.c	func_01B08660	EgoTrwGdHit_visit	EgoTrwGdHit::visit (docs/ego-methods.tsv [09222,09464]): integrates velocity/gravity, bounces off ground plane f3C with restitution/damping, and tracks flight duration
-overlays/shared/ego/projectile_path_target.c	ovl_09622_d3f8	EgoThTgt_init	Initializes EgoThTgt node with g_vtable_d3f8 (EgoThTgt), links into parent, and stores p40/p44
-overlays/shared/particle/path/path_sample.c	ovl_09622_d668	EgoThCst_sample_pos	Identical body to EgoThCst_sample_pos: samples particle path position at sampleTime/samplePeriod clamped to lastSample
-overlays/shared/particle/path/arc_path_init.c	ovl_09622_d6f8	EgoThCst_init	Initializes EgoThCst node with g_vtable_d6f8 (EgoThCst), sets scale to 1.0f, and calls KeThCp_Init
-overlays/shared/particle/path/path_update.c	func_01B0D7C0	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv [09431,09622]): advances particle path state
-overlays/shared/ego/projectile_particle_tracker.c	ovl_09622_da18	EgoThLine_init	Initializes EgoThLine node with g_vtable_da18 (EgoThLine), links into parent, and binds ParticleNode
+overlays/shared/ego/particle/projectile_path_target.c	ovl_09622_d3f8	EgoThTgt_init	Initializes EgoThTgt node with g_vtable_d3f8 (EgoThTgt), links into parent, and stores p40/p44
+overlays/shared/ego/particle/path_sample.c	ovl_09622_d668	EgoThCst_sample_pos	Identical body to EgoThCst_sample_pos: samples particle path position at sampleTime/samplePeriod clamped to lastSample
+overlays/shared/ego/particle/arc_path_init.c	ovl_09622_d6f8	EgoThCst_init	Initializes EgoThCst node with g_vtable_d6f8 (EgoThCst), sets scale to 1.0f, and calls KeThCp_Init
+overlays/shared/ego/particle/path_update.c	func_01B0D7C0	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv [09431,09622]): advances particle path state
+overlays/shared/ego/particle/projectile_particle_tracker.c	ovl_09622_da18	EgoThLine_init	Initializes EgoThLine node with g_vtable_da18 (EgoThLine), links into parent, and binds ParticleNode
 overlays/group11/09194_energy_ray/energy_ray_blur_init.c	func_01B072F0	EgdBlur_init	Initializes EgdBlur node with g_vt_72f0 (EgdBlur) and links into parent
 overlays/group11/09194_energy_ray/blur_draw.c	func_01B07360	EgdBlur_visit	EgdBlur::visit (docs/ego-methods.tsv [09194,09647]): builds radial zoom-blur GS packet and submits via op_packet_add_ot_after_ppp
 overlays/group11/09194_energy_ray/look_angle.c	func_01B08028	EgoLookAng_init	Identical body to 09194 EgoLookAng_init: initializes EgoLookAng node with g_vt_8028 (EgoLookAng), links into parent, stores src0/src1, and zeroes offsets
@@ -1689,13 +1689,13 @@ overlays/group11/09130_thundara/thundara_strike_and_fade.c	func_01B01668	ego_mul
 overlays/group11/09132_watera/watera_strike_and_fade.c	func_01B01548	ego_multi_hit_strike_damage_fade_task_05s	Applies MsSetDamage(id, -5, 0) at t >= 0.5f and restores EgoBgVal fade via EgoBgVal_start_fade_with_threshold at t >= 1.0f
 overlays/group11/09140_waterga/waterga_strike_and_fade.c	func_01B01668	ego_multi_hit_strike_damage_fade_task_095s	Applies MsSetDamage(id, -5, 0) at t >= 0.95f and restores EgoBgVal fade via EgoBgVal_start_fade_with_threshold at t >= 2.0f
 overlays/families/drain/trail_flight.c	ovl_09177_1180	bezier_trail_flight_task	Evaluates cubic bezier flight path, spawns 6 animated spark particles per frame during flight, and renders scaled animated_trail_draw
-overlays/shared/math/look_angle_init.c	func_01B0A000	EgoLookAng_init	Identical body to EgoLookAng_init: initializes EgoLookAng node with D_01B08BD0 (EgoLookAng), links into parent, stores src0/src1
+overlays/shared/ego/math/look_angle_init.c	func_01B0A000	EgoLookAng_init	Identical body to EgoLookAng_init: initializes EgoLookAng node with D_01B08BD0 (EgoLookAng), links into parent, stores src0/src1
 overlays/group11/09199_thors_hammer/ixion_scene_init.c	func_01B0D7F0	ego_effect_init_1m_no_mask4	Same as ego_effect_init_1m plus yiSetDrawMask(yiGetDrawMask() & ~4)
 overlays/group11/09206_shiva_summon/framebuffer_capture.c	func_01B02788	effect_gs_copy_fb_to_vram_d00	Submits scratchpad DMA2 GIF packet copying current display buffer into VRAM frame 0x0A0800D0 and restoring GS env registers
 overlays/group11/09206_shiva_summon/render_state_setup.c	ovl_09206_2960	effect_gs_set_test_tex1_zbuf_clamp	Submits scratchpad DMA2 GIF packet setting GS TEST_1=0x5000D, TEX1_1=0x21, ZBUF_1=0x31000108, and CLAMP_1=5
 overlays/shared/character/caster_hide.c	ovl_09210_0a48	effect_motion_particles_hide_caster_task	Hides caster when g_ovl_timer hits 0, steps motion and PPP particles, and terminates after 3 frames when both finish
-overlays/shared/particle/beam/breath_target_init.c	ovl_09217_a318	EgoThTgt_init_with_aux	Initializes EgoThTgt node with g_vtable_a318 (EgoThTgt), stores p40/p44, and sets p3C = p44 ? p44->f20 : 0
-overlays/shared/particle/beam/breath_target_update.c	ovl_09217_a3a8	EgoThTgt_visit_with_aux	EgoThTgt::visit variant visiting p40, optionally visiting p44 when p3C != 0, and copying p40->f20..f28
+overlays/shared/ego/particle/breath_target_init.c	ovl_09217_a318	EgoThTgt_init_with_aux	Initializes EgoThTgt node with g_vtable_a318 (EgoThTgt), stores p40/p44, and sets p3C = p44 ? p44->f20 : 0
+overlays/shared/ego/particle/breath_target_update.c	ovl_09217_a3a8	EgoThTgt_visit_with_aux	EgoThTgt::visit variant visiting p40, optionally visiting p44 when p3C != 0, and copying p40->f20..f28
 overlays/shared/battle/damage/damage_on_end.c	ovl_09291_0be0	effect_motion_particles_damage_on_end_task	Updates particles and motion, applies effect_apply_damage(-5, 2) once particles finish, and terminates after 3 frames when both finish
 overlays/group11/09348_ifrit_summon/ifrit_summon_debris_motion.c	func_01B02848	debris_ballistic_spin_step	Initializes random backward ballistic velocity and 16-bit spin from model direction on first call, then integrates velocity, gravity, and rotation
 overlays/families/fury/motion_particles.c	ovl_09391_0bc8	effect_motion_particles_anim_wait_task	Updates motion and PPP particles and terminates after 3 frames once motion, particles, countdown, and animated particle pool are all done
@@ -2029,7 +2029,7 @@ overlays/group11/09554_ronso_rage_thrust_kick/kick_sequence.c	func_01B00FB0	thru
 overlays/group11/09554_ronso_rage_thrust_kick/kick_sequence.c	func_01B01150	thrust_kick_stagger_setup_delay18	Identical body to 09356 thrust_kick_stagger_setup_delay18
 overlays/group11/09554_ronso_rage_thrust_kick/kick_sequence.c	func_01B01198	thrust_kick_stagger_step_task	Identical body to 09356 thrust_kick_stagger_step_task
 overlays/group11/09194_energy_ray/laser_motion_update.c	func_01B0AE80	EgoLzrMv_visit	EgoLzrMv::visit (docs/ego-methods.tsv [09194,09647]): traces moving laser trail samples in ring buffer and fades trail
-overlays/shared/draw/overlay/overlay_cleanup.c	ovl_09341_2ae0	EgoChrOvr_cleanup	EgoChrOvr class-specific teardown (docs/ego-methods.tsv [09341,09470]): resets Ch_TextureSetImageBase/ClutBase to -1
+overlays/shared/ego/draw/overlay_cleanup.c	ovl_09341_2ae0	EgoChrOvr_cleanup	EgoChrOvr class-specific teardown (docs/ego-methods.tsv [09341,09470]): resets Ch_TextureSetImageBase/ClutBase to -1
 overlays/group11/09114_ixion_summon/arc_emitter_update.c	func_01B11AA0	EgoThCst_visit	EgoThCst::visit (docs/ego-methods.tsv [09114]): advances particle path state
 overlays/group11/09115_aerospark/sprite_emitter_update.c	func_01B072D0	EgoAncBld_visit	EgoAncBld::visit (docs/ego-methods.tsv [09115]): updates and emits anchored billboard particles
 overlays/group11/09115_aerospark/orbit_position_update.c	func_01B08030	EgoCirPos_visit	EgoCirPos::visit (docs/ego-methods.tsv [09115]): computes circular orbit position
@@ -4360,10 +4360,10 @@ overlays/shared/draw/blur/anima_projected_blur_init.c	func_01B0A6C0	EgdBlur2_ini
 overlays/group11/09197_pain/blur_init.c	func_01B0B208	EgdBlur_init	Attaches EgdBlur node to parent, initializes fade channels, transform/position pointers, and mode flag 1.
 overlays/group11/09114_ixion_summon/blur_init.c	func_01B10838	EgdBlur_init_zero_flag	Attaches EgdBlur node to parent and zeroes field w24 (matches canonical EgdBlur_init_zero_flag in 09577).
 overlays/group11/09196_anima_summon/blur_init.c	func_01B0A1F0	EgdBlur_init_zero_flag	Attaches EgdBlur node to parent and zeroes field w24 (matches canonical EgdBlur_init_zero_flag in 09577).
-overlays/shared/particle/path/arc_emitter_init.c	func_01B119D8	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
-overlays/shared/particle/beam/breath_emitter_init.c	ovl_09217_a598	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
+overlays/shared/ego/particle/arc_emitter_init.c	func_01B119D8	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
+overlays/shared/ego/particle/breath_emitter_init.c	ovl_09217_a598	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
 overlays/group11/09693_power_wave/path_init.c	func_01B119D8	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
-overlays/shared/particle/path/arc_flags.c	ovl_09114_11990	EgoThCst_get_flag_800	Reads bit 0x800 from the KeThCp flags field (+0x3E) of the EgoThCst sub-object (+0x30).
+overlays/shared/ego/particle/arc_flags.c	ovl_09114_11990	EgoThCst_get_flag_800	Reads bit 0x800 from the KeThCp flags field (+0x3E) of the EgoThCst sub-object (+0x30).
 overlays/group11/09196_anima_summon/trail_init.c	func_01B0B6D8	EgoDttTail_init	Attaches EgoDttTail node to parent and stores its tail data pointer (matches 09577 EgoDttTail_init).
 overlays/group11/09086/trail_fan_draw.c	func_01B09A98	EgoDttTail_visit	EgoDttTail visit method (docs/ego-methods.tsv) drawing the point-fan ribbon geometry.
 overlays/group11/09196_anima_summon/trail_fan_draw.c	func_01B0B750	EgoDttTail_visit	EgoDttTail visit method (docs/ego-methods.tsv) drawing the point-fan ribbon geometry.
@@ -4717,12 +4717,12 @@ overlays/group11/09689_seymour_omnis_death/scene_task.c	func_01B08A20	ego_death_
 overlays/group11/09341/scene_task.c	ovl_09341_1b78	ego_chr_ovr_death_scene_task	Main Ego death state machine driving EgoChrOvr overlay, flash, and death motions.
 overlays/group11/09341/effect_init.c	func_01B02270	ego_chr_ovr_death_init	Initializes Ego targets, task tag, OEF2, PPP environment, and starts group death effect.
 overlays/group11/09341/matrix_init.c	ovl_09341_2580	EgoChrMat2_init	Constructor for EgoChrMat2 class node.
-overlays/shared/color/fade_range.c	ovl_09341_2878	EgoChrOvr_set_fade_range	Sets EgoChrOvr fade range parameters and enables fade bit 4.
+overlays/shared/ego/draw/fade_range.c	ovl_09341_2878	EgoChrOvr_set_fade_range	Sets EgoChrOvr fade range parameters and enables fade bit 4.
 overlays/group11/09341/overlay_mesh.c	ovl_09341_28b0	EgoChrOvr_build_mdc	Builds target character MDC mesh for EgoChrOvr (same method as 09622).
 overlays/group11/09341/overlay_mesh.c	ovl_09341_2960	EgoChrOvr_set_tex_mode	Sets EgoChrOvr texture mode and tex/clut handles.
-overlays/shared/draw/overlay/smoke_overlay_blend.c	ovl_09341_29b8	EgoChrOvr_set_blend_params	Sets EgoChrOvr blend alpha/mode parameters.
-overlays/shared/draw/overlay/smoke_overlay_blend.c	ovl_09341_29e8	EgoChrOvr_start_alpha_fade	Starts EgoChrOvr alpha fade transition.
-overlays/shared/draw/overlay/smoke_overlay_blend.c	ovl_09341_2a28	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1.
+overlays/shared/ego/draw/smoke_overlay_blend.c	ovl_09341_29b8	EgoChrOvr_set_blend_params	Sets EgoChrOvr blend alpha/mode parameters.
+overlays/shared/ego/draw/smoke_overlay_blend.c	ovl_09341_29e8	EgoChrOvr_start_alpha_fade	Starts EgoChrOvr alpha fade transition.
+overlays/shared/ego/draw/smoke_overlay_blend.c	ovl_09341_2a28	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1.
 overlays/group11/09341/overlay_init.c	ovl_09341_2a40	EgoChrOvr_init	Constructor for EgoChrOvr class node (same method as 09622).
 overlays/group11/09621_ultimate_jecht_shot/camera_task.c	func_01B05808	jecht_shot_camera_task	Drives Ultimate Jecht Shot camera, focus depth, glow, and screen shakes.
 overlays/group11/09621_ultimate_jecht_shot/camera_start.c	func_01B06960	jecht_shot_camera_start	Initializes and links jecht_shot_camera_task onto Ego task tag.
@@ -4742,16 +4742,16 @@ overlays/group11/09621_ultimate_jecht_shot/effect_init.c	func_01B09AE0	jecht_sho
 overlays/group11/09621_ultimate_jecht_shot/scene_cleanup.c	func_01B09D38	jecht_shot_cleanup	Ultimate Jecht Shot overlay cleanup: detaches Ego roots and disposes 0x301E data/MGRP.
 overlays/group11/09621_ultimate_jecht_shot/pre_update.c	func_01B09DB8	jecht_shot_pre_update	Polls OEF2 cues, signals MsEffectReady, and steps pre-update Ego tasks and controller.
 overlays/group11/09621_ultimate_jecht_shot/scene_update.c	func_01B09EC8	jecht_shot_update	Main Ultimate Jecht Shot frame tick: syncs camera, runs tasks/controllers, terminates when done.
-overlays/shared/color/color_fade.c	func_01B0A6C8	ego_color_scalar_fade_start	Starts color and scalar fade interpolation on an Ego fade target node.
+overlays/shared/ego/draw/color_fade.c	func_01B0A6C8	ego_color_scalar_fade_start	Starts color and scalar fade interpolation on an Ego fade target node.
 overlays/group11/09621_ultimate_jecht_shot/background_color.c	func_01B0AA80	EgoBgValL_start_color_fade	Starts background color interpolation or restore on EgoBgValL.
 overlays/group11/09621_ultimate_jecht_shot/background_init.c	func_01B0ABA0	EgoBgValL_init	Constructor for EgoBgValL node: links to parent, reads back/fog colors, sets color scale.
 overlays/group11/09621_ultimate_jecht_shot/background_fade.c	func_01B0B1A0	EgoBgValL_start_fade	Starts dual-vector transition on EgoBgValL.
 overlays/group11/09621_ultimate_jecht_shot/threshold_fade.c	func_01B0B220	EgoBgValL_start_fade_with_threshold	Calls EgoBgValL_start_fade and sets threshold float plus flag bit 4.
-overlays/shared/math/scaled_matrix.c	func_01B0B280	EgoMovMat_init_scaled	EgoMovMat constructor variant that initializes extra identity matrix (0x160) and unit scale (0x1B0).
+overlays/shared/ego/math/scaled_matrix.c	func_01B0B280	EgoMovMat_init_scaled	EgoMovMat constructor variant that initializes extra identity matrix (0x160) and unit scale (0x1B0).
 overlays/shared/ego/camera/dual_camera_sources.c	func_01B10CE8	EgoCam_set_eye_src	Sets EgoCam eye source vector node pointer at offset 0x128 (identical to 09114).
 overlays/shared/ego/camera/dual_camera_sources.c	func_01B10D08	EgoCam_set_target_src	Sets EgoCam target source vector node pointer at offset 0x12C (identical to 09114).
-overlays/shared/camera/target_damping.c	func_01B10DA0	EgoCam_set_target_damp	Clears target damping mode flag and sets float at 0x64 (identical to 09114).
-overlays/shared/camera/eye_damping.c	func_01B10D88	EgoCam_set_eye_damp	Clears eye damping mode flag and sets float at 0x60 (identical to 09114).
+overlays/shared/ego/camera/target_damping.c	func_01B10DA0	EgoCam_set_target_damp	Clears target damping mode flag and sets float at 0x64 (identical to 09114).
+overlays/shared/ego/camera/eye_damping.c	func_01B10D88	EgoCam_set_eye_damp	Clears eye damping mode flag and sets float at 0x60 (identical to 09114).
 overlays/group11/09621_ultimate_jecht_shot/camera_depth.c	func_01B0C1C0	EgoCam_start_depth_ramp_apply	Starts EgoCam depth ramp and immediately calls MsCameraSetScrDpt.
 overlays/group11/09621_ultimate_jecht_shot/camera_flags.c	func_01B0C228	EgoCam_set_flag	Sets or clears bit (1 << shift) in EgoCam flags at offset 0x130 (identical to 09114).
 overlays/group11/09431_total_annihilation/caster_motion.c	ovl_09431_01b1a198	total_annihilation_caster_motion_task	Steps Total Annihilation caster motions 186 -> 187 -> 188 -> 190 then unlinks.
@@ -4815,7 +4815,7 @@ overlays/group11/09693_power_wave/character_glow.c	func_01B0BD88	power_wave_chr_
 overlays/group11/09622_power_wave/glow_start.c	func_01B0BF88	power_wave_chr_glow_start	Initializes EgoChrOvr purple glow and links power_wave_chr_glow_task (shared 09622/09693).
 overlays/group11/09693_power_wave/glow_start.c	func_01B0BF68	power_wave_chr_glow_start	Initializes EgoChrOvr purple glow and links power_wave_chr_glow_task (shared 09622/09693).
 overlays/group11/09622_power_wave/scene_task.c	func_01B0C0B8	power_wave_scene_task	Main Power Wave (608B) scene director matching 3 actors and driving paired effects.
-overlays/shared/draw/overlay/overlay_mesh.c	func_01B0CEA8	EgoChrOvr_set_fade_range	Sets EgoChrOvr fade range floats and flag bit 4 (same method as 09341).
+overlays/shared/ego/draw/overlay_mesh.c	func_01B0CEA8	EgoChrOvr_set_fade_range	Sets EgoChrOvr fade range floats and flag bit 4 (same method as 09341).
 overlays/group11/09622_power_wave/overlay_mode.c	func_01B0CFD8	EgoChrOvr_set_tex_mode	Sets EgoChrOvr texture mode and pair floats (same method as 09341).
 overlays/group11/09622_power_wave/overlay_mode.c	func_01B0D050	EgoChrOvr_set_blend_params	Copies EgoChrOvr blend parameter struct fields (same method as 09341).
 overlays/group11/09622_power_wave/overlay_enable.c	func_01B0D0C0	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1 (same method as 09341).
@@ -4879,9 +4879,9 @@ overlays/group11/09517_giga_graviton/shell_lights.c	func_01B01E40	giga_graviton_
 overlays/group11/09517_giga_graviton/shell_lights.c	func_01B01FB0	giga_graviton_white_flash	Triggers 20-frame additive white screen flash.
 overlays/group11/09517_giga_graviton/shell_lights.c	func_01B02000	giga_graviton_fade_out_white	Triggers 100-frame white screen fade-out via Sg_FadeOutW(100).
 overlays/group11/09517_giga_graviton/shell_lights.c	func_01B02008	giga_graviton_apply_damage_and_clear	Applies Giga-Graviton damage (-5) and frees all active particles.
-overlays/shared/draw/overlay/overlay_texture.c	func_01B05D38	EgoChrOvr_set_tex_mode	Sets EgoChrOvr texture mode and pair floats (identical to 09341/09622).
-overlays/shared/ego/overlay_blend.c	func_01B04908	EgoChrOvr_set_blend_params	Copies EgoChrOvr blend parameter struct fields (identical to 09341/09622).
-overlays/shared/draw/overlay/overlay_enable.c	func_01B05E20	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1 (identical to 09341/09622).
+overlays/shared/ego/draw/overlay_texture.c	func_01B05D38	EgoChrOvr_set_tex_mode	Sets EgoChrOvr texture mode and pair floats (identical to 09341/09622).
+overlays/shared/ego/draw/overlay_blend.c	func_01B04908	EgoChrOvr_set_blend_params	Copies EgoChrOvr blend parameter struct fields (identical to 09341/09622).
+overlays/shared/ego/draw/overlay_enable.c	func_01B05E20	EgoChrOvr_enable	Enables EgoChrOvr rendering by setting flag bit 1 (identical to 09341/09622).
 overlays/group11/09629_draw_sword/blade_trail.c	func_01B02A78	draws_sword_blade_trail_task	Samples bone 250 matrix and draws trailing sword blade sprites.
 overlays/group11/09629_draw_sword/blade_trail_start.c	ovl_09629_01b03020	draws_sword_blade_trail_start	Initializes bone 250 position, OEF2 part 9, and links draws_sword_blade_trail_task.
 overlays/group11/09629_draw_sword/particle_enable.c	ovl_09629_01b03100	draws_sword_fp_enable_task	Waits 119 frames then enables table fp particle ID via pppFpIDon.
@@ -4969,7 +4969,7 @@ overlays/group11/09712_delta_attack_variant_short/pools_draw.c	func_01B06608	sce
 overlays/group11/09559_delta_attack/formation_init.c	func_01B06640	delta_attack_formation_init	Initializes 3-actor Delta Attack formation slots, pools, camera, and after-OT3D callback.
 overlays/group11/09711_delta_attack_variant/formation_draw.c	func_01B0A6C0	delta_attack_formation_draw	Renders Delta Attack formation ground model, PPP parts, screen fades (cases 1/3/16/21/23), and sprites.
 overlays/group11/09712_delta_attack_variant_short/formation_draw.c	func_01B0A548	delta_attack_formation_alt_draw	Renders Delta Attack formation variant with additional fade case 0.
-overlays/shared/target/deactivate_target.c	ovl_09086_89e8	EgoThTgt_clear_active	Clears active flag bit 1 at offset 0x6C on EgoThTgt node (identical to 09653_01b0f2f8).
+overlays/shared/ego/particle/deactivate_target.c	ovl_09086_89e8	EgoThTgt_clear_active	Clears active flag bit 1 at offset 0x6C on EgoThTgt node (identical to 09653_01b0f2f8).
 overlays/group11/09086/camera_matrix_init.c	func_01B0A180	EgoCamMat_init	Constructor for EgoCamMat node initializing sub-nodes at 0x180, 0x1B0, and 0x1E0.
 overlays/group11/09086/camera_task.c	ovl_09086_01b05ec8	anima_summon_event_camera_task	Event Anima Summon (09086) camera and fade state machine.
 overlays/group11/09086/camera_start.c	ovl_09086_01b06a10	anima_summon_event_camera_start	Captures MsCameraGetPosNow vectors and links anima_summon_event_camera_task.
@@ -5099,8 +5099,8 @@ overlays/group11/09190_holy/scene_start.c	func_01B02B18	holy_scene_start	Initial
 overlays/group11/09190_holy/effect_init.c	func_01B02B70	holy_init	Holy overlay init: sets up Ego roots, PPP env, OEF2 cues, and starts holy_scene_task.
 overlays/group11/09190_holy/target_list_init.c	ovl_09190_2eb0	EgoTgts_init_link_list	EgoTgts constructor populating target actors from MsGetTargetLinkList.
 overlays/group11/09190_holy/arc_flags.c	func_01B03148	EgoThCst_get_flag_2000	Reads bit 0x2000 from EgoThCst sub-object flags.
-overlays/group11/09190_holy/arc_update.c	func_01B03270	EgoThCst_visit	EgoThCst visit method from shared/ego/homing_path_update.inc.c (listed in docs/ego-methods.tsv).
-overlays/group11/09217_breath_emitter/breath_emitter_update.c	ovl_09217_a660	EgoThCst_visit	EgoThCst visit method from shared/ego/homing_path_update.inc.c (same template as 09190).
+overlays/group11/09190_holy/arc_update.c	func_01B03270	EgoThCst_visit	EgoThCst visit method from shared/ego/particle/homing_path_update.inc.c (listed in docs/ego-methods.tsv).
+overlays/group11/09217_breath_emitter/breath_emitter_update.c	ovl_09217_a660	EgoThCst_visit	EgoThCst visit method from shared/ego/particle/homing_path_update.inc.c (same template as 09190).
 overlays/group11/09190_holy/offset_vector_init.c	func_01B08B10	EgoOfsVec_init_base	ROM 09150 0x01B08478: inner constructor, installs no other class; called only from 0x01B08348 (EgoOfsVec_init), the outer constructor of "EgoOfsVec" (same role at all 2 addresses, 2 containers). ORDER: apply before any ready or R90x row that gives EgoOfsVec_init to the outer constructor [here: line 18; 09190 0x01B08B10]
 overlays/group11/09190_holy/offset_vector_update.c	func_01B08B98	EgoOfsVec_visit	Visits child vector node and adds local offset v30 to produce world vector v20.
 overlays/group11/09470_vitality/aura.c	ovl_09470_34e8	vitality_chr_aura_task	Holds Vitality/Stamina character overlay for 30 frames then restores and cleans up.
@@ -5168,7 +5168,7 @@ overlays/group11/09645_anima_summon_short/blur_clear.c	func_01B081A0	EgdBlur_ini
 overlays/group11/09230_blast_punch/scene_task.c	func_01B027D8	blast_punch_scene_task	Blast Punch main scene Ego state-machine task advancing punch impact sequence and unlinking at state 10000.
 overlays/group11/09230_blast_punch/effect_init.c	func_01B03260	blast_punch_init	Blast Punch overlay init setting up battle targets, particle environment, textures/sounds, and starting scene task.
 overlays/group11/09230_blast_punch/spin_init.c	func_01B03580	EgoSpinVec_init	EgoSpinVec constructor attaching node to parent and zeroing angular acceleration, velocity, and position fields.
-overlays/shared/math/fixed_matrix_init.c	func_01B03BA8	EgoFixMat_init	EgoFixMat constructor attaching node to parent and copying three matrices and scale from source via transform_copy.inc.
+overlays/shared/ego/math/fixed_matrix_init.c	func_01B03BA8	EgoFixMat_init	EgoFixMat constructor attaching node to parent and copying three matrices and scale from source via transform_copy.inc.
 overlays/group11/09230_blast_punch/fixed_matrix_copy.c	func_01B03BA8	EgoFixMat_copy_from	Sets EgoFixMat vtable and copies three matrices and scale vector from source node without attaching to a parent.
 overlays/group11/09230_blast_punch/override_fade_start.c	func_01B04148	EgoOvrMat_start_lerp	Starts scalar interpolation on an EgoOvrMat node by computing delta from current value and setting duration.
 overlays/group11/09230_blast_punch/override_matrix_init.c	func_01B04178	EgoOvrMat_init	EgoOvrMat constructor attaching node to parent and initializing matrix/vector override channels.
@@ -5526,7 +5526,7 @@ overlays/group11/09224_water_spurt/trail_and_impact.c	ovl_09224_0c48	water_spurt
 overlays/group11/09224_water_spurt/trail_and_impact.c	ovl_09224_0da0	water_spurt_impact_cb	Projectile impact callback spawning splash hit particle with damage and sound seq at target.
 overlays/group11/09232_doom/vector_math.c	func_01B02518	mat4_copy_row2	Duplicate of mtx_copy_z_axis copying row 2 (src + 8) of a 4x4 matrix via sceVu0CopyVector.
 overlays/group11/09251_electrocute/scene_task.c	func_01B02A78	electrocute_scene_task	Electrocute main scene Ego state-machine task playing caster motions and unlinking at state 10000.
-overlays/shared/math/seed_cannon_multiply_matrix.c	func_01B03DA8	ego_mtx_mul	Shared [9251, 9433] computes 4x4 matrix product in VU0 bracketed by DIntr/EIntr.
+overlays/shared/ego/math/seed_matrix_multiply.c	func_01B03DA8	ego_mtx_mul	Shared [9251, 9433] computes 4x4 matrix product in VU0 bracketed by DIntr/EIntr.
 overlays/group11/09296_fade_death/scene_init.c	ovl_09296_0970	fade_death_scene_init	Death (601C) scene init configuring particle mgr, sound seq, motion seq, and death_hide_and_terminate_task.
 overlays/shared/task/hide_and_terminate.c	ovl_09296_0aa8	death_hide_and_terminate_task	Shared [9296, 9362] death main task hiding target once motion and particles finish and terminating.
 overlays/group11/09296_fade_death/dissolve.c	ovl_09296_0b30	fade_death_dissolve_cb	Death (601C) callback fading target transparent over 40 frames and turning off bindeff.
@@ -5761,18 +5761,18 @@ overlays/group11/09044/debug_boot.c	func_01B00FB0	opus_ovl_callback64_stub	Empty
 overlays/shared/debug/debug_init.c	func_01B005A0	opus_ovl_callback08_stub	Empty function (ROM: jr ra; nop). The only reference in the ROM image is the overlay header table at +0x08. That is BattleEffectOverlay.callback08 (effect_overlay.h:33; init_a.c:56).
 overlays/shared/script/opus/camera_matrix_copy.c	func_01B00758	opus_ovl_callback3c_stub	Empty function (ROM: jr ra; nop). The only reference in the ROM image is the overlay header table at +0x3C. That is the last of BattleEffectOverlay.callbacks20 (effect_overlay.h:38; init_b.c:35).
 overlays/shared/particle/particle_config_find.c	func_01B00DD8	opus_ovl_optional_callbacks_stub	Empty function (ROM: jr ra; nop). The only reference in the ROM image is the overlay header table at +0x14, +0x18 and +0x20..+0x38. These are callbacks14 and callbacks20, the optional vectors (effect_overlay.h:36-38; init_e.c:6).
-overlays/shared/task/forward_message.c	func_01B078C8	ego_forward_method	-O0 forwarder that only passes its message on (shared/task/forward_message.c:7-10); in 09047 it is EgoVec_visit for 0x01B078C8. units.json places this one source at 1840 addresses for different Ego methods and classes, so only a neutral name is true in all of them. Its targets there are all shared Ego node sources (visit, attach, detach, free, append child).
+overlays/shared/ego/node/forward_message.c	func_01B078C8	ego_forward_method	-O0 forwarder that only passes its message on (shared/ego/node/forward_message.c:7-10); in 09047 it is EgoVec_visit for 0x01B078C8. units.json places this one source at 1840 addresses for different Ego methods and classes, so only a neutral name is true in all of them. Its targets there are all shared Ego node sources (visit, attach, detach, free, append child).
 overlays/shared/ego/node/list_itm.c	func_01B0B628	ego_itm_init	Constructor: links the item to itself and stores its class record (shared/ego/node/list_itm.c:7-13). Each of the 116 containers has it twice, once for "EgoListItm" and once for "EgoTaskItm" (ROM class strings), so the name keeps only the common part Itm.
-overlays/shared/task/node_visit_thunk.c	func_01B03670	ego_forward_method	-O0 forwarder that only passes its argument on (shared/task/node_visit_thunk.c:6-9); at the reference address it is the visit slot of "EgoNode". units.json places this one source at 8970 addresses for different Ego methods and classes, so only a neutral name is true in all of them. The 33 sources of its targets are Ego class methods.
-overlays/shared/task/node_detach_thunk.c	func_01B03740	ego_forward_method	-O0 forwarder that only passes its argument on (shared/task/node_detach_thunk.c:6-9); at the reference address it leads to EgoNode_detach. units.json places this one source at 78 (09047 and 09443) addresses for different Ego methods and classes, so only a neutral name is true in all of them.
-overlays/shared/battle/object_detach_thunk.c	func_01B03BC0	ego_forward_method	-O0 forwarder that only passes its argument on (shared/battle/object_detach_thunk.c:6-9); at the reference address it is in the EgoCtrl method block and leads to its detach. units.json places this one source at 78 (09047 and 09443) addresses for different Ego methods and classes, so only a neutral name is true in all of them.
-overlays/shared/task/object_detach.c	func_01B03DC0	ego_obj_detach	the shared detach body: forwards the {obj} message to the detach of the base class and sets an unused ret = 0 (msg0.c:7-13). Neutral on purpose: the source is placed at 1412 addresses in 116 containers with 10 different roles (EgoCtrl_detach, EgoMat_detach, EgoVec_detach, EgoSe_detach, EgoChr_detach, ...)
-overlays/shared/task/callback/method_stub.c	func_01B07C50	ego_method_stub	empty function with one argument (nop.c:5-7): the free body of most classes, the stub methods of others. Neutral on purpose: the source is placed at 855 addresses in 116 containers with 16 different roles (EgoMat_free, EgoIVec_free, function 756a4d5042, EgoNdPart_stub, EgoSe_free, ...)
+overlays/shared/ego/node/node_visit_thunk.c	func_01B03670	ego_forward_method	-O0 forwarder that only passes its argument on (shared/ego/node/node_visit_thunk.c:6-9); at the reference address it is the visit slot of "EgoNode". units.json places this one source at 8970 addresses for different Ego methods and classes, so only a neutral name is true in all of them. The 33 sources of its targets are Ego class methods.
+overlays/shared/ego/node/node_detach_thunk.c	func_01B03740	ego_forward_method	-O0 forwarder that only passes its argument on (shared/ego/node/node_detach_thunk.c:6-9); at the reference address it leads to EgoNode_detach. units.json places this one source at 78 (09047 and 09443) addresses for different Ego methods and classes, so only a neutral name is true in all of them.
+overlays/shared/ego/node/object_detach_thunk.c	func_01B03BC0	ego_forward_method	-O0 forwarder that only passes its argument on (shared/ego/node/object_detach_thunk.c:6-9); at the reference address it is in the EgoCtrl method block and leads to its detach. units.json places this one source at 78 (09047 and 09443) addresses for different Ego methods and classes, so only a neutral name is true in all of them.
+overlays/shared/ego/node/object_detach.c	func_01B03DC0	ego_obj_detach	the shared detach body: forwards the {obj} message to the detach of the base class and sets an unused ret = 0 (msg0.c:7-13). Neutral on purpose: the source is placed at 1412 addresses in 116 containers with 10 different roles (EgoCtrl_detach, EgoMat_detach, EgoVec_detach, EgoSe_detach, EgoChr_detach, ...)
+overlays/shared/ego/node/method_stub.c	func_01B07C50	ego_method_stub	empty function with one argument (nop.c:5-7): the free body of most classes, the stub methods of others. Neutral on purpose: the source is placed at 855 addresses in 116 containers with 16 different roles (EgoMat_free, EgoIVec_free, function 756a4d5042, EgoNdPart_stub, EgoSe_free, ...)
 overlays/group11/09047_cheer/scene_task.c	func_01B02BE8	ego_group_effect_task	EgoTask callback of the EgoGroupEffect that ego_group_effect_start enqueues (shared/ego/group_scene_start.c:17): state machine that builds the target group and starts position, scale, matrix and particle nodes per target, then unlinks itself (group11/09047_cheer/scene_task.c:37-150, group11/09048_focus/scene_task.c:33, group11/09051_luck/scene_task.c:32). 09047 = Cheer, 09048 = Focus, 09051 = Luck; the start function is shared by 25 effects, so no spell name.
-overlays/shared/particle/particle_ref_release.c	func_01B0B5E0	ego_obj_send	wrapper that takes a bare object, builds the {obj} message and calls one Ego method (pppdel.c:7-13). Neutral on purpose: the source is placed at 494 addresses in 116 containers with 1 different roles (function 9e2ef8d606)
+overlays/shared/ego/particle/particle_ref_release.c	func_01B0B5E0	ego_obj_send	wrapper that takes a bare object, builds the {obj} message and calls one Ego method (pppdel.c:7-13). Neutral on purpose: the source is placed at 494 addresses in 116 containers with 1 different roles (function 9e2ef8d606)
 overlays/shared/ego/transform_init.c	func_01B07610	ego_obj_init_class_last	shared constructor that calls the inner constructor first and installs the class record after it (xnode.c:10-14); ego_obj_init installs the record first. Neutral on purpose: the source is placed at 450 addresses in 116 containers with 17 different roles (EgoMat_init, EgoVec_init, EgoSe_init, EgoBoneMat_init, EgoRtPos2_init, ...)
-overlays/shared/character/character_point.c	func_01B08220	ego_chr_get_point	wrapper {chr, out} around one of the six EgoChr_get_*_pos forwarders, chosen by the layout (o0_8220.c:5-12). Neutral on purpose: the source is placed at 72 addresses in 12 containers with 1 different roles (function 13679b48e7)
-overlays/shared/character/character_option_position.c	func_01B082D0	ego_chr_get_optpos	Out-of-line -O0 copy of the wrapper that builds the message and calls EgoChr_get_optpos: {chr, point index, out} to thunk 0x01B04648 (o0_82d0.c:5-17); mode 2 of EgoChrPos2_visit (o0_7de8.c:33). The field called bone there is an option point index.
+overlays/shared/ego/character/character_point.c	func_01B08220	ego_chr_get_point	wrapper {chr, out} around one of the six EgoChr_get_*_pos forwarders, chosen by the layout (o0_8220.c:5-12). Neutral on purpose: the source is placed at 72 addresses in 12 containers with 1 different roles (function 13679b48e7)
+overlays/shared/ego/character/character_option_position.c	func_01B082D0	ego_chr_get_optpos	Out-of-line -O0 copy of the wrapper that builds the message and calls EgoChr_get_optpos: {chr, point index, out} to thunk 0x01B04648 (o0_82d0.c:5-17); mode 2 of EgoChrPos2_visit (o0_7de8.c:33). The field called bone there is an option point index.
 overlays/group11/09048_focus/scene_task.c	func_01B02D08	ego_group_effect_task	EgoTask callback of the EgoGroupEffect that ego_group_effect_start enqueues (shared/ego/group_scene_start.c:17): state machine that builds the target group and starts position, scale, matrix and particle nodes per target, then unlinks itself (group11/09047_cheer/scene_task.c:37-150, group11/09048_focus/scene_task.c:33, group11/09051_luck/scene_task.c:32). 09047 = Cheer, 09048 = Focus, 09051 = Luck; the start function is shared by 25 effects, so no spell name.
 overlays/group11/09051_luck/scene_task.c	func_01B02BE8	ego_group_effect_task	EgoTask callback of the EgoGroupEffect that ego_group_effect_start enqueues (shared/ego/group_scene_start.c:17): state machine that builds the target group and starts position, scale, matrix and particle nodes per target, then unlinks itself (group11/09047_cheer/scene_task.c:37-150, group11/09048_focus/scene_task.c:33, group11/09051_luck/scene_task.c:32). 09047 = Cheer, 09048 = Focus, 09051 = Luck; the start function is shared by 25 effects, so no spell name.
 overlays/shared/task/callback/effect_success_stub.c	func_01B02D78	effect_stub_return_1	Only returns 1 (shared/task/callback/effect_success_stub.c:5). units.json compiles this one file for 275 containers, where it has different roles or none (unreferenced in 09053), so only the neutral settled name is true in all. Same case as H011-054.
@@ -5791,9 +5791,9 @@ overlays/group11/09089_yuna_tear_ripples/scene_draw.c	func_01B01BF0	effect_optio
 overlays/shared/ego/math/vector_visit.c	ovl_09114_1b7c0	ego_component_visit	Out-of-line wrapper (node, mark) that builds the visit packet and calls the visit forwarder. The source is compiled for 21 containers; the callee is slot 1 of EgoVec in 19 of them and of EgoIVec in 09306 and 09307 (units.json and ROM class records), so only a neutral name is true. Same split as the callee S003-012.
 overlays/shared/ego/math/integer_vector_visit.c	func_01B1B820	ego_component_visit	Out-of-line wrapper (node, mark) that builds the visit packet and calls the visit forwarder. The source is compiled for 21 containers; the callee is slot 1 of EgoIVec in 19 of them and of EgoVec in 09306 and 09307 (units.json and ROM class records), so only a neutral name is true. Same split as the callee S003-012.
 overlays/shared/task/callback/zero_stub.c	func_01B01668	effect_stub_return_0	Only returns 0. In all 116 containers of the unit copies of it sit in the header slots +8, +0x14, +0x18 and +0x3C, in 96 also in +4 (release), checked in the ROM headers; so no single role is true for all copies.
-overlays/shared/task/callback/free_stub.c	func_01B019B0	ego_free_stub	Empty void f(obj). All 950 copies listed in units.json are slot 0 (free) of an Ego class record: EgoNode, EgoCtrl, EgoVec, EgoListItm, EgoTaskItm, EgoTask, EgoListTag, EgoTaskTag, some also EgoBonePos, EgoOptpos, EgoAddVec, EgoMulVec (checked in the ROM), so no single class name fits.
+overlays/shared/ego/node/free_stub.c	func_01B019B0	ego_free_stub	Empty void f(obj). All 950 copies listed in units.json are slot 0 (free) of an Ego class record: EgoNode, EgoCtrl, EgoVec, EgoListItm, EgoTaskItm, EgoTask, EgoListTag, EgoTaskTag, some also EgoBonePos, EgoOptpos, EgoAddVec, EgoMulVec (checked in the ROM), so no single class name fits.
 overlays/shared/ego/object_init.c	func_01B01DA8	ego_obj_init	Shared constructor: installs the class record in the object and calls the init body of that class (shared/ego/object_init.c:7-11). The 780 copies are EgoCtrl_init, EgoChr_init, EgoIVec_init, EgoStdMat_init, EgoNdPart_init, EgoBgVal_init, EgoChrPos2, EgoAddVec (class names read in the ROM), so the name is class neutral.
-overlays/shared/math/matrix_rotate_thunk.c	func_01B069C0	ego_mtx_rot_thunk	-O0 forwarder of (matrix, angles) to one of the five Euler matrix builders. 09125 has five copies, 0x01B069C0..6AC0, stored as a table after the EgoStdMat class record (0x01B00DA0) and called by rotation order in the EgoStdMat init body (ROM 0x01B07AC8-7AF4).
+overlays/shared/ego/math/matrix_rotate_thunk.c	func_01B069C0	ego_mtx_rot_thunk	-O0 forwarder of (matrix, angles) to one of the five Euler matrix builders. 09125 has five copies, 0x01B069C0..6AC0, stored as a table after the EgoStdMat class record (0x01B00DA0) and called by rotation order in the EgoStdMat init body (ROM 0x01B07AC8-7AF4).
 overlays/shared/task/callback/fade_close_stub.c	func_01B01898	death_fade_close_stub	Empty (ROM 0x01B01898: jr ra); its only reference in the ROM is the call in death_fade_close, the end callback of the reaper fade (01b01c00.c:11). The name claims only that; that it released the glow model is not provable.
 overlays/group11/09142_death_spell/damage_update_stub.c	func_01B01AC0	effect_stored_damage_update_stub	Only returns 0. Its single reference in the ROM is 0x01B00714, the on_run callback of the timeline entry whose on_start is effect_apply_stored_damage (0x01B01A90); 0 ends the entry.
 overlays/shared/task/callback/reaper_close_stub.c	func_01B01DE8	effect_stub_return_1	Only returns 1. units.json places this source twice in each of 09142, 09232, 09395, 09487: as on_end callback of a timeline entry (09142 0x01B01DE8) and in the header slot +8 (09142 0x01B02AC8); neutral settled name. [was death_chr_close_stub]
@@ -6280,10 +6280,10 @@ overlays/group11/09047_cheer/character_visit_thunks.c	func_01B04948	EgoChr_visit
 overlays/group11/09047_cheer/character_detach_thunk.c	func_01B04A18	EgoChr_detach_thunk	Forwards to 0x01B04A50 (forward_4a18.c:6-9), which calls the node unlink 0x01B07510; at EgoChr_restore_thunk + 0x108, the distance of EgoChr_detach in 09194.
 overlays/group11/09047_cheer/vector_visit_thunk.c	func_01B07688	EgoVec_visit_thunk	Visit slot of the class record "EgoVec" (ROM 0x01B0268C = 0x01B07688); only forwards to 0x01B078C8, EgoVec_visit (forward_7688.c:6-9).
 overlays/group11/09047_cheer/vector_detach_thunk.c	func_01B07758	EgoVec_detach_thunk	Forwards to 0x01B07880 (forward_7758.c:6-9), which calls the node unlink copy 0x01B079E0; at EgoVec slot 0 (0x01B07660) + 0xF8, the distance of EgoVec_detach in 09556.
-overlays/shared/math/integer_vector_thunks.c	func_01B07B30	EgoIVec_free_thunk	Slot 0 of the class record "EgoIVec" (ROM 0x01B026A8 = 0x01B07B30); only forwards to 0x01B07C50, the empty EgoIVec_free (forward_7b30.c:9-12).
-overlays/shared/math/integer_vector_thunks.c	func_01B07B68	EgoIVec_visit_thunk	Visit slot of the class record "EgoIVec" (ROM 0x01B026AC = 0x01B07B68); only forwards to 0x01B07C78 (forward_7b30.c:14-17).
-overlays/shared/math/integer_vector_thunks.c	func_01B07BA0	EgoIVec_append_child_thunk	ROM 09047 0x01B07BA0: -O0 forwarder that only calls 0x01B07CB8 with the same argument; the body is EgoNode_append_child by class and call chain and has the plain name
-overlays/shared/math/integer_vector_thunks.c	func_01B07BD8	EgoIVec_detach_thunk	Last method of the EgoIVec block; only forwards to 0x01B07D48, which leads to the node unlink (forward_7b30.c:24-27).
+overlays/shared/ego/math/integer_vector_thunks.c	func_01B07B30	EgoIVec_free_thunk	Slot 0 of the class record "EgoIVec" (ROM 0x01B026A8 = 0x01B07B30); only forwards to 0x01B07C50, the empty EgoIVec_free (forward_7b30.c:9-12).
+overlays/shared/ego/math/integer_vector_thunks.c	func_01B07B68	EgoIVec_visit_thunk	Visit slot of the class record "EgoIVec" (ROM 0x01B026AC = 0x01B07B68); only forwards to 0x01B07C78 (forward_7b30.c:14-17).
+overlays/shared/ego/math/integer_vector_thunks.c	func_01B07BA0	EgoIVec_append_child_thunk	ROM 09047 0x01B07BA0: -O0 forwarder that only calls 0x01B07CB8 with the same argument; the body is EgoNode_append_child by class and call chain and has the plain name
+overlays/shared/ego/math/integer_vector_thunks.c	func_01B07BD8	EgoIVec_detach_thunk	Last method of the EgoIVec block; only forwards to 0x01B07D48, which leads to the node unlink (forward_7b30.c:24-27).
 overlays/group11/09047_cheer/matrix_thunks.c	func_01B080E8	EgoMat_free_thunk	Slot 0 of the class record "EgoMat" (ROM 0x01B026C8 = 0x01B080E8); only forwards to 0x01B08208, which is empty (forward_80e8.c:9-12).
 overlays/group11/09047_cheer/matrix_thunks.c	func_01B08120	EgoMat_visit_thunk	Visit slot of the class record "EgoMat" (ROM 0x01B026CC = 0x01B08120); only forwards to 0x01B08230 (forward_80e8.c:14-17).
 overlays/group11/09047_cheer/matrix_thunks.c	func_01B08158	EgoMat_append_child_thunk	ROM 09047 0x01B08158: -O0 forwarder that only calls 0x01B08270 with the same argument; the body is EgoNode_append_child by class and call chain and has the plain name
@@ -6302,7 +6302,7 @@ overlays/group11/09047_cheer/particle_control_thunks.c	func_01B0A888	EgoNdPart_s
 overlays/group11/09047_cheer/particle_control_thunks.c	func_01B0A8C0	EgoNdPart_stub_thunk	Method of the EgoNdPart block after the colour fade thunk; only forwards to the empty function 0x01B0ACB0 (forward_a818.c:24-27). No caller in the 09047 image, so no role is visible.
 overlays/group11/09047_cheer/particle_visit_thunks.c	func_01B0A948	EgoNdPart_stop_thunk	Slot 0 of the class record "EgoNdPart" (ROM 0x01B02740 = 0x01B0A948); only forwards to EgoNdPart_stop (forward_a948.c:7-10).
 overlays/group11/09047_cheer/particle_visit_thunks.c	func_01B0A980	EgoNdPart_visit_thunk	Visit slot of the class record "EgoNdPart" (ROM 0x01B02744 = 0x01B0A980); only forwards to EgoNdPart_visit (forward_a948.c:12-15).
-overlays/shared/target/target_free_stub.c	func_01B033D0	EgoTgts_free	Empty; slot 0 of the class record "EgoTgts" (ROM 0x01B025C8 = 0x01B033D0). The 8-byte source is also placed as slot 0 of other classes; name is that of the 09047 reference, as with EgoVec_init.
+overlays/shared/ego/character/target_free_stub.c	func_01B033D0	EgoTgts_free	Empty; slot 0 of the class record "EgoTgts" (ROM 0x01B025C8 = 0x01B033D0). The 8-byte source is also placed as slot 0 of other classes; name is that of the 09047 reference, as with EgoVec_init.
 overlays/group11/09048_focus/node_visit_thunk.c	func_01B03790	EgoNode_visit_thunk	Slot 1 (visit) of the class record "EgoNode" (ROM 0x01B02710); only forwards its argument to EgoNode_visit (3790.c:6-9), the body in the same container.
 overlays/group11/09048_focus/node_detach_thunk.c	func_01B03860	EgoNode_detach_thunk	Only forwards its argument to EgoNode_detach (3860.c:6-9); last method of the EgoNode code block (visit thunk 0x01B03790, append child 0x01B037C8, this).
 overlays/group11/09048_focus/control_detach_thunk.c	func_01B03CE0	EgoCtrl_detach_thunk	Only forwards to 0x01B03EE0 = EgoCtrl_detach (3ce0.c:6-9); last method of the EgoCtrl block, after the visit 0x01B03BD8 (slot 1 of record "EgoCtrl", ROM 0x01B02730) and append child 0x01B03C48.
@@ -6461,10 +6461,10 @@ overlays/group11/09194_energy_ray/camera_and_look_angle.c	ovl_09194_01b087c8	Ego
 overlays/group11/09199_thors_hammer/target_group_init.c	func_01B0E198	EgoTgts_init	Constructor of EgoTgts: sets the class, links the node into the parent, reads MsGetTargetList and builds target characters, centre and matrices (group11/09199_thors_hammer/target_group_init.inc.c:148). Three containers redefine it to their _special_center/_height_offset variant, so this is the plain 09199 version.
 overlays/group11/09247_meteor/particle_lifecycle.c	func_01B04120	EgoNdPartL_stub	Empty function between EgoNdPartL_start_scale_lerp and EgoNdPartL_init (4078.c:45); the ROM has no call and no pointer to it, slot 0 of the class record is 0x01B04240 instead. Named like EgoNdPart_stub (Glossary).
 overlays/group11/09247_meteor/character_draw_update.c	func_01B04E40	EgoChrDraw_free	ROM: slot 0 of the class record "EgoChrDraw" (0x01B02020 + 0x18) is this empty function; called on the EgoChrDraw right after its detach (4e40.c:18,61). Glossary name.
-overlays/shared/character/character_draw.c	func_01B03538	EgoChrDraw_free	Slot 0 of the class record "EgoChrDraw" (ROM 0x01B01DC0 + 0x18), empty; called on the EgoChrDraw right after its detach (34b0.c:74,110-113). Same as L033-022.
+overlays/shared/ego/character/character_draw.c	func_01B03538	EgoChrDraw_free	Slot 0 of the class record "EgoChrDraw" (ROM 0x01B01DC0 + 0x18), empty; called on the EgoChrDraw right after its detach (34b0.c:74,110-113). Same as L033-022.
 overlays/group11/09431_total_annihilation/motion_matrix_init.c	ovl_09431_01b20738	EgoMovMat_free	Empty function in slot 0 of the EgoMovMat class record (ROM 0x01B19A20; docs/ego-methods.tsv); 01b1ba30.c already calls it by this name through ego_mov_mat_free.
 overlays/group11/09431_total_annihilation/omd_node_init.c	func_01B20968	EgoOmd_init	Constructor {node, parent, transform, mesh}: links, colour 0x80808080, sets the class whose ROM name is "EgoOmd" (01b20968.c:22-30); 1bfd0.c already uses this name through ego_omd_init.
 overlays/group11/09431_total_annihilation/omd_node_visit.c	ovl_09431_01b209e8	EgoOmd_free	Empty function in slot 0 of the EgoOmd class record (ROM 0x01B19A40; docs/ego-methods.tsv); 01b1ba30.c already calls it by this name through ego_omd_free.
 overlays/group11/09558_passado/task_release_stub.c	func_01B0FFD0	EgoTaskTag_free	Empty function; ROM 0x01B0FFD0 is slot 0 of the class record "EgoTaskTag" (0x01B038F8, docs/ego-methods.tsv). Named like EgoTask_free and EgoTgts_free, the other empty slot 0 functions.
-overlays/shared/math/vector_stack.c	func_01B0AE18	EgoVecStk_free	Empty function (ad98.c:12); its only reference in the ROM is slot 0 of the class record "EgoVecStk" (0x01B05AD8, the next slot is EgoVecStk_visit; docs/ego-methods.tsv). Named like EgoTask_free, EgoMovMat_free and EgoFlash_free.
+overlays/shared/ego/math/vector_stack.c	func_01B0AE18	EgoVecStk_free	Empty function (ad98.c:12); its only reference in the ROM is slot 0 of the class record "EgoVecStk" (0x01B05AD8, the next slot is EgoVecStk_visit; docs/ego-methods.tsv). Named like EgoTask_free, EgoMovMat_free and EgoFlash_free.
 overlays/group11/09199_thors_hammer/thors_hammer_particle_tracker.c	ovl_09653_01b0d430	EgoGrpPos_free	Empty function in slot 0 of the class record 'EgoGrpPos' (ROM word 0x01B09EF8 = 0x01B0D430, the visit 0x01B0D438 follows; docs/ego-methods.tsv:96). Named like EgoNode_free, EgoCam_free.

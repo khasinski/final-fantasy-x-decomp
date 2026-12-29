@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/battle/heap_init.c",
+    "src": "../../shared/ego/heap_init.c",
     "containers": [
       9386,
       9432,
@@ -1106,7 +1106,7 @@
     ]
   },
   {
-    "src": "../../shared/character/bone_init.c",
+    "src": "../../shared/ego/character/bone_init.c",
     "containers": [
       9086,
       9196,
@@ -1224,7 +1224,7 @@
     ]
   },
   {
-    "src": "../../shared/character/bone_visit.c",
+    "src": "../../shared/ego/character/bone_visit.c",
     "containers": [
       9086,
       9196,

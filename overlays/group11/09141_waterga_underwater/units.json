@@ -339,7 +339,7 @@
     ]
   },
   {
-    "src": "../../shared/character/character_scale_init.c",
+    "src": "../../shared/ego/character/character_scale_init.c",
     "containers": [
       9126,
       9127,
@@ -491,7 +491,7 @@
     ]
   },
   {
-    "src": "../../shared/character/character_scale_update.c",
+    "src": "../../shared/ego/character/character_scale_update.c",
     "containers": [
       9126,
       9127,
@@ -659,7 +659,7 @@
     ]
   },
   {
-    "src": "../../shared/math/angle_base_init.c",
+    "src": "../../shared/ego/character/angle_base_init.c",
     "containers": [
       9126,
       9127,
@@ -865,7 +865,7 @@
     ]
   },
   {
-    "src": "../../shared/character/character_angle_update.c",
+    "src": "../../shared/ego/character/character_angle_update.c",
     "containers": [
       9126,
       9127,
@@ -1093,7 +1093,7 @@
     ]
   },
   {
-    "src": "../../shared/character/character_angle_init.c",
+    "src": "../../shared/ego/character/character_angle_init.c",
     "containers": [
       9126,
       9127,

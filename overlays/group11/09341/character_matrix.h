@@ -2,7 +2,7 @@
 #define OVL_09341_EGO_CHR_MAT2_H
 
 #include "shared/ego/effect_scheduler.h"
-#include "shared/character/effect_character.h"
+#include "shared/ego/character/effect_character.h"
 
 /* Matrix with the position and yaw of a battle character, scale 0.001 (class EgoChrMat2). */
 typedef struct EgoChrMat2 {

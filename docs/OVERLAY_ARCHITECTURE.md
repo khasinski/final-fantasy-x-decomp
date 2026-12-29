@@ -152,16 +152,16 @@ links to `EgoBs2`. `EgoStdMat` links through `EgoMat` to `EgoCtrl`.
 `EgoBs` has no link. In every copy, `EgoBs2` links to a zero word at its
 own +0x1C. Preserve this exception. No named base is established there.
 
-* In 09047 the [group initializer](../overlays/shared/target/targets_init.c)
+* In 09047 the [group initializer](../overlays/shared/ego/character/targets_init.c)
   installs `0x01B025B0`, named `EgoTgts`. Its second method at +0x1C is
-  [the child walker](../overlays/shared/task/children_visit.c).
+  [the child walker](../overlays/shared/ego/node/node_visit.c).
   The visit packet carries the current node, completion flag and visit mark.
-* [The task constructor](../overlays/shared/task/task_init.c)
+* [The task constructor](../overlays/shared/ego/task/task_init.c)
   installs `EgoTask` at `0x01B02790`. [The ring walker](../overlays/shared/ego/task/task_queue.c)
   calls method 2 (`run`, +0x20), which resolves to
   [the task callback check](../overlays/shared/ego/task/task.c).
   On this branch method 1 (`unlink`, +0x1C) takes the address of a list
-  link. In 09047 it resolves to [0x01B0B950](../overlays/shared/task/unlink_item.c).
+  link. In 09047 it resolves to [0x01B0B950](../overlays/shared/ego/node/unlink_item.c).
   The queue itself has a separate `EgoTaskTag` descriptor at `0x01B027D8`.
   Its method 1 is the ring walker at `0x01B0BD50`. The embedded sentinel
   is only an `EgoListItm` and the loop skips it before dispatching `run`.

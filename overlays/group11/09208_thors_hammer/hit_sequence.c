@@ -1,6 +1,6 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #include "ffx/oef2.h"
-#include "shared/target/target_group.h"
+#include "shared/ego/character/target_group.h"
 #include "shared/ego/objects.h"
 #include "shared/battle/resident_api.h"
 

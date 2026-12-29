@@ -72,7 +72,7 @@
     }
   },
   {
-    "src": "../../shared/camera/shake_update.c",
+    "src": "../../shared/ego/camera/shake_update.c",
     "containers": [
       9245,
       9247,
@@ -117,7 +117,7 @@
     ]
   },
   {
-    "src": "../../shared/camera/shake_init.c",
+    "src": "../../shared/ego/camera/shake_init.c",
     "containers": [
       9245,
       9247,

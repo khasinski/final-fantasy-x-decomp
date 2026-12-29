@@ -1,5 +1,5 @@
 #define TARGET_GROUP_SPECIAL_CENTER
-#include "shared/target/target_group.h"
+#include "shared/ego/character/target_group.h"
 #include "shared/ego/node/short_visit.h"
 #include "enemy_hammer_scene_globals.h"
 #include "shared/battle/resident_api.h"

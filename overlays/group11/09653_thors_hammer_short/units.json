@@ -543,7 +543,7 @@
     ]
   },
   {
-    "src": "../../shared/color/flash_detach.c",
+    "src": "../../shared/ego/draw/flash_detach.c",
     "containers": [
       9114,
       9199,

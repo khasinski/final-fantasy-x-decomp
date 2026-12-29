@@ -92,7 +92,7 @@
     ]
   },
   {
-    "src": "../../shared/math/vector_stack_init.c",
+    "src": "../../shared/ego/math/vector_stack_init.c",
     "containers": [
       9577,
       9086
@@ -124,7 +124,7 @@
     ]
   },
   {
-    "src": "../../shared/math/vector_stack.c",
+    "src": "../../shared/ego/math/vector_stack.c",
     "containers": [
       9577,
       9086

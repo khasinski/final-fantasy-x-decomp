@@ -12,8 +12,8 @@ W 116 overlayach zachowały się **2323 deskryptory z 75 różnymi nazwami typó
 
 [Tabela klas, metod i funkcji C](docs/ego-methods.tsv) zawiera 247 powiązań dla wszystkich 4414 wskaźników. Kolumna `images` wskazuje obrazy korzystające z danej implementacji. Adres w `reference_address` dotyczy obrazu z `reference_image`. Nazwy klas pochodzą z danych gry, a nazwy metod opisują zaobserwowane zachowanie. `EgoBs` nie ma metod.
 
-- W `09047` [inicjalizator grupy](overlays/shared/target/targets_init.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/shared/task/children_visit.c).
-- W tym samym kontenerze [konstruktor zadania](overlays/shared/task/task_init.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/shared/ego/task/task_queue.c) wywołuje `run`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/shared/ego/task/task.c) sprawdza flagi zadania i wywołuje jego funkcję.
+- W `09047` [inicjalizator grupy](overlays/shared/ego/character/targets_init.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/shared/ego/node/node_visit.c).
+- W tym samym kontenerze [konstruktor zadania](overlays/shared/ego/task/task_init.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/shared/ego/task/task_queue.c) wywołuje `run`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/shared/ego/task/task.c) sprawdza flagi zadania i wywołuje jego funkcję.
 - W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115_aerospark/sprite_emitter_update.c). Każdy z pięciu obrazów z tą klasą ma inną implementację wizyty. W `09433` [emiter](overlays/group11/09433_ring_appearance/attachment_visit.c) odczytuje pozycję stawu postaci.
 
 ### Hipoteza o hierarchii typów

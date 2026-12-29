@@ -2,7 +2,7 @@
 #define FFX_EGO_OBJECTS_H
 
 #include "task_and_control_init.h"
-#include "shared/target/target_group.h"
+#include "shared/ego/character/target_group.h"
 #include "shared/task/scene_translation.h"
 #include "shared/light/model_light_fade.h"
 #include "shared/particle/particle_tracker.h"

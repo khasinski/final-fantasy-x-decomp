@@ -1,4 +1,4 @@
-#include "shared/camera/camera_types.h"
+#include "shared/ego/camera/camera_types.h"
 #include "shared/ego/node/node_visit.h"
 #include "vu0.h"
 #include "shared/battle/resident_api.h"

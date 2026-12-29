@@ -1,5 +1,5 @@
 #include "ffx/model_work.h"
-#include "shared/draw/overlay/smoke_character_overlay.h"
+#include "shared/ego/draw/smoke_character_overlay.h"
 #include "shared/battle/resident_api.h"
 
 static __inline__ void *make_mdc_delhide(void *buf, struct Chr *chr, s32 mode, void *work)

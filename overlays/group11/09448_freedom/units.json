@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego/background_fade.c",
+    "src": "../../shared/ego/draw/background_fade.c",
     "containers": [
       9086,
       9114,
@@ -526,7 +526,7 @@
     ]
   },
   {
-    "src": "../../shared/draw/screen/background_init.c",
+    "src": "../../shared/ego/draw/background_init.c",
     "containers": [
       9086,
       9114,
@@ -1200,7 +1200,7 @@
     ]
   },
   {
-    "src": "../../shared/draw/screen/background_restore.c",
+    "src": "../../shared/ego/draw/background_restore.c",
     "containers": [
       9086,
       9114,
@@ -1874,7 +1874,7 @@
     ]
   },
   {
-    "src": "../../shared/draw/screen/background_visit.c",
+    "src": "../../shared/ego/draw/background_visit.c",
     "containers": [
       9086,
       9114,

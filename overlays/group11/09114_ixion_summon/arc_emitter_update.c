@@ -1,6 +1,6 @@
 #include "shared/battle/effect_resource_nodes.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/ego/th_cst.h"
+#include "shared/ego/particle/th_cst.h"
 #include "shared/battle/resident_api.h"
 #include "shared/ego/node/short_visit.h"
 

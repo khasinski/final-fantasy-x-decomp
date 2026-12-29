@@ -1,5 +1,5 @@
 #include "ffx/oef2.h"
-#include "shared/target/target_group.h"
+#include "shared/ego/character/target_group.h"
 #include "shared/ego/task_and_control_init.h"
 #include "shared/battle/resident_api.h"
 

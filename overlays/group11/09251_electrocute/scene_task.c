@@ -2,7 +2,7 @@
  * two bones of the caster, darkens the scene, plays the particles at the target and deals the damage to all targets.
  * After that it restores the light, moves the caster back to its battle position and ends itself. */
 #include "scene.h"
-#include "shared/math/transform_copy.h"
+#include "shared/ego/math/transform_copy.h"
 #include "shared/battle/resident_api.h"
 
 extern void EgoTgts_init(void *);

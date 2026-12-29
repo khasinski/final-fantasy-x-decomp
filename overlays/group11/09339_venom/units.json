@@ -78,7 +78,7 @@
     ]
   },
   {
-    "src": "../../shared/motion/position_update.c",
+    "src": "../../shared/ego/character/position_update.c",
     "containers": [
       9114,
       9197,

@@ -2,7 +2,7 @@
 #define FFX_P6_CHARACTER_GROUP_H
 
 #include "shared/ego/effect_scheduler.h"
-#include "shared/character/effect_character.h"
+#include "effect_character.h"
 
 typedef struct {
     EgoChr character;

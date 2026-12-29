@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/draw/overlay/overlay_mesh.c",
+    "src": "../../shared/ego/draw/overlay_mesh.c",
     "containers": [
       9622,
       9629,
@@ -44,7 +44,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/particle/path/arc_path_init.c",
+    "src": "../../shared/ego/particle/arc_path_init.c",
     "containers": [
       9622,
       9657
@@ -118,7 +118,7 @@
     }
   },
   {
-    "src": "../../shared/ego/projectile_path_target.c",
+    "src": "../../shared/ego/particle/projectile_path_target.c",
     "containers": [
       9622,
       9657
@@ -150,7 +150,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/path/path_sample.c",
+    "src": "../../shared/ego/particle/path_sample.c",
     "containers": [
       9622,
       9657
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "src": "../../shared/ego/projectile_particle_tracker.c",
+    "src": "../../shared/ego/particle/projectile_particle_tracker.c",
     "containers": [
       9622,
       9657
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "src": "../../shared/draw/overlay/overlay_init.c",
+    "src": "../../shared/ego/draw/overlay_init.c",
     "containers": [
       9622,
       9629,
@@ -395,7 +395,7 @@
     }
   },
   {
-    "src": "../../shared/particle/path/path_update.c",
+    "src": "../../shared/ego/particle/path_update.c",
     "containers": [
       9622,
       9431

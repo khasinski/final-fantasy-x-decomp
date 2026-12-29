@@ -1,7 +1,7 @@
 #ifndef OVL_09689_DEATH_SCENE_H
 #define OVL_09689_DEATH_SCENE_H
 
-#include "shared/character/effect_character.h"
+#include "shared/ego/character/effect_character.h"
 #include "shared/ego/task_and_control_init.h"
 #include "shared/draw/sprite_animation.h"
 

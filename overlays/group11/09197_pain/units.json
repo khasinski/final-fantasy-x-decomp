@@ -138,7 +138,7 @@
     ]
   },
   {
-    "src": "../../shared/math/look_angle_init.c",
+    "src": "../../shared/ego/math/look_angle_init.c",
     "containers": [
       9197,
       9230

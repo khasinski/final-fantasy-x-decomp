@@ -2,7 +2,7 @@
 #define FFX_EGO_INIT_H
 
 #include "ego.h"
-#include "shared/character/effect_character.h"
+#include "shared/ego/character/effect_character.h"
 #include "effect_scheduler.h"
 
 /* Calls of the Ego runtime. Each runtime function takes one pointer to a block that holds its arguments; the helpers

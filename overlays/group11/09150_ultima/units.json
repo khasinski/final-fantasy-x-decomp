@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/color/flash_fade_start.c",
+    "src": "../../shared/ego/draw/flash_fade_start.c",
     "containers": [
       9114,
       9115,

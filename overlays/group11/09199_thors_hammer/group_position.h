@@ -5,7 +5,7 @@
 #ifndef TARGET_GROUP_HEIGHT_OFFSET
 #define TARGET_GROUP_HEIGHT_OFFSET
 #endif
-#include "shared/target/target_group.h"
+#include "shared/ego/character/target_group.h"
 
 typedef struct {
     EgoNode node;

@@ -5,4 +5,4 @@
 #define OVL_9190_HELPER EgoThCst_add_bp
 #define OVL_9190_DIR_INIT 0.0f, 0.0f, -1.0f, 1.0f
 #define OVL_9190_ROT_AFTER_HELPER
-#include "shared/ego/homing_path_update.inc.c"
+#include "shared/ego/particle/homing_path_update.inc.c"

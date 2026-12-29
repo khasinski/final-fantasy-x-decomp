@@ -48,7 +48,7 @@ static __inline__ void ego_th_cst_add_bp(ParticleNode *particle, EgoFloat4 *posi
 
 void EgoThCst_visit(EgoShortVisit *visit)
 {
-    EgoFloat4 rotation[4]; /* DEBT(PADDING): never used here; the older class (shared/ego/homing_path_update.inc.c) turns the direction with it */
+    EgoFloat4 rotation[4]; /* DEBT(PADDING): never used here; the older class (shared/ego/particle/homing_path_update.inc.c) turns the direction with it */
     EgoFloat4 direction = { 0.0f, 0.0f, -1.0f, 1.0f };
     ThCpUpdate step;
     float scale[2] = { 1.0f, 13.0f / 12.0f };

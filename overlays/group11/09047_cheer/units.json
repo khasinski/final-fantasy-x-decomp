@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/task/node_visit_thunk.c",
+    "src": "../../shared/ego/node/node_visit_thunk.c",
     "containers": [
       9047,
       9049,
@@ -71891,7 +71891,7 @@
     ]
   },
   {
-    "src": "../../shared/task/node_detach_thunk.c",
+    "src": "../../shared/ego/node/node_detach_thunk.c",
     "containers": [
       9047,
       9443
@@ -72534,7 +72534,7 @@
     ]
   },
   {
-    "src": "../../shared/battle/object_detach_thunk.c",
+    "src": "../../shared/ego/node/object_detach_thunk.c",
     "containers": [
       9047,
       9443
@@ -73300,7 +73300,7 @@
     ]
   },
   {
-    "src": "../../shared/math/integer_vector_thunks.c",
+    "src": "../../shared/ego/math/integer_vector_thunks.c",
     "containers": [
       9047
     ],
@@ -75388,7 +75388,7 @@
     ]
   },
   {
-    "src": "../../shared/target/battle_targets.c",
+    "src": "../../shared/ego/character/battle_targets.c",
     "containers": [
       9047,
       9048,
@@ -81314,7 +81314,7 @@
     ]
   },
   {
-    "src": "../../shared/math/matrix_rotation.c",
+    "src": "../../shared/ego/math/matrix_rotation.c",
     "cflags": [
       "-O0"
     ],
@@ -82492,7 +82492,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/particle_node.c",
+    "src": "../../shared/ego/particle/particle_node.c",
     "cflags": [
       "-O0"
     ],
@@ -84240,7 +84240,7 @@
     ]
   },
   {
-    "src": "../../shared/motion/transform_update.c",
+    "src": "../../shared/ego/math/transform_update.c",
     "cflags": [
       "-O0"
     ],
@@ -85535,7 +85535,7 @@
     ]
   },
   {
-    "src": "../../shared/math/trajectory_math.c",
+    "src": "../../shared/ego/math/trajectory_math.c",
     "cflags": [
       "-O0"
     ],
@@ -86587,7 +86587,7 @@
     ]
   },
   {
-    "src": "../../shared/sound/sound_visit.c",
+    "src": "../../shared/ego/sound/sound_visit.c",
     "cflags": [
       "-O0"
     ],
@@ -87630,7 +87630,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/particle_controls.c",
+    "src": "../../shared/ego/particle/particle_controls.c",
     "cflags": [
       "-O0"
     ],
@@ -91984,7 +91984,7 @@
     ]
   },
   {
-    "src": "../../shared/task/task_init.c",
+    "src": "../../shared/ego/task/task_init.c",
     "cflags": [
       "-O0"
     ],
@@ -93045,7 +93045,7 @@
     ]
   },
   {
-    "src": "../../shared/sound/sound_init.c",
+    "src": "../../shared/ego/sound/sound_init.c",
     "cflags": [
       "-O0"
     ],
@@ -94088,7 +94088,7 @@
     ]
   },
   {
-    "src": "../../shared/sound/sound_init.c",
+    "src": "../../shared/ego/sound/sound_init.c",
     "cflags": [
       "-O0"
     ],
@@ -95131,7 +95131,7 @@
     ]
   },
   {
-    "src": "../../shared/math/angle_conversion.c",
+    "src": "../../shared/ego/math/angle_conversion.c",
     "cflags": [
       "-O0"
     ],
@@ -96064,7 +96064,7 @@
     ]
   },
   {
-    "src": "../../shared/character/character_yaw.c",
+    "src": "../../shared/ego/character/character_yaw.c",
     "cflags": [
       "-O0"
     ],
@@ -100881,7 +100881,7 @@
     ]
   },
   {
-    "src": "../../shared/task/task_queue_init.c",
+    "src": "../../shared/ego/task/task_queue_init.c",
     "cflags": [
       "-O0"
     ],
@@ -102059,7 +102059,7 @@
     ]
   },
   {
-    "src": "../../shared/task/unlink_item.c",
+    "src": "../../shared/ego/node/unlink_item.c",
     "cflags": [
       "-O0"
     ],
@@ -104278,7 +104278,7 @@
     ]
   },
   {
-    "src": "../../shared/task/list_append.c",
+    "src": "../../shared/ego/node/list_append.c",
     "cflags": [
       "-O0"
     ],
@@ -105105,7 +105105,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/particle_run.c",
+    "src": "../../shared/ego/particle/particle_run.c",
     "cflags": [
       "-O0"
     ],
@@ -105925,7 +105925,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/ego_particle_node_free.c",
+    "src": "../../shared/ego/particle/particle_node_free.c",
     "cflags": [
       "-O0"
     ],
@@ -113150,7 +113150,7 @@
     ]
   },
   {
-    "src": "../../shared/task/object_detach.c",
+    "src": "../../shared/ego/node/object_detach.c",
     "cflags": [
       "-O0"
     ],
@@ -124579,7 +124579,7 @@
     ]
   },
   {
-    "src": "../../shared/particle/particle_ref_release.c",
+    "src": "../../shared/ego/particle/particle_ref_release.c",
     "cflags": [
       "-O0"
     ],
@@ -128664,7 +128664,7 @@
     ]
   },
   {
-    "src": "../../shared/task/forward_message.c",
+    "src": "../../shared/ego/node/forward_message.c",
     "cflags": [
       "-O0"
     ],
@@ -143517,7 +143517,7 @@
     ]
   },
   {
-    "src": "../../shared/task/callback/method_stub.c",
+    "src": "../../shared/ego/node/method_stub.c",
     "cflags": [
       "-O0"
     ],
@@ -150411,7 +150411,7 @@
     ]
   },
   {
-    "src": "../../shared/target/targets_init.c",
+    "src": "../../shared/ego/character/targets_init.c",
     "containers": [
       9047,
       9048,
@@ -151016,7 +151016,7 @@
     ]
   },
   {
-    "src": "../../shared/target/random_targets_init.c",
+    "src": "../../shared/ego/character/random_targets_init.c",
     "containers": [
       9374,
       9376,
@@ -151061,7 +151061,7 @@
     ]
   },
   {
-    "src": "../../shared/task/children_visit.c",
+    "src": "../../shared/ego/node/node_visit.c",
     "containers": [
       9047,
       9048,
@@ -151708,7 +151708,7 @@
     ]
   },
   {
-    "src": "../../shared/task/link_child.c",
+    "src": "../../shared/ego/node/node_append_child_o2.c",
     "containers": [
       9047,
       9048,
@@ -153238,7 +153238,7 @@
     ]
   },
   {
-    "src": "../../shared/task/child_detach.c",
+    "src": "../../shared/ego/node/node_detach.c",
     "containers": [
       9047,
       9048,
@@ -154732,7 +154732,7 @@
     ]
   },
   {
-    "src": "../../shared/target/target_free_stub.c",
+    "src": "../../shared/ego/character/target_free_stub.c",
     "containers": [
       9047,
       9048,

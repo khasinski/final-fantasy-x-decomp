@@ -25,7 +25,7 @@ JP_CLOTH_RESET2 = {70, 150, 152, 178, 420, 478, 533, 570, 597}
 JP_LIBRARY_UNITS = {
     "09168_dispel__opus_runtime", "09169_dispel_underwater__opus_runtime",
     "shared__motion__effect_motion_sequence", "shared__ego__math__matrix_multiply_o0", "shared__target__battle_targets_init",
-    "shared__target__field_targets_init", "shared__script__opus__runtime", "shared__math__trajectory_math",
+    "shared__target__field_targets_init", "shared__script__opus__runtime", "shared__ego__math__trajectory_math",
 }
 # JP uses the same unscheduled shard and triangle routines as PAL effect 0.
 JP_SOURCES = {
@@ -189,7 +189,7 @@ def variant(key, effect, unit):
             return "jpstdio"
     if key == "jp" and stem in JP_LIBRARY_UNITS:
         # These copies omit the arc solver's diagnostic print.
-        if stem == "shared__math__trajectory_math" and effect in (178, 179, 420, 478):
+        if stem == "shared__ego__math__trajectory_math" and effect in (178, 179, 420, 478):
             return ""
         return "jpeffect"
     if key == "jp" and stem == "shared__ego__character__chr" and effect not in JP_CLOTH_RESET2:

@@ -2,7 +2,7 @@
 #define FFX_EGO_CHRS_H
 
 #include "shared/ego/node/node.h"
-#include "shared/character/effect_character.h"
+#include "effect_character.h"
 
 /* Characters of the battle (MsGetBattleList), each with its own EgoChr block.
  * Used in 09245, 09247, 09316, 09317 (class "EgoChrs", separate from EgoTgts). */
