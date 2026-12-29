@@ -23,8 +23,8 @@ AbmGridPoint *AbmapSetChrMarker(int i);
 void AbmapEnterItemMenu(void);
 void sceVu0InterVectorXYZ(float *dst, float *src1, float *src2, float t);
 int MsGetSaveSP(int id);
-void AbmapCalcMoveCosts(u16 id, u16 n, int bit);
-void abmap_select_nodes_by_cost(int n, u8 mode);
+void AbmapCalcMoveCosts(u16 start, u16 levels, int player);
+void abmap_select_nodes_by_cost(int levels, u8 mask);
 
 
 
@@ -42,21 +42,21 @@ extern AbmapLightColor g_AbmapPlayerLightColors[];
 extern float eff_sin_t[];
 
 
-void AbmapRunPart(Slot80 *arg0) __attribute__((register_precision(s3, 128)));
-void AbmapRunPart(Slot80 *arg0) {
-    if (arg0->slotIndex != 0) {
+void AbmapRunPart(Slot80 *slot) __attribute__((register_precision(s3, 128)));
+void AbmapRunPart(Slot80 *slot) {
+    if (slot->slotIndex != 0) {
         /* DEBT(CAST): g_pppScreenMatrix is declared as a byte array. */
         float (*screen)[4] = (float (*)[4])g_pppScreenMatrix;
 
         sceVu0CopyMatrix(screen, lpamng->screenMatrix);
         sceVu0CopyMatrix(g_pppCameraMatrix, lpamng->transform.matrix);
         screen[3][2] += 29184.0f;
-        pppSetMatrix(arg0);
+        pppSetMatrix(slot);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, screen, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = g_AbmapHeapMgr;
-        if (_pppRunPart(arg0, PARTICLE_STEP_CALLBACKS) != 0) {
-            arg0->slotIndex = 0U;
+        if (_pppRunPart(slot, PARTICLE_STEP_CALLBACKS) != 0) {
+            slot->slotIndex = 0U;
         }
     }
 }
@@ -294,11 +294,11 @@ void AbmapInitHoming(int id, float step)
     w->targetRadius = v;
 }
 
-void AbmapTransitionToHoming(int id, float f)
+void AbmapTransitionToHoming(int id, float step)
 {
     AbmWork *w;
 
-    AbmapInitHoming(id, f);
+    AbmapInitHoming(id, step);
     w = lpamng;
     if (w->resume.update == 0) {
         w->resume.update = w->active.update;
@@ -508,19 +508,19 @@ void AbmapStartWarp(int ch, int idx)
     }
 }
 
-void AbmapShowChangeMessage(int a, int b) __attribute__((register_precision(s3, 128)));
-void AbmapShowChangeMessage(int a, int b)
+void AbmapShowChangeMessage(int parameterId, int nodeIndex) __attribute__((register_precision(s3, 128)));
+void AbmapShowChangeMessage(int parameterId, int nodeIndex)
 {
-    u8 *out0, *out1;
-    AbmNodeParam *p0, *p1;
+    u8 *oldText, *newText;
+    AbmNodeParam *before, *after;
 
-    p0 = abmap_get_node_param(lpamng->nodes[b].parameterId, &out0);
-    p1 = abmap_get_node_param(a, &out1);
+    before = abmap_get_node_param(lpamng->nodes[nodeIndex].parameterId, &oldText);
+    after = abmap_get_node_param(parameterId, &newText);
     lpamng->notice.framesLeft = 0x78;
     lpamng->notice.amount = 0;
     lpamng->notice.text = abmap_get_main_mes(0x22);
-    lpamng->notice.firstText = abmap_get_text_by_hiragana(out0, p0->name.parts);
-    lpamng->notice.secondText = abmap_get_text_by_hiragana(out1, p1->name.parts);
+    lpamng->notice.firstText = abmap_get_text_by_hiragana(oldText, before->name.parts);
+    lpamng->notice.secondText = abmap_get_text_by_hiragana(newText, after->name.parts);
     lpamng->notice.kind = 2;
 }
 
@@ -631,7 +631,7 @@ void AbmapState_MovingToTarget(void)
     float v0[4] __attribute__((aligned(16)));
     float v1[4] __attribute__((aligned(16)));
     float v2[4] __attribute__((aligned(16)));
-    AbmLink *ent2;
+    AbmLink *nextLink;
     AbmGridPoint *pt;
     AbmNode *node;
 
@@ -656,15 +656,15 @@ finish:
                 lpamng->resume.update = 0;
                 return;
             }
-            lpamng->moveNode = AbmapFindNextConnectingNode(cur, lpamng->moveTarget, &ent2);
+            lpamng->moveNode = AbmapFindNextConnectingNode(cur, lpamng->moveTarget, &nextLink);
             if (lpamng->moveNode == 0xFFFF) {
                 goto finish; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            lpamng->arcCenter = ent2->centerNode;
-            if (!((ent2->traversedMask >> lpamng->movingPlayer) & 1)) {
-                ent2->traversedMask |= (1 << lpamng->movingPlayer);
-                ent2->linkFlags |= ABM_LINK_PENDING;
-                lpamng->animatingLink = ent2;
+            lpamng->arcCenter = nextLink->centerNode;
+            if (!((nextLink->traversedMask >> lpamng->movingPlayer) & 1)) {
+                nextLink->traversedMask |= (1 << lpamng->movingPlayer);
+                nextLink->linkFlags |= ABM_LINK_PENDING;
+                lpamng->animatingLink = nextLink;
             }
             {
                 AbmWork *v = lpamng;
@@ -708,13 +708,13 @@ finish:
     AbmapResetCursorCamera();
 }
 
-void AbmapInitMovingToTarget(int a, int b)
+void AbmapInitMovingToTarget(int player, int nodeIndex)
 {
     lpamng->moveProgress = 1.0f;
     lpamng->moveStep = 0.0f;
-    lpamng->moveOrigin = lpamng->moveNode = lpamng->points[a].nodeIndex;
-    lpamng->moveTarget = b;
-    lpamng->movingPlayer = a;
+    lpamng->moveOrigin = lpamng->moveNode = lpamng->points[player].nodeIndex;
+    lpamng->moveTarget = nodeIndex;
+    lpamng->movingPlayer = player;
     if (lpamng->resume.update == 0) {
         lpamng->resume.update = lpamng->active.update;
         lpamng->active.update = AbmapState_MovingToTarget;
@@ -773,14 +773,14 @@ void abmap_enter_cursor_mode(void)
 
 void abmap_state_choosing_item_target(void);
 
-void AbmapShowItemTargets(int a, int b, int c)
+void AbmapShowItemTargets(int player, int nodeIndex, int itemId)
 {
     float distance;
     AbmNode *p;
     int idx;
 
     AbmapMaskNodeFlags(0xFC);
-    AbmapItemApplyAt(a, b, c, 3);
+    AbmapItemApplyAt(player, nodeIndex, itemId, 3);
     lpamng->active.update = abmap_state_choosing_item_target;
     lpamng->active.draw = abmap_help_hook_item_target;
     lpamng->pulseFrame = lpamng->fadeFrame = 0;
@@ -798,16 +798,16 @@ void abmap_state_choosing_move_target(void);
 
 void AbmapInitChoosingMoveTarget(void)
 {
-    u16 h0;
+    u16 start;
 
-    h0 = lpamng->points[lpamng->currentPlayer].nodeIndex;
+    start = lpamng->points[lpamng->currentPlayer].nodeIndex;
     lpamng->active.update = abmap_state_choosing_move_target;
     lpamng->active.draw = abmap_help_hook_move_target;
-    AbmapCalcMoveCosts(h0, MsGetSaveSP(lpamng->currentPlayer), lpamng->currentPlayer);
+    AbmapCalcMoveCosts(start, MsGetSaveSP(lpamng->currentPlayer), lpamng->currentPlayer);
     AbmapMaskNodeFlags(0xFC);
     abmap_select_nodes_by_cost((u16)MsGetSaveSP(lpamng->currentPlayer), 3);
     lpamng->moveCost = lpamng->pulseFrame = lpamng->fadeFrame = 0;
-    AbmapTransitionToHoming(h0, 0.25f);
+    AbmapTransitionToHoming(start, 0.25f);
     lpamng->nodeHighlightShown = 1;
 }
 
@@ -837,17 +837,17 @@ void AbmapRectTweenIn(AbmMenuWindow *w)
     w->rows = (w->bounds.height + 15) / 20;
 }
 
-void abmap_start_window_tween(int i, int a, int b, int c, int d) {
-    AbmMenuWindow *w = g_AbmapMenuState->windows + i;
+void abmap_start_window_tween(int slot, int x, int y, int columns, int rows) {
+    AbmMenuWindow *w = g_AbmapMenuState->windows + slot;
 
-    a += 0x20;
-    c = (c << 4) + 0x20;
-    d *= 0x14;
+    x += 0x20;
+    columns = (columns << 4) + 0x20;
+    rows *= 0x14;
     w->update = AbmapRectTweenIn;
-    w->target.x = a;
-    w->target.y = b;
-    w->target.width = c;
-    w->target.height = d;
+    w->target.x = x;
+    w->target.y = y;
+    w->target.width = columns;
+    w->target.height = rows;
     w->resizeFrame = 0;
 }
 
@@ -1110,7 +1110,7 @@ void AbmapTryChangePlayer(void)
     AbmapResetCursorCamera();
 }
 
-int MsPaySaveSP(int ch, int b);
+int MsPaySaveSP(int player, int levels);
 
 void AbmapPadActivateHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok)
 {
@@ -1288,13 +1288,13 @@ void AbmapWaitMoveEnterCommandMenu(void) {
     }
 }
 
-void AbmapSelectNode(int id, float f)
+void AbmapSelectNode(int id, float step)
 {
     if (id == lpamng->points[7].nodeIndex) {
         AbmapEnterCommandMenu();
         return;
     }
-    AbmapInitHoming(id, f);
+    AbmapInitHoming(id, step);
     if (lpamng->resume.update == 0) {
         lpamng->resume.update = lpamng->active.update;
         lpamng->active.update = AbmapWaitMoveEnterCommandMenu;
@@ -1702,7 +1702,8 @@ void AbmapPadEntryDrawCommandIconCol3(AbmMenuWindow *menu, AbmMenuEntry *entry, 
 
 #endif
 
-void sceVu0ViewScreenMatrix(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
+void sceVu0ViewScreenMatrix(void *matrix, float distance, float scaleX, float scaleY, float centerX, float centerY,
+                            float minDepth, float maxDepth, float nearPlane, float farPlane);
 
 void InitLpamng(void)
 {
@@ -2188,17 +2189,17 @@ void eiAbmLoad(void) {
     g_CdSys.f8(0);
     FlushCache(0);
 #else
-    int w0, h0, w1, h1, h;
+    int sphereBytes, nodeBytes, englishSphereBytes, englishNodeBytes, maxNodeBytes;
 
     g_CdSys.f10(0xD);
-    w0 = g_CdSys.f14(0x12);
-    h0 = g_CdSys.f14(0x11);
+    sphereBytes = g_CdSys.f14(0x12);
+    nodeBytes = g_CdSys.f14(0x11);
     g_CdSys.f10(7);
-    w1 = g_CdSys.f14(0x12);
-    h1 = g_CdSys.f14(0x11);
-    h = h0 < h1 ? h1 : h0;
-    g_AbmapSphereParams = Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
-    g_AbmapExcelTable = Sg_MemGetTmp(h);
+    englishSphereBytes = g_CdSys.f14(0x12);
+    englishNodeBytes = g_CdSys.f14(0x11);
+    maxNodeBytes = nodeBytes < englishNodeBytes ? englishNodeBytes : nodeBytes;
+    g_AbmapSphereParams = Sg_MemGetTmp(sphereBytes >= englishSphereBytes ? sphereBytes : englishSphereBytes);
+    g_AbmapExcelTable = Sg_MemGetTmp(maxNodeBytes);
     eiAbmSetLang();
 #endif
 }
@@ -2229,17 +2230,17 @@ int NkzGetMonsterListNum(void)
     return CAPTURE_GROUP_ENTRY_COUNT;
 }
 
-float NkzGetAuronLimitTime(int i) {
-    return g_NkzAuronLimitTimeTable[i];
+float NkzGetAuronLimitTime(int level) {
+    return g_NkzAuronLimitTimeTable[level];
 }
 
-u8 *NkzGetAuronLimitButtonData(int i)
+u8 *NkzGetAuronLimitButtonData(int level)
 {
-    return g_NkzAuronLimitButtonDataTable[i];
+    return g_NkzAuronLimitButtonDataTable[level];
 }
 
-float NkzGetTidusLimitTime(int i) {
-    return g_NkzTidusLimitTimeTable[i];
+float NkzGetTidusLimitTime(int level) {
+    return g_NkzTidusLimitTimeTable[level];
 }
 
 #ifndef FFX_PARTIAL_EE

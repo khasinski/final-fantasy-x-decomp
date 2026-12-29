@@ -87,7 +87,7 @@ int MsCameraIsCurrentID(int h);
 typedef int (*EntFilterFn)(AbmNode *);
 void AbmapFreeCursorStep(EntFilterFn cb);
 void AbmapTryChangePlayer(void);
-void AbmapSelectNode(int id, float f);
+void AbmapSelectNode(int id, float step);
 void AbmapPadQuitHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok);
 
 /* ---- opu_et_etc (script opcode: conditional jumps) ---- */
@@ -600,7 +600,7 @@ void AbmapFlagConnectedLinks(u8 mask);
 int AbmapCalcMoveCost(u16 id, u16 dist);
 
 /* ---- AbmapCalcLinkPoints ---- */
-AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4);
+AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f40, int color0, int color1, int color2);
 AbmGridPoint *AbmapPositionPlyTag(int i);
 #ifdef FFX_ABM_FIXED_TAGS
 void AbmapRefreshTagShapes(void);
@@ -633,7 +633,7 @@ extern int g_AbmapCjkText;
 #endif
 void AbmapInitChoosingMoveTarget(void);
 void AbmapEnterItemMenu(void);
-void abmap_start_window_tween(int i, int a, int b, int c, int d);
+void abmap_start_window_tween(int slot, int x, int y, int columns, int rows);
 
 /* ---- AbmapSelectNode ---- */
 void AbmapEnterCommandMenu(void);
