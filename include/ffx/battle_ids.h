@@ -98,6 +98,15 @@ enum {
     BTL_MOTION_MUG = 0x29
 };
 
+/* MsBtlReadMonsterProcess assigns icon numbers within a type. The help label
+ * uses letters or the Boss prefix from PAL text file 10102, row 71. */
+enum BattleMonsterIcon {
+    BTL_ICON_LETTERED = 0x14,
+    BTL_ICON_BOSS = 0x15,
+    BTL_ICON_NUMBERED_BOSS = 0x16,
+    BTL_ICON_FIXED = 0x17
+};
+
 /* MsActionRequest publishes the current mode while an actor script runs. */
 enum BattleRequestMode {
     BTL_REQUEST_IDLE = -1,

@@ -38,6 +38,18 @@ enum {
 /* MsCheckLeftWindow can offer both an event command and an overdrive. */
 enum { BTL_LEFT_EVENT = 1, BTL_LEFT_OVERDRIVE = 2 };
 
+/* TOControlBtlWindow advances the stack one state per frame. A callback
+ * can finish immediately by skipping the delay before close. */
+enum BattleWindowState {
+    BTL_WIN_INACTIVE = 0,
+    BTL_WIN_WAIT_INIT = 1,
+    BTL_WIN_INIT = 2,
+    BTL_WIN_OPEN = 3,
+    BTL_WIN_UPDATE = 4,
+    BTL_WIN_WAIT_CLOSE = 5,
+    BTL_WIN_CLOSE = 6
+};
+
 /* TOCheckBtlCommandUse also returns submenu IDs when a selection opens a list. */
 enum {
     BTL_CHOICE_HIDDEN = -4,
