@@ -4,6 +4,7 @@
  * handles Reflect. The effect reports its end, and MsEffectFree releases it. MsEffectProcess calls its two frame
  * callbacks from the main loop. A second state machine runs effects for event scripts and the game over scene. */
 #include "common.h"
+#include "ffx/battle_ids.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
@@ -212,7 +213,7 @@ void MsEffectStart(void)
             }
             if (ok != 0 && c->adjustPos == 0 && c->fF5 == 0 && c->dying == 0) {
                 u8 k;
-                MsActionRequest(i, 0xFF, 7, 0, 2, 0);
+                MsActionRequest(i, BTL_NO_ACTOR, BTL_EVENT_START_MOTION, 0, BTL_REQUEST_SCRIPT_ONLY, 0);
                 MsSetVoiceCheck(i, 9, 1, 0, 0);
                 MsMenuOpenTitleWindow(btl.effectTitle, 0x3C);
                 c->effectState = EFFECT_STATE_WAIT_MOTION;
@@ -372,7 +373,7 @@ int MsEffectMotionDone(int unused, BtlChr *c) {
 
 void MsEffectBackToIdle(int id, BtlChr *c) {
     u8 motion;
-    MsActionRequest(id, 0xFF, 7, 0, 2, 0);
+    MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_START_MOTION, 0, BTL_REQUEST_SCRIPT_ONLY, 0);
     MsPopBtlPos(c);
     MsMenuOpenTitleWindow(g_BtlParsedCommand, 0x3C);
     motion = c->presentation.motion[0];
