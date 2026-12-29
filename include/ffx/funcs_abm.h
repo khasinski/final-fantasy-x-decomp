@@ -69,7 +69,7 @@ void iMusicPitchDirect(int a, int b);
 void iMusicPitchTranslate(int a, int b, int c);
 void iMusicReplayPointSet(void);
 void iMusicReplayPointClear(int a);
-void SqsSeSeparateClear(int a0);
+void SqsSeSeparateClear(int index);
 void SqsSeSeparateMaskClear(int keep0, int keep1, int keep2, int keep3, int keep4, int keep5, int keep6, int keep7);
 int SqsSeBlockDataRead(int a);
 int SqsSeSeparatePlaying(int a);

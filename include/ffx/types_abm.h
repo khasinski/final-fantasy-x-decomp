@@ -153,7 +153,7 @@ typedef struct AbmLink {
     u8 traversedMask;         /* one bit per character, persisted in SaveAbmMap */
     u8 sampleCount;
     u8 linkFlags;
-    u8 f0F;
+    u8 pad0F;
     AbmLinkSample *samples;
 } AbmLink;
 
@@ -183,7 +183,7 @@ typedef struct AbmNodeParam {
     u8 amount;
     u8 spEffect;
     u8 icon;
-    u8 unk17;
+    u8 pad17;
 } AbmNodeParam;
 
 typedef struct AbmSphereParam {
@@ -192,7 +192,7 @@ typedef struct AbmSphereParam {
     u16 nodeMask;
     u8 range;
     u8 special;
-    u8 unk0E[2];
+    u8 pad0E[2];
 } AbmSphereParam;
 
 typedef struct AbmSphereRequest {
@@ -219,7 +219,7 @@ typedef struct AbmGridPoint {
     s16 halfLabelHeight;
     s16 labelHeight;
     s16 labelPadding;
-    s16 h3A;
+    s16 pad3A;
 #endif
     float radius;
     float f40;                     /* AbmapInitPlyTag stores 2.0f for both tag types. No readers. */
@@ -232,7 +232,7 @@ typedef struct AbmGridPoint {
 #ifdef FFX_ABM_FIXED_TAGS
     u8 pad47[9];                  /* all releases advance by 0x50 per marker */
 #else
-    u8 b4F;
+    u8 pad4F;
 #endif
 } AbmGridPoint;
 
