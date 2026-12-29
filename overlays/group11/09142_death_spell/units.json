@@ -1108,8 +1108,8 @@
       "dpdiv": "0x002EBF18",
       "death_get_target_thickness": "0x01B00F38",
       "mtx_flatten_yaw_copy_pos": "0x01B00FE8",
-      "func_01B04148": "0x01B04148",
-      "func_01B04150": "0x01B04150"
+      "effect_debug_draw_matrix_axes": "0x01B04148",
+      "effect_debug_draw_point": "0x01B04150"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -1303,8 +1303,8 @@
       "g_reaper_fade_done": "0x01B00BA4",
       "g_target_dies_motion_seq": "0x01B00E68",
       "g_target_survives_motion_seq": "0x01B00E78",
-      "func_01B04148": "0x01B04148",
-      "func_01B04150": "0x01B04150",
+      "effect_debug_draw_matrix_axes": "0x01B04148",
+      "effect_debug_draw_point": "0x01B04150",
       "effect_sys_motion_seq_update": "0x01B044D0",
       "death_chr_update": "0x01B01D28"
     },
@@ -1347,7 +1347,7 @@
     "syms": {
       "g_particle_heap_mgr": "0x01B00878",
       "g_slash_mtx": "0x01B00BB0",
-      "func_01B04148": "0x01B04148"
+      "effect_debug_draw_matrix_axes": "0x01B04148"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

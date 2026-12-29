@@ -5098,7 +5098,7 @@ overlays/group11/09190_holy/scene_task.c	ovl_09190_22f8	holy_scene_task	Master H
 overlays/group11/09190_holy/scene_start.c	func_01B02B18	holy_scene_start	Initializes and links holy_scene_task onto Ego task tag.
 overlays/group11/09190_holy/effect_init.c	func_01B02B70	holy_init	Holy overlay init: sets up Ego roots, PPP env, OEF2 cues, and starts holy_scene_task.
 overlays/group11/09190_holy/target_list_init.c	ovl_09190_2eb0	EgoTgts_init_link_list	EgoTgts constructor populating target actors from MsGetTargetLinkList.
-overlays/group11/09190_holy/arc_flags.c	func_01B03148	EgoThCst_get_flag_2000	Reads bit 0x2000 from EgoThCst sub-object flags.
+overlays/group11/09190_holy/arc_flags.c	func_01B03148	EgoThCst_path_pulled	Reads bit 0x2000 from EgoThCst sub-object flags.
 overlays/group11/09190_holy/arc_update.c	func_01B03270	EgoThCst_visit	EgoThCst visit method from shared/ego/particle/homing_path_update.inc.c (listed in docs/ego-methods.tsv).
 overlays/group11/09217_breath_emitter/breath_emitter_update.c	ovl_09217_a660	EgoThCst_visit	EgoThCst visit method from shared/ego/particle/homing_path_update.inc.c (same template as 09190).
 overlays/group11/09190_holy/offset_vector_init.c	func_01B08B10	EgoOfsVec_init_base	ROM 09150 0x01B08478: inner constructor, installs no other class; called only from 0x01B08348 (EgoOfsVec_init), the outer constructor of "EgoOfsVec" (same role at all 2 addresses, 2 containers). ORDER: apply before any ready or R90x row that gives EgoOfsVec_init to the outer constructor [here: line 18; 09190 0x01B08B10]

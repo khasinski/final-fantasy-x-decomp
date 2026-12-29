@@ -21,7 +21,7 @@ extern int g_bolt_hit_count;
 extern int g_damage_motion_kinds[4];
 
 extern void EgoThTgt_init_with_aux(void *);
-extern void EgoThCst_get_flag_2000(HolyPathQuery *);
+extern void EgoThCst_path_pulled(HolyPathQuery *);
 extern void KeVu0CopyVecXYZ(void *, void *);
 extern void MsEffectEndMotion(int, int);
 
@@ -92,7 +92,7 @@ void holy_bolt_task(EgoTaskCall *call)
             EgoThCst *emitter;
             msg.query.emitter = &bolt->emitter;
             emitter = msg.query.emitter;
-            EgoThCst_get_flag_2000(&msg.query);
+            EgoThCst_path_pulled(&msg.query);
             if (msg.query.result != 0) {
                 ParticlePath *path = msg.query.emitter->paths.head;
                 EgoVec *hitPosition = &bolt->hitPosition;

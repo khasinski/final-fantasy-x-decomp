@@ -18,9 +18,9 @@ int death_chr_update(void)
     } else {
         effect_sys_motion_seq_update(g_target_survives_motion_seq);
     }
-    func_01B04150(g_reaper_pos, 5.0f);
-    func_01B04148(g_reaper_org_mtx, 20000.0f);
-    func_01B04150(g_target_root_pos, 5.0f);
-    func_01B04150(g_target_optpos16, 5.0f);
+    effect_debug_draw_point(g_reaper_pos, 5.0f);
+    effect_debug_draw_matrix_axes(g_reaper_org_mtx, 20000.0f);
+    effect_debug_draw_point(g_target_root_pos, 5.0f);
+    effect_debug_draw_point(g_target_optpos16, 5.0f);
     return g_reaper_fade_done == 0;
 }

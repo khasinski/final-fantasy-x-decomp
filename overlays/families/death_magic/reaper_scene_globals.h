@@ -17,7 +17,7 @@ extern unsigned short g_debug_pad_trig;
 extern unsigned char g_debug_move_mode;
 extern void effect_debug_line_pkt_alloc(void);
 extern void effect_debug_line_pkt_free(void);
-extern void func_01B04148(void *, float);
-extern void func_01B04150(void *, float);
+extern void effect_debug_draw_matrix_axes(void *, float);
+extern void effect_debug_draw_point(void *, float);
 
 #endif /* OVL_09142_EXTERNS_H */

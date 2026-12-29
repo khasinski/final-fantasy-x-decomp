@@ -41,28 +41,28 @@ void death_compute_cardinal_offsets(u8 *mtx)
     offset[2] = -g_camera_point_distance;
     offset[3] = 1.0f;
     sceVu0ApplyMatrix(g_camera_point_neg_z, mat, offset);
-    func_01B04150(g_camera_point_neg_z, 5.0f);
+    effect_debug_draw_point(g_camera_point_neg_z, 5.0f);
 
     offset[0] = 0.0f;
     offset[1] = 0.0f;
     offset[2] = g_camera_point_distance;
     offset[3] = 1.0f;
     sceVu0ApplyMatrix(g_camera_point_pos_z, mat, offset);
-    func_01B04150(g_camera_point_pos_z, 5.0f);
+    effect_debug_draw_point(g_camera_point_pos_z, 5.0f);
 
     offset[0] = -g_camera_point_distance;
     offset[1] = 0.0f;
     offset[2] = 0.0f;
     offset[3] = 1.0f;
     sceVu0ApplyMatrix(g_camera_point_neg_x, mat, offset);
-    func_01B04150(g_camera_point_neg_x, 5.0f);
+    effect_debug_draw_point(g_camera_point_neg_x, 5.0f);
 
     offset[0] = g_camera_point_distance;
     offset[1] = 0.0f;
     offset[2] = 0.0f;
     offset[3] = 1.0f;
     sceVu0ApplyMatrix(g_camera_point_pos_x, mat, offset);
-    func_01B04150(g_camera_point_pos_x, 5.0f);
+    effect_debug_draw_point(g_camera_point_pos_x, 5.0f);
 
     sceVu0Normalize(axis, mtx + 0x20);
     sceVu0Normalize(flatAxis, mat[2]);
@@ -70,7 +70,7 @@ void death_compute_cardinal_offsets(u8 *mtx)
     f = (float)atan((double)d / sqrt((double)(1.0f - d * d)));
     f = (float)dpadd(1.57079632679489665, (double)f);
     g_reaper_tilt_supplement_deg = (float)((double)(f * 180.0f) / 3.1415926535897933);
-    func_01B04148(mat, 20.0f);
+    effect_debug_draw_matrix_axes(mat, 20.0f);
 }
 
 void death_compute_target_front_pos(float *out, void *chr)

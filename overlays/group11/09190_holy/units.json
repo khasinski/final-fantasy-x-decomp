@@ -143,7 +143,7 @@
       "g_target_pos": "0x01B01180",
       "g_particle_heap_mgr": "0x01B0E280",
       "g_particle_cfg": "0x01B0E2AC",
-      "EgoThCst_get_flag_2000": "0x01B03148",
+      "EgoThCst_path_pulled": "0x01B03148",
       "EgoThCst_init": "0x01B031A8",
       "EgoThTgt_init_with_aux": "0x01B03518",
       "EgoVec_init": "0x01B08510",
