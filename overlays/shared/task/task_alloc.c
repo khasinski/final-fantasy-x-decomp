@@ -1,4 +1,4 @@
-#include "shared/effect_particle_api.h"
+#include "shared/particle/effect_particle_api.h"
 
 /* F5 TU rank 23. The task-free function at 0x01B03E28 shares the registered
  * 09076 implementation, task_free.c. The rest of the TU is in effect_task_queue.c. */

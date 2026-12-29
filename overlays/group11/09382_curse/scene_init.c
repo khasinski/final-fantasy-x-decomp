@@ -2,8 +2,8 @@
  * one carries the sound and applies the result of the command. The other one lets drops fall: a callback in
  * droplet_hit.c removes each drop that reaches the ground below the target and starts a splash there, from a pool
  * of 32 particle objects. */
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern unsigned char g_ovl_buf[];
 extern unsigned char *g_particle_heap_buf;

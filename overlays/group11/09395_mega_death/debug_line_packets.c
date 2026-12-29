@@ -1,4 +1,4 @@
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 /* Overlay 09395: allocate and release paired sprite resources. */
 extern void *g_debug_line_pkts[2];
 void effect_debug_line_pkt_alloc(void)

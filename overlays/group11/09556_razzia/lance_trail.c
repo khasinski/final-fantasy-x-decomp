@@ -2,7 +2,7 @@
 #include "attack_objects.h"
 #include "shared/ego/node/short_visit.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 typedef float Vector[4];

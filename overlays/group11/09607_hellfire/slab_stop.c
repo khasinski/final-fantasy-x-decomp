@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;

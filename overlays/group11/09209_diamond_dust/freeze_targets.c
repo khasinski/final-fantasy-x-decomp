@@ -1,5 +1,5 @@
 #include "shared/diamond_dust_scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 typedef struct {
     u8 pad00[0x30];

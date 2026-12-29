@@ -2256,7 +2256,7 @@
     ]
   },
   {
-    "src": "../../shared/start_sound_follower.c",
+    "src": "../../shared/sound/sound_follower_start.c",
     "containers": [
       9096,
       9097,
@@ -2696,7 +2696,7 @@
     ]
   },
   {
-    "src": "../../shared/update_sound_follower.c",
+    "src": "../../shared/sound/sound_follower_update.c",
     "containers": [
       9096,
       9097,

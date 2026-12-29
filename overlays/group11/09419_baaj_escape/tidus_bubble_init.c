@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 struct Oef2Texture;

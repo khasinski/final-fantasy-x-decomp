@@ -1,5 +1,5 @@
-#include "shared/motion_sequence.h"
-#include "shared/resident_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/resident_api.h"
 #include "shared/camera/camera_track.h"
 extern P8Motion g_yuna_motion_seq;
 extern P8Motion g_shiva_motion_seq;

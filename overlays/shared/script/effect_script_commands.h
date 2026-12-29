@@ -3,7 +3,7 @@
 
 #include "effect_script.h"
 #include "shared/camera/effect_camera.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 /* The operands of the 53 instructions (docs/EFFECT_SCRIPT.md). A handler returns the address after its own record.
  * The operand types and many of the names come from Sham Hatwitch's effect_script_records.h (MIT).

@@ -1,5 +1,5 @@
 #include "ego_bg_val_l.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 extern void yiSetFogColor(void *);

@@ -1,12 +1,12 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09439 (0x01B016E8..0x01B01D5C)
  * .text: 9 functions (1,644 bytes)
  */
 #include "shared/script/effect_script.h"
 #include "scene.h"
 
-#include "shared/resident_api.h"
-#include "shared/blade_effect_runtime.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/overdrive/limit_fade_globals.h"
 #include "vu0.h"
 extern int g_caster_motion_seq_done;
 extern EffectScript g_scene_script;

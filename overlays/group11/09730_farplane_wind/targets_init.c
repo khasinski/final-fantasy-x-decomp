@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/reaper_target.h"
 
 extern int g_target_count;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/clip_vert.h"
 #include "scene_globals.h"
 typedef unsigned long u64;

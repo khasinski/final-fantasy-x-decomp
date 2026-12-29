@@ -3,9 +3,9 @@
  * 52 the damage is applied to the first target, and a hit particle appears there only if the attack turns it to
  * stone. 09575 is the twin for instant death and shares most of the code. */
 #include "ffx/oef2.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/beam_state.h"
 #include "shared/ego/effect_scheduler.h"
 extern u8 g_work_mem[];

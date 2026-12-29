@@ -1,6 +1,6 @@
-#include "energy_ray_scene.h"
+#include "shared/particle/beam/energy_ray_scene.h"
 #include "shared/ego/node/attach.h"
-#include "aeon_attack_scene_globals.h"
+#include "shared/battle/aeon_attack_scene_globals.h"
 
 extern EgoClass g_ego_camera_class; /* EgoCamera */
 extern void EgoVec_init(void *);

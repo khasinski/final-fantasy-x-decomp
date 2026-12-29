@@ -1,6 +1,6 @@
 /* Group 11 effect 09689 (death of a boss): the sprites that fly from a body part. */
 #include "death_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *g_ego_packet_ptr;        /* GS packet */
 extern float g_ego_camera_mtx[4][4], g_ego_screen_mtx[4][4];    /* view, projection */

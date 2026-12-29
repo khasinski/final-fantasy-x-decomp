@@ -1,7 +1,7 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "shared/math/vector_ops.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern ParticleScene9607 *g_scene_work;
 extern ParticleObjectConfig g_targets;
 extern u8 g_particle_mgr[];

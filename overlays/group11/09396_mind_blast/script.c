@@ -1,12 +1,12 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09396 (0x01B00C58..0x01B00FBC)
  * .text: 8 functions (856 bytes)
  */
 #include "shared/script/effect_script.h"
 #include "scene.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #include "effect_runtime.h"
 typedef unsigned long u64;
 

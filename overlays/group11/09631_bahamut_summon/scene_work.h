@@ -1,8 +1,8 @@
 #ifndef FFX_09631_SCENE_H
 #define FFX_09631_SCENE_H
 
-#include "shared/model_trail.h"
-#include "shared/sound_and_fade.h"
+#include "shared/particle/trail/model_trail.h"
+#include "shared/sound/sound_and_fade.h"
 
 /* Work area of the Dark Bahamut summoning: FadeScene of 09212 and 09643 with some regions packed
  * earlier. The field names are guessed from their use. */

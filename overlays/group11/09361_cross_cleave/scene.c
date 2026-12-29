@@ -8,7 +8,7 @@
 #include "ffx/oef2.h"
 #include "shared/ego/character/tgts.h"
 #include "shared/light/model_light_fade.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 #include "shared/ego/objects.h"
 

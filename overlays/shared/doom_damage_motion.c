@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_effect_id;
 extern int g_doom_inflicted;
 extern int g_target_id;

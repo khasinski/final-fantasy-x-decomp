@@ -1,7 +1,7 @@
 #include "shared/ego/camera/camera.h"
 #include "shared/thors_hammer_short_scene_work.h"
 #include "shared/hide_bystander.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoCam g_ego_cam;
 extern float g_neg_zero;

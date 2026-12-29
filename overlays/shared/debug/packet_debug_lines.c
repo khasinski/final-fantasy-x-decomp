@@ -4,7 +4,7 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/clip_vert.h"
 #include "debug_line_packet.h"
 #include "shared/draw/vu0_overlay.h"

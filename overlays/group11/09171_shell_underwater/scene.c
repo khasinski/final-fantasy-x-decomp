@@ -2,9 +2,9 @@
  * target gets a particle part with sounds, 15 frames after the previous one and scaled to its height, but there is no
  * separate part for flying targets. Each part applies the command's result to its target; meanwhile the map is dimmed
  * to half brightness. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

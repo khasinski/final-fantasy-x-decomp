@@ -1,4 +1,4 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 
 extern s32 g_elem_charge_particle_ids[];
 extern void effect_caster_weapon_sync_pobj_mtx(P8PObj *);

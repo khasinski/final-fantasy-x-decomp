@@ -2,7 +2,7 @@
  * Yuna's movement and ripples at the hands. The init here loads the particles, finds the two characters and sets up
  * three timelines, one per part of the scene. The update function plays them; the ATEL script switches to the next
  * part with effect flags 0 to 2 and ends the effect with flag 3. */
-#include "shared/particle_scene_setup.h"
+#include "shared/particle/particle_scene_setup.h"
 
 extern u8 g_s1_effect_timeline;
 extern u8 g_s2_effect_timeline;

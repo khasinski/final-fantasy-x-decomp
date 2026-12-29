@@ -2,7 +2,7 @@
  * version on land. The scene is an Opus program in the embedded OEF2 archive; this file starts it in the overlay's
  * own pool, runs it in three phases per frame and manages up to 64 particle parts for it. */
 #include "ffx/particle_step.h"
-#include "shared/particle_bindings.h"
+#include "shared/particle/particle_bindings.h"
 #include "shared/script/opus/runtime.h"
 #include "ffx/op_debug.h"
 

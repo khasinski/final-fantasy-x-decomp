@@ -4,10 +4,10 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/screen/screen_state.h"
-#include "shared/effect_types.h"
-#include "shared/effect_motion_types.h"
+#include "shared/battle/effect_types.h"
+#include "shared/motion/effect_motion_types.h"
 
 extern P8PObj g_screen_overlay_particle;
 

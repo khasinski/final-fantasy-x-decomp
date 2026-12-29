@@ -2,7 +2,7 @@
 #define FFX_09657_CONTROLLER_H
 
 #define TARGET_GROUP_SPECIAL_CENTER
-#include "target_group.h"
+#include "shared/target/target_group.h"
 #include "shared/task/scene_translation.h"
 #include "shared/light/model_light_fade.h"
 #include "shared/ego/task_and_control_init.h"

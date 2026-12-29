@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 #ifdef FFX_EFFECT_JP
 extern int effect_debug_log(char *, ...);

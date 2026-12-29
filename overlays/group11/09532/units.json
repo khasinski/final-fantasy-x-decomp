@@ -152,7 +152,7 @@
     }
   },
   {
-    "src": "../../shared/particle_draw.c",
+    "src": "../../shared/particle/particle_draw.c",
     "containers": [
       9250,
       9414,
@@ -301,7 +301,7 @@
     ]
   },
   {
-    "src": "../../shared/animated_particle_step.c",
+    "src": "../../shared/particle/animated/animated_particle_step.c",
     "containers": [
       9250,
       9414,

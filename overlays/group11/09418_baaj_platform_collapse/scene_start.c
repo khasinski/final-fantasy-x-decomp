@@ -4,7 +4,7 @@
  * and at a fixed place. No battle command uses it. */
 #include "scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 extern void *g_packet_buf_start;
 extern u8 g_particle_prop_ops[];

@@ -3,7 +3,7 @@
 #include "camera_script.h"
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern void op_spline_xyz(float *dst, float t, void *pts, void *tbl, int n);

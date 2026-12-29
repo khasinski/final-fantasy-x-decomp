@@ -1,9 +1,9 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/reaper_effect_runtime.h"
 #include "ffx/oef2.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 #ifdef FFX_EFFECT_JP
 extern void *g_wisp_particles;

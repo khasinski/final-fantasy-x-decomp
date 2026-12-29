@@ -1,5 +1,5 @@
 #include "blade_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoTaskTag g_task_tag;   /* the tasks of the scene */
 extern struct Oef2Hdr *g_effect_oef2;   /* resources of the effect */

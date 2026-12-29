@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 extern int g_effect_frame;
 int effect_debug_log(char *,...);
 extern char g_msg_tida_splash_close[];

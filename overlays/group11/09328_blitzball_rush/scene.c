@@ -1,10 +1,10 @@
 #include "shared/math/effect_vector_copy.h"
-#include "shared/motion_sequence.h"
-#include "shared/particle_flight.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_flight.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "resources.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Motion g_caster_motion_seq;
 extern P8PppMgr g_particle_mgr;

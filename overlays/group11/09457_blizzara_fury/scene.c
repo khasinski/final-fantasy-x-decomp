@@ -2,10 +2,10 @@
  * one particle per hit, 20 frames apart; the target of each hit is random, weighted by the hits it takes. Flying
  * targets get another particle than those on the ground, and each particle applies the damage to its own target. The
  * main task ends the effect when the particles, the caster's motion and the brightening of the map are done. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/hit_sound.h"
-#include "shared/resident_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

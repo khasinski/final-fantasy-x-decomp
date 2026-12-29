@@ -3,9 +3,9 @@
  * on the target, a timeline of 8 steps runs, else one of 6: a particle part, then the model on a darkened map,
  * particles on one of its bones, the damage and the fade of the model. The long one adds two particle parts. */
 #include "ffx/oef2.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 #ifdef FFX_EFFECT_JP
 extern struct Chr *g_target_chr;

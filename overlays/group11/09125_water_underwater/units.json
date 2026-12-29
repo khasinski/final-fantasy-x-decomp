@@ -12107,7 +12107,7 @@
     ]
   },
   {
-    "src": "../../shared/update_particle.c",
+    "src": "../../shared/particle/particle_update.c",
     "containers": [
       9047,
       9048,
@@ -47722,7 +47722,7 @@
     ]
   },
   {
-    "src": "../../shared/flying_target.c",
+    "src": "../../shared/target/flying_target.c",
     "containers": [
       9047,
       9048,

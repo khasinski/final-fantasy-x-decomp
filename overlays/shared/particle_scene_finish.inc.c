@@ -1,4 +1,4 @@
-#include "model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 extern u32 g_effect_id;
 extern P8PppMgr g_particle_mgr[];

@@ -1,7 +1,7 @@
 struct Oef2Hdr;
 #include "scene.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 
 extern int g_caster_id;

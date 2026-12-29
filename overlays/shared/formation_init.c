@@ -1,5 +1,5 @@
-#include "particle_runtime.h"
-#include "oef_overlay.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/battle/oef_overlay.h"
 #include "ffx/op_timed.h"
 #include "formation_variant_camera_state.h"
 #include "scene_objects.h"

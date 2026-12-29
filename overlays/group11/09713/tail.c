@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "particle_state.h"
 extern float g_tail_red_spawn_count;
 extern float g_tail_white_spawn_count;

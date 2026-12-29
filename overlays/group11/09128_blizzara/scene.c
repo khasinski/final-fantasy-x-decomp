@@ -3,8 +3,8 @@
  * Frame 20 deals the damage. The picture darkens to half and brightens again after 40 frames. The underwater version
  * is 09129. */
 #include "ffx/oef2.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

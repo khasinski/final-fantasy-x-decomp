@@ -86,7 +86,7 @@
     ]
   },
   {
-    "src": "../../shared/character_path.c",
+    "src": "../../shared/character/character_path.c",
     "containers": [
       9099,
       9111,

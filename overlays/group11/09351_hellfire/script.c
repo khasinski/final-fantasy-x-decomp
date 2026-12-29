@@ -1,8 +1,8 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/model_particle_scene.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *g_shape_packet_ptr;
 extern int g_effect_id;

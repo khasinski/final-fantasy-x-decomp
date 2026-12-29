@@ -1,4 +1,4 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
 /* Resolves to reels_elem_charge_trail_task_gated (09490) or reels_elem_charge_trail_task (09609). */
 extern void reels_elem_charge_trail_task(P8Task *);

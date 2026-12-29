@@ -2,11 +2,11 @@
  * bone 11 in a fan that gets wider, and they fly as far as the most distant target. Then every target gets a particle
  * that applies its damage, at slightly different times. The map is darkened meanwhile; scene.c ends the
  * effect when motion and particles are done. */
-#include "shared/motion_sequence.h"
-#include "shared/hit_sound.h"
-#include "shared/impact_particle.h"
-#include "shared/particle_config.h"
-#include "shared/resident_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/particle/impact_particle.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_effect_oef2_data[];

@@ -1,6 +1,6 @@
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_tail_white_spread;
 extern float g_tail_white_scale;
 extern float g_tail_white_life_frames;

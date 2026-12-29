@@ -2,8 +2,8 @@
  * caster's motion with particles on one of the caster's bones. If the command ejects the target, bribe_flee_start
  * makes it run away and fade out, and the result is applied at the end; otherwise it is applied at once. The
  * underwater version is 09111. */
-#include "shared/character_path.h"
-#include "shared/particle_config.h"
+#include "shared/character/character_path.h"
+#include "shared/particle/particle_config.h"
 #include "scene_globals.h"
 
 extern u8 g_heap_buf[];

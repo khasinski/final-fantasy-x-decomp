@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void *effect_target_get_handle(int);
 
 void yojimbo_summon_load_gate_tex(void)

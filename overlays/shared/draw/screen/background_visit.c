@@ -2,7 +2,7 @@
 #include "shared/ego/effect_scheduler.h"
 #include "shared/light/model_light_fade.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 extern void EgoNode_visit(void *);
 extern void ego_bg_val_restore(void *);

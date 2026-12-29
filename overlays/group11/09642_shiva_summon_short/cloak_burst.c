@@ -1,7 +1,7 @@
 #include "scene_work.h"
 
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "target_api.h"
 
 extern P8PppMgr g_particle_mgr;

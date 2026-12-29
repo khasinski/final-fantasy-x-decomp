@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09709: 0x01B00E08..0x01B00EDC */
 
 extern int g_effect_frame;

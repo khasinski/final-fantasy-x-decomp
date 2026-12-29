@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/diamond_dust_scene_work.h"
 
 extern void effect_task_free(void *);

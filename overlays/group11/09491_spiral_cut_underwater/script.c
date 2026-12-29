@@ -2,10 +2,10 @@
  * caster in 30 frames to a place in front of the first target, where a particle starts, the damage of all targets is
  * applied and the screen flashes. After 20 frames the caster moves back in 30 frames. These steps are in
  * approach.c. 09434 is the version above water and uses the same init. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 #include "shared/spiral_cut_scene.h"
 

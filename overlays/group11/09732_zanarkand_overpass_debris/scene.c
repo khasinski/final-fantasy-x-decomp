@@ -3,8 +3,8 @@
  * flying sprite per frame from one of five bones of the acting character, picked at random (debris.c). The
  * effect ends when the script and the particle part are finished; it does not wait for the sprites. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
-#include "shared/particle_spawn.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_spawn.h"
 
 extern int g_targets[2];
 extern int g_effect_id;

@@ -1,4 +1,4 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
 

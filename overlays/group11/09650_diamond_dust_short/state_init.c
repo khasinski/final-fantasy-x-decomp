@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "vu0.h"
 #include "shared/diamond_dust_scene_work.h"
 

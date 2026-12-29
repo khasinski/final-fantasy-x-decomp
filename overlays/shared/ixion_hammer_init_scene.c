@@ -1,8 +1,8 @@
 #include "shared/ego/character/targets_init.h"
-#include "particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/camera/camera_scene.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *g_packet_buf_start;
 extern u8 g_particle_prop_ops[];

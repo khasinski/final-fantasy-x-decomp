@@ -1,13 +1,13 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09438 (0x01B01648..0x01B01D98)
  * .text: 9 functions (1,872 bytes)
  */
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "shared/overdrive_blade_scene.h"
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/overdrive_blade_effect_runtime.h"
 #include "vu0.h"
 extern void *g_shape_packet_ptr;

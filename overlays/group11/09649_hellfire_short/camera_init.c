@@ -1,6 +1,6 @@
 #include "shared/particle_draw_setup.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "vu0.h"
 extern ParticleScene9649 *g_scene_work;
 extern void effect_camera_init(int);

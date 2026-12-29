@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/blitz_ace_scene.h"
 
 extern void blitz_ace_speedlines_update(P8PObj *);

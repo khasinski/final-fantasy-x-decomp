@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef int qword __attribute__((mode(TI)));
 
 #include "look_at_vector.h"

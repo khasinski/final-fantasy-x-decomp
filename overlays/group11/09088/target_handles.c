@@ -1,4 +1,4 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 extern u8 *g_target_ids;
 u8 *MsGetTargetSortList(int, int *, int);

@@ -1,6 +1,6 @@
 #include "common.h"
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 
 extern s32 g_miss_result_sent;

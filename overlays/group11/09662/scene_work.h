@@ -1,7 +1,7 @@
 #ifndef OVL_09662_MULTI_HIT_SCENE_H
 #define OVL_09662_MULTI_HIT_SCENE_H
 
-#include "shared/burst_work.h"
+#include "shared/particle/burst_work.h"
 #include "shared/ego/objects.h"
 #include "shared/ego/character/tgts.h"
 

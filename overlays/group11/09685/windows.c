@@ -1,12 +1,12 @@
-#include "shared/particle_step.h"
+#include "shared/particle/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09685
  * .text: 0x01B01778..0x01B02080 (11 functions).
  */
-#include "shared/particle_slot_pose.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_slot_pose.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "scene_state.h"
 extern float g_window_view_depth;
 extern float g_winclose_scale;

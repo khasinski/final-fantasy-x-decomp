@@ -1,5 +1,5 @@
-#include "shared/particle_runtime.h"
-#include "shared/particle_slot_pose.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/particle_slot_pose.h"
 
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;

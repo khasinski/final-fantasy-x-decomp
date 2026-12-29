@@ -2,8 +2,8 @@
  * sound and a task that deals the damage after 0.25 seconds. A target on the ground gets a different particle and
  * task than a flying one. The scene task in 09662 calls it once per hit, picks the targets at random by their number
  * of hits and dims the map light meanwhile. Also used by 09455 (Fira Fury). */
-#include "burst_work.h"
-#include "resident_api.h"
+#include "shared/particle/burst_work.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoTaskTag g_task_tag;

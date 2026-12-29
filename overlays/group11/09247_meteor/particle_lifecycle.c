@@ -1,6 +1,6 @@
 #include "particle_node.h"
-#include "shared/particle_runtime.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoClass g_ego_nd_part_l_class; /* EgoNdPartL */
 

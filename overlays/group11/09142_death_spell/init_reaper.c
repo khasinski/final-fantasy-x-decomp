@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/reaper_scene_globals.h"
 extern struct Chr *g_reaper_chr;
 #ifdef FFX_EFFECT_JP

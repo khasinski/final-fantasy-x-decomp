@@ -1,6 +1,6 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "packet_state.h"
 
 extern u8 *g_shape_packet_ptr;

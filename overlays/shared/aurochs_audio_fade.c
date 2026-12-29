@@ -1,4 +1,4 @@
-#include "particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "common.h"
 #include "ffx/oef2.h"
 

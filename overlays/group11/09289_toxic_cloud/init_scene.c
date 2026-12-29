@@ -1,11 +1,11 @@
 /* Effect 09289 (Toxic Cloud, Sigh): The caster plays its motions, and after 34 frames one particle effect starts at
  * its position, turned the way it faces. The damage reaches each target later the farther it stands from the caster:
  * 34 frames plus a fifth of the distance. The scene ends when the motions and the particles are done. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

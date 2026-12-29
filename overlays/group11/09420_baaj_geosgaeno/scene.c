@@ -4,8 +4,8 @@
  * splashes. No battle command uses it. */
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "effect_runtime.h"
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;

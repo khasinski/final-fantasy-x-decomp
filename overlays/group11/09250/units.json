@@ -15,7 +15,7 @@
     ],
     "discovered_code_bytes": 136,
     "functions": 1,
-    "src": "../../shared/init_animation.c",
+    "src": "../../shared/motion/animation_init.c",
     "syms": {
       "particle_anim_init": "0x01B01EF0",
       "particle_anim_draw_zbias": "0x01B01F78",
@@ -631,7 +631,7 @@
     ],
     "discovered_code_bytes": 8,
     "functions": 1,
-    "src": "../../shared/formation_empty_callback.c",
+    "src": "../../shared/battle/formation/formation_empty_callback.c",
     "syms": {
       "func_01B01EE8": "0x01B01EE8"
     },

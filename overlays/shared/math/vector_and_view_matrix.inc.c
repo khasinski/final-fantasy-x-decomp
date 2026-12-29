@@ -2,7 +2,7 @@
  * bone_matrix_debug.inc.c puts two more functions before and five behind; vector_and_view_matrix_gcc296.inc.c is the later build. */
 #include "common.h"
 #include "vector_normalization.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/task/timed/timed_effect_vector.h"
 
 extern float g_look_at_up[4];

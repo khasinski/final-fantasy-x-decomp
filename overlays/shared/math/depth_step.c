@@ -1,7 +1,7 @@
 /* Overlay 09559: rank 88 ramp/curve update helpers (0x01B04288..0x01B045B0). */
 #include "shared/camera/scene_camera.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern char g_kacam_file_name[];
 extern char g_msg_illegal_proj_camera_sts[];
 

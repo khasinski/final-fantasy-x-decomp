@@ -2,12 +2,12 @@
  * hit is a pair of particles with sound high above the middle of the targets, or at the first target if its model is
  * in a short list, and applies damage to all targets after 30 frames. From the second hit on the place moves a little
  * at random. The screen is brighter than normal meanwhile. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_work_mem[];
 extern void *g_particle_heap_buf;

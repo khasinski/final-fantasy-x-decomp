@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09571
  * .text: 0x01B007E0..0x01B00894 (1 function: ppp part init).
  */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 extern int g_effect_frame;
 extern HeapCfg *g_particle_cfg;

@@ -4,7 +4,7 @@
 #include "ffx/types.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef unsigned long u_long64;
 

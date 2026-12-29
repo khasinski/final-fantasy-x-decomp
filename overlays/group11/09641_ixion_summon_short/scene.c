@@ -4,7 +4,7 @@
  * camera_task.c, "target" is the caster and "caster" is the first target. */
 #include "shared/ego_scene_calls.h"
 #include "scene_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 extern struct Oef2Hdr *g_effect_oef2;  /* resources of the effect */

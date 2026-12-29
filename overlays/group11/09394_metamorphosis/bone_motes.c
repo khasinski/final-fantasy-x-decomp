@@ -1,7 +1,7 @@
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 
 extern s32 g_mote_bone_ids[5];

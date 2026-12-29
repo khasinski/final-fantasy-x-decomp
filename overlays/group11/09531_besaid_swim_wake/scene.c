@@ -2,10 +2,10 @@
  * .text 0x01B00F40..0x01B010BC (1 function).
  */
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "effect_runtime.h"
 extern int g_motion_ready;
 extern HeapMgr g_particle_heap_mgr;

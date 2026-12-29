@@ -2,9 +2,9 @@
  * once the battle code lets the effect begin. Every target gets a particle part and a sound list, each target 15
  * frames after the one before, and its own result at particle frame 18. The map is dimmed to a third and comes back
  * after the last target has started. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

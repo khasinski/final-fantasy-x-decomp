@@ -1,5 +1,5 @@
 #include "shared/ego/node/node.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern s32 g_start_state;
 extern void *g_ego_packet_ptr;

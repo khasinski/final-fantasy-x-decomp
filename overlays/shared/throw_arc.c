@@ -1,5 +1,5 @@
-#include "effect_types.h"
-#include "effect_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 #include "thrown_item_scene.h"
 /* Shared 09285-family parabolic arc task (240 B, 5 containers). */
 

@@ -1,6 +1,6 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 #include "vu0.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern s32 g_status_hit_particle_ids[];
 extern float g_status_hit_scales[];

@@ -1,13 +1,13 @@
 /* Effect 09479: the first target runs away. It turns and moves along a smooth path of four points for 40 frames and
  * fades out during the last 10. Meanwhile the caster plays a motion with a particle at its place and becomes
  * invisible after 50 frames. The scene applies no damage and ends when the path and the particle are done. */
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_particle_prop_ops[];
 extern Vec4 g_flee_path_offsets[];
 extern const P8MotCmd g_caster_motion_cmds[];

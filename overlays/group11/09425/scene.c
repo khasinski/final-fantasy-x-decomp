@@ -1,5 +1,5 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 /* 09425 task completion check (156 B). */
 
 

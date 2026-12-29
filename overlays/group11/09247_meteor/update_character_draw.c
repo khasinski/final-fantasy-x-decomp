@@ -1,6 +1,6 @@
 #include "shared/ego/node/short_visit.h"
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void EgoChrs_cleanup(void **);
 extern void EgoChrs_detach(void **);

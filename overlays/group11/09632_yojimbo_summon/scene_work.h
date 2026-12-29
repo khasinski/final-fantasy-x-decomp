@@ -3,8 +3,8 @@
 
 #include "shared/draw/blur/blur_track.h"
 #include "shared/color/color_track.h"
-#include "shared/model_trail.h"
-#include "shared/sound_and_fade.h"
+#include "shared/particle/trail/model_trail.h"
+#include "shared/sound/sound_and_fade.h"
 
 /* Work memory of the Dark Yojimbo summon scene. shared/emitter_init.inc.c declares its own view of the part from 0xB10 on. */
 typedef struct {

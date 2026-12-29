@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ffx/chr_shade.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *g_reaper_chr;
 extern float g_reaper_fade_frames;

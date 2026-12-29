@@ -1,6 +1,6 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "target_mode.h"
 extern void Ch_GetPos(struct Chr *, float *, float *, float *);
 extern float Ch_GetJimen(struct Chr *);

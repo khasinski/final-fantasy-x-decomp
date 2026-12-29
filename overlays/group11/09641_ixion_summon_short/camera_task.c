@@ -1,7 +1,7 @@
 /* Group 11 effect 09641 (Aerospark under water): the camera, the anchors of the caster and the light. */
 #include "shared/ego_scene_calls.h"
 #include "scene_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_caster_id;          /* target */
 extern u8 g_target_ids;           /* caster */

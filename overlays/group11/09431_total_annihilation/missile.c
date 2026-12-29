@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 extern float sceVu0InnerProduct(void *a, void *b);

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "threaten_hit.h"
 
 

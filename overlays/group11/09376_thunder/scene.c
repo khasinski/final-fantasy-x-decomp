@@ -5,7 +5,7 @@
  * .text: 0x01B0F228..0x01B0F558 (1 function).
  */
 #include "shared/ego/character/character_group.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 #include "shared/ego/task_and_control_init.h"
 

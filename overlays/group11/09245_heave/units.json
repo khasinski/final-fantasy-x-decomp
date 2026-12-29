@@ -345,7 +345,7 @@
     }
   },
   {
-    "src": "../../shared/throw_target_center.c",
+    "src": "../../shared/target/throw_target_center.c",
     "functions": 1,
     "discovered_code_bytes": 332,
     "container_layouts": [

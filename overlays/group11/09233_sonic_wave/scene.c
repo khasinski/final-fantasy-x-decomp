@@ -2,9 +2,9 @@
  * motion and sound code of 09053 and others. It starts one particle at the caster after 4 frames and one on every
  * target after 19 frames, turned along the line to the caster. The damage is applied when the target particles start.
  * The caster plays three motions in a row. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_effect_oef2_data[];

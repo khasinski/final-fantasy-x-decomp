@@ -1,4 +1,4 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 #include "vu0.h"
 
 #define REELS_ATTACK_AURA 16

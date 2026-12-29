@@ -6,10 +6,10 @@
 /* Overlay 09567: start and frame of the scene outside of Home, and the flash that lights the second monster. */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 #include "shared/math/vector_normalization.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;

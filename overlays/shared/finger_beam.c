@@ -1,8 +1,8 @@
 #include "ffx/particle_step.h"
 #include "common.h"
 
-#include "resident_api.h"
-#include "resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "doom_scene_state.h"
 extern u8 g_particle_heap_mgr[];
 extern float g_reaper_pos[4];

@@ -3,13 +3,13 @@
  * ball bounces off after each impact. Blind Ball (09330) and Mute Ball (09331) compile this same source with other
  * particle parts through their own small files in this directory. */
 #include "vu0.h"
-#include "particle_config.h"
-#include "motion_sequence.h"
-#include "particle_flight.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_flight.h"
 
 #include "shared/math/vector_types.h"
-#include "resident_api.h"
-#include "effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #ifndef ARG_A2
 #define ARG_A2 1
 #endif

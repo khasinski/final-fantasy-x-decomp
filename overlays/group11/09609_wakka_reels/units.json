@@ -5432,7 +5432,7 @@
     ]
   },
   {
-    "src": "../../shared/reels_particle_fade.c",
+    "src": "../../shared/battle/overdrive/particle_fade_out.c",
     "containers": [
       9397,
       9609,

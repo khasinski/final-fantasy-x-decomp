@@ -2,8 +2,8 @@
  * the target the Threaten status, threaten_uw_main_task draws the target with a blue glow, shakes it from side to
  * side and applies the result; otherwise only the result is applied. Same scene as 09096, whose glow and shake code
  * it uses, but without the voice line. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
 #include "shared/threaten_hit.h"
 
 extern int g_target_sound_cmds[];

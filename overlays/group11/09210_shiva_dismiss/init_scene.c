@@ -1,9 +1,9 @@
 /* Effect 09210: starts a short scene without damage. It plays a motion of the caster, a sound sequence and one
  * particle effect at the caster's place, and sets a timer that hides the caster after 30 frames. The effect ends when
  * the motion and the particles are finished. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 /* 09210 effect initializer (332 B). */
 
 extern u8 g_ovl_buf[];

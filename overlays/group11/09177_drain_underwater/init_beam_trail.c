@@ -3,7 +3,7 @@
 
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "resources.h"
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));

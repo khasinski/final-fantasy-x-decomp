@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_reaper_pos[];
 extern u8 g_target_optpos16[];
 

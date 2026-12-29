@@ -9,4 +9,4 @@
 #define BURST_INTERVAL 15
 #define BURST_SCALE 0.2f
 #define BURST_PART 0
-#include "shared/target_burst_scene.inc.c"
+#include "shared/target/target_burst_scene.inc.c"

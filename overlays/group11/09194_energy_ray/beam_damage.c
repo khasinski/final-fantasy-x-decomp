@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern s32 g_update_paused;
 extern void *g_effect_oef2;

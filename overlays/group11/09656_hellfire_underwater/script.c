@@ -1,6 +1,6 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "vu0.h"
 #include "shared/script/scene_scripts.h"
 

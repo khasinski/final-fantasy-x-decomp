@@ -2,9 +2,9 @@
  * changes the colour of the screen for a while. During the second particle effect the caster and the target fade out
  * together within 45 frames. The scene works on field characters instead of battle characters, and no battle command
  * uses it. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

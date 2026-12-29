@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *effect_target_get_weapon_handle(s32, s32);
 

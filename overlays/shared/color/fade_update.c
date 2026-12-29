@@ -1,5 +1,5 @@
-#include "shared/sound_and_fade.h"
-#include "shared/resident_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/resident_api.h"
 /* Shared 09116-family fade task tick (448 B, 91 containers). */
 
 extern void effect_task_free(P8Task *);

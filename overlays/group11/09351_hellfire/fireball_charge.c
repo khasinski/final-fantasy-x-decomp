@@ -1,6 +1,6 @@
-#include "shared/model_particle_scene.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_mgr[];
 extern ParticleModel g_fireball_charge_models[];

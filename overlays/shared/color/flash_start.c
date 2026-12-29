@@ -1,5 +1,5 @@
 /* Shared 09518-family task spawner (64 B). */
-#include "shared/trail_flight.h"
+#include "shared/particle/trail/trail_flight.h"
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);

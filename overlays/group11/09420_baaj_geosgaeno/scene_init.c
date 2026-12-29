@@ -1,7 +1,7 @@
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern T6_PrOps g_particle_prop_ops[];
 extern u8 g_s0_effect_timeline[];
 extern u8 g_s1_effect_timeline[];

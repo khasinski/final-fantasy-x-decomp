@@ -1,7 +1,7 @@
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 #include "shared/ego/character/targets_init.h"
 

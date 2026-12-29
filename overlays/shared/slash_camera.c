@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "slice_api.h"
 
 void zanmato_screen_slash_sync_cam(P8PObj *particle)

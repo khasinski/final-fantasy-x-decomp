@@ -3,7 +3,7 @@
  * glowing ribbon along the blade. Three frames later one wave per target flies from the caster to that target; when
  * it arrives, a particle applies the damage. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];

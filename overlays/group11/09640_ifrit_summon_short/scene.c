@@ -2,14 +2,14 @@
  * caster where the first target stands. Then the caster is shown and both play a motion in a burst of particles, with
  * blur, a shake and a darkened picture. After 83 frames the target disappears and the caster stays. The scene deals
  * no damage. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
 #include "ffx/oef2.h"
 #include "scene_work.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/script/scene_scripts.h"
 static inline void copy_vec(void *dst, void *src)
 {

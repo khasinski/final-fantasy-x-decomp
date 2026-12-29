@@ -2,7 +2,7 @@
  * reel window script, asks the battle code for the target groups of the result, and plays one attack script per
  * group. In these the thrown ball is drawn from the model of the caster's weapon. Also used by 09736, 09738, 09740
  * and 09742, the versions for other languages. */
-#include "motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "reels_underwater_scene_work.h"
 
 extern EffectScriptWord g_limit_window_script_code;

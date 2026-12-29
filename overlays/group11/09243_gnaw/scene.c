@@ -2,12 +2,12 @@
  * in 28 frames and starts three hit particles: two at a random offset and 0 to 7 frames after the arrival, and one
  * exactly on arrival that deals the damage. The main task ends the effect when the caster has arrived and its motions
  * and the particles are finished. */
-#include "shared/character_path.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/character/character_path.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];

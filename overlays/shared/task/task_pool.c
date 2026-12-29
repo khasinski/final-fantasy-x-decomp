@@ -1,5 +1,5 @@
 /* Shared 09053-family helper (TU rank 40, 226 containers): init 256-node free ring. */
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern P8Task g_task_pool[256];
 extern P8Task *g_task_list_head;

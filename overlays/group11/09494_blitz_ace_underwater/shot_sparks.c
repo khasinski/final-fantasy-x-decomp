@@ -1,6 +1,6 @@
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene.h"
 
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);

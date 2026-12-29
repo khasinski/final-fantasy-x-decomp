@@ -1,5 +1,5 @@
 #include "haze.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 
 void karma_trail_anchor_bone24_cb(HazeParticle *particle)

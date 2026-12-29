@@ -1,6 +1,6 @@
 #include "ffx/model_work.h"
 #include "character_overlay.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void EgoChrOvr_build_mdc(ModelBuild *arg)
 {

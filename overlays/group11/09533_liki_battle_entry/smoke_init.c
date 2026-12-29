@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 #include "ffx/oef2.h"
 

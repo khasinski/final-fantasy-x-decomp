@@ -2,11 +2,11 @@
  * caster flash, starts a white flash and then bursts of small animated particles beside the caster. Near the end the
  * caster is brightened, fades to transparent and is made invisible. The map is dimmed to half brightness for the
  * whole scene. The callbacks and particle functions are in the other two files. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];

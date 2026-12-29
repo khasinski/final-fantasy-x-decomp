@@ -1,8 +1,8 @@
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "ffx/oef2.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_types.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_types.h"
 extern s32 g_detonation_timer;
 extern Oef2Hdr g_effect_oef2_data;
 

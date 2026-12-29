@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "ripple_heights.h"
 
 extern Slot80 g_s1_ripple_parts[];

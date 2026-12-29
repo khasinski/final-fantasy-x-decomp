@@ -4,8 +4,8 @@
  * the damage is applied. A flying target also gets an arc and a hit on the ground below. */
 #include "attack_objects.h"
 #include "shared/ego/objects.h"
-#include "shared/particle_config.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 #include "ffx/oef2.h"
 

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "shared/task/timed/timed_effect.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;

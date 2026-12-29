@@ -2,10 +2,10 @@
  * will give the target the Provoke status, the target is tinted red for a moment and three puffs of four particles
  * come from its attach point 1. provoke_uw_main_task ends the effect when motion and particles are done. Same scene
  * as 09097, but without the voice line. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
-#include "shared/target_shade_pulse.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
+#include "shared/target/target_shade_pulse.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

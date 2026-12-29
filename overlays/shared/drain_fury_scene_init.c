@@ -3,8 +3,8 @@
  * Drain in 09176. The caster's motion waits for the last beam and the map is dimmed until the beams are done. Also
  * used by 09535 (Osmose Fury). */
 #include "beam_projectile.h"
-#include "sound_and_fade.h"
-#include "motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/motion/motion_sequence.h"
 #include "drain_fury_effect_runtime.h"
 
 extern u8 g_ovl_buf[];

@@ -1,8 +1,8 @@
 /* Effect 09277 (Eye Drops): start function of the item effect. It plays the same particle part with its sounds at
  * every target, each one 15 frames after the one before; each copy applies the result of the item to its own target
  * on its frame 20. The effect ends when all particles are finished. */
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 /* Overlay 09277 effect initializer (420 B). */
 
 extern u8 g_ovl_buf[];

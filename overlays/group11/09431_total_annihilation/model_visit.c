@@ -1,6 +1,6 @@
 #include "shared/ego/node/short_visit.h"
 #include "ffx/model_draw.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct EgoOmd {
     EgoClass *klass;              /* 0x00 */

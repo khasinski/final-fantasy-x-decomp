@@ -1,9 +1,9 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "shared/math/effect_interpolation.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Targets g_targets;
 extern ParticleScene9351 *g_scene_work;

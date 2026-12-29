@@ -2,10 +2,10 @@
  * motions, six particles, the sounds, a flash and the darkening of the picture, which goes back after 350 frames. A
  * copy of the caster's model is then drawn that is transparent inside six growing spheres, until nothing is left. The
  * tasks that move and draw all this every frame are in shared/draw/dissolve/dissolve_scene.c. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/color/color_track.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 
 typedef union Ovl09606Vec {

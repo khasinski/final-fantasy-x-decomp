@@ -1,4 +1,4 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
 void reels_elem_spawn_particles(s32 mode, float *position) {
     switch (mode) {

@@ -1,6 +1,6 @@
 #include "shared/ego/objects.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 
 typedef struct {

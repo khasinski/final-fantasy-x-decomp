@@ -2,8 +2,8 @@
  * sets effect flag 0, a frame count starts. At frame 1 three particle effects start on three model elements of each
  * actor, at frame 30 two smaller ones follow on two of these elements, and at frame 100 the effect ends. All of them
  * follow the elements. */
-#include "shared/particle_runtime.h"
-#include "shared/particle_slot_pose.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/particle_slot_pose.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09543
  * Load base: 0x01B00000, .text: 0x01B00450..0x01B00C58 (2056 bytes, 12 functions)
@@ -11,7 +11,7 @@
  * Two machines in Luca. Each has five particles: three follow the matrices of its bones, two only the positions. Frames are
  * counted from effect flag 0: the first three start in frame 1, the others in frame 30, the end is frame 100.
  */
-#include "shared/oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 
 typedef struct OefChrPartGroup {
     void *chr;             /* 0x000 */

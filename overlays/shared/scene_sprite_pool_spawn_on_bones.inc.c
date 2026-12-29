@@ -1,6 +1,6 @@
 #include "scene_objects.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 struct Chr;
 struct Vec4;

@@ -2,10 +2,10 @@
  * uses, picks the first target and finds out whether the Doom status will hit it. A list of seven timed entries
  * follows: darker screen, two particle parts, the model near the target and its fade out, and a particle on the
  * target if Doom hits. If it misses, the result is applied at frame 138. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 extern u8 g_work_mem[];
 extern struct Oef2Hdr g_effect_oef2_data;

@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void total_annihilation_damage_seq_start(DamageSequence *w, EgoTgts *targets)
 {

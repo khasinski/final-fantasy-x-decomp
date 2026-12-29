@@ -1,6 +1,6 @@
 /* Shared P6 -O0 helper (137 instances): VU0 4x4 matrix multiply with lock/unlock. */
 #include "shared/ego/effect_scheduler.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 

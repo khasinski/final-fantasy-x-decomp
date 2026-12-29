@@ -1,5 +1,5 @@
 /* Shared 09053-family helper (TU rank 154, 165 containers): countdown then MsEffectTerminate. */
-#include "shared/effect_targets.h"
+#include "shared/target/effect_targets.h"
 
 extern int g_effect_id;
 void MsEffectTerminate(int id);

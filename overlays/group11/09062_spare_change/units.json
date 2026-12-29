@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/effect_wait_ready.c",
+    "src": "../../shared/battle/effect_wait_ready.c",
     "containers": [
       9062,
       9063,
@@ -2262,7 +2262,7 @@
     ]
   },
   {
-    "src": "../../shared/poll_particles.c",
+    "src": "../../shared/particle/particles_poll.c",
     "containers": [
       9062,
       9063,

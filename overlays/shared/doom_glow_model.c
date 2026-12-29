@@ -1,5 +1,5 @@
 #include "shared/draw/mdc_draw.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "doom_scene_state.h"
 #include "ffx/oef2.h"
 

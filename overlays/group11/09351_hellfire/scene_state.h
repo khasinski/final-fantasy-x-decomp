@@ -1,7 +1,7 @@
 #ifndef OVL_09351_EXTERNS_H
 #define OVL_09351_EXTERNS_H
 
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 /* Shared extern declarations for overlay container 09351. */
 extern int g_target_count;

@@ -1,4 +1,4 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 /* 09145 task completion check (104 B). */
 
 extern char g_ovl_mgr[];

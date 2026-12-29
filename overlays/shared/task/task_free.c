@@ -1,4 +1,4 @@
-#include "shared/effect_particle_api.h"
+#include "shared/particle/effect_particle_api.h"
 
 extern void effect_task_pop_child(P8Task *n);
 extern P8Task *g_task_list_head;

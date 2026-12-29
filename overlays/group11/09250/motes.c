@@ -1,12 +1,12 @@
-#include "shared/particle_runtime.h"
-#include "shared/particle_slot_pose.h"
-#include "shared/animated_particle.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/particle_slot_pose.h"
+#include "shared/particle/animated/animated_particle.h"
 #include "shared/math/random_unit.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 #include "ffx/oef2.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 extern float g_mote_spread;
 extern float g_blue_mote_scale;
 extern float g_white_mote_scale;

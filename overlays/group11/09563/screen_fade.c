@@ -1,6 +1,6 @@
 #include "ffx/gs_regs.h"
 #include "ffx/types.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/packet/fade_quad_packet.h"
 
 extern void earthquake_restore_gs_env(void);

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern float g_reaper_light_pos[4];
 extern float g_reaper_pos[4];

@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef float Vec4[4] __attribute__((aligned(16)));
 typedef Vec4 Mat4[4] __attribute__((aligned(16)));
 

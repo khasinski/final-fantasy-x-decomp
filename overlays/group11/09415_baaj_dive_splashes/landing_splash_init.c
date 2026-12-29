@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern int g_effect_frame;
 extern Slot80 g_landsplash_parts[];

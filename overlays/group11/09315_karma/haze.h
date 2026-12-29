@@ -2,8 +2,8 @@
 #define FFX_09315_HAZE_SCENE_H
 
 #include "ffx/oef2.h"
-#include "shared/sound_and_fade.h"
-#include "shared/seeded_trail.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/trail/seeded_trail.h"
 
 typedef struct {
     P8Vec control[4];
@@ -28,7 +28,7 @@ extern HazeScene *g_scene_work;
 extern P8PppMgr g_particle_mgr;
 extern Oef2Hdr g_effect_oef2_data;
 
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 void karma_trail_anchor_bone24_cb(HazeParticle *);
 
 #endif

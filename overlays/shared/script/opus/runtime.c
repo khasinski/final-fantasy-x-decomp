@@ -3,7 +3,7 @@
  * resident opu_main_host execute the script. The rest starts, runs and frees up to 64 particle parts for script
  * commands. The same source is linked into 116 other containers, most of them with a different archive. */
 #include "ffx/particle_step.h"
-#include "shared/particle_bindings.h"
+#include "shared/particle/particle_bindings.h"
 #include "runtime.h"
 #include "ffx/op_debug.h"
 

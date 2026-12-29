@@ -1,7 +1,7 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void reels_attack_ball_flight_task(P8Task *);
 extern void particle_fade_out_60f_tick(P8PObj *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);

@@ -5,7 +5,7 @@
 #include "beam_work.h"
 #include "shared/task/scene_translation.h"
 #include "ffx/oef2.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoVec g_root_pos;               /* origin */

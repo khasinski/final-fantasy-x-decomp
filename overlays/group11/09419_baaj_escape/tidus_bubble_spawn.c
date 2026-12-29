@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "shared/animated_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/animated/animated_particle.h"
+#include "shared/battle/resident_api.h"
 #include "shared/math/random_unit.h"
 
 extern char g_msg_per_overflow[];

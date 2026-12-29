@@ -1,7 +1,7 @@
 #ifndef FFX_09310_SCENE_H
 #define FFX_09310_SCENE_H
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 /* Per-target spin state of Blender (09310, 0x90 bytes). */
 typedef struct {

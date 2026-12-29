@@ -1,6 +1,6 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 s32 effect_motion_seq_update_battle(MotionSequence *seq)
 {
     s32 ready;

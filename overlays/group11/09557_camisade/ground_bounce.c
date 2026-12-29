@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void func_01B0AB78(EgoIter *);
 extern void ego_vec3_scale(void *, void *, float);

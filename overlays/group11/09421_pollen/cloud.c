@@ -1,10 +1,10 @@
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 /* 09421 particle spawner task (596 B). */
 
 #include "vu0.h"
 #include "targets.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void effect_task_free(P8Task *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);

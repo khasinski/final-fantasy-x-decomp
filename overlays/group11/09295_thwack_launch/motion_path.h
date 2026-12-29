@@ -1,7 +1,7 @@
 #ifndef OVL_09295_MOTION_PATH_H
 #define OVL_09295_MOTION_PATH_H
 
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 
 typedef struct {
     P8Motion motion;

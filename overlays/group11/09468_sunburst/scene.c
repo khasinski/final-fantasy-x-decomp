@@ -10,7 +10,7 @@
 #include "shared/ego/objects.h"
 #include "shared/ego/character/tgts.h"
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoTask task;
@@ -75,7 +75,7 @@ static __inline__ void light_set_target(ModelLight *light, float level)
 #define SHARED_S1 g_root_pos_vec
 #define SHARED_S2 g_target_count
 #define SHARED_S3 g_target_ids
-#include "shared/target_center_from_origin.inc.c"
+#include "shared/target/target_center_from_origin.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

@@ -1,10 +1,10 @@
 #include "common.h"
-#include "shared/shape_particle.h"
+#include "shared/particle/shape_particle.h"
 #include "vu0.h"
 
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 extern s32 g_dust_emit_frames_left;
 extern u8 g_particle_mgr[];
 

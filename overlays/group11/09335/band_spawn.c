@@ -2,7 +2,7 @@
 #include "ffx/mdc_model.h"
 #include "ffx/types.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 ScriptSub *opus_no_get(void *a0, void *a1, s16 a2);

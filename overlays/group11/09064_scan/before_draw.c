@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 extern u8 g_scan_reticle_tt_scene[];
 extern u8 g_scan_ring_part_tt_scene[];

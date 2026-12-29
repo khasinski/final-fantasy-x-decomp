@@ -3,8 +3,8 @@
  */
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 
 extern char g_msg_world_move[];
 extern char g_msg_view_move[];

@@ -1,6 +1,6 @@
 #include "motion.h"
-#include "shared/animated_particle_slot.h"
-#include "shared/resident_api.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/battle/resident_api.h"
 
 extern void MsSetAllBodyHit(int);
 extern void MsSetChrMoveFlagAll(int);

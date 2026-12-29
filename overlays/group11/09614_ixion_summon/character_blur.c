@@ -5,7 +5,7 @@
 #include "shared/ego_scene_calls.h"
 #include "shared/ego_chr_draw.h"
 #include "shared/directional_sprite_emitter.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 typedef struct SceneWork {

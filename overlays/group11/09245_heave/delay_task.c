@@ -1,4 +1,4 @@
-#include "shared/heave_scene.h"
+#include "shared/battle/attack/heave_scene.h"
 #include "shared/ego/task_and_control_init.h"
 
 void heave_delay_task(EgoTaskCall *a0)

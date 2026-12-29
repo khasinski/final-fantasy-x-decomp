@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void (*g_ego_rot_mtx_funcs)(void *, void *);
 extern float g_caster_ground_y;                /* height of the ground */

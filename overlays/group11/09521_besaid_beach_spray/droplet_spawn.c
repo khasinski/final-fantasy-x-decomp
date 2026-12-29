@@ -1,9 +1,9 @@
-#include "shared/particle_step.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 #include "shared/math/random_unit.h"
-#include "shared/resident_api.h"
-#include "shared/splash_part.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/environment/splash_part.h"
 #include "effect_runtime.h"
 
 typedef struct SceneVector {
@@ -91,11 +91,11 @@ void besaid_splash_spawn_ball_spray(AnimatedParticlePool *pool, ShapeAnimation *
 }
 
 #define SHARED_FN besaid_splash_bubble_init
-#include "shared/splash_bubble_init.inc.c"
+#include "shared/battle/environment/splash_bubble_init.inc.c"
 #undef SHARED_FN
 
 #define SPLASH_BUBBLE_UPDATE besaid_splash_bubble_update
-#include "shared/splash_bubble_update.inc.c"
+#include "shared/battle/environment/splash_bubble_update.inc.c"
 #undef SPLASH_BUBBLE_UPDATE
 
 int besaid_splash_bubble_close(void)

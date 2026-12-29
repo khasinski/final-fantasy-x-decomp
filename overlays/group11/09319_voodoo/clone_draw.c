@@ -2,8 +2,8 @@
 #include "shared/draw/mdc_draw.h"
 #include "scene.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 /* Same layout as P8Targets; typed pC4 avoids pointer-to-sptr cast on handles[0x20]. */
 typedef struct {

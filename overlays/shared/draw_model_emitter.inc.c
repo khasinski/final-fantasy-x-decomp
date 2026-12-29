@@ -1,5 +1,5 @@
 #include "shared/ego/effect_scheduler.h"
-#include "trail_effect.h"
+#include "shared/particle/trail/trail_effect.h"
 #include "shared/draw/sprite_animation.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"

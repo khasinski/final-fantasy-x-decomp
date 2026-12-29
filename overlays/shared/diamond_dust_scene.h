@@ -2,12 +2,12 @@
 #define FFX_09209_SCENE_H
 
 #include "common.h"
-#include "effect_types.h"
-#include "sound_and_fade.h"
-#include "model_trail.h"
+#include "shared/battle/effect_types.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/trail/model_trail.h"
 #include "shared/color/color_track.h"
 #include "shared/draw/blur/blur_track.h"
-#include "animated_trail.h"
+#include "shared/particle/trail/animated_trail.h"
 #include "shared/draw/screen/screen_projection.h"
 
 /* One piece of the broken ice (0xD0 bytes, matches overlays/shared/update_shards.inc.c). */

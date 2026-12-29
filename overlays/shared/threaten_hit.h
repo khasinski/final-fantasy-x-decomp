@@ -1,7 +1,7 @@
 #ifndef OVL_09108_EXTERNS_H
 #define OVL_09108_EXTERNS_H
 
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 
 /* Shared extern declarations for overlay container 09108. */
 extern int g_hit_delay_frames[];

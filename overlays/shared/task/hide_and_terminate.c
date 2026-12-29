@@ -1,6 +1,6 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 /* 09296 task completion check (136 B). */
 
 extern P8Motion g_ovl_dat_a;

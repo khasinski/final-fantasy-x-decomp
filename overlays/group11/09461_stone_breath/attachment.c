@@ -1,4 +1,4 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern void effect_vibrate_stream_play(void *, s32, s32);

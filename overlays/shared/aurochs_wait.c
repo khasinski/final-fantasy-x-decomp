@@ -1,4 +1,4 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
 void reels_aurochs_wait_done(EffectScript *script) {
     TrailBurst *p = &g_scene->burst;

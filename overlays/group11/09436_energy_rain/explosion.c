@@ -1,9 +1,9 @@
-#include "shared/particle_shake.h"
-#include "shared/effect_types.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/battle/effect_types.h"
 #include "common.h"
 #include "shared/math/vector_ops.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene.h"
 extern u8 g_explosion_success_sound_cmds[];
 extern u8 g_explosion_miss_sound_cmds[];

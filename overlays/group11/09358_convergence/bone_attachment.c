@@ -1,5 +1,5 @@
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 /* 09358 trigger callback helper (36 B). */
 
 extern P8Vec g_ovl_tbl[];

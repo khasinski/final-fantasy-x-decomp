@@ -2,13 +2,13 @@
  * slowly, lets it sink faster and faster, then starts a particle burst in which it fades out; a second script moves
  * the camera and sets the screen blur. This init starts both scripts; the task in scene.c runs them, hides
  * the actor and ends the effect. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "shared/math/vector_types.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern s32 g_effect_id;
 extern P8Targets g_targets;

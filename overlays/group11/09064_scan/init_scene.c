@@ -5,8 +5,8 @@
 #include "common.h"
 #include "ffx/oef2.h"
 
-#include "shared/resident_api.h"
-#include "shared/particle_runtime.h"
+#include "shared/battle/resident_api.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 extern u8 g_work_mem[], g_effect_oef2_data[];
 extern T6_PrOps g_particle_prop_ops[];

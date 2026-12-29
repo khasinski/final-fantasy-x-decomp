@@ -2,8 +2,8 @@
  * at the caster, fades out all lights but one and draws a shell over the caster: a copy of its model with two
  * scrolling textures (uv_shell.c). After 150 frames the screen flashes, after 270 it fades to white, and at
  * frame 370, behind the white, all targets take the damage. The steps are in shell_lights.c. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "scene.h"
 

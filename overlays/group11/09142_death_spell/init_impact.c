@@ -1,4 +1,4 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 #ifdef FFX_EFFECT_JP
 extern void *g_reaper_chr;

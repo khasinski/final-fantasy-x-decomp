@@ -8,10 +8,10 @@
  */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern int g_effect_id;

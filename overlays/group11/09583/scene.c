@@ -8,7 +8,7 @@
  * Particle scene shell ("tt_scene"): ppp part start/run/free, a small timed-callback ring
  * (24-byte entries, 8-byte slots) and debug-print stubs.
  */
-#include "shared/particle_scene_setup.h"
+#include "shared/particle/particle_scene_setup.h"
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
 
@@ -52,7 +52,7 @@ int effect_callback08_stub(void)
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_poll.inc.c"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_globals.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

@@ -2,7 +2,7 @@
 #include "shared/ego/camera/cam_type.h"
 #include "shared/ego/node/attach.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 extern EgoClass g_ego_cam_class; /* EgoCam */

@@ -1,7 +1,7 @@
 /* Shared 09142 (0x01B02AD0..0x01B02B8C) & 09395 (0x01B035A0..0x01B0365C). */
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int D_01B00840;
 extern int D_01B00844;
 extern int g_motion_ready;

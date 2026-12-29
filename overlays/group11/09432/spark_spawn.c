@@ -1,5 +1,5 @@
 #include "sparks.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void ego_spark_cleanup_task(EgoTaskCall *);
 

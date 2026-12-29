@@ -2,7 +2,7 @@
  * and sound. The picture warps, the map disappears and particles play in the dark. After 200 frames the map is back
  * and the caster, hidden until then, stands there with a prop model (0x3016). Both play a motion while two particle
  * effects repeat every 100 frames; then the prop is hidden and the cleanup removes it. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "packet_state.h"

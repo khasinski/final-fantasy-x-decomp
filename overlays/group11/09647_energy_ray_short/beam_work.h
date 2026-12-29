@@ -4,7 +4,7 @@
 #include "shared/ego/objects.h"
 #include "shared/ego/math/look_ang.h"
 #include "shared/ego/camera/screen_blur.h"
-#include "shared/energy_ray_beam.h"
+#include "shared/particle/beam/energy_ray_beam.h"
 
 /* The battle camera of the effect: it stands at `eye` and looks at `target`, or both follow `frame`. */
 typedef struct EgoCamera {

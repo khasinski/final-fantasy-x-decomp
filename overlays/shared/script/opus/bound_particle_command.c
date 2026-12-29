@@ -2,7 +2,7 @@
  * .text: 0x01B02388..0x01B025E0 (1 function, 600B).
  */
 #include "shared/draw/mesh/shard_types.h"
-#include "shared/particle_bindings.h"
+#include "shared/particle/particle_bindings.h"
 
 extern PartPointers g_part_pointers;
 

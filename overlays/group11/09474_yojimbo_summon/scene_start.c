@@ -3,8 +3,8 @@
  * then the scene shows battle character 0x1E, which belongs to Yojimbo, a loaded prop model, and at last the caster,
  * hidden until then. The other files are the steps that the scene script calls. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/resident_api.h"
 #include "shared/yojimbo_scene.h"
 #include "effect_runtime.h"
 

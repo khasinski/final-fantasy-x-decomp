@@ -2,7 +2,7 @@
 #include "vu0.h"
 #include "shared/camera/effect_camera.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern s32 g_effect_camera_id;
 

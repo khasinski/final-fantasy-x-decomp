@@ -1,5 +1,5 @@
 /* Battle-effect overlay 09540: 0x01B02408..0x01B0253C */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern Slot80 g_splash_parts[];
 extern float g_splash_pos_table[][4];

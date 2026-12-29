@@ -3,7 +3,7 @@
 
 #include "triangle_particle_mesh.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 void triangle_particles_init_from_mesh(Mesh *mesh, Particle *p)
 {

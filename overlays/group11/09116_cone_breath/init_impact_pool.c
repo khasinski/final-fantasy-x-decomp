@@ -1,4 +1,4 @@
-#include "shared/impact_particle.h"
+#include "shared/particle/impact_particle.h"
 extern ImpactParticle *g_impact_particle_pool;
 extern int g_impact_particle_next_index;
 extern int g_impact_particle_pool_size;

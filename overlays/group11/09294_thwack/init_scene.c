@@ -2,12 +2,12 @@
  * back to its battle position. All targets take the damage and change their place: the battle formation number of
  * characters 0 to 17 is lowered by one, and each target moves to its position in that formation. P8CharacterPath
  * moves the caster and the targets. */
-#include "shared/bounce_particle.h"
-#include "shared/character_path.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/particle/bounce_particle.h"
+#include "shared/character/character_path.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "shared/math/vector_ops.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern void *g_particle_heap_buf;

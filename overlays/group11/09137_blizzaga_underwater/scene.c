@@ -3,8 +3,8 @@
  * vu0_env_tri_draw. The damage comes at particle frame 18, while the map is dimmed with a blue tint. The version for
  * dry land, 09136, has separate parts for targets on the ground and in the air. */
 #include "ffx/oef2.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

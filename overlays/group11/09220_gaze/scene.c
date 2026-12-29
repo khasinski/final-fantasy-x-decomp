@@ -1,9 +1,9 @@
 /* Effect 09220 (Gaze, Black Stare): starts the scene. One particle effect stays on bone 52 of the caster, tilted
  * toward the first target; 23 frames later a second one starts at that target and applies the damage of all targets.
  * The caster's motion and a sound sequence start with it, and a shared task waits for motion and particles to end. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 /* 09220 effect initializer (560 B). */
 

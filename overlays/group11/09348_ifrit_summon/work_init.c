@@ -1,6 +1,6 @@
 #include "shared/particle_part_scene.h"
 #include "shared/math/vector_ops.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 static inline void copy_vec_v1(void *dst, void *src) {
     void *d = dst;

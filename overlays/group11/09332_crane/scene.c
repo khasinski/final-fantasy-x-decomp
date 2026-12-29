@@ -1,7 +1,7 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 #include "scene_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "ffx/particle_light.h"
 /* 09332 task update & completion check (616 B). */
 

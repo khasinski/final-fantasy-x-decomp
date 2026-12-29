@@ -4,7 +4,7 @@
  * areas back. No battle command uses this effect. */
 #include "common.h"
 #include "ffx/op_timed.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_motion_ready, g_flag0_started, g_title_draw_frame, g_draw_hook_id, g_effect_id, g_effect_frame, g_pad_held;
 extern void *g_ppp_packet_buf, *g_PppCurrentHeapMgr, *g_pppPacketPtr;
 extern void title_vram_swap_draw_cb(void *arg0, void *arg1);

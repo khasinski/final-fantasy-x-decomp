@@ -1,4 +1,4 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 #include "vu0.h"
 
 extern void reels_status_hit_start_with_se(TrailFlight *, float *, s32);

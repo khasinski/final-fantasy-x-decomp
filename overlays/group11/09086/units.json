@@ -674,7 +674,7 @@
     ]
   },
   {
-    "src": "../../shared/deactivate_target.c",
+    "src": "../../shared/target/deactivate_target.c",
     "containers": [
       9086,
       9114,

@@ -3,9 +3,9 @@
  * Matching facts: yiRectToOMD must be declared as returning int (v0 liveness steers the
  * register of the tw/64 compare); args t0/t1 of yiRectToOMD_maketex are GS BITBLTBUF/SCISSOR-style
  * 64-bit words; arg0+0 is a GS TEX0 u64. */
-#include "shared/map_texture_vu0.h"
+#include "shared/battle/environment/map_texture_vu0.h"
 
-#include "shared/map_texture_thread.h"
+#include "shared/battle/environment/map_texture_thread.h"
 
 extern int yiRectToOMD(void *, int, void *, int, void *, float *, float *, int);
 extern void op_mul_m(void *, const void *, const void *);

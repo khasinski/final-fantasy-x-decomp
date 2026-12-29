@@ -1,4 +1,4 @@
-#include "shared/ribbon.h"
+#include "shared/particle/trail/ribbon.h"
 
 void zanmato_ribbon_init(DelayedRibbon *trail)
 {

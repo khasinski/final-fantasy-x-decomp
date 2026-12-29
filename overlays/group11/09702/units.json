@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/pyrefly_scene.c",
+    "src": "../../shared/battle/environment/pyrefly_scene.c",
     "containers": [
       9702
     ],

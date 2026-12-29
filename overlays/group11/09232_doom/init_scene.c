@@ -2,12 +2,12 @@
  * the first target and finds out whether the Doom status will hit it. The scene is a list of seven timed entries:
  * darker screen, two particles, the model near the target, its fading out, and a particle on the target that is drawn
  * only if the status hits. If it misses, the result is applied at frame 0x8A. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 extern u8 g_work_mem[];
 extern struct Oef2Hdr g_effect_oef2_data;
 extern T6_PrOps g_particle_prop_ops[];

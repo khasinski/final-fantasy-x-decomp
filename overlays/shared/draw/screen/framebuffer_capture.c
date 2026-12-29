@@ -3,8 +3,8 @@
 #include "ffx/dma_channel.h"
 #include "ffx/gs_image.h"
 
-#include "shared/resident_api.h"
-#include "shared/overdrive_effect_runtime.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/overdrive/overdrive_gs_globals.h"
 
 extern void *g_framebuffer_save_buf;
 

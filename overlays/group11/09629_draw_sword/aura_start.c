@@ -1,5 +1,5 @@
 #include "blade_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoVec g_root_pos;           /* position 0 */
 extern EgoStdMat g_root_mat;        /* world */

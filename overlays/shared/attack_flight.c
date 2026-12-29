@@ -1,8 +1,8 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 #include "vu0.h"
 #include "shared/math/effect_interpolation.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern s32 g_attack_hit_particle_ids[];
 extern float g_attack_hit_scales[];
 extern void particle_apply_damage(P8PObj *);

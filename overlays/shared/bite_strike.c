@@ -1,7 +1,7 @@
-#include "motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "hellbiter_scene.h"
-#include "resident_api.h"
-#include "effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B01348..0x01B0167C, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B01348..0x01B0167C (1 function)

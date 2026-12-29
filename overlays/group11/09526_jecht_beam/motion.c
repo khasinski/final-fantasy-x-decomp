@@ -1,5 +1,5 @@
 #include "beam.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_caster_id;
 

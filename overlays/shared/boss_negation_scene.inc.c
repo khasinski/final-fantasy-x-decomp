@@ -1,7 +1,7 @@
 /* Start of the boss version of Negation (09514, 09598).
  * SCENE_INIT      name of the function
  * BLAST_OFFSET_Z  distance of the blast in front of the boss (09598: behind it) */
-#include "particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_work_mem[];
 extern u8 g_effect_oef2_data[];

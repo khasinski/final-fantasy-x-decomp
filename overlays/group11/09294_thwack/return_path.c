@@ -1,5 +1,5 @@
-#include "shared/character_path.h"
-#include "shared/effect_api.h"
+#include "shared/character/character_path.h"
+#include "shared/battle/effect_api.h"
 extern P8CharacterPath g_caster_return_path;
 
 

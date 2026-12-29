@@ -1,10 +1,10 @@
-#include "motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "reels_underwater_scene_work.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
 #include "shared/math/effect_interpolation.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_effect_oef2_data[];
 extern u8 g_tex_se_oef2_data[];
 extern s32 g_attack_hit_particle_ids[];

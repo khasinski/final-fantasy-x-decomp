@@ -1,4 +1,4 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern void effect_target_get_bone_pos(int, int, void *, void *);
 

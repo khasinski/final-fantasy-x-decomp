@@ -1,9 +1,9 @@
 #include "trail_draw.h"
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 #include "shape_player.h"
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
 #define SEEDED_TRAIL_DRAW seeded_trail_draw_zbias_gated

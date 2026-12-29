@@ -1,7 +1,7 @@
 #include "common.h"
 #include "shared/math/vector_ops.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene.h"
 extern void mtx_scale_xyz(float *, float);
 extern float bezier_eval_cubic(float, float, float, float, float);

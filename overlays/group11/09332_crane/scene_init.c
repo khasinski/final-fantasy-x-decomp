@@ -2,10 +2,10 @@
  * each for the target and the caster and three countdowns; the main task in scene.c starts a particle above
  * the target at frame 410 and a second one at the target at frame 440, together with 16 frames of screen shake. When
  * motions, sounds and particles are done it hides three parts of the target's model. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
 #include "scene_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 /* 09332 effect initializer (280 B). */
 
 

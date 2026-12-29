@@ -1,7 +1,7 @@
 /* Overlay 09559: rank 672 resource table init (0x01B045B0..0x01B04610). */
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_init_texture_oef2_heap_buf[];
 extern u8 g_init_texture_oef2_data[];
 

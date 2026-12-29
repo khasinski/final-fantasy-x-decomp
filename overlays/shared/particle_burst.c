@@ -1,11 +1,11 @@
-#include "animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 /* Shared particle emitter task (588 B, 09109 @ 0x01B007E8, 09097 @ 0x01B00900). */
 
 #include "common.h"
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "provoke_scene_globals.h"
 
 extern int g_provoke_frame;

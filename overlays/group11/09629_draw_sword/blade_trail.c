@@ -1,7 +1,7 @@
 /* Group 11 effect 09629 (Draws Sword): the trail that the tip of the blade leaves. The motion of joint 250 spawns
  * sprites; each has a frame of an animation, a fixed rotation and a velocity with a downward acceleration. */
 #include "blade_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 extern void *g_ego_packet_ptr;        /* GS packet */

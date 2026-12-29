@@ -1,7 +1,7 @@
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/math/vector_types.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 
 typedef struct {
     unsigned char pad0[0x0C];

@@ -1,5 +1,5 @@
 #include "burst.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern float g_burst_times_sec[];           /* time of each explosion */
 extern EgoIVec g_root_rot;           /* default rotation */

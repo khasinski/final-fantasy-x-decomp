@@ -1,9 +1,9 @@
 #include "shared/math/vector_ops.h"
 #include "scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "particle_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_target_sound_cmds[];
 extern VoodooWork *g_scene_work;

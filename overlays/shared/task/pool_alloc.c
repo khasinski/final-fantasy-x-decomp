@@ -1,4 +1,4 @@
-#include "shared/particle_pool.h"
+#include "shared/particle/particle_pool.h"
 
 P8PObjPoolItem *particle_obj_pool_alloc(void) {
     int i;

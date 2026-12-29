@@ -2,13 +2,13 @@
  * screen blurs. Every target gets its own particle part, turned towards the caster, which starts later the farther
  * away the target is and applies the damage to it. This init sets up everything; the effect ends when the motions and
  * all particles are finished. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 
 #include "vu0.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

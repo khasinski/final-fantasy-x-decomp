@@ -4,10 +4,10 @@
  * fades out. Targets that survive get their result as soon as their turn comes. */
 #include "common.h"
 #include "ffx/oef2.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[], g_effect_oef2_data[], g_effect_timeline[];
 extern T6_PrOps g_particle_prop_ops[];

@@ -1,6 +1,6 @@
 #include "scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 void *effect_target_get_handle(int idx);
 
 void tornado_afterimage_start(void)

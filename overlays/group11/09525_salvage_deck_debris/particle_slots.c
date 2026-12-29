@@ -1,7 +1,7 @@
-#include "shared/particle_runtime.h"
-#include "shared/particle_slot_pose.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/particle_slot_pose.h"
 #include "ffx/particle_step.h"
-#include "shared/oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 #include "debug_input.h"
 
 extern int g_cue_done;

@@ -1,6 +1,6 @@
 #include "shared/math/vector_ops.h"
-#include "shared/particle_projectile.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_projectile.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_particle_mgr[];
 

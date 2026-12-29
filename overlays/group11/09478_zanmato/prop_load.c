@@ -1,6 +1,6 @@
-#include "shared/effect_target_table.h"
-#include "shared/paired_scene.h"
-#include "shared/resident_api.h"
+#include "shared/target/effect_target_table.h"
+#include "shared/battle/attack/paired_scene.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_work_mem[];
 extern EffectTargetTable g_targets;

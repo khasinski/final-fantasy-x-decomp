@@ -2,10 +2,10 @@
  * command uses it. There are five timelines: bubbles, small splashes, head splash, jump splash with droplets, and
  * kick splash. Effect flags 1 to 5 of the script let them run (update in scene.c); the end of the fifth or
  * flag 6 ends the effect. The splashes themselves are in droplet_spawn.c and kick.c. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 #include "ffx/oef2.h"
 

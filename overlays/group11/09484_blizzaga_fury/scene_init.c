@@ -2,13 +2,13 @@
  * frames apart, each at a target picked at random, weighted by the number of hits it takes; each one is a particle
  * with sound that applies the damage after 18 frames. Targets on the ground also get a second particle on the ground,
  * flying ones get a different particle. The screen is dark blue meanwhile. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/hit_sound.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/sound/hit_sound.h"
 
 #include "shared/math/vector_ops.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

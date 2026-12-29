@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/beam_runtime.c",
+    "src": "../../shared/battle/cast_motion_wait.c",
     "containers": [
       9053,
       9054,
@@ -3411,7 +3411,7 @@
     ]
   },
   {
-    "src": "../../shared/init_battle_targets.c",
+    "src": "../../shared/target/battle_targets_init.c",
     "containers": [
       9053,
       9054,
@@ -6440,7 +6440,7 @@
     ]
   },
   {
-    "src": "../../shared/sort_targets.c",
+    "src": "../../shared/target/targets_sort.c",
     "containers": [
       9053,
       9054,
@@ -9383,7 +9383,7 @@
     ]
   },
   {
-    "src": "../../shared/find_target.c",
+    "src": "../../shared/target/target_find.c",
     "containers": [
       9053,
       9054,
@@ -12552,7 +12552,7 @@
     ]
   },
   {
-    "src": "../../shared/target_handles.c",
+    "src": "../../shared/target/target_handles.c",
     "containers": [
       9053,
       9054,
@@ -15495,7 +15495,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_target_rotation.c",
+    "src": "../../shared/target/effect_target_rotation.c",
     "containers": [
       9053,
       9054,
@@ -18451,7 +18451,7 @@
     ]
   },
   {
-    "src": "../../shared/set_target_rotation.c",
+    "src": "../../shared/target/target_rotation_set.c",
     "containers": [
       9053,
       9054,
@@ -21394,7 +21394,7 @@
     ]
   },
   {
-    "src": "../../shared/set_target_yaw.c",
+    "src": "../../shared/target/target_yaw_set.c",
     "containers": [
       9053,
       9054,
@@ -24999,7 +24999,7 @@
     ]
   },
   {
-    "src": "../../shared/set_target_position.c",
+    "src": "../../shared/target/target_position_set.c",
     "containers": [
       9053,
       9054,
@@ -28394,7 +28394,7 @@
     ]
   },
   {
-    "src": "../../shared/battle_position.c",
+    "src": "../../shared/target/battle_position.c",
     "containers": [
       9053,
       9054,
@@ -31350,7 +31350,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_target_scale.c",
+    "src": "../../shared/target/effect_target_scale.c",
     "containers": [
       9053,
       9054,
@@ -34293,7 +34293,7 @@
     ]
   },
   {
-    "src": "../../shared/target_width.c",
+    "src": "../../shared/target/target_width.c",
     "containers": [
       9053,
       9054,
@@ -37538,7 +37538,7 @@
     ]
   },
   {
-    "src": "../../shared/target_height_scale.c",
+    "src": "../../shared/target/target_height_scale.c",
     "containers": [
       9053,
       9054,
@@ -40481,7 +40481,7 @@
     ]
   },
   {
-    "src": "../../shared/target_ground_height.c",
+    "src": "../../shared/target/target_ground_height.c",
     "containers": [
       9053,
       9054,
@@ -43437,7 +43437,7 @@
     ]
   },
   {
-    "src": "../../shared/target_model.c",
+    "src": "../../shared/target/target_model.c",
     "containers": [
       9053,
       9054,
@@ -46380,7 +46380,7 @@
     ]
   },
   {
-    "src": "../../shared/target_attachment_positions.c",
+    "src": "../../shared/target/target_attachment_positions.c",
     "containers": [
       9053,
       9054,
@@ -49336,7 +49336,7 @@
     ]
   },
   {
-    "src": "../../shared/root_matrix.c",
+    "src": "../../shared/character/root_matrix.c",
     "containers": [
       9053,
       9054,
@@ -52279,7 +52279,7 @@
     ]
   },
   {
-    "src": "../../shared/bone_matrix.c",
+    "src": "../../shared/character/bone_matrix.c",
     "containers": [
       9053,
       9054,
@@ -55235,7 +55235,7 @@
     ]
   },
   {
-    "src": "../../shared/unscaled_bone_matrix.c",
+    "src": "../../shared/character/unscaled_bone_matrix.c",
     "containers": [
       9053,
       9054,
@@ -62477,7 +62477,7 @@
     ]
   },
   {
-    "src": "../../shared/target_motion.c",
+    "src": "../../shared/target/target_motion.c",
     "containers": [
       9053,
       9054,
@@ -66550,7 +66550,7 @@
     ]
   },
   {
-    "src": "../../shared/reset_cloth.c",
+    "src": "../../shared/character/cloth_reset.c",
     "containers": [
       9053,
       9054,
@@ -69363,7 +69363,7 @@
     ]
   },
   {
-    "src": "../../shared/target_gravity.c",
+    "src": "../../shared/target/target_gravity.c",
     "containers": [
       9053,
       9054,
@@ -72319,7 +72319,7 @@
     ]
   },
   {
-    "src": "../../shared/attached_effects.c",
+    "src": "../../shared/target/attached_effects.c",
     "containers": [
       9053,
       9054,
@@ -75714,7 +75714,7 @@
     ]
   },
   {
-    "src": "../../shared/target_visibility.c",
+    "src": "../../shared/target/target_visibility.c",
     "containers": [
       9053,
       9054,
@@ -78657,7 +78657,7 @@
     ]
   },
   {
-    "src": "../../shared/party_visibility.c",
+    "src": "../../shared/target/party_visibility.c",
     "containers": [
       9053,
       9054,
@@ -82052,7 +82052,7 @@
     ]
   },
   {
-    "src": "../../shared/target_shading.c",
+    "src": "../../shared/target/target_shading.c",
     "containers": [
       9053,
       9054,
@@ -85008,7 +85008,7 @@
     ]
   },
   {
-    "src": "../../shared/target_appearance.c",
+    "src": "../../shared/target/target_appearance.c",
     "containers": [
       9053,
       9054,
@@ -88403,7 +88403,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_apply_damage.c",
+    "src": "../../shared/battle/damage/effect_apply_damage.c",
     "containers": [
       9053,
       9054,
@@ -91132,7 +91132,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_damage_motion.c",
+    "src": "../../shared/battle/damage/effect_damage_motion.c",
     "containers": [
       9053,
       9054,
@@ -94075,7 +94075,7 @@
     ]
   },
   {
-    "src": "../../shared/map_center.c",
+    "src": "../../shared/battle/environment/map_center.c",
     "containers": [
       9053,
       9054,
@@ -99915,7 +99915,7 @@
     ]
   },
   {
-    "src": "../../shared/character_resources.c",
+    "src": "../../shared/character/character_resources.c",
     "containers": [
       9053,
       9054,
@@ -105396,7 +105396,7 @@
     ]
   },
   {
-    "src": "../../shared/model_scale.c",
+    "src": "../../shared/character/model_scale.c",
     "containers": [
       9053,
       9054,
@@ -108339,7 +108339,7 @@
     ]
   },
   {
-    "src": "../../shared/set_origin_scale.c",
+    "src": "../../shared/motion/origin_scale_set.c",
     "containers": [
       9053,
       9054,
@@ -111152,7 +111152,7 @@
     ]
   },
   {
-    "src": "../../shared/motion_and_screen_state.c",
+    "src": "../../shared/motion/motion_and_screen_state.c",
     "containers": [
       9053,
       9054,
@@ -114773,7 +114773,7 @@
     ]
   },
   {
-    "src": "../../shared/map_color.c",
+    "src": "../../shared/battle/environment/map_color.c",
     "containers": [
       9053,
       9054,
@@ -117502,7 +117502,7 @@
     ]
   },
   {
-    "src": "../../shared/vibration.c",
+    "src": "../../shared/sound/vibration.c",
     "containers": [
       9053,
       9054,
@@ -120219,7 +120219,7 @@
     ]
   },
   {
-    "src": "../../shared/character_handle.c",
+    "src": "../../shared/character/character_handle.c",
     "containers": [
       9053,
       9054,
@@ -123175,7 +123175,7 @@
     ]
   },
   {
-    "src": "../../shared/target_lighting.c",
+    "src": "../../shared/target/target_lighting.c",
     "containers": [
       9053,
       9054,
@@ -126118,7 +126118,7 @@
     ]
   },
   {
-    "src": "../../shared/map_and_sound.c",
+    "src": "../../shared/battle/map_and_sound.c",
     "containers": [
       9053,
       9054,
@@ -128157,7 +128157,7 @@
     ]
   },
   {
-    "src": "../../shared/init_particle_manager.c",
+    "src": "../../shared/particle/particle_manager_init.c",
     "containers": [
       9053,
       9054,
@@ -130160,7 +130160,7 @@
     ]
   },
   {
-    "src": "../../shared/init_particle.c",
+    "src": "../../shared/particle/particle_init.c",
     "containers": [
       9053,
       9054,
@@ -131726,7 +131726,7 @@
     ]
   },
   {
-    "src": "../../shared/managed_particle_resources.c",
+    "src": "../../shared/particle/managed_particle_resources.c",
     "containers": [
       9053,
       9054,
@@ -134173,7 +134173,7 @@
     ]
   },
   {
-    "src": "../../shared/weighted_hits.c",
+    "src": "../../shared/battle/damage/weighted_hits.c",
     "containers": [
       9053,
       9054,
@@ -136438,7 +136438,7 @@
     ]
   },
   {
-    "src": "../../shared/damage_info.c",
+    "src": "../../shared/battle/damage/damage_info.c",
     "containers": [
       9053,
       9054,
@@ -149266,7 +149266,7 @@
     ]
   },
   {
-    "src": "../../shared/shape_player.c",
+    "src": "../../shared/particle/shape_player.c",
     "containers": [
       9053,
       9062,
@@ -154614,7 +154614,7 @@
     ]
   },
   {
-    "src": "../../shared/wait_particles.c",
+    "src": "../../shared/particle/particles_wait.c",
     "containers": [
       9053,
       9054,
@@ -156710,7 +156710,7 @@
     ]
   },
   {
-    "src": "../../shared/damage_all.c",
+    "src": "../../shared/battle/damage/damage_all.c",
     "containers": [
       9053,
       9054,
@@ -158245,7 +158245,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_damage_callbacks.c",
+    "src": "../../shared/battle/damage/effect_damage_callbacks.c",
     "containers": [
       9053,
       9054,
@@ -162963,7 +162963,7 @@
     ]
   },
   {
-    "src": "../../shared/init_field_targets.c",
+    "src": "../../shared/target/field_targets_init.c",
     "containers": [
       9053,
       9054,
@@ -165128,7 +165128,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_target_center.c",
+    "src": "../../shared/target/effect_target_center.c",
     "containers": [
       9053,
       9054,
@@ -167403,7 +167403,7 @@
     ]
   },
   {
-    "src": "../../shared/enemy_center.c",
+    "src": "../../shared/target/enemy_center.c",
     "containers": [
       9053,
       9054,
@@ -169442,7 +169442,7 @@
     ]
   },
   {
-    "src": "../../shared/target_position.c",
+    "src": "../../shared/target/target_position.c",
     "containers": [
       9053,
       9054,
@@ -172597,7 +172597,7 @@
     "rodata_start": "0x01B05E60"
   },
   {
-    "src": "../../shared/sound_sequence.c",
+    "src": "../../shared/sound/sound_sequence.c",
     "containers": [
       9053,
       9054,
@@ -176274,7 +176274,7 @@
     "rodata_start": "0x01B05EC0"
   },
   {
-    "src": "../../shared/effect_motion_sequence.c",
+    "src": "../../shared/motion/effect_motion_sequence.c",
     "containers": [
       9053,
       9054,
@@ -180815,7 +180815,7 @@
     "rodata_start": "0x01B05E80"
   },
   {
-    "src": "../../shared/start_particles.c",
+    "src": "../../shared/particle/particles_start.c",
     "containers": [
       9053,
       9054,
@@ -183040,7 +183040,7 @@
     ]
   },
   {
-    "src": "../../shared/managed_update_particles.c",
+    "src": "../../shared/particle/managed_particles_update.c",
     "containers": [
       9053,
       9054,

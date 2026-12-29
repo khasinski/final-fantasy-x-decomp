@@ -1,7 +1,7 @@
-#include "shared/particle_step.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern HeapCfg *particle_data;
 extern HeapMgr g_particle_heap_mgr;
 extern u8 g_reaper_anchor_mtx;

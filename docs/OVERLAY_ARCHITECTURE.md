@@ -63,8 +63,8 @@ header. The indexer decodes the stores and verifies the calls and their MIPS
 delay slots in the replacement functions. Phase 0 runs group 1. Phase 1
 runs group 0 followed by group 2. All lead to the same
 [task runner](../overlays/shared/task/effect_run_tasks.c).
-See the [complete transition in 09053](../overlays/shared/beam_runtime.c)
-and [another gate in 09062](../overlays/shared/effect_wait_ready.c).
+See the [complete transition in 09053](../overlays/shared/battle/cast_motion_wait.c)
+and [another gate in 09062](../overlays/shared/battle/effect_wait_ready.c).
 The readiness argument differs. A static call graph rooted only in the
 initial vectors misses the steady-state schedule.
 
@@ -152,7 +152,7 @@ links to `EgoBs2`. `EgoStdMat` links through `EgoMat` to `EgoCtrl`.
 `EgoBs` has no link. In every copy, `EgoBs2` links to a zero word at its
 own +0x1C. Preserve this exception. No named base is established there.
 
-* In 09047 the [group initializer](../overlays/shared/init_targets.c)
+* In 09047 the [group initializer](../overlays/shared/target/targets_init.c)
   installs `0x01B025B0`, named `EgoTgts`. Its second method at +0x1C is
   [the child walker](../overlays/shared/task/children_visit.c).
   The visit packet carries the current node, completion flag and visit mark.

@@ -1,4 +1,4 @@
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_work.h"
 
 void effect_color_flash_start(void *flash, int duration);

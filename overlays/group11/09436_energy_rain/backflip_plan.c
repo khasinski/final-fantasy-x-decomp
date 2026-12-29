@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene.h"
 
 extern float vec3_distance(void *, float *);

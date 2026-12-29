@@ -1,6 +1,6 @@
 #include "triangle_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void effect_target_get_root_mtx(s32, float (*)[4]);
 extern void *effect_target_get_handle(s32);
 extern void tri_calc_normal(float *, float *, float *, float *);

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/character_vector_math.c",
+    "src": "../../shared/character/character_vector_math.c",
     "containers": [
       9142,
       9064
@@ -432,7 +432,7 @@
     ]
   },
   {
-    "src": "../../shared/system_motion_sequence.c",
+    "src": "../../shared/motion/system_motion_sequence.c",
     "containers": [
       9142,
       9232,
@@ -1150,7 +1150,7 @@
     ]
   },
   {
-    "src": "../../shared/apply_stored_damage.c",
+    "src": "../../shared/battle/damage/stored_damage_apply.c",
     "containers": [
       9142,
       9142,
@@ -1221,7 +1221,7 @@
     ]
   },
   {
-    "src": "../../shared/caster_team_side.c",
+    "src": "../../shared/battle/caster_team_side.c",
     "containers": [
       9142,
       9232

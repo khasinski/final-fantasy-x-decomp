@@ -1,5 +1,5 @@
 #include "shared/diamond_dust_scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern DiamondDustScene *g_scene_work;
 extern void diamond_dust_shards_update_task(P8Task *);

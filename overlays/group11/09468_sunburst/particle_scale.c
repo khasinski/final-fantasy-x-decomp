@@ -1,5 +1,5 @@
 #include "particle_node.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 
 void EgoWotPart_start_scale_lerp(EgoWotPartFade *m) {

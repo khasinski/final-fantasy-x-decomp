@@ -1,7 +1,7 @@
 #include "ffx/model_work.h"
 #include "triangle_selection.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void *effect_target_get_handle(int);
 
 void kozuka_capture_target_mdc(void)

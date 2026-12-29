@@ -1,11 +1,11 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "shared/draw/blur/blur_track.h"
 #include "common.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Motion g_caster_motion_seq;
 extern EffectScript g_scene_script;

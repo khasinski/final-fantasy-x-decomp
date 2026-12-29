@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void *g_debug_line_pkts[2];
 
 void effect_gif_dma_send_scratchpad(void *p)

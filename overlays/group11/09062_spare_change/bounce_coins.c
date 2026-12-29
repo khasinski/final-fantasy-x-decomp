@@ -1,6 +1,6 @@
 #include "shared/math/effect_interpolation.h"
 #include "coin_motion.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void particle_mgr_free(void *, void *);
 

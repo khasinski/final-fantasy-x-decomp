@@ -1,10 +1,10 @@
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 /* Shared 09662/09455/09718 init routine (276 B, 09662 @ 0x01B04408). */
 
 #include "task_and_control_init.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern EgoNode g_scene_root, g_effect_root;
 
 extern void *g_packet_buf_start;

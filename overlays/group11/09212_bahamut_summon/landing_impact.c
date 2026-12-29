@@ -1,9 +1,9 @@
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_shake.h"
+#include "shared/particle/particle_shake.h"
 #include "common.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/bahamut_scene_globals.h"
 
 extern u8 *g_scene_work;

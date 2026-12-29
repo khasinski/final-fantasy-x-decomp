@@ -3,7 +3,7 @@
  * the caster, a hit particle appears at a random place near the first target, and the damage call is made. The task
  * ends when motion, glow, particles and shots are all finished. */
 #include "attack_objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 static __inline__ void light_set_target(ModelLight *light, float level)
 {

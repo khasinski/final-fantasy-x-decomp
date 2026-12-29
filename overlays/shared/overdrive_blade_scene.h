@@ -2,8 +2,8 @@
 #define FFX_09438_SCENE_H
 
 #include "shared/script/effect_script.h"
-#include "particle_emit_types.h"
-#include "effect_types.h"
+#include "shared/particle/particle_emit_types.h"
+#include "shared/battle/effect_types.h"
 
 typedef struct {
     u8 pad00[0x54];

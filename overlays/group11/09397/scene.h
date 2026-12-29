@@ -4,9 +4,9 @@
 #include "shared/color/color_track.h"
 #include "common.h"
 #include "shared/light/light_mgr.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_types.h"
-#include "shared/particle_shake.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/particle_shake.h"
 
 typedef struct {
     P8Vec pos;           /* 0x00 */

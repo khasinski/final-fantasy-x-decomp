@@ -2,8 +2,8 @@
  * then all targets take the damage. The first two functions load the model; the start function sets up the particles
  * and the tasks. The main task darkens the scene, lowers the model by 50 units, fades it out and frees it. No command
  * record names this effect. */
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern u8 *g_scene_work;

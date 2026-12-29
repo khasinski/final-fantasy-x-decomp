@@ -2,10 +2,10 @@
  * middle of the targets, or to a target with model 4198, where it bursts and deals the damage. This start function
  * sets the moment of the throw for each caster; the arc task moves the item in 20 frames. Also used by 09694, 09696,
  * 09697 and 09700 (Sleeping and Dream Powder, Silence Grenade, Smoke Bomb, Petrify Grenade). */
-#include "motion_sequence.h"
-#include "particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "thrown_item_scene.h"
 /* Shared 09285-family effect initializer (732 B, 5 containers). */
 

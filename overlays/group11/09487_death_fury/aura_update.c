@@ -1,7 +1,7 @@
-#include "shared/particle_step.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_reaper_scale;
 extern float g_aura_scale;
 extern float g_aura_offset_y;

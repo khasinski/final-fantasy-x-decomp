@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 
 extern float g_flash_scale;
 extern int g_effect_frame;

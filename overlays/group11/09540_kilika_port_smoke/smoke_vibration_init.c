@@ -1,5 +1,5 @@
 /* Battle-effect overlay 09540: 0x01B02978..0x01B02AA8 */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "shared/math/random_unit.h"
 
 extern Slot80 g_smoke_vib_parts[];

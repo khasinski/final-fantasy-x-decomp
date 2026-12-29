@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern char g_msg_s1_dive_close[];
 extern int g_effect_frame;

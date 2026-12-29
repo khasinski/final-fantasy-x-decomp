@@ -3,11 +3,11 @@
  * battle version in 09577), then shows Anima and plays her motions; the camera task changes shots, map light and
  * screen blur on its orders. */
 #include "shared/ego/character/targets_init.h"
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 #include "scene.h"
 #include "camera.h"

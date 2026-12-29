@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "haze.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void seeded_trail_draw_haze(SeededTrail *, float (*)[4], float *);
 

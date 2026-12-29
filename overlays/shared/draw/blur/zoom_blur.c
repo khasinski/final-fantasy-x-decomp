@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/draw/packet/gs_primitive.h"
 
 typedef struct BlurObj {

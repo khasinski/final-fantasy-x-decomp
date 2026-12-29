@@ -72534,7 +72534,7 @@
     ]
   },
   {
-    "src": "../../shared/control_detach_thunk.c",
+    "src": "../../shared/battle/object_detach_thunk.c",
     "containers": [
       9047,
       9443
@@ -75388,7 +75388,7 @@
     ]
   },
   {
-    "src": "../../shared/battle_targets.c",
+    "src": "../../shared/target/battle_targets.c",
     "containers": [
       9047,
       9048,
@@ -82492,7 +82492,7 @@
     ]
   },
   {
-    "src": "../../shared/particle_node.c",
+    "src": "../../shared/particle/particle_node.c",
     "cflags": [
       "-O0"
     ],
@@ -84240,7 +84240,7 @@
     ]
   },
   {
-    "src": "../../shared/update_transform.c",
+    "src": "../../shared/motion/transform_update.c",
     "cflags": [
       "-O0"
     ],
@@ -86587,7 +86587,7 @@
     ]
   },
   {
-    "src": "../../shared/visit_sound.c",
+    "src": "../../shared/sound/sound_visit.c",
     "cflags": [
       "-O0"
     ],
@@ -87630,7 +87630,7 @@
     ]
   },
   {
-    "src": "../../shared/particle_controls.c",
+    "src": "../../shared/particle/particle_controls.c",
     "cflags": [
       "-O0"
     ],
@@ -93045,7 +93045,7 @@
     ]
   },
   {
-    "src": "../../shared/init_sound.c",
+    "src": "../../shared/sound/sound_init.c",
     "cflags": [
       "-O0"
     ],
@@ -94088,7 +94088,7 @@
     ]
   },
   {
-    "src": "../../shared/init_sound.c",
+    "src": "../../shared/sound/sound_init.c",
     "cflags": [
       "-O0"
     ],
@@ -96064,7 +96064,7 @@
     ]
   },
   {
-    "src": "../../shared/character_yaw.c",
+    "src": "../../shared/character/character_yaw.c",
     "cflags": [
       "-O0"
     ],
@@ -105105,7 +105105,7 @@
     ]
   },
   {
-    "src": "../../shared/run_particle.c",
+    "src": "../../shared/particle/particle_run.c",
     "cflags": [
       "-O0"
     ],
@@ -105925,7 +105925,7 @@
     ]
   },
   {
-    "src": "../../shared/free_particle.c",
+    "src": "../../shared/particle/ego_particle_node_free.c",
     "cflags": [
       "-O0"
     ],
@@ -124579,7 +124579,7 @@
     ]
   },
   {
-    "src": "../../shared/release_particle_ref.c",
+    "src": "../../shared/particle/particle_ref_release.c",
     "cflags": [
       "-O0"
     ],
@@ -150411,7 +150411,7 @@
     ]
   },
   {
-    "src": "../../shared/init_targets.c",
+    "src": "../../shared/target/targets_init.c",
     "containers": [
       9047,
       9048,
@@ -151016,7 +151016,7 @@
     ]
   },
   {
-    "src": "../../shared/init_random_targets.c",
+    "src": "../../shared/target/random_targets_init.c",
     "containers": [
       9374,
       9376,
@@ -154732,7 +154732,7 @@
     ]
   },
   {
-    "src": "../../shared/target_free_stub.c",
+    "src": "../../shared/target/target_free_stub.c",
     "containers": [
       9047,
       9048,

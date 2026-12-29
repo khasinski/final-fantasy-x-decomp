@@ -1,5 +1,5 @@
 #include "common.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 
 #define SHARED_FN tri_calc_normal

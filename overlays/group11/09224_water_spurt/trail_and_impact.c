@@ -1,5 +1,5 @@
-#include "shared/projectile_flight.h"
-#include "shared/resident_api.h"
+#include "shared/particle/projectile/projectile_flight.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 #include "shared/math/effect_interpolation.h"
 extern u8 g_hit_sound_seq[];

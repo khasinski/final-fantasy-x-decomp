@@ -3,7 +3,7 @@
  * after the second one come a white flash, a sound and 16 particles at random points on the ground around the middle
  * of all targets, and 30 frames later the damage. The effect ends when these 16 are gone. */
 /* The earlier scene uses a shallower muzzle pitch and leaves motion 0xC4 running. */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09749
  * Load base: 0x01B00000, .text: 0x01B00618..0x01B019A8 (20 functions)

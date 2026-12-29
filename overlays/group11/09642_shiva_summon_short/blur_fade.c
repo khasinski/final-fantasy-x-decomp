@@ -1,5 +1,5 @@
 #include "scene_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern Scene9642 *g_scene_work;
 

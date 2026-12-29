@@ -1,4 +1,4 @@
-#include "looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "common.h"
 
 extern int g_doom_inflicted;

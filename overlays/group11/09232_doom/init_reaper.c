@@ -1,8 +1,8 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 struct Chr;
 extern struct Chr *g_reaper_chr;
 extern s32 g_reaper_fade_done;

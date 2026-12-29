@@ -1,7 +1,7 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "scene.h"
 #include "particle_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Motion g_caster_motion_seq;
 extern VoodooWork *g_scene_work;

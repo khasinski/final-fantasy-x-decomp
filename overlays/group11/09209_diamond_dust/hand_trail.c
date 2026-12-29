@@ -1,8 +1,8 @@
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "shared/diamond_dust_scene.h"
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern DiamondDustScene *g_scene_work;
 extern u8 g_particle_mgr[];

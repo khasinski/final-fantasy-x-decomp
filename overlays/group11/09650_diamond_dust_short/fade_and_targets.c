@@ -1,7 +1,7 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/diamond_dust_scene_work.h"
-#include "shared/effect_target_table.h"
+#include "shared/target/effect_target_table.h"
 
 extern EffectTargetTable g_targets;
 extern u8 g_particle_mgr[];

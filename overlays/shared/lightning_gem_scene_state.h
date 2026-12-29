@@ -1,7 +1,7 @@
 #ifndef OVL_09726_ROLLING_THUNDER_BURST_H
 #define OVL_09726_ROLLING_THUNDER_BURST_H
 
-#include "burst_work.h"
+#include "shared/particle/burst_work.h"
 
 extern EgoIVec g_root_rot;      /* default rotation */
 extern EgoStdMat g_root_mat;    /* world */

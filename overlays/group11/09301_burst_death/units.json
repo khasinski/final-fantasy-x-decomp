@@ -46,7 +46,7 @@
     ]
   },
   {
-    "src": "../../shared/group_target_center.c",
+    "src": "../../shared/target/group_target_center.c",
     "containers": [
       9301,
       9307,

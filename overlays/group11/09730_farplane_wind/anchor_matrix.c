@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern struct Chr *g_reaper_chr;
 extern float g_reaper_anchor_back_dist;
 extern float g_reaper_anchor_offset_y;

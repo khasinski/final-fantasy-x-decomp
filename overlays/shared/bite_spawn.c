@@ -2,8 +2,8 @@
  * Load base: 0x01B00000, .text: 0x01B01680..0x01B017A0 (1 function)
  */
 #include "common.h"
-#include "effect_api.h"
-#include "resident_api.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern P8Targets g_targets;
 

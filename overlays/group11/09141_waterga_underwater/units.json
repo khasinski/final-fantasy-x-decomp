@@ -339,7 +339,7 @@
     ]
   },
   {
-    "src": "../../shared/init_character_scale.c",
+    "src": "../../shared/character/character_scale_init.c",
     "containers": [
       9126,
       9127,
@@ -491,7 +491,7 @@
     ]
   },
   {
-    "src": "../../shared/update_character_scale.c",
+    "src": "../../shared/character/character_scale_update.c",
     "containers": [
       9126,
       9127,
@@ -865,7 +865,7 @@
     ]
   },
   {
-    "src": "../../shared/update_character_angle.c",
+    "src": "../../shared/character/character_angle_update.c",
     "containers": [
       9126,
       9127,
@@ -1093,7 +1093,7 @@
     ]
   },
   {
-    "src": "../../shared/init_character_angle.c",
+    "src": "../../shared/character/character_angle_init.c",
     "containers": [
       9126,
       9127,

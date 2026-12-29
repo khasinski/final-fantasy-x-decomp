@@ -1,6 +1,6 @@
 /* 09463 callback clear helper (56 B, 09463 @ 0x01B01038). */
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern u8 g_effect_oef2_data[];
 extern void effect_vibrate_stream_play(void *, int, int);

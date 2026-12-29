@@ -1,11 +1,11 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 #include "common.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 typedef struct {
     P8PObj objs[3];     /* 0x000..0x38F */

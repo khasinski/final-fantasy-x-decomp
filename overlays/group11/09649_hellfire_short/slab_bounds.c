@@ -1,6 +1,6 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern ParticleScene9649 *g_scene_work;
 extern void *g_ground_slab_mesh;
 extern void vec3_add_rotated_offset(float *, float *, float *);

@@ -3,7 +3,7 @@
 
 #include "ego_chr_draw.h"
 #include "shared/ego/node/short_visit.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Both visits call Ch_DrawMainSituation with jal. The unused draw result is inferred. */
 static inline int draw_situation(EgoShortVisit *visit)

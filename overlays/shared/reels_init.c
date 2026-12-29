@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/packet/packet_state.h"
 extern s32 g_effect_id;
 extern s32 g_ready_sent;

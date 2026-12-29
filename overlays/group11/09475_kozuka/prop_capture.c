@@ -1,7 +1,7 @@
 #include "ffx/model_work.h"
 #include "triangle_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void *effect_target_get_handle(s32);
 struct Chr;
 extern int effect_target_set_calc_norm(s32, s32);

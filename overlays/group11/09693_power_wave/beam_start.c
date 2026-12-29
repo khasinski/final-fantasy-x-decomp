@@ -1,6 +1,6 @@
 #include "side_effect.h"
 #include "shared/ego/paired_beams.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 extern s32 g_beam_origin_particle_ids[];

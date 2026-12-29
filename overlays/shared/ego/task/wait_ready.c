@@ -1,4 +1,4 @@
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/packet_globals.h"
 
 extern int op_oef2_tex_clut_cue_check(int);

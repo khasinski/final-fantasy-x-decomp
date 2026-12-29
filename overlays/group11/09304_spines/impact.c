@@ -1,9 +1,9 @@
-#include "shared/particle_projectile.h"
+#include "shared/particle/particle_projectile.h"
 /* 09304 hit-impact spawner (280 B, 09304 @ 0x01B00E78). */
 
 #include "common.h"
-#include "shared/resident_api.h"
-#include "shared/oef2_resources.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/oef2_resources.h"
 #include "shared/math/effect_interpolation.h"
 
 extern P8PObj g_hit_particles[];

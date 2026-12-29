@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/energy_ray_scene.h"
+#include "shared/battle/resident_api.h"
+#include "shared/particle/beam/energy_ray_scene.h"
 
 extern int g_update_paused;
 extern int g_target_model_kind;

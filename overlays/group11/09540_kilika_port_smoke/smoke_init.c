@@ -1,5 +1,5 @@
 /* Battle-effect overlay 09540: 0x01B02618..0x01B026E0 */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern int g_effect_frame;
 extern char g_msg_s1_smk_all_init[];

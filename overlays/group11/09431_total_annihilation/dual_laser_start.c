@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void total_annihilation_dual_laser_start(DualLaser *w, EgoChr *caster, EgoFloat4 *position, EgoShake *shake,
                                          EgoTgts *targets)

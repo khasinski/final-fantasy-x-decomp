@@ -1,4 +1,4 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
 extern u8 g_caster_motion_seq[];
 extern s32 g_caster_motion_seq_done;

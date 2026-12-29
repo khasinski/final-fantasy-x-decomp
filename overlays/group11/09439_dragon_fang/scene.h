@@ -1,9 +1,9 @@
 #ifndef FFX_09439_SCENE_H
 #define FFX_09439_SCENE_H
 
-#include "shared/effect_types.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_emit_types.h"
+#include "shared/battle/effect_types.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_emit_types.h"
 #include "shared/target_track.h"
 
 typedef struct {

@@ -1,5 +1,5 @@
 #include "beam_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_update_paused;
 extern int g_target_model_kind;

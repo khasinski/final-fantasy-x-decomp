@@ -1,5 +1,5 @@
 #include "common.h"
-#include "particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/oef2.h"
 
 extern u8 arena_base[], effect_set_data[];

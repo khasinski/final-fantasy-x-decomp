@@ -2,7 +2,7 @@
 #include "shared/script/effect_script.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "task_api.h"
 extern void *g_caster_hsv_palette;
 

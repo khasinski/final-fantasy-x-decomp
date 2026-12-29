@@ -2,8 +2,8 @@
 #include "vu0.h"
 
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 void effect_camera_track_step_orbit(EffectTrack *tr, float *dst)
 {

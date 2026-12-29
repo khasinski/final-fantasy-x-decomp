@@ -3,7 +3,7 @@
  * combo_update.c is the state machine of the dashes, dash_path.c finds the way past the target. In three
  * battle scenes and against one model fixed way points replace it. 09435 is the version above water. */
 #include "scene.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];

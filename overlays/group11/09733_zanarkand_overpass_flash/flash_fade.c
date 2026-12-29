@@ -1,6 +1,6 @@
 /* 09733 spawn, fade, and wrappers (292 B, 4 funcs). */
 
-#include "shared/particle_spawn.h"
+#include "shared/particle/particle_spawn.h"
 #include "vu0.h"
 
 extern ParticleSpawnScene3 *g_scene_work;

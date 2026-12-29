@@ -493,7 +493,7 @@
     ]
   },
   {
-    "src": "../../shared/init_trail.c",
+    "src": "../../shared/particle/trail/animated_trail_init.c",
     "containers": [
       9053,
       9062,
@@ -1401,7 +1401,7 @@
     ]
   },
   {
-    "src": "../../shared/alloc_particle.c",
+    "src": "../../shared/particle/animated/animated_particle_alloc.c",
     "containers": [
       9097,
       9109,

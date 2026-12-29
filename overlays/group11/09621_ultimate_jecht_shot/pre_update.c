@@ -1,5 +1,5 @@
 #include "shot_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_start_state;                  /* state of the loading, 4: ready */
 extern int g_effect_id;                  /* the command */

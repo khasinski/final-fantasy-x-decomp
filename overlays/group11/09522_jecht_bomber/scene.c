@@ -3,7 +3,7 @@
  * hit.c moves that target: it trembles, rises by about half its height, trembles there and falls back; the
  * damage is applied when the fall begins. */
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 static __inline__ void light_set_target(ModelLight *light, float level)
 {

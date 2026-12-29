@@ -3,7 +3,7 @@
  * ego_death_scene_task runs this as a state machine once per frame with the Ego objects (EgoChr, EgoStdMat,
  * EgoNdPart, EgoSe). */
 #include "shared/ego/character/tgts.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 
 struct Oef2Hdr;

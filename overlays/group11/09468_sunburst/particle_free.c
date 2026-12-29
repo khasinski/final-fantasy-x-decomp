@@ -1,4 +1,4 @@
-#include "shared/particle_step.h"
+#include "shared/particle/particle_step.h"
 #include "particle_node.h"
 
 extern HeapMgr *g_PppCurrentHeapMgr;

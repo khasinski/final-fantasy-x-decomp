@@ -2,7 +2,7 @@
  * at a fixed place of the map: it is stopped after 15, 40 and 16 frames and started again, and the fourth one plays
  * to its end. The start and stop callbacks are in explosion.c. No characters are moved and no damage is applied. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

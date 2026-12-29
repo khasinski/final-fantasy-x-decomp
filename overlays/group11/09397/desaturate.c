@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "ffx/particle_light.h"
 
 extern DissolveDeathWork *g_scene_work;

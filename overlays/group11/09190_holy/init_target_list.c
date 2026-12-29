@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "shared/ego/node/attach.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoClass g_ego_tgts_class; /* EgoTgts */
 extern u8 *MsGetTargetLinkList(int, int *);

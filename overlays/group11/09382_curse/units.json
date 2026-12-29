@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/effect_pool_init.c",
+    "src": "../../shared/battle/effect_pool_init.c",
     "containers": [
       9313,
       9328,

@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 extern void effect_target_get_bone_pos(int, int, void *, void *);
 

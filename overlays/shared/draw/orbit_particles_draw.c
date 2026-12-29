@@ -7,7 +7,7 @@
 #include "packet_draw.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_globals.h"
 
 typedef union { u_long128 q; float v[4]; } OrbitPoint;
 

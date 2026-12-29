@@ -2,7 +2,7 @@
  * .text: 0x01B031B8..0x01B03274 (1 function, 188B).
  */
 #include "shared/ego/effect_scheduler.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_start_state;
 extern int g_effect_id;

@@ -1,7 +1,7 @@
 #include "triangle_scene.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_effect_oef2_data[];
 extern void effect_target_get_root_mtx(s32, float (*)[4]);
 extern void effect_vibrate_stream_play(void *, s32, s32);

@@ -1,5 +1,5 @@
 #include "shared/task/task_transition.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 typedef struct {
     u8 pad00[0x46C];

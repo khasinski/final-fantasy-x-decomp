@@ -1,6 +1,6 @@
 #include "shared/ego/task_and_control_init.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void *g_effect_oef2;
 extern u8 g_ego_visit_mark;
 

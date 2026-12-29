@@ -1,6 +1,6 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 int effect_simple_ovl_ready_poll(void)
 {
     if (op_et_cue_busy_check(g_effect_id) != 0) {

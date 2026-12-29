@@ -322,7 +322,7 @@
     ]
   },
   {
-    "src": "../../shared/caster_id.c",
+    "src": "../../shared/battle/caster_id.c",
     "containers": [
       9062,
       9063,
@@ -501,7 +501,7 @@
     ]
   },
   {
-    "src": "../../shared/caster_bone_position.c",
+    "src": "../../shared/character/caster_bone_position.c",
     "containers": [
       9099,
       9111,

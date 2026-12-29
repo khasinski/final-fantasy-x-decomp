@@ -1,7 +1,7 @@
 /* Group 11 effect 09629: starts the glow over Auron. */
 #include "ffx/oef2.h"
 #include "shared/ego/character/model_fade.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoTaskTag g_task_tag;

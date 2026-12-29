@@ -1,6 +1,6 @@
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 extern float g_bubble_alpha_curve[];
 extern ShapeDrawWork g_shape_draw_work;

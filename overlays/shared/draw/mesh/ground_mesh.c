@@ -1,6 +1,6 @@
 #include "shared/ego/task_and_control_init.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 #include "shared/draw/model/model_emitter_init.h"
 extern void *g_effect_oef2;

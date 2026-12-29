@@ -1,7 +1,7 @@
 #include "vu0.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_target_table.h"
+#include "shared/battle/resident_api.h"
+#include "shared/target/effect_target_table.h"
 #include "shared/slice_api.h"
 
 extern PairedScene *g_scene;

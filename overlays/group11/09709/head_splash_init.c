@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09709: 0x01B01410..0x01B014E4 */
 #include "scene_state.h"
 

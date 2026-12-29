@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 
 void mtx_look_dir(float (*dst)[4], float *dir)

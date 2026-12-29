@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 
 extern void seed_burst_seed_start(SeedBurstSeed *, void *, void *, s32);

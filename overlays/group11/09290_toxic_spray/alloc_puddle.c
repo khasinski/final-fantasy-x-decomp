@@ -1,4 +1,4 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern P8PObj g_puddle_particles[];
 extern s8 g_puddle_slot_used[12];

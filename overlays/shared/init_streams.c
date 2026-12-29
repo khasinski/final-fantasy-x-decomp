@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "bahamut_scene_globals.h"
 extern int g_effect_id;
 extern int g_ready_sent;

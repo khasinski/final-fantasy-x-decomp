@@ -1,6 +1,6 @@
 /* Draw callbacks of the ice (09724 and 09484), like those of 09136. */
 #include "common.h"
-#include "oef_texture.h"
+#include "shared/battle/oef_texture.h"
 #include "ffx/types.h"
 #include "triangle_state.h"
 

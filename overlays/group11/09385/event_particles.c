@@ -2,15 +2,15 @@
  * event script switches between four stages with the Atel effect flags 1 to 4: a particle at a fixed place, particles
  * at the body of character 7, one between character 7 and two bones of the monster, and one on the monster. The
  * effect ends itself 50 frames into the last stage. */
-#include "shared/particle_runtime.h"
-#include "shared/particle_slot_pose.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/particle_slot_pose.h"
 #include "ffx/particle_step.h"
 #include "ffx/types.h"
 #include "ffx/script_slot.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09385
  * Load base: 0x01B00000, .text: 0x01B00698..0x01B01220 (11 functions)
  */
-#include "shared/oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 

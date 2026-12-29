@@ -3,9 +3,9 @@
 #include "common.h"
 #include "shared/debug/debug_pad.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "debug_input.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_globals.h"
 extern u16 g_debug_pad_prev_up;
 extern char g_msg_world_move[];
 extern char g_msg_view_move[];

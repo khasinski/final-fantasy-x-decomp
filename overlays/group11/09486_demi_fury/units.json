@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/motion_wait.c",
+    "src": "../../shared/motion/motion_wait.c",
     "containers": [
       9486,
       9488,
@@ -83,7 +83,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_init.c",
+    "src": "../../shared/battle/overlay_init.c",
     "containers": [
       9062,
       9063,

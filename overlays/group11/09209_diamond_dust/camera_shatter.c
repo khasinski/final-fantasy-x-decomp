@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 
 extern Vec3 g_shatter_camera_pos_end;

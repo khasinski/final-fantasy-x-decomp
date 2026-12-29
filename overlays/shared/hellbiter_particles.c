@@ -1,10 +1,10 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B00EB8..0x01B0113C, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B00EB8..0x01B0113C (4 functions)
  */
-#include "motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "hellbiter_scene.h"
-#include "effect_api.h"
-#include "resident_api.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Same layout as P8Targets; typed chrs[] avoids pointer-to-sptr cast on handles[0x20..0x22]. */
 typedef struct Cfg09393_09393_0eb8 {

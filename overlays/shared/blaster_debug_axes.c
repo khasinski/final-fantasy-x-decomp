@@ -2,7 +2,7 @@
 #include "common.h"
 #include "attack_state.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/clip_vert.h"
 typedef unsigned long u64;
 

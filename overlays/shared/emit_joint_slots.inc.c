@@ -1,5 +1,5 @@
-#include "model_particle_scene.h"
-#include "animated_particle_slot.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 #include "shared/math/effect_interpolation.h"

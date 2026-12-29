@@ -1,6 +1,6 @@
 #define V6_SHARED_POOL
 #include "ffx/particle_step.h"
-#include "shared/particle_bindings.h"
+#include "shared/particle/particle_bindings.h"
 #include "runtime.h"
 
 #ifdef FFX_EFFECT_QUIET_RUNTIME

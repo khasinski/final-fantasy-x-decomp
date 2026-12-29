@@ -1,7 +1,7 @@
 #ifndef OVL_09521_EXTERNS_H
 #define OVL_09521_EXTERNS_H
 
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
 /* Shared extern declarations for overlay container 09521. */
 extern int g_motion_ready;

@@ -1,6 +1,6 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef float sceVu0FMATRIX[4][4];
 typedef float sceVu0FVECTOR[4];
 

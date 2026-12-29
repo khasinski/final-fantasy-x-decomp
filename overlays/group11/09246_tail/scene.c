@@ -4,7 +4,7 @@
  * stand. When all are hit and the motion is over, the task ends itself. */
 #include "ffx/oef2.h"
 #include "shared/ego/character/tgts.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 
 typedef float Vector[4];

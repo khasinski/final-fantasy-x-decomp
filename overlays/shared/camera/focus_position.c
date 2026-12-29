@@ -1,4 +1,4 @@
-#include "shared/effect_targets.h"
+#include "shared/target/effect_targets.h"
 
 /* F3 TU rank 13, first function. The next function (func_01B02028, average of the battle-list
  * positions) uses VU0 macro instructions (lqc2/vadd/vdiv) and stays out; the rest of the TU is

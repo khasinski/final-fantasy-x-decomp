@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "doom_scene_state.h"
 extern void *g_reaper_chr;
 extern u8 g_reaper_motion_cmds[];

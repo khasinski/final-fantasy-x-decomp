@@ -1,8 +1,8 @@
 /* Effect 09241: makes a character of the event map reappear. This start function hides the caster, plays one particle
  * part at its feet and shows the caster again on frame 150 of the particles. The characters come from the actors
  * bound by the event script, not from battle. It deals no damage, and no command record names this effect. */
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern P8Targets g_targets;

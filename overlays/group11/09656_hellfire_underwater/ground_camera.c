@@ -1,6 +1,6 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern ParticleScene9607 *g_scene_work;
 extern float g_slab_throw_camera_target_end[3];
 extern float g_hit_camera_target[3];

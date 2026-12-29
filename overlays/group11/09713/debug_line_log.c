@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 /* The literal "%s %f %f %f %f" of this file. As a literal in the last branch too, it is loaded differently. */
 extern char g_msg_named_vec4[];
 extern u8 g_debug_line_screen_mtx[];

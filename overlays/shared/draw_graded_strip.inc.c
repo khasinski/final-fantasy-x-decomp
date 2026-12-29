@@ -1,7 +1,7 @@
 /* Build a ten-vertex strip across the trail using three colour bands. */
 #include "shared/ego/effect_scheduler.h"
 #include "vu0.h"
-#include "trail_effect.h"
+#include "shared/particle/trail/trail_effect.h"
 #include "shared/draw/vu0_overlay.h"
 #include "ffx/omd_type.h"
 

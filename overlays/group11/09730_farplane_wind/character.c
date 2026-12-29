@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void _pppAllFreePObject(void *);
 extern struct Chr *g_reaper_chr;
 extern u8 g_reaper_motion_cmds;

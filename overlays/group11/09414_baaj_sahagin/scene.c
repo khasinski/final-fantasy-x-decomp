@@ -5,7 +5,7 @@
 #include "common.h"
 #include "shared/task/timed/timed_effect.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 extern int g_effect_id;
 extern void *g_ppp_packet_buf;

@@ -2,9 +2,9 @@
  * frames the burst task starts: one particle at the caster, then six bursts at different places around it. After 180
  * more frames a last particle starts, a white flash fills the screen and the caster is made invisible. The two tasks
  * are in the other two files. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern unsigned char g_ovl_buf[];
 extern unsigned char g_particle_prop_ops[];

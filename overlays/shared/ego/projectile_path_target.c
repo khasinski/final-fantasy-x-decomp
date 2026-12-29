@@ -1,4 +1,4 @@
-#include "shared/effect_resource_nodes.h"
+#include "shared/battle/effect_resource_nodes.h"
 #include "shared/ego/node/attach.h"
 
 /* Arguments of EgoThTgt_init, see ego_th_tgt_init. */

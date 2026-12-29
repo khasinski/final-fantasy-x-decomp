@@ -686,7 +686,7 @@
     ]
   },
   {
-    "src": "../../shared/character_point.c",
+    "src": "../../shared/character/character_point.c",
     "containers": [
       9048,
       9049,
@@ -1291,7 +1291,7 @@
     ]
   },
   {
-    "src": "../../shared/character_option_position.c",
+    "src": "../../shared/character/character_option_position.c",
     "containers": [
       9048,
       9049,

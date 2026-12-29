@@ -1,8 +1,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09089
  * .text: 0x01B00E00..0x01B00ED8 (1 function).
  */
-#include "shared/particle_runtime.h"
-#include "shared/particle_slot_pose.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/particle_slot_pose.h"
 
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;

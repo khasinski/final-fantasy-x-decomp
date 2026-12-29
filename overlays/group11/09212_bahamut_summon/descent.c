@@ -1,8 +1,8 @@
 #include "vu0.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "shared/script/effect_script.h"
-#include "shared/model_trail.h"
-#include "shared/effect_api.h"
+#include "shared/particle/trail/model_trail.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern u8 *g_scene_work;

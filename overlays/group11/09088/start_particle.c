@@ -2,8 +2,8 @@
  * target's attach point 6, and ends when the particles are finished. effect_simple_ovl_ready_poll calls this start
  * function once the textures are loaded and the battle code lets the effect begin. No command record names this
  * effect. */
-#include "shared/particle_config.h"
-#include "shared/target_list_scene.h"
+#include "shared/particle/particle_config.h"
+#include "shared/target/target_list_scene.h"
 
 
 extern u8 g_work_mem[];

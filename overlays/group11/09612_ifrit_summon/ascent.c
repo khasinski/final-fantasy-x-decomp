@@ -1,8 +1,8 @@
 #include "shared/particle_part_scene.h"
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_particle_mgr_cfg1;
 extern u8 g_particle_mgr_cfg2;
 extern PartScene9612 *g_scene_work;

@@ -1,7 +1,7 @@
 #ifndef OVL_09492_SCENE_H
 #define OVL_09492_SCENE_H
 
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "vu0.h"
 #include "effect_runtime.h"

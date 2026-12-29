@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct Node102D8 Node102D8;
 struct Node102D8 {

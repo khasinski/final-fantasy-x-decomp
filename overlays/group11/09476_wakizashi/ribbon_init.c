@@ -1,4 +1,4 @@
-#include "shared/ribbon.h"
+#include "shared/particle/trail/ribbon.h"
 
 void wakizashi_ribbon_init(Ribbon *obj)
 {

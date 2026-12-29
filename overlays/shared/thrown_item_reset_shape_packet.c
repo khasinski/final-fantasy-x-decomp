@@ -1,4 +1,4 @@
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 /* 09286 buffer swap helper (44 B). */
 
 extern void *g_shape_packet_buf;

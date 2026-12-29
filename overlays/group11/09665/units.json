@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/waterfall_strike.c",
+    "src": "../../shared/battle/damage/waterfall_damage_half_second.c",
     "containers": [
       9458,
       9544,

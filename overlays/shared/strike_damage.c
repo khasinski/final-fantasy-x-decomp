@@ -3,7 +3,7 @@
  */
 #include "shared/ego/task_and_control_init.h"
 #include "elemental_spell.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_caster_id;
 

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/update_arc_line.c",
+    "src": "../../shared/particle/path/arc_line_update.c",
     "containers": [
       9199,
       9208,
@@ -274,7 +274,7 @@
     ]
   },
   {
-    "src": "../../shared/sample_arc_position.c",
+    "src": "../../shared/particle/path/arc_position_sample.c",
     "containers": [
       9199,
       9208,

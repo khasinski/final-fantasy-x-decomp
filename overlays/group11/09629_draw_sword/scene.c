@@ -4,7 +4,7 @@
  * shown again and the task ends. The scene deals no damage. */
 #include "blade_work.h"
 #include "light_pulse.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct SceneWork {
     EgoTask task;

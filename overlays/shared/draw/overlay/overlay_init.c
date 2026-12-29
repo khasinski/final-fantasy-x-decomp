@@ -1,5 +1,5 @@
 #include "shared/ego/character/power_character_overlay.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/node/attach.h"
 
 /* Arguments of EgoChrOvr_init, see ego_chr_ovr_init. */

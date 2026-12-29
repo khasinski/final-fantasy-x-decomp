@@ -4,7 +4,7 @@
  * With the last hit the caster plays its end motion. */
 #include "burst.h"
 #include "shared/ego/character/tgts.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Spreads the hits over the targets, each with the probability of its share of the hits that are left. */
 typedef struct FireFuryScene {

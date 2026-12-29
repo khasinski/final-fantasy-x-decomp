@@ -3,7 +3,7 @@
  * of the targets. An explosion throws back the targets that can move, small ones tumbling; they take their damage
  * when that ends, the others after 4 frames (knockback.c). 09436 is the version above water. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];

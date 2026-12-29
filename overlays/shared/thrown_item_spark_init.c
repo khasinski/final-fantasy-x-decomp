@@ -2,11 +2,11 @@
  * under water. The caster throws the item in an arc to the middle of the targets, where it bursts and deals the
  * damage; the arc task also leaves a trail of four small sprites per frame. Also used by 09695, 09698, 09699 and
  * 09701, the underwater twins of 09694, 09696, 09697 and 09700. */
-#include "motion_sequence.h"
-#include "particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
 
 #include "vu0.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "thrown_item_spark.h"
 
 extern u8 g_ovl_buf[];

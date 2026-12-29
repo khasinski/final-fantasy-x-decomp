@@ -1,5 +1,5 @@
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "shared/task/timed/motion_heap_globals.h"
 extern void *g_ppp_packet_buf;
 extern int g_effect_id;

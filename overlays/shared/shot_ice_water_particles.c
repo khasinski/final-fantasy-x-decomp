@@ -1,7 +1,7 @@
-#include "shot_scene.h"
-#include "animated_particle_slot.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern s32 g_SgFrameCount;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);

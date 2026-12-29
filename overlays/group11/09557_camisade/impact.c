@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void camisade_impact_hit_task(EgoTaskCall *call)
 {

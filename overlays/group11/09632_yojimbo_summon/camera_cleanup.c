@@ -1,7 +1,7 @@
 #include "shared/camera/effect_camera.h"
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "packet_state.h"
 #include "scene_work.h"
 #include "vu0.h"

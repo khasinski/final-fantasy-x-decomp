@@ -1,7 +1,7 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/packet/packet_state.h"
 #include "shared/draw/vu0_overlay.h"
 

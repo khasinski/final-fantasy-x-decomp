@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/particle_finish.c",
+    "src": "../../shared/particle/particle_finish.c",
     "containers": [
       9320,
       9224

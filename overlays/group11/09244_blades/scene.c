@@ -1,4 +1,4 @@
-#include "shared/character_path.h"
+#include "shared/character/character_path.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09244 (0x01B00AF8..0x01B00C20)
  * Load base: 0x01B00000, .text: 0x01B00AF8..0x01B00C20 (1 function)
  */
@@ -6,8 +6,8 @@
 
 #include "shared/math/vector_types.h"
 #include "scene_globals.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 extern P8Motion g_caster_motion_seq;
 extern P8CharacterPath g_caster_paths[2];
 extern u8 g_particle_mgr[];

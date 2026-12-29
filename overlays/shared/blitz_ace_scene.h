@@ -2,9 +2,9 @@
 #define FFX_09437_SCENE_H
 
 #include "shared/color/color_track.h"
-#include "sound_and_fade.h"
-#include "effect_types.h"
-#include "overdrive_effect_runtime.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/overdrive/overdrive_gs_globals.h"
 
 struct Chr;
 

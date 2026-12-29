@@ -1,5 +1,5 @@
 #include "effect_script_flow.inc.c"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 
 void *effect_script_op_call_native(EffectScript *vm, EffectScriptNative *cmd)

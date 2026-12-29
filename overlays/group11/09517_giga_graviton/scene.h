@@ -3,8 +3,8 @@
 
 #include "shared/color/color_track.h"
 #include "shared/light/light_mgr.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_types.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
 #include "ffx/mdc_model.h"
 
 /* A color of the shell that swells to a random peak and back */

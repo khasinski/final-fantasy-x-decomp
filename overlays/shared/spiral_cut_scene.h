@@ -2,8 +2,8 @@
 #define FFX_09491_SCENE_H
 
 #include "shared/color/color_track.h"
-#include "hit_sound.h"
-#include "effect_types.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/battle/effect_types.h"
 
 /* Work area of the Spiral Cut scene under water. The field names are guessed from their use. */
 typedef struct {

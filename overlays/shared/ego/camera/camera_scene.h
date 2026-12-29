@@ -1,10 +1,10 @@
 #ifndef FFX_THORS_HAMMER_SCENE_H
 #define FFX_THORS_HAMMER_SCENE_H
 
-#include "shared/target_group.h"
+#include "shared/target/target_group.h"
 #include "shared/task/scene_translation.h"
-#include "shared/particle_tracker.h"
-#include "shared/effect_resource_nodes.h"
+#include "shared/particle/particle_tracker.h"
+#include "shared/battle/effect_resource_nodes.h"
 
 /* In 09199 the hit, caster, arc and camera tasks occupy consecutive slots
  * before the scene task. The scene signals each of them through state. */

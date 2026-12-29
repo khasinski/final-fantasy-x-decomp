@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_reaper_target_distance;
 extern float g_reaper_anchor_offset_y;
 extern float g_target_thickness_bias;

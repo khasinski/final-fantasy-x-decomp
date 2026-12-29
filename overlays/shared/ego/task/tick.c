@@ -1,6 +1,6 @@
 #include "shared/ego/objects.h"
 #include "shared/ego/node/visit.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_ovl_state;
 extern u8 *g_ovl_arg0;

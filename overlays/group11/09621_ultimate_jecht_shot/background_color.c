@@ -1,5 +1,5 @@
 #include "ego_bg_val_l.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Arguments of EgoBgValL_start_color_fade, see ego_bg_val_l_start_color_fade. */
 typedef struct {

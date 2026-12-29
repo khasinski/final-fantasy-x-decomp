@@ -1,9 +1,9 @@
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 /* Shared P6 -O2 init helper (hash cf2484, 276B). */
 #include "effect_scheduler.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;

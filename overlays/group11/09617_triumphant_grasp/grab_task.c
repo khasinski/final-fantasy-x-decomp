@@ -1,5 +1,5 @@
 #include "grasp_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 extern u8 g_ego_visit_mark;                   /* visit mark of this frame */

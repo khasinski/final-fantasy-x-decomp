@@ -14,4 +14,4 @@
 #define LAST_HIT_MOTION MsEffectPlayEndMotion(g_effect_id)
 #endif
 #define WAIT_FOR_MOTION
-#include "shared/multi_hit_director.inc.c"
+#include "shared/battle/damage/multi_hit_director.inc.c"

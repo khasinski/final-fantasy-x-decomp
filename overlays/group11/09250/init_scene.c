@@ -2,12 +2,12 @@
  * s1_shield, s1_hit, s1_smoke and s2_particle. This init loads the particles and sets up a timeline of five entries:
  * the shield, small blue and white sprites from random bones of the actor, the hit, and two clouds of smoke. Script
  * effect flag 0 runs the timeline, flag 1 ends the effect. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 extern T6_PrOps g_particle_prop_ops;
 extern u8 g_effect_timeline;
 extern void *g_particle_heap_buf;

@@ -1,6 +1,6 @@
 #include "attack_objects.h"
-#include "shared/particle_config.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 extern void razzia_lance_trail_task(EgoTaskCall *);

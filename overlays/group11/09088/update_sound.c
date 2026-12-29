@@ -1,4 +1,4 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 s32 effect_sound_seq_update_2d(SoundSequence *seq)
 {

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "scene_globals.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern void *g_reaper_chr;
 extern u8 g_target_root_pos[];

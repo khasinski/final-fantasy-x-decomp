@@ -1,4 +1,4 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 extern float Ch_GetScaleX(struct Chr *);
 extern float Ch_GetScaleY(struct Chr *);

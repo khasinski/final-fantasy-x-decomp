@@ -2,8 +2,8 @@
  * with effect flags 0 to 7, 10 and 11; only one scene runs at a time, and flag 15 ends the effect. Flags 1 to 3 send
  * particle parts along spline paths, flags 6 and 7 also throw small shapes off the body of Tidus, and the others play
  * particle parts at fixed places. */
-#include "shared/particle_runtime.h"
-#include "shared/looping_particle.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/looping_particle.h"
 #include "debris.h"
 #include "vu0.h"
 #include "debug_input.h"

@@ -1,6 +1,6 @@
 #include "shared/draw/mdc_draw.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/yojimbo_scene.h"
 extern MdcHdr *g_yuna_mdc;
 

@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/death_effect_runtime.h"
 extern u8 g_reaper_anchor_mtx;
 extern struct Chr *g_caster_chr;

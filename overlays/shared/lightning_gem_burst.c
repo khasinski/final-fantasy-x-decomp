@@ -1,5 +1,5 @@
 #include "lightning_gem_scene_state.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_caster_id;
 

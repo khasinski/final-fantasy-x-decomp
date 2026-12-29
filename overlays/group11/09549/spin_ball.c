@@ -1,7 +1,7 @@
 /* 09549: start of a blitzball match. The bubbles and the ball that spins in the middle. */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "shared/math/random_unit.h"
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
 extern Slot80 g_spinball_part;
 extern int g_effect_frame;

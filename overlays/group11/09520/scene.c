@@ -2,13 +2,13 @@
  * start at its position after 0, 30, 150 and 300 frames, the map gets darker, and during the first 120 frames
  * hsv_fade.c shifts hue, saturation and brightness of its textures. The caster plays two motions. No damage is
  * applied. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern const P8MotCmd g_caster_motion_cmds[];

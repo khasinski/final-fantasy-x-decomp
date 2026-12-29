@@ -2,9 +2,9 @@
 
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "spray_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "scene.h"
 
 typedef struct {

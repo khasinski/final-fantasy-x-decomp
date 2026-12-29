@@ -1,7 +1,7 @@
 #include "common.h"
 #include "shared/math/vector_ops.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 #include "shared/spiral_cut_scene.h"
 

@@ -1,7 +1,7 @@
 #ifndef OVL_09536_SHADE_PULSE_H
 #define OVL_09536_SHADE_PULSE_H
 
-#include "shared/sound_and_fade.h"
+#include "shared/sound/sound_and_fade.h"
 
 /* Darkens or colors a target and takes the shade back later. */
 typedef struct {

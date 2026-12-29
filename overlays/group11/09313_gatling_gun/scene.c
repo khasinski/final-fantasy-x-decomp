@@ -3,20 +3,20 @@
  * sideways, bounces on the ground and fades. Eight hits follow at random intervals of 8 to 14 frames, each on the
  * next entry of a weighted random target list; each hit applies damage to that one target. */
 #include "shared/math/effect_interpolation.h"
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09313 (0x01B007A8..0x01B01750)
  * .text: 10 functions (4,000 bytes)
  */
-#include "shared/effect_types.h"
-#include "shared/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
+#include "shared/sound/sound_and_fade.h"
 #include "shared/draw/mdc_draw.h"
 #include "ffx/model_draw.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 typedef struct Particle9313 {
     float rot[4];     /* 0x00 */
     float rvel[4];    /* 0x10 */

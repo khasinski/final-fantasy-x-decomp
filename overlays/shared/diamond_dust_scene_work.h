@@ -4,8 +4,8 @@
 #include "shared/draw/blur/blur_track.h"
 #include "shared/color/color_track.h"
 #include "ice_shard.h"
-#include "sound_and_fade.h"
-#include "effect_types.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
 
 /* Work area of the short Diamond Dust scene. The long scene (09209) has the same layout up to yaw.
  * The field names are guessed from their use. */

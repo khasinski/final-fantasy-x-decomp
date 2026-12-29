@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/model_draw.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 ScriptSub *opus_no_get(OpusPool *, ScriptSub *, s16);

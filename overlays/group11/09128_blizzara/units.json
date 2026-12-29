@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/effect_init_stream.c",
+    "src": "../../shared/battle/stream_init.c",
     "containers": [
       9128,
       9129,

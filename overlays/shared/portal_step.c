@@ -1,5 +1,5 @@
 /* Overlay 9250: particle and scene helpers. */
-#include "looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "shared/task/timed/timed_effect.h"
 
 

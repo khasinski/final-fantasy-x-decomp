@@ -2,7 +2,7 @@
  * scripts every frame, one for the characters and effects, one for camera and sound. The caster appears with a prop
  * model (0x3013) in a burst of particles and disappears after 50 frames; then the prop gives off sparks. At the end
  * the first target appears with the prop, plays a motion, and the picture brightens. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "scene_work.h"
 #include "vu0.h"

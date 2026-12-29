@@ -2,7 +2,7 @@
  * overlay with the ring of timed effects (gcc 2.9). */
 #include "common.h"
 #include "shared/math/vector_normalization.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 float vec3_normalize_len(float *v)
 {

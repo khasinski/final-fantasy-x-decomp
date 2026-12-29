@@ -1,4 +1,4 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 extern u8 g_saved_color_scale[], g_saved_color_offset[];
 void Ch_SetMotionSpeed(struct Chr *, int);

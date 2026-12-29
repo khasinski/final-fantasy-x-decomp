@@ -1,10 +1,10 @@
-#include "shared/shape_particle.h"
-#include "shared/particle_config.h"
+#include "shared/particle/shape_particle.h"
+#include "shared/particle/particle_config.h"
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 extern P8PppMgr g_particle_mgr;
 
 

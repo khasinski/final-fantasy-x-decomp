@@ -1,8 +1,8 @@
 #include "vu0.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/model_trail.h"
+#include "shared/particle/trail/model_trail.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/bahamut_scene_globals.h"
 #include "shared/math/effect_interpolation.h"
 

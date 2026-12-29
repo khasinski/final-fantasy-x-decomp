@@ -2,13 +2,13 @@
 #define FFX_EGO_OBJECTS_H
 
 #include "task_and_control_init.h"
-#include "shared/target_group.h"
+#include "shared/target/target_group.h"
 #include "shared/task/scene_translation.h"
 #include "shared/light/model_light_fade.h"
-#include "shared/particle_tracker.h"
+#include "shared/particle/particle_tracker.h"
 #include "shared/draw/blur/blur_node.h"
 #include "shared/color/color_transition.h"
-#include "shared/effect_resource_nodes.h"
+#include "shared/battle/effect_resource_nodes.h"
 
 /* Calls for the less common objects of the Ego runtime, see task_and_control_init.h. */
 

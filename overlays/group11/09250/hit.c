@@ -1,6 +1,6 @@
 /* Overlay 9250: particle and scene helpers. */
-#include "shared/looping_particle.h"
-#include "shared/effect_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/effect_api.h"
 
 extern int g_effect_frame;
 extern char g_msg_s1_hit_close[];

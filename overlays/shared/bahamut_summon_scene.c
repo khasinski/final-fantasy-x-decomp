@@ -2,15 +2,15 @@
  * sets up particles, camera and a copy of the caster's model, starts two effect scripts, runs them every frame and
  * restores the character and map drawing at the end. In 09212 the caster is hidden first, rises, then comes down from
  * above and lands with a blur and a camera shake. Also used by 09643. */
-#include "particle_config.h"
-#include "motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
 #include "bahamut_summon_scene.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/math/vector_ops.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/script/scene_scripts.h"
 
 extern u8 g_particle_prop_ops[];

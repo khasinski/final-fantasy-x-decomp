@@ -1,7 +1,7 @@
 #include "hit_emitter.h"
 #include "shared/script/effect_script.h"
 #include "resources.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern void mana_beam_charge_sparks_task(P8Task *);
 extern void mana_beam_hit_sparks_task(P8Task *);

@@ -1,8 +1,8 @@
 #include "vu0.h"
-#include "particle_config.h"
-#include "animated_particle_slot.h"
-#include "effect_motion_types.h"
-#include "resident_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/motion/effect_motion_types.h"
+#include "shared/battle/resident_api.h"
 
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;

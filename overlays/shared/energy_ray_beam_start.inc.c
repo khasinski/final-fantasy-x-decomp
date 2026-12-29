@@ -1,4 +1,4 @@
-#include "energy_ray_beam.h"
+#include "shared/particle/beam/energy_ray_beam.h"
 #include "ffx/oef2.h"
 
 /* 0x29E0: one matrix in the short version, two in the long one */

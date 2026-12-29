@@ -6,10 +6,10 @@
  * (24-byte entries, 8-byte slots) and debug-print stubs.
  */
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 extern HeapCfg *g_particle_cfg;
 extern HeapMgr g_particle_heap_mgr;
 extern Slot80 g_hit_parts[];

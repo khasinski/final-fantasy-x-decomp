@@ -1,7 +1,7 @@
 #include "common.h"
 #include "shared/ego/task_and_control_init.h"
 #include "scene_globals.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_seed_shot[];
 extern u16 g_scene_state;
 extern float g_state_time_sec;

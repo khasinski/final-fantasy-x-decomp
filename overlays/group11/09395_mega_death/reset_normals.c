@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *g_reaper_chr;
 extern void *g_reaper_mdc;

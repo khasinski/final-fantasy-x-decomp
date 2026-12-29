@@ -1,7 +1,7 @@
-#include "particle_runtime.h"
-#include "particle_slot_pose.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/particle_slot_pose.h"
 #include "ffx/particle_step.h"
-#include "oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 
 extern HeapMgr g_particle_heap_mgr;
 extern PppPdt **g_particle_part_tbl;

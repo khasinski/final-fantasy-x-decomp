@@ -2,9 +2,9 @@
  * of the caster from frame 22, and at frame 46 a second one starts at every target, turned by the direction from the
  * caster, and applies the damage to all targets. Meanwhile 64 horizontal strips of the screen picture per frame, with
  * random place, height and stretch, are drawn over the screen, tinted and faded in and out. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 #include "strip_fade.h"
 
 extern u8 g_work_mem[];

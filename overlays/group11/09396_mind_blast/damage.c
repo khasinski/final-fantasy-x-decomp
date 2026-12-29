@@ -2,7 +2,7 @@
  * Load base: 0x01B00000, .text: 0x01B04A28..0x01B04A34 (1 function)
  */
 #include "common.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 
 void effect_apply_damage_all(P8PObj *obj)

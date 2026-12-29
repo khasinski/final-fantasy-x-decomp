@@ -1,7 +1,7 @@
 #ifndef OVL_09290_SCENE_H
 #define OVL_09290_SCENE_H
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 typedef struct {
     float targetPos[4]; /* 0x00 */

@@ -4,10 +4,10 @@
  * and ends it with flag 2. */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/looping_particle.h"
+#include "shared/battle/resident_api.h"
+#include "shared/particle/looping_particle.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;

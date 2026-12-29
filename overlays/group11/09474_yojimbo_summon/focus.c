@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/yojimbo_scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void effect_screen_fade_gray_start(void *fade, float from, float to, int frames, int delay);
 

@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 
 extern float g_swimsplash_paths[2][2][4];

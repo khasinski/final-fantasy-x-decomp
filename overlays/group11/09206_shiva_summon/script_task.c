@@ -2,12 +2,12 @@
  * effects, one for camera and sound, then updates motions and cameras. The background darkens, the aeon, hidden at
  * first, comes down in front of the first target of the effect, a crystal of 20 parts is drawn, and a flash and blur
  * follow. Effect 09630 (command Summon) is a variant with the same prop models. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/three_pass_mesh_state.h"
 
 #include "shared/math/vector_ops.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/script/scene_scripts.h"
 extern P8Motion g_yuna_motion_seq;
 extern P8Motion g_shiva_motion_seq;

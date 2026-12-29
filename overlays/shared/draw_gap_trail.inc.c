@@ -1,8 +1,8 @@
 /* Draw a gap-aware trail as a three-vertex cross-section per sample (9194:0x01B08A78, 9647:0x01B08368). */
 #include "vu0.h"
 #include "ffx/yi_image.h"
-#include "trail_effect.h"
-#include "trail_sections.h"
+#include "shared/particle/trail/trail_effect.h"
+#include "shared/particle/trail/trail_sections.h"
 
 extern u8 GAP_TRAIL_HEADER[];
 extern void *g_ego_packet_ptr;

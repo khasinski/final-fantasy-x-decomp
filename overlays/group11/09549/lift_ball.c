@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern Slot80 g_ballup_part;
 extern float g_ballup_pos[4];

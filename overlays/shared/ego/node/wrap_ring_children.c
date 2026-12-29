@@ -1,7 +1,7 @@
 #include "children.h"
 #include "short_visit.h"
 #include "attach.h"
-#include "shared/trail_ring.h"
+#include "shared/particle/trail/trail_ring.h"
 
 extern EgoClass g_ego_ring_class; /* EgoRing */
 

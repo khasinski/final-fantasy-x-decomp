@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "target_api.h"
 extern u8 g_yuna_motion_seq[];
 extern u8 g_caster_motion_seq[];

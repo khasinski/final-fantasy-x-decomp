@@ -15,7 +15,7 @@
     }
   },
   {
-    "src": "../../shared/cue_resources.c",
+    "src": "../../shared/battle/cue_resources.c",
     "containers": [
       9227,
       9229,

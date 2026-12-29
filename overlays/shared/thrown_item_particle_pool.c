@@ -1,6 +1,6 @@
-#include "effect_types.h"
-#include "effect_api.h"
-#include "simple_particle.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
+#include "shared/particle/simple_particle.h"
 /* 09286 particle pool init & alloc (288 B, 2 funcs). */
 
 extern SimpleParticle *g_simple_particle_pool;
@@ -13,7 +13,7 @@ extern void simple_particle_pool_update(P8Task *);
 void *simple_particle_pool_init(void *arg, int count)
 {
     SimpleParticle *buf = arg;
-#include "simple_particle_pool_init.inc.c"
+#include "shared/particle/simple_particle_pool_init.inc.c"
 }
 
 void *simple_particle_pool_alloc(void)

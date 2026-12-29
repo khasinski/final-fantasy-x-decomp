@@ -1,6 +1,6 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/task/task_transition.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_mgr[];
 extern void *g_ppp_packet_buf;

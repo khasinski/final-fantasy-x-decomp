@@ -1,4 +1,4 @@
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 /* Twin functions 0x01B00C00..0x01B00CC4 in 09575 (0x01B00C60..0x01B00D24 in 09574). */
 extern int g_caster_id;
 extern int MsGetMotionNum(int);

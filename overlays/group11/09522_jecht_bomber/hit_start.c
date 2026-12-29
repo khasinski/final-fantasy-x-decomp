@@ -1,6 +1,6 @@
 /* 09522: Jecht Bomber, start of the hit. */
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void jecht_bomber_hit_start(HitEffect *w, EgoChr *target)
 {

@@ -3,12 +3,12 @@
  * a burst of particles and a loss of colour. At the end a growing sphere makes the part of the model inside it
  * invisible, the lights come back and the actor is hidden. */
 #include "ffx/model_work.h"
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 
 extern u8 g_work_mem[];

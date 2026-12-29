@@ -1,6 +1,6 @@
 #include "scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u32 g_effect_id;
 extern void *g_ppp_packet_buf;
 

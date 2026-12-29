@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_globals.h"
 
 extern void ego_mtx_mul(void *, void *, void *);
 

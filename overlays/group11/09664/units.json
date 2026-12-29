@@ -512,7 +512,7 @@
     ]
   },
   {
-    "src": "../../shared/strike_cleanup.c",
+    "src": "../../shared/battle/damage/strike_cleanup.c",
     "containers": [
       9456,
       9539,
@@ -595,7 +595,7 @@
     ]
   },
   {
-    "src": "../../shared/thunderbolt_strike_start.c",
+    "src": "../../shared/battle/damage/thunderbolt_strike_start.c",
     "containers": [
       9456,
       9664,
@@ -707,7 +707,7 @@
     ]
   },
   {
-    "src": "../../shared/elemental_scene.c",
+    "src": "../../shared/battle/damage/elemental_hit_director.c",
     "containers": [
       9664,
       9665,

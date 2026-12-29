@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/animated_particle.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
 #include "effect_runtime.h"
 #include "shared/math/random_unit.h"

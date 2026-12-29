@@ -1,5 +1,5 @@
 #include "bahamut_summon_scene.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern BahamutSummonWork *g_scene_work;
 

@@ -1,6 +1,6 @@
 /* Shared 09522-family frame tick (256 B, 11 containers). */
 #include "shared/ego/objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_start_state;
 extern u8 *g_ego_packet_ptr;

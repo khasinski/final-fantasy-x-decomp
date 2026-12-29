@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "frame_blend_packet.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern FrameBlendPacket g_screen_blur_packet;
 extern void earthquake_restore_gs_env(void);

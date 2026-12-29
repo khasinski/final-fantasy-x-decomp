@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/trail_init.c",
+    "src": "../../shared/particle/trail/seeded_trail_init.c",
     "containers": [
       9315,
       9490,

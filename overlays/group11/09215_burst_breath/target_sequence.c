@@ -1,8 +1,8 @@
 #include "target_sequence.h"
-#include "shared/particle_projectile.h"
+#include "shared/particle/particle_projectile.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern Sequence g_breath_sequence;
 extern int g_target_count;

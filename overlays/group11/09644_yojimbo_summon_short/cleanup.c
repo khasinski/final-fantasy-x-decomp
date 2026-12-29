@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/motion_sequence.h"
+#include "shared/battle/resident_api.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/yojimbo_scene.h"
 #include "packet_state.h"
 extern P8Motion g_caster_motion_seq;

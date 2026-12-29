@@ -3,12 +3,12 @@
  * particles, flag 1 the ballup particles and bubbles, six new ones per frame around the actor bound to id 20. Flag 2
  * ends both lists, loads other textures and ends the effect. */
 /* 09549: start of a blitzball match. Start of the effect and the bubbles around the first monster. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
-#include "shared/animated_particle.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/animated/animated_particle.h"
 #include "shared/task/timed/timed_effect.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "particle_state.h"
 #include "ffx/oef2.h"
 extern T6_PrOps g_particle_prop_ops;

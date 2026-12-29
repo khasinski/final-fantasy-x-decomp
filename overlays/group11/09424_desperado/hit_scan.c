@@ -1,7 +1,7 @@
 #include "shot.h"
 
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 extern P8Targets g_targets;
 extern DesperadoTarget g_target_hit_states[];

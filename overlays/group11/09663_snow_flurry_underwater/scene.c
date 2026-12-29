@@ -3,8 +3,8 @@
  * by the number of hits it has to take. Each one deals its damage at its frame 20. The ice is drawn with the turning
  * reflection map of Blizzara (09128, 09129). The picture is darkened to half until after the last hit. */
 #include "ffx/oef2.h"
-#include "shared/hit_sound.h"
-#include "shared/resident_api.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

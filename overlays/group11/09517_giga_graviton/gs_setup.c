@@ -3,7 +3,7 @@
 #include "ffx/gs_regs.h"
 #include "ffx/types.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 
 void effect_gs_set_test_tex1_zbuf_clamp_repeat(void)

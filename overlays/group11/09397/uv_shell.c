@@ -1,7 +1,7 @@
 #include "scene.h"
-#include "shared/oef_texture.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/battle/oef_texture.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 typedef unsigned long u64;
 
 extern DissolveDeathWork *g_scene_work;

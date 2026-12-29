@@ -1,6 +1,6 @@
 #include "ffx/model_work.h"
 #include "shared/draw/mdc_draw.h"
-#include "model_trail.h"
+#include "shared/particle/trail/model_trail.h"
 
 extern SCENE_TYPE *SCENE;
 extern MdcHdr *MODEL;

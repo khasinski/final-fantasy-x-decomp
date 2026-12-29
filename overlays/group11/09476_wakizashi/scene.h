@@ -1,9 +1,9 @@
 #ifndef OVL_09476_WAKIZASHI_H
 #define OVL_09476_WAKIZASHI_H
 
-#include "shared/particle_projectile.h"
-#include "shared/hit_sound.h"
-#include "shared/ribbon.h"
+#include "shared/particle/particle_projectile.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/particle/trail/ribbon.h"
 
 /* Work memory of the scene: a glint on the sword, one slash and a wave that flies to every target. */
 typedef struct WakizashiScene {

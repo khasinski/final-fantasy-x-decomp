@@ -3,7 +3,7 @@
  * darkens; 80 frames later a flash, a sound and a second part at the first target follow, and 15 frames after that
  * the damage. The effect ends with the last motion of the caster. */
 /* The earlier scene loads two sound cues without playing them and uses a smaller target burst. */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/particle_step.h"
 #include "shared/penance_actor.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09748

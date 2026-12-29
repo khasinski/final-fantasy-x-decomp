@@ -1,10 +1,10 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09685
  * .text: 0x01B011E8..0x01B01778 (7 functions).
  */
-#include "shared/particle_runtime.h"
-#include "shared/animated_particle.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/animated/animated_particle.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 #include "ffx/oef2.h"
 extern u8 *g_anim_particle_packet_buf;

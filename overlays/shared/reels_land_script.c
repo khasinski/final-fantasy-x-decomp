@@ -2,8 +2,8 @@
  * window in which the player stops three reels within 20 seconds, and hands the symbols to the battle code. That
  * returns up to four attacks with their targets, and the task plays the matching script for each one: the caster's
  * weapon flies at the targets and deals the damage. Also used by 09735, 09737, 09739 and 09741 (other languages). */
-#include "motion_sequence.h"
-#include "reels_scene_work.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 #include "shared/draw/packet/packet_state.h"
 
 extern EffectScriptWord g_limit_window_script_code;

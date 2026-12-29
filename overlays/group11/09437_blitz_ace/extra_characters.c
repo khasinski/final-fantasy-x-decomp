@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/blitz_ace_scene.h"
 
 extern void effect_chr_load_start(int);

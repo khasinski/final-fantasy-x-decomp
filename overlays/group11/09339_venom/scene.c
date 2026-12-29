@@ -3,7 +3,7 @@
  * shows one particle part at its attach point 13 and one at the target, plays two sounds, applies the damage and then
  * moves a second time. */
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/paired_beams.h"
 

@@ -8,4 +8,4 @@
 #define LIGHT_LEVEL 0.3f
 #define HIT_INTERVAL 27
 #define END_FRAMES 60
-#include "multi_hit_director.inc.c"
+#include "shared/battle/damage/multi_hit_director.inc.c"

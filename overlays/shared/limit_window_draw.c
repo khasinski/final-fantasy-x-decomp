@@ -5,4 +5,4 @@ extern void TOBtlDrawWakkaLimitWindow(void);
 
 #define LIMIT_WINDOW_DRAW reels_limit_window_draw
 #define LIMIT_WINDOW_EXTRA
-#include "limit_window_draw.inc.c"
+#include "shared/battle/overdrive/limit_window_draw.inc.c"

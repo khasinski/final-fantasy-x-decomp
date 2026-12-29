@@ -1,6 +1,6 @@
 #include "reels_underwater_scene_work.h"
 #include "vu0.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "weapon_api.h"
 
 extern void reels_attack_ball_flight_task_underwater(P8Task *);

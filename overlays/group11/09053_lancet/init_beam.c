@@ -1,7 +1,7 @@
 #include "rotating_beam.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_beam_segment_angles[];
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;

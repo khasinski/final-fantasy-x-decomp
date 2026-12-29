@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ether_scene.c",
+    "src": "../../shared/battle/item/ether_scene.c",
     "containers": [
       9261,
       9263

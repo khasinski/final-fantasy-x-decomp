@@ -1,4 +1,4 @@
-#include "particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "beam_state.h"
 
 extern float g_beam_scale;

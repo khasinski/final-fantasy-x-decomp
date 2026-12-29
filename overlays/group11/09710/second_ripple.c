@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 extern float g_yuna_ripple_y;
 extern float g_tidus_ripple_y;
 extern Slot80 g_s2_ripple_parts[];

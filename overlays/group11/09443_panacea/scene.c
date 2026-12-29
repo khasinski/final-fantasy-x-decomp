@@ -10,4 +10,4 @@
 #define BURST_SCALE 1.0f
 #define BURST_FLYING
 #define BURST_DAMAGE
-#include "shared/target_burst_scene.inc.c"
+#include "shared/target/target_burst_scene.inc.c"

@@ -2,11 +2,11 @@
  * into the air. It then shoots a fireball at them, tears a slab out of the map floor and throws it, so that it breaks
  * into 18 pieces. The targets fall down, and each takes its damage on landing. This init starts the script that
  * drives the scene and the two tasks that run it. */
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/script/effect_script.h"
-#include "shared/model_particle_scene.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_se_oef2_data[];
 extern u8 g_work_mem[];

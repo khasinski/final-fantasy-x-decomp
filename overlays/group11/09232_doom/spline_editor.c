@@ -1,7 +1,7 @@
 #include "common.h"
-#include "shared/effect_types.h"
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "scene_globals.h"
 
 extern s32 g_debug_spline_point_index;

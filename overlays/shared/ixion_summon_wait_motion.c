@@ -1,4 +1,4 @@
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/node/visit.h"
 #include "ixion_summon_scene_globals.h"
 

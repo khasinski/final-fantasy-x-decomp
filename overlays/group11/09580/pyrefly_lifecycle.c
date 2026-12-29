@@ -4,10 +4,10 @@
  * timeline run, flag 1 ends the effect (scene.c). */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "ffx/chr_shade.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern T6_PrOps g_particle_prop_ops[];
 extern TtEnt g_effect_timeline[];
 extern u8 *g_particle_heap_buf;

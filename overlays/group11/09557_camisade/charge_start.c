@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void camisade_charge_burst_start(Burst *burst, EgoFloat4 *position, EgoIVec *rotation)
 {

@@ -1,5 +1,5 @@
-#include "target_group.h"
-#include "character_node_init.h"
+#include "shared/target/target_group.h"
+#include "shared/character/character_node_init.h"
 #include "shared/math/vector_ops.h"
 #include "shared/draw/vu0_overlay.h"
 

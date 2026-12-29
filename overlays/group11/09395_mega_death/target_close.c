@@ -1,8 +1,8 @@
-#include "shared/particle_step.h"
+#include "shared/particle/particle_step.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/reaper_effect_runtime.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern void *g_reaper_chr;
 extern u8 g_reaper_motion_cmds[];

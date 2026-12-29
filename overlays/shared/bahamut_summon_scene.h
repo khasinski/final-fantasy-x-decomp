@@ -1,7 +1,7 @@
 #ifndef OVL_09212_SCENE_H
 #define OVL_09212_SCENE_H
 
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 
 /* Shared scene work area for Bahamut summon (09212, g_scene_work = work_mem + 0x1C0000). */
 typedef struct BahamutSummonWork {

@@ -1,8 +1,8 @@
 #include "shared/particle_draw_setup.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "vu0.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 extern ParticleScene9351 *g_scene_work;
 
 void hellfire_camera_init(void)

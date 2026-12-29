@@ -1,5 +1,5 @@
 #include "shot_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern s32 g_start_state;                  /* state of the loading, 4: ready */
 extern void *g_ego_packet_ptr;                /* next packet */

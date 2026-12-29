@@ -68,7 +68,7 @@
     ]
   },
   {
-    "src": "../../shared/projectile_launch.c",
+    "src": "../../shared/particle/projectile/projectile_launch.c",
     "containers": [
       9304,
       9062,
@@ -184,7 +184,7 @@
     ]
   },
   {
-    "src": "../../shared/projectile_move.c",
+    "src": "../../shared/particle/projectile/projectile_move.c",
     "containers": [
       9304,
       9062,
@@ -300,7 +300,7 @@
     ]
   },
   {
-    "src": "../../shared/trail_fade.c",
+    "src": "../../shared/particle/trail/trail_fade.c",
     "containers": [
       9304,
       9062,

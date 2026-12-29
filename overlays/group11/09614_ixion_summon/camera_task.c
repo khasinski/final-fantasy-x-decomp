@@ -1,7 +1,7 @@
 /* Group 11 effect 09614 (summon of Dark Ixion): the camera, the anchors of the caster, blur and flash. */
 #include "shared/ego_scene_calls.h"
 #include "shared/ego/camera/screen_blur.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct CameraWork {
     EgoTask task;

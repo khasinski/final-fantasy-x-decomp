@@ -1,4 +1,4 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/task/task_transition.h"
 #include "shared/threaten_scene_globals.h"
 

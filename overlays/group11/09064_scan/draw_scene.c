@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 extern void *g_target_weapon_chrs[2];
 extern u32 g_before_wot_hook_id;

@@ -5,7 +5,7 @@
 #include "paired_effect.h"
 #include "shared/ego/paired_beams.h"
 #include "shared/ego/character/model_fade.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 typedef struct {

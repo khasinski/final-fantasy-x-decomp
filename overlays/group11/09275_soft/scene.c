@@ -1,8 +1,8 @@
 /* Effect 09275 (Soft): start function of the item effect. It plays one particle part with its sounds at the first
  * target and applies the result of the item on frame 20. The particles stand at another point of the body for a party
  * member than for a monster. The effect ends when they are finished. */
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 /* Overlay 09275 effect initializer (404 B). */
 
 extern u8 g_ovl_buf[];

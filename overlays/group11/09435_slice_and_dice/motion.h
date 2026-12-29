@@ -1,7 +1,7 @@
 #ifndef OVL_09435_MOTION_H
 #define OVL_09435_MOTION_H
 
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "vu0.h"
 #include "effect_runtime.h"
 

@@ -1,6 +1,6 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern ParticleScene9607 *g_scene_work;
 
 void *effect_camera_get_slot(int a0);

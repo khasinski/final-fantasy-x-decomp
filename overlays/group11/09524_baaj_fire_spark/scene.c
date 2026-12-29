@@ -3,7 +3,7 @@
  * lights flash once at double strength (lights.c). Then the original lights are restored. No damage is
  * applied. The light manager in shared/light/light_manager_init.c and shared/light/light_control.c is also used by Giga-Graviton (09517). */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/light/light_manager.h"
 
 /* The members of P8PObj that this effect sets, with plain vectors: with the unions of P8PObj

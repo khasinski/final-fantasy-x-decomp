@@ -2,9 +2,9 @@
  * code lets the effect begin. Two particle parts start above the centre of all targets, 40 units over the ground, but
  * at the body of the first target for three listed models. The damage comes at particle frame 30 and the map is
  * brightened to 1.5 for a while. Two caster models have their own sound list. The underwater version is 09147. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

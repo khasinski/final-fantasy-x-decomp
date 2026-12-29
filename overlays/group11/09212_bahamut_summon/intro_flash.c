@@ -1,8 +1,8 @@
-#include "shared/model_trail.h"
+#include "shared/particle/trail/model_trail.h"
 #include "shared/draw/screen/screen_projection.h"
 #include "common.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern FadeScene *g_scene_work;
 

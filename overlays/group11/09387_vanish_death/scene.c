@@ -5,7 +5,7 @@
 #include "shared/ego/objects.h"
 #include "shared/ego/character/tgts.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 extern int op_oef2_tex_clut_cue_check(int);
 typedef struct {

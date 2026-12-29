@@ -2,7 +2,7 @@
  * s1_hamon. This init loads the particles and sets up four timed lists: two tears on a bone of Yuna, one ripple at a
  * fixed place, and ripples under both characters. spring_effect_draw starts and stops the lists by the effect flags 0
  * to 4 of the event script; flag 3 ends the effect. */
-#include "shared/particle_scene_setup.h"
+#include "shared/particle/particle_scene_setup.h"
 extern u8 g_hamon_effect_timeline[];
 extern u8 g_tear_effect_timeline[];
 extern u8 g_tear2_effect_timeline[];

@@ -1,7 +1,7 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09709: 0x01B017B0..0x01B0197C */
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 extern float g_swimmove_surface_y;
 extern char g_msg_s1_swimmove_init[];

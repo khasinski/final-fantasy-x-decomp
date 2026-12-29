@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void total_annihilation_laser_start(Laser *laser, EgoStdMat *source, EgoBoneMat *target)
 {

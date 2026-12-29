@@ -1,4 +1,4 @@
-#include "energy_ray_scene.h"
+#include "shared/particle/beam/energy_ray_scene.h"
 #include "shared/ego/node/attach.h"
 #include "ffx/model_work.h"
 

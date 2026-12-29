@@ -1,5 +1,5 @@
 /* Overlay 09395: optional callbacks and particle cleanup. */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 int particle_free_pobject_done(Slot80 *p)
 {

@@ -7,7 +7,7 @@
 #include "shared/ego_chr_draw.h"
 #include "shared/directional_sprite_emitter.h"
 #include "shared/tasks.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 /* Position that moves from its start to `target`. */

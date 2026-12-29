@@ -1,4 +1,4 @@
-#include "shared/heave_scene.h"
+#include "shared/battle/attack/heave_scene.h"
 #include "shared/ego/api.h"
 
 extern EgoVec g_root_pos;

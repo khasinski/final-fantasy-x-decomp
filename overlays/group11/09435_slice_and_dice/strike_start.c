@@ -1,5 +1,5 @@
 #include "motion.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_strike_sound_cmds[];
 extern const P8MotCmd g_strike_pos_side_turn_pos_motion_cmds[];

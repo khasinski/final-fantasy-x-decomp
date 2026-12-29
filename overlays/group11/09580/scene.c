@@ -1,8 +1,8 @@
 /* Battle-effect overlay 09580: byte-exact C helpers and callbacks. */
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;
@@ -30,7 +30,7 @@ int effect_callback08_stub(void)
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_poll.inc.c"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_globals.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

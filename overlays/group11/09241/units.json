@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/delayed_init_runtime.c",
+    "src": "../../shared/battle/no_target_effect_init.c",
     "containers": [
       9241,
       9288,

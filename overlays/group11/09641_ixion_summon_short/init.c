@@ -1,10 +1,10 @@
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "common.h"
 
 #include "scene_work.h"
 #include "shared/debris_particle.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 extern void *g_packet_buf_start;
 extern struct Oef2Hdr *g_effect_oef2;

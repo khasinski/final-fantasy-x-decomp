@@ -1,6 +1,6 @@
-#include "motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern signed char Ch_GetWaitMotion(void *);
 extern void Ch_MotionSetNextHokan(void *, s32);
 extern void Ch_ResetMotion(void *);

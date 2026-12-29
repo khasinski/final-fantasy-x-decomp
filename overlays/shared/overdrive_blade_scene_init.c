@@ -2,7 +2,7 @@
  * first target and skids to a stop in dust, the script waits for the overdrive input, and the impact applies the
  * damage to all targets. If the input was good and the hit inflicted a status, the first target flies away spinning
  * and disappears. Then the caster returns. Also used by 09440 (Banishing Blade). */
-#include "particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/script/effect_script.h"
 #include "overdrive_blade_scene.h"
 #include "overdrive_blade_effect_runtime.h"

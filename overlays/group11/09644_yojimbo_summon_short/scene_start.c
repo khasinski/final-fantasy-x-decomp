@@ -3,7 +3,7 @@
  * (0x3016), while the opponents are hidden and particles repeat. After 60 frames the caster is moved and plays its
  * next motion under a screen blur; at the end the picture fades to black. The scene deals no damage. */
 #include "shared/script/effect_script.h"
-#include "shared/effect_target_table.h"
+#include "shared/target/effect_target_table.h"
 #include "ffx/oef2.h"
 #include "shared/yojimbo_scene.h"
 

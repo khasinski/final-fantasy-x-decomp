@@ -1,5 +1,5 @@
-#include "map_texture_vu0.h"
-#include "map_texture_thread.h"
+#include "shared/battle/environment/map_texture_vu0.h"
+#include "shared/battle/environment/map_texture_thread.h"
 #ifdef FFX_EFFECT_DEBUG_COPY
 #include "ffx/oef2.h"
 #endif

@@ -3,8 +3,8 @@
  * around both. Flag 2 plays the dive effect at Tidus, flag 1 ends everything. No battle command uses this effect. */
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "packet_state.h"
 extern int g_motion_ready;
 extern u8 g_particle_heap_mgr;

@@ -1,5 +1,5 @@
 #include "lightning_gem_scene_state.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoTaskTag g_task_tag;

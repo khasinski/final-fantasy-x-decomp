@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 
 s32 effect_chr_get_team_side(s32 a0) {

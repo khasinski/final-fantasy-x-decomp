@@ -1,8 +1,8 @@
 #ifndef FFX_09429_ATTACHED_PARTICLE_H
 #define FFX_09429_ATTACHED_PARTICLE_H
 
-#include "shared/effect_types.h"
-#include "shared/effect_motion_types.h"
+#include "shared/battle/effect_types.h"
+#include "shared/motion/effect_motion_types.h"
 
 typedef struct {
     float offset[4];

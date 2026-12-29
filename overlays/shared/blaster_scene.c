@@ -1,5 +1,5 @@
-#include "resident_api.h"
-#include "resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "attack_state.h"
 typedef unsigned char u8;
 

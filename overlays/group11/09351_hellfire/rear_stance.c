@@ -1,6 +1,6 @@
 #include "vu0.h"
-#include "shared/model_particle_scene.h"
-#include "shared/effect_api.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern void hellfire_foot_sparks_task(P8Task *);

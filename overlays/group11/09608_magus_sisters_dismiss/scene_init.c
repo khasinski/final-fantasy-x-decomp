@@ -2,10 +2,10 @@
  * number. Each one who is alive plays motion 0x98 with particles at its place and becomes invisible after 30 to 58
  * frames; one who is dead fades out in 30 frames. This init starts everything together with one sound; the task in
  * withdrawal.c hides them and ends the effect. No named command uses this effect. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/resident_api.h"
-#include "shared/effect_target_table.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/resident_api.h"
+#include "shared/target/effect_target_table.h"
 
 extern s32 g_withdraw_target_ids[];
 extern u8 g_particle_prop_ops[];

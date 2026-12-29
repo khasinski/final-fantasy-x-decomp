@@ -5,8 +5,8 @@
 #include "vu0.h"
 #include "shared/math/vector_ops.h"
 #include "ffx/oef2.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

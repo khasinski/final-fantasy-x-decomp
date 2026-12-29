@@ -1,9 +1,9 @@
-#include "motion_sequence.h"
-#include "reels_scene_work.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 #include "vu0.h"
 #include "shared/math/effect_interpolation.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/packet/packet_state.h"
 extern s32 g_attack_hit_particle_ids[];
 extern float g_attack_hit_scales[];

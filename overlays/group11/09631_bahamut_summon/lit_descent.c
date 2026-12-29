@@ -1,7 +1,7 @@
 #include "scene_work.h"
 
 #include "shared/math/effect_interpolation.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern float bezier_eval_quad(float, float, float, float);
 extern void effect_get_saved_back_color(void *);

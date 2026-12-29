@@ -129,8 +129,8 @@ class OverlayLink(unittest.TestCase):
             self.assertEqual(version(key, 429, "shared__task__timed__timed_ready"), "")
         for key in ("pal", "intl", "jp-intl"):
             self.assertEqual(version(key, 565, "shared__reel_spin"), "")
-        self.assertEqual(version("jp", 9, "shared__reset_cloth"), "cloth")
-        self.assertEqual(version("jp", 162, "shared__reset_cloth"), "")
+        self.assertEqual(version("jp", 9, "shared__character__cloth_reset"), "cloth")
+        self.assertEqual(version("jp", 162, "shared__character__cloth_reset"), "")
         self.assertEqual(version("jp", 3, "shared__ego__math__matrix_multiply_o0"), "jpeffect")
         self.assertEqual(version("pal", 3, "shared__ego__math__matrix_multiply_o0"), "")
 

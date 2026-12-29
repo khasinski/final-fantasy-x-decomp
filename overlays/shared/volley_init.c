@@ -1,4 +1,4 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 
 extern void effect_caster_weapon_hide(void);
 

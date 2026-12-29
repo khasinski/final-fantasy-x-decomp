@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void total_annihilation_bolt_volley_task(EgoTaskCall *call)
 {

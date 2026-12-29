@@ -3,7 +3,7 @@
  * impact_start.c starts a hit particle on each and applies the damage, and embedded_knives.c draws the knives stuck
  * in these triangles, so that they follow the target, until they fade out. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "triangle_scene.h"
 #include "effect_runtime.h"
 

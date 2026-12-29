@@ -44,7 +44,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/path_init.c",
+    "src": "../../shared/particle/path/arc_path_init.c",
     "containers": [
       9622,
       9657
@@ -150,7 +150,7 @@
     ]
   },
   {
-    "src": "../../shared/path_sample.c",
+    "src": "../../shared/particle/path/path_sample.c",
     "containers": [
       9622,
       9657
@@ -395,7 +395,7 @@
     }
   },
   {
-    "src": "../../shared/path_update.c",
+    "src": "../../shared/particle/path/path_update.c",
     "containers": [
       9622,
       9431

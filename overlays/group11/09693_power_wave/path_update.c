@@ -1,8 +1,8 @@
-#include "shared/effect_resource_nodes.h"
+#include "shared/battle/effect_resource_nodes.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/node/short_visit.h"
-#include "shared/particle_tracker.h"
+#include "shared/particle/particle_tracker.h"
 
 /* Arguments of KeThCp_Update. */
 typedef struct {

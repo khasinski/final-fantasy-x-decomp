@@ -3,9 +3,9 @@
  * caster; at frame 32 the damage is applied to the first target, and a hit particle appears there only if the attack
  * inflicts death. 09574 is the twin for petrification. */
 #include "ffx/oef2.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/effect_scheduler.h"
 extern u8 g_work_mem[];
 extern Oef2Hdr g_effect_oef2_data;

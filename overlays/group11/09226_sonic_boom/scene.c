@@ -2,9 +2,9 @@
  * motion and sound code of 09053 and others. It places one particle by the centre of all targets, turned along the
  * line between the caster and that centre, and starts one motion of the caster. The damage to all targets is applied
  * when the particle starts, after 20 frames. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 /* 09226 effect initializer (424 B). */
 
 extern u8 g_ovl_buf[];

@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "shared/ego/node/node_visit.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_update_paused;                  /* paused */
 extern float g_caster_ground_y;                /* height of the ground */

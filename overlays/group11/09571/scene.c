@@ -1,15 +1,15 @@
 /* Effect 09571: one particle effect that follows a node of Tidus in an event; the log strings call it s1_elec. No
  * battle command uses it. The event script drives it: while effect flag 0 is set its timeline runs and starts the
  * particle at frame 62, flag 1 ends the effect. The start function is in sphere_start.c. */
-#include "shared/particle_step.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_config.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09571
  * .text: 0x01B007E0..0x01B00D60 (12 functions: tt_scene main + ppp part + delay loop).
  */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "shared/task/timed/timed_effect.h"
 extern void *g_pppPacketPtr;
 

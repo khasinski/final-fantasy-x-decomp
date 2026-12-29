@@ -1,11 +1,11 @@
 #ifndef FFX_MAGUS_SCENE_H
 #define FFX_MAGUS_SCENE_H
 
-#include "animated_trail.h"
-#include "sound_and_fade.h"
-#include "effect_types.h"
+#include "shared/particle/trail/animated_trail.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
 #include "shared/color/color_track.h"
-#include "effect_target_table.h"
+#include "shared/target/effect_target_table.h"
 #include "shared/draw/screen/screen_projection.h"
 
 /* The summon of the Magus Sisters (09555, 09646) and of the dark ones (09633). The sisters come as three models that

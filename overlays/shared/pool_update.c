@@ -1,10 +1,10 @@
 #include "trail_draw.h"
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 #include "shape_player.h"
 #include "vu0.h"
 #include "shared/math/effect_interpolation.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shot_effect_runtime.h"
 
 extern void effect_copy_screen_camera_mtx(void *, void *);

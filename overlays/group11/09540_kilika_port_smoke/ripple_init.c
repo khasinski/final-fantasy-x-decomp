@@ -1,5 +1,5 @@
 /* Battle-effect overlay 09540: 0x01B021F0..0x01B0232C */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern Slot80 g_ripple_parts[];
 extern float g_ripple_pos_table[][4];

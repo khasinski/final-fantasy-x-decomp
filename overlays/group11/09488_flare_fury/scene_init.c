@@ -1,11 +1,11 @@
 /* Effect 09488 (Flare Fury): init of the scene, which sets up all hits of the command at once. The hits come 35
  * frames apart, each at a target picked at random, weighted by the number of hits it takes; each one is a particle
  * with sound at the target that applies the damage after 30 frames. The screen is dark red meanwhile. The task that
- * waits for the caster's motion and the particles is in shared/motion_wait.c. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/hit_sound.h"
-#include "shared/resident_api.h"
+ * waits for the caster's motion and the particles is in shared/motion/motion_wait.c. */
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

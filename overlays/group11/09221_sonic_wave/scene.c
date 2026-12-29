@@ -2,9 +2,9 @@
  * caster, after 35 frames two more start at every target, one of them turned along the line between caster and
  * target. The damage is applied when they start. The caster's motion and a sound sequence run with it, and a shared
  * task waits for motion and particles to end. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 /* 09221 effect initializer (652 B). */
 
 extern u8 g_ovl_buf[];

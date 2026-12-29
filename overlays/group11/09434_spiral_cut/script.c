@@ -2,10 +2,10 @@
  * The script task runs the effect script: the caster gets a weapon afterimage and moves in 50 frames to the near side
  * of the first target, where the hit effect applies the damage to all targets. Its look depends on the result of the
  * overdrive. The particle task ends the effect. The underwater version is 09491. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 
 extern EffectScript g_scene_script;

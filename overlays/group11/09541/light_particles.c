@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09541
  * .text: 0x01B005E8..0x01B008C4 (4 functions).
  */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "scene_state.h"
 
 extern float g_light_radius;

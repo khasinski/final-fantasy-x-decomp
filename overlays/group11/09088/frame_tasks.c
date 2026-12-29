@@ -1,4 +1,4 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 void effect_task_run_group(int);
 

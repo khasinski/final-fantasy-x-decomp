@@ -2,7 +2,7 @@
  * only two instructions, a call of ice_crack_start_cb and a stop. The camera, target and sound instructions in the
  * other files of this directory belong to the shared effect script interpreter. No battle command uses it. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

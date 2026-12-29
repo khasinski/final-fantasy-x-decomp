@@ -3,7 +3,7 @@
  * small particles from four other attach points at two moments of its motion, one group at the origin of the scene
  * and one on the ground under the actor. It ends when the particles are done. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_work_mem[];
 extern int g_effect_id;

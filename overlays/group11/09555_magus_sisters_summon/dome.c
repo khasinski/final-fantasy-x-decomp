@@ -1,8 +1,8 @@
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "shared/script/effect_script.h"
 #include "shared/math/effect_interpolation.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 #include "shared/magus_summon_scene_work.h"
 

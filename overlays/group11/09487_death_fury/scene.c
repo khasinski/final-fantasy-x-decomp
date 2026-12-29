@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_motion_ready;
 extern void *g_ppp_packet_buf;
 extern int g_effect_id;

@@ -1,6 +1,6 @@
 #include "beam_work.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 extern EgoStdMat g_root_mat;

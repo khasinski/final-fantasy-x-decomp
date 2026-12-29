@@ -1,6 +1,6 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 struct Chr;
 extern float Ch_GetDataScale(struct Chr *chr);
 extern struct Chr *effect_caster_weapon_get_handle(void);

@@ -2,10 +2,10 @@
  * cone_breath_emit_cloud_step sends clouds of sprites from bone 16 of the caster. The distance to the farthest target
  * sets how long the clouds live and when the targets are hit; each target gets its own particle, which deals its
  * damage. cone_breath_main_task runs the scene every frame. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/impact_particle.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/impact_particle.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];

@@ -2,7 +2,7 @@
 #define FFX_09716_SCENE_H
 
 #include "shared/color/color_track.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 /* Work area of the scene in which a boss dies: its colors change, sparks fly and a shell of light covers it.
  * The field names are guessed from their use. */

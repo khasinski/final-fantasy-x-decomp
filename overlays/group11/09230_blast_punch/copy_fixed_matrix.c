@@ -1,6 +1,6 @@
 #include "shared/ego/node/node.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern EgoClass g_ego_fix_mat_class; /* EgoFixMat */
 
 static __inline__ void *copy_vec_ret(void *dst, void *src)

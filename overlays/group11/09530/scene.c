@@ -1,12 +1,12 @@
 /* Effect 09530: an event effect of bubbles and splashes at Tidus that no battle command uses. Effect flag 1 shows
  * bubbles that follow one of his bones for 32 frames. Flag 2 plays a small splash and 28 frames later a second one,
  * each at the place where he is when it starts, and flag 3 ends the effect. The flags are set by the event script. */
-#include "shared/particle_step.h"
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/splash_part.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/environment/splash_part.h"
 extern void *g_pppPacketPtr;
 
 extern T6_PrOps g_particle_prop_ops[];
@@ -57,11 +57,11 @@ int effect_unused_stub_return_1(void)
 }
 
 #define SHARED_FN oasis_splash_part0_start
-#include "shared/splash_bubble_init.inc.c"
+#include "shared/battle/environment/splash_bubble_init.inc.c"
 #undef SHARED_FN
 
 #define SPLASH_BUBBLE_UPDATE oasis_splash_part0_update
-#include "shared/splash_bubble_update.inc.c"
+#include "shared/battle/environment/splash_bubble_update.inc.c"
 #undef SPLASH_BUBBLE_UPDATE
 
 int oasis_splash_part0_end(void)

@@ -1,7 +1,7 @@
 #include "shared/draw/mdc_draw.h"
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern MdcHdr *g_weapon_mdc;
 

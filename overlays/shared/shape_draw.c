@@ -1,7 +1,7 @@
 #include "trail_draw.h"
 #include "shape_player.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef struct {
     ShapePlayer animation;
     u8 pad0C[4];

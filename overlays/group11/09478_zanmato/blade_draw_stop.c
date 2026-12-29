@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "shared/paired_scene.h"
+#include "shared/battle/attack/paired_scene.h"
 
 extern Scene9478 *g_scene;
 

@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 #include "ripple_heights.h"
 extern Slot80 g_s1_ripple_parts[];
 

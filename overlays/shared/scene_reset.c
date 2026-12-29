@@ -1,4 +1,4 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 
 extern s32 g_caster_motion_seq_done;
 

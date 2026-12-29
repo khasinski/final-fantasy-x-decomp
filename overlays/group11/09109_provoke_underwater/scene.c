@@ -1,5 +1,5 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 #include "shared/provoke_scene_globals.h"
 /* 09109 wait/finish task (176 B, 09109 @ 0x01B00738). */
 

@@ -182,7 +182,7 @@
     }
   },
   {
-    "src": "../../shared/limit_draw.c",
+    "src": "../../shared/battle/overdrive/limit_draw.c",
     "containers": [
       9438,
       9437,

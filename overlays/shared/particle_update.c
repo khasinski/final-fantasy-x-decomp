@@ -1,8 +1,8 @@
-#include "particle_step.h"
-#include "sound_and_fade.h"
+#include "shared/particle/particle_step.h"
+#include "shared/sound/sound_and_fade.h"
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/math/vector_ops.h"
 extern P8PppMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[4][4];

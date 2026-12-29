@@ -1,6 +1,6 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 struct Vec4;
 s32 Ch_SetHideEffect(struct Chr *a, s32 b);
 

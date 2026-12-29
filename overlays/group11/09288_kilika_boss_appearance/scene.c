@@ -1,5 +1,5 @@
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 /* 09288 dual-manager task completion check (148 B). */
 
 extern P8PppMgr g_ovl_mgr[];

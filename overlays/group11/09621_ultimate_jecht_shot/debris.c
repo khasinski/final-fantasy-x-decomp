@@ -1,6 +1,6 @@
 #include "shot_work.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void Ch_ModelSetAlpha(struct Chr *chr, s32 mesh, float alpha);
 extern void Ch_ElemSetReplaceMatrix(struct Chr *chr, s32 bone, void *matrix);

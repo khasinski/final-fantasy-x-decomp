@@ -4,7 +4,7 @@
  * it brings the map light back. The version for dry land is 09138. */
 #include "shared/ego/objects.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoTask task;       /* 0x000 */

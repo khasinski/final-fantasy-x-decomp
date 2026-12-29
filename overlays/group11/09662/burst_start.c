@@ -1,5 +1,5 @@
-#include "shared/burst_work.h"
-#include "shared/resident_api.h"
+#include "shared/particle/burst_work.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoTaskTag g_task_tag;

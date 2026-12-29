@@ -2,8 +2,8 @@
  * give the target the Threaten status, a sound plays and threaten_main_task draws the target with a blue glow, shakes
  * it from side to side and applies the result; otherwise only the result is applied. The wait before the hit depends
  * on the caster. The underwater version is 09108. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
 #include "shared/threaten_scene_globals.h"
 
 extern int g_target_new_status_flags;

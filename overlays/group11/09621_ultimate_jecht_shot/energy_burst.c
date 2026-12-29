@@ -1,5 +1,5 @@
 #include "shot_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int op_oef2_tex_clut_cue_check(s32);
 

@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/bahamut_scene_globals.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 
 void bahamut_summon_pause_chr_effects(void)

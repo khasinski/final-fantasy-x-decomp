@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/types.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "particle_state.h"
 #include "ffx/oef2.h"
 extern ShapeDrawWork g_shape_draw_work;

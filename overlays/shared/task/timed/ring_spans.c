@@ -1,4 +1,4 @@
-#include "shared/trail_ring.h"
+#include "shared/particle/trail/trail_ring.h"
 
 void EgoRing_get_spans(TrailQuery *query)
 {

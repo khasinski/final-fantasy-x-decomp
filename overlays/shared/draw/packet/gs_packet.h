@@ -7,7 +7,7 @@
 #include "ffx/gs_regs.h"
 #include "ffx/gs_values.h"
 #include "qword.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef unsigned long u64;
 

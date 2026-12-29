@@ -5,7 +5,7 @@
 #include "ffx/oef2.h"
 #include "shared/actor_controller.h"
 #include "shared/ego/objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 typedef struct {

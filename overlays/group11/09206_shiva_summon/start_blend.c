@@ -1,5 +1,5 @@
 #include "shared/three_pass_mesh_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern MeshEffect09206 *g_scene_work;
 

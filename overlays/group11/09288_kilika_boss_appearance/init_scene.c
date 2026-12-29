@@ -2,8 +2,8 @@
  * the first and turned by 90 degrees. Each has its own particle manager and its own particle data from the archive of
  * the overlay. The scene uses no position of the caster or the targets and ends when both managers are done. */
 #include "ffx/oef2.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_prop_ops_cfg0[];
 extern u8 g_particle_prop_ops_cfg1[];

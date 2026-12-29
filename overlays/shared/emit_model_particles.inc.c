@@ -1,4 +1,4 @@
-#include "model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "vu0.h"
 
 extern PARTICLE_SCENE *EFFECT;

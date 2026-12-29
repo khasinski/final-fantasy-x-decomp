@@ -1,5 +1,5 @@
-#include "shared/particle_runtime.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/battle/resident_api.h"
 
 extern float g_flash_part_scale;
 extern HeapCfg *g_particle_cfg;

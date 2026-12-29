@@ -1,7 +1,7 @@
 #ifndef FFX_MODEL_PARTICLE_MESH_H
 #define FFX_MODEL_PARTICLE_MESH_H
 
-#include "model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 typedef struct MeshModel {
     u8 pad00[0x4];

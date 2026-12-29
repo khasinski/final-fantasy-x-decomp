@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/update_simple_particles.c",
+    "src": "../../shared/particle/simple_particles_update.c",
     "containers": [
       9224,
       9287,
@@ -226,7 +226,7 @@
     ]
   },
   {
-    "src": "../../shared/projectile_flight.c",
+    "src": "../../shared/particle/projectile/projectile_flight.c",
     "containers": [
       9224,
       9328,

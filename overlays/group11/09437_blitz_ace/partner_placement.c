@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/math/effect_interpolation.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/blitz_ace_scene.h"
 
 extern void Ch_SetDirF(struct Chr *, float);

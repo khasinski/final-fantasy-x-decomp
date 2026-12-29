@@ -1,5 +1,5 @@
 /* Shared cubic beam path setup. Each effect supplies its model table and ID. */
-#include "model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "shared/math/vector_ops.h"
 
 extern u8 BEAM_MODEL_TABLE[];

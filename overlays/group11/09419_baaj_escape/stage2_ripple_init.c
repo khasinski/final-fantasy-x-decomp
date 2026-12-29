@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern Slot80 g_s2_ripple_parts[];
 extern int g_effect_frame;

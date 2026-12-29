@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern struct Chr *g_reaper_chr;
 
 int effect_plight_dispose_done(void)

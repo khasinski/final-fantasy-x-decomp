@@ -5,7 +5,7 @@
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 #include "scene_objects.h"
-#include "particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 extern u32 g_resource_ready, g_ready_sent, g_motion_ready, g_particles_ready, g_scene_state,
     g_pppUpdatePaused, g_camera_keyframe;
 extern s32 g_effect_id, g_target_count, g_after_ot3d_handle;

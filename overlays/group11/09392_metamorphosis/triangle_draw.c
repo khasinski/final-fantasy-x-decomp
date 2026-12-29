@@ -8,7 +8,7 @@
 #include "triangle_particle_mesh.h"
 #include "shared/draw/mesh/textured_mesh_matrix.h"
 #include "shared/draw/packet/gs_primitive.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 typedef float Matrix[4][4];
 
 static inline int clip_status(void) {

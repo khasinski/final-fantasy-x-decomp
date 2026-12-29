@@ -2,15 +2,15 @@
  * the drawing of the frame, which saves two areas of video memory, loads the effect's textures there, draws one
  * repeating particle part and puts the saved areas back. The part keeps a fixed place in front of the camera. Flag 1
  * ends the effect. */
-#include "shared/particle_step.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_config.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09755
  * .text: 0x01B00630..0x01B00D88 (13 functions: GS tex-transfer + ppp part + tt_scene main + matrix norm).
  */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/op_timed.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_pppWorldMatrix[];
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppWorldViewMatrix[];

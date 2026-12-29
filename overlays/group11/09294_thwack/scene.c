@@ -1,9 +1,9 @@
-#include "shared/character_path.h"
+#include "shared/character/character_path.h"
 #include "shared/task/task_transition.h"
-#include "shared/shape_particle.h"
+#include "shared/particle/shape_particle.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Targets g_targets;
 extern P8CharacterPath g_chr_paths[];

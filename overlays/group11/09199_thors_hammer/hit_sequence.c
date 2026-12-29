@@ -1,7 +1,7 @@
 #include "ffx/oef2.h"
-#include "shared/target_group.h"
+#include "shared/target/target_group.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 #include "shared/ego/camera/camera_scene.h"
 

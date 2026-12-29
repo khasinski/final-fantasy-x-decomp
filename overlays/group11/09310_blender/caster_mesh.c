@@ -1,6 +1,6 @@
 #include "ffx/model_work.h"
 #include "common.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern void *g_caster_mdc;
 

@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "shared/ego/fire_heap_resources.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern float g_burst_times_sec[];
 extern int g_caster_id;

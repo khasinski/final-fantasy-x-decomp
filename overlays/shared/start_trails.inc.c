@@ -1,4 +1,4 @@
-#include "model_trail.h"
+#include "shared/particle/trail/model_trail.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 

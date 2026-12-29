@@ -1,8 +1,8 @@
 #include "motion_path.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern int g_target_count;

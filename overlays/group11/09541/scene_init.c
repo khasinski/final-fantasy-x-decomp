@@ -2,13 +2,13 @@
  * list: from frame 185 three white point lights light Seymour for 30 frames, and from frame 186 one particle effect,
  * called s1_flash in the log strings, plays at a fixed place. Effect flag 0 of the event script runs the list, flag 1
  * ends the effect. */
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09541
  * .text: 0x01B009A0..0x01B00AD4 (1 function).
  */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 extern T6_PrOps g_particle_prop_ops[];
 extern u8 g_effect_timeline[];

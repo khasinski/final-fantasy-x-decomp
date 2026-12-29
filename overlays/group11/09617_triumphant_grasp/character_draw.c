@@ -3,7 +3,7 @@
  * task adds the particles at the head and at that bone. MsSetDamage is called at the last burst at the bone and again
  * when the target lands. */
 #include "grasp_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 extern EgoVec g_root_pos;               /* no offset */

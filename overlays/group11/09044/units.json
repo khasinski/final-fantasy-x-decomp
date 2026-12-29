@@ -3821,7 +3821,7 @@
     ]
   },
   {
-    "src": "../../shared/init_orbit_particles.c",
+    "src": "../../shared/particle/orbit_particles_init.c",
     "containers": [
       9044,
       9065,
@@ -4879,7 +4879,7 @@
     ]
   },
   {
-    "src": "../../shared/save_particle_configs.c",
+    "src": "../../shared/particle/particle_configs_save.c",
     "containers": [
       9044,
       9335
@@ -4947,7 +4947,7 @@
     ]
   },
   {
-    "src": "../../shared/unload_particles.c",
+    "src": "../../shared/particle/unload_particles.c",
     "containers": [
       9044,
       9335
@@ -5015,7 +5015,7 @@
     ]
   },
   {
-    "src": "../../shared/find_particle_config.c",
+    "src": "../../shared/particle/particle_config_find.c",
     "containers": [
       9044,
       9335
@@ -24085,7 +24085,7 @@
     }
   },
   {
-    "src": "../../shared/particle_heap.c",
+    "src": "../../shared/particle/particle_heap.c",
     "containers": [
       9044,
       9335
@@ -27918,7 +27918,7 @@
     ]
   },
   {
-    "src": "../../shared/model_bounds.c",
+    "src": "../../shared/character/model_bounds.c",
     "containers": [
       9044,
       9065,

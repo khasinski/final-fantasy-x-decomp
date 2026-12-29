@@ -1,5 +1,5 @@
 #include "grasp_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 extern s32 g_caster_motion_ids[][5];

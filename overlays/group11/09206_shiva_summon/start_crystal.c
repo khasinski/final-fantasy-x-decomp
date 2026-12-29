@@ -1,7 +1,7 @@
 #include "shared/three_pass_mesh_state.h"
 
 #include "shared/math/effect_interpolation.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/camera/camera_track.h"
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09206 *g_scene_work;

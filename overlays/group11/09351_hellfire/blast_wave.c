@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 void hellfire_blast_wave_grow_update(ParticleModel *model)
 {

@@ -1,8 +1,8 @@
 #include "character_overlay.h"
-#include "shared/chr_vu0.h"
+#include "shared/character/chr_vu0.h"
 #include "shared/ego/node/short_visit.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     unsigned long a, b;

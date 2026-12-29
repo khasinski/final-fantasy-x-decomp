@@ -1,8 +1,8 @@
-#include "shared/particle_step.h"
+#include "shared/particle/particle_step.h"
 #include "vu0.h"
 #include "particle_node.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/effect_scheduler.h"
 #include "shared/draw/vu0_overlay.h"
 extern HeapMgr *g_PppCurrentHeapMgr;

@@ -1,7 +1,7 @@
 #include "shared/ego/node/node_visit.h"
-#include "trail_effect.h"
+#include "shared/particle/trail/trail_effect.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 /* The stack slot is reused for transform visits, matrix lookup and ring queries. */
 typedef union {
     EgoIter visit;

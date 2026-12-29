@@ -8,10 +8,10 @@
  */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 extern T6_PrOps g_particle_prop_ops[];
 extern TtEnt g_effect_timeline[];
 extern float g_flash_color[4];

@@ -1,7 +1,7 @@
 #include "vu0.h"
 
-#include "resident_api.h"
-#include "effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 typedef struct {
     float velocity[4], acceleration[4];
     u16 spin[3];

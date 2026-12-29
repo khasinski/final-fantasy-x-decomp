@@ -1,8 +1,8 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "shared/draw/blur/blur_track.h"
 #include "shared/math/vector_types.h"
-#include "shared/particle_shake.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/battle/resident_api.h"
 extern BlurTrack g_screen_blur;
 extern ParticleShake g_screen_shake;
 

@@ -2,10 +2,10 @@
  * a second one starts at the first target, and the damage of all targets is applied in the same moment. If the first
  * target is an aeon, that particle is larger and the screen flashes white. The caster has a motion of its own for
  * each of its four motion levels. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/color/color_track.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

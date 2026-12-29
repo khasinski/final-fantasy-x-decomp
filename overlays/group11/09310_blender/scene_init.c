@@ -2,15 +2,15 @@
  * 62. After 118 frames a particle effect starts near the caster and the screen blurs. 37 frames later all targets
  * take the damage and are whirled around for 70 frames along a slanted axis. blender_main_task draws the layer and
  * moves the targets every frame; the sparks and the blur have tasks of their own. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "target_spin.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern P8Targets g_targets;

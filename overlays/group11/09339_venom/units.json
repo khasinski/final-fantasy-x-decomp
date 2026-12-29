@@ -78,7 +78,7 @@
     ]
   },
   {
-    "src": "../../shared/position_update.c",
+    "src": "../../shared/motion/position_update.c",
     "containers": [
       9114,
       9197,

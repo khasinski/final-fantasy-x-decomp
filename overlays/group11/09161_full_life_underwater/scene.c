@@ -2,9 +2,9 @@
  * lets the effect begin. Every target gets two particle parts: one 90 units above it with the sounds, and 22 frames
  * later one at the target, which applies the result on its first frame. The next target follows 15 frames later. A
  * single target has its own sound list, and the map is dimmed to a third. The version for dry land is 09160. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

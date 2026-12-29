@@ -1,5 +1,5 @@
 #include "common.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 struct Chr;
 extern struct Chr *g_reaper_chr;

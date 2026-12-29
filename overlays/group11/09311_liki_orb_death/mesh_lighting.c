@@ -6,8 +6,8 @@
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u64 g_GsEnvInitPacket[];
 

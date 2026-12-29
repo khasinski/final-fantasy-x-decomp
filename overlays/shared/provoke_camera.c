@@ -1,7 +1,7 @@
 /* Shared setup helper (80 B, 09109 @ 0x01B00528, 09097 @ 0x01B00540). */
 
 #include "common.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_target_new_status_flags;
 extern int g_hit_delay_frames[];

@@ -3,7 +3,7 @@
 
 #include "shared/ego/ego.h"
 #include "tasks.h"
-#include "effect_character.h"
+#include "shared/character/effect_character.h"
 #include "shared/task/scene_translation.h"
 
 extern ComponentTransformNode g_root_mat;

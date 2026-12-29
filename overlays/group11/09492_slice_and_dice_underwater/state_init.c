@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_dash_waypoint_scenes[];
 extern int g_dash_waypoint_target_models[];

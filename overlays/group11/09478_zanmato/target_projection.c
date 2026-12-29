@@ -3,7 +3,7 @@
 #include "shared/camera/effect_camera.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 void effect_target_get_pos(int idx, void *pos, int mode);
 void effect_target_get_bone_pos(int idx, int bone, void *offset, void *out);
 EffectCamera *effect_camera_get_slot(int id);

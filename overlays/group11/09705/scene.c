@@ -2,7 +2,7 @@
  * weapon n and flag 2n+1 ends it; flag 28 ends the effect. A timeline plays a light, a flash and one or two sparkles
  * at the place stored for the weapon, and all but the last two also flash the whole screen. Odd weapon numbers use a
  * second set of particles. No battle command uses this effect. */
-#include "shared/particle_scene_setup.h"
+#include "shared/particle/particle_scene_setup.h"
 #include "shared/task/timed/timed_effect.h"
 
 extern void *g_pppPacketPtr;
@@ -48,7 +48,7 @@ int effect_callback08_stub(void)
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_preincrement.inc.c"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_globals.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

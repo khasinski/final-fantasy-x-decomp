@@ -1,7 +1,7 @@
 #include "common.h"
 #include "shared/math/random_unit.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(8))) Vec15D0;

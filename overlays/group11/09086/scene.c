@@ -2,7 +2,7 @@
 #include "ffx/oef2.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 #include "shared/draw/vu0_overlay.h"
 #include "scene.h"

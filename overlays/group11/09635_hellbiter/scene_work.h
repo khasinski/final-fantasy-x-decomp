@@ -1,7 +1,7 @@
 #ifndef OVL_09635_SCENE_H
 #define OVL_09635_SCENE_H
 
-#include "shared/sound_and_fade.h"
+#include "shared/sound/sound_and_fade.h"
 
 typedef struct {
     u8 pad0000[0x1A60];

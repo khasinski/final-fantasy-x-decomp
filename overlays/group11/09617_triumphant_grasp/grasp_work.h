@@ -1,7 +1,7 @@
 #ifndef OVL_09617_TRIUMPHANT_GRASP_H
 #define OVL_09617_TRIUMPHANT_GRASP_H
 
-#include "shared/effect_character.h"
+#include "shared/character/effect_character.h"
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/math/mov_mat.h"
 

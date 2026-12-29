@@ -1,8 +1,8 @@
 /* Effect 09265 (Elixir, Megalixir, Super Elixir, Final Elixir): start function of the item effects. It plays the same
  * particle part with its sounds at every target, each one 15 frames after the one before; each copy applies the
  * result of the item to its own target. The effect ends when all particles are finished. */
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 /* 09265 effect initializer (412 B). */
 
 extern u8 g_ovl_buf[];

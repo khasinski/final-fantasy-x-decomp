@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 extern ParticleScene9649 *g_scene_work;
 extern void hellfire_draw_slab_particles(void);

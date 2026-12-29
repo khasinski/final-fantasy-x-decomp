@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "target_geometry.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void slice_dice_select_preset_waypoint(TargetMotion_09492 *);
 extern float effect_target_get_width(int);

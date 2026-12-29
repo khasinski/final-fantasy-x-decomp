@@ -1,4 +1,4 @@
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
 /* Battle-effect overlay 09713: byte-exact C helpers and callbacks. */
 

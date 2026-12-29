@@ -1,5 +1,5 @@
 #include "scene_objects.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Starts a shape on the spline through `count` points, from the last one to the first if `reverse` is set. */
 void scene_curve_init(SceneCurve *curve, float (*points)[4], int count, int duration, int mode, int reverse,

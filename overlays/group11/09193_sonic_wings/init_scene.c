@@ -2,10 +2,10 @@
  * first target and two at the target; one of these two applies the damage to all targets. It also starts the caster's
  * motion and the sounds. The task in scene.c then updates everything and vibrates the pad after 25 and 48
  * frames. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 #include "vibration_timing.h"
 

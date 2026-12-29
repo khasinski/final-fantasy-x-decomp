@@ -1,6 +1,6 @@
 #include "shared/three_pass_mesh_state.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern P8PppMgr g_particle_mgr;
 extern MeshEffect09630 *g_scene_work;

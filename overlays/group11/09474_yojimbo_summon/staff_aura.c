@@ -1,10 +1,10 @@
 /* 09474, Yojimbo is summoned: the sparks and the aura of the staff, the grid that bends around the gate. */
-#include "shared/particle_config.h"
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "ffx/op_timed.h"
 
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/yojimbo_scene.h"
 extern int g_warp_grid_hook_id;
 struct Oef2Hdr;

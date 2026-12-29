@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "scene_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 #define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
 

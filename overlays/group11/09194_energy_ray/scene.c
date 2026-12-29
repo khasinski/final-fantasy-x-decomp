@@ -4,10 +4,10 @@
  * own task in camera_task.c. 09647 is the short version. */
 #include "shared/ego/task_and_control_init.h"
 
-#include "shared/resident_api.h"
-#include "shared/aeon_attack_scene_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/aeon_attack_scene_globals.h"
 
-#include "shared/energy_ray_scene.h"
+#include "shared/particle/beam/energy_ray_scene.h"
 #include "ffx/oef2.h"
 
 extern struct Oef2Hdr *g_effect_oef2;

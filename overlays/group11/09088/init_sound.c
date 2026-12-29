@@ -1,5 +1,5 @@
 #include "ffx/oef2.h"
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 struct PtrHolder8;
 int op_oef2_sep_number_get(struct PtrHolder8 *h);

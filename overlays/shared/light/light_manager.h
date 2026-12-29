@@ -1,7 +1,7 @@
 #ifndef OVL_09524_LIGHT_MGR_H
 #define OVL_09524_LIGHT_MGR_H
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 /* A direction (pitch and yaw) or a color on its way from `start` to `end`. */
 typedef struct LightFade {

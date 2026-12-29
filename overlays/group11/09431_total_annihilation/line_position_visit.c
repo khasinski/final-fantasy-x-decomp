@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "shared/ego/node/node_visit.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void EgoRing_get_spans(PointSpans *);
 extern void EgoLzrMv_get_ground_point(EgoLzrMvQuery *);

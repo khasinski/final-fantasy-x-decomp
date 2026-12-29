@@ -1,7 +1,7 @@
-#include "reels_scene_work.h"
-#include "animated_particle_slot.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u32 g_SgFrameCount;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;

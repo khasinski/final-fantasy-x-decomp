@@ -3,7 +3,7 @@
 
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "osmose_resources.h"
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 

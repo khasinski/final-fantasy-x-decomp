@@ -1,6 +1,6 @@
 /* Shared 09128-family draw callbacks (236 B: 0x0BF0 + 0x0C68). */
 #include "common.h"
-#include "oef_texture.h"
+#include "shared/battle/oef_texture.h"
 #include "ffx/types.h"
 
 extern HeapMgr *g_PppCurrentHeapMgr;

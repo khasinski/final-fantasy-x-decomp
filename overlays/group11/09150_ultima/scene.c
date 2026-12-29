@@ -8,7 +8,7 @@
 #include "shared/ego/character/tgts.h"
 #include "shared/light/model_light_fade.h"
 #include "shared/math/vector_ops.h"
-#include "shared/effect_targets.h"
+#include "shared/target/effect_targets.h"
 
 void sceVu0CopyVector(void *dst, void *src);
 

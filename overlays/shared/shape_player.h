@@ -1,8 +1,8 @@
 #ifndef FFX_09490_SHAPE_PLAYER_GATED_H
 #define FFX_09490_SHAPE_PLAYER_GATED_H
 
-#include "effect_motion_types.h"
-#include "resident_api.h"
+#include "shared/motion/effect_motion_types.h"
+#include "shared/battle/resident_api.h"
 
 /* ShapePlayerTick for a scene that can be paused: the player only advances in a frame that executes. */
 static inline ShapeFrame *ShapePlayerTickGated(ShapePlayer *player)

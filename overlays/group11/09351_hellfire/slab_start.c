@@ -1,5 +1,5 @@
 #include "shared/draw/model/model_emitter_init.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern ParticleScene9351 *g_scene_work;
 extern struct YiMesh1854D8 *g_ground_slab_mesh;

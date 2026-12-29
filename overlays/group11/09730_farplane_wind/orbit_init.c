@@ -1,4 +1,4 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 extern float g_reaper_scale;
 extern float g_reaper_part3_scale;

@@ -1,6 +1,6 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_reaper_scale;
 extern void * const g_vibrate_bank;
 extern HeapCfg *g_particle_cfg;

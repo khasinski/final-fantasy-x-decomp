@@ -1,7 +1,7 @@
 #include "ffx/model_work.h"
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "threaten_scene_globals.h"
 
 extern void mesh_draw_height_band(void *, void *, void *, void *, void *, void *, float, float);

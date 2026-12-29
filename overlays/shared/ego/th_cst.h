@@ -1,7 +1,7 @@
 #ifndef FFX_EGO_TH_CST_H
 #define FFX_EGO_TH_CST_H
 
-#include "shared/particle_node_init.h"
+#include "shared/particle/particle_node_init.h"
 #include "shared/ego/node/node.h"
 
 typedef struct {

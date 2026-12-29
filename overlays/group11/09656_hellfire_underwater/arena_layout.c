@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "shared/draw/vu0_overlay.h"
 
 extern ParticleScene9607 *g_scene_work;

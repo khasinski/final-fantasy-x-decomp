@@ -3,7 +3,7 @@
  * If it succeeds, the prop model 0x4029 is shot at the first target and damages all targets once more; otherwise that
  * part is left out. 09437 is the version above water. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "scene.h"
 
 extern u8 g_particle_prop_ops[];

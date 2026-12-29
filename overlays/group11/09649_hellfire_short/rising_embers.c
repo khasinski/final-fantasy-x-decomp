@@ -1,7 +1,7 @@
-#include "shared/animated_particle_slot.h"
-#include "shared/model_particle_scene.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/particle/model_particle_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "vu0.h"
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);

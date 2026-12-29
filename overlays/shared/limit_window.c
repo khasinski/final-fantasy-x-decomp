@@ -1,7 +1,7 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "ffx/op_timed.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern s32 g_reels_draw_hook_id;
 extern s32 g_limit_draw_hook_id;

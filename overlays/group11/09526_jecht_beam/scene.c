@@ -7,7 +7,7 @@ struct Pool;
 #include "shared/ego/objects.h"
 #include "shared/ego/character/character_group.h"
 #include "beam.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Jecht Beam: a beam from the eyes of the caster to the first target. */
 

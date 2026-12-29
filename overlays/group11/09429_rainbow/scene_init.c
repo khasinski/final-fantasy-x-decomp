@@ -2,18 +2,18 @@
  * bones of the caster, who is drawn brighter. After 140 frames particles burst around the center of the targets, with
  * screen blur and shake; each target gets three bursts, the first two with only the hit motion, the third with the
  * damage. rainbow_main_task ends the effect when motion, particles, blur and shake are done. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_shake.h"
+#include "shared/particle/particle_shake.h"
 #include "attached_particle.h"
 #include "common.h"
 #include "ffx/oef2.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ray_emitter.h"
-#include "shared/sound_and_fade.h"
-#include "shared/target_shade_pulse.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/target/target_shade_pulse.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);

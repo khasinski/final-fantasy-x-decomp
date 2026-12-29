@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_motion_ready;
 extern int g_pppUpdatePaused;
 extern void *g_PppCurrentHeapMgr;

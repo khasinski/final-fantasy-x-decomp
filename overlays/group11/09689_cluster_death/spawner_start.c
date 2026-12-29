@@ -1,5 +1,5 @@
 #include "death_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 extern void ego_death_burst_spawner_task(EgoTaskCall *);

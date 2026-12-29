@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09089
  * .text: 0x01B01238..0x01B014E0 (2 functions).
  */

@@ -2,7 +2,7 @@
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/types.h"
 
 #include "subdivided_faces.h"

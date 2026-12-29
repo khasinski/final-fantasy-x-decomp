@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int op_get_chrhd_all_list(struct Chr **);
 

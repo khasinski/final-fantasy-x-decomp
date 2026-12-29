@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "light_pulse.h"
 
 extern EgoTaskTag g_task_tag;

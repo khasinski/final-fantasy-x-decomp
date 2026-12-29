@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_vram_store_images[];
 extern u8 g_vram_load_images[];
 extern u8 g_tt_scene[];

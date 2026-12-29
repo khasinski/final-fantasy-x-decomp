@@ -2,7 +2,7 @@
  * targets and plays three particle parts; with the third the map turns black. Then it starts eight bolts one by one,
  * which come down from high above the target (bolt.c, the eighth hit applies the damage). At the end the
  * hidden characters and the map light return. */
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 #include "scene.h"
 

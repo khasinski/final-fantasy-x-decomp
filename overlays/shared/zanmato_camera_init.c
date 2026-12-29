@@ -1,8 +1,8 @@
-#include "paired_scene.h"
+#include "shared/battle/attack/paired_scene.h"
 #include "shared/camera/effect_camera.h"
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern Scene9654 *g_scene;
 extern void effect_camera_init(int);
 extern EffectCamera *effect_camera_get_slot(int);

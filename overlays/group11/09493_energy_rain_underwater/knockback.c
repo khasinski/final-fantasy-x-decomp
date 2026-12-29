@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/math/effect_interpolation.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene.h"
 
 extern P8Targets g_targets;

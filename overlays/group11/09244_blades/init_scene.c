@@ -2,9 +2,9 @@
  * function starts the run and four hit particles with random angles and offsets around the target; the first three
  * only play the hit motion, the fourth deals the damage. The main task then sends the caster back to its battle
  * position and ends the effect. */
-#include "shared/character_path.h"
+#include "shared/character/character_path.h"
 #include "ffx/oef2.h"
-#include "shared/sound_and_fade.h"
+#include "shared/sound/sound_and_fade.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09244 (0x01B00820..0x01B00AF4)
  * Load base: 0x01B00000, .text: 0x01B00820..0x01B00AF4 (1 function)
  */
@@ -12,8 +12,8 @@
 
 #include "shared/math/vector_types.h"
 #include "scene_globals.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern int g_hit_particle_delay_frames[4];

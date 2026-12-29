@@ -1,7 +1,7 @@
 #include "ffx/model_work.h"
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern struct Chr *effect_target_get_weapon_handle(s32, s32);
 
 struct Chr *effect_caster_weapon_get_handle(void) {

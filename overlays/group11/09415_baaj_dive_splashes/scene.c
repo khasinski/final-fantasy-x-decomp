@@ -3,7 +3,7 @@
  * a bone of each monster. Effect flag 1 ends the effect. No battle command uses it. */
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_motion_ready;
 extern int g_effect_id;
 extern int g_effect_frame;
@@ -42,7 +42,7 @@ extern int timed_effect_ring_end_quiet(void *);
 #define SHARED_S13 g_msg_effect_terminate
 #define SHARED_S14 g_effect_id
 #define SHARED_S15 g_effect_frame
-#include "shared/water_scene_flag_update.inc.c"
+#include "shared/battle/environment/water_scene_flag_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

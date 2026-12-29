@@ -1,6 +1,6 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 struct HeapMgr;
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(struct HeapMgr *, void *, void *, int);

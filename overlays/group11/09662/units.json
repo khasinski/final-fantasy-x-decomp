@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/airborne_hit.c",
+    "src": "../../shared/battle/damage/airborne_hit.c",
     "containers": [
       9662,
       9455,
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "src": "../../shared/ground_hit.c",
+    "src": "../../shared/battle/damage/ground_hit.c",
     "containers": [
       9662,
       9455,
@@ -184,7 +184,7 @@
     ]
   },
   {
-    "src": "../../shared/heat_blaster_scene.c",
+    "src": "../../shared/battle/damage/heat_blaster_hit_director.c",
     "containers": [
       9662,
       9718

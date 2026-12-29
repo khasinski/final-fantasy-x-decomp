@@ -1,6 +1,6 @@
 #include "shared/ego/ego.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 typedef struct EgoMovMat {
     EgoClass *klass;              /* 0x000 */

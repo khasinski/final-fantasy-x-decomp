@@ -38,7 +38,7 @@
     }
   },
   {
-    "src": "../../shared/target_mdc.c",
+    "src": "../../shared/target/target_mdc.c",
     "containers": [
       9517,
       9394

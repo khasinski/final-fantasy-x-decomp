@@ -1,5 +1,5 @@
 #include "motion.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_dash_waypoint_scenes[];
 extern int g_small_arena_scenes[];

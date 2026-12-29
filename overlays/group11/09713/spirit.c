@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 extern float g_spirit_scale;
 extern int g_effect_frame;
 extern u8 g_spirit_path_pos;

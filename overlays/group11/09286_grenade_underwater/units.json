@@ -51,7 +51,7 @@
     ]
   },
   {
-    "src": "../../shared/thrown_item_draw_trail.c",
+    "src": "../../shared/particle/trail/thrown_item_trail_draw.c",
     "containers": [
       9286,
       9695,

@@ -2,13 +2,13 @@
  * follows bone 21 of the caster, a second one lies on the ground below it. When the direction of that bone passes
  * over a target, the target gets hit particles and damage and is darkened for 40 frames. The effect ends when the
  * caster's motion and the particles are finished. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 typedef struct {
     P8PObj obj;                 /* 0x000 */

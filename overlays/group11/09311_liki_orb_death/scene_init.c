@@ -2,14 +2,14 @@
  * while it sinks, and an orb mesh at its place shrinks with it; the orb has the current screen picture as its
  * texture. Two particles stand at the caster, and a white flash fades out when the second one starts. The effect ends
  * when the caster's motions and the particles are done. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/color/color_track.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "caster_shrink.h"
 #include "ffx/op_timed.h"
 #include "vu0.h"
 #include "scene_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];

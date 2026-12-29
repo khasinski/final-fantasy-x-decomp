@@ -1,6 +1,6 @@
 #include "shared/ego/node/node.h"
 #include "shared/draw/vu0_overlay.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct EgoLookAng EgoLookAng;
 typedef struct Ovl09194Ctx87D0 Ovl09194Ctx87D0;

@@ -1,5 +1,5 @@
 #define TARGET_GROUP_SPECIAL_CENTER
-#include "target_group.h"
+#include "shared/target/target_group.h"
 #include "enemy_hammer_scene_globals.h"
 
 void EgoTgts_detach_children(TargetGroup **a)

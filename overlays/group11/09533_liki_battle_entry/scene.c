@@ -4,8 +4,8 @@
  * Flag 5 ends all of them. */
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "shared/task/timed/timed_effect.h"
 #include "effect_runtime.h"
 

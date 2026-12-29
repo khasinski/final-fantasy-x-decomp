@@ -1,6 +1,6 @@
 #include "scene_work.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 /* Camera of the summoning of Anima; no code of the overlay starts this version. */

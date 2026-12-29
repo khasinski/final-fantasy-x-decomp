@@ -2,12 +2,12 @@
  * fixed places: 23 puffs of smoke (smk_vib in the log texts), one large and eight falling clouds of smoke, and last
  * five splashes and two water ripples. The event script starts them with effect flag 0 and ends them with flag 1. The
  * callbacks of the parts are in the other files of this directory. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "shared/task/timed/timed_effect.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 extern void *g_pppPacketPtr;
 
 extern int g_cue_done;

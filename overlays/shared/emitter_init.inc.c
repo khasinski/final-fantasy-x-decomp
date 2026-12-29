@@ -1,6 +1,6 @@
 #include "shared/draw/blur/blur_track.h"
 #include "shared/color/color_track.h"
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "vu0.h"
 
 /* The includer names the type of its work area in EFFECT_WORK (YojimboWork). Without it the parts that are used here are placed by offsets. */

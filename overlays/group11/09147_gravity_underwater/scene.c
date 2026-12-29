@@ -2,9 +2,9 @@
  * the battle code lets the effect begin. Two particle parts with one sound list start at the centre of all targets.
  * The damage comes at particle frame 30 and the map is brightened to 1.5 for a while. The version for dry land,
  * 09146, puts the parts above the targets. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

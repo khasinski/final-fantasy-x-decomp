@@ -2,10 +2,10 @@
 #define FFX_THREE_PASS_MESH_STATE_H
 
 #include "shared/draw/blur/blur_track.h"
-#include "mesh_pose.h"
-#include "sound_and_fade.h"
-#include "particle_emit_types.h"
-#include "particle_shake.h"
+#include "shared/character/mesh_pose.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_emit_types.h"
+#include "shared/particle/particle_shake.h"
 
 typedef struct {
     int finalWeight, overlayWeight;

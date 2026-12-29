@@ -1,6 +1,6 @@
 /* Overlay 09559: rank 387 actor circle placement (0x01B05460..0x01B05550). */
 #include "scene_objects.h"
-#include "resident_globals.h"
+#include "shared/battle/resident_globals.h"
 
 
 void scene_actors_place_in_circle(SceneActor *actor, int count, float *center, u16 startAngle, u16 yawOffset, float radius) {

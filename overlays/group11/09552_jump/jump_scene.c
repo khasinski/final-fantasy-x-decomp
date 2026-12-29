@@ -3,15 +3,15 @@
  * the damage is applied; a flying target gets its particles at body height and more on the ground. Later the caster
  * moves back to the battle position, and the main task ends the effect. */
 /* 09552, Jump: the caster moves to the target (frames 56 to 83), hits it, and goes back from frame 120. A flying target gets another blast. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_shake.h"
-#include "shared/character_path.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/character/character_path.h"
 #include "shared/color/color_track.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "shared/math/vector_ops.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern u8 g_hit_sound_cmds[];

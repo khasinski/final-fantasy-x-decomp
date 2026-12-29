@@ -1,5 +1,5 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 #include "shade_pulse.h"
 /* 09536 task completion check (160 B). */
 

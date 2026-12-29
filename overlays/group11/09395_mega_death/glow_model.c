@@ -1,5 +1,5 @@
 #include "shared/draw/mdc_draw.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/reaper_effect_runtime.h"
 #include "ffx/oef2.h"
 extern u8 g_reaper_org_mtx[];

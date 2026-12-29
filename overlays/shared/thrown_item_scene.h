@@ -1,7 +1,7 @@
 #ifndef OVL_09285_SCENE_H
 #define OVL_09285_SCENE_H
 
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 
 typedef struct {
     P8Vec targetPos;    /* 0x00 */

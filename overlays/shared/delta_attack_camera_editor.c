@@ -2,7 +2,7 @@
 #include "shared/math/effect_interpolation.h"
 
 #include "shared/math/vector_types.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_camera_marker_enabled;
 extern char g_msg_field_len[];
 extern char g_msg_camera_edit_head[];

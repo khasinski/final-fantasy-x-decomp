@@ -1,5 +1,5 @@
 #include "shared/ego/node/node.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/node/visit.h"

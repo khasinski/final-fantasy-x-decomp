@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "packet_state.h"
 
 void passado_chr_glow_start(CharacterEffect *s, EgoChr *source, EgoStdMat *transform, MdcHdr *buffer, s32 size)

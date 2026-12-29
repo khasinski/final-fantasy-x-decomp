@@ -1,7 +1,7 @@
 #ifndef FFX_INIT_MODEL_EMITTER_H
 #define FFX_INIT_MODEL_EMITTER_H
 
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 struct YiMesh1854D8;
 extern int yiRectToOMD_maketex(struct YiMesh1854D8 *, float *, float *, int, unsigned long, unsigned long, float);

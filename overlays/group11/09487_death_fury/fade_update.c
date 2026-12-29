@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ffx/chr_shade.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *g_reaper_chr;
 extern float g_reaper_fade_frames;
@@ -17,7 +17,7 @@ extern void death_fury_draw_glow_model(float);
 #define SHARED_S4 death_fury_draw_glow_model
 #define SHARED_S5 g_reaper_fade_done
 #include "shared/reaper_fade_update.inc.c"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

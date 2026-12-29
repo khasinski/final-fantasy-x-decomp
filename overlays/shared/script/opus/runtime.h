@@ -4,7 +4,7 @@
 #include "ffx/oef2.h"
 #include "ffx/op_runtime.h"
 
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 typedef OpRuntimeState V6MirrorState;
 

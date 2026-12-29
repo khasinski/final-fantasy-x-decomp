@@ -1,11 +1,11 @@
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09685
  * .text: 0x01B02080..0x01B02250 (1 function).
  */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/op_timed.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 extern T6_PrOps g_particle_prop_ops[];
 extern TtEnt g_s1_effect_timeline[];

@@ -4,7 +4,7 @@
 #include "shared/draw/mesh/ring_mesh.h"
 #include "ffx/model_draw.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *opus_ring_wave_mesh_build(const P2Wave *, const P2Ring *, const P2Texture *, P2Mesh *, const Vec4 *, const Vec4 *, const Vec4 *);
 extern void op_m_copy(void *dst, void *src);

@@ -1,7 +1,7 @@
 #include "common.h"
-#include "shared/aeon_attack_scene_globals.h"
+#include "shared/battle/aeon_attack_scene_globals.h"
 
-#include "shared/energy_ray_scene.h"
+#include "shared/particle/beam/energy_ray_scene.h"
 
 typedef struct {
     void *f00;

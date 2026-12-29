@@ -1,5 +1,5 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 /* 09097 wait/finish task (224 B, 09097 @ 0x01B007D8). */
 
 extern P8Motion g_caster_motion_seq;

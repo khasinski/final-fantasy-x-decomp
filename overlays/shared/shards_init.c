@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/types.h"
 #include "diamond_dust_scene_state.h"
 #include "diamond_dust_scene_work.h"

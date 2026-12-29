@@ -1,7 +1,7 @@
-#include "effect_types.h"
-#include "shape_particle.h"
-#include "resident_api.h"
-#include "effect_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/shape_particle.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #include "thrown_item_spark.h"
 /* 09286 projectile/particle update task (528 B). */
 

@@ -1,7 +1,7 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/task/task_transition.h"
 #include "scene_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Motion g_caster_motion_seq;
 extern u8 g_particle_mgr[];

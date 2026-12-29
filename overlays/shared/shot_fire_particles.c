@@ -1,8 +1,8 @@
-#include "shot_scene.h"
-#include "animated_particle_slot.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "ffx/oef2.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u32 g_SgFrameCount;
 extern Oef2Hdr g_effect_oef2_data;
 

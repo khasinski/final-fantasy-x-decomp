@@ -1,6 +1,6 @@
 #include "shared/ego/character/power_character_overlay.h"
 #include "ffx/model_draw_types.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/node/short_visit.h"
 
 /* An OpMdDrawReq, with the plain members that this function sets. */

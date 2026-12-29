@@ -3,8 +3,8 @@
  */
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "scene_globals.h"
 extern void *g_pppPacketPtr;
 extern void *g_ppp_packet_buf;

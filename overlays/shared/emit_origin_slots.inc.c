@@ -1,5 +1,5 @@
-#include "animated_particle_slot.h"
-#include "model_particle_scene.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/particle/model_particle_scene.h"
 #include "shared/draw/vu0_overlay.h"
 
 extern ParticleScene9607 *EFFECT;

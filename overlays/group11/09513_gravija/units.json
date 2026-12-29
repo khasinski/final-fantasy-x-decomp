@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/bone_attachment.c",
+    "src": "../../shared/character/bone_attachment.c",
     "containers": [
       9513,
       9514,

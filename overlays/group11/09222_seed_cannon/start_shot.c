@@ -1,7 +1,7 @@
 /* PAL 0x01B02188, container 09222 (1,016 B). */
 #include "scene.h"
 #include "shared/ego/objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 typedef int int128 __attribute__((mode(TI)));

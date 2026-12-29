@@ -2,8 +2,8 @@
  * Every target gets two particle parts: one 90 units above it with the sounds, and 22 frames later one at the target,
  * which applies the result on its first frame. The next target follows 15 frames later. Also used by 09159, the
  * underwater version. */
-#include "particle_config.h"
-#include "effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

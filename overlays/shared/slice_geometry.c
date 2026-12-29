@@ -3,7 +3,7 @@
 
 #include "ffx/mdc_model.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/script/opus/lists_draw.h"
 #include "shared/draw/mesh/textured_mesh_geometry.h"
 

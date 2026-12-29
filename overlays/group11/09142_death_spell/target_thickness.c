@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern s32 MsGetChrModelID(s32);
 extern float Ch_GetThicknessBtl(void *);

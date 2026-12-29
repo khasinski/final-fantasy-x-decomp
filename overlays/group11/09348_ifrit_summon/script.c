@@ -1,8 +1,8 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/particle_part_scene.h"
 #include "shared/math/vector_ops.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/script/scene_scripts.h"
 
 extern PartScene9348 *g_scene_work;

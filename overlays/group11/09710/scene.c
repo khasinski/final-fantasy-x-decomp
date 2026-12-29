@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 extern int g_s1_tt_scene_ended;
 extern int g_s2_tt_scene_ended;
 extern int g_motion_ready;

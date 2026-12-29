@@ -1,6 +1,6 @@
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_shape_draw_mtx[16];
 extern float g_shape_draw_zbias_mtx[16];
 extern float g_shape_post_rot_mtx[16];

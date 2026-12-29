@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern float g_path_points[10][4];
 extern float g_path_point_index;

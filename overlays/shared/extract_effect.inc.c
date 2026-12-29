@@ -1,9 +1,9 @@
 /* The effect of Extract Power, Mana, Speed and Ability (09744 to 09747): the target flashes and one particle plays on it.
  * The includer defines EXTRACT_INIT, EXTRACT_UPDATE, EXTRACT_DRAW and EXTRACT_PART (index of the particle). */
-#include "particle_runtime.h"
-#include "particle_slot_pose.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/particle_slot_pose.h"
 #include "ffx/particle_step.h"
-#include "oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;

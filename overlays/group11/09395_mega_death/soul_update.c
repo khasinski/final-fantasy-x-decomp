@@ -1,9 +1,9 @@
-#include "shared/effect_types.h"
-#include "shared/particle_step.h"
-#include "shared/particle_runtime.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 
 extern float g_soul_part_scale;
 extern void *g_sound_cue_1;

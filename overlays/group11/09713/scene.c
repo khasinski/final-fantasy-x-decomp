@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "particle_state.h"
 extern int g_motion_ready;
 extern void *g_ppp_packet_buf;

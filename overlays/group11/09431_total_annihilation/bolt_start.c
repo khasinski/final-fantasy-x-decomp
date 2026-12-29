@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void total_annihilation_bolt_start(Bolt *bolt, float size, EgoFloat4 *position, LinkedEffectNode *end, int angle,
                                    int direction, EgoChr *target, int hitAll, EgoTgts *targets)

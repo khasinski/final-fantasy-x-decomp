@@ -2,7 +2,7 @@
  * and sound, and then updates motions and cameras. The picture darkens, and the caster, hidden at first, comes down
  * together with a prop model. A crystal of 20 parts is drawn at its place, then a flash and a particle burst follow
  * and a second prop appears. Effect 09206 is a longer version, in which the first target plays motions too. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/three_pass_mesh_state.h"
 #include "vu0.h"

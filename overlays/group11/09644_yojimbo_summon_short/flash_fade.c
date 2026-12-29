@@ -1,5 +1,5 @@
 #include "shared/yojimbo_scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);

@@ -4,7 +4,7 @@
 #include "ffx/shape_animation.h"
 #include "shared/ego/node/node_visit.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef float Vector[4];
 /* ShapeDrawParams, but the original clears its texture offset as one word. */

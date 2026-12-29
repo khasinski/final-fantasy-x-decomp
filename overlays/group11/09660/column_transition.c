@@ -5,11 +5,11 @@
 /* Overlay 09660: a dome and a column of light, one particle part that the list of timed effects starts, runs and closes. */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 #include "shared/math/vector_normalization.h"
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;

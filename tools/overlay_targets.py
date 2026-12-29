@@ -24,8 +24,8 @@ FIRST_PAL = 9044
 JP_CLOTH_RESET2 = {70, 150, 152, 178, 420, 478, 533, 570, 597}
 JP_LIBRARY_UNITS = {
     "09168_dispel__opus_runtime", "09169_dispel_underwater__opus_runtime",
-    "shared__effect_motion_sequence", "shared__ego__math__matrix_multiply_o0", "shared__init_battle_targets",
-    "shared__init_field_targets", "shared__script__opus__runtime", "shared__math__trajectory_math",
+    "shared__motion__effect_motion_sequence", "shared__ego__math__matrix_multiply_o0", "shared__target__battle_targets_init",
+    "shared__target__field_targets_init", "shared__script__opus__runtime", "shared__math__trajectory_math",
 }
 # JP uses the same unscheduled shard and triangle routines as PAL effect 0.
 JP_SOURCES = {
@@ -162,7 +162,7 @@ def variant(key, effect, unit):
         if key == "jp" and stem in JP_GCC29_UNITS:
             return "jp29effect"
         if key == "jp" and (stem == "09232_doom__init_scene" or effect == 429 and stem in (
-                "shared__apply_stored_damage", "shared__object_particle_step")):
+                "shared__battle__damage__stored_damage_apply", "shared__particle__object_particle_step")):
             return "jp29"
         if (key == "jp" and effect in (20, 98, 351, 443, 530, 531, 686)
                 and stem != "shared__transform_editor"
@@ -174,7 +174,7 @@ def variant(key, effect, unit):
             return "penance"
         if stem in EARLY_REELS:
             return "reels"
-        if stem in ("shared__projectile_move", "09436_energy_rain__backflip_plan",
+        if stem in ("shared__particle__projectile__projectile_move", "09436_energy_rain__backflip_plan",
                     "09434_spiral_cut__afterimage"):
             return "early"
     if key == "oct26" and stem in ("shared__draw__screen__split_scanlines_draw", "shared__script__opus__scanline_command"):
@@ -195,7 +195,7 @@ def variant(key, effect, unit):
     if key == "jp" and stem == "shared__ego__character__chr" and effect not in JP_CLOTH_RESET2:
         return "cloth"
     if (key == "jp" and effect not in (162, 304, 430, 596, 598)
-            and stem == "shared__reset_cloth"):
+            and stem == "shared__character__cloth_reset"):
         return "cloth"
     if key == "jp-intl" and stem in FORMATION_SCENES:
         return "formation"

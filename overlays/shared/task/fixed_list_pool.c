@@ -1,4 +1,4 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 extern P8Node g_list_node_pool[1023];
 extern u16 g_list_node_free_count;

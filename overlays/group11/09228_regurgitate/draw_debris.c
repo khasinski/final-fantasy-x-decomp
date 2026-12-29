@@ -3,4 +3,4 @@
 #define PARTICLE_COUNT 64
 #define PARTICLE_ANIMATION D_01D0C360
 #define PARTICLE_COLOR 0x70808080
-#include "shared/particle_frame_draw.inc"
+#include "shared/particle/particle_frame_draw.inc"

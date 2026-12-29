@@ -1,14 +1,14 @@
 /* Effect 09304 (Spines): The caster shoots five spines, which are particle projectiles with a trail
  * (ParticleProjectile), within three frames at the first target. Each one starts an impact particle where it arrives.
  * The first impact also plays the hit sound and applies the damage of all targets. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
-#include "shared/particle_projectile.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_projectile.h"
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/oef2_resources.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/oef2_resources.h"
+#include "shared/battle/effect_api.h"
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];
 extern s32 g_spine_extra_delay_frames[];

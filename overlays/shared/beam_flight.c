@@ -1,5 +1,5 @@
 #include "beam_projectile.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 /* 09176 beam/projectile update task (604 B). */
 
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));

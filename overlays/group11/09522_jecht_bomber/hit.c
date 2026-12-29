@@ -1,6 +1,6 @@
 /* 09522: Jecht Bomber, task of the hit: the target shakes, is pressed down and springs back. */
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 static inline void jecht_bomber_hit_step(EgoTaskCall *call, HitEffect *w)
 {

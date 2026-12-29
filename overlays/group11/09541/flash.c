@@ -1,6 +1,6 @@
 #include "ffx/particle_step.h"
-#include "shared/particle_runtime.h"
-#include "shared/resident_globals.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/battle/resident_globals.h"
 
 extern HeapMgr g_particle_heap_mgr;
 void sceVu0MulMatrix(void *a, void *b, void *c);

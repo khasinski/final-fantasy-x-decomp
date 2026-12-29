@@ -2,14 +2,14 @@
  * Two effect scripts drive it, one for the characters, one for camera and sound. One after the other the three are
  * shown, each first as a prop model (0x301A to 0x301C), then as the real character, with a flash, zoom blur and
  * particles. Then they stand by the first target and glide to their end places. The scene deals no damage. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
 #include "shared/magus_summon_work.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 #include "shared/script/scene_scripts.h"
 static inline void copy_vec(void *dst, void *src)

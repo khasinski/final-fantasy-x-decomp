@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/staggered_targets.c",
+    "src": "../../shared/target/staggered_targets.c",
     "containers": [
       9054,
       9058

@@ -1,10 +1,10 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09227
  * Load base: 0x01B00000, .text: 0x01B00648..0x01B012A8 (9 functions)
  */
-#include "shared/oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 #include "vu0.h"
-#include "shared/swallow_scene_globals.h"
+#include "shared/battle/attack/swallow_scene_globals.h"
 
 extern T6_PrOps g_particle_prop_ops[];
 extern Slot80 g_mouth_front_part;

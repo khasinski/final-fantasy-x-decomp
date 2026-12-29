@@ -2,7 +2,7 @@
  * ring_debug_callbacks.inc.c, five more). The includer defines DEBUG_STUB_A to DEBUG_STUB_E: five empty functions whose names are
  * not known. */
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void mtx_normalize_3x3(float *m)
 {

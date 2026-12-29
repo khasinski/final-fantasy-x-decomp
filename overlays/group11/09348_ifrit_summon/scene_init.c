@@ -4,7 +4,7 @@
  * one the camera. This init starts both scripts and the particle managers. */
 #include "shared/script/effect_script.h"
 #include "shared/particle_part_scene.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "scene_state.h"
 
 extern u8 g_particle_prop_ops_cfg0[];

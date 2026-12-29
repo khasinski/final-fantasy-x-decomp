@@ -1,6 +1,6 @@
 #include "shared/three_pass_mesh_state.h"
 #include "shared/math/vector_ops.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern MeshEffect09206 *g_scene_work;
 extern P8PppMgr g_particle_mgr;

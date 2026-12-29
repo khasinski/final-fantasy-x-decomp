@@ -9,7 +9,7 @@
 #include "common.h"
 #include "ffx/oef2.h"
 #include "hellbiter_scene.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];

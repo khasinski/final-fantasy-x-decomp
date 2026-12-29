@@ -1,7 +1,7 @@
-#include "shared/particle_shake.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern float g_screen_offset_x;
 extern float g_screen_offset_y;

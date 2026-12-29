@@ -1,5 +1,5 @@
-#include "shared/effect_types.h"
-#include "shared/animated_particle_slot.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 
 extern AnimatedParticleSlot *g_pool;
 extern int g_animated_particle_next_index;

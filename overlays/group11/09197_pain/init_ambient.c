@@ -1,7 +1,7 @@
 #include "ambient_light.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
-#include "shared/effect_targets.h"
+#include "shared/target/effect_targets.h"
 
 extern EgoClass g_ego_bg_amb_class; /* EgoBgAmb */
 extern void EgoNode_attach(EgoBgAmb **);

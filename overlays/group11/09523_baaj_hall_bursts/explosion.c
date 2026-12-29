@@ -1,5 +1,5 @@
 #include "shared/script/effect_script.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 /* 09523 spawn & stop helpers (172 B span / 168 B code, 2 funcs). */
 
 extern P8PppMgr g_ovl_mgr;

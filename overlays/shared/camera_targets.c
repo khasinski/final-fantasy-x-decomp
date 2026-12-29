@@ -1,6 +1,6 @@
-#include "paired_scene.h"
+#include "shared/battle/attack/paired_scene.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern PairedScene *g_scene;
 
 typedef struct {

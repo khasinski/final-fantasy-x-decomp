@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "blit_packet.h"
 
 extern ScanBlitPacket g_fb_capture_packet;

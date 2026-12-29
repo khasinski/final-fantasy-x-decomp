@@ -1,9 +1,9 @@
 #ifndef FFX_09441_SCENE_H
 #define FFX_09441_SCENE_H
 
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_emit_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_emit_types.h"
 #include "shared/target_track.h"
 
 /* The orbit and return callbacks reuse the same eight transform records. */

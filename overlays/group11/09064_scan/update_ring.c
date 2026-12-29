@@ -1,8 +1,8 @@
-#include "shared/particle_step.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern s32 g_scan_ring_part_tt_scene;
 extern float g_ring_part_z;
 extern float g_ring_part_z_speed;

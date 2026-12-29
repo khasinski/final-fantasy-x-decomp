@@ -1,5 +1,5 @@
 /* Battle-effect overlay 09419: byte-exact C helpers and callbacks. */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern int g_effect_frame;
 extern char g_msg_s2_splash_close[];

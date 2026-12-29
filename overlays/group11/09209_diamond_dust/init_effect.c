@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 extern int g_ready_sent;
 extern u8 g_sound_oef2_data[]; /* 0x01BEEEF0 */

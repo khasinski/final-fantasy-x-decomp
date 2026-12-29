@@ -1,7 +1,7 @@
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "shot_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;

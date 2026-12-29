@@ -1,12 +1,12 @@
 /* Effect 09290 (Toxic Spray, Venom): A particle flies in an arc from the caster to the first target in 20 frames.
  * When it arrives, all targets take the damage and a splash starts. Drops of the splash that reach the ground leave
  * up to 12 puddles there. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
 
 #include "vu0.h"
 #include "spray_state.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "scene.h"
 
 extern u8 g_ovl_buf[];

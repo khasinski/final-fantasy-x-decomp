@@ -6,7 +6,7 @@
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/objects.h"
 #include "shared/ego/character/tgts.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/math/chr_pos2.h"
 #include "ego_ovr_mat.h"
 

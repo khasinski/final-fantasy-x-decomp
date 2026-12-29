@@ -2,7 +2,7 @@
  * frames after the one before, it starts one particle effect with a sound, turned with the target. Each particle
  * applies the result of the command to its own target after 20 frames, and the effect ends when all particles are
  * done. 09616 is the version with smaller particles. */
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/effect_messages.h"
 
 extern u8 g_ovl_buf[];

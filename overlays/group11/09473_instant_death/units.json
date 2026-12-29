@@ -2109,7 +2109,7 @@
     ]
   },
   {
-    "src": "../../shared/object_particle_step.c",
+    "src": "../../shared/particle/object_particle_step.c",
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
       "-O2",
@@ -2225,7 +2225,7 @@
     ]
   },
   {
-    "src": "../../shared/particle_free.c",
+    "src": "../../shared/particle/particle_free.c",
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
       "-O2",

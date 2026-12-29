@@ -1,5 +1,5 @@
-#include "shared/animated_particle.h"
-#include "shared/effect_api.h"
+#include "shared/particle/animated/animated_particle.h"
+#include "shared/battle/effect_api.h"
 
 
 void anim_particle_spawn(AnimatedParticle *p, ShapeAnimation *a)

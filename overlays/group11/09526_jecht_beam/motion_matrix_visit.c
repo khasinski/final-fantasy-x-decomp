@@ -1,6 +1,6 @@
 #include "beam.h"
 #include "shared/ego/node/short_visit.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void sceVu0InterVector(void *, void *, void *, float);
 

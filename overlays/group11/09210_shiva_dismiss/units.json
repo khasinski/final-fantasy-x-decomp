@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/hide_caster.c",
+    "src": "../../shared/character/caster_hide.c",
     "containers": [
       9210,
       9352

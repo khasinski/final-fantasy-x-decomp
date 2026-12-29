@@ -1,4 +1,4 @@
-#include "shared/frame_particle.h"
+#include "shared/particle/frame_particle.h"
 #include "vu0.h"
 
 extern FrameParticle *regurgitate_debris_alloc(void);

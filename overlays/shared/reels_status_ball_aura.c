@@ -1,4 +1,4 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 
 extern s32 g_status_ball_aura_particle_ids[];
 extern float g_status_ball_aura_scales[];

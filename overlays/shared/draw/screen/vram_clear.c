@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 /* Shared 09146-family overlay setup (144 B). */
 
 extern int g_ovl_arg;

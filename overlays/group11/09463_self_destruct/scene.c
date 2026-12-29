@@ -1,4 +1,4 @@
-#include "shared/character_path.h"
+#include "shared/character/character_path.h"
 /* 09463 wait/transition task (200 B, 09463 @ 0x01B00D58). */
 
 #include "shared/task/task_transition.h"

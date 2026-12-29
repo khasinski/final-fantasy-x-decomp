@@ -3,7 +3,7 @@
  */
 #include "shared/ego/objects.h"
 #include "elemental_spell.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_caster_id;
 extern ModelLight g_bg_light;

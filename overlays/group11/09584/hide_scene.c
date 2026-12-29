@@ -1,8 +1,8 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09584: 0x01B010D8..0x01B01554 */
 #include "ffx/chr_shade.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "particle_state.h"
 
 extern Slot80 g_seymour_parts[];

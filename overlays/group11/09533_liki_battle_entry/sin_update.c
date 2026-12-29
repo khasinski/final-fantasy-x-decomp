@@ -1,7 +1,7 @@
 #include "ffx/particle_step.h"
 /* Battle-effect overlay 09533: byte-exact C helpers and callbacks. */
-#include "shared/particle_runtime.h"
-#include "shared/resident_globals.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/battle/resident_globals.h"
 
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;

@@ -1,4 +1,4 @@
-#include "motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/task/task_transition.h"
 #include "bribe_scene_globals.h"
 

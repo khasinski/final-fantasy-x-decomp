@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/camera/shake_visit_message.h"
 
 extern void MsScreenOffset(float, float);

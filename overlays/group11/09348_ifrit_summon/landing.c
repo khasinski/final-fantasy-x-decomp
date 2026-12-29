@@ -2,7 +2,7 @@
 #include "shared/draw/screen/screen_projection.h"
 
 #include "shared/math/vector_ops.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 extern u8 g_particle_mgr_cfg2;
 extern PartScene9348 *g_scene_work;
 

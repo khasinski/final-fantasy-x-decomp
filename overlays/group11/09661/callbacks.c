@@ -3,10 +3,10 @@
  * Shared vector/matrix, particle scene, and timed callback helpers.
  */
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 extern int g_motion_ready;

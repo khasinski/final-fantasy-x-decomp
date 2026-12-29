@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 extern int D_01B00534;
 extern int D_01B00538;
 extern int g_motion_ready;
@@ -24,7 +24,7 @@ extern int timed_effect_ring_end(void *);
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_preincrement.inc.c"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_globals.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

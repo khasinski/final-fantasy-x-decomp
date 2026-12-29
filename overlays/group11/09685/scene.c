@@ -8,8 +8,8 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "scene_state.h"
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;

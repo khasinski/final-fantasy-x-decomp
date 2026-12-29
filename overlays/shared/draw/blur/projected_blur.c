@@ -1,7 +1,7 @@
 #include "shared/ego/node/short_visit.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 #include "blur_node.h"
 #include "ffx/types.h"

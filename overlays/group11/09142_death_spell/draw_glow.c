@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_glow_local_mtx[4][4], g_glow_light_mtx[4][4];
 #include "shared/glow_model_draw.h"
 #include "shared/reaper_scene_globals.h"

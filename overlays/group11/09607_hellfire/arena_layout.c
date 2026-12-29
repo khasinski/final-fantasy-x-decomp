@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "vu0.h"
 
 extern s32 g_caster_motion_seq_done;

@@ -1,8 +1,8 @@
 #include "shared/diamond_dust_scene.h"
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern DiamondDustScene *g_scene_work;
 extern s32 g_alt_ice_block_scenes[];

@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ffx/gs_env.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern GsEnvPacket g_gs_env_restore_packet;
 

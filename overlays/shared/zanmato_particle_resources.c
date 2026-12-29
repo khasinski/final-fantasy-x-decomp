@@ -1,5 +1,5 @@
 #include "ffx/types.h"
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern void *g_PppCurrentHeapMgr;
 extern P8Node g_list_node_pool[1023];

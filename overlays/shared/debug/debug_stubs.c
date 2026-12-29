@@ -4,7 +4,7 @@
 
 #include "shared/math/vector_normalization.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 float vec3_normalize_len(float *v)
 {
     OVL_VEC3_NORMALIZE_LEN_BODY(v);

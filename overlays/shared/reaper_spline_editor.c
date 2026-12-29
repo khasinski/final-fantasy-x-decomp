@@ -1,8 +1,8 @@
 /* Debug spline point editor for 09142 (0x01B042B0..0x01B04480) and 09395 (0x01B055B8..0x01B05788). */
 #include "shared/ego/node/node.h"
 
-#include "resident_api.h"
-#include "resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "reaper_scene_globals.h"
 
 extern s32 g_debug_spline_point_index;

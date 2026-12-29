@@ -1,7 +1,7 @@
 #include "light_manager.h"
 #include "shared/math/effect_interpolation.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void Sg_LightSetDir(int, void *);
 extern void Sg_LightSetColor(int, void *);

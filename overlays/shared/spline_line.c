@@ -1,5 +1,5 @@
 #include "common.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 
 #define SPLINE_INIT_LINE spline_init_linear_segment

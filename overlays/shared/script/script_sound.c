@@ -1,5 +1,5 @@
 #include "effect_script_commands.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void effect_target_set_draw_en_effect(int target, int on);
 void effect_se_play(void *resource, int sound, int pan, int volumeScale);

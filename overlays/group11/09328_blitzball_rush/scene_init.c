@@ -1,16 +1,16 @@
 /* Effect 09328 (Blitzball Rush): the caster throws a quick series of balls. The init launches 14 balls that miss and
  * spread out in front of the caster, and one ball per hit at targets drawn at random. A ball that reaches its target
  * starts a particle that applies damage to this target; the others start one where they touch the ground. After each
- * impact a ball bounces off and fades (shared/projectile_bounce.c, shared with Doze Ball). */
-#include "shared/motion_sequence.h"
-#include "shared/particle_flight.h"
-#include "shared/bounce_particle.h"
-#include "shared/particle_config.h"
+ * impact a ball bounces off and fades (shared/particle/projectile/projectile_bounce.c, shared with Doze Ball). */
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_flight.h"
+#include "shared/particle/bounce_particle.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "resources.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern u8 g_work_mem[];

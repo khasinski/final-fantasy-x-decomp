@@ -1,5 +1,5 @@
 #include "common.h"
-#include "effect_targets.h"
+#include "shared/target/effect_targets.h"
 
 struct Chr;
 

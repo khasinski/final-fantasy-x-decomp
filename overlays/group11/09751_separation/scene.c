@@ -3,7 +3,7 @@
  * The effect shows a part of the model at the start and hides it at the end. It ends with the last motion and applies
  * no damage itself. */
 /* The earlier effect cues two sounds without playing them or changing model visibility. */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/particle_step.h"
 #include "shared/penance_actor.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09751

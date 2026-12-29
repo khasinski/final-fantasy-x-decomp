@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/effect_targets.h"
+#include "shared/target/effect_targets.h"
 
 extern s32 g_target_dies;
 extern float g_screen_color_scale;

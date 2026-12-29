@@ -1,4 +1,4 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
 extern s32 g_elem_ball_aura_particle_ids[];
 extern float g_elem_ball_aura_scales[];

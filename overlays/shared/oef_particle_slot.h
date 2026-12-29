@@ -1,7 +1,7 @@
 #ifndef FFX_OEF_PARTICLE_SLOT_H
 #define FFX_OEF_PARTICLE_SLOT_H
 
-#include "oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 #include "ffx/types.h"
 
 /* OEF helpers use the same 0x80-byte slot as the particle runtime.

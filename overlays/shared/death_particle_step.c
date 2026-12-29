@@ -1,7 +1,7 @@
-#include "particle_step.h"
-#include "particle_runtime.h"
-#include "resident_api.h"
-#include "resident_globals.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 
 extern float g_reaper_scale;
 extern float g_target_part_scale;

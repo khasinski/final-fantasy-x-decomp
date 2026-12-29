@@ -1,5 +1,5 @@
 #define TARGET_GROUP_SPECIAL_CENTER
-#include "target_group.h"
+#include "shared/target/target_group.h"
 #include "enemy_hammer_scene_globals.h"
 #include "shared/ego/task_and_control_init.h"
 

@@ -2,12 +2,12 @@
  * ids are the others; all start hidden. One script runs the characters and effects, a second one the camera and
  * sounds. Three models grow at three places, then a glow and a trail follow the weapon of the first target. Then the
  * sisters replace the models one by one, each with a flash and blur. Effect 09646 uses the same models. */
-#include "particle_config.h"
-#include "motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/math/vector_ops.h"
 #include "magus_summon_scene_work.h"
 #include "shared/script/scene_scripts.h"

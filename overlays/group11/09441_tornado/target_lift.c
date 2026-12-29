@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/math/effect_interpolation.h"
 
 void tornado_targets_lift_task(P8Task *task) {

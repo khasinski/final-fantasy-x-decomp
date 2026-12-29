@@ -1,7 +1,7 @@
-#include "reels_scene_work.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void reels_attack_ball_flight_task_with_return(P8Task *);
 extern void particle_fade_out_60f_tick(P8PObj *);
 extern void effect_caster_weapon_get_pos(void *);

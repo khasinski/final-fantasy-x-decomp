@@ -2,8 +2,8 @@
 #define FFX_09360_SCENE_H
 
 #include "shared/color/color_track.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 
 /* Scene work of spark_death (09360). */
 typedef struct {

@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09584: 0x01B01630..0x01B01850 */
 
 extern Slot80 g_swarm_parts[];

@@ -1,5 +1,5 @@
 /* One function shared by containers 09194, 09647: the includer defines SHARED_FN and declares the globals. */
-#include "energy_ray_beam.h"
+#include "shared/particle/beam/energy_ray_beam.h"
 
 /* The type of the beam; 09647 names the short one. */
 #ifndef SHARED_BEAM

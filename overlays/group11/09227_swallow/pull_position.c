@@ -1,5 +1,5 @@
-#include "shared/resident_api.h"
-#include "shared/swallow_scene_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/attack/swallow_scene_globals.h"
 /* Scale the effect direction and translate it to the target position. */
 
 void swallow_eval_pull_pos(float *p, float scale)

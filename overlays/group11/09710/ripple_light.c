@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 extern float g_yuna_ripple_light_y;
 extern float g_tidus_ripple_light_y;
 extern Slot80 g_ripple_light_parts[];
@@ -16,7 +16,7 @@ extern int effect_debug_log(char *, ...);
 #define SHARED_S1 effect_debug_log
 #define SHARED_S2 g_msg_s1_hamon_light_init
 #define SHARED_S3 g_effect_frame
-#include "shared/lake_ripple_light_init.inc.c"
+#include "shared/battle/environment/lake_ripple_light_init.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -29,7 +29,7 @@ extern int effect_debug_log(char *, ...);
 #define SHARED_S4 g_yuna_ripple_light_y
 #define SHARED_S5 g_tidus_chr
 #define SHARED_S6 g_tidus_ripple_light_y
-#include "shared/lake_ripple_light_update.inc.c"
+#include "shared/battle/environment/lake_ripple_light_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

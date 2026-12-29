@@ -1,6 +1,6 @@
 #include "shared/camera/camera_types.h"
 #include "shared/ego/node/attach.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 /* Arguments of EgoCam_init_no_pause, see shared/ego/camera/camera.h. */

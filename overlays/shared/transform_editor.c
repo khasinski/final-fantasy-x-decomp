@@ -1,10 +1,10 @@
 /* Debug controller transform editor for 09142 (0x01B03598..0x01B03AC8) and 09395 (0x01B048A0..0x01B04DD0). */
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/debug/debug_pad.h"
 #include "reaper_scene_globals.h"
-#include "resident_globals.h"
+#include "shared/battle/resident_globals.h"
 extern u16 g_debug_pad_prev_up;
 extern char g_msg_world_move[];
 extern char g_msg_view_move[];

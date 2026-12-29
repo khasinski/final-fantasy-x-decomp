@@ -1,6 +1,6 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern ParticleScene9649 *g_scene_work;
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void *effect_camera_get_slot(int);

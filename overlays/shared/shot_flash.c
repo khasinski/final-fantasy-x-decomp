@@ -1,5 +1,5 @@
-#include "shot_scene.h"
-#include "resident_api.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
+#include "shared/battle/resident_api.h"
 
 extern void *op_flash_ot(u8 *p, u32 col, u8 alphaLow, u8 alphaHigh);
 

@@ -1,6 +1,6 @@
 #include "shared/math/vector_ops.h"
 #include "shared/diamond_dust_scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern DiamondDustScene *g_scene_work;
 

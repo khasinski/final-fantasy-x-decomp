@@ -1,12 +1,12 @@
-#include "shared/particle_step.h"
+#include "shared/particle/particle_step.h"
 #include "ffx/types.h"
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 #include "vu0.h"
 #include "shared/math/vector_ops.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 
 extern u8 g_pppChrScale[];
 extern void *g_pppPacketPtr;

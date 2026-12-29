@@ -2,7 +2,7 @@
 #define OVL_09533_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09533. */
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
 struct Chr;
 

@@ -1,4 +1,4 @@
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
 void *particle_anim_draw_zbias(ParticleAnimation *, ShapeDrawParams *, void *, float);
 void anim_particle_spawn(AnimatedParticle *, ShapeAnimation *);

@@ -1,5 +1,5 @@
-#include "shared/burst_work.h"
-#include "shared/resident_api.h"
+#include "shared/particle/burst_work.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoIVec g_root_rot;      /* default rotation */
 extern EgoStdMat g_root_mat;    /* world */

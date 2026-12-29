@@ -1,6 +1,6 @@
 /* 09320 fade task (572 B, 09320 @ 0x01B00C18). */
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "strip_fade.h"
 
 extern StripFadeState g_strip_fade;

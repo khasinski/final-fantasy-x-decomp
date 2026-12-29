@@ -1,9 +1,9 @@
 #ifndef OVL_09393_SCENE_H
 #define OVL_09393_SCENE_H
 
-#include "sound_and_fade.h"
-#include "effect_types.h"
-#include "particle_shake.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/particle_shake.h"
 
 typedef struct {
     u8 pad0000[0x4C0];

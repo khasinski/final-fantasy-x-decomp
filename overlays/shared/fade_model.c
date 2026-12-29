@@ -1,5 +1,5 @@
 #include "bahamut_summon_scene.h"
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern BahamutSummonWork *g_scene_work;
 void bahamut_summon_draw_fading_model(void);

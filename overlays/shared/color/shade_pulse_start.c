@@ -1,6 +1,6 @@
 /* Shared 09145-family color fade spawner (76 B). */
-#include "shared/effect_api.h"
-#include "shared/target_shade_pulse.h"
+#include "shared/battle/effect_api.h"
+#include "shared/target/target_shade_pulse.h"
 
 extern void effect_target_shade_pulse_task(P8Task *);
 

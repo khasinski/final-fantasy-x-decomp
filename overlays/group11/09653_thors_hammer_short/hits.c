@@ -1,6 +1,6 @@
 #include "ffx/oef2.h"
 #include "shared/thors_hammer_short_scene_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoVec g_target_part_vecs[2][8];         /* positions and scales of the hits */
 extern EgoStdMat g_target_part_mats[8];

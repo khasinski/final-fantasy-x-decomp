@@ -4,7 +4,7 @@
 typedef MeshEffect09630 MeshSceneWork;
 #include "shared/mesh_blend.inc.c"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern MeshEffect09630 *g_scene_work;
 extern void *g_shiva_mdc;
 extern void *g_prop_mdc;

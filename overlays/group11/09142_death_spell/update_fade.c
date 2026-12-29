@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/chr_shade.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void *g_reaper_chr;
 extern s32 g_target_dies;
 extern float g_reaper_alpha;

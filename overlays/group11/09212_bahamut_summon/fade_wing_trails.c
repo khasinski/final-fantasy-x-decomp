@@ -1,4 +1,4 @@
-#include "shared/model_trail.h"
+#include "shared/particle/trail/model_trail.h"
 
 extern FadeScene *g_scene_work;
 

@@ -1,7 +1,7 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_shake.h"
-#include "shared/effect_types.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/battle/effect_types.h"
 #include "common.h"
 #include "effect_runtime.h"
 

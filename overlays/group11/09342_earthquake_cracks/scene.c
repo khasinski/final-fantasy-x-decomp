@@ -2,8 +2,8 @@
 #include "shared/task/task_transition.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 extern s32 g_target_count;
 extern P8Motion g_caster_motion_seq;
 extern TargetMotion_09342 g_target_launches[];

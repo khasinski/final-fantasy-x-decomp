@@ -1,4 +1,4 @@
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 /* 09241 tail-call helper (12 B). */
 
 

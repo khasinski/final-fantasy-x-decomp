@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern s32 g_caster_id;
 
 int ixion_summon_cleanup(void)

@@ -1,7 +1,7 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09709: 0x01B00BB8..0x01B00D30 */
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_effect_frame;
 extern char g_msg_s1_splash_hand_init[];
 

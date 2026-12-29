@@ -1,8 +1,8 @@
-#include "particle_flight.h"
+#include "shared/particle/particle_flight.h"
 #include "vu0.h"
 
 #include "particle_state.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8PObj g_ground_impact_particles[];
 

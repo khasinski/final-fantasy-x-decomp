@@ -3,7 +3,7 @@
 
 #include "shared/math/vector_types.h"
 #include "resources.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 extern s32 g_target_count;
 extern EffectScriptWord g_scene_script_code_one_target[];
 extern EffectScriptWord g_scene_script_code_two_targets_wide[];

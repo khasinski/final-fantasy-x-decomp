@@ -1,7 +1,7 @@
 struct Oef2Hdr;
 #include "shared/ego/camera/camera.h"
 #include "shared/ego/objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 #include "shared/ego/camera/camera_scene.h"
 

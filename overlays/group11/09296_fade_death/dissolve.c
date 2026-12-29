@@ -1,4 +1,4 @@
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 /* 09296 callback helper (40 B). */
 
 

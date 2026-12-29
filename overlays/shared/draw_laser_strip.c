@@ -1,7 +1,7 @@
-#include "trail_effect.h"
+#include "shared/particle/trail/trail_effect.h"
 #include "ffx/model_draw.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void *g_SgPacketPtr;
 extern void *g_ego_packet_ptr;
 extern u8 g_ego_camera_mtx[];

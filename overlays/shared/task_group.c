@@ -1,4 +1,4 @@
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern P8Task *g_task_list_head;
 extern P8Task *g_task_free_ring;

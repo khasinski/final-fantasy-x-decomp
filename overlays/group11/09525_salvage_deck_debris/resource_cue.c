@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u32 *g_mem_snapshot_top;
 extern u32 *g_mem_snapshot_end;
 extern u32 *g_mem_snapshot_wk;

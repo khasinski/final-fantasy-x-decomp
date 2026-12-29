@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/yojimbo_scene.h"
 #include "shared/math/vector_ops.h"
 

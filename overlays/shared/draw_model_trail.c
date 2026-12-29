@@ -1,9 +1,9 @@
-#include "model_trail.h"
+#include "shared/particle/trail/model_trail.h"
 #include "vu0.h"
 #include "ffx/types.h"
 
-#include "resident_api.h"
-#include "effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 static __inline__ TrailPoint4 *trailPosition(ModelTrail *trail, int index)
 {
     return (TrailPoint4 *)(index * sizeof(TrailPoint4) + (uptr)trail + ((u8 *)&((ModelTrail *)0)->pos - (u8 *)0));

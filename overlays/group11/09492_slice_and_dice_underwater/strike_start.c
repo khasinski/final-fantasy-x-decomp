@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 D_01B00540[];
 extern const P8MotCmd D_01B005A0[];

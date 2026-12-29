@@ -1,6 +1,6 @@
 /* Shared 09098-family tail-call helpers (76 B, 5 functions). */
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern void effect_apply_damage(int, int);
 

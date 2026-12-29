@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 struct Chr;
 extern struct Chr *g_monster4_chr;

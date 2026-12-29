@@ -1,5 +1,5 @@
 #include "shared/draw/mdc_draw.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 #include "ffx/oef2.h"
 extern void *g_effect_oef2;

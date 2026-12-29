@@ -1,7 +1,7 @@
 #include "color_track.h"
 /* Shared 09518-family RGBA color lerp task update (300 B, 68 containers). */
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern void effect_task_free(P8Task *);
 extern void *op_flash_ot(u8 *p, unsigned int col, u8 a2, u8 a3);

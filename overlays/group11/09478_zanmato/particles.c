@@ -1,4 +1,4 @@
-#include "shared/paired_scene.h"
+#include "shared/battle/attack/paired_scene.h"
 
 extern u8 *g_ppp_packet_buf;
 extern Scene9478 *g_scene;

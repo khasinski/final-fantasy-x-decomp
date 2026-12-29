@@ -1,4 +1,4 @@
-#include "shared/target_types.h"
+#include "shared/target/target_types.h"
 #include "shared/ego/character/character_commands.h"
 
 /* In this early script the character methods receive only an id or handle

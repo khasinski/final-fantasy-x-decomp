@@ -1,7 +1,7 @@
 #include "ffx/types.h"
 #include "task_and_control_init.h"
 #include "ffx/model_draw.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoOmd *node;

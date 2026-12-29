@@ -2,10 +2,10 @@
  * motions of the caster; shot_start.c starts a particle at bone 11 of the caster and throws a spinning seed model
  * from there at the target. On the hit shot.c starts the hit particles, sound and vibration and applies the
  * damage; the seed bounces back, falls to the ground and fades out. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 #include "ffx/oef2.h"
 

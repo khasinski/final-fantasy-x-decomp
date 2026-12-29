@@ -2,7 +2,7 @@
  * target to the caster in 12 frames, draws its trail and scatters small particles. On arrival it starts the burst at
  * the caster. The task is started by the init in shared/drain_scene.c. Also used by 09179 (Osmose under water). */
 #include "beam_projectile.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));

@@ -1,4 +1,4 @@
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_screen_brightness;
 
 extern void reaper_reset_calc_norm(void);

@@ -1,4 +1,4 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern u8 g_effect_oef2_data[];
 

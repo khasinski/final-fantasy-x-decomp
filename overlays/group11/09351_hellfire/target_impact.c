@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "scene_state.h"
 
 extern ParticleScene9351 *g_scene_work;

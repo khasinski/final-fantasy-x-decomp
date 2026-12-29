@@ -1,8 +1,8 @@
 #include "common.h"
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 #include "shared/math/random_unit.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern AnimatedParticle *anim_particle_pool_alloc(AnimatedParticlePool *pool, ShapeAnimation *anim);
 

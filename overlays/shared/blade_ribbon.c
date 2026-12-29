@@ -1,5 +1,5 @@
 #include "shared/script/effect_script.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "slice_api.h"
 
 extern PairedScene *g_scene;

@@ -1,6 +1,6 @@
 #include "shared/script/effect_script.h"
 #include "ffx/oef2.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern u8 g_work_mem[];
 extern Oef2Hdr g_effect_oef2_data;

@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Overlay 09709: particle update and cleanup callbacks. */
 extern int g_effect_frame;
 extern char g_msg_s1_splash_rise_close[];

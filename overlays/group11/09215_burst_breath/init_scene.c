@@ -3,8 +3,8 @@
  * other and fires a burst that flies at it and sprays sparks; each target takes damage when its burst arrives. The
  * effect ends when all shots, the motion and the particles are done. */
 #include "target_sequence.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 /* 09215 effect init (296 B). */
 
 extern u8 g_ovl_buf[];

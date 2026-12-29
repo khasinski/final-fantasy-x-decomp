@@ -1,4 +1,4 @@
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/yojimbo_scene.h"
 
 extern void *effect_target_get_handle(int);

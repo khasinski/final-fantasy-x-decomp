@@ -1,7 +1,7 @@
 #ifndef OVL_09654_EXTERNS_H
 #define OVL_09654_EXTERNS_H
 
-#include "paired_scene.h"
+#include "shared/battle/attack/paired_scene.h"
 
 /* Shared extern declarations for overlay container 09654. */
 extern void *zanmato_slice_target_mesh(void *, void *, void *, void *, void *, void *, void *, void *, void *);

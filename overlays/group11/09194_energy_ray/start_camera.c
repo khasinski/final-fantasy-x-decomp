@@ -1,5 +1,5 @@
-#include "shared/energy_ray_scene.h"
-#include "shared/aeon_attack_scene_globals.h"
+#include "shared/particle/beam/energy_ray_scene.h"
+#include "shared/battle/aeon_attack_scene_globals.h"
 
 extern EgoTask g_camera_task;
 extern u8 g_screen_blur[];

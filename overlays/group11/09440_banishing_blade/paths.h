@@ -2,11 +2,11 @@
 #define FFX_09440_PATHS_H
 
 #include "vu0.h"
-#include "shared/effect_types.h"
-#include "shared/sound_and_fade.h"
-#include "shared/animated_trail.h"
+#include "shared/battle/effect_types.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/trail/animated_trail.h"
 #include "shared/color/color_track.h"
-#include "shared/hit_sound.h"
+#include "shared/sound/hit_sound.h"
 #include "shared/draw/vu0_overlay.h"
 
 typedef float Vec[4];

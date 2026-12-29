@@ -1,9 +1,9 @@
 /* 09215 particle burst callback (560 B). */
 
-#include "shared/particle_projectile.h"
-#include "shared/shape_particle.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_projectile.h"
+#include "shared/particle/shape_particle.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8PppMgr g_ovl_mgr;
 

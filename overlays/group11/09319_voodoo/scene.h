@@ -1,8 +1,8 @@
 #ifndef OVL_09319_SCENE_H
 #define OVL_09319_SCENE_H
 
-#include "shared/sound_and_fade.h"
-#include "shared/effect_types.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
 
 typedef struct {
     P8Vec cloneRot;               /* 0x000 */

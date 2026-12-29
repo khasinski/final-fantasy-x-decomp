@@ -3,10 +3,10 @@
  * stands on. Between them draw_beam.c moves four rotating shapes with trails in 20 frames from the target to
  * the caster. The effect ends when all particles are done. */
 #include "rotating_beam.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/math/effect_interpolation.h"
 #include "vu0.h"
-#include "shared/beam_scene_globals.h"
+#include "shared/particle/beam/beam_scene_globals.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_beam_sound_cmds[];

@@ -2,12 +2,12 @@
  * The scene script dims and shakes the screen, draws a texture that scrolls over the model of the caster, lets motes
  * rise from five of its bones, starts particles at two more bones and at last brings the lights back. It applies no
  * damage. The other Metamorphosis (607E) is 09392. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 
 extern u8 g_work_mem[];

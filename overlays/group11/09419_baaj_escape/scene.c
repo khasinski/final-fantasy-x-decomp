@@ -4,8 +4,8 @@
  * effects are at fixed places. No battle command uses it. */
 #include "shared/task/timed/timed_effect.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "effect_runtime.h"
 extern void *g_ppp_packet_buf;
 extern void *g_anim_particle_packet_buf;

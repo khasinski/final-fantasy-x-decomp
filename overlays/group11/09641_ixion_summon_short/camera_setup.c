@@ -1,7 +1,7 @@
 #include "shared/camera/camera_commands.h"
 #include "shared/ego/camera/cam_type.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 extern EgoClass g_ego_cam_class; /* EgoCam */

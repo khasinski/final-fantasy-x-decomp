@@ -2,7 +2,7 @@
  * for the overdrive input, puts a glow on the caster's weapon, and then sends particles from the caster to the first
  * target on curved paths: four with a good input, three otherwise (four_paths.c, three_paths.c).
  * Each leaves a particle where it arrives, and the first one applies the damage to all targets. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09440 (0x01B01868..0x01B0227C)
  * .text: 15 functions (2,580 bytes)
  */
@@ -11,7 +11,7 @@
 #include "paths.h"
 #include "shared/math/effect_interpolation.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 #include "vu0.h"
 extern void *g_shape_packet_ptr;

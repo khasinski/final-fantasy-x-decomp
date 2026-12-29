@@ -1,6 +1,6 @@
 #include "blur_track.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 
 extern void effect_screen_blur_task(P8Task *);
 

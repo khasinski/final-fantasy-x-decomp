@@ -1,4 +1,4 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "shared/triangle_state.h"
 /* 09724 main update (236 B). */
 

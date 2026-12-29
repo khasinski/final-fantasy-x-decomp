@@ -2,13 +2,13 @@
  * the target's model and darker colors; doll_motion.c lets it grow to a small size in front of the caster, starts
  * a particle at the doll and one at the target that applies the damage to all targets, and at the end presses the
  * doll flat until it vanishes. The size of the doll depends on which character is the target. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "ffx/oef2.h"
 #include "scene.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern u8 g_particle_prop_ops[];

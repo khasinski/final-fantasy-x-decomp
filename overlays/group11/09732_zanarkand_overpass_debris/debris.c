@@ -1,10 +1,10 @@
-#include "shared/animated_particle_slot.h"
-#include "shared/particle_config.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/particle/particle_config.h"
 #include "shared/script/effect_script.h"
-#include "shared/particle_spawn.h"
+#include "shared/particle/particle_spawn.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern ParticleSpawnScene *g_scene_work;
 extern ParticleSpawn g_explosion_spawn_table[];
 extern P8PppMgr g_particle_mgr;

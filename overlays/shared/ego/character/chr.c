@@ -4,7 +4,7 @@
  * Every command handler takes its argument block in s0 (`register`); the dead `r = 0;` stores
  * are in the original code (-O0 keeps them). */
 #include "character_commands.h"
-#include "shared/character_node_init.h"
+#include "shared/character/character_node_init.h"
 
 float ego_vec3_len(P5Vec *v);
 void EgoCtrl_init(EgoChrArgs *a);

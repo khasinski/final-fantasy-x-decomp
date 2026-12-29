@@ -1,7 +1,7 @@
 #ifndef FFX_TASK_TRANSITION_H
 #define FFX_TASK_TRANSITION_H
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 /* The top callback consumes the countdown stored on its owning task. */
 static inline void SetTaskCountdown(P8Task *task, int frames, P8TaskFn callback)

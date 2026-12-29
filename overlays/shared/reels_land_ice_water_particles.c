@@ -1,7 +1,7 @@
-#include "reels_scene_work.h"
-#include "animated_particle_slot.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern s32 g_SgFrameCount;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);

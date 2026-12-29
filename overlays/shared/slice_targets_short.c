@@ -1,4 +1,4 @@
-#include "paired_scene.h"
+#include "shared/battle/attack/paired_scene.h"
 
 typedef Scene9654 ZanmatoScene;
 

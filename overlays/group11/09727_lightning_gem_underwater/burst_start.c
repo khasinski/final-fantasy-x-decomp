@@ -1,8 +1,8 @@
 /* Effect 09727 (Rolling Thunder, Lightning Bolt, Thunderblast, Lightning Gem, underwater): Starts one hit on a
  * target: a particle at a slightly random position, its sound, and a task that adds a second particle and deals the
  * damage after 1 second. Unlike 09726 it treats all targets as flying. The scene task in 09726 calls it once per hit. */
-#include "shared/burst_work.h"
-#include "shared/resident_api.h"
+#include "shared/particle/burst_work.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoIVec g_root_rot;      /* default rotation */

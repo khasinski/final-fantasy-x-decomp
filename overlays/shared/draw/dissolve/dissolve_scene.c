@@ -1,12 +1,12 @@
 #include "vu0.h"
 #include "ffx/model_work.h"
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
-#include "shared/shape_particle.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/shape_particle.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "dissolve_scene_globals.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 typedef struct DissolveSphere {
     u_long128 pos;

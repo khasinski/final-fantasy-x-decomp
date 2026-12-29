@@ -3,9 +3,9 @@
  * 09603, the elemental and status shots, Aurochs Shot and Attack Reels: all of them hold the same effect scripts, and
  * a table that differs per container selects the one that is played. */
 #include "shared/script/effect_script.h"
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 #include "ffx/oef2.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shot_effect_runtime.h"
 
 extern u8 g_extra_tex_oef2_data[];

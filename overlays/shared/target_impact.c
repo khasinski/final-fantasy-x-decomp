@@ -1,7 +1,7 @@
-#include "particle_flight.h"
-#include "resident_api.h"
+#include "shared/particle/particle_flight.h"
+#include "shared/battle/resident_api.h"
 #include "particle_state.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 
 #ifndef ARG_A2
 #define ARG_A2 0

@@ -4,15 +4,15 @@
  * script is done and all particles are gone. */
 #include "shared/script/effect_script.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_shake.h"
+#include "shared/particle/particle_shake.h"
 #include "shared/color/color_track.h"
 #include "shared/draw/screen/screen_projection.h"
-#include "shared/particle_config.h"
-#include "shared/animated_particle_slot.h"
-#include "shared/effect_types.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/battle/effect_types.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 typedef struct {

@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* A step that goes on at once calls the function again; the compiler makes a jump of it. */
 static inline void total_annihilation_damage_seq_step(EgoTaskCall *call, DamageSequence *w)

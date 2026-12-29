@@ -1,5 +1,5 @@
 #include "character_overlay.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "packet_state.h"
 
 struct OmdH;

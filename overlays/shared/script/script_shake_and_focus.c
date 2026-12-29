@@ -1,6 +1,6 @@
 #include "effect_script_commands.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 void effect_camera_shake_start(EffectCamera *camera, int positionSamples, int targetSamples, float positionAmplitude,
                                float targetAmplitude);

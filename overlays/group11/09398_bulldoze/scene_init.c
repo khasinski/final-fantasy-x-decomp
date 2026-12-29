@@ -3,10 +3,10 @@
  * own battle position; two dust particles are left behind on each frame of the way. bulldoze_main_task turns the
  * caster to the target shortly before it arrives and ends the effect. */
 #include "vu0.h"
-#include "shared/character_path.h"
+#include "shared/character/character_path.h"
 #include "ffx/oef2.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern u8 g_particle_prop_ops[];

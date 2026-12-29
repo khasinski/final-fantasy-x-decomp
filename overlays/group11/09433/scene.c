@@ -4,7 +4,7 @@
  * comes back, the sprites stop, and the scene ends with the motion. No command record names this effect. */
 #include "shared/ego/objects.h"
 #include "attachment.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Scene in which the fiend appears. */
 typedef struct SpawnScene {

@@ -3,8 +3,8 @@
 
 #include "shared/draw/blur/blur_track.h"
 #include "shared/color/color_track.h"
-#include "sound_and_fade.h"
-#include "effect_types.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_types.h"
 
 /* Work area of the Yojimbo summon, long (09474) and short (09644). The field names are guessed from their use. */
 typedef struct {

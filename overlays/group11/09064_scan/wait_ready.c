@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 extern s32 g_cue_done;
 extern s32 g_ready_sent;

@@ -1,5 +1,5 @@
 #include "sprite_emitter.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoClass g_ego_anc_bld_class; /* EgoAncBld */
 

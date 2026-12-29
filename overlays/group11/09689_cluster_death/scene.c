@@ -4,7 +4,7 @@
  * particle and a fade-out of the screen. */
 #include "death_work.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 extern s32 Ch_EffectGetEffectLevel(void *);

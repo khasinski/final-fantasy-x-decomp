@@ -1,4 +1,4 @@
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern int effect_get_caster_chr_id(void);
 extern void effect_get_caster_bone_pos_indexed(int, void *);

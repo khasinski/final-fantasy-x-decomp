@@ -2,9 +2,9 @@
  * part with its sounds starts at the ground below the first target, at the body for three listed models, and at the
  * ground height of the caster for four others. The damage comes at particle frame 30, while the map is dimmed with a
  * red tint. The underwater version is 09149. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

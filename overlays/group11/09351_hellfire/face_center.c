@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/facing_vector.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern int MsSetChrTargetDir(int id, int on, float f);
 

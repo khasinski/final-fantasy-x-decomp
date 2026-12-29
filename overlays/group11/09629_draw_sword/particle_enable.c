@@ -1,5 +1,5 @@
 #include "blade_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void draws_sword_fp_enable_task(EgoTaskCall *call)
 {

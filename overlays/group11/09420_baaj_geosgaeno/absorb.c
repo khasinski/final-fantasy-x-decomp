@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "effect_runtime.h"
 
 extern int g_s3_tt_scene;

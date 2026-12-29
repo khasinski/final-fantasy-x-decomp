@@ -1,7 +1,7 @@
 /* Overlay 09559: rank 141 debug error display and pause loop (0x01B01768..0x01B019A8). */
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef struct DBuff {
     u8 pad0[0x100];
     unsigned long clear0;

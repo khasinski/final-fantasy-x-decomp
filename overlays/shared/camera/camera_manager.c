@@ -1,6 +1,6 @@
 #include "effect_camera.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Task *g_camera_update_task;
 extern int g_effect_camera_id;

@@ -1,12 +1,12 @@
 #include "vu0.h"
 #include "shared/script/effect_script.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09643 (0x01B01D50..0x01B02324)
  * .text: 7 functions (1,492 bytes)
  */
-#include "shared/model_trail.h"
+#include "shared/particle/trail/model_trail.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern FadeScene *g_scene_work;
 extern u8 g_particle_mgr[];

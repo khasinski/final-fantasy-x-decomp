@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 extern float g_rise_splash_y;
 extern int g_effect_frame;
 struct Chr;

@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 #include "shared/math/effect_interpolation.h"
 extern void desperado_blur_shake_reset(P8PObj *);

@@ -1,6 +1,6 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "vu0.h"
 #include "shared/math/effect_interpolation.h"
 extern ParticleObjectConfig g_targets;

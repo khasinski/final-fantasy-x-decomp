@@ -2,10 +2,10 @@
  * place where bone 14 of the caster is at that moment, together with a short gray flash of the screen. The second one
  * starts after 38 frames at the first target, turned against the caster's direction, and applies the damage to all
  * targets. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/color/color_track.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 /* 09318 effect initializer (612 B). */
 

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/setup_init_runtime.c",
+    "src": "../../shared/battle/overlay_init_with_setup.c",
     "containers": [
       9109,
       9096,
@@ -937,7 +937,7 @@
     ]
   },
   {
-    "src": "../../shared/animated_draw_trail.c",
+    "src": "../../shared/particle/trail/animated_trail_draw.c",
     "containers": [
       9109,
       9053,
@@ -1765,7 +1765,7 @@
     ]
   },
   {
-    "src": "../../shared/init_particle_pool.c",
+    "src": "../../shared/particle/particle_pool_init.c",
     "containers": [
       9109,
       9097,
@@ -2718,7 +2718,7 @@
     ]
   },
   {
-    "src": "../../shared/active_particles.c",
+    "src": "../../shared/particle/animated/animated_particle_count.c",
     "containers": [
       9109,
       9097,

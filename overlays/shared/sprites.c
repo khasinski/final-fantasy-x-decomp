@@ -2,7 +2,7 @@
 #include "shared/draw/sprite_animation.h"
 #include "camera_script.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* The step function gets the frame that was drawn. */
 typedef void (*SpriteStep)(SceneSlot80 *, ShapeFrame *);

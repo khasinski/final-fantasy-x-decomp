@@ -1,4 +1,4 @@
-#include "shared/oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 #include "debug_input.h"
 #include "debris.h"
 #include "ffx/types.h"

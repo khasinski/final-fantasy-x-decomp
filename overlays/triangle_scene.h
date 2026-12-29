@@ -1,7 +1,7 @@
 #ifndef FFX_09475_TRIANGLE_SCENE_H
 #define FFX_09475_TRIANGLE_SCENE_H
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "triangle_selection.h"
 
 enum { TRIANGLE_HOLD_FRAMES = 40, TRIANGLE_FADE_FRAMES = 20 };

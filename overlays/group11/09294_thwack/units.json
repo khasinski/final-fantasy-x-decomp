@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/bounce_pool.c",
+    "src": "../../shared/particle/bounce_pool.c",
     "containers": [
       9294,
       9295,
@@ -103,7 +103,7 @@
     ]
   },
   {
-    "src": "../../shared/update_bounces.c",
+    "src": "../../shared/particle/bounces_update.c",
     "containers": [
       9294,
       9295,

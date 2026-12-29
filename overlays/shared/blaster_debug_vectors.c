@@ -1,4 +1,4 @@
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 /* Twin functions 0x01B02A28..0x01B02B7C in 09575 (0x01B02A88..0x01B02BDC in 09574). */
 extern char g_msg_vec4_entry[];
 

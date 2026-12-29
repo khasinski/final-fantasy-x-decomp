@@ -1,6 +1,6 @@
 /* 09634 trigger callback helper (20 B). */
 
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 extern void effect_target_get_bone_pos(int, int, int, void *);
 

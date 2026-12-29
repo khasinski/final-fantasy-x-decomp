@@ -6,7 +6,7 @@
 #include "shared/ego/math/look_ang.h"
 #include "anchor_emitter.h"
 #include "ambient_light.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 typedef struct {

@@ -1,6 +1,6 @@
 /* Group 11 effect 09645: start of a summoning of Anima that nothing in the overlay calls. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "shared/ego/objects.h"
 #include "ffx/oef2.h"
 

@@ -8,7 +8,7 @@
 #include "orbit.h"
 #include "sprite_emitter.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoTask task;

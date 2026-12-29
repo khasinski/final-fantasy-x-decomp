@@ -1,5 +1,5 @@
-#include "shared/particle_runtime.h"
-#include "shared/resident_api.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/battle/resident_api.h"
 
 extern Slot80 g_soul_parts[];
 extern s32 g_target_count;

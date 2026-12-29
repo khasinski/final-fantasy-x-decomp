@@ -2,13 +2,13 @@
  * six spheres; these pulse at first and then grow. Before that, particles and sparks appear around it, some at its
  * node 0x45. The map is dimmed for most of the scene. death_effect_update_task draws the copy and updates the motion
  * and the particles every frame. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/color/color_track.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 #include "shared/draw/dissolve/dissolve_scene_globals.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_caster_sound_cmds[];

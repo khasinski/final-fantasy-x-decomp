@@ -1,6 +1,6 @@
 /* Shared 09053-family helper (TU rank 180, 225 containers): copy 16-byte vector from global. */
 #include "shared/math/effect_vector_copy.h"
-#include "shared/effect_targets.h"
+#include "shared/target/effect_targets.h"
 
 extern u_long128 g_saved_back_color;
 

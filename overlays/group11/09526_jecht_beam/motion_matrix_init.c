@@ -1,6 +1,6 @@
 #include "beam.h"
 #include "shared/ego/node/attach.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoFloat4 g_ego_unit_scale_vec;
 extern EgoIVec g_root_rot;

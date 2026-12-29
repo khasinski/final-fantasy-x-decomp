@@ -1,6 +1,6 @@
 #include "ffx/model_work.h"
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 
 struct Chr;

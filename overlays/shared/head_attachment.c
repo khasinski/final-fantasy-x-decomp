@@ -2,7 +2,7 @@
  * Load base: 0x01B00000, .text: 0x01B012D8..0x01B01344 (2 functions)
  */
 #include "hellbiter_scene.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern HellbiterWork *g_scene_work;
 

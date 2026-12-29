@@ -1,7 +1,7 @@
 /* EE battle-effect overlay 09531: byte-exact C.
  * .text 0x01B00890..0x01B00964 (1 function).
  */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 extern int g_effect_frame;
 extern HeapCfg *g_particle_cfg;

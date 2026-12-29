@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "shared/math/random_unit.h"
 
 extern Slot80 g_fallrock_parts[];

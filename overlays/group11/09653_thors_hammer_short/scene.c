@@ -4,7 +4,7 @@
  * its damage when it first hits the ground, in shared/ixion_hammer_update_fall.c. */
 #include "ffx/oef2.h"
 #include "shared/thors_hammer_short_scene_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoTask task;

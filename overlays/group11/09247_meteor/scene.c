@@ -6,7 +6,7 @@
  * applies their motions, and releases the scene after the final particle finishes. */
 #include "scene.h"
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* 4-byte-aligned view of MeteorRock: 16-byte alignment from EgoVec drops 2 GCSE exprs
  * (367 -> 365 buckets) in case 10/11 and shifts 5 spill slots on the stack. */

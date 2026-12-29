@@ -8,4 +8,4 @@
 #define SPAWN_SCENE_WORK_INIT overpass_expl2_work_init
 #define SPAWN_SCENE_CLEANUP overpass_expl2_cleanup_stub
 #define SPAWN_SCENE_WORK ParticleSpawnScene3
-#include "shared/particle_spawn_scene.inc.c"
+#include "shared/particle/particle_spawn_scene.inc.c"

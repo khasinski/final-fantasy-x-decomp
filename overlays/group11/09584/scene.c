@@ -2,7 +2,7 @@
  * drive it. Flag 2 runs the main timeline: "genko" parts start at four fixed points, four of the monsters fade out,
  * and two "seymour" parts follow at frames 150 and 750. Flag 3 adds the part "tame" and a darkening that is drawn
  * behind the characters; 180 frames later the map is hidden. Flag 1 ends the effect. */
-#include "shared/particle_scene_setup.h"
+#include "shared/particle/particle_scene_setup.h"
 #include "ffx/op_timed.h"
 
 extern void *g_pppPacketPtr;
@@ -84,7 +84,7 @@ int effect_callback08_stub(void)
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_preincrement.inc.c"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_globals.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

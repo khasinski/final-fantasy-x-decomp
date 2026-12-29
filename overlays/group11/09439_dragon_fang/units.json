@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/blade_limit_overlay.c",
+    "src": "../../shared/battle/overdrive/blade_limit_overlay.c",
     "containers": [
       9438,
       9439,

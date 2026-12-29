@@ -1,11 +1,11 @@
-#include "shared/bounce_particle.h"
-#include "shared/character_path.h"
+#include "shared/particle/bounce_particle.h"
+#include "shared/character/character_path.h"
 #include "common.h"
-#include "shared/shape_particle.h"
+#include "shared/particle/shape_particle.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 struct Oef2Hdr;

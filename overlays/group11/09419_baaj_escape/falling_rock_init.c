@@ -1,4 +1,4 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern int g_effect_frame;
 extern char g_msg_s3_fallrock_init[];

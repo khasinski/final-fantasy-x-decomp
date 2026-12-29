@@ -1,5 +1,5 @@
-#include "shared/target_list_scene.h"
-#include "shared/resident_api.h"
+#include "shared/target/target_list_scene.h"
+#include "shared/battle/resident_api.h"
 
 extern TargetDamage g_target_damage[];
 

@@ -1,5 +1,5 @@
 /* One function shared by containers 09212, 09643: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-#include "model_trail.h"
+#include "shared/particle/trail/model_trail.h"
 
 void SHARED_FN(void)
 {

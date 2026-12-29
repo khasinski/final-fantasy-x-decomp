@@ -1,12 +1,12 @@
 /* Effect 09355 (Self-Destruct): init and main task of the scene. The caster moves along a path to a point 10 units in
  * front of the first target. There the explosion particle starts and applies the damage; a white flash fills the
  * screen and the caster is made invisible. The map is dimmed to half brightness meanwhile. The movement along the
- * path is in shared/character_path.c. */
-#include "shared/character_path.h"
+ * path is in shared/character/character_path.c. */
+#include "shared/character/character_path.h"
 #include "shared/color/color_track.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_explosion_sound_cmds[];

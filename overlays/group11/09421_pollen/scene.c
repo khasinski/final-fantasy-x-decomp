@@ -1,4 +1,4 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "targets.h"
 /* 09421 main update (148 B). */
 

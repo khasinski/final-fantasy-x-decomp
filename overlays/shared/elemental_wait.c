@@ -1,4 +1,4 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
 void reels_elem_wait_done(EffectScript *script) {
     TrailGroup *p = &g_scene->group;

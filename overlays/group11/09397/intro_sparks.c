@@ -1,7 +1,7 @@
 #include "shared/script/effect_script.h"
 #include "shared/task/task_vector.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 
 extern int g_flash_delay_frames[];

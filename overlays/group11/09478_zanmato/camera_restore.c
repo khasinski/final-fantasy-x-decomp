@@ -1,5 +1,5 @@
-#include "shared/paired_scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/attack/paired_scene.h"
+#include "shared/battle/resident_api.h"
 
 typedef Scene9478 ZanmatoScene;
 extern ZanmatoScene *g_scene;

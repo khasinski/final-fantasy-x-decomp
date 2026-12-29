@@ -1,5 +1,5 @@
 #include "shared/diamond_dust_scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern u8 g_particle_mgr[];

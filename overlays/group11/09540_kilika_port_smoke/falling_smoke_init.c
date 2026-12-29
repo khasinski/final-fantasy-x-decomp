@@ -1,5 +1,5 @@
 /* Battle-effect overlay 09540: 0x01B027B8..0x01B0289C */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 extern Slot80 g_smoke_fall_parts[];
 extern float g_smoke_fall_pos_table[][4];

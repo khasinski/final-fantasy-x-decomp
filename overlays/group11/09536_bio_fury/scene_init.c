@@ -2,11 +2,11 @@
  * every 60 frames. Each hit starts a particle effect with sound that applies its damage, one kind for targets on the
  * ground and another for flying ones, and tints the target green for a while. The map is darkened until the last hit
  * is over. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 #include "shade_pulse.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern unsigned char g_ovl_buf[];
 extern unsigned char *g_particle_heap_buf;

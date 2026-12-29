@@ -2,7 +2,7 @@
 #include "shared/ego/objects.h"
 #include "shared/math/vector_ops.h"
 #include "ffx/oef2.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Transform of a character: an EgoStdMat of another class. */
 typedef struct EgoChrMat {

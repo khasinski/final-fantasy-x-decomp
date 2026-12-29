@@ -1,4 +1,4 @@
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 
 struct Chr;
 

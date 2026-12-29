@@ -4,18 +4,18 @@
  * follow. At the end light, map and party are restored. */
 #include "ffx/model_work.h"
 #include "ffx/oef2.h"
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/light/light_mgr.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_shake.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_shake.h"
 #include "shared/color/color_track.h"
 #include "shared/task/task_vector.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 typedef struct {
     P8PObj parts[11];        /* 0x0000 */

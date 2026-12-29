@@ -3,7 +3,7 @@
  */
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int D_01B005D8;
 extern int D_01B005DC;
 extern int g_motion_ready;

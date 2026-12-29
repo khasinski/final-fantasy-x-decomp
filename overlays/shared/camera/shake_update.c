@@ -1,7 +1,7 @@
 #include "shared/ego/node/short_visit.h"
 #include "shared/ego/objects.h"
-#include "shared/resident_api.h"
-#include "shared/heave_scene.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/attack/heave_scene.h"
 
 extern void MsScreenOffset(float, float);
 

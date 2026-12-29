@@ -1,5 +1,5 @@
 #include "shared/particle_part_scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern PartScene9348 *g_scene_work;
 extern void ifrit_summon_debris_part1_cb(struct ScriptWork *, void *);

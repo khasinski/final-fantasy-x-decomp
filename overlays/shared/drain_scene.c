@@ -3,8 +3,8 @@
  * that sends a trail from the target to the caster. Also used by 09177 (Drain under water) and by 09178 and 09179
  * (Osmose, Mana Spring). */
 #include "beam_projectile.h"
-#include "sound_and_fade.h"
-#include "resident_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/resident_api.h"
 #include "drain_scene_globals.h"
 
 extern u8 g_ovl_buf[];

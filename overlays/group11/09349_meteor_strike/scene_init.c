@@ -2,12 +2,12 @@
  * caster to the first target and leaves a trail of sparks. Two impact parts start when it arrives, and the first of
  * them applies the damage to all targets. This init places every part and computes the arrival time from the
  * distance; the frame task and the callbacks are in scene.c and sparks.c. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_projectile.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_projectile.h"
 #include "ffx/oef2.h"
 #include "vu0.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 
 extern u8 g_heap_base[];

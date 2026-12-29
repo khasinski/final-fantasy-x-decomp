@@ -2,10 +2,10 @@
  * and the effect script, which a task runs every frame. The caster throws a slab of 18 pieces at the targets, which
  * hang high above the ground and turn slowly; there the slab breaks apart. Then the targets fall one after the other,
  * and each takes its damage when it hits the ground, with an impact effect and a screen shake. */
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/script/effect_script.h"
-#include "shared/model_particle_scene.h"
-#include "shared/resident_api.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_sound_oef2_data[];
 extern u8 g_work_mem[];

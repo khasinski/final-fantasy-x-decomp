@@ -1,6 +1,6 @@
 #include "shared/ego/node/short_visit.h"
 #include "vu0.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
 #include "shared/color/color_transition.h"

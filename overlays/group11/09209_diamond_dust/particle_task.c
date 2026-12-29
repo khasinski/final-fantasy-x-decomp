@@ -1,6 +1,6 @@
 #include "shared/diamond_dust_scene.h"
 #include "scene_globals.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void diamond_dust_particle_task(P8Task *task)
 {

@@ -1,8 +1,8 @@
 #include "ffx/types.h"
 #include "vu0.h"
 #include "ffx/model_draw_types.h"
-#include "resident_api.h"
-#include "resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern float g_scene_center[3];

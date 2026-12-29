@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/init_bone_matrix.c",
+    "src": "../../shared/character/bone_matrix_init.c",
     "containers": [
       9114,
       9115,
@@ -944,7 +944,7 @@
     ]
   },
   {
-    "src": "../../shared/arc_flags.c",
+    "src": "../../shared/particle/path/arc_flags.c",
     "containers": [
       9114,
       9190,
@@ -1136,7 +1136,7 @@
     ]
   },
   {
-    "src": "../../shared/update_bone_matrix.c",
+    "src": "../../shared/character/bone_matrix_update.c",
     "containers": [
       9114,
       9115,
@@ -2344,7 +2344,7 @@
     ]
   },
   {
-    "src": "../../shared/update_arc_target.c",
+    "src": "../../shared/particle/path/arc_target_update.c",
     "containers": [
       9114,
       9199,
@@ -2727,7 +2727,7 @@
     ]
   },
   {
-    "src": "../../shared/init_arc_emitter.c",
+    "src": "../../shared/particle/path/arc_emitter_init.c",
     "containers": [
       9114,
       9199,
@@ -2786,7 +2786,7 @@
     ]
   },
   {
-    "src": "../../shared/init_arc_target.c",
+    "src": "../../shared/particle/path/arc_target_init.c",
     "containers": [
       9114,
       9199,

@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 #include "packet_state.h"
 extern float g_ripple_surface_y;
 extern char g_msg_s1_hamon_init[];

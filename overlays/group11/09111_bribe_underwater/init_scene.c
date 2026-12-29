@@ -2,8 +2,8 @@
  * shared with 09099, then plays the caster's motion with particles on one of the caster's bones. If the command
  * ejects the target, bribe_uw_flee_start makes it move away and fade out, and the result is applied at the end;
  * otherwise it is applied at once. */
-#include "shared/character_path.h"
-#include "shared/particle_config.h"
+#include "shared/character/character_path.h"
+#include "shared/particle/particle_config.h"
 #include "shared/bribe_scene_globals.h"
 
 extern u8 g_heap_buf[];

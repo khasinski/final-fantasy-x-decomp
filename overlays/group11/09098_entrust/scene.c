@@ -1,8 +1,8 @@
 /* Effect 09098 (Entrust): starts particle part 0 at the caster and, 20 frames later, part 1 at the target, both 12
  * units above the character's position. The sound belongs to the first part. The effect ends when both parts are
  * finished. */
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

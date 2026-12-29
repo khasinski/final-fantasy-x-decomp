@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/math/random_unit.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 
 void ss_liki_spawn_smoke_particle(AnimatedParticlePool *pool, ShapeAnimation *animation, float *pos, float *dir)

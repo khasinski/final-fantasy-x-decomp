@@ -2,12 +2,12 @@
  * turns the caster to the target, loads the particles, textures and sounds, and starts the scene task. That task
  * fires one shot 0.85 seconds into the caster's motion. The seed flies in an arc to the target, bounces off, and
  * applies the damage when it hits. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/api.h"
 #include "shared/ego/character/targets_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;

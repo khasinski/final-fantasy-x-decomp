@@ -1,11 +1,11 @@
 #include "vu0.h"
 #include "shared/math/effect_interpolation.h"
-#include "shared/paired_scene.h"
-#include "shared/animated_particle_slot.h"
+#include "shared/battle/attack/paired_scene.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "shared/script/effect_script.h"
 #include "ffx/mdc_model.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 typedef unsigned long u64;
 

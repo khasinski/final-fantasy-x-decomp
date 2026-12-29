@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/oef2.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void *g_sound_cue_0;
 extern void *g_sound_cue_1;
 extern void *g_sound_cue_2;

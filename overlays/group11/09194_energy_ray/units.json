@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/update_character_matrix.c",
+    "src": "../../shared/character/character_matrix_update.c",
     "containers": [
       9194,
       9470,
@@ -162,7 +162,7 @@
     ]
   },
   {
-    "src": "../../shared/init_character_matrix.c",
+    "src": "../../shared/character/character_matrix_init.c",
     "containers": [
       9194,
       9470,

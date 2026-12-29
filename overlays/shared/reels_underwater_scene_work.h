@@ -2,9 +2,9 @@
 #define OVL_09688_SCENE_H
 
 #include "shared/color/color_track.h"
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "shared/script/effect_script.h"
-#include "trail_flight.h"
+#include "shared/particle/trail/trail_flight.h"
 
 typedef struct {
     P8PObj objects[39];

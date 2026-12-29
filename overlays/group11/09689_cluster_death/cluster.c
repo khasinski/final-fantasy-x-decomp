@@ -1,6 +1,6 @@
 #include "death_work.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 void ego_death_cluster_task(EgoTaskCall *call) {

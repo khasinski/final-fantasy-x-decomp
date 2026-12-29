@@ -1,5 +1,5 @@
 #include "ego_ovr_mat.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void EgoOvrMat_start_lerp(EgoOvrMatFade *a)
 {

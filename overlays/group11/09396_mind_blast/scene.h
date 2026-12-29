@@ -2,7 +2,7 @@
 #define OVL_09396_SCENE_H
 
 #include "shared/color/color_track.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "shared/draw/screen/screen_projection.h"
 
 typedef struct {

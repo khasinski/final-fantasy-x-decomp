@@ -1,6 +1,6 @@
 #include "shared/three_pass_mesh_state.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_effect_id;
 extern P8PppMgr g_particle_mgr;

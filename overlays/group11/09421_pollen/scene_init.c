@@ -2,13 +2,13 @@
  * spores forms above every target. Then a hit effect starts on each target, at slightly different times, and deals
  * the damage. This file sets the scene up, and pollen_main_task ends it when motion, particles and spores are
  * finished. */
-#include "shared/motion_sequence.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
 
 #include "vu0.h"
 #include "targets.h"
-#include "shared/hit_sound.h"
-#include "shared/resident_api.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

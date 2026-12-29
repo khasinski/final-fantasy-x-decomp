@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 extern int g_effect_id;
 extern u8 g_particle_mgr[];

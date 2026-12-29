@@ -1,6 +1,6 @@
 #include "shared/ego/node/short_visit.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef struct EgoMovMat {
     EgoClass *klass;
     u8 pad04[0x4];

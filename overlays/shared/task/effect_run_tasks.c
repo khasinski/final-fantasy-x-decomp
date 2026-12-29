@@ -1,4 +1,4 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 /* Shared 09053-family task runner by group id (172 B, zero debt). */
 
 extern P8Task *g_ovl_head;

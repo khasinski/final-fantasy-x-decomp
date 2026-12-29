@@ -1,5 +1,5 @@
 #include "character_overlay.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "packet_state.h"
 
 extern u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);

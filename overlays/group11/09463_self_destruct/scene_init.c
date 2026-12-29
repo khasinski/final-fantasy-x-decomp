@@ -2,9 +2,9 @@
  * (embers.c) and moves up to the first target. There an explosion particle starts, which applies the damage
  * to all targets; a color flash covers the moment and scene.c hides the caster. The map is darkened during
  * the run. */
-#include "shared/character_path.h"
+#include "shared/character/character_path.h"
 #include "shared/color/color_track.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_particle_prop_ops[];
 extern u8 g_explosion_sound_cmds[];

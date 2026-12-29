@@ -3,8 +3,8 @@
  * the ground with a screen shake and then deals the damage. A target that must not jump stays on the ground and only
  * takes the damage. */
 struct Oef2Hdr;
-#include "shared/heave_scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/attack/heave_scene.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;

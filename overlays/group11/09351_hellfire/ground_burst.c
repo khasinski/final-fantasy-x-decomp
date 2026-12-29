@@ -1,6 +1,6 @@
 #include "shared/math/vector_ops.h"
-#include "shared/model_particle_scene.h"
-#include "shared/effect_api.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_mgr[];
 extern ParticleModel g_ground_burst_models[];

@@ -2,14 +2,14 @@
  * is hidden at the end. An effect script (EffectScript) starts five particle effects around it and at two fixed
  * points, the sinking, the sounds, the camera views and a screen shake at their times. */
 #include "shared/camera/effect_camera.h"
-#include "shared/particle_shake.h"
+#include "shared/particle/particle_shake.h"
 #include "shared/task/task_transition.h"
-#include "shared/character_path.h"
+#include "shared/character/character_path.h"
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_heap_buf[];
 extern void *g_particle_heap_buf;

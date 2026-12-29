@@ -2,9 +2,9 @@
 #define OVL_09640_ROCK_SWIRL_H
 
 #include "shared/draw/blur/blur_track.h"
-#include "shared/effect_motion_types.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_shake.h"
+#include "shared/motion/effect_motion_types.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_shake.h"
 #include "shared/draw/screen/screen_projection.h"
 
 /* Work memory of the scene. The models of the target and of the caster follow the two matrices. */

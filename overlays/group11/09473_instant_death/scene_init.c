@@ -2,10 +2,10 @@
  * target. One applies the damage in the first frame; the other starts a particle with a 3D sound at the target
  * (particle_start.c) and runs until the particle is done. scene.c steps the timeline every frame and then
  * ends the effect. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 extern u8 g_work_mem[];
 extern struct Oef2Hdr g_effect_oef2_data;

@@ -1,7 +1,7 @@
 #ifndef OVL_09396_EXTERNS_H
 #define OVL_09396_EXTERNS_H
 
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 /* Shared extern declarations for overlay container 09396. */
 extern unsigned long g_GsEnvInitPacket[];

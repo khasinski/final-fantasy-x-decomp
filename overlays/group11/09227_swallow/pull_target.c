@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
-#include "shared/swallow_scene_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/attack/swallow_scene_globals.h"
 extern int g_cue_done;
 extern int g_ready_sent;
 

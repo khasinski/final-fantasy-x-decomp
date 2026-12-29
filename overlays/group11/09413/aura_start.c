@@ -1,4 +1,4 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 /* 09413 spawn helper (128 B). */
 
 extern u8 g_ovl_mgr[];

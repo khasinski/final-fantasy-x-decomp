@@ -1,9 +1,9 @@
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
 #include "shared/math/effect_interpolation.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/bribe_scene_globals.h"
 
 extern float g_flee_path[6][4];

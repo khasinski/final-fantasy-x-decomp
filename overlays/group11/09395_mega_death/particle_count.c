@@ -1,4 +1,4 @@
-#include "shared/animated_particle.h"
+#include "shared/particle/animated/animated_particle.h"
 
 int anim_particle_pool_count_active(AnimatedParticlePool *p)
 {

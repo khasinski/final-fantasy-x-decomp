@@ -1,10 +1,10 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_shake.h"
-#include "shared/effect_types.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/battle/effect_types.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ray_emitter.h"
 extern P8Motion g_motion_seq;
 extern P8PppMgr g_particle_mgr;

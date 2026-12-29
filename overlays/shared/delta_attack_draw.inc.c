@@ -3,7 +3,7 @@
  * the burst, where all times are 30 frames later.
  * Include it behind update_formation_scene.inc.c, in the same file: gcc keeps the widest mode in which a register was
  * set for the rest of the file, so this function saves $16 with sq because the scene had a 128-bit value in it. */
-#include "particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 #ifdef DELTA_ATTACK_SHORT
 #define BURST_DELAY 30

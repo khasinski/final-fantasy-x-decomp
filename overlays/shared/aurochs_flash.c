@@ -1,4 +1,4 @@
-#include "shot_scene.h"
+#include "shared/battle/overdrive/shot_scene_resources.h"
 
 void reels_aurochs_throw_flash_start(void) {
     TrailScene *work = g_scene;

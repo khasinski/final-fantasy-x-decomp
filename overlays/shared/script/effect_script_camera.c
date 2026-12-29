@@ -1,5 +1,5 @@
 #include "effect_script_commands.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 
 void *effect_script_op_camera_select(EffectScript *vm, EffectScriptShort *cmd)

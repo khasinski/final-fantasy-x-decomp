@@ -1,6 +1,6 @@
-#include "particle_config.h"
-#include "reels_scene_work.h"
-#include "resident_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/overdrive/reels_scene_work.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/packet/packet_state.h"
 
 extern u8 g_particle_prop_ops;

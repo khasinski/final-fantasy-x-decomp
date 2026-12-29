@@ -1,6 +1,6 @@
 #include "triangle_scene.h"
 #include "effect_runtime.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/math/effect_interpolation.h"
 #include "ffx/oef2.h"
 

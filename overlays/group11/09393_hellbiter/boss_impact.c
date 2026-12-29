@@ -3,8 +3,8 @@
  */
 #include "shared/hellbiter_scene.h"
 #include "vu0.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 extern P8Vec g_impact_particle_offsets[5];
 extern int g_impact_particle_delay_frames[5];

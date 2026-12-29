@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/projectile_bounce.c",
+    "src": "../../shared/particle/projectile/projectile_bounce.c",
     "containers": [
       9328,
       9329,

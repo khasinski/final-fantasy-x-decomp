@@ -1,4 +1,4 @@
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "common.h"
 
 #include "shared/math/effect_interpolation.h"

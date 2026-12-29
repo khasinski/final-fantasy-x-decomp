@@ -8,7 +8,7 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "ffx/oef2.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/damage_on_end.c",
+    "src": "../../shared/battle/damage/damage_on_end.c",
     "containers": [
       9291,
       9703
@@ -56,7 +56,7 @@
     ]
   },
   {
-    "src": "../../shared/hundred_thorns_init_scene.c",
+    "src": "../../shared/battle/attack/hundred_thorns_scene_init.c",
     "containers": [
       9291,
       9703

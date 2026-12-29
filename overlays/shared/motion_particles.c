@@ -1,6 +1,6 @@
-#include "motion_sequence.h"
-#include "effect_types.h"
-#include "effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 /* Shared 09391/09535 main update (152 B). */
 
 extern P8Motion g_caster_motion_seq;

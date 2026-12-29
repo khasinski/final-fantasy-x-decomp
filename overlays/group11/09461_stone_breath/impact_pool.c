@@ -1,4 +1,4 @@
-#include "shared/impact_particle.h"
+#include "shared/particle/impact_particle.h"
 #include "impact_pool.h"
 extern ScaledImpactParticle *g_scaled_impact_particle_pool;
 extern s32 g_scaled_impact_particle_next_index;

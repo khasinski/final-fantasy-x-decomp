@@ -1,4 +1,4 @@
-#include "shared/frame_particle.h"
+#include "shared/particle/frame_particle.h"
 
 extern FrameParticle g_debris_particles[128];
 

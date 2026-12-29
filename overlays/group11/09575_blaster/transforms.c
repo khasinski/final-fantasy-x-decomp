@@ -2,7 +2,7 @@
 #include "ffx/types.h"
 
 #include "shared/math/vector_normalization.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_look_dir_up[4];
 extern float g_look_at_up[4];
 #include "shared/task/timed/timed_effect_vector.h"

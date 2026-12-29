@@ -1,6 +1,6 @@
 #include "shared/math/vector_ops.h"
-#include "shared/model_particle_scene.h"
-#include "shared/effect_api.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/battle/effect_api.h"
 
 extern ParticleScene9351 *g_scene_work;
 extern s32 g_caster_motion_seq_done;

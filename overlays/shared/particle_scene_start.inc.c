@@ -1,5 +1,5 @@
 #include "shared/script/effect_script.h"
-#include "model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "ffx/oef2.h"
 
 extern u8 g_se_oef2_data[];

@@ -7,7 +7,7 @@
  */
 #include "shared/math/vector_ops.h"
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoChr g_caster_ego_chr;
 extern ModelLight g_bg_light;

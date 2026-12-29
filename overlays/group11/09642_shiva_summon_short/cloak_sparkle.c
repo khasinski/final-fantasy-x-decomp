@@ -1,7 +1,7 @@
 #include "scene_work.h"
-#include "shared/animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef __typeof__(((P8Vec *)0)->v) VecF;
 
 extern P8PppMgr g_particle_mgr;

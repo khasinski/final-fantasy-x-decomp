@@ -2,9 +2,9 @@
  * with the same name. The map gets darker, and after 60 frames one particle starts at a fixed place, turned like the
  * caster. The damage of all targets is applied 130 frames later. The caster plays three motions and a sound follows
  * it. */
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

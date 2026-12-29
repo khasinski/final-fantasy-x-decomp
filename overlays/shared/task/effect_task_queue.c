@@ -1,4 +1,4 @@
-#include "shared/effect_particle_api.h"
+#include "shared/particle/effect_particle_api.h"
 
 /* F5 TU rank 23 after task free (0x01B03E28, registered as task_free.c). */
 

@@ -1,6 +1,6 @@
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/node/attach.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* EgoMovMat of mov_mat.h with all members. Rotation angles and parent are no union here (compare EgoStdMat), and the
  * components are plain nodes; the order of the stores in the constructor shows both. */

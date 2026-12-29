@@ -3,8 +3,8 @@
  * particle than those on the ground. The scene is darkened to half until the last hit, and the shared task of 09128
  * updates the particles every frame and ends the effect. */
 #include "ffx/oef2.h"
-#include "shared/hit_sound.h"
-#include "shared/resident_api.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

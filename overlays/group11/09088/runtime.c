@@ -1,6 +1,6 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern struct Oef2Hdr g_effect_oef2_data;
 void effect_set_map_color_mod(int);
 void effect_task_pool_init(void);

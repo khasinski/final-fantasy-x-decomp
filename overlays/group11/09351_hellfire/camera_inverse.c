@@ -1,6 +1,6 @@
-#include "shared/model_particle_scene.h"
-#include "shared/effect_api.h"
-#include "shared/resident_api.h"
+#include "shared/particle/model_particle_scene.h"
+#include "shared/battle/effect_api.h"
+#include "shared/battle/resident_api.h"
 
 
 void particle_model_inv_cam_mtx(ParticleModel *model)

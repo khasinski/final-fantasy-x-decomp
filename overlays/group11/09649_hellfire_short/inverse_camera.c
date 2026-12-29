@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 
 void effect_copy_screen_camera_mtx(void *a0, void *a1);
 void sceVu0InversMatrix(void *a0, void *a1);

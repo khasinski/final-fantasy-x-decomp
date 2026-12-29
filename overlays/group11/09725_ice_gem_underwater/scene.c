@@ -3,8 +3,8 @@
  * uses the same particle for all targets. The scene turns dark and bluish until the last hit, and a task shared with
  * 09136 updates the particles every frame. */
 #include "ffx/oef2.h"
-#include "shared/hit_sound.h"
-#include "shared/resident_api.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 g_heap_base[];
 extern u8 *g_env_tri_packet_buf;

@@ -2,7 +2,7 @@
  * .text: 0x01B01678..0x01B01854 (2 functions).
  */
 #include "effect_scheduler.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_start_state;
 extern void *g_ego_packet_ptr;

@@ -2,7 +2,7 @@
 #define OVL_09421_POLLEN_H
 
 #include "ffx/types.h"
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 
 /* Particle on a target, and the cloud of spores that rises from it. */
 typedef struct {

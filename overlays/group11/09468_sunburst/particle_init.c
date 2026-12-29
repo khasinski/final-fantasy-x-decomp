@@ -1,6 +1,6 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "particle_node.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoClass g_ego_wot_part_class; /* EgoWotPart */
 extern void EgoWotPart_draw_cb(void *part, void *context);

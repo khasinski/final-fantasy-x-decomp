@@ -1,4 +1,4 @@
-#include "shared/target_list_scene.h"
+#include "shared/target/target_list_scene.h"
 
 float Ch_GetFixHeight(struct Chr *);
 float Ch_GetThicknessBtl(struct Chr *);

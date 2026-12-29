@@ -3,8 +3,8 @@
  * damage of the hit after 0.9 seconds. The director in shared/water_gem_scene.c calls it once per hit with a random
  * target and dims the battle map to 0.3 meanwhile. 09728 is the version on land. */
 #include "shared/ego/task_and_control_init.h"
-#include "shared/multi_hit.h"
-#include "shared/resident_api.h"
+#include "shared/battle/damage/multi_hit.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoIVec g_root_rot;      /* default rotation */

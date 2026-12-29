@@ -1,8 +1,8 @@
-#include "seeded_trail.h"
+#include "shared/particle/trail/seeded_trail.h"
 #include "vu0.h"
 #include "ffx/types.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern ShapeDrawParams g_shape_draw_work;
 
 extern void effect_copy_screen_camera_mtx(void *, void *);

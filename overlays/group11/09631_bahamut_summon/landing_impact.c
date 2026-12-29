@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "particle_state.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_work.h"
 
 int particle_mgr_free(void *mgr, void *particle);

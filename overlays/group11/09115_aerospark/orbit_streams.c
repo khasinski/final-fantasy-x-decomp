@@ -3,7 +3,7 @@
 #include "orbit.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_orbit_follower_particle_ids[3];

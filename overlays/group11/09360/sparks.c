@@ -1,8 +1,8 @@
 #include "scene.h"
-#include "shared/particle_config.h"
-#include "shared/animated_particle_slot.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern SparkDeathWork *g_scene_work;
 struct Oef2Hdr;

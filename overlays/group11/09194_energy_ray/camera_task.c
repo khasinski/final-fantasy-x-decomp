@@ -1,8 +1,8 @@
-#include "shared/energy_ray_scene.h"
+#include "shared/particle/beam/energy_ray_scene.h"
 #include "shared/light/model_light_fade.h"
 
-#include "shared/resident_api.h"
-#include "shared/aeon_attack_scene_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/aeon_attack_scene_globals.h"
 
 typedef struct {
     void *p0;

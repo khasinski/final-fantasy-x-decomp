@@ -1,11 +1,11 @@
 #include "shared/ego/character/targets_init.h"
-#include "particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/oef2_sound.h"
 #include "anima_scene.h"
 #include "shared/ego/objects.h"
 #include "shared/ego/math/vector_copy.h"
 #include "shared/ego/trail.h"
-#include "particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "common.h"
 #include "anima_summon_scene_globals.h"
 

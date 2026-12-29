@@ -3,7 +3,7 @@
  */
 #include "shared/ego/node/short_visit.h"
 #include "shared/task/scene_translation.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void EgoVec_visit(EgoShortVisit *);
 

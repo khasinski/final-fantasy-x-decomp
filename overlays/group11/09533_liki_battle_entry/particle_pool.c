@@ -11,4 +11,4 @@
 #define ANIM_PART_POOL_FN_SET_FORCES anim_particle_pool_set_forces
 #define ANIM_PART_POOL_FN_COUNT_ACTIVE anim_particle_pool_count_active
 
-#include "shared/animated_particle_pool.inc.c"
+#include "shared/particle/animated/animated_particle_pool.inc.c"

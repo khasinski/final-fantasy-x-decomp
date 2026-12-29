@@ -4,7 +4,7 @@
  * end. */
 #include "side_effect.h"
 #include "shared/ego/paired_beams.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 
 /* Models of the two characters that charge the beam. */

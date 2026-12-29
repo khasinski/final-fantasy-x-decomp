@@ -1,7 +1,7 @@
 #include "shared/color/color_track.h"
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 
 extern int g_ovl_delays[];
 extern float g_burst_offset_x[];

@@ -9,8 +9,8 @@
  */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/looping_particle.h"
-#include "shared/particle_scene_setup.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/particle/particle_scene_setup.h"
 #include "shared/math/vector_normalization.h"
 extern char g_msg_s1_hamon_init[];
 extern char g_msg_s1_hamon_close[];

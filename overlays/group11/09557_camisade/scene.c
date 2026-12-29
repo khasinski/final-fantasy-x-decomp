@@ -3,7 +3,7 @@
  * screen and starts another burst; three ticks later the hit particle appears on the target and the damage is
  * applied. The caster then returns to the start position. */
 #include "attack_objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern float MsGetChrWidth(int);
 

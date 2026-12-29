@@ -1,4 +1,4 @@
-#include "looping_particle.h"
+#include "shared/particle/looping_particle.h"
 #include "common.h"
 
 extern float g_curse_part_scale;

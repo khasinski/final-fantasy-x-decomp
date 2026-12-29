@@ -2,7 +2,7 @@
  * particles appear at random places near and above its position. Then a white flash follows and the colors of the
  * model shift over 80 frames. The init here copies the mesh and colors of the caster and starts the effect script and
  * the particle task. At the end the original palettes are put back. */
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/script/effect_script.h"
 #include "task_api.h"
 

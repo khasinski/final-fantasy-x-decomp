@@ -2,12 +2,12 @@
  * hit, 45 frames apart, on the target of that hit; the particle deals the damage itself. A target on the ground gets
  * a second particle on the ground, a flying one a different particle. The scene turns dark and bluish until the last
  * hit. The main task updates the particles every frame and then ends the effect. */
-#include "shared/particle_config.h"
-#include "shared/hit_sound.h"
+#include "shared/particle/particle_config.h"
+#include "shared/sound/hit_sound.h"
 
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/triangle_state.h"
 extern u8 g_ovl_buf[];
 extern u8 g_particle_prop_ops[];

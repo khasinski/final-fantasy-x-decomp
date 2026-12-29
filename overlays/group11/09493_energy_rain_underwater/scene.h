@@ -1,11 +1,11 @@
 #ifndef FFX_09493_SCENE_H
 #define FFX_09493_SCENE_H
 
-#include "shared/animated_trail.h"
+#include "shared/particle/trail/animated_trail.h"
 #include "shared/color/color_track.h"
-#include "shared/hit_sound.h"
-#include "shared/effect_types.h"
-#include "shared/particle_shake.h"
+#include "shared/sound/hit_sound.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/particle_shake.h"
 
 /* One of the sixteen beams: it flies along a curve, bursts at the end and leaves a fading trail. */
 typedef struct {

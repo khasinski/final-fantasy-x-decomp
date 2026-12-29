@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "resident_api.h"
-#include "resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "doom_scene_state.h"
 #include "shared/debug/debug_pad.h"
 

@@ -2,8 +2,8 @@
 #ifndef FFX_PARTICLE_PART_SCENE_H
 #define FFX_PARTICLE_PART_SCENE_H
 
-#include "particle_shake.h"
-#include "sound_and_fade.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/sound/sound_and_fade.h"
 #include "shared/draw/blur/zoom_blur.h"
 
 typedef struct {

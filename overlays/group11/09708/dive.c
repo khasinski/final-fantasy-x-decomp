@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 #include "packet_state.h"
 extern float g_dive_surface_y;
 extern char g_msg_s1_dive_init[];
@@ -14,7 +14,7 @@ extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec
 #define SHARED_S1 chr_get_elem_mtx_normalized
 #define SHARED_S2 mtx_look_dir
 #define SHARED_S3 mtx_make_scale_uniform
-#include "shared/lake_surface_matrix.inc.c"
+#include "shared/battle/environment/lake_surface_matrix.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

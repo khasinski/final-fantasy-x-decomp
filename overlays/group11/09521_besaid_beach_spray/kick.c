@@ -1,8 +1,8 @@
-#include "shared/particle_step.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "effect_runtime.h"
 typedef struct SceneVector {
     float x, y, z, w;

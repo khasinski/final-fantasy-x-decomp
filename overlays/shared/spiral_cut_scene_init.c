@@ -1,5 +1,5 @@
 #include "shared/script/effect_script.h"
-#include "particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "spiral_cut_scene.h"
 
 extern u8 g_heap_buf[];

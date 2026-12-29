@@ -1,4 +1,4 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 extern HeapMgr g_particle_heap_mgr;
 extern int g_effect_frame;
 int effect_debug_log(char *,...);

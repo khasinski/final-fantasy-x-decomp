@@ -1,5 +1,5 @@
 #include "smoke_character_overlay.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 
 int EgoChrOvr_cleanup(EgoChrOvr **a)

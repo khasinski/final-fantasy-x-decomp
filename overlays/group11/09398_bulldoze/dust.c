@@ -1,9 +1,9 @@
-#include "shared/effect_types.h"
-#include "shared/character_path.h"
-#include "shared/animated_particle_slot.h"
-#include "shared/resident_api.h"
+#include "shared/battle/effect_types.h"
+#include "shared/character/character_path.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/battle/resident_api.h"
 #include "vu0.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_particle_mgr[];
 

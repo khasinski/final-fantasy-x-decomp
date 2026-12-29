@@ -1,6 +1,6 @@
 #include "shot_work.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoTaskTag g_task_tag;
 extern int g_debris_bone_ids[];                /* bone of each piece */

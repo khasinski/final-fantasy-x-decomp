@@ -1,6 +1,6 @@
 #include "shared/ego/character/power_character_overlay.h"
 #include "ffx/model_work.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoChrOvr *overlay;

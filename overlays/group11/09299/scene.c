@@ -4,8 +4,8 @@
  * in pyreflies_and_blur.c. */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_scene_setup.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_scene_setup.h"
+#include "shared/battle/effect_api.h"
 extern int D_01B00728;
 extern int D_01B0072C;
 extern int D_01B00730;

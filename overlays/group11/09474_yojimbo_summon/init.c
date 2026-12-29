@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u32 g_effect_id;
 extern u32 g_ready_sent;
 extern u8 g_effect_oef2_data[];

@@ -3,7 +3,7 @@
 
 #include "shared/ego/character/character_group.h"
 #include "shared/ego/paired_effects.h"
-#include "shared/particle_tracker.h"
+#include "shared/particle/particle_tracker.h"
 
 /* This EgoTgts variant keeps a pointer to the primary target ahead of the count.
  * It visits the linked targets returned by MsGetTargetLinkList. */

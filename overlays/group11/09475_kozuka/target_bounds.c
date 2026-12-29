@@ -1,5 +1,5 @@
 #include "triangle_selection.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void vu0_project_points_keep_w(float *matrix, float *src, float *dst, int n);
 

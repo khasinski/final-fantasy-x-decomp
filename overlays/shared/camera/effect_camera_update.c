@@ -1,7 +1,7 @@
 #include "effect_camera.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int g_effect_camera_id;
 
 void effect_camera_track_step(EffectTrack *a0, EffectVec *a1);

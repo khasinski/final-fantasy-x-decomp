@@ -1,4 +1,4 @@
-#include "shared/particle_step.h"
+#include "shared/particle/particle_step.h"
 #include "common.h"
 #include "ffx/particle_slot.h"
 #include "shared/reaper_effect_runtime.h"

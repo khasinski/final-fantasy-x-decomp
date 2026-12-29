@@ -1,6 +1,6 @@
 #include "scene.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 extern u8 g_impact_success_sound_cmds[];
 extern u8 g_impact_miss_sound_cmds[];

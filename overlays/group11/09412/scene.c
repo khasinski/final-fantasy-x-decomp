@@ -9,7 +9,7 @@
  */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
 #include "shared/math/vector_normalization.h"
 extern int g_cue_done;

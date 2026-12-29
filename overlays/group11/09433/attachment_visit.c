@@ -7,7 +7,7 @@
 #include "attachment.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 #include "shared/ego/math/mtx_mul.h"
 

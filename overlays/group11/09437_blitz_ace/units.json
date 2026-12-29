@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/overdrive_reset.c",
+    "src": "../../shared/battle/overdrive/overdrive_reset.c",
     "containers": [
       9437,
       9438,
@@ -474,7 +474,7 @@
     ]
   },
   {
-    "src": "../../shared/overdrive_limit_overlay.c",
+    "src": "../../shared/battle/overdrive/overdrive_limit_overlay.c",
     "containers": [
       9437,
       9438,

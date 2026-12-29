@@ -2,13 +2,13 @@
  * character numbers just below it. The first shot hides the map and shows a particle effect on a plain background.
  * Then three prop models (0x301A to 0x301C) grow on the map among particles. One after the other they are replaced by
  * the real characters, each with a flash; the three then line up and glide to their places. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
 #include "scene_work.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 #include "vu0.h"
 #include "shared/script/scene_scripts.h"

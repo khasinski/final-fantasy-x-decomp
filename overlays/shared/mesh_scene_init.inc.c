@@ -1,6 +1,6 @@
 /* The unit symbol maps relocate these shared entry points for each scene. */
 #include "shared/script/effect_script.h"
-#include "particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];

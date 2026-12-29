@@ -1,6 +1,6 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 struct Chr;
 extern struct Chr *g_reaper_chr;
 extern const s32 g_slash_pos_bone;

@@ -1,5 +1,5 @@
-#include "shared/oef_texture.h"
-#include "shared/resident_api.h"
+#include "shared/battle/oef_texture.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 
 typedef unsigned long u64;

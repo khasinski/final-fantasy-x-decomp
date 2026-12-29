@@ -1,6 +1,6 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 /* 09349 main update + tail-call helper (232 B + 20 B). */
 
 extern u8 g_ovl_res[];

@@ -3,7 +3,7 @@
  * transparent. When the motion is over the character is hidden and the effect ends. No named command uses this
  * effect. */
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoTask task;

@@ -2,9 +2,9 @@
  * one after the other. The caster moves to the target with a particle at the place it leaves, strikes, and 5 frames
  * into the strike the damage is applied and a particle starts at the target; then it moves back to its place. Written
  * with the Ego object classes; the init in scene_init.c starts the task. */
-#include "shared/leaping_swing_scene.h"
+#include "shared/battle/attack/leaping_swing_scene.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 #include "shared/ego/math/chr_pos2.h"
 

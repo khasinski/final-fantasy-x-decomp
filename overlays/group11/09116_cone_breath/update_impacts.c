@@ -1,8 +1,8 @@
-#include "shared/impact_particle.h"
+#include "shared/particle/impact_particle.h"
 #include "ffx/types.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern ShapeDrawParams g_shape_draw_work;
 extern s32 g_breath_fade_delay_frames;
 extern ImpactParticle *g_impact_particle_pool;

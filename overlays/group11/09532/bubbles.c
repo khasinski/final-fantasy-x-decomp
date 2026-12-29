@@ -1,10 +1,10 @@
-#include "shared/particle_step.h"
-#include "shared/particle_runtime.h"
-#include "shared/animated_particle.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/animated/animated_particle.h"
 
 #include "shared/math/random_unit.h"
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "effect_runtime.h"
 #include "ffx/oef2.h"
 extern float g_bubble_alpha_curve[];

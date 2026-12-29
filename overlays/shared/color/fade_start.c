@@ -1,5 +1,5 @@
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 /* Shared 09116-family fade task starter (68 B, 91 containers). */
 
 extern void effect_screen_fade_task(P8Task *);

@@ -1,6 +1,6 @@
 #include "common.h"
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 typedef struct {
     u8 pad00[0x04];

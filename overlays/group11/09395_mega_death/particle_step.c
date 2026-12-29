@@ -1,5 +1,5 @@
-#include "shared/animated_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/animated/animated_particle.h"
+#include "shared/battle/resident_api.h"
 
 int particle_anim_step(AnimatedParticle *t0)
 {

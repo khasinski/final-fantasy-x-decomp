@@ -2,16 +2,16 @@
  * targets take the damage. Each target is then thrown off its place on a curve of its own, turning over in the air,
  * and is hidden when the scene ends. The screen blurs from the moment of the damage. */
 #include "motion_path.h"
-#include "shared/bounce_particle.h"
-#include "shared/character_path.h"
+#include "shared/particle/bounce_particle.h"
+#include "shared/character/character_path.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
 #include "shared/math/vector_ops.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "resources.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern void *g_particle_heap_buf;

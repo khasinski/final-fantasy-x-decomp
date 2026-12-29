@@ -2,12 +2,12 @@
  * caster there along a sine curve, freezes it and tints it red, then hides it, plays the explosion sound and deals
  * the damage of the command. The update function draws the explosion particles and a screen flash, and ends the
  * effect when the particles are finished. */
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09242
  * Load base: 0x01B00000, .text: 0x01B00508..0x01B00CA8 (1952 bytes, 9 functions)
  */
-#include "shared/oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;

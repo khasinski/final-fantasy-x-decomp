@@ -8,4 +8,4 @@
 #define HIT_INTERVAL 17
 #define LAST_HIT_MOTION MsEffectSetMotion(g_caster_id, 106)
 #define WAIT_FOR_MOTION
-#include "multi_hit_director.inc.c"
+#include "shared/battle/damage/multi_hit_director.inc.c"

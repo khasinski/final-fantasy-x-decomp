@@ -1,7 +1,7 @@
 #ifndef OVL_09341_EGO_CHR_OVR_H
 #define OVL_09341_EGO_CHR_OVR_H
 
-#include "shared/effect_character.h"
+#include "shared/character/effect_character.h"
 #include "shared/ego/effect_scheduler.h"
 #include "ffx/oef2.h"
 

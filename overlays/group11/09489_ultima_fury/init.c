@@ -1,8 +1,8 @@
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "blast.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void ego_targets_init_battle(int);
 extern void ego_effect_start_task(UltimaFuryScene *);
 

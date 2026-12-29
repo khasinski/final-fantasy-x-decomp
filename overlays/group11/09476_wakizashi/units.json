@@ -259,7 +259,7 @@
     }
   },
   {
-    "src": "../../shared/ribbon_draw.c",
+    "src": "../../shared/particle/trail/ribbon_draw.c",
     "containers": [
       9476,
       9478,

@@ -1,4 +1,4 @@
-#include "paired_scene.h"
+#include "shared/battle/attack/paired_scene.h"
 
 extern u8 g_particle_mgr[];
 extern void *g_ppp_packet_buf;

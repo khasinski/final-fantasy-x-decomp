@@ -1,8 +1,8 @@
 /* Start of the boss version of Gravija (09513, 09595).
  * SCENE_INIT      name of the function
  * BLAST_OFFSET_X  distance of the blast to the side of the boss */
-#include "motion_sequence.h"
-#include "particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_work_mem[];
 extern u8 g_effect_oef2_data[];

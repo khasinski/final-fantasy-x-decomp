@@ -1,8 +1,8 @@
-#include "particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/oef2.h"
-#include "oef_overlay.h"
+#include "shared/battle/oef_overlay.h"
 #include "ffx/op_timed.h"
-#include "formation_camera_state.h"
+#include "shared/battle/formation/formation_camera_state.h"
 #include "camera_script.h"
 
 extern int g_effect_id;

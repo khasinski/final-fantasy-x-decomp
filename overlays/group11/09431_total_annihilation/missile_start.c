@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void total_annihilation_missile_start(Missile *missile, float size, EgoFloat4 *position, EgoIVec *orientation, int angle,
                                       int side, EgoChr *target, EgoStdMat *source, EgoShake *shake)

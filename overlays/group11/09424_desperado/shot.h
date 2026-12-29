@@ -1,7 +1,7 @@
 #ifndef OVL_09424_DESPERADO_H
 #define OVL_09424_DESPERADO_H
 
-#include "shared/particle_projectile.h"
+#include "shared/particle/particle_projectile.h"
 
 /* One of the five shots: the bullet and what it shows where it lands. */
 typedef struct {

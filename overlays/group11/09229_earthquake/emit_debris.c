@@ -1,7 +1,7 @@
-#include "shared/frame_particle.h"
+#include "shared/particle/frame_particle.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern FrameParticle *earthquake_debris_alloc(void);
 extern int g_caster_yaw16;
 extern void earthquake_yaw_to_dir(float *, int);

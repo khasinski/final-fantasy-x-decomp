@@ -1,12 +1,12 @@
 /* The includer defines SHARD_WORK_TYPE, a type with focus, shards and damageDelay, or only SHARD_COUNTDOWN_OFFSET. */
-#include "animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 #include "ice_shard.h"
 #include "ffx/types.h"
 #include "vu0.h"
 #include "shared/math/effect_interpolation.h"
 #include "ffx/oef2.h"
 #ifndef SHARD_WORK_TYPE
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 typedef struct {
     u8 pad0000[0x9F0];
     P8Vec focus;            /* 0x09F0 */

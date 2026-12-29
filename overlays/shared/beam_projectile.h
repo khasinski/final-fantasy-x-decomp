@@ -1,9 +1,9 @@
 #ifndef FFX_BEAM_PROJECTILE_H
 #define FFX_BEAM_PROJECTILE_H
 
-#include "animated_particle_slot.h"
-#include "animated_trail.h"
-#include "particle_config.h"
+#include "shared/particle/animated/animated_particle_slot.h"
+#include "shared/particle/trail/animated_trail.h"
+#include "shared/particle/particle_config.h"
 
 /* Shared by the launch, flight and impact tasks in 09176-09178. */
 typedef struct {

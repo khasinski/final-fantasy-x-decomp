@@ -1,6 +1,6 @@
 /* PAL 0x01B021B0, container 09464 (1,040 B). */
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 #include "ffx/oef2.h"
 

@@ -1,5 +1,5 @@
-#include "shared/heave_scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/attack/heave_scene.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 
 extern s32 g_caster_id;

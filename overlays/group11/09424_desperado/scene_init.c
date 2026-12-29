@@ -2,10 +2,10 @@
  * own muzzle particles. Every impact blurs and shakes the screen. A target takes damage 12 frames after the
  * horizontal direction of that bone has come within 36 degrees of it. This file sets the scene up; the shots and the
  * hit test run as separate tasks. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_shake.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/particle/particle_config.h"
 #include "shot.h"
 
 extern u8 g_work_mem[];

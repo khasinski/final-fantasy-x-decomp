@@ -2,10 +2,10 @@
  * sound data, with particle set 1 of its data file and a particle memory twice as large, and starts the four bursts
  * of fire_burst_task (shared/fire_burst.c), of which the third and fourth deal the damage. */
 #include "shared/ego/character/targets_init.h"
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void fire_burst_start(void *);
 

@@ -1,8 +1,8 @@
 /* EE battle-effect overlay 09299: byte-exact C.
  * .text 0x01B00A20..0x01B00F58 (9 functions).
  */
-#include "shared/looping_particle.h"
-#include "shared/effect_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/effect_api.h"
 
 extern int g_effect_frame;
 extern void *g_monster4_chr;

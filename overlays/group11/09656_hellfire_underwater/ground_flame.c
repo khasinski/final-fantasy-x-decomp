@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "shared/math/vector_ops.h"
 
 extern u8 g_particle_mgr[];

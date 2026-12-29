@@ -284,7 +284,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "../../shared/splash_optional_callbacks.c",
+    "src": "../../shared/battle/environment/splash_optional_callbacks.c",
     "syms": {
       "g_cue_done": "0x01B00440",
       "g_ready_sent": "0x01B00444",

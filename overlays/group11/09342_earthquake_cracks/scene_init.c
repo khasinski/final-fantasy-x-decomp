@@ -4,14 +4,14 @@
  * model with its own texture. The tasks are in scene.c. */
 #include "target_motion.h"
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_shake.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/particle/particle_config.h"
 
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/draw/model/model_emitter_init.h"
 
 extern u8 g_ovl_buf[];

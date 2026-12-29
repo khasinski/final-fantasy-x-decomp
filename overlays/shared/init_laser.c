@@ -1,4 +1,4 @@
-#include "trail_effect.h"
+#include "shared/particle/trail/trail_effect.h"
 
 typedef struct {
     TrailEffect *obj;

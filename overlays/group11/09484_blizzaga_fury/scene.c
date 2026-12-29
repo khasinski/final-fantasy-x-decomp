@@ -1,5 +1,5 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 #include "effect_runtime.h"
 #include "shared/math/effect_interpolation.h"
 /* 09484 main update (272 B). */

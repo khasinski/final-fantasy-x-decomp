@@ -1,4 +1,4 @@
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 typedef unsigned char u8;
 
 extern int g_effect_id;

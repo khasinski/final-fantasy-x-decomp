@@ -1,7 +1,7 @@
 #ifndef OVL_09228_SCENE_H
 #define OVL_09228_SCENE_H
 
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 typedef float SceneVector[4] __attribute__((aligned(16)));
 typedef SceneVector Mat4[4] __attribute__((aligned(16)));

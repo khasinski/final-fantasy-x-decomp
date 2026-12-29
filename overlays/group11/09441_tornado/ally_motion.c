@@ -1,6 +1,6 @@
 #include "shared/script/effect_script.h"
 #include "scene.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern s32 effect_target_get_chr_id(s32);
 extern s32 MsEffectChrMotionSync(unsigned char);

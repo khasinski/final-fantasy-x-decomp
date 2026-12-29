@@ -2,12 +2,12 @@
  * first target and starts three particles in front of it. One of four effect scripts, chosen by the number of targets
  * and, for two, the angle between them, starts charge sparks around the caster and then hits the targets one by one
  * with damage and sparks. With two or three targets the caster turns to the last one after the first hit. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
 #include "shared/color/color_track.h"
 #include "resources.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern s32 g_effect_id;

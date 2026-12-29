@@ -1,5 +1,5 @@
-#include "sound_and_fade.h"
-#include "resident_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/resident_api.h"
 
 
 extern void effect_se_play(void *, s32, s16, s16);

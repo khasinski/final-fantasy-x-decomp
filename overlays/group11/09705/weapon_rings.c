@@ -1,8 +1,8 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09705: 0x01B02240..0x01B025B4 */
 #include "shared/task/timed/timed_effect.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 typedef struct SlotPair {
     int a;

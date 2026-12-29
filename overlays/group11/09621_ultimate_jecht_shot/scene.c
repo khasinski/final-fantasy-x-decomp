@@ -4,7 +4,7 @@
  * of the targets and breaks into 20 pieces. The damage comes at the end. */
 #include "shot_work.h"
 #include "shared/math/vector_ops.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern JechtShotCamera g_camera_task;
 

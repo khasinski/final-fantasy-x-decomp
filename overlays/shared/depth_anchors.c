@@ -1,9 +1,9 @@
 #include "vu0.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
-#include "effect_target_table.h"
-#include "paired_scene.h"
+#include "shared/target/effect_target_table.h"
+#include "shared/battle/attack/paired_scene.h"
 extern Scene9478 *g_scene;
 extern EffectTargetTable g_targets;
 

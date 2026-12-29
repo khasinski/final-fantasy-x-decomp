@@ -1,7 +1,7 @@
 #include "camera_commands.h"
 #include "shared/ego/camera/cam_type.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void EgoCam_set_screen_offset(CameraPosition *a0)
 {

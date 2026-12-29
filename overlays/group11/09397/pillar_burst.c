@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "shared/task/task_vector.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 
 extern void particle_fade_out_60f_tick(P8PObj *);

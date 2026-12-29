@@ -1,6 +1,6 @@
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
 void zanmato_screen_overlay_sync_cam(P8PObj *particle)

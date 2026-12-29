@@ -1,4 +1,4 @@
-#include "particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "common.h"
 #include "ffx/oef2_sound.h"
 

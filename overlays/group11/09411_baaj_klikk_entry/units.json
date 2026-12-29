@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/simple_particle_pool.c",
+    "src": "../../shared/particle/simple_particle_pool.c",
     "containers": [
       9411,
       9215,

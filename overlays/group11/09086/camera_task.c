@@ -1,7 +1,7 @@
 #include "ffx/oef2.h"
 #include "camera.h"
 #include "shared/ego/objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 
 extern struct Oef2Hdr *g_model_se_oef2;

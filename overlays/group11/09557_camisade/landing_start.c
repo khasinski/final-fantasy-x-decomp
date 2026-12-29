@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 void camisade_landing_burst_start(Burst *burst, EgoVec *position, EgoIVec *rotation)
 {

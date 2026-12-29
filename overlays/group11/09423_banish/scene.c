@@ -4,7 +4,7 @@
  * banish_init in init.c starts the task. */
 #include "shared/ego/objects.h"
 #include "shared/ego/character/tgts.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     u8 pad00[24];

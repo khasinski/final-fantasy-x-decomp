@@ -3,7 +3,7 @@
  * past it and turns to the next. The order of the targets is drawn at random from their numbers of hits; some battle
  * maps and enemies have fixed ways for the run. The underwater version is 09492. */
 #include "motion.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/script/effect_script.h"
 
 extern u8 g_particle_prop_ops[];

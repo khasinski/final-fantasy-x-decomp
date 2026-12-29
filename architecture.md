@@ -12,7 +12,7 @@ W 116 overlayach zachowały się **2323 deskryptory z 75 różnymi nazwami typó
 
 [Tabela klas, metod i funkcji C](docs/ego-methods.tsv) zawiera 247 powiązań dla wszystkich 4414 wskaźników. Kolumna `images` wskazuje obrazy korzystające z danej implementacji. Adres w `reference_address` dotyczy obrazu z `reference_image`. Nazwy klas pochodzą z danych gry, a nazwy metod opisują zaobserwowane zachowanie. `EgoBs` nie ma metod.
 
-- W `09047` [inicjalizator grupy](overlays/shared/init_targets.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/shared/task/children_visit.c).
+- W `09047` [inicjalizator grupy](overlays/shared/target/targets_init.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/shared/task/children_visit.c).
 - W tym samym kontenerze [konstruktor zadania](overlays/shared/task/task_init.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/shared/ego/task/task_queue.c) wywołuje `run`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/shared/ego/task/task.c) sprawdza flagi zadania i wywołuje jego funkcję.
 - W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115_aerospark/update_sprite_emitter.c). Każdy z pięciu obrazów z tą klasą ma inną implementację wizyty. W `09433` [emiter](overlays/group11/09433/attachment_visit.c) odczytuje pozycję stawu postaci.
 
@@ -43,7 +43,7 @@ Podział łączy obserwacje o sposobie wykonania, układzie nagłówka i pakowan
 
 Początkowo `+0x0C` wskazuje tę samą pustą funkcję co `+0x08`. Po sprawdzeniu gotowości zasobów i ruchu funkcja z `+0x10` zapisuje do nagłówka dwa nowe adresy. We wszystkich 226 obrazach faza 0 uruchamia grupę 1, a faza 1 kolejno grupy 0 i 2. Wszystkie prowadzą do [wspólnej pętli zadań](overlays/shared/task/effect_run_tasks.c).
 
-Widać to w [09053](overlays/shared/beam_runtime.c) i [09062](overlays/shared/effect_wait_ready.c). Graf wywołań zbudowany wyłącznie z początkowych adresów pomija właściwy przebieg sceny.
+Widać to w [09053](overlays/shared/battle/cast_motion_wait.c) i [09062](overlays/shared/battle/effect_wait_ready.c). Graf wywołań zbudowany wyłącznie z początkowych adresów pomija właściwy przebieg sceny.
 
 **80 z tych 226 overlayów ma dodatkowy interpreter z 53 operacjami.** We wszystkich tablicach funkcje mają takie same przesunięcia względem pierwszej. W [09206](overlays/shared/script/script_control.c) tablica zaczyna się pod `0x01B00FB0`, a w [09478](overlays/shared/script_flow.c) pod `0x01B01110`. Granice plików C przecinają tę samą rodzinę operacji w różnych miejscach.
 

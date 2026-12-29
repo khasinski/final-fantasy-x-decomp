@@ -1,7 +1,7 @@
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 /* Battle-effect overlay 09709: 0x01B011B0..0x01B013BC */
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 extern float g_ripple_yuna_surface_y;
 extern float g_ripple_tidus_surface_y;

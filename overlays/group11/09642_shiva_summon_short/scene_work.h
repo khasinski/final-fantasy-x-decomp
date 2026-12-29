@@ -2,9 +2,9 @@
 #define FFX_SCENE_09642_H
 
 #include "shared/draw/blur/blur_track.h"
-#include "shared/mesh_pose.h"
-#include "shared/sound_and_fade.h"
-#include "shared/particle_emit_types.h"
+#include "shared/character/mesh_pose.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_emit_types.h"
 
 typedef struct {
     P8PObj objects[7];

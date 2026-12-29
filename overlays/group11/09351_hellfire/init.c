@@ -1,8 +1,8 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 /* Wait until shared/hellfire_effect_init.inc.c passes a0 to effect_targets_init_battle
- * before including externs.h / shared/effect_api.h here. */
+ * before including externs.h / shared/battle/effect_api.h here. */
 extern unsigned char D_01B13FE0[];
 extern unsigned char g_se_oef2_data[];
 extern s32 g_effect_id;

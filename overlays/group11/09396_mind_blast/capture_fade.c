@@ -2,7 +2,7 @@
  * .text: 2 functions (836 bytes)
  */
 #include "scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/draw/packet/gs_primitive.h"
 #include "effect_runtime.h"
 

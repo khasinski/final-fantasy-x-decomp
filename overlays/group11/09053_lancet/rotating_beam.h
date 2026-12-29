@@ -1,7 +1,7 @@
 #ifndef FFX_09053_ROTATING_BEAM_H
 #define FFX_09053_ROTATING_BEAM_H
 
-#include "shared/animated_trail.h"
+#include "shared/particle/trail/animated_trail.h"
 
 typedef float Matrix[4][4];
 typedef struct {

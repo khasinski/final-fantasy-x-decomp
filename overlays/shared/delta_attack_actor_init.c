@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "resident_api.h"
-#include "formation_camera_state.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/formation/formation_camera_state.h"
 #include "scene_objects.h"
 
 struct Chr;

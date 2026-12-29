@@ -2,8 +2,8 @@
  * The same method as overlays/shared/draw_gap_trail.inc.c. There the samples carry how far the trail has faded out, and faded parts are
  * left out; here w is the opacity of the point, it scales the width and the alpha of the center, and nothing is left out. */
 #include "vu0.h"
-#include "shared/trail_effect.h"
-#include "shared/trail_sections.h"
+#include "shared/particle/trail/trail_effect.h"
+#include "shared/particle/trail/trail_sections.h"
 #include "scene.h"
 
 extern u8 g_laser_ribbon_omd[];

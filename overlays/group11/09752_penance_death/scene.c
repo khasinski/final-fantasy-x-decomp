@@ -4,7 +4,7 @@
  * 370 a last particle part, a sound and a white flash follow, and the caster stays hidden. */
 /* In the earlier scene, model setup runs at initialization and only the final flash remains. */
 #include "ffx/model_work.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/particle_step.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09752
  * Load base: 0x01B00000, .text: 0x01B00698..0x01B01AF0 (22 functions)

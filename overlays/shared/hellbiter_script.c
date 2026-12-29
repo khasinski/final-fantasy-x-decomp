@@ -1,11 +1,11 @@
-#include "motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B00DB8..0x01B00EB4, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B00DB8..0x01B00EB4 (1 function)
  */
 #include "shared/script/effect_script.h"
 #include "hellbiter_scene.h"
 #include "vu0.h"
-#include "effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;

@@ -1,8 +1,8 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 /* 09682 spawn helper & wrapper (144 B, 2 funcs). */
 
 #include "shared/script/effect_script.h"
-#include "shared/particle_spawn.h"
+#include "shared/particle/particle_spawn.h"
 #include "vu0.h"
 
 extern ParticleSpawnScene *g_scene_work;

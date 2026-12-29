@@ -3,7 +3,7 @@
  * request comes from the effect's end hook, which MsEffectForceFree calls only for this effect number (0x29F) instead
  * of freeing the overlay. Also used by 09757. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

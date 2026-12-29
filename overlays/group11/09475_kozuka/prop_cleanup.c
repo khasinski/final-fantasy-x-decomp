@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern void *effect_target_get_handle(int);
 extern void effect_chr_dispose_with_mgrp(int);

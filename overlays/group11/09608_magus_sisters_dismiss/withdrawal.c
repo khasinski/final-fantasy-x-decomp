@@ -1,5 +1,5 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
 
 extern s32 g_withdraw_target_ids[];
 extern void effect_task_terminate_after_delay(P8Task *);

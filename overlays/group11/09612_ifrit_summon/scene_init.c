@@ -4,7 +4,7 @@
  * ground with a shake and blur. Part of its data is the same as in Hellfire (09607, 09351). */
 #include "shared/script/effect_script.h"
 #include "shared/particle_part_scene.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "scene_state.h"
 
 extern u8 g_particle_prop_ops_cfg0[];

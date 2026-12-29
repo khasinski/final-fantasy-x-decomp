@@ -1,4 +1,4 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 #include "ffx/oef2_sound.h"
 extern Oef2SoundCue *g_sound_cue_0;
 extern HeapCfg *g_particle_cfg;

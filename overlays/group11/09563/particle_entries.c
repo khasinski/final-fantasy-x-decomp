@@ -3,10 +3,10 @@
  * characters, a screen flash and a frame buffer copy blended over the picture. From flag 3 to flag 4 all characters
  * and the map are hidden and the effect moves its own camera over a black background. Flag 7 ends the effect after
  * 300 frames. */
-#include "shared/resident_api.h"
-#include "shared/resident_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/resident_globals.h"
 #include "scene_state.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 extern void *g_pppPacketPtr;
 

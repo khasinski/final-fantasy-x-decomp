@@ -2,10 +2,10 @@
  * begin. One particle part with its sounds starts at the first target, and the damage comes at particle frame 30. The
  * target is shaded green for a while and the map is dimmed with a green tint. bio_uw_main_task ends the effect when
  * the particles and the shading are finished. The version for dry land is 09144. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
-#include "shared/target_shade_pulse.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
+#include "shared/target/target_shade_pulse.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

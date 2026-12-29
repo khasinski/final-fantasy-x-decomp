@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/camera/camera_scene.h"
 #include "shared/ego/task_and_control_init.h"
 

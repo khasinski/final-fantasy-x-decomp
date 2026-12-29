@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/three_pass_mesh_state.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
 extern MeshEffect09206 *g_scene_work;

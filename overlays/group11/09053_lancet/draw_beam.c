@@ -3,7 +3,7 @@
 #include "vu0.h"
 #include "rotating_beam.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 extern ShapeDrawWork g_shape_draw_work;
 extern u8 g_beam_sound_seq[];

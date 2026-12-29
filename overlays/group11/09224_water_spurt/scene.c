@@ -1,13 +1,13 @@
 /* Effect 09224 (Water Spurt): Init of the scene. It starts a particle and the motions of the caster, and after 28
  * frames a shape with a trail flies from the caster to the first target. On its way it leaves small fading shapes
  * behind; on arrival a particle starts at the target and the damage is applied (trail_and_impact.c). The flight itself
- * is in shared/projectile_flight.c. */
-#include "shared/motion_sequence.h"
-#include "shared/projectile_flight.h"
-#include "shared/particle_config.h"
+ * is in shared/particle/projectile/projectile_flight.c. */
+#include "shared/motion/motion_sequence.h"
+#include "shared/particle/projectile/projectile_flight.h"
+#include "shared/particle/particle_config.h"
 #include "vu0.h"
 #include "scene_globals.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern u8 *g_particle_heap_buf;

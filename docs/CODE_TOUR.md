@@ -7,31 +7,31 @@ For the frame callbacks and the per-container index, see [overlay architecture](
 
 The [script executor](../src/game/op/opus.c) and [draw loop](../src/game/op/opp_anim.c) share
 [typed callback tables and thread state](../include/ffx/types.h). Scripts, particles and scene renderers use the same
-[timed callback declarations](../include/ffx/op_timed.h). The [trail emitter](../overlays/shared/trail_effect.h) and renderers
-share a [ring buffer layout](../overlays/shared/trail_ring.h) that describes how to read points when a trail wraps
+[timed callback declarations](../include/ffx/op_timed.h). The [trail emitter](../overlays/shared/particle/trail/trail_effect.h) and renderers
+share a [ring buffer layout](../overlays/shared/particle/trail/trail_ring.h) that describes how to read points when a trail wraps
 around the end of the buffer.
 
 ## Scene traversal
 
-Sprite emitters and [particle trackers](../overlays/shared/tracker_update.h) share a
+Sprite emitters and [particle trackers](../overlays/shared/particle/path/particle_tracker_update.h) share a
 [scene traversal routine](../overlays/shared/ego/node/node_visit.h). It walks the children of a [P6 node](../overlays/shared/ego/node/node.h)
 from last to first, saving the previous sibling before each callback so the current child can detach safely.
 A matching visit mark skips the traversal and the subsequent emitter or tracker update.
 
 ## Particles and scripts
 
-[Particle objects](../overlays/shared/effect_types.h) store a [script callback table](../include/ffx/script_slot.h)
+[Particle objects](../overlays/shared/battle/effect_types.h) store a [script callback table](../include/ffx/script_slot.h)
 at offset `0x108`. The [dispatcher](../src/game/particle/eiProg/pppHeap.c) uses the script class’s
-`callbackIndex` to select an entry. The [shared effect layouts](../overlays/shared/sound_and_fade.h) also describe
-how a [sound task](../overlays/shared/update_sound_follower.c) follows a target and how a
+`callbackIndex` to select an entry. The [shared effect layouts](../overlays/shared/sound/sound_and_fade.h) also describe
+how a [sound task](../overlays/shared/sound/sound_follower_update.c) follows a target and how a
 [fade task](../overlays/shared/color/fade_update.c) interpolates colors after its delay expires.
 
 The [part callback walker](../src/game/particle/eiProg/pppMain.c) passes a context to each live script.
 [Scene 09168](../overlays/shared/bind_particle_callbacks.c) uses that context to select up to 13 pointers
-into the script’s work area. The [binding helper](../overlays/shared/particle_bindings.h) leaves an existing
+into the script’s work area. The [binding helper](../overlays/shared/particle/particle_bindings.h) leaves an existing
 pointer in place when its offset is zero.
 
-The [particle runtime](../overlays/shared/particle_runtime.h) shows how five effects decide when a fade ends.
+The [particle runtime](../overlays/shared/particle/particle_resource_bindings.h) shows how five effects decide when a fade ends.
 For example, [effect 09708](../overlays/group11/09708/second_ripple.c) subtracts 409 from the
 alpha channel each step. It reads the result as a signed 16-bit value so a step that crosses zero
 ends the fade even when the stored value wraps around.
@@ -44,7 +44,7 @@ and mesh effects share a linked list of draw nodes. The renderer walks backwards
 and calls each node’s draw callback.
 
 Scenes `09351`, `09607`, `09649` and `09656` embed that same request at different offsets in their
-[scene structures](../overlays/shared/model_particle_scene.h). Their [shared setup](../overlays/shared/particle_draw_setup.h)
+[scene structures](../overlays/shared/particle/model_particle_scene.h). Their [shared setup](../overlays/shared/particle_draw_setup.h)
 initializes the draw flags and packet pointer. In [scene 09351](../overlays/group11/09351_hellfire/target_fall.c),
 each of eight targets has its own motion and shake parameters.
 
@@ -54,7 +54,7 @@ The C sources use inline VU0 and MMI instructions where needed.
 
 ## Scene controllers
 
-[Scene 09088](../overlays/shared/target_list_scene.h) runs separate command streams for motion and sound.
+[Scene 09088](../overlays/shared/target/target_list_scene.h) runs separate command streams for motion and sound.
 The [motion interpreter](../overlays/group11/09088/update_motion.c) can change playback speed before
 starting the next motion. The [sound interpreter](../overlays/group11/09088/update_sound.c) plays
 successive cues in one tick until it reaches a wait or stop command.

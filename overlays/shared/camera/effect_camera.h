@@ -2,7 +2,7 @@
 #define FFX_EFFECT_CAMERA_H
 
 #include "common.h"
-#include "shared/effect_motion_types.h"
+#include "shared/motion/effect_motion_types.h"
 
 /* F9 interpolator object (file09206 0x01B09D00.. family). */
 typedef struct EffectTrack {

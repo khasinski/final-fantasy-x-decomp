@@ -1,5 +1,5 @@
 /* Each pass starts a particle at the next character, using a fixed scale. */
-#include "shared/target_types.h"
+#include "shared/target/target_types.h"
 #include "particle_types.h"
 #include "shared/ego/character/character_group.h"
 #include "shared/ego/task_and_control_init.h"

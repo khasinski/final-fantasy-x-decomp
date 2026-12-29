@@ -1,4 +1,4 @@
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 extern float g_hit_part_scale;
 extern void *g_hit_sound_cue;

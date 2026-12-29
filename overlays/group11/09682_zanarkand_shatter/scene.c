@@ -7,4 +7,4 @@
 #define SPAWN_SCENE_WORK_INIT znkd_shatter_work_init
 #define SPAWN_SCENE_CLEANUP znkd_shatter_cleanup_stub
 #define SPAWN_SCENE_WORK ParticleSpawnScene
-#include "shared/particle_spawn_scene.inc.c"
+#include "shared/particle/particle_spawn_scene.inc.c"

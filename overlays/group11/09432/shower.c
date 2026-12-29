@@ -1,5 +1,5 @@
 #include "sparks.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 

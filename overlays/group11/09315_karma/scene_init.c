@@ -2,10 +2,10 @@
  * frame 50 they start one after the other at bone 24 of the caster, follow random Bezier curves for 30 frames and
  * leave a particle where they arrive; each trail is drawn as animated sprites with a haze that distorts the screen
  * behind them. The hit particle starts 35 frames after the last trail and applies the damage to all targets. */
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 #include "haze.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];

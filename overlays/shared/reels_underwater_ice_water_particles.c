@@ -1,7 +1,7 @@
 #include "reels_underwater_scene_work.h"
-#include "animated_particle_slot.h"
+#include "shared/particle/animated/animated_particle_slot.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern u32 g_SgFrameCount;
 
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);

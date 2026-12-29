@@ -1,5 +1,5 @@
 #include "shared/camera/camera_math.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 /* Eased angle-triple track step (family F9, TU rank 89, file09206). */
 

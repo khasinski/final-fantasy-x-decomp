@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern s32 g_no_target_dies;
 extern float g_screen_color_scale;
 extern s32 g_flash_frames;

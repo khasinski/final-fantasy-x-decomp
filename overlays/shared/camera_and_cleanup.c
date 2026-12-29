@@ -1,8 +1,8 @@
 #include "shared/camera/effect_camera.h"
 #include "diamond_dust_scene.h"
 #include "shared/math/vector_ops.h"
-#include "resident_api.h"
-#include "effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Targets g_targets;
 extern DiamondDustScene *g_scene_work;

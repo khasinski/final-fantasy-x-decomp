@@ -2240,7 +2240,7 @@
     ]
   },
   {
-    "src": "../../shared/wait_cast.c",
+    "src": "../../shared/battle/cast_wait.c",
     "containers": [
       9128,
       9129,

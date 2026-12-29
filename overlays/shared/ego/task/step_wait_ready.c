@@ -1,6 +1,6 @@
 #include "shared/ego/node/node.h"
-#include "shared/resident_api.h"
-#include "shared/aeon_attack_scene_globals.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/aeon_attack_scene_globals.h"
 
 extern int g_start_state;
 extern int g_ego_packet_ptr;

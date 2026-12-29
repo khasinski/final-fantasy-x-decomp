@@ -1,7 +1,7 @@
 #include "ffx/gs_regs.h"
 #include "draw_environment.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "blit_packet.h"
 
 extern u_long128 g_GsEnvInitPacket[];

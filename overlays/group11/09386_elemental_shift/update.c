@@ -1,5 +1,5 @@
 #include "shared/ego/effect_scheduler.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/packet_globals.h"
 #include "shared/ego/api.h"
 #include "shared/ego/task_and_control_init.h"

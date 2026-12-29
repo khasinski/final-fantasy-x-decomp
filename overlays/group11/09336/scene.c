@@ -11,10 +11,10 @@
  */
 #include "ffx/oef2.h"
 #include "shared/task/timed/timed_effect.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_resource_bindings.h"
 
 #include "shared/math/vector_normalization.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern int D_01B005D0;
 extern int D_01B005D4;
 extern int g_motion_ready;

@@ -3186,7 +3186,7 @@
     ]
   },
   {
-    "src": "../../shared/distiller_scene.c",
+    "src": "../../shared/battle/item/distiller_scene_init.c",
     "containers": [
       9076,
       9084,

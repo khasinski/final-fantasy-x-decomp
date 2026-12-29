@@ -5,7 +5,7 @@
 struct Oef2Hdr;
 #include "shared/ego/objects.h"
 #include "shared/ego_ofs_ivec.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/api.h"
 
 typedef struct {

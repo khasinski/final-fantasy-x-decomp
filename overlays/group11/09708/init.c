@@ -1,4 +1,4 @@
-#include "shared/particle_scene_setup.h"
+#include "shared/particle/particle_scene_setup.h"
 
 extern u8 g_effect_timeline;
 extern u8 g_dive_effect_timeline;

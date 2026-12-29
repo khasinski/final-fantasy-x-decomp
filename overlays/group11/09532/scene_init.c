@@ -2,10 +2,10 @@
  * particle effect that follows them for 20 frames, and from frame 20 on bubbles appear around all five for 60 frames.
  * The callbacks of both are in bubbles.c. The event script starts the effect with effect flag 0 and ends
  * it with flag 1. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "effect_runtime.h"
 extern T6_PrOps g_particle_prop_ops;
 extern u8 g_effect_timeline;

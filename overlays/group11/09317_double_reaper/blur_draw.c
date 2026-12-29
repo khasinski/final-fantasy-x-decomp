@@ -1,6 +1,6 @@
 #include "shared/ego/node/short_visit.h"
 #include "shared/draw/blur/blur_pkt.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/task_and_control_init.h"
 #include "scene.h"
 

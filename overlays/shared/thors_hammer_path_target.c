@@ -1,6 +1,6 @@
 #include "shared/ego/node/short_visit.h"
 #include "shared/draw/blur/blur_node.h"
-#include "effect_resource_nodes.h"
+#include "shared/battle/effect_resource_nodes.h"
 #include "shared/ego/node/children.h"
 
 /* Copies the position of the source and keeps the position of the linked target, if there is one. */

@@ -1,12 +1,12 @@
 #include "shared/draw/blur/blur_track.h"
-#include "shared/particle_shake.h"
-#include "shared/model_trail.h"
+#include "shared/particle/particle_shake.h"
+#include "shared/particle/trail/model_trail.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09643 (0x01B02638..0x01B02830)
  * .text: 1 function (504 bytes)
  */
 #include "common.h"
 #include "vu0.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];

@@ -1,7 +1,7 @@
 #include "common.h"
-#include "shared/chr_vu0.h"
+#include "shared/character/chr_vu0.h"
 #include "ffx/dma_channel.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 #define GIF_CHANNEL_BUSY 0x100 /* STR of CHCR */

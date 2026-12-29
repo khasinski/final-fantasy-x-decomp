@@ -1,7 +1,7 @@
-#include "shared/oef_texture.h"
+#include "shared/battle/oef_texture.h"
 #include "dual_texture_mesh.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene.h"
 
 /* 09517, Giga-Graviton: the shell over the model of the caster, two textures that scroll and swell in changing colours. */

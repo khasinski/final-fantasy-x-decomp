@@ -1,4 +1,4 @@
-#include "effect_types.h"
+#include "shared/battle/effect_types.h"
 /* Shared 09176/09178/09177/09179 update + rank helper (116 B + 92 B). */
 
 extern u8 g_ovl_mgr[];

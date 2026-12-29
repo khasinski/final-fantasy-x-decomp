@@ -2,7 +2,7 @@
 #include "anchor_emitter.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 extern void *g_ego_packet_ptr;
 extern float g_ego_camera_mtx[16];

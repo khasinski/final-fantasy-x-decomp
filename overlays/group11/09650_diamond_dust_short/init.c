@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/diamond_dust_scene_state.h"
 extern int g_ready_sent;
 extern u8 g_sound_oef2_data[];

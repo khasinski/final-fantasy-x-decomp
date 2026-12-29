@@ -2,7 +2,7 @@
 #include "shared/math/effect_interpolation.h"
 #include "ffx/types.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "ray_emitter.h"
 extern AttachedParticle *g_attached_particle_pool;
 extern ShapeDrawParams g_shape_draw_work;

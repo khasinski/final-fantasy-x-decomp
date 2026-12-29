@@ -1,5 +1,5 @@
 #include "common.h"
-#include "effect_targets.h"
+#include "shared/target/effect_targets.h"
 
 extern float g_screen_brightness;
 extern int g_hits_done;

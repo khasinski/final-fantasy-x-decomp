@@ -2,10 +2,10 @@
  * position in 128 frames. For the first 90 frames dust from the simple particle pool rises at its node 6. After 58
  * frames a hit particle of particle_mgr starts on every target and applies the damage of that target. The sound
  * follows the caster. */
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
-#include "shared/sound_and_fade.h"
-#include "shared/effect_api.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_work_mem[];
 extern void *g_particle_heap_buf;

@@ -1,7 +1,7 @@
 /* Overlay 09559: rank 352 actor matrix update helpers (0x01B04FC8..0x01B050E8). */
 #include "scene_objects.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 void mtx_scale_3x3(void *, void *, float);
 
 void scene_actor_build_matrix(SceneActor *actor) {

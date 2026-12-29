@@ -1,7 +1,7 @@
 #ifndef OVL_09342_TARGET_MOTION_H
 #define OVL_09342_TARGET_MOTION_H
 
-#include "shared/motion_sequence.h"
+#include "shared/motion/motion_sequence.h"
 
 typedef struct {
     float x, y, z, w;

@@ -3,7 +3,7 @@
  * flashes. Three more particle effects follow, one with another flash, and then the actor fades out in 60 frames.
  * This main task starts the three smaller tasks and ends when they have ended. No command record names this effect. */
 #include "sparks.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct SparkDeathScene {
     EgoTask task;

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/battle_party.c",
+    "src": "../../shared/battle/battle_party.c",
     "containers": [
       9245,
       9247,
@@ -65,7 +65,7 @@
     ]
   },
   {
-    "src": "../../shared/character_draw.c",
+    "src": "../../shared/character/character_draw.c",
     "containers": [
       9245,
       9316,

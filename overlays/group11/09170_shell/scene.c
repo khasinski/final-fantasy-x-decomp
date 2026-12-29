@@ -2,9 +2,9 @@
  * every target, 15 frames apart, scaled to the target's height; flying targets get a different part. Each part
  * applies the command's result to its target through a callback after 20 frames. The map is dimmed to half brightness
  * until the last target has its result. */
-#include "shared/sound_and_fade.h"
-#include "shared/particle_config.h"
-#include "shared/effect_api.h"
+#include "shared/sound/sound_and_fade.h"
+#include "shared/particle/particle_config.h"
+#include "shared/battle/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

@@ -1,8 +1,8 @@
 #include "haze.h"
 #include "vu0.h"
 
-#include "shared/resident_api.h"
-#include "shared/effect_api.h"
+#include "shared/battle/resident_api.h"
+#include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 typedef float Vec4[4] __attribute__((aligned(16)));
 

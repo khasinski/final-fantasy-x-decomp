@@ -1,4 +1,4 @@
-#include "shared/effect_particle_api.h"
+#include "shared/particle/effect_particle_api.h"
 
 extern P8Node g_list_node_pool[1023];
 extern u16 g_list_node_free_count;

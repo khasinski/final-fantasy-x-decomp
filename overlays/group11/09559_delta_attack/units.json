@@ -2282,7 +2282,7 @@
     "rodata_start": "0x01B0B6C0"
   },
   {
-    "src": "../../shared/formation_camera_init.c",
+    "src": "../../shared/battle/formation/formation_camera_init.c",
     "containers": [
       9559,
       9563,

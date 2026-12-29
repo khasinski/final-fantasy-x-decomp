@@ -1,6 +1,6 @@
-#include "shared/motion_sequence.h"
-#include "shared/effect_types.h"
-#include "shared/effect_api.h"
+#include "shared/motion/motion_sequence.h"
+#include "shared/battle/effect_types.h"
+#include "shared/battle/effect_api.h"
 
 extern P8Motion g_caster_motion_seq;
 extern int g_caster_hide_timer;

@@ -1,7 +1,7 @@
 #include "shared/ego/math/cam_mat.h"
 #include "shared/ego/math/vector_copy.h"
 #include "shared/ego/node/node_visit.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 

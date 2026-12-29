@@ -1,6 +1,6 @@
-#include "shared/effect_types.h"
+#include "shared/battle/effect_types.h"
 #include "scene.h"
-#include "shared/effect_api.h"
+#include "shared/battle/effect_api.h"
 
 extern DissolveDeathWork *g_scene_work;
 extern void dissolve_death_hsv_desat_task(P8Task *);

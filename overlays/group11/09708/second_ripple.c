@@ -1,5 +1,5 @@
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 #include "packet_state.h"
 extern int g_tt_scene;
 extern float g_ripple2_tidus_surface_y;

@@ -1,6 +1,6 @@
 #define TARGET_GROUP_SPECIAL_CENTER
-#include "target_group.h"
-#include "resident_api.h"
+#include "shared/target/target_group.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ego/task_and_control_init.h"
 
 typedef struct {

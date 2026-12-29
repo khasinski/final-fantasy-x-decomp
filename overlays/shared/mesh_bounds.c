@@ -1,7 +1,7 @@
 /* Mesh bounds, vertex centroid and face normals, shared by 09206 and 09630. */
 #include "omd_triangle.h"
 #include "vu0.h"
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 #include "ffx/omd_type.h"
 

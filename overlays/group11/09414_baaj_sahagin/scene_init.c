@@ -1,10 +1,10 @@
 /* 09414: a sahagin is eaten. Start of the effect. */
-#include "shared/particle_config.h"
-#include "shared/particle_runtime.h"
-#include "shared/animated_particle.h"
+#include "shared/particle/particle_config.h"
+#include "shared/particle/particle_resource_bindings.h"
+#include "shared/particle/animated/animated_particle.h"
 #include "shared/task/timed/timed_effect.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 extern T6_PrOps g_particle_prop_ops;
 extern TtEnt g_s1_effect_timeline[];
 extern TtEnt g_s2_effect_timeline[];

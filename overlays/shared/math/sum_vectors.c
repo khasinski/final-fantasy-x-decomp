@@ -1,5 +1,5 @@
 #include "shared/ego/trail.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoSumVec *node;

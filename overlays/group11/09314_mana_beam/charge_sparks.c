@@ -1,9 +1,9 @@
-#include "shared/effect_types.h"
-#include "shared/shape_particle.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/shape_particle.h"
 #include "vu0.h"
 
 #include "shared/math/vector_types.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "resources.h"
 
 

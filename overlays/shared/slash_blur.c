@@ -1,4 +1,4 @@
-#include "paired_scene.h"
+#include "shared/battle/attack/paired_scene.h"
 #include "zanmato_effect_runtime.h"
 
 extern Scene9478 *g_scene;

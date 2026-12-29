@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "resident_api.h"
+#include "shared/battle/resident_api.h"
 extern float g_screen_color_scale;
 extern s32 g_tt_scene;
 

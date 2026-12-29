@@ -2,8 +2,8 @@
  * .text 0x01B007B0..0x01B00BD4, .rodata 0x01B012F8.
  */
 
-#include "shared/looping_particle.h"
-#include "shared/resident_api.h"
+#include "shared/particle/looping_particle.h"
+#include "shared/battle/resident_api.h"
 extern int g_pyreflies_slot_args[];
 extern float g_pyreflies_part_positions[][4];
 extern Slot80 g_pyreflies_parts[];

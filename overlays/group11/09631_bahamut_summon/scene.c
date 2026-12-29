@@ -3,8 +3,8 @@
  * trails on four bones, shoots up, falls back from high above and lands on the map, which is visible again; the
  * landing brings particles, blur and a camera shake. */
 #include "shared/math/vector_ops.h"
-#include "shared/particle_config.h"
-#include "shared/motion_sequence.h"
+#include "shared/particle/particle_config.h"
+#include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
 #include "shared/camera/effect_camera.h"
 #include "common.h"

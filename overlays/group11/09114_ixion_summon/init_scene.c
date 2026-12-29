@@ -1,12 +1,12 @@
 #include "shared/ego/character/targets_init.h"
 #include "shared/ixion_summon_scene.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_config.h"
 #include "shared/debris_particle.h"
 #include "shared/ego/task_and_control_init.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "shared/ixion_summon_scene_globals.h"
 
 extern u8 g_refract_cache_and_packet_mem[];

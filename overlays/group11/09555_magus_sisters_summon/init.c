@@ -1,6 +1,6 @@
 #include "common.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 #include "scene_state.h"
 extern s32 g_ready_sent;
 
@@ -13,5 +13,5 @@ extern void effect_sound_cue_range(void *, s32, s32);
 
 s32 magus_summon_init(s32 a0)
 {
-#include "shared/battle_effect_resource_init.inc.c"
+#include "shared/battle/battle_effect_resource_init.inc.c"
 }

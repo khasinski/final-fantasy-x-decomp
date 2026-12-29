@@ -1,6 +1,6 @@
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/node/visit.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern int g_effect_id;
 extern u8 *g_packet_buf_start;

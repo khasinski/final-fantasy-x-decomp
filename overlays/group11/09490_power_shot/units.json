@@ -6285,7 +6285,7 @@
     ]
   },
   {
-    "src": "../../shared/seeded_trail_init.c",
+    "src": "../../shared/particle/trail/shot_trail_init.c",
     "containers": [
       9315,
       9490,
@@ -7441,7 +7441,7 @@
     ]
   },
   {
-    "src": "../../shared/anchor_sync.c",
+    "src": "../../shared/particle/anchor_sync.c",
     "containers": [
       9209,
       9315,

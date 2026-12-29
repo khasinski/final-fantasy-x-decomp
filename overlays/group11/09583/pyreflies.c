@@ -1,11 +1,11 @@
-#include "shared/particle_step.h"
-#include "shared/particle_config.h"
+#include "shared/particle/particle_step.h"
+#include "shared/particle/particle_config.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09583
  * .text: 0x01B00FB8..0x01B013B0 (6 functions: two ppp part init/run/free triples).
  */
-#include "shared/looping_particle.h"
+#include "shared/particle/looping_particle.h"
 
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern T6_PrOps g_storm_particle_prop_ops[];
 extern void *g_particle_heap_buf;

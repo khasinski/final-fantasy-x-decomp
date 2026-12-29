@@ -1,6 +1,6 @@
 #include "scene.h"
 #include "shared/ego/task_and_control_init.h"
-#include "shared/resident_api.h"
+#include "shared/battle/resident_api.h"
 
 extern EgoTaskTag g_task_tag;
 

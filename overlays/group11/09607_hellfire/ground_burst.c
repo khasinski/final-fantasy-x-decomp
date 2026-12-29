@@ -1,4 +1,4 @@
-#include "shared/model_particle_scene.h"
+#include "shared/particle/model_particle_scene.h"
 #include "vu0.h"
 
 extern ParticleObjectConfig g_targets;

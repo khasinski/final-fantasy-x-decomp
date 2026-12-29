@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/target_projection.c",
+    "src": "../../shared/target/target_projection.c",
     "containers": [
       9206,
       9209,

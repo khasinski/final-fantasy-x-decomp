@@ -1,4 +1,4 @@
-#include "shared/sound_and_fade.h"
+#include "shared/sound/sound_and_fade.h"
 /* Shared 09116-family fade color initializer & task starter (116 B, 91 containers). */
 
 extern P8Task *effect_task_alloc(P8TaskFn);
