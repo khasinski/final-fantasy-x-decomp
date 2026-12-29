@@ -196,7 +196,7 @@ s32 yiVramAlloc(s32 words) {
 }
 
 /* A pair of PSMT4 pages can share the high byte, HH first and HL second. */
-int yiImageVramAlloc(Q3Res *r) {
+int yiImageVramAlloc(YiTexturePage *r) {
     switch (r->psm) {
     case SCE_GS_PSMT4:
         if (g_YiPsmt4PageCache != 0xFFFFFFFFU) {
@@ -231,7 +231,7 @@ int yiImageVramAlloc(Q3Res *r) {
 extern u8 g_YiLastAreaPsmt4Flag;
 
 /* The final area can hold a short page with a full row of 256 pixels. */
-int yiImageTakeLastPage(Q3Res *page, YiImage *img) {
+int yiImageTakeLastPage(YiTexturePage *page, YiImage *img) {
     u32 rows = (u32)(g_YiLastAreaEnd - g_YiLastAreaStart) / PAGE_SIDE;
 
     if (rows < img->h) {
@@ -431,7 +431,7 @@ int yiImageRman_entry(YiRenderWork *s, YiImage *img) {
     int size;
     YiImage *p;
 
-    for (i = 0; i < s->w9E7D8; i++) {
+    for (i = 0; i < s->texturePageCount; i++) {
         if (!(s->res[i].used & 2)) {
             psm = s->res[i].psm;
             if (psm == SCE_GS_PSMT4HL || psm == SCE_GS_PSMT4HH) {
@@ -445,7 +445,7 @@ int yiImageRman_entry(YiRenderWork *s, YiImage *img) {
             }
         }
     }
-    if (i < s->w9E7D8) {
+    if (i < s->texturePageCount) {
         for (p = s->res[i].list; p->next != 0; p = p->next) {
         }
         p->next = img;
@@ -455,15 +455,15 @@ int yiImageRman_entry(YiRenderWork *s, YiImage *img) {
         img->res = i;
         return 1;
     }
-    s->res[s->w9E7D8].used = 1;
-    s->res[s->w9E7D8].psm = img->psm;
-    s->res[s->w9E7D8].tbw = PAGE_SIDE / TBW_PIXELS;
-    s->res[s->w9E7D8].w18 = 0;
-    s->res[s->w9E7D8].list = 0;
-    s->res[s->w9E7D8].w = PAGE_SIDE;
-    s->res[s->w9E7D8].h = PAGE_SIDE;
-    s->res[s->w9E7D8].list = img;
-    switch (s->res[s->w9E7D8].psm) {
+    s->res[s->texturePageCount].used = 1;
+    s->res[s->texturePageCount].psm = img->psm;
+    s->res[s->texturePageCount].tbw = PAGE_SIDE / TBW_PIXELS;
+    s->res[s->texturePageCount].w18 = 0;
+    s->res[s->texturePageCount].list = 0;
+    s->res[s->texturePageCount].w = PAGE_SIDE;
+    s->res[s->texturePageCount].h = PAGE_SIDE;
+    s->res[s->texturePageCount].list = img;
+    switch (s->res[s->texturePageCount].psm) {
     default:
         yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageRmanColorModeMsg);
         return 0;
@@ -483,18 +483,18 @@ int yiImageRman_entry(YiRenderWork *s, YiImage *img) {
         size = PAGE_PIXELS / 2;
         break;
     }
-    yiImageVramAlloc(&s->res[s->w9E7D8]);
-    if (s->res[s->w9E7D8].bp == -1 && !yiImageTakeLastPage(&s->res[s->w9E7D8], img)) {
+    yiImageVramAlloc(&s->res[s->texturePageCount]);
+    if (s->res[s->texturePageCount].bp == -1 && !yiImageTakeLastPage(&s->res[s->texturePageCount], img)) {
         yiImage_dumpall(s);
         yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageGsMemOverflowFmt, img->w, img->h, img->name);
     }
-    img->bp = s->res[s->w9E7D8].bp;
-    img->tbw = s->res[s->w9E7D8].tbw;
-    img->psm = s->res[s->w9E7D8].psm;
+    img->bp = s->res[s->texturePageCount].bp;
+    img->tbw = s->res[s->texturePageCount].tbw;
+    img->psm = s->res[s->texturePageCount].psm;
     img->y = 0;
     img->x = 0;
-    img->res = s->w9E7D8;
-    s->w9E7D8++;
+    img->res = s->texturePageCount;
+    s->texturePageCount++;
     return 1;
 }
 
@@ -518,15 +518,15 @@ int yiImageRman_foecrentry(YiRenderWork *s, YiImage *img) {
     if (img->w < TBW_PIXELS || (img->w & (TBW_PIXELS - 1))) {
         return -1;
     }
-    s->res[s->w9E7D8].used = 1;
-    s->res[s->w9E7D8].psm = img->psm;
-    s->res[s->w9E7D8].tbw = yiPow2Ceil(img->w) / TBW_PIXELS;
-    s->res[s->w9E7D8].w18 = 0;
-    s->res[s->w9E7D8].list = 0;
-    w = s->res[s->w9E7D8].w = yiPow2Ceil(img->w);
-    h = s->res[s->w9E7D8].h = yiPow2Ceil(img->h);
-    s->res[s->w9E7D8].list = img;
-    switch (s->res[s->w9E7D8].psm) {
+    s->res[s->texturePageCount].used = 1;
+    s->res[s->texturePageCount].psm = img->psm;
+    s->res[s->texturePageCount].tbw = yiPow2Ceil(img->w) / TBW_PIXELS;
+    s->res[s->texturePageCount].w18 = 0;
+    s->res[s->texturePageCount].list = 0;
+    w = s->res[s->texturePageCount].w = yiPow2Ceil(img->w);
+    h = s->res[s->texturePageCount].h = yiPow2Ceil(img->h);
+    s->res[s->texturePageCount].list = img;
+    switch (s->res[s->texturePageCount].psm) {
     case SCE_GS_PSMT4:
         size = w * h / 8;
         break;
@@ -544,22 +544,22 @@ int yiImageRman_foecrentry(YiRenderWork *s, YiImage *img) {
         yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageRmanColorModeMsg);
         return 0;
     }
-    s->res[s->w9E7D8].bp = yiImage_AllocVram(size, s->res[s->w9E7D8].psm);
-    if (s->res[s->w9E7D8].bp == -1) {
+    s->res[s->texturePageCount].bp = yiImage_AllocVram(size, s->res[s->texturePageCount].psm);
+    if (s->res[s->texturePageCount].bp == -1) {
         yiImage_dumpall(s);
         yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageGsMemOverflowMsg);
     }
-    img->bp = s->res[s->w9E7D8].bp;
-    img->tbw = s->res[s->w9E7D8].tbw;
-    img->psm = s->res[s->w9E7D8].psm;
+    img->bp = s->res[s->texturePageCount].bp;
+    img->tbw = s->res[s->texturePageCount].tbw;
+    img->psm = s->res[s->texturePageCount].psm;
     img->y = 0;
     img->x = 0;
-    img->res = s->w9E7D8;
-    s->w9E7D8++;
+    img->res = s->texturePageCount;
+    s->texturePageCount++;
     return 1;
 }
 
-int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img) {
+int yiImageRectFree(YiTexturePage *r, YiImage *list, YiImage *img) {
     int x0 = img->x;
     int y0 = img->y;
     int x1 = x0 + img->w - 1;
@@ -598,7 +598,7 @@ int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img) {
 }
 
 /* Check each neighbor's four edges, then both bottom corners of the page. */
-int yiImageRman_serch(YiRenderWork *s, Q3Res *r, YiImage *img) {
+int yiImageRman_serch(YiRenderWork *s, YiTexturePage *r, YiImage *img) {
     YiImage *p;
 
     for (p = r->list; p != 0; p = p->next) {
@@ -640,7 +640,7 @@ int yiImage_dumpall(YiRenderWork *s) {
     u32 used;
     u32 total;
 
-    for (i = 0; i < s->w9E7D8; i++) {
+    for (i = 0; i < s->texturePageCount; i++) {
         for (k = 0; g_YiPsmNameTable[k].name != 0; k++) {
             if (s->res[i].psm == g_YiPsmNameTable[k].psm) {
                 break;

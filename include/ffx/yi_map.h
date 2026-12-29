@@ -180,7 +180,7 @@ typedef struct YiMapHeader {
 
 
 
-typedef struct Q3Res { /* 0x28-byte GS memory block of the yiImage resource manager (YiRenderWork.res) */
+typedef struct YiTexturePage { /* 0x28-byte GS memory block of the yiImage resource manager (YiRenderWork.res) */
     s32 used;
     u32 bp;     /* GS buffer pointer of the block */
     u32 tbw;
@@ -190,9 +190,9 @@ typedef struct Q3Res { /* 0x28-byte GS memory block of the yiImage resource mana
     s32 w18;
     struct YiImage *list; /* images placed in this block */
     u64 d20; /* saved and restored by yiTexHeaderSave and yiTexHeaderLoad */
-} Q3Res;
+} YiTexturePage;
 
-/* The saved form of a Q3Res: first 0x40 bytes of a texture chunk (type 2) in a map file. */
+/* The saved form of a YiTexturePage: first 0x40 bytes of a texture chunk (type 2) in a map file. */
 typedef struct YiTexHeaderChunk {
     s32 used;
     u32 bp;
@@ -252,7 +252,7 @@ typedef struct YiSavedDObj {
 
 /* The copy that yiPushRenderState makes and yiPopRenderState puts back */
 typedef struct YiSavedState {
-    s32 w67F20;
+    s32 renderFlags;
     u8 pad_04[0xC];
     float f68230[4];
     float f68240[4];
@@ -297,7 +297,7 @@ typedef struct YiRenderWork {
     YiMatrixPacket lightPacket;
     YiMatrixPacket lightColorPacket;
     YiMatrixPacket pkt67EC0; /* of m68090 */
-    s32 w67F20;
+    s32 renderFlags;
     u32 w67F24; /* bit mask of the h84 of the objects to draw (yiSetDrawMask) */
     u8 pad_67F28[4];
     u32 w67F2C;
@@ -363,9 +363,9 @@ typedef struct YiRenderWork {
     YiPacketNode nodes[2048];
     u32 imageCount;
     struct YiImage *images;
-    s32 w9E7D8;
+    s32 texturePageCount;
     u8 pad_9E7DC[4];
-    Q3Res res[64]; /* GS memory blocks, count in w9E7D8 */
+    YiTexturePage res[64]; /* GS memory blocks, count in texturePageCount */
     void *preBgData;
     struct FpPdtTbl *particleData;
     struct FpPdtTbl *ownedParticleData;

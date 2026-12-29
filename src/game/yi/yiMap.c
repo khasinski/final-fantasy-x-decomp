@@ -148,7 +148,7 @@ void yiMapSetup(char *vpa, char *txa)
     p = yiLibReadmalloc(path);
     if (p != 0) {
         yiArc_readmem(&g_YiRenderWork, p);
-        g_YiRenderWork.w67F20 |= 0x11;
+        g_YiRenderWork.renderFlags |= 0x11;
         g_YiRenderWork.mapFile = p;
         g_YiRenderWork.w67F24 = 0xFFFFFFFF;
         yiAnimAttachDefault(&g_YiRenderWork);
@@ -281,7 +281,7 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) {
         if (h != 0) {
             g_YiRenderWork.preBgData = h;
             Yn_PreBgSetData(h);
-            g_YiRenderWork.w67F20 |= 0x4000;
+            g_YiRenderWork.renderFlags |= 0x4000;
         }
         h = yiMapGetSection(p, 1);
         if (h != 0) {
@@ -310,7 +310,7 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) {
         g_YiLoadedObjGroup = c;
         g_YiLoadedObjFile = d;
     }
-    g_YiRenderWork.w67F20 |= 0x11;
+    g_YiRenderWork.renderFlags |= 0x11;
     if (MsBattleGetMapCircleOn()) {
         g_YiRenderWork.w67F24 = 0xFFFFFFFF;
     } else {
@@ -339,7 +339,7 @@ void yiObjReadCallback(CdReadRequest *req)
     if (h != 0) {
         g_YiRenderWork.preBgData = h;
         Yn_PreBgSetData(h);
-        g_YiRenderWork.w67F20 |= 0x4000;
+        g_YiRenderWork.renderFlags |= 0x4000;
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
@@ -383,7 +383,7 @@ void yiObjReadCallback(CdReadRequest *req)
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
     TkRestartSyncH(5);
-    g_YiRenderWork.w67F20 |= 0x11;
+    g_YiRenderWork.renderFlags |= 0x11;
     if (MsBattleGetMapCircleOn()) {
         g_YiRenderWork.w67F24 = 0xFFFFFFFF;
     } else {
@@ -391,8 +391,8 @@ void yiObjReadCallback(CdReadRequest *req)
     }
     EE_PROTO(int (*)(void *), yiAnimAttachDefault)(&g_YiRenderWork); /* an int result is reserved here, the definition can only be void */
     g_YiRenderWork.w67F48 = req->user.model.index;
-    g_YiRenderWork.w67F20 &= 0xFFFFFFDF;
-    g_YiRenderWork.w67F20 &= 0xFFFFFF7F;
+    g_YiRenderWork.renderFlags &= 0xFFFFFFDF;
+    g_YiRenderWork.renderFlags &= 0xFFFFFF7F;
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
     TkRestartSyncH(5);
@@ -417,8 +417,8 @@ void yiTexReadCallback(CdReadRequest *req)
         pppSetFpTex(h);
     }
     yiFree(p);
-    g_YiRenderWork.w67F20 &= 0xFFFFFFBF;
-    g_YiRenderWork.w67F20 &= 0xFFFFFF7F;
+    g_YiRenderWork.renderFlags &= 0xFFFFFFBF;
+    g_YiRenderWork.renderFlags &= 0xFFFFFF7F;
     g_YiRenderWork.w67F4C = req->user.model.index;
 }
 
@@ -441,7 +441,7 @@ int yiObjReadNB(int id, int n, int c)
             return -1;
         }
         buf = yiMalloc64(size);
-        g_YiRenderWork.w67F20 |= 0xA0;
+        g_YiRenderWork.renderFlags |= 0xA0;
         req[1].key = 1;
         req[1].kind = c;
         req[1].index = n;
@@ -471,7 +471,7 @@ int yiTexReadNB(int id, int n)
             return -1;
         }
         buf = yiMalloc64(size);
-        g_YiRenderWork.w67F20 |= 0xC0;
+        g_YiRenderWork.renderFlags |= 0xC0;
         req[0].index = n;
         req[0].key = 0;
         req[0].value = (sptr)buf;
@@ -493,7 +493,7 @@ int yiFieldObjReadNB(int a, int b)
 {
     int r = yiObjReadNB(0x13, a, b);
 
-    g_YiRenderWork.w67F20 |= 0x2000;
+    g_YiRenderWork.renderFlags |= 0x2000;
     return r;
 }
 
@@ -502,21 +502,21 @@ int yiBattleObjReadNB(int a, int b)
     int r HOST_ONLY(= 0); /* never set; the original returns whatever is in s0 */
 
     yiObjReadNB(0x1A, a, b);
-    g_YiRenderWork.w67F20 |= 0x1000;
+    g_YiRenderWork.renderFlags |= 0x1000;
     return r;
 }
 
 int yiFieldMapRead(int a, int unused) {
     int v = a * 2;
     int r = yiMapReadMaster(0x13, v, 0x13, v | 1, unused);
-    g_YiRenderWork.w67F20 |= 0x2000;
+    g_YiRenderWork.renderFlags |= 0x2000;
     return r;
 }
 
 int yiBattleMapRead(int a, int unused) {
     int v = a * 2;
     int r = yiMapReadMaster(0x1A, v, 0x1A, v | 1, unused);
-    g_YiRenderWork.w67F20 |= 0x1000;
+    g_YiRenderWork.renderFlags |= 0x1000;
     return r;
 }
 
@@ -524,14 +524,14 @@ void yiFieldMapReadNB(int a, int b)
 {
     yiObjReadNB(0x13, a, b);
     yiTexReadNB(0x13, a);
-    g_YiRenderWork.w67F20 |= 0x2000;
+    g_YiRenderWork.renderFlags |= 0x2000;
 }
 
 void yiBattleMapReadNB(int a, int b)
 {
     yiObjReadNB(0x1A, a, b);
     yiTexReadNB(0x1A, a);
-    g_YiRenderWork.w67F20 |= 0x1000;
+    g_YiRenderWork.renderFlags |= 0x1000;
 }
 
 void yiAnimMain(void) {
@@ -547,7 +547,7 @@ int yiGetLoadedMapIndex(void) {
 }
 
 int yiScreff_entryIfEnabled(void) {
-    if (g_YiRenderWork.w67F20 & 0x1000000) {
+    if (g_YiRenderWork.renderFlags & 0x1000000) {
         yiScreff_entry(&g_YiRenderWork, g_YiRenderWork.w67F40);
     }
     return 0;
@@ -607,7 +607,7 @@ void yiDisp2(void) {
 }
 
 void yiCallFieldParticle(void) {
-    if (g_YiRenderWork.particleData != 0 && (g_YiRenderWork.w67F20 & 1)) {
+    if (g_YiRenderWork.particleData != 0 && (g_YiRenderWork.renderFlags & 1)) {
         pppFpLoop();
     }
 }
@@ -619,7 +619,7 @@ void yiTerm(void) {
 
 void yiSetScreenMatrix(float *m)
 {
-    if (!(g_YiRenderWork.w67F20 & 0x800) && m != 0) {
+    if (!(g_YiRenderWork.renderFlags & 0x800) && m != 0) {
         sceVu0CopyMatrix(&g_YiRenderWork.screenMatrix, m);
         g_YiRenderWork.f68398 = m[8];
         g_YiRenderWork.f6839C = m[9];
@@ -630,7 +630,7 @@ void yiSetCameraMatrix(float *m)
 {
     float t[16];
 
-    if (!(g_YiRenderWork.w67F20 & 0x800) && m != 0) {
+    if (!(g_YiRenderWork.renderFlags & 0x800) && m != 0) {
         sceVu0MulMatrix(t, m, &g_YiRenderWork.cameraMulMatrix);
         sceVu0CopyMatrix(&g_YiRenderWork.cameraMatrix, t);
         sceVu0CopyMatrix(&g_YiRenderWork.cameraRotMatrix, t);
@@ -672,9 +672,9 @@ void yiGetBackColor(int *v)
     YiRenderWork *s = &g_YiRenderWork;
     float col[4];
     int i;
-    int fl = s->w67F20;
+    int fl = s->renderFlags;
 
-    if ((fl & 1) && (s->w67F20 & 4)) {
+    if ((fl & 1) && (s->renderFlags & 4)) {
         col[0] = s->backColor[0].c[0];
         col[1] = s->backColor[0].c[1];
         col[2] = s->backColor[0].c[2];
@@ -776,7 +776,7 @@ void yiGetFogColor(int *v)
     float col[4];
     int i;
 
-    if (s->w67F20 & 4) {
+    if (s->renderFlags & 4) {
         col[0] = s->fogColor.c[0];
         col[1] = s->fogColor.c[1];
         col[2] = s->fogColor.c[2];
@@ -826,15 +826,15 @@ void yiSetFogColor(int *rgba) {
 }
 
 void yiRenderEnable(int v) {
-    g_YiRenderWork.w67F20 |= v;
+    g_YiRenderWork.renderFlags |= v;
 }
 
 void yiRenderDisable(int v) {
-    g_YiRenderWork.w67F20 &= ~v;
+    g_YiRenderWork.renderFlags &= ~v;
 }
 
 int yiGetRenderStatus(void) {
-    return g_YiRenderWork.w67F20;
+    return g_YiRenderWork.renderFlags;
 }
 
 int yiGetnDObj(void) {
@@ -1018,7 +1018,7 @@ int yiGetLastGSaddr(void)
 
     max = 0;
 
-    for (i = 0; i < g_YiRenderWork.w9E7D8; i++) {
+    for (i = 0; i < g_YiRenderWork.texturePageCount; i++) {
         bp = g_YiRenderWork.res[i].bp;
         size = g_YiRenderWork.res[i].w * g_YiRenderWork.res[i].h;
         switch (g_YiRenderWork.res[i].psm) {
@@ -1233,7 +1233,7 @@ void yiPushRenderState(void)
 {
     int i;
 
-    g_YiRenderWork.saved.w67F20 = g_YiRenderWork.w67F20;
+    g_YiRenderWork.saved.renderFlags = g_YiRenderWork.renderFlags;
     g_YiRenderWork.saved.fogColor = g_YiRenderWork.fogColor;
     g_YiRenderWork.saved.f68374 = g_YiRenderWork.f68374;
     g_YiRenderWork.saved.fogNear = g_YiRenderWork.fogNear;
@@ -1253,7 +1253,7 @@ void yiPopRenderState(void)
 {
     int i;
 
-    g_YiRenderWork.w67F20 = g_YiRenderWork.saved.w67F20;
+    g_YiRenderWork.renderFlags = g_YiRenderWork.saved.renderFlags;
     g_YiRenderWork.fogColor = g_YiRenderWork.saved.fogColor;
     g_YiRenderWork.f68374 = g_YiRenderWork.saved.f68374;
     g_YiRenderWork.fogNear = g_YiRenderWork.saved.fogNear;

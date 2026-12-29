@@ -347,7 +347,7 @@ void yiFogSave(YiFogChunk *record, YiRenderWork *ctx) {
     yiCopyVec4(vector, ctx->battleCenter);
 }
 
-void yiTexHeaderSave(YiTexHeaderChunk *d, Q3Res *s) {
+void yiTexHeaderSave(YiTexHeaderChunk *d, YiTexturePage *s) {
     d->used = s->used;
     d->d20 = s->d20;
     d->bp = s->bp;
@@ -357,7 +357,7 @@ void yiTexHeaderSave(YiTexHeaderChunk *d, Q3Res *s) {
     d->h = s->h;
 }
 
-void yiTexHeaderLoad(Q3Res *d, YiTexHeaderChunk *s) {
+void yiTexHeaderLoad(YiTexturePage *d, YiTexHeaderChunk *s) {
     d->used = s->used;
     d->d20 = s->d20;
     d->bp = s->bp;
@@ -533,7 +533,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             break;
         }
         case 2: {
-            Q3Res *tex = &ctx->res[ctx->w9E7D8];
+            YiTexturePage *tex = &ctx->res[ctx->texturePageCount];
             yiTexHeaderLoad(tex, (YiTexHeaderChunk *)data);
             data += 0x40;
             Sg_MFIFOSync();
@@ -567,7 +567,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
                 sceGsExecLoadImage(&gs_ctx, data);
             }
             data += chunk[1] - 0x40;
-            ctx->w9E7D8++;
+            ctx->texturePageCount++;
             break;
         }
         case 3: {
@@ -701,7 +701,7 @@ int yiSwizzleImage(int width, int height, u8 *src, u8 *dst);
 
 void yiLoadVramImage(YiRenderWork *ctx, void *texture, void *pixels)
 {
-    Q3Res *tex = texture;
+    YiTexturePage *tex = texture;
     u32 *src = pixels;
     u32 *dst = (u32 *)(ctx->textureData + ((tex->bp - 0x3C00) << 8));
     /* DEBT(FAKE): not used, field and divisor are guessed. The code fits an unused signed division here, whose -1 stays in a
@@ -1231,7 +1231,7 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     hdr[3] = 0;
     sceWrite(fd, hdr, 0x40);
 
-    for (i = 0; i < ctx->w9E7D8; i++) {
+    for (i = 0; i < ctx->texturePageCount; i++) {
         size = ctx->res[i].w * ctx->res[i].h;
 
         switch (ctx->res[i].psm) {

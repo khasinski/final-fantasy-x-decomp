@@ -41,13 +41,13 @@ typedef struct YiImage {
     u32 w174;
 } YiImage;
 
-int yiImageVramAlloc(Q3Res *r);
-int yiImageTakeLastPage(Q3Res *r, YiImage *img);
-int yiImageRman_serch(YiRenderWork *s, Q3Res *r, YiImage *img);
+int yiImageVramAlloc(YiTexturePage *r);
+int yiImageTakeLastPage(YiTexturePage *r, YiImage *img);
+int yiImageRman_serch(YiRenderWork *s, YiTexturePage *r, YiImage *img);
 u32 yiImage_AllocVram(u32 size, int psm);
 int yiIsPow2(int mask);
 int yiPow2Ceil(int a);
-int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img);
+int yiImageRectFree(YiTexturePage *r, YiImage *list, YiImage *img);
 /* names of the pixel storage modes, terminated by a NULL name */
 typedef struct YiPsmName { char *name; u32 psm; } YiPsmName;
 extern YiPsmName g_YiPsmNameTable[];
