@@ -1,6 +1,32 @@
 #ifndef FFX_BATTLE_IDS_H
 #define FFX_BATTLE_IDS_H
 
+/* Both queues order automatic actions by the high nibble. A dying
+ * aeon's return uses the same priority class as Auto-Life. */
+enum BattleCuePriority {
+    CUE_AUTO_MED = 0x10,
+    CUE_AUTO_POTION = 0x20,
+    CUE_AUTO_PHOENIX = 0x30,
+    CUE_AUTO_LIFE = 0x40,
+    BTL_CUE_DEATH_RETURN = 0x40,
+    BTL_CUE_PRIORITY_MASK = 0xf0
+};
+
+enum BattleCueState {
+    BTL_CUE_READY = 0,
+    BTL_CUE_MIX = 4
+};
+
+enum BattleActionKind {
+    BTL_ACTION_SUMMON = 1,
+    BTL_ACTION_AEON_DEATH = 2,
+    BTL_ACTION_DISMISS = 3,
+    BTL_ACTION_ESCAPE = 4,
+    BTL_ACTION_FLEE = 5,
+    BTL_ACTION_SWITCH = 6,
+    BTL_ACTION_SCRIPT = 8
+};
+
 enum BattleActorId {
     BTL_TIDUS = 0,
     BTL_YUNA = 1,

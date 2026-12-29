@@ -844,7 +844,7 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
         r = 1;
         msSetEndDir(c);
         arg.key = id;
-        e->cueState = 4;
+        e->cueState = BTL_CUE_MIX;
         c->readPending = 1;
         c->params.usingOverdrive = 1;
         GetCD()->f10(MIX_TABLE_GROUP);

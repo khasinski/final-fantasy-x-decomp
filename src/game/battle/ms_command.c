@@ -159,7 +159,7 @@ int MsParseCommand(BattleCommand *ent)
     if (wsp != 0) {
         wsp->targets = c->targets;
     }
-    if (c->actionKind == 1) {
+    if (c->actionKind == BTL_ACTION_SUMMON) {
         target_dir = 0;
         castCamera = 0xFFFF;
         castEndCamera = 0x89;
@@ -497,7 +497,7 @@ int MsParseCommand(BattleCommand *ent)
                 camera = 0x35;
                 c->targetDirection = MsGetEscapeDir(id);
                 c->params.statusFlags &= ~(1 << BTL_ST_POISON);
-                c->actionKind = 4;
+                c->actionKind = BTL_ACTION_ESCAPE;
             } else {
                 mot = 0x37;
                 req_mcam = 1;
@@ -508,7 +508,7 @@ int MsParseCommand(BattleCommand *ent)
             req_mcam = 1;
             btl.ending.bytes.checkPartyPosition = 1;
             do_act = 0;
-            c->actionKind = 5;
+            c->actionKind = BTL_ACTION_FLEE;
             camera = 0x35;
             c->params.statusFlags &= ~(1 << BTL_ST_POISON);
             MsEscapeAll();
@@ -520,7 +520,7 @@ int MsParseCommand(BattleCommand *ent)
             do_act = 0;
             req_mcam = 1;
             btl.ending.bytes.checkPartyPosition = 1;
-            c->actionKind = 6;
+            c->actionKind = BTL_ACTION_SWITCH;
             MsExchangeChr(id, cmd_u16, 0, 0);
             camera = 0x36;
             MsSetVoiceCheck(cmd_u16, 0xB, 1, 0, 0);
@@ -824,7 +824,7 @@ s32 MsInsertScriptCommand(int id, int afterId, int command) {
     e.actionIndex = 0;
     e.actions[0].commandIds[1] = 0;
     MsInsertInputCue(id, 0, 0, 0, afterId, 1);
-    MsInsertCommandCue(id, &e, 8, 0, 0, 0, afterId);
+    MsInsertCommandCue(id, &e, BTL_ACTION_SCRIPT, 0, 0, BTL_CUE_READY, afterId);
     return btl.scriptTargets;
 }
 
@@ -845,17 +845,17 @@ int MsGetSummonMagicEffect(int id, int cmd, int mode, int *outKind, int *outLowe
             ret = p->repeat.magicEffect;
             lowerMusic = p->repeat.lowerMusic;
         }
-        kind = 1;
+        kind = BTL_ACTION_SUMMON;
         break;
     case SUMMON_DISMISS:
         ret = p->dismiss.magicEffect;
         lowerMusic = p->dismiss.lowerMusic;
-        kind = 3;
+        kind = BTL_ACTION_DISMISS;
         break;
     case SUMMON_DEATH:
         ret = p->death.magicEffect;
         lowerMusic = p->death.lowerMusic;
-        kind = 2;
+        kind = BTL_ACTION_AEON_DEATH;
         break;
     }
     if (outKind != 0) {
@@ -903,7 +903,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
         break;
     case SUMMON_DEATH:
         cmd->motionType = MOTION_AEON_DEATH;
-        flag = 0x40;
+        flag = BTL_CUE_DEATH_RETURN;
         if (chr->deathReturn == 0) {
             flag = 0;
         }
