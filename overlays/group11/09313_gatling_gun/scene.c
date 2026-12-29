@@ -5,9 +5,6 @@
 #include "shared/math/effect_interpolation.h"
 #include "shared/particle/particle_config.h"
 #include "shared/motion/motion_sequence.h"
-/* EE Battle-Effect Overlay: group 0x11, file 09313 (0x01B007A8..0x01B01750)
- * .text: 10 functions (4,000 bytes)
- */
 #include "shared/battle/effect_types.h"
 #include "shared/sound/sound_and_fade.h"
 #include "shared/draw/mdc_draw.h"
@@ -17,33 +14,37 @@
 #include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 #include "shared/battle/effect_api.h"
-typedef struct Particle9313 {
-    float rot[4];     /* 0x00 */
-    float rvel[4];    /* 0x10 */
-    float pos[4];     /* 0x20 */
-    float vel[4];     /* 0x30 */
-    float grav;       /* 0x40 */
-    float gacc;       /* 0x44 */
-    float floorY;     /* 0x48 */
-    float drag;       /* 0x4C */
-    float bounce;     /* 0x50 */
-    float jitter;     /* 0x54 */
-    int active;       /* 0x58 */
-    int state;        /* 0x5C */
-} Particle9313;
+/* Shell.state */
+enum { SHELL_FLYING, SHELL_FADING };
 
-typedef struct Spawner9313 {
-    int idx;          /* 0x00 */
-    int wait;         /* 0x04 */
-    int count;        /* 0x08 */
-} Spawner9313;
+/* An ejected shell */
+typedef struct Shell {
+    float rotation[4];  /* 0x00 */
+    float spin[4];      /* 0x10 added to rotation */
+    float position[4];  /* 0x20 */
+    float velocity[4];  /* 0x30 */
+    float fallSpeed;    /* 0x40 */
+    float gravity;      /* 0x44 added to fallSpeed */
+    float ground;       /* 0x48 height of the ground */
+    float drag;         /* 0x4C */
+    float bounce;       /* 0x50 share of the speed that a bounce keeps */
+    float scatter;      /* 0x54 random change of the direction at a bounce */
+    int life;           /* 0x58 frames left once it fades, 0: free slot */
+    int state;          /* 0x5C */
+} Shell;
+
+typedef struct HitSequence {
+    int next;           /* 0x00 index into g_hit_target_indices */
+    int wait;           /* 0x04 frames until the next hit */
+    int remaining;      /* 0x08 */
+} HitSequence;
 
 extern u8 g_work_mem[];
 extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 *g_shell_packet_buf;
 extern u8 *g_shell_packet_ptr;
-extern Particle9313 *g_shell_particles;
+extern Shell *g_shell_particles;
 extern P8PppMgr g_particle_mgr;
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
@@ -57,19 +58,19 @@ extern OverlayDraw g_shell_draw_req;
 extern P8PObj D_01B05CB0[3];
 extern P8PObj g_caster_ground_particle;
 extern s8 g_hit_target_indices[];
-extern Spawner9313 g_hit_spawner;
+extern HitSequence g_hit_spawner;
 extern P8Targets g_targets;
 
 
 void gatling_gun_shell_draw_init(void);
 void gatling_gun_packet_reset_task(P8Task *task);
-void gatling_gun_fire_start_task(P8Task *a0);
-void gatling_gun_wait_end_task(P8Task *a0);
-void gatling_gun_shell_draw(void *a0, u8 a1);
-Particle9313 *gatling_gun_particle_alloc(void);
-void gatling_gun_shell_spawn_task(P8Task *a0);
+void gatling_gun_fire_start_task(P8Task *task);
+void gatling_gun_wait_end_task(P8Task *task);
+void gatling_gun_shell_draw(void *matrix, u8 alpha);
+Shell *gatling_gun_particle_alloc(void);
+void gatling_gun_shell_spawn_task(P8Task *task);
 void gatling_gun_shell_update_task(P8Task *task);
-void gatling_gun_hit_spawner_task(P8Task *a0);
+void gatling_gun_hit_spawner_task(P8Task *task);
 
 int gatling_gun_scene_init(void)
 {
@@ -80,7 +81,7 @@ int gatling_gun_scene_init(void)
 
     g_ppp_packet_buf = base + 0x40000;
     g_shell_packet_buf = base + 0x140000;
-    g_shell_particles = (Particle9313 *)(base + 0x165000);
+    g_shell_particles = (Shell *)(base + 0x165000);
     g_particle_heap_buf = base;
     s0->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
     particle_mgr_init(s0, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
@@ -89,7 +90,7 @@ int gatling_gun_scene_init(void)
     effect_set_map_color_mod(1);
     gatling_gun_shell_draw_init();
     for (i = 0x7F; i >= 0; i--) {
-        g_shell_particles[i].active = 0;
+        g_shell_particles[i].life = 0;
     }
     particle_obj_pool_init(base + 0x160000, 0x40);
     effect_sound_follower_start(&g_caster_sound_follower, &g_effect_oef2_data, g_caster_sound_cmds, 1);
@@ -141,53 +142,53 @@ void gatling_gun_packet_reset_task(P8Task *task)
     g_shell_packet_ptr = g_shell_packet_buf;
 }
 
-void gatling_gun_fire_start_task(P8Task *a0)
+void gatling_gun_fire_start_task(P8Task *task)
 {
-    P8PppMgr *s0;
-    float ang;
-    P8PObj *s1;
+    P8PppMgr *particles;
+    float yaw;
+    P8PObj *flash;
     P8Task *t;
 
     effect_motion_seq_update(&g_caster_motion_seq);
-    if (--a0->arg.value > 0) {
+    if (--task->arg.value > 0) {
         return;
     }
-    s0 = &g_particle_mgr;
-    ang = effect_target_get_yaw(-1);
-    s1 = D_01B05CB0;
-    particle_mgr_start(s0, s1, 3, 0.12f, 0, 0, 0);
-    effect_target_get_pos(-1, s1->trans.f, 0);
-    s1->rot.v.y = ang;
-    s1->trans.v.y -= 21.6f;
-    s1->offset.v.z = -19.2f;
-    s1++;
+    particles = &g_particle_mgr;
+    yaw = effect_target_get_yaw(-1);
+    flash = D_01B05CB0;
+    particle_mgr_start(particles, flash, 3, 0.12f, 0, 0, 0);
+    effect_target_get_pos(-1, flash->trans.f, 0);
+    flash->rot.v.y = yaw;
+    flash->trans.v.y -= 21.6f;
+    flash->offset.v.z = -19.2f;
+    flash++;
 
-    particle_mgr_start(s0, s1, 3, 0.07f, 0, 0, 0);
-    effect_target_get_pos(-1, s1->trans.f, 0);
-    s1->rot.v.y = ang;
-    s1->trans.v.y -= 19.2f;
-    s1->offset.v.x = -8.4f;
-    s1->offset.v.z = -10.8f;
-    s1++;
+    particle_mgr_start(particles, flash, 3, 0.07f, 0, 0, 0);
+    effect_target_get_pos(-1, flash->trans.f, 0);
+    flash->rot.v.y = yaw;
+    flash->trans.v.y -= 19.2f;
+    flash->offset.v.x = -8.4f;
+    flash->offset.v.z = -10.8f;
+    flash++;
 
-    particle_mgr_start(s0, s1, 3, 0.07f, 0, 0, 0);
-    effect_target_get_pos(-1, s1->trans.f, 0);
-    s1->rot.v.y = ang;
-    s1->trans.v.y -= 19.2f;
-    s1->offset.v.x = 8.4f;
-    s1->offset.v.z = -10.8f;
+    particle_mgr_start(particles, flash, 3, 0.07f, 0, 0, 0);
+    effect_target_get_pos(-1, flash->trans.f, 0);
+    flash->rot.v.y = yaw;
+    flash->trans.v.y -= 19.2f;
+    flash->offset.v.x = 8.4f;
+    flash->offset.v.z = -10.8f;
 
-    s1 = &g_caster_ground_particle;
-    particle_mgr_start(s0, s1, 0, 0.2f, 0, 0, 0);
-    effect_target_get_pos(-1, s1->trans.f, 3);
-    s1->rot.v.y = ang;
-    s1->trans.v.y -= 1.0f;
-    s1->offset.v.z = -19.2f;
+    flash = &g_caster_ground_particle;
+    particle_mgr_start(particles, flash, 0, 0.2f, 0, 0, 0);
+    effect_target_get_pos(-1, flash->trans.f, 3);
+    flash->rot.v.y = yaw;
+    flash->trans.v.y -= 1.0f;
+    flash->offset.v.z = -19.2f;
 
     effect_targets_pick_weighted_hits(g_hit_target_indices);
-    g_hit_spawner.idx = 0;
+    g_hit_spawner.next = 0;
     g_hit_spawner.wait = rand() % 7;
-    g_hit_spawner.count = 8;
+    g_hit_spawner.remaining = 8;
 
     t = effect_task_alloc(gatling_gun_hit_spawner_task);
     t->arg.work = &g_hit_spawner;
@@ -200,81 +201,81 @@ void gatling_gun_fire_start_task(P8Task *a0)
     t = effect_task_alloc(gatling_gun_shell_update_task);
     effect_task_enqueue(t);
 
-    a0->top->fn = gatling_gun_wait_end_task;
+    task->top->fn = gatling_gun_wait_end_task;
 }
 
-void gatling_gun_wait_end_task(P8Task *a0)
+void gatling_gun_wait_end_task(P8Task *task)
 {
-    int r0 = effect_motion_seq_update(&g_caster_motion_seq);
-    int r1 = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
+    int motionDone = effect_motion_seq_update(&g_caster_motion_seq);
+    int particlesDone = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
     int i;
 
-    if (r1 == 1 && r0 == 1) {
+    if (particlesDone == 1 && motionDone == 1) {
         for (i = 0; i < g_targets.count; i++) {
             MsEffectEndMotion(effect_target_get_chr_id(i), 0);
         }
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 
-void gatling_gun_shell_draw(void *a0, u8 a1)
+void gatling_gun_shell_draw(void *matrix, u8 alpha)
 {
-    float m0[16];
-    float m1[16];
-    float m2[16];
-    OmdH *h = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0);
-    OpMdDrawReq *p;
+    float drawMatrix[16];
+    float screenMatrix[16];
+    float cameraMatrix[16];
+    OmdH *mesh = op_oef2_a_get(&g_effect_oef2_data, OEF2_TABLE_MODELS, 0);
+    OpMdDrawReq *request;
 
-    effect_copy_screen_camera_mtx(m1, m2);
-    sceVu0MulMatrix(m0, m2, a0);
-    sceVu0MulMatrix(m0, m1, m0);
-    p = mdcRequest(&g_shell_draw_req);
-    p->color.channel[3] = a1;
-    p->packet = g_shell_packet_ptr;
-    p->matrix = m0;
-    p->secondMatrix = m0;
-    g_shell_packet_ptr = op1_md_draw(h, p);
+    effect_copy_screen_camera_mtx(screenMatrix, cameraMatrix);
+    sceVu0MulMatrix(drawMatrix, cameraMatrix, matrix);
+    sceVu0MulMatrix(drawMatrix, screenMatrix, drawMatrix);
+    request = mdcRequest(&g_shell_draw_req);
+    request->color.channel[3] = alpha;
+    request->packet = g_shell_packet_ptr;
+    request->matrix = drawMatrix;
+    request->secondMatrix = drawMatrix;
+    g_shell_packet_ptr = op1_md_draw(mesh, request);
 }
 
-Particle9313 *gatling_gun_particle_alloc(void)
+Shell *gatling_gun_particle_alloc(void)
 {
-    Particle9313 *p = g_shell_particles;
+    Shell *p = g_shell_particles;
     int i;
 
     for (i = 0; i < 0x80; i++, p++) {
-        if (p->active == 0) {
+        if (p->life == 0) {
             return p;
         }
     }
     return 0;
 }
 
-void gatling_gun_shell_spawn_task(P8Task *a0)
+void gatling_gun_shell_spawn_task(P8Task *task)
 {
     float m[16];
     float v[4];
     float rot[4];
-    Particle9313 *p;
+    Shell *p;
 
-    if (--a0->arg.value <= 0) {
-        effect_task_free(a0);
+    if (--task->arg.value <= 0) {
+        effect_task_free(task);
         return;
     }
     p = gatling_gun_particle_alloc();
     if (p == 0) {
         return;
     }
-    p->rot[0] = 0.0f;
-    p->rot[1] = effect_target_get_yaw(-1);
-    p->rot[2] = 0.0f;
-    p->rot[3] = 0.0f;
-    p->rvel[0] = op_random(0.1f);
-    p->rvel[1] = op_random(0.1f);
-    p->rvel[2] = op_random(0.1f);
-    p->rvel[3] = 0.0f;
+    p->rotation[0] = 0.0f;
+    p->rotation[1] = effect_target_get_yaw(-1);
+    p->rotation[2] = 0.0f;
+    p->rotation[3] = 0.0f;
+    p->spin[0] = op_random(0.1f);
+    p->spin[1] = op_random(0.1f);
+    p->spin[2] = op_random(0.1f);
+    p->spin[3] = 0.0f;
 
-    effect_target_get_pos(-1, p->pos, 0);
+    effect_target_get_pos(-1, p->position, 0);
     rot[0] = 0.0f;
     rot[1] = effect_target_get_yaw(-1);
     rot[2] = 0.0f;
@@ -283,9 +284,9 @@ void gatling_gun_shell_spawn_task(P8Task *a0)
     v[1] = 0.0f;
     v[2] = -9.6f;
     v[3] = 1.0f;
-    vec3_add_rotated_offset(rot, p->pos, v);
+    vec3_add_rotated_offset(rot, p->position, v);
 
-    p->pos[1] -= 22.0f;
+    p->position[1] -= 22.0f;
     rot[1] = wrapped_angle(rot[1] + op_random(0.15f));
 
     v[0] = op_random(0.15f) + 3.6f;
@@ -294,25 +295,25 @@ void gatling_gun_shell_spawn_task(P8Task *a0)
     sceVu0RotMatrixY(m, m, rot[1]);
     sceVu0ApplyMatrix(v, m, v);
 
-    p->vel[0] = v[0];
-    p->vel[1] = -op_random_p(1.0f);
-    p->vel[2] = v[2];
-    p->vel[3] = 0.0f;
-    p->grav = 0.0f;
-    p->gacc = 0.2f;
-    p->floorY = 0.0f;
+    p->velocity[0] = v[0];
+    p->velocity[1] = -op_random_p(1.0f);
+    p->velocity[2] = v[2];
+    p->velocity[3] = 0.0f;
+    p->fallSpeed = 0.0f;
+    p->gravity = 0.2f;
+    p->ground = 0.0f;
     p->drag = 0.85f;
     p->bounce = 0.6f;
-    p->jitter = op_random_p(2.0f);
-    p->active = 0x14;
-    p->state = 0;
+    p->scatter = op_random_p(2.0f);
+    p->life = 0x14;
+    p->state = SHELL_FLYING;
 }
 
 void gatling_gun_shell_update_task(P8Task *task)
 {
     float base[16];
     float mat[16];
-    Particle9313 *p = g_shell_particles;
+    Shell *p = g_shell_particles;
     int max_life = 0x14;
     int i;
     float *mat3;
@@ -324,112 +325,112 @@ void gatling_gun_shell_update_task(P8Task *task)
     base[0] = 0.4f;
     for (i = 0x7F; i >= 0; i--, p++) {
         u8 alpha;
-        if (p->active == 0) {
+        if (p->life == 0) {
             continue;
         }
-        if (p->state == 1) {
-            p->active--;
-            alpha = (p->active << 7) / max_life;
+        if (p->state == SHELL_FADING) {
+            p->life--;
+            alpha = (p->life << 7) / max_life;
         } else {
             alpha = 0x80;
         }
-        wrap_angle(&p->rot[0], p->rvel[0]);
-        wrap_angle(&p->rot[1], p->rvel[1]);
-        wrap_angle(&p->rot[2], p->rvel[2]);
+        wrap_angle(&p->rotation[0], p->spin[0]);
+        wrap_angle(&p->rotation[1], p->spin[1]);
+        wrap_angle(&p->rotation[2], p->spin[2]);
 
         {
-            float vy = p->vel[1];
-            float g = p->grav + p->gacc;
+            float vy = p->velocity[1];
+            float g = p->fallSpeed + p->gravity;
             float nvy = vy + g;
-            p->grav = g;
-            p->pos[0] += p->vel[0];
-            p->pos[1] += nvy;
-            p->pos[2] += p->vel[2];
-            p->vel[0] *= p->drag;
-            p->vel[2] *= p->drag;
-            if (p->pos[1] >= p->floorY) {
+            p->fallSpeed = g;
+            p->position[0] += p->velocity[0];
+            p->position[1] += nvy;
+            p->position[2] += p->velocity[2];
+            p->velocity[0] *= p->drag;
+            p->velocity[2] *= p->drag;
+            if (p->position[1] >= p->ground) {
                 if (vy != 0.0f && nvy != 0.0f) {
-                    double d0 = p->pos[1] - p->floorY;
+                    double d0 = p->position[1] - p->ground;
                     double d1;
                     float t;
                     if (d0 < 0.0) d0 = -d0;
                     d1 = nvy;
                     if (d1 < 0.0) d1 = -d1;
                     t = (float)(1.0 - (d0 / d1));
-                    p->pos[0] -= p->vel[0] * t;
-                    p->pos[2] -= p->vel[2] * t;
+                    p->position[0] -= p->velocity[0] * t;
+                    p->position[2] -= p->velocity[2] * t;
                 }
-                p->pos[1] = p->floorY;
+                p->position[1] = p->ground;
                 {
-                    double dj = p->jitter;
+                    double dj = p->scatter;
                     if (dj < 0.0) dj = -dj;
                     if (dj > 0.01) {
-                        p->vel[0] += op_random(p->jitter);
-                        p->vel[2] += op_random(p->jitter);
-                        p->jitter *= 0.5f;
+                        p->velocity[0] += op_random(p->scatter);
+                        p->velocity[2] += op_random(p->scatter);
+                        p->scatter *= 0.5f;
                     }
                 }
-                p->rvel[0] = op_random(0.47123894f);
-                p->rvel[1] = op_random(0.47123894f);
-                p->rvel[2] = op_random(0.47123894f);
-                p->vel[1] = -nvy * p->bounce;
+                p->spin[0] = op_random(0.47123894f);
+                p->spin[1] = op_random(0.47123894f);
+                p->spin[2] = op_random(0.47123894f);
+                p->velocity[1] = -nvy * p->bounce;
                 {
-                    double dv = p->vel[1];
+                    double dv = p->velocity[1];
                     if (dv < 0.0) dv = -dv;
-                    if (dv < (double)p->gacc) {
-                        p->vel[0] *= 0.5f;
-                        p->vel[2] *= 0.5f;
-                        p->vel[1] = 0.0f;
-                        p->gacc = 0.0f;
+                    if (dv < (double)p->gravity) {
+                        p->velocity[0] *= 0.5f;
+                        p->velocity[2] *= 0.5f;
+                        p->velocity[1] = 0.0f;
+                        p->gravity = 0.0f;
                     }
-                    p->grav = 0.0f;
-                    p->state = 1;
+                    p->fallSpeed = 0.0f;
+                    p->state = SHELL_FADING;
                 }
             }
         }
 
-        sceVu0RotMatrixX(mat, base, p->rot[0]);
-        sceVu0RotMatrixY(mat, mat, p->rot[1]);
-        sceVu0RotMatrixZ(mat, mat, p->rot[2]);
-        OVL_COPY_VEC_A3_IN3(mat3, p->pos, mat);
+        sceVu0RotMatrixX(mat, base, p->rotation[0]);
+        sceVu0RotMatrixY(mat, mat, p->rotation[1]);
+        sceVu0RotMatrixZ(mat, mat, p->rotation[2]);
+        OVL_COPY_VEC_A3_IN3(mat3, p->position, mat);
         gatling_gun_shell_draw(mat, alpha);
     }
 }
 
-void gatling_gun_hit_spawner_task(P8Task *a0)
+void gatling_gun_hit_spawner_task(P8Task *task)
 {
-    Spawner9313 *sp = a0->arg.work;
-    s8 id;
-    P8PObj *s0;
+    HitSequence *hits = task->arg.work;
+    s8 target;
+    P8PObj *particle;
 
-    if (sp->wait > 0) {
-        sp->wait--;
+    if (hits->wait > 0) {
+        hits->wait--;
         return;
     }
-    if (sp->count == 0) {
-        effect_task_free(a0);
+    if (hits->remaining == 0) {
+        effect_task_free(task);
         return;
     }
-    id = g_hit_target_indices[sp->idx];
+    target = g_hit_target_indices[hits->next];
     {
-        P8PObj *r = particle_obj_pool_alloc();
-        if (r != 0) {
-            s0 = r;
-            particle_mgr_start(&g_particle_mgr, s0, 1, 0.2f, 0, 0, particle_apply_damage);
-            effect_target_get_pos(id, s0->trans.f, 1);
-            s0->rot.v.y = effect_target_get_yaw(id);
-            s0->param.chr = effect_target_get_chr_id(id);
+        P8PObj *allocated = particle_obj_pool_alloc();
+        if (allocated != 0) {
+            particle = allocated;
+            particle_mgr_start(&g_particle_mgr, particle, 1, 0.2f, 0, 0, particle_apply_damage);
+            effect_target_get_pos(target, particle->trans.f, 1);
+            particle->rot.v.y = effect_target_get_yaw(target);
+            particle->param.chr = effect_target_get_chr_id(target);
         }
-        r = particle_obj_pool_alloc();
-        if (r != 0) {
-            s0 = r;
-            particle_mgr_start(&g_particle_mgr, s0, 2, 0.15f, 2, 0, 0);
-            effect_target_get_pos(id, s0->trans.f, 3);
-            s0->rot.v.y = effect_target_get_yaw(id);
-            s0->trans.v.y -= 1.0f;
+        allocated = particle_obj_pool_alloc();
+        if (allocated != 0) {
+            particle = allocated;
+            particle_mgr_start(&g_particle_mgr, particle, 2, 0.15f, 2, 0, 0);
+            effect_target_get_pos(target, particle->trans.f, 3);
+            particle->rot.v.y = effect_target_get_yaw(target);
+            particle->trans.v.y -= 1.0f;
         }
     }
-    sp->idx++;
-    sp->wait = (rand() % 7) + 7;
-    sp->count--;
+    hits->next++;
+    hits->wait = (rand() % 7) + 7;
+    hits->remaining--;
 }

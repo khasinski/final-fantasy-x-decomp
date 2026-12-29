@@ -187,9 +187,15 @@ typedef struct {
 /* Matrix of an object that moves with `velocity`. */
 typedef struct EgoMovMat {
     EgoStdMat base;
-    float roll;                 /* 0x150 */
+    float blend;                /* 0x150 how much of the old direction stays per visit, 0 to 1 */
     EgoVec *velocity;           /* 0x154 */
 } EgoMovMat;
+
+typedef struct {
+    EgoMovMat *mat;
+    EgoNode *parent;
+    void *position, *velocity;  /* EgoVec; as EgoVec * the constructor would load them in another order */
+} EgoMovMatInit;
 
 typedef struct {
     EgoTask task;
@@ -365,7 +371,7 @@ static __inline__ void ego_lzr_mv_free(EgoLzrMv *emitter)
 }
 
 extern void EgoAddVec_init(void *);
-extern void EgoMovMat_init(void *);
+extern void EgoMovMat_init(EgoMovMatInit *);
 extern void EgoAddVec_detach_thunk(void *);
 extern void EgoAddVec_free(void *);
 extern void EgoAddIVec_detach_thunk(void *);
@@ -384,7 +390,7 @@ static __inline__ void ego_add_vec_init(EgoVec *vec, EgoVec *target)
 
 static __inline__ void ego_mov_mat_init(EgoMovMat *mat, EgoNode *parent, EgoVec *position, EgoVec *velocity)
 {
-    struct { EgoMovMat *mat; EgoNode *parent; EgoVec *position, *velocity; } m;
+    EgoMovMatInit m;
     m.mat = mat;
     m.parent = parent;
     m.position = position;

@@ -2,11 +2,16 @@
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/types.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_values.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 #include "shared/battle/resident_api.h"
 
 typedef unsigned long u_long64;
+
+#define ENV_TRI_PRIM SCE_GS_SET_PRIM(GS_PRIM_TRIANGLE, 1, 1, 0, 1, 0, 0, 0, 0)
+#define ENV_TRI_REGS GIF_REGS_TRIANGLE(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2)
 
 typedef struct EnvTriModel {
     u32 flags;          /* 0x00 */
@@ -48,23 +53,23 @@ static inline s32 div_alpha(s32 x, s32 d)
     return x / d;
 }
 
-void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s32 arg4)
+void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 envTexture, s32 alpha, s32 cullEnv)
 {
     float rot_mtx[16] __attribute__((aligned(16)));
     float vec_one[4] __attribute__((aligned(16)));
     float vec_half[4] __attribute__((aligned(16)));
     float v_out[3][4] __attribute__((aligned(16)));
     float n_out[4] __attribute__((aligned(16)));
-    u_long64 tex_mode;
+    u_long64 clamp;
     EnvTriVec3s *verts;
     EnvTriVec3s *norms;
     EnvTriGroup *group;
     Qword *pkt;
-    s32 rem;
+    s32 remaining;
 
-    tex_mode = 5;
+    clamp = 5;
     if (model->flags & 4) {
-        tex_mode = 0;
+        clamp = 0;
     }
     group = (EnvTriGroup *)((u8 *)model + model->groupOff);
     verts = (EnvTriVec3s *)((u8 *)model + model->vertOff);
@@ -89,8 +94,8 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
     OVL_LOAD_ROWS4(5, 6, 7, 8, rot_mtx);
     VU0_LOAD_MATRIX_ROWS(mtx);
 
-    rem = model->faceCount;
-    while (rem > 0) {
+    remaining = model->faceCount;
+    while (remaining > 0) {
         EnvTriFace *face = group->faces;
         s32 i;
         if (group->kind != 3) {
@@ -103,26 +108,26 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
 
             pkt++;
             pkt->ul128 = 0;
-            pkt->ul64[0] = 0xC02DC00000008001ULL;
-            pkt->ul64[1] = 0x41241241268EULL;
+            pkt->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, ENV_TRI_PRIM, 0, 12);
+            pkt->ul64[1] = GIF_REGS3(GIF_REG_AD, GIF_REG_CLAMP_1, GIF_REG_TEX0_1) | (ENV_TRI_REGS << 12);
             pkt++;
-            pkt->ul64[0] = 0x8000000044ULL;
+            pkt->ul64[0] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 128);
             pkt->ul64[1] = GS_REG_ALPHA_1;
             pkt++;
             front_facing = 0;
-            pkt->ul64[0] = tex_mode;
+            pkt->ul64[0] = clamp;
             pkt++;
             pkt->ul64[0] = ((u_long64)group->texHi << 32) | group->texLo;
             env_pkt->ul128 = 0;
             pkt++;
 
-            env_pkt->ul64[0] = 0xB02DC00000008001ULL;
-            env_pkt->ul64[1] = 0x04124124126EULL;
+            env_pkt->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, ENV_TRI_PRIM, 0, 11);
+            env_pkt->ul64[1] = GIF_REGS2(GIF_REG_AD, GIF_REG_TEX0_1) | (ENV_TRI_REGS << 8);
             env_pkt++;
-            env_pkt->ul64[0] = 0x8000000048ULL;
+            env_pkt->ul64[0] = SCE_GS_SET_ALPHA(0, 2, 0, 1, 128);
             env_pkt->ul64[1] = GS_REG_ALPHA_1;
             env_pkt++;
-            env_pkt->ul64[0] = arg2;
+            env_pkt->ul64[0] = envTexture;
             env_pkt++;
 
             /* Vertex 0 */
@@ -137,7 +142,7 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
             pkt->ui32[0] = face->color[0][0];
             pkt->ui32[1] = face->color[0][1];
             pkt->ui32[2] = face->color[0][2];
-            pkt->ui32[3] = div_alpha(face->color[0][3] * alpha_scale_arg, 128);
+            pkt->ui32[3] = div_alpha(face->color[0][3] * alpha, 128);
             MMI_COPY_VEC_A3(env_pkt, pkt);
             env_pkt++;
             pkt++;
@@ -158,7 +163,7 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
             pkt->ui32[0] = face->color[1][0];
             pkt->ui32[1] = face->color[1][1];
             pkt->ui32[2] = face->color[1][2];
-            pkt->ui32[3] = div_alpha(face->color[1][3] * alpha_scale_arg, 128);
+            pkt->ui32[3] = div_alpha(face->color[1][3] * alpha, 128);
             MMI_COPY_VEC_A3(env_pkt, pkt);
             env_pkt++;
             pkt++;
@@ -179,7 +184,7 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
             pkt->ui32[0] = face->color[2][0];
             pkt->ui32[1] = face->color[2][1];
             pkt->ui32[2] = face->color[2][2];
-            pkt->ui32[3] = div_alpha(face->color[2][3] * alpha_scale_arg, 128);
+            pkt->ui32[3] = div_alpha(face->color[2][3] * alpha, 128);
             MMI_COPY_VEC_A3(env_pkt, pkt);
             env_pkt++;
             pkt++;
@@ -192,9 +197,9 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
                 OVL_OFF_SCREEN_BLOCK4(clip);
                 if (clip == 0) {
                     u32 z = fptoui((v_out[0][2] + v_out[1][2] + v_out[2][2]) * (1.0f / 3.0f));
-                    s32 qwc = 0x1A;
-                    if (arg4 == 1 && front_facing != 0) {
-                        qwc = 0x0E;
+                    s32 qwc = 0x1A; /* both passes */
+                    if (cullEnv == 1 && front_facing != 0) {
+                        qwc = 0x0E; /* without the environment pass */
                     }
                     if (z <= 0x02FFFFFFU) {
                         op_packet_add_ot_model(ot_pkt, qwc, z / 0x3000U, 0);
@@ -205,7 +210,7 @@ void vu0_env_tri_draw(EnvTriModel *model, void *mtx, u_long64 arg2, s32 alpha_sc
             pkt += 12;
             face++;
         }
-        rem -= group->count;
+        remaining -= group->count;
         group = (EnvTriGroup *)face;
     }
 

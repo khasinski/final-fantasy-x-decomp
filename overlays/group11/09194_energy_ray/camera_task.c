@@ -4,31 +4,25 @@
 #include "shared/battle/resident_api.h"
 #include "shared/battle/aeon_attack_scene_globals.h"
 
-typedef struct {
-    void *p0;
-    void *p4;
-    float f8;
-    float fC;
-} Msg58F0;
+typedef struct Summoner Summoner;
 
-typedef struct Obj12E0_s Obj12E0;
-
+/* Position of a character, for EgoChr_get_btl_pos_thunk and EgoChr_set_pos_thunk */
 typedef struct {
-    Obj12E0 *p0;
-    Msg58F0 *p4;
-} Msg2_58F0;
+    Summoner *chr;
+    float *position;
+} ChrPosition;
 
 typedef struct {
-    void *p0;
-    void *p4;
-} Msg2V_58F0;
+    void *object;
+    void *arg;
+} ObjectMessage;
 
 typedef struct {
-    u8 pad00[0x1C];
-    u8 b1C;
+    EgoNode node;
+    u8 alpha;
     u8 pad1D[3];
-    float f20;
-} FadeObj58F0;
+    float zoom;
+} ScreenBlur;
 
 extern float g_camera_dist_scale_ramp[];
 extern s32 D_01B00680;
@@ -46,7 +40,7 @@ extern u8 g_beam_sweep_vec[];
 extern void *g_caster_chr;
 extern float g_caster_data_scale;
 extern ModelLight g_bg_light;
-extern FadeObj58F0 g_screen_blur;
+extern ScreenBlur g_screen_blur;
 extern s32 g_step;
 extern s32 g_camera_step_frames;
 extern s32 g_bg_light_restore_pending;
@@ -79,25 +73,24 @@ void energy_ray_camera_task(EgoTaskCall *call)
     union {
         float v[4];
         EgoCameraInit init;
-    } u00;
+    } offset;
     union {
         float v[4];
-        Msg58F0 m;
         LightFadeWithThreshold light;
-    } u10;
+    } vec;
     struct {
-        Obj12E0 *p0;
-        Msg58F0 *p4;
+        Summoner *object;
+        void *arg;
         float f8;
         float fC;
-    } m20;
-    void *m30[1];
-    EgoCamera *m34[1];
-    void *m38[1];
-    void *m3C[1];
-    EgoCamera *m40[1];
-    void *m44[1];
-    void *m48[1];
+    } message;
+    void *clothReset[1];
+    EgoCamera *freedCamera[1];
+    void *detachedBlur[1];
+    void *endedTask[1];
+    EgoCamera *freedTargetCamera[1];
+    void *detachedTargetBlur[1];
+    void *endedTargetTask[1];
     ModelLight *light;
 
     g_time += 1.0f / 30.0f;
@@ -105,9 +98,9 @@ void energy_ray_camera_task(EgoTaskCall *call)
 retry:
     switch (g_step) {
     case 0:
-        u00.init.obj = &g_camera;
-        u00.init.parent = &g_precam_scene_root;
-        EgoCamera_init(&u00.init);
+        offset.init.obj = &g_camera;
+        offset.init.parent = &g_precam_scene_root;
+        EgoCamera_init(&offset.init);
         MsCameraSetScrDpt(g_camera.id, 600.0f);
         Ch_SetOrgMatrix(g_caster_chr, g_caster_local_mtx);
         MsEffectSetMotion(D_01B00680, 0xB9);
@@ -115,37 +108,37 @@ retry:
         /* fallthrough */
     case 1: {
         float invScale = 1.0f / g_caster_data_scale;
-        g_camera.target = g_caster_pos;
-        g_camera.flags |= 1;
-        u00.v[0] = invScale * 40000.0f;
-        u00.v[1] = 0.0f;
-        u00.v[2] = invScale * -50000.0f;
-        u00.v[3] = 1.0f;
-        sceVu0ApplyMatrix(&g_camera.eye.v, g_caster_world_mtx, u00.v);
+        g_camera.target = (EgoVec *)g_caster_pos;
+        g_camera.flags |= EGO_CAMERA_TARGET;
+        offset.v[0] = invScale * 40000.0f;
+        offset.v[1] = 0.0f;
+        offset.v[2] = invScale * -50000.0f;
+        offset.v[3] = 1.0f;
+        sceVu0ApplyMatrix(&g_camera.eye.v, g_caster_world_mtx, offset.v);
         g_camera.eye.v.y = MsGetChrGround(D_01B00680) - 8.0f;
         if (MsGetBattleScene() == 0x00D40000) {
             g_camera.eye.v.y -= 20.0f;
         }
         {
-            u8 *p12e0 = D_01B012E0;
-            u10.v[0] = invScale * 20000.0f;
-            u10.v[1] = 0.0f;
-            u10.v[2] = invScale * -25000.0f;
-            u10.v[3] = 1.0f;
-            sceVu0ApplyMatrix(u10.v, g_caster_world_mtx, u10.v);
+            u8 *summoner = D_01B012E0;
+            vec.v[0] = invScale * 20000.0f;
+            vec.v[1] = 0.0f;
+            vec.v[2] = invScale * -25000.0f;
+            vec.v[3] = 1.0f;
+            sceVu0ApplyMatrix(vec.v, g_caster_world_mtx, vec.v);
             if (MsGetSummonerNum(D_01B00680) == 0xFF) {
-                u10.v[1] = MsGetChrGround(1);
+                vec.v[1] = MsGetChrGround(1);
             } else {
-                u10.v[1] = MsGetChrGround(MsGetSummonerNum(D_01B00680));
+                vec.v[1] = MsGetChrGround(MsGetSummonerNum(D_01B00680));
             }
             {
-                Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
-                m20.p0 = (Obj12E0 *)p12e0;
-                p->p4 = u10.v;
+                ObjectMessage *p = (ObjectMessage *)&message;
+                message.object = (Summoner *)summoner;
+                p->arg = vec.v;
                 EgoChr_set_pos_thunk(p);
             }
-            m30[0] = p12e0;
-            EgoChr_cloth_reset_thunk(m30);
+            clothReset[0] = summoner;
+            EgoChr_cloth_reset_thunk(clothReset);
         }
         g_step++;
         break;
@@ -159,13 +152,13 @@ retry:
     case 3: {
         float invScale;
         {
-            LightFadeSetup *p = &u10.light.fade;
+            LightFadeSetup *p = &vec.light.fade;
             light = &g_bg_light;
             {
                 register float denom __asm__("$f1") = g_caster_data_scale; /* DEBT(REG): Load the divisor into f1 before the fade rate (life 10 vs 7 in local-alloc). */
                 light->color[0] = 0.5f;
                 invScale = 1.0f / denom;
-                u10.light.fade.object = light;
+                vec.light.fade.object = light;
                 p->rate = 0.02f;
                 light->factors[2] = 0.5f;
                 light->factors[1] = 0.5f;
@@ -173,28 +166,28 @@ retry:
                 light->color[2] = 0.5f;
                 light->color[1] = 0.5f;
                 light->factors[3] = 0.5f;
-                u10.light.fade.mode = 0;
+                vec.light.fade.mode = 0;
                 EgoBgVal_start_fade(p);
             }
         }
         {
             EgoCamera *cam = &g_camera;
-            Msg2_58F0 *p = (Msg2_58F0 *)&m20;
-            int w200 = 0x1c78;
-            cam->flags &= 0xfc;
+            ChrPosition *p = (ChrPosition *)&message;
+            int pitch = 0x1c78;
+            cam->flags &= (u8)~(EGO_CAMERA_TARGET | EGO_CAMERA_FIXED_TARGET);
             cam->scale.v.w = g_camera_dist_scale_ramp[0];
-            cam->frame.componentData = g_caster_pos + 0x60;
+            cam->transform.parent = (EgoStdMat *)(g_caster_pos + 0x60);
             cam->position.v.y = -12.0f;
             cam->rotation.v.y = 0x400;
             cam->offset.v.z = invScale * -90000.0f;
-            cam->rotation.v.x = w200;
+            cam->rotation.v.x = pitch;
             g_camera_step_frames = 0;
             g_step++;
-            m20.p0 = (Obj12E0 *)D_01B012E0;
-            p->p4 = &u10.m;
+            message.object = (Summoner *)D_01B012E0;
+            p->position = vec.v;
             EgoChr_get_btl_pos_thunk(p);
-            m20.p0 = (Obj12E0 *)D_01B012E0;
-            p->p4 = &u10.m;
+            message.object = (Summoner *)D_01B012E0;
+            p->position = vec.v;
             EgoChr_set_pos_thunk(p);
         }
         /* fallthrough */
@@ -206,8 +199,8 @@ retry:
         g_camera.rotation.v.y -= 0x64;
         if (g_time >= 4.5f) {
             g_step++;
-            g_screen_blur.b1C = 0x40;
-            g_screen_blur.f20 = 0.9f;
+            g_screen_blur.alpha = 0x40;
+            g_screen_blur.zoom = 0.9f;
         }
         break;
     case 5: {
@@ -223,35 +216,35 @@ retry:
             g_step = 100;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
-        sceVu0Normalize(u10.v, g_caster_to_target);
+        sceVu0Normalize(vec.v, g_caster_to_target);
         {
-            Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
-            m20.p0 = (Obj12E0 *)&g_camera_look_at;
-            p->p4 = &g_precam_scene_root;
+            ObjectMessage *p = (ObjectMessage *)&message;
+            message.object = (Summoner *)&g_camera_look_at;
+            p->arg = &g_precam_scene_root;
             EgoVec_init(p);
         }
         sceVu0CopyVector(&g_camera_look_at.v, g_beam_sweep_start);
         g_camera_look_at.v.y = g_caster_ground_y;
         MsCameraSetScrDpt(g_camera.id, 600.0f);
-        g_camera.flags |= 1;
-        g_camera.frame.componentData = D_01B00830;
+        g_camera.flags |= EGO_CAMERA_TARGET;
+        g_camera.transform.parent = (EgoStdMat *)D_01B00830;
         g_camera.scale.v.w = 1.0f;
         g_camera.target = &g_camera_look_at;
         sceVu0CopyVector(&g_camera.eye.v, g_beam_sweep_start);
-        g_camera.eye.v.x -= u10.v[0] * 90.0f;
-        g_camera.eye.v.z -= u10.v[2] * 90.0f;
+        g_camera.eye.v.x -= vec.v[0] * 90.0f;
+        g_camera.eye.v.z -= vec.v[2] * 90.0f;
         g_camera.eye.v.y = g_caster_ground_y - 15.0f;
         {
             s32 area = MsGetBattleScene();
             if (area != 0x02470000) {
                 if (area == 0x024A0000) {
-                    g_camera.eye.v.x -= u10.v[0] * 30.0f;
-                    g_camera.eye.v.z -= u10.v[2] * 30.0f;
+                    g_camera.eye.v.x -= vec.v[0] * 30.0f;
+                    g_camera.eye.v.z -= vec.v[2] * 30.0f;
                     g_camera.eye.v.y -= 100.0f;
                 }
             } else {
-                g_camera.eye.v.x -= u10.v[0] * 60.0f;
-                g_camera.eye.v.z -= u10.v[2] * 60.0f;
+                g_camera.eye.v.x -= vec.v[0] * 60.0f;
+                g_camera.eye.v.z -= vec.v[2] * 60.0f;
                 g_camera.eye.v.y -= 200.0f;
             }
         }
@@ -271,16 +264,16 @@ retry:
     case 6:
         g_camera_look_at.v.x += g_camera_look_at_velocity[0];
         g_camera_look_at.v.z += g_camera_look_at_velocity[2];
-        g_screen_blur.b1C = 0;
-        g_screen_blur.f20 = 1.0f;
+        g_screen_blur.alpha = 0;
+        g_screen_blur.zoom = 1.0f;
         sceVu0ScaleVector(g_camera_look_at_velocity, g_camera_look_at_velocity, 0.75f);
         MsCameraSetRoll(g_camera.id, 0.31415927f - g_camera_roll_remaining);
         g_camera_roll_remaining *= 0.9f;
         if (g_time >= 6.3f) {
             if (g_bg_light_restore_pending != 0) {
-                LightFadeWithThreshold *p = &u10.light;
+                LightFadeWithThreshold *p = &vec.light;
                 light = &g_bg_light;
-                u10.light.fade.object = light;
+                vec.light.fade.object = light;
                 p->fade.rate = 0.02f;
                 p->endThreshold = 1.0f;
                 light->factors[2] = 1.0f;
@@ -290,11 +283,11 @@ retry:
                 light->color[1] = 1.0f;
                 light->color[0] = 1.0f;
                 light->factors[3] = 1.0f;
-                u10.light.fade.mode = 0;
+                vec.light.fade.mode = 0;
                 EgoBgVal_start_fade_with_threshold(p);
                 g_bg_light_restore_pending = 0;
             }
-            g_screen_blur.b1C = (u8)(s32)((g_blur_hold_strength + g_blur_impact_strength) * 120.0f);
+            g_screen_blur.alpha = (u8)(s32)((g_blur_hold_strength + g_blur_impact_strength) * 120.0f);
             MsScreenOffset(0.0f, (frnd() - 1.49f) * g_screen_shake_amplitude);
             g_screen_shake_amplitude *= 0.9f;
             g_blur_impact_strength *= 0.9f;
@@ -307,12 +300,12 @@ retry:
             g_blur_hold_strength *= 0.78f;
         }
         if (g_time >= 8.0f) {
-            m34[0] = &g_camera;
-            EgoCamera_free(m34);
-            m38[0] = &g_screen_blur;
-            EgoNode_detach(m38);
-            m3C[0] = call->task;
-            EgoListItm_unlink(m3C);
+            freedCamera[0] = &g_camera;
+            EgoCamera_free(freedCamera);
+            detachedBlur[0] = &g_screen_blur;
+            EgoNode_detach(detachedBlur);
+            endedTask[0] = call->task;
+            EgoListItm_unlink(endedTask);
         }
         break;
     case 100: {
@@ -321,17 +314,17 @@ retry:
         float sideDist;
         float height;
         float speed;
-        sceVu0Normalize(u10.v, g_caster_to_target);
+        sceVu0Normalize(vec.v, g_caster_to_target);
         {
-            Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
-            p->p4 = &g_precam_scene_root;
-            m20.p0 = (Obj12E0 *)&g_camera_look_at;
+            ObjectMessage *p = (ObjectMessage *)&message;
+            p->arg = &g_precam_scene_root;
+            message.object = (Summoner *)&g_camera_look_at;
             EgoVec_init(p);
         }
         sceVu0CopyVector(&g_camera_look_at.v, g_target_center_vec);
         MsCameraSetScrDpt(g_camera.id, 800.0f);
-        g_camera.flags |= 1;
-        g_camera.frame.componentData = D_01B00830;
+        g_camera.flags |= EGO_CAMERA_TARGET;
+        g_camera.transform.parent = (EgoStdMat *)D_01B00830;
         g_camera.scale.v.w = 1.0f;
         g_camera.target = &g_camera_look_at;
         switch (g_target_model_id) {
@@ -384,20 +377,20 @@ retry:
         }
 
         sceVu0CopyVector(&g_camera.eye.v, g_target_center_vec);
-        g_camera.eye.v.x += u10.v[0] * dist;
-        g_camera.eye.v.z += u10.v[2] * dist;
+        g_camera.eye.v.x += vec.v[0] * dist;
+        g_camera.eye.v.z += vec.v[2] * dist;
         g_camera.eye.v.y -= height;
-        sceVu0Normalize(u10.v, g_caster_to_target);
+        sceVu0Normalize(vec.v, g_caster_to_target);
         {
-            float vx = u10.v[0];
-            float vz = u10.v[2];
-            u10.v[0] = vz;
-            u10.v[1] = 0.0f;
-            u10.v[2] = -vx;
-            u10.v[3] = 0.0f;
+            float vx = vec.v[0];
+            float vz = vec.v[2];
+            vec.v[0] = vz;
+            vec.v[1] = 0.0f;
+            vec.v[2] = -vx;
+            vec.v[3] = 0.0f;
         }
-        sceVu0ScaleVector(u10.v, u10.v, sideDist);
-        sceVu0AddVector(&g_camera.eye.v, &g_camera.eye.v, u10.v);
+        sceVu0ScaleVector(vec.v, vec.v, sideDist);
+        sceVu0AddVector(&g_camera.eye.v, &g_camera.eye.v, vec.v);
         sceVu0Normalize(g_camera_look_at_velocity, g_beam_sweep_vec);
         g_camera_look_at.v.x += g_camera_look_at_velocity[0] * pushDist;
         g_camera_look_at.v.z += g_camera_look_at_velocity[2] * pushDist;
@@ -413,12 +406,12 @@ retry:
     case 101:
         g_camera_look_at.v.x -= g_camera_look_at_velocity[0];
         g_camera_look_at.v.z -= g_camera_look_at_velocity[2];
-        g_screen_blur.b1C = 0;
-        g_screen_blur.f20 = 1.0f;
+        g_screen_blur.alpha = 0;
+        g_screen_blur.zoom = 1.0f;
         sceVu0ScaleVector(g_camera_look_at_velocity, g_camera_look_at_velocity, 0.95f);
         if (g_time >= 6.3f) {
             if (g_bg_light_restore_pending != 0) {
-                LightFadeWithThreshold *p = (LightFadeWithThreshold *)&m20;
+                LightFadeWithThreshold *p = (LightFadeWithThreshold *)&message;
                 g_bg_light.factors[3] = 1.0f;
                 g_bg_light.factors[2] = 1.0f;
                 g_bg_light.factors[1] = 1.0f;
@@ -429,11 +422,11 @@ retry:
                 p->fade.object = &g_bg_light;
                 p->fade.rate = 0.02f;
                 p->endThreshold = 1.0f;
-                m20.p4 = 0;
+                message.arg = 0;
                 EgoBgVal_start_fade_with_threshold(p);
                 g_bg_light_restore_pending = 0;
             }
-            g_screen_blur.b1C = (u8)(s32)((g_blur_hold_strength + g_blur_impact_strength) * 120.0f);
+            g_screen_blur.alpha = (u8)(s32)((g_blur_hold_strength + g_blur_impact_strength) * 120.0f);
             MsScreenOffset(0.0f, (frnd() - 1.49f) * g_screen_shake_amplitude);
             g_screen_shake_amplitude *= 0.9f;
             g_blur_impact_strength *= 0.9f;
@@ -446,12 +439,12 @@ retry:
             g_blur_hold_strength *= 0.78f;
         }
         if (g_time >= 7.5f) {
-            m40[0] = &g_camera;
-            EgoCamera_free(m40);
-            m44[0] = &g_screen_blur;
-            EgoNode_detach(m44);
-            m48[0] = call->task;
-            EgoListItm_unlink(m48);
+            freedTargetCamera[0] = &g_camera;
+            EgoCamera_free(freedTargetCamera);
+            detachedTargetBlur[0] = &g_screen_blur;
+            EgoNode_detach(detachedTargetBlur);
+            endedTargetTask[0] = call->task;
+            EgoListItm_unlink(endedTargetTask);
         }
         break;
     }

@@ -76,7 +76,7 @@ loop:
             float turn = missile->turn;
 
             missile->turn = turn * 0.75f;
-            missile->movMat.roll = 1.0f - turn;
+            missile->movMat.blend = 1.0f - turn;
         }
         sceVu0InterVector(&toTarget, &direction, &toTarget, 0.75f);
         sceVu0Normalize(&toTarget, &toTarget);

@@ -1,28 +1,7 @@
 #include "character_overlay.h"
 #include "shared/battle/resident_api.h"
 #include "packet_state.h"
-
-struct OmdH;
-extern u8 *op1_md_draw(struct OmdH *, OpMdDrawReq *);
-
-/* OpMdDrawReq as plain words; the texture offset (u, v) is one 64-bit word. */
-typedef struct {
-    s32 flags;
-    void *workBuffer;
-    u16 drawId, pad0A;
-    u32 textureOffsets;
-    unsigned long uv;
-    u32 color, specular;
-    void *matrix, *lightColors, *lightPositions, *localMatrix;
-    void *viewMatrix;
-    u8 *packet;
-    void *positions, *normals;
-    u32 x40;
-    void *secondMatrix;
-    u32 x48;
-    u8 baseLevel, lightLevel;
-    u8 pad4E[0x22];
-} __attribute__((aligned(8))) MeshDrawRequest;
+#include "shared/draw/mesh_draw_request.h"
 
 void EgoOmd_visit(EgoIter *visit)
 {

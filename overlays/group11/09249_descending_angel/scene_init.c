@@ -4,9 +4,9 @@
  * record names this effect. */
 #include "shared/particle/particle_config.h"
 #include "shared/battle/effect_api.h"
+#include "scene_work.h"
 
 extern u8 g_work_mem[];
-extern u8 *g_scene_work;
 extern u8 *D_01B062B4;
 extern u8 *g_shape_packet_buf;
 extern P8PppMgr g_particle_mgr;
@@ -31,29 +31,29 @@ s32 rising_actor_load_poll(void)
 
 s32 rising_actor_scene_init(void)
 {
-    u8 *s1 = g_work_mem;
-    P8PppMgr *s0;
-    P8Task *n;
+    u8 *work = g_work_mem;
+    P8PppMgr *particles;
+    P8Task *task;
 
-    g_particle_heap_buf = s1;
-    g_ppp_packet_buf = s1 + 0x40000;
-    g_shape_packet_buf = s1 + 0x140000;
-    D_01B062B4 = s1 + 0x160000;
-    g_scene_work = s1 + 0x1A8000;
-    s0 = &g_particle_mgr;
-    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(s0, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    g_particle_heap_buf = work;
+    g_ppp_packet_buf = work + 0x40000;
+    g_shape_packet_buf = work + 0x140000;
+    D_01B062B4 = work + 0x160000;
+    g_scene_work = (AngelSceneWork *)(work + 0x1A8000);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     rising_actor_work_init();
     effect_set_map_color_mod(1);
-    n = effect_task_alloc(shape_draw_work_reset_packet);
-    n->group = 1;
-    effect_task_enqueue(n);
-    n = effect_task_alloc(rising_actor_main_task);
-    n->group = 1;
-    effect_task_enqueue(n);
-    animated_particle_pool_init(s1 + 0x1A0000, 256);
-    n = effect_task_alloc(rising_actor_particles_task);
-    n->group = 2;
-    effect_task_enqueue(n);
+    task = effect_task_alloc(shape_draw_work_reset_packet);
+    task->group = 1;
+    effect_task_enqueue(task);
+    task = effect_task_alloc(rising_actor_main_task);
+    task->group = 1;
+    effect_task_enqueue(task);
+    animated_particle_pool_init(work + 0x1A0000, 256);
+    task = effect_task_alloc(rising_actor_particles_task);
+    task->group = 2;
+    effect_task_enqueue(task);
     return 0;
 }

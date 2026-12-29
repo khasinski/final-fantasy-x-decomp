@@ -1,25 +1,7 @@
 #include "shared/ego/node/attach.h"
 #include "shared/ego/node/short_visit.h"
-#include "shared/ego/math/look_ang.h"
-
-/* EgoCamera.flags */
-enum {
-    EGO_CAMERA_TARGET = 1,      /* look at `targetSource` or `target`, not at the place of `transform` */
-    EGO_CAMERA_FIXED_TARGET = 2 /* at `target` */
-};
-
-/* Camera of the older effect library */
-typedef struct EgoCamera {
-    EgoVec eye;
-    EgoStdMat transform;        /* 0x030 */
-    u8 pad180[0xB0];
-    EgoFloat4 eyeOffset;        /* 0x230 in the space of `transform` */
-    EgoVec *targetSource;       /* 0x240 */
-    u8 pad244[0x0C];
-    EgoFloat4 target;           /* 0x250 */
-    int id;                     /* 0x260 of the battle camera */
-    u8 flags;                   /* 0x264 */
-} EgoCamera;
+#include "shared/particle/beam/energy_ray_scene.h"
+#include "shared/battle/resident_api.h"
 
 typedef struct {
     EgoNode *node;
@@ -27,7 +9,6 @@ typedef struct {
 } EgoLinkArg;
 
 extern EgoClass g_ego_look_ang_class; /* EgoLookAng */
-extern void MsCameraSetRect(int, s32, void *);
 
 void EgoCamera_visit(EgoShortVisit *visit) {
     EgoShortVisit targetVisit;
@@ -51,15 +32,15 @@ void EgoCamera_visit(EgoShortVisit *visit) {
         EgoCamera *camera = (EgoCamera *)visit->cur;
         if (camera->flags & EGO_CAMERA_TARGET) {
             if (camera->flags & EGO_CAMERA_FIXED_TARGET) {
-                MsCameraSetRect(camera->id, 0, &camera->target);
-            } else if (camera->targetSource != 0) {
-                targetVisit.cur = &camera->targetSource->node;
+                MsCameraSetRect(camera->id, 0, &camera->fixedTarget);
+            } else if (camera->target != 0) {
+                targetVisit.cur = &camera->target->node;
                 targetVisit.mark = visit->mark;
                 targetVisit.cur->klass->methods[EGO_NODE_VISIT].visitShort(&targetVisit);
-                MsCameraSetRect(camera->id, 0, &camera->targetSource->v);
+                MsCameraSetRect(camera->id, 0, &camera->target->v);
             }
         } else {
-            sceVu0ApplyMatrix(&camera->eye.v, camera->transform.worldMatrix, &camera->eyeOffset);
+            sceVu0ApplyMatrix(&camera->eye.v, camera->transform.worldMatrix, &camera->offset.v);
             MsCameraSetRect(camera->id, 0, &camera->transform.worldMatrix[3]);
         }
         MsCameraSetRect(camera->id, 1, &camera->eye.v);

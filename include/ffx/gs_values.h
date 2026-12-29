@@ -60,6 +60,7 @@
 #define GIF_REG_XYZF2  4ULL
 #define GIF_REG_XYZ2   5ULL
 #define GIF_REG_TEX0_1 6ULL
+#define GIF_REG_CLAMP_1 8ULL
 #define GIF_REG_AD     14ULL
 #define GIF_REG_NOP    15ULL
 #define GIF_REGS_AD(n) (0xEEEEEEEEEEEEEEEEULL >> (64 - 4 * (n)))
