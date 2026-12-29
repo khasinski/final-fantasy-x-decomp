@@ -10,6 +10,12 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/actor_resources.h"
+#include "ffx/battle_ids.h"
+#include "ffx/effect_overlay.h"
+#include "ffx/inventory_ids.h"
+
+/* Character model numbers differ from party member indices. */
+enum { MODEL_AURON = 3, MODEL_RIKKU = 7 };
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -224,44 +230,47 @@ int Atel_AddSepLoad(int id, int flags)
 }
 
 int AtelGetHyoukaMenuEnable(void) {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
-    int enable = (g_AtelCurCtrlWork->flags.u >> 12) & 1;
+    const u32 required = ATEL_CTRL_ACTIVE | ATEL_CTRL_UC;
+    const u32 blocked = ATEL_CTRL_UC_BLOCKED | ATEL_CTRL_BATTLE_MASK | ATEL_CTRL_DISABLE_HYOUKA;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    int enable = (g_AtelCurCtrlWork->flags.u >> ATEL_CTRL_HYOUKA_MENU_SHIFT) & 1;
 
     if (TkGetTGS() != 0) {
         enable = 0;
     }
     if (MsBattleCheck_thunk() != 0) {
         enable = 0;
-    } else if ((g_AtelCurCtrlWork->flags.u & 0x87200403) != 3) {
+    } else if ((g_AtelCurCtrlWork->flags.u & (required | blocked)) != required) {
         enable = 0;
     }
     if (SndIsReadStatus() != 0 || MovieIsActive() != 0) {
         enable = 0;
     }
-    if (AtelGetOverlayStatus() == 1) {
+    if (AtelGetOverlayStatus() == ATEL_OVERLAY_EFFECT) {
         enable = 0;
     }
     AtelSetCurrentCtrl(old);
     return enable;
 }
 
-void AtelDebugSetHyoukaMenuDisable(int v)
+void AtelDebugSetHyoukaMenuDisable(int disable)
 {
     EvGameState *old;
     int on;
 
     if (ffx_debugmode) {
-        old = AtelChangeCurrentCtrl(0);
-        on = v != 0;
-        g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & ~0x200000) | (on << 21);
+        old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+        on = disable != 0;
+        g_AtelCurCtrlWork->flags.u = (g_AtelCurCtrlWork->flags.u & ~ATEL_CTRL_DISABLE_HYOUKA) |
+                                     (on << ATEL_CTRL_DISABLE_HYOUKA_SHIFT);
         AtelSetCurrentCtrl(old);
     }
 }
 
-void AtelSetMoveHokanMode(Actor *a, s32 v)
+void AtelSetMoveHokanMode(Actor *a, s32 mode)
 {
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-        Ch_EnRotHokan(a->character, v);
+        Ch_EnRotHokan(a->character, mode);
     }
 }
 
@@ -271,7 +280,7 @@ void AtelGetActorStartPos(int id, float *px, float *py, float *pz)
     ActorState *st = AtelGetPosWorkAdrs(a);
     float x, y, z;
 
-    if (a->hdr->type == 2 || a->hdr->type == 5) {
+    if (a->hdr->type == ATEL_ACTOR_LINE || a->hdr->type == ATEL_ACTOR_COMPACT_LINE) {
         x = st->x;
         y = st->y;
         z = st->z;
@@ -291,7 +300,7 @@ void AtelGetActorEndPos(int id, float *px, float *py, float *pz)
     ActorState *st = AtelGetPosWorkAdrs(a);
     float x, y, z;
 
-    if (a->hdr->type == 2 || a->hdr->type == 5) {
+    if (a->hdr->type == ATEL_ACTOR_LINE || a->hdr->type == ATEL_ACTOR_COMPACT_LINE) {
         x = st->pose.lineEnd.x;
         y = st->pose.lineEnd.y;
         z = st->pose.lineEnd.z;
@@ -305,13 +314,14 @@ void AtelGetActorEndPos(int id, float *px, float *py, float *pz)
     }
 }
 
+/* A line trigger appears at its midpoint on the guide map. */
 void Script_GetWorkerPos(int id, float *px, float *py, float *pz)
 {
     Actor *a = AtelGetBasicWork(id);
     ActorState *st = AtelGetPosWorkAdrs(a);
     float x, y, z;
 
-    if (a->hdr->type == 2 || a->hdr->type == 5) {
+    if (a->hdr->type == ATEL_ACTOR_LINE || a->hdr->type == ATEL_ACTOR_COMPACT_LINE) {
         x = (st->x + st->pose.lineEnd.x) * 0.5f;
         y = (st->y + st->pose.lineEnd.y) * 0.5f;
         z = (st->z + st->pose.lineEnd.z) * 0.5f;
@@ -326,48 +336,46 @@ void Script_GetWorkerPos(int id, float *px, float *py, float *pz)
 }
 
 float AtelGetGuideMapAng(void) {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
-    float v;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    float angle;
 
-    if ((g_AtelCurCtrlWork->flags.u & 1) && g_AtelCurCtrlWork->script != 0) {
-        v = AtelGetBinHdrExpandGuideAng(g_AtelCurCtrlWork->script);
+    if ((g_AtelCurCtrlWork->flags.u & ATEL_CTRL_ACTIVE) && g_AtelCurCtrlWork->script != 0) {
+        angle = AtelGetBinHdrExpandGuideAng(g_AtelCurCtrlWork->script);
     } else {
-        v = 0.0f;
+        angle = 0.0f;
     }
     AtelSetCurrentCtrl(old);
-    return v;
+    return angle;
 }
 
 float AtelGetGuideMapAngEx(int i) {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
-    float v;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    float angle;
 
-    if ((g_AtelCurCtrlWork->flags.u & 1) && g_AtelCurCtrlWork->script != 0) {
-        v = AtelGetBinHdrGuideRotation(g_AtelCurCtrlWork->script, i);
+    if ((g_AtelCurCtrlWork->flags.u & ATEL_CTRL_ACTIVE) && g_AtelCurCtrlWork->script != 0) {
+        angle = AtelGetBinHdrGuideRotation(g_AtelCurCtrlWork->script, i);
     } else {
-        v = 0.0f;
+        angle = 0.0f;
     }
     AtelSetCurrentCtrl(old);
-    return v;
+    return angle;
 }
 
 s32 AtelGetGuideMapActorNumber(void) {
-    EvGameState *temp_17;
-    s32 var_16;
-    ScrBlobQ *temp_4;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    int count;
 
-    temp_17 = AtelChangeCurrentCtrl(0);
-    if (g_AtelCurCtrlWork->flags.u & 1) {
-        var_16 = 0;
-        temp_4 = g_AtelCurCtrlWork->script;
-        if (temp_4 != 0) {
-            var_16 = AtelGetBinHdrGuideActorCount(temp_4);
+    if (g_AtelCurCtrlWork->flags.u & ATEL_CTRL_ACTIVE) {
+        ScrBlobQ *script = g_AtelCurCtrlWork->script;
+        count = 0;
+        if (script != 0) {
+            count = AtelGetBinHdrGuideActorCount(script);
         }
     } else {
-        var_16 = 0;
+        count = 0;
     }
-    AtelSetCurrentCtrl(temp_17);
-    return var_16;
+    AtelSetCurrentCtrl(old);
+    return count;
 }
 
 int AtelGetGideMapActorNumber(void)
@@ -378,33 +386,33 @@ int AtelGetGideMapActorNumber(void)
 int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
 {
     int res = 0;
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
-    if ((g_AtelCurCtrlWork->flags.u & 1) && g_AtelCurCtrlWork->script != 0 && out != 0) {
+    if ((g_AtelCurCtrlWork->flags.u & ATEL_CTRL_ACTIVE) && g_AtelCurCtrlWork->script != 0 && out != 0) {
         if (idx < AtelGetBinHdrGuideActorCount(g_AtelCurCtrlWork->script)) {
             int id = AtelGetBinHdrGuideActorId(g_AtelCurCtrlWork->script, idx);
             int flags = AtelGetBinHdrGuideActorFlags(g_AtelCurCtrlWork->script, idx);
             Actor *a = AtelGetBasicWork(id);
             int overrideFlags;
 
-            res = (a->flags34.u >> 27) & 1;
+            res = (a->flags34.u >> ATEL_ACTOR_MINIMAP_SHIFT) & 1;
             out->id = id;
             overrideFlags = (s32)a->guideMapFlagsOverride;
             if (overrideFlags < 0) {
-                flags = overrideFlags & 0x7FFFFFFF;
+                flags = overrideFlags & ~MINIMAP_OVERRIDE;
             }
-            if (g_AtelCurCtrlWork->flags.u & 0x800000) {
+            if (g_AtelCurCtrlWork->flags.u & ATEL_CTRL_MINIMAP_CTRL_TOP) {
                 if (id == AtelEventGetNowCtrlTopId()) {
-                    flags |= 0x800;
+                    flags |= MINIMAP_CONTROLLED;
                 }
             }
             out->flags = flags;
             Script_GetWorkerPos(a->id, &out->x, &out->y, &out->z);
             switch (a->hdr->type) {
-            case 2:
-            case 3:
-            case 5:
-            case 6:
+            case ATEL_ACTOR_LINE:
+            case ATEL_ACTOR_BOX:
+            case ATEL_ACTOR_COMPACT_LINE:
+            case ATEL_ACTOR_COMPACT_BOX:
                 out->dir = 0.0f;
                 break;
             default:
@@ -429,49 +437,49 @@ int AtelGetGideMapActorInfo(int idx, GuideMapActorInfo *out)
     return AtelGetGuideMapActorInfo(idx, out);
 }
 
-int AtelSetGuideMapDrawBlizFlag(int v)
+int AtelSetGuideMapDrawBlizFlag(int enable)
 {
-    int on = v != 0;
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    int on = enable != 0;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     EvGameState *s = g_AtelCurCtrlWork;
     u32 w = s->flags.u;
     int prev;
 
-    s->flags.u = (w & ~0x20000000) | (on << 29);
-    prev = (w >> 29) & 1;
+    s->flags.u = (w & ~ATEL_CTRL_BLITZ_MAP) | (on << ATEL_CTRL_BLITZ_MAP_SHIFT);
+    prev = (w >> ATEL_CTRL_BLITZ_MAP_SHIFT) & 1;
     AtelSetCurrentCtrl(old);
     return prev;
 }
 
-int AtelSetGuideMapDrawFlag(int v)
+int AtelSetGuideMapDrawFlag(int enable)
 {
-    int on = v != 0;
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    int on = enable != 0;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     EvGameState *s = g_AtelCurCtrlWork;
     u32 w = s->flags.u;
     int prev;
 
-    s->flags.u = (w & ~0x40000000) | (on << 30);
-    prev = (w >> 30) & 1;
+    s->flags.u = (w & ~ATEL_CTRL_DRAW_MAP) | (on << ATEL_CTRL_DRAW_MAP_SHIFT);
+    prev = (w >> ATEL_CTRL_DRAW_MAP_SHIFT) & 1;
     AtelSetCurrentCtrl(old);
     return prev;
 }
 
-int AtelSetGuideMapForceDrawFlag(int v)
+int AtelSetGuideMapForceDrawFlag(int enable)
 {
-    int on = v != 0;
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    int on = enable != 0;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     EvGameState *s = g_AtelCurCtrlWork;
     u32 w = s->flags.u;
     int prev;
 
-    s->flags.u = (w & ~0x8000000) | (on << 27);
-    prev = (w >> 27) & 1;
+    s->flags.u = (w & ~ATEL_CTRL_FORCE_MAP) | (on << ATEL_CTRL_FORCE_MAP_SHIFT);
+    prev = (w >> ATEL_CTRL_FORCE_MAP_SHIFT) & 1;
     AtelSetCurrentCtrl(old);
     return prev;
 }
 
-void SndSetFootSep(s32 a, s32 b, s32 c, s32 d);
+void SndSetFootSep(s32 channel, s32 slot, s32 row, s32 sound);
 /* The two alternating banks share channel 4, set only from the first row. */
 static inline void registerFootBank(ScrBlobQ *p, int kind, int ch0, int ch1, int ch2, int ch3) {
     int slot, i;
@@ -582,53 +590,54 @@ void Atel_SetEventWaterFlag(int inWater)
     }
 }
 
+/* Update 3D emitters before applying the script override or camera water state. */
 void AtelExecEventSound(void)
 {
     AtelSoundTable *table;
     AtelSoundRecord *record;
-    s32 context;
-    EvGameState *table1;
+    s32 activeFrames;
+    EvGameState *old;
     s32 i;
-    s32 mode;
+    s32 inWater;
     u32 flagsAfter;
     u32 flags;
 
-    table1 = AtelChangeCurrentCtrl(0);
+    old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     AtelClearCameraMatrixFlag();
     flags = g_AtelCurCtrlWork->flags.u;
-    if ((flags & 1) && (g_AtelCurCtrlWork->script != 0))
+    if ((flags & ATEL_CTRL_ACTIVE) && (g_AtelCurCtrlWork->script != 0))
     {
-        if (((flags & 0x03000008) == 8) && (MsBattleCheck_thunk() == 0))
+        if (((flags & (ATEL_CTRL_BATTLE_MASK | ATEL_CTRL_INIT_DONE)) == ATEL_CTRL_INIT_DONE) && (MsBattleCheck_thunk() == 0))
         {
             table = AtelGetBinHdrSoundTable(g_AtelCurCtrlWork->script);
-            context = g_AtelCurCtrlWork->activeFrames;
+            activeFrames = g_AtelCurCtrlWork->activeFrames;
             if (table != 0)
             {
                 for (i = 0; i < table->count; i++)
                 {
                     record = &table->records[i];
                     record->work.param = &record->params;
-                    Snd3dFootRequest(&record->work, 0, context);
+                    Snd3dFootRequest(&record->work, 0, activeFrames);
                 }
             }
             flagsAfter = g_AtelCurCtrlWork->flags.u;
-            if (flagsAfter & 0x40000)
+            if (flagsAfter & ATEL_CTRL_OVERRIDE_WATER)
             {
-                mode = (flagsAfter >> 0x11) & 1;
+                inWater = (flagsAfter >> ATEL_CTRL_IN_WATER_SHIFT) & 1;
             }
             else
             {
-                mode = AtelGetInWater();
+                inWater = AtelGetInWater();
             }
-            Atel_SetEventWaterFlag(mode);
+            Atel_SetEventWaterFlag(inWater);
         }
     }
-    AtelSetCurrentCtrl(table1);
+    AtelSetCurrentCtrl(old);
 }
 
 s32 AtelPushMember(void)
 {
-    int member[3];
+    int member[ATEL_PARTY_SIZE];
     int i;
     SaveData *r = TkGetSaveEventAddress();
     u8 prev = r->partyBackup.valid;
@@ -638,17 +647,17 @@ s32 AtelPushMember(void)
     MsGetSavePartyMember(&member[0], &member[1], &member[2]);
     dst = r->partyBackup.members;
     src = member;
-    for (i = 2; i >= 0; i--) {
-        if (*src == 0xFF) {
-            *dst = 0xFF;
+    for (i = ATEL_PARTY_SIZE - 1; i >= 0; i--) {
+        if (*src == SLOT_EMPTY) {
+            *dst = SLOT_EMPTY;
         } else {
-            *dst = *(u8 *)src;
+            *dst = *src;
         }
         dst++;
         src++;
     }
     r->partyBackup.joinedMask = 0;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         int j = MsGetSavePlyJoin(i);
 
         if (j == 1) {
@@ -661,7 +670,7 @@ s32 AtelPushMember(void)
 
 s32 AtelPopMember(void)
 {
-    int member[3];
+    int member[ATEL_PARTY_SIZE];
     int i;
     int sentinel;
     SaveData *r = TkGetSaveEventAddress();
@@ -673,17 +682,17 @@ s32 AtelPopMember(void)
     if (prev) {
         i = 0;
         src = r->partyBackup.members;
-        for (; i < 7; i++) {
+        for (; i < BTL_MAIN_PARTY; i++) {
             if ((r->partyBackup.joinedMask >> i) & 1) {
                 MsSetSavePlyJoin(i, 1);
             } else {
                 MsSetSavePlyJoin(i, 0);
             }
         }
-        sentinel = 0xFF;
+        sentinel = SLOT_EMPTY;
         dst = member;
         walk = src;
-        for (i = 2; i >= 0; i--) {
+        for (i = ATEL_PARTY_SIZE - 1; i >= 0; i--) {
             int value = *walk;
 
             if (value == sentinel) {
@@ -705,29 +714,30 @@ u8 AtelIsPartyBackupValid(void)
     return TkGetSaveEventAddress()->partyBackup.valid;
 }
 
-s32 AtelEventGetMotionIndex(s32 a, s32 b)
+s32 AtelEventGetMotionIndex(s32 eventId, s32 group)
 {
-    return a * 18 + b + 3;
+    enum { GROUPS_PER_EVENT = 18, FIRST_EVENT_GROUP = 3 };
+    return eventId * GROUPS_PER_EVENT + group + FIRST_EVENT_GROUP;
 }
 
 void AtelSetBindObject(Actor *a)
 {
-    Vec4 output;
-    Vec4 input;
+    Vec4 position;
+    Vec4 rotation;
     ActorState *state;
     u8 mode;
     state = AtelGetPosWorkAdrs(a);
     mode = a->bindingType;
-    input.x = state->pose.rotation.pitch;
-    input.y = state->pose.rotation.yaw;
-    input.z = state->pose.rotation.roll;
-    input.w = 0;
-    output.x = state->x;
-    output.y = state->y;
-    output.z = state->z;
-    output.w = 1.0f;
-    if (mode == ATEL_BIND_GROUP) yiSetRotTransGroup(a->bindingId, &input, &output);
-    else if (mode == ATEL_BIND_DOBJ) yiSetRotTransDObj(a->bindingId, &input, &output);
+    rotation.x = state->pose.rotation.pitch;
+    rotation.y = state->pose.rotation.yaw;
+    rotation.z = state->pose.rotation.roll;
+    rotation.w = 0;
+    position.x = state->x;
+    position.y = state->y;
+    position.z = state->z;
+    position.w = 1.0f;
+    if (mode == ATEL_BIND_GROUP) yiSetRotTransGroup(a->bindingId, &rotation, &position);
+    else if (mode == ATEL_BIND_DOBJ) yiSetRotTransDObj(a->bindingId, &rotation, &position);
 }
 
 s32 AtelCheckEventEffectStart(s32 id)
@@ -736,17 +746,17 @@ s32 AtelCheckEventEffectStart(s32 id)
     int status = MsEventEffectGetStat();
 
     switch (status) {
-    case 0:
-    case 1:
-    case 6:
+    case EFFECT_STATE_IDLE:
+    case EFFECT_STATE_READING:
+    case EFFECT_STATE_RELEASE:
         r = 0;
         break;
-    case 3:
+    case EFFECT_STATE_WAIT_READY:
         ATEL_TRACE(g_AtelTraceEffectRead);
         MsEventEffectStart(id);
         r = 0;
         break;
-    case 5:
+    case EFFECT_STATE_READY:
         AtelSetEffectState(0);
         r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
@@ -763,14 +773,14 @@ int Atel_EffectEndPoll(int id)
     int status = MsEventEffectGetStat();
 
     switch (status) {
-    case 0:
-    case 6:
+    case EFFECT_STATE_IDLE:
+    case EFFECT_STATE_RELEASE:
         r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
-        AtelSetOverlayStatus(4);
+        AtelSetOverlayStatus(ATEL_OVERLAY_EFFECT_DONE);
         break;
-    case 1:
-    case 3:
-    case 5:
+    case EFFECT_STATE_READING:
+    case EFFECT_STATE_WAIT_READY:
+    case EFFECT_STATE_READY:
         r = 0;
         break;
     default:
@@ -785,13 +795,13 @@ int Atel_EffectIdlePoll(int id)
     int r = 0;
 
     switch (MsEventEffectGetStat()) {
-    case 0:
-        r = 5;
+    case EFFECT_STATE_IDLE:
+        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
-    case 1:
-    case 3:
-    case 5:
-    case 6:
+    case EFFECT_STATE_READING:
+    case EFFECT_STATE_WAIT_READY:
+    case EFFECT_STATE_READY:
+    case EFFECT_STATE_RELEASE:
         r = 0;
         break;
     }
@@ -800,7 +810,7 @@ int Atel_EffectIdlePoll(int id)
 
 void AtelBindFp(Actor *a, int id, int target)
 {
-    if (a->hdr->type == 1) {
+    if (a->hdr->type == ATEL_ACTOR_CHARACTER) {
         int i;
         int bound;
 
@@ -844,7 +854,7 @@ void AtelBindFpPos(Actor *a, int id, float x, float y, float z)
 {
     float vec[4];
 
-    if (a->hdr->type == 1) {
+    if (a->hdr->type == ATEL_ACTOR_CHARACTER) {
         int mask = ~ATEL_PARTICLE_HAS_POSITION;
         int i = ATEL_PARTICLE_SLOTS - 1;
 
@@ -871,7 +881,7 @@ void AtelBindFpPos(Actor *a, int id, float x, float y, float z)
 void AtelBindFpOff(Actor *a, s32 id) {
     s32 i;
 
-    if (a->hdr->type == 1) {
+    if (a->hdr->type == ATEL_ACTOR_CHARACTER) {
         if (id == 0) {
             for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
                 if (a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION) {
@@ -892,14 +902,14 @@ void AtelBindFpOff(Actor *a, s32 id) {
     }
 }
 
-void TkChPatchM160(Chr *chr, int v)
+void TkChPatchM160(Chr *chr, int showBody2)
 {
     if (chr != 0) {
         ATEL_TRACE(g_AtelTraceAuronPatch);
         ATEL_TRACE(g_AtelTraceAuronBody1, 2);
         ATEL_TRACE(g_AtelTraceAuronBody3, 1);
         ATEL_TRACE(g_AtelTraceAuronPatch);
-        if (v != 0) {
+        if (showBody2 != 0) {
             Ch_ModelSetHide(chr, 1, 1);
             Ch_ModelSetHide(chr, 2, 0);
         } else {
@@ -911,15 +921,15 @@ void TkChPatchM160(Chr *chr, int v)
 
 void TkChSetBattleChrNum(Actor *a)
 {
-    s32 v;
+    s32 pcId;
 
     if (a->character != 0) {
-        v = a->boundPcId;
-        if (v == -1) {
-            v = 0xFF;
+        pcId = a->boundPcId;
+        if (pcId == -1) {
+            pcId = SLOT_EMPTY;
         }
-        Ch_SetBattleChrNum(a->character, v);
-        ATEL_TRACE(g_AtelTraceSetBattleChrNum, a->character, v);
+        Ch_SetBattleChrNum(a->character, pcId);
+        ATEL_TRACE(g_AtelTraceSetBattleChrNum, a->character, pcId);
     }
 }
 
@@ -928,36 +938,36 @@ Chr *TkCh_Allocate(int id)
     Chr *c = Ch_Allocate(id);
 
     ChN_ReadSystemMGRP(id, 0);
-    if (c && id == 3) {
+    if (c && id == MODEL_AURON) {
         TkChPatchM160(c, 1);
     }
     return c;
 }
 
-Chr *TkCh_Allocate2(int id, int v) {
-    Chr *c = Ch_Allocate2(id, v);
+Chr *TkCh_Allocate2(int id, int actorId) {
+    Chr *c = Ch_Allocate2(id, actorId);
 
     ChN_ReadSystemMGRP(id, 0);
-    if (c && id == 3) {
+    if (c && id == MODEL_AURON) {
         TkChPatchM160(c, 1);
     }
     return c;
 }
 
-void TkCh_BindToElem(s32 a, Chr *b, Chr *c, s32 d, s32 e)
+void TkCh_BindToElem(s32 modelId, Chr *attachment, Chr *owner, s32 elementId, s32 slot)
 {
-    if (a == 7)
+    if (modelId == MODEL_RIKKU)
     {
-        if (c != 0)
+        if (owner != 0)
         {
-            if (e == 0)
+            if (slot == 0)
             {
                 ATEL_TRACE(g_AtelTraceHideRikkuPart2);
-                Ch_ModelSetHide(c, 1, 1);
+                Ch_ModelSetHide(owner, 1, 1);
             }
         }
     }
-    Ch_BindToElem(b, c, d);
+    Ch_BindToElem(attachment, owner, elementId);
 }
 
 void AtelDebugPrintPC(int id)
@@ -1006,21 +1016,21 @@ void AtelEventLoadMusic(ScrBlobQ *script)
 
 void AtelEventPlayMusic(ScrBlobQ *script)
 {
-    int v = AtelGetBinHdrExpandMusic(script);
+    int music = AtelGetBinHdrExpandMusic(script);
 
-    if (v < 0) {
-        int fade = ((u32)v >> 16) & 0x7FFF;
+    if (music < 0) {
+        int fade = ((u32)music >> 16) & 0x7FFF;
 
-        v &= 0xFFFF;
-        if ((u32)v < 0x100) {
+        music &= 0xFFFF;
+        if ((u32)music < 0x100) {
             if (SndGetNowPlayMusic() >= 0) {
-                if (SndGetNowPlayMusic() != v) {
+                if (SndGetNowPlayMusic() != music) {
                     if (SndGetNowPlayMusic() >= 0) {
                         ATEL_TRACE(g_AtelTraceMusicCross);
-                        SndMusicCrossStart(v, fade);
+                        SndMusicCrossStart(music, fade);
                     } else {
                         ATEL_TRACE(g_AtelTraceMusicStart);
-                        SndMusicStart(v);
+                        SndMusicStart(music);
                     }
                 } else {
                     do { ATEL_TRACE(g_AtelTraceMusicSame); } while (0);
@@ -1028,15 +1038,15 @@ void AtelEventPlayMusic(ScrBlobQ *script)
                 }
             } else {
                 ATEL_TRACE(g_AtelTraceMusicStart);
-                SndMusicStart(v);
+                SndMusicStart(music);
             }
-            AtelRegistMusicNumber(v);
+            AtelRegistMusicNumber(music);
         } else {
             if (SndGetNowPlayMusic() >= 0) {
                 ATEL_TRACE(g_AtelTraceMusicFade);
                 SndMusicVolumeFadeOut(SndGetNowPlayMusic(), fade);
             }
-            AtelRegistMusicNumber(-1);
+            AtelRegistMusicNumber(ATEL_MUSIC_NONE);
         }
     }
 }
@@ -1046,15 +1056,15 @@ u8 AtelGetAlbhedRikku(void)
     return TkGetSaveEventAddress()->alternatePortrait;
 }
 
-void AtelSetAlternatePortrait(int v)
+void AtelSetAlternatePortrait(int alternate)
 {
     SaveData *r;
 
     r = TkGetSaveEventAddress();
-    if (v != 0) {
-        v = 1;
+    if (alternate != 0) {
+        alternate = 1;
     }
-    r->alternatePortrait = v;
+    r->alternatePortrait = alternate;
 }
 
 int AtelGetScenarioFlag(void)
@@ -1066,43 +1076,43 @@ int TkCheckPlayVoice(void)
 {
     SaveMenu *p = MsGetSaveMenu();
 
-    return (p->options.flags >> 8) & 1;
+    return (p->options.flags >> SAVE_OPTION_VOICE) & 1;
 }
 
 void TkSetControlerActuatorMode(void)
 {
     SaveMenu *p = MsGetSaveMenu();
 
-    TkSetControlerPadActuatorMode(0, 0, (p->options.flags >> 4) & 1);
+    TkSetControlerPadActuatorMode(0, 0, (p->options.flags >> SAVE_OPTION_VIBRATE) & 1);
 }
 
 void TkRefreshSoundMode(void)
 {
     s32 w = MsGetSaveMenu()->options.flags;
-    int k;
+    int soundMode;
 
     if ((w >> 7) & 1) {
-        k = 0;
+        soundMode = 0;
     } else {
-        k = (w & 1) ? 1 : 2;
+        soundMode = (w & (1 << SAVE_OPTION_STEREO)) ? 1 : 2;
     }
-    SndSetSoundMode(k);
+    SndSetSoundMode(soundMode);
     TkSetControlerActuatorMode();
 }
 
 int Atel_CtrlRunning(int strict) {
     s32 flags = AtelGetCurCtrlWork()->flags.w;
-    int r = (flags & 0x22) != 0;
+    int r = (flags & (ATEL_CTRL_UC | ATEL_CTRL_CHAR)) != 0;
 
-    if (strict != 0 && (flags & 0x84000400)) {
+    if (strict != 0 && (flags & ATEL_CTRL_UC_BLOCKED)) {
         r = 0;
     }
     return r != 0;
 }
 
-void AtelSetOverlayStatus(u8 v)
+void AtelSetOverlayStatus(u8 status)
 {
-    g_AtelOverlayStatus = v;
+    g_AtelOverlayStatus = status;
 }
 
 u8 AtelGetOverlayStatus(void)
@@ -1110,21 +1120,21 @@ u8 AtelGetOverlayStatus(void)
     return g_AtelOverlayStatus;
 }
 
-int AtelEventEffectRead(int a)
+int AtelEventEffectRead(int effectId)
 {
-    AtelSetOverlayStatus(1);
-    return MsEventEffectRead(a);
+    AtelSetOverlayStatus(ATEL_OVERLAY_EFFECT);
+    return MsEventEffectRead(effectId);
 }
 
-void AtelSetWaterBattleEffect(int v)
+void AtelSetWaterBattleEffect(int enable)
 {
     SaveData *r;
 
     r = TkGetSaveEventAddress();
-    if (v != 0) {
-        v = 1;
+    if (enable != 0) {
+        enable = 1;
     }
-    r->waterBattleEffect = v;
+    r->waterBattleEffect = enable;
 }
 
 int AtelGetWaterBattleEffect(void)
@@ -1151,9 +1161,9 @@ void AtelClearEffectParam(void)
     }
 }
 
-void AtelSetEffectParam(int idx, s32 v)
+void AtelSetEffectParam(int idx, s32 value)
 {
-    g_AtelEffectParams[idx] = v;
+    g_AtelEffectParams[idx] = value;
 }
 
 s32 AtelGetEffectParam(int idx)
@@ -1163,15 +1173,15 @@ s32 AtelGetEffectParam(int idx)
 
 void AtelForceMusicAllStop(void)
 {
-    int v1;
-    s32 v2;
+    int registeredMusic;
+    s32 playingMusic;
 
-    v1 = AtelGetMusicNumber();
-    v2 = SndGetNowPlayMusic();
-    SndMusicStop(v1);
-    SndMusicClear(v1);
-    SndMusicStop(v2);
-    SndMusicClear(v2);
+    registeredMusic = AtelGetMusicNumber();
+    playingMusic = SndGetNowPlayMusic();
+    SndMusicStop(registeredMusic);
+    SndMusicClear(registeredMusic);
+    SndMusicStop(playingMusic);
+    SndMusicClear(playingMusic);
     SndSepClearAll();
     func_002D7C28(-1);
 }
@@ -1189,18 +1199,18 @@ void AtelInitMotionRequest(void)
     g_AtelMotionRequestKeyB = -1;
 }
 
-void TkCh_Dispose(Chr *v)
+void TkCh_Dispose(Chr *character)
 {
-    if (!Ch_CheckHandle(v)) {
-        Ch_Dispose(v);
+    if (!Ch_CheckHandle(character)) {
+        Ch_Dispose(character);
     } else {
-        ATEL_TRACE(g_AtelTraceInvalidHandle, v);
+        ATEL_TRACE(g_AtelTraceInvalidHandle, character);
     }
 }
 
-void AtelSetSphereMonitor(u16 v)
+void AtelSetSphereMonitor(u16 monitor)
 {
-    TkGetSaveEventAddress()->sphereMonitor = v;
+    TkGetSaveEventAddress()->sphereMonitor = monitor;
 }
 
 u16 AtelGetSphereMonitor(void)
@@ -1221,43 +1231,43 @@ s32 Get_g_AtelForceBattleMapId(void)
     return g_AtelForceBattleMapId;
 }
 
-void AtelSetForceBattleMapId(s32 v)
+void AtelSetForceBattleMapId(s32 mapId)
 {
-    g_AtelForceBattleMapId = v;
+    g_AtelForceBattleMapId = mapId;
 }
 
-s32 AtelGetHelpEventFlag(s32 a) {
-    s8 *p = (s8 *)MsGetSaveEventFlag();
+s32 AtelGetHelpEventFlag(s32 bit) {
+    s8 *p = MsGetSaveEventFlag();
     u8 mask;
 
-    a = (a < 0) ? 0 : a;
-    mask = 1 << (a % 8);
-    a >>= 3;
-    a = (a >= 0x80) ? 0x7F : a;
-    if (p[a] & mask) {
+    bit = (bit < 0) ? 0 : bit;
+    mask = 1 << (bit % 8);
+    bit >>= 3;
+    bit = (bit >= 0x80) ? 0x7F : bit;
+    if (p[bit] & mask) {
         return 1;
     }
     return 0;
 }
 
-void AtelSetHelpEventFlag(s32 a, s32 b) {
-    u8 *p = (u8 *)MsGetSaveEventFlag();
+void AtelSetHelpEventFlag(s32 bit, s32 on) {
+    u8 *p = MsGetSaveEventFlag();
     u8 mask;
 
-    a = (a < 0) ? 0 : a;
-    mask = 1 << (a % 8);
-    a >>= 3;
-    a = (a >= 0x80) ? 0x7F : a;
-    if (b != 0) {
-        p[a] |= mask;
+    bit = (bit < 0) ? 0 : bit;
+    mask = 1 << (bit % 8);
+    bit >>= 3;
+    bit = (bit >= 0x80) ? 0x7F : bit;
+    if (on != 0) {
+        p[bit] |= mask;
     } else {
-        p[a] &= ~mask;
+        p[bit] &= ~mask;
     }
 }
 
-void AtelSetShopRatio(s32 v)
+void AtelSetShopRatio(s32 ratio)
 {
-    g_AtelShopRatio = v;
+    g_AtelShopRatio = ratio;
 }
 
 s32 Get_g_AtelShopRatio(void)
@@ -1267,6 +1277,7 @@ s32 Get_g_AtelShopRatio(void)
 
 void AtelBindElemOff(Actor *actor, s32 index)
 {
+    /* Indexing the array directly schedules the shift before the s0 save. */
     unsigned offset = index * sizeof(Chr *);
     Chr **slots = actor->attachments.bindings.parts.characters;
     Chr **slot = (Chr **)((char *)slots + offset);
@@ -1277,24 +1288,24 @@ void AtelBindElemOff(Actor *actor, s32 index)
         *slot = 0;
         ATEL_TRACE(g_AtelTraceDisposedElem, actor->id, *slot);
     }
-    if (index == 0 && actor->bindingId == 7 && actor->character != 0) {
+    if (index == 0 && actor->bindingId == MODEL_RIKKU && actor->character != 0) {
         Ch_ModelSetHide(actor->character, 1, 0);
     }
     actor->attachmentMask &= ~(1 << index);
 }
 
-void AtelSetMCFPInWater(s32 a, s32 b, s32 c, s32 d)
+void AtelSetMCFPInWater(s32 first, s32 second, s32 third, s32 fourth)
 {
-    g_AtelMCFPInWater[0] = a;
-    g_AtelMCFPInWater[1] = b;
-    g_AtelMCFPInWater[2] = c;
-    g_AtelMCFPInWater[3] = d;
+    g_AtelMCFPInWater[0] = first;
+    g_AtelMCFPInWater[1] = second;
+    g_AtelMCFPInWater[2] = third;
+    g_AtelMCFPInWater[3] = fourth;
 }
 
-void AtelRegistAlbhedDic(s32 a, s32 b)
+void AtelRegistAlbhedDic(s32 found, s32 primerBits)
 {
-    g_AtelAlbhedDicFound = a;
-    g_AtelAlbhedDicBits = b;
+    g_AtelAlbhedDicFound = found;
+    g_AtelAlbhedDicBits = primerBits;
 }
 
 void AtelFlushAlbhedDic(void)
@@ -1306,12 +1317,12 @@ void AtelFlushAlbhedDic(void)
         ATEL_TRACE(g_AtelTraceAlbhedRegist);
         mask = g_TOAlbhedFlg;
         pending = g_AtelAlbhedDicBits;
-        for (i = 0; i < 26; i++)
+        for (i = 0; i < ITEM_PRIMER_COUNT; i++)
         {
             if (!((mask >> i) & 1) && ((pending >> i) & 1))
             {
                 ATEL_TRACE(g_AtelTraceAlbhedDic, i);
-                TkMsImportantSet(i + 0xA004);
+                TkMsImportantSet(i + ITEM_PRIMER_FIRST);
             }
         }
     }

@@ -27,7 +27,6 @@ enum { REWARD_WAIT_MESSAGE, REWARD_AFTER_MESSAGE, REWARD_DONE };
 enum { EQUIPMENT_CHECK_SPACE, EQUIPMENT_DONE };
 enum { EQUIPMENT_OVERFLOW_MENU = 0x10001 };
 #define FIELD_REWARD_SOUND 0x80000026
-#define MINIMAP_OVERRIDE 0x80000000U
 
 enum { STICK_CENTER = 0x80, SOUND_MAX_VOLUME = 0x7f };
 enum { SOUND_SIGNED_MIN = -128, SOUND_SIGNED_MAX = 127, PITCH_LOW_MAX = 255 };
@@ -2731,8 +2730,6 @@ int Native_0219_AddMonsterCaptureN(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     return AddMonsterCapture(monster, count);
 }
-
-enum { CAPTURE_GROUP0, CAPTURE_GROUP1, CAPTURE_ALL };
 
 int Native_021a_CountCapturesGroup0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int minimum = AtelPopStackInteger(a, ctx);

@@ -73,6 +73,9 @@ enum { ATEL_BATTLE_NONE, ATEL_BATTLE_ACTIVE, ATEL_BATTLE_END };
 /* SaveData.control10, read by the field encounter check. */
 enum { SAVE_ENCOUNTERS = 1 << 25, SAVE_DUMMY_ENCOUNTERS = 1 << 26 };
 enum { ATEL_WINDOWS_IDLE, ATEL_WINDOWS_WAIT, ATEL_WINDOWS_CHOICE };
+enum { CAPTURE_GROUP0, CAPTURE_GROUP1, CAPTURE_ALL };
+#define MINIMAP_OVERRIDE 0x80000000U
+enum { MINIMAP_CONTROLLED = 0x800 };
 enum { ATEL_SHARE_ALL_LEVELS = 0x20, ATEL_PRESERVE_CONFIGURED = 0x100 };
 
 /* The September overlay status display names the three users of the
