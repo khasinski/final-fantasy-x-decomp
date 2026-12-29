@@ -402,7 +402,7 @@ typedef struct BtlDamageSlot {
 #endif
     u8 overdriveKind;
     u8 limitMode;
-    u8 b16;
+    u8 statusChanges;
     u8 lastTarget;
     BtlDamageEntry ent[16];
 } BtlDamageSlot;
@@ -932,7 +932,7 @@ typedef struct BtlChr {
     u8 f9E5;
     u8 limitBonusOn;
     u8 pad9E7[0x1];
-    s32 f9E8;
+    s32 limitInputResult;
     float limitBonusValue;
     float limitBonusBase;
     s32 damageHp, damageMp, damageCtb; /* stat_damage_ctb; stat_damage_mp; stat_damage_hp */

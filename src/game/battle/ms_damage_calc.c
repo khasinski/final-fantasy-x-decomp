@@ -252,7 +252,7 @@ int MsCalcDamage(int casterId, BtlChr *caster, int targetId, BtlChr *target, Bat
         }
     }
     slot->count = slot->first + count;
-    slot->b16 = statusChanges;
+    slot->statusChanges = statusChanges;
     return total;
 }
 

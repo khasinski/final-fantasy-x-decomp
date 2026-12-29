@@ -533,7 +533,7 @@ s32 MsMenuLimitSetRequest(s32 character, s32 result, float bonus, float base) {
     if (c->limitSetPending != 0) {
         c->limitBonusBase = base;
         c->limitSetPending = 0;
-        c->f9E8 = result;
+        c->limitInputResult = result;
         r = 1;
         c->limitBonusValue = bonus;
         MsMenuLimitSet(id, c, result, bonus);
@@ -726,7 +726,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 break;
             case BTL_OD_SHOOTING_STAR:
                 if (flag != 0) {
-                    if (slot->b16 != 0) {
+                    if (slot->statusChanges != 0) {
                         sub_cmd_id = BTL_CMD_SHOOTING_STAR;
                         mode = 1;
                     } else {
@@ -739,7 +739,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 break;
             case BTL_OD_DRAGON_FANG:
                 if (flag != 0) {
-                    if (slot->b16 != 0) {
+                    if (slot->statusChanges != 0) {
                         sub_cmd_id = BTL_CMD_DRAGON_FANG;
                         mode = 1;
                     } else {
@@ -752,7 +752,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 break;
             case BTL_OD_BANISHING_BLADE:
                 if (flag != 0) {
-                    if (slot->b16 != 0) {
+                    if (slot->statusChanges != 0) {
                         sub_cmd_id = BTL_CMD_BANISHING_BLADE;
                         mode = 1;
                     } else {
@@ -765,7 +765,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 break;
             case BTL_OD_TORNADO:
                 if (flag != 0) {
-                    if (slot->b16 != 0) {
+                    if (slot->statusChanges != 0) {
                         sub_cmd_id = BTL_CMD_TORNADO;
                         mode = 1;
                     } else {
