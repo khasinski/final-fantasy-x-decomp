@@ -17,102 +17,109 @@ int Native_00c4_MoveIsActive(Actor *a) {
     return (a->movements[a->slotIdx].flags & ATEL_MOVE_MODE) != 0;
 }
 
+/* The yaw sign selects the second motion in each pair. A half turn
+ * selects the second pair. GetTurnKind returns this same array index. */
 int Native_00c5_SetTurnMotions(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int d = AtelPopStackInteger(a, ctx);
-    int c = AtelPopStackInteger(a, ctx);
-    int b = AtelPopStackInteger(a, ctx);
+    int halfPositive = AtelPopStackInteger(a, ctx);
+    int halfNegative = AtelPopStackInteger(a, ctx);
+    int positive = AtelPopStackInteger(a, ctx);
+    int negative = AtelPopStackInteger(a, ctx);
 
-    a->scriptValues.args[0] = AtelPopStackInteger(a, ctx);
-    a->scriptValues.args[1] = b;
-    a->scriptValues.args[2] = c;
-    a->scriptValues.args[3] = d;
+    a->scriptValues.args[0] = negative;
+    a->scriptValues.args[ATEL_TURN_POSITIVE] = positive;
+    a->scriptValues.args[ATEL_TURN_HALF] = halfNegative;
+    a->scriptValues.args[ATEL_TURN_HALF | ATEL_TURN_POSITIVE] = halfPositive;
     return 0;
 }
 
 float AtelGetHalfTurnAngle(void);
 
 s32 Native_00c6_GetTurnKind(Actor *a) {
-    float f = a->rotations[a->slotIdx].delta.yaw;
-    s32 r = 0;
+    float yaw = a->rotations[a->slotIdx].delta.yaw;
+    s32 kind = 0;
 
-    if (f > 0.0f) {
-        r = 1;
+    if (yaw > 0.0f) {
+        kind = ATEL_TURN_POSITIVE;
     }
-    if (f < 0.0f) {
-        f = -f;
+    if (yaw < 0.0f) {
+        yaw = -yaw;
     }
-    if ((AtelGetHalfTurnAngle() * 3.1415927f) / 180.0f <= f) {
-        r |= 2;
+    if ((AtelGetHalfTurnAngle() * 3.1415927f) / 180.0f <= yaw) {
+        kind |= ATEL_TURN_HALF;
     }
-    return r;
+    return kind;
 }
 
 int Native_00c7_GetTurnMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return a->scriptValues.args[AtelPopStackInteger(a, ctx)];
+    int kind = AtelPopStackInteger(a, ctx);
+    return a->scriptValues.args[kind];
 }
 
 float fabsf(float x);
 
+/* Scale the frame budget by the remaining angle. Half turns lose
+ * the last 30 degrees of animation, while quarter turns scale linearly. */
 int Native_00c8_GetTurnFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    ActorState *s = AtelGetPosWorkAdrs(a);
-    ActorRotation *slot = &a->rotations[a->slotIdx];
-    int p1 = AtelPopStackInteger(a, ctx);
-    int p2 = AtelPopStackInteger(a, ctx);
-    int flags = AtelPopStackInteger(a, ctx);
-    float ang = Math_WrapAngle(slot->target.yaw - s->pose.rotation.yaw);
-    float f;
-    float t;
+    ActorState *position = AtelGetPosWorkAdrs(a);
+    ActorRotation *turn = &a->rotations[a->slotIdx];
+    int halfFrames = AtelPopStackInteger(a, ctx);
+    int quarterFrames = AtelPopStackInteger(a, ctx);
+    int kind = AtelPopStackInteger(a, ctx);
+    float angle = Math_WrapAngle(turn->target.yaw - position->pose.rotation.yaw);
+    float fraction;
+    float scale;
 
-    ang = fabsf(ang);
-    if (flags & 2) {
-        f = 1.0f - (1.0f - ang / 3.1415927f) * 1.2f;
-        if (f < 0.0f) {
-            t = 0.0f;
-        } else if (f > 1.0f) {
-            t = 1.0f;
+    angle = fabsf(angle);
+    if (kind & ATEL_TURN_HALF) {
+        fraction = 1.0f - (1.0f - angle / 3.1415927f) * 1.2f;
+        if (fraction < 0.0f) {
+            scale = 0.0f;
+        } else if (fraction > 1.0f) {
+            scale = 1.0f;
         } else {
-            t = f;
+            scale = fraction;
         }
-        return (int)((float)p1 * t);
+        return (int)(halfFrames * scale);
     } else {
-        f = 1.0f - (1.0f - ang / 1.5707964f);
-        if (f < 0.0f) {
-            t = 0.0f;
-        } else if (f > 1.0f) {
-            t = 1.0f;
+        fraction = 1.0f - (1.0f - angle / 1.5707964f);
+        if (fraction < 0.0f) {
+            scale = 0.0f;
+        } else if (fraction > 1.0f) {
+            scale = 1.0f;
         } else {
-            t = f;
+            scale = fraction;
         }
-        return (int)((float)p2 * t);
+        return (int)(quarterFrames * scale);
     }
 }
 
 int Native_0228_TurnTargetDistance(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    ActorState *st = AtelGetPosWorkAdrs(a);
-    ActorRotation *s = &a->rotations[a->slotIdx];
-    int v1 = AtelPopStackInteger(a, ctx);
-    int v2 = AtelPopStackInteger(a, ctx);
-    int v3 = AtelPopStackInteger(a, ctx);
-    float diff = __builtin_fabsf(Math_WrapAngle(s->target.yaw - st->pose.rotation.yaw));
-    float res;
+    ActorState *position = AtelGetPosWorkAdrs(a);
+    ActorRotation *turn = &a->rotations[a->slotIdx];
+    int halfDistance = AtelPopStackInteger(a, ctx);
+    int quarterDistance = AtelPopStackInteger(a, ctx);
+    int kind = AtelPopStackInteger(a, ctx);
+    float fraction = __builtin_fabsf(Math_WrapAngle(turn->target.yaw - position->pose.rotation.yaw));
+    float distance;
 
-    if (v3 & 2) {
-        diff /= 3.1415927f;
-        if (diff >= 1.0f) {
-            diff = 1.0f;
+    if (kind & ATEL_TURN_HALF) {
+        fraction /= 3.1415927f;
+        if (fraction >= 1.0f) {
+            fraction = 1.0f;
         }
-        res = (float)v1 * diff;
+        distance = halfDistance * fraction;
     } else {
-        diff /= 1.5707964f;
-        if (diff >= 1.0f) {
-            diff = 1.0f;
+        fraction /= 1.5707964f;
+        if (fraction >= 1.0f) {
+            fraction = 1.0f;
         }
-        res = (float)v2 * diff;
+        distance = quarterDistance * fraction;
     }
-    return (int)res;
+    return (int)distance;
 }
 
 float Native_00c9_GetEntranceAtCameraEntry(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->entrance;
+    int cameraIndex = AtelPopStackInteger(a, ctx);
+    return AtelGetCameraInfo(a, cameraIndex)->entrance;
 }
