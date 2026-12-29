@@ -360,7 +360,7 @@ int MsCalcCommandTarget(int casterId, u8 *targetCounts, u8 *hitsPerTarget, Battl
                     chr->params.guardedId = i;
                     hitsPerTarget[cover_id] += hitsPerTarget[i];
                     hitsPerTarget[i] = 0;
-                    MsGetChr(i)->params.f39D = 0;
+                    MsGetChr(i)->params.useCurrentPos = 0;
                     if (cover_id == BTL_TIDUS && i <= BTL_SEYMOUR && MsGetRamChrMonster(casterId) == 1) {
                         MsAddLoveParam(i, 1);
                     }
@@ -1499,9 +1499,9 @@ int MsCounterCommandProcess(int id, BtlChr *c, int counterId, BtlChr *counter) {
         BattleCommand e;
         r = 1;
         if (c->commandType == 1) {
-            c->params.f39D = 1;
+            c->params.useCurrentPos = 1;
         } else {
-            c->params.f39D = 0;
+            c->params.useCurrentPos = 0;
         }
         MsStructClear(&e, sizeof(e));
         e.id = counterId;

@@ -909,8 +909,8 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     btl.ending.bytes.partyMoving = 0;
     btl.titleWindowFrames = 0;
     btl.titleWindowDuration = 0;
-    btl.f2103 = 0;
-    btl.f2104 = 0;
+    btl.damageNumbersPending = 0;
+    btl.endNumbersPending = 0;
     btl.numberCount = 0;
     btl.ending.bytes.f2127 = 0;
     btl.reflected = 0;

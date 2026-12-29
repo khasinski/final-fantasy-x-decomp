@@ -37,7 +37,7 @@ typedef union BattleCondition {
         s8 death;
         s8 escaped;
         s8 stone;
-        s8 fA8F;
+        s8 shattered; /* died while stone */
     } bytes;
     u32 packed;
 } BattleCondition;
@@ -624,7 +624,7 @@ typedef struct BattleChrParams {
     u8 blockedHit; /* Defend, Sentinel or Shield cut the damage */
     u8 attackCount; /* stat_attack_num */
     u8 counterPending;
-    u8 f39D;
+    u8 useCurrentPos; /* being countered: aim at the current place, not the battle position */
     u8 mimicPending; /* the next command is replaced by 0x3028 */
     u8 actionsTaken;
     u8 consent; /* stat_consent, Yojimbo */
@@ -796,14 +796,14 @@ typedef struct BtlChr {
     s8 footSoundVariant;
     u8 defensePosOn;
     u8 moveFlag; /* stat_move_flag */
-    u8 fD3;
+    u8 moveActors; /* the effect lets characters move */
     u8 clearMotionSignals;
     u8 moveMode;
     u8 moveTargetId;
     u8 moveTargetPosSet;
     u8 moveAttack;
     s8 moveArc;
-    u8 fDA;
+    u8 skipHitMotion; /* the last hit found the character in stone */
     u8 directionFixFlag; /* stat_direction_fix_flag */
     u8 directionChangeFlag; /* stat_direction_change_flag */
     u8 directionChangeEffect; /* stat_direction_change_effect */
@@ -829,8 +829,8 @@ typedef struct BtlChr {
     u8 directionTargetId;
     s8 motionPlaying;
     s8 hitTerminateFlag; /* stat_hit_terminate_flag */
-    s8 fF4;
-    s8 fF5;
+    s8 motionNotStarted; /* the last motion had no frames */
+    s8 mixMotion; /* until the script ends the effect */
     s8 dying;
     u8 neckTargetFlag; /* stat_neck_target_flag */
     u8 headTargetId;
@@ -848,7 +848,7 @@ typedef struct BtlChr {
     u8 commandType; /* stat_command_type */
     s8 hitReactionFlags;
     s8 waitMotionFlag; /* stat_wait_motion_flag */
-    u8 f109;
+    u8 effectEndMode; /* picks the death motion */
     s8 nearMotion; /* stat_near_motion */
     s8 nearMotionSet; /* stat_near_motion_set */
     s8 thicknessSet;
@@ -979,18 +979,18 @@ typedef struct BtlChr {
     u8 inputCueCount;
     u8 commandCueCount;
     u8 commandCtbCost;
-    u8 fAA9;
+    u8 commandRunning; /* until the last damage is done */
     s8 actionKind;
     u8 stealCount; /* stat_steal_count */
     u8 willDie; /* stat_will_die */
     s8 actionSourceId;
     s8 deathSourceId;
-    u8 fAAF;
+    u8 evadedSourceId; /* never read */
     s8 actionState;
     s8 activeCommandSub;
     u8 actionPending;
     s8 autoInput;
-    u8 fAB4;
+    u8 scriptedCommand; /* a battle script carries it out */
     s8 scriptBin;
     s8 scriptActorCount;
     s8 inputActionRequested; /* suppress duplicate requests while the input cue waits */

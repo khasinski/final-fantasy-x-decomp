@@ -172,7 +172,7 @@ int Battle_ScriptPlayMotion(Actor *a, void *unused, ScriptCtx *ctx, int attackRe
     if (id != BTL_NO_ACTOR) {
         BtlChr *c = MsGetChr(id);
         Chr *w = c->chr;
-        c->fF4 = 1;
+        c->motionNotStarted = 1;
         if (w != 0 && c->motionReady != 0) {
             int noBlend = mot & MOTION_NO_BLEND;
             mot = ms_motion_trans(c, mot & ~MOTION_NO_BLEND);
@@ -206,7 +206,7 @@ int Battle_ScriptPlayMotion(Actor *a, void *unused, ScriptCtx *ctx, int attackRe
                     if (speed != 0) {
                         frames = (frames << MOTION_SPEED_SHIFT) / speed;
                     }
-                    c->fF4 = 0;
+                    c->motionNotStarted = 0;
                 } else {
                     frames = 1;
                 }
@@ -230,7 +230,7 @@ int Native_70a3_btlSetMotionAbs(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     c->motionReady = 1;
     Battle_ScriptPlayMotion(a, unused, ctx, 0);
     c->motionReady = old;
-    if (c->fF4 != 0) {
+    if (c->motionNotStarted != 0) {
         c->motionDisabled = 1;
     }
     return old;
@@ -238,7 +238,7 @@ int Native_70a3_btlSetMotionAbs(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 
 int MsWaitMotionPick(Chr *w, BtlChr *c, int r) {
     if (Ch_GetWaitMotion(w) != 0) {
-        if (c->fF4 == 0) {
+        if (c->motionNotStarted == 0) {
             r = 0;
         }
     }

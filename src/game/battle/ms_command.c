@@ -556,7 +556,7 @@ int MsParseCommand(BattleCommand *ent)
         break;
     }
 
-    c->fD3 = moveActors;
+    c->moveActors = moveActors;
     c->commandType = commandType;
     if (commandType == 2 && (c->shown == 0 || c->condition.bytes.stone != 0)) {
         c->presentation.motion[0] = 0xFF;

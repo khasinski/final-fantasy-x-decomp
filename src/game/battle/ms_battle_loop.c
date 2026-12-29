@@ -853,7 +853,7 @@ int MsBattleProcess_Order(void) {
 int MsCheckChrDamageEnd(BtlChr *c) {
     int r = 0;
     int v;
-    if (btl.f2103 == 0 && c->hitEffectCount == 0 && btl.nextEffectCount == 0) {
+    if (btl.damageNumbersPending == 0 && c->hitEffectCount == 0 && btl.nextEffectCount == 0) {
         v = ACTION_FINISH;
         r = 1;
     } else {
@@ -899,7 +899,7 @@ void MsBattleProcess_ChrDamage(void)
                     }
                     btl.waitPartyDying = 0;
                 }
-                if (i == btl.turnEndActor && ((c->targets >> i) & 1) && btl.f2103 != 0) {
+                if (i == btl.turnEndActor && ((c->targets >> i) & 1) && btl.damageNumbersPending != 0) {
                     continue;
                 }
 #ifdef FFX_TARGET_SEP28
@@ -990,7 +990,7 @@ void MsBattleProcess_ChrDamage(void)
         c->soundHitCount = -1;
         c->actionKind = 0;
         c->damageFlags = 0;
-        c->fAA9 = 0;
+        c->commandRunning = 0;
         if (c->flags & 0x10000) {
             MsSetBtlChrWeight(i, 1);
         }
@@ -1081,7 +1081,7 @@ void MsBattleProcess_InputCue(void)
                     break;
                 }
             } else if (regen == 1) {
-                if (btl.f2103 != 0) {
+                if (btl.damageNumbersPending != 0) {
                     break;
                 }
             }
@@ -1187,7 +1187,7 @@ int MsCommandCueProcess(void)
     int ret = 0;
     int ok;
 
-    if (btl.ending.bytes.checkPartyPosition != 0 || btl.f2104 != 0 || BATTLE_STONE_BUSY || btl.messages.count != 0 || SndGetStreamState() != 0 || BATTLE_SYSTEM_MESSAGE() != 0) {
+    if (btl.ending.bytes.checkPartyPosition != 0 || btl.endNumbersPending != 0 || BATTLE_STONE_BUSY || btl.messages.count != 0 || SndGetStreamState() != 0 || BATTLE_SYSTEM_MESSAGE() != 0) {
         return 0;
     }
     while (1) {
@@ -1235,7 +1235,7 @@ int MsCommandCueProcess(void)
                         break;
                     }
                     c->targets = 0;
-                    c->fF5 = 1;
+                    c->mixMotion = 1;
                     MsSetMotion(id, MOTION_MIX_START, 1, 0, 1, 0, 0);
                     MsAtelRequestCamera(0, id, CAM_MIX, 0xFFFF, 0, 1, 0, 0);
                     e->cueState = BTL_CUE_WAIT_MIX;
@@ -1271,7 +1271,7 @@ int MsCommandCueProcess(void)
                         e->reflectStep = 0;
                         c->commandCueIndex = 0;
                         c->actionState = ACTION_STARTED;
-                        c->fAA9 = ret;
+                        c->commandRunning = ret;
                         c->activeCommandSub = kind;
                         btl.effects.bytes.cursorActive = ret;
                         btl.commandEndPending = ret;
@@ -1286,14 +1286,14 @@ int MsCommandCueProcess(void)
                         if (c->params.statusTurns[BTL_SLEEP] == 0) {
                             if (MsCheckSummon(id, c, kind, e) != 0) {
                                 if (e->actionCount == 0) {
-                                    c->fAB4 = ret;
+                                    c->scriptedCommand = ret;
                                     if (kind == 0) {
                                         MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_CHOOSE_ACTION, 1, BTL_REQUEST_QUEUE, e);
                                     } else {
                                         MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_REACT, 1, kind, e);
                                     }
                                 } else if (e->actionIndex == 0) {
-                                    c->fAB4 = 0;
+                                    c->scriptedCommand = 0;
                                 }
                             }
                             sub = e->actionIndex;
@@ -1338,7 +1338,7 @@ int MsCommandCueProcess(void)
                         }
                         if (ok == 0) {
 #ifdef FFX_TARGET_SEP28
-                            printf(g_MsActionFarFmt, far_cnt, (s8)c->fAB4, MsCheckTurnInputCue(id), mimic_fail);
+                            printf(g_MsActionFarFmt, far_cnt, (s8)c->scriptedCommand, MsCheckTurnInputCue(id), mimic_fail);
 #endif
                             if (mimic_fail != 0) {
                                 MsMessageCueRegist(BTL_MSG_COMMAND, id, MESSAGE_COPYCAT_FAILED, BTL_MSG_SKIP_BELOW, BTL_MSG_DURATION);
@@ -1346,7 +1346,7 @@ int MsCommandCueProcess(void)
                                 int retry = 0;
 
                                 MsUseItem(id, e, 1);
-                                if (far_cnt != 0 && (s8)c->fAB4 == 0) {
+                                if (far_cnt != 0 && (s8)c->scriptedCommand == 0) {
                                     retry = 1;
                                     MsMessageCueRegist(BTL_MSG_COMMAND, id, MESSAGE_OUT_OF_RANGE, BTL_MSG_SKIP_BELOW, BTL_MSG_DURATION);
                                 } else if (c->params.mixResolved != 0) {

@@ -61,7 +61,7 @@ int MsSetDamage(int sourceId, int targetSelector, int flags) {
                 pending += MsCheckHitPending(id, sub, i) & 1;
             }
         }
-        if (pending == 0 && c->fAA9 != 0 && c->inputCueIndex != 0xFF && cmd->actionIndex + 1 >= cmd->actionCount) {
+        if (pending == 0 && c->commandRunning != 0 && c->inputCueIndex != 0xFF && cmd->actionIndex + 1 >= cmd->actionCount) {
             if (soundTarget >= 0) {
                 MsRegSEplay(soundTarget, 0x3A);
             }
@@ -73,7 +73,7 @@ int MsSetDamage(int sourceId, int targetSelector, int flags) {
                 MsDamageCheckDeath(id, id, 1, 0);
                 c->params.dieAfterAction = 0;
             }
-            c->fAA9 = 0;
+            c->commandRunning = 0;
             g_BtlPause = 6;
             MsDeleteInputCue(id, c->inputCueIndex, 1, 0);
         }
@@ -274,7 +274,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *soundTarget, 
             }
         }
         if ((slot->processingFlags & 1) && !(slot->processingFlags & 2)) {
-            chr->params.f39D = 0;
+            chr->params.useCurrentPos = 0;
             slot->processingFlags |= 2;
             MsActionRequest(id, sourceId, BTL_EVENT_REACT, 0, BTL_REQUEST_INSERT, 0);
         }
@@ -374,7 +374,7 @@ void MsDamageSetMotion(int targetId, int kind, int motionFlags)
         case BTL_REACT_EVADE:
             if (!(c->flags & 0x4000)) {
                 c->hitTerminateFlag = 1;
-                c->fAAF = c->actionSourceId;
+                c->evadedSourceId = c->actionSourceId;
                 MsSetChrMovePos(id, c);
                 mot = 0xC;
             }
@@ -434,7 +434,7 @@ void MsDamageSetMotion(int targetId, int kind, int motionFlags)
             trackMotion = 0;
             break;
         default:
-            if (c->fDA != 0) {
+            if (c->skipHitMotion != 0) {
                 mot = 0;
                 trackMotion = 0;
             }
@@ -450,10 +450,10 @@ void MsDamageSetMotion(int targetId, int kind, int motionFlags)
             }
             MsSetMotion(id, mot, trackMotion, 0, motionFlags, 0, 0);
         }
-        c->fDA = 0;
+        c->skipHitMotion = 0;
     } else {
         c->directionChangeFlag = 0;
-        c->fDA = 1;
+        c->skipHitMotion = 1;
         MsResetChrPos(id, c);
 #ifdef FFX_TARGET_JP
         mot = 0x38;
@@ -529,9 +529,9 @@ int MsDamageCheckDeath(int sourceId, int id, int skipRewards, int motionFlags) {
         target->params.deathStatus = target->params.deathCause ? target->params.deathCause : (mode == DEATH_EJECTED);
         target->params.deathMode = mode;
         target->deathSourceId = sourceId;
-        source->params.f39D = 0;
+        source->params.useCurrentPos = 0;
         if (target->condition.bytes.escaped != 0 && target->condition.bytes.stone != 0) {
-            target->condition.bytes.fA8F = 1;
+            target->condition.bytes.shattered = 1;
         }
         if (MsGetRamChrMonster(id) != 0 && skipRewards == 0) {
             u16 cap;
@@ -605,7 +605,7 @@ int MsSetDeath(int id, int motionFlags) {
 #endif
             MsResetChrPos(id, c);
             MsSetDeathProcess(id, c);
-            switch (c->f109) {
+            switch (c->effectEndMode) {
             case 1:
                 if (c->condition.bytes.escaped) {
                     MsSetMotion(id, 0x39, 1, 0, motionFlags, 0, 0);
@@ -698,7 +698,7 @@ void MsRelife(int id, BtlChr *c, int full) {
     c->deathPattern = c->defaultDeathPattern;
     c->condition.bytes.escaped = 0;
     c->condition.bytes.stone = 0;
-    c->condition.bytes.fA8F = 0;
+    c->condition.bytes.shattered = 0;
     c->captureOnDeath = 0;
 #ifndef FFX_BTL_LEGACY
     c->captureResult = 0;
@@ -710,7 +710,7 @@ void MsRelife(int id, BtlChr *c, int full) {
     btl.stoneStartedMask &= ~(1 << id);
     msSetChrWeight(&c->chr, c->weight);
     MsSetEscapeFlag(id, c, 0);
-    c->f109 = 0;
+    c->effectEndMode = 0;
     c->directionChangeFlag = 1;
     c->deathLevel = 0;
     c->willDie = 0;

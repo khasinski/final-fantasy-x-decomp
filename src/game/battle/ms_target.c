@@ -31,7 +31,7 @@ s32 MsGetChrBtlPos(s32 id, float *pos) {
         if ((c->params.statusTurns[BTL_SLEEP] == 0 && (c->condition.bytes.death == 0 || c->commandCueCount != 0)) || c->heightOn != 0) {
             pos[1] += c->battleHeight;
         }
-        if (c->params.f39D != 0) {
+        if (c->params.useCurrentPos != 0) {
             float y = pos[1];
 
             MsGetChrPos(id, pos);
@@ -671,7 +671,7 @@ void MsCommandReturnChrStatusAll(s32 reset)
                 MsSetChrSpecular(id, chr->specular, 0x1E);
                 msSetChrVisibleReq(id, 2, 1);
             }
-            if ((chr->condition.bytes.stone != 0) && (chr->condition.bytes.fA8F == 0) && (btl.summonExchanged == 0) && (MsCheckBtlPos(id, chr, chr->gravityMode) != 0))
+            if ((chr->condition.bytes.stone != 0) && (chr->condition.bytes.shattered == 0) && (btl.summonExchanged == 0) && (MsCheckBtlPos(id, chr, chr->gravityMode) != 0))
             {
                 MsStoneMove(id, chr);
             }

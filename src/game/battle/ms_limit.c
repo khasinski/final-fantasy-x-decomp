@@ -876,7 +876,7 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
     if (c->readPending != 0) {
         ret = 1;
     } else if (c->params.mixResolved != 0) {
-        ret = c->fF5 != 0;
+        ret = c->mixMotion != 0;
     } else {
         items[0] = 0xFF;
         items[1] = 0xFF;

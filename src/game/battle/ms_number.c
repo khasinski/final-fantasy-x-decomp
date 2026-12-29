@@ -208,8 +208,8 @@ void MsNumberCalcProcess(void) {
         e = e->next;
     }
     g_BtlNumberTail = prev;
-    btl.f2103 = waitingForDamage;
-    btl.f2104 = waitingForEnd;
+    btl.damageNumbersPending = waitingForDamage;
+    btl.endNumbersPending = waitingForEnd;
     btl.numberCount = total;
 }
 
@@ -372,10 +372,10 @@ int MsNumberRegist(int chr, int kind, int value, int pairedValue, int unused, in
     }
     switch (displayFlags & BTL_NUMBER_WAIT_MASK) {
     case BTL_NUMBER_WAIT_DAMAGE:
-        btl.f2103 = 1;
+        btl.damageNumbersPending = 1;
         /* fallthrough */
     case BTL_NUMBER_WAIT_END:
-        btl.f2104 = 1;
+        btl.endNumbersPending = 1;
         break;
     }
     btl.numberCount = 1;

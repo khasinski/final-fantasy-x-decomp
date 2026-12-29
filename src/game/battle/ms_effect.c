@@ -211,7 +211,7 @@ void MsEffectStart(void)
                 }
                 break;
             }
-            if (ok != 0 && c->adjustPos == 0 && c->fF5 == 0 && c->dying == 0) {
+            if (ok != 0 && c->adjustPos == 0 && c->mixMotion == 0 && c->dying == 0) {
                 u8 k;
                 MsActionRequest(i, BTL_NO_ACTOR, BTL_EVENT_START_MOTION, 0, BTL_REQUEST_SCRIPT_ONLY, 0);
                 MsSetVoiceCheck(i, 9, 1, 0, 0);
@@ -219,7 +219,7 @@ void MsEffectStart(void)
                 c->effectState = EFFECT_STATE_WAIT_MOTION;
                 k = c->presentation.motion[0];
                 c->nextMotion = 0xFF;
-                if (c->fD3 != 0) {
+                if (c->moveActors != 0) {
                     MsSetChrWeak(i, 0);
                     if ((1 << i) != c->targets) {
                         c->weakMotionOff = 1;
@@ -269,7 +269,7 @@ void MsEffectStart(void)
             /* fallthrough */
         case EFFECT_STATE_START:
             if (c->effectOverlay == 0) {
-                MsEffectEnd(c, 0, c->fD3 != 0, 0);
+                MsEffectEnd(c, 0, c->moveActors != 0, 0);
                 c->effectState = EFFECT_STATE_RELEASE;
             } else {
                 int eff_id;
@@ -281,7 +281,7 @@ void MsEffectStart(void)
                 fx = effectOverlayOf(c);
                 eff_id = MsGetEffID(c->magicEffectSerial, EFFECT_KIND_MAGIC, i);
                 c->magicEffectSerial++;
-                MsSetChrMoveFlagAll(c->fD3);
+                MsSetChrMoveFlagAll(c->moveActors);
                 MsMagicEffectEnd(i);
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsEffectOverlayInitFmt, eff_id, fx, fx->start, c->magicCameraState);
@@ -604,7 +604,7 @@ void MsEffectEnd(BtlChr *c, s32 target, s32 useEndMotion, s32 normalSpeed) {
         MsSetMotion(id, 0x33, 1, target, 1, 0, 0);
     }
     MsEffectReflect(id, c);
-    if (c->fD3 == 0) {
+    if (c->moveActors == 0) {
         c->clearMotionSignals = 1;
     }
     if (c->deferEffectCamera != 0) {
@@ -623,7 +623,7 @@ void MsEffectReady(int arg, int v) {
     case EFFECT_KIND_MAGIC: {
         BtlChr *c = MsGetChr(id);
         if (c->effectState == EFFECT_STATE_RUNNING) {
-            MsEffectEnd(c, c->fD3 == 0, v, 0);
+            MsEffectEnd(c, c->moveActors == 0, v, 0);
             MsEffectCameraCall(arg, 0);
             c->effectState = EFFECT_STATE_READY;
         }
@@ -826,9 +826,9 @@ int MsEffectSetMotion(int id, int motion) {
         c->currentMotion = motion;
         frames = Ch_GetSeqFrame(chr);
         if (frames <= 0) {
-            c->fF4 = 1;
+            c->motionNotStarted = 1;
         } else {
-            c->fF4 = 0;
+            c->motionNotStarted = 0;
         }
 #ifdef FFX_TARGET_SEP28
         printf(g_MsEffectSetMotionFmt, id, chr, motion, frames);
@@ -852,7 +852,7 @@ int MsEffectCheckMotion(int arg) {
 int MsEffectCheckMotion2(int arg) {
     u8 id = arg;
     BtlChr *c = MsGetChr(id);
-    if (c->chr == 0 || c->motionSpeedNormal == 0 || Ch_GetWaitMotion(c->chr) == 0 || c->fF4 != 0) return -1;
+    if (c->chr == 0 || c->motionSpeedNormal == 0 || Ch_GetWaitMotion(c->chr) == 0 || c->motionNotStarted != 0) return -1;
     btl.effects.bytes.actorId = id;
     btl.effects.bytes.effectId = c->currentMotion;
     return 0;
@@ -899,7 +899,7 @@ void MsEffectEndMotion(int id, int endMode) {
             break;
         case 1:
         case 6:
-            c->f109 = endMode;
+            c->effectEndMode = endMode;
             c->directionChangeFlag = 0;
             break;
         }

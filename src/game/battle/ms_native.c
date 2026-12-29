@@ -513,7 +513,7 @@ int MsCheckSummon(int id, BtlChr *c, int mode, BattleCommand *command) {
                 commandId = command->actions[actionIndex].commandIds[i];
                 switch (commandId) {
                 case BTL_CMD_PAY:
-                    c->fAB4 = 1;
+                    c->scriptedCommand = 1;
                     ret = 0;
                     MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_YOJIMBO_PAY, 1, mode, command);
                     break;
@@ -560,7 +560,7 @@ int MsCheckSummon(int id, BtlChr *c, int mode, BattleCommand *command) {
                     break;
                 }
                 if (act != 0) {
-                    c->fAB4 = 1;
+                    c->scriptedCommand = 1;
                     ret = 0;
                     MsActionRequest(id, BTL_NO_ACTOR, act, 1, mode, command);
                     break;
@@ -1428,7 +1428,7 @@ int Native_7012_btlTerminateEffect(Actor *ctx)
 
     if (id != BTL_NO_ACTOR) {
         c = MsGetChr(id);
-        c->fF5 = 0;
+        c->mixMotion = 0;
         switch (c->effectState) {
         case EFFECT_STATE_WAIT_MOTION:
             c->effectState = EFFECT_STATE_WAIT_READY;
