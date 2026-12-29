@@ -14,7 +14,12 @@ enum BattleCuePriority {
 
 enum BattleCueState {
     BTL_CUE_READY = 0,
-    BTL_CUE_MIX = 4
+    BTL_CUE_RUNNING = 1,
+    BTL_CUE_WAIT_TARGETS = 2,
+    BTL_CUE_WAIT_DEFENSE = 3,
+    BTL_CUE_MIX = 4,
+    BTL_CUE_WAIT_MIX = 5,
+    BTL_CUE_WAIT_PAYMENT = 6
 };
 
 enum BattleActionKind {
@@ -24,6 +29,7 @@ enum BattleActionKind {
     BTL_ACTION_ESCAPE = 4,
     BTL_ACTION_FLEE = 5,
     BTL_ACTION_SWITCH = 6,
+    BTL_ACTION_CHECK_POSITION = 7,
     BTL_ACTION_SCRIPT = 8
 };
 
@@ -259,11 +265,23 @@ enum {
     BTL_PLAYER_SLOTS = 18
 };
 
+/* Scripted endings can override the result computed from active actors. */
+enum BattleResult {
+    BTL_RESULT_PENDING = 0,
+    BTL_RESULT_DEFEAT = 1,
+    BTL_RESULT_VICTORY = 2,
+    BTL_RESULT_PARTY_GONE = 3,
+    BTL_RESULT_MONSTERS_GONE = 4,
+    BTL_RESULT_ABORT = 5,
+    BTL_RESULT_SOFT_RESET = 6
+};
+
 /* The battle loop waits for audio and messages before releasing the
  * game-over effect. Other endings skip the second wait. */
 enum BattlePhase {
     BTL_PHASE_IDLE = 0,
     BTL_PHASE_MAIN = 1,
+    BTL_PHASE_CONFIRM_RESULT = 2,
 
     /* MsBtlReadManage advances the loader. CD callbacks own the
      * transitions out of the scene, monster, sound and weapon reads. */
@@ -287,6 +305,14 @@ enum BattlePhase {
     BTL_PHASE_FIRST_ATTACK = 21,
     BTL_PHASE_WAIT_START = 22,
 
+    BTL_PHASE_WAIT_RESULT_AUDIO = 23,
+    BTL_PHASE_PREPARE_END_MUSIC = 24,
+    BTL_PHASE_FADE_MUSIC = 25,
+    BTL_PHASE_READ_END_MUSIC = 26,
+    BTL_PHASE_WAIT_ACTOR_POSITIONS = 27,
+    BTL_PHASE_WAIT_END_MUSIC = 28,
+    BTL_PHASE_START_RESULT = 29,
+    BTL_PHASE_WAIT_RESULT = 30,
     BTL_PHASE_WAIT_END = 0x1f,
     BTL_PHASE_WAIT_GAME_OVER_EFFECT = 0x20,
     BTL_PHASE_FINISHED = 0x21

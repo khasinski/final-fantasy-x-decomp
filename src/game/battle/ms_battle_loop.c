@@ -9,6 +9,29 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_fx_ext.h"
+#include "ffx/battle_ids.h"
+#include "ffx/effect_overlay.h"
+#include "ffx/op_pad.h"
+
+enum {
+    PAD_RESTART_BATTLE = OP_PAD_L1 | OP_PAD_L2 | OP_PAD_R1 | OP_PAD_R2 | OP_PAD_CROSS,
+    PAD_FACE_BUTTONS = OP_PAD_TRIANGLE | OP_PAD_CIRCLE | OP_PAD_CROSS | OP_PAD_SQUARE,
+    MUSIC_FANFARE = 0x8A,
+    MUSIC_GAME_OVER = 0x8C,
+    MOTION_VICTORY = 0x2D
+};
+
+enum BattleCameraRequest {
+    CAM_TARGET = 0x19,
+    CAM_COMMAND_END = 0x1C,
+    CAM_INPUT = 0x3E,
+    CAM_VICTORY = 0x42,
+    CAM_DEFEAT = 0x43,
+    CAM_PARTY_GONE = 0x44,
+    CAM_MONSTERS_GONE = 0x45,
+    CAM_MIX = 0x46,
+    CAM_RESET_TARGET = 0x84
+};
 
 void MsBattleProcess_Status(void);
 void MsBattleProcess_ChrDamage(void);
@@ -79,7 +102,7 @@ void MsBattleProcess(void)
 #ifndef FFX_TARGET_JP
     dbg = g_FFXPcFlag;
     if (dbg == 1) {
-        MsDebugCameraSleep((s8)btl.debugCameraSleepOn);
+        MsDebugCameraSleep((s8)btl.debugCameraSleepOn); /* EE loads a signed byte. */
     }
 #endif
     if (MsBattleGetStatus() != 0) {
@@ -112,7 +135,7 @@ void MsBattleProcess(void)
             }
         }
         MsSEPtransProcess();
-        if (MsBattleCanProgress() != 0 && btl.battlePhase == 1) {
+        if (MsBattleCanProgress() != 0 && btl.battlePhase == BTL_PHASE_MAIN) {
             MsBattleProcess_Order();
         }
         MsBattleProcess_ChrDamage();
@@ -131,7 +154,7 @@ void MsBattleProcess(void)
             if (btl.phaseDelay == 0) {
                 MsBattleProcess_Status();
             }
-            if (btl.battlePhase == 1) {
+            if (btl.battlePhase == BTL_PHASE_MAIN) {
                 MsBattleProcess_InputCue();
             }
         }
@@ -144,22 +167,22 @@ void MsBattleProcess(void)
         MsMotionPosCheckAll();
         MsEffectStart();
         if (TkCheckSoftWareReset() != 0 && MsCheckSoftResetOk() != 0) {
-            btl.battleResult = 6;
+            btl.battleResult = BTL_RESULT_SOFT_RESET;
         }
 #ifndef FFX_TARGET_JP
         if (g_FFXPcFlag == 1) {
-            if ((pad & 0x800) && MsCheckSoftResetOk() != 0) {
+            if ((pad & OP_PAD_START) && MsCheckSoftResetOk() != 0) {
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsBattleAbortFmt, pad);
 #endif
-                btl.battlePhase = 1;
-                btl.battleResult = 5;
+                btl.battlePhase = BTL_PHASE_MAIN;
+                btl.battleResult = BTL_RESULT_ABORT;
             }
-            if (btl.battlePhase == 1 && (pad & 0x4F) == 0x4F) {
+            if (btl.battlePhase == BTL_PHASE_MAIN && (pad & PAD_RESTART_BATTLE) == PAD_RESTART_BATTLE) {
                 opd_exit_from_ovl();
                 MsNowMusicStop();
                 MsCameraInit();
-                if (pad & 0x20) {
+                if (pad & OP_PAD_CIRCLE) {
                     MsBattleAllFree();
                     MsEtEffectFree();
                     MsBattleMemInit();
@@ -167,12 +190,13 @@ void MsBattleProcess(void)
                     MsBattleInit();
                     MsEffectInit();
                 }
-                MsBattleExe(0, (s16)btl.fieldIndex, btl.groupIndex, btl.memberIndex);
+                MsBattleExe(0, btl.fieldIndex, btl.groupIndex, btl.memberIndex);
                 return;
             }
         }
 #endif
-        if (btl.battlePhase == 0x21 || btl.battleResult == 5 || btl.battleResult == 6) {
+        if (btl.battlePhase == BTL_PHASE_FINISHED || btl.battleResult == BTL_RESULT_ABORT ||
+            btl.battleResult == BTL_RESULT_SOFT_RESET) {
 #ifdef FFX_TARGET_SEP28
             printf(g_MsBattleResultFmt, btl.battleResult, btl.battlePhase, AtelGetNowEventJumpMapNo());
 #endif
@@ -192,7 +216,8 @@ void MsBattleProcess(void)
         btl.previousPadButtons = btl.padButtons;
     } else {
 #ifndef FFX_TARGET_JP
-        if (dbg == 1 && FFXIsDebug() != 0 && ((pad = TkGetControlerHist(0, 0, 0)) & 0x4F) == 0x4F) {
+        if (dbg == 1 && FFXIsDebug() != 0 &&
+            ((pad = TkGetControlerHist(0, 0, 0)) & PAD_RESTART_BATTLE) == PAD_RESTART_BATTLE) {
 #if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
             printf(g_MsBattlePadFmt, pad, func_204B198());
 #endif
@@ -202,9 +227,9 @@ void MsBattleProcess(void)
 #endif
         if (btl.encountRequest != 0) {
 #ifdef FFX_TARGET_SEP28
-            printf(g_MsBattleRequestFmt, (s16)btl.fieldIndex, btl.groupIndex, btl.memberIndex);
+            printf(g_MsBattleRequestFmt, btl.fieldIndex, btl.groupIndex, btl.memberIndex);
 #endif
-            MsBattleExe(0, (s16)btl.fieldIndex, btl.groupIndex, btl.memberIndex);
+            MsBattleExe(0, btl.fieldIndex, btl.groupIndex, btl.memberIndex);
         }
     }
     MsEventEffectProcess();
@@ -229,7 +254,8 @@ s32 MsBattleCanProgress(void) {
 
 int MsCheckSoftResetOk(void) {
     int r = 0;
-    if (MsBtlReadCueLevel() == 0 && MsSEPtransAmount() == 0 && msVoiceCheckStanby(1) == 0 && btl.battlePhase == 1 && MsEffectCheck() == 0 && btl.encountEffectKey == 0 && btl.effectWait == 0) {
+    if (MsBtlReadCueLevel() == 0 && MsSEPtransAmount() == 0 && msVoiceCheckStanby(1) == 0 &&
+        btl.battlePhase == BTL_PHASE_MAIN && MsEffectCheck() == 0 && btl.encountEffectKey == 0 && btl.effectWait == 0) {
         if (MsStoneEffectCheck() == 0) {
             r = -1;
         }
@@ -242,7 +268,7 @@ int MsCheckPlyBtlPosAll(void) {
     int i;
     if (MsBtlReadCueLevel() == 0) {
         r = 0;
-        for (i = 0; i < 18; i++) {
+        for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
             if (MsGetChr(i)->adjustPos == 0) {
                 continue;
             }
@@ -257,7 +283,7 @@ int MsCheckPlyBtlPosAll(void) {
 int MsCheckChrBtlPosAll(void) {
     int r = 0;
     int i = 0;
-    while (i < 0x1F) {
+    while (i < BTL_CHR_MAX) {
         if (MsGetChr(i)->adjustPos != 0) {
             btl.effects.bytes.actorId = i;
             r = 1;
@@ -272,7 +298,7 @@ int MsCheckChrBtlPosAll(void) {
 int MsCheckChrMotionAll(int mode) {
     int r = 0;
     int i;
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         BtlChr *c = MsGetChr(i);
         if (c->motionPlaying == 0 && (c->dying == 0 || mode != 2)) {
             continue;
@@ -293,7 +319,7 @@ void MsSetBtlTarget(int id, int targets) {
         if (g->commandQueue.count == 0 || g->retargetDuringCommand != 0) {
             MsSetTargetDir(id, targets);
             MsSetHeadTarget(id, targets);
-            MsAtelRequestCamera(0, id, 0x19, 0xFFFF, 1, 1, 0, 0);
+            MsAtelRequestCamera(0, id, CAM_TARGET, 0xFFFF, 1, 1, 0, 0);
             g->facedTargets = g->requestedTargets;
         }
     }
@@ -302,8 +328,9 @@ void MsSetBtlTarget(int id, int targets) {
 void MsResetBtlTarget(int id) {
     if (btl.commandQueue.count == 0) {
         MsSetHeadTarget(id, 0);
-        MsAtelRequestCamera(0, id, 0x84, 0xFFFF, 0, 1, 0, 0);
+        MsAtelRequestCamera(0, id, CAM_RESET_TARGET, 0xFFFF, 0, 1, 0, 0);
     }
+    /* A signed store folds the original lui/ori pair into a single li. */
     *(u32 *)&btl.facedTargets = 0xFFFFFFFF;
 }
 
@@ -347,14 +374,14 @@ int MsInsertBtlCommand(BattleCommand *command, int priority, int sub, int afterI
 
 
 int MsGetEndBattleStatus(int unused) {
-    int status = 0;
+    int status = BTL_RESULT_PENDING;
     int alive = 0;
     int active = 0;
     int i;
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 id = g_BtlParty[i];
-        if (id != 0xFF) {
+        if (id != BTL_NO_ACTOR) {
             BtlChr *c = MsGetChr(id);
             if (c->existFlag != 0 && c->blowExistFlag != 0 && c->params.currentHp > 0 && (c->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
                 alive++;
@@ -365,36 +392,36 @@ int MsGetEndBattleStatus(int unused) {
         }
     }
     if (alive == 0) {
-        status = 1;
+        status = BTL_RESULT_DEFEAT;
     } else if (active == 0) {
-        status = 3;
+        status = BTL_RESULT_PARTY_GONE;
     } else {
         int allDead = 1;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < BTL_MON_COUNT; i++) {
             BtlChr *m = MsGetMon(i);
             if (m->participation.bytes.active != 0 && m->existFlag != 0 && (m->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
                 allDead = 0;
             }
         }
         if (allDead != 0) {
-            status = (btl.defeatedMonsters != 0) ? 2 : 4;
+            status = btl.defeatedMonsters ? BTL_RESULT_VICTORY : BTL_RESULT_MONSTERS_GONE;
         }
     }
-    if ((u8)btl.ending.bytes.result != 0) {
-        status = (u8)btl.ending.bytes.result;
+    if (btl.ending.bytes.result != BTL_RESULT_PENDING) {
+        status = btl.ending.bytes.result;
     }
     return status;
 }
 
 void MsSetEndDirAll(void) {
     int i;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         msSetEndDir(MsGetChr(i));
     }
 }
 
 void msSetEndDir(BtlChr *c) {
-    c->targetDirection = c->battleDirections[(s8)c->battleDirectionIndex] + 3.1415927f;
+    c->targetDirection = c->battleDirections[c->battleDirectionIndex] + 3.1415927f;
 }
 
 extern void MsSetPartyRelifeTime(void);
@@ -417,6 +444,8 @@ extern int MsEventEffectRead(int);
 extern int MsEventEffectStart(int);
 extern void Sg_FadeOut(int);
 
+/* Confirm the result once the last command and its damage numbers are
+ * gone. An aeon may return control to the party instead of ending battle. */
 void MsBattleProcess_Status(void)
 {
     BtlChr *c;
@@ -429,24 +458,25 @@ void MsBattleProcess_Status(void)
 #endif
     st = btl.battlePhase;
     switch (st) {
-    case 1:
-        if (MsGetEndBattleStatus(0) != 0) {
-            btl.battlePhase = 2;
+    case BTL_PHASE_MAIN:
+        if (MsGetEndBattleStatus(0) != BTL_RESULT_PENDING) {
+            btl.battlePhase = BTL_PHASE_CONFIRM_RESULT;
         }
         break;
-    case 2:
+    case BTL_PHASE_CONFIRM_RESULT:
         if (btl.commandQueue.count == 0 && btl.numberCount == 0) {
             int summoner;
             result = MsGetEndBattleStatus(0);
             summoner = btl.summoner;
-            if (summoner != 0 && btl.noSummonReturn == 0 && (result == 1 || result == 3)) {
+            if (summoner != 0 && btl.noSummonReturn == 0 &&
+                (result == BTL_RESULT_DEFEAT || result == BTL_RESULT_PARTY_GONE)) {
                 int actor = MsCheckMegas(summoner);
                 c = MsGetChr(actor);
                 MsSetPartyRelifeTime();
                 MsDeathYoujinbou(actor);
                 {
                     if (c->params.deathMode == 1) {
-                        MsInsertChrCommand(actor, c->deathSourceId, 2);
+                        MsInsertChrCommand(actor, c->deathSourceId, BTL_ACTION_AEON_DEATH);
                     } else {
                         MsReturnSummon(0);
 #if !defined(FFX_BTL_LEGACY)
@@ -457,30 +487,30 @@ void MsBattleProcess_Status(void)
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsSummonDeathFmt, actor, btl.summonExchanged, c->params.deathMode, result);
 #endif
-                btl.battlePhase = 1;
-            } else if (result != 0) {
-                btl.battlePhase = 0x17;
+                btl.battlePhase = BTL_PHASE_MAIN;
+            } else if (result != BTL_RESULT_PENDING) {
+                btl.battlePhase = BTL_PHASE_WAIT_RESULT_AUDIO;
             } else {
-                btl.battlePhase = 1;
+                btl.battlePhase = BTL_PHASE_MAIN;
             }
         }
-        if (btl.battlePhase != 0x17) {
+        if (btl.battlePhase != BTL_PHASE_WAIT_RESULT_AUDIO) {
             break;
         }
-    case 0x17:
+    case BTL_PHASE_WAIT_RESULT_AUDIO:
         if (SndIsReadStatus() != 0 || SndGetStreamState() != 0 || SndIsReadShoutVoiceStatus() != 0 || BATTLE_SYSTEM_MESSAGE() != 0) {
             break;
         }
         {
             result = MsGetEndBattleStatus(0);
-            btl.battlePhase = 0x18;
+            btl.battlePhase = BTL_PHASE_PREPARE_END_MUSIC;
             btl.ending.bytes.result = result;
             MsAtelRequestSystemCheckExe(4, 1, 0, 0);
 #ifdef FFX_TARGET_SEP28
             printf(g_MsResultFanfareFmt, result, 2, AtelGetPlayStatusFanfare(), 1);
 #endif
         }
-    case 0x18: {
+    case BTL_PHASE_PREPARE_END_MUSIC: {
         GameState *g = &btl;
         if (g->cameraState != 0 || SndIsReadStatus() != 0 || SndGetStreamState() != 0 || SndIsReadShoutVoiceStatus() != 0 || BATTLE_SYSTEM_MESSAGE() != 0) {
             break;
@@ -488,28 +518,28 @@ void MsBattleProcess_Status(void)
         TOAllCloseMessageWindow();
         {
             int wait = 0;
-            st = 0x1B;
+            st = BTL_PHASE_WAIT_ACTOR_POSITIONS;
             switch (g->ending.bytes.result) {
-            case 2:
+            case BTL_RESULT_VICTORY:
                 if (AtelGetPlayStatusFanfare() == 1) {
-                    g->musicFadeFrames = 0xC;
-                    g->endMusic = 0x8A;
+                    g->musicFadeFrames = 12;
+                    g->endMusic = MUSIC_FANFARE;
                     g->ending.bytes.fanfare = 1;
-                    wait = 0xA;
-                    st = 0x19;
+                    wait = 10;
+                    st = BTL_PHASE_FADE_MUSIC;
                 }
                 break;
-            case 1:
+            case BTL_RESULT_DEFEAT:
                 if (AtelGetPlayStatusGameOver() != 0) {
-                    g->musicFadeFrames = 0x14;
-                    g->endMusic = 0x8C;
+                    g->musicFadeFrames = 20;
+                    g->endMusic = MUSIC_GAME_OVER;
                     g->ending.bytes.gameOver = 1;
-                    wait = 0x1E;
-                    st = 0x19;
+                    wait = 30;
+                    st = BTL_PHASE_FADE_MUSIC;
                 }
                 break;
-            case 4:
-                wait = 0x1E;
+            case BTL_RESULT_MONSTERS_GONE:
+                wait = 30;
                 break;
             }
             btl.battlePhase = st;
@@ -517,12 +547,12 @@ void MsBattleProcess_Status(void)
         }
         break;
     }
-    case 0x19:
-        btl.battlePhase = 0x1A;
+    case BTL_PHASE_FADE_MUSIC:
+        btl.battlePhase = BTL_PHASE_READ_END_MUSIC;
         btl.phaseDelay = btl.musicFadeFrames;
         SndMusicVolumeFadeOut(SndGetNowPlayMusic(), btl.musicFadeFrames);
         return;
-    case 0x1A: {
+    case BTL_PHASE_READ_END_MUSIC: {
         /* DEBT(STACK): EE GCC reserves outgoing stack slots even for a
          * disabled trace. Sep 28 has 32 bytes here, other builds have 16. */
         int trace = 0;
@@ -533,20 +563,20 @@ void MsBattleProcess_Status(void)
             printf(g_MsDebugStatusCounterFmt, 0, 0, 0, 0, 0, 0, 0, 0);
 #endif
         }
-        btl.phaseDelay = 0xA;
+        btl.phaseDelay = 10;
         MsMusicReadStart(btl.endMusic);
-        btl.battlePhase = 0x1B;
+        btl.battlePhase = BTL_PHASE_WAIT_ACTOR_POSITIONS;
         break;
     }
-    case 0x1C:
+    case BTL_PHASE_WAIT_END_MUSIC:
         if (MsMusicSync(btl.endMusic) != 0) {
-            btl.battlePhase = 0x1D;
+            btl.battlePhase = BTL_PHASE_START_RESULT;
         }
         break;
-    case 0x1B: {
+    case BTL_PHASE_WAIT_ACTOR_POSITIONS: {
         int busy = 0;
         int i;
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (MsCheckRestMotion(i, c) != 0) {
                 MsSetMotion(i, 0, 0, 0, 1, 0, 0);
@@ -567,40 +597,40 @@ void MsBattleProcess_Status(void)
             break;
         }
         if (BATTLE_END_MUSIC) {
-            btl.battlePhase = 0x1C;
+            btl.battlePhase = BTL_PHASE_WAIT_END_MUSIC;
             break;
         }
-        btl.battlePhase = 0x1D;
+        btl.battlePhase = BTL_PHASE_START_RESULT;
     }
-    case 0x1D: {
+    case BTL_PHASE_START_RESULT: {
         int sys = -1;
         int cam = -1;
         int endDelay = 0;
-        int fadeFrames = 0xA;
-        btl.battlePhase = 0x1E;
+        int fadeFrames = 10;
+        btl.battlePhase = BTL_PHASE_WAIT_RESULT;
         btl.battleResult = btl.ending.bytes.result;
         MsSetEndDirAll();
         MsEffectSepClearAll();
-        switch ((s8)(btl.battleResult - 1)) {
-        case 0:
-            fadeFrames = 0x2D;
-            endDelay = 0x3C;
+        switch (btl.battleResult) {
+        case BTL_RESULT_DEFEAT:
+            fadeFrames = 45;
+            endDelay = 60;
             sys = 1;
-            cam = 0x43;
+            cam = CAM_DEFEAT;
             break;
-        case 1:
+        case BTL_RESULT_VICTORY:
             sys = 0;
-            endDelay = 0x58;
-            cam = 0x42;
+            endDelay = 88;
+            cam = CAM_VICTORY;
             break;
-        case 2:
-        case 4:
+        case BTL_RESULT_PARTY_GONE:
+        case BTL_RESULT_ABORT:
             sys = 2;
-            cam = 0x44;
+            cam = CAM_PARTY_GONE;
             break;
-        case 3:
+        case BTL_RESULT_MONSTERS_GONE:
             sys = 3;
-            cam = 0x45;
+            cam = CAM_MONSTERS_GONE;
             break;
         }
         if (sys >= 0) {
@@ -608,12 +638,12 @@ void MsBattleProcess_Status(void)
         }
         if (AtelGetStatusWinFadeOut() == 0 && btl.ending.bytes.gameOver == 0) {
             btl.ending.bytes.waitForEffects = 1;
-            if (btl.battleResult != 2 || btl.ending.bytes.fanfare == 0) {
+            if (btl.battleResult != BTL_RESULT_VICTORY || btl.ending.bytes.fanfare == 0) {
                 endDelay = 0;
             }
         } else {
             if (cam >= 0) {
-                MsAtelRequestCamera(0, 0xFF, cam, 0xFFFF, 1, 1, 0, 0);
+                MsAtelRequestCamera(0, BTL_NO_ACTOR, cam, 0xFFFF, 1, 1, 0, 0);
             }
         }
         btl.endDelay = endDelay;
@@ -624,6 +654,8 @@ void MsBattleProcess_Status(void)
             int gameOver = btl.ending.bytes.gameOver;
             if (gameOver != 0 && btl.noEffectLoad == 0) {
                 btl.gameOverPhase = 1;
+                /* Require a pad release before accepting a press. An unsigned
+                 * store expands the original li into a lui/ori pair. */
                 *(s32 *)&btl.previousPadButtons = -1;
             }
         }
@@ -633,36 +665,36 @@ void MsBattleProcess_Status(void)
                AtelGetStatusWinFadeOut(), btl.ending.bytes.gameOver);
 #endif
     }
-    case 0x1E:
+    case BTL_PHASE_WAIT_RESULT:
         if (btl.ending.bytes.waitForEffects != 0) {
             int i;
-            for (i = 0; i < 31; i++) {
+            for (i = 0; i < BTL_CHR_MAX; i++) {
                 c = MsGetChr(i);
                 if (c->motionPlaying != 0 || c->dying != 0) {
                     break;
                 }
             }
-            if (i >= 31 && op_et_battle_genko_counter_get() == 0) {
+            if (i >= BTL_CHR_MAX && op_et_battle_genko_counter_get() == 0) {
                 btl.ending.bytes.waitForEffects = 0;
             }
         }
-        if (btl.battleResult == 2 && btl.ending.bytes.fanfare != 0) {
+        if (btl.battleResult == BTL_RESULT_VICTORY && btl.ending.bytes.fanfare != 0) {
             int i;
-            for (i = 0; i < 18; i++) {
+            for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
                 c = MsGetChr(i);
                 if (c->participation.bytes.active != 0 && c->existFlag != 0 && c->winPose != 0 && c->victoryMotionStarted == 0 && c->condition.bytes.stone == 0 && c->params.statusTurns[BTL_SLEEP] == 0 && c->condition.bytes.death == 0) {
                     c->victoryMotionStarted = 1;
-                    MsSetMotion(i, 0x2D, 0, 0, 1, 0, 0);
+                    MsSetMotion(i, MOTION_VICTORY, 0, 0, 1, 0, 0);
                 }
             }
         }
         if (btl.endDelay == 0) {
             btl.sep3dOff = 1;
-            MsSEP3DfadeOutAll(0xA);
+            MsSEP3DfadeOutAll(10);
         }
         if (btl.gameOverPhase != 0) {
             switch (MsEventEffectGetStat()) {
-            case 0:
+            case EFFECT_STATE_IDLE:
                 if (btl.cameraState == 0 && SndGetStreamState() == 0 && MsStoneEffectCheck() == 0 && BATTLE_SYSTEM_MESSAGE() == 0) {
                     int id = btl.gameOverEffect;
                     if (btl.forceEffectZero != 0) {
@@ -671,19 +703,16 @@ void MsBattleProcess_Status(void)
                     MsEventEffectRead(id);
                 }
                 break;
-            case 3: {
-                int v;
+            case EFFECT_STATE_WAIT_READY:
                 MsEventEffectStart(0);
-                v = 0x3C;
-                btl.endDelay = v;
+                btl.endDelay = 60;
                 break;
-            }
-            case 5: {
+            case EFFECT_STATE_READY: {
                 int pad = btl.padButtons;
                 if (btl.endDelay != 0) {
                     return;
                 }
-                if (btl.previousPadButtons == 0 && (pad & 0xF0) != 0) {
+                if (btl.previousPadButtons == 0 && (pad & PAD_FACE_BUTTONS) != 0) {
                     btl.gameOverPhase = -1;
                 }
                 break;
@@ -695,7 +724,7 @@ void MsBattleProcess_Status(void)
             break;
         }
         if (AtelGetStatusWinFadeOut() != 0 || btl.ending.bytes.gameOver != 0) {
-            btl.battlePhase = 0x1F;
+            btl.battlePhase = BTL_PHASE_WAIT_END;
             btl.endDelay = btl.ending.bytes.fadeFrames;
             Sg_FadeOut(btl.ending.bytes.fadeFrames);
             if (btl.ending.bytes.gameOver != 0) {
@@ -703,22 +732,22 @@ void MsBattleProcess_Status(void)
                 SndMusicVolumeFadeOut(SndGetNowPlayMusic(), btl.ending.bytes.fadeFrames);
             }
         } else {
-            btl.battlePhase = 0x1F;
+            btl.battlePhase = BTL_PHASE_WAIT_END;
         }
-    case 0x1F:
+    case BTL_PHASE_WAIT_END:
         if (btl.endDelay != 0 || btl.sep3dBusy != 0 || SndGetStreamState() != 0 || BATTLE_SYSTEM_MESSAGE() != 0) {
             break;
         }
         if (btl.gameOverPhase != 0) {
             MsEffectForceFree(btl.gameOverEffect);
-            btl.battlePhase = 0x20;
+            btl.battlePhase = BTL_PHASE_WAIT_GAME_OVER_EFFECT;
         } else {
-            btl.battlePhase = 0x21;
+            btl.battlePhase = BTL_PHASE_FINISHED;
         }
         break;
-    case 0x20:
-        if (MsEventEffectGetStat() == 0) {
-            btl.battlePhase = 0x21;
+    case BTL_PHASE_WAIT_GAME_OVER_EFFECT:
+        if (MsEventEffectGetStat() == EFFECT_STATE_IDLE) {
+            btl.battlePhase = BTL_PHASE_FINISHED;
         }
         break;
     }
