@@ -122,8 +122,8 @@ void Sg_MapSetPtr(struct GuideSrc *map);
 
 void yiGetLightInfo(void);
 
-struct YiOmdHdr;
-u32 yiPacketConvToOMD(u8 *arg0, void *buf, u32 idx);
+struct YiRenderWork;
+u32 yiPacketConvToOMD(struct YiRenderWork *work, void *buf, u32 idx);
 
 void rcbgModelFini(void *p);
 
@@ -209,7 +209,6 @@ void pppFpLoop(void);
 int yiMapReadMaster(int a, int b, int c, int d, int e);
 
 struct YiMesh1854D8;
-struct YiRenderWork;
 int yiPacketConvToOMD_DRAWACC(struct YiRenderWork *ctx, struct YiMesh1854D8 *mesh, float *min, float *max, int height, u64 frame, u64 scissor, float scale);
 
 void yiAnimDetachAll(void *p, int a, int b);

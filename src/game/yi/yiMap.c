@@ -865,8 +865,8 @@ int yiCheckDObj(u32 i)
     return 0;
 }
 
-int yiDObjToOMD(sptr a, int b) {
-    return yiPacketConvToOMD((u8 *)&g_YiRenderWork, (struct YiOmdHdr *)a, b);
+int yiDObjToOMD(sptr buffer, int index) {
+    return yiPacketConvToOMD(&g_YiRenderWork, (void *)buffer, index);
 }
 
 int yiRectToOMD(void *buf, int size, void *aux, int flags, void *matrix, float *min, float *max, int debug)
