@@ -28,16 +28,16 @@ extern ParticleScene9607 *g_scene_work;
 extern struct YiMesh1854D8 *g_ground_slab_mesh;
 extern u8 *g_shape_packet_buf;
 
-void op_oef2_set2(void *a0);
-void *op_oef2_a_get(struct Oef2Hdr *a0, int a1, int a2);
-void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
+void op_oef2_set2(void *file);
+void *op_oef2_a_get(struct Oef2Hdr *base, int kind, int index);
+void particle_mgr_init(P8PppMgr *mgr, void *data, void *buf, int size);
 void dark_hellfire_init_arena_layout(void);
 void hellfire_camera_init(void);
-void effect_set_map_color_mod(int a0);
+void effect_set_map_color_mod(int on);
 void effect_script_start(EffectScript *, EffectScriptWord *);
 P8Task *effect_task_alloc(P8TaskFn fn);
 void effect_task_enqueue(P8Task *task);
-void *animated_particle_pool_init(void *a0, int a1);
+void *animated_particle_pool_init(void *slots, int count);
 void dark_hellfire_script_task(P8Task *task);
 void model_particle_scene_particles_task(P8Task *task);
 

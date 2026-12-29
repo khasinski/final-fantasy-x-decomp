@@ -1,7 +1,7 @@
 #include "shared/particle/model_particle_scene.h"
 
-void effect_copy_screen_camera_mtx(void *a0, void *a1);
-void sceVu0InversMatrix(void *a0, void *a1);
+void effect_copy_screen_camera_mtx(void *screen, void *camera);
+void sceVu0InversMatrix(void *dst, void *src);
 
 void particle_model_inv_cam_mtx(ParticleModel *model)
 {

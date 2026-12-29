@@ -16,7 +16,7 @@ extern void *g_shape_packet_buf;
 
 extern void hellfire_camera_free(void);
 
-void hellfire_script_task(P8Task *a0)
+void hellfire_script_task(P8Task *task)
 {
     ParticleScene9351 *s = g_scene_work;
 
@@ -29,7 +29,7 @@ void hellfire_script_task(P8Task *a0)
     } else if (s->finished == 1) {
         s->acknowledged = 1;
         hellfire_camera_free();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 

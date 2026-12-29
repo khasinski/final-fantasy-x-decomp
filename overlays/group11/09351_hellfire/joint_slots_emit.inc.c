@@ -9,18 +9,18 @@
 extern PARTICLE_SCENE *EFFECT;
 extern P8PppMgr RESOURCES[];
 
-extern ShapeAnimation **GET_ANIMATION(P8PppMgr *a0, s32 a1);
-extern float GET_HEIGHT(s32 a0);
-extern void GET_JOINT(s32 a0, s32 a1, s32 a2, float *a3);
+extern ShapeAnimation **GET_ANIMATION(P8PppMgr *mgr, s32 index);
+extern float GET_HEIGHT(s32 idx);
+extern void GET_JOINT(s32 idx, s32 bone, s32 offset, float *out);
 extern void sceVu0UnitMatrix(float (*m)[4]);
 extern void ROTATE_MATRIX(float (*m)[4], float *v);
-extern void sceVu0RotMatrixX(float (*dst)[4], float (*src)[4], float a0);
-extern void sceVu0RotMatrixY(float (*dst)[4], float (*src)[4], float a0);
-extern void sceVu0MulMatrix(float (*dst)[4], float (*a1)[4], float (*a2)[4]);
+extern void sceVu0RotMatrixX(float (*dst)[4], float (*src)[4], float angle);
+extern void sceVu0RotMatrixY(float (*dst)[4], float (*src)[4], float angle);
+extern void sceVu0MulMatrix(float (*dst)[4], float (*lhs)[4], float (*rhs)[4]);
 extern void sceVu0ApplyMatrix(float *dst, float (*m)[4], float *src);
 extern AnimatedParticleSlot *ALLOC_SLOT(void);
 extern void PLAY_SHAPE(ShapePlayer *, ShapeAnimation *);
-extern float op_random(float a0);
+extern float op_random(float range);
 
 void EMIT_JOINT(void)
 {

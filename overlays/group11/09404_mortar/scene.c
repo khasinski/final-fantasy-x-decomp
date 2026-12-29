@@ -6,7 +6,7 @@ extern RcefObj *g_shell_obj;
 extern s32 g_smoke_trail_frames_left;
 extern s32 g_RcefMainCaster;
 
-void rcefColorFade(unsigned char r0, unsigned char g0, unsigned char b0, unsigned char a0, unsigned char r1, unsigned char g1, unsigned char b1, unsigned char a1, int frames);
+void rcefColorFade(unsigned char startR, unsigned char startG, unsigned char startB, unsigned char startA, unsigned char endR, unsigned char endG, unsigned char endB, unsigned char endA, int frames);
 
 void rcef_seq_ready0_wait_motion(W3Task *task);
 void mortar_seq_windup_motion_184_wait(W3Task *task);

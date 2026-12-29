@@ -10,7 +10,7 @@ extern ParticleModel g_ground_burst_floor_model[];
 extern ParticleScene9351 *g_scene_work;
 
 
-void hellfire_meteor_impact_cb(ParticleImpactModel *a0)
+void hellfire_meteor_impact_cb(ParticleImpactModel *meteor)
 {
     ParticleScene9351 *s3 = g_scene_work;
     ColorTrack *v0 = &s3->colors[1];
@@ -57,13 +57,13 @@ void hellfire_meteor_impact_cb(ParticleImpactModel *a0)
 
         s5 = s1 - 7;
         particle_mgr_start(s2, s5, 5, 0.120000005f, 0, 0, 0);
-        copy_vec(s5->position, a0->target);
+        copy_vec(s5->position, meteor->target);
         s5->heading = s3->heading;
         s5->update = hellfire_explosion_sparks_update;
 
         s5 = s1 - 9;
         particle_mgr_start(s2, s5, 3, 0.10800001f, 0, 0, 0);
-        copy_vec(s5->position, a0->target);
+        copy_vec(s5->position, meteor->target);
         s5->heading = s3->heading;
         s5->update = hellfire_blast_wave_grow_update;
     }

@@ -6,10 +6,10 @@
 
 extern void particle_fade_out_60f_tick(P8PObj *);
 
-void dissolve_death_arm_fade60_cb(P8PObj *a0)
+void dissolve_death_arm_fade60_cb(P8PObj *particle)
 {
-    a0->param.countdown = 60;
-    a0->on_tick = particle_fade_out_60f_tick;
+    particle->param.countdown = 60;
+    particle->on_tick = particle_fade_out_60f_tick;
 }
 
 void dissolve_death_pillar_burst_start(void)
@@ -54,37 +54,37 @@ void dissolve_death_quake_start(void)
 
 int dissolve_death_dissolve_sphere_step(void)
 {
-    DissolveDeathWork *v1 = g_scene_work;
-    DissolveSphere *s0 = v1->spheres;
-    int a0 = 1;
+    DissolveDeathWork *work = g_scene_work;
+    DissolveSphere *sphere = work->spheres;
+    int finished = 1;
     int i;
 
-    for (i = 0; i < 1; i++, s0++) {
-        if (s0->phase == 0) {
-            s0->timer--;
-            if (s0->timer == 0) {
+    for (i = 0; i < 1; i++, sphere++) {
+        if (sphere->phase == 0) {
+            sphere->timer--;
+            if (sphere->timer == 0) {
                 int r;
-                s0->maxRadius = op_random_p(20.0f) + 20.0f;
+                sphere->maxRadius = op_random_p(20.0f) + 20.0f;
                 r = (rand() % 21) + 20;
-                s0->phase = 1;
-                s0->duration = r;
-                s0->timer = r;
+                sphere->phase = 1;
+                sphere->duration = r;
+                sphere->timer = r;
             }
-            s0->radius = bezier_eval_quad(0.0f, s0->maxRadius, 0.0f, (float)s0->timer / (float)s0->duration);
-            a0 = 0;
+            sphere->radius = bezier_eval_quad(0.0f, sphere->maxRadius, 0.0f, (float)sphere->timer / (float)sphere->duration);
+            finished = 0;
         } else {
-            s0->radius += 0.35f;
-            if (s0->radius > 190.0f) {
-                s0->radius = 190.0f;
+            sphere->radius += 0.35f;
+            if (sphere->radius > 190.0f) {
+                sphere->radius = 190.0f;
             } else {
-                a0 = 0;
+                finished = 0;
             }
         }
     }
-    return a0;
+    return finished;
 }
 
-void dissolve_death_dissolve_draw_task(P8Task *a0)
+void dissolve_death_dissolve_draw_task(P8Task *task)
 {
     float m0[4][4];
     float m1[4][4];
@@ -104,7 +104,7 @@ void dissolve_death_dissolve_draw_task(P8Task *a0)
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
     if (s3 == 1) {
-        effect_task_free(a0);
+        effect_task_free(task);
         s4->dissolveTask = 0;
     }
 }

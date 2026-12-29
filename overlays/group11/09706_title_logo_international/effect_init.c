@@ -47,7 +47,7 @@ extern int effect_debug_log(char *, ...);
 extern char g_msg_op_effect_init[];
 #endif
 
-int title_init(int a0) {
+int title_init(int effect_id) {
 #ifdef FFX_EFFECT_JP
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = g_work_mem;
@@ -57,9 +57,9 @@ int title_init(int a0) {
     g_unused_work_block_1 = (u8 *)g_vram_backup_2 + 0x40000;
     g_unused_work_block_2 = (u8 *)g_unused_work_block_1 + 0x40000;
     g_effect_oef2 = g_effect_oef2_data;
-    g_effect_id = a0;
+    g_effect_id = effect_id;
 #else
-    init_resources(a0, &g_particle_heap_buf, &g_effect_id);
+    init_resources(effect_id, &g_particle_heap_buf, &g_effect_id);
 #endif
     op_oef2_set2(g_effect_oef2_data);
     g_particle_cfg = P8ParticleConfig(g_effect_oef2, 0);

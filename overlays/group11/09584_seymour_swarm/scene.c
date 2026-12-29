@@ -32,7 +32,7 @@ extern char g_msg_pc_seymour[];
 extern char g_msg_monster2[];
 extern char g_msg_effect_terminate_time[];
 
-void seymour_pyrefly_before_ot_cb(void *arg0, void *arg1);
+void seymour_pyrefly_before_ot_cb(void *first, void *second);
 int effect_debug_log(char *, ...);
 void effect_debug_error(char *, ...);
 void timed_effect_ring_init(void *, void *, int);

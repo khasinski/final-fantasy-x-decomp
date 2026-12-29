@@ -38,19 +38,19 @@ extern u8 g_work_mem[];
 
 void death_aura_nodes_init(void);
 void death_target_apply_tex_and_mdc(void);
-float effect_target_get_yaw(int a0);
-void effect_target_get_pos(int a0, float *a1, int a2);
-void effect_target_set_draw_en_effect(int a0, int a1);
+float effect_target_get_yaw(int idx);
+void effect_target_get_pos(int idx, float *out, int kind);
+void effect_target_set_draw_en_effect(int idx, int on);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void effect_set_map_color_mod(int a0);
+void effect_set_map_color_mod(int on);
 P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_enqueue(P8Task *a0);
-void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, void *a5);
-void *simple_particle_pool_init(void *a0, int a1);
-void effect_color_flash_start(void *a0, int a1);
+void effect_task_enqueue(P8Task *task);
+void particle_mgr_init(void *mgr, void *data, void *buf, int size);
+void *particle_mgr_start(void *mgr, void *obj, int idx, float scale, int delay, int trigger, void *on_frame);
+void *simple_particle_pool_init(void *particles, int count);
+void effect_color_flash_start(void *track, int frames);
 void effect_screen_fade_gray_start(P8Fade *fade, float start, float end, int duration, int delay);
-void effect_sound_follower_start(P8SoundFollower *a0, void *a1, void *a2, int a3);
+void effect_sound_follower_start(P8SoundFollower *obj, void *res, void *cmds, int mode);
 
 int dissolve_death_alt_scene_init(void)
 {

@@ -1,5 +1,5 @@
 #include "common.h"
 
-void EgoTaskTag_free(void *a0)
+void EgoTaskTag_free(void *tag)
 {
 }

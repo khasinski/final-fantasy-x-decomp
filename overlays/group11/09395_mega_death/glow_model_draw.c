@@ -6,7 +6,7 @@ extern u8 g_reaper_org_mtx[];
 extern void *g_model_draw_work_buf;
 extern MdcHdr *g_reaper_mdc;
 
-int op1_mdc_ref_nolight(MdcHdr *mdc, OpMdDrawReq *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(MdcHdr *mdc, OpMdDrawReq *req, void *rootMatrix, void *cameraMatrix, void *screenMatrix, void *envTex, float scale, void *envRootMatrix);
 
 void mega_death_draw_glow_model(float opacity)
 {

@@ -35,9 +35,9 @@ typedef struct MeshVertex {
 extern u8 MESH_MODEL_TABLE[];
 extern MESH_SCENE *MESH_WORK;
 
-void sceVu0DivVectorXYZ(float *a0, float *a1, float a2);
-void sceVu0AddVector(float *a0, float *a1, float *a2);
-MeshModelEntry *MESH_MODEL_ENTRY(void *a0, int a1);
+void sceVu0DivVectorXYZ(float *dst, float *src, float divisor);
+void sceVu0AddVector(float *dst, float *lhs, float *rhs);
+MeshModelEntry *MESH_MODEL_ENTRY(void *mgr, int idx);
 
 void MESH_CENTROID_INIT(void)
 {

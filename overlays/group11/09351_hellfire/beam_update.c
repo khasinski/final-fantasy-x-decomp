@@ -26,7 +26,7 @@ ParticleModel *hellfire_hand_flames_start(void)
     return started;
 }
 
-void hellfire_bezier_beams_task(P8Task *a0)
+void hellfire_bezier_beams_task(P8Task *task)
 {
     float v00[4];
     BeamPath *beam = g_scene_work->beams;
@@ -80,6 +80,6 @@ void hellfire_bezier_beams_task(P8Task *a0)
     }
 
     if (done == 1) {
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

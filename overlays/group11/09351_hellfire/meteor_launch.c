@@ -65,20 +65,20 @@ void hellfire_slab_ring_explode(void)
     it1->heading = g->heading;
 }
 
-void hellfire_foot_sparks_task(P8Task *a0)
+void hellfire_foot_sparks_task(P8Task *task)
 {
     float pts[4][4];
     float (*pt)[4];
     float floor_y;
     s32 i;
 
-    if (a0->arg.half[0] > 0) {
-        a0->arg.half[0]--;
+    if (task->arg.half[0] > 0) {
+        task->arg.half[0]--;
         return;
     }
-    a0->arg.half[1]--;
-    if (a0->arg.half[1] <= 0) {
-        effect_task_free(a0);
+    task->arg.half[1]--;
+    if (task->arg.half[1] <= 0) {
+        effect_task_free(task);
         return;
     }
 

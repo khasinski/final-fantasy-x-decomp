@@ -21,16 +21,16 @@ extern s32 g_RcefMainCaster;
 #define FADE_OUT_FRAMES 130
 
 void rcefMainColorUpdate(void);
-void rcefColorSetManual(int a0);
+void rcefColorSetManual(int enabled);
 void *rcefChrAlloc(void);
 void rcefChrDelete(void *obj);
-void rcefChrNew(void *obj, int a1, int a2, int a3);
+void rcefChrNew(void *obj, int id, int mode, int skipHidden);
 void rcefChrDraw(void *obj);
-void Ch_EffectSetEffectLevel(struct Chr *h, int a1);
+void Ch_EffectSetEffectLevel(struct Chr *h, int level);
 struct Chr;
 void op_et_bindeff_off_signal(struct Chr *chr);
-int MsSetChrVisible(int chr, int a1);
-void MsEffectEndMotion(int chr, int a1);
+int MsSetChrVisible(int chr, int visible);
+void MsEffectEndMotion(int chr, int motion);
 
 void rcef_seq_ready0_wait_motion(W3Task *task);
 void boss_death_seq_start_dissolve(W3Task *task);

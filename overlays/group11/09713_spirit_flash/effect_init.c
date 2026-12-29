@@ -30,7 +30,7 @@ extern u8 g_work_mem[];
 extern int effect_debug_log(char *, ...);
 extern void timed_effect_ring_init(void *, void *, int);
 
-int yu_yevon_effect_init(int a0)
+int yu_yevon_effect_init(int effect_id)
 {
     effect_debug_log(g_msg_op_effect_init);
     g_particle_heap_buf = g_work_mem;
@@ -43,7 +43,7 @@ int yu_yevon_effect_init(int a0)
     effect_debug_log(g_msg_packet_oanm, g_anim_particle_packet_buf);
     effect_debug_log(g_msg_workmem_per, g_particle_work_mem);
     effect_debug_log(g_msg_pers_end, g_tail_particles + 0x17700);
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     g_effect_oef2 = g_effect_oef2_data;
     op_oef2_set2(g_effect_oef2_data);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

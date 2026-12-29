@@ -25,7 +25,7 @@ extern u8 g_effect_oef2_data[];
 
 extern void effect_build_target_mdc_vram_3c00(void);
 
-void metamorphosis2_script_task(P8Task *a0);
+void metamorphosis2_script_task(P8Task *task);
 void metamorphosis2_particles_task(P8Task *);
 void metamorphosis2_work_init(void);
 void metamorphosis2_cleanup(void);
@@ -63,7 +63,7 @@ int metamorphosis2_scene_init(void)
     return 0;
 }
 
-void metamorphosis2_script_task(P8Task *a0)
+void metamorphosis2_script_task(P8Task *task)
 {
     Metamorphosis2Work *s1 = g_scene_work;
     int s0;
@@ -76,7 +76,7 @@ void metamorphosis2_script_task(P8Task *a0)
     if (s0 == 1 && v1 == 1) {
         s1->done = 1;
         metamorphosis2_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 

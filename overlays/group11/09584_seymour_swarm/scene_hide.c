@@ -40,7 +40,7 @@ int seymour_pyrefly_bghide_close(void)
     return 1;
 }
 
-void seymour_pyrefly_before_ot_cb(void *arg0, void *arg1)
+void seymour_pyrefly_before_ot_cb(void *first, void *second)
 {
     g_pppPacketPtr = g_ppp_packet_buf;
     timed_effect_ring_update(g_dark_tt_scene);

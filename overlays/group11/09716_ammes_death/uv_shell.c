@@ -13,7 +13,7 @@ extern void effect_target_get_root_mtx(s32, float *);
 extern void mesh_draw_animated_uv(s32, void *, float *, float *, u64, s32, float, float);
 extern void effect_gs_restore_test_zbuf(void);
 
-void boss_hsv_death_uv_shell_task(void *a0)
+void boss_hsv_death_uv_shell_task(void *task)
 {
     float m0[16];
     float m1[16];
@@ -46,6 +46,6 @@ void boss_hsv_death_uv_shell_task(void *a0)
     effect_gs_restore_test_zbuf();
 
     if (w->shellOutFrames <= 0) {
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

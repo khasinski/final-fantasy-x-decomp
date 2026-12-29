@@ -9,8 +9,8 @@ extern ParticleShake g_screen_shake;
 extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern void effect_target_get_bone_mtx_unscaled(s32, s32, void *);
 
-void desperado_get_muzzle_pos(void *a0);
-void desperado_get_muzzle_mtx(void *a0);
+void desperado_get_muzzle_pos(void *pos);
+void desperado_get_muzzle_mtx(void *mtx);
 
 void desperado_muzzle_attach_cb(P8PObj *muzzle)
 {
@@ -35,18 +35,18 @@ void *desperado_get_actor_handle(void)
     return MsGetChrHandle(20);
 }
 
-void desperado_get_muzzle_pos(void *a0)
+void desperado_get_muzzle_pos(void *pos)
 {
-    Vec4 v;
+    Vec4 offset;
 
-    v.x = 500.0f;
-    v.y = 0.0f;
-    v.z = 0.0f;
-    v.w = 1.0f;
-    effect_target_get_bone_pos(-1, 6, &v, a0);
+    offset.x = 500.0f;
+    offset.y = 0.0f;
+    offset.z = 0.0f;
+    offset.w = 1.0f;
+    effect_target_get_bone_pos(-1, 6, &offset, pos);
 }
 
-void desperado_get_muzzle_mtx(void *a0)
+void desperado_get_muzzle_mtx(void *mtx)
 {
     float m0[16];
     float m1[16];
@@ -54,5 +54,5 @@ void desperado_get_muzzle_mtx(void *a0)
     effect_target_get_bone_mtx_unscaled(-1, 6, m1);
     sceVu0UnitMatrix(m0);
     sceVu0RotMatrixY(m0, m0, -1.5707964f);
-    sceVu0MulMatrix(a0, m1, m0);
+    sceVu0MulMatrix(mtx, m1, m0);
 }

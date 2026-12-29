@@ -6,13 +6,13 @@ extern void particle_model_track_caster_bone(ParticleModel *);
 extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;
 
-float op_random(float a0);
+float op_random(float range);
 
 void effect_task_free(P8Task *task);
-ParticleModel *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, int a5);
-int particle_mgr_free(void *a0, void *a1);
-ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
-float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
+ParticleModel *particle_mgr_start(void *mgr, void *obj, int idx, float scale, int delay, int trigger, int on_frame);
+int particle_mgr_free(void *mgr, void *particle);
+ShapeAnimation **particle_mgr_get_shape_anim(void *mgr, int index);
+float bezier_eval_cubic(float p0, float p1, float p2, float p3, float t);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
 AnimatedParticleSlot *animated_particle_pool_alloc(void);
 

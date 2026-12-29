@@ -29,7 +29,7 @@ extern void Ch_ClutCreate(struct Chr *);
 struct T6_PackBuf;
 extern void op_chara_hsv_make(struct Chr *chr, struct T6_PackBuf *buf);
 
-void dissolve_death_script_task(P8Task *a0);
+void dissolve_death_script_task(P8Task *task);
 void dissolve_death_particles_task(P8Task *);
 void dissolve_death_work_init(void);
 void dissolve_death_cleanup(void);
@@ -74,7 +74,7 @@ int dissolve_death_scene_init(void)
     return 0;
 }
 
-void dissolve_death_script_task(P8Task *a0)
+void dissolve_death_script_task(P8Task *task)
 {
     DissolveDeathWork *s1 = g_scene_work;
     int s0 = effect_script_run(&g_scene_script);
@@ -83,7 +83,7 @@ void dissolve_death_script_task(P8Task *a0)
     if (s0 == 1) {
         s1->done = 1;
         dissolve_death_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 

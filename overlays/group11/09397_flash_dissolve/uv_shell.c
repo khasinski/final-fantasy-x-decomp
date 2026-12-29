@@ -8,7 +8,7 @@ extern DissolveDeathWork *g_scene_work;
 extern u8 *g_caster_mdc;
 extern Oef2Hdr g_effect_oef2_data;
 
-void dissolve_death_uv_shell_task(P8Task *a0)
+void dissolve_death_uv_shell_task(P8Task *task)
 {
     float m0[16];
     float m1[16];
@@ -42,6 +42,6 @@ void dissolve_death_uv_shell_task(P8Task *a0)
     effect_gs_restore_test_zbuf();
 
     if (w->uvFadeOut <= 0) {
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

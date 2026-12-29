@@ -18,7 +18,7 @@ typedef struct {
 extern int g_warp_grid_hook_id;
 
 extern void sceVu0CopyVectorXYZ(void *, void *);
-extern void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1);
+extern void yojimbo_summon_warp_grid_cb(void *first, void *second);
 extern void effect_color_flash_start(void *, int);
 
 void yojimbo_summon_warp_grid_start(void) {

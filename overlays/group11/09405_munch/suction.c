@@ -42,7 +42,7 @@ extern void MsSetChrPos_thunk(int chr_id, float *pos);
 extern void rcefScaleMatrix100(float *m);
 extern void rcMat4fSetScale001(float *m);
 extern void rcefVecToField(float *v);
-extern int rcefGetChrElemNo(int chr_id, int a1);
+extern int rcefGetChrElemNo(int chr_id, int optPos);
 extern float rcefGetChrDir(int chr_id);
 extern float rcefAngleWrap(float a);
 extern void MsSetChrVisible_thunk(int chr_id, int visible);

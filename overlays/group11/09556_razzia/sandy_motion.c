@@ -2,7 +2,7 @@
 #include "shared/battle/resident_api.h"
 #include "scene_resources.h"
 
-extern void MsEffectEndMotion(s32 a0, s32 a1);
+extern void MsEffectEndMotion(s32 chr, s32 motion);
 
 void razzia_sandy_anim_task(EgoTaskCall *call)
 {

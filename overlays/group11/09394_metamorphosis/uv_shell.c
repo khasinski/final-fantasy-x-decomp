@@ -6,7 +6,7 @@ typedef unsigned long u64;
 
 extern Oef2Hdr g_effect_oef2_data;
 
-void metamorphosis2_uv_shell_task(P8Task *a0)
+void metamorphosis2_uv_shell_task(P8Task *task)
 {
     float m0[16];
     float m1[16];
@@ -17,7 +17,7 @@ void metamorphosis2_uv_shell_task(P8Task *a0)
     float f;
 
     if (w->fadeOutFrames <= 0) {
-        effect_task_free(a0);
+        effect_task_free(task);
         return;
     }
 

@@ -7,8 +7,8 @@ extern u8 g_particle_heap_mgr[];
 extern Slot80 g_soul_parts[];
 
 
-s32 mega_death_soul_spline_close(Slot80 *a0) {
-    s32 idx = a0 - g_soul_parts;
+s32 mega_death_soul_spline_close(Slot80 *part) {
+    s32 idx = part - g_soul_parts;
 
     if (idx > g_target_count - 1) {
         return 1;
@@ -17,6 +17,6 @@ s32 mega_death_soul_spline_close(Slot80 *a0) {
         return 1;
     }
     g_PppCurrentHeapMgr = g_particle_heap_mgr;
-    _pppAllFreePObject(a0);
+    _pppAllFreePObject(part);
     return 1;
 }

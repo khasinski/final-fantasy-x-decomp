@@ -6,7 +6,7 @@
 #include "shared/script/rcef/rcef_overlay.h"
 #include "shared/script/rcef/rcef_pose.h"
 
-extern void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
+extern void rcefSetMove(int chr_id, int mode, int target, int frames, int accelRatio, int brakeRatio, float initialSpeed, float targetOffset, float offset14C, float heightScale, float verticalAccel);
 extern void rcefResetMotion(int chr_id);
 extern int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5);
 extern int g_particle_prop_ops_tbl[];

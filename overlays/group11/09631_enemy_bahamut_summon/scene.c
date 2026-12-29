@@ -52,7 +52,7 @@ void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 void effect_target_set_visible_appear(int idx, int visible);
 void effect_target_set_visible(int idx, int visible);
 void bahamut_summon_back_color_lerp_start(void *color, int frames);
-void effect_camera_init(int a0);
+void effect_camera_init(int count);
 EffectCamera *effect_camera_get_slot(int id);
 void sceVu0UnitMatrix(void *dst);
 void sceVu0RotMatrixY(void *dst, void *src, float angle);

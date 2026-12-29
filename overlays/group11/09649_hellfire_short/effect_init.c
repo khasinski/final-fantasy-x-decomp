@@ -14,7 +14,7 @@ extern void hellfire_face_map_center(void);
 extern void effect_tex_clut_cue_range(void *, u16, u16);
 extern void effect_sound_cue_range(void *, s32, s32);
 
-s32 hellfire_effect_init(s32 a0)
+s32 hellfire_effect_init(s32 effect_id)
 {
 #include "group11/09351_hellfire/hellfire_effect_init.inc.c"
 }

@@ -5,11 +5,11 @@ extern ParticleObjectConfig g_targets;
 extern u8 g_particle_mgr[];
 extern ParticleScene9607 *g_scene_work;
 
-void effect_target_set_damage_motion(int a0, int a1);
+void effect_target_set_damage_motion(int idx, int motion);
 extern ParticleModel *particle_mgr_start(void *, ParticleModel *, int, float, int, int, ParticleModelUpdate);
-void effect_color_flash_start(ColorTrack *a0, int a1);
-void effect_screen_blur_start(BlurTrack *a0, int a1);
-void effect_screen_shake_start(ParticleShake *a0, int a1);
+void effect_color_flash_start(ColorTrack *track, int frames);
+void effect_screen_blur_start(BlurTrack *track, int frames);
+void effect_screen_shake_start(ParticleShake *track, int frames);
 
 static inline void copy_vec(void *dst, void *src)
 {

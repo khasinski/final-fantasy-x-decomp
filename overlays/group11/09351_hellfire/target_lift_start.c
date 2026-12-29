@@ -112,23 +112,23 @@ void hellfire_ifrit_charge_pose(void)
     Sg_Blur(0x28);
 }
 
-void hellfire_get_mouth_fireball_pos(float *a0)
+void hellfire_get_mouth_fireball_pos(float *pos)
 {
-    float v00[4];
-    ParticleScene9351 *g = g_scene_work;
+    float offset[4];
+    ParticleScene9351 *scene = g_scene_work;
 
-    effect_target_get_bone_pos(-1, 0x5C, 0, a0);
-    v00[0] = 0.0f;
-    v00[1] = -2.0f;
-    v00[2] = -2.0f;
-    vec3_add_rotated_offset(g->facing, a0, v00);
+    effect_target_get_bone_pos(-1, 0x5C, 0, pos);
+    offset[0] = 0.0f;
+    offset[1] = -2.0f;
+    offset[2] = -2.0f;
+    vec3_add_rotated_offset(scene->facing, pos, offset);
 }
 
-void hellfire_mouth_charge_update(ParticleModel *a0)
+void hellfire_mouth_charge_update(ParticleModel *fireball)
 {
-    if (a0->frame < 0x3B) {
-        hellfire_get_mouth_fireball_pos(a0->position);
+    if (fireball->frame < 0x3B) {
+        hellfire_get_mouth_fireball_pos(fireball->position);
     } else {
-        a0->update = 0;
+        fireball->update = 0;
     }
 }

@@ -19,7 +19,7 @@ static __inline__ void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3_SRC_FIRST(dst, src);
 }
 
-void hellbiter_script_task(P8Task *a0)
+void hellbiter_script_task(P8Task *task)
 {
     int r1;
     int r2;
@@ -37,6 +37,6 @@ void hellbiter_script_task(P8Task *a0)
     if (r1 == 1 && r2 == 1) {
         w->finished = 1;
         hellbiter_dispose_head_chrs();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

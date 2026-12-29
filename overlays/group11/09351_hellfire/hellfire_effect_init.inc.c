@@ -1,4 +1,4 @@
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     effect_targets_init_battle();
     effect_save_screen_color();
     effect_task_pool_init();

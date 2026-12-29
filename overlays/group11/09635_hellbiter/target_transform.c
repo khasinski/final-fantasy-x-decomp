@@ -10,7 +10,7 @@ void Ch_GetPos(void *chr, float *x, float *y, float *z);
 
 void *effect_target_get_handle(int idx);
 void effect_target_set_rot(int index, float yaw);
-float effect_target_get_height(int a0);
+float effect_target_get_height(int idx);
 
 void hellbiter_set_target_yaw(int index, float yaw)
 {

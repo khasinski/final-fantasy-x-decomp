@@ -23,8 +23,8 @@ extern Oef2Hdr g_effect_oef2_data;
 extern u8 g_work_mem[];
 
 
-void hellbiter_script_task(P8Task *a0);
-void hellbiter_particles_task(P8Task *a0);
+void hellbiter_script_task(P8Task *task);
+void hellbiter_particles_task(P8Task *task);
 void hellbiter_work_init(void);
 
 void hellbiter_load_head_chr_start(void)

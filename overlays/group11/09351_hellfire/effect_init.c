@@ -1,7 +1,7 @@
 #include "common.h"
 #include "shared/battle/resident_api.h"
 
-/* Wait until group11/09351_hellfire/hellfire_effect_init.inc.c passes a0 to effect_targets_init_battle
+/* Wait until group11/09351_hellfire/hellfire_effect_init.inc.c passes effect_id to effect_targets_init_battle
  * before including externs.h / shared/battle/effect_api.h here. */
 extern unsigned char g_effect_oef2_data[];
 extern unsigned char g_se_oef2_data[];
@@ -16,7 +16,7 @@ extern void hellfire_face_map_center(void);
 extern void effect_tex_clut_cue_range(void *, u16, u16);
 extern void effect_sound_cue_range(void *, s32, s32);
 
-s32 hellfire_effect_init(s32 a0)
+s32 hellfire_effect_init(s32 effect_id)
 {
 #include "hellfire_effect_init.inc.c"
 }

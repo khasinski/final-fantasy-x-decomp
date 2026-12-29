@@ -7,18 +7,18 @@
 extern HellbiterWork *g_scene_work;
 
 
-void hellbiter_snap_par_to_head_cb(P8PObj *a0)
+void hellbiter_snap_par_to_head_cb(P8PObj *particle)
 {
     HellbiterWork *w = g_scene_work;
     float *cy = &w->casterPos.v.y;
-    float *ty = &a0->trans.v.y;
+    float *ty = &particle->trans.v.y;
 
-    effect_target_get_bone_pos(a0->param.chr, 0x10, 0, a0->trans.f);
-    a0->on_tick = 0;
+    effect_target_get_bone_pos(particle->param.chr, 0x10, 0, particle->trans.f);
+    particle->on_tick = 0;
     *ty = *cy - 0.5f;
 }
 
-void hellbiter_trigger_hit_motion_cb(P8PObj *a0)
+void hellbiter_trigger_hit_motion_cb(P8PObj *particle)
 {
-    effect_target_set_damage_motion(a0->param.chr, 0xE);
+    effect_target_set_damage_motion(particle->param.chr, 0xE);
 }

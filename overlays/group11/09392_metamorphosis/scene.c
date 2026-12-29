@@ -72,14 +72,14 @@ extern void triangle_particles_gs_restore(void);
 extern void triangle_particles_init_from_mesh(void *, void *);
 extern void pppFpIDdispOff(int);
 
-void metamorphosis1_script_task(P8Task *a0);
+void metamorphosis1_script_task(P8Task *task);
 void metamorphosis1_particles_task(P8Task *);
 void metamorphosis1_work_init(void);
 void metamorphosis1_cleanup(void);
 void metamorphosis1_build_mdc(void);
-void metamorphosis1_uv_shell_task(P8Task *a0);
-void metamorphosis1_shatter_draw_task(P8Task *a0);
-void metamorphosis1_snap_bone_pos_cb(P8PObj *a0);
+void metamorphosis1_uv_shell_task(P8Task *task);
+void metamorphosis1_shatter_draw_task(P8Task *task);
+void metamorphosis1_snap_bone_pos_cb(P8PObj *particle);
 
 int metamorphosis1_scene_init(void)
 {
@@ -112,7 +112,7 @@ int metamorphosis1_scene_init(void)
     return 0;
 }
 
-void metamorphosis1_script_task(P8Task *a0)
+void metamorphosis1_script_task(P8Task *task)
 {
     Metamorphosis1Work *s1 = g_scene_work;
     int s0 = effect_script_run(&g_scene_script);
@@ -121,7 +121,7 @@ void metamorphosis1_script_task(P8Task *a0)
     if (s0 == 1 && v1 == 1) {
         s1->done = 1;
         metamorphosis1_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
@@ -207,7 +207,7 @@ void metamorphosis1_quake_start(void)
     s0->curve[0][0] = 0.0f;
 }
 
-void metamorphosis1_uv_shell_task(P8Task *a0)
+void metamorphosis1_uv_shell_task(P8Task *task)
 {
     float mat1[4][4];
     float mat2[4][4];
@@ -217,7 +217,7 @@ void metamorphosis1_uv_shell_task(P8Task *a0)
     unsigned long s1;
 
     if (s3->uvFadeFrames <= 0) {
-        effect_task_free(a0);
+        effect_task_free(task);
         return;
     }
 
@@ -241,7 +241,7 @@ void metamorphosis1_uv_shell_task(P8Task *a0)
     effect_gs_restore_test_zbuf();
 }
 
-void metamorphosis1_shatter_draw_task(P8Task *a0)
+void metamorphosis1_shatter_draw_task(P8Task *task)
 {
     float mat[4][4];
     Metamorphosis1Work *s0 = g_scene_work;
@@ -259,7 +259,7 @@ void metamorphosis1_shatter_draw_task(P8Task *a0)
     r = triangle_particles_update_draw(p, s0->triParticles, mat, 0x80);
     triangle_particles_gs_restore();
     if (r == 0) {
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
@@ -296,10 +296,10 @@ void metamorphosis1_flash_shatter_start(void)
     effect_task_enqueue(effect_task_alloc(metamorphosis1_shatter_draw_task));
 }
 
-void metamorphosis1_snap_bone_pos_cb(P8PObj *a0)
+void metamorphosis1_snap_bone_pos_cb(P8PObj *particle)
 {
-    effect_target_get_bone_pos(-1, a0->param.chr, 0, &a0->trans.q);
-    a0->on_tick = 0;
+    effect_target_get_bone_pos(-1, particle->param.chr, 0, &particle->trans.q);
+    particle->on_tick = 0;
 }
 
 void metamorphosis1_bone_sparks_start(void)

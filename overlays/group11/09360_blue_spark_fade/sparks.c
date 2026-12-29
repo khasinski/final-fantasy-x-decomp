@@ -11,14 +11,14 @@ extern struct Oef2Hdr g_effect_oef2_data;
 
 void spark_death_hide_target_cb(P8PObj *obj);
 
-void spark_death_ambient_sparks_task(P8Task *a0)
+void spark_death_ambient_sparks_task(P8Task *task)
 {
     float pos[4];
 
-    if (--a0->arg.value <= 0) {
-        effect_task_free(a0);
+    if (--task->arg.value <= 0) {
+        effect_task_free(task);
     }
-    if ((a0->arg.value & 1) == 0) {
+    if ((task->arg.value & 1) == 0) {
         AnimatedParticleSlot *s1 = animated_particle_pool_alloc();
         if (s1 != 0) {
             ShapePlayer *s0 = &s1->animation;
@@ -48,11 +48,11 @@ void spark_death_brighten_target(void)
     effect_target_set_shade_color(-1, 2.0f, 2.0f, 2.0f, 0x10);
 }
 
-void spark_death_fade_out_cb(P8PObj *a0)
+void spark_death_fade_out_cb(P8PObj *particle)
 {
     effect_target_set_transparent(-1, 0.0f, 0x1E);
-    a0->trigger = 0x5A;
-    a0->on_frame = spark_death_hide_target_cb;
+    particle->trigger = 0x5A;
+    particle->on_frame = spark_death_hide_target_cb;
 }
 
 void spark_death_hide_target_cb(P8PObj *obj)

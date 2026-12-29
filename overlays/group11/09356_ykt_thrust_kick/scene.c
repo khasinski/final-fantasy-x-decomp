@@ -29,16 +29,16 @@ extern s32 g_RcefMainCaster;
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
 void rcefPlaySe(int se_id);
-void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
+void rcefSetMove(int chr_id, int mode, int target, int frames, int accelRatio, int brakeRatio, float initialSpeed, float targetOffset, float offset14C, float heightScale, float verticalAccel);
 void rcefSetMotion(int chr_id, int motion_id);
 float rcefGetChrDir(int chr_id);
-float rcefLerp(int a0, float f12, float f13, float f14);
-void rcefBlurStart(int a0, int a1, int a2);
+float rcefLerp(int mode, float start, float end, float t);
+void rcefBlurStart(int mode, int intensity, int duration);
 void rcefSetChrBaseMatrix(s32 id, float *src, float *dst);
 void rcefResetChrBaseMatrix(int chr_id);
-void rcefCalcChrElemRotMatrix(int chr_id, int a1, void *out, float *in);
-void rcefColorFade(unsigned char a0, unsigned char a1, unsigned char a2, unsigned char a3, unsigned char t0, unsigned char t1, unsigned char t2, unsigned char t3, int s0);
-void MsDamageSetMotion(int chr_id, int a1, int a2);
+void rcefCalcChrElemRotMatrix(int chr_id, int elem, void *dst, float *rotation);
+void rcefColorFade(unsigned char startR, unsigned char startG, unsigned char startB, unsigned char startA, unsigned char endR, unsigned char endG, unsigned char endB, unsigned char endA, int frames);
+void MsDamageSetMotion(int chr_id, int kind, int arg);
 
 void thrust_kick_seq_approach_kick_motion(W3Task *t);
 void thrust_kick_seq_impact_burst_delay24(W3Task *t);

@@ -9,9 +9,9 @@ extern void effect_cue_tex_clut_all(void *);
 extern void effect_camera_init_prio8(int);
 extern int effect_camera_set_active(int);
 
-int event_scene_ovl_init(int a0) {
+int event_scene_ovl_init(int effect_id) {
     EventParticleGroup *groups = g_particle_groups;
-    g_effect_id = a0;
+    g_effect_id = effect_id;
     event_particle_group_reset(&groups[0]);
     event_particle_group_reset(&groups[1]);
     event_particle_group_bind_chr(&groups[0], 0x20EE);

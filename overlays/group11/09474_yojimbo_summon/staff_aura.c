@@ -75,7 +75,7 @@ void yojimbo_summon_staff_aura_start(void) {
     obj->rot.f[1] = s->yaw;
 }
 
-void yojimbo_summon_warp_grid_cb(void *arg0, void *arg1) {
+void yojimbo_summon_warp_grid_cb(void *first, void *second) {
     YojimboWork *s = g_scene;
     float phase = 0.0f;
     int intensity = 128;

@@ -13,7 +13,7 @@ extern s32 g_RcefMainCaster;
 
 #define SLIME_FLIGHT_FRAMES 8
 
-void rcefSetChrDirTarget2(int a0, int a1, int a2, int a3);
+void rcefSetChrDirTarget2(int chr, int target, int rampFrames, int holdFrames);
 void rcefGetChrPosOpt(int chr_id, int idx, float *out);
 float rcVec3fLength(Vec4 *v);
 

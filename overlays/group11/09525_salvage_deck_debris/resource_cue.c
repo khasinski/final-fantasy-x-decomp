@@ -31,7 +31,7 @@ void debug_mem_snapshot_save(u32 *src, u32 *end, u32 *dst)
     }
 }
 
-void debug_mem_snapshot_diff(int a0)
+void debug_mem_snapshot_diff(int printHeader)
 {
     u32 *p = g_mem_snapshot_top;
     u32 *end = g_mem_snapshot_end;
@@ -39,7 +39,7 @@ void debug_mem_snapshot_diff(int a0)
 
     while (p < end) {
         if (*q != *p) {
-            if (a0 != 0) {
+            if (printHeader != 0) {
                 printf(g_msg_str);
             }
             printf(g_msg_find_error_mem, p, *q, *p);

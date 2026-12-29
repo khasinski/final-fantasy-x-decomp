@@ -7,7 +7,7 @@
 #include "shared/battle/resident_api.h"
 extern int g_motion_ready, g_flag0_started, g_title_draw_frame, g_draw_hook_id, g_effect_id, g_effect_frame, g_pad_held;
 extern void *g_ppp_packet_buf, *g_PppCurrentHeapMgr, *g_pppPacketPtr;
-extern void title_vram_swap_draw_cb(void *arg0, void *arg1);
+extern void title_vram_swap_draw_cb(void *first, void *second);
 extern u8 g_particle_heap_mgr[], g_pppScreenMatrix[], g_pppCameraMatrix[], g_tt_scene[];
 extern int TkGetControlerHist(int, int, int);
 extern int timed_effect_ring_end_quiet(void *);

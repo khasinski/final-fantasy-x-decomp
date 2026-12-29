@@ -18,12 +18,12 @@ extern u8 g_particle_mgr[];
 extern EffectScript g_scene_script;
 extern P8Motion g_caster_motion_seq;
 
-u8 *particle_mgr_get_resource(void *a0, int a1);
-void op_md_tex0_reset(void *a0, u64 a1);
+u8 *particle_mgr_get_resource(void *mgr, int idx);
+void op_md_tex0_reset(void *model, u64 tex0);
 
 void mind_blast_cleanup_stub(void);
 
-void mind_blast_script_task(P8Task *a0)
+void mind_blast_script_task(P8Task *task)
 {
     MindBlastWork *w = g_scene_work;
     int r0 = effect_script_run(&g_scene_script);
@@ -32,7 +32,7 @@ void mind_blast_script_task(P8Task *a0)
     if (r0 == 1 && r1 == 1) {
         w->finished = 1;
         mind_blast_cleanup_stub();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
@@ -94,19 +94,19 @@ float effect_camera_get_depth_scale(void)
     return 1024.0f / MsCameraGetScrDpt();
 }
 
-void mind_blast_calc_camera_front_pose(void *a0, float *a1)
+void mind_blast_calc_camera_front_pose(void *mtx, float *pos)
 {
     float m0[16];
     float m1[16];
 
     effect_copy_screen_camera_mtx(m0, m1);
-    sceVu0InversMatrix(a0, m1);
-    a1[0] = 0.0f;
-    a1[1] = 0.0f;
-    a1[2] = 5.0f;
-    a1[3] = 1.0f;
-    sceVu0ApplyMatrix(a1, a0, a1);
-    a1[3] = 1.0f;
+    sceVu0InversMatrix(mtx, m1);
+    pos[0] = 0.0f;
+    pos[1] = 0.0f;
+    pos[2] = 5.0f;
+    pos[3] = 1.0f;
+    sceVu0ApplyMatrix(pos, mtx, pos);
+    pos[3] = 1.0f;
 }
 
 void mind_blast_follow_camera_cb(P8PObj *obj)

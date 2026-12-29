@@ -32,7 +32,7 @@ extern void spark_death_brighten_target(void);
 extern void spark_death_fade_out_cb(P8PObj *);
 
 void spark_death_script_task(P8Task *);
-void spark_death_particles_task(P8Task *a0);
+void spark_death_particles_task(P8Task *task);
 
 int spark_death_scene_init(void)
 {
@@ -120,12 +120,12 @@ void spark_death_script_task(P8Task *task)
     s0->motionDone = effect_motion_seq_update(&g_caster_motion_seq);
 }
 
-void spark_death_particles_task(P8Task *a0)
+void spark_death_particles_task(P8Task *task)
 {
     SparkDeathWork *s0 = g_scene_work;
 
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->motionDone == 1 && s0->scriptDone == 1) {
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

@@ -23,7 +23,7 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
 
-void flan_self_destruct_main_task(P8Task *a0);
+void flan_self_destruct_main_task(P8Task *task);
 
 int flan_self_destruct_scene_init(void)
 {
@@ -89,7 +89,7 @@ int flan_self_destruct_scene_init(void)
     return 0;
 }
 
-void flan_self_destruct_main_task(P8Task *a0)
+void flan_self_destruct_main_task(P8Task *task)
 {
     if (g_detonation_timer > 0) {
         if (--g_detonation_timer == 0) {
@@ -97,7 +97,7 @@ void flan_self_destruct_main_task(P8Task *a0)
         }
     }
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && (g_caster_path.flags & P8_PATH_COMPLETE)) {
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

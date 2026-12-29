@@ -5,7 +5,7 @@
 #include "shared/ego/fire_heap_resources.h"
 #include "shared/ego/api.h"
 
-extern void boss_fire_burst_start(BossFireBurstCtx *a0, int a1);
+extern void boss_fire_burst_start(BossFireBurstCtx *ctx, int idx);
 
 extern int g_effect_id;
 extern BossFireBurstCtx g_target_burst_tasks[];

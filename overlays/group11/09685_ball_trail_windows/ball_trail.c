@@ -113,7 +113,7 @@ int jecht_shot_trail_close(void)
     return 1;
 }
 
-void jecht_shot_window_before_wot_cb(void *arg0, void *arg1)
+void jecht_shot_window_before_wot_cb(void *first, void *second)
 {
     if (AtelGetEffectFlag(9) == 0) {
         return;

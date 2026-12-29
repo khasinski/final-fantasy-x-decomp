@@ -3,7 +3,7 @@
 #include "shared/battle/resident_api.h"
 extern ParticleScene9607 *g_scene_work;
 
-void *effect_camera_get_slot(int a0);
+void *effect_camera_get_slot(int id);
 
 void dark_hellfire_ground_cam_local(float *out)
 {
