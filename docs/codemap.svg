@@ -4212,7 +4212,7 @@
 <rect x="997.72" y="548" width="39.67" height="13" fill="#22c55e"><title>MenuSummon_GrowWindowDraw (+10 more) | menu/tk | 0x22D790 (2,500 B) | C</title></rect>
 <rect x="1037.46" y="548" width="5.14" height="13" fill="#22c55e"><title>MenuSummon_DrawGrowRows (+3 more) | menu/tk | 0x22E158 (324 B) | C</title></rect>
 <rect x="1042.66" y="548" width="25.20" height="13" fill="#22c55e"><title>MenuSummon_GrowStat (+8 more) | menu/tk | 0x22E2A0 (1,588 B) | C</title></rect>
-<rect x="1067.93" y="548" width="42.21" height="13" fill="#22c55e"><title>MenuSummon_RestartWindow2 (+5 more) | menu/tk | 0x22E8D8 (2,660 B) | C</title></rect>
+<rect x="1067.93" y="548" width="42.21" height="13" fill="#22c55e"><title>MenuSummon_RestartStatWindow (+5 more) | menu/tk | 0x22E8D8 (2,660 B) | C</title></rect>
 <rect x="1110.20" y="548" width="10.73" height="13" fill="#22c55e"><title>MenuSummon_CloseAll (+2 more) | menu/tk | 0x22F340 (676 B) | C</title></rect>
 <rect x="1120.99" y="548" width="8.70" height="13" fill="#22c55e"><title>TkMn2DrawCrossSummonBattleCountPlate (+1 more) | menu/tk | 0x22F5E8 (548 B) | C</title></rect>
 <rect x="1129.75" y="548" width="8.95" height="13" fill="#22c55e"><title>MenuSummon_DrawList (+4 more) | menu/tk | 0x22F810 (564 B) | C</title></rect>
@@ -4337,7 +4337,7 @@
 <rect x="868.36" y="563" width="0.83" height="13" fill="#22c55e"><title>MenuIShop_CloseSelWindow | menu/tk | 0x23B7B8 (52 B) | C</title></rect>
 <rect x="869.25" y="563" width="21.52" height="13" fill="#22c55e"><title>MenuIShop_RestartSelWindow (+9 more) | menu/tk | 0x23B7F0 (1,356 B) | C</title></rect>
 <rect x="890.83" y="563" width="2.09" height="13" fill="#22c55e"><title>MenuIShop_RestartSellWindow (+2 more) | menu/tk | 0x23BD40 (132 B) | C</title></rect>
-<rect x="892.99" y="563" width="25.83" height="13" fill="#22c55e"><title>MenuIShop_Window3CanClose (+4 more) | menu/tk | 0x23BDC8 (1,628 B) | C</title></rect>
+<rect x="892.99" y="563" width="25.83" height="13" fill="#22c55e"><title>MenuIShop_GilWindowCanClose (+4 more) | menu/tk | 0x23BDC8 (1,628 B) | C</title></rect>
 <rect x="918.88" y="563" width="0.80" height="13" fill="#22c55e"><title>TkMenuIShopLoadLayout | menu/tk | 0x23C428 (36 B) | C</title></rect>
 <rect x="919.52" y="563" width="0.80" height="13" fill="#22c55e"><title>TkMenuIShopActivate | menu/tk | 0x23C450 (20 B) | C</title></rect>
 <rect x="919.90" y="563" width="1.08" height="13" fill="#22c55e"><title>TkMenuIShopCloseAll | menu/tk | 0x23C468 (68 B) | C</title></rect>
@@ -4442,7 +4442,7 @@
 <rect x="421.23" y="578" width="3.62" height="13" fill="#22c55e"><title>TkMenuSetDispEnv2MagV (+1 more) | menu/tk | 0x2449A8 (228 B) | C</title></rect>
 <rect x="424.91" y="578" width="32.69" height="13" fill="#22c55e"><title>TkMenuMainLoop (+2 more) | menu/tk | 0x244A90 (2,060 B) | C</title></rect>
 <rect x="457.66" y="578" width="7.17" height="13" fill="#22c55e"><title>TkMenuStart (+2 more) | menu/tk | 0x2452A0 (452 B) | C</title></rect>
-<rect x="464.90" y="578" width="1.33" height="13" fill="#22c55e"><title>func_00245468 (+2 more) | menu/tk | 0x245468 (84 B) | C</title></rect>
+<rect x="464.90" y="578" width="1.33" height="13" fill="#22c55e"><title>TkMenuGetWorkAdrs (+2 more) | menu/tk | 0x245468 (84 B) | C</title></rect>
 <rect x="466.30" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuGetSaveFileBuffer | menu/tk | 0x2454C0 (12 B) | C | src/game/menu/tk/tk_draw.c</title></rect>
 <rect x="466.55" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuGetBuildDateStringB | menu/tk | 0x2454D0 (12 B) | C</title></rect>
 <rect x="466.80" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuDraw1612Width | menu/tk | 0x2454E0 (28 B) | C</title></rect>
@@ -4558,7 +4558,7 @@
 <rect x="911.01" y="578" width="8.57" height="13" fill="#22c55e"><title>MenuItem_DrawGearRow (+2 more) | menu/tk | 0x24C238 (540 B) | C</title></rect>
 <rect x="919.65" y="578" width="8.44" height="13" fill="#22c55e"><title>MenuItem_DrawGearInfo | menu/tk | 0x24C458 (532 B) | C</title></rect>
 <rect x="928.15" y="578" width="8.70" height="13" fill="#22c55e"><title>MenuItem_DrawGearList (+2 more) | menu/tk | 0x24C670 (548 B) | C</title></rect>
-<rect x="936.91" y="578" width="10.60" height="13" fill="#22c55e"><title>TkMenuItemCloseWindow4 (+4 more) | menu/tk | 0x24C898 (668 B) | C</title></rect>
+<rect x="936.91" y="578" width="10.60" height="13" fill="#22c55e"><title>TkMenuItemCloseGearWindow (+4 more) | menu/tk | 0x24C898 (668 B) | C</title></rect>
 <rect x="947.58" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuImportantListMax | menu/tk | 0x24CB38 (12 B) | C</title></rect>
 <rect x="947.83" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuGetImportantCounter | menu/tk | 0x24CB48 (12 B) | C</title></rect>
 <rect x="948.08" y="578" width="1.46" height="13" fill="#22c55e"><title>TOAmapMakeItemList | menu/tk | 0x24CB58 (92 B) | C</title></rect>
@@ -4574,8 +4574,8 @@
 <rect x="1001.66" y="578" width="37.13" height="13" fill="#22c55e"><title>MenuAbility_CommandTargetMask (+3 more) | menu/tk | 0x24D888 (2,340 B) | C</title></rect>
 <rect x="1038.86" y="578" width="14.41" height="13" fill="#22c55e"><title>MenuItem_TargetWindowCanClose (+4 more) | menu/tk | 0x24E1B0 (908 B) | C</title></rect>
 <rect x="1053.33" y="578" width="30.28" height="13" fill="#22c55e"><title>MenuItem_ListWindowCtrl (+6 more) | menu/tk | 0x24E540 (1,908 B) | C</title></rect>
-<rect x="1083.67" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuItemClearWindow | menu/tk | 0x24ECB8 (36 B) | C</title></rect>
-<rect x="1084.30" y="578" width="28.37" height="13" fill="#22c55e"><title>func_0024ECE0 (+3 more) | menu/tk | 0x24ECE0 (1,788 B) | C</title></rect>
+<rect x="1083.67" y="578" width="0.80" height="13" fill="#22c55e"><title>TkMenuItemClearListWindow | menu/tk | 0x24ECB8 (36 B) | C</title></rect>
+<rect x="1084.30" y="578" width="28.37" height="13" fill="#22c55e"><title>MenuItem_ListNop (+3 more) | menu/tk | 0x24ECE0 (1,788 B) | C</title></rect>
 <rect x="1112.74" y="578" width="49.26" height="13" fill="#22c55e"><title>MenuItem_ListWindowCanClose (+3 more) | menu/tk | 0x24F3E0 (3,104 B) | C</title></rect>
 <rect x="122.00" y="593" width="1.33" height="13" fill="#22c55e"><title>TkMenuCtrlItem (+1 more) | menu/tk | 0x250000 (84 B) | C</title></rect>
 <rect x="123.40" y="593" width="1.08" height="13" fill="#22c55e"><title>MenuItem_InitScreenLayout | menu/tk | 0x250058 (68 B) | C</title></rect>
