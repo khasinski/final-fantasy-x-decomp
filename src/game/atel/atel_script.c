@@ -15,7 +15,7 @@ extern char g_AtelMoveWarningFmt[], g_AtelExecSpaceFmt[], g_AtelExecCharFmt[], g
 extern char g_AtelSystemCommandFmt[], g_AtelBadOpcodeFmt[];
 
 #define ATEL_TRACE_CROSS() { \
-    if (g_AtelCurCtrlWork->flags.w & 0x100000) { \
+    if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_RUNNING_ACTORS) { \
         printf(g_AtelAcrossRequest); \
     } \
 }
@@ -23,42 +23,44 @@ extern char g_AtelSystemCommandFmt[], g_AtelBadOpcodeFmt[];
 #define ATEL_TRACE_CROSS() ((void)0)
 #endif
 
-int Math_FacingWithin(float a, float b, float c, float d, float e, float f);
+int Math_FacingWithin(float yaw, float angle, float x, float z, float targetX, float targetZ);
 void Ch_SetVelY(Chr *chr, float v);
 
-int AtelGetJumpTarget(Actor *s, int i) {
-    return ((int *)((char *)s->blob + s->hdr->jumpTargetsOffset))[i];
+int AtelGetJumpTarget(Actor *actor, int index) {
+    return ((int *)((char *)actor->blob + actor->hdr->jumpTargetsOffset))[index];
 }
 
-int AtelGetJumpTargetFromID(int id, int i) {
-    return AtelGetJumpTarget(AtelGetBasicWork(id), i);
+int AtelGetJumpTargetFromID(int id, int index) {
+    return AtelGetJumpTarget(AtelGetBasicWork(id), index);
 }
 
-void AtelSetBindPCOffset(Actor *s, ActorBind *e, int off) {
-    e->externalState = 0;
-    e->pc = (char *)s->blob + s->blob->codeOffset + off;
+/* Changing the PC starts a new instruction, including the first poll of a native. */
+void AtelSetBindPCOffset(Actor *actor, ActorBind *bind, int offset) {
+    bind->externalState = 0;
+    bind->pc = (char *)actor->blob + actor->blob->codeOffset + offset;
 }
 
-void AtelSetPC(int id, int slot, int off) {
-    Actor *x = AtelGetBasicWork(id);
+void AtelSetPC(int id, int slot, int offset) {
+    Actor *actor = AtelGetBasicWork(id);
 
-    AtelSetBindPCOffset(x, AtelGetSlotBind(x, slot), off);
+    AtelSetBindPCOffset(actor, AtelGetSlotBind(actor, slot), offset);
 }
 
-int AtelGetBindPCOffset(Actor *s, ActorBind *e) {
-    return e->pc - ((char *)s->blob + s->blob->codeOffset);
+int AtelGetBindPCOffset(Actor *actor, ActorBind *bind) {
+    return bind->pc - ((char *)actor->blob + actor->blob->codeOffset);
 }
 
-void AtelJumpToTarget(Actor *s, ActorBind *e, int i) {
-    if (e->callDepth <= 0) {
-        AtelSetBindPCOffset(s, e, AtelGetJumpTarget(s, i));
+/* In a nested call the callee supplies the jump table. The code base stays with the executing actor. */
+void AtelJumpToTarget(Actor *actor, ActorBind *bind, int index) {
+    if (bind->callDepth <= 0) {
+        AtelSetBindPCOffset(actor, bind, AtelGetJumpTarget(actor, index));
     } else {
-        AtelSetBindPCOffset(s, e, AtelGetJumpTarget(AtelGetBasicWork(e->callActors[e->callDepth - 1]), i));
+        AtelSetBindPCOffset(actor, bind, AtelGetJumpTarget(AtelGetBasicWork(bind->callActors[bind->callDepth - 1]), index));
     }
 }
 
-char *AtelGetBindPC(Actor *s, ActorBind *e) {
-    return e->pc;
+char *AtelGetBindPC(Actor *actor, ActorBind *bind) {
+    return bind->pc;
 }
 
 char *AtelGetCodeAddress(Actor *s, int off) {
@@ -94,57 +96,60 @@ u32 AtelGetVarInfoAdrs(Actor *s, int i) {
     return table->operand;
 }
 
-int AtelCommandHasOperand(int v) {
-    return v & 0x80;
+int AtelCommandHasOperand(int opcode) {
+    return opcode & 0x80;
 }
 
-int AtelFetchCommandMain(int flag, u8 *p) {
-    int c = p[0];
-    int v;
+/* The bytecode stores a little-endian operand after an opcode with bit 7 set.
+ * A breakpoint replaces the opcode, so resuming can explicitly request the operand. */
+int AtelFetchCommandMain(int forceOperand, u8 *pc) {
+    int opcode = pc[0];
+    int operand;
 
-    if (AtelCommandHasOperand(c) || flag) {
-        c &= 0x7F;
-        v = p[1] | (p[2] << 8);
+    if (AtelCommandHasOperand(opcode) || forceOperand) {
+        opcode &= 0x7F;
+        operand = pc[1] | (pc[2] << 8);
     } else {
-        v = 0;
+        operand = 0;
     }
-    return (c << 24) | v;
+    return (opcode << 24) | operand;
 }
 
 int AtelFetchCommand(Actor *s, ActorBind *e) {
     return AtelFetchCommandMain(0, (u8 *)AtelGetBindPC(s, e));
 }
 
-void AtelSkipCommand(Actor *s, ActorBind *e, int c) {
-    int ch;
+void AtelSkipCommand(Actor *actor, ActorBind *bind, int savedOpcode) {
+    int opcode;
     int pos;
     int step;
 
-    if (c < 0) {
-        ch = *(u8 *)AtelGetBindPC(s, e);
+    if (savedOpcode < 0) {
+        opcode = *(u8 *)AtelGetBindPC(actor, bind);
     } else {
-        ch = c & 0xFF;
+        opcode = savedOpcode & 0xFF;
     }
-    pos = AtelGetBindPCOffset(s, e);
-    step = AtelCommandHasOperand(ch) ? 3 : 1;
-    AtelSetBindPCOffset(s, e, pos + step);
+    pos = AtelGetBindPCOffset(actor, bind);
+    step = AtelCommandHasOperand(opcode) ? 3 : 1;
+    AtelSetBindPCOffset(actor, bind, pos + step);
 }
 
-void AtelSkipCommandFromID(int id, int off) {
-    Actor *x = AtelGetBasicWork(id);
+void AtelSkipCommandFromID(int id, int savedOpcode) {
+    Actor *actor = AtelGetBasicWork(id);
 
-    AtelSkipCommand(x, AtelGetSlotBind(x, x->slotIdx), off);
+    AtelSkipCommand(actor, AtelGetSlotBind(actor, actor->slotIdx), savedOpcode);
 }
 
 void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float f) {
     int n = ctx->argc;
 
     if (n >= ATEL_STACK_LIMIT) {
-        AtelReportError(a, 1);
+        AtelReportError(a, ATEL_ERROR_STACK_OVERFLOW);
         return;
     }
     ctx->tag[n] = ATEL_STACK_FLOAT;
-    ctx->values[n++].integer = *(int *)&f; /* DEBT(CAST): preserve the word store and the overflow call frame. */
+    /* A float member assignment omits the stack frame used by the overflow call. */
+    ctx->values[n++].integer = *(int *)&f;
     ctx->argc = n;
 }
 
@@ -162,7 +167,7 @@ void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, sptr v) {
     int n = ctx->argc;
 
     if (n >= ATEL_STACK_LIMIT) {
-        AtelReportError(a, 1);
+        AtelReportError(a, ATEL_ERROR_STACK_OVERFLOW);
         return;
     }
     ctx->tag[n] = ATEL_STACK_INTEGER;
@@ -175,7 +180,7 @@ sptr AtelPopStackInteger(Actor *a, ScriptCtx *ctx) {
     sptr r;
 
     if (n <= 0) {
-        AtelReportError(a, 2);
+        AtelReportError(a, ATEL_ERROR_STACK_UNDERFLOW);
         return 0;
     }
     n--;
@@ -193,7 +198,7 @@ sptr AtelFetchStackInteger(Actor *a, ScriptCtx *ctx) {
     sptr r;
 
     if (n <= 0) {
-        AtelReportError(a, 2);
+        AtelReportError(a, ATEL_ERROR_STACK_UNDERFLOW);
         return 0;
     }
     n--;
@@ -206,8 +211,9 @@ sptr AtelFetchStackInteger(Actor *a, ScriptCtx *ctx) {
 }
 
 float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
-    register sptr a2 __asm__("$6") = (sptr)ctx; /* DEBT(REG): keep the stack in a2 until the underflow branch, then reuse for pos */
-    int n = ((ScriptCtx *)a2)->argc;
+    /* Keep the stack in a2 until the underflow branch, where printf needs the PC offset. */
+    register sptr stackOrPc __asm__("$6") = (sptr)ctx;
+    int n = ((ScriptCtx *)stackOrPc)->argc;
     float r;
 
     if (n <= 0) {
@@ -218,18 +224,18 @@ float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
         b = AtelGetSlotBind(a, a->slotIdx);
         fmt = g_AtelStackIdPcFmt;
         id = a->id;
-        a2 = AtelGetBindPCOffset(a, b);
-        printf(fmt, id, a2);
-        AtelReportError(a, 2);
+        stackOrPc = AtelGetBindPCOffset(a, b);
+        printf(fmt, id, stackOrPc);
+        AtelReportError(a, ATEL_ERROR_STACK_UNDERFLOW);
         return 0.0f;
     }
     n--;
-    if (((ScriptCtx *)a2)->tag[n] == ATEL_STACK_FLOAT) {
-        r = (n + ((ScriptCtx *)a2)->values)->real;
+    if (((ScriptCtx *)stackOrPc)->tag[n] == ATEL_STACK_FLOAT) {
+        r = (n + ((ScriptCtx *)stackOrPc)->values)->real;
     } else {
-        r = (float)(n + ((ScriptCtx *)a2)->values)->integer;
+        r = (float)(n + ((ScriptCtx *)stackOrPc)->values)->integer;
     }
-    ((ScriptCtx *)a2)->argc = n;
+    ((ScriptCtx *)stackOrPc)->argc = n;
     return r;
 }
 
@@ -267,6 +273,7 @@ int AtelGetValueIncValue(enum AtelVarKind kind) {
     return r;
 }
 
+/* Array access saturates at either end of the range, independently of value clipping on stores. */
 void *AtelGetValueAdrs(Actor *a, int idx, int n) {
     u32 w = AtelGetVarInfoAdrs(a, idx);
     enum AtelVarKind kind = w >> ATEL_VAR_KIND_SHIFT;
@@ -472,11 +479,11 @@ float AtelGetValueFloat(Actor *a, int idx, int n)
     return r;
 }
 
-void Script_PushVar(Actor *a, ScriptCtx *ctx, int idx, int v) {
+void Script_PushVar(Actor *a, ScriptCtx *ctx, int idx, int element) {
     if ((AtelGetVarInfoAdrs(a, idx) >> ATEL_VAR_KIND_SHIFT) == ATEL_VAR_FLOAT) {
-        AtelPushStackFloat(a, ctx, AtelGetValueFloat(a, idx, v));
+        AtelPushStackFloat(a, ctx, AtelGetValueFloat(a, idx, element));
     } else {
-        AtelPushStackInteger(a, ctx, AtelGetValueInteger(a, idx, v));
+        AtelPushStackInteger(a, ctx, AtelGetValueInteger(a, idx, element));
     }
 }
 
@@ -488,19 +495,20 @@ void Script_PushVarElem(Actor *a, ScriptCtx *ctx, int idx) {
     Script_PushVar(a, ctx, idx, AtelPopStackInteger(a, ctx));
 }
 
+/* Preserve the bank and scalar tag when indexing a reference on the VM stack. */
 void Script_PushVarRef(Actor *a, ScriptCtx *ctx, int idx) {
     int base = AtelGetVarInfoAdrs(a, idx);
     enum AtelVarKind kind = AtelGetVarType(a, idx);
-    int n = AtelPopStackInteger(a, ctx);
-    int cnt = AtelGetVarDescCount(a, idx);
+    int element = AtelPopStackInteger(a, ctx);
+    int count = AtelGetVarDescCount(a, idx);
 
-    if (n < 0) {
-        n = 0;
+    if (element < 0) {
+        element = 0;
     }
-    if (n >= cnt) {
-        n = cnt - 1;
+    if (element >= count) {
+        element = count - 1;
     }
-    AtelPushStackInteger(a, ctx, base + AtelGetValueIncValue(kind) * n);
+    AtelPushStackInteger(a, ctx, base + AtelGetValueIncValue(kind) * element);
 }
 
 int AtelGetStackCount(ScriptCtx *p) {
@@ -516,21 +524,22 @@ void AtelClearStack(ScriptCtx *p) {
 }
 
 AtelSignal *AtelSearchReplySignal(Actor *a, ActorBind *op) {
-    AtelOpState *q = &op->pending;
-    u16 x = q->signal.entry;
-    u16 z = q->signal.level;
-    u16 y = q->signal.actor;
-    AtelSignal *r = 0;
+    AtelOpState *pending = &op->pending;
+    u16 entry = pending->signal.entry;
+    u16 level = pending->signal.level;
+    u16 sender = pending->signal.actor;
+    AtelSignal *reply = 0;
     AtelSignal *n;
     AtelSignal *next;
 
     for (n = a->signals.first; n != 0; n = next) {
         next = n->next;
-        if (n->meta.bytes.kind == 3 && n->sender == y && n->entry == x && (n->meta.half.flags & 0xF) == z) {
-            r = n;
+        if (n->meta.bytes.kind == ATEL_SIGNAL_REPLY && n->sender == sender && n->entry == entry &&
+            (n->meta.half.flags & ATEL_SIGNAL_LEVEL_MASK) == level) {
+            reply = n;
         }
     }
-    return r;
+    return reply;
 }
 
 float AtelGetFrameAdvance(Actor *a) {
@@ -545,16 +554,16 @@ void AtelSetGameSpeed(float f) {
     g_AtelGameSpeed = f;
 }
 
-int AtelGetDistanceToPoint(Actor *a, float w, float x, float y, float z) {
+int AtelGetDistanceToPoint(Actor *a, float radius, float x, float y, float z) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
-    return Math_InRadius(w, x - st->x, y - st->y, z - st->z);
+    return Math_InRadius(radius, x - st->x, y - st->y, z - st->z);
 }
 
-int AtelGetDistanceXZToPoint(Actor *a, float w, float x, float y, float z) {
+int AtelGetDistanceXZToPoint(Actor *a, float radius, float x, float y, float z) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
-    return Math_InRadius(w, x - st->x, 0.0f, z - st->z);
+    return Math_InRadius(radius, x - st->x, 0.0f, z - st->z);
 }
 
 void Atel_CalcSpline(float *out, ScriptSpline *path, float f) {
@@ -597,6 +606,7 @@ void Atel_CalcSpline3(float *out, ScriptSpline *path, float f) {
     TkMtCalcSpline3(out, path->points, path->count, f);
 }
 
+/* Retain the previous position for trigger crossings and encounter distance. */
 void Atel_SyncWorkerPos(Actor *a, ActorBind *op)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
@@ -631,6 +641,8 @@ void Atel_SyncWorkerPos(Actor *a, ActorBind *op)
 
 float Math_AngleStepMode(int mode, float a, float b, float c);
 
+/* Ease an overdue turn faster, up to eight times the requested angular step. */
+enum { ATEL_LAST_ELAPSED_FRAME = 0x7ffe };
 void Atel_MoveUpdate(Actor *a, ActorBind *op)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
@@ -648,7 +660,7 @@ void Atel_MoveUpdate(Actor *a, ActorBind *op)
     scale = 1.0f;
     flags &= ~ATEL_MOVE_OPTIONS;
     if (s->frameLimit > 0 || flags == ATEL_MOVE_ARC || flags == ATEL_MOVE_LINEAR) {
-        if (s->elapsedFrames < 0x7FFE) {
+        if (s->elapsedFrames < ATEL_LAST_ELAPSED_FRAME) {
             s->elapsedFrames++;
         }
         if (s->frameLimit < s->elapsedFrames) {
@@ -661,6 +673,7 @@ void Atel_MoveUpdate(Actor *a, ActorBind *op)
     switch (flags) {
     case ATEL_MOVE_XZ:
         s->target.y = st->y;
+        /* fallthrough */
     case ATEL_MOVE_XYZ:
         if (s->flags & ATEL_MOVE_FACE_TARGET) {
             float tx = s->target.x;
@@ -705,6 +718,7 @@ void Atel_MoveUpdate(Actor *a, ActorBind *op)
         break;
     case ATEL_MOVE_ACCEL_XZ:
         s->target.y = st->y;
+        /* fallthrough */
     case ATEL_MOVE_ACCEL_XYZ:
         d[0] = s->target.x - st->x;
         d[1] = s->target.y - st->y;
@@ -796,6 +810,11 @@ void Atel_MoveUpdate(Actor *a, ActorBind *op)
     }
 }
 
+enum {
+    TURN_IDLE = 0, TURN_STEP = 1, TURN_EASE_STEP = 2,
+    TURN_LINEAR = 3, TURN_EASE_IN_OUT = 4, TURN_CONTINUOUS = 5
+};
+
 void Atel_TurnUpdate(Actor *a, void *op)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
@@ -807,11 +826,12 @@ void Atel_TurnUpdate(Actor *a, void *op)
     float t;
     float d0, d1, d2;
 
+    /* A separate rotation pointer changes the allocation of s0 through s3. */
     op = ((ActorBind *)op)->rotation;
 #define s ((ActorRotation *)op)
     flags = s->flags;
     if (s->frameLimit > 0) {
-        if (s->elapsedFrames < 0x7FFE) {
+        if (s->elapsedFrames < ATEL_LAST_ELAPSED_FRAME) {
             s->elapsedFrames++;
         }
         if (s->frameLimit < s->elapsedFrames) {
@@ -827,9 +847,9 @@ void Atel_TurnUpdate(Actor *a, void *op)
         spd = s->speed;
     }
     switch (flags & ATEL_ROT_MODE) {
-    case 0:
+    case TURN_IDLE:
         break;
-    case 2: {
+    case TURN_EASE_STEP: {
         float f = s->progress;
         float u;
         f += s->durationOrStep;
@@ -838,7 +858,7 @@ void Atel_TurnUpdate(Actor *a, void *op)
         }
         if (f >= 1.0f) {
             if (s->target.yaw == st->pose.rotation.yaw) {
-                s->flags = (s->flags & ~ATEL_ROT_MODE) | 1;
+                s->flags = (s->flags & ~ATEL_ROT_MODE) | TURN_STEP;
             }
             f = 1.0f;
         }
@@ -852,8 +872,9 @@ void Atel_TurnUpdate(Actor *a, void *op)
             ease = 1.0f;
         }
     }
-    case 1:
-    case 5:
+    /* fallthrough */
+    case TURN_STEP:
+    case TURN_CONTINUOUS:
         if (flags & ATEL_ROT_FACE_TARGET) {
             int mode = 0;
             float ox, oy;
@@ -879,7 +900,7 @@ void Atel_TurnUpdate(Actor *a, void *op)
             st->pose.rotation.roll = Math_WrapAngle(st->pose.rotation.roll + s->rollStep);
         }
         break;
-    case 3: {
+    case TURN_LINEAR: {
         float f = s->progress + 1.0f;
         t = f / s->durationOrStep;
         s->progress = f;
@@ -940,7 +961,7 @@ void Atel_TurnUpdate(Actor *a, void *op)
         }
         break;
     }
-    case 4: {
+    case TURN_EASE_IN_OUT: {
         float f = s->progress + 1.0f;
         t = f / s->durationOrStep;
         s->progress = f;
@@ -1051,31 +1072,31 @@ void AtelApplyChrRot(Actor *a, ActorBind *op) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorRotation *s = op->rotation;
     float f = st->pose.rotation.yaw;
-    u16 h2 = s->flags;
+    u16 flags = s->flags;
 
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
         Ch_SetRot(a->character, f);
     }
-    switch (h2 & ATEL_ROT_MODE) {
-    case 5:
+    switch (flags & ATEL_ROT_MODE) {
+    case TURN_CONTINUOUS:
         break;
-    case 3:
-    case 4:
+    case TURN_LINEAR:
+    case TURN_EASE_IN_OUT:
         if (s->progress > s->durationOrStep && !(s->flags & ATEL_ROT_KEEP_ACTIVE)) {
             s->flags &= (ATEL_ROT_SYNC_DIRECTION | ATEL_ROT_KEEP_ACTIVE);
-            Script_StopTurn(a, -1);
+            Script_StopTurn(a, ATEL_CURRENT_SLOT);
         }
         /* fallthrough */
     default:
-    if (st->pose.rotation.yaw == s->target.yaw) {
-        if ((!(s->flags & ATEL_ROT_CHECK_PITCH) || st->pose.rotation.pitch == s->target.pitch) &&
-            (!(s->flags & ATEL_ROT_CHECK_ROLL) || st->pose.rotation.roll == s->target.roll)) {
-            if (!(s->flags & ATEL_ROT_KEEP_ACTIVE)) {
-                s->flags &= (ATEL_ROT_SYNC_DIRECTION | ATEL_ROT_KEEP_ACTIVE);
-                Script_StopTurn(a, -1);
+        if (st->pose.rotation.yaw == s->target.yaw) {
+            if ((!(s->flags & ATEL_ROT_CHECK_PITCH) || st->pose.rotation.pitch == s->target.pitch) &&
+                (!(s->flags & ATEL_ROT_CHECK_ROLL) || st->pose.rotation.roll == s->target.roll)) {
+                if (!(s->flags & ATEL_ROT_KEEP_ACTIVE)) {
+                    s->flags &= (ATEL_ROT_SYNC_DIRECTION | ATEL_ROT_KEEP_ACTIVE);
+                    Script_StopTurn(a, ATEL_CURRENT_SLOT);
+                }
             }
         }
-    }
         break;
     }
 }
@@ -1179,7 +1200,7 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
     case ATEL_MOVE_LINEAR:
     case ATEL_MOVE_ARC:
         if (s->progress > s->durationOrStep) {
-            Script_StopMove(a, -1);
+            Script_StopMove(a, ATEL_CURRENT_SLOT);
             s->flags = 0;
             st->x = s->target.x;
             st->y = s->target.y;
@@ -1189,7 +1210,7 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
     case ATEL_MOVE_SPLINE:
     case ATEL_MOVE_SPLINE_ALT:
         if (s->progress > s->durationOrStep) {
-            Script_StopMove(a, -1);
+            Script_StopMove(a, ATEL_CURRENT_SLOT);
             s->flags = 0;
             s->spline = 0;
         }
@@ -1202,14 +1223,14 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
             r = AtelGetDistanceXZToPoint(a, s->arrivalRadius, s->target.x, s->target.y, s->target.z);
         }
         if (r != 0) {
-            if ((u8)AtelMoveMode(s->flags)) {
-                Script_StopMove(a, -1);
+            if (AtelMoveMode(s->flags)) {
+                Script_StopMove(a, ATEL_CURRENT_SLOT);
             }
             s->flags = 0;
         }
         if (s->flags & ATEL_MOVE_REACHED) {
-            if ((u8)AtelMoveMode(s->flags)) {
-                EE_PROTO(void (*)(Actor *, s32), Script_StopMove)(a, -1);
+            if (AtelMoveMode(s->flags)) {
+                Script_StopMove(a, ATEL_CURRENT_SLOT);
                 s->flags &= ATEL_MOVE_SNAP_POSITION;
             }
         }
@@ -1221,51 +1242,53 @@ void AtelApplyMoveToChr(Actor *a, ActorBind *op_p)
 int Math_SegmentsCross(float *a, float *b, float *c, float *d);
 float Math_CrossHeightGap(float *a, float *b, float *c, float *d);
 
+/* The default crossing stores the side on the line actor. Extra targets each retain their own side. */
 void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *entry) {
-    float v0[4];
-    float v1[4];
-    float v2[4];
-    float v3[4];
+    float start[4];
+    float end[4];
+    float previous[4];
+    float current[4];
     ActorState *st = AtelGetPosWorkAdrs(a);
     float halfHeight;
 
-    if (id == 0xFFFF) {
-        v2[0] = g_AtelCurCtrlWork->motion.previous[0];
-        v2[1] = g_AtelCurCtrlWork->motion.previous[1];
-        v2[2] = g_AtelCurCtrlWork->motion.previous[2];
-        v3[0] = g_AtelCurCtrlWork->motion.current[0];
-        v3[1] = g_AtelCurCtrlWork->motion.current[1];
-        v3[2] = g_AtelCurCtrlWork->motion.current[2];
+    if (id == ATEL_NO_ACTOR) {
+        previous[0] = g_AtelCurCtrlWork->motion.previous[0];
+        previous[1] = g_AtelCurCtrlWork->motion.previous[1];
+        previous[2] = g_AtelCurCtrlWork->motion.previous[2];
+        current[0] = g_AtelCurCtrlWork->motion.current[0];
+        current[1] = g_AtelCurCtrlWork->motion.current[1];
+        current[2] = g_AtelCurCtrlWork->motion.current[2];
     } else {
-        ActorState *st2 = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
-        v2[0] = st2->px;
-        v2[1] = st2->py;
-        v2[2] = st2->pz;
-        v3[0] = st2->x;
-        v3[1] = st2->y;
-        v3[2] = st2->z;
+        ActorState *target = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
+        previous[0] = target->px;
+        previous[1] = target->py;
+        previous[2] = target->pz;
+        current[0] = target->x;
+        current[1] = target->y;
+        current[2] = target->z;
     }
-    v0[0] = st->x;
-    v0[1] = st->y;
-    v0[2] = st->z;
-    v1[0] = st->pose.lineEnd.x;
-    v1[1] = st->pose.lineEnd.y;
-    v1[2] = st->pose.lineEnd.z;
+    start[0] = st->x;
+    start[1] = st->y;
+    start[2] = st->z;
+    end[0] = st->pose.lineEnd.x;
+    end[1] = st->pose.lineEnd.y;
+    end[2] = st->pose.lineEnd.z;
     halfHeight = st->halfHeight;
-    if (v2[0] != v3[0] || v2[2] != v3[2] || (a->flags34.w & ATEL_TRIGGER_DIRTY)) {
+    if (previous[0] != current[0] || previous[2] != current[2] || (a->flags34.w & ATEL_TRIGGER_DIRTY)) {
         int res;
         a->flags34.w &= ~ATEL_TRIGGER_DIRTY;
-        res = Math_SegmentsCross(v2, v3, v0, v1);
+        res = Math_SegmentsCross(previous, current, start, end);
         if (res != 0) {
-            float d = Math_CrossHeightGap(v2, v3, v0, v1);
+            float d = Math_CrossHeightGap(previous, current, start, end);
             if (halfHeight <= 0.0f || d <= halfHeight) {
                 if (entry == 0) {
                     if (res > 0) {
-                        a->flags34.w = (a->flags34.w & ~0x60000) | 0x20000;
+                        a->flags34.w = (a->flags34.w & ~ATEL_ACTOR_CROSSING_SIDE) |
+                                       (ATEL_CROSSING_POSITIVE << ATEL_ACTOR_CROSSING_SIDE_SHIFT);
                     } else {
-                        a->flags34.w &= ~0x60000;
+                        a->flags34.w &= ~ATEL_ACTOR_CROSSING_SIDE;
                     }
-                    AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 4);
+                    AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_CROSS);
                     ATEL_TRACE_CROSS();
                 } else {
                     if (res > 0) {
@@ -1273,7 +1296,7 @@ void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *en
                     } else {
                         entry->side = ATEL_CROSSING_NONPOSITIVE;
                     }
-                    AtelEventSystemRequestQueueEntry(0xFFFF, a->id, 4, entry->signalEntry);
+                    AtelEventSystemRequestQueueEntry(ATEL_NO_ACTOR, a->id, ATEL_EVENT_CROSS, entry->signalEntry);
                     ATEL_TRACE_CROSS();
                 }
             }
@@ -1302,10 +1325,10 @@ void Atel_CheckLineCrosses(Actor *a, ActorBind *op) {
 float Math_SegmentNearestT(float *a, float *b, float *c);
 
 void Atel_CheckLineTouch(Actor *a, ActorBind *op, Actor *target) {
-    float v0[4];
-    float v1[4];
-    float v2[4];
-    float v3[4];
+    float start[4];
+    float end[4];
+    float previous[4];
+    float current[4];
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorState *st2 = AtelGetPosWorkAdrs(target);
     int crossed = 0;
@@ -1315,72 +1338,74 @@ void Atel_CheckLineTouch(Actor *a, ActorBind *op, Actor *target) {
     float dist2;
     int prev;
 
-    v0[0] = st->x;
-    v0[1] = st->y;
-    v0[2] = st->z;
-    v1[0] = st->pose.lineEnd.x;
-    v1[1] = st->pose.lineEnd.y;
-    v1[2] = st->pose.lineEnd.z;
-    v2[0] = g_AtelCurCtrlWork->motion.previous[0];
-    v2[1] = g_AtelCurCtrlWork->motion.previous[1];
-    v2[2] = g_AtelCurCtrlWork->motion.previous[2];
-    v3[0] = g_AtelCurCtrlWork->motion.current[0];
-    v3[1] = g_AtelCurCtrlWork->motion.current[1];
-    v3[2] = g_AtelCurCtrlWork->motion.current[2];
+    start[0] = st->x;
+    start[1] = st->y;
+    start[2] = st->z;
+    end[0] = st->pose.lineEnd.x;
+    end[1] = st->pose.lineEnd.y;
+    end[2] = st->pose.lineEnd.z;
+    previous[0] = g_AtelCurCtrlWork->motion.previous[0];
+    previous[1] = g_AtelCurCtrlWork->motion.previous[1];
+    previous[2] = g_AtelCurCtrlWork->motion.previous[2];
+    current[0] = g_AtelCurCtrlWork->motion.current[0];
+    current[1] = g_AtelCurCtrlWork->motion.current[1];
+    current[2] = g_AtelCurCtrlWork->motion.current[2];
     halfHeight = st->halfHeight;
-    if (v2[0] != v3[0] || v2[2] != v3[2] || (a->flags34.w & ATEL_TRIGGER_DIRTY)) {
+    if (previous[0] != current[0] || previous[2] != current[2] || (a->flags34.w & ATEL_TRIGGER_DIRTY)) {
         a->flags34.w &= ~ATEL_TRIGGER_DIRTY;
-        crossed = Math_SegmentsCross(v2, v3, v0, v1);
+        crossed = Math_SegmentsCross(previous, current, start, end);
         if (crossed != 0) {
-            float d = Math_CrossHeightGap(v2, v3, v0, v1);
+            float d = Math_CrossHeightGap(previous, current, start, end);
             if (halfHeight <= 0.0f || d <= halfHeight) {
                 if (crossed > 0) {
-                    a->flags34.w = (a->flags34.w & ~0x60000) | 0x20000;
+                    a->flags34.w = (a->flags34.w & ~ATEL_ACTOR_CROSSING_SIDE) |
+                                   (ATEL_CROSSING_POSITIVE << ATEL_ACTOR_CROSSING_SIDE_SHIFT);
                 } else {
-                    a->flags34.w &= ~0x60000;
+                    a->flags34.w &= ~ATEL_ACTOR_CROSSING_SIDE;
                 }
                 crossed = 1;
-                AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 4);
+                AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_CROSS);
                 ATEL_TRACE_CROSS();
             } else {
                 crossed = 0;
             }
         }
     }
-    t = Math_SegmentNearestT(v3, v0, v1);
+    t = Math_SegmentNearestT(current, start, end);
     {
-        float p3x = v3[0];
-        float p3y = v3[1];
-        float p3z = v3[2];
+        float playerX = current[0];
+        float playerY = current[1];
+        float playerZ = current[2];
 
-        cx = (v1[0] - v0[0]) * t + v0[0];
-        cz = (v1[2] - v0[2]) * t + v0[2];
-        cy = (v1[1] - v0[1]) * t + v0[1];
-        dist2 = TkMtSquareAdd(cx - p3x, 0.0f, cz - p3z);
-        prev = ((u32)a->flags34.w >> 6) & 1;
+        cx = (end[0] - start[0]) * t + start[0];
+        cz = (end[2] - start[2]) * t + start[2];
+        cy = (end[1] - start[1]) * t + start[1];
+        dist2 = TkMtSquareAdd(cx - playerX, 0.0f, cz - playerZ);
+        /* Reading the bitfield directly changes the branch delay slot. */
+        prev = (a->flags34.u >> ATEL_ACTOR_TOUCHING_SHIFT) & 1;
         t = st->contactRadius * st->contactRadius;
-        if (dist2 <= t && (halfHeight <= 0.0f || (p3y <= cy + halfHeight && cy - halfHeight <= p3y))) {
-            a->flags34.w |= 0x40;
-            AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 3);
+        if (dist2 <= t && (halfHeight <= 0.0f || (playerY <= cy + halfHeight && cy - halfHeight <= playerY))) {
+            a->flags34.w |= ATEL_ACTOR_TOUCHING;
+            AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_TOUCH);
             if (!prev) {
-                AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 5);
+                AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_ENTER);
             }
         } else {
-            a->flags34.w &= ~0x40;
+            a->flags34.w &= ~ATEL_ACTOR_TOUCHING;
             if (crossed) {
-                AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 5);
+                AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_ENTER);
             }
             if (prev == 1 || crossed) {
-                AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 6);
+                AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_LEAVE);
             }
         }
-        if ((a->systemEventMask & 1) && g_AtelCurCtrlWork->interactionActive == 1) {
+        if ((a->systemEventMask & (1 << ATEL_EVENT_INTERACT)) && g_AtelCurCtrlWork->interactionActive == 1) {
             float r = st->interaction.radius + g_AtelCurCtrlWork->interactionRadiusBonus;
             t = r * r;
 
-            if (dist2 <= t && (halfHeight <= 0.0f || (p3y <= cy + halfHeight && cy - halfHeight <= p3y))) {
-                if (g_AtelCurCtrlWork->interactionActorId == 0xFFFF || t < g_AtelCurCtrlWork->interactionScore) {
-                    if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, p3x, p3z, cx, cz)) {
+            if (dist2 <= t && (halfHeight <= 0.0f || (playerY <= cy + halfHeight && cy - halfHeight <= playerY))) {
+                if (g_AtelCurCtrlWork->interactionActorId == ATEL_NO_ACTOR || t < g_AtelCurCtrlWork->interactionScore) {
+                    if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, playerX, playerZ, cx, cz)) {
                         g_AtelCurCtrlWork->interactionScore = t;
                         g_AtelCurCtrlWork->interactionActorId = a->id;
                     }
@@ -1678,20 +1703,19 @@ void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *target)
 }
 
 float fabsf(float);
-int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *a2)
+int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *player)
 {
     int ret = 0;
     ActorState *st = AtelGetPosWorkAdrs(a);
-    ActorState *st2 = AtelGetPosWorkAdrs(a2);
+    ActorState *st2 = AtelGetPosWorkAdrs(player);
     int hit;
     float cy, py, cx, pz, px, cz;
     float halfHeight;
     float dist;
     u32 flags;
-    /* DEBT(FAKE): holding 1 in a local lowers its priority below bindingType so it takes $4 instead of $3 (diff=4 without). */
-    int one = 1;
+    int characterBinding = ATEL_BIND_CHARACTER;
     HOST_ONLY(hit = ret;)
-    __asm__("" : "=r"(hit) : "0"(ret)); /* DEBT(ORDER): start the collision result in a separate live range */
+    __asm__("" : "=r"(hit) : "0"(ret)); /* A direct assignment folds both zeroes and changes the saved registers. */
 
     flags = a->flags34.w;
     halfHeight = st->halfHeight;
@@ -1701,7 +1725,7 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *a2)
     cx = g_AtelCurCtrlWork->motion.current[0];
     cy = g_AtelCurCtrlWork->motion.current[1];
     cz = g_AtelCurCtrlWork->motion.current[2];
-    if (a->bindingType != one) {
+    if (a->bindingType != characterBinding) {
         return 0;
     }
     a->flags34.w = flags & ~ATEL_TRIGGER_DIRTY;
@@ -1809,7 +1833,7 @@ void Atel_WorkerPlaceChr(Actor *a, ActorBind *op)
     if (a->hdr->type != 1) {
         return;
     }
-    if (a->character != 0 && (a->flags38.raw & 1)) {
+    if (a->character != 0 && (a->flags38.raw & ATEL_FORCE_POSITION)) {
         ActorState *pos = AtelGetPosWorkAdrs(a);
 
         Ch_SetPos3_thunk(a->character, pos->x, pos->y - 0.1f, pos->z);
@@ -1820,11 +1844,11 @@ void Atel_WorkerPlaceChr(Actor *a, ActorBind *op)
         printf(g_AtelForcePosY, pos->y - 0.1f);
         printf(g_AtelForcePosZ, pos->z);
 #endif
-        a->flags38.raw &= ~1;
+        a->flags38.raw &= ~ATEL_FORCE_POSITION;
     }
     Atel_SyncWorkerPos(a, op);
-    if (a->flags38.raw & 4) {
-        if (g_AtelCurCtrlWork->flags.w & 0x3000000) {
+    if (a->flags38.raw & ATEL_KEEP_BATTLE_POS) {
+        if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_BATTLE_MASK) {
             st = AtelGetPosWorkAdrs(a);
             Atel_SyncChrDir(a);
             st->pose.rotation.yaw = st->moveYaw;
@@ -2023,7 +2047,7 @@ int Script_Op7a(Actor *a, int id, int signalEntry);
 /* DEBT(TYPE): preserve the preview's distinct calls for array and table opcodes. */
 #define ATEL_STORE_FLOAT_ELEM EE_PROTO(int (*)(Actor *, int, int, int, float), AtelSetValueFloat)
 #define ATEL_PUSH_TABLE_INT EE_PROTO(int (*)(Actor *, ScriptCtx *, sptr), AtelPushStackInteger)
-/* DEBT(REG): keep the constant pool offset in v1 across the indexed load. */
+/* The preview reads each constant pool offset into v1, leaving a3 for the scaled index. */
 #define ATEL_CONST_OFFSET(name) register int name EE_ONLY(__asm__("$3"))
 #else
 #define ATEL_STORE_FLOAT_ELEM AtelSetValueFloat
