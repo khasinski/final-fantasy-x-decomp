@@ -10,62 +10,65 @@
 #include "ffx/chr_gs_packet.h"
 
 int Native_00b2_SgEnableTkAnti(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Sg_SetTkAntiEnable(AtelPopStackInteger(a, ctx) != 0);
+    int enabled = AtelPopStackInteger(a, ctx) != 0;
+
+    return Sg_SetTkAntiEnable(enabled);
 }
 
 int Native_00b3_SetTkAntiX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v[3];
+    int x, y, blend;
 
-    Sg_GetTkAntiXYB(&v[0], &v[1], &v[2]);
-    v[0] = AtelPopStackInteger(a, ctx);
-    Sg_SetTkAntiXYB(v[0], v[1], v[2]);
-    return v[0];
+    Sg_GetTkAntiXYB(&x, &y, &blend);
+    x = AtelPopStackInteger(a, ctx);
+    Sg_SetTkAntiXYB(x, y, blend);
+    return x;
 }
 
 int Native_00b4_SetTkAntiY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x, y, z;
+    int x, y, blend;
 
-    Sg_GetTkAntiXYB(&x, &y, &z);
+    Sg_GetTkAntiXYB(&x, &y, &blend);
     y = AtelPopStackInteger(a, ctx);
-    Sg_SetTkAntiXYB(x, y, z);
+    Sg_SetTkAntiXYB(x, y, blend);
     return y;
 }
 
 int Native_00b5_SetTkAntiB(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x, y, z;
+    int x, y, blend;
 
-    Sg_GetTkAntiXYB(&x, &y, &z);
-    z = AtelPopStackInteger(a, ctx);
-    Sg_SetTkAntiXYB(x, y, z);
-    return z;
+    Sg_GetTkAntiXYB(&x, &y, &blend);
+    blend = AtelPopStackInteger(a, ctx);
+    Sg_SetTkAntiXYB(x, y, blend);
+    return blend;
 }
 
 int Native_00b6_GetTkAntiX(void) {
-    int v;
+    int x;
 
-    Sg_GetTkAntiXYB(&v, 0, 0);
-    return v;
+    Sg_GetTkAntiXYB(&x, 0, 0);
+    return x;
 }
 
 int Native_00b7_GetTkAntiY(void) {
-    int v;
+    int y;
 
-    Sg_GetTkAntiXYB(0, &v, 0);
-    return v;
+    Sg_GetTkAntiXYB(0, &y, 0);
+    return y;
 }
 
 int Native_00b8_GetTkAntiB(void) {
-    int v;
+    int blend;
 
-    Sg_GetTkAntiXYB(0, 0, &v);
-    return v;
+    Sg_GetTkAntiXYB(0, 0, &blend);
+    return blend;
 }
 
+/* The setter returns the previous state. Restore it after querying. */
 int Native_00b9_SgTkAntiEnabled(void) {
-    int v = Sg_SetTkAntiEnable(0);
+    int enabled = Sg_SetTkAntiEnable(0);
 
-    Sg_SetTkAntiEnable(v);
-    return v;
+    Sg_SetTkAntiEnable(enabled);
+    return enabled;
 }
 
 int Native_00ba_ClearSystemEntries(Actor *a) {
@@ -74,50 +77,58 @@ int Native_00ba_ClearSystemEntries(Actor *a) {
 }
 
 int Native_00bc_SetMapFadeType(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int fadeType = AtelPopStackInteger(a, ctx);
 
-    AtelSetMapFadeType(v);
-    return v;
+    AtelSetMapFadeType(fadeType);
+    return fadeType;
 }
 
 int Native_00bb_SetMapFadeFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int frames = AtelPopStackInteger(a, ctx);
 
-    AtelSetMapFadeFrames(v);
-    return v;
+    AtelSetMapFadeFrames(frames);
+    return frames;
 }
 
 int Native_00bd_SkipRequestLevels(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int n = AtelPopStackInteger(a, ctx);
+    int levels = AtelPopStackInteger(a, ctx);
 
-    if (n <= 0) {
-        n = 1;
+    if (levels <= 0) {
+        levels = 1;
     }
-    AtelSkipReqLevel2(a->id, n - 1);
-    return n;
+    AtelSkipReqLevel2(a->id, levels - 1);
+    return levels;
 }
 
 int Native_00be_SetEventJumpEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    s32 *w = &AtelGetCurCtrlWork()->flags.w;
-    int on = AtelPopStackInteger(a, ctx) != 0;
+    s32 *flags = &AtelGetCurCtrlWork()->flags.w;
+    int enabled = AtelPopStackInteger(a, ctx) != 0;
 
-    *w = (*w & ~0x80) | (on << 7);
-    return on;
+    *flags = (*flags & ~ATEL_CTRL_EVENT_JUMP) | (enabled << ATEL_CTRL_EVENT_JUMP_SHIFT);
+    return enabled;
 }
 
 float Native_00bf_GetEntranceAtX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->x;
+    int entrance = AtelPopStackInteger(a, ctx);
+
+    return AtelGetCameraInfo(a, entrance)->x;
 }
 
 float Native_00c0_GetEntranceAtY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->y;
+    int entrance = AtelPopStackInteger(a, ctx);
+
+    return AtelGetCameraInfo(a, entrance)->y;
 }
 
 float Native_00c1_GetEntranceAtZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->z;
+    int entrance = AtelPopStackInteger(a, ctx);
+
+    return AtelGetCameraInfo(a, entrance)->z;
 }
 
 float Native_00c2_GetEntranceAtYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->yaw;
+    int entrance = AtelPopStackInteger(a, ctx);
+
+    return AtelGetCameraInfo(a, entrance)->yaw;
 }
