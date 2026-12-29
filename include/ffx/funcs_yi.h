@@ -21,7 +21,7 @@ int Native_5001_ChrLoadMotionGroup_Poll(void);
 int Native_5087_ChrRefreshAllBones(void);
 int MsBindCamera(Actor *a, int kind, int i);
 int Native_6076_camFreeBattle(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-void MsCameraSetRect(int h, int which, void *v);
+void MsCameraSetRect(int id, int which, void *point);
 float Native_6078_camGetScrDpt(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 void MovieWorkFree(void);
 s8 MovieGetFrameOutFlag(void);

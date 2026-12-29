@@ -3,24 +3,24 @@
 
 /* ---- functions of the w4 chunks, 0x1A9C50-0x1D1BF0 ---- */
 u16 *MsGetSaveWeaponList(int chr, int kind, int unequipped, int *out);
-void MsCameraPriority(int id, int v);
-void MsCameraResetScale(int a);
+void MsCameraPriority(int id, int offset);
+void MsCameraResetScale(int id);
 void *MsGetCameraMatrix(void);
 void MsCopyCameraMatrix(void *a0);
 void MsSetCameraMatrix(float f, s32 a, void *b, void *c, void *d, void *e);
 void MsCameraGetAngle(float *yaw, float *pitch, float *dist);
 void MsEffectCameraReset(void);
 int MsScreenProcess(int idx);
-void MsSetScreenInfo(u32 idx, int a, int b);
-int MsGetScreenData(int *a, int *b, int *c, int *d, s32 *unused);
+void MsSetScreenInfo(u32 idx, int active, int camera);
+int MsGetScreenData(int *x, int *y, int *w, int *h, s32 *unused);
 void *MsGetScreenMatrix(void);
 void MsCopyScreenMatrix(void *a0);
-void MsScreenLinkSet(u32 idx, int i, int v);
+void MsScreenLinkSet(u32 idx, int rect, int mode);
 #if !defined(FFX_BTL_LEGACY) || defined(FFX_TARGET_USA)
 void MsScreenFocusReset(void);
 #endif
 void MsScreenFocusResetAll(void);
-void MsCameraShakeProcess(MsShakeParam *s, float *out, float t);
+void MsCameraShakeProcess(MsShakeParam *s, float *out, float phase);
 void MsCameraMatrix(float *dst, float *eye, float *at, float *up, float roll);
 void MsScreenMatrix(Vec4 *dst, const Vec4 *screen);
 int MsRnd(void);
@@ -344,7 +344,7 @@ void Sg_Blur(int);
 void Sg_MemSetAlign(int alignment);
 void user_free(void *payload, int heap);
 void AtelCtrlRemove(int);
-int MsCameraGetID(int a);
+int MsCameraGetID(int camera);
 /* Camera coordinates. The origin and each polar output may be null. */
 void MsVectorPolar2Rect(float *dst, const float *org, float yaw, float pitch, float radius);
 void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pitch, float *dist);
@@ -641,7 +641,7 @@ int Native_7105_btlWaitStone(Actor *ctx);
 u8 *AtelGetBattleIdAdrs2(Actor *a);
 void MsVectorNormal(float *dst, const float *src);
 int Enc_SetGroupWeight(int a, int b);
-int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Actor *h, int *i);
+int MsAtelRequestMagicCamera(int tag, int monsterId, int camera, int fallback, int fallback2, int restoreVisible, int flags, Actor *caller, int *same);
 BtlChr *MsGetWeapon(int id, int i);
 int MsAttachWeapon(int a, int b);
 int MsGetChrTopPos(int a, float *pos);

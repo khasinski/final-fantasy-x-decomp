@@ -18,7 +18,7 @@ extern char g_MsAtelRequestCameraFmt[], g_MsAtelRequestMagicCameraFmt[], g_MsAte
 extern char g_MsAtelCamRegistFmt[];
 #endif
 
-void MsAtelBindCamera(int unused, int a, int b, int c);
+void MsAtelBindCamera(int unused, int controller, int source, int tag);
 
 void MsAtelRegistInit(void) {
     int i;
@@ -52,32 +52,32 @@ void MsAtelRegistFree(void) {
     MsAtelRegistInit();
 }
 
-int MsAtelRegist(int a, const void *name, ScrBlobQ *script) {
-    int n = g_MsAtelRegistry[a].count;
+int MsAtelRegist(int group, const void *name, ScrBlobQ *script) {
+    int n = g_MsAtelRegistry[group].count;
 
     if (n < 8) {
-        g_MsAtelRegistry[a].count = n + 1;
-        g_MsAtelRegistry[a].scriptFlags[n] = 0;
-        g_MsAtelRegistry[a].scripts[n] = script;
+        g_MsAtelRegistry[group].count = n + 1;
+        g_MsAtelRegistry[group].scriptFlags[n] = 0;
+        g_MsAtelRegistry[group].scripts[n] = script;
         return 0;
     }
     return -1;
 }
 
-void MsAtelSetUp(int n) {
+void MsAtelSetUp(int group) {
     int i;
     int kind;
     AtelCtrlHook cb;
     int work;
     int local;
 
-    for (i = 0; i < g_MsAtelRegistry[n].count; i++) {
-        g_MsAtelRegistry[n].actorBytes += AtelGetActorBufferSize(g_MsAtelRegistry[n].scripts[i]);
-        g_MsAtelRegistry[n].localBytes += AtelGetMyBufferSize(g_MsAtelRegistry[n].scripts[i]);
+    for (i = 0; i < g_MsAtelRegistry[group].count; i++) {
+        g_MsAtelRegistry[group].actorBytes += AtelGetActorBufferSize(g_MsAtelRegistry[group].scripts[i]);
+        g_MsAtelRegistry[group].localBytes += AtelGetMyBufferSize(g_MsAtelRegistry[group].scripts[i]);
     }
-    if (n != 2) {
-        g_MsAtelRegistry[n].actorWork = user_malloc(g_MsAtelRegistry[n].actorBytes, MEM_OWNER_MASA, g_MsAtelActorWorkMemLabel, -1);
-        g_MsAtelRegistry[n].localWork = user_malloc(g_MsAtelRegistry[n].localBytes, MEM_OWNER_MASA, g_MsAtelLocalWorkMemLabel, -1);
+    if (group != 2) {
+        g_MsAtelRegistry[group].actorWork = user_malloc(g_MsAtelRegistry[group].actorBytes, MEM_OWNER_MASA, g_MsAtelActorWorkMemLabel, -1);
+        g_MsAtelRegistry[group].localWork = user_malloc(g_MsAtelRegistry[group].localBytes, MEM_OWNER_MASA, g_MsAtelLocalWorkMemLabel, -1);
     } else {
         g_MsAtelRegistry[2].actorWork = g_MsAtelActorWorkBuf;
         work = (g_MsAtelRegistry[2].actorBytes + 15) / 16 * 16;
@@ -89,7 +89,7 @@ void MsAtelSetUp(int n) {
     }
     kind = 0;
     cb = 0;
-    switch (n) {
+    switch (group) {
     case 0:
         kind = 2;
         cb = MsAtelUpdate0;
@@ -104,7 +104,7 @@ void MsAtelSetUp(int n) {
         break;
     }
     if (cb) {
-        AtelBattleSetUp(g_MsAtelRegistry[n].scripts, g_MsAtelRegistry[n].scriptFlags, g_MsAtelRegistry[n].count, g_MsAtelBattleWorkBuf, g_MsAtelRegistry[n].localWork, g_MsAtelRegistry[n].actorWork, kind, cb);
+        AtelBattleSetUp(g_MsAtelRegistry[group].scripts, g_MsAtelRegistry[group].scriptFlags, g_MsAtelRegistry[group].count, g_MsAtelBattleWorkBuf, g_MsAtelRegistry[group].localWork, g_MsAtelRegistry[group].actorWork, kind, cb);
     }
 }
 
@@ -156,13 +156,13 @@ void MsAtelRequestInit(void) {
     g_MsAtelRequestCount = 0;
 }
 
-void MsAtelRequestAdd(int a, int b, int c, int d) {
+void MsAtelRequestAdd(int controller, int source, int tag, int index) {
     int n = g_MsAtelRequestCount;
     if (n < 16) {
-        g_MsAtelRequestCandidates[n].controller = a;
-        g_MsAtelRequestCandidates[n].source = b;
-        g_MsAtelRequestCandidates[n].tag = c;
-        g_MsAtelRequestCandidates[n].index = d;
+        g_MsAtelRequestCandidates[n].controller = controller;
+        g_MsAtelRequestCandidates[n].source = source;
+        g_MsAtelRequestCandidates[n].tag = tag;
+        g_MsAtelRequestCandidates[n].index = index;
         g_MsAtelRequestCount = n + 1;
     }
 }
@@ -192,43 +192,43 @@ MsAtelTarget *MsAtelFindTarget(MsAtelRequestTable *p, int idx, int *out) {
 
 extern u8 g_BtlChrScriptsReady;
 
-MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
+MsAtelTarget *MsAtelGetHandler(int controller, int source, int tag, int *out) {
     MsAtelTarget *res = 0;
     int off = 0;
-    int sp0 = 0;
+    int entry = 0;
     int i;
 
-    switch (a) {
-    case 2:
-        if ((u32)b >= 2) {
+    switch (controller) {
+    case BTL_SCRIPT_SCENE:
+        if ((u32)source >= 2) {
             return 0;
         }
-        res = MsAtelFindTarget(btl.sceneBanks[b].requests, c, &sp0);
-        for (i = 0; i < b; i++) {
+        res = MsAtelFindTarget(btl.sceneBanks[source].requests, tag, &entry);
+        for (i = 0; i < source; i++) {
             off += btl.sceneBanks[i].actorCount;
         }
         break;
-    case 3:
+    case BTL_SCRIPT_MONSTER:
         if (g_BtlChrScriptsReady == 0) {
             return 0;
         }
         {
-            BtlChr *chr = MsGetChr(b);
-            if (MsBtlChrNumCheck(b) == 0 || chr->file.buffer == 0) {
+            BtlChr *chr = MsGetChr(source);
+            if (MsBtlChrNumCheck(source) == 0 || chr->file.buffer == 0) {
                 return 0;
             }
-            res = MsAtelFindTarget(chr->requests, c, &sp0);
-            for (i = 0; i < b; i++) {
+            res = MsAtelFindTarget(chr->requests, tag, &entry);
+            for (i = 0; i < source; i++) {
                 off += MsGetChr(i)->scriptActorCount;
             }
         }
         break;
-    case 4:
-        if (b != 0 || g_MsAtelCamActive == 0) {
+    case BTL_SCRIPT_CAMERA:
+        if (source != 0 || g_MsAtelCamActive == 0) {
             return 0;
         }
         off = 0;
-        res = MsAtelFindTarget(g_MsAtelCamRequestTable, c, &sp0);
+        res = MsAtelFindTarget(g_MsAtelCamRequestTable, tag, &entry);
         break;
     }
     if (out != 0) {
@@ -261,12 +261,12 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
         for (i = 0; i < g_MsAtelRequestCount; i++) {
             req_val = g_MsAtelRequestCandidates[i].index;
             switch (g_MsAtelRequestCandidates[i].controller) {
-            case 2:
+            case BTL_SCRIPT_SCENE:
                 bin = g_MsAtelRequestCandidates[i].source;
                 kind = 0;
                 found = MsAtelFindTarget(btl.sceneBanks[bin].requests, g_MsAtelRequestCandidates[i].tag, &req_val);
                 break;
-            case 3:
+            case BTL_SCRIPT_MONSTER:
                 {
                     BtlChr *chr;
                     kind = 1;
@@ -275,7 +275,7 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
                     found = MsAtelFindTarget(chr->requests, g_MsAtelRequestCandidates[i].tag, &req_val);
                 }
                 break;
-            case 4:
+            case BTL_SCRIPT_CAMERA:
                 kind = 2;
                 bin = 0;
                 found = MsAtelFindTarget(g_MsAtelCamRequestTable, g_MsAtelRequestCandidates[i].tag, &req_val);
@@ -343,11 +343,11 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
     return res;
 }
 
-int MsAtelParseSysTag(int a, int b, int c) {
+int MsAtelParseSysTag(int controller, int source, int tag) {
     int r = -1;
-    EvGameState *save = AtelChangeCurrentCtrl(a);
+    EvGameState *save = AtelChangeCurrentCtrl(controller);
     int off;
-    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(controller, source, tag, &off);
 
     if (p) {
         int id = p->actor + off;
@@ -361,11 +361,11 @@ int MsAtelParseSysTag(int a, int b, int c) {
     return r;
 }
 
-int MsAtelGetSysReq(int a, int b, int c) {
+int MsAtelGetSysReq(int controller, int source, int tag) {
     int r = -1;
-    EvGameState *save = AtelChangeCurrentCtrl(a);
+    EvGameState *save = AtelChangeCurrentCtrl(controller);
     int off;
-    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(controller, source, tag, &off);
 
     if (p) {
         if (AtelGetRequestLevel(p->actor + off) == 7) {
@@ -376,11 +376,11 @@ int MsAtelGetSysReq(int a, int b, int c) {
     return r;
 }
 
-u8 *MsAtelGetID(int a, int b, int c) {
+u8 *MsAtelGetID(int controller, int source, int tag) {
     u8 *r = 0;
-    EvGameState *save = AtelChangeCurrentCtrl(a);
+    EvGameState *save = AtelChangeCurrentCtrl(controller);
     int off;
-    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(controller, source, tag, &off);
 
     if (p) {
         r = AtelGetBattleIdAdrs(p->actor + off);
@@ -389,14 +389,14 @@ u8 *MsAtelGetID(int a, int b, int c) {
     return r;
 }
 
-int MsAtelSetHandlerByte(int a, int b, int c, int v) {
+int MsAtelSetHandlerByte(int controller, int source, int tag, int chrId) {
     int off;
-    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(controller, source, tag, &off);
 
     if (p) {
-        *AtelGetBattleIdAdrs(p->actor + off) = v;
+        *AtelGetBattleIdAdrs(p->actor + off) = chrId;
 #ifdef FFX_TARGET_SEP28
-        printf(g_MsAtelWeaponFmt, v, p->actor + off);
+        printf(g_MsAtelWeaponFmt, chrId, p->actor + off);
 #endif
         return 1;
     }
@@ -563,45 +563,45 @@ void MsAtelBlur(void) {
     AtelSetCurrentCtrl(h);
 }
 
-int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int *h) {
+int MsAtelRequestCamera(int tag, int monsterId, int camera, int fallback, int restoreVisible, int flags, Actor *caller, int *same) {
     int ret;
-    if (btl.cameraRequestsOff != 0 || (g == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0))) {
+    if (btl.cameraRequestsOff != 0 || (caller == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0))) {
         return -1;
     }
-    if (e != 0) {
+    if (restoreVisible != 0) {
         MsReturnCameraVisible();
     }
     MsAtelRequestInit();
-    if (c != 0xFFFF) {
-        MsAtelRequestAdd(2, 1, a, c);
+    if (camera != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, tag, camera);
     }
-    if (d != 0xFFFF) {
-        MsAtelRequestAdd(2, 1, a, d);
+    if (fallback != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, tag, fallback);
     }
-    if (b != 0xFF && MsGetRamChrMonster(b) != 0) {
-        if (c != 0xFFFF) {
-            MsAtelRequestAdd(3, b, a, c);
+    if (monsterId != 0xFF && MsGetRamChrMonster(monsterId) != 0) {
+        if (camera != 0xFFFF) {
+            MsAtelRequestAdd(BTL_SCRIPT_MONSTER, monsterId, tag, camera);
         }
-        if (d != 0xFFFF) {
-            MsAtelRequestAdd(3, b, a, d);
+        if (fallback != 0xFFFF) {
+            MsAtelRequestAdd(BTL_SCRIPT_MONSTER, monsterId, tag, fallback);
         }
     }
-    if (c != 0xFFFF) {
-        MsAtelRequestAdd(2, 0, a, c);
+    if (camera != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, tag, camera);
     }
-    if (d != 0xFFFF) {
-        MsAtelRequestAdd(2, 0, a, d);
+    if (fallback != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, tag, fallback);
     }
-    ret = MsAtelRequestExe(2, 0, a, f | 4, g, h);
+    ret = MsAtelRequestExe(BTL_SCRIPT_SCENE, 0, tag, flags | 4, caller, same);
 #ifdef FFX_TARGET_SEP28
     if (btl.debugTrace != 0) {
-        printf(g_MsAtelRequestCameraFmt, ret, c, d);
+        printf(g_MsAtelRequestCameraFmt, ret, camera, fallback);
     }
 #endif
     return ret;
 }
 
-int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Actor *h, int *k) {
+int MsAtelRequestMagicCamera(int tag, int monsterId, int camera, int fallback, int fallback2, int restoreVisible, int flags, Actor *caller, int *same) {
     int id;
     int type;
     int base;
@@ -610,14 +610,14 @@ int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Ac
     if (btl.cameraRequestsOff != 0) {
         return -1;
     }
-    if (h == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0)) {
+    if (caller == 0 && (btl.cameraState == 2 || btl.effectCameraOn != 0)) {
         return -1;
     }
-    if (f != 0) {
+    if (restoreVisible != 0) {
         MsReturnCameraVisible();
     }
-    id = c & 0xFFF;
-    type = c >> 12;
+    id = camera & 0xFFF;
+    type = camera >> 12;
     base = 0xFF;
     switch (type) {
     case 2:
@@ -635,44 +635,44 @@ int MsAtelRequestMagicCamera(int a, int b, int c, int d, int e, int f, int g, Ac
     }
     MsAtelRequestInit();
     if (base != 0xFF) {
-        MsAtelRequestAdd(2, 1, base + a, id);
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, base + tag, id);
     }
-    if (d != 0xFFFF) {
-        MsAtelRequestAdd(2, 1, a, d);
+    if (fallback != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, tag, fallback);
     }
-    if (e != 0xFFFF) {
-        MsAtelRequestAdd(2, 1, a, e);
+    if (fallback2 != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, tag, fallback2);
     }
-    if (b != 0xFF && MsGetRamChrMonster(b) != 0) {
+    if (monsterId != 0xFF && MsGetRamChrMonster(monsterId) != 0) {
         if (base != 0xFF) {
-            MsAtelRequestAdd(3, b, base + a, id);
+            MsAtelRequestAdd(BTL_SCRIPT_MONSTER, monsterId, base + tag, id);
         }
-        if (d != 0xFFFF) {
-            MsAtelRequestAdd(3, b, a, d);
+        if (fallback != 0xFFFF) {
+            MsAtelRequestAdd(BTL_SCRIPT_MONSTER, monsterId, tag, fallback);
         }
-        if (e != 0xFFFF) {
-            MsAtelRequestAdd(3, b, a, e);
+        if (fallback2 != 0xFFFF) {
+            MsAtelRequestAdd(BTL_SCRIPT_MONSTER, monsterId, tag, fallback2);
         }
     }
-    if (d != 0xFFFF) {
-        MsAtelRequestAdd(4, 0, a, d);
+    if (fallback != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_CAMERA, 0, tag, fallback);
     }
-    if (e != 0xFFFF) {
-        MsAtelRequestAdd(4, 0, a, e);
+    if (fallback2 != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_CAMERA, 0, tag, fallback2);
     }
     if (base != 0xFF) {
-        MsAtelRequestAdd(2, 0, base + a, id);
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, base + tag, id);
     }
-    if (d != 0xFFFF) {
-        MsAtelRequestAdd(2, 0, a, d);
+    if (fallback != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, tag, fallback);
     }
-    if (e != 0xFFFF) {
-        MsAtelRequestAdd(2, 0, a, e);
+    if (fallback2 != 0xFFFF) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, tag, fallback2);
     }
-    ret = MsAtelRequestExe(2, 0, a, g | 4, h, k);
+    ret = MsAtelRequestExe(BTL_SCRIPT_SCENE, 0, tag, flags | 4, caller, same);
 #ifdef FFX_TARGET_SEP28
     if (btl.debugTrace != 0) {
-        printf(g_MsAtelRequestMagicCameraFmt, ret, c, type, id, base, ret, d, e);
+        printf(g_MsAtelRequestMagicCameraFmt, ret, camera, type, id, base, ret, fallback, fallback2);
     }
 #endif
     return ret;
@@ -689,25 +689,25 @@ s32 MsGetVoiceEventFlag(void) {
 
 extern u8 g_BtlSystemRequestIsVoice;
 
-int MsAtelRequestSystem(int a, int b, Actor *c, int *d) {
+int MsAtelRequestSystem(int event, int flags, Actor *caller, int *same) {
     int res = -1;
 
-    if ((u32)a < 8) {
+    if ((u32)event < 8) {
         g_BtlSystemRequestIsVoice = 0;
         MsAtelRequestInit();
-        MsAtelRequestAdd(2, 1, 0x3E, a);
-        res = MsAtelRequestExe(2, 1, 0x3E, b, c, d);
-    } else if ((u32)(a - 8) < 16) {
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, 0x3E, event);
+        res = MsAtelRequestExe(BTL_SCRIPT_SCENE, 1, 0x3E, flags, caller, same);
+    } else if ((u32)(event - 8) < 16) {
         g_BtlSystemRequestIsVoice = 1;
         if (MsGetVoiceEventFlag() != 0) {
             MsAtelRequestInit();
-            MsAtelRequestAdd(2, 1, 0x3F, a);
-            MsAtelRequestAdd(2, 0, 0x3F, a);
-            res = MsAtelRequestExe(2, 0, 0x3F, b, c, d);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, 0x3F, event);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, 0x3F, event);
+            res = MsAtelRequestExe(BTL_SCRIPT_SCENE, 0, 0x3F, flags, caller, same);
         } else {
             MsAtelRequestInit();
-            MsAtelRequestAdd(2, 1, 0x3F, a);
-            res = MsAtelRequestExe(2, 1, 0x3F, b, c, d);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, 0x3F, event);
+            res = MsAtelRequestExe(BTL_SCRIPT_SCENE, 1, 0x3F, flags, caller, same);
         }
     }
     return res;
@@ -718,17 +718,17 @@ s32 MsAtelRequestSystemCheckExe(s32 eventIndex, s32 flags, Actor *caller, int *s
     s32 result;
 
     MsAtelRequestInit();
-    MsAtelRequestAdd(2, 1, 0x6C, eventIndex);
-    if (MsAtelRequestExe(2, 1, 0x6C, flags, caller, sameActor) >= 0)
+    MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, 0x6C, eventIndex);
+    if (MsAtelRequestExe(BTL_SCRIPT_SCENE, 1, 0x6C, flags, caller, sameActor) >= 0)
     {
         MsAtelParseSysTag(2, 1, 0x6C);
     }
     if (MsGetVoiceEventFlag() != 0)
     {
         MsAtelRequestInit();
-        MsAtelRequestAdd(2, 1, 0x89, eventIndex);
-        MsAtelRequestAdd(2, 0, 0x89, eventIndex);
-        result = MsAtelRequestExe(2, 0, 0x89, flags, caller, sameActor);
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, 0x89, eventIndex);
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, 0x89, eventIndex);
+        result = MsAtelRequestExe(BTL_SCRIPT_SCENE, 0, 0x89, flags, caller, sameActor);
         if (result >= 0)
         {
             MsAtelParseSysTag(2, 0, 0x89);
@@ -737,8 +737,8 @@ s32 MsAtelRequestSystemCheckExe(s32 eventIndex, s32 flags, Actor *caller, int *s
     else
     {
         MsAtelRequestInit();
-        MsAtelRequestAdd(2, 1, 0x89, eventIndex);
-        result = MsAtelRequestExe(2, 1, 0x89, flags, caller, sameActor);
+        MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, 0x89, eventIndex);
+        result = MsAtelRequestExe(BTL_SCRIPT_SCENE, 1, 0x89, flags, caller, sameActor);
         if (result >= 0)
         {
             MsAtelParseSysTag(2, 1, 0x89);
@@ -747,10 +747,10 @@ s32 MsAtelRequestSystemCheckExe(s32 eventIndex, s32 flags, Actor *caller, int *s
     return result;
 }
 
-void MsAtelActorWorkInit(int a, int b, int c) {
+void MsAtelActorWorkInit(int controller, int source, int tag) {
     int off;
-    EvGameState *save = AtelChangeCurrentCtrl(a);
-    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
+    EvGameState *save = AtelChangeCurrentCtrl(controller);
+    MsAtelTarget *p = MsAtelGetHandler(controller, source, tag, &off);
 
     if (p) {
         AtelInitInternalActorWork(p->actor + off);
@@ -758,32 +758,32 @@ void MsAtelActorWorkInit(int a, int b, int c) {
     AtelSetCurrentCtrl(save);
 }
 
-void MsAtelBindCamera(int unused, int a, int b, int c) {
+void MsAtelBindCamera(int unused, int controller, int source, int tag) {
     int off;
-    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(controller, source, tag, &off);
 
     if (p) {
         MsBindCamera(AtelGetBasicWork(p->actor + off), 2, 0);
 #ifdef FFX_TARGET_SEP28
-        printf(g_MsAtelBindCameraFmt, a, b, p->actor, off);
+        printf(g_MsAtelBindCameraFmt, controller, source, p->actor, off);
 #endif
     }
 }
 
-void MsAtelCameraPriority(int a, int b, int c, int v) {
+void MsAtelCameraPriority(int controller, int source, int tag, int priorityOffset) {
     int off;
-    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
-    int *q;
+    MsAtelTarget *p = MsAtelGetHandler(controller, source, tag, &off);
+    int *cameraId;
 
     if (p) {
-        q = AtelGetCameraWorkAdrs(AtelGetBasicWork(p->actor + off));
-        if (*q) {
-            MsCameraPriority(*q, v);
+        cameraId = AtelGetCameraWorkAdrs(AtelGetBasicWork(p->actor + off));
+        if (*cameraId) {
+            MsCameraPriority(*cameraId, priorityOffset);
         }
     }
 }
 
-int MsAtelRequestCancel(s32 a, s32 b, s32 c)
+int MsAtelRequestCancel(s32 controller, s32 source, s32 tag)
 {
     int base;
     int result;
@@ -791,8 +791,8 @@ int MsAtelRequestCancel(s32 a, s32 b, s32 c)
     MsAtelTarget *entry;
 
     result = -1;
-    saved = AtelChangeCurrentCtrl(a);
-    entry = MsAtelGetHandler(a, b, c, &base);
+    saved = AtelChangeCurrentCtrl(controller);
+    entry = MsAtelGetHandler(controller, source, tag, &base);
     if (entry != 0)
     {
         result = 0;

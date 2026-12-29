@@ -112,7 +112,7 @@ void MsCameraInit(void)
     MsAtelCameraInit();
 }
 
-int MsCamSetBtl(u32 h, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCameraTrack *other_rec, MsCameraArea *other_area);
+int MsCamSetBtl(u32 cameraId, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCameraTrack *other_rec, MsCameraArea *other_area);
 void MsScaleAboutPoint(float *a, float *b, float *c);
 s8 MsBattleSpecialCameraKind(void);
 void MsSpCameraProcess(float *at, float *eye, V2Vec4 *up);
@@ -357,9 +357,9 @@ static inline float ms_add_angle_delta(float base, float delta)
 }
 
 /* The angle equal to b that lies nearest to a */
-float MsNearRag(float a, float b)
+float MsNearRag(float reference, float angle)
 {
-    return ms_add_angle_delta(a, ms_wrap_angle(b - a));
+    return ms_add_angle_delta(reference, ms_wrap_angle(angle - reference));
 }
 
 int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start)
@@ -436,42 +436,42 @@ s32 MsCameraFindTopSlot(s32 id) {
     return best;
 }
 
-u32 MsCameraIDClearPriorityHi(u32 a) {
-    u32 hi = (a >> 16) & 0xF;
-    a &= 0xFF00FFFF;
-    return a | (hi << 16);
+u32 MsCameraIDClearPriorityHi(u32 id) {
+    u32 hi = (id >> 16) & 0xF;
+    id &= 0xFF00FFFF;
+    return id | (hi << 16);
 }
 
-int MsCameraIDcheck(u32 h)
+int MsCameraIDcheck(u32 id)
 {
-    int i = h & 0xFF;
+    int camera = id & 0xFF;
     int k;
 
-    if (((h >> 16) & 0xFF) == 0) {
+    if (((id >> 16) & 0xFF) == 0) {
         for (k = 0; k < 4; k++) {
-            if ((g_MsCameras[i].slot[k].id & 0xFF0000) != 0 && g_MsCameras[i].slot[k].suspended == 0) {
+            if ((g_MsCameras[camera].slot[k].id & 0xFF0000) != 0 && g_MsCameras[camera].slot[k].suspended == 0) {
                 return 0;
             }
         }
         return -1;
     }
     for (k = 0; k < 4; k++) {
-        if (g_MsCameras[i].slot[k].id == h && g_MsCameras[i].slot[k].suspended == 0) {
+        if (g_MsCameras[camera].slot[k].id == id && g_MsCameras[camera].slot[k].suspended == 0) {
             return -1;
         }
     }
     return 0;
 }
 
-int MsCameraGetID(int a) {
-    u8 id = a;
+int MsCameraGetID(int camera) {
+    u8 id = camera;
     int k = MsCameraFindTopSlot(id);
 
     return g_MsCameras[id].slot[k].disabled != 0 || g_MsCameras[id].slot[k].suspended != 0 ? 0 : g_MsCameras[id].slot[k].id;
 }
 
-int MsCameraGetNum(int a) {
-    u8 k = (u32)MsCameraGetID(a) >> 16;
+int MsCameraGetNum(int camera) {
+    u8 k = (u32)MsCameraGetID(camera) >> 16;
     int r = -1;
 
     switch (k) {
@@ -491,8 +491,8 @@ int MsCameraGetNum(int a) {
     return r;
 }
 
-int MsCameraIsCurrentID(int a) {
-    return MsCameraGetID(a) == a ? -1 : 0;
+int MsCameraIsCurrentID(int id) {
+    return MsCameraGetID(id) == id ? -1 : 0;
 }
 
 /* Camera handle: (owner << 24) + (kind << 16) + (slot << 8) + camera */
@@ -577,20 +577,20 @@ void MsCameraSleep(int id, int on) {
     }
 }
 
-void MsCameraPriority(int id, int v) {
+void MsCameraPriority(int id, int offset) {
     int i;
 
     if (g_MsCameraPriorityMask == 0) {
         for (i = 0; i < 4; i++) {
             if (g_MsCameras[id & 0xFF].slot[i].id == id) {
-                g_MsCameras[id & 0xFF].slot[i].priorityOffset = v;
+                g_MsCameras[id & 0xFF].slot[i].priorityOffset = offset;
             }
         }
     }
 }
 
-void MsCameraPriorityMask(int v) {
-    g_MsCameraPriorityMask = v;
+void MsCameraPriorityMask(int on) {
+    g_MsCameraPriorityMask = on;
 }
 
 int MsSetCheckChange(int id, int which, int flag, int kind)
@@ -637,23 +637,23 @@ int MsSetCheckChange(int id, int which, int flag, int kind)
     return 0;
 }
 
-void MsCameraSetFadeSkipMask(int a, int b, int v) {
-    if (MsCameraIDcheck(a)) {
+void MsCameraSetFadeSkipMask(int id, int which, int mask) {
+    if (MsCameraIDcheck(id)) {
         MsCameraTrack *r;
         int index;
         int slot;
         MsCameraArea *area;
 
-        index = a & 0xFF;
-        slot = (a & 0xFF00) >> 8;
-        b &= 1;
-        r = &g_MsCameraTracks[index].rec[b];
+        index = id & 0xFF;
+        slot = (id & 0xFF00) >> 8;
+        which &= 1;
+        r = &g_MsCameraTracks[index].rec[which];
         area = &r->area[slot];
-        area->fadeSkipMask = v;
+        area->fadeSkipMask = mask;
     }
 }
 
-void Cam_SetPolar(int h, int which, float x, float y, float z) {
+void Cam_SetPolar(int id, int which, float x, float y, float z) {
     MsCameraTrack *rec;
     MsCameraArea *area;
     int r;
@@ -661,18 +661,18 @@ void Cam_SetPolar(int h, int which, float x, float y, float z) {
     float fx = x;
     float fy = y;
 
-    if (MsCameraIDcheck(h)) {
+    if (MsCameraIDcheck(id)) {
         which &= 1;
-        rec = &g_MsCameraTracks[h & 0xFF].rec[which];
-        area = &rec->area[(h & 0xFF00) >> 8];
+        rec = &g_MsCameraTracks[id & 0xFF].rec[which];
+        area = &rec->area[(id & 0xFF00) >> 8];
         area->polar = 1;
         area->mode = CAMERA_POLAR;
         area->fadeSkipMask = 0;
         area->polarPoint[0] = fx;
         area->polarPoint[1] = fy;
         area->polarPoint[2] = fz;
-        r = MsCameraGetID(h);
-        if (r == h) {
+        r = MsCameraGetID(id);
+        if (r == id) {
             rec->goalPolar[2] = fz;
             rec->goalPolar[0] = fx;
             rec->goalPolar[1] = fy;
@@ -682,7 +682,7 @@ void Cam_SetPolar(int h, int which, float x, float y, float z) {
     }
 }
 
-void MsCameraSetAtelYaw(int h, int which, float x, float y, float z, float unused)
+void MsCameraSetAtelYaw(int id, int which, float x, float y, float z, float unused)
 {
     MsCameraTrack *rec;
     MsCameraArea *area;
@@ -690,20 +690,20 @@ void MsCameraSetAtelYaw(int h, int which, float x, float y, float z, float unuse
     int ow;
     int r;
 
-    if (MsCameraIDcheck(h)) {
+    if (MsCameraIDcheck(id)) {
         which &= 1;
         ow = (which == 0) ? 1 : 0;
-        rec = &g_MsCameraTracks[h & 0xFF].rec[which];
-        area = &rec->area[(h & 0xFF00) >> 8];
-        other = &g_MsCameraTracks[h & 0xFF].rec[ow].area[(h & 0xFF00) >> 8];
+        rec = &g_MsCameraTracks[id & 0xFF].rec[which];
+        area = &rec->area[(id & 0xFF00) >> 8];
+        other = &g_MsCameraTracks[id & 0xFF].rec[ow].area[(id & 0xFF00) >> 8];
         area->polar = 1;
         area->mode = CAMERA_ACTOR_YAW;
         area->polarPoint[0] = x;
         area->polarPoint[1] = y;
         area->polarPoint[2] = z;
         area->fadeSkipMask = 0;
-        r = MsCameraGetID(h);
-        if (r == h) {
+        r = MsCameraGetID(id);
+        if (r == id) {
             MsCameraAtelYaw(rec, area, other);
             MsSetCheckChange(r, which, 1, 0);
         }
@@ -732,18 +732,18 @@ void MsCameraAtelYaw(MsCameraTrack *rec, MsCameraArea *area, MsCameraArea *other
     rec->goalPolar[2] = area->polarPoint[2];
 }
 
-void MsCameraSetSpline(s32 h, s32 which, ScriptSpline *path, float start, float step, s32 flags)
+void MsCameraSetSpline(s32 id, s32 which, ScriptSpline *path, float start, float step, s32 flags)
 {
     MsCameraArea *area;
     MsCameraState *state;
     MsCameraTrack *record;
     s32 current;
 
-    if (MsCameraIDcheck(h) && path != 0) {
+    if (MsCameraIDcheck(id) && path != 0) {
         which &= 1;
-        state = &g_MsCameras[h & 0xFF];
+        state = &g_MsCameras[id & 0xFF];
         record = &state->rec[which];
-        area = &record->area[(h & 0xFF00) >> 8];
+        area = &record->area[(id & 0xFF00) >> 8];
         area->obj = path;
         area->mode = CAMERA_SPLINE_MOVE;
         area->splineFlags = flags;
@@ -751,15 +751,15 @@ void MsCameraSetSpline(s32 h, s32 which, ScriptSpline *path, float start, float 
         area->splineStep = step;
         area->fadeSkipMask = 0;
         area->polar = 0;
-        current = MsCameraGetID(h);
-        if (current == h) {
+        current = MsCameraGetID(id);
+        if (current == id) {
             MsCameraSplineMove(current, which, state, record, area);
             MsSetCheckChange(current, which, 0, 0);
         }
     }
 }
 
-void MsCameraSetRoll(s32 handle, float roll);
+void MsCameraSetRoll(s32 id, float roll);
 
 void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *rec, MsCameraArea *area)
 {
@@ -808,22 +808,22 @@ void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *
     }
 }
 
-void MsCameraSetSpline2(int h, int which, ScriptSpline *path, int flags) {
+void MsCameraSetSpline2(int id, int which, ScriptSpline *path, int flags) {
     MsCameraTrack *record;
     MsCameraArea *area;
     int current;
 
-    if (MsCameraIDcheck(h) != 0 && path != 0) {
+    if (MsCameraIDcheck(id) != 0 && path != 0) {
         which &= 1;
-        record = &g_MsCameraTracks[h & 0xFF].rec[which];
-        area = &record->area[(h & 0xFF00) >> 8];
+        record = &g_MsCameraTracks[id & 0xFF].rec[which];
+        area = &record->area[(id & 0xFF00) >> 8];
         area->obj = path;
         area->mode = CAMERA_SPLINE_NEAREST;
         area->splineFlags = flags;
         area->fadeSkipMask = 0;
         area->polar = 0;
-        current = MsCameraGetID(h);
-        if (current == h) {
+        current = MsCameraGetID(id);
+        if (current == id) {
             MsCameraSplinePos(current, which, record, area, area);
             MsSetCheckChange(current, which, 0, 0);
         }
@@ -844,15 +844,15 @@ void MsCameraSplinePos(int id, int which, MsCameraTrack *rec, MsCameraArea *area
     rec->otherHeightOffset = 0.0f;
 }
 
-void Cam_AddPolar(int h, int which, float x, float y, float z)
+void Cam_AddPolar(int id, int which, float x, float y, float z)
 {
     MsCameraTrack *rec;
     MsCameraArea *area;
 
-    if (MsCameraIDcheck(h)) {
+    if (MsCameraIDcheck(id)) {
         which &= 1;
-        rec = &g_MsCameraTracks[h & 0xFF].rec[which];
-        area = &rec->area[(h & 0xFF00) >> 8];
+        rec = &g_MsCameraTracks[id & 0xFF].rec[which];
+        area = &rec->area[(id & 0xFF00) >> 8];
         area->fadeSkipMask = 0;
         if (area->polar == 0) {
             MsVectorRect2Polar(rec->goal, rec->origin, &area->polarPoint[0], &area->polarPoint[1], &area->polarPoint[2]);
@@ -862,55 +862,55 @@ void Cam_AddPolar(int h, int which, float x, float y, float z)
         area->polarPoint[0] += x;
         area->polarPoint[1] += y;
         area->polarPoint[2] += z;
-        if (MsCameraGetID(h) == h) {
+        if (MsCameraGetID(id) == id) {
             rec->otherHeightOffset = 0.0f;
             rec->goalPolar[0] = area->polarPoint[0];
             rec->goalPolar[1] = area->polarPoint[1];
             rec->goalPolar[2] = area->polarPoint[2];
-            MsSetCheckChange(h, which, 1, 0);
+            MsSetCheckChange(id, which, 1, 0);
         }
     }
 }
 
-void MsCameraSetRect(int h, int which, void *v) {
+void MsCameraSetRect(int id, int which, void *point) {
     MsCameraTrack *record;
     MsCameraArea *area;
     int current;
 
-    if (MsCameraIDcheck(h)) {
+    if (MsCameraIDcheck(id)) {
         which &= 1;
-        record = &g_MsCameraTracks[h & 0xFF].rec[which];
-        area = &record->area[(h & 0xFF00) >> 8];
+        record = &g_MsCameraTracks[id & 0xFF].rec[which];
+        area = &record->area[(id & 0xFF00) >> 8];
         area->mode = CAMERA_RECT;
         area->fadeSkipMask = 0;
         area->polar = 0;
-        MMI_COPY_VEC_T0(area->point, v);
-        current = MsCameraGetID(h);
-        if (current == h) {
+        MMI_COPY_VEC_T0(area->point, point);
+        current = MsCameraGetID(id);
+        if (current == id) {
             record->otherHeightOffset = 0.0f;
-            MMI_COPY_VEC_T0(record->goal, v);
+            MMI_COPY_VEC_T0(record->goal, point);
             MsSetCheckChange(current, which, 0, 0);
         }
     }
 }
 
-void MsCameraSetAct(int h, int which, int firstActor, int secondActor, void *offset) {
+void MsCameraSetAct(int id, int which, int firstActor, int secondActor, void *offset) {
     MsCameraTrack *record;
     MsCameraArea *area;
     int current;
 
-    if (MsCameraIDcheck(h)) {
+    if (MsCameraIDcheck(id)) {
         which &= 1;
-        record = &g_MsCameraTracks[h & 0xFF].rec[which];
-        area = &record->area[(h & 0xFF00) >> 8];
+        record = &g_MsCameraTracks[id & 0xFF].rec[which];
+        area = &record->area[(id & 0xFF00) >> 8];
         area->mode = CAMERA_ACTOR_FOCUS;
         area->actorIds[0] = firstActor;
         area->actorIds[1] = secondActor;
         area->fadeSkipMask = 0;
         area->polar = 0;
         MMI_COPY_VEC_T0(area->point, offset);
-        current = MsCameraGetID(h);
-        if (current == h) {
+        current = MsCameraGetID(id);
+        if (current == id) {
             MsCameraAtelFocus(record, area);
             MsSetCheckChange(current, which, 0, 0);
         }
@@ -962,16 +962,16 @@ void MsCameraAtelFocus(MsCameraTrack *rec, MsCameraArea *area) {
     rec->otherHeightOffset = 0.0f;
 }
 
-void MsCameraSetAimPolar(int h, int which, float x, float z, float pitch, float pitchDivisor, float radius, float radiusDivisor)
+void MsCameraSetAimPolar(int id, int which, float x, float z, float pitch, float pitchDivisor, float radius, float radiusDivisor)
 {
     MsCameraTrack *rec;
     MsCameraArea *area;
     int r;
 
-    if (MsCameraIDcheck(h)) {
+    if (MsCameraIDcheck(id)) {
         which &= 1;
-        rec = &g_MsCameraTracks[h & 0xFF].rec[which];
-        area = &rec->area[(h & 0xFF00) >> 8];
+        rec = &g_MsCameraTracks[id & 0xFF].rec[which];
+        area = &rec->area[(id & 0xFF00) >> 8];
         area->polar = 1;
         area->mode = CAMERA_AIM_XZ;
         area->point[0] = x;
@@ -981,8 +981,8 @@ void MsCameraSetAimPolar(int h, int which, float x, float z, float pitch, float 
         area->aim.pitchDivisor = pitchDivisor;
         area->aim.radiusDivisor = radiusDivisor;
         area->fadeSkipMask = 0;
-        r = MsCameraGetID(h);
-        if (r == h) {
+        r = MsCameraGetID(id);
+        if (r == id) {
             MsCameraAimPolar(rec, area);
             MsSetCheckChange(r, which, 1, 0);
         }
@@ -1005,15 +1005,15 @@ void MsCameraAimPolar(MsCameraTrack *rec, MsCameraArea *area) {
     rec->otherHeightOffset = 0.0f;
 }
 
-void MsCameraSetAimPolar2(int h, int which, int mode, float x, float y, float z, float pitchDivisor, float radius, float radiusDivisor)
+void MsCameraSetAimPolar2(int id, int which, int mode, float x, float y, float z, float pitchDivisor, float radius, float radiusDivisor)
 {
     MsCameraTrack *rec;
     MsCameraArea *area;
 
-    if (MsCameraIDcheck(h)) {
+    if (MsCameraIDcheck(id)) {
         which &= 1;
-        rec = &g_MsCameraTracks[h & 0xFF].rec[which];
-        area = &rec->area[(h & 0xFF00) >> 8];
+        rec = &g_MsCameraTracks[id & 0xFF].rec[which];
+        area = &rec->area[(id & 0xFF00) >> 8];
         area->polar = 1;
         area->fadeSkipMask = 0;
         if (mode) {
@@ -1027,13 +1027,13 @@ void MsCameraSetAimPolar2(int h, int which, int mode, float x, float y, float z,
         area->polarPoint[2] = radius;
         area->aim.pitchDivisor = pitchDivisor;
         area->aim.radiusDivisor = radiusDivisor;
-        if (MsCameraGetID(h) == h) {
+        if (MsCameraGetID(id) == id) {
             if (mode) {
                 MsCameraAimPolar3(rec, area);
             } else {
                 MsCameraAimPolar2(rec, area);
             }
-            MsSetCheckChange(h, which, 1, 0);
+            MsSetCheckChange(id, which, 1, 0);
         }
     }
 }
@@ -1068,47 +1068,47 @@ void MsCameraAimPolar3(MsCameraTrack *rec, MsCameraArea *area) {
     rec->otherHeightOffset = 0.0f;
 }
 
-void MsCameraSetRoll(s32 h, float v) {
+void MsCameraSetRoll(s32 id, float roll) {
     MsCameraState *p;
     MsCameraArea *area;
     struct MsCameraSlotParams *e;
     s32 cur;
 
-    if (MsCameraIDcheck(h) != 0) {
-        p = &g_MsCameras[h & 0xFF];
-        area = &g_MsCameras[h & 0xFF].rec[1].area[(h & 0xFF00) >> 8];
-        e = &p->slotParams[(h & 0xFF00) >> 8];
+    if (MsCameraIDcheck(id) != 0) {
+        p = &g_MsCameras[id & 0xFF];
+        area = &g_MsCameras[id & 0xFF].rec[1].area[(id & 0xFF00) >> 8];
+        e = &p->slotParams[(id & 0xFF00) >> 8];
         area->fadeSkipMask = 0;
-        e->roll = v;
-        cur = MsCameraGetID(h);
-        if (cur == h) {
-            p->goalRoll = v;
+        e->roll = roll;
+        cur = MsCameraGetID(id);
+        if (cur == id) {
+            p->goalRoll = roll;
             MsSetCheckChange(cur, 1, 0, 1);
         }
     }
 }
 
-void MsCameraSetScrDpt(s32 h, float v) {
+void MsCameraSetScrDpt(s32 id, float depth) {
     MsCameraState *p;
     MsCameraArea *area;
     struct MsCameraSlotParams *e;
     s32 cur;
 
-    if (MsCameraIDcheck(h) != 0) {
-        p = &g_MsCameras[h & 0xFF];
-        area = &g_MsCameras[h & 0xFF].rec[1].area[(h & 0xFF00) >> 8];
-        e = &p->slotParams[(h & 0xFF00) >> 8];
+    if (MsCameraIDcheck(id) != 0) {
+        p = &g_MsCameras[id & 0xFF];
+        area = &g_MsCameras[id & 0xFF].rec[1].area[(id & 0xFF00) >> 8];
+        e = &p->slotParams[(id & 0xFF00) >> 8];
         area->fadeSkipMask = 0;
-        e->screenDepth = v;
-        cur = MsCameraGetID(h);
-        if (cur == h) {
-            p->goalScreenDepth = v;
+        e->screenDepth = depth;
+        cur = MsCameraGetID(id);
+        if (cur == id) {
+            p->goalScreenDepth = depth;
             MsSetCheckChange(cur, 1, 0, 2);
         }
     }
 }
 
-void MsCameraSetFocusEnable(int id, int v)
+void MsCameraSetFocusEnable(int id, int on)
 {
     MsCameraState *p;
     struct MsCameraSlotParams *e;
@@ -1117,29 +1117,29 @@ void MsCameraSetFocusEnable(int id, int v)
         p = &g_MsCameras[id & 0xFF];
         e = &p->slotParams[(id & 0xFF00) >> 8];
         p->focusSet = 1;
-        if (v < 0) {
-            v = e->focusOn | 2;
+        if (on < 0) {
+            on = e->focusOn | 2;
         }
-        e->focusOn = v;
+        e->focusOn = on;
         if (MsCameraGetID(id) == id) {
-            p->focusOn = v;
+            p->focusOn = on;
         }
     }
 }
 
-void MsCameraSetFocus(int h, int which, int v)
+void MsCameraSetFocus(int id, int which, int range)
 {
     MsCameraState *p;
     struct MsCameraSlotParams *e;
 
-    if (MsCameraIDcheck(h) != 0) {
-        p = &g_MsCameras[h & 0xFF];
+    if (MsCameraIDcheck(id) != 0) {
+        p = &g_MsCameras[id & 0xFF];
         which &= 1;
         p->focusSet = 1;
-        e = &p->slotParams[(h & 0xFF00) >> 8];
-        e->focusRange[which] = v;
-        if (MsCameraGetID(h) == h) {
-            p->focusRange[which] = v;
+        e = &p->slotParams[(id & 0xFF00) >> 8];
+        e->focusRange[which] = range;
+        if (MsCameraGetID(id) == id) {
+            p->focusRange[which] = range;
         }
     }
 }
@@ -1266,16 +1266,16 @@ void MsCameraTargetPolar(MsCameraTrack *rec, MsCameraArea *area) {
     area->polarPoint[0] += area->aim.yawOffset;
 }
 
-void MsCameraAddLineFilter(int a, int b, int hard, float x1, float z1, float x2, float z2, float k)
+void MsCameraAddLineFilter(int id, int which, int hard, float x1, float z1, float x2, float z2, float strength)
 {
     MsCameraArea *area;
     R2Limit *l;
     float dx;
     float dz;
 
-    if (MsCameraIDcheck(a)) {
-        b &= 1;
-        area = &g_MsCameraTracks[a & 0xFF].rec[b].area[(a & 0xFF00) >> 8];
+    if (MsCameraIDcheck(id)) {
+        which &= 1;
+        area = &g_MsCameraTracks[id & 0xFF].rec[which].area[(id & 0xFF00) >> 8];
         if (area->nlim < 5) {
             l = &area->lim[area->nlim];
             if (hard) {
@@ -1283,7 +1283,7 @@ void MsCameraAddLineFilter(int a, int b, int hard, float x1, float z1, float x2,
             } else {
                 l->type = LIMIT_LINE_SOFT;
             }
-            l->k = k;
+            l->k = strength;
             l->x = x1;
             l->z = z1;
             dx = x2 - x1;
@@ -1297,13 +1297,13 @@ void MsCameraAddLineFilter(int a, int b, int hard, float x1, float z1, float x2,
     }
 }
 
-void MsCameraAddYFilter(int a, int b, int ceil, float lo, float hi, float k) {
+void MsCameraAddYFilter(int id, int which, int ceil, float lo, float hi, float strength) {
     MsCameraArea *area;
     R2Limit *l;
 
-    if (MsCameraIDcheck(a)) {
-        b &= 1;
-        area = &g_MsCameraTracks[a & 0xFF].rec[b].area[(a & 0xFF00) >> 8];
+    if (MsCameraIDcheck(id)) {
+        which &= 1;
+        area = &g_MsCameraTracks[id & 0xFF].rec[which].area[(id & 0xFF00) >> 8];
         if (area->nlim < 5) {
             l = &area->lim[area->nlim];
             if (ceil) {
@@ -1313,19 +1313,19 @@ void MsCameraAddYFilter(int a, int b, int ceil, float lo, float hi, float k) {
             }
             l->x = lo;
             l->z = hi;
-            l->k = k;
+            l->k = strength;
             area->nlim++;
         }
     }
 }
 
-void MsCameraSetSplineFilter(int a, int b, ScriptSpline *obj, float f, int type) {
+void MsCameraSetSplineFilter(int id, int which, ScriptSpline *obj, float distanceScale, int type) {
     MsCameraArea *area;
     R2Limit *l;
 
-    if (MsCameraIDcheck(a)) {
-        b &= 1;
-        area = &g_MsCameraTracks[a & 0xFF].rec[b].area[(a & 0xFF00) >> 8];
+    if (MsCameraIDcheck(id)) {
+        which &= 1;
+        area = &g_MsCameraTracks[id & 0xFF].rec[which].area[(id & 0xFF00) >> 8];
         if (area->nlim < 5) {
             l = &area->lim[area->nlim];
             if (type == 3) {
@@ -1336,7 +1336,7 @@ void MsCameraSetSplineFilter(int a, int b, ScriptSpline *obj, float f, int type)
                 l->type = LIMIT_SPLINE;
             }
             area->obj = obj;
-            area->splineDistanceScale = f;
+            area->splineDistanceScale = distanceScale;
             area->nlim++;
             area->initNearest = 1;
             area->nearestT = 0.0f;
@@ -1344,26 +1344,26 @@ void MsCameraSetSplineFilter(int a, int b, ScriptSpline *obj, float f, int type)
     }
 }
 
-void MsCameraResetFilter(int a, int b) {
-    if (MsCameraIDcheck(a)) {
-        b &= 1;
-        g_MsCameras[a & 0xFF].rec[b].area[(a & 0xFF00) >> 8].nlim = 0;
+void MsCameraResetFilter(int id, int which) {
+    if (MsCameraIDcheck(id)) {
+        which &= 1;
+        g_MsCameras[id & 0xFF].rec[which].area[(id & 0xFF00) >> 8].nlim = 0;
     }
 }
 
-void MsCameraSleepFilter(int a, int b, int c) {
-    if (MsCameraIDcheck(a)) {
+void MsCameraSleepFilter(int id, int which, int disabled) {
+    if (MsCameraIDcheck(id)) {
         MsCameraTrack *r;
         int index;
         int slot;
         MsCameraArea *area;
 
-        index = a & 0xFF;
-        slot = (a & 0xFF00) >> 8;
-        b &= 1;
-        r = &g_MsCameraTracks[index].rec[b];
+        index = id & 0xFF;
+        slot = (id & 0xFF00) >> 8;
+        which &= 1;
+        r = &g_MsCameraTracks[index].rec[which];
         area = &r->area[slot];
-        area->limitsDisabled = c & 1;
+        area->limitsDisabled = disabled & 1;
     }
 }
 
@@ -1543,7 +1543,7 @@ void MsCameraSetStartPos(MsCameraState *cam, MsCameraTrack *rec, MsCameraArea *a
     }
 }
 
-void MsCameraSetMoveFrame(int id, int which, int c, int total, int mode) {
+void MsCameraSetMoveFrame(int id, int which, int polar, int total, int mode) {
     int r;
     int i;
     MsCameraState *cam;
@@ -1555,7 +1555,7 @@ void MsCameraSetMoveFrame(int id, int which, int c, int total, int mode) {
         which &= 1;
         cam = &g_MsCameras[r & 0xFF];
         rec = &cam->rec[which];
-        rec->polarFade = c;
+        rec->polarFade = polar;
         area = &rec->area[(r & 0xFF00) >> 8];
         if (which == 0) {
             cam = 0;
@@ -1580,7 +1580,7 @@ void MsCameraSetMoveFrame(int id, int which, int c, int total, int mode) {
     }
 }
 
-void MsCameraSetMoveAcc(int id, int which, int c, int t0, int t1, int t2, int h4) {
+void MsCameraSetMoveAcc(int id, int which, int polar, int t0, int t1, int t2, int startDivisor) {
     int r;
     int i;
     MsCameraState *cam;
@@ -1592,7 +1592,7 @@ void MsCameraSetMoveAcc(int id, int which, int c, int t0, int t1, int t2, int h4
         which &= 1;
         cam = &g_MsCameras[r & 0xFF];
         rec = &cam->rec[which];
-        rec->polarFade = c;
+        rec->polarFade = polar;
         area = &rec->area[(r & 0xFF00) >> 8];
         if (which == 0) {
             cam = 0;
@@ -1602,7 +1602,7 @@ void MsCameraSetMoveAcc(int id, int which, int c, int t0, int t1, int t2, int h4
                     cam->viewFade[i].mode = FADE_ACCEL;
                     cam->viewFade[i].total = t0 + t1 + t2;
                     cam->viewFade[i].time = 0;
-                    cam->viewFade[i].startDivisor = h4;
+                    cam->viewFade[i].startDivisor = startDivisor;
                     cam->viewFade[i].t0 = t0;
                     cam->viewFade[i].t1 = t1;
                     cam->viewFade[i].t2 = t2;
@@ -1614,7 +1614,7 @@ void MsCameraSetMoveAcc(int id, int which, int c, int t0, int t1, int t2, int h4
                 rec->fade[i].mode = FADE_ACCEL;
                 rec->fade[i].total = t0 + t1 + t2;
                 rec->fade[i].time = 0;
-                rec->fade[i].startDivisor = h4;
+                rec->fade[i].startDivisor = startDivisor;
                 rec->fade[i].t0 = t0;
                 rec->fade[i].t1 = t1;
                 rec->fade[i].t2 = t2;
@@ -1625,43 +1625,43 @@ void MsCameraSetMoveAcc(int id, int which, int c, int t0, int t1, int t2, int h4
     }
 }
 
-void MsCameraSetMoveDivide(int id, int which, float a, float b, float c, float d) {
+void MsCameraSetMoveDivide(int id, int which, float divisorX, float divisorY, float divisorZ, float divisorRoll) {
     MsCameraArea *area;
 
     if (MsCameraIDcheck(id)) {
         which &= 1;
         area = &g_MsCameraTracks[id & 0xFF].rec[which].area[(id & 0xFF00) >> 8];
-        area->smoothing.f[0] = a;
-        area->smoothing.f[1] = b;
-        area->smoothing.f[2] = c;
-        area->smoothing.f[3] = d;
+        area->smoothing.f[0] = divisorX;
+        area->smoothing.f[1] = divisorY;
+        area->smoothing.f[2] = divisorZ;
+        area->smoothing.f[3] = divisorRoll;
     }
 }
 
-void MsCameraSetShakeOffsetNow(int i, float x, float y, float z) {
-    MsCameraTrack *r = &ms_camera_now->rec[i & 1];
+void MsCameraSetShakeOffsetNow(int which, float x, float y, float z) {
+    MsCameraTrack *r = &ms_camera_now->rec[which & 1];
 
     r->shakeOffset[0] = x;
     r->shakeOffset[1] = y;
     r->shakeOffset[2] = z;
 }
 
-void MsCameraSetShakeOffset(int a, int i, float x, float y, float z) {
-    if (MsCameraGetID(a) == a) {
-        MsCameraSetShakeOffsetNow(i, x, y, z);
+void MsCameraSetShakeOffset(int id, int which, float x, float y, float z) {
+    if (MsCameraGetID(id) == id) {
+        MsCameraSetShakeOffsetNow(which, x, y, z);
     }
 }
 
-void MsCameraSetDirVector(int id, int k, float a, float b, float c) {
+void MsCameraSetDirVector(int id, int which, float speed, float maxSpeed, float acceleration) {
     int r = MsCameraGetID(id);
     MsCameraTrack *p;
     if (r == id) {
-        k &= 1;
-        p = &g_MsCameraTracks[r & 0xFF].rec[k];
+        which &= 1;
+        p = &g_MsCameraTracks[r & 0xFF].rec[which];
         p->useDirection = 1;
-        p->maxSpeed = b;
-        p->acceleration = c;
-        MsVectorNormal2(p->velocity, p->point, p->origin, a);
+        p->maxSpeed = maxSpeed;
+        p->acceleration = acceleration;
+        MsVectorNormal2(p->velocity, p->point, p->origin, speed);
     }
 }
 
@@ -1708,15 +1708,15 @@ void MsCameraSetScale(s32 handle, float x, float y, float z, float scaleX, float
     }
 }
 
-void MsCameraResetScale(int a) {
-    int r = MsCameraGetID(a);
-    if (r == a) {
+void MsCameraResetScale(int id) {
+    int r = MsCameraGetID(id);
+    if (r == id) {
         MsCameraState *p = &g_MsCameras[(u8)r];
         p->scaleEnabled = 0;
     }
 }
 
-int Cam_IsMoving(int a, int which)
+int Cam_IsMoving(int id, int which)
 {
     MsCameraState *state;
     MsCameraTrack *rec;
@@ -1725,9 +1725,9 @@ int Cam_IsMoving(int a, int which)
     int i;
 
     which &= 1;
-    state = &g_MsCameras[a & 0xFF];
+    state = &g_MsCameras[id & 0xFF];
     rec = &state->rec[which];
-    area = &rec->area[MsCameraFindTopSlot(a & 0xFF)];
+    area = &rec->area[MsCameraFindTopSlot(id & 0xFF)];
     if (which == 1) {
         for (i = 0; i < 2; i++) {
             if (state->viewFade[i].total != 0) {
@@ -1824,8 +1824,8 @@ float MsCameraGetYaw(void) {
     return v;
 }
 
-void MsCameraGetPosNow(int i, float *out) {
-    MsCameraTrack *r = &ms_camera_now->rec[i & 1];
+void MsCameraGetPosNow(int which, float *out) {
+    MsCameraTrack *r = &ms_camera_now->rec[which & 1];
 
     if (out != 0) {
         out[0] = r->point[0];
@@ -1867,9 +1867,9 @@ void MsSetCameraMatrix(float depth, s32 flags, void *screen, void *camera, void 
     }
 }
 
-void MsCameraBlurIfCurrent(int a, int b) {
-    if (MsCameraGetID(a) == a) {
-        Sg_Blur(b);
+void MsCameraBlurIfCurrent(int id, int amount) {
+    if (MsCameraGetID(id) == id) {
+        Sg_Blur(amount);
     }
 }
 
@@ -1887,7 +1887,7 @@ void MsSetNormalUpVector(Vec4 *p) {
 }
 
 extern char g_MsCameraResetDebugFmt[];
-int Cam_IsMoving(int a, int b);
+int Cam_IsMoving(int id, int which);
 
 int MsCameraReset(int id, int which) {
     int cur;
@@ -2032,22 +2032,22 @@ int MsScreenProcess(int idx)
     return -1;
 }
 
-void MsSetScreenInfo(u32 idx, int a, int b) {
+void MsSetScreenInfo(u32 idx, int active, int camera) {
     if (idx < 3) {
-        ms_screen[idx].active = a;
-        ms_screen[idx].camera = b;
+        ms_screen[idx].active = active;
+        ms_screen[idx].camera = camera;
     }
 }
 
-void Cam_SetScreenCameraOn(u32 i, int v) {
-    if (i < 3) {
-        ms_screen[i].active = v;
+void Cam_SetScreenCameraOn(u32 idx, int on) {
+    if (idx < 3) {
+        ms_screen[idx].active = on;
     }
 }
 
-void Cam_SetScreenCameraNo(u32 i, int v) {
-    if (i < 3) {
-        ms_screen[i].camera = v;
+void Cam_SetScreenCameraNo(u32 idx, int cameraNo) {
+    if (idx < 3) {
+        ms_screen[idx].camera = cameraNo;
     }
 }
 
@@ -2076,64 +2076,64 @@ void MsSetDrawData(u32 idx, int x, int y, int width, int height) {
     }
 }
 
-int MsGetScreenData(int *a, int *b, int *c, int *d, s32 *unused) {
-    if (a != 0) {
-        *a = ms_screen_now->current[0][0];
+int MsGetScreenData(int *x, int *y, int *w, int *h, s32 *unused) {
+    if (x != 0) {
+        *x = ms_screen_now->current[0][0];
     }
-    if (b != 0) {
-        *b = ms_screen_now->current[0][1];
+    if (y != 0) {
+        *y = ms_screen_now->current[0][1];
     }
-    if (c != 0) {
-        *c = ms_screen_now->current[0][2];
+    if (w != 0) {
+        *w = ms_screen_now->current[0][2];
     }
-    if (d != 0) {
-        *d = ms_screen_now->current[0][3];
+    if (h != 0) {
+        *h = ms_screen_now->current[0][3];
     }
     return ms_screen_now->drawTarget;
 }
 
-void MsGetDrawData(int *a, int *b, int *c, int *d) {
-    if (a) {
-        *a = ms_screen_now->current[1][0];
+void MsGetDrawData(int *x, int *y, int *w, int *h) {
+    if (x) {
+        *x = ms_screen_now->current[1][0];
     }
-    if (b) {
-        *b = ms_screen_now->current[1][1];
+    if (y) {
+        *y = ms_screen_now->current[1][1];
     }
-    if (c) {
-        *c = ms_screen_now->current[1][2];
+    if (w) {
+        *w = ms_screen_now->current[1][2];
     }
-    if (d) {
-        *d = ms_screen_now->current[1][3];
+    if (h) {
+        *h = ms_screen_now->current[1][3];
     }
 }
 
-void MsScreenMoveReset(u32 idx, int b) {
+void MsScreenMoveReset(u32 idx, int rect) {
     if (idx < 3) {
         MsScreen *p = &ms_screen[idx];
         R2Fade *s;
         int i;
 
-        b &= 1;
-        s = p->fade[b];
+        rect &= 1;
+        s = p->fade[rect];
         for (i = 0; i < 4; i++) {
             s[i].mode = 0;
             s[i].total = 0;
             s[i].time = 0;
-            p->base[b][i] = p->current[b][i];
+            p->base[rect][i] = p->current[rect][i];
         }
     }
 }
 
-int MsScreenMoveCheck(u32 idx, int b) {
+int MsScreenMoveCheck(u32 idx, int rect) {
     MsScreen *p;
     R2Fade *s;
     int r = 0;
     int i;
 
     if (idx < 3) {
-        b &= 1;
+        rect &= 1;
         p = &ms_screen[idx];
-        s = p->fade[b];
+        s = p->fade[rect];
         for (i = 0; i < 4; i++) {
             if (s[i].total != 0) {
                 r++;
@@ -2143,31 +2143,31 @@ int MsScreenMoveCheck(u32 idx, int b) {
     return r;
 }
 
-void MsScreenMove(u32 idx, int b, int c, int d) {
+void MsScreenMove(u32 idx, int rect, int frames, int mode) {
     if (idx < 3) {
         MsScreen *p = &ms_screen[idx];
         R2Fade *s;
         int i;
 
-        b &= 1;
-        s = p->fade[b];
+        rect &= 1;
+        s = p->fade[rect];
         for (i = 0; i < 4; i++) {
-            s[i].mode = d;
-            s[i].total = c;
+            s[i].mode = mode;
+            s[i].total = frames;
             s[i].time = 0;
         }
-        MMI_COPY_VEC_T0(p->target[b], p->current[b]);
+        MMI_COPY_VEC_T0(p->target[rect], p->current[rect]);
     }
 }
 
-void MsScreenMoveAcc(u32 idx, int b, int t0, int t1, int t2) {
+void MsScreenMoveAcc(u32 idx, int rect, int t0, int t1, int t2) {
     if (idx < 3) {
         MsScreen *p = &ms_screen[idx];
         R2Fade *s;
         int i;
 
-        b &= 1;
-        s = p->fade[b];
+        rect &= 1;
+        s = p->fade[rect];
         for (i = 0; i < 4; i++) {
             s[i].mode = FADE_ACCEL;
             s[i].total = t0 + t1 + t2;
@@ -2177,17 +2177,17 @@ void MsScreenMoveAcc(u32 idx, int b, int t0, int t1, int t2) {
             s[i].t1 = t1;
             s[i].t2 = t2;
         }
-        MMI_COPY_VEC_T0(p->target[b], p->current[b]);
+        MMI_COPY_VEC_T0(p->target[rect], p->current[rect]);
     }
 }
 
-void MsScreenOffset(float a, float b) {
-    ms_screen_now->shakeOffset[0] = a;
-    ms_screen_now->shakeOffset[1] = b;
+void MsScreenOffset(float x, float y) {
+    ms_screen_now->shakeOffset[0] = x;
+    ms_screen_now->shakeOffset[1] = y;
 }
 
-void MsScreenOffsetID(int a, float x, float y) {
-    if (MsCameraGetID(a) == a) {
+void MsScreenOffsetID(int id, float x, float y) {
+    if (MsCameraGetID(id) == id) {
         MsScreenOffset(x, y);
     }
 }
@@ -2222,9 +2222,9 @@ void MsSetScreen(s32 index, float depth, float scaleX, float scaleY, float origi
     }
 }
 
-void MsScreenLinkSet(u32 idx, int i, int v) {
+void MsScreenLinkSet(u32 idx, int rect, int mode) {
     if (idx < 3) {
-        ms_screen[idx].moveMode[i] = v;
+        ms_screen[idx].moveMode[rect] = mode;
     }
 }
 
@@ -2246,11 +2246,11 @@ void MsScreenFocusResetAll(void) {
 }
 
 int MsGetChrBit(int id, int kind, int dead, int all);
-void MsCameraSetBtl(u32 h, int which, int actor, int mode, int firstTarget, int secondTarget,
+void MsCameraSetBtl(u32 id, int which, int actor, int mode, int firstTarget, int secondTarget,
                     float heightScale, float yawOffset, float pitch, float distanceFactor) {
-    if (MsCameraIDcheck(h) != 0) {
+    if (MsCameraIDcheck(id) != 0) {
         /* Signed shift in the original slot lookup. */
-        int sub = (int)(h & 0xFF00) >> 8;
+        int sub = (int)(id & 0xFF00) >> 8;
         int idx;
         int ow;
         MsCameraTrack *rec;
@@ -2260,7 +2260,7 @@ void MsCameraSetBtl(u32 h, int which, int actor, int mode, int firstTarget, int 
 
         which &= 1;
         ow = (which == 0) ? 1 : 0;
-        idx = h & 0xFF;
+        idx = id & 0xFF;
         rec = &g_MsCameraTracks[idx].rec[which];
         other_rec = &g_MsCameraTracks[idx].rec[ow];
         area = &rec->area[sub];
@@ -2288,7 +2288,7 @@ void MsCameraSetBtl(u32 h, int which, int actor, int mode, int firstTarget, int 
         }
         area->targetIds[0] = firstTarget;
         area->targetIds[1] = secondTarget;
-        if (((h >> 16) & 0xF) == 5) {
+        if (((id >> 16) & 0xF) == 5) {
             area->targetBits[0] = MsGetChrBit(actor, firstTarget, 1, 1);
             area->targetBits[1] = MsGetChrBit(actor, secondTarget, 1, 1);
         } else {
@@ -2306,16 +2306,16 @@ void MsCameraSetBtl(u32 h, int which, int actor, int mode, int firstTarget, int 
         area->point[2] = other_rec->otherPoint[2];
         area->captureYaw = 1;
         area->savedYaw = 0.0f;
-        if (MsCameraGetID(h) == h) {
-            MsCamSetBtl(h, mode, rec, area, other_rec, other_area);
-            MsSetCheckChange(h, which, 0, 0);
+        if (MsCameraGetID(id) == id) {
+            MsCamSetBtl(id, mode, rec, area, other_rec, other_area);
+            MsSetCheckChange(id, which, 0, 0);
         }
     }
 }
 
 int MsGetChrInfo(int type, int bit, int id, float *out);
 
-int MsCamSetBtl(u32 h, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCameraTrack *other_rec, MsCameraArea *other_area) {
+int MsCamSetBtl(u32 cameraId, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCameraTrack *other_rec, MsCameraArea *other_area) {
     float sum_pos[4];
     float pos[2][4];
     float tmp[4];
@@ -2334,7 +2334,7 @@ int MsCamSetBtl(u32 h, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCamer
         MsVectorPolar2Rect(other_rec->goal, other_rec->origin, other_rec->goalPolar[0], other_rec->goalPolar[1], other_rec->goalPolar[2]);
     }
     flag = BTL_INFO_ATEL;
-    if (((h >> 16) & 0xF) == 5) {
+    if (((cameraId >> 16) & 0xF) == 5) {
         flag = 0;
     }
     cnt = 0;
@@ -2432,7 +2432,7 @@ int MsCamSetBtl(u32 h, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCamer
     return cnt;
 }
 
-void MsCameraShake(int id, int which, int mask, int a, float f, int b, int c, int d) {
+void MsCameraShake(int id, int which, int mask, int mode, float step, int frames, int amplitude, int random) {
     int cur = MsCameraGetID(id);
     if (cur == id) {
         MsCameraState *u = &g_MsCameras[cur & 0xFF];
@@ -2443,74 +2443,74 @@ void MsCameraShake(int id, int which, int mask, int a, float f, int b, int c, in
         for (i = 0; i < 3; i++) {
             if ((mask >> i) & 1) {
                 MsShakeParam *e = &r->shake[i];
-                e->mode = a;
-                e->rnd = d;
+                e->mode = mode;
+                e->rnd = random;
                 e->prev = 0.0f;
-                e->amp = c;
-                e->timer = b;
-                e->total = b;
+                e->amp = amplitude;
+                e->timer = frames;
+                e->total = frames;
                 r->shakePhase[i] = 0.0f;
-                r->shakeStep[i] = f;
+                r->shakeStep[i] = step;
             }
         }
     }
 }
 
-void MsScreenShake(u32 idx, int mask, int a, float f, int b, int c, int d) {
+void MsScreenShake(u32 idx, int mask, int mode, float step, int frames, int amplitude, int random) {
     if (idx < 3) {
         MsScreen *r = &ms_screen[idx];
         int i;
         for (i = 0; i < 2; i++) {
             if ((mask >> i) & 1) {
                 MsShakeParam *e = &r->shake[i];
-                e->mode = a;
-                e->rnd = d;
+                e->mode = mode;
+                e->rnd = random;
                 e->prev = 0.0f;
-                e->amp = c;
-                e->timer = b;
-                e->total = b;
+                e->amp = amplitude;
+                e->timer = frames;
+                e->total = frames;
                 r->shakePhase[i] = 0.0f;
-                r->shakeStep[i] = f;
+                r->shakeStep[i] = step;
             }
         }
     }
 }
 
 #ifndef FFX_BTL_LEGACY
-void MsScreenShake2(u32 idx, int mask, int a, int b, int c, float f1, int d, float f2, int e_arg) {
-    if (idx < 3 && c != 0) {
+void MsScreenShake2(u32 idx, int mask, int mode, int steps, int frames, float velocity, int variation, float acceleration, int decay) {
+    if (idx < 3 && frames != 0) {
         MsScreen *r = &ms_screen[idx];
         int i;
         for (i = 0; i < 2; i++) {
             if ((mask >> i) & 1) {
                 MsShakeParam *e = &r->shake[i];
-                e->steps = b;
-                e->mode = a;
-                e->timer = c;
-                e->total = c;
+                e->steps = steps;
+                e->mode = mode;
+                e->timer = frames;
+                e->total = frames;
                 e->pos = 0.0f;
-                e->startVelocity = f1;
-                e->variation = d;
-                e->startAcceleration = f2;
-                if (d < 0) {
-                    f1 = -f1;
-                    d = -d;
+                e->startVelocity = velocity;
+                e->variation = variation;
+                e->startAcceleration = acceleration;
+                if (variation < 0) {
+                    velocity = -velocity;
+                    variation = -variation;
                 }
-                if (d != 0) {
-                    float scale = 0x100 - (brnd(9) % d);
-                    f1 = f1 * scale * 0.00390625f;
-                    f2 = f2 * scale * 0.00390625f;
+                if (variation != 0) {
+                    float scale = 0x100 - (brnd(9) % variation);
+                    velocity = velocity * scale * 0.00390625f;
+                    acceleration = acceleration * scale * 0.00390625f;
                 }
-                e->vel = f1;
-                e->acc = f2;
-                e->decay = e_arg;
+                e->vel = velocity;
+                e->acc = acceleration;
+                e->decay = decay;
             }
         }
     }
 }
 #endif
 
-void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
+void MsCameraShakeProcess(MsShakeParam *s, float *out, float phase) {
     int r;
     float v;
 
@@ -2525,7 +2525,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
     }
     switch (s->mode) {
     case 1:
-        v = sinf(t) * s->amp * (r + 32) * 0.03125f;
+        v = sinf(phase) * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = (v * s->timer) / s->total;
             if (--s->timer < 0) {
@@ -2535,7 +2535,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     case 2:
-        v = sinf(t) * s->amp * (r + 32) * 0.03125f;
+        v = sinf(phase) * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = (v * (s->total - s->timer)) / s->total;
             if (--s->timer < 0) {
@@ -2545,7 +2545,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     case 3:
-        v = (sinf(t) + cosf(t + 0.3)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        v = (sinf(phase) + cosf(phase + 0.3)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = (v * s->timer) / s->total;
             if (--s->timer < 0) {
@@ -2555,7 +2555,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     case 4:
-        v = (sinf(t) + cosf(t + 0.3)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        v = (sinf(phase) + cosf(phase + 0.3)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = (v * (s->total - s->timer)) / s->total;
             if (--s->timer < 0) {
@@ -2566,7 +2566,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         break;
     case 5: {
         int k = brnd(9) & 0xF;
-        v = (sinf(t) + cosf(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        v = (sinf(phase) + cosf(phase + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             if ((s->timer & 1) || k == 0) {
                 v = s->prev * 0.5f;
@@ -2582,7 +2582,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
     }
     case 6: {
         int k = brnd(9) & 0xF;
-        v = (sinf(t) + cosf(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        v = (sinf(phase) + cosf(phase + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             if ((s->timer & 1) || k == 0) {
                 v = s->prev * 0.5f;
@@ -2597,7 +2597,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         break;
     }
     case 7:
-        v = sinf(t) * s->amp * (r + 32) * 0.03125f;
+        v = sinf(phase) * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = v;
             if (--s->timer < 0 && s->total > 0) {
@@ -2607,8 +2607,8 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
         }
         break;
     case 8: {
-        double d = sinf(t);
-        v = (d + cos(t + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
+        double d = sinf(phase);
+        v = (d + cos(phase + 0.1)) * 0.5f * s->amp * (r + 32) * 0.03125f;
         if (s->total != 0) {
             *out = v;
             if (--s->timer < 0 && s->total > 0) {
@@ -2650,9 +2650,9 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
     }
 }
 
-void MsCameraResetShake(int h, int which) {
-    int cur = MsCameraGetID(h);
-    if (cur == h) {
+void MsCameraResetShake(int id, int which) {
+    int cur = MsCameraGetID(id);
+    if (cur == id) {
         int i;
         MsCameraState *u = &g_MsCameras[cur & 0xFF];
         MsCameraTrack *r;
@@ -2665,12 +2665,12 @@ void MsCameraResetShake(int h, int which) {
     }
 }
 
-void MsScreenResetShake(u32 i) {
+void MsScreenResetShake(u32 idx) {
     int j;
     MsScreen *r;
 
-    if (i < 3) {
-        r = &ms_screen[i];
+    if (idx < 3) {
+        r = &ms_screen[idx];
         for (j = 0; j < 2; j++) {
             r->shake[j].mode = 0;
             r->shakeOffset[j] = 0.0f;
