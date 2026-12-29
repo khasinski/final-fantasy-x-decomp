@@ -893,9 +893,9 @@ D_00326370	g_MenuSaveIconSysLightDirs	ps2	agent-descr	high	Blk30 copied to icon.
 D_003263A0	g_MenuSaveIconSysLightColors	ps2	agent-descr	high	Blk30 copied to icon.sys at 0x80
 D_003263D0	g_MenuSaveIconSysAmbient	ps2	agent-descr	high	Blk10 copied to icon.sys at 0xB0
 D_003263E0	g_TkMenuSaveLoadLangSwapPending	ps2	agent-review	high	1 when a load finished; triggers TOSwapInternationalEnv, cleared after it
-D_003263E8	g_TkMenuSaveWriteProcs	ps2	agent-descr	high	V5Proc registered id 0xF with TkMenuOpenSaveWriter
-D_00326404	g_TkMenuLoadLinkDummy	ps2	agent-review	high	zero word after g_TkMenuSaveWriteProcs, only summed in func_00138738
-D_00326410	g_TkMenuSaveReadProcs	ps2	agent-descr	high	V5Proc registered id 0x10 with TkMenuOpenSaveReader
+D_003263E8	g_TkMenuSaveProcs	ps2	agent-descr	high	V5Proc registered id 0xF with TkMenuOpenSave
+D_00326404	g_TkMenuLoadLinkDummy	ps2	agent-review	high	zero word after g_TkMenuSaveProcs, only summed in func_00138738
+D_00326410	g_TkMenuLoadProcs	ps2	agent-descr	high	V5Proc registered id 0x10 with TkMenuOpenLoad
 D_00326438	g_TkMenuAbmActive	ps2	agent-review	high	1 while the ability map menu is active: set by TOMenuEndScreenX2 (activate slot of the ability map menu record 0x326DB0) and cleared by TkMenuAbmExit (sleep slot) (tk_main.c:918,923). TkMenuMainLoop then waits TkSyncV(2) instead of 0 and runs the message windows every frame (tkmenuctrl.c:1275,1296).
 D_00326439	g_TOMenuFirstReadEndFlag	ps2	agent-review	high	Returned by TOMenuGetFirstReadEndFlag (tkmenuctrl.c:1558); 0 in TkMenuStart (1525), 1 in the last state of TOMenuFirstReadProc when all first files are read (819).
 D_0032643C	g_TkMenuSkipUpperLayersFlag	ps2	agent-review	high	TkMenuDrawLayer: when 1, layers 6 and up are not drawn

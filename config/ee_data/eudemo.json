@@ -91,7 +91,7 @@
       ["0x31f060", "0x325f10"],
       ["g_TkMenuConfigVibrationItemEnabled", "0x325f1c"],
       ["g_TkMenuConfigProcs", "0x326008"],
-      ["g_TkMenuSaveWriteProcs", "0x3263e8"],
+      ["g_TkMenuSaveProcs", "0x3263e8"],
       ["g_MenuSaveFileSuffixFmt", "0x326ee0"],
       ["g_MenuSaveSjisDigitBase", "0x326f20"],
       ["g_AbmapPppProps", "0x3271c0"],

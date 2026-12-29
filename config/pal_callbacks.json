@@ -6405,7 +6405,7 @@
     "TkMenuCtrlSaveLoad",
     "MenuSaveLoad_DrawNop",
     "TkMenuSetSaveRequiredKB",
-    "TkMenuOpenSaveWriter",
+    "TkMenuOpenSave",
     "MenuSaveLoad_SleepNop",
     "MenuSaveLoad_ClearDebugLock"
   ],
@@ -6413,7 +6413,7 @@
     "TkMenuCtrlSaveLoad",
     "MenuSaveLoad_DrawNop",
     "MenuSave_RegistNop",
-    "TkMenuOpenSaveReader",
+    "TkMenuOpenLoad",
     "MenuSaveLoad_SleepNop",
     "MenuSaveLoad_ClearDebugLock"
   ],

@@ -351,8 +351,8 @@ game/menu/tk/tk_save	g_MenuSaveIconSysBgColors	0x326330	64	0	4	64L	64L	64L	64L	6
 game/menu/tk/tk_save	g_MenuSaveIconSysLightDirs	0x326370	48	0	14	48L	48L	48L	48L	48L	48L	48L	48L	48L
 game/menu/tk/tk_save	g_MenuSaveIconSysLightColors	0x3263a0	48	0	33	48L	48L	48L	48L	48L	48L	48L	48L	48L
 game/menu/tk/tk_save	g_MenuSaveIconSysAmbient	0x3263d0	16	0	3	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/menu/tk/tk_save	g_TkMenuSaveWriteProcs	0x3263e8	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
-game/menu/tk/tk_save	g_TkMenuSaveReadProcs	0x326410	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_save	g_TkMenuSaveProcs	0x3263e8	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
+game/menu/tk/tk_save	g_TkMenuLoadProcs	0x326410	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
 game/menu/tk/tkmenuctrl	g_TkMenuFirstReadProcs	0x326440	32	4	14	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P
 game/menu/tk/tk_result	g_TkMenuBtlEndProcs	0x326468	32	3	9	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P	12L 20P
 game/menu/tk/tk_main	g_TkMenuMainProcs	0x326d50	32	6	18	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P	24L 8P

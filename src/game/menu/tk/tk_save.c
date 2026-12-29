@@ -3063,9 +3063,8 @@ static inline void menuSetSaveName(int language)
 #undef MENU_SAVE_JP_PRODUCT
 #endif
 
-/* The PC symbol TOLoadMenuOpen was mapped to this entry. On PS2, menu
- * 15 enables overwrites and reaches MenuSave_McWrite with a full SaveFile. */
-void TkMenuOpenSaveWriter(V5Proc *menu, int arg)
+/* PC TOLoadMenuOpen corresponds to the PS2 save screen (menu 15). */
+void TkMenuOpenSave(V5Proc *menu, int arg)
 {
     int i;
 
@@ -3088,7 +3087,7 @@ void TkMenuOpenSaveWriter(V5Proc *menu, int arg)
 }
 
 /* Menu 16 offers existing files and reads a SaveFile with TkMcRead. */
-void TkMenuOpenSaveReader(V5Proc *menu, int arg)
+void TkMenuOpenLoad(V5Proc *menu, int arg)
 {
     int i;
 
@@ -3143,20 +3142,20 @@ void TOMenuMakeSaveFileName(void)
 
 #ifndef FFX_PARTIAL_EE
 /* Load and save use the same controller. They register and open separately. */
-V5Proc g_TkMenuSaveWriteProcs PAL_DATA("tk_load") = {
+V5Proc g_TkMenuSaveProcs PAL_DATA("tk_load") = {
     .update = (int (*)())TkMenuCtrlSaveLoad,
     .draw = MenuSaveLoad_DrawNop,
     .onRegister = TkMenuSetSaveRequiredKB,
-    .activate = TkMenuOpenSaveWriter,
+    .activate = TkMenuOpenSave,
     .sleep = MenuSaveLoad_SleepNop,
     .remove = MenuSaveLoad_ClearDebugLock,
 };
 
-V5Proc g_TkMenuSaveReadProcs PAL_DATA("tk_save") = {
+V5Proc g_TkMenuLoadProcs PAL_DATA("tk_save") = {
     .update = (int (*)())TkMenuCtrlSaveLoad,
     .draw = MenuSaveLoad_DrawNop,
     .onRegister = MenuSave_RegistNop,
-    .activate = TkMenuOpenSaveReader,
+    .activate = TkMenuOpenLoad,
     .sleep = MenuSaveLoad_SleepNop,
     .remove = MenuSaveLoad_ClearDebugLock,
 };
