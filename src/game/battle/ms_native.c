@@ -515,11 +515,11 @@ int MsCheckSummon(int id, BtlChr *c, int mode, BattleCommand *command) {
                 case BTL_CMD_PAY:
                     c->fAB4 = 1;
                     ret = 0;
-                    MsActionRequest(id, BTL_NO_ACTOR, 9, 1, mode, command);
+                    MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_YOJIMBO_PAY, 1, mode, command);
                     break;
                 case BTL_CMD_DISMISS_ALT:
                     ret = 0;
-                    MsActionRequest(id, BTL_NO_ACTOR, 0xA, 1, 2, 0);
+                    MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_YOJIMBO_DISMISS, 1, BTL_REQUEST_SCRIPT_ONLY, 0);
                     break;
                 }
                 if (ret == 0) {
@@ -535,28 +535,28 @@ int MsCheckSummon(int id, BtlChr *c, int mode, BattleCommand *command) {
                 commandId = command->actions[actionIndex].commandIds[i];
                 switch (commandId) {
                 case BTL_CMD_DO_AS_YOU_WILL:
-                    act = 0xD;
+                    act = BTL_EVENT_DO_AS_YOU_WILL;
                     break;
                 case BTL_CMD_ONE_MORE_TIME:
-                    act = 0xE;
+                    act = BTL_EVENT_ONE_MORE_TIME;
                     break;
                 case BTL_CMD_FIGHT:
-                    act = 0xF;
+                    act = BTL_EVENT_FIGHT;
                     break;
                 case BTL_CMD_GO_GO:
-                    act = 0x10;
+                    act = BTL_EVENT_GO_GO;
                     break;
                 case BTL_CMD_HELP_EACH_OTHER:
-                    act = 0x11;
+                    act = BTL_EVENT_HELP_EACH_OTHER;
                     break;
                 case BTL_CMD_COMBINE_POWERS:
-                    act = 0x12;
+                    act = BTL_EVENT_COMBINE_POWERS;
                     break;
                 case BTL_CMD_DEFENSE:
-                    act = 0x13;
+                    act = BTL_EVENT_DEFENSE;
                     break;
                 case BTL_CMD_ARE_YOU_ALL_RIGHT:
-                    act = 0x14;
+                    act = BTL_EVENT_ARE_YOU_ALL_RIGHT;
                     break;
                 }
                 if (act != 0) {
@@ -575,7 +575,7 @@ int MsCheckSummon(int id, BtlChr *c, int mode, BattleCommand *command) {
 int MsDeathYoujinbou(int id) {
     int r = -1;
     if (id == BTL_YOJIMBO) {
-        r = MsActionRequest(BTL_YOJIMBO, BTL_NO_ACTOR, 0xB, 1, 2, 0);
+        r = MsActionRequest(BTL_YOJIMBO, BTL_NO_ACTOR, BTL_EVENT_YOJIMBO_DEATH, 1, BTL_REQUEST_SCRIPT_ONLY, 0);
     }
     return r;
 }
