@@ -13,6 +13,17 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
+/* Motion selectors in the PAL action table (file 10070). Many different
+ * commands reuse each animation, including monster-only sequences. */
+enum {
+    MOTION_ATTACK = 1, MOTION_ITEM = 2, MOTION_CAST = 3, MOTION_SKILL = 4,
+    MOTION_STEAL = 14, MOTION_MUG = 15, MOTION_SUMMON = 17,
+    MOTION_AEON_DEATH = 22, MOTION_STATUS_ATTACK = 23, MOTION_BREAK = 24,
+    MOTION_GRENADE = 28, MOTION_DELTA_ATTACK = 29, MOTION_QUICK_HIT = 30
+};
+
+enum { SUMMON_ENTER, SUMMON_DISMISS, SUMMON_DEATH };
+
 int MsInsertChrCommand(int id, int target, int mode);
 void MsExchangeParty(void);
 float MsPointLen2D(float *a, float *b);
@@ -188,10 +199,10 @@ int MsParseCommand(BattleCommand *ent)
     cmd_u16 = cmd_id;
 #endif
     switch (cmd_u16) {
-    case 0x3026:
+    case BTL_CMD_PROVOKE:
         MsSetVoiceCheck(id, 0xD, 1, 0, 0);
         break;
-    case 0x3025:
+    case BTL_CMD_THREATEN:
         MsSetVoiceCheck(id, 0xE, 1, 0, 0);
         break;
     }
@@ -199,17 +210,17 @@ int MsParseCommand(BattleCommand *ent)
 
     switch (cmd->motionType) {
 #ifndef FFX_TARGET_JP
-    case 30:
+    case MOTION_QUICK_HIT:
         doubleAttackDistance = 1;
         mot_atk = 0x50;
         /* fallthrough */
 #endif
-    case 1:
+    case MOTION_ATTACK:
         MsCheckChrNear(id, c);
         commandType = 1;
         if (MsGetRamChrMonster(id) == 0) {
             camera = id + 0x7B;
-            if (id <= 0xE) {
+            if (id <= BTL_YOJIMBO) {
                 camera = id + 0x1D;
             }
             cameraArg = 0x1A;
@@ -229,7 +240,7 @@ int MsParseCommand(BattleCommand *ent)
             mot = mot_atk;
         }
         break;
-    case 23:
+    case MOTION_STATUS_ATTACK:
         MsCheckChrNear(id, c);
         do_act = 0;
         c->presentation.camera[0] = skillCamera;
@@ -242,7 +253,7 @@ int MsParseCommand(BattleCommand *ent)
         moveActors = 0;
         MsEffectRead(id, eff_num);
         break;
-    case 24:
+    case MOTION_BREAK:
         MsCheckChrNear(id, c);
         do_act = 0;
         c->presentation.camera[0] = skillCamera;
@@ -311,13 +322,13 @@ int MsParseCommand(BattleCommand *ent)
         show_title = 0;
         MsSetMotionReturn(id);
         break;
-    case 14:
+    case MOTION_STEAL:
         req_mcam = 1;
         commandType = 1;
         mot = 0x28;
         camera = 0x40;
         break;
-    case 15:
+    case MOTION_MUG:
         req_mcam = 1;
         commandType = 1;
         mot = 0x29;
@@ -351,7 +362,7 @@ int MsParseCommand(BattleCommand *ent)
         c->presentation.camera[1] = castEndCamera;
         MsEffectRead(id, eff_num);
         break;
-    case 28:
+    case MOTION_GRENADE:
         c->presentation.camera[0] = itemCamera;
         do_act = 0;
         c->presentation.motion[0] = 0xFF;
@@ -361,7 +372,7 @@ int MsParseCommand(BattleCommand *ent)
         commandType = 2;
         MsEffectRead(id, eff_num);
         break;
-    case 2:
+    case MOTION_ITEM:
         c->presentation.camera[0] = itemCamera;
         do_act = 0;
         c->presentation.motion[0] = 6;
@@ -371,7 +382,7 @@ int MsParseCommand(BattleCommand *ent)
         commandType = 2;
         MsEffectRead(id, eff_num);
         break;
-    case 3:
+    case MOTION_CAST:
         c->presentation.motion[0] = 4;
         c->presentation.motion[1] = 5;
         c->presentation.camera[0] = castCamera;
@@ -382,7 +393,7 @@ int MsParseCommand(BattleCommand *ent)
         commandType = 2;
         MsEffectRead(id, eff_num);
         break;
-    case 17:
+    case MOTION_SUMMON:
         c->presentation.camera[0] = castCamera;
         c->presentation.camera[1] = castEndCamera;
         commandType = 2;
@@ -402,7 +413,7 @@ int MsParseCommand(BattleCommand *ent)
         commandType = 2;
         MsEffectRead(id, eff_num);
         break;
-    case 29:
+    case MOTION_DELTA_ATTACK:
         c->presentation.motion[0] = 0x4C;
         c->presentation.motion[1] = 0x4D;
         c->presentation.camera[0] = castCamera;
@@ -413,7 +424,7 @@ int MsParseCommand(BattleCommand *ent)
         commandType = 2;
         MsEffectRead(id, eff_num);
         break;
-    case 4:
+    case MOTION_SKILL:
         c->presentation.camera[0] = skillCamera;
         do_act = 0;
         c->presentation.motion[0] = 0xA;
@@ -424,7 +435,7 @@ int MsParseCommand(BattleCommand *ent)
         use_mp = 0;
         MsEffectRead(id, eff_num);
         break;
-    case 22:
+    case MOTION_AEON_DEATH:
         c->specialWeaponMotionPending = 1;
         c->presentation.motion[0] = 0x4B;
         c->presentation.motion[1] = 0x2B;
@@ -438,30 +449,30 @@ int MsParseCommand(BattleCommand *ent)
         break;
     default:
         switch (cmd_u16) {
-        case 0x3055:
+        case BTL_CMD_BOOST:
             c->presentation.motion[0] = 0x4A;
             c->presentation.camera[0] = 0x47;
             do_act = 0;
             show_title = 0;
             MsSetMotionReturn(id);
             break;
-        case 0x3021:
-        case 0x3023:
-        case 0x3054:
+        case BTL_CMD_DEFEND:
+        case BTL_CMD_SENTINEL:
+        case BTL_CMD_SHIELD:
             c->presentation.motion[0] = 0x35;
             c->presentation.camera[0] = 0x77;
             do_act = 0;
             show_title = 0;
             MsSetMotionReturn(id);
             break;
-        case 0x3022:
+        case BTL_CMD_GUARD:
             c->presentation.motion[0] = 0x3E;
             c->presentation.camera[0] = 0x7D;
             do_act = 0;
             show_title = 0;
             MsSetMotionReturn(id);
             break;
-        case 0x3004:
+        case BTL_CMD_WEAPON:
             c->presentation.motion[0] = 0x2E;
             c->presentation.camera[0] = 0x82;
             c->presentation.motion[1] = 0x2F;
@@ -469,7 +480,7 @@ int MsParseCommand(BattleCommand *ent)
             show_title = 0;
             MsWeaponReadSet(c, 0, ent->actions[idx].commandIds[1]);
             break;
-        case 0x3005:
+        case BTL_CMD_ARMOR:
             c->presentation.motion[0] = 0x2E;
             c->presentation.camera[0] = 0x82;
             c->presentation.motion[1] = 0x2F;
@@ -477,7 +488,7 @@ int MsParseCommand(BattleCommand *ent)
             show_title = 0;
             MsWeaponReadSet(c, 1, ent->actions[idx].commandIds[1]);
             break;
-        case 0x3003:
+        case BTL_CMD_ESCAPE:
             if (MsCalcEscape(id, c) != 0) {
                 MsLimitTypeEscapeCheck(id, c);
                 mot = 0x11;
@@ -485,7 +496,7 @@ int MsParseCommand(BattleCommand *ent)
                 req_mcam = 1;
                 camera = 0x35;
                 c->targetDirection = MsGetEscapeDir(id);
-                c->params.statusFlags &= ~8;
+                c->params.statusFlags &= ~(1 << BTL_ST_POISON);
                 c->actionKind = 4;
             } else {
                 mot = 0x37;
@@ -493,17 +504,17 @@ int MsParseCommand(BattleCommand *ent)
                 camera = 0x35;
             }
             break;
-        case 0x3018:
+        case BTL_CMD_FLEE:
             req_mcam = 1;
             btl.ending.bytes.checkPartyPosition = 1;
             do_act = 0;
             c->actionKind = 5;
             camera = 0x35;
-            c->params.statusFlags &= ~8;
+            c->params.statusFlags &= ~(1 << BTL_ST_POISON);
             MsEscapeAll();
             MsSetVoiceCheck(id, 0xF, 1, 0, 0);
             break;
-        case 0x3002:
+        case BTL_CMD_SWITCH:
             countParticipation = 0;
             cmd_u16 = ent->actions[idx].commandIds[1];
             do_act = 0;
@@ -514,16 +525,16 @@ int MsParseCommand(BattleCommand *ent)
             camera = 0x36;
             MsSetVoiceCheck(cmd_u16, 0xB, 1, 0, 0);
             break;
-        case 0x30FF:
+        case BTL_CMD_MAGUS_SISTERS:
             do_act = 0;
             btl.commandEndPending = 0;
-            MsExchangeSummon(id, 0xF);
+            MsExchangeSummon(id, BTL_MAGUS_FIRST);
             use_mp = 0;
             req_mcam = 1;
             msSetEndDir(c);
             break;
-        case 0x3117:
-        case 0x3118:
+        case BTL_CMD_SUMMON:
+        case BTL_CMD_GRAND_SUMMON:
             cmd_u16 = ent->actions[idx].commandIds[1];
             do_act = 0;
             btl.commandEndPending = 0;
@@ -532,14 +543,14 @@ int MsParseCommand(BattleCommand *ent)
             req_mcam = 1;
             msSetEndDir(c);
             break;
-        case 0x3056:
-        case 0x3057:
+        case BTL_CMD_DISMISS:
+        case BTL_CMD_DISMISS_ALT:
             do_act = 0;
             req_mcam = 1;
-            MsInsertChrCommand(MsCheckMegas(id), id, 1);
+            MsInsertChrCommand(MsCheckMegas(id), id, SUMMON_DISMISS);
             break;
-        case 0x3129:
-            MsInsertScriptCommand(0xF, id, 0x30EA);
+        case BTL_CMD_COMBINE_POWERS:
+            MsInsertScriptCommand(BTL_MAGUS_FIRST, id, BTL_CMD_DELTA_ATTACK);
             break;
         }
         break;
@@ -594,7 +605,7 @@ int MsCheckCommand3029(u16 *p) {
     if (p != 0) {
         for (i = 0; i < 2; i++) {
             q = p + i;
-            if (*q == 0x3029) {
+            if (*q == BTL_CMD_DOUBLECAST) {
                 r = 1;
                 break;
             }
@@ -611,9 +622,10 @@ void MsCheckChrNear(int a, BtlChr *c) {
     }
 }
 
+/* One dismissal command covers all three sisters. */
 int MsCheckMegas(int x) {
-    if (x == 16 || x == 17) {
-        x = 15;
+    if (x == BTL_SANDY || x == BTL_MINDY) {
+        x = BTL_CINDY;
     }
     return x;
 }
@@ -623,6 +635,8 @@ int MsCheckMegas(int x) {
 extern char g_MsPartyChangeFmt[];
 #endif
 
+/* Exchange outgoing a for incoming b. A positive mode brings in a summon,
+ * a negative mode restores the member replaced by that summon. */
 int MsExchangeChr(int a, int b, int mode, int inputPriority)
 {
     BtlChr *ca = MsGetChr(a);
@@ -658,7 +672,7 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
                 ca->battlePosition.index = b;
                 MsSetDirThetaMode(ca);
                 if (b != 0xFF) {
-                    ca->battleDirections[1] = cb->battleDirections[cb->battleDirectionIndex];
+                    ca->battleDirections[BTL_FACING_SUMMON] = cb->battleDirections[cb->battleDirectionIndex];
                 }
                 MsSetMotion(a, 3, 1, 1, 1, 0, 0);
             } else {
@@ -670,7 +684,7 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
         }
         MsEffectWeaponFree(a);
         MsSEPchrClear(ca, 1);
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < BTL_MAIN_PARTY; i++) {
             if (btl.activeParty[i] == a) {
                 btl.activeParty[i] = b;
                 break;
@@ -751,14 +765,14 @@ void MsExchangeSummon(int a, int b) {
     int i;
 
     g_BtlSummonExchanged = 1;
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         BtlChr *c = MsGetChr(i);
         c->participation.bytes.savedActive = c->participation.bytes.active;
     }
     for (i = 0; i < 17; i++) {
         btl.savedReserves[i] = btl.reserves[i];
     }
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 id = btl.activeParty[i];
         btl.savedParty[i] = id;
         if (id != a && id != 0xFF) {
@@ -766,10 +780,10 @@ void MsExchangeSummon(int a, int b) {
         }
     }
     MsGetChr(b)->params.summonerId = a;
-    if ((u32)(b - 15) < 3) {
+    if ((u32)(b - BTL_MAGUS_FIRST) < 3) {
         MsExchangeChr(a, b, 1, 0);
         i = 0;
-        for (j = 15; j < 18; j++, i++) {
+        for (j = BTL_MAGUS_FIRST; j <= BTL_MAGUS_LAST; j++, i++) {
             g_BtlParty[i] = j;
             if (j != b) {
                 MsGetChr(j)->params.summonerId = a;
@@ -780,12 +794,12 @@ void MsExchangeSummon(int a, int b) {
         MsExchangeChr(a, b, 1, 0);
     }
     MsChangeMonsterDir();
-    MsInsertChrCommand(b, a, 0);
+    MsInsertChrCommand(b, a, SUMMON_ENTER);
 }
 
 void MsEscapeAll(void) {
     int i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 id = g_BtlParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
@@ -803,7 +817,7 @@ void MsEscapeAll(void) {
 s32 MsInsertScriptCommand(int id, int a, int h) {
     BattleCommand e;
     MsGetChr(id)->fAB2 = 0;
-    MsStructClear(&e, 0x48);
+    MsStructClear(&e, sizeof(e));
     e.actionCount = 1;
     e.actions[0].commandIds[0] = h;
     e.actions[0].targets = btl.scriptTargets;
@@ -815,7 +829,7 @@ s32 MsInsertScriptCommand(int id, int a, int h) {
 }
 
 int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
-    const SummonEffects *p = &g_BtlEffectTables.summons[id - 8];
+    const SummonEffects *p = &g_BtlEffectTables.summons[id - BTL_VALEFOR];
     int val_a;
     int val_b;
     int ret = 0;
@@ -823,8 +837,8 @@ int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
     val_b = 0;
 
     switch (mode) {
-    case 0:
-        if (((g_SaveMenu.options.flags >> 11) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
+    case SUMMON_ENTER:
+        if (((g_SaveMenu.options.flags >> SAVE_OPTION_FULL_MAGIC_EFFECT) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
             ret = p->first.magicEffect;
             val_b = p->first.lowerMusic;
         } else {
@@ -833,12 +847,12 @@ int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
         }
         val_a = 1;
         break;
-    case 1:
+    case SUMMON_DISMISS:
         ret = p->dismiss.magicEffect;
         val_b = p->dismiss.lowerMusic;
         val_a = 3;
         break;
-    case 2:
+    case SUMMON_DEATH:
         ret = p->death.magicEffect;
         val_b = p->death.lowerMusic;
         val_a = 2;
@@ -861,10 +875,10 @@ int MsInsertChrCommand(int id, int target, int mode) {
     int flag;
     int effect;
     BattleActionData *cmd;
-    int command = 0x3100;
+    int command = BTL_CMD_SUMMON_AEON;
 
     effect = MsGetSummonMagicEffect(id, command, mode, &kind, &lower);
-    if (mode == 0) {
+    if (mode == SUMMON_ENTER) {
         if (btl.noEffectLoad != 0 || btl.f34 != 0 || effect == 0) {
             effect = 0;
             chr->bindEffectPending = 1;
@@ -884,21 +898,21 @@ int MsInsertChrCommand(int id, int target, int mode) {
     cmd->magicEffect[0] = effect;
     cmd->magicEffect[1] = effect;
     switch (mode) {
-    case 1:
-        cmd->motionType = 2;
+    case SUMMON_DISMISS:
+        cmd->motionType = MOTION_ITEM;
         break;
-    case 2:
-        cmd->motionType = 0x16;
+    case SUMMON_DEATH:
+        cmd->motionType = MOTION_AEON_DEATH;
         flag = 0x40;
         if (chr->deathReturn == 0) {
             flag = 0;
         }
         break;
-    case 0:
+    case SUMMON_ENTER:
         MsExchangeParty();
         /* fallthrough */
     default:
-        cmd->motionType = 0x11;
+        cmd->motionType = MOTION_SUMMON;
         break;
     }
     MsInsertInputCue(id, flag, 0, 1, target, 1);
@@ -917,7 +931,7 @@ void MsReturnSummon(s32 reset)
 
     if (btl.summoner != 0)
     {
-        for (index = 0; index < 7; index++)
+        for (index = 0; index < BTL_MAIN_PARTY; index++)
         {
             id = btl.activeParty[index];
             if (id != 0xFF)
@@ -944,7 +958,7 @@ void MsReturnParty(void) {
     int i;
     if (btl.summonExchanged != 0) {
         btl.summonExchanged = 0;
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < BTL_MAIN_PARTY; i++) {
             u8 id = btl.savedParty[i];
             btl.activeParty[i] = id;
             if (id != 0xFF) {
@@ -960,7 +974,7 @@ void MsReturnParty(void) {
 void MsExchangeParty(void) {
     int i;
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 t = btl.savedParty[i];
         btl.savedParty[i] = btl.activeParty[i];
         btl.activeParty[i] = t;
@@ -970,7 +984,7 @@ void MsExchangeParty(void) {
         btl.savedReserves[i] = btl.reserves[i];
         btl.reserves[i] = t;
     }
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         BtlChr *c = MsGetChr(i);
         s8 t = c->participation.bytes.savedActive;
         c->participation.bytes.savedActive = c->participation.bytes.active;
@@ -980,7 +994,7 @@ void MsExchangeParty(void) {
 
 void MsActivateSavedParty(void) {
     int i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         int id = g_BtlPartySaved[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
@@ -1005,7 +1019,7 @@ void MsFreePlayer(int id) {
 
 void MsExchangePlayer(int summonId) {
     int i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 id = btl.activeParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
@@ -1020,7 +1034,7 @@ void MsExchangePlayer(int summonId) {
 
 int MsCommandKindMode(int a, BattleActionData *p) {
     int r = 1;
-    if (a == 1 || a == 5) {
+    if (a == BTL_YUNA || a == BTL_LULU) {
         u32 f = p->flags;
         if ((f >> 20) & 1) {
             r = 0;
@@ -1033,7 +1047,7 @@ int MsCommandKindMode(int a, BattleActionData *p) {
 
 void MsSortCommand(BtlPlyWin *window) {
     /* Row 18 follows the party windows and holds the parallel sort keys. */
-    BtlPlyWin *keys = &btl_ply_win[18];
+    BtlPlyWin *keys = &btl_ply_win[BTL_PLAYER_SLOTS];
 
     MsSortCommandList(window->commands, keys->commands, sizeof(window->commands) / sizeof(u16));
     MsSortCommandList(window->left, keys->left, sizeof(window->left) / sizeof(u16));
@@ -1053,7 +1067,7 @@ void MsSortCommandList(u16 *src, u16 *dst, int n) {
     for (i = 0; i < n; i++) {
         int k = src[i];
         v = 0x100;
-        if (k != 0xFF && (k >> 12) == 3) {
+        if (k != BTL_EMPTY_SLOT && (k >> 12) == BTL_TABLE_COMMAND) {
             v = MsGetRomPlyCommand(k, 0)->commandOrder;
         }
         dst[i] = v;
@@ -1089,7 +1103,7 @@ int MsCheckTargetsNear(int id, BtlChr *c, int mask) {
 
         MsGetChrPos(id, pos0);
         w0 = MsGetChrWidth(id);
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             if (!((mask >> i) & 1)) {
                 continue;
             }
@@ -1103,7 +1117,7 @@ int MsCheckTargetsNear(int id, BtlChr *c, int mask) {
                 MsGetChrBtlPos(i, pos0);
                 saved = c->attackNormalFrame;
                 c->attackNormalFrame = c->attackNearFrame;
-                MsGetMoveTargetPos(id, c, 0xC, pos1, 0);
+                MsGetMoveTargetPos(id, c, BTL_MOVE_PREDICTED_TARGET, pos1, 0);
                 c->attackNormalFrame = saved;
                 if (MsPointLen2D(pos0, pos1) < 0.2) {
                     ret = 1;
@@ -1139,8 +1153,8 @@ int MsGetMagicEffNum(int id, int cmd, BattleActionData *p) {
     int idx;
     int res;
 
-    if ((u32)(p->commandOwner - 8) < 10) {
-        if (((g_SaveMenu.options.flags >> 11) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
+    if ((u32)(p->commandOwner - BTL_VALEFOR) < BTL_PLAYER_SLOTS - BTL_VALEFOR) {
+        if (((g_SaveMenu.options.flags >> SAVE_OPTION_FULL_MAGIC_EFFECT) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
             idx = 0;
         } else {
             idx = 1;
@@ -1150,7 +1164,9 @@ int MsGetMagicEffNum(int id, int cmd, BattleActionData *p) {
     }
     res = p->magicEffect[idx];
 #if !defined(FFX_TARGET_OPM) && !defined(FFX_TARGET_JP)
-    if (p->overdriveKind == 0x24 || p->overdriveKind == 0x34 || p->overdriveKind == 0x44 || p->overdriveKind == 0x54) {
+    /* Localized reels each have a land and underwater effect. */
+    if (p->overdriveKind == BTL_OD_ELEMENT_REELS || p->overdriveKind == BTL_OD_ATTACK_REELS ||
+        p->overdriveKind == BTL_OD_STATUS_REELS || p->overdriveKind == BTL_OD_AUROCHS_REELS) {
         int sp0[2];
         switch (FFXGetLang()) {
         case 2:
