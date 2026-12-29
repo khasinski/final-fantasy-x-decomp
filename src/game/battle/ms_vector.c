@@ -11,6 +11,13 @@
 #include "ffx/yi_snd_req.h"
 #include "ms_vu0.h"
 
+enum {
+    BATTLE_RNG_STREAMS = 68,
+    FLOAT_EXPONENT_MASK = 0x7F800000,
+    FLOAT_FRACTION_MASK = 0x007FFFFF,
+    FLOAT_ONE_BITS = 0x3F800000
+};
+
 int MsCameraCheckShake(int handle, int endpoint) {
     int active = 0;
     int axis;
@@ -228,6 +235,9 @@ void MsVectorPolar2Rect(float *dst, const float *origin, float yaw, float pitch,
 
 extern char g_MsPolarErrorFmt[];
 
+/* len[0] is the distance from the origin, len[1] the length in the XZ plane.
+ * A saturated ratio selects a right angle without calling atanf.
+ * The sign checks use double zero to retain the EE fptodp and dpcmp calls. */
 void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pitch, float *dist)
 {
     float v[4];
@@ -251,15 +261,15 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             _u.f = ratio;
             exp = _u.u;
         }
-        exp &= 0x7F800000;
-        if (exp == 0x7F800000) {
-            if ((double)v[2] >= 0.0) {
+        exp &= FLOAT_EXPONENT_MASK;
+        if (exp == FLOAT_EXPONENT_MASK) {
+            if (v[2] >= 0.0) {
                 *yaw = 1.5707963705062866f;
             } else {
                 *yaw = -1.5707963705062866f;
             }
         } else {
-            if ((double)v[0] > 0.0) {
+            if (v[0] > 0.0) {
                 *yaw = atanf(ratio);
             } else {
                 *yaw = atanf(ratio) - 3.1415927410125732f;
@@ -277,15 +287,15 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             _u.f = ratio;
             exp = _u.u;
         }
-        exp &= 0x7F800000;
-        if (exp == 0x7F800000) {
-            if ((double)v[1] >= 0.0) {
+        exp &= FLOAT_EXPONENT_MASK;
+        if (exp == FLOAT_EXPONENT_MASK) {
+            if (v[1] >= 0.0) {
                 *pitch = 1.5707963705062866f;
             } else {
                 *pitch = -1.5707963705062866f;
             }
         } else {
-            if ((double)len[1] > 0.0) {
+            if (len[1] > 0.0) {
                 *pitch = atanf(ratio);
             } else {
                 *pitch = atanf(ratio) - 3.1415927410125732f;
@@ -388,7 +398,7 @@ void MsRandMize(s32 seedOffset)
     s32 seed;
     s32 remaining;
 
-    remaining = 0x43;
+    remaining = BATTLE_RNG_STREAMS - 1;
     seed = Rng_ClockSeed();
     seed *= seedOffset + 1;
     g_MsRndSeed = (seed * 0x420C56D7) + 0x2E0A;
@@ -410,10 +420,11 @@ int MsRnd(void) {
     return g_MsRndSeed & 0x7FFFFFFF;
 }
 
+/* Fill the fraction of 1.0f to obtain a sample in [1, 2). */
 float frnd(void) {
     union { u32 u; float f; } v;
 
-    v.u = (MsRnd() & 0x7FFFFF) | 0x3F800000;
+    v.u = (MsRnd() & FLOAT_FRACTION_MASK) | FLOAT_ONE_BITS;
     return v.f;
 }
 
@@ -446,7 +457,7 @@ s32 g_MsRndSeedClock PAL_DATA("ms_rnd_seed_clock") = 1;
 
 /* MsRandMize initializes 68 battle RNG states. brnd uses the multiplier
  * and XOR mask at the same stream index before swapping the halfwords. */
-s32 g_BrndMulTable[68] PAL_DATA("brnd_multipliers") = {
+s32 g_BrndMulTable[BATTLE_RNG_STREAMS] PAL_DATA("brnd_multipliers") = {
     0x7d2b89dd, 0x65542e9b, 0x0ebb6bd7, 0x35256ba6,
     0x509d2660, 0x5d2d3695, 0x5b147842, 0x1e80017c,
     0x67b5316a, 0x17bb3f01, 0x4c302a37, 0x01402228,
@@ -466,7 +477,7 @@ s32 g_BrndMulTable[68] PAL_DATA("brnd_multipliers") = {
     0x542aa806, 0xa451100a, 0xef0398b0, 0x2a14c998,
 };
 
-u16 g_BrndXorTable[68] PAL_DATA("brnd_xor_masks") = {
+u16 g_BrndXorTable[BATTLE_RNG_STREAMS] PAL_DATA("brnd_xor_masks") = {
     0x2813, 0x5ff3, 0x2ba9, 0xde78, 0xb475, 0xc2a2, 0x69c5, 0x04e9,
     0xac84, 0xdcf5, 0x7921, 0xb61a, 0xfb8d, 0xb409, 0xe307, 0x3322,
     0x4c28, 0xba54, 0x52ab, 0x3f77, 0x023e, 0x48e2, 0xec4f, 0xa44a,
