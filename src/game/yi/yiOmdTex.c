@@ -5,6 +5,10 @@
  * far, and the 8x16 font of the debug text and the movie code. */
 #include "common.h"
 #include "ffx/gs_regs.h"
+#include "ffx/gs_env.h"
+#include "ffx/gs_psm.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_values.h"
 #include "ffx/dma_channel.h"
 #include "ffx/model_work.h"
 #include "ffx/model_draw.h"
@@ -12,19 +16,19 @@
 #include "ffx/yi_map.h"
 #include "ffx/funcs.h"
 
-void yiDrawAcc_SendPacket(void *arg0, s32 arg1) {
-    DmaChannel *temp_2;
+void yiDrawAcc_SendPacket(void *packet, s32 qwc) {
+    DmaChannel *gif;
 
     Sg_MFIFOSync();
     sceGsSyncPath(0, 0);
-    temp_2 = sceDmaGetChan(2);
-    sceDmaSync(temp_2, 0, 0x100);
-    temp_2->chcr.bytes[0] |= 1;
-    temp_2->chcr.bytes[0] |= 0x40;
-    temp_2->chcr.bytes[0] &= 0x7F;
-    DMA_SET_NORMAL_MODE(temp_2);
+    gif = sceDmaGetChan(DMA_CHAN_GIF);
+    sceDmaSync(gif, 0, 0x100);
+    gif->chcr.bytes[0] |= DMA_CHCR_DIR;
+    gif->chcr.bytes[0] |= DMA_CHCR_TTE;
+    gif->chcr.bytes[0] &= ~DMA_CHCR_TIE;
+    DMA_SET_NORMAL_MODE(gif);
     FlushCache(0);
-    sceDmaSendN(temp_2, arg0, arg1);
+    sceDmaSendN(gif, packet, qwc);
     sceGsSyncPath(0, 0);
 }
 
@@ -39,8 +43,9 @@ typedef struct {
     u64 pad3 : 5;
 } YiScissorBits;
 
-typedef struct {
-    u32 w[4];
+typedef union {
+    GifTagWords gif;
+    GsAdWords ad;
 } YiQw;
 
 typedef struct {
@@ -53,53 +58,56 @@ typedef struct {
     u64 fbmsk : 32;
 } YiGsFrame;
 
-static inline void yi_qw_reg(YiQw *p, u64 val, int reg)
+static inline void yi_qw_reg(GsAdWords *p, u64 val, int reg)
 {
-    p->w[0] = (u32)(val & 0xFFFFFFFFULL);
-    p->w[1] = (u32)(val >> 32);
-    p->w[2] = reg;
-    p->w[3] = 0;
-}
-static inline void yi_qw_scissor(YiQw *p, u64 val)
-{
-    p->w[0] = (u32)(val & 0xFFFFFFFFULL);
-    p->w[1] = (u32)(val >> 32);
-    p->w[2] = 0x40;
-    p->w[3] = 0;
+    p->dataLo = (u32)(val & 0xFFFFFFFFULL);
+    p->dataHi = (u32)(val >> 32);
+    p->regLo = reg;
+    p->regHi = 0;
 }
 
+static inline void yi_qw_scissor(GsAdWords *p, u64 val)
+{
+    p->dataLo = (u32)(val & 0xFFFFFFFFULL);
+    p->dataHi = (u32)(val >> 32);
+    p->regLo = GS_REG_SCISSOR_1;
+    p->regHi = 0;
+}
+
+/* Clear the full display with depth writes masked, then clear the region
+ * used as a texture and mask its alpha channel for the map draw. */
 void yiDrawAcc_SendClearPacket(u64 frame, u64 scissor, int w, int h)
 {
-    YiQw buf[32];
-    YiQw *p;
+    GsAdWords buf[32];
+    GsAdWords *p;
     YiScissorBits *sb;
-    YiQw *pkt;
-    YiQw *start;
+    GifTagWords *pkt;
+    GsAdWords *start;
     int ox, oy;
     int ex, ey;
     int tx, ty;
 
     start = buf;
-    pkt = buf;
+    pkt = (GifTagWords *)buf;
     p = buf;
-    p->w[0] = 0x8000;
-    p->w[1] = 0x10000000;
-    p->w[2] = 0xE;
-    p->w[3] = 0;
+    pkt->tagLo = GIF_TAG_EOP;
+    pkt->tagHi = SCE_GIF_SET_TAG(0, 0, 0, 0, 0, 1) >> 32;
+    pkt->regsLo = GIF_REG_AD;
+    pkt->regsHi = 0;
     p++;
-    yi_qw_reg(p++, 0x8000 | ((u64)0x8000 << 32), 0x18);
-    yi_qw_reg(p++, 0x01080108, 0x4C);
-    yi_qw_reg(p++, 0x31000108 | ((u64)1 << 32), 0x4E);
-    yi_qw_reg(p++, 0x30000, 0x47);
-    yi_qw_reg(p++, 6, 0);
-    yi_qw_reg(p++, (u64)1 << 32, 1);
-    yi_qw_reg(p++, 0x73007000, 5);
-    yi_qw_reg(p++, 0x8D009000, 5);
+    yi_qw_reg(p++, SCE_GS_SET_XYOFFSET(0x8000, 0x8000), GS_REG_XYOFFSET_1);
+    yi_qw_reg(p++, SCE_GS_SET_FRAME(0x108, 8, SCE_GS_PSMCT24, 0), GS_REG_FRAME_1);
+    yi_qw_reg(p++, SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 1), GS_REG_ZBUF_1);
+    yi_qw_reg(p++, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    yi_qw_reg(p++, GS_PRIM_SPRITE, GS_REG_PRIM);
+    yi_qw_reg(p++, (u64)1 << 32, GS_REG_RGBAQ);
+    yi_qw_reg(p++, 0x73007000, GS_REG_XYZ2);
+    yi_qw_reg(p++, 0x8D009000, GS_REG_XYZ2);
     if (frame != 0) {
         ((YiGsFrame *)&frame)->fbmsk = 0;
-        yi_qw_reg(p++, frame, 0x4C);
+        yi_qw_reg(p++, frame, GS_REG_FRAME_1);
     } else {
-        yi_qw_reg(p++, 0x020800D0, 0x4C);
+        yi_qw_reg(p++, SCE_GS_SET_FRAME(0xD0, 8, SCE_GS_PSMCT16, 0), GS_REG_FRAME_1);
     }
     if (scissor != 0) {
         int cy;
@@ -114,7 +122,7 @@ void yiDrawAcc_SendClearPacket(u64 frame, u64 scissor, int w, int h)
         oy = 0x800 - ty;
         ox = 0x800 - tx;
         yi_qw_scissor(p++, scissor);
-        yi_qw_reg(p++, (ox << 4) | ((u64)(u32)(oy << 4) << 32), 0x18);
+        yi_qw_reg(p++, SCE_GS_SET_XYOFFSET(ox << 4, (u32)(oy << 4)), GS_REG_XYOFFSET_1);
         ox += sb->x0;
         oy += sb->y0;
         ex = ox + w;
@@ -122,25 +130,25 @@ void yiDrawAcc_SendClearPacket(u64 frame, u64 scissor, int w, int h)
     } else {
         oy = 0x800 - h / 2;
         ox = 0x800 - w / 2;
-        yi_qw_reg(p++, (ox << 4) | ((u64)(u32)(oy << 4) << 32), 0x18);
+        yi_qw_reg(p++, SCE_GS_SET_XYOFFSET(ox << 4, (u32)(oy << 4)), GS_REG_XYOFFSET_1);
         ex = ox + w;
         ey = oy + h;
     }
-    yi_qw_reg(p++, 0x31000108, 0x4E);
-    yi_qw_reg(p++, 0x30000, 0x47);
-    yi_qw_reg(p++, 6, 0);
-    yi_qw_reg(p++, 0xFF000000 | ((u64)1 << 32), 1);
-    yi_qw_reg(p++, (ox << 4) | ((u64)(oy << 4) << 16), 0xD);
-    yi_qw_reg(p++, (ex << 4) | ((u64)(ey << 4) << 16), 5);
-    yi_qw_reg(p++, 0x70000, 0x47);
-    yi_qw_reg(p++, 0, 0x3F);
+    yi_qw_reg(p++, SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, 0), GS_REG_ZBUF_1);
+    yi_qw_reg(p++, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    yi_qw_reg(p++, GS_PRIM_SPRITE, GS_REG_PRIM);
+    yi_qw_reg(p++, 0xFF000000 | ((u64)1 << 32), GS_REG_RGBAQ);
+    yi_qw_reg(p++, (ox << 4) | ((u64)(oy << 4) << 16), GS_REG_XYZ3);
+    yi_qw_reg(p++, (ex << 4) | ((u64)(ey << 4) << 16), GS_REG_XYZ2);
+    yi_qw_reg(p++, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 3), GS_REG_TEST_1);
+    yi_qw_reg(p++, 0, GS_REG_TEXFLUSH);
     if (frame != 0) {
         ((YiGsFrame *)&frame)->fbmsk = 0xFF000000;
-        yi_qw_reg(p++, frame, 0x4C);
+        yi_qw_reg(p++, frame, GS_REG_FRAME_1);
     } else {
-        yi_qw_reg(p++, 0xFF000000020800D0ULL, 0x4C);
+        yi_qw_reg(p++, SCE_GS_SET_FRAME(0xD0, 8, SCE_GS_PSMCT16, 0xFF000000), GS_REG_FRAME_1);
     }
-    pkt->w[0] |= (p - pkt) - 1;
+    pkt->tagLo |= (p - (GsAdWords *)pkt) - 1;
     yiDrawAcc_SendPacket(start, p - start);
 }
 
@@ -148,42 +156,42 @@ void yiDrawAcc_SendClearPacket(u64 frame, u64 scissor, int w, int h)
 
 void yiDrawAcc_SendFramePacket(void)
 {
-    u32 pkt[0x40];
+    YiQw pkt[16];
     int dbuff;
     u32 fbp;
     u64 frame;
-    u32 *p1, *p2, *p3;
+    GsAdWords *frameReg, *scissorReg, *offsetReg;
 
     Sg_GetDBuffDC(&dbuff);
     if (dbuff & 1) {
         fbp = 0;
     } else {
-        fbp = 0x34000;
+        fbp = OP_FRAME_BLOCKS * 64;
     }
-    frame = (fbp >> 11) | 0x01080000;
+    frame = SCE_GS_SET_FRAME(fbp >> 11, 8, SCE_GS_PSMCT24, 0);
 
-    pkt[0] = 0x8003;
-    pkt[1] = 0x10000000;
-    pkt[2] = 0xE;
-    pkt[3] = 0;
+    pkt->gif.tagLo = GIF_TAG_EOP | 3;
+    pkt->gif.tagHi = SCE_GIF_SET_TAG(0, 0, 0, 0, 0, 1) >> 32;
+    pkt->gif.regsLo = GIF_REG_AD;
+    pkt->gif.regsHi = 0;
 
-    p1 = &pkt[4];
-    p1[0] = (int)frame;
-    p1[1] = (int)(frame >> 32);
-    p1[2] = GS_REG_FRAME_1;
-    p1[3] = 0;
+    frameReg = &pkt[1].ad;
+    frameReg->dataLo = (int)frame;
+    frameReg->dataHi = (int)(frame >> 32);
+    frameReg->regLo = GS_REG_FRAME_1;
+    frameReg->regHi = 0;
 
-    p2 = &pkt[8];
-    p2[0] = 0x02000000;
-    p2[3] = 0;
-    p2[2] = GS_REG_SCISSOR_1;
-    p2[1] = 0x01A00000;
+    scissorReg = &pkt[2].ad;
+    scissorReg->dataLo = 512 << 16;
+    scissorReg->regHi = 0;
+    scissorReg->regLo = GS_REG_SCISSOR_1;
+    scissorReg->dataHi = 416 << 16;
 
-    p3 = &pkt[12];
-    p3[0] = 0x7000;
-    p3[3] = 0;
-    p3[2] = GS_REG_XYOFFSET_1;
-    p3[1] = 0x7300;
+    offsetReg = &pkt[3].ad;
+    offsetReg->dataLo = 0x7000;
+    offsetReg->regHi = 0;
+    offsetReg->regLo = GS_REG_XYOFFSET_1;
+    offsetReg->dataHi = 0x7300;
 
     yiDrawAcc_SendPacket(pkt, 4);
 }
