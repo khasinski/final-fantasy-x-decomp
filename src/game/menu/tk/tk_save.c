@@ -1441,9 +1441,9 @@ extern s32 g_TkMenuSaveSelectedSlot;
 extern s32 g_TkMenuSaveCursorSlot;
 void TkMenuSetHelpRatioDiff2(int diff);
 int TkMcFormat(void);
-void TOMenuHelpSetExtMode(int, int);
+void TOMenuHelpSetExtMode(int mode, int arg);
 int TkMn2GetMenuMode(void);
-void TOSwapInternationalEnvInit(int);
+void TOSwapInternationalEnvInit(int english);
 
 /* JP has no checksum failure dialog. The other steps follow it in order. */
 enum {
@@ -1465,9 +1465,11 @@ enum {
 #endif
 };
 
-void TkMenuCtrlSaveLoad(Task *t)
+/* The menu dispatcher passes its V5Proc. The two child window constructors
+ * retain the opaque parent pointer in their usual Task.source slot. */
+void TkMenuCtrlSaveLoad(V5Proc *menu)
 {
-    s32 *state = &t->control.step;
+    s32 *state = &menu->state;
     u32 pad = TOMenuGetControlPad();
     u32 rep = TOMenuGetControlPadRep();
     u32 trg = TOMenuGetControlPadTrg();
@@ -1525,7 +1527,7 @@ loop:
     case 9:
         TkMenuSetHelpMessage(TkMenuSaveMes(0x2000));
         *state = 10;
-        TkMenuSaveLoad_OpenChoice(t);
+        TkMenuSaveLoad_OpenChoice((Task *)menu);
         break;
     case 10:
         MenuSaveLoad_SyncToggle();
@@ -1884,7 +1886,7 @@ loop:
         Task *w;
 
         PLAY_SE(0x80000010);
-        MenuSaveLoad_OpenWindow(t);
+        MenuSaveLoad_OpenWindow((Task *)menu);
         w = g_TkMenuSaveFileWindow;
         w->selection = g_TkMenuSaveCursorSlot;
         w->firstRow = (u16)g_TkMenuSaveCursorSlot - (w->extent >> 1);
@@ -2772,7 +2774,7 @@ loop:
             u16 calculated;
 
             body->checksum = 0;
-            calculated = (u16)TkCalcCrc16(sizeof(*body), body);
+            calculated = (u16)TkCalcCrc16(sizeof(*body), (u8 *)body);
             SAVE_TRACE(g_MenuSaveTraceCrcHeader, rec->checksum);
             SAVE_TRACE(g_MenuSaveTraceCrcEnd, crc);
             SAVE_TRACE(g_MenuSaveTraceCrcCalculated, calculated);
@@ -2848,12 +2850,12 @@ loop:
         break;
     case SAVE_FADE_OUT:
         TOMenuHelpSetExtMode(0, g_TkMenuSaveLoadDoneFlag);
-        if ((TkMn2GetMenuMode() & 0xFFFF0000) != 0) {
+        if ((TkMn2GetMenuMode() & TK_MENU_MODE_MASK) != 0) {
             TkMn2SetMainFrameRatioDiff(0x10);
         }
         *state = SAVE_WAIT_FADE;
     case SAVE_WAIT_FADE:
-        if ((TkMn2GetMenuMode() & 0xFFFF0000) != 0) {
+        if ((TkMn2GetMenuMode() & TK_MENU_MODE_MASK) != 0) {
             if (TkMn2GetMainFrameRatio() < 0x80) {
                 break;
             }
@@ -2890,10 +2892,10 @@ loop:
         __asm__("" : "=m"(reserved));
         TkMenuSaveLoadCloseWindow2();
         if (g_TkMenuLoadMode != 0) {
-            TkMenuMainSleepMenu(0xF);
-            TkMenuMainActiveMenu(1, 0);
+            TkMenuMainSleepMenu(TK_MENU_SAVE);
+            TkMenuMainActiveMenu(TK_MENU_MAIN, 0);
         } else {
-            TkMenuMainSleepMenu(0x10);
+            TkMenuMainSleepMenu(TK_MENU_LOAD);
         }
         break;
     }
@@ -2903,10 +2905,11 @@ loop:
 }
 
 
-void MenuSaveLoad_DrawNop(void) {
+int MenuSaveLoad_DrawNop(V5Proc *menu) {
+    NO_RESULT;
 }
 
-void TkMenuSetSaveRequiredKB(void) {
+void TkMenuSetSaveRequiredKB(V5Proc *menu, int mode) {
     SAVE_TRACE(g_MenuSaveTraceMemoryInfo);
     SAVE_TRACE(g_MenuSaveTraceListAddress, MENU_SAVE_LIST);
     SAVE_TRACE(g_MenuSaveTraceFileAddress, MENU_SAVE_FILE);
@@ -2915,7 +2918,7 @@ void TkMenuSetSaveRequiredKB(void) {
     g_TkMenuSaveRequiredKB = TkCdSizeKBCached();
 }
 
-void MenuSave_RegistNop(void) {
+void MenuSave_RegistNop(V5Proc *menu, int mode) {
 }
 
 #ifndef FFX_TARGET_JP
@@ -2984,7 +2987,9 @@ static inline void menuSetSaveName(int language)
 #undef MENU_SAVE_JP_PRODUCT
 #endif
 
-void TOLoadMenuOpen(Task *t)
+/* The callback registered as menu 15 allows overwrites and writes a
+ * SaveFile. Menu 16 only offers existing saves and reads a SaveFile. */
+void TOLoadMenuOpen(V5Proc *menu, int arg)
 {
     int i;
 
@@ -2996,11 +3001,8 @@ void TOLoadMenuOpen(Task *t)
 #endif
     TkMcSetDebugLock(1);
     D_0069A640 = 0;
-    {
-        s32 *step = &t->control.step;
-        *step = 0;
-    }
-    for (i = 0; i < 2; i++) {
+    menu->state = 0;
+    for (i = 0; i < SAVE_PORTS; i++) {
         g_TkMenuSaveChoiceEnabled[i] = 0;
     }
     MenuSaveLoad_ResetToggles();
@@ -3009,7 +3011,7 @@ void TOLoadMenuOpen(Task *t)
     TkMn2SetMainFrameRatioDiff(-0x10);
 }
 
-void TOSaveMenuOpen(Task *t)
+void TOSaveMenuOpen(V5Proc *menu, int arg)
 {
     int i;
 
@@ -3021,11 +3023,8 @@ void TOSaveMenuOpen(Task *t)
 #endif
     TkMcSetDebugLock(1);
     D_0069A640 = 0;
-    {
-        s32 *step = &t->control.step;
-        *step = 0;
-    }
-    for (i = 0; i < 2; i++) {
+    menu->state = 0;
+    for (i = 0; i < SAVE_PORTS; i++) {
         g_TkMenuSaveChoiceEnabled[i] = 0;
     }
     MenuSaveLoad_ResetToggles();
@@ -3034,10 +3033,10 @@ void TOSaveMenuOpen(Task *t)
     TkMn2SetMainFrameRatioDiff(-0x10);
 }
 
-void MenuSaveLoad_SleepNop(void) {
+void MenuSaveLoad_SleepNop(V5Proc *menu) {
 }
 
-void MenuSaveLoad_ClearDebugLock(void) { TkMcSetDebugLock(0); }
+void MenuSaveLoad_ClearDebugLock(V5Proc *menu) { TkMcSetDebugLock(0); }
 
 void TkMenuClearLoadFilePos(int port)
 {
@@ -3069,20 +3068,20 @@ void TOMenuMakeSaveFileName(void)
 /* Load and save use the same controller. They register and open separately. */
 V5Proc g_TkMenuLoadProcs PAL_DATA("tk_load") = {
     .update = (int (*)())TkMenuCtrlSaveLoad,
-    .draw = (int (*)())MenuSaveLoad_DrawNop,
-    .onRegister = (void (*)(V5Proc *, int))TkMenuSetSaveRequiredKB,
-    .activate = (void (*)(V5Proc *, int))TOLoadMenuOpen,
-    .sleep = (void (*)(V5Proc *))MenuSaveLoad_SleepNop,
-    .remove = (void (*)(V5Proc *))MenuSaveLoad_ClearDebugLock,
+    .draw = MenuSaveLoad_DrawNop,
+    .onRegister = TkMenuSetSaveRequiredKB,
+    .activate = TOLoadMenuOpen,
+    .sleep = MenuSaveLoad_SleepNop,
+    .remove = MenuSaveLoad_ClearDebugLock,
 };
 
 V5Proc g_TkMenuSaveProcs PAL_DATA("tk_save") = {
     .update = (int (*)())TkMenuCtrlSaveLoad,
-    .draw = (int (*)())MenuSaveLoad_DrawNop,
-    .onRegister = (void (*)(V5Proc *, int))MenuSave_RegistNop,
-    .activate = (void (*)(V5Proc *, int))TOSaveMenuOpen,
-    .sleep = (void (*)(V5Proc *))MenuSaveLoad_SleepNop,
-    .remove = (void (*)(V5Proc *))MenuSaveLoad_ClearDebugLock,
+    .draw = MenuSaveLoad_DrawNop,
+    .onRegister = MenuSave_RegistNop,
+    .activate = TOSaveMenuOpen,
+    .sleep = MenuSaveLoad_SleepNop,
+    .remove = MenuSaveLoad_ClearDebugLock,
 };
 #endif
 
