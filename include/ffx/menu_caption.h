@@ -86,15 +86,6 @@ typedef struct MacroDic {
     s32 sections[0x20]; /* addresses; section n belongs to text code 19 + n, see MacroDic_Section */
 } MacroDic;
 
-typedef struct R4Vt { /* view of the SysVt of GetCD */
-    int (*f0)();
-    u8 pad04[4];
-    int (*fn8)(int);
-    u8 pad0C[4];
-    int (*f10)();
-    int (*f14)();
-} R4Vt;
-
 typedef struct R4Quad {
     s16 x[4];
     s16 y[4];

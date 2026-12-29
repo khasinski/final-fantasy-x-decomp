@@ -300,12 +300,12 @@ void TODVDFileRead(int group, int id, void *buf)
     SysVt *cd = GetCD();
 
 #ifdef FFX_MSG_EARLY
-    cd->f10(0x12);
+    cd->selectGroup(0x12);
 #else
-    cd->f10(group);
+    cd->selectGroup(group);
 #endif
     cd->readFile(id, buf, 0, 0);
-    cd->f8(0);
+    cd->sync(0);
 }
 
 #ifdef FFX_MSG_EARLY
@@ -321,8 +321,8 @@ void *TOReadMessageFileAuto(int id, int option)
     enum { allocLine = 2306 };
 #endif
 
-    cd->f10(0x12);
-    buf = user_malloc(cd->f14(id), MEM_OWNER_TONI, g_TOMeswinSrcFileName, allocLine);
+    cd->selectGroup(0x12);
+    buf = user_malloc(cd->fileSize(id), MEM_OWNER_TONI, g_TOMeswinSrcFileName, allocLine);
     if (!buf) {
         return 0;
     }

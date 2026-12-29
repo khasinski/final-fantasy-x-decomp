@@ -749,12 +749,12 @@ float rcbgSetProjectionMatrixSub(void *out, int unused, float fov, float *focalL
         }
     }
     t = tanf(fov * 0.5f * (3.14159265f / 180.0f));
-    d = 512.0f / ((scr->f1C + scr->f1C) * t);
+    d = 512.0f / ((scr->screenDepth + scr->screenDepth) * t);
     dy = d * (7.0f / 6.0f);
     if (flag != 0) {
-        sceVu0ViewScreenMatrix(out, scr->f1C, d, dy, scr->f20 + ox, scr->f24 + oy, scr->f00, scr->f04, scr->f08 * 10.0f, scr->f0C * 65536.0f * 2.0f);
+        sceVu0ViewScreenMatrix(out, scr->screenDepth, d, dy, scr->originX + ox, scr->originY + oy, scr->minZ, scr->maxZ, scr->nearPlane * 10.0f, scr->farPlane * 65536.0f * 2.0f);
     } else {
-        sceVu0ViewScreenMatrix(out, scr->f1C, d, dy, scr->f20 + ox, scr->f24 + oy, scr->f00, scr->f04, scr->f08, scr->f0C);
+        sceVu0ViewScreenMatrix(out, scr->screenDepth, d, dy, scr->originX + ox, scr->originY + oy, scr->minZ, scr->maxZ, scr->nearPlane, scr->farPlane);
     }
     {
         float res = 256.0f / t;

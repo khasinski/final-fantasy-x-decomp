@@ -222,8 +222,8 @@ void yiCdQueryFileSize(int a, int b)
     CdReadArgs unused; /* DEBT(PADDING): the frame has 0x20 unused bytes, the size of the req in yiCdReadFileAlloc below */
     SysVt *vt = GetCD();
 
-    vt->f10(a);
-    vt->f14(b);
+    vt->selectGroup(a);
+    vt->fileSize(b);
 }
 
 YiMapHeader *yiCdReadFileAlloc(int a, int b)
@@ -233,14 +233,14 @@ YiMapHeader *yiCdReadFileAlloc(int a, int b)
     int size;
     void *buf;
 
-    vt->f10(a);
-    size = vt->f14(b);
+    vt->selectGroup(a);
+    size = vt->fileSize(b);
     if (size == 0) {
         return 0;
     }
     buf = yiMalloc64(size);
     vt->readFile(b, buf, 0, &req);
-    vt->f8(0);
+    vt->sync(0);
     return buf;
 }
 
@@ -435,8 +435,8 @@ int yiObjReadNB(int id, int n, int c)
     yiResetObj();
     yiClearLoadedObjTexIds(0);
     if (id != g_YiLoadedObjGroup || file != g_YiLoadedObjFile) {
-        vt->f10(id);
-        size = vt->f14(file);
+        vt->selectGroup(id);
+        size = vt->fileSize(file);
         if (size == 0) {
             return -1;
         }
@@ -446,7 +446,7 @@ int yiObjReadNB(int id, int n, int c)
         req[1].kind = c;
         req[1].index = n;
         req[1].value = (sptr)buf;
-        vt->f10(id);
+        vt->selectGroup(id);
         return vt->readFile(file, buf, yiObjReadCallback, &req[1]);
     }
     HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */
@@ -465,8 +465,8 @@ int yiTexReadNB(int id, int n)
     yiResetTex();
     yiClearLoadedObjTexIds(0);
     if (id != g_YiLoadedTexGroup || file != g_YiLoadedTexFile) {
-        vt->f10(id);
-        size = vt->f14(file);
+        vt->selectGroup(id);
+        size = vt->fileSize(file);
         if (size == 0) {
             return -1;
         }
@@ -475,7 +475,7 @@ int yiTexReadNB(int id, int n)
         req[0].index = n;
         req[0].key = 0;
         req[0].value = (sptr)buf;
-        vt->f10(id);
+        vt->selectGroup(id);
         return vt->readFile(file, buf, yiTexReadCallback, &req[0]);
     }
     HOST_ONLY(return 0;) /* already loaded: $v0 holds the upper half of an address */

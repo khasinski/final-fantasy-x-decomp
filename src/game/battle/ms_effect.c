@@ -127,12 +127,12 @@ int MsEffectRead(int chr_id, int eff_id)
             if (btl.debugEffectScript != 0 && g_FFXPcFlag == 1 && FFXIsDebug() != 0) {
                 g_MsDebugEffectScript = func_204E8D0(eff_id);
             }
-            GetCD()->f10(BATTLE_EFFECT_GROUP);
+            GetCD()->selectGroup(BATTLE_EFFECT_GROUP);
             chr->effectState = EFFECT_STATE_READING;
             idx = MsEffectFileNumber(eff_id, -1);
-            sz = GetCD()->f14(idx);
+            sz = GetCD()->fileSize(idx);
 #ifdef FFX_TARGET_SEP28
-            printf(g_MsEffectReadFmt, GetCD()->fileName.pc(idx), eff_id, idx, GetCD()->f04(idx), sz);
+            printf(g_MsEffectReadFmt, GetCD()->fileName.pc(idx), eff_id, idx, GetCD()->fileSector(idx), sz);
 #endif
             if (btl.noEffectLoad != 0 || sz <= 0) {
                 chr->readPending = 0;
@@ -998,9 +998,9 @@ int MsEventEffectRead(int effectId) {
         if (btl.forceEventEffectZero != 0) {
             effectId = 0;
         }
-        GetCD()->f10(BATTLE_EFFECT_GROUP);
+        GetCD()->selectGroup(BATTLE_EFFECT_GROUP);
         idx = MsEffectFileNumber(effectId, -1);
-        size = GetCD()->f14(idx);
+        size = GetCD()->fileSize(idx);
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
             printf(g_MsEventEffectReadFmt, GetCD()->fileName.pc(idx), effectId, idx, size);

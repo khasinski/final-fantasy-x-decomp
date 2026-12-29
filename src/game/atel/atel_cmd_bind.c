@@ -168,7 +168,7 @@ s32 Native_0203_ChrLoadModel_Poll(Actor *a, AtelOpState *st)
         }
         phase = MODEL_WAIT_IO;
     case MODEL_WAIT_IO:
-        if (cd->f8(1) != 0) {
+        if (cd->sync(1) != 0) {
             break;
         }
         if (TkSndReportStatus() != 0) {

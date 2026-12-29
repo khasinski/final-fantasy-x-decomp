@@ -171,10 +171,10 @@ s32 Atel_StreamSeek(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
         strcpy(g_SndCurStreamFileName, name2);
     }
     cd = GetCD();
-    cd->f10(*mode);
+    cd->selectGroup(*mode);
     base = (pos >> 16) + n;
-    cd->f04(0);
-    ret = cd->f04(base) + (pos & 0xFFFF);
+    cd->fileSector(0);
+    ret = cd->fileSector(base) + (pos & 0xFFFF);
     if (sector != 0) {
         *sector = base;
     }

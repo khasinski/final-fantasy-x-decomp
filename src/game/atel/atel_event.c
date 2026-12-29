@@ -517,7 +517,7 @@ void AtelDebugEventState(EvGameState *gs)
     }
 
     TODapsSetPos(336, 320);
-    TODapsPrintf(g_AtelDebugFileRead, cd->f8(1) != 0);
+    TODapsPrintf(g_AtelDebugFileRead, cd->sync(1) != 0);
     TODapsSetPos(336, 332);
     TODapsPrintf(g_AtelDebugBindP3, AtelGetBindMaskStatus() != 0);
     TODapsSetPos(336, 344);

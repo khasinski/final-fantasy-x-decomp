@@ -116,7 +116,7 @@ int Native_013d_SndTransSepGroup_Poll(Actor *a, AtelOpState *op)
         {
             SysVt *cd = GetCD();
 
-            if (SndIsReadStatus_thunk() == 0 && cd->f8(1) == 0) {
+            if (SndIsReadStatus_thunk() == 0 && cd->sync(1) == 0) {
                 AtelSndTransSepSPKDataGroup(ctrl->script, ctrl->sepHeader, val);
                 state = 1;
             }

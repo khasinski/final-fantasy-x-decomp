@@ -619,6 +619,61 @@ typedef struct MovieAc3Block {
 } MovieAc3Block;
 
 /* The work of the movie player in movie_str.c: g_MovieWork, g_MovieStrWork. (MovieWork belongs to the movies played from memory.) */
+/* MovieStrWork.flags. MovieStartById takes MOVIE_FLAG_KEEP_LAST and MOVIE_FLAG_KEEP_MODE from its caller. */
+#define MOVIE_FLAG_PLAYING        0x4     /* a picture was decoded */
+#define MOVIE_FLAG_CLOSE          0x8     /* the play loop shall end */
+#define MOVIE_FLAG_PAUSED         0x40
+#define MOVIE_FLAG_LOOP           0x80
+#define MOVIE_FLAG_HOLD_START     0x100   /* wait before the first picture */
+#define MOVIE_FLAG_PREPARED       0x200   /* the first data is loaded */
+#define MOVIE_FLAG_LAST_PICTURE   0x1000
+#define MOVIE_FLAG_KEEP_LAST      0x2000  /* show the last picture until MOVIE_FLAG_CLOSE */
+#define MOVIE_FLAG_PAUSE_REQUEST  0x4000  /* the game stands still, see MovieMainUpdate */
+#define MOVIE_FLAG_FINISHED       0x8000
+#define MOVIE_FLAG_KEEP_MODE      0x10000 /* 512x416 movies: stay in display mode 0 */
+
+/* State of a read buffer. */
+#define MOVIE_BUFFER_EMPTY   0
+#define MOVIE_BUFFER_READING 1
+#define MOVIE_BUFFER_READY   2
+
+/* A picture of the movie file consists of three parts, each with a 16-byte header: picture, sound, camera. */
+typedef struct MovieFrameHeader {
+    s32 payloadSize;
+    u8 pad04[4];
+    u8 predicted;           /* 0: only intra blocks */
+    u8 quantIntra;          /* quantiser steps */
+    u8 quantPredicted;
+    u8 mbWidth, mbHeight;   /* size in macroblocks */
+    u8 keepUploadTags;
+    u8 alternateScan;
+    u8 quantType;           /* bit 0 quantiser scale type, bits 1-2 precision of the intra DC values */
+} MovieFrameHeader;
+
+typedef struct MovieSoundHeader {
+    u32 codec;              /* 0 no sound, MOVIE_SOUND_*, or the number of bytes */
+    s32 codedBytes;         /* of the delta-coded samples */
+    s32 payloadSize;
+    s32 ac3Bytes;           /* AC3 data at the end */
+} MovieSoundHeader;
+
+typedef struct MovieCameraHeader {
+    s32 payloadSize;
+    u8 pad04[12];
+} MovieCameraHeader;
+
+#define MOVIE_SOUND_DELTA   0x40    /* AudioDeltaDecode */
+#define MOVIE_SOUND_PACKED  0x50    /* AudioSaDecode: the same, compressed with sa_decode */
+#define MOVIE_SOUND_PACKED2 0x51
+/* The other codecs are told apart by their size. */
+#define MOVIE_ADPCM_BYTES   0x1C30  /* decoder state, then 25 stereo pairs of blocks of 0x90 bytes */
+#define MOVIE_AC3_BYTES     ((int)sizeof(MovieAc3Block))
+#define MOVIE_AC3_SHORT_BYTES 0x1C00 /* four AC3 frames */
+#define MOVIE_PCM_60HZ_BYTES 0x6400
+#define MOVIE_PCM_50HZ_BYTES 0x7800
+
+#define MOVIE_GUARD_WORD 0x12345678
+
 /* JP streams fixed-size PCM blocks. Later players reserve room for the
  * larger block size and keep the active size in the stream state. */
 #ifdef FFX_TARGET_JP
@@ -626,125 +681,126 @@ typedef struct MovieAc3Block {
 #define MOVIE_PCM_BYTES(s) MOVIE_PCM_CAPACITY
 #else
 #define MOVIE_PCM_CAPACITY 0x7800
-#define MOVIE_PCM_BYTES(s) ((s)->w50758)
+#define MOVIE_PCM_BYTES(s) ((s)->pcmBytes)
 #endif
 typedef struct MovieStrWork {
     u8 quantMatrix[2][0x40];     /* intra and non-intra, in the scan order of the IPU */
     u8 taskStack[0x10000];       /* for MovieViewer_PlayLoop */
     u8 quantFile[2][0x40];       /* start of the size file: the two matrices, then the frame sizes up to a 0 */
     s32 frameBytes[0x7730];
-    u8 buf2DDC0[2 * MOVIE_PCM_CAPACITY]; /* handed to AudioDecodeBlocks by MovieViewer_Audio */
-    u8 buf3CDC0[2][MOVIE_PCM_CAPACITY]; /* PCM that waits for the stream, see audioDma */
-    MovieAc3Block buf4BDC0[2]; /* the AC3 data that belongs to it */
-    sptr w503C0[2]; /* the six addresses divide the buffer at p506F4, see MovieViewer_AllocBuffers */
-    sptr w503C8;
-    sptr w503CC;
-    sptr w503D0;
-    sptr w503D4; /* a check word at the end */
+    u8 decodedPcm[2 * MOVIE_PCM_CAPACITY]; /* handed to AudioDecodeBlocks by MovieViewer_Audio */
+    u8 waitingPcm[2][MOVIE_PCM_CAPACITY]; /* PCM that waits for the stream, see audioDma */
+    MovieAc3Block waitingAc3[2]; /* the AC3 data that belongs to it */
+    /* These six addresses divide the buffer at pictureMemory, see MovieViewer_AllocBuffers. */
+    sptr rowPixels[2];          /* a row of macroblocks in the format of the screen; one is filled while the other is sent */
+    sptr referenceFrame;        /* the picture for motion prediction, 0x300 bytes per macroblock */
+    sptr packedFrame;           /* the picture as input of the color conversion, 0x180 bytes per macroblock */
+    sptr uploadTags;
+    sptr guardWord;             /* address of MOVIE_GUARD_WORD, behind the last buffer */
     /* Camera data prepared by set_movie_camera_data. */
-    float m0[16] __attribute__((aligned(16)));
-    float m1[16];
-    float m2[16];
-    float m3[16];
-    float v0[4];
-    float v1[4];
-    float v2[4];
-    float f50510;
-    s32 w50514; /* size of the picture in macroblocks */
-    s32 w50518;
-    s32 w5051C; /* and in pixels */
-    s32 w50520;
-    s32 w50524;
-    s32 w50528;
-    s32 w5052C;
-    s32 w50530;
-    s32 w50534;
-    s32 w50538;
-    s32 w5053C;
-    s32 w50540;
-    s32 w50544;
-    s32 w50548;
-    s32 w5054C[5];
-    u8 *p50560[5];
-    s32 w50574[5];
+    float viewMatrix[16] __attribute__((aligned(16)));
+    float screenMatrix[16];
+    float lastViewMatrix[16];   /* of the picture before, for mapLock */
+    float lastScreenMatrix[16];
+    float eye[4];
+    float lookAt[4];
+    float up[4];
+    float screenDepth;          /* distance of the projection plane in pixels */
+    s32 mbWidth; /* size of the picture in macroblocks */
+    s32 mbHeight;
+    s32 width; /* and in pixels */
+    s32 height;
+    s32 keepUploadTags; /* send the upload tags of the row before again */
+    s32 frame;
+    s32 lastFrame; /* MovieMainUpdate stops a movie that shows the same picture for 600 updates */
+    s32 stalledUpdates;
+    s32 drawBuffer; /* 0 or 1, the half of the display memory that is drawn */
+    s32 unused50538;
+    s32 playBuffer; /* the read buffer that is played next */
+    s32 readBuffer; /* the one that is filled next */
+    s32 file;
+    s32 framesRead; /* pictures that are read or being read */
+    s32 bufferFirstFrame[5];
+    u8 *buffers[5];
+    s32 bufferOffset[5]; /* start of the data in the buffer, as reads start at a sector */
 #ifdef FFX_TARGET_JP
-    u8 w50588[5];
+    u8 bufferState[5];
 #else
-    s32 w50588[5];
+    s32 bufferState[5];
 #endif
-    u8 *p5059C;
-    s32 w505A0;
-    s8 b505A4;
-    s32 w505A8;
-    s8 b505AC;
-    s32 w505B0[2][2]; /* two ADPCM decoder state words per channel, taken from the block header */
-    u32 w505C0;
-    char b505C4[0x80]; /* the two arguments of MovieStr_InitFileSource */
-    char b50644[0x80];
-    s32 w506C4;
-    s32 w506C8;
-    s32 w506CC;
-    s32 w506D0;
-    s32 w506D4;
-    s32 w506D8;
-    s32 w506DC;
-    s32 w506E0;
-    s32 w506E4;
-    s32 w506E8;
-    s32 w506EC;
-    s32 w506F0;
-    u8 *p506F4;
-    s32 w506F8;
-    s32 w506FC;
+    u8 *data; /* the next part of the picture, in a read buffer */
+    s32 unused505A0;
+    s8 unused505A4;
+    s32 unused505A8;
+    s8 unused505AC;
+    s32 adpcmState[2][2]; /* two ADPCM decoder state words per channel, taken from the block header */
+    u32 flags;
+    char dataPath[0x80]; /* the two arguments of MovieStr_InitFileSource */
+    char sizePath[0x80];
+    s32 unused506C4;
+    s32 soundTrack; /* 0 stereo, 1 with AC3; also picks one of two PCM or ADPCM tracks */
+    s32 fadeStep; /* 0-4, the volume rises over the first pictures */
+    s32 volume;
+    s32 sentVolume;
+    s32 unused506D8;
+    s32 pictureReady;
+    s32 offsetY;
+    s32 dataSector;
+    s32 dataBytes;
+    s32 sizeSector;
+    s32 sizeBytes;
+    u8 *pictureMemory;
+    s32 readLimit; /* most bytes per read */
+    s32 bufferBytes;
     u8 pad_50700[8];
-    s32 w50708;
-    s32 w5070C;
-    s32 w50710;
-    s32 w50714;
+    s32 totalFrames;
+    s32 unused5070C;
+    s32 unused50710;
+    s32 dolby; /* send AC3 data to the digital output */
     u8 pad_50718[4];
-    s32 w5071C;
-    s32 w50720;
-    s32 w50724[2];
-    s32 w5072C;
+    s32 unused5071C;
+    s32 soundBlock; /* number of the current sound block */
+    s32 pendingBlock[2]; /* numbers of the blocks in waitingPcm, or -1 */
+    s32 lastSentBlock;
     union {
         SqsStreamStatus status;
         s32 words[8];
     } stream;
-    s32 w50750;
+    s32 blocksBeforeStart;
 #ifdef FFX_TARGET_JP
-    s8 w50754;
+    s8 bufferCount;
 #else
-    s32 w50754;
-    s32 w50758;
+    s32 bufferCount;
+    s32 pcmBytes;
 #endif
-    s8 b5075C;
-    s8 b5075D;
-    s8 b5075E;
-    s8 b5075F;
-    s8 b50760;
-    s8 b50761;
-    s8 b50762;
-    s8 b50763;
-    s8 b50764;
-    s8 b50765;
-    s8 b50766;
-    s8 b50767; /* != 0: mix the stereo halves (AudioMixHalves) */
-    s8 b50768[2];
-    s8 b5076A[2];
-    s8 b5076C;
-    s8 b5076D;
-    s8 b5076E;
-    s8 b5076F;
-    s8 b50770;
-    s8 b50771;
-    u8 b50772;
-    s8 b50773;
+    s8 fromDisc;
+    s8 fromHdd;
+    s8 unused5075E;
+    s8 dispMode;
+    s8 appliedDispMode;
+    s8 output16;
+    s8 dither;
+    s8 singleBuffer;
+    s8 group;
+    s8 soundStarted;
+    s8 soundOff;
+    s8 mono; /* != 0: mix the stereo halves (AudioMixHalves) */
+    s8 pendingAc3[2];
+    s8 pendingPcm[2];
+    s8 cameraUsesFov; /* 0: a fixed screen depth of 1024 */
+    s8 hasCamera;
+    s8 output32; /* send 32-bit pixels, not 24-bit ones */
+    s8 orderErrors; /* sound blocks out of order, too many and too late */
+    s8 overflowErrors;
+    s8 underrunErrors;
+    u8 unused50772;
+    s8 mapLock; /* for one movie: 1 waits for a picture number, 2 draws the map with the camera of the movie */
 #ifdef FFX_TARGET_JP
     u8 pad_4B761[0x1F];
 #else
     u8 pad_50774[0xC];
 #endif
-    u8 buf50780[1]; /* the read buffers p50560 start here */
+    u8 readMemory[1]; /* the read buffers start here */
 } MovieStrWork;
 
 void set_movie_matrix_sub(MovieStrWork *work);

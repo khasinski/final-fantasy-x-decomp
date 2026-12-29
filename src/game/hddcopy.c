@@ -114,8 +114,8 @@ int hdd_head_init(void)
         int bit = cfg[i / 8] & (1 << (i & 7));
         hdd_rmode_set(i, bit == 0);
         r->size = (s64)g_HddModuleSectorCounts[i] << 11;
-        g_CdSys.f10(i);
-        r->lba = (u32)g_CdSys.f04(0);
+        g_CdSys.selectGroup(i);
+        r->lba = (u32)g_CdSys.fileSector(0);
     }
     g_HddHeadCount = 50;
     return 0;
@@ -290,7 +290,7 @@ int hd_file_read(u32 sector, u8 *buf, int size, int i)
     path = get_hdd_name(i);
     offset = ((u64)sector - g_HddHeads[i].lba) << 11;
     fd = sceOpen(path, 0x8001);
-    g_CdSys.fd5C = fd;
+    g_CdSys.hddFile = fd;
     if (fd < 0) {
         BREAK();
     }
@@ -302,17 +302,17 @@ int hd_file_read(u32 sector, u8 *buf, int size, int i)
     if (r < 0) {
         BREAK();
     }
-    while (sceIoctl(g_CdSys.fd5C, 1, &busy), busy != 0) {
+    while (sceIoctl(g_CdSys.hddFile, 1, &busy), busy != 0) {
         task_wait(1);
     }
-    if (sceRead(g_CdSys.fd5C, (char *)buf, size) < 0) {
+    if (sceRead(g_CdSys.hddFile, (char *)buf, size) < 0) {
         g_HddErr = 1;
     }
-    while (sceIoctl(g_CdSys.fd5C, 1, &busy), busy != 0) {
+    while (sceIoctl(g_CdSys.hddFile, 1, &busy), busy != 0) {
         task_wait(1);
     }
-    sceClose(g_CdSys.fd5C);
-    g_CdSys.fd5C = -1;
+    sceClose(g_CdSys.hddFile);
+    g_CdSys.hddFile = -1;
     return 0;
 }
 
@@ -377,7 +377,7 @@ void hd_file_read_th_main(void)
     int r;
 
     fd = sceOpen(path, 1);
-    g_CdSys.fd5C = fd;
+    g_CdSys.hddFile = fd;
     if (fd < 0) {
         g_HddErr = 1;
         return;
@@ -387,11 +387,11 @@ void hd_file_read_th_main(void)
     } else {
         r = sceLseek(fd, offset, 0);
     }
-    if (r < 0 || sceRead(g_CdSys.fd5C, (char *)buf, size) < 0) {
+    if (r < 0 || sceRead(g_CdSys.hddFile, (char *)buf, size) < 0) {
         g_HddErr = 1;
     }
-    sceClose(g_CdSys.fd5C);
-    g_CdSys.fd5C = -1;
+    sceClose(g_CdSys.hddFile);
+    g_CdSys.hddFile = -1;
 }
 
 int hd_file_read_no_wait(int unused, char *buf, int size, int i, int fd)
@@ -722,13 +722,13 @@ void hdd_DvdReadThreadMain(void)
         switch (g_HddDvdReadCmd) {
         case 1:
             ops->readSectors(g_HddCopyLsn, g_HddCopyBuf0, g_HddCopySectors, 0, 0);
-            while (g_CdSys.f8(1) != 0) {
+            while (g_CdSys.sync(1) != 0) {
                 task_wait(1);
             }
             break;
         case 2:
             ops->readSectors(ops->groupSectorOf(1, 1), g_HddCopyBuf0, 0x800, 0, 0);
-            while (g_CdSys.f8(1) != 0) {
+            while (g_CdSys.sync(1) != 0) {
                 task_wait(1);
             }
             break;
@@ -1669,7 +1669,7 @@ int hdd_ReadModuleFiles(void)
                 }
                 sector = lba;
                 g_CdSys.readSectors(sector, buf_dvd, chunk, 0, 0);
-                while (g_CdSys.f8(1) != 0) {
+                while (g_CdSys.sync(1) != 0) {
                     task_wait(1);
                 }
                 FlushCache(0);
@@ -1719,7 +1719,7 @@ int hdd_ReadModuleFiles(void)
                 }
                 sector = lba;
                 g_CdSys.readSectors(sector, buf_dvd, 0x100000, 0, 0);
-                while (g_CdSys.f8(1) != 0) {
+                while (g_CdSys.sync(1) != 0) {
                     task_wait(1);
                 }
                 FlushCache(0);

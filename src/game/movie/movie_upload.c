@@ -4,19 +4,28 @@
  * data block into DMA tags. Used by the movie player in movie_str.c and by the texture animation in tex_anim.c. */
 #include "common.h"
 #include "ffx/gs_psm.h"
+#include "ffx/gs_regs.h"
+#include "ffx/dma_channel.h"
 #include "ffx/yi_map.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"
 #include "ffx/movie_work.h"
 
-void TexAnim_SetDmaTag(u64 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-void TexAnim_SetGifTag(void *arg0, s64 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-void TexAnim_setTag(int *packet, u32 b, u32 c, u32 d, int flag);
-void TexAnim_SetTrxPos(int *p, u32 b, u32 c, u32 d);
-void TexAnim_SetTrxReg(int *p, u32 b, u32 c);
-void TexAnim_SetTrxDir(int *p, u32 b);
+/* Fields of the tags, in the order of the calls. */
+enum { DMA_ID_CNT = 1, DMA_ID_REF = 3, DMA_ID_END = 7 };
+enum { GIF_PACKED = 0, GIF_IMAGE = 2 };
+#define GIF_AD 0xE                          /* register descriptor: the qword holds a value and a register number */
+#define UNCACHED(address) ((address) | 0x20000000)
+#define TILE_QWC 6                          /* the quadwords that send a 16x16 tile, without its pixels */
 
-void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int bw, int tbp, int step_y, int psm_mode, int flag)
+void TexAnim_SetDmaTag(u64 *tag, u32 spr, u32 address, u32 interrupt, u32 id, u32 priority, u32 qwc);
+void TexAnim_SetGifTag(void *packet, s64 registers, s32 registerCount, s32 format, s32 prim, s32 usePrim, s32 last, s32 loops);
+void TexAnim_setTag(int *packet, u32 tbp, u32 tbw, u32 psm, int source32);
+void TexAnim_SetTrxPos(int *packet, u32 order, u32 x, u32 y);
+void TexAnim_SetTrxReg(int *packet, u32 w, u32 h);
+void TexAnim_SetTrxDir(int *packet, u32 direction);
+
+void IpuBuildUploadChain(uptr chain, uptr data, int x0, int y0, int w, int h, int bufferWidth, int tbp, int stepRows, int output16, int output32)
 {
     int mbw = w >> 4;
     int mbh = h >> 4;
@@ -25,31 +34,31 @@ void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int 
     int tbw;
     int psm;
     u8 *p;
-    u8 *p2;
+    u8 *body;
     int y;
     int x;
     int eop;
-    int cur_y;
+    int row_y;
     int pad;
 
     FlushCache(0);
-    stride = 0x200;
-    if (psm_mode == 0) {
-        stride = 0x400;
+    stride = 16 * 16 * 2;
+    if (output16 == 0) {
+        stride = 16 * 16 * 4;
     }
-    if (flag == 0) {
+    if (output32 == 0) {
         SaPackRgba32ToRgb24((const u64 *)data, w * h);
-        stride = 0x300;
+        stride = 16 * 16 * 3;
     }
     {
-        int bw_adj = (bw >= 0) ? bw : (bw + 63);
+        int rounded = (bufferWidth >= 0) ? bufferWidth : (bufferWidth + 63);
         __asm__(""); /* DEBT(ORDER): rounding of the width before the shift; natural form 47 */
-        tbw = bw_adj >> 6;
+        tbw = rounded >> 6;
         __asm__("" : "+r"(tbw)); /* DEBT(ORDER): width in blocks before the quadword count; natural form 47 */
         qwc = stride >> 4;
     }
-    if (psm_mode == 0) {
-        if (flag == 0) {
+    if (output16 == 0) {
+        if (output32 == 0) {
             psm = SCE_GS_PSMCT24;
         } else {
             psm = SCE_GS_PSMCT32;
@@ -57,193 +66,195 @@ void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int 
     } else {
         psm = SCE_GS_PSMCT16;
     }
-    p = (u8 *)(tag | 0x20000000);
-    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, 1, 0, 3);
+    p = (u8 *)UNCACHED(chain);
+    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, DMA_ID_CNT, 0, 3);
     p += 0x10;
-    cur_y = y0;
-    TexAnim_SetGifTag(p, 0xE, 1, 0, 0, 0, 0, 2);
+    row_y = y0;
+    TexAnim_SetGifTag(p, GIF_AD, 1, GIF_PACKED, 0, 0, 0, 2);
     p += 0x10;
     {
-        u32 r6;
-        register u32 r8 __asm__("$8") = flag; /* DEBT(REG): fifth argument, set first; natural form 47 */
-        int *a0_p;
-        u32 a1_t;
-        u32 a3_m;
-        a0_p = (int *)p;
-        __asm__ volatile("" : "+r"(a0_p)); /* DEBT(ORDER): packet address before the other arguments; natural form 47 */
-        a1_t = tbp;
-        r6 = tbw;
-        a3_m = psm;
-        __asm__ volatile("" : "+r"(a3_m)); /* DEBT(ORDER): pixel format as the last argument; natural form 47 */
-        TexAnim_setTag(a0_p, a1_t, r6, a3_m, r8);
+        u32 tbwArg;
+        register u32 source32 __asm__("$8") = output32; /* DEBT(REG): fifth argument, set first; natural form 47 */
+        int *packet;
+        u32 tbpArg;
+        u32 psmArg;
+        packet = (int *)p;
+        __asm__ volatile("" : "+r"(packet)); /* DEBT(ORDER): packet address before the other arguments; natural form 47 */
+        tbpArg = tbp;
+        tbwArg = tbw;
+        psmArg = psm;
+        __asm__ volatile("" : "+r"(psmArg)); /* DEBT(ORDER): pixel format as the last argument; natural form 47 */
+        TexAnim_setTag(packet, tbpArg, tbwArg, psmArg, source32);
         p += 0x10;
         y = 0;
         TexAnim_SetTrxReg((int *)p, 16, 16);
         p += 0x10;
         if (mbh > 0) {
-            p2 = p + 0x10;
+            body = p + 0x10;
             do {
                 for (x = 0; x < mbw; ) {
                     eop = 0;
                     if (y == mbh - 1) {
                         eop = (x == mbw - 1);
                     }
-                    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, 1, 0, 4);
-                    TexAnim_SetGifTag(p2, 0xE, 1, 0, 0, 0, 0, 2);
-                    TexAnim_SetTrxPos((int *)(p2 + 0x10), 0, x0 + (x << 4), cur_y + (y << 4));
-                    TexAnim_SetTrxDir((int *)(p2 + 0x20), 0);
-                    TexAnim_SetGifTag(p2 + 0x30, 0, 0, 2, 0, 0, eop, qwc);
-                    TexAnim_SetDmaTag((u64 *)(p2 + 0x40), 0, data, 0, 3, 0, qwc);
+                    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, DMA_ID_CNT, 0, 4);
+                    TexAnim_SetGifTag(body, GIF_AD, 1, GIF_PACKED, 0, 0, 0, 2);
+                    TexAnim_SetTrxPos((int *)(body + 0x10), 0, x0 + (x << 4), row_y + (y << 4));
+                    TexAnim_SetTrxDir((int *)(body + 0x20), 0);
+                    TexAnim_SetGifTag(body + 0x30, 0, 0, GIF_IMAGE, 0, 0, eop, qwc);
+                    TexAnim_SetDmaTag((u64 *)(body + 0x40), 0, data, 0, DMA_ID_REF, 0, qwc);
                     data += stride;
-                    p = p2 + 0x50;
+                    p = body + (TILE_QWC - 1) * 16;
                     x++;
                     if (x) { /* DEBT(FAKE): equal arms, the condition is a guess; retail only shows a block of its own for the step */
-                        p2 += 0x60;
+                        body += TILE_QWC * 16;
                     } else {
-                        p2 += 0x60;
+                        body += TILE_QWC * 16;
                     }
                 }
-                if (step_y != 0) {
-                    cur_y += 16;
+                if (stepRows != 0) {
+                    row_y += 16;
                 }
                 y++;
             } while (y < mbh);
         }
     }
     __asm__ volatile("" :  : "g"(pad) : "memory"); /* DEBT(PADDING): keeps the unused local, 16 bytes of the stack frame */
-    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, 7, 0, 0);
+    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, DMA_ID_END, 0, 0);
     FlushCache(0);
 }
 
-void TexAnim_SetDmaTag(u64 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
+void TexAnim_SetDmaTag(u64 *tag, u32 spr, u32 address, u32 interrupt, u32 id, u32 priority, u32 qwc)
 {
-    *p = ((((u64)a << 63) | ((u64)(b & 0xFFFFFFF0) << 32)) | ((u64)d << 28)) | ((((u64)f) | ((u64)e << 26)) | ((u64)c << 31));
+    *tag = ((((u64)spr << 63) | ((u64)(address & 0xFFFFFFF0) << 32)) | ((u64)id << 28)) | ((((u64)qwc) | ((u64)priority << 26)) | ((u64)interrupt << 31));
 }
 
-void TexAnim_SetGifTag(void *arg0, s64 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 *tag = arg0;
-    s64 v0;
-    s32 a3;
-    s32 t1;
+void TexAnim_SetGifTag(void *packet, s64 registers, s32 registerCount, s32 format, s32 prim, s32 usePrim, s32 last, s32 loops) {
+    s32 *tag = packet;
+    s64 low;
+    s32 formatPrim;
+    s32 word1;
 
-    tag[3] = (s32)(arg1 >> 0x20);
-    t1 = (arg5 << 0xE) | (arg2 << 0x1C);
-    a3 = (arg3 << 0x1A) | (arg4 << 0xF);
-    t1 |= a3;
-    tag[1] = t1;
-    v0 = arg1 & 0xFFFFFFFFULL;
-    tag[2] = (s32)v0;
-    tag[0] = (arg6 << 0xF) | arg7;
+    tag[3] = (s32)(registers >> 0x20);
+    word1 = (usePrim << 0xE) | (registerCount << 0x1C);
+    formatPrim = (format << 0x1A) | (prim << 0xF);
+    word1 |= formatPrim;
+    tag[1] = word1;
+    low = registers & 0xFFFFFFFFULL;
+    tag[2] = (s32)low;
+    tag[0] = (last << 0xF) | loops;
 }
 
-void TexAnim_SetQword(int *p, int a, long b) {
-    p[2] = a;
-    p[3] = 0;
-    p[1] = (int)(b >> 32);
-    p[0] = (int)(b & 0xFFFFFFFF);
+void TexAnim_SetQword(int *packet, int reg, long value) {
+    packet[2] = reg;
+    packet[3] = 0;
+    packet[1] = (int)(value >> 32);
+    packet[0] = (int)(value & 0xFFFFFFFF);
 }
 
-void TexAnim_setTag(int *packet, u32 b, u32 c, u32 d, int flag)
+void TexAnim_setTag(int *packet, u32 tbp, u32 tbw, u32 psm, int source32)
 {
     u64 bits;
-    if (flag == 0) {
-        bits = ((u64)d << 24) | ((u64)d << 56) | ((u64)c << 48) | ((u64)b << 32);
+    if (source32 == 0) {
+        bits = ((u64)psm << 24) | ((u64)psm << 56) | ((u64)tbw << 48) | ((u64)tbp << 32);
     } else {
-        bits = ((u64)d << 56) | ((u64)c << 48) | ((u64)b << 32);
+        bits = ((u64)psm << 56) | ((u64)tbw << 48) | ((u64)tbp << 32);
     }
-    TexAnim_SetQword(packet, 0x50, bits);
+    TexAnim_SetQword(packet, GS_REG_BITBLTBUF, bits);
 }
 
-void TexAnim_SetTrxPos(int *p, u32 b, u32 c, u32 d) {
-    TexAnim_SetQword(p, 0x51, ((u64)b << 59) | ((u64)d << 48) | ((u64)c << 32));
+void TexAnim_SetTrxPos(int *packet, u32 order, u32 x, u32 y) {
+    TexAnim_SetQword(packet, GS_REG_TRXPOS, ((u64)order << 59) | ((u64)y << 48) | ((u64)x << 32));
 }
 
-void TexAnim_SetTrxReg(int *p, u32 b, u32 c) {
-    TexAnim_SetQword(p, 0x52, ((u64)c << 32) | b);
+void TexAnim_SetTrxReg(int *packet, u32 w, u32 h) {
+    TexAnim_SetQword(packet, GS_REG_TRXREG, ((u64)h << 32) | w);
 }
 
-void TexAnim_SetTrxDir(int *p, u32 b) {
-    TexAnim_SetQword(p, 0x53, b);
+void TexAnim_SetTrxDir(int *packet, u32 direction) {
+    TexAnim_SetQword(packet, GS_REG_TRXDIR, direction);
 }
 
-void GsGifDmaStartChain(sptr a)
+void GsGifDmaStartChain(sptr tag)
 {
-    *(volatile int *)0x1000A030 = a; /* volatile: DMA D2_TADR (GIF) (HW MMIO) */
+    *(volatile int *)0x1000A030 = tag; /* volatile: DMA D2_TADR (GIF) (HW MMIO) */
     *(volatile int *)0x1000A020 = 0; /* volatile: DMA D2_QWC (GIF) (HW MMIO) */
-    *(volatile int *)0x1000A000 = 0x105; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+    *(volatile int *)0x1000A000 = DMA_CHCR_SEND_CHAIN; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 }
 
-void MovieViewer_TiledUpload(uptr tag, uptr data, int stride, int w, int h, int tbp, int psm, int flag)
+void MovieViewer_TiledUpload(uptr chain, uptr data, int blockBytes, int w, int h, int tbp, int psm, int source32)
 {
     int mbh = h >> 4;
     int mbw = w >> 4;
     int tbw;
     int qwc;
     u8 *p;
-    u8 *p2;
+    u8 *body;
     int y;
     int x;
     int eop;
 
     FlushCache(0);
-    qwc = 0x20;
+    qwc = 16 * 16 * 2 / 16;
     if (psm == SCE_GS_PSMCT32) {
-        qwc = 0x40;
+        qwc = 16 * 16 * 4 / 16;
     }
     tbw = (w + 0x3F) / 64;
-    p = (u8 *)(tag | 0x20000000);
-    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, 1, 0, 3);
+    p = (u8 *)UNCACHED(chain);
+    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, DMA_ID_CNT, 0, 3);
     p += 0x10;
-    TexAnim_SetGifTag(p, 0xE, 1, 0, 0, 0, 0, 2);
+    TexAnim_SetGifTag(p, GIF_AD, 1, GIF_PACKED, 0, 0, 0, 2);
     p += 0x10;
-    TexAnim_setTag((int *)p, tbp, tbw, psm, flag);
+    TexAnim_setTag((int *)p, tbp, tbw, psm, source32);
     p += 0x10;
     TexAnim_SetTrxReg((int *)p, 16, 16);
     p += 0x10;
     y = 0;
     if (mbh > 0) {
-        p2 = p + 0x10;
+        body = p + 0x10;
         do {
             for (x = 0; x < mbw; ) {
                 eop = 0;
                 if (y == mbh - 1) {
                     eop = (x == mbw - 1);
                 }
-                TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, 1, 0, 4);
-                TexAnim_SetGifTag(p2, 0xE, 1, 0, 0, 0, 0, 2);
-                TexAnim_SetTrxPos((int *)(p2 + 0x10), 0, x << 4, y << 4);
-                TexAnim_SetTrxDir((int *)(p2 + 0x20), 0);
-                TexAnim_SetGifTag(p2 + 0x30, 0, 0, 2, 0, 0, eop, qwc);
-                TexAnim_SetDmaTag((u64 *)(p2 + 0x40), 0, data, 0, 3, 0, qwc);
-                data += stride;
-                p = p2 + 0x50;
+                TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, DMA_ID_CNT, 0, 4);
+                TexAnim_SetGifTag(body, GIF_AD, 1, GIF_PACKED, 0, 0, 0, 2);
+                TexAnim_SetTrxPos((int *)(body + 0x10), 0, x << 4, y << 4);
+                TexAnim_SetTrxDir((int *)(body + 0x20), 0);
+                TexAnim_SetGifTag(body + 0x30, 0, 0, GIF_IMAGE, 0, 0, eop, qwc);
+                TexAnim_SetDmaTag((u64 *)(body + 0x40), 0, data, 0, DMA_ID_REF, 0, qwc);
+                data += blockBytes;
+                p = body + (TILE_QWC - 1) * 16;
                 x++;
                 if (x) { /* DEBT(FAKE): equal arms, the condition is a guess; retail only shows a block of its own for the step */
-                    p2 += 0x60;
+                    body += TILE_QWC * 16;
                 } else {
-                    p2 += 0x60;
+                    body += TILE_QWC * 16;
                 }
             }
             y++;
         } while (y < mbh);
     }
-    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, 7, 0, 0);
+    TexAnim_SetDmaTag((u64 *)p, 0, 0, 0, DMA_ID_END, 0, 0);
     FlushCache(0);
 }
 
-void GsRefTags(uptr tag_addr, uptr data_addr, int size)
+#define DMA_MAX_BYTES 0xFFFF0 /* per tag; the last tag of the chain has id 0 (REFE) */
+
+void GsRefTags(uptr chain, uptr address, int size)
 {
-    uptr data = data_addr;
-    u64 *tag = (u64 *)(tag_addr | 0x20000000U);
+    uptr data = address;
+    u64 *tag = (u64 *)(chain | 0x20000000U);
 
     if (size > 0) {
         do {
-            int chunk = (size > 0xFFFF0) ? 0xFFFF0 : size;
+            int chunk = (size > DMA_MAX_BYTES) ? DMA_MAX_BYTES : size;
             int id;
             int qwc;
 
             size -= chunk;
-            id = (size != 0) ? 3 : 0;
+            id = (size != 0) ? DMA_ID_REF : 0;
             qwc = (chunk + 0xF) / 16;
             *tag = ((u64)(u32)data << 32) | ((u64)id << 28) | (u32)qwc;
             data += chunk;
@@ -252,20 +263,22 @@ void GsRefTags(uptr tag_addr, uptr data_addr, int size)
     }
 }
 
+#define VIF_DIRECT 0x50000000 /* VIF code: the next quadwords go to the GIF */
+
 u32 *setLoadImageTagsTexAnim(u32 *tag, u32 *data, u32 x, u32 y, int w, int h, int tbw, u32 tbp)
 {
     int qwc = (w * h) / 16;
 
     tbw = (tbw + 0x3F) / 64;
-    tag[0] = 0x10000006;
+    tag[0] = DMA_TAG_CNT(6);
     tag[1] = 0;
     tag[2] = 0;
     tag[3] = 0;
     tag[4] = 0;
     tag[5] = 0;
     tag[6] = 0;
-    tag[7] = 0x50000005;
-    TexAnim_SetGifTag(tag + 8, 0xE, 1, 0, 0, 0, 1, 4);
+    tag[7] = VIF_DIRECT | 5;
+    TexAnim_SetGifTag(tag + 8, GIF_AD, 1, GIF_PACKED, 0, 0, 1, 4);
     TexAnim_setTag((int *)(tag + 12), tbp, tbw, SCE_GS_PSMT8, 0);
     TexAnim_SetTrxReg((int *)(tag + 16), w, h);
     TexAnim_SetTrxPos((int *)(tag + 20), 0, x, y);
@@ -273,23 +286,23 @@ u32 *setLoadImageTagsTexAnim(u32 *tag, u32 *data, u32 x, u32 y, int w, int h, in
     data[0] = 0;
     data[1] = 0;
     data[2] = 0;
-    data[3] = (qwc + 1) | 0x50000000;
-    TexAnim_SetGifTag(data + 4, 0, 0, 2, 0, 0, 1, qwc);
-    tag[28] = (qwc + 2) | 0x30000000;
+    data[3] = (qwc + 1) | VIF_DIRECT;
+    TexAnim_SetGifTag(data + 4, 0, 0, GIF_IMAGE, 0, 0, 1, qwc);
+    tag[28] = (qwc + 2) | (u32)DMA_TAG_REF(0);
     tag[29] = (u32)(uptr)data & 0x7FFFFFFF;
     tag[30] = 0;
     tag[31] = 0;
     return tag + 32;
 }
 
-void GsPackTag(u64 *p, u32 a, u32 b, u32 c)
+void GsPackTag(u64 *tag, u32 address, u32 id, u32 qwc)
 {
-    *p = ((u64)a << 32) | ((u64)b << 28) | c;
+    *tag = ((u64)address << 32) | ((u64)id << 28) | qwc;
 }
 
-void GsSetDmaCntTag(int *p, int v) {
-    p[0] = v | 0x10000000;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
+void GsSetDmaCntTag(int *tag, int qwc) {
+    tag[0] = qwc | DMA_TAG_CNT(0);
+    tag[1] = 0;
+    tag[2] = 0;
+    tag[3] = 0;
 }

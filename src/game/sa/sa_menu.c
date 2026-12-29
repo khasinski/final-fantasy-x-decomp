@@ -1279,14 +1279,14 @@ void menu_list_draw(void)
                 if (MenuRecordCondition(record) == 0) {
                     switch (record->step) {
                     case 0:
-                        if (g_CdSys.f8(1) != 0) {
+                        if (g_CdSys.sync(1) != 0) {
                             break;
                         }
-                        g_CdSys.f10(record->pictureGroup);
+                        g_CdSys.selectGroup(record->pictureGroup);
                         g_CdSys.readFile(record->index + textIndex, g_HelpPictureBuf, 0, 0);
                         record->step = 1;
                     case 1:
-                        if (g_CdSys.f8(1) != 0) {
+                        if (g_CdSys.sync(1) != 0) {
                             break;
                         }
                         HddKabe_LoadImage((HddPicture *)g_HelpPictureBuf, &w, &h);
@@ -1657,22 +1657,22 @@ void sa_menu_start(u32 mode)
     } else {
         _to_g_HddMenuEnterFunc.fileGroup = 3;
     }
-    g_CdSys.f10(_to_g_HddMenuEnterFunc.fileGroup);
+    g_CdSys.selectGroup(_to_g_HddMenuEnterFunc.fileGroup);
 #else
     /* The early build reads the CD callback before the preselected group. */
-    ((volatile SysVt *)&g_CdSys)->f10(((volatile SaMenuSetup *)&_to_g_HddMenuEnterFunc)->fileGroup);
+    ((volatile SysVt *)&g_CdSys)->selectGroup(((volatile SaMenuSetup *)&_to_g_HddMenuEnterFunc)->fileGroup);
 #endif
-    size = g_CdSys.f14(_to_g_HddMenuEnterFunc.textureFile);
+    size = g_CdSys.fileSize(_to_g_HddMenuEnterFunc.textureFile);
     g_SaMenuTexBuf = HelpMem_Get(0, size);
     g_CdSys.readFile(_to_g_HddMenuEnterFunc.textureFile, (void *)g_SaMenuTexBuf, 0, 0);
-    g_CdSys.f8(0);
+    g_CdSys.sync(0);
     _to_g_HddMenuEnterFunc.textureHandle = g_SaMenuTextureHandle = SaMenu_loadSbinTextures(g_SaMenuTexBuf);
     HelpMem_Free(size);
     g_SaMenuTexBuf = 0;
 
-    g_SaMenuFtcBuf = HelpMem_Get(1, g_CdSys.f14(0x12));
+    g_SaMenuFtcBuf = HelpMem_Get(1, g_CdSys.fileSize(0x12));
     g_CdSys.readFile(0x12, (void *)g_SaMenuFtcBuf, 0, 0);
-    g_CdSys.f8(0);
+    g_CdSys.sync(0);
     TOFTCTransfer((struct FtcHdr *)g_SaMenuFtcBuf);
 
     {
@@ -1701,37 +1701,37 @@ void sa_menu_start(u32 mode)
         g_HddResourceSize = size;
         g_HddResourceData = (void *)HelpMem_Get(1, size);
         g_CdSys.readFile(0xF, g_HddResourceData, 0, 0);
-        g_CdSys.f8(0);
+        g_CdSys.sync(0);
 
-        g_HddProgressPicData = (u8 *)HelpMem_Get(1, g_CdSys.f14(0x10));
+        g_HddProgressPicData = (u8 *)HelpMem_Get(1, g_CdSys.fileSize(0x10));
         g_CdSys.readFile(0x10, g_HddProgressPicData, 0, 0);
-        g_CdSys.f8(0);
+        g_CdSys.sync(0);
 
-        g_HddWallPicData = (u8 *)HelpMem_Get(1, g_CdSys.f14(0x11));
+        g_HddWallPicData = (u8 *)HelpMem_Get(1, g_CdSys.fileSize(0x11));
         g_CdSys.readFile(0x11, g_HddWallPicData, 0, 0);
-        g_CdSys.f8(0);
+        g_CdSys.sync(0);
 
-        g_CdSys.f10(1);
-        size = g_CdSys.f14(0xD);
+        g_CdSys.selectGroup(1);
+        size = g_CdSys.fileSize(0xD);
         dvd_hdd_copy_system_cnf_buff = (u8 *)HelpMem_Get(1, size + 4);
         g_HddSystemCnfSize = size;
         dvd_hdd_copy_system_cnf_buff[0] = 0;
         g_CdSys.readFile(0xD, dvd_hdd_copy_system_cnf_buff, 0, 0);
-        g_CdSys.f8(0);
+        g_CdSys.sync(0);
         dvd_hdd_copy_system_cnf_buff[g_HddSystemCnfSize] = 0;
-        g_CdSys.f10(_to_g_HddMenuEnterFunc.fileGroup);
+        g_CdSys.selectGroup(_to_g_HddMenuEnterFunc.fileGroup);
     } else {
-        g_KernelSlotRecords = (KernelSlotRecord *)HelpMem_Get(1, g_CdSys.f14(0));
+        g_KernelSlotRecords = (KernelSlotRecord *)HelpMem_Get(1, g_CdSys.fileSize(0));
         g_CdSys.readFile(0, g_KernelSlotRecords, 0, 0);
-        g_CdSys.f8(0);
+        g_CdSys.sync(0);
     }
     {
-        sptr data = HelpMem_Get(1, g_CdSys.f14(_to_g_HddMenuEnterFunc.dataFile));
+        sptr data = HelpMem_Get(1, g_CdSys.fileSize(_to_g_HddMenuEnterFunc.dataFile));
         int file = _to_g_HddMenuEnterFunc.dataFile;
         g_SaMenuData = data;
         g_CdSys.readFile(file, (void *)data, 0, 0);
     }
-    g_CdSys.f8(0);
+    g_CdSys.sync(0);
     g_HelpPictureBuf = (u8 *)HelpMem_Get(1, 0x42000);
     SetFileTables();
     if (mode == 4) {

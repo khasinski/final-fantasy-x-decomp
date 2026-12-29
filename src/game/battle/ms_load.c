@@ -52,8 +52,8 @@ s8 MsSetNoEffectLoad(int flag) {
 #ifndef FFX_BTL_LEGACY
 int MsGetAsiaMode(void) {
 #ifdef FFX_TARGET_JP_INTL
-    GetCD()->f10(0xD);
-    return GetCD()->f14(0x21) != 0 ? -1 : 0;
+    GetCD()->selectGroup(0xD);
+    return GetCD()->fileSize(0x21) != 0 ? -1 : 0;
 #else
     return FFXGetAsiaMode();
 #endif
@@ -127,7 +127,7 @@ void MsBtlReadManage(void)
             void *p = s->handle;
             btl.battlePhase = BTL_PHASE_WAIT_SCENE;
 #if defined(FFX_BTL_EARLY) || defined(FFX_TARGET_OCT26)
-            GetCD()->f10(0xE);
+            GetCD()->selectGroup(0xE);
 #else
             MsBattleExeSetIndex(btl.f2109, btl.battleSceneFile);
 #endif
@@ -410,9 +410,9 @@ int MsBtlReadMonster(void) {
         if (m->chrNum != 0xFFFF) {
             int id;
             int sz;
-            GetCD()->f10(0x10);
+            GetCD()->selectGroup(0x10);
             id = MsGetChrID(m);
-            sz = GetCD()->f14(id);
+            sz = GetCD()->fileSize(id);
 #ifdef FFX_TARGET_SEP28
             if (sz == 0) {
                 printf(g_MsMonsterFileMissingFmt, id, GetCD()->fileName.pc(id));
@@ -585,7 +585,7 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
             int base;
             /* Decimal model IDs encode the group and one-based variant.
              * The file table packs eight variants per group. */
-            GetCD()->f10(0x28);
+            GetCD()->selectGroup(0x28);
             variant = (u8)MsGetSaveWeapon(c->params.equipmentIds[0], 0)->model;
             group = variant / 10;
             variant %= 10;
@@ -595,16 +595,16 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
             group = id - BTL_MAIN_PARTY;
             variant = 0;
             file = group;
-            GetCD()->f10(0x2B);
+            GetCD()->selectGroup(0x2B);
         }
-        sz = GetCD()->f14(file);
+        sz = GetCD()->fileSize(file);
         Sg_MemSetAlign(READ_BUFFER_ALIGN);
         buf = user_malloc(sz, MEM_OWNER_MASA, g_MsReadWeaponMemLabel, id);
         callback.key = id;
         c->file.buffer = buf;
         callback.value = mode;
 #ifdef FFX_TARGET_SEP28
-        printf(g_MsWeaponReadFileFmt, GetCD()->fileName.pc(file), GetCD()->f14(file), id, group, variant);
+        printf(g_MsWeaponReadFileFmt, GetCD()->fileName.pc(file), GetCD()->fileSize(file), id, group, variant);
 #endif
         GetCD()->readFile(file, buf, MsCDreadWeaponDone, &callback);
         return 0;
@@ -660,8 +660,8 @@ void MsBtlReadSceneDone(CdReadRequest *req);
 void MsBtlReadScene(int soundBank) {
     int sz;
 
-    GetCD()->f10(0x29);
-    sz = GetCD()->f14(soundBank);
+    GetCD()->selectGroup(0x29);
+    sz = GetCD()->fileSize(soundBank);
     Sg_MemSetAlign(READ_BUFFER_ALIGN);
     g_MsBtlReadSoundBank = user_malloc(sz, MEM_OWNER_MASA, g_MsFootDataMemLabel, -1);
     GetCD()->readFile(soundBank, g_MsBtlReadSoundBank, MsBtlReadSceneDone, 0);

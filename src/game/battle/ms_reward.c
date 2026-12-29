@@ -452,22 +452,22 @@ s32 MsDebugAddWeapon(s32 asReward, s32 owner, s32 nameId) {
 }
 
 void MsFieldItemRead(void) {
-    GetCD()->f10(FIELD_REWARD_GROUP);
-    g_MsFieldItemTable0Size = GetCD()->f14(FIELD_REWARD_FILE);
+    GetCD()->selectGroup(FIELD_REWARD_GROUP);
+    g_MsFieldItemTable0Size = GetCD()->fileSize(FIELD_REWARD_FILE);
     Sg_MemSetAlign(FIELD_TABLE_ALIGNMENT);
     g_MsFieldItemTable0 = user_malloc(g_MsFieldItemTable0Size, MEM_OWNER_MASA, g_MsFieldItemMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable0, g_MsFieldItemTable0Size);
     GetCD()->readFile(FIELD_REWARD_FILE, g_MsFieldItemTable0, 0, 0);
 #ifdef FFX_BTL_EARLY
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 #endif
-    g_MsFieldItemTable1Size = GetCD()->f14(FIELD_GEAR_FILE);
+    g_MsFieldItemTable1Size = GetCD()->fileSize(FIELD_GEAR_FILE);
     Sg_MemSetAlign(FIELD_TABLE_ALIGNMENT);
     g_MsFieldItemTable1 = user_malloc(g_MsFieldItemTable1Size, MEM_OWNER_MASA, g_MsFieldItemWeaponMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable1, g_MsFieldItemTable1Size);
     GetCD()->readFile(FIELD_GEAR_FILE, g_MsFieldItemTable1, 0, 0);
 #ifdef FFX_BTL_EARLY
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 #endif
 }
 

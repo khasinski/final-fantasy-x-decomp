@@ -50,7 +50,7 @@ void rcbgSetClipMatrix(float width, float height, float distance, float nearZ, f
 }
 
 void rcbgSetClipMatrixFromScreen(void) {
-    rcbgSetClipMatrix(512.0f / ms_screen[0].f10, 416.0f / ms_screen[0].f14, ms_screen[0].f1C, ms_screen[0].f08, ms_screen[0].f0C);
+    rcbgSetClipMatrix(512.0f / ms_screen[0].scaleX, 416.0f / ms_screen[0].scaleY, ms_screen[0].screenDepth, ms_screen[0].nearPlane, ms_screen[0].farPlane);
 }
 
 void rcbgUpdateMatrix(void) {

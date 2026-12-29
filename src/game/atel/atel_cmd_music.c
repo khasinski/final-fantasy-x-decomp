@@ -218,7 +218,7 @@ int Native_0102_MusicLoad_Poll(void) {
     int poll = 0;
 
     if (TkSndReportStatus() == 0) {
-        if (cd->f8(1) == 0) {
+        if (cd->sync(1) == 0) {
             poll = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
     }

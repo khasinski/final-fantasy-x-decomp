@@ -184,7 +184,7 @@ int Native_c038_CdCallPair(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     buffer = (sptr)AtelGetRealVarAdrs(a, buffer);
     cd = GetCD();
-    cd->f10(module);
+    cd->selectGroup(module);
     cd->readFile(file, (void *)buffer, 0, 0);
     return 1;
 }
@@ -192,7 +192,7 @@ int Native_c038_CdCallPair(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_c039_CdCall8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     SysVt *cd = GetCD();
     int syncMode = AtelPopStackInteger(a, ctx);
-    return cd->f8(syncMode);
+    return cd->sync(syncMode);
 }
 
 int Native_c03a_ShoutStreamStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

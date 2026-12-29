@@ -719,9 +719,9 @@ int MsRegMotionRead(int a) {
         btl.regMotionFlag = 1;
     } else if (Ch_RegMotionGetExistMem() == 0) {
         btl.regMotionFlag = 0;
-        GetCD()->f10(COMMON_MOTION_GROUP);
+        GetCD()->selectGroup(COMMON_MOTION_GROUP);
         /* Round the allocation including its header to a multiple of 128 bytes. */
-        size = ((GetCD()->f14(0) + (BATTLE_ALLOC_HEADER + 127)) & ~127U) - BATTLE_ALLOC_HEADER;
+        size = ((GetCD()->fileSize(0) + (BATTLE_ALLOC_HEADER + 127)) & ~127U) - BATTLE_ALLOC_HEADER;
         Sg_MemSetAlign(BATTLE_ALLOC_ALIGN);
         g_BtlRegMotion = user_malloc(size, MEM_OWNER_MASA, g_MsRegMotionMemLabel, -1);
         Ch_RegMotionEntryCache(g_BtlRegMotion);
@@ -893,7 +893,7 @@ int MsMotBinFrame(int unusedId, BtlChr *chr, int motion, int previousMotion)
 
 int msVoiceCheckStanby(int checkSoundRead)
 {
-    if (GetCD()->f8(1) != 0 ||
+    if (GetCD()->sync(1) != 0 ||
         TkSndReportStatus() == 1 ||
         (SndIsReadStatus() != 0 && checkSoundRead != 0) ||
         SndGetStreamState() != 0 ||

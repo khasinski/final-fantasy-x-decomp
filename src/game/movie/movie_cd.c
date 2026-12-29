@@ -20,7 +20,7 @@ void sa_read_flag_init(void) {
 
 int CdDiscWait(MovieStrWork *s)
 {
-    if (s->b5075D != 0) {
+    if (s->fromHdd != 0) {
         return 0;
     }
     if (sceCdStatus() == 1) {
@@ -40,7 +40,7 @@ int CdDiscWait(MovieStrWork *s)
     return 1;
 }
 
-int CdOpenCheck_sub(int a)
+int CdOpenCheck_sub(int drawing)
 {
     if (sceCdStatus() == 1) {
         for (;;) {
@@ -50,7 +50,7 @@ int CdOpenCheck_sub(int a)
                 }
             }
             read_err_disp_set(1);
-            if (a == 0) {
+            if (drawing == 0) {
                 TkSyncV(0);
             } else {
                 movie_wait();
@@ -87,12 +87,12 @@ void CdReadSectors(int lsn, int sectors, sptr buf, sceCdRMode *mode, MovieStrWor
     g_MovieCdLastSectors = sectors;
     g_MovieCdReadPending = 1;
     g_MovieCdLastLsn = lsn;
-    if (s->b5075D != 0) {
+    if (s->fromHdd != 0) {
         g_MovieCdLastSectorBuf = buf + ((sectors - 1) << 11);
-        if (s->w50544 < 0) {
+        if (s->file < 0) {
             movie_err(g_MovieAssertCdFdValid, g_MovieCdSrcFileName, 0xC2);
         }
-        hd_file_read_no_wait(lsn, (char *)buf, sectors << 11, s->b50764, s->w50544);
+        hd_file_read_no_wait(lsn, (char *)buf, sectors << 11, s->group, s->file);
     } else {
         int cnt;
 
@@ -122,29 +122,29 @@ void CdReadSectors(int lsn, int sectors, sptr buf, sceCdRMode *mode, MovieStrWor
     }
 }
 
-int MovieCdRead(int a, int size, u8 *buf, MovieStrWork *s)
+int MovieCdRead(int sector, int size, u8 *dst, MovieStrWork *s)
 {
-    int n = size / 2048;
-    int m;
+    int whole = size / 2048;
+    int sectors;
 
     if (size & 0x7FF) {
-        m = n + 1;
+        sectors = whole + 1;
     } else {
-        m = n;
+        sectors = whole;
     }
     g_MovieCdReadPending = 1;
-    CdReadSectors(a, m, (sptr)buf, &g_MovieCdModeTable, s);
+    CdReadSectors(sector, sectors, (sptr)dst, &g_MovieCdModeTable, s);
     hdd_MovieDiscWait(0, s);
     return 1;
 }
 
-void MovieCdCallback(int a) {
-    g_MovieCdCbStatus = a;
+void MovieCdCallback(int reason) {
+    g_MovieCdCbStatus = reason;
     g_MovieCdError = sceCdGetError();
 }
 
-CdCallback MovieCdSetCallback(CdCallback cb) {
-    return sceCdCallback(cb);
+CdCallback MovieCdSetCallback(CdCallback callback) {
+    return sceCdCallback(callback);
 }
 
 int MovieCdGetReadStatus(void) {
@@ -163,56 +163,56 @@ int movieOpenCd(MovieStrWork *s)
     g_MovieCdLastSectors = 0;
     g_MovieCdReadPending = 1;
     sa_read_flag_init();
-    g_MovieCdReadPos[0] = s->w506E4;
-    g_MovieCdReadPos[1] = s->w506E8;
-    if (s->b5075D != 0) {
-        return movie_hdd_file_open(s->b50764, s->w506E4);
+    g_MovieCdReadPos[0] = s->dataSector;
+    g_MovieCdReadPos[1] = s->dataBytes;
+    if (s->fromHdd != 0) {
+        return movie_hdd_file_open(s->group, s->dataSector);
     }
     return 1;
 }
 
-int hdd_StreamRead(int n, u8 *buf, int *out, MovieStrWork *s)
+int hdd_StreamRead(int bytes, u8 *dst, int *offset, MovieStrWork *s)
 {
     int sectors;
 
     if (g_MovieCdSectorRemain != 0) {
-        int tmp = n + 0x800;
-        *out = 0x800 - g_MovieCdSectorRemain;
-        n = tmp - g_MovieCdSectorRemain;
+        int padded = bytes + 0x800;
+        *offset = 0x800 - g_MovieCdSectorRemain;
+        bytes = padded - g_MovieCdSectorRemain;
         g_MovieCdReadPos[0]--;
     } else {
-        *out = 0;
+        *offset = 0;
     }
-    sectors = n / 0x800;
-    if (n & 0x7FF) {
-        g_MovieCdSectorRemain = 0x800 - (n % 0x800);
+    sectors = bytes / 0x800;
+    if (bytes & 0x7FF) {
+        g_MovieCdSectorRemain = 0x800 - (bytes % 0x800);
         sectors++;
     } else {
         g_MovieCdSectorRemain = 0;
     }
-    CdReadSectors(g_MovieCdReadPos[0], sectors, (sptr)buf, &g_MovieCdModeTable, s);
+    CdReadSectors(g_MovieCdReadPos[0], sectors, (sptr)dst, &g_MovieCdModeTable, s);
     g_MovieCdReadPos[0] += sectors;
     return 1;
 }
 
 extern sceCdRMode g_MovieCdRetryMode;
 
-int hdd_MovieDiscWait(int a0, MovieStrWork *s)
+int hdd_MovieDiscWait(int drawing, MovieStrWork *s)
 {
-    int st;
+    int busy;
     int stopped;
-    int cnt;
+    int tries;
 
-    if (s->b5075D != 0) {
+    if (s->fromHdd != 0) {
         stopped = 0;
         for (;;) {
-            sceIoctl(s->w50544, 1, &st);
-            if (st == 0) {
+            sceIoctl(s->file, 1, &busy);
+            if (busy == 0) {
                 g_MovieCdReadPending = 0;
                 return 1;
             }
             movie_wait();
-            if (a0 != 0) {
+            if (drawing != 0) {
                 if (stopped == 0) {
                     stopped = 1;
                     audioStop(s);
@@ -223,22 +223,22 @@ int hdd_MovieDiscWait(int a0, MovieStrWork *s)
     } else {
         stopped = 0;
         for (;;) {
-            cnt = 0;
-            while (cnt < 0x96) {
-                int r = MovieCdGetReadStatus();
-                if (r == 0) {
+            tries = 0;
+            while (tries < 0x96) {
+                int status = MovieCdGetReadStatus();
+                if (status == 0) {
                     g_MovieCdReadPending = 0;
                     return 1;
                 }
-                if (r != -1) {
-                    cnt = 0;
+                if (status != -1) {
+                    tries = 0;
                     sa_read_flag_init();
                     g_MovieCdReadPending = 1;
                     CdDiscWait(s);
                     CdReadSectors(g_MovieCdReqLsn, g_MovieCdReqSectors, g_MovieCdReqBuf, &g_MovieCdRetryMode, s);
                 }
                 movie_wait();
-                if (a0 != 0) {
+                if (drawing != 0) {
                     if (stopped == 0) {
                         stopped = 1;
                         audioStop(s);
@@ -246,7 +246,7 @@ int hdd_MovieDiscWait(int a0, MovieStrWork *s)
                     MovieViewer_FrameOutWithMessage();
                     MOVIE_CALL(s, MovieDebug_SyncWaitMsgStub);
                 }
-                cnt++;
+                tries++;
             }
             CdReadSectors(g_MovieCdReqLsn, g_MovieCdReqSectors, g_MovieCdReqBuf, &g_MovieCdRetryMode, s);
         }
@@ -255,7 +255,7 @@ int hdd_MovieDiscWait(int a0, MovieStrWork *s)
 
 int hdd_DiskChangedCached(MovieStrWork *s)
 {
-    if (s->b5075D != 0) {
+    if (s->fromHdd != 0) {
         return g_MovieCdReadPending;
     }
     if (MovieCdGetReadStatus() != 0) {

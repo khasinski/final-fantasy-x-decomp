@@ -1546,7 +1546,7 @@ void MsBattleProcess_DebugStatus(void)
     char buf[0x40];
     int line = 0;
 
-    sprintf(buf, g_MsDebugStatusPhaseFmt, btl.battlePhase, MsBtlReadCueLevel(), GetCD()->f8(1), MsSEPtransCheckWave(), TkSndReportStatus(), MsGetEndBattleStatus(0));
+    sprintf(buf, g_MsDebugStatusPhaseFmt, btl.battlePhase, MsBtlReadCueLevel(), GetCD()->sync(1), MsSEPtransCheckWave(), TkSndReportStatus(), MsGetEndBattleStatus(0));
     TODapsSetPos(0xBC, line * 13 + 8);
     TODapsString(buf);
     TODapsSetPos(0x188, line++ * 13 + 8);

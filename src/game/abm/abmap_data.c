@@ -1073,9 +1073,9 @@ void abmap_load_cd_file(int id, void *buf)
 {
     SysVt *vt = GetCD();
 
-    vt->f10(ABM_ASSET_GROUP);
+    vt->selectGroup(ABM_ASSET_GROUP);
     vt->readFile(id + ABM_ASSET_BASE, buf, 0, 0);
-    vt->f8(0);
+    vt->sync(0);
 }
 
 void AbmapCalcBounds(void)

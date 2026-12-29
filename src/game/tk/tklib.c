@@ -682,15 +682,15 @@ void *TkCdReadWithMalloc(int a, int b)
     SysVt *api = GetCD();
     u8 *buffer;
 
-    api->f10(a);
-    buffer = TkMalloc(api->f14(b));
+    api->selectGroup(a);
+    buffer = TkMalloc(api->fileSize(b));
     buffer[0] = 0;
     buffer[1] = 0;
     buffer[2] = 0;
     buffer[3] = 0;
     FlushCache(0);
     api->readFile(b, buffer, 0, 0);
-    api->f8(0);
+    api->sync(0);
     return buffer;
 }
 
@@ -700,8 +700,8 @@ void *TkCdReadWithMallocWithMessage(int a, int b)
     u8 *buffer;
     int size;
 
-    api->f10(a);
-    size = api->f14(b);
+    api->selectGroup(a);
+    size = api->fileSize(b);
     AtelPs2DebugString(g_TkCdReadMsgEventMalloc);
     buffer = TkMalloc(size);
     AtelPs2DebugString(g_TkCdReadMsgEventMallocDone);
@@ -713,7 +713,7 @@ void *TkCdReadWithMallocWithMessage(int a, int b)
     AtelPs2DebugString(g_TkCdReadMsgEventRead);
     api->readFile(b, buffer, 0, 0);
     AtelPs2DebugString(g_TkCdReadMsgEventReadSync);
-    api->f8(0);
+    api->sync(0);
     FlushCache(0);
     return buffer;
 }
@@ -723,11 +723,11 @@ void TkCdRead(s32 a, s32 b, void *buffer)
     SysVt *api;
 
     api = GetCD();
-    api->f10(a);
-    api->f14(b);
+    api->selectGroup(a);
+    api->fileSize(b);
     FlushCache(0);
     api->readFile(b, buffer, 0, 0);
-    api->f8(0);
+    api->sync(0);
     FlushCache(0);
 }
 
@@ -738,14 +738,14 @@ void TkCdReadNB(int group, int file, void *dest)
     TK_TRACE(g_TkMsgReadNB, group, file, dest);
     vt = GetCD();
 
-    vt->f10(group);
+    vt->selectGroup(group);
     FlushCache(0);
     vt->readFile(file, dest, 0, 0);
 }
 
 int TkCdReadSync(int v)
 {
-    return GetCD()->f8(v);
+    return GetCD()->sync(v);
 }
 
 void *TkCdReadWithMalloc2(int a, int b, int minimum)
@@ -754,8 +754,8 @@ void *TkCdReadWithMalloc2(int a, int b, int minimum)
     int size;
     u8 *buffer;
 
-    api->f10(a);
-    size = api->f14(b);
+    api->selectGroup(a);
+    size = api->fileSize(b);
     buffer = TkMalloc(size >= minimum ? size : minimum);
     buffer[0] = 0;
     buffer[1] = 0;
@@ -763,7 +763,7 @@ void *TkCdReadWithMalloc2(int a, int b, int minimum)
     buffer[3] = 0;
     FlushCache(0);
     api->readFile(b, buffer, 0, 0);
-    api->f8(0);
+    api->sync(0);
     FlushCache(0);
     return buffer;
 }
@@ -772,8 +772,8 @@ s32 TkCdSize(int a, int b)
 {
     SysVt *vt = GetCD();
 
-    vt->f10(a);
-    return vt->f14(b);
+    vt->selectGroup(a);
+    return vt->fileSize(b);
 }
 
 #ifdef FFX_TARGET_SEP28
@@ -1022,8 +1022,8 @@ void TkSqsLoadWaveInfo(int load)
         tkLoadOptionalBuffer(0x2C, load, &buf, &size);
         TK_INIT_MSG(g_TkMsgInitWaveRegistWave);
         cd = GetCD();
-        cd->f10(0x2C);
-        addr = cd->f04(0);
+        cd->selectGroup(0x2C);
+        addr = cd->fileSector(0);
         TK_TRACE(g_TkMsgWaveSector, addr);
         TK_INIT_MSG(g_TkMsgInitWaveTransToIop);
         SqsInitWaveInfo(buf, size, addr);
@@ -1045,8 +1045,8 @@ void TkSqsLoadInfo(int load)
         TK_INIT_MSG(g_TkMsgMusicInfoReadFile);
         tkLoadOptionalBuffer(0x2D, load, &buf, &size);
         cd = GetCD();
-        cd->f10(0x2D);
-        addr = cd->f04(0);
+        cd->selectGroup(0x2D);
+        addr = cd->fileSector(0);
         TK_TRACE(g_TkMsgMusicSector, addr);
         TK_INIT_MSG(g_TkMsgMusicInfoTransToIop);
         SqsInitMusicInfo(buf, size, addr);

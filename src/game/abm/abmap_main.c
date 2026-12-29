@@ -2205,13 +2205,13 @@ void AbmapBuildInitialSave(SaveSphereGrid *dst)
 void eiAbmSetLang(void)
 {
     if (MsGetSaveConfigEnglish() == 0) {
-        T6_VT->f10(ABM_TABLE_DEFAULT);
+        T6_VT->selectGroup(ABM_TABLE_DEFAULT);
     } else {
-        T6_VT->f10(ABM_TABLE_ENGLISH);
+        T6_VT->selectGroup(ABM_TABLE_ENGLISH);
     }
     T6_VT->readFile(ABM_TABLE_SPHERES, g_AbmapSphereParams, 0, 0);
     T6_VT->readFile(ABM_TABLE_NODES, g_AbmapExcelTable, 0, 0);
-    T6_VT->f8(0);
+    T6_VT->sync(0);
     FlushCache(0);
 }
 #endif
@@ -2220,22 +2220,22 @@ void *Sg_MemGetTmp(s32 size);
 
 void eiAbmLoad(void) {
 #ifdef FFX_ABM_FIXED_TAGS
-    g_CdSys.f10(ABM_TABLE_DEFAULT);
-    g_AbmapSphereParams = Sg_MemGetTmp(g_CdSys.f14(ABM_TABLE_SPHERES));
+    g_CdSys.selectGroup(ABM_TABLE_DEFAULT);
+    g_AbmapSphereParams = Sg_MemGetTmp(g_CdSys.fileSize(ABM_TABLE_SPHERES));
     g_CdSys.readFile(ABM_TABLE_SPHERES, g_AbmapSphereParams, 0, 0);
-    g_AbmapExcelTable = Sg_MemGetTmp(g_CdSys.f14(ABM_TABLE_NODES));
+    g_AbmapExcelTable = Sg_MemGetTmp(g_CdSys.fileSize(ABM_TABLE_NODES));
     g_CdSys.readFile(ABM_TABLE_NODES, g_AbmapExcelTable, 0, 0);
-    g_CdSys.f8(0);
+    g_CdSys.sync(0);
     FlushCache(0);
 #else
     int sphereBytes, nodeBytes, englishSphereBytes, englishNodeBytes, maxNodeBytes;
 
-    g_CdSys.f10(ABM_TABLE_DEFAULT);
-    sphereBytes = g_CdSys.f14(ABM_TABLE_SPHERES);
-    nodeBytes = g_CdSys.f14(ABM_TABLE_NODES);
-    g_CdSys.f10(ABM_TABLE_ENGLISH);
-    englishSphereBytes = g_CdSys.f14(ABM_TABLE_SPHERES);
-    englishNodeBytes = g_CdSys.f14(ABM_TABLE_NODES);
+    g_CdSys.selectGroup(ABM_TABLE_DEFAULT);
+    sphereBytes = g_CdSys.fileSize(ABM_TABLE_SPHERES);
+    nodeBytes = g_CdSys.fileSize(ABM_TABLE_NODES);
+    g_CdSys.selectGroup(ABM_TABLE_ENGLISH);
+    englishSphereBytes = g_CdSys.fileSize(ABM_TABLE_SPHERES);
+    englishNodeBytes = g_CdSys.fileSize(ABM_TABLE_NODES);
     maxNodeBytes = nodeBytes < englishNodeBytes ? englishNodeBytes : nodeBytes;
     g_AbmapSphereParams = Sg_MemGetTmp(sphereBytes >= englishSphereBytes ? sphereBytes : englishSphereBytes);
     g_AbmapExcelTable = Sg_MemGetTmp(maxNodeBytes);

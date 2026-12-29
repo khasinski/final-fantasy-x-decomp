@@ -847,11 +847,11 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
         e->cueState = BTL_CUE_MIX;
         c->readPending = 1;
         c->params.usingOverdrive = 1;
-        GetCD()->f10(MIX_TABLE_GROUP);
+        GetCD()->selectGroup(MIX_TABLE_GROUP);
 #ifdef FFX_TARGET_SEP28
-        size = GetCD()->f14(MIX_TABLE_FILE);
+        size = GetCD()->fileSize(MIX_TABLE_FILE);
 #else
-        GetCD()->f14(MIX_TABLE_FILE);
+        GetCD()->fileSize(MIX_TABLE_FILE);
 #endif
         GetCD()->readFile(MIX_TABLE_FILE, (void *)MIX_TABLE_ADDR, MsRikkuLimitReadDone, &arg);
 #ifdef FFX_TARGET_SEP28

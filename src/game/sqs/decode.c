@@ -173,77 +173,79 @@ extern float g_MovieCameraScreenDepth;
 void yiRenderEnable(int a);
 void yiSetOverrideMatrix(void *a, void *b);
 
-void set_movie_matrix_sub(MovieStrWork *a)
+#define MAP_LOCK_FIRST_FRAME 0x406
+
+void set_movie_matrix_sub(MovieStrWork *work)
 {
     int i;
 
-    g_MovieCameraScreenDepth = a->f50510;
-    MsCameraMatrix(a->m0, a->v0, a->v1, a->v2, 0.0f);
-    MsSetCameraMatrix(a->f50510, 1, a->m1, a->m0, a->v1, a->v0);
-    switch (a->b50773) {
+    g_MovieCameraScreenDepth = work->screenDepth;
+    MsCameraMatrix(work->viewMatrix, work->eye, work->lookAt, work->up, 0.0f);
+    MsSetCameraMatrix(work->screenDepth, 1, work->screenMatrix, work->viewMatrix, work->lookAt, work->eye);
+    switch (work->mapLock) {
     case 1:
-        if (a->w50528 >= 0x406) {
-            a->b50773 = 2;
+        if (work->frame >= MAP_LOCK_FIRST_FRAME) {
+            work->mapLock = 2;
         }
         break;
     case 2:
-        yiRenderEnable(0x800);
-        yiSetOverrideMatrix(a->m3, a->m2);
+        yiRenderEnable(YI_RENDER_LOCK_MATRICES);
+        yiSetOverrideMatrix(work->lastScreenMatrix, work->lastViewMatrix);
         break;
     }
     for (i = 0; i < 16; i++) {
-        a->m2[i] = a->m0[i];
-        a->m3[i] = a->m1[i];
+        work->lastViewMatrix[i] = work->viewMatrix[i];
+        work->lastScreenMatrix[i] = work->screenMatrix[i];
     }
 }
 
 float tanf(float);
 void sceVu0ViewScreenMatrix(float *, float, float, float, float, float, float, float, float, float);
 
-void set_movie_camera_data(float *a0, int a1, int a2, MovieStrWork *a3)
+void set_movie_camera_data(float *data, int width, int height, MovieStrWork *work)
 {
-    MsScreen *scr = &ms_screen[0];
-    float f20 = (float)a1;
+    MsScreen *screen = &ms_screen[0];
+    float w = (float)width;
     float pi = 3.1415f;
-    float d180 = 180.0f;
-    float f4 = 4.0f;
-    float aspect = ((float)a2 * f4) / (f20 * 3.0f);
-    float t;
-    float d;
-    float sx;
+    float halfTurn = 180.0f;
+    float four = 4.0f;
+    float aspect = ((float)height * four) / (w * 3.0f);
+    float halfFov;
+    float depth;
+    float scaleX;
 
     {
-        float fov = a0[9];
+        float fov = data[9];
         float prod = fov * pi;
-        fov = prod / d180;
-        t = fov * 0.5f;
+        fov = prod / halfTurn;
+        halfFov = fov * 0.5f;
     }
 
-    t = tanf(t);
+    halfFov = tanf(halfFov);
 
-    if (a3->b5076C == 0) {
-        a3->f50510 = 1024.0f;
+    if (work->cameraUsesFov == 0) {
+        work->screenDepth = 1024.0f;
     } else {
-        a3->f50510 = (f20 * 0.5f) / t;
+        work->screenDepth = (w * 0.5f) / halfFov;
     }
-    d = a3->f50510;
-    sx = f20 / ((d + d) * t);
-    sceVu0ViewScreenMatrix(a3->m1, d, sx, sx * aspect,
-        scr->f20, scr->f24,
-        scr->f00, scr->f04,
-        scr->f08, scr->f0C);
-    a3->v0[0] = a0[0];
-    a3->v0[1] = -a0[1];
-    a3->v0[2] = -a0[2];
-    a3->v0[3] = 1.0f;
-    a3->v1[0] = a0[3];
-    a3->v1[1] = -a0[4];
-    a3->v1[2] = -a0[5];
-    a3->v1[3] = 1.0f;
-    a3->v2[0] = a0[6] - a0[0];
-    a3->v2[1] = -(a0[7] - a0[1]);
-    a3->v2[2] = -(a0[8] - a0[2]);
-    a3->v2[3] = 1.0f;
+    depth = work->screenDepth;
+    scaleX = w / ((depth + depth) * halfFov);
+    sceVu0ViewScreenMatrix(work->screenMatrix, depth, scaleX, scaleX * aspect,
+        screen->originX, screen->originY,
+        screen->minZ, screen->maxZ,
+        screen->nearPlane, screen->farPlane);
+    work->eye[0] = data[0];
+    work->eye[1] = -data[1];
+    work->eye[2] = -data[2];
+    work->eye[3] = 1.0f;
+    work->lookAt[0] = data[3];
+    work->lookAt[1] = -data[4];
+    work->lookAt[2] = -data[5];
+    work->lookAt[3] = 1.0f;
+    work->up[0] = data[6] - data[0];
+    work->up[1] = -(data[7] - data[1]);
+    work->up[2] = -(data[8] - data[2]);
+    work->up[3] = 1.0f;
 }
 
 int sa_meth00dec(u8 *p, void *dst, int *out)

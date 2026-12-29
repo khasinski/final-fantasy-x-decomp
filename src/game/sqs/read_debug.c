@@ -363,27 +363,27 @@ void sa_HddExFileRead(void)
                 if (req->lsn != 0) {
                     char *path = g_CdChannelNames[i];
                     int fd = sceOpen(path, 1);
-                    cd->fd5C = fd;
+                    cd->hddFile = fd;
                     HddRead_Check(fd, path);
-                    sceLseek(cd->fd5C, req->lsn << 11, 0);
+                    sceLseek(cd->hddFile, req->lsn << 11, 0);
                     FlushCache(0);
-                    sceRead(cd->fd5C, req->buffer.dst, req->size);
-                    sceClose(cd->fd5C);
+                    sceRead(cd->hddFile, req->buffer.dst, req->size);
+                    sceClose(cd->hddFile);
                     FlushCache(0);
                 } else {
                     char *path = g_CdChannelNames[i];
                     int fd = sceOpen(path, 0x8001);
-                    cd->fd5C = fd;
+                    cd->hddFile = fd;
                     HddRead_Check(fd, path);
                     FlushCache(0);
-                    sceRead(cd->fd5C, req->buffer.dst, req->size);
+                    sceRead(cd->hddFile, req->buffer.dst, req->size);
                     while (1) {
-                        sceIoctl(cd->fd5C, 1, &status);
+                        sceIoctl(cd->hddFile, 1, &status);
                         if (status == 0)
                             break;
                         task_wait(1);
                     }
-                    sceClose(cd->fd5C);
+                    sceClose(cd->hddFile);
                     FlushCache(0);
                 }
             }
@@ -394,7 +394,7 @@ void sa_HddExFileRead(void)
         }
         cd->reading = 0;
         cd->request_index = -1;
-        cd->fd5C = -1;
+        cd->hddFile = -1;
         req->active = 0;
     }
 }
@@ -486,15 +486,15 @@ int PcQueueSectorStub(int sector)
 
 void PcReadFunc_set(void)
 {
-    T6_VT->f14 = CDfileSize_PC;
+    T6_VT->fileSize = CDfileSize_PC;
     T6_VT->fileName.pc = CDfileName_PC;
     T6_VT->loadFile.pc = pc_ReadWholeFile;
-    T6_VT->f68 = sa_HddExFileRead;
+    T6_VT->runQueue = sa_HddExFileRead;
     T6_VT->setFileTable.pc = PcFileTblSet;
     T6_VT->readSectors = CDfileReadSector_PC;
-    T6_VT->f88 = PcQueueModuleReadStub;
-    T6_VT->f8C = PcQueueSectorStub;
-    T6_VT->f04 = pc_module_file_sector_rel;
+    T6_VT->seekFile = PcQueueModuleReadStub;
+    T6_VT->seekSector = PcQueueSectorStub;
+    T6_VT->fileSector = pc_module_file_sector_rel;
 }
 
 #ifndef FFX_PARTIAL_EE

@@ -19,8 +19,8 @@ void MsImportantInit(void) {
 
 int MsImportantRead(void) {
 #ifdef FFX_BTL_EARLY
-    GetCD()->f10(0xD);
-    g_KernelImportantSize = GetCD()->f14(0x18);
+    GetCD()->selectGroup(0xD);
+    g_KernelImportantSize = GetCD()->fileSize(0x18);
 #else
     g_KernelImportantSize = MsGetFileSize(0xD, 7, 0x18);
     if (g_KernelImportant == 0)
@@ -32,7 +32,7 @@ int MsImportantRead(void) {
     }
     GetCD()->readFile(0x18, g_KernelImportant, 0, 0);
 #ifdef FFX_BTL_EARLY
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 #endif
     return 0;
 }
@@ -95,8 +95,8 @@ void MsWeaponNameRead(void)
     void *value0;
 
 #ifdef FFX_BTL_EARLY
-    GetCD()->f10(0xD);
-    g_WeaponNameTableSize = GetCD()->f14(0x1B);
+    GetCD()->selectGroup(0xD);
+    g_WeaponNameTableSize = GetCD()->fileSize(0x1B);
 #else
     g_WeaponNameTableSize = MsGetFileSize(0xD, 7, 0x1B);
     if (g_WeaponNameTable == 0)
@@ -109,7 +109,7 @@ void MsWeaponNameRead(void)
     }
     GetCD()->readFile(0x1B, g_WeaponNameTable, 0, 0);
 #ifdef FFX_BTL_EARLY
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 #endif
 }
 

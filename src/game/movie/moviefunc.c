@@ -7,6 +7,7 @@
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
+#include "ffx/op_pad.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/atel_movie.h"
@@ -22,7 +23,7 @@ u8 *MovieGetBuildDateString(void)
     return g_BuildDateString;
 }
 
-void movie_err(void *a, void *b, int line)
+void movie_err(void *expression, void *file, int line)
 {
     MovieGetBuildDateString();
     printf_write();
@@ -92,8 +93,8 @@ void func_00157938(void) {
 void func_00157940(void) {
 }
 
-void MovieSetDebugUpdate(int a) {
-    if (a != 0) {
+void MovieSetDebugUpdate(int on) {
+    if (on != 0) {
         g_MovieDebugUpdateMode = 3;
     } else {
         g_MovieDebugUpdateMode = 0;
@@ -105,6 +106,8 @@ int read_err_disp_check(void);
 void func_20700F8(void);
 void ChrMovie_MainIfActive(void);
 void func_20728C0(void);
+
+#define MOVIE_STALL_LIMIT 600 /* updates with the same picture */
 
 void MovieMainUpdate(void)
 {
@@ -136,44 +139,44 @@ void MovieMainUpdate(void)
             }
             MovieStr_SetWork(MovieWorkAlloc());
             Sg_GetDBuffDC(&dc);
-            g_MovieWork->w50534 = dc & 1;
-            g_MovieWork->w506C8 = g_MovieDolbyFlag;
-            g_MovieWork->w50714 = g_MovieDolbyFlag;
+            g_MovieWork->drawBuffer = dc & 1;
+            g_MovieWork->soundTrack = g_MovieDolbyFlag;
+            g_MovieWork->dolby = g_MovieDolbyFlag;
             if (Sg_GetCurExecFrames() != 0) {
-                g_MovieWork->w505C0 &= 0xFFFFBFBFU;
+                g_MovieWork->flags &= ~(MOVIE_FLAG_PAUSE_REQUEST | MOVIE_FLAG_PAUSED);
             } else {
-                g_MovieWork->w505C0 |= 0x4040;
+                g_MovieWork->flags |= MOVIE_FLAG_PAUSE_REQUEST | MOVIE_FLAG_PAUSED;
             }
             g_MovieTaskGroup->enter.fn();
             MovieWorkFree();
-            if (g_MovieWork->b5076D != 0) {
+            if (g_MovieWork->hasCamera != 0) {
                 set_movie_matrix_sub(g_MovieWork);
                 g_MovieCameraMatrixActive = 1;
             }
             SET_DISP_MODE(g_MovieDispMode);
-            if (g_MovieDispMode == 0 && g_MovieWork->w506DC != 0) {
+            if (g_MovieDispMode == 0 && g_MovieWork->pictureReady != 0) {
                 Sg_DrawSetClearIgnore(1);
                 Sg_DrawSetClearIgnoreZ(1);
             }
-            g_MovieFrameNo = g_MovieWork->w50528 + 1;
-            if (g_MovieWork->w50528 == g_MovieWork->w5052C) {
-                if (g_MovieWork->w505C0 & 4) {
-                    if (g_MovieWork->w505C0 & 0x40) {
+            g_MovieFrameNo = g_MovieWork->frame + 1;
+            if (g_MovieWork->frame == g_MovieWork->lastFrame) {
+                if (g_MovieWork->flags & MOVIE_FLAG_PLAYING) {
+                    if (g_MovieWork->flags & MOVIE_FLAG_PAUSED) {
                         return;
                     }
-                    if (g_MovieWork->w505C0 & 0x1000) {
+                    if (g_MovieWork->flags & MOVIE_FLAG_LAST_PICTURE) {
                         return;
                     }
-                    g_MovieWork->w50530++;
-                    if (g_MovieWork->w50530 >= 0x259) {
-                        g_MovieWork->w505C0 |= 0x9000;
-                        g_MovieFrameNo = g_MovieWork->w50708 + 1;
+                    g_MovieWork->stalledUpdates++;
+                    if (g_MovieWork->stalledUpdates > MOVIE_STALL_LIMIT) {
+                        g_MovieWork->flags |= MOVIE_FLAG_FINISHED | MOVIE_FLAG_LAST_PICTURE;
+                        g_MovieFrameNo = g_MovieWork->totalFrames + 1;
                         MovieStopAndRelease();
                     }
                 }
             } else {
-                g_MovieWork->w5052C = g_MovieWork->w50528;
-                g_MovieWork->w50530 = 0;
+                g_MovieWork->lastFrame = g_MovieWork->frame;
+                g_MovieWork->stalledUpdates = 0;
             }
             break;
         case 2:
@@ -233,38 +236,46 @@ typedef union {
         (q_elem).w.w3 = 0; \
     }
 
+/* GIF tags of the two packets: a list of GS registers, and a textured sprite of two corners with 3 registers each
+ * (ST, RGBAQ, XYZ2). */
+#define MOVIE_GIF_REGISTERS(count) (0x1000000000000000UL | (count))
+#define MOVIE_GIF_AD 0xE
+#define MOVIE_GIF_SPRITE 0x608B400000008001UL
+#define MOVIE_GIF_SPRITE_BLENDED 0x60AB400000008001UL
+#define MOVIE_GIF_SPRITE_REGISTERS 0x413413
+
 void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, int h, int psm)
 {
-    u32 trig;
-    u32 hist;
+    u32 pressed;
+    u32 held;
     int sw;
     int sh;
     int tw;
-    int c6;
+    int width64;
 
-    trig = TkGetControlerTrigHist(1, 0, 0);
-    hist = TkGetControlerHist(1, 0, 0);
-    if (trig & 0x40) {
+    pressed = TkGetControlerTrigHist(1, 0, 0);
+    held = TkGetControlerHist(1, 0, 0);
+    if (pressed & OP_PAD_CROSS) {
         g_MovieDebugDrawNoBlend ^= 1;
     }
-    if (hist & 0x80) {
-        if (hist & 0x2000) {
+    if (held & OP_PAD_SQUARE) {
+        if (held & OP_PAD_RIGHT) {
             g_MovieDebugDrawOfsX++;
         }
-        if (hist & 0x8000) {
+        if (held & OP_PAD_LEFT) {
             g_MovieDebugDrawOfsX--;
         }
-        if (hist & 0x1000) {
+        if (held & OP_PAD_UP) {
             g_MovieDebugDrawOfsY--;
         }
-        if (hist & 0x4000) {
+        if (held & OP_PAD_DOWN) {
             g_MovieDebugDrawOfsY++;
         }
     } else {
-        if (hist & 0x2000) {
+        if (held & OP_PAD_RIGHT) {
             g_MovieDebugDrawZoom++;
         }
-        if (hist & 0x8000) {
+        if (held & OP_PAD_LEFT) {
             g_MovieDebugDrawZoom--;
         }
     }
@@ -286,11 +297,11 @@ void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, i
     if (g_MovieDebugDrawNoBlend == 0) {
         u64 tex0;
 
-        if (!(hist & 0x80)) {
-            if (hist & 0x1000) {
+        if (!(held & OP_PAD_SQUARE)) {
+            if (held & OP_PAD_UP) {
                 g_MovieDebugDrawAlphaFix++;
             }
-            if (hist & 0x4000) {
+            if (held & OP_PAD_DOWN) {
                 g_MovieDebugDrawAlphaFix--;
             }
             if (g_MovieDebugDrawAlphaFix < 0) {
@@ -302,7 +313,7 @@ void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, i
         }
         tw = 1;
         { int c = 5; if (w > 0x10) tw = c; }
-        c6 = 6; if (w > 0x20) tw = c6;
+        width64 = 6; if (w > 0x20) tw = width64;
         { int c = 7; if (w > 0x40) tw = c; }
         { int c = 8; if (w > 0x80) tw = c; }
         { int c = 9; if (w > 0x100) tw = c; }
@@ -310,15 +321,15 @@ void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, i
 
         tex0 = SCE_GS_SET_TEX0_MOV(tbp0, w / 64, psm, tw, tw, 0, 0, 0, 0, 0, 0, 0);
         p[0].q = 0;
-        p[0].w.w0 = 0x1000000E;
-        SET_AD(p[1], 0x1000000000000006UL, 0xE);
+        p[0].w.w0 = DMA_TAG_CNT(14);
+        SET_AD(p[1], MOVIE_GIF_REGISTERS(6), MOVIE_GIF_AD);
         SET_AD(p[2], 0, GS_REG_TEXFLUSH);
         SET_AD(p[3], tex0, GS_REG_TEX0_1);
         SET_AD(p[4], ((u64)g_MovieDebugDrawAlphaFix << 32) | 0x64, GS_REG_ALPHA_1);
         SET_AD(p[5], 0x20403, GS_REG_TEST_1);
-        SET_AD(p[6], 1, 0x49);
+        SET_AD(p[6], 1, GS_REG_PABE);
         SET_AD(p[7], 0x60, GS_REG_TEX1_1);
-        SET_AD(p[8], 0x60AB400000008001UL, 0x413413);
+        SET_AD(p[8], MOVIE_GIF_SPRITE_BLENDED, MOVIE_GIF_SPRITE_REGISTERS);
         SET_UV(p[9], 1, 1);
         SET_W4(p[10], 0x80, 0x80, 0x80, 0x80);
         SET_W4(p[11], (x - sw) << 4, (y - sh) << 4, 0xFFFFFF, 0);
@@ -326,23 +337,23 @@ void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, i
         SET_W4(p[13], 0x80, 0x80, 0x80, 0x80);
         SET_W4(p[14], (sw + x) << 4, (sh + y) << 4, 0xFFFFFF, 0);
         p[15].q = 0;
-        p[15].w.w0 = 0x70000000;
+        p[15].w.w0 = DMA_TAG_END(0);
     } else {
         tw = 1;
         { int c = 5; if (w > 0x10) tw = c; }
-        c6 = 6; if (w > 0x20) tw = c6;
+        width64 = 6; if (w > 0x20) tw = width64;
         { int c = 7; if (w > 0x40) tw = c; }
         { int c = 8; if (w > 0x80) tw = c; }
         { int c = 9; if (w > 0x100) tw = c; }
         { int c = 10; if (w > 0x200) tw = c; }
 
         p[0].q = 0;
-        p[0].w.w0 = 0x1000000B;
-        SET_AD(p[1], 0x1000000000000003UL, 0xE);
+        p[0].w.w0 = DMA_TAG_CNT(11);
+        SET_AD(p[1], MOVIE_GIF_REGISTERS(3), MOVIE_GIF_AD);
         SET_AD(p[2], 0, GS_REG_TEXFLUSH);
         SET_AD(p[3], SCE_GS_SET_TEX0_MOV(tbp0, w / 64, psm, tw, tw, 0, 0, 0, 0, 0, 0, 0), GS_REG_TEX0_1);
         SET_AD(p[4], 0x60, GS_REG_TEX1_1);
-        SET_AD(p[5], 0x608B400000008001UL, 0x413413);
+        SET_AD(p[5], MOVIE_GIF_SPRITE, MOVIE_GIF_SPRITE_REGISTERS);
         SET_UV(p[6], 1, 1);
         SET_W4(p[7], 0x80, 0x80, 0x80, 0x80);
         SET_W4(p[8], ((x - sw) + x) << 4, ((y - sh) + y) << 4, 0xFFFFFF, 0);
@@ -350,7 +361,7 @@ void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, i
         SET_W4(p[10], 0x80, 0x80, 0x80, 0x80);
         SET_W4(p[11], (x + sw) << 4, (y + sh) << 4, 0xFFFFFF, 0);
         p[12].q = 0;
-        p[12].w.w0 = 0x70000000;
+        p[12].w.w0 = DMA_TAG_END(0);
     }
 }
 
@@ -366,12 +377,12 @@ void MovieBuildFramePacket(MovGifQword *p, u32 tbp0, int x, int y, int w, int h,
     if (w > 0x200) tw = 10;
 
     p[0].q = 0;
-    p[0].w.w0 = 0x1000000B;
-    SET_AD(p[1], 0x1000000000000003UL, 0xE);
+    p[0].w.w0 = DMA_TAG_CNT(11);
+    SET_AD(p[1], MOVIE_GIF_REGISTERS(3), MOVIE_GIF_AD);
     SET_AD(p[2], 0, GS_REG_TEXFLUSH);
     SET_AD(p[3], SCE_GS_SET_TEX0_MOV(tbp0, w / 64, psm, tw, tw, 0, 0, 0, 0, 0, 0, 0), GS_REG_TEX0_1);
     SET_AD(p[4], 0x60, GS_REG_TEX1_1);
-    SET_AD(p[5], 0x608B400000008001UL, 0x413413);
+    SET_AD(p[5], MOVIE_GIF_SPRITE, MOVIE_GIF_SPRITE_REGISTERS);
 
     x += 0x800;
     y += 0x800;
@@ -386,7 +397,7 @@ void MovieBuildFramePacket(MovGifQword *p, u32 tbp0, int x, int y, int w, int h,
     SET_W4(p[11], (x + w) << 4, (y + h) << 4, 0xFFFFFF, 0);
 
     p[12].q = 0;
-    p[12].w.w0 = 0x70000000;
+    p[12].w.w0 = DMA_TAG_END(0);
 }
 
 
@@ -397,12 +408,12 @@ void MovieDrawMemFrame(void) {
     MovGifQword *pkt;
 
     if (mode == 2 && g_MovieMemActive != 0) {
-        if (((MovieWork *)g_MovieMemWork)->frameReady != 0 && ((MovieWork *)g_MovieMemWork)->wF7148 != 0) {
+        if (((MovieWork *)g_MovieMemWork)->frameReady != 0 && ((MovieWork *)g_MovieMemWork)->drawSprite != 0) {
             sceGsSyncPath(0, 0);
             ch = sceDmaGetChan(2);
             psm = (((MovieWork *)g_MovieMemWork)->output16 == 0) ? 0 : mode;
             pkt = Sg_PacketGetPtr();
-            MovieBuildFramePacket(pkt, g_MovieMemFrameTbp, ((MovieWork *)g_MovieMemWork)->wF714C, ((MovieWork *)g_MovieMemWork)->wF7150, ((MovieWork *)g_MovieMemWork)->width, ((MovieWork *)g_MovieMemWork)->height, psm);
+            MovieBuildFramePacket(pkt, g_MovieMemFrameTbp, ((MovieWork *)g_MovieMemWork)->x, ((MovieWork *)g_MovieMemWork)->y, ((MovieWork *)g_MovieMemWork)->width, ((MovieWork *)g_MovieMemWork)->height, psm);
             FlushCache(0);
             sceDmaSend(ch, pkt);
             sceGsSyncPath(0, 0);
@@ -419,7 +430,7 @@ void MovieSetFlags(int bits)
     if (g_MovieWorkBase == 0) {
         movie_err(g_MovieAssertBuffOrgNotNull, g_MovieSrcFileName, 0x31F + MOVIE_WORK_LINE);
     }
-    g_MovieWork->w505C0 |= bits;
+    g_MovieWork->flags |= bits;
 }
 
 void MovieClearFlags(int bits)
@@ -427,7 +438,7 @@ void MovieClearFlags(int bits)
     if (g_MovieWorkBase == 0) {
         movie_err(g_MovieAssertBuffOrgNotNull, g_MovieSrcFileName, 0x324 + MOVIE_WORK_LINE);
     }
-    g_MovieWork->w505C0 &= ~bits;
+    g_MovieWork->flags &= ~bits;
 }
 
 void MovieReleaseTaskAndWork(void)
@@ -454,9 +465,9 @@ void MovieEndMessageAndCamera(void)
         TOMovieMessageEnd();
     }
     if (g_MovieWork != 0) {
-        g_MovieWork->b5076D = 0;
-        if (g_MovieWork->b50773 != 0) {
-            yiRenderDisable(0x800);
+        g_MovieWork->hasCamera = 0;
+        if (g_MovieWork->mapLock != 0) {
+            yiRenderDisable(YI_RENDER_LOCK_MATRICES);
         }
     }
     if (g_MovieCameraMatrixActive != 0) {
@@ -470,16 +481,16 @@ void MovieResetCameraMatrix(void)
 {
     if (g_MovieCameraMatrixActive != 0) {
         if (g_MovieWork != 0) {
-            g_MovieWork->b5076D = 0;
+            g_MovieWork->hasCamera = 0;
         }
         EE_PROTO(void (*)(int, int, int, int, int, int), MsSetCameraMatrix)(0, 0, 0, 0, 0, 0); /* called without a prototype: the first 0 is an int, the callee reads a float */
         g_MovieCameraMatrixActive = 0;
     }
 }
 
-void MovieClearIntPair(int *p) {
-    p[0] = 0;
-    p[1] = 0;
+void MovieClearIntPair(int *pair) {
+    pair[0] = 0;
+    pair[1] = 0;
 }
 
 void MovieInitIpuAndHardware(void);
@@ -512,7 +523,7 @@ int Native_b002_DebugPrint(void)
         if (g_MovieWorkBase == 0 || g_MovieReady == 0) {
             return 0;
         }
-        return g_MovieWork->w505C0;
+        return g_MovieWork->flags;
     case 2:
         if (g_MovieMemWorkAlloc == 0) {
             return 0;
@@ -560,14 +571,14 @@ int Native_b00c_MovieGetTotalFrames(void) {
     if (g_MovieWorkBase == 0 || g_MovieReady == 0) {
         return 0xFFFF;
     }
-    return g_MovieWork->w50708;
+    return g_MovieWork->totalFrames;
 }
 
 int MovieGetTotalFrames(void) {
     if (g_MovieWorkBase == 0 || g_MovieReady == 0) {
         return 0xFFFF;
     }
-    return g_MovieWork->w50708;
+    return g_MovieWork->totalFrames;
 }
 
 int Native_b00d_MovieClearFlagBit16(void) {
@@ -576,16 +587,16 @@ int Native_b00d_MovieClearFlagBit16(void) {
 }
 
 int Native_b00e_DebugPrint(void) {
-    int v;
+    int drawBuffer;
 
-    Sg_GetDBuffDC(&v);
-    op_frame_draw_acc_path3(v & 1);
+    Sg_GetDBuffDC(&drawBuffer);
+    op_frame_draw_acc_path3(drawBuffer & 1);
     return 1;
 }
 
 void Native_b004_MovieClose(void) {
     if (g_MovieMode == 1 && g_MovieWorkBase != 0 && g_MovieReady != 0) {
-        MovieSetFlags(8);
+        MovieSetFlags(MOVIE_FLAG_CLOSE);
     }
 }
 
@@ -609,7 +620,7 @@ int Native_b004_MovieClose_Poll(void)
         if (g_MovieReady == 0) {
             movie_err(g_MovieAssertReadyNonZero, g_MovieSrcFileName, 0x449 + MOVIE_PICTURE_LINE);
         }
-        g_MovieWork->b50772 = 0;
+        g_MovieWork->unused50772 = 0;
         switch (g_MovieCloseStep) {
         case 0:
             /* DEBT(TYPE): this call clears a1, audioStop takes one argument. */
@@ -617,14 +628,14 @@ int Native_b004_MovieClose_Poll(void)
             g_MovieCloseStep = 1;
             /* fallthrough */
         case 1:
-            if (g_MovieWork->w50544 >= 0) {
+            if (g_MovieWork->file >= 0) {
                 g_MovieCloseStep = 2;
                 /* fallthrough */
             case 2:
-                if (g_MovieWork->b5075D != 0) {
+                if (g_MovieWork->fromHdd != 0) {
                     g_MovieCloseStep = 10;
                 } else {
-                    if (g_MovieWork->b5075C != 0) {
+                    if (g_MovieWork->fromDisc != 0) {
                         g_MovieCloseStep = 30;
                         goto step30; /* DEBT(GOTO): structured if/loop likely original */
                     }
@@ -634,7 +645,7 @@ int Native_b004_MovieClose_Poll(void)
                     if (syncStrCheck(g_MovieWork) != 0) {
                         break;
                     }
-                    EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->w50544);
+                    EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->file);
                     g_MovieCloseStep = 40;
                     goto step40; /* DEBT(GOTO): structured if/loop likely original */
                 case 10:
@@ -642,7 +653,7 @@ int Native_b004_MovieClose_Poll(void)
                 if (syncStrCheckPC_HDD(g_MovieWork) != 0) {
                     break;
                 }
-                EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->w50544);
+                EE_PROTO(int (*)(int), func_206C630)(g_MovieWork->file);
                 g_MovieCloseStep = 40;
                 goto step40; /* DEBT(GOTO): preserve ee-gcc CFG */
             case 30:
@@ -661,8 +672,8 @@ int Native_b004_MovieClose_Poll(void)
             /* fallthrough */
         case 40:
         step40:
-            g_MovieWork->w50544 = -1;
-            if (g_MovieWork->w50714 == 0) {
+            g_MovieWork->file = -1;
+            if (g_MovieWork->dolby == 0) {
                 g_MovieCloseStep = 100;
             } else {
                 SndSetStraightStreamDigitalMode(1);
@@ -673,7 +684,7 @@ int Native_b004_MovieClose_Poll(void)
                     break;
                 }
                 g_MovieCloseStep = 100;
-                g_MovieWork->w50714 = 0;
+                g_MovieWork->dolby = 0;
                 /* fallthrough */
             case 100:
             }
@@ -687,8 +698,8 @@ int Native_b004_MovieClose_Poll(void)
             }
             MovieEndMessageAndCamera();
             MovieReleaseTaskAndWork();
-            if (g_MovieSavedRenderStatus & 0x1000000) {
-                yiRenderEnable(0x1000000);
+            if (g_MovieSavedRenderStatus & YI_RENDER_SCREEN_EFFECT) {
+                yiRenderEnable(YI_RENDER_SCREEN_EFFECT);
             }
             return ATEL_POLL_DONE;
         }
@@ -715,7 +726,7 @@ void MovieStopAndRelease(void)
         if (g_MovieWorkBase == 0 || g_MovieReady == 0) {
             return;
         }
-        g_MovieWork->b50772 = 0;
+        g_MovieWork->unused50772 = 0;
         mpegstrendsub(g_MovieWork, 0);
         if (g_MovieDispMode != 0) {
             SET_DISP_MODE(0);
@@ -726,8 +737,8 @@ void MovieStopAndRelease(void)
             MovieEndMessageAndCamera();
             MovieReleaseTaskAndWork();
         }
-        if (g_MovieSavedRenderStatus & 0x1000000) {
-            yiRenderEnable(0x1000000);
+        if (g_MovieSavedRenderStatus & YI_RENDER_SCREEN_EFFECT) {
+            yiRenderEnable(YI_RENDER_SCREEN_EFFECT);
         }
         break;
     case 2:
@@ -753,9 +764,9 @@ int Native_b005_DebugPrint(Actor *actor, AtelOpState *unused, ScriptCtx *op)
         if (g_MovieReady == 0)
             return 0;
         if (AtelPopStackInteger(actor, op) == 0)
-            MovieClearFlags(0x40);
+            MovieClearFlags(MOVIE_FLAG_PAUSED);
         else
-            MovieSetFlags(0x40);
+            MovieSetFlags(MOVIE_FLAG_PAUSED);
     }
     return 0;
 }
@@ -775,18 +786,18 @@ void MovieSetDolbyFromSaveOption(void) {
         g_MovieDolbyFlag = 0;
     }
     if (g_MovieWorkBase != 0) {
-        g_MovieWork->w50714 = g_MovieDolbyFlag;
-        g_MovieWork->w506C8 = g_MovieDolbyFlag;
+        g_MovieWork->dolby = g_MovieDolbyFlag;
+        g_MovieWork->soundTrack = g_MovieDolbyFlag;
     }
 }
 
-s32 Native_b007_DebugPrint(Actor *arg0, AtelOpState *unused1, ScriptCtx *arg2)
+s32 Native_b007_DebugPrint(Actor *actor, AtelOpState *unused1, ScriptCtx *ctx)
 {
     s32 value0;
     s32 value1;
 
-    value0 = AtelPopStackInteger(arg0, arg2);
-    value1 = AtelPopStackInteger(arg0, arg2);
+    value0 = AtelPopStackInteger(actor, ctx);
+    value1 = AtelPopStackInteger(actor, ctx);
     D_0030D3F8 = value0;
     D_0030D3F4 = value1;
     return 0;
@@ -805,6 +816,11 @@ int Native_b008_DebugPrint_Poll(Actor *a, AtelOpState *op) {
     return TkSndIsRead_thunk() ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
+/* The task group of a streamed movie and its work are placed at this address. */
+#define MOVIE_MEMORY 0x1B00000
+#define MOVIE_CD_GROUP 0x15
+#define MOVIE_START_32BIT_SHIFT 11 /* bit of the start flags for MovieStrWork.output32 */
+
 extern char g_MovieAssertPictureFlgZero[];
 extern u8 g_MovieAssertBuffOrgNull[];
 void MovieMemDecodeTask(MovieWork *work);
@@ -820,7 +836,7 @@ void MovieViewer_PlayLoopTask(void);
 
 extern char g_MovieAssertCdReadModePc[];
 
-void MovieStartByName(char *a0, char *a1, int arg2)
+void MovieStartByName(char *sizePath, char *dataPath, int flags)
 {
     sptr buf;
     SysVt *cd;
@@ -840,22 +856,22 @@ void MovieStartByName(char *a0, char *a1, int arg2)
     g_MovieMessageActive = 1;
     g_MovieFrameOutFlag = 0;
     buf = sa_task_buff_size_get(1);
-    g_MovieTaskGroup = sa_task_init2(1, (void *)0x1B00000, 0);
-    g_MovieWorkBase = buf + 0x1B00000;
-    g_MovieWork = (MovieStrWork *)(buf + 0x1B00000);
+    g_MovieTaskGroup = sa_task_init2(1, (void *)MOVIE_MEMORY, 0);
+    g_MovieWorkBase = buf + MOVIE_MEMORY;
+    g_MovieWork = (MovieStrWork *)(buf + MOVIE_MEMORY);
     D_0058FE68 = 0;
     D_0058FE6C = 0;
-    cd->f10(0x15);
-    g_MovieWork->b50764 = 0x15;
-    MovieStr_InitFileSource(a1, a0, g_MovieWork, g_MovieDispMode);
-    g_MovieWork->w505C0 |= arg2 & 0x12000;
-    g_MovieWork->b5075F = g_MovieDispMode;
-    g_MovieWork->b50760 = -1;
-    g_MovieWork->b50761 = 0;
-    g_MovieWork->b5076C = 1;
-    g_MovieWork->b5076E = (arg2 >> 11) & 1;
+    cd->selectGroup(MOVIE_CD_GROUP);
+    g_MovieWork->group = MOVIE_CD_GROUP;
+    MovieStr_InitFileSource(dataPath, sizePath, g_MovieWork, g_MovieDispMode);
+    g_MovieWork->flags |= flags & (MOVIE_FLAG_KEEP_MODE | MOVIE_FLAG_KEEP_LAST);
+    g_MovieWork->dispMode = g_MovieDispMode;
+    g_MovieWork->appliedDispMode = -1;
+    g_MovieWork->output16 = 0;
+    g_MovieWork->cameraUsesFov = 1;
+    g_MovieWork->output32 = (flags >> MOVIE_START_32BIT_SHIFT) & 1;
     g_MovieTaskGroup->call.start(MOVIE_PLAY_TASK, 1, 0);
-    MovieSetFlags(0x100);
+    MovieSetFlags(MOVIE_FLAG_HOLD_START);
     g_MovieReady = 1;
     g_MovieMode = 1;
 }
@@ -863,23 +879,23 @@ void MovieStartByName(char *a0, char *a1, int arg2)
 extern char g_MovieAssertCdModePc[];
 extern char g_MovieAssertPtrNotNull[];
 extern char g_MovieAssertPtrFirstByteNonZero[];
-void MovieStartByName(char *, char *, int);
+void MovieStartByName(char *sizePath, char *dataPath, int flags);
 void MovieMemReadAndDecodeTask(MovieWork *work);
 
 int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    char buf0[0x40];
-    char buf1[0x40];
+    char sizePath[0x40];
+    char dataPath[0x40];
     register SysVt *cd __asm__("$18"); /* DEBT(REG): retain the CD interface in s2 across task setup; natural form 7 */
-    sptr base;
-    u8 *str;
+    sptr memory;
+    u8 *path;
     int flags;
-    register AtelOpState *p __asm__("$19") = op; /* DEBT(REG): keep the flags base in s3 across CD setup; natural form 7 */
-    int i;
-    int j;
+    register AtelOpState *opState __asm__("$19") = op; /* DEBT(REG): keep the flags memory in s3 across CD setup; natural form 7 */
+    int length;
+    int dot;
 
     cd = GetCD();
-    __asm__("" : "+r"(p), "+r"(cd)); /* DEBT(ORDER): separate the flags base from the path base before GetCD; natural form 7 */
+    __asm__("" : "+r"(opState), "+r"(cd)); /* DEBT(ORDER): separate the flags memory from the path memory before GetCD; natural form 7 */
     if (g_MovieWorkBase != 0) {
         movie_err(g_MovieAssertBuffOrgNull, g_MovieSrcFileName, 0x5A0 + MOVIE_PICTURE_LINE);
     }
@@ -894,74 +910,74 @@ int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     g_MovieMessageActive = 1;
     g_MovieFrameNo = 0;
     g_MovieFrameOutFlag = 0;
-    base = sa_task_buff_size_get(1);
+    memory = sa_task_buff_size_get(1);
     {
-        SaTaskGroup *group = sa_task_init2(1, (void *)0x1B00000, 0);
-        base += 0x1B00000;
+        SaTaskGroup *group = sa_task_init2(1, (void *)MOVIE_MEMORY, 0);
+        memory += MOVIE_MEMORY;
         g_MovieTaskGroup = group;
     }
-    *(uptr *)&g_MovieWorkBase = base;
-    g_MovieWork = (MovieStrWork *)base;
-    str = op->movie.path;
-    flags = p->movie.flags;
-    if (str == 0) {
+    *(uptr *)&g_MovieWorkBase = memory;
+    g_MovieWork = (MovieStrWork *)memory;
+    path = op->movie.path;
+    flags = opState->movie.flags;
+    if (path == 0) {
         movie_err(g_MovieAssertPtrNotNull, g_MovieSrcFileName, 0x5BC + MOVIE_PICTURE_LINE);
     }
     {
-        register s16 (*f10)(int) __asm__("$2"); /* DEBT(REG): keep the indirect CD call target in v0; natural form 7 */
-        if (str[0] == 0) {
+        register s16 (*selectGroup)(int) __asm__("$2"); /* DEBT(REG): keep the indirect CD call target in v0; natural form 7 */
+        if (path[0] == 0) {
             movie_err(g_MovieAssertPtrFirstByteNonZero, g_MovieSrcFileName, 0x5BD + MOVIE_PICTURE_LINE);
-            f10 = cd->f10;
+            selectGroup = cd->selectGroup;
         } else {
-            f10 = cd->f10;
+            selectGroup = cd->selectGroup;
         }
-        __asm__("" : "+r"(f10)); /* DEBT(ORDER): fetch the CD callback before clearing playback counters; natural form 7 */
+        __asm__("" : "+r"(selectGroup)); /* DEBT(ORDER): fetch the CD callback before clearing playback counters; natural form 7 */
         D_0058FE68 = 0;
         D_0058FE6C = 0;
-        f10(0x15);
+        selectGroup(0x15);
     }
-    g_MovieWork->b50764 = 0x15;
-    i = 0;
+    g_MovieWork->group = MOVIE_CD_GROUP;
+    length = 0;
     while (1) {
-        buf0[i] = str[i];
-        buf1[i] = str[i];
-        if (str[i] == 0) {
+        sizePath[length] = path[length];
+        dataPath[length] = path[length];
+        if (path[length] == 0) {
             break;
         }
-        i++;
+        length++;
     }
-    j = i;
-    if (j != 0) {
-        j--;
-        if (j > 0 && (u8)buf1[j] != '/' && (u8)buf1[j] != '.') {
+    dot = length;
+    if (dot != 0) {
+        dot--;
+        if (dot > 0 && (u8)dataPath[dot] != '/' && (u8)dataPath[dot] != '.') {
             do {
-                j--;
-            } while (j > 0 && ((u8 *)buf1)[j] != '/' && ((u8 *)buf1)[j] != '.');
+                dot--;
+            } while (dot > 0 && ((u8 *)dataPath)[dot] != '/' && ((u8 *)dataPath)[dot] != '.');
         }
-        if ((u8)buf1[j] != '.') {
-            buf1[i] = '.';
-            buf0[i] = '.';
-            j = i;
+        if ((u8)dataPath[dot] != '.') {
+            dataPath[length] = '.';
+            sizePath[length] = '.';
+            dot = length;
         }
     }
-    buf1[j + 1] = 'd';
-    buf1[j + 2] = 'a';
-    buf1[j + 3] = 't';
-    buf1[j + 4] = '\0';
-    buf0[j + 1] = 's';
-    buf0[j + 2] = 'z';
-    buf0[j + 3] = '\0';
-    MovieStartByName(buf0, buf1, flags);
+    dataPath[dot + 1] = 'd';
+    dataPath[dot + 2] = 'a';
+    dataPath[dot + 3] = 't';
+    dataPath[dot + 4] = '\0';
+    sizePath[dot + 1] = 's';
+    sizePath[dot + 2] = 'z';
+    sizePath[dot + 3] = '\0';
+    MovieStartByName(sizePath, dataPath, flags);
     return 0;
 }
 
-void MovieSetDispMode(int v) {
-    g_MovieDispMode = v;
+void MovieSetDispMode(int mode) {
+    g_MovieDispMode = mode;
 }
 
 void MovieClearFlagBit16(void) {
     if (g_MovieWorkBase != 0) {
-        g_MovieWork->w505C0 &= 0xFFFEFFFF;
+        g_MovieWork->flags &= ~MOVIE_FLAG_KEEP_MODE;
     }
 }
 
@@ -970,26 +986,30 @@ void yiRenderDisable(int);
 
 void rcuiSceneInit(void)
 {
-    int r = yiGetRenderStatus();
-    int m;
-    g_MovieSavedRenderStatus = r;
-    m = 0x1000000;
-    m = r & m;
-    if (m != 0) {
-        yiRenderDisable(0x1000000);
+    int status = yiGetRenderStatus();
+    int effect;
+    g_MovieSavedRenderStatus = status;
+    effect = YI_RENDER_SCREEN_EFFECT;
+    effect = status & effect;
+    if (effect != 0) {
+        yiRenderDisable(YI_RENDER_SCREEN_EFFECT);
     }
 }
 
-void MovieGetCdFileInfo(int, int *, int *);
+void MovieGetCdFileInfo(int id, int *group, int *file);
+
+/* Two movies with special treatment. */
+#define MOVIE_FIXED_DEPTH 0x20 /* its camera data has no field of view */
+#define MOVIE_MAP_LOCK    0x2E /* the map is drawn with the camera of the movie */
 int MovieStr_InitCdSource(int a, int b, int c, int d, MovieStrWork *e, int f);
 
-void MovieStartById(int a0, int a1)
+void MovieStartById(int id, int flags)
 {
-    u8 buf0[0x40];
-    u8 buf1[0x40];
-    int v80;
-    int v84;
-    sptr s0;
+    u8 sizePath[0x40];
+    u8 dataPath[0x40];
+    int group;
+    int file;
+    sptr memory;
     SysVt *cd;
 
     if (g_MovieWorkBase != 0) {
@@ -1003,83 +1023,83 @@ void MovieStartById(int a0, int a1)
     g_MovieMessageActive = 1;
     g_MovieFrameNo = 0;
     g_MovieFrameOutFlag = 0;
-    s0 = sa_task_buff_size_get(1);
-    g_MovieTaskGroup = sa_task_init2(1, (void *)0x1B00000, 0);
-    s0 += 0x1B00000;
-    g_MovieWorkBase = s0;
-    g_MovieWork = (MovieStrWork *)s0;
+    memory = sa_task_buff_size_get(1);
+    g_MovieTaskGroup = sa_task_init2(1, (void *)MOVIE_MEMORY, 0);
+    memory += MOVIE_MEMORY;
+    g_MovieWorkBase = memory;
+    g_MovieWork = (MovieStrWork *)memory;
     cd = GetCD();
-    MovieGetCdFileInfo(a0, &v80, &v84);
-    cd->f10(v80);
+    MovieGetCdFileInfo(id, &group, &file);
+    cd->selectGroup(group);
     D_0058FE68 = 0;
     D_0058FE6C = 0;
     if (cd->mode == 0 && g_HddMode == 0) {
-        u8 *str = (u8 *)cd->fileName.pc(v84);
+        u8 *name = (u8 *)cd->fileName.pc(file);
         int i = 0;
         while (1) {
-            buf0[i] = str[i];
-            buf1[i] = str[i];
-            if (str[i] == 0) {
+            sizePath[i] = name[i];
+            dataPath[i] = name[i];
+            if (name[i] == 0) {
                 break;
             }
             i++;
         }
-        for (i--; buf1[i] != '.'; i--) {
+        for (i--; dataPath[i] != '.'; i--) {
         }
-        buf1[i + 1] = 'd';
-        buf1[i + 2] = 'a';
-        buf1[i + 3] = 't';
-        buf1[i + 4] = '\0';
-        MovieStr_InitFileSource((char *)buf1, (char *)buf0, g_MovieWork, g_MovieDispMode);
+        dataPath[i + 1] = 'd';
+        dataPath[i + 2] = 'a';
+        dataPath[i + 3] = 't';
+        dataPath[i + 4] = '\0';
+        MovieStr_InitFileSource((char *)dataPath, (char *)sizePath, g_MovieWork, g_MovieDispMode);
     } else {
-        int id1 = v84 + 1;
-        int p0 = cd->f04(id1);
-        register int (*f14)(int) __asm__("$3") = cd->f14; /* DEBT(REG): retain the size callback in v1 across the sector lookup; natural form 2 */
-        int p1 = f14(id1);
-        int p2 = cd->f04(v84);
-        int p3 = cd->f14(v84);
-        MovieStr_InitCdSource(p0, p1, p2, p3, g_MovieWork, g_MovieDispMode);
+        int dataFile = file + 1;
+        int dataSector = cd->fileSector(dataFile);
+        register int (*fileSize)(int) __asm__("$3") = cd->fileSize; /* DEBT(REG): retain the size callback in v1 across the sector lookup; natural form 2 */
+        int dataBytes = fileSize(dataFile);
+        int sizeSector = cd->fileSector(file);
+        int sizeBytes = cd->fileSize(file);
+        MovieStr_InitCdSource(dataSector, dataBytes, sizeSector, sizeBytes, g_MovieWork, g_MovieDispMode);
     }
-    if (a0 == 0x2E) {
-        g_MovieWork->b50773 = 1;
+    if (id == MOVIE_MAP_LOCK) {
+        g_MovieWork->mapLock = 1;
     } else {
-        g_MovieWork->b50773 = 0;
+        g_MovieWork->mapLock = 0;
     }
-    g_MovieWork->b50764 = v80;
-    g_MovieWork->w505C0 |= (a1 & 0x12000);
-    g_MovieWork->b5075F = g_MovieDispMode;
-    g_MovieWork->b50760 = -1;
-    g_MovieWork->b50761 = 0;
-    if (a0 == 0x20) {
-        g_MovieWork->b5076C = 0;
+    g_MovieWork->group = group;
+    g_MovieWork->flags |= (flags & (MOVIE_FLAG_KEEP_MODE | MOVIE_FLAG_KEEP_LAST));
+    g_MovieWork->dispMode = g_MovieDispMode;
+    g_MovieWork->appliedDispMode = -1;
+    g_MovieWork->output16 = 0;
+    if (id == MOVIE_FIXED_DEPTH) {
+        g_MovieWork->cameraUsesFov = 0;
     } else {
-        g_MovieWork->b5076C = 1;
+        g_MovieWork->cameraUsesFov = 1;
     }
-    g_MovieWork->b5076E = (a1 >> 11) & 1;
+    g_MovieWork->output32 = (flags >> MOVIE_START_32BIT_SHIFT) & 1;
     g_MovieTaskGroup->call.start(MOVIE_PLAY_TASK, 1, 0);
-    MovieSetFlags(0x100);
+    MovieSetFlags(MOVIE_FLAG_HOLD_START);
     g_MovieMode = 1;
     g_MovieReady = 1;
 }
 
-void Native_b000_MovieStart(Actor *a, int *out, ScriptCtx *ctx)
+void Native_b000_MovieStart(Actor *actor, int *args, ScriptCtx *ctx)
 {
-    int x;
-    int y;
+    int flags;
+    int id;
 
     TkSndIsRead_thunk();
-    x = AtelPopStackInteger(a, ctx);
-    y = AtelPopStackInteger(a, ctx);
-    out[0] = x;
-    out[1] = y;
+    flags = AtelPopStackInteger(actor, ctx);
+    id = AtelPopStackInteger(actor, ctx);
+    args[0] = flags;
+    args[1] = id;
 }
 
 int Native_b000_MovieStart_Poll(void) {
     return TkSndIsRead_thunk() ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
-int Native_b000_MovieStart_Result(int a, int *b) {
-    MovieStartById(b[1], b[0]);
+int Native_b000_MovieStart_Result(int unused, int *args) {
+    MovieStartById(args[1], args[0]);
     return 0;
 }
 
@@ -1088,20 +1108,20 @@ void Native_b009_MovieCameraWait(void) {
 
 int Native_b009_MovieCameraWait_Poll(void)
 {
-    u32 f;
+    u32 flags;
 
     if (g_MovieWorkBase == 0 || g_MovieReady == 0) {
         return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
-    f = g_MovieWork->w505C0;
-    if (f & 0x8000) {
+    flags = g_MovieWork->flags;
+    if (flags & MOVIE_FLAG_FINISHED) {
         return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
-    if (!(f & 0x100)) {
+    if (!(flags & MOVIE_FLAG_HOLD_START)) {
         return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
-    if (f & 0x200) {
-        MovieClearFlags(0x100);
+    if (flags & MOVIE_FLAG_PREPARED) {
+        MovieClearFlags(MOVIE_FLAG_HOLD_START);
     }
     return 0;
 }
@@ -1113,13 +1133,13 @@ int Native_b009_MovieCameraWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)
 
 void MovieReleaseStartHold(void)
 {
-    u32 f;
+    u32 flags;
 
     if (g_MovieWorkBase != 0 && g_MovieReady != 0) {
-        f = g_MovieWork->w505C0;
-        if (!(f & 0x8000)) {
-            if (f & 0x100) {
-                MovieClearFlags(0x100);
+        flags = g_MovieWork->flags;
+        if (!(flags & MOVIE_FLAG_FINISHED)) {
+            if (flags & MOVIE_FLAG_HOLD_START) {
+                MovieClearFlags(MOVIE_FLAG_HOLD_START);
             }
         }
     }
@@ -1130,41 +1150,41 @@ int MovieCalcMemWorkSize(const MovieHeader *header) {
     return (sizeof(MovieWork) + 0x3F + 0x3F) & ~0x3F;
 }
 
-void MovieStartFromMemory(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaTaskGroup *group)
+void MovieStartFromMemory(int flags, MovieHeader *header, int bytes, MovieWork *work, SaTaskGroup *group)
 {
     SaTask *task;
-    MovieWork *p;
+    MovieWork *memWork;
 
     if (g_MovieMemInUse != 0) {
         movie_err(g_MovieAssertPictureFlgZero, g_MovieSrcFileName, 0x6CC + MOVIE_PICTURE_LINE);
     }
     g_MovieMemInUse = 1;
     g_MovieTaskGroup = sa_task_init2(1, group, 0);
-    g_MovieMemDataAlloc = (sptr)a1;
-    g_MovieMemWorkAlloc = (sptr)a3;
-    g_MovieMemWork = (sptr)a3;
-    a3->stop = 0;
-    a3->bytes = a2;
-    a3->buffer = a1;
+    g_MovieMemDataAlloc = (sptr)header;
+    g_MovieMemWorkAlloc = (sptr)work;
+    g_MovieMemWork = (sptr)work;
+    work->stop = 0;
+    work->bytes = bytes;
+    work->buffer = header;
     ((MovieWork *)g_MovieMemWork)->ownsBuffers = 0;
     task = g_MovieTaskGroup->call.movie(MovieMemDecodeTask, 0, 0);
-    p = (MovieWork *)g_MovieMemWork;
-    task->args.movie = p;
-    if (flags & 0x400) {
-        g_MovieMemFrameTbp = p->tbp0 = 0;
-        g_MovieMemFrameTbp = p->tbp1 = 0xD00;
+    memWork = (MovieWork *)g_MovieMemWork;
+    task->args.movie = memWork;
+    if (flags & MOVIE_MEM_FULL_SCREEN) {
+        g_MovieMemFrameTbp = memWork->tbp0 = 0;
+        g_MovieMemFrameTbp = memWork->tbp1 = 0xD00;
     } else {
-        g_MovieMemFrameTbp = p->tbp0 = 0x2F00;
-        g_MovieMemFrameTbp = p->tbp1 = 0x2F00;
+        g_MovieMemFrameTbp = memWork->tbp0 = 0x2F00;
+        g_MovieMemFrameTbp = memWork->tbp1 = 0x2F00;
     }
     ((MovieWork *)g_MovieMemWork)->source = -1;
-    ((MovieWork *)g_MovieMemWork)->flags = flags & 0x480;
+    ((MovieWork *)g_MovieMemWork)->flags = flags & (MOVIE_MEM_FULL_SCREEN | MOVIE_MEM_KEEP);
     ((MovieWork *)g_MovieMemWork)->frameReady = 0;
     ((MovieWork *)g_MovieMemWork)->frame = 0;
     ((MovieWork *)g_MovieMemWork)->dither = 0;
-    if (flags & 0x800) {
+    if (flags & MOVIE_MEM_16BIT) {
         ((MovieWork *)g_MovieMemWork)->output16 = 1;
-        if (flags & 0x1000) {
+        if (flags & MOVIE_MEM_DITHER) {
             ((MovieWork *)g_MovieMemWork)->dither = 1;
         }
     } else {
@@ -1174,18 +1194,21 @@ void MovieStartFromMemory(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaT
     g_MovieMode = 2;
 }
 
-void MovieGetCdFileInfo(int c, int *a, int *b)
+/* Movies 0x68-0x78 are files 0x36-0x46 of one group and need no table entry. */
+enum { MOVIE_COMPACT_FIRST = 0x68, MOVIE_COMPACT_COUNT = 0x11, MOVIE_COMPACT_FILE = 0x32, MOVIE_COMPACT_GROUP = 0x31 };
+
+void MovieGetCdFileInfo(int id, int *group, int *file)
 {
-    if ((u32)(c - 0x68) < 0x11) {
-        *b = c - 0x32;
-        *a = 0x31;
+    if ((u32)(id - MOVIE_COMPACT_FIRST) < MOVIE_COMPACT_COUNT) {
+        *file = id - MOVIE_COMPACT_FILE;
+        *group = MOVIE_COMPACT_GROUP;
     } else {
-        *b = g_MovieIdCdTable[c];
-        *a = g_MovieIdCdTable[c + 1];
+        *file = g_MovieIdCdTable[id];
+        *group = g_MovieIdCdTable[id + 1];
     }
 }
 
-int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptCtx *a2)
+int Native_b00a_MovieStartPicture_Result(Actor *actor, AtelOpState *unused, ScriptCtx *ctx)
 {
     MovieHeader *buf;
     MovieWork *work;
@@ -1196,18 +1219,18 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
     SysVt *cd;
     int size;
     SaTask *task;
-    MovieWork *p;
+    MovieWork *memWork;
 
-    flags = AtelPopStackInteger(a0, a2);
-    id = AtelPopStackInteger(a0, a2);
+    flags = AtelPopStackInteger(actor, ctx);
+    id = AtelPopStackInteger(actor, ctx);
     if (g_MovieMemInUse != 0) {
         movie_err(g_MovieAssertPictureFlgZero, g_MovieSrcFileName, 0x773 + MOVIE_PICTURE_LINE);
     }
     g_MovieMemInUse = 1;
     cd = GetCD();
     MovieGetCdFileInfo(id, &group, &source);
-    cd->f10(group);
-    size = cd->f14(source);
+    cd->selectGroup(group);
+    size = cd->fileSize(source);
     g_MovieTaskGroup = sa_task_init(1);
     g_MovieMemWorkAlloc = (sptr)user_malloc(sizeof(MovieWork) + 0x3F, MEM_OWNER_SASA, g_MovieSrcFileName, 0x781 + MOVIE_PICTURE_LINE);
     g_MovieMemDataAlloc = (sptr)user_malloc(size + 0x3F, MEM_OWNER_SASA, g_MovieSrcFileName, 0x782 + MOVIE_PICTURE_LINE);
@@ -1220,31 +1243,31 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
     ((MovieWork *)g_MovieMemWork)->ownsBuffers = 1;
     ((MovieWork *)g_MovieMemWork)->group = group;
     task = g_MovieTaskGroup->call.movie(MovieMemReadAndDecodeTask, 0, 0);
-    p = (MovieWork *)g_MovieMemWork;
-    task->args.movie = p;
-    if (flags & 0x400) {
-        g_MovieMemFrameTbp = p->tbp0 = 0;
-        g_MovieMemFrameTbp = p->tbp1 = 0xD00;
+    memWork = (MovieWork *)g_MovieMemWork;
+    task->args.movie = memWork;
+    if (flags & MOVIE_MEM_FULL_SCREEN) {
+        g_MovieMemFrameTbp = memWork->tbp0 = 0;
+        g_MovieMemFrameTbp = memWork->tbp1 = 0xD00;
     } else {
-        g_MovieMemFrameTbp = p->tbp0 = 0x2F00;
-        g_MovieMemFrameTbp = p->tbp1 = 0x2F00;
+        g_MovieMemFrameTbp = memWork->tbp0 = 0x2F00;
+        g_MovieMemFrameTbp = memWork->tbp1 = 0x2F00;
     }
     {
-        MovieWork *p3 = (MovieWork *)g_MovieMemWork;
+        MovieWork *setup = (MovieWork *)g_MovieMemWork;
         int file;
-        p3->frameReady = 0;
+        setup->frameReady = 0;
         file = source;
-        p3->flags = flags & 0x480;
-        p3->source = file;
-        p3->frame = 0;
-        p3->dither = 0;
-        if (flags & 0x800) {
-            p3->output16 = 1;
-            if (flags & 0x1000) {
-                p3->dither = 1;
+        setup->flags = flags & (MOVIE_MEM_FULL_SCREEN | MOVIE_MEM_KEEP);
+        setup->source = file;
+        setup->frame = 0;
+        setup->dither = 0;
+        if (flags & MOVIE_MEM_16BIT) {
+            setup->output16 = 1;
+            if (flags & MOVIE_MEM_DITHER) {
+                setup->dither = 1;
             }
         } else {
-            p3->output16 = 0;
+            setup->output16 = 0;
         }
     }
     g_MovieMemActive = 1;
@@ -1254,28 +1277,28 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
 
 int MovieCheckEndAndRelease(void)
 {
-    int f;
+    int flags;
 
     switch (g_MovieMode) {
     case 1:
         if (g_MovieWorkBase == 0) {
             return 1;
         }
-        if (g_MovieWork->w505C0 & 0x8000) {
+        if (g_MovieWork->flags & MOVIE_FLAG_FINISHED) {
             if (g_MovieDispMode != 0) {
                 SET_DISP_MODE(0);
                 g_MovieDispMode = 0;
                 MovieEndMessageAndCamera();
                 MovieReleaseTaskAndWork();
-                if (g_MovieSavedRenderStatus & 0x1000000) {
-                    yiRenderEnable(0x1000000);
+                if (g_MovieSavedRenderStatus & YI_RENDER_SCREEN_EFFECT) {
+                    yiRenderEnable(YI_RENDER_SCREEN_EFFECT);
                 }
                 return 0;
             }
             MovieEndMessageAndCamera();
             MovieReleaseTaskAndWork();
-            if (g_MovieSavedRenderStatus & 0x1000000) {
-                yiRenderEnable(0x1000000);
+            if (g_MovieSavedRenderStatus & YI_RENDER_SCREEN_EFFECT) {
+                yiRenderEnable(YI_RENDER_SCREEN_EFFECT);
             }
             return 1;
         }
@@ -1284,11 +1307,11 @@ int MovieCheckEndAndRelease(void)
         if (g_MovieMemWorkAlloc == 0) {
             return 1;
         }
-        f = ((MovieWork *)g_MovieMemWork)->flags;
-        if (f & 0x80) {
+        flags = ((MovieWork *)g_MovieMemWork)->flags;
+        if (flags & MOVIE_MEM_KEEP) {
             return 0;
         }
-        if (f & 0x2000) {
+        if (flags & MOVIE_MEM_PLAYED) {
             MovieStopMemMovie();
             return 1;
         }
@@ -1304,7 +1327,7 @@ int Native_b00b_MovieDestroyWait_Poll(void) {
     if (g_MovieWorkBase == 0) {
         return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
-    return (g_MovieWork->w505C0 & 0x1000) ? ATEL_POLL_DONE | ATEL_POLL_CONTINUE : 0;
+    return (g_MovieWork->flags & MOVIE_FLAG_LAST_PICTURE) ? ATEL_POLL_DONE | ATEL_POLL_CONTINUE : 0;
 }
 
 int Native_b00b_MovieDestroyWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx)
@@ -1312,22 +1335,22 @@ int Native_b00b_MovieDestroyWait_Result(Actor *a, AtelOpState *op, ScriptCtx ctx
     return 0;
 }
 
-void Native_b001_MovieWait(int a, int *p) {
-    *p = 0;
+void Native_b001_MovieWait(int unused, int *finished) {
+    *finished = 0;
 }
 
-int Native_b001_MovieWait_Poll(int a, int *p)
+int Native_b001_MovieWait_Poll(int unused, int *finished)
 {
-    int f;
+    int flags;
 
     switch (g_MovieMode) {
     case 1:
         if (g_MovieWorkBase == 0) {
             return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
-        if (*p == 0) {
-            if (g_MovieWork->w505C0 & 0x8000) {
-                *p = 1;
+        if (*finished == 0) {
+            if (g_MovieWork->flags & MOVIE_FLAG_FINISHED) {
+                *finished = 1;
                 if (g_MovieDispMode != 0) {
                     SET_DISP_MODE(0);
                     g_MovieDispMode = 0;
@@ -1337,19 +1360,19 @@ int Native_b001_MovieWait_Poll(int a, int *p)
             }
             return 0;
         }
-        if (g_MovieSavedRenderStatus & 0x1000000) {
-            yiRenderEnable(0x1000000);
+        if (g_MovieSavedRenderStatus & YI_RENDER_SCREEN_EFFECT) {
+            yiRenderEnable(YI_RENDER_SCREEN_EFFECT);
         }
         return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     case 2:
         if (g_MovieMemWorkAlloc == 0) {
             return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
-        f = ((MovieWork *)g_MovieMemWork)->flags;
-        if (f & 0x80) {
+        flags = ((MovieWork *)g_MovieMemWork)->flags;
+        if (flags & MOVIE_MEM_KEEP) {
             return 0;
         }
-        if (f & 0x2000) {
+        if (flags & MOVIE_MEM_PLAYED) {
             MovieStopMemMovie();
             return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }

@@ -2078,7 +2078,7 @@ int Native_01d5_CdQueueModuleRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int module = AtelPopStackInteger(a, ctx);
 
     ATEL_TRACE(g_AtelTraceSeekModule, module, index);
-    cd->f88(module, index);
+    cd->seekFile(module, index);
     return 1;
 }
 
@@ -2096,7 +2096,7 @@ int Native_01d6_VoiceGetStreamPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     } else {
         sector = Atel_StreamSeek(0, &stream.count, &stream.mode, voice, position);
         ATEL_TRACE(g_AtelTraceSeekVoice, sector);
-        cd->f8C(sector);
+        cd->seekSector(sector);
     }
     return sector;
 }
@@ -2106,7 +2106,7 @@ int Native_01d7_CdQueueSector(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int sector = AtelPopStackInteger(a, ctx);
 
     ATEL_TRACE(g_AtelTraceSeekSector, sector);
-    cd->f8C(sector);
+    cd->seekSector(sector);
     return sector;
 }
 

@@ -474,7 +474,7 @@ void rcbgSceneSetMatrix(RcbgScene *pool)
         }
         p->fB8 = rcbgSetProjectionMatrixSub(m0, 1, p->fB0, &fov, p->fC0, p->fC4 + (float)p->i64);
         p->fBC = p->fB8 * (7.0f / 6.0f);
-        rcbgSetClipMatrix(512.0f / p->fB8, 416.0f / p->fBC, scr->f1C, scr->f08, scr->f0C);
+        rcbgSetClipMatrix(512.0f / p->fB8, 416.0f / p->fBC, scr->screenDepth, scr->nearPlane, scr->farPlane);
         rcbgSetViewMatrix(m1, p->v70, p->v80, p->v90, p->fB4);
         fov += 256.0f;
         MsSetCameraMatrix(fov, 1, m0, m1, p->v80, p->v70);

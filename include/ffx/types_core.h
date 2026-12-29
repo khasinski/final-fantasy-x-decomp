@@ -59,6 +59,13 @@ typedef struct MovieChunk {
     u32 w0C;
 } MovieChunk;
 
+/* MovieWork.flags; the last two are only start flags. */
+#define MOVIE_MEM_KEEP        0x80   /* goes on until it is stopped */
+#define MOVIE_MEM_FULL_SCREEN 0x400  /* sent to the display buffers instead of a texture */
+#define MOVIE_MEM_PLAYED      0x2000 /* the last picture was shown once */
+#define MOVIE_MEM_16BIT       0x800
+#define MOVIE_MEM_DITHER      0x1000
+
 /* Aligned to 64 bytes by the ATEL loader. The first region holds decoded pixels. */
 typedef struct MovieWork {
     u8 pixels[0xD0000];
@@ -68,7 +75,8 @@ typedef struct MovieWork {
     s32 tbp0, tbp1;
     s32 output16, dither, group, frame;
     u32 flags;
-    s32 frameReady, wF7148, wF714C, wF7150;
+    s32 frameReady;
+    s32 drawSprite, x, y;       /* MovieDrawMemFrame draws the picture as a sprite; only cleared here */
     s32 width, height;
     s8 ownsBuffers, stop;
     u8 padF715E[2];
@@ -181,22 +189,24 @@ typedef struct CdDecodeWork {
     s32 w08, w0C;
 } CdDecodeWork;
 
+/* Functions and state of the file reader. GetCD returns it and CdEnvInit fills it: files are named by a group (module)
+ * and an index in the group. The function pointers differ between the game disc and the files of a development PC. */
 typedef struct SysVt {
     int (*readFile)(int index, void *dst, CdCompletion callback, const CdReadArgs *args);
-    int (*f04)(int);
-    int (*f8)(int);
-    void (*setMode)(int);
-    s16 (*f10)(int);
-    int (*f14)(int);
-    int mode;
-    void (*cancel)(int);
-    int groupBase;
+    int (*fileSector)(int index);
+    int (*sync)(int mode);              /* 0: wait until the queue is empty, 1: return whether something is queued */
+    void (*setMode)(int mode);
+    s16 (*selectGroup)(int group);      /* the group for the functions that take only an index */
+    int (*fileSize)(int index);
+    int mode;                           /* CD_MODE_PC or CD_MODE_DISC */
+    void (*cancel)(int id);
+    int groupBase;                      /* index in fat of the first file of the group */
     int group;
-    u32 *fat;
+    u32 *fat;                           /* one CD_FAT_* word per file */
     s16 *groupOffsets;
     s32 *fileNames;
-    s32 w34, fatSector, groupSector, groupBytes, fatBytes;
-    s32 w48, w4C, w50;
+    s32 idSector, fatSector, fidSector, idBytes, fatBytes;
+    s32 fidBytes, fatDataSize, w50;
     union {
         void (*dvd)(void);
         void *(*pc)(const char *, s32 *);
@@ -205,23 +215,45 @@ typedef struct SysVt {
         void *(*dvd)(void);
         char *(*pc)(int);
     } fileName;
-    int fd5C;
+    int hddFile;                        /* open file of the hard disk or the PC, or -1 */
     union {
         void (*dvd)(void);
         void (*pc)(const char *);
     } setFileTable;
     void (*resetQueue)(void);
-    void (*f68)(void);
-    int (*groupSectorOf)(int, int);
+    void (*runQueue)(void);
+    int (*groupSectorOf)(int group, int index);
     int reading;
     int request_index;
-    int (*readSectors)(int, u8 *, int, CdCompletion, const CdReadArgs *);
-    void (*f7C)(int);
-    int (*f80)(int, int);
-    void (*f84)(int);
-    int (*f88)(int, int);
-    int (*f8C)(int);
-    int (*readRange)(int, u8 *, int, int, CdCompletion, const CdReadArgs *);
+    int (*readSectors)(int sector, u8 *dst, int size, CdCompletion callback, const CdReadArgs *args);
+    void (*setSpindle)(int constantSpeed);
+    int (*requestState)(int group, int index); /* 0 not queued, 1 waiting, 2 being read */
+    void (*setStreamSpindle)(int constantSpeed);
+    int (*seekFile)(int group, int index);
+    int (*seekSector)(int sector);
+    int (*readRange)(int index, u8 *dst, int offset, int size, CdCompletion callback, const CdReadArgs *args);
 } SysVt;
+
+enum { CD_MODE_PC, CD_MODE_DISC };
+
+#define CD_SECTOR_BYTES 0x800
+#define CD_QUEUE_LENGTH 0x40
+
+/* Settings of the program, TkGetFFXCofingAdrs. TkInit sets them; the preview of 28 September also reads them from a
+ * file and prints them with the labels used here as names. */
+typedef struct FfxConfig {
+    u8 unused00[8];
+    s8 print;               /* 8: passed to printf_init_over */
+    s8 menu;
+    s8 cd;                  /* A: argument of SysVt.setSpindle */
+    s8 dvd;                 /* B: print on a console too */
+    s8 assertOn;
+    s8 mute;                /* D: no music */
+    s8 boot;                /* E: start value of g_HddMode */
+    s8 movie;               /* F: argument of SysVt.setStreamSpindle */
+    s8 thread;              /* 10: unpack files in the background thread */
+    u8 discOnlyGroups[8];   /* 11: one bit per file group that is not read from the hard disk */
+    u8 unused19[0x27];
+} FfxConfig;
 
 #endif /* FFX_TYPES_CORE_H */

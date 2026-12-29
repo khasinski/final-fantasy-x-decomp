@@ -733,7 +733,7 @@ void AtelUpdateBattleStatus(void)
             MsWalkAbilityProcess(dist);
         }
         if (MsBattleCheck_thunk() == 0 && !(g_AtelCurCtrlWork->flags.w & ATEL_CTRL_BATTLE_MASK) &&
-            SndIsReadStatus_thunk() == 0 && cd->f8(1) == 0 && encounter != 0) {
+            SndIsReadStatus_thunk() == 0 && cd->sync(1) == 0 && encounter != 0) {
             int mapId = Atel_GetBattleMapId(AtelGetNowEventJumpMapNo());
             int group = AtelGetBattleSceneGroup();
             MsBattleEncountExe(mapId, group, encounterDistance);

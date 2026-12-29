@@ -93,10 +93,10 @@ void MsCameraInit(void)
     for (i = 0; i < 3; i++) {
         MsScreen *scr = &ms_screen[i];
         MsStructClear(scr, sizeof(*scr));
-        scr->fC1 = i;
-        scr->fD0 = -1;
-        scr->f38 = (float)g_MsScreenWidth;
-        scr->f3C = (float)g_MsScreenHeight;
+        scr->camera = i;
+        scr->focusOn = -1;
+        scr->width = (float)g_MsScreenWidth;
+        scr->height = (float)g_MsScreenHeight;
         for (k = 0; k < 2; k++) {
             /* The EE loop advances one shared row address by four floats.
              * Indexing both arrays separately changes the induction variable. */
@@ -108,7 +108,7 @@ void MsCameraInit(void)
         }
         MsSetScreen(i, 512.0f, 0.8f, 14.0f / 15.0f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 65536.0f);
     }
-    ms_screen[0].fC0 = 1;
+    ms_screen[0].active = 1;
     MsAtelCameraInit();
 }
 
@@ -143,8 +143,8 @@ void MsCameraProcess(void)
         g_MsCameras[i].bC91 = 1;
     }
     for (i = 0; i < 3; i++) {
-        if (ms_screen[i].fC0 != 0) {
-            int id = ms_screen[i].fC1;
+        if (ms_screen[i].active != 0) {
+            int id = ms_screen[i].camera;
             MsCameraTrack *rec;
             MsCameraTrack *other;
             MsCameraArea *area;
@@ -330,7 +330,7 @@ void MsCameraProcess(void)
                 }
                 p->f20 = cam->screenDepth = cam->fCA8;
                 scr = &ms_screen[i];
-                scr->f1C = cam->screenDepth;
+                scr->screenDepth = cam->screenDepth;
                 cam->bC94 = k;
             }
         }
@@ -1844,7 +1844,7 @@ float MsCameraGetScrDpt(void) {
 
 ScriptSpline *MsCameraGetSplineAddress(int side)
 {
-    int id = ms_screen_now->fC1;
+    int id = ms_screen_now->camera;
     MsCameraState *cam = &g_MsCameras[id];
     MsCameraArea *area;
 
@@ -1959,8 +1959,8 @@ int MsScreenProcess(int idx)
         return 1;
     }
     p = &ms_screen[idx];
-    if (p->fC0 != 0) {
-        c = p->fC1;
+    if (p->active != 0) {
+        c = p->camera;
 #if !defined(FFX_BTL_LEGACY) || defined(FFX_TARGET_USA)
         MsCameraFindTopSlot(c);
 #endif
@@ -1973,8 +1973,8 @@ int MsScreenProcess(int idx)
             MMI_COPY_VEC_T0(cur, p->base[i]);
             v60[0] = (oth[2] - (float)g_MsScreenWidth) * 0.5f;
             v60[1] = (oth[3] - (float)g_MsScreenHeight) * 0.5f;
-            if (p->fC2[i] != 0) {
-                switch (p->fC2[i]) {
+            if (p->moveMode[i] != 0) {
+                switch (p->moveMode[i]) {
                 case 1:
                     cur[2] = oth[2];
                     cur[3] = oth[3];
@@ -1989,7 +1989,7 @@ int MsScreenProcess(int idx)
             for (j = 0; j < 4; j++) {
                 MsCameraMoveCalc(0, &p->current[i][j], &p->fade[i][j], p->target[i][j]);
             }
-            if (p->fC2[i] == 3) {
+            if (p->moveMode[i] == 3) {
                 cur[0] += ((float)g_MsScreenWidth - cur[2]) * 0.5f;
                 cur[1] += ((float)g_MsScreenHeight - cur[3]) * 0.5f;
             }
@@ -2018,13 +2018,13 @@ int MsScreenProcess(int idx)
             MsCameraMatrix(ms_camera_matrix, &ms_camera_now->rec[1].v10, &ms_camera_now->rec[0].v10, ms_camera_now, ms_camera_now->fC98);
         }
         if (ms_camera_now->wCB0 != 0) {
-            if (ms_screen_now->fD0 != ms_camera_now->wCB4 || ms_screen_now->fD4 != ms_camera_now->wCB8[0] || ms_screen_now->fD8 != ms_camera_now->wCB8[1]) {
-                ms_screen_now->fD0 = ms_camera_now->wCB4;
-                ms_screen_now->fD4 = ms_camera_now->wCB8[0];
-                ms_screen_now->fD8 = ms_camera_now->wCB8[1];
-                Sg_SetFocus(0, ms_screen_now->fD4);
-                Sg_SetFocus(1, ms_screen_now->fD8);
-                Sg_EnFocus(ms_screen_now->fD0);
+            if (ms_screen_now->focusOn != ms_camera_now->wCB4 || ms_screen_now->focusNear != ms_camera_now->wCB8[0] || ms_screen_now->focusFar != ms_camera_now->wCB8[1]) {
+                ms_screen_now->focusOn = ms_camera_now->wCB4;
+                ms_screen_now->focusNear = ms_camera_now->wCB8[0];
+                ms_screen_now->focusFar = ms_camera_now->wCB8[1];
+                Sg_SetFocus(0, ms_screen_now->focusNear);
+                Sg_SetFocus(1, ms_screen_now->focusFar);
+                Sg_EnFocus(ms_screen_now->focusOn);
             }
         }
         return 0;
@@ -2034,20 +2034,20 @@ int MsScreenProcess(int idx)
 
 void MsSetScreenInfo(u32 idx, int a, int b) {
     if (idx < 3) {
-        ms_screen[idx].fC0 = a;
-        ms_screen[idx].fC1 = b;
+        ms_screen[idx].active = a;
+        ms_screen[idx].camera = b;
     }
 }
 
 void Cam_SetScreenCameraOn(u32 i, int v) {
     if (i < 3) {
-        ms_screen[i].fC0 = v;
+        ms_screen[i].active = v;
     }
 }
 
 void Cam_SetScreenCameraNo(u32 i, int v) {
     if (i < 3) {
-        ms_screen[i].fC1 = v;
+        ms_screen[i].camera = v;
     }
 }
 
@@ -2207,24 +2207,24 @@ void MsSetScreen(s32 index, float depth, float scaleX, float scaleY, float origi
 
     if (index < 3) {
         scr = &ms_screen[index];
-        scr->f00 = minZ;
-        scr->f04 = maxZ;
-        scr->f08 = nearPlane;
+        scr->minZ = minZ;
+        scr->maxZ = maxZ;
+        scr->nearPlane = nearPlane;
         range = -nearPlane + farPlane;
-        scr->f28 = ((-maxZ * nearPlane) + (minZ * farPlane)) / range;
-        scr->f18 = (farPlane * nearPlane * (-minZ + maxZ)) / range;
-        scr->f1C = depth;
-        scr->f10 = scaleX;
-        scr->f14 = scaleY;
-        scr->f20 = originX;
-        scr->f24 = originY;
-        scr->f0C = farPlane;
+        scr->depthOffset = ((-maxZ * nearPlane) + (minZ * farPlane)) / range;
+        scr->depthScale = (farPlane * nearPlane * (-minZ + maxZ)) / range;
+        scr->screenDepth = depth;
+        scr->scaleX = scaleX;
+        scr->scaleY = scaleY;
+        scr->originX = originX;
+        scr->originY = originY;
+        scr->farPlane = farPlane;
     }
 }
 
 void MsScreenLinkSet(u32 idx, int i, int v) {
     if (idx < 3) {
-        ms_screen[idx].fC2[i] = v;
+        ms_screen[idx].moveMode[i] = v;
     }
 }
 
@@ -2232,7 +2232,7 @@ void MsScreenLinkSet(u32 idx, int i, int v) {
 void MsScreenFocusReset(void) {
     int i;
     for (i = 0; i < 3; i++) {
-        ms_screen[i].fD0 = -1;
+        ms_screen[i].focusOn = -1;
     }
 }
 #endif
@@ -2240,7 +2240,7 @@ void MsScreenFocusReset(void) {
 void MsScreenFocusResetAll(void) {
     int i;
     for (i = 0; i < 3; i++) {
-        ms_screen[i].fD0 = -1;
+        ms_screen[i].focusOn = -1;
     }
     Sg_EnFocus(0);
 }

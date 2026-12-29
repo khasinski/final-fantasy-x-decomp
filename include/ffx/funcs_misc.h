@@ -45,7 +45,7 @@ void yiAnim_UpdateAll(void *p);
 
 void sceVu0CopyVector(void *a, void *b);
 
-void TexAnim_SetQword(int *p, int a, long b);
+void TexAnim_SetQword(int *packet, int reg, long value);
 
 void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr);
 

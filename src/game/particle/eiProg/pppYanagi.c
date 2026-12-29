@@ -62,11 +62,11 @@ void ScreenProjection(Matrix4 *projection) {
     float width;
     float depthRange;
 
-    distance = ms_screen->f1C;
-    width = 512.0f / ms_screen->f10;
-    height = 416.0f / ms_screen->f14;
-    nearZ = ms_screen->f08;
-    farZ = ms_screen->f0C;
+    distance = ms_screen->screenDepth;
+    width = 512.0f / ms_screen->scaleX;
+    height = 416.0f / ms_screen->scaleY;
+    nearZ = ms_screen->nearPlane;
+    farZ = ms_screen->farPlane;
     sceVu0UnitMatrix(projection);
     depthRange = farZ - nearZ;
     twiceDistance = 2.0f * distance;

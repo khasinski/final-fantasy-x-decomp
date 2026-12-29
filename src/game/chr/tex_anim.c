@@ -99,7 +99,7 @@ void MovieDebug_PrintStub(s32 x, s32 y, char *str) {
 }
 
 void MovieDebug_ExpandFontChar(u8 *out, int ch);
-void IpuBuildUploadChain(uptr chain, uptr image, s32 x, s32 y, s32 w, s32 h, s32 tbw, s32 tbp, s32 a8, s32 a9, s32 a10);
+void IpuBuildUploadChain(uptr chain, uptr image, s32 x, s32 y, s32 w, s32 h, s32 bufferWidth, s32 tbp, s32 stepRows, s32 output16, s32 output32);
 void GsGifDmaStartChain(sptr chain);
 
 enum { MOVIE_FONT_SIZE = 16, MOVIE_FONT_BYTES = MOVIE_FONT_SIZE * MOVIE_FONT_SIZE * 4 };

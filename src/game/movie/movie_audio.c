@@ -58,22 +58,22 @@ void HddMenuCallEnterFunc(void) {
 void audioInit(MovieStrWork *s)
 {
     g_AudioStartCount = 0;
-    s->w50750 = 1;
-    s->b50765 = 0;
-    s->w506CC = 0;
-    s->w506D0 = 0;
-    s->w506D4 = -1;
-    s->b5076A[0] = 0;
-    s->b5076A[1] = 0;
-    s->b50768[0] = 0;
-    s->b50768[1] = 0;
-    s->b50766 = 0;
-    s->w50720 = 0;
-    s->w50724[0] = -1;
-    s->w50724[1] = -1;
-    s->w5072C = -1;
+    s->blocksBeforeStart = 1;
+    s->soundStarted = 0;
+    s->fadeStep = 0;
+    s->volume = 0;
+    s->sentVolume = -1;
+    s->pendingPcm[0] = 0;
+    s->pendingPcm[1] = 0;
+    s->pendingAc3[0] = 0;
+    s->pendingAc3[1] = 0;
+    s->soundOff = 0;
+    s->soundBlock = 0;
+    s->pendingBlock[0] = -1;
+    s->pendingBlock[1] = -1;
+    s->lastSentBlock = -1;
 #ifndef FFX_TARGET_JP
-    SqsSetStraightStreamAreaSize(s->w50758 * 2);
+    SqsSetStraightStreamAreaSize(s->pcmBytes * 2);
 #endif
     SndSetStraightStreamVolumeDirect(0);
 }
@@ -81,11 +81,11 @@ void audioInit(MovieStrWork *s)
 void audioStop(MovieStrWork *s)
 {
     if (g_AudioStartCount != 0) {
-        s->w506D4 = -1;
-        s->w506D0 = 0;
-        s->w506CC = 0;
-        s->b50765 = 0;
-        s->w50750 = 2;
+        s->sentVolume = -1;
+        s->volume = 0;
+        s->fadeStep = 0;
+        s->soundStarted = 0;
+        s->blocksBeforeStart = 2;
         SndSetStraightStreamVolumeDirect(0);
         SqsStraightStreamingStop();
         g_AudioStartCount = 0;
@@ -95,113 +95,113 @@ void audioStop(MovieStrWork *s)
 
 void AudioStartStream(MovieStrWork *s)
 {
-    if (s->b50766 == 0) {
+    if (s->soundOff == 0) {
         SqsStraightStreamingStart();
-        s->b50765 = 1;
-        s->w506D4 = -1;
-        s->w506D0 = 0;
-        s->w506CC = 0;
+        s->soundStarted = 1;
+        s->sentVolume = -1;
+        s->volume = 0;
+        s->fadeStep = 0;
     }
 }
 
-void SndDataSendStraightStream_sub(void *a, void *b, void *c, int d, MovieStrWork *s)
+void SndDataSendStraightStream_sub(void *pcm, void *ac3, void *unused, int block, MovieStrWork *s)
 {
     FlushCache(0);
-    SndDataSendStraightStream(a, b, c, d);
-    if (s->w5072C + 1 != d) {
-        s->b5076F++;
+    SndDataSendStraightStream(pcm, ac3, unused, block);
+    if (s->lastSentBlock + 1 != block) {
+        s->orderErrors++;
     }
-    s->w5072C = d;
+    s->lastSentBlock = block;
 }
 
 void alreadyStarted_inc(MovieStrWork *s) {
-    if (g_AudioStartCount < s->w50750) {
+    if (g_AudioStartCount < s->blocksBeforeStart) {
         g_AudioStartCount++;
     }
 }
 
 void AudioStartOnce(MovieStrWork *s)
 {
-    if (g_AudioStartCount == s->w50750) {
+    if (g_AudioStartCount == s->blocksBeforeStart) {
         AudioStartStream(s);
-        g_AudioStartCount = s->w50750 + 1;
+        g_AudioStartCount = s->blocksBeforeStart + 1;
     }
 }
 
 int SqsStraightStreamingDataEnableStatus(void);
 
-void audioDma(s16 *buf, void *sub, MovieStrWork *s)
+void audioDma(s16 *pcm, void *ac3, MovieStrWork *s)
 {
-    int idx;
-    void *sub_ptr;
+    int half;
+    void *waiting;
 
-    if (s->b50766 != 0) {
+    if (s->soundOff != 0) {
         return;
     }
     alreadyStarted_inc(s);
     if (SqsStraightStreamingDataEnableStatus() == 0) {
-        if (s->b5076A[0] != 0 && s->b5076A[1] != 0) {
-            s->b50770++;
+        if (s->pendingPcm[0] != 0 && s->pendingPcm[1] != 0) {
+            s->overflowErrors++;
         }
-        idx = (s->w50724[0] > s->w50724[1]);
-        s->b5076A[idx] = 1;
-        memcpy(s->buf3CDC0[idx], buf, MOVIE_PCM_BYTES(s));
-        if (s->w50714 != 0 && sub != 0) {
-            s->buf4BDC0[idx] = *(MovieAc3Block *)sub;
-            s->b50768[idx] = 1;
+        half = (s->pendingBlock[0] > s->pendingBlock[1]);
+        s->pendingPcm[half] = 1;
+        memcpy(s->waitingPcm[half], pcm, MOVIE_PCM_BYTES(s));
+        if (s->dolby != 0 && ac3 != 0) {
+            s->waitingAc3[half] = *(MovieAc3Block *)ac3;
+            s->pendingAc3[half] = 1;
         }
-        s->w50724[idx] = s->w50720;
+        s->pendingBlock[half] = s->soundBlock;
         return;
     }
-    sub_ptr = 0;
-    if (s->b5076A[0] != 0 || s->b5076A[1] != 0) {
-        idx = 0;
-        if (s->w50724[0] == -1) {
-            idx = 1;
-        } else if (s->w50724[1] < s->w50724[0] && s->w50724[1] >= 0) {
-            idx = 1;
+    waiting = 0;
+    if (s->pendingPcm[0] != 0 || s->pendingPcm[1] != 0) {
+        half = 0;
+        if (s->pendingBlock[0] == -1) {
+            half = 1;
+        } else if (s->pendingBlock[1] < s->pendingBlock[0] && s->pendingBlock[1] >= 0) {
+            half = 1;
         }
-        if (s->w50714 != 0 && sub != 0) {
-            sub_ptr = &s->buf4BDC0[idx];
+        if (s->dolby != 0 && ac3 != 0) {
+            waiting = &s->waitingAc3[half];
         }
-        SndDataSendStraightStream_sub(s->buf3CDC0[idx], sub_ptr, 0, s->w50724[idx], s);
-        memcpy(s->buf3CDC0[idx], buf, MOVIE_PCM_BYTES(s));
-        if (s->w50714 != 0 && sub != 0) {
-            s->buf4BDC0[idx] = *(MovieAc3Block *)sub;
-            s->b50768[idx] = 1;
+        SndDataSendStraightStream_sub(s->waitingPcm[half], waiting, 0, s->pendingBlock[half], s);
+        memcpy(s->waitingPcm[half], pcm, MOVIE_PCM_BYTES(s));
+        if (s->dolby != 0 && ac3 != 0) {
+            s->waitingAc3[half] = *(MovieAc3Block *)ac3;
+            s->pendingAc3[half] = 1;
         }
-        s->w50724[idx] = s->w50720;
+        s->pendingBlock[half] = s->soundBlock;
     } else {
-        if (s->w50714 != 0) {
-            sub_ptr = sub;
+        if (s->dolby != 0) {
+            waiting = ac3;
         }
-        SndDataSendStraightStream_sub(buf, sub_ptr, 0, s->w50720, s);
+        SndDataSendStraightStream_sub(pcm, waiting, 0, s->soundBlock, s);
     }
     SndDataSendSync(1);
 }
 
 void MovieViewer_AdpcmDecode(const u8 *src, s16 *out, s32 *state);
 
-void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, MovieStrWork *s)
+void AudioDecodeBlocks(u8 *src, u8 *dst, u8 *ac3, MovieStrWork *s)
 {
-    s32 *hdr = (s32 *)a;
-    s16 *out = (s16 *)b;
+    s32 *state = (s32 *)src;
+    s16 *out = (s16 *)dst;
     int i;
 
-    s->w505B0[0][0] = hdr[0];
-    s->w505B0[0][1] = hdr[1];
-    s->w505B0[1][0] = hdr[2];
-    s->w505B0[1][1] = hdr[3];
-    a += 0x10;
+    s->adpcmState[0][0] = state[0];
+    s->adpcmState[0][1] = state[1];
+    s->adpcmState[1][0] = state[2];
+    s->adpcmState[1][1] = state[3];
+    src += 0x10;
     for (i = 0; i < 25; i++) {
-        MovieViewer_AdpcmDecode(a, (s16 *)b, s->w505B0[0]);
-        a += 0x90;
-        b += 0x200;
-        MovieViewer_AdpcmDecode(a, (s16 *)b, s->w505B0[1]);
-        a += 0x90;
-        b += 0x200;
+        MovieViewer_AdpcmDecode(src, (s16 *)dst, s->adpcmState[0]);
+        src += 0x90;
+        dst += 0x200;
+        MovieViewer_AdpcmDecode(src, (s16 *)dst, s->adpcmState[1]);
+        src += 0x90;
+        dst += 0x200;
     }
-    audioDma(out, c, s);
+    audioDma(out, ac3, s);
 }
 
 extern s32 g_AdpcmFilterTable[][2];
@@ -254,86 +254,86 @@ void MovieViewer_AdpcmDecode(const u8 *src, s16 *out, s32 *state)
     state[1] = s2;
 }
 
-void AudioMixHalves(s16 *buf, void *sub, MovieStrWork *s)
+void AudioMixHalves(s16 *pcm, void *ac3, MovieStrWork *s)
 {
-    int i;
-    int j;
-    s16 *p;
-    int v;
+    int blockIndex;
+    int sample;
+    s16 *block;
+    int mixed;
 
-    if (s->b50767 != 0) {
-        p = buf;
-        for (i = 0; i < 25; i++) {
-            for (j = 0; j < 256; j++) {
-                v = (p[j] + p[j + 256]) / 2;
-                p[j] = v;
-                p[j + 256] = v;
+    if (s->mono != 0) {
+        block = pcm;
+        for (blockIndex = 0; blockIndex < 25; blockIndex++) {
+            for (sample = 0; sample < 256; sample++) {
+                mixed = (block[sample] + block[sample + 256]) / 2;
+                block[sample] = mixed;
+                block[sample + 256] = mixed;
             }
-            p += 512;
+            block += 512;
         }
     }
-    audioDma(buf, sub, s);
+    audioDma(pcm, ac3, s);
 }
 
 /* Bit 7 of a byte: it holds a 7-bit difference; otherwise two bytes hold a 15-bit one. The shift and the division extend the sign. */
-void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, MovieStrWork *s)
+void AudioDeltaDecode(u8 *src, s16 *out, int size, void *ac3, MovieStrWork *s)
 {
     int prev;
-    s16 cur;
-    int i;
-    int j;
-    int v;
-    int d;
+    s16 sample;
+    int in;
+    int count;
+    int code;
+    int delta;
 
-    i = 0;
-    j = 0;
+    in = 0;
+    count = 0;
     prev = 0;
-    while (i < len) {
-        v = src[i];
-        if (v & 0x80) {
-            d = (s8)(v << 1) / 2;
-            i += 1;
+    while (in < size) {
+        code = src[in];
+        if (code & 0x80) {
+            delta = (s8)(code << 1) / 2;
+            in += 1;
         } else {
-            d = (s8)(v << 1) / 2;
-            d = src[i + 1] | (d << 8);
-            i += 2;
+            delta = (s8)(code << 1) / 2;
+            delta = src[in + 1] | (delta << 8);
+            in += 2;
         }
-        cur = d + prev;
-        buf[j++] = cur;
-        prev = cur;
+        sample = delta + prev;
+        out[count++] = sample;
+        prev = sample;
     }
-    AudioMixHalves(buf, sub, s);
+    AudioMixHalves(out, ac3, s);
 }
 
-void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, MovieStrWork *s)
+void AudioSaDecode(u8 *in, s16 *out, int size, void *ac3, MovieStrWork *s)
 {
-    u8 *buf = s->buf2DDC0 + MOVIE_PCM_CAPACITY;
+    u8 *codes = s->decodedPcm + MOVIE_PCM_CAPACITY;
     int prev;
-    s16 cur;
-    int i;
-    int j;
-    int v;
-    int d;
+    s16 sample;
+    int pos;
+    int count;
+    int code;
+    int delta;
 
-    sa_decode(buf, in);
-    i = 0;
-    j = 0;
+    sa_decode(codes, in);
+    pos = 0;
+    count = 0;
     prev = 0;
-    while (i < n) {
-        v = buf[i];
-        if (v & 0x80) {
-            d = (s8)(v << 1) / 2;
-            i += 1;
+    while (pos < size) {
+        code = codes[pos];
+        if (code & 0x80) {
+            delta = (s8)(code << 1) / 2;
+            pos += 1;
         } else {
-            d = (s8)(v << 1) / 2;
-            d = buf[i + 1] | (d << 8);
-            i += 2;
+            delta = (s8)(code << 1) / 2;
+            delta = codes[pos + 1] | (delta << 8);
+            pos += 2;
         }
-        cur = d + prev;
-        out[j++] = cur;
-        prev = cur;
+        sample = delta + prev;
+        out[count++] = sample;
+        prev = sample;
     }
-    AudioMixHalves(out, sub, s);
+    AudioMixHalves(out, ac3, s);
 }
 
 typedef struct {
@@ -351,28 +351,28 @@ void movie_wait(void);
 
 void null_ac3_data_ten(int frames, MovieStrWork *s)
 {
-    PcmSample *pcm = (PcmSample *)s->buf2DDC0;
+    PcmSample *pcm = (PcmSample *)s->decodedPcm;
     Ac3NullBlk *ac3;
     int i;
 
     for (i = 0; i < MOVIE_PCM_BYTES(s) / 2; i++) {
         pcm[i].value = -(i & 1);
     }
-    ac3 = (Ac3NullBlk *)s->buf4BDC0;
+    ac3 = (Ac3NullBlk *)s->waitingAc3;
     for (i = 0; i < 5; i++) {
         ac3[i] = g_Ac3NullBlock;
     }
-    s->w50720 = 0;
-    s->w5072C = -1;
+    s->soundBlock = 0;
+    s->lastSentBlock = -1;
     frames /= 4;
     frames = ((frames + 5) / 6) * 6;
     i = 0;
     while (i < frames) {
         if (SqsStraightStreamingDataEnableStatus() != 0) {
-            SndDataSendStraightStream_sub(pcm, ac3, 0, s->w50720, s);
+            SndDataSendStraightStream_sub(pcm, ac3, 0, s->soundBlock, s);
             i++;
             SndDataSendSync(1);
-            s->w50720++;
+            s->soundBlock++;
         }
         alreadyStarted_inc(s);
         AudioStartOnce(s);

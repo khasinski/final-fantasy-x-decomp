@@ -211,12 +211,12 @@ extern void MsMemCheckSum(int);
 
 static __inline__ void loadCtbBase(void)
 {
-    btl.ctbBaseTableSize = GetCD()->f14(0xB);
+    btl.ctbBaseTableSize = GetCD()->fileSize(0xB);
     Sg_MemSetAlign(0x40);
     btl.ctbBaseTable = user_malloc(btl.ctbBaseTableSize, MEM_OWNER_MASA, g_MsCtbBaseMemLabel, -1);
     MsMemCheckRegist(btl.ctbBaseTable, btl.ctbBaseTableSize);
     GetCD()->readFile(0xB, btl.ctbBaseTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 }
 
 #if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
@@ -259,109 +259,109 @@ void MsBattleInit(void)
     MsBtlGetInit();
     MsMemCheckInit();
 
-    GetCD()->f10(0xD);
-    btl.btlSceneTableSize = GetCD()->f14(0);
+    GetCD()->selectGroup(0xD);
+    btl.btlSceneTableSize = GetCD()->fileSize(0);
     Sg_MemSetAlign(0x40);
     btl.btlSceneTable = user_malloc(btl.btlSceneTableSize, MEM_OWNER_MASA, g_MsBtlSceneMemLabel, -1);
     MsMemCheckRegist(btl.btlSceneTable, btl.btlSceneTableSize);
     GetCD()->readFile(0, btl.btlSceneTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
 #ifdef FFX_BTL_EARLY
-    btl.commandTableSize = GetCD()->f14(2);
+    btl.commandTableSize = GetCD()->fileSize(2);
     Sg_MemSetAlign(0x40);
     btl.commandTable = user_malloc(btl.commandTableSize, MEM_OWNER_MASA, g_MsCommandMemLabel, -1);
     MsMemCheckRegist(btl.commandTable, btl.commandTableSize);
     GetCD()->readFile(2, btl.commandTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
-    size = GetCD()->f14(0x13);
+    size = GetCD()->fileSize(0x13);
     Sg_MemSetAlign(0x40);
     btl.monsterCommand1Table = user_malloc(size, MEM_OWNER_MASA, g_MsMonMagic1MemLabel, -1);
     MsMemCheckRegist(btl.monsterCommand1Table, size);
     GetCD()->readFile(0x13, btl.monsterCommand1Table, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
-    size = GetCD()->f14(0x14);
+    size = GetCD()->fileSize(0x14);
     Sg_MemSetAlign(0x40);
     btl.monsterCommand2Table = user_malloc(size, MEM_OWNER_MASA, g_MsMonMagic2MemLabel, -1);
     MsMemCheckRegist(btl.monsterCommand2Table, size);
     GetCD()->readFile(0x14, btl.monsterCommand2Table, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
-    btl.autoAbilityTableSize = GetCD()->f14(9);
+    btl.autoAbilityTableSize = GetCD()->fileSize(9);
     Sg_MemSetAlign(0x40);
     btl.autoAbilityTable = user_malloc(btl.autoAbilityTableSize, MEM_OWNER_MASA, g_MsAutoAbilityMemLabel, -1);
     MsMemCheckRegist(btl.autoAbilityTable, btl.autoAbilityTableSize);
     GetCD()->readFile(9, btl.autoAbilityTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 #else
     loadCtbBase();
 #endif
 
-    btl.aeonMinimumTableSize = GetCD()->f14(0xE);
+    btl.aeonMinimumTableSize = GetCD()->fileSize(0xE);
     Sg_MemSetAlign(0x40);
     btl.aeonMinimumTable = user_malloc(btl.aeonMinimumTableSize, MEM_OWNER_MASA, g_MsSumAssMemLabel, -1);
     MsMemCheckRegist(btl.aeonMinimumTable, btl.aeonMinimumTableSize);
     GetCD()->readFile(0xE, btl.aeonMinimumTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
 #ifdef FFX_BTL_EARLY
     loadCtbBase();
 
-    btl.playerTableSize = GetCD()->f14(8);
+    btl.playerTableSize = GetCD()->fileSize(8);
     Sg_MemSetAlign(0x40);
     btl.playerTable = user_malloc(btl.playerTableSize, MEM_OWNER_MASA, g_MsPlyRomMemLabel, -1);
     MsMemCheckRegist(btl.playerTable, btl.playerTableSize);
     GetCD()->readFile(8, btl.playerTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
-    btl.itemTableSize = GetCD()->f14(0xD);
+    btl.itemTableSize = GetCD()->fileSize(0xD);
     Sg_MemSetAlign(0x40);
     btl.itemTable = user_malloc(btl.itemTableSize, MEM_OWNER_MASA, g_MsItemMemLabel, -1);
     MsMemCheckRegist(btl.itemTable, btl.itemTableSize);
     GetCD()->readFile(0xD, btl.itemTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 #endif
 
-    btl.effectFilesSize = GetCD()->f14(0x1C);
+    btl.effectFilesSize = GetCD()->fileSize(0x1C);
     Sg_MemSetAlign(0x40);
     btl.effectFiles = user_malloc(btl.effectFilesSize, MEM_OWNER_MASA, g_MsMagicListMemLabel, -1);
     MsMemCheckRegist(btl.effectFiles, btl.effectFilesSize);
     GetCD()->readFile(0x1C, btl.effectFiles, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
-    btl.statusTableSize = GetCD()->f14(0x1D);
+    btl.statusTableSize = GetCD()->fileSize(0x1D);
     Sg_MemSetAlign(0x40);
     btl.statusTable = user_malloc(btl.statusTableSize, MEM_OWNER_MASA, g_MsStNumberMemLabel, -1);
     MsMemCheckRegist(btl.statusTable, btl.statusTableSize);
     GetCD()->readFile(0x1D, btl.statusTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
-    btl.motionBinSize = GetCD()->f14(0x1E);
+    btl.motionBinSize = GetCD()->fileSize(0x1E);
     Sg_MemSetAlign(0x40);
     btl.motionBin = user_malloc(btl.motionBinSize, MEM_OWNER_MASA, g_MsMotBinMemLabel, -1);
     MsMemCheckRegist(btl.motionBin, btl.motionBinSize);
     GetCD()->readFile(0x1E, btl.motionBin, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
-    GetCD()->f10(0x2F);
-    btl.kaizouTableSize = GetCD()->f14(5);
+    GetCD()->selectGroup(0x2F);
+    btl.kaizouTableSize = GetCD()->fileSize(5);
     Sg_MemSetAlign(0x40);
     btl.kaizouTable = user_malloc(btl.kaizouTableSize, MEM_OWNER_MASA, g_MsKaizouMemLabel, -1);
     MsMemCheckRegist(btl.kaizouTable, btl.kaizouTableSize);
     GetCD()->readFile(5, btl.kaizouTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
-    btl.summonGrowTableSize = GetCD()->f14(6);
+    btl.summonGrowTableSize = GetCD()->fileSize(6);
     Sg_MemSetAlign(0x40);
     btl.summonGrowTable = user_malloc(btl.summonGrowTableSize, MEM_OWNER_MASA, g_MsSumGrowMemLabel, -1);
     MsMemCheckRegist(btl.summonGrowTable, btl.summonGrowTableSize);
     GetCD()->readFile(6, btl.summonGrowTable, 0, 0);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 
 #ifdef FFX_BTL_EARLY
-    GetCD()->f10(0xD);
+    GetCD()->selectGroup(0xD);
     MsMenuReadText(0);
     MsMenuReadText(1);
     MsMenuReadText(3);
@@ -374,14 +374,14 @@ void MsBattleInit(void)
     MsMenuReadText(10);
     MsMenuReadText(11);
     MsMenuReadText(12);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
     MsImportantRead();
     MsFieldItemRead();
     MsWeaponNameRead();
 #else
     while (Kernel_LoadTables(i) != 0) {
         i++;
-        GetCD()->f8(0);
+        GetCD()->sync(0);
     }
 
     MsMenuReadText(7, 0);
@@ -404,15 +404,15 @@ void MsBattleInit(void)
     i = 0;
     while (MsBattlePreloadMenuText(i) != 0) {
         i++;
-        GetCD()->f8(0);
+        GetCD()->sync(0);
     }
 
     MsImportantRead();
-    GetCD()->f8(0);
+    GetCD()->sync(0);
     MsFieldItemRead();
-    GetCD()->f8(0);
+    GetCD()->sync(0);
     MsWeaponNameRead();
-    GetCD()->f8(0);
+    GetCD()->sync(0);
 #endif
     MsSetSaveStartGame();
     btl.commandQueue.ctbInterval = 1;
@@ -424,7 +424,7 @@ void MsBattleInit(void)
         func_20512F0();
     }
     MsBattleExe(-1, 0, 0, 1);
-    GetCD()->f8(0);
+    GetCD()->sync(0);
     MsBtlReadSetScene();
 #if defined(FFX_BTL_EARLY) || defined(FFX_TARGET_OCT26)
     btl.sceneBanks[0] = btl.sceneBanks[1];
@@ -714,11 +714,11 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     MsEventEffectFree();
     btl.encountRequest = 0;
 #ifdef MS_BATTLE_DIRECT_READ
-    GetCD()->f10(0xE);
+    GetCD()->selectGroup(0xE);
 #endif
     file = MsBtlListCDpos(field, &enc, &grp);
 #ifdef MS_BATTLE_DIRECT_READ
-    sz = GetCD()->f14(file);
+    sz = GetCD()->fileSize(file);
 #else
     sz = MsBattleExeSetIndex(flag, file);
 #endif
@@ -959,8 +959,8 @@ int MsBattleExeSetIndex(int flag, int v) {
     if (flag) {
         return MsGetFileSize(0xE, 0xB, v);
     }
-    GetCD()->f10(0xE);
-    return GetCD()->f14(v);
+    GetCD()->selectGroup(0xE);
+    return GetCD()->fileSize(v);
 }
 
 s8 MsBattleGetStatus(void) {
@@ -1605,17 +1605,17 @@ int MsGetBattleScene(void) {
 int MsGetFileSize(int a, int b, int c) {
     int sz2 = 0;
     int sz1;
-    GetCD()->f10(a);
-    sz1 = GetCD()->f14(c);
+    GetCD()->selectGroup(a);
+    sz1 = GetCD()->fileSize(c);
 #ifdef FFX_BTL_US
     if (TOGetFFXLang() == 0) {
 #else
     if (MsGetCheckEnglish() != 0) {
 #endif
-        GetCD()->f10(b);
-        sz2 = GetCD()->f14(c);
+        GetCD()->selectGroup(b);
+        sz2 = GetCD()->fileSize(c);
         if (MsGetSaveConfigEnglish() == 0) {
-            GetCD()->f10(a);
+            GetCD()->selectGroup(a);
         }
     }
     return (sz1 > sz2) ? sz1 : sz2;
@@ -1626,7 +1626,7 @@ int MsBattleReadData(void) {
     int i = 0;
     while (MsBattleReadDataNB(i) != 0) {
         r = -1;
-        GetCD()->f8(0);
+        GetCD()->sync(0);
         i++;
     }
     return r;

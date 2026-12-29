@@ -712,7 +712,7 @@ void cd_read_thread_file(SysVt *cd, CdReadRequest *rec, int idx)
     }
     vcd->request_index = idx;
     vcd->reading = 1;
-    vcd->fd5C = 0;
+    vcd->hddFile = 0;
     start_tick = ((SaTaskGroup *)g_SaTaskGroupAddr)->count;
     len = vrec->stored_size;
     hdd = hdd_install_find(vrec->file_type, vrec->file_id);
@@ -798,7 +798,7 @@ done:
     }
     vcd->reading = 0;
     vcd->request_index = -1;
-    vcd->fd5C = -1;
+    vcd->hddFile = -1;
     vrec->active = 0;
     vrec->id = 0;
 }
@@ -849,7 +849,7 @@ void cd_read_thread_sector(SysVt *cd, CdReadRequest *rec, int idx)
     }
     cd->reading = 0;
     cd->request_index = -1;
-    cd->fd5C = -1;
+    cd->hddFile = -1;
     rec->active = 0;
     rec->id = 0;
 }
@@ -884,7 +884,7 @@ void cd_read_thread(void)
                             }
                             if (j == 0x40) {
                                 cd->reading = 0;
-                                cd->fd5C = -1;
+                                cd->hddFile = -1;
                                 sa_read_flag_init();
                             }
                             cd->request_index = -1;
@@ -1210,7 +1210,7 @@ void *CDfileName_CD(void) {
 void cd_read_thread_loop(void)
 {
     for (;;) {
-        g_CdSys.f68();
+        g_CdSys.runQueue();
         task_wait(1);
     }
 }
@@ -1277,13 +1277,13 @@ void CdEnvInit(int mode)
     CdSetReadFuncs(mode);
     vt = &g_CdSys;
     vt->w50 = 0;
-    vt->w34 = dvd_cd_id_sector();
+    vt->idSector = dvd_cd_id_sector();
     vt->fatSector = dvd_cd_fat_sector();
-    vt->groupSector = dvd_cd_fid_sector();
-    vt->groupBytes = dvd_cd_id_size();
+    vt->fidSector = dvd_cd_fid_sector();
+    vt->idBytes = dvd_cd_id_size();
     vt->fatBytes = dvd_cd_fat_size();
-    vt->w48 = dvd_cd_fid_size();
-    vt->w4C = dvd_cd_fat_data_size();
+    vt->fidBytes = dvd_cd_fid_size();
+    vt->fatDataSize = dvd_cd_fat_data_size();
     CdSetReadModeSpindle(0);
     Sg_MemSetAlign(0x40);
     g_CdReadBuffer = user_malloc(0x1800, MEM_OWNER_SASA, (char *)g_CdSrcFileName, 0x6C9 + CD_INIT_LINE);
@@ -1494,7 +1494,7 @@ void CdEnvInit(int mode)
     }
     CD_TRACE(g_CdInstallCheckOutMsg);
     hdd_install_init(0);
-    g_CdSys.fd5C = -1;
+    g_CdSys.hddFile = -1;
     g_CdSys.request_index = -1;
     g_CdSys.reading = 0;
     g_CdSys.resetQueue();
@@ -1608,26 +1608,26 @@ void CdSetReadFuncs(int a)
     if (a == 0) {
         PcReadFunc_set();
     } else {
-        g_CdSys.f14 = CDfileSize_CD;
+        g_CdSys.fileSize = CDfileSize_CD;
         g_CdSys.fileName.dvd = CDfileName_CD;
-        g_CdSys.f68 = cd_read_thread;
+        g_CdSys.runQueue = cd_read_thread;
         g_CdSys.loadFile.dvd = CdAssertPcLoad;
         g_CdSys.setFileTable.dvd = CdAssertPcFileTblSet;
-        g_CdSys.f04 = cd_module_file_sector_rel;
+        g_CdSys.fileSector = cd_module_file_sector_rel;
         g_CdSys.readSectors = CDfileReadSector_CD;
-        g_CdSys.f88 = cd_QueueModuleRead;
-        g_CdSys.f8C = CdQueueSector;
+        g_CdSys.seekFile = cd_QueueModuleRead;
+        g_CdSys.seekSector = CdQueueSector;
     }
-    g_CdSys.f8 = CdReadSync;
+    g_CdSys.sync = CdReadSync;
     g_CdSys.cancel = cd_read_q_clear;
     g_CdSys.readFile = Cd_QueueRead;
     g_CdSys.readRange = cd_ModuleFileRead;
     g_CdSys.resetQueue = Cd_ResetChannels;
     g_CdSys.setMode = CdSetReadFuncs;
-    g_CdSys.f10 = CdSetModule;
-    g_CdSys.f7C = CdSetReadModeSpindle;
-    g_CdSys.f84 = cd_SetBlockFlag;
-    g_CdSys.f80 = cd_channel_state;
+    g_CdSys.selectGroup = CdSetModule;
+    g_CdSys.setSpindle = CdSetReadModeSpindle;
+    g_CdSys.setStreamSpindle = cd_SetBlockFlag;
+    g_CdSys.requestState = cd_channel_state;
     g_CdSys.groupSectorOf = cd_module_file_sector;
 }
 

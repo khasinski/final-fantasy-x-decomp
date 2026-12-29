@@ -430,7 +430,7 @@ static inline void TkBtlEnd_Step(s32 *state, int step, int pad, int rep, int trg
     case BTLEND_FANFARE_CD: {
         SysVt *cd = GetCD();
 
-        if (TkSndReportStatus() == 0 && cd->f8(1) == 0) {
+        if (TkSndReportStatus() == 0 && cd->sync(1) == 0) {
             *state = BTLEND_FANFARE_READ;
         }
         break;

@@ -122,7 +122,7 @@ void Native_00d5_VoiceStandby(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_00d5_VoiceStandby_Poll(void) {
     int r = 0;
 
-    if (GetCD()->f8(1) == 0 && TkSndReportStatus() == 0) {
+    if (GetCD()->sync(1) == 0 && TkSndReportStatus() == 0) {
         if (MovieIsActive() == 0) {
             r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         }
@@ -179,13 +179,13 @@ int Native_00d6_VoiceStart_Poll(Actor *a, AtelOpState *op)
     int v = SndSqsIopSoundSystemStatus();
 
 #ifdef FFX_TARGET_JP
-    if (!(v & 0x10000) && cd->f8(1) == 0 && TkSndReportStatus() == 0 && MovieIsActive() == 0) {
+    if (!(v & 0x10000) && cd->sync(1) == 0 && TkSndReportStatus() == 0 && MovieIsActive() == 0) {
         r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     }
 #else
     switch (op->args.v1) {
     case 0:
-        if (!(v & 0x10000) && cd->f8(1) == 0 && TkSndReportStatus() == 0 && MovieIsActive() == 0) {
+        if (!(v & 0x10000) && cd->sync(1) == 0 && TkSndReportStatus() == 0 && MovieIsActive() == 0) {
             op->args.v1 = 1;
         case 1:
             if (op->args.v0 <= 0) {

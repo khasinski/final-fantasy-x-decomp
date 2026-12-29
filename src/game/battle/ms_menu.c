@@ -51,9 +51,9 @@ int MsMenuReadText(int i, int flag) {
             return -1;
         }
         arg.key = i;
-        GetCD()->f10(0x27);
+        GetCD()->selectGroup(0x27);
         r->loading = 1;
-        r->size = GetCD()->f14(i);
+        r->size = GetCD()->fileSize(i);
         {
 #else
         arg.key = i;

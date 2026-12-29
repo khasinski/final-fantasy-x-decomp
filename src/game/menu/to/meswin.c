@@ -36,7 +36,7 @@
 void TOReadMessageFileAsync(int id, void *buffer, int unused)
 {
     g_TOCdLib = GetCD();
-    g_TOCdLib->f10(0x12);
+    g_TOCdLib->selectGroup(0x12);
     g_TOCdLib->readFile(id, buffer, 0, 0);
 }
 #else
@@ -46,8 +46,8 @@ void *TODVDFileReadAuto(int group, int id)
     int size;
     void *buf;
 
-    vt->f10(group);
-    size = vt->f14(id);
+    vt->selectGroup(group);
+    size = vt->fileSize(id);
     if (size == 0) {
         return 0;
     }
@@ -62,8 +62,8 @@ void *TODVDFileReadAuto(int group, int id)
 void TODVDFileStartRead(int group, int id, void *buffer)
 {
     g_TOCdLib = GetCD();
-    g_TOCdLib->f10(group);
-    if (g_TOCdLib->f14(id) != 0) {
+    g_TOCdLib->selectGroup(group);
+    if (g_TOCdLib->fileSize(id) != 0) {
         g_TOCdLib->readFile(id, buffer, 0, 0);
     }
 }
@@ -72,7 +72,7 @@ void TODVDFileStartRead(int group, int id, void *buffer)
 
 int TODVDFileReadPoll(void)
 {
-    return g_TOCdLib->f8(1);
+    return g_TOCdLib->sync(1);
 }
 
 void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)
@@ -84,8 +84,8 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
     int dbw;
     int qwc;
 
-    vt->f10(0x12);
-    size = vt->f14(id);
+    vt->selectGroup(0x12);
+    size = vt->fileSize(id);
     pkt = (Qword *)user_malloc(size + 0x70, MEM_OWNER_TONI, g_TOMeswinSrcFileName, MESWIN_UPLOAD_LINE);
     if (pkt == 0) {
         return;
@@ -110,7 +110,7 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
     pkt[6].ul64[0] = SCE_GIF_SET_TAG(qwc, 1, 0, 0, 2, 0); /* IMAGE data */
     pkt[6].ul64[1] = GS_REG_HWREG;
     vt->readFile(id, &pkt[7], 0, 0);
-    vt->f8(0);
+    vt->sync(0);
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceDmaSend(dma, pkt);
@@ -120,8 +120,8 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
 
 int TODVDFileGetSize(int id)
 {
-    g_CdSys.f10(0x12);
-    return g_CdSys.f14(id);
+    g_CdSys.selectGroup(0x12);
+    return g_CdSys.fileSize(id);
 }
 
 void *TOMeswinGetBuildDateString(void)

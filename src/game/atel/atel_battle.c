@@ -459,8 +459,8 @@ dispatch:
     case WAIT_FOR_SEP:
         {
             SysVt *cd = GetCD();
-            if (SndIsReadStatus_thunk() != 0 || cd->f8(1) != 0) {
-                ATEL_TRACE(g_AtelTraceSepWait, SndIsReadStatus_thunk(), cd->f8(1));
+            if (SndIsReadStatus_thunk() != 0 || cd->sync(1) != 0) {
+                ATEL_TRACE(g_AtelTraceSepWait, SndIsReadStatus_thunk(), cd->sync(1));
                 break;
             }
             *st = STOP_SEP;
@@ -500,7 +500,7 @@ dispatch:
             if (SndIsReadStatus_thunk() != 0) {
                 break;
             }
-            if (cd->f8(1) != 0) {
+            if (cd->sync(1) != 0) {
                 break;
             }
             /* A loop aligns the switch and a fallthrough omits the EE redispatch. */
@@ -1316,7 +1316,7 @@ static inline int Atel_BattleEndMovieNext(s32 *state, int step, int ret)
     case 0:
         *state = 1;
     case 1:
-        if (GetCD()->f8(1) == 0 && SndIsReadStatus() == 0) {
+        if (GetCD()->sync(1) == 0 && SndIsReadStatus() == 0) {
             *state = 2;
             return Atel_BattleEndMovieNext(state, 2, ret);
         }
@@ -1611,7 +1611,7 @@ void AtelResetForSoftReset(void)
         TkSyncV(0);
         TkSndUpdate();
     }
-    if (SndIsReadStatus_thunk() != 0 || cd->f8(1) != 0) {
+    if (SndIsReadStatus_thunk() != 0 || cd->sync(1) != 0) {
         TkSyncV(0);
         TkSndUpdate();
     }

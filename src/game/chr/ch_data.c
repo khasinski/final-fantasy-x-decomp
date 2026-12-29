@@ -27,11 +27,11 @@ void Ch_RomDataReadInit(void)
     int size;
     void *buf;
 
-    g_CdSys.f10(0x14);
+    g_CdSys.selectGroup(0x14);
     i = 0;
     p = g_ChTableByKind;
     do {
-        size = g_CdSys.f14(i);
+        size = g_CdSys.fileSize(i);
         buf = user_malloc(size, MEM_OWNER_SUGI, g_ChrRomReadSrcFileName, 0x19);
         *p = buf;
         Sg_MemSetStr(buf, g_ChrRomTableMemLabel, i);
@@ -39,7 +39,7 @@ void Ch_RomDataReadInit(void)
         i++;
         p++;
     } while (i < 7);
-    g_CdSys.f8(0);
+    g_CdSys.sync(0);
 }
 
 extern int (*g_CdSetModuleFunc)(int);
@@ -112,7 +112,7 @@ s32 Ch_DataRead(s32 id)
         return 0;
     }
     idx = Ch_RomGetNum(id);
-    if (idx < 0 || (size = g_CdSys.f14(idx)) == 0) {
+    if (idx < 0 || (size = g_CdSys.fileSize(idx)) == 0) {
         return -1;
     }
     mem = user_mallocTail(((size + 0x8F) & 0xFFFFFF80) - 0x10, MEM_OWNER_SUGI, g_ChrRomReadSrcFileName, 0x60);
@@ -157,7 +157,7 @@ s32 Ch_MgrpRead(int id, int grp)
         return -1;
     }
     idx = idx + grp + 1;
-    size = g_CdSys.f14(idx);
+    size = g_CdSys.fileSize(idx);
     if (size == 0) {
         return -1;
     }
@@ -195,8 +195,8 @@ void *Ch_RomReadEventMGRP(int file, int x)
     int size;
     void *mem;
 
-    g_CdSys.f10(0xC);
-    size = g_CdSys.f14(file);
+    g_CdSys.selectGroup(0xC);
+    size = g_CdSys.fileSize(file);
     if (size == 0) {
         return 0;
     }

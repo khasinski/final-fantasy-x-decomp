@@ -608,21 +608,21 @@ typedef struct MsCameraState {
 
 
 typedef struct MsScreen {
-    float f00, f04, f08, f0C;
-    float f10, f14, f18, f1C;
-    float f20, f24, f28;
+    float minZ, maxZ, nearPlane, farPlane;
+    float scaleX, scaleY, depthScale, screenDepth;
+    float originX, originY, depthOffset;
     u8 pad2C[4];
     float shakeOffset[2];
-    float f38, f3C;
+    float width, height;
     float current[2][4];
     float offset[2][4];
     float base[2][4];
     float target[2][4];
-    u8 fC0, fC1;
-    u8 fC2[2];
+    u8 active, camera;
+    u8 moveMode[2];
     s32 wC4;
     u8 padC8[8];
-    s32 fD0, fD4, fD8;
+    s32 focusOn, focusNear, focusFar;
     R2Fade fade[2][4];
     float shakePhase[2];
     float shakeStep[2];

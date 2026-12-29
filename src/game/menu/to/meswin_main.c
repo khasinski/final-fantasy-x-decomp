@@ -1376,7 +1376,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case SWAP_WAIT_FILE:
-        if (GetCD()->f8(1) == 0) {
+        if (GetCD()->sync(1) == 0) {
             *state = SWAP_NEXT_FILE;
         }
         break;
