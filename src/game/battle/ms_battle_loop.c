@@ -16,8 +16,8 @@ void MsBattleProcess_InputCue(void);
 void MsDebugCameraSleep(int v);
 void MsBattleProcess_DebugStatus(void);
 
-int MsInsertInputCue(int id, int a, int b, int c, int d, int e);
-int MsInsertCommandCue(int id, BattleCommand *e, int n, int a, int b, int c, int d);
+int MsInsertInputCue(int id, int priority, int turnInput, int sub, int afterId, int cueState);
+int MsInsertCommandCue(int id, BattleCommand *command, int kind, int priority, int sub, int cueState, int afterId);
 int MsGetChrCursorFlag(int id);
 int MsGetChrDist(int id);
 
@@ -286,23 +286,23 @@ int MsCheckChrMotionAll(int mode) {
     return r;
 }
 
-void MsSetBtlTarget(int a, int b) {
+void MsSetBtlTarget(int id, int targets) {
     GameState *g = &btl;
-    g->requestedTargets = b;
-    if (g->facedTargets != b) {
+    g->requestedTargets = targets;
+    if (g->facedTargets != targets) {
         if (g->commandQueue.count == 0 || g->retargetDuringCommand != 0) {
-            MsSetTargetDir(a, b);
-            MsSetHeadTarget(a, b);
-            MsAtelRequestCamera(0, a, 0x19, 0xFFFF, 1, 1, 0, 0);
+            MsSetTargetDir(id, targets);
+            MsSetHeadTarget(id, targets);
+            MsAtelRequestCamera(0, id, 0x19, 0xFFFF, 1, 1, 0, 0);
             g->facedTargets = g->requestedTargets;
         }
     }
 }
 
-void MsResetBtlTarget(int a) {
+void MsResetBtlTarget(int id) {
     if (btl.commandQueue.count == 0) {
-        MsSetHeadTarget(a, 0);
-        MsAtelRequestCamera(0, a, 0x84, 0xFFFF, 0, 1, 0, 0);
+        MsSetHeadTarget(id, 0);
+        MsAtelRequestCamera(0, id, 0x84, 0xFFFF, 0, 1, 0, 0);
     }
     *(u32 *)&btl.facedTargets = 0xFFFFFFFF;
 }
@@ -312,15 +312,15 @@ void MsSetMenuCommand(BattleCommand *e) {
     btl.previewCommand = *e;
 }
 
-int MsSetBtlCommand(BattleCommand *p, int a, int b) {
+int MsSetBtlCommand(BattleCommand *command, int gil, int sub) {
     int r = -1;
     btl.ending.bytes.f2127 = 0;
-    if (p != 0) {
-        int id = p->id;
+    if (command != 0) {
+        int id = command->id;
         BtlChr *c = MsGetChr(id);
-        btl.commandGil = a;
-        if (MsBtlChrNumCheck(id) != 0 && (u32)b < 2) {
-            if (MsRegistCommandCue(id, p, 0, 0, b) != 0) {
+        btl.commandGil = gil;
+        if (MsBtlChrNumCheck(id) != 0 && (u32)sub < 2) {
+            if (MsRegistCommandCue(id, command, 0, 0, sub) != 0) {
                 return 0;
             }
             MsDeleteInputCue(id, c->inputCueIndex, 0, 0);
@@ -329,13 +329,13 @@ int MsSetBtlCommand(BattleCommand *p, int a, int b) {
     return r;
 }
 
-int MsInsertBtlCommand(BattleCommand *e, int a, int b, int c) {
-    if (e != 0) {
-        int id = e->id;
+int MsInsertBtlCommand(BattleCommand *command, int priority, int sub, int afterId) {
+    if (command != 0) {
+        int id = command->id;
         BtlChr *chr = MsGetChr(id);
-        if (MsBtlChrNumCheck(id) != 0 && (u32)b < 2) {
-            if (MsInsertInputCue(id, a, 0, b, c, 1) != 0) {
-                if (MsInsertCommandCue(id, e, 0, a, b, 0, c) != 0) {
+        if (MsBtlChrNumCheck(id) != 0 && (u32)sub < 2) {
+            if (MsInsertInputCue(id, priority, 0, sub, afterId, 1) != 0) {
+                if (MsInsertCommandCue(id, command, 0, priority, sub, 0, afterId) != 0) {
                     return 0;
                 }
                 MsDeleteInputCue(id, chr->inputCueIndex, 0, 0);
@@ -436,11 +436,11 @@ void MsBattleProcess_Status(void)
         break;
     case 2:
         if (btl.commandQueue.count == 0 && btl.numberCount == 0) {
-            int f2118;
+            int summoner;
             result = MsGetEndBattleStatus(0);
-            f2118 = btl.summoner;
-            if (f2118 != 0 && btl.noSummonReturn == 0 && (result == 1 || result == 3)) {
-                int actor = MsCheckMegas(f2118);
+            summoner = btl.summoner;
+            if (summoner != 0 && btl.noSummonReturn == 0 && (result == 1 || result == 3)) {
+                int actor = MsCheckMegas(summoner);
                 c = MsGetChr(actor);
                 MsSetPartyRelifeTime();
                 MsDeathYoujinbou(actor);
@@ -575,22 +575,22 @@ void MsBattleProcess_Status(void)
     case 0x1D: {
         int sys = -1;
         int cam = -1;
-        int wait1 = 0;
-        int wait2 = 0xA;
+        int endDelay = 0;
+        int fadeFrames = 0xA;
         btl.battlePhase = 0x1E;
         btl.battleResult = btl.ending.bytes.result;
         MsSetEndDirAll();
         MsEffectSepClearAll();
         switch ((s8)(btl.battleResult - 1)) {
         case 0:
-            wait2 = 0x2D;
-            wait1 = 0x3C;
+            fadeFrames = 0x2D;
+            endDelay = 0x3C;
             sys = 1;
             cam = 0x43;
             break;
         case 1:
             sys = 0;
-            wait1 = 0x58;
+            endDelay = 0x58;
             cam = 0x42;
             break;
         case 2:
@@ -609,20 +609,20 @@ void MsBattleProcess_Status(void)
         if (AtelGetStatusWinFadeOut() == 0 && btl.ending.bytes.gameOver == 0) {
             btl.ending.bytes.waitForEffects = 1;
             if (btl.battleResult != 2 || btl.ending.bytes.fanfare == 0) {
-                wait1 = 0;
+                endDelay = 0;
             }
         } else {
             if (cam >= 0) {
                 MsAtelRequestCamera(0, 0xFF, cam, 0xFFFF, 1, 1, 0, 0);
             }
         }
-        btl.endDelay = wait1;
-        btl.ending.bytes.fadeFrames = wait2;
+        btl.endDelay = endDelay;
+        btl.ending.bytes.fadeFrames = fadeFrames;
         btl.phaseDelay = 0;
         MsLimitTypeWinCheck();
         {
-            int f24 = btl.ending.bytes.gameOver;
-            if (f24 != 0 && btl.noEffectLoad == 0) {
+            int gameOver = btl.ending.bytes.gameOver;
+            if (gameOver != 0 && btl.noEffectLoad == 0) {
                 btl.gameOverPhase = 1;
                 *(s32 *)&btl.previousPadButtons = -1;
             }
@@ -725,7 +725,7 @@ void MsBattleProcess_Status(void)
 }
 
 u8 *MsOrderCalc(int *n);
-int MsRegistInputCue(int id, int a, int b, int c);
+int MsRegistInputCue(int id, int priority, int turnInput, int sub);
 int MsLimitTypeTurnCheck(int id, BtlChr *c);
 
 int MsBattleProcess_Order(void) {
@@ -810,7 +810,7 @@ void MsBattleProcess_ChrDamage(void)
     for (i = 0; i < 31; i++) {
         BtlChr *c = MsGetChr(i);
         int done;
-        int ret_sum;
+        int aeonReturned;
         BattleCommand *cmd;
 
         if (c->actionState == 0 || c->actionState == 4) {
@@ -848,7 +848,7 @@ void MsBattleProcess_ChrDamage(void)
             continue;
         }
         done = 1;
-        ret_sum = 0;
+        aeonReturned = 0;
         MsEffectFree(i);
         MsMenuCloseTitleWindow(0);
         MsStructClear(&c->command, sizeof(c->command));
@@ -873,7 +873,7 @@ void MsBattleProcess_ChrDamage(void)
             MsSetVoiceCheck(btl.summoner, 0xC, 1, 0, 0);
             break;
         case 1:
-            ret_sum = 1;
+            aeonReturned = 1;
             MsReturnSummon(0);
             break;
         case 2:
@@ -938,8 +938,8 @@ void MsBattleProcess_ChrDamage(void)
         }
         EE_PROTO(int (*)(int), Sg_Blur)(0); /* an int result is reserved here; overlays declare it void */
         {
-            int f1753 = btl.commandEndPending;
-            if (f1753 != 0 && (MsGetEndBattleStatus(0) == 0 || btl.commandQueue.inputCount != 0 || ret_sum != 0 || btl.forceActionEndCamera != 0)) {
+            int endPending = btl.commandEndPending;
+            if (endPending != 0 && (MsGetEndBattleStatus(0) == 0 || btl.commandQueue.inputCount != 0 || aeonReturned != 0 || btl.forceActionEndCamera != 0)) {
                 btl.framesSinceAction = 0;
                 btl.commandEndPending = 0;
 #ifdef FFX_TARGET_JP
@@ -992,7 +992,7 @@ void MsBattleProcess_InputCue(void)
         GsEnt8 *cue = MsGetInputCue();
         int id;
         BtlChr *c;
-        int st;
+        int regen;
         int need_menu;
 
         if (cue == 0 || cue->cueState != 0) {
@@ -1001,12 +1001,12 @@ void MsBattleProcess_InputCue(void)
         id = cue->id;
         if (MsBtlChrNumCheck(id) != 0) {
             c = MsGetChr(id);
-            st = MsCheckRegenBeforeAction(c);
-            if (st == 2) {
+            regen = MsCheckRegenBeforeAction(c);
+            if (regen == 2) {
                 if (btl.commandQueue.count != 0) {
                     break;
                 }
-            } else if (st == 1) {
+            } else if (regen == 1) {
                 if (btl.f2103 != 0) {
                     break;
                 }
@@ -1077,10 +1077,10 @@ void MsBattleProcess_InputCue(void)
     }
 }
 
-int MsCheckAutoInput(int kind, BtlChr *c) {
+int MsCheckAutoInput(int id, BtlChr *c) {
     s8 r = c->autoInput;
     int v;
-    if (kind == 0xE) {
+    if (id == 0xE) {
         v = MsGetYoujinbouCom() / 4;
         if ((u8)brnd(0x11) < v) {
             r = 1;
@@ -1095,7 +1095,7 @@ extern int MsSetRikkuLimit(int, BtlChr *, BattleCommand *);
 extern int MsCheckRikkuLimit(int, BtlChr *, BattleCommand *);
 extern void MsCheckInputCuePos(int);
 extern int MsCalcMagic(BattleCommand *, int);
-extern int MsActionTarget(int mask, int v, BattleCommand *command, int unused3, int w, int mode);
+extern int MsActionTarget(int mask, int sourceId, BattleCommand *command, int sub, int event, int mode);
 extern void MsDefenseStartProcess(void);
 extern int MsCheckTurnInputCue(int);
 extern int MsExeInputCue(int, int);
@@ -1336,7 +1336,7 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
     int targets;
     int far;
     int allow_dead = 0;
-    int bit27;
+    int resetHeadTarget;
     BattleActionData *cmd;
 
     targets = e->actions[idx].targets;
@@ -1345,7 +1345,7 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
     if (cmd != 0) {
         int i;
 
-        bit27 = (cmd->flags >> 27) & 1;
+        resetHeadTarget = (cmd->flags >> 27) & 1;
         allow_dead = (cmd->targeting >> 6) & 1;
         far = MsGetCommandFar(id, cmd);
 
@@ -1366,7 +1366,7 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
                     mask |= 1 << i;
                     MsSetMotion(c->damageChr, 0x1C, 0, 0, 1, 0, 0);
                     if (id != i && c->condition.bytes.death == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
-                        if (bit27 != 0) {
+                        if (resetHeadTarget != 0) {
                             msResetHeadTarget(c);
                         } else {
                             MsSetHeadTarget(i, 1 << id);
@@ -1517,38 +1517,38 @@ void MsBattleProcess_DebugStatus(void)
 }
 #endif
 
-int MsSetBerserkCommand(int id, BtlChr *c, BattleCommand *e, int arg, int mode) {
+int MsSetBerserkCommand(int id, BtlChr *c, BattleCommand *e, int sub, int sameSide) {
     int r = 0;
-    int k;
+    int forced;
     int cmd;
-    int t;
+    int targets;
     if (e != 0) {
-        k = c->params.forcedCommand;
-        t = MsGetCommandTarget(id, k, mode, 1);
-        if (k != 0 && t > 0) {
-            cmd = k;
+        forced = c->params.forcedCommand;
+        targets = MsGetCommandTarget(id, forced, sameSide, 1);
+        if (forced != 0 && targets > 0) {
+            cmd = forced;
             r = -1;
         } else {
             r = -2;
             cmd = 0xFF;
-            t = 0;
+            targets = 0;
         }
         e->id = id;
         e->actionCount = 1;
         e->actions[0].commandIds[0] = cmd;
         e->actions[0].commandIds[1] = 0xFF;
-        e->actions[0].targets = t;
-        MsSetBtlCommand(e, 0, arg);
+        e->actions[0].targets = targets;
+        MsSetBtlCommand(e, 0, sub);
     }
     return r;
 }
 
-int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int arg) {
+int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int sub) {
     int r = 0;
 
     if (e != 0) {
         int prov_id = c->params.provokerId;
-        int k = c->params.forcedCommand;
+        int forced = c->params.forcedCommand;
         int cmd;
         BtlChr *prov = MsGetChr(prov_id);
         if (prov->participation.bytes.active == 0 || (prov->condition.packed & BATTLE_DEATH_OR_STONE_MASK) != 0) {
@@ -1564,11 +1564,11 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int arg) {
             if (MsGetRamChrMonster(prov_id) == 0) {
                 mask = -14;
             }
-            t = MsGetComData(k, 0);
+            t = MsGetComData(forced, 0);
 #ifdef FFX_BTL_LEGACY
             mask = MsGetCursorTarget(id, mask, t, 1);
 #else
-            mask = MsGetCursorTarget(id, mask, t, k, 1);
+            mask = MsGetCursorTarget(id, mask, t, forced, 1);
 #endif
             if ((mask >> prov_id) & 1) {
                 switch ((t->targeting >> 2) & 3) {
@@ -1598,8 +1598,8 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int arg) {
             } else {
                 mask = 0;
             }
-            if (k != 0 && mask > 0) {
-                cmd = k;
+            if (forced != 0 && mask > 0) {
+                cmd = forced;
                 r = -1;
             } else {
                 r = -2;
@@ -1611,14 +1611,14 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int arg) {
             e->actionCount = 1;
             e->actions[0].commandIds[0] = cmd;
             e->actions[0].commandIds[1] = 0xFF;
-            MsSetBtlCommand(e, 0, arg);
+            MsSetBtlCommand(e, 0, sub);
         }
     }
     return r;
 }
 
-int MsGetCommandTarget(int id, int k, int mode, int arg) {
-    BattleActionData *t = MsGetComData(k, 0);
+int MsGetCommandTarget(int id, int commandId, int mode, int cursorArg) {
+    BattleActionData *t = MsGetComData(commandId, 0);
     int r;
     int out;
 
@@ -1631,9 +1631,9 @@ int MsGetCommandTarget(int id, int k, int mode, int arg) {
         r = (u8)mode ? -15 : -14;
     }
 #ifdef FFX_BTL_LEGACY
-    r = MsGetCursorTarget(id, r, t, arg);
+    r = MsGetCursorTarget(id, r, t, cursorArg);
 #else
-    r = MsGetCursorTarget(id, r, t, k, arg);
+    r = MsGetCursorTarget(id, r, t, commandId, cursorArg);
 #endif
     switch ((t->targeting >> 2) & 3) {
     case 0:
@@ -1655,9 +1655,9 @@ int MsGetCommandTarget(int id, int k, int mode, int arg) {
 }
 
 #ifdef FFX_BTL_LEGACY
-int MsGetCursorTarget(int id, int kind, BattleActionData *t, int arg) {
+int MsGetCursorTarget(int id, int kind, BattleActionData *t, int unused) {
 #else
-int MsGetCursorTarget(int id, int kind, BattleActionData *t, int k, int arg) {
+int MsGetCursorTarget(int id, int kind, BattleActionData *t, int commandId, int unused) {
 #endif
     int mask;
     int i;
@@ -1680,7 +1680,7 @@ int MsGetCursorTarget(int id, int kind, BattleActionData *t, int k, int arg) {
                 fail = 1;
             }
 #else
-            switch (MsGetChrEventFlag(i, k)) {
+            switch (MsGetChrEventFlag(i, commandId)) {
             case 1:
                 if (!((t->targeting >> 11) & 1)) {
                     fail = 1;
@@ -1715,7 +1715,7 @@ int MsGetCursorTarget(int id, int kind, BattleActionData *t, int k, int arg) {
     return mask;
 }
 
-int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int arg) {
+int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int sub) {
     int r = 0;
     if ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1) {
         if (c->params.commandInputActive == 0 && e != 0) {
@@ -1726,7 +1726,7 @@ int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int arg) {
                 e->actions[0].targets = 1 << id;
                 e->id = id;
                 e->actionCount = 1;
-                MsSetBtlCommand(e, 0, arg);
+                MsSetBtlCommand(e, 0, sub);
             }
         }
     }
@@ -1792,12 +1792,12 @@ int MsSetChrMimic(int id, BtlChr *c, BattleCommand *ent) {
             }
             c->params.mimicPending = 1;
             {
-                int w = btl.mimicGil;
-                int g = MsGetGIL();
-                if (g < w) {
-                    w = g;
+                int cost = btl.mimicGil;
+                int available = MsGetGIL();
+                if (available < cost) {
+                    cost = available;
                 }
-                btl.commandGil = w;
+                btl.commandGil = cost;
             }
         }
     }
@@ -1854,14 +1854,14 @@ void MsInitMimic(void) {
     MsStructClear(&g_BtlMimic, sizeof(g_BtlMimic));
 }
 
-int MsGetCommandFar(int a, BattleActionData *p) {
-    int m = (p->targeting >> 7) & 3;
-    if ((p->targeting >> 9) & 1) {
-        if (a == 4 || a == 8 || a == 13) {
-            m = 3;
+int MsGetCommandFar(int id, BattleActionData *command) {
+    int range = (command->targeting >> 7) & 3;
+    if ((command->targeting >> 9) & 1) {
+        if (id == 4 || id == 8 || id == 13) {
+            range = 3;
         }
     }
-    return m;
+    return range;
 }
 
 s32 MsGetRandomGroupTarget(s32 r) {
@@ -1912,8 +1912,8 @@ s32 MsGetRandomGroupTarget(s32 r) {
     return ret;
 }
 
-s32 MsGetCommandTarget2(s32 id, s32 k, s32 mode, s32 arg) {
-    BattleActionData *t = MsGetComData(k, 0);
+s32 MsGetCommandTarget2(s32 id, s32 commandId, s32 mode, s32 cursorArg) {
+    BattleActionData *t = MsGetComData(commandId, 0);
     s32 r;
 
     if (mode >= 0 && (mode & 0x200)) {
@@ -1929,9 +1929,9 @@ s32 MsGetCommandTarget2(s32 id, s32 k, s32 mode, s32 arg) {
         }
     }
 #ifdef FFX_BTL_LEGACY
-    r = MsGetCursorTarget(id, r, t, arg);
+    r = MsGetCursorTarget(id, r, t, cursorArg);
 #else
-    r = MsGetCursorTarget(id, r, t, k, arg);
+    r = MsGetCursorTarget(id, r, t, commandId, cursorArg);
 #endif
     if (mode >= 0 && (mode & 0x100)) {
         r &= ~(1 << id);
@@ -1939,8 +1939,8 @@ s32 MsGetCommandTarget2(s32 id, s32 k, s32 mode, s32 arg) {
     return r;
 }
 
-int MsGetSameTarget(int a, int b, int mask, int k) {
-    BattleActionData *t = MsGetComData(k, 0);
+int MsGetSameTarget(int id, int candidates, int mask, int commandId) {
+    BattleActionData *t = MsGetComData(commandId, 0);
     int r;
     int v;
     int i;
@@ -1949,7 +1949,7 @@ int MsGetSameTarget(int a, int b, int mask, int k) {
     case 0:
         break;
     case 2:
-        mask = b;
+        mask = candidates;
         break;
     case 1:
         r = mask;
@@ -1961,7 +1961,7 @@ int MsGetSameTarget(int a, int b, int mask, int k) {
             }
         }
         for (i = 0; i < 31; i++) {
-            if ((b >> i) & 1) {
+            if ((candidates >> i) & 1) {
                 if (v == MsGetChrGroup(i)) {
                     r |= 1 << i;
                 }
@@ -1970,7 +1970,7 @@ int MsGetSameTarget(int a, int b, int mask, int k) {
         mask = r;
         break;
     case 3:
-        mask = 1 << a;
+        mask = 1 << id;
         break;
     }
     return mask;
