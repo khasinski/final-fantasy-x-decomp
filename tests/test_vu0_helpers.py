@@ -60,7 +60,7 @@ CASES.update({
              "VU0_TAIL_SEG_LENGTH(a1); VU0_TAIL_LERP(a2); VU0_SQC2(29, 0, a3); VU0_TAIL_NEXT(a5); VU0_TAIL_STORE(a6);"),
     "gradient": ("Im", "pppBuildTextureGradient(a1); VU0_GET_MAC_FLAGS(a0); a0 &= 0x40; pppStoreTextureNormal(a1);"),
     "gradient reversed": ("m", "pppBuildTextureGradient(a0); pppReverseTextureGradient(); pppStoreTextureNormal(a0);"),
-    "bump": ("Immpppp", "KeBmpReq r; r.mtx = a3; r.proj = a4; r.col = a5; r.v1C = a5; r.light = a6; keBmpSetup(a2, &r); "
+    "bump": ("Immpppp", "KeBmpReq r; r.mtx = a3; r.proj = a4; r.col = a5; r.color2 = a5; r.light = a6; keBmpSetup(a2, &r); "
              "keBmpLoadTextureTags(a2); KE_BMP_TRI_BEGIN(a0, a1, a2, a3); a0 &= 0xC0; STOP_IF(a0); "
              "KE_BMP_TRI_NEXT(a0, a1, a2, KE_BMP_EMIT0, KE_BMP_LIGHT1, 1); a0 &= 0xC0; STOP_IF(a0); "
              "KE_BMP_TRI_NEXT(a0, a1, a2, KE_BMP_EMIT1, KE_BMP_LIGHT2, 2); a0 &= 0xC0; STOP_IF(a0); "
@@ -519,8 +519,8 @@ CASES.update({
 # The C stages of the ribbon on the EE data of the asm: vertices and strip state hold pointers, so their layout differs
 KE_RIBBON = """static void t_ke_ribbon(u8 *state, u8 *end, KeQw *tags, u8 *points, u8 *packet, u8 *end_packet, float age) {
     KeThBP bp; KeStrip s; KeThVtx v[8]; int i, first = ((T_U(state, 4) & 0xFFFF) - 0x60) / 0x30 + 2;
-    for (i = 0; i < 8; i++) { __builtin_memcpy(v[i].pos, points + i * 0x30, 16); v[i].f1c = T_F(points, i * 0x30 + 0x1C); }
-    bp.f30 = age; KE_STRIP_AGE_COLORS(&bp); KE_STRIP_LOAD_FIRST(&v[0]); KE_STRIP_LOAD_SECOND(&v[1]);
+    for (i = 0; i < 8; i++) { __builtin_memcpy(v[i].pos, points + i * 0x30, 16); v[i].thinning = T_F(points, i * 0x30 + 0x1C); }
+    bp.age = age; KE_STRIP_AGE_COLORS(&bp); KE_STRIP_LOAD_FIRST(&v[0]); KE_STRIP_LOAD_SECOND(&v[1]);
     s.pkt = (KeQw *)packet; s.cur = (u8 *)&v[first]; s.left = T_U(state, 0x1C);
     s.stride = (s32)T_U(state, 0x14) < 0 ? -(int)sizeof(KeThVtx) : sizeof(KeThVtx);
     KE_STRIP_START(&s, tags); KE_STRIP_BODY(&s, tags);
