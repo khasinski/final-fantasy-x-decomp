@@ -362,15 +362,15 @@ void Yn_MapPartAnimeSetMode(int idx, u32 v)
     }
 }
 
-void Yn_PreBgSetScrOffset(float a, float b) {
-    RcbgScene *var_2;
+void Yn_PreBgSetScrOffset(float x, float y) {
+    RcbgScene *scene;
 
     if (g_pMainWork != 0) {
-        var_2 = RCBG_SCENE();
-        if (var_2 != 0) {
-            var_2->fC0 = a;
-            var_2->fC4 = b;
-            rcbgSceneSetMatrix(var_2);
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            scene->fC0 = x;
+            scene->fC4 = y;
+            rcbgSceneSetMatrix(scene);
         }
     }
 }
@@ -751,14 +751,14 @@ float Yn_GuideMapGetLimit(void)
     return ret;
 }
 
-void Yn_GuideMapSetMapNo(s32 v) {
-    RcbgScene *var_5;
+void Yn_GuideMapSetMapNo(s32 mapNo) {
+    RcbgScene *scene;
 
     if ((g_pMainWork != 0) && (g_pMainWork->guide != 0)) {
-        var_5 = RCBG_SCENE();
-        if ((var_5 != 0) && (v >= 0) && (v < var_5->numItems)) {
-            var_5->curItem = (s16) v;
-            rcbgGuideSetModelFromIdMap(g_pMainWork->guide, var_5->items[v]);
+        scene = RCBG_SCENE();
+        if ((scene != 0) && (mapNo >= 0) && (mapNo < scene->numItems)) {
+            scene->curItem = (s16) mapNo;
+            rcbgGuideSetModelFromIdMap(g_pMainWork->guide, scene->items[mapNo]);
         }
     }
 }

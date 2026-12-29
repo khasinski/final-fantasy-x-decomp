@@ -59,7 +59,7 @@ float Math_AngleFrom15Bits(int a);
 float Math_AngleFrom12Bits(int a);
 Pair32 *AtelSetVarSlotFromStack(Actor *a, void *op, ScriptCtx *ctx); /* v0: was (void) */
 void Ch_ClothReset2(void *a);
-void Sg_FilterAdd(int a, int b, int c, int d);
+void Sg_FilterAdd(int red, int green, int blue, int alpha);
 char *Sg_MemGetStr(void *p);
 void *Sg_MemRealloc(s32 a, s32 b, void *c, s32 d);
 void *user_mallocD(s32 a, s32 b, u8 *c, s32 d);

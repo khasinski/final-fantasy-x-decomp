@@ -55,29 +55,29 @@ extern s8 g_SgAccClearR;
 extern s8 g_SgAccClearG;
 extern s8 g_SgAccClearB;
 
-void Sg_Flash(int a, int b, int c, int d)
+void Sg_Flash(int frames, int red, int green, int blue)
 {
     g_SgFlashCmd.kind = 6;
     g_SgFilterActiveMask |= 4;
-    g_SgFlashCmd.counter = a;
-    g_SgFlashCmd.value.duration = a;
-    g_SgFlashCmd.r = b;
-    g_SgFlashCmd.g = c;
-    g_SgFlashCmd.b = d;
+    g_SgFlashCmd.counter = frames;
+    g_SgFlashCmd.value.duration = frames;
+    g_SgFlashCmd.r = red;
+    g_SgFlashCmd.g = green;
+    g_SgFlashCmd.b = blue;
 }
 
-void Sg_Fade_Common(int a, int b, int c)
+void Sg_Fade_Common(int frames, int fadeIn, int white)
 {
     FxSlot *s = &g_SgFxSlots[4];
 
     g_SgFilterActiveMask |= 0x10;
-    if (b) {
-        s->kind = c ? 4 : 2;
+    if (fadeIn) {
+        s->kind = white ? 4 : 2;
     } else {
-        s->kind = c ? 5 : 3;
+        s->kind = white ? 5 : 3;
     }
-    s->counter = a;
-    s->value.duration = a;
+    s->counter = frames;
+    s->value.duration = frames;
     s->b = 0xFF;
     s->g = 0xFF;
     s->r = 0xFF;
@@ -108,12 +108,12 @@ s16 Sg_GetBlur(void)
     return g_SgBlurAmount;
 }
 
-void Sg_Blur(int a)
+void Sg_Blur(int alpha)
 {
     g_SgBlurCmd.kind = 1;
     g_SgFilterActiveMask |= 2;
-    if (a) {
-        g_SgBlurCmd.value.alpha = a;
+    if (alpha) {
+        g_SgBlurCmd.value.alpha = alpha;
         g_SgBlurCmd.counter = 1;
     } else {
         g_SgBlurCmd.counter = 0;
@@ -126,21 +126,21 @@ s16 Sg_AccGetAlpha(void)
     return g_SgAccAlpha;
 }
 
-void Sg_AccSetAlpha(int a, int b)
+void Sg_AccSetAlpha(int alpha, int frames)
 {
     FxSlot *s = g_SgFxSlots;
 
     s->kind = 0;
     g_SgFilterActiveMask |= 1;
-    s->counter = b;
-    if (b != 0) {
-        s->target = a;
-        s->step = (s->value.alpha - s->target >= 0 ? s->value.alpha - s->target : s->target - s->value.alpha) / b;
+    s->counter = frames;
+    if (frames != 0) {
+        s->target = alpha;
+        s->step = (s->value.alpha - s->target >= 0 ? s->value.alpha - s->target : s->target - s->value.alpha) / frames;
         if (s->step == 0) {
             s->step = 1;
         }
     } else {
-        s->value.alpha = a;
+        s->value.alpha = alpha;
     }
     if (s->value.alpha != 0) {
         if (s->counter == 0) {
@@ -149,26 +149,26 @@ void Sg_AccSetAlpha(int a, int b)
     }
 }
 
-void Sg_FilterAdd(int a, int b, int c, int d)
+void Sg_FilterAdd(int red, int green, int blue, int alpha)
 {
     FxSlot *s = (FxSlot *)&g_SgFilterCmd;
 
     s->kind = 7;
     g_SgFilterActiveMask |= 8;
-    if (d != 0) {
+    if (alpha != 0) {
         s->counter = 1;
-        s->g = b;
-        s->b = c;
-        s->value.alpha = d;
-        s->r = a;
+        s->g = green;
+        s->b = blue;
+        s->value.alpha = alpha;
+        s->r = red;
     } else {
         s->counter = 0;
     }
 }
 
-void Sg_FilterSub(int a, int b, int c, int d)
+void Sg_FilterSub(int red, int green, int blue, int alpha)
 {
-    Sg_FilterAdd(a, b, c, d);
+    Sg_FilterAdd(red, green, blue, alpha);
     g_SgFilterCmd = 8;
 }
 
@@ -255,7 +255,7 @@ void Sg_InitFilter(void)
     Sg_FocusReset();
 }
 
-void Sg_DrawFilterDispQuad(int a)
+void Sg_DrawFilterDispQuad(int alpha)
 {
     GsTex0Pkt *p = (GsTex0Pkt *)Sg_GsGet();
 
@@ -270,7 +270,7 @@ void Sg_DrawFilterDispQuad(int a)
     p->s.addr = 6;
     Sg_GsInc();
     Sg_GsTexHokan(0);
-    Sg_GsALPHA(0, 1, 2, 1, a);
+    Sg_GsALPHA(0, 1, 2, 1, alpha);
     Sg_GsPRIM(0x156);
     Sg_GsUV(0, 0);
     Sg_GsXYZF2(0, 0);
@@ -278,7 +278,7 @@ void Sg_DrawFilterDispQuad(int a)
     Sg_GsXYZF2(0x200, 0x1A0);
 }
 
-void Sg_DrawFilterQuad(int a)
+void Sg_DrawFilterQuad(int z)
 {
     GsTex0Pkt *p;
 
@@ -298,9 +298,9 @@ void Sg_DrawFilterQuad(int a)
     Sg_GsRGBAQ(0xFF, 0, 0, 0);
     Sg_GsPRIM(0x156);
     Sg_GsUV(2, 2);
-    Sg_GsXYZF2V(0, 0, a);
+    Sg_GsXYZF2V(0, 0, z);
     Sg_GsUV2(0x200, 0x1A0);
-    Sg_GsXYZF2V(0x1FE, 0x19E, a);
+    Sg_GsXYZF2V(0x1FE, 0x19E, z);
 }
 
 void Sg_DrawFilter(void)

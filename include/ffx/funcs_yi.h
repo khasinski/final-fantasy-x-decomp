@@ -559,7 +559,7 @@ int AtelGetScenarioFlag(void);
 u16 AtelGetSphereMonitor(void);
 void MsBattleCameraFree(void);
 int hdd_rmode_get(int i);
-s64 hdd_head_sectors(s32 arg0);
+s64 hdd_head_sectors(s32 module);
 int get_hdd_inst_info(void);
 void *Kernel_GetItemName(int item);
 char *Kernel_GetAbilityName(int id); /* TkMn2GetAbilityMes, but id 0 gives the empty text */

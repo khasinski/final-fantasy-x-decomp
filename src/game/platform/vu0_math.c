@@ -196,19 +196,19 @@ void sceVu0ClampVector(void *dst, const void *src, float lower, float upper)
     libvu0_clamp(dst, src, lower, upper);
 }
 
-void sceVu0CameraMatrix(void *arg0, float *arg1, void *arg2, s32 *arg3) {
+void sceVu0CameraMatrix(void *dst, float *position, void *direction, s32 *up) {
     u8 sp[0x10];
     u8 sp10[0x10];
     u8 sp20[0x20];
     u8 sp40[0x10];
 
     sceVu0UnitMatrix(sp);
-    sceVu0OuterProduct(sp40, arg3, arg2);
+    sceVu0OuterProduct(sp40, up, direction);
     sceVu0Normalize(sp, sp40);
-    sceVu0Normalize(sp20, arg2);
+    sceVu0Normalize(sp20, direction);
     sceVu0OuterProduct(sp10, sp20, sp);
-    sceVu0TransMatrix((Blk64 *) sp, (Blk64 *) sp, arg1);
-    sceVu0InversMatrix(arg0, (const u_long128 *)sp);
+    sceVu0TransMatrix((Blk64 *) sp, (Blk64 *) sp, position);
+    sceVu0InversMatrix(dst, (const u_long128 *)sp);
 }
 
 void sceVu0NormalLightMatrix(float *m, void *r0, void *r1, void *r2)

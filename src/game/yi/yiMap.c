@@ -114,13 +114,13 @@ void *yiReadFileToWorkBuf(char *path) {
         return 0;
     }
     size = sceLseek(fd, 0, 2);
-    if (g_YiRenderWork.wBCB1C < size >> 4) {
+    if (g_YiRenderWork.readBufferQwc < size >> 4) {
         YI_BREAK();
     }
     sceLseek(fd, 0, 0);
-    sceRead(fd, g_YiRenderWork.wBCB10, size);
+    sceRead(fd, g_YiRenderWork.readBuffer, size);
     sceClose(fd);
-    return g_YiRenderWork.wBCB10;
+    return g_YiRenderWork.readBuffer;
 }
 
 extern char g_YiMapTxaPathFmt[];
@@ -210,11 +210,11 @@ void *yiReadPackedFileToWorkBuf(u32 group, int idx) {
     if ((int)size < 0) {
         return 0;
     }
-    if (g_YiRenderWork.wBCB1C < size >> 4) {
+    if (g_YiRenderWork.readBufferQwc < size >> 4) {
         YI_BREAK();
     }
-    TkReadMapFile(group, idx, g_YiRenderWork.wBCB10);
-    return g_YiRenderWork.wBCB10;
+    TkReadMapFile(group, idx, g_YiRenderWork.readBuffer);
+    return g_YiRenderWork.readBuffer;
 }
 
 void yiCdQueryFileSize(int a, int b)
@@ -557,7 +557,7 @@ int yiScreff_enable(void)
 {
     yiRenderEnable(YI_RENDER_SCREEN_EFFECT);
     g_YiRenderWork.w67F40 = 0;
-    g_YiRenderWork.wC0E10 = 0;
+    g_YiRenderWork.rippleFrame = 0;
     NO_RESULT;
 }
 
@@ -568,28 +568,28 @@ int yiScreff_disable(void) {
 }
 
 int yiScreff_setWave(float phaseSpeed, float frequency, float amplitude, int alpha) {
-    g_YiRenderWork.fC0DF8 = phaseSpeed;
-    g_YiRenderWork.fC0DFC = frequency;
-    g_YiRenderWork.fC0E00 = amplitude;
-    g_YiRenderWork.wC0E08 = alpha;
+    g_YiRenderWork.ripplePhaseSpeed = phaseSpeed;
+    g_YiRenderWork.rippleFrequency = frequency;
+    g_YiRenderWork.rippleAmplitude = amplitude;
+    g_YiRenderWork.rippleAlpha = alpha;
     NO_RESULT;
 }
 
 int yiScreff_setColor(int r, int g, int b) {
-    g_YiRenderWork.bC0E0C = r;
-    g_YiRenderWork.bC0E0D = g;
-    g_YiRenderWork.bC0E0E = b;
+    g_YiRenderWork.rippleR = r;
+    g_YiRenderWork.rippleG = g;
+    g_YiRenderWork.rippleB = b;
     NO_RESULT;
 }
 
 void yiScreff_setFadeLine(int a, float x, float y) {
-    u32 fl = g_YiRenderWork.wC0DE0;
+    u32 fl = g_YiRenderWork.rippleFlags;
 
-    g_YiRenderWork.fC0DE4 = x;
+    g_YiRenderWork.rippleFadeHeight = x;
     g_YiRenderWork.fC0E04 = y;
-    g_YiRenderWork.wC0DE0 = fl | 1;
+    g_YiRenderWork.rippleFlags = fl | 1;
     if (a != 0) {
-        g_YiRenderWork.wC0DE0 = fl | 3;
+        g_YiRenderWork.rippleFlags = fl | 3;
     }
 }
 
@@ -637,7 +637,7 @@ void yiSetCameraMatrix(float *m)
         sceVu0CopyMatrix(&g_YiRenderWork.cameraMatrixAlt, t);
         g_YiRenderWork.cameraRotMatrix.m[3][0] = g_YiRenderWork.cameraRotMatrix.m[3][2] =
             g_YiRenderWork.cameraRotMatrix.m[3][1] = 0.0f;
-        g_YiRenderWork.f68390 = MsCameraGetScrDpt();
+        g_YiRenderWork.screenDepth = MsCameraGetScrDpt();
     }
 }
 
@@ -663,7 +663,7 @@ void yiSetOverrideMatrix(float *m, float *n)
         sceVu0CopyMatrix(&g_YiRenderWork.cameraMatrixAlt, t);
         g_YiRenderWork.cameraRotMatrix.m[3][0] = g_YiRenderWork.cameraRotMatrix.m[3][2] =
             g_YiRenderWork.cameraRotMatrix.m[3][1] = 0.0f;
-        g_YiRenderWork.f68390 = MsCameraGetScrDpt();
+        g_YiRenderWork.screenDepth = MsCameraGetScrDpt();
     }
 }
 

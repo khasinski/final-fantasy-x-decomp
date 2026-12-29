@@ -60,15 +60,15 @@ extern char g_ChSoundSwimFmt[], g_ChSoundEventFmt[];
 void DebugPrintf(char *fmt, ...);
 #endif
 
-void Ch_Sound(Chr *chr, s32 arg1)
+void Ch_Sound(Chr *chr, s32 event)
 {
     ChrSeView *v = (ChrSeView *)chr;
-    s32 lo = arg1 & 0xFF;
-    s32 hi = (arg1 >> 8) & 0xFF;
+    s32 kind = event & 0xFF;
+    s32 group = (event >> 8) & 0xFF;
     s32 cnt = 0;
 
-    if (hi == 0) {
-        switch (lo) {
+    if (group == 0) {
+        switch (kind) {
         case 1:
             SndKickFoot(1, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
             Ch_SoundFootEffect(chr);
@@ -124,9 +124,9 @@ void Ch_Sound(Chr *chr, s32 arg1)
             SndKickFoot(0xFF, v->b190, 0, cnt);
             break;
         }
-    } else if (hi == 1) {
-        MsChrSEplayMotion(v->w198, lo);
-        if (lo == 6) {
+    } else if (group == 1) {
+        MsChrSEplayMotion(v->w198, kind);
+        if (kind == 6) {
             Ch_SoundFootEffect(chr);
         }
     }

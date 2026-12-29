@@ -73,7 +73,7 @@ u16 *opu_world(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-void sceVu0CameraMatrix(void *arg0, float *arg1, void *arg2, s32 *arg3);
+void sceVu0CameraMatrix(void *dst, float *position, void *direction, s32 *up);
 extern float g_OpuLocalEtcUpVec[];
 
 /* Matrix along the line from one unit to another, at this unit or at 0 (0x400). 0x8000: multiplied by the matrix of the thread.

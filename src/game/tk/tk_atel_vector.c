@@ -24,14 +24,14 @@ int Native_1015_FacingWithin(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_1016_InRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    float a0 = AtelPopStackFloat(a, ctx);
-    float b0 = AtelPopStackFloat(a, ctx);
-    float c0 = AtelPopStackFloat(a, ctx);
-    float a1 = AtelPopStackFloat(a, ctx);
-    float b1 = AtelPopStackFloat(a, ctx);
-    float c1 = AtelPopStackFloat(a, ctx);
+    float z0 = AtelPopStackFloat(a, ctx);
+    float y0 = AtelPopStackFloat(a, ctx);
+    float x0 = AtelPopStackFloat(a, ctx);
+    float z1 = AtelPopStackFloat(a, ctx);
+    float y1 = AtelPopStackFloat(a, ctx);
+    float x1 = AtelPopStackFloat(a, ctx);
 
-    return Math_InRadius(AtelPopStackFloat(a, ctx), c0 - c1, b0 - b1, a0 - a1);
+    return Math_InRadius(AtelPopStackFloat(a, ctx), x0 - x1, y0 - y1, z0 - z1);
 }
 
 float Native_1017_CalcSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)

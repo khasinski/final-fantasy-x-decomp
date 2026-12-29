@@ -30,37 +30,37 @@ void yiScreff_entry(YiRenderWork *s, int a) {
     if (Sg_GetDispMode() == 0) {
         yiScreff_draw(s);
     } else {
-        s->wC0E10 = 0;
+        s->rippleFrame = 0;
     }
 }
 
 void yiScreff_init(YiRenderWork *s) {
-    s->wC0DE0 = 0;
+    s->rippleFlags = 0;
 }
 
 void yiRender_initfog(YiRenderWork *s) {
-    s->fC0DE8 = 0;
-    s->fC0DEC = 0;
+    s->ripplePhaseX = 0;
+    s->ripplePhaseY = 0;
     s->wC0DF0 = 0;
     s->wC0DF4 = 0;
-    s->fC0DE4 = 0;
-    s->fC0DF8 = 0.03f;
-    s->fC0DFC = 0.02f;
-    s->fC0E00 = 0.005f;
+    s->rippleFadeHeight = 0;
+    s->ripplePhaseSpeed = 0.03f;
+    s->rippleFrequency = 0.02f;
+    s->rippleAmplitude = 0.005f;
     s->fC0E04 = 64.0f;
-    s->wC0E08 = 0x60;
-    s->bC0E0C = 0x80;
-    s->bC0E0D = 0x80;
-    s->bC0E0E = 0x80;
+    s->rippleAlpha = 0x60;
+    s->rippleR = 0x80;
+    s->rippleG = 0x80;
+    s->rippleB = 0x80;
 }
 
 /* index of the highest set bit among the low 16, or -1 */
-s32 yiHighestBit16(s32 arg0) {
+s32 yiHighestBit16(s32 value) {
     int ret = -1;
     int i;
 
     for (i = 0; i < 16; i++) {
-        if ((arg0 >> i) & 1) {
+        if ((value >> i) & 1) {
             ret = i + 1; /* the add and the subtraction are both in the original code */
             ret--;
         }
@@ -80,11 +80,11 @@ float yiScreff_CalcFadeLine(YiRenderWork *s) {
     YiVec4 out;
 
     v = g_YiScreffFadeLinePointInit;
-    v.y = -s->fC0DE4;
+    v.y = -s->rippleFadeHeight;
     m = s->cameraMatrix;
     sceVu0InversMatrix(&m, &m);
     sceVu0ApplyMatrix(&out, &m, &v);
-    return (out.y / ((208.0f / s->f68390) * 64.0f)) * 208.0f - 208.0f;
+    return (out.y / ((208.0f / s->screenDepth) * 64.0f)) * 208.0f - 208.0f;
 }
 
 /* One A+D quadword. It is written through a word pointer, not through the union: the union would alias the float
@@ -165,10 +165,10 @@ void yiScreff_draw(YiRenderWork *s)
     Sg_MFIFOSync();
     sceGsSyncPath(0, 0);
     fbp = 0x30000;
-    if (s->wC0DE0 & 1) {
+    if (s->rippleFlags & 1) {
         off = yiScreff_CalcFadeLine(s);
     } else {
-        fbp = 0x30000; /* DEBT(FAKE): some second arm is needed: without one cse reuses the base of wC0DE0 for wC0E10 */
+        fbp = 0x30000; /* DEBT(FAKE): some second arm is needed: without one cse reuses the base of rippleFlags for rippleFrame */
     }
     Sg_GetDBuffDC(&dbuf);
     zbp = 0x60000;
@@ -183,7 +183,7 @@ void yiScreff_draw(YiRenderWork *s)
     p = pkt + 1;
     yi_gs_ad(p++, 0x01080000 | (tbp / 2048), GS_REG_FRAME_1);
     yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
-    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x01000000) | ((u64)1 << 32), GS_REG_ZBUF_1);
+    yi_gs_ad(p++, (u64)((s->zbufferAddress >> 11) | 0x01000000) | ((u64)1 << 32), GS_REG_ZBUF_1);
     yi_gs_ad(p++, 0x730000007000LL, GS_REG_XYOFFSET_1);
     yi_gs_ad(p++, 0x44, GS_REG_ALPHA_1);
     yi_gs_ad(p++, 0x20000, GS_REG_TEST_1);
@@ -192,7 +192,7 @@ void yiScreff_draw(YiRenderWork *s)
     yi_gs_ad(p++, 0x6800080000ALL, 8);
     yi_gs_ad(p++, 0x8000000080LL, 0x3B);
     yi_gs_ad(p++, 0x200, GS_REG_TEX1_1);
-    if (s->wC0E10 > 0) {
+    if (s->rippleFrame > 0) {
         yi_gs_ad(p++, YI_TEX0_HI | 0x24A21A00, GS_REG_TEX0_1);
         yi_gs_ad(p++, 0x116, 0);
         yi_gs_ad(p++, 0x3F80000080808080LL, 1);
@@ -203,12 +203,12 @@ void yiScreff_draw(YiRenderWork *s)
         yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
     }
     yi_gs_ad(p++, YI_TEX0(fbp / 64), GS_REG_TEX0_1);
-    if (s->wC0E10 == 0) {
+    if (s->rippleFrame == 0) {
         yi_gs_ad(p++, 0x116, 0);
         yi_gs_ad(p++, 0x3F800000FF808080LL, 1);
     } else {
         yi_gs_ad(p++, 0x156, 0);
-        yi_gs_ad(p++, ((s64)s->wC0E08 << 24) | 0x3F80000000808080LL, 1);
+        yi_gs_ad(p++, ((s64)s->rippleAlpha << 24) | 0x3F80000000808080LL, 1);
     }
     yi_gs_ad(p++, 0, 3);
     yi_gs_ad(p++, 0x73007000, 0xD);
@@ -226,8 +226,8 @@ void yiScreff_draw(YiRenderWork *s)
     yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
     yi_gs_ad(p++, YI_TEX0(tbp / 64), GS_REG_TEX0_1);
     yi_gs_ad(p++, 0x261, GS_REG_TEX1_1);
-    step = s->fC0DFC * 64.0f;
-    yi_gs_ad(p++, (u64)s->bC0E0C | ((u64)s->bC0E0D << 8) | ((u64)s->bC0E0E << 16)
+    step = s->rippleFrequency * 64.0f;
+    yi_gs_ad(p++, (u64)s->rippleR | ((u64)s->rippleG << 8) | ((u64)s->rippleB << 16)
                       | 0x80000000 | 0x3F80000000000000LL, 1);
     yi_gs_ad(p++, 0x6800080000ALL, 8);
     n = p - pkt;
@@ -235,8 +235,8 @@ void yiScreff_draw(YiRenderWork *s)
 
     i = 0;
     do {
-        u0 = (float)(i * 64) * s->fC0DFC + s->fC0DE8;
-        b = (float)(i * 64) * (s->fC0DFC * 3.0f) + -s->fC0DE8 * 3.0f;
+        u0 = (float)(i * 64) * s->rippleFrequency + s->ripplePhaseX;
+        b = (float)(i * 64) * (s->rippleFrequency * 3.0f) + -s->ripplePhaseX * 3.0f;
         yi_gs_tag(p, 0, 0x302E4000, 0x512);
         tag = p++;
         a = fmodf(u0, 6.2831855f);
@@ -249,15 +249,15 @@ void yiScreff_draw(YiRenderWork *s)
                 yj = yj + 0x730;
                 ss = (float)i * 0.125f;
                 tt = (float)j * 0.1015625f;
-                ss += sinf(a) * s->fC0E00 * alpha;
-                tt += sinf(ph) * s->fC0E00 * alpha;
+                ss += sinf(a) * s->rippleAmplitude * alpha;
+                tt += sinf(ph) * s->rippleAmplitude * alpha;
                 ph += step;
                 if (ph > 3.141592653589793) {
                     ph -= 6.283185307179586;
                 }
-                ph2 = fmodf((float)(j * 52) * (s->fC0DFC * 3.0f) + -s->fC0DEC * 3.0f, 6.2831855f);
-                ss += sinf(b) * s->fC0E00 / 3.0f * alpha;
-                tt += sinf(ph2) * s->fC0E00 / 3.0f * alpha;
+                ph2 = fmodf((float)(j * 52) * (s->rippleFrequency * 3.0f) + -s->ripplePhaseY * 3.0f, 6.2831855f);
+                ss += sinf(b) * s->rippleAmplitude / 3.0f * alpha;
+                tt += sinf(ph2) * s->rippleAmplitude / 3.0f * alpha;
                 ph2 += step;
                 if (ph2 > 3.141592653589793) {
                     ph2 -= 6.283185307179586;
@@ -277,15 +277,15 @@ void yiScreff_draw(YiRenderWork *s)
                 spr->st[j].w[0] = yi_f2u(ss);
                 spr->st[j].w[1] = yi_f2u(tt);
                 spr->st[j].w[2] = 0x3F800000;
-                if ((s->wC0DE0 & 1) && alpha < 1.0f) {
-                    spr->rgba[j].w[0] = ((float)s->bC0E0C - 128.0f) * alpha + 128.0f;
-                    spr->rgba[j].w[1] = ((float)s->bC0E0D - 128.0f) * alpha + 128.0f;
-                    spr->rgba[j].w[2] = ((float)s->bC0E0E - 128.0f) * alpha + 128.0f;
+                if ((s->rippleFlags & 1) && alpha < 1.0f) {
+                    spr->rgba[j].w[0] = ((float)s->rippleR - 128.0f) * alpha + 128.0f;
+                    spr->rgba[j].w[1] = ((float)s->rippleG - 128.0f) * alpha + 128.0f;
+                    spr->rgba[j].w[2] = ((float)s->rippleB - 128.0f) * alpha + 128.0f;
                     spr->rgba[j].w[3] = alpha * 128.0f;
                 } else {
-                    spr->rgba[j].w[0] = s->bC0E0C;
-                    spr->rgba[j].w[1] = s->bC0E0D;
-                    spr->rgba[j].w[2] = s->bC0E0E;
+                    spr->rgba[j].w[0] = s->rippleR;
+                    spr->rgba[j].w[1] = s->rippleG;
+                    spr->rgba[j].w[2] = s->rippleB;
                     spr->rgba[j].w[3] = 0x80;
                 }
                 spr->xyz[j].w[0] = xi * 16;
@@ -294,17 +294,17 @@ void yiScreff_draw(YiRenderWork *s)
                 spr->xyz[j].w[2] = 0;
             }
         }
-        u0 = (float)((i + 1) * 64) * s->fC0DFC + s->fC0DE8;
-        b = (float)((i + 1) * 64) * (s->fC0DFC * 3.0f) + -s->fC0DE8 * 3.0f;
+        u0 = (float)((i + 1) * 64) * s->rippleFrequency + s->ripplePhaseX;
+        b = (float)((i + 1) * 64) * (s->rippleFrequency * 3.0f) + -s->ripplePhaseX * 3.0f;
         a = fmodf(u0, 6.2831855f);
         b = fmodf(b, 6.2831855f);
-        ph = s->fC0DEC;
+        ph = s->ripplePhaseY;
         ph2 = -ph * 3.0f;
         ph = fmodf(ph, 6.2831855f);
         ph2 = fmodf(ph2, 6.2831855f);
         for (j = 0; j < 9; j++) {
-            if (s->wC0DE0 & 1) {
-                if (!(s->wC0DE0 & 2)) {
+            if (s->rippleFlags & 1) {
+                if (!(s->rippleFlags & 2)) {
                     alpha = (float)j * 52.0f;
                     alpha = (alpha + off) * 0.0078125f;
                 }
@@ -338,14 +338,14 @@ void yiScreff_draw(YiRenderWork *s)
             p++;
             ss = ((float)i + 1.0f) * 0.125f;
             tt = fj * 0.1015625f;
-            ss += sinf(a) * s->fC0E00 * alpha;
-            tt += sinf(ph) * s->fC0E00 * alpha;
+            ss += sinf(a) * s->rippleAmplitude * alpha;
+            tt += sinf(ph) * s->rippleAmplitude * alpha;
             ph += step;
             if (ph > 3.141592653589793) {
                 ph -= 6.283185307179586;
             }
-            ss += sinf(b) * s->fC0E00 / 3.0f * alpha;
-            tt += sinf(ph2) * s->fC0E00 / 3.0f * alpha;
+            ss += sinf(b) * s->rippleAmplitude / 3.0f * alpha;
+            tt += sinf(ph2) * s->rippleAmplitude / 3.0f * alpha;
             ph2 += step;
             if (ph2 > 3.141592653589793) {
                 ph2 -= 6.283185307179586;
@@ -369,15 +369,15 @@ void yiScreff_draw(YiRenderWork *s)
             spr->st[j].w[1] = p->w[1];
             spr->st[j].w[2] = p->w[2];
             p++;
-            if ((s->wC0DE0 & 1) && alpha < 1.0f) {
-                p->w[0] = ((float)s->bC0E0C - 128.0f) * alpha + 128.0f;
-                p->w[1] = ((float)s->bC0E0D - 128.0f) * alpha + 128.0f;
-                p->w[2] = ((float)s->bC0E0E - 128.0f) * alpha + 128.0f;
+            if ((s->rippleFlags & 1) && alpha < 1.0f) {
+                p->w[0] = ((float)s->rippleR - 128.0f) * alpha + 128.0f;
+                p->w[1] = ((float)s->rippleG - 128.0f) * alpha + 128.0f;
+                p->w[2] = ((float)s->rippleB - 128.0f) * alpha + 128.0f;
                 p->w[3] = alpha * 128.0f;
             } else {
-                p->w[0] = s->bC0E0C;
-                p->w[1] = s->bC0E0D;
-                p->w[2] = s->bC0E0E;
+                p->w[0] = s->rippleR;
+                p->w[1] = s->rippleG;
+                p->w[2] = s->rippleB;
                 p->w[3] = 0x80;
             }
             spr->rgba[j].w[0] = p->w[0];
@@ -404,7 +404,7 @@ void yiScreff_draw(YiRenderWork *s)
     p++;
     yi_gs_ad(p++, 0x0A080000 | (zbp / 2048), GS_REG_FRAME_1);
     yi_gs_ad(p++, 0, GS_REG_TEXFLUSH);
-    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), GS_REG_ZBUF_1);
+    yi_gs_ad(p++, (u64)((s->zbufferAddress >> 11) | 0x31000000), GS_REG_ZBUF_1);
     yi_gs_ad(p++, 0x20000, GS_REG_TEST_1);
     yi_gs_ad(p++, 1, 0x45);
     yi_gs_ad(p++, -4, 0x44);
@@ -426,16 +426,16 @@ void yiScreff_draw(YiRenderWork *s)
     yi_gs_tag(p, 0x8000, 0x10000000, 0xE);
     tag = p++;
     yi_gs_ad(p++, 0x01080000 | (fbp / 2048), GS_REG_FRAME_1);
-    yi_gs_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), GS_REG_ZBUF_1);
+    yi_gs_ad(p++, (u64)((s->zbufferAddress >> 11) | 0x31000000), GS_REG_ZBUF_1);
     yi_gs_ad(p++, 0, 0x45);
     yi_gs_ad(p++, 0x20000, GS_REG_TEST_1);
     yi_gs_ad(p++, 0xFFC00FFC00ALL, GS_REG_CLAMP_1);
     tag->w[0] |= (p - tag) - 1;
     yiScreff_SendPacket(pkt, p - pkt);
     sceGsSyncPath(0, 0);
-    s->fC0DE8 += s->fC0DF8 * 1.5;
-    s->wC0E10++;
-    s->fC0DEC += s->fC0DF8;
+    s->ripplePhaseX += s->ripplePhaseSpeed * 1.5;
+    s->rippleFrame++;
+    s->ripplePhaseY += s->ripplePhaseSpeed;
     *(u8 *)sceDmaGetChan(2) &= 0xBF;
 }
 
@@ -520,8 +520,8 @@ void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
     YiGifQword *p;
     int n;
 
-    if (s->wC0E10 != 10) {
-        s->wC0E10++;
+    if (s->rippleFrame != 10) {
+        s->rippleFrame++;
         return;
     }
 
@@ -542,7 +542,7 @@ void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
         *(void **)&q->w[2] = (void *)0x3F;
         q->w[3] = 0;
     }
-    yi_gif_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x01000000) | ((u64)1 << 32), GS_REG_ZBUF_1);
+    yi_gif_ad(p++, (u64)((s->zbufferAddress >> 11) | 0x01000000) | ((u64)1 << 32), GS_REG_ZBUF_1);
     yi_gif_ad(p++, 0, 0x45);
     yi_gif_ad(p++, 0x20000, GS_REG_TEST_1);
     {
@@ -570,12 +570,12 @@ void yiScreff_CaptureFrameAfterDelay(YiRenderWork *s)
     p++;
     yi_gif_ad(p++, (s32)(0x01080000 | (fbp / 2048)), GS_REG_FRAME_1);
     yi_gif_ad(p++, 0, 0x45);
-    yi_gif_ad(p++, (u64)((s->w9F1F8 >> 11) | 0x31000000), GS_REG_ZBUF_1);
+    yi_gif_ad(p++, (u64)((s->zbufferAddress >> 11) | 0x31000000), GS_REG_ZBUF_1);
     yi_gif_ad(p++, 0x20000, GS_REG_TEST_1);
     n = p - pkt;
     pkt->w[0] |= n - 1;
     yiScreff_SendPacket(pkt, n);
 
     sceGsSyncPath(0, 0);
-    s->wC0E10++;
+    s->rippleFrame++;
 }

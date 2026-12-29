@@ -333,11 +333,11 @@ void Sg_GsXYZF2_XYZ(int x, int y, int z)
     g_SgGsPacketIndex = i + 1;
 }
 
-void Sg_GsXYZF2L(int arg0, int arg1, s32 arg2) {
-    g_SgGsPacket[g_SgGsPacketIndex].cmd.data.xyz.x = arg0;
-    g_SgGsPacket[g_SgGsPacketIndex].cmd.data.xyz.y = arg1;
+void Sg_GsXYZF2L(int x, int y, s32 z) {
+    g_SgGsPacket[g_SgGsPacketIndex].cmd.data.xyz.x = x;
+    g_SgGsPacket[g_SgGsPacketIndex].cmd.data.xyz.y = y;
     g_SgGsPacket[g_SgGsPacketIndex].cmd.data.xyz.z = 0;
-    if (arg2 < 0) {
+    if (z < 0) {
         g_SgGsPacket[g_SgGsPacketIndex].cmd.reg.d = 0xC;
     } else {
         g_SgGsPacket[g_SgGsPacketIndex].cmd.reg.d = 4;

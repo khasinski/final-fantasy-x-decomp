@@ -421,30 +421,30 @@ typedef struct P26Arg2 {
 } P26Arg2;
 
 
-void pppDrawShape(P26List *a0, P26Arg1 *a1, P26Arg2 *a2, int a3)
+void pppDrawShape(P26List *list, P26Arg1 *event, P26Arg2 *ctx, int slotIndex)
 {
-    P26Node *s0;
-    int s1;
+    P26Node *object;
+    int count;
     int **slot;
     int *p;
     int *next;
 
-    s0 = a0->head;
-    switch (a1->b0) {
+    object = list->head;
+    switch (event->b0) {
     case 0:
-        s1 = a0->count;
+        count = list->count;
         do {
-            slot = (int **)((char *)s0 + a1->ofs20 + a3 * 4);
+            slot = (int **)((char *)object + event->ofs20 + slotIndex * 4);
             p = *slot;
-            next = (int *)((char *)p + a2->step4);
-            if (*next == s0->wC) {
+            next = (int *)((char *)p + ctx->step4);
+            if (*next == object->wC) {
                 p = next;
                 *slot = p;
             }
-            pppDrawShape0((u8 *)s0, (u8 *)p, (T6_PrEnt *)a2);
-            s1--;
-            s0 = s0->next;
-        } while (s1 != 0);
+            pppDrawShape0((u8 *)object, (u8 *)p, (T6_PrEnt *)ctx);
+            count--;
+            object = object->next;
+        } while (count != 0);
         break;
     }
 }

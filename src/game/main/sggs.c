@@ -150,7 +150,7 @@ extern void *g_SgTestBuf;
 void Ch_MemMoveSetTrigger(void);
 void Sg_MapSetName(char *, int);
 void Sg_MapInit(void);
-void Sg_GsXYZF2L(int arg0, int arg1, int arg2);
+void Sg_GsXYZF2L(int x, int y, int z);
 
 
 void Sg_DbInitTables(void)

@@ -214,7 +214,7 @@ void yiImage_GSSInit(int, int);
 void yiRender_initpacket(YiRenderWork *);
 void yiClutAlloc_init(u32);
 
-void yiRender_init(YiRenderWork *s, int a1, int a2, int a3)
+void yiRender_init(YiRenderWork *s, int readQwc, int packetQwc, int chainQwc)
 {
     float v10[4];
     u64 v20[2];
@@ -334,16 +334,16 @@ void yiRender_init(YiRenderWork *s, int a1, int a2, int a3)
     s->wA0108 = 0;
     s->w67F34 = 0;
     yiImage_GSSInit(0, 0);
-    if (a1 != 0) {
-        s->wBCB10 = yiMalloc(a1 << 4);
-        s->wBCB14 = s->wBCB10;
-        s->wBCB1C = a1;
-        s->wBCB18 = s->wBCB10 + (a1 << 4);
+    if (readQwc != 0) {
+        s->readBuffer = yiMalloc(readQwc << 4);
+        s->wBCB14 = s->readBuffer;
+        s->readBufferQwc = readQwc;
+        s->readBufferEnd = s->readBuffer + (readQwc << 4);
     } else {
-        s->wBCB10 = 0;
+        s->readBuffer = 0;
         s->wBCB14 = 0;
-        s->wBCB18 = 0;
-        s->wBCB1C = 0;
+        s->readBufferEnd = 0;
+        s->readBufferQwc = 0;
     }
     s->palette.hsv[0] = s->palette.hsv[1] = s->palette.hsv[2] = 0.0f;
     s->palette.hsv[3] = 1.0f;
@@ -353,20 +353,20 @@ void yiRender_init(YiRenderWork *s, int a1, int a2, int a3)
     s->palette.add[0] = s->palette.add[1] = s->palette.add[2] = 0.0f;
     s->paletteMode = 0;
 
-    s->wBCB20 = yiMalloc(a2 << 4);
-    s->wBCB24 = s->wBCB20;
-    s->wBCB28 = s->wBCB20 + (a2 << 4);
-    s->wBCB2C = a2;
+    s->packetBuffer = yiMalloc(packetQwc << 4);
+    s->packetCursor = s->packetBuffer;
+    s->packetBufferEnd = s->packetBuffer + (packetQwc << 4);
+    s->packetBufferQwc = packetQwc;
 
-    s->chain = yiMalloc(a3 << 4);
+    s->chain = yiMalloc(chainQwc << 4);
     s->chainEnd = s->chain;
     s->chainCount = 0;
-    s->chainCapacity = a3;
+    s->chainCapacity = chainQwc;
 
     s->wC0E14 = 0;
     s->wC0E18 = 0;
-    s->w9F1F8 = Sg_VramGetAddrZ();
-    s->f68390 = 1024.0f;
+    s->zbufferAddress = Sg_VramGetAddrZ();
+    s->screenDepth = 1024.0f;
     s->w68260 = 0;
     s->angleY = s->angleX = 0.0f;
     s->w67F40 = 0;
@@ -406,8 +406,8 @@ void yiRender_updatematrixp(YiRenderWork *s)
 }
 
 void yiRender_destroy(YiRenderWork *s) {
-    yiFree(s->wBCB10);
-    yiFree(s->wBCB20);
+    yiFree(s->readBuffer);
+    yiFree(s->packetBuffer);
 }
 
 void yiRender_resettex(YiRenderWork *s) {
@@ -429,8 +429,8 @@ void yiRender_resetobj(YiRenderWork *s)
     s->nodeCount = 0;
     s->w67F24 = 0;
     s->renderFlags = 0x10000;
-    s->wBCB14 = s->wBCB10;
-    s->wBCB24 = s->wBCB20;
+    s->wBCB14 = s->readBuffer;
+    s->packetCursor = s->packetBuffer;
     s->f68230[0] = s->f68230[1] = s->f68230[2] = s->f68230[3] = 1.0f;
     s->scaleFactor[0] = s->scaleFactor[1] = s->scaleFactor[2] = s->scaleFactor[3] = 1.0f;
     for (i = 0; i < 3; i++) {
@@ -456,12 +456,12 @@ void yiRender_term(void *p)
     YiRenderWork *s = p;
 
     yiRender_reset(s);
-    yiFree(s->wBCB10);
-    yiFree(s->wBCB20);
-    s->wBCB10 = 0;
+    yiFree(s->readBuffer);
+    yiFree(s->packetBuffer);
+    s->readBuffer = 0;
     s->wBCB14 = 0;
-    s->wBCB20 = 0;
-    s->wBCB24 = 0;
+    s->packetBuffer = 0;
+    s->packetCursor = 0;
 }
 
 void yiRender_calcBounds(YiRenderWork *s)
@@ -520,12 +520,12 @@ void yiRender_addUnpackBlock(YiRenderWork *s, u32 addr, void *src0, u32 count)
     YiQw *p;
     u32 i;
 
-    if ((uptr)s->wBCB24 & 0x3F) {
-        s->wBCB24 = (u8 *)((YiQw *)s->wBCB24 + ((0x40 - ((uptr)s->wBCB24 & 0x3F)) >> 4));
+    if ((uptr)s->packetCursor & 0x3F) {
+        s->packetCursor = (u8 *)((YiQw *)s->packetCursor + ((0x40 - ((uptr)s->packetCursor & 0x3F)) >> 4));
     }
-    p = (YiQw *)s->wBCB24;
-    s->wBCB24 = (u8 *)p + ((count << 4) + 0x10);
-    if (s->wBCB28 < s->wBCB24) {
+    p = (YiQw *)s->packetCursor;
+    s->packetCursor = (u8 *)p + ((count << 4) + 0x10);
+    if (s->packetBufferEnd < s->packetCursor) {
         YI_BREAK();
     }
     if (s->chainCount >= s->chainCapacity) {
@@ -559,12 +559,12 @@ void yiRender_addDirectBlock(YiRenderWork *s, void *src0, u32 count)
     YiQw *p;
     u32 i;
 
-    if ((uptr)s->wBCB24 & 0x3F) {
-        s->wBCB24 = (u8 *)((YiQw *)s->wBCB24 + ((0x40 - ((uptr)s->wBCB24 & 0x3F)) >> 4));
+    if ((uptr)s->packetCursor & 0x3F) {
+        s->packetCursor = (u8 *)((YiQw *)s->packetCursor + ((0x40 - ((uptr)s->packetCursor & 0x3F)) >> 4));
     }
-    p = (YiQw *)s->wBCB24;
-    s->wBCB24 = (u8 *)p + ((count << 4) + 0x10);
-    if (s->wBCB28 < s->wBCB24) {
+    p = (YiQw *)s->packetCursor;
+    s->packetCursor = (u8 *)p + ((count << 4) + 0x10);
+    if (s->packetBufferEnd < s->packetCursor) {
         YI_BREAK();
     }
     if (s->chainCount >= s->chainCapacity) {
@@ -656,7 +656,7 @@ void yiRender_addZbufTest2(YiRenderWork *s) {
     }
     {
         u32 *p = (u32 *)&pkt[1];
-        u64 v = (s->w9F1F8 >> 11) | 0x1000000;
+        u64 v = (s->zbufferAddress >> 11) | 0x1000000;
         p[0] = v;
         p[1] = v >> 32;
         p[2] = 0x4F;
@@ -806,7 +806,7 @@ void yiRender_draw(void *p, int v)
     s->chainCount = 0;
     s->chainEnd = s->chain;
     sceVu0MulMatrix(m50, s->screenMatrix.m, s->cameraMatrix.m);
-    yiRender_setfrustum(s->f68390, s->f683A0);
+    yiRender_setfrustum(s->screenDepth, s->f683A0);
     sceVu0UnitMatrix(m90);
     m90[0] = s->scaleFactor[0];
     m90[5] = s->scaleFactor[1];
@@ -1178,7 +1178,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
         p->w[2] = 0;
         p->w[3] = 0;
     } else {
-        yi_set_gs_reg(p++, ((u32)s->w9F1F8 >> 11) | 0x1000000, 0x4F);
+        yi_set_gs_reg(p++, ((u32)s->zbufferAddress >> 11) | 0x1000000, 0x4F);
     }
 
     p = (R2Qw *)s->pkt677C0[1];
@@ -1229,7 +1229,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
         p->w[2] = 0;
         p->w[3] = 0;
     } else {
-        yi_set_gs_reg(p++, ((u32)s->w9F1F8 >> 11) | 0x1000000, 0x4F);
+        yi_set_gs_reg(p++, ((u32)s->zbufferAddress >> 11) | 0x1000000, 0x4F);
     }
 }
 

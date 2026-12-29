@@ -586,7 +586,7 @@ s32 Cache_ToTop(int a, int b);
 void Cache_Use(int a, int b);
 s32 Ch_MgrpRead(int a, int b);
 void Ch_ClothReset(void *a);
-void Sg_Fade_Common(int a, int b, int c);
+void Sg_Fade_Common(int frames, int fadeIn, int white);
 s32 Sg_SetKeepFps(int a);
 void Sg_MemSetCurrentAddr(void *payload);
 void Sg_MemSetType(void *payload, int subKind);

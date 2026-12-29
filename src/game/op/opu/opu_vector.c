@@ -582,7 +582,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
 }
 
 /* DEBT(TYPE): The original caller promotes dir to double in a GPR. The callee expects a float in f12. */
-void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
+void MsSetMove(int id, int mode, int targetId, float initialSpeed, int frames, int accelRatio, int brakeRatio,
                float f13, float f14, float f15, float f16);
 int MsSetChrPos2D(u8 id, float *pos);
 float MsGetChrBtlDir(int id);

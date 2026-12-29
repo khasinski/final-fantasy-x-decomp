@@ -76,9 +76,9 @@ s32 Ch_TextureSetBase(ChrTextureUpload *tbl, int cnt, int base, int idx)
 }
 
 
-void ch_TextureLoad(ChrTextureUpload *arg0, int cnt, int c)
+void ch_TextureLoad(ChrTextureUpload *uploads, int cnt, int unused)
 {
-    ChrTextureUpload *tbl = arg0;
+    ChrTextureUpload *tbl = uploads;
     s64 pkt[6];
     int i;
     int loaded = 0;
@@ -163,24 +163,24 @@ s32 Ch_TextureSetClutBase(Chr *chr, s32 v, s32 w)
 
 extern DmaChannel *dmaVif1; /* DMA channel handle passed to sceDmaSend */
 void Ch_TextureLoadAnim(Chr *chr) {
-    u64 sp[0xA00 / 8];
-    u64 *temp_2;
+    u64 packet[0xA00 / 8];
+    u64 *end;
 
     CH_CHECK_LOCAL(g_ChDraw, chr, 1280);
     if (chr->textureAnim != 0) {
         if (g_ChrTextureAnimOn != 0) {
-            temp_2 = chr_texanim_draw(chr->textureAnimSlot, sp, Ch_TextureGetImageAddr(chr, 0));
-            if (temp_2 != sp) {
+            end = chr_texanim_draw(chr->textureAnimSlot, packet, Ch_TextureGetImageAddr(chr, 0));
+            if (end != packet) {
 #ifdef FFX_TARGET_OPM
                 extern char g_ChDrawPacketLimitExpr[];
-                CH_ASSERT(g_ChDraw, (sptr)temp_2 < (sptr)(sp + 0x140), g_ChDrawPacketLimitExpr, 1285, 0);
+                CH_ASSERT(g_ChDraw, (sptr)end < (sptr)(packet + 0x140), g_ChDrawPacketLimitExpr, 1285, 0);
 #endif
-                temp_2[1] = 0;
-                temp_2[0] = 0x70000000;
+                end[1] = 0;
+                end[0] = 0x70000000;
                 FlushCache(0);
                 do {
                 } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
-                sceDmaSend(dmaVif1, sp);
+                sceDmaSend(dmaVif1, packet);
                 do {
 
                 } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */

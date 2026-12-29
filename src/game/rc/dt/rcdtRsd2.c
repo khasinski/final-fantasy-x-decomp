@@ -314,17 +314,17 @@ s64 rcdtParseGetIntBEAsLong(RcdtParse *r) {
 }
 
 u32 rcdtParseGetIntBE(RcdtParse *r) {
-    u32 temp_16 = *(u32 *)r->cur;
+    u32 value = *(u32 *)r->cur;
     rcdtParseAdvance(r, 4);
-    return (temp_16 << 0x18) | ((temp_16 >> 0x18) | (((temp_16 >> 8) & 0xFF00) | ((temp_16 & 0xFF00) << 8)));
+    return (value << 0x18) | ((value >> 0x18) | (((value >> 8) & 0xFF00) | ((value & 0xFF00) << 8)));
 }
 
 s32 rcdtParseGetShortBE(RcdtParse *r) {
-    u16 temp_16;
+    u16 value;
 
-    temp_16 = *(u16 *)r->cur;
+    value = *(u16 *)r->cur;
     rcdtParseAdvance(r, 2);
-    return ((temp_16 >> 8) | (temp_16 << 8)) & 0xFFFF;
+    return ((value >> 8) | (value << 8)) & 0xFFFF;
 }
 
 int rcdtParseGetTokenNo(RcdtParse *r, u8 **names)

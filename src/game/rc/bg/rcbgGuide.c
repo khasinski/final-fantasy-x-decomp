@@ -565,9 +565,9 @@ extern s32 g_RcbgGuideFadeFrames;
 extern s32 g_RcbgGuideFadeCounter;
 extern s32 g_RcbgGuideFadeAlpha;
 
-void Guide_FadeStep(int a0)
+void Guide_FadeStep(int hold)
 {
-    if (a0 != 0) {
+    if (hold != 0) {
         switch (g_RcbgGuideFadeState) {
         case 0:
             g_RcbgGuideHoldCounter++;
@@ -937,7 +937,7 @@ void rcbgGuideUpdateEx(struct RcbgGuide *sub, int a)
 }
 
 
-void rcbgGuideUpdateWalk(struct RcbgGuide *arg0, void *mtx, float *pos)
+void rcbgGuideUpdateWalk(struct RcbgGuide *guide, void *mtx, float *pos)
 {
     R2Pkt pkt;
     float va[4];
@@ -960,7 +960,7 @@ void rcbgGuideUpdateWalk(struct RcbgGuide *arg0, void *mtx, float *pos)
     float neg = -40.0f;
     float step = 40.0f;
 
-    m = Guide_MeshObject(arg0);
+    m = Guide_MeshObject(guide);
     va[0] = (m->v90.min[0] - 2.0f) * 10.0f;
     va[1] = 0.0f;
     va[2] = (m->v90.max[2] + 2.0f) * 10.0f;
@@ -998,7 +998,7 @@ void rcbgGuideUpdateWalk(struct RcbgGuide *arg0, void *mtx, float *pos)
         if (vd[1] < lo) {
             continue;
         }
-        bits = arg0->walkBits + i * 8;
+        bits = guide->walkBits + i * 8;
         mask = 1;
         byte = *bits++;
         q->d.lo = 0x40 | ((u64)0x40224000 << 32);
@@ -1069,11 +1069,11 @@ typedef struct GuideOff13 {
 extern GuideOff13 g_RcbgGuideRevealFogOfsX;
 extern GuideOff13 g_GuideRevealCellOffsetsZ;
 
-void Guide_RevealFog(struct RcbgGuide *arg0, float fx, float fz) {
+void Guide_RevealFog(struct RcbgGuide *guide, float fx, float fz) {
     GuideOff13 ox = g_RcbgGuideRevealFogOfsX;
     GuideOff13 oz = g_GuideRevealCellOffsetsZ;
     float v[4];
-    S2Vt *m = Guide_MeshObject(arg0);
+    S2Vt *m = Guide_MeshObject(guide);
     int gx, gz, i;
 
     v[0] = m->v90.min[0] * 10.0f;
@@ -1090,7 +1090,7 @@ void Guide_RevealFog(struct RcbgGuide *arg0, float fx, float fz) {
         z = gz + oz.b[i];
         z = (z < 0) ? 0 : (z > 63 ? 63 : z);
         idx = x + (z << 6);
-        arg0->walkBits[idx >> 3] |= 1 << (idx & 7);
+        guide->walkBits[idx >> 3] |= 1 << (idx & 7);
     }
 }
 

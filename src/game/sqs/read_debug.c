@@ -32,7 +32,7 @@ void read_chgname_init(void)
 }
 
 extern char g_ReadChgNameAssertTblNotFull[];
-s32 set_read_chgname(char *arg0, char *arg1) {
+s32 set_read_chgname(char *pattern, char *replacement) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
@@ -43,8 +43,8 @@ s32 set_read_chgname(char *arg0, char *arg1) {
     if (i == 16) {
         movie_err(g_ReadChgNameAssertTblNotFull, g_ReadDebugSrcFileName, 0x50 + READ_DEBUG_LINE);
     }
-    g_ReadChgNamePatterns[i] = arg0;
-    g_ReadChgNameReplacements[i] = arg1;
+    g_ReadChgNamePatterns[i] = pattern;
+    g_ReadChgNameReplacements[i] = replacement;
     return i;
 }
 

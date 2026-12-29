@@ -189,20 +189,20 @@ void SndSortCommonWave(void *p)
     SND_TRACE(g_SndSortDoneMsg);
 }
 
-void SndSetWaveData(void *arg0)
+void SndSetWaveData(void *waves)
 {
     int i;
-    s16 *p;
+    s16 *wave;
 
-    if (arg0 == 0) {
-        arg0 = g_SndDefaultCommonWaveList;
+    if (waves == 0) {
+        waves = g_SndDefaultCommonWaveList;
     }
     g_SndStandbyBusy = 1;
-    p = arg0;
-    for (i = 0; i < 16; i++, p++) {
-        if (*p != -1) {
+    wave = waves;
+    for (i = 0; i < 16; i++, wave++) {
+        if (*wave != -1) {
             SND_TRACE(g_SndWaveStartFmt, i);
-            SqsWaveSlotLoad(i, *p);
+            SqsWaveSlotLoad(i, *wave);
             SND_TRACE(g_SndWaveDoneFmt, i);
         }
     }

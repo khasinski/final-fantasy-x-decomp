@@ -18,7 +18,7 @@ typedef u32 u128 __attribute__((mode(TI)));
 extern u128 g_GsEnvFrameEntry[];
 
 
-void pppFrameSpriteSend(void *arg0, u8 *arg1)
+void pppFrameSpriteSend(void *unused, u8 *param)
 {
     s32 idx;
     void *pkt;
@@ -32,7 +32,7 @@ void pppFrameSpriteSend(void *arg0, u8 *arg1)
     u32 x;
     s32 y;
 
-    if (arg1[4] == 2) {
+    if (param[4] == 2) {
         return;
     }
 

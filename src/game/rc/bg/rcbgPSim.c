@@ -206,7 +206,7 @@ void rcbgPSimClearOMD(void *a) {
 }
 
 
-void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
+void rcbgPSimAddNail(R2ObjA8 *object, int which, s32 *indices, int count)
 {
     RcfxNail *nail;
     float center[4];
@@ -216,7 +216,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
     int kinv;
 
     nail = rcfxNailNew();
-    pos = arg0->particles->positions;
+    pos = object->particles->positions;
     center[0] = center[1] = center[2] = center[3] = 0.0f;
     for (i = 0; i < count; i++) {
         rc_vec3_add_to(center, &pos[indices[i]]);
@@ -234,9 +234,9 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
     }
     memcpy(nail->indices, indices, count * 4);
     if (which != 0) {
-        nail->anchor = arg0->anchors[1];
+        nail->anchor = object->anchors[1];
     } else {
-        nail->anchor = arg0->anchors[0];
+        nail->anchor = object->anchors[0];
     }
     sceVu0UnitMatrix(nail->anchor);
     {
@@ -245,7 +245,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
         m[3][1] = center[1];
         m[3][2] = center[2];
     }
-    rcfxParticleAddForce(arg0->particles, &nail->base);
+    rcfxParticleAddForce(object->particles, &nail->base);
 }
 
 void rcbgPSimAddDamp(R2ObjA8 *o, float f) {

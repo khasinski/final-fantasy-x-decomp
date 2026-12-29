@@ -477,7 +477,7 @@ void rcPrimCircle(float *a, float cx, float cy, float r) {
     rcPrimDraw2D(0x45, &v[0][0], 0x12, a);
 }
 
-void rcPrimCircleLine(float *a3, float cx, float cy, float r) {
+void rcPrimCircleLine(float *color, float cx, float cy, float r) {
     float v[17][4];
     unsigned int ang = 0;
     float *p = &v[0][0];
@@ -490,7 +490,7 @@ void rcPrimCircleLine(float *a3, float cx, float cy, float r) {
         ang += 0x1000;
         p += 4;
     }
-    rcPrimDraw2D(0x42, &v[0][0], 0x11, a3);
+    rcPrimDraw2D(0x42, &v[0][0], 0x11, color);
 }
 
 void rcPrimBatu(float *a, float cx, float cy, float r)

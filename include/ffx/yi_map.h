@@ -363,7 +363,7 @@ typedef struct YiRenderWork {
     float f68384;
     float f68388;
     s32 w6838C;
-    float f68390;
+    float screenDepth;
     u8 pad_68394[4];
     float f68398;
     float f6839C;
@@ -389,19 +389,19 @@ typedef struct YiRenderWork {
     YiMapHeader *mapFile;
     u32 w9F1F0;
     u32 w9F1F4;
-    u32 w9F1F8;
+    u32 zbufferAddress;
     YiAnimInfo anim;
     u32 wA0108;   /* count of grp */
     YiTexSwapGroup grp[64];
     u8 pad_BC90C[0x204];
-    u8 *wBCB10;
+    u8 *readBuffer;
     u8 *wBCB14;
-    u8 *wBCB18; /* end of the wBCB10 buffer */
-    u32 wBCB1C; /* capacity of the wBCB10 buffer in 16-byte units */
-    u8 *wBCB20; /* buffer of the packets built in the frame */
-    u8 *wBCB24; /* its first free byte */
-    u8 *wBCB28; /* its end */
-    u32 wBCB2C; /* its size in quadwords */
+    u8 *readBufferEnd; /* end of the readBuffer buffer */
+    u32 readBufferQwc; /* capacity of the readBuffer buffer in 16-byte units */
+    u8 *packetBuffer; /* buffer of the packets built in the frame */
+    u8 *packetCursor; /* its first free byte */
+    u8 *packetBufferEnd; /* its end */
+    u32 packetBufferQwc; /* its size in quadwords */
     u_long128 *chain; /* DMA tags of the frame */
     u_long128 *chainEnd;
     u_long128 *chainLimit;
@@ -413,22 +413,22 @@ typedef struct YiRenderWork {
     u8 pad_BCB74[0xC];
     YiSavedState saved;
     u8 pad_C03D0[0xA10];
-    u32 wC0DE0;
-    float fC0DE4;
-    float fC0DE8;
-    float fC0DEC;
+    u32 rippleFlags;
+    float rippleFadeHeight;
+    float ripplePhaseX;
+    float ripplePhaseY;
     u32 wC0DF0;
     u32 wC0DF4;
-    float fC0DF8;
-    float fC0DFC;
-    float fC0E00;
+    float ripplePhaseSpeed;
+    float rippleFrequency;
+    float rippleAmplitude;
     float fC0E04;
-    s32 wC0E08;
-    u8 bC0E0C;
-    u8 bC0E0D;
-    u8 bC0E0E;
+    s32 rippleAlpha;
+    u8 rippleR;
+    u8 rippleG;
+    u8 rippleB;
     u8 pad_C0E0F[0x1];
-    s32 wC0E10;
+    s32 rippleFrame;
     s32 wC0E14;
     s32 wC0E18;
 } YiRenderWork;

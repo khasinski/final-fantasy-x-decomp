@@ -269,7 +269,7 @@ typedef union PdtClass {
     DISC_WORD(T6_PrDef) def;
 } PdtClass;
 
-void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
+void _pppStartPart(T6_ColMgr *mng, s32 step, PppPdt *part, s32 runNow)
 {
     u32 *pdt = (u32 *)part;
     register u8 *base __asm__("$4"); /* DEBT(REG): retain PDT base in a0 while advancing the header cursor */
@@ -322,7 +322,7 @@ void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
     } else {
         mng->p2C = node;
     }
-    mng->step = a1;
+    mng->step = step;
     mng->list = 0;
     slot = mng->classes;
     idx = 0;
@@ -336,7 +336,7 @@ void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
         node = DISC_PTR(T6_PrDef, node->next);
         slot++;
     } while (node != 0);
-    if (a3 != 0) {
+    if (runNow != 0) {
         pppPartCall10(mng);
     }
 }

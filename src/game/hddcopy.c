@@ -45,7 +45,7 @@ extern s32 *g_HddModuleSectorCounts; /* size in sectors of every module file */
 extern s32 g_HddWallNextProgress;
 extern s32 g_HddWallFrameIndex;
 extern int g_HddProgressFrame;
-s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5);
+s32 sceIoctl2(s32 fd, s32 command, void *arg, u32 argBytes, s32 buffer, u32 bufferBytes);
 int hdd_ins_check(HddInstallEntry *out);
 void hdd_HelpPicture(int a, int b);
 void hdd_WallFrame(int a, int b);
@@ -94,9 +94,9 @@ int hdd_rmode_get(int i) {
     return r->rmode;
 }
 
-s64 hdd_head_sectors(s32 arg0) {
+s64 hdd_head_sectors(s32 module) {
     s64 m1 = -1;
-    s64 v = g_HddHeads[arg0].size;
+    s64 v = g_HddHeads[module].size;
     s64 v2 = v + 0x7FF;
     if (m1 < v) {
         v2 = v;

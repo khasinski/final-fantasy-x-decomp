@@ -12,9 +12,9 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/particle_light.h"
 
-void pppSetUpdatePaused(int a0)
+void pppSetUpdatePaused(int paused)
 {
-    g_pppUpdatePaused = a0;
+    g_pppUpdatePaused = paused;
 }
 
 void pppDumpHeap(HHead *h) {

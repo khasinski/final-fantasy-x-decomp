@@ -529,7 +529,7 @@ void yiAnim_UpdateAll(void *arg0)
     float r;
     float f;
 
-    s->wBCB24 = s->wBCB20;
+    s->packetCursor = s->packetBuffer;
     if (g_YiUseVCount == 0) {
         t = yiGetFCount();
     } else {
