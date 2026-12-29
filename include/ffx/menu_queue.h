@@ -92,8 +92,8 @@ typedef struct PadBlock {
     /* 0x1C */ u16 repeat2;
     /* 0x1E */ u8 leftX; /* left stick, 0x80 is the centre */
     /* 0x1F */ u8 leftY;
-    /* 0x20 */ u8 b20; /* reset to 0x80 like the stick, never read */
-    /* 0x21 */ u8 b21;
+    /* 0x20 */ u8 rightX; /* right stick by its place and its centre 0x80, never read */
+    /* 0x21 */ u8 rightY;
     /* 0x22 */ u16 stickHold; /* buttons, with the left stick as direction keys */
     /* 0x24 */ u16 stickTrigger;
     /* 0x26 */ u16 stickRepeat;
@@ -578,6 +578,6 @@ void TkMn2GetStatusWeaponMesPos(s16 *dst, int shifted);
 
 
 
-void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *messages, int arg4, AtelDbgWork *dbg);
+void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *messages, int scriptFlags, AtelDbgWork *dbg);
 
 #endif

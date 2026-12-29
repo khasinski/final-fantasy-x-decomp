@@ -518,7 +518,7 @@ s32 SndSqsSePlayStatus(int v);
 s32 SndGetDataSendingFlag(void);
 s32 SndGetStandbyBusy(void);
 s32 SndSyncStandby(s32 wait);
-void func_002D5F18(void);
+void SndPrintStatus(void);
 s32 SndSqsVagStreamingPlayState(void);
 void SndSetStraightStreamDigitalMode(int a);
 void SndSetSoundMode(s32 mode);

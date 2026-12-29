@@ -109,7 +109,7 @@ int SqsSpuVoiceSetDryWet(int a, int b);
 int *SqsGetSeTrackCmdCounts(int a);
 int SqsClearSeTrackCmdCounts(void);
 int SqsSeTrackElapsedTime(void);
-int func_00253C60(int a);
+int SqsSpuReadVoice0Volume(int unused);
 int SqsIopSoundInfoRequest(int a);
 int *SqsGetSpuMemoryMap(void);
 int *SqsGetIopMemoryMap(void);

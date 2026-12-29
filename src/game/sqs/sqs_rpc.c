@@ -108,6 +108,7 @@ enum {
     SQS_RPC_SE_BLOCK_PLAYING,
     SQS_RPC_SE_STATUS,
     SQS_RPC_DIGITAL_FRAME_PACK = 0x11,
+    SQS_RPC_NOP = 0x13,                 /* the handler of the sound driver is empty */
     SQS_RPC_INFO_REQUEST = 0x15,
     SQS_RPC_SPU_MEMORY_MAP,
     SQS_RPC_IOP_MEMORY_MAP,
@@ -121,6 +122,7 @@ enum {
     SQS_RPC_SE_TRACK_COUNTS,
     SQS_RPC_SE_TRACK_COUNTS_CLEAR,
     SQS_RPC_SE_TRACK_TIME,
+    SQS_RPC_SPU_VOICE0_VOLUME,
     SQS_RPC_PRINT_SE_SEPARATE_INFO = 0x23,
     SQS_RPC_PRINT_WAVE_INFO,
     SQS_RPC_PRINT_MUSIC_INFO,
@@ -987,10 +989,10 @@ void SqsStraightStreamingDigitalFramePack(int append, int block) {
     Sqs_CallRpc(SQS_RPC_DIGITAL_FRAME_PACK, 0);
 }
 
-void func_00252F10(int a, int b) {
+void SqsRpc13Nop(int a, int b) {
     g_SqsRpcSendBuf[0] = a;
     g_SqsRpcSendBuf[1] = b;
-    Sqs_CallRpc(0x13, 0);
+    Sqs_CallRpc(SQS_RPC_NOP, 0);
 }
 
 void SqsStraightStreamingStop(void)
@@ -1407,10 +1409,11 @@ int SqsSeTrackElapsedTime(void)
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00253C60(int a)
+/* The sound driver reads both volume registers of voice 0, drops them and returns 0. */
+int SqsSpuReadVoice0Volume(int unused)
 {
-    *g_SqsRpcSendBuf = a;
-    Sqs_CallRpc(0x22, 1);
+    *g_SqsRpcSendBuf = unused;
+    Sqs_CallRpc(SQS_RPC_SPU_VOICE0_VOLUME, 1);
     return *g_SqsRpcRecvBuf;
 }
 
@@ -1535,11 +1538,11 @@ int SqsInitIop(int pcFlag)
 #ifndef FFX_PARTIAL_EE
 /* The two SIF RPC clients use separate send and reply buffers. The command
  * batch starts empty, with the write cursor at its first packet. */
-extern int D_0069C000[], D_0069C400[], D_0069C800[], D_0069C840[];
-int *g_SqsRpcSendBuf PAL_DATA("sqs_send") = D_0069C000;
-int *g_SqsStandbyRpcSendBuf PAL_DATA("sqs_standby_send") = D_0069C800;
-int *g_SqsRpcRecvBuf PAL_DATA("sqs_receive") = D_0069C400;
-int *g_SqsStandbyRpcRecvBuf PAL_DATA("sqs_standby_receive") = D_0069C840;
+extern int g_SqsRpcSendArea[], g_SqsRpcRecvArea[], g_SqsStandbyRpcSendArea[], g_SqsStandbyRpcRecvArea[];
+int *g_SqsRpcSendBuf PAL_DATA("sqs_send") = g_SqsRpcSendArea;
+int *g_SqsStandbyRpcSendBuf PAL_DATA("sqs_standby_send") = g_SqsStandbyRpcSendArea;
+int *g_SqsRpcRecvBuf PAL_DATA("sqs_receive") = g_SqsRpcRecvArea;
+int *g_SqsStandbyRpcRecvBuf PAL_DATA("sqs_standby_receive") = g_SqsStandbyRpcRecvArea;
 SqsCmdPkt *g_SqsCmdPacketBase PAL_DATA("sqs_cmd_base") = (SqsCmdPkt *)g_SqsIopCmdSendBuf;
 SqsCmdPkt *g_SqsCmdPacketCursor PAL_DATA("sqs_cmd_cursor") = (SqsCmdPkt *)g_SqsIopCmdSendBuf;
 

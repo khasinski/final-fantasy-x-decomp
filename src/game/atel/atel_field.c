@@ -1179,7 +1179,7 @@ void AtelForceMusicAllStop(void)
     SndMusicStop(playingMusic);
     SndMusicClear(playingMusic);
     SndSepClearAll();
-    func_002D7C28(-1);
+    SndClearWave(-1);
 }
 
 void AtelForceStopEffectOvl(void)

@@ -4076,6 +4076,10 @@ D_0069BFC0	g_SqsIopMusicBufAddr	ps2	agent-descr	high	SIF dst for music/SE
 D_0069BFC4	g_SqsIopWaveBufAddr	ps2	agent-descr	high	dst for wave data
 D_0069BFC8	g_SqsStraightStreamAreaSize	ps2	agent-descr	high	setter
 D_0069BFCC	g_SqsIopShoutBufAddr	ps2	agent-descr	high	shout dma dst
+D_0069C000	g_SqsRpcSendArea	ps2	agent-review	high	send buffer of the main RPC, g_SqsRpcSendBuf points at it
+D_0069C400	g_SqsRpcRecvArea	ps2	agent-review	high	receive buffer of the main RPC, g_SqsRpcRecvBuf points at it
+D_0069C800	g_SqsStandbyRpcSendArea	ps2	agent-review	high	send buffer of the standby RPC, g_SqsStandbyRpcSendBuf points at it
+D_0069C840	g_SqsStandbyRpcRecvArea	ps2	agent-review	high	receive buffer of the standby RPC, g_SqsStandbyRpcRecvBuf points at it
 D_0069C880	g_SqsIopCmdReply	ps2	agent-descr	high	rpc recv buffer
 D_0069C8C0	g_SqsSifDmaId	ps2	agent-review	high	sceSifSetDma id, polled with sceSifDmaStat in SqsSifDmaState
 D_0069C8C4	g_SqsStraightPlaybackIndex	ps2	agent-descr	high	role clear from users' code

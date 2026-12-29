@@ -1749,7 +1749,7 @@ void TkMenuStart(int request)
 void AtelInitTotalMenuHookStub(void) {
 }
 
-u32 func_00245458(void) { return MENU_SA_TASK_END; }
+u32 TkMenuGetSaTaskEnd(void) { return MENU_SA_TASK_END; }
 
 u32 TkMenuGetWorkAdrs(void) { return TO_BUF_TK_MENU_ADDR; }
 

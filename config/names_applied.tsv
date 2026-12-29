@@ -15572,6 +15572,10 @@
 0x0069BFC4	D_0069BFC4	g_SqsIopWaveBufAddr	data	bss
 0x0069BFC8	D_0069BFC8	g_SqsStraightStreamAreaSize	data	bss
 0x0069BFCC	D_0069BFCC	g_SqsIopShoutBufAddr	data	bss
+0x0069C000	D_0069C000	g_SqsRpcSendArea	data	bss
+0x0069C400	D_0069C400	g_SqsRpcRecvArea	data	bss
+0x0069C800	D_0069C800	g_SqsStandbyRpcSendArea	data	bss
+0x0069C840	D_0069C840	g_SqsStandbyRpcRecvArea	data	bss
 0x0069C880	D_0069C880	g_SqsIopCmdReply	data	bss
 0x0069C8C0	D_0069C8C0	g_SqsSifDmaId	data	bss
 0x0069C8C4	D_0069C8C4	g_SqsStraightPlaybackIndex	data	bss

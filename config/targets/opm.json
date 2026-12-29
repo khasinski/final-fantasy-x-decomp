@@ -9142,7 +9142,7 @@
       "start": "0x2d9f70",
       "size": "0xc"
     },
-    "func_002D5F18": {
+    "SndPrintStatus": {
       "unit": "game/snd/snd_main",
       "start": "0x2da160",
       "size": "0x8"

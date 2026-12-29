@@ -31,9 +31,10 @@ void TOBtlInitAnm(void)
     g_TOBtlMainWinFirstOpen = 1;
 }
 
-/* The constant-return functions between the callback blocks have no known
- * callers. TOBtlSetCallback below installs only the named handlers. */
-int func_00210350(void)
+/* No window has an animation buffer here. No known caller, like the TODrawOpen and TODrawClose functions below:
+ * TOBtlSetCallback installs only the TODrawWait ones. Every window has its functions in the same order: open, wait,
+ * close, and the drawing for each of these states. */
+int TOBtlSearchFreeAnmBuff(void)
 {
     return -1;
 }
@@ -339,7 +340,7 @@ int TOCloseBtlWinMain(BattleMenuWindow *window)
     return 1;
 }
 
-int func_00210A30(void)
+int TODrawOpenBtlWinMainNop(void)
 {
     return 0;
 }
@@ -394,7 +395,7 @@ int TODrawWaitBtlWinMain(BattleMenuWindow *window)
     return 0;
 }
 
-int func_00210D10(void)
+int TODrawCloseBtlWinMainNop(void)
 {
     return 0;
 }
@@ -418,7 +419,7 @@ int TOCloseBtlWinLeft(BattleMenuWindow *window)
     return 1;
 }
 
-int func_00210D90(void)
+int TODrawOpenBtlWinLeftNop(void)
 {
     return 0;
 }
@@ -450,7 +451,7 @@ int TODrawWaitBtlWinLeft(BattleMenuWindow *window)
     NO_RESULT;
 }
 
-int func_00210F58(void)
+int TODrawCloseBtlWinLeftNop(void)
 {
     return 0;
 }
@@ -556,7 +557,7 @@ int TOCloseBtlWinRight(BattleMenuWindow *window)
     return 1;
 }
 
-int func_00211518(void)
+int TODrawOpenBtlWinRightNop(void)
 {
     return 0;
 }
@@ -588,7 +589,7 @@ int TODrawWaitBtlWinRight(BattleMenuWindow *window)
     NO_RESULT;
 }
 
-int func_002116E0(void)
+int TODrawCloseBtlWinRightNop(void)
 {
     return 0;
 }
@@ -704,7 +705,7 @@ int TOCloseBtlWinSub(BattleMenuWindow *window)
     return 1;
 }
 
-int func_00211CB0(void)
+int TODrawOpenBtlWinSubNop(void)
 {
     return 0;
 }
@@ -736,7 +737,7 @@ int TODrawWaitBtlWinSub(BattleMenuWindow *window)
     NO_RESULT;
 }
 
-int func_00211E78(void)
+int TODrawCloseBtlWinSubNop(void)
 {
     return 0;
 }
@@ -867,7 +868,7 @@ int TOCloseBtlWinSummon(BattleMenuWindow *window)
     return 1;
 }
 
-int func_002123B0(void)
+int TODrawOpenBtlWinSummonNop(void)
 {
     return 0;
 }
@@ -898,7 +899,7 @@ s32 TODrawWaitBtlWinSummon(BattleMenuWindow *window)
     return 0;
 }
 
-int func_002124F0(void)
+int TODrawCloseBtlWinSummonNop(void)
 {
     return 0;
 }
@@ -922,7 +923,7 @@ int TOCloseBtlWinWeapon(BattleMenuWindow *window)
     return 1;
 }
 
-int func_00212570(void)
+int TODrawOpenBtlWinWeaponNop(void)
 {
     return 0;
 }
@@ -947,7 +948,7 @@ s32 TODrawWaitBtlWinWeapon(BattleMenuWindow *window)
     return 0;
 }
 
-int func_00212638(void)
+int TODrawCloseBtlWinWeaponNop(void)
 {
     return 0;
 }
@@ -971,7 +972,7 @@ int TOCloseBtlWinPrepare(BattleMenuWindow *window)
     return 1;
 }
 
-int func_002126B8(void)
+int TODrawOpenBtlWinPrepareNop(void)
 {
     return 0;
 }
@@ -1003,7 +1004,7 @@ int TODrawWaitBtlWinPrepare(BattleMenuWindow *window)
     NO_RESULT;
 }
 
-int func_00212880(void)
+int TODrawCloseBtlWinPrepareNop(void)
 {
     return 0;
 }
@@ -1109,7 +1110,7 @@ int TOCloseBtlWinInputGil(BattleMenuWindow *window)
     return 1;
 }
 
-int func_00212BF0(void)
+int TODrawOpenBtlWinInputGilNop(void)
 {
     return 0;
 }

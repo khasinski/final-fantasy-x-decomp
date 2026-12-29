@@ -35,8 +35,8 @@ void TOInitPadData(void)
     memset(&toPad, 0, 0x40);
     toPad.leftX = 0x80;
     toPad.leftY = 0x80;
-    toPad.b20 = 0x80;
-    toPad.b21 = 0x80;
+    toPad.rightX = 0x80;
+    toPad.rightY = 0x80;
 }
 
 /* Head of a font file; the names are guessed from TOFTCTransfer, offsets count from the head. */

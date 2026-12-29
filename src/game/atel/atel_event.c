@@ -1351,7 +1351,7 @@ void AtelEventRemove(void) {
         ATEL_TRACE(g_AtelTraceRemoveSound2);
         AtelClearCtrlSepHeader(ATEL_EVENT_CTRL);
         ATEL_TRACE(g_AtelTraceRemoveWave);
-        func_002D7C28(-2);
+        SndClearWave(-2);
         ATEL_TRACE(g_AtelTraceRemoveCtrl);
         AtelClearCtrlWorkActive(ATEL_EVENT_CTRL);
     }

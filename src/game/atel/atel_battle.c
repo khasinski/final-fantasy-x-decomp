@@ -1641,7 +1641,7 @@ void AtelResetForSoftReset(void)
     }
     SndSepClearAll();
     AtelStopSoundAll();
-    func_002D7C28(-2);
+    SndClearWave(-2);
     AtelClearSepLoadCount();
     AtelClearSepGroupMask();
     SndStopStream();
@@ -1702,7 +1702,7 @@ void AtelResetForGameOver(void) {
     AtelRegistMusicNumber(ATEL_MUSIC_NONE);
     SndSepClearAll();
     AtelStopSoundAll();
-    func_002D7C28(-2);
+    SndClearWave(-2);
     AtelClearSepLoadCount();
     AtelClearSepGroupMask();
     AtelSetMovieState(ATEL_MOVIE_RELEASE);

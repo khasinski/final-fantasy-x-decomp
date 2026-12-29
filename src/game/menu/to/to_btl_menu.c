@@ -1091,11 +1091,11 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *window)
     }
 }
 
-void func_00216EE8(void)
+void _TOBtlDrawStdCursor(void)
 {
 }
 
-void func_00216EF0(void)
+void _TOBtlNothing(void)
 {
 }
 

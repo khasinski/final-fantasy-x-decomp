@@ -147,7 +147,7 @@ extern char g_SndStatusFmt[], g_SndSyncStandbyFmt[], g_SndReadShoutFmt[], g_SndR
 extern char g_SndReadVoiceFmt[], g_SndSendingFmt[];
 #endif
 
-void func_002D5F18(void) {
+void SndPrintStatus(void) {
     SND_TRACE(g_SndStatusFmt, g_SndStandbyBusy);
     SND_TRACE(g_SndSyncStandbyFmt, SndSyncStandby(0));
     SND_TRACE(g_SndReadShoutFmt, g_SndShoutStreamBusy);

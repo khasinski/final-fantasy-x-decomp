@@ -28,7 +28,7 @@
 #define MENU_ATEL_TEXT       ((AtelTextEntry *)0x1D3EB00)
 #define MENU_SA_TASK_WORK    ((SaTaskGroup *)0x1D46B00)
 #define MENU_SA_TASK_SIZE    0x8000
-#define MENU_SA_TASK_END     0x1D4EB00                     /* returned by func_00245458, no user known */
+#define MENU_SA_TASK_END     0x1D4EB00                     /* returned by TkMenuGetSaTaskEnd, which has no known caller */
 #define SYS_TBL_IMPORTANT    ((u16 *)0x1D56B00)            /* ids of the important items, 0x200 entries */
 #define SYS_TBL2             ((u16 *)0x1D56F00)            /* numbers for the rows of SYS_TBL, 0x200 entries */
 #define SYS_TBL              ((MenuListRow *)0x1D57300)    /* list of the open menu, 0x200 rows */

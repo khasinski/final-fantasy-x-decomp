@@ -44,8 +44,8 @@ enum {
     SHAPE_CTB_TARGET_MARK = 0x1d6
 };
 
-/* The unnamed callback stubs in this block have no known callers. */
-int func_00212EA8(void)
+/* The drawing functions for an opening or closing window have no known callers. */
+int TODrawCloseBtlWinInputGilNop(void)
 {
     return 0;
 }
@@ -67,7 +67,7 @@ int TOCloseBtlWinTarget(BattleMenuWindow *window)
     return 1;
 }
 
-int func_00212F00(void)
+int TODrawOpenBtlWinTargetNop(void)
 {
     return 0;
 }
@@ -78,7 +78,7 @@ int TODrawWaitBtlWinTarget(BattleMenuWindow *window)
     return 0;
 }
 
-int func_00212F28(void)
+int TODrawCloseBtlWinTargetNop(void)
 {
     return 0;
 }
@@ -603,7 +603,7 @@ int TOCloseBtlWinChange(BattleMenuWindow *window)
     return 1;
 }
 
-int func_00214318(void)
+int TODrawOpenBtlWinChangeNop(void)
 {
     return 0;
 }

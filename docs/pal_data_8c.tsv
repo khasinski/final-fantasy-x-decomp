@@ -80,7 +80,7 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x30e078	g_MenuHelpDrawFunc	4	2	table	game/sa/sa_menu.c	4	menu_list_draw is slot +8 of SaMenuSetup. TkMenuHelpDrawExt calls g_MenuHelpDrawFunc.
 0x30e07c	g_HddMenuFunc	4	3	table	game/sa/sa_menu.c	4	SaMenu_End is slot +12 of SaMenuSetup. External menu code calls it as g_HddMenuFunc.
 0x30e080	g_MenuHelpStartFunc	16	6	table	game/sa/sa_menu.c	16	sa_menu_start takes u32 mode at slot +16, called via int in tk_help.c. Followed by three s32 SaMenuSetup fields dataFile, textureFile and fileGroup. Preserve aliases and use a single typed record.
-0x30e090	g_SaMenuVramBase	4	1	scalar	game/sa/sa_menu.c	4	SaMenu_loadSbinTextures reads the s32 VRAM base at SaMenuSetup.w20. Retain its own external symbol.
+0x30e090	g_SaMenuVramBase	4	1	scalar	game/sa/sa_menu.c	4	SaMenu_loadSbinTextures reads the s32 VRAM base at SaMenuSetup.vramBase. Retain its own external symbol.
 0x30e094	g_HddMenuTexVramBase	4	2	scalar	game/sa/sa_menu.c	4	HddKabe_LoadImage uses the s32 texture base at SaMenuSetup.textureHandle. Do not split off the rest of the record at +0x28 without aliases.
 0x30e930	g_YiVifBaseOffsetPacket	32	9	table	game/yi/yiRender.c	32	r778_pkt reads one quadword header and one payload quadword with FLUSH, MARK, BASE and OFFSET commands.
 0x30e950	g_YiVifFlushPacket	32	6	table	game/yi/yiRender.c	32	r778_pkt reads one quadword header and four VIF commands FLUSH, FLUSH, FLUSHE, FLUSHE.
@@ -187,10 +187,10 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x326f38	g_MenuSaveSjisSpaceSlash	16	4	table	game/menu/tk/tk_save.c	3	MenuSave_FormatNumberSJIS appends a terminated Shift-JIS space. The slash at 0x326f40 is a separate unreferenced string.
 0x326f48	g_MenuSaveSjisBracketOpen	8	2	table	game/menu/tk/tk_save.c	3	MenuSave_DicText appends a terminated Shift-JIS opening bracket.
 0x326f50	g_MenuSaveSjisBracketClose	8	2	table	game/menu/tk/tk_save.c	3	MenuSave_DicText appends a terminated Shift-JIS closing bracket.
-0x327018	g_SqsRpcSendBuf	4	2	scalar	game/sqs/sqs_rpc.c	4	The main sceSifCallRpc call uses an int pointer to D_0069C000 as its send buffer.
-0x32701c	g_SqsStandbyRpcSendBuf	4	2	scalar	game/sqs/sqs_rpc.c	4	The standby sceSifCallRpc call uses an int pointer to D_0069C800 as its send buffer.
-0x327020	g_SqsRpcRecvBuf	4	2	scalar	game/sqs/sqs_rpc.c	4	The main sceSifCallRpc call receives up to 0x400 bytes through an int pointer to D_0069C400.
-0x327024	g_SqsStandbyRpcRecvBuf	4	3	scalar	game/sqs/sqs_rpc.c	4	The standby sceSifCallRpc call receives 0x40 bytes through an int pointer to D_0069C840.
+0x327018	g_SqsRpcSendBuf	4	2	scalar	game/sqs/sqs_rpc.c	4	The main sceSifCallRpc call uses an int pointer to g_SqsRpcSendArea as its send buffer.
+0x32701c	g_SqsStandbyRpcSendBuf	4	2	scalar	game/sqs/sqs_rpc.c	4	The standby sceSifCallRpc call uses an int pointer to g_SqsStandbyRpcSendArea as its send buffer.
+0x327020	g_SqsRpcRecvBuf	4	2	scalar	game/sqs/sqs_rpc.c	4	The main sceSifCallRpc call receives up to 0x400 bytes through an int pointer to g_SqsRpcRecvArea.
+0x327024	g_SqsStandbyRpcRecvBuf	4	3	scalar	game/sqs/sqs_rpc.c	4	The standby sceSifCallRpc call receives 0x40 bytes through an int pointer to g_SqsStandbyRpcRecvArea.
 0x327028	g_SqsCmdPacketBase	4	3	scalar	game/sqs/sqs_rpc.c	4	SqsCmdPkt base pointer to g_SqsIopCmdSendBuf used to compute command queue length.
 0x32702c	g_SqsCmdPacketCursor	4	3	scalar	game/sqs/sqs_rpc.c	4	SqsCmdPkt cursor starts at g_SqsIopCmdSendBuf and resets to the base after a send.
 0x327030	g_SqsAdpcmCoeffTable	40	16	table	game/sqs/sqs_rpc.c	40	SqsAdpcmArrange selects five SqsAdpcmCoeff predictor pairs by the upper nibble of each block.

@@ -21,7 +21,7 @@ void SndSepVolumeFadeOut2(int handle, int a);
 void SndSepPanTranslate(int handle, int a, int b);
 void SndSepStop(int handle);
 void SndSepClearAll(void);
-void func_002D7C28(int unused);
+void SndClearWave(int unused);
 void SndSepClear(int handle);
 int SndSyncTrans(int a);
 int SndSyncWaveTrans(int a);

@@ -26,7 +26,7 @@ void SndSepClearAll(void)
     SqsSeSeparateClear(-1);
 }
 
-void func_002D7C28(int unused) {
+void SndClearWave(int unused) {
 }
 
 void SndSepClear(int handle)
