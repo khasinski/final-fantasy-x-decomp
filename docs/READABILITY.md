@@ -519,3 +519,56 @@ movie is the argument of the function that sets the spindle for streams.
 
 The Japanese release has a different order of sound driver commands, so
 the command ids depend on the release. The RPC numbers are the same.
+
+## Batch 6 · Particle programs and small files
+
+From `c1d833010a`, 37 files: particle programs, trails, the map renderer
+and the remaining small files of the game. The ten counters fell from
+**270 to 123**. Args fell from **265 to 0**. No time was recorded per
+file. Other files changed only because shared fields or registers got names.
+
+| File under src/game | Lines | Offsets | Pointers | func_ | D_ | temp_ | var_ | phi_ | goto | Pins | Barriers | Args | Finding or constraint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| chr/ch_anim.c | 745 → 747 | – | – | – | – | – | – | – | – | – | – | 18 → 0 | Clip playback parameters. |
+| chr/ch_draw_light.c | 273 → 273 | – | – | – | – | 5 → 0 | – | – | – | – | – | 12 → 0 | Light colors and parameters. |
+| chr/ch_draw_tex.c | 264 → 265 | – | 2 → 2 | 1 → 1 | – | 6 → 0 | – | – | – | – | – | 2 → 0 | Texture loading. The two addresses left are VU1 memory and a debug pointer. |
+| chr/ch_func_model.c | 288 → 288 | – | – | – | – | – | 8 → 0 | – | – | – | – | – | Model loop variables. |
+| chr/ch_physics.c | 852 → 853 | – | 8 → 0 | 1 → 1 | 1 → 1 | – | – | – | – | – | – | 1 → 0 | Scratchpad base. Most fields still have offset names. |
+| chr/chr.c | 1726 → 1727 | – | 2 → 2 | – | – | – | – | – | – | 4 → 4 | 2 → 2 | 18 → 0 | Timer registers and parameters. The jumps and pins stay. |
+| chr/tex_anim_old.c | 416 → 416 | – | – | – | – | – | – | – | – | – | – | 17 → 0 | Animation tracks and channels. |
+| hddcopy.c | 1811 → 1811 | 1 → 1 | – | – | – | – | – | – | 9 → 9 | 3 → 3 | 3 → 3 | 7 → 0 | Disk header sizes. The jumps stay. |
+| main/sg_filter.c | 743 → 743 | – | – | – | – | 11 → 0 | – | – | – | – | – | – | Kinds and parameters of the screen filters. |
+| main/sg_main.c | 822 → 822 | – | – | 4 → 4 | – | 5 → 0 | – | – | – | – | – | – | Frame loop variables. |
+| main/sggs_packet.c | 359 → 359 | – | – | – | – | – | – | – | – | – | – | 6 → 0 | Coordinates. |
+| op/opp_anim.c | 962 → 962 | – | – | – | – | – | – | – | 5 → 5 | 4 → 4 | 6 → 6 | 7 → 0 | The scratch word of the effect script. |
+| op/opp_model.c | 940 → 940 | – | – | 2 → 2 | – | – | – | – | – | 4 → 4 | 3 → 3 | 13 → 0 | The scratch word of the effect script. |
+| op/opu/opu_model.c | 1285 → 1285 | – | – | – | – | – | – | – | 4 → 4 | – | – | 12 → 0 | The scratch word of the effect script. |
+| op/opu/opu_unit.c | 1012 → 1012 | – | – | 1 → 1 | – | – | – | – | 3 → 3 | 1 → 1 | – | 6 → 0 | The scratch word of the effect script. |
+| particle/eiProg/pppField.c | 1466 → 1472 | 1 → 1 | – | – | 16 → 16 | 3 → 0 | – | – | 1 → 1 | – | – | 18 → 0 | Spaces, slots and attachments. The data names are shared tables. |
+| particle/eiProg/pppMain.c | 691 → 691 | – | – | – | – | – | – | – | – | 2 → 2 | – | 4 → 0 | Start parameters. Two pins stay. |
+| particle/eiProg/pppMaterial.c | 928 → 957 | 41 → 0 | – | – | – | – | – | – | 1 → 1 | – | 2 → 2 | – | Refraction and bump map types replaced 41 offset reads. |
+| particle/keShapeTrail.c | 454 → 454 | 2 → 2 | – | – | – | – | – | – | 3 → 3 | – | – | 3 → 0 | Slot parameters. |
+| particle/keTrail.c | 2277 → 2285 | 4 → 0 | – | – | – | – | – | – | 3 → 3 | – | – | 26 → 0 | Trail flags, path and ribbon settings. |
+| particle/pppDraw.c | 450 → 419 | 3 → 0 | – | 1 → 1 | – | – | – | – | – | – | – | 11 → 0 | Shape programs use the class and event types. |
+| particle/pppDrawEx.c | 784 → 763 | 6 → 0 | – | – | – | – | – | – | – | – | – | 11 → 0 | Shape programs use the class and event types. Offset keys got a type. |
+| platform/vu0_math.c | 379 → 379 | – | – | – | – | – | – | – | – | – | – | 9 → 0 | Camera matrix parameters. |
+| rc/bg/rcbgGuide.c | 1231 → 1231 | – | – | 1 → 1 | – | – | – | – | – | – | – | 9 → 0 | Guide parameters. |
+| rc/bg/rcbgPSim.c | 356 → 356 | – | – | – | – | – | – | – | – | – | – | 5 → 0 | Particle object parameter. |
+| rc/bg/rcbgScene.c | 482 → 486 | – | – | – | – | – | – | – | – | – | – | 8 → 0 | Layer flags and the two sorted passes. |
+| rc/dt/rcdtRsd2.c | 745 → 745 | – | – | – | – | 9 → 0 | – | – | – | – | – | – | Byte order helpers. |
+| rc/ynBg.c | 783 → 783 | – | – | 3 → 3 | – | – | 12 → 0 | – | – | – | – | – | Loop variables. Most fields still have offset names. |
+| snd/snd_load.c | 324 → 324 | – | – | 1 → 1 | – | – | – | – | – | – | 1 → 1 | 4 → 0 | Buffer parameters. |
+| sqs/read_debug.c | 514 → 514 | – | – | – | – | – | – | – | 1 → 1 | – | – | 4 → 0 | File name parameters. |
+| sqs/sqs_rpc.c | 1549 → 1552 | – | – | 2 → 2 | 8 → 8 | – | – | – | – | – | – | 4 → 0 | The standby callback. A note on the two playing queries. |
+| tk/tk_atel_vector.c | 152 → 152 | – | – | – | – | – | – | – | – | – | – | 4 → 0 | Points of the radius test. |
+| tk/tk_math.c | 821 → 821 | – | – | – | 1 → 1 | – | 17 → 0 | – | – | – | – | – | Loop variables. |
+| yi/yiAnim.c | 665 → 665 | – | – | – | – | – | – | – | – | – | – | 8 → 0 | The render work. |
+| yi/yiMap.c | 1270 → 1270 | – | – | 1 → 1 | – | – | – | – | – | – | 3 → 3 | – | Ripple and read buffer fields. |
+| yi/yiRender.c | 1290 → 1290 | – | – | 2 → 2 | – | – | – | – | – | – | – | 12 → 0 | Buffer sizes, read and packet buffers. Many fields still have offset names. |
+| yi/yiRipple.c | 581 → 582 | – | 2 → 1 | – | – | 8 → 0 | – | – | – | – | – | 6 → 0 | Ripple settings. The value left is a GS register address. |
+| Total | 30690 → 30694 | 58 → 4 | 14 → 5 | 20 → 20 | 26 → 26 | 47 → 0 | 37 → 0 | – | 30 → 30 | 18 → 18 | 20 → 20 | 265 → 0 | |
+
+Two sound driver queries have names that do not fit their behavior. The
+driver marks a separately loaded effect with bit 31 of its number.
+SqsSeSeparatePlaying looks for the number without that bit, and
+SqsSeBlockPlaying sets it. The names stay and a comment says so.
