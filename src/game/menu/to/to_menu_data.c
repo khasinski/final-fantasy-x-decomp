@@ -10,9 +10,9 @@
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
 
-/* Help menu work and GS VRAM block pointers; the other areas are in menu_work_addr.h */
-#define TO_BUF_WORK_ADDR     0x800000
-#define TO_BUF_WORK_SIZE     0x200000
+#include "ffx/menu_work_addr.h"
+
+/* Help menu GS VRAM block pointers. */
 #define TO_VRAM_TBP0         0x2ED0
 #define TO_VRAM_TBP1         0x2ED4
 

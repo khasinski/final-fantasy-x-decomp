@@ -14,6 +14,26 @@
 #include "ffx/gs_psm.h"
 #include "ffx/globals.h"
 #include "ffx/menu_screens.h"
+#include "ffx/menu_vram.h"
+#include "ffx/menu_work_addr.h"
+
+enum {
+    MAP_INIT, MAP_WAIT_DVD, MAP_READ, MAP_UPLOAD, MAP_OPEN, MAP_FADE_IN,
+    MAP_ENABLE_INPUT, MAP_WAIT_CANCEL, MAP_STOP_MARKER, MAP_FADE_OUT, MAP_CLOSE
+};
+
+enum {
+    MAP_FILE_GROUP = 0x12,
+    MAP_IMAGE_FILE = 0x17,
+    MAP_TEXTURE_BLOCK = TO_VRAM_SUMMON_FACE,
+    MAP_LAYER = 7,
+    MAP_OPAQUE = 128,
+    MAP_FADE_STEP = 6,
+    MAP_NEUTRAL_CHANNEL = 128,
+    MAP_NEUTRAL_RGB = 0x808080,
+    MAP_MARKER_Y_OFFSET = 16,
+    MAP_PLACE_ICON = 0xef
+};
 
 #ifdef FFX_MSG_EARLY
 void TOReadMessageFileAsync(int id, void *buf, int unused);
@@ -28,59 +48,59 @@ void TkMenuCtrlWorldMap(Task *window)
     TOMenuGetControlPadRep();
     trigger = TOMenuGetControlPadTrg();
     switch (window->control.step) {
-    case 0:
-        *state = 1;
+    case MAP_INIT:
+        *state = MAP_WAIT_DVD;
         break;
-    case 1:
+    case MAP_WAIT_DVD:
         if (TODVDFileReadPoll() == 0) {
-            *state = 2;
+            *state = MAP_READ;
         }
         break;
-    case 2:
+    case MAP_READ:
 #ifdef FFX_MSG_EARLY
-        TOReadMessageFileAsync(0x17, (void *)0x800000, 0);
+        TOReadMessageFileAsync(MAP_IMAGE_FILE, TO_BUF_WORK, 0);
 #else
-        TODVDFileStartRead(0x12, 0x17, (void *)0x800000);
+        TODVDFileStartRead(MAP_FILE_GROUP, MAP_IMAGE_FILE, TO_BUF_WORK);
 #endif
-        *state = 3;
+        *state = MAP_UPLOAD;
         break;
-    case 3:
+    case MAP_UPLOAD:
         if (TODVDFileReadPoll() == 0) {
-            TOTransImageHL((void *)0x800000, 0x3800, SCE_GS_PSMT8, 0, 0, 0x200, 0x1A0);
-            *state = 4;
+            TOTransImageHL(TO_BUF_WORK, MAP_TEXTURE_BLOCK, SCE_GS_PSMT8, 0, 0, MENU_SCREEN_W, MENU_SCREEN_H);
+            *state = MAP_OPEN;
         }
         break;
-    case 4:
+    case MAP_OPEN:
         TOMenuOpenWorldMapWindow();
-        *state = 5;
+        *state = MAP_FADE_IN;
         break;
-    case 5:
-        if (TkMenuWorldMapWindowWord64() == 0x80) {
-            *state = 6;
+    case MAP_FADE_IN:
+        if (TkMenuWorldMapWindowWord64() == MAP_OPAQUE) {
+            *state = MAP_ENABLE_INPUT;
         }
         break;
-    case 6:
-        *state = 7;
+    case MAP_ENABLE_INPUT:
+        *state = MAP_WAIT_CANCEL;
         break;
-    case 7:
+    case MAP_WAIT_CANCEL:
         if (trigger & OP_PAD_CROSS) {
-            PLAY_SE(0x80000004);
-            *state = 8;
+            PLAY_SE(MENU_SE_CANCEL);
+            *state = MAP_STOP_MARKER;
         }
         break;
-    case 8:
+    case MAP_STOP_MARKER:
         TOSeqStopScene(1, g_TOMenuWorldMapSeqScene30);
-        TkMenuWorldMapWindowSetWord68(-6);
-        *state = 9;
+        TkMenuWorldMapWindowSetWord68(-MAP_FADE_STEP);
+        *state = MAP_FADE_OUT;
         break;
-    case 9:
+    case MAP_FADE_OUT:
         if (TkMenuWorldMapWindowWord64() == 0) {
-            *state = 10;
+            *state = MAP_CLOSE;
         }
         break;
-    case 10:
+    case MAP_CLOSE:
         MenuWorldMap_CloseWindow();
-        TkMenuMainSleepMenu(0x17);
+        TkMenuMainSleepMenu(TK_MENU_WORLD_MAP);
         break;
     }
 }
@@ -113,11 +133,11 @@ Task * TOMenuOpenWorldMapWindow(void)
     window->onRegister = MenuWorldMap_WindowInitNop;
     window->update = Menu_FadeStep;
     window->draw = TOMenuDrawWorldMapWindow;
-    window->layer = 0x7;
-    MENU_MAP(window)->color[0] = 0x80;
-    MENU_MAP(window)->color[1] = 0x80;
-    MENU_MAP(window)->color[2] = 0x80;
-    MENU_MAP(window)->alphaStep = 0x6;
+    window->layer = MAP_LAYER;
+    MENU_MAP(window)->color[0] = MAP_NEUTRAL_CHANNEL;
+    MENU_MAP(window)->color[1] = MAP_NEUTRAL_CHANNEL;
+    MENU_MAP(window)->color[2] = MAP_NEUTRAL_CHANNEL;
+    MENU_MAP(window)->alphaStep = MAP_FADE_STEP;
     TkMenuMainRegistWindow(window);
     return window;
 }
@@ -138,8 +158,8 @@ void Menu_FadeStep(Task *window) {
     if (MENU_MAP(window)->alpha < 0) {
         MENU_MAP(window)->alpha = 0;
     }
-    if (MENU_MAP(window)->alpha > 0x80) {
-        MENU_MAP(window)->alpha = 0x80;
+    if (MENU_MAP(window)->alpha > MAP_OPAQUE) {
+        MENU_MAP(window)->alpha = MAP_OPAQUE;
     }
 }
 
@@ -154,9 +174,9 @@ void TOMenuDrawWorldMapWindow(Task *window)
 
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
-    rgba = (window->data.map.alpha << 24) | 0x808080;
+    rgba = (window->data.map.alpha << 24) | MAP_NEUTRAL_RGB;
     TOMkpUIPicture(0, 0, rgba, rgba);
-    if (window->data.map.alpha == 0x80) {
+    if (window->data.map.alpha == MAP_OPAQUE) {
         int mapX = AtelGetItemMapX();
         int mapY = AtelGetItemMapY();
         int minX;
@@ -167,7 +187,7 @@ void TOMenuDrawWorldMapWindow(Task *window)
 
         if (mapX != 0 || mapY != 0) {
             mapX /= 2;
-            mapY = mapY / 2 - 0x10;
+            mapY = mapY / 2 - MAP_MARKER_Y_OFFSET;
             TOSeqStartScene(1, g_TOMenuWorldMapSeqScene30);
             TOSeqSetScenePosByName(1, g_TOMenuWorldMapSeqScene30, mapX, mapY);
         }
@@ -178,12 +198,14 @@ void TOMenuDrawWorldMapWindow(Task *window)
         }
         rightA = g_TkMenuMainPlateAX + g_TkMenuMainPlateAW;
         rightB = g_TkMenuMainPlateBX + g_TkMenuMainPlateBW;
-        minX = (0x200 - (((rightA < rightB) ? rightA : rightB) - minX)) / 2 - minX;
+        minX = (MENU_SCREEN_W - (((rightA < rightB) ? rightA : rightB) - minX)) / 2 - minX;
         TOMkpShapePair(MENU_SHAPE_PLACE_SUB_PLATE_A2, MENU_SHAPE_PLACE_SUB_PLATE_BAR_A2, g_TkMenuMainPlateAX + minX, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
         TOMkpShapePair(MENU_SHAPE_PLACE_PLATE_A2, MENU_SHAPE_PLACE_PLATE_BAR_A2, g_TkMenuMainPlateBX + minX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
-        TOMkpShapeXY(0xEF, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX + minX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
+        TOMkpShapeXY(MAP_PLACE_ICON, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX + minX,
+                     g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
         place = AtelGetPlaceId();
 #ifdef FFX_MSG_EARLY
+        /* Early EE builds pass only the place. The later call sets a1 as well. */
         placeName = EE_PROTO(u8 *(*)(int), AtelGetSaveDicName)(place HOST_ONLY(, 0));
 #else
         placeName = AtelGetSaveDicName(place, MsGetSaveConfigEnglish());

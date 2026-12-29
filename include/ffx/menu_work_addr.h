@@ -1,6 +1,11 @@
 #ifndef FFX_MENU_WORK_ADDR_H
 #define FFX_MENU_WORK_ADDR_H
 
+/* File staging area, also used for the world map texture upload. */
+#define TO_BUF_WORK_ADDR     0x800000
+#define TO_BUF_WORK_SIZE     0x200000
+#define TO_BUF_WORK          ((void *)TO_BUF_WORK_ADDR)
+
 /* Fixed work memory of the menus, between the battle overlay and the end of main memory. The original has the
    addresses as numbers in the code; the names are guessed from the use. The include of the type is up to the user.
    TO_BUF_*: integer addresses, see to_menu_data.c. The packet areas belong to TOSetPktBuffAdrs. */
