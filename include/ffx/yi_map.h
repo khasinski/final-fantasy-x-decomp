@@ -2,6 +2,7 @@
 #define FFX_Q3_H
 
 #include "common.h"
+#include "ffx/vec4.h"
 #include "ffx/rcef_obj.h"
 #include "ffx/types.h"
 #include "ffx/globals.h"
@@ -220,9 +221,7 @@ typedef struct YiRgba {
 } YiRgba;
 
 /* 4x4 matrix, 8-byte aligned: copied with 64-bit moves */
-typedef struct YiMatrix {
-    float m[4][4];
-} __attribute__((aligned(8))) YiMatrix;
+typedef Matrix4 YiMatrix;
 
 /* One of YiRenderWork.objects, and its parts */
 typedef struct YiSub180618 {
