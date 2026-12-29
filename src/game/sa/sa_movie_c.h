@@ -22,7 +22,7 @@ static inline s16 saAddSaturated(s16 a, s16 b)
     return sum > 0x7FFF ? 0x7FFF : sum < -0x8000 ? -0x8000 : sum;
 }
 
-/* 0..255. MovWork.q50 holds eight times the limit 0x7F00: adding it saturates large values (signed), subtracting it cuts
+/* 0..255. MovWork.sampleLimit holds eight times the limit 0x7F00: adding it saturates large values (signed), subtracting it cuts
  * negative ones (unsigned). */
 static inline u8 saPackSample(s16 value, const u16 *limit)
 {
@@ -67,7 +67,7 @@ void SaMovAddMotionPrediction(void *context)
     MovWork *work = context;
     const SaMacroblock *residual = (const SaMacroblock *)work->decodedPtr;
     SaPackedMacroblock *out = (SaPackedMacroblock *)work->outputPtr;
-    const u16 *limit = (const u16 *)&work->q50;
+    const u16 *limit = (const u16 *)work->sampleLimit;
     const s16 *corner[4];
     int plane;
     int i;
@@ -92,7 +92,7 @@ void SaMovPackDecodedToU8(void *context, int offset)
 {
     MovWork *work = context;
     const u8 *in = work->decodedPtr;
-    const u16 *limit = (const u16 *)&work->q50;
+    const u16 *limit = (const u16 *)work->sampleLimit;
     u8 *out = work->outputPtr;
     int groups = offset + 24;
     int i;

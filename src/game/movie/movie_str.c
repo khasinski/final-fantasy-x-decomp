@@ -1391,8 +1391,8 @@ void IpuInitBlockPointers(void)
     w->blk[2] = w->reference[2];
     w->blk[3] = w->reference[3];
     w->q48 = 0x8000800080008000;
-    w->q50 = 0x7F007F007F007F00;
-    w->q58 = 0x7F007F007F007F00;
+    w->sampleLimit[0] = 0x7F007F007F007F00;
+    w->sampleLimit[1] = 0x7F007F007F007F00;
 }
 
 extern u8 g_MovClutBufA[];

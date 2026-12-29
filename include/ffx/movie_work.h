@@ -105,7 +105,8 @@ typedef struct MovWork {
     u8 *blk[4];
     s32 motionX, motionY;
     u8 pad18[0x28];
-    u64 q40, q48, q50, q58;
+    u64 q40, q48;
+    u64 sampleLimit[2]; /* eight times 0x7F00, see saPackSample */
     u8 *decodedPtr, *outputPtr, *referencePtr;
     u8 pad6C[4];
     u8 decoded[0x300];

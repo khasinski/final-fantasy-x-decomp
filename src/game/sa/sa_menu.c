@@ -124,11 +124,11 @@ typedef struct {
     s32 dataFile;     /* file numbers in the group, names guessed from sa_menu_start */
     s32 textureFile;
     s32 fileGroup;    /* by language */
-    s32 w20;
+    s32 vramBase;     /* g_SaMenuVramBase */
     s32 textureHandle;
     sptr (**fn)(int); /* number or text address */
     void (**setFuncs)(int, int);
-    s32 w30;
+    s32 extraFile;    /* third file number, never read */
     void (**actionFuncs)(int);
 } SaMenuSetup;
 
@@ -1605,7 +1605,7 @@ void sa_menu_start(u32 mode)
     case 0:
         _to_g_HddMenuEnterFunc.dataFile = 1;
         _to_g_HddMenuEnterFunc.textureFile = 2;
-        _to_g_HddMenuEnterFunc.w30 = 3;
+        _to_g_HddMenuEnterFunc.extraFile = 3;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
         _to_g_HddMenuEnterFunc.setFuncs = g_SaMenuSetFuncTable;
         _to_g_HddMenuEnterFunc.actionFuncs = g_SaMenuActionFuncTable;
@@ -1613,7 +1613,7 @@ void sa_menu_start(u32 mode)
     case 1:
         _to_g_HddMenuEnterFunc.dataFile = 4;
         _to_g_HddMenuEnterFunc.textureFile = 5;
-        _to_g_HddMenuEnterFunc.w30 = 6;
+        _to_g_HddMenuEnterFunc.extraFile = 6;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
         _to_g_HddMenuEnterFunc.setFuncs = g_SaMenuSetFuncTable;
         _to_g_HddMenuEnterFunc.actionFuncs = g_SaMenuActionFuncTable;
@@ -1621,7 +1621,7 @@ void sa_menu_start(u32 mode)
     case 2:
         _to_g_HddMenuEnterFunc.dataFile = 7;
         _to_g_HddMenuEnterFunc.textureFile = 8;
-        _to_g_HddMenuEnterFunc.w30 = 9;
+        _to_g_HddMenuEnterFunc.extraFile = 9;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
         _to_g_HddMenuEnterFunc.setFuncs = g_SaMenuSetFuncTable;
         _to_g_HddMenuEnterFunc.actionFuncs = g_SaMenuActionFuncTable;
@@ -1629,7 +1629,7 @@ void sa_menu_start(u32 mode)
     case 3:
         _to_g_HddMenuEnterFunc.dataFile = 10;
         _to_g_HddMenuEnterFunc.textureFile = 11;
-        _to_g_HddMenuEnterFunc.w30 = 12;
+        _to_g_HddMenuEnterFunc.extraFile = 12;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
         _to_g_HddMenuEnterFunc.setFuncs = g_SaMenuSetFuncTable;
         _to_g_HddMenuEnterFunc.actionFuncs = g_SaMenuActionFuncTable;
@@ -1637,7 +1637,7 @@ void sa_menu_start(u32 mode)
     case 4:
         _to_g_HddMenuEnterFunc.dataFile = 13;
         _to_g_HddMenuEnterFunc.textureFile = 14;
-        _to_g_HddMenuEnterFunc.w30 = 0;
+        _to_g_HddMenuEnterFunc.extraFile = 0;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
         _to_g_HddMenuEnterFunc.setFuncs = g_SaMenuSetFuncTable;
         _to_g_HddMenuEnterFunc.actionFuncs = g_SaMenuActionFuncTable;
@@ -2300,7 +2300,7 @@ SaMenuSetup _to_g_HddMenuEnterFunc PAL_DATA("sa_setup") = {
     .dataFile = 1,
     .textureFile = 2,
     .fileGroup = 0x30,
-    .w20 = 0x2f00,
+    .vramBase = 0x2f00,
     .textureHandle = 0x38fc
 };
 #endif

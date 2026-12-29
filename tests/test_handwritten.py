@@ -112,7 +112,7 @@ static void load(const u8 *ee)
     int i;
     work.motionX = *(s32 *)(ee + 0x10);
     work.motionY = *(s32 *)(ee + 0x14);
-    __builtin_memcpy(&work.q50, ee + 0x50, 16);
+    __builtin_memcpy(work.sampleLimit, ee + 0x50, 16);
     __builtin_memcpy(work.decoded, ee + 0x70, 0x300 + 0x180 + 0xC00);
     work.decodedPtr = work.decoded;
     work.outputPtr = work.output;
