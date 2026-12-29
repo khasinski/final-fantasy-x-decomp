@@ -4,4 +4,4 @@
  * and sound on its target and then the damage. After the last hit the model fades out. */
 #define EFFECT_SETUP reaper_effect_setup
 #define EFFECT_COUNT 8
-#include "shared/effect_setup.inc"
+#include "families/death_magic/sound_and_ring_init.inc"

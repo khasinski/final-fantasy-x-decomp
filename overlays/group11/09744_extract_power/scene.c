@@ -11,4 +11,4 @@
 #define EXTRACT_PART 3
 #define EXTRACT_SOUND_FIRST
 #define EXTRACT_DRAW_WAITS
-#include "shared/extract_effect.inc.c"
+#include "families/distillers/extract_effect.inc.c"

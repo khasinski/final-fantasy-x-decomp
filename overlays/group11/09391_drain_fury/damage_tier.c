@@ -1,4 +1,4 @@
-#include "shared/drain_fury_effect_runtime.h"
+#include "families/fury/fury_packet_globals.h"
 /* 09391 rank helper (112 B). */
 
 

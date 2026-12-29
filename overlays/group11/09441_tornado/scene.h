@@ -4,7 +4,7 @@
 #include "shared/motion/motion_sequence.h"
 #include "shared/sound/sound_and_fade.h"
 #include "shared/particle/particle_emit_types.h"
-#include "shared/target_track.h"
+#include "families/bushido/target_track.h"
 
 /* The orbit and return callbacks reuse the same eight transform records. */
 typedef struct {

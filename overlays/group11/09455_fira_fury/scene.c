@@ -1,6 +1,6 @@
 /* Effect 09455 (Fira Fury): scene task that throws all hits of the attack one by one. The number of hits comes from
  * the damage records of the targets, and each hit picks its target at random, weighted by the hits that are still
- * left for it. Each hit is a burst with a random size, started by the helper in shared/heat_blaster_burst_start.c, which applies
+ * left for it. Each hit is a burst with a random size, started by the helper in families/elemental_magic/heat_blaster_burst_start.c, which applies
  * its damage a quarter of a second later. The light of the battle map is halved until the last hit. */
 /* 09455: Fira Fury, scene task. The hits are the bursts of Heat Blaster. */
 #include "shared/particle/burst_work.h"

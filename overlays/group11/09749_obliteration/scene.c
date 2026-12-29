@@ -8,7 +8,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09749
  * Load base: 0x01B00000, .text: 0x01B00618..0x01B019A8 (20 functions)
  */
-#include "shared/oef_particle_slot.h"
+#include "families/penance/oef_particle_slot.h"
 #include "shared/draw/packet/fade_quad_packet.h"
 #include "ffx/gs_env.h"
 
@@ -178,11 +178,11 @@ void obliteration_fb_fade_quad_step(int cur, int start, int fadeIn, int holdEnd,
     }
 }
 
-#include "shared/oef_slot_start.inc.c"
+#include "families/penance/oef_slot_start.inc.c"
 
 #define SHARED_FN particle_slot_update_active
 #define SHARED_S1 g_particle_heap_mgr
-#include "shared/particle_slot_update_active.inc.c"
+#include "families/penance/particle_slot_active_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 

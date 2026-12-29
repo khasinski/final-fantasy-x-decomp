@@ -60,7 +60,7 @@
     ]
   },
   {
-    "src": "../../shared/trail_flight.c",
+    "src": "../../families/drain/trail_flight.c",
     "containers": [
       9177,
       9179

@@ -522,7 +522,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_line_2d.c",
+    "src": "../../families/death_magic/line_2d_draw.c",
     "containers": [
       9142,
       9395
@@ -565,7 +565,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_axes_3d.c",
+    "src": "../../families/death_magic/axes_3d_draw.c",
     "containers": [
       9142,
       9395
@@ -614,7 +614,7 @@
     ]
   },
   {
-    "src": "../../shared/spline_segment.c",
+    "src": "../../families/death_magic/spline_segment.c",
     "containers": [
       9142,
       9395
@@ -933,7 +933,7 @@
     ]
   },
   {
-    "src": "../../shared/reaper_spline_editor.c",
+    "src": "../../families/death_magic/reaper_spline_editor.c",
     "containers": [
       9142,
       9395
@@ -997,7 +997,7 @@
     ]
   },
   {
-    "src": "../../shared/transform_editor.c",
+    "src": "../../families/death_magic/transform_editor.c",
     "containers": [
       9142,
       9395

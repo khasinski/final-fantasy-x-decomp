@@ -5,11 +5,11 @@
 /* The earlier effect cues two sounds without playing them or changing model visibility. */
 #include "shared/particle/particle_resource_bindings.h"
 #include "ffx/particle_step.h"
-#include "shared/penance_actor.h"
+#include "families/penance/penance_actor.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09751
  * Load base: 0x01B00000, .text: 0x01B00698..0x01B00F08 (14 functions)
  */
-#include "shared/oef_particle_slot.h"
+#include "families/penance/oef_particle_slot.h"
 
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
@@ -99,11 +99,11 @@ void penance_actor_set_motion(PenanceActor *actor, int motion)
     }
 }
 
-#include "shared/oef_slot_start.inc.c"
+#include "families/penance/oef_slot_start.inc.c"
 
 #define SHARED_FN particle_slot_update_active
 #define SHARED_S1 g_particle_heap_mgr
-#include "shared/particle_slot_update_active.inc.c"
+#include "families/penance/particle_slot_active_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 

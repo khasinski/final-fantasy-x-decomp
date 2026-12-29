@@ -3,7 +3,7 @@
  * the second sound at 0.1 seconds, applies the damage at 0.8 and brings the map light back at 2 seconds. The
  * underwater version is 09135. */
 #include "shared/ego/objects.h"
-#include "shared/elemental_spell.h"
+#include "families/elemental_spells/elemental_spell.h"
 
 extern void firaga_task(EgoTaskCall *);
 

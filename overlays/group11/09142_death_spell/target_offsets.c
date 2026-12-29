@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/reaper_scene_globals.h"
+#include "families/death_magic/reaper_scene_globals.h"
 extern float g_camera_point_distance;
 extern float g_target_thickness_bias;
 extern int g_caster_id;

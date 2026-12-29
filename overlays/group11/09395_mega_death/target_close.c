@@ -1,7 +1,7 @@
 #include "shared/particle/particle_step.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/reaper_effect_runtime.h"
+#include "families/death_magic/reaper_scale_globals.h"
 #include "shared/battle/effect_api.h"
 
 extern void *g_reaper_chr;

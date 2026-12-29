@@ -68,7 +68,7 @@
     ]
   },
   {
-    "src": "../../shared/waterga_strike.c",
+    "src": "../../families/elemental_magic/waterga_strike.c",
     "containers": [
       9485,
       9728,

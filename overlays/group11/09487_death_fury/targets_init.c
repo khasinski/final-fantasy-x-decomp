@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/reaper_target.h"
+#include "families/death_magic/reaper_target.h"
 
 extern int g_target_count;
 extern u8 *g_target_ids;
@@ -11,5 +11,5 @@ extern int g_hit_started_count;
 
 
 #define SHARED_FN reaper_targets_init
-#include "shared/reaper_target_list_init.inc.c"
+#include "families/death_magic/reaper_target_list_init.inc.c"
 #undef SHARED_FN

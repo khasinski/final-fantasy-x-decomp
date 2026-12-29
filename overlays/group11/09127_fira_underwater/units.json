@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_stream_init.c",
+    "src": "../../families/elemental_spells/tier_two_stream_init.c",
     "containers": [
       9126,
       9127,

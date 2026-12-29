@@ -47,7 +47,7 @@ Widać to w [09053](overlays/shared/battle/cast_motion_wait.c) i [09062](overlay
 
 **80 z tych 226 overlayów ma dodatkowy interpreter z 53 operacjami.** We wszystkich tablicach funkcje mają takie same przesunięcia względem pierwszej. W [09206](overlays/shared/script/script_control.c) tablica zaczyna się pod `0x01B00FB0`, a w [09478](overlays/shared/script_flow.c) pod `0x01B01110`. Granice plików C przecinają tę samą rodzinę operacji w różnych miejscach.
 
-Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną, 12 kończy wykonanie, a [24 ustawia głębię ekranu](overlays/shared/script/effect_script_camera.c). [Podstawowa pętla interpretera](overlays/shared/script/script_interpreter.c) występuje 70 razy. [Pozostałe 10 kopii](overlays/shared/shot_script.c) najpierw sprawdza `Sg_GetCurExecFrames`.
+Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną, 12 kończy wykonanie, a [24 ustawia głębię ekranu](overlays/shared/script/effect_script_camera.c). [Podstawowa pętla interpretera](overlays/shared/script/script_interpreter.c) występuje 70 razy. [Pozostałe 10 kopii](overlays/families/wakka_shots/shot_script.c) najpierw sprawdza `Sg_GetCurExecFrames`.
 
 ### 131 — rozszerzenia Opus
 

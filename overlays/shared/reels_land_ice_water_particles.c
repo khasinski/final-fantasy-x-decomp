@@ -10,4 +10,4 @@ extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 #define REELS_ICE_SHAPE 12
 #define REELS_WATER_DROP_SHAPE 16
 #define REELS_WATER_MIST_SHAPE 17
-#include "reels_ice_water_particles.inc.c"
+#include "families/wakka_overdrive/reels_ice_water_particles.inc.c"

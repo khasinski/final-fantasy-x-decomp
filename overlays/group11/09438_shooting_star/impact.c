@@ -3,7 +3,7 @@
  */
 #include "shared/script/effect_script.h"
 #include "common.h"
-#include "shared/overdrive_blade_scene.h"
+#include "families/bushido/overdrive_blade_scene.h"
 #include "shared/math/effect_interpolation.h"
 
 extern u8 g_effect_oef2_data[];

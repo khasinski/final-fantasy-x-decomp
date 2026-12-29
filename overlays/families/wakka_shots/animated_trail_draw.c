@@ -8,4 +8,4 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 
 #define ANIMATED_TRAIL_DRAW animated_trail_draw_gated
 #define TRAIL_PAUSES
-#include "animated_trail_draw.inc.c"
+#include "families/wakka_overdrive/animated_trail_draw.inc.c"

@@ -5,7 +5,7 @@
 #include "shared/math/effect_interpolation.h"
 
 #include "shared/battle/resident_api.h"
-#include "shot_effect_runtime.h"
+#include "shot_motion_globals.h"
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
 

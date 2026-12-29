@@ -4,11 +4,11 @@
  */
 #include "shared/script/effect_script.h"
 #include "common.h"
-#include "shared/overdrive_blade_scene.h"
+#include "families/bushido/overdrive_blade_scene.h"
 #include "shared/particle/animated/animated_particle_slot.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/overdrive_blade_effect_runtime.h"
+#include "families/bushido/blade_packet_globals.h"
 #include "vu0.h"
 extern void *g_shape_packet_ptr;
 extern int g_effect_id;

@@ -49900,7 +49900,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_1m_init_stream.c",
+    "src": "../../families/elemental_spells/ego_stream_1m_init.c",
     "containers": [
       9122,
       9123,

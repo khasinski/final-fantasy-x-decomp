@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/blizzara_underwater_draw_ice.c",
+    "src": "../../families/ice_magic/blizzara_underwater_ice_draw.c",
     "containers": [
       9129,
       9663

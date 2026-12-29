@@ -1,4 +1,4 @@
-#include "shared/overdrive_blade_scene.h"
+#include "families/bushido/overdrive_blade_scene.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
 

@@ -39,7 +39,7 @@ void reels_attack_aura_start(void) {
 
 #define REELS_REBOUND_TASK reels_attack_ball_rebound_task_ungated
 #define REELS_FRAME_RUNS 1
-#include "reels_attack_rebound.inc.c"
+#include "families/wakka_overdrive/reels_attack_rebound.inc.c"
 
 void reels_attack_ball_return_task(P8Task *task) {
     EffectVec pos;

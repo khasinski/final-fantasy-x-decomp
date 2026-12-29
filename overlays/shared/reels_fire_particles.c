@@ -10,4 +10,4 @@ extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 #define REELS_FIRE_SHAPE 6
-#include "reels_fire_particles.inc.c"
+#include "families/wakka_overdrive/reels_fire_particles.inc.c"

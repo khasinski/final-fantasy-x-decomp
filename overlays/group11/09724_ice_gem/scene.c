@@ -1,5 +1,5 @@
 #include "shared/battle/effect_types.h"
-#include "shared/triangle_state.h"
+#include "families/elemental_magic/triangle_state.h"
 /* 09724 main update (236 B). */
 
 extern int g_screen_fade_in_remaining;

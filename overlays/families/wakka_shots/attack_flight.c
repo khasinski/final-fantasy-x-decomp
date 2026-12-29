@@ -36,7 +36,7 @@ void reels_attack_hit_start(TrailFlight *flight, float *angles) {
 
 #define REELS_REBOUND_TASK reels_attack_ball_rebound_task
 #define REELS_FRAME_RUNS (Sg_GetCurExecFrames() != 0)
-#include "reels_attack_rebound.inc.c"
+#include "families/wakka_overdrive/reels_attack_rebound.inc.c"
 
 void reels_attack_ball_flight_task(P8Task *task) {
     EffectVec pos;

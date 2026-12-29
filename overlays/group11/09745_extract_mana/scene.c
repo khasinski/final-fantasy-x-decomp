@@ -10,4 +10,4 @@
 #define EXTRACT_DRAW extract_effect_draw
 #define EXTRACT_PART 2
 #define EXTRACT_DRAW_WAITS
-#include "shared/extract_effect.inc.c"
+#include "families/distillers/extract_effect.inc.c"

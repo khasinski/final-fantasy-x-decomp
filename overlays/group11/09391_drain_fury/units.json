@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/drain_fury_scene_init.c",
+    "src": "../../families/fury/drain_fury_scene_init.c",
     "containers": [
       9391,
       9535
@@ -101,7 +101,7 @@
     ]
   },
   {
-    "src": "../../shared/motion_particles.c",
+    "src": "../../families/fury/motion_particles.c",
     "containers": [
       9391,
       9535
@@ -175,7 +175,7 @@
     ]
   },
   {
-    "src": "../../shared/target_index.c",
+    "src": "../../families/fury/target_index.c",
     "containers": [
       9391,
       9535

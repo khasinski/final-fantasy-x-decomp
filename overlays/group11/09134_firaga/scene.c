@@ -1,5 +1,5 @@
 #include "shared/ego/objects.h"
-#include "shared/elemental_spell.h"
+#include "families/elemental_spells/elemental_spell.h"
 #include "shared/battle/resident_api.h"
 
 extern EgoSe g_scene_ses[];

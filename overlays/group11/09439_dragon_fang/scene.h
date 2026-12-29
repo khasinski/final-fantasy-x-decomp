@@ -4,7 +4,7 @@
 #include "shared/battle/effect_types.h"
 #include "shared/sound/sound_and_fade.h"
 #include "shared/particle/particle_emit_types.h"
-#include "shared/target_track.h"
+#include "families/bushido/target_track.h"
 
 typedef struct {
     P8PObj objects[14];

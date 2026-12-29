@@ -1,10 +1,10 @@
-#include "beam_projectile.h"
+#include "families/drain/beam_projectile.h"
 /* Shared 09176/09391 impact burst (608 B). */
 
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"
-#include "drain_scene_globals.h"
+#include "families/drain/drain_scene_globals.h"
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 
 

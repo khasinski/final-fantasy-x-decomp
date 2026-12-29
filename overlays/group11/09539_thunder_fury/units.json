@@ -2698,7 +2698,7 @@
     ]
   },
   {
-    "src": "../../shared/fury_tier_one_scene.c",
+    "src": "../../families/fury/fury_tier_one_scene.c",
     "containers": [
       9539,
       9544

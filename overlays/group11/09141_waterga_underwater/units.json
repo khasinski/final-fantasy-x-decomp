@@ -1321,7 +1321,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_init_stream.c",
+    "src": "../../families/elemental_spells/tier_three_stream_init.c",
     "containers": [
       9139,
       9140,

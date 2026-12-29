@@ -1,6 +1,6 @@
 #include "shared/draw/mdc_draw.h"
 #include "shared/battle/resident_api.h"
-#include "shared/reaper_effect_runtime.h"
+#include "families/death_magic/reaper_scale_globals.h"
 #include "ffx/oef2.h"
 extern u8 g_reaper_org_mtx[];
 extern void *g_model_draw_work_buf;

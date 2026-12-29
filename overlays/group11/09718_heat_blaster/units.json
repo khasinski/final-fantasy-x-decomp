@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/heat_blaster_burst_start.c",
+    "src": "../../families/elemental_magic/heat_blaster_burst_start.c",
     "containers": [
       9718,
       9455

@@ -105,7 +105,7 @@ JP_GCC29_UNITS = {
     "09706__logo_start", "09706__scene", "09730_farplane_wind__fade",
     "09730_farplane_wind__orbit_init", "09730_farplane_wind__portal_init",
     "09730_farplane_wind__scene_init", "09730_farplane_wind__targets", "shared__blaster_scene",
-    "shared__darken", "shared__death_glow_model",
+    "families__death_magic__darken", "families__death_magic__death_glow_model",
 }
 
 
@@ -165,7 +165,7 @@ def variant(key, effect, unit):
                 "shared__battle__damage__stored_damage_apply", "shared__particle__object_particle_step")):
             return "jp29"
         if (key == "jp" and effect in (20, 98, 351, 443, 530, 531, 686)
-                and stem != "shared__transform_editor"
+                and stem != "families__death_magic__transform_editor"
                 and unit.get("cc", "") == "tools/cc/ee-gcc2.96/bin/ee-gcc"):
             return "jp29"
         if key == "usa" and stem in (

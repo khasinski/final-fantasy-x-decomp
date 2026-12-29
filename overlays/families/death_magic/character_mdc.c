@@ -2,7 +2,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "reaper_effect_runtime.h"
+#include "reaper_scale_globals.h"
 struct Chr;
 extern struct Chr *g_reaper_chr;
 extern void *g_reaper_mdc;

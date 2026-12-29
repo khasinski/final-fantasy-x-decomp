@@ -69,7 +69,7 @@
     ]
   },
   {
-    "src": "../../shared/blizzaga_fury_draw_triangles.c",
+    "src": "../../families/elemental_magic/blizzaga_fury_triangles_draw.c",
     "containers": [
       9724,
       9484

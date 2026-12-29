@@ -16,7 +16,7 @@ extern void death_fury_draw_glow_model(float);
 #define SHARED_S3 g_reaper_fade_frames
 #define SHARED_S4 death_fury_draw_glow_model
 #define SHARED_S5 g_reaper_fade_done
-#include "shared/reaper_fade_update.inc.c"
+#include "families/death_magic/reaper_fade_update.inc.c"
 #include "shared/battle/resident_api.h"
 #undef SHARED_FN
 #undef SHARED_S1

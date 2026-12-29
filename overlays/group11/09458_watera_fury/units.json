@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/water_fury_hit_start.c",
+    "src": "../../families/elemental_magic/water_fury_hit_start.c",
     "containers": [
       9458,
       9544,

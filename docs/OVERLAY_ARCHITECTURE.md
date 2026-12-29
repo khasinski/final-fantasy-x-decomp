@@ -77,7 +77,7 @@ share a C unit with camera shake. [In 09206](../overlays/shared/script/script_co
 they sit with the other control operations. Opcode 0 waits, 5 calls, 6 returns,
 8 waits for a callback, 12 stops and [24 sets screen depth](../overlays/shared/script/effect_script_camera.c).
 The [usual interpreter](../overlays/shared/script/script_interpreter.c) has
-70 placements. [Ten others](../overlays/shared/shot_script.c)
+70 placements. [Ten others](../overlays/families/wakka_shots/shot_script.c)
 first check `Sg_GetCurExecFrames`. The P7, P8 and P9 project labels therefore
 cross the boundary of one runtime. This VM is an optional component.
 

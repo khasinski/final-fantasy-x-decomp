@@ -18,4 +18,4 @@ extern void effect_get_light_dir_mtx(float (*m)[4]);
 
 #define BLITZ_WEAPON_DRAW blitz_weapon_draw_mdc_underwater
 #define BLITZ_WEAPON_DRAW_FLAGS 0x21C
-#include "blitz_weapon_draw.inc.c"
+#include "families/wakka_overdrive/blitz_weapon_draw.inc.c"

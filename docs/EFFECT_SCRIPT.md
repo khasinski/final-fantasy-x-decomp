@@ -127,7 +127,7 @@ Only the loop around them differs.
 
 - **Plain**, 70 images: [script_interpreter.c](../overlays/shared/script/script_interpreter.c).
 - **Gated**, 10 images (09490, 09587 to 09590, 09599 to 09603):
-  [shot_script.c](../overlays/shared/shot_script.c). It returns at
+  [shot_script.c](../overlays/families/wakka_shots/shot_script.c). It returns at
   once while `Sg_GetCurExecFrames()` is 0. Then the script, its waits and its
   `ON_TICK` callback all stand still.
 
@@ -137,7 +137,7 @@ tick. `ON_TICK` runs on every waiting tick, including the last one. A frame
 count above 1 does not speed the gated loop up.
 
 The gated images select their script through a
-[table](../overlays/shared/shot_scene.c) of four lists. The scene
+[table](../overlays/families/wakka_shots/shot_scene.c) of four lists. The scene
 uses only the first list, and the images order the table differently.
 
 ## Example: 09209

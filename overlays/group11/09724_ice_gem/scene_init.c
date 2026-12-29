@@ -8,7 +8,7 @@
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/triangle_state.h"
+#include "families/elemental_magic/triangle_state.h"
 extern u8 g_ovl_buf[];
 extern u8 g_particle_prop_ops[];
 extern ScriptSlotCallback g_ground_ice_slot_callbacks[];

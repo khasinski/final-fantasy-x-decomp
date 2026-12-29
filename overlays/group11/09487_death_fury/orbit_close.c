@@ -1,4 +1,4 @@
-#include "shared/death_effect_runtime.h"
+#include "families/death_magic/death_heap_globals.h"
 /* Overlay 09487: optional callbacks and particle cleanup. */
 void _pppAllFreePObject(void *);
 int particle_free_pobject_done(void *p)

@@ -42,7 +42,7 @@ extern int timed_effect_ring_update(void *);
 #define SHARED_S7 sound_resource_0
 #define SHARED_S8 g_reaper_anchor_pos
 #define SHARED_S9 g_effect_frame
-#include "shared/reaper_main_update.inc.c"
+#include "families/death_magic/reaper_main_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

@@ -678,7 +678,7 @@ overlays/shared/camera/camera_shake.c	func_01B0A850	effect_camera_shake_apply	Ap
 overlays/shared/script_flow.c	ovl_09478_01b0e5c0	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera position and target (same shared/camera/effect_camera_shake.inc.c body).
 overlays/shared/script/script_target_bindings.c	ovl_09427_6730	effect_script_start	Initializes EffectScript VM (pc, onTick=0, loop_sp=0, call_sp=0, state=EFFECT_SCRIPT_RUNNING).
 overlays/shared/script/script_interpreter.c	func_01B0B430	effect_script_run	Plain EffectScript VM tick loop: dispatches opcodes while RUNNING, ticks wait/onWait, calls onTick, returns 1 when STOPPED.
-overlays/shared/shot_script.c	func_01B0A9C0	effect_script_run_gated	Gated EffectScript VM tick loop: returns 0 immediately while Sg_GetCurExecFrames()==0, otherwise executes effect_script_run logic.
+overlays/families/wakka_shots/shot_script.c	func_01B0A9C0	effect_script_run_gated	Gated EffectScript VM tick loop: returns 0 immediately while Sg_GetCurExecFrames()==0, otherwise executes effect_script_run logic.
 overlays/shared/script/script_control.c	func_01B0A930	effect_script_op_wait	EffectScript opcode 0 (WAIT): sets state=EFFECT_SCRIPT_WAIT_FRAMES and wait=pc->cmd.arg.
 overlays/shared/script_flow.c	ovl_09478_01b0e6a0	effect_script_op_wait	EffectScript opcode 0 (WAIT): identical body to shared/script/script_control.c:func_01B0A930.
 overlays/shared/script/script_control.c	func_01B0A948	effect_script_op_goto	EffectScript opcode 1 (GOTO): jumps to pc[1].address.
@@ -744,23 +744,23 @@ overlays/shared/particle/trail/animated_trail_draw.c	ovl_09286_51d8	animated_tra
 overlays/shared/particle/trail/thrown_item_trail_draw.c	ovl_09286_51d8	animated_trail_draw	Identical body to shared/particle/trail/animated_trail_draw.c via shared/particle/trail/animated_shape_trail_draw.inc.c.
 overlays/group11/09437_blitz_ace/trail_draw.c	func_01B07A10	animated_trail_draw	Identical body to shared/particle/trail/animated_trail_draw.c via shared/particle/trail/animated_shape_trail_draw.inc.c.
 overlays/group11/09609_wakka_reels/trails.c	func_01B0B6B8	animated_trail_draw	Identical body to shared/particle/trail/animated_trail_draw.c (AnimatedTrail ring-buffer advance and op_shape_draw rendering).
-overlays/shared/animated_trail_draw.c	func_01B08A00	animated_trail_draw_gated	AnimatedTrail renderer that gates ShapePlayer timer and ring-buffer head advance on Sg_GetCurExecFrames() != 0.
+overlays/families/wakka_shots/animated_trail_draw.c	func_01B08A00	animated_trail_draw_gated	AnimatedTrail renderer that gates ShapePlayer timer and ring-buffer head advance on Sg_GetCurExecFrames() != 0.
 overlays/shared/particle/particle_pool_init.c	ovl_09732_7270	animated_particle_pool_init	Clears count AnimatedParticleSlot entries, resets pool indices/count, and enqueues animated_particle_pool_update task.
-overlays/shared/shot_pool_init.c	func_01B0AC80	animated_particle_pool_init	Identical body to shared/particle/particle_pool_init.c (clears count AnimatedParticleSlot entries and enqueues the pool update task).
+overlays/families/wakka_shots/shot_pool_init.c	func_01B0AC80	animated_particle_pool_init	Identical body to shared/particle/particle_pool_init.c (clears count AnimatedParticleSlot entries and enqueues the pool update task).
 overlays/shared/particle/animated/animated_particle_alloc.c	ovl_09176_5e10	animated_particle_pool_alloc	Ring-buffer allocates an inactive AnimatedParticleSlot and initializes default color (0x80808080), scale, flags, and active=1.
 overlays/shared/particle/animated/animated_particles_update.c	func_01B04D08	animated_particle_pool_update	Steps kinematics, scale, color, and ShapePlayer animation for all active AnimatedParticleSlot entries and renders via op_shape_draw.
-overlays/shared/pool_update.c	func_01B0ADC8	animated_particle_pool_update_gated	AnimatedParticleSlot pool updater that gates per-frame kinematics, scale, color, shape timer, and life advances on Sg_GetCurExecFrames() != 0.
+overlays/families/wakka_shots/pool_update.c	func_01B0ADC8	animated_particle_pool_update_gated	AnimatedParticleSlot pool updater that gates per-frame kinematics, scale, color, shape timer, and life advances on Sg_GetCurExecFrames() != 0.
 overlays/shared/particle/animated/animated_particle_count.c	ovl_09109_4be0	animated_particle_pool_get_active_count	Returns g_pool_cnt, the active AnimatedParticleSlot count written by animated_particle_pool_update.
-overlays/shared/pool_count.c	func_01B0ADB8	animated_particle_pool_get_active_count	Identical body to shared/particle/animated/animated_particle_count.c returning active AnimatedParticleSlot count D_01B1047C.
+overlays/families/wakka_shots/pool_count.c	func_01B0ADB8	animated_particle_pool_get_active_count	Identical body to shared/particle/animated/animated_particle_count.c returning active AnimatedParticleSlot count D_01B1047C.
 overlays/shared/draw/packet/draw_packet_reset.c	ovl_09109_0708	shape_draw_work_reset_packet	Calls shape_draw_work_reset() and resets ShapeDrawParams.packet to the base packet buffer.
-overlays/shared/shape_draw.c	func_01B08780	shape_draw_object_list_gated	Gated twin of shape_draw_object_list that only ticks ShapePlayer animation when Sg_GetCurExecFrames() != 0.
-overlays/shared/shot_camera_update.c	func_01B09008	effect_camera_update_gated	Gated twin of effect_camera_update that only steps camera tracks, ramps, and shake when Sg_GetCurExecFrames() != 0.
+overlays/families/wakka_shots/shape_draw.c	func_01B08780	shape_draw_object_list_gated	Gated twin of shape_draw_object_list that only ticks ShapePlayer animation when Sg_GetCurExecFrames() != 0.
+overlays/families/wakka_shots/shot_camera_update.c	func_01B09008	effect_camera_update_gated	Gated twin of effect_camera_update that only steps camera tracks, ramps, and shake when Sg_GetCurExecFrames() != 0.
 overlays/shared/color/fade_start.c	ovl_09116_6050	effect_screen_fade_start	Sets duration/remaining on P8Fade and enqueues effect_screen_fade_task in task group 1.
 overlays/shared/color/gray_fade_start.c	ovl_09116_6098	effect_screen_fade_gray_start	Initializes grayscale RGB start/end values on P8Fade (changeBackground=0) and enqueues effect_screen_fade_task in group 1.
 overlays/shared/color/fade_update.c	ovl_09116_6110	effect_screen_fade_task	P8Task callback that interpolates P8Fade color scale/offset via yiSetColorScale and yiSetColorOffset and frees itself at remaining<=0.
 overlays/shared/color/flash_start.c	ovl_09518_4508	effect_color_flash_start	Initializes ColorTrack delay/duration/remaining and enqueues effect_color_flash_task.
 overlays/shared/color/effect_flash.c	ovl_09518_4548	effect_color_flash_task	P8Task callback that interpolates ColorTrack RGBA across duration/hold and submits flash quad via op_flash_ot.
-overlays/shared/shot_flash.c	func_01B0AB08	effect_color_flash_task_gated	Gated twin of effect_color_flash_task that only decrements delay/remaining/hold when Sg_GetCurExecFrames() != 0.
+overlays/families/wakka_shots/shot_flash.c	func_01B0AB08	effect_color_flash_task_gated	Gated twin of effect_color_flash_task that only decrements delay/remaining/hold when Sg_GetCurExecFrames() != 0.
 overlays/shared/sound/sound_follower_start.c	ovl_09193_4ed8	effect_sound_follower_start	Initializes P8SoundFollower via effect_sound_seq_init and enqueues effect_sound_follower_task.
 overlays/shared/sound/sound_follower_update.c	ovl_09193_4f28	effect_sound_follower_task	P8Task callback that tracks target/center 3D position for a P8SoundFollower, ticks effect_sound_seq_update, and frees itself on finish.
 overlays/shared/draw/screen/screen_shake.c	func_01B0B7A8	effect_screen_shake_start	Initializes ParticleShake phase/increment/remaining and enqueues effect_screen_shake_task in task group 1.
@@ -991,86 +991,86 @@ overlays/shared/draw/screen/framebuffer_capture.c	func_01B00FE0	effect_framebuff
 overlays/shared/draw/screen/framebuffer_restore.c	func_01B01200	effect_framebuffer_restore	Uploads saved 512x416 image into GS buffer 0x1A00 via sceGsExecLoadImage and blits fullscreen sprite via DMA2
 overlays/shared/particle/simple_particle_pool.c	ovl_09411_75b8	simple_particle_pool_init	Clears 0x60-byte particle pool slots, resets pool cursor/count, and enqueues simple_particle_pool_update task
 overlays/shared/particle/simple_particle_pool.c	ovl_09411_7650	simple_particle_pool_alloc	Allocates next inactive slot from 0x60-byte particle pool and initializes default colors and flags
-overlays/shared/thrown_item_particle_pool.c	ovl_09286_55e8	simple_particle_pool_init	Clears 0x60-byte particle pool slots, resets pool cursor/count, and enqueues simple_particle_pool_update task
-overlays/shared/thrown_item_particle_pool.c	ovl_09286_5680	simple_particle_pool_alloc	Allocates next inactive slot from 0x60-byte particle pool and initializes default colors and flags
+overlays/families/grenades/thrown_item_particle_pool.c	ovl_09286_55e8	simple_particle_pool_init	Clears 0x60-byte particle pool slots, resets pool cursor/count, and enqueues simple_particle_pool_update task
+overlays/families/grenades/thrown_item_particle_pool.c	ovl_09286_5680	simple_particle_pool_alloc	Allocates next inactive slot from 0x60-byte particle pool and initializes default colors and flags
 overlays/shared/particle/simple_particles_update.c	func_01B056E8	simple_particle_pool_update	Steps position/color/animation and draws active 0x60-byte particle pool entries via ShapePlayerTick and op_shape_draw
 overlays/shared/debug/input_poll.c	func_01B0AA00	effect_controller_poll_history	OR-accumulates controller hist/rept/trig inputs across TkGetLastSyncVCounter() frames for ports 0 and 1
 overlays/shared/battle/effect_pool_init.c	ovl_09382_4530	particle_obj_pool_init	Initializes 0x140-byte P8PObj pool array, clearing used flags and resetting cursor/max
 overlays/shared/task/pool_alloc.c	ovl_09382_4580	particle_obj_pool_alloc	Allocates next unused or completed (flags & 0x8000 == 0) 0x140-byte P8PObj pool slot
-overlays/shared/weapon_capture.c	func_01B03CD8	effect_caster_weapon_get_handle	Returns effect_target_get_weapon_handle(-1, 0) for the caster primary weapon
-overlays/shared/weapon_capture.c	func_01B03CF8	blitz_weapon_build_mdc	Temporarily redirects caster weapon texture/CLUT bases to 0x3C00/0x2EE0 and builds MDC geometry into D_01B0B39C via op_mdc_all_make_delhide
-overlays/shared/weapon_visibility.c	func_01B03E00	effect_caster_weapon_get_pos	Reads element 0 world position of caster weapon via Ch_ElemGetPos and sets w=1.0f
-overlays/shared/weapon_visibility.c	func_01B03E48	effect_caster_weapon_hide	Hides caster weapon model via Ch_SetHideEffect(handle, 1)
-overlays/shared/weapon_visibility.c	func_01B03E70	effect_caster_weapon_show	Restores caster weapon model visibility via Ch_SetHideEffect(handle, 0)
-overlays/shared/shot_weapon_draw.c	func_01B04478	blitz_weapon_draw_mdc	Builds scaled ZXY transform for caster weapon and submits cached MDC D_01B0B39C with requested alpha via op1_mdc_draw
-overlays/shared/weapon_sync.c	func_01B03860	effect_caster_weapon_sync_pobj_mtx	Copies caster weapon element 0 matrix scaled by 1000/Ch_GetDataScale into P8PObj basis and syncs weapon world position into trans
+overlays/families/wakka_overdrive/weapon_capture.c	func_01B03CD8	effect_caster_weapon_get_handle	Returns effect_target_get_weapon_handle(-1, 0) for the caster primary weapon
+overlays/families/wakka_overdrive/weapon_capture.c	func_01B03CF8	blitz_weapon_build_mdc	Temporarily redirects caster weapon texture/CLUT bases to 0x3C00/0x2EE0 and builds MDC geometry into D_01B0B39C via op_mdc_all_make_delhide
+overlays/families/wakka_overdrive/weapon_visibility.c	func_01B03E00	effect_caster_weapon_get_pos	Reads element 0 world position of caster weapon via Ch_ElemGetPos and sets w=1.0f
+overlays/families/wakka_overdrive/weapon_visibility.c	func_01B03E48	effect_caster_weapon_hide	Hides caster weapon model via Ch_SetHideEffect(handle, 1)
+overlays/families/wakka_overdrive/weapon_visibility.c	func_01B03E70	effect_caster_weapon_show	Restores caster weapon model visibility via Ch_SetHideEffect(handle, 0)
+overlays/families/wakka_overdrive/shot_weapon_draw.c	func_01B04478	blitz_weapon_draw_mdc	Builds scaled ZXY transform for caster weapon and submits cached MDC D_01B0B39C with requested alpha via op1_mdc_draw
+overlays/families/wakka_overdrive/weapon_sync.c	func_01B03860	effect_caster_weapon_sync_pobj_mtx	Copies caster weapon element 0 matrix scaled by 1000/Ch_GetDataScale into P8PObj basis and syncs weapon world position into trans
 overlays/shared/reels_land_seeded_trails.c	func_01B06AC0	seeded_trail_draw	Records SeededTrail sample, advances ShapePlayerTick, and draws randomized billboard trail segments via op_shape_draw
 overlays/shared/reels_underwater_seeded_trails.c	func_01B067B8	seeded_trail_draw_zbias	Variant of seeded_trail_draw that also computes a z-biased (-3.0f) secondMatrix for op_shape_draw
-overlays/shared/seeded_trail_draw.c	func_01B03F18	seeded_trail_draw_zbias_gated	Variant of seeded_trail_draw_zbias that gates head advance and animation stepping on Sg_GetCurExecFrames() != 0
+overlays/families/wakka_shots/seeded_trail_draw.c	func_01B03F18	seeded_trail_draw_zbias_gated	Variant of seeded_trail_draw_zbias that gates head advance and animation stepping on Sg_GetCurExecFrames() != 0
 overlays/group11/09315_karma/haze_draw.c	func_01B01318	seeded_trail_draw_haze	Variant of seeded_trail_draw that also emits screen-space distortion haze packets via KeHaze_InitDrawRegs/KeHaze_MkGifPk
-overlays/shared/elemental_particles.c	func_01B01B58	reels_elem_spawn_particles	Dispatches Element Reels particle spawning by element mode (0=fire, 2=ice, 3=water)
-overlays/shared/shot_fire_particles.c	func_01B013E0	reels_elem_spawn_fire_particles	Spawns Element Reels fire/ember particles (OEF2 shape 9 plus every 4th frame anim 8) from animated_particle_pool_alloc
+overlays/families/wakka_overdrive/elemental_particles.c	func_01B01B58	reels_elem_spawn_particles	Dispatches Element Reels particle spawning by element mode (0=fire, 2=ice, 3=water)
+overlays/families/wakka_shots/shot_fire_particles.c	func_01B013E0	reels_elem_spawn_fire_particles	Spawns Element Reels fire/ember particles (OEF2 shape 9 plus every 4th frame anim 8) from animated_particle_pool_alloc
 overlays/shared/reels_fire_particles.c	func_01B03A10	reels_elem_spawn_fire_particles	Spawns Element Reels fire/ember particles (OEF2 shape 9 plus every 4th frame anim 6) from animated_particle_pool_alloc
-overlays/shared/shot_ice_water_particles.c	func_01B01638	reels_elem_spawn_ice_particles	Spawns Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 10) from animated_particle_pool_alloc
+overlays/families/wakka_shots/shot_ice_water_particles.c	func_01B01638	reels_elem_spawn_ice_particles	Spawns Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 10) from animated_particle_pool_alloc
 overlays/shared/reels_land_ice_water_particles.c	func_01B03C68	reels_elem_spawn_ice_particles	Spawns Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 12) from animated_particle_pool_alloc
 overlays/shared/reels_underwater_ice_water_particles.c	func_01B03C28	reels_elem_spawn_ice_particles	Spawns underwater Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 13) from animated_particle_pool_alloc
-overlays/shared/shot_ice_water_particles.c	func_01B018B8	reels_elem_spawn_water_particles	Every 4th frame spawns Element Reels water droplet (anim 14) and splash (anim 15) particles from animated_particle_pool_alloc
+overlays/families/wakka_shots/shot_ice_water_particles.c	func_01B018B8	reels_elem_spawn_water_particles	Every 4th frame spawns Element Reels water droplet (anim 14) and splash (anim 15) particles from animated_particle_pool_alloc
 overlays/shared/reels_land_ice_water_particles.c	func_01B03EE8	reels_elem_spawn_water_particles	Every 4th frame spawns Element Reels water droplet (anim 16) and splash (anim 17) particles from animated_particle_pool_alloc
 overlays/shared/reels_underwater_ice_water_particles.c	func_01B03EA8	reels_elem_spawn_water_particles	Every 4th frame spawns underwater Element Reels rising water bubble particles (anim 10) from animated_particle_pool_alloc
-overlays/shared/shot_elemental_charge.c	func_01B012D8	reels_elem_charge_start	Starts Element Reels weapon-charge particle from D_01B00928[kind] (plus extra object 11 for ice mode 2) and stores group.source
-overlays/shared/elemental_trail.c	func_01B01BB0	reels_elem_charge_trail_task_gated	Gated (Sg_GetCurExecFrames) task tracking caster weapon for 0x71 frames during Element Reels charge, spawning particles and drawing fire SeededTrail
+overlays/families/wakka_shots/shot_elemental_charge.c	func_01B012D8	reels_elem_charge_start	Starts Element Reels weapon-charge particle from D_01B00928[kind] (plus extra object 11 for ice mode 2) and stores group.source
+overlays/families/wakka_shots/elemental_trail.c	func_01B01BB0	reels_elem_charge_trail_task_gated	Gated (Sg_GetCurExecFrames) task tracking caster weapon for 0x71 frames during Element Reels charge, spawning particles and drawing fire SeededTrail
 overlays/shared/reels_land_fire_trail.c	func_01B041E0	reels_elem_charge_trail_task	Task tracking caster weapon for 0x71 frames during Element Reels charge, spawning element particles and drawing fire SeededTrail
 overlays/shared/reels_underwater_fire_trail.c	func_01B04070	reels_elem_charge_trail_task	Task tracking caster weapon for 0x71 frames during underwater Element Reels charge, spawning element particles and drawing z-biased fire SeededTrail
-overlays/shared/elemental_trail.c	func_01B01CE8	reels_elem_fire_trail_init	Initializes fire Element Reels SeededTrail with shape anim 9, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
+overlays/families/wakka_shots/elemental_trail.c	func_01B01CE8	reels_elem_fire_trail_init	Initializes fire Element Reels SeededTrail with shape anim 9, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
 overlays/shared/reels_land_fire_trail.c	func_01B042D8	reels_elem_fire_trail_init	Initializes fire Element Reels SeededTrail with shape anim 10, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
 overlays/shared/reels_underwater_fire_trail.c	func_01B04168	reels_elem_fire_trail_init	Initializes underwater fire Element Reels SeededTrail with shape anim 11, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
-overlays/shared/elemental_trail_start.c	func_01B01D50	reels_elem_charge_trail_start	Initializes fire SeededTrail for mode 0 and enqueues Element Reels charge trail task for modes != 1
+overlays/families/wakka_overdrive/elemental_trail_start.c	func_01B01D50	reels_elem_charge_trail_start	Initializes fire SeededTrail for mode 0 and enqueues Element Reels charge trail task for modes != 1
 overlays/shared/reels_underwater_fire_trail.c	func_01B041D0	reels_elem_charge_trail_start	Initializes underwater fire SeededTrail for mode 0 and enqueues reels_elem_charge_trail_task for modes != 1
-overlays/shared/shot_elemental_hit.c	func_01B01DC0	reels_elem_throw_flash_start	Frees group.source for non-fire modes and starts Element Reels throw-flash particle D_01B00938[mode] at caster weapon position
+overlays/families/wakka_shots/shot_elemental_hit.c	func_01B01DC0	reels_elem_throw_flash_start	Frees group.source for non-fire modes and starts Element Reels throw-flash particle D_01B00938[mode] at caster weapon position
 overlays/shared/reels_underwater_fire_trail.c	func_01B04240	reels_elem_throw_flash_start_free_all	Unconditionally frees group.source for all modes and starts underwater Element Reels throw-flash particle D_01B00B20[mode] at caster weapon position
-overlays/shared/shot_elemental_hit.c	func_01B01E90	reels_elem_hit_start	Starts Element Reels impact particle D_01B00948[idx] at target end position with particle_apply_damage callback
-overlays/shared/elemental_flight.c	func_01B01F38	reels_elem_ball_flight_task	Task flying Element Reels blitzball from start to end, drawing MDC, spawning element particles/trail, and triggering impact on arrival
-overlays/shared/elemental_ball_aura.c	func_01B02170	reels_elem_ball_aura_start	Starts Element Reels flying-ball aura particle on item->moving from tables D_01B00958/D_01B00968
-overlays/shared/elemental_throw.c	func_01B021B0	reels_elem_throw_all_targets	Launches Element Reels flight tasks from caster weapon to each battle target 0..count-1 and hides caster weapon
-overlays/shared/elemental_wait.c	func_01B02310	reels_elem_wait_done	EffectScript wait callback resuming script once group.completed == group.count
-overlays/shared/shot_status_aura.c	func_01B02340	reels_status_aura_start	Starts Status Reels ground aura particle object 17 at caster origin with scene yaw
-overlays/shared/shot_status_charge.c	func_01B023C0	reels_status_charge_start	Starts Status Reels weapon-charge particle from D_01B00A30[id] tracking caster weapon and stores volley.source
-overlays/shared/shot_status_hit.c	func_01B02468	reels_status_hit_start	Starts Status Reels impact particle D_01B00A40[idx] at target end position with particle_apply_damage callback
-overlays/shared/shot_status_hit.c	func_01B02510	reels_status_ball_flight_task	Task flying Status Reels blitzball from start to end, drawing MDC, and triggering impact and freeing moving aura on arrival
-overlays/shared/shot_status_ball_aura.c	func_01B02658	reels_status_ball_aura_start	Starts Status Reels flying-ball aura particle on item->moving from tables D_01B00A60/D_01B00A70
-overlays/shared/status_throw.c	func_01B02698	reels_status_throw_all_targets	Launches Status Reels flight tasks to each battle target 0..count-1, frees volley.source, and hides caster weapon
-overlays/shared/status_wait.c	func_01B02800	reels_status_wait_done	EffectScript wait callback resuming script once volley.completed == volley.count
-overlays/shared/attack_flight.c	func_01B02830	reels_attack_aura_start	Starts Attack Reels aura particle object 16 at caster origin with scene yaw and clears bounce.mode to 0
-overlays/shared/attack_flight.c	func_01B028B0	reels_attack_hit_start	Selects Attack Reels impact effect by caster weapon model (MsGetSaveChrWeaponModel - 0x4029) and starts particle_apply_damage
-overlays/shared/attack_flight.c	func_01B02970	reels_attack_ball_rebound_task	Task simulating gravity, floor bounce, spin, and 20-frame alpha fade of Attack Reels blitzball after impact
-overlays/shared/attack_flight.c	func_01B02CD0	reels_attack_ball_flight_task	Task flying Attack Reels / Power Shot blitzball to target, triggering hit, white flash in single mode, and switching to rebound task
-overlays/shared/attack_volley.c	func_01B03028	reels_attack_volley_init	Initializes BounceGroup volley count (12 for Attack Reels, 1 + weapon hide when mode != 0 for Power Shot) and resets counters
-overlays/shared/attack_volley.c	func_01B03080	particle_fade_out_60f_tick	P8PObj on_tick callback fading channels[0..3] linearly over 60 frames ((t << 12) / 60) and clearing on_tick at 0
+overlays/families/wakka_shots/shot_elemental_hit.c	func_01B01E90	reels_elem_hit_start	Starts Element Reels impact particle D_01B00948[idx] at target end position with particle_apply_damage callback
+overlays/families/wakka_shots/elemental_flight.c	func_01B01F38	reels_elem_ball_flight_task	Task flying Element Reels blitzball from start to end, drawing MDC, spawning element particles/trail, and triggering impact on arrival
+overlays/families/wakka_overdrive/elemental_ball_aura.c	func_01B02170	reels_elem_ball_aura_start	Starts Element Reels flying-ball aura particle on item->moving from tables D_01B00958/D_01B00968
+overlays/families/wakka_shots/elemental_throw.c	func_01B021B0	reels_elem_throw_all_targets	Launches Element Reels flight tasks from caster weapon to each battle target 0..count-1 and hides caster weapon
+overlays/families/wakka_overdrive/elemental_wait.c	func_01B02310	reels_elem_wait_done	EffectScript wait callback resuming script once group.completed == group.count
+overlays/families/wakka_shots/shot_status_aura.c	func_01B02340	reels_status_aura_start	Starts Status Reels ground aura particle object 17 at caster origin with scene yaw
+overlays/families/wakka_overdrive/shot_status_charge.c	func_01B023C0	reels_status_charge_start	Starts Status Reels weapon-charge particle from D_01B00A30[id] tracking caster weapon and stores volley.source
+overlays/families/wakka_shots/shot_status_hit.c	func_01B02468	reels_status_hit_start	Starts Status Reels impact particle D_01B00A40[idx] at target end position with particle_apply_damage callback
+overlays/families/wakka_shots/shot_status_hit.c	func_01B02510	reels_status_ball_flight_task	Task flying Status Reels blitzball from start to end, drawing MDC, and triggering impact and freeing moving aura on arrival
+overlays/families/wakka_shots/shot_status_ball_aura.c	func_01B02658	reels_status_ball_aura_start	Starts Status Reels flying-ball aura particle on item->moving from tables D_01B00A60/D_01B00A70
+overlays/families/wakka_shots/status_throw.c	func_01B02698	reels_status_throw_all_targets	Launches Status Reels flight tasks to each battle target 0..count-1, frees volley.source, and hides caster weapon
+overlays/families/wakka_overdrive/status_wait.c	func_01B02800	reels_status_wait_done	EffectScript wait callback resuming script once volley.completed == volley.count
+overlays/families/wakka_shots/attack_flight.c	func_01B02830	reels_attack_aura_start	Starts Attack Reels aura particle object 16 at caster origin with scene yaw and clears bounce.mode to 0
+overlays/families/wakka_shots/attack_flight.c	func_01B028B0	reels_attack_hit_start	Selects Attack Reels impact effect by caster weapon model (MsGetSaveChrWeaponModel - 0x4029) and starts particle_apply_damage
+overlays/families/wakka_shots/attack_flight.c	func_01B02970	reels_attack_ball_rebound_task	Task simulating gravity, floor bounce, spin, and 20-frame alpha fade of Attack Reels blitzball after impact
+overlays/families/wakka_shots/attack_flight.c	func_01B02CD0	reels_attack_ball_flight_task	Task flying Attack Reels / Power Shot blitzball to target, triggering hit, white flash in single mode, and switching to rebound task
+overlays/families/wakka_shots/attack_volley.c	func_01B03028	reels_attack_volley_init	Initializes BounceGroup volley count (12 for Attack Reels, 1 + weapon hide when mode != 0 for Power Shot) and resets counters
+overlays/families/wakka_shots/attack_volley.c	func_01B03080	particle_fade_out_60f_tick	P8PObj on_tick callback fading channels[0..3] linearly over 60 frames ((t << 12) / 60) and clearing on_tick at 0
 overlays/shared/battle/overdrive/particle_fade_out.c	func_01B05910	particle_fade_out_60f_tick	P8PObj on_tick callback fading channels[0..3] linearly over 60 frames ((t << 12) / 60) and clearing on_tick at 0
-overlays/shared/shot_attack_throw.c	func_01B030C8	reels_attack_throw_step	EffectScript callback launching Attack Reels / Power Shot balls at random 4..11 frame intervals and fading aura object 16 when done
-overlays/shared/attack_wait.c	func_01B03348	reels_attack_wait_done	EffectScript wait callback resuming script once bounce.completed == bounce.count
-overlays/shared/shot_single_mode.c	func_01B046B8	reels_attack_set_single_mode	Sets bounce.mode = 1 for single-ball Power Shot mode
-overlays/shared/shot_aurochs_charge.c	func_01B03380	reels_attack_aura_free	Frees Attack Reels aura particle object 16 via particle_mgr_free
-overlays/shared/shot_aurochs_charge.c	func_01B03398	reels_aurochs_charge_start	Starts Aurochs Reels origin particle object 6 and weapon-tracking charge object 34
-overlays/shared/shot_aurochs_charge.c	func_01B03478	reels_aurochs_ground_aura_start	Starts Aurochs Reels ground aura object 17 at caster origin with offset.z = -17.0f
-overlays/shared/aurochs_flash.c	func_01B03500	reels_aurochs_throw_flash_start	Starts Aurochs Reels throw-flash particle object 2 at caster weapon position with slight X tilt and offset.y = 4.0f
-overlays/shared/aurochs_throw.c	func_01B03590	reels_aurochs_ball_flight_task	Task flying one of the 3 Aurochs Reels balls, drawing MDC and spawning group-damage blast (id 0x1A) for center or blast 4 for side balls
-overlays/shared/aurochs_throw.c	func_01B03758	reels_aurochs_throw_triple	Launches 3 Aurochs Reels balls (center, right +40, left -40), frees charge object 34, and hides caster weapon
-overlays/shared/aurochs_wait.c	func_01B039C8	reels_aurochs_wait_done	EffectScript wait callback resuming script once burst.completed == burst.count
-overlays/shared/shot_init.c	func_01B01030	reels_ovl_init	09490-family overlay entrypoint initializing targets, screen color, pools, VRAM, extra OEF2 textures, and sound
-overlays/shared/shot_scene.c	func_01B03A00	reels_cue_extra_tex	Sets secondary OEF2 archive D_01BF1130 and cues textures 0..11
-overlays/shared/shot_scene.c	func_01B03A38	reels_scene_init	Initializes Reels TrailScene work buffers, particle manager, weapon MDC, animated particle pool, and enqueues script and particle tasks
-overlays/shared/shot_scene.c	func_01B03B50	reels_scene_script_task	Group-1 task driving EffectScript (effect_script_run_gated) and motion sequence, running cleanup on completion
-overlays/shared/shot_scene.c	func_01B03C58	reels_scene_particles_task	Group-2 task running particle_mgr_update_gated and switching to effect_task_terminate_after_delay(3) once script and particles finish
-overlays/shared/state_reset.c	func_01B03D78	reels_scene_state_reset	Captures caster origin/yaw and resets TrailScene sequence state, index, and done flags
-overlays/shared/state_reset.c	func_01B03DD8	reels_scene_cleanup	Ends Reels motion sequence and restores caster weapon visibility
-overlays/shared/target_init.c	func_01B046D8	effect_targets_init_battle_no_arg	Initializes compact battle target table (no saved arg field) from MsGetEff2Chr, MsGetTargetList, and effect_targets_fill_damage_info
-overlays/shared/target_init.c	func_01B04740	effect_targets_init_field_no_arg	Initializes compact field target table (no arg parameter) by resolving character handles for ids[0..count)
-overlays/shared/shot_target_thickness.c	func_01B04DF8	effect_target_get_thickness	Unconditionally returns Ch_GetThicknessBtl(h) * Ch_GetScaleZ(h) for target handle
-overlays/shared/cloth_reset.c	func_01B05528	effect_target_cloth_reset_with_norm	Calls Ch_ClothReset (Ch_ReserveCalcNorm2 + Ch_ClothReset2) on target character handle
-overlays/shared/motion_update.c	func_01B064C0	effect_motion_seq_update_gated	Gated twin of effect_motion_seq_update returning 0 early when Sg_GetCurExecFrames() == 0
-overlays/shared/sound_update.c	func_01B06B30	effect_sound_seq_update_gated	Gated twin of effect_sound_seq_update returning 0 early when Sg_GetCurExecFrames() == 0
-overlays/shared/particle_update.c	func_01B07440	particle_mgr_update_gated	Gated twin of particle_mgr_update that gates g_pppUpdatePaused, callbacks, attachments, frame, and delay on Sg_GetCurExecFrames() != 0
+overlays/families/wakka_shots/shot_attack_throw.c	func_01B030C8	reels_attack_throw_step	EffectScript callback launching Attack Reels / Power Shot balls at random 4..11 frame intervals and fading aura object 16 when done
+overlays/families/wakka_overdrive/attack_wait.c	func_01B03348	reels_attack_wait_done	EffectScript wait callback resuming script once bounce.completed == bounce.count
+overlays/families/wakka_overdrive/shot_single_mode.c	func_01B046B8	reels_attack_set_single_mode	Sets bounce.mode = 1 for single-ball Power Shot mode
+overlays/families/wakka_shots/shot_aurochs_charge.c	func_01B03380	reels_attack_aura_free	Frees Attack Reels aura particle object 16 via particle_mgr_free
+overlays/families/wakka_shots/shot_aurochs_charge.c	func_01B03398	reels_aurochs_charge_start	Starts Aurochs Reels origin particle object 6 and weapon-tracking charge object 34
+overlays/families/wakka_shots/shot_aurochs_charge.c	func_01B03478	reels_aurochs_ground_aura_start	Starts Aurochs Reels ground aura object 17 at caster origin with offset.z = -17.0f
+overlays/families/wakka_overdrive/aurochs_flash.c	func_01B03500	reels_aurochs_throw_flash_start	Starts Aurochs Reels throw-flash particle object 2 at caster weapon position with slight X tilt and offset.y = 4.0f
+overlays/families/wakka_shots/aurochs_throw.c	func_01B03590	reels_aurochs_ball_flight_task	Task flying one of the 3 Aurochs Reels balls, drawing MDC and spawning group-damage blast (id 0x1A) for center or blast 4 for side balls
+overlays/families/wakka_shots/aurochs_throw.c	func_01B03758	reels_aurochs_throw_triple	Launches 3 Aurochs Reels balls (center, right +40, left -40), frees charge object 34, and hides caster weapon
+overlays/families/wakka_overdrive/aurochs_wait.c	func_01B039C8	reels_aurochs_wait_done	EffectScript wait callback resuming script once burst.completed == burst.count
+overlays/families/wakka_shots/shot_init.c	func_01B01030	reels_ovl_init	09490-family overlay entrypoint initializing targets, screen color, pools, VRAM, extra OEF2 textures, and sound
+overlays/families/wakka_shots/shot_scene.c	func_01B03A00	reels_cue_extra_tex	Sets secondary OEF2 archive D_01BF1130 and cues textures 0..11
+overlays/families/wakka_shots/shot_scene.c	func_01B03A38	reels_scene_init	Initializes Reels TrailScene work buffers, particle manager, weapon MDC, animated particle pool, and enqueues script and particle tasks
+overlays/families/wakka_shots/shot_scene.c	func_01B03B50	reels_scene_script_task	Group-1 task driving EffectScript (effect_script_run_gated) and motion sequence, running cleanup on completion
+overlays/families/wakka_shots/shot_scene.c	func_01B03C58	reels_scene_particles_task	Group-2 task running particle_mgr_update_gated and switching to effect_task_terminate_after_delay(3) once script and particles finish
+overlays/families/wakka_shots/state_reset.c	func_01B03D78	reels_scene_state_reset	Captures caster origin/yaw and resets TrailScene sequence state, index, and done flags
+overlays/families/wakka_shots/state_reset.c	func_01B03DD8	reels_scene_cleanup	Ends Reels motion sequence and restores caster weapon visibility
+overlays/families/wakka_shots/target_init.c	func_01B046D8	effect_targets_init_battle_no_arg	Initializes compact battle target table (no saved arg field) from MsGetEff2Chr, MsGetTargetList, and effect_targets_fill_damage_info
+overlays/families/wakka_shots/target_init.c	func_01B04740	effect_targets_init_field_no_arg	Initializes compact field target table (no arg parameter) by resolving character handles for ids[0..count)
+overlays/families/wakka_shots/shot_target_thickness.c	func_01B04DF8	effect_target_get_thickness	Unconditionally returns Ch_GetThicknessBtl(h) * Ch_GetScaleZ(h) for target handle
+overlays/families/wakka_shots/cloth_reset.c	func_01B05528	effect_target_cloth_reset_with_norm	Calls Ch_ClothReset (Ch_ReserveCalcNorm2 + Ch_ClothReset2) on target character handle
+overlays/families/wakka_shots/motion_update.c	func_01B064C0	effect_motion_seq_update_gated	Gated twin of effect_motion_seq_update returning 0 early when Sg_GetCurExecFrames() == 0
+overlays/families/wakka_shots/sound_update.c	func_01B06B30	effect_sound_seq_update_gated	Gated twin of effect_sound_seq_update returning 0 early when Sg_GetCurExecFrames() == 0
+overlays/families/wakka_shots/particle_update.c	func_01B07440	particle_mgr_update_gated	Gated twin of particle_mgr_update that gates g_pppUpdatePaused, callbacks, attachments, frame, and delay on Sg_GetCurExecFrames() != 0
 overlays/shared/reels_status_ball_aura.c	func_01B04CB0	reels_status_ball_aura_start	Starts Status Reels flying-ball aura particle on item->moving from tables D_01B00CE0/D_01B00CF0
 overlays/shared/reels_status_hit.c	func_01B04A88	reels_status_hit_start_with_se	Variant of reels_status_hit_start that also triggers 3D SE (effect_se_3d_play) and controller vibration
 overlays/shared/aurochs_audio_fade.c	func_01B05C10	reels_aurochs_se_fade_out	Fades out OEF2 sound entry 12 over 120 frames via op_oef2_se_fade_out
@@ -1200,8 +1200,8 @@ overlays/shared/battle/damage/stored_damage_apply.c	ovl_09473_0888	effect_apply_
 overlays/shared/draw/packet/gif_dma.c	func_01B03AC8	effect_gif_dma_send_scratchpad	Polls GIF idle (func_002DA610(1,0) & 0x10), syncs DMA_GIF_CHANNEL, and sends DMA_SCRATCHPAD_CHAIN(p)
 overlays/shared/motion/system_motion_sequence.c	func_01B04480	effect_sys_motion_seq_init	Zeroes Ovl09142Ctrl and binds system motion command table and character context
 overlays/shared/motion/system_motion_sequence.c	func_01B044D0	effect_sys_motion_seq_update	Advances Ch_SetSysMotion entries when Ch_MotionGetFrame>>8 reaches trigger/total frame and invokes per-entry callback
-overlays/shared/thrown_item_init_scene.c	ovl_09285_0928	thrown_item_arc_scene_init	Initializes thrown battle-item scene: caster/target particles, 3D sound sequences, parabolic arc endpoints, motion sequence, and tasks
-overlays/shared/throw_arc.c	ovl_09285_0c88	thrown_item_arc_task	Task animating thrown item along quadratic Bezier arc (peak 30.0f) from src to caster bone dst, freeing particle and task at t>=1
+overlays/families/grenades/thrown_item_scene_init.c	ovl_09285_0928	thrown_item_arc_scene_init	Initializes thrown battle-item scene: caster/target particles, 3D sound sequences, parabolic arc endpoints, motion sequence, and tasks
+overlays/families/grenades/throw_arc.c	ovl_09285_0c88	thrown_item_arc_task	Task animating thrown item along quadratic Bezier arc (peak 30.0f) from src to caster bone dst, freeing particle and task at t>=1
 overlays/shared/debug/debug_pause.c	func_01B01768	effect_debug_error_screen	Debug error display loop rendering op_num diagnostics onto a swapchain until pad release combo
 overlays/shared/debug/debug_pause.c	func_01B01910	effect_debug_pause_step	Debug pause toggle and single-frame step loop polled via controller history
 overlays/shared/draw/packet/sync_flush.c	func_01B019E0	effect_sync_h_flush_get	Flushes and reads H-sync counter channel 2 via TkFlushSyncH(2) and TkGetSyncH(2)
@@ -1245,10 +1245,10 @@ overlays/shared/ego/omd_visit.c	func_01B141E8	EgoOmd_visit	EgoOmd::visit (docs/e
 overlays/shared/ego/node/ring_children.c	ovl_09114_01b0fdc8	EgoRing_visit_children	Visits EgoRing short children list via EgoVisitShortChildren
 overlays/shared/ego/node/ring_children.c	ovl_09114_01b0fe58	EgoRing_append_child	Appends a child node to EgoRing via EgoAppendChild
 overlays/shared/ego/node/ring_children.c	ovl_09114_01b0fe90	EgoRing_detach	Detaches an EgoRing child node via EgoDetachChild
-overlays/shared/ego_stream_init.c	func_01B019E8	ego_effect_init_with_stream	Initializes Ego battle effect scene (targets, task tag, root/chr nodes, PPP heap, OEF2 tex/sound/stream cues, and main effect task)
-overlays/shared/thrown_item_spark_init.c	ovl_09286_0960	thrown_item_arc_spark_scene_init	Initializes thrown item arc scene with an additional 0x80-slot simple_particle_pool for trailing sparks
-overlays/shared/thrown_item_reset_shape_packet.c	ovl_09286_0bc8	shape_draw_work_reset_packet	Identical body to shape_draw_work_reset_packet: calls shape_draw_work_reset() and resets packet write pointer
-overlays/shared/spark_arc.c	ovl_09286_0c78	thrown_item_arc_spark_task	Task animating thrown item along quadratic Bezier arc while spawning 4 spark particles per frame from simple_particle_pool_alloc
+overlays/families/elemental_spells/tier_two_stream_init.c	func_01B019E8	ego_effect_init_with_stream	Initializes Ego battle effect scene (targets, task tag, root/chr nodes, PPP heap, OEF2 tex/sound/stream cues, and main effect task)
+overlays/families/grenades/thrown_item_spark_init.c	ovl_09286_0960	thrown_item_arc_spark_scene_init	Initializes thrown item arc scene with an additional 0x80-slot simple_particle_pool for trailing sparks
+overlays/families/grenades/thrown_item_reset_shape_packet.c	ovl_09286_0bc8	shape_draw_work_reset_packet	Identical body to shape_draw_work_reset_packet: calls shape_draw_work_reset() and resets packet write pointer
+overlays/families/grenades/spark_arc.c	ovl_09286_0c78	thrown_item_arc_spark_task	Task animating thrown item along quadratic Bezier arc while spawning 4 spark particles per frame from simple_particle_pool_alloc
 overlays/shared/reels_land_elemental_charge.c	func_01B03908	reels_elem_charge_start	Starts Element Reels weapon-charge particle from D_01B00B38[kind] (plus extra object 10 for ice mode 2) and stores group.source
 overlays/shared/throw_flash.c	func_01B043B0	reels_elem_throw_flash_start_free_all	Unconditionally frees group.source for all modes and starts Element Reels throw-flash particle D_01B00B48[mode] at caster weapon
 overlays/shared/reels_land_elemental_ball.c	func_01B04570	reels_elem_ball_flight_task_with_se	Ungated Element Reels ball flight task calling reels_elem_hit_start_with_se and unconditionally freeing item->moving on arrival
@@ -1381,14 +1381,14 @@ overlays/shared/character/character_draw.c	func_01B034B0	EgoChrDraw_mark_done	Se
 overlays/shared/character/character_draw.c	func_01B034C8	EgoChrDraw_init	Initializes EgoChrDraw node with D_01B01DC0 (EgoChrDraw), links into parent, and stores p1C and situation f20
 overlays/shared/character/character_draw.c	func_01B03540	EgoChrDraw_visit	EgoChrDraw::visit (docs/ego-methods.tsv): visits children, calls Ch_DrawMainSituation(f20), and tears down/detaches when flags&1
 overlays/shared/math/vectors_subtract.c	func_01B08A60	vu0_vec3_sub	Computes 3-component vector difference dst = left - right via OVL_VEC3_SUB
-overlays/shared/drain_scene.c	ovl_09176_0948	drain_beam_scene_init	Initializes Drain/Osmose beam-projectile battle-effect scene (PPP mgr, MsGetDamageInfo, beam task, gray screen fades, animated particle pool)
-overlays/shared/beam_particles.c	ovl_09176_0b58	drain_beam_particles_task	Group-2 task polling particle_mgr_update and animated_particle_pool_get_active_count, switching to effect_task_terminate_after_delay(3) when done
-overlays/shared/beam_particles.c	ovl_09176_0bd0	drain_beam_get_damage_tier	Computes -dmg/maxhp ratio tier (0 if <100, 1 if <500, else 2) for Drain/Osmose visual intensity
-overlays/shared/beam_flight.c	ovl_09176_1180	drain_beam_flight_task	Evaluates cubic Bezier beam trajectory, spawns 6 animated spark particles per frame, draws animated_trail_draw, and halves trail steps on arrival
+overlays/families/drain/beam_scene_init.c	ovl_09176_0948	drain_beam_scene_init	Initializes Drain/Osmose beam-projectile battle-effect scene (PPP mgr, MsGetDamageInfo, beam task, gray screen fades, animated particle pool)
+overlays/families/drain/beam_particles.c	ovl_09176_0b58	drain_beam_particles_task	Group-2 task polling particle_mgr_update and animated_particle_pool_get_active_count, switching to effect_task_terminate_after_delay(3) when done
+overlays/families/drain/beam_particles.c	ovl_09176_0bd0	drain_beam_get_damage_tier	Computes -dmg/maxhp ratio tier (0 if <100, 1 if <500, else 2) for Drain/Osmose visual intensity
+overlays/families/drain/beam_flight.c	ovl_09176_1180	drain_beam_flight_task	Evaluates cubic Bezier beam trajectory, spawns 6 animated spark particles per frame, draws animated_trail_draw, and halves trail steps on arrival
 overlays/shared/particle/projectile/projectile_bounce.c	func_01B010D8	shape_projectile_launch_trail	Initializes Flight shape player and 8-step animated trail from OEF2 resource 9:0 and launches shape_projectile_start(s, 10.0f)
 overlays/shared/particle/projectile/projectile_bounce.c	func_01B011C0	shape_projectile_spawn_bounce_debris	Spawns BounceParticle at projectile target with randomized velocity, gravity, floorY=-0.5f, and arena bounds culling callback
 overlays/shared/particle/projectile/projectile_bounce.c	func_01B01348	bounce_particle_cull_arena_bounds	BounceParticle update callback disabling particle when x <= -55.0f, x >= 55.0f, or z <= -91.0f
-overlays/shared/blizzara_triangle_particles.c	ovl_09128_0b68	effect_env_tri_particles_task	Rotates vu0_env_tri by PI/10, updates packet buffer and particle_mgr_update, schedules effect_task_terminate_after_delay(3) when done
+overlays/families/ice_magic/blizzara_triangle_particles.c	ovl_09128_0b68	effect_env_tri_particles_task	Rotates vu0_env_tri by PI/10, updates packet buffer and particle_mgr_update, schedules effect_task_terminate_after_delay(3) when done
 overlays/shared/draw/screen/vram_clear.c	ovl_09146_0950	effect_ovl_init_with_vram_clear	Initializes P8 battle overlay targets/color/task/list pools, clears VRAM (0x3400, 0x800), and cues OEF2 tex/sound/stream resources
 overlays/shared/battle/cue_resources.c	ovl_09227_0648	opus_cue_oef2_tex_sound_shapes	Cues OEF2 textures/CLUTs and sounds and caches shape resources (6, 0) and (6, 1) into D_01B012C4/D_01B012C8
 overlays/shared/motion/motion_wait.c	ovl_09486_0e70	effect_motion_particles_wait_done_task	Steps effect_motion_seq_update and particle_mgr_update, switching to effect_task_terminate_after_delay(3) once both finish
@@ -1399,8 +1399,8 @@ overlays/shared/battle/damage/elemental_hit_director.c	ovl_09664_p6_2d50	ego_mul
 overlays/shared/battle/damage/waterfall_damage_half_second.c	ovl_09665_p6_2848	ego_multi_hit_strike_damage_task_05s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.5s, then waiting for done bit (ctx+264 & 4), tearing down 4 Ego nodes, and unlinking
 overlays/shared/target/random_targets_init.c	func_01B0F8E0	EgoTgts64_init_random	Initializes 64-slot EgoTgts node via MsGetTargetRandomList and attaches each EgoChr slot
 overlays/shared/ego/stream_2m_init.c	ovl_09124_15e0	ego_effect_init_with_stream_2m	Initializes Ego battle scene without chr nodes using 0x200000 PPP heap and OEF2 tex/sound/stream cues
-overlays/shared/ego_1m_init_stream.c	func_01B01530	ego_effect_init_with_stream_1m	Initializes Ego battle scene without chr nodes using 0x100000 PPP heap and OEF2 tex/sound/stream cues
-overlays/shared/ego_init_stream.c	func_01B019E8	ego_effect_init_with_stream	Identical body to 09127 ego_effect_init_with_stream: sets up chr pos/ang/scale/mat nodes, 0x200000 PPP heap, and OEF2 tex/sound/stream cues
+overlays/families/elemental_spells/ego_stream_1m_init.c	func_01B01530	ego_effect_init_with_stream_1m	Initializes Ego battle scene without chr nodes using 0x100000 PPP heap and OEF2 tex/sound/stream cues
+overlays/families/elemental_spells/tier_three_stream_init.c	func_01B019E8	ego_effect_init_with_stream	Identical body to 09127 ego_effect_init_with_stream: sets up chr pos/ang/scale/mat nodes, 0x200000 PPP heap, and OEF2 tex/sound/stream cues
 overlays/shared/ego/task/step_wait_ready.c	ovl_09194_01b077b8	ego_effect_wait_ready_and_step	Polls OEF2 cue/tex/sound ready -> MsEffectReady, calls func_002B37A0, advances tick, runs EgoTaskTag_run_tasks and two EgoCtrl_visit trees
 overlays/shared/anima_wait_ready.c	ovl_09196_01b09fa8	ego_effect_wait_ready_and_step	Identical body to 09194 ego_effect_wait_ready_and_step
 overlays/shared/ego/task/hooked_wait_ready.c	func_01B09E20	ego_effect_wait_ready_hooked	Polls OEF2 cue/tex/sound ready -> MsEffectReady and calls timing hook func_002B37A0 without stepping tasks
@@ -1423,14 +1423,14 @@ overlays/shared/draw/overlay/overlay_mesh.c	func_01B0CEE0	EgoChrOvr_build_mdc	Se
 overlays/shared/draw/overlay/overlay_init.c	func_01B0D0D8	EgoChrOvr_init	Initializes EgoChrOvr node with D_01B0A770 (EgoChrOvr), sets identity mat20, binds chr/mtx/tex pointers, and sets default color/flags
 overlays/shared/ego/node/table_view_init.c	func_01B077A8	EgoTbl_init	Initializes EgoTbl node with g_vt_77a8 (EgoTbl), links into parent, and stores buffer pointer/capacity/stride
 overlays/shared/task/timed/ring_init.c	func_01B07960	EgoRing_init	Initializes EgoRing node with g_vt_7960 (EgoRing), links into parent, stores buffer/capacity/stride, and zeroes indices
-overlays/shared/draw_triangle_shapes.c	ovl_09128_0bf0	effect_env_tri_draw_shape1	Draw callback rendering resources[1].shape via vu0_env_tri_draw using OEF2 texture 3 and ScriptWork alpha
-overlays/shared/draw_triangle_shapes.c	ovl_09128_0c68	effect_env_tri_draw_shape8	Draw callback rendering resources[8].shape via vu0_env_tri_draw using OEF2 texture 3 and ScriptWork alpha
-overlays/shared/blizzaga_triangle_particles.c	ovl_09136_0cf0	effect_env_tri_particles_task_slow	Variant of effect_env_tri_particles_task rotating vu0_env_tri by PI/20 (0.15707964f) instead of PI/10
+overlays/families/elemental_magic/triangle_shapes_draw.c	ovl_09128_0bf0	effect_env_tri_draw_shape1	Draw callback rendering resources[1].shape via vu0_env_tri_draw using OEF2 texture 3 and ScriptWork alpha
+overlays/families/elemental_magic/triangle_shapes_draw.c	ovl_09128_0c68	effect_env_tri_draw_shape8	Draw callback rendering resources[8].shape via vu0_env_tri_draw using OEF2 texture 3 and ScriptWork alpha
+overlays/families/elemental_magic/blizzaga_triangle_particles.c	ovl_09136_0cf0	effect_env_tri_particles_task_slow	Variant of effect_env_tri_particles_task rotating vu0_env_tri by PI/20 (0.15707964f) instead of PI/10
 overlays/shared/launch_beam.c	ovl_09178_0cb0	drain_beam_launch_setup	Sets up Drain/Osmose cubic Bezier beam control points from target to caster, starts source particle/sound seq, and initializes AnimatedTrail
 overlays/shared/impact_burst.c	ovl_09178_0fa0	drain_beam_impact_burst	Triggers Drain/Osmose arrival burst at caster scaled by drain_beam_get_damage_tier (24/32/64 count)
 overlays/shared/draw_model_trail.c	func_01B01E38	model_trail_draw	Interpolates segments along ModelTrail history positions and renders each trail sprite via op_shape_draw
-overlays/shared/ground_impact.c	ovl_09329_0df0	shape_projectile_ground_impact_cb	Checks arena bounds and y>=0 ground contact, back-interpolates impact XZ at y=0, and spawns impact particle in D_01B062E0[idx294]
-overlays/shared/character_mdc.c	func_01B01358	effect_chr_build_mdc_delhide	Enables normal calculation via Ch_SetCalcNorm(D_01B00788, 1) and builds character MDC via op_mdc_all_make_delhide
+overlays/families/status_balls/ground_impact.c	ovl_09329_0df0	shape_projectile_ground_impact_cb	Checks arena bounds and y>=0 ground contact, back-interpolates impact XZ at y=0, and spawns impact particle in D_01B062E0[idx294]
+overlays/families/death_magic/character_mdc.c	func_01B01358	effect_chr_build_mdc_delhide	Enables normal calculation via Ch_SetCalcNorm(D_01B00788, 1) and builds character MDC via op_mdc_all_make_delhide
 overlays/shared/draw/dissolve/death_project_points.c	func_01B00E40	vu0_project_points_pipelined	Projects n 3D points through preloaded VU0 matrix vf1-vf4 via OVL_PROJECT_POINTS_PIPELINED
 overlays/shared/draw/packet/weapon_gs_restore.c	ovl_09475_0c00	effect_gs_restore_test_zbuf	Identical body to effect_gs_restore_test_zbuf: sends GS TEST_1 and ZBUF_1 registers from g_GsEnvInitPacket via scratchpad DMA
 overlays/shared/math/cubic_spline.c	func_01B05B18	cubic_spline_3d_init	Computes chord-length normalized knot parameters t[0..n-1] and solves natural cubic spline coefficients bx, by, bz
@@ -1447,8 +1447,8 @@ overlays/shared/battle/damage/airborne_hit.c	ovl_09662_38b8	ego_multi_hit_strike
 overlays/shared/ego/group_burst.c	func_01B02ED8	ego_group_staggered_burst_task	Ego director task fading BG to 0.5, spawning per-target EgoStdMat/EgoNdPart/EgoSe bursts every 16 frames, then restoring BG and unlinking
 overlays/shared/battle/damage/ground_hit.c	ovl_09662_3a00	ego_multi_hit_strike_burst_damage_task_025s	Multi-hit Ego Mix strike task spawning secondary impact burst and calling MsSetDamage(..., 32) at 0.25s, then waiting for both done bits and detaching 7 Ego nodes
 overlays/shared/ego/heap_1m_init.c	ovl_09662_4408	ego_effect_init_cfg3_1m	Initializes Ego battle scene using P8ParticleConfig(g_4d8, 3), 0x100000 PPP heap, and OEF2 tex/sound cues
-overlays/shared/fire_gem_strike.c	ovl_09722_p6_2938	ego_multi_hit_strike_damage_task_07s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.7s, then waiting for done bit (ctx+264 & 4), detaching 4 Ego nodes, and unlinking
-overlays/shared/waterga_strike.c	ovl_09728_p6_2968	ego_multi_hit_strike_damage_task_09s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.9s, then waiting for done bit (ctx+264 & 4), detaching 4 Ego nodes, and unlinking
+overlays/families/elemental_magic/fire_gem_strike.c	ovl_09722_p6_2938	ego_multi_hit_strike_damage_task_07s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.7s, then waiting for done bit (ctx+264 & 4), detaching 4 Ego nodes, and unlinking
+overlays/families/elemental_magic/waterga_strike.c	ovl_09728_p6_2968	ego_multi_hit_strike_damage_task_09s	Multi-hit Ego Mix strike task triggering MsSetDamage(..., 32) at 0.9s, then waiting for done bit (ctx+264 & 4), detaching 4 Ego nodes, and unlinking
 overlays/group11/09206_shiva_summon/init_mesh_scene.c	func_01B035A0	three_pass_mesh_scene_init	shared/mesh_scene_init.inc.c: initializes MeshSceneWork arena, PPP manager, EffectScript pairs, group-1/group-2 tasks, and animated particle pool
 overlays/group11/09630_shiva_summon/scene_init.c	func_01B035A0	three_pass_mesh_scene_init	shared/mesh_scene_init.inc.c: identical mesh scene initializer included by 09630
 overlays/group11/09607_hellfire/scene_start.c	func_01B01058	model_particle_scene_init	shared/particle_scene_start.inc.c: initializes ParticleSceneArena, PPP manager, EffectScript pairs, group-1/group-2 tasks, and animated particle pool
@@ -1543,11 +1543,11 @@ overlays/shared/character/character_vector_math.c	func_01B02E90	mtx_make_scale_u
 overlays/shared/character/character_vector_math.c	func_01B02ED0	vec4_swap	Swaps two 4-float vectors a and b via sceVu0CopyVector
 overlays/shared/character/character_vector_math.c	func_01B02F20	mtx_look_dir	shared/math/matrix_look_direction_gcc296.inc.c: identical to mtx_look_dir, builds orthonormal basis from forward dir and up vector
 overlays/shared/character/character_vector_math.c	func_01B03018	mtx_look_at	shared/math/matrix_look_at_gcc296.inc.c: builds orthonormal look-at basis from (to - from) direction and up vector
-overlays/shared/draw_line_2d.c	func_01B03DD0	effect_debug_draw_line_2d	Identical body to effect_debug_draw_line_2d: allocates line packets, draws 2D pixel-space line, frees packets
-overlays/shared/spline_segment.c	func_01B04158	effect_debug_print_vec4_array	Identical body to effect_debug_print_vec4_array: prints n rows of 4 floats via func_002EF240
-overlays/shared/spline_segment.c	func_01B04218	spline_init_linear_segment	shared/math/spline_linear_segment_init.inc.c: fills n linearly interpolated vec4 control points from (x0,y0,z0) to (x1,y1,z1) and calls op_spline_xyz_table
-overlays/shared/reaper_spline_editor.c	func_01B042B0	effect_debug_spline_editor	Interactive debug spline control-point editor driving effect_debug_pad_transform_ctrl and drawing spline via op_spline_draw_path3
-overlays/shared/transform_editor.c	func_01B03598	effect_debug_pad_transform_ctrl	Identical body to effect_debug_pad_transform_ctrl: polls controller 1 to edit debug pos/rot/scale
+overlays/families/death_magic/line_2d_draw.c	func_01B03DD0	effect_debug_draw_line_2d	Identical body to effect_debug_draw_line_2d: allocates line packets, draws 2D pixel-space line, frees packets
+overlays/families/death_magic/spline_segment.c	func_01B04158	effect_debug_print_vec4_array	Identical body to effect_debug_print_vec4_array: prints n rows of 4 floats via func_002EF240
+overlays/families/death_magic/spline_segment.c	func_01B04218	spline_init_linear_segment	shared/math/spline_linear_segment_init.inc.c: fills n linearly interpolated vec4 control points from (x0,y0,z0) to (x1,y1,z1) and calls op_spline_xyz_table
+overlays/families/death_magic/reaper_spline_editor.c	func_01B042B0	effect_debug_spline_editor	Interactive debug spline control-point editor driving effect_debug_pad_transform_ctrl and drawing spline via op_spline_draw_path3
+overlays/families/death_magic/transform_editor.c	func_01B03598	effect_debug_pad_transform_ctrl	Identical body to effect_debug_pad_transform_ctrl: polls controller 1 to edit debug pos/rot/scale
 overlays/shared/battle/caster_team_side.c	func_01B02510	effect_chr_get_team_side	Searches MsGetBattleList(9) returning 1 for party, MsGetBattleList(11) returning 0 for enemy, else -1
 overlays/shared/particle_cleanup.c	func_01B01178	particle_free_pobject_done	Identical body to particle_free_pobject_done: sets g_PppCurrentHeapMgr, calls _pppAllFreePObject(p), returns 1
 overlays/shared/debug_packets.c	func_01B02398	effect_gif_dma_send_scratchpad	Identical body to effect_gif_dma_send_scratchpad: waits for GIF, syncs DMA_GIF_CHANNEL, sends scratchpad chain
@@ -1646,10 +1646,10 @@ overlays/shared/target_aura.c	func_01B016D0	threaten_target_apply_tex_and_mdc	Se
 overlays/shared/target_aura.c	func_01B01730	threaten_target_restore_tex	Resets target texture image and CLUT base to -1 via Ch_TextureSetImageBase/ClutBase
 overlays/shared/target_aura.c	func_01B01778	threaten_target_draw_blue_aura	Draws blue-tinted (80,80,220,128) MDC aura around target ramping in/out over 50+50 frames
 overlays/shared/target_aura.c	func_01B01898	threaten_target_shake_step	Oscillates target laterally along yaw with quadratic bezier envelope over 50 frames, restoring base position on completion
-overlays/shared/death_glow_model.c	func_01B034F8	death_fury_draw_glow_model	Draws crimson (200,30,50) additive MDC glow model via op1_mdc_ref_nolight with scrolling animation counter
-overlays/shared/particle_start.c	func_01B03778	death_fury_ppp_start_part	Starts PPP particle 1 at pos scaled by D_01B00748 * D_01B00764
-overlays/shared/death_particle_step.c	func_01B03820	death_fury_ppp_step_part	Updates PPP world/view/screen matrices and steps particle via _pppRunPart(p, PARTICLE_STEP_CALLBACKS)
-overlays/shared/darken.c	func_01B04258	death_fury_screen_darken_step	Ramps scene color scale down to 0.3f and back up to 1.0f via yiSetColorScale/yiSetColorOffset
+overlays/families/death_magic/death_glow_model.c	func_01B034F8	death_fury_draw_glow_model	Draws crimson (200,30,50) additive MDC glow model via op1_mdc_ref_nolight with scrolling animation counter
+overlays/families/death_magic/particle_start.c	func_01B03778	death_fury_ppp_start_part	Starts PPP particle 1 at pos scaled by D_01B00748 * D_01B00764
+overlays/families/death_magic/death_particle_step.c	func_01B03820	death_fury_ppp_step_part	Updates PPP world/view/screen matrices and steps particle via _pppRunPart(p, PARTICLE_STEP_CALLBACKS)
+overlays/families/death_magic/darken.c	func_01B04258	death_fury_screen_darken_step	Ramps scene color scale down to 0.3f and back up to 1.0f via yiSetColorScale/yiSetColorOffset
 overlays/shared/draw/dissolve/dissolve_scene.c	func_01B01DE0	death_effect_update_task	Ticks Death P8Motion, death_aura_draw_update, and PPP particles; restores target draw/tex and terminates after 3 frames when all finish
 overlays/shared/draw/dissolve/dissolve_scene.c	func_01B01EA0	death_blade_spark_emitter_task	Countdown task spawning 1 primary and 3 spark ShapeParticles at caster bone 0x45 offset (1200,0,0)
 overlays/shared/draw/dissolve/dissolve_scene.c	func_01B020D0	death_sync_par_to_bone45_cb	Particle callback syncing position (600,0,0) and unscaled matrix to caster bone 0x45
@@ -1688,7 +1688,7 @@ overlays/shared/strike_damage.c	func_01B01298	ego_multi_hit_strike_damage_task_0
 overlays/shared/thundara_strike_and_fade.c	func_01B01668	ego_multi_hit_strike_damage_fade_task_015s	Applies MsSetDamage(id, -5, 0) at t >= 0.15f and restores EgoBgVal fade via EgoBgVal_start_fade_with_threshold at t >= 1.0f
 overlays/shared/watera_strike_and_fade.c	func_01B01548	ego_multi_hit_strike_damage_fade_task_05s	Applies MsSetDamage(id, -5, 0) at t >= 0.5f and restores EgoBgVal fade via EgoBgVal_start_fade_with_threshold at t >= 1.0f
 overlays/shared/waterga_strike_and_fade.c	func_01B01668	ego_multi_hit_strike_damage_fade_task_095s	Applies MsSetDamage(id, -5, 0) at t >= 0.95f and restores EgoBgVal fade via EgoBgVal_start_fade_with_threshold at t >= 2.0f
-overlays/shared/trail_flight.c	ovl_09177_1180	bezier_trail_flight_task	Evaluates cubic bezier flight path, spawns 6 animated spark particles per frame during flight, and renders scaled animated_trail_draw
+overlays/families/drain/trail_flight.c	ovl_09177_1180	bezier_trail_flight_task	Evaluates cubic bezier flight path, spawns 6 animated spark particles per frame during flight, and renders scaled animated_trail_draw
 overlays/shared/math/look_angle_init.c	func_01B0A000	EgoLookAng_init	Identical body to EgoLookAng_init: initializes EgoLookAng node with D_01B08BD0 (EgoLookAng), links into parent, stores src0/src1
 overlays/shared/ixion_hammer_init_scene.c	func_01B0D7F0	ego_effect_init_1m_no_mask4	Same as ego_effect_init_1m plus yiSetDrawMask(yiGetDrawMask() & ~4)
 overlays/shared/capture_framebuffer.c	func_01B02788	effect_gs_copy_fb_to_vram_d00	Submits scratchpad DMA2 GIF packet copying current display buffer into VRAM frame 0x0A0800D0 and restoring GS env registers
@@ -1698,13 +1698,13 @@ overlays/shared/particle/beam/breath_target_init.c	ovl_09217_a318	EgoThTgt_init_
 overlays/shared/particle/beam/breath_target_update.c	ovl_09217_a3a8	EgoThTgt_visit_with_aux	EgoThTgt::visit variant visiting p40, optionally visiting p44 when p3C != 0, and copying p40->f20..f28
 overlays/shared/battle/damage/damage_on_end.c	ovl_09291_0be0	effect_motion_particles_damage_on_end_task	Updates particles and motion, applies effect_apply_damage(-5, 2) once particles finish, and terminates after 3 frames when both finish
 overlays/shared/ifrit_summon_debris_motion.c	func_01B02848	debris_ballistic_spin_step	Initializes random backward ballistic velocity and 16-bit spin from model direction on first call, then integrates velocity, gravity, and rotation
-overlays/shared/motion_particles.c	ovl_09391_0bc8	effect_motion_particles_anim_wait_task	Updates motion and PPP particles and terminates after 3 frames once motion, particles, countdown, and animated particle pool are all done
-overlays/shared/target_index.c	ovl_09391_1688	effect_targets_find_chr_index	Identical body to effect_targets_find_chr_index: returns first target index matching chr ID or 0
-overlays/shared/overdrive_blade_scene_init.c	ovl_09438_1518	effect_script_anim_scene_init	Initializes PPP heap, work state, EffectScript, animated particle pool (0x200 slots), and enqueues script and particle tasks
+overlays/families/fury/motion_particles.c	ovl_09391_0bc8	effect_motion_particles_anim_wait_task	Updates motion and PPP particles and terminates after 3 frames once motion, particles, countdown, and animated particle pool are all done
+overlays/families/fury/target_index.c	ovl_09391_1688	effect_targets_find_chr_index	Identical body to effect_targets_find_chr_index: returns first target index matching chr ID or 0
+overlays/families/bushido/overdrive_blade_scene_init.c	ovl_09438_1518	effect_script_anim_scene_init	Initializes PPP heap, work state, EffectScript, animated particle pool (0x200 slots), and enqueues script and particle tasks
 overlays/shared/spiral_cut_scene_init.c	ovl_09491_0c48	effect_script_scene_init	Initializes PPP heap, work state, EffectScript, enables map color mod, and enqueues script and particle tasks
 overlays/shared/particle_audio.c	func_01B00F80	effect_ppp_start_part_with_3d_se	Starts PPP particle 1 scaled by D_01B00798 and plays 3D SE at caster root position via op_oef2_se_3d_on
-overlays/shared/blizzaga_fury_draw_triangles.c	ovl_09724_0e78	effect_env_tri_draw_shape1_rot094	Sets env_tri rotation (0.94f, g_ovl_ang) and draws gfx->w5C via vu0_env_tri_draw
-overlays/shared/blizzaga_fury_draw_triangles.c	ovl_09724_0f08	effect_env_tri_draw_shape8_rot0	Sets env_tri rotation (0.0f, g_ovl_ang) and draws gfx->w23C via vu0_env_tri_draw
+overlays/families/elemental_magic/blizzaga_fury_triangles_draw.c	ovl_09724_0e78	effect_env_tri_draw_shape1_rot094	Sets env_tri rotation (0.94f, g_ovl_ang) and draws gfx->w5C via vu0_env_tri_draw
+overlays/families/elemental_magic/blizzaga_fury_triangles_draw.c	ovl_09724_0f08	effect_env_tri_draw_shape8_rot0	Sets env_tri rotation (0.0f, g_ovl_ang) and draws gfx->w23C via vu0_env_tri_draw
 overlays/group11/09400_needles/scene.c	func_01B00418	needles_seq_wait_cue_idle	1000 Needles initial sequence: resets volley counter D_01B00D68 and waits via rcefTaskWaitCueIdleSeq
 overlays/group11/09400_needles/scene.c	func_01B00458	rcef_seq_ready0_wait_motion	Calls rcefEffectReady(0) and waits via rcefTaskWaitMotionLevelSeq
 overlays/group11/09400_needles/scene.c	func_01B004A0	needles_seq_windup_motion_wait	Sets caster motion 178 and waits for completion via rcefTaskWaitMotionSeq
@@ -2903,8 +2903,8 @@ overlays/group11/09712_delta_attack_variant_short/camera_frame_reset.c	func_01B0
 overlays/group11/09712_delta_attack_variant_short/camera_frame_step.c	func_01B060D0	scene_camera_frame_inc	Post-increments and returns frame counter of SceneCamera slot 0
 overlays/group11/09712_delta_attack_variant_short/camera_frame_read.c	func_01B06100	scene_camera_frame_get	Returns current frame counter of SceneCamera slot 0
 overlays/group11/09089/gif_dma.c	func_01B02478	effect_gif_dma_send_scratchpad	Polls GIF ready, syncs DMA_GIF_CHANNEL, and sends scratchpad DMA chain
-overlays/shared/draw_axes_3d.c	func_01B03E68	effect_debug_draw_line_3d	shared/debug/debug_clipped_line_xyz_draw.inc.c: subdivides 3D line into 8 segments, clips via sceVu0ClipScreen, and draws via GS
-overlays/shared/draw_axes_3d.c	func_01B04028	effect_debug_draw_axis_cross	shared/debug/debug_axis_cross_draw.inc.c: draws +/-50 X/Y/Z axis debug lines around origin
+overlays/families/death_magic/axes_3d_draw.c	func_01B03E68	effect_debug_draw_line_3d	shared/debug/debug_clipped_line_xyz_draw.inc.c: subdivides 3D line into 8 segments, clips via sceVu0ClipScreen, and draws via GS
+overlays/families/death_magic/axes_3d_draw.c	func_01B04028	effect_debug_draw_axis_cross	shared/debug/debug_axis_cross_draw.inc.c: draws +/-50 X/Y/Z axis debug lines around origin
 overlays/group11/09142_death_spell/line_buffers.c	func_01B03B28	effect_debug_line_pkt_alloc	Allocates double-buffered 0x90-byte debug GIF line packet buffers via op_spr_alloc(0x90)
 overlays/group11/09142_death_spell/line_buffers.c	func_01B03B68	effect_debug_line_pkt_free	Frees both 0x90-byte debug GIF line packet buffers via op_spr_free(0x90)
 overlays/group11/09232_doom/draw_line_2d.c	func_01B03DD0	effect_debug_draw_line_2d	Allocates scratchpad line packets, draws a 2D pixel-space debug line, and frees packets
@@ -2939,7 +2939,7 @@ overlays/group11/09385/event_particles.c	func_01B007A8	particle_slot_update_acti
 overlays/group11/09385/event_particles.c	func_01B00840	oef2_cue_tex_and_sound_100	Binds OEF2 resource and cues textures/CLUTs and sounds (0..1000) with flags 0x100
 overlays/group11/09395_mega_death/point_light.c	func_01B02EA8	effect_plight_dispose_done	Disables Ch_SetCalcNorm on bound character, calls Sg_PLightDispose(), and returns 1
 overlays/group11/09487_death_fury/point_light.c	func_01B04760	effect_plight_dispose_done	Disables Ch_SetCalcNorm on bound character, calls Sg_PLightDispose(), and returns 1
-overlays/shared/camera_dispatch.c	func_01B09658	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
+overlays/families/wakka_shots/camera_dispatch.c	func_01B09658	effect_camera_update_all_cb	EffectScript/task callback forwarding directly to effect_camera_update_all()
 overlays/group11/09525_salvage_deck_debris/resource_cue.c	func_01B01E68	oef2_cue_tex_and_sound_100	Binds OEF2 resource and cues textures/CLUTs and sounds (0..1000) with flags 0x100
 overlays/group11/09525_salvage_deck_debris/particle_slots.c	func_01B033A8	particle_slot_start_transform	Starts PPP part id on Slot80 with position, Euler angles, scale, and slotIndex = 1
 overlays/group11/09525_salvage_deck_debris/particle_slots.c	func_01B034B8	particle_slot_update_active	Updates PPP matrices and steps _pppRunPart while o->slotIndex != 0, clearing slotIndex on completion
@@ -4413,8 +4413,8 @@ overlays/group11/09712_delta_attack_variant_short/scene.c	func_01B06DD0	delta_at
 overlays/shared/battle/item/distiller_scene_init.c	ovl_09076_0970	item_distiller_scene_init	Initializes particle manager, target emitter, sound sequence, and termination polling task for Distiller/Ether item effects.
 overlays/group11/09090_speed_distiller/scene.c	ovl_09090_0920	item_distiller_scene_init	Initializes particle manager, target emitter, sound sequence, and termination polling task for Distiller/Ether item effects.
 overlays/shared/battle/item/ether_scene.c	ovl_09261_0880	item_distiller_scene_init	Initializes particle manager, target emitter, sound sequence, and termination polling task for Distiller/Ether item effects.
-overlays/shared/water_fury_hit_start.c	ovl_09458_2a10	water_fury_ego_scene_init	Builds Ego scene graph, tasks, and emitters for Watera/Waterga Fury overlays.
-overlays/shared/water_gem_hit_start.c	ovl_09485_2ab8	water_fury_ego_scene_init	Builds Ego scene graph, tasks, and emitters for Watera/Waterga Fury overlays.
+overlays/families/elemental_magic/water_fury_hit_start.c	ovl_09458_2a10	water_fury_ego_scene_init	Builds Ego scene graph, tasks, and emitters for Watera/Waterga Fury overlays.
+overlays/families/elemental_magic/water_gem_hit_start.c	ovl_09485_2ab8	water_fury_ego_scene_init	Builds Ego scene graph, tasks, and emitters for Watera/Waterga Fury overlays.
 overlays/group11/09665/strike_start.c	ovl_09665_2990	water_fury_ego_scene_init	Builds Ego scene graph, tasks, and emitters for Watera/Waterga Fury overlays.
 overlays/group11/09122_thunder/init_scene.c	ovl_09122_1408	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
 overlays/group11/09123_thunder_underwater/init_scene.c	ovl_09123_1408	elemental_spell_ego_scene_init	Builds Ego scene graph, tasks, background fade, and emitters for Thunder/Thundara/Water/Watera spell overlays.
@@ -5575,9 +5575,9 @@ overlays/group11/09609_wakka_reels/particle_count.c	ovl_09609_d9e8	animated_part
 overlays/group11/09127_fira_underwater/scene.c	func_01B01668	fira_uw_task	Underwater Fira Ego task applying damage at 0.25s, restoring ambient light, and unlinking.
 overlays/group11/09127_fira_underwater/start_scene.c	func_01B01770	fira_uw_start	Sets up underwater Fira Ego task, transform/particle nodes, and ambient light dim fade.
 overlays/group11/09129_blizzara_underwater/scene.c	ovl_09129_08f0	blizzara_uw_scene_init	Underwater Blizzara scene init configuring particle mgr and env-tri particle update.
-overlays/shared/blizzara_underwater_draw_ice.c	ovl_09129_0b28	blizzara_uw_draw_ice_cb	Shared [9129, 9663] particle callback drawing ice OMD shape (res[7]) with tex 3 via vu0_env_tri_draw.
+overlays/families/ice_magic/blizzara_underwater_ice_draw.c	ovl_09129_0b28	blizzara_uw_draw_ice_cb	Shared [9129, 9663] particle callback drawing ice OMD shape (res[7]) with tex 3 via vu0_env_tri_draw.
 overlays/group11/09137_blizzaga_underwater/scene.c	ovl_09137_09b0	blizzaga_uw_scene_init	Underwater Blizzaga scene init configuring particle mgr, blue screen gray fade, and env-tri task.
-overlays/shared/blizzaga_underwater_draw_ice.c	ovl_09137_0bf8	blizzaga_uw_draw_ice_cb	Shared [9137, 9725] particle callback drawing ice OMD shape (res[10]) via vu0_env_tri_draw.
+overlays/families/elemental_magic/blizzaga_underwater_ice_draw.c	ovl_09137_0bf8	blizzaga_uw_draw_ice_cb	Shared [9137, 9725] particle callback drawing ice OMD shape (res[10]) via vu0_env_tri_draw.
 overlays/group11/09138_thundaga/scene.c	ovl_09138_1f18	thundaga_task	Thundaga Ego task stepping bolt timer, restoring ambient light, and unlinking.
 overlays/group11/09138_thundaga/start_scene.c	ovl_09138_2278	thundaga_start	Sets up Thundaga Ego task, bolt nodes, and ambient light dim fade.
 overlays/group11/09139_thundaga_underwater/scene.c	ovl_09139_1ec8	thundaga_uw_task	Underwater Thundaga Ego task stepping bolt at 1.35s, restoring ambient light, and unlinking.
@@ -5608,8 +5608,8 @@ overlays/group11/09304_spines/scene.c	func_01B00A00	spines_scene_init	Spines sce
 overlays/group11/09304_spines/impact.c	ovl_09304_0e78	spines_impact_cb	Spines projectile impact callback spawning hit particle (with damage/sound on index 0).
 overlays/group11/09318_stone_gaze/scene_init.c	ovl_09318_0ab0	stone_gaze_scene_init	Stone Gaze/Cold Stare scene init configuring particle mgr, color flash, motion seq, and particle poll.
 overlays/group11/09318_stone_gaze/bone_anchor.c	ovl_09318_0d98	stone_gaze_attach_bone14_cb	Stone Gaze callback positioning particle at caster bone 14 offset (300, 400, 0) and clearing callback.
-overlays/shared/status_ball_scene_init.c	ovl_09329_0970	doze_ball_scene_init	Doze Ball scene init configuring particle mgr, bounce particle pool, and particle poll task.
-overlays/shared/target_impact.c	ovl_09329_0f60	doze_ball_impact_cb	Doze Ball impact callback spawning hit particle with damage and bounce debris.
+overlays/families/status_balls/status_ball_scene_init.c	ovl_09329_0970	doze_ball_scene_init	Doze Ball scene init configuring particle mgr, bounce particle pool, and particle poll task.
+overlays/families/status_balls/target_impact.c	ovl_09329_0f60	doze_ball_impact_cb	Doze Ball impact callback spawning hit particle with damage and bounce debris.
 overlays/group11/09332_crane/scene_init.c	ovl_09332_0880	crane_scene_init	Crane scene init configuring particle mgr, target/caster motion seqs, and main task.
 overlays/group11/09332_crane/scene.c	ovl_09332_0998	crane_main_task	Crane main task spawning impact particle, hiding lifted target submodels, resetting screen offset, and terminating.
 overlays/group11/09355_self_destruct/scene.c	ovl_09355_0948	flan_self_destruct_scene_init	Self-Destruct (4042) scene init configuring particle mgr, gray screen fades, and main task.
@@ -5622,7 +5622,7 @@ overlays/group11/09382_curse/scene_init.c	ovl_09382_0a20	curse_scene_init	Pharao
 overlays/group11/09382_curse/droplet_hit.c	ovl_09382_0bf0	curse_droplet_floor_hit_cb	Transforms droplet into world space and spawns ground splash particle from pool on floor hit.
 overlays/group11/09387_vanish_death/scene.c	func_01B020B8	ego_vanish_death_scene_task	Death (6067) main scene Ego state-machine task driving dissolve nodes and unlinking at state 10000.
 overlays/group11/09387_vanish_death/init.c	ovl_09387_28d8	ego_vanish_death_init	Death (6067) overlay init setting up battle targets, Ego task tag, particle env, cues, and scene task.
-overlays/shared/drain_fury_scene_init.c	ovl_09391_0960	drain_fury_scene_init	Shared [9391, 9535] Drain/Osmose Fury scene init configuring particle mgr, animated pool, and wait task.
+overlays/families/fury/drain_fury_scene_init.c	ovl_09391_0960	drain_fury_scene_init	Shared [9391, 9535] Drain/Osmose Fury scene init configuring particle mgr, animated pool, and wait task.
 overlays/group11/09391_drain_fury/damage_tier.c	ovl_09391_0cd0	drain_beam_get_damage_tier	Reads next caster damage value and classifies Drain return orb tier (0: <100, 1: <500, 2: >=500).
 overlays/group11/09393_hellbiter/boss_impact.c	func_01B01140	hellbiter_boss_impact_cb	Starts 5 Hellbiter impact emitters, screen shake, and gray dim fade from 1.0 to 0.5.
 overlays/group11/09393_hellbiter/boss_finish.c	func_01B017A0	hellbiter_boss_finish_cb	Starts 5 Hellbiter finishing emitters and gray restore fade from 0.5 back to 1.0.
@@ -5652,8 +5652,8 @@ overlays/group11/09662/burst_start.c	ovl_09662_3cc8	heat_blaster_uw_burst_start	
 overlays/shared/battle/damage/heat_blaster_hit_director.c	ovl_09662_3f28	heat_blaster_scene_task	Shared [9662, 9718] Heat Blaster/Brimstone main scene Ego task dispatching bursts and restoring ambient light.
 overlays/group11/09724_ice_gem/scene_init.c	ovl_09724_09f0	icefall_scene_init	Icefall/Winter Storm/Krysta scene init configuring particle mgr, blue screen fades, and main task.
 overlays/group11/09724_ice_gem/scene.c	ovl_09724_0d88	icefall_main_task	Icefall/Winter Storm/Krysta main task rotating env-tri ice, updating particles, and terminating.
-overlays/shared/lightning_gem_burst.c	ovl_09726_3bd8	rolling_thunder_burst_task	Shared [9483, 9726] per-target lightning burst Ego task tearing down bolt nodes at 1.0s.
-overlays/shared/lightning_gem_burst_start.c	ovl_09726_3eb8	rolling_thunder_burst_start	Shared [9483, 9726] initializes EgoTask for rolling_thunder_burst_task with randomized XZ offset.
+overlays/families/elemental_magic/lightning_gem_burst.c	ovl_09726_3bd8	rolling_thunder_burst_task	Shared [9483, 9726] per-target lightning burst Ego task tearing down bolt nodes at 1.0s.
+overlays/families/elemental_magic/lightning_gem_burst_start.c	ovl_09726_3eb8	rolling_thunder_burst_start	Shared [9483, 9726] initializes EgoTask for rolling_thunder_burst_task with randomized XZ offset.
 overlays/group11/09727_lightning_gem_underwater/burst.c	ovl_09727_3bd8	rolling_thunder_uw_burst_task	Underwater Rolling Thunder per-target lightning burst Ego task tearing down bolt nodes at 1.0s.
 overlays/group11/09727_lightning_gem_underwater/burst_start.c	func_01B03E98	rolling_thunder_uw_burst_start	Initializes underwater EgoTask for rolling_thunder_uw_burst_task with randomized XZ offset.
 overlays/group11/09049_reflex/scene.c	func_01B02DA8	reflex_scene_task	Reflex main scene Ego group-effect task driving target buff particles and unlinking.
@@ -5749,7 +5749,7 @@ overlays/group11/09598_negation/scene.c	ovl_09598_0a00	boss_negation_variant_sce
 overlays/group11/09606_dissolve_death/scene.c	func_01B018A0	dissolve_death_alt_scene_init	Death (602A) scene init configuring particle mgr, simple particle pool, and death_effect_update_task.
 overlays/group11/09615_mighty_guard/scene.c	ovl_09615_0968	enemy_mighty_guard_scene_init	Mighty Guard (405B) scene init configuring particle mgr, per-target sound seqs, and particle poll.
 overlays/group11/09663_snow_flurry_underwater/scene.c	ovl_09663_08d0	snow_flurry_uw_scene_init	Underwater Snow Flurry/Black Ice scene init configuring particle mgr, screen fade, and env-tri task.
-overlays/shared/heat_blaster_burst_start.c	ovl_09718_3cc8	heat_blaster_burst_start	Shared [9718, 9455] initializes Heat Blaster/Fira Fury per-target burst Ego task with randomized offset.
+overlays/families/elemental_magic/heat_blaster_burst_start.c	ovl_09718_3cc8	heat_blaster_burst_start	Shared [9718, 9455] initializes Heat Blaster/Fira Fury per-target burst Ego task with randomized offset.
 overlays/group11/09719_snow_flurry/scene.c	ovl_09719_0910	snow_flurry_scene_init	Snow Flurry/Black Ice scene init configuring particle mgr, screen fade, and env-tri particle task.
 overlays/group11/09725_ice_gem_underwater/scene.c	ovl_09725_0990	icefall_uw_scene_init	Underwater Icefall/Winter Storm/Krysta scene init configuring particle mgr, blue fade, and env-tri task.
 overlays/group11/09729_water_gem_underwater/burst_start.c	ovl_09729_2ab8	flash_flood_uw_burst_start	Underwater Flash Flood/Tidal Wave/Dark Rain per-target burst starter with randomized XZ offset.
@@ -6185,7 +6185,7 @@ overlays/group11/09713/vector_debug.c	func_01B02808	effect_debug_error	Emptied v
 overlays/group11/09713/vector_debug.c	func_01B02830	effect_debug_screen_print	Emptied printf-style function returning 0 (mathdebug.c:73), third of the fixed debug block log / error / print / 2 stubs / locate, whose first three functions have the same instructions in 40 ROM containers. In 21 of them it is called right after effect_debug_screen_locate(32, row) and prints texts like "time %d", one text row per value. Here it gets the texts of the line clipper ("ok", "%s %f %f %f %f", 35c0.c:55-132).
 overlays/group11/09713/vector_debug.c	func_01B02870	effect_debug_screen_locate	Emptied (int, int) function (next500_b_mathdebug.c:86), sixth of the fixed debug block log / error / print / 2 stubs / locate, whose first three functions have the same instructions in 40 ROM containers. In 21 of them it is called with column 32 and row 26, 27 .. right before effect_debug_screen_print, one row more per printed value (group11/09414_baaj_sahagin/scene.c:32-43). No caller in this container.
 overlays/group11/09734_candle_of_life/fade_end.c	func_01B01528	doom_fade_end	on_end callback of the timeline entry with doom_fade_init and doom_fade_update (ROM 0x01B00718: 01B01400, 01B01430, 01B01528), its only reference; calls an empty function and returns 1 (1528.c:5-9).
-overlays/shared/doom_debug_vectors.c	func_01B035D8	effect_debug_print_vec4_array	Print loop over count points with the print removed (35d8.c:1-7), called with (points, count) on button 0x100 of the spline editor (3690.c:23), exactly where the twin 09142 calls effect_debug_print_vec4_array (shared/reaper_spline_editor.c:33).
+overlays/shared/doom_debug_vectors.c	func_01B035D8	effect_debug_print_vec4_array	Print loop over count points with the print removed (35d8.c:1-7), called with (points, count) on button 0x100 of the spline editor (3690.c:23), exactly where the twin 09142 calls effect_debug_print_vec4_array (families/death_magic/reaper_spline_editor.c:33).
 overlays/shared/task/timed/timed_vector_debug.c	func_01B02880	effect_debug_log	Emptied printf-style function returning 0 (next500_b_mathdebug.c:64), first of the fixed debug block log / error / print / 2 stubs / locate, whose first three functions have the same instructions in 40 ROM containers. In 38 of them it is called with log texts such as "op_effect_init" and "s1_hamon_init %d" (group11/09708/ring_and_matrix.c:68). No caller in this container; the identity comes from the identical block. Glossary name.
 overlays/shared/task/timed/timed_vector_debug.c	func_01B028B0	effect_debug_error	Emptied void printf-style function (next500_b_mathdebug.c:69), second of the fixed debug block log / error / print / 2 stubs / locate, whose first three functions have the same instructions in 40 ROM containers. In 38 of them it is called, for failed checks (group11/09705/ring_and_matrix.c:73). No caller in this container; the identity comes from the identical block. Glossary name.
 overlays/shared/task/timed/timed_vector_debug.c	func_01B028D8	effect_debug_screen_print	Emptied printf-style function returning 0 (next500_b_mathdebug.c:73), third of the fixed debug block log / error / print / 2 stubs / locate, whose first three functions have the same instructions in 40 ROM containers. In 21 of them it is called right after effect_debug_screen_locate(32, row) and prints texts like "time %d", one text row per value. No caller in this container.

@@ -5,7 +5,7 @@
  * .text: 0x01B01770..0x01B019E4 (1 function, 628B).
  */
 #include "shared/ego/objects.h"
-#include "shared/elemental_spell.h"
+#include "families/elemental_spells/elemental_spell.h"
 #include "scene_globals.h"
 
 extern EgoVec g_root_pos;

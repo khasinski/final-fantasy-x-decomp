@@ -38,7 +38,7 @@ void effect_set_map_color_mod(int);
 #define SHARED_S15 tornado_script_task
 #define SHARED_S16 effect_task_enqueue
 #define SHARED_S17 tornado_particle_task
-#include "shared/script_scene_work_init.inc.c"
+#include "families/bushido/script_scene_work_init.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

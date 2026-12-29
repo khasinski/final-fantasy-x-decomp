@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/overdrive_blade_scene_init.c",
+    "src": "../../families/bushido/overdrive_blade_scene_init.c",
     "containers": [
       9438,
       9440

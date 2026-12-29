@@ -68,7 +68,7 @@
     ]
   },
   {
-    "src": "../../shared/fire_gem_strike.c",
+    "src": "../../families/elemental_magic/fire_gem_strike.c",
     "containers": [
       9469,
       9722,
@@ -140,7 +140,7 @@
     ]
   },
   {
-    "src": "../../shared/fire_gem_strike_start.c",
+    "src": "../../families/elemental_magic/fire_gem_strike_start.c",
     "containers": [
       9469,
       9722,

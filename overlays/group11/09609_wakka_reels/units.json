@@ -904,7 +904,7 @@
     ]
   },
   {
-    "src": "../../shared/weapon_sync.c",
+    "src": "../../families/wakka_overdrive/weapon_sync.c",
     "containers": [
       9490,
       9587,

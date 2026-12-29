@@ -9,12 +9,12 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09752
  * Load base: 0x01B00000, .text: 0x01B00698..0x01B01AF0 (22 functions)
  */
-#include "shared/oef_particle_slot.h"
+#include "families/penance/oef_particle_slot.h"
 #include "ffx/mdc_model.h"
 #include "ffx/model_draw_types.h"
 #include "vu0.h"
 #include "shared/draw/vu0_overlay.h"
-#include "shared/penance_actor.h"
+#include "families/penance/penance_actor.h"
 
 /* The caster. Its model is drawn from its own copy, whose vertices can be pulled onto a sphere. */
 typedef struct PenanceDeathActor {
@@ -282,11 +282,11 @@ int mdc_count_total_vertices(MdcHdr *model)
     return sum;
 }
 
-#include "shared/oef_slot_start.inc.c"
+#include "families/penance/oef_slot_start.inc.c"
 
 #define SHARED_FN particle_slot_update_active
 #define SHARED_S1 g_particle_heap_mgr
-#include "shared/particle_slot_update_active.inc.c"
+#include "families/penance/particle_slot_active_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 

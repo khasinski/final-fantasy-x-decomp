@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/blizzaga_triangle_particles.c",
+    "src": "../../families/elemental_magic/blizzaga_triangle_particles.c",
     "containers": [
       9136,
       9137,

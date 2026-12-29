@@ -9,4 +9,4 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 #define ANIMATED_TRAIL_DRAW animated_trail_draw
-#include "shared/animated_trail_draw.inc.c"
+#include "families/wakka_overdrive/animated_trail_draw.inc.c"

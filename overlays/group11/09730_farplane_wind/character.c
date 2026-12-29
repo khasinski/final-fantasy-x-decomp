@@ -35,7 +35,7 @@ int particle_free_pobject_done(void *object)
 #define SHARED_S5 effect_sys_motion_seq_init
 #define SHARED_S6 g_reaper_motion_seq
 #define SHARED_S7 g_reaper_motion_cmds
-#include "shared/reaper_character_init.inc.c"
+#include "families/death_magic/reaper_character_init.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

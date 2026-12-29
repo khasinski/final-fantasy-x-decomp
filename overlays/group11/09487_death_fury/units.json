@@ -147,7 +147,7 @@
     ]
   },
   {
-    "src": "../../shared/particle_start.c",
+    "src": "../../families/death_magic/particle_start.c",
     "containers": [
       9487,
       9730
@@ -193,7 +193,7 @@
     ]
   },
   {
-    "src": "../../shared/death_particle_step.c",
+    "src": "../../families/death_magic/death_particle_step.c",
     "containers": [
       9487,
       9730
@@ -584,7 +584,7 @@
     ]
   },
   {
-    "src": "../../shared/darken.c",
+    "src": "../../families/death_magic/darken.c",
     "containers": [
       9487,
       9730
@@ -648,7 +648,7 @@
     ]
   },
   {
-    "src": "../../shared/death_glow_model.c",
+    "src": "../../families/death_magic/death_glow_model.c",
     "containers": [
       9487,
       9730

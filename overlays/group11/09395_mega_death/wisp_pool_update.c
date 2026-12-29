@@ -1,5 +1,5 @@
 #include "shared/particle/animated/animated_particle.h"
-#include "shared/reaper_effect_runtime.h"
+#include "families/death_magic/reaper_scale_globals.h"
 #include "shared/battle/effect_api.h"
 
 extern int g_target_count, g_target_death_flags[3], g_tt_scene;

@@ -3,7 +3,7 @@
  * a third. The task, shared with the underwater version 09141, applies the damage at 0.95 seconds and brings the map
  * light back at 2 seconds. */
 #include "shared/ego/objects.h"
-#include "shared/elemental_spell.h"
+#include "families/elemental_spells/elemental_spell.h"
 
 extern void ego_multi_hit_strike_damage_fade_task_095s(EgoTaskCall *);
 extern EgoTaskTag g_task_tag;

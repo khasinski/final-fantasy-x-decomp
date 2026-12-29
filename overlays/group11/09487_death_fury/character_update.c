@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/death_effect_runtime.h"
+#include "families/death_magic/death_heap_globals.h"
 extern u8 g_reaper_anchor_mtx;
 extern struct Chr *g_caster_chr;
 extern u8 g_reaper_org_mtx;

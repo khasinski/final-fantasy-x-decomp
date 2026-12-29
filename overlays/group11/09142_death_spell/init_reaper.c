@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/reaper_scene_globals.h"
+#include "families/death_magic/reaper_scene_globals.h"
 extern struct Chr *g_reaper_chr;
 #ifdef FFX_EFFECT_JP
 extern s32 g_target_dies;

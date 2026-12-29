@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/thrown_item_init_scene.c",
+    "src": "../../families/grenades/thrown_item_scene_init.c",
     "containers": [
       9285,
       9694,
@@ -224,7 +224,7 @@
     ]
   },
   {
-    "src": "../../shared/throw_arc.c",
+    "src": "../../families/grenades/throw_arc.c",
     "containers": [
       9285,
       9694,

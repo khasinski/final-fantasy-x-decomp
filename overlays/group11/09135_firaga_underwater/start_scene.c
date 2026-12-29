@@ -3,7 +3,7 @@
  * in the red. firaga_uw_task then applies the damage at 0.8 seconds and brings the map light back at 2 seconds. The
  * version for dry land is 09134. */
 #include "shared/ego/objects.h"
-#include "shared/elemental_spell.h"
+#include "families/elemental_spells/elemental_spell.h"
 #include "scene_globals.h"
 
 extern void firaga_uw_task(EgoTaskCall *);

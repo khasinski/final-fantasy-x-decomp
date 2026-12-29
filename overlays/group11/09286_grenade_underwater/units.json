@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/thrown_item_reset_shape_packet.c",
+    "src": "../../families/grenades/thrown_item_reset_shape_packet.c",
     "containers": [
       9286,
       9695,
@@ -22,7 +22,7 @@
     ]
   },
   {
-    "src": "../../shared/spark_arc.c",
+    "src": "../../families/grenades/spark_arc.c",
     "containers": [
       9286,
       9695,
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "src": "../../shared/thrown_item_particle_pool.c",
+    "src": "../../families/grenades/thrown_item_particle_pool.c",
     "containers": [
       9286,
       9695,
@@ -155,7 +155,7 @@
     ]
   },
   {
-    "src": "../../shared/thrown_item_spark_init.c",
+    "src": "../../families/grenades/thrown_item_spark_init.c",
     "containers": [
       9286,
       9695,

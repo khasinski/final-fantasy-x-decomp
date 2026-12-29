@@ -1,7 +1,7 @@
 /* Effect 09469 (Firaga Fury): the task that drives the scene. It darkens the map, counts how many hits each target
  * gets and starts them one after the other; each time it chooses a target at random, weighted by the hits still open.
- * shared/fire_gem_strike_start.c starts the particles and sound of a hit with a random size, and
- * shared/fire_gem_strike.c applies the damage 0.7 seconds later. */
+ * families/elemental_magic/fire_gem_strike_start.c starts the particles and sound of a hit with a random size, and
+ * families/elemental_magic/fire_gem_strike.c applies the damage 0.7 seconds later. */
 #define DIRECTOR_TASK ovl_09469_p6_2cf8
 #define STRIKE_TYPE MultiHitStrike
 #define START_STRIKE firaga_fury_hit_start

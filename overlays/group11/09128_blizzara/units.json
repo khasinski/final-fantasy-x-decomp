@@ -517,7 +517,7 @@
     ]
   },
   {
-    "src": "../../shared/blizzara_triangle_particles.c",
+    "src": "../../families/ice_magic/blizzara_triangle_particles.c",
     "containers": [
       9128,
       9129,
@@ -605,7 +605,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_triangle_shapes.c",
+    "src": "../../families/elemental_magic/triangle_shapes_draw.c",
     "containers": [
       9128,
       9457,

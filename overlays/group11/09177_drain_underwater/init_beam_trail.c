@@ -1,4 +1,4 @@
-#include "shared/beam_projectile.h"
+#include "families/drain/beam_projectile.h"
 /* Shared 09176/09391 beam launch setup (752 B). */
 
 #include "vu0.h"

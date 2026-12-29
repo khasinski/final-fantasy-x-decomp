@@ -9,4 +9,4 @@
 #define EXTRACT_UPDATE extract_effect_update
 #define EXTRACT_DRAW extract_effect_draw
 #define EXTRACT_PART 0
-#include "shared/extract_effect.inc.c"
+#include "families/distillers/extract_effect.inc.c"

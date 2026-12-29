@@ -4,4 +4,4 @@
  * 15 frames apart, each with particle, sound and damage; then the model fades out. */
 #define EFFECT_SETUP reaper_effect_setup
 #define EFFECT_COUNT 7
-#include "shared/effect_setup.inc"
+#include "families/death_magic/sound_and_ring_init.inc"

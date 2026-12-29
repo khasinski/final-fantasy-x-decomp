@@ -48,7 +48,7 @@
     ]
   },
   {
-    "src": "../../shared/water_gem_hit_start.c",
+    "src": "../../families/elemental_magic/water_gem_hit_start.c",
     "containers": [
       9485,
       9728

@@ -2,7 +2,7 @@
 
 #include "shared/battle/resident_api.h"
 #include "shared/battle/resident_globals.h"
-#include "shared/reaper_scene_globals.h"
+#include "families/death_magic/reaper_scene_globals.h"
 extern void *g_pppPacketPtr;
 extern s32 g_motion_ready;
 extern void *g_ppp_packet_buf;

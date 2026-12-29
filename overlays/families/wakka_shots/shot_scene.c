@@ -6,7 +6,7 @@
 #include "shared/battle/overdrive/shot_scene_resources.h"
 #include "ffx/oef2.h"
 #include "shared/battle/resident_api.h"
-#include "shot_effect_runtime.h"
+#include "shot_motion_globals.h"
 
 extern u8 g_extra_tex_oef2_data[];
 extern u8 g_work_mem[];

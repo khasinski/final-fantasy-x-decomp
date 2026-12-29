@@ -1,6 +1,6 @@
 /* Effect 09177 (Drain and Stamina Spring under water): task that moves the absorbed energy along a curve from the
  * target to the caster in 12 frames, draws its trail and scatters small particles. On arrival it starts the burst at
- * the caster. The task is started by the init in shared/drain_scene.c. Also used by 09179 (Osmose under water). */
+ * the caster. The task is started by the init in families/drain/beam_scene_init.c. Also used by 09179 (Osmose under water). */
 #include "beam_projectile.h"
 #include "shared/battle/resident_api.h"
 

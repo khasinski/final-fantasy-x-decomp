@@ -1,4 +1,4 @@
-#include "drain_fury_effect_runtime.h"
+#include "fury_packet_globals.h"
 /* Shared 09391/09535 target index lookup (112 B, same as ovl_09053_f3_01b015c0). */
 
 extern int g_target_count;

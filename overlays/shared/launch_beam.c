@@ -1,8 +1,8 @@
 /* Effect 09178 (Osmose, Mana Spring): sets up the flight of the absorbed energy: a particle part with sounds at the
  * target and a curved path with random bends from there to the caster, flown in 12 frames. In 09178 the flight task
- * in shared/beam_flight.c calls it when its start delay is over, and the init is shared/drain_scene.c. Also used
+ * in families/drain/beam_flight.c calls it when its start delay is over, and the init is families/drain/beam_scene_init.c. Also used
  * by 09179 (Osmose under water) and 09535 (Osmose Fury). */
-#include "beam_projectile.h"
+#include "families/drain/beam_projectile.h"
 
 #include "vu0.h"
 

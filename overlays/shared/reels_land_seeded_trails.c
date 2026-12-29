@@ -9,4 +9,4 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 #define SEEDED_TRAIL_DRAW seeded_trail_draw
-#include "seeded_trail_draw.inc.c"
+#include "families/wakka_overdrive/seeded_trail_draw.inc.c"

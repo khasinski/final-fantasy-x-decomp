@@ -68,7 +68,7 @@
     ]
   },
   {
-    "src": "../../shared/lightning_gem_burst.c",
+    "src": "../../families/elemental_magic/lightning_gem_burst.c",
     "containers": [
       9483,
       9726
@@ -154,7 +154,7 @@
     ]
   },
   {
-    "src": "../../shared/lightning_gem_burst_start.c",
+    "src": "../../families/elemental_magic/lightning_gem_burst_start.c",
     "containers": [
       9483,
       9726

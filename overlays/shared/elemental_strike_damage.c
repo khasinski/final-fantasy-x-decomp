@@ -2,7 +2,7 @@
  * .text: 0x01B01388..0x01B01408 (1 function, 128B).
  */
 #include "shared/ego/task_and_control_init.h"
-#include "elemental_spell.h"
+#include "families/elemental_spells/elemental_spell.h"
 #include "shared/battle/resident_api.h"
 
 extern int g_caster_id;

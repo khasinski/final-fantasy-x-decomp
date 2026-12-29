@@ -1,7 +1,7 @@
 #include "shared/particle/particle_step.h"
 #include "common.h"
 #include "ffx/particle_slot.h"
-#include "shared/reaper_effect_runtime.h"
+#include "families/death_magic/reaper_scale_globals.h"
 
 extern u8 g_particle_heap_mgr[];
 extern Slot80 g_soul_parts[];

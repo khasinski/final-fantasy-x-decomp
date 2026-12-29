@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/blizzaga_underwater_draw_ice.c",
+    "src": "../../families/elemental_magic/blizzaga_underwater_ice_draw.c",
     "containers": [
       9137,
       9725

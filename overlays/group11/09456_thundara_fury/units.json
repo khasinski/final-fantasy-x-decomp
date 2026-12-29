@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/fury_tier_two_scene.c",
+    "src": "../../families/fury/fury_tier_two_scene.c",
     "containers": [
       9456,
       9458

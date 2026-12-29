@@ -6,4 +6,4 @@
 #define OVL_9487_D4 g_hit_started_count
 #define OVL_9487_FN0 death_fury_ppp_step_part
 #define OVL_9487_FN1 particle_free_pobject_done
-#include "shared/reaper_hit_update.inc.c"
+#include "families/death_magic/reaper_hit_update.inc.c"

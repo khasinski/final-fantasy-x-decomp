@@ -129,7 +129,7 @@
     ]
   },
   {
-    "src": "../../shared/character_mdc.c",
+    "src": "../../families/death_magic/character_mdc.c",
     "containers": [
       9395,
       9487,

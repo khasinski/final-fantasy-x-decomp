@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/status_ball_scene_init.c",
+    "src": "../../families/status_balls/status_ball_scene_init.c",
     "containers": [
       9329
     ],
@@ -132,7 +132,7 @@
     ]
   },
   {
-    "src": "../../shared/ground_impact.c",
+    "src": "../../families/status_balls/ground_impact.c",
     "containers": [
       9329,
       9330,
@@ -188,7 +188,7 @@
     ]
   },
   {
-    "src": "../../shared/target_impact.c",
+    "src": "../../families/status_balls/target_impact.c",
     "containers": [
       9329
     ],
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "src": "../../shared/blind_impact.c",
+    "src": "../../families/status_balls/blind_impact.c",
     "containers": [
       9330,
       9331

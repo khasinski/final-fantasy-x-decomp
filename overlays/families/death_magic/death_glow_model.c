@@ -5,7 +5,7 @@ typedef float Vec4[4] __attribute__((aligned(16)));
 typedef Vec4 Mat4[4] __attribute__((aligned(16)));
 
 #include "glow_model_draw.h"
-#include "death_effect_runtime.h"
+#include "death_heap_globals.h"
 #include "ffx/oef2.h"
 
 extern void *g_reaper_mdc;

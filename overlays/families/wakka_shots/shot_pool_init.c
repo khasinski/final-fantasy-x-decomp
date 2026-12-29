@@ -1,5 +1,5 @@
 #include "shared/battle/overdrive/shot_scene_resources.h"
-#include "shot_effect_runtime.h"
+#include "shot_motion_globals.h"
 
 extern s32 g_animated_particle_next_index;
 

@@ -8,5 +8,5 @@ extern u8 g_reaper_anchor_pos[];
 
 
 #define SHARED_FN reaper_portal_part0_init
-#include "shared/reaper_portal_init.inc.c"
+#include "families/death_magic/reaper_portal_init.inc.c"
 #undef SHARED_FN

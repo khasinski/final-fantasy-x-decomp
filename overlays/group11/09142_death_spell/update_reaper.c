@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/reaper_scene_globals.h"
+#include "families/death_magic/reaper_scene_globals.h"
 
 extern void *g_reaper_chr;
 extern int g_target_dies;

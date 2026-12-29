@@ -2,8 +2,8 @@
 
 #include "shared/battle/resident_api.h"
 extern float g_glow_local_mtx[4][4], g_glow_light_mtx[4][4];
-#include "shared/glow_model_draw.h"
-#include "shared/reaper_scene_globals.h"
+#include "families/death_magic/glow_model_draw.h"
+#include "families/death_magic/reaper_scene_globals.h"
 #include "ffx/oef2.h"
 extern OvlDraw70 g_glow_draw_req;
 extern void *g_model_draw_work_buf;

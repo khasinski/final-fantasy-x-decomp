@@ -2,7 +2,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/reaper_scene_globals.h"
+#include "families/death_magic/reaper_scene_globals.h"
 struct Chr;
 extern struct Chr *g_reaper_chr;
 extern void *g_reaper_mdc;

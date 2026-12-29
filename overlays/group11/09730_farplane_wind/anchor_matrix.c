@@ -17,5 +17,5 @@ void reaper_reset_calc_norm(void)
 }
 
 #define SHARED_FN reaper_compute_anchor_mtx
-#include "shared/reaper_anchor_matrix.inc.c"
+#include "families/death_magic/reaper_anchor_matrix.inc.c"
 #undef SHARED_FN

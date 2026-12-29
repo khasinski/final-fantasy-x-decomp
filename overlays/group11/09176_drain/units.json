@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/drain_scene.c",
+    "src": "../../families/drain/beam_scene_init.c",
     "containers": [
       9176,
       9178,
@@ -148,7 +148,7 @@
     ]
   },
   {
-    "src": "../../shared/beam_particles.c",
+    "src": "../../families/drain/beam_particles.c",
     "containers": [
       9176,
       9178,
@@ -390,7 +390,7 @@
     ]
   },
   {
-    "src": "../../shared/beam_flight.c",
+    "src": "../../families/drain/beam_flight.c",
     "containers": [
       9176,
       9178,

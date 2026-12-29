@@ -10,5 +10,5 @@ extern float g_reaper_part3_local_pos[4];
 extern void sceVu0CopyVector(void *, void *);
 
 #define SHARED_FN reaper_orbit_part3_init
-#include "shared/reaper_orbit_init.inc.c"
+#include "families/death_magic/reaper_orbit_init.inc.c"
 #undef SHARED_FN

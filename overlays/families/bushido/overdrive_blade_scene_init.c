@@ -5,7 +5,7 @@
 #include "shared/particle/particle_config.h"
 #include "shared/script/effect_script.h"
 #include "overdrive_blade_scene.h"
-#include "overdrive_blade_effect_runtime.h"
+#include "blade_packet_globals.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];
