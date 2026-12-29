@@ -8,6 +8,22 @@
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_number_event.h"
+#include "ffx/menu_screens.h"
+
+enum {
+    NUMBER_CAPACITY = 128,
+    NUMBER_DIGITS_MAX = 9,
+    NUMBER_DIGIT_WIDTH = 12,
+    NUMBER_DIGIT_HEIGHT = 16,
+    NUMBER_LIFETIME = 30,
+    NUMBER_FADE_FRAMES = 4,
+    NUMBER_X_MARGIN = 36,
+    NUMBER_TOP = 34,
+    NUMBER_BOTTOM = MENU_SCREEN_H - 24
+};
+
+/* The color index also selects how the glyph moves. */
+enum { NUMBER_DAMAGE, NUMBER_RECOVERY, NUMBER_OVERKILL };
 
 extern s8 g_BtlNumberLabelKind3[];
 extern s8 g_BtlNumberLabelKind4[];
@@ -29,8 +45,8 @@ void MsNumberInit(void) {
 
 void MsNumberGetMem(void) {
     if (g_BtlNumbers == 0) {
-        g_BtlNumbers = user_malloc(128 * sizeof(BattleNumberEvent), 5, g_MsNumberMemLabel, -1);
-        MsStructClear(g_BtlNumbers, 128 * sizeof(BattleNumberEvent));
+        g_BtlNumbers = user_malloc(NUMBER_CAPACITY * sizeof(BattleNumberEvent), 5, g_MsNumberMemLabel, -1);
+        MsStructClear(g_BtlNumbers, NUMBER_CAPACITY * sizeof(BattleNumberEvent));
         g_BtlNumberList = 0;
         g_BtlNumberTail = &g_BtlNumberList;
     }
@@ -46,10 +62,10 @@ void MsNumberFreeMem(void) {
 void MsGsPosToScreenPos(int a, int b, int *outa, int *outb)
 {
     if (outa != 0) {
-        *outa = a / 16 - 0x700;
+        *outa = a / 16 - MENU_ORIGIN_X;
     }
     if (outb != 0) {
-        *outb = b / 16 - 0x730;
+        *outb = b / 16 - MENU_ORIGIN_Y;
     }
 }
 
@@ -76,7 +92,7 @@ void MsCalcCursorPos(void)
     scr = MsGetScreenMatrix();
     cam = MsGetCameraMatrix();
     MsMulMatrix(mat, scr, cam);
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         BtlChr *c = MsGetChr(i);
         Chr *chr;
         float w;
@@ -95,7 +111,7 @@ void MsCalcCursorPos(void)
         c->projectedCursor.y = out60[1];
         MsGsPosToScreenPos(out60[0], out60[1], &x, &y);
         if (w <= 0.0f) {
-            x = -0x200;
+            x = -MENU_SCREEN_W;
         }
         c->cursor.x = x;
         c->cursor.y = y;
@@ -115,23 +131,23 @@ void MsCalcCursorPos(void)
         w = MsRotTransPers(out60, mat, pos50, 1);
         MsGsPosToScreenPos(out60[0], out60[1], &x, &y);
         if (w <= 0.0f) {
-            x = -0x200;
+            x = -MENU_SCREEN_W;
         }
         c->numberPos.x = x;
         c->numberPos.y = y;
-        limit = 0x24;
+        limit = NUMBER_X_MARGIN;
         if (x < limit) {
             x = limit;
         }
-        limit = 0x1DC;
+        limit = MENU_SCREEN_W - NUMBER_X_MARGIN;
         if (x > limit) {
             x = limit;
         }
-        limit = 0x22;
+        limit = NUMBER_TOP;
         if (y < limit) {
             y = limit;
         }
-        limit = 0x188;
+        limit = NUMBER_BOTTOM;
         if (y > limit) {
             y = limit;
         }
@@ -140,13 +156,14 @@ void MsCalcCursorPos(void)
     }
 }
 
+/* Least significant digit first. A negative value selects a label without digits. */
 int MsNumberDigits(int v, u8 **out) {
     int n = 0;
     if (v >= 0) {
         do {
             g_BtlNumberDigits[n++] = v % 10;
             v /= 10;
-        } while (v != 0 && n < 9);
+        } while (v != 0 && n < NUMBER_DIGITS_MAX);
     }
     if (out != 0) {
         *out = g_BtlNumberDigits;
@@ -177,10 +194,11 @@ void MsNumberCalcProcess(void) {
             *prev = e->next;
         } else {
             prev = &e->next;
-            switch (e->flags & 0x7F) {
-            case 1:
+            switch (e->flags & BTL_NUMBER_WAIT_MASK) {
+            case BTL_NUMBER_WAIT_DAMAGE:
                 c1++;
-            case 2:
+                /* fallthrough */
+            case BTL_NUMBER_WAIT_END:
                 c2++;
                 break;
             }
@@ -203,8 +221,9 @@ void MsNumberDrawProcess(void)
     int x, y;
     int state = g_BtlStatus;
 
+    /* Stop drawing Doom during the end delay, Game Over cleanup and final exit. */
     if (state != 0x1F && state != 0x20 && state != 0x21) {
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (c->inUse != 0 && c->participation.bytes.active != 0 && ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1) != 0 && c->shown != 0 && c->opacity != 0.0) {
                 u8 *digits;
@@ -219,12 +238,12 @@ void MsNumberDrawProcess(void)
                 g = (u8)(s * 12.0f + 50.0f);
                 b = (u8)(s * 6.0f + 60.0f);
                 n = MsNumberDigits(cnt, &digits);
-                xoff = n * 6;
+                xoff = n * (NUMBER_DIGIT_WIDTH / 2);
                 for (j = 0; j < n; j++) {
-                    xoff -= 12;
+                    xoff -= NUMBER_DIGIT_WIDTH;
                     x = c->cursor.x + xoff;
                     y = c->cursor.y - 18;
-                    if (x >= -12 && x <= 512 && y >= -16 && y <= 416) {
+                    if (x >= -NUMBER_DIGIT_WIDTH && x <= MENU_SCREEN_W && y >= -NUMBER_DIGIT_HEIGHT && y <= MENU_SCREEN_H) {
                         TOBtlSetDamageValue(x, y, digits[j], r, g, b, 0x80);
                     }
                 }
@@ -247,13 +266,13 @@ void MsNumberDrawProcess(void)
             col = e->color;
             t = e->age - 1;
             switch (col) {
-            case 0:
-            case 2:
+            case NUMBER_DAMAGE:
+            case NUMBER_OVERKILL:
                 r = 0x80;
                 g = 0x80;
                 b = 0x80;
                 break;
-            case 1:
+            case NUMBER_RECOVERY:
                 r = 0x4A;
                 g = 0xA0;
                 b = 0x58;
@@ -261,10 +280,10 @@ void MsNumberDrawProcess(void)
             }
             tbl = &g_BtlNumberFrames[t - e->index];
             alpha = tbl->alpha;
-            if (e->lifetime - 5 < t) {
-                alpha = (e->lifetime - t) * 32;
+            if (e->lifetime - (NUMBER_FADE_FRAMES + 1) < t) {
+                alpha = (e->lifetime - t) * (128 / NUMBER_FADE_FRAMES);
             }
-            if (e->flags & 0x80) {
+            if (e->flags & BTL_NUMBER_CLAMP) {
                 x = c->clampedNumberPos.x;
                 y = c->clampedNumberPos.y;
             } else {
@@ -272,20 +291,20 @@ void MsNumberDrawProcess(void)
                 y = c->numberPos.y;
             }
             switch (col) {
-            case 0:
+            case NUMBER_DAMAGE:
                 x += e->offsetX + tbl->x;
                 y += e->offsetY - tbl->y;
                 break;
-            case 1:
+            case NUMBER_RECOVERY:
                 x += e->offsetX;
                 y += e->offsetY - t / 2;
                 break;
-            case 2:
+            case NUMBER_OVERKILL:
                 x += e->offsetX;
                 y += e->offsetY - t;
                 break;
             }
-            if (x + e->width >= 0 && x <= 0x200 && y + e->height >= 0 && y <= 0x1A0) {
+            if (x + e->width >= 0 && x <= MENU_SCREEN_W && y + e->height >= 0 && y <= MENU_SCREEN_H) {
                 TOBtlSetDamageValue(x, y, e->glyph, r, g, b, alpha);
             }
         }
@@ -296,7 +315,7 @@ void MsNumberDrawProcess(void)
 int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int a6)
 {
     u8 *digits;
-    int color = 0;
+    int color = NUMBER_DAMAGE;
     int w;
     int h;
     int yoff;
@@ -307,12 +326,12 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
     s8 *str;
 
     if (val < 0) {
-        color = 1;
+        color = NUMBER_RECOVERY;
         val = -val;
     }
     if (val == 0) {
         if (flag < 0) {
-            color = 1;
+            color = NUMBER_RECOVERY;
         }
     }
     str = 0;
@@ -321,54 +340,55 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
     yoff = 0;
     dy = 0;
     switch (kind) {
-    case 1:
+    case BTL_NUMBER_MP:
         str = g_BtlNumberLabelKind1;
-        yoff = (a5 & 1) ? 0xE : 0;
+        yoff = (a5 & BTL_DAMAGE_HP) ? 0xE : 0;
         w = 0x2D;
         h = 0xA;
         dy = 4;
         break;
-    case 3:
+    case BTL_NUMBER_MISS:
         str = g_BtlNumberLabelKind3;
         w = 0x61;
         val = -1;
         h = 0xE;
         break;
-    case 4:
+    case BTL_NUMBER_BLOCK:
         str = g_BtlNumberLabelKind4;
         yoff = a5 ? -0x1A : 0;
         w = 0x43;
         h = 0x16;
         val = -1;
         break;
-    case 5:
+    case BTL_NUMBER_OVERKILL:
         str = g_BtlNumberLabelKind5;
-        color = 2;
+        color = NUMBER_OVERKILL;
         w = 0xA4;
         h = 0x11;
         val = -1;
         break;
     }
-    switch (a6 & 0x7F) {
-    case 1:
+    switch (a6 & BTL_NUMBER_WAIT_MASK) {
+    case BTL_NUMBER_WAIT_DAMAGE:
         btl.f2103 = 1;
-    case 2:
+        /* fallthrough */
+    case BTL_NUMBER_WAIT_END:
         btl.f2104 = 1;
         break;
     }
     btl.numberCount = 1;
     n = MsNumberDigits(val, &digits);
-    x = (n * 12 + w) / 2;
+    x = (n * NUMBER_DIGIT_WIDTH + w) / 2;
     for (i = 0; i < n; i++) {
-        x -= 12;
-        if (MsNumberPut(chr, i, digits[i], x, yoff, 12, 16, 30, color, a6) == 0) {
+        x -= NUMBER_DIGIT_WIDTH;
+        if (MsNumberPut(chr, i, digits[i], x, yoff, NUMBER_DIGIT_WIDTH, NUMBER_DIGIT_HEIGHT, NUMBER_LIFETIME, color, a6) == 0) {
             return -1;
         }
     }
     if (str != 0) {
         x -= w;
         while (*str != 0) {
-            if (MsNumberPut(chr, n, *str, x, yoff + dy, w, h, 30, color, a6) == 0) {
+            if (MsNumberPut(chr, n, *str, x, yoff + dy, w, h, NUMBER_LIFETIME, color, a6) == 0) {
                 return -1;
             }
             str++;
@@ -380,7 +400,7 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
 int MsNumberPut(int character, int index, int glyph, int x, int y, int width, int height, int lifetime, int color, int flags) {
     BattleNumberEvent *e = g_BtlNumbers;
     int i;
-    for (i = 0; i < 0x80; i++, e++) {
+    for (i = 0; i < NUMBER_CAPACITY; i++, e++) {
         if (e->flags == 0) {
             *g_BtlNumberTail = e;
             e->flags = flags;

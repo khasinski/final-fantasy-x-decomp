@@ -16,7 +16,25 @@ extern s32 D_00662EE8;
 extern s8 g_BtlDebugNoDamageMonster;
 extern s8 g_BtlDebugNoDamageParty;
 void Ch_RegMotionDispose(void);
-int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int a6);
+
+/* MsNumberRegist displays a value or one of the three hit messages. */
+enum {
+    BTL_NUMBER_HP,
+    BTL_NUMBER_MP,
+    BTL_NUMBER_CTB,
+    BTL_NUMBER_MISS,
+    BTL_NUMBER_BLOCK,
+    BTL_NUMBER_OVERKILL
+};
+/* The battle exit check waits for both classes. Only the first delays damage completion. */
+enum {
+    BTL_NUMBER_WAIT_DAMAGE = 1,
+    BTL_NUMBER_WAIT_END = 2,
+    BTL_NUMBER_NO_WAIT = 3,
+    BTL_NUMBER_WAIT_MASK = 0x7F,
+    BTL_NUMBER_CLAMP = 0x80
+};
+int MsNumberRegist(int chr, int kind, int value, int pairedValue, int unused, int effectFlags, int displayFlags);
 extern BattleCommand g_MsActionRequestCommand;
 extern s32 g_MsActionRequestSlot;
 extern s32 g_MsActionRequestForceInsert;
