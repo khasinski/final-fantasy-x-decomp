@@ -992,7 +992,7 @@ typedef struct BtlChr {
     s8 scriptBin;
     s8 scriptActorCount;
     s8 inputActionRequested; /* suppress duplicate requests while the input cue waits */
-    s8 switchedOut;
+    u8 switchedOut; /* lbu in MsDeleteInputCue */
     s8 cursorElement; /* stat_cursor_element */
     u8 padABA;
     s8 effectState;

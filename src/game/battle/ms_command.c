@@ -637,7 +637,7 @@ extern char g_MsPartyChangeFmt[];
 
 /* A positive mode brings in a summon,
  * a negative mode restores the member replaced by that summon. */
-int MsExchangeChr(int outgoing, int incoming, int mode, int inputPriority)
+int MsExchangeChr(int outgoing, int incoming, int mode, int inputState)
 {
     BtlChr *ca = MsGetChr(outgoing);
     BtlChr *cb = MsGetChr(incoming);
@@ -754,7 +754,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputPriority)
         MsBtlReadCueRegistChrWeapon(incoming, 3);
         if (outgoing != 0xFF && mode >= 0) {
             cb->params.commandInputActive = 1;
-            MsInsertInputCue(incoming, 0, 1, 0, outgoing, inputPriority);
+            MsInsertInputCue(incoming, 0, 1, 0, outgoing, inputState);
         }
     }
     return incoming;

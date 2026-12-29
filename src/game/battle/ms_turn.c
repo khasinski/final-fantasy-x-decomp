@@ -4,6 +4,7 @@
  * status countdowns around a turn and moves a guarding character between attacker and target. A separate part runs
  * the special battles that a script switches on, where the sea tilts under the fight and the camera follows. */
 #include "common.h"
+#include "ffx/battle_ids.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -34,6 +35,10 @@ void MsDefenseEndProcess(void);
 void MsSpecialChrMatrix(float *rot, float unused);
 
 
+enum {
+    CUE_CAPACITY = (int)(sizeof(btl.commandQueue.entries) / sizeof(BattleCommand))
+};
+
 int MsCheckCommandCue(int id, int sub)
 {
     int n = btl.commandQueue.count;
@@ -54,9 +59,9 @@ int MsCheckCommandCue2(int id, int hi)
     BattleCommand *p = btl.commandQueue.entries;
     int i;
 
-    hi &= 0xF0;
+    hi &= BTL_CUE_PRIORITY_MASK;
     for (i = 0; i < n; i++, p++) {
-        if (p->id == id && (p->priority & 0xF0) == hi) {
+        if (p->id == id && (p->priority & BTL_CUE_PRIORITY_MASK) == hi) {
             return 0;
         }
     }
@@ -70,7 +75,7 @@ int MsCheckCommandCueExe(int id) {
     int n = g->commandQueue.count;
     BattleCommand *e = g->commandQueue.entries;
     for (i = 0; i < n; i++, e++) {
-        if (e->id == id && c->commandCueIndex != i && (e->priority & 0xF0) != 0x40) {
+        if (e->id == id && c->commandCueIndex != i && (e->priority & BTL_CUE_PRIORITY_MASK) != CUE_AUTO_LIFE) {
             return 1;
         }
     }
@@ -87,14 +92,14 @@ extern char g_MsInputCueRegistFmt[], g_MsInputCueInsertFmt[], g_MsInputCueDelete
 int MsRegistCommandCue(int id, BattleCommand *p, int kind, int priority, int sub)
 {
     int n = btl.commandQueue.count;
-    if (n < 0x3E) {
+    if (n < CUE_CAPACITY) {
         BtlChr *ch = MsGetChr(id);
         BattleCommand *e = &btl.commandQueue.entries[n];
         ch->commandCueCount++;
         *e = *p;
         e->priority = priority;
         e->sub = sub;
-        e->cueState = 0;
+        e->cueState = BTL_CUE_READY;
         e->actionIndex = 0;
         e->reflectStep = 0;
         e->actionKind = kind;
@@ -116,7 +121,7 @@ int MsRegistCommandCue(int id, BattleCommand *p, int kind, int priority, int sub
 int MsInsertCommandCue(int id, BattleCommand *p, int kind, int priority, int sub, int state, int afterId)
 {
     int n = btl.commandQueue.count;
-    if (n < 0x3E) {
+    if (n < CUE_CAPACITY) {
         int findReady = 1;
         int pos = 0;
         int i;
@@ -137,16 +142,16 @@ int MsInsertCommandCue(int id, BattleCommand *p, int kind, int priority, int sub
             ent = g_BtlCommandCue.entries;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
-                if (ent->cueState == 0) {
+                if (ent->cueState == BTL_CUE_READY) {
                     pos = i;
                     break;
                 }
             }
         }
-        if ((priority & 0xF0) != 0) {
+        if ((priority & BTL_CUE_PRIORITY_MASK) != 0) {
             ent = &g_BtlCommandCue.entries[pos];
             for (i = pos; i < n; i++, ent++) {
-                if ((ent->priority & 0xF0) == 0 || ent->priority > priority) {
+                if ((ent->priority & BTL_CUE_PRIORITY_MASK) == 0 || ent->priority > priority) {
                     pos = i;
                     break;
                 }
@@ -164,7 +169,7 @@ int MsInsertCommandCue(int id, BattleCommand *p, int kind, int priority, int sub
         ch = MsGetChr(id);
         ch->commandCueCount++;
         ent = &g_BtlCommandCue.entries[pos];
-        *ent = *(BattleCommand *)p;
+        *ent = *p;
         ent->priority = priority;
         ent->sub = sub;
         ent->cueState = state;
@@ -172,7 +177,7 @@ int MsInsertCommandCue(int id, BattleCommand *p, int kind, int priority, int sub
         ent->reflectStep = 0;
         ent->actionKind = kind;
         ent->id = id;
-        MsUseItem(id, (BattleCommand *)p, -1);
+        MsUseItem(id, p, -1);
         btl.commandQueue.count = n + 1;
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
@@ -300,8 +305,8 @@ int MsUseItem(int id, BattleCommand *e, int delta) {
     BattleAction *s = e->actions;
     for (i = 0; i < e->actionCount; s++, i++) {
         MsGetCommand(id, 0, -1, s, &tmp);
-        if (tmp == 0x311E) break;
-        if ((tmp >> 12) == 2 && MsGetRamChrMonster(id) == 0) {
+        if (tmp == BTL_CMD_MIX) break;
+        if ((tmp >> 12) == BTL_TABLE_ITEM && MsGetRamChrMonster(id) == 0) {
             n += MsSaveItemUse(tmp, delta);
         }
     }
@@ -332,7 +337,7 @@ int MsCheckInputCueExe(int id)
     n = btl.commandQueue.inputCount;
     p = btl.ent8;
     for (i = 0; i < n; i++, p++) {
-        if (p->id == id && (p->priority & 0xF0) != 0x40) {
+        if (p->id == id && (p->priority & BTL_CUE_PRIORITY_MASK) != CUE_AUTO_LIFE) {
             return 1;
         }
     }
@@ -341,7 +346,7 @@ int MsCheckInputCueExe(int id)
 
 int MsRegistInputCue(int id, int priority, int turnInput, int sub) {
     int n = btl.commandQueue.inputCount;
-    if (n < 0x3E) {
+    if (n < CUE_CAPACITY) {
         BtlChr *ch = MsGetChr(id);
         GsEnt8 *e = &btl.ent8[n];
         ch->inputCueCount++;
@@ -351,7 +356,7 @@ int MsRegistInputCue(int id, int priority, int turnInput, int sub) {
 #endif
         e->sub = sub;
         e->turnInput = turnInput;
-        e->cueState = 0;
+        e->cueState = BTL_CUE_READY;
 #ifdef FFX_TARGET_SEP28
         e->id = id;
 #endif
@@ -375,7 +380,7 @@ int MsRegistInputCue(int id, int priority, int turnInput, int sub) {
 int MsInsertInputCue(int id, int priority, int turnInput, int sub, int afterId, int state)
 {
     int n = btl.commandQueue.inputCount;
-    if (n < 0x3E) {
+    if (n < CUE_CAPACITY) {
         int findReady = 1;
         int pos = 0;
         int i;
@@ -396,16 +401,16 @@ int MsInsertInputCue(int id, int priority, int turnInput, int sub, int afterId, 
             ent = BTL_INPUT_ENTRIES;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
-                if (ent->cueState == 0) {
+                if (ent->cueState == BTL_CUE_READY) {
                     pos = i;
                     break;
                 }
             }
         }
-        if ((priority & 0xF0) != 0) {
+        if ((priority & BTL_CUE_PRIORITY_MASK) != 0) {
             ent = &BTL_INPUT_ENTRIES[pos];
             for (i = pos; i < n; i++, ent++) {
-                if ((ent->priority & 0xF0) == 0 || ent->priority > priority) {
+                if ((ent->priority & BTL_CUE_PRIORITY_MASK) == 0 || ent->priority > priority) {
                     pos = i;
                     break;
                 }
@@ -491,7 +496,8 @@ int MsDeleteInputCue(int id, int idx, int checkPoison, int keepCurrent)
                     chr->params.ctb += MsGetNextCTB(chr, chr->commandCtbCost, chr->params.statusTurns[BTL_HASTE], chr->params.statusTurns[BTL_SLOW]);
                     MsCheckStatusAfterAction(id, chr);
                     MsUseChrMpLimit(id);
-                    if (checkPoison != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->switchedOut == 0) {
+                    if (checkPoison != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) &&
+                        chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && chr->switchedOut == 0) {
                         btl.turnEndActor = id;
                     }
                 }
@@ -511,7 +517,7 @@ int MsDeleteInputCue(int id, int idx, int checkPoison, int keepCurrent)
             g_BtlInputCueCount = n;
         }
         if (act != 0) {
-            MsActionRequest(id, 0xFF, 6, 0, 0, 0);
+            MsActionRequest(id, BTL_NO_ACTOR, 6, 0, BTL_REQUEST_QUEUE, 0);
         }
         return deleted;
     }
@@ -580,6 +586,7 @@ void MsCheckInputCuePos(int id) {
 }
 
 s8 MsBattleSpecialCameraKind(void) {
+    /* This test uses lb. Saving the pause flag below uses lbu. */
     if (btl.mainPhaseStarted == 1 && (s8)btl.specialCameraPaused == 0) {
         return btl.specialKind;
     }
