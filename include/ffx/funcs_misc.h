@@ -155,7 +155,7 @@ SgDBuffDc *Sg_GetDBuffDC(s32 *p);
 
 void op_frame_draw_acc_path3(int otherBuffer);
 
-void yiSendGifDma(sptr a, int b);
+void yiSendGifDma(const void *packet, int qwc);
 
 void yiSendTexFlush(sptr a);
 
