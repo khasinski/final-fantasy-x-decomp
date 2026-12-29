@@ -1515,6 +1515,17 @@ D_0056A6A0	g_AtelBinHdrExpandName	ps2	agent-descr	high	empty string returned by 
 D_0056A6A8	g_AtelMapIndexNoneFmt	ps2	agent-descr	high	msg TK:MapNo = none
 D_0056A6C0	g_AtelMapIndexCountryFmt	ps2	agent-descr	high	fmt TK:MapNo = %d(country = %d)
 D_0056A6E0	g_AtelMapIndexDefaultFmt	ps2	agent-descr	high	fmt TK:MapNo = %d(default)
+D_0056A6F8	g_AtelErrorIdOutOfRange	ps2	agent-review	high	AtelGetBasicWork upper bound, error 10
+D_0056A710	g_AtelErrorNegativeId	ps2	agent-review	high	AtelGetBasicWork lower bound, error 9
+D_0056A728	g_AtelErrorNoActorWork	ps2	agent-review	high	NOT DEFINE BASICP, error 8
+D_0056A740	g_AtelErrorBadOpcode	ps2	agent-review	high	UNDEFINED COMMAND, error 7
+D_0056A758	g_AtelErrorExecutionLimit	ps2	agent-review	high	CODE LOOP REACH MAX, error 6
+D_0056A770	g_AtelErrorCallUnderflow	ps2	agent-review	high	FUNCTION STACK UNDER RUN, error 5
+D_0056A790	g_AtelErrorCallOverflow	ps2	agent-review	high	FUNCTION STACK OVER RUN, error 4
+D_0056A7A8	g_AtelErrorNoSignals	ps2	agent-review	high	NO FREE SIGWORK, error 3
+D_0056A7B8	g_AtelErrorStackUnderflow	ps2	agent-review	high	STACK UNDER RUN, error 2
+D_0056A7C8	g_AtelErrorStackOverflow	ps2	agent-review	high	STACK WORK OVERFLOW, error 1
+D_0056A7E0	g_AtelErrorNone	ps2	agent-review	high	NONE, error 0
 D_0056A810	g_AtelCtrlEventIniFmt	ps2	agent-descr	high	fmt INI id %3d/cnt %5d
 D_0056A828	g_AtelMsgDecodeSignal	ps2	agent-descr	high	debug string DECODE SIGNAL
 D_0056A838	g_AtelMsgEventStart	ps2	agent-descr	high	debug string EVENT START
@@ -1549,6 +1560,13 @@ D_0056B138	g_AtelStrMovieInitMalloc1Done	ps2	agent-descr	high	debug string '...M
 D_0056B158	g_AtelStrMovieInitMalloc2	ps2	agent-descr	high	debug string '...MALLOC2'
 D_0056B178	g_AtelStrMovieInitMalloc2Done	ps2	agent-descr	high	debug string '...MALLOC2DONE'
 D_0056B198	g_AtelStrMovieInitChange	ps2	agent-descr	high	debug string 'INIT ONMEM MOVIE/CHANGE'
+D_0056B1D0	g_AtelPartyRikkuFmt	ps2	agent-review	high	RIKKU in g_AtelPartyNameFormats[6]
+D_0056B1E8	g_AtelPartyLuluFmt	ps2	agent-review	high	LULU in g_AtelPartyNameFormats[5]
+D_0056B200	g_AtelPartyWakkaFmt	ps2	agent-review	high	WAKKA in g_AtelPartyNameFormats[4]
+D_0056B218	g_AtelPartyKimahriFmt	ps2	agent-review	high	KIMARI in g_AtelPartyNameFormats[3]
+D_0056B230	g_AtelPartyAuronFmt	ps2	agent-review	high	AURON in g_AtelPartyNameFormats[2]
+D_0056B248	g_AtelPartyYunaFmt	ps2	agent-review	high	YUNA in g_AtelPartyNameFormats[1]
+D_0056B260	g_AtelPartyTidusFmt	ps2	agent-review	high	TIDUS in g_AtelPartyNameFormats[0]
 D_0056B278	g_AtelSetupMsgInitWork	ps2	agent-descr	high	string 'INIT WORK' passed to AtelPs2DebugString in AtelEventSetUp
 D_0056B288	g_AtelSetupMsgInitOnmemMovie	ps2	agent-descr	high	string 'INIT ONMEM MOVIE' passed to AtelPs2DebugString in AtelEventSetUp
 D_0056B2A0	g_AtelSetupMsgInitOnmemMovieDone	ps2	agent-descr	high	string 'INIT ONMEM MOVIE DONE' passed to AtelPs2DebugString in AtelEventSetUp

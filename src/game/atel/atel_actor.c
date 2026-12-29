@@ -1194,12 +1194,14 @@ ActorBind *AtelGetSlotBind(Actor *a, int slot) {
 #ifndef FFX_PARTIAL_EE
 /* PAL retains this directory even though only the September build
  * prints the native error description in the fatal error path. */
-extern const char D_0056A7E0[], D_0056A7C8[], D_0056A7B8[], D_0056A7A8[];
-extern const char D_0056A790[], D_0056A770[], D_0056A758[], D_0056A740[];
-extern const char D_0056A728[], D_0056A710[], D_0056A6F8[];
+extern const char g_AtelErrorNone[], g_AtelErrorStackOverflow[], g_AtelErrorStackUnderflow[];
+extern const char g_AtelErrorNoSignals[], g_AtelErrorCallOverflow[], g_AtelErrorCallUnderflow[];
+extern const char g_AtelErrorExecutionLimit[], g_AtelErrorBadOpcode[], g_AtelErrorNoActorWork[];
+extern const char g_AtelErrorNegativeId[], g_AtelErrorIdOutOfRange[];
 const char *g_AtelErrorNames[11] PAL_DATA("atel_errors") = {
-    D_0056A7E0, D_0056A7C8, D_0056A7B8, D_0056A7A8,
-    D_0056A790, D_0056A770, D_0056A758, D_0056A740,
-    D_0056A728, D_0056A710, D_0056A6F8
+    g_AtelErrorNone, g_AtelErrorStackOverflow, g_AtelErrorStackUnderflow,
+    g_AtelErrorNoSignals, g_AtelErrorCallOverflow, g_AtelErrorCallUnderflow,
+    g_AtelErrorExecutionLimit, g_AtelErrorBadOpcode, g_AtelErrorNoActorWork,
+    g_AtelErrorNegativeId, g_AtelErrorIdOutOfRange
 };
 #endif

@@ -1497,10 +1497,11 @@ u16 AtelGetItemMapY(void)
 
 #ifndef FFX_PARTIAL_EE
 /* The September debug display above indexes one format per party member. */
-extern char D_0056B260[], D_0056B248[], D_0056B230[], D_0056B218[];
-extern char D_0056B200[], D_0056B1E8[], D_0056B1D0[];
+extern char g_AtelPartyTidusFmt[], g_AtelPartyYunaFmt[], g_AtelPartyAuronFmt[];
+extern char g_AtelPartyKimahriFmt[], g_AtelPartyWakkaFmt[], g_AtelPartyLuluFmt[], g_AtelPartyRikkuFmt[];
 char *g_AtelPartyNameFormats[7] PAL_DATA("atel_party") = {
-    D_0056B260, D_0056B248, D_0056B230, D_0056B218, D_0056B200, D_0056B1E8, D_0056B1D0
+    g_AtelPartyTidusFmt, g_AtelPartyYunaFmt, g_AtelPartyAuronFmt,
+    g_AtelPartyKimahriFmt, g_AtelPartyWakkaFmt, g_AtelPartyLuluFmt, g_AtelPartyRikkuFmt
 };
 #endif
 
