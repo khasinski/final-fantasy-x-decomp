@@ -1,26 +1,26 @@
 #include "shared/draw/mesh/shard_types.h"
 #include "ffx/funcs.h"
 
-void opus_shards_init(P4SrcModel *src, P4Shards *dst, P4Param *prm);
+void opus_shards_init(P4SrcModel *src, P4Shards *dst, P4Param *sub);
 
-s16 *opus_cmd_shards(P4Thread *th, s16 *pc)
+s16 *opus_cmd_shards(ScriptThread *th, s16 *pc)
 {
-    P4Prm *prm = th->prm;
+    ScriptSub *sub = th->sub;
     P4Param *param;
     P4SrcModel *model;
     P4Shards *dst;
 
-    if ((th->h21A & 0xF000) == 0) {
+    if (((s16)th->flags & 0xF000) == 0) {
         param = (P4Param *)((u8 *)pc + pc[2]);
-        model = op_oef2_a_get(th->res[prm->res_idx], OEF2_TABLE_MODELS, pc[1]);
+        model = op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, OEF2_TABLE_MODELS, pc[1]);
         pc += 3;
-        dst = op_malloc(th->heap, sizeof(P4Shards) + model->count * sizeof(P4Shard));
-        prm->param = param;
+        dst = op_malloc(th->pool.heap, sizeof(P4Shards) + model->count * sizeof(P4Shard));
+        *(P4Param **)&sub->scratch = param; /* DEBT(CAST): the store of a union member stays in order */
         dst->mode = param->positionMode;
-        prm->shards = dst;
+        sub->work.ptr = dst;
         opus_shards_init(model, dst, param);
-        prm->state = 0x82;
-        opus_draw_on(&th->draw_list.ids, th->draw_id);
+        sub->drawSelector = 0x82;
+        opus_draw_on(&th->pool.slots, th->slotIndex);
     }
     return pc;
 }

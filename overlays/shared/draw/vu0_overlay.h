@@ -1886,7 +1886,7 @@ static inline void ovl_set_128(void *a, void *b, void *i)
  *   OVL_PUT_FADED_TRIANGLE(pkt, tri, buf)  writes the GIF tag, state and three projected corners of tri at buf->pkt_cur, which
  *                                          becomes buf->last_giftag; pkt = behind the tag
  *   OVL_PUT_ORBIT_POINT(pkt, pt, buf, sine)
- *                                          the same for one point that circles around pt->v20
+ *                                          the same for one point that circles around pt->center
  *   OVL_TRANSFORM_MESH(m, mesh, src, dst)  dst[i] = m * src[i] for the mesh->vtx_cnt points of the mesh
  *   OVL_FADE_BY_HEIGHT(mesh, part, state)  transforms the points of the mesh and writes their fade: 1 below state->center, less
  *                                          above it, and the fog with its peak at the centre
@@ -2962,7 +2962,7 @@ static inline u8 *ovl_put_arc_point(u8 *p, const void *vector, const float *sine
      ovl_put_faded_triangle((pkt), (const u8 *)(tri), &(buf)->tags.tag2))
 #define OVL_PUT_ORBIT_POINT(pkt, pt, buf, sine) \
     ((buf)->last_giftag = (buf)->pkt_cur, vu0m_copy((void *)(buf)->pkt_cur, &(buf)->tags.tag0), (pkt) = (u8 *)(buf)->pkt_cur + 16, \
-     ovl_put_orbit_point(pkt, &(pt)->v20, (pt)->f10, (pt)->f08, (pt)->h1C, (pt)->b02, sine))
+     ovl_put_orbit_point(pkt, &(pt)->center, (pt)->offsetX, (pt)->radius, (pt)->angle, (pt)->alpha, sine))
 #define OVL_TRANSFORM_MESH(m, mesh, src, dst) ovl_transform_mesh(m, src, dst, (mesh)->vtx_cnt)
 #define OVL_FADE_BY_HEIGHT(mesh, part, state) \
     ((part)->activeSource = (part)->source, \

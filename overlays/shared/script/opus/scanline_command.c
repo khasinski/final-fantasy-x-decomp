@@ -4,15 +4,15 @@
 void opus_scanline_sprites_draw_split(u_long64 *tex);
 #else
 void opus_scanline_sprites_draw_split(u_long64 *tex, int alpha);
-void opus_scanline_sprites_draw_wave(P4Prm *prm, int alpha);
+void opus_scanline_sprites_draw_wave(ScriptSub *sub, int alpha);
 #endif
 
-s16 *opus_cmd_scanline_sprites(P4Thread *th, s16 *pc)
+s16 *opus_cmd_scanline_sprites(ScriptThread *th, s16 *pc)
 {
-    P4Prm *prm = th->prm;
-    void *res = th->res[prm->res_idx];
+    ScriptSub *sub = th->sub;
+    void *res = th->pool.resources[sub->resourceIndex].effect;
 
-    switch (th->h21A & 0xF000) {
+    switch ((s16)th->flags & 0xF000) {
     case 0x1000:
 #ifdef FFX_EFFECT_EARLY_SPRITES
         /* The two-word command predates the alpha argument and wave mode. */
@@ -24,7 +24,7 @@ s16 *opus_cmd_scanline_sprites(P4Thread *th, s16 *pc)
         pc += 3;
         break;
     case 0x2000:
-        opus_scanline_sprites_draw_wave(prm, pc[1]);
+        opus_scanline_sprites_draw_wave(sub, pc[1]);
         pc += 2;
         break;
 #endif

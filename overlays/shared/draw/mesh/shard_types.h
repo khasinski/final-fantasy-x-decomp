@@ -96,61 +96,6 @@ typedef struct P4Sprite {
     s32 xyz1[4];       /* 0x40 */
 } P4Sprite;
 
-/* Effect parameter block (opus th->prm, offset 0x220). */
-typedef struct P4Prm {
-    u8 pad00[0x1E];
-    u8 res_idx;        /* 0x1E */
-    u8 pad1F[0x11];
-    float rotation[3];    /* 0x30 */
-    float scale;          /* 0x3C */
-    float scaledPosition[3]; /* 0x40 */
-    u8 pad4C[0x44];
-    float position[4];    /* 0x90 */
-    u8 padA0[8];
-    struct P4Param *param; /* 0xA8 */
-    u8 padAC[4];
-    u16 flags;            /* 0xB0 */
-    u8 padB2[9];
-    u8 state;          /* 0xBB */
-    struct P4Shards *shards; /* 0xBC */
-} P4Prm;
-
-/* opus id list with a method table at 0x50. */
-typedef struct P4List {
-    IdList ids;
-    u8 pad38[0x18];
-    struct P4ListVt *vt; /* 0x50 */
-    void *packet;         /* 0x54: next DMA packet */
-    u8 pad58[8];
-} P4List;
-
-typedef struct P4ListVt {
-    u8 pad00[0x64];
-    void (*draw)(P4List *list, struct P4Shards *shards, int a, int b); /* 0x64 */
-} P4ListVt;
-
-/* opus effect thread. */
-typedef struct P4Thread {
-    float pos[4];      /* 0x000 */
-    u8 pad010[0x30];
-    float mtx[4][4];   /* 0x040 */
-    float local[4][4]; /* 0x080 */
-    float world[4][4]; /* 0x0C0 */
-    u8 pad100[0x112];
-    s16 freeze;         /* 0x212 */
-    s16 draw_id;       /* 0x214 */
-    u8 pad216[2];
-    s16 drawCount;      /* 0x218 */
-    s16 h21A;          /* 0x21A command flags */
-    u8 pad21C[4];
-    P4Prm *prm;        /* 0x220 */
-    u8 pad224[0x9C];
-    float parent[4][4]; /* 0x2C0 */
-    P4List draw_list;  /* 0x300 */
-    void *res[0x12];   /* 0x360 */
-    void *heap;        /* 0x3A8 */
-} P4Thread;
-
 extern u_long128 g_GsEnvInitPacket[];  /* default GS environment (A+D register pairs) */
 
 float op_random(float range);
@@ -161,7 +106,7 @@ void op_spr_free(int size);
 void FlushCache(int a);
 int sceGsSyncPath(int a, int b);
 void *op_malloc(void *heap, int size);
-P4Prm *opus_no_get(void *list, P4Prm *prm, s16 id);
+ScriptSub *opus_no_get(OpusPool *pool, ScriptSub *sub, s16 id);
 void op_unit_m(float *m);
 void op_unit_m_scale2(void *m, float *scale);
 void op_rt_m_zxy(void *dst, void *m, s32 *angles, Vec4 *position);

@@ -26,9 +26,9 @@ typedef struct OpusDrawVertex {
 
 typedef struct OpusOrbitSetup {
     OpusDrawSetup base;
-    u_long128 reg30;
-    unsigned long test_val;
-    unsigned long test_reg;
+    u_long128 zbuf;
+    unsigned long test;
+    unsigned long testRegister;
 } OpusOrbitSetup;
 
 typedef struct OpusDrawTags {
@@ -67,11 +67,11 @@ typedef struct OpusDrawScratch {
     u8 pad104C[0xB4];
     OpusDrawTags tags;
     u8 pad1130[0xD0];
-    float f1200;
-    float f1204;
-    float f1208;
+    float fadeEnd;              /* 0x1200: distance where the mesh is gone */
+    float fadeStart;
+    float fadeScale;            /* alpha per unit between the two */
     u32 pad120C;
-    u_long128 v1210;
+    u_long128 fadeCenter;
     u8 pad1220[0x60];
     float d0[4];
     float d1[4];
@@ -81,13 +81,13 @@ typedef struct OpusDrawScratch {
 
 #ifdef __R5900__
 typedef char OpusDrawScratchLayout[
-    sizeof(OpusOrbitSetup) == 0x50 && offsetof(OpusOrbitSetup, test_val) == 0x40 &&
+    sizeof(OpusOrbitSetup) == 0x50 && offsetof(OpusOrbitSetup, test) == 0x40 &&
     sizeof(OpusDrawTags) == 0x30 && sizeof(OpusDrawScratch) == 0x1300 &&
     offsetof(OpusDrawScratch, buf_idx) == 0x1030 &&
     offsetof(OpusDrawScratch, pkt_start) == 0x1040 &&
     offsetof(OpusDrawScratch, pkt_cur) == 0x1044 &&
     offsetof(OpusDrawScratch, tags) == 0x1100 &&
-    offsetof(OpusDrawScratch, v1210) == 0x1210 &&
+    offsetof(OpusDrawScratch, fadeCenter) == 0x1210 &&
     offsetof(OpusDrawScratch, d0) == 0x1280 ? 1 : -1];
 
 typedef char OpusDrawPacketLayout[

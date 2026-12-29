@@ -9,12 +9,12 @@
 
 typedef unsigned long u_long64;
 
-typedef struct F4bTriPkt {
+typedef struct FadedTrianglePacket {
     u_long64 tex0_val;
     u_long64 tex0_reg;
     u_long128 tag2;
     OpusDrawVertex v[3];
-} F4bTriPkt; /* size 0xB0 */
+} FadedTrianglePacket; /* size 0xB0 */
 
 extern u_long128 g_GsEnvInitPacket[];
 extern u_long128 g_OpMdGsEnvPacket[];
@@ -40,11 +40,11 @@ void op_spr_free(s32 size);
     OVL_GIF_DMA_KICK(p); \
 }
 
-void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
+void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *node, void *view, void *local, void *screen)
 {
     ScriptSub *sub = sub_arg;
-    void *mtx1 = mtx1_arg;
-    void *mtx2 = mtx2_arg;
+    void *mtx1 = local;
+    void *mtx2 = screen;
     OpusDrawScratch *buf;
     u_long128 *t_ce0;
     u_long128 *t_d90;
@@ -76,29 +76,29 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
     ((u_long128 *)p)[1] = t_ce0[3];
     ((u_long128 *)p)[2] = t_d90[3];
     op_mul_m(buf, mtx2, mtx1);
-    OVL_LOAD_MATRICES_LIMITS(mtx0_arg, buf2, node->pos, &buf2->f1200);
+    OVL_LOAD_MATRICES_LIMITS(view, buf2, node->pos, &buf2->fadeEnd);
 
-    buf->f1200 = node->params[0].xyz[0];
+    buf->fadeEnd = node->params[0].xyz[0];
     {
         float diff = node->params[0].xyz[0] - node->params[0].xyz[1];
         if (diff < 0.0f) {
             diff = 0.0f;
         }
-        buf->f1204 = diff;
+        buf->fadeStart = diff;
     }
     if (node->params[0].xyz[1] >= 0.1f) {
-        buf->f1208 = 128.0f / node->params[0].xyz[1];
+        buf->fadeScale = 128.0f / node->params[0].xyz[1];
     } else {
-        buf->f1208 = 0.0f;
+        buf->fadeScale = 0.0f;
     }
-    buf->v1210 = *(u_long128 *)node->pos;
+    buf->fadeCenter = *(u_long128 *)node->pos;
 
     OVL_ZERO_2(buf, 0x1020, 0x1030);
 
     {
         s32 i;
         OpusSubdivTriangle *tr;
-        u32 nvert;
+        u32 triangles;
         uptr first;
         register s32 n __asm__("$11"); /* DEBT(REG): the last alpha, then the test for a full packet; $9 without the pin */
 
@@ -106,76 +106,76 @@ void opus_subdiv_mesh_draw(OpusSubdivMesh *tris, ScriptSub *sub_arg, ScriptSub *
         buf->pkt_start = first;
         tr = tris->ents;
         buf->pkt_cur = first;
-        nvert = 0;
+        triangles = 0;
         for (i = 0; i < tris->count; tr++, i++) {
             u8 *pkt;
             OVL_CORNER_DISTANCES_YZ(tr, buf);
             {
-                register float r0 __asm__("$f0") = buf->f1200; /* DEBT(REG): the distances get this register without the pin */
-                float r1 = buf->f1204;
-                float sc = buf->f1208;
+                register float end __asm__("$f0") = buf->fadeEnd; /* DEBT(REG): the distances get this register without the pin */
+                float start = buf->fadeStart;
+                float scale = buf->fadeScale;
                 float d0, d1, d2;
 
-                tr->b09 = 0;
+                tr->fading = 0;
                 d0 = buf->d0[0];
-                if (d0 >= r0) {
+                if (d0 >= end) {
                     d0 = 0.0f;
-                } else if (d0 <= r1) {
+                } else if (d0 <= start) {
                     d0 = 128.0f;
                 } else {
-                    d0 = r0 - d0;
-                    tr->b09 = 1;
-                    d0 *= sc;
+                    d0 = end - d0;
+                    tr->fading = 1;
+                    d0 *= scale;
                 }
                 tr->a0 = (s8)(s32)d0;
                 d1 = buf->d1[0];
-                if (d1 >= r0) {
+                if (d1 >= end) {
                     d1 = 0.0f;
-                } else if (d1 <= r1) {
+                } else if (d1 <= start) {
                     d1 = 128.0f;
                 } else {
-                    d1 = r0 - d1;
-                    tr->b09 = 1;
-                    d1 *= sc;
+                    d1 = end - d1;
+                    tr->fading = 1;
+                    d1 *= scale;
                 }
                 tr->a1 = (s8)(s32)d1;
                 d2 = buf->d2[0];
-                if (d2 >= r0) {
+                if (d2 >= end) {
                     d2 = 0.0f;
-                } else if (d2 <= r1) {
+                } else if (d2 <= start) {
                     d2 = 128.0f;
                 } else {
-                    d2 = r0 - d2;
-                    tr->b09 = 1;
-                    d2 *= sc;
+                    d2 = end - d2;
+                    tr->fading = 1;
+                    d2 *= scale;
                 }
                 n = (s32)d2;
                 tr->a2 = n;
             }
 
             OVL_PUT_FADED_TRIANGLE(pkt, tr, buf);
-            pkt += sizeof(F4bTriPkt);
-            nvert++;
+            pkt += sizeof(FadedTrianglePacket);
+            triangles++;
             buf->pkt_cur = (uptr)pkt;
             __asm__(""); /* DEBT(ORDER): the cursor is stored before the comparison */
-            n = (s32)nvert < 8;
+            n = (s32)triangles < 8;
             if (!n) {
                 uptr next;
 
                 FLUSH_TRIANGLES();
                 diff = buf->buf_idx;
-                buf->total_verts += nvert;
+                buf->total_verts += triangles;
                 diff = (diff + 1) & 1;
                 buf->buf_idx = diff;
-                nvert = 0;
+                triangles = 0;
                 next = (uptr)(buf->pkt.data + (diff << 11));
                 buf->pkt_cur = next;
                 buf->pkt_start = next;
             }
         }
-        if (nvert != 0) {
+        if (triangles != 0) {
             FLUSH_TRIANGLES();
-            buf->total_verts += nvert;
+            buf->total_verts += triangles;
         }
         g_OpDrawStats[1] += buf->total_verts;
         g_OpDrawStats[4] += buf->total_verts;

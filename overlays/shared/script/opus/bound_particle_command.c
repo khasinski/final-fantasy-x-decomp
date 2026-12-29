@@ -13,75 +13,75 @@ enum {
     SHARD_SCALE = 6
 };
 
-u16 *opus_cmd_bound_part(P4Thread *th, u16 *pc)
+u16 *opus_cmd_bound_part(ScriptThread *th, u16 *pc)
 {
-    P4List *list;
-    P4Prm *prm;
+    OpusPool *pool;
+    ScriptSub *slot;
     Slot80 *owner;
-    u16 o1;
-    u16 o2;
-    u16 o3;
-    float *p1;
-    float *p2;
-    float *p3;
-    P4Prm *sub;
+    u16 operand1;
+    u16 operand2;
+    u16 operand3;
+    float *value1;
+    float *value2;
+    float *value3;
+    ScriptSub *sub;
 
-    list = &th->draw_list;
-    o1 = pc[1];
-    prm = th->prm;
-    o2 = pc[2];
-    o3 = pc[3];
-    p1 = (float *)((u8 *)prm + o1);
-    p2 = (float *)((u8 *)prm + o2);
-    p3 = (float *)((u8 *)prm + o3);
+    pool = &th->pool;
+    operand1 = pc[1];
+    slot = th->sub;
+    operand2 = pc[2];
+    operand3 = pc[3];
+    value1 = (float *)((u8 *)slot + operand1);
+    value2 = (float *)((u8 *)slot + operand2);
+    value3 = (float *)((u8 *)slot + operand3);
     owner = g_part_pointers.owner;
 
-    switch (th->h21A & 0xF000) {
+    switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        sub = opus_no_get(list, prm, (s16)o1);
-        if (sub->state == 3) {
-            list->vt->draw(list, sub->shards, o2, o3);
+        sub = opus_no_get(pool, slot, (s16)operand1);
+        if (sub->drawSelector == 3) {
+            pool->callbacks->callback64.bindParticles(pool, sub->work.particle, operand2, operand3);
         }
         pc += 4;
         break;
     case 0x1000:
     {
         float *pos;
-        op_unit_m_scale2(th->mtx, owner->pose.scale);
+        op_unit_m_scale2(th->workMatrix.values, owner->pose.scale);
         pc += 1;
-        op_rt_m_zxy(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
+        op_rt_m_zxy(th->workMatrix.values, th->workMatrix.values, owner->pose.angles, &owner->pose.position);
         pos = g_part_pointers.data[SHARD_POSITION];
-        th->pos[0] = pos[0];
-        th->pos[1] = pos[1];
-        th->pos[2] = pos[2];
-        op_apply_m_w1(prm->position, th->mtx, th->pos);
-        op_xyz_scale(prm->scaledPosition, prm->position, 16.0f);
+        th->result.values[0][0] = pos[0];
+        th->result.values[0][1] = pos[1];
+        th->result.values[0][2] = pos[2];
+        op_apply_m_w1(slot->pos, th->workMatrix.values, th->result.values[0]);
+        op_xyz_scale(slot->params[1].xyz, slot->pos, 16.0f);
         break;
     }
     case 0x2000:
     {
-        const s32 *tex;
+        const s32 *components;
         s32 component;
-        op_unit_m(th->mtx);
-        op_rt_m_zxy(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
-        tex = g_part_pointers.data[SHARD_PACKED_COMPONENTS];
-        if (o1 != 0) {
-            component = tex[0];
+        op_unit_m(th->workMatrix.values);
+        op_rt_m_zxy(th->workMatrix.values, th->workMatrix.values, owner->pose.angles, &owner->pose.position);
+        components = g_part_pointers.data[SHARD_PACKED_COMPONENTS];
+        if (operand1 != 0) {
+            component = components[0];
             component >>= 4;
             component &= 0xFFF;
-            *p1 = (float)component;
+            *value1 = (float)component;
         }
-        if (o2 != 0) {
-            component = tex[1];
+        if (operand2 != 0) {
+            component = components[1];
             component >>= 4;
             component &= 0xFFF;
-            *p2 = (float)component;
+            *value2 = (float)component;
         }
-        if (o3 != 0) {
-            component = tex[2];
+        if (operand3 != 0) {
+            component = components[2];
             component >>= 4;
             component &= 0xFFF;
-            *p3 = (float)component;
+            *value3 = (float)component;
         }
         pc += 4;
         break;
@@ -90,7 +90,7 @@ u16 *opus_cmd_bound_part(P4Thread *th, u16 *pc)
     {
         const float *scale = g_part_pointers.data[SHARD_SCALE];
         pc += 2;
-        *p1 = owner->pose.scale[0] * (*scale) * 2097152.0f;
+        *value1 = owner->pose.scale[0] * (*scale) * 2097152.0f;
         break;
     }
     }

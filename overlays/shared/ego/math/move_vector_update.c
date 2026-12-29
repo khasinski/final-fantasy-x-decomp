@@ -5,47 +5,48 @@
 #include "shared/battle/resident_api.h"
 #include "shared/draw/vu0_overlay.h"
 
+/* A point on the way from `from` to `target`. */
 typedef struct EgoMoveVec EgoMoveVec;
 
 struct EgoMoveVec {
     EgoVec base;
-    float unk30[4];
-    EgoMoveVec *unk40;
-    float unk44;
-    float unk48;
-    float unk4C;
-    float unk50;
-    float unk54;
+    float from[4];
+    EgoMoveVec *target;
+    float ratio;
+    float progress;
+    float speed;
+    float acceleration;
+    float frames;
 };
 
-void EgoMoveVec_visit(EgoShortVisit *ctx) {
+void EgoMoveVec_visit(EgoShortVisit *visit) {
     float tmp[4];
-    EgoShortVisit sub;
+    EgoShortVisit targetVisit;
 
-    EgoVisitShortChildren(ctx);
+    EgoVisitShortChildren(visit);
 
-    if (ctx->done & 1) {
-        EgoMoveVec *n = (EgoMoveVec *)ctx->cur;
-        EgoMoveVec *child;
-        float t;
-        child = n->unk40;
-        sub.mark = ctx->mark;
-        sub.cur = &child->base.node;
-        EgoVisitShortNode(&child->base.node, &sub);
+    if (visit->done & 1) {
+        EgoMoveVec *move = (EgoMoveVec *)visit->cur;
+        EgoMoveVec *target;
+        float ratio;
+        target = move->target;
+        targetVisit.mark = visit->mark;
+        targetVisit.cur = &target->base.node;
+        EgoVisitShortNode(&target->base.node, &targetVisit);
 
-        n->unk4C += n->unk50;
-        n->unk48 += n->unk4C;
-        n->unk54 += 1.0f;
-        t = n->unk48 * n->unk48 * n->unk54;
-        n->unk44 = t;
-        if (t >= 1.0f) {
-            n->unk44 = 1.0f;
+        move->speed += move->acceleration;
+        move->progress += move->speed;
+        move->frames += 1.0f;
+        ratio = move->progress * move->progress * move->frames;
+        move->ratio = ratio;
+        if (ratio >= 1.0f) {
+            move->ratio = 1.0f;
         }
-        sceVu0SubVector(tmp, &n->unk40->base.v, n->unk30);
-        sceVu0ScaleVector(tmp, tmp, n->unk44);
+        sceVu0SubVector(tmp, &move->target->base.v, move->from);
+        sceVu0ScaleVector(tmp, tmp, move->ratio);
         {
-            float *dst = &n->base.v.x;
-            OVL_VEC3_ADD_SRC_FIRST(dst, n->unk30, tmp);
+            float *dst = &move->base.v.x;
+            OVL_VEC3_ADD_SRC_FIRST(dst, move->from, tmp);
         }
     }
 }

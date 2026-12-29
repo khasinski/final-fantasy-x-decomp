@@ -2,21 +2,21 @@
 #include "ffx/dma_channel.h"
 #include "shared/draw/mesh/shard_types.h"
 
-void opus_scanline_sprites_draw_wave(P4Prm *prm, int alpha)
+void opus_scanline_sprites_draw_wave(ScriptSub *sub, int alpha)
 {
     u_long64 *pkt;
-    P4Sprite *s;
+    P4Sprite *sprite;
     u_long64 *tail;
-    int i;
-    int j;
-    int k;
-    float y;
-    float r;
+    int packet;
+    int n;
+    int line;
+    float v;
+    float u;
 
-    k = 0;
+    line = 0;
     pkt = op_spr_alloc(0x1000);
-    y = 0.0f;
-    for (i = 0; i < 26; i++) {
+    v = 0.0f;
+    for (packet = 0; packet < 26; packet++) {
         pkt[0] = 0x70000059;
         pkt[1] = 0;
         pkt[2] = 0x4000000000000001;
@@ -32,32 +32,32 @@ void opus_scanline_sprites_draw_wave(P4Prm *prm, int alpha)
         pkt[11] = GS_REG_ALPHA_1;
         pkt[12] = 0x502B400000000010;
         pkt[13] = 0x42412;
-        s = (P4Sprite *)(pkt + 14);
-        for (j = 0; j < 16; j++) {
-            r = op_random(prm->scaledPosition[0] * (1.0f / 4096));
-            s->st0[0] = r;
-            s->st0[1] = y;
-            s->st0[2] = 1.0f;
-            s->rgba[0] = 0x80;
-            s->rgba[1] = 0x80;
-            s->rgba[2] = 0x80;
-            s->rgba[3] = 0x80;
-            s->xyz0[0] = 0x7000;
-            s->xyz0[1] = k * 16 + 0x7300;
-            s->xyz0[2] = -2;
-            s->xyz0[3] = 0;
-            s->st1[0] = r + 1.0f;
-            s->st1[1] = y + 1.0f / 256;
-            s->st1[2] = 1.0f;
-            s->xyz1[0] = 0x9000;
-            s->xyz1[1] = k * 16 + 0x7310;
-            s->xyz1[2] = -2;
-            s->xyz1[3] = 0;
-            s++;
-            k++;
-            y += 1.0f / 512;
+        sprite = (P4Sprite *)(pkt + 14);
+        for (n = 0; n < 16; n++) {
+            u = op_random(sub->params[1].xyz[0] * (1.0f / 4096));
+            sprite->st0[0] = u;
+            sprite->st0[1] = v;
+            sprite->st0[2] = 1.0f;
+            sprite->rgba[0] = 0x80;
+            sprite->rgba[1] = 0x80;
+            sprite->rgba[2] = 0x80;
+            sprite->rgba[3] = 0x80;
+            sprite->xyz0[0] = 0x7000;
+            sprite->xyz0[1] = line * 16 + 0x7300;
+            sprite->xyz0[2] = -2;
+            sprite->xyz0[3] = 0;
+            sprite->st1[0] = u + 1.0f;
+            sprite->st1[1] = v + 1.0f / 256;
+            sprite->st1[2] = 1.0f;
+            sprite->xyz1[0] = 0x9000;
+            sprite->xyz1[1] = line * 16 + 0x7310;
+            sprite->xyz1[2] = -2;
+            sprite->xyz1[3] = 0;
+            sprite++;
+            line++;
+            v += 1.0f / 512;
         }
-        tail = (u_long64 *)s;
+        tail = (u_long64 *)sprite;
         tail[0] = 0x2000400000008001;
         tail[1] = 0xEE;
         ((u_long128 *)tail)[1] = g_GsEnvInitPacket[7];

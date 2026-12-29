@@ -4,11 +4,11 @@
 #include "common.h"
 
 /* OVL_SPLIT_TRIANGLE_6 emits six records for each source face. The draw
- * pass sets b09 and the orbit emitter uses the centre of those triangles. */
+ * pass sets fading and the orbit emitter uses the centre of those triangles. */
 typedef struct OpusSubdivTriangle {
-    unsigned long long tag00;
+    unsigned long long tex0;
     u8 pad08;
-    s8 b09;
+    s8 fading;
     u8 pad0A[6];
     u8 uv0[0x0C];
     s8 a0;

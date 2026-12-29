@@ -35,14 +35,14 @@ void op_spr_free(s32 size);
     kick; \
 }
 
-void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, ScriptSub *sub, ScriptSub *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
+void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *mesh, ScriptSub *sub, ScriptSub *centerSub, void *model, void *screen, s32 paused)
 {
     OpusDrawScratch *buf;
-    OpusOrbitParticle *pt;
+    OpusOrbitParticle *particle;
     u32 i;
     u8 *p;
     s32 diff;
-    u32 nvert;
+    u32 vertices;
 
     buf = (OpusDrawScratch *)op_spr_alloc(0x1300);
     {
@@ -53,48 +53,48 @@ void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, Script
         setup->base.gif_hi = 0xEEEEEEEEULL;
         setup->base.alpha_lo = sub->data.draw.mode.alpha.low;
         setup->base.alpha_hi = sub->data.draw.mode.alpha.high;
-        setup->base.alpha_reg = 0x42ULL;
-        setup->reg30 = g_GsEnvInitPacket[3];
-        setup->test_val = 0x3000DULL;
-        setup->test_reg = GS_REG_TEST_1;
+        setup->base.alpha_reg = GS_REG_ALPHA_1;
+        setup->zbuf = g_GsEnvInitPacket[3];
+        setup->test = 0x3000DULL;
+        setup->testRegister = GS_REG_TEST_1;
     }
     sceGsSyncPath(0, 0);
     sceDmaSend(g_OpDmaGif, (void *)((uptr)buf | 0x80000000U));
     sceGsSyncPath(0, 0);
 
     {
-        void *v90p = node_arg->pos;
+        void *position = centerSub->pos;
         buf->tags.tag0.u64.lo = 0x2024400000000001ULL;
         buf->tags.tag0.u64.hi = 0x41ULL;
 
-        OVL_LOAD_MATRICES(mtx1_arg, mtx2_arg, v90p);
+        OVL_LOAD_MATRICES(model, screen, position);
     }
 
-    if (flag == 0) {
-        OpusSubdivTriangle *e = emit->ents;
-        s32 acc = 0;
+    if (paused == 0) {
+        OpusSubdivTriangle *face = mesh->ents;
+        s32 pending = 0;
 
-        for (i = 0; (s32)i < emit->count; e++, i++) {
-            if (e->b09 != 0) {
-                acc += (s32)sub->params[0].w;
-                while (acc > 0) {
-                    OpusOrbitParticle *p_base = pool->particles;
-                    float r;
-                    u32 idx = pool->head % pool->count;
+        for (i = 0; (s32)i < mesh->count; face++, i++) {
+            if (face->fading != 0) {
+                pending += (s32)sub->params[0].w;
+                while (pending > 0) {
+                    OpusOrbitParticle *particles = pool->particles;
+                    float angle;
+                    u32 index = pool->head % pool->count;
 
-                    pt = &p_base[idx];
-                    pt->f10 = e->center[0] + op_random(2.0f);
-                    pt->velocityX = sub->params[1].xyz[0] * (1.0f / 256.0f);
-                    pt->accelerationX = sub->params[1].xyz[1] * (1.0f / 4096.0f);
-                    r = op_deg_get(&pt->f08, ((OrbitPoint *)node_arg->pos)->v[1], ((OrbitPoint *)node_arg->pos)->v[2], e->center[1], e->center[2]);
-                    pt->f08 = (node_arg->params[0].xyz[0] - node_arg->params[0].xyz[1]) + op_random(2.0f);
-                    pt->radiusStep = (sub->params[1].xyz[2] + op_random(sub->params[1].xyz[2] * (1.0f / 64.0f))) * (1.0f / 256.0f);
-                    pt->h1C = (s16)(s32)r;
-                    pt->angleStep = (s16)((float)(s16)(s32)(sub->params[0].xyz[0] + op_random(sub->params[0].xyz[1])) * (1.0f / 256.0f));
-                    MMI_COPY_VEC_V0_MEM(&pt->v20, node_arg->pos);
-                    acc -= 256;
+                    particle = &particles[index];
+                    particle->offsetX = face->center[0] + op_random(2.0f);
+                    particle->velocityX = sub->params[1].xyz[0] * (1.0f / 256.0f);
+                    particle->accelerationX = sub->params[1].xyz[1] * (1.0f / 4096.0f);
+                    angle = op_deg_get(&particle->radius, ((OrbitPoint *)centerSub->pos)->v[1], ((OrbitPoint *)centerSub->pos)->v[2], face->center[1], face->center[2]);
+                    particle->radius = (centerSub->params[0].xyz[0] - centerSub->params[0].xyz[1]) + op_random(2.0f);
+                    particle->radiusStep = (sub->params[1].xyz[2] + op_random(sub->params[1].xyz[2] * (1.0f / 64.0f))) * (1.0f / 256.0f);
+                    particle->angle = (s16)(s32)angle;
+                    particle->angleStep = (s16)((float)(s16)(s32)(sub->params[0].xyz[0] + op_random(sub->params[0].xyz[1])) * (1.0f / 256.0f));
+                    MMI_COPY_VEC_V0_MEM(&particle->center, centerSub->pos);
+                    pending -= 256;
                     pool->head++;
-                    pt->frames = (u16)(s32)sub->params[1].w;
+                    particle->frames = (u16)(s32)sub->params[1].w;
                 }
             }
         }
@@ -103,31 +103,31 @@ void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, Script
     OVL_ZERO_2(buf, 0x1020, 0x1030);
 
     buf->pkt_cur = buf->pkt_start = (uptr)&buf->pkt.orbit.base.gif_lo;
-    nvert = 0;
-    pt = pool->particles;
-    for (i = 0; i < pool->count; i++, pt++) {
-        if (pt->frames != 0) {
+    vertices = 0;
+    particle = pool->particles;
+    for (i = 0; i < pool->count; i++, particle++) {
+        if (particle->frames != 0) {
             u8 *pkt;
             int more;
 
-            if (flag == 0) {
-                pt->velocityX += pt->accelerationX;
-                pt->frames--;
-                pt->f08 += pt->radiusStep;
-                pt->f10 += pt->velocityX;
-                pt->h1C += pt->angleStep;
-                if (pt->frames >= 32) {
-                    pt->b02 = 128;
+            if (paused == 0) {
+                particle->velocityX += particle->accelerationX;
+                particle->frames--;
+                particle->radius += particle->radiusStep;
+                particle->offsetX += particle->velocityX;
+                particle->angle += particle->angleStep;
+                if (particle->frames >= 32) {
+                    particle->alpha = 128;
                 } else {
-                    pt->b02 = (pt->frames * 128) / 32;
+                    particle->alpha = (particle->frames * 128) / 32;
                 }
             }
 
-            OVL_PUT_ORBIT_POINT(pkt, pt, buf, eff_sin_t);
+            OVL_PUT_ORBIT_POINT(pkt, particle, buf, eff_sin_t);
             pkt += sizeof(OpusDrawPoint);
-            nvert++;
+            vertices++;
             buf->pkt_cur = (uptr)pkt;
-            more = (s32)nvert < 32;
+            more = (s32)vertices < 32;
             /* DEBT(ORDER): something that uses v0 and v1 stood between the comparison and its branch; it left no code */
             __asm__ volatile("" : : : "$2", "$3");
             if (!more) {
@@ -135,19 +135,19 @@ void opus_orbit_particles_draw(OpusOrbitPool *pool, OpusSubdivMesh *emit, Script
 
                 FLUSH_ORBIT_PACKET(OVL_GIF_DMA_KICK_AT(p, 0x80000000U));
                 diff = buf->buf_idx;
-                buf->total_verts += nvert;
+                buf->total_verts += vertices;
                 diff = (diff + 1) & 1;
                 buf->buf_idx = diff;
-                nvert = 0;
+                vertices = 0;
                 next = (uptr)(buf->pkt.data + (diff << 11));
                 buf->pkt_cur = next;
                 buf->pkt_start = next;
             }
         }
     }
-    if (nvert != 0) {
+    if (vertices != 0) {
         FLUSH_ORBIT_PACKET(OVL_GIF_DMA_KICK(p));
-        buf->total_verts += nvert;
+        buf->total_verts += vertices;
     }
     {
         u32 *st = g_OpDrawStats;

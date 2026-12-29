@@ -311,11 +311,11 @@ static inline void drawShards(const P4Shard *p, Scratch *s)
 #define DRAW_SHARDS_EMIT_PACKETS(p, out, s) drawShards(p, s)
 #endif
 
-void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
+void DRAW_SHARDS_FUNC(ScriptThread *thread, OpusPool *argument)
 {
-    P4List *list = argument;
-    P4Prm *prm = thread->prm;
-    void *local = thread->local;
+    OpusPool *list = argument;
+    ScriptSub *sub = thread->sub;
+    void *local = thread->modelMatrix;
     Scratch *s;
     P4Shards *set;
     P4Shard *p, *first;
@@ -324,11 +324,11 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
     ShardPacket *out;
     unsigned int flagsForClamp;
 
-    op_unit_m_scale(local, prm->scale * (1.0f / 2097152));
-    op_rt_m(local, local, prm->rotation, prm->position);
+    op_unit_m_scale(local, sub->params[0].w * (1.0f / 2097152));
+    op_rt_m(local, local, sub->params[0].xyz, sub->pos);
     {
-        void *world = opus_local_get((ScriptThread *)thread, (ScriptSub *)prm);
-        op_mul_m(thread->world, thread->parent, world);
+        void *world = opus_local_get((ScriptThread *)thread, (ScriptSub *)sub);
+        op_mul_m(thread->drawMatrix, thread->screenMatrix, world);
     }
     s = op_spr_alloc(512);
     {
@@ -338,7 +338,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         u_long128 defaultZbuf;
         const u8 *alphaBytes;
         int fixedAlpha;
-        set = prm->shards;
+        set = *(P4Shards **)&sub->work; /* DEBT(CAST): the load of a union member stays in order */
         s->setup.dma[0] = chain;
         s->setup.gif[0] = flags;
         /* Three A+D writes, then ST, RGBAQ and XYZF2 for each triangle vertex. */
@@ -371,7 +371,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
     remaining = set->count;
     first = p;
     while (remaining > 0) {
-        if (!thread->freeze) {
+        if (!thread->updatesPaused) {
             p->vel[0] += p->acc[0];
             p->vel[1] += p->acc[1];
             p->vel[2] += p->acc[2];
@@ -409,20 +409,20 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         ++p;
         --remaining;
     }
-    s->packet = (uptr)list->packet;
+    s->packet = (uptr)list->packetCursor;
     p = first;
     count = set->count;
     s->drawn = 0;
     s->count = count;
-    OVL_LOAD_ROWS4_2(28, 29, 30, 31, 192, 24, 25, 26, 27, 128, thread, thread->world, thread->local);
+    OVL_LOAD_ROWS4_2(28, 29, 30, 31, 192, 24, 25, 26, 27, 128, thread, thread->drawMatrix, thread->modelMatrix);
     DRAW_SHARDS_EMIT_PACKETS(p, out, s);
     g_OpDrawStats[1] += (u32)count;
     g_OpDrawStats[4] += (u32)s->drawn;
-    list->packet = (void *)s->packet;
+    list->packetCursor = (void *)s->packet;
     if (!s->drawn) {
-        prm->flags |= prm->param->completionFlags;
-        opus_draw_off(&list->ids, thread->draw_id);
-        thread->drawCount--;
+        sub->flags.events |= ((P4Param *)sub->scratch.p)->completionFlags;
+        opus_draw_off(&list->slots, thread->slotIndex);
+        thread->listCursor--;
     }
     op_spr_free(512);
 }
