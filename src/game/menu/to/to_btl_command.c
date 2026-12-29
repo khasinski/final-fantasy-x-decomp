@@ -8,6 +8,7 @@
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
+#include "ffx/menu_layout.h"
 #include "ffx/menu_track.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_panel.h"
@@ -389,7 +390,7 @@ int TODrawWaitBtlWinMain(BattleMenuWindow *window)
     }
     {
         int cursorY = window->area[1] + ((window->cursor - window->top) / window->cols) * BTL_MENU_ROW_PITCH;
-        TOBtlAddCursorQueue(0, cursorX, cursorY);
+        TOBtlAddCursorQueue(TO_CURSOR_HAND, cursorX, cursorY);
     }
     return 0;
 }
@@ -436,7 +437,7 @@ int TODrawWaitBtlWinLeft(BattleMenuWindow *window)
                 x = window->area[0];
                 x += (window->selectedRows[i] % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
                 y = btlRowY(window, window->selectedRows[i]);
-                TOBtlAddCursorQueue(0, x, y);
+                TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
             }
         }
     }
@@ -444,7 +445,7 @@ int TODrawWaitBtlWinLeft(BattleMenuWindow *window)
         x = window->area[0];
         x += (window->cursor % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
         y = btlRowY(window, window->cursor);
-        TOBtlAddCursorQueue(0, x, y);
+        TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
         return 0;
     }
     NO_RESULT;
@@ -574,7 +575,7 @@ int TODrawWaitBtlWinRight(BattleMenuWindow *window)
                 x = window->area[0];
                 x += (window->selectedRows[i] % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
                 y = btlRowY(window, window->selectedRows[i]);
-                TOBtlAddCursorQueue(0, x, y);
+                TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
             }
         }
     }
@@ -582,7 +583,7 @@ int TODrawWaitBtlWinRight(BattleMenuWindow *window)
         x = window->area[0];
         x += (window->cursor % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
         y = btlRowY(window, window->cursor);
-        TOBtlAddCursorQueue(0, x, y);
+        TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
         return 0;
     }
     NO_RESULT;
@@ -722,7 +723,7 @@ int TODrawWaitBtlWinSub(BattleMenuWindow *window)
                 x = window->area[0];
                 x += (window->selectedRows[i] % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
                 y = btlRowY(window, window->selectedRows[i]);
-                TOBtlAddCursorQueue(0, x, y);
+                TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
             }
         }
     }
@@ -730,7 +731,7 @@ int TODrawWaitBtlWinSub(BattleMenuWindow *window)
         x = window->area[0];
         x += (window->cursor % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
         y = btlRowY(window, window->cursor);
-        TOBtlAddCursorQueue(0, x, y);
+        TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
         return 0;
     }
     NO_RESULT;
@@ -893,7 +894,7 @@ s32 TODrawWaitBtlWinSummon(BattleMenuWindow *window)
         s32 x = window->area[0] + (window->cursor % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
         s32 y = btlRowY(window, window->cursor);
 
-        TOBtlAddCursorQueue(0, x, y);
+        TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
     }
     return 0;
 }
@@ -938,7 +939,7 @@ s32 TODrawWaitBtlWinWeapon(BattleMenuWindow *window)
         s32 x = window->area[0] + (window->cursor % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
         s32 y = btlRowY(window, window->cursor);
 
-        TOBtlAddCursorQueue(0, x, y);
+        TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
     }
     weapon = window->items[window->cursor];
     if (weapon != BTL_EMPTY_SLOT) {
@@ -989,7 +990,7 @@ int TODrawWaitBtlWinPrepare(BattleMenuWindow *window)
                 x = window->area[0] - 10;
                 x += (window->selectedRows[i] % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
                 y = btlRowY(window, window->selectedRows[i]);
-                TOBtlAddCursorQueue(0, x, y);
+                TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
             }
         }
     }
@@ -997,7 +998,7 @@ int TODrawWaitBtlWinPrepare(BattleMenuWindow *window)
         x = window->area[0];
         x += (window->cursor % window->cols) * (window->colWidth + BTL_MENU_COLUMN_GAP);
         y = btlRowY(window, window->cursor);
-        TOBtlAddCursorQueue(0, x, y);
+        TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
         return 0;
     }
     NO_RESULT;

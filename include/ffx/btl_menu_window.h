@@ -38,6 +38,21 @@ enum {
 /* MsCheckLeftWindow can offer both an event command and an overdrive. */
 enum { BTL_LEFT_EVENT = 1, BTL_LEFT_OVERDRIVE = 2 };
 
+/* A command's targeting bits 2..3 select how to combine the participants. */
+enum {
+    BTL_TARGET_SINGLE = 0, BTL_TARGET_GROUP = 1,
+    BTL_TARGET_SIDE = 2, BTL_TARGET_SELF = 3
+};
+enum { BTL_SIDE_ALLY = 0, BTL_SIDE_ENEMY = 1 };
+enum { BTL_TARGET_COUNT = BTL_MON_TOP + BTL_MON_COUNT };
+
+/* Cursor memory is per player, with ten saved steps and up to four choices
+ * per step. The live window stack only holds eight steps. */
+enum {
+    BTL_CURSOR_SAVE_DEPTH = 10, BTL_WINDOW_STACK_DEPTH = 8,
+    BTL_WINDOW_SELECTIONS = 4
+};
+
 /* TOControlBtlWindow advances the stack one state per frame. A callback
  * can finish immediately by skipping the delay before close. */
 enum BattleWindowState {
