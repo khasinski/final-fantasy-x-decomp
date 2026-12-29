@@ -193,7 +193,7 @@ int Native_8014_MapPartSetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float depth = AtelPopStackFloat(a, ctx);
     int layer = AtelPopStackInteger(a, ctx);
 
-    Yn_MapPartSet14(layer, depth);
+    Yn_MapPartSetDepth(layer, depth);
     return 1;
 }
 

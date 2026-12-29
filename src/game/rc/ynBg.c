@@ -21,11 +21,11 @@ void Yn_BgEnd(void) {
     }
 }
 
-void Yn_PreBgSetData(void *a)
+void Yn_PreBgSetData(void *data)
 {
     if (g_pMainWork != 0) {
-        if (a != 0) {
-            rcbgLoadBin(a);
+        if (data != 0) {
+            rcbgLoadBin(data);
             rcbgPreSetSceneNo(0);
         }
     }
@@ -49,20 +49,20 @@ void Yn_SetChadist(void) {
     }
 }
 
-void Yn_SetChadistEnable(int v)
+void Yn_SetChadistEnable(int on)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
 
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        pool->farPassOn = v;
+        scene = RCBG_SCENE();
+        scene->farPassOn = on;
     }
 }
 
-void Yn_PreBgChangeStage(int a)
+void Yn_PreBgChangeStage(int stage)
 {
     if (g_pMainWork != 0) {
-        rcbgPreSetSceneNo(a);
+        rcbgPreSetSceneNo(stage);
     }
 }
 
@@ -81,14 +81,14 @@ void func_0019BC00(void)
 
 int Yn_MapPartCount(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
     int n;
 
     n = 0;
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        if (pool != 0) {
-            n = pool->count;
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            n = scene->count;
         }
     }
     return n;
@@ -96,269 +96,269 @@ int Yn_MapPartCount(void)
 
 void Yn_PreBgLayerDispOn(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->flags &= ~1;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->flags &= ~1;
     }
 }
 
 void Yn_PreBgLayerDispOff(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->flags |= 1;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->flags |= 1;
     }
 }
 
-void Yn_MapPartSetOffset(int idx, int a, int b)
+void Yn_MapPartSetOffset(int idx, int x, int y)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->x = a;
-        voice->y = b;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->x = x;
+        layer->y = y;
     }
 }
 
 int Yn_MapPartGet0C(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     int ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->x;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->x;
     }
     return ret;
 }
 
 int Yn_MapPartGet10(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     int ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->y;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->y;
     }
     return ret;
 }
 
-void Yn_MapPartSet14(int idx, float f)
+void Yn_MapPartSetDepth(int idx, float depth)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->depth[0] = f;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->depth[0] = depth;
     }
 }
 
 float Yn_MapPartGet14(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     float ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->depth[0];
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->depth[0];
     }
     return ret;
 }
 
-void Yn_MapPartSet24(int idx, int a, int b)
+void Yn_MapPartSetUv(int idx, int u, int v)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->u = a;
-        voice->v = b;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->u = u;
+        layer->v = v;
     }
 }
 
 int Yn_MapPartGet24(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     int ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->u;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->u;
     }
     return ret;
 }
 
 int Yn_MapPartGet28(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     int ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->v;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->v;
     }
     return ret;
 }
 
-void Yn_MapPartSetSize(int idx, int a, int b)
+void Yn_MapPartSetSize(int idx, int width, int height)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->width = a;
-        voice->height = b;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->width = width;
+        layer->height = height;
     }
 }
 
 int Yn_MapPartGetWidth(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     int ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->width;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->width;
     }
     return ret;
 }
 
 int Yn_MapPartGetHeight(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     int ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->height;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->height;
     }
     return ret;
 }
 
-void Yn_MapPartSetAlpha(int idx, int v)
+void Yn_MapPartSetAlpha(int idx, int alpha)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->alpha = v;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->alpha = alpha;
     }
 }
 
 int Yn_MapPartGetAlpha(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     int ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->alpha;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->alpha;
     }
     return ret;
 }
 
 int Yn_MapPartAnimeGetCount(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     int ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->anim.n;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->anim.n;
     }
     return ret;
 }
 
-void Yn_MapPartAnimeSetFrame(int idx, int v)
+void Yn_MapPartAnimeSetFrame(int idx, int frame)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->anim.cur = v;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->anim.cur = frame;
     }
 }
 
 void Yn_MapPartAnimeFlag0On(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->anim.flags |= 1;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->anim.flags |= 1;
     }
 }
 
 void Yn_MapPartAnimeFlag0Off(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->anim.flags &= ~1;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->anim.flags &= ~1;
     }
 }
 
 void Yn_MapPartAnimeOn(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->anim.flags |= 2;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->anim.flags |= 2;
     }
 }
 
 void Yn_MapPartAnimeOff(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->anim.flags &= ~2;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->anim.flags &= ~2;
     }
 }
 
-void Yn_MapPartAnimeSetMode(int idx, u32 v)
+void Yn_MapPartAnimeSetMode(int idx, u32 mode)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->anim.flags = (voice->anim.flags & 0xFFFFF0FF) | v;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->anim.flags = (layer->anim.flags & 0xFFFFF0FF) | mode;
     }
 }
 
@@ -377,14 +377,14 @@ void Yn_PreBgSetScrOffset(float x, float y) {
 
 float Yn_PreBgGetScrOffsetX(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
     float f;
 
     f = 0;
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        if (pool != 0) {
-            f = pool->offsetX;
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            f = scene->offsetX;
         }
     }
     return f;
@@ -392,183 +392,183 @@ float Yn_PreBgGetScrOffsetX(void)
 
 float Yn_PreBgGetScrOffsetY(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
     float f;
 
     f = 0;
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        if (pool != 0) {
-            f = pool->offsetY;
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            f = scene->offsetY;
         }
     }
     return f;
 }
 
-void Yn_SceneWaveC0Start(int a, float f, int b, int c, int d)
+void Yn_SceneShakeStart(int mode, float speed, int frames, int amount, int random)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
 
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        pool->shakeMode = a;
-        pool->shakeSpeed = f;
-        pool->shakeFrames = b;
-        pool->shakeAmount = c;
-        pool->shakeRandom = d;
-        pool->shakePhase = 0;
-        pool->shakeFrame = 0;
+        scene = RCBG_SCENE();
+        scene->shakeMode = mode;
+        scene->shakeSpeed = speed;
+        scene->shakeFrames = frames;
+        scene->shakeAmount = amount;
+        scene->shakeRandom = random;
+        scene->shakePhase = 0;
+        scene->shakeFrame = 0;
     }
 }
 
 void Yn_SceneWaveC0Stop(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
 
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        rcbgSceneWaveC0Stop(pool);
+        scene = RCBG_SCENE();
+        rcbgSceneWaveC0Stop(scene);
     }
 }
 
-void Yn_PreBgSetScrBank(float f)
+void Yn_PreBgSetScrBank(float roll)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
 
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        if (pool != 0) {
-            pool->roll = f;
-            rcbgSceneSetMatrix(pool);
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            scene->roll = roll;
+            rcbgSceneSetMatrix(scene);
         }
     }
 }
 
 float Yn_PreBgGetScrBank(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
     float f;
 
     f = 0;
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        if (pool != 0) {
-            f = pool->roll;
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            f = scene->roll;
         }
     }
     return f;
 }
 
-void Yn_SceneSetDC(int a, float f, int b, float g)
+void Yn_SceneRollStart(int mode, float speed, int frames, float amount)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
 
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        pool->rollMode = a;
-        pool->rollSpeed = f;
-        pool->rollFrames = b;
-        pool->rollAmount = g;
-        pool->rollPhase = 0;
-        pool->rollFrame = 0;
+        scene = RCBG_SCENE();
+        scene->rollMode = mode;
+        scene->rollSpeed = speed;
+        scene->rollFrames = frames;
+        scene->rollAmount = amount;
+        scene->rollPhase = 0;
+        scene->rollFrame = 0;
     }
 }
 
 void Yn_SceneWaveDCStop(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
 
     if (g_pMainWork != 0) {
-        pool = RCBG_SCENE();
-        rcbgSceneWaveDCStop(pool);
+        scene = RCBG_SCENE();
+        rcbgSceneWaveDCStop(scene);
     }
 }
 
 void YnMapChain_setBit0(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
 
     if (g_pMainWork != 0) {
-        pool = g_pMainWork->core ? g_pMainWork->core->pool : 0;
-        if (pool != 0) {
-            pool->flags |= 1;
+        scene = g_pMainWork->core ? g_pMainWork->core->pool : 0;
+        if (scene != 0) {
+            scene->flags |= 1;
         }
     }
 }
 
 void YnMapChain_clearBit0(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
 
     if (g_pMainWork != 0)
     {
-                pool = RCBG_SCENE();
-        if (pool != 0)
+                scene = RCBG_SCENE();
+        if (scene != 0)
         {
-            pool->flags &= ~1U;
+            scene->flags &= ~1U;
         }
     }
 }
 
 void Yn_MapPartAnimeSetRate(int idx, int val)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->anim.speed = val;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->anim.speed = val;
     }
 }
 
 void Yn_MapPartAnimeSetLastFrame(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     R2Anim *sub;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        sub = &voice->anim;
+        layer = RCBG_SCENE()->layers + idx;
+        sub = &layer->anim;
         sub->cur = (u16)sub->n - 1;
     }
 }
 
-void Yn_MapPartSet44(int idx, float a, float b)
+void Yn_MapPartSetScale(int idx, float x, float y)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        if (a != 0) {
-            voice->scaleX = a;
+        layer = RCBG_SCENE()->layers + idx;
+        if (x != 0) {
+            layer->scaleX = x;
         }
-        if (b != 0) {
-            voice->scaleY = b;
+        if (y != 0) {
+            layer->scaleY = y;
         }
-        voice->scaleFrame = 0;
-        voice->scaleFrames = 0;
+        layer->scaleFrame = 0;
+        layer->scaleFrames = 0;
     }
 }
 
-void Yn_MapPartScaleTo(int idx, float a, float b, int n)
+void Yn_MapPartScaleTo(int idx, float x, float y, int frames)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        if (a != 0) {
-            voice->scaleToX = a;
-            voice->scaleFromX = voice->scaleX;
+        layer = RCBG_SCENE()->layers + idx;
+        if (x != 0) {
+            layer->scaleToX = x;
+            layer->scaleFromX = layer->scaleX;
         } else {
-            voice->scaleFromX = voice->scaleToX = voice->scaleX;
+            layer->scaleFromX = layer->scaleToX = layer->scaleX;
         }
-        if (b != 0) {
-            voice->scaleToY = b;
-            voice->scaleFromY = voice->scaleY;
+        if (y != 0) {
+            layer->scaleToY = y;
+            layer->scaleFromY = layer->scaleY;
         } else {
-            voice->scaleFromY = voice->scaleToY = voice->scaleY;
+            layer->scaleFromY = layer->scaleToY = layer->scaleY;
         }
-        voice->scaleFrames = n;
-        voice->scaleFrame = 0;
+        layer->scaleFrames = frames;
+        layer->scaleFrame = 0;
     }
 }
 
@@ -598,62 +598,62 @@ float Yn_MapPartGetScaleY(int idx)
     return ret;
 }
 
-void Yn_MapPartSetPos(int idx, float a, float b)
+void Yn_MapPartSetPos(int idx, float x, float y)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        voice = RCBG_SCENE()->layers + idx;
-        voice->centerX = a;
-        voice->centerY = b;
-        voice->moveFrame = 0;
-        voice->moveFrames = 0;
+        layer = RCBG_SCENE()->layers + idx;
+        layer->centerX = x;
+        layer->centerY = y;
+        layer->moveFrame = 0;
+        layer->moveFrames = 0;
     }
 }
 
-void Yn_MapPartMoveTo(int idx, float a, float b, int n)
+void Yn_MapPartMoveTo(int idx, float x, float y, int frames)
 {
-    RcbgScene *pool;
-    RcbgLayer *voice;
+    RcbgScene *scene;
+    RcbgLayer *layer;
 
     if (idx < Yn_MapPartCount()) {
-        pool = RCBG_SCENE();
-        voice = pool->layers + idx;
-        voice->moveFromX = voice->centerX;
-        voice->moveToX = a;
-        voice->moveFromY = voice->centerY;
-        voice->moveToY = b;
-        voice->moveFrames = n;
-        voice->moveFrame = 0;
+        scene = RCBG_SCENE();
+        layer = scene->layers + idx;
+        layer->moveFromX = layer->centerX;
+        layer->moveToX = x;
+        layer->moveFromY = layer->centerY;
+        layer->moveToY = y;
+        layer->moveFrames = frames;
+        layer->moveFrame = 0;
     }
 }
 
 float Yn_MapPartGetPosX(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     float ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->centerX;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->centerX;
     }
     return ret;
 }
 
 float Yn_MapPartGetPosY(int idx)
 {
-    RcbgLayer *voice;
+    RcbgLayer *layer;
     float ret;
     int count;
 
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        voice = RCBG_SCENE()->layers + idx;
-        ret = voice->centerY;
+        layer = RCBG_SCENE()->layers + idx;
+        ret = layer->centerY;
     }
     return ret;
 }
@@ -679,64 +679,64 @@ void Yn_GuideMapProcEx(int a)
     }
 }
 
-void Yn_GuideMapSetData(void *a)
+void Yn_GuideMapSetData(void *data)
 {
-    Yn_PreBgSetData(a);
+    Yn_PreBgSetData(data);
 }
 
-void Yn_GuideMapSetMode(int a)
+void Yn_GuideMapSetMode(int mode)
 {
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        rcbgGuideSetTarget(g_pMainWork->guide, a);
+        rcbgGuideSetTarget(g_pMainWork->guide, mode);
     }
 }
 
-void Yn_GuideMapSetSize(int a)
+void Yn_GuideMapSetSize(int size)
 {
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        rcbgGuideSetSize(g_pMainWork->guide, a);
+        rcbgGuideSetSize(g_pMainWork->guide, size);
     }
 }
 
-void Yn_GuideMapSetPos(int a, int b)
+void Yn_GuideMapSetPos(int x, int y)
 {
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        rcbgGuideSetPos(g_pMainWork->guide, a, b);
+        rcbgGuideSetPos(g_pMainWork->guide, x, y);
     }
 }
 
-void Yn_GuideMapSetFlag3(int a)
+void Yn_GuideMapSetFlag3(int on)
 {
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        rcbgGuideSetFlag3(g_pMainWork->guide, a);
+        rcbgGuideSetFlag3(g_pMainWork->guide, on);
     }
 }
 
-void Yn_GuideMapSetDispProg(int a)
+void Yn_GuideMapSetDispProg(int on)
 {
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        rcbgGuideSetDispProg(g_pMainWork->guide, a);
+        rcbgGuideSetDispProg(g_pMainWork->guide, on);
     }
 }
 
-void Yn_GuideMapSetFlags(int a)
+void Yn_GuideMapSetFlags(int flags)
 {
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        rcbgGuideSetFlags(g_pMainWork->guide, a);
+        rcbgGuideSetFlags(g_pMainWork->guide, flags);
     }
 }
 
-void Yn_GuideMapClearFlags(int a)
+void Yn_GuideMapClearFlags(int flags)
 {
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        rcbgGuideClearFlags(g_pMainWork->guide, a);
+        rcbgGuideClearFlags(g_pMainWork->guide, flags);
     }
 }
 
-void Yn_GuideMapSetLimit(float f)
+void Yn_GuideMapSetLimit(float height)
 {
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        rcbgGuideSetLimit(g_pMainWork->guide, f);
+        rcbgGuideSetLimit(g_pMainWork->guide, height);
     }
 }
 
@@ -765,19 +765,19 @@ void Yn_GuideMapSetMapNo(s32 mapNo) {
 
 int Yn_GuideMapGetMapNo(void)
 {
-    RcbgScene *pool;
+    RcbgScene *scene;
     int n;
 
     n = -1;
     if (g_pMainWork != 0 && g_pMainWork->guide != 0) {
-        pool = RCBG_SCENE();
-        if (pool != 0) {
-            n = pool->curItem;
+        scene = RCBG_SCENE();
+        if (scene != 0) {
+            n = scene->curItem;
         }
     }
     return n;
 }
 
-void Yn_FpSetData(void *a) {
-    Yn_PreBgSetData(a);
+void Yn_FpSetData(void *data) {
+    Yn_PreBgSetData(data);
 }

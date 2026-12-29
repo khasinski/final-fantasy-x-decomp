@@ -14,21 +14,21 @@
 extern char g_MsTransparentVisibleFmt[];
 #endif
 
-int MsSetChrFormation(int arg, int v) {
+int MsSetChrFormation(int arg, int formation) {
     u8 id = arg;
     BtlChr *c;
     if (MsBtlChrNumCheck(id)) {
         c = MsGetChr(id);
-        c->movePosition.formation = c->battlePosition.formation = v;
+        c->movePosition.formation = c->battlePosition.formation = formation;
         return -1;
     }
     return 0;
 }
 
-int MsSetChrMoveFlag(int arg, int v) {
+int MsSetChrMoveFlag(int arg, int flag) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        MsGetChr(id)->moveFlag = v;
+        MsGetChr(id)->moveFlag = flag;
         return -1;
     }
     return 0;
@@ -154,52 +154,52 @@ int MsSetAllVisible(int id) {
     return MsSetPlayersVisible(id) + MsSetMonsVisible(id);
 }
 
-int MsSetPlayersVisible(int a) {
+int MsSetPlayersVisible(int visible) {
     int i;
     for (i = 0; i < 18; i++) {
         MsGetChr(i);
-        MsSetChrVisible(i, a);
+        MsSetChrVisible(i, visible);
     }
     return 18;
 }
 
-int MsSetMonsVisible(int a) {
+int MsSetMonsVisible(int visible) {
     int i;
     for (i = 0x14; i < 0x1C; i++) {
         MsGetChr(i);
-        MsSetChrVisible(i, a);
+        MsSetChrVisible(i, visible);
     }
     return 8;
 }
 
-void MsSetChrVisibleCameraAll(int a) {
+void MsSetChrVisibleCameraAll(int visible) {
     int i;
     for (i = 0; i < 0x1F; i++) {
-        MsSetChrVisibleCamera(i, a);
+        MsSetChrVisibleCamera(i, visible);
     }
 }
 
-int MsSetChrVisibleMain(int a, int b) {
-    return msSetChrVisibleReq(a, 0, b);
+int MsSetChrVisibleMain(int id, int visible) {
+    return msSetChrVisibleReq(id, 0, visible);
 }
 
-int MsSetChrVisibleAppear(int a, int b) {
-    return msSetChrVisibleReq(a, 1, b);
+int MsSetChrVisibleAppear(int id, int visible) {
+    return msSetChrVisibleReq(id, 1, visible);
 }
 
-int MsSetChrVisible(int a, int b) {
-    return msSetChrVisibleReq(a, 2, b);
+int MsSetChrVisible(int id, int visible) {
+    return msSetChrVisibleReq(id, 2, visible);
 }
 
-int MsSetChrVisibleCamera(int a, int b) {
+int MsSetChrVisibleCamera(int id, int visible) {
     g_BtlCameraVisibleChanged = 1;
-    return msSetChrVisibleReq(a, 3, b);
+    return msSetChrVisibleReq(id, 3, visible);
 }
 
 
-int msSetChrVisibleReq(int id, int idx, int v) {
+int msSetChrVisibleReq(int id, int requester, int visible) {
     int r = 0;
-    int vis = 1;
+    int shown = 1;
     int i;
     BtlChr *c;
     Chr *chr;
@@ -208,16 +208,16 @@ int msSetChrVisibleReq(int id, int idx, int v) {
     id &= 0xFF;
     c = MsGetChr(id);
 
-    c->visible[idx] = v;
+    c->visible[requester] = visible;
     chr = c->chr;
     for (i = 0; i < 4; i++) {
         if (c->visible[i] == 0) {
-            vis = 0;
+            shown = 0;
         }
     }
     wchr = chr;
-    c->shown = vis;
-    if (vis != 0 && (s8)c->bindEffectRequested != 0) {
+    c->shown = shown;
+    if (shown != 0 && (s8)c->bindEffectRequested != 0) {
         if (wchr != 0) {
             c->bindEffectRequested = 0;
             c->bindEffectActive = 1;
@@ -225,7 +225,7 @@ int msSetChrVisibleReq(int id, int idx, int v) {
         }
     }
     if (wchr != 0) {
-        if (vis != 0) {
+        if (shown != 0) {
             Ch_SetHideBattle(chr, 0);
             Ch_SetHideEffect(chr, 0);
             Ch_EnMapID(chr, c->enMapId);
@@ -238,28 +238,28 @@ int msSetChrVisibleReq(int id, int idx, int v) {
             Ch_SetCalcNorm(chr, 0);
             msSetChrShadowReq(c, 1, 0);
         }
-        msSetChrBodyHit(c, 1, vis);
+        msSetChrBodyHit(c, 1, shown);
         r = 1;
     }
     if (c->specialWeaponId != 0xFF) {
-        msSetChrVisibleReq(c->specialWeaponId, idx, v);
+        msSetChrVisibleReq(c->specialWeaponId, requester, visible);
     }
     if (c->linkCount != 0) {
         for (i = 0; i < 0x1F; i++) {
             if (MsGetChr(i)->linkParent == id) {
-                msSetChrVisibleReq(i, idx, v);
+                msSetChrVisibleReq(i, requester, visible);
             }
         }
     }
     if (c->weaponVisible == 0) {
-        vis = 0;
+        shown = 0;
     }
     for (i = 0; i < 2; i++) {
         BtlChr *s = MsGetWeapon(id, i);
         if (s != 0) {
             wchr = s->chr;
             if (wchr != 0) {
-                if (vis != 0) {
+                if (shown != 0) {
                     Ch_SetHideBattle(wchr, 0);
                     Ch_SetHideEffect(wchr, 0);
                     Ch_EnMapID(wchr, s->enMapId);
@@ -272,31 +272,31 @@ int msSetChrVisibleReq(int id, int idx, int v) {
                     Ch_SetCalcNorm(wchr, 0);
                     msSetChrShadowReq(s, 1, 0);
                 }
-                msSetChrBodyHit(s, 1, vis);
+                msSetChrBodyHit(s, 1, shown);
             }
         }
     }
     return r;
 }
 
-int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
+int MsSetChrVisibleBtl2Event(u8 id, int requester, int visible) {
     int r = 0;
-    int vis = 1;
+    int shown = 1;
     int i;
     BtlChr *c = MsGetChr(id);
     Chr *chr;
 
-    c->visible[idx] = v;
+    c->visible[requester] = visible;
     for (i = 0; i < 4; i++) {
         if (c->visible[i] == 0) {
-            vis = 0;
+            shown = 0;
         }
     }
     chr = c->chr;
     if (chr != 0) {
         Ch_SetHideBattle(chr, 0);
         Ch_SetHideEffect(chr, 0);
-        if (vis == 0) {
+        if (shown == 0) {
             c->visibleOut = 0;
             Ch_SetHideEvent(chr, 1);
         }
@@ -309,7 +309,7 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
             if (chr != 0) {
                 Ch_SetHideBattle(chr, 0);
                 Ch_SetHideEffect(chr, 0);
-                if (vis == 0) {
+                if (shown == 0) {
                     Ch_SetHideEvent(chr, 1);
                 }
             }
@@ -318,20 +318,20 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
     return r;
 }
 
-int MsSetChrVisibleEvent(int arg, s32 v) {
+int MsSetChrVisibleEvent(int arg, s32 hide) {
     u8 id = arg;
     int r = 0;
     int i;
     BtlChr *c;
     c = MsGetChr(id);
     if (c->chr != 0) {
-        Ch_SetHideEvent(c->chr, v);
+        Ch_SetHideEvent(c->chr, hide);
         r = 1;
     }
     for (i = 0; i < 2; i++) {
         c = MsGetWeapon(id, i);
         if (c != 0 && c->chr != 0) {
-            Ch_SetHideEvent(c->chr, v);
+            Ch_SetHideEvent(c->chr, hide);
         }
     }
     return r;
@@ -345,7 +345,7 @@ void MsReturnCameraVisible(void) {
 }
 
 
-int MsSetChrTransparent(int id, float f, int b)
+int MsSetChrTransparent(int id, float opacity, int frames)
 {
     BtlChr *c;
     BtlChr *s;
@@ -355,31 +355,31 @@ int MsSetChrTransparent(int id, float f, int b)
     id &= 0xFF;
     r = 0;
     c = MsGetChr(id);
-    c->opacity = f;
+    c->opacity = opacity;
     if (c->chr != 0) {
-        Ch_SetTransparent(c->chr, f, b);
+        Ch_SetTransparent(c->chr, opacity, frames);
         r = 1;
     }
     for (i = 0; i < 2; i++) {
         s = MsGetWeapon(id, i);
         if (s != 0) {
-            s->opacity = f;
+            s->opacity = opacity;
             if (s->chr != 0) {
-                Ch_SetTransparent(s->chr, f, b);
+                Ch_SetTransparent(s->chr, opacity, frames);
             }
         }
     }
     if (c->linkCount != 0) {
         for (i = 0; i < 0x1F; i++) {
             if (MsGetChr(i)->linkParent == id) {
-                MsSetChrTransparent(i, f, b);
+                MsSetChrTransparent(i, opacity, frames);
             }
         }
     }
     return r;
 }
 
-int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags)
+int MsSetChrTransparentVisible(int id, float from, float to, int frames, int flags)
 {
     BtlChr *c;
     BtlChr *s;
@@ -392,30 +392,30 @@ int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags)
     c = MsGetChr(id);
     chr = c->chr;
 #ifdef FFX_TARGET_SEP28
-    printf(g_MsTransparentVisibleFmt, id, f1, f2, a, flags, chr);
+    printf(g_MsTransparentVisibleFmt, id, from, to, frames, flags, chr);
 #endif
     if (chr != 0 && (flags & 1)) {
-        c->opacity = f2;
+        c->opacity = to;
         c->appearInvisibleFlag = 0;
         r = 1;
         MsSetChrVisibleAppear(id, 1);
-        Ch_SetTransparent(chr, f1, 0);
-        Ch_SetTransparent(chr, f2, a);
+        Ch_SetTransparent(chr, from, 0);
+        Ch_SetTransparent(chr, to, frames);
         for (i = 0; i < 2; i++) {
             s = MsGetWeapon(id, i);
             if (s != 0) {
                 chr = s->chr;
-                s->opacity = f2;
+                s->opacity = to;
                 if (chr != 0) {
-                    Ch_SetTransparent(chr, f1, 0);
-                    Ch_SetTransparent(chr, f2, a);
+                    Ch_SetTransparent(chr, from, 0);
+                    Ch_SetTransparent(chr, to, frames);
                 }
             }
         }
         if (c->linkCount != 0) {
             for (i = 0; i < 0x1F; i++) {
                 if (MsGetChr(i)->linkParent == id) {
-                    MsSetChrTransparentVisible(i, f1, f2, a, flags);
+                    MsSetChrTransparentVisible(i, from, to, frames, flags);
                 }
             }
         }
@@ -423,7 +423,7 @@ int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags)
     return r;
 }
 
-int MsSetChrSpecular(int id, float f, int b)
+int MsSetChrSpecular(int id, float alpha, int frames)
 {
     BtlChr *c;
     BtlChr *s;
@@ -434,29 +434,29 @@ int MsSetChrSpecular(int id, float f, int b)
     r = 0;
     c = MsGetChr(id);
     if (c->chr != 0) {
-        Ch_SetSpecularAlpha(c->chr, f, b);
+        Ch_SetSpecularAlpha(c->chr, alpha, frames);
         r = 1;
     }
     for (i = 0; i < 2; i++) {
         s = MsGetWeapon(id, i);
         if (s != 0 && s->chr != 0) {
-            Ch_SetSpecularAlpha(s->chr, f, b);
+            Ch_SetSpecularAlpha(s->chr, alpha, frames);
         }
     }
     if (c->linkCount != 0) {
         for (i = 0; i < 0x1F; i++) {
             if (MsGetChr(i)->linkParent == id) {
-                MsSetChrSpecular(i, f, b);
+                MsSetChrSpecular(i, alpha, frames);
             }
         }
     }
     return r;
 }
 
-void MsSetAllBodyHit(int a) {
+void MsSetAllBodyHit(int on) {
     int i;
     for (i = 0; i < 0x1F; i++) {
-        msSetChrBodyHit(MsGetChr(i), 2, a);
+        msSetChrBodyHit(MsGetChr(i), 2, on);
     }
 }
 
@@ -469,18 +469,18 @@ void MsClearBodyHitBits(int mask) {
     }
 }
 
-Chr *MsSetChrBodyHitById(u8 id, int b) {
-    return msSetChrBodyHit(MsGetChr(id), 2, b);
+Chr *MsSetChrBodyHitById(u8 id, int on) {
+    return msSetChrBodyHit(MsGetChr(id), 2, on);
 }
 
-Chr *msSetChrBodyHit(BtlChr *c, int i, int v)
+Chr *msSetChrBodyHit(BtlChr *c, int requester, int on)
 {
     Chr *chr = c->chr;
     int k;
     s8 all;
 
-    if (v >= 0 && i < 4) {
-        c->bodyHitRequests[i] = v;
+    if (on >= 0 && requester < 4) {
+        c->bodyHitRequests[requester] = on;
     }
     all = 1;
     for (k = 0; k < 4; k++) {
@@ -496,11 +496,11 @@ Chr *msSetChrBodyHit(BtlChr *c, int i, int v)
     return chr;
 }
 
-int MsSetChrShadow(int a, int b) {
-    return MsSetChrShadowMode(a, 2, b);
+int MsSetChrShadow(int id, int entry) {
+    return MsSetChrShadowMode(id, 2, entry);
 }
 
-int MsSetChrShadowMode(int id, int i, int v)
+int MsSetChrShadowMode(int id, int requester, int entry)
 {
     BtlChr *c;
     BtlChr *s;
@@ -508,32 +508,32 @@ int MsSetChrShadowMode(int id, int i, int v)
 
     id &= 0xFF;
     c = MsGetChr(id);
-    msSetChrShadowReq(c, i, v);
+    msSetChrShadowReq(c, requester, entry);
     for (k = 0; k < 2; k++) {
         s = MsGetWeapon(id, k);
         if (s != 0) {
-            msSetChrShadowReq(s, i, v);
+            msSetChrShadowReq(s, requester, entry);
         }
     }
     if (c->linkCount != 0) {
         for (k = 0; k < 0x1F; k++) {
             if (MsGetChr(k)->linkParent == id) {
-                MsSetChrShadowMode(k, i, v);
+                MsSetChrShadowMode(k, requester, entry);
             }
         }
     }
     return 0;
 }
 
-Chr *msSetChrShadowReq(BtlChr *c, int i, int v)
+Chr *msSetChrShadowReq(BtlChr *c, int requester, int entry)
 {
     Chr *chr = c->chr;
     int k;
     s8 sel;
     s8 mode;
 
-    if (i < 3) {
-        c->shadowRequests[i] = v;
+    if (requester < 3) {
+        c->shadowRequests[requester] = entry;
     }
     sel = 0;
     for (k = 0; k < 3; k++) {

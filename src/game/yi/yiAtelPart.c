@@ -13,7 +13,7 @@ int Native_8016_MapPartSetTexPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     n2 = AtelPopStackInteger(a, ctx);
     n1 = AtelPopStackInteger(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    Yn_MapPartSet24(n0, n1, n2);
+    Yn_MapPartSetUv(n0, n1, n2);
     return 1;
 }
 

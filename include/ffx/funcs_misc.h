@@ -70,7 +70,7 @@ void MovieViewer_PlayLoop(void);
 
 int CdQueueSectorRead(int sector, int group, int index);
 
-int yiTexReadNB(int a, int b);
+int yiTexReadNB(int group, int map);
 
 void func_202F848(int a, int b, int c, int d, int e, int (*fn)(void *, int, int));
 
@@ -142,7 +142,7 @@ s32 sceGetstat(u8 *a, void *buf);
 
 RcbgTrxTex *rcbgTrxTexNew(void);
 
-void yiClearLoadedObjTexIds(int a);
+void yiClearLoadedObjTexIds(int which);
 
 void MovieViewer_FrameOutWithMessage(void);
 
@@ -180,7 +180,7 @@ void chr_texanim_main_sub_new(int a);
 
 int func_2072900(int a);
 
-int yiObjReadNB(int a, int b, int c);
+int yiObjReadNB(int group, int map, int c);
 
 void rcbgModelInit(void *p);
 

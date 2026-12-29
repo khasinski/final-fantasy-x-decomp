@@ -38,10 +38,10 @@ void yiSetPaletteHsvInt(int a, int b, int c, int d)
     g_YiRenderWork.palette.hsv[3] = d;
 }
 
-void yiSetRenderParam(int v)
+void yiSetRenderParam(int mode)
 {
     yiRenderEnable(YI_RENDER_UPDATE_PALETTE);
-    g_YiRenderWork.paletteMode = v;
+    g_YiRenderWork.paletteMode = mode;
 }
 
 void yiSetPaletteHsv(float a, float b, float c, float d) {
@@ -51,13 +51,13 @@ void yiSetPaletteHsv(float a, float b, float c, float d) {
     g_YiRenderWork.palette.hsv[3] = d;
 }
 
-void yiSetPaletteMulAdd(float a, float b, float c, float d, float e, float f) {
-    g_YiRenderWork.palette.mul[0] = a;
-    g_YiRenderWork.palette.mul[1] = b;
-    g_YiRenderWork.palette.mul[2] = c;
-    g_YiRenderWork.palette.add[0] = d;
-    g_YiRenderWork.palette.add[1] = e;
-    g_YiRenderWork.palette.add[2] = f;
+void yiSetPaletteMulAdd(float mulR, float mulG, float mulB, float addR, float addG, float addB) {
+    g_YiRenderWork.palette.mul[0] = mulR;
+    g_YiRenderWork.palette.mul[1] = mulG;
+    g_YiRenderWork.palette.mul[2] = mulB;
+    g_YiRenderWork.palette.add[0] = addR;
+    g_YiRenderWork.palette.add[1] = addG;
+    g_YiRenderWork.palette.add[2] = addB;
 }
 
 void YiRenderStatus_clearBit8(void) {
@@ -88,35 +88,35 @@ u32 *yiGetOutputPalette(int i)
 }
 #endif
 
-int yiSetColorDObj(u32 i, int *a, int *b)
+int yiSetColorDObj(u32 i, int *add, int *mul)
 {
     if (i >= g_YiRenderWork.dobjCount) {
         return -1;
     }
-    g_YiRenderWork.ent[i].colorAdd[0] = a[0];
-    g_YiRenderWork.ent[i].colorAdd[1] = a[1];
-    g_YiRenderWork.ent[i].colorAdd[2] = a[2];
-    g_YiRenderWork.ent[i].colorAdd[3] = a[3];
-    g_YiRenderWork.ent[i].colorMul[0] = b[0];
-    g_YiRenderWork.ent[i].colorMul[1] = b[1];
-    g_YiRenderWork.ent[i].colorMul[2] = b[2];
-    g_YiRenderWork.ent[i].colorMul[3] = b[3];
+    g_YiRenderWork.ent[i].colorAdd[0] = add[0];
+    g_YiRenderWork.ent[i].colorAdd[1] = add[1];
+    g_YiRenderWork.ent[i].colorAdd[2] = add[2];
+    g_YiRenderWork.ent[i].colorAdd[3] = add[3];
+    g_YiRenderWork.ent[i].colorMul[0] = mul[0];
+    g_YiRenderWork.ent[i].colorMul[1] = mul[1];
+    g_YiRenderWork.ent[i].colorMul[2] = mul[2];
+    g_YiRenderWork.ent[i].colorMul[3] = mul[3];
     return 0;
 }
 
-int yiGetColorDObj(u32 i, int *a, int *b)
+int yiGetColorDObj(u32 i, int *add, int *mul)
 {
     if (i >= g_YiRenderWork.dobjCount) {
         return -1;
     }
-    a[0] = g_YiRenderWork.ent[i].colorAdd[0];
-    a[1] = g_YiRenderWork.ent[i].colorAdd[1];
-    a[2] = g_YiRenderWork.ent[i].colorAdd[2];
-    a[3] = g_YiRenderWork.ent[i].colorAdd[3];
-    b[0] = g_YiRenderWork.ent[i].colorMul[0];
-    b[1] = g_YiRenderWork.ent[i].colorMul[1];
-    b[2] = g_YiRenderWork.ent[i].colorMul[2];
-    b[3] = g_YiRenderWork.ent[i].colorMul[3];
+    add[0] = g_YiRenderWork.ent[i].colorAdd[0];
+    add[1] = g_YiRenderWork.ent[i].colorAdd[1];
+    add[2] = g_YiRenderWork.ent[i].colorAdd[2];
+    add[3] = g_YiRenderWork.ent[i].colorAdd[3];
+    mul[0] = g_YiRenderWork.ent[i].colorMul[0];
+    mul[1] = g_YiRenderWork.ent[i].colorMul[1];
+    mul[2] = g_YiRenderWork.ent[i].colorMul[2];
+    mul[3] = g_YiRenderWork.ent[i].colorMul[3];
     return 0;
 }
 

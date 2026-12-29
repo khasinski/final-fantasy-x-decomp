@@ -127,14 +127,14 @@ int Native_804b_BackGetBlue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_804c_MapPartSetScale(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
 
-    Yn_MapPartSet44(AtelPopStackInteger(a, ctx), f, f);
+    Yn_MapPartSetScale(AtelPopStackInteger(a, ctx), f, f);
     return 1;
 }
 
 int Native_804d_MapPartSetScaleX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
 
-    Yn_MapPartSet44(AtelPopStackInteger(a, ctx), f, 0.0f);
+    Yn_MapPartSetScale(AtelPopStackInteger(a, ctx), f, 0.0f);
     return 1;
 }
 
@@ -144,7 +144,7 @@ int Native_804e_MapPartSetScaleY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     f0 = AtelPopStackFloat(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    Yn_MapPartSet44(n0, 0.0f, f0);
+    Yn_MapPartSetScale(n0, 0.0f, f0);
     return 1;
 }
 

@@ -16,7 +16,7 @@ int Native_8026_SceneWaveC0Start(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     n1 = AtelPopStackInteger(a, ctx);
     f0 = AtelPopStackFloat(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    Yn_SceneWaveC0Start(n0, f0, n1, n2, n3);
+    Yn_SceneShakeStart(n0, f0, n1, n2, n3);
     return 1;
 }
 
@@ -42,7 +42,7 @@ int Native_802a_SceneWaveDCStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     n1 = AtelPopStackInteger(a, ctx);
     f0 = AtelPopStackFloat(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    Yn_SceneSetDC(n0, f0, n1, f1);
+    Yn_SceneRollStart(n0, f0, n1, f1);
     return 1;
 }
 

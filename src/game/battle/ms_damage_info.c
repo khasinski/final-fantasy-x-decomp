@@ -10,12 +10,12 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
-int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
+int MsGetDamageInfo(int attacker, int target, int *outA, int *outB, int *outC);
 
-int MsGetDamagePoint(int a, int b) {
+int MsGetDamagePoint(int attacker, int target) {
     int v[3];
     int m;
-    MsGetDamageInfo(a, b, &v[0], &v[1], &v[2]);
+    MsGetDamageInfo(attacker, target, &v[0], &v[1], &v[2]);
     m = v[0];
     if (ABS(v[0]) < ABS(v[1])) {
         m = v[1];
@@ -26,8 +26,8 @@ int MsGetDamagePoint(int a, int b) {
     return m;
 }
 
-int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC) {
-    u8 id = a;
+int MsGetDamageInfo(int attacker, int target, int *outA, int *outB, int *outC) {
+    u8 id = attacker;
     int n = 0;
     int z = 0;
     int y = 0;
@@ -35,7 +35,7 @@ int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC) {
 
     if (MsBtlChrNumCheck(id)) {
         int sub = MsGetChrCommand(id)->actionIndex;
-        BtlChr *o = MsGetChr(b);
+        BtlChr *o = MsGetChr(target);
         int i;
         for (i = 0; i < 2; i++) {
             BtlDamageSlot *s = &o->damage[i];
@@ -63,8 +63,8 @@ int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC) {
     return n;
 }
 
-int MsMergeDamage(int a, int b) {
-    u8 id = a;
+int MsMergeDamage(int attacker, int target) {
+    u8 id = attacker;
     int n = 0;
     int sub;
     BtlChr *o;
@@ -77,7 +77,7 @@ int MsMergeDamage(int a, int b) {
 
     if (MsBtlChrNumCheck(id)) {
         sub = MsGetChrCommand(id)->actionIndex;
-        o = MsGetChr(b);
+        o = MsGetChr(target);
         for (i = 0; i < 2; i++) {
             s = &o->damage[i];
             if (s->id != id || s->sub != sub) {
@@ -119,8 +119,8 @@ int MsMergeDamage(int a, int b) {
     return n;
 }
 
-int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC) {
-    u8 id = a;
+int MsGetDamageInfoNext(int attacker, int target, int *outA, int *outB, int *outC) {
+    u8 id = attacker;
     int n = 0;
     int z = 0;
     int y = 0;
@@ -128,7 +128,7 @@ int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC) {
 
     if (MsBtlChrNumCheck(id)) {
         int sub = MsGetChrCommand(id)->actionIndex;
-        BtlChr *o = MsGetChr(b);
+        BtlChr *o = MsGetChr(target);
         int i;
         for (i = 0; i < 2; i++) {
             BtlDamageSlot *s = &o->damage[i];
@@ -155,8 +155,8 @@ int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC) {
     return n;
 }
 
-int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5) {
-    u8 id = a;
+int MsGetDamageStatus(int attacker, int target, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5) {
+    u8 id = attacker;
     u32 v16 = 0;
     u32 v17 = 0;
     u32 v18 = 0;
@@ -168,7 +168,7 @@ int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4,
 
     if (MsBtlChrNumCheck(id)) {
         int sub = MsGetChrCommand(id)->actionIndex;
-        BtlChr *chr = MsGetChr(b);
+        BtlChr *chr = MsGetChr(target);
         int hp = chr->params.currentHp;
         u16 st1 = chr->params.statusFlags;
         u16 st2 = chr->params.statusFlags2;
@@ -242,8 +242,8 @@ int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4,
     return ret;
 }
 
-int MsGetDamageResult(int a, int b, int *outA, int *outB, int *outC) {
-    u8 id = a;
+int MsGetDamageResult(int attacker, int target, int *outA, int *outB, int *outC) {
+    u8 id = attacker;
     int x = 0;
     int y = 0;
     int n = 0;
@@ -256,7 +256,7 @@ int MsGetDamageResult(int a, int b, int *outA, int *outB, int *outC) {
 
     if (MsBtlChrNumCheck(id)) {
         sub = MsGetChrCommand(id)->actionIndex;
-        s = MsGetChr(b)->damage;
+        s = MsGetChr(target)->damage;
         for (i = 0; i < 2; i++, s++) {
             if (s->id != id || s->sub != sub) {
                 continue;
@@ -302,15 +302,15 @@ int MsGetDamageLimit(int arg, int other) {
     return r;
 }
 
-void MsGetRamPartyMember(int *a, int *b, int *c) {
-    if (a != 0) {
-        *a = g_BtlParty[0];
+void MsGetRamPartyMember(int *first, int *second, int *third) {
+    if (first != 0) {
+        *first = g_BtlParty[0];
     }
-    if (b != 0) {
-        *b = g_BtlParty[1];
+    if (second != 0) {
+        *second = g_BtlParty[1];
     }
-    if (c != 0) {
-        *c = g_BtlParty[2];
+    if (third != 0) {
+        *third = g_BtlParty[2];
     }
 }
 
@@ -473,34 +473,34 @@ int MsGetStatusThreat(int id) {
     return r;
 }
 
-PlayerCommandData *MsGetRomPlyCommand(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, g_MsRomPlyCommandTable, pos);
+PlayerCommandData *MsGetRomPlyCommand(int id, u8 **pos) {
+    return MsGetExcelData(id & 0xFFF, g_MsRomPlyCommandTable, pos);
 }
 
-BattleActionData *MsGetRomMonCommand1(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, g_MsRomMonCommand1Table, pos);
+BattleActionData *MsGetRomMonCommand1(int id, u8 **pos) {
+    return MsGetExcelData(id & 0xFFF, g_MsRomMonCommand1Table, pos);
 }
 
-BattleActionData *MsGetRomMonCommand2(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, g_KernelMonMagic2, pos);
+BattleActionData *MsGetRomMonCommand2(int id, u8 **pos) {
+    return MsGetExcelData(id & 0xFFF, g_KernelMonMagic2, pos);
 }
 
-BattleItemData *MsGetRomItem(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, g_MsRomItemTable, pos);
+BattleItemData *MsGetRomItem(int id, u8 **pos) {
+    return MsGetExcelData(id & 0xFFF, g_MsRomItemTable, pos);
 }
 
-BattleAutoAbility *MsGetRomAbility(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, g_MsRomAbilityTable, pos);
+BattleAutoAbility *MsGetRomAbility(int id, u8 **pos) {
+    return MsGetExcelData(id & 0xFFF, g_MsRomAbilityTable, pos);
 }
 
-u8 MsGetRomCTBcount(int a) {
-    BattleCtbEntry *e = MsGetExcelData(MsCheckRange(a, 1, 255) - 1, g_KernelCtbBase, 0);
+u8 MsGetRomCTBcount(int agility) {
+    BattleCtbEntry *e = MsGetExcelData(MsCheckRange(agility, 1, 255) - 1, g_KernelCtbBase, 0);
 
     return e->baseCount;
 }
 
-BattleCtbEntry *MsGetRomCTBbase(int a) {
-    return MsGetExcelData(MsCheckRange(a, 1, 255) - 1, g_KernelCtbBase, 0);
+BattleCtbEntry *MsGetRomCTBbase(int agility) {
+    return MsGetExcelData(MsCheckRange(agility, 1, 255) - 1, g_KernelCtbBase, 0);
 }
 
 BattleUpgrade *MsGetRomSummonGrow(s32 *out) {

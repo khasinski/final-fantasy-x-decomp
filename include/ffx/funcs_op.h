@@ -585,7 +585,7 @@ void Ch_ClutDispose(void *p);
 u8 *Ch_ClutGetPtr(Chr *chr, s32 i);
 s32 Ch_ClutGetSize(Chr *a, s32 i);
 void *Ch_ClutGetOrgPtr(Chr *a, s32 i);
-void yiGetBackColor(int *v);
+void yiGetBackColor(int *color);
 void yiSetBackColor(const int *rgba);
 s32 iMusicPlayStatus(int shift);
 int SqsSePlay(s32 a, s32 b, s32 c, s32 d);
