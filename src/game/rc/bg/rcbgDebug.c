@@ -104,9 +104,9 @@ void rcbgFpLoadSub(void) {
     chunk = rcdtChunkNew();
     if (rcdtChunkLoadFromFile(chunk, path) != 0) {
         rcPrint(g_RcbgDebugLoadPathFmt, path);
-        rcbgDelObjects(0x20006);
+        rcbgDelObjects(RCBG_OBJ_FP_TEXTURE);
         rcbgDelObjects(0x20005);
-        rcbgLoadBin(chunk->ptr);
+        rcbgLoadBin((YnChunk *)chunk->ptr);
         g_pMainWork->chunkFp = chunk;
     } else if (chunk != 0) {
         rcdtChunkDelete(chunk);
@@ -122,16 +122,24 @@ typedef struct R2DbgWorkFull {
     u8 pad40[8];
     int showLayerTexture;
     int showVram;
-    u8 pad50[0x174 - 0x50];
+    u8 pad50[8];
+    int markerPhase;
+    u8 pad5C[0x174 - 0x5C];
     char dir[0x828 - 0x174];
     int characterCount;
     u8 pad82C[0x874 - 0x82C];
-    void *characters[16];
+    Chr *characters[16];
     int selectedCharacter;
     int showOptPositions;
-    u8 pad8BC[0xAEC - 0x8BC];
+    int elementCount;          /* 0x8BC */
+    int singleElement;
+    int firstElement;
+    int selectedElement;
+    Vec4 *screenPoints;        /* one projected point per skeleton element */
+    int optPosCount;
+    int selectedOptPos;
+    u8 pad8D8[0xAEC - 0x8D8];
     int layerIndex;
-    u8 padAF0[0];
     int textureBase;
     int textureBufferWidth;
     int psmIndex;
@@ -158,9 +166,9 @@ extern char g_RcbgGuideMapLoadEndMsg[];
 int func_2025BF0(int mapNo, char *mapName);
 void func_20233D0(void);
 void rcbgDrawGuidePackets(void *unused0, void *unused1);
-void rcbgGuideMarker(R2Pkt *pkt, void *item);
-void rcbgGuideSkeleton(R2Pkt *pkt, void *item);
-void rcbgDrawGuidePoints(R2Pkt *pkt, void *item);
+void rcbgGuideMarker(R2Pkt *pkt, Chr *chr);
+void rcbgGuideSkeleton(R2Pkt *pkt, Chr *chr);
+void rcbgDrawGuidePoints(R2Pkt *pkt, Chr *chr);
 void rcbgDebugDrawCallbackStub(void *unused0, void *unused1);
 void rcbgDebugDrawLayerTex(int idx);
 void RcuiDrawScreenRect(void *unused0, void *unused1);
@@ -183,7 +191,7 @@ void rcReloadMapObjects(void)
         chunk = rcdtChunkNew();
         if (rcdtChunkLoadFromFile(chunk, path) != 0) {
             rcPrint(g_RcbgDebugLoadPathFmt, path);
-            rcbgLoadBin(chunk->ptr);
+            rcbgLoadBin((YnChunk *)chunk->ptr);
             g_pMainWork->chunkGuide = chunk;
             rcbgGuideSetModelFromIdMap(g_pMainWork->guide, RCBG_PRE()->pool->items[0]);
         } else if (chunk != 0) {
@@ -224,7 +232,7 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1)
     R2Pkt pkt;
     R2DbgWorkFull *dbg;
     int i;
-    void *item;
+    Chr *item;
 
     dbg = g_RcbgDebugWork;
     regs = g_RcbgDrawGuideGsRegsInit;
@@ -261,31 +269,34 @@ void rcbgGuideAxisMarkerUnit(R2Pkt *pkt, void *matrix);
 typedef struct DbgAng4 {
     u32 a[4];
 } DbgAng4;
-typedef struct DbgVec4 {
-    float x;
-    float y;
-    float z;
-    float w;
-} DbgVec4;
 extern DbgAng4 g_RcbgGuideMarkerAngles;
 
-void rcbgGuideMarker(R2Pkt *pkt, void *item)
+enum {
+    GUIDE_SELECTED = 1,
+    GUIDE_LINK = 5,
+    GUIDE_NORMAL = 6,
+    GUIDE_PAGE_SIZE = 10,
+    GUIDE_CIRCLE_SEGMENTS = 32,
+    GUIDE_PHASE_PER_STEP = 0x10000 / GUIDE_CIRCLE_SEGMENTS
+};
+
+void rcbgGuideMarker(R2Pkt *pkt, Chr *item)
 {
     DbgAng4 angs = g_RcbgGuideMarkerAngles;
-    float mtx[16];
-    DbgVec4 verts[33];
+    Matrix4 mtx;
+    Vec4 verts[GUIDE_CIRCLE_SEGMENTS + 1];
     R2DbgWorkFull *dbg = g_RcbgDebugWork;
     float r;
     int i;
     int col;
 
-    Ch_GetRootGlobalMatrix(item, mtx);
-    rcbgScaleMatrix100((float *)mtx);
+    Ch_GetRootGlobalMatrix(item, mtx.flat);
+    rcbgScaleMatrix100(mtx.flat);
     r = Ch_GetThicknessBtl(item) * 10.0f;
     memset(verts, 0, sizeof(verts));
     {
         u32 *ap = angs.a;
-        DbgVec4 *v = verts;
+        Vec4 *v = verts;
         for (i = 0; i < 4; i++, ap++, v++) {
             u32 a = *ap;
             v->x = eff_sin_t[(a >> 4) & 0xFFF] * r;
@@ -294,101 +305,102 @@ void rcbgGuideMarker(R2Pkt *pkt, void *item)
     }
     VU0_COPY_VEC_VF31(&verts[4], &verts[0]);
     verts[2].x = verts[2].y = verts[2].z = verts[2].w = 0.0f;
-    col = (dbg->characters[dbg->selectedCharacter] == item) ? 1 : 6;
-    rcbgGuidePackPoints(pkt, verts, 5, g_RcbgDebugColors[col], mtx);
+    col = (dbg->characters[dbg->selectedCharacter] == item) ? GUIDE_SELECTED : GUIDE_NORMAL;
+    rcbgGuidePackPoints(pkt, verts, 5, g_RcbgDebugColors[col], &mtx);
     {
-        DbgVec4 *v;
+        Vec4 *v;
         u32 ang2;
-        for (i = 0, ang2 = 0x4000, v = verts; i < 33; i++, ang2 += 0x800, v++) {
-            u32 a = i * 0x800;
+        for (i = 0, ang2 = 0x4000, v = verts; i <= GUIDE_CIRCLE_SEGMENTS; i++, ang2 += GUIDE_PHASE_PER_STEP, v++) {
+            u32 a = i * GUIDE_PHASE_PER_STEP;
             v->x = eff_sin_t[(a >> 4) & 0xFFF] * r;
             v->z = -eff_sin_t[(ang2 >> 4) & 0xFFF] * r;
         }
     }
-    rcbgGuidePackPoints(pkt, verts, 33, g_RcbgDebugColors[col], mtx);
+    rcbgGuidePackPoints(pkt, verts, GUIDE_CIRCLE_SEGMENTS + 1, g_RcbgDebugColors[col], &mtx);
 }
 
-void rcbgGuideSkeleton(R2Pkt *pkt, void *item)
+void rcbgGuideSkeleton(R2Pkt *pkt, Chr *chr)
 {
-    float sp00[16];
-    float sp40[16];
-    u8 *s3 = (u8 *)g_RcbgDebugWork;
-    int s5, s4;
-    u8 *s6;
+    Matrix4 projected;
+    Matrix4 world;
+    R2DbgWorkFull *dbg = g_RcbgDebugWork;
+    int first, last;
+    Vec4 *points;
     int i;
     int col;
 
-    if (*(s32 *)(s3 + 0x8C0) != 0) {
-        s4 = *(s32 *)(s3 + 0x8C8);
-        s5 = s4;
+    if (dbg->singleElement != 0) {
+        last = dbg->selectedElement;
+        first = last;
     } else {
-        int n = *(s32 *)(s3 + 0x8BC);
-        int last = n - 1;
-        s5 = *(s32 *)(s3 + 0x8C4);
-        s4 = s5 + 9;
-        if (s4 >= n) {
-            s4 = last;
+        int n = dbg->elementCount;
+        int end = n - 1;
+        first = dbg->firstElement;
+        last = first + GUIDE_PAGE_SIZE - 1;
+        if (last >= n) {
+            last = end;
         }
     }
-    s6 = *(u8 **)(s3 + 0x8CC);
-    for (i = 0; i < *(s32 *)(s3 + 0x8BC); i++) {
-        float *v;
-        Ch_ElemGetMatrix(item, i, sp40);
-        rcbgScaleMatrix100((float *)sp40);
-        rcCalcPersMatrix(sp00, sp40);
-        v = (float *)((uptr)(i << 4) + (uptr)s6);
+    points = dbg->screenPoints;
+    for (i = 0; i < dbg->elementCount; i++) {
+        Vec4 *v;
+        Ch_ElemGetMatrix(chr, i, world.flat);
+        rcbgScaleMatrix100(world.flat);
+        rcCalcPersMatrix(&projected, &world);
+        /* Integer addition keeps the scaled index first in the EE addu. */
+        v = (Vec4 *)(i * sizeof(*points) + (uptr)points);
         VU0_STORE_UNIT_W(v);
-        sceVu0ApplyMatrix(v, sp00, v);
-        sceVu0DivVectorXYZ(v, v, v[3]);
+        sceVu0ApplyMatrix(v, &projected, v);
+        sceVu0DivVectorXYZ(v, v, v->w);
     }
-    for (i = 0; i < *(s32 *)(s3 + 0x8BC); i++) {
-        int par = Ch_ElemGetParent(item, i);
+    for (i = 0; i < dbg->elementCount; i++) {
+        int par = Ch_ElemGetParent(chr, i);
         if (par != -1) {
-            if ((i >= s5 && i <= s4) || (par >= s5 && par <= s4)) {
-                col = 5;
+            if ((i >= first && i <= last) || (par >= first && par <= last)) {
+                col = GUIDE_LINK;
             } else {
-                col = 6;
+                col = GUIDE_NORMAL;
             }
-            rcPacketLine(pkt, g_RcbgDebugColors[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], ((float (*)[4])s6)[par][0], ((float (*)[4])s6)[par][1]);
+            rcPacketLine(pkt, g_RcbgDebugColors[col], points[i].x, points[i].y, points[par].x, points[par].y);
         }
     }
-    for (i = 0; i < *(s32 *)(s3 + 0x8BC); i++) {
-        if (i >= s5 && i <= s4) {
-            col = 1;
+    for (i = 0; i < dbg->elementCount; i++) {
+        if (i >= first && i <= last) {
+            col = GUIDE_SELECTED;
         } else {
-            col = 6;
+            col = GUIDE_NORMAL;
         }
-        rcPacketRect(pkt, g_RcbgDebugColors[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], 4.0f, 14.0f / 3.0f);
+        rcPacketRect(pkt, g_RcbgDebugColors[col], points[i].x, points[i].y, 4.0f, 14.0f / 3.0f);
     }
-    if (*(s32 *)(s3 + 0x8C0) != 0) {
-        Ch_ElemGetMatrix(item, *(s32 *)(s3 + 0x8C8), sp40);
-        rcbgScaleMatrix100((float *)sp40);
-        rcbgGuideAxisMarkerUnit(pkt, sp40);
+    if (dbg->singleElement != 0) {
+        Ch_ElemGetMatrix(chr, dbg->selectedElement, world.flat);
+        rcbgScaleMatrix100(world.flat);
+        rcbgGuideAxisMarkerUnit(pkt, &world);
     }
 }
 
-void rcbgDrawGuidePoints(R2Pkt *pkt, void *chr)
+void rcbgDrawGuidePoints(R2Pkt *pkt, Chr *chr)
 {
-    float sp00[16];
-    float sp40[16];
-    float sp80[4];
-    u8 *s3 = (u8 *)g_RcbgDebugWork;
+    Matrix4 projected;
+    Matrix4 world;
+    Vec4 point;
+    R2DbgWorkFull *dbg = g_RcbgDebugWork;
     int i;
 
-    for (i = 0; i < *(s32 *)(s3 + 0x8D0); i++) {
+    for (i = 0; i < dbg->optPosCount; i++) {
         int col;
-        Ch_OptposGetMatrix(chr, i, 0, sp40);
-        rcbgScaleMatrix100((float *)sp40);
-        rcCalcPersMatrix(sp00, sp40);
-        VU0_STORE_UNIT_W(sp80);
-        sceVu0ApplyMatrix(sp80, sp00, sp80);
-        sceVu0DivVectorXYZ(sp80, sp80, sp80[3]);
-        col = (i == *(s32 *)(s3 + 0x8D4)) ? 1 : 6;
-        rcPacketRect(pkt, g_RcbgDebugColors[col], sp80[0], sp80[1], 4.0f, 14.0f / 3.0f);
+        Ch_OptposGetMatrix(chr, i, 0, world.flat);
+        rcbgScaleMatrix100(world.flat);
+        rcCalcPersMatrix(&projected, &world);
+        VU0_STORE_UNIT_W(&point);
+        sceVu0ApplyMatrix(&point, &projected, &point);
+        sceVu0DivVectorXYZ(&point, &point, point.w);
+        col = (i == dbg->selectedOptPos) ? GUIDE_SELECTED : GUIDE_NORMAL;
+        rcPacketRect(pkt, g_RcbgDebugColors[col], point.x, point.y, 4.0f, 14.0f / 3.0f);
     }
-    Ch_OptposGetMatrix(chr, *(s32 *)(s3 + 0x8D4), 0, sp40);
-    rcbgScaleMatrix100((float *)sp40);
-    rcbgGuideAxisMarkerUnit(pkt, sp40);
+    Ch_OptposGetMatrix(chr, dbg->selectedOptPos, 0, world.flat);
+    rcbgScaleMatrix100(world.flat);
+    rcbgGuideAxisMarkerUnit(pkt, &world);
 }
 
 void rcbgGuideAxisMarker(R2Pkt *pkt, void *matrix, int brightness);
@@ -408,7 +420,7 @@ void rcbgGuideAxisMarker(R2Pkt *pkt, void *matrix, int brightness)
     float origin[4];
     float color[4];
     float scale = (float)brightness;
-    u8 *w = (u8 *)g_RcbgDebugWork;
+    R2DbgWorkFull *dbg = g_RcbgDebugWork;
     float radius;
 
     RC_VEC4_SCALE(color, g_RcbgGuideAxisColors[0], scale);
@@ -425,7 +437,7 @@ void rcbgGuideAxisMarker(R2Pkt *pkt, void *matrix, int brightness)
     sceVu0ApplyMatrix(origin, matrix, origin);
     sceVu0DivVectorXYZ(origin, origin, origin[3]);
 
-    radius = (float)(*(s32 *)(w + 0x58) % 8);
+    radius = (float)(dbg->markerPhase % 8);
     RC_VEC4_SCALE(color, g_RcbgGuideAxisColors[6], scale);
     rcPacketCircle(pkt, color, origin[0], origin[1], radius);
 }
