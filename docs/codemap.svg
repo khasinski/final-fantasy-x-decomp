@@ -2716,7 +2716,7 @@
 <rect x="162.88" y="428" width="3.62" height="13" fill="#22c55e"><title>rcefBlurUpdate (+1 more) | rc | 0x1A0A10 (228 B) | C</title></rect>
 <rect x="166.56" y="428" width="1.84" height="13" fill="#22c55e"><title>rcefObjNew (+1 more) | rc | 0x1A0AF8 (116 B) | C</title></rect>
 <rect x="168.46" y="428" width="3.75" height="13" fill="#22c55e"><title>rcefObjInit (+1 more) | rc | 0x1A0B70 (236 B) | C</title></rect>
-<rect x="172.27" y="428" width="0.80" height="13" fill="#22c55e"><title>func_001A0C60 | rc | 0x1A0C60 (12 B) | C</title></rect>
+<rect x="172.27" y="428" width="0.80" height="13" fill="#22c55e"><title>rcefObjResetFlags | rc | 0x1A0C60 (12 B) | C</title></rect>
 <rect x="172.53" y="428" width="13.52" height="13" fill="#22c55e"><title>rcefObjProc (+2 more) | rc | 0x1A0C70 (852 B) | C</title></rect>
 <rect x="186.11" y="428" width="14.92" height="13" fill="#22c55e"><title>rcefObjCalcParentMatrix (+3 more) | rc | 0x1A0FC8 (940 B) | C</title></rect>
 <rect x="201.09" y="428" width="0.80" height="13" fill="#22c55e"><title>rcefObjAttachChr | rc | 0x1A1378 (36 B) | C</title></rect>

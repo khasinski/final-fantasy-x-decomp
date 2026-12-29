@@ -536,7 +536,7 @@ void rcefObjFini(RcefObj *o) {
     rcefTaskFini(&o->task);
 }
 
-void func_001A0C60(RcefObj *o) {
+void rcefObjResetFlags(RcefObj *o) {
     o->flagsBC = 1;
 }
 
