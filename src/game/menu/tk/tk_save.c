@@ -4,6 +4,10 @@
  * builds the save paths, the icon.sys data with its title, and the summary at the start of each save.
  * TOMenuMakeSaveFileName sets the product code of the game language as the base of the file names. */
 #include "common.h"
+#include "ffx/battle_ids.h"
+#include "ffx/menu_sound.h"
+#include "ffx/menu_screens.h"
+#include "ffx/menu_layout.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"
 #include "ffx/particle_entry.h"
@@ -16,6 +20,25 @@
 
 /* The EE code of this file was made with an int result. */
 #define TOMenuCloseYesNoWindow EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)
+
+enum { SAVE_FILE_COUNT = 99, SAVE_PORTS = 2, SAVE_PARTY_SIZE = 7, SAVE_VERSION = 1 };
+enum { SAVE_VISIBLE_ROWS = 5, SAVE_ROW_HEIGHT = 48, SAVE_LIST_Y = 90, SAVE_LIST_BOTTOM = 326 };
+enum { SAVE_ROW_SLIDE, SAVE_NEW_PAGE, SAVE_OLD_PAGE };
+enum { SAVE_SCROLL_STEP = TK_WIPE_FULL / 10, SAVE_PAGE_STEP = TK_WIPE_FULL / 15, SAVE_HELP_STEP = TK_FADE_FULL / 8 };
+enum { SAVE_SLOT_EMPTY, SAVE_SLOT_VALID, SAVE_SLOT_INVALID, SAVE_SLOT_FULL, SAVE_SLOT_OTHER_EMPTY };
+enum { SAVE_CARD_PS2 = 2, SAVE_CARD_KB = 8192, SAVE_OPEN_READ = 1, SAVE_OPEN_WRITE_CREATE = 0x202 };
+enum {
+    SAVE_TEXT_CHOOSE_PORT = 0x2000, SAVE_TEXT_PORT_1 = 0x2001, SAVE_TEXT_PORT_2 = 0x2002,
+    SAVE_TEXT_CHOOSE_SAVE = 0x2004, SAVE_TEXT_OVERWRITE = 0x2005, SAVE_TEXT_YES = 0x2006,
+    SAVE_TEXT_NO = 0x2007, SAVE_TEXT_READING = 0x2008, SAVE_TEXT_WRITING = 0x2009,
+    SAVE_TEXT_REMOVED_1 = 0x200A, SAVE_TEXT_FORMAT_PORT_1 = 0x200B, SAVE_TEXT_FORMATTING = 0x200D,
+    SAVE_TEXT_FORMAT_ERROR = 0x200F, SAVE_TEXT_WAIT = 0x2010, SAVE_TEXT_SCANNING = 0x2011,
+    SAVE_TEXT_CARD_ERROR_1 = 0x2012, SAVE_TEXT_NO_FILES_1 = 0x2013, SAVE_TEXT_EMPTY = 0x2014,
+    SAVE_TEXT_WRITE_ERROR = 0x2015, SAVE_TEXT_READ_ERROR = 0x2016, SAVE_TEXT_INVALID = 0x2019,
+    SAVE_TEXT_CHECKSUM_ERROR = 0x201D, SAVE_TEXT_CHOOSE_LOAD = 0x201F, SAVE_TEXT_UNAVAILABLE = 0x202A,
+    SAVE_TEXT_NO_SPACE_1 = 0x202B, SAVE_TEXT_REMOVED_2 = 0x202D, SAVE_TEXT_NO_SPACE_2 = 0x202E,
+    SAVE_TEXT_LEAVE_WITHOUT_SAVING = 0x202F, SAVE_TEXT_CARD_ERROR_2 = 0x2030, SAVE_TEXT_NO_FILES_2 = 0x2031
+};
 
 void MenuSave_PathData(char *dst, int slot)
 {
@@ -74,8 +97,8 @@ SaveSummary *TkMenuGetSaveFileInfo(int slot)
     int index;
 
     if (slot >= 0) {
-        if (slot > 98) {
-            index = 98;
+        if (slot >= SAVE_FILE_COUNT) {
+            index = SAVE_FILE_COUNT - 1;
         } else {
             index = slot;
         }
@@ -288,8 +311,8 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int slot)
     for (i = 0; i < max; i++) {
         hdr->party[i] = TkMenuGetPlayerFromIndex2(i);
     }
-    for (; i < 7; i++) {
-        hdr->party[i] = 0xFF;
+    for (; i < SAVE_PARTY_SIZE; i++) {
+        hdr->party[i] = BTL_EMPTY_SLOT;
     }
     hdr->slot = slot;
     hdr->seconds = body->playSeconds;
@@ -299,17 +322,17 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int slot)
     hdr->checksum = 0;
 #endif
     hdr->b1C = 0;
-    hdr->version = 1;
+    hdr->version = SAVE_VERSION;
     hdr->alternatePortrait = AtelGetAlbhedRikku();
 #ifndef FFX_MSG_EARLY
     hdr->language = MsGetSaveConfigEnglish();
 #elif defined(FFX_TARGET_JP)
     body->checksum = 0;
 #endif
-    strcpy(hdr->name, MsGetSaveChrName(0));
+    strcpy(hdr->name, MsGetSaveChrName(BTL_TIDUS));
 #ifndef FFX_TARGET_JP
     body->checksum = 0;
-    crc = TkCalcCrc16(sizeof(SaveData), body) & 0xFFFF;
+    crc = TkCalcCrc16(sizeof(*body), (u8 *)body) & 0xFFFF;
     SAVE_TRACE(g_MenuSaveTraceCrc, crc);
     body->checksum = crc;
     hdr->checksum = crc;
@@ -393,33 +416,33 @@ void TkMenuDrawSaveChoice(Task *window)
 
     TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
-    _TOGetMessageWH(0, TOMenuGetSaveMes(0x2000), &w0, &h0, 0, 0);
+    _TOGetMessageWH(0, TOMenuGetSaveMes(SAVE_TEXT_CHOOSE_PORT), &w0, &h0, 0, 0);
     winW = w0;
     h0 += 10;
     totalH = h0;
-    _TOGetMessageWH(0, TOMenuGetSaveMes(0x2001), &w1, &h1, 0, 0);
+    _TOGetMessageWH(0, TOMenuGetSaveMes(SAVE_TEXT_PORT_1), &w1, &h1, 0, 0);
     maxW = w1;
     totalH += 20;
-    _TOGetMessageWH(0, TOMenuGetSaveMes(0x2002), &w1, &h1, 0, 0);
+    _TOGetMessageWH(0, TOMenuGetSaveMes(SAVE_TEXT_PORT_2), &w1, &h1, 0, 0);
     if (maxW < w1) {
         maxW = w1;
     }
     totalH += 20;
     totalH += 0x1D;
     winW += 0x3E;
-    winX = (0x200 - winW) / 2;
-    winY = (0x1A0 - totalH) / 2;
-    textX = (0x200 - maxW) / 2;
+    winX = (MENU_SCREEN_W - winW) / 2;
+    winY = (MENU_SCREEN_H - totalH) / 2;
+    textX = (MENU_SCREEN_W - maxW) / 2;
     {
         int dy = h0 + 0xD;
         textY = winY + dy;
     }
     TOMkpWindowPlain(winX, winY, winW, totalH);
-    TOMkpShapeXY(0x2B, winX + 8, winY + 8);
-    TOMkpBaseMesFont(TOMenuGetSaveMes(0x2000), winX + 0x2E, winY + 0xD, 0);
-    for (i = 0; i < 2; i++, textY += 20) {
+    TOMkpShapeXY(MENU_SHAPE_PROMPT_ICON, winX + 8, winY + 8);
+    TOMkpBaseMesFont(TOMenuGetSaveMes(SAVE_TEXT_CHOOSE_PORT), winX + 0x2E, winY + 0xD, 0);
+    for (i = 0; i < SAVE_PORTS; i++, textY += 20) {
         int gray = (g_TkMenuSaveChoiceEnabled[i] == 0);
-        TOMkpBaseMesFont(TOMenuGetSaveMes(0x2001 + i), textX, textY, gray);
+        TOMkpBaseMesFont(TOMenuGetSaveMes(SAVE_TEXT_PORT_1 + i), textX, textY, gray);
         if (i == g_TkMenuSaveChoiceRow) {
             TOMakePktShapeCursor(0, textX, textY);
         }
@@ -445,15 +468,15 @@ void TkMenuInitSaveChoice(Task *window)
     int width;
 
     if (g_TkMenuLoadMode == 1) {
-        text = TOMenuGetSaveMes(0x2000);
+        text = TOMenuGetSaveMes(SAVE_TEXT_CHOOSE_PORT);
     } else {
-        text = TOMenuGetSaveMes(0x2000);
+        text = TOMenuGetSaveMes(SAVE_TEXT_CHOOSE_PORT);
     }
     _TOGetMessageWH(0, text, &w, &h, 0, 0);
     window->state = 0;
     g_TkMenuSaveChoiceWidth = 0;
-    for (i = 0; i < 2; i++) {
-        width = TkMenuDraw1612Width(TOMenuGetSaveMes(0x2001 + i));
+    for (i = 0; i < SAVE_PORTS; i++) {
+        width = TkMenuDraw1612Width(TOMenuGetSaveMes(SAVE_TEXT_PORT_1 + i));
         if (g_TkMenuSaveChoiceWidth < width) {
             g_TkMenuSaveChoiceWidth = width;
         }
@@ -487,21 +510,21 @@ void TkMenuSaveLoad_CloseChoice(void) {
     }
 }
 
-int TOSaveSlotShown(Task *window, int i, int action) {
-    int ret;
+int TOSaveSlotShown(Task *window, int slot, int action) {
+    int selectable;
 
     if (g_TkMenuLoadMode != 0) {
-        i = g_TkMenuSaveSlotStates[i];
-        if (i >= 0) {
-            if (i < 3 || i == 4) {
+        slot = g_TkMenuSaveSlotStates[slot];
+        if (slot >= SAVE_SLOT_EMPTY) {
+            if (slot < SAVE_SLOT_FULL || slot == SAVE_SLOT_OTHER_EMPTY) {
                 return 1;
             }
         }
-        ret = 0;
+        selectable = 0;
     } else {
-        ret = g_TkMenuSaveSlotStates[i] == 1;
+        selectable = g_TkMenuSaveSlotStates[slot] == SAVE_SLOT_VALID;
     }
-    return ret;
+    return selectable;
 }
 
 void TkMenuSaveLoad_SubWindowDrawNop(Task *window) {
@@ -556,18 +579,18 @@ void MenuSave_DrawMesBox(Task *window)
         return;
     }
     if (SAVE_FIXED_MESSAGE_WIDTH()) {
-        x = (ratio * 0x19E + ((0x1000 - ratio) << 9)) / 4096;
+        x = (ratio * 0x19E + ((TK_FADE_FULL - ratio) << 9)) / TK_FADE_FULL;
     }
 #ifndef FFX_TARGET_JP
     else {
-        _TOGetMessageWH(0, TkMenuSaveMes(MENU_RAW(window)->words[0] + 0x2001), &w, &h, 0, 0);
-        x = ((0x1E2 - w) * ratio + ((0x1000 - ratio) << 9)) / 4096;
+        _TOGetMessageWH(0, TkMenuSaveMes(MENU_RAW(window)->words[0] + SAVE_TEXT_PORT_1), &w, &h, 0, 0);
+        x = ((0x1E2 - w) * ratio + ((TK_FADE_FULL - ratio) << 9)) / TK_FADE_FULL;
     }
 #endif
     if (SAVE_FIXED_MESSAGE_WIDTH()) {
-        TODrawMesBox(TkMenuSaveMes(MENU_RAW(window)->words[0] + 0x2001), x, 0x20, 0);
+        TODrawMesBox(TkMenuSaveMes(MENU_RAW(window)->words[0] + SAVE_TEXT_PORT_1), x, 0x20, 0);
     } else {
-        TODrawMesBoxFit(TkMenuSaveMes(MENU_RAW(window)->words[0] + 0x2001), x, 0x20, 0);
+        TODrawMesBoxFit(TkMenuSaveMes(MENU_RAW(window)->words[0] + SAVE_TEXT_PORT_1), x, 0x20, 0);
     }
     TOMenuDrawKickTmp();
     TkVU1SyncPath();
@@ -595,9 +618,17 @@ void TkMenuSaveLoadCloseWindow2(void) {
     }
 }
 
+/* File list selection uses Task.state independently of the card I/O controller. */
+enum {
+    FILE_LIST_OPEN, FILE_LIST_RESET, FILE_LIST_SELECT,
+    FILE_LIST_UP = 7, FILE_LIST_PAGE_UP, FILE_LIST_SLIDE_UP, FILE_LIST_SLIDE_PAGE_UP,
+    FILE_LIST_DOWN, FILE_LIST_PAGE_DOWN, FILE_LIST_SLIDE_DOWN, FILE_LIST_SLIDE_PAGE_DOWN,
+    FILE_LIST_ACCEPT, FILE_LIST_ACCEPTED, FILE_LIST_CANCEL, FILE_LIST_CANCELLED
+};
+
 int TkMenuRestartSelFileWindow(Task *window) {
     if (window != 0) {
-        window->state = 1;
+        window->state = FILE_LIST_RESET;
     }
     NO_RESULT;
 }
@@ -612,57 +643,57 @@ void TkMenuCtrlSelFileWindow(Task *t)
 
 loop:
     switch (st) {
-    case 0:
-        *state = 2;
+    case FILE_LIST_OPEN:
+        *state = FILE_LIST_SELECT;
         break;
-    case 1:
+    case FILE_LIST_RESET:
         t->selectionStep = 0;
-        *state = 2;
+        *state = FILE_LIST_SELECT;
         break;
-    case 2:
+    case FILE_LIST_SELECT:
         if (trg & OP_PAD_CIRCLE) {
             if (t->control.check != 0) {
                 if (t->control.check(t, t->selection, t->selectionStep) != 0) {
                     if (t->selectionStep == t->requiredSelections - 1) {
                         if (t->playSound != 0) {
-                            SndSepPlaySimple(0x80000001);
+                            SndSepPlaySimple(MENU_SE_CURSOR);
                         }
                     } else {
-                        SndSepPlaySimple(0x80000001);
+                        SndSepPlaySimple(MENU_SE_CURSOR);
                     }
-                    *state = 0xF;
+                    *state = FILE_LIST_ACCEPT;
                 } else {
-                    SndSepPlaySimple(0x80000003);
+                    SndSepPlaySimple(MENU_SE_ERROR);
                     return;
                 }
             } else {
                 if (t->selectionStep == t->requiredSelections - 1) {
                     if (t->playSound != 0) {
-                        SndSepPlaySimple(0x80000001);
+                        SndSepPlaySimple(MENU_SE_CURSOR);
                     }
                 } else {
-                    SndSepPlaySimple(0x80000001);
+                    SndSepPlaySimple(MENU_SE_CURSOR);
                 }
-                *state = 0xF;
+                *state = FILE_LIST_ACCEPT;
             }
             break;
         } else if (trg & OP_PAD_CROSS) {
-            PLAY_SE(0x80000004);
-            *state = 0x11;
+            PLAY_SE(MENU_SE_CANCEL);
+            *state = FILE_LIST_CANCEL;
             break;
         } else if ((rep & OP_PAD_UP) && t->selection > 0) {
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
             t->selection--;
             if (t->selection < t->firstRow) {
-                st = 7;
+                st = FILE_LIST_UP;
             } else {
                 break;
             }
         } else if ((rep & OP_PAD_DOWN) && t->selection < (u16)t->itemCount - 1) {
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
             t->selection++;
             if (t->selection >= t->firstRow + t->extent) {
-                st = 0xB;
+                st = FILE_LIST_DOWN;
             } else {
                 break;
             }
@@ -677,7 +708,7 @@ loop:
                 }
                 if (next != t->firstRow) {
                     t->targetRow = next;
-                    st = 8;
+                    st = FILE_LIST_PAGE_UP;
                     goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
             }
@@ -693,7 +724,7 @@ loop:
                 }
                 if (next != t->firstRow) {
                     t->targetRow = next;
-                    st = 0xC;
+                    st = FILE_LIST_PAGE_DOWN;
                 } else {
                     break;
                 }
@@ -706,125 +737,125 @@ loop:
     case 4:
     case 5:
     case 6:
-    case 0x10:
-    case 0x12:
+    case FILE_LIST_ACCEPTED:
+    case FILE_LIST_CANCELLED:
         break;
-    case 7:
+    case FILE_LIST_UP:
         trg = 0;
-        PLAY_SE(0x80000001);
-        t->transition = 0x1000;
+        PLAY_SE(MENU_SE_CURSOR);
+        t->transition = TK_WIPE_FULL;
         t->firstRow--;
         t->targetRow = t->firstRow;
-        *state = 9;
-        st = 9;
+        *state = FILE_LIST_SLIDE_UP;
+        st = FILE_LIST_SLIDE_UP;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 8:
+    case FILE_LIST_PAGE_UP:
         trg = 0;
-        PLAY_SE(0x80000001);
-        t->transition = 0x1000;
-        *state = 0xA;
-        st = 0xA;
+        PLAY_SE(MENU_SE_CURSOR);
+        t->transition = TK_WIPE_FULL;
+        *state = FILE_LIST_SLIDE_PAGE_UP;
+        st = FILE_LIST_SLIDE_PAGE_UP;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 9:
-        t->transition -= 0x199;
+    case FILE_LIST_SLIDE_UP:
+        t->transition -= SAVE_SCROLL_STEP;
         if (t->transition <= 0 || (trg & OP_PAD_UP)) {
             trg = 0;
             t->selection -= t->firstRow - t->targetRow;
             t->firstRow = t->targetRow;
             t->transition = 0;
-            *state = 2;
-            st = 2;
+            *state = FILE_LIST_SELECT;
+            st = FILE_LIST_SELECT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 0xA:
-        t->transition -= 0x111;
+    case FILE_LIST_SLIDE_PAGE_UP:
+        t->transition -= SAVE_PAGE_STEP;
         if (t->transition <= 0) {
             t->selection -= t->firstRow - t->targetRow;
             t->firstRow = t->targetRow;
             t->transition = 0;
-            *state = 2;
-            st = 2;
+            *state = FILE_LIST_SELECT;
+            st = FILE_LIST_SELECT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 0xB:
+    case FILE_LIST_DOWN:
         trg = 0;
-        PLAY_SE(0x80000001);
-        t->transition = -0x1000;
+        PLAY_SE(MENU_SE_CURSOR);
+        t->transition = -TK_WIPE_FULL;
         t->firstRow++;
         t->targetRow = t->firstRow;
-        *state = 0xD;
-        st = 0xD;
+        *state = FILE_LIST_SLIDE_DOWN;
+        st = FILE_LIST_SLIDE_DOWN;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0xC:
+    case FILE_LIST_PAGE_DOWN:
         trg = 0;
-        PLAY_SE(0x80000001);
-        t->transition = -0x1000;
-        *state = 0xE;
-        st = 0xE;
+        PLAY_SE(MENU_SE_CURSOR);
+        t->transition = -TK_WIPE_FULL;
+        *state = FILE_LIST_SLIDE_PAGE_DOWN;
+        st = FILE_LIST_SLIDE_PAGE_DOWN;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0xD:
-        t->transition += 0x199;
+    case FILE_LIST_SLIDE_DOWN:
+        t->transition += SAVE_SCROLL_STEP;
         if (t->transition >= 0 || (trg & OP_PAD_DOWN)) {
             trg = 0;
             t->selection += t->targetRow - t->firstRow;
             t->firstRow = t->targetRow;
             t->transition = 0;
-            *state = 2;
-            st = 2;
+            *state = FILE_LIST_SELECT;
+            st = FILE_LIST_SELECT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 0xE:
-        t->transition += 0x111;
+    case FILE_LIST_SLIDE_PAGE_DOWN:
+        t->transition += SAVE_PAGE_STEP;
         if (t->transition >= 0) {
             t->selection += t->targetRow - t->firstRow;
             t->firstRow = t->targetRow;
             t->transition = 0;
-            *state = 2;
-            st = 2;
+            *state = FILE_LIST_SELECT;
+            st = FILE_LIST_SELECT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 0xF:
+    case FILE_LIST_ACCEPT:
         t->results[t->selectionStep] = t->selection;
         t->selectionStep++;
         if (t->selectionStep < t->requiredSelections) {
-            *state = 2;
+            *state = FILE_LIST_SELECT;
             break;
         }
-        *state = 0x10;
-        st = 0x10;
+        *state = FILE_LIST_ACCEPTED;
+        st = FILE_LIST_ACCEPTED;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0x11:
+    case FILE_LIST_CANCEL:
         t->selectionStep--;
         if (t->selectionStep >= 0) {
-            *state = 2;
+            *state = FILE_LIST_SELECT;
             break;
         }
-        *state = 0x12;
-        st = 0x12;
+        *state = FILE_LIST_CANCELLED;
+        st = FILE_LIST_CANCELLED;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
 }
 
-void *MenuSave_KindText(int sel, SaveSummary *summary) {
+void *MenuSave_KindText(int slotState, SaveSummary *summary) {
     void *title;
 
-    switch (sel) {
-    case 1:
+    switch (slotState) {
+    case SAVE_SLOT_VALID:
         title = summary->name;
         break;
-    case 2:
-        title = TkMenuSaveMes(0x2019);
+    case SAVE_SLOT_INVALID:
+        title = TkMenuSaveMes(SAVE_TEXT_INVALID);
         break;
-    case 0:
-    case 4:
-        title = TkMenuSaveMes(0x2014);
+    case SAVE_SLOT_EMPTY:
+    case SAVE_SLOT_OTHER_EMPTY:
+        title = TkMenuSaveMes(SAVE_TEXT_EMPTY);
         break;
     default:
-        title = TkMenuSaveMes(0x202A);
+        title = TkMenuSaveMes(SAVE_TEXT_UNAVAILABLE);
         break;
     }
     return title;
@@ -844,25 +875,26 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
     SaveSummary *rec;
     void *title;
     int areaX;
-    /* DEBT(REG): retain the X coordinate across the slot number and title draws. */
+    /* DEBT(REG): without the pins, PAL swaps the row index and text
+     * coordinate and the early file lists change the call sequence. */
 #ifdef FFX_TARGET_JP
-    register int textX __asm__("$19");
-    register int ready __asm__("$3"); /* DEBT(REG): v1 holds the valid slot state after drawing the title. */
+    register int textX EE_ONLY(__asm__("$19"));
+    register int ready EE_ONLY(__asm__("$3"));
 #elif defined(FFX_MSG_EARLY)
-    register int textX __asm__("$17");
+    register int textX EE_ONLY(__asm__("$17"));
 #else
-    register int textX __asm__("$18");
+    register int textX EE_ONLY(__asm__("$18"));
 #endif
 
     switch (mode) {
-    case 0:
+    case SAVE_ROW_SLIDE:
         idx += window->firstRow;
-        y -= (window->transition * 0x30) / 0x1000;
+        y -= (window->transition * SAVE_ROW_HEIGHT) / TK_WIPE_FULL;
         break;
-    case 1:
+    case SAVE_NEW_PAGE:
         idx += window->targetRow;
         break;
-    case 2:
+    case SAVE_OLD_PAGE:
         idx += window->firstRow;
         break;
     }
@@ -872,10 +904,10 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
     state = g_TkMenuSaveSlotStates[idx];
     if (g_TkMenuLoadMode == 1) {
         switch (state) {
-        case 0:
-        case 1:
-        case 2:
-        case 4:
+        case SAVE_SLOT_EMPTY:
+        case SAVE_SLOT_VALID:
+        case SAVE_SLOT_INVALID:
+        case SAVE_SLOT_OTHER_EMPTY:
             gray = 0;
             break;
         default:
@@ -883,7 +915,7 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
             break;
         }
     } else {
-        gray = (state != 1);
+        gray = (state != SAVE_SLOT_VALID);
     }
     TOMkpWindowFrame(x, y, 0x7A, 0x27, 0x80372D22, 0x80524641);
     textX = x + 0x5A;
@@ -898,7 +930,7 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
     title = MenuSave_KindText(state, rec);
 #ifdef FFX_TARGET_JP
     TOMkpBaseMesFont(title, textX, y, gray);
-    ready = 1;
+    ready = SAVE_SLOT_VALID;
     if (state == ready) {
         int areaY = y + 0x11;
         u8 *area = EE_PROTO(u8 *(*)(int), AtelGetSaveDicName)(rec->area HOST_ONLY(, 0));
@@ -912,7 +944,7 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
     } else {
         TOMkpBaseMesFont(title, x + 0x88, y, gray);
     }
-    if (state == 1) {
+    if (state == SAVE_SLOT_VALID) {
         int areaY = y + 0x11;
         if (TOGetFFXLang() == 0) {
             TOMkpBaseMesFont(EE_PROTO(u8 *(*)(int), AtelGetSaveDicName)(rec->area HOST_ONLY(, 0)), areaX, areaY, gray);
@@ -927,7 +959,7 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
     }
 #else
     if (TOGetFFXLang() == 0) {
-        if (state == 1) {
+        if (state == SAVE_SLOT_VALID) {
             TOMkpMesFont1612Grey(title, textX, y, gray, 1);
         } else {
             TOMkpBaseMesFont(title, textX, y, gray);
@@ -935,7 +967,7 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode)
     } else {
         TOMkpBaseMesFont(title, x + 0x88, y, gray);
     }
-    if (state == 1) {
+    if (state == SAVE_SLOT_VALID) {
         int areaY = y + 0x11;
         if (TOGetFFXLang() == 0) {
             TOMkpMesFont1612Grey(AtelGetSaveDicName(rec->area, rec->language), areaX, areaY, gray, rec->language);
@@ -959,15 +991,15 @@ void TkMenuDrawSavePartyFaces(Task *window, int x, int y)
     SaveSummary *rec = TkMenuGetSaveFileInfo(window->selection);
     int i;
 
-    if (state == 1) {
+    if (state == SAVE_SLOT_VALID) {
         TOMenuTransSmallFacePlyTex();
-        TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-        for (i = 0; i < 7; i++) {
-            if (rec->party[i] != 0xFF) {
+        TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
+        for (i = 0; i < SAVE_PARTY_SIZE; i++) {
+            if (rec->party[i] != BTL_EMPTY_SLOT) {
                 int id = rec->party[i];
 
-                if (id == 6 && rec->alternatePortrait != 0) {
-                    id = 7;
+                if (id == BTL_RIKKU && rec->alternatePortrait != 0) {
+                    id = SAVE_PARTY_SIZE; /* Rikku's alternate texture follows the seven normal faces. */
                 }
                 TOMkpFaceSprite(id, x, y);
                 x += 0x3B;
@@ -981,40 +1013,40 @@ void MenuSaveLoad_DrawSlotRow(Task *window, int x, int y, int idx, int mode);
 void MenuSaveLoad_DrawSlotList(Task *window)
 {
     int i;
-    int y = 0x5A;
+    int y = SAVE_LIST_Y;
     int baseY;
 
     TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
-    baseY = 0x5A;
-    TOMakePktScissor(0, 0x5A, 0x1FF, 0x146);
+    baseY = SAVE_LIST_Y;
+    TOMakePktScissor(0, SAVE_LIST_Y, MENU_SCREEN_W - 1, SAVE_LIST_BOTTOM);
     if (window->firstRow == window->targetRow) {
-        y = 0x2A;
-        for (i = -1; i < 6; i++, y += 0x30) {
-            MenuSaveLoad_DrawSlotRow(window, 0x1E, y, i, 0);
+        y = SAVE_LIST_Y - SAVE_ROW_HEIGHT;
+        for (i = -1; i < SAVE_VISIBLE_ROWS + 1; i++, y += SAVE_ROW_HEIGHT) {
+            MenuSaveLoad_DrawSlotRow(window, 0x1E, y, i, SAVE_ROW_SLIDE);
         }
     } else {
-        for (i = 0; i < 5; i++, y += 0x30) {
-            MenuSaveLoad_DrawSlotRow(window, 0x1E, y, i, 2);
+        for (i = 0; i < SAVE_VISIBLE_ROWS; i++, y += SAVE_ROW_HEIGHT) {
+            MenuSaveLoad_DrawSlotRow(window, 0x1E, y, i, SAVE_OLD_PAGE);
         }
         i = 0;
         {
-            int d = (window->transition * 0xEC) / 4096;
-            y = baseY - d;
+            int offset = (window->transition * (SAVE_LIST_BOTTOM - SAVE_LIST_Y)) / TK_WIPE_FULL;
+            y = baseY - offset;
         }
-        for (; i <= 4; i++, y += 0x30) {
-            MenuSaveLoad_DrawSlotRow(window, 0x1E, y, i, 1);
+        for (; i < SAVE_VISIBLE_ROWS; i++, y += SAVE_ROW_HEIGHT) {
+            MenuSaveLoad_DrawSlotRow(window, 0x1E, y, i, SAVE_NEW_PAGE);
         }
     }
-    TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
+    TODrawScissorXYWH(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
     TkMenuDrawSavePartyFaces(window, 0x2A, 0x153);
-    TOMakePktShapeCursor(0, 0x1E, (window->selection - window->firstRow) * 0x30 + baseY);
+    TOMakePktShapeCursor(0, 0x1E, (window->selection - window->firstRow) * SAVE_ROW_HEIGHT + baseY);
     TODrawScrollBar(0x1E3, 0x52, 0xA, 0xFC, window->firstRow, window->extent, (u16)window->itemCount);
     TOMenuDrawKickTmp();
     TkVU1SyncPath();
 }
 
-void MenuSaveLoad_WindowInit(Task *window) { window->state = 0; }
+void MenuSaveLoad_WindowInit(Task *window) { window->state = FILE_LIST_OPEN; }
 
 int MenuSaveLoad_WindowCanClose(Task *window) { return 1; }
 
@@ -1024,9 +1056,9 @@ Task *MenuSaveLoad_OpenWindow(Task *source)
 
     g_TkMenuSaveFileWindow = t;
     if (g_TkMenuLoadMode != 0) {
-        TkMenuSetHelpMessage(TkMenuSaveMes(0x2004));
+        TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_CHOOSE_SAVE));
     } else {
-        TkMenuSetHelpMessage(TkMenuSaveMes(0x201F));
+        TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_CHOOSE_LOAD));
     }
     MENU_CHILD(t)->source = source;
     t->onRegister = MenuSaveLoad_WindowInit;
@@ -1034,10 +1066,10 @@ Task *MenuSaveLoad_OpenWindow(Task *source)
     t->draw = MenuSaveLoad_DrawSlotList;
     t->canClose = MenuSaveLoad_WindowCanClose;
     t->control.check = TOSaveSlotShown;
-    t->itemCount = 0x63;
+    t->itemCount = SAVE_FILE_COUNT;
     t->selection = 0;
     t->firstRow = 0;
-    t->extent = 5;
+    t->extent = SAVE_VISIBLE_ROWS;
     t->requiredSelections = 1;
     t->layer = 1;
     TkMenuMainRegistWindow(t);
@@ -2852,8 +2884,10 @@ loop:
         break;
 #endif
     case SAVE_CLOSE: {
-        int _pad;
-        __asm__("" : : "m"(_pad)); /* DEBT(FAKE): preserve the unused stack slot during menu teardown. */
+        /* DEBT(FAKE): without this unused stack slot the EE frame shrinks
+         * by 16 bytes (1120 to 1104 on PAL). No data is consumed. */
+        int reserved;
+        __asm__("" : "=m"(reserved));
         TkMenuSaveLoadCloseWindow2();
         if (g_TkMenuLoadMode != 0) {
             TkMenuMainSleepMenu(0xF);
