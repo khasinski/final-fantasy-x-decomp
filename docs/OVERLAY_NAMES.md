@@ -2,8 +2,9 @@
 
 The [folder map](../config/effect_names.tsv) covers 584 PAL effects and both
 JP-only slots. The [source map](../config/overlay_sources.tsv) covers all 4,101
-C files, headers and fragments at `304b702c4`. Only the **20 pilot folders**
-and **98 pilot files** have moved. No unit was split or merged.
+C files, headers and fragments at `304b702c4`. The current tree uses all
+**4,072 changed paths**, including the 98 pilot files. The other 29 paths
+already fit the layout. No unit was split or merged.
 
 ## Follow an old link
 
@@ -40,10 +41,12 @@ Use the release and effect together for cross-region lookups.
   44 unverified visual notes and 18 other unknown subjects. The JP-only
   scene 060 also has no confirmed subject. A visual note alone never supplies
   a folder name.
-* **419** PAL folders contain manifests. The other **165** PAL slots have
-  no directory. Their units are registered elsewhere. The map labels these
-  and the JP debug copy `virtual`. `directory` and `virtual` describe the
-  current tree. Only `pilot` denotes an applied folder rename.
+* **421** PAL folders exist. Of these, 365 have descriptive suffixes and
+  56 retain only the number. There are 419 manifests. Blind Ball and Mute
+  Ball each have a source folder and share the manifest in 09329.
+  The map marks the initial 20 directories as `pilot` and the remaining
+  folders as `directory`. The 163 PAL slots without folders and the JP
+  debug copy are `virtual`. Their code is registered elsewhere.
 
 A common subject covers spells and items that play the same effect.
 Suffixes distinguish `_underwater`, `_short` and `_lang_2` or `_lang_0_3`.
@@ -54,10 +57,10 @@ command labels. The command text comes from the game. The folder names are ours.
 
 ## File decisions
 
-Each row gives a proposed destination, its basis, a concrete observation,
-confidence, effect count, instance count and status. `pilot` selects the new
-path, `proposed` keeps the old path for now and `keep` has the same path
-in both columns. There are 3,974 proposals left and 29 unchanged paths.
+Each row gives the current path in `new_path`, its basis, a concrete
+observation, confidence, effect count, instance count and status.
+`pilot` identifies the first 98 moves, `renamed` the next 3,974 and
+`keep` the 29 paths that stayed the same.
 
 * **Original** covers 21 files with 20 distinct class names found in the
   PAL images, including `EgoTask` and `EgoNode`. Each row identifies a
@@ -79,7 +82,8 @@ static dependencies. Conditional includes count even when a particular
 preprocessor branch is inactive.
 
 **1,467 files** serve more than one effect. The map puts all of them under
-`overlays/shared/`, including 949 ordinary C files. For example,
+`overlays/shared/`, including 949 ordinary C files. The directory
+contains 1,503 files in total. For example,
 [opus_start_script.inc.c](../overlays/shared/opus_start_script.inc.c)
 reaches 120 effects and [point_distance.c](../overlays/shared/point_distance.c)
 reaches 159. Shared functions retain separate units for separate compiler
@@ -87,10 +91,10 @@ options or implementations. Keep the Opus runtime and its wrappers, the
 elemental spell template and its initializers, and the four formation updates
 together when reviewing related code. There is no proof of original file boundaries.
 
-**2,400 files** serve one effect. Three sole users differ from the current
-reference folder. The proposal moves Blind Ball and Mute Ball out of 09329
-into new folders 09330 and 09331 and the long Zanmato slice from 09654
-to 09478. No empty directories are needed. **234 files** have no selected use,
+**2,400 files** serve one effect. Three moved to the folder of their sole
+user. Blind Ball and Mute Ball moved from 09329 to 09330 and 09331,
+respectively, and the long Zanmato slice moved from 09654 to 09478.
+**234 files** have no selected use,
 including 203 headers, 29 fragments and the separate draw wrappers in 09711
 and 09712. They remain in the map. A zero count is insufficient evidence for deletion.
 
@@ -137,7 +141,7 @@ command labels already. For the pilot, actor 27 selected these effects.
   in [MsEffectForceFree](../src/game/battle/ms_effect_common.c) and a forced
   604-tick run do not establish that 09715 is a Game Over screen.
 * At the second battle's command prompt, force actor 0 to target actor 20.
-  Compare `g_scene_state` in the [formation update](../overlays/update_formation_scene.inc.c).
+  Compare `g_scene_state` in the [formation update](../overlays/shared/update_formation_scene.inc.c).
   Twice, 09559 and 09711 followed states 0, 1, 3, 6, 8, 9, 13, 16, 21, 23,
   24 and 100. Both 09655 and 09712 went straight from 0 to 21, then
   through the same ending. These are full and short Delta Attack variants.
@@ -155,55 +159,51 @@ command labels already. For the pilot, actor 27 selected these effects.
 
 ## Path consumers and rollout
 
-Eight decomp tools depend directly on source paths or directory conventions.
-The verifier resolves manifest-relative paths and qualifies new stems with
+Eight existing decomp tools depend on source paths or directory conventions.
+The verifier resolves manifest-relative paths and qualifies each stem with
 the parent folder. `overlay_map` and `overlay_targets` use the same identity.
 `ctrace`, `lp64check`, `dedupe_types`, `merge_units` and `share_functions`
-also need to recognize named directories or shared units. Four symbol and
-name TSVs contain paths. Twelve Markdown files at the starting revision
-mention overlay paths, unit names or manifests. Five of them linked directly
-to pilot paths. Directory quality counts in [progress.json](progress.json)
-changed, with identical totals.
+recognize the new layout. The [lookup tool](../tools/effect_names.py) also
+checks the inventory and the usage counts. The migration updated four name
+and symbol tables and twelve Markdown files. Directory counts changed in
+[progress.json](progress.json). The overall quality totals stayed the same.
 
 The 419 `units.json` files register 3,136 entries for 3,130 distinct PAL
-sources. The pilot changes 20 manifests and keeps all registrations in
-order. Shared sources use paths such as `../../shared/fire_burst.c`.
+sources. Shared sources use paths such as `../../shared/fire_burst.c`.
 The JP [additional manifest](../overlays/group11/jp_060/sources.json)
-has 47 entries, including 40 references to PAL units. None needed a pilot
-edit. The nine [regional layouts](../config/overlay_targets) contain no
-source paths. The two European pre-release builds share a layout.
+has 47 entries, including 40 references to PAL units. The nine
+[regional layouts](../config/overlay_targets) contain no source paths.
+The two European pre-release builds share a layout.
 
-**Preserve tie order before the full rename.** Regional selection uses
-indices into placements sorted by address and source path. At 781 PAL
-positions multiple distinct records start at the same address, involving
-86 source paths. None is in this pilot. Sorting by the proposed paths
-would reorder 671 of these groups. Freeze the current tie order explicitly
-before moving those files. Also migrate the JP references, source
-substitutions and compiler exceptions together. Compare placement order,
-selected source index and compiler variant for each release before linking.
+**Keep manifest order at equal offsets.** Regional selection uses indices
+into placements sorted by address. At 781 PAL positions several distinct
+records start at the same address, involving 86 source paths. Using the
+new paths to break ties would reorder 671 groups. The stable address sort
+preserves the original order in every group. Across all ten releases,
+589,927 placements retained their offsets, unit indices, selected source
+indices and compiler variants.
 
-The private PC importer copies the whole overlay tree. Three downstream
-tools depend directly on the layout. The manifest reader
-normalizes relative paths. Its code generator still uses bare stems for
-prefixes and copy wrappers, and its call checker assumes a numbered source
-root. Five stems repeat across 23 PAL units in the pilot. Both Thunder
-initializers export `elemental_spell_ego_scene_init`. Before importing,
-qualify generated identifiers and wrappers with their folder and route
-shared sources through the same output mapping. No private changes are
-part of this pilot.
+The pilot identified three downstream tools in the PC import workflow
+that depend on paths. Consumers should resolve paths relative to each
+manifest and include the parent directory in generated identifiers and
+wrapper names. There are 375 repeated stems across 1,510 distinct PAL
+paths. Both Thunder initializers export `elemental_spell_ego_scene_init`.
 
 ## Checks
 
-The pilot moved 64 effect-local files and 34 shared files. All 4,101
-source files retained their contents outside comments and include paths.
-All 3,136 PAL registration records retained their order and non-path fields.
-The dependency audit finds 339 effects and 2,450 release instances. A clean checkout
-recompiled all 113 affected object variants identically. Placement order,
-selected sources and variants were unchanged in all ten layouts.
+The pilot recompiled 113 affected object variants in a clean checkout.
+The full migration retained the contents of all 4,101 sources outside
+comments and include paths. The resolved include dependencies, registration
+order and non-path fields of all 3,136 PAL entries stayed the same.
+The [usage audit](../tools/effect_names.py) traces the renamed files to
+586 effects across 4,173 release instances.
 
 Use `make verify-targets-overlays` with all local bundles and `make shift-effects`
-with PAL inputs. Verification covered 3,441 compiled variants and all
-720,184 discovered function instances in 4,173 release/effect pairs. The ten regional
-reports matched the baseline byte for byte. All 584 PAL control links
-matched the disc. Each of the 584 outputs at each growth of `0x100`, `0x140`
-and `0x2000` matched the corresponding pre-rename shifted link.
+with PAL inputs. Two clean compilation jobs split the 3,441 object variants
+between them. Verification matched all 720,184 discovered function instances
+and 124,175,472 code bytes. The ten regional reports matched the baseline
+byte for byte. All 584 PAL control links matched the disc. Each of the 584
+outputs at each growth of `0x100`, `0x140` and `0x2000` matched the
+corresponding pre-rename shifted link. Resident sources did not change
+after the pilot. The ten existing EE builds were compared again with the
+disc inputs and their recorded SHA-256 digests.

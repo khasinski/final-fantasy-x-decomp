@@ -42,148 +42,109 @@
       },
       "iop/iopsound/types": {},
       "overlays": {
-        "asm_empty_barrier": 18,
-        "asm_plain_mips": 28,
-        "asm_register_pin": 15,
-        "asm_symbol_alias": 72,
-        "asm_system": 1,
-        "asm_vu0_mmi": 289,
-        "func_names": 10,
-        "goto": 14,
-        "offset_deref": 9,
-        "pointer_literal": 12,
-        "pointer_null": 4
+        "asm_empty_barrier": 2,
+        "asm_register_pin": 6,
+        "asm_symbol_alias": 1,
+        "pointer_literal": 4,
+        "pointer_null": 1
       },
       "overlays/group11": {},
-      "overlays/group11/09044": {
-        "asm_empty_barrier": 5,
-        "asm_register_pin": 10,
-        "asm_symbol_alias": 1,
-        "asm_vu0_mmi": 1,
-        "data_names": 8,
-        "func_names": 3,
-        "goto": 1,
-        "offset_deref": 7,
-        "pointer_literal": 1,
-        "pointer_mmio": 3
-      },
-      "overlays/group11/09047": {
-        "func_names": 1
-      },
-      "overlays/group11/09048": {},
-      "overlays/group11/09049": {},
-      "overlays/group11/09050": {},
-      "overlays/group11/09051": {},
-      "overlays/group11/09052": {},
-      "overlays/group11/09053": {},
-      "overlays/group11/09054": {},
+      "overlays/group11/09047_cheer": {},
+      "overlays/group11/09048_focus": {},
+      "overlays/group11/09049_reflex": {},
+      "overlays/group11/09050_aim": {},
+      "overlays/group11/09051_luck": {},
+      "overlays/group11/09052_jinx": {},
+      "overlays/group11/09053_lancet": {},
       "overlays/group11/09062_spare_change": {},
       "overlays/group11/09063_spare_change_underwater": {},
-      "overlays/group11/09064": {
+      "overlays/group11/09064_scan": {
         "offset_deref": 7
       },
-      "overlays/group11/09065": {
-        "asm_symbol_alias": 1,
-        "data_names": 8,
-        "func_names": 2,
-        "pointer_literal": 1,
-        "pointer_mmio": 1
-      },
-      "overlays/group11/09076": {},
       "overlays/group11/09086": {
         "data_names": 93,
-        "goto": 4,
-        "offset_deref": 2
+        "goto": 2
       },
       "overlays/group11/09088": {},
       "overlays/group11/09089": {
         "data_names": 4,
         "func_names": 20
       },
-      "overlays/group11/09090": {},
-      "overlays/group11/09096": {},
-      "overlays/group11/09097": {},
-      "overlays/group11/09098": {},
-      "overlays/group11/09099": {},
-      "overlays/group11/09108": {},
-      "overlays/group11/09109": {},
-      "overlays/group11/09111": {},
-      "overlays/group11/09114": {
-        "data_names": 75,
-        "func_names": 1,
-        "goto": 2,
-        "offset_deref": 1
+      "overlays/group11/09090_speed_distiller": {},
+      "overlays/group11/09096_threaten": {},
+      "overlays/group11/09097_provoke": {},
+      "overlays/group11/09098_entrust": {},
+      "overlays/group11/09099_bribe": {},
+      "overlays/group11/09108_threaten_underwater": {},
+      "overlays/group11/09109_provoke_underwater": {},
+      "overlays/group11/09111_bribe_underwater": {},
+      "overlays/group11/09114_ixion_summon": {
+        "data_names": 71,
+        "goto": 2
       },
-      "overlays/group11/09115": {
+      "overlays/group11/09115_aerospark": {
         "func_names": 4,
         "goto": 4
       },
-      "overlays/group11/09116": {},
+      "overlays/group11/09116_cone_breath": {},
       "overlays/group11/09118_blizzard": {},
       "overlays/group11/09120_fire": {},
       "overlays/group11/09121_fire_underwater": {},
       "overlays/group11/09122_thunder": {},
       "overlays/group11/09123_thunder_underwater": {},
-      "overlays/group11/09124": {},
-      "overlays/group11/09125": {
-        "asm_system": 1
-      },
+      "overlays/group11/09124_water": {},
+      "overlays/group11/09125_water_underwater": {},
       "overlays/group11/09126_fira": {},
       "overlays/group11/09127_fira_underwater": {},
-      "overlays/group11/09128": {},
-      "overlays/group11/09129": {},
-      "overlays/group11/09130": {},
-      "overlays/group11/09132": {},
-      "overlays/group11/09133": {},
-      "overlays/group11/09134": {},
-      "overlays/group11/09135": {},
-      "overlays/group11/09136": {},
-      "overlays/group11/09137": {},
-      "overlays/group11/09138": {},
-      "overlays/group11/09139": {},
-      "overlays/group11/09140": {},
-      "overlays/group11/09141": {},
-      "overlays/group11/09142": {
+      "overlays/group11/09128_blizzara": {},
+      "overlays/group11/09129_blizzara_underwater": {},
+      "overlays/group11/09132_watera": {},
+      "overlays/group11/09133_watera_underwater": {},
+      "overlays/group11/09134_firaga": {},
+      "overlays/group11/09135_firaga_underwater": {},
+      "overlays/group11/09136_blizzaga": {},
+      "overlays/group11/09137_blizzaga_underwater": {},
+      "overlays/group11/09138_thundaga": {},
+      "overlays/group11/09139_thundaga_underwater": {},
+      "overlays/group11/09140_waterga": {},
+      "overlays/group11/09141_waterga_underwater": {},
+      "overlays/group11/09142_death_spell": {
         "asm_empty_barrier": 1,
-        "data_names": 21,
-        "func_names": 24,
-        "goto": 1
+        "data_names": 17,
+        "func_names": 11
       },
       "overlays/group11/09144_bio": {},
       "overlays/group11/09145_bio_underwater": {},
-      "overlays/group11/09146": {},
-      "overlays/group11/09147": {},
-      "overlays/group11/09148": {},
-      "overlays/group11/09149": {},
-      "overlays/group11/09150": {
+      "overlays/group11/09146_gravity": {},
+      "overlays/group11/09147_gravity_underwater": {},
+      "overlays/group11/09148_flare": {},
+      "overlays/group11/09149_flare_underwater": {},
+      "overlays/group11/09150_ultima": {
         "goto": 5
       },
       "overlays/group11/09152_cure": {},
-      "overlays/group11/09154": {},
-      "overlays/group11/09156": {},
-      "overlays/group11/09158": {},
-      "overlays/group11/09160": {},
-      "overlays/group11/09161": {},
-      "overlays/group11/09164": {},
-      "overlays/group11/09165": {},
-      "overlays/group11/09168": {
+      "overlays/group11/09154_cura": {},
+      "overlays/group11/09156_curaga": {},
+      "overlays/group11/09160_full_life": {},
+      "overlays/group11/09161_full_life_underwater": {},
+      "overlays/group11/09164_esuna": {},
+      "overlays/group11/09165_esuna_underwater": {},
+      "overlays/group11/09168_dispel": {
         "data_names": 8,
         "pointer_mmio": 1
       },
-      "overlays/group11/09169": {
+      "overlays/group11/09169_dispel_underwater": {
         "data_names": 8,
         "pointer_mmio": 1
       },
-      "overlays/group11/09170": {},
-      "overlays/group11/09171": {},
-      "overlays/group11/09172": {},
-      "overlays/group11/09176": {},
-      "overlays/group11/09177": {},
-      "overlays/group11/09178": {},
-      "overlays/group11/09188": {
+      "overlays/group11/09170_shell": {},
+      "overlays/group11/09171_shell_underwater": {},
+      "overlays/group11/09172_protect": {},
+      "overlays/group11/09177_drain_underwater": {},
+      "overlays/group11/09188_auto_life": {
         "goto": 5
       },
-      "overlays/group11/09190": {
+      "overlays/group11/09190_holy": {
         "goto": 5
       },
       "overlays/group11/09192_valefor_summon": {
@@ -191,183 +152,168 @@
         "func_names": 3
       },
       "overlays/group11/09193_sonic_wings": {},
-      "overlays/group11/09194": {
-        "asm_empty_barrier": 21,
-        "asm_register_pin": 12,
-        "data_names": 35,
-        "func_names": 12,
-        "goto": 5
+      "overlays/group11/09194_energy_ray": {
+        "asm_register_pin": 1,
+        "data_names": 31,
+        "func_names": 10,
+        "goto": 4
       },
-      "overlays/group11/09196": {
-        "data_names": 1,
-        "func_names": 1
+      "overlays/group11/09196_anima_summon": {
+        "data_names": 1
       },
-      "overlays/group11/09197": {
+      "overlays/group11/09197_pain": {
         "asm_register_pin": 1,
         "data_names": 1,
-        "func_names": 3
+        "func_names": 2
       },
-      "overlays/group11/09198": {
+      "overlays/group11/09198_oblivion": {
         "data_names": 12,
         "func_names": 3
       },
-      "overlays/group11/09199": {
-        "data_names": 3,
-        "func_names": 1,
+      "overlays/group11/09199_thors_hammer": {
         "goto": 10
       },
-      "overlays/group11/09203": {},
-      "overlays/group11/09206": {},
-      "overlays/group11/09207": {},
-      "overlays/group11/09208": {
+      "overlays/group11/09203_ixion_dismiss": {},
+      "overlays/group11/09206_shiva_summon": {},
+      "overlays/group11/09207_heavenly_strike": {},
+      "overlays/group11/09208_thors_hammer": {
         "data_names": 1,
         "goto": 11
       },
-      "overlays/group11/09209": {},
-      "overlays/group11/09210": {},
-      "overlays/group11/09212": {
-        "asm_register_pin": 1,
-        "goto": 1,
-        "pointer_null": 2
-      },
-      "overlays/group11/09214": {
+      "overlays/group11/09209_diamond_dust": {},
+      "overlays/group11/09210_shiva_dismiss": {},
+      "overlays/group11/09212_bahamut_summon": {},
+      "overlays/group11/09214_mega_flare": {
         "data_names": 12,
         "func_names": 3
       },
-      "overlays/group11/09215": {},
-      "overlays/group11/09216": {},
-      "overlays/group11/09217": {
+      "overlays/group11/09215_burst_breath": {},
+      "overlays/group11/09216_stream_breath": {},
+      "overlays/group11/09217_breath_emitter": {
         "data_names": 14
       },
-      "overlays/group11/09218": {},
-      "overlays/group11/09220": {},
-      "overlays/group11/09221": {},
-      "overlays/group11/09222": {},
-      "overlays/group11/09223": {},
+      "overlays/group11/09218_shade_breath": {},
+      "overlays/group11/09220_gaze": {},
+      "overlays/group11/09221_sonic_wave": {},
+      "overlays/group11/09222_seed_cannon": {},
+      "overlays/group11/09223_seed_burst": {},
       "overlays/group11/09224_water_spurt": {},
-      "overlays/group11/09226": {},
-      "overlays/group11/09227": {
-        "func_names": 1,
+      "overlays/group11/09226_sonic_boom": {},
+      "overlays/group11/09227_swallow": {
         "offset_deref": 2
       },
-      "overlays/group11/09228": {
+      "overlays/group11/09228_regurgitate": {
         "data_names": 5,
         "func_names": 3
       },
-      "overlays/group11/09229": {
+      "overlays/group11/09229_earthquake": {
         "data_names": 1,
         "func_names": 1,
         "offset_deref": 1
       },
-      "overlays/group11/09230": {
+      "overlays/group11/09230_blast_punch": {
         "data_names": 6,
         "goto": 2
       },
-      "overlays/group11/09231": {},
-      "overlays/group11/09232": {
+      "overlays/group11/09231_rifle": {},
+      "overlays/group11/09232_doom": {
         "asm_register_pin": 2,
         "data_names": 7,
         "func_names": 3,
         "goto": 1
       },
-      "overlays/group11/09233": {},
-      "overlays/group11/09235": {},
+      "overlays/group11/09233_sonic_wave": {},
+      "overlays/group11/09235_flame_ball": {},
       "overlays/group11/09237_bad_breath": {
         "data_names": 6,
         "pointer_literal": 1
       },
-      "overlays/group11/09238": {},
-      "overlays/group11/09239": {
+      "overlays/group11/09238_gastric_juice": {},
+      "overlays/group11/09239_projectile_barrage": {
         "pointer_literal": 1
       },
-      "overlays/group11/09240": {},
       "overlays/group11/09241": {},
-      "overlays/group11/09242": {},
-      "overlays/group11/09243": {},
-      "overlays/group11/09244": {},
-      "overlays/group11/09245": {
+      "overlays/group11/09242_self_destruct": {},
+      "overlays/group11/09243_gnaw": {},
+      "overlays/group11/09244_blades": {},
+      "overlays/group11/09245_heave": {
         "goto": 3
       },
-      "overlays/group11/09246": {
+      "overlays/group11/09246_tail": {
         "asm_register_pin": 1,
         "data_names": 23,
         "goto": 1
       },
-      "overlays/group11/09247": {
+      "overlays/group11/09247_meteor": {
         "goto": 2
       },
       "overlays/group11/09249": {
         "data_names": 2
       },
       "overlays/group11/09250": {
-        "data_names": 4,
-        "func_names": 3
+        "data_names": 4
       },
-      "overlays/group11/09251": {
+      "overlays/group11/09251_electrocute": {
         "goto": 3
       },
-      "overlays/group11/09261": {},
-      "overlays/group11/09265": {},
-      "overlays/group11/09273": {},
-      "overlays/group11/09275": {},
-      "overlays/group11/09277": {},
-      "overlays/group11/09285": {},
-      "overlays/group11/09286": {},
-      "overlays/group11/09287": {},
-      "overlays/group11/09288": {},
-      "overlays/group11/09289": {},
-      "overlays/group11/09290": {},
-      "overlays/group11/09291": {},
-      "overlays/group11/09292": {},
-      "overlays/group11/09293": {},
-      "overlays/group11/09294": {},
-      "overlays/group11/09295": {},
-      "overlays/group11/09296": {},
-      "overlays/group11/09297": {},
+      "overlays/group11/09265_elixir": {},
+      "overlays/group11/09273_antidote": {},
+      "overlays/group11/09275_soft": {},
+      "overlays/group11/09277_eye_drops": {},
+      "overlays/group11/09287_bash": {},
+      "overlays/group11/09288_kilika_boss_appearance": {},
+      "overlays/group11/09289_toxic_cloud": {},
+      "overlays/group11/09290_toxic_spray": {},
+      "overlays/group11/09293_kilika_boss_death": {},
+      "overlays/group11/09294_thwack": {},
+      "overlays/group11/09295_thwack_launch": {},
+      "overlays/group11/09296_fade_death": {},
+      "overlays/group11/09297_sinking_death": {},
       "overlays/group11/09299": {
         "data_names": 9,
         "func_names": 5
       },
-      "overlays/group11/09301": {},
-      "overlays/group11/09304": {},
-      "overlays/group11/09306": {
+      "overlays/group11/09301_burst_death": {},
+      "overlays/group11/09304_spines": {},
+      "overlays/group11/09306_swallow": {
         "data_names": 6
       },
-      "overlays/group11/09307": {},
-      "overlays/group11/09310": {
+      "overlays/group11/09307_regurgitate": {},
+      "overlays/group11/09310_blender": {
         "asm_empty_barrier": 1,
         "asm_register_pin": 1
       },
-      "overlays/group11/09311": {
+      "overlays/group11/09311_liki_orb_death": {
         "pointer_literal": 10
       },
-      "overlays/group11/09313": {
+      "overlays/group11/09313_gatling_gun": {
         "data_names": 2
       },
-      "overlays/group11/09314": {},
-      "overlays/group11/09315": {},
-      "overlays/group11/09316": {
+      "overlays/group11/09314_mana_beam": {},
+      "overlays/group11/09315_karma": {},
+      "overlays/group11/09316_leaping_swing": {
         "data_names": 1,
         "goto": 4
       },
-      "overlays/group11/09317": {
+      "overlays/group11/09317_double_reaper": {
         "goto": 7,
         "offset_deref": 1
       },
-      "overlays/group11/09318": {},
-      "overlays/group11/09319": {},
-      "overlays/group11/09320": {
+      "overlays/group11/09318_stone_gaze": {},
+      "overlays/group11/09319_voodoo": {},
+      "overlays/group11/09320_sonic_tail": {
         "pointer_literal": 8
       },
-      "overlays/group11/09327": {
+      "overlays/group11/09327_nova": {
         "data_names": 12,
         "func_names": 3
       },
-      "overlays/group11/09328": {
+      "overlays/group11/09328_blitzball_rush": {
         "asm_empty_barrier": 1
       },
-      "overlays/group11/09329": {},
-      "overlays/group11/09332": {},
+      "overlays/group11/09330_blind_ball": {},
+      "overlays/group11/09331_mute_ball": {},
+      "overlays/group11/09332_crane": {},
       "overlays/group11/09335": {
         "data_names": 8,
         "offset_deref": 5,
@@ -381,106 +327,100 @@
         "data_names": 33,
         "func_names": 2
       },
-      "overlays/group11/09339": {},
+      "overlays/group11/09339_venom": {},
       "overlays/group11/09341": {
         "goto": 4,
         "pointer_mmio": 1
       },
-      "overlays/group11/09342": {},
-      "overlays/group11/09343": {},
-      "overlays/group11/09344": {},
-      "overlays/group11/09345": {},
-      "overlays/group11/09347": {},
-      "overlays/group11/09348": {},
-      "overlays/group11/09349": {},
-      "overlays/group11/09351": {
+      "overlays/group11/09342_earthquake_cracks": {},
+      "overlays/group11/09343_ochu_dance": {},
+      "overlays/group11/09344_single_shot": {},
+      "overlays/group11/09345_all_targets_volley": {},
+      "overlays/group11/09347_salvage_boss_fade": {},
+      "overlays/group11/09348_ifrit_summon": {},
+      "overlays/group11/09349_meteor_strike": {},
+      "overlays/group11/09351_hellfire": {
         "data_names": 2,
         "func_names": 4
       },
-      "overlays/group11/09352": {},
-      "overlays/group11/09354": {},
-      "overlays/group11/09355": {},
-      "overlays/group11/09356": {
+      "overlays/group11/09352_ifrit_dismiss": {},
+      "overlays/group11/09354_anima_dismiss": {},
+      "overlays/group11/09355_self_destruct": {},
+      "overlays/group11/09356_thrust_kick": {
         "data_names": 2
       },
-      "overlays/group11/09357": {
+      "overlays/group11/09357_flamethrower": {
         "pointer_literal": 1
       },
-      "overlays/group11/09358": {},
+      "overlays/group11/09358_convergence": {},
       "overlays/group11/09360": {},
-      "overlays/group11/09361": {
+      "overlays/group11/09361_cross_cleave": {
         "asm_register_pin": 1,
         "goto": 1
       },
-      "overlays/group11/09362": {},
-      "overlays/group11/09369": {},
-      "overlays/group11/09374": {},
-      "overlays/group11/09376": {},
-      "overlays/group11/09377": {},
-      "overlays/group11/09379": {},
-      "overlays/group11/09380": {},
-      "overlays/group11/09381": {},
-      "overlays/group11/09382": {},
-      "overlays/group11/09383": {},
+      "overlays/group11/09362_quick_fade_death": {},
+      "overlays/group11/09369_flash_death": {},
+      "overlays/group11/09374_fire": {},
+      "overlays/group11/09376_thunder": {},
+      "overlays/group11/09377_water": {},
+      "overlays/group11/09382_curse": {},
       "overlays/group11/09385": {},
-      "overlays/group11/09386": {
+      "overlays/group11/09386_elemental_shift": {
         "goto": 1
       },
-      "overlays/group11/09387": {},
-      "overlays/group11/09391": {},
-      "overlays/group11/09392": {
+      "overlays/group11/09387_vanish_death": {},
+      "overlays/group11/09391_drain_fury": {},
+      "overlays/group11/09392_metamorphosis": {
         "pointer_literal": 2
       },
-      "overlays/group11/09393": {},
-      "overlays/group11/09394": {},
-      "overlays/group11/09395": {
+      "overlays/group11/09393_hellbiter": {},
+      "overlays/group11/09394_metamorphosis": {},
+      "overlays/group11/09395_mega_death": {
         "asm_empty_barrier": 2,
         "asm_register_pin": 2,
         "func_names": 12,
         "offset_deref": 1
       },
-      "overlays/group11/09396": {
+      "overlays/group11/09396_mind_blast": {
         "offset_deref": 1
       },
       "overlays/group11/09397": {},
-      "overlays/group11/09398": {},
-      "overlays/group11/09400": {},
-      "overlays/group11/09401": {},
-      "overlays/group11/09403": {},
-      "overlays/group11/09404": {
+      "overlays/group11/09398_bulldoze": {},
+      "overlays/group11/09400_needles": {},
+      "overlays/group11/09401_needles": {},
+      "overlays/group11/09403_body_splash": {},
+      "overlays/group11/09404_mortar": {
         "pointer_literal": 1
       },
-      "overlays/group11/09405": {},
-      "overlays/group11/09409": {},
+      "overlays/group11/09405_munch": {},
+      "overlays/group11/09409_curse_underwater": {},
       "overlays/group11/09411_baaj_klikk_entry": {},
       "overlays/group11/09412": {
         "func_names": 2
       },
       "overlays/group11/09413": {},
-      "overlays/group11/09414": {},
-      "overlays/group11/09415": {},
-      "overlays/group11/09416": {
+      "overlays/group11/09414_baaj_sahagin": {},
+      "overlays/group11/09415_baaj_dive_splashes": {},
+      "overlays/group11/09416_besaid_splash": {
         "func_names": 2
       },
       "overlays/group11/09418_baaj_platform_collapse": {},
-      "overlays/group11/09419": {
-        "func_names": 2
-      },
-      "overlays/group11/09420": {},
-      "overlays/group11/09421": {},
-      "overlays/group11/09422": {},
-      "overlays/group11/09423": {
+      "overlays/group11/09419_baaj_escape": {},
+      "overlays/group11/09420_baaj_geosgaeno": {},
+      "overlays/group11/09421_pollen": {},
+      "overlays/group11/09422_break": {},
+      "overlays/group11/09423_banish": {
         "goto": 2
       },
-      "overlays/group11/09424": {},
+      "overlays/group11/09424_desperado": {},
       "overlays/group11/09425": {},
-      "overlays/group11/09426": {},
+      "overlays/group11/09426_megiddo_flame": {},
       "overlays/group11/09427": {},
-      "overlays/group11/09428": {
+      "overlays/group11/09428_aqua_breath": {
         "data_names": 2
       },
-      "overlays/group11/09429": {},
-      "overlays/group11/09431": {
+      "overlays/group11/09429_rainbow": {},
+      "overlays/group11/09431_total_annihilation": {
         "asm_empty_barrier": 1,
         "data_names": 5,
         "func_names": 7,
@@ -494,88 +434,81 @@
         "goto": 2
       },
       "overlays/group11/09434_spiral_cut": {},
-      "overlays/group11/09435": {},
-      "overlays/group11/09436": {},
-      "overlays/group11/09437": {
-        "pointer_literal": 4
-      },
-      "overlays/group11/09438": {},
-      "overlays/group11/09439": {},
-      "overlays/group11/09440": {},
-      "overlays/group11/09441": {},
+      "overlays/group11/09435_slice_and_dice": {},
+      "overlays/group11/09436_energy_rain": {},
+      "overlays/group11/09437_blitz_ace": {},
+      "overlays/group11/09438_shooting_star": {},
+      "overlays/group11/09439_dragon_fang": {},
+      "overlays/group11/09440_banishing_blade": {},
+      "overlays/group11/09441_tornado": {},
       "overlays/group11/09442": {},
-      "overlays/group11/09443": {},
-      "overlays/group11/09444": {},
-      "overlays/group11/09445": {},
-      "overlays/group11/09446": {},
-      "overlays/group11/09448": {},
-      "overlays/group11/09455": {},
-      "overlays/group11/09456": {},
-      "overlays/group11/09457": {},
-      "overlays/group11/09458": {},
-      "overlays/group11/09459": {},
-      "overlays/group11/09460": {},
-      "overlays/group11/09461": {},
-      "overlays/group11/09463": {},
-      "overlays/group11/09464": {},
-      "overlays/group11/09465": {},
-      "overlays/group11/09466": {
+      "overlays/group11/09443_panacea": {},
+      "overlays/group11/09444_hot_spurs": {},
+      "overlays/group11/09446_nul_all": {},
+      "overlays/group11/09455_fira_fury": {},
+      "overlays/group11/09456_thundara_fury": {},
+      "overlays/group11/09457_blizzara_fury": {},
+      "overlays/group11/09459_fire_breath": {},
+      "overlays/group11/09460_bad_breath": {},
+      "overlays/group11/09461_stone_breath": {},
+      "overlays/group11/09463_self_destruct": {},
+      "overlays/group11/09464_seed_cannon": {},
+      "overlays/group11/09465_aqua_breath": {},
+      "overlays/group11/09466_nova": {
         "func_names": 3
       },
-      "overlays/group11/09468": {
+      "overlays/group11/09468_sunburst": {
         "goto": 3
       },
-      "overlays/group11/09469": {},
-      "overlays/group11/09470": {
+      "overlays/group11/09469_firaga_fury": {},
+      "overlays/group11/09470_vitality": {
         "func_names": 1,
         "pointer_mmio": 1
       },
-      "overlays/group11/09472": {},
-      "overlays/group11/09473": {},
-      "overlays/group11/09474": {},
-      "overlays/group11/09475": {},
-      "overlays/group11/09476": {},
-      "overlays/group11/09478": {},
-      "overlays/group11/09479": {},
-      "overlays/group11/09483": {},
-      "overlays/group11/09484": {},
-      "overlays/group11/09485": {},
-      "overlays/group11/09486": {},
-      "overlays/group11/09487": {
+      "overlays/group11/09472_hero_drink": {},
+      "overlays/group11/09473_instant_death": {},
+      "overlays/group11/09474_yojimbo_summon": {},
+      "overlays/group11/09475_kozuka": {},
+      "overlays/group11/09476_wakizashi": {},
+      "overlays/group11/09478_zanmato": {},
+      "overlays/group11/09479_yojimbo_dismiss": {},
+      "overlays/group11/09483_thundaga_fury": {},
+      "overlays/group11/09484_blizzaga_fury": {},
+      "overlays/group11/09485_waterga_fury": {},
+      "overlays/group11/09486_demi_fury": {},
+      "overlays/group11/09487_death_fury": {
         "func_names": 14
       },
-      "overlays/group11/09488": {},
-      "overlays/group11/09489": {
+      "overlays/group11/09488_flare_fury": {},
+      "overlays/group11/09489_ultima_fury": {
         "goto": 3
       },
-      "overlays/group11/09490": {},
-      "overlays/group11/09491": {},
-      "overlays/group11/09492": {
+      "overlays/group11/09491_spiral_cut_underwater": {},
+      "overlays/group11/09492_slice_and_dice_underwater": {
         "data_names": 14
       },
-      "overlays/group11/09493": {},
-      "overlays/group11/09494": {},
-      "overlays/group11/09503": {},
-      "overlays/group11/09513": {},
-      "overlays/group11/09514": {},
-      "overlays/group11/09516": {},
-      "overlays/group11/09517": {
+      "overlays/group11/09493_energy_rain_underwater": {},
+      "overlays/group11/09494_blitz_ace_underwater": {},
+      "overlays/group11/09503_panacea_underwater": {},
+      "overlays/group11/09513_gravija": {},
+      "overlays/group11/09514_negation": {},
+      "overlays/group11/09516_shell_entry": {},
+      "overlays/group11/09517_giga_graviton": {
         "pointer_literal": 7
       },
-      "overlays/group11/09518": {},
-      "overlays/group11/09519": {},
+      "overlays/group11/09518_gaze": {},
+      "overlays/group11/09519_gravija": {},
       "overlays/group11/09520": {},
-      "overlays/group11/09521": {},
-      "overlays/group11/09522": {
-        "func_names": 1,
+      "overlays/group11/09521_besaid_beach_spray": {},
+      "overlays/group11/09522_jecht_bomber": {
         "goto": 2
       },
       "overlays/group11/09523_baaj_hall_bursts": {},
-      "overlays/group11/09524": {},
-      "overlays/group11/09525": {
+      "overlays/group11/09524_baaj_fire_spark": {},
+      "overlays/group11/09525_salvage_deck_debris": {
         "data_names": 4
       },
-      "overlays/group11/09526": {
+      "overlays/group11/09526_jecht_beam": {
         "goto": 2
       },
       "overlays/group11/09527": {},
@@ -585,24 +518,24 @@
       "overlays/group11/09530": {
         "func_names": 2
       },
-      "overlays/group11/09531": {
+      "overlays/group11/09531_besaid_swim_wake": {
         "func_names": 2
       },
       "overlays/group11/09532": {},
-      "overlays/group11/09533": {},
-      "overlays/group11/09534": {
+      "overlays/group11/09533_liki_battle_entry": {},
+      "overlays/group11/09534_liki_splash": {
         "func_names": 2
       },
-      "overlays/group11/09535": {},
-      "overlays/group11/09536": {},
-      "overlays/group11/09537": {},
-      "overlays/group11/09538": {},
-      "overlays/group11/09539": {},
-      "overlays/group11/09540": {
+      "overlays/group11/09535_osmose_fury": {},
+      "overlays/group11/09536_bio_fury": {},
+      "overlays/group11/09537_fire_fury": {},
+      "overlays/group11/09538_blizzard_fury": {},
+      "overlays/group11/09539_thunder_fury": {},
+      "overlays/group11/09540_kilika_port_smoke": {
         "func_names": 2
       },
       "overlays/group11/09541": {
-        "func_names": 8
+        "func_names": 6
       },
       "overlays/group11/09542": {
         "func_names": 3
@@ -612,51 +545,47 @@
         "func_names": 5
       },
       "overlays/group11/09551": {},
-      "overlays/group11/09552": {},
-      "overlays/group11/09554": {},
-      "overlays/group11/09555": {},
-      "overlays/group11/09556": {
+      "overlays/group11/09552_jump": {},
+      "overlays/group11/09554_thrust_kick": {},
+      "overlays/group11/09555_magus_sisters_summon": {},
+      "overlays/group11/09556_razzia": {
         "goto": 12
       },
-      "overlays/group11/09557": {
+      "overlays/group11/09557_camisade": {
         "data_names": 18,
         "func_names": 2,
         "goto": 7
       },
-      "overlays/group11/09558": {
+      "overlays/group11/09558_passado": {
         "data_names": 84,
         "goto": 4
       },
-      "overlays/group11/09559": {
-        "data_names": 20,
-        "func_names": 4
-      },
+      "overlays/group11/09559_delta_attack": {},
       "overlays/group11/09563": {},
-      "overlays/group11/09565": {},
-      "overlays/group11/09566": {},
+      "overlays/group11/09565_bingo": {},
+      "overlays/group11/09566_self_destruct": {},
       "overlays/group11/09567": {
         "func_names": 2
       },
-      "overlays/group11/09569": {},
-      "overlays/group11/09570": {},
+      "overlays/group11/09569_megaton": {},
+      "overlays/group11/09570_slime": {},
       "overlays/group11/09571": {
         "func_names": 2
       },
-      "overlays/group11/09572": {},
-      "overlays/group11/09573": {},
-      "overlays/group11/09574": {
+      "overlays/group11/09572_shell_break": {},
+      "overlays/group11/09573_boss_dissolve_death": {},
+      "overlays/group11/09574_blaster": {
+        "func_names": 2
+      },
+      "overlays/group11/09575_blaster": {
         "asm_register_pin": 1,
-        "func_names": 4
+        "func_names": 2
       },
-      "overlays/group11/09575": {
-        "asm_register_pin": 1,
-        "func_names": 5
+      "overlays/group11/09577_anima_summon": {
+        "data_names": 1
       },
-      "overlays/group11/09577": {
-        "data_names": 2
-      },
-      "overlays/group11/09578": {},
-      "overlays/group11/09579": {},
+      "overlays/group11/09578_fire_breath": {},
+      "overlays/group11/09579_aqua_breath": {},
       "overlays/group11/09580": {
         "func_names": 3
       },
@@ -669,83 +598,82 @@
       "overlays/group11/09584": {
         "func_names": 5
       },
-      "overlays/group11/09595": {},
-      "overlays/group11/09598": {},
+      "overlays/group11/09595_gravija": {},
+      "overlays/group11/09598_negation": {},
       "overlays/group11/09605": {
         "data_names": 4,
         "func_names": 3
       },
-      "overlays/group11/09606": {},
-      "overlays/group11/09607": {},
-      "overlays/group11/09608": {},
-      "overlays/group11/09609": {},
-      "overlays/group11/09612": {},
-      "overlays/group11/09613": {
+      "overlays/group11/09606_dissolve_death": {},
+      "overlays/group11/09607_hellfire": {},
+      "overlays/group11/09608_magus_sisters_dismiss": {},
+      "overlays/group11/09609_wakka_reels": {},
+      "overlays/group11/09612_ifrit_summon": {},
+      "overlays/group11/09613_valefor_summon": {
         "data_names": 7,
         "func_names": 3
       },
-      "overlays/group11/09614": {
+      "overlays/group11/09614_ixion_summon": {
         "goto": 6
       },
-      "overlays/group11/09615": {},
-      "overlays/group11/09616": {},
-      "overlays/group11/09617": {
+      "overlays/group11/09615_mighty_guard": {},
+      "overlays/group11/09616_mighty_guard": {},
+      "overlays/group11/09617_triumphant_grasp": {
         "func_names": 1,
         "goto": 7
       },
-      "overlays/group11/09621": {
+      "overlays/group11/09621_ultimate_jecht_shot": {
         "data_names": 49,
         "func_names": 1,
         "goto": 24
       },
-      "overlays/group11/09622": {
+      "overlays/group11/09622_power_wave": {
         "goto": 5
       },
-      "overlays/group11/09629": {
+      "overlays/group11/09629_draw_sword": {
         "goto": 7
       },
-      "overlays/group11/09630": {},
-      "overlays/group11/09631": {},
-      "overlays/group11/09632": {},
-      "overlays/group11/09633": {},
-      "overlays/group11/09634": {},
-      "overlays/group11/09635": {},
-      "overlays/group11/09640": {},
-      "overlays/group11/09641": {
+      "overlays/group11/09630_shiva_summon": {},
+      "overlays/group11/09631_bahamut_summon": {},
+      "overlays/group11/09632_yojimbo_summon": {},
+      "overlays/group11/09633_magus_sisters_summon": {},
+      "overlays/group11/09634_negation": {},
+      "overlays/group11/09635_hellbiter": {},
+      "overlays/group11/09640_ifrit_summon_short": {},
+      "overlays/group11/09641_ixion_summon_short": {
         "func_names": 1,
         "goto": 1
       },
-      "overlays/group11/09642": {
+      "overlays/group11/09642_shiva_summon_short": {
         "pointer_null": 3
       },
-      "overlays/group11/09643": {},
-      "overlays/group11/09644": {},
-      "overlays/group11/09645": {
+      "overlays/group11/09643_bahamut_summon_short": {},
+      "overlays/group11/09644_yojimbo_summon_short": {},
+      "overlays/group11/09645_anima_summon_short": {
         "goto": 1
       },
-      "overlays/group11/09646": {},
-      "overlays/group11/09647": {
+      "overlays/group11/09646_magus_sisters_summon_short": {},
+      "overlays/group11/09647_energy_ray_short": {
         "func_names": 1,
         "goto": 4
       },
-      "overlays/group11/09649": {
+      "overlays/group11/09649_hellfire_short": {
         "data_names": 1
       },
-      "overlays/group11/09650": {},
-      "overlays/group11/09651": {
+      "overlays/group11/09650_diamond_dust_short": {},
+      "overlays/group11/09651_mega_flare_short": {
         "func_names": 3
       },
-      "overlays/group11/09652": {
+      "overlays/group11/09652_oblivion_short": {
         "func_names": 3
       },
-      "overlays/group11/09653": {
-        "func_names": 1,
-        "goto": 9
+      "overlays/group11/09653_thors_hammer_short": {
+        "goto": 7
       },
-      "overlays/group11/09654": {},
-      "overlays/group11/09655": {},
-      "overlays/group11/09656": {},
-      "overlays/group11/09657": {
+      "overlays/group11/09654_zanmato_short": {},
+      "overlays/group11/09655_delta_attack_short": {},
+      "overlays/group11/09656_hellfire_underwater": {},
+      "overlays/group11/09657_thors_hammer_underwater": {
         "goto": 7
       },
       "overlays/group11/09660": {
@@ -755,23 +683,17 @@
         "func_names": 3
       },
       "overlays/group11/09662": {},
-      "overlays/group11/09663": {},
-      "overlays/group11/09664": {},
+      "overlays/group11/09663_snow_flurry_underwater": {},
       "overlays/group11/09665": {},
-      "overlays/group11/09682": {},
-      "overlays/group11/09685": {
-        "func_names": 5
-      },
-      "overlays/group11/09688": {},
-      "overlays/group11/09689": {
+      "overlays/group11/09682_zanarkand_shatter": {},
+      "overlays/group11/09685": {},
+      "overlays/group11/09689_cluster_death": {
         "goto": 9
       },
-      "overlays/group11/09693": {
+      "overlays/group11/09693_power_wave": {
         "goto": 3
       },
-      "overlays/group11/09702": {
-        "func_names": 6
-      },
+      "overlays/group11/09702": {},
       "overlays/group11/09705": {
         "func_names": 5
       },
@@ -783,66 +705,60 @@
         "func_names": 5
       },
       "overlays/group11/09710": {
-        "func_names": 9
+        "func_names": 4
       },
-      "overlays/group11/09711": {
-        "data_names": 2
-      },
-      "overlays/group11/09712": {},
+      "overlays/group11/09711_delta_attack_variant": {},
+      "overlays/group11/09712_delta_attack_variant_short": {},
       "overlays/group11/09713": {
         "asm_empty_barrier": 1,
         "asm_register_pin": 2,
-        "func_names": 24
+        "func_names": 15
       },
-      "overlays/group11/09715": {},
-      "overlays/group11/09716": {},
-      "overlays/group11/09717": {},
-      "overlays/group11/09718": {},
-      "overlays/group11/09719": {},
-      "overlays/group11/09722": {},
-      "overlays/group11/09724": {},
-      "overlays/group11/09725": {},
-      "overlays/group11/09726": {},
-      "overlays/group11/09727": {},
-      "overlays/group11/09728": {},
-      "overlays/group11/09729": {},
-      "overlays/group11/09730": {
+      "overlays/group11/09716_ammes_death": {},
+      "overlays/group11/09717_zanarkand_tanker": {},
+      "overlays/group11/09719_snow_flurry": {},
+      "overlays/group11/09724_ice_gem": {},
+      "overlays/group11/09725_ice_gem_underwater": {},
+      "overlays/group11/09726_lightning_gem": {},
+      "overlays/group11/09727_lightning_gem_underwater": {},
+      "overlays/group11/09729_water_gem_underwater": {},
+      "overlays/group11/09730_farplane_wind": {
         "func_names": 1
       },
-      "overlays/group11/09732": {},
-      "overlays/group11/09733": {},
-      "overlays/group11/09734": {
-        "func_names": 8,
-        "goto": 1
-      },
-      "overlays/group11/09744": {},
-      "overlays/group11/09745": {},
-      "overlays/group11/09746": {},
-      "overlays/group11/09747": {},
-      "overlays/group11/09748": {},
-      "overlays/group11/09749": {},
-      "overlays/group11/09750": {
+      "overlays/group11/09732_zanarkand_overpass_debris": {},
+      "overlays/group11/09733_zanarkand_overpass_flash": {},
+      "overlays/group11/09734_candle_of_life": {},
+      "overlays/group11/09744_extract_power": {},
+      "overlays/group11/09745_extract_mana": {},
+      "overlays/group11/09746_extract_speed": {},
+      "overlays/group11/09747_extract_ability": {},
+      "overlays/group11/09748_immolation": {},
+      "overlays/group11/09749_obliteration": {},
+      "overlays/group11/09750_judgment_day": {
         "func_names": 3
       },
-      "overlays/group11/09751": {},
-      "overlays/group11/09752": {
+      "overlays/group11/09751_separation": {},
+      "overlays/group11/09752_penance_death": {
         "goto": 1
       },
       "overlays/group11/09754": {
         "func_names": 3
       },
-      "overlays/group11/09755": {
-        "func_names": 5
-      },
       "overlays/group11/jp_060": {},
       "overlays/shared": {
-        "asm_empty_barrier": 4,
-        "asm_register_pin": 3,
-        "data_names": 3,
-        "func_names": 12,
-        "goto": 6,
-        "offset_deref": 7,
-        "pointer_mmio": 9
+        "asm_empty_barrier": 46,
+        "asm_plain_mips": 28,
+        "asm_register_pin": 35,
+        "asm_symbol_alias": 73,
+        "asm_system": 2,
+        "asm_vu0_mmi": 290,
+        "data_names": 57,
+        "func_names": 104,
+        "goto": 29,
+        "offset_deref": 26,
+        "pointer_literal": 14,
+        "pointer_mmio": 13,
+        "pointer_null": 5
       },
       "overlays/types": {},
       "src/game": {
