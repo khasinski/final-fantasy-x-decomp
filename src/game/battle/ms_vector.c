@@ -28,7 +28,7 @@ int MsCameraCheckShake(int handle, int endpoint) {
     camera = &g_MsCameras[handle & 0xFF];
     track = &camera->rec[endpoint];
     for (axis = 0; axis < 3; axis++) {
-        if (track->e5B0[axis].mode != 0) {
+        if (track->shake[axis].mode != 0) {
             active = -1;
             break;
         }

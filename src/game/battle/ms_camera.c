@@ -252,8 +252,8 @@ void MsCameraProcess(void)
                         MMI_COPY_VEC_T0(rec->v20, rec->v50);
                         MMI_COPY_VEC_T0(area->v80, rec->v50);
                         for (m = 0; m < 3; m++) {
-                            if (rec->e5B0[m].mode != 0) {
-                                MsShakeParam *sp = &rec->e5B0[m];
+                            if (rec->shake[m].mode != 0) {
+                                MsShakeParam *sp = &rec->shake[m];
                                 float *shake = &rec->v90[m];
 
                                 MsCameraShakeProcess(sp, shake, shake[4]);
@@ -2403,7 +2403,7 @@ void MsCameraShake(int id, int which, int mask, int a, float f, int b, int c, in
         r = &u->rec[which];
         for (i = 0; i < 3; i++) {
             if ((mask >> i) & 1) {
-                MsShakeParam *e = &r->e5B0[i];
+                MsShakeParam *e = &r->shake[i];
                 e->mode = a;
                 e->rnd = d;
                 e->prev = 0.0f;
@@ -2620,7 +2620,7 @@ void MsCameraResetShake(int h, int which) {
         which &= 1;
         r = &u->rec[which];
         for (i = 0; i < 3; i++) {
-            r->e5B0[i].mode = 0;
+            r->shake[i].mode = 0;
             r->v90[i] = 0.0f;
         }
     }

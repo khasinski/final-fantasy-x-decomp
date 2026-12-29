@@ -450,7 +450,7 @@ typedef struct MsCameraTrack { /* 0x5E0 per endpoint in early and US builds, 0x6
     u8 padBC[4];
     MsCameraArea area[4];
     R2Fade fade[3];
-    MsShakeParam e5B0[3];
+    MsShakeParam shake[3];
 #ifdef FFX_BTL_LEGACY
     u8 pad5D4[0x5E0 - 0x5D4];
 #else
