@@ -18,33 +18,33 @@ int DebugCanTakeDamage(int id);
 void Ch_TextureSetAnimTimer(Chr *chr, int value);
 
 extern s8 g_BtlPause;
-int AfterDamageProcess(int a, int b, int id, int *out, int z);
-int MsCheckHitPending(int a, int b, int id);
-int MsDamageCheckDeath(int a, int b, int c, int d);
-int MsBlowProcess(int a, BtlChr *c);
+int AfterDamageProcess(int sourceId, int actionIndex, int id, int *soundTarget, int flags);
+int MsCheckHitPending(int sourceId, int actionIndex, int id);
+int MsDamageCheckDeath(int sourceId, int id, int skipRewards, int motionFlags);
+int MsBlowProcess(int id, BtlChr *c);
 
-int MsSetDamage(int a, int v, int z) {
-    int sp0 = -1;
-    u8 id = a;
-    int r = 0;
+int MsSetDamage(int sourceId, int targetSelector, int flags) {
+    int soundTarget = -1;
+    u8 id = sourceId;
+    int pending = 0;
 
     if (MsBtlChrNumCheck(id)) {
         int i = 0;
         BtlChr *c = MsGetChr(id);
         BattleCommand *cmd = MsGetChrCommand(id);
         u8 sub = cmd->actionIndex;
-        int mask = MsGetChrBit(id, v, 1, 1);
+        int mask = MsGetChrBit(id, targetSelector, 1, 1);
 
         for (; i < 31; i++) {
             if ((mask >> i) & 1) {
-                r += AfterDamageProcess(id, sub, i, &sp0, z) & 1;
+                pending += AfterDamageProcess(id, sub, i, &soundTarget, flags) & 1;
             } else {
-                r += MsCheckHitPending(id, sub, i) & 1;
+                pending += MsCheckHitPending(id, sub, i) & 1;
             }
         }
-        if (r == 0 && c->fAA9 != 0 && c->inputCueIndex != 0xFF && cmd->actionIndex + 1 >= cmd->actionCount) {
-            if (sp0 >= 0) {
-                MsRegSEplay(sp0, 0x3A);
+        if (pending == 0 && c->fAA9 != 0 && c->inputCueIndex != 0xFF && cmd->actionIndex + 1 >= cmd->actionCount) {
+            if (soundTarget >= 0) {
+                MsRegSEplay(soundTarget, 0x3A);
             }
             if (c->params.dieAfterAction != 0) {
                 c->params.currentHp = 0;
@@ -59,7 +59,7 @@ int MsSetDamage(int a, int v, int z) {
             MsDeleteInputCue(id, c->inputCueIndex, 1, 0);
         }
     }
-    return r;
+    return pending;
 }
 
 extern int MsLimitTypeDamageCheck(int, BtlChr *, int, BtlChr *, int, int, int);
@@ -77,12 +77,12 @@ extern int MsSetHitFlagEffect(int, int, int);
 extern char g_MsCtbDamageFmt[];
 #endif
 
-int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flags)
+int AfterDamageProcess(int sourceId, int actionIndex, int id, int *soundTarget, int flags)
 {
     int i;
     int ret;
     int diff_chr;
-    int old_sleep;
+    int old_poison;
     int old_zombie;
     int old_darkness;
     int old_silence;
@@ -155,17 +155,17 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
             BtlDamageEntry *hit = &slot->ent[slot->first];
             hp_dmg = 0;
             if (!(flags & 8)) {
-                s8 st = hit->hitKind;
-                u8 b2 = hit->effectFlags;
+                s8 hitKind = hit->hitKind;
+                u8 effectFlags = hit->effectFlags;
                 int j;
                 int old_dead, old_stone, old_blow;
                 u8 old_regen;
-                switch (st) {
+                switch (hitKind) {
                 case 1:
-                    MsNumberRegist(id, 3, 0, 0, 1, b2, 0x81);
+                    MsNumberRegist(id, 3, 0, 0, 1, effectFlags, 0x81);
                     break;
                 case 2:
-                    MsNumberRegist(id, 4, 0, 0, 2, b2, 0x81);
+                    MsNumberRegist(id, 4, 0, 0, 2, effectFlags, 0x81);
                     break;
                 }
                 MsLimitTypeDamageCheck(sourceId, src_chr, id, chr, hit->value[0], hit->baseDamage, slot->raisesOverdrive);
@@ -175,14 +175,14 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                         switch (j) {
                         case 0:
                             hp_dmg += val;
-                            MsSubHP(id, chr, val, hit->value[1], st, b2, 0x81);
+                            MsSubHP(id, chr, val, hit->value[1], hitKind, effectFlags, 0x81);
                             chr->overkillRemaining -= val;
                             break;
                         case 1:
-                            MsSubMP(id, chr, val, hit->value[0], st, b2, 0x81);
+                            MsSubMP(id, chr, val, hit->value[0], hitKind, effectFlags, 0x81);
                             break;
                         case 2:
-                            MsSubCTB(id, chr, val, st, b2, 0x81);
+                            MsSubCTB(id, chr, val, hitKind, effectFlags, 0x81);
 #if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
                             printf(g_MsCtbDamageFmt, id, val, chr->params.ctb);
 #endif
@@ -197,7 +197,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                 old_regen = chr->params.statusTurns[BTL_REGEN];
                 old_blow = (chr->params.statusFlags2 >> BTL_ST2_EJECT) & 1;
                 old_stone = (chr->params.statusFlags >> BTL_ST_STONE) & 1;
-                old_sleep = (chr->params.statusFlags >> BTL_ST_POISON) & 1;
+                old_poison = (chr->params.statusFlags >> BTL_ST_POISON) & 1;
                 old_zombie = (chr->params.statusFlags >> BTL_ST_ZOMBIE) & 1;
                 old_threat = (chr->params.statusFlags >> BTL_ST_THREATEN) & 1;
                 chr->params.statusFlags = hit->statusFlags;
@@ -224,7 +224,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                 }
                 slot->processingFlags |= 1;
                 if ((chr->params.abilityFlags[0] >> BTL_AB0_AUTO_MED) & 1) {
-                    MsAutoCureProcess(id, chr, sourceId, old_sleep, old_zombie, old_darkness, old_silence);
+                    MsAutoCureProcess(id, chr, sourceId, old_poison, old_zombie, old_darkness, old_silence);
                 }
                 if (hp_dmg > 0 && ((chr->params.abilityFlags[0] >> BTL_AB0_AUTO_POTION) & 1)) {
                     MsAutoPotionProcess(id, chr, sourceId);
@@ -245,7 +245,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
             if (!(flags & 0x10)) {
                 MsStatusEffectCheck(id);
                 if (MsSetHitFlagEffect(sourceId, id, hit->hitFlags) != 0) {
-                    *out = id;
+                    *soundTarget = id;
                 }
             }
             if (slot->first < slot->count) {
@@ -288,13 +288,13 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
     return ret;
 }
 
-int MsCheckHitPending(int a, int b, int id) {
+int MsCheckHitPending(int sourceId, int actionIndex, int id) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     BtlDamageSlot *p = c->damage;
     int i;
     for (i = 1; i >= 0; i--, p++) {
-        if (p->id == a && p->sub == b) {
+        if (p->id == sourceId && p->sub == actionIndex) {
             r |= p->first < p->count;
         }
     }
@@ -329,12 +329,12 @@ void MsSetChrMovePos(int id, BtlChr *c) {
 
 void MsSetChrMovePos(int id, BtlChr *c);
 
-void MsDamageSetMotion(int a, int kind, int arg)
+void MsDamageSetMotion(int targetId, int kind, int motionFlags)
 {
     int mot = -1;
-    BtlChr *c = MsGetChr((u8)a);
+    BtlChr *c = MsGetChr((u8)targetId);
     int id = c->damageChr;
-    int loop;
+    int trackMotion;
     int reset_pos;
 
     c = MsGetChr(id);
@@ -351,7 +351,7 @@ void MsDamageSetMotion(int a, int kind, int arg)
 #endif
     }
     if (c->condition.bytes.stone == 0) {
-        loop = 1;
+        trackMotion = 1;
         reset_pos = 1;
         switch (kind) {
         case 1:
@@ -414,12 +414,12 @@ void MsDamageSetMotion(int a, int kind, int arg)
             break;
         case 11:
             mot = 0;
-            loop = 0;
+            trackMotion = 0;
             break;
         default:
             if (c->fDA != 0) {
                 mot = 0;
-                loop = 0;
+                trackMotion = 0;
             }
             break;
         }
@@ -431,7 +431,7 @@ void MsDamageSetMotion(int a, int kind, int arg)
             if (reset_pos != 0) {
                 MsResetChrPos(id, c);
             }
-            MsSetMotion(id, mot, loop, 0, arg, 0, 0);
+            MsSetMotion(id, mot, trackMotion, 0, motionFlags, 0, 0);
         }
         c->fDA = 0;
     } else {
@@ -443,12 +443,12 @@ void MsDamageSetMotion(int a, int kind, int arg)
 #elif !defined(FFX_BTL_LEGACY)
         if (c->actionSourceId == id) {
             if (id == 5) {
-                MsSetMotion(0x1D, 0, 1, 0, arg, 0, 0);
+                MsSetMotion(0x1D, 0, 1, 0, motionFlags, 0, 0);
             }
             MsAttachWeapon(id, 0);
         }
 #endif
-        MsSetMotion(id, 0x38, 1, 0, arg, 0, 0);
+        MsSetMotion(id, 0x38, 1, 0, motionFlags, 0, 0);
         c->adjustPos = 0;
     }
 #ifdef FFX_TARGET_JP
@@ -460,8 +460,8 @@ attach_weapon:
 #endif
 }
 
-void MsSetDamageMotion(int a, int kind, int arg) {
-    u8 id = a;
+void MsSetDamageMotion(int sourceId, int targetSelector, int reaction) {
+    u8 id = sourceId;
     int sub;
     int mask;
     int i;
@@ -473,7 +473,7 @@ void MsSetDamageMotion(int a, int kind, int arg) {
         MsGetChr(id);
         i = 0;
         sub = MsGetChrCommand(id)->actionIndex;
-        mask = MsGetChrBit(id, kind, 1, 1);
+        mask = MsGetChrBit(id, targetSelector, 1, 1);
         for (; i < 31; i++) {
             if (!((mask >> i) & 1)) {
                 continue;
@@ -488,7 +488,7 @@ void MsSetDamageMotion(int a, int kind, int arg) {
             s = c->damage;
             for (k = 0; k < 2; k++, s++) {
                 if (s->id == id && s->sub == sub) {
-                    MsDamageSetMotion(i, arg, 1);
+                    MsDamageSetMotion(i, reaction, 1);
                 }
             }
         }
@@ -496,85 +496,85 @@ void MsSetDamageMotion(int a, int kind, int arg) {
 }
 
 void MsSetDeathProcess(int id, BtlChr *c);
-void MsDeathTerminate(int a, BtlChr *c);
-void MsProvOff(int a);
-int MsAutoRelifeProcess(int a, BtlChr *c, int d, u32 flags);
-int MsAutoPhenixProcess(int id, BtlChr *b, int c);
-int MsSetDeath(int id, int arg1);
+void MsDeathTerminate(int id, BtlChr *c);
+void MsProvOff(int provokerId);
+int MsAutoRelifeProcess(int id, BtlChr *c, int sourceId, u32 flags);
+int MsAutoPhenixProcess(int id, BtlChr *unusedChr, int sourceId);
+int MsSetDeath(int id, int motionFlags);
 
-int MsDamageCheckDeath(int a, int b, int c, int d) {
+int MsDamageCheckDeath(int sourceId, int id, int skipRewards, int motionFlags) {
     int ret = 0;
-    BtlChr *ca = MsGetChr(a);
-    BtlChr *cb = MsGetChr(b);
-    int mode = ((cb->params.statusFlags2 >> BTL_ST2_EJECT) & 1) ? 2 : (cb->params.currentHp <= 0);
+    BtlChr *source = MsGetChr(sourceId);
+    BtlChr *target = MsGetChr(id);
+    int mode = ((target->params.statusFlags2 >> BTL_ST2_EJECT) & 1) ? 2 : (target->params.currentHp <= 0);
 
-    if (cb->inUse != 0 && mode != 0 && cb->condition.bytes.death == 0) {
-        cb->params.deathStatus = cb->params.deathCause ? cb->params.deathCause : (mode == 2);
-        cb->params.deathMode = mode;
-        cb->deathSourceId = a;
-        ca->params.f39D = 0;
-        if (cb->condition.bytes.escaped != 0 && cb->condition.bytes.stone != 0) {
-            cb->condition.bytes.fA8F = 1;
+    if (target->inUse != 0 && mode != 0 && target->condition.bytes.death == 0) {
+        target->params.deathStatus = target->params.deathCause ? target->params.deathCause : (mode == 2);
+        target->params.deathMode = mode;
+        target->deathSourceId = sourceId;
+        source->params.f39D = 0;
+        if (target->condition.bytes.escaped != 0 && target->condition.bytes.stone != 0) {
+            target->condition.bytes.fA8F = 1;
         }
-        if (MsGetRamChrMonster(b) != 0 && c == 0) {
+        if (MsGetRamChrMonster(id) != 0 && skipRewards == 0) {
             u16 cap;
-            MsSetMonsterCheck(cb->chrNum, MsGetSaveMonsterDefeat());
-            cap = cb->params.captureId;
-            if (cb->captureOnDeath != 0) {
-                cb->captureOnDeath = MsMonsterCapture(b, cap);
+            MsSetMonsterCheck(target->chrNum, MsGetSaveMonsterDefeat());
+            cap = target->params.captureId;
+            if (target->captureOnDeath != 0) {
+                target->captureOnDeath = MsMonsterCapture(id, cap);
             }
 #ifndef FFX_BTL_LEGACY
-            cb->captureResult = cb->captureOnDeath;
+            target->captureResult = target->captureOnDeath;
 #endif
             btl.defeatedMonsters++;
-            MsSaveAddInfoData(a, 1);
-            if (cb->overkillRemaining <= 0 && btl.noOverkill == 0) {
-                cb->overkillAchieved = 1;
-                MsNumberRegist(b, 5, -1, -1, 0, 0, 0x81);
+            MsSaveAddInfoData(sourceId, 1);
+            if (target->overkillRemaining <= 0 && btl.noOverkill == 0) {
+                target->overkillAchieved = 1;
+                MsNumberRegist(id, 5, -1, -1, 0, 0, 0x81);
             }
         } else {
-            cb->captureOnDeath = 0;
+            target->captureOnDeath = 0;
         }
-        MsSaveAddInfoData(b, 2);
+        MsSaveAddInfoData(id, 2);
         {
-            u16 d6 = cb->params.statusFlags2;
-            cb->condition.bytes.death = 1;
-            MsProvOff(b);
-            MsThreatOff(b, cb);
-            MsClearStatus(b, 0);
-            if (MsGetRamChrSummon(b) != 0) {
-                cb->params.overdrive = 0;
+            u16 savedFlags2 = target->params.statusFlags2;
+            target->condition.bytes.death = 1;
+            MsProvOff(id);
+            MsThreatOff(id, target);
+            MsClearStatus(id, 0);
+            if (MsGetRamChrSummon(id) != 0) {
+                target->params.overdrive = 0;
             }
-            cb->params.statusFlags |= 1;
-            if (cb->params.doublecast != 0) {
-                BattleCommand *cmd = MsGetChrCommand2(b);
+            target->params.statusFlags |= 1;
+            if (target->params.doublecast != 0) {
+                BattleCommand *cmd = MsGetChrCommand2(id);
                 if (cmd != 0) {
                     cmd->actionCount = cmd->actionIndex + 1;
                 }
             }
-            MsCleanInputCue(b, 1);
-            MsCleanCommandCue(b, 1);
-            if (cb->deathPattern != 0) {
-                cb->participation.bytes.active = 0;
+            MsCleanInputCue(id, 1);
+            MsCleanCommandCue(id, 1);
+            if (target->deathPattern != 0) {
+                target->participation.bytes.active = 0;
             }
-            MsActionRequest(b, a, 4, 0, 1, 0);
-            if (c == 0) {
-                MsGetItem(a, cb, cb->items, cb->overkillAchieved, d6);
+            MsActionRequest(id, sourceId, 4, 0, 1, 0);
+            if (skipRewards == 0) {
+                MsGetItem(sourceId, target, target->items, target->overkillAchieved, savedFlags2);
             }
             if (mode == 1) {
-                if (MsAutoRelifeProcess(b, cb, a, d6) != 0) {
-                    MsAutoPhenixProcess(b, cb, a);
+                if (MsAutoRelifeProcess(id, target, sourceId, savedFlags2) != 0) {
+                    MsAutoPhenixProcess(id, target, sourceId);
                 }
             }
-            MsLimitTypeDeathCheck(a, ca, b, cb);
-            ret = MsSetDeath(b, d);
-            MsSetChrWeak(b, -1);
+            MsLimitTypeDeathCheck(sourceId, source, id, target);
+            ret = MsSetDeath(id, motionFlags);
+            MsSetChrWeak(id, -1);
         }
     }
     return ret;
 }
 
-int MsSetDeath(int id, int arg1) {
+int MsSetDeath(int id, int motionFlags) {
     int ret = 0;
     BtlChr *c = MsGetChr(id);
 
@@ -591,7 +591,7 @@ int MsSetDeath(int id, int arg1) {
             switch (c->f109) {
             case 1:
                 if (c->condition.bytes.escaped) {
-                    MsSetMotion(id, 0x39, 1, 0, arg1, 0, 0);
+                    MsSetMotion(id, 0x39, 1, 0, motionFlags, 0, 0);
                 } else {
                     MsDeathTerminate(id, c);
                 }
@@ -603,15 +603,15 @@ int MsSetDeath(int id, int arg1) {
             default:
                 if (c->condition.bytes.escaped && c->condition.bytes.stone) {
                     MsStoneRegist(id);
-                    MsSetMotion(id, 0x3A, 1, 0, arg1, 0, 0);
+                    MsSetMotion(id, 0x3A, 1, 0, motionFlags, 0, 0);
                 } else if (c->condition.bytes.escaped) {
-                    MsSetMotion(id, 0x39, 1, 0, arg1, 0, 0);
+                    MsSetMotion(id, 0x39, 1, 0, motionFlags, 0, 0);
                 } else if (c->captureOnDeath) {
                     MsDeathEffectStart(id, 2);
-                    MsSetMotion(id, 0x40, 1, 0, arg1, 0, 0);
+                    MsSetMotion(id, 0x40, 1, 0, motionFlags, 0, 0);
                 } else {
                     MsDeathEffectStart(id, c->deathPattern);
-                    MsSetMotion(id, 8, 1, 0, arg1, 0, 0);
+                    MsSetMotion(id, 8, 1, 0, motionFlags, 0, 0);
                 }
                 break;
             }
@@ -652,18 +652,18 @@ void MsSetDeathProcess(int id, BtlChr *c) {
     c->directionChangeFlag = 0;
 }
 
-void MsDeathTerminate(int a, BtlChr *c) {
+void MsDeathTerminate(int id, BtlChr *c) {
 #ifdef FFX_TARGET_SEP28
     if (g_BtlDebugTrace != 0) {
-        printf(g_MsDeathTerminateFmt, a);
+        printf(g_MsDeathTerminateFmt, id);
     }
 #endif
     if (c->deathEffectActive == 0) {
         c->dying = 0;
     }
     c->deathLevel = 1;
-    MsStatusEffectCheck(a);
-    MsResetBindEffect(a);
+    MsStatusEffectCheck(id);
+    MsResetBindEffect(id);
 }
 
 void MsSetEternalRelife(BtlChr *c) {
@@ -712,42 +712,42 @@ void MsRelife(int id, BtlChr *c, int full) {
     }
 }
 
-void MsSetEscapeFlag(int a, BtlChr *chr, int on) {
+void MsSetEscapeFlag(int id, BtlChr *chr, int on) {
     if (on == 0) {
         chr->condition.bytes.escaped = 0;
         chr->participation.bytes.active = 1;
-        MsSetChrVisibleAppear(a, 1);
+        MsSetChrVisibleAppear(id, 1);
     } else {
         chr->condition.bytes.escaped = 1;
         chr->participation.bytes.active = 0;
     }
 }
 
-void MsSetEscapeFlagAll(int a) {
+void MsSetEscapeFlagAll(int on) {
     int i;
     for (i = 0; i < 0x12; i++) {
-        MsSetEscapeFlag(i, MsGetChr(i), a);
+        MsSetEscapeFlag(i, MsGetChr(i), on);
     }
 }
 
-int MsLimitStatusProcess(int a, BtlChr *c, int b) {
+int MsLimitStatusProcess(int id, BtlChr *c, int buffs) {
     int old_hp = c->params.specialBuffs & 1;
     int old_mp = (c->params.specialBuffs >> 1) & 1;
     int force;
     int chg;
 
-    if (b < 0) {
+    if (buffs < 0) {
         force = 1;
-        b = c->params.specialBuffs;
+        buffs = c->params.specialBuffs;
     } else {
-        c->params.specialBuffs = b;
+        c->params.specialBuffs = buffs;
         force = 0;
     }
     chg = 0;
-    if ((b & 1) && (old_hp == 0 || force != 0)) {
+    if ((buffs & 1) && (old_hp == 0 || force != 0)) {
         c->params.maxHp = MsCheckRange(c->params.baseMaxHp * 2, 0, ((c->params.abilityFlags[1] >> BTL_AB1_BREAK_HP_LIMIT) & 1) ? 0x1869F : 0x270F);
         chg = 1;
-    } else if ((old_hp != 0 || force != 0) && !(b & 1)) {
+    } else if ((old_hp != 0 || force != 0) && !(buffs & 1)) {
         c->params.maxHp = c->params.baseMaxHp;
         chg = 1;
     }
@@ -755,10 +755,10 @@ int MsLimitStatusProcess(int a, BtlChr *c, int b) {
         c->params.currentHp = MsCheckRange(c->params.currentHp, 0, c->params.maxHp);
     }
     chg = 0;
-    if (((b >> 1) & 1) && (old_mp == 0 || force != 0)) {
+    if (((buffs >> 1) & 1) && (old_mp == 0 || force != 0)) {
         chg = 1;
         c->params.maxMp = MsCheckRange(c->params.baseMaxMp * 2, 0, ((c->params.abilityFlags[1] >> BTL_AB1_BREAK_MP_LIMIT) & 1) ? 0x270F : 0x3E7);
-    } else if ((old_mp != 0 || force != 0) && !((b >> 1) & 1)) {
+    } else if ((old_mp != 0 || force != 0) && !((buffs >> 1) & 1)) {
         c->params.maxMp = c->params.baseMaxMp;
         chg = 1;
     }
@@ -768,27 +768,27 @@ int MsLimitStatusProcess(int a, BtlChr *c, int b) {
     return 0;
 }
 
-int MsBlowProcess(int a, BtlChr *c) {
+int MsBlowProcess(int id, BtlChr *c) {
     int r;
     if ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) {
         r = 1;
-        MsSetEscapeFlag(a, c, 1);
+        MsSetEscapeFlag(id, c, 1);
     } else {
         r = 0;
-        MsRelife(a, c, 1);
+        MsRelife(id, c, 1);
     }
     return r;
 }
 
-int MsAliveProcess(int a, BtlChr *c, int unused) {
+int MsAliveProcess(int id, BtlChr *c, int unused) {
     int r;
     if ((c->params.statusFlags & 1) != 0) {
         c->params.currentHp = 0;
         r = 1;
     } else {
-        MsRelife(a, c, 1);
+        MsRelife(id, c, 1);
         r = 0;
-        MsSetVoiceCheck(a, 10, 1, 0, 0);
+        MsSetVoiceCheck(id, 10, 1, 0, 0);
     }
     return r;
 }
@@ -817,13 +817,13 @@ int MsStoneProcess(int id, BtlChr *chr)
     return result;
 }
 
-void MsProvOff(int a) {
+void MsProvOff(int provokerId) {
     int i;
     BtlChr *c;
     for (i = 0; i < 31; i++) {
         c = MsGetChr(i);
         if ((c->params.statusFlags >> BTL_ST_PROVOKE) & 1) {
-            if (c->params.provokerId == a) {
+            if (c->params.provokerId == provokerId) {
                 c->params.statusFlags &= ~0x400;
             }
         }
@@ -920,9 +920,9 @@ void MsOrderInit(void) {
     g_BtlOrderCount = 0;
 }
 
-void MsOrderRegist(int v) {
+void MsOrderRegist(int id) {
     if (g_BtlOrderCount < 31) {
-        g_BtlOrders[g_BtlOrderCount++] = v;
+        g_BtlOrders[g_BtlOrderCount++] = id;
     }
 }
 
@@ -933,24 +933,24 @@ int MsOrderKey(int id) {
     return id + 0x10000;
 }
 
-u8 *MsOrderCalc(int *out) {
+u8 *MsOrderCalc(int *outCount) {
     int i;
     int j;
     int best;
-    int m;
-    int v;
+    int bestKey;
+    int key;
     u8 t;
 
-    if (out != 0) {
-        *out = g_BtlOrderCount;
+    if (outCount != 0) {
+        *outCount = g_BtlOrderCount;
     }
     for (i = 0; i < g_BtlOrderCount - 1; i++) {
         best = i;
-        m = MsOrderKey(g_BtlOrders[i]);
+        bestKey = MsOrderKey(g_BtlOrders[i]);
         for (j = i + 1; j < g_BtlOrderCount; j++) {
-            v = MsOrderKey(g_BtlOrders[j]);
-            if (v < m) {
-                m = v;
+            key = MsOrderKey(g_BtlOrders[j]);
+            if (key < bestKey) {
+                bestKey = key;
                 best = j;
             }
         }
@@ -973,52 +973,52 @@ int DebugCanTakeDamage(int id) {
     return r;
 }
 
-void MsSubHP(int a, BtlChr *c, int n, int x, int y, int flags, int z) {
-    if ((flags & 1) != 0) {
-        MsNumberRegist(a, 0, n, x, y, flags, z);
+void MsSubHP(int id, BtlChr *c, int hp, int mp, int hitKind, int effectFlags, int displayFlags) {
+    if ((effectFlags & 1) != 0) {
+        MsNumberRegist(id, 0, hp, mp, hitKind, effectFlags, displayFlags);
     }
-    if (DebugCanTakeDamage(a) != 0) {
-        c->params.currentHp -= n;
+    if (DebugCanTakeDamage(id) != 0) {
+        c->params.currentHp -= hp;
         c->params.currentHp = MsCheckRange(c->params.currentHp, 0, c->params.maxHp);
     }
 }
 
-void MsSubMP(int a, BtlChr *c, int n, int x, int y, int flags, int z) {
-    if ((flags & 2) != 0) {
-        MsNumberRegist(a, 1, n, x, y, flags, z);
+void MsSubMP(int id, BtlChr *c, int mp, int hp, int hitKind, int effectFlags, int displayFlags) {
+    if ((effectFlags & 2) != 0) {
+        MsNumberRegist(id, 1, mp, hp, hitKind, effectFlags, displayFlags);
     }
-    if (DebugCanTakeDamage(a) != 0) {
-        c->params.currentMp -= n;
+    if (DebugCanTakeDamage(id) != 0) {
+        c->params.currentMp -= mp;
         c->params.currentMp = MsCheckRange(c->params.currentMp, 0, c->params.maxMp);
     }
 }
 
-void MsSubCTB(int a, BtlChr *c, int n, int x, int y, int z) {
-    if ((y & 4) != 0) {
-        MsNumberRegist(a, 2, n, n, x, y, z);
+void MsSubCTB(int id, BtlChr *c, int delay, int hitKind, int effectFlags, int displayFlags) {
+    if ((effectFlags & 4) != 0) {
+        MsNumberRegist(id, 2, delay, delay, hitKind, effectFlags, displayFlags);
     }
 #ifdef FFX_BTL_EARLY
-    c->params.ctb += n;
+    c->params.ctb += delay;
     c->params.ctb = MsCheckRange(c->params.ctb, 0, 0xFF);
 #else
-    c->params.ctb = MsCheckRange(c->params.ctb + n, 0, 0xFF);
+    c->params.ctb = MsCheckRange(c->params.ctb + delay, 0, 0xFF);
 #endif
 }
 
-int MsCalcCostCTB(BattleCommand *e) {
-    BattleAction sp0;
-    BattleActionData *t = 0;
+int MsCalcCostCTB(BattleCommand *command) {
+    BattleAction action;
+    BattleActionData *selected = 0;
 
-    if (e != 0) {
-        BattleAction *p = e->actions;
-        int id = e->id;
+    if (command != 0) {
+        BattleAction *p = command->actions;
+        int id = command->id;
         BtlChr *c;
         u16 *cmd_p;
         int done;
         int i;
 
-        sp0.commandIds[1] = 0xFF;
-        sp0.targets = p->targets;
+        action.commandIds[1] = 0xFF;
+        action.targets = p->targets;
         c = MsGetChr(id);
         cmd_p = &p->commandIds[0];
         done = 0;
@@ -1042,8 +1042,8 @@ int MsCalcCostCTB(BattleCommand *e) {
                     cmd = 0x3028;
                 }
 #endif
-                sp0.commandIds[0] = cmd;
-                res = MsGetCommand(id, 0, -1, &sp0, 0);
+                action.commandIds[0] = cmd;
+                res = MsGetCommand(id, 0, -1, &action, 0);
                 switch (cmd) {
                 case 0x3029:
                     done = 1;
@@ -1058,7 +1058,7 @@ int MsCalcCostCTB(BattleCommand *e) {
                     break;
                 }
                 if (res != 0) {
-                    t = res;
+                    selected = res;
                 }
                 if (done != 0) {
                     break;
@@ -1066,103 +1066,103 @@ int MsCalcCostCTB(BattleCommand *e) {
             }
         }
     }
-    if (t != 0 && t->ctbRank != 0) {
-        return t->ctbRank;
+    if (selected != 0 && selected->ctbRank != 0) {
+        return selected->ctbRank;
     }
     return 3;
 }
 
-void MsCalcDamageCTB(BattleCommand *e, int *ctb, int arg2, u8 *p3, u8 *p4) {
+void MsCalcDamageCTB(BattleCommand *command, int *ctb, int rank, u8 *hasteTurns, u8 *slowTurns) {
     int i = 0;
     int j;
-    int id = e->id;
-    BtlChr *ca = MsGetChr(id);
+    int id = command->id;
+    BtlChr *caster = MsGetChr(id);
 
-    for (; i < e->actionCount; i++) {
-        BattleActionData *cmd = MsGetCommand(id, 0, -1, &e->actions[i], 0);
+    for (; i < command->actionCount; i++) {
+        BattleActionData *cmd = MsGetCommand(id, 0, -1, &command->actions[i], 0);
         if (cmd != 0) {
-            int flg;
-            int v40;
-            int v44;
+            int useWeapon;
+            int formula;
+            int power;
             int targets;
 
             if ((cmd->flags >> 18) & 1) {
-                v40 = ca->params.damageFormula;
-                flg = 1;
-                v44 = ca->params.attackPower;
+                formula = caster->params.damageFormula;
+                useWeapon = 1;
+                power = caster->params.attackPower;
             } else {
-                flg = 0;
-                v40 = cmd->damageFormula;
-                v44 = cmd->power;
+                useWeapon = 0;
+                formula = cmd->damageFormula;
+                power = cmd->power;
             }
-            targets = e->actions[i].targets;
+            targets = command->actions[i].targets;
             for (j = 0; j < 31; j++) {
                 if (((targets >> j) & 1) && ctb[j] >= 0) {
-                    int v_s7 = 0;
-                    int v_fp;
+                    int haste = 0;
+                    int slow;
                     int mul;
                     int old_ctb;
-                    BtlChr *cb = MsGetChr(j);
+                    BtlChr *target = MsGetChr(j);
 
-                    cb->params.hpBeforeDamage = cb->params.currentHp;
-                    cb->params.mpBeforeDamage = cb->params.currentMp;
-                    cb->params.ctbBeforeDamage = cb->params.ctb;
-                    if (cmd->status.rate[23] != 0 || (ca->params.attackStatus.rate[23] != 0 && flg != 0)) {
-                        int c2 = ca->params.attackStatus.turns[BTL_HASTE];
-                        v_s7 = cmd->status.turns[BTL_HASTE];
-                        if (v_s7 < c2) {
-                            v_s7 = flg ? c2 : v_s7;
+                    target->params.hpBeforeDamage = target->params.currentHp;
+                    target->params.mpBeforeDamage = target->params.currentMp;
+                    target->params.ctbBeforeDamage = target->params.ctb;
+                    if (cmd->status.rate[23] != 0 || (caster->params.attackStatus.rate[23] != 0 && useWeapon != 0)) {
+                        int weaponHaste = caster->params.attackStatus.turns[BTL_HASTE];
+                        haste = cmd->status.turns[BTL_HASTE];
+                        if (haste < weaponHaste) {
+                            haste = useWeapon ? weaponHaste : haste;
                         }
                     }
-                    v_fp = 0;
-                    if (cmd->status.rate[24] != 0 || (ca->params.attackStatus.rate[24] != 0 && flg != 0)) {
-                        int c3 = ca->params.attackStatus.turns[BTL_SLOW];
-                        v_fp = cmd->status.turns[BTL_SLOW];
-                        if (v_fp < c3) {
-                            v_fp = flg ? c3 : v_fp;
+                    slow = 0;
+                    if (cmd->status.rate[24] != 0 || (caster->params.attackStatus.rate[24] != 0 && useWeapon != 0)) {
+                        int weaponSlow = caster->params.attackStatus.turns[BTL_SLOW];
+                        slow = cmd->status.turns[BTL_SLOW];
+                        if (slow < weaponSlow) {
+                            slow = useWeapon ? weaponSlow : slow;
                         }
                     }
                     mul = ((cmd->flags >> 14) & 1) ? 2 : ((cmd->flags >> 13) & 1);
                     if (mul != 0) {
-                        int rom = MsGetRomCTBcount(cb->params.agility) * 3;
-                        ctb[j] += (rom * mul) / 2;
+                        int delay = MsGetRomCTBcount(target->params.agility) * 3;
+                        ctb[j] += (delay * mul) / 2;
                     }
-                    if (cmd->status.rate[BTL_ST_THREATEN] != 0 || (ca->params.attackStatus.rate[BTL_ST_THREATEN] != 0 && flg != 0)) {
-                        ctb[j] = ca->params.ctb + MsGetNextCTB(ca, arg2, ca->params.statusTurns[BTL_HASTE], ca->params.statusTurns[BTL_SLOW]);
-                        p3[j] = 0;
-                        p4[j] = 0;
+                    if (cmd->status.rate[BTL_ST_THREATEN] != 0 || (caster->params.attackStatus.rate[BTL_ST_THREATEN] != 0 && useWeapon != 0)) {
+                        ctb[j] = caster->params.ctb + MsGetNextCTB(caster, rank, caster->params.statusTurns[BTL_HASTE], caster->params.statusTurns[BTL_SLOW]);
+                        hasteTurns[j] = 0;
+                        slowTurns[j] = 0;
                     }
                     old_ctb = ctb[j];
                     if (cmd->damageFlags & 4) {
-                        ctb[j] += MsCalcDamageCommand(ca, cb, cmd, v40, v44, cb->params.statusFlags, 4, 0, 0, 0, 0);
+                        ctb[j] += MsCalcDamageCommand(caster, target, cmd, formula, power, target->params.statusFlags, 4, 0, 0, 0, 0);
                         if (ctb[j] < 0) {
                             ctb[j] = 0;
                         }
                     }
-                    if (v_s7 != 0) {
+                    if (haste != 0) {
                         if ((cmd->attackFlags >> 5) & 1) {
-                            if (p3[j] < 0xFF) {
-                                p3[j] = MsCheckRange(p3[j] - v_s7, 0, 0xFF);
+                            if (hasteTurns[j] < 0xFF) {
+                                hasteTurns[j] = MsCheckRange(hasteTurns[j] - haste, 0, 0xFF);
                             } else {
                                 ctb[j] = old_ctb;
                             }
-                        } else if (p3[j] == 0) {
-                            p3[j] = v_s7;
-                            p4[j] = 0;
+                        } else if (hasteTurns[j] == 0) {
+                            hasteTurns[j] = haste;
+                            slowTurns[j] = 0;
                         } else {
                             ctb[j] = old_ctb;
                         }
                     }
-                    if (v_fp != 0) {
+                    if (slow != 0) {
                         if ((cmd->attackFlags >> 5) & 1) {
-                            if (p4[j] < 0xFF) {
-                                p4[j] = MsCheckRange(p4[j] - v_fp, 0, 0xFF);
+                            if (slowTurns[j] < 0xFF) {
+                                slowTurns[j] = MsCheckRange(slowTurns[j] - slow, 0, 0xFF);
                             } else {
                                 ctb[j] = old_ctb;
                             }
-                        } else if (p4[j] == 0) {
-                            p4[j] = v_fp;
-                            p3[j] = 0;
+                        } else if (slowTurns[j] == 0) {
+                            slowTurns[j] = slow;
+                            hasteTurns[j] = 0;
                         } else {
                             ctb[j] = old_ctb;
                         }
@@ -1215,21 +1215,21 @@ int MsCalcMotionSpeed(BtlChr *c) {
 }
 
 int MsCalcEscape(int id, BtlChr *unusedChr) {
-    s8 k = btl.escapeRule;
-    int v = (u8)brnd(MsGetRndChr(id, 0));
+    s8 rule = btl.escapeRule;
+    int roll = (u8)brnd(MsGetRndChr(id, 0));
 #ifdef FFX_TARGET_SEP28
-    printf(g_MsCalcEscapeFmt, v, k);
+    printf(g_MsCalcEscapeFmt, roll, rule);
 #endif
-    if (k != 1 && btl.f4F == 0 && (v < 0xBF || k == 2)) return 1;
+    if (rule != 1 && btl.f4F == 0 && (roll < 0xBF || rule == 2)) return 1;
     return 0;
 }
 
-int MsAutoCommandStatusCheck(BtlChr *c, int a, int b, int d) {
+int MsAutoCommandStatusCheck(BtlChr *c, int requireActive, int checkProvoke, int checkThreaten) {
     int r = 0;
     if (c->condition.bytes.stone == 0 && ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) == 0 && ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) == 0 && c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) == 0) {
-        if (a == 0 || c->participation.bytes.active != 0) {
-            if (b == 0 || ((c->params.statusFlags >> BTL_ST_PROVOKE) & 1) == 0) {
-                if (d == 0 || ((c->params.statusFlags >> BTL_ST_THREATEN) & 1) == 0) {
+        if (requireActive == 0 || c->participation.bytes.active != 0) {
+            if (checkProvoke == 0 || ((c->params.statusFlags >> BTL_ST_PROVOKE) & 1) == 0) {
+                if (checkThreaten == 0 || ((c->params.statusFlags >> BTL_ST_THREATEN) & 1) == 0) {
                     r = 1;
                 }
             }
@@ -1238,7 +1238,7 @@ int MsAutoCommandStatusCheck(BtlChr *c, int a, int b, int d) {
     return r;
 }
 
-void MsAutoInsertCommand(int id, int bit, int c, int h, int a) {
+void MsAutoInsertCommand(int id, int targetId, int sourceId, int item, int cue) {
     BattleCommand e;
     BattleAction *p;
     MsStructClear(&e, 0x48);
@@ -1246,25 +1246,25 @@ void MsAutoInsertCommand(int id, int bit, int c, int h, int a) {
     e.id = id;
     e.actionCount = 1;
     p->commandIds[0] = 0x3001;
-    p->commandIds[1] = h;
-    p->targets = 1 << bit;
-    MsInsertBtlCommand(&e, a, 1, c);
+    p->commandIds[1] = item;
+    p->targets = 1 << targetId;
+    MsInsertBtlCommand(&e, cue, 1, sourceId);
 }
 
-void MsAutoInsertAbility(int id, int bit, int c, int h, int a) {
+void MsAutoInsertAbility(int id, int targetId, int sourceId, int ability, int cue) {
     BattleCommand e;
     BattleAction *p;
     MsStructClear(&e, 0x48);
     p = e.actions;
     e.id = id;
     e.actionCount = 1;
-    p->commandIds[0] = h;
+    p->commandIds[0] = ability;
     p->commandIds[1] = 0xFF;
-    p->targets = 1 << bit;
-    MsInsertBtlCommand(&e, a, 1, c);
+    p->targets = 1 << targetId;
+    MsInsertBtlCommand(&e, cue, 1, sourceId);
 }
 
-int MsAutoPotionProcess(int id, BtlChr *c, int arg2) {
+int MsAutoPotionProcess(int id, BtlChr *c, int sourceId) {
     int sub = 0;
     int item = 0;
 
@@ -1280,54 +1280,54 @@ int MsAutoPotionProcess(int id, BtlChr *c, int arg2) {
             item = 0x2002;
         }
         if (item > 0) {
-            MsAutoInsertCommand(id, id, arg2, item, sub | 0x20);
+            MsAutoInsertCommand(id, id, sourceId, item, sub | 0x20);
         }
     }
     return item;
 }
 
-int MsAutoCureProcess(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5, int arg6) {
+int MsAutoCureProcess(int id, BtlChr *c, int sourceId, int oldPoison, int oldZombie, int oldDarkness, int oldSilence) {
     int sub = 0;
     int item = 0;
     int cnt;
 
     if (MsCheckCommandCue2(id, 0x10) != 0) {
-        int f0 = 0;
-        int f1 = 0;
-        int f2 = 0;
-        int f3 = 0;
+        int poison = 0;
+        int zombie = 0;
+        int darkness = 0;
+        int silence = 0;
         cnt = 0;
 
-        if (((c->params.statusFlags >> BTL_ST_POISON) & 1) && arg3 == 0 && !((c->params.autoStatus.flags >> BTL_ST_POISON) & 1)) {
+        if (((c->params.statusFlags >> BTL_ST_POISON) & 1) && oldPoison == 0 && !((c->params.autoStatus.flags >> BTL_ST_POISON) & 1)) {
             cnt = 1;
-            f0 = 1;
+            poison = 1;
         }
-        if (((c->params.statusFlags >> BTL_ST_ZOMBIE) & 1) && arg4 == 0 && !((c->params.autoStatus.flags >> BTL_ST_ZOMBIE) & 1)) {
+        if (((c->params.statusFlags >> BTL_ST_ZOMBIE) & 1) && oldZombie == 0 && !((c->params.autoStatus.flags >> BTL_ST_ZOMBIE) & 1)) {
             cnt++;
-            f1 = 1;
+            zombie = 1;
         }
-        if (c->params.statusTurns[BTL_DARKNESS] != 0 && arg5 == 0 && !((c->params.autoStatus.timed >> BTL_DARKNESS) & 1)) {
+        if (c->params.statusTurns[BTL_DARKNESS] != 0 && oldDarkness == 0 && !((c->params.autoStatus.timed >> BTL_DARKNESS) & 1)) {
             cnt++;
-            f2 = 1;
+            darkness = 1;
         }
-        if (c->params.statusTurns[BTL_SILENCE] != 0 && arg6 == 0 && !((c->params.autoStatus.timed >> BTL_SILENCE) & 1)) {
+        if (c->params.statusTurns[BTL_SILENCE] != 0 && oldSilence == 0 && !((c->params.autoStatus.timed >> BTL_SILENCE) & 1)) {
             cnt++;
-            f3 = 1;
+            silence = 1;
         }
         if (cnt > 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
             if (cnt >= 2 && MsGetSaveItemNum(0x200F) > 0) {
                 sub = 5;
                 item = 0x200F;
-            } else if (f0 != 0 && MsGetSaveItemNum(0x200A) > 0) {
+            } else if (poison != 0 && MsGetSaveItemNum(0x200A) > 0) {
                 sub = 1;
                 item = 0x200A;
-            } else if (f1 != 0 && MsGetSaveItemNum(0x200E) > 0) {
+            } else if (zombie != 0 && MsGetSaveItemNum(0x200E) > 0) {
                 sub = 2;
                 item = 0x200E;
-            } else if (f2 != 0 && MsGetSaveItemNum(0x200C) > 0) {
+            } else if (darkness != 0 && MsGetSaveItemNum(0x200C) > 0) {
                 sub = 3;
                 item = 0x200C;
-            } else if (f3 != 0 && MsGetSaveItemNum(0x200D) > 0) {
+            } else if (silence != 0 && MsGetSaveItemNum(0x200D) > 0) {
                 sub = 4;
                 item = 0x200D;
             } else if (MsGetSaveItemNum(0x200F) > 0) {
@@ -1336,13 +1336,13 @@ int MsAutoCureProcess(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5,
             }
         }
         if (item > 0) {
-            MsAutoInsertCommand(id, id, arg2, item, sub | 0x10);
+            MsAutoInsertCommand(id, id, sourceId, item, sub | 0x10);
         }
     }
     return item;
 }
 
-int MsAutoPhenixProcess(int id, BtlChr *b, int c) {
+int MsAutoPhenixProcess(int id, BtlChr *unusedChr, int sourceId) {
     int r = 0;
     int i;
     int end;
@@ -1362,7 +1362,7 @@ int MsAutoPhenixProcess(int id, BtlChr *b, int c) {
             if (chr->condition.bytes.death == 0 && ((chr->params.abilityFlags[0] >> BTL_AB0_AUTO_PHOENIX) & 1) &&
                 MsAutoCommandStatusCheck(chr, 1, 1, 1) != 0) {
                 r = 0x2006;
-                MsAutoInsertCommand(i, id, c, 0x2006, 0x30);
+                MsAutoInsertCommand(i, id, sourceId, 0x2006, 0x30);
                 break;
             }
         }
@@ -1370,10 +1370,10 @@ int MsAutoPhenixProcess(int id, BtlChr *b, int c) {
     return r;
 }
 
-int MsAutoRelifeProcess(int a, BtlChr *c, int d, u32 flags) {
+int MsAutoRelifeProcess(int id, BtlChr *c, int sourceId, u32 flags) {
     int r = -1;
     if ((flags >> BTL_ST2_AUTO_LIFE) & 1) {
-        MsAutoInsertAbility(a, a, d, 0x311F, 0x40);
+        MsAutoInsertAbility(id, id, sourceId, 0x311F, 0x40);
         r = 0;
     } else {
         c->params.autoLifeBoosted = 0;
