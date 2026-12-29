@@ -2,15 +2,15 @@
   "quality": {
     "debt_markers": {
       "ALIAS": 1,
-      "CAST": 51,
-      "FAKE": 110,
-      "GOTO": 205,
+      "CAST": 50,
+      "FAKE": 106,
+      "GOTO": 196,
       "NAME": 18,
-      "ORDER": 180,
-      "PADDING": 119,
-      "REG": 218,
+      "ORDER": 178,
+      "PADDING": 118,
+      "REG": 212,
       "STACK": 1,
-      "TYPE": 43,
+      "TYPE": 42,
       "VOLATILE": 1
     },
     "directories": {
@@ -27,7 +27,7 @@
         "asm_system": 1,
         "asm_vu0_mmi": 87,
         "data_names": 36,
-        "func_names": 156,
+        "func_names": 152,
         "goto": 1,
         "pointer_literal": 15,
         "pointer_mmio": 30,
@@ -914,21 +914,16 @@
         "asm_register_pin": 1,
         "asm_symbol_alias": 1,
         "asm_vu0_mmi": 28,
-        "data_names": 136,
         "func_names": 4,
-        "goto": 6,
-        "offset_deref": 6,
-        "pointer_literal": 10
+        "goto": 6
       },
       "src/game/atel": {
         "asm_empty_barrier": 3,
-        "asm_register_pin": 9,
+        "asm_register_pin": 8,
         "asm_vu0_mmi": 8,
-        "data_names": 42,
-        "func_names": 29,
-        "goto": 9,
-        "temp": 90,
-        "var": 34
+        "data_names": 6,
+        "func_names": 25,
+        "goto": 9
       },
       "src/game/battle": {
         "asm_empty_barrier": 2,
@@ -1087,7 +1082,7 @@
         "asm_symbol_alias": 1,
         "asm_vu0_mmi": 7,
         "data_names": 25,
-        "func_names": 16,
+        "func_names": 15,
         "pointer_mmio": 2,
         "var": 27
       },
@@ -1180,20 +1175,20 @@
     "total": {
       "asm_empty_barrier": 204,
       "asm_plain_mips": 225,
-      "asm_register_pin": 187,
+      "asm_register_pin": 186,
       "asm_symbol_alias": 70,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
-      "data_names": 1137,
-      "func_names": 769,
+      "data_names": 965,
+      "func_names": 760,
       "goto": 733,
-      "offset_deref": 238,
+      "offset_deref": 232,
       "phi": 0,
-      "pointer_literal": 113,
+      "pointer_literal": 103,
       "pointer_mmio": 315,
       "pointer_null": 42,
-      "temp": 288,
-      "var": 93
+      "temp": 198,
+      "var": 59
     }
   },
   "schema": 2,
