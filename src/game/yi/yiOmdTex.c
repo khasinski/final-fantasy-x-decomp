@@ -9,6 +9,7 @@
 #include "ffx/model_work.h"
 #include "ffx/model_draw.h"
 #include "ffx/yi_snd_req.h"
+#include "ffx/yi_map.h"
 #include "ffx/funcs.h"
 
 void yiDrawAcc_SendPacket(void *arg0, s32 arg1) {
@@ -514,7 +515,6 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     return 0;
 }
 
-extern u8 g_YiRenderWork[];
 extern char g_YiGuiFogTitleStr[];
 extern char g_YiGuiFogRedLabel[];
 extern char g_YiGuiFogDecButtonLabel[];
@@ -532,8 +532,8 @@ extern char g_YiGuiFogRangeValueFmt[];
 
 extern void *Sg_MemGetTmp(int size);
 extern void *memset(void *dst, int value, int count);
-extern void yiRender_setfogparam(void *p);
-extern void yiRender_setupparamGS(void *p);
+extern void yiRender_setfogparam(YiRenderWork *work);
+extern void yiRender_setupparamGS(YiRenderWork *work);
 extern void *func_202F3B0(void *w);
 extern void func_202F3A8(void *w, void *p);
 extern void func_202F3F0(void *w, const char *s);
@@ -544,272 +544,276 @@ extern void func_20324F0(int y);
 extern void func_20324B8(int x);
 extern void func_2032970(const char *fmt, int v);
 
-typedef struct {
-    u8 pad00[0x67F20];
-    u32 flags;
-    u8 pad67F24[0x44C];
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 pad68373;
-    float f374;
-    float f378;
-    float f37C;
-} YiFogCtx;
+enum {
+    FOG_WINDOW_INIT = 0x8001,
+    FOG_WINDOW_STEP = 0x8005,
+    FOG_WINDOW_CLICK = 0x8006,
+    FOG_WINDOW_STEP_TEN = 0x8009,
+    FOG_WINDOW_DRAW = 0x8011
+};
+
+enum {
+    FOG_RED = 1, FOG_RED_DEC, FOG_RED_INC,
+    FOG_GREEN = 5, FOG_GREEN_DEC, FOG_GREEN_INC,
+    FOG_BLUE = 9, FOG_BLUE_DEC, FOG_BLUE_INC,
+    FOG_LIMIT = 13, FOG_LIMIT_DEC, FOG_LIMIT_INC,
+    FOG_NEAR = 17, FOG_NEAR_DEC, FOG_NEAR_INC,
+    FOG_FAR = 21, FOG_FAR_DEC, FOG_FAR_INC,
+    FOG_TOGGLE = 25
+};
 
 int yiGui_setfogparam_proc(void *win, int msg, int param)
 {
     char buf[0x100];
-    YiFogCtx *ctx;
     int v;
 
     func_202F3B0(win);
     switch (msg) {
-    case 0x8001: {
+    case FOG_WINDOW_INIT: {
         void *p = Sg_MemGetTmp(0x54);
         memset(p, 0, 0x54);
         func_202F3A8(win, p);
         func_202F3F0(win, g_YiGuiFogTitleStr);
-        func_202F768(win, 1, g_YiGuiFogRedLabel, 0, 0, 0x30, 0xA);
-        func_202F740(win, 2, g_YiGuiFogDecButtonLabel, 0x40, 0, 0x10, 0xA);
-        func_202F740(win, 3, g_YiGuiFogIncButtonLabel, 0x80, 0, 0x10, 0xA);
-        func_202F768(win, 5, g_YiGuiFogGreenLabel, 0, 0xB, 0x30, 0xA);
-        func_202F740(win, 6, g_YiGuiFogDecButtonLabel, 0x40, 0xB, 0x10, 0xA);
-        func_202F740(win, 7, g_YiGuiFogIncButtonLabel, 0x80, 0xB, 0x10, 0xA);
-        func_202F768(win, 9, g_YiGuiFogBlueLabel, 0, 0x16, 0x30, 0xA);
-        func_202F740(win, 0xA, g_YiGuiFogDecButtonLabel, 0x40, 0x16, 0x10, 0xA);
-        func_202F740(win, 0xB, g_YiGuiFogIncButtonLabel, 0x80, 0x16, 0x10, 0xA);
-        func_202F768(win, 0xD, g_YiGuiFogLimitStr, 0, 0x21, 0x30, 0xA);
-        func_202F740(win, 0xE, g_YiGuiFogDecButtonLabel, 0x40, 0x21, 0x10, 0xA);
-        func_202F740(win, 0xF, g_YiGuiFogIncButtonLabel, 0x80, 0x21, 0x10, 0xA);
-        func_202F768(win, 0x11, g_YiGuiFogNearStr, 0, 0x2C, 0x30, 0xA);
-        func_202F740(win, 0x12, g_YiGuiFogDecButtonLabel, 0x40, 0x2C, 0x10, 0xA);
-        func_202F740(win, 0x13, g_YiGuiFogIncButtonLabel, 0x80, 0x2C, 0x10, 0xA);
-        func_202F768(win, 0x15, g_YiGuiFogFarStr, 0, 0x37, 0x30, 0xA);
-        func_202F740(win, 0x16, g_YiGuiFogDecButtonLabel, 0x40, 0x37, 0x10, 0xA);
-        func_202F740(win, 0x17, g_YiGuiFogIncButtonLabel, 0x80, 0x37, 0x10, 0xA);
-        func_202F740(win, 0x19, g_YiGuiFogToggleEmptyLabel, 0, 0x42, 0x80, 0xA);
-        if (((YiFogCtx *)g_YiRenderWork)->flags & 8) {
-            func_202EEE0(win, 0x19, g_YiGuiFogDisableStr);
+        func_202F768(win, FOG_RED, g_YiGuiFogRedLabel, 0, 0, 0x30, 0xA);
+        func_202F740(win, FOG_RED_DEC, g_YiGuiFogDecButtonLabel, 0x40, 0, 0x10, 0xA);
+        func_202F740(win, FOG_RED_INC, g_YiGuiFogIncButtonLabel, 0x80, 0, 0x10, 0xA);
+        func_202F768(win, FOG_GREEN, g_YiGuiFogGreenLabel, 0, 0xB, 0x30, 0xA);
+        func_202F740(win, FOG_GREEN_DEC, g_YiGuiFogDecButtonLabel, 0x40, 0xB, 0x10, 0xA);
+        func_202F740(win, FOG_GREEN_INC, g_YiGuiFogIncButtonLabel, 0x80, 0xB, 0x10, 0xA);
+        func_202F768(win, FOG_BLUE, g_YiGuiFogBlueLabel, 0, 0x16, 0x30, 0xA);
+        func_202F740(win, FOG_BLUE_DEC, g_YiGuiFogDecButtonLabel, 0x40, 0x16, 0x10, 0xA);
+        func_202F740(win, FOG_BLUE_INC, g_YiGuiFogIncButtonLabel, 0x80, 0x16, 0x10, 0xA);
+        func_202F768(win, FOG_LIMIT, g_YiGuiFogLimitStr, 0, 0x21, 0x30, 0xA);
+        func_202F740(win, FOG_LIMIT_DEC, g_YiGuiFogDecButtonLabel, 0x40, 0x21, 0x10, 0xA);
+        func_202F740(win, FOG_LIMIT_INC, g_YiGuiFogIncButtonLabel, 0x80, 0x21, 0x10, 0xA);
+        func_202F768(win, FOG_NEAR, g_YiGuiFogNearStr, 0, 0x2C, 0x30, 0xA);
+        func_202F740(win, FOG_NEAR_DEC, g_YiGuiFogDecButtonLabel, 0x40, 0x2C, 0x10, 0xA);
+        func_202F740(win, FOG_NEAR_INC, g_YiGuiFogIncButtonLabel, 0x80, 0x2C, 0x10, 0xA);
+        func_202F768(win, FOG_FAR, g_YiGuiFogFarStr, 0, 0x37, 0x30, 0xA);
+        func_202F740(win, FOG_FAR_DEC, g_YiGuiFogDecButtonLabel, 0x40, 0x37, 0x10, 0xA);
+        func_202F740(win, FOG_FAR_INC, g_YiGuiFogIncButtonLabel, 0x80, 0x37, 0x10, 0xA);
+        func_202F740(win, FOG_TOGGLE, g_YiGuiFogToggleEmptyLabel, 0, 0x42, 0x80, 0xA);
+        if (g_YiRenderWork.renderFlags & YI_RENDER_IGNORE_FOG_LIMIT) {
+            func_202EEE0(win, FOG_TOGGLE, g_YiGuiFogDisableStr);
         } else {
-            func_202EEE0(win, 0x19, g_YiGuiFogEnableStr);
+            func_202EEE0(win, FOG_TOGGLE, g_YiGuiFogEnableStr);
         }
         break;
     }
-    case 0x8006:
-        if (param == 0x19) {
-            if (((YiFogCtx *)g_YiRenderWork)->flags & 8) {
-                ((YiFogCtx *)g_YiRenderWork)->flags ^= 8;
+    case FOG_WINDOW_CLICK:
+        if (param == FOG_TOGGLE) {
+            if (g_YiRenderWork.renderFlags & YI_RENDER_IGNORE_FOG_LIMIT) {
+                g_YiRenderWork.renderFlags ^= YI_RENDER_IGNORE_FOG_LIMIT;
             } else {
-                ((YiFogCtx *)g_YiRenderWork)->flags |= 8;
+                g_YiRenderWork.renderFlags |= YI_RENDER_IGNORE_FOG_LIMIT;
             }
         }
-        if (((YiFogCtx *)g_YiRenderWork)->flags & 8) {
-            func_202EEE0(win, 0x19, g_YiGuiFogDisableStr);
+        if (g_YiRenderWork.renderFlags & YI_RENDER_IGNORE_FOG_LIMIT) {
+            func_202EEE0(win, FOG_TOGGLE, g_YiGuiFogDisableStr);
         } else {
-            func_202EEE0(win, 0x19, g_YiGuiFogEnableStr);
+            func_202EEE0(win, FOG_TOGGLE, g_YiGuiFogEnableStr);
         }
         break;
-    case 0x8005:
+    case FOG_WINDOW_STEP:
         switch (param) {
-        case 2:
-            if (((YiFogCtx *)g_YiRenderWork)->r != 0) {
-                ((YiFogCtx *)g_YiRenderWork)->r--;
+        case FOG_RED_DEC:
+            if (g_YiRenderWork.fogColor.c[0] != 0) {
+                g_YiRenderWork.fogColor.c[0]--;
             }
             break;
-        case 3:
-            if (((YiFogCtx *)g_YiRenderWork)->r < 0xFF) {
-                ((YiFogCtx *)g_YiRenderWork)->r++;
+        case FOG_RED_INC:
+            if (g_YiRenderWork.fogColor.c[0] < 0xFF) {
+                g_YiRenderWork.fogColor.c[0]++;
             }
             break;
-        case 6:
-            if (((YiFogCtx *)g_YiRenderWork)->g != 0) {
-                ((YiFogCtx *)g_YiRenderWork)->g--;
+        case FOG_GREEN_DEC:
+            if (g_YiRenderWork.fogColor.c[1] != 0) {
+                g_YiRenderWork.fogColor.c[1]--;
             }
             break;
-        case 7:
-            if (((YiFogCtx *)g_YiRenderWork)->g < 0xFF) {
-                ((YiFogCtx *)g_YiRenderWork)->g++;
+        case FOG_GREEN_INC:
+            if (g_YiRenderWork.fogColor.c[1] < 0xFF) {
+                g_YiRenderWork.fogColor.c[1]++;
             }
             break;
-        case 0xA:
-            if (((YiFogCtx *)g_YiRenderWork)->b != 0) {
-                ((YiFogCtx *)g_YiRenderWork)->b--;
+        case FOG_BLUE_DEC:
+            if (g_YiRenderWork.fogColor.c[2] != 0) {
+                g_YiRenderWork.fogColor.c[2]--;
             }
             break;
-        case 0xB:
-            if (((YiFogCtx *)g_YiRenderWork)->b < 0xFF) {
-                ((YiFogCtx *)g_YiRenderWork)->b++;
+        case FOG_BLUE_INC:
+            if (g_YiRenderWork.fogColor.c[2] < 0xFF) {
+                g_YiRenderWork.fogColor.c[2]++;
             }
             break;
-        case 0xE:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f374;
+        case FOG_LIMIT_DEC:
+            v = (int)g_YiRenderWork.fogLimit;
             if (v > 0) {
                 v--;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f374 = (float)v;
+            g_YiRenderWork.fogLimit = (float)v;
             break;
-        case 0xF:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f374;
+        case FOG_LIMIT_INC:
+            v = (int)g_YiRenderWork.fogLimit;
             if (v < 0xFF) {
                 v++;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f374 = (float)v;
+            g_YiRenderWork.fogLimit = (float)v;
             break;
-        case 0x12:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f378;
+        case FOG_NEAR_DEC:
+            v = (int)g_YiRenderWork.fogNear;
             if (v > 0) {
                 v--;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f378 = (float)v;
+            g_YiRenderWork.fogNear = (float)v;
             break;
-        case 0x13:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f378;
+        case FOG_NEAR_INC:
+            v = (int)g_YiRenderWork.fogNear;
             if (v < 9999) {
                 v++;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f378 = (float)v;
+            g_YiRenderWork.fogNear = (float)v;
             break;
-        case 0x16:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
+        case FOG_FAR_DEC:
+            v = (int)g_YiRenderWork.fogFar;
             if (v > 0) {
                 v--;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f37C = (float)v;
+            g_YiRenderWork.fogFar = (float)v;
             break;
-        case 0x17:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
+        case FOG_FAR_INC:
+            v = (int)g_YiRenderWork.fogFar;
             if (v < 9999) {
                 v++;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f37C = (float)v;
+            g_YiRenderWork.fogFar = (float)v;
             break;
         }
-        yiRender_setfogparam(g_YiRenderWork);
-        yiRender_setupparamGS(g_YiRenderWork);
+        yiRender_setfogparam(&g_YiRenderWork);
+        yiRender_setupparamGS(&g_YiRenderWork);
         break;
-    case 0x8009:
+    case FOG_WINDOW_STEP_TEN:
         switch (param) {
-        case 2:
-            if (((YiFogCtx *)g_YiRenderWork)->r > 10) {
-                ((YiFogCtx *)g_YiRenderWork)->r -= 10;
+        case FOG_RED_DEC:
+            if (g_YiRenderWork.fogColor.c[0] > 10) {
+                g_YiRenderWork.fogColor.c[0] -= 10;
             } else {
-                ((YiFogCtx *)g_YiRenderWork)->r = 0;
+                g_YiRenderWork.fogColor.c[0] = 0;
             }
             break;
-        case 3:
-            if (((YiFogCtx *)g_YiRenderWork)->r < 245) {
-                ((YiFogCtx *)g_YiRenderWork)->r += 10;
+        case FOG_RED_INC:
+            if (g_YiRenderWork.fogColor.c[0] < 255 - 10) {
+                g_YiRenderWork.fogColor.c[0] += 10;
             } else {
-                ((YiFogCtx *)g_YiRenderWork)->r = 255;
+                g_YiRenderWork.fogColor.c[0] = 255;
             }
             break;
-        case 6:
-            if (((YiFogCtx *)g_YiRenderWork)->g > 10) {
-                ((YiFogCtx *)g_YiRenderWork)->g -= 10;
+        case FOG_GREEN_DEC:
+            if (g_YiRenderWork.fogColor.c[1] > 10) {
+                g_YiRenderWork.fogColor.c[1] -= 10;
             } else {
-                ((YiFogCtx *)g_YiRenderWork)->g = 0;
+                g_YiRenderWork.fogColor.c[1] = 0;
             }
             break;
-        case 7:
-            if (((YiFogCtx *)g_YiRenderWork)->g < 245) {
-                ((YiFogCtx *)g_YiRenderWork)->g += 10;
+        case FOG_GREEN_INC:
+            if (g_YiRenderWork.fogColor.c[1] < 255 - 10) {
+                g_YiRenderWork.fogColor.c[1] += 10;
             } else {
-                ((YiFogCtx *)g_YiRenderWork)->g = 255;
+                g_YiRenderWork.fogColor.c[1] = 255;
             }
             break;
-        case 0xA:
-            if (((YiFogCtx *)g_YiRenderWork)->b > 10) {
-                ((YiFogCtx *)g_YiRenderWork)->b -= 10;
+        case FOG_BLUE_DEC:
+            if (g_YiRenderWork.fogColor.c[2] > 10) {
+                g_YiRenderWork.fogColor.c[2] -= 10;
             } else {
-                ((YiFogCtx *)g_YiRenderWork)->b = 0;
+                g_YiRenderWork.fogColor.c[2] = 0;
             }
             break;
-        case 0xB:
-            if (((YiFogCtx *)g_YiRenderWork)->b < 245) {
-                ((YiFogCtx *)g_YiRenderWork)->b += 10;
+        case FOG_BLUE_INC:
+            if (g_YiRenderWork.fogColor.c[2] < 255 - 10) {
+                g_YiRenderWork.fogColor.c[2] += 10;
             } else {
-                ((YiFogCtx *)g_YiRenderWork)->b = 255;
+                g_YiRenderWork.fogColor.c[2] = 255;
             }
             break;
-        case 0xE:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f374;
+        case FOG_LIMIT_DEC:
+            v = (int)g_YiRenderWork.fogLimit;
             if (v > 10) {
                 v -= 10;
             } else {
                 v = 0;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f374 = (float)v;
+            g_YiRenderWork.fogLimit = (float)v;
             break;
-        case 0xF:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f374;
-            if (v < 245) {
+        case FOG_LIMIT_INC:
+            v = (int)g_YiRenderWork.fogLimit;
+            if (v < 255 - 10) {
                 v += 10;
             } else {
                 v = 255;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f374 = (float)v;
+            g_YiRenderWork.fogLimit = (float)v;
             break;
-        case 0x12:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f378;
+        case FOG_NEAR_DEC:
+            v = (int)g_YiRenderWork.fogNear;
             if (v > 10) {
                 v -= 10;
             } else {
                 v = 0;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f378 = (float)v;
+            g_YiRenderWork.fogNear = (float)v;
             break;
-        case 0x13:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f378;
-            if (v < 9989) {
+        case FOG_NEAR_INC:
+            v = (int)g_YiRenderWork.fogNear;
+            if (v < 9999 - 10) {
                 v += 10;
             } else {
                 v = 9999;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f378 = (float)v;
+            g_YiRenderWork.fogNear = (float)v;
             break;
-        case 0x16:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
+        case FOG_FAR_DEC:
+            v = (int)g_YiRenderWork.fogFar;
             if (v > 10) {
                 v -= 10;
             } else {
                 v = 0;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f37C = (float)v;
+            g_YiRenderWork.fogFar = (float)v;
             break;
-        case 0x17:
-            v = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
-            if (v < 9989) {
+        case FOG_FAR_INC:
+            v = (int)g_YiRenderWork.fogFar;
+            if (v < 9999 - 10) {
                 v += 10;
             } else {
                 v = 9999;
             }
-            ((YiFogCtx *)g_YiRenderWork)->f37C = (float)v;
+            g_YiRenderWork.fogFar = (float)v;
             break;
         }
-        yiRender_setfogparam(g_YiRenderWork);
-        yiRender_setupparamGS(g_YiRenderWork);
+        yiRender_setfogparam(&g_YiRenderWork);
+        yiRender_setupparamGS(&g_YiRenderWork);
         break;
-    case 0x8011: {
+    case FOG_WINDOW_DRAW: {
         int val;
         func_20324F0(2);
         func_20324B8(0x54);
-        func_2032970(g_YiGuiFogColorFmt, ((YiFogCtx *)g_YiRenderWork)->r);
+        func_2032970(g_YiGuiFogColorFmt, g_YiRenderWork.fogColor.c[0]);
         func_20324F0(0xD);
         func_20324B8(0x54);
-        func_2032970(g_YiGuiFogColorFmt, ((YiFogCtx *)g_YiRenderWork)->g);
+        func_2032970(g_YiGuiFogColorFmt, g_YiRenderWork.fogColor.c[1]);
         func_20324F0(0x18);
         func_20324B8(0x54);
-        func_2032970(g_YiGuiFogColorFmt, ((YiFogCtx *)g_YiRenderWork)->b);
-        val = (int)((YiFogCtx *)g_YiRenderWork)->f374;
+        func_2032970(g_YiGuiFogColorFmt, g_YiRenderWork.fogColor.c[2]);
+        val = (int)g_YiRenderWork.fogLimit;
         func_20324F0(0x23);
         func_20324B8(0x54);
         func_2032970(g_YiGuiFogRangeValueFmt, val);
-        val = (int)((YiFogCtx *)g_YiRenderWork)->f378;
+        val = (int)g_YiRenderWork.fogNear;
         func_20324F0(0x2E);
         func_20324B8(0x54);
         func_2032970(g_YiGuiFogRangeValueFmt, val);
-        val = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
+        val = (int)g_YiRenderWork.fogFar;
         func_20324F0(0x39);
         func_20324B8(0x54);
         func_2032970(g_YiGuiFogRangeValueFmt, val);
