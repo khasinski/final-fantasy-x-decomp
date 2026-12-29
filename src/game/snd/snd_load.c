@@ -44,9 +44,9 @@ void SndSepClear(int handle)
     SqsSeSeparateClear(id);
 }
 
-void SndSepClearMask(int a, int b, int c, int d, int e, int f, int g, int h)
+void SndSepClearMask(int keep0, int keep1, int keep2, int keep3, int keep4, int keep5, int keep6, int keep7)
 {
-    SqsSeSeparateMaskClear(a, b, c, d, e, f, g, h);
+    SqsSeSeparateMaskClear(keep0, keep1, keep2, keep3, keep4, keep5, keep6, keep7);
 }
 
 int SndSyncTrans(int a)

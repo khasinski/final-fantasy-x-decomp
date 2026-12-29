@@ -338,14 +338,14 @@ void SndEventSetPcToActorFoot(s32 i, s32 v) {
     }
 }
 
-s32 SsSetProjectBase(const char *a) {
-    SND_TRACE(g_SndProjectBaseFmt, a);
-    return SqsSetProjectBase(a);
+s32 SsSetProjectBase(const char *path) {
+    SND_TRACE(g_SndProjectBaseFmt, path);
+    return SqsSetProjectBase(path);
 }
 
 #ifndef FFX_TARGET_JP
-void SndSetCycleMode(int a) {
-    SqsSetCycleMode(a);
+void SndSetCycleMode(int mode) {
+    SqsSetCycleMode(mode);
 }
 #endif
 

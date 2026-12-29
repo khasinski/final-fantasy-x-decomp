@@ -14,7 +14,7 @@
 
 char *Sg_GetFuncName(uptr a);
 
-void Sg_MemSetRtAddr(s32 a);
+void Sg_MemSetRtAddr(s32 returnAddress);
 
 /* Debug units keep a table of block names. Entry 0 means that a block has no name. */
 #define MEM_DEBUG_NAMES 0x05FB0000
@@ -170,12 +170,12 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
     hdr->name_idx = idx;
 }
 
-void Sg_MemSetCurrentAddr(void *a)
+void Sg_MemSetCurrentAddr(void *p)
 {
     s32 ra_save;
-    MemBlk *hdr = (MemBlk *)a - 1;
+    MemBlk *hdr = (MemBlk *)p - 1;
 
-    if (a != 0) {
+    if (p != 0) {
         MIPS_STORE_RA_T7(&ra_save);
         Sg_MemSetRtAddr(ra_save);
         hdr->pc = g_SgMemRtAddr;
@@ -183,14 +183,14 @@ void Sg_MemSetCurrentAddr(void *a)
 }
 
 /* Outside OPM both flags are only written: 0 or 1 by the program, Sg_MemSetFast also takes a value from a script. */
-void Sg_MemSetCheck(u8 v)
+void Sg_MemSetCheck(u8 on)
 {
-    g_SgMemCheck = v;
+    g_SgMemCheck = on;
 }
 
-void Sg_MemSetFast(int v)
+void Sg_MemSetFast(int on)
 {
-    g_SgMemFast = v;
+    g_SgMemFast = on;
 }
 
 void Sg_MemInit(int id, uptr start, uptr end)
@@ -253,23 +253,23 @@ int Sg_MemGetSize(u8 *p)
     return (u8 *)((MemBlk *)p - 1)->end - p;
 }
 
-void Sg_MemFill(MemBlk *b, u32 v)
+void Sg_MemFill(MemBlk *b, u32 value)
 {
     int n = ((uptr)b->end - (uptr)b - sizeof(MemBlk)) >> 4;
     u32 *q = (u32 *)(b + 1);
 
     while (n-- != 0) {
-        q[3] = v;
-        q[2] = v;
-        q[1] = v;
-        q[0] = v;
+        q[3] = value;
+        q[2] = value;
+        q[1] = value;
+        q[0] = value;
         q += 4;
     }
 }
 
-void Sg_MemSetErrorIgnore(s32 v)
+void Sg_MemSetErrorIgnore(s32 on)
 {
-    g_SgMemErrorIgnore = v;
+    g_SgMemErrorIgnore = on;
 }
 
 void Ch_MemRelinkBack(SgMemHeap *h)
@@ -291,9 +291,9 @@ void Sg_MemRelinkHeap0(void)
     Ch_MemRelinkBack(&g_SgMemHeaps[0]);
 }
 
-void Sg_MemSetRtAddr(s32 a)
+void Sg_MemSetRtAddr(s32 returnAddress)
 {
-    g_SgMemRtAddr = ((a - 8) >> 2) & 0x7FFFFF;
+    g_SgMemRtAddr = ((returnAddress - 8) >> 2) & 0x7FFFFF;
 }
 
 int Sg_MemCheckMCB(MemBlk *b)
@@ -439,14 +439,14 @@ void Sg_MemPrintBlock(void) {
 }
 #endif
 
-void Sg_MemSetAlign(int a)
+void Sg_MemSetAlign(int align)
 {
 #ifdef FFX_TARGET_OPM
-    if (a != 0 && a < 64) {
-        DebugPrintf(g_SgMemAlignErrorFmt, a);
+    if (align != 0 && align < 64) {
+        DebugPrintf(g_SgMemAlignErrorFmt, align);
     }
 #endif
-    g_SgMemAlignMask = a - 1;
+    g_SgMemAlignMask = align - 1;
 }
 
 void *Sg_MemGet(s32 from_tail, s32 heap_id, s32 kind, s32 size, void *name)
@@ -623,13 +623,13 @@ void *Sg_MemRealloc(s32 heap_id, s32 owner, void *payload, s32 size) {
     return new_ptr;
 }
 
-void Sg_MemSetSumCheck(u8 *p, int f)
+void Sg_MemSetSumCheck(u8 *p, int on)
 {
     MemBlk *b = (MemBlk *)p - 1;
-    u32 bit = (f & 1) << 26;
+    u32 bit = (on & 1) << 26;
 
-    b->chk = f;
-    if (f) {
+    b->chk = on;
+    if (on) {
         b->sum = Sg_MemGetSum(b);
     }
 }
@@ -698,11 +698,11 @@ s32 Sg_MemIsFree(void *p)
     return h->kind == MEM_KIND_FREE;
 }
 
-void Sg_MemFree(void *a, s32 kind)
+void Sg_MemFree(void *p, s32 kind)
 {
-    MemBlk *blk = (MemBlk *)a - 1;
+    MemBlk *blk = (MemBlk *)p - 1;
 
-    if (a != 0) {
+    if (p != 0) {
         if (blk->kind == MEM_KIND_FREE) {
             Sg_MemErrMCB(blk, g_SgMemAlreadyFreeMsg, 0);
         }
@@ -711,7 +711,7 @@ void Sg_MemFree(void *a, s32 kind)
         if (blk->kind != kind && blk->kind != MEM_KIND_ANY && kind != -1) {
             Sg_MemErrMCB(blk, g_SgMemOwnerDiffersMsg, 0);
         }
-        Sg_MemClearStr(a);
+        Sg_MemClearStr(p);
 #ifdef FFX_TARGET_OPM
         if (ffx_debugmode && !SG_MEM_FAST) {
             Sg_MemFill(blk, 0x11111111);
@@ -721,10 +721,10 @@ void Sg_MemFree(void *a, s32 kind)
     }
 }
 
-void Sg_MemDumpFile(s32 *p, s32 a)
+void Sg_MemDumpFile(s32 *p, s32 path)
 {
     if (ffx_debugmode != 0) {
-        Sg_PcWrite(p, (sptr)((MemBlk *)p - 1)->end - (sptr)p, a);
+        Sg_PcWrite(p, (sptr)((MemBlk *)p - 1)->end - (sptr)p, path);
     }
 }
 
@@ -788,9 +788,9 @@ void _Sg_MemDump(void *heap)
     SG_MEM_TRACE(g_SgMemDumpFooter);
 }
 
-int Sg_MemDump(int a)
+int Sg_MemDump(int heap)
 {
-    switch (a) {
+    switch (heap) {
     case 1:
         _Sg_MemDump(&g_SgMemHeaps[1]);
         break;

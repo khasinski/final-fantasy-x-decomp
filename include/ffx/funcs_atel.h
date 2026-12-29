@@ -356,13 +356,13 @@ void Atel_StartMoveBlock(Actor *a, int p, int q, int h);
 void AtelStartTurnBlock(Actor *a, int p, int q, int h);
 void Atel_CopyTurnAngles(Actor *a, int v);
 ActorBind *AtelGetSlotBind(Actor *a, int slot);
-void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float f);
-void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, sptr v);
+void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float value);
+void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, sptr value);
 /* NAME guess: script operand fetchers */
 sptr AtelPopStackInteger(Actor *a, ScriptCtx *ctx);
 float AtelPopStackFloat(Actor *a, ScriptCtx *ctx);
-void Atel_SetLevelTarget(Actor *a, int v);
-void Atel_TurnToWorker(Actor *a, int v);
+void Atel_SetLevelTarget(Actor *a, int target);
+void Atel_TurnToWorker(Actor *a, int target);
 int AtelRegistSignal(int a, int b, int c, int d, int e);
 int AtelRegistSignalWithoutSameLevel(int a, int b, int c, int d, int e);
 int Atel_HasSignalFromLevel(int a, int b);

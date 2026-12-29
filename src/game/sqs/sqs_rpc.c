@@ -25,7 +25,8 @@ enum {
     SQS_CMD_SPU_MEMORY_SORT_SWITCH = 4,
     SQS_CMD_SOUND_MUTE_SET = 7,
 #else
-    SQS_CMD_SPU_MEMORY_SORT_SWITCH = 5,
+    SQS_CMD_SET_CYCLE_MODE,
+    SQS_CMD_SPU_MEMORY_SORT_SWITCH,
     SQS_CMD_SET_SE_ALL_TRACK_ALLOC,
     SQS_CMD_SET_REVERB_ENABLE,
     SQS_CMD_SET_MUSIC_KEY_SCALE_SWITCH,
@@ -85,6 +86,9 @@ enum {
     SQS_CMD_VOICE_PAN_TRANSLATE,
     SQS_CMD_STRAIGHT_STREAMING_VOLUME_DIRECT,
     SQS_CMD_STRAIGHT_STREAMING_VOLUME_TRANSLATE,
+#ifndef FFX_TARGET_JP
+    SQS_CMD_SET_STRAIGHT_STREAM_AREA_SIZE = 0x40
+#endif
 };
 
 /* Numbers of the SIF RPC calls. */
@@ -116,7 +120,11 @@ enum {
     SQS_RPC_SOUND_LOAD,
     SQS_RPC_SE_TRACK_COUNTS,
     SQS_RPC_SE_TRACK_COUNTS_CLEAR,
-    SQS_RPC_SE_TRACK_TIME
+    SQS_RPC_SE_TRACK_TIME,
+    SQS_RPC_PRINT_SE_SEPARATE_INFO = 0x23,
+    SQS_RPC_PRINT_WAVE_INFO,
+    SQS_RPC_PRINT_MUSIC_INFO,
+    SQS_RPC_PRINT_SE_PLAY_INFO
 };
 
 /* Busy waiting between two tries of a SIF call. */
@@ -703,16 +711,16 @@ void SqsSeSeparateClear(int index)
     Sqs_CallRpc(SQS_RPC_SE_SEPARATE_CLEAR, 0);
 }
 
-void SqsSeSeparateMaskClear(int a, int b, int c, int d, int e, int f, int g, int h)
+void SqsSeSeparateMaskClear(int keep0, int keep1, int keep2, int keep3, int keep4, int keep5, int keep6, int keep7)
 {
-    g_SqsRpcSendBuf[0] = a;
-    g_SqsRpcSendBuf[1] = b;
-    g_SqsRpcSendBuf[2] = c;
-    g_SqsRpcSendBuf[3] = d;
-    g_SqsRpcSendBuf[4] = e;
-    g_SqsRpcSendBuf[5] = f;
-    g_SqsRpcSendBuf[6] = g;
-    g_SqsRpcSendBuf[7] = h;
+    g_SqsRpcSendBuf[0] = keep0;
+    g_SqsRpcSendBuf[1] = keep1;
+    g_SqsRpcSendBuf[2] = keep2;
+    g_SqsRpcSendBuf[3] = keep3;
+    g_SqsRpcSendBuf[4] = keep4;
+    g_SqsRpcSendBuf[5] = keep5;
+    g_SqsRpcSendBuf[6] = keep6;
+    g_SqsRpcSendBuf[7] = keep7;
     Sqs_CallRpc(SQS_RPC_SE_SEPARATE_MASK_CLEAR, 0);
 }
 
@@ -1448,38 +1456,38 @@ int *SqsGetIopMemoryMap(void)
 
 void SqsPrintSeSeparateInfo(void)
 {
-    Sqs_CallRpc(0x23, 0);
+    Sqs_CallRpc(SQS_RPC_PRINT_SE_SEPARATE_INFO, 0);
 }
 
 void SqsPrintWaveInfo(void)
 {
-    Sqs_CallRpc(0x24, 0);
+    Sqs_CallRpc(SQS_RPC_PRINT_WAVE_INFO, 0);
 }
 
 void SqsPrintMusicInfo(void)
 {
-    Sqs_CallRpc(0x25, 0);
+    Sqs_CallRpc(SQS_RPC_PRINT_MUSIC_INFO, 0);
 }
 
 void SqsPrintSePlayInfo(void)
 {
-    Sqs_CallRpc(0x26, 0);
+    Sqs_CallRpc(SQS_RPC_PRINT_SE_PLAY_INFO, 0);
 }
 
 #ifndef FFX_TARGET_JP
-void SqsSetCycleMode(int a)
+void SqsSetCycleMode(int mode)
 {
-    SqsIopCommandAppend(0x4, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(SQS_CMD_SET_CYCLE_MODE, mode, 0, 0, 0, 0, 0, 0);
 }
 
-void SqsSetStraightStreamAreaSize(int a)
+void SqsSetStraightStreamAreaSize(int size)
 {
-    g_SqsStraightStreamAreaSize = a;
-    SqsIopCommandAppend(0x40, a, 0, 0, 0, 0, 0, 0);
+    g_SqsStraightStreamAreaSize = size;
+    SqsIopCommandAppend(SQS_CMD_SET_STRAIGHT_STREAM_AREA_SIZE, size, 0, 0, 0, 0, 0, 0);
 }
 #endif
 
-int SqsInitIop(int a)
+int SqsInitIop(int pcFlag)
 {
     int i;
     int *p;
@@ -1503,8 +1511,8 @@ int SqsInitIop(int a)
     g_SqsBattleWaveSendFlags = g_SqsBattleWaveSendBlockedFlags = 0;
     g_SqsStraightStreamActive = 0;
     g_SqsStraightHalfReadyMask = 3;
-    g_SqsIopInitArg = a;
-    g_SqsRpcSendBuf[0] = a;
+    g_SqsIopInitArg = pcFlag;
+    g_SqsRpcSendBuf[0] = pcFlag;
     g_SqsStandbyEndFunc = 0;
     g_SqsRpcSendBuf[1] = (u32)(uptr)g_SqsIopStatus;
     Sqs_CallRpc(1, 1);

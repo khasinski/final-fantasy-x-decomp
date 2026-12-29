@@ -22,10 +22,10 @@ void Sg_SetDBuffDc(int);
 void AtelDrawSemiTrans_thunk(void);
 int TkSyncV(s32);
 
-SgDBuffDc *Sg_GetDBuffDC(s32 *p)
+SgDBuffDc *Sg_GetDBuffDC(s32 *frameCount)
 {
-    if (p != 0) {
-        *p = g_SgFrameCount;
+    if (frameCount != 0) {
+        *frameCount = g_SgFrameCount;
     }
     return &g_SgDBuffDc;
 }
@@ -45,25 +45,25 @@ s8 Sg_GetDispMode(void)
     return g_SgDispMode;
 }
 
-void Sg_SetScreenWH(s32 a, s32 b)
+void Sg_SetScreenWH(s32 width, s32 height)
 {
-    g_SgScreenWidth = a;
-    g_SgScreenHeight = b;
+    g_SgScreenWidth = width;
+    g_SgScreenHeight = height;
 }
 
-void Sg_SetDispMode(s8 v)
+void Sg_SetDispMode(s8 mode)
 {
-    g_SgDispMode = v;
+    g_SgDispMode = mode;
 }
 
-void Sg_SetDispModeBef(s8 v)
+void Sg_SetDispModeBef(s8 mode)
 {
-    g_SgDispModeBef = v;
+    g_SgDispModeBef = mode;
 }
 
-void Sg_SetMovieGomiAvoid(int v)
+void Sg_SetMovieGomiAvoid(int on)
 {
-    g_SgMovieGomiAvoid = v;
+    g_SgMovieGomiAvoid = on;
 }
 
 extern s16 g_SgScreenSizeTable[];
@@ -150,11 +150,11 @@ void Sg_SetDBuffDc(int side)
 }
 
 
-s8 Sg_EnableCalcMap(s32 v)
+s8 Sg_EnableCalcMap(s32 on)
 {
     s8 old = g_SgEnableCalcMap;
 
-    g_SgEnableCalcMap = v & 1;
+    g_SgEnableCalcMap = on & 1;
     return old;
 }
 
@@ -163,11 +163,11 @@ s8 Sg_EnableGetCalcMap(void)
     return g_SgEnableCalcMap;
 }
 
-s8 Sg_EnableCalcChr(s32 v)
+s8 Sg_EnableCalcChr(s32 on)
 {
     s8 old = g_SgEnableCalcChr;
 
-    g_SgEnableCalcChr = v & 1;
+    g_SgEnableCalcChr = on & 1;
     return old;
 }
 
@@ -176,11 +176,11 @@ s8 Sg_EnableGetCalcChr(void)
     return g_SgEnableCalcChr;
 }
 
-s8 Sg_EnableCalcCam(s32 v)
+s8 Sg_EnableCalcCam(s32 on)
 {
     s8 old = g_SgEnableCalcCam;
 
-    g_SgEnableCalcCam = v & 1;
+    g_SgEnableCalcCam = on & 1;
     return old;
 }
 
@@ -189,11 +189,11 @@ s8 Sg_EnableGetCalcCam(void)
     return g_SgEnableCalcCam;
 }
 
-s8 Sg_EnableDrawMap(s32 v)
+s8 Sg_EnableDrawMap(s32 on)
 {
     s8 old = g_SgEnableDrawMap;
 
-    g_SgEnableDrawMap = v & 1;
+    g_SgEnableDrawMap = on & 1;
     return old;
 }
 
@@ -202,11 +202,11 @@ s8 Sg_EnableGetDrawMap(void)
     return g_SgEnableDrawMap;
 }
 
-s8 Sg_EnableDrawChr(s32 v)
+s8 Sg_EnableDrawChr(s32 on)
 {
     s8 old = g_SgEnableDrawChr;
 
-    g_SgEnableDrawChr = v & 1;
+    g_SgEnableDrawChr = on & 1;
     return old;
 }
 
@@ -215,11 +215,11 @@ s8 Sg_EnableGetDrawChr(void)
     return g_SgEnableDrawChr;
 }
 
-s8 Sg_EnableDrawGui(s32 v)
+s8 Sg_EnableDrawGui(s32 on)
 {
     s8 old = g_SgEnableDrawGui;
 
-    g_SgEnableDrawGui = v & 1;
+    g_SgEnableDrawGui = on & 1;
     return old;
 }
 
@@ -228,11 +228,11 @@ s8 Sg_EnableGetDrawGui(void)
     return g_SgEnableDrawGui;
 }
 
-s8 Sg_EnableDrawMenu(s32 v)
+s8 Sg_EnableDrawMenu(s32 on)
 {
     s8 old = g_SgEnableDrawMenu;
 
-    g_SgEnableDrawMenu = v & 1;
+    g_SgEnableDrawMenu = on & 1;
     return old;
 }
 
@@ -249,9 +249,9 @@ s8 Sg_GetMainScreenIndex(void)
     return g_SgMainScreenIndex;
 }
 
-void Sg_SetMapAlphaFast(int v)
+void Sg_SetMapAlphaFast(int on)
 {
-    g_SgMapAlphaFast = v;
+    g_SgMapAlphaFast = on;
 }
 
 s8 Sg_GetMapAlphaFast(void)
@@ -259,9 +259,9 @@ s8 Sg_GetMapAlphaFast(void)
     return g_SgMapAlphaFast;
 }
 
-void Sg_SetResource9(s32 v)
+void Sg_SetResource9(s32 on)
 {
-    g_SgResource9 = v & 0x1;
+    g_SgResource9 = on & 0x1;
 }
 
 s8 Sg_GetResource9(void)
@@ -269,9 +269,9 @@ s8 Sg_GetResource9(void)
     return g_SgResource9;
 }
 
-void Sg_SetEnableChDrawMain(s8 v)
+void Sg_SetEnableChDrawMain(s8 on)
 {
-    g_SgEnableChDrawMain = v;
+    g_SgEnableChDrawMain = on;
 }
 
 s8 Sg_GetEnableChDrawMain(void)
@@ -296,17 +296,17 @@ s8 Sg_EnableGetTkAnti(void)
     return g_SgTkAnti;
 }
 
-s8 Sg_EnableTkAnti(s32 v)
+s8 Sg_EnableTkAnti(s32 on)
 {
     s8 old = g_SgTkAnti;
 
-    g_SgTkAnti = v & 1;
+    g_SgTkAnti = on & 1;
     return old;
 }
 
-void Sg_EffectRoutineEnable(s8 v)
+void Sg_EffectRoutineEnable(s8 on)
 {
-    g_SgEffectRoutineEnable = v;
+    g_SgEffectRoutineEnable = on;
 }
 
 void Sg_ToggleEffectMatrix(void)
@@ -314,9 +314,9 @@ void Sg_ToggleEffectMatrix(void)
     g_SgEffectMatrix = (g_SgEffectMatrix + 1) & 1;
 }
 
-void Sg_SetPause(s8 v)
+void Sg_SetPause(s8 on)
 {
-    g_SgPause = v;
+    g_SgPause = on;
 }
 
 s8 Sg_GetPause(void)
@@ -368,10 +368,10 @@ s32 Counters_Flush(int i)
     return 0;
 }
 
-s32 Sg_SetKeepFps(int v)
+s32 Sg_SetKeepFps(int mode)
 {
     s8 old = g_SgKeepFps;
-    g_SgKeepFps = v;
+    g_SgKeepFps = mode;
     return old;
 }
 
@@ -536,9 +536,9 @@ void Sg_MainInit(void) {
 #endif
 }
 
-int Sg_MenuSetReserve(s32 a)
+int Sg_MenuSetReserve(s32 id)
 {
-    g_SgMenuPendingId = a;
+    g_SgMenuPendingId = id;
     g_SgMenuResult = -1;
     NO_RESULT;
 }

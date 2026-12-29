@@ -341,7 +341,7 @@ int MsCheckTargetsNear(int id, BtlChr *c, int mask);
 int MsGetMagicEffNum(int id, int cmd, BattleActionData *p);
 void Ch_ModelCreatePacket(Chr *chr);
 void Sg_Blur(int);
-void Sg_MemSetAlign(int alignment);
+void Sg_MemSetAlign(int align);
 void user_free(void *payload, int heap);
 void AtelCtrlRemove(int);
 int MsCameraGetID(int camera);

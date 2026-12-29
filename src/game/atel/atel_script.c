@@ -140,7 +140,7 @@ void AtelSkipCommandFromID(int id, int savedOpcode) {
     AtelSkipCommand(actor, AtelGetSlotBind(actor, actor->slotIdx), savedOpcode);
 }
 
-void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float f) {
+void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float value) {
     int n = ctx->argc;
 
     if (n >= ATEL_STACK_LIMIT) {
@@ -149,7 +149,7 @@ void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float f) {
     }
     ctx->tag[n] = ATEL_STACK_FLOAT;
     /* A float member assignment omits the stack frame used by the overflow call. */
-    ctx->values[n++].integer = *(int *)&f;
+    ctx->values[n++].integer = *(int *)&value;
     ctx->argc = n;
 }
 
@@ -163,7 +163,7 @@ int Script_TopTwoInts(Actor *a, ScriptCtx *k)
     return 0;
 }
 
-void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, sptr v) {
+void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, sptr value) {
     int n = ctx->argc;
 
     if (n >= ATEL_STACK_LIMIT) {
@@ -171,7 +171,7 @@ void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, sptr v) {
         return;
     }
     ctx->tag[n] = ATEL_STACK_INTEGER;
-    ctx->values[n++].integer = v;
+    ctx->values[n++].integer = value;
     ctx->argc = n;
 }
 
@@ -274,24 +274,24 @@ int AtelGetValueIncValue(enum AtelVarKind kind) {
 }
 
 /* Array access saturates at either end of the range, independently of value clipping on stores. */
-void *AtelGetValueAdrs(Actor *a, int idx, int n) {
+void *AtelGetValueAdrs(Actor *a, int idx, int element) {
     u32 w = AtelGetVarInfoAdrs(a, idx);
     enum AtelVarKind kind = w >> ATEL_VAR_KIND_SHIFT;
     int cnt = AtelGetVarDescCount(a, idx);
     char *addr = AtelGetRealVarAdrs(a, w);
 
-    if (n < 0) {
-        n = 0;
+    if (element < 0) {
+        element = 0;
     }
-    if (n >= cnt) {
-        n = cnt - 1;
+    if (element >= cnt) {
+        element = cnt - 1;
     }
-    return addr + AtelGetValueIncValue(kind) * n;
+    return addr + AtelGetValueIncValue(kind) * element;
 }
 
-void AtelSetValueInteger(Actor *a, int idx, int n, int val, int clamp)
+void AtelSetValueInteger(Actor *a, int idx, int element, int val, int clamp)
 {
-    void *p = AtelGetValueAdrs(a, idx, n);
+    void *p = AtelGetValueAdrs(a, idx, element);
     enum AtelVarKind kind = AtelGetVarType(a, idx);
 
     switch (kind) {
@@ -353,11 +353,11 @@ void AtelSetValueInteger(Actor *a, int idx, int n, int val, int clamp)
     }
 }
 
-void AtelSetValueFloat(Actor *a, int idx, int n, int clamp, float f)
+void AtelSetValueFloat(Actor *a, int idx, int element, int clamp, float value)
 {
-    void *p = AtelGetValueAdrs(a, idx, n);
+    void *p = AtelGetValueAdrs(a, idx, element);
     enum AtelVarKind kind = AtelGetVarType(a, idx);
-    int val = (int)f;
+    int val = (int)value;
 
     switch (kind) {
     case ATEL_VAR_U8:
@@ -413,14 +413,14 @@ void AtelSetValueFloat(Actor *a, int idx, int n, int clamp, float f)
         *(s32 *)p = val;
         break;
     case ATEL_VAR_FLOAT:
-        *(float *)p = f;
+        *(float *)p = value;
         break;
     }
 }
 
-int AtelGetValueInteger(Actor *a, int idx, int n)
+int AtelGetValueInteger(Actor *a, int idx, int element)
 {
-    void *p = AtelGetValueAdrs(a, idx, n);
+    void *p = AtelGetValueAdrs(a, idx, element);
     int r = 0;
 
     switch (AtelGetVarType(a, idx)) {
@@ -447,9 +447,9 @@ int AtelGetValueInteger(Actor *a, int idx, int n)
     return r;
 }
 
-float AtelGetValueFloat(Actor *a, int idx, int n)
+float AtelGetValueFloat(Actor *a, int idx, int element)
 {
-    void *p = AtelGetValueAdrs(a, idx, n);
+    void *p = AtelGetValueAdrs(a, idx, element);
     enum AtelVarKind kind = AtelGetVarType(a, idx);
     float r = 0;
 
@@ -515,8 +515,8 @@ int AtelGetStackCount(ScriptCtx *p) {
     return p->argc;
 }
 
-void AtelSetStackCount(ScriptCtx *p, int v) {
-    p->argc = v;
+void AtelSetStackCount(ScriptCtx *ctx, int count) {
+    ctx->argc = count;
 }
 
 void AtelClearStack(ScriptCtx *p) {
@@ -546,12 +546,12 @@ float AtelGetFrameAdvance(Actor *a) {
     return a->frameScale * g_AtelGameSpeed;
 }
 
-void AtelSetActorSpeed(int id, float f) {
-    AtelGetBasicWork(id)->frameScale = f;
+void AtelSetActorSpeed(int id, float speed) {
+    AtelGetBasicWork(id)->frameScale = speed;
 }
 
-void AtelSetGameSpeed(float f) {
-    g_AtelGameSpeed = f;
+void AtelSetGameSpeed(float speed) {
+    g_AtelGameSpeed = speed;
 }
 
 int AtelGetDistanceToPoint(Actor *a, float radius, float x, float y, float z) {
@@ -566,44 +566,44 @@ int AtelGetDistanceXZToPoint(Actor *a, float radius, float x, float y, float z) 
     return Math_InRadius(radius, x - st->x, 0.0f, z - st->z);
 }
 
-void Atel_CalcSpline(float *out, ScriptSpline *path, float f) {
-    if (f < 0.0f) {
-        f = 0.0f;
+void Atel_CalcSpline(float *out, ScriptSpline *path, float t) {
+    if (t < 0.0f) {
+        t = 0.0f;
     }
-    if (f > 1.0f) {
-        f = 1.0f;
+    if (t > 1.0f) {
+        t = 1.0f;
     }
-    TkMtCalcSpline(out, path->points, path->count, f);
+    TkMtCalcSpline(out, path->points, path->count, t);
 }
 
-void Atel_CalcSplineTangent(float *out, ScriptSpline *path, float f) {
-    if (f < 0.0f) {
-        f = 0.0f;
+void Atel_CalcSplineTangent(float *out, ScriptSpline *path, float t) {
+    if (t < 0.0f) {
+        t = 0.0f;
     }
-    if (f > 1.0f) {
-        f = 1.0f;
+    if (t > 1.0f) {
+        t = 1.0f;
     }
-    TkMtCalcSplineTangent(out, path->points, path->count, f);
+    TkMtCalcSplineTangent(out, path->points, path->count, t);
 }
 
-void Atel_CalcSpline3Tangent(float *out, ScriptSpline *path, float f) {
-    if (f < 0.0f) {
-        f = 0.0f;
+void Atel_CalcSpline3Tangent(float *out, ScriptSpline *path, float t) {
+    if (t < 0.0f) {
+        t = 0.0f;
     }
-    if (f > 1.0f) {
-        f = 1.0f;
+    if (t > 1.0f) {
+        t = 1.0f;
     }
-    TkMtCalcSpline3Tangent(out, path->points, path->count, f);
+    TkMtCalcSpline3Tangent(out, path->points, path->count, t);
 }
 
-void Atel_CalcSpline3(float *out, ScriptSpline *path, float f) {
-    if (f < 0.0f) {
-        f = 0.0f;
+void Atel_CalcSpline3(float *out, ScriptSpline *path, float t) {
+    if (t < 0.0f) {
+        t = 0.0f;
     }
-    if (f > 1.0f) {
-        f = 1.0f;
+    if (t > 1.0f) {
+        t = 1.0f;
     }
-    TkMtCalcSpline3(out, path->points, path->count, f);
+    TkMtCalcSpline3(out, path->points, path->count, t);
 }
 
 /* Retain the previous position for trigger crossings and encounter distance. */
@@ -1101,11 +1101,11 @@ void AtelApplyChrRot(Actor *a, ActorBind *op) {
     }
 }
 
-void Atel_SetLevelTarget(Actor *a, int v) {
+void Atel_SetLevelTarget(Actor *a, int target) {
     ActorBind *b = AtelGetSlotBind(a, a->slotIdx);
-    ActorState *st = AtelGetPosWorkAdrs(AtelGetBasicWork(v));
+    ActorState *st = AtelGetPosWorkAdrs(AtelGetBasicWork(target));
 
-    b->movement->targetActor = v;
+    b->movement->targetActor = target;
     Atel_SetLevelVectors(a, st->x, st->y, st->z);
 }
 
@@ -1119,12 +1119,12 @@ void Atel_TurnToPoint(Actor *a, float x, float y, float z) {
     s->target.pitch = out[1];
 }
 
-void Atel_TurnToWorker(Actor *a, int v) {
+void Atel_TurnToWorker(Actor *a, int target) {
     ActorBind *b = AtelGetSlotBind(a, a->slotIdx);
     ActorState *st;
 
-    b->rotation->targetActor = v;
-    st = AtelGetPosWorkAdrs(AtelGetBasicWork(v));
+    b->rotation->targetActor = target;
+    st = AtelGetPosWorkAdrs(AtelGetBasicWork(target));
     Atel_TurnToPoint(a, st->x, st->y, st->z);
 }
 

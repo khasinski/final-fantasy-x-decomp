@@ -152,7 +152,7 @@ void TkRefreshHDDMode(void);
 
 int yiKeyFrame_attachDObj(void *p, int a, int b, int c);
 
-SgDBuffDc *Sg_GetDBuffDC(s32 *p);
+SgDBuffDc *Sg_GetDBuffDC(s32 *frameCount);
 
 void op_frame_draw_acc_path3(int otherBuffer);
 
@@ -180,7 +180,7 @@ void chr_texanim_main_sub_new(int a);
 
 int func_2072900(int a);
 
-int yiObjReadNB(int group, int map, int c);
+int yiObjReadNB(int group, int map, int jumpMapId);
 
 void rcbgModelInit(void *p);
 
@@ -207,7 +207,7 @@ void rcefAnimeStep(RcefAnimation *o);
 
 void pppFpLoop(void);
 
-int yiMapReadMaster(int a, int b, int c, int d, int e);
+int yiMapReadMaster(int texGroup, int texFile, int objGroup, int objFile, int unused);
 
 struct YiMesh1854D8;
 int yiPacketConvToOMD_DRAWACC(struct YiRenderWork *ctx, struct YiMesh1854D8 *mesh, float *min, float *max, int height, u64 frame, u64 scissor, float scale);
