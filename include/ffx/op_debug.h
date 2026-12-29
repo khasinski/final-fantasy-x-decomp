@@ -1,6 +1,9 @@
 #ifndef FFX_OP_DEBUG_H
 #define FFX_OP_DEBUG_H
 
+/* The monster override only replaces resources from retail EE memory. */
+#define OP_EE_RAM_SIZE 0x02000000U
+
 /* Korean International sends effect diagnostics straight to the SDK.
  * These call sites use a void prototype even though scePrintf returns int.
  * The rest of the same executable still uses the game's DebugPrintf. */

@@ -41,8 +41,10 @@ enum {
     OPUS_TASK_COUNT = 4,
     OPUS_EXEC_LIST_COUNT = 3,
     OPUS_VISIBILITY_COUNT = 32,
+    OPUS_MODE_MASK = 0xF000, /* command-specific selector in ScriptThread.flags */
     OPUS_ALT_MATRIX = 0x80,
     OPUS_PARTICLE_DRAW = 3,
+    OPUS_BLUR_DRAW = 7,
     OPUS_ANIM_LIST_DRAW = 9,
     OPUS_POOL_DRAW = 0x80
 };
@@ -527,6 +529,8 @@ typedef struct OpEffectStatus {
     u8 pad1E[2];
 } OpEffectStatus;
 
+enum { OP_MONSTER_COUNT = 8, OP_MONSTER_TEX_SLOTS = 2 };
+
 /* ops_init_work clears 0x100 bytes. Each of the eight resource handles
  * owns two texture/palette pairs, reloaded together by op_tex_pool_load. */
 typedef struct HandlePool {
@@ -536,16 +540,16 @@ typedef struct HandlePool {
     u8 flags[4];
     struct Oef2Hdr *weapon[4];              /* 0x10 */
     u8 pad20[0x20];
-    struct Oef2Hdr *resources[8];           /* 0x40 */
+    struct Oef2Hdr *resources[OP_MONSTER_COUNT]; /* 0x40 */
     union {
-        u8 bits[8];             /* opus_get_monster_gstex and opus_get_monster_gsclut */
-        s8 used[8];             /* opu_tc_load tests bit 7 */
+        u8 bits[OP_MONSTER_COUNT]; /* opus_get_monster_gstex and opus_get_monster_gsclut */
+        s8 used[OP_MONSTER_COUNT]; /* opu_tc_load tests bit 7 */
     } textureMask;              /* 0x60 */
     u8 weaponSequence[4];       /* 0x68 */
     s8 weaponLevel[4];          /* 0x6C */
     u8 pad70[0x10];
-    struct Oef2Texture *tex[8][2]; /* 0x80 */
-    struct Oef2Clut *clut[8][2];   /* 0xC0 */
+    struct Oef2Texture *tex[OP_MONSTER_COUNT][OP_MONSTER_TEX_SLOTS]; /* 0x80 */
+    struct Oef2Clut *clut[OP_MONSTER_COUNT][OP_MONSTER_TEX_SLOTS];   /* 0xC0 */
 } HandlePool;
 
 enum {

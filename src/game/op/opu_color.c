@@ -10,6 +10,11 @@
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_psm.h"
+#include "ffx/gs_values.h"
+#include "ffx/effect_overlay.h"
+#include "ffx/oef2.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
 #include "ffx/op_trail.h"
@@ -24,6 +29,18 @@
 void opus_chara_weapon_rgba_set(Chr *chr, int rgba, s32 inBattle);
 void Ch_ModelSetAlpha(Chr *chr, s32 index, float alpha);
 
+enum {
+    RGBA_PRIMARY = 0,
+    RGBA_DIRECT = 0x800,
+    RGBA_ALPHA = 0x1000,
+    RGBA_ALPHA_SLOT = 0x2000,
+    RGBA_SECONDARY = 0x3000,
+    RGBA_READ_SHADE = 0x4000,
+    RGBA_MODEL_AND_ALPHA_SLOT = 0x5000,
+    RGBA_WEAPON = 0x6000
+};
+
+/* params[1] holds four color channels. Alpha operands use 128 for unity. */
 u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
 {
 #ifdef FFX_OP_PRE_US
@@ -34,69 +51,70 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
 #endif
     ScriptSub *sub = th->sub;
     u16 flags = th->flags;
-    u32 inOverlay = (uptr)sub > 0x01AFFFFF;
-    /* DEBT(REG): Use a0 for the character table lookup and status entry. */
-    register Chr **hd __asm__("$4") = owu_chr_hd;
-    Chr *chr = hd[sub->characterId];
+    u32 inOverlay = (uptr)sub >= BATTLE_EFFECT_OVERLAY_ADDR;
+    Chr *chr = (Chr *)owu_chr_hd[sub->characterId];
+    /* DEBT(REG): without a0 the status pointer takes v0 from the color pack. */
+    register OpCharacterStatus *status __asm__("$4");
     u32 rgba;
-    int tmp;
-    s32 a1;
+    int packed;
+    s32 inBattle;
+    s32 modelIndex;
     float alpha;
 
-    switch (flags & 0xF000) {
-    case 0x0000:
-        if ((flags & 0x800) == 0 && !inOverlay) {
-            goto set_rgb10; /* DEBT(GOTO): structured if/loop likely original */
+    switch (flags & OPUS_MODE_MASK) {
+    case RGBA_PRIMARY:
+        if (!(flags & RGBA_DIRECT) && !inOverlay) {
+            goto primaryShade; /* DEBT(GOTO): status shading follows the secondary case */
         }
-        OPU_CLAMP_RGBA(rgba, sub, 0x40, tmp);
+        OPU_CLAMP_RGBA(rgba, sub, 0x40, packed);
         pc += 1;
         opus_chara_rgba_set(chr, rgba, th->inBattle);
         break;
-    case 0x3000:
-        tmp = opus_get_chr_status_index(chr, 0, 0);
-        hd = (Chr **)owu_chr_status;
-        tmp *= sizeof(OpCharacterStatus);
-        hd = (Chr **)((u8 *)hd + tmp);
-        OPU_CLAMP_RGBA(tmp, sub, 0x40, tmp);
-        ((OpCharacterStatus *)hd)->secondaryRgba = tmp;
-        /* DEBT(ORDER): Store the packed color before reloading the thread flag. */
+    case RGBA_SECONDARY:
+        packed = opus_get_chr_status_index(chr, 0, 0);
+        status = owu_chr_status;
+        packed *= sizeof(*status);
+        status = (OpCharacterStatus *)((u8 *)status + packed);
+        OPU_CLAMP_RGBA(packed, sub, 0x40, packed);
+        status->secondaryRgba = packed;
+        /* DEBT(ORDER): keep the battle flag load in the branch delay slot. */
         __asm__("");
-        a1 = th->inBattle;
-        goto call_rgb_set; /* DEBT(GOTO): preserve ee-gcc CFG */
-    set_rgb10:
-        tmp = opus_get_chr_status_index(chr, 0, 0);
-        hd = (Chr **)owu_chr_status;
-        tmp *= sizeof(OpCharacterStatus);
-        hd = (Chr **)((u8 *)hd + tmp);
-        OPU_CLAMP_RGBA(tmp, sub, 0x40, tmp);
-        ((OpCharacterStatus *)hd)->primaryRgba = tmp;
-        a1 = th->inBattle;
-    call_rgb_set:
-        opus_chara_status_rgb_set(chr, a1);
+        inBattle = th->inBattle;
+        goto applyShade; /* DEBT(GOTO): shared status call */
+    primaryShade:
+        packed = opus_get_chr_status_index(chr, 0, 0);
+        status = owu_chr_status;
+        packed *= sizeof(*status);
+        status = (OpCharacterStatus *)((u8 *)status + packed);
+        OPU_CLAMP_RGBA(packed, sub, 0x40, packed);
+        status->primaryRgba = packed;
+        inBattle = th->inBattle;
+    applyShade:
+        opus_chara_status_rgb_set(chr, inBattle);
         pc += 1;
         break;
-    case 0x5000:
+    case RGBA_MODEL_AND_ALPHA_SLOT:
 #ifdef FFX_OP_PRE_US
         __asm__("" : "+r"(pc));
 #endif
-        a1 = (s32)*OPUS_FLOAT_AT(sub, pc[1]);
+        modelIndex = (s32)*OPUS_FLOAT_AT(sub, pc[1]);
         alpha = *OPUS_FLOAT_AT(sub, pc[2]);
-        goto set_alpha; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 0x1000:
+        goto applyAlpha; /* DEBT(GOTO): share clamping across all three cases */
+    case RGBA_ALPHA:
 #ifdef FFX_OP_PRE_US
         __asm__("" : "+r"(pc));
 #endif
         alpha = (float)pc[2];
-        goto read_index; /* DEBT(GOTO): preserve ee-gcc CFG */
-    case 0x2000:
+        goto readModel; /* DEBT(GOTO): read the model after both alpha paths */
+    case RGBA_ALPHA_SLOT:
 #ifdef FFX_OP_PRE_US
         __asm__("" : "+r"(pc));
 #endif
         alpha = *OPUS_FLOAT_AT(sub, pc[2]);
-    read_index:
-        a1 = pc[1];
-    set_alpha:
-        alpha *= 0.0078125f;
+    readModel:
+        modelIndex = pc[1];
+    applyAlpha:
+        alpha *= 1.0f / 128.0f;
         if (alpha < 0.0f) {
             alpha = 0.0f;
         }
@@ -104,19 +122,19 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
             alpha = 1.99f;
         }
         pc += 3;
-        Ch_ModelSetAlpha(chr, a1, alpha);
+        Ch_ModelSetAlpha(chr, modelIndex, alpha);
         break;
-    case 0x4000:
+    case RGBA_READ_SHADE:
         Ch_DrawCalcShade(chr, &th->result.vectors[0].x, &th->result.vectors[0].y, &th->result.vectors[0].z);
         th->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, 0);
         op_xyz_scale(th->result.values[0], th->result.values[0], 256.0f);
-        OPU_CLAMP_RGBA(tmp, th, 0, tmp);
-        sub->data.draw.color.word = tmp;
+        OPU_CLAMP_RGBA(packed, th, 0, packed);
+        sub->data.draw.color.word = packed;
         pc += 1;
         break;
 #ifndef FFX_OP_PRE_US
-    case 0x6000:
-        OPU_CLAMP_RGBA(rgba, sub, 0x40, tmp);
+    case RGBA_WEAPON:
+        OPU_CLAMP_RGBA(rgba, sub, 0x40, packed);
         pc += 1;
         opus_chara_weapon_rgba_set(chr, rgba, th->inBattle);
         break;
@@ -217,6 +235,14 @@ typedef struct SavedLight {
     V2Vec4 color;
 } SavedLight;
 
+enum {
+    LIGHT_SAVE = 0,
+    LIGHT_RESTORE = 0x1000,
+    LIGHT_BLEND = 0x2000,
+    LIGHT_FOCUS_OFF = 0x3000,
+    LIGHT_FOCUS_RESTORE = 0x4000
+};
+
 u16 *opu_ffxlight(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
@@ -224,8 +250,8 @@ u16 *opu_ffxlight(ScriptThread *th, u16 *instruction)
     ScriptSub *sub = th->sub;
     SavedLight *saved;
 
-    switch (th->flags & 0xF000) {
-    case 0x0000: {
+    switch (th->flags & OPUS_MODE_MASK) {
+    case LIGHT_SAVE: {
         SavedLight *lights = op_malloc(th->pool.heap, 4 * sizeof(*lights));
         sub->work.lights = lights;
         saved = lights;
@@ -239,7 +265,7 @@ u16 *opu_ffxlight(ScriptThread *th, u16 *instruction)
         pc += 1;
         break;
     }
-    case 0x1000:
+    case LIGHT_RESTORE:
         saved = sub->work.lights;
         Sg_LightSetDir(0, &saved[0].direction);
         Sg_LightSetDir(1, &saved[1].direction);
@@ -252,7 +278,7 @@ u16 *opu_ffxlight(ScriptThread *th, u16 *instruction)
         sub->work.ptr = 0;
         pc += 1;
         break;
-    case 0x2000:
+    case LIGHT_BLEND:
         saved = sub->work.lights;
         if (saved != 0) {
             /* The four current lights are built over the start of the thread. */
@@ -277,6 +303,8 @@ u16 *opu_ffxlight(ScriptThread *th, u16 *instruction)
                     src = opus_no_get(pool, sub, operand[1]);
                     op_light_from_slot(dst, sub, src);
                 } else {
+                    /* Original zero operand path copies to the operand stream.
+                     * It does not update src for the blend below. */
                     SavedLight *dst_light = (SavedLight *)operand;
                     u_long128 qv;
                     qv = saved->direction.q;
@@ -307,11 +335,11 @@ u16 *opu_ffxlight(ScriptThread *th, u16 *instruction)
         }
         pc += 5;
         break;
-    case 0x3000:
+    case LIGHT_FOCUS_OFF:
         opus_ffxfocus_off();
         pc += 1;
         break;
-    case 0x4000:
+    case LIGHT_FOCUS_RESTORE:
         opus_ffxfocus_free();
         pc += 1;
         break;
@@ -346,6 +374,18 @@ void op_oef2_tex0_remap(struct Oef2Hdr *base, u16 oldTexture, u16 oldClut, u16 n
 void func_002EA328(int code);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
 
+enum {
+    TC_QUEUE_PAIR = 0,
+    TC_RESERVE_MONSTER = 0x1000,
+    TC_BIND_MONSTER = 0x2000,
+    TC_WAIT = 0x3000,
+    TC_QUEUE_SEPARATE = 0x4000,
+    TC_LOAD_NOW = 0x5000,
+    TC_CLEAR_OVERLAY = 0x6000
+};
+
+/* A monster reserves consecutive GS blocks before relocating its texture
+ * and CLUT. The two cached pairs can be reloaded by op_tex_pool_load. */
 u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
 {
     s16 *p = (s16 *)instruction;
@@ -360,13 +400,13 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
         mask = 8;
     }
 
-    switch (flags & 0xF000) {
-    case 0x0000:
+    switch (flags & OPUS_MODE_MASK) {
+    case TC_QUEUE_PAIR:
         op_oef2_tex_clut_cue_multi(effect, (u16)arg, (u16)arg, mask);
         p += 2;
         break;
-    case 0x1000:
-        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.resourceMask & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
+    case TC_RESERVE_MONSTER:
+        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.resourceMask & OP_TEST_MONSTER) || (uptr)p >= OP_EE_RAM_SIZE) {
             idx = opus_get_monster_index(effect);
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -377,7 +417,7 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
                 int taken;
                 int i;
 
-                for (i = 0; i < 8; i++) {
+                for (i = 0; i < OP_MONSTER_COUNT; i++) {
                     usedSlots |= g_OpusHandlePool.textureMask.used[i];
                 }
                 bit = g_OpuTcLoadSlotMaskTable[arg];
@@ -394,17 +434,18 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
                     goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
                 g_OpusHandlePool.textureMask.used[idx] = bit;
-                /* the two slots of idx, addressed as entries of one flat array */
-                g_OpusHandlePool.tex[0][idx * 2] = 0;
-                g_OpusHandlePool.clut[0][idx * 2] = 0;
-                g_OpusHandlePool.tex[0][idx * 2 + 1] = 0;
-                g_OpusHandlePool.clut[0][idx * 2 + 1] = 0;
+                /* DEBT(ORDER): EE indexes the two rows as flat arrays here.
+                 * [idx][slot] folds two shifts and changes the PC register. */
+                g_OpusHandlePool.tex[0][idx * OP_MONSTER_TEX_SLOTS] = 0;
+                g_OpusHandlePool.clut[0][idx * OP_MONSTER_TEX_SLOTS] = 0;
+                g_OpusHandlePool.tex[0][idx * OP_MONSTER_TEX_SLOTS + 1] = 0;
+                g_OpusHandlePool.clut[0][idx * OP_MONSTER_TEX_SLOTS + 1] = 0;
             }
         }
         p += 2;
         break;
-    case 0x2000:
-        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.resourceMask & OP_TEST_MONSTER) || (uptr)p > 0x01FFFFFFU) {
+    case TC_BIND_MONSTER:
+        if (g_OpRuntimeState.mirror == 0 || !(g_OpDebugControls.resourceMask & OP_TEST_MONSTER) || (uptr)p >= OP_EE_RAM_SIZE) {
             idx = opus_get_monster_index(effect);
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -423,8 +464,8 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
                 if (clutPage == 0) {
                     goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
-                tex = op_oef2_a_get(effect, 2, arg);
-                clut = op_oef2_a_get(effect, 3, arg);
+                tex = op_oef2_a_get(effect, OEF2_TABLE_TEXTURES, arg);
+                clut = op_oef2_a_get(effect, OEF2_TABLE_CLUTS, arg);
                 if (tex->relocated == 0) {
                     u16 oldTexture = tex->header.halfwords[0] & 0x3FFF;
                     u16 newTexture = op_oef2_tex_pos_set(tex, texturePage);
@@ -432,7 +473,7 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
                     u16 newClut = op_oef2_clut_change_monster(clut, clutPage);
                     op_oef2_tex0_remap(effect, oldTexture, oldClut, newTexture, newClut);
                 }
-                for (i = 0; i < 2; i++) {
+                for (i = 0; i < OP_MONSTER_TEX_SLOTS; i++) {
                     if (g_OpusHandlePool.tex[idx][i] == 0) {
                         g_OpusHandlePool.tex[idx][i] = tex;
                         g_OpusHandlePool.clut[idx][i] = clut;
@@ -451,23 +492,23 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
         }
         OpDebugPrintf(g_OpuTcNoBlockMonsterMsg);
         func_002EA328(1);
-    case 0x3000:
+    case TC_WAIT:
         if (op_oef2_tex_clut_cue_check(mask) != 0) {
             th->yieldTicks = 1;
         } else {
             p += 1;
         }
         break;
-    case 0x4000:
+    case TC_QUEUE_SEPARATE:
         op_oef2_tex_clut_cue_multi(effect, (u16)arg, (u16)p[2], mask);
         p += 3;
         break;
-    case 0x5000:
+    case TC_LOAD_NOW:
         p += 2;
-        op_oef2_texture_load(op_oef2_a_get(effect, 2, arg), 1);
-        op_oef2_clut_load(op_oef2_a_get(effect, 3, arg), 1);
+        op_oef2_texture_load(op_oef2_a_get(effect, OEF2_TABLE_TEXTURES, arg), 1);
+        op_oef2_clut_load(op_oef2_a_get(effect, OEF2_TABLE_CLUTS, arg), 1);
         break;
-    case 0x6000:
+    case TC_CLEAR_OVERLAY:
         op_oef2_tex_clut_ovl_clear(mask);
         p += 1;
         break;
@@ -476,6 +517,17 @@ u16 *opu_tc_load(ScriptThread *th, u16 *instruction)
 }
 
 /* The CLUT opcode selects one of eight 16 KiB slots by palette index. */
+enum {
+    CLUT_UPLOAD = 0,
+    CLUT_SNAPSHOT = 0x1000,
+    CLUT_TINT = 0x2000,
+    CLUT_RELEASE = 0x3000,
+    CLUT_REPLACE = 0x4000,
+    CLUT_TINT_IGNORE_STONE = 0x5000,
+    CLUT_UPLOAD_TINTED = 0x6000,
+    CLUT_SCRATCH_SLOTS = 8
+};
+
 typedef struct OpPaletteScratch {
     OpHsv hsv[512];
     u8 rgba[0x1000];
@@ -493,17 +545,18 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
     ScriptSub *sub = th->sub;
-    Chr *chr = owu_chr_hd[sub->characterId];
+    Chr *chr = (Chr *)owu_chr_hd[sub->characterId];
     Oef2Hdr *effect = th->pool.resources[sub->resourceIndex].effect;
     int size;
     u8 *pixels;
 
-    switch ((s16)th->flags & 0xF000) {
-    case 0:
-        op_oef2_clut_load(op_oef2_a_get(effect, 3, pc[1]), 1);
+    /* DEBT(CAST): CLUT, texture, blur and frame commands load flags with lh. */
+    switch ((s16)th->flags & OPUS_MODE_MASK) {
+    case CLUT_UPLOAD:
+        op_oef2_clut_load(op_oef2_a_get(effect, OEF2_TABLE_CLUTS, pc[1]), 1);
         pc += 2;
         break;
-    case 0x1000:
+    case CLUT_SNAPSHOT:
         Ch_ClutCreate(chr);
         size = op_chara_hsv_size_get(chr);
         if (size != 0) {
@@ -515,14 +568,14 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
         }
         pc += 1;
         break;
-    case 0x2000:
+    case CLUT_TINT:
         if (sub->work.palette != 0) {
             op_chara_hsv(chr, sub->work.palette, (int)sub->params[1].xyz[0], (int)sub->params[1].xyz[1],
                          (int)sub->params[1].xyz[2], (int)sub->params[0].w);
         }
         pc += 1;
         break;
-    case 0x5000:
+    case CLUT_TINT_IGNORE_STONE:
         if (sub->work.palette != 0) {
             OpCharacterStatus *status = &owu_chr_status[opus_get_chr_status_index(chr, 0, 0)];
             int value = status->statusFlags;
@@ -534,7 +587,7 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
         }
         pc += 1;
         break;
-    case 0x3000:
+    case CLUT_RELEASE:
         if (sub->work.palette != 0) {
             op_free(th->pool.heap, sub->work.ptr);
             sub->work.ptr = 0;
@@ -542,8 +595,8 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
         Ch_ClutDispose(chr);
         pc += 1;
         break;
-    case 0x4000: {
-        u8 *source = (u8 *)op_oef2_a_get(effect, 9, pc[2]);
+    case CLUT_REPLACE: {
+        u8 *source = op_oef2_a_get(effect, OEF2_TABLE_DATA, pc[2]);
         int i;
 
         pixels = Ch_TextureGetClutPtr(chr, pc[1], &size);
@@ -554,8 +607,8 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
         break;
     }
 #ifndef FFX_OP_EARLY
-    case 0x6000: {
-        int value = pc[1];
+    case CLUT_UPLOAD_TINTED: {
+        int palette = pc[1];
         Oef2Clut *source;
         OpPaletteScratch *buffers;
         OpPaletteScratch *slot;
@@ -563,11 +616,13 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
         Oef2Clut *clut;
 
         pc += 2;
-        source = op_oef2_a_get(effect, 3, value);
-        buffers = op_malloc(th->pool.heap, 8 * sizeof(*buffers));
-        cursor = &buffers[value & 7];
+        source = op_oef2_a_get(effect, OEF2_TABLE_CLUTS, palette);
+        buffers = op_malloc(th->pool.heap, CLUT_SCRATCH_SLOTS * sizeof(*buffers));
+        cursor = &buffers[palette & (CLUT_SCRATCH_SLOTS - 1)];
         slot = cursor;
-        *(u_long128 *)((u8 *)cursor + offsetof(OpPaletteScratch, descriptor)) = *(u_long128 *)source;
+        /* DEBT(CAST): address the quadword directly, so the two source loads
+         * can precede the store of the copied descriptor on EE. */
+        *(u_long128 *)&slot->descriptor = *(u_long128 *)source;
         op_rgb_to_hsv(slot->hsv, DISC_PTR(void, source->data), opClutColorCount(source));
         pixels = slot->rgba;
         op_hsv_to_rgba(pixels, slot->hsv, opClutColorCount(source), (int)sub->params[1].xyz[0], (int)sub->params[1].xyz[1],
@@ -585,33 +640,41 @@ u16 *opu_clut_load(ScriptThread *th, u16 *instruction)
 }
 
 
+enum {
+    TEX_UPLOAD = 0,
+    TEX_TRIGGER_ON = 0x1000,
+    TEX_TRIGGER_OFF = 0x2000,
+    TEX_REPLACE = 0x4000,
+    TEX_DISABLE_ANIMATION = 0x5000
+};
+
 u16 *opu_texture_load(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
     ScriptSub *sub = th->sub;
     Oef2Hdr *effect = th->pool.resources[sub->resourceIndex].effect;
-    Chr *chr = owu_chr_hd[sub->characterId];
+    Chr *chr = (Chr *)owu_chr_hd[sub->characterId];
     int *source;
     u_long128 *image;
     int extent[2];
     int size;
     int i;
 
-    switch ((s16)th->flags & 0xF000) {
-    case 0:
-        op_oef2_texture_load(op_oef2_a_get(effect, 2, pc[1]), 1);
+    switch ((s16)th->flags & OPUS_MODE_MASK) {
+    case TEX_UPLOAD:
+        op_oef2_texture_load(op_oef2_a_get(effect, OEF2_TABLE_TEXTURES, pc[1]), 1);
         pc += 2;
         break;
-    case 0x1000:
+    case TEX_TRIGGER_ON:
         op_et_tex_load_triger(1);
         pc += 1;
         break;
-    case 0x2000:
+    case TEX_TRIGGER_OFF:
         op_et_tex_load_triger(0);
         pc += 1;
         break;
-    case 0x4000:
-        source = op_oef2_a_get(effect, 9, pc[2]);
+    case TEX_REPLACE:
+        source = op_oef2_a_get(effect, OEF2_TABLE_DATA, pc[2]);
         image = Ch_TextureGetImagePtr(chr, pc[1], &extent[0], &extent[1]);
         size = extent[0] * extent[1];
         for (i = 0; i < size; i += 16) {
@@ -619,7 +682,7 @@ u16 *opu_texture_load(ScriptThread *th, u16 *instruction)
         }
         pc += 3;
         break;
-    case 0x5000:
+    case TEX_DISABLE_ANIMATION:
         Ch_TextureAnimSetEnable(chr, 0);
         pc += 1;
         break;
@@ -631,10 +694,10 @@ u16 *ope_blur(ScriptThread *th, u16 *pc) {
     ScriptSub *sub;
 
     sub = th->sub;
-    switch ((s16)th->flags & 0xF000) {
+    switch ((s16)th->flags & OPUS_MODE_MASK) {
     case 0:
         sub->a8.h = 0;
-        sub->drawSelector = 7;
+        sub->drawSelector = OPUS_BLUR_DRAW;
         pc++;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
@@ -654,65 +717,77 @@ extern void opus_frame_grab_path3(ScriptThread *, u8 *, int);
 void op_filter_frame(void *arg, void *unused);
 #endif
 
-u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
+enum {
+    FRAME_DRAW_TEXTURE = 0,
+    FRAME_GRAB = 0x1000,
+    FRAME_CLEAR = 0x2000,
+    FRAME_CLEAR_DEPTH = 0x3000,
+    FRAME_LOAD_IMAGE = 0x4000,
+    FRAME_STORE_IMAGE = 0x5000,
+    FRAME_CLEAR_DEPTH_FINAL = 0x6000,
+    FRAME_FILL_DEPTH = 0x7000,
+    FRAME_FILTER = 0x8000
+};
+
+u16 *opu_gs_etc(ScriptThread *th, u16 *instruction)
 {
     s16 *p = (s16 *)instruction;
-    ScriptSub *t = o->sub;
+    ScriptSub *sub = th->sub;
 
-    switch ((s16)o->flags & 0xF000) {
-    case 0: {
-        u32 v = ((u16 *)p)[2];
-        void *tex;
-        u16 *q;
+    switch ((s16)th->flags & OPUS_MODE_MASK) {
+    case FRAME_DRAW_TEXTURE: {
+        u32 base = instruction[2];
+        Oef2Texture *tex;
+        u16 *test;
         u16 lo;
         u16 hi;
 
-        if (v & 0x8000) {
-            v = (v & 0x3FFF) + 0x1A00;
+        if (base & 0x8000) {
+            base = (base & 0x3FFF) + OP_FRAME_COPY_BASE;
         }
-        tex = op_oef2_a_get(o->pool.resources[t->resourceIndex].effect, 2, p[1]);
-        q = (u16 *)((u8 *)p + ((u16 *)p)[3]);
-        lo = q[0];
-        hi = q[1];
-        o->pool.packetCursor = op_tex_draw_to_frame_packet(o->pool.packetCursor, tex, v, (hi << 16) | lo, p[4],
-                                                  (int)t->params[1].xyz[0], (int)t->params[1].xyz[1],
-                                                  t->data.draw.color.word, t->data.draw.mode.alpha.low, t->data.draw.mode.alpha.high);
+        tex = op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, OEF2_TABLE_TEXTURES, p[1]);
+        test = OPUS_HALFWORDS_AT(p, instruction[3]);
+        lo = test[0];
+        hi = test[1];
+        th->pool.packetCursor = op_tex_draw_to_frame_packet(th->pool.packetCursor, tex, base, (hi << 16) | lo, p[4],
+                                         (int)sub->params[1].xyz[0], (int)sub->params[1].xyz[1], sub->data.draw.color.word,
+                                         sub->data.draw.mode.alpha.low, sub->data.draw.mode.alpha.high);
         p += 5;
         break;
     }
-    case 0x1000:
-        opus_frame_grab_path3(o, (u8 *)t, p[1]);
+    case FRAME_GRAB:
+        opus_frame_grab_path3(th, (u8 *)sub, p[1]);
         p += 2;
         break;
-    case 0x2000:
+    case FRAME_CLEAR:
         op_frame_clear();
         p += 1;
         break;
-    case 0x3000:
+    case FRAME_CLEAR_DEPTH:
         op_zbuf_fill(0);
         opus_ffxfocus_off();
         p += 1;
         break;
-    case 0x6000:
+    case FRAME_CLEAR_DEPTH_FINAL:
         /* The handler takes only the first of the two arguments that op_func_final_set passes on, as an integer: depth 0. */
         op_func_final_set((OpTimedHandler)op_zbuf_fill, 0, 0, 1);
         p += 1;
         break;
-    case 0x7000:
-        op_zbuf_fill((int)*OPUS_FLOAT_AT(t, p[1]) << 8);
+    case FRAME_FILL_DEPTH:
+        op_zbuf_fill((int)*OPUS_FLOAT_AT(sub, p[1]) << 8);
         p += 2;
         break;
-    case 0x4000:
+    case FRAME_LOAD_IMAGE:
         op_gs_loadImage(&p[2], (u8 *)((uptr)p[1] << 16));
         p += 9;
         break;
-    case 0x5000:
+    case FRAME_STORE_IMAGE:
         op_gs_store((const OpImageTransfer *)&p[2], (u_long128 *)((uptr)p[1] << 16));
         p += 9;
         break;
 #ifdef FFX_TARGET_INTL
-    case 0x8000:
-        op_func_final_set(op_filter_frame, t, 0, 1);
+    case FRAME_FILTER:
+        op_func_final_set(op_filter_frame, sub, 0, 1);
         p += 1;
         break;
 #endif
@@ -735,12 +810,14 @@ void op_filter_frame(void *arg, void *unused)
     OpImageTransfer image;
     u_long128 *pixels;
     int i;
+    /* DEBT(REG): EE saves the packed color in s5 and loads the limit into
+     * v0 in the loop. Otherwise the compiler hoists it into s6. */
     register u32 color __asm__("$21");
-    register u32 tmp __asm__("$2");
+    register u32 limit __asm__("$2");
 
-    image.base = (g_GsEnvFrameEntry & 0x1FF) << 5;
-    image.bufferWidth = 8;
-    image.format = 0;
+    image.base = (g_GsEnvFrameEntry & 0x1FF) << 5; /* FBP pages to 256-byte blocks */
+    image.bufferWidth = 512 / 64;
+    image.format = SCE_GS_PSMCT32;
     image.x = 0;
     image.y = 0;
     image.width = 256;
@@ -750,7 +827,7 @@ void op_filter_frame(void *arg, void *unused)
         image.x = g_OpFilterTileX[i];
         image.y = g_OpFilterTileY[i];
         op_gs_store(&image, pixels);
-        OPU_CLAMP_RGBA(color, t, 0x40, tmp);
+        OPU_CLAMP_RGBA(color, t, 0x40, limit);
         op_filter_color(pixels, pixels, 256 * 208, color, t->params[0].w * (1.0f / 256.0f),
                         t->params[1].w * (1.0f / 256.0f));
         op_gs_loadImage(&image.base, (u8 *)pixels);
@@ -783,7 +860,7 @@ typedef struct {
 } OpFrameGrabPacket;
 VU0_CHECK_OFFSET(OpFrameGrabPacket, rgbaq, 0xD0);
 
-void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
+void opus_frame_grab_path3(ScriptThread *th, u8 *t, int oppositeBuffer)
 {
     OpFrameGrabPacket *p;
     ScriptSub *sub;
@@ -791,49 +868,50 @@ void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
     u16 fba = g->frame.ad.data & 0x1FF;
     int x, y, w, h;
 
-    if (flag == 0) {
+    if (oppositeBuffer == 0) {
         if (fba != 0) {
-            fba = 0xD00;
+            fba = OP_FRAME_BLOCKS;
         }
     } else {
         if (fba != 0) {
             fba = 0;
         } else {
-            fba = 0xD00;
+            fba = OP_FRAME_BLOCKS;
         }
     }
     p = (OpFrameGrabPacket *)th;
     sub = (ScriptSub *)t;
     OPP_LOAD_FTOI0(h, sub, params[0].xyz[1]);
-    h *= 13;
-    p->setupTag.ul64[0] = 0x9000000000000001UL;
+    h *= 13; /* 16 subpixels scaled by the 416/512 texture height. */
+    p->setupTag.ul64[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 9);
     p->texflush.data = 0;
     p->texflush.reg = GS_REG_TEXFLUSH;
-    p->setupTag.ul64[1] = 0xEEEEEEEEEEUL;
-    p->clamp.data = 5;
+    p->setupTag.ul64[1] = 0xEEEEEEEEEEUL; /* A+D for all nine writes */
+    p->clamp.data = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
     p->clamp.reg = GS_REG_CLAMP_1;
-    p->test.data = 0x30003;
+    p->test.data = SCE_GS_SET_TEST(1, 1, 0, 0, 0, 0, 1, 1);
     p->test.reg = GS_REG_TEST_1;
-    p->frame.data = 0xA0800D0;
+    p->frame.data = SCE_GS_SET_FRAME(OP_FRAME_COPY_BASE / GS_BLOCKS_PER_PAGE, 8, SCE_GS_PSMCT16S, 0);
     p->frame.reg = GS_REG_FRAME_1;
-    p->tex0.data = 0x264020000UL | fba;
+    p->tex0.data = SCE_GS_SET_TEX0(0, 8, SCE_GS_PSMCT32, 9, 9, 0, 0, 0, 0, 0, 0, 0) | fba;
     p->tex0.reg = GS_REG_TEX0_1;
     p->texa.data = sub->data.draw.color.channel[3];
     p->texa.reg = GS_REG_TEXA;
     p->alpha.abcd = sub->data.draw.mode.alpha.low;
     p->alpha.fix = sub->data.draw.mode.alpha.high;
     p->alpha.reg = GS_REG_ALPHA_1;
-    p->tex1.data = 1;
+    p->tex1.data = SCE_GS_SET_TEX1(1, 0, 0, 0, 0, 0, 0);
     p->tex1.reg = GS_REG_TEX1_1;
-    p->scissor.data = 0x019F000001FF0000UL;
-    p->scissor.reg = 0x40;
-    p->spriteTag.ul64[0] = 0x502B400000000001UL;
-    p->spriteTag.ul64[1] = 0x42412;
+    p->scissor.data = SCE_GS_SET_SCISSOR(0, 511, 0, 415);
+    p->scissor.reg = GS_REG_SCISSOR_1;
+    p->spriteTag.ul64[0] = SCE_GIF_SET_TAG(1, 0, 1, GS_PRIM_SPRITE | GS_PRIM_TEXTURED | GS_PRIM_BLEND, 0, 5);
+    p->spriteTag.ul64[1] = GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2) |
+                          (GIF_REGS2(GIF_REG_ST, GIF_REG_XYZF2) << 12);
     p->st0.s = 0.0f;
     p->st0.t = 0.0f;
     p->st0.q = 1.0f;
     p->st1.s = 1.0f;
-    p->st1.t = 0.8125f;
+    p->st1.t = 416.0f / 512.0f;
     p->st1.q = 1.0f;
     OPP_LOAD_FTOI0(x, sub, pos[0]);
     x += 0x8000;
@@ -851,15 +929,16 @@ void opus_frame_grab_path3(ScriptThread *th, u8 *t, int flag)
     p->xyz1.f = 0;
     op_store_rgba_words(&p->rgbaq.ul128, sub->data.draw.color.word);
     p->restoreFrame.ul128 = g->frame.quad;
-    p->restoreTag.ul64[0] = 0x5000000000008001UL;
+    p->restoreTag.ul64[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 5);
     p->dma.ul64[1] = 0;
     p->restoreTest.ul128 = g->test.quad;
     p->restoreTag.ul64[1] = 0xEEEEEEEEEEUL;
-    p->dma.ul64[0] = 0x70000016;
+    p->dma.ul64[0] = DMA_TAG_END(sizeof(*p) / sizeof(Qword) - 1);
     p->restoreTex1.ul128 = g->tex1.quad;
     p->restoreScissor.ul128 = g->scissor.quad;
     p->restoreTexa.ul128 = g->texa.quad;
     sceGsSyncPath(0, 0);
+    /* DEBT(ORDER): EE adds the scratchpad bit (subu). DMA_SCRATCHPAD_CHAIN uses or. */
     sceDmaSend(g_OpDmaGif, (void *)((uptr)p + 0x80000000U));
     sceGsSyncPath(0, 0);
 }
@@ -952,6 +1031,10 @@ void op_map_hsv(u32 *dst, const u32 *src, int count, int hue, int saturation, in
     op_spr_free(blockColors * sizeof(*buf));
 }
 
+/* Each of the six HSV sectors spans 128 units. Saturation and blend use
+ * 256 for unity. A transparent black entry stays zero in both directions. */
+enum { HSV_SECTOR = 128, HSV_TURN = 6 * HSV_SECTOR, HSV_ONE = 256 };
+
 OpHsv *op_rgb_to_hsv(OpHsv *out, const void *src, long n)
 {
     const u8 *in = src;
@@ -995,9 +1078,9 @@ OpHsv *op_rgb_to_hsv(OpHsv *out, const void *src, long n)
                 if (r == max) {
                     h = ((g - b) << 7) / range;
                 } else if (g == max) {
-                    h = ((b - r) << 7) / range + 0x100;
+                    h = ((b - r) << 7) / range + 2 * HSV_SECTOR;
                 } else {
-                    h = ((r - g) << 7) / range + 0x200;
+                    h = ((r - g) << 7) / range + 4 * HSV_SECTOR;
                 }
             }
             out->h = h;
@@ -1011,17 +1094,17 @@ OpHsv *op_rgb_to_hsv(OpHsv *out, const void *src, long n)
     return out;
 }
 
-OpHsv *op_hsv_to_rgba(void *rgba, OpHsv *src, long n, int hue_deg, int saturation, int value, int blendAmount)
+OpHsv *op_hsv_to_rgba(void *rgba, OpHsv *src, long n, int hue, int saturation, int value, int blendAmount)
 {
     u8 *dst = rgba;
     long r, g, b;
     long s_ofs = saturation;
     long v_ofs = value;
     long blend = blendAmount;
-    long target_h = (int)((float)hue_deg / (16.0f / 3.0f)) % 0x300;
+    long target_h = (int)((float)hue / (4096.0f / HSV_TURN)) % HSV_TURN;
 
-    if (blend > 0x100) {
-        blend = 0x100;
+    if (blend > HSV_ONE) {
+        blend = HSV_ONE;
     } else if (blend < 0) {
         blend = 0;
     }
@@ -1039,28 +1122,29 @@ OpHsv *op_hsv_to_rgba(void *rgba, OpHsv *src, long n, int hue_deg, int saturatio
             long q;
             long t;
 
+            /* Blend along the shorter arc around the hue circle. */
             if (h < target_h) {
                 p = target_h - h;
-                if (p >= 0x180) {
-                    h += 0x300;
+                if (p >= HSV_TURN / 2) {
+                    h += HSV_TURN;
                 }
             } else {
                 p = h - target_h;
-                if (p >= 0x180) {
-                    target_h += 0x300;
+                if (p >= HSV_TURN / 2) {
+                    target_h += HSV_TURN;
                 }
             }
 
-            h += ((target_h - h) * blend) / 256;
-            if (h >= 0x300) {
-                h -= 0x300;
+            h += ((target_h - h) * blend) / HSV_ONE;
+            if (h >= HSV_TURN) {
+                h -= HSV_TURN;
             } else if (h < 0) {
-                h += 0x300;
+                h += HSV_TURN;
             }
 
             s = src->s + s_ofs;
-            if (s > 0x100) {
-                s = 0x100;
+            if (s > HSV_ONE) {
+                s = HSV_ONE;
             } else if (s < 0) {
                 s = 0;
             }
@@ -1072,11 +1156,11 @@ OpHsv *op_hsv_to_rgba(void *rgba, OpHsv *src, long n, int hue_deg, int saturatio
                 v = 0;
             }
 
-            hi = h / 128;
+            hi = h / HSV_SECTOR;
             f = h - (hi << 7);
-            p = (v * (0x100 - s)) / 256;
-            q = (v * (0x8000 - s * f)) / 32768;
-            t = (v * (0x8000 - s * (0x80 - f))) / 32768;
+            p = (v * (HSV_ONE - s)) / HSV_ONE;
+            q = (v * (HSV_ONE * HSV_SECTOR - s * f)) / (HSV_ONE * HSV_SECTOR);
+            t = (v * (HSV_ONE * HSV_SECTOR - s * (HSV_SECTOR - f))) / (HSV_ONE * HSV_SECTOR);
 
             if (hi == 0) {
                 r = v;
@@ -1132,7 +1216,7 @@ u16 *opu_local_link(ScriptThread *th, u16 *pc)
     ScriptSub *sub = th->sub;
     s16 flags = th->flags;
 
-    switch (flags & 0xF000) {
+    switch (flags & OPUS_MODE_MASK) {
     case 0:
         sub->control.local.id = pc[1];
         sub->matrixFlags &= ~OPUS_ALT_MATRIX;
