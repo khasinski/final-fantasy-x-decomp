@@ -574,7 +574,7 @@ typedef struct MsAtelRegistry {
 typedef struct MsCameraSlot {
     int id;
     s8 disabled;
-    s8 suspended; /* only tested and cleared */
+    s8 suspended; /* set by MsDebugCameraSleep */
     s8 priorityOffset;
     u8 pad7;
 } MsCameraSlot;

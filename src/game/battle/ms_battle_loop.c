@@ -1523,7 +1523,7 @@ void MsDebugCameraSleep(int v) {
     if (g_BtlDebugCameraSleep != v) {
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 4; j++) {
-                g_MsCameras[i].slot[j].b5 = v & 1;
+                g_MsCameras[i].slot[j].suspended = v & 1;
             }
         }
         g_BtlDebugCameraSleep = v;
