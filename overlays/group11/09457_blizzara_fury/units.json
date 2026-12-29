@@ -30,7 +30,6 @@
       "vu0_env_tri_set_rot": "0x01B04590",
       "vu0_env_tri_add_rot": "0x01B045B0",
       "effect_screen_fade_gray_start": "0x01B04E60",
-      "func_002B3DF8": "0x002B3DF8",
       "g_motion_seq": "0x01B050A8",
       "g_screen_fades": "0x01B050D0",
       "g_screen_fade_in_frames_left": "0x01B0513C",

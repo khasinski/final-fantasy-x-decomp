@@ -111,7 +111,6 @@
     "functions": 2,
     "syms": {
       "g_scene_work": "0x01B0BD58",
-      "func_00118098": "0x00118098",
       "effect_target_get_bone_pos": "0x01B051C8",
       "effect_screen_fade_gray_start": "0x01B0AFB8"
     }
@@ -351,8 +350,6 @@
     "syms": {
       "g_particle_mgr": "0x01B0BC30",
       "g_scene_work": "0x01B0BD58",
-      "func_002B3DB0": "0x002B3DB0",
-      "func_002DD128": "0x002DD128",
       "diamond_dust_get_hand_pos": "0x01B02FF0",
       "effect_task_alloc": "0x01B072E8",
       "effect_task_free": "0x01B07368",
@@ -390,8 +387,7 @@
     "syms": {
       "g_shatter_camera_pos_end": "0x01B00A5C",
       "g_shatter_camera_target_end": "0x01B00A74",
-      "diamond_dust_focus_to_cam_local": "0x01B04610",
-      "func_001AF358": "0x001AF358"
+      "diamond_dust_focus_to_cam_local": "0x01B04610"
     }
   },
   {
@@ -405,9 +401,7 @@
     "functions": 1,
     "syms": {
       "sceGsSyncPath": "0x002DA610",
-      "effect_get_fog_params": "0x01B06BE0",
-      "func_002DB6D8": "0x002DB6D8",
-      "func_002DBA28": "0x002DBA28"
+      "effect_get_fog_params": "0x01B06BE0"
     }
   },
   {

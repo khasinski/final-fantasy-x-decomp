@@ -35,7 +35,6 @@
       "effect_sound_cue_range": "0x01B02C40",
       "effect_task_pool_init": "0x01B03190",
       "effect_list_pool_init": "0x01B03C10",
-      "func_002B4980": "0x002B4980",
       "g_effect_id": "0x01B04110",
       "g_ready_sent": "0x01B04114",
       "g_ovl_res": "0x01B09510"
@@ -54,7 +53,6 @@
           "effect_sound_cue_range": "0x01B02C40",
           "effect_task_pool_init": "0x01B03190",
           "effect_list_pool_init": "0x01B03C10",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B04110",
           "g_ready_sent": "0x01B04114",
           "g_ovl_res": "0x01B09510"
@@ -70,7 +68,6 @@
           "effect_sound_cue_range": "0x01B031B0",
           "effect_task_pool_init": "0x01B03700",
           "effect_list_pool_init": "0x01B04180",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B04680",
           "g_ready_sent": "0x01B04684",
           "g_ovl_res": "0x01B09CA0"
@@ -86,7 +83,6 @@
           "effect_sound_cue_range": "0x01B04700",
           "effect_task_pool_init": "0x01B04C50",
           "effect_list_pool_init": "0x01B056D0",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B074D0",
           "g_ready_sent": "0x01B074D4",
           "g_ovl_res": "0x01B0D520"
@@ -102,7 +98,6 @@
           "effect_sound_cue_range": "0x01B046B0",
           "effect_task_pool_init": "0x01B04C00",
           "effect_list_pool_init": "0x01B05680",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B06590",
           "g_ready_sent": "0x01B06594",
           "g_ovl_res": "0x01B0BD20"
@@ -118,7 +113,6 @@
           "effect_sound_cue_range": "0x01B035B0",
           "effect_task_pool_init": "0x01B03B00",
           "effect_list_pool_init": "0x01B04580",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B07D10",
           "g_ready_sent": "0x01B07D14",
           "g_ovl_res": "0x01B0D6B0"
@@ -134,7 +128,6 @@
           "effect_sound_cue_range": "0x01B038E8",
           "effect_task_pool_init": "0x01B03E38",
           "effect_list_pool_init": "0x01B048B8",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B08310",
           "g_ready_sent": "0x01B08314",
           "g_ovl_res": "0x01B0DBB0"
@@ -150,7 +143,6 @@
           "effect_sound_cue_range": "0x01B02ED0",
           "effect_task_pool_init": "0x01B03420",
           "effect_list_pool_init": "0x01B03EA0",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B04DA0",
           "g_ready_sent": "0x01B04DA4",
           "g_ovl_res": "0x01B0A420"
@@ -166,7 +158,6 @@
           "effect_sound_cue_range": "0x01B03358",
           "effect_task_pool_init": "0x01B038A8",
           "effect_list_pool_init": "0x01B04328",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B05620",
           "g_ready_sent": "0x01B05624",
           "g_ovl_res": "0x01B0B5D0"
@@ -182,7 +173,6 @@
           "effect_sound_cue_range": "0x01B05610",
           "effect_task_pool_init": "0x01B05B60",
           "effect_list_pool_init": "0x01B065E0",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B09D30",
           "g_ready_sent": "0x01B09D34",
           "g_ovl_res": "0x01B0F490"
@@ -198,7 +188,6 @@
           "effect_sound_cue_range": "0x01B03528",
           "effect_task_pool_init": "0x01B03A78",
           "effect_list_pool_init": "0x01B044F8",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B07A20",
           "g_ready_sent": "0x01B07A24",
           "g_ovl_res": "0x01B0D740"
@@ -214,7 +203,6 @@
           "effect_sound_cue_range": "0x01B02D60",
           "effect_task_pool_init": "0x01B032B0",
           "effect_list_pool_init": "0x01B03D30",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B06750",
           "g_ready_sent": "0x01B06754",
           "g_ovl_res": "0x01B0C0C0"
@@ -230,7 +218,6 @@
           "effect_sound_cue_range": "0x01B030D0",
           "effect_task_pool_init": "0x01B03620",
           "effect_list_pool_init": "0x01B040A0",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B04820",
           "g_ready_sent": "0x01B04824",
           "g_ovl_res": "0x01B09CF0"
@@ -246,7 +233,6 @@
           "effect_sound_cue_range": "0x01B02E70",
           "effect_task_pool_init": "0x01B033C0",
           "effect_list_pool_init": "0x01B03E40",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B06860",
           "g_ready_sent": "0x01B06864",
           "g_ovl_res": "0x01B0C1C0"
@@ -262,7 +248,6 @@
           "effect_sound_cue_range": "0x01B03350",
           "effect_task_pool_init": "0x01B038A0",
           "effect_list_pool_init": "0x01B04320",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B04AA0",
           "g_ready_sent": "0x01B04AA4",
           "g_ovl_res": "0x01B0A2D0"
@@ -278,7 +263,6 @@
           "effect_sound_cue_range": "0x01B02F80",
           "effect_task_pool_init": "0x01B034D0",
           "effect_list_pool_init": "0x01B03F50",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B06970",
           "g_ready_sent": "0x01B06974",
           "g_ovl_res": "0x01B0C680"
@@ -294,7 +278,6 @@
           "effect_sound_cue_range": "0x01B02FB0",
           "effect_task_pool_init": "0x01B03500",
           "effect_list_pool_init": "0x01B03F80",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B06F70",
           "g_ready_sent": "0x01B06F74",
           "g_ovl_res": "0x01B0D000"
@@ -310,7 +293,6 @@
           "effect_sound_cue_range": "0x01B02F70",
           "effect_task_pool_init": "0x01B034C0",
           "effect_list_pool_init": "0x01B03F40",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B06958",
           "g_ready_sent": "0x01B0695C",
           "g_ovl_res": "0x01B0C180"
@@ -326,7 +308,6 @@
           "effect_sound_cue_range": "0x01B02FC8",
           "effect_task_pool_init": "0x01B03518",
           "effect_list_pool_init": "0x01B03F98",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B069B0",
           "g_ready_sent": "0x01B069B4",
           "g_ovl_res": "0x01B0C300"
@@ -342,7 +323,6 @@
           "effect_sound_cue_range": "0x01B041D0",
           "effect_task_pool_init": "0x01B04720",
           "effect_list_pool_init": "0x01B051A0",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B07E00",
           "g_ready_sent": "0x01B07E04",
           "g_ovl_res": "0x01B0D630"
@@ -358,7 +338,6 @@
           "effect_sound_cue_range": "0x01B031E0",
           "effect_task_pool_init": "0x01B03730",
           "effect_list_pool_init": "0x01B041B0",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B07810",
           "g_ready_sent": "0x01B07814",
           "g_ovl_res": "0x01B0D040"
@@ -374,7 +353,6 @@
           "effect_sound_cue_range": "0x01B031A8",
           "effect_task_pool_init": "0x01B036F8",
           "effect_list_pool_init": "0x01B04178",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B06B90",
           "g_ready_sent": "0x01B06B94",
           "g_ovl_res": "0x01B0C3C0"
@@ -390,7 +368,6 @@
           "effect_sound_cue_range": "0x01B02FC8",
           "effect_task_pool_init": "0x01B03518",
           "effect_list_pool_init": "0x01B03F98",
-          "func_002B4980": "0x002B4980",
           "g_effect_id": "0x01B069B0",
           "g_ready_sent": "0x01B069B4",
           "g_ovl_res": "0x01B0C300"

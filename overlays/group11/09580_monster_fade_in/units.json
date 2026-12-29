@@ -24,7 +24,6 @@
     "functions": 10,
     "discovered_code_bytes": 1388,
     "syms": {
-      "D_006A3AB0": "0x006A3AB0",
       "effect_debug_log": "0x01B01570",
       "effect_debug_error": "0x01B015A0",
       "timed_effect_ring_init": "0x01B01618",
@@ -47,12 +46,7 @@
       "g_msg_op_effect_init": "0x01B01958",
       "g_msg_mc_monster1": "0x01B01968",
       "g_effect_oef2_data": "0x01B019E0",
-      "g_work_mem": "0x01B2EF90",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3930": "0x006A3930",
-      "D_006A39B0": "0x006A39B0",
-      "D_006A3970": "0x006A3970",
-      "D_006A3924": "0x006A3924"
+      "g_work_mem": "0x01B2EF90"
     }
   },
   {
@@ -71,15 +65,11 @@
       "g_cue_done": "0x01B00598",
       "g_ppp_packet_buf": "0x01B005A8",
       "g_motion_ready": "0x01B005A0",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3BCC": "0x006A3BCC",
       "g_msg_effect_terminate_time": "0x01B01978",
       "g_effect_frame": "0x01B008F4",
       "timed_effect_ring_update": "0x01B016C8",
       "g_particle_heap_mgr": "0x01B005B8",
       "g_effect_id": "0x01B005AC",
-      "D_006A3970": "0x006A3970",
-      "D_006A3924": "0x006A3924",
       "g_tt_scene": "0x01B008F8"
     }
   }

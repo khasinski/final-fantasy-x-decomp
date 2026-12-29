@@ -420,17 +420,13 @@
     "text_end": "0x01B0B13C",
     "discovered_code_bytes": 308,
     "functions": 1,
-    "syms": {
-      "func_01B0A8D8": "0x01B0A8D8"
-    },
+    "syms": {},
     "container_layouts": [
       {
         "cid": 9196,
         "text_start": "0x01B0B008",
         "text_end": "0x01B0B13C",
-        "syms": {
-          "func_01B0A8D8": "0x01B0A8D8"
-        }
+        "syms": {}
       },
       {
         "cid": 9196,
@@ -517,7 +513,6 @@
       "g_precam_scene_root": "0x01B00B50",
       "g_precam_effect_root": "0x01B00B90",
       "g_particle_heap_mgr": "0x01B196F0",
-      "D_006A3924": "0x006A3924",
       "EgoTaskTag_run_tasks": "0x01B187A8",
       "EgoCtrl_visit": "0x01B0CA60"
     },
@@ -536,7 +531,6 @@
           "g_precam_scene_root": "0x01B00B50",
           "g_precam_effect_root": "0x01B00B90",
           "g_particle_heap_mgr": "0x01B196F0",
-          "D_006A3924": "0x006A3924",
           "EgoTaskTag_run_tasks": "0x01B187A8",
           "EgoCtrl_visit": "0x01B0CA60"
         }
@@ -555,7 +549,6 @@
           "g_precam_scene_root": "0x01B00B58",
           "g_precam_effect_root": "0x01B00B98",
           "g_particle_heap_mgr": "0x01B18930",
-          "D_006A3924": "0x006A3924",
           "EgoTaskTag_run_tasks": "0x01B179E8",
           "EgoCtrl_visit": "0x01B0C338"
         }
@@ -574,7 +567,6 @@
           "g_precam_scene_root": "0x01B00B50",
           "g_precam_effect_root": "0x01B00B90",
           "g_particle_heap_mgr": "0x01B150A0",
-          "D_006A3924": "0x006A3924",
           "EgoTaskTag_run_tasks": "0x01B14160",
           "EgoCtrl_visit": "0x01B099A0"
         }
@@ -681,8 +673,6 @@
       "g_target_ego_chr": "0x01B02840",
       "g_bg_light": "0x01B028E0",
       "g_screen_blur": "0x01B029A0",
-      "g_sym_2ac8": "0x01B02AC8",
-      "g_sym_2bf0": "0x01B02BF0",
       "anima_summon_viewport_start": "0x01B06638",
       "EgdBlur_init_zero_flag": "0x01B0A1F0",
       "EgdBlur_detach": "0x01B0A638",
@@ -738,8 +728,6 @@
           "g_target_ego_chr": "0x01B02840",
           "g_bg_light": "0x01B028E0",
           "g_screen_blur": "0x01B029A0",
-          "g_sym_2ac8": "0x01B02AC8",
-          "g_sym_2bf0": "0x01B02BF0",
           "anima_summon_viewport_start": "0x01B06638",
           "EgdBlur_init_zero_flag": "0x01B0A1F0",
           "EgdBlur_detach": "0x01B0A638",

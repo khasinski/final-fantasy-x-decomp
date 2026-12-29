@@ -144,10 +144,7 @@
     "discovered_code_bytes": 384,
     "syms": {
       "g_debris_particles": "0x01D01EE0",
-      "D_01D0E180": "0x01D0E180",
-      "D_006A39B0": "0x006A39B0",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3BCC": "0x006A3BCC"
+      "D_01D0E180": "0x01D0E180"
     },
     "cflags": [
       "-O2",

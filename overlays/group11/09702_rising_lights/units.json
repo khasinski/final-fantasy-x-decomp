@@ -18,11 +18,8 @@
       "g_effect_oef2": "0x01B00638",
       "g_particle_cfg": "0x01B0063C",
       "g_particle_heap_mgr": "0x01B00640",
-      "D_01B00670": "0x01B00670",
       "g_msg_s1_genko_init": "0x01B014A8",
       "g_look_at_up": "0x01B01510",
-      "D_01B006EC": "0x01B006EC",
-      "D_01B014E0": "0x01B014E0",
       "g_effect_frame": "0x01B006F0",
       "g_tt_scene": "0x01B006F8",
       "g_effect_timeline": "0x01B00608",
@@ -36,8 +33,6 @@
       "g_msg_tt_scene_close": "0x01B01530",
       "effect_debug_log": "0x01B01110",
       "effect_debug_error": "0x01B01140",
-      "func_01B01168": "0x01B01168",
-      "func_01B011A8": "0x01B011A8",
       "timed_effect_ring_init": "0x01B011C8",
       "timed_effect_ring_update": "0x01B01278",
       "timed_effect_ring_end": "0x01B013D0"
@@ -62,11 +57,8 @@
       "g_effect_oef2": "0x01B00638",
       "g_particle_cfg": "0x01B0063C",
       "g_particle_heap_mgr": "0x01B00640",
-      "D_01B00670": "0x01B00670",
       "g_msg_s1_genko_init": "0x01B014A8",
       "g_look_at_up": "0x01B01510",
-      "D_01B006EC": "0x01B006EC",
-      "D_01B014E0": "0x01B014E0",
       "g_effect_frame": "0x01B006F0",
       "g_tt_scene": "0x01B006F8",
       "g_effect_timeline": "0x01B00608",
@@ -79,8 +71,7 @@
       "g_msg_tt_scene_init": "0x01B01520",
       "g_msg_tt_scene_close": "0x01B01530",
       "effect_debug_log": "0x01B01110",
-      "effect_debug_error": "0x01B01140",
-      "func_01B01168": "0x01B01168"
+      "effect_debug_error": "0x01B01140"
     }
   },
   {

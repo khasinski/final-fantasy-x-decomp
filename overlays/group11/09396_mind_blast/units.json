@@ -287,7 +287,6 @@
     "syms": {
       "g_scene_work": "0x01B07B68",
       "g_screen_capture_buf": "0x01B07B6C",
-      "D_006F2CE0": "0x006F2CE0",
       "mind_blast_calc_camera_front_pose": "0x01B00F20",
       "effect_task_free": "0x01B041A8"
     }
@@ -374,7 +373,6 @@
     "functions": 1,
     "discovered_code_bytes": 1056,
     "syms": {
-      "D_006F2CE0": "0x006F2CE0",
       "g_particle_mgr": "0x01B07AA0",
       "g_scene_work": "0x01B07B68",
       "g_screen_capture_buf": "0x01B07B6C",

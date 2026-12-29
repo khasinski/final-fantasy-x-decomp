@@ -4759,13 +4759,9 @@
       "g_particle_slot_keys": "0x01B09DB0",
       "g_particle_slots": "0x01B09EB0",
       "g_particle_heap_mgr": "0x01B0BEB0",
-      "D_01B09B68": "0x01B09B68",
-      "D_01B09B98": "0x01B09B98",
       "g_saved_particle_cfgs": "0x01B09CB0",
       "g_particle_prop_ops_tbl": "0x01B00210",
-      "g_part_pointers": "0x01B00260",
-      "D_01B0C520": "0x01B0C520",
-      "D_01B0CBC0": "0x01B0CBC0"
+      "g_part_pointers": "0x01B00260"
     },
     "container_layouts": [
       {
@@ -4779,13 +4775,9 @@
           "g_particle_slot_keys": "0x01B09DB0",
           "g_particle_slots": "0x01B09EB0",
           "g_particle_heap_mgr": "0x01B0BEB0",
-          "D_01B09B68": "0x01B09B68",
-          "D_01B09B98": "0x01B09B98",
           "g_saved_particle_cfgs": "0x01B09CB0",
           "g_particle_prop_ops_tbl": "0x01B00210",
-          "g_part_pointers": "0x01B00260",
-          "D_01B0C520": "0x01B0C520",
-          "D_01B0CBC0": "0x01B0CBC0"
+          "g_part_pointers": "0x01B00260"
         }
       },
       {
@@ -4799,13 +4791,9 @@
           "g_particle_slot_keys": "0x01B087D0",
           "g_particle_slots": "0x01B088D0",
           "g_particle_heap_mgr": "0x01B0A8D0",
-          "D_01B09B68": "0x01B07988",
-          "D_01B09B98": "0x01B079B8",
           "g_saved_particle_cfgs": "0x01B086D0",
           "g_particle_prop_ops_tbl": "0x01B005F8",
-          "g_part_pointers": "0x01B00650",
-          "D_01B0C520": "0x01B0AE90",
-          "D_01B0CBC0": "0x01BB0930"
+          "g_part_pointers": "0x01B00650"
         }
       }
     ]
@@ -4827,13 +4815,9 @@
       "g_particle_slot_keys": "0x01B09DB0",
       "g_particle_slots": "0x01B09EB0",
       "g_particle_heap_mgr": "0x01B0BEB0",
-      "D_01B09B68": "0x01B09B68",
-      "D_01B09B98": "0x01B09B98",
       "g_saved_particle_cfgs": "0x01B09CB0",
       "g_particle_prop_ops_tbl": "0x01B00210",
-      "g_part_pointers": "0x01B00260",
-      "D_01B0C520": "0x01B0C520",
-      "D_01B0CBC0": "0x01B0CBC0"
+      "g_part_pointers": "0x01B00260"
     },
     "container_layouts": [
       {
@@ -4847,13 +4831,9 @@
           "g_particle_slot_keys": "0x01B09DB0",
           "g_particle_slots": "0x01B09EB0",
           "g_particle_heap_mgr": "0x01B0BEB0",
-          "D_01B09B68": "0x01B09B68",
-          "D_01B09B98": "0x01B09B98",
           "g_saved_particle_cfgs": "0x01B09CB0",
           "g_particle_prop_ops_tbl": "0x01B00210",
-          "g_part_pointers": "0x01B00260",
-          "D_01B0C520": "0x01B0C520",
-          "D_01B0CBC0": "0x01B0CBC0"
+          "g_part_pointers": "0x01B00260"
         }
       },
       {
@@ -4867,13 +4847,9 @@
           "g_particle_slot_keys": "0x01B087D0",
           "g_particle_slots": "0x01B088D0",
           "g_particle_heap_mgr": "0x01B0A8D0",
-          "D_01B09B68": "0x01B07988",
-          "D_01B09B98": "0x01B079B8",
           "g_saved_particle_cfgs": "0x01B086D0",
           "g_particle_prop_ops_tbl": "0x01B005F8",
-          "g_part_pointers": "0x01B00650",
-          "D_01B0C520": "0x01B0AE90",
-          "D_01B0CBC0": "0x01BB0930"
+          "g_part_pointers": "0x01B00650"
         }
       }
     ]
@@ -4895,13 +4871,9 @@
       "g_particle_slot_keys": "0x01B09DB0",
       "g_particle_slots": "0x01B09EB0",
       "g_particle_heap_mgr": "0x01B0BEB0",
-      "D_01B09B68": "0x01B09B68",
-      "D_01B09B98": "0x01B09B98",
       "g_saved_particle_cfgs": "0x01B09CB0",
       "g_particle_prop_ops_tbl": "0x01B00210",
-      "g_part_pointers": "0x01B00260",
-      "D_01B0C520": "0x01B0C520",
-      "D_01B0CBC0": "0x01B0CBC0"
+      "g_part_pointers": "0x01B00260"
     },
     "container_layouts": [
       {
@@ -4915,13 +4887,9 @@
           "g_particle_slot_keys": "0x01B09DB0",
           "g_particle_slots": "0x01B09EB0",
           "g_particle_heap_mgr": "0x01B0BEB0",
-          "D_01B09B68": "0x01B09B68",
-          "D_01B09B98": "0x01B09B98",
           "g_saved_particle_cfgs": "0x01B09CB0",
           "g_particle_prop_ops_tbl": "0x01B00210",
-          "g_part_pointers": "0x01B00260",
-          "D_01B0C520": "0x01B0C520",
-          "D_01B0CBC0": "0x01B0CBC0"
+          "g_part_pointers": "0x01B00260"
         }
       },
       {
@@ -4935,13 +4903,9 @@
           "g_particle_slot_keys": "0x01B087D0",
           "g_particle_slots": "0x01B088D0",
           "g_particle_heap_mgr": "0x01B0A8D0",
-          "D_01B09B68": "0x01B07988",
-          "D_01B09B98": "0x01B079B8",
           "g_saved_particle_cfgs": "0x01B086D0",
           "g_particle_prop_ops_tbl": "0x01B005F8",
-          "g_part_pointers": "0x01B00650",
-          "D_01B0C520": "0x01B0AE90",
-          "D_01B0CBC0": "0x01BB0930"
+          "g_part_pointers": "0x01B00650"
         }
       }
     ]
@@ -4963,13 +4927,9 @@
       "g_particle_slot_keys": "0x01B09DB0",
       "g_particle_slots": "0x01B09EB0",
       "g_particle_heap_mgr": "0x01B0BEB0",
-      "D_01B09B68": "0x01B09B68",
-      "D_01B09B98": "0x01B09B98",
       "g_saved_particle_cfgs": "0x01B09CB0",
       "g_particle_prop_ops_tbl": "0x01B00210",
-      "g_part_pointers": "0x01B00260",
-      "D_01B0C520": "0x01B0C520",
-      "D_01B0CBC0": "0x01B0CBC0"
+      "g_part_pointers": "0x01B00260"
     },
     "container_layouts": [
       {
@@ -4983,13 +4943,9 @@
           "g_particle_slot_keys": "0x01B09DB0",
           "g_particle_slots": "0x01B09EB0",
           "g_particle_heap_mgr": "0x01B0BEB0",
-          "D_01B09B68": "0x01B09B68",
-          "D_01B09B98": "0x01B09B98",
           "g_saved_particle_cfgs": "0x01B09CB0",
           "g_particle_prop_ops_tbl": "0x01B00210",
-          "g_part_pointers": "0x01B00260",
-          "D_01B0C520": "0x01B0C520",
-          "D_01B0CBC0": "0x01B0CBC0"
+          "g_part_pointers": "0x01B00260"
         }
       },
       {
@@ -5003,13 +4959,9 @@
           "g_particle_slot_keys": "0x01B087D0",
           "g_particle_slots": "0x01B088D0",
           "g_particle_heap_mgr": "0x01B0A8D0",
-          "D_01B09B68": "0x01B07988",
-          "D_01B09B98": "0x01B079B8",
           "g_saved_particle_cfgs": "0x01B086D0",
           "g_particle_prop_ops_tbl": "0x01B005F8",
-          "g_part_pointers": "0x01B00650",
-          "D_01B0C520": "0x01B0AE90",
-          "D_01B0CBC0": "0x01BB0930"
+          "g_part_pointers": "0x01B00650"
         }
       }
     ]
@@ -5031,13 +4983,9 @@
       "g_particle_slot_keys": "0x01B09DB0",
       "g_particle_slots": "0x01B09EB0",
       "g_particle_heap_mgr": "0x01B0BEB0",
-      "D_01B09B68": "0x01B09B68",
-      "D_01B09B98": "0x01B09B98",
       "g_saved_particle_cfgs": "0x01B09CB0",
       "g_particle_prop_ops_tbl": "0x01B00210",
-      "g_part_pointers": "0x01B00260",
-      "D_01B0C520": "0x01B0C520",
-      "D_01B0CBC0": "0x01B0CBC0"
+      "g_part_pointers": "0x01B00260"
     },
     "container_layouts": [
       {
@@ -5051,13 +4999,9 @@
           "g_particle_slot_keys": "0x01B09DB0",
           "g_particle_slots": "0x01B09EB0",
           "g_particle_heap_mgr": "0x01B0BEB0",
-          "D_01B09B68": "0x01B09B68",
-          "D_01B09B98": "0x01B09B98",
           "g_saved_particle_cfgs": "0x01B09CB0",
           "g_particle_prop_ops_tbl": "0x01B00210",
-          "g_part_pointers": "0x01B00260",
-          "D_01B0C520": "0x01B0C520",
-          "D_01B0CBC0": "0x01B0CBC0"
+          "g_part_pointers": "0x01B00260"
         }
       },
       {
@@ -5071,13 +5015,9 @@
           "g_particle_slot_keys": "0x01B087D0",
           "g_particle_slots": "0x01B088D0",
           "g_particle_heap_mgr": "0x01B0A8D0",
-          "D_01B09B68": "0x01B07988",
-          "D_01B09B98": "0x01B079B8",
           "g_saved_particle_cfgs": "0x01B086D0",
           "g_particle_prop_ops_tbl": "0x01B005F8",
-          "g_part_pointers": "0x01B00650",
-          "D_01B0C520": "0x01B0AE90",
-          "D_01B0CBC0": "0x01BB0930"
+          "g_part_pointers": "0x01B00650"
         }
       }
     ]
@@ -17152,11 +17092,7 @@
     "text_end": "0x01B09B60",
     "functions": 1,
     "discovered_code_bytes": 1672,
-    "syms": {
-      "D_006F2CE0": "0x006F2CE0",
-      "D_003F395C": "0x003F395C",
-      "D_006F2E60": "0x006F2E60"
-    },
+    "syms": {},
     "cflags": [
       "-O2"
     ],
@@ -20193,9 +20129,7 @@
     "text_end": "0x01B09498",
     "functions": 1,
     "discovered_code_bytes": 1680,
-    "syms": {
-      "D_006F2D90": "0x006F2D90"
-    },
+    "syms": {},
     "cflags": [
       "-O2"
     ],
@@ -26173,9 +26107,7 @@
     "text_end": "0x01B06FD0",
     "discovered_code_bytes": 680,
     "functions": 1,
-    "syms": {
-      "D_003F395C": "0x003F395C"
-    },
+    "syms": {},
     "container_layouts": [
       {
         "cid": 9044,

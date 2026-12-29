@@ -79,7 +79,6 @@
     "functions": 2,
     "discovered_code_bytes": 272,
     "syms": {
-      "D_006A3924": "0x006A3924",
       "g_env_tri_rot_y": "0x01B05314",
       "g_ovl_res": "0x01B0E5F0",
       "vu0_env_tri_set_rot": "0x01B04770",
@@ -94,7 +93,6 @@
         "text_start": "0x01B00E78",
         "text_end": "0x01B00F8C",
         "syms": {
-          "D_006A3924": "0x006A3924",
           "g_env_tri_rot_y": "0x01B05314",
           "g_ovl_res": "0x01B0E5F0",
           "vu0_env_tri_set_rot": "0x01B04770",
@@ -106,7 +104,6 @@
         "text_start": "0x01B00ED0",
         "text_end": "0x01B00FE4",
         "syms": {
-          "D_006A3924": "0x006A3924",
           "g_env_tri_rot_y": "0x01B05394",
           "g_ovl_res": "0x01B0E670",
           "vu0_env_tri_set_rot": "0x01B047C8",

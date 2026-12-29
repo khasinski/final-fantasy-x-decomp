@@ -27,7 +27,6 @@
     "discovered_code_bytes": 376,
     "syms": {
       "all_attack_spawn_muzzle_pair_seq": "0x01B01170",
-      "D_00313E48": "0x00313E48",
       "g_RcefMainCtx": "0x00313CB0",
       "all_attack_first_volley_fire_seq": "0x01B00BA8"
     }
@@ -56,9 +55,7 @@
     "text_end": "0x01B01018",
     "functions": 3,
     "discovered_code_bytes": 188,
-    "syms": {
-      "D_00313E48": "0x00313E48"
-    }
+    "syms": {}
   },
   {
     "src": "impact.c",

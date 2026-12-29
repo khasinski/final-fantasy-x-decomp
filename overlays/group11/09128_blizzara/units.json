@@ -34,7 +34,6 @@
       "effect_sound_stream_cue": "0x01B02FF0",
       "effect_task_pool_init": "0x01B03530",
       "effect_list_pool_init": "0x01B03FB0",
-      "func_002B4980": "0x002B4980",
       "g_ovl_arg": "0x01B04FD0",
       "g_ready_sent": "0x01B04FD4",
       "g_ovl_res": "0x01B0BD90"
@@ -55,7 +54,6 @@
           "effect_sound_stream_cue": "0x01B02FF0",
           "effect_task_pool_init": "0x01B03530",
           "effect_list_pool_init": "0x01B03FB0",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04FD0",
           "g_ready_sent": "0x01B04FD4",
           "g_ovl_res": "0x01B0BD90"
@@ -73,7 +71,6 @@
           "effect_sound_stream_cue": "0x01B02EB0",
           "effect_task_pool_init": "0x01B033F0",
           "effect_list_pool_init": "0x01B03E70",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04E90",
           "g_ready_sent": "0x01B04E94",
           "g_ovl_res": "0x01B0BA10"
@@ -91,7 +88,6 @@
           "effect_sound_stream_cue": "0x01B03178",
           "effect_task_pool_init": "0x01B036B8",
           "effect_list_pool_init": "0x01B04138",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B05160",
           "g_ready_sent": "0x01B05164",
           "g_ovl_res": "0x01B0BC30"
@@ -109,7 +105,6 @@
           "effect_sound_stream_cue": "0x01B02F80",
           "effect_task_pool_init": "0x01B034C0",
           "effect_list_pool_init": "0x01B03F40",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04F60",
           "g_ready_sent": "0x01B04F64",
           "g_ovl_res": "0x01B0B7F0"
@@ -127,7 +122,6 @@
           "effect_sound_stream_cue": "0x01B03048",
           "effect_task_pool_init": "0x01B03588",
           "effect_list_pool_init": "0x01B04008",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04790",
           "g_ready_sent": "0x01B04794",
           "g_ovl_res": "0x01B0AC00"
@@ -145,7 +139,6 @@
           "effect_sound_stream_cue": "0x01B02FD8",
           "effect_task_pool_init": "0x01B03518",
           "effect_list_pool_init": "0x01B03F98",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04720",
           "g_ready_sent": "0x01B04724",
           "g_ovl_res": "0x01B0ADF0"
@@ -163,7 +156,6 @@
           "effect_sound_stream_cue": "0x01B02F48",
           "effect_task_pool_init": "0x01B03488",
           "effect_list_pool_init": "0x01B03F08",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04690",
           "g_ready_sent": "0x01B04694",
           "g_ovl_res": "0x01B0AD70"
@@ -181,7 +173,6 @@
           "effect_sound_stream_cue": "0x01B02FF8",
           "effect_task_pool_init": "0x01B03538",
           "effect_list_pool_init": "0x01B03FB8",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04740",
           "g_ready_sent": "0x01B04744",
           "g_ovl_res": "0x01B0D650"
@@ -199,7 +190,6 @@
           "effect_sound_stream_cue": "0x01B02FD0",
           "effect_task_pool_init": "0x01B03510",
           "effect_list_pool_init": "0x01B03F90",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04710",
           "g_ready_sent": "0x01B04714",
           "g_ovl_res": "0x01B0D610"
@@ -217,7 +207,6 @@
           "effect_sound_stream_cue": "0x01B02F98",
           "effect_task_pool_init": "0x01B034D8",
           "effect_list_pool_init": "0x01B03F58",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B046E0",
           "g_ready_sent": "0x01B046E4",
           "g_ovl_res": "0x01B0CC50"
@@ -235,7 +224,6 @@
           "effect_sound_stream_cue": "0x01B02DB8",
           "effect_task_pool_init": "0x01B032F8",
           "effect_list_pool_init": "0x01B03D78",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04500",
           "g_ready_sent": "0x01B04504",
           "g_ovl_res": "0x01B0CA90"
@@ -253,7 +241,6 @@
           "effect_sound_stream_cue": "0x01B02E28",
           "effect_task_pool_init": "0x01B03368",
           "effect_list_pool_init": "0x01B03DE8",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04570",
           "g_ready_sent": "0x01B04574",
           "g_ovl_res": "0x01B0CB10"
@@ -271,7 +258,6 @@
           "effect_sound_stream_cue": "0x01B03228",
           "effect_task_pool_init": "0x01B03768",
           "effect_list_pool_init": "0x01B041E8",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B05770",
           "g_ready_sent": "0x01B05774",
           "g_ovl_res": "0x01B0C030"
@@ -289,7 +275,6 @@
           "effect_sound_stream_cue": "0x01B030D0",
           "effect_task_pool_init": "0x01B03610",
           "effect_list_pool_init": "0x01B04090",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04E30",
           "g_ready_sent": "0x01B04E34",
           "g_ovl_res": "0x01B0A7B0"
@@ -307,7 +292,6 @@
           "effect_sound_stream_cue": "0x01B02F98",
           "effect_task_pool_init": "0x01B034D8",
           "effect_list_pool_init": "0x01B03F58",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04D00",
           "g_ready_sent": "0x01B04D04",
           "g_ovl_res": "0x01B0BCB0"
@@ -325,7 +309,6 @@
           "effect_sound_stream_cue": "0x01B02EF0",
           "effect_task_pool_init": "0x01B03430",
           "effect_list_pool_init": "0x01B03EB0",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04C50",
           "g_ready_sent": "0x01B04C54",
           "g_ovl_res": "0x01B0A4C0"
@@ -343,7 +326,6 @@
           "effect_sound_stream_cue": "0x01B02E48",
           "effect_task_pool_init": "0x01B03388",
           "effect_list_pool_init": "0x01B03E08",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B04BB0",
           "g_ready_sent": "0x01B04BB4",
           "g_ovl_res": "0x01B0AF10"
@@ -361,7 +343,6 @@
           "effect_sound_stream_cue": "0x01B034F0",
           "effect_task_pool_init": "0x01B03A30",
           "effect_list_pool_init": "0x01B044B0",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B055F0",
           "g_ready_sent": "0x01B055F4",
           "g_ovl_res": "0x01B0B1C0"
@@ -379,7 +360,6 @@
           "effect_sound_stream_cue": "0x01B05208",
           "effect_task_pool_init": "0x01B05748",
           "effect_list_pool_init": "0x01B061C8",
-          "func_002B4980": "0x002B4980",
           "g_ovl_arg": "0x01B09840",
           "g_ready_sent": "0x01B09844",
           "g_ovl_res": "0x01B0F3B0"

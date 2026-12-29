@@ -35,8 +35,6 @@
     "syms": {
       "desperado_blur_shake_reset": "0x01B012E8",
       "g_particle_mgr": "0x01B08300",
-      "func_002B3DB0": "0x002B3DB0",
-      "func_002B3DF8": "0x002B3DF8",
       "desperado_get_muzzle_pos": "0x01B01350",
       "effect_target_get_pos": "0x01B017C8",
       "effect_target_get_ground_y": "0x01B01C18",
@@ -64,7 +62,6 @@
       "g_targets": "0x01B00628",
       "g_target_hit_states": "0x01B081F0",
       "dpcmp": "0x002EC198",
-      "func_002DCE08": "0x002DCE08",
       "desperado_get_muzzle_pos": "0x01B01350",
       "desperado_get_muzzle_mtx": "0x01B01398",
       "effect_target_get_chr_id": "0x01B01578",
@@ -88,9 +85,6 @@
     "syms": {
       "g_screen_blur": "0x01B08250",
       "g_screen_shake": "0x01B08270",
-      "func_002DCE38": "0x002DCE38",
-      "func_002DD128": "0x002DD128",
-      "func_002DD318": "0x002DD318",
       "effect_target_get_bone_pos": "0x01B01C68",
       "effect_target_get_bone_mtx_unscaled": "0x01B01D88"
     },

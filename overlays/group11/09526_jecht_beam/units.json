@@ -465,15 +465,7 @@
     "text_end": "0x01B02DD8",
     "functions": 1,
     "discovered_code_bytes": 544,
-    "syms": {
-      "func_002DCE80": "0x002DCE80",
-      "func_002DCEC8": "0x002DCEC8",
-      "func_002DCFF8": "0x002DCFF8",
-      "func_002DD038": "0x002DD038",
-      "func_002DD068": "0x002DD068",
-      "func_002DD0B0": "0x002DD0B0",
-      "func_002DD0C0": "0x002DD0C0"
-    },
+    "syms": {},
     "cflags": [
       "-O2"
     ]
@@ -500,8 +492,6 @@
       "g_bg_light": "0x01B00AE0",
       "g_particle_heap_mgr": "0x01B0EA10",
       "g_particle_cfg": "0x01B0EA3C",
-      "func_001D3A70": "0x001D3A70",
-      "func_001C5E90": "0x001C5E90",
       "EgoChr_init": "0x01B04428",
       "EgoTgts_init": "0x01B02E78",
       "EgoVec_init": "0x01B07E80",

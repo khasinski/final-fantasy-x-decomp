@@ -45,10 +45,8 @@
       "g_particle_prop_ops_tbl": "0x01B00828",
       "opus_ovl_init": "0x01B00A58",
       "opus_ovl_shutdown": "0x01B00B80",
-      "func_01B00BD0": "0x01B00BD0",
       "opus_ovl_run_before": "0x01B00BD8",
       "opus_ovl_run_after": "0x01B00C88",
-      "func_01B00D88": "0x01B00D88",
       "opus_ovl_run_post": "0x01B00D90",
       "opus_ovl_part_start": "0x01B00DF8",
       "opus_ovl_part_run": "0x01B00F90",
@@ -59,7 +57,6 @@
       "opus_ovl_part_unload_oef2": "0x01B011E8",
       "opus_ovl_part_init_heap": "0x01B01290",
       "opus_ovl_part_bind_data": "0x01B012F8",
-      "func_01B01410": "0x01B01410",
       "opus_ovl_part_find_cfg": "0x01B01418",
       "opus_ovl_boot_with_bank_late": "0x01B01498"
     }

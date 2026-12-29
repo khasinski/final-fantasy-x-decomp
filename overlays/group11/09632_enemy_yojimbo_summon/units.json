@@ -168,7 +168,6 @@
     "syms": {
       "g_scene_work": "0x01B096A0",
       "g_warp_grid_hook_id": "0x01B096A8",
-      "func_002B2F18": "0x002B2F18",
       "warp_grid_draw": "0x01B01360"
     }
   },
@@ -184,7 +183,6 @@
     "syms": {
       "g_particle_mgr": "0x01B09558",
       "g_scene_work": "0x01B096A0",
-      "func_00173650": "0x00173650",
       "particle_mgr_start": "0x01B05330",
       "effect_color_flash_start": "0x01B089E0"
     }

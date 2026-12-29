@@ -85,8 +85,7 @@
         "text_start": "0x01B08670",
         "text_end": "0x01B086F8",
         "syms": {
-          "D_01B05A60": "0x01B05CD0",
-          "func_01B09F90": "0x01B09F90"
+          "D_01B05A60": "0x01B05CD0"
         }
       }
     ]
@@ -315,8 +314,6 @@
       "g_target_ego_chr": "0x01B02840",
       "g_bg_light": "0x01B028E0",
       "g_screen_blur": "0x01B029A0",
-      "g_sym_2ac8": "0x01B02AC8",
-      "g_sym_2bf0": "0x01B02BF0",
       "EgdBlur_init_zero_flag": "0x01B09AC0",
       "EgdBlur_detach": "0x01B09F08",
       "EgdBlur2_init": "0x01B09F90",
@@ -367,8 +364,6 @@
           "g_target_ego_chr": "0x01B02840",
           "g_bg_light": "0x01B028E0",
           "g_screen_blur": "0x01B029A0",
-          "g_sym_2ac8": "0x01B02AC8",
-          "g_sym_2bf0": "0x01B02BF0",
           "EgdBlur_init_zero_flag": "0x01B09AC0",
           "EgdBlur_detach": "0x01B09F08",
           "EgdBlur2_init": "0x01B09F90",

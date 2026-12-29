@@ -200,7 +200,6 @@
       "effect_apply_damage_all": "0x01B04528",
       "g_hit_particle": "0x01B06D20",
       "g_particle_mgr": "0x01B07358",
-      "func_002DD0B0": "0x002DD0B0",
       "shape_projectile_spawn_bounce_debris": "0x01B010B8",
       "particle_mgr_start": "0x01B03F88"
     },
@@ -222,7 +221,6 @@
       "effect_apply_damage_all": "0x01B044A8",
       "g_hit_particle": "0x01B06CA0",
       "g_particle_mgr": "0x01B072D8",
-      "func_002DD0B0": "0x002DD0B0",
       "shape_projectile_spawn_bounce_debris": "0x01B01038",
       "particle_mgr_start": "0x01B03F08"
     },
@@ -238,7 +236,6 @@
           "effect_apply_damage_all": "0x01B044A8",
           "g_hit_particle": "0x01B06CA0",
           "g_particle_mgr": "0x01B072D8",
-          "func_002DD0B0": "0x002DD0B0",
           "shape_projectile_spawn_bounce_debris": "0x01B01038",
           "particle_mgr_start": "0x01B03F08"
         }
@@ -251,7 +248,6 @@
           "effect_apply_damage_all": "0x01B044D8",
           "g_hit_particle": "0x01B06CD0",
           "g_particle_mgr": "0x01B07308",
-          "func_002DD0B0": "0x002DD0B0",
           "shape_projectile_spawn_bounce_debris": "0x01B01068",
           "particle_mgr_start": "0x01B03F38"
         }

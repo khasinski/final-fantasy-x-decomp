@@ -308,7 +308,6 @@
       "g_hit_se": "0x01B00E50",
       "g_particle_heap_mgr": "0x01B0F6D0",
       "g_particle_cfg": "0x01B0F6FC",
-      "func_001C5E90": "0x001C5E90",
       "EgoVec_init": "0x01B06D88",
       "EgoIVec_init": "0x01B08DF0",
       "EgoStdMat_init": "0x01B0AAA8",

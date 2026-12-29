@@ -52,7 +52,6 @@
       "g_projectile_sound_seqs": "0x01B09140",
       "g_particle_mgr": "0x01B09348",
       "g_effect_oef2_data": "0x01B0EBC0",
-      "func_002DD038": "0x002DD038",
       "burst_breath_emit_sparks_cb": "0x01B01038",
       "effect_target_get_chr_id": "0x01B013D8",
       "effect_target_get_yaw": "0x01B01500",
@@ -106,9 +105,6 @@
       "particle_mgr_get_shape_anim": "0x01B044D8",
       "shape_player_init": "0x01B05310",
       "simple_particle_pool_alloc": "0x01B05D30",
-      "func_001ACED8": "0x001ACED8",
-      "func_002B3DB0": "0x002B3DB0",
-      "func_002DD0B0": "0x002DD0B0",
       "g_ovl_mgr": "0x01B09348"
     },
     "cflags": [

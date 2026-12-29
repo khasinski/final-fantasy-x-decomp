@@ -34,9 +34,6 @@
       "particle_mgr_get_shape_anim": "0x01B043C8",
       "shape_player_init": "0x01B04960",
       "animated_particle_pool_alloc": "0x01B05068",
-      "func_002B3DB0": "0x002B3DB0",
-      "func_002B3DF8": "0x002B3DF8",
-      "func_002EFD78": "0x002EFD78",
       "g_ovl_mgr": "0x01B06028"
     },
     "cflags": [
@@ -67,7 +64,6 @@
       "particle_mgr_init": "0x01B03D60",
       "particle_mgr_start": "0x01B03E38",
       "animated_particle_pool_init": "0x01B04FD0",
-      "func_002EFD78": "0x002EFD78",
       "g_motion_seq": "0x01B05578",
       "g_target_particles": "0x01B055A0",
       "g_caster_particle": "0x01B06070",
@@ -102,9 +98,6 @@
       "particle_mgr_get_shape_anim": "0x01B043C8",
       "shape_player_init": "0x01B04960",
       "animated_particle_pool_alloc": "0x01B05068",
-      "func_002B3DB0": "0x002B3DB0",
-      "func_002B3DF8": "0x002B3DF8",
-      "func_002EFD78": "0x002EFD78",
       "g_ovl_mgr": "0x01B06028"
     },
     "cflags": [

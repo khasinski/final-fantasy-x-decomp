@@ -349,7 +349,6 @@
     "functions": 1,
     "discovered_code_bytes": 204,
     "syms": {
-      "D_006A3924": "0x006A3924",
       "g_reaper_scale": "0x01B00748",
       "particle_data": "0x01B007B0",
       "g_particle_heap_mgr": "0x01B007B8",

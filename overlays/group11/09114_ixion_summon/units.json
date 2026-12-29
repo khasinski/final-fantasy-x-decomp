@@ -2009,7 +2009,6 @@
     "discovered_code_bytes": 644,
     "functions": 1,
     "syms": {
-      "D_004F4610": "0x004F4610",
       "ego_mtx_mul": "0x01B1BD18"
     },
     "container_layouts": [
@@ -2018,7 +2017,6 @@
         "text_start": "0x01B1B880",
         "text_end": "0x01B1BB04",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B1BD18"
         }
       },
@@ -2027,7 +2025,6 @@
         "text_start": "0x01B10888",
         "text_end": "0x01B10B0C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B10D20"
         }
       },
@@ -2036,7 +2033,6 @@
         "text_start": "0x01B14808",
         "text_end": "0x01B14A8C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B14CA0"
         }
       },
@@ -2045,7 +2041,6 @@
         "text_start": "0x01B115B8",
         "text_end": "0x01B1183C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B11A50"
         }
       },
@@ -2054,7 +2049,6 @@
         "text_start": "0x01B18E60",
         "text_end": "0x01B190E4",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B192F8"
         }
       },
@@ -2063,7 +2057,6 @@
         "text_start": "0x01B1B078",
         "text_end": "0x01B1B2FC",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B1B510"
         }
       },
@@ -2072,7 +2065,6 @@
         "text_start": "0x01B0D3F8",
         "text_end": "0x01B0D67C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0D890"
         }
       },
@@ -2081,7 +2073,6 @@
         "text_start": "0x01B0D388",
         "text_end": "0x01B0D60C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0D820"
         }
       },
@@ -2090,7 +2081,6 @@
         "text_start": "0x01B0CB40",
         "text_end": "0x01B0CDC4",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0CFD8"
         }
       },
@@ -2099,7 +2089,6 @@
         "text_start": "0x01B0D2C8",
         "text_end": "0x01B0D54C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0D760"
         }
       },
@@ -2108,7 +2097,6 @@
         "text_start": "0x01B2AD88",
         "text_end": "0x01B2B00C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B2B220"
         }
       },
@@ -2117,7 +2105,6 @@
         "text_start": "0x01B0B768",
         "text_end": "0x01B0B9EC",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0BC00"
         }
       },
@@ -2126,7 +2113,6 @@
         "text_start": "0x01B0EA00",
         "text_end": "0x01B0EC84",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0EE98"
         }
       },
@@ -2135,7 +2121,6 @@
         "text_start": "0x01B1A2F8",
         "text_end": "0x01B1A57C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B1A790"
         }
       },
@@ -2144,7 +2129,6 @@
         "text_start": "0x01B0CB20",
         "text_end": "0x01B0CDA4",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0CFB8"
         }
       },
@@ -2153,7 +2137,6 @@
         "text_start": "0x01B14BD8",
         "text_end": "0x01B14E5C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B15070"
         }
       },
@@ -2162,7 +2145,6 @@
         "text_start": "0x01B15618",
         "text_end": "0x01B1589C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B15AB0"
         }
       },
@@ -2171,7 +2153,6 @@
         "text_start": "0x01B16D70",
         "text_end": "0x01B16FF4",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B17208"
         }
       },
@@ -2180,7 +2161,6 @@
         "text_start": "0x01B140F8",
         "text_end": "0x01B1437C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B14590"
         }
       },
@@ -2189,7 +2169,6 @@
         "text_start": "0x01B18428",
         "text_end": "0x01B186AC",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B188C0"
         }
       },
@@ -2198,7 +2177,6 @@
         "text_start": "0x01B18130",
         "text_end": "0x01B183B4",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B185C8"
         }
       }
@@ -2427,7 +2405,6 @@
     "discovered_code_bytes": 1468,
     "functions": 1,
     "syms": {
-      "D_004F4610": "0x004F4610",
       "ego_mtx_mul": "0x01B118E0"
     },
     "container_layouts": [
@@ -2436,7 +2413,6 @@
         "text_start": "0x01B11280",
         "text_end": "0x01B1183C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B118E0"
         }
       },
@@ -2445,7 +2421,6 @@
         "text_start": "0x01B0F010",
         "text_end": "0x01B0F5CC",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0F670"
         }
       },
@@ -2454,7 +2429,6 @@
         "text_start": "0x01B11228",
         "text_end": "0x01B117E4",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B11888"
         }
       },
@@ -2463,7 +2437,6 @@
         "text_start": "0x01B10AA8",
         "text_end": "0x01B11064",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B11108"
         }
       },
@@ -2472,7 +2445,6 @@
         "text_start": "0x01B0D850",
         "text_end": "0x01B0DE0C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0DEB0"
         }
       },
@@ -2481,7 +2453,6 @@
         "text_start": "0x01B0E5D8",
         "text_end": "0x01B0EB94",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0EC38"
         }
       },
@@ -2490,7 +2461,6 @@
         "text_start": "0x01B0E2E0",
         "text_end": "0x01B0E89C",
         "syms": {
-          "D_004F4610": "0x004F4610",
           "ego_mtx_mul": "0x01B0E940"
         }
       }
@@ -3282,9 +3252,7 @@
     "discovered_code_bytes": 60,
     "functions": 1,
     "syms": {
-      "g_caster_id": "0x01B00B84",
-      "func_0010C790": "0x0010C790",
-      "func_002B2C50": "0x002B2C50"
+      "g_caster_id": "0x01B00B84"
     }
   },
   {
@@ -3315,7 +3283,6 @@
     "syms": {
       "g_start_state": "0x01B00044",
       "D_01B1EB50": "0x01B1EB50",
-      "D_006A3924": "0x006A3924",
       "g_tick_0964": "0x01B00964",
       "g_root_mat": "0x01B00D30",
       "g_task_tag": "0x01B00F58",
@@ -3327,8 +3294,7 @@
       "ego_sync_camera_and_pause": "0x01B0B488",
       "EgoStdMat_visit_thunk": "0x01B19840",
       "EgoTaskTag_run_tasks": "0x01B1DBE8",
-      "EgoCtrl_visit": "0x01B131F8",
-      "func_002B2F20": "0x002B2F20"
+      "EgoCtrl_visit": "0x01B131F8"
     }
   },
   {
@@ -3474,8 +3440,6 @@
     "discovered_code_bytes": 388,
     "functions": 1,
     "syms": {
-      "func_002B2F30": "0x002B2F30",
-      "func_002DD038": "0x002DD038",
       "EgoNode_detach": "0x01B12BE0",
       "g_ego_packet_ptr": "0x01B00048"
     },
@@ -3485,8 +3449,6 @@
         "text_start": "0x01B12998",
         "text_end": "0x01B12B1C",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B12BE0",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3496,8 +3458,6 @@
         "text_start": "0x01B119A0",
         "text_end": "0x01B11B24",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B11BE8",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3507,8 +3467,6 @@
         "text_start": "0x01B0CBE0",
         "text_end": "0x01B0CD64",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B0CE28",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3518,8 +3476,6 @@
         "text_start": "0x01B07A30",
         "text_end": "0x01B07BB4",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B07C78",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3529,8 +3485,6 @@
         "text_start": "0x01B02BC0",
         "text_end": "0x01B02D44",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B02E08",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3540,8 +3494,6 @@
         "text_start": "0x01B04700",
         "text_end": "0x01B04884",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B04948",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3551,8 +3503,6 @@
         "text_start": "0x01B03A08",
         "text_end": "0x01B03B8C",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B03C50",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3562,8 +3512,6 @@
         "text_start": "0x01B05980",
         "text_end": "0x01B05B04",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B05BC8",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3573,8 +3521,6 @@
         "text_start": "0x01B092B0",
         "text_end": "0x01B09434",
         "syms": {
-          "func_002B2F30": "0x002B2F30",
-          "func_002DD038": "0x002DD038",
           "EgoNode_detach": "0x01B094F8",
           "g_ego_packet_ptr": "0x01B00048"
         }
@@ -3907,7 +3853,6 @@
       "g_weapon_arc": "0x01B04510",
       "g_arc_targets": "0x01B04570",
       "g_weapon_optpos": "0x01B04610",
-      "D_01B04630": "0x01B04630",
       "g_moving_part_pos": "0x01B04650",
       "g_bone_mats": "0x01B046B0",
       "g_bg_light": "0x01B04970",
@@ -3917,7 +3862,6 @@
       "g_arc_waypoint_pos": "0x01B04C30",
       "g_offset_positions": "0x01B04C80",
       "g_scene_vecs": "0x01B04DC0",
-      "D_01B04F70": "0x01B04F70",
       "g_scene_rots": "0x01B05120",
       "g_debris_part_rot": "0x01B05150",
       "g_target_reverse_rot": "0x01B05180",
@@ -3933,14 +3877,6 @@
       "D_01B0ACA8": "0x01B0ACA8",
       "D_01B1EB50": "0x01B1EB50",
       "g_particle_cfg": "0x01B1EB7C",
-      "func_0014D3F0": "0x0014D3F0",
-      "func_001CE050": "0x001CE050",
-      "func_00282060": "0x00282060",
-      "func_002D02E8": "0x002D02E8",
-      "func_002D0570": "0x002D0570",
-      "func_002DCE08": "0x002DCE08",
-      "func_002DD0B0": "0x002DD0B0",
-      "func_002DD0C0": "0x002DD0C0",
       "ixion_summon_camera_task": "0x01B0B778",
       "EgoChrDraw_init_simple": "0x01B0F810",
       "EgoChrDraw_free": "0x01B0F878",

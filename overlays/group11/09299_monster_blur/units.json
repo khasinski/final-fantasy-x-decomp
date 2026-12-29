@@ -58,7 +58,6 @@
       "g_particle_heap_mgr": "0x01B00748",
       "g_monster4_chr": "0x01B00904",
       "g_msg_monster4": "0x01B01B08",
-      "D_01B014E0": "0x01B014E0",
       "g_effect_frame": "0x01B00900",
       "g_tt_scene": "0x01B00908",
       "g_effect_timeline": "0x01B006F8",

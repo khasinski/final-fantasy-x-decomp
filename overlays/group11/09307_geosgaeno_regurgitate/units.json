@@ -102,7 +102,6 @@
       "g_target_move_pos": "0x01B01520",
       "g_start_part_mat": "0x01B01580",
       "g_target_and_spit_part_mats": "0x01B01820",
-      "D_01B01970": "0x01B01970",
       "g_start_part": "0x01B01C10",
       "g_target_part": "0x01B01D10",
       "g_spit_part": "0x01B01E10",

@@ -177,7 +177,6 @@
     "functions": 1,
     "discovered_code_bytes": 1112,
     "syms": {
-      "D_006F2D40": "0x006F2D40",
       "g_limit_fade_timer": "0x01B081AC",
       "g_framebuffer_captured": "0x01B081B8",
       "effect_framebuffer_capture": "0x01B00B18",

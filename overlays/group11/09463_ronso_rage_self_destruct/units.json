@@ -54,10 +54,6 @@
     "syms": {
       "g_detonation_timer": "0x01B06630",
       "g_effect_oef2_data": "0x01B0C420",
-      "func_001ACED8": "0x001ACED8",
-      "func_002B3DB0": "0x002B3DB0",
-      "func_002B3DF8": "0x002B3DF8",
-      "func_002EFD78": "0x002EFD78",
       "effect_target_get_bone_pos": "0x01B018D0",
       "effect_task_free": "0x01B03A70",
       "shape_player_init": "0x01B05118",

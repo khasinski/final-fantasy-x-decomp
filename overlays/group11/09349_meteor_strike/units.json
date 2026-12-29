@@ -90,7 +90,6 @@
       "particle_mgr_get_shape_anim": "0x01B045A0",
       "shape_player_init": "0x01B053D8",
       "animated_particle_pool_alloc": "0x01B06078",
-      "func_002B3DB0": "0x002B3DB0",
       "g_ovl_mgr": "0x01B069E0"
     },
     "cflags": [

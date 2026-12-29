@@ -370,7 +370,6 @@
       "EgoNdPart_init": "0x01B0CA18",
       "EgoTask_init": "0x01B0D9C8",
       "EgoTaskTag_push_back": "0x01B0DDD0",
-      "func_001ACED8": "0x001ACED8",
       "g_root_rot": "0x01B00670",
       "g_root_mat": "0x01B006A0",
       "g_task_tag": "0x01B008B0",

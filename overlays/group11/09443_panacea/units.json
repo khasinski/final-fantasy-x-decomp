@@ -34,7 +34,6 @@
       "g_bg_light": "0x01B02650",
       "g_particle_heap_mgr": "0x01B0DC90",
       "g_particle_cfg": "0x01B0DCBC",
-      "func_001C5E90": "0x001C5E90",
       "ego_chr_is_flying": "0x01B02A48",
       "EgoTgts_init": "0x01B03608",
       "EgoChr_get_optpos17_thunk": "0x01B048E0",

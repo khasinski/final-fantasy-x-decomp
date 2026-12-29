@@ -24,10 +24,6 @@
       "g_ppp_packet_buf": "0x01B05064",
       "g_effect_oef2_data": "0x01B0A2D0",
       "g_work_mem": "0x01B8F400",
-      "func_001178E0": "0x001178E0",
-      "func_00117A68": "0x00117A68",
-      "func_002A3BD8": "0x002A3BD8",
-      "func_002A3CA0": "0x002A3CA0",
       "sin_death_hsv_fade_task": "0x01B00F68",
       "effect_targets_init_field": "0x01B010C0",
       "effect_target_get_handle": "0x01B01258",
@@ -62,7 +58,6 @@
     "syms": {
       "g_caster_hsv_palette": "0x01B04B50",
       "g_hsv_fade_frames_left": "0x01B04B54",
-      "func_002A3CA0": "0x002A3CA0",
       "effect_target_get_handle": "0x01B01258",
       "effect_task_free": "0x01B03A50"
     },

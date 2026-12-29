@@ -105,7 +105,6 @@
     "syms": {
       "g_start_state": "0x01B00044",
       "g_particle_heap_mgr": "0x01B1A040",
-      "D_006A3924": "0x006A3924",
       "g_ego_visit_mark": "0x01B00F6C",
       "g_refract_cache_start": "0x01B1B0C0",
       "g_refract_cache_ptr": "0x01B1B0C4",

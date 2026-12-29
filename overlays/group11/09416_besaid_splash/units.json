@@ -18,8 +18,6 @@
       "g_effect_oef2": "0x01B00498",
       "g_particle_cfg": "0x01B0049C",
       "g_particle_heap_mgr": "0x01B004A0",
-      "D_01B004D0": "0x01B004D0",
-      "D_01B00550": "0x01B00550",
       "g_wakka_chr": "0x01B005D0",
       "g_tidus_chr": "0x01B005D4",
       "g_msg_hamon_close": "0x01B01158",

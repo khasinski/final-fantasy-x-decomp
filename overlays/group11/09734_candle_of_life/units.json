@@ -74,7 +74,6 @@
     "functions": 1,
     "discovered_code_bytes": 44,
     "syms": {
-      "D_006A3924": "0x006A3924",
       "g_particle_heap_mgr": "0x01B00800"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -94,7 +93,6 @@
     "functions": 1,
     "discovered_code_bytes": 44,
     "syms": {
-      "D_006A3924": "0x006A3924",
       "g_particle_heap_mgr": "0x01B00800"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -160,7 +158,6 @@
         "text_start": "0x01B03048",
         "text_end": "0x01B03154",
         "syms": {
-          "D_006F2CE0": "0x006F2CE0",
           "g_debug_line_pkt_index": "0x01B00BE8",
           "g_debug_line_pkts": "0x01B04A00",
           "effect_gif_dma_send_scratchpad": "0x01B02F88"
@@ -171,7 +168,6 @@
         "text_start": "0x01B03490",
         "text_end": "0x01B0359C",
         "syms": {
-          "D_006F2CE0": "0x006F2CE0",
           "g_debug_line_pkt_index": "0x01B00DDC",
           "g_debug_line_pkts": "0x01B04DC0",
           "effect_gif_dma_send_scratchpad": "0x01B03430"
@@ -189,7 +185,6 @@
         "text_start": "0x01B03158",
         "text_end": "0x01B0325C",
         "syms": {
-          "D_006F2CE0": "0x006F2CE0",
           "g_debug_line_pkt_index": "0x01B00BE8",
           "g_debug_line_pkts": "0x01B04A00",
           "effect_gif_dma_send_scratchpad": "0x01B02F88"
@@ -200,7 +195,6 @@
         "text_start": "0x01B034E0",
         "text_end": "0x01B035E4",
         "syms": {
-          "D_006F2CE0": "0x006F2CE0",
           "g_debug_line_pkt_index": "0x01B00058",
           "g_debug_line_pkts": "0x01B0F4B0",
           "effect_gif_dma_send_scratchpad": "0x01B03420"
@@ -211,7 +205,6 @@
         "text_start": "0x01B025D0",
         "text_end": "0x01B026D4",
         "syms": {
-          "D_006F2CE0": "0x006F2CE0",
           "g_debug_line_pkt_index": "0x01B00570",
           "g_debug_line_pkts": "0x01B06330",
           "effect_gif_dma_send_scratchpad": "0x01B02510"
@@ -230,14 +223,10 @@
     "discovered_code_bytes": 960,
     "functions": 1,
     "syms": {
-      "D_006A3970": "0x006A3970",
       "g_debug_pad_held": "0x01B00BE0",
       "g_debug_pad_prev_up": "0x01B00BE2",
       "g_debug_pad_trig": "0x01B00BE4",
       "g_debug_move_mode": "0x01B00BE6",
-      "func_002D28E8": "0x002D28E8",
-      "func_002DCE08": "0x002DCE08",
-      "func_002DCF48": "0x002DCF48",
       "fptodp": "0x002ED038",
       "dptofp": "0x002EC440",
       "dpmul": "0x002EBC70",

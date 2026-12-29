@@ -267,8 +267,7 @@
       "g_kacam_file_name": "0x01B05C40",
       "effect_debug_error_screen": "0x01B00CF8",
       "g_active_camera_index": "0x01B07018",
-      "g_scene_cameras": "0x01B07020",
-      "func_01B02528": "0x01B02528"
+      "g_scene_cameras": "0x01B07020"
     }
   },
   {
@@ -421,10 +420,8 @@
       "event_particle_group_reset": "0x01B04460",
       "event_particle_group_bind_chr": "0x01B04498",
       "effect_cue_tex_clut_all": "0x01B00CB8",
-      "func_002B4980": "0x002B4980",
       "effect_camera_init_prio8": "0x01B01A08",
-      "effect_camera_set_active": "0x01B01D10",
-      "func_001CE9A8": "0x001CE9A8"
+      "effect_camera_set_active": "0x01B01D10"
     }
   },
   {
@@ -437,18 +434,7 @@
     "discovered_code_bytes": 708,
     "functions": 1,
     "syms": {
-      "D_006A3924": "0x006A3924",
-      "D_006A3930": "0x006A3930",
-      "D_006A3970": "0x006A3970",
-      "D_006A39B0": "0x006A39B0",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3AB0": "0x006A3AB0",
       "g_particle_heap_mgr": "0x01B06068",
-      "func_001072F8": "0x001072F8",
-      "func_00107428": "0x00107428",
-      "func_002DCE08": "0x002DCE08",
-      "func_002DCE38": "0x002DCE38",
-      "func_002DD068": "0x002DD068",
       "particle_slot_update_active": "0x01B00BA0",
       "particle_slot_update_view_space": "0x01B00C38"
     }

@@ -364,8 +364,7 @@
     "functions": 1,
     "discovered_code_bytes": 192,
     "syms": {
-      "effect_task_free": "0x01B037A0",
-      "func_00117E58": "0x00117E58"
+      "effect_task_free": "0x01B037A0"
     },
     "cflags": [
       "-O2",
@@ -377,8 +376,7 @@
         "text_start": "0x01B0B6E8",
         "text_end": "0x01B0B7A8",
         "syms": {
-          "effect_task_free": "0x01B07BA0",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B07BA0"
         }
       },
       {
@@ -386,8 +384,7 @@
         "text_start": "0x01B0AEB0",
         "text_end": "0x01B0AF70",
         "syms": {
-          "effect_task_free": "0x01B07368",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B07368"
         }
       },
       {
@@ -395,8 +392,7 @@
         "text_start": "0x01B09D20",
         "text_end": "0x01B09DE0",
         "syms": {
-          "effect_task_free": "0x01B061D8",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B061D8"
         }
       },
       {
@@ -404,8 +400,7 @@
         "text_start": "0x01B06AD8",
         "text_end": "0x01B06B98",
         "syms": {
-          "effect_task_free": "0x01B04000",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B04000"
         }
       },
       {
@@ -413,8 +408,7 @@
         "text_start": "0x01B06B70",
         "text_end": "0x01B06C30",
         "syms": {
-          "effect_task_free": "0x01B049B8",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B049B8"
         }
       },
       {
@@ -422,8 +416,7 @@
         "text_start": "0x01B05290",
         "text_end": "0x01B05350",
         "syms": {
-          "effect_task_free": "0x01B03BE0",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B03BE0"
         }
       },
       {
@@ -431,8 +424,7 @@
         "text_start": "0x01B04E50",
         "text_end": "0x01B04F10",
         "syms": {
-          "effect_task_free": "0x01B037A0",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B037A0"
         }
       },
       {
@@ -440,8 +432,7 @@
         "text_start": "0x01B07AE0",
         "text_end": "0x01B07BA0",
         "syms": {
-          "effect_task_free": "0x01B03CB0",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B03CB0"
         }
       },
       {
@@ -449,8 +440,7 @@
         "text_start": "0x01B099A8",
         "text_end": "0x01B09A68",
         "syms": {
-          "effect_task_free": "0x01B05FD0",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B05FD0"
         }
       },
       {
@@ -458,8 +448,7 @@
         "text_start": "0x01B0C698",
         "text_end": "0x01B0C758",
         "syms": {
-          "effect_task_free": "0x01B08838",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B08838"
         }
       },
       {
@@ -467,8 +456,7 @@
         "text_start": "0x01B05E80",
         "text_end": "0x01B05F40",
         "syms": {
-          "effect_task_free": "0x01B03E08",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B03E08"
         }
       },
       {
@@ -476,8 +464,7 @@
         "text_start": "0x01B05BF0",
         "text_end": "0x01B05CB0",
         "syms": {
-          "effect_task_free": "0x01B03E90",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B03E90"
         }
       },
       {
@@ -485,8 +472,7 @@
         "text_start": "0x01B09938",
         "text_end": "0x01B099F8",
         "syms": {
-          "effect_task_free": "0x01B05DF0",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B05DF0"
         }
       },
       {
@@ -494,8 +480,7 @@
         "text_start": "0x01B0AB58",
         "text_end": "0x01B0AC18",
         "syms": {
-          "effect_task_free": "0x01B07010",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B07010"
         }
       },
       {
@@ -503,8 +488,7 @@
         "text_start": "0x01B093A8",
         "text_end": "0x01B09468",
         "syms": {
-          "effect_task_free": "0x01B059D0",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B059D0"
         }
       },
       {
@@ -512,8 +496,7 @@
         "text_start": "0x01B0AF30",
         "text_end": "0x01B0AFF0",
         "syms": {
-          "effect_task_free": "0x01B073E8",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B073E8"
         }
       },
       {
@@ -521,8 +504,7 @@
         "text_start": "0x01B09AD0",
         "text_end": "0x01B09B90",
         "syms": {
-          "effect_task_free": "0x01B05F88",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B05F88"
         }
       },
       {
@@ -530,8 +512,7 @@
         "text_start": "0x01B08B98",
         "text_end": "0x01B08C58",
         "syms": {
-          "effect_task_free": "0x01B05050",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B05050"
         }
       },
       {
@@ -539,8 +520,7 @@
         "text_start": "0x01B077E0",
         "text_end": "0x01B078A0",
         "syms": {
-          "effect_task_free": "0x01B03E08",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B03E08"
         }
       },
       {
@@ -548,8 +528,7 @@
         "text_start": "0x01B08260",
         "text_end": "0x01B08320",
         "syms": {
-          "effect_task_free": "0x01B04718",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B04718"
         }
       },
       {
@@ -557,8 +536,7 @@
         "text_start": "0x01B08D78",
         "text_end": "0x01B08E38",
         "syms": {
-          "effect_task_free": "0x01B05230",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B05230"
         }
       },
       {
@@ -566,8 +544,7 @@
         "text_start": "0x01B07F88",
         "text_end": "0x01B08048",
         "syms": {
-          "effect_task_free": "0x01B04440",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B04440"
         }
       },
       {
@@ -575,8 +552,7 @@
         "text_start": "0x01B09A68",
         "text_end": "0x01B09B28",
         "syms": {
-          "effect_task_free": "0x01B05F20",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B05F20"
         }
       },
       {
@@ -584,8 +560,7 @@
         "text_start": "0x01B08AF0",
         "text_end": "0x01B08BB0",
         "syms": {
-          "effect_task_free": "0x01B04FA8",
-          "func_00117E58": "0x00117E58"
+          "effect_task_free": "0x01B04FA8"
         }
       }
     ]

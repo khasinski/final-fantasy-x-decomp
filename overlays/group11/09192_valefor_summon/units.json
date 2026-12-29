@@ -34,9 +34,7 @@
     "functions": 1,
     "discovered_code_bytes": 124,
     "syms": {
-      "D_00704014": "0x00704014",
       "g_OpusOverlayPool": "0x0054D5EC",
-      "D_00764990": "0x00764990",
       "MsGetEff2Chr": "0x001CE048",
       "MsGetChrBtlDir": "0x001B6EA8",
       "MsSetChrDirF": "0x001B6F58",

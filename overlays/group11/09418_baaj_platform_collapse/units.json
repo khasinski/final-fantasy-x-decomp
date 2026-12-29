@@ -113,7 +113,6 @@
       "g_ego_packet_ptr": "0x01B00048",
       "g_packet_buf_start": "0x01B0004C",
       "g_particle_heap_mgr": "0x01B0F4D0",
-      "D_006A3924": "0x006A3924",
       "g_task_tag": "0x01B00B40",
       "g_ego_visit_mark": "0x01B00B54",
       "g_root_mat": "0x01B00930",

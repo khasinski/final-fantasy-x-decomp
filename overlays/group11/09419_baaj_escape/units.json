@@ -52,8 +52,7 @@
       "g_particle_heap_mgr": "0x01B007E8",
       "effect_debug_log": "0x01B03408",
       "g_effect_frame": "0x01B01058",
-      "g_msg_s0_distortion_close": "0x01B04010",
-      "D_006A3924": "0x006A3924"
+      "g_msg_s0_distortion_close": "0x01B04010"
     }
   },
   {
@@ -67,15 +66,9 @@
     "discovered_code_bytes": 212,
     "syms": {
       "g_particle_heap_mgr": "0x01B007E8",
-      "D_006A3970": "0x006A3970",
-      "D_006A3930": "0x006A3930",
       "effect_debug_log": "0x01B03408",
-      "D_006A3AB0": "0x006A3AB0",
-      "D_006A39B0": "0x006A39B0",
       "g_effect_frame": "0x01B01058",
-      "g_msg_s3_fallrock_close": "0x01B04098",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3924": "0x006A3924"
+      "g_msg_s3_fallrock_close": "0x01B04098"
     }
   },
   {
@@ -91,8 +84,7 @@
       "g_particle_heap_mgr": "0x01B007E8",
       "g_msg_s3_smoke_close": "0x01B040C8",
       "effect_debug_log": "0x01B03408",
-      "g_effect_frame": "0x01B01058",
-      "D_006A3924": "0x006A3924"
+      "g_effect_frame": "0x01B01058"
     }
   },
   {
@@ -106,15 +98,9 @@
     "discovered_code_bytes": 212,
     "syms": {
       "g_particle_heap_mgr": "0x01B007E8",
-      "D_006A3970": "0x006A3970",
-      "D_006A3930": "0x006A3930",
       "effect_debug_log": "0x01B03408",
       "g_msg_s2_roof_close": "0x01B040F0",
-      "D_006A3AB0": "0x006A3AB0",
-      "D_006A39B0": "0x006A39B0",
-      "g_effect_frame": "0x01B01058",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3924": "0x006A3924"
+      "g_effect_frame": "0x01B01058"
     }
   },
   {
@@ -128,15 +114,9 @@
     "discovered_code_bytes": 212,
     "syms": {
       "g_particle_heap_mgr": "0x01B007E8",
-      "D_006A3970": "0x006A3970",
       "g_msg_s2_smoke_close": "0x01B04120",
-      "D_006A3930": "0x006A3930",
       "effect_debug_log": "0x01B03408",
-      "D_006A3AB0": "0x006A3AB0",
-      "D_006A39B0": "0x006A39B0",
-      "g_effect_frame": "0x01B01058",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3924": "0x006A3924"
+      "g_effect_frame": "0x01B01058"
     }
   },
   {
@@ -150,15 +130,9 @@
     "discovered_code_bytes": 212,
     "syms": {
       "g_particle_heap_mgr": "0x01B007E8",
-      "D_006A3970": "0x006A3970",
-      "D_006A3930": "0x006A3930",
       "effect_debug_log": "0x01B03408",
       "g_msg_s2_hamon_close": "0x01B04150",
-      "D_006A3AB0": "0x006A3AB0",
-      "D_006A39B0": "0x006A39B0",
-      "g_effect_frame": "0x01B01058",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3924": "0x006A3924"
+      "g_effect_frame": "0x01B01058"
     }
   },
   {
@@ -172,14 +146,8 @@
     "discovered_code_bytes": 212,
     "syms": {
       "g_particle_heap_mgr": "0x01B007E8",
-      "D_006A3970": "0x006A3970",
-      "D_006A3930": "0x006A3930",
       "effect_debug_log": "0x01B03408",
-      "D_006A3AB0": "0x006A3AB0",
-      "D_006A39B0": "0x006A39B0",
       "g_effect_frame": "0x01B01058",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3924": "0x006A3924",
       "g_msg_s2_splash_close": "0x01B04180"
     }
   },
@@ -194,14 +162,8 @@
     "discovered_code_bytes": 212,
     "syms": {
       "g_particle_heap_mgr": "0x01B007E8",
-      "D_006A3970": "0x006A3970",
-      "D_006A3930": "0x006A3930",
       "effect_debug_log": "0x01B03408",
-      "D_006A3AB0": "0x006A3AB0",
-      "D_006A39B0": "0x006A39B0",
       "g_effect_frame": "0x01B01058",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3924": "0x006A3924",
       "g_msg_s1_hamon_close": "0x01B041B0"
     }
   },
@@ -216,15 +178,9 @@
     "discovered_code_bytes": 212,
     "syms": {
       "g_particle_heap_mgr": "0x01B007E8",
-      "D_006A3970": "0x006A3970",
-      "D_006A3930": "0x006A3930",
       "effect_debug_log": "0x01B03408",
-      "D_006A3AB0": "0x006A3AB0",
-      "D_006A39B0": "0x006A39B0",
       "g_effect_frame": "0x01B01058",
-      "g_msg_s1_shock_close": "0x01B041E0",
-      "D_006A3A70": "0x006A3A70",
-      "D_006A3924": "0x006A3924"
+      "g_msg_s1_shock_close": "0x01B041E0"
     }
   },
   {
@@ -240,8 +196,7 @@
       "g_particle_heap_mgr": "0x01B007E8",
       "g_msg_s0_bubble_close": "0x01B04210",
       "effect_debug_log": "0x01B03408",
-      "g_effect_frame": "0x01B01058",
-      "D_006A3924": "0x006A3924"
+      "g_effect_frame": "0x01B01058"
     }
   },
   {
