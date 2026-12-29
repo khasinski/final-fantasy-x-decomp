@@ -67,6 +67,37 @@ enum BattleFacing {
     BTL_FACING_GUARD
 };
 
+/* Third argument to MsActionRequest. The same event reaches different
+ * scripts through the scene, monster and aeon tags. */
+enum BattleActionEvent {
+    BTL_EVENT_CHOOSE_ACTION = 0,
+    BTL_EVENT_INPUT = 1,
+    BTL_EVENT_TARGETED = 2,
+    BTL_EVENT_REACT = 3,
+    BTL_EVENT_DEATH = 4,
+    BTL_EVENT_REMOVE_INPUT = 6,
+    BTL_EVENT_START_MOTION = 7,
+    BTL_EVENT_POISON = 8,
+    BTL_EVENT_YOJIMBO_PAY = 9,
+    BTL_EVENT_YOJIMBO_DISMISS = 10,
+    BTL_EVENT_YOJIMBO_DEATH = 11,
+    BTL_EVENT_AEON_INPUT = 12,
+    BTL_EVENT_DO_AS_YOU_WILL = 13,
+    BTL_EVENT_ONE_MORE_TIME = 14,
+    BTL_EVENT_FIGHT = 15,
+    BTL_EVENT_GO_GO = 16,
+    BTL_EVENT_HELP_EACH_OTHER = 17,
+    BTL_EVENT_COMBINE_POWERS = 18,
+    BTL_EVENT_DEFENSE = 19,
+    BTL_EVENT_ARE_YOU_ALL_RIGHT = 20
+};
+
+/* Motion numbers passed to MsSetMotion, distinct from the command's motion type. */
+enum {
+    BTL_MOTION_STEAL = 0x28,
+    BTL_MOTION_MUG = 0x29
+};
+
 /* MsActionRequest publishes the current mode while an actor script runs. */
 enum BattleRequestMode {
     BTL_REQUEST_IDLE = -1,

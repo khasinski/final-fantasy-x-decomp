@@ -325,13 +325,13 @@ int MsParseCommand(BattleCommand *ent)
     case MOTION_STEAL:
         req_mcam = 1;
         commandType = 1;
-        mot = 0x28;
+        mot = BTL_MOTION_STEAL;
         camera = 0x40;
         break;
     case MOTION_MUG:
         req_mcam = 1;
         commandType = 1;
-        mot = 0x29;
+        mot = BTL_MOTION_MUG;
         camera = 0x41;
         break;
     case 9:
@@ -563,7 +563,7 @@ int MsParseCommand(BattleCommand *ent)
         c->presentation.motion[1] = 0xFF;
     }
     if (do_act != 0) {
-        MsActionRequest(id, 0xFF, 7, 0, 2, 0);
+        MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_START_MOTION, 0, BTL_REQUEST_SCRIPT_ONLY, 0);
         MsPopBtlPos(c);
     }
     if (use_mp != 0) {
@@ -643,7 +643,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputState)
     BtlChr *cb = MsGetChr(incoming);
     int i;
 
-    if (outgoing != 0xFF && ca->inUse != 0) {
+    if (outgoing != BTL_NO_ACTOR && ca->inUse != 0) {
 #ifndef FFX_TARGET_JP
         ca->returnPosition.formation = ca->movePosition.formation;
         ca->returnPosition.kind = ca->movePosition.kind;
@@ -671,7 +671,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputState)
                 ca->battlePosition.kind = 12;
                 ca->battlePosition.index = incoming;
                 MsSetDirThetaMode(ca);
-                if (incoming != 0xFF) {
+                if (incoming != BTL_NO_ACTOR) {
                     ca->battleDirections[BTL_FACING_SUMMON] = cb->battleDirections[cb->battleDirectionIndex];
                 }
                 MsSetMotion(outgoing, 3, 1, 1, 1, 0, 0);
@@ -705,7 +705,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputState)
         printf(g_MsPartyChangeFmt, outgoing, incoming, cb->inUse);
     }
 #endif
-    if (incoming != 0xFF && cb->inUse != 0) {
+    if (incoming != BTL_NO_ACTOR && cb->inUse != 0) {
         s32 modelId = cb->modelId;
         s32 motionGroup = cb->motionGroupId;
         int cue_type;
@@ -752,7 +752,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputState)
         MsBtlReadCueRegist(READ_MODEL, incoming, incoming, modelId, ATTACH_NONE);
         MsBtlReadCueRegist(READ_MOTION_GROUP, incoming, incoming, motionGroup, cue_type);
         MsBtlReadCueRegistChrWeapon(incoming, 3);
-        if (outgoing != 0xFF && mode >= 0) {
+        if (outgoing != BTL_NO_ACTOR && mode >= 0) {
             cb->params.commandInputActive = 1;
             MsInsertInputCue(incoming, 0, 1, 0, outgoing, inputState);
         }
@@ -775,8 +775,8 @@ void MsExchangeSummon(int summoner, int aeon) {
     for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 id = btl.activeParty[i];
         btl.savedParty[i] = id;
-        if (id != summoner && id != 0xFF) {
-            MsExchangeChr(id, 0xFF, 0, 0);
+        if (id != summoner && id != BTL_NO_ACTOR) {
+            MsExchangeChr(id, BTL_NO_ACTOR, 0, 0);
         }
     }
     MsGetChr(aeon)->params.summonerId = summoner;
@@ -787,7 +787,7 @@ void MsExchangeSummon(int summoner, int aeon) {
             g_BtlParty[i] = j;
             if (j != aeon) {
                 MsGetChr(j)->params.summonerId = summoner;
-                MsExchangeChr(0xFF, j, 1, 0);
+                MsExchangeChr(BTL_NO_ACTOR, j, 1, 0);
             }
         }
     } else {
@@ -801,7 +801,7 @@ void MsEscapeAll(void) {
     int i;
     for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 id = g_BtlParty[i];
-        if (id != 0xFF) {
+        if (id != BTL_NO_ACTOR) {
             BtlChr *c = MsGetChr(id);
             c->directionChangeFlag = 0;
             if (c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
@@ -934,7 +934,7 @@ void MsReturnSummon(s32 reset)
         for (index = 0; index < BTL_MAIN_PARTY; index++)
         {
             id = btl.activeParty[index];
-            if (id != 0xFF)
+            if (id != BTL_NO_ACTOR)
             {
                 chr = MsGetChr(id);
                 MsSummonLimitLoad(chr);
@@ -961,7 +961,7 @@ void MsReturnParty(void) {
         for (i = 0; i < BTL_MAIN_PARTY; i++) {
             u8 id = btl.savedParty[i];
             btl.activeParty[i] = id;
-            if (id != 0xFF) {
+            if (id != BTL_NO_ACTOR) {
                 MsGetChr(id);
             }
         }
@@ -996,7 +996,7 @@ void MsActivateSavedParty(void) {
     int i;
     for (i = 0; i < BTL_MAIN_PARTY; i++) {
         int id = g_BtlPartySaved[i];
-        if (id != 0xFF) {
+        if (id != BTL_NO_ACTOR) {
             BtlChr *c = MsGetChr(id);
             if (c->condition.bytes.escaped == 0) {
                 c->participation.bytes.active = 1;
@@ -1021,13 +1021,13 @@ void MsExchangePlayer(int summonId) {
     int i;
     for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 id = btl.activeParty[i];
-        if (id != 0xFF) {
+        if (id != BTL_NO_ACTOR) {
             BtlChr *c = MsGetChr(id);
             int k = id == btl.exchangedForSummonId ? -1 : 0;
             c->battlePosition.formation = c->returnPosition.formation;
             c->battlePosition.kind = c->returnPosition.kind;
             c->battlePosition.index = c->returnPosition.index;
-            MsExchangeChr(0xFF, id, k, 0);
+            MsExchangeChr(BTL_NO_ACTOR, id, k, 0);
         }
     }
 }
