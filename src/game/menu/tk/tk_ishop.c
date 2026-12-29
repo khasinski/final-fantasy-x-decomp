@@ -784,8 +784,8 @@ void TkMenuIShopCloseGilWindow(void) {
     }
 }
 
-extern s32 g_TkMenuIShopStockSize;
-extern s32 g_TkMenuIShopPart3Size;
+extern s32 g_TkMenuIShopPriceTableSize;
+extern s32 g_TkMenuIShopStockTableSize;
 
 enum {
     ISHOP_INIT, ISHOP_READ_PRICES, ISHOP_WAIT_PRICES, ISHOP_READ_STOCK, ISHOP_WAIT_STOCK,
@@ -826,10 +826,10 @@ again:
     switch (st) {
     case ISHOP_INIT:
         /* Stock starts at the next 64-byte boundary after the price records. */
-        g_TkMenuIShopStockSize = TkCdSize(ISHOP_FILES, ISHOP_PRICE_TABLE);
-        g_TkMenuIShopPart3Size = TkCdSize(ISHOP_FILES, ISHOP_STOCK_TABLE);
+        g_TkMenuIShopPriceTableSize = TkCdSize(ISHOP_FILES, ISHOP_PRICE_TABLE);
+        g_TkMenuIShopStockTableSize = TkCdSize(ISHOP_FILES, ISHOP_STOCK_TABLE);
         g_TkMenuIShopPriceTable = TOMenuGetAbilitymapWorkAdrs_thunk();
-        g_TkMenuIShopStockTable = (ExcelTable *)((u8 *)TOMenuGetAbilitymapWorkAdrs_thunk() + ((g_TkMenuIShopStockSize + 0x3F) / 64) * 64);
+        g_TkMenuIShopStockTable = (ExcelTable *)((u8 *)TOMenuGetAbilitymapWorkAdrs_thunk() + ((g_TkMenuIShopPriceTableSize + 0x3F) / 64) * 64);
 #ifdef ISHOP_TRACE
         printf(g_TkMenuIShopPricesAddrFmt, g_TkMenuIShopPriceTable);
         printf(g_TkMenuIShopStockAddrFmt, g_TkMenuIShopStockTable);

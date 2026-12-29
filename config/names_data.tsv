@@ -3831,8 +3831,8 @@ D_006940F8	g_TkMn2IShopGilShapeColor1	ps2	agent-review	high	loaded from col_cgil
 D_006940FC	g_TkMn2IShopGilShapeColor2	ps2	agent-review	high	loaded from col_cgilshape2, not read
 D_00694100	g_TkMn2IShopBuySellPlateColor0	ps2	agent-review	high	col_mssgwind0, same key as colour 0 of g_TkMn2IShopBuySellPlate
 D_00694104	g_TkMn2IShopBuySellPlateColor1	ps2	agent-review	high	col_mssgwind1, same key as colour 1 of g_TkMn2IShopBuySellPlate
-D_00694108	g_TkMenuIShopStockSize	ps2	agent-descr	high	TkCdSize(0x2F,1), offsets IShopStockTable
-D_0069410C	g_TkMenuIShopPart3Size	ps2	agent-descr	high	TkCdSize(0x2F,3)
+D_00694108	g_TkMenuIShopPriceTableSize	ps2	agent-descr	high	Size of price file 1. Stock starts after the aligned price table.
+D_0069410C	g_TkMenuIShopStockTableSize	ps2	agent-descr	high	Size of file 3 read into g_TkMenuIShopStockTable.
 D_00694110	g_TkMenuIShopShopId	ps2	agent-review	high	index of the shop row in g_TkMenuIShopStockTable; set by func_0023C450
 D_00694114	g_TkMenuIShopCount	ps2	agent-descr	high	stock count written by CountSlots (0x0186ac24)
 D_00694118	g_TkMenuIShopPriceTable	ps2	agent-descr	high	excel table of prices passed to func_00228220 for gil (0x0186ac28)

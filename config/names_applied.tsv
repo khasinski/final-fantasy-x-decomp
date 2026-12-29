@@ -15289,8 +15289,8 @@
 0x006940FC	D_006940FC	g_TkMn2IShopGilShapeColor2	data	bss
 0x00694100	D_00694100	g_TkMn2IShopBuySellPlateColor0	data	bss
 0x00694104	D_00694104	g_TkMn2IShopBuySellPlateColor1	data	bss
-0x00694108	D_00694108	g_TkMenuIShopStockSize	data	bss
-0x0069410C	D_0069410C	g_TkMenuIShopPart3Size	data	bss
+0x00694108	D_00694108	g_TkMenuIShopPriceTableSize	data	bss
+0x0069410C	D_0069410C	g_TkMenuIShopStockTableSize	data	bss
 0x00694110	D_00694110	g_TkMenuIShopShopId	data	bss
 0x00694114	D_00694114	g_TkMenuIShopCount	data	bss
 0x00694118	D_00694118	g_TkMenuIShopPriceTable	data	bss
