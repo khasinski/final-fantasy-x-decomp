@@ -324,7 +324,7 @@ int MsCalcCommandTarget(int casterId, u8 *targetCounts, u8 *hitsPerTarget, Battl
             hitsPerTarget[i] = 0;
         }
         for (i = 0; i < hits; i++) {
-            MsActTargetSearch(casterId, tgt_mask, 0x5C, 0, 5, 0, 1, &recipient);
+            MsActTargetSearch(casterId, tgt_mask, BTL_STAT_ANY, 0, 5, 0, 1, &recipient);
             if (recipient != BTL_NO_ACTOR) {
                 hitsPerTarget[recipient]++;
             }
@@ -399,7 +399,7 @@ int MsCalcCommandTarget(int casterId, u8 *targetCounts, u8 *hitsPerTarget, Battl
 #else
                     int cursor = MsGetCursorTarget(casterId, is_monster == 0 ? BTL_SELECT_MONSTERS : BTL_SELECT_PARTY, command, commandId, 1);
 #endif
-                    MsActTargetSearch(casterId, cursor, 0x5C, 0, 6, 0, 1, &recipient);
+                    MsActTargetSearch(casterId, cursor, BTL_STAT_ANY, 0, 6, 0, 1, &recipient);
                     if (recipient != BTL_NO_ACTOR) {
 #ifdef FFX_TARGET_SEP28
                         printf(g_MsReflectTargetFmt, casterId, i, recipient, cursor);
