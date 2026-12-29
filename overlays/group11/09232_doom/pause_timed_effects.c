@@ -20,7 +20,7 @@ extern int D_01B009C0;
 #define SHARED_S2 timed_effect_ring_update
 #define SHARED_S3 g_tt_scene
 #define SHARED_S4 D_01B009C0
-#include "shared/timed_ring_pause_update.inc.c"
+#include "timed_ring_pause_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

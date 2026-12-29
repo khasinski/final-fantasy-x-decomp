@@ -2,7 +2,7 @@
 #define FFX_09464_EFFECT_H
 
 #include "shared/ego/task_and_control_init.h"
-#include "shared/ego_trw_gd_hit.h"
+#include "group11/09222_seed_cannon/ego_trw_gd_hit.h"
 
 typedef struct {
     EgoNdPart trail;

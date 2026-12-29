@@ -9,4 +9,4 @@
 #define DRAW_MODEL bahamut_summon_draw_fading_model
 #define INIT_TRAIL model_trail_init
 #define SCENE_TYPE FadeScene
-#include "shared/draw_fading_model.inc.c"
+#include "group11/09212_bahamut_summon/fading_model_draw.inc.c"

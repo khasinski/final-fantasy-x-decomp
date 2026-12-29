@@ -1,4 +1,4 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #define EgoTgts_init EgoTgts_init_special_center
 #define ego_chr_get_group_point EgoChr_get_optpos17_thunk
-#include "shared/target_group_init.inc.c"
+#include "group11/09199_thors_hammer/target_group_init.inc.c"

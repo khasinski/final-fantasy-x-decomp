@@ -2,4 +2,4 @@
 #define GET_PROJECTION_MATRICES effect_copy_screen_camera_mtx
 #define GET_FOG_VECTORS effect_get_fog_params
 #define PROJECT_VERTICES vu0_project_points_s16
-#include "shared/draw_shards_three_pass.inc.c"
+#include "group11/09209_diamond_dust/shards_three_pass_draw.inc.c"

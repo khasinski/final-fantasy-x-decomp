@@ -2876,7 +2876,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9116
     ],
@@ -2925,7 +2925,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9116
     ],
@@ -2945,7 +2945,7 @@
     }
   },
   {
-    "src": "init_impact_pool.c",
+    "src": "impact_pool_init.c",
     "containers": [
       9116
     ],
@@ -2964,7 +2964,7 @@
     }
   },
   {
-    "src": "alloc_impact.c",
+    "src": "impact_alloc.c",
     "containers": [
       9116
     ],
@@ -2979,7 +2979,7 @@
     }
   },
   {
-    "src": "update_impacts.c",
+    "src": "impacts_update.c",
     "containers": [
       9116
     ],
@@ -2997,7 +2997,7 @@
     }
   },
   {
-    "src": "emit_cloud.c",
+    "src": "cloud_emit.c",
     "containers": [
       9116
     ],

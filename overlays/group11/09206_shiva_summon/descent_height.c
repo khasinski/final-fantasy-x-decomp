@@ -1,4 +1,4 @@
-#include "shared/three_pass_mesh_state.h"
+#include "three_pass_mesh_state.h"
 
 extern MeshEffect09206 *g_scene_work;
 

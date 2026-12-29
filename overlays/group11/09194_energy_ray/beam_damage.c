@@ -19,5 +19,5 @@ extern void EgoStdMat_init(void *);
 extern void EgoSe_start_thunk(void *);
 
 #define SHARED_FN energy_ray_beam_damage_task
-#include "shared/energy_ray_beam_damage.inc.c"
+#include "energy_ray_beam_damage.inc.c"
 #undef SHARED_FN

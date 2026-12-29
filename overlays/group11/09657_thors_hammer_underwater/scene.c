@@ -3,7 +3,7 @@
  * of the targets, and a strike, a blur and a white flash follow. After the flash all targets take the damage at once.
  * In one battle scene a character is moved 80 units away during the attack. */
 #include "ffx/oef2.h"
-#include "shared/actor_controller.h"
+#include "group11/09199_thors_hammer/actor_controller.h"
 #include "shared/ego/objects.h"
 #include "shared/battle/resident_api.h"
 #include "scene_state.h"

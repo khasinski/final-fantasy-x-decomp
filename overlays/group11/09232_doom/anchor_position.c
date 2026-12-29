@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_globals.h"
+#include "reaper_state.h"
 extern float g_reaper_target_distance;
 extern float g_reaper_anchor_offset_y;
 extern float g_target_thickness_bias;
@@ -16,7 +16,7 @@ extern void MsGetMapCenter(void *);
 #define SHARED_S2 g_caster_id
 #define SHARED_S3 g_target_id
 #define SHARED_S4 doom_get_target_thickness
-#include "shared/doom_anchor_position.inc.c"
+#include "doom_anchor_position.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

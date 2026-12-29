@@ -240,7 +240,7 @@
     }
   },
   {
-    "src": "../../shared/anima_summon_init.c",
+    "src": "../09196_anima_summon/anima_summon_init.c",
     "containers": [
       9577,
       9645

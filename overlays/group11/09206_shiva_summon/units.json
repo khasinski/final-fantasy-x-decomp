@@ -18238,7 +18238,7 @@
     ]
   },
   {
-    "src": "../../shared/triangle_normal.c",
+    "src": "triangle_normal.c",
     "containers": [
       9206,
       9630
@@ -18264,7 +18264,7 @@
     ]
   },
   {
-    "src": "hide_weapon.c",
+    "src": "weapon_hide.c",
     "containers": [
       9206
     ],
@@ -18277,7 +18277,7 @@
     }
   },
   {
-    "src": "capture_models.c",
+    "src": "models_capture.c",
     "containers": [
       9206
     ],
@@ -18292,7 +18292,7 @@
     }
   },
   {
-    "src": "load_props.c",
+    "src": "props_load.c",
     "containers": [
       9206
     ],
@@ -18367,7 +18367,7 @@
     }
   },
   {
-    "src": "init_scene_camera.c",
+    "src": "scene_camera_init.c",
     "containers": [
       9206
     ],
@@ -18412,7 +18412,7 @@
     }
   },
   {
-    "src": "init_effect.c",
+    "src": "effect_init.c",
     "containers": [
       9206
     ],
@@ -18435,7 +18435,7 @@
     }
   },
   {
-    "src": "init_mesh_scene.c",
+    "src": "mesh_scene_init.c",
     "containers": [
       9206
     ],
@@ -18498,7 +18498,7 @@
     }
   },
   {
-    "src": "cleanup.c",
+    "src": "scene_cleanup.c",
     "containers": [
       9206
     ],
@@ -18522,7 +18522,7 @@
     }
   },
   {
-    "src": "start_blend.c",
+    "src": "blend_start.c",
     "containers": [
       9206
     ],
@@ -18554,7 +18554,7 @@
     }
   },
   {
-    "src": "start_crystal.c",
+    "src": "crystal_start.c",
     "containers": [
       9206
     ],
@@ -18605,7 +18605,7 @@
     }
   },
   {
-    "src": "draw_crystal.c",
+    "src": "crystal_draw.c",
     "containers": [
       9206
     ],
@@ -18641,7 +18641,7 @@
     }
   },
   {
-    "src": "../../shared/capture_framebuffer.c",
+    "src": "framebuffer_capture.c",
     "containers": [
       9206,
       9630
@@ -18721,7 +18721,7 @@
     }
   },
   {
-    "src": "start_descent.c",
+    "src": "descent_start.c",
     "containers": [
       9206
     ],
@@ -18848,7 +18848,7 @@
     ]
   },
   {
-    "src": "../../shared/setup_render_state.c",
+    "src": "render_state_setup.c",
     "containers": [
       9206,
       9630
@@ -18874,7 +18874,7 @@
     ]
   },
   {
-    "src": "draw_blend.c",
+    "src": "blend_draw.c",
     "containers": [
       9206
     ],
@@ -18897,7 +18897,7 @@
     }
   },
   {
-    "src": "init_state.c",
+    "src": "actor_pose_init.c",
     "containers": [
       9206
     ],
@@ -18998,7 +18998,7 @@
     ]
   },
   {
-    "src": "draw_two_pass_mesh.c",
+    "src": "two_pass_mesh_draw.c",
     "containers": [
       9206
     ],
@@ -19027,7 +19027,7 @@
     ]
   },
   {
-    "src": "draw_three_pass_mesh.c",
+    "src": "three_pass_mesh_draw.c",
     "containers": [
       9206
     ],
@@ -19054,7 +19054,7 @@
     ]
   },
   {
-    "src": "../../shared/mesh_bounds.c",
+    "src": "mesh_bounds.c",
     "containers": [
       9206
     ],

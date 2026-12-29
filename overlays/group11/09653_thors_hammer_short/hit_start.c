@@ -1,4 +1,4 @@
-#include "shared/thors_hammer_short_scene_work.h"
+#include "group11/09199_thors_hammer/thors_hammer_short_scene_work.h"
 
 extern void thors_hammer_short_hits_task(EgoTaskCall *);
 

@@ -1,6 +1,6 @@
 [
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9197
     ],
@@ -66,7 +66,7 @@
     }
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9197
     ],
@@ -194,7 +194,7 @@
     "syms": {}
   },
   {
-    "src": "init_blur.c",
+    "src": "blur_init.c",
     "containers": [
       9197
     ],
@@ -207,7 +207,7 @@
     }
   },
   {
-    "src": "init_anchor_emitter.c",
+    "src": "anchor_emitter_init.c",
     "containers": [
       9197
     ],
@@ -245,7 +245,7 @@
     "syms": {}
   },
   {
-    "src": "update_anchor_emitter.c",
+    "src": "anchor_emitter_update.c",
     "containers": [
       9197
     ],
@@ -262,7 +262,7 @@
     }
   },
   {
-    "src": "init_ambient.c",
+    "src": "ambient_init.c",
     "containers": [
       9197
     ],
@@ -295,7 +295,7 @@
     }
   },
   {
-    "src": "update_ambient.c",
+    "src": "ambient_update.c",
     "containers": [
       9197
     ],
@@ -312,7 +312,7 @@
     ]
   },
   {
-    "src": "draw_blur.c",
+    "src": "blur_draw.c",
     "containers": [
       9197
     ],

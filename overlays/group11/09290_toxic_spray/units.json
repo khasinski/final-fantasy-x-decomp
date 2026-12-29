@@ -1,6 +1,6 @@
 [
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9290
     ],
@@ -40,7 +40,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9290
     ],
@@ -106,7 +106,7 @@
     ]
   },
   {
-    "src": "alloc_puddle.c",
+    "src": "puddle_alloc.c",
     "containers": [
       9290
     ],

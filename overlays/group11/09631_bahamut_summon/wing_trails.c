@@ -20,4 +20,4 @@ void bahamut_summon_set_back_color_from_script(EffectScript *script)
 }
 
 typedef DarkBahamutWork BahamutScene;
-#include "shared/bahamut_wing_trails.inc.c"
+#include "group11/09212_bahamut_summon/bahamut_wing_trails.inc.c"

@@ -1,6 +1,6 @@
 [
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9135
     ],
@@ -32,7 +32,7 @@
     ]
   },
   {
-    "src": "start_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9135
     ],
@@ -118,7 +118,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9135
     ],

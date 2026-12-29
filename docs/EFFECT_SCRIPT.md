@@ -142,7 +142,7 @@ uses only the first list, and the images order the table differently.
 
 ## Example: 09209
 
-[The initializer](../overlays/group11/09209_diamond_dust/start_scene.c) starts two
+[The initializer](../overlays/group11/09209_diamond_dust/scene_init.c) starts two
 scripts, and [the scene task](../overlays/group11/09209_diamond_dust/script_task.c)
 runs both on every tick. The first (`0x01B00740`, 37 instructions) drives the
 scene, the second (`0x01B00A90`, 73) the camera and sound. Both stop on tick

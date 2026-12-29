@@ -38,7 +38,7 @@
     }
   },
   {
-    "src": "start_launch.c",
+    "src": "launch_start.c",
     "containers": [
       9245
     ],
@@ -180,7 +180,7 @@
     }
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9245
     ],
@@ -283,7 +283,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9245
     ],

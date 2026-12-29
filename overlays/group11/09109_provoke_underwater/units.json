@@ -422,7 +422,7 @@
     ]
   },
   {
-    "src": "../../shared/provoke_camera.c",
+    "src": "../09097_provoke/provoke_camera.c",
     "containers": [
       9109,
       9097
@@ -856,7 +856,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9109
     ],
@@ -878,7 +878,7 @@
     ]
   },
   {
-    "src": "../../shared/particle_burst.c",
+    "src": "../09097_provoke/particle_burst.c",
     "containers": [
       9109,
       9097
@@ -3383,7 +3383,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9109
     ],

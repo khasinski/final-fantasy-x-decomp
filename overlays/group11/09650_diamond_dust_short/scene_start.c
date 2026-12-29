@@ -5,7 +5,7 @@
 #include "shared/particle/particle_config.h"
 #include "shared/script/effect_script.h"
 #include "common.h"
-#include "shared/diamond_dust_scene_work.h"
+#include "group11/09209_diamond_dust/diamond_dust_scene_work.h"
 
 extern u8 g_work_mem[];
 extern u8 g_particle_prop_ops[];

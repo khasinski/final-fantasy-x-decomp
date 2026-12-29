@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/threaten_camera.c",
+    "src": "../09096_threaten/threaten_camera.c",
     "containers": [
       9108,
       9096
@@ -41,7 +41,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9108
     ],
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9108
     ],

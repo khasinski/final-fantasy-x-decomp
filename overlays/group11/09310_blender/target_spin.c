@@ -1,7 +1,7 @@
 #include "target_spin.h"
 #include "shared/math/effect_interpolation.h"
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "overlay_timing.h"
 
 extern P8Targets g_targets;
 extern BlenderTargetSpin g_target_spins[];

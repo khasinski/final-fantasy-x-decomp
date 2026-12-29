@@ -31,7 +31,7 @@
     }
   },
   {
-    "src": "start_seed.c",
+    "src": "seed_start.c",
     "containers": [
       9223
     ],
@@ -73,7 +73,7 @@
     }
   },
   {
-    "src": "start_volley.c",
+    "src": "volley_start.c",
     "containers": [
       9223
     ],
@@ -107,7 +107,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9223
     ],
@@ -126,7 +126,7 @@
     }
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9223
     ],
@@ -177,7 +177,7 @@
     }
   },
   {
-    "src": "init_throw.c",
+    "src": "throw_init.c",
     "containers": [
       9223
     ],
@@ -197,7 +197,7 @@
     }
   },
   {
-    "src": "update_throw.c",
+    "src": "throw_update.c",
     "containers": [
       9223
     ],

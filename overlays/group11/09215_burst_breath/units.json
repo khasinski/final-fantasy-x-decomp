@@ -1,6 +1,6 @@
 [
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9215
     ],
@@ -73,7 +73,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9215
     ],
@@ -94,7 +94,7 @@
     ]
   },
   {
-    "src": "emit_sparks.c",
+    "src": "sparks_emit.c",
     "containers": [
       9215
     ],

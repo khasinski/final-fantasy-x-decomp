@@ -72,7 +72,7 @@
     ]
   },
   {
-    "src": "draw_ice_layers.c",
+    "src": "ice_layers_draw.c",
     "containers": [
       9136
     ],
@@ -89,7 +89,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_init.c",
     "containers": [
       9136
     ],

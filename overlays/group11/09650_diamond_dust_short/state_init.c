@@ -1,7 +1,7 @@
 #include "common.h"
 #include "shared/battle/resident_api.h"
 #include "vu0.h"
-#include "shared/diamond_dust_scene_work.h"
+#include "group11/09209_diamond_dust/diamond_dust_scene_work.h"
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);

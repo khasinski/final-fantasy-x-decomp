@@ -1,8 +1,0 @@
-#define DRAW_HEIGHT_BAND_MESH mesh_draw_height_band
-#define DEPTH_PARAMS effect_get_fog_params
-#define PROJECT_MATRICES effect_copy_screen_camera_mtx
-#define LIGHT_MATRIX effect_get_light_dir_mtx
-#define PROJECT_POINTS vu0_project_points_depth
-#define CHARACTER_POSITION effect_target_get_pos
-#define CHARACTER_HEIGHT effect_target_get_height
-#include "draw_height_band_mesh.inc.c"

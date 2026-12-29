@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/anima_summon_start_scene.c",
+    "src": "anima_summon_scene_start.c",
     "containers": [
       9196,
       9577
@@ -41,7 +41,7 @@
     ]
   },
   {
-    "src": "../../shared/anima_summon_init_scene.c",
+    "src": "anima_summon_scene_init.c",
     "containers": [
       9196,
       9577
@@ -229,7 +229,7 @@
     ]
   },
   {
-    "src": "../../shared/anima_summon_cleanup.c",
+    "src": "anima_summon_cleanup.c",
     "containers": [
       9196,
       9577
@@ -279,7 +279,7 @@
     ]
   },
   {
-    "src": "init_blur.c",
+    "src": "blur_init.c",
     "containers": [
       9196
     ],
@@ -303,7 +303,7 @@
     "syms": {}
   },
   {
-    "src": "init_trail.c",
+    "src": "trail_init.c",
     "containers": [
       9196
     ],
@@ -316,7 +316,7 @@
     }
   },
   {
-    "src": "start_camera.c",
+    "src": "camera_start.c",
     "containers": [
       9196
     ],
@@ -333,7 +333,7 @@
     }
   },
   {
-    "src": "init_vector_history.c",
+    "src": "vector_history_init.c",
     "containers": [
       9196
     ],
@@ -378,7 +378,7 @@
     ]
   },
   {
-    "src": "update_vector_history.c",
+    "src": "vector_history_update.c",
     "containers": [
       9196
     ],
@@ -391,7 +391,7 @@
     }
   },
   {
-    "src": "init_transform_position.c",
+    "src": "transform_position_init.c",
     "containers": [
       9196
     ],
@@ -465,7 +465,7 @@
     ]
   },
   {
-    "src": "../../shared/viewport_task.c",
+    "src": "viewport_task.c",
     "containers": [
       9196,
       9645
@@ -497,7 +497,7 @@
     ]
   },
   {
-    "src": "../../shared/anima_wait_ready.c",
+    "src": "anima_wait_ready.c",
     "containers": [
       9196,
       9577,
@@ -582,7 +582,7 @@
     ]
   },
   {
-    "src": "../../shared/start_viewport.c",
+    "src": "viewport_start.c",
     "containers": [
       9196,
       9645
@@ -768,7 +768,7 @@
     ]
   },
   {
-    "src": "init_battle_effect.c",
+    "src": "battle_effect_init.c",
     "containers": [
       9196
     ],
@@ -784,7 +784,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9196
     ],
@@ -866,7 +866,7 @@
     }
   },
   {
-    "src": "draw_trail_fan.c",
+    "src": "trail_fan_draw.c",
     "containers": [
       9196
     ],

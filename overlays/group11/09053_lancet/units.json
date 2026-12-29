@@ -190202,7 +190202,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_init.c",
     "containers": [
       9053
     ],
@@ -190240,7 +190240,7 @@
     }
   },
   {
-    "src": "init_beam.c",
+    "src": "beam_init.c",
     "containers": [
       9053
     ],
@@ -190259,7 +190259,7 @@
     }
   },
   {
-    "src": "draw_beam.c",
+    "src": "beam_draw.c",
     "containers": [
       9053
     ],

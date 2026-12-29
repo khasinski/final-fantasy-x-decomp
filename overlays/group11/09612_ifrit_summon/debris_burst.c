@@ -1,4 +1,4 @@
-#include "shared/particle_part_scene.h"
+#include "group11/09348_ifrit_summon/particle_part_scene.h"
 
 extern PartScene9612 *g_scene_work;
 extern void ifrit_summon_debris_part1_cb(struct ScriptWork *, void *);

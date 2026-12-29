@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/battle/resident_api.h"
-#include "shared/diamond_dust_scene_work.h"
+#include "group11/09209_diamond_dust/diamond_dust_scene_work.h"
 #include "shared/target/effect_target_table.h"
 
 extern EffectTargetTable g_targets;

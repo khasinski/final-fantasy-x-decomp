@@ -1,4 +1,4 @@
-#include "shared/three_pass_mesh_state.h"
+#include "three_pass_mesh_state.h"
 #include "shared/math/vector_ops.h"
 #include "shared/battle/resident_api.h"
 #include "shared/battle/effect_api.h"

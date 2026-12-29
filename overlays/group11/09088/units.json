@@ -142,7 +142,7 @@
     ],
     "discovered_code_bytes": 188,
     "functions": 2,
-    "src": "runtime.c",
+    "src": "effect_lifecycle.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -378,7 +378,7 @@
     ],
     "discovered_code_bytes": 68,
     "functions": 2,
-    "src": "init_sound.c",
+    "src": "sound_init.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -551,7 +551,7 @@
     }
   },
   {
-    "src": "init_motion.c",
+    "src": "motion_sequence_init.c",
     "containers": [
       9088
     ],
@@ -564,7 +564,7 @@
     }
   },
   {
-    "src": "init_particle_manager.c",
+    "src": "particle_manager_init.c",
     "containers": [
       9088
     ],
@@ -577,7 +577,7 @@
     }
   },
   {
-    "src": "load_textures.c",
+    "src": "textures_load.c",
     "containers": [
       9088
     ],
@@ -588,7 +588,7 @@
     "syms": {}
   },
   {
-    "src": "start_particle.c",
+    "src": "particle_start.c",
     "containers": [
       9088
     ],
@@ -613,7 +613,7 @@
     }
   },
   {
-    "src": "update_motion.c",
+    "src": "motion_sequence_update.c",
     "containers": [
       9088
     ],
@@ -631,7 +631,7 @@
     ]
   },
   {
-    "src": "update_sound.c",
+    "src": "sound_update.c",
     "containers": [
       9088
     ],
@@ -647,7 +647,7 @@
     ]
   },
   {
-    "src": "free_particle.c",
+    "src": "particle_free.c",
     "containers": [
       9088
     ],
@@ -682,7 +682,7 @@
     ]
   },
   {
-    "src": "run_particles.c",
+    "src": "particles_run.c",
     "containers": [
       9088
     ],
@@ -725,7 +725,7 @@
     ]
   },
   {
-    "src": "init_battle_targets.c",
+    "src": "battle_targets_init.c",
     "containers": [
       9088
     ],

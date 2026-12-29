@@ -1,6 +1,6 @@
 #include "shared/battle/attack/leaping_swing_scene.h"
 #include "shared/ego/task_and_control_init.h"
-#include "scene_state.h"
+#include "scene_roots.h"
 
 
 void leaping_swing_delay_task(EgoTaskCall *arg)

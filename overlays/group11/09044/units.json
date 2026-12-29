@@ -24040,7 +24040,7 @@
     ]
   },
   {
-    "src": "../../shared/before_camera.c",
+    "src": "before_camera.c",
     "containers": [
       9044
     ],
@@ -24053,7 +24053,7 @@
     }
   },
   {
-    "src": "../../shared/post_update.c",
+    "src": "post_update.c",
     "containers": [
       9044
     ],
@@ -24069,7 +24069,7 @@
     }
   },
   {
-    "src": "../../shared/reset_particles.c",
+    "src": "particles_reset.c",
     "containers": [
       9044
     ],
@@ -24120,7 +24120,7 @@
     ]
   },
   {
-    "src": "../../shared/debug_boot.c",
+    "src": "debug_boot.c",
     "containers": [
       9044
     ],
@@ -24165,7 +24165,7 @@
     ]
   },
   {
-    "src": "../../shared/debug_map_texture_command.c",
+    "src": "debug_map_texture_command.c",
     "containers": [
       9044
     ],

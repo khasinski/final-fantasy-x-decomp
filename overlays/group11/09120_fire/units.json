@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/fire_burst.c",
+    "src": "fire_burst.c",
     "containers": [
       9120,
       9121
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "src": "../../shared/fire_start_burst.c",
+    "src": "fire_burst_start.c",
     "containers": [
       9120,
       9121
@@ -154,7 +154,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9120
     ],

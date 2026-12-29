@@ -1,5 +1,5 @@
 effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous_folder	layout
-0	09044	09044	09044	descriptive	No named command or confirmed use.	low	unknown		directory
+0	09044	09044	09044	descriptive	The callback ends almost immediately without a distinct confirmed subject.	low	unknown		directory
 3	09047	09047	09047_cheer	descriptive	PAL Cheer.	high	command		directory
 4	09048	09048	09048_focus	descriptive	PAL Focus.	high	command		directory
 5	09049	09049	09049_reflex	descriptive	PAL Reflex.	high	command		directory
@@ -31,11 +31,11 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 38	09082	09082	09082_dark_buster	descriptive	PAL Dark Buster.	high	command		virtual
 39	09083	09083	09083_dark_buster_underwater	descriptive	PAL Dark Buster (underwater).	high	command		virtual
 40	09084	09084	09084_power_distiller	descriptive	PAL Power Distiller.	high	command		virtual
-42	09086	09086	09086	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-44	09088	09088	09088	descriptive	No named command or confirmed use.	low	unknown		directory
-45	09089	09089	09089	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
+42	09086	09086	09086	descriptive	Actor requests 20 and 22, then a black screen and missing actor accesses. No confirmed aeon.	low	unverified		directory
+44	09088	09088	09088	descriptive	Both attempts trap at 0x1b02c54 after a header match. Sharing some Distiller textures is insufficient.	low	unknown		directory
+45	09089	09089	09089_yuna_tear_ripples	descriptive	Twice requests Yuna and Tidus and starts three parts with flag 0. PC_Yuna, s1_tear and s1_hamon identify the motifs. Missing field actors.	medium	runtime		directory
 46	09090	09090	09090_speed_distiller	descriptive	PAL Speed Distiller.	high	command		directory
-48	09092	09092	09092	descriptive	Unverified visual note. No confirmed use.	low	unverified		virtual
+48	09092	09092	09092	descriptive	Green particles and OEF2 setup twice. The named Distillers have related textures but the command and attribute are unknown.	low	unverified		virtual
 50	09094	09094	09094_ability_distiller	descriptive	PAL Ability Distiller.	high	command		virtual
 52	09096	09096	09096_threaten	descriptive	PAL Threaten.	high	command		directory
 53	09097	09097	09097_provoke	descriptive	PAL Provoke.	high	command		directory
@@ -140,35 +140,35 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 172	09216	09216	09216_stream_breath	descriptive	PAL Breath. stream_breath_scene_init starts the stream.	high	command		directory
 173	09217	09217	09217_breath_emitter	descriptive	PAL Breath. EgoThCst_visit advances the emitter.	high	command		directory
 174	09218	09218	09218_shade_breath	descriptive	PAL Breath, Nothing. shade_breath_scene_init sets up the caster and shade effect.	high	command		directory
-175	09219	09219	09219_white_wind	descriptive	PAL White Wind.	high	command		virtual
+175	09219	09219	09219_biran_yenke_white_wind	descriptive	PAL White Wind. PAL Biran and Yenke Ronso (8817 and 8818) use 60A1.	high	command	09219_white_wind	virtual
 176	09220	09220	09220_gaze	descriptive	PAL Gaze, Black Stare.	high	command		directory
-177	09221	09221	09221_sonic_wave	descriptive	PAL Ultrasonics, Shockwave.	high	command		directory
+177	09221	09221	09221_ultrasonics	descriptive	PAL Ultrasonics, Shockwave. PAL 400B is Ultrasonics and 40C4 is Shockwave. The separate Sonic Wave command 4021 uses effect 189.	high	command	09221_sonic_wave	directory
 178	09222	09222	09222_seed_cannon	descriptive	PAL Seed Cannon.	high	command		directory
 179	09223	09223	09223_seed_burst	descriptive	PAL Seed Burst.	high	command		directory
 180	09224	09224	09224_water_spurt	descriptive	PAL Water Spurt.	high	command		pilot
 182	09226	09226	09226_sonic_boom	descriptive	PAL Sonic Boom.	high	command		directory
-183	09227	09227	09227_swallow	descriptive	PAL Swallow.	high	command		directory
-184	09228	09228	09228_regurgitate	descriptive	PAL Regurgitate.	high	command		directory
-185	09229	09229	09229_earthquake	descriptive	PAL Earthquake.	high	command		directory
+183	09227	09227	09227_worm_swallow	descriptive	PAL Swallow. PAL 4005 is shared by Sand Worm, Land Worm and Abyss Worm (8729, 8730 and 8984).	high	command	09227_swallow	directory
+184	09228	09228	09228_worm_regurgitate	descriptive	PAL Regurgitate. PAL 4006 is shared by Sand Worm, Land Worm and Abyss Worm (8729, 8730 and 8984).	high	command	09228_regurgitate	directory
+185	09229	09229	09229_worm_earthquake	descriptive	PAL Earthquake. PAL 4008 is shared by Sand Worm, Land Worm and Abyss Worm (8729, 8730 and 8984).	high	command	09229_earthquake	directory
 186	09230	09230	09230_blast_punch	descriptive	PAL Blast Punch.	high	command		directory
 187	09231	09231	09231_rifle	descriptive	PAL Rifle.	high	command		directory
 188	09232	09232	09232_doom	descriptive	PAL Doom.	high	command		directory
 189	09233	09233	09233_sonic_wave	descriptive	PAL Sonic Wave.	high	command		directory
 190	09234	09234	09234_maelstrom	descriptive	PAL Maelstrom.	high	command		virtual
 191	09235	09235	09235_flame_ball	descriptive	PAL Flame Ball, Salvo.	high	command		directory
-193	09237	09237	09237_bad_breath	descriptive	PAL Bad Breath, Putrid Breath.	high	command		pilot
+193	09237	09237	09237_malboro_bad_breath	descriptive	PAL Bad Breath, Putrid Breath. PAL Malboro and Great Malboro (8747 and 8748) use 4053. Malboro Menace (8987) uses 40B4.	high	command	09237_bad_breath	pilot
 194	09238	09238	09238_gastric_juice	descriptive	PAL Gastric Juice, Mega Gastric Juice.	high	command		directory
 195	09239	09239	09239_projectile_barrage	descriptive	PAL Full-Auto, Gastric Juice Blast.	high	command		directory
 196	09240	09240	09240_berserk_underwater	descriptive	PAL Berserk (underwater).	high	command		directory
-197	09241	09241	09241	descriptive	No named command or confirmed use.	low	unknown		directory
-198	09242	09242	09242_self_destruct	descriptive	PAL Self-Destruct.	high	command		directory
+197	09241	09241	09241	descriptive	Requests slot 20 and starts one particle. No named actor or clear visual subject.	low	unknown		directory
+198	09242	09242	09242_fish_self_destruct	descriptive	PAL Self-Destruct. PAL 4009 belongs to Piranha, Splasher and Vepar, including Piranha 8751.	high	command	09242_self_destruct	directory
 199	09243	09243	09243_gnaw	descriptive	PAL GNAW.	high	command		directory
 200	09244	09244	09244_blades	descriptive	PAL Blades, Blade Shower.	high	command		directory
 201	09245	09245	09245_heave	descriptive	PAL Heave, Pop Fly.	high	command		directory
 202	09246	09246	09246_tail	descriptive	PAL Tail.	high	command		directory
 203	09247	09247	09247_meteor	descriptive	PAL Meteor.	high	command		directory
-205	09249	09249	09249	descriptive	No named command or confirmed use.	low	unknown		directory
-206	09250	09250	09250	descriptive	No named command or confirmed use.	low	unknown		directory
+205	09249	09249	09249_descending_angel	descriptive	Both PAL runs show a winged figure with a halo descending in a light shaft at +24 to +25 and +89 frames. rising_actor_spawn allocates model 12308.	high	runtime		directory
+206	09250	09250	09250_shield_break	descriptive	The overlay requests slot 21 and polls event flags in both runs. Its MC_monster2, s1_shield, s1_hit and s1_smoke messages identify the parts.	medium	runtime		directory
 207	09251	09251	09251_electrocute	descriptive	PAL Electrocute.	high	command		directory
 208	09252	09252	09252_besaid_first_summoning	descriptive	Observed event 83, map 75, actor 29. Between the cloister and the village celebration, during the first aeon reveal.	medium	event		virtual
 217	09261	09261	09261_ether	descriptive	PAL Ether.	high	command		directory
@@ -189,23 +189,23 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 246	09290	09290	09290_toxic_spray	descriptive	PAL Toxic Spray, Venom.	high	command		directory
 247	09291	09291	09291_hundred_thorns	descriptive	PAL Hundred Thorns, Staccato.	high	command		directory
 248	09292	09292	09292_transform	descriptive	PAL Transform.	high	command		directory
-249	09293	09293	09293_kilika_boss_death	descriptive	PAL Death. Event 65, map 132, actor 20. The influence spheres drive a dissolve.	high	command		directory
+249	09293	09293	09293_sinspawn_geneaux_death	descriptive	PAL Death. Event 65, map 132, actor 20. The influence spheres drive a dissolve. PAL scenes 7904 and 8315 check 6008 alongside 6004 and 6006. Both place Sinspawn Geneaux (0x1066, file 8785) first, with two tentacles.	high	command	09293_kilika_boss_death	directory
 250	09294	09294	09294_thwack	descriptive	PAL Thwack.	high	command		directory
 251	09295	09295	09295_thwack_launch	descriptive	PAL Thwack. thwack_launch_main_task directs the launch.	high	command		directory
 252	09296	09296	09296_fade_death	descriptive	PAL Death. fade_death_scene_init starts a dissolve.	high	command		directory
-253	09297	09297	09297_sinking_death	descriptive	PAL Death. sink_death_main_task handles the descent.	high	command		directory
-255	09299	09299	09299	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
+253	09297	09297	09297_chocobo_eater_sinking_death	descriptive	PAL Death. sink_death_main_task handles the descent. PAL monster 8787 (Chocobo Eater) calls btlSetAbsCommand at 0xA20 with 601D (Death), effect 253.	high	command	09297_sinking_death	directory
+255	09299	09299	09299_monster_blur	descriptive	Both runs request slot 23 and poll the timeline flags. MC_monster4 and s1_blur identify the subject and pass. Death is unconfirmed.	medium	runtime		directory
 256	09300	09300	09300_mimic1	descriptive	PAL Mimic1.	high	command		virtual
-257	09301	09301	09301_burst_death	descriptive	PAL Death. Caster motion 74 and two bursts accompany the fade.	high	command		directory
+257	09301	09301	09301_geosgaeno_death	descriptive	PAL Death. Caster motion 74 and two bursts accompany the fade. PAL monster 8792 (Geosgaeno) calls btlSetDeathCommand at 0x85E with 6030 (Death), effect 257.	high	command	09301_burst_death	directory
 259	09303	09303	09303_out_of_breath_range	descriptive	PAL Out of breath range.	high	command		virtual
 260	09304	09304	09304_spines	descriptive	PAL Spines.	high	command		directory
 261	09305	09305	09305_poison_breath	descriptive	PAL Poison Breath.	high	command		virtual
-262	09306	09306	09306_swallow	descriptive	PAL Swallow.	high	command		directory
-263	09307	09307	09307_regurgitate	descriptive	PAL Regurgitate.	high	command		directory
-264	09308	09308	09308_photon_spray	descriptive	PAL Photon Spray.	high	command		virtual
+262	09306	09306	09306_geosgaeno_swallow	descriptive	PAL Swallow. PAL Geosgaeno (8792) uses 602E.	high	command	09306_swallow	directory
+263	09307	09307	09307_geosgaeno_regurgitate	descriptive	PAL Regurgitate. PAL Geosgaeno (8792) uses 602F, 6069 and 606A.	high	command	09307_regurgitate	directory
+264	09308	09308	09308_evrae_photon_spray	descriptive	PAL Photon Spray. PAL Evrae (8802) uses 6063.	high	command	09308_photon_spray	virtual
 265	09309	09309	09309_eraser	descriptive	PAL Eraser, Stone Gaze.	high	command		virtual
 266	09310	09310	09310_blender	descriptive	PAL Blender.	high	command		directory
-267	09311	09311	09311_liki_orb_death	descriptive	PAL Death. Event 282, map 106, actor 20. The caster shrinks and the orb spins.	high	command		directory
+267	09311	09311	09311_sinspawn_echuilles_death	descriptive	PAL Death. Event 282, map 106, actor 20. The caster shrinks and the orb spins. PAL monster 8797 (Sinspawn Echuilles) has commands[2] = 6014 (Death), effect 267.	high	command	09311_liki_orb_death	directory
 269	09313	09313	09313_gatling_gun	descriptive	PAL Gatling Gun.	high	command		directory
 270	09314	09314	09314_mana_beam	descriptive	PAL Mana Beam.	high	command		directory
 271	09315	09315	09315_karma	descriptive	PAL Karma.	high	command		directory
@@ -215,7 +215,7 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 275	09319	09319	09319_voodoo	descriptive	PAL Voodoo.	high	command		directory
 276	09320	09320	09320_sonic_tail	descriptive	PAL Sonic Tail, Space-Time Vorpal.	high	command		directory
 277	09321	09321	09321_breath	descriptive	PAL Breath.	high	command		virtual
-278	09322	09322	09322_earthquake	descriptive	PAL Earthquake.	high	command		virtual
+278	09322	09322	09322_adamantoise_earthquake	descriptive	PAL Earthquake. PAL Adamantoise (8870) uses 4068.	high	command	09322_earthquake	virtual
 279	09323	09323	09323_valefor_death	descriptive	PAL Die. MsGetSummonMagicEffect, actor 8, death returned 279.	high	command+selector		virtual
 280	09324	09324	09324_emblem	descriptive	PAL Emblem of Fate, Emblem of the Cosmos.	high	command		virtual
 281	09325	09325	09325_core_energy	descriptive	PAL Core Energy, Ethereal Cannon.	high	command		virtual
@@ -228,13 +228,13 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	previous
 288	09332	09332	09332_crane	descriptive	PAL Crane.	high	command		directory
 289	09333	09333	09333_aqua_shooter	descriptive	PAL Aqua Shooter.	high	command		virtual
 290	09334	09334	09334_depth_charges	descriptive	PAL Depth Charges.	high	command		virtual
-291	09335	09335	09335	descriptive	No named command or confirmed use.	low	unknown		directory
-292	09336	09336	09336	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-293	09337	09337	09337	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
-294	09338	09338	09338_death	descriptive	PAL Death.	high	command		virtual
+291	09335	09335	09335_red_distortion_ring	descriptive	Two PAL runs show a red blur inside a wide refracting ring around +90 frames. Opus invokes particle updates at +0xd8c.	medium	runtime		directory
+292	09336	09336	09336_electric_field	descriptive	With flag 0 held past frame 200, both probes enter _pppStartPart at return +0x848. The fixed part is named s1_elec. No cage verified.	medium	runtime		directory
+293	09337	09337	09337_smoke_plume	descriptive	Both runs with flag 0 start the fixed s1_smoke particle at return +0x65c and update at +0x74c. No landing verified.	medium	runtime		directory
+294	09338	09338	09338_extractor_death	descriptive	PAL Death. PAL monster 8794 (Extractor) has commands[4] = 602D (Death), effect 294.	high	command	09338_death	virtual
 295	09339	09339	09339_venom	descriptive	PAL Contamination, Venom.	high	command		directory
-296	09340	09340	09340_stone_gaze	descriptive	PAL Stone Gaze.	high	command		virtual
-297	09341	09341	09341	descriptive	Unverified visual note. No confirmed use.	low	unverified		directory
+296	09340	09340	09340_evrae_altana_stone_gaze	descriptive	PAL Stone Gaze. PAL Evrae Altana (8803) uses 604C.	high	command	09340_stone_gaze	virtual
+297	09341	09341	09341	descriptive	Field slot 20 requested in both runs. No clear subject or death verified.	low	unverified		directory
 298	09342	09342	09342_earthquake_cracks	descriptive	PAL Earthquake. earthquake_crack_main_task handles cracks.	high	command		directory
 299	09343	09343	09343_ochu_dance	descriptive	PAL Ochu Dance.	high	command		directory
 300	09344	09344	09344_single_shot	descriptive	PAL Single. A projectile leaves bone 37 and falls on the first target.	high	command		directory

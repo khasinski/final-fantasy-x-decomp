@@ -3,7 +3,7 @@
 #include "common.h"
 
 #include "scene_work.h"
-#include "shared/debris_particle.h"
+#include "group11/09114_ixion_summon/debris_particle.h"
 #include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 extern void *g_packet_buf_start;

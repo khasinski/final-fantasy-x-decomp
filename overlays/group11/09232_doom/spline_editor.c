@@ -2,7 +2,7 @@
 #include "shared/battle/effect_types.h"
 #include "shared/battle/resident_api.h"
 #include "shared/battle/resident_globals.h"
-#include "scene_globals.h"
+#include "reaper_state.h"
 
 extern s32 g_debug_spline_point_index;
 extern P8Vec g_debug_cursor_pos;

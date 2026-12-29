@@ -1,4 +1,4 @@
-#include "shared/diamond_dust_scene_work.h"
+#include "group11/09209_diamond_dust/diamond_dust_scene_work.h"
 
 #define UPDATE_SHARDS diamond_dust_shards_update_task
 #define BEGIN_SHARDS effect_gs_setup_shards_fog
@@ -12,4 +12,4 @@
 #define SHARD_RESOURCES g_effect_oef2_data
 #define PARTICLE_MATERIALS g_particle_mgr
 #define SHARD_WORK_TYPE DiamondDustWork
-#include "shared/update_shards.inc.c"
+#include "group11/09209_diamond_dust/shards_update.inc.c"

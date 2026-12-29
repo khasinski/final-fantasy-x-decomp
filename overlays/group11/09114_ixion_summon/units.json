@@ -2913,7 +2913,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_summon_init_table.c",
+    "src": "ixion_summon_table_init.c",
     "containers": [
       9114,
       9614
@@ -2945,7 +2945,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_summon_init_ring.c",
+    "src": "ixion_summon_ring_init.c",
     "containers": [
       9114,
       9614
@@ -3031,7 +3031,7 @@
     ]
   },
   {
-    "src": "init_blur.c",
+    "src": "blur_init.c",
     "containers": [
       9114
     ],
@@ -3044,7 +3044,7 @@
     }
   },
   {
-    "src": "init_moving_vector.c",
+    "src": "moving_vector_init.c",
     "containers": [
       9114
     ],
@@ -3057,7 +3057,7 @@
     }
   },
   {
-    "src": "../../shared/ixion_summon_start_camera.c",
+    "src": "ixion_summon_camera_start.c",
     "containers": [
       9114,
       9614
@@ -3098,7 +3098,7 @@
     ]
   },
   {
-    "src": "../../shared/character_draw_node.c",
+    "src": "character_node_draw.c",
     "containers": [
       9114,
       9614
@@ -3130,7 +3130,7 @@
     ]
   },
   {
-    "src": "../../shared/init_directional_emitter.c",
+    "src": "directional_emitter_init.c",
     "containers": [
       9114,
       9614
@@ -3162,7 +3162,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_summon_wait_motion.c",
+    "src": "ixion_summon_wait_motion.c",
     "containers": [
       9114,
       9614
@@ -3233,7 +3233,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9114
     ],
@@ -3273,7 +3273,7 @@
     }
   },
   {
-    "src": "cleanup.c",
+    "src": "caster_draw_restore.c",
     "containers": [
       9114
     ],
@@ -3288,7 +3288,7 @@
     }
   },
   {
-    "src": "start_scene.c",
+    "src": "scene_start.c",
     "containers": [
       9114
     ],
@@ -3304,7 +3304,7 @@
     }
   },
   {
-    "src": "update_scene.c",
+    "src": "scene_update.c",
     "containers": [
       9114
     ],
@@ -3390,7 +3390,7 @@
     ]
   },
   {
-    "src": "../../shared/character_draw_and_table.c",
+    "src": "character_draw_and_table.c",
     "containers": [
       9114,
       9614
@@ -3425,7 +3425,7 @@
     ]
   },
   {
-    "src": "../../shared/table_children.c",
+    "src": "table_children.c",
     "containers": [
       9114,
       9614
@@ -3582,7 +3582,7 @@
     ]
   },
   {
-    "src": "update_arc_emitter.c",
+    "src": "arc_emitter_update.c",
     "containers": [
       9114
     ],
@@ -3671,7 +3671,7 @@
     ]
   },
   {
-    "src": "update_debris.c",
+    "src": "debris_update.c",
     "containers": [
       9114
     ],
@@ -3785,7 +3785,7 @@
     ]
   },
   {
-    "src": "emit_particles.c",
+    "src": "particles_emit.c",
     "containers": [
       9114
     ],
@@ -3876,7 +3876,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9114
     ],

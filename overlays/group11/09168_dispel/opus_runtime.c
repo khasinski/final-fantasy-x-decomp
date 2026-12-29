@@ -5,7 +5,7 @@
 #include "ffx/particle_step.h"
 #include "shared/script/opus/runtime.h"
 #include "ffx/op_debug.h"
-#include "shared/part_bindings.h"
+#include "part_bindings.h"
 
 extern u8 g_overlay_header[];
 extern T6_PrOps *g_particle_prop_ops_tbl[];

@@ -893,7 +893,7 @@
     ]
   },
   {
-    "src": "wait_voice.c",
+    "src": "voice_wait.c",
     "containers": [
       9097
     ],
@@ -909,7 +909,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9097
     ],
@@ -971,7 +971,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9097
     ],

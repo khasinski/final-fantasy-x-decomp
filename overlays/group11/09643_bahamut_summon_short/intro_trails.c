@@ -29,7 +29,7 @@ void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int 
 void effect_target_make_scale_rot_mtx(int idx, void *dst, void *angles);
 
 typedef FadeScene BahamutScene;
-#include "shared/bahamut_wing_trails.inc.c"
+#include "group11/09212_bahamut_summon/bahamut_wing_trails.inc.c"
 
 void bahamut_summon_pause_chr_effects(void)
 {
@@ -116,7 +116,7 @@ void bahamut_summon_fading_model_task(P8Task *task)
 #define SHARED_S8 effect_task_alloc
 #define SHARED_S9 bahamut_summon_fading_model_task
 #define SHARED_S10 effect_task_enqueue
-#include "shared/bahamut_lit_descent.inc.c"
+#include "group11/09212_bahamut_summon/bahamut_lit_descent.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

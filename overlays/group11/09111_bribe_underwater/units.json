@@ -1,6 +1,6 @@
 [
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9111
     ],
@@ -40,7 +40,7 @@
     ]
   },
   {
-    "src": "../../shared/bribe_scene.c",
+    "src": "../09099_bribe/bribe_scene.c",
     "containers": [
       9111,
       9099
@@ -150,7 +150,7 @@
     ]
   },
   {
-    "src": "../../shared/attach_to_caster.c",
+    "src": "../09099_bribe/attach_to_caster.c",
     "containers": [
       9111,
       9099

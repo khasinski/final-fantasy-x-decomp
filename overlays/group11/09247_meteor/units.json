@@ -16,7 +16,7 @@
     }
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9247
     ],
@@ -55,7 +55,7 @@
     "syms": {}
   },
   {
-    "src": "enable_character_draw.c",
+    "src": "character_draw_enable.c",
     "containers": [
       9247
     ],
@@ -66,7 +66,7 @@
     "syms": {}
   },
   {
-    "src": "update_character_draw.c",
+    "src": "character_draw_update.c",
     "containers": [
       9247
     ],
@@ -83,7 +83,7 @@
     }
   },
   {
-    "src": "wait_decal.c",
+    "src": "decal_wait.c",
     "containers": [
       9247
     ],
@@ -137,7 +137,7 @@
     }
   },
   {
-    "src": "init_character_draw.c",
+    "src": "character_draw_init.c",
     "containers": [
       9247
     ],
@@ -150,7 +150,7 @@
     }
   },
   {
-    "src": "init_decal.c",
+    "src": "decal_init.c",
     "containers": [
       9247
     ],
@@ -171,7 +171,7 @@
     }
   },
   {
-    "src": "start_rock.c",
+    "src": "rock_start.c",
     "containers": [
       9247
     ],
@@ -207,7 +207,7 @@
     ],
     "discovered_code_bytes": 864,
     "functions": 1,
-    "src": "update_lit_particle.c",
+    "src": "lit_particle_update.c",
     "syms": {
       "g_ego_packet_ptr": "0x01B00048",
       "EgoNode_detach": "0x01B04618"
@@ -216,7 +216,7 @@
     "text_start": "0x01B04280"
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9247
     ],

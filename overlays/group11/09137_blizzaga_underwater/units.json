@@ -38,7 +38,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_init.c",
     "containers": [
       9137
     ],

@@ -16,7 +16,7 @@ See [overlay architecture](../docs/OVERLAY_ARCHITECTURE.md) for the frame callba
 - `types/` holds individual type declarations.
 
 The directory number identifies the reference container. For example,
-[09237](group11/09237_bad_breath/units.json) registers
+[09237](group11/09237_malboro_bad_breath/units.json) registers
 [a callback unit](shared/task/callback/finish_callbacks.c) shared by five effects.
 The [name map](../docs/OVERLAY_NAMES.md) links the former paths to their current names.
 Use `python3 -m tools.effect_names ovl_09224_0c48.c` to follow an old name.
@@ -30,8 +30,8 @@ under `tools/cc/`. Each manifest records any compiler override.
 
 ```sh
 python3 overlays/verify_overlays.py --container 9227
-python3 overlays/verify_overlays.py --unit 09228_regurgitate__alloc_debris
-python3 overlays/verify_overlays.py --unit 09120_fire__init_scene
+python3 overlays/verify_overlays.py --unit 09228_worm_regurgitate__debris_alloc
+python3 overlays/verify_overlays.py --unit 09120_fire__effect_init
 python3 overlays/verify_overlays.py                 # all registered units
 ```
 
@@ -50,7 +50,7 @@ python3 -P tools/overlay_map.py --layout 1
 
 `--layout` prints a JSON skeleton. Add the entry to the reference directory's
 `units.json`. Its `src` is a path relative to the manifest, for example
-`scene.c` or `../../shared/fire_burst.c`. Addresses may be hexadecimal
+`scene.c` or `../../group11/09120_fire/fire_burst.c`. Addresses may be hexadecimal
 strings. `container_layouts` records
 addresses that differ between containers. Set `text_end` to the actual end of
 the compiled `.text` section, including any compiler padding.

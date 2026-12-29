@@ -2,7 +2,7 @@
 
 #include "shared/battle/resident_api.h"
 #include "shared/debug/debug_pad.h"
-#include "scene_globals.h"
+#include "reaper_state.h"
 #include "shared/battle/resident_globals.h"
 extern u16 g_debug_pad_prev_up;
 

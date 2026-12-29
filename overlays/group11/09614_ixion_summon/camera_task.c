@@ -1,5 +1,5 @@
 /* Group 11 effect 09614 (summon of Dark Ixion): the camera, the anchors of the caster, blur and flash. */
-#include "shared/ego_scene_calls.h"
+#include "group11/09114_ixion_summon/ego_scene_calls.h"
 #include "shared/ego/camera/screen_blur.h"
 #include "shared/battle/resident_api.h"
 

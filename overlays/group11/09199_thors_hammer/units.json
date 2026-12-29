@@ -68,7 +68,7 @@
     ]
   },
   {
-    "src": "../../shared/thors_hammer_arcs.c",
+    "src": "thors_hammer_arcs.c",
     "containers": [
       9199,
       9208
@@ -109,7 +109,7 @@
     ]
   },
   {
-    "src": "../../shared/update_group_position.c",
+    "src": "group_position_update.c",
     "containers": [
       9199,
       9208,
@@ -314,7 +314,7 @@
     ]
   },
   {
-    "src": "../../shared/init_arc_line.c",
+    "src": "arc_line_init.c",
     "containers": [
       9199,
       9208,
@@ -355,7 +355,7 @@
     ]
   },
   {
-    "src": "../../shared/init_group_position.c",
+    "src": "group_position_init.c",
     "containers": [
       9199,
       9208,
@@ -452,7 +452,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_hammer_cleanup.c",
+    "src": "ixion_hammer_cleanup.c",
     "containers": [
       9199,
       9653
@@ -490,7 +490,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_hammer_target_center.c",
+    "src": "ixion_hammer_target_center.c",
     "containers": [
       9199,
       9653
@@ -516,7 +516,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_hammer_cleanup_targets.c",
+    "src": "ixion_hammer_cleanup_targets.c",
     "containers": [
       9199,
       9653
@@ -557,7 +557,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_hammer_detach_targets.c",
+    "src": "ixion_hammer_detach_targets.c",
     "containers": [
       9199,
       9653
@@ -592,7 +592,7 @@
     ]
   },
   {
-    "src": "../../shared/thors_hammer_start_task.c",
+    "src": "thors_hammer_start_task.c",
     "containers": [
       9199,
       9208
@@ -655,7 +655,7 @@
     ]
   },
   {
-    "src": "../../shared/thors_hammer_start_camera.c",
+    "src": "thors_hammer_camera_start.c",
     "containers": [
       9199,
       9208
@@ -696,7 +696,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_hammer_init_scene.c",
+    "src": "ixion_scene_init.c",
     "containers": [
       9199,
       9653
@@ -785,7 +785,7 @@
     ]
   },
   {
-    "src": "../../shared/ixion_hammer_start_fall.c",
+    "src": "ixion_hammer_fall_start.c",
     "containers": [
       9199,
       9653
@@ -835,7 +835,7 @@
     }
   },
   {
-    "src": "../../shared/ixion_hammer_update_fall.c",
+    "src": "ixion_hammer_fall_update.c",
     "containers": [
       9199,
       9653
@@ -888,7 +888,7 @@
     ]
   },
   {
-    "src": "../../shared/flash_clamp.c",
+    "src": "flash_clamp.c",
     "containers": [
       9199,
       9208,
@@ -943,7 +943,7 @@
     ]
   },
   {
-    "src": "../../shared/update_arc_emitter.c",
+    "src": "arc_emitter_update.c",
     "containers": [
       9199,
       9208,
@@ -1049,7 +1049,7 @@
     }
   },
   {
-    "src": "init_target_group.c",
+    "src": "target_group_init.c",
     "containers": [
       9199
     ],
@@ -1153,7 +1153,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9199
     ],

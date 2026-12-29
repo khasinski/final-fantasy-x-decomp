@@ -1,6 +1,6 @@
 [
   {
-    "src": "start_scene.c",
+    "src": "scene_start.c",
     "containers": [
       9190
     ],
@@ -27,7 +27,7 @@
     "syms": {}
   },
   {
-    "src": "init_offset_vector.c",
+    "src": "offset_vector_init.c",
     "cflags": [
       "-O0"
     ],
@@ -43,7 +43,7 @@
     }
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9190
     ],
@@ -70,7 +70,7 @@
     }
   },
   {
-    "src": "update_offset_vector.c",
+    "src": "offset_vector_update.c",
     "cflags": [
       "-O0"
     ],
@@ -86,7 +86,7 @@
     }
   },
   {
-    "src": "update_arc.c",
+    "src": "arc_update.c",
     "containers": [
       9190
     ],
@@ -103,7 +103,7 @@
     }
   },
   {
-    "src": "init_target_list.c",
+    "src": "target_list_init.c",
     "containers": [
       9190
     ],
@@ -157,7 +157,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9190
     ],

@@ -4,7 +4,7 @@
  * and a second prop appears. Effect 09206 is a longer version, in which the first target plays motions too. */
 #include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/three_pass_mesh_state.h"
+#include "group11/09206_shiva_summon/three_pass_mesh_state.h"
 #include "vu0.h"
 #include "shared/script/scene_scripts.h"
 

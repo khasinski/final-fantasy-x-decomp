@@ -94,7 +94,7 @@
     }
   },
   {
-    "src": "../../shared/debris_callbacks.c",
+    "src": "../09348_ifrit_summon/debris_callbacks.c",
     "containers": [
       9612,
       9348
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "src": "../../shared/ifrit_summon_camera_update.c",
+    "src": "../09348_ifrit_summon/ifrit_summon_camera_update.c",
     "containers": [
       9612,
       9348

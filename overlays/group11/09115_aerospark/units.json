@@ -48,7 +48,7 @@
     }
   },
   {
-    "src": "start_orbit_streams.c",
+    "src": "orbit_streams_start.c",
     "containers": [
       9115
     ],
@@ -194,7 +194,7 @@
     ]
   },
   {
-    "src": "init_orbit_position.c",
+    "src": "orbit_position_init.c",
     "containers": [
       9115
     ],
@@ -208,7 +208,7 @@
     }
   },
   {
-    "src": "update_orbit_position.c",
+    "src": "orbit_position_update.c",
     "containers": [
       9115
     ],
@@ -222,7 +222,7 @@
     }
   },
   {
-    "src": "init_sprite_emitter.c",
+    "src": "sprite_emitter_init.c",
     "containers": [
       9115
     ],
@@ -235,7 +235,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9115
     ],
@@ -303,7 +303,7 @@
     }
   },
   {
-    "src": "update_sprite_emitter.c",
+    "src": "sprite_emitter_update.c",
     "containers": [
       9115
     ],

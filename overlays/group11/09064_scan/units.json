@@ -14,7 +14,7 @@
     }
   },
   {
-    "src": "wait_window_close.c",
+    "src": "window_close_wait.c",
     "containers": [
       9064
     ],
@@ -63,7 +63,7 @@
     }
   },
   {
-    "src": "free_particle.c",
+    "src": "particle_free.c",
     "containers": [
       9064
     ],
@@ -77,7 +77,7 @@
     }
   },
   {
-    "src": "init_ring.c",
+    "src": "ring_init.c",
     "containers": [
       9064
     ],
@@ -171,7 +171,7 @@
     ]
   },
   {
-    "src": "update_ring.c",
+    "src": "ring_update.c",
     "containers": [
       9064
     ],
@@ -198,7 +198,7 @@
     }
   },
   {
-    "src": "draw_scene.c",
+    "src": "scene_draw.c",
     "containers": [
       9064
     ],
@@ -237,7 +237,7 @@
     }
   },
   {
-    "src": "capture_framebuffer.c",
+    "src": "framebuffer_capture.c",
     "containers": [
       9064
     ],
@@ -275,7 +275,7 @@
     }
   },
   {
-    "src": "copy_scratch.c",
+    "src": "scratch_copy.c",
     "containers": [
       9064
     ],
@@ -423,7 +423,7 @@
     }
   },
   {
-    "src": "capture_half_frame.c",
+    "src": "half_frame_capture.c",
     "containers": [
       9064
     ],
@@ -445,7 +445,7 @@
     }
   },
   {
-    "src": "update_reticle.c",
+    "src": "reticle_update.c",
     "containers": [
       9064
     ],
@@ -493,7 +493,7 @@
     ]
   },
   {
-    "src": "update_blur_layer.c",
+    "src": "blur_layer_update.c",
     "containers": [
       9064
     ],
@@ -512,7 +512,7 @@
     ]
   },
   {
-    "src": "init_reticle.c",
+    "src": "reticle_init.c",
     "containers": [
       9064
     ],
@@ -532,7 +532,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9064
     ],

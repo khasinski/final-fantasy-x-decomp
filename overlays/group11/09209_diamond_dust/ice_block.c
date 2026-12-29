@@ -1,4 +1,4 @@
-#include "shared/diamond_dust_scene.h"
+#include "diamond_dust_scene.h"
 #include "shared/math/vector_ops.h"
 #include "shared/battle/effect_api.h"
 

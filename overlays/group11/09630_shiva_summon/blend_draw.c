@@ -1,8 +1,8 @@
-#include "shared/three_pass_mesh_state.h"
+#include "group11/09206_shiva_summon/three_pass_mesh_state.h"
 #include "shared/math/effect_interpolation.h"
 
 typedef MeshEffect09630 MeshSceneWork;
-#include "shared/mesh_blend.inc.c"
+#include "group11/09206_shiva_summon/mesh_blend.inc.c"
 
 #include "shared/battle/resident_api.h"
 extern MeshEffect09630 *g_scene_work;

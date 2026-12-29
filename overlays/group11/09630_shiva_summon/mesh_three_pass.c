@@ -3,4 +3,4 @@
 #define EFFECT g_scene_work
 #define TEXTURES g_effect_oef2_data
 #define MESH_EFFECT_TYPE MeshEffect09630
-#include "shared/draw_three_pass_mesh.inc.c"
+#include "group11/09206_shiva_summon/three_pass_mesh_draw.inc.c"

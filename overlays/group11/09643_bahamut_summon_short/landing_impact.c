@@ -29,7 +29,7 @@ void effect_set_map_draw_group2(int on);
 #define SHARED_S7 effect_screen_blur_start
 #define SHARED_S8 effect_screen_shake_start
 #define SHARED_S9 effect_set_map_draw_group2
-#include "shared/bahamut_landing_impact.inc.c"
+#include "group11/09212_bahamut_summon/bahamut_landing_impact.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

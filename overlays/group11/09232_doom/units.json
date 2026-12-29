@@ -91,7 +91,7 @@
     ]
   },
   {
-    "src": "reaper_light.c",
+    "src": "point_light.c",
     "containers": [
       9232
     ],
@@ -110,7 +110,7 @@
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc"
   },
   {
-    "src": "draw_axes_3d.c",
+    "src": "axes_3d_draw.c",
     "containers": [
       9232
     ],
@@ -132,7 +132,7 @@
     ]
   },
   {
-    "src": "init_fade.c",
+    "src": "fade_init.c",
     "containers": [
       9232
     ],
@@ -151,7 +151,7 @@
     ]
   },
   {
-    "src": "draw_line_2d.c",
+    "src": "line_2d_draw.c",
     "containers": [
       9232
     ],
@@ -205,7 +205,7 @@
     ]
   },
   {
-    "src": "../../shared/doom_damage_motion.c",
+    "src": "doom_damage_motion.c",
     "containers": [
       9232,
       9734
@@ -248,7 +248,7 @@
     ]
   },
   {
-    "src": "update_fade.c",
+    "src": "fade_update.c",
     "containers": [
       9232
     ],
@@ -350,7 +350,7 @@
     }
   },
   {
-    "src": "draw_glow.c",
+    "src": "glow_draw.c",
     "containers": [
       9232
     ],
@@ -376,7 +376,7 @@
     ]
   },
   {
-    "src": "update_reaper.c",
+    "src": "reaper_update.c",
     "containers": [
       9232
     ],
@@ -461,7 +461,7 @@
     ]
   },
   {
-    "src": "update_curse.c",
+    "src": "curse_update.c",
     "containers": [
       9232
     ],
@@ -481,7 +481,7 @@
     ]
   },
   {
-    "src": "init_finger_beam.c",
+    "src": "finger_beam_init.c",
     "containers": [
       9232
     ],
@@ -505,7 +505,7 @@
     ]
   },
   {
-    "src": "update_finger_beam.c",
+    "src": "finger_beam_update.c",
     "containers": [
       9232
     ],
@@ -530,7 +530,7 @@
     ]
   },
   {
-    "src": "update_portal.c",
+    "src": "portal_update.c",
     "containers": [
       9232
     ],
@@ -564,7 +564,7 @@
     ]
   },
   {
-    "src": "init_glow_model.c",
+    "src": "glow_model_init.c",
     "containers": [
       9232
     ],
@@ -588,7 +588,7 @@
     ]
   },
   {
-    "src": "init_curse.c",
+    "src": "curse_init.c",
     "containers": [
       9232
     ],
@@ -609,7 +609,7 @@
     ]
   },
   {
-    "src": "init_portal.c",
+    "src": "portal_init.c",
     "containers": [
       9232
     ],
@@ -636,7 +636,7 @@
     ]
   },
   {
-    "src": "init_reaper.c",
+    "src": "reaper_init.c",
     "containers": [
       9232
     ],
@@ -713,7 +713,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9232
     ],

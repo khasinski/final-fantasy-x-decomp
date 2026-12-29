@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "scene_globals.h"
+#include "reaper_state.h"
 extern float g_reaper_pos[4];
 extern s32 g_caster_id;
 extern s32 g_target_id;

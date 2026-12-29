@@ -64,7 +64,7 @@
     ]
   },
   {
-    "src": "start_override_fade.c",
+    "src": "override_fade_start.c",
     "containers": [
       9230
     ],
@@ -75,7 +75,7 @@
     "syms": {}
   },
   {
-    "src": "init_spin.c",
+    "src": "spin_init.c",
     "containers": [
       9230
     ],
@@ -89,7 +89,7 @@
     }
   },
   {
-    "src": "restore_override.c",
+    "src": "override_restore.c",
     "containers": [
       9230
     ],
@@ -102,7 +102,7 @@
     }
   },
   {
-    "src": "copy_fixed_matrix.c",
+    "src": "fixed_matrix_copy.c",
     "containers": [
       9230
     ],
@@ -116,7 +116,7 @@
     }
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9230
     ],
@@ -144,7 +144,7 @@
     }
   },
   {
-    "src": "update_spin.c",
+    "src": "spin_update.c",
     "containers": [
       9230
     ],
@@ -155,7 +155,7 @@
     "syms": {}
   },
   {
-    "src": "init_override_matrix.c",
+    "src": "override_matrix_init.c",
     "containers": [
       9230
     ],
@@ -168,7 +168,7 @@
     }
   },
   {
-    "src": "init_target_motion.c",
+    "src": "target_motion_init.c",
     "containers": [
       9230
     ],
@@ -181,7 +181,7 @@
     }
   },
   {
-    "src": "update_override_matrix.c",
+    "src": "override_matrix_update.c",
     "containers": [
       9230
     ],
@@ -197,7 +197,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9230
     ],
@@ -272,7 +272,7 @@
     }
   },
   {
-    "src": "update_target_motion.c",
+    "src": "target_motion_update.c",
     "containers": [
       9230
     ],

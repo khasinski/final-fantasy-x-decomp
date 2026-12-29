@@ -4,7 +4,7 @@
  * motions, sounds and particles are done it hides three parts of the target's model. */
 #include "shared/motion/motion_sequence.h"
 #include "shared/particle/particle_config.h"
-#include "scene_state.h"
+#include "particle_timing.h"
 #include "shared/battle/effect_api.h"
 /* 09332 effect initializer (280 B). */
 

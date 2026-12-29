@@ -117,7 +117,7 @@
     ]
   },
   {
-    "src": "cleanup.c",
+    "src": "origin_restore.c",
     "containers": [
       9150
     ],
@@ -136,7 +136,7 @@
     ]
   },
   {
-    "src": "init_offset_vector.c",
+    "src": "offset_vector_init.c",
     "containers": [
       9150
     ],
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "src": "update_offset_vector.c",
+    "src": "offset_vector_update.c",
     "containers": [
       9150
     ],
@@ -168,7 +168,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9150
     ],
@@ -198,7 +198,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9150
     ],

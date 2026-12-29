@@ -230,7 +230,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9127
     ],
@@ -262,7 +262,7 @@
     ]
   },
   {
-    "src": "start_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9127
     ],

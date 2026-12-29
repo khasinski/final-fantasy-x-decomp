@@ -1,5 +1,5 @@
 #include "shared/camera/effect_camera.h"
-#include "shared/particle_part_scene.h"
+#include "group11/09348_ifrit_summon/particle_part_scene.h"
 
 #include "shared/battle/resident_api.h"
 #include "vu0.h"

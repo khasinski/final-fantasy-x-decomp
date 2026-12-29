@@ -1,6 +1,6 @@
 #include "shared/battle/resident_api.h"
 #include "shared/ego/task_and_control_init.h"
-#include "scene_globals.h"
+#include "bolt_resources.h"
 #include "scene.h"
 
 typedef struct {

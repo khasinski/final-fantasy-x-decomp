@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/target_aura.c",
+    "src": "target_aura.c",
     "containers": [
       9096,
       9108
@@ -68,7 +68,7 @@
     ]
   },
   {
-    "src": "wait_voice.c",
+    "src": "voice_wait.c",
     "containers": [
       9096
     ],
@@ -82,7 +82,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9096
     ],
@@ -121,7 +121,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9096
     ],
@@ -149,7 +149,7 @@
     ]
   },
   {
-    "src": "../../shared/threaten_project_depth.c",
+    "src": "threaten_project_depth.c",
     "containers": [
       9096,
       9108
@@ -180,7 +180,7 @@
     ]
   },
   {
-    "src": "../../shared/draw_height_band.c",
+    "src": "height_band_draw.c",
     "containers": [
       9096,
       9108

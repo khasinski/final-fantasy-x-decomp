@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/watera_strike_and_fade.c",
+    "src": "../09132_watera/watera_strike_and_fade.c",
     "containers": [
       9132,
       9133
@@ -44,7 +44,7 @@
     ]
   },
   {
-    "src": "../../shared/watera_init_effect.c",
+    "src": "../09132_watera/watera_effect_init.c",
     "containers": [
       9132,
       9133
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9133
     ],

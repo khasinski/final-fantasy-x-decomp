@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/elemental_strike_damage.c",
+    "src": "elemental_strike_damage.c",
     "containers": [
       9122,
       9123
@@ -38,7 +38,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9122
     ],

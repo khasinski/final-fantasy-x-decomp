@@ -1,4 +1,4 @@
-#include "shared/diamond_dust_scene.h"
+#include "diamond_dust_scene.h"
 #include "scene_globals.h"
 #include "shared/battle/resident_api.h"
 

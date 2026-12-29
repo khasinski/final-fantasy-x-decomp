@@ -1,5 +1,5 @@
 #include "shared/math/vector_ops.h"
-#include "shared/diamond_dust_scene.h"
+#include "diamond_dust_scene.h"
 #include "scene_globals.h"
 
 void diamond_dust_freeze_burst_start(void)

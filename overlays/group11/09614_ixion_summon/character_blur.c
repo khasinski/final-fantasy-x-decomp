@@ -2,9 +2,9 @@
  * the start; the task plays its motions and adds particles, sounds, white flashes, blur and pad vibration. It chooses
  * each camera shot by writing the state of the camera task in camera_task.c. Most of the data is the same as in
  * 09114 and in Aerospark (09641). */
-#include "shared/ego_scene_calls.h"
-#include "shared/ego_chr_draw.h"
-#include "shared/directional_sprite_emitter.h"
+#include "group11/09114_ixion_summon/ego_scene_calls.h"
+#include "group11/09114_ixion_summon/ego_chr_draw.h"
+#include "group11/09114_ixion_summon/directional_sprite_emitter.h"
 #include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 

@@ -197,7 +197,7 @@ class OverlayLink(unittest.TestCase):
     def test_variant_flags_are_release_specific(self):
         for release in ("sep28", "oct26", "usa", "jp"):
             self.assertEqual(version(release, 515, "09559_delta_attack__scene"), "delta")
-            self.assertEqual(version(release, 164, "09208_thors_hammer__scene"), "early")
+            self.assertEqual(version(release, 164, "09208_thors_hammer__scene_task"), "early")
         self.assertEqual(version("jp", 611, "09655_delta_attack_short__scene"), "jpdelta")
         self.assertEqual(version("usa", 611, "09655_delta_attack_short__scene"), "delta")
         self.assertEqual(version("jp", 154, "09198_oblivion__opus_runtime"), "quiet")
@@ -206,7 +206,7 @@ class OverlayLink(unittest.TestCase):
         for release in ("pal", "intl", "jp-intl", "eubeta", "eudemo", "opm"):
             self.assertEqual(version(release, 515, "09559_delta_attack__scene"),
                              "formation" if release == "jp-intl" else "")
-            self.assertEqual(version(release, 164, "09208_thors_hammer__scene"), "")
+            self.assertEqual(version(release, 164, "09208_thors_hammer__scene_task"), "")
             self.assertEqual(version(release, 700, "09744_extract_power__scene"), "")
 
     def test_split_units_relocate_calls_across_function_boundaries(self):

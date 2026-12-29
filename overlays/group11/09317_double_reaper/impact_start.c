@@ -1,4 +1,4 @@
-#include "scene_state.h"
+#include "scene_task.h"
 #include "shared/ego/task_and_control_init.h"
 
 extern void double_reaper_hit_burst_task(EgoTaskCall *);

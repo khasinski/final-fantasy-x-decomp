@@ -72,7 +72,7 @@
     }
   },
   {
-    "src": "../../shared/camera_start.c",
+    "src": "../09199_thors_hammer/camera_start.c",
     "containers": [
       9653,
       9657

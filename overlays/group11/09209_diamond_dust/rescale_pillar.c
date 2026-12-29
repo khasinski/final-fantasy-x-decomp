@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "shared/diamond_dust_scene.h"
+#include "diamond_dust_scene.h"
 
 extern DiamondDustScene *g_scene_work;
 

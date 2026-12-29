@@ -27,7 +27,7 @@ how a [sound task](../overlays/shared/sound/sound_follower_update.c) follows a t
 [fade task](../overlays/shared/color/fade_update.c) interpolates colors after its delay expires.
 
 The [part callback walker](../src/game/particle/eiProg/pppMain.c) passes a context to each live script.
-[Scene 09168](../overlays/shared/bind_particle_callbacks.c) uses that context to select up to 13 pointers
+[Scene 09168](../overlays/group11/09168_dispel/bind_particle_callbacks.c) uses that context to select up to 13 pointers
 into the script’s work area. The [binding helper](../overlays/shared/particle/particle_bindings.h) leaves an existing
 pointer in place when its offset is zero.
 
@@ -55,15 +55,15 @@ The C sources use inline VU0 and MMI instructions where needed.
 ## Scene controllers
 
 [Scene 09088](../overlays/shared/target/target_list_scene.h) runs separate command streams for motion and sound.
-The [motion interpreter](../overlays/group11/09088/update_motion.c) can change playback speed before
-starting the next motion. The [sound interpreter](../overlays/group11/09088/update_sound.c) plays
+The [motion interpreter](../overlays/group11/09088/motion_sequence_update.c) can change playback speed before
+starting the next motion. The [sound interpreter](../overlays/group11/09088/sound_update.c) plays
 successive cues in one tick until it reaches a wait or stop command.
 
-In [scene 09657](../overlays/shared/actor_controller.h), the controller tracks elapsed frames for both the
+In [scene 09657](../overlays/group11/09199_thors_hammer/actor_controller.h), the controller tracks elapsed frames for both the
 scene and its current state. The [paired effect in 09693](../overlays/group11/09693_power_wave/side_effect.h) shares
 [actor and emitter types](../overlays/shared/ego/paired_effects.h) with scene 09622 but activates only the first emitter.
 
 [Scene 09115](../overlays/group11/09115_aerospark/orbit.h) stores the origin and two axes of an orbit in
 `OrbitNode`. Its update command pairs that node with a point and an angle.
-[Scene 09246](../overlays/group11/09246_tail/scene.c) tracks up to eight targets. Each slot contains
+[Scene 09246](../overlays/group11/09246_tail/scene_task.c) tracks up to eight targets. Each slot contains
 a character record, and the controller keeps a separate pending flag for each slot.

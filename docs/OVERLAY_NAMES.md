@@ -169,7 +169,7 @@ and symbol tables and twelve Markdown files. Directory counts changed in
 [progress.json](progress.json). The overall quality totals stayed the same.
 
 The 419 `units.json` files register 3,136 entries for 3,130 distinct PAL
-sources. Shared sources use paths such as `../../shared/fire_burst.c`.
+sources. Shared sources use paths such as `../../group11/09120_fire/fire_burst.c`.
 The JP [additional manifest](../overlays/group11/jp_060/sources.json)
 has 47 entries, including 40 references to PAL units. The nine
 [regional layouts](../config/overlay_targets) contain no source paths.

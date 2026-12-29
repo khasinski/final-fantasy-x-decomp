@@ -1,4 +1,4 @@
-#include "shared/coin_motion.h"
+#include "group11/09062_spare_change/underwater_coin_motion.h"
 #include "shared/battle/effect_api.h"
 #include "shared/math/effect_interpolation.h"
 #include "shared/battle/resident_api.h"

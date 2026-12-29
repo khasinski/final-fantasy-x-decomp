@@ -56,22 +56,22 @@ EARLY_FORMATION = FORMATION_SCENES | {
 
 JP_RUNTIMES = {
     "09192_valefor_summon__opus_runtime", "09198_oblivion__opus_runtime",
-    "09214_mega_flare__opus_runtime", "09327_nova__runtime", "09466_nova__runtime",
+    "09214_mega_flare__opus_runtime", "09327_nova__opus_runtime", "09466_nova__runtime",
     "09613_valefor_summon__effect_runtime", "09651_mega_flare_short__effect_runtime",
     "09652_oblivion_short__effect_runtime", "09750_judgment_day__effect_runtime",
     "09754__effect_runtime",
 }
 
 EARLY_UNITS = {
-    "09114_ixion_summon__camera_task", "09148_flare__scene", "09208_thors_hammer__scene",
-    "09209_diamond_dust__init_state", "09223_seed_burst__init_scene", "09223_seed_burst__seed_task",
+    "09114_ixion_summon__camera_task", "09148_flare__scene_init", "09208_thors_hammer__scene_task",
+    "09209_diamond_dust__ice_block_setup", "09223_seed_burst__effect_init", "09223_seed_burst__seed_task",
     "09441_tornado__burst_impact", "09476_wakizashi__waves", "09641_ixion_summon_short__camera_task",
     "09650_diamond_dust_short__state_init", "09657_thors_hammer_underwater__scene",
 }
 
 JP_EFFECT_UNITS = {
-    "09086__draw_trail_fan", "09196_anima_summon__camera_task", "09196_anima_summon__draw_trail_fan",
-    "09209_diamond_dust__update_shards", "09228_regurgitate__init_scene", "09243_gnaw__scene",
+    "09086__trail_fan_draw", "09196_anima_summon__camera_task", "09196_anima_summon__trail_fan_draw",
+    "09209_diamond_dust__shards_update", "09228_worm_regurgitate__effect_init", "09243_gnaw__scene",
     "09392_metamorphosis__scene", "09394_metamorphosis__uv_shell", "09469_firaga_fury__scene",
     "09478_zanmato__blade_draw", "09483_thundaga_fury__scene", "09485_waterga_fury__scene",
     "09489_ultima_fury__scene", "09558_passado__volley", "09577_anima_summon__point_fan",
@@ -86,13 +86,13 @@ JP_TARGET_UNITS = {
 
 JP_GCC29_UNITS = {
     "09064_scan__before_draw", "09064_scan__blend_half_frame", "09064_scan__blend_offset",
-    "09064_scan__blur_16_tap", "09064_scan__blur_8_tap", "09064_scan__capture_half_frame",
-    "09064_scan__copy_scratch", "09064_scan__darken_fade", "09064_scan__init_scene",
-    "09064_scan__tint_rectangle", "09064_scan__update_blur_layer", "09064_scan__update_reticle",
-    "09064_scan__wait_ready", "09142_death_spell__darken_screen", "09142_death_spell__draw_glow",
-    "09142_death_spell__init_impact", "09142_death_spell__init_reaper",
-    "09142_death_spell__init_scene", "09142_death_spell__init_scythe_slash",
-    "09142_death_spell__target_offsets", "09142_death_spell__update_fade", "09232_doom__init_portal",
+    "09064_scan__blur_16_tap", "09064_scan__blur_8_tap", "09064_scan__half_frame_capture",
+    "09064_scan__scratch_copy", "09064_scan__darken_fade", "09064_scan__effect_init",
+    "09064_scan__tint_rectangle", "09064_scan__blur_layer_update", "09064_scan__reticle_update",
+    "09064_scan__wait_ready", "09142_death_spell__darken_screen", "09142_death_spell__glow_draw",
+    "09142_death_spell__impact_init", "09142_death_spell__reaper_init",
+    "09142_death_spell__effect_init", "09142_death_spell__scythe_slash_init",
+    "09142_death_spell__target_offsets", "09142_death_spell__fade_update", "09232_doom__portal_init",
     "09395_mega_death__fade", "09395_mega_death__flash_init", "09395_mega_death__glow_model",
     "09395_mega_death__path_jitter", "09395_mega_death__portal_init", "09395_mega_death__scene_init",
     "09395_mega_death__screen_tint", "09395_mega_death__soul_update",
@@ -161,7 +161,7 @@ def variant(key, effect, unit):
             return "debugcopy"
         if key == "jp" and stem in JP_GCC29_UNITS:
             return "jp29effect"
-        if key == "jp" and (stem == "09232_doom__init_scene" or effect == 429 and stem in (
+        if key == "jp" and (stem == "09232_doom__effect_init" or effect == 429 and stem in (
                 "shared__battle__damage__stored_damage_apply", "shared__particle__object_particle_step")):
             return "jp29"
         if (key == "jp" and effect in (20, 98, 351, 443, 530, 531, 686)
@@ -290,7 +290,7 @@ def release_layouts(key, unit):
         yield item
         # The extra debug copy in JP is a variant of effect zero.
         if (key == "jp" and item["cid"] == FIRST_PAL
-                and unit_stem(unit) in ("shared__debug_boot", "shared__debug_map_texture_command")):
+                and unit_stem(unit) in ("09044__debug_boot", "09044__debug_map_texture_command")):
             yield dict(item, cid=FIRST_PAL + 777)
 
 

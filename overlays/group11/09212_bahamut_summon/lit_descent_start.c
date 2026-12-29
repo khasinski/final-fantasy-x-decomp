@@ -1,0 +1,34 @@
+#include "vu0.h"
+#include "shared/battle/effect_types.h"
+#include "shared/particle/trail/model_trail.h"
+#include "shared/battle/effect_api.h"
+#include "bahamut_scene_globals.h"
+
+extern u8 *g_scene_work;
+extern u8 g_particle_mgr[];
+
+void bahamut_summon_fading_model_task(P8Task *);
+
+#define SHARED_FN bahamut_summon_start_lit_descent
+#define SHARED_S1 g_scene_work
+#define SHARED_S2 particle_mgr_get_shape_anim
+#define SHARED_S3 g_particle_mgr
+#define SHARED_S4 model_trail_init
+#define SHARED_S5 particle_mgr_free
+#define SHARED_S6 particle_mgr_start
+#define SHARED_S7 effect_target_make_scale_rot_mtx
+#define SHARED_S8 effect_task_alloc
+#define SHARED_S9 bahamut_summon_fading_model_task
+#define SHARED_S10 effect_task_enqueue
+#include "bahamut_lit_descent.inc.c"
+#undef SHARED_FN
+#undef SHARED_S1
+#undef SHARED_S2
+#undef SHARED_S3
+#undef SHARED_S4
+#undef SHARED_S5
+#undef SHARED_S6
+#undef SHARED_S7
+#undef SHARED_S8
+#undef SHARED_S9
+#undef SHARED_S10

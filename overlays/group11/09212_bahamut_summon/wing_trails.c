@@ -2,7 +2,7 @@
 #include "shared/particle/trail/model_trail.h"
 #include "shared/battle/effect_api.h"
 #include "shared/battle/resident_api.h"
-#include "shared/bahamut_scene_globals.h"
+#include "bahamut_scene_globals.h"
 
 extern int g_wing_trail_bone_ids[];
 

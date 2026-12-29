@@ -3,7 +3,7 @@
 #include "common.h"
 
 #include "shared/battle/resident_api.h"
-#include "spray_state.h"
+#include "spray_arc_status.h"
 #include "shared/battle/effect_api.h"
 #include "scene.h"
 

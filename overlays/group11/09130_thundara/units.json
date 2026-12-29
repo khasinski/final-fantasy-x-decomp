@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/thundara_strike_and_fade.c",
+    "src": "thundara_strike_and_fade.c",
     "containers": [
       9130,
       9131
@@ -44,7 +44,7 @@
     ]
   },
   {
-    "src": "../../shared/thundara_init_scene.c",
+    "src": "thundara_scene_init.c",
     "containers": [
       9130,
       9131

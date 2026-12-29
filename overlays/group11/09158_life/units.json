@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/life_scene.c",
+    "src": "life_scene.c",
     "containers": [
       9158,
       9159

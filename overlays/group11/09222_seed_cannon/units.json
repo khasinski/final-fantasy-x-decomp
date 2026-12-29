@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/flight_time.c",
+    "src": "flight_time.c",
     "containers": [
       9222,
       9464
@@ -35,7 +35,7 @@
     ]
   },
   {
-    "src": "../../shared/update_bounce.c",
+    "src": "bounce_update.c",
     "containers": [
       9222,
       9464
@@ -76,7 +76,7 @@
     ]
   },
   {
-    "src": "../../shared/init_trajectory.c",
+    "src": "trajectory_init.c",
     "containers": [
       9222,
       9464
@@ -184,7 +184,7 @@
     ]
   },
   {
-    "src": "../../shared/seed_cannon_cleanup.c",
+    "src": "seed_cannon_cleanup.c",
     "containers": [
       9222,
       9464
@@ -219,7 +219,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9222
     ],
@@ -237,7 +237,7 @@
     }
   },
   {
-    "src": "init_scene.c",
+    "src": "effect_init.c",
     "containers": [
       9222
     ],
@@ -326,7 +326,7 @@
     }
   },
   {
-    "src": "start_shot.c",
+    "src": "shot_start.c",
     "containers": [
       9222
     ],
@@ -400,7 +400,7 @@
     ]
   },
   {
-    "src": "../../shared/flight_time_vu0.c",
+    "src": "flight_time_vu0.c",
     "containers": [
       9222,
       9464

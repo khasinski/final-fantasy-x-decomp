@@ -45,7 +45,7 @@
     }
   },
   {
-    "src": "scene_init.c",
+    "src": "effect_init.c",
     "containers": [
       9317
     ],
@@ -165,7 +165,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9317
     ],

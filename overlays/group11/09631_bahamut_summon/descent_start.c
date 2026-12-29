@@ -13,7 +13,7 @@ void effect_target_set_transparent(int idx, int frames, float alpha);
 #define SHARED_S2 particle_mgr_free
 #define SHARED_S3 g_particle_mgr
 #define SHARED_S4 DarkBahamutWork
-#include "shared/bahamut_ascent_emitter_fade.inc.c"
+#include "group11/09212_bahamut_summon/bahamut_ascent_emitter_fade.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

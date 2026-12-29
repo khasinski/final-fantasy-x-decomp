@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/berserk_scene.c",
+    "src": "berserk_scene.c",
     "containers": [
       9240,
       9378

@@ -14,7 +14,7 @@ W 116 overlayach zachowały się **2323 deskryptory z 75 różnymi nazwami typó
 
 - W `09047` [inicjalizator grupy](overlays/shared/target/targets_init.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/shared/task/children_visit.c).
 - W tym samym kontenerze [konstruktor zadania](overlays/shared/task/task_init.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/shared/ego/task/task_queue.c) wywołuje `run`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/shared/ego/task/task.c) sprawdza flagi zadania i wywołuje jego funkcję.
-- W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115_aerospark/update_sprite_emitter.c). Każdy z pięciu obrazów z tą klasą ma inną implementację wizyty. W `09433` [emiter](overlays/group11/09433/attachment_visit.c) odczytuje pozycję stawu postaci.
+- W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115_aerospark/sprite_emitter_update.c). Każdy z pięciu obrazów z tą klasą ma inną implementację wizyty. W `09433` [emiter](overlays/group11/09433/attachment_visit.c) odczytuje pozycję stawu postaci.
 
 ### Hipoteza o hierarchii typów
 
@@ -33,7 +33,7 @@ Pole nazwane roboczo `base` zwykle wskazuje kolejny nazwany deskryptor. Jeśli i
 
 Dla efektu postaci typu 2 kod startowy działa w stanie 4. `MsEffectReady` przełącza stan na 5, `MsEffectTerminate` oczekuje stanu 5 i ustawia 6, a `MsEffectFree` wywołuje `release`. Zdarzenia typu `0x80` mają osobny stan. W obu przypadkach [MsEffectProcess](src/game/battle/ms_effect.c) najpierw uruchamia rezydentny Opus, a następnie aktywne efekty.
 
-[Główna pętla gry](src/game/main/sg_main.c) wywołuje dwie fazy z [nagłówka overlayu](include/ffx/effect_overlay.h). Faza 0 (`beforeCamera`, `+0x0C`) poprzedza obsługę kamery. Faza 1 (`drawPass`, `+0x10`) przypada na przebieg rysowania przed `op_ot_draw`. Nazwy faz powinny opisywać moment wywołania. Przykładowo [09114](overlays/shared/ixion_summon_wait_motion.c) aktualizuje scenę w fazie 0, a w fazie 1 pozostawia pustą funkcję.
+[Główna pętla gry](src/game/main/sg_main.c) wywołuje dwie fazy z [nagłówka overlayu](include/ffx/effect_overlay.h). Faza 0 (`beforeCamera`, `+0x0C`) poprzedza obsługę kamery. Faza 1 (`drawPass`, `+0x10`) przypada na przebieg rysowania przed `op_ot_draw`. Nazwy faz powinny opisywać moment wywołania. Przykładowo [09114](overlays/group11/09114_ixion_summon/ixion_summon_wait_motion.c) aktualizuje scenę w fazie 0, a w fazie 1 pozostawia pustą funkcję.
 
 ## Sześć profili overlayów
 
@@ -55,7 +55,7 @@ Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną,
 
 [OpusCallbacks](include/ffx/types_op.h) rozszerza wspólny nagłówek o rozmiarze `0x40`. [Interpreter](src/game/op/opus.c) używa bitu 8 instrukcji do wyboru tablicy poleceń pod `+0x7C`. [Pętla rysowania](src/game/op/opp_anim.c) używa bitu 7 selektora do wyboru tablicy pod `+0x78`.
 
-We wszystkich 131 obrazach pod `+0x58` jest wskaźnik funkcji. W [09065](overlays/shared/script/opus/runtime.c) usuwa ona odwołania do zasobów z tabeli 8 OEF2. Pod `+0x64` zwykle znajduje się adres ośmiobajtowej funkcji. W `09168` i `09169` prowadzi on do [wiązania danych cząstek](overlays/shared/bind_particle_callbacks.c).
+We wszystkich 131 obrazach pod `+0x58` jest wskaźnik funkcji. W [09065](overlays/shared/script/opus/runtime.c) usuwa ona odwołania do zasobów z tabeli 8 OEF2. Pod `+0x64` zwykle znajduje się adres ośmiobajtowej funkcji. W `09168` i `09169` prowadzi on do [wiązania danych cząstek](overlays/group11/09168_dispel/bind_particle_callbacks.c).
 
 Porównanie uporządkowanych sekwencji `hash_res` daje osiem grup. Największa obejmuje 117 obrazów. Normalizacja maskuje adresy wewnętrzne, więc może ukryć zmianę celu wywołania. Dla pary `09117` i `09201` identyczność kodu potwierdza dodatkowo bezpośrednie porównanie bajtów.
 
@@ -71,11 +71,11 @@ W opcjonalnej części nagłówka obsadzone są tylko `+0x20` i `+0x3C`. W 38 ob
 
 ### 40 — klienci RCEF
 
-[09237](overlays/group11/09237_bad_breath/target_hit.c) tworzy zadania za pośrednictwem [rezydentnego schedulera RCEF](src/game/rc/rcefMain.c). We wszystkich 40 obrazach `+0x04` prowadzi do `rcefMainFini`, `+0x08` i `+0x0C` ustawiają środowisko, a `+0x10` wywołuje `rcefMainProcRunAfter`. Rezydent kończy efekt po wykonaniu wszystkich zadań.
+[09237](overlays/group11/09237_malboro_bad_breath/target_hit.c) tworzy zadania za pośrednictwem [rezydentnego schedulera RCEF](src/game/rc/rcefMain.c). We wszystkich 40 obrazach `+0x04` prowadzi do `rcefMainFini`, `+0x08` i `+0x0C` ustawiają środowisko, a `+0x10` wywołuje `rcefMainProcRunAfter`. Rezydent kończy efekt po wykonaniu wszystkich zadań.
 
 ### 21 — osobna konfiguracja PPP
 
-Każdy obraz zawiera oddzielny blok [HeapCfg](include/ffx/particle_slot.h) zaczynający się od `0x31` lub `0x32`. Offset części wynosi `0x20 + 16 * partCount`, a tabela 8 we wszystkich katalogach OEF2 jest pusta. [09227](overlays/group11/09227_swallow/init_scene.c) przekazuje `0x01D01550` bezpośrednio do `_pppInitData` i osobno ładuje OEF2 spod `0x01D15500`.
+Każdy obraz zawiera oddzielny blok [HeapCfg](include/ffx/particle_slot.h) zaczynający się od `0x31` lub `0x32`. Offset części wynosi `0x20 + 16 * partCount`, a tabela 8 we wszystkich katalogach OEF2 jest pusta. [09227](overlays/group11/09227_worm_swallow/effect_init.c) przekazuje `0x01D01550` bezpośrednio do `_pppInitData` i osobno ładuje OEF2 spod `0x01D15500`.
 
 ## Granice zasobów i wyjątek 09252
 

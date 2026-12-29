@@ -24,7 +24,7 @@
     }
   },
   {
-    "src": "../../shared/bind_particle_callbacks.c",
+    "src": "bind_particle_callbacks.c",
     "containers": [
       9168,
       9169

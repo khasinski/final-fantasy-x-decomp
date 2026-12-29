@@ -236,7 +236,7 @@
     ]
   },
   {
-    "src": "../../shared/init_beam_trail.c",
+    "src": "beam_trail_init.c",
     "containers": [
       9176,
       9391
@@ -322,7 +322,7 @@
     ]
   },
   {
-    "src": "../../shared/emit_return_orbs.c",
+    "src": "return_orbs_emit.c",
     "containers": [
       9176,
       9391

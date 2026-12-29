@@ -89,7 +89,7 @@
     ]
   },
   {
-    "src": "update_breath_emitter.c",
+    "src": "breath_emitter_update.c",
     "containers": [
       9217
     ],
@@ -106,7 +106,7 @@
     }
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9217
     ],

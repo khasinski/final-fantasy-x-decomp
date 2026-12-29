@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/bribe_scene_globals.h"
+#include "group11/09099_bribe/bribe_scene_globals.h"
 
 extern float g_flee_path[6][4];
 extern float g_flee_path_offsets[5][4];

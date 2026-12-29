@@ -1477,7 +1477,7 @@
     ]
   },
   {
-    "src": "../../shared/waterga_strike_and_fade.c",
+    "src": "../09140_waterga/waterga_strike_and_fade.c",
     "containers": [
       9140,
       9141
@@ -1521,7 +1521,7 @@
     ]
   },
   {
-    "src": "start_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9141
     ],

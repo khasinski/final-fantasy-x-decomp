@@ -4,7 +4,7 @@
  * follow. Effect 09630 (command Summon) is a variant with the same prop models. */
 #include "shared/motion/motion_sequence.h"
 #include "shared/script/effect_script.h"
-#include "shared/three_pass_mesh_state.h"
+#include "three_pass_mesh_state.h"
 
 #include "shared/math/vector_ops.h"
 #include "shared/battle/effect_api.h"

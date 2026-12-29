@@ -64,7 +64,7 @@ buffer. A host renderer replaces these packets.
   layouts differ once pointers have 8 bytes, so the p1 model renderers need one common type.
 - Overlay code that steps through structures by a constant, such as `idx * 0x30`, `<< 8` or `* 0x150`, is wrong if the structure has pointers.
 
-**Overlay addresses.** [09246_tail/scene.c](../overlays/group11/09246_tail/scene.c) and [09317_double_reaper/slash.c](../overlays/group11/09317_double_reaper/slash.c) build addresses from `0x01B00000` plus an offset. A host needs symbols.
+**Overlay addresses.** [09246_tail/scene_task.c](../overlays/group11/09246_tail/scene_task.c) and [09317_double_reaper/slash.c](../overlays/group11/09317_double_reaper/slash.c) build addresses from `0x01B00000` plus an offset. A host needs symbols.
 All battle overlays load at that address, and many define functions with the same name, so each one needs its own scope.
 
 **Values that lose the upper half.** ATEL variables and registers (`intRegs`) are 32-bit, so a script that saves an address there cuts it.

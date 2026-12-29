@@ -1,6 +1,6 @@
 /* Battle-effect overlay 09345: byte-exact C helpers and callbacks. */
 #include "shared/script/rcef/rcef_overlay.h"
-#include "sequence.h"
+#include "attack_sequence.h"
 extern s32 g_RcefMainCaster;
 void all_attack_finish_seq(W3Task *t);
 void all_attack_recover_motion_seq(W3Task *t)

@@ -24,7 +24,7 @@
     }
   },
   {
-    "src": "../../shared/restore_direction.c",
+    "src": "direction_restore.c",
     "containers": [
       9192,
       9613

@@ -1,4 +1,4 @@
-#include "shared/diamond_dust_scene_work.h"
+#include "group11/09209_diamond_dust/diamond_dust_scene_work.h"
 
 extern void diamond_dust_shards_update_task(P8Task *);
 extern void effect_color_flash_start(ColorTrack *, s32);

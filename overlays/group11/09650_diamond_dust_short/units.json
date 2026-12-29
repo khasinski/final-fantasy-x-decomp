@@ -190,7 +190,7 @@
     }
   },
   {
-    "src": "../../shared/shards_init.c",
+    "src": "../09209_diamond_dust/shards_init.c",
     "containers": [
       9650,
       9209

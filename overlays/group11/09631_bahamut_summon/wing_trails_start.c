@@ -11,4 +11,4 @@
 #define QUEUE_TASK effect_task_enqueue
 #define SCENE_TYPE DarkBahamutWork
 #include "scene_work.h"
-#include "shared/start_trails.inc.c"
+#include "group11/09212_bahamut_summon/trails_start.inc.c"

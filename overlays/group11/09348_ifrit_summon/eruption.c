@@ -1,7 +1,7 @@
-#include "shared/particle_part_scene.h"
+#include "particle_part_scene.h"
 #include "vu0.h"
 #include "shared/battle/resident_api.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 
 extern PartScene9348 *g_scene_work;
 extern int g_raised_intro_particle_scenes[];

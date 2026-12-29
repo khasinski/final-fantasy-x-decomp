@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/thors_hammer_short_caster_motion.c",
+    "src": "../09199_thors_hammer/thors_hammer_short_caster_motion.c",
     "containers": [
       9653,
       9657
@@ -102,7 +102,7 @@
     }
   },
   {
-    "src": "../../shared/thors_hammer_short_arcs.c",
+    "src": "../09199_thors_hammer/thors_hammer_short_arcs.c",
     "containers": [
       9653,
       9657
@@ -282,7 +282,7 @@
     }
   },
   {
-    "src": "../../shared/ready_update.c",
+    "src": "../09199_thors_hammer/ready_update.c",
     "containers": [
       9653,
       9657
@@ -344,7 +344,7 @@
     ]
   },
   {
-    "src": "../../shared/thors_hammer_particle_tracker.c",
+    "src": "../09199_thors_hammer/thors_hammer_particle_tracker.c",
     "containers": [
       9199,
       9208,
@@ -399,7 +399,7 @@
     ]
   },
   {
-    "src": "../../shared/group_center.c",
+    "src": "../09199_thors_hammer/group_center.c",
     "containers": [
       9199,
       9208,
@@ -503,7 +503,7 @@
     ]
   },
   {
-    "src": "../../shared/thors_hammer_path_target.c",
+    "src": "../09199_thors_hammer/thors_hammer_path_target.c",
     "containers": [
       9199,
       9208,
@@ -611,7 +611,7 @@
     ]
   },
   {
-    "src": "../../shared/thors_hammer_short_append_child.c",
+    "src": "../09199_thors_hammer/thors_hammer_short_append_child.c",
     "containers": [
       9653,
       9657

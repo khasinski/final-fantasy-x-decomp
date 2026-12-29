@@ -3,7 +3,7 @@
 #include "shared/particle/trail/model_trail.h"
 
 #include "shared/battle/resident_api.h"
-#include "shared/bahamut_scene_globals.h"
+#include "bahamut_scene_globals.h"
 #include "shared/math/effect_interpolation.h"
 
 

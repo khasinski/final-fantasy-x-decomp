@@ -1,4 +1,4 @@
-#include "shared/particle_part_scene.h"
+#include "group11/09348_ifrit_summon/particle_part_scene.h"
 
 extern u8 g_platform_rise_y_offsets[];
 extern PartScene9612 *g_scene_work;

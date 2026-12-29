@@ -3,7 +3,7 @@
  * below the ground on two particle objects, breaks these into pieces, lets the caster go up and then drop to the
  * ground with a shake and blur. Part of its data is the same as in Hellfire (09607, 09351). */
 #include "shared/script/effect_script.h"
-#include "shared/particle_part_scene.h"
+#include "group11/09348_ifrit_summon/particle_part_scene.h"
 #include "shared/particle/particle_config.h"
 #include "scene_state.h"
 

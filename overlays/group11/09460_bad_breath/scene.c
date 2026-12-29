@@ -202,7 +202,7 @@ void bad_breath_mouth_par_task(W3Task *task)
 #define SHARED_S2 g_breath_start_pos
 #define SHARED_S3 g_cloud_velocity
 #define SHARED_S4 bad_breath_cloud_puff_wave_tick
-#include "shared/bad_breath_spawn_cloud_puff.inc.c"
+#include "group11/09237_malboro_bad_breath/bad_breath_spawn_cloud_puff.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -272,7 +272,7 @@ void bad_breath_cloud_puff_wave_tick(W3Task *task)
 
 #define SHARED_FN bad_breath_target_hit_par_task
 #define SHARED_S1 rcef_seq_task_finish
-#include "shared/bad_breath_target_hit.inc.c"
+#include "group11/09237_malboro_bad_breath/bad_breath_target_hit.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 

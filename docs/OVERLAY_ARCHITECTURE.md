@@ -98,7 +98,7 @@ The +0x58 entry is populated in all 131 images. In [09065](../overlays/shared/sc
 `func_01B01008` clears cached references to resources from OEF2 table 8.
 The +0x64 entry points to an eight-byte stub
 except in 09168 and 09169, where it points to a
-[particle binding routine](../overlays/shared/bind_particle_callbacks.c).
+[particle binding routine](../overlays/group11/09168_dispel/bind_particle_callbacks.c).
 A pointer alone does not establish a live caller.
 
 Grouping by the ordered sequence of `hash_res` values yields eight groups,
@@ -166,7 +166,7 @@ own +0x1C. Preserve this exception. No named base is established there.
   Its method 1 is the ring walker at `0x01B0BD50`. The embedded sentinel
   is only an `EgoListItm` and the loop skips it before dispatching `run`.
 * In 09115 the second method of `EgoAncBld` resolves to the
-  [sprite emitter](../overlays/group11/09115_aerospark/update_sprite_emitter.c).
+  [sprite emitter](../overlays/group11/09115_aerospark/sprite_emitter_update.c).
   Its chain runs through `EgoRing` and `EgoTbl` to `EgoCtrl`. Each of the five
   images containing this class has a different visit target. In 09433
   [the emitter](../overlays/group11/09433/attachment_visit.c)
@@ -178,7 +178,7 @@ own +0x1C. Preserve this exception. No named base is established there.
 
 These links provide names and structural evidence. They do not prove C++
 inheritance, runtime parent lookup or one universal method signature.
-[09114](../overlays/shared/ixion_summon_wait_motion.c) also shows why
+[09114](../overlays/group11/09114_ixion_summon/ixion_summon_wait_motion.c) also shows why
 the descriptor family alone cannot predict phase ownership. It advances
 the scene in phase 0 and leaves phase 1 as a stub.
 
@@ -191,7 +191,7 @@ until their provenance is clearer.
 
 ### 40 RCEF clients
 
-[09237](../overlays/group11/09237_bad_breath/target_hit.c) creates a task with
+[09237](../overlays/group11/09237_malboro_bad_breath/target_hit.c) creates a task with
 the [resident RCEF scheduler](../src/game/rc/rcefMain.c). Across all 40,
 +0x04 calls `rcefMainFini`, +0x08 and +0x0C call the two environment setters
 and +0x10 calls `rcefMainProcRunAfter`. The scheduler advances tasks and
@@ -203,7 +203,7 @@ terminates the effect when they finish. Resolve by address against current
 Each has a separate tagged [HeapCfg](../include/ffx/particle_slot.h) with
 first byte 0x31 or 0x32, matching counts and a parts offset equal to
 `0x20 + 16 * partCount`. All their OEF2 directories have empty table 8.
-[09227](../overlays/group11/09227_swallow/init_scene.c) passes `0x01D01550`
+[09227](../overlays/group11/09227_worm_swallow/effect_init.c) passes `0x01D01550`
 directly to `_pppInitData` and separately loads OEF2 at `0x01D15500`.
 This groups a packaging choice. It does not imply a common scheduler.
 

@@ -2,7 +2,7 @@
  * first target, plays two motions and gets particles and sounds on its bones. Then the picture blurs and the dark
  * background turns normal again; at the end both characters are restored. Beware: here and in the camera task of
  * camera_task.c, "target" is the caster and "caster" is the first target. */
-#include "shared/ego_scene_calls.h"
+#include "group11/09114_ixion_summon/ego_scene_calls.h"
 #include "scene_work.h"
 #include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"

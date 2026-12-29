@@ -3,4 +3,4 @@
 #define GET_PROJECTION_MATRICES effect_copy_screen_camera_mtx
 #define LIGHT_MATRIX effect_get_light_dir_mtx
 #define PROJECT_VERTICES vu0_project_points
-#include "shared/draw_two_pass_mesh.inc.c"
+#include "group11/09206_shiva_summon/two_pass_mesh_draw.inc.c"

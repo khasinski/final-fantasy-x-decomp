@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/energy_ray_cleanup.c",
+    "src": "../09194_energy_ray/energy_ray_cleanup.c",
     "containers": [
       9194,
       9647
@@ -32,7 +32,7 @@
     ]
   },
   {
-    "src": "../../shared/energy_ray_blur_init.c",
+    "src": "../09194_energy_ray/energy_ray_blur_init.c",
     "containers": [
       9194,
       9647
@@ -146,7 +146,7 @@
     ]
   },
   {
-    "src": "../../shared/look_angle.c",
+    "src": "../09194_energy_ray/look_angle.c",
     "containers": [
       9194,
       9647
@@ -440,7 +440,7 @@
     ]
   },
   {
-    "src": "../../shared/blur_draw.c",
+    "src": "../09194_energy_ray/blur_draw.c",
     "containers": [
       9647,
       9194

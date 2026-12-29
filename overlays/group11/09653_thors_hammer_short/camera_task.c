@@ -1,6 +1,6 @@
 #include "shared/ego/camera/camera.h"
-#include "shared/thors_hammer_short_scene_work.h"
-#include "shared/hide_bystander.h"
+#include "group11/09199_thors_hammer/thors_hammer_short_scene_work.h"
+#include "group11/09199_thors_hammer/bystander_hide.h"
 #include "shared/battle/resident_api.h"
 
 extern EgoCam g_ego_cam;

@@ -24,7 +24,7 @@
     }
   },
   {
-    "src": "init_particle_slot.c",
+    "src": "particle_slot_init.c",
     "containers": [
       9214
     ],
@@ -65,7 +65,7 @@
     }
   },
   {
-    "src": "boot_with_bank.c",
+    "src": "opus_bank_boot.c",
     "containers": [
       9214
     ],

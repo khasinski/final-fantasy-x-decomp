@@ -1,0 +1,235 @@
+[
+  {
+    "src": "pre_update.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B00988",
+    "text_end": "0x01B00A34",
+    "discovered_code_bytes": 172,
+    "functions": 1,
+    "syms": {
+      "D_01B08588": "0x01B08588"
+    }
+  },
+  {
+    "src": "post_update.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B00B40",
+    "text_end": "0x01B00DD8",
+    "discovered_code_bytes": 664,
+    "functions": 3,
+    "syms": {
+      "D_01B085B8": "0x01B085B8",
+      "g_particle_slot_keys": "0x01B087D0",
+      "g_particle_slots": "0x01B088D0",
+      "g_particle_heap_mgr": "0x01B0A8D0"
+    }
+  },
+  {
+    "src": "particle_reset.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B00E58",
+    "text_end": "0x01B00F90",
+    "discovered_code_bytes": 312,
+    "functions": 2,
+    "syms": {
+      "g_particle_cfgs": "0x01B085D0",
+      "g_particle_slot_keys": "0x01B087D0",
+      "g_particle_slots": "0x01B088D0",
+      "g_particle_heap_mgr": "0x01B0A8D0"
+    }
+  },
+  {
+    "src": "opus_boot.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B01240",
+    "text_end": "0x01B01398",
+    "discovered_code_bytes": 344,
+    "functions": 3,
+    "syms": {
+      "g_particle_prop_ops_tbl": "0x01B005F8",
+      "g_particle_cfgs": "0x01B085D0",
+      "g_particle_heap_mgr": "0x01B0A8D0",
+      "D_01B0AE90": "0x01B0AE90",
+      "D_01BB0930": "0x01BB0930",
+      "opus_ovl_init_debug_direct": "0x01B00818",
+      "opus_ovl_part_find_cfg": "0x01B011C0"
+    }
+  },
+  {
+    "src": "ring_wave.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B038B0",
+    "text_end": "0x01B03A04",
+    "discovered_code_bytes": 340,
+    "functions": 1,
+    "syms": {
+      "opus_ring_wave_draw": "0x01B03A08"
+    }
+  },
+  {
+    "src": "arc_command.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B07D70",
+    "text_end": "0x01B07EDC",
+    "discovered_code_bytes": 364,
+    "functions": 1,
+    "syms": {
+      "opus_arc_emit": "0x01B07EE0",
+      "opus_arcs_draw_hooked": "0x01B07FE0"
+    }
+  },
+  {
+    "src": "band_spawn.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B05B40",
+    "text_end": "0x01B05E50",
+    "discovered_code_bytes": 784,
+    "functions": 1,
+    "syms": {
+      "opus_md_draw_band_nofog": "0x01B05E50"
+    }
+  },
+  {
+    "src": "arc_draw.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B07FE0",
+    "text_end": "0x01B08580",
+    "discovered_code_bytes": 1440,
+    "functions": 1,
+    "syms": {}
+  },
+  {
+    "src": "ring_mesh.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B03BC0",
+    "text_end": "0x01B043AC",
+    "functions": 1,
+    "discovered_code_bytes": 2028,
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9335,
+        "text_start": "0x01B03BC0",
+        "text_end": "0x01B043AC",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "mesh_height_fade.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B02FE0",
+    "text_end": "0x01B038B0",
+    "functions": 1,
+    "discovered_code_bytes": 2256,
+    "syms": {
+      "opus_md_vertex_y_fade": "0x01B02DB0"
+    },
+    "container_layouts": [
+      {
+        "cid": 9335,
+        "text_start": "0x01B02FE0",
+        "text_end": "0x01B038B0",
+        "syms": {
+          "opus_md_vertex_y_fade": "0x01B02DB0"
+        }
+      }
+    ]
+  },
+  {
+    "src": "mesh_reflection_fog.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B04750",
+    "text_end": "0x01B04EDC",
+    "functions": 1,
+    "discovered_code_bytes": 1932,
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9335,
+        "text_start": "0x01B04750",
+        "text_end": "0x01B04EDC",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "mesh_reflection.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B04EE0",
+    "text_end": "0x01B05708",
+    "functions": 1,
+    "discovered_code_bytes": 2088,
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9335,
+        "text_start": "0x01B04EE0",
+        "text_end": "0x01B05708",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "mesh_band.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B05E50",
+    "text_end": "0x01B06694",
+    "functions": 1,
+    "discovered_code_bytes": 2116,
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9335,
+        "text_start": "0x01B05E50",
+        "text_end": "0x01B06694",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "mesh_dissolve.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B073A8",
+    "text_end": "0x01B07D6C",
+    "functions": 1,
+    "discovered_code_bytes": 2500,
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9335,
+        "text_start": "0x01B073A8",
+        "text_end": "0x01B07D6C",
+        "syms": {}
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 [
   {
-    "src": "scene.c",
+    "src": "scene_init.c",
     "containers": [
       9063
     ],
@@ -31,7 +31,7 @@
     }
   },
   {
-    "src": "../../shared/particle_euler_step.c",
+    "src": "../09062_spare_change/particle_euler_step.c",
     "containers": [
       9063,
       9062

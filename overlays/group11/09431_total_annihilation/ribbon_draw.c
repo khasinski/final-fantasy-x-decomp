@@ -1,5 +1,5 @@
 /* Draw the ribbon of a laser beam along the points of its emitter: a cross-section of three vertices per point (9431:0x01B1F7D8).
- * The same method as overlays/shared/draw_gap_trail.inc.c. There the samples carry how far the trail has faded out, and faded parts are
+ * The same method as overlays/group11/09194_energy_ray/gap_trail_draw.inc.c. There the samples carry how far the trail has faded out, and faded parts are
  * left out; here w is the opacity of the point, it scales the width and the alpha of the center, and nothing is left out. */
 #include "vu0.h"
 #include "shared/particle/trail/trail_effect.h"

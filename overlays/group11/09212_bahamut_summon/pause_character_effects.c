@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/bahamut_scene_globals.h"
+#include "bahamut_scene_globals.h"
 #include "shared/battle/resident_api.h"
 
 

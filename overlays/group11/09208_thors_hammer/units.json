@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/enemy_hammer_cleanup.c",
+    "src": "enemy_hammer_cleanup.c",
     "containers": [
       9208,
       9657
@@ -38,7 +38,7 @@
     ]
   },
   {
-    "src": "../../shared/enemy_hammer_init_scene.c",
+    "src": "enemy_scene_init.c",
     "containers": [
       9208,
       9657
@@ -127,7 +127,7 @@
     ]
   },
   {
-    "src": "../../shared/enemy_hammer_cleanup_targets.c",
+    "src": "enemy_hammer_cleanup_targets.c",
     "containers": [
       9208,
       9657
@@ -168,7 +168,7 @@
     ]
   },
   {
-    "src": "../../shared/enemy_hammer_detach_targets.c",
+    "src": "enemy_hammer_detach_targets.c",
     "containers": [
       9208,
       9657
@@ -203,7 +203,7 @@
     ]
   },
   {
-    "src": "../../shared/enemy_hammer_start_fall.c",
+    "src": "enemy_hammer_fall_start.c",
     "containers": [
       9208,
       9657
@@ -238,7 +238,7 @@
     ]
   },
   {
-    "src": "update_scene.c",
+    "src": "scene_update.c",
     "containers": [
       9208
     ],
@@ -264,7 +264,7 @@
     }
   },
   {
-    "src": "../../shared/enemy_hammer_update_fall.c",
+    "src": "enemy_hammer_fall_update.c",
     "containers": [
       9208,
       9657
@@ -424,7 +424,7 @@
     }
   },
   {
-    "src": "../../shared/enemy_hammer_target_center.c",
+    "src": "enemy_hammer_target_center.c",
     "containers": [
       9208,
       9657
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "src": "init_target_group.c",
+    "src": "target_group_init.c",
     "containers": [
       9208
     ],
@@ -499,7 +499,7 @@
     ]
   },
   {
-    "src": "scene.c",
+    "src": "scene_task.c",
     "containers": [
       9208
     ],

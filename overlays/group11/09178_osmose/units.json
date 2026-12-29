@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/launch_beam.c",
+    "src": "launch_beam.c",
     "containers": [
       9178,
       9179,
@@ -112,7 +112,7 @@
     ]
   },
   {
-    "src": "../../shared/impact_burst.c",
+    "src": "impact_burst.c",
     "containers": [
       9178,
       9179,

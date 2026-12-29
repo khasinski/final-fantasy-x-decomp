@@ -1,7 +1,7 @@
 /* Battle-effect overlay 09345: 0x01B00648..0x01B00A20 */
 #include "shared/script/rcef/rcef_overlay.h"
 #include "vu0.h"
-#include "sequence.h"
+#include "attack_sequence.h"
 
 extern float g_projectile_landing_positions[4][4];
 extern int g_volley_target_ids[2];

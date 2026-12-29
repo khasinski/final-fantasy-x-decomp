@@ -3,9 +3,9 @@
  * rise further and then drop to the ground, where the screen shakes and blurs. One script drives the scene, a second
  * one the camera. This init starts both scripts and the particle managers. */
 #include "shared/script/effect_script.h"
-#include "shared/particle_part_scene.h"
+#include "particle_part_scene.h"
 #include "shared/particle/particle_config.h"
-#include "scene_state.h"
+#include "scene_resources.h"
 
 extern u8 g_particle_prop_ops_cfg0[];
 extern u8 g_particle_prop_ops_cfg1[];

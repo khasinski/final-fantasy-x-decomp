@@ -1,5 +1,5 @@
 #include "shared/particle/animated/animated_particle_slot.h"
-#include "shared/diamond_dust_scene.h"
+#include "diamond_dust_scene.h"
 #include "shared/math/vector_ops.h"
 #include "shared/battle/resident_api.h"
 #include "shared/battle/effect_api.h"

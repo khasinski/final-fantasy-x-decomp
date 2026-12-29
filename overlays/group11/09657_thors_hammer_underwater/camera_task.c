@@ -1,7 +1,7 @@
 #include "shared/ego/camera/camera.h"
-#include "shared/actor_controller.h"
+#include "group11/09199_thors_hammer/actor_controller.h"
 #include "shared/ego/objects.h"
-#include "shared/hide_bystander.h"
+#include "group11/09199_thors_hammer/bystander_hide.h"
 #include "shared/battle/resident_api.h"
 #include "scene_state.h"
 

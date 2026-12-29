@@ -1,6 +1,6 @@
 /* Battle-effect overlay 09345: 0x01B00DF8..0x01B00F58 */
 #include "shared/script/rcef/rcef_overlay.h"
-#include "sequence.h"
+#include "attack_sequence.h"
 
 
 

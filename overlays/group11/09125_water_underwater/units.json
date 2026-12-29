@@ -50016,7 +50016,7 @@
     ]
   },
   {
-    "src": "../../shared/strike_damage.c",
+    "src": "../09124_water/strike_damage.c",
     "containers": [
       9124,
       9125
@@ -50054,7 +50054,7 @@
     ]
   },
   {
-    "src": "init_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9125
     ],

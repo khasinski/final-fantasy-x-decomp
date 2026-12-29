@@ -1,9 +1,9 @@
 /* Effect 09653 (Thor's Hammer, short version of 09199): scene task that steers the other tasks of the effect: caster
  * motions, camera, lightning arcs and hits. A charge builds up at bone 114 of the caster, then arcs run from there to
  * the middle of the targets, and a strike, a blur and a white flash follow. At the end the targets fall; each takes
- * its damage when it first hits the ground, in shared/ixion_hammer_update_fall.c. */
+ * its damage when it first hits the ground, in group11/09199_thors_hammer/ixion_hammer_fall_update.c. */
 #include "ffx/oef2.h"
-#include "shared/thors_hammer_short_scene_work.h"
+#include "group11/09199_thors_hammer/thors_hammer_short_scene_work.h"
 #include "shared/battle/resident_api.h"
 
 typedef struct {

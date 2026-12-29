@@ -2,7 +2,7 @@
 #include "shared/script/effect_script.h"
 #include "common.h"
 #include "vu0.h"
-#include "shared/diamond_dust_scene_work.h"
+#include "group11/09209_diamond_dust/diamond_dust_scene_work.h"
 #include "shared/script/scene_scripts.h"
 
 static inline void copy_vec(void *dst, void *src)

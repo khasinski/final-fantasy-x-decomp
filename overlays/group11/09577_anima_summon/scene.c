@@ -1,4 +1,4 @@
-/* Effect 09577 (Summon, Summon Anima): task that drives the scene; code in overlays/shared/update_ribbon_battle_scene.inc.c,
+/* Effect 09577 (Summon, Summon Anima): task that drives the scene; code in overlays/group11/09196_anima_summon/ribbon_battle_scene_update.inc.c,
  * shared with 09196. A prop model falls from above and rises again, two copies of a second model appear, then the
  * caster becomes visible, moves and gets the first model on one of its bones. It also steers the camera task in
  * camera_task.c. If MsGetAnimaChainOff is set, the second motion of the copies and its particles are skipped. */
@@ -38,4 +38,4 @@
 #define SYM_unlinkDrift "EgoAddVec_detach_thunk"
 #define SYM_unlinkSpin "EgoAddIVec_detach_thunk"
 #define SYM_unlinkTransform "EgoStdMat_detach_thunk"
-#include "shared/update_ribbon_battle_scene.inc.c"
+#include "group11/09196_anima_summon/ribbon_battle_scene_update.inc.c"

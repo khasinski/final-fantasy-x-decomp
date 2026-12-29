@@ -1,6 +1,6 @@
 #include "common.h"
 #include "shared/battle/resident_api.h"
-#include "scene_globals.h"
+#include "reaper_state.h"
 
 extern s32 MsGetChrModelID(s32);
 

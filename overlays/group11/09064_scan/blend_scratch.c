@@ -1,5 +1,5 @@
 #include "ffx/gs_regs.h"
-#include "draw_environment.h"
+#include "environment_draw.h"
 
 #include "shared/battle/resident_api.h"
 #include "blit_packet.h"

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/bahamut_summon_scene.c",
+    "src": "bahamut_summon_scene.c",
     "containers": [
       9212,
       9643
@@ -170,7 +170,7 @@
     ]
   },
   {
-    "src": "../../shared/fade_model.c",
+    "src": "fade_model.c",
     "containers": [
       9212,
       9643
@@ -205,7 +205,7 @@
     ]
   },
   {
-    "src": "../../shared/lit_descent.c",
+    "src": "lit_descent.c",
     "containers": [
       9212,
       9643
@@ -243,7 +243,7 @@
     ]
   },
   {
-    "src": "../../shared/restore_background.c",
+    "src": "background_restore.c",
     "containers": [
       9212,
       9643
@@ -290,7 +290,7 @@
     ]
   },
   {
-    "src": "../../shared/init_streams.c",
+    "src": "streams_init.c",
     "containers": [
       9212,
       9631
@@ -352,7 +352,7 @@
     ]
   },
   {
-    "src": "build_and_draw_model.c",
+    "src": "model_build_and_draw.c",
     "containers": [
       9212
     ],
@@ -411,7 +411,7 @@
     }
   },
   {
-    "src": "start_lit_descent.c",
+    "src": "lit_descent_start.c",
     "containers": [
       9212
     ],
@@ -508,7 +508,7 @@
     }
   },
   {
-    "src": "../../shared/draw_model_trail.c",
+    "src": "model_trail_draw.c",
     "containers": [
       9212,
       9631,
@@ -557,7 +557,7 @@
     ]
   },
   {
-    "src": "start_wing_trails.c",
+    "src": "wing_trails_start.c",
     "containers": [
       9212
     ],

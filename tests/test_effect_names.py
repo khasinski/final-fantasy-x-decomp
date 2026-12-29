@@ -57,8 +57,8 @@ class EffectNames(unittest.TestCase):
         paths = {unit["src"] for unit in OVERLAY_UNITS}
         self.assertTrue(paths <= {names.current(r) for r in self.sources})
         self.assertEqual(len({unit_stem(u).casefold() for u in OVERLAY_UNITS}), len(paths))
-        self.assertIn("shared__fire_burst", {unit_stem(u) for u in OVERLAY_UNITS})
-        self.assertIn("09120_fire__init_scene", {unit_stem(u) for u in OVERLAY_UNITS})
+        self.assertIn("09120_fire__fire_burst", {unit_stem(u) for u in OVERLAY_UNITS})
+        self.assertIn("09120_fire__effect_init", {unit_stem(u) for u in OVERLAY_UNITS})
 
     def test_nested_names_and_collisions(self):
         a = dict(src="overlays/shared/ego/task/tick.c")

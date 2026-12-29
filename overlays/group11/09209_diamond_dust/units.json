@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/camera_and_cleanup.c",
+    "src": "camera_and_cleanup.c",
     "containers": [
       9209,
       9650
@@ -133,7 +133,7 @@
     }
   },
   {
-    "src": "model_task.c",
+    "src": "shiva_model_task.c",
     "containers": [
       9209
     ],
@@ -165,7 +165,7 @@
     }
   },
   {
-    "src": "init_effect.c",
+    "src": "effect_init.c",
     "containers": [
       9209
     ],
@@ -188,7 +188,7 @@
     }
   },
   {
-    "src": "start_scene.c",
+    "src": "scene_init.c",
     "containers": [
       9209
     ],
@@ -265,7 +265,7 @@
     }
   },
   {
-    "src": "capture_model.c",
+    "src": "shiva_model_capture.c",
     "containers": [
       9209
     ],
@@ -294,7 +294,7 @@
     }
   },
   {
-    "src": "camera_callback.c",
+    "src": "camera_update.c",
     "containers": [
       9209
     ],
@@ -308,7 +308,7 @@
     }
   },
   {
-    "src": "release_blur.c",
+    "src": "blur_release.c",
     "containers": [
       9209
     ],
@@ -424,7 +424,7 @@
     }
   },
   {
-    "src": "draw_model.c",
+    "src": "shiva_model_draw.c",
     "containers": [
       9209
     ],
@@ -442,7 +442,7 @@
     }
   },
   {
-    "src": "init_state.c",
+    "src": "ice_block_setup.c",
     "containers": [
       9209
     ],
@@ -503,7 +503,7 @@
     }
   },
   {
-    "src": "start_shatter.c",
+    "src": "shatter_start.c",
     "containers": [
       9209
     ],
@@ -521,7 +521,7 @@
     }
   },
   {
-    "src": "reset_zoom_blur.c",
+    "src": "zoom_blur_reset.c",
     "containers": [
       9209
     ],
@@ -535,7 +535,7 @@
     }
   },
   {
-    "src": "../../shared/project_short_points.c",
+    "src": "project_short_points.c",
     "containers": [
       9209,
       9650
@@ -565,7 +565,7 @@
     ]
   },
   {
-    "src": "draw_shard.c",
+    "src": "shard_draw.c",
     "containers": [
       9209
     ],
@@ -592,7 +592,7 @@
     ]
   },
   {
-    "src": "update_shards.c",
+    "src": "shards_update.c",
     "containers": [
       9209
     ],

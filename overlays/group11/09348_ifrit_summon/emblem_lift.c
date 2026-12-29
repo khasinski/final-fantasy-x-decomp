@@ -1,4 +1,4 @@
-#include "shared/particle_part_scene.h"
+#include "particle_part_scene.h"
 #include "shared/battle/effect_api.h"
 
 extern PartScene9348 *g_scene_work;
