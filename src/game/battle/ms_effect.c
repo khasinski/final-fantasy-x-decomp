@@ -818,7 +818,7 @@ int MsEffectSetMotion(int id, int motion) {
             Ch_MotionSetNextHokan(chr, 0);
             Ch_MotionSetHokan(chr, 0);
         } else {
-            if ((c->flags & 0x80) == 0) {
+            if ((c->flags & BTL_CHR_KEEP_NEXT_HOKAN) == 0) {
                 Ch_MotionSetNextHokan(chr, 0);
             }
             Ch_MotionSetHokan(chr, MsMotBinFrame(id, c, motion, c->currentMotion));

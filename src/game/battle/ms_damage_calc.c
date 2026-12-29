@@ -795,7 +795,7 @@ int DmgCalc(int casterId, BtlChr *caster, int targetId, BtlChr *target, BattleAc
 
 int DmgCalc_MarkDamaged(int unused, BtlChr *c, BattleActionData *act, int *damage, int force) {
     int r = 0;
-    if ((act->attackFlags >> 4) & 1) {
+    if ((act->attackFlags >> BTL_ATTACK_HEALS) & 1) {
         if (damage[0] < 0 || damage[1] < 0 || damage[2] < 0) r = 1;
     } else {
         if (damage[0] > 0 || damage[1] > 0 || damage[2] > 0) r = 1;
@@ -1856,7 +1856,7 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
     int base_hit;
     int r;
 
-    if (((flags >> 23) & 1) && !(dst->params.statusFlags & 1) && !((dst->params.statusFlags >> BTL_ST_ZOMBIE) & 1)) {
+    if (((flags >> BTL_ACTION_REQUIRE_DEAD_OR_ZOMBIE) & 1) && !(dst->params.statusFlags & (1 << BTL_ST_DEATH)) && !((dst->params.statusFlags >> BTL_ST_ZOMBIE) & 1)) {
         return 2;
     }
     type = (flags >> 3) & 7;

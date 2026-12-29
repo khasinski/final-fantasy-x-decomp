@@ -1024,7 +1024,7 @@ void Ch_CalcMain(void)
         if (!p->active) {
             continue;
         }
-        p->hideFlags &= 0x13;
+        p->hideFlags &= CHR_HIDE_EVENT | CHR_HIDE_EFFECT | CHR_HIDE_BATTLE;
         if (p->hideFlags != 0 && p->hideCalc == 0) {
             continue;
         }

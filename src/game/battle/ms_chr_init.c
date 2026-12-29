@@ -934,7 +934,7 @@ void MsBuildGearList(int id) {
             dst = win[id].armor;
         }
         for (i = 0; i < EQUIPMENT_SLOTS; i++) {
-            if (g_SaveEquipment[i].occupied != 0 && g_SaveEquipment[i].kind == kind && g_SaveEquipment[i].owner == id && !((g_SaveEquipment[i].flags >> 1) & 1)) {
+            if (g_SaveEquipment[i].occupied != 0 && g_SaveEquipment[i].kind == kind && g_SaveEquipment[i].owner == id && !((g_SaveEquipment[i].flags >> EQUIPMENT_HIDDEN) & 1)) {
                 dst[n++] = i + EQUIPMENT_BASE;
             }
         }

@@ -713,6 +713,16 @@ typedef struct BattleScreenPoint {
     s32 y;
 } BattleScreenPoint;
 
+/* BtlChr.flags. Scripts set them and use more bits than these. */
+enum BtlChrFlag {
+    BTL_CHR_NO_ACTION_MOTION = 0x10,  /* the command only records its motion and camera */
+    BTL_CHR_KEEP_NEXT_HOKAN = 0x80,   /* a new motion keeps the pending interpolation */
+    BTL_CHR_ATTACK_NEAR = 0x1000,     /* another motion time if the target stands close */
+    BTL_CHR_EVADE_IN_PLACE = 0x4000,
+    BTL_CHR_NO_GROUND_CHECK = 0x8000,
+    BTL_CHR_FIXED_IN_ACTION = 0x10000 /* others cannot push it while its command runs */
+};
+
 typedef struct BtlChr {
     Chr *chr; /* 3D model character (Ch_GetWaitMotion/Ch_EffectGetEffectLevel take it) */
     s32 modelId; /* loaded with Ch_DataRead */
@@ -904,7 +914,7 @@ typedef struct BtlChr {
     float distanceMoved;
     float moveDistance;
     float verticalAccel;
-    u32 flags;
+    u32 flags; /* enum BtlChrFlag */
     u16 turnFrames, returnTurnFrames; /* stat_round_return; stat_round, scaled by motionSpeedNormal */
     u8 ownAttackNear; /* stat_own_attack_near */
     u8 weaponAttachable;

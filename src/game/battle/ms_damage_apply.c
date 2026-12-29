@@ -213,7 +213,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *soundTarget, 
                 MsLimitTypeStatusCheck(sourceId, src_chr, id, chr, hit->appliedFlag80, hit->mode);
                 old_darkness = chr->params.statusTurns[BTL_DARKNESS];
                 old_silence = chr->params.statusTurns[BTL_SILENCE];
-                old_dead = chr->params.statusFlags & 1;
+                old_dead = chr->params.statusFlags & (1 << BTL_ST_DEATH);
                 old_regen = chr->params.statusTurns[BTL_REGEN];
                 old_blow = (chr->params.statusFlags2 >> BTL_ST2_EJECT) & 1;
                 old_stone = (chr->params.statusFlags >> BTL_ST_STONE) & 1;
@@ -230,7 +230,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *soundTarget, 
                     chr->params.regenCounter = 0;
                 }
                 chr->condition.bytes.stone = (chr->params.statusFlags >> BTL_ST_STONE) & 1;
-                if ((chr->params.statusFlags & 1) != old_dead) {
+                if ((chr->params.statusFlags & (1 << BTL_ST_DEATH)) != old_dead) {
                     MsAliveProcess(id, chr, sourceId);
                 }
                 if (((chr->params.statusFlags >> BTL_ST_STONE) & 1) != old_stone) {
@@ -327,7 +327,7 @@ int MsResetChrPos(int id, BtlChr *c) {
     if (chr != 0) {
         int ok = 0;
         float pos[4];
-        if (c->linkParent == BTL_NO_ACTOR && c->adjustPosFlag == 0 && !(c->flags & 0x8000)) {
+        if (c->linkParent == BTL_NO_ACTOR && c->adjustPosFlag == 0 && !(c->flags & BTL_CHR_NO_GROUND_CHECK)) {
             s8 s = c->heightOn;
             c->heightOn = 1;
             ok = MsCheckBtlPos(id, c, c->gravityMode);
@@ -372,7 +372,7 @@ void MsDamageSetMotion(int targetId, int kind, int motionFlags)
         reset_pos = 1;
         switch (kind) {
         case BTL_REACT_EVADE:
-            if (!(c->flags & 0x4000)) {
+            if (!(c->flags & BTL_CHR_EVADE_IN_PLACE)) {
                 c->hitTerminateFlag = 1;
                 c->evadedSourceId = c->actionSourceId;
                 MsSetChrMovePos(id, c);
@@ -802,7 +802,7 @@ int MsBlowProcess(int id, BtlChr *c) {
 
 int MsAliveProcess(int id, BtlChr *c, int unused) {
     int r;
-    if ((c->params.statusFlags & 1) != 0) {
+    if ((c->params.statusFlags & (1 << BTL_ST_DEATH)) != 0) {
         c->params.currentHp = 0;
         r = 1;
     } else {

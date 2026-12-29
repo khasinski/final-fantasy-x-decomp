@@ -97,7 +97,7 @@ int TkBtlEndCheckLegendWeapon(void)
 
     for (i = 0; i < BTLEND_EQUIPMENT_SLOTS; i++) {
         equipment = MsGetSaveWeapon(btlgetdata.equipmentIds[i], &buf);
-        if (equipment->occupied != 0 && ((equipment->flags >> 2) & 1 || equipment->flags & 1 || (equipment->flags >> 3) & 1)) {
+        if (equipment->occupied != 0 && ((equipment->flags >> EQUIPMENT_LOCKED) & 1 || equipment->flags & (1 << EQUIPMENT_NO_PRICE) || (equipment->flags >> EQUIPMENT_STORY) & 1)) {
             count++;
             text = MsGetSaveWeaponName(btlgetdata.equipmentIds[i]);
         }
@@ -1388,7 +1388,7 @@ void BtlEnd_DrawExchangePage(int slideX)
         SaveEquipment *weapon = MsGetSaveWeapon(btlgetdata.equipmentIds[i], &buf);
         if (weapon->occupied != 0) {
             int dim = 0;
-            if (((weapon->flags >> 2) & 1) || (weapon->flags & 1) || ((weapon->flags >> 3) & 1)) {
+            if (((weapon->flags >> EQUIPMENT_LOCKED) & 1) || (weapon->flags & (1 << EQUIPMENT_NO_PRICE)) || ((weapon->flags >> EQUIPMENT_STORY) & 1)) {
                 dim = 1;
             }
             TOMkpShapeByKind(px, y, 1);

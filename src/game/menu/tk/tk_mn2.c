@@ -108,13 +108,13 @@ void TkMn2BuildItemList(int mode, sptr arg)
             SaveEquipment *weapon = MsGetSaveWeapon(id, &name);
 
             if (id != 0) {
-                if (weapon->occupied == 0 || ((weapon->flags >> 1) & 1)) {
+                if (weapon->occupied == 0 || ((weapon->flags >> EQUIPMENT_HIDDEN) & 1)) {
                     row->id = id;
                     row->b3 = 0;
                     row->b2 = TK_ROW_EMPTY;
                 } else {
                     row->id = id;
-                    if (((weapon->flags >> 2) & 1) || ((weapon->flags >> 3) & 1) || (weapon->flags & 1)) {
+                    if (((weapon->flags >> EQUIPMENT_LOCKED) & 1) || ((weapon->flags >> EQUIPMENT_STORY) & 1) || (weapon->flags & (1 << EQUIPMENT_NO_PRICE))) {
                         row->b3 = 0;
                     } else if (weapon->equippedBy != 0xFF) {
                         row->b3 = 0;
@@ -150,13 +150,13 @@ void TkMn2BuildItemList(int mode, sptr arg)
             SaveEquipment *weapon = MsGetSaveWeapon(id, &name);
 
             if (id != 0) {
-                if (weapon->occupied == 0 || ((weapon->flags >> 1) & 1)) {
+                if (weapon->occupied == 0 || ((weapon->flags >> EQUIPMENT_HIDDEN) & 1)) {
                     row->id = 0;
                     row->b3 = 0;
                     row->b2 = TK_ROW_EMPTY;
                 } else {
                     row->id = id;
-                    if (((weapon->flags >> 2) & 1) || ((weapon->flags >> 3) & 1) || (weapon->flags & 1)) {
+                    if (((weapon->flags >> EQUIPMENT_LOCKED) & 1) || ((weapon->flags >> EQUIPMENT_STORY) & 1) || (weapon->flags & (1 << EQUIPMENT_NO_PRICE))) {
                         row->b3 = 0;
                     } else if (weapon->equippedBy != 0xFF) {
                         row->b3 = 0;

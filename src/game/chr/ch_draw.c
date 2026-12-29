@@ -375,7 +375,7 @@ s32 Ch_CullByDistance(Chr *chr)
     float d;
     s32 r;
 
-    chr->hideFlags &= 0xD7;
+    chr->hideFlags &= (u8)~(CHR_HIDE_OFF_SCREEN | CHR_HIDE_DISTANCE);
     chr->flags.raw &= ~(1L << CHR_FLAG_ON_SCREEN);
     v = chr->bottom;
     MsCameraGetPosNow(1, &cam.x);
@@ -392,11 +392,11 @@ s32 Ch_CullByDistance(Chr *chr)
     chr->drawOrderZ = out[2];
     if (FLAGS_BIT(chr, CHR_FLAG_CLIP)) {
         if (r != 0) {
-            chr->hideFlags |= 0x8;
+            chr->hideFlags |= CHR_HIDE_OFF_SCREEN;
             return 1;
         }
         if (chr->clipZ < d) {
-            chr->hideFlags |= 0x20;
+            chr->hideFlags |= CHR_HIDE_DISTANCE;
             return 1;
         }
     }

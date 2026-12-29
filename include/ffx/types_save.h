@@ -104,10 +104,18 @@ typedef struct AtelPartySnapshot {
 } AtelPartySnapshot;
 
 /* Shared by the save inventory, battle drops and menu equipment lists. */
+/* Bit numbers of SaveEquipment.flags. The shop pays nothing for bits 0, 2 and 3. */
+enum EquipmentBit {
+    EQUIPMENT_NO_PRICE,
+    EQUIPMENT_HIDDEN, /* not listed in menus, MsChangeWeaponInvisible */
+    EQUIPMENT_LOCKED, /* no customization */
+    EQUIPMENT_STORY   /* no customization; MsChangeWeaponWakka replaces this one */
+};
+
 typedef struct SaveEquipment {
     u16 nameId;
     u8 occupied;
-    u8 flags;
+    u8 flags; /* EQUIPMENT_* are bit numbers */
     u8 owner;
     u8 kind;
     u8 equippedBy;

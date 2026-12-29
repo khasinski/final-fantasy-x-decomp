@@ -101,17 +101,17 @@ int MenuEquip_IsSelectable(int id, int viewOnly)
     if (equipment->occupied == 0) {
         return 0;
     }
-    if ((equipment->flags >> 1) & 1) {
+    if ((equipment->flags >> EQUIPMENT_HIDDEN) & 1) {
         return 0;
     }
     if (viewOnly != 0) {
         return 1;
     }
-    /* Flags 2 and 3 both bar customization. The menu tests them separately. */
-    if ((equipment->flags >> 2) & 1) {
+    /* Both flags bar customization. The menu tests them separately. */
+    if ((equipment->flags >> EQUIPMENT_LOCKED) & 1) {
         return 0;
     }
-    if ((equipment->flags >> 3) & 1) {
+    if ((equipment->flags >> EQUIPMENT_STORY) & 1) {
         return 0;
     }
     return TkMn2IsLastAbilitySlotFree(equipment);
@@ -159,7 +159,7 @@ static inline void MenuKaizou_Step(Task *window, s32 *state, int step)
 
                 PLAY_SE(MENU_SE_ERROR);
                 equipment = MsGetSaveWeapon(g_MenuKaizouWeaponList[window->selection], &message);
-                if (((equipment->flags >> 2) & 1) || ((equipment->flags >> 3) & 1)) {
+                if (((equipment->flags >> EQUIPMENT_LOCKED) & 1) || ((equipment->flags >> EQUIPMENT_STORY) & 1)) {
                     message = TOMenuGetSummonMes(CUSTOMIZE_LOCKED);
                 } else {
                     message = TOMenuGetSummonMes(CUSTOMIZE_NO_SLOT);
@@ -368,7 +368,7 @@ void MenuKaizou_DrawRow(Task *window, int x, int y, int index, int mode)
     if (equipment->occupied == 0) {
         return;
     }
-    if ((equipment->flags >> 1) & 1) {
+    if ((equipment->flags >> EQUIPMENT_HIDDEN) & 1) {
         return;
     }
     dim = MenuEquip_IsSelectable(g_MenuKaizouWeaponList[index], 0) == 0;

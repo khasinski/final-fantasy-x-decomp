@@ -540,7 +540,7 @@ int MsCheckWrongStatus(BattleActionData *p) {
     u8 *b1;
     int v1, v2;
 
-    if (((p->attackFlags >> 4) & 1) == 0) {
+    if (((p->attackFlags >> BTL_ATTACK_HEALS) & 1) == 0) {
         if ((p->damageFlags & (BTL_DAMAGE_HP | BTL_DAMAGE_MP | BTL_DAMAGE_CTB)) != 0) {
             return -1;
         }

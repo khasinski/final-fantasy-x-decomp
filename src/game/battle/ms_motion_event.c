@@ -202,7 +202,7 @@ int MsEquipmentHasUnmarked(void)
 
     for (i = 0; i < EQUIPMENT_SLOTS; i++) {
         p = &g_SaveEquipment[i];
-        if (p->occupied != 0 && ((p->flags >> 3) & 1) && !((p->flags >> 1) & 1)) {
+        if (p->occupied != 0 && ((p->flags >> EQUIPMENT_STORY) & 1) && !((p->flags >> EQUIPMENT_HIDDEN) & 1)) {
             return 1;
         }
     }
@@ -216,11 +216,11 @@ int MsEquipmentMarkFirst(int clear)
 
     for (i = 0; i < EQUIPMENT_SLOTS; i++) {
         p = &g_SaveEquipment[i];
-        if (p->occupied != 0 && ((p->flags >> 3) & 1)) {
+        if (p->occupied != 0 && ((p->flags >> EQUIPMENT_STORY) & 1)) {
             if (clear != 0) {
-                p->flags &= 0xFD;
+                p->flags &= (u8)~(1 << EQUIPMENT_HIDDEN);
             } else {
-                p->flags |= 2;
+                p->flags |= 1 << EQUIPMENT_HIDDEN;
             }
             return 1;
         }
@@ -237,7 +237,7 @@ void MsChangeWeaponInvisible(int id, int hide) {
             u8 id = i == 0 ? p->weapon : p->armor;
             if (id != SLOT_EMPTY) {
                 SaveEquipment *e = MsGetSaveWeapon(id, 0);
-                e->flags = (e->flags & ~2) | ((hide & 1) << 1);
+                e->flags = (e->flags & ~(1 << EQUIPMENT_HIDDEN)) | ((hide & 1) << EQUIPMENT_HIDDEN);
             }
         }
     }
@@ -253,7 +253,7 @@ int MsChangeWeaponWakka(int reward) {
 
     for (i = 0; i < EQUIPMENT_SLOTS; i++) {
         p = &g_SaveEquipment[i];
-        if (p->occupied != 0 && ((p->flags >> 3) & 1) && !((p->flags >> 1) & 1)) {
+        if (p->occupied != 0 && ((p->flags >> EQUIPMENT_STORY) & 1) && !((p->flags >> EQUIPMENT_HIDDEN) & 1)) {
             MsFieldItemGetMes(reward);
             if (btlgetdata_mes.equipmentCount > 0) {
                 nameId = p->nameId;

@@ -183,7 +183,7 @@ int Battle_ScriptPlayMotion(Actor *a, void *unused, ScriptCtx *ctx, int attackRe
                     Ch_MotionSetNextHokan(w, 0);
                     Ch_MotionSetHokan(w, 0);
                 } else {
-                    if ((c->flags & 0x80) == 0) {
+                    if ((c->flags & BTL_CHR_KEEP_NEXT_HOKAN) == 0) {
                         Ch_MotionSetNextHokan(w, 0);
                     }
                     Ch_MotionSetHokan(w, MsMotBinFrame(id, c, mot, c->currentMotion));

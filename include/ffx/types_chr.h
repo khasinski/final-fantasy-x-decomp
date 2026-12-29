@@ -279,6 +279,15 @@ struct ChrParam {
     s32 effectSize;
 };
 
+/* Chr.hideFlags: who hides the character. */
+enum ChrHideFlag {
+    CHR_HIDE_EVENT = 1,
+    CHR_HIDE_EFFECT = 2,
+    CHR_HIDE_OFF_SCREEN = 8,
+    CHR_HIDE_BATTLE = 0x10,
+    CHR_HIDE_DISTANCE = 0x20
+};
+
 /* Bit numbers of Chr.flags. */
 enum ChrFlagBit {
     CHR_FLAG_CALC_NORMALS,        /* recalculate the normals in every frame */
@@ -505,7 +514,7 @@ struct Chr {
     float clipZ; /* Ch_SetClipZ, compared with cameraDistance */
     float cameraDistance;
     float shadowHeight; /* Ch_ShadowSetHeight */
-    s8 hideFlags; /* Chr_SetHideFlags */
+    s8 hideFlags; /* CHR_HIDE_* */
     s8 hideCalc; /* calculate it although it is hidden, Ch_SetHideCalc */
     s8 gravityMode;
     s8 shadowMode;

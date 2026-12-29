@@ -23,22 +23,22 @@ s32 Chr_SetHideFlags(Chr *chr, int on, int mask)
     return old;
 }
 
-s32 Ch_SetHideEvent(Chr *a, s32 b)
+s32 Ch_SetHideEvent(Chr *chr, s32 on)
 {
-    CH_FUNC_CHECK(a, 276);
-    return Chr_SetHideFlags(a, b, 1);
+    CH_FUNC_CHECK(chr, 276);
+    return Chr_SetHideFlags(chr, on, CHR_HIDE_EVENT);
 }
 
-s32 Ch_SetHideEffect(Chr *a, s32 b)
+s32 Ch_SetHideEffect(Chr *chr, s32 on)
 {
-    CH_FUNC_CHECK(a, 281);
-    return Chr_SetHideFlags(a, b, 2);
+    CH_FUNC_CHECK(chr, 281);
+    return Chr_SetHideFlags(chr, on, CHR_HIDE_EFFECT);
 }
 
-s32 Ch_SetHideBattle(Chr *a, s32 b)
+s32 Ch_SetHideBattle(Chr *chr, s32 on)
 {
-    CH_FUNC_CHECK(a, 286);
-    return Chr_SetHideFlags(a, b, 0x10);
+    CH_FUNC_CHECK(chr, 286);
+    return Chr_SetHideFlags(chr, on, CHR_HIDE_BATTLE);
 }
 
 s8 Ch_GetHide(Chr *chr)
@@ -50,7 +50,7 @@ s8 Ch_GetHide(Chr *chr)
 s32 Ch_GetHideEvent(Chr *chr)
 {
     CH_FUNC_CHECK(chr, 296);
-    return (u8)chr->hideFlags & 1;
+    return (u8)chr->hideFlags & CHR_HIDE_EVENT;
 }
 
 void Ch_SetScaleAll(Chr *chr, float v)

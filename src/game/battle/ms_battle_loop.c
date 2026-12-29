@@ -991,7 +991,7 @@ void MsBattleProcess_ChrDamage(void)
         c->actionKind = 0;
         c->damageFlags = 0;
         c->commandRunning = 0;
-        if (c->flags & 0x10000) {
+        if (c->flags & BTL_CHR_FIXED_IN_ACTION) {
             MsSetBtlChrWeight(i, 1);
         }
         if (done != 0) {

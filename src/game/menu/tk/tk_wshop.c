@@ -306,7 +306,7 @@ int MenuShop_WeaponSellPrice(SaveEquipment *weapon)
     empty = AbmapScaledLevelValue(sum, slots, empty < 0 ? 0 : empty);
     price = NkzGetWeaponSellPrice(g_TkMenuWShopShopId, empty);
     flags = weapon->flags;
-    if ((((u8)flags >> 2) & 1) || (((u8)flags >> 3) & 1) || (flags & 1)) {
+    if ((((u8)flags >> EQUIPMENT_LOCKED) & 1) || (((u8)flags >> EQUIPMENT_STORY) & 1) || (flags & (1 << EQUIPMENT_NO_PRICE))) {
         price = 0;
     }
     return price;
@@ -1249,7 +1249,7 @@ static inline void MenuWShop_Step(V5Proc *task, int step)
             if (id != 0) {
                 u8 *name;
                 SaveEquipment *weapon = MsGetSaveWeapon(id, &name);
-                if (((weapon->flags >> 2) & 1) || ((weapon->flags >> 3) & 1) || (weapon->flags & 1)) {
+                if (((weapon->flags >> EQUIPMENT_LOCKED) & 1) || ((weapon->flags >> EQUIPMENT_STORY) & 1) || (weapon->flags & (1 << EQUIPMENT_NO_PRICE))) {
                     msg = TkMenuMainMes(WSHOP_TEXT_NOT_FOR_SALE);
                 } else if (weapon->kind != 0) {
                     msg = TkMenuMainMes(WSHOP_TEXT_ARMOR_IN_USE);

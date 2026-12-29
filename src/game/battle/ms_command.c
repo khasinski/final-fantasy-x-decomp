@@ -128,7 +128,7 @@ int MsParseCommand(BattleCommand *ent)
         btl.doublecastActions++;
     }
 #endif
-    if (c->flags & 0x10000) {
+    if (c->flags & BTL_CHR_FIXED_IN_ACTION) {
         MsSetBtlChrWeight(id, -1);
     }
 
@@ -228,7 +228,7 @@ int MsParseCommand(BattleCommand *ent)
             camera = 0x31;
             cameraArg = 0x1A;
         }
-        if (c->flags & 0x10) {
+        if (c->flags & BTL_CHR_NO_ACTION_MOTION) {
             do_act = 0;
             c->presentation.motion[0] = mot_atk;
             c->presentation.camera[BTL_CAMERA_FIRST] = camera;
@@ -1096,7 +1096,7 @@ int MsCheckTargetsNear(int id, BtlChr *c, int mask) {
     float pos1[4];
     int ret = 0;
 
-    if (c->flags & 0x1000) {
+    if (c->flags & BTL_CHR_ATTACK_NEAR) {
         int cnt = 0;
         float w0;
         int i;
