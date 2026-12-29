@@ -661,12 +661,10 @@ static inline void yiSplit_rect(float (*r)[4], float *min, float *max)
     r[4][0] = min[0]; r[4][2] = min[2];
 }
 
-typedef struct { float x, y, z, w; } YiSplitVec;
-
 /* the triangle under test: the last three of the eight points */
-static inline YiSplitVec *yiSplit_tri(float (*pts)[4])
+static inline Vec4 *yiSplit_tri(float (*pts)[4])
 {
-    return (YiSplitVec *)&pts[5];
+    return (Vec4 *)&pts[5];
 }
 
 static inline int yiSplit_clip(float *min, float *max, float *mtx, YiVuQ *v)
@@ -731,7 +729,9 @@ static inline void yi_vu_colors(u8 (*rgba)[4], YiVuQ *v)
 }
 #endif
 
-int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1, u32 *size2, float *mtx, float *min, float *max, int flag)
+/* Each output has its own primitive stream, vertex buffer and size in words. */
+int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, YiOmdHdr *dst2,
+                        u32 *size1, u32 *size2, float *mtx, float *min, float *max, int debug)
 {
     YiOmdHdr hdr;
     YiOmdSub2 sub;
@@ -760,7 +760,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     int j;
     int n;
     int total;
-    uptr t;
+    uptr estimate;
     u8 *q;
     YiVifCtx *ctx;
 
@@ -770,8 +770,8 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     p1 = (u8 *)dst1;
     p2 = (u8 *)dst2;
     total = 0;
-    for (t = (uptr)node; t != 0; t = *(uptr *)(t + 0x54)) {
-        total += *(u32 *)(t + 0x48);
+    for (estimate = (uptr)node; estimate != 0; estimate = (uptr)((YiPacketNode *)estimate)->link) {
+        total += ((YiPacketNode *)estimate)->qwc;
     }
     vbase2 = yiMallocQuiet(total << 4);
     vout2 = vbase2;
@@ -841,9 +841,9 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
         YI_BREAK();
     }
-    for (; node != 0; node = *(u8 **)(node + 0x54)) {
-        vptr = *(u32 **)(node + 0x44);
-        rem = *(u32 *)(node + 0x48) * 4;
+    for (; node != 0; node = node->link) {
+        vptr = node->packet;
+        rem = node->qwc * 4;
         n = yiExecVIFpacket(ctx, g_YiVifInitPacket, 4);
         subp1 = (YiOmdSub2 *)p1;
         rem -= n;
@@ -878,7 +878,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         started2 = 0;
         has_tex = 0;
         while (rem > 0) {
-            if (flag == 0) {
+            if (debug == 0) {
 #ifdef FFX_TARGET_JP
                 u32 est = ((p1 - (u8 *)dst1) >> 2) * 4;
                 est += (s16)dst1->h12 * 16;
@@ -893,12 +893,12 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                     break;
                 }
 #else
-                t = (u32)(((p1 - (u8 *)dst1) >> 2) * 4 + (s16)dst1->h12 * 16 + 0x6B0) >> 2;
-                if (*size1 <= t) {
+                estimate = (u32)(((p1 - (u8 *)dst1) >> 2) * 4 + (s16)dst1->h12 * 16 + 0x6B0) >> 2;
+                if (*size1 <= estimate) {
                     break;
                 }
-                t = (u32)(((p2 - (u8 *)dst2) >> 2) * 4 + (s16)dst2->h12 * 16 + 0x6B0) >> 2;
-                if (*size2 <= t) {
+                estimate = (u32)(((p2 - (u8 *)dst2) >> 2) * 4 + (s16)dst2->h12 * 16 + 0x6B0) >> 2;
+                if (*size2 <= estimate) {
                     break;
                 }
 #endif
@@ -1135,7 +1135,8 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
 
 #undef YI_SPLIT_RESERVE
 
-int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, float *min, float *max, int flag)
+int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst, u32 *size,
+                          float *mtx, float *min, float *max, int debug)
 {
     YiOmdHdr hdr;
     YiOmdSub2 sub;
@@ -1166,12 +1167,12 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     int j;
     int n;
     int est;
-    u8 *t;
+    YiPacketNode *t;
     YiVifCtx *ctx;
 
     p = (u8 *)dst;
 #ifdef FFX_TARGET_JP
-    for (t = node; t != 0; t = *(u8 **)(t + 0x54)) {
+    for (t = node; t != 0; t = t->link) {
     }
     /* DEBT(ORDER): keep the header skip after the list walk and before
      * the address of the VIF context is loaded. */
@@ -1185,7 +1186,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     if (t != 0) {
         first = p + 0x20;
         do {
-            t = *(u8 **)(t + 0x54);
+            t = t->link;
         } while (t != 0);
     } else {
         first = p + 0x20;
@@ -1217,9 +1218,9 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
      * into until this one has been removed as dead, so the early passes re-read vu[3] after the stores to `sub`
      * (as the original does) instead of reusing the values. */
     vu = 0;
-    for (; node != 0; node = *(u8 **)(node + 0x54)) {
-        vptr = *(u32 **)(node + 0x44);
-        rem = *(u32 *)(node + 0x48) * 4;
+    for (; node != 0; node = node->link) {
+        vptr = node->packet;
+        rem = node->qwc * 4;
         n = yiExecVIFpacket(ctx, g_YiVifInitPacket, 4);
         subp = (YiOmdSub2 *)p;
         rem -= n;
@@ -1243,7 +1244,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
         started = 0;
         has_tex = 0;
         while (rem > 0) {
-            if (flag == 0) {
+            if (debug == 0) {
                 /* Worst case for one more packet: a sub-header, 0x15 triangle records and their 3 * 0x15 vertices.
                  * DEBT(FAKE): the constants are added one by one (they fold back into single additions).  Written
                  * as one expression the second test is close enough to the loop top to be moved to the loop end
@@ -1444,45 +1445,37 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
     return 0;
 }
 
-typedef struct {
-    u32 w00;
-    u32 w04;
-    u32 w08;
-    u32 w0C;
-    u16 h10;
-    u16 h12;
-    u16 h14;
-    u16 pad16;
-    u32 pad18;
-    void *w1C;
-} YiEmptyOmd;
-
 void sceVu0ScaleVector(float *dst, float *src, float s);
 
-int yiOmd_BuildInBounds(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *t1, float *t2, float *t3, int sp140) {
+/* Collect packet nodes whose bounding spheres overlap the XZ rectangle.
+ * The link chain is temporary. The original object list uses next. */
+int yiOmd_BuildInBounds(YiRenderWork *work, void *insideBuffer, u32 insideBytes, void *outsideBuffer,
+                        u32 outsideBytes, void *matrix, float *cornerA, float *cornerB, int debug) {
+    OmdH *inside = insideBuffer;
+    OmdH *outside = outsideBuffer;
     float min[4];
     float max[4];
     float pad30[4];
     float bmin[4];
     float bmax[4];
     float pt[4];
-    u32 sz1;
-    u32 sz2;
-    u8 *head;
-    u8 *tail;
+    u32 insideWords;
+    u32 outsideWords;
+    YiPacketNode *head;
+    YiPacketNode *tail;
     int cnt;
     u32 i;
     int j;
 
-    if (t1 != 0) {
+    if (matrix != 0) {
         for (i = 0; (int)i < 4; i++) {
             for (j = 0; j < 4; j++) {
             }
         }
     }
 
-    sceVu0ScaleVector(min, t2, 1.0f);
-    sceVu0ScaleVector(max, t3, 1.0f);
+    sceVu0ScaleVector(min, cornerA, 1.0f);
+    sceVu0ScaleVector(max, cornerB, 1.0f);
 
     for (i = 0; (int)i < 4; i++) {
         if (min[i] > max[i]) {
@@ -1494,39 +1487,41 @@ int yiOmd_BuildInBounds(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, 
 
     head = 0;
     cnt = 0;
-    for (i = 0; i < *(u32 *)(a0 + 0x687B8); i++) {
-        u8 *ent = (a0 + i * 0xC0) + 0x68000;
-        u8 *node;
-        if (*(u16 *)(ent + 0x842) == 1) {
+    for (i = 0; i < work->w687B8; i++) {
+        /* Bias the base by one object at a time. Direct ent[i] indexing
+         * splits the EE multiply-add into a multiply and two additions. */
+        YiRenderWork *base = (YiRenderWork *)((u8 *)work + i * sizeof(YiDObj));
+        YiPacketNode *node;
+        if (base->ent[0].h82 == 1) {
             continue;
         }
-        if (*(u16 *)(ent + 0x844) == 3) {
+        if (base->ent[0].h84 == 3) {
             continue;
         }
-        for (node = *(u8 **)(ent + 0x868); node != 0; node = *(u8 **)(node + 0x4C)) {
-            if (t1 != 0) {
-                pt[0] = ((float *)node)[0];
-                pt[1] = ((float *)node)[1];
-                pt[2] = ((float *)node)[2];
+        for (node = base->ent[0].head; node != 0; node = node->next) {
+            if (matrix != 0) {
+                pt[0] = node->v00[0];
+                pt[1] = node->v00[1];
+                pt[2] = node->v00[2];
                 pt[3] = 1.0f;
-                sceVu0ApplyMatrix(pt, t1, pt);
-                bmin[0] = pt[0] - ((float *)node)[11];
-                bmax[0] = pt[0] + ((float *)node)[11];
-                bmin[2] = pt[2] - ((float *)node)[11];
-                bmax[2] = pt[2] + ((float *)node)[11];
+                sceVu0ApplyMatrix(pt, matrix, pt);
+                bmin[0] = pt[0] - node->v20[3];
+                bmax[0] = pt[0] + node->v20[3];
+                bmin[2] = pt[2] - node->v20[3];
+                bmax[2] = pt[2] + node->v20[3];
             } else {
-                bmin[0] = ((float *)node)[0] - ((float *)node)[11];
-                bmax[0] = ((float *)node)[0] + ((float *)node)[11];
-                bmin[2] = ((float *)node)[2] - ((float *)node)[11];
-                bmax[2] = ((float *)node)[2] + ((float *)node)[11];
+                bmin[0] = node->v00[0] - node->v20[3];
+                bmax[0] = node->v00[0] + node->v20[3];
+                bmin[2] = node->v00[2] - node->v20[3];
+                bmax[2] = node->v00[2] + node->v20[3];
             }
             if (bmin[0] <= max[0] && bmax[0] >= min[0] && bmin[2] <= max[2] && bmax[2] >= min[2]) {
                 if (head == 0) {
                     head = node;
                 } else {
-                    *(u8 **)(tail + 0x54) = node;
+                    tail->link = node;
                 }
-                *(u8 **)(node + 0x54) = 0;
+                node->link = 0;
                 cnt++;
                 tail = node;
             }
@@ -1534,36 +1529,36 @@ int yiOmd_BuildInBounds(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, 
     }
 
     if (head == 0) {
-        if (a1 != 0) {
-            a1->w00 = 0x400;
-            a1->w0C = 0;
-            a1->w08 = 0;
-            a1->w04 = 0;
-            a1->h14 = 0;
-            a1->h12 = 0;
-            a1->h10 = 0;
-            a1->w1C = 0;
+        if (inside != 0) {
+            inside->flag = MODEL_REQ_FLOAT_VERTICES;
+            inside->na = 0;
+            inside->va = 0;
+            inside->pa = 0;
+            inside->nc = 0;
+            inside->vc = 0;
+            inside->pc = 0;
+            inside->vna = 0;
         }
-        if (a3 != 0) {
-            a3->w00 = 0x400;
-            a3->w0C = 0;
-            a3->w08 = 0;
-            a3->w04 = 0;
-            a3->h14 = 0;
-            a3->h12 = 0;
-            a3->h10 = 0;
-            a3->w1C = 0;
+        if (outside != 0) {
+            outside->flag = MODEL_REQ_FLOAT_VERTICES;
+            outside->na = 0;
+            outside->va = 0;
+            outside->pa = 0;
+            outside->nc = 0;
+            outside->vc = 0;
+            outside->pc = 0;
+            outside->vna = 0;
         }
         return 0;
     }
 
-    if (a3 == 0) {
-        sz1 = a2 >> 2;
-        yiOmd_ExtractInBounds(a0, head, (YiOmdHdr *)a1, &sz1, t1, min, max, sp140);
+    if (outside == 0) {
+        insideWords = insideBytes >> 2;
+        yiOmd_ExtractInBounds(work, head, insideBuffer, &insideWords, matrix, min, max, debug);
     } else {
-        sz1 = a2 >> 2;
-        sz2 = t0 >> 2;
-        yiOmd_SplitByBounds(a0, head, (YiOmdHdr *)a1, (YiOmdHdr *)a3, &sz1, &sz2, t1, min, max, sp140);
+        insideWords = insideBytes >> 2;
+        outsideWords = outsideBytes >> 2;
+        yiOmd_SplitByBounds(work, head, insideBuffer, outsideBuffer, &insideWords, &outsideWords, matrix, min, max, debug);
     }
     return cnt;
 }
