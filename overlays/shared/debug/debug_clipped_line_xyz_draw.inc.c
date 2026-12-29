@@ -23,7 +23,7 @@ void effect_debug_draw_line_3d(void *mtx, float *p0, float *p1, u64 rgba)
             sceVu0DivVectorXYZ(proj, proj, proj[3]);
             if (sceVu0ClipScreen(proj) == 0) {
                 vu0_ftoi4_xy(&vcur.x, proj);
-                vcur.f10 = proj[3];
+                vcur.screenW = proj[3];
                 vcur.clipped = 0;
             } else {
                 vcur.clipped = 1;

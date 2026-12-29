@@ -49,7 +49,7 @@ static __inline__ void thors_hammer_arcs_step(EgoTaskCall *call, IxionArcs *arcs
     case 30:
         arcs->state = 31;
     case 31:
-        tracker->sampleTime += 4.0f;
+        tracker->distance += 4.0f;
         break;
     case 10000:
         ego_task_unlink(call->task);

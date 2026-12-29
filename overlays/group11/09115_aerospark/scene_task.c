@@ -43,12 +43,12 @@ extern EgoPartRes *g_particle_cfg;
 
 extern s32 MsEffectCheckMotion(s32);
 
-static __inline__ void ego_anc_bld_init(EgoAncBld *node, EgoNode *parent, EgoFloat4 *direction)
+static __inline__ void ego_anc_bld_init(EgoAncBld *node, EgoNode *parent, EgoFloat4 *spawnPos)
 {
     EgoAncBldInit m;
     m.node = node;
     m.parent = parent;
-    m.direction = direction;
+    m.spawnPos = spawnPos;
     m.storage = 0;
     m.capacity = 0;
     m.stride = 0;

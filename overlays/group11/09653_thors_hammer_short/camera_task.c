@@ -161,7 +161,7 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
         work->state++;
         /* fallthrough */
     case 402:
-        head->sampleTime += 7.0f;
+        head->distance += 7.0f;
         if (head->flags & 1) {
             eye->source = (ComponentTransformNode *)&g_root_mat;
             sceVu0CopyVector(eye->translation, head->position);

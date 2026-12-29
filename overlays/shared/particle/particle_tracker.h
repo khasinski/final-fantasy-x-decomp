@@ -23,7 +23,7 @@ typedef char ParticlePathLayout[
 
 typedef struct ParticlePathTiming {
     u8 pad00[0x20];
-    float samplePeriod;
+    float stepLength;           /* 0x20 KeThCfg.stepLength */
 } ParticlePathTiming;
 
 typedef struct {
@@ -31,7 +31,7 @@ typedef struct {
     u8 pad1C[4];
     float position[4];
     EgoThCst *particle;
-    float sampleTime;
+    float distance;
     s32 flags; /* bit 0: at or beyond the last sample */
     u8 pad3C[4];
 } ParticleTracker;
@@ -47,7 +47,7 @@ typedef struct {
 typedef struct {
     EgoThCst *particle;
     float *position;
-    float sampleTime;
+    float distance;
     int atEnd;
 } ParticlePositionQuery;
 

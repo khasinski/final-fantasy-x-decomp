@@ -1,10 +1,10 @@
 #include "shared/particle/particle_tracker.h"
 
-/* Position of the path at `sampleTime`. */
+/* Position of the path at `distance`. */
 void EgoThCst_sample_pos(ParticlePositionQuery *arg)
 {
     EgoThCst *particle = arg->particle;
-    int index = (int)(arg->sampleTime / particle->timing->samplePeriod);
+    int index = (int)(arg->distance / particle->timing->stepLength);
     ParticlePath *path = particle->paths.head;
 
     if (path != 0) {

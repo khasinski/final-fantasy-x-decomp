@@ -54,7 +54,7 @@ typedef struct {
 typedef struct {
     u8 col[8];
     u8 pad08[0x1C];
-    float f24;
+    float lerp;                 /* 0x24 KeThCfg.lerp */
     u8 pad28[0x28];
 } PairPalette;
 

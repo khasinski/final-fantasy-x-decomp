@@ -186,7 +186,7 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
         obj->state++;
         /* fallthrough */
     case 402:
-        head->sampleTime += 7.0f;
+        head->distance += 7.0f;
         if (head->flags & 1) {
             scene_translation_set_source(eye, &g_root_mat);
             sceVu0CopyVector(eye->translation, head->position);

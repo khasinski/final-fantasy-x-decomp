@@ -4,7 +4,7 @@ void EgoThCst_sample_pos(ParticlePositionQuery *a)
 {
     EgoThCst *o = a->particle;
     ParticlePath *path = o->paths.head;
-    int idx = (int)(a->sampleTime / o->timing->samplePeriod);
+    int idx = (int)(a->distance / o->timing->stepLength);
     if (path != 0) {
         int max_idx = (int)path->lastSample;
         float *src;

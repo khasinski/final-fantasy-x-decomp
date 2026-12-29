@@ -80,7 +80,7 @@ void EgoAncBld_visit(EgoIter *arg)
                     p->vx = 2.0f - (frnd() - center) * 4.0f;
                     p->vy = -(frnd() - center) * scale;
                     p->vz = 2.0f - (frnd() - center) * 4.0f;
-                    sceVu0CopyVector(p->pos, st->v40);
+                    sceVu0CopyVector(p->pos, st->spawnPos);
                     p->pos[1] -= 2.0f;
                 }
             }

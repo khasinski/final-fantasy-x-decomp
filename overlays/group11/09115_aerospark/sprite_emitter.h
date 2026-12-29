@@ -6,7 +6,7 @@
 typedef struct {
     EgoRing ring;
     u8 pad38[8];
-    float v40[4];
+    float spawnPos[4];
     ShapeAnimation *anims[2];
     float age;
     s32 live;
@@ -21,7 +21,7 @@ typedef struct EgoAncBldInit {
     SpriteParticle *storage;
     u16 capacity;
     u16 stride;
-    void *direction;
+    void *spawnPos;
 } EgoAncBldInit;
 
 void EgoAncBld_init(EgoAncBldInit *init);

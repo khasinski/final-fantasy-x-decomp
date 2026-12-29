@@ -16,13 +16,13 @@ extern void EgoTgts_init(void *);
 extern void EgoTgts_free(void *);
 extern void EgoTgts_detach(void *);
 
-static __inline__ void ego_tgts_init(EgoTgts *targets, EgoNode *parent, int context, void *unk0C, u8 flags)
+static __inline__ void ego_tgts_init(EgoTgts *targets, EgoNode *parent, int sourceId, void *context, u8 flags)
 {
-    struct { EgoTgts *targets; EgoNode *parent; int context; void *unk0C; u8 flags; } m;
+    struct { EgoTgts *targets; EgoNode *parent; int sourceId; void *context; u8 flags; } m;
     m.targets = targets;
     m.parent = parent;
+    m.sourceId = sourceId;
     m.context = context;
-    m.unk0C = unk0C;
     m.flags = flags;
     EgoTgts_init(&m);
 }

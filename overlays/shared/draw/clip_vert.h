@@ -5,7 +5,7 @@
 
 typedef struct ClipVert {
     s32 x, y, z, w;
-    float f10;
+    float screenW;              /* W before the division */
     u8 clipped;
     u8 pad15[0xB];
 } __attribute__((aligned(16))) ClipVert;

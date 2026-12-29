@@ -17,14 +17,14 @@ void EgoAncBld_init(EgoAncBldInit *a0)
 
     {
         EgoAncBld *m = a0->node;
-        void *direction = a0->direction;
+        void *spawnPos = a0->spawnPos;
         m->ring.capacity = a0->capacity;
         m->ring.storage = (u8 *)a0->storage;
         m->ring.stride = a0->stride;
         m->ring.readIndex = 0;
         m->ring.usedCount = 0;
         m->ring.writeIndex = 0;
-        sceVu0CopyVector(n->v40, direction);
+        sceVu0CopyVector(n->spawnPos, spawnPos);
     }
 
     n->age = 0;

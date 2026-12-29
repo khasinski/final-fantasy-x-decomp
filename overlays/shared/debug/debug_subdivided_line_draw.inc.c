@@ -25,7 +25,7 @@ void debug_draw_subdivided_line(void *mtx, float *p0, float *p1, u64 rgba)
             sceVu0DivVectorXYZ(proj, proj, w);
             if (sceVu0ClipScreen(proj) == 0) {
                 vu0_ftoi4_xy(&vcur.x, proj);
-                vcur.f10 = proj[3];
+                vcur.screenW = proj[3];
                 vcur.clipped = 0;
             } else {
                 vcur.clipped = 1;

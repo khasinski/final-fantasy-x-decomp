@@ -40,7 +40,7 @@ static inline void thors_hammer_short_arcs_step(EgoTaskCall *call, ShortArcs *ar
     case 30:
         arcs->state = 31;
     case 31:
-        tracker->sampleTime += 4.0f;
+        tracker->distance += 4.0f;
         break;
     case 10000:
         ego_task_unlink(call->task);

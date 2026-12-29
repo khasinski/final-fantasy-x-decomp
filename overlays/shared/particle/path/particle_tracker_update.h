@@ -16,7 +16,7 @@ static inline void UpdateParticleTracker(EgoIter *visit)
             ParticlePositionQuery m;
             m.particle = tracker->particle;
             m.position = tracker->position;
-            m.sampleTime = tracker->sampleTime;
+            m.distance = tracker->distance;
             SAMPLE_PARTICLE_POSITION(&m);
             if (m.atEnd != 0) {
                 tracker->flags |= 1;

@@ -10,8 +10,8 @@ static inline void power_wave_side_beam_step(EgoTaskCall *call, SideEffect *w)
     case 1:
         if (w->timer <= 0) {
             PairPalette *d = &g_beam_path_cfgs[w->side];
-            d->f24 += 0.05f;
-            if (d->f24 >= 0.7f) {
+            d->lerp += 0.05f;
+            if (d->lerp >= 0.7f) {
                 w->state = 10;
                 power_wave_side_beam_step(call, w);
                 return;

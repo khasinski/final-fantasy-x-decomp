@@ -401,7 +401,7 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
         work->state++;
         /* fallthrough */
     case 402:
-        tracker->sampleTime += 7.0f;
+        tracker->distance += 7.0f;
         if (tracker->flags & 1) {
             eye->source = &g_root_mat.components;
             sceVu0CopyVector(eye->translation, tracker->position);
