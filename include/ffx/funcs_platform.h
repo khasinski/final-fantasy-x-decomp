@@ -237,7 +237,7 @@ void func_20592B0(void);
 void func_206DC28(void);
 void func_20318C8(void *dma, void *packet);
 void func_202A528(void);
-void func_202CF08(char *command, ...);
+void Sg_HostShell(char *command, ...);
 
 /* SDK and C library */
 void *memcpy(void *dst, const void *src, __SIZE_TYPE__ size);

@@ -28,11 +28,11 @@ void Sg_CaptureEnable(void)
     g_SgCaptureDelay = 3;
     g_SgCaptureId = 0;
     g_SgCaptureContinuous = 0;
-    g_SgCaptureTimestamp[0] = D_02004A28;
-    g_SgCaptureTimestamp[1] = D_02004A2C;
-    g_SgCaptureTimestamp[2] = D_02004A1C;
-    g_SgCaptureTimestamp[3] = D_02004A20;
-    g_SgCaptureTimestamp[4] = D_02004A24;
+    g_SgCaptureTimestamp[0] = g_SgCaptureTimePart0;
+    g_SgCaptureTimestamp[1] = g_SgCaptureTimePart1;
+    g_SgCaptureTimestamp[2] = g_SgCaptureTimePart2;
+    g_SgCaptureTimestamp[3] = g_SgCaptureTimePart3;
+    g_SgCaptureTimestamp[4] = g_SgCaptureTimePart4;
 }
 
 void Sg_CaptureEnable_Kari(int a, int b)
@@ -44,11 +44,11 @@ void Sg_CaptureEnable_Kari(int a, int b)
         g_SgCaptureDelay = 3;
         g_SgCaptureContinuous = 0;
         g_SgCaptureCounter = 0;
-        g_SgCaptureTimestamp[0] = D_02004A28;
-        g_SgCaptureTimestamp[1] = D_02004A2C;
-        g_SgCaptureTimestamp[2] = D_02004A1C;
-        g_SgCaptureTimestamp[3] = D_02004A20;
-        g_SgCaptureTimestamp[4] = D_02004A24;
+        g_SgCaptureTimestamp[0] = g_SgCaptureTimePart0;
+        g_SgCaptureTimestamp[1] = g_SgCaptureTimePart1;
+        g_SgCaptureTimestamp[2] = g_SgCaptureTimePart2;
+        g_SgCaptureTimestamp[3] = g_SgCaptureTimePart3;
+        g_SgCaptureTimestamp[4] = g_SgCaptureTimePart4;
     }
 }
 
@@ -59,11 +59,11 @@ void Sg_CaptureEnable_KariOn(int v)
     g_SgCaptureGuiHide = 1;
     g_SgCaptureContinuous = 1;
     g_SgCaptureCounter = 0;
-    g_SgCaptureTimestamp[0] = D_02004A28;
-    g_SgCaptureTimestamp[1] = D_02004A2C;
-    g_SgCaptureTimestamp[2] = D_02004A1C;
-    g_SgCaptureTimestamp[3] = D_02004A20;
-    g_SgCaptureTimestamp[4] = D_02004A24;
+    g_SgCaptureTimestamp[0] = g_SgCaptureTimePart0;
+    g_SgCaptureTimestamp[1] = g_SgCaptureTimePart1;
+    g_SgCaptureTimestamp[2] = g_SgCaptureTimePart2;
+    g_SgCaptureTimestamp[3] = g_SgCaptureTimePart3;
+    g_SgCaptureTimestamp[4] = g_SgCaptureTimePart4;
 }
 
 void Sg_CaptureEnable_KariOff(void)
@@ -92,12 +92,12 @@ s32 Sg_Capture(void) {
 #ifdef FFX_TARGET_OPM
             DebugPrintf(g_SgCaptureCmdFmt, buf);
 #endif
-            func_202CF08(buf, buf);
+            Sg_HostShell(buf, buf);
             sprintf(buf, g_SgCaptureChmodCmdFmt, Sg_GetUserName());
 #ifdef FFX_TARGET_OPM
             DebugPrintf(g_SgCaptureCmdFmt, buf);
 #endif
-            func_202CF08(buf, buf);
+            Sg_HostShell(buf, buf);
             g_SgCaptureNeedMkdir = 0;
         }
         sprintf(buf, g_SgCaptureUserPathFmt, Sg_GetUserName(), g_SgCaptureId, g_SgCaptureTimestamp[0], g_SgCaptureTimestamp[1], g_SgCaptureTimestamp[2], g_SgCaptureTimestamp[3], (s32) g_SgCaptureTimestamp[4], g_SgCaptureCounter);

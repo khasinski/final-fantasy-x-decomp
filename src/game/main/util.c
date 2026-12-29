@@ -312,7 +312,7 @@ void Sg_CaptureToFile(char *name)
     sceWrite(fd, out, bytes);
     sceClose(fd);
     sprintf(path, g_SgChmodCmdFmt, name);
-    func_202CF08(path, out);
+    Sg_HostShell(path, out);
     user_free(buf2, 6);
     user_free(buf1, 6);
     user_free(out, 6);
@@ -375,7 +375,7 @@ void Sg_CaptureToFileZ(char *name)
     }
     sceClose(fd);
     sprintf(path, g_SgChmodCmdFmt, name);
-    func_202CF08(path, line);
+    Sg_HostShell(path, line);
     user_free(line, 6);
     user_free(buf2, 6);
     user_free(buf1, 6);
