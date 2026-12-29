@@ -11,6 +11,43 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_menu_ext.h"
+#include "ffx/battle_ids.h"
+#include "ffx/effect_overlay.h"
+#include "ffx/op_pad.h"
+
+enum WeaponDisposeFlags {
+    WEAPON_DISPOSE_CHARACTER = 1,
+    WEAPON_DISPOSE_MODEL = 2,
+    WEAPON_DISPOSE_MOTION = 4,
+    WEAPON_PURGE_PACKET = 8
+};
+
+/* Character animation signals select the reaction independently of its result ID. */
+enum MotionSignal {
+    SIGNAL_DAMAGE = 0,
+    SIGNAL_HIT = 1,
+    SIGNAL_AVOID = 2,
+    SIGNAL_DAMAGE_MOTION = 3,
+    SIGNAL_CRITICAL_MOTION = 4,
+    SIGNAL_DAMAGE_POSITIVE = 5,
+    SIGNAL_DAMAGE_NEGATIVE = 6,
+    SIGNAL_CRITICAL_POSITIVE = 7,
+    SIGNAL_CRITICAL_NEGATIVE = 8,
+    SIGNAL_END_HIT = 9
+};
+
+enum {
+    BATTLE_ALLOC_HEADER = 16,
+    REACTION_ALT_EVADE = 17,
+    BATTLE_ALLOC_ALIGN = 64,
+    COMMON_MOTION_GROUP = 0x2E,
+    CAPTURE_LIMIT = 10,
+    CAPTURE_SUCCESS_MESSAGE = 0x300A,
+    CAPTURE_LIMIT_MESSAGE = 0x300B,
+    CAPTURE_UNAVAILABLE_MESSAGE = 0x300C,
+    LEARN_MESSAGE_SOUND = 0x39,
+    SYSTEM_MESSAGE_WINDOW = 7
+};
 
 #ifdef FFX_TARGET_SEP28
 extern char g_MsWeaponDisposeFmt[];
@@ -41,32 +78,32 @@ void MsWeaponDispose(int owner, int slot, int flags, BtlChr *weapon) {
     printf(g_MsWeaponDisposeFmt, chr, weapon->modelId, weapon->motionGroupId, weapon->systemMotionType, weapon->ownsResources, flags);
 #endif
     if (chr != 0) {
-        if (flags & 8) {
+        if (flags & WEAPON_PURGE_PACKET) {
             Ch_ModelPurgePacket(chr, 1);
             weapon->packetPending = 1;
         }
-        if (flags & 1) {
+        if (flags & WEAPON_DISPOSE_CHARACTER) {
             Ch_Dispose(chr);
             weapon->chr = 0;
         }
     }
 #ifdef FFX_BTL_EARLY
-    if (weapon->modelId != 0 && (flags & 2)) {
+    if (weapon->modelId != 0 && (flags & WEAPON_DISPOSE_MODEL)) {
         ChN_DataDispose(weapon->modelId, 0);
         weapon->modelId = 0;
     }
-    if (weapon->motionGroupId != 0 && (flags & 4)) {
+    if (weapon->motionGroupId != 0 && (flags & WEAPON_DISPOSE_MOTION)) {
         ChN_DisposeSystemMGRP(weapon->motionGroupId, weapon->systemMotionType);
         weapon->motionGroupId = 0;
         weapon->motionReady = 0;
     }
 #else
-    if (weapon->motionGroupId != 0 && (flags & 4) && weapon->noDispose == 0) {
+    if (weapon->motionGroupId != 0 && (flags & WEAPON_DISPOSE_MOTION) && weapon->noDispose == 0) {
         ChN_DisposeSystemMGRP(weapon->motionGroupId, weapon->systemMotionType);
         weapon->motionGroupId = 0;
         weapon->motionReady = 0;
     }
-    if (weapon->modelId != 0 && (flags & 2) && weapon->noDispose == 0) {
+    if (weapon->modelId != 0 && (flags & WEAPON_DISPOSE_MODEL) && weapon->noDispose == 0) {
         ChN_DataDispose(weapon->modelId, 0);
         weapon->modelId = 0;
     }
@@ -84,10 +121,10 @@ void MsWeaponDispose(int owner, int slot, int flags, BtlChr *weapon) {
 }
 
 void MsWeaponReadSet(BtlChr *c, int slot, int item) {
-    if (c->effectState == 0) {
-        c->effectState = 8;
+    if (c->effectState == EFFECT_STATE_IDLE) {
+        c->effectState = EFFECT_STATE_WEAPON_MOTION;
         c->weaponReadSlot = slot;
-        c->weaponReadItem = item & 0xFFF;
+        c->weaponReadItem = item & BTL_ROW_MASK;
     }
 }
 
@@ -98,8 +135,8 @@ void MsWeaponRead(int id, int slot, int item) {
 
     id &= 0xFF;
     c = MsGetChr(id);
-    item &= 0xFFF;
-    if (c->effectState == 9) {
+    item &= BTL_ROW_MASK;
+    if (c->effectState == EFFECT_STATE_WEAPON_FADE) {
         u8 *wp = c->params.equipmentIds;
         int old_item;
         int old_mdl;
@@ -115,14 +152,14 @@ void MsWeaponRead(int id, int slot, int item) {
         *wp = item;
         w = MsGetWeapon(id, slot);
         c->effectOverlay = 0;
-        c->effectState = 10;
+        c->effectState = EFFECT_STATE_WEAPON_READ;
         MsSetSaveParam(id);
 #ifdef FFX_TARGET_SEP28
         printf(g_MsWeaponExchangeFmt, old_item, old_mdl, item, new_mdl, w->id, w->chr, w->modelId);
 #endif
         if (old_mdl != new_mdl) {
             c->readPending = 1;
-            MsWeaponDispose(id, slot, 7, w);
+            MsWeaponDispose(id, slot, WEAPON_DISPOSE_CHARACTER | WEAPON_DISPOSE_MODEL | WEAPON_DISPOSE_MOTION, w);
             if (slot == 0) {
                 MsEffectWeaponFree(id);
                 MsSEPchrClear(c, 1);
@@ -163,7 +200,7 @@ int MsEquipmentHasUnmarked(void)
     SaveEquipment *p;
     int i;
 
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++) {
         p = &g_SaveEquipment[i];
         if (p->occupied != 0 && ((p->flags >> 3) & 1) && !((p->flags >> 1) & 1)) {
             return 1;
@@ -177,7 +214,7 @@ int MsEquipmentMarkFirst(int clear)
     SaveEquipment *p;
     int i;
 
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++) {
         p = &g_SaveEquipment[i];
         if (p->occupied != 0 && ((p->flags >> 3) & 1)) {
             if (clear != 0) {
@@ -198,7 +235,7 @@ void MsChangeWeaponInvisible(int id, int hide) {
         int i;
         for (i = 0; i < 2; i++) {
             u8 id = i == 0 ? p->weapon : p->armor;
-            if (id != 0xFF) {
+            if (id != BTL_EMPTY_SLOT) {
                 SaveEquipment *e = MsGetSaveWeapon(id, 0);
                 e->flags = (e->flags & ~2) | ((hide & 1) << 1);
             }
@@ -206,6 +243,7 @@ void MsChangeWeaponInvisible(int id, int hide) {
     }
 }
 
+/* Apply the reward to Wakka's existing equipment slot while preserving its name and wearer. */
 int MsChangeWeaponWakka(int reward) {
     SaveEquipment *p;
     int i;
@@ -213,7 +251,7 @@ int MsChangeWeaponWakka(int reward) {
     u8 occupied;
     u8 equippedBy;
 
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++) {
         p = &g_SaveEquipment[i];
         if (p->occupied != 0 && ((p->flags >> 3) & 1) && !((p->flags >> 1) & 1)) {
             MsFieldItemGetMes(reward);
@@ -233,13 +271,13 @@ int MsChangeWeaponWakka(int reward) {
 }
 
 void MsMemCheckInit(void) {
-    g_BtlMemCheck = 0x40;
+    g_BtlMemCheck = BATTLE_ALLOC_ALIGN;
     g_BtlMemCheckBuf = 0;
 }
 
 void MsMemCheckRegist(void *handle, int size) {
-    size += 0x10;
-    g_BtlMemCheck += ((size + 0x3F) / 64) * 64;
+    size += BATTLE_ALLOC_HEADER;
+    g_BtlMemCheck += ((size + (BATTLE_ALLOC_ALIGN - 1)) / BATTLE_ALLOC_ALIGN) * BATTLE_ALLOC_ALIGN;
 }
 
 void MsMemCheckSum(int budget) {
@@ -249,9 +287,9 @@ void MsMemCheckSum(int budget) {
         MsBattleError(g_MsMemOverErrMsg);
     }
 #endif
-    reserve = budget - g_BtlMemCheck - 0x10;
+    reserve = budget - g_BtlMemCheck - BATTLE_ALLOC_HEADER;
     if (reserve > 0) {
-        reserve = reserve / 64 * 64;
+        reserve = reserve / BATTLE_ALLOC_ALIGN * BATTLE_ALLOC_ALIGN;
         g_BtlMemCheckBuf = (sptr)user_malloc(reserve, 5, g_MsMemReserveLabel, -1);
     }
 #ifdef FFX_TARGET_SEP28
@@ -293,23 +331,24 @@ int MsEffectSignal(int id, int signal, int parameter) {
 #endif
         c->motionSignals |= 1 << signal;
         switch (signal) {
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case SIGNAL_DAMAGE_MOTION:
+        case SIGNAL_CRITICAL_MOTION:
+        case SIGNAL_DAMAGE_POSITIVE:
+        case SIGNAL_DAMAGE_NEGATIVE:
+        case SIGNAL_CRITICAL_POSITIVE:
+        case SIGNAL_CRITICAL_NEGATIVE:
             MsEffectSignalMotion(ch, c, signal);
             break;
-        case 0:
+        case SIGNAL_DAMAGE:
             c->motionSignalCount++;
-        case 9:
+            /* fall through */
+        case SIGNAL_END_HIT:
             MsEffectSignalDamage(ch, c, signal);
             break;
-        case 1:
+        case SIGNAL_HIT:
             MsEffectSignalHit(ch, c);
             break;
-        case 2:
+        case SIGNAL_AVOID:
             MsEffectSignalAvoid(ch, c);
             break;
         }
@@ -329,19 +368,20 @@ void MsEffectSignalDamage(int id, BtlChr *c, int signal) {
     switch (type) {
     case 1:
     case 4:
-        reaction = MsGetDamageResult(id, Battle_FirstSelectedActor(id, -16, 0, 1), &hitFlags, &effectFlags, &pending);
+        reaction = MsGetDamageResult(id, Battle_FirstSelectedActor(id, BTL_SELECT_TARGETS, 0, 1),
+                                     &hitFlags, &effectFlags, &pending);
         if (pending != 0) {
             sound = 0xFF;
             switch (reaction) {
-            case 6:
+            case BTL_REACT_CRITICAL:
                 sound = 0;
                 break;
-            case 4:
+            case BTL_REACT_PHYSICAL_GUARD:
                 sound = 2;
                 break;
-            case 0:
-            case 1:
-            case 17:
+            case BTL_REACT_NONE:
+            case BTL_REACT_EVADE:
+            case REACTION_ALT_EVADE:
                 break;
             default:
                 sound = 1;
@@ -355,13 +395,13 @@ void MsEffectSignalDamage(int id, BtlChr *c, int signal) {
                     MsChrSePlay(id, sound);
                 }
             }
-            if ((hitFlags & 7) != 0 && c->hitEffectOn != 0) {
+            if ((hitFlags & (BTL_DAMAGE_HP | BTL_DAMAGE_MP | BTL_DAMAGE_CTB)) != 0 && c->hitEffectOn != 0) {
                 hitCount = c->effectHitCount;
                 if (hitCount != 0) {
 #ifdef FFX_BTL_LEGACY
-                    if (reaction == 6) {
+                    if (reaction == BTL_REACT_CRITICAL) {
 #else
-                    if (hitFlags & 0x100) {
+                    if (hitFlags & BTL_HIT_CRITICAL) {
 #endif
                         MsEtCriticalEffect(id, 0);
                     }
@@ -369,13 +409,13 @@ void MsEffectSignalDamage(int id, BtlChr *c, int signal) {
                 }
             }
         }
-        if (signal != 0) {
-            if (signal == 9) {
+        if (signal != SIGNAL_DAMAGE) {
+            if (signal == SIGNAL_END_HIT) {
                 c->hitSoundOn = 0;
                 c->hitEffectOn = 0;
             }
         } else if (type == 1) {
-            MsSetDamage(id, -5, 0);
+            MsSetDamage(id, BTL_SELECT_ACTIVE, 0);
         }
         break;
     case 2:
@@ -392,17 +432,17 @@ void MsEffectSignalHit(int id, BtlChr *c) {
     switch (c->commandType) {
     case 1:
     case 4:
-        target = Battle_FirstSelectedActor(id, -16, 0, 1);
+        target = Battle_FirstSelectedActor(id, BTL_SELECT_TARGETS, 0, 1);
         clearBodyHit = 1;
         reaction = MsGetDamageResult(id, target, 0, &out[0], &out[1]);
-        if (out[1] != 0 && (reaction == 1 || reaction == 0x11)) {
+        if (out[1] != 0 && (reaction == BTL_REACT_EVADE || reaction == REACTION_ALT_EVADE)) {
             clearBodyHit = 0;
             if (c->nearMotion != 0) {
                 MsChrSePlay(id, 0x1F);
             } else {
                 MsChrSePlay(id, 3);
             }
-            MsSetDamage(id, -5, -3);
+            MsSetDamage(id, BTL_SELECT_ACTIVE, -3);
         }
         if (clearBodyHit) {
             MsClearBodyHitBits(c->targets);
@@ -417,7 +457,7 @@ void MsEffectSignalAvoid(int id, BtlChr *c) {
     switch (c->commandType) {
     case 1:
     case 4:
-        MsResetAvoidFlag(id, -5);
+        MsResetAvoidFlag(id, BTL_SELECT_ACTIVE);
         break;
     case 2:
         break;
@@ -433,32 +473,32 @@ void MsEffectSignalMotion(int id, BtlChr *c, int signal) {
     switch (type) {
     case 1:
     case 4:
-        reaction = MsGetDamageResult(id, Battle_FirstSelectedActor(id, -16, 0, 1), 0, 0, &pending);
+        reaction = MsGetDamageResult(id, Battle_FirstSelectedActor(id, BTL_SELECT_TARGETS, 0, 1), 0, 0, &pending);
         motion = -1;
-        if (reaction < 0 || (reaction > 1 && reaction != 17)) {
+        if (reaction < 0 || (reaction > BTL_REACT_EVADE && reaction != REACTION_ALT_EVADE)) {
             switch (signal) {
-            case 3:
-                motion = 5;
+            case SIGNAL_DAMAGE_MOTION:
+                motion = BTL_REACT_DAMAGE;
                 break;
-            case 4:
-                motion = 6;
+            case SIGNAL_CRITICAL_MOTION:
+                motion = BTL_REACT_CRITICAL;
                 break;
-            case 5:
-                motion = 13;
+            case SIGNAL_DAMAGE_POSITIVE:
+                motion = BTL_REACT_DAMAGE_POSITIVE;
                 break;
-            case 6:
-                motion = 14;
+            case SIGNAL_DAMAGE_NEGATIVE:
+                motion = BTL_REACT_DAMAGE_NEGATIVE;
                 break;
-            case 7:
-                motion = 15;
+            case SIGNAL_CRITICAL_POSITIVE:
+                motion = BTL_REACT_CRITICAL_POSITIVE;
                 break;
-            case 8:
-                motion = 16;
+            case SIGNAL_CRITICAL_NEGATIVE:
+                motion = BTL_REACT_CRITICAL_NEGATIVE;
                 break;
             }
         }
         if (motion >= 0) {
-            MsSetDamageMotion(id, -5, motion);
+            MsSetDamageMotion(id, BTL_SELECT_ACTIVE, motion);
         }
         break;
     case 2:
@@ -520,11 +560,11 @@ int MsMessageCueProcess(void) {
                 r = TOBtlDrawCaptureMonsterMessageWindow(c->arg0, c->arg1);
                 break;
             case BTL_MSG_LEARN_COMMAND:
-                MsRegSEplay(0xFF, 0x39);
+                MsRegSEplay(BTL_NO_ACTOR, LEARN_MESSAGE_SOUND);
                 r = TOBtlDrawLearningMessageWindow(c->arg0, c->arg1);
                 break;
             case BTL_MSG_LEARN_MODE:
-                MsRegSEplay(0xFF, 0x39);
+                MsRegSEplay(BTL_NO_ACTOR, LEARN_MESSAGE_SOUND);
                 r = TOBtlDrawGetLimitTypeMessageWindow(c->arg0, c->arg1);
                 break;
             case BTL_MSG_PREEMPTIVE:
@@ -548,7 +588,8 @@ int MsMessageCueProcess(void) {
 #else
                 int t = g->messages.remaining;
 #endif
-                if (((g->padButtons & 0x20) && !(g->previousPadButtons & 0x20) && t < g->messages.skipBelow) || t == 0) {
+                if (((g->padButtons & OP_PAD_CIRCLE) && !(g->previousPadButtons & OP_PAD_CIRCLE)
+                     && t < g->messages.skipBelow) || t == 0) {
                     done = 1;
                 }
             }
@@ -580,18 +621,18 @@ int MsSystemMessageOpen(int message) {
 #else
     if (p != 0 && MsGetBattleMessageFlag() != 0) {
 #endif
-        TODrawAMES_CENTERMES(7, (u8 *)p + p[message * 2 + MsGetSaveConfigHiragana()].offset);
+        TODrawAMES_CENTERMES(SYSTEM_MESSAGE_WINDOW, (u8 *)p + p[message * 2 + MsGetSaveConfigHiragana()].offset);
     }
     return 0;
 }
 
 int MsSystemMessageCheck(void) {
     int r = 0;
-    int a = TOGetMessageStatus(7);
+    int a = TOGetMessageStatus(SYSTEM_MESSAGE_WINDOW);
     if (a != 0) {
-        int b = TOGetWindowStatus(7);
+        int b = TOGetWindowStatus(SYSTEM_MESSAGE_WINDOW);
         if (a == 3 && b == 2) {
-            TOCloseMessageWindow(7);
+            TOCloseMessageWindow(SYSTEM_MESSAGE_WINDOW);
         } else {
             r = -1;
         }
@@ -602,12 +643,12 @@ int MsSystemMessageCheck(void) {
 
 int MsGetMonsterCapture(int i)
 {
-    return saveCaptureCounts(&g_SaveData)[i & 0xFFF];
+    return saveCaptureCounts(&g_SaveData)[i & BTL_ROW_MASK];
 }
 
 void MsSetMonsterCheck(int i, u16 *bits)
 {
-    i &= 0xFFF;
+    i &= BTL_ROW_MASK;
     bits[i / 16] |= 1 << (i & 0xF);
 }
 
@@ -623,16 +664,16 @@ u16 *MsGetSaveMonsterDefeat(void)
 
 int AddMonsterCapture(int idx, int delta)
 {
-    int i = idx & 0xFFF;
+    int i = idx & BTL_ROW_MASK;
     int v = 0;
 
-    if (i != 0xFF) {
+    if (i != BTL_EMPTY_SLOT) {
         v = MsGetMonsterCapture(i) + delta;
         if (v < 0) {
             v = 0;
         }
-        if (v > 10) {
-            v = 10;
+        if (v > CAPTURE_LIMIT) {
+            v = CAPTURE_LIMIT;
         }
         saveCaptureCounts(&g_SaveData)[i] = v;
     }
@@ -642,16 +683,16 @@ int AddMonsterCapture(int idx, int delta)
 int MsMonsterCapture(int actor, int id) {
     int r = 0;
     int msg;
-    if (id == 0xFF) {
-        msg = 0x300C;
-    } else if (MsGetMonsterCapture(id) >= 10) {
-        msg = 0x300B;
+    if (id == BTL_EMPTY_SLOT) {
+        msg = CAPTURE_UNAVAILABLE_MESSAGE;
+    } else if (MsGetMonsterCapture(id) >= CAPTURE_LIMIT) {
+        msg = CAPTURE_LIMIT_MESSAGE;
     } else {
         r = 1;
-        msg = 0x300A;
+        msg = CAPTURE_SUCCESS_MESSAGE;
         AddMonsterCapture(id, 1);
     }
-    MsMessageCueRegist(BTL_MSG_CAPTURE, actor, msg, 0x1B, 0x23);
+    MsMessageCueRegist(BTL_MSG_CAPTURE, actor, msg, BTL_MSG_SKIP_BELOW, BTL_MSG_DURATION);
     return r;
 }
 
@@ -678,9 +719,10 @@ int MsRegMotionRead(int a) {
         btl.regMotionFlag = 1;
     } else if (Ch_RegMotionGetExistMem() == 0) {
         btl.regMotionFlag = 0;
-        GetCD()->f10(0x2E);
-        size = ((GetCD()->f14(0) + 0x8F) & 0xFFFFFF80) - 0x10;
-        Sg_MemSetAlign(0x40);
+        GetCD()->f10(COMMON_MOTION_GROUP);
+        /* Round the allocation including its header to a multiple of 128 bytes. */
+        size = ((GetCD()->f14(0) + (BATTLE_ALLOC_HEADER + 127)) & ~127U) - BATTLE_ALLOC_HEADER;
+        Sg_MemSetAlign(BATTLE_ALLOC_ALIGN);
         g_BtlRegMotion = user_malloc(size, 5, g_MsRegMotionMemLabel, -1);
         Ch_RegMotionEntryCache(g_BtlRegMotion);
         GetCD()->readFile(0, g_BtlRegMotion, MsRegMotionReadDone, 0);
@@ -703,14 +745,14 @@ void MsRegMotionDispose(void) {
 
 W5OffTbl *MsSetMotBinAddress(BtlChr *c, int idx)
 {
-    u16 *t = (u16 *)g_BtlMotBin;
+    W5OffTbl *t = g_BtlMotBin;
     void *p = 0;
 
-    if (t != 0 && idx >= 0 && idx < t[0]) {
-        p = (u8 *)t + t[1 + idx];
+    if (t != 0 && idx >= 0 && idx < t->count) {
+        p = (u8 *)t + *(idx + t->off);
     }
     c->motionBinEntry = p;
-    return (W5OffTbl *)t;
+    return t;
 }
 
 /* Motion table of a character: sorted entries, each with the offset of a list of offsets to records. */
@@ -718,6 +760,18 @@ typedef struct MotBinEntry {
     u16 id;
     u16 offset;
 } MotBinEntry;
+
+/* A blend rule lists allowed previous motions first, then exceptions.
+ * The wildcard applies in either list. The first nonzero match wins. */
+typedef struct MotBlendRule {
+    u8 frames;
+    u8 includeCount;
+    u8 excludeCount;
+    u8 pad03;
+    u16 previous[0];
+} MotBlendRule;
+
+enum { MOTION_WILDCARD = 0xFFFF };
 
 /* Dump the motion table. JP retains the traversal without the print calls. */
 void func_001E1C68(BtlChr *chr, int id) {
@@ -746,14 +800,14 @@ void func_001E1C68(BtlChr *chr, int id) {
             p = (u16 *)frames;
             n = *p++;
             for (j = 0; j < n; j++, p++) {
-                u8 *rec = frames + *p;
-                u16 *values = (u16 *)(rec + 4);
+                MotBlendRule *rule = (MotBlendRule *)(frames + *p);
+                u16 *values = rule->previous;
                 int k;
 #ifdef FFX_TARGET_SEP28
-                printf(g_MsMotBinFrameFmt, j, n, rec[0], rec[1], rec[2], *p);
+                printf(g_MsMotBinFrameFmt, j, n, rule->frames, rule->includeCount, rule->excludeCount, *p);
                 printf(g_MsMotBinIndent);
 #endif
-                for (k = 0; k < rec[1]; k++) {
+                for (k = 0; k < rule->includeCount; k++) {
 #ifdef FFX_TARGET_SEP28
                     printf(g_MsMotBinValueFmt, (u8)*values++);
 #endif
@@ -761,7 +815,7 @@ void func_001E1C68(BtlChr *chr, int id) {
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsMotBinRemoveSep);
 #endif
-                for (k = 0; k < rec[2]; k++) {
+                for (k = 0; k < rule->excludeCount; k++) {
 #ifdef FFX_TARGET_SEP28
                     printf(g_MsMotBinValueFmt, (u8)*values++);
 #endif
@@ -809,19 +863,21 @@ int MsMotBinFrame(int unusedId, BtlChr *chr, int motion, int previousMotion)
             offsets = (u16 *)base;
             hi = *offsets++;
             for (i = 0; i < hi; i++, offsets++) {
-                u8 *rec = base + *offsets;
-                u16 *values = (u16 *)(rec + 4);
+                MotBlendRule *rule = (MotBlendRule *)(base + *offsets);
+                u16 *values = rule->previous;
                 int j;
-                for (j = 0; j < rec[1]; j++) {
+                for (j = 0; j < rule->includeCount; j++) {
                     u16 v = *values++;
-                    if (v == 0xFFFF || v == previousMotion) {
-                        ret = rec[0];
+                    if (v == MOTION_WILDCARD || v == previousMotion) {
+                        ret = rule->frames;
                         break;
                     }
                 }
-                for (j = 0; j < rec[2]; j++) {
+                /* The retail reader resumes immediately after a match, even
+                 * if the include list still has entries left. */
+                for (j = 0; j < rule->excludeCount; j++) {
                     u16 v = *values++;
-                    if (v == 0xFFFF || v == previousMotion) {
+                    if (v == MOTION_WILDCARD || v == previousMotion) {
                         ret = 0;
                         break;
                     }

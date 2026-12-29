@@ -69,6 +69,13 @@ enum {
     BTL_MESSAGE_CAPACITY = 4
 };
 
+/* Command, theft and capture messages accept a button press once fewer
+ * than BTL_MSG_SKIP_BELOW frames remain of their standard duration. */
+enum {
+    BTL_MSG_SKIP_BELOW = 27,
+    BTL_MSG_DURATION = 35
+};
+
 typedef struct BattleMessage {
     u8 op;
     u8 skipBelow;
