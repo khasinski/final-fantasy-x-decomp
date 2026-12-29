@@ -21,4 +21,11 @@ Use PCSX2 2.8.2 with a temporary copy of the Europe/Australia disc, a fresh data
 
 Two extended runs with flag 0 held show FINAL FANTASY X INTERNATIONAL at +525 for 662. Both extended runs show GAME OVER on white for 671 and FIN on white for 713 around +352 and +525. The paired controls 670 and 712 instead darken the battle background. FIN alone is ambiguous between languages. The Spanish suffix follows MsSetCountryName mapping language 5 to Spain, the game-over selection of 712 for that language, and the same lettering and banner in the white variant.
 
+The unpacked PAL data also pair 713 with 712. Compare 212,998 bytes at
+offset `0x2508a` in 713 with the same length at `0x25efa` in 712.
+They match exactly (SHA-256 `0fa5e3dadb4042ab7d46f18951172603e41bfd14088f25c8f9c6886a69a35ee9`).
+Neither 670 nor 671 contains this block. Only 712 has a confirmed direct
+selection by language 5. The label for 713 describes the corresponding
+white variant. Its ordinary caller remains unidentified.
+
 The synthetic setup produced missing-character accesses, including TLB warnings on 42, 45, 484, 505 and 540. The emulator limits repeated warnings. Treat bindings in those cases as requested IDs only. Both attempts at 44 trapped at 0x1b02c54. Similar art in named spells or a plausible location in a visual note did not establish a command or story event. The field-specific names avoid those unproven associations.
