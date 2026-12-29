@@ -1875,10 +1875,11 @@ int Native_01c7_GetCdSizeKb(void) {
 }
 
 int Native_01cb_SetKeepBattlePos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
+    int workerId = AtelPopStackInteger(a, ctx);
+    Actor *worker = AtelGetBasicWork(workerId);
 
-    t->flags38.raw |= 4;
-    ATEL_TRACE(g_AtelTraceKeepBattlePos, t->id);
+    worker->flags38.raw |= ATEL_KEEP_BATTLE_POS;
+    ATEL_TRACE(g_AtelTraceKeepBattlePos, worker->id);
     return 1;
 }
 
@@ -1902,7 +1903,7 @@ int Native_01ce_BindEffDrawOn(Actor *a) {
             ATEL_TRACE(g_AtelTraceBindEffect, a->id, a->character);
             op_et_bindeff_draw_on(a->character);
             ATEL_TRACE(g_AtelTraceBindEffectOn, a->id, a->character);
-            a->flags38.raw |= 0x10;
+            a->flags38.raw |= ATEL_BIND_EFFECT;
         }
     }
     return 1;
@@ -1913,7 +1914,7 @@ int Native_01cf_BindEffDrawOff(Actor *a) {
         if (a->character != 0) {
             op_et_bindeff_draw_off(a->character);
             ATEL_TRACE(g_AtelTraceBindEffectOff, a->id, a->character);
-            a->flags38.raw &= ~0x10;
+            a->flags38.raw &= ~ATEL_BIND_EFFECT;
         }
     }
     return 1;
@@ -1922,7 +1923,7 @@ int Native_01cf_BindEffDrawOff(Actor *a) {
 int Native_0205_BindEffWalkOn(Actor *a) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
-            AtelBindEff2On(a, 0);
+            AtelBindEff2On(a, ATEL_EFFECT_WALK);
         }
     }
     return 1;
@@ -1931,7 +1932,7 @@ int Native_0205_BindEffWalkOn(Actor *a) {
 int Native_0206_BindEffWalkOff(Actor *a) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
-            AtelBindEff2OffSome(a, 0);
+            AtelBindEff2OffSome(a, ATEL_EFFECT_WALK);
         }
     }
     return 1;
@@ -1940,7 +1941,7 @@ int Native_0206_BindEffWalkOff(Actor *a) {
 int Native_0207_BindEffBreathOn(Actor *a) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
-            AtelBindEff2On(a, 1);
+            AtelBindEff2On(a, ATEL_EFFECT_BREATH);
         }
     }
     return 1;
@@ -1949,7 +1950,7 @@ int Native_0207_BindEffBreathOn(Actor *a) {
 int Native_0208_BindEffBreathOff(Actor *a) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
-            AtelBindEff2OffSome(a, 1);
+            AtelBindEff2OffSome(a, ATEL_EFFECT_BREATH);
         }
     }
     return 1;
@@ -1958,7 +1959,7 @@ int Native_0208_BindEffBreathOff(Actor *a) {
 int Native_0209_BindEffWaterOn(Actor *a) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
-            AtelBindEff2On(a, 2);
+            AtelBindEff2On(a, ATEL_EFFECT_WATER);
         }
     }
     return 1;
@@ -1967,18 +1968,19 @@ int Native_0209_BindEffWaterOn(Actor *a) {
 int Native_020a_BindEffWaterOff(Actor *a) {
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
-            AtelBindEff2OffSome(a, 2);
+            AtelBindEff2OffSome(a, ATEL_EFFECT_WATER);
         }
     }
     return 1;
 }
 
 int Native_01df_SetKeepBattleMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
+    int workerId = AtelPopStackInteger(a, ctx);
+    Actor *worker = AtelGetBasicWork(workerId);
 
-    if (t->bindingType == ATEL_BIND_CHARACTER) {
-        ATEL_TRACE(g_AtelTraceNoResetMotion, t->id);
-        t->flags38.raw |= 8;
+    if (worker->bindingType == ATEL_BIND_CHARACTER) {
+        ATEL_TRACE(g_AtelTraceNoResetMotion, worker->id);
+        worker->flags38.raw |= ATEL_KEEP_BATTLE_MOTION;
     }
     return 1;
 }
@@ -1989,7 +1991,9 @@ int Native_01d0_SetOwnKeepBattleMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx
 }
 
 void Native_01d1_WaitFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    op->args.v0 = AtelPopStackInteger(a, ctx);
+    int frames = AtelPopStackInteger(a, ctx);
+
+    op->args.v0 = frames;
 }
 
 int Native_01d1_WaitFrames_Poll(Actor *a, AtelOpState *op) {
@@ -2005,107 +2009,110 @@ int Native_01d1_WaitFrames_Poll(Actor *a, AtelOpState *op) {
 
 int Native_01d2_MsgTextMatchesSave(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    SaveData *p = TkGetSaveEventAddress();
-    int v = AtelPopStackInteger(a, ctx);
-    char *s;
-    int r;
+    SaveData *save = TkGetSaveEventAddress();
+    int messageId = AtelPopStackInteger(a, ctx);
+    char *text;
+    int matches;
 
 #ifdef FFX_TARGET_JP
-    s = Msg_Text1(v);
+    text = Msg_Text1(messageId);
 #elif defined(FFX_MSG_EARLY)
-    s = Msg_TextAlt(v);
+    text = Msg_TextAlt(messageId);
 #else
     if (TkGetSaveConfigEnglish()) {
-        s = Msg_Text1(v);
+        text = Msg_Text1(messageId);
     } else {
-        s = Msg_TextAlt(v);
+        text = Msg_TextAlt(messageId);
     }
 #endif
-    r = strcmp(s, p->textEC);
-    if (r != 0) {
-        r = 0;
+    matches = strcmp(text, save->textEC);
+    if (matches != 0) {
+        matches = 0;
     } else {
-        r = 1;
+        matches = 1;
     }
-    ATEL_TRACE(g_AtelTraceMatchesSave, r);
-    return r;
+    ATEL_TRACE(g_AtelTraceMatchesSave, matches);
+    return matches;
 }
 
 int Native_01d3_SetReverbPlaySwitch(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx) != 0;
+    int enabled = AtelPopStackInteger(a, ctx) != 0;
 
-    SndSetReverbPlaySwitch(v);
-    return v;
+    SndSetReverbPlaySwitch(enabled);
+    return enabled;
 }
 
 int Native_01d4_ChrSetEnClip(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int i = AtelPopStackInteger(a, ctx);
+    int enabled = AtelPopStackInteger(a, ctx);
+    int slot = AtelPopStackInteger(a, ctx);
 
-    if (x != 0) {
-        x = 1;
+    if (enabled != 0) {
+        enabled = 1;
     }
-    if (a->attachments.bindings.parts.characters[i] != 0) {
-        if ((a->attachmentMask >> i) & 1) {
-            Ch_EnClip(a->attachments.bindings.parts.characters[i], x);
+    if (a->attachments.bindings.parts.characters[slot] != 0) {
+        if ((a->attachmentMask >> slot) & 1) {
+            Ch_EnClip(a->attachments.bindings.parts.characters[slot], enabled);
         }
     }
-    a->attachments.clipFlags[i].enabled = x;
-    return x;
+    a->attachments.clipFlags[slot].enabled = enabled;
+    return enabled;
 }
 
 int Native_022f_ChrSetVu1Clipmode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int i = AtelPopStackInteger(a, ctx);
+    int mode = AtelPopStackInteger(a, ctx);
+    int slot = AtelPopStackInteger(a, ctx);
 
-    if (x != 0) {
-        x = 1;
+    if (mode != 0) {
+        mode = 1;
     }
-    if (a->attachments.bindings.parts.characters[i] != 0) {
-        if ((a->attachmentMask >> i) & 1) {
-            Ch_Vu1SetClipmode(a->attachments.bindings.parts.characters[i], x);
+    if (a->attachments.bindings.parts.characters[slot] != 0) {
+        if ((a->attachmentMask >> slot) & 1) {
+            Ch_Vu1SetClipmode(a->attachments.bindings.parts.characters[slot], mode);
         }
     }
-    a->attachments.clipFlags[i].mode = x;
-    return x;
+    a->attachments.clipFlags[slot].mode = mode;
+    return mode;
 }
 
 int Native_01d5_CdQueueModuleRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    SysVt *vt = GetCD();
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    SysVt *cd = GetCD();
+    int index = AtelPopStackInteger(a, ctx);
+    int module = AtelPopStackInteger(a, ctx);
 
-    ATEL_TRACE(g_AtelTraceSeekModule, y, x);
-    vt->f88(y, x);
+    ATEL_TRACE(g_AtelTraceSeekModule, module, index);
+    cd->f88(module, index);
     return 1;
 }
 
 int Native_01d6_VoiceGetStreamPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    SysVt *vt = GetCD();
-    int v = AtelPopStackInteger(a, ctx);
-    s32 buf[2];
-    u32 t;
+    SysVt *cd = GetCD();
+    int voice = AtelPopStackInteger(a, ctx);
+    struct { s32 mode, count; } stream;
+    u32 position;
+    int sector;
 
-    Atel_GetVoiceStreamParams(v, &buf[0], &buf[1]);
-    t = SndStreamDVDPos(v);
-    if (t == 0xFFFFFFFF) {
-        v = 0;
+    Atel_GetVoiceStreamParams(voice, &stream.mode, &stream.count);
+    position = SndStreamDVDPos(voice);
+    if (position == 0xFFFFFFFF) {
+        sector = 0;
     } else {
-        v = Atel_StreamSeek(0, &buf[1], &buf[0], v, t);
-        ATEL_TRACE(g_AtelTraceSeekVoice, v);
-        vt->f8C(v);
+        sector = Atel_StreamSeek(0, &stream.count, &stream.mode, voice, position);
+        ATEL_TRACE(g_AtelTraceSeekVoice, sector);
+        cd->f8C(sector);
     }
-    return v;
+    return sector;
 }
 
 int Native_01d7_CdQueueSector(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    SysVt *vt = GetCD();
-    int v = AtelPopStackInteger(a, ctx);
+    SysVt *cd = GetCD();
+    int sector = AtelPopStackInteger(a, ctx);
 
-    ATEL_TRACE(g_AtelTraceSeekSector, v);
-    vt->f8C(v);
-    return v;
+    ATEL_TRACE(g_AtelTraceSeekSector, sector);
+    cd->f8C(sector);
+    return sector;
 }
+
+enum { RUMBLE_SLOTS = 8, RUMBLE_CHANNELS = 2, RUMBLE_MAX = 127 };
 
 s32 Native_01d8_VibrateStartLevel(Actor *actor, AtelOpState *op, ScriptCtx *ctx) {
     s32 duration = AtelPopStackInteger(actor, ctx);
@@ -2114,29 +2121,29 @@ s32 Native_01d8_VibrateStartLevel(Actor *actor, AtelOpState *op, ScriptCtx *ctx)
     s32 channel = AtelPopStackInteger(actor, ctx);
     s32 slot = AtelPopStackInteger(actor, ctx);
 
-    slot = slot < 0 ? 0 : slot > 7 ? 7 : slot;
-    channel = channel < 0 ? 0 : channel > 1 ? 1 : channel;
-    start = start < 0 ? 0 : start > 127 ? 127 : start;
-    target = target < 0 ? 0 : target > 127 ? 127 : target;
+    slot = slot < 0 ? 0 : slot >= RUMBLE_SLOTS ? RUMBLE_SLOTS - 1 : slot;
+    channel = channel < 0 ? 0 : channel >= RUMBLE_CHANNELS ? RUMBLE_CHANNELS - 1 : channel;
+    start = start < 0 ? 0 : start > RUMBLE_MAX ? RUMBLE_MAX : start;
+    target = target < 0 ? 0 : target > RUMBLE_MAX ? RUMBLE_MAX : target;
     Vibrate_StartLevel(slot, channel, start, target, duration);
     return 1;
 }
 
 int Native_01da_VibrateStartLevel3(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int e = AtelPopStackInteger(a, ctx);
-    int d = AtelPopStackInteger(a, ctx);
-    int c = AtelPopStackInteger(a, ctx);
-    int b = AtelPopStackInteger(a, ctx);
+    int duration = AtelPopStackInteger(a, ctx);
+    int target = AtelPopStackInteger(a, ctx);
+    int start = AtelPopStackInteger(a, ctx);
+    int channel = AtelPopStackInteger(a, ctx);
 
-    Vibrate_StartLevel(3, b, c, d, e);
+    Vibrate_StartLevel(3, channel, start, target, duration);
     return 1;
 }
 
 int Native_01db_VibrateStop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int slot = AtelPopStackInteger(a, ctx);
 
-    TkStopVibrate(v);
-    return v;
+    TkStopVibrate(slot);
+    return slot;
 }
 
 int Native_01dc_VibrateStop3(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -2155,7 +2162,9 @@ int Native_01ee_VibrateStop1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 void Native_01dd_VibrateWait3Arg(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    op->args.v0 = AtelPopStackInteger(a, ctx);
+    int slot = AtelPopStackInteger(a, ctx);
+
+    op->args.v0 = slot;
 }
 
 int Native_01dd_VibrateWait3Arg_Poll(Actor *a, AtelOpState *op) {
@@ -2172,17 +2181,19 @@ int Native_01de_VibrateWait3_Poll(Actor *a, AtelOpState *op) {
 }
 
 int Native_01ea_VibrateSetStreamExt(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    AtelSetVibrateStreamExt(AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)));
+    int streamVar = AtelPopStackInteger(a, ctx);
+
+    AtelSetVibrateStreamExt(AtelGetRealVarAdrs(a, streamVar));
     return 1;
 }
 
 int Native_01ec_VibrateSetStream(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    AtelRumbleBank *w = AtelGetCurCtrlWork()->rumbleBank;
+    int effect = AtelPopStackInteger(a, ctx);
+    int slot = AtelPopStackInteger(a, ctx);
+    AtelRumbleBank *bank = AtelGetCurCtrlWork()->rumbleBank;
 
-    if (w != 0) {
-        TkSetVibrateStream(y, x, w);
+    if (bank != 0) {
+        TkSetVibrateStream(slot, effect, bank);
     }
     return 1;
 }
@@ -2198,21 +2209,21 @@ void Native_01ed_DebugHang(Actor *actor, void *op, ScriptCtx *ctx)
 
 int Native_01eb_VibrateSetStreamCommon(Actor *actor, void *op, ScriptCtx *ctx)
 {
-    int value = AtelPopStackInteger(actor,ctx);
+    int effect = AtelPopStackInteger(actor, ctx);
     AtelRumbleBank *bank = TkGetCommonVibrate();
-    TkSetVibrateStream(1, value, bank);
+    TkSetVibrateStream(1, effect, bank);
     return 1;
 }
 
-u8 *AtelGetSaveMes(int x) {
-    return MsMenuGetText(3, x, MsGetSaveConfigHiragana());
+u8 *AtelGetSaveMes(int textId) {
+    return MsMenuGetText(MENU_TEXT_SAVE, textId, MsGetSaveConfigHiragana());
 }
 
 int Native_01d9_SetChr6Name(void) {
 #ifndef FFX_MSG_EARLY
     char buf[256];
 #endif
-    char *s = (char *)AtelGetSaveMes(0x202C);
+    char *name = (char *)AtelGetSaveMes(FIELD_TEXT_RIKKU);
 
 #ifndef FFX_MSG_EARLY
 #ifdef FFX_MSG_US
@@ -2220,21 +2231,21 @@ int Native_01d9_SetChr6Name(void) {
 #else
     if (TkGetSaveConfigEnglish() == 0) {
 #endif
-        Atel_NameToLang1((u8 *)s, buf);
-        s = buf;
+        Atel_NameToLang1((u8 *)name, buf);
+        name = buf;
     }
 #endif
-    strcpy(MsGetSaveChrName(6), s);
+    strcpy(MsGetSaveChrName(BTL_RIKKU), name);
     return 1;
 }
 
 int Native_01e0_ChrSetEffectLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int level = AtelPopStackInteger(a, ctx);
 
     if (a->bindingType == ATEL_BIND_CHARACTER) {
         if (a->character != 0) {
-            Ch_EffectSetEffectLevel(a->character, v);
-            ATEL_TRACE(g_AtelTraceEffectLevel, a->id, v);
+            Ch_EffectSetEffectLevel(a->character, level);
+            ATEL_TRACE(g_AtelTraceEffectLevel, a->id, level);
             return 1;
         }
     }
@@ -2287,47 +2298,52 @@ int Native_01e5_SetHamonColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_01e6_SetHamonFadeLine(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    float f0 = AtelPopStackFloat(a, ctx);
-    float f1 = AtelPopStackFloat(a, ctx);
-    int id = AtelPopStackInteger(a, ctx);
+    float dz = AtelPopStackFloat(a, ctx);
+    float y = AtelPopStackFloat(a, ctx);
+    int type = AtelPopStackInteger(a, ctx);
 
-    yiScreff_setFadeLine(id, f1, f0);
-    ATEL_TRACE(g_AtelTraceHamonLimit, id, f1, f0);
-    return id;
+    yiScreff_setFadeLine(type, y, dz);
+    ATEL_TRACE(g_AtelTraceHamonLimit, type, y, dz);
+    return type;
 }
 
 int Native_01e7_MusicPhraseStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int phrase = AtelPopStackInteger(a, ctx);
+    int track = AtelPopStackInteger(a, ctx);
 
-    SndMusicReplayPointClear(y);
-    SndMusicPhraseStart(y, x);
-    AtelRegistMusicNumber(y);
+    SndMusicReplayPointClear(track);
+    SndMusicPhraseStart(track, phrase);
+    AtelRegistMusicNumber(track);
     return 1;
 }
 
 int Native_01e8_SepClear(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    SndSepClear(AtelPopStackInteger(a, ctx));
+    int sep = AtelPopStackInteger(a, ctx);
+
+    SndSepClear(sep);
     return 1;
 }
 
 float Native_01f0_SetHalfTurnAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    float f = AtelPopStackFloat(a, ctx);
+    float angle = AtelPopStackFloat(a, ctx);
 
-    AtelSetHalfTurnAngle(f);
-    ATEL_TRACE(g_AtelTraceHalfTurn, f);
-    return f;
+    AtelSetHalfTurnAngle(angle);
+    ATEL_TRACE(g_AtelTraceHalfTurn, angle);
+    return angle;
 }
 
 float Native_01f1_GetHalfTurnAngle(void) {
     return AtelGetHalfTurnAngle();
 }
 
+/* The final battle selector has one entry for all three Magus Sisters. */
+enum { SUMMON_HIDDEN, SUMMON_DISABLED, SUMMON_ENABLED };
+
 int Native_01f2_GetSummonJoinMask(void) {
     int mask = 0;
     int i;
 
-    for (i = 8; i < 16; i++) {
+    for (i = BTL_VALEFOR; i <= BTL_MAGUS_FIRST; i++) {
         if (MsGetSavePlyJoin(i)) {
             mask |= 1 << i;
         }
@@ -2343,125 +2359,125 @@ int Native_01f3_SummonChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 #else
     char tmp[32];
 #endif
-    int n = 0;
-    int cnt = 0;
+    int rows = 0;
+    int choices = 0;
     int i;
     AtelVarRef dstVar;
-    int mask1;
-    int mask2;
-    int mask;
+    int totalMask;
+    int currentMask;
+    int visibleMask;
 
     dstVar.id = AtelPopStackInteger(a, ctx);
-    mask1 = AtelPopStackInteger(a, ctx);
-    mask2 = AtelPopStackInteger(a, ctx);
-    ATEL_TRACE(g_AtelTraceSummonCurrentMask, mask2);
-    ATEL_TRACE(g_AtelTraceSummonTotalMask, mask1);
-    mask = mask1 | mask2;
+    totalMask = AtelPopStackInteger(a, ctx);
+    currentMask = AtelPopStackInteger(a, ctx);
+    ATEL_TRACE(g_AtelTraceSummonCurrentMask, currentMask);
+    ATEL_TRACE(g_AtelTraceSummonTotalMask, totalMask);
+    visibleMask = totalMask | currentMask;
 
     dstVar.text = AtelGetRealVarAdrs(a, dstVar.id);
     *dstVar.text = 0;
     strcat(dstVar.text, g_AtelChoiceTextPrefixCode);
-    for (i = 8; i < 16; i++) {
-        int st = 0;
+    for (i = BTL_VALEFOR; i <= BTL_MAGUS_FIRST; i++) {
+        int state = SUMMON_HIDDEN;
 
-        if ((mask >> i) & 1) {
-            st = 1;
-            if ((mask2 >> i) & 1) {
-                ATEL_TRACE(g_AtelTraceSummonMaskBit, st << i);
-                st = 2;
+        if ((visibleMask >> i) & 1) {
+            state = SUMMON_DISABLED;
+            if ((currentMask >> i) & 1) {
+                ATEL_TRACE(g_AtelTraceSummonMaskBit, state << i);
+                state = SUMMON_ENABLED;
             }
         }
-        if (st != 0) {
-            ATEL_TRACE(g_AtelTraceSummonState, i, st);
-            if (n != 0) {
+        if (state != SUMMON_HIDDEN) {
+            ATEL_TRACE(g_AtelTraceSummonState, i, state);
+            if (rows != 0) {
                 strcat(dstVar.text, g_AtelChoiceNewlineCode);
             }
-            switch (st) {
-            case 1:
+            switch (state) {
+            case SUMMON_DISABLED:
                 strcat(dstVar.text, g_AtelChoiceDisabledColorCode);
                 break;
-            case 2:
-                tmp[0] = 0x10;
-                tmp[1] = cnt + '0';
+            case SUMMON_ENABLED:
+                tmp[0] = FIELD_CHOICE_CODE;
+                tmp[1] = choices + '0';
                 tmp[2] = 0;
                 strcat(dstVar.text, g_AtelChoiceEnabledColorCode);
-                cnt++;
+                choices++;
                 strcat(dstVar.text, tmp);
                 break;
             }
-            n++;
+            rows++;
             strcat(dstVar.text, AtelGetSummonNameforFinalBattleSelector(i));
         }
     }
-    return cnt << 8;
+    return choices << FIELD_CHOICE_COUNT_SHIFT;
 }
 
 int Native_01f4_MaskNthBitHigh(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int mask = AtelPopStackInteger(a, ctx);
-    int want = AtelPopStackInteger(a, ctx);
-    int n = 0;
+    int ordinal = AtelPopStackInteger(a, ctx);
+    int found = 0;
     int i;
 
-    for (i = 8; i < 16; i++) {
+    for (i = BTL_VALEFOR; i <= BTL_MAGUS_FIRST; i++) {
         if ((mask >> i) & 1) {
-            if (want == n) {
+            if (ordinal == found) {
                 ATEL_TRACE(g_AtelTraceSummonId, i);
                 return i;
             }
-            n++;
+            found++;
         }
     }
-    ATEL_TRACE(g_AtelTraceSummonInvalid, want, n);
+    ATEL_TRACE(g_AtelTraceSummonInvalid, ordinal, found);
     return -1;
 }
 
 int Native_01f5_MenuSetDummyControlerFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx) != 0;
+    int enabled = AtelPopStackInteger(a, ctx) != 0;
 
-    TkMenuSetDummyControlerFlag(v);
-    return v;
+    TkMenuSetDummyControlerFlag(enabled);
+    return enabled;
 }
 
 int Native_01f6_SetDummyCtrlPending(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int button = AtelPopStackInteger(a, ctx);
 
-    TkMenuSetDummyControlerPending(1 << v);
-    return v;
+    TkMenuSetDummyControlerPending(1 << button);
+    return button;
 }
 
 void Native_0232_PulseDummyCtrlPending(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
-    int m = 1 << v;
+    int button = AtelPopStackInteger(a, ctx);
+    int mask = 1 << button;
 
     op->args.v1 = AbmapGetDummyCtrlPulsePolls();
-    op->args.v0 = m;
+    op->args.v0 = mask;
 }
 
 int Native_0232_PulseDummyCtrlPending_Poll(Actor *a, AtelOpState *op) {
-    int h = op->args.v0;
-    int r;
+    int mask = op->args.v0;
+    int poll;
 
     op->args.v1 -= 1;
-    r = op->args.v1 > 0 ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
-    TkMenuSetDummyControlerPending(h);
-    return r;
+    poll = op->args.v1 > 0 ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+    TkMenuSetDummyControlerPending(mask);
+    return poll;
 }
 
 int Native_01f7_BtlEndMovieFadeout(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
+    int wait = AtelPopStackInteger(a, ctx);
+    int frames = AtelPopStackInteger(a, ctx);
+    int time = AtelPopStackInteger(a, ctx);
 
-    AtelRegistBattleEndMovieFadeout(z, y, x);
+    AtelRegistBattleEndMovieFadeout(time, frames, wait);
     return 0;
 }
 
 int Native_01f9_PartyRemoveClearBit4(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int pcId = AtelPopStackInteger(a, ctx);
 
-    AtelPushStackInteger(a, ctx, v);
+    AtelPushStackInteger(a, ctx, pcId);
     Native_00cb_PartyRemove(a, op, ctx);
-    MsSetSavePlyBit4(v, 0);
+    MsSetSavePlyBit4(pcId, 0);
     return 1;
 }
 
@@ -2474,10 +2490,10 @@ int Native_01fa_GetMenuHelpExtArg(void) {
 }
 
 int Native_01fc_LearnCommand(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int command = AtelPopStackInteger(a, ctx);
+    int character = AtelPopStackInteger(a, ctx);
 
-    return MsSetSaveCommandWithPrefix(y, x, 1);
+    return MsSetSaveCommandWithPrefix(character, command, 1);
 }
 
 void Native_0216_LearnCommandMsg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -2487,17 +2503,17 @@ void Native_0216_LearnCommandMsg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int win = AtelPopStackInteger(a, ctx);
     u8 *mes;
     EvGameState *ev;
-    AtelMessageWindow *eff;
+    AtelMessageWindow *window;
 
     if (MsGetSaveCommand(chr, cmd)) {
-        op->learn.phase = 2;
+        op->learn.phase = REWARD_DONE;
         ATEL_TRACE(g_AtelTraceAlreadyLearned, chr, cmd, cmd);
         return;
     }
-    SndSepPlaySimple(0x80000026);
-    mes = TkBtlEndGetText(0x401E);
+    SndSepPlaySimple(FIELD_REWARD_SOUND);
+    mes = TkBtlEndGetText(FIELD_TEXT_LEARNED);
     ev = AtelGetCurCtrlWork();
-    ev->flags.w |= 0x4000000;
+    ev->flags.w |= ATEL_CTRL_REWARD_MESSAGE;
     TOSetMacroCommandBaseType(win, 0, 0);
     TOSetMacroCommandBaseType(win, 1, 0);
 #if defined(FFX_MSG_US) || defined(FFX_TARGET_SEP28)
@@ -2507,9 +2523,9 @@ void Native_0216_LearnCommandMsg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 #endif
     TOSetMacroCommandNumber(win, 1, (sptr)TkMn2GetCommandName(cmd));
     AtelPushStackInteger(a, ctx, win);
-    AtelPushStackInteger(a, ctx, 0x100);
-    AtelPushStackInteger(a, ctx, 0xD0);
-    AtelPushStackInteger(a, ctx, 4);
+    AtelPushStackInteger(a, ctx, MENU_SCREEN_W / 2);
+    AtelPushStackInteger(a, ctx, MENU_SCREEN_H / 2);
+    AtelPushStackInteger(a, ctx, FIELD_MSG_CENTER);
     Native_0065_MsgSetPos(a, op, ctx);
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0);
@@ -2526,78 +2542,78 @@ void Native_0216_LearnCommandMsg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Native_006a_MsgOpen(a, op, ctx);
     op->learn.command = cmd;
     op->learn.character = chr;
-    op->learn.phase = 0;
+    op->learn.phase = REWARD_WAIT_MESSAGE;
     op->learn.window = win;
     op->learn.wait = 1;
     Atel_UcResume();
-    eff = AtelGetMesWinWork(win);
-    eff->flags |= 0x10;
+    window = AtelGetMesWinWork(win);
+    window->flags |= ATEL_MSG_WAIT;
 }
 
 int Native_0216_LearnCommandMsg_Poll(Actor *a, AtelOpState *op) {
-    int bits = Native_0084_MsgWaitEx_Poll(a, op);
-    int r = 0;
+    int messagePoll = Native_0084_MsgWaitEx_Poll(a, op);
+    int poll = 0;
 
     switch (op->learn.phase) {
-    case 0:
-        if (bits & ATEL_POLL_DONE) {
-            op->learn.phase = 1;
+    case REWARD_WAIT_MESSAGE:
+        if (messagePoll & ATEL_POLL_DONE) {
+            op->learn.phase = REWARD_AFTER_MESSAGE;
         }
         break;
-    case 1:
-        op->learn.phase = 2;
+    case REWARD_AFTER_MESSAGE:
+        op->learn.phase = REWARD_DONE;
         break;
-    case 2:
-        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+    case REWARD_DONE:
+        poll = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
     }
-    return r;
+    return poll;
 }
 
 int Native_0216_LearnCommandMsg_Result(Actor *a, AtelOpState *op) {
-    int h = op->learn.character;
-    int k = op->learn.command;
-    GameFlags *f;
+    int character = op->learn.character;
+    int command = op->learn.command;
+    GameFlags *flags;
 
-    ATEL_TRACE(g_AtelTraceLearnCommand, h, k, k);
-    f = &AtelGetCurCtrlWork()->flags;
-    f->init.rewardMessage = 0;
+    ATEL_TRACE(g_AtelTraceLearnCommand, character, command, command);
+    flags = &AtelGetCurCtrlWork()->flags;
+    flags->init.rewardMessage = 0;
     Atel_UcResume();
-    return MsSetSaveCommandWithPrefix(h, k, 1);
+    return MsSetSaveCommandWithPrefix(character, command, 1);
 }
 
 int Native_01fd_ForgetCommand(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int command = AtelPopStackInteger(a, ctx);
+    int character = AtelPopStackInteger(a, ctx);
 
-    return MsSetSaveCommandWithPrefix(y, x, 0);
+    return MsSetSaveCommandWithPrefix(character, command, 0);
 }
 
 int Native_01fe_GetSaveCommand(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int command = AtelPopStackInteger(a, ctx);
+    int character = AtelPopStackInteger(a, ctx);
 
-    return MsGetSaveCommand(y, x);
+    return MsGetSaveCommand(character, command);
 }
 
 int Native_020c_SetKeepBattlePosParty(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
 
-    AtelGetBasicWork(id)->flags38.raw |= 0x100;
+    AtelGetBasicWork(id)->flags38.raw |= ATEL_KEEP_BATTLE_POS_PARTY;
     AtelPushStackInteger(a, ctx, id);
     return Native_01cb_SetKeepBattlePos(a, op, ctx);
 }
 
 int Native_020b_SetOwnKeepBattlePosParty(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    a->flags38.raw |= 0x100;
+    a->flags38.raw |= ATEL_KEEP_BATTLE_POS_PARTY;
     return Native_01ca_SetOwnKeepBattlePos(a, op, ctx);
 }
 
 int Native_020d_SetSphereMonitor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int monitor = AtelPopStackInteger(a, ctx);
 
-    AtelSetSphereMonitor(v);
-    return v;
+    AtelSetSphereMonitor(monitor);
+    return monitor;
 }
 
 int Native_020e_GetSphereMonitor(void) {
@@ -2605,92 +2621,96 @@ int Native_020e_GetSphereMonitor(void) {
 }
 
 int Native_020f_SetForceBattleMap(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v;
+    int requested = AtelPopStackInteger(a, ctx);
+    int battleMap;
 
-    AtelSetForceBattleMapId(AtelPopStackInteger(a, ctx));
-    v = Atel_GetBattleMapId(AtelGetNowEventJumpMapNo());
-    Enc_ResetAll(v);
-    ATEL_TRACE(g_AtelTraceChangeBattleField, v);
-    return v;
+    AtelSetForceBattleMapId(requested);
+    battleMap = Atel_GetBattleMapId(AtelGetNowEventJumpMapNo());
+    Enc_ResetAll(battleMap);
+    ATEL_TRACE(g_AtelTraceChangeBattleField, battleMap);
+    return battleMap;
 }
 
 int Native_0210_SetHelpEventFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int flag = AtelPopStackInteger(a, ctx);
 
-    AtelSetHelpEventFlag(v, 1);
-    return v;
+    AtelSetHelpEventFlag(flag, 1);
+    return flag;
 }
 
 int Native_023b_GetHelpEventFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetHelpEventFlag(AtelPopStackInteger(a, ctx));
+    int flag = AtelPopStackInteger(a, ctx);
+
+    return AtelGetHelpEventFlag(flag);
 }
 
 int Native_023c_AllHelpEventFlags(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int n = AtelPopStackInteger(a, ctx);
+    int count = AtelPopStackInteger(a, ctx);
     int base = AtelPopStackInteger(a, ctx);
     int i;
 
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < count; i++) {
         if (!AtelGetHelpEventFlag(base + i)) {
             break;
         }
     }
-    return i == n;
+    return i == count;
 }
 
 int Native_0211_ClearHelpEventFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int flag = AtelPopStackInteger(a, ctx);
 
-    AtelSetHelpEventFlag(v, 0);
-    return v;
+    AtelSetHelpEventFlag(flag, 0);
+    return flag;
 }
 
 int Native_0212_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    EvGameState *g = AtelGetCurCtrlWork();
-    float f = AtelPopStackFloat(a, ctx);
+    EvGameState *game = AtelGetCurCtrlWork();
+    float level = AtelPopStackFloat(a, ctx);
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    g->cameraWaterLevel = f;
-    g->flags.init.cameraWater = on;
+    game->cameraWaterLevel = level;
+    game->flags.init.cameraWater = on;
     return on;
 }
 
 int Native_0214_ChrGetOptposElem(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
+    int optPos = AtelPopStackInteger(a, ctx);
+    int workerId = AtelPopStackInteger(a, ctx);
+    Actor *worker = AtelGetBasicWork(workerId);
 
-    if (t->bindingType == ATEL_BIND_CHARACTER) {
-        if (t->character != 0) {
-            return Ch_OptposGetElement(t->character, x, 0);
+    if (worker->bindingType == ATEL_BIND_CHARACTER) {
+        if (worker->character != 0) {
+            return Ch_OptposGetElement(worker->character, optPos, 0);
         }
     }
     return 0;
 }
 
 int Native_0213_ChrGetAttachBone(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int optPos = AtelPopStackInteger(a, ctx);
 
     AtelPushStackInteger(a, ctx, a->id);
-    AtelPushStackInteger(a, ctx, v);
+    AtelPushStackInteger(a, ctx, optPos);
     return Native_0214_ChrGetOptposElem(a, op, ctx);
 }
 
 int Native_0215_SetLegendAbility(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int x = AtelPopStackInteger(a, ctx);
-    int n = AtelPopStackInteger(a, ctx);
+    int level = AtelPopStackInteger(a, ctx);
+    int character = AtelPopStackInteger(a, ctx);
 
-    if (n >= 18) {
+    if (character >= BTL_PLAYER_SLOTS) {
         return 0;
     }
-    if (n < 0) {
+    if (character < 0) {
         return 0;
     }
-    if (x >= 3) {
-        x = 2;
+    if (level >= 3) {
+        level = 2;
     }
-    return TkSetLegendAbility(n, x > 0 ? x : 1);
+    return TkSetLegendAbility(character, level > 0 ? level : 1);
 }
 
 int Native_0217_BtlGetInit(void) {
@@ -2700,85 +2720,92 @@ int Native_0217_BtlGetInit(void) {
 }
 
 int Native_0218_GetMonsterCapture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetMonsterCapture(AtelPopStackInteger(a, ctx));
+    int monster = AtelPopStackInteger(a, ctx);
+
+    return MsGetMonsterCapture(monster);
 }
 
 int Native_0219_AddMonsterCaptureN(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int count = AtelPopStackInteger(a, ctx);
+    int monster = AtelPopStackInteger(a, ctx);
 
-    return AddMonsterCapture(y, x);
+    return AddMonsterCapture(monster, count);
 }
 
-int Native_021a_CheckCaptMonster(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+enum { CAPTURE_GROUP0, CAPTURE_GROUP1, CAPTURE_ALL };
 
-    return AtelCheckCaptMonster(0, y, x, 0);
+int Native_021a_CheckCaptMonster(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    int minimum = AtelPopStackInteger(a, ctx);
+    int group = AtelPopStackInteger(a, ctx);
+
+    return AtelCheckCaptMonster(CAPTURE_GROUP0, group, minimum, 0);
 }
 
 int Native_021b_CheckCaptMonster(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int minimum = AtelPopStackInteger(a, ctx);
+    int group = AtelPopStackInteger(a, ctx);
 
-    return AtelCheckCaptMonster(1, y, x, 0);
+    return AtelCheckCaptMonster(CAPTURE_GROUP1, group, minimum, 0);
 }
 
 int Native_021c_CheckCaptMonster(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelCheckCaptMonster(2, 0, AtelPopStackInteger(a, ctx), 0);
+    int minimum = AtelPopStackInteger(a, ctx);
+
+    return AtelCheckCaptMonster(CAPTURE_ALL, 0, minimum, 0);
 }
 
+/* The September trace identifies the weapon as Wakka's brother's sword. */
 int Native_021d_PrimerHandOut(void) {
-    struct { int count; u8 *name; } buf;
-    u16 *p;
+    struct { int count; u8 *name; } weapons;
+    u16 *ids;
     int i;
-    int r = 0;
+    int equipped = 0;
 
-    p = MsGetSaveWeaponList(0, 0, 0, &buf.count);
-    for (i = 0; i < buf.count; i++, p++) {
-        int id = *p;
+    ids = MsGetSaveWeaponList(BTL_TIDUS, 0, 0, &weapons.count);
+    for (i = 0; i < weapons.count; i++, ids++) {
+        int id = *ids;
 
-        if ((MsGetSaveWeapon(id, &buf.name)->flags >> 3) & 1) {
+        if ((MsGetSaveWeapon(id, &weapons.name)->flags >> 3) & 1) {
             ATEL_TRACE(g_AtelTraceEquipWakka);
-            MsEquipSaveWeapon(0, 0, id);
-            r = 1;
+            MsEquipSaveWeapon(BTL_TIDUS, 0, id);
+            equipped = 1;
             TkMsSetSaveParamAll();
         }
     }
-    return r;
+    return equipped;
 }
 
 int Native_021f_EnableLoveParam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int pcId = AtelPopStackInteger(a, ctx);
 
-    AtelSetLoveParamDisable(v, 0);
-    return v;
+    AtelSetLoveParamDisable(pcId, 0);
+    return pcId;
 }
 
 int Native_0220_DisableLoveParam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int pcId = AtelPopStackInteger(a, ctx);
 
-    AtelSetLoveParamDisable(v, 1);
-    return v;
+    AtelSetLoveParamDisable(pcId, 1);
+    return pcId;
 }
 
 int func_00134EB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int i = AtelPopStackInteger(a, ctx);
+    int wordIndex = AtelPopStackInteger(a, ctx);
 
-    return D_0036E998[i];
+    return D_0036E998[wordIndex];
 }
 
 int func_00134EE0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int i = AtelPopStackInteger(a, ctx);
+    int wordIndex = AtelPopStackInteger(a, ctx);
 
-    return D_0036F0E0[i];
+    return D_0036F0E0[wordIndex];
 }
 
 int Native_0223_SetVibrateConfig(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     u32 *flags = &MsGetSaveMenu()->options.mask;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    *flags = (*flags & ~0x10) | (on << 4);
+    *flags = (*flags & ~(1U << SAVE_OPTION_VIBRATE)) | (on << SAVE_OPTION_VIBRATE);
     TkSetControlerActuatorMode();
     return on;
 }
@@ -2786,72 +2813,77 @@ int Native_0223_SetVibrateConfig(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_0224_GetVibrateConfig(void) {
     SaveMenu *menu = MsGetSaveMenu();
 
-    return (menu->options.flags >> 4) & 1;
+    return (menu->options.flags >> SAVE_OPTION_VIBRATE) & 1;
 }
 
 int Native_0225_ShopSetRatio(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int ratio = AtelPopStackInteger(a, ctx);
 
-    AtelSetShopRatio(v);
-    return v;
+    AtelSetShopRatio(ratio);
+    return ratio;
 }
 
 int Native_0226_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx) != 0;
+    int visible = AtelPopStackInteger(a, ctx) != 0;
 
-    pppFpSetDisp(v);
-    return v;
+    pppFpSetDisp(visible);
+    return visible;
 }
 
 int Native_0229_SetBattleEndElem0Off(Actor *a) {
-    a->flags38.raw |= 0x200;
+    a->flags38.raw |= ATEL_BATTLE_END_ELEM_0_OFF;
     return 1;
 }
 
 int Native_022a_SetBattleEndElem1Off(Actor *a) {
-    a->flags38.raw |= 0x400;
+    a->flags38.raw |= ATEL_BATTLE_END_ELEM_1_OFF;
     return 1;
 }
 
+enum { GRID_START_DELAY, GRID_WAIT_RUNNING, GRID_START_POLLS = 10 };
+
 void Native_022b_WaitAbilityMapStart(Actor *a, AtelOpState *op) {
-    op->args.v0 = 0;
-    op->args.v1 = 10;
+    op->args.v0 = GRID_START_DELAY;
+    op->args.v1 = GRID_START_POLLS;
 }
 
-s32 Native_022b_WaitAbilityMapStart_Poll(s32 arg0, AtelOpState *arg1) {
-    s32 var_16;
-    s32 var_17;
-    s32 var_3;
+s32 Native_022b_WaitAbilityMapStart_Poll(s32 unused, AtelOpState *op) {
+    s32 remaining;
+    s32 phase;
+    s32 poll;
 
-    var_3 = 0;
-    var_17 = arg1->args.v0;
-    var_16 = arg1->args.v1;
-    switch (var_17) {                               /* irregular */
-    case 0:
-        if (var_16 != 0) {
-            var_16 -= 1;
+    poll = 0;
+    phase = op->args.v0;
+    remaining = op->args.v1;
+    switch (phase) {
+    case GRID_START_DELAY:
+        if (remaining != 0) {
+            remaining -= 1;
         } else {
-            var_17 = 1;
+            phase = GRID_WAIT_RUNNING;
         }
         break;
-    case 1:
-        var_3 = (AbmapIsRunning() == 0) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+    case GRID_WAIT_RUNNING:
+        poll = (AbmapIsRunning() == 0) ? 0 : ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
     }
-    arg1->args.v0 = var_17;
-    arg1->args.v1 = var_16;
-    return var_3;
+    op->args.v0 = phase;
+    op->args.v1 = remaining;
+    return poll;
 }
-int Native_022c_MenuSetDummyAnalogControler(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
 
-    TOMenuSetDummyAnalogControler(y, x);
+int Native_022c_MenuSetDummyAnalogControler(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    int value = AtelPopStackInteger(a, ctx);
+    int axis = AtelPopStackInteger(a, ctx);
+
+    TOMenuSetDummyAnalogControler(axis, value);
     return 1;
 }
 
 void Native_022d_WaitPadButton(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    op->args.v0 = AtelPopStackInteger(a, ctx);
+    int mask = AtelPopStackInteger(a, ctx);
+
+    op->args.v0 = mask;
 }
 
 int Native_022d_WaitPadButton_Poll(Actor *a, AtelOpState *op) {
@@ -2861,30 +2893,32 @@ int Native_022d_WaitPadButton_Poll(Actor *a, AtelOpState *op) {
 }
 
 int Native_022e_SetMcfpInWater(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
-    int w = AtelPopStackInteger(a, ctx);
+    int effect3 = AtelPopStackInteger(a, ctx);
+    int effect2 = AtelPopStackInteger(a, ctx);
+    int effect1 = AtelPopStackInteger(a, ctx);
+    int effect0 = AtelPopStackInteger(a, ctx);
 
-    AtelSetMCFPInWater(w, z, y, x);
+    AtelSetMCFPInWater(effect0, effect1, effect2, effect3);
     return 1;
 }
 
 int Native_0230_SetOwnKeepBattleResHide(Actor *a) {
-    a->flags38.raw |= 0x800;
+    a->flags38.raw |= ATEL_KEEP_BATTLE_RESOURCE_HIDE;
     return 1;
 }
 
 int Native_0231_SetKeepBattleResHide(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    AtelGetBasicWork(AtelPopStackInteger(a, ctx))->flags38.raw |= 0x800;
+    int workerId = AtelPopStackInteger(a, ctx);
+
+    AtelGetBasicWork(workerId)->flags38.raw |= ATEL_KEEP_BATTLE_RESOURCE_HIDE;
     return 1;
 }
 
 int Native_0233_SetMainFrameRatio(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int ratioDiff = AtelPopStackInteger(a, ctx);
 
-    TkMn2SetMainFrameRatioDiff(v);
-    return v;
+    TkMn2SetMainFrameRatioDiff(ratioDiff);
+    return ratioDiff;
 }
 
 int Native_0234_FlushAlbhedDic(void) {
@@ -2897,30 +2931,30 @@ int Native_0235_GetAlbhedDicBits(void) {
 }
 
 char *Native_0236_MsgGetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int messageId = AtelPopStackInteger(a, ctx);
 
 #ifndef FFX_TARGET_JP
     if (TkGetSaveConfigEnglish()) {
-        return Msg_Text1(v);
+        return Msg_Text1(messageId);
     }
 #endif
-    return Msg_Text(v);
+    return Msg_Text(messageId);
 }
 
 int Native_0237_BuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    char tmp[4];
-    int cur = -1;
-    int n = 0;
+    char selector[4];
+    int previous = -1;
+    int choices = 0;
     int i;
     AtelVarRef dstVar;
     AtelVarRef srcVar;
-    int mask;
-    int cnt;
+    int enabledMask;
+    int count;
 
     dstVar.id = AtelPopStackInteger(a, ctx);
     srcVar.id = AtelPopStackInteger(a, ctx);
-    mask = AtelPopStackInteger(a, ctx);
-    cnt = AtelPopStackInteger(a, ctx);
+    enabledMask = AtelPopStackInteger(a, ctx);
+    count = AtelPopStackInteger(a, ctx);
 
     dstVar.text = AtelGetRealVarAdrs(a, dstVar.id);
     srcVar.strings = AtelGetRealVarAdrs(a, srcVar.id);
@@ -2928,36 +2962,37 @@ int Native_0237_BuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ATEL_TRACE(g_AtelTraceChoiceList, srcVar.strings);
     *dstVar.text = 0;
     strcat(dstVar.text, g_AtelChoiceTextPrefixCode);
-    for (i = 0; i < cnt; i++) {
-        char *s = *srcVar.strings;
-        int on = (mask >> i) & 1;
+    for (i = 0; i < count; i++) {
+        char *label = *srcVar.strings;
+        int enabled = (enabledMask >> i) & 1;
 
         srcVar.strings++;
-        if (on != cur) {
-            if (on) {
+        if (enabled != previous) {
+            if (enabled) {
                 strcat(dstVar.text, g_AtelChoiceEnabledColorCode);
             } else {
                 strcat(dstVar.text, g_AtelChoiceDisabledColorCode);
             }
         }
-        cur = on;
-        if (on) {
-            tmp[0] = 0x10;
-            tmp[1] = n + '0';
-            tmp[2] = 0;
-            strcat(dstVar.text, tmp);
-            n++;
+        previous = enabled;
+        if (enabled) {
+            selector[0] = FIELD_CHOICE_CODE;
+            selector[1] = choices + '0';
+            selector[2] = 0;
+            strcat(dstVar.text, selector);
+            choices++;
         }
-        strcat(dstVar.text, s);
-        if (i < cnt - 1) {
+        strcat(dstVar.text, label);
+        if (i < count - 1) {
             strcat(dstVar.text, g_AtelChoiceNewlineCode);
         }
     }
     strcat(dstVar.text, g_AtelChoiceEndColorCode);
 #ifndef FFX_TARGET_JP
+    /* Supply the same choices for the alternate text column. */
     strcpy(dstVar.text + strlen(dstVar.text) + 1, dstVar.text);
 #endif
-    return n << 8;
+    return choices << FIELD_CHOICE_COUNT_SHIFT;
 }
 
 #ifndef FFX_PARTIAL_EE
