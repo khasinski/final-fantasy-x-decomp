@@ -11050,7 +11050,11 @@ func_0021BDC0	TOBtlPadScrollNop	ps2	agent-review	high	idle value of the draw han
 func_002204E0	TODrawMenuEnvOnly	ps2	agent-review	high	g_TODrawMenuFuncTable modes 0 and 1: only TOMkpSetEnvScreenScissor
 func_00220608	TODrawMenuMode6Nop	ps2	agent-review	high	empty entry 6 of g_TODrawMenuFuncTable, indexed by g_TODrawMenuMode in TODrawMenu
 func_00220610	TODrawMenuMode2Nop	ps2	agent-review	high	empty entry 2 of g_TODrawMenuFuncTable; TOGetMainMenuDataP switches to mode 2
-func_00220618	TODrawMenuResetOnZero	ps2	agent-review	high	if arg == 0 sets g_TODrawMenuMode and D_00692C3C to 0, undoing the mode 2 switch
+func_00220618	TODrawMenuResetOnZero	ps2	agent-review	high	if arg == 0 sets g_TODrawMenuMode and g_TODrawMenuMode2Flag to 0, undoing the mode 2 switch
+func_002207F0	TOMenuGetMainWorkAdrs	ps2	agent-review	high	returns TO_BUF_MAIN_ADDR
+func_002207F8	TOMenuGetMainWorkSize	ps2	agent-review	high	returns TO_BUF_MAIN_SIZE
+func_00245468	TkMenuGetWorkAdrs	ps2	agent-review	high	returns TO_BUF_TK_MENU_ADDR
+func_0024ECE0	MenuItem_ListNop	ps2	agent-review	high	empty call after refreshing the item or ability list
 func_00220718	TOMenuGetOpenParam	ps2	agent-review	high	returns g_TOMenuOpenParam
 func_00220728	TOMenuToggleOpenParamHigh	ps2	agent-review	high	g_TOMenuOpenParam = (v ^ param) & 0xFFFF0000: toggles high-half bits, clears the low half
 func_00220810	TOMenuGetPacketBuffTmpAdrs	ps2	agent-review	high	0x1D80000, the buffer TOMenuOpenPktBuffTmp sets; cf. TOMenuGetPacketBuffAdrs

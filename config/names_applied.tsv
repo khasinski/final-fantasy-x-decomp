@@ -7467,6 +7467,8 @@
 0x00220728	func_00220728	TOMenuToggleOpenParamHigh	func	game/menu/to/to_menu
 0x00220748	func_00220748	TOMenuQueuePushA	func	game/menu/to/to_menu
 0x00220798	func_00220798	TOMenuQueuePushB	func	game/menu/to/to_menu
+0x002207F0	func_002207F0	TOMenuGetMainWorkAdrs	func	game/menu/to/to_menu_data
+0x002207F8	func_002207F8	TOMenuGetMainWorkSize	func	game/menu/to/to_menu_data
 0x00220800	func_00220800	TOMenuGetHelpWorkAdrs	func	game/menu/to/to_menu_data
 0x00220808	func_00220808	TOMenuGetHelpWorkSize	func	game/menu/to/to_menu_data
 0x00220810	func_00220810	TOMenuGetPacketBuffTmpAdrs	func	game/menu/to/to_menu_data
@@ -8276,6 +8278,7 @@
 0x00244F00	func_00244F00	TkMenuPause	func	game/menu/tk/tkmenuctrl
 0x002452A0	func_002452A0	TkMenuStart	func	game/menu/tk/tkmenuctrl
 0x00245450	func_00245450	AtelInitTotalMenuHookStub	func	game/menu/tk/tkmenuctrl
+0x00245468	func_00245468	TkMenuGetWorkAdrs	func	game/menu/tk/tkmenuctrl
 0x00245470	func_00245470	TOMenuGetDBuffDC	func	game/menu/tk/tkmenuctrl
 0x002454B0	func_002454B0	TOMenuGetFirstReadEndFlag	func	game/menu/tk/tkmenuctrl
 0x002454C0	func_002454C0	TkMenuGetSaveFileBuffer	func	game/menu/tk/tk_draw
@@ -8501,6 +8504,7 @@
 0x0024EC78	func_0024EC78	MenuAbility_EntryUsable	func	game/menu/tk/tk_item
 0x0024EC90	func_0024EC90	TkMenuItemClearTargetWindow	func	game/menu/tk/tk_item
 0x0024ECB8	func_0024ECB8	TkMenuItemClearListWindow	func	game/menu/tk/tk_item
+0x0024ECE0	func_0024ECE0	MenuItem_ListNop	func	game/menu/tk/tk_item
 0x0024ECE8	func_0024ECE8	MenuItem_DrawListRow	func	game/menu/tk/tk_item
 0x0024EFC8	func_0024EFC8	MenuItem_DrawListCursor	func	game/menu/tk/tk_item
 0x0024F0E0	func_0024F0E0	MenuItem_ListWindowDraw	func	game/menu/tk/tk_item
@@ -12166,6 +12170,7 @@
 0x003249AC	D_003249AC	g_TOBtlInfoWinOpen	data	data
 0x003249AD	D_003249AD	g_TOBtlInfoWinMesOpen	data	data
 0x003249AE	D_003249AE	g_TOBtlWakkaLimitWinState	data	data
+0x003249B4	D_003249B4	g_TOBtlPadScrollKeepStart	data	data
 0x003249B8	D_003249B8	g_TOBtlCursorQueueCount	data	data
 0x003249C0	D_003249C0	g_TOBtlMenuWindowStack	data	data
 0x00325020	D_00325020	g_BtlActionDepth	data	data
@@ -12239,6 +12244,8 @@
 0x00325BF0	D_00325BF0	g_TkMenuNameEntryCursorTableJp	data	data
 0x00325C20	D_00325C20	g_TkMenuNameEntryCursorTableNoCharJp	data	data
 0x00325C38	D_00325C38	g_TkMenuNameEntryCursorTableNoCharIntl	data	data
+0x00325C48	D_00325C48	g_TkMenuNameEntryKeyPage1	data	data
+0x00325C70	D_00325C70	g_TkMenuNameEntryKeyPage0	data	data
 0x00325C98	D_00325C98	g_TkMenuNameEntryKeyPage2	data	data
 0x00325CC0	D_00325CC0	g_TkMenuNameEntryKeysIntl	data	data
 0x00325D00	D_00325D00	g_TkMenuNameEntryKeysJpEnglish	data	data
@@ -13524,6 +13531,7 @@
 0x005710C8	D_005710C8	g_TOBtlLuluLimitSeqBlulu2	data	rodata
 0x005710D0	D_005710D0	g_TOBtlLuluLimitSeqBgoodl	data	rodata
 0x00571138	D_00571138	g_TOBtlWakkaLimitSeqBwakk	data	rodata
+0x00571140	D_00571140	g_TOBtlPadScrollData	data	rodata
 0x00571148	D_00571148	g_TOBtlTargetPadMasks	data	rodata
 0x00571178	D_00571178	g_TOBtlActiveChrCursorSeqDum75	data	rodata
 0x00571180	D_00571180	g_TOBtlActiveChrCursorSeqDum76	data	rodata
@@ -14955,6 +14963,7 @@
 0x00692020	D_00692020	g_TOBtlEnemyCount	data	bss
 0x00692028	D_00692028	g_TOBtlEnemyIds	data	bss
 0x00692038	D_00692038	g_TOBtlActiveChrMask	data	bss
+0x00692040	D_00692040	g_TOBtlCastCostWork	data	bss
 0x00692046	D_00692046	g_TOBtlReservedMp	data	bss
 0x00692050	D_00692050	g_TOBtlDamageGlyphs	data	bss
 0x00692450	D_00692450	g_TOBtlDamageGlyphCount	data	bss
@@ -15041,6 +15050,7 @@
 0x00692BFC	D_00692BFC	g_TOBtlActiveChrCursorColorD	data	bss
 0x00692C00	D_00692C00	g_TOMenuQueueA	data	bss
 0x00692C20	D_00692C20	g_TOMenuQueueB	data	bss
+0x00692C3C	D_00692C3C	g_TODrawMenuMode2Flag	data	bss
 0x00692CF0	D_00692CF0	g_TOMenuDBuffDc	data	bss
 0x00693030	D_00693030	g_TOMenuDrawBuffIdx	data	bss
 0x00693088	D_00693088	g_TOMenuOpenParam	data	bss

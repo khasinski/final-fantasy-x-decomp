@@ -736,6 +736,7 @@ D_003249AB	g_TOBtlHelpWinOpenFlag	ps2	agent-review	high	1 in TOBtlOpenHelpWin, 0
 D_003249AC	g_TOBtlInfoWinOpen	ps2	agent-descr	high	toggled in TOBtlCtrlInfoWin, gates draw
 D_003249AD	g_TOBtlInfoWinMesOpen	ps2	agent-descr	high	toggled in TOBtlCtrlInfoWinMes
 D_003249AE	g_TOBtlWakkaLimitWinState	ps2	agent-descr	high	open/close/status of Wakka limit window
+D_003249B4	g_TOBtlPadScrollKeepStart	ps2	agent-review	high	nonzero skips updating g_TOBtlPadScrollStart on downward scroll
 D_003249B8	g_TOBtlCursorQueueCount	ps2	agent-review	high	entries used in the 4-slot queue D_00692928; reset after TOBtlDrawCursorQueue
 D_003249C0	g_TOBtlMenuWindowStack	ps2	agent-descr	high	BattleMenuWindow[8] indexed by g_BtlActionDepth
 D_00325020	g_BtlActionDepth	ffxsym	agent-pc	high	pc@0x23cc092 command-window level; TOBtlSetPrevAction/SetNextAction use it
@@ -809,6 +810,8 @@ D_00325BD8	g_TkMenuNameEntryCursorTableIntl	ps2	agent-review	high	ROM: 4 entries
 D_00325BF0	g_TkMenuNameEntryCursorTableJp	ps2	agent-review	high	ROM: 4 entries, not longer than 325BD8; used when TOGetFFXLang()==0 && func_001BD360()==0
 D_00325C20	g_TkMenuNameEntryCursorTableNoCharJp	ps2	agent-review	high	MenuItem_CursorTable for character id < 0; sibling of g_MenuItemCursorTableJp
 D_00325C38	g_TkMenuNameEntryCursorTableNoCharIntl	ps2	agent-review	high	MenuItem_CursorTable for character id < 0; sibling of g_MenuItemCursorTableIntl
+D_00325C48	g_TkMenuNameEntryKeyPage1	ps2	agent-review	high	second pointer in g_TkMenuNameEntryKeyPageTable
+D_00325C70	g_TkMenuNameEntryKeyPage0	ps2	agent-review	high	first pointer in g_TkMenuNameEntryKeyPageTable
 D_00325C98	g_TkMenuNameEntryKeyPage2	ps2	agent-review	high	key-row mes ids; ROM g_TkMenuNameEntryKeyPageTable[2] points here
 D_00325CC0	g_TkMenuNameEntryKeysIntl	ps2	agent-review	high	key-row mes ids when TOGetFFXLang() != 0
 D_00325D00	g_TkMenuNameEntryKeysJpEnglish	ps2	agent-review	high	key-row mes ids when language is 0 but English text is on
@@ -2088,6 +2091,7 @@ D_005710C0	g_TOBtlLuluLimitSeqBlulu	ps2	agent-review	high	seq scene key 'blulu',
 D_005710C8	g_TOBtlLuluLimitSeqBlulu2	ps2	agent-review	high	seq scene key 'blulu2', TOBtlCtrlLuluLimitWindow
 D_005710D0	g_TOBtlLuluLimitSeqBgoodl	ps2	agent-review	high	seq scene key 'bgoodl', TOBtlCtrlLuluLimitWindow
 D_00571138	g_TOBtlWakkaLimitSeqBwakk	ps2	agent-review	high	seq scene key 'bwakk', TOBtlOpen/CloseWakkaLimitWindow
+D_00571140	g_TOBtlPadScrollData	ps2	agent-review	high	BtlPadScrollData copied by both battle pad scroll handlers
 D_00571148	g_TOBtlTargetPadMasks	ps2	agent-review	high	pad masks [cursor type][prev, next, switch side, switch side] in _TOBtlGetTargetPad
 D_00571178	g_TOBtlActiveChrCursorSeqDum75	ps2	agent-review	high	seq colour key 'dum75' -> g_TOBtlActiveChrCursorColorA
 D_00571180	g_TOBtlActiveChrCursorSeqDum76	ps2	agent-review	high	seq colour key 'dum76' -> g_TOBtlActiveChrCursorColorB
@@ -3502,6 +3506,7 @@ D_00692010	g_TOBtlAllyIds	ps2	agent-descr	high	ally id list from save window 9
 D_00692020	g_TOBtlEnemyCount	ps2	agent-descr	high	count of enemy ids in list
 D_00692028	g_TOBtlEnemyIds	ps2	agent-descr	high	enemy id list from save window 0xB
 D_00692038	g_TOBtlActiveChrMask	ps2	agent-descr	high	|= 1<<id in SetBtlActiveChr
+D_00692040	g_TOBtlCastCostWork	ps2	agent-review	high	four halfwords cleared together, last is g_TOBtlReservedMp
 D_00692046	g_TOBtlReservedMp	ps2	agent-review	high	MP of the first command of a double cast; added to the cost in MsCheckUseCommand
 D_00692050	g_TOBtlDamageGlyphs	ps2	agent-descr	high	queue of 64 damage glyph entries
 D_00692450	g_TOBtlDamageGlyphCount	ps2	agent-descr	high	count of queued damage glyphs
@@ -4320,6 +4325,7 @@ D_00580E6C	g_TkCycleCounter	ps2	agent-review	high	Counter that goes up by 0x14 t
 D_00580E70	g_TkCycleStepCount	ps2	agent-review	high	Incremented once per call of func_00125520, the function that steps the cycle counter (tklib.c:682), cleared in TkInitWork (:706). No other use; the name states only this.
 D_00692C00	g_TOMenuQueueA	ps2	agent-review	high	four-entry queue (count, h[4], w[4]) filled only by TOMenuQueuePushA (to_menu.c:313-318), count reset in TOMenuInit (:14); nothing reads the entries
 D_00692C20	g_TOMenuQueueB	ps2	agent-review	high	second queue of the same form, filled only by TOMenuQueuePushB (to_menu.c:324-329), count reset in TOMenuInit (:15)
+D_00692C3C	g_TODrawMenuMode2Flag	ps2	agent-review	high	set alongside draw mode 2 and cleared by TODrawMenuResetOnZero
 D_006F2D10	g_GsEnvZbufEntry	ps2	agent-review	high	Symbol of the main program inside g_GsEnvInitPacket (0x006F2CE0) at +0x30 = member zbuf (gs_env.h), here its data half, copied to the draw context (group11/09470_vitality/overlay_visit.c:220). Same symbol and name as L043-028 (accepted); form of g_GsEnvFrameEntry (+0x20).
 D_006F2E50	g_OpInitOneVec	ps2	agent-review	high	float[4] set to (1, 1, 1, 1) in ops_init_draw_work (op_ot.c:79-82), the only reference in the main ELF. The name states only its value, like g_OpInitUnitMatrices and g_OpInitDrawColor, which the same function sets.
 D_00703E24	g_OpusOverlayOef2Hdr	ps2	agent-review	high	Resident 0x00703E24 = field ovl (+4) of g_OpusHandlePool (0x00703E20): the OEF2 header of the loaded overlay, set in shared/script/opus/debug_script_start.inc.c; here chunk 8 is searched for a particle config (init_e.c:13-18). shared/script/opus/runtime.inc.c reads the same as g_OpusHandlePool.ovl. Form as its neighbour g_OpEtEncountOef2Hdr (0x00703E28).

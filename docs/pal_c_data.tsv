@@ -281,8 +281,8 @@ game/menu/tk/tk_name	g_TkMenuNameEntryCursorTableIntl	0x325bd8	20	0	10	20L	20L	2
 game/menu/tk/tk_name	g_TkMenuNameEntryCursorTableJp	0x325bf0	20	0	12	20L	20L	20L	20-	20-	20-	20-	20-	20L
 game/menu/tk/tk_name	g_TkMenuNameEntryCursorTableNoCharJp	0x325c20	24	0	13	24L	24L	24L	24L	24L	24L	24L	12P 12-	24L
 game/menu/tk/tk_name	g_TkMenuNameEntryCursorTableNoCharIntl	0x325c38	16	0	7	16L	16L	16L	16-	16-	16-	16-	12P 4-	16L
-game/menu/tk/tk_name	D_00325C48	0x325c48	38	0	36	38L	38L	38L	38L	38L	38L	38L	38L	38L
-game/menu/tk/tk_name	D_00325C70	0x325c70	38	0	36	38L	38L	38L	38L	38L	38L	38L	38L	38L
+game/menu/tk/tk_name	g_TkMenuNameEntryKeyPage1	0x325c48	38	0	36	38L	38L	38L	38L	38L	38L	38L	38L	38L
+game/menu/tk/tk_name	g_TkMenuNameEntryKeyPage0	0x325c70	38	0	36	38L	38L	38L	38L	38L	38L	38L	38L	38L
 game/menu/tk/tk_name	g_TkMenuNameEntryKeyPage2	0x325c98	38	0	36	38L	38L	38L	24P 14-	24P 14-	24P 14-	24P 14-	24P 14-	38L
 game/menu/tk/tk_name	g_TkMenuNameEntryKeysIntl	0x325cc0	62	0	60	62L	62L	62L	62L	62L	62L	62L	62-	62L
 game/menu/tk/tk_name	g_TkMenuNameEntryKeysJpEnglish	0x325d00	38	0	36	38L	38L	38L	38-	38-	38-	38-	38-	38L
