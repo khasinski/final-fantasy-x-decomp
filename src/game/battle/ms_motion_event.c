@@ -523,8 +523,8 @@ int MsMessageCueRegist(int op, int subject, int detail, int skipBelow, int durat
         r = 1;
         c = &btl.messages.entries[(btl.messages.head + btl.messages.count) % BTL_MESSAGE_CAPACITY];
         c->op = op;
-        c->arg0 = subject;
-        c->arg1 = detail;
+        c->subject = subject;
+        c->detail = detail;
         c->skipBelow = skipBelow;
         c->duration = duration;
         btl.messages.count++;
@@ -546,26 +546,26 @@ int MsMessageCueProcess(void) {
             r = -1;
             switch (c->op) {
             case BTL_MSG_COMMAND:
-                r = TOBtlDrawStdChrNameMessageWindow(c->arg0, c->arg1);
+                r = TOBtlDrawStdChrNameMessageWindow(c->subject, c->detail);
                 break;
             case BTL_MSG_STOLEN_ITEM:
-                r = TOBtlDrawGetItemMessageWindow(c->arg0, c->arg1);
+                r = TOBtlDrawGetItemMessageWindow(c->subject, c->detail);
                 break;
 #ifndef FFX_BTL_EARLY
             case BTL_MSG_STOLEN_GIL:
-                r = TOBtlDrawGetMoneyMessageWindow(c->arg0);
+                r = TOBtlDrawGetMoneyMessageWindow(c->subject);
                 break;
 #endif
             case BTL_MSG_CAPTURE:
-                r = TOBtlDrawCaptureMonsterMessageWindow(c->arg0, c->arg1);
+                r = TOBtlDrawCaptureMonsterMessageWindow(c->subject, c->detail);
                 break;
             case BTL_MSG_LEARN_COMMAND:
                 MsRegSEplay(BTL_NO_ACTOR, LEARN_MESSAGE_SOUND);
-                r = TOBtlDrawLearningMessageWindow(c->arg0, c->arg1);
+                r = TOBtlDrawLearningMessageWindow(c->subject, c->detail);
                 break;
             case BTL_MSG_LEARN_MODE:
                 MsRegSEplay(BTL_NO_ACTOR, LEARN_MESSAGE_SOUND);
-                r = TOBtlDrawGetLimitTypeMessageWindow(c->arg0, c->arg1);
+                r = TOBtlDrawGetLimitTypeMessageWindow(c->subject, c->detail);
                 break;
             case BTL_MSG_PREEMPTIVE:
                 r = TOBtlDrawFirstStrikePlayerMessageWindow();

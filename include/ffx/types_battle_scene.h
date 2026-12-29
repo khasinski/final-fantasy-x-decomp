@@ -82,11 +82,11 @@ typedef struct BattleMessage {
     u8 duration;
     u8 pad3;
 #ifdef FFX_BTL_LEGACY
-    u16 arg0;
-    s16 arg1;
+    u16 subject;
+    s16 detail;
 #else
-    s32 arg0;
-    s32 arg1;
+    s32 subject;
+    s32 detail;
 #endif
 } BattleMessage;
 
