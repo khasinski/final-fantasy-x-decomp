@@ -68,11 +68,13 @@ void MsCameraInit(void)
         scr->f38 = (float)g_MsScreenWidth;
         scr->f3C = (float)g_MsScreenHeight;
         for (k = 0; k < 2; k++) {
-            u8 *p = (u8 *)&ms_screen[i] + k * 0x10;
-            *(float *)(p + 0x48) = (float)g_MsScreenWidth;
-            *(float *)(p + 0x4C) = (float)g_MsScreenHeight;
-            *(float *)(p + 0x88) = (float)g_MsScreenWidth;
-            *(float *)(p + 0x8C) = (float)g_MsScreenHeight;
+            /* The EE loop advances one shared row address by four floats.
+             * Indexing both arrays separately changes the induction variable. */
+            u8 *row = (u8 *)&ms_screen[i] + k * sizeof(scr->current[0]);
+            ((float *)(row + offsetof(MsScreen, current)))[2] = g_MsScreenWidth;
+            ((float *)(row + offsetof(MsScreen, current)))[3] = g_MsScreenHeight;
+            ((float *)(row + offsetof(MsScreen, base)))[2] = g_MsScreenWidth;
+            ((float *)(row + offsetof(MsScreen, base)))[3] = g_MsScreenHeight;
         }
         MsSetScreen(i, 512.0f, 0.8f, 14.0f / 15.0f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 65536.0f);
     }
@@ -254,10 +256,13 @@ void MsCameraProcess(void)
                         for (m = 0; m < 3; m++) {
                             if (rec->shake[m].mode != 0) {
                                 MsShakeParam *sp = &rec->shake[m];
-                                float *shake = &rec->v90[m];
-
-                                MsCameraShakeProcess(sp, shake, shake[4]);
-                                shake[4] += shake[8];
+                                /* A shared axis index keeps the EE spill order across the call. */
+                                u8 *axis = (u8 *)rec + m * sizeof(float);
+                                float *offset = (float *)(axis + offsetof(MsCameraTrack, v90));
+                                float *phase = (float *)(axis + offsetof(MsCameraTrack, shakePhase));
+                                float *step = (float *)(axis + offsetof(MsCameraTrack, shakeStep));
+                                MsCameraShakeProcess(sp, offset, *phase);
+                                *phase += *step;
                             }
                         }
                         MsAddPoint(rec->v10, rec->v20, rec->v90);
@@ -703,22 +708,20 @@ void MsCameraSetSpline(s32 h, s32 which, ScriptSpline *var, float x, float y, s3
     MsCameraTrack *record;
     s32 current;
 
-    if ((MsCameraIDcheck((u32) h) != 0) && (var != 0))
-    {
+    if (MsCameraIDcheck(h) && var != 0) {
         which &= 1;
         state = &g_MsCameras[h & 0xFF];
         record = &state->rec[which];
-        area = &record->area[(s32) (h & 0xFF00) >> 8];
+        area = &record->area[(h & 0xFF00) >> 8];
         area->obj = var;
         area->b02 = 0xE;
-        area->b1C = (u8) n;
+        area->b1C = n;
         area->f68 = x;
         area->f6C = y;
         area->b07 = 0;
         area->b00 = 0;
         current = MsCameraGetID(h);
-        if (current == h)
-        {
+        if (current == h) {
             MsCameraSplineMove(current, which, state, record, area);
             MsSetCheckChange(current, which, 0, 0);
         }
@@ -742,7 +745,7 @@ void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *
         area->f68 = 1.0f;
         done = 1;
     }
-    c = *(s8 *)&area->b1C;
+    c = area->b1C;
     if ((c & 3) == 3) {
         /* the four spline functions are called without a prototype: the float goes as a double */
         EE_PROTO(int (*)(float *, Vec4 *, int, double), TkMtCalcSpline3)(pos, area->obj->points, area->obj->count, area->f68);
@@ -798,7 +801,7 @@ void MsCameraSetSpline2(int h, int which, ScriptSpline *var, int n) {
 
 void MsCameraSplinePos(int id, int which, MsCameraTrack *rec, MsCameraArea *area, MsCameraArea *area2) {
     float pos[4];
-    int c = *(s8 *)&area->b1C;
+    s8 c = area->b1C;
 
     if ((c & 3) == 3) {
         /* called without a prototype: the float goes as a double */
@@ -1706,7 +1709,7 @@ int Cam_IsMoving(int a, int which)
             break;
         }
     }
-    if (*((u8 *)rec + 2) != 0) {
+    if (rec->b2 != 0) {
         ret |= 2;
     }
     if (area->b02 == 0xE) {
@@ -2211,6 +2214,7 @@ void MsScreenFocusResetAll(void) {
 int MsGetChrBit(int a, int b, int c, int d);
 void MsCameraSetBtl(u32 h, int which, int a2, int mode, int a4, int a5, float f0, float f1, float f2, float f3) {
     if (MsCameraIDcheck(h) != 0) {
+        /* Signed shift in the original slot lookup. */
         int sub = (int)(h & 0xFF00) >> 8;
         int idx;
         int ow;
