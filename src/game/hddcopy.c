@@ -107,11 +107,11 @@ s64 hdd_head_sectors(s32 arg0) {
 int hdd_head_init(void)
 {
     int i;
-    u8 *cfg = TkGetFFXCofingAdrs() + 0x11;
+    u8 *discOnly = ((FfxConfig *)TkGetFFXCofingAdrs())->discOnlyGroups;
     HddHead *r = g_HddHeads;
 
     for (i = 0; i < 50; i++, r++) {
-        int bit = cfg[i / 8] & (1 << (i & 7));
+        int bit = discOnly[i / 8] & (1 << (i & 7));
         hdd_rmode_set(i, bit == 0);
         r->size = (s64)g_HddModuleSectorCounts[i] << 11;
         g_CdSys.selectGroup(i);

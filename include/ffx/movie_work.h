@@ -74,19 +74,19 @@ int yiOmd_BuildInBounds(struct YiRenderWork *s, void *buf, u32 size, void *aux, 
 /* c_159A88 */
 extern s8 g_MovieIdCdTable[];
 extern const u8 g_YiAsciiFont8x16[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
-void MovieClearFlags(int v);
-void SndSetStraightStreamVolumeDirect(int a);
-void SndDataSendStraightStream(void *a, void *b, void *c, int d);
+void MovieClearFlags(int bits);
+void SndSetStraightStreamVolumeDirect(int volume);
+void SndDataSendStraightStream(void *pcm, void *ac3, void *unused, int block);
 
 /* c_15ACC0 */
 extern s8 g_MovieCdReadPending;
 int MovieCdGetReadStatus(void);
-void CdReadSectors(int a, int n, sptr buf, sceCdRMode *mode, struct MovieStrWork *s);
-int hdd_MovieDiscWait(int a, struct MovieStrWork *s);
-int func_206C650(int a, struct MovieStrWork *s); /* DEBT(NAME): target outside the main image */
+void CdReadSectors(int sector, int sectors, sptr buf, sceCdRMode *mode, struct MovieStrWork *s);
+int hdd_MovieDiscWait(int drawing, struct MovieStrWork *s);
+int func_206C650(int drawing, struct MovieStrWork *s); /* DEBT(NAME): target outside the main image */
 int hdd_DiskChangedCached(struct MovieStrWork *s);
-int hdd_StreamRead(int n, u8 *buf, int *out, struct MovieStrWork *s);
-void audioDma(s16 *buf, void *sub, struct MovieStrWork *s);
+int hdd_StreamRead(int bytes, u8 *dst, int *offset, struct MovieStrWork *s);
+void audioDma(s16 *pcm, void *ac3, struct MovieStrWork *s);
 int sceCdStatus(void);
 int sceCdDiskReady(int a);
 void read_err_disp_set(u8 v);
@@ -99,7 +99,7 @@ extern int g_MovieCdReqLsn;
 extern int g_MovieCdLastLsn;
 extern int g_MovieCdReqSectors;
 extern int g_MovieCdLastSectors;
-void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, struct MovieStrWork *s);
+void AudioDecodeBlocks(u8 *src, u8 *dst, u8 *ac3, struct MovieStrWork *s);
 /* IPU scratchpad layout initialized by IpuInitBlockPointers. */
 typedef struct MovWork {
     u8 *blk[4];

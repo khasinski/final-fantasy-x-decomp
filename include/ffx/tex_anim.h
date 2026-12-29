@@ -95,7 +95,7 @@ extern u8 g_CdRetryReadMode[];
 int MovieCdGetReadStatus(void);
 int sceCdDiskReady(int a);
 s32 sceCdBreak(void);
-int CdReadDirect(s32 a, s32 b, void *buf, void *d);
+int CdReadDirect(s32 sector, s32 size, void *dst, void *mode);
 
 /* ---- c_16BB88 (HelpMem_Free) ---- */
 extern s32 g_HelpMemUsed;

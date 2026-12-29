@@ -179,7 +179,7 @@ typedef struct CdReadRequest {
     s32 file_type;
     s32 stored_size;
     s8 kind, active, cancel, compressed;
-    s8 b34;
+    s8 unused34;
     u8 pad35[3];
 } CdReadRequest;
 
@@ -235,6 +235,18 @@ typedef struct SysVt {
 } SysVt;
 
 enum { CD_MODE_PC, CD_MODE_DISC };
+
+/* A word of SysVt.fat: the first sector of a file, two flags and the unused space of its last sector in units of 8 bytes.
+ * The size of a file follows from the sector of the next one. */
+#define CD_FAT_SECTOR(word) ((word) & 0x3FFFFF)
+#define CD_FAT_COMPRESSED 0x400000  /* the size after unpacking is in g_CdPackedSizes */
+#define CD_FAT_EMPTY      0x800000
+#define CD_FAT_BYTES(word) (((((&(word))[1]) & 0x3FFFFF) - ((word) & 0x3FFFFF)) * CD_SECTOR_BYTES - (((word) >> 24) * 8))
+
+/* CdReadRequest.kind */
+enum { CD_REQUEST_READ, CD_REQUEST_SEEK };
+/* CdReadRequest.file_type and file_id of a read by sector number. */
+#define CD_NO_FILE -1
 
 #define CD_SECTOR_BYTES 0x800
 #define CD_QUEUE_LENGTH 0x40

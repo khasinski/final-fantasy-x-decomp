@@ -68,7 +68,7 @@ void MovieClearFlagBit16(void);
 
 void MovieViewer_PlayLoop(void);
 
-int CdQueueSectorRead(int a, int b, int c);
+int CdQueueSectorRead(int sector, int group, int index);
 
 int yiTexReadNB(int a, int b);
 

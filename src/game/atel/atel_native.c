@@ -33,7 +33,7 @@ int get_hdd_inst_info(void);
 void TkRefreshHDDMode(void);
 
 enum {
-    CONFIG_HDD_MODE = 0xE, HDD_INSTALLED = 1, HDD_FORMAT_ERROR_3 = 3,
+    HDD_INSTALLED = 1, HDD_FORMAT_ERROR_3 = 3,
     DOLBY_OPTION_MASK = 1 << 7
 };
 
@@ -47,14 +47,14 @@ void TkRefreshHDD(void)
     int installed = HDD_INSTALLED;
 #endif
     SaveMenu *menu = MsGetSaveMenu();
-    u8 *cfg = TkGetFFXCofingAdrs();
+    FfxConfig *cfg = (FfxConfig *)TkGetFFXCofingAdrs();
     s32 enabled = (menu->options.flags >> SAVE_OPTION_HDD) & 1;
 
     if (hdd_install_error_get() == HDD_FORMAT_ERROR_3 || get_hdd_inst_info() != installed) {
         enabled = 0;
         ATEL_TRACE(g_AtelTraceNoHDD);
     }
-    cfg[CONFIG_HDD_MODE] = enabled;
+    cfg->boot = enabled;
     g_HddMode = enabled;
     TkRefreshHDDMode();
 }
