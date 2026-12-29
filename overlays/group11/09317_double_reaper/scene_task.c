@@ -66,7 +66,7 @@ static __inline__ void attach_emitter(void *emitter, void *parent, void *resourc
     EgoStdMat_init(&m);
 }
 
-#include "types/argument_word.h"
+#include "argument_word.h"
 #include "shared/battle/resident_api.h"
 
 static __inline__ void start_collection(void *c, void *parent, int target, int flags)

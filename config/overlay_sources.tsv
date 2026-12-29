@@ -3554,7 +3554,7 @@ overlays/group11/jp_060/task.c	overlays/group11/jp_060/target_particles.c	descri
 overlays/group11/jp_060/tick.c	overlays/group11/jp_060/scene_update.c	descriptive	Defines ego_effect_tick.	high	1	1	overlays/group11/jp_060/update.c	renamed
 overlays/group11/mesh_centroids.inc	overlays/group11/09351_hellfire/mesh_centroids.inc	descriptive	MESH_CENTROID_INIT reads mesh triangles and quads to locate their centers.	high	4	28	overlays/shared/mesh_centroids.inc	renamed
 overlays/group11/particle_frame_draw.inc	overlays/shared/particle/particle_frame_draw.inc	descriptive	PARTICLE_FRAME_RENDER draws the active FrameParticle slots in the debris pool.	high	2	14	overlays/shared/particle_frame_draw.inc	renamed
-overlays/group11/particle_random.h	overlays/group11/particle_random.h	descriptive	PARTICLE_RANDOM_FLOAT wraps OVL_RANDOM_FLOAT for a VU-to-FPU transfer.	medium	0	0		keep
+overlays/group11/particle_random.h	overlays/group11/09229_worm_earthquake/particle_random.h	descriptive	PARTICLE_RANDOM_FLOAT wraps OVL_RANDOM_FLOAT for a VU-to-FPU transfer.	medium	0	0		renamed
 overlays/group11/transform_copy.h	overlays/shared/math/transform_copy.h	descriptive	TransformCopy gives EgoFixMat_init the source, parent and destination.	high	2	14	overlays/shared/transform_copy.h	renamed
 overlays/group11/transform_copy.inc	overlays/shared/math/transform_copy.inc	descriptive	Attaches the fixed transform and copies three matrices and the scale.	high	2	14	overlays/shared/transform_copy.inc	renamed
 overlays/gs_packet.h	overlays/shared/draw/packet/gs_packet.h	descriptive	GS_PACKET_BEGIN, GS_PACKET_ADD and GS_PACKET_SEND build and submit GS register lists.	high	53	376	overlays/shared/gs_packet.h	renamed
@@ -4076,7 +4076,7 @@ overlays/types/VecObj_09641.h	overlays/types/aerospark_vector.h	descriptive	The 
 overlays/types/VectorNode_09150.h	overlays/types/vector_node.h	descriptive	A padded node stores four float components in value.	medium	0	0		renamed
 overlays/types/VectorNode_09621.h	overlays/types/meteor_vector_node.h	descriptive	The Jecht Shot meteor task uses a node containing a Vec value.	medium	0	0		renamed
 overlays/types/Vtx3.h	overlays/types/mesh_vertex.h	descriptive	The planar UV input uses signed halfword x, y and z coordinates.	medium	0	0		renamed
-overlays/types/Word_09150.h	overlays/types/argument_word.h	descriptive	Emitter and transform commands use one pointer, integer or float per slot.	high	1	7		renamed
+overlays/types/Word_09150.h	overlays/group11/09317_double_reaper/argument_word.h	descriptive	Emitter and transform commands use one pointer, integer or float per slot.	high	1	7	overlays/types/argument_word.h	renamed
 overlays/types/Work9126.h	overlays/types/fira_scene.h	descriptive	Fira updates positions and scales for two transforms and advances its state.	medium	0	0		renamed
 overlays/types/Work9435.h	overlays/types/slice_dice_afterimage.h	descriptive	The fade helper passes wD34 to the weapon afterimage routine and resets it to minus one.	medium	0	0		renamed
 overlays/update_formation_scene.inc.c	overlays/group11/09559_delta_attack/formation_scene_update.inc.c	descriptive	UPDATE_FORMATION_SCENE positions actors around the formation center and advances the effects.	high	4	28	overlays/shared/update_formation_scene.inc.c	renamed
