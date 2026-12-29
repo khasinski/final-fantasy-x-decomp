@@ -7,7 +7,10 @@
 #include "ffx/gs_regs.h"
 #include "ffx/gs_psm.h"
 #include "ffx/gs_image.h"
+#include "ffx/gs_values.h"
+#include "ffx/gs_env.h"
 #include "ffx/dma_channel.h"
+#include "ffx/vif.h"
 #include "ffx/yi_map.h"
 #include "ffx/atel_movie.h"
 #include "ffx/yi_snd_req.h"
@@ -15,13 +18,55 @@
 
 void sceVu0UnitMatrix(void *m);
 
+enum {
+    YI_ARC_MAGIC = 0x214365,
+    YI_ARC_V100 = 0x100,
+    YI_ARC_V110 = 0x110,
+    YI_TEXTURE_BUFFER_BASE = 0x3C00
+};
+
+enum YiChunkType {
+    YI_CHUNK_OBJECT = 0,
+    YI_CHUNK_PACKET = 1,
+    YI_CHUNK_TEXTURE = 2,
+    YI_CHUNK_PALETTE = 3,
+    YI_CHUNK_FOG = 4,
+    YI_CHUNK_ANIM_HEADERS = 5,
+    YI_CHUNK_TEX_SWAP = 6,
+    YI_CHUNK_VECTORS = 7,
+    YI_CHUNK_ANIM_KEYS = 8
+};
+
+/* A chunk's size excludes this header. Animation chunks without an index
+ * append to the current list. Palette chunks reuse the index for their mode. */
+typedef struct {
+    u32 indexed;
+    union {
+        u32 index;
+        u32 paletteMode;
+    } target;
+    u32 keyCount;
+    u32 pad0C[5];
+} YiChunkInfo;
+
+typedef struct {
+    u32 type;
+    u32 size;
+    u8 pad08[0x18];
+    YiChunkInfo info;
+} YiChunkHeader;
+
+typedef struct {
+    u32 bp, psm, tbw, w, h;
+} YiImageTransfer;
+
 void yiObjInit(YiDObj *o)
 {
     Blk64 m;
     float v[4];
     int i;
 
-    memset(v, 0, 0x10);
+    memset(v, 0, sizeof(v));
     v[3] = 1.0f;
     o->h84 = 0;
     o->h82 = 0;
@@ -39,7 +84,7 @@ void yiObjInit(YiDObj *o)
     o->vifCode[0] = 0;
     o->vifCode[1] = 0;
     o->vifCode[2] = 0;
-    o->vifCode[3] = 0x6C040014;
+    o->vifCode[3] = VIF_UNPACK_V4_32_CODE(4, 0x14);
     sceVu0UnitMatrix(&m);
     *o->m10 = m;
 }
@@ -65,7 +110,7 @@ typedef struct {
     float v50[4];
     float v60[4];
     float v70[4];
-} YiStateAB40;
+} YiWideObject;
 
 typedef struct {
     u16 h00;
@@ -76,21 +121,10 @@ typedef struct {
     float v20[4];
     float v30[4];
     float f40;
-    float f44;
+    float depth;
     u32 pad48;
-    s32 w4C;
-} YiStateAC10;
-
-typedef struct {
-    s32 w00;
-    s32 w04;
-    s32 w08;
-    s32 w0C;
-    s32 w10;
-    s32 w14;
-    u8 pad18[8];
-    s64 d20;
-} YiCopyAD78;
+    s32 qwc;
+} YiWidePacketNode;
 
 void yiCopyVec4(void *dst, void *src) {
     float *out = dst;
@@ -104,10 +138,7 @@ void yiCopyVec4(void *dst, void *src) {
     } while (i >= 0);
 }
 
-void yiObjLoadWideRecord(void *arg0, void *arg1) {
-    YiDObj *dst = arg0;
-    YiStateAB40 *src = arg1;
-
+void yiObjLoadWideRecord(YiDObj *dst, YiWideObject *src) {
     dst->h80 = src->h00;
     dst->h82 = src->h02;
     dst->h84 = src->h04;
@@ -116,10 +147,7 @@ void yiObjLoadWideRecord(void *arg0, void *arg1) {
     yiCopyVec4(dst->v70, src->v70);
 }
 
-void yiObjSaveWideRecord(void *arg0, void *arg1) {
-    YiStateAB40 *dst = arg0;
-    YiDObj *src = arg1;
-
+void yiObjSaveWideRecord(YiWideObject *dst, YiDObj *src) {
     dst->h00 = src->h80;
     dst->h02 = src->h82;
     dst->h04 = src->h84;
@@ -128,31 +156,25 @@ void yiObjSaveWideRecord(void *arg0, void *arg1) {
     yiCopyVec4(dst->v70, src->v70);
 }
 
-void yiPacketNodeLoadWideRecord(void *arg0, void *arg1) {
-    YiPacketNode *dst = arg0;
-    YiStateAC10 *src = arg1;
-
+void yiPacketNodeLoadWideRecord(YiPacketNode *dst, YiWidePacketNode *src) {
     dst->h30 = src->h00;
     dst->h32 = src->h02;
     dst->h36 = src->w04;
     dst->f38 = src->f40;
-    dst->f3C = src->f44;
-    dst->qwc = src->w4C;
+    dst->f3C = src->depth;
+    dst->qwc = src->qwc;
     yiCopyVec4(dst->v00, src->v10);
     yiCopyVec4(dst->v10, src->v20);
     yiCopyVec4(dst->v20, src->v30);
 }
 
-void yiPacketNodeSaveWideRecord(void *arg0, void *arg1) {
-    YiStateAC10 *dst = arg0;
-    YiPacketNode *src = arg1;
-
+void yiPacketNodeSaveWideRecord(YiWidePacketNode *dst, YiPacketNode *src) {
     dst->h00 = src->h30;
     dst->f40 = src->f38;
     dst->h02 = src->h32;
-    dst->f44 = src->f3C;
+    dst->depth = src->f3C;
     dst->w04 = src->h36;
-    dst->w4C = src->qwc;
+    dst->qwc = src->qwc;
     yiCopyVec4(dst->v10, src->v00);
     yiCopyVec4(dst->v20, src->v10);
     yiCopyVec4(dst->v30, src->v20);
@@ -187,30 +209,26 @@ void yiFogLoadWithoutAngles(YiRenderWork *ctx, YiFogChunk100 *record) {
     } while (i >= 0);
 }
 
-void func_0017AD78(void *arg0, void *arg1) {
-    YiCopyAD78 *dst = arg0;
-    YiCopyAD78 *src = arg1;
-
-    dst->w00 = src->w00;
+/* Both uncalled copies use the in-memory offset for d20. The V110
+ * texture header below stores that field at 0x38 instead. */
+void func_0017AD78(YiTexturePage *dst, YiTexturePage *src) {
+    dst->used = src->used;
     dst->d20 = src->d20;
-    dst->w04 = src->w04;
-    dst->w08 = src->w08;
-    dst->w0C = src->w0C;
-    dst->w10 = src->w10;
-    dst->w14 = src->w14;
+    dst->bp = src->bp;
+    dst->tbw = src->tbw;
+    dst->psm = src->psm;
+    dst->w = src->w;
+    dst->h = src->h;
 }
 
-void func_0017ADB8(void *arg0, void *arg1) {
-    YiCopyAD78 *dst = arg0;
-    YiCopyAD78 *src = arg1;
-
-    dst->w00 = src->w00;
+void func_0017ADB8(YiTexturePage *dst, YiTexturePage *src) {
+    dst->used = src->used;
     dst->d20 = src->d20;
-    dst->w04 = src->w04;
-    dst->w08 = src->w08;
-    dst->w0C = src->w0C;
-    dst->w10 = src->w10;
-    dst->w14 = src->w14;
+    dst->bp = src->bp;
+    dst->tbw = src->tbw;
+    dst->psm = src->psm;
+    dst->w = src->w;
+    dst->h = src->h;
 }
 
 /* DEBT(TYPE): yiObjLoad and yiObjSaveChunk were compiled with a call that has a result in $v0: the first register after
@@ -278,16 +296,16 @@ void yiPacketNodeSave(YiPacketNodeChunk *s, YiPacketNode *o)
 }
 
 typedef struct {
-    u32 w00;
-    u32 w04;
-    u32 w08[4];
-    u32 w18;
-    u32 w1C;
-    u32 w20;
-    u32 w24;
-    u32 w28;
+    u32 group;
+    u32 animCount;
+    u32 anims[4];
+    u32 packetQwc;
+    u32 h14;
+    u32 csa;
+    u32 clutQwc;
+    u32 clutIndex;
     u32 pad2C[5];
-} YiLoadSub6;
+} YiTexSwapChunk;
 
 typedef struct {
     YiRgba backColor[3];
@@ -298,11 +316,11 @@ typedef struct {
     float angleX;
     float angleY;
     u8 pad24[0xC];
-    float vector[4];
+    float battleCenter[4];
 } YiFogChunk;
 
 void yiFogLoad(YiRenderWork *ctx, YiFogChunk *record) {
-    float *vector = record->vector;
+    float *vector = record->battleCenter;
     YiRgba *dst;
     YiRgba *src;
     s32 i;
@@ -325,7 +343,7 @@ void yiFogLoad(YiRenderWork *ctx, YiFogChunk *record) {
 }
 
 void yiFogSave(YiFogChunk *record, YiRenderWork *ctx) {
-    float *vector = record->vector;
+    float *vector = record->battleCenter;
     YiRgba *dst;
     YiRgba *src;
     s32 i;
@@ -403,13 +421,13 @@ void yiSaveMatrixChunk(YiRenderWork *a, YiVectorChunk *b) {
 int yiMapFileRead(YiRenderWork *ctx, u8 *data);
 /* Two callers test the result, but there is no return statement: they get the result of yiMapFileRead (0) or the
  * version that is still in $v0. */
-int yiArc_readmem(void *a, YiArcHeader *b)
+int yiArc_readmem(void *ctx, YiArcHeader *header)
 {
-    switch (b->version) {
-    case 0x100:
+    switch (header->version) {
+    case YI_ARC_V100:
         break;
-    case 0x110:
-        yiMapFileRead(a, (u8 *)b);
+    case YI_ARC_V110:
+        yiMapFileRead(ctx, (u8 *)header);
         break;
     default:
         YI_BREAK();
@@ -457,30 +475,30 @@ void Sg_MFIFOSync(void);
 int yiMapFileRead(YiRenderWork *ctx, u8 *data)
 {
     GsLoadImage gs_ctx;
-    u32 info[5];
+    YiImageTransfer info;
     YiPacketNode *prev;
-    u32 *hdr;
+    YiArcHeader *hdr;
     YiDObj *curEnt;
     u32 curIdx;
 
     Sg_MFIFOSync();
     sceGsSyncPath(0, 0);
-    hdr = (u32 *)data;
-    data += 0x40;
-    if (hdr[0] != 0x214365) {
+    hdr = (YiArcHeader *)data;
+    data += sizeof(*hdr);
+    if (hdr->magic != YI_ARC_MAGIC) {
         YI_BREAK();
         NO_RESULT;
     }
-    if (hdr[1] != 0x110) {
+    if (hdr->version != YI_ARC_V110) {
         YI_BREAK();
         NO_RESULT;
     }
     curEnt = 0;
-    while (hdr[3] != 0) {
-        u32 *chunk = (u32 *)data;
-        data += 0x40;
-        switch (chunk[0]) {
-        case 0: {
+    while (hdr->chunkCount != 0) {
+        YiChunkHeader *chunk = (YiChunkHeader *)data;
+        data += sizeof(*chunk);
+        switch (chunk->type) {
+        case YI_CHUNK_OBJECT: {
             u32 idx = ctx->w687B8;
             if (idx > 0x80) {
                 YI_BREAK();
@@ -491,11 +509,11 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             curEnt = &ctx->ent[curIdx];
             yiObjInit(curEnt);
             yiObjLoad(curEnt, (YiDObjChunk *)data);
-            data += chunk[1];
+            data += chunk->size;
             curEnt->nodeCount = 0;
             break;
         }
-        case 1: {
+        case YI_CHUNK_PACKET: {
             u32 idx = ctx->nodeCount;
             YiPacketNode *node;
             u32 qwc;
@@ -507,7 +525,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             yiPacketNodeInit(node);
             curEnt->nodeCount++;
             yiPacketNodeLoad(node, (YiPacketNodeChunk *)data);
-            data += 0x40;
+            data += sizeof(YiPacketNodeChunk);
             node->packet = data;
             if (prev == 0) {
                 curEnt->head = node;
@@ -520,7 +538,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
                 node->link = 0;
                 prev = node;
             }
-            qwc = (chunk[1] - 0x40) >> 4;
+            qwc = (chunk->size - sizeof(YiPacketNodeChunk)) >> 4;
             node->dobj = curIdx;
             data += qwc << 4;
             if (node->qwc != qwc) {
@@ -532,46 +550,46 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
             }
             break;
         }
-        case 2: {
+        case YI_CHUNK_TEXTURE: {
             YiTexturePage *tex = &ctx->res[ctx->texturePageCount];
             yiTexHeaderLoad(tex, (YiTexHeaderChunk *)data);
-            data += 0x40;
+            data += sizeof(YiTexHeaderChunk);
             Sg_MFIFOSync();
             sceGsSyncPath(0, 0);
             if (tex->psm == SCE_GS_PSMT4) {
                 sceGsSetDefLoadImage(&gs_ctx, (s16)tex->bp, (s16)(tex->tbw >> 1), SCE_GS_PSMCT32, 0, 0, (s16)(tex->w >> 1), (s16)(tex->h >> 2));
-                info[2] = tex->tbw >> 1;
-                info[3] = tex->w >> 1;
-                info[4] = tex->h >> 1;
-                info[0] = tex->bp;
-                info[1] = SCE_GS_PSMCT32;
+                info.tbw = tex->tbw >> 1;
+                info.w = tex->w >> 1;
+                info.h = tex->h >> 1;
+                info.bp = tex->bp;
+                info.psm = SCE_GS_PSMCT32;
             } else {
-                u32 w04, w08, psm, w, h;
+                u32 bp, tbw, psm, w, h;
                 sceGsSetDefLoadImage(&gs_ctx, (s16)tex->bp, (s16)tex->tbw, (s16)tex->psm, 0, 0, (s16)tex->w, (s16)tex->h);
-                w04 = tex->bp;
-                w08 = tex->tbw;
+                bp = tex->bp;
+                tbw = tex->tbw;
                 psm = tex->psm;
                 w = tex->w;
                 h = tex->h;
-                info[2] = w08;
-                info[1] = psm;
-                info[3] = w;
-                info[4] = h;
-                info[0] = w04;
+                info.tbw = tbw;
+                info.psm = psm;
+                info.w = w;
+                info.h = h;
+                info.bp = bp;
             }
-            if (tex->bp >= 0x3C00) {
+            if (tex->bp >= YI_TEXTURE_BUFFER_BASE) {
                 yiLoadVramImage(ctx, tex, data);
             } else {
                 sceGsSyncPath(0, 0);
                 FlushCache(0);
                 sceGsExecLoadImage(&gs_ctx, data);
             }
-            data += chunk[1] - 0x40;
+            data += chunk->size - sizeof(YiTexHeaderChunk);
             ctx->texturePageCount++;
             break;
         }
-        case 3: {
-            u32 m = chunk[9];
+        case YI_CHUNK_PALETTE: {
+            u32 m = chunk->info.target.paletteMode;
 
             switch (m) {
             case 0:
@@ -593,98 +611,98 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
                       * The same function in FFX.exe, at 0x90F900, could settle it. */
                 break;
             }
-            data += chunk[1];
+            data += chunk->size;
             break;
         }
-        case 4: {
-            u8 *mat;
+        case YI_CHUNK_FOG: {
+            float (*mat)[4];
             yiFogLoad(ctx, (YiFogChunk *)data);
             mat = ctx->m68090;
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixX(mat, mat, (float)((double)(ctx->angleX / 180.0f) * 3.141592653589793));
             sceVu0RotMatrixY(mat, mat, (float)((double)(ctx->angleY / 180.0f) * 3.141592653589793));
-            data += chunk[1];
+            data += chunk->size;
             break;
         }
-        case 5: {
-            u32 *sub = &chunk[8];
-            if (sub[0] != 0) {
-                u32 idx = sub[1];
-                ctx->anim.keyCounts[idx] = sub[2];
+        case YI_CHUNK_ANIM_HEADERS: {
+            YiChunkInfo *sub = &chunk->info;
+            if (sub->indexed != 0) {
+                u32 idx = sub->target.index;
+                ctx->anim.keyCounts[idx] = sub->keyCount;
                 ctx->anim.headers[idx] = (YiAnimHdr *)data;
                 ctx->anim.count++;
             } else {
                 u32 idx = ctx->anim.count;
-                ctx->anim.keyCounts[idx] = chunk[1] >> 7;
+                ctx->anim.keyCounts[idx] = chunk->size >> 7;
                 ctx->anim.headers[idx] = (YiAnimHdr *)data;
                 ctx->anim.count++;
             }
-            data += chunk[1];
+            data += chunk->size;
             break;
         }
-        case 8: {
-            u32 *sub = &chunk[8];
-            if (sub[0] != 0) {
-                u32 idx = sub[1];
-                ctx->anim.keyCounts[idx] = sub[2];
+        case YI_CHUNK_ANIM_KEYS: {
+            YiChunkInfo *sub = &chunk->info;
+            if (sub->indexed != 0) {
+                u32 idx = sub->target.index;
+                ctx->anim.keyCounts[idx] = sub->keyCount;
                 ctx->anim.keys[idx] = (YiAnimKey *)data;
                 ctx->anim.count++;
             } else {
                 u32 idx = ctx->anim.count;
-                ctx->anim.keyCounts[idx] = chunk[1] >> 5;
+                ctx->anim.keyCounts[idx] = chunk->size >> 5;
                 ctx->anim.keys[idx] = (YiAnimKey *)data;
                 ctx->anim.count++;
             }
-            data += chunk[1];
+            data += chunk->size;
             break;
         }
-        case 6: {
-            YiLoadSub6 *s6 = (YiLoadSub6 *)data;
+        case YI_CHUNK_TEX_SWAP: {
+            YiTexSwapChunk *swap = (YiTexSwapChunk *)data;
             u32 j;
-            if (s6->w00 >= ctx->wA0108) {
-                ctx->wA0108 = s6->w00 + 1;
+            if (swap->group >= ctx->wA0108) {
+                ctx->wA0108 = swap->group + 1;
             }
-            j = ctx->grp[s6->w00].frameCount;
-            ctx->grp[s6->w00].frames[j].w00 = 0;
-            ctx->grp[s6->w00].frames[j].p04 = 0;
-            ctx->grp[s6->w00].frames[j].qwc = s6->w18;
-            ctx->grp[s6->w00].frames[j].packet = data + 0x40;
+            j = ctx->grp[swap->group].frameCount;
+            ctx->grp[swap->group].frames[j].w00 = 0;
+            ctx->grp[swap->group].frames[j].p04 = 0;
+            ctx->grp[swap->group].frames[j].qwc = swap->packetQwc;
+            ctx->grp[swap->group].frames[j].packet = data + sizeof(*swap);
             {
-                u32 w24 = s6->w24;
-                if (w24 != 0) {
-                    ctx->grp[s6->w00].frames[j].colors = w24 << 2;
-                    ctx->grp[s6->w00].frames[j].clut = data + 0x40 + (s6->w18 << 4);
-                    ctx->grp[s6->w00].frames[j].h14 = s6->w1C;
-                    ctx->grp[s6->w00].frames[j].csa = s6->w20;
-                    ctx->grp[s6->w00].frames[j].clutIndex = s6->w28;
+                u32 clutQwc = swap->clutQwc;
+                if (clutQwc != 0) {
+                    ctx->grp[swap->group].frames[j].colors = clutQwc << 2;
+                    ctx->grp[swap->group].frames[j].clut = data + sizeof(*swap) + (swap->packetQwc << 4);
+                    ctx->grp[swap->group].frames[j].h14 = swap->h14;
+                    ctx->grp[swap->group].frames[j].csa = swap->csa;
+                    ctx->grp[swap->group].frames[j].clutIndex = swap->clutIndex;
                 } else {
-                    ctx->grp[s6->w00].frames[j].clut = 0;
-                    ctx->grp[s6->w00].frames[j].colors = 0;
-                    ctx->grp[s6->w00].frames[j].h14 = 0;
-                    ctx->grp[s6->w00].frames[j].csa = 0;
-                    ctx->grp[s6->w00].frames[j].clutIndex = 0;
+                    ctx->grp[swap->group].frames[j].clut = 0;
+                    ctx->grp[swap->group].frames[j].colors = 0;
+                    ctx->grp[swap->group].frames[j].h14 = 0;
+                    ctx->grp[swap->group].frames[j].csa = 0;
+                    ctx->grp[swap->group].frames[j].clutIndex = 0;
                 }
             }
-            ctx->grp[s6->w00].frameCount++;
-            if (s6->w04 != 0) {
+            ctx->grp[swap->group].frameCount++;
+            if (swap->animCount != 0) {
                 int i;
-                ctx->grp[s6->w00].animCount = s6->w04;
+                ctx->grp[swap->group].animCount = swap->animCount;
                 for (i = 0; i < 4; i++) {
-                    ctx->grp[s6->w00].anims[i] = s6->w08[i];
+                    ctx->grp[swap->group].anims[i] = swap->anims[i];
                 }
             }
-            data += chunk[1];
+            data += chunk->size;
             break;
         }
-        case 7:
+        case YI_CHUNK_VECTORS:
             yiLoadMatrixChunk(ctx, (YiVectorChunk *)data);
-            data += chunk[1];
+            data += chunk->size;
             break;
         default:
             YI_BREAK();
             break;
         }
-        hdr[3]--;
+        hdr->chunkCount--;
     }
     return 0;
 }
@@ -703,15 +721,15 @@ void yiLoadVramImage(YiRenderWork *ctx, void *texture, void *pixels)
 {
     YiTexturePage *tex = texture;
     u32 *src = pixels;
-    u32 *dst = (u32 *)(ctx->textureData + ((tex->bp - 0x3C00) << 8));
+    u32 *dst = (u32 *)(ctx->textureData + ((tex->bp - YI_TEXTURE_BUFFER_BASE) << 8));
     /* DEBT(FAKE): not used, field and divisor are guessed. The code fits an unused signed division here, whose -1 stays in a
      * register for the two below. Fitting: bp, tbw or psm divided by a power of two from 4 up (tried to 8192), and bp % 32.
      * Not fitting: w, h, a division by 2, 3 or 10. */
-    int page = (s32)tex->bp / 32;
+    int page = (s32)tex->bp / GS_BLOCKS_PER_PAGE;
     int i, j, n;
 
     switch (tex->psm) {
-    case 0x14: /* PSMT4 */
+    case SCE_GS_PSMT4:
         n = tex->w * tex->h;
         n = n / 32;
         for (i = 0; i < n; i++) {
@@ -722,10 +740,10 @@ void yiLoadVramImage(YiRenderWork *ctx, void *texture, void *pixels)
             src += 4;
         }
         break;
-    case 0x13: /* PSMT8 */
+    case SCE_GS_PSMT8:
         yiSwizzleImage(tex->w, tex->h, (u8 *)src, (u8 *)dst);
         break;
-    case 0: /* PSMCT32 */
+    case SCE_GS_PSMCT32:
         n = tex->w * tex->h;
         n = n / 8;
         for (i = 0; i < n; i++) {
