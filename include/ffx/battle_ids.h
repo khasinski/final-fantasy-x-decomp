@@ -35,6 +35,17 @@ enum BattleFacing {
     BTL_FACING_GUARD
 };
 
+/* MsActionRequest publishes the current mode while an actor script runs. */
+enum BattleRequestMode {
+    BTL_REQUEST_IDLE = -1,
+    BTL_REQUEST_QUEUE = 0,
+    BTL_REQUEST_INSERT = 1,
+    BTL_REQUEST_SCRIPT_ONLY = 2
+};
+
+/* Property 92 accepts every candidate in MsActTargetSearch. */
+enum { BTL_STAT_ANY = 92 };
+
 enum BattleTargetSelector {
     BTL_SELECT_COMMAND_ACTOR = -2,
     BTL_SELECT_ACTION_TARGETS = -3,
