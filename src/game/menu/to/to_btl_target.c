@@ -456,7 +456,7 @@ static inline void selectTargetSide(s16 side)
 {
 #ifdef FFX_MSG_LEGACY
 #ifndef FFX_TARGET_JP
-    register int old __asm__("$4") = toTarget.cursor; /* DEBT(REG): without a0 the two cursor loads swap registers. */
+    register int old EE_ONLY(__asm__("$4")) = toTarget.cursor; /* DEBT(REG): without a0 the two cursor loads swap registers. */
 #endif
     toTarget.activeGroups = side ? toTarget.enemyGroups : toTarget.allyGroups;
     toTarget.groupCount = side ? toTarget.enemyCount : toTarget.allyCount;

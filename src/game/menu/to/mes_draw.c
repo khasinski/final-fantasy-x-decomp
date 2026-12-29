@@ -295,7 +295,7 @@ void TOSetDrawInfo(u8 *text, TOMsgWindow *win, TextItem *out)
 #ifdef FFX_TARGET_JP
         {
             /* DEBT(REG): without v1 JP tests a0 and loses the decrement in the branch delay slot. */
-            register int color __asm__("$3") = text[1] & 0xF;
+            register int color EE_ONLY(__asm__("$3")) = text[1] & 0xF;
 
             if (color != 0) {
                 out->clut = (out->clut & 0xF0) | (color - 1);
