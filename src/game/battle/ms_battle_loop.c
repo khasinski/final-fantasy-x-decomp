@@ -1101,9 +1101,9 @@ void MsBattleProcess_InputCue(void)
                 }
                 if (c->inputActionRequested == 0) {
                     c->inputActionRequested = 1;
-                    MsActionRequest(id, BTL_NO_ACTOR, 1, 0, BTL_REQUEST_SCRIPT_ONLY, 0);
+                    MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_INPUT, 0, BTL_REQUEST_SCRIPT_ONLY, 0);
                     if (MsGetRamChrSummon(id) != 0) {
-                        MsActionRequest(id, BTL_NO_ACTOR, 0xC, 1, BTL_REQUEST_SCRIPT_ONLY, 0);
+                        MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_AEON_INPUT, 1, BTL_REQUEST_SCRIPT_ONLY, 0);
                     }
                 }
                 if (btl.cameraState != 0) {
@@ -1288,9 +1288,9 @@ int MsCommandCueProcess(void)
                                 if (e->actionCount == 0) {
                                     c->fAB4 = ret;
                                     if (kind == 0) {
-                                        MsActionRequest(id, BTL_NO_ACTOR, 0, 1, BTL_REQUEST_QUEUE, e);
+                                        MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_CHOOSE_ACTION, 1, BTL_REQUEST_QUEUE, e);
                                     } else {
-                                        MsActionRequest(id, BTL_NO_ACTOR, 3, 1, kind, e);
+                                        MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_REACT, 1, kind, e);
                                     }
                                 } else if (e->actionIndex == 0) {
                                     c->fAB4 = 0;
@@ -1313,7 +1313,7 @@ int MsCommandCueProcess(void)
                         c->actionKind = e->actionKind;
                         if (mimic_fail == 0 && e->actionCount != 0 && MsCalcMagic(e, sub) != 0) {
                             c->targets = targets;
-                            MsActionTarget(targets, id, e, sub, 2, BTL_REQUEST_INSERT);
+                            MsActionTarget(targets, id, e, sub, BTL_EVENT_TARGETED, BTL_REQUEST_INSERT);
                             if (MsSetTargetsMotion(id, e, sub, &far_cnt) != 0) {
                                 c->commandTargets = c->targets;
                                 MsCalcCommand(e, sub);
