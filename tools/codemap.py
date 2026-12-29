@@ -2,9 +2,10 @@
 """Generate a visual decompilation code map (docs/codemap.svg) for FFX PAL (SCES_504.90).
 
 Zero external dependencies. Reads config/funcs.txt, config/handwritten.txt, config/units.txt,
-src/**/*.c, docs/overlay-progress.json, and docs/iop-vu-inventory.json.
+src/**/*.c, config/effect_names.tsv, docs/overlay-progress.json, and docs/iop-vu-inventory.json.
 """
 import collections
+import csv
 import glob
 import html
 import json
@@ -138,6 +139,11 @@ def load_main_elf():
 def build_svg():
     items, stats, subsys_stats, units = load_main_elf()
     ovl = json.loads((ROOT / "docs/overlay-progress.json").read_text())
+    with (ROOT / "config/effect_names.tsv").open(encoding="utf-8") as file:
+        # JP's two extra slots use a different file index base. Its 09577
+        # is a debug copy, whereas PAL 09577 is the enemy Anima summon.
+        effects = {int(row["container"]): row for row in csv.DictReader(file, delimiter="\t")
+                   if row["old_folder"].isdigit()}
     iop_vu = json.loads((ROOT / "docs/iop-vu-inventory.json").read_text())
 
     # Colors (GitHub-dark inspired palette)
@@ -349,7 +355,7 @@ def build_svg():
     svg.append(f'<rect x="{right_x}" y="{y1}" width="{right_w}" height="{sec2_h}" rx="8" fill="{CARD}" stroke="{BORDER}"/>')
     svg.append(f'<text x="{right_x+16}" y="{y1+28}" class="h2">3. 584 EE Battle-Effect Overlays (group11)</text>')
     if ovl_full == ovl_tot:
-        description = f"All {ovl_tot} containers match in C. Hover over a tile for its function count and size."
+        description = f"All {ovl_tot} containers match in C. Hover for the PAL effect, name, function count and size."
         tleg = [(C_MATCH, f"{ovl['functions']:,} function instances across {ovl['distinct_function_bodies']:,} distinct bodies")]
     else:
         description = f"Each tile represents one container. {ovl_full} are entirely C and {ovl_mixed} combine matched C with proven assembly."
@@ -388,8 +394,13 @@ def build_svg():
         else:
             fill = C_OPEN
         share = 100.0 * c["matched_bytes"] / c["code_bytes"] if c["code_bytes"] else 0.0
+        effect = effects[int(c["container"])]
+        label = "unresolved" if effect["new_folder"].isdigit() else effect["confidence"] + " confidence"
+        if effect["layout"] == "virtual":
+            label += ", no separate directory"
         tip = (
-            f"file{int(c['container']):05d} | {c['functions']:,} functions | {dp:.1f}% of decompilable bytes matched"
+            f"PAL effect {effect['effect']} | {effect['new_folder']} | {label}"
+            f" | {c['functions']:,} functions | {dp:.1f}% of decompilable bytes matched"
             f" | {share:.1f}% of all code bytes in C"
             f" | C {c['matched_bytes']:,} B | proven asm {c.get('proven_handwritten_bytes', 0):,} B"
             f" | open {c['open_bytes']:,} B"

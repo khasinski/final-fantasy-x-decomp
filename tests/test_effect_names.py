@@ -4,6 +4,7 @@ import csv
 from io import StringIO
 from pathlib import Path
 import unittest
+import xml.etree.ElementTree as ET
 
 from overlays.verify_overlays import OVERLAY_UNITS, select_units, source_index, unit_stem
 from tools import effect_names as names
@@ -37,6 +38,13 @@ class EffectNames(unittest.TestCase):
         actual = {p.name for p in (names.ROOT / "overlays/group11").iterdir()
                   if p.is_dir() and not p.name.startswith(".")}
         self.assertEqual(actual, {r["new_folder"] for r in self.effects if r["layout"] != "virtual"})
+
+    def test_code_map_uses_pal_names(self):
+        svg = ET.parse(names.ROOT / "docs/codemap.svg")
+        labels = [e.text.split(" | ")[1] for e in svg.findall(".//{*}title")
+                  if e.text and e.text.startswith("PAL effect ")]
+        self.assertCountEqual(labels, [row["new_folder"] for row in self.effects
+                                       if row["old_folder"].isdigit()])
 
     def test_source_paths(self):
         aliases = {}

@@ -9,6 +9,8 @@ was split or merged.
 ## Follow an old link
 
 Run these commands from the repository root. They need no disc image.
+In the standalone [code map](codemap.svg), hover over a battle-effect
+tile for the PAL effect number, current label and confidence.
 
 ```sh
 python3 -m tools.effect_names 09118
