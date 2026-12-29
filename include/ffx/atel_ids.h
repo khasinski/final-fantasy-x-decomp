@@ -69,6 +69,32 @@ enum AtelControlFlags {
 #define ATEL_CTRL_UC_RECOVERY 0x80000000U
 #define ATEL_CTRL_UC_BLOCKED (ATEL_CTRL_UC_RECOVERY | ATEL_CTRL_REWARD_MESSAGE | ATEL_CTRL_SELECTING)
 
+/* The September overlay status display names the three users of the
+ * shared area and their completion states in the same order. */
+enum AtelOverlayStatus {
+    ATEL_OVERLAY_NONE,
+    ATEL_OVERLAY_EFFECT,
+    ATEL_OVERLAY_MOVIE,
+    ATEL_OVERLAY_MENU,
+    ATEL_OVERLAY_EFFECT_DONE,
+    ATEL_OVERLAY_MOVIE_DONE,
+    ATEL_OVERLAY_MENU_DONE
+};
+
+/* The event loop gates encounters, pause and reset separately. */
+enum {
+    ATEL_JUMP_PENDING_SHIFT = 1,
+    ATEL_PAUSE_ENABLE_SHIFT = 3,
+    ATEL_INPUT_READY_SHIFT = 4,
+    ATEL_RESET_ENABLE_SHIFT = 6,
+    ATEL_ENCOUNTERS = 1,
+    ATEL_JUMP_PENDING = 1 << ATEL_JUMP_PENDING_SHIFT,
+    ATEL_PAUSE_REQUEST = 1 << 2,
+    ATEL_PAUSE_ENABLE = 1 << ATEL_PAUSE_ENABLE_SHIFT,
+    ATEL_INPUT_READY = 1 << ATEL_INPUT_READY_SHIFT,
+    ATEL_RESET_ENABLE = 1 << ATEL_RESET_ENABLE_SHIFT
+};
+
 enum AtelActorType {
     ATEL_ACTOR_CHARACTER = 1,
     ATEL_ACTOR_LINE,

@@ -352,7 +352,7 @@ typedef struct ScrBlobQ {
     u16 cameraActorId;
     u16 h1A;
     u16 eventLineCount;
-    u16 h1E;
+    u16 saveArea; /* high bit selects a dictionary of area IDs */
     int sharedVarsOffset;
     int battleEndSignalsOffset;
     union {

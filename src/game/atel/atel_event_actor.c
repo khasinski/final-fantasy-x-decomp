@@ -20,16 +20,17 @@ extern const char g_AtelTraceInvalidSaveDic[];
 #define ATEL_TRACE(args...) ((void)0)
 #endif
 
-void TkSetVibrateMask(int v)
+/* Menu transitions leave bit zero alone. */
+void TkSetVibrateMask(int on)
 {
-    ATEL_TRACE(g_AtelTraceVibrateMask, v);
-    TkSetVibrateMaskBit(1, v);
-    TkSetVibrateMaskBit(2, v);
-    TkSetVibrateMaskBit(3, v);
-    TkSetVibrateMaskBit(4, v);
-    TkSetVibrateMaskBit(5, v);
-    TkSetVibrateMaskBit(6, v);
-    TkSetVibrateMaskBit(7, v);
+    ATEL_TRACE(g_AtelTraceVibrateMask, on);
+    TkSetVibrateMaskBit(1, on);
+    TkSetVibrateMaskBit(2, on);
+    TkSetVibrateMaskBit(3, on);
+    TkSetVibrateMaskBit(4, on);
+    TkSetVibrateMaskBit(5, on);
+    TkSetVibrateMaskBit(6, on);
+    TkSetVibrateMaskBit(7, on);
 }
 
 void AtelRecoverFromMenuCallback(void)
@@ -38,7 +39,7 @@ void AtelRecoverFromMenuCallback(void)
     Yn_GuideMapSetDispProg(1);
     AtelClearForcePlaceId();
     TkSetVibrateMask(1);
-    AtelSetOverlayStatus(6);
+    AtelSetOverlayStatus(ATEL_OVERLAY_MENU_DONE);
 }
 
 void AtelEnterMenuCallback(int unusedMode)
@@ -50,21 +51,22 @@ void AtelEnterMenuCallback(int unusedMode)
     AtelSetMenuExecStatus(1);
     Atel_ResetMsgWindowBank(1);
     TkMenuInitDummyControler();
-    EE_PROTO(void (*)(int), AtelSetOverlayStatus)(3); /* a plain call at the end becomes a jump */
+    /* A direct call here becomes a tail jump. */
+    EE_PROTO(void (*)(int), AtelSetOverlayStatus)(ATEL_OVERLAY_MENU);
 }
 
-void AtelSetSaveLocationArea(int v)
+void AtelSetSaveLocationArea(int area)
 {
-    TkGetSaveEventAddress()->location.area = v;
+    TkGetSaveEventAddress()->location.area = area;
 }
 
-void AtelSetForcePlaceId(u16 v)
+void AtelSetForcePlaceId(u16 area)
 {
-    SaveData *r = TkGetSaveEventAddress();
+    SaveData *save = TkGetSaveEventAddress();
 
-    r->areaOverride = v;
-    r->hasAreaOverride = 1;
-    ATEL_TRACE(g_AtelTraceForcePlaceId, r->areaOverride);
+    save->areaOverride = area;
+    save->hasAreaOverride = 1;
+    ATEL_TRACE(g_AtelTraceForcePlaceId, save->areaOverride);
 }
 
 void AtelClearForcePlaceId(void)
@@ -75,30 +77,33 @@ void AtelClearForcePlaceId(void)
 
 u16 AtelGetPlaceId(void)
 {
-    SaveData *r = TkGetSaveEventAddress();
+    SaveData *save = TkGetSaveEventAddress();
 
-    if (r->hasAreaOverride) {
-        return r->areaOverride;
+    if (save->hasAreaOverride) {
+        return save->areaOverride;
     }
-    return r->location.area;
+    return save->location.area;
 }
 
-u8 *AtelGetSaveDicName(int idx, int b)
+/* The first string offset gives the size of the offset table. Each
+ * area has two 16-bit offsets, one for each spelling. */
+u8 *AtelGetSaveDicName(int area, int language)
 {
-    int lang = AtelGetSaveConfigHiragana() != 0;
+    int hiragana = AtelGetSaveConfigHiragana() != 0;
 #ifdef FFX_MSG_EARLY
-    u16 *p = EE_PROTO(u16 *(*)(void), MacroDic_SaveDicSection)(HOST_ONLY(0));
+    /* Early releases pass no language argument in a0. */
+    u16 *offsets = EE_PROTO(u16 *(*)(void), MacroDic_SaveDicSection)(HOST_ONLY(0));
 #else
-    u16 *p = MacroDic_SaveDicSection(b);
+    u16 *offsets = MacroDic_SaveDicSection(language);
 #endif
-    u8 *tbl = (u8 *)p;
+    u8 *dictionary = (u8 *)offsets;
 
-    if (idx >= (*p >> 2)) {
+    if (area >= (*offsets >> 2)) {
         ATEL_TRACE(g_AtelTraceInvalidSaveDic);
-        idx = 0;
+        area = 0;
     }
-    p += idx * 2 + lang;
-    return tbl + *p;
+    offsets += area * 2 + hiragana;
+    return dictionary + *offsets;
 }
 
 u8 AtelGetBattleSceneGroup(void)
@@ -106,27 +111,30 @@ u8 AtelGetBattleSceneGroup(void)
     return TkGetSaveEventAddress()->control10.bytes[0];
 }
 
-void AtelSetBattleSceneGroup(int v)
+void AtelSetBattleSceneGroup(int group)
 {
-    TkGetSaveEventAddress()->control10.bytes[0] = v;
+    TkGetSaveEventAddress()->control10.bytes[0] = group;
 }
 
-void AtelSetSaveDicIndex(int idx)
+/* A script supplies a single area ID or a count and a table of IDs. */
+void AtelSetSaveDicIndex(int index)
 {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
-    ScrBlobQ *p = g_AtelCurCtrlWork->script;
-    u16 v;
+    enum { AREA_DICTIONARY = 0x8000 };
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    ScrBlobQ *script = g_AtelCurCtrlWork->script;
+    u16 area;
 
-    if (p != 0) {
-        v = p->h1E;
-        if (v & 0x8000) {
-            v &= 0x7FFF;
-            if (idx >= v) {
-                idx = 0;
+    if (script != 0) {
+        area = script->saveArea;
+        if (area & AREA_DICTIONARY) {
+            /* Keep count and area in a0. A separate count fills the branch delay slot. */
+            area &= ~AREA_DICTIONARY;
+            if (index >= area) {
+                index = 0;
             }
-            v = ((u16 *)((u8 *)p + p->data28.dictionaryOffset))[idx];
+            area = ((u16 *)((u8 *)script + script->data28.dictionaryOffset))[index];
         }
-        AtelSetSaveLocationArea(v);
+        AtelSetSaveLocationArea(area);
     } else {
         AtelSetSaveLocationArea(0);
     }
@@ -135,66 +143,57 @@ void AtelSetSaveDicIndex(int idx)
 
 int AtelGetEventActorLinkWork(int id)
 {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     Actor *a = AtelGetBasicWork(id);
 
     AtelSetCurrentCtrl(old);
     return a->eventLinkFlags;
 }
 
-void AtelSetEventActorLinkWork(int id, u8 v)
+void AtelSetEventActorLinkWork(int id, u8 flags)
 {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
-    AtelGetBasicWork(id)->eventLinkFlags = v;
+    AtelGetBasicWork(id)->eventLinkFlags = flags;
     AtelSetCurrentCtrl(old);
 }
 
 int AtelGetEventActorTotal(void)
 {
-    EvGameState *v1;
-    int v2;
-
-    v1 = AtelChangeCurrentCtrl(0);
-    v2 = AtelGetCurrentActorTotal();
-    AtelSetCurrentCtrl(v1);
-    return v2;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    int count = AtelGetCurrentActorTotal();
+    AtelSetCurrentCtrl(old);
+    return count;
 }
 
-int AtelGetEventActorType(int a)
+int AtelGetEventActorType(int id)
 {
-    EvGameState *v1;
-    int v2;
-
-    v1 = AtelChangeCurrentCtrl(0);
-    v2 = AtelGetActorType(a);
-    AtelSetCurrentCtrl(v1);
-    return v2;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    int type = AtelGetActorType(id);
+    AtelSetCurrentCtrl(old);
+    return type;
 }
 
 Chr *AtelGetEventCharHandleFromID(int id)
 {
-    EvGameState *v1;
-    Chr *chr;
-
-    v1 = AtelChangeCurrentCtrl(0);
-    chr = AtelGetCharHandle(AtelGetBasicWork(id));
-    AtelSetCurrentCtrl(v1);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    Chr *chr = AtelGetCharHandle(AtelGetBasicWork(id));
+    AtelSetCurrentCtrl(old);
     return chr;
 }
 
-int AtelGetEventElemHandleFromID(int id, int i)
+int AtelGetEventElemHandleFromID(int id, int slot)
 {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
-    int r = AtelGetElemHandle(AtelGetBasicWork(id), i);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    int handle = AtelGetElemHandle(AtelGetBasicWork(id), slot);
 
     AtelSetCurrentCtrl(old);
-    return r;
+    return handle;
 }
 
 int AtelGetEventElemStatus(int id, int bit)
 {
-    EvGameState *saved = AtelChangeCurrentCtrl(0);
+    EvGameState *saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     int status = AtelGetBasicWork(id)->attachmentMask & (1 << bit);
 
     AtelSetCurrentCtrl(saved);
@@ -210,7 +209,7 @@ void AtelSetEventElemStatus(int id, int bit, int on)
     EvGameState *saved;
     int flags;
 
-    saved = AtelChangeCurrentCtrl(0);
+    saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     actor = AtelGetBasicWork(id);
     if (on != 0) {
         flags = actor->attachmentMask | (1 << bit);
@@ -221,74 +220,66 @@ void AtelSetEventElemStatus(int id, int bit, int on)
     AtelSetCurrentCtrl(saved);
 }
 
-void AtelSetEventElemHandleFromID(int a, int b, int c)
+void AtelSetEventElemHandleFromID(int id, int slot, int handle)
 {
-    EvGameState *v1;
-
-    v1 = AtelChangeCurrentCtrl(0);
-    AtelSetElemHandle(AtelGetBasicWork(a), b, c);
-    AtelSetCurrentCtrl(v1);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    AtelSetElemHandle(AtelGetBasicWork(id), slot, handle);
+    AtelSetCurrentCtrl(old);
 }
 
-s32 AtelGetEventElemPosFromID(s32 arg0, s32 arg1) {
-    s32 temp_17;
-    EvGameState *temp_17_2;
-
-    temp_17_2 = AtelChangeCurrentCtrl(0);
-    temp_17 = AtelGetBasicWork(arg0)->attachments.bindings.parts.elementIds[arg1];
-    AtelSetCurrentCtrl(temp_17_2);
-    return temp_17;
+s32 AtelGetEventElemPosFromID(s32 id, s32 slot) {
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    s32 elementId = AtelGetBasicWork(id)->attachments.bindings.parts.elementIds[slot];
+    AtelSetCurrentCtrl(old);
+    return elementId;
 }
 
 void AtelSetEventElemPosFromID(int id, int index, int value)
 {
     EvGameState *saved;
     Actor *actor;
-    saved = AtelChangeCurrentCtrl(0);
+    saved = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     actor = AtelGetBasicWork(id);
     actor->attachments.bindings.parts.elementIds[index] = value;
     AtelSetCurrentCtrl(saved);
 }
 
-u16 AtelGetEventElemCharIDFromID(s32 arg0, s32 arg1) {
-    EvGameState *temp_17_2;
-    u16 temp_17;
-
-    temp_17_2 = AtelChangeCurrentCtrl(0);
-    temp_17 = AtelGetBasicWork(arg0)->attachments.modelIds[arg1];
-    AtelSetCurrentCtrl(temp_17_2);
-    return temp_17;
+u16 AtelGetEventElemCharIDFromID(s32 id, s32 slot) {
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    u16 modelId = AtelGetBasicWork(id)->attachments.modelIds[slot];
+    AtelSetCurrentCtrl(old);
+    return modelId;
 }
 
-void AtelSetEventElemCharIDFromID(int id, int idx, int val)
+void AtelSetEventElemCharIDFromID(int id, int slot, int modelId)
 {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
-    AtelGetBasicWork(id)->attachments.modelIds[idx] = val;
+    AtelGetBasicWork(id)->attachments.modelIds[slot] = modelId;
     AtelSetCurrentCtrl(old);
 }
 
 int AtelGetEventBindIdFromID(int id)
 {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
-    int v = AtelGetBasicWork(id)->bindingType;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    int bindingType = AtelGetBasicWork(id)->bindingType;
 
     AtelSetCurrentCtrl(old);
-    return v;
+    return bindingType;
 }
 
 int AtelGetEventCharIDFromID(int id)
 {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
-    int v = AtelGetBasicWork(id)->bindingId;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    int bindingId = AtelGetBasicWork(id)->bindingId;
 
     AtelSetCurrentCtrl(old);
-    return v;
+    return bindingId;
 }
 
 void AtelSetEventCharHandleFromID(int id, Chr *c)
 {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     Actor *a = AtelGetBasicWork(id);
 
     if (a->bindingType == ATEL_BIND_CHARACTER) {

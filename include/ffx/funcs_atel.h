@@ -2,7 +2,7 @@
 #define FFX_FUNCS_ATEL_H
 
 /* ---- functions of the w1 chunks, 0x127900-0x12DD60 ---- */
-u8 *AtelGetSaveDicName(int idx, int b);
+u8 *AtelGetSaveDicName(int area, int language);
 int Native_003b_MoveSetTargetWorker(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Native_003c_TurnToWorker(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 float Native_001e_FloatDropTop(Actor *a, AtelOpState *op, ScriptCtx *ctx);
