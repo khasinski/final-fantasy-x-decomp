@@ -2,7 +2,7 @@
 #include "ffx/oef2.h"
 void opus_ovl_boot_with_bank(int a)
 {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
     void *end = SHARED_WORK_MEMORY;
     Oef2Hdr *h;
 

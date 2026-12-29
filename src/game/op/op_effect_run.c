@@ -52,10 +52,10 @@ extern s16 g_OpEffectRunBeforeTime;
 void op_effect_run_before(void)
 {
     u16 startTime = EE_T0_COUNT;
-    HwRegs2008250 *debug = &g_OpDebugControls;
+    OpDebugControls *debug = &g_OpDebugControls;
     OpusPool *pool;
 
-    if (g_OpDebugMode != 0 && debug->b2 != 0) {
+    if (g_OpDebugMode != 0 && debug->textEnabled != 0) {
         func_002B4280(debug->textBlock << 8);
     }
     pool = g_OpusPools[0];
@@ -81,14 +81,14 @@ extern s16 g_OpEffectRunAfterTime;
 void op_effect_run_after(void)
 {
     u16 startTime = EE_T0_COUNT;
-    HwRegs2008250 *debug;
+    OpDebugControls *debug;
     OpusPool *pool;
 
     op_oef2_tex_clut_cue_loop();
     op_oef2_tex_clut_ovl_trans(0xFFFFFFFF);
     op_oef2_sound_cue_loop();
     debug = &g_OpDebugControls;
-    if (g_OpDebugMode != 0 && debug->b2 != 0) {
+    if (g_OpDebugMode != 0 && debug->textEnabled != 0) {
         func_002B4280(debug->textBlock << 8);
     }
     pool = g_OpusPools[0];
@@ -201,7 +201,7 @@ int op_part_run(ScriptSub *sub)
     return finished;
 }
 
-void op_part_callback4c_stub(void) {
+void op_part_save_data_stub(void) {
 }
 
 void opu_free_all_pobjects(int unused)
@@ -258,7 +258,7 @@ OpusCallbacks g_OpusCallbacks PAL_DATA("opus_callbacks") = {
         .prepareParticle = op_part_fp_init,
         .startParticle = (int (*)(ScriptSub *))op_part_init,
         .runParticle = op_part_run,
-        .f4C = (void (*)(int))op_part_callback4c_stub,
+        .saveParticleData = (void (*)(int))op_part_save_data_stub,
         .releaseParticles = (int (*)(int))opu_free_all_pobjects,
         .releaseSub = (void (*)(ScriptSub *))op_part_free
     },

@@ -46,7 +46,7 @@ void opus_ovl_init(OpusPool *o)
 
     op_vram_clear(0x3400, 0x800);
     if (g_OpDebugMode != 0) {
-        HwRegs2008250 *hw = &g_OpDebugControls;
+        OpDebugControls *hw = &g_OpDebugControls;
 
         if (hw->resourceMask & OP_TEST_EXTRA) {
             s16 saved = hw->resourceMask;
@@ -324,7 +324,7 @@ int opus_ovl_part_find_cfg(void *target)
 #ifdef OPUS_RUNTIME_BOOTS
 void opus_ovl_boot(int effectKey)
 {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
     OpusPool *pool = (OpusPool *)g_work_mem;
     Oef2Hdr *h;
 

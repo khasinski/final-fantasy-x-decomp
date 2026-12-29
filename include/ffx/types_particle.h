@@ -400,11 +400,7 @@ typedef struct ParticleInterpolateKey {
     u8 count;
     u8 pad5[3];
     ScriptWorkRef position;
-    u32 w10;
+    u32 secondClassIndex; /* only tested, like the second target of the point keys */
 } ParticleInterpolateKey;
-
-typedef struct HalfBox { short pad; short v2; } HalfBox;
-
-typedef struct PtrHolderC { int pad[3]; HalfBox *pC; } PtrHolderC;
 
 #endif /* FFX_TYPES_PARTICLE_H */

@@ -161,12 +161,12 @@ extern OpPadState g_OpPadState[];
 void op_pad_set(int pad, int unused_arg, u16 buttons)
 {
     u8 unused_stack[0x20]; /* DEBT(PADDING): the original frame has 32 unused bytes here */
-    HwRegs2008250 *debug = &g_OpDebugControls;
+    OpDebugControls *debug = &g_OpDebugControls;
     OpPadState *state;
 
     if (g_OpDebugMode != 0) {
         state = &g_OpPadState[pad];
-        if (debug->b8 == 0) {
+        if (debug->padEnabled == 0) {
             buttons = 0;
         }
         state->last = state->now;
@@ -278,10 +278,10 @@ s32 op_spr_check(s32 size) {
 void op_file_read_forced(const char *path, void *buffer)
 {
     s8 saved;
-    saved = g_OpRuntimeState.mode15;
-    g_OpRuntimeState.mode15 = 1;
+    saved = g_OpRuntimeState.fileReadEnabled;
+    g_OpRuntimeState.fileReadEnabled = 1;
     op_file_read(path, buffer);
-    g_OpRuntimeState.mode15 = saved;
+    g_OpRuntimeState.fileReadEnabled = saved;
 }
 
 extern char g_OpFileOpenErrFmt[];
@@ -294,7 +294,7 @@ int op_file_read(const char *path, void *buffer)
     int fd;
     int size;
 
-    if (g_OpRuntimeState.mirror == 0 || g_OpRuntimeState.mode15 == 0) {
+    if (g_OpRuntimeState.mirror == 0 || g_OpRuntimeState.fileReadEnabled == 0) {
         return 0;
     }
     fd = sceOpen(path, 1);

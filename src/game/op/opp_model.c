@@ -67,7 +67,7 @@ void opp_dbg_draw_spl(ScriptThread *thread, OpusPool *pool)
     }
     spline = source->work.spline;
     if (spline == 0) {
-        if (g_OpDebugControls.b2 != 0) {
+        if (g_OpDebugControls.textEnabled != 0) {
             op_num(g_OppDbgDrawSplErrStr);
         }
         return;

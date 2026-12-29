@@ -24,7 +24,7 @@ int op_file_read(const char *path, void *buffer);
 
 void opu_test_data_read(int unusedMode)
 {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
 
     if (g_OpDebugMode != 0) {
         if (hw->resourceMask & OP_TEST_ENCOUNTER) {
@@ -91,13 +91,13 @@ typedef struct {
     s16 slotRow;         /* slot chosen in the list below */
     u16 slotList;        /* 0 or 1, index of slots.lists */
     u16 runFrames16;     /* frames without pause since the restart */
-    u8 bC;               /* switched by a button, not read here */
+    u8 bC;               /* switched by a button; OpRuntimeState.b0C, read in op_loop_end_ffx */
     u8 padD;
     s8 debugCamera;
     u8 padF;
     s8 mirror;
     u8 pad11[4];
-    s8 mode15;
+    s8 fileReadEnabled;
     u8 pad16[2];
     s32 cameraHandle;
     u8 pad1C[0x18];
@@ -120,7 +120,7 @@ static inline u32 opuPadRepeated(u32 *pad, u32 mask)
  * parameters, the debug camera. At the end it counts the frames without pause and sets the motion speed of all characters. */
 void opu_debug_check(void)
 {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
     u32 *pad;
     s32 setSpeed;
     s32 reload;
@@ -139,7 +139,7 @@ void opu_debug_check(void)
 
     setSpeed = 0;
     pad = &g_OpPad1State;
-    if ((pad[OP_PAD_HELD] & OP_PAD_R1) && (pad[OP_PAD_PRESSED] & OP_PAD_R2) && hw->b8 != 0) {
+    if ((pad[OP_PAD_HELD] & OP_PAD_R1) && (pad[OP_PAD_PRESSED] & OP_PAD_R2) && hw->padEnabled != 0) {
         if (DBG.debugControls != 0) {
             DBG.debugControls = 0;
             TkSetDebugMenuStatus(1);
@@ -175,7 +175,7 @@ void opu_debug_check(void)
                         overlayPool->callbacks->pool.releaseParticles(0);
                     }
                     opu_test_data_read(readMode);
-                    if (hw->b4 != 0) {
+                    if (hw->startAfterReload != 0) {
                         reload = 1;
                     }
                     goto do_reload; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -183,7 +183,7 @@ void opu_debug_check(void)
             } else if (pad[OP_PAD_PRESSED] & OP_PAD_SELECT) {
                 reload = 1;
 do_reload:
-                func_206C380();
+                opd_heap_display_init();
                 setSpeed = 1;
                 opus_ffxfocus_free_thunk(pool);
                 func_2069D88();
@@ -231,12 +231,12 @@ do_reload:
                 if (overlayPool != 0) {
                     OpusCallbacks *callbacks = overlayPool->callbacks;
                     OpusPoolCallbacks *poolCallbacks = &callbacks->pool;
-                    s8 saved = DBG.mode15;
-                    DBG.mode15 = 0;
-                    poolCallbacks->f4C(0);
+                    s8 saved = DBG.fileReadEnabled;
+                    DBG.fileReadEnabled = 0;
+                    poolCallbacks->saveParticleData(0);
                     callbacks->effect.start(DBG.startArg);
-                    poolCallbacks->f5C(0);
-                    DBG.mode15 = saved;
+                    poolCallbacks->restoreParticleData(0);
+                    DBG.fileReadEnabled = saved;
                 }
                 goto tail; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -502,7 +502,7 @@ int MsCameraFree(int h);
 
 /* Takes a camera for the debug mode and pauses that of the battle, or gives it back */
 void opd_camera_change(int on) {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
 
     if (on != 0) {
         g_OpRuntimeState.cameraHandle = MsCameraGet(3, 0, 7);
@@ -510,12 +510,12 @@ void opd_camera_change(int on) {
         MsCameraSetScrDpt(g_OpRuntimeState.cameraHandle, 1024.0f);
         MsBattleSpecialCameraPause(1);
         MsSetMouseCamera(0);
-        if (hw->b6 != 0) {
+        if (hw->hideMenu != 0) {
             Sg_EnableDrawMenu(0);
         } else {
             Sg_EnableDrawMenu(1);
         }
-        if (hw->b5 != 0) {
+        if (hw->hideGui != 0) {
             Sg_EnableDrawGui(0);
         } else {
             Sg_EnableDrawGui(1);
@@ -570,7 +570,7 @@ void op_et_prayeff_send_read_through(int key) {
 
 void op_et_encount_effect_on(int index, int effectKey)
 {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
 
     if (g_OpDebugMode == 0) {
         if (g_OpEtEncountOef2Hdr != 0) {
@@ -736,7 +736,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         break;
     case 0xA000:
         if (g_OpDebugMode != 0) {
-            HwRegs2008250 *hw = &g_OpDebugControls;
+            OpDebugControls *hw = &g_OpDebugControls;
             u32 *pad = &g_OpPad1State;
             if (g_OpOvlEffect != 0 ? (hw->resourceMask & OP_TEST_EXTRA) : (hw->resourceMask & OP_TEST_BATTLE)) {
                 if ((*pad & (OP_PAD_CIRCLE | OP_PAD_SQUARE)) == (OP_PAD_CIRCLE | OP_PAD_SQUARE)) {
@@ -1818,7 +1818,7 @@ void opus_camera_limit(OpusPool *pool) {
     float otherHit[4];
     float depth;
 
-    if ((s16)g_OpSysFlags.hC != 0) {
+    if ((s16)g_OpSysFlags.cameraLimitScale != 0) {
         MsGetMapCenter(center);
         MsCameraGetPosNow(1, eye);
         MsCameraGetPosNow(0, lookAt);
@@ -1828,10 +1828,10 @@ void opus_camera_limit(OpusPool *pool) {
             float distance;
 
             hit[1] = eye[1];
-            distance = op_length_get(eye, hit) * (float)((s16)g_OpSysFlags.hC - 0x1000) * (1.0f / 256.0f);
+            distance = op_length_get(eye, hit) * (float)((s16)g_OpSysFlags.cameraLimitScale - 0x1000) * (1.0f / 256.0f);
             MsCameraSetRect(camera, 1, hit);
             MsCameraSetScrDpt(camera, depth - distance);
-            if (g_OpDebugMode != 0 && g_OpDebugControls.b0B != 0) {
+            if (g_OpDebugMode != 0 && g_OpDebugControls.flashOnCameraLimit != 0) {
                 op_flash_path3_forced(0x80800000, 0x48, 0);
             }
         }

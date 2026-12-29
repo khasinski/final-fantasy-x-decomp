@@ -55,7 +55,7 @@ void op_num_xy_set(s32, s32);
 void func_002B4520(s32);
 void func_002B42E0(s32);
 void func_002B45E0(void);
-void func_206C380(void);
+void opd_heap_display_init(void);
 void op_et_tex_load_triger(s32);
 
 enum {
@@ -78,7 +78,7 @@ enum {
 
 void op_init_ffx(void)
 {
-    HwRegs2008250 *controls = &g_OpDebugControls;
+    OpDebugControls *controls = &g_OpDebugControls;
 
     if (g_OpInitFfxDone != 0) {
         return;
@@ -89,10 +89,10 @@ void op_init_ffx(void)
         s32 viewerProgram = Sg_GetViewerProgram();
         if (viewerProgram == SG_VIEWER_EFFECT || viewerProgram == SG_VIEWER_EFFECT_TEST) {
             func_206B608();
-            g_OpRuntimeState.debugMode44 = 1;
+            g_OpRuntimeState.effectViewer = 1;
         } else {
             func_206A6B0();
-            g_OpRuntimeState.debugMode44 = 0;
+            g_OpRuntimeState.effectViewer = 0;
         }
     } else {
         g_OpRuntimeState.mirror = 0;
@@ -109,11 +109,11 @@ void op_init_ffx(void)
         VU0_RAND_SEED(seed);
     }
     if (g_OpRuntimeState.mirror != 0) {
-        if (controls->b8 != 0) {
-            g_OpRuntimeState.b3F = 1;
+        if (controls->padEnabled != 0) {
+            g_OpRuntimeState.debugControls = 1;
             TkSetDebugMenuStatus(0);
         }
-        if (controls->b2 != 0) {
+        if (controls->textEnabled != 0) {
             func_002B4220(controls->textBlock << 8);
         }
         func_2069D88();
@@ -152,7 +152,7 @@ void op_init_ffx(void)
         func_002B45E0();
     }
     if (g_OpRuntimeState.mirror != 0) {
-        func_206C380();
+        opd_heap_display_init();
     }
     if (g_OpRuntimeState.primary != 0) {
         controls->textBlock = OP_NUM_PRIMARY_BLOCK;
@@ -176,7 +176,7 @@ void ops_init_work(void)
     }
     memset(&g_OpRuntimeState, 0, sizeof(g_OpRuntimeState));
     g_OpRuntimeState.primary = primary;
-    g_OpRuntimeState.mode15 = 1;
+    g_OpRuntimeState.fileReadEnabled = 1;
     ops_init_spr();
     memset(&g_OpusHandlePool, 0, sizeof(g_OpusHandlePool));
     flag = &g_OpusHandlePool.flags[3];
@@ -210,14 +210,14 @@ void ops_init_work(void)
 
 void op_loop_ffx_before(void)
 {
-    HwRegs2008250 *controls = &g_OpDebugControls;
+    OpDebugControls *controls = &g_OpDebugControls;
 
 #if defined(FFX_TARGET_JP) || defined(FFX_TARGET_OPM) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
-    if (g_OpDebugMode != 0 && controls->b2 != 0) {
+    if (g_OpDebugMode != 0 && controls->textEnabled != 0) {
         func_002B4340();
     }
 #else
-    if (g_OpRuntimeState.mirror != 0 && controls->b2 != 0) {
+    if (g_OpRuntimeState.mirror != 0 && controls->textEnabled != 0) {
         func_002B4340();
     }
     if (g_OpRuntimeState.primary != 0) {
@@ -286,7 +286,7 @@ void func_2058398(void);
 void op_loop_end_ffx(void)
 {
     char buf[0x400];
-    HwRegs2008250 *controls = &g_OpDebugControls;
+    OpDebugControls *controls = &g_OpDebugControls;
     int cue;
 
     if (g_OpRuntimeState.mirror != 0) {
@@ -327,7 +327,7 @@ void op_loop_end_ffx(void)
                 func_206C488();
             }
         }
-        if (g_OpRuntimeState.debugMode44 == 1) {
+        if (g_OpRuntimeState.effectViewer == 1) {
             func_20694D0();
         }
     }
@@ -553,9 +553,9 @@ void op_heap_display_set(int label) {
     }
 }
 
-void func_00293DE8(void) {
+void op_heap_display_init(void) {
     if (g_OpDebugMode != 0) {
-        func_206C380();
+        opd_heap_display_init();
     }
 }
 
@@ -820,11 +820,11 @@ int op_oef2_sep_number_get(Oef2SoundCue *cue) {
     return DISC_PTR(SepHeader, cue->data.address)->id;
 }
 
-int func_002943E0(PtrHolderC *h) {
-    if ((uptr)h->pC <= CUE_ADDRESS_FLOOR) {
+int op_oef2_wave_number_get(Oef2SoundCue *cue) {
+    if (cue->bankRef.address <= CUE_ADDRESS_FLOOR) {
         return -1;
     }
-    return h->pC->v2;
+    return DISC_PTR(SqsBankHdr, cue->bankRef.address)->id;
 }
 
 int op_oef2_sound_cue_push(Oef2SoundCue *cue, int flags)

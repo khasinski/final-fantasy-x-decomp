@@ -109,7 +109,7 @@ void pppKeBornPtCmpl(ScriptWork *base, const ParticleInterpolateKey *key, T6_PrE
     ScriptWork *child;
 
     if (g_pppUpdatePaused == 0) {
-        if (key->position.classIndex != SCRIPT_CLASS_NONE && key->w10 != 0xFFFFFFFF) {
+        if (key->position.classIndex != SCRIPT_CLASS_NONE && key->secondClassIndex != SCRIPT_CLASS_NONE) {
             KeBornPtCmlp(base, key, ctx, &child);
         }
     }

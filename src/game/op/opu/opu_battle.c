@@ -1095,7 +1095,7 @@ u16 *opu_et_ovl(ScriptThread *th, u16 *pc)
         break;
     case 0x1000:
         sub->scratch.h = operand;
-        sub->pAC = target;
+        sub->overlayPc = target;
         sub->drawSelector = OPU_OVERLAY_DRAW;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;

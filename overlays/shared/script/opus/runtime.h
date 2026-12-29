@@ -11,7 +11,7 @@ typedef OpRuntimeState V6MirrorState;
 
 extern u8 *g_OpEffectPacketCursor;
 extern OpusPool *g_OpusPools[];
-extern HwRegs2008250 g_OpDebugControls;
+extern OpDebugControls g_OpDebugControls;
 
 extern u16 g_OpEffectRunBeforeTime;
 extern u16 g_OpEffectRunAfterTime;

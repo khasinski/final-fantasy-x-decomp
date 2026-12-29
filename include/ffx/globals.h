@@ -505,7 +505,7 @@ extern int g_CdModuleFileBase;
 extern s16 *g_CdModuleFileTable;
 extern fp_number_type g_FpTheNanDf; /* libgcc fp-bit.c __thenan_df (all-zero CLASS_SNAN), returned by nan() for inf-inf, 0*inf, 0/0, inf/inf */
 extern fp_number_sf g_FpTheNanSf; /* libgcc fp-bit.c __thenan_sf, the single-precision counterpart */
-extern HwRegs2008250 g_OpDebugControls;
+extern OpDebugControls g_OpDebugControls;
 
 /* DMA from scratchpad channel control register; hardware clears STR (bit 8). */
 #define DMA_FROM_SPR_CHCR (*(volatile u32 *)0x1000D000) /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */

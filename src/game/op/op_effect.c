@@ -122,9 +122,9 @@ int opu_code_name_print(void *thread, u16 *pc)
     int opcode;
     int option;
     int mode;
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
 
-    if (g_OpDebugMode != 0 && hw->b0A != 0) {
+    if (g_OpDebugMode != 0 && hw->printCommands != 0) {
         u16 code = *pc;
         option = code & 0xE00;
         opcode = code & 0x1FF;
@@ -561,7 +561,7 @@ void op_et_oef2_free(struct Oef2Hdr *effect) {
 }
 
 void op_et_ffx_init(struct Oef2Hdr *effect) {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
     struct Oef2Hdr *encounter = effect;
 
     if (g_OpDebugMode != 0 && (hw->resourceMask & OP_TEST_ENCOUNTER)) {
@@ -582,7 +582,7 @@ void op_et_encount_effect_free(struct Oef2Hdr *unusedEncounter) {
 
 void op_et_battle_init(struct Oef2Hdr *effect)
 {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
 
     op_et_battle_free();
     if (g_OpDebugMode != 0 && (hw->resourceMask & OP_TEST_BATTLE)) {
@@ -860,7 +860,7 @@ void op_ovl_effect_init(void)
     op_mdc_mem_transfer_cue_free_all();
     EE_PROTO(int (*)(void), opus_clip_off_all_in_battle)();
     g_OpSysFlags.overlayActive = 1;
-    g_OpSysFlags.hC = 0;
+    g_OpSysFlags.cameraLimitScale = 0;
 #ifndef FFX_TARGET_JP
     g_OpSysFlags.battleStreamOn = 0;
 #endif
@@ -881,7 +881,7 @@ void op_ovl_effect_free(void)
         op_oef2_sep_free_all(OEF2_OVERLAY_MASK);
     }
     g_OpSysFlags.overlayActive = 0;
-    g_OpSysFlags.hC = 0;
+    g_OpSysFlags.cameraLimitScale = 0;
     g_OpSysFlags.conditionFlags = 0;
 #ifndef FFX_TARGET_JP
     g_OpSysFlags.battleStreamOn = 0;
@@ -932,7 +932,7 @@ int opus_weapon_index(struct Oef2Hdr *effect);
 int op_et_eff(struct Oef2Hdr *effect, int table, int entry, int effectKey)
 {
     struct Oef2Hdr *selected = effect;
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
 
     if (g_OpDebugMode != 0) {
         if (selected == 0) {
@@ -1256,7 +1256,7 @@ int opus_get_chr_status_index(Chr *chr, int key, int add)
     int i;
     int j;
     struct Oef2Hdr *res;
-    HwRegs2008250 *hw;
+    OpDebugControls *hw;
 
     if (chr == 0) {
         return -1;
@@ -1546,7 +1546,7 @@ extern char g_OpEtBindOnFmt[];
  * during startup, so the caller's resource mask is restored afterwards. */
 void op_et_bindeff(Chr *chr)
 {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
     int index;
     OpCharacterStatus *status;
     struct Oef2Hdr *effect;

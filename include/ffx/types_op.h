@@ -150,7 +150,7 @@ typedef struct ScriptSub {
         s8 b;
         u8 ub[4];               /* two 3-bit fields stored by ope_md */
     } scratch;                  /* 0xA8, accessed at several widths */
-    u16 *pAC;                   /* jump target saved by opu_et_ovl */
+    u16 *overlayPc;             /* jump target saved by opu_et_ovl */
     OpusSlotFlags flags;
     union {
         u8 loopcnt[6];
@@ -246,11 +246,11 @@ typedef struct OpusPoolCallbacks {
     void (*prepareParticle)(ScriptSub *);
     int (*startParticle)(ScriptSub *);
     int (*runParticle)(ScriptSub *);
-    void (*f4C)(int);
+    void (*saveParticleData)(int); /* the overlays also release their particles here */
     int (*releaseParticles)(int);
     void (*releaseSub)(ScriptSub *);
-    void (*clearTable8Refs)(struct Oef2Hdr *); /* +0x58, see 09065 func_01B01008 */
-    int (*f5C)(int);
+    void (*clearTable8Refs)(struct Oef2Hdr *); /* +0x58, opus_ovl_part_unload_oef2 */
+    int (*restoreParticleData)(int);
     void (*initMemory)(struct OpusPool *);
 } OpusPoolCallbacks;
 
@@ -635,19 +635,19 @@ typedef struct OpTestPaths {
 } OpTestPaths;
 
 /* Shared input and effect test controls at g_OpDebugControls. */
-typedef struct HwRegs2008250 {
+typedef struct OpDebugControls {
     u8 pad0;
     s8 b1;
-    s8 b2;
+    s8 textEnabled;          /* debug text of op_num */
     s8 b3;
-    s8 b4;
-    s8 b5;
-    s8 b6;
+    s8 startAfterReload;     /* start the units again after the test files are read */
+    s8 hideGui;              /* with the debug camera */
+    s8 hideMenu;             /* with the debug camera */
     u8 pad7;
-    s8 b8;
+    s8 padEnabled;           /* the pad may control the effects */
     u8 b9;
-    s8 b0A;
-    s8 b0B;
+    s8 printCommands;        /* opu_code_name_print */
+    s8 flashOnCameraLimit;   /* opus_camera_limit */
     u8 pad0C[0x34];
     u16 resourceMask; /* OP_TEST_* resource mask */
     s16 textBlock; /* video memory of the debug text, in units of 256 */
@@ -669,7 +669,7 @@ typedef struct HwRegs2008250 {
         u8 reserved[sizeof(OpTestPaths)];
         OpTestPaths extra, encounter;
     } paths;
-} HwRegs2008250;
+} OpDebugControls;
 
 
 /* Byte indices in g_OpSysFlags.b, also addressed through individual
@@ -691,7 +691,7 @@ typedef struct SysFlags {
     u8 savedFocus;
     u8 overlayActive;
     u8 eventActive;
-    u16 hC;
+    u16 cameraLimitScale;    /* 0 = no limit, else 0x1000 plus a factor in 1/256, see opus_camera_limit */
     u8 conditionFlags;
     u8 hasSavedBackColor;
     int savedBackColor[4];

@@ -2539,7 +2539,7 @@
     "func_2069EB8": "0x2068868",
     "func_206A6B0": "0x2069060",
     "func_206B608": "0x2069fb8",
-    "func_206C380": "0x206ad30",
+    "opd_heap_display_init": "0x206ad30",
     "func_206C440": "0x206adf0",
     "func_206C488": "0x206ae38",
     "func_206C550": "0x206af00",

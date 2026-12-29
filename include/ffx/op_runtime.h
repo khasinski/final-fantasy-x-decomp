@@ -15,14 +15,14 @@ typedef struct OpRuntimeState {
     s8 b11;                     /* reset by overlay initialization */
     u8 pad12[2];
     s8 primary;
-    s8 mode15;
+    s8 fileReadEnabled;         /* op_file_read does nothing without it */
     u8 pad16[2];
     int cameraHandle;
     s32 showTestText;
     u8 pad20[0x1F];
-    s8 b3F;
+    s8 debugControls;           /* the pad controls the effects, the debug menu is off */
     u8 pad40[4];
-    u8 debugMode44;
+    u8 effectViewer;            /* the program is one of the effect viewers */
     u8 pad45[0x5B];
 } OpRuntimeState;
 

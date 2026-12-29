@@ -12,7 +12,7 @@ void opus_ovl_init_no_vram_clear(OpusPool *pool)
     int i;
 
     if (g_OpDebugMode != 0) {
-        HwRegs2008250 *hw = &g_OpDebugControls;
+        OpDebugControls *hw = &g_OpDebugControls;
 
         if (hw->resourceMask & OP_TEST_EXTRA) {
             s16 saved = hw->resourceMask;

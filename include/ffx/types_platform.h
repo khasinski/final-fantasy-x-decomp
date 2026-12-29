@@ -198,7 +198,8 @@ typedef struct W11Ring {
 
 /* Bank header prefix. SQS rounds the word table up to four entries for DMA. */
 typedef struct SqsBankHdr {
-    int w0;
+    s16 h0;
+    s16 id;
     int dataBytes;
     int wordCount;
     int recordCount;

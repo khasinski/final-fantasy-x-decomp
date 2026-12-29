@@ -2,7 +2,7 @@
 #include "ffx/oef2.h"
 void opus_ovl_boot(int a)
 {
-    HwRegs2008250 *hw = &g_OpDebugControls;
+    OpDebugControls *hw = &g_OpDebugControls;
     void *end = g_work_mem;
     Oef2Hdr *h;
 
