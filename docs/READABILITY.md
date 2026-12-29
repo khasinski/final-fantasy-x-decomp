@@ -678,3 +678,39 @@ resistances of an actor.
 
 An actor parameter named `a` stays, because all script functions use it.
 Functions without a caller and without a body also keep their address names.
+
+## Batch 9 · Character flags
+
+From `82af33928f`, 21 files. A character has a word with 44 flags, and the code
+used their bit numbers directly. `enum ChrFlagBit` in `types_chr.h` names all
+of them. The table counts places with a bare flag number, and the uses of
+offset-named fields and one-letter parameters as in batch 8.
+
+| File under src/game | Bare flag numbers | Offset-named field uses | One-letter parameters | Finding or constraint |
+|---|---:|---:|---:|---|
+| atel/atel_script.c | – | 1 → 1 | 21 → 7 | Values, elements and spline position. |
+| chr/cache.c | – | – | 28 → 3 | Kind and id of an entry. |
+| chr/ch_anim.c | 9 → 0 | 1 → 1 | 7 → 7 | Interpolation and frame rate flags. |
+| chr/ch_calc.c | 39 → 0 | 1 → 1 | 36 → 10 | Normals, movement and water flags. |
+| chr/ch_draw.c | 25 → 0 | 39 → 39 | 38 → 9 | Draw list flags and the drawing switches. |
+| chr/ch_func.c | 12 → 0 | – | 25 → 0 | Collision flags and the setters. |
+| chr/ch_func_model.c | 7 → 0 | – | 16 → 16 | Cloth, clip mode and collision height flags. |
+| chr/ch_neck.c | 8 → 0 | – | 6 → 6 | Which characters moved in this frame. |
+| chr/ch_physics.c | 9 → 0 | – | 27 → 27 | Cloth and wind flags. |
+| chr/ch_seq.c | 2 → 0 | 4 → 4 | 30 → 3 | Motion groups by kind, id and sub id. |
+| chr/chr.c | 37 → 0 | 20 → 20 | 6 → 6 | Flags set for certain models, and the list that a restore copies. |
+| chr/chr_model.c | 7 → 0 | 3 → 3 | – | State of the drawing buffers. |
+| id/map_id.c | 24 → 0 | 12 → 0 | 13 → 13 | The bit fields have the same names as the flags. |
+| main/mem.c | – | – | 31 → 22 | Heap switches. |
+| main/sg_main.c | – | – | 22 → 1 | System switches. |
+| rc/rcbgGuideBattle.c | – | 2 → 0 | – | Camera height of the guide map. |
+| snd/snd_load.c | – | 2 → 2 | 18 → 10 | Effects to keep. |
+| snd/snd_main.c | – | – | 17 → 15 | Mode and path. |
+| sqs/sqs_rpc.c | – | 8 → 8 | 46 → 35 | Six request numbers. Requests 0x13 and 0x22 have no caller that shows their use. |
+| tk/tk_math.c | – | – | 51 → 16 | Angles, points and splines. |
+| yi/yiMap.c | – | 3 → 3 | 28 → 11 | Files of a map and animation parameters. |
+| Total | 179 → 0 | 96 → 82 | 466 → 217 | |
+
+Each name follows from the code that sets and reads the bit. One flag,
+`CHR_FLAG_STAND_MOTION`, is set but never read. The compiler treats the flag
+word as signed in some places and unsigned in others, so the casts stay.
