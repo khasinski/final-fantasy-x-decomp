@@ -256,12 +256,16 @@ extern Rec0E g_BtlEndListEntries[];
 /* cursor queued by TOBtlAddCursorQueue: the arguments of TOMakePktShapeCursor */
 typedef struct TOBtlCursor { s16 kind; s16 h2; s16 x; s16 y; } TOBtlCursor;
 
+/* Packed GIF XYZF2. The ordering table treats the third lane as signed. */
+typedef struct { s32 x, y, z, fogAndFlags; } GsXyzf2;
+
 /* One 16-byte GS/DMA packet quadword. It is a union because the display-list code writes it through the union
  * members, which keeps the stores ordered against the g_TOPktCursor cursor updates (alias set 0 in ee-gcc 2.9). */
 typedef union Qword {
     u_long128 ul128;
     u64 ul64[2];
     u32 ui32[4];
+    GsXyzf2 xyzf2;
     float f32[4];
 } Qword;
 

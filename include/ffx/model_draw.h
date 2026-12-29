@@ -16,6 +16,11 @@ typedef struct ModelClipData {
 
 extern ModelClipData g_OpClipBounds;
 
+/* The development unit has 128 MiB. The model tests reuse the normal
+ * indexing workspace for PATH3 packets after building the index. */
+#define OP_DEV_NORMAL_INDEX ((MdcNormalIndex *)0x06800000)
+#define OP_DEV_MODEL_WORK ((void *)0x06C00000)
+
 /* The model and shape paths count input and emitted primitives separately. */
 typedef struct {
     s32 submittedQuads, submittedTriangles, submittedShapes;

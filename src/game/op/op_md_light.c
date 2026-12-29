@@ -125,7 +125,7 @@ void op_mul_m(void *a, void *b, void *c);
 void op_md_ref_uv_make(OmdH *omd, OpMdDrawReq *request, u8 *unused, Vec4 *uv, int scale, u32 width, u32 height)
 {
     /* DEBT(REG): original binary puts &uv[4] and dead 0x70003f00 in $s0 (and preserves the unused parameter in $s6). */
-    register Vec4 *positionAxes __asm__("$16");
+    register Vec4 *positionAxes EE_ONLY(__asm__("$16"));
 
     {
         void *axis;
@@ -142,7 +142,7 @@ void op_md_ref_uv_make(OmdH *omd, OpMdDrawReq *request, u8 *unused, Vec4 *uv, in
     uv[7].x = 1048576.0f;
     uv[7].y = 1048576.0f;
     /* DEBT(FAKE): original binary loads dead 0x70003f00 into $s0 and preserves the unused parameter in $s6 */
-    positionAxes = (Vec4 *)0x70003F00;
+    positionAxes = (Vec4 *)OP_SPR_LAST_PAGE;
     __asm__ volatile("" : : "r"(positionAxes)); /* DEBT(FAKE): a use of the dead address */
     OP_MD_REFLECT_UV(omd, request, uv, width, height);
     __asm__ volatile("" : : "r"(unused)); /* DEBT(FAKE): a use of the parameter that nothing else reads */

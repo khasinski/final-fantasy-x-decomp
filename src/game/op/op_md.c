@@ -162,8 +162,8 @@ OpTex0Result op_md_tex0_change_limit(OmdH *model, u64 tex0, s32 first, s32 last)
     s16 base;
 #ifdef FFX_TARGET_INTL
     /* DEBT(REG): keep the signed offsets live in t5 and t6 for the return value. */
-    register int minTbp __asm__("$13");
-    register int minCbp __asm__("$14");
+    register int minTbp EE_ONLY(__asm__("$13"));
+    register int minCbp EE_ONLY(__asm__("$14"));
 #else
     s16 minTbp;
     s16 minCbp;
@@ -274,7 +274,7 @@ void op_md_tex0_reset(void *model, u64 tex0)
     OmdPrimH *group = ((OmdH *)model)->prim;
 
     while (1) {
-        register u8 type __asm__("$4"); /* DEBT(REG): keep the type in a0 across the TEX0 stores */
+        register u8 type EE_ONLY(__asm__("$4")); /* DEBT(REG): keep the type in a0 across the TEX0 stores */
         u32 highWord;
         if (group->ptype == OMD_PRIM_END) {
             return;
@@ -513,13 +513,13 @@ extern u8 g_OpMdEtcPacket[];
 extern u_long128 g_OpMdEtcLightMarkerColors[];
 extern Vec4 g_OpMdEtcLightColors[4];
 
-#define ETC_PACKETS ((u8 *)0x6C00000) /* fixed address, 108 MB: only the 128 MB of a development unit reach that far */
+enum { MODEL_TEST_ALPHA = 0x88 }; /* (Cs - 0) * As + 0 */
 #define ETC_LIGHT_RADIANS(a) ((a) * 3.1415920257568359375f * 0.00048828125f)
 
 /* a square on the screen where a light stands */
 typedef struct {
     u_long128 color;
-    s32 corner[2][4];
+    GsXyzf2 corner[2];
 } EtcMarker;
 
 typedef struct {
@@ -584,18 +584,19 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     chain->gif.tag = SCE_GIF_SET_TAG(4, 1, 1, GS_PRIM_SPRITE, 0, 3);
     chain->gif.registers = MODEL_REGS_SPRITE;
     marker = chain->markers;
-    sceVu0RotTransPers(chain->markers[0].corner[0], transform, light0, 0);
-    sceVu0RotTransPers(chain->markers[1].corner[0], transform, light1, 0);
-    sceVu0RotTransPers(chain->markers[2].corner[0], transform, light2, 0);
-    sceVu0RotTransPers(chain->markers[3].corner[0], transform, light3, 0);
+    sceVu0RotTransPers(&chain->markers[0].corner[0], transform, light0, 0);
+    sceVu0RotTransPers(&chain->markers[1].corner[0], transform, light1, 0);
+    sceVu0RotTransPers(&chain->markers[2].corner[0], transform, light2, 0);
+    sceVu0RotTransPers(&chain->markers[3].corner[0], transform, light3, 0);
     markerColor = g_OpMdEtcLightMarkerColors;
     for (i = 3; i >= 0; i--) {
-        *(u_long128 *)marker->corner[1] = *(u_long128 *)marker->corner[0];
+        /* DEBT(CAST): stores through a union delay the marker colour load. */
+        *(u_long128 *)&marker->corner[1] = *(u_long128 *)&marker->corner[0];
         __asm__(""); /* DEBT(ORDER): keeps the copy ahead of the loads */
-        marker->corner[0][0] -= 0x100;
-        marker->corner[0][1] -= 0x80;
-        marker->corner[1][0] += 0x100;
-        marker->corner[1][1] += 0x80;
+        marker->corner[0].x -= 0x100;
+        marker->corner[0].y -= 0x80;
+        marker->corner[1].x += 0x100;
+        marker->corner[1].y += 0x80;
         marker->color = *markerColor++;
         marker++;
     }
@@ -603,7 +604,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     sceVu0InversMatrix((u_long128 *)local, (const u_long128 *)local);
     block.request.flags = MODEL_REQ_FLOAT_VERTICES | MODEL_REQ_CULL_BACK | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_PATH3;
     block.request.workBuffer = packet;
-    block.request.drawId = 0x88;
+    block.request.drawId = MODEL_TEST_ALPHA;
     block.request.textureOffsets.packed = 0;
     block.request.color.packed = 0x80808080;
     block.request.specular = 0x40404040;
@@ -612,7 +613,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     block.request.lightColors = g_OpMdEtcLightColors;
     block.request.lightPositions = (Vec4 *)g_OpMdEtcLightPositions;
     block.request.localMatrix = local;
-    block.request.packet = ETC_PACKETS;
+    block.request.packet = OP_DEV_MODEL_WORK;
     __builtin_memset(&block.request.geometry, 0, sizeof(ModelGeometry));
     block.request.x40 = 0;
     op_md_chara_path3(model, &block.request);
@@ -625,7 +626,7 @@ void op_md_draw_map_test(OmdH *model, void *matrix, void *packet)
 
     req.matrix = matrix;
     req.workBuffer = packet;
-    req.drawId = 0x88;
+    req.drawId = MODEL_TEST_ALPHA;
     req.color.packed = 0x80808080;
     req.flags = MODEL_REQ_FLOAT_VERTICES | MODEL_REQ_CULL_BACK | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_PATH3;
     req.textureOffsets.packed = 0;
@@ -657,8 +658,8 @@ u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
     /* DEBT(REG): test PATH3 on the signed request word. Save the clip
      * test's input in a0 and its result in v0 for the normal draw. */
     s32 mode;
-    register u32 clip __asm__("$4");
-    register u32 doClip __asm__("$2");
+    register u32 clip EE_ONLY(__asm__("$4"));
+    register u32 doClip EE_ONLY(__asm__("$2"));
 #endif
 
     MIPS_STORE_RA(&g_Op1MdDrawSavedRa);
@@ -667,10 +668,10 @@ u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
     if (!(mode & MODEL_REQ_PATH3) && (flags & OP_DRAW_DEFERRED)) {
         /* DEBT(REG): retain the packet and saved request across the
          * ordering table call. The transform stores use s0 as their base. */
-        register OpDeferredPacket *pkt __asm__("$19");
+        register OpDeferredPacket *pkt EE_ONLY(__asm__("$19"));
         u_long128 header;
-        register OpMdDrawReq *copy __asm__("$16");
-        register OpMdDrawReq *saved __asm__("$20");
+        register OpMdDrawReq *copy EE_ONLY(__asm__("$16"));
+        register OpMdDrawReq *saved EE_ONLY(__asm__("$20"));
         void *secondMatrix;
         const u_long128 *in;
         s32 scale;
@@ -710,7 +711,7 @@ u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
 
         if (omd->nc != 0) {
             /* DEBT(REG): keep the final row of light positions in v1. */
-            register u_long128 last __asm__("$3");
+            register u_long128 last EE_ONLY(__asm__("$3"));
             Vec4 *pos = (Vec4 *)(next + 64);
             void *local = next + 128;
             u_long128 *out = (u_long128 *)next;
@@ -885,7 +886,7 @@ void op_md_list_bounds(MdcHdr *mdc, void *matrix, float *min, float *max)
     VU0_LQC2(17, 0, max);
     part = mdc->entries;
     for (i = mdc->count; i > 0; i--, part++) {
-        register OmdH *mesh __asm__("$16") = (OmdH *)part->pkt; /* DEBT(REG): retain mesh in s0 across the matrix call setup. */
+        register OmdH *mesh EE_ONLY(__asm__("$16")) = (OmdH *)part->pkt; /* DEBT(REG): retain mesh in s0 across the matrix call setup. */
         Vec4 *vertices = (Vec4 *)(mesh->va + (sptr)mesh);
         int vertexCount = mesh->vc;
 
@@ -910,7 +911,6 @@ extern OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr);
 extern void op_md_ref_uv_make(OmdH *omd, OpMdDrawReq *request, u8 *unused, Vec4 *uv, int scale, u32 width, u32 height);
 void op_md_normal_light4_plus_ffx(void *omd, void *req, void *spr);
 void op_md_vertex_point4_plus_ffx_fog(void *omd, void *req, void *spr);
-void func_002EA328(int code);
 
 /* DEBT(ORDER): scalar pointers keep the texture and UV reads ahead of
  * packet stores on EE GCC. Direct union reads change the schedule. */
@@ -990,7 +990,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
     u8 *reqPtr = (u8 *)reqArg; /* the request as given, then its copy in the scratchpad */
     u8 *spr2;
     u8 *vtxBuf;
-    register u8 *spr __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register u8 *spr EE_ONLY(__asm__("$21")); /* DEBT(REG): pin to match ee-gcc register allocation */
     OpMdDrawReq *reqBuf;
     u8 *normBuf;
     s32 count;
@@ -1171,7 +1171,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
             count = omdPrimCount(prim);
             {
-                register s32 submitted __asm__("$3") = g_OpDrawStats.submittedQuads; /* DEBT(REG): keep the submitted count in $3 across the adjacent packet operations. */
+                register s32 submitted EE_ONLY(__asm__("$3")) = g_OpDrawStats.submittedQuads; /* DEBT(REG): keep the submitted count in $3 across the adjacent packet operations. */
                 u32 *savePtr = &savedPacket;
                 u32 packetWord;
                 s32 type;
@@ -1270,9 +1270,9 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 {
     volatile u32 savedPacket; /* DEBT(FAKE): volatile only keeps the store, the packet word is never read back */
     u8 *reqPtr = (u8 *)reqArg; /* the request as given, then its copy in the scratchpad */
-    register u8 *spr2 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register u8 *spr2 EE_ONLY(__asm__("$19")); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *spr;
-    register u8 *vtxBuf __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register u8 *vtxBuf EE_ONLY(__asm__("$21")); /* DEBT(REG): pin to match ee-gcc register allocation */
     OpMdDrawReq *reqBuf;
     u8 *fogBuf;
     s32 count;
@@ -1308,8 +1308,8 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 
     /* transformed vertices and one fog value for each in the work buffer, 16 bytes each */
     {
-        register u8 *vertices __asm__("$13") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
-        register u8 *fog __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *vertices EE_ONLY(__asm__("$13")) = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *fog EE_ONLY(__asm__("$11")); /* DEBT(REG): pin to match ee-gcc register allocation */
 
         MODEL_RENDER(spr)->vertices = vertices;
         fog = vertices + (omd->vc << 4);
@@ -1403,7 +1403,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
             OP_MD_OT_UV_SCROLL_FROM_REQ(spr2, g_OpTexSizeTable, reqBuf);
             count = omdPrimCount(prim);
             {
-                register s32 submitted __asm__("$3") = g_OpDrawStats.submittedQuads; /* DEBT(REG): the packet word below takes $2 */
+                register s32 submitted EE_ONLY(__asm__("$3")) = g_OpDrawStats.submittedQuads; /* DEBT(REG): the packet word below takes $2 */
 
                 g_OpDrawStats.submittedQuads = submitted + count;
             }
@@ -1763,7 +1763,7 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
 {
     u32 stackPad[40]; /* DEBT(PADDING): preserve original 0x130 leaf stack frame */
     s32 count;
-    register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register u8 *vtxBuf EE_ONLY(__asm__("$20")); /* DEBT(REG): pin to match ee-gcc register allocation */
     OmdPrimH *prim;
     u8 *spr2;
     u8 *spr;
@@ -1813,8 +1813,8 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
 
     /* transformed vertices and one fog value for each in the work buffer, 16 bytes each */
     {
-        register u8 *vertices __asm__("$13") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
-        register u8 *fog __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *vertices EE_ONLY(__asm__("$13")) = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *fog EE_ONLY(__asm__("$11")); /* DEBT(REG): pin to match ee-gcc register allocation */
 
         MODEL_RENDER(spr)->vertices = vertices;
         fog = vertices + (omd->vc << 4);
@@ -1919,7 +1919,7 @@ next_prim:
  * on the screen, as read, and in clip space. The colours are not lit. */
 u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
 {
-    register void *specularOrRows __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation. Then the rows of vertices as read. */
+    register void *specularOrRows EE_ONLY(__asm__("$6")); /* DEBT(REG): pin to match ee-gcc register allocation. Then the rows of vertices as read. */
     u_long128 *mvp;
     float *clipMtx;
     u8 *vertSrc;
@@ -1927,7 +1927,7 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
     u8 *spr2;
     u8 *spr;
     OpMdDrawReq *reqBuf;
-    register u32 reserved __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register u32 reserved EE_ONLY(__asm__("$23")); /* DEBT(REG): pin to match ee-gcc register allocation */
     OmdPrimH *prim;
     u8 *rawRows;
     u32 colorOrBias; /* The colour, then the offset on z. */
@@ -1992,17 +1992,17 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
     }
 
     {
-        register u8 *screenRows __asm__("$7") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *screenRows EE_ONLY(__asm__("$7")) = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
         sptr vertexCount;
-        register u8 *clipRows __asm__("$9"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        register sptr value __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *clipRows EE_ONLY(__asm__("$9")); /* DEBT(REG): pin to match ee-gcc register allocation */
+        register sptr value EE_ONLY(__asm__("$3")); /* DEBT(REG): pin to match ee-gcc register allocation */
         mvp = (u_long128 *)reqBuf->matrix;
         colorOrBias = 0;
 
         /* three rows per vertex in the work buffer: on the screen, as read, in clip space */
         MODEL_RENDER(spr)->normals = screenRows;
         {
-            register s32 clipOffset __asm__("$4"); /* DEBT(REG): pin to match ee-gcc register allocation */
+            register s32 clipOffset EE_ONLY(__asm__("$4")); /* DEBT(REG): pin to match ee-gcc register allocation */
             vertexCount = omd->vc;
             MODEL_RENDER(spr)->modelMatrix.row[0] = mvp[0];
             value = vertexCount << 4;
@@ -2190,7 +2190,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x140 stack frame */
     ModelLightTable localLights[2]; /* Only the first table is filled. */
     u8 *spr2;
-    register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): the drawing blocks read it once each, too little weight for this register */
+    register u8 *vtxBuf EE_ONLY(__asm__("$20")); /* DEBT(REG): the drawing blocks read it once each, too little weight for this register */
     u8 *spr;
     OpMdDrawReq *reqBuf;
     u8 *normBuf;
@@ -2391,7 +2391,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req)
 {
     u32 stackPad[32]; /* DEBT(PADDING): preserve original 0x120 stack frame */
     OmdPrimH *prim;
-    register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    register u8 *vtxBuf EE_ONLY(__asm__("$20")); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *spr2;
     GsEnvPacket *initEnv;
     GsEnvPacket *packetEnv;
@@ -2431,8 +2431,8 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req)
 
     /* transformed vertices and one fog value for each in the work buffer, 16 bytes each */
     {
-        register u8 *vertices __asm__("$13") = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
-        register u8 *fog __asm__("$11"); /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *vertices EE_ONLY(__asm__("$13")) = reqBuf->workBuffer; /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 *fog EE_ONLY(__asm__("$11")); /* DEBT(REG): pin to match ee-gcc register allocation */
 
         MODEL_RENDER(spr)->vertices = vertices;
         fog = vertices + (omd->vc << 4);
@@ -2569,7 +2569,7 @@ u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
     __asm__(""); /* DEBT(ORDER): keep prologue saves before g_OpScratchStackIdx load */
     spIdx = g_OpScratchStackIdx;
     {
-        register u8 **spTab __asm__("$5") = g_OpScratchStack.cursor; /* DEBT(REG): pin to match ee-gcc register allocation */
+        register u8 **spTab EE_ONLY(__asm__("$5")) = g_OpScratchStack.cursor; /* DEBT(REG): pin to match ee-gcc register allocation */
         u8 *nextSpr;
         spr = spTab[spIdx];
         spIdx++;
@@ -3016,7 +3016,7 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x80 stack frame */
 #endif
     u8 *cursor; /* end of the packet so far */
-    register OpShapePacket *shape __asm__("$17") = shapeArg; /* DEBT(REG): shape gets s0 and cursor s1, retail has them the other way round */
+    register OpShapePacket *shape EE_ONLY(__asm__("$17")) = shapeArg; /* DEBT(REG): shape gets s0 and cursor s1, retail has them the other way round */
     ShapeHead *hdr;
     s16 *vertices;
     u8 *attrs;
@@ -3038,10 +3038,10 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
         if (draw->flags & OP_DRAW_DEFERRED) {
             /* DEBT(REG): pkt and copy must survive the bucket insertion.
              * The middle quadword uses v1 between the two transfers via v0. */
-            register OpDeferredPacket *pkt __asm__("$18") = (OpDeferredPacket *)draw->packet;
-            register ShapeDrawParams *copy __asm__("$16") = (ShapeDrawParams *)pkt->request;
+            register OpDeferredPacket *pkt EE_ONLY(__asm__("$18")) = (OpDeferredPacket *)draw->packet;
+            register ShapeDrawParams *copy EE_ONLY(__asm__("$16")) = (ShapeDrawParams *)pkt->request;
             s32 scale;
-            register u_long128 middle __asm__("$3");
+            register u_long128 middle EE_ONLY(__asm__("$3"));
             void *secondMatrix = draw->secondMatrix;
             /* The packet snapshots three quadwords, including 16 bytes
              * beyond the fixed fields of ShapeDrawParams on EE. */
@@ -3193,10 +3193,10 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
             } else {
                 /* z of the last corner; behind a ShapeRestore it is the register number of ZBUF, which gives bucket 0 */
 #ifdef FFX_TARGET_INTL
-                lastDepth = *(s32 *)(cursor - 8);
+                lastDepth = ((const Qword *)cursor)[-1].xyzf2.z;
                 otIdx = lastDepth / MD_BUCKET_DEPTH;
 #else
-                otIdx = *(s32 *)(cursor - 8) / MD_BUCKET_DEPTH;
+                otIdx = ((const Qword *)cursor)[-1].xyzf2.z / MD_BUCKET_DEPTH;
 #endif
                 if (otIdx < 0) {
                     otIdx = 0;

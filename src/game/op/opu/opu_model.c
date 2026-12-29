@@ -307,7 +307,7 @@ u16 *opu_md_etc(ScriptThread *th, u16 *pc)
         void *indexedModel = op_oef2_a_get(resource, 4, (s16)pc[1]);
         void *m40, *mC0, *local;
         if (g_OpuMdEtcVnIndexDone == 0) {
-            op_md_vn_index(indexedModel, (void *)0x6800000, (void *)0x6C00000);
+            op_md_vn_index(indexedModel, OP_DEV_NORMAL_INDEX, OP_DEV_MODEL_WORK);
             g_OpuMdEtcVnIndexDone++;
         }
         m40 = th->workMatrix.values[0];
