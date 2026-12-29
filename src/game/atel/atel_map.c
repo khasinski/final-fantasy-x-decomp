@@ -153,43 +153,43 @@ void AtelBindEff2On(Actor *a, int mode) {
     op_et_bindeff2_draw_on(a->character);
     ATEL_TRACE(g_AtelTraceEff2DrawOn, a->id, a->character);
     switch (mode) {
-    case 0:
+    case ATEL_EFFECT_WALK:
         op_et_bindeff2_walk_on(a->character);
         ATEL_TRACE(g_AtelTraceEff2WalkOn, a->id, a->character);
-        a->flags38.raw |= 0x20;
+        a->flags38.raw |= ATEL_BIND_WALK;
         break;
-    case 1:
+    case ATEL_EFFECT_BREATH:
         op_et_bindeff2_breath_on(a->character);
         ATEL_TRACE(g_AtelTraceEff2BreathOn, a->id, a->character);
-        a->flags38.raw |= 0x40;
+        a->flags38.raw |= ATEL_BIND_BREATH;
         break;
-    case 2:
+    case ATEL_EFFECT_WATER:
         op_et_bindeff2_water_on(a->character);
         ATEL_TRACE(g_AtelTraceEff2BreathOn, a->id, a->character);
-        a->flags38.raw |= 0x80;
+        a->flags38.raw |= ATEL_BIND_WATER;
         break;
     }
 }
 
 void AtelBindEff2OffSome(Actor *a, int mode) {
     switch (mode) {
-    case 0:
+    case ATEL_EFFECT_WALK:
         op_et_bindeff2_walk_off(a->character);
         ATEL_TRACE(g_AtelTraceEff2WalkOff, a->id, a->character);
-        a->flags38.raw &= ~0x20;
+        a->flags38.raw &= ~ATEL_BIND_WALK;
         break;
-    case 1:
+    case ATEL_EFFECT_BREATH:
         op_et_bindeff2_breath_off(a->character);
         ATEL_TRACE(g_AtelTraceEff2BreathOff, a->id, a->character);
-        a->flags38.raw &= ~0x40;
+        a->flags38.raw &= ~ATEL_BIND_BREATH;
         break;
-    case 2:
+    case ATEL_EFFECT_WATER:
         op_et_bindeff2_water_off(a->character);
         ATEL_TRACE(g_AtelTraceEff2BreathOff, a->id, a->character);
-        a->flags38.raw &= ~0x80;
+        a->flags38.raw &= ~ATEL_BIND_WATER;
         break;
     }
-    if ((a->flags38.bits.b5 | a->flags38.bits.b6 | a->flags38.bits.b7) == 0) {
+    if ((a->flags38.bits.bindWalk | a->flags38.bits.bindBreath | a->flags38.bits.bindWater) == 0) {
         op_et_bindeff2_draw_off(a->character);
         ATEL_TRACE(g_AtelTraceEff2DrawOff, a->id, a->character);
         op_et_bindeff2_off(a->character);

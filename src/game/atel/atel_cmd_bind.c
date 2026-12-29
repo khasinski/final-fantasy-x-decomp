@@ -127,15 +127,15 @@ s32 Native_0001_SetModel(Actor *actor, AtelOpState *op, ScriptCtx *script)
         }
         SndEventSetPcToActorFoot(actor->config.bytes.soundId, actor->id);
     }
-    if (actor->flags38.raw & ATEL_BIND_EFFECT2_0)
+    if (actor->flags38.raw & ATEL_BIND_WALK)
     {
         AtelBindEff2On(actor, ATEL_EFFECT_WALK);
     }
-    if (actor->flags38.raw & ATEL_BIND_EFFECT2_1)
+    if (actor->flags38.raw & ATEL_BIND_BREATH)
     {
         AtelBindEff2On(actor, ATEL_EFFECT_BREATH);
     }
-    if (actor->flags38.raw & ATEL_BIND_EFFECT2_2)
+    if (actor->flags38.raw & ATEL_BIND_WATER)
     {
         AtelBindEff2On(actor, ATEL_EFFECT_WATER);
     }

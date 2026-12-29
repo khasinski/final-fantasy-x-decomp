@@ -682,19 +682,19 @@ typedef struct Actor {
     /* 0x038 */ union {
         s32 raw;
         struct {
-            unsigned b0 : 1;
+            unsigned forcePosition : 1;
             unsigned b1 : 1;
-            unsigned b2 : 1;
-            unsigned b3 : 1;
-            unsigned b4 : 1;
-            unsigned b5 : 1;
-            unsigned b6 : 1;
-            unsigned b7 : 1;
+            unsigned keepBattlePos : 1;
+            unsigned keepBattleMotion : 1;
+            unsigned bindEffect : 1;
+            unsigned bindWalk : 1;
+            unsigned bindBreath : 1;
+            unsigned bindWater : 1;
             unsigned keepBattlePosParty : 1;
-            unsigned b9 : 1;
-            unsigned b10 : 1;
-            unsigned b11 : 1;
-            unsigned b12 : 1;
+            unsigned removeElement0 : 1;
+            unsigned removeElement1 : 1;
+            unsigned keepResourceHidden : 1;
+            unsigned forceShow : 1;
             unsigned pad : 19;
         } bits;
     } flags38;

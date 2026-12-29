@@ -1189,13 +1189,13 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
                 op_et_bindeff_draw_on(a->character);
                 ATEL_TRACE(g_AtelTraceRestartBindEffectOn, a->id, a->character);
             }
-            if (a->flags38.raw & ATEL_BIND_EFFECT2_0) {
+            if (a->flags38.raw & ATEL_BIND_WALK) {
                 AtelBindEff2On(a, 0);
             }
-            if (a->flags38.raw & ATEL_BIND_EFFECT2_1) {
+            if (a->flags38.raw & ATEL_BIND_BREATH) {
                 AtelBindEff2On(a, 1);
             }
-            if (a->flags38.raw & ATEL_BIND_EFFECT2_2) {
+            if (a->flags38.raw & ATEL_BIND_WATER) {
                 AtelBindEff2On(a, 2);
             }
         }
