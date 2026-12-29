@@ -500,10 +500,10 @@ u16 *opu_spl(ScriptThread *th, u16 *pc)
 u16 *ope_anm(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
-    ShapeAnimation *animation = (ShapeAnimation *)op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, 4, pc[1]);
+    ShapeAnimation *animation = (ShapeAnimation *)op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, OEF2_TABLE_MODELS, pc[1]);
 
     sub->drawSelector = 1;
-    sub->data.draw.flags = 0x80;
+    sub->data.draw.flags = OPP_SHAPE_DEFAULT_FLAGS;
     sub->data.draw.mode.drawId = 0x48;
     sub->data.draw.playback.anim.animation = animation;
     sub->data.draw.playback.anim.scale = 0x100;
@@ -519,8 +519,8 @@ u16 *ope_anm(ScriptThread *th, u16 *pc)
     sub->data.draw.playback.anim.current = animation->frames;
     sub->data.draw.playback.anim.packet = (OpShapePacket *)(animation->frames[0].offset + (sptr)animation);
     sub->data.draw.playback.anim.index = 0xFFFF;
-    sub->data.draw.playback.anim.delay = 0x200;
-    sub->data.draw.playback.anim.tick = 0x200;
+    sub->data.draw.playback.anim.delay = OPP_FRAME_TICKS;
+    sub->data.draw.playback.anim.tick = OPP_FRAME_TICKS;
     return pc + 2;
 }
 
@@ -537,7 +537,7 @@ u16 *opu_anm_etc(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        sub->data.draw.flags |= 0x8000;
+        sub->data.draw.flags |= OPP_SHAPE_REPEAT;
         pc += 1;
         break;
     case 0x1000:
@@ -644,7 +644,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
     u8 *cursor;
 
     opus_draw_on(&th->pool.slots, th->slotIndex);
-    sub->data.draw.flags = 0x80;
+    sub->data.draw.flags = OPP_SHAPE_DEFAULT_FLAGS;
     sub->data.draw.mode.drawId = 0x48;
     sub->data.draw.params.word = 0;
     sub->data.draw.playback.yodare.count = 0;
@@ -669,7 +669,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
             copySize = 0;
         }
         sub->work.fifo = op_malloc(th->pool.heap, fifoSize + tableSize + copySize);
-        op_mfifo_init(sub->work.fifo, 0, 0x8001, count);
+        op_mfifo_init(sub->work.fifo, 0, OP_FIFO_TRACK_DISTANCE | 1, count);
         {
             u8 *base = sub->work.bytes;
             frame = frames;

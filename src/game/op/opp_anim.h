@@ -1,6 +1,15 @@
 #ifndef FFX_OPP_ANIM_H
 #define FFX_OPP_ANIM_H
 
+/* Position of a shape in an animation list, set by the FIN commands. */
+enum {
+    OPP_FIN_CARTESIAN = 0,
+    OPP_FIN_POLAR_OFFSET = 2,
+    OPP_FIN_POLAR = 3,
+    OPP_FIN_BONE_LERP = 4,
+    OPP_FIN_BONE_LOCAL = 5
+};
+
 typedef struct {
     u16 op;
     s16 arg;

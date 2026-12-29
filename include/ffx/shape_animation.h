@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+enum { SHAPE_FRAME_LOOP = 0x80 }; /* on the last frame of an OP animation */
+
 /* Shape animation and texture relocation share the same eight-byte entries.
    ATEL wraps at frameCount. Effects and texture relocation use packetCount. */
 typedef struct ShapeFrame {

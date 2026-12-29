@@ -5,6 +5,20 @@
 
 /* ======== types from the 0x278000-0x2A0718 event-script VM support (w9) ======== */
 
+/* Destination of the two parameter W lanes in shape and model draws. */
+enum { OPP_SCALE = 1, OPP_ALPHA, OPP_OFFSET_U, OPP_OFFSET_V };
+
+/* ope_anm and the trail setup start with the same draw flags.
+ * The last frame and the script can independently request repetition. */
+enum {
+    OPP_SHAPE_DEFAULT_FLAGS = 0x80,
+    OPP_SHAPE_LOCAL_OFFSET = 0x100,
+    OPP_TRAIL_HOLD_PHASE = 0x4000,
+    OPP_SHAPE_REPEAT = 0x8000,
+    OPP_SHAPE_ENDED = 0x8000,
+    OPP_FRAME_TICKS = 0x200
+};
+
 /* Fixed-size node pool with an intrusive free list; nodes follow a 0x10 byte header. */
 typedef struct KeThBP KeThBP;
 typedef struct KeThVtx KeThVtx;
@@ -126,7 +140,7 @@ typedef struct ScriptSub {
         u16 *p;
         u16 operands[2];
         s16 *drawArgs;
-        s8 drawModes[2];        /* the two w lanes control scale, alpha or UV offsets */
+        s8 drawModes[3];        /* W lanes, then the XYZ rotation switch from ope_anm */
         struct OppAnimList *animations;
         struct MdcBreakWork *breakWork;
         u32 trailColor;

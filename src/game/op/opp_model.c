@@ -433,9 +433,6 @@ static inline void OPP_STORE_UV(void *dst, int doff, const void *src, int soff)
 }
 #endif
 
-/* Each W lane independently selects a property. A later write wins. */
-enum { OPP_SCALE = 1, OPP_ALPHA, OPP_OFFSET_U, OPP_OFFSET_V };
-
 /* Draw function 2, model of the effect file. A scale of 256 is unity. */
 void opp_md(ScriptThread *thread, OpusPool *pool)
 {

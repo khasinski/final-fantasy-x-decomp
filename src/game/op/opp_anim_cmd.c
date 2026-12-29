@@ -123,7 +123,7 @@ u8 *opp_anmm_rgba(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 u8 *opp_anmm_fin(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
     work->finishMode = (s16)th->flags >> 12;
-    if (work->finishMode == 2) {
+    if (work->finishMode == OPP_FIN_POLAR_OFFSET) {
         work->finishArgs[0] = work->position.parts.xyz[0];
         work->finishArgs[1] = work->position.parts.xyz[1];
         work->finishArgs[2] = work->position.parts.xyz[2];
@@ -285,7 +285,7 @@ u8 *opp_anmm_fin_en_bone5(ScriptThread *th, OpusPool *pool, u8 *command, AnimWor
     work->finishArgs[1] = parentBone;
     op_random_seed();
     work->finishArgs[2] = op_random_p(1.0f);
-    work->finishMode = 4;
+    work->finishMode = OPP_FIN_BONE_LERP;
     return command + sizeof(*table);
 }
 
@@ -294,7 +294,7 @@ u8 *opp_anmm_fin_en_bone3x(ScriptThread *th, OpusPool *pool, u8 *command, AnimWo
 {
     OppCmd16 *bone = (OppCmd16 *)command;
     work->finishArgs[0] = bone->arg;
-    work->finishMode = 5;
+    work->finishMode = OPP_FIN_BONE_LOCAL;
     return command + sizeof(*bone);
 }
 
