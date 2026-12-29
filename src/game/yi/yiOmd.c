@@ -427,19 +427,15 @@ void yiVifExecPacketChain(YiRenderWork *work) {
     yiVifCtx_Dump(&ctx);
 }
 
-typedef struct YiOmdHdr {
-    u32 w00;
-    u32 w04;
-    u32 w08;
-    u32 w0C;
-    u16 h10;
-    u16 h12;
-    u16 h14;
-    u8 b16;
-    u8 b17;
-    u32 w18;
-    u32 w1C;
-} YiOmdHdr;
+/* The temporary on the stack ends before OmdH.prim[0]. */
+typedef struct {
+    u32 flag;
+    u32 pa, va, na;
+    u16 pc, vc, nc;
+    u8 alpha, alphaFix;
+    u32 reserved;
+    u32 vna;
+} YiOmdPrefix;
 
 enum {
     YI_OMD_HEADER_SIZE = offsetof(OmdH, prim),
@@ -459,6 +455,13 @@ typedef struct {
     u32 secondTex0Lo, secondTex0Hi;
     u64 clamp;
 } YiOmdGroupWords;
+
+typedef char YiOmdLayoutCheck[
+    sizeof(YiOmdPrefix) == YI_OMD_HEADER_SIZE &&
+    sizeof(YiOmdGroupWords) == sizeof(OmdExtendedGroup) &&
+    offsetof(YiOmdGroupWords, tex0Lo) == offsetof(OmdExtendedGroup, header.tex0) &&
+    offsetof(YiOmdGroupWords, secondTex0Lo) == offsetof(OmdExtendedGroup, tex0) &&
+    offsetof(YiOmdGroupWords, clamp) == offsetof(OmdExtendedGroup, clamp) ? 1 : -1];
 
 void yiOmd_InitEmpty(OmdH *o) {
     u8 *p;
@@ -508,7 +511,6 @@ void yiOmd_InitEmpty(OmdH *o) {
     group->secondTex0Hi = 0;
 }
 
-typedef struct { u8 b00; s8 b01; u16 h02; u32 w04; u32 w08; u32 w0C; u32 w10; u32 w14; u64 q18; } YiOmdSub2;
 typedef struct { u8 rgba[3][4]; u16 idx[3]; u16 pad12; u16 uv[3][2]; } YiOmdTexTri;
 typedef struct { u8 rgba[3][4]; u16 idx[3]; u16 pad12; } YiOmdColTri;
 /* Each batch supplies colors, UVs and positions in separate VU ranges.
@@ -798,16 +800,16 @@ static inline void yi_vu_colors(u8 (*rgba)[4], YiVuQ *v)
 #endif
 
 /* Each output has its own primitive stream, vertex buffer and size in words. */
-int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, YiOmdHdr *dst2,
+int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst1, OmdH *dst2,
                         u32 *size1, u32 *size2, float *mtx, float *min, float *max, int debug)
 {
-    YiOmdHdr hdr;
-    YiOmdSub2 sub;
+    YiOmdPrefix hdr;
+    YiOmdGroupWords sub;
     YiOmdColTri ct;
     YiOmdTexTri tt;
-    YiOmdSub2 unused; /* DEBT(PADDING): the frame has 0x20 unused bytes behind tt, the size of a YiOmdSub2 or YiOmdHdr; not in yiOmd_ExtractInBounds */
-    YiOmdSub2 *subp2;
-    YiOmdSub2 *subp1;
+    YiOmdGroupWords unused; /* DEBT(PADDING): only the split path reserves another 0x20 bytes after tt. */
+    YiOmdGroupWords *subp2;
+    YiOmdGroupWords *subp1;
     u8 *vbase2;
     u8 *vout2;
     u8 *p2;
@@ -844,65 +846,65 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
     vbase2 = yiMallocQuiet(total << 4);
     vout2 = vbase2;
     if (vbase2 == 0) {
-        hdr.w00 = 0x400;
-        hdr.w0C = 0;
-        hdr.w08 = 0;
-        hdr.w04 = 0;
-        hdr.h14 = 0;
-        hdr.h12 = 0;
-        hdr.h10 = 0;
-        hdr.w1C = 0;
-        if (*size1 < 0x20) {
+        hdr.flag = MODEL_REQ_FLOAT_VERTICES;
+        hdr.na = 0;
+        hdr.va = 0;
+        hdr.pa = 0;
+        hdr.nc = 0;
+        hdr.vc = 0;
+        hdr.pc = 0;
+        hdr.vna = 0;
+        if (*size1 < sizeof(hdr)) {
             YI_BREAK();
         }
-        memcpy(p1, &hdr, 0x20);
-        if (*size2 < 0x20) {
+        memcpy(p1, &hdr, sizeof(hdr));
+        if (*size2 < sizeof(hdr)) {
             YI_BREAK();
         }
-        memcpy(p2, &hdr, 0x20);
+        memcpy(p2, &hdr, sizeof(hdr));
         return 0;
     }
     vbase1 = yiMallocQuiet(total << 4);
     vout1 = vbase1;
     if (vbase1 == 0) {
-        hdr.w00 = 0x400;
-        hdr.w0C = 0;
-        hdr.w08 = 0;
-        hdr.w04 = 0;
-        hdr.h14 = 0;
-        hdr.h12 = 0;
-        hdr.h10 = 0;
-        hdr.w1C = 0;
-        if (*size1 < 0x20) {
+        hdr.flag = MODEL_REQ_FLOAT_VERTICES;
+        hdr.na = 0;
+        hdr.va = 0;
+        hdr.pa = 0;
+        hdr.nc = 0;
+        hdr.vc = 0;
+        hdr.pc = 0;
+        hdr.vna = 0;
+        if (*size1 < sizeof(hdr)) {
             YI_BREAK();
         }
-        memcpy(p1, &hdr, 0x20);
-        if (*size2 < 0x20) {
+        memcpy(p1, &hdr, sizeof(hdr));
+        if (*size2 < sizeof(hdr)) {
             YI_BREAK();
         }
-        memcpy(p2, &hdr, 0x20);
+        memcpy(p2, &hdr, sizeof(hdr));
         return 0;
     }
     yiVifCtx_Clear(&yiSplit_ctx);
     ctx = &yiSplit_ctx;
-    hdr.w00 = 0x400;
-    hdr.w04 = 0x20;
-    hdr.w0C = 0;
-    hdr.w08 = 0;
-    hdr.h14 = 0;
-    hdr.h12 = 0;
-    hdr.h10 = 0;
-    hdr.w1C = 0;
-    if (*size1 < 0x20) {
+    hdr.flag = MODEL_REQ_FLOAT_VERTICES;
+    hdr.pa = sizeof(hdr);
+    hdr.na = 0;
+    hdr.va = 0;
+    hdr.nc = 0;
+    hdr.vc = 0;
+    hdr.pc = 0;
+    hdr.vna = 0;
+    if (*size1 < sizeof(hdr)) {
         YI_BREAK();
     }
-    memcpy(dst1, &hdr, 0x20);
-    p1 = (u8 *)dst1 + 0x20;
-    if (*size2 < 0x20) {
+    memcpy(dst1, &hdr, sizeof(hdr));
+    p1 = (u8 *)dst1 + sizeof(hdr);
+    if (*size2 < sizeof(hdr)) {
         YI_BREAK();
     }
-    memcpy(dst2, &hdr, 0x20);
-    p2 = (u8 *)dst2 + 0x20;
+    memcpy(dst2, &hdr, sizeof(hdr));
+    p2 = (u8 *)dst2 + sizeof(hdr);
     if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
         YI_BREAK();
     }
@@ -913,29 +915,29 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
         vptr = node->packet;
         rem = node->qwc * 4;
         n = yiExecVIFpacket(ctx, g_YiVifInitPacket, 4);
-        subp1 = (YiOmdSub2 *)p1;
+        subp1 = (YiOmdGroupWords *)p1;
         rem -= n;
         vptr += n;
-        sub.b01 = 0x20;
-        sub.b00 = 0;
-        sub.h02 = 0;
-        sub.w08 = 0;
-        sub.w0C = 0;
-        sub.w10 = 0;
-        sub.w14 = 0;
-        if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
+        sub.ptype = OMD_EXTENDED_G3;
+        sub.flag = 0;
+        sub.pc = 0;
+        sub.tex0Lo = 0;
+        sub.tex0Hi = 0;
+        sub.secondTex0Lo = 0;
+        sub.secondTex0Hi = 0;
+        if (*size1 < (u32)((p1 - (u8 *)dst1) + sizeof(sub))) {
             YI_BREAK();
         }
-        dst1->h10++;
-        memcpy(p1, &sub, 0x20);
-        p1 += 0x20;
-        subp2 = (YiOmdSub2 *)p2;
-        if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
+        dst1->pc++;
+        memcpy(p1, &sub, sizeof(sub));
+        p1 += sizeof(sub);
+        subp2 = (YiOmdGroupWords *)p2;
+        if (*size2 < (u32)((p2 - (u8 *)dst2) + sizeof(sub))) {
             YI_BREAK();
         }
-        dst2->h10++;
-        memcpy(p2, &sub, 0x20);
-        p2 += 0x20;
+        dst2->pc++;
+        memcpy(p2, &sub, sizeof(sub));
+        p2 += sizeof(sub);
         if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
             YI_BREAK();
         }
@@ -949,23 +951,23 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
             if (debug == 0) {
 #ifdef FFX_TARGET_JP
                 u32 est = ((p1 - (u8 *)dst1) >> 2) * 4;
-                est += (s16)dst1->h12 * 16;
+                est += dst1->vc * 16;
                 YI_SPLIT_RESERVE(est);
                 if (*size1 <= est) {
                     break;
                 }
                 est = ((p2 - (u8 *)dst2) >> 2) * 4;
-                est += (s16)dst2->h12 * 16;
+                est += dst2->vc * 16;
                 YI_SPLIT_RESERVE(est);
                 if (*size2 <= est) {
                     break;
                 }
 #else
-                estimate = (u32)(((p1 - (u8 *)dst1) >> 2) * 4 + (s16)dst1->h12 * 16 + 0x6B0) >> 2;
+                estimate = (u32)(((p1 - (u8 *)dst1) >> 2) * 4 + dst1->vc * 16 + YI_VU_BATCH_BYTES) >> 2;
                 if (*size1 <= estimate) {
                     break;
                 }
-                estimate = (u32)(((p2 - (u8 *)dst2) >> 2) * 4 + (s16)dst2->h12 * 16 + 0x6B0) >> 2;
+                estimate = (u32)(((p2 - (u8 *)dst2) >> 2) * 4 + dst2->vc * 16 + YI_VU_BATCH_BYTES) >> 2;
                 if (*size2 <= estimate) {
                     break;
                 }
@@ -976,27 +978,27 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
             vptr += n;
             vu = &ctx->vu[ctx->top];
             if (vu[2].w[0] != 0) {
-                sub.b01 = 0x22;
-                sub.b00 = 0;
-                sub.h02 = 0;
-                sub.w08 = vu[3].w[0];
-                sub.w0C = vu[3].w[1];
+                sub.ptype = OMD_EXTENDED_GT3;
+                sub.flag = 0;
+                sub.pc = 0;
+                sub.tex0Lo = vu[3].w[0];
+                sub.tex0Hi = vu[3].w[1];
                 if (vu[4].w[2] == 0) {
-                    sub.w10 = vu[3].w[0];
-                    sub.w14 = vu[3].w[1];
+                    sub.secondTex0Lo = vu[3].w[0];
+                    sub.secondTex0Hi = vu[3].w[1];
                 } else {
-                    sub.w10 = vu[4].w[0];
-                    sub.w14 = vu[4].w[1];
+                    sub.secondTex0Lo = vu[4].w[0];
+                    sub.secondTex0Hi = vu[4].w[1];
                 }
                 has_tex = 1;
                 started1 = 0;
                 started2 = 0;
-                sub.q18 = vu[5].w[0] | ((u64)vu[5].w[1] << 32);
+                sub.clamp = vu[5].w[0] | ((u64)vu[5].w[1] << 32);
             }
-            col_idx = 0xA;
-            uv_idx = vu[0].w[0] * 3 + 0xA;
-            pos_idx = vu[0].w[0] * 6 + 0xA;
-            if (vu[0].w[0] >= 0x16 || vu[0].w[0] == 0) {
+            col_idx = YI_VU_COLOR_BASE;
+            uv_idx = vu[0].w[0] * 3 + YI_VU_COLOR_BASE;
+            pos_idx = vu[0].w[0] * 6 + YI_VU_COLOR_BASE;
+            if (vu[0].w[0] > YI_VU_MAX_TRIANGLES || vu[0].w[0] == 0) {
                 YI_BREAK();
             }
             if (has_tex != 0) {
@@ -1012,9 +1014,9 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
                     tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
                     if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
-                        tt.idx[0] = dst1->h12++;
-                        tt.idx[1] = dst1->h12++;
-                        tt.idx[2] = dst1->h12++;
+                        tt.idx[0] = dst1->vc++;
+                        tt.idx[1] = dst1->vc++;
+                        tt.idx[2] = dst1->vc++;
                         for (j = 0; j < 3; j++) {
                             ((u32 *)vout1)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout1)[1] = vu[pos_idx].w[1];
@@ -1023,22 +1025,22 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
                             vout1 += 0x10;
                         }
                         if (started1 == 0) {
-                            subp1 = (YiOmdSub2 *)p1;
-                            if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
+                            subp1 = (YiOmdGroupWords *)p1;
+                            if (*size1 < (u32)((p1 - (u8 *)dst1) + sizeof(sub))) {
                                 YI_BREAK();
                             }
                             started1 = 1;
-                            dst1->h10++;
-                            memcpy(p1, &sub, 0x20);
-                            p1 += 0x20;
+                            dst1->pc++;
+                            memcpy(p1, &sub, sizeof(sub));
+                            p1 += sizeof(sub);
                         }
-                        if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
+                        if (*size1 < (u32)((p1 - (u8 *)dst1) + sizeof(tt))) {
                             YI_BREAK();
                         }
-                        dst1->h10++;
-                        subp1->h02++;
-                        memcpy(p1, &tt, 0x20);
-                        p1 += 0x20;
+                        dst1->pc++;
+                        subp1->pc++;
+                        memcpy(p1, &tt, sizeof(tt));
+                        p1 += sizeof(tt);
                         if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
                             YI_BREAK();
                         }
@@ -1046,11 +1048,11 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
                         /* DEBT(ORDER): the pointer behind the next record is kept in its own variable so that it is
                          * advanced right after p2 (addiu before the p2 - dst2 subtraction); plain `p2 += 0x20`
                          * twice gives the same values with the two instructions swapped. */
-                        u8 *e2 = p2 + 0x20;
+                        u8 *e2 = p2 + sizeof(tt);
 
-                        tt.idx[0] = dst2->h12++;
-                        tt.idx[1] = dst2->h12++;
-                        tt.idx[2] = dst2->h12++;
+                        tt.idx[0] = dst2->vc++;
+                        tt.idx[1] = dst2->vc++;
+                        tt.idx[2] = dst2->vc++;
                         for (j = 0; j < 3; j++) {
                             ((u32 *)vout2)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout2)[1] = vu[pos_idx].w[1];
@@ -1059,22 +1061,22 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
                             vout2 += 0x10;
                         }
                         if (started2 == 0) {
-                            subp2 = (YiOmdSub2 *)p2;
-                            if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
+                            subp2 = (YiOmdGroupWords *)p2;
+                            if (*size2 < (u32)((p2 - (u8 *)dst2) + sizeof(sub))) {
                                 YI_BREAK();
                             }
                             started2 = 1;
-                            dst2->h10++;
-                            memcpy(p2, &sub, 0x20);
+                            dst2->pc++;
+                            memcpy(p2, &sub, sizeof(sub));
                             p2 = e2;
-                            e2 += 0x20;
+                            e2 += sizeof(sub);
                         }
-                        if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
+                        if (*size2 < (u32)((p2 - (u8 *)dst2) + sizeof(tt))) {
                             YI_BREAK();
                         }
-                        dst2->h10++;
-                        subp2->h02++;
-                        memcpy(p2, &tt, 0x20);
+                        dst2->pc++;
+                        subp2->pc++;
+                        memcpy(p2, &tt, sizeof(tt));
                         p2 = e2;
                         if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
                             YI_BREAK();
@@ -1090,9 +1092,9 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
                     yi_vu_colors(ct.rgba, &vu[col_idx]);
                     col_idx += 3;
                     if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
-                        ct.idx[0] = dst1->h12++;
-                        ct.idx[1] = dst1->h12++;
-                        ct.idx[2] = dst1->h12++;
+                        ct.idx[0] = dst1->vc++;
+                        ct.idx[1] = dst1->vc++;
+                        ct.idx[2] = dst1->vc++;
                         for (j = 0; j < 3; j++) {
                             ((u32 *)vout1)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout1)[1] = vu[pos_idx].w[1];
@@ -1100,20 +1102,20 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
                             pos_idx++;
                             vout1 += 0x10;
                         }
-                        if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x14)) {
+                        if (*size1 < (u32)((p1 - (u8 *)dst1) + sizeof(ct))) {
                             YI_BREAK();
                         }
-                        dst1->h10++;
-                        subp1->h02++;
-                        memcpy(p1, &ct, 0x14);
-                        p1 += 0x14;
+                        dst1->pc++;
+                        subp1->pc++;
+                        memcpy(p1, &ct, sizeof(ct));
+                        p1 += sizeof(ct);
                         if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
                             YI_BREAK();
                         }
                     } else {
-                        ct.idx[0] = dst2->h12++;
-                        ct.idx[1] = dst2->h12++;
-                        ct.idx[2] = dst2->h12++;
+                        ct.idx[0] = dst2->vc++;
+                        ct.idx[1] = dst2->vc++;
+                        ct.idx[2] = dst2->vc++;
                         for (j = 0; j < 3; j++) {
                             ((u32 *)vout2)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout2)[1] = vu[pos_idx].w[1];
@@ -1121,13 +1123,13 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
                             pos_idx++;
                             vout2 += 0x10;
                         }
-                        if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x14)) {
+                        if (*size2 < (u32)((p2 - (u8 *)dst2) + sizeof(ct))) {
                             YI_BREAK();
                         }
-                        dst2->h10++;
-                        subp2->h02++;
-                        memcpy(p2, &ct, 0x14);
-                        p2 += 0x14;
+                        dst2->pc++;
+                        subp2->pc++;
+                        memcpy(p2, &ct, sizeof(ct));
+                        p2 += sizeof(ct);
                         if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
                             YI_BREAK();
                         }
@@ -1136,37 +1138,37 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
             }
         }
     }
-    sub.b01 = -1;
-    sub.h02 = 0;
-    sub.w08 = 0;
-    sub.w0C = 0;
-    sub.w10 = 0;
-    sub.w14 = 0;
-    if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
+    sub.ptype = OMD_PRIM_END;
+    sub.pc = 0;
+    sub.tex0Lo = 0;
+    sub.tex0Hi = 0;
+    sub.secondTex0Lo = 0;
+    sub.secondTex0Hi = 0;
+    if (*size1 < (u32)((p1 - (u8 *)dst1) + sizeof(sub))) {
         YI_BREAK();
     }
-    dst1->h10++;
-    memcpy(p1, &sub, 0x20);
-    p1 += 0x20;
-    if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
+    dst1->pc++;
+    memcpy(p1, &sub, sizeof(sub));
+    p1 += sizeof(sub);
+    if (*size2 < (u32)((p2 - (u8 *)dst2) + sizeof(sub))) {
         YI_BREAK();
     }
-    dst2->h10++;
-    memcpy(p2, &sub, 0x20);
-    p2 += 0x20;
+    dst2->pc++;
+    memcpy(p2, &sub, sizeof(sub));
+    p2 += sizeof(sub);
     if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
         YI_BREAK();
     }
     if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
         YI_BREAK();
     }
-    if (*size1 < (u32)(((u32 *)p1 - (u32 *)dst1) + (s16)dst1->h12 * 4)) {
+    if (*size1 < (u32)(((u32 *)p1 - (u32 *)dst1) + dst1->vc * 4)) {
         YI_BREAK();
     }
-    dst1->w08 = ((u32 *)p1 - (u32 *)dst1) << 2;
+    dst1->va = ((u32 *)p1 - (u32 *)dst1) << 2;
     q = p1;
     vout1 = vbase1;
-    for (i = 0; (int)i < (s16)dst1->h12; i++) {
+    for (i = 0; (int)i < dst1->vc; i++) {
         ((u32 *)q)[0] = ((u32 *)vout1)[0];
         ((u32 *)q)[1] = ((u32 *)vout1)[1];
         ((u32 *)q)[2] = ((u32 *)vout1)[2];
@@ -1177,14 +1179,14 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
         vout1 += 0x10;
         q += 0x10;
     }
-    *size1 = ((u32 *)p1 - (u32 *)dst1) + (s16)dst1->h12 * 4;
-    if (*size2 < (u32)(((u32 *)p2 - (u32 *)dst2) + (s16)dst2->h12 * 4)) {
+    *size1 = ((u32 *)p1 - (u32 *)dst1) + dst1->vc * 4;
+    if (*size2 < (u32)(((u32 *)p2 - (u32 *)dst2) + dst2->vc * 4)) {
         YI_BREAK();
     }
-    dst2->w08 = ((u32 *)p2 - (u32 *)dst2) << 2;
+    dst2->va = ((u32 *)p2 - (u32 *)dst2) << 2;
     q = p2;
     vout2 = vbase2;
-    for (i = 0; (int)i < (s16)dst2->h12; i++) {
+    for (i = 0; (int)i < dst2->vc; i++) {
         ((u32 *)q)[0] = ((u32 *)vout2)[0];
         ((u32 *)q)[1] = ((u32 *)vout2)[1];
         ((u32 *)q)[2] = ((u32 *)vout2)[2];
@@ -1195,7 +1197,7 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
         vout2 += 0x10;
         q += 0x10;
     }
-    *size2 = ((u32 *)p2 - (u32 *)dst2) + (s16)dst2->h12 * 4;
+    *size2 = ((u32 *)p2 - (u32 *)dst2) + dst2->vc * 4;
     yiFree((void *)vbase2);
     yiFree((void *)vbase1);
     return 0;
@@ -1203,17 +1205,17 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst1, 
 
 #undef YI_SPLIT_RESERVE
 
-int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst, u32 *size,
+int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst, u32 *size,
                           float *mtx, float *min, float *max, int debug)
 {
-    YiOmdHdr hdr;
-    YiOmdSub2 sub;
+    YiOmdPrefix hdr;
+    YiOmdGroupWords sub;
     YiOmdColTri ct;
     YiOmdTexTri tt;
 #ifndef FFX_TARGET_JP
     u8 *p;
 #endif
-    YiOmdSub2 *subp;
+    YiOmdGroupWords *subp;
     u8 *vbase;
 #ifdef FFX_TARGET_JP
     u8 *p;
@@ -1248,34 +1250,34 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
         p = (u8 *)dst;
     }
     __asm__("");
-    p += 0x20;
+    p += sizeof(hdr);
 #else
     t = node;
     if (t != 0) {
-        first = p + 0x20;
+        first = p + sizeof(hdr);
         do {
             t = t->link;
         } while (t != 0);
     } else {
-        first = p + 0x20;
+        first = p + sizeof(hdr);
     }
 #endif
     yiVifCtx_Clear(&yiSplit_ctx);
     ctx = &yiSplit_ctx;
     vout = Sg_PacketGetPtr();
     vbase = vout;
-    hdr.w00 = 0x400;
-    hdr.w04 = 0x20;
-    hdr.w0C = 0;
-    hdr.w08 = 0;
-    hdr.h14 = 0;
-    hdr.h12 = 0;
-    hdr.h10 = 0;
-    hdr.w1C = 0;
-    if (*size < 0x20) {
+    hdr.flag = MODEL_REQ_FLOAT_VERTICES;
+    hdr.pa = sizeof(hdr);
+    hdr.na = 0;
+    hdr.va = 0;
+    hdr.nc = 0;
+    hdr.vc = 0;
+    hdr.pc = 0;
+    hdr.vna = 0;
+    if (*size < sizeof(hdr)) {
         YI_BREAK();
     }
-    memcpy(dst, &hdr, 0x20);
+    memcpy(dst, &hdr, sizeof(hdr));
 #ifndef FFX_TARGET_JP
     p = first;
 #endif
@@ -1290,22 +1292,22 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
         vptr = node->packet;
         rem = node->qwc * 4;
         n = yiExecVIFpacket(ctx, g_YiVifInitPacket, 4);
-        subp = (YiOmdSub2 *)p;
+        subp = (YiOmdGroupWords *)p;
         rem -= n;
         vptr += n;
-        sub.b01 = 0x20;
-        sub.b00 = 0;
-        sub.h02 = 0;
-        sub.w08 = 0;
-        sub.w0C = 0;
-        sub.w10 = 0;
-        sub.w14 = 0;
-        if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
+        sub.ptype = OMD_EXTENDED_G3;
+        sub.flag = 0;
+        sub.pc = 0;
+        sub.tex0Lo = 0;
+        sub.tex0Hi = 0;
+        sub.secondTex0Lo = 0;
+        sub.secondTex0Hi = 0;
+        if (*size < (u32)((p - (u8 *)dst) + sizeof(sub))) {
             YI_BREAK();
         }
-        dst->h10++;
-        memcpy(p, &sub, 0x20);
-        p += 0x20;
+        dst->pc++;
+        memcpy(p, &sub, sizeof(sub));
+        p += sizeof(sub);
         if (*size < (u32)((u32 *)p - (u32 *)dst)) {
             YI_BREAK();
         }
@@ -1323,20 +1325,20 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
                 est = (p - (u8 *)dst) >> 2;
                 est *= 4;
 #endif
-                est += (s16)dst->h12 * 16;
-                est += 0x20;
-                est += 0x15 * 0x20;
-                est += 0x15 * 0x10;
-                est += 0x15 * 0x10;
-                est += 0x15 * 0x10;
+                est += dst->vc * 16;
+                est += sizeof(sub);
+                est += YI_VU_MAX_TRIANGLES * sizeof(tt);
+                est += YI_VU_MAX_TRIANGLES * sizeof(Vec4);
+                est += YI_VU_MAX_TRIANGLES * sizeof(Vec4);
+                est += YI_VU_MAX_TRIANGLES * sizeof(Vec4);
                 est = (u32)est >> 2;
                 if (*size <= (u32)est) {
                     break;
                 }
                 est = (vout - vbase) >> 4;
-                est += 0x15 * 0x10;
-                est += 0x15 * 0x10;
-                est += 0x15 * 0x10;
+                est += YI_VU_MAX_TRIANGLES * sizeof(Vec4);
+                est += YI_VU_MAX_TRIANGLES * sizeof(Vec4);
+                est += YI_VU_MAX_TRIANGLES * sizeof(Vec4);
                 if (est > 0xFFFF) {
                     break;
                 }
@@ -1350,33 +1352,33 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
                 /* DEBT(FAKE): empty asm statements in this block only stop delay-slot filling from taking the
                  * instruction next to them (the original fills these two slots from the branch targets). */
                 __asm__("");
-                sub.b01 = 0x22;
-                sub.w08 = vu[3].w[0];
-                sub.w0C = vu[3].w[1];
-                sub.b00 = 0;
-                sub.h02 = 0;
+                sub.ptype = OMD_EXTENDED_GT3;
+                sub.tex0Lo = vu[3].w[0];
+                sub.tex0Hi = vu[3].w[1];
+                sub.flag = 0;
+                sub.pc = 0;
                 if (vu[4].w[2] == 0) {
                     u32 x = vu[3].w[0];
                     u32 y = vu[3].w[1];
 
                     __asm__(""); /* DEBT(ORDER): keeps the first store out of the code shared with the else part; 4 without */
-                    sub.w10 = x;
-                    sub.w14 = y;
+                    sub.secondTex0Lo = x;
+                    sub.secondTex0Hi = y;
                 } else {
-                    sub.w10 = vu[4].w[0];
-                    sub.w14 = vu[4].w[1];
+                    sub.secondTex0Lo = vu[4].w[0];
+                    sub.secondTex0Hi = vu[4].w[1];
                 }
                 has_tex = 1;
                 started = 0;
                 /* DEBT(FAKE): the volatile read keeps the load of the low half apart from its 64-bit extension (lw +
                  * dsll32/dsrl32 as in the original; a plain read is folded into lwu). The high half is a signed word:
                  * the original loads it with lw, not lwu. */
-                sub.q18 = *(volatile u32 *)&vu[5].w[0] | ((s64)(s32)vu[5].w[1] << 32);
+                sub.clamp = *(volatile u32 *)&vu[5].w[0] | ((s64)(s32)vu[5].w[1] << 32);
             }
             col_idx = vu[0].w[1];
             uv_idx = col_idx + cnt * 3;
             pos_idx = uv_idx + cnt * 3;
-            if (cnt >= 0x16 || cnt == 0) {
+            if (cnt > YI_VU_MAX_TRIANGLES || cnt == 0) {
                 YI_BREAK();
             }
             if (has_tex != 0) {
@@ -1392,10 +1394,10 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
                     tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
                     if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
-                        tt.idx[0] = dst->h12++;
-                        tt.idx[1] = dst->h12++;
-                        tt.idx[2] = dst->h12++;
-                        for (j = 0, first = p + 0x20; j < 3; j++) {
+                        tt.idx[0] = dst->vc++;
+                        tt.idx[1] = dst->vc++;
+                        tt.idx[2] = dst->vc++;
+                        for (j = 0, first = p + sizeof(tt); j < 3; j++) {
                             if (((vout - vbase) >> 4) > 0xFFFF) {
                                 YI_BREAK();
                             }
@@ -1407,25 +1409,25 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
                             vout += 0x10;
                         }
                         if (started == 0) {
-                            subp = (YiOmdSub2 *)p;
-                            if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
+                            subp = (YiOmdGroupWords *)p;
+                            if (*size < (u32)((p - (u8 *)dst) + sizeof(sub))) {
                                 YI_BREAK();
                             }
-                            dst->h10++;
-                            memcpy(p, &sub, 0x20);
+                            dst->pc++;
+                            memcpy(p, &sub, sizeof(sub));
                             p = first;
                             if (*size < (u32)((u32 *)p - (u32 *)dst)) {
                                 YI_BREAK();
                             }
                             started = 1;
-                            first = p + 0x20;
+                            first = p + sizeof(tt);
                         }
-                        if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
+                        if (*size < (u32)((p - (u8 *)dst) + sizeof(tt))) {
                             YI_BREAK();
                         }
-                        dst->h10++;
-                        subp->h02++;
-                        memcpy(p, &tt, 0x20);
+                        dst->pc++;
+                        subp->pc++;
+                        memcpy(p, &tt, sizeof(tt));
                         p = first;
                         if (*size < (u32)((u32 *)p - (u32 *)dst)) {
                             YI_BREAK();
@@ -1445,10 +1447,10 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
                     if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
                         u8 *e;
 
-                        ct.idx[0] = dst->h12++;
-                        ct.idx[1] = dst->h12++;
-                        ct.idx[2] = dst->h12++;
-                        for (j = 0, e = p + 0x14; j < 3; j++) {
+                        ct.idx[0] = dst->vc++;
+                        ct.idx[1] = dst->vc++;
+                        ct.idx[2] = dst->vc++;
+                        for (j = 0, e = p + sizeof(ct); j < 3; j++) {
                             if (((vout - vbase) >> 4) > 0xFFFF) {
                                 YI_BREAK();
                             }
@@ -1459,12 +1461,12 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
                             pos_idx++;
                             vout += 0x10;
                         }
-                        if (*size < (u32)((p - (u8 *)dst) + 0x14)) {
+                        if (*size < (u32)((p - (u8 *)dst) + sizeof(ct))) {
                             YI_BREAK();
                         }
-                        dst->h10++;
-                        subp->h02++;
-                        memcpy(p, &ct, 0x14);
+                        dst->pc++;
+                        subp->pc++;
+                        memcpy(p, &ct, sizeof(ct));
                         p = e;
                         if (*size < (u32)((u32 *)p - (u32 *)dst)) {
                             YI_BREAK();
@@ -1476,28 +1478,28 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
             }
         }
     }
-    sub.b01 = -1;
-    sub.h02 = 0;
-    sub.w08 = 0;
-    sub.w0C = 0;
-    sub.w10 = 0;
-    sub.w14 = 0;
-    if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
+    sub.ptype = OMD_PRIM_END;
+    sub.pc = 0;
+    sub.tex0Lo = 0;
+    sub.tex0Hi = 0;
+    sub.secondTex0Lo = 0;
+    sub.secondTex0Hi = 0;
+    if (*size < (u32)((p - (u8 *)dst) + sizeof(sub))) {
         YI_BREAK();
     }
-    dst->h10++;
-    memcpy(p, &sub, 0x20);
-    p += 0x20;
+    dst->pc++;
+    memcpy(p, &sub, sizeof(sub));
+    p += sizeof(sub);
     if (*size < (u32)((u32 *)p - (u32 *)dst)) {
         YI_BREAK();
     }
-    if (*size < (u32)(((u32 *)p - (u32 *)dst) + (s16)dst->h12 * 4)) {
+    if (*size < (u32)(((u32 *)p - (u32 *)dst) + dst->vc * 4)) {
         YI_BREAK();
     }
-    dst->w08 = ((u32 *)p - (u32 *)dst) << 2;
+    dst->va = ((u32 *)p - (u32 *)dst) << 2;
     q = p;
     vout = vbase;
-    for (i = 0; i < (s16)dst->h12; i++) {
+    for (i = 0; i < dst->vc; i++) {
         ((u32 *)q)[0] = ((u32 *)vout)[0];
         ((u32 *)q)[1] = ((u32 *)vout)[1];
         ((u32 *)q)[2] = ((u32 *)vout)[2];
@@ -1509,7 +1511,7 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, YiOmdHdr *dst,
         vout += 0x10;
         q += 0x10;
     }
-    *size = ((u32 *)p - (u32 *)dst) + (s16)dst->h12 * 4;
+    *size = ((u32 *)p - (u32 *)dst) + dst->vc * 4;
     return 0;
 }
 
