@@ -22,18 +22,18 @@ typedef struct MeteorCasterMotion {
 typedef struct MeteorRock {
     EgoTask task;               /* 0x000 */
     u8 pad018[8];
-    EgoVec s020;                /* 0x020 (v at 0x040..0x04C) */
-    EgoVec s050;                /* 0x050 (v at 0x070..0x07C) */
-    EgoVec s080;                /* 0x080 (v at 0x0A0..0x0AC) */
-    EgoIVec s0B0;               /* 0x0B0 (v at 0x0D0..0x0DC) */
-    EgoStdMat s0E0;             /* 0x0E0 */
-    EgoStdMat s230;             /* 0x230 */
-    EgoNdPart s380;             /* 0x380 */
+    EgoVec fallPosition;       /* 0x020 (v at 0x040..0x04C) */
+    EgoVec groundPosition;     /* 0x050 (v at 0x070..0x07C) */
+    EgoVec scale;              /* 0x080 (v at 0x0A0..0x0AC) */
+    EgoIVec rotation;           /* 0x0B0 (v at 0x0D0..0x0DC) */
+    EgoStdMat transform;          /* 0x0E0 */
+    EgoStdMat groundTransform;    /* 0x230 */
+    EgoNdPart particle;           /* 0x380 */
     EgoChr **targets;           /* 0x480 */
-    float f484;                 /* 0x484 */
-    float f488;                 /* 0x488 */
+    float groundY;            /* 0x484 */
+    float size;               /* 0x488 */
     u8 pad48C[8];
-    float f494;                 /* 0x494 */
+    float fallSpeed;          /* 0x494 */
     u8 pad498[8];
     s32 timer;                  /* 0x4A0 */
     u8 pad4A4[4];
@@ -75,14 +75,14 @@ typedef char MeteorSceneLayout[
     offsetof(MeteorCasterMotion, chr) == 0x18 &&
     offsetof(MeteorCasterMotion, done) == 0x1C &&
     sizeof(MeteorCasterMotion) == 0x28 &&
-    offsetof(MeteorRock, s020) == 0x020 &&
-    offsetof(MeteorRock, s0B0) == 0x0B0 &&
-    offsetof(MeteorRock, s0E0) == 0x0E0 &&
-    offsetof(MeteorRock, s230) == 0x230 &&
-    offsetof(MeteorRock, s380) == 0x380 &&
-    offsetof(MeteorRock, s380.flags) == 0x468 &&
+    offsetof(MeteorRock, fallPosition) == 0x020 &&
+    offsetof(MeteorRock, rotation) == 0x0B0 &&
+    offsetof(MeteorRock, transform) == 0x0E0 &&
+    offsetof(MeteorRock, groundTransform) == 0x230 &&
+    offsetof(MeteorRock, particle) == 0x380 &&
+    offsetof(MeteorRock, particle.flags) == 0x468 &&
     offsetof(MeteorRock, targets) == 0x480 &&
-    offsetof(MeteorRock, f494) == 0x494 &&
+    offsetof(MeteorRock, fallSpeed) == 0x494 &&
     offsetof(MeteorRock, timer) == 0x4A0 &&
     offsetof(MeteorRock, targetCount) == 0x4A8 &&
     offsetof(MeteorRock, state) == 0x4AC &&

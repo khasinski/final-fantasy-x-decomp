@@ -7,57 +7,57 @@ extern EgoIVec g_root_rot;
 extern EgoStdMat g_root_mat;
 extern void meteor_rock_task(EgoTaskCall *);
 
-void meteor_rock_start(MeteorRock *obj, void *a1, int a2, EgoChr **a3, int a4)
+void meteor_rock_start(MeteorRock *rock, void *center, int yaw, EgoChr **targets, int targetCount)
 {
-    ego_task_init(&obj->task, meteor_rock_task, obj);
-    ego_task_push_back(&g_task_tag, &obj->task);
+    ego_task_init(&rock->task, meteor_rock_task, rock);
+    ego_task_push_back(&g_task_tag, &rock->task);
 
-    obj->targets = a3;
-    obj->targetCount = a4;
+    rock->targets = targets;
+    rock->targetCount = targetCount;
 
-    ego_vec_init(&obj->s050, &g_scene_root);
-    sceVu0CopyVector(&obj->s050.v.x, a1);
-    obj->s050.v.x += (frnd() - 1.49f) * 70.0f;
-    obj->s050.v.y -= 0.2f;
-    obj->s050.v.z += (frnd() - 1.49f) * 70.0f;
-    obj->s050.v.w = 1.0f;
+    ego_vec_init(&rock->groundPosition, &g_scene_root);
+    sceVu0CopyVector(&rock->groundPosition.v.x, center);
+    rock->groundPosition.v.x += (frnd() - 1.49f) * 70.0f;
+    rock->groundPosition.v.y -= 0.2f;
+    rock->groundPosition.v.z += (frnd() - 1.49f) * 70.0f;
+    rock->groundPosition.v.w = 1.0f;
 
-    ego_ivec_init(&obj->s0B0, &g_scene_root);
-    obj->s0B0.v.x = 0;
-    obj->s0B0.v.y = a2 - 16384;
-    obj->s0B0.v.z = (MsRnd() & 0x400) + 1308;
-
-    ego_std_mat_init(
-        &obj->s230, &g_scene_root, &g_root_mat,
-        &obj->s050, &obj->s0B0, &g_ego_unit_scale
-    );
-
-    ego_vec_init(&obj->s020, &g_scene_root);
-    obj->f484 = obj->s050.v.y;
-    obj->s020.v.x = 0.0f;
-    obj->s020.v.y = -200.0f;
-    obj->s020.v.z = 0.0f;
-    obj->s020.v.w = 1.0f;
-
-    obj->f488 = frnd() - 0.99f;
-
-    ego_vec_init(&obj->s080, &g_scene_root);
-    obj->s080.v.x = 1.0f;
-    obj->s080.v.y = 1.0f;
-    obj->s080.v.z = 1.0f;
-    obj->s080.v.w = obj->f488 * 1.5f + 0.5f;
+    ego_ivec_init(&rock->rotation, &g_scene_root);
+    rock->rotation.v.x = 0;
+    rock->rotation.v.y = yaw - 16384;
+    rock->rotation.v.z = (MsRnd() & 0x400) + 1308;
 
     ego_std_mat_init(
-        &obj->s0E0, &g_scene_root, &obj->s230,
-        &obj->s020, &g_root_rot, &obj->s080
+        &rock->groundTransform, &g_scene_root, &g_root_mat,
+        &rock->groundPosition, &rock->rotation, &g_ego_unit_scale
     );
 
-    obj->f494 = (1.0f - obj->f488) * 3.0f + 3.0f;
+    ego_vec_init(&rock->fallPosition, &g_scene_root);
+    rock->groundY = rock->groundPosition.v.y;
+    rock->fallPosition.v.x = 0.0f;
+    rock->fallPosition.v.y = -200.0f;
+    rock->fallPosition.v.z = 0.0f;
+    rock->fallPosition.v.w = 1.0f;
+
+    rock->size = frnd() - 0.99f;
+
+    ego_vec_init(&rock->scale, &g_scene_root);
+    rock->scale.v.x = 1.0f;
+    rock->scale.v.y = 1.0f;
+    rock->scale.v.z = 1.0f;
+    rock->scale.v.w = rock->size * 1.5f + 0.5f;
+
+    ego_std_mat_init(
+        &rock->transform, &g_scene_root, &rock->groundTransform,
+        &rock->fallPosition, &g_root_rot, &rock->scale
+    );
+
+    rock->fallSpeed = (1.0f - rock->size) * 3.0f + 3.0f;
 
     ego_part_init(
-        &obj->s380, &g_effect_root, &obj->s0E0,
+        &rock->particle, &g_effect_root, &rock->transform,
         g_particle_cfg, &g_particle_heap_mgr, 2
     );
 
-    obj->state = 0;
+    rock->state = 0;
 }

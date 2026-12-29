@@ -80,8 +80,8 @@ static inline void hide_bystander(TargetGroup *group, u8 *list)
 
 void ixion_thors_hammer_camera_task(EgoTaskCall *call)
 {
-    float mat00[16];
-    EgoFloat4 vec40;
+    float inverse[16];
+    EgoFloat4 screenOffset;
     u8 pad50[0x20];
     SceneTranslation *target = g_camera_offset_positions;
     EgoVec *position = &g_caster_camera_vecs.position;
@@ -167,17 +167,17 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
         /* fallthrough */
     case 102:
         if (work->timer >= 16) {
-            work->f1C = target->translation[2];
-            work->f24 = 10.0f;
-            work->f20 = 10.0f;
+            work->offset = target->translation[2];
+            work->rest = 10.0f;
+            work->amount = 10.0f;
             work->state++;
             work->timer = 0;
         }
         break;
     case 103:
         eye->translation[1] -= 1.0f;
-        target->translation[2] = (work->f1C - work->f20) + work->f24;
-        work->f24 *= 0.9f;
+        target->translation[2] = (work->offset - work->amount) + work->rest;
+        work->rest *= 0.9f;
         if (work->timer >= 20) {
             work->timer = 0;
             work->state = 104;
@@ -217,23 +217,23 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
         target->translation[0] = z;
         target->translation[1] = z;
         target->translation[2] = -10.0f;
-        work->f1C = 60.0f;
-        work->f20 = 1.0f;
-        vec40.x = z;
-        vec40.y = work->f1C;
-        vec40.z = z;
-        ego_cam_set_screen_offset(camera, &vec40);
+        work->offset = 60.0f;
+        work->amount = 1.0f;
+        screenOffset.x = z;
+        screenOffset.y = work->offset;
+        screenOffset.z = z;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         work->state++;
         break;
     }
     case 106: {
         float t;
-        vec40.x = 0.0f;
+        screenOffset.x = 0.0f;
         t = frnd();
-        vec40.y = work->f1C + (t - 0.99f) * 10.0f * work->f20;
-        vec40.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vec40);
-        work->f20 *= 0.98f;
+        screenOffset.y = work->offset + (t - 0.99f) * 10.0f * work->amount;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
+        work->amount *= 0.98f;
         break;
     }
 
@@ -251,14 +251,14 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
         position->v.y = -1.0f;
         position->v.z = 0.0f;
         target->translation[2] = -50.0f;
-        work->f24 = 0.0f;
-        vec40.x = 0.0f;
+        work->rest = 0.0f;
+        screenOffset.x = 0.0f;
         rotation->v.y = -0x800;
-        vec40.y = work->f24;
+        screenOffset.y = work->rest;
         rotation->v.x = 0;
         rotation->v.z = 0;
-        vec40.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vec40);
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         work->cameraAngle = 0;
         work->state++;
         /* fallthrough */
@@ -268,10 +268,10 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
         target->translation[2] -= 0.3f;
         work->cameraAngle -= 0x10;
         ego_cam_set_roll(camera, work->cameraAngle);
-        vec40.x = 0.0f;
-        vec40.y = work->f24;
-        vec40.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vec40);
+        screenOffset.x = 0.0f;
+        screenOffset.y = work->rest;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         break;
 
     case 160:
@@ -308,13 +308,13 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
             target->translation[0] = 0.0f;
             break;
         }
-        work->f1C = 200.0f;
+        work->offset = 200.0f;
         work->cameraAngle = 0x3E8;
-        work->f20 = 40.0f;
-        vec40.y = 100.0f;
-        vec40.x = 0.0f;
-        vec40.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vec40);
+        work->amount = 40.0f;
+        screenOffset.y = 100.0f;
+        screenOffset.x = 0.0f;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         ego_cam_set_roll(camera, work->cameraAngle);
         ego_cam_start_depth_ramp(camera, 786.0f, 0.0f, 0);
         work->timer = 0;
@@ -331,12 +331,12 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
         work->state = 181;
         /* fallthrough */
     case 181:
-        work->f1C += 1.5f;
-        work->f20 -= 1.0f;
+        work->offset += 1.5f;
+        work->amount -= 1.0f;
         work->cameraAngle -= 0x10;
-        vec40.x = work->f1C;
-        vec40.y = work->f20;
-        vec40.z = 0.0f;
+        screenOffset.x = work->offset;
+        screenOffset.y = work->amount;
+        screenOffset.z = 0.0f;
         eye->translation[1] -= 0.7f;
         eye->translation[2] -= 0.7f;
         rotation->v.x -= 1;
@@ -356,10 +356,10 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
         target->translation[0] = 0.0f;
         target->translation[1] = 0.0f;
         target->translation[2] = -40.0f;
-        vec40.x = 0.0f;
-        vec40.y = 0.0f;
-        vec40.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vec40);
+        screenOffset.x = 0.0f;
+        screenOffset.y = 0.0f;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         ego_cam_start_depth_ramp(camera, 786.0f, 0.0f, 0);
         ego_cam_set_roll(camera, 0);
         work->state++;
@@ -387,10 +387,10 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
         target->translation[0] = 0.0f;
         target->translation[1] = 0.0f;
         target->translation[2] = -80.0f;
-        vec40.x = 0.0f;
-        vec40.y = 0.0f;
-        vec40.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vec40);
+        screenOffset.x = 0.0f;
+        screenOffset.y = 0.0f;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         ego_cam_start_depth_ramp(camera, 786.0f, 0.0f, 0);
         ego_cam_set_roll(camera, 0);
         ego_cam_set_eye_src(camera, (EgoVec *)tracker);
@@ -415,10 +415,10 @@ void ixion_thors_hammer_camera_task(EgoTaskCall *call)
     case 700:
         ego_cam_set_eye_damp(camera, 0.0f);
         sceVu0CopyVector(eye->translation, &groupPos->v);
-        ego_chr_get_ground_pos(caster, &vec40);
-        eye->translation[1] = vec40.y - 20.0f;
-        sceVu0InversMatrix(mat00, g_caster_mtx_and_camera_mat.matrix);
-        sceVu0ApplyMatrix(&position->v, mat00, eye->translation);
+        ego_chr_get_ground_pos(caster, &screenOffset);
+        eye->translation[1] = screenOffset.y - 20.0f;
+        sceVu0InversMatrix(inverse, g_caster_mtx_and_camera_mat.matrix);
+        sceVu0ApplyMatrix(&position->v, inverse, eye->translation);
         rotation->v.x = 0x2000;
         rotation->v.y = -0x1000;
         rotation->v.z = 0;

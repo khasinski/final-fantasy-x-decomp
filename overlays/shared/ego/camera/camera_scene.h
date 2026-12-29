@@ -41,7 +41,7 @@ typedef struct {
 typedef struct {
     EgoTask task;
     u32 state;                  /* 0x18 */
-    float f1C, f20, f24;
+    float offset, amount, rest; /* 0x1C: move or shake of the shot, see the camera tasks */
     u8 pad28[0x0C];
     u32 updateCount;            /* 0x34 */
     s32 timer;

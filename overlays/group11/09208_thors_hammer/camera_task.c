@@ -8,11 +8,12 @@
 typedef struct {
     EgoTask task;
     u32 state;      /* 0x18 */
-    float f1C;      /* 0x1C */
-    float f20;      /* 0x20 */
-    float f24;      /* 0x24 */
-    float f28;      /* 0x28 */
-    float f2C;      /* 0x2C */
+    /* The shots use the next three for different things. */
+    float offset;   /* start distance, height or x of the screen offset */
+    float amount;   /* length of the move, strength of the shake or y of the screen offset */
+    float rest;     /* what is left of the move */
+    float riseSpeed;
+    float moveSpeed;
     u8 pad30[4];
     s32 totalFrames;/* 0x34 */
     s32 stateFrames;/* 0x38 */
@@ -42,13 +43,13 @@ extern EgoStdMat g_scene_mats[8];
 extern u8 g_caster_task[];
 extern float g_neg_zero;
 
-static __inline__ void call_tgts_init(TargetGroup *group, EgoNode *parent, int sourceId, int unk0C, u8 flags)
+static __inline__ void call_tgts_init(TargetGroup *group, EgoNode *parent, int sourceId, int w0C, u8 flags)
 {
     TargetGroupInit m;
     m.group = group;
     m.parent = parent;
     m.sourceId = sourceId;
-    m.w0C = unk0C;
+    m.w0C = w0C;
     m.flags = flags;
     EgoTgts_init_special_center(&m);
 }
@@ -64,7 +65,7 @@ static __inline__ void call_chr_play_motion(EgoChr *chr, s32 motion)
 void thors_hammer_camera_task(EgoTaskCall *call)
 {
     EgoFloat4 inverse[4];
-    EgoFloat4 vector;
+    EgoFloat4 screenOffset;
     EgoFloat4 unused[2];
     int count;
     EgoIVec *casterRot = &g_scene_rots[0];
@@ -77,15 +78,15 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     ParticleTracker *motion = &g_camera_arc_tracker;
     EgoIVec *rotation = &g_scene_rots[1];
     EgoVec *casterPos = &g_scene_vecs[4];
-    ThorsHammerCamWork *obj = call->context;
+    ThorsHammerCamWork *work = call->context;
     SceneTranslation *eye = &g_camera_offset_positions[1];
     EgoStdMat *transform = &g_scene_mats[7];
     EgoStdMat *casterMat = &g_scene_mats[6];
     EgoVec *groupPos = &g_target_center;
 
-    switch (obj->state) {
+    switch (work->state) {
     case 0:
-        obj->state++;
+        work->state++;
         break;
     case 1:
         break;
@@ -124,7 +125,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
             }
         next_i:;
         }
-        obj->state++;
+        work->state++;
     }
     /* fallthrough */
     case 101:
@@ -157,31 +158,31 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         ego_cam_set_eye_src(camera, &eye->node);
         ego_cam_set_target_src(camera, &target->node);
 
-        obj->stateFrames = 0;
-        obj->state++;
+        work->stateFrames = 0;
+        work->state++;
     /* fallthrough */
     case 102:
-        if (obj->stateFrames >= 16) {
-            obj->f1C = target->translation[2];
-            obj->f24 = 10.0f;
-            obj->f20 = 10.0f;
-            obj->stateFrames = 0;
-            obj->state++;
+        if (work->stateFrames >= 16) {
+            work->offset = target->translation[2];
+            work->rest = 10.0f;
+            work->amount = 10.0f;
+            work->stateFrames = 0;
+            work->state++;
         }
         break;
     case 103:
         eye->translation[1] -= 1.0f;
-        target->translation[2] = (obj->f1C - obj->f20) + obj->f24;
-        obj->f24 *= 0.9f;
-        if (obj->stateFrames >= 20) {
-            obj->stateFrames = 0;
-            obj->state = 104;
+        target->translation[2] = (work->offset - work->amount) + work->rest;
+        work->rest *= 0.9f;
+        if (work->stateFrames >= 20) {
+            work->stateFrames = 0;
+            work->state = 104;
         }
         break;
     case 104:
-        if (obj->stateFrames >= 10) {
-            obj->stateFrames = 0;
-            obj->state++;
+        if (work->stateFrames >= 10) {
+            work->stateFrames = 0;
+            work->state++;
         }
         break;
     case 105:
@@ -206,23 +207,23 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         rotation->v.x = 0;
         rotation->v.y = -0x1000;
         rotation->v.z = 0;
-        obj->f1C = 60.0f;
-        obj->f20 = 1.0f;
-        vector.x = 0.0f;
-        vector.y = obj->f1C;
-        vector.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vector);
-        obj->state++;
+        work->offset = 60.0f;
+        work->amount = 1.0f;
+        screenOffset.x = 0.0f;
+        screenOffset.y = work->offset;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
+        work->state++;
         break;
     case 106:
-        vector.x = 0.0f;
-        vector.y = obj->f1C + (frnd() - 0.99f) * 10.0f * obj->f20;
-        vector.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vector);
-        obj->f20 *= 0.98f;
+        screenOffset.x = 0.0f;
+        screenOffset.y = work->offset + (frnd() - 0.99f) * 10.0f * work->amount;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
+        work->amount *= 0.98f;
         break;
     case 150:
-        obj->state = 151;
+        work->state = 151;
     /* fallthrough */
     case 151:
         transform->order = 1;
@@ -238,30 +239,30 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         rotation->v.x = 0;
         rotation->v.y = -0x800;
         rotation->v.z = 0;
-        obj->f24 = 0.0f;
-        vector.x = 0.0f;
-        vector.y = obj->f24;
-        vector.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vector);
-        obj->roll = 0;
-        obj->state++;
+        work->rest = 0.0f;
+        screenOffset.x = 0.0f;
+        screenOffset.y = work->rest;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
+        work->roll = 0;
+        work->state++;
     /* fallthrough */
     case 152:
         rotation->v.x -= 0x14;
         rotation->v.y += 0x80;
-        obj->roll -= 0x10;
+        work->roll -= 0x10;
         target->translation[2] -= 0.3f;
-        ego_cam_set_roll(camera, obj->roll);
-        vector.x = 0.0f;
-        vector.y = obj->f24;
-        vector.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vector);
+        ego_cam_set_roll(camera, work->roll);
+        screenOffset.x = 0.0f;
+        screenOffset.y = work->rest;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         break;
     case 160:
-        obj->state = 161;
+        work->state = 161;
     /* fallthrough */
     case 161:
-        obj->state++;
+        work->state++;
         break;
     case 162:
         break;
@@ -277,55 +278,55 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         rotation->v.x = 0;
         rotation->v.y = 0;
         rotation->v.z = 0;
-        obj->roll = 1000;
-        obj->f1C = 200.0f;
-        obj->f20 = 80.0f;
-        vector.x = 0.0f;
-        vector.y = 100.0f;
-        vector.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vector);
-        ego_cam_set_roll(camera, obj->roll);
+        work->roll = 1000;
+        work->offset = 200.0f;
+        work->amount = 80.0f;
+        screenOffset.x = 0.0f;
+        screenOffset.y = 100.0f;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
+        ego_cam_set_roll(camera, work->roll);
         ego_cam_start_depth_ramp(camera, 786.0f, 0.0f, 0);
         switch (MsGetBattleScene()) {
         case 0x024F000A:
             target->translation[2] = 70.0f;
-            obj->f28 = 0.15f;
-            obj->f2C = 0.4f;
+            work->riseSpeed = 0.15f;
+            work->moveSpeed = 0.4f;
             break;
         case 0x024B0005:
             target->translation[2] = 100.0f;
-            obj->f28 = 0.15f;
-            obj->f2C = 0.5f;
+            work->riseSpeed = 0.15f;
+            work->moveSpeed = 0.5f;
             break;
         default:
             target->translation[2] = 100.0f;
-            obj->f2C = 0.8f;
-            obj->f28 = 0.0f;
+            work->moveSpeed = 0.8f;
+            work->riseSpeed = 0.0f;
             break;
         }
-        obj->stateFrames = 0;
-        obj->state++;
+        work->stateFrames = 0;
+        work->state++;
         break;
     case 201:
-        eye->translation[1] -= obj->f28;
-        eye->translation[2] -= obj->f2C;
-        target->translation[2] -= obj->f2C;
+        eye->translation[1] -= work->riseSpeed;
+        eye->translation[2] -= work->moveSpeed;
+        target->translation[2] -= work->moveSpeed;
         break;
     case 202:
         break;
     case 180:
-        obj->state = 181;
+        work->state = 181;
     /* fallthrough */
     case 181:
-        obj->f1C += 1.5f;
-        obj->f20 -= 1.0f;
-        vector.x = obj->f1C;
-        vector.y = obj->f20;
-        vector.z = 0.0f;
-        obj->roll -= 0x10;
-        eye->translation[1] -= obj->f28;
-        eye->translation[2] -= obj->f2C;
-        position->v.z -= obj->f2C;
+        work->offset += 1.5f;
+        work->amount -= 1.0f;
+        screenOffset.x = work->offset;
+        screenOffset.y = work->amount;
+        screenOffset.z = 0.0f;
+        work->roll -= 0x10;
+        eye->translation[1] -= work->riseSpeed;
+        eye->translation[2] -= work->moveSpeed;
+        position->v.z -= work->moveSpeed;
         break;
     case 410:
         transform->order = 0;
@@ -340,22 +341,22 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         target->translation[0] = 0.0f;
         target->translation[1] = 0.0f;
         target->translation[2] = -40.0f;
-        vector.x = 0.0f;
-        vector.y = 0.0f;
-        vector.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vector);
+        screenOffset.x = 0.0f;
+        screenOffset.y = 0.0f;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         ego_cam_start_depth_ramp(camera, 786.0f, 0.0f, 0);
         ego_cam_set_roll(camera, 0);
-        obj->state++;
+        work->state++;
         break;
     case 411:
-        obj->stateFrames = 0;
-        obj->state = 412;
+        work->stateFrames = 0;
+        work->state = 412;
     /* fallthrough */
     case 412:
         target->translation[2] -= 1.0f;
-        if (obj->stateFrames >= 40) {
-            obj->state++;
+        if (work->stateFrames >= 40) {
+            work->state++;
         }
         break;
     case 413:
@@ -383,18 +384,18 @@ void thors_hammer_camera_task(EgoTaskCall *call)
             target->translation[2] = -80.0f;
             ego_cam_start_depth_ramp(camera, 786.0f, 0.0f, 0);
         }
-        vector.x = 0.0f;
-        vector.y = 0.0f;
-        vector.z = 0.0f;
-        ego_cam_set_screen_offset(camera, &vector);
+        screenOffset.x = 0.0f;
+        screenOffset.y = 0.0f;
+        screenOffset.z = 0.0f;
+        ego_cam_set_screen_offset(camera, &screenOffset);
         ego_cam_set_roll(camera, 0);
         ego_cam_set_eye_src(camera, (EgoVec *)motion);
-        obj->state++;
+        work->state++;
         break;
     }
     case 401:
         ego_cam_set_eye_damp(camera, 0.9f);
-        obj->state++;
+        work->state++;
     /* fallthrough */
     case 402:
         motion->sampleTime += 13.0f;
@@ -402,7 +403,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
             scene_translation_set_source(eye, &g_root_mat);
             sceVu0CopyVector(eye->translation, motion->position);
             ego_cam_set_eye_src(camera, &eye->node);
-            obj->state++;
+            work->state++;
         }
         break;
     case 403:
@@ -410,8 +411,8 @@ void thors_hammer_camera_task(EgoTaskCall *call)
     case 700:
         ego_cam_set_eye_damp(camera, 0.0f);
         sceVu0CopyVector(eye->translation, &groupPos->v);
-        ego_chr_get_ground_pos(caster, &vector);
-        eye->translation[1] = vector.y - 20.0f;
+        ego_chr_get_ground_pos(caster, &screenOffset);
+        eye->translation[1] = screenOffset.y - 20.0f;
         sceVu0InversMatrix(inverse, casterMat->worldMatrix);
         sceVu0ApplyMatrix(&position->v, inverse, eye->translation);
         scene_translation_set_source(eye, casterMat);
@@ -449,7 +450,7 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         } else {
             ego_cam_set_roll(camera, 0x200);
         }
-        obj->state++;
+        work->state++;
         break;
     case 701:
         break;
@@ -461,6 +462,6 @@ void thors_hammer_camera_task(EgoTaskCall *call)
         ego_task_unlink(call->task);
         break;
     }
-    obj->stateFrames++;
-    obj->totalFrames++;
+    work->stateFrames++;
+    work->totalFrames++;
 }

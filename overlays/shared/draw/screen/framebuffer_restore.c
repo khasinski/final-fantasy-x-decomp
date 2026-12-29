@@ -1,9 +1,7 @@
 #include "common.h"
-#include "ffx/dma_channel.h"
 #include "ffx/gs_image.h"
 #include "ffx/gs_psm.h"
-#include "ffx/gs_regs.h"
-#include "ffx/gs_values.h"
+#include "shared/draw/packet/resident_packet.h"
 
 #include "shared/battle/resident_api.h"
 #include "shared/battle/overdrive/overdrive_gs_globals.h"
@@ -17,55 +15,6 @@ extern int sceGsExecLoadImage(GsLoadImage *, void *);
 #define SAVED_BASE 0x1A00
 #define SAVED_WIDTH64 8                     /* in units of 64 points */
 #define SAVED_FORMAT SCE_GS_PSMCT16S
-
-/* The screen around the centre of the GS plane (2048, 2048), in sixteenths, half a point to the left and up. */
-#define SCREEN_X(x) ((2048 - 256 + (x)) * 16 - 8)
-#define SCREEN_Y(y) ((2048 - 208 + (y)) * 16 - 8)
-
-/* Packets in the scratchpad as in gs_packet.h, whose type Qword differs from the one that gs_image.h brings.
- * Plain blocks: do { } while (0) gives another order of instructions. */
-#define PACKET_DMA ((void *)0xF0000000U)    /* the scratchpad for the DMA controller */
-
-#define PACKET_BEGIN(p, size, tag, registers) \
-    { \
-        (p) = (Qword *)0x70000000; \
-        (p)->ul128 = 0; \
-        (p)->ui32[0] = 0x70000000 | ((size) + 1); \
-        (p)++; \
-        (p)->ul128 = 0; \
-        (p)->ul64[0] = (tag); \
-        (p)->ul64[1] = (registers); \
-        (p)++; \
-    }
-
-#define PACKET_ADD(p, value, address) \
-    { \
-        (p)->ul64[0] = (value); \
-        (p)->ul64[1] = (address); \
-        (p)++; \
-    }
-
-#define PACKET_UV(p, u, v) \
-    { \
-        (p)->ui32[0] = (u) * 16; \
-        (p)->ui32[1] = (v) * 16; \
-        (p)++; \
-    }
-
-#define PACKET_CORNER(p, x, y) \
-    { \
-        (p)->ui32[0] = SCREEN_X(x); \
-        (p)->ui32[1] = SCREEN_Y(y); \
-        (p)->ui32[2] = 0; \
-        (p)->ui32[3] = 0; \
-        (p)++; \
-    }
-
-#define PACKET_SEND(channel) \
-    { \
-        sceDmaSend(channel, PACKET_DMA); \
-        sceGsSyncPath(0, 0); \
-    }
 
 /* Loads the saved picture into the memory of the GS and draws it over the whole screen. */
 void effect_framebuffer_restore(void) {
@@ -94,11 +43,7 @@ void effect_framebuffer_restore(void) {
 
     /* A sprite with its texture: colour, two times texture point and corner, one register. */
     PACKET_BEGIN(p, 6, SCE_GIF_SET_TAG(1, 1, 1, 6 | 0x10 | 0x100, 0, 6), 0xE53531);
-    p->ui32[0] = 0x80;
-    p->ui32[1] = 0x80;
-    p->ui32[2] = 0x80;
-    p->ui32[3] = 0x80;
-    p++;
+    PACKET_COLOR(p, 0x80, 0x80, 0x80, 0x80);
     PACKET_UV(p, 0, 0);
     PACKET_CORNER(p, 0, 0);
     PACKET_UV(p, 512, 416);
