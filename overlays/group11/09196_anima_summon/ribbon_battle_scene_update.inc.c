@@ -1,36 +1,38 @@
-/* Scene update shared by overlays 09196 and 09577: the task that summons Anima. Each update advances both clocks and the
- * frame once. Sibling of overlays/group11/09086/scene_task.c. */
+/* Both Anima summons share this task. A model descends and rises, the
+ * paired props move, then the caster appears with the first model attached.
+ * MsGetAnimaChainOff skips the second motion of the pair. Each update
+ * advances the two clocks and the frame counter once. */
 #include "common.h"
 
-/* The two containers link the runtime at different addresses; these labels must come before the headers that use them. */
-extern void EgoVec_init(void *) __asm__(SYM_initNode);
-extern void EgoVec_detach_thunk(void *) __asm__(SYM_closeNode);
-extern void EgoIVec_init(void *) __asm__(SYM_initRotation);
-extern void EgoStdMat_init(void *) __asm__(SYM_setupTransform);
-extern void EgoStdMat_detach_thunk(void *) __asm__(SYM_unlinkTransform);
-extern void EgoAddVec_init(void *) __asm__(SYM_driftLink);
-extern void EgoAddVec_detach_thunk(void *) __asm__(SYM_unlinkDrift);
-extern void EgoAddIVec_init(void *) __asm__(SYM_spinLink);
-extern void EgoAddIVec_detach_thunk(void *) __asm__(SYM_unlinkSpin);
-extern void EgoSumVec_init(void *) __asm__(SYM_linkA);
-extern void EgoSumVec_detach_thunk(void *) __asm__(SYM_closeA);
-extern void EgoRtPos_init(void *) __asm__(SYM_linkB);
-extern void EgoRtPos_detach_thunk(void *) __asm__(SYM_closeB);
-extern void EgoVecStk_init(void *) __asm__(SYM_initRibbon);
-extern void EgoVecStk_detach(void *) __asm__(SYM_closeRibbon);
+/* Each container's manifest assigns the runtime addresses. */
+extern void EgoVec_init(void *);
+extern void EgoVec_detach_thunk(void *);
+extern void EgoIVec_init(void *);
+extern void EgoStdMat_init(void *);
+extern void EgoStdMat_detach_thunk(void *);
+extern void EgoAddVec_init(void *);
+extern void EgoAddVec_detach_thunk(void *);
+extern void EgoAddIVec_init(void *);
+extern void EgoAddIVec_detach_thunk(void *);
+extern void EgoSumVec_init(void *);
+extern void EgoSumVec_detach_thunk(void *);
+extern void EgoRtPos_init(void *);
+extern void EgoRtPos_detach_thunk(void *);
+extern void EgoVecStk_init(void *);
+extern void EgoVecStk_detach(void *);
 struct EgoDttTailInit;
-extern void EgoDttTail_init(struct EgoDttTailInit *) __asm__(SYM_initPass);
-extern void EgoDttTail_detach(void *) __asm__(SYM_closePass);
-extern void EgoOmd_init(void *) __asm__(SYM_openDraw);
-extern void EgoOmd_detach_thunk(void *) __asm__(SYM_closeDraw);
-extern void EgoNdPart_init(void *) __asm__(SYM_makeEmitter);
-extern void EgoNdPart_free(void *) __asm__(SYM_stopEmitter);
-extern void EgoSe_init(void *) __asm__(SYM_initEffect);
-extern void EgoSe_start_thunk(void *) __asm__(SYM_modeEffect);
-extern void EgoChr_set_hide_thunk(void *) __asm__(SYM_startChild);
-extern void EgoChr_detach_thunk(void *) __asm__(SYM_closeFirst);
-extern void EgoChr_restore_thunk(void *) __asm__(SYM_closeSecond);
-extern void EgoListItm_unlink(void *) __asm__(SYM_closeOwner);
+extern void EgoDttTail_init(struct EgoDttTailInit *);
+extern void EgoDttTail_detach(void *);
+extern void EgoOmd_init(void *);
+extern void EgoOmd_detach_thunk(void *);
+extern void EgoNdPart_init(void *);
+extern void EgoNdPart_free(void *);
+extern void EgoSe_init(void *);
+extern void EgoSe_start_thunk(void *);
+extern void EgoChr_set_hide_thunk(void *);
+extern void EgoChr_detach_thunk(void *);
+extern void EgoChr_restore_thunk(void *);
+extern void EgoListItm_unlink(void *);
 
 #include "shared/draw/vu0_overlay.h"
 #include "shared/ego/objects.h"
@@ -78,18 +80,18 @@ typedef struct {
 typedef char SceneLayout[offsetof(Scene, smokeMat) == 0xC50 && offsetof(Scene, burstPos) == 0x2580 && offsetof(Scene, state) == 0x2A18 ? 1 : -1];
 #endif
 
-extern s32 g_camera_state __asm__(SYM_phase);
+extern s32 g_camera_state;
 extern struct Oef2Hdr *g_effect_oef2 __asm__("D_01B00730");
 extern struct Oef2Hdr *g_model_se_oef2 __asm__("D_01B00734");
-extern s32 g_caster_id __asm__(SYM_character);
+extern s32 g_caster_id;
 extern u8 g_target_id __asm__("D_01B00748");
 extern Chr *g_caster_chr __asm__("D_01B02410");
-extern Chr *g_prop_chr __asm__(SYM_leadActor);          /* model 0x300F */
-extern Chr *g_prop_pair_chrs[2] __asm__(SYM_actors);    /* model 0x3010 */
-extern EgoNode g_scene_root __asm__(SYM_resource);
-extern EgoNode g_effect_root __asm__(SYM_emitterManager);
-extern struct HeapMgr g_particle_heap_mgr __asm__(SYM_emitterTable);
-extern EgoPartRes *g_particle_cfg __asm__(SYM_emitterResource);
+extern Chr *g_prop_chr;             /* model 0x300F */
+extern Chr *g_prop_pair_chrs[2];    /* model 0x3010 */
+extern EgoNode g_scene_root;
+extern EgoNode g_effect_root;
+extern struct HeapMgr g_particle_heap_mgr;
+extern EgoPartRes *g_particle_cfg;
 extern EgoVec g_root_pos __asm__("D_01B00860");
 extern EgoVec g_ego_unit_scale __asm__("D_01B00890");
 extern EgoFloat4 g_ego_unit_scale_v __asm__("D_01B008B0"); /* g_ego_unit_scale.v */
@@ -213,7 +215,7 @@ static __inline__ void ego_add_ivec_detach(EgoIVec *spin)
     EgoAddIVec_detach_thunk(m);
 }
 
-void UPDATE_SCENE(EgoTaskCall *call)
+void anima_summon_scene_task(EgoTaskCall *call)
 {
     Scene *w = call->context;
     s32 i;

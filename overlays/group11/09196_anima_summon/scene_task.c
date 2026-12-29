@@ -1,43 +1,4 @@
-/* Effect 09196 (Anima's summoning): task that drives the scene; the code is in
- * overlays/group11/09196_anima_summon/ribbon_battle_scene_update.inc.c, shared with 09577 (Summon Anima). A model falls from above and rises
- * again, two copies of a second model appear, then Anima, the caster, becomes visible and the first model hangs on
- * her. It also sets the state of the camera task. If MsGetAnimaChainOff is set, the motions of the two copies are
- * skipped. */
-#define UPDATE_SCENE anima_summon_scene_task
+/* Anima summon. The player variant can skip the chain motions and uses
+ * its own camera and visibility timing. */
 #define SCENE_09196
-#define SYM_actors "g_prop_pair_chrs"
-#define SYM_character "g_caster_id"
-#define SYM_closeA "EgoSumVec_detach_thunk"
-#define SYM_closeB "EgoRtPos_detach_thunk"
-#define SYM_closeDraw "EgoOmd_detach_thunk"
-#define SYM_closeFirst "EgoChr_detach_thunk"
-#define SYM_closeNode "EgoVec_detach_thunk"
-#define SYM_closeOwner "EgoListItm_unlink"
-#define SYM_closePass "EgoDttTail_detach"
-#define SYM_closeRibbon "EgoVecStk_detach"
-#define SYM_closeSecond "EgoChr_restore_thunk"
-#define SYM_driftLink "EgoAddVec_init"
-#define SYM_emitterManager "g_effect_root"
-#define SYM_emitterResource "g_particle_cfg"
-#define SYM_emitterTable "g_particle_heap_mgr"
-#define SYM_initEffect "EgoSe_init"
-#define SYM_initNode "EgoVec_init"
-#define SYM_initPass "EgoDttTail_init"
-#define SYM_initRibbon "EgoVecStk_init"
-#define SYM_initRotation "EgoIVec_init"
-#define SYM_leadActor "g_prop_chr"
-#define SYM_linkA "EgoSumVec_init"
-#define SYM_linkB "EgoRtPos_init"
-#define SYM_makeEmitter "EgoNdPart_init"
-#define SYM_modeEffect "EgoSe_start_thunk"
-#define SYM_openDraw "EgoOmd_init"
-#define SYM_phase "g_camera_state"
-#define SYM_resource "g_scene_root"
-#define SYM_setupTransform "EgoStdMat_init"
-#define SYM_spinLink "EgoAddIVec_init"
-#define SYM_startChild "EgoChr_set_hide_thunk"
-#define SYM_stopEmitter "EgoNdPart_free"
-#define SYM_unlinkDrift "EgoAddVec_detach_thunk"
-#define SYM_unlinkSpin "EgoAddIVec_detach_thunk"
-#define SYM_unlinkTransform "EgoStdMat_detach_thunk"
 #include "ribbon_battle_scene_update.inc.c"
