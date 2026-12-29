@@ -872,8 +872,8 @@ int sceCdRead(int lbn, int sectors, void *buf, sceCdRMode *mode)
     req->mode.trycount = mode->trycount;
     req->mode.spindlctrl = mode->spindlctrl;
     req->mode.datapattern = mode->datapattern;
-    req->p10 = g_SceCdReadCompletion;
-    req->p14 = &g_SceCdCurReadPos;
+    req->completion = g_SceCdReadCompletion;
+    req->readPos = &g_SceCdCurReadPos;
     switch (mode->datapattern) {
     case 0:
         size = sectors * 0x800;
@@ -946,8 +946,8 @@ int sceCdReadIOPMem(int lbn, int sectors, void *buf, sceCdRMode *mode)
     req->mode.trycount = mode->trycount;
     req->mode.spindlctrl = mode->spindlctrl;
     req->mode.datapattern = mode->datapattern;
-    cdSetIopReadAddress(&req->p10, (uptr)g_SceCdReadCompletion);
-    cdSetIopReadAddress(&req->p14, (uptr)&g_SceCdCurReadPos);
+    cdSetIopReadAddress(&req->completion, (uptr)g_SceCdReadCompletion);
+    cdSetIopReadAddress(&req->readPos, (uptr)&g_SceCdCurReadPos);
     sceSifWriteBackDCache(req, sizeof(*req));
     g_SceCdFuncCode = 1;
     *(volatile int *)&g_SceCdBusyFlag = 1;

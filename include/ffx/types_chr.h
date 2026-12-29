@@ -224,7 +224,7 @@ struct ChrParam {
     ChrHdr *hdr;
     u8 pad08[0xC];
     ChrParamSub *textures;
-    u32 w18;
+    u32 texturesCount; /* count of the archive entry, not read */
     float thickness;
     float thicknessBtl;
     float thicknessBtlCam;
@@ -396,9 +396,9 @@ struct ChrSlot {
     u8 padD8[0x10];
     float quatRatio;
     u8 padEC[4];
-    float rotation[3], fFC;
-    float translation[3], f10C;
-    float scale[3], f11C;
+    float rotation[3], rotationW;
+    float translation[3], translationW;
+    float scale[3], scaleW;
     ChrBoneRaw120 raw120;
     u8 pad138[8];
 };
@@ -617,7 +617,7 @@ struct Chr {
     s32 motionFps; /* 0x1E00 is 30 frames a second */
     s32 missingSequence; /* last sequence reported as missing, -1: none */
     sptr motionGroup; /* address of the current motion group */
-    s8 b7F8;
+    s8 boneCopyMode; /* 1, 2 or 3: bones 24 or 42 pass their pose on to the next ones */
     s8 b7F9, b7FA;
     u8 pad7FB;
     s16 eventCount, previousEventFrame;

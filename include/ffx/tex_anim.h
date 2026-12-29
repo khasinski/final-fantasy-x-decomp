@@ -16,7 +16,7 @@ typedef struct TexAnimKey {
 } TexAnimKey;
 
 typedef struct TexAnimTexture {
-    s16 h00, h02, w, h;
+    s16 bufferWidth, h02, w, h; /* the first is the TBW of the upload */
     s32 offset;
 } TexAnimTexture;
 
@@ -44,7 +44,7 @@ enum {
 typedef struct TexAnimChannel {
     u8 *image;
     s32 keyIndex;
-    s16 x, y, width, height, h10, h12;
+    s16 x, y, width, height, bufferWidth, h12;
     s16 elapsed, extraDuration, timer, phase, mode, hidden;
     s16 textureIndex, h22;
     float stepX, stepY, offsetX, offsetY;

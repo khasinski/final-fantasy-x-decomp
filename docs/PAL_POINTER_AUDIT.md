@@ -83,7 +83,7 @@ compiled sizes, disassembly and users, and split both catalogues by hand.
 | Entry | Former owner | Evidence |
 | --- | --- | --- |
 | [TkPowerOffCallback](../src/game/tk/tk_thread.c) at 0x2d1e68 | TkPowerOffThread, 0xb8 bytes | Eight-byte tail jump to iSignalSema after the worker loop. TkInitPowerOffThread forms the address at 0x2d1ef4 and 0x2d1efc for sceCdPOffCallback. |
-| [InitThread](../src/sdk/libkernl/tty_thread.c) at 0x2f9240 | func_002F9168, 0xd8 bytes | A new frame after the request loop, a separate 0xd4-byte body, and a tail jump from [_InitSys](../src/sdk/libkernl/iopreset.c) at 0x300344. |
+| [InitThread](../src/sdk/libkernl/tty_thread.c) at 0x2f9240 | KernelThreadRequestLoop, 0xd8 bytes | A new frame after the request loop, a separate 0xd4-byte body, and a tail jump from [_InitSys](../src/sdk/libkernl/iopreset.c) at 0x300344. |
 
 Both are already C definitions. The catalogue gains two functions with
 no added code bytes. After the split no sized entry, immediate new frame

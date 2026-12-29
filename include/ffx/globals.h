@@ -254,7 +254,7 @@ extern s8 g_ChrPacketSpecColorR;
 extern s8 g_ChrPacketSpecColorG;
 extern s8 g_ChrPacketSpecColorB;
 extern s8 g_ChrPacketSpecColorA;
-extern s32 D_0057EB58;
+extern s32 g_ChrPacketChrName;
 extern u8 D_0057EB74;
 extern u32 g_ChrPacketMaterialTable; /* addresses of the materials */
 extern float g_ChrEffectColorR;

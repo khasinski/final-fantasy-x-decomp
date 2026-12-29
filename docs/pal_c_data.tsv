@@ -88,8 +88,8 @@ game/atel/atel_cmd_screen	g_AtelNativeTableId4	0x30bde8	1136	73	214	1008L 120P 8
 game/chr/chevent_player	g_AtelNativeTableId5	0x30c258	2288	158	465	2072L 216P	2072L 216P	2072L 216P	2072L 216P	2072L 216P	2072L 216P	2072L 216P	2072L 216P	2072L 216P
 game/battle/ms_cam_cmd	g_AtelNativeTableId6	0x30cb48	2208	141	417	2112L 96P	2096L 96P 16-	2096L 96P 16-	2096L 96P 16-	2096L 96P 16-	2096L 96P 16-	2096L 96P 16-	2096L 96P 16-	2112L 96P
 game/movie/moviefunc	g_MovieDolbyFlag	0x30d3f0	4	0	0	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/movie/moviefunc	D_0030D3F4	0x30d3f4	4	0	2	4L	4L	4L	4L	4L	4L	4L	4L	4L
-game/movie/moviefunc	D_0030D3F8	0x30d3f8	4	0	2	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/movie/moviefunc	g_MovieDebugArg1	0x30d3f4	4	0	2	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/movie/moviefunc	g_MovieDebugArg0	0x30d3f8	4	0	2	4L	4L	4L	4L	4L	4L	4L	4L	4L
 game/movie/moviefunc	g_MovieDebugDrawAlphaFix	0x30d420	4	0	1	4L	4L	4L	4L	4L	4L	4L	4L	4L
 game/movie/moviefunc	g_MovieDebugDrawZoom	0x30d424	4	0	1	4L	4L	4L	4L	4L	4L	4L	4L	4L
 game/movie/moviefunc	g_MovieIdCdTable	0x30d438	123	0	121	123L	123L	123L	123L	123L	123L	123L	123L	123L
@@ -462,8 +462,8 @@ game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr13	0x36e958	16	0	14	16L	16L	16L	16L
 game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr15	0x36e968	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
 game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr16	0x36e978	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
 game/menu/tk/tk_shop	g_TkLegendAbilitySetsChr17	0x36e988	16	0	14	16L	16L	16L	16L	16L	16L	16L	16L	16L
-game/atel/atel_cmd_field	D_0036E998	0x36e998	1852	0	468	1852L	1852L	1852L	1852L	1852L	1852L	1852L	1852L	1852L
-game/atel/atel_cmd_field	D_0036F0E0	0x36f0e0	4	0	3	4L	4L	4L	4L	4L	4L	4L	4L	4L
+game/atel/atel_cmd_field	g_AtelNative0221Values	0x36e998	1852	0	468	1852L	1852L	1852L	1852L	1852L	1852L	1852L	1852L	1852L
+game/atel/atel_cmd_field	g_AtelNative0222Values	0x36f0e0	4	0	3	4L	4L	4L	4L	4L	4L	4L	4L	4L
 game/menu/tk/tk_item	g_TkMenuItemSortOrder	0x36f0f0	226	0	225	226L	226L	226L	226L	226L	226L	226L	224P 2-	226L
 game/menu/tk/tk_mn2	g_TkMn2OverDriveTypeOrder	0x36f1d8	20	0	19	20L	20L	20L	20L	20L	20L	20L	20L	20L
 game/particle/eiProg/pppPointLight	g_pppOtList	0x36f1f0	16	0	0	16L	16L	16L	16L	16L	16L	16L	16L	16L

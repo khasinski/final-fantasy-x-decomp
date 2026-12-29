@@ -2785,16 +2785,16 @@ int Native_0220_DisableLoveParam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return pcId;
 }
 
-int func_00134EB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0221_GetValue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int wordIndex = AtelPopStackInteger(a, ctx);
 
-    return D_0036E998[wordIndex];
+    return g_AtelNative0221Values[wordIndex];
 }
 
-int func_00134EE0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0222_GetValue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int wordIndex = AtelPopStackInteger(a, ctx);
 
-    return D_0036F0E0[wordIndex];
+    return g_AtelNative0222Values[wordIndex];
 }
 
 int Native_0223_SetVibrateConfig(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -2996,7 +2996,7 @@ int Native_0237_BuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
  * integer. The lengths here are lower bounds through the last nonzero
  * word of each table. The following zeros stay in the PAL data split.
  * The scripts determine the indices, so the C handlers give no upper bound. */
-int D_0036E998[] PAL_DATA("native_0221_values") = {
+int g_AtelNative0221Values[] PAL_DATA("native_0221_values") = {
     [0]   = 0x02590001, [3]   = 0x02590002, [6]   = 0x02590003, [9]   = 0x02590004,
     [12]  = 0x02590005, [15]  = 0x02590006, [18]  = 0x02590007, [21]  = 0x02590008,
     [24]  = 0x02590009, [27]  = 0x0259000a, [30]  = 0x0259000b, [33]  = 0x0259000c,
@@ -3040,7 +3040,7 @@ int D_0036E998[] PAL_DATA("native_0221_values") = {
     [444] = 0x025c001d, [447] = 0x025c001e, [450] = 0x025c001f, [453] = 0x025c0020,
     [456] = 0x025c0021, [459] = 0x025c0022, [462] = 0x025c0013
 };
-int D_0036F0E0[] PAL_DATA("native_0222_values") = { [0] = 0x02590001 };
+int g_AtelNative0222Values[] PAL_DATA("native_0222_values") = { [0] = 0x02590001 };
 #endif
 
 #ifndef FFX_PARTIAL_EE

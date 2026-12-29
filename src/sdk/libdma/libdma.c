@@ -8,7 +8,7 @@
 #include "ffx/field_particle.h"
 
 /* DEBT(CAST) */
-s32 sceDmaPutStallAddr(s32 arg0) {
+s32 sceDmaPutStallAddr(s32 addr) {
     s32 p;
     s32 old;
     s32 m1;
@@ -20,8 +20,8 @@ s32 sceDmaPutStallAddr(s32 arg0) {
     p |= 0xE060;
     m1 |= 0xFFFF;
     old = *(s32 *)p;
-    if (arg0 != m1) {
-        *(s32 *)0x1000E060 = arg0;
+    if (addr != m1) {
+        *(s32 *)0x1000E060 = addr;
     }
     return old;
 }

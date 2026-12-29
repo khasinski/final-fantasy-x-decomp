@@ -1232,7 +1232,7 @@ D_00566210	g_SceGsGParam	ps2	agent-descr	high	returned by sceGsGetGParam
 D_00566220	g_SceGsResetPathVif1Packet	ps2	agent-review	high	two quadwords of VIF codes written to VIF1_FIFO in sceGsResetPath
 D_00566240	g_SceGsStoreImagePath3Unmask	ps2	agent-review	high	VIF code MSKPATH3 0 (0x06000000) written to VIF1_FIFO after the store image
 D_00566250	g_SceDmaChannelTable	ps2	agent-descr	high	array of DmaChannel* indexed by channel id
-D_00566278	g_SceDmaDebugLevel	ps2	agent-review	high	libdma data; func_002DB7E0 (between sceDmaReset and sceDmaPutEnv, = sceDmaDebug) swaps it
+D_00566278	g_SceDmaDebugLevel	ps2	agent-review	high	libdma data; sceDmaDebug (between sceDmaReset and sceDmaPutEnv) swaps it
 D_00566290	g_SceDmaChannelEnableTable	ps2	agent-descr	high	per-channel nonzero check in func_002DB700
 D_005662B8	g_SceDmaStsTable	ps2	agent-review	high	env->sts to D_CTRL.STS bits in sceDmaPutEnv
 D_005662C8	g_SceDmaStdTable	ps2	agent-review	high	env->std to D_CTRL.STD bits in sceDmaPutEnv
@@ -1295,7 +1295,7 @@ D_00568634	g_SbrkCurrentPtr	ps2	agent-descr	high	bump allocator pointer in func_
 D_00568638	g_KernelPatchCodeBlob	ps2	agent-descr	high	0x740 bytes copied to 0x80076000 by func_002F9090
 D_00568D78	g_KernelPatchCodeSmall	ps2	agent-descr	high	0x28 bytes copied to 0x82000 by func_002F9090
 D_00568DA0	g_KernelPatchTable	ps2	agent-descr	high	KernelPatch id/value array
-D_00568DE0	g_KernelThreadRequestThreadId	ps2	agent-review	high	thread entry func_002F9168 waits on a sema and does WakeupThread/RotateThreadReadyQueue/SuspendThread from a queue; nothing to do with TTY
+D_00568DE0	g_KernelThreadRequestThreadId	ps2	agent-review	high	thread entry KernelThreadRequestLoop waits on a sema and does WakeupThread/RotateThreadReadyQueue/SuspendThread from a queue; nothing to do with TTY
 D_00568DE4	g_SceDeci2PutcharIndex	ps2	agent-review	high	write index of the deci2Putchar output line buffer D_00792240, flushed with kputs; output, not Rx
 D_00568DE8	g_SceTtyPutcharFunc	ps2	agent-descr	high	called per char in print routines
 D_00568DEC	g_SceSifCmdInitFlag	ps2	agent-review	high	sceSifInitCmd returns early if set, sets 1; sceSifExitCmd clears
@@ -4346,7 +4346,7 @@ D_00791600	g_GccMainInitialized	ps2	agent-review	high	run-once guard of func_002
 D_00791608	g_FpTheNanDf	ps2	agent-review	high	libgcc __thenan_df: returned only for inf-inf, 0*inf, 0/0, inf/inf (also by _fpadd_parts func_002EB970); not a mul/div result
 D_00791620	g_FpTheNanSf	ps2	agent-review	high	libgcc __thenan_sf: same constant NaN returned by the add/mul/div parts functions for float
 D_00791630	g_KernelThreadRequestStack	ps2	agent-review	high	0x400 stack of the thread g_KernelThreadRequestThreadId
-D_00791A30	g_KernelThreadRequestSema	ps2	agent-review	high	signalled by iWakeupThread etc., waited in func_002F9168
+D_00791A30	g_KernelThreadRequestSema	ps2	agent-review	high	signalled by iWakeupThread etc., waited in KernelThreadRequestLoop
 D_00791A38	g_KernelThreadRequestQueue	ps2	agent-review	high	512-entry ring of wakeup/rotate/suspend requests
 D_00791E40	g_Deci2OpenWork	ps2	agent-review	high	buffer passed uncached in the sceDeci2Open request
 D_00791E80	g_TtyQueue	ps2	agent-review	high	ring returned by QueueInit(0x100), stored in g_TtyState.ring

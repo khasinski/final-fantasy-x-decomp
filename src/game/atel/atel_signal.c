@@ -475,9 +475,9 @@ void AtelInitLevelMove(Actor *a, ActorBind *slot, int level) {
         movement->target.y = st->y;
         movement->target.z = st->z;
         movement->acceleration = 0.0f;
-        movement->f18 = 0.0f;
-        movement->f44 = 0.0f;
-        movement->f48 = 0.0f;
+        movement->startSpeedY = 0.0f;
+        movement->yaw = 0.0f;
+        movement->turnAngle = 0.0f;
         rotation->target.yaw = 0.0f;
         rotation->target.pitch = 0.0f;
         rotation->target.roll = 0.0f;
@@ -640,7 +640,7 @@ int AtelGetBattleStatus(void) {
     return enabled;
 }
 
-void Atel_SetSaveEvent13Bit1(int enabled) {
+void AtelSetBattleStatusSys(int enabled) {
     TkGetSaveEventAddress()->control10.b.encounters = (enabled != 0);
 }
 

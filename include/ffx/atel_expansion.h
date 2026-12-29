@@ -97,8 +97,8 @@ int AtelGetHelpEventFlag(int v);
 int TkSetLegendAbility(int chr, int set);
 int AtelCheckCaptMonster(int a, int b, int c, int d);
 
-extern int D_0036E998[];
-extern int D_0036F0E0[];
+extern int g_AtelNative0221Values[];
+extern int g_AtelNative0222Values[];
 void AtelSetLoveParamDisable(int a, int b);
 void AtelSetShopRatio(int v);
 void TOMenuSetDummyAnalogControler(int axis, u8 value);
@@ -309,7 +309,7 @@ extern int g_AtelErrorCount;
 /* The actor buffer stores full actors, backgrounds, lines, event lines and
    namespace-only records in that order. Each group uses a different prefix. */
 #define ATEL_ACTOR_BYTES ((int)sizeof(Actor))
-#define ATEL_BACKGROUND_BYTES ((int)offsetof(Actor, st558))
+#define ATEL_BACKGROUND_BYTES ((int)offsetof(Actor, position))
 #define ATEL_LINE_BYTES ((int)offsetof(Actor, movements))
 #define ATEL_EVENT_LINE_BYTES ((int)(offsetof(Actor, work.compact.extraPool) + sizeof(AtelExtraSignalPool *)))
 #define ATEL_NAMESPACE_BYTES ((int)offsetof(Actor, h30))

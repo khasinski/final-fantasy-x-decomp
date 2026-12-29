@@ -215,26 +215,26 @@ typedef struct SepHeader {
 typedef struct PadFrame {
     u8 data[32];
     u8 pad20[0x10];
-    u8 f30[4][4];
-    u8 f40[4][4];
-    u16 h50[4];
+    u8 actuators[4][4];    /* function, subfunction, size, current: scePadInfoAct */
+    u8 combinations[4][4]; /* scePadInfoComb */
+    u16 modeIds[4];        /* table of scePadInfoMode */
     s32 frame;
     u32 w5C;
     int length;
-    u8 b64;
-    u8 b65;
-    u8 b66;
+    u8 modeConfig; /* 1: the pad has no mode table, 2: the lists above are valid */
+    u8 modeId;     /* upper half: kind of controller, 0xF3 in the configuration mode */
+    u8 model;      /* from 2 on the pad has a button mask */
     u8 b67;
-    u8 b68;
-    u8 b69;
-    u8 b6A;
-    u8 b6B;
+    u8 modeCount;
+    u8 currentMode; /* index in modeIds */
+    u8 actuatorCount;
+    u8 combinationCount;
     u8 pad6C[4];
     u8 state;
     u8 requestState;
-    u8 b72;
+    u8 infoReady; /* 1: scePadInfoAct, Comb and Mode may answer */
     u8 pad73[6];
-    u8 status[4];
+    u8 buttonMask[4]; /* scePadGetButtonMask */
     u8 pad7D[3];
 } PadFrame;
 

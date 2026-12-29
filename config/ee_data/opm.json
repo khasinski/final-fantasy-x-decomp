@@ -133,7 +133,7 @@
       ["g_ChrAngleExpr", null],
       ["g_ChrSourceFileName", "0x569390"],
       ["g_ChrModelVersionMsg", null],
-      ["D_00568F08", "0x568f08"],
+      ["g_ChrFmtVtexBlock", "0x568f08"],
       ["g_ChrVersionExpr", null],
       ["g_ChrFmtEffectData", "0x568f50"],
       ["g_ChrEmptyString", null],

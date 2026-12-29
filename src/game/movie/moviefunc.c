@@ -798,8 +798,8 @@ s32 Native_b007_DebugPrint(Actor *actor, AtelOpState *unused1, ScriptCtx *ctx)
 
     value0 = AtelPopStackInteger(actor, ctx);
     value1 = AtelPopStackInteger(actor, ctx);
-    D_0030D3F8 = value0;
-    D_0030D3F4 = value1;
+    g_MovieDebugArg0 = value0;
+    g_MovieDebugArg1 = value1;
     return 0;
 }
 
@@ -1416,8 +1416,8 @@ AtelOperation g_AtelNativeTableId11[16] PAL_DATA("atel11") = {
 #ifndef FFX_PARTIAL_EE
 /* Native_b007_DebugPrint writes two parameters in stack-pop order. */
 int g_MovieDolbyFlag PAL_DATA("movie_dolby") = 0;
-s32 D_0030D3F4 PAL_DATA("movie_debug_arg1") = 0x7fff;
-s32 D_0030D3F8 PAL_DATA("movie_debug_arg0") = 0x7fff;
+s32 g_MovieDebugArg1 PAL_DATA("movie_debug_arg1") = 0x7fff;
+s32 g_MovieDebugArg0 PAL_DATA("movie_debug_arg0") = 0x7fff;
 s32 g_MovieDebugDrawAlphaFix PAL_DATA("movie_debug_alpha") = 90;
 s32 g_MovieDebugDrawZoom PAL_DATA("movie_debug_zoom") = 256;
 

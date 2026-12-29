@@ -930,7 +930,7 @@ void Ch_DrawSetPacketParams(Chr *chr, void *unused)
     }
     Ch_TextureSetTex0(chr);
 #ifdef FFX_TARGET_OPM
-    func_0010EA50((sptr)chr->name);
+    Ch_PacketSetChrName((sptr)chr->name);
 #endif
     Ch_PacketSetCull((s32)(chr->flags.raw >> CHR_FLAG_CULL) & 1);
     Ch_PacketSetTexture(Ch_EnableGetTexture());

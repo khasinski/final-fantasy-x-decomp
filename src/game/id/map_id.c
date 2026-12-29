@@ -450,7 +450,7 @@ s32 Sg_IdGetMapTable(s32 i)
 }
 
 /* Dump the sixteen event IDs. Retail builds keep the loop without the prints. */
-void func_00121BC8(void)
+void Sg_IdDumpMapTable(void)
 {
     s32 i;
 

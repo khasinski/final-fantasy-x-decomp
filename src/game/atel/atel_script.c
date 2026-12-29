@@ -793,7 +793,7 @@ void Atel_MoveUpdate(Actor *a, ActorBind *op)
             u = 1.0f - t;
             nx = s->target.x * t + s->start.x * u;
             nz = s->target.z * t + s->start.z * u;
-            ny = (s->f18 + (s->acceleration * 0.5f) * t) * t + s->start.y;
+            ny = (s->startSpeedY + (s->acceleration * 0.5f) * t) * t + s->start.y;
             st->speed = 0.0f;
             st->x = nx;
             st->z = nz;

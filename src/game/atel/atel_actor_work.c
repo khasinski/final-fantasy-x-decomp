@@ -70,7 +70,7 @@ ActorState *AtelGetPosWorkAdrs(Actor *a) {
     case ATEL_ACTOR_NO_POSITION:
         return 0;
     default:
-        return &a->st558;
+        return &a->position;
     }
 }
 

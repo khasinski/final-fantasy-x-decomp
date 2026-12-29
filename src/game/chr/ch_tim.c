@@ -205,7 +205,7 @@ void Ch_TexSendToGs(ChrTexture *p)
     sceGsSyncPath(0, 0);
 }
 
-char *func_001041B8(Chr *chr)
+char *Ch_GetChrName(Chr *chr)
 {
     return chr->name;
 }

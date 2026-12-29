@@ -20,7 +20,7 @@ IPU_SETTER void setD3_CHCR(u32 chcr)
     SDK_ENABLE_INTERRUPTS();
 }
 
-IPU_SETTER void func_002E2288(u32 chcr)
+IPU_SETTER void setD4_CHCR(u32 chcr)
 {
     SDK_DISABLE_INTERRUPTS();
     DMAC_ENABLEW = DMAC_ENABLER | 0x10000;
@@ -43,7 +43,7 @@ typedef struct {
 
 void sceIpuStopDMA(IpuDmaEnv *env)
 {
-    func_002E2288(1);
+    setD4_CHCR(1);
     env->d9_madr = *(volatile u32 *)0x1000B410; /* volatile: DMA D4_MADR (toIPU) (HW MMIO) */
     env->d9_tadr = *(volatile u32 *)0x1000B430; /* volatile: DMA D4_TADR (toIPU) (HW MMIO) */
     env->d9_qwc = *(volatile u32 *)0x1000B420; /* volatile: DMA D4_QWC (toIPU) (HW MMIO) */
@@ -82,7 +82,7 @@ void sceIpuRestartDMA(IpuDmaEnv *env)
         *(volatile u32 *)0x1000B410 = madr; /* volatile: DMA D4_MADR (toIPU) (HW MMIO) */
         *(volatile u32 *)0x1000B430 = env->d9_tadr; /* volatile: DMA D4_TADR (toIPU) (HW MMIO) */
         *(volatile u32 *)0x1000B420 = qwc; /* volatile: DMA D4_QWC (toIPU) (HW MMIO) */
-        func_002E2288(env->d9_chcr | 0x100);
+        setD4_CHCR(env->d9_chcr | 0x100);
     }
 }
 
@@ -105,7 +105,7 @@ u32 sceIpuSync(int mode, int timeout)
     return ret;
 }
 
-IPU_SETTER void func_002E2590(u32 chcr)
+IPU_SETTER void setD4_CHCR_init(u32 chcr)
 {
     SDK_DISABLE_INTERRUPTS();
     DMAC_ENABLEW = DMAC_ENABLER | 0x10000;
@@ -119,7 +119,7 @@ extern u_long128 g_IpuVqClut[];
 
 void sceIpuInit(void)
 {
-    func_002E2590(1);
+    setD4_CHCR_init(1);
     *(volatile u32 *)0x10002010 = 0x40000000; /* volatile: IPU_CTRL (HW MMIO) */
     while (*(volatile s32 *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }

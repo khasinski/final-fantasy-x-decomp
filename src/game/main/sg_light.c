@@ -143,39 +143,35 @@ void Sg_LightSetDirXYZ2(s32 a, float x, float y, float z)
     Sg_LightSetDir(a, v);
 }
 
+/* The light fields of Chr, with vectors that can be copied whole. */
 typedef struct {
     u8 pad0[0x194];
-    s8 b194;
+    s8 pointLightEnable; /* bit per light, bit 3 the ambient colour */
     u8 pad195[0x1EB];
-    ChrVector v380;
-    ChrVector v390;
-    ChrVector v3A0;
-    ChrVector v3B0;
-    ChrVector v3C0;
-    ChrVector v3D0;
-    ChrVector v3E0;
-} SgLight106810;
+    ChrVector lightColors[4];
+    ChrVector lightDirections[3];
+} ChrLightView;
 
-void Sg_LightSetChr(SgLight106810 *p)
+void Sg_LightSetChr(ChrLightView *p)
 {
     ChrVector v0;
     ChrVector v1;
     ChrVector v2;
     ChrVector v3;
-    int f = p->b194;
+    int f = p->pointLightEnable;
 
     sceVu0NormalLightMatrix(
         g_SgLightDirMatrix[0].f,
-        (v0 = (f & 1) ? p->v3C0 : g_SgLightDir0, &v0),
-        (v1 = (f & 2) ? p->v3D0 : g_SgLightDir1, &v1),
-        (v2 = (f & 4) ? p->v3E0 : g_SgLightDir2, &v2)
+        (v0 = (f & 1) ? p->lightDirections[0] : g_SgLightDir0, &v0),
+        (v1 = (f & 2) ? p->lightDirections[1] : g_SgLightDir1, &v1),
+        (v2 = (f & 4) ? p->lightDirections[2] : g_SgLightDir2, &v2)
     );
     sceVu0LightColorMatrix(
         &g_SgLightColorMatrix[0].vec,
-        (v0 = (f & 1) ? p->v380 : g_SgLightColor0, &v0),
-        (v1 = (f & 2) ? p->v390 : g_SgLightColor1, &v1),
-        (v2 = (f & 4) ? p->v3A0 : g_SgLightColor2, &v2),
-        (v3 = (f & 8) ? p->v3B0 : g_SgLightAmbientColor, &v3)
+        (v0 = (f & 1) ? p->lightColors[0] : g_SgLightColor0, &v0),
+        (v1 = (f & 2) ? p->lightColors[1] : g_SgLightColor1, &v1),
+        (v2 = (f & 4) ? p->lightColors[2] : g_SgLightColor2, &v2),
+        (v3 = (f & 8) ? p->lightColors[3] : g_SgLightAmbientColor, &v3)
     );
 }
 

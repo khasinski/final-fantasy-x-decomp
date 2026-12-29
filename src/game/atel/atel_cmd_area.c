@@ -48,7 +48,7 @@ int Native_00da_GetBattleStatus(void) {
 int Native_00e2_SetBattleStatusSys(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    Atel_SetSaveEvent13Bit1(v);
+    AtelSetBattleStatusSys(v);
     return v;
 }
 

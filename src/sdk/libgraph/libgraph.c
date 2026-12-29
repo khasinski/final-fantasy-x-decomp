@@ -947,7 +947,7 @@ int sceDmaReset(int mode)
     return old;
 }
 
-int func_002DB7E0(int v)
+int sceDmaDebug(int v)
 {
     int old = g_SceDmaDebugLevel;
 

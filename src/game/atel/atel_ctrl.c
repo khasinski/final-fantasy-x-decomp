@@ -796,7 +796,7 @@ EvGameState *AtelRequireCtrlWork(int controllerId, ScrBlobQ *script, u8 *actorWo
 #endif
     r->eventFlags.b.resetEnabled = 1;
 #ifndef FFX_TARGET_JP
-    r->w214 = -1;
+    r->voiceWait = -1;
 #endif
     r->motion.current[0] = 0;
     r->motion.current[1] = 0;

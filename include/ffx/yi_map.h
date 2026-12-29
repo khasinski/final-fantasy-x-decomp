@@ -854,8 +854,8 @@ void yiScreff_draw(YiRenderWork *s);
 void yiScreff_entry(YiRenderWork *s, int a);
 
 /* Data used by the newly recovered script/debug helpers. */
-extern s32 D_0030D3F4;
-extern s32 D_0030D3F8;
+extern s32 g_MovieDebugArg1;
+extern s32 g_MovieDebugArg0;
 extern s32 g_CdReadId;
 extern s8 D_0030DDFC;
 extern s32 g_CdReadElapsedTicks;

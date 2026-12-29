@@ -1235,8 +1235,8 @@ typedef struct {
         s32 off;
         s32 sz;
     } ent[3];
-    s32 off28;
-    s32 sz2C;
+    s32 deleteIconOff; /* the same image as the third entry */
+    s32 deleteIconSize;
     u8 pad30[0x1D0];
 } HddMetaHdr;
 
@@ -1274,8 +1274,8 @@ int HddResourceWrite(int fd)
     len = g_HddResourceSize;
     hdr.ent[2].off = off2;
     hdr.ent[2].sz = len;
-    hdr.off28 = off2;
-    hdr.sz2C = len;
+    hdr.deleteIconOff = off2;
+    hdr.deleteIconSize = len;
     memset(hdr.pad30, 0, 0x1D0);
     ret = sceWrite(fd, &hdr, 0x200);
     if (ret < 0) {

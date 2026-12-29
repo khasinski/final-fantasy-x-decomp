@@ -68,8 +68,8 @@ typedef struct R7CdRead {
     void *buf;
     sceCdRMode mode;
     u8 pad0F;
-    void *p10;
-    void *p14;
+    void *completion; /* g_SceCdReadCompletion */
+    void *readPos;    /* g_SceCdCurReadPos */
 } R7CdRead;
 
 extern R7CdRead g_SceCdReadRequest;

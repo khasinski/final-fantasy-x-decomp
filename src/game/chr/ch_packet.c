@@ -14,9 +14,9 @@
 #include "chr_packet.h"
 
 /* DEBT(TYPE): global type guessed from the access width only */
-void func_0010EA50(s32 v)
+void Ch_PacketSetChrName(s32 v)
 {
-    D_0057EB58 = v;
+    g_ChrPacketChrName = v;
 }
 
 void Ch_PacketSetCull(int vArg)
@@ -608,20 +608,18 @@ extern V2Vec4 g_ChrSpecLightDir;
 float *Sg_CameraGetPos(float *out);
 void sceVu0TransposeMatrix(void *, void *);
 
-typedef struct Dst10F818 {
+typedef struct SpecLightPacket {
     u8 pad0[0x1D0];
-    u32 w1D0;
-    u32 w1D4;
-    u32 w1D8;
-    u32 w1DC;
-    u_long128 q1E0;
-    u_long128 q1F0;
-    u_long128 q200;
-    u_long128 q210;
-    u_long128 q220;
-} Dst10F818;
+    u32 colorR;
+    u32 colorG;
+    u32 colorB;
+    u32 colorA;
+    u_long128 matrix[3];
+    u_long128 cameraPos; /* w: size of the highlight */
+    u_long128 lightDir;  /* w: coefficient */
+} SpecLightPacket;
 
-void Ch_PacketBuildSpecLight(Dst10F818 *dst)
+void Ch_PacketBuildSpecLight(SpecLightPacket *dst)
 {
     float mat0[4][4];
     float mat1[4][4];
@@ -647,15 +645,15 @@ void Ch_PacketBuildSpecLight(Dst10F818 *dst)
     sceVu0TransposeMatrix(g_ChrSpecLightMatrix, g_ChrSpecLightMatrix);
     g_ChrSpecLightCamPos.f[3] = g_ChrPacketSpecSize;
     g_ChrSpecLightDir.f[3] = g_ChrPacketSpecCoefficient;
-    dst->w1D0 = (u8)g_ChrPacketSpecColorR;
-    dst->w1D4 = (u8)g_ChrPacketSpecColorG;
-    dst->w1D8 = (u8)g_ChrPacketSpecColorB;
-    dst->w1DC = (u8)g_ChrPacketSpecColorA;
-    dst->q220 = g_ChrSpecLightDir.q;
-    dst->q210 = g_ChrSpecLightCamPos.q;
-    dst->q1E0 = g_ChrSpecLightMatrix[0].q;
-    dst->q1F0 = g_ChrSpecLightMatrix[1].q;
-    dst->q200 = g_ChrSpecLightMatrix[2].q;
+    dst->colorR = (u8)g_ChrPacketSpecColorR;
+    dst->colorG = (u8)g_ChrPacketSpecColorG;
+    dst->colorB = (u8)g_ChrPacketSpecColorB;
+    dst->colorA = (u8)g_ChrPacketSpecColorA;
+    dst->lightDir = g_ChrSpecLightDir.q;
+    dst->cameraPos = g_ChrSpecLightCamPos.q;
+    dst->matrix[0] = g_ChrSpecLightMatrix[0].q;
+    dst->matrix[1] = g_ChrSpecLightMatrix[1].q;
+    dst->matrix[2] = g_ChrSpecLightMatrix[2].q;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
@@ -735,7 +733,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
         Ch_PacketBuildShadowTags((u8 *)pkt);
     }
     if (g_ChrPacketSpecular != 0) {
-        Ch_PacketBuildSpecLight((Dst10F818 *)pkt);
+        Ch_PacketBuildSpecLight((SpecLightPacket *)pkt);
     }
     tag = &g_ChrVu1GifTag;
     pkt += 0x23;

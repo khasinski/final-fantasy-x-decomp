@@ -87,11 +87,11 @@ typedef struct ActorMovement {
     float durationOrStep;
     float speed;
     ScriptSpline *spline;
-    float f18;
+    float startSpeedY; /* of an arc */
     AtelPosition start;
     AtelPosition target;
     float acceleration, arrivalRadius, yawStep, pitchStep;
-    float f44, f48;
+    float yaw, turnAngle; /* set by scripts, never read */
 } ActorMovement; /* size 0x4C */
 
 typedef struct ActorRotation {
@@ -737,7 +737,7 @@ typedef struct Actor {
     /* 0x0C4 */ ScriptCtx stack;
     /* 0x12C */ ActorWork work;
     /* 0x3D8 */ AtelSignalNode signalNodes[ATEL_SIGNAL_NODES];
-    /* 0x558 */ ActorState st558; /* position work of the other actor types */
+    /* 0x558 */ ActorState position; /* position work of the other actor types */
     /* 0x5A8 */ u8 pad5A8[0x5B8 - 0x5A8];
     /* 0x5B8 */ ActorMovement movements[ATEL_ACTOR_SLOTS];
     /* 0x864 */ ActorRotation rotations[ATEL_ACTOR_SLOTS];
@@ -963,7 +963,7 @@ typedef struct EvGameState {
             unsigned pad : 25;
         } b;
     } eventFlags;
-    s32 w214;
+    s32 voiceWait; /* frames, negative: SndCalcVoiceWait decides */
     AtelActorMotion motion;
 } EvGameState;
 extern EvGameState *g_AtelCurCtrlWork;

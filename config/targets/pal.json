@@ -31,8 +31,8 @@
     "g_MsCountryName": "0x319438",
     "g_EeBssEnd": "0x7953e8",
     "g_EeArgs": "0x57cc00",
-    "D_00568F08": "0x568f08",
-    "D_00568F10": "0x568f10",
-    "D_00568F18": "0x568f18"
+    "g_ChrFmtVtexBlock": "0x568f08",
+    "g_ChrFmtNormBlock": "0x568f10",
+    "g_ChrFmtPhysicsBlock": "0x568f18"
   }
 }

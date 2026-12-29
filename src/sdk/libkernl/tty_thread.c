@@ -4,7 +4,7 @@
 extern char g_KernelThreadRequestStack[], g_KernelThreadRequestErrMsg[];
 extern void WakeupThread(int),RotateThreadReadyQueue(int),SuspendThread(int);
 extern int kprintf(const char *, ...);
-void func_002F9168(void *arg)
+void KernelThreadRequestLoop(void *arg)
 {
     KernelThreadRequestQueue *queue = arg;
     for (;;) {
@@ -29,7 +29,7 @@ int InitThread(void)
     sema.initCount = 0;
     g_KernelThreadRequestSema = CreateSema(&sema);
     if (g_KernelThreadRequestSema < 0) return -1;
-    thread.entry = func_002F9168;
+    thread.entry = KernelThreadRequestLoop;
     thread.stack = g_KernelThreadRequestStack;
     thread.stackSize = 0x400;
     thread.gpReg = g_GpValue;

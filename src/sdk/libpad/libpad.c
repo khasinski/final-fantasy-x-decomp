@@ -184,17 +184,17 @@ s32 scePadInit2(int mode) {
 }
 
 s32 scePadEnd(void) {
-    s32 a3;
+    s32 result;
 
     g_PadRpcBuf.command = 0xF;
     if (sceSifCallRpc(g_PadRpcClients, 1, 0, &g_PadRpcBuf, sizeof(PadRpc), &g_PadRpcBuf, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
-    a3 = g_PadRpcBuf.payload.words[0];
-    if (a3 == 1) {
+    result = g_PadRpcBuf.payload.words[0];
+    if (result == 1) {
         g_ScePadInitFlag = 0;
     }
-    return a3;
+    return result;
 }
 
 extern char g_ScePadBufAlignErrFmt[];
@@ -369,27 +369,27 @@ s32 scePadInfoAct(s32 a, s32 b, s32 c, s32 d)
         return 0;
     }
     h = scePadGetDmaStr(a, b);
-    if (h->b72 != 1) {
+    if (h->infoReady != 1) {
         return 0;
     }
-    if (h->b64 < 2) {
+    if (h->modeConfig < 2) {
         return 0;
     }
-    if (!(c < h->b6A)) {
+    if (!(c < h->actuatorCount)) {
         return 0;
     }
     if (c == -1) {
-        return h->b6A;
+        return h->actuatorCount;
     }
     switch (d) {
     case 1:
-        return h->f30[c][0];
+        return h->actuators[c][0];
     case 2:
-        return h->f30[c][1];
+        return h->actuators[c][1];
     case 3:
-        return h->f30[c][2];
+        return h->actuators[c][2];
     case 4:
-        return h->f30[c][3];
+        return h->actuators[c][3];
     }
     return 0;
 }
@@ -402,27 +402,27 @@ int scePadInfoComb(int a, int b, int c, int d)
         return 0;
     }
     h = scePadGetDmaStr(a, b);
-    if (h->b72 != 1) {
+    if (h->infoReady != 1) {
         return 0;
     }
-    if (h->b64 < 2) {
+    if (h->modeConfig < 2) {
         return 0;
     }
     if (c == -1) {
-        return h->b6B;
+        return h->combinationCount;
     }
-    if (!(c < h->b6B)) {
+    if (!(c < h->combinationCount)) {
         return 0;
     }
     switch (d) {
     case -1:
-        return h->f40[c][0];
+        return h->combinations[c][0];
     case 0:
-        return h->f40[c][1];
+        return h->combinations[c][1];
     case 1:
-        return h->f40[c][2];
+        return h->combinations[c][2];
     case 2:
-        return h->f40[c][3];
+        return h->combinations[c][3];
     }
     return 0;
 }
@@ -435,7 +435,7 @@ int scePadInfoMode(int a, int b, int c, int d)
         return 0;
     }
     h = scePadGetDmaStr(a, b);
-    if (h->b72 != 1) {
+    if (h->infoReady != 1) {
         return 0;
     }
     if (h->requestState == 2) {
@@ -443,29 +443,29 @@ int scePadInfoMode(int a, int b, int c, int d)
     }
     switch (c) {
     case 1:
-        if (h->b65 == 0xF3) {
+        if (h->modeId == 0xF3) {
             return 0;
         }
-        return h->b65 >> 4;
+        return h->modeId >> 4;
     case 2:
-        if (h->b64 == 1) {
+        if (h->modeConfig == 1) {
             return 0;
         }
-        return h->h50[h->b69];
+        return h->modeIds[h->currentMode];
     case 3:
-        if (h->b64 == 1) {
+        if (h->modeConfig == 1) {
             return 0;
         }
-        return h->b69;
+        return h->currentMode;
     case 4:
-        if (h->b64 == 1) {
+        if (h->modeConfig == 1) {
             return 0;
         }
         if (d == -1) {
-            return h->b68;
+            return h->modeCount;
         }
-        if (d < h->b68) {
-            return h->h50[d];
+        if (d < h->modeCount) {
+            return h->modeIds[d];
         }
         return 0;
     }
@@ -511,7 +511,7 @@ int scePadSetActDirect(int a, int b, u8 *src)
     u8 *dst;
     int i;
 
-    if ((scePadGetDmaStr(a, b))->b72 != 1) {
+    if ((scePadGetDmaStr(a, b))->infoReady != 1) {
         return 0;
     }
     p = g_PadSlots[a][b].output;
@@ -565,16 +565,16 @@ int scePadGetButtonMask(int a, int b)
         return 0;
     }
     h = scePadGetDmaStr(a, b);
-    if (h->b72 != 1) {
+    if (h->infoReady != 1) {
         return 0;
     }
-    if (h->b64 < 2) {
+    if (h->modeConfig < 2) {
         return 0;
     }
-    if (h->b66 < 2) {
+    if (h->model < 2) {
         return 0;
     }
-    return h->status[0] + ((u64)h->status[1] << 8) + ((u64)h->status[2] << 16) + ((u64)h->status[3] << 24);
+    return h->buttonMask[0] + ((u64)h->buttonMask[1] << 8) + ((u64)h->buttonMask[2] << 16) + ((u64)h->buttonMask[3] << 24);
 #endif
 }
 
@@ -686,14 +686,14 @@ int scePadSetWarningLevel(int a)
 #ifndef FFX_PARTIAL_EE
 /* String conversions use the state and request numbers as direct indices.
  * Device states with no diagnostic share the library's empty string. */
-extern char D_00576B30[], D_00576B18[], D_00576B10[], D_00576B08[], D_00576B00[];
-extern char D_00576B50[], D_00576B48[], D_00576B40[];
+extern char g_ScePadStateDisconnect[], g_ScePadStateFindCtp1[], g_ScePadStateExecCmd[], g_ScePadStateStable[], g_ScePadStateError[];
+extern char g_ScePadReqComplete[], g_ScePadReqFailed[], g_ScePadReqBusy[];
 int g_ScePadDebugFlag PAL_DATA("pad_debug") = 1;
 char *g_ScePadStateStrTable[8] PAL_DATA("pad_state_names") = {
-    D_00576B30, &g_ScePadEmptyStr, D_00576B18, &g_ScePadEmptyStr,
-    &g_ScePadEmptyStr, D_00576B10, D_00576B08, D_00576B00
+    g_ScePadStateDisconnect, &g_ScePadEmptyStr, g_ScePadStateFindCtp1, &g_ScePadEmptyStr,
+    &g_ScePadEmptyStr, g_ScePadStateExecCmd, g_ScePadStateStable, g_ScePadStateError
 };
 char *g_ScePadReqStrTable[4] PAL_DATA("pad_request_names") = {
-    D_00576B50, D_00576B48, D_00576B40, 0
+    g_ScePadReqComplete, g_ScePadReqFailed, g_ScePadReqBusy, 0
 };
 #endif

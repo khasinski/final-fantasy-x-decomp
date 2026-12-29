@@ -141,7 +141,7 @@ void SG_ApplyRawClip(Chr *chr, s16 *samples, s32 frame, s32 nextFrame)
             }
         }
     }
-    switch (chr->b7F8) {
+    switch (chr->boneCopyMode) {
     case 1: {
         ChrSlot *b = chr->slots;
         ChrSlot *b2;

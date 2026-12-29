@@ -60,7 +60,7 @@ int Native_0010_GetNowEventJumpIndex(void) {
 float Native_00b1_MoveSetArcStartSpeedY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
 
-    return s->f18 = AtelPopStackFloat(a, ctx);
+    return s->startSpeedY = AtelPopStackFloat(a, ctx);
 }
 
 int Native_0018_MoveStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -76,7 +76,7 @@ int Native_0018_MoveStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         w->start.x = st->x;
         w->start.y = st->y;
         w->start.z = st->z;
-        w->f18 = 0.0f;
+        w->startSpeedY = 0.0f;
         w->progress = 0.0f;
         break;
     }
@@ -89,9 +89,9 @@ int Native_0018_MoveStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         AtelGetPosWorkAdrs(a);
         dy = w->target.y - w->start.y;
         if (dy > 0.0f) {
-            h = -w->f18;
+            h = -w->startSpeedY;
         } else {
-            h = w->f18;
+            h = w->startSpeedY;
         }
         t = (dy - h) * 2.0f;
         if (t < 0.0f) {
@@ -99,7 +99,7 @@ int Native_0018_MoveStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
             h = dy - t * 0.5f;
         }
         w->acceleration = t;
-        w->f18 = h;
+        w->startSpeedY = h;
         w->progress = 0.0f;
         break;
     }
@@ -262,13 +262,13 @@ float Native_0024_SetMovePitch(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 void Native_0021_MoveSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
 
-    s->f44 = Math_WrapAngle(AtelPopStackFloat(a, ctx));
+    s->yaw = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
 void Native_0022_TurnSetAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
 
-    s->f48 = Math_WrapAngle(AtelPopStackFloat(a, ctx));
+    s->turnAngle = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
 float Native_0028_TurnSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

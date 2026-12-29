@@ -1149,13 +1149,13 @@ s32 g_SgMemErrorIgnore PAL_DATA("sg_mem_ignore") = 0;
 
 /* The OPM heap dump indexes these labels by block kind. PAL retains the
  * table even though the detailed block diagnostics were compiled out. */
-extern char D_00569B50[], D_00569B48[], D_00569B40[], D_00569B38[], D_00569B30[];
-extern char D_00569B28[], D_00569B20[], D_00569B18[], D_00569B10[], D_00569B08[];
-extern char D_00569B00[], D_00569AF8[], D_00569AF0[], D_00569AE8[], D_00569AE0[];
+extern char g_SgMemOwnerFree[], g_SgMemOwnerAka[], g_SgMemOwnerEga[], g_SgMemOwnerToni[], g_SgMemOwnerYoni[];
+extern char g_SgMemOwnerKata[], g_SgMemOwnerMasa[], g_SgMemOwnerSugi[], g_SgMemOwnerNari[], g_SgMemOwnerHase[];
+extern char g_SgMemOwnerThas[], g_SgMemOwnerSasa[], g_SgMemOwnerYana[], g_SgMemOwnerIshi[], g_SgMemOwnerBlank[];
 char *g_SgMemOwnerNames[16] PAL_DATA("sg_mem_owners") = {
-    D_00569B50, D_00569B48, D_00569B40, D_00569B38,
-    D_00569B30, D_00569B28, D_00569B20, D_00569B18,
-    D_00569B10, D_00569B08, D_00569B00, D_00569AF8,
-    D_00569AF0, D_00569AE8, D_00569AE0, D_00569AE0
+    g_SgMemOwnerFree, g_SgMemOwnerAka, g_SgMemOwnerEga, g_SgMemOwnerToni,
+    g_SgMemOwnerYoni, g_SgMemOwnerKata, g_SgMemOwnerMasa, g_SgMemOwnerSugi,
+    g_SgMemOwnerNari, g_SgMemOwnerHase, g_SgMemOwnerThas, g_SgMemOwnerSasa,
+    g_SgMemOwnerYana, g_SgMemOwnerIshi, g_SgMemOwnerBlank, g_SgMemOwnerBlank
 };
 #endif

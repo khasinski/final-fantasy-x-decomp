@@ -20,13 +20,13 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x3038d0	g_ChrRomFileCountByMask	20	17	table	game/chr/ch_data.c	20	Ch_RomGetNum reads s8 index 15 of the sixteen mask counts. Separate s32 D_003038E0 at +16 toggled by func_00115F10 in game/main/sg_player.c.
 0x3038e4	g_SgPlayerCameraFollowFlags	8	1	scalar	game/main/sg_player.c	1	Sg_SetPlayerCameraFollowBit0 updates an s8 bitfield. No evidence that it owns the other seven bytes.
 0x3038ec	g_SgExecFrames	4	1	scalar	game/main/sg_player.c	1	Sg_ControlMain increments and clamps an s8 frame count. Exclude three zero bytes.
-0x303904	g_SgIgnoreID	17828	12993	asset	game/chr/ch_texture.c	0	The only nonzero content is the 17704-byte specular texture D_00303980 through 0x307ea8 exclusive. Ch_TextureSpecInitAll maps its ChrParamSub image, palette and link offsets 0x4500, 0x4510 and 0x4518. Keep aliases D_00305040 and func_00307030. Sg_GetIgnoreID in game/main/sg_player.c owns only a separate zero s32 at 0x303904, then 120 zeros.
+0x303904	g_SgIgnoreID	17828	12993	asset	game/chr/ch_texture.c	0	The only nonzero content is the 17704-byte specular texture g_ChrSpecularTexFile through 0x307ea8 exclusive. Ch_TextureSpecInitAll maps its ChrParamSub image, palette and link offsets 0x4500, 0x4510 and 0x4518. Keep aliases D_00305040 and func_00307030. Sg_GetIgnoreID in game/main/sg_player.c owns only a separate zero s32 at 0x303904, then 120 zeros.
 0x307ea8	g_ChrSpecularTexData	4	3	scalar	game/chr/ch_texture.c	4	Ch_TextureSpecInitAll reads a ChrParamSub pointer to the 0x303980 asset. Use a relocatable asset symbol.
 0x307ec0	g_SgCameraPos	16	6	table	game/main/sg_camera.c	16	Sg_CameraGetPos and Sg_CalcCameraMatrix use float XYZ with homogeneous W initialized to one.
 0x307ed0	g_SgCameraRef	16	2	table	game/main/sg_camera.c	16	Sg_CameraGetRef and Sg_CalcCameraMatrix use float XYZ with homogeneous W initialized to one.
 0x307ee0	g_SgCameraRefOffset	16	2	table	game/main/sg_camera.c	16	Sg_CameraSetPlayer adds the three offset components, with a fourth float initialized to one.
 0x307ef0	g_SgCameraAngle	16	4	table	game/main/sg_camera.c	8	Sg_ControlCamera uses only float pitch and yaw. Preserve the exact yaw constant and exclude two unproven zero words.
-0x307f04	g_SgMouseCameraPitchStep	12	3	scalar	game/main/sg_viewer.c	8	Sg_ControlCamera in game/main/sg_camera.c uses the zero s32 pitch step. Sg_SetUserName owns the nonzero sptr at +4, initially D_00569AC8. Last word excluded.
+0x307f04	g_SgMouseCameraPitchStep	12	3	scalar	game/main/sg_viewer.c	8	Sg_ControlCamera in game/main/sg_camera.c uses the zero s32 pitch step. Sg_SetUserName owns the nonzero sptr at +4, initially g_SgUserNameSugimoto. Last word excluded.
 0x307f10	g_SgScreenSizeTable	32	25	table	game/main/sg_main.c	32	Sg_SetDBuffDc indexes seven pairs of s16 width and height. Separate s32 g_SgFrameCount at 0x307f2c incremented in Sg_MainLoop.
 0x307f58	g_SgMemErrorIgnore	72	47	table	game/main/mem.c	68	Sg_MemSetErrorIgnore owns the first s32. Skip four bytes then use char *g_SgMemOwnerNames[16] at 0x307f60. OPM debug print indexes by blk->kind, PAL retains the 16 string relocations.
 0x307fa0	g_SgPcReadErrIgnore	8	1	scalar	game/main/util.c	4	Sg_PcReadSetErrIgnore assigns s32 g_SgPcReadErrIgnore. Exclude the zero word.
@@ -55,7 +55,7 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x30bad8	g_AtelNameConvTableWide	216	105	table	game/atel/atel_map_page.c	212	Atel_NameToLang1 reads u16 start, count and values. Last value at 0x30bba6 then zero start and count, both read. Exclude four zero bytes.
 0x30bbb0	g_AtelNameConvTable	512	307	table	game/atel/atel_map_page.c	512	Atel_NameFromLang1 indexes u16 g_AtelNameConvTable[256] by character byte.
 0x30bdcc	g_TkCdSizeKBCached	4	4	scalar	game/atel/atel_event.c	4	TkCdSizeKBCached uses a signed int initialized to -1 to detect the first size query.
-0x30d3f0	g_MovieDolbyFlag	12	4	scalar	game/movie/moviefunc.c	12	Three s32 values. g_MovieDolbyFlag starts at zero. Native_b007_DebugPrint writes distinct D_0030D3F4 and D_0030D3F8 initialized to 0x7fff.
+0x30d3f0	g_MovieDolbyFlag	12	4	scalar	game/movie/moviefunc.c	12	Three s32 values. g_MovieDolbyFlag starts at zero. Native_b007_DebugPrint writes distinct g_MovieDebugArg1 and g_MovieDebugArg0 initialized to 0x7fff.
 0x30d420	g_MovieDebugDrawAlphaFix	4	1	scalar	game/movie/moviefunc.c	4	The draw path clamps s32 g_MovieDebugDrawAlphaFix to one byte before packing GS ALPHA_1.
 0x30d424	g_MovieDebugDrawZoom	4	1	scalar	game/movie/moviefunc.c	4	The debug draw scales dimensions by s32 g_MovieDebugDrawZoom divided by 256.
 0x30d438	g_MovieIdCdTable	128	121	table	game/movie/moviefunc.c	123	MovieGetCdFileInfo uses signed bytes c and c+1, bypassing indices 0x68 to 0x78. The last visible pair at 0x79 is 0x47,0x31. Preserve the skipped sequential bytes and exclude five trailing zeros.
@@ -254,7 +254,7 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x36e958	g_TkLegendAbilitySetsChr13	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 13 selects one of two rows of four u16 ability IDs.
 0x36e968	g_TkLegendAbilitySetsChr15	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 15 selects one of two rows of four u16 ability IDs.
 0x36e978	g_TkLegendAbilitySetsChr16	16	14	table	game/menu/tk/tk_shop.c	16	TkSetLegendAbility case 16 selects one of two rows of four u16 ability IDs.
-0x36e988	g_TkLegendAbilitySetsChr17	1896	485	table	game/menu/tk/tk_shop.c	1888	TkSetLegendAbility case 17 owns 16 bytes. In game/atel/atel_cmd_field.c, func_00134EB0 and func_00134EE0 index separate int arrays at 0x36e998 and 0x36f0e0. The estimate assumes complete triples. Only the indexed prefixes are proven.
+0x36e988	g_TkLegendAbilitySetsChr17	1896	485	table	game/menu/tk/tk_shop.c	1888	TkSetLegendAbility case 17 owns 16 bytes. In game/atel/atel_cmd_field.c, Native_0221_GetValue and Native_0222_GetValue index separate int arrays at 0x36e998 and 0x36f0e0. The estimate assumes complete triples. Only the indexed prefixes are proven.
 0x36f0f0	g_TkMenuItemSortOrder	232	225	table	game/menu/tk/tk_item.c	226	MenuItem_SortInventory consumes 112 u16 inventory IDs and a 0xffff terminator.
 0x36f1d8	g_TkMn2OverDriveTypeOrder	24	19	table	game/menu/tk/tk_mn2.c	20	TkMn2BuildItemList reads 20 u8 indices for TK_LIST_OVERDRIVE_MODE.
 0x372fb0	-	68	18	unknown	-	0	Bytes after the last T6_PrOps resemble primitive strides and axis indices. No consumer proves the layout.
@@ -334,7 +334,7 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x567e40	g_IpuIntraQuantMatrix	80	80	table	sdk/libipu/ipu.c	80	IPU loads four intra matrix quadwords and repeats the fifth for non-intra.
 0x567e90	g_IpuVqClut	32	28	table	sdk/libipu/ipu.c	32	Two VQ color lookup quadwords written to IPU input FIFO.
 0x567eb0	g_TkLang	3	2	scalar	game/platform/ffx_mode.c	2	Separate byte setters for TkLang and FFXVideoMode, followed by zero TkTGSFlag.
-0x567eb4	g_CrtFuncListCursor	4	3	scalar	sdk/libgcc/libgcc2.c	4	Constructor and destructor traversal cursor initially points to D_0057CBBC.
+0x567eb4	g_CrtFuncListCursor	4	3	scalar	sdk/libgcc/libgcc2.c	4	Constructor and destructor traversal cursor initially points to g_CrtDtorListFirst.
 0x568620	-	12	12	asset	sdk/libkernl/ee_fileio.c	0	First 12 bytes of the PsIIlibkernl SDK signature.
 0x56862c	g_SifRpcVersionString	4	4	asset	sdk/libkernl/ee_fileio.c	0	The RPC version label covers the final four ASCII digits of the same signature.
 0x568634	g_SbrkCurrentPtr	4	3	scalar	sdk/libkernl/tty.c	4	sbrk cursor advances from the image end symbol, with a recorded relocation.
@@ -346,6 +346,6 @@ PAL	label	bytes	nonzero_bytes	kind	owner	candidate_bytes	evidence
 0x568e7c	g_SceFsSema	4	4	scalar	sdk/libkernl/ee_fileio.c	4	Main file I/O semaphore starts invalid.
 0x568e80	g_SceFsIobSema	4	4	scalar	sdk/libkernl/ee_fileio.c	4	IO buffer semaphore starts invalid.
 0x568e84	g_SceFsSemaSlotsSema	4	4	scalar	sdk/libkernl/ee_fileio.c	4	Slot semaphore starts invalid.
-0x568e88	g_SceFsVersionString	4	3	scalar	sdk/libkernl/ee_fileio.c	4	File service version string pointer is a relocation to D_00578D58.
+0x568e88	g_SceFsVersionString	4	3	scalar	sdk/libkernl/ee_fileio.c	4	File service version string pointer is a relocation to g_SceFsVersionText.
 0x568e8c	g_SceLoadFileBindState	4	4	scalar	sdk/libkernl/ee_loadfile.c	4	Load-file bind state starts invalid.
-0x568e90	g_SceLoadFileVersionString	12	3	scalar	sdk/libkernl/ee_loadfile.c	4	Load-file version string pointer is a relocation to D_00578D60 before two zero words.
+0x568e90	g_SceLoadFileVersionString	12	3	scalar	sdk/libkernl/ee_loadfile.c	4	Load-file version string pointer is a relocation to g_SceLoadFileVersionText before two zero words.

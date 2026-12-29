@@ -149,7 +149,7 @@ s32 Native_00d5_VoiceStandby_Result(Actor *a, s32 *p, ScriptCtx *ctx)
 void Native_024e_SetVoiceWait(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     EvGameState *g = AtelGetCurCtrlWork();
 
-    g->w214 = AtelPopStackInteger(a, ctx);
+    g->voiceWait = AtelPopStackInteger(a, ctx);
 }
 
 void Native_00d6_VoiceStart(Actor *a, AtelOpState *op)
@@ -158,16 +158,16 @@ void Native_00d6_VoiceStart(Actor *a, AtelOpState *op)
     int v;
 
     op->args.v1 = 0;
-    if (g->w214 < 0) {
+    if (g->voiceWait < 0) {
         v = SndCalcVoiceWait();
     } else if (FFXGetVideoMode()) {
-        v = g->w214;
+        v = g->voiceWait;
     } else {
         v = 0;
     }
     ATEL_TRACE(g_AtelTraceVoiceWait, v);
     op->args.v0 = v;
-    g->w214 = -1;
+    g->voiceWait = -1;
 }
 
 #endif

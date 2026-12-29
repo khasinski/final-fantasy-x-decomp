@@ -535,6 +535,6 @@ void Ch_ClutSetGray(Chr *chr)
 
 #ifndef FFX_PARTIAL_EE
 /* Ch_TextureSpecInitAll maps the offsets in the embedded specular texture. */
-extern ChrParamSub D_00303980;
-ChrParamSub *g_ChrSpecularTexData PAL_DATA("chr_specular_texture") = &D_00303980;
+extern ChrParamSub g_ChrSpecularTexFile;
+ChrParamSub *g_ChrSpecularTexData PAL_DATA("chr_specular_texture") = &g_ChrSpecularTexFile;
 #endif

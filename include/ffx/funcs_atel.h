@@ -371,7 +371,7 @@ int AtelGetActorId(Actor *a);
 int AtelGetActorController(Actor *a);
 void AtelSetBattleStatus(int v);
 int AtelGetBattleStatus(void);
-void Atel_SetSaveEvent13Bit1(int v);
+void AtelSetBattleStatusSys(int v);
 int AtelGetBattleStatusSys(void);
 int AtelGetEventMapCameraId(void);
 EvGameState *AtelRequireCtrlWork(int id, ScrBlobQ *bin, u8 *actorWork, int actorWorkSize);

@@ -13,9 +13,9 @@ void SG_InitBoneIdentity(ChrSlot *slot)
     slot->parent = 0;
     sceVu0UnitMatrix(slot->baseMatrix);
     sceVu0UnitMatrix(slot->matrix10);
-    slot->rotation[0] = slot->rotation[1] = slot->rotation[2] = slot->fFC = 0.0f;
-    slot->translation[0] = slot->translation[1] = slot->translation[2] = slot->f10C = 0.0f;
-    slot->scale[0] = slot->scale[1] = slot->scale[2] = slot->f11C = 1.0f;
+    slot->rotation[0] = slot->rotation[1] = slot->rotation[2] = slot->rotationW = 0.0f;
+    slot->translation[0] = slot->translation[1] = slot->translation[2] = slot->translationW = 0.0f;
+    slot->scale[0] = slot->scale[1] = slot->scale[2] = slot->scaleW = 1.0f;
 }
 
 /* Model versions from 0x831 up to 0x1313 use records 16 bytes shorter. */
@@ -164,9 +164,9 @@ int Ch_ModelPurgePacket(Chr *chr, int level)
     return size;
 }
 
-extern char D_00568F08[]; /* "%s:vtex" */
-extern char D_00568F10[]; /* "%s:norm" */
-extern char D_00568F18[]; /* "%s:physics" */
+extern char g_ChrFmtVtexBlock[]; /* "%s:vtex" */
+extern char g_ChrFmtNormBlock[]; /* "%s:norm" */
+extern char g_ChrFmtPhysicsBlock[]; /* "%s:physics" */
 
 #ifdef FFX_TARGET_OPM
 #define CHR_PACKET_FILE g_ChrPacketSource
@@ -223,7 +223,7 @@ void Ch_ModelCreatePacket(Chr *chr)
                 entry->positions[j].z = src->z;
                 entry->positions[j].w = 1.0f;
             }
-            sprintf(buf, D_00568F08, chr->name);
+            sprintf(buf, g_ChrFmtVtexBlock, chr->name);
             Sg_MemSetStr(entry->positions, buf, i);
             Sg_MemSetType(entry->positions, MEM_SUGI_CHR_WORK);
         }
@@ -237,7 +237,7 @@ void Ch_ModelCreatePacket(Chr *chr)
                 entry->normals[j].w = 1.0f;
                 sceVu0Normalize(&entry->normals[j], &entry->normals[j]);
             }
-            sprintf(buf, D_00568F10, chr->name);
+            sprintf(buf, g_ChrFmtNormBlock, chr->name);
             Sg_MemSetStr(entry->normals, buf, i);
             Sg_MemSetType(entry->normals, MEM_SUGI_CHR_WORK);
         }
@@ -251,7 +251,7 @@ void Ch_ModelCreatePacket(Chr *chr)
             }
             entry->clothVertexCount = count;
             entry->work0C = user_malloc(count * 3 * sizeof(Vec4), MEM_OWNER_SUGI, CHR_PACKET_FILE, CHR_PHYSICS_LINE);
-            sprintf(buf, D_00568F18, chr->name);
+            sprintf(buf, g_ChrFmtPhysicsBlock, chr->name);
             Sg_MemSetStr(entry->work0C, buf, i);
             Sg_MemSetType(entry->work0C, MEM_SUGI_CHR_WORK);
             reset = 1;

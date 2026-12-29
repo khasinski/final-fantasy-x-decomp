@@ -233,17 +233,17 @@ typedef struct {
     u32 count;
     s32 pad08;
     s32 pad0C;
-    u32 p10;
+    u32 hdr; /* ChrHdr */
     s32 pad14;
-    u32 p18;
-    union { u32 w; } w1C; /* a union member, so the EE compiler reads it after earlier stores through pointers */
+    u32 textures; /* ChrParamSub */
+    union { u32 w; } texturesCount; /* a union member, so the EE compiler reads it after earlier stores through pointers */
     u8 pad20[0x10];
-    u32 p30;
-    u32 w34;
+    u32 boneRemaps;
+    u32 boneRemapCount;
     u8 pad38[0x20];
-    u32 p58; /* CbParamData */
+    u32 params; /* CbParamData */
     s32 pad5C;
-    u32 p60;
+    u32 effectSource;
 } CbArcHdr;
 
 void Ch_CbArcMapping(ChrParam *r, ParamTbl *arc_in)
@@ -251,16 +251,16 @@ void Ch_CbArcMapping(ChrParam *r, ParamTbl *arc_in)
     CbArcHdr *arc = (CbArcHdr *)arc_in;
 
     Ch_ArcMapping(arc_in);
-    r->textures = DISC_PTR(ChrParamSub, arc->p18);
-    r->hdr = DISC_PTR(ChrHdr, arc->p10);
-    r->w18 = arc->w1C.w;
+    r->textures = DISC_PTR(ChrParamSub, arc->textures);
+    r->hdr = DISC_PTR(ChrHdr, arc->hdr);
+    r->texturesCount = arc->texturesCount.w;
     r->tbl6C = arc_in;
-    r->boneRemapCount = arc->w34;
-    r->boneRemaps = DISC_PTR(u32, arc->p30);
+    r->boneRemapCount = arc->boneRemapCount;
+    r->boneRemaps = DISC_PTR(u32, arc->boneRemaps);
     if (arc->count < 11) {
         r->effectSource = 0;
     } else {
-        r->effectSource = DISC_PTR(u8, arc->p60);
+        r->effectSource = DISC_PTR(u8, arc->effectSource);
     }
     r->thickness = 1.0f;
     r->thicknessBtl = 1.0f;
@@ -289,7 +289,7 @@ void Ch_CbArcMapping(ChrParam *r, ParamTbl *arc_in)
     r->version = 0;
     r->invDataScale = 1000.0f;
     if (arc->count >= 10) {
-        CbParamData *pa = DISC_PTR(CbParamData, arc->p58);
+        CbParamData *pa = DISC_PTR(CbParamData, arc->params);
 
         r->version = pa->version;
 #ifdef FFX_TARGET_OPM
@@ -499,7 +499,7 @@ ChrParam *Ch_BlkGetHandleFast(s32 id)
 typedef struct {
     s32 id;
     u8 pad04[0x2C];
-    char s30[0x50];
+    char tag[0x50];
 } ChrDbEnt;
 
 extern char g_ChrPathFmtProt[];
@@ -610,7 +610,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
 #endif
                 return 0;
             }
-            tag = ent->s30;
+            tag = ent->tag;
         } else {
             tag = g_ChrEmptyString;
         }

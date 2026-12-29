@@ -269,7 +269,7 @@ void chr_texanim_main_sub_old(int idx)
                     ent->textureIndex = dat->textureIndex;
                     ent->width = tex->w;
                     ent->height = tex->h;
-                    ent->h10 = tex->h00;
+                    ent->bufferWidth = tex->bufferWidth;
                     ent->h12 = tex->h02;
                     ent->image = img;
                     if (ent->mode == TEX_ANIM_SCROLL) {
@@ -322,7 +322,7 @@ sptr chr_texanim_draw_sub_old(int index, sptr value)
                             ent->y,
                             ent->width,
                             ent->height,
-                            ent->h10,
+                            ent->bufferWidth,
                             base
                         );
                     }

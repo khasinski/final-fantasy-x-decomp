@@ -695,7 +695,7 @@ int sceSifSetSreg(int i, int v)
     return g_SifCmdSregs[i] = v;
 }
 
-SifCmdState *func_002FA5A8(void)
+SifCmdState *SifCmdGetState(void)
 {
     return &g_SifCmdState;
 }

@@ -17,13 +17,13 @@ int sceDevVu1GetTpc(void)
 
 typedef struct Vu0State {
     u_long128 vf[32];
-    u32 w200;
-    u32 w204;
-    u32 w208;
-    u32 w20C;
-    u32 w210;
-    u32 w214;
-    u32 w218;
+    u32 status;
+    u32 mac;
+    u32 clip;
+    u32 r;
+    u32 i;
+    u32 q;
+    u32 p;
     u16 vi[16];
 } Vu0State;
 
@@ -45,13 +45,13 @@ int sceDevVu1GetCnd(Vu0State *st)
     for (i = 0; i < 32; i++) {
         st->vf[i] = ((VuQ128 (*)(u16))sceVu0MemReadQ)(i + 0x400).q; /* DEBT(CAST): 128-bit qword return view */
     }
-    st->w200 = (u32)sceVu0MemReadQ(0x430).d[0];
-    st->w204 = (u32)sceVu0MemReadQ(0x431).d[0];
-    st->w208 = (u32)sceVu0MemReadQ(0x432).d[0];
-    st->w20C = (u32)sceVu0MemReadQ(0x434).d[0];
-    st->w210 = (u32)sceVu0MemReadQ(0x435).d[0];
-    st->w214 = (u32)sceVu0MemReadQ(0x436).d[0];
-    st->w218 = (u32)sceVu0MemReadQ(0x437).d[0];
+    st->status = (u32)sceVu0MemReadQ(0x430).d[0];
+    st->mac = (u32)sceVu0MemReadQ(0x431).d[0];
+    st->clip = (u32)sceVu0MemReadQ(0x432).d[0];
+    st->r = (u32)sceVu0MemReadQ(0x434).d[0];
+    st->i = (u32)sceVu0MemReadQ(0x435).d[0];
+    st->q = (u32)sceVu0MemReadQ(0x436).d[0];
+    st->p = (u32)sceVu0MemReadQ(0x437).d[0];
     for (i = 0; i < 16; i++) {
         st->vi[i] = sceVu0MemReadQ(i + 0x420).h[0];
     }
@@ -71,19 +71,19 @@ int sceDevVu1PutCnd(Vu0State *st)
         sceVu0MemWriteQ(i + 0x400, &q);
     }
     q.ul128 = 0;
-    q.ul64[0] = st->w200;
+    q.ul64[0] = st->status;
     sceVu0MemWriteQ(0x430, &q);
-    q.ul64[0] = st->w204;
+    q.ul64[0] = st->mac;
     sceVu0MemWriteQ(0x431, &q);
-    q.ul64[0] = st->w208;
+    q.ul64[0] = st->clip;
     sceVu0MemWriteQ(0x432, &q);
-    q.ul64[0] = st->w20C;
+    q.ul64[0] = st->r;
     sceVu0MemWriteQ(0x434, &q);
-    q.ul64[0] = st->w210;
+    q.ul64[0] = st->i;
     sceVu0MemWriteQ(0x435, &q);
-    q.ul64[0] = st->w214;
+    q.ul64[0] = st->q;
     sceVu0MemWriteQ(0x436, &q);
-    q.ul64[0] = st->w218;
+    q.ul64[0] = st->p;
     sceVu0MemWriteQ(0x437, &q);
     for (i = 0; i < 16; i++) {
         q.ul64[0] = st->vi[i];
@@ -165,11 +165,11 @@ typedef struct Vif1RegisterState {
     u32 c1;
     u32 c2;
     u32 c3;
+    u32 mask;
     u32 code;
-    u32 itops;
     u32 stat;
     u16 itop;
-    u16 tops;
+    u16 itops;
     u16 mark;
     u16 num;
     u8 err;
@@ -193,11 +193,11 @@ int sceDevVif0GetCnd(Vif1RegisterState *state)
     state->c1 = *(volatile u32 *)0x10003950; /* volatile: VIF0_C1 (HW MMIO) */
     state->c2 = *(volatile u32 *)0x10003960; /* volatile: VIF0_C2 (HW MMIO) */
     state->c3 = *(volatile u32 *)0x10003970; /* volatile: VIF0_C3 (HW MMIO) */
-    state->code = *(volatile u32 *)0x10003870; /* volatile: VIF0_MASK (HW MMIO) */
-    state->itops = *(volatile u32 *)0x10003880; /* volatile: VIF0_CODE (HW MMIO) */
+    state->mask = *(volatile u32 *)0x10003870; /* volatile: VIF0_MASK (HW MMIO) */
+    state->code = *(volatile u32 *)0x10003880; /* volatile: VIF0_CODE (HW MMIO) */
     state->stat = *(volatile u32 *)0x10003800; /* volatile: VIF0_STAT (HW MMIO) */
     state->itop = *(volatile u32 *)0x100038D0; /* volatile: VIF0_ITOP (HW MMIO) */
-    state->tops = *(volatile u32 *)0x10003890; /* volatile: VIF0_ITOPS (HW MMIO) */
+    state->itops = *(volatile u32 *)0x10003890; /* volatile: VIF0_ITOPS (HW MMIO) */
     state->mark = *(volatile u32 *)0x10003830; /* volatile: VIF0_MARK (HW MMIO) */
     state->num = *(volatile u32 *)0x10003860; /* volatile: VIF0_NUM (HW MMIO) */
     state->err = *(volatile u32 *)0x10003820; /* volatile: VIF0_ERR (HW MMIO) */

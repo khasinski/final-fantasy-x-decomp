@@ -113,7 +113,7 @@ src/game/chr/chr_103C28.c	src/game/chr/ch_tim.c	original	Ch_TexInitFromTim passe
 src/game/chr/chr_106380.c	src/game/chr/ch_camera.c	family	Ch_SysSetCameraMatrix and Ch_SysSetScreenMatrix store the two matrices retrieved by the character renderer.	high
 src/game/chr/chr_10EA50.c	src/game/chr/ch_packet.c	family	Ch_CreateVu1Packet assembles each visible model's matrices, shadow tags and material commands for the MFIFO.	high
 src/game/chr/chr_119F30.c	src/game/main/sg_symbols.c	descriptive	Sg_LoadElfSymbols sorts host ELF symbols and Sg_GetFuncName supplies names for assertion and memory diagnostics.	high
-src/game/chr/chr_11EDA0.c	src/game/main/sg_dump.c	descriptive	OPM prints matrices and hex rows, with func_0010D008 passing VU1 data memory to the word dumper before Sg_Break.	high
+src/game/chr/chr_11EDA0.c	src/game/main/sg_dump.c	descriptive	OPM prints matrices and hex rows, with Ch_DumpVu1MemHandler passing VU1 data memory to the word dumper before Sg_Break.	high
 src/game/chr/chr_124058.c	src/game/chr/ch_normals.c	family	Apply_Envelope calls Sg_EnvelopeNormWeight8, Sg_EnvelopeNormWeight16 and sg_normalize to skin normals on VU0.	high
 src/game/chr/chr_14F3E0.c	src/game/atel/atel_cmd_screen.c	descriptive	Owns g_AtelNativeTableId4 and implements screen flash, fades, color filters and blur for scripts 4003 through 400d.	high
 src/game/chr/chr_150200.c	src/game/atel/atel_cmd_scene.c	descriptive	The 402e through 4039 script handlers change point light attenuation, camera follow, map alpha, wind and accumulation settings.	high

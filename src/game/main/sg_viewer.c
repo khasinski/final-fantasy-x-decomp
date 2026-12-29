@@ -112,6 +112,6 @@ void Sg_InitViewerArgs(int argc, char **argv)
 
 #ifndef FFX_PARTIAL_EE
 /* The initial name is an empty string until Sg_SetUserName duplicates it. */
-extern char D_00569AC8[];
-sptr g_SgUserName PAL_DATA("sg_user_name") = (sptr)D_00569AC8;
+extern char g_SgUserNameSugimoto[];
+sptr g_SgUserName PAL_DATA("sg_user_name") = (sptr)g_SgUserNameSugimoto;
 #endif

@@ -810,8 +810,8 @@ void Script_StopMove(Actor *actor, s32 slotIndex)
             destination->target.y = source->target.y;
             destination->target.z = source->target.z;
             destination->arrivalRadius = source->arrivalRadius;
-            destination->f44 = source->f44;
-            destination->f48 = source->f48;
+            destination->yaw = source->yaw;
+            destination->turnAngle = source->turnAngle;
             destination->progress = source->progress;
             destination->durationOrStep = source->durationOrStep;
         }
