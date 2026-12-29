@@ -336,6 +336,13 @@ typedef union MenuWindowData {
     struct { s32 words[16]; } raw;
     struct { struct Task *source; } child; /* window that opened this one */
     struct {
+        s32 kind; /* TK_TARGET_PLAYER or TK_TARGET_SUMMON, also indexes the saved cursor */
+        s32 effect; /* TK_EFFECT_* */
+        s32 side; /* TK_TARGET_LEFT or TK_TARGET_RIGHT */
+        s32 unk0c;
+        s32 nameWidth; /* maximum of 119 and the measured widths, stored when opened */
+    } target;
+    struct {
         s32 mode;
         s32 color;
         struct Task *background;
@@ -436,6 +443,7 @@ typedef struct Task {
 
 #define MENU_PAGE(window) (&(window)->data.page)
 #define MENU_GRID(window) (&(window)->data.grid)
+#define MENU_TARGET(window) (&(window)->data.target)
 #define MENU_SHOP(window) (&(window)->data.shop)
 #define MENU_MAP(window) (&(window)->data.map)
 #define MENU_RAW(window) (&(window)->data.raw)

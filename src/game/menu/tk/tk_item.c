@@ -17,6 +17,9 @@
 #include "ffx/op_pad.h"
 #include "ffx/menu_screens.h"
 #include "ffx/menu_sound.h"
+#include "ffx/menu_layout.h"
+#include "ffx/menu_queue.h"
+#include "ffx/battle_ids.h"
 extern u16 g_TkMenuUseItemId;
 void Menu_DrawWeaponAbilities(int x, int y, SaveEquipment *weapon);
 
@@ -927,15 +930,15 @@ int MenuItem_ItemTargetMask(int id)
 
     g_TkMenuUseItemId = id;
     item = TkMsGetRomItem(id, &buf);
-    ret = 0;
+    ret = TK_TARGET_PLAYER;
     switch (item->action.damageFlags) {
-    case 1:
+    case BTL_DAMAGE_HP:
         g_TkMenuTargetMode = TK_EFFECT_HP;
         break;
-    case 2:
+    case BTL_DAMAGE_MP:
         g_TkMenuTargetMode = TK_EFFECT_MP;
         break;
-    case 3:
+    case BTL_DAMAGE_HP | BTL_DAMAGE_MP:
         g_TkMenuTargetMode = TK_EFFECT_HP_MP;
         break;
     default:
@@ -946,14 +949,14 @@ int MenuItem_ItemTargetMask(int id)
         g_TkMenuTargetMode = TK_EFFECT_RENAME;
     }
     switch ((item->action.targeting >> 2) & 3) {
-    case 0:
+    case BTL_TARGET_SINGLE:
         g_TkMenuTargetIsSingle = 1;
         break;
-    case 1:
-    case 2:
+    case BTL_TARGET_GROUP:
+    case BTL_TARGET_SIDE:
         g_TkMenuTargetIsSingle = 0;
         break;
-    case 3:
+    case BTL_TARGET_SELF:
         g_TkMenuTargetIsSingle = 1;
         break;
     default:
@@ -995,15 +998,15 @@ int MenuAbility_CommandTargetMask(int id)
 
     g_TkMenuUseItemId = id;
     command = MsGetRomPlyCommand(id, &buf);
-    ret = 0;
+    ret = TK_TARGET_PLAYER;
     switch (command->action.damageFlags) {
-    case 1:
+    case BTL_DAMAGE_HP:
         g_TkMenuTargetMode = TK_EFFECT_HP;
         break;
-    case 2:
+    case BTL_DAMAGE_MP:
         g_TkMenuTargetMode = TK_EFFECT_MP;
         break;
-    case 3:
+    case BTL_DAMAGE_HP | BTL_DAMAGE_MP:
         g_TkMenuTargetMode = TK_EFFECT_HP_MP;
         break;
     default:
@@ -1011,14 +1014,14 @@ int MenuAbility_CommandTargetMask(int id)
         break;
     }
     switch ((command->action.targeting >> 2) & 3) {
-    case 0:
+    case BTL_TARGET_SINGLE:
         g_TkMenuTargetIsSingle = 1;
         break;
-    case 1:
-    case 2:
+    case BTL_TARGET_GROUP:
+    case BTL_TARGET_SIDE:
         g_TkMenuTargetIsSingle = 0;
         break;
-    case 3:
+    case BTL_TARGET_SELF:
         g_TkMenuTargetIsSingle = 1;
         break;
     default:
@@ -1086,7 +1089,7 @@ void MenuItem_TargetWindowCtrl(Task *window)
         *state = TARGET_WINDOW_OPENING;
         break;
     case TARGET_WINDOW_OPENING:
-        if (window->openRatio == 0x1000) {
+        if (window->openRatio == TK_FADE_FULL) {
             *state = TARGET_WINDOW_READY;
         }
         break;
@@ -1098,7 +1101,7 @@ void MenuItem_TargetWindowCtrl(Task *window)
         *state = TARGET_WINDOW_CHOOSE;
         break;
     case TARGET_WINDOW_CHOOSE:
-        if (MENU_RAW(window)->words[0] == TK_TARGET_PLAYER) {
+        if (MENU_TARGET(window)->kind == TK_TARGET_PLAYER) {
             n = TkMenuGetPlayerListMax();
         } else {
             n = TkMenuGetSummonListMax();
@@ -1133,12 +1136,12 @@ void MenuItem_TargetWindowCtrl(Task *window)
         break;
     case TARGET_WINDOW_PICKED:
         window->selectionStep = 1;
-        g_TkMenuItemTargetCursorMemo[MENU_RAW(window)->words[0]] = window->selection;
+        g_TkMenuItemTargetCursorMemo[MENU_TARGET(window)->kind] = window->selection;
         *state = TARGET_WINDOW_DONE;
         break;
     case TARGET_WINDOW_CANCEL:
         window->selectionStep = -1;
-        g_TkMenuItemTargetCursorMemo[MENU_RAW(window)->words[0]] = window->selection;
+        g_TkMenuItemTargetCursorMemo[MENU_TARGET(window)->kind] = window->selection;
         *state = TARGET_WINDOW_CANCELLED;
         break;
     case TARGET_WINDOW_END:
@@ -1154,11 +1157,6 @@ void MenuItem_TargetWindowCtrl(Task *window)
         break;
     }
 }
-
-typedef struct {
-    s16 x;
-    s16 y;
-} TkPt24DCD0;
 
 extern char g_MenuItemTargetSeqPosLinm[];
 extern char g_MenuItemTargetSeqPosLihpTex[];
@@ -1180,23 +1178,26 @@ int TkMenuGetFrameCount(void);
 void MenuItem_TargetWindowDraw(Task *t)
 {
     u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 unused bytes here */
-    TkPt24DCD0 iconPt;
-    TkPt24DCD0 pts[4];
+    /* The two scene coordinates are copied together with lwl/lwr. */
+    MenuPos iconPt;
+    struct {
+        MenuPos name, label, current, max;
+    } pos;
     int count;
     int dx;
-    int x0;
-    int x1;
-    int x2;
-    int w0;
-    int w1;
-    int w2;
+    int shadowX;
+    int backX;
+    int frameX;
+    int shadowWidth;
+    int backWidth;
+    int frameWidth;
     int y;
     int top = 0x32;
     int i;
 
     TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
-    if (MENU_RAW(t)->words[0] == TK_TARGET_PLAYER) {
+    if (MENU_TARGET(t)->kind == TK_TARGET_PLAYER) {
         count = TkMenuGetPlayerListMax();
     } else {
         count = TkMenuGetSummonListMax();
@@ -1205,31 +1206,31 @@ void MenuItem_TargetWindowDraw(Task *t)
     if (t->openStep >= 0) {
         dx = MenuMn2_Ease(t->openRatio, t->openStep) / 16;
     }
-    if (MENU_RAW(t)->words[2] == TK_TARGET_LEFT) {
-        x0 = 5;
-        w0 = 0xFE;
-        x1 = 0;
-        w1 = 0xFE;
-        x2 = 0;
-        w2 = 0xB7;
+    if (MENU_TARGET(t)->side == TK_TARGET_LEFT) {
+        shadowX = 5;
+        shadowWidth = 0xFE;
+        backX = 0;
+        backWidth = 0xFE;
+        frameX = 0;
+        frameWidth = 0xB7;
         dx = -dx;
-        TOSeqGetPoint(1, g_MenuItemTargetSeqPosLinm, &pts[0].x, &pts[0].y);
-        TOSeqGetPoint(1, g_MenuItemTargetSeqPosLihpTex, &pts[1].x, &pts[1].y);
-        TOSeqGetPoint(1, g_MenuItemTargetSeqPosLihp1, &pts[2].x, &pts[2].y);
-        TOSeqGetPoint(1, g_MenuItemTargetSeqPosLihp2, &pts[3].x, &pts[3].y);
-        iconPt = *(TkPt24DCD0 *)g_TkMenuTargetIconPosA;
+        TOSeqGetPoint(TO_SEQ_MENU, g_MenuItemTargetSeqPosLinm, &pos.name.x, &pos.name.y);
+        TOSeqGetPoint(TO_SEQ_MENU, g_MenuItemTargetSeqPosLihpTex, &pos.label.x, &pos.label.y);
+        TOSeqGetPoint(TO_SEQ_MENU, g_MenuItemTargetSeqPosLihp1, &pos.current.x, &pos.current.y);
+        TOSeqGetPoint(TO_SEQ_MENU, g_MenuItemTargetSeqPosLihp2, &pos.max.x, &pos.max.y);
+        iconPt = *(MenuPos *)g_TkMenuTargetIconPosA;
     } else {
-        x0 = 0x11E;
-        w0 = 0xE7;
-        x1 = 0x119;
-        w1 = 0xE7;
-        x2 = 0x119;
-        w2 = 0x91;
-        TOSeqGetPoint(1, g_MenuItemTargetSeqPosRinm, &pts[0].x, &pts[0].y);
-        TOSeqGetPoint(1, g_MenuItemTargetSeqPosRihpTex, &pts[1].x, &pts[1].y);
-        TOSeqGetPoint(1, g_MenuItemTargetSeqPosRihp1, &pts[2].x, &pts[2].y);
-        TOSeqGetPoint(1, g_MenuItemTargetSeqPosRihp2, &pts[3].x, &pts[3].y);
-        iconPt = *(TkPt24DCD0 *)g_TkMenuTargetIconPosB;
+        shadowX = 0x11E;
+        shadowWidth = 0xE7;
+        backX = 0x119;
+        backWidth = 0xE7;
+        frameX = 0x119;
+        frameWidth = 0x91;
+        TOSeqGetPoint(TO_SEQ_MENU, g_MenuItemTargetSeqPosRinm, &pos.name.x, &pos.name.y);
+        TOSeqGetPoint(TO_SEQ_MENU, g_MenuItemTargetSeqPosRihpTex, &pos.label.x, &pos.label.y);
+        TOSeqGetPoint(TO_SEQ_MENU, g_MenuItemTargetSeqPosRihp1, &pos.current.x, &pos.current.y);
+        TOSeqGetPoint(TO_SEQ_MENU, g_MenuItemTargetSeqPosRihp2, &pos.max.x, &pos.max.y);
+        iconPt = *(MenuPos *)g_TkMenuTargetIconPosB;
     }
     y = top;
     if (count >= 9) {
@@ -1246,45 +1247,45 @@ void MenuItem_TargetWindowDraw(Task *t)
         int col;
         int yofs;
 
-        if (MENU_RAW(t)->words[0] == TK_TARGET_PLAYER) {
+        if (MENU_TARGET(t)->kind == TK_TARGET_PLAYER) {
             chr = TkMenuGetPlayerFromIndex(i);
         } else {
             chr = TkMenuGetSummonFromIndex(i);
         }
         yofs = 0x55;
         name = TOGetSaveChrName(chr);
-        if (MENU_RAW(t)->words[1] == TK_EFFECT_MP) {
-            shapeId = 0x22;
+        if (MENU_TARGET(t)->effect == TK_EFFECT_MP) {
+            shapeId = MENU_SHAPE_MP;
             cur = TkMenuGetMP(chr);
             max = TkMenuGetMaxMP(chr);
         } else {
-            shapeId = 0x21;
+            shapeId = MENU_SHAPE_HP;
             cur = TkMenuGetHP(chr);
             max = TkMenuGetMaxHP(chr);
             MenuPlayer_DamageClass(chr);
         }
-        TODrawBoxXYWHC2(dx + x0, y + 0x5B, w0, 0x1D, g_MenuItemTargetShadowColor0, g_MenuItemTargetShadowColor1);
-        TODrawBoxXYWHC2(dx + x1, y + yofs, w1, 0x1D, g_MenuItemTargetBackColor0, g_MenuItemTargetBackColor1);
+        TODrawBoxXYWHC2(dx + shadowX, y + 0x5B, shadowWidth, 0x1D, g_MenuItemTargetShadowColor0, g_MenuItemTargetShadowColor1);
+        TODrawBoxXYWHC2(dx + backX, y + yofs, backWidth, 0x1D, g_MenuItemTargetBackColor0, g_MenuItemTargetBackColor1);
         {
             int ty = iconPt.y + 0x55;
-            TOMkpShapeXY(0x52, dx + x2 + iconPt.x, ty + y);
+            TOMkpShapeXY(0x52, dx + frameX + iconPt.x, ty + y);
         }
-        TODrawMenuPlateXYWC2_Rfix(0xE5, 0xE6, dx + x2, y + 0x55, w2, g_MenuItemTargetFrameColor0, g_MenuItemTargetFrameColor1);
+        TODrawMenuPlateXYWC2_Rfix(0xE5, 0xE6, dx + frameX, y + 0x55, frameWidth, g_MenuItemTargetFrameColor0, g_MenuItemTargetFrameColor1);
         {
-            int ty = pts[1].y + 0x55;
-            TOMkpShapeXY(shapeId, dx + x2 + pts[1].x, ty + y);
-        }
-        {
-            int ty = pts[2].y + 0x55;
-            TOMkpValueFont3d80(cur, dx + x2 + pts[2].x, ty + y, 0x25);
+            int ty = pos.label.y + 0x55;
+            TOMkpShapeXY(shapeId, dx + frameX + pos.label.x, ty + y);
         }
         {
-            int ty = pts[3].y + 0x55;
-            TOMkpValueFont3d80(max, dx + x2 + pts[3].x, ty + y, 0x25);
+            int ty = pos.current.y + 0x55;
+            TOMkpValueFont3d80(cur, dx + frameX + pos.current.x, ty + y, 0x25);
         }
         {
-            int tx = dx + x2 + pts[3].x - 0x3C;
-            int ty = pts[3].y + 0x55;
+            int ty = pos.max.y + 0x55;
+            TOMkpValueFont3d80(max, dx + frameX + pos.max.x, ty + y, 0x25);
+        }
+        {
+            int tx = dx + frameX + pos.max.x - 0x3C;
+            int ty = pos.max.y + 0x55;
             TOMkpFont3d80StringColour(g_MenuItemTargetSlashStr, tx, ty + y, 0x25);
         }
         {
@@ -1308,11 +1309,11 @@ void MenuItem_TargetWindowDraw(Task *t)
         }
         {
             int y2 = y + 0x55;
-            TOMkpBaseMesFont(name, dx + x2 + pts[0].x, y2 + pts[0].y, col);
+            TOMkpBaseMesFont(name, dx + frameX + pos.name.x, y2 + pos.name.y, col);
         }
-        if (t->openRatio == 0x1000 && sel != 0 && blink != 0) {
+        if (t->openRatio == TK_FADE_FULL && sel != 0 && blink != 0) {
             int y2 = y + 0x55;
-            TOMakePktShapeCursor(0, dx + x2 + pts[0].x - 4, y2 + pts[0].y);
+            TOMakePktShapeCursor(0, dx + frameX + pos.name.x - 4, y2 + pos.name.y);
         }
     }
     TOMenuDrawKickTmp();
@@ -1353,18 +1354,18 @@ void MenuItem_OpenTargetWindow(s32 kind, s32 mode, s32 side)
             width = width < nameWidth ? nameWidth : width;
         }
     }
-    MENU_RAW(t)->words[1] = mode;
+    MENU_TARGET(t)->effect = mode;
     t->onRegister = MenuItem_TargetWindowRegisterNop;
     t->update = MenuItem_TargetWindowCtrl;
-    MENU_RAW(t)->words[2] = side;
-    MENU_RAW(t)->words[0] = kind;
+    MENU_TARGET(t)->side = side;
+    MENU_TARGET(t)->kind = kind;
     t->draw = MenuItem_TargetWindowDraw;
     t->canClose = MenuItem_TargetWindowCanClose;
     t->control.check = MenuItem_TargetWindowCheck;
     t->layer = 2;
     t->openStep = 0x155;
     t->selection = g_TkMenuItemTargetCursorMemo[kind];
-    MENU_RAW(t)->words[4] = width;
+    MENU_TARGET(t)->nameWidth = width;
     TkMenuMainRegistWindow(t);
 }
 
@@ -2058,7 +2059,7 @@ static inline int MenuItem_UseSelected(s32 *state)
 {
     int target;
 
-    if (MENU_RAW(g_TkMenuItemTargetWindow)->words[0] == TK_TARGET_PLAYER) {
+    if (MENU_TARGET(g_TkMenuItemTargetWindow)->kind == TK_TARGET_PLAYER) {
         target = TkMenuGetPlayerFromIndex(g_TkMenuItemTargetWindow->selection);
     } else {
         target = TkMenuGetSummonFromIndex(g_TkMenuItemTargetWindow->selection);
@@ -2820,7 +2821,7 @@ static inline void MenuAbility_Step(Task *task, int step, int pad, int rep)
 
         mp -= cost;
         TkMenuSetMP(p, mp);
-        if (MENU_RAW(g_TkMenuItemTargetWindow)->words[0] == TK_TARGET_PLAYER) {
+        if (MENU_TARGET(g_TkMenuItemTargetWindow)->kind == TK_TARGET_PLAYER) {
             target = TkMenuGetPlayerFromIndex(g_TkMenuItemTargetWindow->selection);
         } else {
             target = TkMenuGetSummonFromIndex(g_TkMenuItemTargetWindow->selection);

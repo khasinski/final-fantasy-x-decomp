@@ -171,6 +171,12 @@ enum {
     BTL_EMPTY_SLOT = 0xff
 };
 
+/* BattleActionData.targeting bits 2..3, also used in the Item and Ability menus. */
+enum {
+    BTL_TARGET_SINGLE = 0, BTL_TARGET_GROUP = 1,
+    BTL_TARGET_SIDE = 2, BTL_TARGET_SELF = 3
+};
+
 /* English battle action tables. The command index includes the table ID
  * in its upper four bits. Quick Pockets is absent from early builds. */
 enum BattleCommandId {
