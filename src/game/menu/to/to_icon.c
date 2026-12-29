@@ -15,11 +15,27 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_screens.h"
 
+enum {
+    ICON_CHARACTER_NAME = 0x13,
+    ICON_EQUIPPED = 0x31,
+    ICON_WIDTH = 15,
+    ICON_HEIGHT = 18,
+    BUTTON_TRIANGLE = 0x30,
+    BUTTON_CIRCLE = 0x31,
+    BUTTON_CROSS = 0x32,
+    BUTTON_COUNT = 10,
+    BUTTON_DIRECTIONS = 0x40
+};
+
+/* Each icon row contains 17 cells, while each palette covers 16 icons. */
+#define ICON_COLUMNS 17U
+#define BAR_REGISTERS TO_REGS_SETUP(1, TO_REGS_SPRITE | (TO_REGS_SPRITE << 20) | (TO_REGS_SPRITE << 40))
+
 void *TOAdpCursorFlipRGBA(void *list, int x, int y, int flip, u8 r, u8 g, u8 b, u8 a)
 {
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 8);
-    GIF_CUR()->ul64[1] = 0x43431EEEUL;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(3, TO_REGS_SPRITE);
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
@@ -49,13 +65,13 @@ void *TOAdpBarCaps(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a)
 {
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 3);
-    GIF_CUR()->ul64[1] = 0xEEE;
+    GIF_CUR()->ul64[1] = GIF_REGS3(GIF_REG_AD, GIF_REG_AD, GIF_REG_AD);
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(3, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 5);
-    GIF_CUR()->ul64[1] = 0x43431;
+    GIF_CUR()->ul64[1] = TO_REGS_SPRITE;
     GIF_NEXT();
     TOGsWords4(r, g, b, a);
     TOGsXY2(0x67, 0);
@@ -87,17 +103,18 @@ void *TOAdpIconSpriteTriple(void *list, int x, int y)
     return TOAdpIconSprite(list, x - 0x10, y + 4, 2);
 }
 
+/* The nine sprites leave 11 pixels on each side, four above and five below. */
 void *TOAdpWindow1612Frame(void *list, int x, int y, int w, int h)
 {
     w -= 0x16;
     h -= 9;
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
-    GIF_CUR()->ul64[1] = 0xE;
+    GIF_CUR()->ul64[1] = GIF_REG_AD;
     GIF_NEXT();
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(9, 1, 1, MENU_PRIM_SPRITE, 0, 5);
-    GIF_CUR()->ul64[1] = 0x43431;
+    GIF_CUR()->ul64[1] = TO_REGS_SPRITE;
     GIF_NEXT();
 
     TOGsWords4(0x80, 0x80, 0x80, 0x80);
@@ -163,7 +180,7 @@ void *TOAdpThreePartBarH14(void *list, int x, int y, int w)
 
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 0);
-    GIF_CUR()->ul64[1] = 0x434314343143431EUL;
+    GIF_CUR()->ul64[1] = BAR_REGISTERS;
     GIF_NEXT();
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     middleW = w - 0xA;
@@ -222,7 +239,7 @@ void *TOAddPktMenuWeaponNameIcon(void *list, int id, int x, int y, int clut)
     g_TOPktCursor = TOAddPktMenuIcon(list, x + 3, y + 1, weapon->kind + weapon->owner * 2 + 1);
     g_TOPktCursor = TOAddPktBaseMesFont(g_TOPktCursor, text, x + 0x16, y, clut);
     if (weapon->owner == weapon->equippedBy) {
-        g_TOPktCursor = TOAddPktMenuIcon(g_TOPktCursor, x + 3, y + 1, 0x31);
+        g_TOPktCursor = TOAddPktMenuIcon(g_TOPktCursor, x + 3, y + 1, ICON_EQUIPPED);
     }
     return g_TOPktCursor;
 }
@@ -256,7 +273,7 @@ void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int clut)
     u8 *name = TOGetSaveChrName(id);
 
     g_TOPktCursor = list;
-    g_TOPktCursor = TOAddPktMenuIcon(list, x + 3, y + 1, 0x13);
+    g_TOPktCursor = TOAddPktMenuIcon(list, x + 3, y + 1, ICON_CHARACTER_NAME);
     g_TOPktCursor = TOAddPktMesFontLStyle(g_TOPktCursor, name, x + 0x16, y, clut);
     return g_TOPktCursor;
 }
@@ -270,12 +287,12 @@ void *TOAdpBlackBarXYW(void *list, int x, int y, int w, int r, int g, int b, u8 
 {
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(2, 0, 0, 0, 0, 1);
-    GIF_CUR()->ul64[1] = 0xE;
+    GIF_CUR()->ul64[1] = GIF_REG_AD;
     GIF_NEXT();
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     GIF_AD(SCE_GS_SET_SCISSOR(0, MENU_SCREEN_W - 1, 0, MENU_SCREEN_H - 1), GS_REG_SCISSOR_1);
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_BOX_UV, 0, 5);
-    GIF_CUR()->ul64[1] = 0x441EE;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(2, TO_REGS_BOX);
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
@@ -294,7 +311,7 @@ void *TOAdpThreePartBarH18RGBA(void *list, int x, int y, int w, u8 r, u8 g, u8 b
 {
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 0);
-    GIF_CUR()->ul64[1] = 0x434314343143431EUL;
+    GIF_CUR()->ul64[1] = BAR_REGISTERS;
     GIF_NEXT();
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     w -= 0x18;
@@ -316,26 +333,27 @@ void *TOAdpThreePartBarH18RGBA(void *list, int x, int y, int w, u8 r, u8 g, u8 b
     return g_TOPktCursor;
 }
 
+/* Menu icons store extents. Battle icons below store the opposite corner. */
 typedef struct {
-    s16 v[13][4];
-} IconBox13;
-extern IconBox13 g_TOIconSpriteRects;
+    struct { s16 u, v, width, height; } cell[13];
+} MenuIconRects;
+extern MenuIconRects g_TOIconSpriteRects;
 
 
 void *TOAdpIconSprite(void *list, int x, int y, int idx)
 {
-    IconBox13 rects = g_TOIconSpriteRects;
+    MenuIconRects rects = g_TOIconSpriteRects;
 
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 6);
-    GIF_CUR()->ul64[1] = 0x43431EUL;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(1, TO_REGS_SPRITE);
     GIF_NEXT();
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_MENU, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
     TOGsWords4(0x80, 0x80, 0x80, 0x80);
-    TOGsXY2(rects.v[idx][0], rects.v[idx][1]);
+    TOGsXY2(rects.cell[idx].u, rects.cell[idx].v);
     TOGsXYZOffset(x, y, 1);
-    TOGsXY2(rects.v[idx][0] + rects.v[idx][2], rects.v[idx][1] + rects.v[idx][3]);
-    TOGsXYZ2Offset(x + rects.v[idx][2], y + rects.v[idx][3]);
+    TOGsXY2(rects.cell[idx].u + rects.cell[idx].width, rects.cell[idx].v + rects.cell[idx].height);
+    TOGsXYZ2Offset(x + rects.cell[idx].width, y + rects.cell[idx].height);
     return g_TOPktCursor;
 }
 
@@ -353,19 +371,20 @@ void *TOAddPktMenuIconRGBA(void *list, int x, int y, u8 icon, u8 r, u8 g, u8 b, 
 
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 7);
-    GIF_CUR()->ul64[1] = 0x43431EEUL;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(2, TO_REGS_SPRITE);
     GIF_NEXT();
     csa = icon & 0xF;
     TOGsTEX0(TO_VRAM_ICON, 4, SCE_GS_PSMT8, 8, 7, 1, 0, TO_CLUT_MENU_ICON + (icon / 16) * 4, SCE_GS_PSMCT32, 0, 0, 2);
     TOGsTEX0(TO_VRAM_ICON, 4, SCE_GS_PSMT4, 8, 7, 1, 0, TO_CLUT_MENU_ICON, SCE_GS_PSMCT32, 0, csa, 0);
     TOGsWords4(r, g, b, a);
-    TOGsXY2((icon % 17U) * 0xF, (icon / 17U) * 0x12);
+    TOGsXY2((icon % ICON_COLUMNS) * ICON_WIDTH, (icon / ICON_COLUMNS) * ICON_HEIGHT);
     TOGsXYZ2Offset(x, y);
-    u = (icon % 17U) * 0xF;
-    v = (icon / 17U) * 0x12;
-    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    TOGsXY2(u + 0xF, v + 0x12);
-    TOGsXYZ2Offset(x + 0xF, y + 0x12);
+    /* Reusing the first UV pair drops the second divisor check. */
+    u = (icon % ICON_COLUMNS) * ICON_WIDTH;
+    v = (icon / ICON_COLUMNS) * ICON_HEIGHT;
+    __asm__(""); /* DEBT(ORDER): keep the V increment in the TOGsXY2 delay slot. */
+    TOGsXY2(u + ICON_WIDTH, v + ICON_HEIGHT);
+    TOGsXYZ2Offset(x + ICON_WIDTH, y + ICON_HEIGHT);
     return g_TOPktCursor;
 }
 
@@ -381,7 +400,7 @@ void *TOAdpBtlDamageNumRGBA(void *list, int digit, int x, int y, u8 r, u8 g, u8 
 
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(6, 0, 0, 0, 0, 1);
-    GIF_CUR()->ul64[1] = 0xE;
+    GIF_CUR()->ul64[1] = GIF_REG_AD;
     GIF_NEXT();
     TOGsTEXFLUSH();
     GIF_AD(SCE_GS_SET_SCISSOR(0, MENU_SCREEN_W - 1, 0, MENU_SCREEN_H - 1), GS_REG_SCISSOR_1);
@@ -390,7 +409,7 @@ void *TOAdpBtlDamageNumRGBA(void *list, int digit, int x, int y, u8 r, u8 g, u8 
     GIF_AD(SCE_GS_SET_TEST(1, 7, 0, 0, 0, 0, 0, 0), GS_REG_TEST_1);
     GIF_AD(SCE_GS_SET_TEX0(TO_VRAM_BTL_MENU, 4, SCE_GS_PSMT8, 8, 8, 1, 0, TO_CLUT_BTL_MENU, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 5);
-    GIF_CUR()->ul64[1] = 0x43431;
+    GIF_CUR()->ul64[1] = TO_REGS_SPRITE;
     GIF_NEXT();
     TOGsWords4(r, g, b, a);
     TOGsXY2(u, v);
@@ -402,27 +421,27 @@ void *TOAdpBtlDamageNumRGBA(void *list, int digit, int x, int y, u8 r, u8 g, u8 
 
 
 typedef struct {
-    s16 v[4][4];
-} IconBox4;
-extern IconBox4 g_TOBtlIconUvRects;
+    U3Rect cell[4];
+} BattleIconRects;
+extern BattleIconRects g_TOBtlIconUvRects;
 
 void *TOAdpBtlIconRGBA(void *list, int icon, int x, int y, u8 r, u8 g, u8 b, u8 a)
 {
-    IconBox4 rects;
+    BattleIconRects rects;
 
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 8);
-    GIF_CUR()->ul64[1] = 0x43431EEEUL;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(3, TO_REGS_SPRITE);
     GIF_NEXT();
     rects = g_TOBtlIconUvRects;
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEX0(TO_VRAM_ICON, 4, SCE_GS_PSMT8, 8, 7, 1, 0, TO_CLUT_ICON, SCE_GS_PSMCT32, 0, 0, 2);
     TOGsTEX0(TO_VRAM_ICON, 4, SCE_GS_PSMT4, 8, 7, 1, 0, TO_CLUT_ICON, SCE_GS_PSMCT32, 0, 0xD - icon, 0);
     TOGsWords4(r, g, b, a);
-    TOGsXY2(rects.v[icon][0], rects.v[icon][1]);
+    TOGsXY2(rects.cell[icon].x0, rects.cell[icon].y0);
     TOGsXYZ2Offset(x, y);
-    TOGsXY2(rects.v[icon][2], rects.v[icon][3]);
-    TOGsXYZ2Offset(x + rects.v[icon][2] - rects.v[icon][0], y + rects.v[icon][3] - rects.v[icon][1]);
+    TOGsXY2(rects.cell[icon].x1, rects.cell[icon].y1);
+    TOGsXYZ2Offset(x + rects.cell[icon].x1 - rects.cell[icon].x0, y + rects.cell[icon].y1 - rects.cell[icon].y0);
     return g_TOPktCursor;
 }
 
@@ -435,7 +454,8 @@ void *TOAdpButtonIcon(void *list, int id, int x, int y)
 void *TOAdpButtonIconRGBA(void *list, int id, int x, int y, u8 r, u8 g, u8 b, u8 a)
 {
     g_TOPktCursor = list;
-    if (id >= 0x40 && id < 0x50) {
+    /* The low four bits encode the pressed arrows in clockwise order. */
+    if (id >= BUTTON_DIRECTIONS && id < BUTTON_DIRECTIONS + 16) {
         id &= 0xF;
         if (id & 1) {
             TOMkpShapeXYC2(MENU_SHAPE_PAD_UP_ON, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));
@@ -458,20 +478,20 @@ void *TOAdpButtonIconRGBA(void *list, int id, int x, int y, u8 r, u8 g, u8 b, u8
             TOMkpShapeXYC2(MENU_SHAPE_PAD_LEFT, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));
         }
     }
-    if (id >= 0x30 && id < 0x3A) {
+    if (id >= BUTTON_TRIANGLE && id < BUTTON_TRIANGLE + BUTTON_COUNT) {
         if (TO_SWAP_PAD_ICONS()) {
-            if (id >= 0x31 && id <= 0x32) {
-                if (id == 0x31) {
+            if (id >= BUTTON_CIRCLE && id <= BUTTON_CROSS) {
+                if (id == BUTTON_CIRCLE) {
                     TOMkpShapeXYC2(MENU_SHAPE_PAD_CROSS, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));
                 }
-                if (id == 0x32) {
+                if (id == BUTTON_CROSS) {
                     TOMkpShapeXYC2(MENU_SHAPE_PAD_CIRCLE, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));
                 }
             } else {
-                TOMkpShapeXYC2(id - 0x30 + MENU_SHAPE_PAD_TRIANGLE, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));
+                TOMkpShapeXYC2(id - BUTTON_TRIANGLE + MENU_SHAPE_PAD_TRIANGLE, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));
             }
         } else {
-            TOMkpShapeXYC2(id - 0x30 + MENU_SHAPE_PAD_TRIANGLE, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));
+            TOMkpShapeXYC2(id - BUTTON_TRIANGLE + MENU_SHAPE_PAD_TRIANGLE, x, y, RGBA32(r, g, b, a), RGBA32(r, g, b, a));
         }
     }
     if (id == 0x60) {
