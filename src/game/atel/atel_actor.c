@@ -1178,15 +1178,16 @@ void AtelExecCtrlEventInit(EvGameState *w, int clearBattle)
 }
 
 void Atel_CtrlExec(EvGameState *w) {
-    if (w->flags.w & 8) {
+    if (w->flags.w & ATEL_CTRL_INIT_DONE) {
         Atel_RunCtrlWorkers(w, 1, 1);
     } else {
         AtelExecCtrlEventInit(w, 0);
     }
 }
 
+/* The event gets two extra signal passes before clearing propagation. */
 void AtelExecCtrlEvent(EvGameState *w) {
-    if (w->flags.w & 8) {
+    if (w->flags.w & ATEL_CTRL_INIT_DONE) {
         Atel_RunCtrlWorkers(w, 1, 0);
         Atel_RunCtrlWorkers(w, 0, 0);
         Atel_RunCtrlWorkers(w, 0, 1);
