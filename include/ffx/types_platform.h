@@ -109,17 +109,16 @@ typedef struct SemaParam {      /* EE kernel SemaParam (sceSemaParam layout) */
 /* Dispatch and removal take a flat bank offset. IDs are local to a bank. */
 enum {
     OP_TIMED_BANK_SIZE = 32,
-    OP_TIMED_BANK_0 = 0,
-    OP_TIMED_BANK_1 = OP_TIMED_BANK_SIZE,
-    OP_TIMED_BANK_2 = 2 * OP_TIMED_BANK_SIZE,
-    OP_TIMED_BANK_3 = 3 * OP_TIMED_BANK_SIZE,
+    OP_TIMED_BEFORE_OT = 0,
+    OP_TIMED_AFTER_OT3D = OP_TIMED_BANK_SIZE,
+    OP_TIMED_BEFORE_WOT = 2 * OP_TIMED_BANK_SIZE,
+    OP_TIMED_FINAL = 3 * OP_TIMED_BANK_SIZE,
     OP_TIMED_CAPACITY = 4 * OP_TIMED_BANK_SIZE
 };
 
 typedef struct OpTimedCallback {
     OpTimedHandler fn;
-    void *arg0;
-    void *arg1;
+    void *arguments[2]; /* the handler defines the meaning of both words */
     u16 count;      /* remaining runs, 0 = unlimited */
     u16 pad;
 } OpTimedCallback;

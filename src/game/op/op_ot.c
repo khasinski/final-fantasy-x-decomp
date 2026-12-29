@@ -634,7 +634,7 @@ void op_func_ot(s32 bank) {
         }
         callback = &g_OpTimedCallbacks[bank + id];
         fn = callback->fn;
-        fn(callback->arg0, callback->arg1);
+        fn(callback->arguments[0], callback->arguments[1]);
         if (callback->count != 0) {
             if (--callback->count == 0) {
                 op_func_ot_free(id, bank);
@@ -646,25 +646,25 @@ void op_func_ot(s32 bank) {
 }
 
 void op_func_before_ot_run(void) {
-    op_func_ot(OP_TIMED_BANK_0);
+    op_func_ot(OP_TIMED_BEFORE_OT);
 }
 
 void op_func_after_ot3d_run(void) {
-    op_func_ot(OP_TIMED_BANK_1);
+    op_func_ot(OP_TIMED_AFTER_OT3D);
 }
 
 int op_func_before_wot_run(void) {
-    op_func_ot(OP_TIMED_BANK_2);
+    op_func_ot(OP_TIMED_BEFORE_WOT);
     NO_RESULT;
 }
 
 int op_func_final_run(void) {
-    op_func_ot(OP_TIMED_BANK_3);
+    op_func_ot(OP_TIMED_FINAL);
     NO_RESULT;
 }
 
 /* Registers a callback and returns its number in the bank, or -1 if the bank is full. count 0: until it is removed. */
-s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 bank)
+s32 op_func_ot_set(OpTimedHandler fn, void *firstValue, void *secondValue, u16 count, s32 bank)
 {
     s8 *slot = &g_OpTimedActiveIds[bank];
     s8 *end = slot + OP_TIMED_BANK_SIZE;
@@ -686,8 +686,8 @@ s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 ban
     for (id = 0; id < OP_TIMED_BANK_SIZE; id++, callback++) {
         if (callback->fn == 0) {
             callback->fn = fn;
-            callback->arg0 = arg0;
-            callback->arg1 = arg1;
+            callback->arguments[0] = firstValue;
+            callback->arguments[1] = secondValue;
             callback->count = count;
             *slot = id;
             return id;
@@ -696,20 +696,20 @@ s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 ban
     return -1;
 }
 
-s32 op_func_before_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
-    return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_0);
+s32 op_func_before_ot_set(OpTimedHandler fn, void *firstValue, void *secondValue, u16 count) {
+    return op_func_ot_set(fn, firstValue, secondValue, count, OP_TIMED_BEFORE_OT);
 }
 
-s32 op_func_after_ot3d_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
-    return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_1);
+s32 op_func_after_ot3d_set(OpTimedHandler fn, void *firstValue, void *secondValue, u16 count) {
+    return op_func_ot_set(fn, firstValue, secondValue, count, OP_TIMED_AFTER_OT3D);
 }
 
-s32 op_func_before_wot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
-    return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_2);
+s32 op_func_before_wot_set(OpTimedHandler fn, void *firstValue, void *secondValue, u16 count) {
+    return op_func_ot_set(fn, firstValue, secondValue, count, OP_TIMED_BEFORE_WOT);
 }
 
-s32 op_func_final_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
-    return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_3);
+s32 op_func_final_set(OpTimedHandler fn, void *firstValue, void *secondValue, u16 count) {
+    return op_func_ot_set(fn, firstValue, secondValue, count, OP_TIMED_FINAL);
 }
 
 #ifndef FFX_PARTIAL_EE

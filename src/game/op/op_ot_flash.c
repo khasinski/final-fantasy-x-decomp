@@ -43,22 +43,22 @@ void op_func_ot_free(u32 id, s32 bank)
 
 void op_func_before_ot_free(u32 id)
 {
-    op_func_ot_free(id, OP_TIMED_BANK_0);
+    op_func_ot_free(id, OP_TIMED_BEFORE_OT);
 }
 
 void op_func_after_ot3d_free(u32 id)
 {
-    op_func_ot_free(id, OP_TIMED_BANK_1);
+    op_func_ot_free(id, OP_TIMED_AFTER_OT3D);
 }
 
 void op_func_before_wot_free(u32 id)
 {
-    op_func_ot_free(id, OP_TIMED_BANK_2);
+    op_func_ot_free(id, OP_TIMED_BEFORE_WOT);
 }
 
 void op_func_final_free(u32 id)
 {
-    op_func_ot_free(id, OP_TIMED_BANK_3);
+    op_func_ot_free(id, OP_TIMED_FINAL);
 }
 
 /* ALPHA_1 write: the blend equation and the fixed alpha value are stored as single bytes. */
