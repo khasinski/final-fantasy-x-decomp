@@ -2,13 +2,13 @@
   "quality": {
     "debt_markers": {
       "ALIAS": 1,
-      "CAST": 50,
-      "FAKE": 106,
-      "GOTO": 196,
-      "NAME": 18,
-      "ORDER": 178,
+      "CAST": 61,
+      "FAKE": 104,
+      "GOTO": 194,
+      "NAME": 16,
+      "ORDER": 181,
       "PADDING": 118,
-      "REG": 212,
+      "REG": 205,
       "STACK": 1,
       "TYPE": 42,
       "VOLATILE": 1
@@ -26,10 +26,10 @@
         "asm_symbol_alias": 7,
         "asm_system": 1,
         "asm_vu0_mmi": 87,
-        "data_names": 36,
-        "func_names": 152,
+        "data_names": 35,
+        "func_names": 151,
         "goto": 1,
-        "pointer_literal": 15,
+        "pointer_literal": 16,
         "pointer_mmio": 30,
         "pointer_null": 1
       },
@@ -958,8 +958,8 @@
         "asm_register_pin": 3,
         "asm_symbol_alias": 3,
         "asm_vu0_mmi": 1,
-        "data_names": 47,
-        "func_names": 23,
+        "data_names": 41,
+        "func_names": 22,
         "goto": 5,
         "offset_deref": 6,
         "pointer_literal": 4,
@@ -995,26 +995,25 @@
       },
       "src/game/op": {
         "asm_empty_barrier": 89,
-        "asm_plain_mips": 83,
-        "asm_register_pin": 88,
+        "asm_plain_mips": 82,
+        "asm_register_pin": 87,
         "asm_symbol_alias": 1,
         "asm_system": 3,
         "asm_vu0_mmi": 169,
         "data_names": 9,
-        "func_names": 68,
+        "func_names": 66,
         "goto": 106,
-        "offset_deref": 7,
-        "pointer_literal": 9,
+        "offset_deref": 1,
+        "pointer_literal": 1,
         "pointer_null": 22
       },
       "src/game/op/opu": {
         "asm_empty_barrier": 4,
         "asm_plain_mips": 8,
-        "asm_register_pin": 3,
+        "asm_register_pin": 2,
         "asm_vu0_mmi": 36,
         "func_names": 8,
-        "goto": 21,
-        "pointer_literal": 5
+        "goto": 21
       },
       "src/game/particle": {
         "asm_plain_mips": 1,
@@ -1031,7 +1030,7 @@
         "func_names": 4,
         "goto": 7,
         "offset_deref": 42,
-        "temp": 30
+        "temp": 3
       },
       "src/game/platform": {
         "asm_symbol_alias": 1,
@@ -1039,19 +1038,14 @@
         "pointer_mmio": 36
       },
       "src/game/rc": {
-        "func_names": 15,
-        "pointer_literal": 1,
-        "temp": 29,
-        "var": 24
+        "func_names": 14,
+        "var": 12
       },
       "src/game/rc/bg": {
         "asm_empty_barrier": 2,
         "asm_register_pin": 2,
         "asm_symbol_alias": 1,
-        "data_names": 28,
-        "func_names": 7,
-        "offset_deref": 14,
-        "temp": 14
+        "func_names": 7
       },
       "src/game/rc/dt": {
         "func_names": 1,
@@ -1090,13 +1084,12 @@
         "asm_empty_barrier": 8,
         "asm_register_pin": 3,
         "asm_symbol_alias": 2,
-        "data_names": 27,
+        "data_names": 1,
         "func_names": 13,
         "goto": 1,
-        "offset_deref": 24,
         "pointer_literal": 4,
-        "pointer_mmio": 9,
-        "temp": 69
+        "pointer_mmio": 2,
+        "temp": 8
       },
       "src/sdk/libcdvd": {
         "asm_empty_barrier": 1,
@@ -1174,21 +1167,21 @@
     },
     "total": {
       "asm_empty_barrier": 204,
-      "asm_plain_mips": 225,
-      "asm_register_pin": 186,
+      "asm_plain_mips": 224,
+      "asm_register_pin": 184,
       "asm_symbol_alias": 70,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
-      "data_names": 965,
-      "func_names": 760,
+      "data_names": 904,
+      "func_names": 755,
       "goto": 733,
-      "offset_deref": 232,
+      "offset_deref": 188,
       "phi": 0,
-      "pointer_literal": 103,
-      "pointer_mmio": 315,
+      "pointer_literal": 90,
+      "pointer_mmio": 308,
       "pointer_null": 42,
-      "temp": 198,
-      "var": 59
+      "temp": 67,
+      "var": 47
     }
   },
   "schema": 2,
