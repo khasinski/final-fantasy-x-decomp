@@ -614,11 +614,11 @@ int MsCheckCommand3029(u16 *p) {
     return r;
 }
 
-void MsCheckChrNear(int a, BtlChr *c) {
+void MsCheckChrNear(int id, BtlChr *c) {
     if (c->nearMotionSet != 0) {
         c->nearMotion = c->nearMotionSet;
     } else {
-        c->nearMotion = MsCheckTargetsNear(a, c, c->targets);
+        c->nearMotion = MsCheckTargetsNear(id, c, c->targets);
     }
 }
 
@@ -635,15 +635,15 @@ int MsCheckMegas(int x) {
 extern char g_MsPartyChangeFmt[];
 #endif
 
-/* Exchange outgoing a for incoming b. A positive mode brings in a summon,
+/* A positive mode brings in a summon,
  * a negative mode restores the member replaced by that summon. */
-int MsExchangeChr(int a, int b, int mode, int inputPriority)
+int MsExchangeChr(int outgoing, int incoming, int mode, int inputPriority)
 {
-    BtlChr *ca = MsGetChr(a);
-    BtlChr *cb = MsGetChr(b);
+    BtlChr *ca = MsGetChr(outgoing);
+    BtlChr *cb = MsGetChr(incoming);
     int i;
 
-    if (a != 0xFF && ca->inUse != 0) {
+    if (outgoing != 0xFF && ca->inUse != 0) {
 #ifndef FFX_TARGET_JP
         ca->returnPosition.formation = ca->movePosition.formation;
         ca->returnPosition.kind = ca->movePosition.kind;
@@ -653,9 +653,9 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
             ca->participation.bytes.active = 0;
             ca->fAB8 = 1;
             ca->directionChangeFlag = 0;
-            MsProvOff(a);
-            MsThreatOff(a, ca);
-            MsCleanInputCue(a, 1);
+            MsProvOff(outgoing);
+            MsThreatOff(outgoing, ca);
+            MsCleanInputCue(outgoing, 1);
 #ifdef FFX_TARGET_JP
             ca->returnPosition.formation = ca->movePosition.formation;
             ca->returnPosition.kind = ca->movePosition.kind;
@@ -664,35 +664,35 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
             if (mode > 0) {
                 ca->participation.bytes.fA8B = 1;
                 ca->f1A = 1;
-                MsSetBtlChrWeight(a, -1);
-                btl.summoner = b;
-                btl.exchangedForSummonId = a;
+                MsSetBtlChrWeight(outgoing, -1);
+                btl.summoner = incoming;
+                btl.exchangedForSummonId = outgoing;
                 ca->battlePosition.formation = cb->battlePosition.formation;
                 ca->battlePosition.kind = 12;
-                ca->battlePosition.index = b;
+                ca->battlePosition.index = incoming;
                 MsSetDirThetaMode(ca);
-                if (b != 0xFF) {
+                if (incoming != 0xFF) {
                     ca->battleDirections[BTL_FACING_SUMMON] = cb->battleDirections[cb->battleDirectionIndex];
                 }
-                MsSetMotion(a, 3, 1, 1, 1, 0, 0);
+                MsSetMotion(outgoing, 3, 1, 1, 1, 0, 0);
             } else {
                 ca->dying = 0;
                 ca->battlePosition.kind += BTL_POS_ESCAPE_DELTA;
-                MsSetMotion(a, 0x12, 1, 1, 1, 0, 0);
+                MsSetMotion(outgoing, 0x12, 1, 1, 1, 0, 0);
             }
             MsPushBtlPos(ca);
         }
-        MsEffectWeaponFree(a);
+        MsEffectWeaponFree(outgoing);
         MsSEPchrClear(ca, 1);
         for (i = 0; i < BTL_MAIN_PARTY; i++) {
-            if (btl.activeParty[i] == a) {
-                btl.activeParty[i] = b;
+            if (btl.activeParty[i] == outgoing) {
+                btl.activeParty[i] = incoming;
                 break;
             }
         }
         for (i = 0; i < 17; i++) {
-            if (btl.reserves[i] == b) {
-                btl.reserves[i] = a;
+            if (btl.reserves[i] == incoming) {
+                btl.reserves[i] = outgoing;
                 break;
             }
         }
@@ -702,10 +702,10 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
 
 #ifdef FFX_TARGET_SEP28
     if (btl.debugTrace != 0) {
-        printf(g_MsPartyChangeFmt, a, b, cb->inUse);
+        printf(g_MsPartyChangeFmt, outgoing, incoming, cb->inUse);
     }
 #endif
-    if (b != 0xFF && cb->inUse != 0) {
+    if (incoming != 0xFF && cb->inUse != 0) {
         s32 modelId = cb->modelId;
         s32 motionGroup = cb->motionGroupId;
         int cue_type;
@@ -734,33 +734,33 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
                 cb->bindEffectPending = 0;
                 cb->appearMotionFlag = 4;
             } else {
-                btlgetdata.present[b] = 1;
+                btlgetdata.present[incoming] = 1;
                 if (mode < 0) {
                     cb->participation.bytes.fA8B = 0;
                     cb->f1A = 0;
                     cue_type = ATTACH_NONE;
                     msSetChrBodyHit(cb, 3, 1);
                     MsSetDirThetaMode(cb);
-                    MsStatusEffectCheck(b);
+                    MsStatusEffectCheck(incoming);
                 } else {
                     cb->normalCalc.bytes.temporary = 1;
                     cue_type = ATTACH_SWITCHED_PLAYER;
                 }
             }
         }
-        MsBtlReadCueRegist(READ_WEAPON_BANK, b, b, 0, ATTACH_NONE);
-        MsBtlReadCueRegist(READ_MODEL, b, b, modelId, ATTACH_NONE);
-        MsBtlReadCueRegist(READ_MOTION_GROUP, b, b, motionGroup, cue_type);
-        MsBtlReadCueRegistChrWeapon(b, 3);
-        if (a != 0xFF && mode >= 0) {
+        MsBtlReadCueRegist(READ_WEAPON_BANK, incoming, incoming, 0, ATTACH_NONE);
+        MsBtlReadCueRegist(READ_MODEL, incoming, incoming, modelId, ATTACH_NONE);
+        MsBtlReadCueRegist(READ_MOTION_GROUP, incoming, incoming, motionGroup, cue_type);
+        MsBtlReadCueRegistChrWeapon(incoming, 3);
+        if (outgoing != 0xFF && mode >= 0) {
             cb->params.commandInputActive = 1;
-            MsInsertInputCue(b, 0, 1, 0, a, inputPriority);
+            MsInsertInputCue(incoming, 0, 1, 0, outgoing, inputPriority);
         }
     }
-    return b;
+    return incoming;
 }
 
-void MsExchangeSummon(int a, int b) {
+void MsExchangeSummon(int summoner, int aeon) {
     int j;
     int i;
 
@@ -775,26 +775,26 @@ void MsExchangeSummon(int a, int b) {
     for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 id = btl.activeParty[i];
         btl.savedParty[i] = id;
-        if (id != a && id != 0xFF) {
+        if (id != summoner && id != 0xFF) {
             MsExchangeChr(id, 0xFF, 0, 0);
         }
     }
-    MsGetChr(b)->params.summonerId = a;
-    if ((u32)(b - BTL_MAGUS_FIRST) < 3) {
-        MsExchangeChr(a, b, 1, 0);
+    MsGetChr(aeon)->params.summonerId = summoner;
+    if ((u32)(aeon - BTL_MAGUS_FIRST) < 3) {
+        MsExchangeChr(summoner, aeon, 1, 0);
         i = 0;
         for (j = BTL_MAGUS_FIRST; j <= BTL_MAGUS_LAST; j++, i++) {
             g_BtlParty[i] = j;
-            if (j != b) {
-                MsGetChr(j)->params.summonerId = a;
+            if (j != aeon) {
+                MsGetChr(j)->params.summonerId = summoner;
                 MsExchangeChr(0xFF, j, 1, 0);
             }
         }
     } else {
-        MsExchangeChr(a, b, 1, 0);
+        MsExchangeChr(summoner, aeon, 1, 0);
     }
     MsChangeMonsterDir();
-    MsInsertChrCommand(b, a, SUMMON_ENTER);
+    MsInsertChrCommand(aeon, summoner, SUMMON_ENTER);
 }
 
 void MsEscapeAll(void) {
@@ -814,55 +814,55 @@ void MsEscapeAll(void) {
     }
 }
 
-s32 MsInsertScriptCommand(int id, int a, int h) {
+s32 MsInsertScriptCommand(int id, int afterId, int command) {
     BattleCommand e;
     MsGetChr(id)->fAB2 = 0;
     MsStructClear(&e, sizeof(e));
     e.actionCount = 1;
-    e.actions[0].commandIds[0] = h;
+    e.actions[0].commandIds[0] = command;
     e.actions[0].targets = btl.scriptTargets;
     e.actionIndex = 0;
     e.actions[0].commandIds[1] = 0;
-    MsInsertInputCue(id, 0, 0, 0, a, 1);
-    MsInsertCommandCue(id, &e, 8, 0, 0, 0, a);
+    MsInsertInputCue(id, 0, 0, 0, afterId, 1);
+    MsInsertCommandCue(id, &e, 8, 0, 0, 0, afterId);
     return btl.scriptTargets;
 }
 
-int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
+int MsGetSummonMagicEffect(int id, int cmd, int mode, int *outKind, int *outLowerMusic) {
     const SummonEffects *p = &g_BtlEffectTables.summons[id - BTL_VALEFOR];
-    int val_a;
-    int val_b;
+    int kind;
+    int lowerMusic;
     int ret = 0;
-    val_a = 0;
-    val_b = 0;
+    kind = 0;
+    lowerMusic = 0;
 
     switch (mode) {
     case SUMMON_ENTER:
         if (((g_SaveMenu.options.flags >> SAVE_OPTION_FULL_MAGIC_EFFECT) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
             ret = p->first.magicEffect;
-            val_b = p->first.lowerMusic;
+            lowerMusic = p->first.lowerMusic;
         } else {
             ret = p->repeat.magicEffect;
-            val_b = p->repeat.lowerMusic;
+            lowerMusic = p->repeat.lowerMusic;
         }
-        val_a = 1;
+        kind = 1;
         break;
     case SUMMON_DISMISS:
         ret = p->dismiss.magicEffect;
-        val_b = p->dismiss.lowerMusic;
-        val_a = 3;
+        lowerMusic = p->dismiss.lowerMusic;
+        kind = 3;
         break;
     case SUMMON_DEATH:
         ret = p->death.magicEffect;
-        val_b = p->death.lowerMusic;
-        val_a = 2;
+        lowerMusic = p->death.lowerMusic;
+        kind = 2;
         break;
     }
-    if (out_a != 0) {
-        *out_a = val_a;
+    if (outKind != 0) {
+        *outKind = kind;
     }
-    if (out_b != 0) {
-        *out_b = val_b;
+    if (outLowerMusic != 0) {
+        *outLowerMusic = lowerMusic;
     }
     return ret;
 }
@@ -1032,9 +1032,9 @@ void MsExchangePlayer(int summonId) {
     }
 }
 
-int MsCommandKindMode(int a, BattleActionData *p) {
+int MsCommandKindMode(int id, BattleActionData *p) {
     int r = 1;
-    if (a == BTL_YUNA || a == BTL_LULU) {
+    if (id == BTL_YUNA || id == BTL_LULU) {
         u32 f = p->flags;
         if ((f >> 20) & 1) {
             r = 0;
@@ -1167,31 +1167,31 @@ int MsGetMagicEffNum(int id, int cmd, BattleActionData *p) {
     /* Localized reels each have a land and underwater effect. */
     if (p->overdriveKind == BTL_OD_ELEMENT_REELS || p->overdriveKind == BTL_OD_ATTACK_REELS ||
         p->overdriveKind == BTL_OD_STATUS_REELS || p->overdriveKind == BTL_OD_AUROCHS_REELS) {
-        int sp0[2];
+        int reelEffects[2];
         switch (FFXGetLang()) {
         case 2:
-            sp0[0] = 0x2B3;
-            sp0[1] = 0x2B4;
+            reelEffects[0] = 0x2B3;
+            reelEffects[1] = 0x2B4;
             break;
         case 0:
         case 3:
-            sp0[0] = 0x2B9;
-            sp0[1] = 0x2BA;
+            reelEffects[0] = 0x2B9;
+            reelEffects[1] = 0x2BA;
             break;
         case 4:
-            sp0[0] = 0x2B7;
-            sp0[1] = 0x2B8;
+            reelEffects[0] = 0x2B7;
+            reelEffects[1] = 0x2B8;
             break;
         case 5:
-            sp0[0] = 0x2B5;
-            sp0[1] = 0x2B6;
+            reelEffects[0] = 0x2B5;
+            reelEffects[1] = 0x2B6;
             break;
         default:
-            sp0[0] = p->magicEffect[0];
-            sp0[1] = p->magicEffect[1];
+            reelEffects[0] = p->magicEffect[0];
+            reelEffects[1] = p->magicEffect[1];
             break;
         }
-        res = sp0[idx];
+        res = reelEffects[idx];
     } else
 #endif
     {
