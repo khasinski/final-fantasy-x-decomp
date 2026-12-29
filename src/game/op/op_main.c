@@ -335,7 +335,7 @@ void op_loop_end_ffx(void)
         char *p;
 
         p = buf + sprintf(buf, g_OpLoopEndOverlayMsg);
-        cue = op_oef2_sound_cue_check(0xFFFF);
+        cue = op_oef2_sound_cue_check(OEF2_OVERLAY_MASK);
         if (cue != 0) {
             p += sprintf(p, g_OpLoopEndSoundWaitMsg);
             p += sprintf(p, g_OpLoopEndSepCountFmt, g_OpOef2SoundQueue.count);
@@ -354,7 +354,7 @@ void op_loop_end_ffx(void)
                 }
             }
         }
-        if (op_oef2_tex_clut_cue_check(0xFFFF) != 0) {
+        if (op_oef2_tex_clut_cue_check(OEF2_OVERLAY_MASK) != 0) {
             p += sprintf(p, g_OpLoopEndTextureWaitMsg);
         }
         if (g_OpSysFlags.b[OP_SYS_PRAY_WAIT] != 0) {
@@ -663,12 +663,7 @@ enum {
     CUE_WAIT_WAVE = 3
 };
 
-enum {
-    CUE_ADDRESS_FLOOR = 0x100000,
-    CUE_VOLUME_MAX = 127,
-    CUE_VOLUME_UNITY = 256,
-    CUE_PAN_CENTER = 64
-};
+enum { CUE_ADDRESS_FLOOR = 0x100000 };
 
 #define CUE_STREAM_PENDING ((Oef2SoundCue *)-1)
 
