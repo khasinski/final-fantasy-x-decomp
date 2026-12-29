@@ -383,3 +383,53 @@ In `tk_name.c` the fixed-column path reserves an output register for
 the offset. The variable-column path only needs the plate in memory.
 The two alternatives avoid reading an uninitialized offset. Each build
 still emits one empty asm statement here.
+
+## Batch 3 · ATEL and field
+
+From `4a22c88be8`, the 30 files cover every ATEL and Sphere Grid unit
+with a hit in the ten counters, plus related command and setup code.
+The ten counters fell from **378 to 61**. All **139** Args matches
+are gone. Minutes include local checks and overlap across contributors.
+
+| File under src/game | Lines | Offsets | Pointers | func_ | D_ | temp_ | var_ | phi_ | goto | Pins | Barriers | Args | Min | Finding or constraint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| atel/atel_actor.c | 1009 → 1013 | – | – | 2 → 1 | 22 → 0 | 11 → 0 | 9 → 0 | – | – | – | 2 → 2 | – | 7 | Error checks need separate branches and a shared return. No caller identifies the float at 0x28. |
+| atel/atel_actor_work.c | 98 → 96 | – | – | – | – | – | – | – | – | – | – | – | 1 | Compact triggers use smaller work areas. Simplified choice bounds. |
+| atel/atel_battle.c | 1640 → 1654 | – | – | 4 → 2 | – | 3 → 0 | – | – | 1 → 1 | 1 → 1 | – | 6 → 0 | 8 | Music fallthrough changes two instructions. Sep28 needs s3. Two calls to an empty sound hook. |
+| atel/atel_callback.c | 107 → 107 | – | – | – | – | – | – | – | – | – | – | 2 → 0 | 1 | The last queue entry holds the null callback. |
+| atel/atel_cmd_bind.c | 935 → 943 | – | – | 4 → 4 | – | 10 → 0 | 6 → 0 | – | – | – | – | – | 2.5 | Shared attachment slots. Four dispatch entries still lack a proven purpose. |
+| atel/atel_cmd_config.c | 177 → 179 | – | – | – | – | – | – | – | – | – | – | – | 2 | Sep28 reloads the attachment after logging. Options 14–15 select the grid. |
+| atel/atel_cmd_control.c | 482 → 505 | – | – | 2 → 2 | – | – | – | – | – | 3 → 3 | – | – | 4 | Line endpoints need f22 and two v0 bindings. Only writes are known for 0x44 and 0x4c. |
+| atel/atel_cmd_display.c | 85 → 90 | – | – | – | – | – | – | – | – | – | – | – | 1 | Display offsets, fade length and map entrance coordinates. |
+| atel/atel_cmd_field.c | 2463 → 2528 | – | – | 2 → 2 | 4 → 4 | – | 14 → 0 | – | – | – | – | 14 → 0 | 15 | Named 19 primer scan states. Natives 0221 and 0222 index two unidentified word tables. |
+| atel/atel_cmd_interact.c | 538 → 515 | – | – | – | – | – | – | – | – | – | – | 10 → 0 | 2.5 | Shared affection limits and equipment slot IDs. |
+| atel/atel_cmd_msg.c | 340 → 342 | – | – | – | – | – | – | – | – | – | – | – | 2 | Native 0067 pushes width and height from a packed size. |
+| atel/atel_cmd_music.c | 206 → 212 | – | – | – | – | – | – | – | – | – | – | – | 2 | Corrected three map switches using their setters and draw order. |
+| atel/atel_cmd_screen.c | 164 → 164 | – | – | 1 → 1 | – | – | – | – | – | – | – | – | 1 | Shared fade colors. Empty hook before 4000. |
+| atel/atel_cmd_turn.c | 94 → 97 | – | – | – | – | – | – | – | – | – | – | – | 2 | Yaw sign and half-turn threshold select one of four motions. |
+| atel/atel_ctrl.c | 988 → 988 | – | – | – | – | – | – | – | – | 1 → 0 | – | 13 → 0 | 4 | Named setup fields and window states. Removed a Sep28 pin. |
+| atel/atel_debug_items.c | 179 → 180 | – | – | – | – | – | – | – | – | – | – | – | 3 | Reusing the file ID for the buffer preserves s3 and s4. |
+| atel/atel_event.c | 1387 → 1392 | – | – | 8 → 8 | 16 → 2 | – | – | – | – | – | – | – | 4 | Capture columns need byte strides. Empty hooks, a debug thunk, a sound stub and a cleared pair remain. |
+| atel/atel_event_actor.c | 233 → 223 | – | – | – | – | 12 → 0 | – | – | – | – | – | 8 → 0 | 3 | A save area is a single ID or a list. Sharing a0 preserves the delay slot. |
+| atel/atel_field.c | 1157 → 1157 | – | – | 2 → 1 | – | 7 → 0 | 5 → 0 | – | – | – | – | – | 6 | Sep28 confirms the PC trace. Direct attachment indexing moves the shift. Empty sound hook. |
+| atel/atel_map.c | 1031 → 1028 | – | – | – | – | – | – | – | – | 1 → 1 | – | – | 6 | Sep28 swaps v0 and v1 in the retained sound lookup. Both cache branches survive. |
+| atel/atel_native.c | 565 → 572 | – | – | – | – | – | – | – | – | 1 → 1 | – | 4 → 0 | 3 | Sep28 keeps the expected HDD status in s1 across configuration calls. |
+| atel/atel_script.c | 2675 → 2731 | – | – | – | – | – | – | – | 8 → 8 | 2 → 2 | 1 → 1 | 10 → 0 | 14 | Wait rechecks, breakpoint dispatch and shared exits constrain branches. Pins keep stack and constant offsets live. |
+| atel/atel_shape.c | 388 → 372 | – | – | – | – | – | – | – | – | – | – | 2 → 0 | 3 | Shared sprite bounds. Red and green clamp in place to preserve argument registers. |
+| atel/atel_signal.c | 698 → 709 | – | – | – | – | 47 → 0 | – | – | – | – | – | 8 → 0 | 4 | Shared signal priorities, wait policies and encounter gates. |
+| atel/atel_text.c | 54 → 56 | – | – | 2 → 2 | – | – | – | – | – | – | – | – | 1.5 | JP has one table with two offsets and two empty hooks. |
+| abm/abmap_2d.c | 703 → 716 | – | – | 3 → 3 | – | – | – | – | – | – | – | 17 → 0 | 5 | Named particle transforms and selection inputs. Three empty hooks. |
+| abm/abmap_data.c | 1283 → 1303 | – | 1 → 0 | – | 76 → 0 | – | – | – | – | – | – | 26 → 0 | 8 | Named grid textures, icons, starting nodes and stat records. |
+| abm/abmap_draw.c | 2209 → 2209 | 6 → 0 | 4 → 0 | 1 → 1 | 18 → 0 | – | – | – | 3 → 3 | 1 → 1 | 1 → 1 | 6 → 0 | 14 | Loop entries and animation share branches. Halo draw needs a1 and a barrier. One libgcc call. |
+| abm/abmap_main.c | 1993 → 2024 | – | 5 → 0 | – | 42 → 0 | – | – | – | 3 → 3 | – | – | 6 → 0 | 11 | Removed 15 precision directives. Three jumps and work-relative indexing preserve code layout. |
+| abm/nkz_balance.c | 387 → 400 | – | – | – | – | – | – | – | – | – | – | 7 → 0 | 3 | Fury spell indices, equipment price inputs and growth costs. |
+| Total | 24268 → 24505 | 6 → 0 | 10 → 0 | 31 → 27 | 178 → 6 | 90 → 0 | 34 → 0 | – | 15 → 15 | 10 → 9 | 4 → 4 | 139 → 0 | 143.5 | |
+
+The Sep28 trace identifies native 021d as equipping Brotherhood. The
+event sound table shares its record layout with the retained SEP list.
+Underwater scaling applies to volume. Fade duration is passed separately.
+
+Outside these totals, the Save and Load screens now follow the card
+operation names. Inventory limits and table selectors live in
+`inventory_ids.h`. TK startup and menu control use the shared save and
+input fields. The effect and debug units follow the new symbol names.
