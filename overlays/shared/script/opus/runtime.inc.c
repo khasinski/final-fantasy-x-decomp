@@ -1,41 +1,45 @@
+/* The part of an overlay that runs its Opus program: its own pool, up to 64 particles and the callbacks of the pool.
+ * OPUS_RUNTIME_BOOTS: with the function that starts the program and the one that prepares a particle slot.
+ * OPUS_RUNTIME_KEEPS_VRAM: the includer has an init that does not clear video memory.
+ * OPUS_RUNTIME_NO_SHUTDOWN: the includer has a shutdown of its own. */
 #include "ffx/particle_step.h"
 #include "shared/particle/particle_bindings.h"
 #include "runtime.h"
 
 #ifdef FFX_EFFECT_QUIET_RUNTIME
-#define V6_RT0_PRINT(message) ((void)0)
+#define OPUS_RUNTIME_PRINT(message) ((void)0)
 #elif defined(FFX_EFFECT_JP_STDIO)
 extern int printf(const char *, ...);
-#define V6_RT0_PRINT printf
+#define OPUS_RUNTIME_PRINT printf
 #else
-#define V6_RT0_PRINT DebugPrintf
+#define OPUS_RUNTIME_PRINT DebugPrintf
 #endif
 
-#ifdef V6_RT0_FN_INIT
-extern OpusCallbacks V6_RT0_VT50;
+#ifndef OPUS_RUNTIME_KEEPS_VRAM
+extern OpusCallbacks g_overlay_header;
 #endif
-#ifdef V6_RT0_FN_INIT_SLOT
-extern T6_PrOps *V6_RT0_PR_OPS[];
+#ifdef OPUS_RUNTIME_BOOTS
+extern T6_PrOps *g_particle_prop_ops_tbl[];
 #endif
-extern PartPointers V6_RT0_PART_PTRS;
-extern char V6_RT0_ERR_MEM[];
-extern char V6_RT0_ERR_SLOT[];
-extern HeapCfg *V6_RT0_CFGS[64];
-extern HeapCfg *V6_RT0_SAVED_CFGS[64];
-extern int V6_RT0_KEYS[64];
-extern Slot80 V6_RT0_SLOTS[64];
-extern HeapMgr V6_RT0_HEAP;
-#ifdef V6_RT0_FN_BOOT
-extern Oef2Hdr V6_RT0_OEF2_HDR;
-extern u8 V6_RT0_OEF2_END[];
+extern PartPointers g_part_pointers;
+extern char g_msg_opus_packet_overflow[];
+extern char g_msg_no_free_slot[];
+extern HeapCfg *g_particle_cfgs[64];
+extern HeapCfg *g_saved_particle_cfgs[64];
+extern int g_particle_slot_keys[64];
+extern Slot80 g_particle_slots[64];
+extern HeapMgr g_particle_heap_mgr;
+#ifdef OPUS_RUNTIME_BOOTS
+extern Oef2Hdr g_effect_oef2;
+extern u8 g_work_mem[];
 
 OpusPool *opu_init(int poolKind, u16 *entryPc, Oef2Hdr *effect, OpusPool *pool, int capacity, int unused, int effectKey);
 #endif
 
-void V6_RT0_FN_RESET(int a);
+void opus_ovl_part_reset_all(int a);
 
-#ifdef V6_RT0_FN_INIT
-void V6_RT0_FN_INIT(OpusPool *o)
+#ifndef OPUS_RUNTIME_KEEPS_VRAM
+void opus_ovl_init(OpusPool *o)
 {
     Slot80 *s;
     int i;
@@ -52,26 +56,26 @@ void V6_RT0_FN_INIT(OpusPool *o)
             hw->resourceMask = saved;
         }
     }
-    o->callbacks = &V6_RT0_VT50;
-    s = V6_RT0_SLOTS;
+    o->callbacks = &g_overlay_header;
+    s = g_particle_slots;
     for (i = 0; i < 64; i++) {
         memset(s, 0, sizeof(Slot80));
         s->slotIndex = i;
         s++;
-        V6_RT0_KEYS[i] = 0;
+        g_particle_slot_keys[i] = 0;
     }
     for (i = 63; i >= 0; i--) {
-        V6_RT0_CFGS[i] = 0;
+        g_particle_cfgs[i] = 0;
     }
-    memset(&V6_RT0_HEAP, 0, sizeof(HeapMgr));
+    memset(&g_particle_heap_mgr, 0, sizeof(HeapMgr));
     o->slots.memory = (u8 *)o + 0x21200;
 }
-#elif defined(V6_RT0_FN_INIT_DECL)
-void V6_RT0_FN_INIT_DECL(OpusPool *o);
+#else
+void opus_ovl_init_no_vram_clear(OpusPool *o);
 #endif
 
-#ifdef V6_RT0_FN_SHUTDOWN
-void V6_RT0_FN_SHUTDOWN(void)
+#ifndef OPUS_RUNTIME_NO_SHUTDOWN
+void opus_ovl_shutdown(void)
 {
     V6MirrorState *d = &g_OpRuntimeState;
 
@@ -85,11 +89,11 @@ void V6_RT0_FN_SHUTDOWN(void)
 }
 #endif
 
-void V6_RT0_FN_NOOP1(void)
+void opus_ovl_callback08_stub(void)
 {
 }
 
-void V6_RT0_FN_STEP(void)
+void opus_ovl_run_before(void)
 {
     OpusPool *o = g_OpusPools[1];
     u16 startTime = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
@@ -103,13 +107,13 @@ void V6_RT0_FN_STEP(void)
     if (o->packetBase == 0) {
         g_OpEffectPacketCursor = o->packetCursor;
     } else if (o->packetBase != o->packetCursor) {
-        V6_RT0_PRINT(V6_RT0_ERR_MEM);
+        OPUS_RUNTIME_PRINT(g_msg_opus_packet_overflow);
         func_002EA328(1);
     }
     g_OpEffectRunBeforeTime = *(volatile u32 *)0x10000000 - startTime; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 }
 
-void V6_RT0_FN_DRAW(void)
+void opus_ovl_run_after(void)
 {
     OpusPool *o = g_OpusPools[1];
     u16 startTime = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
@@ -135,11 +139,11 @@ void V6_RT0_FN_DRAW(void)
     }
 }
 
-void V6_RT0_FN_NOOP2(void)
+void opus_ovl_callback3c_stub(void)
 {
 }
 
-void V6_RT0_FN_POST(void)
+void opus_ovl_run_post(void)
 {
     OpusPool *o = g_OpusPools[1];
 
@@ -155,46 +159,46 @@ void V6_RT0_FN_POST(void)
     }
 }
 
-void V6_RT0_FN_START(ScriptSub *o)
+void opus_ovl_part_start(ScriptSub *o)
 {
     HeapCfg *c;
     s16 i;
     int key;
 
     c = o->data.particle.config;
-    BindParticleResources(&V6_RT0_HEAP, c);
-    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     key = (o->resourceIndex << 16) + o->serial;
     for (i = 0; i < 64; i++) {
-        if (V6_RT0_KEYS[i] == key) {
+        if (g_particle_slot_keys[i] == key) {
             goto found; /* goto: search hit: skip free-slot scan and error path */
         }
     }
     for (i = 0; i < 64; i++) {
-        if (V6_RT0_KEYS[i] == 0) {
+        if (g_particle_slot_keys[i] == 0) {
             goto alloc; /* goto: search hit: skip error path and free step */
         }
     }
-    V6_RT0_PRINT(V6_RT0_ERR_SLOT);
+    OPUS_RUNTIME_PRINT(g_msg_no_free_slot);
     func_002EA328(1);
 found:
-    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
-    _pppAllFreePObject(&V6_RT0_SLOTS[i]);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    _pppAllFreePObject(&g_particle_slots[i]);
 alloc:
-    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
-    V6_RT0_KEYS[i] = key;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    g_particle_slot_keys[i] = key;
     {
         Slot80 **particle = &o->work.particle;
-        *particle = &V6_RT0_SLOTS[i];
+        *particle = &g_particle_slots[i];
     }
-    _pppStartPart(&V6_RT0_SLOTS[i], 0x1000, PARTICLE_PART(o->data.particle.config->parts, o->data.particle.partIndex), 1);
+    _pppStartPart(&g_particle_slots[i], 0x1000, PARTICLE_PART(o->data.particle.config->parts, o->data.particle.partIndex), 1);
 }
 
-int V6_RT0_FN_RUN(ScriptSub *o)
+int opus_ovl_part_run(ScriptSub *o)
 {
     Slot80 *s = o->work.particle;
     HeapCfg *c = o->data.particle.config;
-    HeapMgr *m = &V6_RT0_HEAP;
+    HeapMgr *m = &g_particle_heap_mgr;
     int r;
 
     g_PppCurrentHeapMgr = m;
@@ -202,60 +206,60 @@ int V6_RT0_FN_RUN(ScriptSub *o)
     r = _pppRunPart(s, PARTICLE_STEP_CALLBACKS);
     if (r != 0) {
         g_PppCurrentHeapMgr = m;
-        V6_RT0_KEYS[s->slotIndex] = 0;
+        g_particle_slot_keys[s->slotIndex] = 0;
         _pppAllFreePObject(s);
     }
     return r;
 }
 
-void V6_RT0_FN_PUSH(void)
+void opus_ovl_part_push_cfgs(void)
 {
     int i;
 
     for (i = 0; i < 64; i++) {
-        V6_RT0_SAVED_CFGS[i] = V6_RT0_CFGS[i];
+        g_saved_particle_cfgs[i] = g_particle_cfgs[i];
     }
-    V6_RT0_FN_RESET(0);
+    opus_ovl_part_reset_all(0);
 }
 
-void V6_RT0_FN_POP(void)
+void opus_ovl_part_pop_cfgs(void)
 {
     int i;
 
     for (i = 0; i < 64; i++) {
-        V6_RT0_CFGS[i] = V6_RT0_SAVED_CFGS[i];
+        g_particle_cfgs[i] = g_saved_particle_cfgs[i];
     }
 }
 
-void V6_RT0_FN_RESET(int a)
+void opus_ovl_part_reset_all(int a)
 {
     int i;
     int j;
 
-    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     for (i = 63; i >= 0; i--) {
-        V6_RT0_CFGS[i] = 0;
+        g_particle_cfgs[i] = 0;
     }
     for (j = 0; j < 64; j++) {
-        if (V6_RT0_KEYS[j] != 0) {
-            V6_RT0_KEYS[j] = 0;
-            g_PppCurrentHeapMgr = &V6_RT0_HEAP;
-            _pppAllFreePObject(&V6_RT0_SLOTS[j]);
+        if (g_particle_slot_keys[j] != 0) {
+            g_particle_slot_keys[j] = 0;
+            g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+            _pppAllFreePObject(&g_particle_slots[j]);
         }
     }
 }
 
-int V6_RT0_FN_STOP(ScriptSub *o)
+int opus_ovl_part_free(ScriptSub *o)
 {
     if (o->drawSelector == OPUS_PARTICLE_DRAW) {
         Slot80 **particle = &o->work.particle;
         Slot80 *s = *particle;
         if (s != 0) {
-            HeapMgr *m = &V6_RT0_HEAP;
+            HeapMgr *m = &g_particle_heap_mgr;
 
             g_PppCurrentHeapMgr = m;
             _pppAllFreePObject(s);
-            V6_RT0_KEYS[s->slotIndex] = 0;
+            g_particle_slot_keys[s->slotIndex] = 0;
             *particle = 0;
             o->drawSelector = 0;
         }
@@ -263,7 +267,7 @@ int V6_RT0_FN_STOP(ScriptSub *o)
     NO_RESULT;
 }
 
-void V6_RT0_FN_UNLOAD(Oef2Hdr *res)
+void opus_ovl_part_unload_oef2(Oef2Hdr *res)
 {
     int i;
     int j;
@@ -273,17 +277,17 @@ void V6_RT0_FN_UNLOAD(Oef2Hdr *res)
         p = op_oef2_a_get(res, OEF2_TABLE_PARTICLES, i);
         if (p != 0) {
             for (j = 0; j < 64; j++) {
-                if (V6_RT0_CFGS[j] == p) {
-                    V6_RT0_CFGS[j] = 0;
+                if (g_particle_cfgs[j] == p) {
+                    g_particle_cfgs[j] = 0;
                 }
             }
         }
     }
 }
 
-void V6_RT0_FN_INIT_HEAP(OpusPool *o)
+void opus_ovl_part_init_heap(OpusPool *o)
 {
-    HeapMgr *m = &V6_RT0_HEAP;
+    HeapMgr *m = &g_particle_heap_mgr;
 
     if (m->res == 0) {
         pppInitEnv(m, 0, o->buffer, o->bufferSize);
@@ -293,16 +297,16 @@ void V6_RT0_FN_INIT_HEAP(OpusPool *o)
     }
 }
 
-void V6_RT0_FN_BIND(ScriptWork *work, void *context)
+void opus_ovl_part_bind_data(ScriptWork *work, void *context)
 {
-    bindPartData(&V6_RT0_PART_PTRS, work, context);
+    bindPartData(&g_part_pointers, work, context);
 }
 
-void V6_RT0_FN_NOOP3(void)
+void opus_ovl_callback64_stub(void)
 {
 }
 
-int V6_RT0_FN_FIND_CFG(void *target)
+int opus_ovl_part_find_cfg(void *target)
 {
     Oef2Hdr *res = g_OpusHandlePool.ovl;
     int i;
@@ -317,49 +321,49 @@ int V6_RT0_FN_FIND_CFG(void *target)
     return -1;
 }
 
-#ifdef V6_RT0_FN_BOOT
-void V6_RT0_FN_BOOT(int effectKey)
+#ifdef OPUS_RUNTIME_BOOTS
+void opus_ovl_boot(int effectKey)
 {
     HwRegs2008250 *hw = &g_OpDebugControls;
-    OpusPool *pool = (OpusPool *)V6_RT0_OEF2_END;
+    OpusPool *pool = (OpusPool *)g_work_mem;
     Oef2Hdr *h;
 
     if (g_OpDebugMode == 0) {
-        (&g_OpusHandlePool)->ovl = &V6_RT0_OEF2_HDR;
+        (&g_OpusHandlePool)->ovl = &g_effect_oef2;
     } else if (hw->resourceMask & OP_TEST_EXTRA) {
         (&g_OpusHandlePool)->ovl = hw->extra.header;
     } else {
-        (&g_OpusHandlePool)->ovl = &V6_RT0_OEF2_HDR;
+        (&g_OpusHandlePool)->ovl = &g_effect_oef2;
     }
     h = (&g_OpusHandlePool)->ovl;
     op_oef2_set2(h);
-#ifdef V6_RT0_FN_INIT
-    V6_RT0_FN_INIT(opu_init(1, op_oef2_a_get(h, OEF2_TABLE_SCRIPTS, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
+#ifndef OPUS_RUNTIME_KEEPS_VRAM
+    opus_ovl_init(opu_init(1, op_oef2_a_get(h, OEF2_TABLE_SCRIPTS, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
 #else
-    V6_RT0_FN_INIT_DECL(opu_init(1, op_oef2_a_get(h, OEF2_TABLE_SCRIPTS, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
+    opus_ovl_init_no_vram_clear(opu_init(1, op_oef2_a_get(h, OEF2_TABLE_SCRIPTS, 0), h, pool, OPUS_RESIDENT_CAPACITY, 0, effectKey));
 #endif
 }
 #endif
 
-#ifdef V6_RT0_FN_INIT_SLOT
+#ifdef OPUS_RUNTIME_BOOTS
 /* Counterpart of op_part_fp_init for the particles of an overlay. Called through the pool callbacks, which return int;
  * the value is left open after the first test (compare OpusPoolCallbacks in ffx/types_op.h). */
-int V6_RT0_FN_INIT_SLOT(ScriptSub *o)
+int opus_ovl_part_init_slot(ScriptSub *o)
 {
     HeapCfg *c = o->data.particle.config;
     int slot;
 
-    BindParticleResources(&V6_RT0_HEAP, c);
-    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
-    slot = V6_RT0_FN_FIND_CFG(o->data.particle.config);
+    BindParticleResources(&g_particle_heap_mgr, c);
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
+    slot = opus_ovl_part_find_cfg(o->data.particle.config);
     if (slot < 0) {
         return slot;
     }
-    if (V6_RT0_CFGS[slot] == 0) {
-        V6_RT0_CFGS[slot] = o->data.particle.config;
-        _pppInitData(o->data.particle.config, V6_RT0_PR_OPS[slot]);
+    if (g_particle_cfgs[slot] == 0) {
+        g_particle_cfgs[slot] = o->data.particle.config;
+        _pppInitData(o->data.particle.config, g_particle_prop_ops_tbl[slot]);
     }
 }
 #endif
 
-#undef V6_RT0_PRINT
+#undef OPUS_RUNTIME_PRINT

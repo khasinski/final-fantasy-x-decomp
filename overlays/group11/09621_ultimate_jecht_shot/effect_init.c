@@ -45,9 +45,9 @@ s32 jecht_shot_init(int id)
         g_screen_blur.fade.targetColor[0] = g_screen_blur.fade.targetColor[1] = g_screen_blur.fade.targetColor[2] = 128.0f;
     g_screen_blur.fade.currentColor[3] = g_screen_blur.fade.targetColor[3] = 0.0f;
     g_screen_blur.fade.targetScalar = g_screen_blur.fade.currentScalar = 1.0f;
-    op_oef2_set2(D_01B00708);
+    op_oef2_set2(g_effect_oef2);
     op_oef2_set2(g_tex_se_oef2);
-    g_particle_cfg = (EgoPartRes *)P8ParticleConfig(D_01B00708, 0);
+    g_particle_cfg = (EgoPartRes *)P8ParticleConfig(g_effect_oef2, 0);
     _pppInitData(&g_particle_cfg->config, &g_particle_prop_ops);
     pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg->config, g_work_mem, 0x00100000);
     op_oef2_tex_clut_cue_multi(g_tex_se_oef2, 0, 10, 2);

@@ -1,7 +1,7 @@
 #include "scene.h"
 
-extern const P8MotCmd D_01B00620[];
-extern const P8MotCmd D_01B00630[];
+extern const P8MotCmd g_return_turn_up_motion_cmds[];
+extern const P8MotCmd g_return_turn_down_motion_cmds[];
 
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
@@ -13,9 +13,9 @@ void slice_dice_return_start(TargetMotion_09492 *motion)
     slice_dice_compute_dash_path(motion);
     angle = angle_unwrap_signed(motion->initialRotation[1], motion->targetRotation[1]);
     if (motion->initialRotation[1] <= angle) {
-        commands = D_01B00620;
+        commands = g_return_turn_up_motion_cmds;
     } else {
-        commands = D_01B00630;
+        commands = g_return_turn_down_motion_cmds;
     }
     effect_motion_seq_init(-1, &g_motion_seq, commands);
     effect_target_get_pos(-1, motion->start, 0);

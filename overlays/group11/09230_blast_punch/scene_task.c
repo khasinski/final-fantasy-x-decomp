@@ -49,13 +49,13 @@ extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern EgoSe g_fist_launch_se[3];
 extern EgoTgts g_target_group;
-extern EgoBonePos D_01B01000;
-extern EgoChrPos2 D_01B01050;
+extern EgoBonePos g_fist_bone_pos;
+extern EgoChrPos2 g_target_center_pos;
 extern EgoVec g_fist_bone_vecs[6];
 extern EgoGoTgt g_fist_flight;
 extern EgoIVec g_fist_bone_rot[2];
 extern EgoSpinVec g_fist_spins[2];
-extern BlastPunchLookAng D_01B01330;
+extern BlastPunchLookAng g_hit_look_ang;
 extern EgoStdMat g_fist_flight_part_mat[3];
 extern EgoBoneMat g_fist_bone_mat;
 extern EgoStdMat g_fist_bone_mat_copy;
@@ -254,12 +254,12 @@ again:
     case 20:
         if (g_fist_flight.finished) {
             EgoTgts *tgts = &g_target_group;
-            BlastPunchLookAng *lookAng = &D_01B01330;
+            BlastPunchLookAng *lookAng = &g_hit_look_ang;
             EgoIVec *rot = &g_fist_bone_rot[1];
             EgoStdMat *mat = &g_fist_flight_part_mat[1];
             EgoVec *scale = &g_fist_bone_vecs[3];
-            EgoChrPos2 *chrPos = &D_01B01050;
-            EgoBonePos *bonePos = &D_01B01000;
+            EgoChrPos2 *chrPos = &g_target_center_pos;
+            EgoBonePos *bonePos = &g_fist_bone_pos;
             EgoNdPart *part = &g_hit_part;
 
             ego_bone_pos_init(bonePos, &g_scene_root, MsGetChrHandle(g_caster_id), 0x63);

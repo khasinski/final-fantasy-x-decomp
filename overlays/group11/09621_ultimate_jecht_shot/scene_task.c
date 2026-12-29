@@ -196,7 +196,7 @@ again:
 
                     count = 0;
                     index = 0;
-                    vec_copy(&c.base, &D_01B00900);
+                    vec_copy(&c.base, &g_root_pos_v);
                     c.sum.x = 0.0f;
                     c.sum.y = 0.0f;
                     c.sum.z = 0.0f;
@@ -272,7 +272,7 @@ again:
                 ego_part_free(&w->leftGlow);
             }
             ego_part_stop(&w->leftGlow);
-            op_oef2_tex_clut_cue_multi(D_01B00708, 0, 1, 2);
+            op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1, 2);
             w->state++;
         }
         break;
@@ -312,7 +312,7 @@ again:
         break;
     }
     if (w->state >= 60 && w->state < 10000) {
-        sceVu0CopyVector(&w->position.v, &D_01B00D10);
+        sceVu0CopyVector(&w->position.v, &g_camera_pos);
     }
     w->time++;
     w->timer--;

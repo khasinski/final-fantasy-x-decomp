@@ -866,7 +866,7 @@
       "g_ego_packet_ptr": "0x01B00048",
       "g_ego_camera_mtx": "0x01B00A40",
       "g_ego_screen_mtx": "0x01B00A80",
-      "D_01B19720": "0x01B19720"
+      "g_fan_offset_y": "0x01B19720"
     }
   }
 ]

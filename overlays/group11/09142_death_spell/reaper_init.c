@@ -9,8 +9,8 @@ extern s32 g_target_dies;
 extern const s32 g_target_dies;
 #endif
 extern s32 g_reaper_fade_done;
-extern float D_01B00AD0[4];
-extern float D_01B00AE0[4];
+extern float g_reaper_rot[4];
+extern float g_reaper_scale[4];
 extern u8 g_target_dies_motion_cmds[];
 extern u8 g_target_survives_motion_cmds[];
 
@@ -27,14 +27,14 @@ s32 death_chr_init(void)
         Ch_SetFieldMode(g_reaper_chr, 1);
         Ch_SetGravMode(g_reaper_chr, 0);
     }
-    D_01B00AE0[0] = 1.0f;
-    D_01B00AE0[1] = 1.0f;
-    D_01B00AE0[2] = 1.0f;
-    D_01B00AE0[3] = 1.0f;
-    D_01B00AD0[0] = 0.0f;
-    D_01B00AD0[1] = 0.0f;
-    D_01B00AD0[2] = 0.0f;
-    D_01B00AD0[3] = 0.0f;
+    g_reaper_scale[0] = 1.0f;
+    g_reaper_scale[1] = 1.0f;
+    g_reaper_scale[2] = 1.0f;
+    g_reaper_scale[3] = 1.0f;
+    g_reaper_rot[0] = 0.0f;
+    g_reaper_rot[1] = 0.0f;
+    g_reaper_rot[2] = 0.0f;
+    g_reaper_rot[3] = 0.0f;
     if (g_target_dies != 0) {
         effect_sys_motion_seq_init(g_target_dies_motion_seq, g_target_dies_motion_cmds, g_reaper_chr);
     } else {

@@ -38,6 +38,6 @@ typedef char IxionSceneLayout[
     offsetof(IxionAction, totalFrames) == 0x2C ? 1 : -1];
 #endif
 
-extern IxionScene D_01B0ACA8;
+extern IxionScene g_ixion_scene;
 
 #endif

@@ -95,11 +95,11 @@ extern EgoStdMat g_root_mat;
 extern EgoTaskTag g_task_tag;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
-extern ModelLight D_01B00BE0;
-extern EgoSe D_01B00CA0;
+extern ModelLight g_bg_light;
+extern EgoSe g_start_se;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
-extern u8 D_01B11100[];
+extern u8 g_glow_mdc_buf[];
 
 void passado_needle_hit_task(EgoTaskCall *);
 #ifdef FFX_EFFECT_JP

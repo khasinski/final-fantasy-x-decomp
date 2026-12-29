@@ -29,36 +29,36 @@ void energy_ray_beam_damage_task(EgoTaskCall *call)
             MsSetDamage(g_caster_id, -5, 0);
         }
         if (beam->emitter.samples[beam->hits][3] > 0.0f) {
-            ego_vec_init(&beam->hitPos[beam->hits], (EgoNode *)g_scene_root);
+            ego_vec_init(&beam->hitPos[beam->hits], &g_scene_root);
             sceVu0CopyVector(&beam->hitPos[beam->hits].v, beam->emitter.samples[beam->hits]);
             beam->hitPos[beam->hits].v.w = 1.0f;
 
-            ego_vec_init(&beam->hitScale[beam->hits], (EgoNode *)g_scene_root);
+            ego_vec_init(&beam->hitScale[beam->hits], &g_scene_root);
             beam->hitScale[beam->hits].v.x = 1.0f;
             beam->hitScale[beam->hits].v.y = 1.0f;
             beam->hitScale[beam->hits].v.z = 1.0f;
 
             if (g_target_model_kind == 1) {
                 beam->hitScale[beam->hits].v.w = (frnd() - 1.0f) * 0.4f + 0.2f;
-                ego_std_mat_init(&beam->hitMats[beam->hits], (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat,
-                                 &beam->hitPos[beam->hits], (EgoIVec *)g_root_rot, &beam->hitScale[beam->hits]);
-                ego_part_init(&beam->hitParts[beam->hits], (EgoNode *)g_effect_root, &beam->hitMats[beam->hits],
-                              g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 4);
+                ego_std_mat_init(&beam->hitMats[beam->hits], &g_scene_root, &g_root_mat,
+                                 &beam->hitPos[beam->hits], &g_root_rot, &beam->hitScale[beam->hits]);
+                ego_part_init(&beam->hitParts[beam->hits], &g_effect_root, &beam->hitMats[beam->hits],
+                              g_particle_cfg, &g_particle_heap_mgr, 4);
             } else {
                 beam->hitPos[beam->hits].v.y -= 1.0f;
                 beam->hitScale[beam->hits].v.w = (frnd() - 1.0f) * 0.2f + 0.1f;
-                ego_std_mat_init(&beam->hitMats[beam->hits], (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat,
-                                 &beam->hitPos[beam->hits], (EgoIVec *)g_root_rot, &beam->hitScale[beam->hits]);
-                ego_part_init(&beam->hitParts[beam->hits], (EgoNode *)g_effect_root, &beam->hitMats[beam->hits],
-                              g_particle_cfg, (struct HeapMgr *)g_particle_heap_mgr, 1);
+                ego_std_mat_init(&beam->hitMats[beam->hits], &g_scene_root, &g_root_mat,
+                                 &beam->hitPos[beam->hits], &g_root_rot, &beam->hitScale[beam->hits]);
+                ego_part_init(&beam->hitParts[beam->hits], &g_effect_root, &beam->hitMats[beam->hits],
+                              g_particle_cfg, &g_particle_heap_mgr, 1);
             }
         }
 
         if (beam->hits == 0) {
-            ego_se_init((EgoSe *)g_hit_ses, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, (EgoVec *)g_target_center,
+            ego_se_init((EgoSe *)g_hit_ses, &g_scene_root, &g_root_mat, &g_target_center,
                         g_effect_oef2, 3);
             ego_se_start((EgoSe *)g_hit_ses, 0);
-            ego_se_init((EgoSe *)g_hit_ses + 1, (EgoNode *)g_scene_root, (EgoStdMat *)g_root_mat, (EgoVec *)g_target_center,
+            ego_se_init((EgoSe *)g_hit_ses + 1, &g_scene_root, &g_root_mat, &g_target_center,
                         g_effect_oef2, 4);
             ego_se_start((EgoSe *)g_hit_ses + 1, 0);
         }

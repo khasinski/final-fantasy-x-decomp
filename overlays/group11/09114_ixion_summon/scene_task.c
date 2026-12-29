@@ -50,7 +50,7 @@ extern EgoNdPart g_weapon_part;
 extern EgoNdPart g_target_offset_part;
 extern EgoAncBldDirectional g_sprite_burst;
 extern EgoSe g_scene_ses[];
-extern struct HeapMgr D_01B1EB50;
+extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern void op_et_bindeff(Chr *);
@@ -262,7 +262,7 @@ loop:
                 scale->v.w = 0.175f;
                 ego_std_mat_init(mat, &g_scene_root, &g_root_mat, center, targetAngles, scale);
                 mat->order = 1;
-                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &D_01B1EB50, 0);
+                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 0);
             }
             work->stateFrames = 0;
             work->state = 30;
@@ -275,7 +275,7 @@ loop:
             EgoStdMat *mat = &g_scene_mats[1];
             EgoNdPart *part = &g_scene_parts[1];
 
-            D_01B0ACA8.camera.state = 160;
+            g_ixion_scene.camera.state = 160;
             ego_vec_init(targetPosition, &g_scene_root);
             ego_chr_get_pos(target, &targetPosition->v);
             targetPosition->v.y -= 3.0f;
@@ -285,7 +285,7 @@ loop:
             scale->v.w = 0.35f;
             ego_std_mat_init(mat, &g_scene_root, &g_root_mat, targetPosition, targetAngles, scale);
             mat->order = 1;
-            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &D_01B1EB50, 1);
+            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 1);
             ego_se_init(&g_scene_ses[1], &g_scene_root, mat, &g_root_pos, g_effect_oef2, 1);
             ego_se_start(&g_scene_ses[1], 0);
             work->stateFrames = 0;
@@ -329,7 +329,7 @@ loop:
         break;
     case 62:
         if (work->stateFrames >= 8) {
-            D_01B0ACA8.camera.state = 180;
+            g_ixion_scene.camera.state = 180;
             flash->current.r = flash->current.g = flash->current.b = 255.0f;
             flash->current.a = 128.0f;
             flash->target.r = flash->target.g = flash->target.b = 0.0f;
@@ -348,7 +348,7 @@ loop:
             weaponScale->v.w = 0.05f;
             ego_std_mat_init(offsetMat, &g_scene_root, targetMat, weaponOffset, &g_root_rot, weaponScale);
             offsetMat->order = 1;
-            ego_part_init(offsetPart, &g_effect_root, offsetMat, g_particle_cfg, &D_01B1EB50, 10);
+            ego_part_init(offsetPart, &g_effect_root, offsetMat, g_particle_cfg, &g_particle_heap_mgr, 10);
             {
                 EgoNdPart *part = &g_scene_parts[0];
                 EgoStdMat *mat = &g_scene_mats[0];
@@ -360,7 +360,7 @@ loop:
                 ego_part_stop(part);
                 mat->positionNode = weaponPosition;
                 scale->v.w = 0.025f;
-                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &D_01B1EB50, 2);
+                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 2);
             }
             work->stateFrames = 0;
             work->state = 50;
@@ -368,7 +368,7 @@ loop:
         break;
     case 50:
         if (work->stateFrames >= 20) {
-            D_01B0ACA8.camera.state = 410;
+            g_ixion_scene.camera.state = 410;
             work->state++;
         }
         break;
@@ -415,7 +415,7 @@ loop:
             trailMat = &g_debris_part_mat;
             ego_std_mat_init(mat, &g_scene_root, &g_root_mat, center, angles, scale);
             mat->order = 1;
-            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &D_01B1EB50, 6);
+            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 6);
             weaponPartMat = &g_scene_mats[6];
             weaponPart = &g_scene_parts[4];
             offset = &g_scene_vecs[6];
@@ -429,7 +429,7 @@ loop:
             weaponPartScale->v.w = 0.06f;
             ego_std_mat_init(weaponPartMat, &g_scene_root, &g_root_mat, weaponPosition, &g_root_rot, weaponPartScale);
             weaponPartMat->order = 1;
-            ego_part_init(weaponPart, &g_effect_root, weaponPartMat, g_particle_cfg, &D_01B1EB50, 3);
+            ego_part_init(weaponPart, &g_effect_root, weaponPartMat, g_particle_cfg, &g_particle_heap_mgr, 3);
             moveTarget = &g_offset_positions[0].node;
             move = &g_moving_part_pos;
             ego_move_vec_init(move, &g_scene_root, moveTarget);
@@ -453,7 +453,7 @@ loop:
             trailScale->v.w = 1.08f;
             ego_std_mat_init(trailMat, &g_scene_root, followMat, offset, trailAngles, trailScale);
             trailMat->order = 1;
-            ego_part_init(trail, &g_effect_root, trailMat, g_particle_cfg, &D_01B1EB50, 7);
+            ego_part_init(trail, &g_effect_root, trailMat, g_particle_cfg, &g_particle_heap_mgr, 7);
             trail->partCallbacks = g_debris_particle_callbacks;
             ego_part_set_delay(trail, 33);
             {
@@ -472,7 +472,7 @@ loop:
                 link->f38 = 2.0f;
                 KeThResHd_Init(paths, 2, 0x80);
                 ego_th_cst_init(arc, &g_effect_root, link, weaponPosition, paths, timing, joint);
-                D_01B0ACA8.camera.state = 400;
+                g_ixion_scene.camera.state = 400;
                 arc->pathState.flag |= 0x18;
                 arc->flags |= EGO_TH_START_PATH;
             }
@@ -520,7 +520,7 @@ loop:
             mat->scaleNode->v.w = 0.126f;
             firstLink->source = &focus->node.node;
             ego_std_mat_visit(mat, g_tick_0964);
-            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &D_01B1EB50, 4);
+            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 4);
             work->state++;
         }
         break;
@@ -533,7 +533,7 @@ loop:
         break;
     case 70:
         if (work->stateFrames >= 40) {
-            D_01B0ACA8.camera.state = 700;
+            g_ixion_scene.camera.state = 700;
             op_et_bindeff(caster->chr);
             TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
             {
@@ -556,7 +556,7 @@ loop:
             casterPartScale->v.w = 0.2f * 0.3f;
             ego_std_mat_init(casterPartMat, &g_scene_root, &g_root_mat, &focus->node, targetAngles, casterPartScale);
             casterPartMat->order = 1;
-            ego_part_init(casterPart, &g_effect_root, casterPartMat, g_particle_cfg, &D_01B1EB50, 9);
+            ego_part_init(casterPart, &g_effect_root, casterPartMat, g_particle_cfg, &g_particle_heap_mgr, 9);
             work->zStep = 1.0f;
             work->yStep = 0.01f;
             work->state++;
@@ -580,7 +580,7 @@ loop:
     }
     case 20:
         ego_chr_play_motion(target, 222);
-        D_01B0ACA8.camera.state = 170;
+        g_ixion_scene.camera.state = 170;
         work->stateFrames = 0;
         work->state++;
         break;
@@ -593,7 +593,7 @@ loop:
         break;
     case 22:
         if (work->stateFrames >= 89) {
-            D_01B0ACA8.camera.state = 1000;
+            g_ixion_scene.camera.state = 1000;
             work->state = 100;
         }
         break;
@@ -651,7 +651,7 @@ loop:
     }
     case 80:
         ego_chr_get_ground_pos(target, &casterPosition->v);
-        D_01B0ACA8.camera.state = 800;
+        g_ixion_scene.camera.state = 800;
         casterPosition->v.y -= 60.0f;
         casterPosition->v.z += 160.0f;
         casterAngles->v.x = 0;
@@ -665,7 +665,7 @@ loop:
         }
         break;
     case 90:
-        D_01B0ACA8.camera.state = 900;
+        g_ixion_scene.camera.state = 900;
         TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, OEF2_TABLE_VIBRATIONS, 0));
         work->state++;
         break;
@@ -715,7 +715,7 @@ loop:
                 spark->v.w = 1.0f;
                 ego_std_mat_init(mat, &g_scene_root, &g_root_mat, spark, &g_root_rot, scale);
                 mat->order = 1;
-                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &D_01B1EB50, 5);
+                ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 5);
             }
             work->stateFrames = 0;
             work->state++;
@@ -742,7 +742,7 @@ loop:
             scale->v.y = 1.0f;
             scale->v.z = 1.0f;
             scale->v.w = 0.35f * 0.35f;
-            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &D_01B1EB50, 8);
+            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 8);
             ego_se_init(&g_scene_ses[4], &g_scene_root, mat, &g_root_pos, g_effect_oef2, 4);
             ego_se_start(&g_scene_ses[4], 0);
             work->state++;
@@ -767,7 +767,7 @@ loop:
         work->state = 10001;
         /* fallthrough */
     case 10001:
-        D_01B0ACA8.camera.state = 10000;
+        g_ixion_scene.camera.state = 10000;
         work->state++;
         break;
     case 10002:

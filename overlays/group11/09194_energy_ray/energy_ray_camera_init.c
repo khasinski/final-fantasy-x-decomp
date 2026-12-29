@@ -54,7 +54,7 @@ void EgoCamera_init(EgoCameraInit *init)
 
     transform.object = (ComponentTransformNode *)&camera->transform;
     transform.parent = camera;
-    transform.componentData = g_sym_0830;
+    transform.componentData = &g_root_mat;
     transform.position = &camera->position;
     transform.rotation = &camera->rotation;
     transform.scale = &camera->scale;

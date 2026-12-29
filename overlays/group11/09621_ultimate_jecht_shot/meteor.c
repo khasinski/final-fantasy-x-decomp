@@ -85,7 +85,7 @@ again:
         sceVu0ScaleVector(&v, &v, w->progress);
         v.w = 0.0f;
         sceVu0AddVector(&w->tracking.position, &w->start, &v);
-        sceVu0CopyVector(&D_01B00CF0, &w->tracking.position);
+        sceVu0CopyVector(&g_meteor_pos, &w->tracking.position);
         w->sizeAccel += 0.00004f;
         w->sizeSpeed += w->sizeAccel;
         w->size += w->sizeSpeed;
@@ -102,7 +102,7 @@ again:
         sceVu0ScaleVector(&v, &v, w->progress);
         v.w = 0.0f;
         sceVu0AddVector(&w->tracking.position, &w->start, &v);
-        sceVu0CopyVector(&D_01B00CF0, &w->tracking.position);
+        sceVu0CopyVector(&g_meteor_pos, &w->tracking.position);
         if (w->progress >= 1.0f) {
             v.x = 1.0f;
             v.y = 1.0f;
@@ -216,7 +216,7 @@ again:
                 float inverse;
                 int count, bits;
 
-                vec_copy(&c.base, &D_01B00900);
+                vec_copy(&c.base, &g_root_pos_v);
                 p->sum.w = 1.0f;
                 c.sum.x = 0.0f;
                 c.sum.y = 0.0f;

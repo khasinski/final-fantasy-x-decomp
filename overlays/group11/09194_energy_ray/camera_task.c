@@ -65,8 +65,6 @@ extern void EgoCamera_free(EgoCamera **);
 extern void EgoChr_cloth_reset_thunk(void *);
 extern void EgoChr_set_pos_thunk(void *);
 extern void EgoChr_get_btl_pos_thunk(void *);
-extern void EgoBgVal_start_fade(LightFadeSetup *);
-extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
 
 void energy_ray_camera_task(EgoTaskCall *call)
 {
@@ -120,7 +118,7 @@ retry:
             g_camera.eye.v.y -= 20.0f;
         }
         {
-            u8 *summoner = D_01B012E0;
+            EgoChr *summoner = &g_summoner_ego_chr;
             vec.v[0] = invScale * 20000.0f;
             vec.v[1] = 0.0f;
             vec.v[2] = invScale * -25000.0f;
@@ -183,10 +181,10 @@ retry:
             cam->rotation.v.x = pitch;
             g_camera_step_frames = 0;
             g_step++;
-            message.object = (Summoner *)D_01B012E0;
+            message.object = (Summoner *)&g_summoner_ego_chr;
             p->position = vec.v;
             EgoChr_get_btl_pos_thunk(p);
-            message.object = (Summoner *)D_01B012E0;
+            message.object = (Summoner *)&g_summoner_ego_chr;
             p->position = vec.v;
             EgoChr_set_pos_thunk(p);
         }
@@ -227,7 +225,7 @@ retry:
         g_camera_look_at.v.y = g_caster_ground_y;
         MsCameraSetScrDpt(g_camera.id, 600.0f);
         g_camera.flags |= EGO_CAMERA_TARGET;
-        g_camera.transform.parent = (EgoStdMat *)D_01B00830;
+        g_camera.transform.parent = &g_root_mat;
         g_camera.scale.v.w = 1.0f;
         g_camera.target = &g_camera_look_at;
         sceVu0CopyVector(&g_camera.eye.v, g_beam_sweep_start);
@@ -324,7 +322,7 @@ retry:
         sceVu0CopyVector(&g_camera_look_at.v, g_target_center_vec);
         MsCameraSetScrDpt(g_camera.id, 800.0f);
         g_camera.flags |= EGO_CAMERA_TARGET;
-        g_camera.transform.parent = (EgoStdMat *)D_01B00830;
+        g_camera.transform.parent = &g_root_mat;
         g_camera.scale.v.w = 1.0f;
         g_camera.target = &g_camera_look_at;
         switch (g_target_model_id) {

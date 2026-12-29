@@ -45,7 +45,7 @@ extern void timed_effect_ring_init_quiet(void *, void *, int);
 extern void *g_sound_cue_2, *g_sound_cue_3;
 extern int g_target_id, g_target_dies;
 extern float g_target_thickness, g_target_height, g_reaper_tilt_supplement_deg;
-extern float g_reaper_pos[4], D_01B00AE0[4], g_target_root_pos[4], g_target_neg_z_axis[4], g_camera_point_neg_z[4], g_camera_point_pos_z[4], g_camera_point_neg_x[4], g_camera_point_pos_x[4];
+extern float g_reaper_pos[4], g_reaper_scale[4], g_target_root_pos[4], g_target_neg_z_axis[4], g_camera_point_neg_z[4], g_camera_point_pos_z[4], g_camera_point_neg_x[4], g_camera_point_pos_x[4];
 extern u8 g_reaper_org_mtx[], g_target_survives_tt_scene[], g_target_survives_effect_timeline[];
 extern float Ch_GetThicknessBtl(void *);
 extern int effect_chr_get_team_side(int);
@@ -118,10 +118,10 @@ int death_effect_setup(int id)
     } else {
         death_compute_caster_to_target_pos(g_reaper_pos, DEATH_TARGET_HANDLE);
     }
-    D_01B00AE0[0] = 1.0f;
-    D_01B00AE0[1] = 1.0f;
-    D_01B00AE0[2] = 1.0f;
-    D_01B00AE0[3] = 1.0f;
+    g_reaper_scale[0] = 1.0f;
+    g_reaper_scale[1] = 1.0f;
+    g_reaper_scale[2] = 1.0f;
+    g_reaper_scale[3] = 1.0f;
     scale[0] = 0.0010000001f;
     scale[1] = 0.0010000001f;
     scale[2] = 0.0010000001f;

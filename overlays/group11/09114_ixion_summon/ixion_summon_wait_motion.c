@@ -6,7 +6,6 @@ extern int g_start_state;
 extern void *g_ego_packet_ptr;
 extern u8 g_tick_0964;
 extern int g_effect_id;
-extern u8 g_sym_eb50[];
 extern void *g_refract_cache_ptr;
 extern int g_debris_particle_index;
 
@@ -50,14 +49,14 @@ int ego_effect_wait_motion_and_step(void)
         void *packet = g_packet_buf_start;
         void *cache = g_refract_cache_start;
         u32 t = g_tick_0964;
-        g_PppCurrentHeapMgr = g_sym_eb50;
+        g_PppCurrentHeapMgr = &g_particle_heap_mgr;
         g_ego_packet_ptr = packet;
         g_tick_0964 = t + 1;
         g_debris_particle_index = 0;
         g_refract_cache_ptr = cache;
     }
     ego_task_tag_run_tasks(&g_precam_task_tag);
-    ego_ctrl_visit(&g_sym_0f90, g_tick_0964);
+    ego_ctrl_visit(&g_precam_scene_root, g_tick_0964);
     ego_ctrl_visit(&g_precam_effect_root, g_tick_0964);
     return 0;
 }

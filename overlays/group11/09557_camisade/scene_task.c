@@ -60,9 +60,9 @@ loop:
         sceVu0ScaleVector(&vector, &vector, MsGetChrWidth(w->caster.id) * 3.0f);
         sceVu0SubVector(&w->way, &w->way, &vector);
 
-        ego_bg_val_init(&D_01B00AB0, &g_effect_root);
-        light_set_target(&D_01B00AB0, 0.5f);
-        ego_bg_val_start_fade(&D_01B00AB0, 0, 0.03f);
+        ego_bg_val_init(&g_bg_light, &g_effect_root);
+        light_set_target(&g_bg_light, 0.5f);
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.03f);
         ego_se_init(&w->casterSe, &g_scene_root, &w->mat, &g_root_pos, g_effect_oef2, 0);
         ego_se_start(&w->casterSe, 0);
         camisade_cindy_anim_start(&w->motion, &w->caster, &w->position, &w->start);
@@ -145,8 +145,8 @@ loop:
         if (w->timer > 0) {
             break;
         }
-        light_set_target(&D_01B00AB0, 1.0f);
-        ego_bg_val_start_fade_with_threshold(&D_01B00AB0, 0, 0.02f, 1.0f);
+        light_set_target(&g_bg_light, 1.0f);
+        ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.02f, 1.0f);
         w->state = 10000;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 

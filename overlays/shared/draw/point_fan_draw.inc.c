@@ -4,7 +4,7 @@
 #include "vu0_overlay.h"
 
 extern unsigned char *g_ego_packet_ptr;
-extern float g_ego_camera_mtx[][4], g_ego_screen_mtx[][4], FAN_OFFSET_Y;
+extern float g_ego_camera_mtx[][4], g_ego_screen_mtx[][4], g_fan_offset_y;
 extern void *Sg_GetDBuffDC(int *);
 extern void op_packet_add_ot_model(void *, int, int, int);
 
@@ -100,7 +100,7 @@ void DRAW_FAN(EgoIter *it)
     p.dimensions[1] = 256.0f;
     env = Sg_GetDBuffDC(&db);
     p.offset.x = 0;
-    p.offset.y = FAN_OFFSET_Y;
+    p.offset.y = g_fan_offset_y;
     p.offset.z = 0;
     frame = (env->draw + (((u32)db + 1) & 1))->frame;
     p.texture = ((frame & FRAME_BASE_MASK) << 5) | (((frame >> 16) & 63) << 14) | (((frame >> 24) & 63) << 20) |

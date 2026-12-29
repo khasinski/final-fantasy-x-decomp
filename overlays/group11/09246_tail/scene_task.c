@@ -22,12 +22,12 @@ extern EgoVec g_root_pos, g_ego_unit_scale;
 extern EgoIVec g_root_rot;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root, g_effect_root;
-extern EgoSe D_01B009E8;
-extern EgoTgts D_01B00A20;
-extern EgoIVec D_01B00F60, g_caster_rot, g_target_part_rots[];
+extern EgoSe g_tail_se;
+extern EgoTgts g_target_group;
+extern EgoIVec g_tail_spin_rot, g_caster_rot, g_target_part_rots[];
 extern EgoChr g_caster_ego_chr;
-extern EgoVec g_caster_ground_pos[3], D_01B01180[], g_target_part_scales[];
-extern EgoStdMat D_01B012A0[2], g_caster_mat, D_01B01540, g_target_part_mats[];
+extern EgoVec g_caster_ground_pos[3], g_target_part_pos[], g_target_part_scales[];
+extern EgoStdMat g_tail_mats[3], g_target_part_mats[];
 extern EgoNdPart g_caster_part, g_target_parts[];
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
@@ -62,14 +62,14 @@ static __inline__ void call_chr_get_yaw16_to_pos(EgoChr *target, EgoInt4 *angles
 void tail_scene_task(EgoTaskCall *ctx)
 {
     Effect *effect = ctx->context;
-    EgoTgts *tgts = &D_01B00A20;
+    EgoTgts *tgts = &g_target_group;
     EgoIVec *rots = g_target_part_rots;
-    EgoVec *poss = D_01B01180;
+    EgoVec *poss = g_target_part_pos;
     EgoVec *scls = g_target_part_scales;
     EgoStdMat *mats = g_target_part_mats;
     EgoNdPart *parts = g_target_parts;
-    EgoIVec *spinRot = &g_caster_rot - 1; /* D_01B00F60 (adjacent before g_caster_rot) */
-    float *worldMatrix = &D_01B012A0[0].worldMatrix[0].x;
+    EgoIVec *spinRot = &g_caster_rot - 1; /* g_tail_spin_rot */
+    float *worldMatrix = &g_tail_mats[0].worldMatrix[0].x;
     Vector direction;
     Vector reference;
     int i;
@@ -78,13 +78,13 @@ retry:
     switch (effect->state) {
     case 0: {
         EgoChr *chr = &g_caster_ego_chr;
-        ego_tgts_init(&D_01B00A20, &g_scene_root, g_effect_id, 0, 1);
+        ego_tgts_init(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
         ego_chr_init(chr, &g_scene_root, g_caster_id, 0);
         ego_vec_init(&g_caster_ground_pos[0], &g_scene_root);
         ego_chr_get_ground_pos(chr, &g_caster_ground_pos[0].v);
         g_caster_ground_pos[0].v.w = 1.0f;
-        ego_se_init(&D_01B009E8, &g_scene_root, &g_root_mat, &g_caster_ground_pos[0], g_effect_oef2, 0);
-        ego_se_start(&D_01B009E8, 0);
+        ego_se_init(&g_tail_se, &g_scene_root, &g_root_mat, &g_caster_ground_pos[0], g_effect_oef2, 0);
+        ego_se_start(&g_tail_se, 0);
         effect->state = 10;
         break;
     }
@@ -97,7 +97,7 @@ retry:
 
     case 11:
         if (effect->timer >= 26) {
-            EgoStdMat *mat1540 = &D_01B012A0[2];
+            EgoStdMat *partMat = &g_tail_mats[2];
             EgoVec *vec = &g_caster_ground_pos[1];
             EgoChr *chr = &g_caster_ego_chr;
             EgoVec *scl;
@@ -105,7 +105,7 @@ retry:
             ego_ivec_init(&g_caster_rot, &g_scene_root);
             ego_chr_get_yaw16(chr, &g_caster_rot.v);
             scl = &vec[1];
-            ego_std_mat_init(&D_01B012A0[1], &g_scene_root, &g_root_mat, &g_caster_ground_pos[0], &g_caster_rot, &g_ego_unit_scale);
+            ego_std_mat_init(&g_tail_mats[1], &g_scene_root, &g_root_mat, &g_caster_ground_pos[0], &g_caster_rot, &g_ego_unit_scale);
             ego_vec_init(&vec[0], &g_scene_root);
             vec[0].v.x = 0.0f;
             vec[0].v.y = 10.0f;
@@ -116,18 +116,18 @@ retry:
             scl->v.y = 1.0f;
             scl->v.z = -1.0f;
             scl->v.w = 2.2f;
-            ego_std_mat_init(mat1540, &g_scene_root, &D_01B012A0[1], &vec[0], &g_root_rot, scl);
-            mat1540->order = 1;
-            ego_part_init(casterPart, &g_effect_root, mat1540, g_particle_cfg, &g_particle_heap_mgr, 0);
+            ego_std_mat_init(partMat, &g_scene_root, &g_tail_mats[1], &vec[0], &g_root_rot, scl);
+            partMat->order = 1;
+            ego_part_init(casterPart, &g_effect_root, partMat, g_particle_cfg, &g_particle_heap_mgr, 0);
             for (i = 0; i < tgts->count; i++) {
                 effect->pending[i] = 1;
             }
-            ego_ivec_init(&D_01B00F60, &g_scene_root);
-            D_01B00F60.v.x = 0;
-            D_01B00F60.v.y = 0;
-            D_01B00F60.v.z = 0;
-            ego_std_mat_init(&D_01B012A0[0], &g_scene_root, &D_01B012A0[1], &g_root_pos, &D_01B00F60, &g_ego_unit_scale);
-            D_01B012A0[0].order = 1;
+            ego_ivec_init(&g_tail_spin_rot, &g_scene_root);
+            g_tail_spin_rot.v.x = 0;
+            g_tail_spin_rot.v.y = 0;
+            g_tail_spin_rot.v.z = 0;
+            ego_std_mat_init(&g_tail_mats[0], &g_scene_root, &g_tail_mats[1], &g_root_pos, &g_tail_spin_rot, &g_ego_unit_scale);
+            g_tail_mats[0].order = 1;
             effect->timer = 0;
             effect->state++;
         }

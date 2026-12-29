@@ -46,9 +46,9 @@ int camisade_effect_init(int effect_id)
     ego_ctrl_init(&g_effect_root, 0);
     screen_shake_init(&g_screen_shake, &g_scene_root);
     op_oef2_set2(g_effect_oef2);
-    D_01B1055C = op_oef2_a_get(g_effect_oef2, 8, 0);
-    _pppInitData(&D_01B1055C->config, &g_particle_prop_ops);
-    pppInitEnv(&g_particle_heap_mgr, &D_01B1055C->config, g_work_mem, 0x100000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, 8, 0);
+    _pppInitData(&g_particle_cfg->config, &g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, &g_particle_cfg->config, g_work_mem, 0x100000);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 2);
     camisade_scene_start(&g_camisade_scene);

@@ -18,7 +18,7 @@ extern int g_caster_id;
 extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
 extern EgoStdMat g_root_mat;
-extern EgoNode D_01B00F90;
+extern EgoNode g_precam_scene_root;
 extern EgoNode g_effect_root;
 extern EgoVec g_target_org_pos;
 extern EgoVec g_target_org_scale;
@@ -30,7 +30,7 @@ extern EgoCam g_ego_cam;
 extern ColorTransition g_camera_flash;
 extern EgoChr g_target_ego_chr;
 extern SceneTranslation g_offset_positions[];
-extern EgoVec D_01B04EB0[];
+extern EgoVec g_camera_vecs[];
 extern EgoIVec g_scene_rots[];
 extern EgoStdMat g_scene_mats[];
 
@@ -95,7 +95,7 @@ void ixion_summon_camera_task(EgoTaskCall *call)
     EgoStdMat *eyeMat = &g_scene_mats[7];
     EgdBlur *picture = &g_opening_blur;
     ColorTransition *flash = &g_camera_flash;
-    EgoVec *eye = &D_01B04EB0[9];
+    EgoVec *eye = &g_camera_vecs[9];
     SceneTranslation *blurPoint = focus - 2;
     EgoStdMat *casterMat = &g_scene_mats[3];
     BlurNode *blur = &g_camera_blur;
@@ -116,7 +116,7 @@ void ixion_summon_camera_task(EgoTaskCall *call)
             EgoVec *casterPosition = eye - 9;
             EgoIVec *casterAngles = eyeAngles - 4;
 
-            ego_chr_init(caster, &D_01B00F90, g_target_ids, 0);
+            ego_chr_init(caster, &g_precam_scene_root, g_target_ids, 0);
 
         MsGetMapCenter(&position);
         switch (MsGetBattleScene()) {
@@ -144,22 +144,22 @@ void ixion_summon_camera_task(EgoTaskCall *call)
         ego_chr_set_rot_t(caster, 0.0f);
         ego_chr_visit_t(caster, g_tick_0964);
 
-        ego_vec_init(casterPosition, &D_01B00F90);
+        ego_vec_init(casterPosition, &g_precam_scene_root);
         ego_chr_get_ground_pos(caster, &casterPosition->v);
         casterPosition->v.w = 1.0f;
-        ego_ivec_init(casterAngles, &D_01B00F90);
+        ego_ivec_init(casterAngles, &g_precam_scene_root);
         ego_chr_get_yaw16(caster, &casterAngles->v);
         if (MsGetBattleScene() == 0x02370000) {
             casterAngles->v.y -= 0x4000;
         }
-        ego_std_mat_init(casterMat, &D_01B00F90, &g_root_mat, casterPosition, casterAngles, &g_ego_unit_scale);
+        ego_std_mat_init(casterMat, &g_precam_scene_root, &g_root_mat, casterPosition, casterAngles, &g_ego_unit_scale);
         ego_std_mat_visit(casterMat, g_tick_0964);
 
-        ego_vec_init_origin(&g_target_org_pos, &D_01B00F90);
-        ego_vec_init(&g_target_org_scale, &D_01B00F90);
+        ego_vec_init_origin(&g_target_org_pos, &g_precam_scene_root);
+        ego_vec_init(&g_target_org_scale, &g_precam_scene_root);
         ego_chr_get_scale(caster, &g_target_org_scale.v);
-        ego_ivec_init_zero(&g_target_org_rot, &D_01B00F90);
-        ego_std_mat_init(&g_target_org_mat, &D_01B00F90, casterMat, &g_target_org_pos, &g_target_org_rot, &g_target_org_scale);
+        ego_ivec_init_zero(&g_target_org_rot, &g_precam_scene_root);
+        ego_std_mat_init(&g_target_org_mat, &g_precam_scene_root, casterMat, &g_target_org_pos, &g_target_org_rot, &g_target_org_scale);
         ego_std_mat_visit(&g_target_org_mat, g_tick_0964);
         ego_chr_set_org_mtx(caster, &g_target_org_mat);
         ego_chr_cloth_reset_t(caster);
@@ -171,9 +171,9 @@ void ixion_summon_camera_task(EgoTaskCall *call)
             EgoFloat4 vector;
             SceneTranslation *eyePoint = &g_offset_positions[2];
 
-            ego_rt_pos2_init(eyePoint, &D_01B00F90, &g_scene_mats[3]);
+            ego_rt_pos2_init(eyePoint, &g_precam_scene_root, &g_scene_mats[3]);
             eyePoint->translation[1] = -14.0f;
-            ego_cam_init(&g_ego_cam, &D_01B00F90, 700.0f);
+            ego_cam_init(&g_ego_cam, &g_precam_scene_root, 700.0f);
             ego_cam_set_target_damp(&g_ego_cam, 0.0f);
             ego_cam_set_eye_src(&g_ego_cam, &eyePoint->node);
             vector.x = 0.0f;
@@ -257,14 +257,14 @@ void ixion_summon_camera_task(EgoTaskCall *call)
     /* A turn or an offset has three parts. In the states 200, 411 and 900 only x and y of some of them are set, z
      * keeps an earlier value of the stack. */
     case 200:
-        ego_ivec_init(eyeAngles, &D_01B00F90);
+        ego_ivec_init(eyeAngles, &g_precam_scene_root);
         eyeAngles->v.x = 0;
         eyeAngles->v.y = 0x6000;
         eyeAngles->v.z = 0;
-        ego_vec_init_origin(eye, &D_01B00F90);
-        ego_std_mat_init(eyeMat, &D_01B00F90, casterMat, eye, eyeAngles, &g_ego_unit_scale);
+        ego_vec_init_origin(eye, &g_precam_scene_root);
+        ego_std_mat_init(eyeMat, &g_precam_scene_root, casterMat, eye, eyeAngles, &g_ego_unit_scale);
         eyeMat->order = 2;
-        ego_rt_pos2_init(focus, &D_01B00F90, eyeMat);
+        ego_rt_pos2_init(focus, &g_precam_scene_root, eyeMat);
         focus->translation[0] = 0.0f;
         focus->translation[1] = -10.0f;
         focus->translation[2] = 120.0f;

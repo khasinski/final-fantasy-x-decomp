@@ -25,18 +25,18 @@ void energy_ray_camera_start(void)
     msg.init.context = 0;
     EgoTask_init(&msg.init);
 
-    msg.queue.task = (EgoTaskTag *)g_precam_task_tag;
+    msg.queue.task = &g_precam_task_tag;
     msg.queue.link = &g_camera_task.link;
     EgoTaskTag_push_back(&msg.queue);
 
     msg.attach.node = (EgoNode *)g_screen_blur;
-    msg.attach.parent = (EgoNode *)g_sym_0ab8;
+    msg.attach.parent = &g_effect_root;
     g_step = 0;
     EgdBlur_init(&msg.attach);
 
     g_screen_blur[0x1C] = 1;
     g_bg_light_restore_pending = 1;
     msg.attach.node = (EgoNode *)g_bg_light;
-    msg.attach.parent = (EgoNode *)g_sym_0ab8;
+    msg.attach.parent = &g_effect_root;
     EgoBgVal_init(&msg.attach);
 }

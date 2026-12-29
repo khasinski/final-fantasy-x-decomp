@@ -22,7 +22,7 @@ void ixion_summon_update(void *arg0, void *arg1)
         return;
     }
 
-    g_PppCurrentHeapMgr = D_01B1EB50;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     ego_sync_camera_and_pause();
 
     ego_std_mat_visit(&g_root_mat, g_tick_0964);

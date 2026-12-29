@@ -14,7 +14,7 @@ loop:
         break;
     case 1:
         if (burst->timer <= 0) {
-            ego_part_init(&burst->part, &g_effect_root, &burst->mat, D_01B1055C, &g_particle_heap_mgr, 1);
+            ego_part_init(&burst->part, &g_effect_root, &burst->mat, g_particle_cfg, &g_particle_heap_mgr, 1);
             MsSetDamage(g_caster_id, g_target_ids, 0);
             TkSetVibrateStream(7, 2, op_oef2_a_get(g_effect_oef2, 5, 0));
             burst->state++;

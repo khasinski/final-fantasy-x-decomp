@@ -12,7 +12,7 @@
 
 extern EgoVec g_root_pos;
 extern u8 g_ego_unit_scale_vec[];
-extern s32 D_01B00B18;
+extern s32 g_camera_state;
 extern u8 g_above_anima_pos_vec[];
 extern EgoStdMat g_anima_bone_mat;
 extern EgoDttTail g_prop_trails[];
@@ -125,7 +125,7 @@ again:
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 100:
-        ego_se_init(&g_opening_se, &g_scene_root, &D_01B00DE0, &g_root_pos, g_model_se_oef2, 0);
+        ego_se_init(&g_opening_se, &g_scene_root, &g_scene_origin_pos_mat, &g_root_pos, g_model_se_oef2, 0);
         ego_se_start(&g_opening_se, 0);
         ego_vec_init(&w->actorPosition, &g_scene_root);
         Ch_GetPos(AtelGetCharHandleFromBindPC(22), &w->actorPosition.v.x, &w->actorPosition.v.y, &w->actorPosition.v.z);
@@ -167,7 +167,7 @@ again:
         w->eventScale.v.z = 1.0f;
         ego_std_mat_init(&w->eventTransform, &g_scene_root, &g_root_mat, &w->eventPosition, &g_root_rot, &w->eventScale);
         ego_part_init(&w->eventParticles, &g_effect_root, &w->eventTransform, (EgoPartRes *)g_particle_cfg, &g_particle_heap_mgr, 4);
-        D_01B00B18 = 90;
+        g_camera_state = 90;
         w->state++;
 
     case 91:
@@ -178,7 +178,7 @@ again:
             ego_chr_init(&g_ego_chrs[1], &g_scene_root, 21, 1);
             Ch_ResetMotion((void *)g_ego_chrs[1].chr);
             ego_chr_set_clip(&g_ego_chrs[1], 0);
-            ego_chr_set_org_mtx(&g_ego_chrs[1], &D_01B01FC0);
+            ego_chr_set_org_mtx(&g_ego_chrs[1], &g_prop_mat);
             Ch_SetHideEvent((void *)g_ego_chrs[1].chr, 0);
             ego_chr_play_motion(&g_ego_chrs[1], 0x300F1002);
             Ch_MotionSetHokan((void *)g_ego_chrs[1].chr, 0);
@@ -201,7 +201,7 @@ again:
                 g_prop_trail_local_pos[i].v.y = 81250.0f;
                 g_prop_trail_local_pos[i].v.w = 1.0f;
                 ego_sum_vec_init(&g_prop_trail_sum_pos[i], &g_scene_root, &g_prop_trail_local_pos[i], &g_prop_pos.base);
-                ego_rt_pos_init(&g_prop_trail_pos[i], &g_scene_root, &g_prop_trail_local_pos[i], &D_01B01FC0);
+                ego_rt_pos_init(&g_prop_trail_pos[i], &g_scene_root, &g_prop_trail_local_pos[i], &g_prop_mat);
                 ego_vec_stk_init(&g_prop_trail_histories[i], &g_scene_root, g_prop_trail_history_bufs[i], 64, 16, &g_prop_trail_pos[i].node);
                 ego_dtt_tail_init(&g_prop_trails[i], &g_effect_root, &g_prop_trail_histories[i]);
                 g_prop_trails[i].priority = i * 3 + 4;
@@ -248,7 +248,7 @@ again:
             break;
         }
         {
-            D_01B00B18 = 10;
+            g_camera_state = 10;
             {
                 float *dst = &g_prop_pos_offset.v.x;
                 float *src = &g_root_pos.v.x;
@@ -257,7 +257,7 @@ again:
             }
             g_prop_pos_offset.v.y += -200.0f;
             g_prop_pos.b = &g_root_pos;
-            g_prop_parent_mat = &D_01B00DE0;
+            g_prop_parent_mat = &g_scene_origin_pos_mat;
             ego_chr_play_motion(&g_ego_chrs[1], 0x300F1003);
             Ch_MotionSetHokan((void *)g_ego_chrs[1].chr, 0);
             for (i = 0; i < 4; i++) {
@@ -293,7 +293,7 @@ again:
             ego_se_init(&g_prop_landing_se, &g_scene_root, &w->eventTransform, &g_root_pos, g_model_se_oef2, 1);
             g_prop_landing_se.flags |= 6;
             ego_se_start(&g_prop_landing_se, 0);
-            D_01B00B18 = 100;
+            g_camera_state = 100;
             w->state++;
         }
         break;
@@ -316,7 +316,7 @@ again:
             ego_se_init(&g_prop_rise_se, &g_scene_root, &w->eventTransform, &g_root_pos, g_model_se_oef2, 2);
             g_prop_rise_se.flags |= 6;
             ego_se_start(&g_prop_rise_se, 0);
-            D_01B00B18 = 20;
+            g_camera_state = 20;
             w->state = 40;
             w->timer = 0.0f;
         }
@@ -354,13 +354,13 @@ again:
         if (w->frames < 2) {
             break;
         }
-        D_01B00B18 = 60;
+        g_camera_state = 60;
         w->state = 202;
         break;
 
     case 202:
         {
-            ego_std_mat_init(&g_anima_bone_mat, &g_scene_root, &g_root_mat, &D_01B022F0.position, &g_anima_rot, &g_ego_unit_scale);
+            ego_std_mat_init(&g_anima_bone_mat, &g_scene_root, &g_root_mat, &g_anima_bone_pos.position, &g_anima_rot, &g_ego_unit_scale);
             w->offsetStep.v.y = 0.0f;
             {
                 EgoVec *d = &g_prop_pos_offset;
@@ -385,7 +385,7 @@ again:
         if (w->timer < 2.0f) {
             break;
         }
-        D_01B00B18 = 70;
+        g_camera_state = 70;
         w->state++;
 
     case 204:
@@ -402,7 +402,7 @@ again:
         w->timer = 0.0f;
 
     case 71:
-        D_01B00B18 = 80;
+        g_camera_state = 80;
         w->state++;
 
     case 72:
@@ -414,7 +414,7 @@ again:
         }
         ego_chr_play_motion(&g_ego_chrs[0], 0x3007105B);
         Ch_MotionSetHokan((void *)g_ego_chrs[0].chr, 0);
-        D_01B00B18 = 110;
+        g_camera_state = 110;
         w->state = 80;
         break;
 
@@ -428,7 +428,7 @@ again:
         }
 
     case 10000:
-        D_01B00B18 = 10000;
+        g_camera_state = 10000;
         ego_task_unlink(arg->task);
         break;
     }

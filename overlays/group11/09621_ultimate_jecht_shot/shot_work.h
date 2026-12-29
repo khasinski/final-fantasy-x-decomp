@@ -170,12 +170,12 @@ typedef char JechtShotLayout[offsetof(JechtShot, light) == 0x1240 && offsetof(Je
 typedef char MeteorLayout[sizeof(DebrisPiece) == 0xF0 && offsetof(Meteor, pieces) == 0xD90 ? 1 : -1];
 #endif
 
-extern struct Oef2Hdr *D_01B00708;
+extern struct Oef2Hdr *g_effect_oef2;
 extern struct Oef2Hdr *g_tex_se_oef2;
 extern int g_caster_id;
 extern int g_target_count;
 extern u8 g_target_ids[];
-extern EgoFloat4 D_01B00900;
+extern EgoFloat4 g_root_pos_v;
 extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;
 extern EgoIVec g_root_rot;
@@ -185,8 +185,8 @@ extern EgoNode g_precam_scene_root;
 extern EgoNode g_effect_root;
 extern BlurNode g_screen_blur;
 extern u8 g_ego_visit_mark;                   /* visit mark of this frame */
-extern EgoFloat4 D_01B00CF0;
-extern EgoFloat4 D_01B00D10;             /* position of the camera */
+extern EgoFloat4 g_meteor_pos;
+extern EgoFloat4 g_camera_pos;             /* position of the camera */
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 

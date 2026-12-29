@@ -457,7 +457,7 @@
     "functions": 1,
     "discovered_code_bytes": 1192,
     "syms": {
-      "D_01B0BD20": "0x01B0BD20",
+      "g_ego_tgts_class": "0x01B0BD20",
       "g_root_mat": "0x01B00AB0",
       "EgoChr_init": "0x01B13D38",
       "EgoChr_get_pos_thunk": "0x01B13980",
@@ -475,7 +475,7 @@
         "text_start": "0x01B10380",
         "text_end": "0x01B10828",
         "syms": {
-          "D_01B0BD20": "0x01B0BD20",
+          "g_ego_tgts_class": "0x01B0BD20",
           "g_root_mat": "0x01B00AB0",
           "EgoChr_init": "0x01B13D38",
           "EgoChr_get_pos_thunk": "0x01B13980",

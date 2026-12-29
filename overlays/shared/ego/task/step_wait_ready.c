@@ -45,10 +45,10 @@ int ego_effect_wait_ready_and_step(void)
     }
 
     func_002B37A0();
-    g_PppCurrentHeapMgr = g_sym_7b58;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     g_ego_packet_ptr = g_packet_buf_start;
     g_ego_visit_mark++;
-    m1[0] = g_precam_task_tag;
+    m1[0] = &g_precam_task_tag;
     EgoTaskTag_run_tasks(m1);
     m0.cur = &g_precam_scene_root;
     m0.mark = g_ego_visit_mark;

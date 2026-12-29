@@ -154,7 +154,7 @@ again:
         g_screen_blur.fade.currentScalar = 1.0f;
         g_screen_blur.fade.targetScalar = 1.0f;
         ego_blur_start_fade(&g_screen_blur, 0, 1.0f, 1.0f);
-        sceVu0CopyVector(&w->focus.v, &D_01B00CF0);
+        sceVu0CopyVector(&w->focus.v, &g_meteor_pos);
         w->rotation.v.x = -0x2400;
         w->rotation.v.y = 0;
         w->rotation.v.z = 0;
@@ -189,7 +189,7 @@ again:
         v.z = -20.0f;
         v.w = 0.0f;
         sceVu0ApplyMatrix(&v, w->frame.worldMatrix, &v);
-        sceVu0AddVector(w->eye.translation, &D_01B00CF0, &v);
+        sceVu0AddVector(w->eye.translation, &g_meteor_pos, &v);
         break;
     case 172:
         if (w->timer < 41) {
@@ -203,7 +203,7 @@ again:
         v.z = -20.0f;
         v.w = 0.0f;
         sceVu0ApplyMatrix(&v, w->frame.worldMatrix, &v);
-        sceVu0AddVector(w->eye.translation, &D_01B00CF0, &v);
+        sceVu0AddVector(w->eye.translation, &g_meteor_pos, &v);
         if (w->timer <= 0) {
             w->state = 410;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -308,7 +308,7 @@ again:
                 float inverse;
                 int count, bits;
 
-                vec_copy(&c.base, &D_01B00900);
+                vec_copy(&c.base, &g_root_pos_v);
                 c.sum.x = 0.0f;
                 c.sum.y = 0.0f;
                 c.sum.z = 0.0f;
@@ -397,6 +397,6 @@ again:
         }
         break;
     }
-    sceVu0CopyVector(&D_01B00D10, &w->eye.node.v);
+    sceVu0CopyVector(&g_camera_pos, &w->eye.node.v);
     w->timer--;
 }

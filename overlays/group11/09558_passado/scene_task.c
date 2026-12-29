@@ -39,13 +39,13 @@ loop:
         ego_chr_get_scale(&w->targets.chrs[0], &w->targetScale.v);
         ego_std_mat_init(&w->target, &g_scene_root, &g_root_mat, &w->targetOrigin, &w->rotation, &w->targetScale);
 
-        ego_bg_val_init(&D_01B00BE0, &g_effect_root);
-        light_set_target(&D_01B00BE0, 0.5f);
-        ego_bg_val_start_fade(&D_01B00BE0, 0, 0.03f);
-        ego_se_init(&D_01B00CA0, &g_scene_root, &w->source, &g_root_pos, g_effect_oef2, 0);
-        ego_se_start(&D_01B00CA0, 0);
+        ego_bg_val_init(&g_bg_light, &g_effect_root);
+        light_set_target(&g_bg_light, 0.5f);
+        ego_bg_val_start_fade(&g_bg_light, 0, 0.03f);
+        ego_se_init(&g_start_se, &g_scene_root, &w->source, &g_root_pos, g_effect_oef2, 0);
+        ego_se_start(&g_start_se, 0);
         passado_mindy_anim_start(&w->animation, &w->character);
-        passado_chr_glow_start(&w->model, &w->character, &w->source, (MdcHdr *)D_01B11100, 0x20000);
+        passado_chr_glow_start(&w->model, &w->character, &w->source, (MdcHdr *)g_glow_mdc_buf, 0x20000);
         w->state = 10;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
@@ -93,8 +93,8 @@ loop:
         if (w->timer > 0) {
             break;
         }
-        light_set_target(&D_01B00BE0, 1.0f);
-        ego_bg_val_start_fade_with_threshold(&D_01B00BE0, 0, 0.02f, 1.0f);
+        light_set_target(&g_bg_light, 1.0f);
+        ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.02f, 1.0f);
         w->state = 10000;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 

@@ -19,7 +19,7 @@ void camisade_leap_burst_start(Burst *burst, EgoFloat4 *position, EgoIVec *rotat
     burst->scale.v.z = 1.0f;
     burst->scale.v.w = 1.0f;
     ego_std_mat_init(&burst->mat, &g_scene_root, &g_root_mat, &burst->position, &burst->rotation, &burst->scale);
-    ego_part_init(&burst->part, &g_effect_root, &burst->mat, D_01B1055C, &g_particle_heap_mgr, 0);
+    ego_part_init(&burst->part, &g_effect_root, &burst->mat, g_particle_cfg, &g_particle_heap_mgr, 0);
     screen_shake_start(&g_screen_shake, 0.0f, 0.0f, 5.0f, 12.0f, 1.0f, 0.0f, 5.0f, 0);
 
     TkSetVibrateStream(7, 1, op_oef2_a_get(g_effect_oef2, 5, 0));

@@ -103,9 +103,9 @@ extern u8 g_ego_visit_mark;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
 extern ScreenShake g_screen_shake;
-extern ModelLight D_01B00AB0;
+extern ModelLight g_bg_light;
 extern struct HeapMgr g_particle_heap_mgr;
-extern EgoPartRes *D_01B1055C;
+extern EgoPartRes *g_particle_cfg;
 
 extern void EgoVec_visit(void *);
 extern void EgoIVec_visit(void *);

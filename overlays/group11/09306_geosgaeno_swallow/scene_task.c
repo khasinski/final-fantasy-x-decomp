@@ -32,8 +32,8 @@ extern EgoBonePos g_caster_bone_pos;
 extern EgoVec g_caster_bone_offset_pos;
 extern EgoVec g_start_part_scale;
 extern EgoVec g_caster_bone_offset;
-extern EgoStdMat D_01B013A0;
-extern EgoNdPart D_01B01640;
+extern EgoStdMat g_start_part_mat;
+extern EgoNdPart g_start_part;
 extern EgoSe g_scene_ses[2];
 extern u8 g_pull_task[];
 extern struct HeapMgr g_particle_heap_mgr;
@@ -137,8 +137,8 @@ void ego_swallow_scene_task(EgoTaskCall *task)
     case 11:
         if (work->timer >= 0x19) {
             EgoVec *startScale = &g_start_part_scale;
-            EgoStdMat *startMat = &D_01B013A0;
-            EgoNdPart *startPart = &D_01B01640;
+            EgoStdMat *startMat = &g_start_part_mat;
+            EgoNdPart *startPart = &g_start_part;
             EgoBonePos *bonePos = &g_caster_bone_pos;
             EgoOfsIVec *ofsAng = &g_caster_ofs_ang;
 

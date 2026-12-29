@@ -644,7 +644,7 @@
       "g_reaper_chr": "0x01B006A8",
       "g_reaper_motion_cmds": "0x01B00758",
       "g_reaper_scale": "0x01B00798",
-      "D_01B009E0": "0x01B009E0",
+      "g_reaper_rot": "0x01B009E0",
       "g_reaper_scale_vec": "0x01B009F0",
       "g_target_chr": "0x01B00A4C",
       "g_target_optpos16": "0x01B00A80",

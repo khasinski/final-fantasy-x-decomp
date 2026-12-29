@@ -5,7 +5,7 @@
 extern void *g_PppCurrentHeapMgr;
 extern unsigned char g_tick_0964;
 extern unsigned char g_target_ids;
-extern unsigned char D_01B1EB50[];
+extern struct HeapMgr g_particle_heap_mgr;
 extern void EgdBlur2_detach(void *);
 extern void EgoFlash_init(void *);
 extern void EgoChr_cloth_reset_thunk(void *);
@@ -17,7 +17,7 @@ extern void EgoListItm_unlink(void *);
 extern struct EgoTaskTag g_task_tag;
 extern struct EgoTaskTag g_precam_task_tag;
 extern struct EgoNode g_scene_root;
-extern struct EgoNode g_sym_0f90;
+extern struct EgoNode g_precam_scene_root;
 extern struct EgoNode g_precam_effect_root;
 extern void *g_refract_cache_start;
 extern void *g_packet_buf_start;

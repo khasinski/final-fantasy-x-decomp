@@ -71,7 +71,7 @@ s32 anima_summon_event_init(int id)
 
     ego_vec_init(&g_scene_origin_pos, &g_scene_root);
     ego_chr_get_pos(&g_ego_chrs[0], &g_scene_origin_pos.v);
-    init_origin_matrix(&D_01B00DE0, &g_scene_root, &g_root_mat, &g_scene_origin_pos, &g_root_rot, &g_ego_unit_scale);
+    init_origin_matrix(&g_scene_origin_pos_mat, &g_scene_root, &g_root_mat, &g_scene_origin_pos, &g_root_rot, &g_ego_unit_scale);
 
     ego_chr_set_clip(&g_ego_chrs[0], 0);
 
@@ -87,7 +87,7 @@ s32 anima_summon_event_init(int id)
     ego_std_mat_init(&g_anima_mat, &g_scene_root, &g_root_mat, &g_anima_pos, &g_anima_rot, &g_anima_scale);
     g_anima_mat.order = 1;
 
-    ego_bone_pos_init(&D_01B022F0, &g_scene_root, (Chr *)g_ego_chrs[0].chr, 0x6B);
+    ego_bone_pos_init(&g_anima_bone_pos, &g_scene_root, (Chr *)g_ego_chrs[0].chr, 0x6B);
 
     ego_ivec_init(&g_scene_origin_rot, &g_scene_root);
     g_scene_origin_rot.v.x = g_anima_rot.v.x;
@@ -112,8 +112,8 @@ s32 anima_summon_event_init(int id)
 
     ego_sum_vec_init(&g_prop_pos, &g_scene_root, &g_prop_pos_offset, &g_above_anima_pos);
 
-    ego_std_mat_init(&D_01B01FC0, &g_scene_root, &g_root_mat, &g_prop_pos.base, &g_prop_rot, &g_prop_scale);
-    D_01B01FC0.order = 1;
+    ego_std_mat_init(&g_prop_mat, &g_scene_root, &g_root_mat, &g_prop_pos.base, &g_prop_rot, &g_prop_scale);
+    g_prop_mat.order = 1;
 
     anima_summon_event_camera_start(&g_camera_task);
     anima_summon_event_scene_start(&g_scene_work);
