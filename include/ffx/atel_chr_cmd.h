@@ -49,45 +49,37 @@ void Cache_Entry_NotYet(int a, int b, int c);
 void Cache_SweepBGAll(void);
 int Sg_GetFocus(int a);
 void _Sg_MemDump(void *heap);
-/* A payload starts immediately after this 16-byte header. The allocator
- * edits individual fields and also masks whole words during splits. */
-typedef struct R0Blk {
-    struct R0Blk *end;  /* following block */
-    struct R0Blk *next; /* preceding block */
-    u32 info;
-    u32 flags;
-} R0Blk;
-
-void Sg_MemCreateFree(int idx, R0Blk *block, R0Blk *prev, R0Blk *next);
-void Sg_MemSetMoveHeapStartAddr(void *payload);
-
-/* Bitfield view of R0Blk used when editing individual header fields. */
+/* A payload starts immediately after this 16-byte header. */
 typedef struct MemBlk {
-    struct MemBlk *end;
-    struct MemBlk *next;
-    u16 sum;
-    u32 name_idx : 11;
+    struct MemBlk *end;  /* following block */
+    struct MemBlk *next; /* preceding block */
+    u16 sum;             /* of the payload while chk is set */
+    u32 name_idx : 11;   /* entry of the debug name table */
     u32 sub_kind : 5;
     u32 kind : 4;
-    u32 pc : 22;
+    u32 pc : 22;         /* address of the allocating call / 4 */
     u32 chk : 1;
     u32 heap_id : 2;
     u32 top : 3;
 } MemBlk;
+#define MEM_HEADER ((int)sizeof(MemBlk))
 
-typedef struct R0Heap {
-    s8 b00;
-    s8 flag01;
+void Sg_MemCreateFree(int idx, MemBlk *block, MemBlk *prev, MemBlk *next);
+void Sg_MemSetMoveHeapStartAddr(void *payload);
+
+typedef struct SgMemHeap {
+    s8 needsRelink; /* free blocks have not been merged yet */
+    s8 active;
     u8 pad02[2];
     s32 id;
-    u8 *p08;
+    u8 *size;
     MemBlk *first, *last;
-    MemBlk *free_min;
-} R0Heap;
-extern R0Heap g_SgMemHeaps[3];
-int Sg_MemCheckMCB(R0Blk *b);
-void _Sg_MemCheckMCBerr(R0Blk *b);
-extern R0Blk *g_SgMemHeap0Last;
+    MemBlk *free_min; /* where the search for a free block starts */
+} SgMemHeap;
+extern SgMemHeap g_SgMemHeaps[3];
+int Sg_MemCheckMCB(MemBlk *b);
+void _Sg_MemCheckMCBerr(MemBlk *b);
+extern MemBlk *g_SgMemHeap0Last;
 extern u8 g_SgMemCacheDumpTitle[];
 extern u8 *g_SgDbBufferStart;
 extern char g_SgDbSrcFileName[];
@@ -110,7 +102,7 @@ void Sg_InitViewerArgs(int argc, char **argv);
 void Sg_MainInit(void);
 void Sg_MainLoop(void);
 /* the original caller passes a second argument that Sg_MemDumpMCB ignores */
-void Sg_MemDumpMCB(R0Blk *block, s32 index);
+void Sg_MemDumpMCB(MemBlk *block, s32 index);
 
 void AtelUpdateBindMaskUnion(void);
 void AtelRemoveTotal(void);

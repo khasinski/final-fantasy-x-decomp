@@ -213,7 +213,7 @@ static __inline__ void loadCtbBase(void)
 {
     btl.ctbBaseTableSize = GetCD()->f14(0xB);
     Sg_MemSetAlign(0x40);
-    btl.ctbBaseTable = user_malloc(btl.ctbBaseTableSize, 5, g_MsCtbBaseMemLabel, -1);
+    btl.ctbBaseTable = user_malloc(btl.ctbBaseTableSize, MEM_OWNER_MASA, g_MsCtbBaseMemLabel, -1);
     MsMemCheckRegist(btl.ctbBaseTable, btl.ctbBaseTableSize);
     GetCD()->readFile(0xB, btl.ctbBaseTable, 0, 0);
     GetCD()->f8(0);
@@ -262,7 +262,7 @@ void MsBattleInit(void)
     GetCD()->f10(0xD);
     btl.btlSceneTableSize = GetCD()->f14(0);
     Sg_MemSetAlign(0x40);
-    btl.btlSceneTable = user_malloc(btl.btlSceneTableSize, 5, g_MsBtlSceneMemLabel, -1);
+    btl.btlSceneTable = user_malloc(btl.btlSceneTableSize, MEM_OWNER_MASA, g_MsBtlSceneMemLabel, -1);
     MsMemCheckRegist(btl.btlSceneTable, btl.btlSceneTableSize);
     GetCD()->readFile(0, btl.btlSceneTable, 0, 0);
     GetCD()->f8(0);
@@ -270,28 +270,28 @@ void MsBattleInit(void)
 #ifdef FFX_BTL_EARLY
     btl.commandTableSize = GetCD()->f14(2);
     Sg_MemSetAlign(0x40);
-    btl.commandTable = user_malloc(btl.commandTableSize, 5, g_MsCommandMemLabel, -1);
+    btl.commandTable = user_malloc(btl.commandTableSize, MEM_OWNER_MASA, g_MsCommandMemLabel, -1);
     MsMemCheckRegist(btl.commandTable, btl.commandTableSize);
     GetCD()->readFile(2, btl.commandTable, 0, 0);
     GetCD()->f8(0);
 
     size = GetCD()->f14(0x13);
     Sg_MemSetAlign(0x40);
-    btl.monsterCommand1Table = user_malloc(size, 5, g_MsMonMagic1MemLabel, -1);
+    btl.monsterCommand1Table = user_malloc(size, MEM_OWNER_MASA, g_MsMonMagic1MemLabel, -1);
     MsMemCheckRegist(btl.monsterCommand1Table, size);
     GetCD()->readFile(0x13, btl.monsterCommand1Table, 0, 0);
     GetCD()->f8(0);
 
     size = GetCD()->f14(0x14);
     Sg_MemSetAlign(0x40);
-    btl.monsterCommand2Table = user_malloc(size, 5, g_MsMonMagic2MemLabel, -1);
+    btl.monsterCommand2Table = user_malloc(size, MEM_OWNER_MASA, g_MsMonMagic2MemLabel, -1);
     MsMemCheckRegist(btl.monsterCommand2Table, size);
     GetCD()->readFile(0x14, btl.monsterCommand2Table, 0, 0);
     GetCD()->f8(0);
 
     btl.autoAbilityTableSize = GetCD()->f14(9);
     Sg_MemSetAlign(0x40);
-    btl.autoAbilityTable = user_malloc(btl.autoAbilityTableSize, 5, g_MsAutoAbilityMemLabel, -1);
+    btl.autoAbilityTable = user_malloc(btl.autoAbilityTableSize, MEM_OWNER_MASA, g_MsAutoAbilityMemLabel, -1);
     MsMemCheckRegist(btl.autoAbilityTable, btl.autoAbilityTableSize);
     GetCD()->readFile(9, btl.autoAbilityTable, 0, 0);
     GetCD()->f8(0);
@@ -301,7 +301,7 @@ void MsBattleInit(void)
 
     btl.aeonMinimumTableSize = GetCD()->f14(0xE);
     Sg_MemSetAlign(0x40);
-    btl.aeonMinimumTable = user_malloc(btl.aeonMinimumTableSize, 5, g_MsSumAssMemLabel, -1);
+    btl.aeonMinimumTable = user_malloc(btl.aeonMinimumTableSize, MEM_OWNER_MASA, g_MsSumAssMemLabel, -1);
     MsMemCheckRegist(btl.aeonMinimumTable, btl.aeonMinimumTableSize);
     GetCD()->readFile(0xE, btl.aeonMinimumTable, 0, 0);
     GetCD()->f8(0);
@@ -311,14 +311,14 @@ void MsBattleInit(void)
 
     btl.playerTableSize = GetCD()->f14(8);
     Sg_MemSetAlign(0x40);
-    btl.playerTable = user_malloc(btl.playerTableSize, 5, g_MsPlyRomMemLabel, -1);
+    btl.playerTable = user_malloc(btl.playerTableSize, MEM_OWNER_MASA, g_MsPlyRomMemLabel, -1);
     MsMemCheckRegist(btl.playerTable, btl.playerTableSize);
     GetCD()->readFile(8, btl.playerTable, 0, 0);
     GetCD()->f8(0);
 
     btl.itemTableSize = GetCD()->f14(0xD);
     Sg_MemSetAlign(0x40);
-    btl.itemTable = user_malloc(btl.itemTableSize, 5, g_MsItemMemLabel, -1);
+    btl.itemTable = user_malloc(btl.itemTableSize, MEM_OWNER_MASA, g_MsItemMemLabel, -1);
     MsMemCheckRegist(btl.itemTable, btl.itemTableSize);
     GetCD()->readFile(0xD, btl.itemTable, 0, 0);
     GetCD()->f8(0);
@@ -326,21 +326,21 @@ void MsBattleInit(void)
 
     btl.effectFilesSize = GetCD()->f14(0x1C);
     Sg_MemSetAlign(0x40);
-    btl.effectFiles = user_malloc(btl.effectFilesSize, 5, g_MsMagicListMemLabel, -1);
+    btl.effectFiles = user_malloc(btl.effectFilesSize, MEM_OWNER_MASA, g_MsMagicListMemLabel, -1);
     MsMemCheckRegist(btl.effectFiles, btl.effectFilesSize);
     GetCD()->readFile(0x1C, btl.effectFiles, 0, 0);
     GetCD()->f8(0);
 
     btl.statusTableSize = GetCD()->f14(0x1D);
     Sg_MemSetAlign(0x40);
-    btl.statusTable = user_malloc(btl.statusTableSize, 5, g_MsStNumberMemLabel, -1);
+    btl.statusTable = user_malloc(btl.statusTableSize, MEM_OWNER_MASA, g_MsStNumberMemLabel, -1);
     MsMemCheckRegist(btl.statusTable, btl.statusTableSize);
     GetCD()->readFile(0x1D, btl.statusTable, 0, 0);
     GetCD()->f8(0);
 
     btl.motionBinSize = GetCD()->f14(0x1E);
     Sg_MemSetAlign(0x40);
-    btl.motionBin = user_malloc(btl.motionBinSize, 5, g_MsMotBinMemLabel, -1);
+    btl.motionBin = user_malloc(btl.motionBinSize, MEM_OWNER_MASA, g_MsMotBinMemLabel, -1);
     MsMemCheckRegist(btl.motionBin, btl.motionBinSize);
     GetCD()->readFile(0x1E, btl.motionBin, 0, 0);
     GetCD()->f8(0);
@@ -348,14 +348,14 @@ void MsBattleInit(void)
     GetCD()->f10(0x2F);
     btl.kaizouTableSize = GetCD()->f14(5);
     Sg_MemSetAlign(0x40);
-    btl.kaizouTable = user_malloc(btl.kaizouTableSize, 5, g_MsKaizouMemLabel, -1);
+    btl.kaizouTable = user_malloc(btl.kaizouTableSize, MEM_OWNER_MASA, g_MsKaizouMemLabel, -1);
     MsMemCheckRegist(btl.kaizouTable, btl.kaizouTableSize);
     GetCD()->readFile(5, btl.kaizouTable, 0, 0);
     GetCD()->f8(0);
 
     btl.summonGrowTableSize = GetCD()->f14(6);
     Sg_MemSetAlign(0x40);
-    btl.summonGrowTable = user_malloc(btl.summonGrowTableSize, 5, g_MsSumGrowMemLabel, -1);
+    btl.summonGrowTable = user_malloc(btl.summonGrowTableSize, MEM_OWNER_MASA, g_MsSumGrowMemLabel, -1);
     MsMemCheckRegist(btl.summonGrowTable, btl.summonGrowTableSize);
     GetCD()->readFile(6, btl.summonGrowTable, 0, 0);
     GetCD()->f8(0);
@@ -596,20 +596,20 @@ void MsBattleAllFree(void)
     MsFieldItemFree();
     MsWeaponNameFree();
     MsMemCheckFree();
-    user_free(btl.btlSceneTable, 5);
-    user_free(btl.commandTable, 5);
-    user_free(btl.monsterCommand1Table, 5);
-    user_free(btl.monsterCommand2Table, 5);
-    user_free(btl.autoAbilityTable, 5);
-    user_free(btl.aeonMinimumTable, 5);
-    user_free(btl.playerTable, 5);
-    user_free(btl.p6C, 5);
-    user_free(btl.itemTable, 5);
-    user_free(btl.effectFiles, 5);
-    user_free(btl.statusTable, 5);
-    user_free(btl.motionBin, 5);
-    user_free(btl.kaizouTable, 5);
-    user_free(btl.summonGrowTable, 5);
+    user_free(btl.btlSceneTable, MEM_OWNER_MASA);
+    user_free(btl.commandTable, MEM_OWNER_MASA);
+    user_free(btl.monsterCommand1Table, MEM_OWNER_MASA);
+    user_free(btl.monsterCommand2Table, MEM_OWNER_MASA);
+    user_free(btl.autoAbilityTable, MEM_OWNER_MASA);
+    user_free(btl.aeonMinimumTable, MEM_OWNER_MASA);
+    user_free(btl.playerTable, MEM_OWNER_MASA);
+    user_free(btl.p6C, MEM_OWNER_MASA);
+    user_free(btl.itemTable, MEM_OWNER_MASA);
+    user_free(btl.effectFiles, MEM_OWNER_MASA);
+    user_free(btl.statusTable, MEM_OWNER_MASA);
+    user_free(btl.motionBin, MEM_OWNER_MASA);
+    user_free(btl.kaizouTable, MEM_OWNER_MASA);
+    user_free(btl.summonGrowTable, MEM_OWNER_MASA);
 }
 
 void MsBattleFree(void) {
@@ -639,14 +639,14 @@ void MsBattleFree(void) {
 
 void MsBtlScriptRecordFree(int i) {
     if (btl.sceneBanks[i].handle != 0) {
-        user_free(btl.sceneBanks[i].handle, 5);
+        user_free(btl.sceneBanks[i].handle, MEM_OWNER_MASA);
         btl.sceneBanks[i].handle = 0;
     }
 }
 
 void MsBtlFreeEffectMem(void) {
     if (btl.effectMemory != 0) {
-        user_free(btl.effectMemory, 5);
+        user_free(btl.effectMemory, MEM_OWNER_MASA);
         btl.effectMemory = 0;
     }
 }
@@ -748,7 +748,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
 #endif
         if (buf == 0) {
             Sg_MemSetAlign(0x40);
-            buf = user_malloc(sz, 5, g_MsBtlBinMemLabel, -1);
+            buf = user_malloc(sz, MEM_OWNER_MASA, g_MsBtlBinMemLabel, -1);
             MsMemCheckRegist(buf, sz);
         }
     } else {
@@ -761,7 +761,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         MsBattleFree();
 #endif
         Sg_MemSetAlign(0x40);
-        buf = user_malloc(sz, 5, g_MsBtlBinMemLabel, -1);
+        buf = user_malloc(sz, MEM_OWNER_MASA, g_MsBtlBinMemLabel, -1);
     }
     {
         BattleSceneBank *bank = &btl.sceneBanks[1];
@@ -1712,7 +1712,7 @@ int Kernel_LoadTables(int which) {
         btl.commandTableSize = MsGetFileSize(13, 7, 2);
         if (btl.commandTable == 0) {
             Sg_MemSetAlign(0x40);
-            btl.commandTable = user_malloc(btl.commandTableSize, 5, g_MsCommandMemLabel, -1);
+            btl.commandTable = user_malloc(btl.commandTableSize, MEM_OWNER_MASA, g_MsCommandMemLabel, -1);
             MsMemCheckRegist(btl.commandTable, btl.commandTableSize);
         }
         GetCD()->readFile(2, btl.commandTable, 0, 0);
@@ -1721,7 +1721,7 @@ int Kernel_LoadTables(int which) {
         btl.playerTableSize = MsGetFileSize(13, 7, 8);
         if (btl.playerTable == 0) {
             Sg_MemSetAlign(0x40);
-            btl.playerTable = user_malloc(btl.playerTableSize, 5, g_MsPlyRomMemLabel, -1);
+            btl.playerTable = user_malloc(btl.playerTableSize, MEM_OWNER_MASA, g_MsPlyRomMemLabel, -1);
             MsMemCheckRegist(btl.playerTable, btl.playerTableSize);
         }
         GetCD()->readFile(8, btl.playerTable, 0, 0);
@@ -1730,7 +1730,7 @@ int Kernel_LoadTables(int which) {
         btl.autoAbilityTableSize = MsGetFileSize(13, 7, 9);
         if (btl.autoAbilityTable == 0) {
             Sg_MemSetAlign(0x40);
-            btl.autoAbilityTable = user_malloc(btl.autoAbilityTableSize, 5, g_MsAutoAbilityMemLabel, -1);
+            btl.autoAbilityTable = user_malloc(btl.autoAbilityTableSize, MEM_OWNER_MASA, g_MsAutoAbilityMemLabel, -1);
             MsMemCheckRegist(btl.autoAbilityTable, btl.autoAbilityTableSize);
         }
         GetCD()->readFile(9, btl.autoAbilityTable, 0, 0);
@@ -1739,7 +1739,7 @@ int Kernel_LoadTables(int which) {
         btl.itemTableSize = MsGetFileSize(13, 7, 13);
         if (btl.itemTable == 0) {
             Sg_MemSetAlign(0x40);
-            btl.itemTable = user_malloc(btl.itemTableSize, 5, g_MsItemMemLabel, -1);
+            btl.itemTable = user_malloc(btl.itemTableSize, MEM_OWNER_MASA, g_MsItemMemLabel, -1);
             MsMemCheckRegist(btl.itemTable, btl.itemTableSize);
         }
         GetCD()->readFile(13, btl.itemTable, 0, 0);
@@ -1748,7 +1748,7 @@ int Kernel_LoadTables(int which) {
         id = MsGetFileSize(13, 7, 19);
         if (btl.monsterCommand1Table == 0) {
             Sg_MemSetAlign(0x40);
-            btl.monsterCommand1Table = user_malloc(id, 5, g_MsMonMagic1MemLabel, -1);
+            btl.monsterCommand1Table = user_malloc(id, MEM_OWNER_MASA, g_MsMonMagic1MemLabel, -1);
             MsMemCheckRegist(btl.monsterCommand1Table, id);
         }
         GetCD()->readFile(19, btl.monsterCommand1Table, 0, 0);
@@ -1757,7 +1757,7 @@ int Kernel_LoadTables(int which) {
         id = MsGetFileSize(13, 7, 20);
         if (btl.monsterCommand2Table == 0) {
             Sg_MemSetAlign(0x40);
-            btl.monsterCommand2Table = user_malloc(id, 5, g_MsMonMagic2MemLabel, -1);
+            btl.monsterCommand2Table = user_malloc(id, MEM_OWNER_MASA, g_MsMonMagic2MemLabel, -1);
             MsMemCheckRegist(btl.monsterCommand2Table, id);
         }
         GetCD()->readFile(20, btl.monsterCommand2Table, 0, 0);

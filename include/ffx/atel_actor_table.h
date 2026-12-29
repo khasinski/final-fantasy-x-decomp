@@ -8,9 +8,9 @@
 
 
 void ChN_AddEventMgrp(sptr a, int b);
-struct R0Heap;
-void Ch_MemRelinkBack(struct R0Heap *h);
-void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c);
+struct SgMemHeap;
+void Ch_MemRelinkBack(struct SgMemHeap *h);
+void Sg_MemCheckHeap(struct SgMemHeap *h, void *b, s32 c);
 
 extern float g_SgPlayerCameraYaw;
 extern float g_SgPlayerDirOffset;

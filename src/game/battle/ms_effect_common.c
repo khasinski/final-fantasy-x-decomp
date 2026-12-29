@@ -165,11 +165,11 @@ void MsEtEffectReadTex(void) {
     GetCD()->f10(COMMON_EFFECT_GROUP);
     size = GetCD()->f14(COMMON_EFFECT_TEXTURES);
     Sg_MemSetAlign(0x40);
-    buf = user_malloc(size, 5, g_MsEtEffectTexMemLabel, -1);
+    buf = user_malloc(size, MEM_OWNER_MASA, g_MsEtEffectTexMemLabel, -1);
     GetCD()->readFile(COMMON_EFFECT_TEXTURES, buf, 0, 0);
     GetCD()->f8(0);
     op_et_battle_tex_load(buf);
-    user_free(buf, 5);
+    user_free(buf, MEM_OWNER_MASA);
 }
 
 void MsEtEffectRead(void)
@@ -181,7 +181,7 @@ void MsEtEffectRead(void)
         MsBattleError(g_MsEtEffectMemOverErrMsg);
     }
     Sg_MemSetAlign(0x40);
-    g_MsEtEffectBuf = user_malloc(COMMON_EFFECT_BYTES, 5, g_MsEtEffectDataMemLabel, -1);
+    g_MsEtEffectBuf = user_malloc(COMMON_EFFECT_BYTES, MEM_OWNER_MASA, g_MsEtEffectDataMemLabel, -1);
     GetCD()->readFile(COMMON_EFFECT_DATA, g_MsEtEffectBuf, 0, 0);
     GetCD()->f8(0);
     op_et_battle_init(g_MsEtEffectBuf);
@@ -204,7 +204,7 @@ void MsEtEffectStop(void) {
 void MsEtEffectFree(void) {
     if (g_MsEtEffectBuf != 0) {
         op_et_battle_effect_free();
-        user_free(g_MsEtEffectBuf, 5);
+        user_free(g_MsEtEffectBuf, MEM_OWNER_MASA);
         g_MsEtEffectBuf = 0;
         g_BtlEffectData = 0;
     }

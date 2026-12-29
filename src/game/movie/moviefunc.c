@@ -492,8 +492,8 @@ void MovieStopMemMovie(void)
     } while (((MovieWork *)g_MovieMemWork)->stop != 0);
     MovieInitIpuAndHardware();
     if (((MovieWork *)g_MovieMemWork)->ownsBuffers != 0) {
-        user_free((void *)g_MovieMemDataAlloc, 10);
-        user_free((void *)g_MovieMemWorkAlloc, 10);
+        user_free((void *)g_MovieMemDataAlloc, MEM_OWNER_SASA);
+        user_free((void *)g_MovieMemWorkAlloc, MEM_OWNER_SASA);
     }
     g_MovieTaskGroup->leave.fn();
     g_MovieTaskGroup = 0;
@@ -1209,8 +1209,8 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
     cd->f10(group);
     size = cd->f14(source);
     g_MovieTaskGroup = sa_task_init(1);
-    g_MovieMemWorkAlloc = (sptr)user_malloc(sizeof(MovieWork) + 0x3F, 10, g_MovieSrcFileName, 0x781 + MOVIE_PICTURE_LINE);
-    g_MovieMemDataAlloc = (sptr)user_malloc(size + 0x3F, 10, g_MovieSrcFileName, 0x782 + MOVIE_PICTURE_LINE);
+    g_MovieMemWorkAlloc = (sptr)user_malloc(sizeof(MovieWork) + 0x3F, MEM_OWNER_SASA, g_MovieSrcFileName, 0x781 + MOVIE_PICTURE_LINE);
+    g_MovieMemDataAlloc = (sptr)user_malloc(size + 0x3F, MEM_OWNER_SASA, g_MovieSrcFileName, 0x782 + MOVIE_PICTURE_LINE);
     buf = (MovieHeader *)((g_MovieMemDataAlloc + 0x3F) & ~(uptr)0x3F);
     work = (MovieWork *)((g_MovieMemWorkAlloc + 0x3F) & ~(uptr)0x3F);
     g_MovieMemWork = (sptr)work;

@@ -133,7 +133,7 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
     } else {
         tex->stride = tex->tex_w;
     }
-    dst = user_malloc(tex->stride * tex->src_h, 6, g_ChrTexEmptyName, 0x9C + CHR_TIM_LINE);
+    dst = user_malloc(tex->stride * tex->src_h, MEM_OWNER_SUGI, g_ChrTexEmptyName, 0x9C + CHR_TIM_LINE);
     tex->img_buf = dst;
     src = rp.pixels;
     if (tex->bpp == 4) {
@@ -158,12 +158,12 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
         tex->clut_h = 2;
         clut_cnt = 16;
         g_ChrTexCbp += 1;
-        tex->clut_buf = user_malloc(0x80, 6, g_ChrTexEmptyName, 0xC3 + CHR_TIM_LINE);
+        tex->clut_buf = user_malloc(0x80, MEM_OWNER_SUGI, g_ChrTexEmptyName, 0xC3 + CHR_TIM_LINE);
     } else {
         tex->clut_h = 16;
         clut_cnt = 256;
         g_ChrTexCbp += 4;
-        tex->clut_buf = user_malloc(0x400, 6, g_ChrTexEmptyName, 0xC8 + CHR_TIM_LINE);
+        tex->clut_buf = user_malloc(0x400, MEM_OWNER_SUGI, g_ChrTexEmptyName, 0xC8 + CHR_TIM_LINE);
     }
     cdst = tex->clut_buf;
     csrc = rp.colors;

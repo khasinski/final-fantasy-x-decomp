@@ -62,7 +62,7 @@ int MsMenuReadText(int i, int flag) {
         if (r->data == 0) {
 #endif
             Sg_MemSetAlign(0x40);
-            r->data = user_malloc(r->size, 5, g_MsMenuTextMemLabel, i);
+            r->data = user_malloc(r->size, MEM_OWNER_MASA, g_MsMenuTextMemLabel, i);
             MsMemCheckRegist(r->data, r->size);
         }
         GetCD()->readFile(i, r->data, MsMenuReadTextDone, &arg);
@@ -79,7 +79,7 @@ int MsMenuFreeText(u32 i) {
             if (r->loading != 0) {
                 return -1;
             }
-            user_free(r->data, 5);
+            user_free(r->data, MEM_OWNER_MASA);
             MsStructClear(&r, 0xC); /* clears the local pointer, not the record (as compiled) */
             return 0;
         }

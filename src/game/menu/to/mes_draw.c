@@ -35,7 +35,7 @@ void TOLoadAlbhedTable(void)
 #else
     enum { allocLine = 43 };
 #endif
-    AlbhedTbl *table = user_malloc(TODVDFileGetSize(TO_FILE_AL_BHED), 2, g_TOAlbhedSrcFileName, allocLine);
+    AlbhedTbl *table = user_malloc(TODVDFileGetSize(TO_FILE_AL_BHED), MEM_OWNER_TONI, g_TOAlbhedSrcFileName, allocLine);
     if (table) {
         TOReadMessageFile(TO_FILE_AL_BHED, table, 0);
         g_TOFFXToAlbhedTable = table;

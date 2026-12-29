@@ -136,7 +136,7 @@ char *pc_module_file_name(int i, int a)
 /* libmscd / sce file I/O */
 int CDfileSize_CD(int i);
 int Cd_GetHddInstallSize(int type, int id);
-void *user_mallocD(s32 size, s32 align, u8 *name, s32 line);
+void *user_mallocD(s32 size, s32 owner, u8 *name, s32 line);
 extern s32 g_CdModuleId;
 
 s32 CDfileSize_PC(s32 id) {
@@ -190,7 +190,7 @@ void *pc_ReadWholeFile(const char *name, s32 *size_out) {
     HddRead_Check(fd, name);
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
-    buf = user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x165 + READ_DEBUG_LINE);
+    buf = user_malloc((size + 3) / 4 * 4, MEM_OWNER_SASA, g_ReadDebugSrcFileName, 0x165 + READ_DEBUG_LINE);
     FlushCache(0);
     sceRead(fd, buf, size);
     sceClose(fd);
@@ -210,9 +210,9 @@ void *pc_ReadWholeFileDebugMem(const char *name, s32 *size_out) {
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
     if (FFXIsPC() == 1 && ffx_debugmode == 0) {
-        buf = user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x188 + READ_DEBUG_LINE);
+        buf = user_malloc((size + 3) / 4 * 4, MEM_OWNER_SASA, g_ReadDebugSrcFileName, 0x188 + READ_DEBUG_LINE);
     } else {
-        buf = user_mallocD((size + 3) / 4 * 4, 0xA, (u8 *)g_ReadDebugSrcFileName, 0x18A + READ_DEBUG_LINE);
+        buf = user_mallocD((size + 3) / 4 * 4, MEM_OWNER_SASA, (u8 *)g_ReadDebugSrcFileName, 0x18A + READ_DEBUG_LINE);
     }
     FlushCache(0);
     sceRead(fd, buf, size);
@@ -402,7 +402,7 @@ void sa_HddExFileRead(void)
 void PcFileTblSet(const char *name)
 {
     if (g_CdSys.fileNames != 0) {
-        user_free(g_CdSys.fileNames, 10);
+        user_free(g_CdSys.fileNames, MEM_OWNER_SASA);
     }
     g_CdSys.fileNames = pc_ReadWholeFileDebugMem(name, 0);
 }

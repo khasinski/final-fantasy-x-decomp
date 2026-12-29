@@ -981,9 +981,9 @@ void MoveChrBlk_(void)
             ParamTbl *mem;
 
             Sg_MemSetAlign(0x80);
-            mem = user_malloc(size, 6, g_ChrBlkSrcFileName, 0x4B8 + CHR_BLOCK_LINE);
+            mem = user_malloc(size, MEM_OWNER_SUGI, g_ChrBlkSrcFileName, 0x4B8 + CHR_BLOCK_LINE);
             memcpy(mem, old, size);
-            user_free(old, 6);
+            user_free(old, MEM_OWNER_SUGI);
             Ch_MoveChrBlk(mem, old);
         }
     }

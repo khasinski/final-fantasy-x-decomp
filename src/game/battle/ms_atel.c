@@ -40,10 +40,10 @@ void MsAtelRegistFree(void) {
 
     for (i = 0; i < 2; i++) {
         if (g_MsAtelRegistry[i].actorWork) {
-            user_free(g_MsAtelRegistry[i].actorWork, 5);
+            user_free(g_MsAtelRegistry[i].actorWork, MEM_OWNER_MASA);
         }
         if (g_MsAtelRegistry[i].localWork) {
-            user_free(g_MsAtelRegistry[i].localWork, 5);
+            user_free(g_MsAtelRegistry[i].localWork, MEM_OWNER_MASA);
         }
     }
     MsAtelCamFree();
@@ -76,8 +76,8 @@ void MsAtelSetUp(int n) {
         g_MsAtelRegistry[n].localBytes += AtelGetMyBufferSize(g_MsAtelRegistry[n].scripts[i]);
     }
     if (n != 2) {
-        g_MsAtelRegistry[n].actorWork = user_malloc(g_MsAtelRegistry[n].actorBytes, 5, g_MsAtelActorWorkMemLabel, -1);
-        g_MsAtelRegistry[n].localWork = user_malloc(g_MsAtelRegistry[n].localBytes, 5, g_MsAtelLocalWorkMemLabel, -1);
+        g_MsAtelRegistry[n].actorWork = user_malloc(g_MsAtelRegistry[n].actorBytes, MEM_OWNER_MASA, g_MsAtelActorWorkMemLabel, -1);
+        g_MsAtelRegistry[n].localWork = user_malloc(g_MsAtelRegistry[n].localBytes, MEM_OWNER_MASA, g_MsAtelLocalWorkMemLabel, -1);
     } else {
         g_MsAtelRegistry[2].actorWork = g_MsAtelActorWorkBuf;
         work = (g_MsAtelRegistry[2].actorBytes + 15) / 16 * 16;

@@ -56,7 +56,7 @@ void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
     int j;
     int cnt;
 
-    w = (TexAnimWorkOld *)user_malloc(sizeof(TexAnimWorkOld), 10, g_TexAnimOldSrcFileName, 0x69 + TEX_ANIM_LINE);
+    w = (TexAnimWorkOld *)user_malloc(sizeof(TexAnimWorkOld), MEM_OWNER_SASA, g_TexAnimOldSrcFileName, 0x69 + TEX_ANIM_LINE);
     g_TexAnimSlots[idx].work = w;
     g_TexAnimSlots[idx].animation = 0;
     ent = w->ent;

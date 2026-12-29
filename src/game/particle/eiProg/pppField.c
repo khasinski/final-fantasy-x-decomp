@@ -85,7 +85,7 @@ void pppSetFpTex(Oef2Hdr *h)
 void pppSetFpTex2(char *src, int n)
 {
     if (g_pppFpTexBuf == 0 && n > 0) {
-        g_pppFpTexBuf = user_malloc(n, 0xB, g_pppFpTexAllocName, 0);
+        g_pppFpTexBuf = user_malloc(n, MEM_OWNER_YANA, g_pppFpTexAllocName, 0);
         memcpy(g_pppFpTexBuf, src, n);
         op_oef2_set2(g_pppFpTexBuf);
         op_oef2_tex_clut_cue_multi((Oef2Hdr *)g_pppFpTexBuf, 0, 10000, 0x40000000);
@@ -113,7 +113,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
     if (g_pppFpHeapBlock == 0) {
         if (g_pppFpPdt->header.heapPages != 0) {
             s32 sz = g_pppFpPdt->header.heapPages << 13;
-            g_pppFpHeapBlock = user_malloc(sz, 8, g_pppFpHeapAllocName, 0);
+            g_pppFpHeapBlock = user_malloc(sz, MEM_OWNER_HASE, g_pppFpHeapAllocName, 0);
             pppCreateHeap(&g_pppFpHeapMgr.sub, g_pppFpHeapBlock, sz);
         }
     }
@@ -161,7 +161,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
             g_pppFpPacketSize = 0xC0000;
             break;
         }
-        g_pppFpPacketBuf = user_malloc(g_pppFpPacketSize, 0xB, g_pppFpPacketAllocName, 0);
+        g_pppFpPacketBuf = user_malloc(g_pppFpPacketSize, MEM_OWNER_YANA, g_pppFpPacketAllocName, 0);
         g_pppFpPacketUsed = g_pppFpPacketPeak = 0;
     }
 }
@@ -539,11 +539,11 @@ void pppFpFree(void) {
         g_pppFpPdt = 0;
     }
     if (g_pppFpHeapBlock != 0) {
-        user_free(g_pppFpHeapBlock, 8);
+        user_free(g_pppFpHeapBlock, MEM_OWNER_HASE);
         g_pppFpHeapBlock = 0;
     }
     if (g_pppFpPacketBuf != 0) {
-        user_free(g_pppFpPacketBuf, 0xB);
+        user_free(g_pppFpPacketBuf, MEM_OWNER_YANA);
         g_pppFpPacketBuf = 0;
     }
     pppFpPointLightDispose();
@@ -1080,7 +1080,7 @@ void pppFpPointLightProc(void)
     if (cur < g_pppFpPointLightNext) {
         buf = 0;
         if (cur > 0) {
-            buf = (PLightSave *)user_malloc(cur * sizeof(PLightSave), 0xB, g_pppFpPointLightAllocName, 0);
+            buf = (PLightSave *)user_malloc(cur * sizeof(PLightSave), MEM_OWNER_YANA, g_pppFpPointLightAllocName, 0);
             for (i = 0; i < cur; i++) {
                 Sg_PLightGetPos(i, &buf[i].x, &buf[i].y, &buf[i].z);
                 buf[i].rad = Sg_PLightGetRadius(i);
@@ -1101,7 +1101,7 @@ void pppFpPointLightProc(void)
             Sg_PLightSetEnable(i, 0);
         }
         if (buf != 0) {
-            user_free(buf, 0xB);
+            user_free(buf, MEM_OWNER_YANA);
         }
     } else {
         for (i = g_pppFpPointLightNext; i < g_pppFpPointLightMax; i++) {

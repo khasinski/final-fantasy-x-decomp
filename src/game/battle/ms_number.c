@@ -46,7 +46,7 @@ void MsNumberInit(void) {
 
 void MsNumberGetMem(void) {
     if (g_BtlNumbers == 0) {
-        g_BtlNumbers = user_malloc(NUMBER_CAPACITY * sizeof(BattleNumberEvent), 5, g_MsNumberMemLabel, -1);
+        g_BtlNumbers = user_malloc(NUMBER_CAPACITY * sizeof(BattleNumberEvent), MEM_OWNER_MASA, g_MsNumberMemLabel, -1);
         MsStructClear(g_BtlNumbers, NUMBER_CAPACITY * sizeof(BattleNumberEvent));
         g_BtlNumberList = 0;
         g_BtlNumberTail = &g_BtlNumberList;
@@ -55,7 +55,7 @@ void MsNumberGetMem(void) {
 
 void MsNumberFreeMem(void) {
     if (g_BtlNumbers != 0) {
-        user_free(g_BtlNumbers, 5);
+        user_free(g_BtlNumbers, MEM_OWNER_MASA);
         g_BtlNumbers = 0;
     }
 }

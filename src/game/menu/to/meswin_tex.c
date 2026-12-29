@@ -322,7 +322,7 @@ void *TOReadMessageFileAuto(int id, int option)
 #endif
 
     cd->f10(0x12);
-    buf = user_malloc(cd->f14(id), 2, g_TOMeswinSrcFileName, allocLine);
+    buf = user_malloc(cd->f14(id), MEM_OWNER_TONI, g_TOMeswinSrcFileName, allocLine);
     if (!buf) {
         return 0;
     }

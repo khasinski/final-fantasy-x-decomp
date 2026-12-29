@@ -192,7 +192,7 @@ void sa_task_delete_in_group(int n)
     SaTaskGroup *task = slot->group;
 
     if (task->owned != 0) {
-        user_free(task, 0xA);
+        user_free(task, MEM_OWNER_SASA);
     }
     slot->group = 0;
 }
@@ -316,7 +316,7 @@ SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned)
 
 SaTaskGroup *sa_task_init(int n)
 {
-    return sa_task_init2(n, user_malloc(sa_task_buff_size_get(n), 10, g_SaTaskSrcFileName, 0x11A), 1);
+    return sa_task_init2(n, user_malloc(sa_task_buff_size_get(n), MEM_OWNER_SASA, g_SaTaskSrcFileName, 0x11A), 1);
 }
 
 #ifndef FFX_PARTIAL_EE

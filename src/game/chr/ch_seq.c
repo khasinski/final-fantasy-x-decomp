@@ -258,7 +258,7 @@ void SG_DisposeMotionGroup(int mode, int b, int c)
         SG_RemoveMotionGroup((sptr)p);
         switch (mode) {
         default:
-            user_free(p, 6);
+            user_free(p, MEM_OWNER_SUGI);
             Ch_MemMoveSetTrigger();
             break;
         case 0:
@@ -312,7 +312,7 @@ void Ch_RegMotionUse(void)
 void Ch_RegMotionEntryCache(void *h)
 {
     Sg_MemSetStr(h, g_ChrPcBattleIdlingLabel, -1);
-    Sg_MemSetType(h, 3);
+    Sg_MemSetType(h, MEM_SUGI_MOTION);
     Sg_MemSetHeapTag(h, 6);
     Cache_Entry(2, 0x903E7, h);
     Cache_Use(2, 0x903E7);

@@ -1353,7 +1353,7 @@ int Native_70e3_btlGetEffectMemory(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     if (g->effectMemory == 0) {
         g->effectMemorySize = size;
         Sg_MemSetAlign(0x40);
-        g->effectMemory = user_malloc(size, 5, g_MsScriptAllocMemLabel, -1);
+        g->effectMemory = user_malloc(size, MEM_OWNER_MASA, g_MsScriptAllocMemLabel, -1);
         MsMemCheckRegist(g->effectMemory, size);
     }
     return 0;

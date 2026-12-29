@@ -236,19 +236,19 @@ void rcBBoxDumpFileClose(void) {
 }
 
 void *_rcAlloc(int size, const char *file, int line) {
-    return user_malloc(size, 0xB, file, line);
+    return user_malloc(size, MEM_OWNER_YANA, file, line);
 }
 
 void *_rcCalloc(int n, int size, const char *file, int line) {
     int total = n * size;
-    void *p = user_malloc(total, 0xB, file, line);
+    void *p = user_malloc(total, MEM_OWNER_YANA, file, line);
 
     memset(p, 0, total);
     return p;
 }
 
 void _rcFree(void *p) {
-    user_free(p, 11);
+    user_free(p, MEM_OWNER_YANA);
 }
 
 void *_rcRealloc(void *p, int size, const char *file, int line)
@@ -261,9 +261,9 @@ void *_rcRealloc(void *p, int size, const char *file, int line)
         old = Sg_MemGetSize(p);
         if (size != old) {
             n = size < old ? size : old;
-            q = user_malloc(size, 0xB, file, line);
+            q = user_malloc(size, MEM_OWNER_YANA, file, line);
             memcpy(q, p, n);
-            user_free(p, 0xB);
+            user_free(p, MEM_OWNER_YANA);
             return q;
         }
         q = p;

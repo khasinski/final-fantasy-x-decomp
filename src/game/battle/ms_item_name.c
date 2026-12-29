@@ -27,7 +27,7 @@ int MsImportantRead(void) {
 #endif
     {
         Sg_MemSetAlign(0x40);
-        g_KernelImportant = user_malloc(g_KernelImportantSize, 5, g_MsImportantTextMemLabel, -1);
+        g_KernelImportant = user_malloc(g_KernelImportantSize, MEM_OWNER_MASA, g_MsImportantTextMemLabel, -1);
         MsMemCheckRegist(g_KernelImportant, g_KernelImportantSize);
     }
     GetCD()->readFile(0x18, g_KernelImportant, 0, 0);
@@ -77,7 +77,7 @@ void MsImportantReset(int i)
 
 int MsImportantFree(void) {
     if (g_KernelImportant != 0) {
-        user_free(g_KernelImportant, 5);
+        user_free(g_KernelImportant, MEM_OWNER_MASA);
         g_KernelImportant = 0;
     }
     return 0;
@@ -103,7 +103,7 @@ void MsWeaponNameRead(void)
 #endif
     {
         Sg_MemSetAlign(0x40);
-        value0 = user_malloc(g_WeaponNameTableSize, 5, g_MsWeaponNameMemLabel, -1);
+        value0 = user_malloc(g_WeaponNameTableSize, MEM_OWNER_MASA, g_MsWeaponNameMemLabel, -1);
         g_WeaponNameTable = value0;
         MsMemCheckRegist(value0, g_WeaponNameTableSize);
     }
@@ -115,7 +115,7 @@ void MsWeaponNameRead(void)
 
 void MsWeaponNameFree(void) {
     if (g_WeaponNameTable != 0) {
-        user_free(g_WeaponNameTable, 5);
+        user_free(g_WeaponNameTable, MEM_OWNER_MASA);
         g_WeaponNameTable = 0;
     }
 }

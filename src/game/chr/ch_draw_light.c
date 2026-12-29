@@ -17,7 +17,7 @@ void Sg_PLightResetList(void)
 
 void Sg_PLightFreeAll(void)
 {
-    user_free(g_SgPLightList, 6);
+    user_free(g_SgPLightList, MEM_OWNER_SUGI);
     g_SgPLightList = 0;
     g_SgPLightCount = 0;
     Ch_MemMoveSetTrigger();
@@ -35,7 +35,7 @@ void Sg_PLightAllocate(s32 n)
     s32 i;
 
     Sg_PLightDispose();
-    g_SgPLightList = user_malloc(n * sizeof(SgPointLight), 6, g_SgPLightSrcFileName, 0x56F);
+    g_SgPLightList = user_malloc(n * sizeof(SgPointLight), MEM_OWNER_SUGI, g_SgPLightSrcFileName, 0x56F);
     g_SgPLightCount = n;
     for (i = 0; i < n; i++) {
         g_SgPLightList[i].enabled = 0;

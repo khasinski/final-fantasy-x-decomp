@@ -75,7 +75,7 @@ void Cache_FreeEntry(void *p)
     CacheEntry *h = p;
 
     h->id = -1;
-    user_free(h->payload, 6);
+    user_free(h->payload, MEM_OWNER_SUGI);
     h->payload = 0;
 }
 
@@ -345,9 +345,9 @@ void Cache_Use(int a, int b)
             h->inUse = 1;
             Cache_ToTop(a, b);
             if (h->kind == 1) {
-                Sg_MemSetType(h->payload, 2);
+                Sg_MemSetType(h->payload, MEM_SUGI_CHR_FILE);
             } else if (h->kind == 2) {
-                Sg_MemSetType(h->payload, 3);
+                Sg_MemSetType(h->payload, MEM_SUGI_MOTION);
             }
             return;
         }
@@ -364,7 +364,7 @@ void Cache_Unuse(s32 a, s32 b)
         if (h->payload != 0 && h->id == b && h->kind == a) {
             h->inUse = 0;
             h->state.w = (h->state.w & ~0xF8) | 0x40;
-            Sg_MemSetType(h->payload, 4);
+            Sg_MemSetType(h->payload, MEM_SUGI_CACHED);
             return;
         }
     }
@@ -403,7 +403,7 @@ void Cache_Entry(s32 a, s32 b, void *c)
             h->inUse = 0;
             h->notYet = 0;
             h->locked = 0;
-            Sg_MemSetType(c, 4);
+            Sg_MemSetType(c, MEM_SUGI_CACHED);
             return;
         }
     }

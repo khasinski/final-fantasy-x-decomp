@@ -40,7 +40,7 @@ void MsEffectEnvInit(void) {
 
 void MsEffectEnvFree(void) {
     if (g_MsDebugEffectScript != 0) {
-        user_free(g_MsDebugEffectScript, 5);
+        user_free(g_MsDebugEffectScript, MEM_OWNER_MASA);
         g_MsDebugEffectScript = 0;
     }
 }
@@ -452,7 +452,7 @@ void MsEffectFree(int id) {
             }
             MsAtelCamFree();
             if (g_MsDebugEffectScript != 0) {
-                user_free(g_MsDebugEffectScript, 5);
+                user_free(g_MsDebugEffectScript, MEM_OWNER_MASA);
                 g_MsDebugEffectScript = 0;
             }
             if (c->effectOverlay != 0) {

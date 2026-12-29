@@ -231,7 +231,7 @@ void chr_texanim_set_new(int idx, Chr *owner, ChrParamSub *sub)
     int j;
     int cnt;
 
-    w = (TexAnimWorkNew *)user_malloc(sizeof(TexAnimWorkNew), 10, g_TexAnimNewSrcFileName, 0x90 + TEX_ANIM_LINE);
+    w = (TexAnimWorkNew *)user_malloc(sizeof(TexAnimWorkNew), MEM_OWNER_SASA, g_TexAnimNewSrcFileName, 0x90 + TEX_ANIM_LINE);
     g_TexAnimSlots[idx].work = w;
     g_TexAnimSlots[idx].animation = 0;
     for (i = 31; i >= 0; i--) {

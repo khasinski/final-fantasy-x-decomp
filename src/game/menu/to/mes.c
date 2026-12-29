@@ -1464,7 +1464,7 @@ int MacroDic_Load(void)
     int i;
 
 #ifdef FFX_MSG_EARLY
-    g_TOMacroDicFile = user_malloc(TODVDFileGetSize(TO_FILE_DICTIONARY), 2, g_TOMesSrcFileName, MACRO_DIC_LINE);
+    g_TOMacroDicFile = user_malloc(TODVDFileGetSize(TO_FILE_DICTIONARY), MEM_OWNER_TONI, g_TOMesSrcFileName, MACRO_DIC_LINE);
     if (!g_TOMacroDicFile) {
         NO_RESULT;
     }
@@ -1505,7 +1505,7 @@ int MacroDic_Load(void)
 #ifdef FFX_MSG_EARLY
 void TOLoadChangeMacroTable(void)
 {
-    g_TOChangeMacroTablePtr = user_malloc(TODVDFileGetSize(TO_FILE_MACROS), 2, g_TOMesSrcFileName, MACRO_DIC_LINE + 45);
+    g_TOChangeMacroTablePtr = user_malloc(TODVDFileGetSize(TO_FILE_MACROS), MEM_OWNER_TONI, g_TOMesSrcFileName, MACRO_DIC_LINE + 45);
     if (g_TOChangeMacroTablePtr) {
         TOReadMessageFile(TO_FILE_MACROS, g_TOChangeMacroTablePtr, 0);
     }

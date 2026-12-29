@@ -51,7 +51,7 @@ void *TODVDFileReadAuto(int group, int id)
     if (size == 0) {
         return 0;
     }
-    buf = user_malloc(size, 2, g_TOMeswinSrcFileName, MESWIN_UPLOAD_LINE - 110);
+    buf = user_malloc(size, MEM_OWNER_TONI, g_TOMeswinSrcFileName, MESWIN_UPLOAD_LINE - 110);
     if (buf == 0) {
         return 0;
     }
@@ -86,7 +86,7 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
 
     vt->f10(0x12);
     size = vt->f14(id);
-    pkt = (Qword *)user_malloc(size + 0x70, 2, g_TOMeswinSrcFileName, MESWIN_UPLOAD_LINE);
+    pkt = (Qword *)user_malloc(size + 0x70, MEM_OWNER_TONI, g_TOMeswinSrcFileName, MESWIN_UPLOAD_LINE);
     if (pkt == 0) {
         return;
     }
@@ -115,7 +115,7 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
     sceGsSyncPath(0, 0);
     sceDmaSend(dma, pkt);
     sceGsSyncPath(0, 0);
-    user_free(pkt, 2);
+    user_free(pkt, MEM_OWNER_TONI);
 }
 
 int TODVDFileGetSize(int id)

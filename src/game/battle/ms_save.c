@@ -69,23 +69,23 @@ void MsSetSaveStartGame(void)
 
     sz = GetCD()->f14(INIT_OPTIONS);
     Sg_MemSetAlign(INIT_BUFFER_ALIGN);
-    buf = user_malloc(sz, 5, g_MsSaveInitConfMemLabel, -1);
+    buf = user_malloc(sz, MEM_OWNER_MASA, g_MsSaveInitConfMemLabel, -1);
     GetCD()->readFile(INIT_OPTIONS, buf, 0, 0);
     GetCD()->f8(0);
     g_SaveData.menu = *(SaveMenu *)MsGetExcelData(0, buf, 0);
-    user_free(buf, 5);
+    user_free(buf, MEM_OWNER_MASA);
 
     sz = GetCD()->f14(INIT_PARTY);
     Sg_MemSetAlign(INIT_BUFFER_ALIGN);
-    buf = user_malloc(sz, 5, g_MsSaveInitPartyMemLabel, -1);
+    buf = user_malloc(sz, MEM_OWNER_MASA, g_MsSaveInitPartyMemLabel, -1);
     GetCD()->readFile(INIT_PARTY, buf, 0, 0);
     GetCD()->f8(0);
     g_SaveData.party = *(SaveParty *)MsGetExcelData(0, buf, 0);
-    user_free(buf, 5);
+    user_free(buf, MEM_OWNER_MASA);
 
     sz = GetCD()->f14(INIT_EQUIPMENT);
     Sg_MemSetAlign(INIT_BUFFER_ALIGN);
-    buf = user_malloc(sz, 5, g_MsSaveInitWeaponMemLabel, -1);
+    buf = user_malloc(sz, MEM_OWNER_MASA, g_MsSaveInitWeaponMemLabel, -1);
     GetCD()->readFile(INIT_EQUIPMENT, buf, 0, 0);
     GetCD()->f8(0);
     {
@@ -108,11 +108,11 @@ void MsSetSaveStartGame(void)
             }
         }
     }
-    user_free(buf, 5);
+    user_free(buf, MEM_OWNER_MASA);
 
     sz = GetCD()->f14(INIT_PLAYERS);
     Sg_MemSetAlign(INIT_BUFFER_ALIGN);
-    buf = user_malloc(sz, 5, g_MsSaveInitPlyMemLabel, -1);
+    buf = user_malloc(sz, MEM_OWNER_MASA, g_MsSaveInitPlyMemLabel, -1);
     GetCD()->readFile(INIT_PLAYERS, buf, 0, 0);
     GetCD()->f8(0);
     for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
@@ -127,15 +127,15 @@ void MsSetSaveStartGame(void)
             *name_dst++ = name_src[j];
         }
     }
-    user_free(buf, 5);
+    user_free(buf, MEM_OWNER_MASA);
 
     sz = GetCD()->f14(INIT_COMMAND_PANEL);
     Sg_MemSetAlign(INIT_BUFFER_ALIGN);
-    buf = user_malloc(sz, 5, g_MsSaveInitMenuPanelMemLabel, -1);
+    buf = user_malloc(sz, MEM_OWNER_MASA, g_MsSaveInitMenuPanelMemLabel, -1);
     GetCD()->readFile(INIT_COMMAND_PANEL, buf, 0, 0);
     GetCD()->f8(0);
     g_SaveData.commandPanel = *(SaveCommandPanel *)MsGetExcelData(0, buf, 0);
-    user_free(buf, 5);
+    user_free(buf, MEM_OWNER_MASA);
 
     MsRandMize(g_SaveData.party.seedOffset + (s32)TkGetTotalSyncVCounter());
 
@@ -207,7 +207,7 @@ void MsDebugFullCommand(void) {
     GetCD()->f10(INIT_FILE_GROUP);
     sz = GetCD()->f14(INIT_PLAYERS);
     Sg_MemSetAlign(INIT_BUFFER_ALIGN);
-    buf = user_malloc(sz, 5, g_MsSaveInitPlyMemLabel, -1);
+    buf = user_malloc(sz, MEM_OWNER_MASA, g_MsSaveInitPlyMemLabel, -1);
     GetCD()->readFile(INIT_PLAYERS, buf, 0, 0);
     GetCD()->f8(0);
     for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
@@ -220,7 +220,7 @@ void MsDebugFullCommand(void) {
             dst++;
         }
     }
-    user_free(buf, 5);
+    user_free(buf, MEM_OWNER_MASA);
     for (i = 0; i < DEBUG_SHARED_COMMANDS; i++) {
         g_SaveData.party.sharedCommandBits[i / 16] |= (1 << (i & 15));
     }

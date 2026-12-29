@@ -13,17 +13,17 @@
 
 void *SgMalloc(s32 a)
 {
-    return user_malloc(a, 6, g_SgMemSrcPath, 0x6D);
+    return user_malloc(a, MEM_OWNER_SUGI, g_SgMemSrcPath, 0x6D);
 }
 
 char *SgMallocD(s32 size)
 {
-    return user_mallocD(size, 6, g_SgMemSrcPath, 0x71);
+    return user_mallocD(size, MEM_OWNER_SUGI, g_SgMemSrcPath, 0x71);
 }
 
 void SgFree(void *h)
 {
-    user_free(h, 6);
+    user_free(h, MEM_OWNER_SUGI);
 }
 
 void *SgReallocD(void *a, s32 b)
@@ -57,7 +57,7 @@ void Sg_MemFreeTmp(void *a)
 
 char *Sg_StrDup(const char *s)
 {
-    return strcpy(user_malloc(strlen(s) + 1, 0xD, g_SgMemSrcPath, 0x99), s);
+    return strcpy(user_malloc(strlen(s) + 1, MEM_OWNER_ANY, g_SgMemSrcPath, 0x99), s);
 }
 
 sptr Sg_MemReallocTmp(sptr a, s32 b)

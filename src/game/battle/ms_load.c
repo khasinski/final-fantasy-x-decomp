@@ -437,7 +437,7 @@ int MsBtlReadMonster(void) {
                 }
                 if (buf == 0) {
                     Sg_MemSetAlign(READ_BUFFER_ALIGN);
-                    buf = user_malloc(sz, 5, g_MsMonDataMemLabel, -1);
+                    buf = user_malloc(sz, MEM_OWNER_MASA, g_MsMonDataMemLabel, -1);
                     callback.key = i;
                     m->file.buffer = buf;
                     btl.monsterReadIndex = i + 1;
@@ -599,7 +599,7 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
         }
         sz = GetCD()->f14(file);
         Sg_MemSetAlign(READ_BUFFER_ALIGN);
-        buf = user_malloc(sz, 5, g_MsReadWeaponMemLabel, id);
+        buf = user_malloc(sz, MEM_OWNER_MASA, g_MsReadWeaponMemLabel, id);
         callback.key = id;
         c->file.buffer = buf;
         callback.value = mode;
@@ -663,7 +663,7 @@ void MsBtlReadScene(int soundBank) {
     GetCD()->f10(0x29);
     sz = GetCD()->f14(soundBank);
     Sg_MemSetAlign(READ_BUFFER_ALIGN);
-    g_MsBtlReadSoundBank = user_malloc(sz, 5, g_MsFootDataMemLabel, -1);
+    g_MsBtlReadSoundBank = user_malloc(sz, MEM_OWNER_MASA, g_MsFootDataMemLabel, -1);
     GetCD()->readFile(soundBank, g_MsBtlReadSoundBank, MsBtlReadSceneDone, 0);
 #ifdef FFX_TARGET_SEP28
     printf(g_MsFootReadFileFmt, soundBank, GetCD()->fileName.pc(soundBank));
@@ -684,7 +684,7 @@ void MsBtlReadSceneDone(CdReadRequest *req) {
 
 void MsBtlReadSceneFree(void) {
     if (g_MsBtlReadSoundBank != 0) {
-        user_free(g_MsBtlReadSoundBank, 5);
+        user_free(g_MsBtlReadSoundBank, MEM_OWNER_MASA);
         g_MsBtlReadSoundBank = 0;
     }
 }

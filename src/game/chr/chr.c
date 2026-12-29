@@ -68,29 +68,29 @@ void SG_InitBones(Chr *chr)
     ChrHdr *hdr = chr->hdr;
     s32 i;
 
-    chr->slots = user_malloc(hdr->boneCount * sizeof(ChrSlot), 6, CHR_ALLOC_FILE, 0xE1 + CHR_INIT_LINE);
+    chr->slots = user_malloc(hdr->boneCount * sizeof(ChrSlot), MEM_OWNER_SUGI, CHR_ALLOC_FILE, 0xE1 + CHR_INIT_LINE);
     sprintf(buf, g_ChrFmtElem, chr->name);
     Sg_MemSetStr(chr->slots, buf, -1);
-    Sg_MemSetType(chr->slots, 1);
+    Sg_MemSetType(chr->slots, MEM_SUGI_CHR_WORK);
     CALL_bzero_INT(chr->slots, hdr->boneCount * sizeof(ChrSlot));
 
-    chr->channels = user_malloc(hdr->boneCount * 9 * sizeof(ChrFcurve), 6, CHR_ALLOC_FILE, 0xE7 + CHR_INIT_LINE);
+    chr->channels = user_malloc(hdr->boneCount * 9 * sizeof(ChrFcurve), MEM_OWNER_SUGI, CHR_ALLOC_FILE, 0xE7 + CHR_INIT_LINE);
     sprintf(buf, g_ChrFmtFcv, chr->name);
     Sg_MemSetStr(chr->channels, buf, -1);
-    Sg_MemSetType(chr->channels, 1);
+    Sg_MemSetType(chr->channels, MEM_SUGI_CHR_WORK);
     bzero((u8 *)chr->channels, hdr->boneCount * 9 * sizeof(ChrFcurve));
 
-    chr->ents = user_malloc(hdr->modelCount * sizeof(ChrEnt), 6, CHR_ALLOC_FILE, 0xED + CHR_INIT_LINE);
+    chr->ents = user_malloc(hdr->modelCount * sizeof(ChrEnt), MEM_OWNER_SUGI, CHR_ALLOC_FILE, 0xED + CHR_INIT_LINE);
     sprintf(buf, g_ChrFmtMdl, chr->name);
     Sg_MemSetStr(chr->ents, buf, -1);
-    Sg_MemSetType(chr->ents, 1);
+    Sg_MemSetType(chr->ents, MEM_SUGI_CHR_WORK);
     CALL_bzero_INT(chr->ents, hdr->modelCount * sizeof(ChrEnt));
 
     if (hdr->collisionCount != 0) {
-        chr->collisionWork = user_malloc(hdr->collisionCount * 0x60, 6, CHR_ALLOC_FILE, 0xF4 + CHR_INIT_LINE);
+        chr->collisionWork = user_malloc(hdr->collisionCount * 0x60, MEM_OWNER_SUGI, CHR_ALLOC_FILE, 0xF4 + CHR_INIT_LINE);
         sprintf(buf, g_ChrFmtCollision, chr->name);
         Sg_MemSetStr(chr->collisionWork, buf, -1);
-        Sg_MemSetType(chr->collisionWork, 1);
+        Sg_MemSetType(chr->collisionWork, MEM_SUGI_CHR_WORK);
         CALL_bzero_INT(chr->collisionWork, hdr->collisionCount * 0x30);
     }
 
@@ -351,10 +351,10 @@ ChrParam *Ch_BlkAllocate(s32 id, ParamTbl *arc)
 #ifdef FFX_TARGET_OPM
         DebugPrintf(g_ChrEffectSizeFmt, ch_create_chrname(id), r->effectSize);
 #endif
-        r->residentEffect = user_malloc(r->effectSize, 6, CHR_ALLOC_FILE, 0x19E + CHR_INIT_LINE);
+        r->residentEffect = user_malloc(r->effectSize, MEM_OWNER_SUGI, CHR_ALLOC_FILE, 0x19E + CHR_INIT_LINE);
         sprintf(g_SgStringWorkBuf, g_ChrFmtEffectData, ch_create_chrname(id));
         Sg_MemSetStr(r->residentEffect, g_SgStringWorkBuf, -1);
-        Sg_MemSetType(r->residentEffect, 5);
+        Sg_MemSetType(r->residentEffect, MEM_SUGI_CHR_EFFECT);
         memcpy(r->residentEffect, r->effectSource, r->effectSize);
     }
     return r;
@@ -658,24 +658,24 @@ void Ch_BlkDispose(ChrParam *r)
             ChN_DisposeSystemMGRP(r->id, 3);
             Cache_Unuse(1, r->id);
             if (r->residentEffect != 0) {
-                user_free(r->residentEffect, 6);
+                user_free(r->residentEffect, MEM_OWNER_SUGI);
                 r->residentEffect = 0;
             }
         } else {
-            user_free(r->hdr, 6);
-            user_free(r->textures, 6);
-            user_free(r->p10C, 6);
-            user_free(r->p108, 6);
+            user_free(r->hdr, MEM_OWNER_SUGI);
+            user_free(r->textures, MEM_OWNER_SUGI);
+            user_free(r->p10C, MEM_OWNER_SUGI);
+            user_free(r->p108, MEM_OWNER_SUGI);
         }
         if ((r->identity.flagsWord & 3) == 3) {
-            user_free(r->tbl6C, 6);
+            user_free(r->tbl6C, MEM_OWNER_SUGI);
             if (r->identity.flagsWord & 4) {
-                user_free(r->textures, 6);
+                user_free(r->textures, MEM_OWNER_SUGI);
             }
         }
-        user_free(r->work11C, 6);
-        user_free(r->work68, 6);
-        user_free(r->viewer.clip.samples, 6);
+        user_free(r->work11C, MEM_OWNER_SUGI);
+        user_free(r->work68, MEM_OWNER_SUGI);
+        user_free(r->viewer.clip.samples, MEM_OWNER_SUGI);
         r->viewer.clip.samples = 0;
         r->id = -1;
     }
@@ -786,7 +786,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
     }
     slot = &r->viewer;
     if (slot->clip.samples != 0) {
-        user_free(slot->clip.samples, 6);
+        user_free(slot->clip.samples, MEM_OWNER_SUGI);
         slot->clip.samples = 0;
     }
     slot->clip.samples = (s16 *)data;
@@ -823,9 +823,9 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
 void Ch_ChrMemHeapSet(void)
 {
 #ifdef FFX_TARGET_JP
-    void *h = user_malloc(0x1000, 6, CHR_ALLOC_FILE, 0x317);
+    void *h = user_malloc(0x1000, MEM_OWNER_SUGI, CHR_ALLOC_FILE, 0x317);
 #else
-    void *h = user_malloc(0x1000, 6, CHR_ALLOC_FILE, 0x31A + CHR_POOL_LINE);
+    void *h = user_malloc(0x1000, MEM_OWNER_SUGI, CHR_ALLOC_FILE, 0x31A + CHR_POOL_LINE);
 #endif
 
     SgRealloc(h, 0);
@@ -843,7 +843,7 @@ void Ch_DisposeAll(void)
                 Ch_Dispose(p);
             }
         }
-        user_free(g_ChrPool, 6);
+        user_free(g_ChrPool, MEM_OWNER_SUGI);
         g_ChrPool = 0;
         g_ChrPoolCount = 0;
     }
@@ -855,7 +855,7 @@ void Ch_Allocate_InitAll(int n)
 
     g_ChrAllocateErr = 0;
     g_ChrPoolCount = n;
-    g_ChrPool = user_malloc(n * 0x1080, 6, CHR_ALLOC_FILE, 0x332 + CHR_POOL_LINE);
+    g_ChrPool = user_malloc(n * 0x1080, MEM_OWNER_SUGI, CHR_ALLOC_FILE, 0x332 + CHR_POOL_LINE);
     for (i = 0; i < g_ChrPoolCount; i++) {
         g_ChrPool[i].active = 0;
     }
@@ -1343,18 +1343,18 @@ void Ch_Dispose(Chr *chr)
         hdr = chr->hdr;
         for (i = 0; i < hdr->modelCount; i++) {
             ChrEnt *entry = &chr->ents[i];
-            user_free(entry->normals, 6);
-            user_free(entry->positions, 6);
-            user_free(entry->work0C, 6);
+            user_free(entry->normals, MEM_OWNER_SUGI);
+            user_free(entry->positions, MEM_OWNER_SUGI);
+            user_free(entry->work0C, MEM_OWNER_SUGI);
         }
         if (chr->textureAnim != 0) {
             chr_texanim_del(chr->textureAnimSlot);
         }
-        user_free(chr->slots, 6);
-        user_free(chr->ents, 6);
-        user_free(chr->channels, 6);
-        user_free(chr->work6E8, 6);
-        user_free(chr->collisionWork, 6);
+        user_free(chr->slots, MEM_OWNER_SUGI);
+        user_free(chr->ents, MEM_OWNER_SUGI);
+        user_free(chr->channels, MEM_OWNER_SUGI);
+        user_free(chr->work6E8, MEM_OWNER_SUGI);
+        user_free(chr->collisionWork, MEM_OWNER_SUGI);
         Ch_MemMoveSetTrigger();
     }
 }

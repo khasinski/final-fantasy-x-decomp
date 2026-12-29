@@ -370,7 +370,7 @@ void Ch_TextureSetup(Chr *chr)
     parameters = chr->param->textures;
     if ((parameters != 0) && (parameters->version >= 0x1029U))
     {
-        work = user_malloc((parameters->linkCount * sizeof(ChrTextureInfo)) + (parameters->paletteCount * sizeof(ChrTextureUpload)) + (parameters->imageCount * sizeof(ChrTextureUpload)), 6, g_ChrTextureSrcFileName, 0x170);
+        work = user_malloc((parameters->linkCount * sizeof(ChrTextureInfo)) + (parameters->paletteCount * sizeof(ChrTextureUpload)) + (parameters->imageCount * sizeof(ChrTextureUpload)), MEM_OWNER_SUGI, g_ChrTextureSrcFileName, 0x170);
         memset(work, 0, Sg_MemGetSize(work));
         Sg_MemSetStr(work, g_ChrTextureMemLabel, -1);
         chr->work6E8 = work;
@@ -405,7 +405,7 @@ void Ch_ClutDispose(void *p)
 #endif
         if (op_get_chr_status_stone(chr) == 0) {
             Ch_ClutEnable(chr, 0);
-            user_free(chr->cluts, 6);
+            user_free(chr->cluts, MEM_OWNER_SUGI);
             chr->cluts = 0;
         }
     }
@@ -470,7 +470,7 @@ void Ch_ClutCreate(Chr *chr)
             off = dataOff + clutCopySize(src);
         }
         Sg_MemSetAlign(0x40);
-        chr->cluts = user_malloc(off, 6, g_ChrTextureSrcFileName, 0x1CA + CHR_CLUT_LINE);
+        chr->cluts = user_malloc(off, MEM_OWNER_SUGI, g_ChrTextureSrcFileName, 0x1CA + CHR_CLUT_LINE);
         sprintf(name, g_ChrClutMemLabelFmt, chr->name);
         Sg_MemSetStr(chr->cluts, (u8 *)name, -1);
         Ch_ClutMapping(chr, 1);

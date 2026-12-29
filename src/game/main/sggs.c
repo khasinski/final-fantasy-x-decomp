@@ -259,7 +259,7 @@ void Sg_DbColor8(s32 f)
 void Sg_DbInitAll(void)
 {
     if (ffx_debugmode) {
-        g_SgDbBufferStart = g_SgDbBufferCur = user_mallocD(0x10000, 6, g_SgDbSrcFileName, 0x209);
+        g_SgDbBufferStart = g_SgDbBufferCur = user_mallocD(0x10000, MEM_OWNER_SUGI, g_SgDbSrcFileName, 0x209);
         Sg_DbInitTables();
     }
 }
@@ -328,10 +328,10 @@ int Sg_Test(int cmd)
 {
     switch (cmd) {
     case 2:
-        g_SgTestBuf = user_malloc(0x10000, 6, g_SgTestSrcFileName, 0xB);
+        g_SgTestBuf = user_malloc(0x10000, MEM_OWNER_SUGI, g_SgTestSrcFileName, 0xB);
         break;
     case 3:
-        user_free(g_SgTestBuf, 6);
+        user_free(g_SgTestBuf, MEM_OWNER_SUGI);
         Ch_MemMoveSetTrigger();
         break;
     case 1:

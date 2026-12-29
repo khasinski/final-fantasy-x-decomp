@@ -244,7 +244,7 @@ void TOInit(void)
 #else
     file = TODVDFileReadAuto(TO_GROUP_DEFAULT, TO_FILE_FTC);
     TOFTCTransfer(file);
-    user_free(file, 2);
+    user_free(file, MEM_OWNER_TONI);
 #ifdef FFX_TARGET_JP_INTL
     if (g_TOLangSwapFlag == 1) {
 #elif defined(FFX_MSG_US)
@@ -254,7 +254,7 @@ void TOInit(void)
 #endif
         file = TODVDFileReadAuto(TO_GROUP_ENGLISH, TO_FILE_FTC);
         TOFTCTransfer(file);
-        user_free(file, 2);
+        user_free(file, MEM_OWNER_TONI);
     }
 #if !defined(FFX_TARGET_JP_INTL) && !defined(FFX_MSG_US)
     if (TOGetFFXLang() == 0x11 || TOGetFFXLang() == 0x12) {

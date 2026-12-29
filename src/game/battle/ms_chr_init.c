@@ -86,11 +86,11 @@ void MsBtlInitItemMem(void) {
 }
 
 void MsBtlGetItemMem(void) {
-    g_BtlItemMem = user_malloc(BTL_CHR_MAX * sizeof(*g_BtlItemMem), 5, g_MsBtlItemGetMemLabel, -1);
+    g_BtlItemMem = user_malloc(BTL_CHR_MAX * sizeof(*g_BtlItemMem), MEM_OWNER_MASA, g_MsBtlItemGetMemLabel, -1);
     if (g_BtlItemMem) {
         MsStructClear(g_BtlItemMem, BTL_CHR_MAX * sizeof(*g_BtlItemMem));
     }
-    btl_ply_win = user_malloc(BTL_CHR_MAX * sizeof(*btl_ply_win), 5, g_MsBtlPlyWinMemLabel, -1);
+    btl_ply_win = user_malloc(BTL_CHR_MAX * sizeof(*btl_ply_win), MEM_OWNER_MASA, g_MsBtlPlyWinMemLabel, -1);
     if (btl_ply_win) {
         MsStructFill((u16 *)btl_ply_win, BTL_CHR_MAX * sizeof(*btl_ply_win), SLOT_EMPTY);
     }
@@ -98,11 +98,11 @@ void MsBtlGetItemMem(void) {
 
 void MsBtlFreeItemMem(void) {
     if (g_BtlItemMem != 0) {
-        user_free(g_BtlItemMem, 5);
+        user_free(g_BtlItemMem, MEM_OWNER_MASA);
         g_BtlItemMem = 0;
     }
     if (btl_ply_win != 0) {
-        user_free(btl_ply_win, 5);
+        user_free(btl_ply_win, MEM_OWNER_MASA);
         btl_ply_win = 0;
     }
 }

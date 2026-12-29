@@ -627,7 +627,7 @@ void MsBattleSpecialInit(int mode)
     case SEA_TILT:
         func_0019D0B0();
         func_0019D0B8();
-        p = user_malloc(SPECIAL_WORK_SIZE, 5, g_MsSpecialMemLabel, -1);
+        p = user_malloc(SPECIAL_WORK_SIZE, MEM_OWNER_MASA, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->rollVelocity = 0.002f;
         p->up = 0;
@@ -654,13 +654,13 @@ void MsBattleSpecialInit(int mode)
         }
         break;
     case SEA_ATTACHMENT_14:
-        p = user_malloc(SPECIAL_WORK_SIZE, 5, g_MsSpecialMemLabel, -1);
+        p = user_malloc(SPECIAL_WORK_SIZE, MEM_OWNER_MASA, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->up = 0;
         p->height = 0;
         break;
     case SEA_ATTACHMENT_5:
-        p = user_malloc(SPECIAL_WORK_SIZE, 5, g_MsSpecialMemLabel, -1);
+        p = user_malloc(SPECIAL_WORK_SIZE, MEM_OWNER_MASA, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->up = 0;
         p->height = 0;
@@ -677,19 +677,19 @@ void MsBattleSpecialFree(void) {
     case SEA_TILT:
         MsScreenResetShake(0);
         MsSetNormalUpVector(g_BtlSpecialMem->up);
-        user_free(g_BtlSpecialMem, 5);
+        user_free(g_BtlSpecialMem, MEM_OWNER_MASA);
         g_BtlSpecialMem = 0;
         break;
     case SEA_ATTACHMENT_14:
         Yn_SeaResetMatrix();
         MsSetNormalUpVector(g_BtlSpecialMem->up);
-        user_free(g_BtlSpecialMem, 5);
+        user_free(g_BtlSpecialMem, MEM_OWNER_MASA);
         g_BtlSpecialMem = 0;
         break;
     case SEA_ATTACHMENT_5:
         Yn_SeaResetMatrix();
         MsSetNormalUpVector(g_BtlSpecialMem->up);
-        user_free(g_BtlSpecialMem, 5);
+        user_free(g_BtlSpecialMem, MEM_OWNER_MASA);
         g_BtlSpecialMem = 0;
         break;
     }

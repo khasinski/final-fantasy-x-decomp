@@ -455,7 +455,7 @@ void MsFieldItemRead(void) {
     GetCD()->f10(FIELD_REWARD_GROUP);
     g_MsFieldItemTable0Size = GetCD()->f14(FIELD_REWARD_FILE);
     Sg_MemSetAlign(FIELD_TABLE_ALIGNMENT);
-    g_MsFieldItemTable0 = user_malloc(g_MsFieldItemTable0Size, 5, g_MsFieldItemMemLabel, -1);
+    g_MsFieldItemTable0 = user_malloc(g_MsFieldItemTable0Size, MEM_OWNER_MASA, g_MsFieldItemMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable0, g_MsFieldItemTable0Size);
     GetCD()->readFile(FIELD_REWARD_FILE, g_MsFieldItemTable0, 0, 0);
 #ifdef FFX_BTL_EARLY
@@ -463,7 +463,7 @@ void MsFieldItemRead(void) {
 #endif
     g_MsFieldItemTable1Size = GetCD()->f14(FIELD_GEAR_FILE);
     Sg_MemSetAlign(FIELD_TABLE_ALIGNMENT);
-    g_MsFieldItemTable1 = user_malloc(g_MsFieldItemTable1Size, 5, g_MsFieldItemWeaponMemLabel, -1);
+    g_MsFieldItemTable1 = user_malloc(g_MsFieldItemTable1Size, MEM_OWNER_MASA, g_MsFieldItemWeaponMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable1, g_MsFieldItemTable1Size);
     GetCD()->readFile(FIELD_GEAR_FILE, g_MsFieldItemTable1, 0, 0);
 #ifdef FFX_BTL_EARLY
@@ -473,11 +473,11 @@ void MsFieldItemRead(void) {
 
 void MsFieldItemFree(void) {
     if (g_MsFieldItemTable0 != 0) {
-        user_free(g_MsFieldItemTable0, 5);
+        user_free(g_MsFieldItemTable0, MEM_OWNER_MASA);
         g_MsFieldItemTable0 = 0;
     }
     if (g_MsFieldItemTable1 != 0) {
-        user_free(g_MsFieldItemTable1, 5);
+        user_free(g_MsFieldItemTable1, MEM_OWNER_MASA);
         g_MsFieldItemTable1 = 0;
     }
 }

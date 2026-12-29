@@ -8,7 +8,7 @@
 #include "ffx/yi_scene_ext.h"
 #include "ffx/field_particle.h"
 
-void *user_mallocD(s32 size, s32 align, u8 *name, s32 line);
+void *user_mallocD(s32 size, s32 owner, u8 *name, s32 line);
 
 extern char g_YiMemoryDebugDecFmt[];
 void yiMemoryPrintConstants(void) {
@@ -23,25 +23,25 @@ void yiMemoryPrintConstants(void) {
 }
 
 void *yiMalloc(int size) {
-    return user_malloc(size, 0xC, g_YiMemorySrcFileName, -1);
+    return user_malloc(size, MEM_OWNER_ISHI, g_YiMemorySrcFileName, -1);
 }
 
 void *yiMalloc64(int size) {
     Sg_MemSetAlign(0x40);
-    return user_malloc(size, 0xC, g_YiMemorySrcFileName, -1);
+    return user_malloc(size, MEM_OWNER_ISHI, g_YiMemorySrcFileName, -1);
 }
 
 void *yiMallocD(int size) {
-    return user_mallocD(size, 0xC, g_YiMemorySrcFileName, -1);
+    return user_mallocD(size, MEM_OWNER_ISHI, g_YiMemorySrcFileName, -1);
 }
 
 void *yiMallocQuiet(int size) {
     Sg_MemSetErrorIgnore(1);
-    return user_malloc(size, 0xC, g_YiMemorySrcFileName, -1);
+    return user_malloc(size, MEM_OWNER_ISHI, g_YiMemorySrcFileName, -1);
 }
 
 void yiFree(void *h) {
-    user_free(h, 0xC);
+    user_free(h, MEM_OWNER_ISHI);
 }
 
 int yiRealloc(s32 a, s32 b) {

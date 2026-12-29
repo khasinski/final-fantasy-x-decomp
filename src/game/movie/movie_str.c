@@ -1860,7 +1860,7 @@ void chr_texanim_del(int i)
         p = g_TexAnimSlots[i].work;
         if (p != 0) {
             p->state.task->leave.fn();
-            user_free(g_TexAnimSlots[i].work, 0xA);
+            user_free(g_TexAnimSlots[i].work, MEM_OWNER_SASA);
             g_TexAnimSlots[i].work = 0;
             g_ChrMovieActive = 0;
             g_ChrMovieIndex = -1;
@@ -1868,7 +1868,7 @@ void chr_texanim_del(int i)
         break;
     case 2:
         if (g_TexAnimSlots[i].work != 0) {
-            user_free(g_TexAnimSlots[i].work, 0xA);
+            user_free(g_TexAnimSlots[i].work, MEM_OWNER_SASA);
             g_TexAnimSlots[i].work = 0;
         }
         break;
@@ -1885,7 +1885,7 @@ void chr_movie_main(int i)
 
     if (p == 0) {
         Sg_MemSetAlign(0x40);
-        p = (ChrMovieBuf *)user_malloc(sizeof(ChrMovieBuf), 0xA, g_MovieStrSrcFileName, 0xB2E + MOVIE_TEXTURE_LINE);
+        p = (ChrMovieBuf *)user_malloc(sizeof(ChrMovieBuf), MEM_OWNER_SASA, g_MovieStrSrcFileName, 0xB2E + MOVIE_TEXTURE_LINE);
         t = sa_task_init(1);
         p->state.task = t;
         p->state.file = g_TexAnimSlots[i].header;

@@ -223,7 +223,7 @@ void *TkMalloc(s32 size)
     s32 n = (size + 0x7FF) / 0x800 * 0x800;
 
     Sg_MemSetAlign(0x40);
-    return user_malloc(n, 4, 0, -1);
+    return user_malloc(n, MEM_OWNER_KATA, 0, -1);
 }
 
 void TkMemLock(void *unused)
@@ -240,7 +240,7 @@ void TkMemUnlock(void *unused)
 
 void TkFree(void *buffer)
 {
-    user_free(buffer, 4);
+    user_free(buffer, MEM_OWNER_KATA);
     Sg_MemCheck(0, g_TkMemCheckFileName, 0x18E + TK_CHECK_LINE);
     Sg_MemCheck(1, g_TkMemCheckFileName, 0x18F + TK_CHECK_LINE);
 }

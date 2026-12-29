@@ -464,7 +464,7 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
     if (fd < 0) {
         return 1;
     }
-    list = (DirListEnt *)user_malloc(n * sizeof(DirListEnt), 10, g_HddCopySrcFileName, 0x480 + HDD_DIR_LINE);
+    list = (DirListEnt *)user_malloc(n * sizeof(DirListEnt), MEM_OWNER_SASA, g_HddCopySrcFileName, 0x480 + HDD_DIR_LINE);
     n = 0;
     while (sceDread(fd, &dent) > 0) {
         list[n].is_dir = dent.attr & 0x20;
@@ -477,7 +477,7 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
         n++;
     }
     sceDclose(fd);
-    tmp = (char *)user_malloc(0x100, 10, g_HddCopySrcFileName, 0x48C + HDD_DIR_LINE);
+    tmp = (char *)user_malloc(0x100, MEM_OWNER_SASA, g_HddCopySrcFileName, 0x48C + HDD_DIR_LINE);
     for (i = 0; i < n; i++) {
         if (list[i].is_dir != 0) {
             if (list[i].name[0] != '.') {
@@ -503,8 +503,8 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
             (*cnt)++;
         }
     }
-    user_free(tmp, 10);
-    user_free(list, 10);
+    user_free(tmp, MEM_OWNER_SASA);
+    user_free(list, MEM_OWNER_SASA);
     return ret;
 }
 
@@ -535,7 +535,7 @@ int hdd_ins_check(HddInstallEntry *out)
     if (count == 0) {
         return 0;
     }
-    tmp = (HddInstallEntry *)user_malloc(count * sizeof(HddInstallEntry), 10, g_HddCopySrcFileName, 0x4BA + HDD_CHECK_LINE);
+    tmp = (HddInstallEntry *)user_malloc(count * sizeof(HddInstallEntry), MEM_OWNER_SASA, g_HddCopySrcFileName, 0x4BA + HDD_CHECK_LINE);
     memcpy(tmp, out, count * sizeof(HddInstallEntry));
     for (i = 0; i < count; i++) {
         sprintf(buf, g_HddExFilePathFmt2, tmp[i].name);
@@ -556,7 +556,7 @@ int hdd_ins_check(HddInstallEntry *out)
             sceClose(fd);
         }
     }
-    user_free(tmp, 10);
+    user_free(tmp, MEM_OWNER_SASA);
     TkyiAssert(g_HddInsCheckOutMsg);
     return total;
 }
@@ -1348,11 +1348,11 @@ void hdd_thread_main(void)
         HDD_INSTALL_TRACE(8, ret);
     }
     if (g_HddCopyBuf0 != 0) {
-        user_free(g_HddCopyBuf0, 10);
+        user_free(g_HddCopyBuf0, MEM_OWNER_SASA);
         g_HddCopyBuf0 = 0;
     }
     if (g_HddCopyBuf1 != 0) {
-        user_free(g_HddCopyBuf1, 10);
+        user_free(g_HddCopyBuf1, MEM_OWNER_SASA);
         g_HddCopyBuf1 = 0;
     }
     switch (ret) {
@@ -1387,9 +1387,9 @@ void hdd_inst_start_sub(void)
     g_HddInstallTotal = 0;
     g_HddDvdReadCmd = 0;
     Sg_MemSetAlign(0x40);
-    g_HddCopyBuf0 = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0x9B2 + HDD_INSTALL_LINE);
+    g_HddCopyBuf0 = user_malloc(0x100800, MEM_OWNER_SASA, g_HddCopySrcFileName, 0x9B2 + HDD_INSTALL_LINE);
     Sg_MemSetAlign(0x40);
-    g_HddCopyBuf1 = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0x9B4 + HDD_INSTALL_LINE);
+    g_HddCopyBuf1 = user_malloc(0x100800, MEM_OWNER_SASA, g_HddCopySrcFileName, 0x9B4 + HDD_INSTALL_LINE);
     menu_task_set(hdd_DvdReadThreadMain);
     TkRegistBGThreadFunc(hdd_thread_main);
     TkSignalSemaBGThread();
@@ -1609,7 +1609,7 @@ int hdd_ReadModuleFiles(void)
 
     hdd_mount_dev();
     n = g_HddHeadCount;
-    g_HddVerifyResults = user_malloc(n * sizeof(HddVerifyEnt), 10, g_HddCopySrcFileName, 0xAA2 + HDD_VERIFY_LINE);
+    g_HddVerifyResults = user_malloc(n * sizeof(HddVerifyEnt), MEM_OWNER_SASA, g_HddCopySrcFileName, 0xAA2 + HDD_VERIFY_LINE);
     for (i = 0; i < n; i++) {
         g_HddVerifyResults[i].complete = 0;
         g_HddVerifyResults[i].failed = 0;
@@ -1618,10 +1618,10 @@ int hdd_ReadModuleFiles(void)
         g_HddVerifyResults[i].sizeMismatch = 0;
     }
     Sg_MemSetAlign(0x40);
-    buf_dvd = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0xAAD + HDD_VERIFY_LINE);
+    buf_dvd = user_malloc(0x100800, MEM_OWNER_SASA, g_HddCopySrcFileName, 0xAAD + HDD_VERIFY_LINE);
     Sg_MemSetAlign(0x40);
-    buf_hdd = user_malloc(0x100800, 10, g_HddCopySrcFileName, 0xAAF + HDD_VERIFY_LINE);
-    g_HddVerifyMarks = user_malloc(0x1000, 10, g_HddCopySrcFileName, 0xAB0 + HDD_VERIFY_LINE);
+    buf_hdd = user_malloc(0x100800, MEM_OWNER_SASA, g_HddCopySrcFileName, 0xAAF + HDD_VERIFY_LINE);
+    g_HddVerifyMarks = user_malloc(0x1000, MEM_OWNER_SASA, g_HddCopySrcFileName, 0xAB0 + HDD_VERIFY_LINE);
     *g_HddVerifyMarks = 0;
     g_HddVerifyMarkLine = 0;
     task_create_asm_thunk(hdd_VerifyDispThreadMain, 0, 0);
@@ -1767,10 +1767,10 @@ int hdd_ReadModuleFiles(void)
     while ((TkGetControlerTrigHist(0, 0, 0) & 0x40) == 0) {
         task_wait(1);
     }
-    user_free(g_HddVerifyMarks, 10);
-    user_free(buf_hdd, 10);
-    user_free(buf_dvd, 10);
-    user_free(g_HddVerifyResults, 10);
+    user_free(g_HddVerifyMarks, MEM_OWNER_SASA);
+    user_free(buf_hdd, MEM_OWNER_SASA);
+    user_free(buf_dvd, MEM_OWNER_SASA);
+    user_free(g_HddVerifyResults, MEM_OWNER_SASA);
     g_HddVerifyResults = 0;
     return 0;
 }

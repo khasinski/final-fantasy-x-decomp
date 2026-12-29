@@ -1,8 +1,9 @@
 #ifndef FFX_FUNCS_MISC_H
 #define FFX_FUNCS_MISC_H
 
+#include "ffx/mem_owners.h"
+
 /* ---- functions of the unprefixed (no area header) chunks, 0x11C340-0x2D0F50 ---- */
-void func_0011C340(void);
 void AtelDebugPrintLightColor(const char *s, float *v);
 void AtelDebugPrintLightDir(const char *s, float *v);
 void Atel_TkCtrlHookStub(int v);
@@ -102,7 +103,7 @@ void SndStandbyShoutStream(void *buffer, int size);
 void SqsSeBlockDataSend(SqsSeBlockHeader *data);
 void SqsInitWaveInfo(void *buffer, int size, int addr);
 void SqsInitMusicInfo(void *buffer, int size, int addr);
-void *user_malloc(int size, int kind, const char *file, int line);
+void *user_malloc(int size, int owner, const char *file, int line);
 
 void *_rcAlloc(int size, const char *file, int line);
 

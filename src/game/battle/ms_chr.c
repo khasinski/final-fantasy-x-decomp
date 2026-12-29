@@ -30,11 +30,11 @@ void MsBtlChrInitMem(void) {
 }
 
 void MsBtlChrGetMem(void) {
-    BtlChr *chr = user_malloc(BTL_CHR_MAX * sizeof(BtlChr), 5, g_MsBtlChrMemLabel, -1);
+    BtlChr *chr = user_malloc(BTL_CHR_MAX * sizeof(BtlChr), MEM_OWNER_MASA, g_MsBtlChrMemLabel, -1);
 
     g_MsBtlChrMemBase = chr;
     g_MsBtlMonTable = &chr[BTL_MON_TOP];
-    g_MsBtlChrWeaponMem = user_malloc(BTL_WEAPON_MAX * sizeof(BtlWeapon), 5, g_MsBtlWeaponMemLabel, -1);
+    g_MsBtlChrWeaponMem = user_malloc(BTL_WEAPON_MAX * sizeof(BtlWeapon), MEM_OWNER_MASA, g_MsBtlWeaponMemLabel, -1);
     MsBtlChrInit();
 }
 
@@ -44,10 +44,10 @@ BtlChr *MsGetChrTop(void) {
 
 void MsBtlChrFreeMem(void) {
     if (g_MsBtlChrMemBase != 0) {
-        user_free(g_MsBtlChrMemBase, 5);
+        user_free(g_MsBtlChrMemBase, MEM_OWNER_MASA);
     }
     if (g_MsBtlChrWeaponMem != 0) {
-        user_free(g_MsBtlChrWeaponMem, 5);
+        user_free(g_MsBtlChrWeaponMem, MEM_OWNER_MASA);
     }
     MsBtlChrInitMem();
 }
@@ -156,7 +156,7 @@ int MsChrDispose(int id, BtlChr *p, int flags) {
             ChN_DataDispose(m, 0);
         }
         if (p->file.buffer != 0) {
-            user_free(p->file.buffer, 5);
+            user_free(p->file.buffer, MEM_OWNER_MASA);
             p->file.buffer = 0;
         }
         if (id < 31) {

@@ -33,7 +33,7 @@ extern char g_SgPcReadLOpenErrorFmt[];
 extern char g_SgPcReadAssertName[];
 extern char g_SgPcReadOpenErrorFmt[];
 int sceLseek(int fd, int offset, int whence);
-void *user_mallocTail(s32 size, s32 heap, const char *file, s32 line);
+void *user_mallocTail(s32 size, s32 owner, const char *file, s32 line);
 
 #ifdef FFX_TARGET_OPM
 extern char g_SgPcReadLFmt[], g_SgPcReadOpenFailed[], g_SgPcReadIgnore[], g_SgDumpNewline[];
@@ -105,13 +105,13 @@ void *_Sg_PcRead(const char *filename, s32 mode)
     sceLseek(fd, 0, 0);
     switch (mode) {
     case 2:
-        buf = user_mallocTail(g_SgPcReadSize, 6, g_SgEmptyStr, 0x93);
+        buf = user_mallocTail(g_SgPcReadSize, MEM_OWNER_SUGI, g_SgEmptyStr, 0x93);
         break;
     case 1:
-        buf = user_mallocD(g_SgPcReadSize, 6, g_SgEmptyStr, 0x94);
+        buf = user_mallocD(g_SgPcReadSize, MEM_OWNER_SUGI, g_SgEmptyStr, 0x94);
         break;
     case 0:
-        buf = user_malloc(g_SgPcReadSize, 6, g_SgEmptyStr, 0x95);
+        buf = user_malloc(g_SgPcReadSize, MEM_OWNER_SUGI, g_SgEmptyStr, 0x95);
         break;
     }
 #ifdef FFX_TARGET_OPM
@@ -230,9 +230,9 @@ void Sg_CaptureToFile(char *name)
     }
     sprintf(path, g_SgPathConcatFmt, g_SgHostPrefix, name);
     fd = sceOpen(path, 0x602);
-    buf1 = (u8 *)user_mallocD(0xD0000, 6, g_SgEmptyStr, 0x103);
-    buf2 = (u8 *)user_mallocD(0xD0000, 6, g_SgEmptyStr, 0x104);
-    out = (u8 *)user_mallocD(0x138000, 6, g_SgEmptyStr, 0x105);
+    buf1 = (u8 *)user_mallocD(0xD0000, MEM_OWNER_SUGI, g_SgEmptyStr, 0x103);
+    buf2 = (u8 *)user_mallocD(0xD0000, MEM_OWNER_SUGI, g_SgEmptyStr, 0x104);
+    out = (u8 *)user_mallocD(0x138000, MEM_OWNER_SUGI, g_SgEmptyStr, 0x105);
     sceGsSetDefStoreImage(&g_SgCaptureStoreImages[0], tbp1, 8, SCE_GS_PSMCT32, 0, 0, 0x200, 0x1A0);
     sceGsSetDefStoreImage(&g_SgCaptureStoreImages[1], tbp2, 8, SCE_GS_PSMCT32, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
@@ -313,9 +313,9 @@ void Sg_CaptureToFile(char *name)
     sceClose(fd);
     sprintf(path, g_SgChmodCmdFmt, name);
     Sg_HostShell(path, out);
-    user_free(buf2, 6);
-    user_free(buf1, 6);
-    user_free(out, 6);
+    user_free(buf2, MEM_OWNER_SUGI);
+    user_free(buf1, MEM_OWNER_SUGI);
+    user_free(out, MEM_OWNER_SUGI);
 }
 
 void Sg_CaptureToFileZ(char *name)
@@ -333,9 +333,9 @@ void Sg_CaptureToFileZ(char *name)
 
     sprintf(path, g_SgPathConcatFmt, g_SgHostPrefix, name);
     fd = sceOpen(path, 0x602);
-    buf1 = (u8 *)user_malloc(0xD0000, 6, g_SgEmptyStr, 0x19D);
-    buf2 = (u8 *)user_malloc(0xD0000, 6, g_SgEmptyStr, 0x19E);
-    line = (u8 *)user_malloc(0xC00, 6, g_SgEmptyStr, 0x19F);
+    buf1 = (u8 *)user_malloc(0xD0000, MEM_OWNER_SUGI, g_SgEmptyStr, 0x19D);
+    buf2 = (u8 *)user_malloc(0xD0000, MEM_OWNER_SUGI, g_SgEmptyStr, 0x19E);
+    line = (u8 *)user_malloc(0xC00, MEM_OWNER_SUGI, g_SgEmptyStr, 0x19F);
     sceGsSetDefStoreImage(&g_SgCaptureStoreImageZ, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
     FlushCache(0);
     sceGsExecStoreImage(&g_SgCaptureStoreImageZ, buf1);
@@ -376,9 +376,9 @@ void Sg_CaptureToFileZ(char *name)
     sceClose(fd);
     sprintf(path, g_SgChmodCmdFmt, name);
     Sg_HostShell(path, line);
-    user_free(line, 6);
-    user_free(buf2, 6);
-    user_free(buf1, 6);
+    user_free(line, MEM_OWNER_SUGI);
+    user_free(buf2, MEM_OWNER_SUGI);
+    user_free(buf1, MEM_OWNER_SUGI);
 }
 
 #ifndef FFX_PARTIAL_EE

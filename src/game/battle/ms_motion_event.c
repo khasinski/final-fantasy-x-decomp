@@ -164,7 +164,7 @@ void MsWeaponRead(int id, int slot, int item) {
                 MsEffectWeaponFree(id);
                 MsSEPchrClear(c, 1);
                 if (c->file.buffer != 0) {
-                    user_free(c->file.buffer, 5);
+                    user_free(c->file.buffer, MEM_OWNER_MASA);
                     c->file.buffer = 0;
                 }
             }
@@ -290,7 +290,7 @@ void MsMemCheckSum(int budget) {
     reserve = budget - g_BtlMemCheck - BATTLE_ALLOC_HEADER;
     if (reserve > 0) {
         reserve = reserve / BATTLE_ALLOC_ALIGN * BATTLE_ALLOC_ALIGN;
-        g_BtlMemCheckBuf = (sptr)user_malloc(reserve, 5, g_MsMemReserveLabel, -1);
+        g_BtlMemCheckBuf = (sptr)user_malloc(reserve, MEM_OWNER_MASA, g_MsMemReserveLabel, -1);
     }
 #ifdef FFX_TARGET_SEP28
     printf(g_MsMemCheckSumFmt, g_BtlMemCheck, budget, reserve);
@@ -304,7 +304,7 @@ void MsMemCheckSum(int budget) {
 
 void MsMemCheckFree(void) {
     if (g_BtlMemCheckBuf != 0) {
-        user_free((void *)g_BtlMemCheckBuf, 5);
+        user_free((void *)g_BtlMemCheckBuf, MEM_OWNER_MASA);
         g_BtlMemCheckBuf = 0;
     }
 }
@@ -723,7 +723,7 @@ int MsRegMotionRead(int a) {
         /* Round the allocation including its header to a multiple of 128 bytes. */
         size = ((GetCD()->f14(0) + (BATTLE_ALLOC_HEADER + 127)) & ~127U) - BATTLE_ALLOC_HEADER;
         Sg_MemSetAlign(BATTLE_ALLOC_ALIGN);
-        g_BtlRegMotion = user_malloc(size, 5, g_MsRegMotionMemLabel, -1);
+        g_BtlRegMotion = user_malloc(size, MEM_OWNER_MASA, g_MsRegMotionMemLabel, -1);
         Ch_RegMotionEntryCache(g_BtlRegMotion);
         GetCD()->readFile(0, g_BtlRegMotion, MsRegMotionReadDone, 0);
     }

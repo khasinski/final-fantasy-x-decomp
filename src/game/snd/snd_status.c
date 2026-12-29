@@ -92,7 +92,7 @@ extern void *user_mallocD(s32, s32, u8 *, s32);
 extern void TkFreeDebugFont(void *) __asm__("user_free");
 #else
 extern void user_free(void *, int);
-#define TkFreeDebugFont(ptr) user_free(ptr, 4)
+#define TkFreeDebugFont(ptr) user_free(ptr, MEM_OWNER_KATA)
 #endif
 extern void TkDebugFontInit(void *, int, int, int, int);
 
@@ -105,7 +105,7 @@ void TkDisableDebugFont(void)
 void TkEnableDebugFont(void)
 {
     void **buf = &g_TkDebugFontBuffer;
-    *buf = user_mallocD(0x80000, 4, g_TkDebugFontFile, 29);
+    *buf = user_mallocD(0x80000, MEM_OWNER_KATA, g_TkDebugFontFile, 29);
     TkDebugFontInit(*buf, 0x80000, 0x68000, 0x700, 0x730);
 }
 #endif
