@@ -20,9 +20,9 @@ s32 MsEffectGetLastMagicNum(void) {
     return g_BtlLastMagic2;
 }
 
-int MsEffectGetLastMagicNum2(int id) {
+int MsEffectGetLastMagicNum2(int effectKey) {
     int r = -1;
-    if (((u8 *)&id)[offsetof(BattleEffectKey, kind)] == 2) {
+    if (((u8 *)&effectKey)[offsetof(BattleEffectKey, kind)] == 2) {
         r = g_BtlLastMagic2;
     }
     return r;
@@ -47,7 +47,7 @@ void MsEffectCameraClearHandles(void) {
     }
 }
 
-void MsEffectCameraEnd(int flag) {
+void MsEffectCameraEnd(int skipCommandEnd) {
     int i;
     for (i = 0; i < 8; i++) {
         if (btl.effectCameras[i] != 0) {
@@ -55,7 +55,7 @@ void MsEffectCameraEnd(int flag) {
             btl.effectCameras[i] = 0;
         }
     }
-    if (flag == 0) {
+    if (skipCommandEnd == 0) {
         if (btl.battlePhase != 0) {
             if (btl.commandEndPending != 0) {
                 btl.commandEndPending = 0;
@@ -65,28 +65,28 @@ void MsEffectCameraEnd(int flag) {
     }
 }
 
-int MsEffectCameraGet(int a, u32 idx, int c) {
-    int r = 0;
-    if (idx < 8) {
+int MsEffectCameraGet(int owner, u32 camera, int kind) {
+    int handle = 0;
+    if (camera < 8) {
         GameState *g = &btl;
-        r = g->effectCameras[idx];
-        if (r == 0) {
-            r = MsCameraGet(a, idx, c);
-            g->effectCameras[idx] = r;
+        handle = g->effectCameras[camera];
+        if (handle == 0) {
+            handle = MsCameraGet(owner, camera, kind);
+            g->effectCameras[camera] = handle;
         }
     }
-    return r;
+    return handle;
 }
 
 void MsEffectSepClearAll(void) {
     op_oef2_sep_free_all(0xFFFF);
 }
 
-void MsEffectForceFree(int a) {
+void MsEffectForceFree(int effectId) {
 #ifdef FFX_TARGET_INTL
-    if (a != 0x29F && a != 713) {
+    if (effectId != 0x29F && effectId != 713) {
 #else
-    if (a != 0x29F) {
+    if (effectId != 0x29F) {
 #endif
         op_ovl_effect_forced_free();
     } else {
@@ -253,14 +253,14 @@ int MsStatusEffectReflect(int id) {
     return r;
 }
 
-u32 MsEtEffectEncount(int a, u32 v) {
+u32 MsEtEffectEncount(int effectId, u32 soundId) {
     GameState *g = &btl;
     u32 r = 0;
     if (g->encountEffectKey == 0) {
-        MsRegSEplay2(0xFF, v);
+        MsRegSEplay2(0xFF, soundId);
         r = MsGetEffID(g->encountEffectSerial, 10, 0);
         g->encountEffectSerial++;
-        op_et_encount_effect_on(a, r);
+        op_et_encount_effect_on(effectId, r);
         g->encountEffectKey = r;
     }
     return r;
@@ -386,93 +386,95 @@ int MsStatusEffectClear(int id) {
     return n;
 }
 
-int MsSetChrEffect8(int a, int b, int c, int unused) {
-    if (MsSetChrEffect(a, b, 8, c, 1) != 0) {
-        MsGetChr(a)->hitEffectCount++;
+int MsSetChrEffect8(int actorId, int table, int entry, int unused) {
+    if (MsSetChrEffect(actorId, table, 8, entry, 1) != 0) {
+        MsGetChr(actorId)->hitEffectCount++;
         return 1;
     }
     return 0;
 }
 
-int MsSetCommonEffect7(int id, int a, int b) {
+int MsSetCommonEffect7(int id, int table, int entry) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     u32 v = MsGetEffID(c->sharedEffectSerial, 7, id);
     c->sharedEffectSerial = c->sharedEffectSerial + 1;
-    if (op_et_eff(g_BtlEffectData, a, b, v) > 0) {
+    if (op_et_eff(g_BtlEffectData, table, entry, v) > 0) {
         c->normalEffectCount++;
         r = 1;
     }
     return r;
 }
 
-int MsSetCommonEffect8(int id, int a, int b) {
+int MsSetCommonEffect8(int id, int table, int entry) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     u32 v = MsGetEffID(c->sharedEffectSerial, 8, id);
     c->sharedEffectSerial = c->sharedEffectSerial + 1;
-    if (op_et_eff(g_BtlEffectData, a, b, v) > 0) {
+    if (op_et_eff(g_BtlEffectData, table, entry, v) > 0) {
         c->hitEffectCount++;
         r = 1;
     }
     return r;
 }
 
-int MsSetChrEffectNext(int id, int a, int b) {
+int MsSetChrEffectNext(int id, int table, int entry) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     u32 v = MsGetEffID(c->nextEffectSerial, 14, id);
     c->nextEffectSerial = c->nextEffectSerial + 1;
-    if (op_et_eff(btl.battleEffect, a, b, v) > 0) {
+    if (op_et_eff(btl.battleEffect, table, entry, v) > 0) {
         btl.nextEffectCount++;
         r = 1;
     }
     return r;
 }
 
-int MsSetStealEffect(int a, int b) {
-    return MsSetChrEffectNext(a, 0, b == 0 ? 9 : 10);
+int MsSetStealEffect(int actorId, int hitCount) {
+    return MsSetChrEffectNext(actorId, 0, hitCount == 0 ? 9 : 10);
 }
 
 #if !defined(FFX_TARGET_JP) && !defined(FFX_TARGET_SEP28)
-int MsSetStealGillEffect(int a, int b) {
-    return MsSetChrEffectNext(a, 0, b == 0 ? 0x4C : 0x4D);
+int MsSetStealGillEffect(int actorId, int hitCount) {
+    return MsSetChrEffectNext(actorId, 0, hitCount == 0 ? 0x4C : 0x4D);
 }
 #endif
 
-s32 MsSetChrEffect(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    BtlChr *temp_16;
-    struct Oef2Hdr *var_4_2;
-    u16 var_4;
-    u32 temp_17;
-    s32 r;
+/* Character effects have a dedicated serial. Other categories share a
+ * counter, even when they use the same character's effect resource. */
+s32 MsSetChrEffect(s32 actorId, s32 table, s32 kind, s32 entry, s32 checkResourceFlag) {
+    BtlChr *actor;
+    struct Oef2Hdr *resource;
+    u16 serial;
+    u32 effectKey;
+    s32 result;
 
-    if (a != 0xFF) {
-        temp_16 = MsGetChr(a);
-        if (c == 1) {
-            var_4 = temp_16->chrEffectSerial;
-            temp_16->chrEffectSerial = var_4 + 1;
+    if (actorId != 0xFF) {
+        actor = MsGetChr(actorId);
+        if (kind == 1) {
+            serial = actor->chrEffectSerial;
+            actor->chrEffectSerial = serial + 1;
         } else {
-            var_4 = temp_16->sharedEffectSerial;
-            temp_16->sharedEffectSerial = var_4 + 1;
+            serial = actor->sharedEffectSerial;
+            actor->sharedEffectSerial = serial + 1;
         }
-        temp_17 = MsGetEffID((s32) var_4, c, a);
-        var_4_2 = 0;
+        effectKey = MsGetEffID((s32)serial, kind, actorId);
+        resource = 0;
 #ifdef FFX_TARGET_SEP28
-        if ((e == 0) || ((s8)btl.noChrEffectResource == 0)) {
+        if ((checkResourceFlag == 0) || ((s8)btl.noChrEffectResource == 0)) {
 #else
-        if ((e == 0) || (g_BtlNoChrEffectResource == 0)) {
+        if ((checkResourceFlag == 0) || (g_BtlNoChrEffectResource == 0)) {
 #endif
-            var_4_2 = temp_16->effectResource;
+            resource = actor->effectResource;
         }
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
-            printf(g_MsEternalEffectFmt, temp_17, var_4_2, a, b, d, temp_16->effectResource);
+            printf(g_MsEternalEffectFmt, effectKey, resource, actorId, table, entry, actor->effectResource);
         }
 #endif
-        r = op_et_eff(var_4_2, b, d, (s32) temp_17);
-        if (r > 0) {
-            return (s32) temp_17;
+        result = op_et_eff(resource, table, entry, (s32)effectKey);
+        if (result > 0) {
+            return (s32)effectKey;
         }
     }
     return 0;
@@ -496,11 +498,11 @@ int MsPauseChrEffect(int id, int on) {
     return 0;
 }
 
-int MsPauseChrEffectAll(int a) {
+int MsPauseChrEffectAll(int on) {
     int sum = 0;
     int i;
     for (i = 0; i < 31; i++) {
-        sum += MsPauseChrEffect(i, a);
+        sum += MsPauseChrEffect(i, on);
     }
     return sum;
 }
@@ -557,105 +559,104 @@ int MsCheckWrongStatus(BattleActionData *p) {
     return 0;
 }
 
-void MsMagicEffectSet(int a, BtlChr *c) {
-    int x, y;
-    if (MsGetRamChrMonster(a)) {
-        x = 0x37;
-        y = 0x38;
+void MsMagicEffectSet(int id, BtlChr *c) {
+    int ground, water;
+    if (MsGetRamChrMonster(id)) {
+        ground = 0x37;
+        water = 0x38;
     } else {
-        x = 0x1E;
-        y = 0x1F;
+        ground = 0x1E;
+        water = 0x1F;
     }
-    c->magicEffectGround = x;
-    c->magicEffectWater = y;
+    c->magicEffectGround = ground;
+    c->magicEffectWater = water;
 }
 
-s32 MsMagicEffectStart(s32 id, s32 v) {
-    BtlChr *temp_2;
-    BtlChr *var_20;
-    s32 var_2;
+s32 MsMagicEffectStart(s32 id, s32 summon) {
+    BtlChr *caster;
+    BtlChr *summoner;
+    s32 result;
 #ifdef FFX_TARGET_SEP28
-    register u32 temp_19 __asm__("$18"); /* DEBT(REG): keep the effect key in s2 across the trace. */
+    register u32 effectKey __asm__("$18"); /* DEBT(REG): keep the effect key in s2 across the trace. */
 #else
-    u32 temp_19;
+    u32 effectKey;
 #endif
-    u32 var_17;
-    u8 var_18;
+    u32 soundId;
+    u8 entry;
 
     if (id != 0xFF) {
-        temp_2 = MsGetChr(id);
-        var_2 = -1;
-        if (temp_2->prayerEffectId == 0) {
-            var_2 = -1;
-            if (temp_2->fACF != 0) {
-                if (v == 0) {
-                    if ((btl.underwater != 0) || (temp_2->flying != 0)) {
-                        var_18 = 0x35;
-                        if (temp_2->params.usingOverdrive == 0) {
-                            var_18 = temp_2->magicEffectWater;
+        caster = MsGetChr(id);
+        result = -1;
+        if (caster->prayerEffectId == 0) {
+            result = -1;
+            if (caster->fACF != 0) {
+                if (summon == 0) {
+                    if ((btl.underwater != 0) || (caster->flying != 0)) {
+                        entry = 0x35;
+                        if (caster->params.usingOverdrive == 0) {
+                            entry = caster->magicEffectWater;
                         }
                     } else {
-                        var_18 = 0x34;
-                        if (temp_2->params.usingOverdrive == 0) {
-                            var_18 = temp_2->magicEffectGround;
+                        entry = 0x34;
+                        if (caster->params.usingOverdrive == 0) {
+                            entry = caster->magicEffectGround;
                         }
                     }
                 } else {
-                    if ((btl.underwater != 0) || (temp_2->flying != 0)) {
-                        var_18 = 0x21;
+                    if ((btl.underwater != 0) || (caster->flying != 0)) {
+                        entry = 0x21;
                     } else {
-                        var_18 = 0x20;
+                        entry = 0x20;
                     }
                 }
-                if (var_18 != 0) {
-                    var_17 = 0;
-                    var_20 = 0;
-                    switch (var_18) {
+                if (entry != 0) {
+                    soundId = 0;
+                    summoner = 0;
+                    switch (entry) {
                     case 0x34:
-                        var_17 = 0x3E;
+                        soundId = 0x3E;
                         break;
                     case 0x35:
-                        var_17 = 0x3E;
+                        soundId = 0x3E;
                         break;
                     case 0x20:
                     case 0x21:
-                        var_17 = 0x1A;
-                        var_20 = MsGetChr((s32) (&btl)->summoner);
+                        soundId = 0x1A;
+                        summoner = MsGetChr((s32) (&btl)->summoner);
                         break;
                     case 0x1E:
-                        var_17 = 0x19;
+                        soundId = 0x19;
                         break;
                     case 0x1F:
-                        var_17 = 0x19;
+                        soundId = 0x19;
                         break;
                     case 0x37:
-                        var_17 = 0x19;
+                        soundId = 0x19;
                         break;
                     case 0x38:
-                        var_17 = 0x19;
+                        soundId = 0x19;
                         break;
                     }
-                    MsRegSEplay(id, var_17);
-                    temp_19 = MsGetEffID((s32) temp_2->magicStartEffectSerial, 5, id);
-                    temp_2->magicSound = (u16) var_17;
-                    temp_2->magicStartEffectSerial += 1;
-                    if (var_20 != 0) {
-                        var_20->magicSound = (u16) var_17;
+                    MsRegSEplay(id, soundId);
+                    effectKey = MsGetEffID((s32)caster->magicStartEffectSerial, 5, id);
+                    caster->magicSound = (u16)soundId;
+                    caster->magicStartEffectSerial += 1;
+                    if (summoner != 0) {
+                        summoner->magicSound = (u16)soundId;
                     }
 #ifdef FFX_TARGET_SEP28
-                    printf(g_MsMagicEffectStartFmt, temp_19, id, var_18, btl.battleEffect, var_17);
+                    printf(g_MsMagicEffectStartFmt, effectKey, id, entry, btl.battleEffect, soundId);
 #endif
-                    op_et_eff(btl.battleEffect, 0, (s32) var_18, (s32) temp_19);
-                    temp_2->prayerEffectId = (s32) temp_19;
+                    op_et_eff(btl.battleEffect, 0, (s32)entry, (s32)effectKey);
+                    caster->prayerEffectId = (s32)effectKey;
                 }
                 return -1;
             }
         }
-        /* Duplicate return node #24. Try simplifying control flow for better match */
-        return var_2;
+        return result;
     }
-    var_2 = 0;
-    return var_2;
+    result = 0;
+    return result;
 }
 
 int MsMagicEffectEnd(int id) {
@@ -757,10 +758,10 @@ int MsGetColorStatus(int id) {
     return f;
 }
 
-void MsEffectSendSignal(int id, int b) {
+void MsEffectSendSignal(int id, int signal) {
     void *p = MsGetChrHandle(id);
     if (p != 0) {
-        op_et_bindeff_send_common_signal(p, b);
+        op_et_bindeff_send_common_signal(p, signal);
     }
 }
 
@@ -844,9 +845,9 @@ int MsDeathEffectStart(int id, int kind) {
     return 0;
 }
 
-void MsDeathSEfadeAll(int a) {
-    MsRegSEfade(0, 0x1C, a);
-    MsRegSEfade(0, 0x1B, a);
+void MsDeathSEfadeAll(int frames) {
+    MsRegSEfade(0, 0x1C, frames);
+    MsRegSEfade(0, 0x1B, frames);
 }
 
 #ifndef FFX_PARTIAL_EE
