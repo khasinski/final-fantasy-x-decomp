@@ -74,7 +74,7 @@ enum {
 void MsBattleProcess_Status(void);
 void MsBattleProcess_ChrDamage(void);
 void MsBattleProcess_InputCue(void);
-void MsDebugCameraSleep(int v);
+void MsDebugCameraSleep(int sleep);
 void MsBattleProcess_DebugStatus(void);
 
 int MsInsertInputCue(int id, int priority, int turnInput, int sub, int afterId, int cueState);
@@ -1517,16 +1517,16 @@ void MsDebugCameraSleepInit(void) {
     g_BtlDebugCameraSleep = -1;
 }
 
-void MsDebugCameraSleep(int v) {
+void MsDebugCameraSleep(int sleep) {
     int i;
     int j;
-    if (g_BtlDebugCameraSleep != v) {
+    if (g_BtlDebugCameraSleep != sleep) {
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 4; j++) {
-                g_MsCameras[i].slot[j].suspended = v & 1;
+                g_MsCameras[i].slot[j].suspended = sleep & 1;
             }
         }
-        g_BtlDebugCameraSleep = v;
+        g_BtlDebugCameraSleep = sleep;
     }
 }
 
@@ -1815,7 +1815,7 @@ int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int sub) {
 }
 
 int MsCheckTargetsGone(int mask, BattleActionData *command);
-int MsCheckSameSide(int a, int mask);
+int MsCheckSameSide(int id, int mask);
 
 /* Copycat reuses the saved action list. Retarget missing actors on
  * the original side and cap a copied payment at the current gil. */
@@ -1919,12 +1919,12 @@ int MsCheckTargetsGone(int mask, BattleActionData *command)
     return result;
 }
 
-int MsCheckSameSide(int a, int mask) {
+int MsCheckSameSide(int id, int mask) {
     int r = 1;
     int i;
     for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
-            if (MsGetRamChrMonster(a) != MsGetRamChrMonster(i)) {
+            if (MsGetRamChrMonster(id) != MsGetRamChrMonster(i)) {
                 r = 0;
             }
             break;
@@ -2071,10 +2071,10 @@ void MsStructClear(void *p, int size) {
     }
 }
 
-void MsStructFill(u16 *p, int n, int v) {
+void MsStructFill(u16 *p, int size, int value) {
     int i;
-    for (i = 0; i < n / 2; i++) {
-        *p++ = v;
+    for (i = 0; i < size / 2; i++) {
+        *p++ = value;
     }
 }
 

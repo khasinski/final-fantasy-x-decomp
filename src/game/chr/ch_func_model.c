@@ -23,17 +23,17 @@ float Ch_GetThickness(Chr *chr)
     return chr->param->thickness;
 }
 
-float Ch_SetThickness(Chr *chr, float v)
+float Ch_SetThickness(Chr *chr, float thickness)
 {
     float old;
 
     CH_FUNC_CHECK(chr, 440);
     old = chr->thickness;
 
-    if (v <= 0.0f) {
+    if (thickness <= 0.0f) {
         chr->thickness = chr->param->thickness;
     } else {
-        chr->thickness = v;
+        chr->thickness = thickness;
     }
     return old;
 }
@@ -44,13 +44,13 @@ float Ch_GetThicknessBtlCam(Chr *chr)
     return chr->thicknessBtlCam;
 }
 
-void Ch_SetThicknessBtlCam(Chr *chr, float v)
+void Ch_SetThicknessBtlCam(Chr *chr, float thickness)
 {
     CH_FUNC_CHECK(chr, 456);
-    if (v < 0.0f) {
+    if (thickness < 0.0f) {
         chr->thicknessBtlCam = chr->param->thicknessBtlCam;
     } else {
-        chr->thicknessBtlCam = v;
+        chr->thicknessBtlCam = thickness;
     }
 }
 
@@ -60,13 +60,13 @@ float Ch_GetCamHeight(Chr *chr)
     return chr->camHeight;
 }
 
-void Ch_SetCamHeight(Chr *chr, float v)
+void Ch_SetCamHeight(Chr *chr, float height)
 {
     CH_FUNC_CHECK(chr, 466);
-    if (v < 0.0f) {
+    if (height < 0.0f) {
         chr->camHeight = chr->param->camHeight;
     } else {
-        chr->camHeight = v;
+        chr->camHeight = height;
     }
 }
 
@@ -76,13 +76,13 @@ float Ch_GetFixHeight(Chr *chr)
     return chr->fixHeight;
 }
 
-void Ch_SetFixHeight(Chr *chr, float v)
+void Ch_SetFixHeight(Chr *chr, float height)
 {
     CH_FUNC_CHECK(chr, 476);
-    if (v < 0.0f) {
+    if (height < 0.0f) {
         chr->fixHeight = chr->param->fixHeight;
     } else {
-        chr->fixHeight = v;
+        chr->fixHeight = height;
     }
 }
 
@@ -106,23 +106,23 @@ void Ch_AllSetThicknessEvent(float fparg0) {
     }
 }
 
-void Ch_MotionSetHokan(Chr *chr, int v)
+void Ch_MotionSetHokan(Chr *chr, int frames)
 {
     CH_FUNC_CHECK(chr, 494);
     chr->flags.raw &= ~(1 << CHR_FLAG_HOKAN_ACTIVE);
-    chr->vm.hokanFrames = v;
-    if (v == 0) {
+    chr->vm.hokanFrames = frames;
+    if (frames == 0) {
         chr->clothState.flags |= 1L << CHR_CLOTH_SETTLE;
     }
 }
 
-void Ch_MotionSetNextHokan(Chr *chr, s32 v)
+void Ch_MotionSetNextHokan(Chr *chr, s32 frames)
 {
     CH_FUNC_CHECK(chr, 505);
-    if (v == -1) {
+    if (frames == -1) {
         chr->vm.nextHokan = 0;
-    } else if (v != 0) {
-        chr->vm.nextHokan = v;
+    } else if (frames != 0) {
+        chr->vm.nextHokan = frames;
     } else {
         chr->vm.nextHokan = 1;
     }
@@ -134,10 +134,10 @@ float Ch_GetDataScale(Chr *chr)
     return chr->param->dataScale;
 }
 
-void Ch_SetHideCalc(Chr *chr, int v)
+void Ch_SetHideCalc(Chr *chr, int on)
 {
     CH_FUNC_CHECK(chr, 520);
-    chr->hideCalc = v;
+    chr->hideCalc = on;
 }
 
 s32 Ch_GetHideCalc(Chr *chr)
@@ -153,10 +153,10 @@ s32 Ch_GetHideCalc(Chr *chr)
     return r;
 }
 
-void Ch_SetBattleChrNum(Chr *chr, s32 v)
+void Ch_SetBattleChrNum(Chr *chr, s32 num)
 {
     CH_FUNC_CHECK(chr, 530);
-    chr->battleChrNum = v;
+    chr->battleChrNum = num;
 }
 
 s16 Ch_IdGetPNum(Chr *chr)
@@ -183,10 +183,10 @@ s32 Ch_EffectGetEffectLevel(Chr *chr)
     return chr->effectLevel;
 }
 
-void Ch_EffectSetEffectLevel(Chr *chr, s32 v)
+void Ch_EffectSetEffectLevel(Chr *chr, s32 level)
 {
     CH_FUNC_CHECK(chr, 555);
-    chr->effectLevel = v;
+    chr->effectLevel = level;
 }
 
 s32 Ch_GetOverlapHit(Chr *chr)
@@ -195,26 +195,26 @@ s32 Ch_GetOverlapHit(Chr *chr)
     return FLAGS_BIT(chr, CHR_FLAG_HEIGHT_HIT);
 }
 
-void Ch_SetOverlapHit(Chr *chr, s32 v)
+void Ch_SetOverlapHit(Chr *chr, s32 on)
 {
     CH_FUNC_CHECK(chr, 565);
-    FLAGS_SET(chr, CHR_FLAG_HEIGHT_HIT, v);
+    FLAGS_SET(chr, CHR_FLAG_HEIGHT_HIT, on);
 }
 
-s8 Ch_ModelSetHide(Chr *chr, s32 i, s32 v)
+s8 Ch_ModelSetHide(Chr *chr, s32 i, s32 hide)
 {
     s8 old;
 
     CH_FUNC_CHECK(chr, 571);
 #ifdef FFX_TARGET_OPM
     if (i >= chr->hdr->modelCount) {
-        DebugPrintf(g_ChFuncHideFmt, chr->name, i, v, chr->hdr->modelCount);
+        DebugPrintf(g_ChFuncHideFmt, chr->name, i, hide, chr->hdr->modelCount);
         CH_FUNC_ASSERT(i < chr->hdr->modelCount, g_ChFuncIndexExpr, 577, g_ChFuncHideError);
     }
-    DebugPrintf(g_ChFuncHideTrace, chr->name, i, v);
+    DebugPrintf(g_ChFuncHideTrace, chr->name, i, hide);
 #endif
     old = chr->ents[i].hidden;
-    chr->ents[i].hidden = v & 1;
+    chr->ents[i].hidden = hide & 1;
     return old;
 }
 
@@ -251,38 +251,38 @@ sptr Ch_ModelGetVtexPtr(Chr *chr, s32 i)
     return (sptr)chr->ents[i].positions;
 }
 
-void Ch_ModelSetAlpha(Chr *chr, s32 i, float v)
+void Ch_ModelSetAlpha(Chr *chr, s32 i, float alpha)
 {
     CH_FUNC_CHECK(chr, 614);
 #ifdef FFX_TARGET_OPM
     if (i >= chr->hdr->modelCount) {
-        DebugPrintf(g_ChFuncAlphaFmt, chr->name, i, v, chr->hdr->modelCount);
+        DebugPrintf(g_ChFuncAlphaFmt, chr->name, i, alpha, chr->hdr->modelCount);
         CH_FUNC_ASSERT(i < chr->hdr->modelCount, g_ChFuncIndexExpr, 620, g_ChFuncAlphaError);
     }
 #endif
-    chr->ents[i].alpha = v;
+    chr->ents[i].alpha = alpha;
 }
 
-void Ch_SetHitHeight(Chr *chr, float v)
+void Ch_SetHitHeight(Chr *chr, float height)
 {
     CH_FUNC_CHECK(chr, 625);
-    chr->hitHeight = v;
+    chr->hitHeight = height;
 }
 
-void Ch_SetChocobo(Chr *chr, s32 v)
+void Ch_SetChocobo(Chr *chr, s32 on)
 {
     CH_FUNC_CHECK(chr, 630);
-    FLAGS_SET(chr, CHR_FLAG_CHOCOBO, v);
+    FLAGS_SET(chr, CHR_FLAG_CHOCOBO, on);
 }
 
-void Ch_ClothSetEnable(Chr *chr, s32 v)
+void Ch_ClothSetEnable(Chr *chr, s32 on)
 {
     CH_FUNC_CHECK(chr, 635);
-    FLAGS_SET(chr, CHR_FLAG_CLOTH_ON, v);
+    FLAGS_SET(chr, CHR_FLAG_CLOTH_ON, on);
 }
 
-void Ch_Vu1SetClipmode(Chr *chr, s32 v)
+void Ch_Vu1SetClipmode(Chr *chr, s32 on)
 {
     CH_FUNC_CHECK(chr, 640);
-    FLAGS_SET(chr, CHR_FLAG_CLIP_MODE, v);
+    FLAGS_SET(chr, CHR_FLAG_CLIP_MODE, on);
 }

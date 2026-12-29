@@ -68,7 +68,7 @@ void Sg_CalcTriangleNormal(GuideVtx *v0, GuideVtx *v1, GuideVtx *v2, float *norm
     sceVu0Normalize(normal, n);
 }
 
-int Sg_IdGetNormal(float *a, int i)
+int Sg_IdGetNormal(float *normal, int triangle)
 {
     GuideTri *t = g_SgIdTriangles;
     GuideTri *e;
@@ -77,11 +77,11 @@ int Sg_IdGetNormal(float *a, int i)
     if (t == 0) {
         return -1;
     }
-    if (i == -1) {
+    if (triangle == -1) {
         return -1;
     }
-    e = &t[i];
-    Sg_CalcTriangleNormal(&g_SgIdVertices[e->v[0]], &g_SgIdVertices[e->v[1]], &g_SgIdVertices[e->v[2]], a);
+    e = &t[triangle];
+    Sg_CalcTriangleNormal(&g_SgIdVertices[e->v[0]], &g_SgIdVertices[e->v[1]], &g_SgIdVertices[e->v[2]], normal);
     return 0;
 }
 
@@ -207,9 +207,9 @@ int Sg_IdMatchChr(Chr *chr, int i)
     return Sg_IdSurfaceBlocks(chr, g_SgIdTriangles[i].surface & 0x7F);
 }
 
-void Sg_IdSetMaxStepHeight(float v)
+void Sg_IdSetMaxStepHeight(float height)
 {
-    g_SgIdMaxStepHeight = v;
+    g_SgIdMaxStepHeight = height;
 }
 
 extern s32 g_SgIdWalkDepth;
@@ -433,12 +433,12 @@ u32 Ch_IdGetShade2(Chr *chr)
     return c >> 10;
 }
 
-void Sg_IdSetMapTable(s32 i, s32 v)
+void Sg_IdSetMapTable(s32 attribute, s32 value)
 {
 #ifdef FFX_TARGET_OPM
-    CH_ASSERT(g_MapId, i >= 0x30 && i <= 0x3F, g_MapIdEventExpr, 518, g_MapIdEventSetError);
+    CH_ASSERT(g_MapId, attribute >= 0x30 && attribute <= 0x3F, g_MapIdEventExpr, 518, g_MapIdEventSetError);
 #endif
-    g_ChrIdMapTable[i - 0x30] = v;
+    g_ChrIdMapTable[attribute - 0x30] = value;
 }
 
 s32 Sg_IdGetMapTable(s32 i)
@@ -489,12 +489,12 @@ void Sg_IdSetEffectTableIndex(s8 v)
     g_SgIdEffectTableIndex = v;
 }
 
-void Sg_IdSetEffectTable(s32 i, int v)
+void Sg_IdSetEffectTable(s32 i, int effect)
 {
 #ifdef FFX_TARGET_OPM
     CH_ASSERT(g_MapId, i <= 3, g_MapIdEffectExpr, 557, 0);
 #endif
-    g_SgIdEffectTables[i + g_SgIdEffectTableIndex * 4] = v;
+    g_SgIdEffectTables[i + g_SgIdEffectTableIndex * 4] = effect;
 }
 
 int Ch_IdGetEffectTable(Chr *chr)
@@ -602,7 +602,7 @@ float Sg_VectorGetLengthXZ(float *a, float *b)
     return sqrtf(d[0] * d[0] + d[2] * d[2]);
 }
 
-s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
+s32 Sg_ChrPushApart(Chr *a, Chr *b, float radiusSum, float d)
 {
     float pad00[4]; /* DEBT(PADDING): unused 16-byte frame slot in the original */
     float dir[4];
@@ -634,7 +634,7 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
             wa = wb = 1.0f;
         }
     }
-    depth = r - d;
+    depth = radiusSum - d;
     dir[0] = a->position.x - b->position.x;
     dir[1] = 0.0f;
     dir[2] = a->position.z - b->position.z;
@@ -679,14 +679,14 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
 }
 extern Chr *g_SgPushChrs[];
 
-void Sg_ChrSortByZ(s32 n)
+void Sg_ChrSortByZ(s32 count)
 {
     s32 i, j, k;
     Chr *tmp;
 
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < count; i++) {
         k = i;
-        for (j = i; j < n; j++) {
+        for (j = i; j < count; j++) {
             if (g_SgPushChrs[k]->position.z >= g_SgPushChrs[j]->position.z) {
                 k = j;
             }

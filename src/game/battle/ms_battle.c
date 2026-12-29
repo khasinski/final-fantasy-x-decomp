@@ -464,8 +464,8 @@ void MsEffectInit(void) {
     MsEtEffectRead();
 }
 
-void ResetEncountExe(int a) {
-    if (a != 0) {
+void ResetEncountExe(int clearRequest) {
+    if (clearRequest != 0) {
         btl.startedByScript = 0;
         btl.encountKind = 0;
     }
@@ -479,15 +479,15 @@ s8 MsBattleWater(void) {
     return g_BtlUnderwater;
 }
 
-void Enc_ResetWeights(int a, int b) {
-    int fld = MsBtlListFieldNum(a);
+void Enc_ResetWeights(int field, int trace) {
+    int fld = MsBtlListFieldNum(field);
     int i;
     int j;
     BattleEncounterTable *enc;
     if (fld >= 0) {
         enc = MsBtlListEncount(fld);
 #ifdef FFX_TARGET_SEP28
-        if (b) {
+        if (trace) {
             printf(g_MsEncGroupsFmt, enc->groupCount);
         }
 #endif
@@ -497,11 +497,11 @@ void Enc_ResetWeights(int a, int b) {
             int sum = 0;
             for (j = 0; j < p->memberCount; j++, q++) {
 #ifdef FFX_TARGET_SEP28
-                if (b) {
-                    printf(g_MsEncMemberFmt, a, q->sceneId, q->weights >> 4, q->weights & 0xF, i);
+                if (trace) {
+                    printf(g_MsEncMemberFmt, field, q->sceneId, q->weights >> 4, q->weights & 0xF, i);
                 } else
 #else
-                if (b == 0)
+                if (trace == 0)
 #endif
                 {
                     q->weights = (q->weights & 0xF) | ((q->weights & 0xF) << 4);
@@ -510,7 +510,7 @@ void Enc_ResetWeights(int a, int b) {
             }
             p->totalWeight = sum;
 #ifdef FFX_TARGET_SEP28
-            if (b) {
+            if (trace) {
                 printf(g_MsEncTotalFmt, p->memberCount, p->totalWeight);
             }
 #endif
@@ -518,9 +518,9 @@ void Enc_ResetWeights(int a, int b) {
     }
 }
 
-BattleEncounterMember *MsFldGetScene(u32 a, int *out_fld, int *out_i, int *out_j) {
-    u16 target = a & 0xFFFF;
-    int fld = MsBtlListFieldNum(a >> 16);
+BattleEncounterMember *MsFldGetScene(u32 scene, int *out_fld, int *out_i, int *out_j) {
+    u16 target = scene & 0xFFFF;
+    int fld = MsBtlListFieldNum(scene >> 16);
     int i;
     int j;
     BattleEncounterTable *enc;
@@ -548,20 +548,20 @@ BattleEncounterMember *MsFldGetScene(u32 a, int *out_fld, int *out_i, int *out_j
     return 0;
 }
 
-void MsBattleInitAtEvent(int a) {
+void MsBattleInitAtEvent(int field) {
     btl.walkAbilityTime = 0;
     btl.walkAbilityInterval = 3.0f;
     MsEventEffectInit();
     ResetEncountExe(1);
-    Enc_ResetWeights(a, 0);
+    Enc_ResetWeights(field, 0);
 }
 
 void MsBattleDisposeAtEvent(void) {
 }
 
-void Enc_ResetAll(int a) {
+void Enc_ResetAll(int field) {
     ResetEncountExe(0);
-    Enc_ResetWeights(a, 0);
+    Enc_ResetWeights(field, 0);
 }
 
 void MsBattleAllFree(void)
@@ -955,12 +955,12 @@ void MsBattleExe(int flag, int field, int enc, int grp)
 #undef MS_BATTLE_FIXED_GAME_OVER
 #undef MS_BATTLE_DIRECT_READ
 
-int MsBattleExeSetIndex(int flag, int v) {
+int MsBattleExeSetIndex(int flag, int file) {
     if (flag) {
-        return MsGetFileSize(0xE, 0xB, v);
+        return MsGetFileSize(0xE, 0xB, file);
     }
     GetCD()->selectGroup(0xE);
-    return GetCD()->fileSize(v);
+    return GetCD()->fileSize(file);
 }
 
 s8 MsBattleGetStatus(void) {
@@ -971,11 +971,11 @@ s8 MsBattleIsStartReady(void) {
     return g_BtlStartReady;
 }
 
-int MsBtlEncountEffect(int a, int *out) {
+int MsBtlEncountEffect(int kind, int *out) {
     int r = -1;
     int v = 0;
     int x = AtelGetWaterBattleEffect();
-    switch (a) {
+    switch (kind) {
     case -1:
         break;
     case 1:
@@ -1123,21 +1123,21 @@ void MsWalkAbilityProcess(float dt) {
     }
 }
 
-int MsBattleLabelExe(int a, int b, int c) {
-    int h;
-    int b1;
-    int b2;
+int MsBattleLabelExe(int scene, int byScript, int kind) {
+    int field;
+    int group;
+    int member;
 
-    if (MsBattleGetStatus() == 0 && MsFldGetScene(a, &h, &b1, &b2) != 0) {
+    if (MsBattleGetStatus() == 0 && MsFldGetScene(scene, &field, &group, &member) != 0) {
 #ifdef FFX_TARGET_SEP28
-        printf(g_MsBattleLabelExeFmt, h, b1, b2);
+        printf(g_MsBattleLabelExeFmt, field, group, member);
 #endif
         btl.encountRequest = 2;
-        btl.fieldIndex = h;
-        btl.groupIndex = b1;
-        btl.memberIndex = b2;
-        btl.startedByScript = b;
-        btl.encountKind = c;
+        btl.fieldIndex = field;
+        btl.groupIndex = group;
+        btl.memberIndex = member;
+        btl.startedByScript = byScript;
+        btl.encountKind = kind;
     }
     return -1;
 }
@@ -1156,35 +1156,35 @@ int MsBattleExeClear(void) {
     return v;
 }
 
-void Enc_ResetSceneWeights(int a) {
-    if (MsFldGetScene(a, 0, 0, 0) != 0) {
-        Enc_ResetWeights(a >> 16, 0);
+void Enc_ResetSceneWeights(int scene) {
+    if (MsFldGetScene(scene, 0, 0, 0) != 0) {
+        Enc_ResetWeights(scene >> 16, 0);
     }
 }
 
-int MsFldGetSceneHigh(int a) {
-    BattleEncounterMember *p = MsFldGetScene(a, 0, 0, 0);
+int MsFldGetSceneHigh(int scene) {
+    BattleEncounterMember *p = MsFldGetScene(scene, 0, 0, 0);
     if (p != 0) {
         return p->weights >> 4;
     }
     return 0;
 }
 
-int Enc_SetGroupWeight(int a, int v) {
+int Enc_SetGroupWeight(int scene, int weight) {
     int r = 0;
-    BattleEncounterMember *p = MsFldGetScene(a, 0, 0, 0);
+    BattleEncounterMember *p = MsFldGetScene(scene, 0, 0, 0);
 
     if (p) {
         u8 old = p->weights;
 
         r = old >> 4;
-        if (v < 0) {
-            v = 0;
-        } else if (v >= 16) {
-            v = 15;
+        if (weight < 0) {
+            weight = 0;
+        } else if (weight >= 16) {
+            weight = 15;
         }
-        p->weights = (old & 0xF) + v * 16;
-        Enc_ResetWeights(a >> 16, 1);
+        p->weights = (old & 0xF) + weight * 16;
+        Enc_ResetWeights(scene >> 16, 1);
     }
     return r;
 }
@@ -1602,20 +1602,20 @@ int MsGetBattleScene(void) {
     return r;
 }
 
-int MsGetFileSize(int a, int b, int c) {
+int MsGetFileSize(int group, int englishGroup, int file) {
     int sz2 = 0;
     int sz1;
-    GetCD()->selectGroup(a);
-    sz1 = GetCD()->fileSize(c);
+    GetCD()->selectGroup(group);
+    sz1 = GetCD()->fileSize(file);
 #ifdef FFX_BTL_US
     if (TOGetFFXLang() == 0) {
 #else
     if (MsGetCheckEnglish() != 0) {
 #endif
-        GetCD()->selectGroup(b);
-        sz2 = GetCD()->fileSize(c);
+        GetCD()->selectGroup(englishGroup);
+        sz2 = GetCD()->fileSize(file);
         if (MsGetSaveConfigEnglish() == 0) {
-            GetCD()->selectGroup(a);
+            GetCD()->selectGroup(group);
         }
     }
     return (sz1 > sz2) ? sz1 : sz2;

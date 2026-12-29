@@ -601,19 +601,19 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += (s8)c->group; cnt++;
                 break;
             case 32:
-                sum += c->params.specialFlags & 1;
+                sum += c->params.specialFlags & (1 << BTL_SPECIAL_ARMORED);
                 break;
             case 33:
-                sum += (c->params.specialFlags >> 1) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_FRACTIONAL_DAMAGE) & 1;
                 break;
             case 34:
-                sum += (c->params.specialFlags >> 2) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_LIFE) & 1;
                 break;
             case 35:
-                sum += (c->params.specialFlags >> 3) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_SENSOR) & 1;
                 break;
             case 36:
-                sum += (c->params.specialFlags >> 4) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_SCAN) & 1;
                 break;
             case 37:
                 sum += (c->params.statusFlags >> BTL_ST_POWER_BREAK) & 1;
@@ -1213,7 +1213,7 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += c->modelDisposeFlag;
                 break;
             case 240:
-                sum += (c->params.specialFlags >> 8) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_DELAY) & 1;
                 break;
             case 241:
                 sum += c->shadowRequests[0];
@@ -1289,19 +1289,19 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += c->params.summonerId;
                 break;
             case 263:
-                sum += (c->params.specialFlags >> 7) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_DAMAGE) & 1;
                 break;
             case 264:
-                sum += (c->params.specialFlags >> 6) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_MAGIC) & 1;
                 break;
             case 265:
-                sum += (c->params.specialFlags >> 5) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_PHYSICAL) & 1;
                 break;
             case 266:
                 if (sub != 0) sum += sub->learnCommand;
                 break;
             case 267:
-                sum += (c->params.specialFlags >> 9) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_ZANMATO) & 1;
                 break;
             case 268:
                 sum += c->params.overkillThreshold;
@@ -1381,7 +1381,7 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += c->weakMotion;
                 break;
             case 290:
-                sum += (c->params.specialFlags >> 10) & 1;
+                sum += (c->params.specialFlags >> BTL_SPECIAL_NO_BRIBE) & 1;
                 break;
             case 291:
                 sum += c->attackMotionFrame;
@@ -1700,19 +1700,19 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->group = val & 7;
                 break;
             case 32:
-                c->params.specialFlags = (c->params.specialFlags & ~1) | bit;
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_ARMORED)) | bit;
                 break;
             case 33:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 1)) | (bit << 1);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_FRACTIONAL_DAMAGE)) | (bit << BTL_SPECIAL_NO_FRACTIONAL_DAMAGE);
                 break;
             case 34:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 2)) | (bit << 2);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_LIFE)) | (bit << BTL_SPECIAL_NO_LIFE);
                 break;
             case 35:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 3)) | (bit << 3);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_SENSOR)) | (bit << BTL_SPECIAL_NO_SENSOR);
                 break;
             case 36:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 4)) | (bit << 4);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_SCAN)) | (bit << BTL_SPECIAL_NO_SCAN);
                 break;
             case 37:
                 c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_POWER_BREAK)) | (bit << BTL_ST_POWER_BREAK);
@@ -2306,7 +2306,7 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->modelDisposeFlag = bit;
                 break;
             case 240:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 8)) | ((val & 1) << 8);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_DELAY)) | ((val & 1) << BTL_SPECIAL_NO_DELAY);
                 break;
             case 241:
                 MsSetChrShadowMode(i, 0, val);
@@ -2361,19 +2361,19 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->params.summonerId = val;
                 break;
             case 263:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 7)) | (bit << 7);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_DAMAGE)) | (bit << BTL_SPECIAL_NO_DAMAGE);
                 break;
             case 264:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 6)) | (bit << 6);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_MAGIC)) | (bit << BTL_SPECIAL_NO_MAGIC);
                 break;
             case 265:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 5)) | (bit << 5);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_PHYSICAL)) | (bit << BTL_SPECIAL_NO_PHYSICAL);
                 break;
             case 266:
                 if (sub != 0) sub->learnCommand = val;
                 break;
             case 267:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 9)) | (bit << 9);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_ZANMATO)) | (bit << BTL_SPECIAL_NO_ZANMATO);
                 break;
             case 268:
                 c->params.overkillThreshold = val;
@@ -2418,7 +2418,7 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->weakMotion = val;
                 break;
             case 290:
-                c->params.specialFlags = (c->params.specialFlags & ~(1 << 10)) | (bit << 10);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << BTL_SPECIAL_NO_BRIBE)) | (bit << BTL_SPECIAL_NO_BRIBE);
                 break;
             case 291:
                 c->attackMotionFrame = val;

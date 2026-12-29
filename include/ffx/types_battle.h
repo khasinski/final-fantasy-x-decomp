@@ -312,6 +312,28 @@ enum BattleActionBit {
     BTL_ACTION_TRANSFER_OVERDRIVE = 25
 };
 
+/* The two low bits of attackFlags. Protect halves physical damage, Shell magical damage. */
+enum BattleAttackType {
+    BTL_TYPE_PHYSICAL = 1,
+    BTL_TYPE_MAGICAL = 2,
+    BTL_TYPE_MASK = 3
+};
+
+/* Bit numbers of specialFlags, the stat_sp_* values of a monster. */
+enum BattleSpecialBit {
+    BTL_SPECIAL_ARMORED,
+    BTL_SPECIAL_NO_FRACTIONAL_DAMAGE,
+    BTL_SPECIAL_NO_LIFE,
+    BTL_SPECIAL_NO_SENSOR,
+    BTL_SPECIAL_NO_SCAN,
+    BTL_SPECIAL_NO_PHYSICAL,
+    BTL_SPECIAL_NO_MAGIC,
+    BTL_SPECIAL_NO_DAMAGE,
+    BTL_SPECIAL_NO_DELAY,
+    BTL_SPECIAL_NO_ZANMATO,
+    BTL_SPECIAL_NO_BRIBE
+};
+
 enum BattleAttackBit {
     BTL_ATTACK_CAN_CRIT = 2,
     BTL_ATTACK_WEAPON_CRIT = 3,
@@ -459,7 +481,7 @@ typedef struct MonsterData {
     s32 mp;
     s32 overkill;
     u8 stats[8];
-    u16 specialFlags; /* stat_sp_*, see BattleChrParams.specialFlags */
+    u16 specialFlags; /* BTL_SPECIAL_* are bit numbers */
     u8 poisonPercent;
     u8 elements[4];
     u8 statusResist[25];
@@ -549,7 +571,7 @@ typedef struct BattleChrParams {
     u8 luck;
     u8 evasion, accuracy;
     u8 statBonuses[8];
-    u16 specialFlags; /* stat_sp_*: 0 armored, 1 no fractional damage, 2 no Life, 3 no Sensor, 4 no Scan, 5 no physical, 6 no magic, 7 no damage, 8 no delay, 9 no Zanmato, 10 no bribe */
+    u16 specialFlags; /* BTL_SPECIAL_* are bit numbers */
     u8 poisonPercent; /* stat_poison_per */
     u8 overdriveMode; /* stat_limit_type */
     u8 overdrive;

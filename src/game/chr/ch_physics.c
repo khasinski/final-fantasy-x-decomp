@@ -28,116 +28,116 @@ typedef struct ClothVec4 {
 
 float sqrtf(float x);
 
-void Sg_ClothRodMaxPin(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodMaxPin(ClothSpring *rod, int count, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
-    for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->from];
-        ClothVec4 *v1 = &verts[c->to];
+    for (; count--; rod++) {
+        ClothVec4 *v0 = &verts[rod->from];
+        ClothVec4 *v1 = &verts[rod->to];
         float d2;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
-        if (d2 > c->lengthSquared) {
+        if (d2 > rod->lengthSquared) {
             float d = sqrtf(d2);
-            vu0_scale_xyz_vf4(sp, sp, c->length / d);
+            vu0_scale_xyz_vf4(sp, sp, rod->length / d);
             vu0_add_xyz_vf4(v1, v0, sp);
         }
     }
 }
 
-void Sg_ClothRodMax(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodMax(ClothSpring *rod, int count, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
-    for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->from];
-        ClothVec4 *v1 = &verts[c->to];
+    for (; count--; rod++) {
+        ClothVec4 *v0 = &verts[rod->from];
+        ClothVec4 *v1 = &verts[rod->to];
         float d2;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
-        if (d2 > c->lengthSquared) {
+        if (d2 > rod->lengthSquared) {
             float d = sqrtf(d2);
-            vu0_scale_xyz_vf4(sp, sp, ((d - c->length) / d) * 0.5f);
+            vu0_scale_xyz_vf4(sp, sp, ((d - rod->length) / d) * 0.5f);
             vu0_add_xyz_vf4(v0, v0, sp);
             vu0_sub_xyz_vf4(v1, v1, sp);
         }
     }
 }
 
-void Sg_ClothRodMinPin(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodMinPin(ClothSpring *rod, int count, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
-    for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->from];
-        ClothVec4 *v1 = &verts[c->to];
+    for (; count--; rod++) {
+        ClothVec4 *v0 = &verts[rod->from];
+        ClothVec4 *v1 = &verts[rod->to];
         float d2;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
-        if (d2 < c->lengthSquared) {
+        if (d2 < rod->lengthSquared) {
             float d = sqrtf(d2);
-            vu0_scale_xyz_vf4(sp, sp, c->length / d);
+            vu0_scale_xyz_vf4(sp, sp, rod->length / d);
             vu0_add_xyz_vf4(v1, v0, sp);
         }
     }
 }
 
-void Sg_ClothRodMin(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodMin(ClothSpring *rod, int count, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
-    for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->from];
-        ClothVec4 *v1 = &verts[c->to];
+    for (; count--; rod++) {
+        ClothVec4 *v0 = &verts[rod->from];
+        ClothVec4 *v1 = &verts[rod->to];
         float d2;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
-        if (d2 < c->lengthSquared) {
+        if (d2 < rod->lengthSquared) {
             float d = sqrtf(d2);
-            vu0_scale_xyz_vf4(sp, sp, ((d - c->length) / d) * 0.5f);
+            vu0_scale_xyz_vf4(sp, sp, ((d - rod->length) / d) * 0.5f);
             vu0_add_xyz_vf4(v0, v0, sp);
             vu0_sub_xyz_vf4(v1, v1, sp);
         }
     }
 }
 
-void Sg_ClothRodFixPin(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodFixPin(ClothSpring *rod, int count, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
-    for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->from];
-        ClothVec4 *v1 = &verts[c->to];
+    for (; count--; rod++) {
+        ClothVec4 *v0 = &verts[rod->from];
+        ClothVec4 *v1 = &verts[rod->to];
         float d2;
         float d;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
         d = sqrtf(d2);
-        vu0_scale_xyz_vf4(sp, sp, c->length / d);
+        vu0_scale_xyz_vf4(sp, sp, rod->length / d);
         vu0_add_xyz_vf4(v1, v0, sp);
     }
 }
 
-void Sg_ClothRodFix(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodFix(ClothSpring *rod, int count, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
-    for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->from];
-        ClothVec4 *v1 = &verts[c->to];
+    for (; count--; rod++) {
+        ClothVec4 *v0 = &verts[rod->from];
+        ClothVec4 *v1 = &verts[rod->to];
         float d2;
         float d;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
         d = sqrtf(d2);
-        vu0_scale_xyz_vf4(sp, sp, ((d - c->length) / d) * 0.5f);
+        vu0_scale_xyz_vf4(sp, sp, ((d - rod->length) / d) * 0.5f);
         vu0_add_xyz_vf4(v0, v0, sp);
         vu0_sub_xyz_vf4(v1, v1, sp);
     }
@@ -304,9 +304,9 @@ void Sg_GlobalInitWind(void) {
     g_SgWindSpeed = 0.01f;
 }
 
-void Ch_WindSetEnable(Chr *chr, s32 v)
+void Ch_WindSetEnable(Chr *chr, s32 on)
 {
-    FLAGS_SET(chr, CHR_FLAG_WIND, v);
+    FLAGS_SET(chr, CHR_FLAG_WIND, on);
 }
 
 s32 Ch_WindGetEnable(Chr *chr)
@@ -368,9 +368,9 @@ int Ch_ClothSetAtariJimenCheck(Chr *chr)
     NO_RESULT;
 }
 
-void Ch_ClothSetParaEdit(s8 v)
+void Ch_ClothSetParaEdit(s8 on)
 {
-    g_ChrClothParaEdit = v;
+    g_ChrClothParaEdit = on;
 }
 
 s8 Ch_ClothGetParaEdit(void)
@@ -378,14 +378,14 @@ s8 Ch_ClothGetParaEdit(void)
     return g_ChrClothParaEdit;
 }
 
-void Ch_ClothSetY(float v)
+void Ch_ClothSetY(float ratio)
 {
-    g_ChrClothY = v;
+    g_ChrClothY = ratio;
 }
 
-void Ch_ClothSetXZ(float v)
+void Ch_ClothSetXZ(float ratio)
 {
-    g_ChrClothXZ = v;
+    g_ChrClothXZ = ratio;
 }
 
 #ifdef FFX_TARGET_OPM
@@ -395,7 +395,7 @@ void Ch_FunctionHistoryPush(s32 *chr);
 void Sg_AssertMsg(int flag, const char *expr, const char *file, int line, char *fmt, int pc, ...);
 #endif
 
-void Ch_ClothEnableGrav(Chr *chr, int v)
+void Ch_ClothEnableGrav(Chr *chr, int on)
 {
     u64 *w;
 
@@ -416,7 +416,7 @@ void Ch_ClothEnableGrav(Chr *chr, int v)
     }
 #endif
     w = &chr->clothState.flags;
-    *w = (*w & ~(1L << CHR_CLOTH_MOVES_Y)) | ((u64)(v & 1) << CHR_CLOTH_MOVES_Y);
+    *w = (*w & ~(1L << CHR_CLOTH_MOVES_Y)) | ((u64)(on & 1) << CHR_CLOTH_MOVES_Y);
 }
 
 void Sg_CreateVectorFromHV(void *out, float a, float b);

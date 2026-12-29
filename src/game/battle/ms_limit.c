@@ -89,25 +89,25 @@ int MsLimitTidusLearn(int id) {
 }
 
 /* Credit each mode once until the actor's creditedModeMask is reset. */
-int MsLimitTypeExpGet(int i, int k, int force) {
+int MsLimitTypeExpGet(int id, int mode, int force) {
     GameState *g = &btl;
     int r = 0;
-    BtlChr *c;
+    BtlChr *chr;
     s32 bits;
     PartySlot *p;
     s32 m;
 
-    if (g->battleType == 0 && i >= 0 && i < BTL_MAIN_PARTY && (u32)k < BTL_LEARNABLE_MODES) {
-        c = MsGetChr(i);
-        if ((c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) || force) {
-            bits = c->params.creditedModeMask;
-            if (!((bits >> k) & 1)) {
-                p = &g_SavePartySlots[i];
-                if (p->modeUsesRemaining[k] != 0xFFFF) {
-                    c->params.creditedModeMask = bits | (1 << k);
+    if (g->battleType == 0 && id >= 0 && id < BTL_MAIN_PARTY && (u32)mode < BTL_LEARNABLE_MODES) {
+        chr = MsGetChr(id);
+        if ((chr->condition.bytes.death == 0 && chr->condition.bytes.stone == 0) || force) {
+            bits = chr->params.creditedModeMask;
+            if (!((bits >> mode) & 1)) {
+                p = &g_SavePartySlots[id];
+                if (p->modeUsesRemaining[mode] != 0xFFFF) {
+                    chr->params.creditedModeMask = bits | (1 << mode);
                     m = p->learnedModeMask;
-                    if (p->modeUsesRemaining[k] == 0 || --p->modeUsesRemaining[k] == 0) {
-                        if (!((m >> k) & 1)) {
+                    if (p->modeUsesRemaining[mode] == 0 || --p->modeUsesRemaining[mode] == 0) {
+                        if (!((m >> mode) & 1)) {
                             g->pendingOverdriveUnlocks = 1;
                             r = 1;
                         }
@@ -1201,13 +1201,13 @@ s32 MsGetReelResultKind(u8 *symbols, s32 *out_value)
     return result;
 }
 
-int MsCountSlotsOf(u8 *p, int v)
+int MsCountSlotsOf(u8 *p, int value)
 {
     int n = 0;
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (p[i] == v) {
+        if (p[i] == value) {
             n++;
         }
     }

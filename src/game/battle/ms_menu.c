@@ -322,7 +322,7 @@ int MsMenuCheckChrLook(int id)
     if (g_BtlDebugLookAll == 0) {
         id &= 0xFF;
         c = MsGetChr(id);
-        if (MsGetRamChrMonster(id) == 0 || ((c->params.specialFlags >> 3) & 1)) {
+        if (MsGetRamChrMonster(id) == 0 || ((c->params.specialFlags >> BTL_SPECIAL_NO_SENSOR) & 1)) {
             return 0;
         }
     }

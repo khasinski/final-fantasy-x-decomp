@@ -461,7 +461,7 @@ u8 MsGetRamChrIconNumber(int id) {
 
 int MsGetRamChrDisableZan(int arg) {
     u8 id = arg;
-    return (MsGetChr(id)->params.specialFlags >> 9) & 1;
+    return (MsGetChr(id)->params.specialFlags >> BTL_SPECIAL_NO_ZANMATO) & 1;
 }
 
 int MsGetStatusThreat(int id) {
