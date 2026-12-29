@@ -107,7 +107,7 @@ void MenuIShop_Start(void)
     help[ISHOP_BUY] = TkMenuMainHelp(WSHOP_TEXT_BUY);
     help[ISHOP_SELL] = TkMenuMainHelp(WSHOP_TEXT_SELL);
     help[ISHOP_EXIT] = TkMenuMainHelp(WSHOP_TEXT_EXIT);
-    TkMenuOpenSubCmdWindowRect(0, labels, help, ISHOP_OPTIONS, 2, g_TkMn2IShopChoPlateWidth);
+    TkMenuOpenSubCmdWindowRect(0, labels, help, ISHOP_OPTIONS, TK_SWITCH_NONE, g_TkMn2IShopChoPlateWidth);
     g_TkMenuIShopSelWindow = 0;
     g_TkMenuIShopSellListWindow = 0;
 }

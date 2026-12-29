@@ -55,7 +55,7 @@ void MenuWShop_OpenCommandWindow(void)
     help[2] = TkMenuMainHelp(WSHOP_TEXT_EXIT);
     g_MenuWShopListWindow = 0;
     g_MenuWShopSubWindow1 = 0;
-    TkMenuOpenSubCmdWindowRect(0, labels, help, 3, 2, g_TkMn2IShopChoPlateWidth);
+    TkMenuOpenSubCmdWindowRect(0, labels, help, 3, TK_SWITCH_NONE, g_TkMn2IShopChoPlateWidth);
     MenuWShop_OpenSubWindow4();
 }
 

@@ -57,6 +57,9 @@ enum {
 /* Task.group for TkMenuMainFreeWindowGroup. The command and help windows survive a change of submenu. */
 enum { TK_GROUP_DEFAULT = 0, TK_GROUP_HELP = 1, TK_GROUP_COMMAND = 2, TK_GROUP_SUBMENU = 3 };
 
+/* L1/R1 behavior of the command row opened by TkMenuOpenSubCmdWindowMain. */
+enum { TK_SWITCH_PLAYER = 0, TK_SWITCH_SUMMON = 1, TK_SWITCH_NONE = 2 };
+
 /* TkMn2DrawShapeByKind: the high bits select the pair of colors, the low bits the icon on the plate.
  * The plain plates get their icon separately at the position specified in the scene. */
 enum {

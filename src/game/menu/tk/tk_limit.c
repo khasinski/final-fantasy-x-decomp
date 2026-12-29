@@ -897,7 +897,7 @@ void MenuLimit_Open(Task *task, int startArg)
     labels[LIMIT_TAB_MODES] = TOMenuGetStatusMes(3);
     help[LIMIT_TAB_COMMANDS] = TOMenuGetStatusHelp(2);
     help[LIMIT_TAB_MODES] = TOMenuGetStatusHelp(3);
-    TkMenuOpenSubCmdWindowStdWidth(0, labels, help, LIMIT_TAB_COUNT, 0);
+    TkMenuOpenSubCmdWindowStdWidth(0, labels, help, LIMIT_TAB_COUNT, TK_SWITCH_PLAYER);
     MenuSubCmd_CenterOpen();
     MenuLimit_OpenWindow(TkMenuGetCurrentPlayer());
     TkMenuSetSubCmdWindowCursor(LIMIT_TAB_COMMANDS);

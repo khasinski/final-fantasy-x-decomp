@@ -138,6 +138,9 @@ void TOBtlMakeTargetCommandBit(void);
 int TOBtlMakeTargetTargetBit(void); /* no return value */
 extern s32 g_TOBtlTwoSelectMode;
 
+/* TOMakePktShapeCursor selects both a shape and a color. */
+enum { TO_CURSOR_HAND = 0, TO_CURSOR_ALLY = 4, TO_CURSOR_ENEMY = 5 };
+
 /* Shape numbers of the TOAdp... and TOMkpShape... functions. Below 0xC8 and from _A2 the shapes of g_TOShapeBank0, from _B those of
  * g_TOShapeBank1, from _C those of g_TOShapeBank2, see TOGetEasyShapeAdrs. */
 enum {
@@ -161,7 +164,7 @@ enum {
 
     /* Labels: each stands beside the numbers it names */
     MENU_SHAPE_HP = 0x21, MENU_SHAPE_MP = 0x22, MENU_SHAPE_SPHERE_LEVEL = 0x3F,
-    MENU_SHAPE_HAND_CURSOR = 0x2D,
+    MENU_SHAPE_PROMPT_ICON = 0x2B, MENU_SHAPE_HAND_CURSOR = 0x2D,
     MENU_SHAPE_HELP_LABEL = 0x3E,                                 /* on the help window */
     MENU_SHAPE_CHR_PLATE_LINE = 0x1F,                             /* over the whole width at the plate of a character */
 
