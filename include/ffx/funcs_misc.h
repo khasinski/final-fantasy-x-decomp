@@ -209,7 +209,8 @@ void pppFpLoop(void);
 int yiMapReadMaster(int a, int b, int c, int d, int e);
 
 struct YiMesh1854D8;
-int yiPacketConvToOMD_DRAWACC(void *ctx, struct YiMesh1854D8 *mesh, float *min, float *max, int height, u64 frame, u64 scissor, float scale);
+struct YiRenderWork;
+int yiPacketConvToOMD_DRAWACC(struct YiRenderWork *ctx, struct YiMesh1854D8 *mesh, float *min, float *max, int height, u64 frame, u64 scissor, float scale);
 
 void yiAnimDetachAll(void *p, int a, int b);
 

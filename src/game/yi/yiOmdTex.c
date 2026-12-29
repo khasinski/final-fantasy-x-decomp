@@ -196,32 +196,23 @@ void yiDrawAcc_SendFramePacket(void)
     yiDrawAcc_SendPacket(pkt, 4);
 }
 
-typedef struct YiMesh1854D8 {
-    s32 w00;
-    s32 w04;
-    s32 v_ofs;
-    s32 w0C;
-    u16 h10;
-    s16 v_cnt;
-} YiMesh1854D8;
-
 extern float g_YiBoundsMinInit;
 extern float g_YiBoundsMaxInit;
 
-int yiBoundsMinMax(YiMesh1854D8 *m, float *min, float *max)
+int yiBoundsMinMax(OmdH *mesh, float *min, float *max)
 {
     int i;
     int j;
     float *v;
 
-    v = (float *)((u8 *)m + m->v_ofs);
+    v = (float *)omdVertices(mesh);
     for (i = 0; i < 3; i++) {
         min[i] = g_YiBoundsMinInit;
         max[i] = g_YiBoundsMaxInit;
     }
     min[3] = 1.0f;
     max[3] = 1.0f;
-    for (i = 0; i < m->v_cnt; i++) {
+    for (i = 0; i < mesh->vc; i++) {
         for (j = 0; j < 3; j++) {
             if (min[j] > v[j]) {
                 min[j] = v[j];
@@ -234,40 +225,6 @@ int yiBoundsMinMax(YiMesh1854D8 *m, float *min, float *max)
     }
     NO_RESULT;
 }
-
-typedef struct {
-    u64 fbp : 9;
-    u64 pad0 : 7;
-    u64 fbw : 6;
-    u64 pad1 : 2;
-    u64 psm : 6;
-    u64 pad2 : 34;
-} YiFrameBits;
-
-typedef struct {
-    u8 b00;
-    s8 b01;
-    s16 h02;
-    u32 w04;
-    u32 w08;
-    u32 w0C;
-    u32 w10;
-    u32 w14;
-    u64 q18;
-} YiOmdBlk;
-
-typedef struct {
-    u8 c[12];
-    u16 idx[3];
-    u16 pad;
-    s16 uv[3][2];
-} YiOmdTexTri;
-
-typedef struct {
-    u8 c[12];
-    u16 idx[3];
-    u16 pad;
-} YiOmdFlatTri;
 
 static inline int yi_log2_16(int v)
 {
@@ -282,13 +239,13 @@ static inline int yi_log2_16(int v)
     return r;
 }
 
-void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, int h_arg, float scale, u64 frame, u64 scissor)
+/* Project the XZ coordinates to texel centers in the captured region. */
+void yiPolyTexMapXZ(OmdH *mesh, float *min, float *max, int height, float scale, u64 frame, u64 scissor)
 {
-    YiMesh1854D8 *mesh = (YiMesh1854D8 *)mesh_p;
     float uv[3][4];
     float size[4];
     u64 clamp;
-    YiFrameBits *fb;
+    YiGsFrame *fb;
     int tw;
     int th;
     float u_off;
@@ -304,11 +261,11 @@ void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, int h_arg, float scale
     u8 *cur;
     int blk_cnt;
 
-    fb = (YiFrameBits *)&frame;
+    fb = (YiGsFrame *)&frame;
     if (scissor == 0) {
         tw = 0x100;
         th = 0x100;
-        clamp = 0x000003FC003FC00AULL;
+        clamp = SCE_GS_SET_CLAMP(2, 2, 0, 255, 0, 255);
         u_off = 0.0f;
         v_off = 0.0f;
         u_scale = 1.0f;
@@ -319,8 +276,12 @@ void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, int h_arg, float scale
         int sh = (int)((float)sb->y1 - (float)sb->y0 + 1.0f);
 
         tw = (u32)fb->fbw << 6;
-        clamp = ((((u64)(u32)sb->x0 << 4) | ((u64)(u32)sb->y0 << 24)) | (((u64)(u32)sb->x1 << 14) | 0xAULL)) | ((u64)(u32)sb->y1 << 34);
-        th = h_arg;
+        /* Group the lower bounds together before appending each upper
+         * bound. Building CLAMP in field order changes the EE shifts. */
+        clamp = ((((u64)(u32)sb->x0 << 4) | ((u64)(u32)sb->y0 << 24)) |
+                 (((u64)(u32)sb->x1 << 14) | SCE_GS_SET_CLAMP(2, 2, 0, 0, 0, 0))) |
+                ((u64)(u32)sb->y1 << 34);
+        th = height;
         u_off = (float)sb->x0 / (float)tw;
         v_off = (float)sb->y0 / (float)th;
         u_scale = (float)sw / (float)tw;
@@ -333,107 +294,107 @@ void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, int h_arg, float scale
     if (frame == 0) {
         int lw = yi_log2_16(tw);
         int lh = yi_log2_16(th);
-        u64 t1 = ((u64)lw << 26) | (1ULL << 52);
-        u64 t2 = ((u64)lh << 30) | 0x00221A00U;
-        tex0 = (t1 | t2) | 0x6000000400000000ULL;
+        u64 width = ((u64)lw << 26) | ((u64)SCE_GS_PSMCT16 << 51);
+        u64 page = ((u64)lh << 30) | SCE_GS_SET_TEX0(0x1A00, 8, SCE_GS_PSMCT16, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        tex0 = (width | page) | SCE_GS_SET_TEX0(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3);
     } else {
         int lh = yi_log2_16(th);
         int lw = yi_log2_16(tw);
-        u32 tbp = (u32)fb->fbp << 5;
+        u32 tbp = (u32)fb->fbp * GS_BLOCKS_PER_PAGE;
         u32 tbw = (u32)fb->fbw << 14;
         u32 psm = (u32)fb->psm << 20;
-        u64 t1 = (u64)(psm | (tbp | tbw)) | (1ULL << 52);
-        u64 t2 = ((u64)lh << 30) | ((u64)lw << 26);
-        tex0 = (t1 | t2) | 0x6000000400000000ULL;
+        u64 page = (u64)(psm | (tbp | tbw)) | ((u64)SCE_GS_PSMCT16 << 51);
+        u64 sizeBits = ((u64)lh << 30) | ((u64)lw << 26);
+        tex0 = (page | sizeBits) | SCE_GS_SET_TEX0(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3);
     }
 
     for (j = 0; j < 3; j++) {
         size[j] = max[j] - min[j];
     }
 
-    verts = (float *)((u8 *)mesh + mesh->v_ofs);
+    verts = (float *)omdVertices(mesh);
     {
-        u16 h10 = mesh->h10;
-        YiMesh1854D8 *hdr;
+        s16 count = mesh->pc;
+        OmdH *header;
         cur = (u8 *)mesh;
-        hdr = (YiMesh1854D8 *)cur;
-        cur += 0x20;
-        if ((s16)h10 > 0) {
-            YiOmdBlk *blk;
-            blk = (YiOmdBlk *)cur;
+        header = (OmdH *)cur;
+        cur += offsetof(OmdH, prim);
+        if (count > 0) {
+            OmdExtendedGroup *blk;
+            blk = (OmdExtendedGroup *)cur;
             blk_cnt = 1;
-            cur += 0x20;
-            while (blk->b01 != -1) {
-                blk->w08 = tex0 & 0xFFFFFFFFULL;
-                blk->w0C = tex0 >> 32;
-                blk->w10 = tex0 & 0xFFFFFFFFULL;
-                blk->w14 = tex0 >> 32;
-                blk->q18 = clamp;
-                for (i = 0; i < blk->h02; i++) {
-                    switch (blk->b01) {
-                    case 0x20:
+            cur += sizeof(*blk);
+            while (blk->header.ptype != OMD_PRIM_END) {
+                blk->header.tex0.words[0] = tex0 & 0xFFFFFFFFULL;
+                blk->header.tex0.words[1] = tex0 >> 32;
+                ((u32 *)&blk->tex0)[0] = tex0 & 0xFFFFFFFFULL;
+                ((u32 *)&blk->tex0)[1] = tex0 >> 32;
+                blk->clamp = clamp;
+                for (i = 0; i < blk->header.pc; i++) {
+                    switch (blk->header.ptype) {
+                    case OMD_EXTENDED_G3:
                         {
-                            YiOmdFlatTri *t = (YiOmdFlatTri *)cur;
-                            t->c[0] = t->c[1] = t->c[2] = t->c[3] =
-                            t->c[4] = t->c[5] = t->c[6] = t->c[7] =
-                            t->c[8] = t->c[9] = t->c[10] = t->c[11] = 0x80;
-                            cur += 0x14;
+                            u8 *colors = (u8 *)((OmdG3 *)cur)->col;
+                            colors[0] = colors[1] = colors[2] = colors[3] =
+                            colors[4] = colors[5] = colors[6] = colors[7] =
+                            colors[8] = colors[9] = colors[10] = colors[11] = 0x80;
+                            cur += sizeof(OmdG3);
                             blk_cnt++;
                         }
                         break;
-                    case 0x22:
+                    case OMD_EXTENDED_GT3:
                         {
-                            YiOmdTexTri *t = (YiOmdTexTri *)cur;
-                            cur += 0x20;
-                            t->c[0] = t->c[1] = t->c[2] = t->c[3] =
-                            t->c[4] = t->c[5] = t->c[6] = t->c[7] =
-                            t->c[8] = t->c[9] = t->c[10] = t->c[11] = 0x80;
-                            uv[0][0] = (verts[t->idx[0] * 4 + 0] - min[0]) / size[0];
-                            uv[0][1] = (-verts[t->idx[0] * 4 + 2] - min[2]) / size[2];
-                            uv[1][0] = (verts[t->idx[1] * 4 + 0] - min[0]) / size[0];
-                            uv[1][1] = (-verts[t->idx[1] * 4 + 2] - min[2]) / size[2];
-                            uv[2][0] = (verts[t->idx[2] * 4 + 0] - min[0]) / size[0];
-                            uv[2][1] = (-verts[t->idx[2] * 4 + 2] - min[2]) / size[2];
+                            OmdTriangle20 *t = (OmdTriangle20 *)cur;
+                            u8 *colors = (u8 *)t->face.col;
+                            cur += sizeof(*t);
+                            colors[0] = colors[1] = colors[2] = colors[3] =
+                            colors[4] = colors[5] = colors[6] = colors[7] =
+                            colors[8] = colors[9] = colors[10] = colors[11] = 0x80;
+                            uv[0][0] = (verts[t->face.v[0] * 4 + 0] - min[0]) / size[0];
+                            uv[0][1] = (-verts[t->face.v[0] * 4 + 2] - min[2]) / size[2];
+                            uv[1][0] = (verts[t->face.v[1] * 4 + 0] - min[0]) / size[0];
+                            uv[1][1] = (-verts[t->face.v[1] * 4 + 2] - min[2]) / size[2];
+                            uv[2][0] = (verts[t->face.v[2] * 4 + 0] - min[0]) / size[0];
+                            uv[2][1] = (-verts[t->face.v[2] * 4 + 2] - min[2]) / size[2];
                             for (j = 0; j < 3; j++) {
                                 float *p = uv[j];
                                 p[0] = p[0] * u_scale + u_off + du;
                                 p[1] = p[1] * v_scale + v_off + dv;
                             }
-                            t->uv[0][0] = (s16)(uv[0][0] * 4096.0f);
-                            t->uv[0][1] = (s16)(uv[0][1] * 4096.0f);
-                            t->uv[1][0] = (s16)(uv[1][0] * 4096.0f);
-                            t->uv[1][1] = (s16)(uv[1][1] * 4096.0f);
-                            t->uv[2][0] = (s16)(uv[2][0] * 4096.0f);
-                            t->uv[2][1] = (s16)(uv[2][1] * 4096.0f);
+                            t->st[0][0] = (s16)(uv[0][0] * 4096.0f);
+                            t->st[0][1] = (s16)(uv[0][1] * 4096.0f);
+                            t->st[1][0] = (s16)(uv[1][0] * 4096.0f);
+                            t->st[1][1] = (s16)(uv[1][1] * 4096.0f);
+                            t->st[2][0] = (s16)(uv[2][0] * 4096.0f);
+                            t->st[2][1] = (s16)(uv[2][1] * 4096.0f);
                             blk_cnt++;
                         }
                         break;
                     }
                 }
-                if (blk_cnt >= (s16)hdr->h10) {
+                if (blk_cnt >= header->pc) {
                     break;
                 }
-                blk = (YiOmdBlk *)cur;
+                blk = (OmdExtendedGroup *)cur;
                 blk_cnt++;
-                cur += 0x20;
+                cur += sizeof(*blk);
             }
         }
     }
 }
 
 void op_gs1_transfer(void);
-void yiDrawAcc_SendClearPacket(u64, u64, int, int);
-void yiSendTexPacket(sptr a);
-struct YiRenderWork;
-void yiSendClutPacket(struct YiRenderWork *ctx);
-void yiPolyTexMapXZ(void *, float *, float *, int, float, u64, u64);
+void yiSendTexPacket(sptr work);
+void yiSendClutPacket(YiRenderWork *ctx);
 
-int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, int a4, u64 a5, u64 scissor, float scale)
+int yiPacketConvToOMD_DRAWACC(YiRenderWork *work, struct YiMesh1854D8 *model, float *cornerA, float *cornerB,
+                              int height, u64 frame, u64 scissor, float scale)
 {
+    OmdH *mesh = (OmdH *)model;
     float min[4];
     float max[4];
     float sc[4];
-    float mat[4][4];
+    Matrix4 mat;
     YiScissorBits *sc_bits;
     int w;
     int h;
@@ -445,8 +406,8 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     float sz;
     float cx;
     float cz;
-    float t0;
-    float t1;
+    float negMinZ;
+    float negMaxZ;
 
     float fw;
     float fh;
@@ -460,36 +421,36 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
         h = 0x100;
     }
 
-    if (a2 == 0 || a3 == 0) {
-        yiBoundsMinMax(a1, min, max);
+    if (cornerA == 0 || cornerB == 0) {
+        yiBoundsMinMax(mesh, min, max);
     } else {
-        yiBoundsMinMax(a1, min, max);
-        if (a2[0] < a3[0]) {
-            min[0] = a2[0];
-            max[0] = a3[0];
+        yiBoundsMinMax(mesh, min, max);
+        if (cornerA[0] < cornerB[0]) {
+            min[0] = cornerA[0];
+            max[0] = cornerB[0];
         } else {
-            min[0] = a3[0];
-            max[0] = a2[0];
+            min[0] = cornerB[0];
+            max[0] = cornerA[0];
         }
-        if (a2[2] < a3[2]) {
-            min[2] = a2[2];
-            max[2] = a3[2];
+        if (cornerA[2] < cornerB[2]) {
+            min[2] = cornerA[2];
+            max[2] = cornerB[2];
         } else {
-            min[2] = a3[2];
-            max[2] = a2[2];
+            min[2] = cornerB[2];
+            max[2] = cornerA[2];
         }
     }
 
     fw = (float)w;
     fh = (float)h;
-    t0 = -min[2];
-    t1 = -max[2];
-    max[2] = t0;
-    min[2] = t1;
+    negMinZ = -min[2];
+    negMaxZ = -max[2];
+    max[2] = negMinZ;
+    min[2] = negMaxZ;
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            mat[i][j] = 0.0f;
+            mat.m[i][j] = 0.0f;
         }
     }
 
@@ -500,26 +461,26 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     cz = (dz * 0.5f + min[2]) * sz;
     cx = (dx * 0.5f + min[0]) * sx;
 
-    mat[0][0] = sx;
-    mat[1][2] = -1.0f;
-    mat[2][1] = -sz;
+    mat.m[0][0] = sx;
+    mat.m[1][2] = -1.0f;
+    mat.m[2][1] = -sz;
     sc[2] = sz;
     sc[0] = sx;
-    mat[3][0] = (float)(((int)sc_bits->x0 >> 1) + 0x800) - cx;
-    mat[3][1] = (float)(((int)sc_bits->y0 >> 1) + 0x800) - cz;
-    mat[3][2] = 1000.0f - min[1];
-    mat[3][3] = 1.0f;
+    mat.m[3][0] = (float)(((int)sc_bits->x0 >> 1) + 0x800) - cx;
+    mat.m[3][1] = (float)(((int)sc_bits->y0 >> 1) + 0x800) - cz;
+    mat.m[3][2] = 1000.0f - min[1];
+    mat.m[3][3] = 1.0f;
 
     sceGsSyncPath(0, 0);
     op_gs1_transfer();
     sceGsSyncPath(0, 0);
-    yiDrawAcc_SendClearPacket(a5, scissor, w, h);
-    yiSendTexPacket((sptr)a0);
-    yiSendClutPacket((struct YiRenderWork *)a0);
-    op_md_draw_map_test((OmdH *)a1, mat, Sg_PacketGetPtr());
+    yiDrawAcc_SendClearPacket(frame, scissor, w, h);
+    yiSendTexPacket((sptr)work);
+    yiSendClutPacket(work);
+    op_md_draw_map_test(mesh, &mat, Sg_PacketGetPtr());
     sceGsSyncPath(0, 0);
     yiDrawAcc_SendFramePacket();
-    yiPolyTexMapXZ(a1, min, max, a4, scale, a5, scissor);
+    yiPolyTexMapXZ(mesh, min, max, height, scale, frame, scissor);
     return 0;
 }
 
