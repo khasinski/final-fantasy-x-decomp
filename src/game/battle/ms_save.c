@@ -10,6 +10,8 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_ids.h"
+#include "ffx/menu_caption.h"
+#include "ffx/btl_menu_window.h"
 
 /* Initial save tables in the kernel file group. */
 enum SaveInitFile {
@@ -30,6 +32,9 @@ enum {
     SAVE_FRONT_SLOTS = 3,
     SAVE_MEMBER_SLOTS = (int)sizeof(g_SaveData.party.members),
     SAVE_RESERVE_SLOTS = SAVE_MEMBER_SLOTS - SAVE_FRONT_SLOTS,
+    AEON_SLOTS = BTL_PLAYER_SLOTS - BTL_VALEFOR,
+    GIL_COMMAND = 0x3121,
+    GIL_COMMAND_ALT = 0x3122,
     SAVE_COUNTER_MAX = 999999999,
     SPHERE_LEVEL_MAX = 99,
     CONSTANT_AP_LEVEL = 101,
@@ -466,9 +471,15 @@ void MsSetSaveConfigGuideMap(int on) {
 #undef GET_OPTION
 #undef SET_OPTION
 
+/* The window reports its capacity even when only some rows are filled.
+ * The summon window exposes ten rows but clears the shared list of 31. */
+#define WINDOW_ROWS(field) ((int)(sizeof(btl_ply_win[0].field) / sizeof(u16)))
+#define PARTICIPATES(c) ((c)->inUse != 0 && (c)->condition.bytes.escaped == 0 && \
+                         ((c)->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0)
+
 void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
     u16 *res;
-    int cnt = 0x14;
+    int cnt = WINDOW_ROWS(commands);
     int n, k;
 
     id &= 0xFF;
@@ -481,37 +492,37 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
     switch (kind) {
     case 1:
         res = btl_ply_win[id].group1;
-        cnt = 0x18;
+        cnt = WINDOW_ROWS(group1);
         break;
     case 2:
         res = btl_ply_win[id].group2;
-        cnt = 0x18;
+        cnt = WINDOW_ROWS(group2);
         break;
     case 3:
         res = btl_ply_win[id].group3;
-        cnt = 0x20;
+        cnt = WINDOW_ROWS(group3);
         break;
     case 14:
         res = btl_ply_win[id].group14;
-        cnt = 0x20;
+        cnt = WINDOW_ROWS(group14);
         break;
     case 4:
         res = btl_ply_win[id].group4;
-        cnt = 0x18;
+        cnt = WINDOW_ROWS(group4);
         break;
-    case 12:
+    case BTL_WINDOW_LEFT:
         res = btl_ply_win[id].left;
-        cnt = 8;
+        cnt = WINDOW_ROWS(left);
         break;
-    case 13:
+    case BTL_WINDOW_RIGHT:
         res = btl_ply_win[id].right;
-        cnt = 8;
+        cnt = WINDOW_ROWS(right);
         break;
-    case 5:
+    case BTL_WINDOW_SUMMON:
         res = btl.selection.shared.summons;
-        cnt = 10;
+        cnt = AEON_SLOTS;
         k = -1;
-        for (id = 0, n = 0; id < 0x12; id++) {
+        for (id = 0, n = 0; id < BTL_PLAYER_SLOTS; id++) {
             BtlChr *c = MsGetChr(id);
             if (c->inUse != 0 && MsGetRamChrSummon(id) != 0) {
                 if (MsGetRamChrMegas(id) != 0) {
@@ -519,43 +530,43 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
                         continue;
                     }
                     k = 0;
-                    id = 0x30FF;
+                    id = BTL_CMD_MAGUS_SISTERS;
                 }
                 res[n++] = id;
             }
         }
-        for (; n < 0x1F; n++) {
-            res[n] = 0xFF;
+        for (; n < BTL_CHR_MAX; n++) {
+            res[n] = BTL_NO_ACTOR;
         }
         break;
-    case 8:
+    case LIST_PLAYERS:
         res = btl.selection.shared.party.characters;
-        cnt = 0x1F;
-        for (id = 0, n = 0; id < 0x12; id++) {
+        cnt = BTL_CHR_MAX;
+        for (id = 0, n = 0; id < BTL_PLAYER_SLOTS; id++) {
             BtlChr *c = MsGetChr(id);
             if (c->inUse != 0) {
                 res[n++] = id;
             }
         }
-        for (; n < 0x1F; n++) {
-            res[n] = 0xFF;
+        for (; n < BTL_CHR_MAX; n++) {
+            res[n] = BTL_NO_ACTOR;
         }
         break;
-    case 9:
+    case BTL_WINDOW_ALLIES:
         res = btl.selection.active;
-        cnt = 0x1F;
+        cnt = BTL_CHR_MAX;
         n = 0;
-        for (id = 0; id < 7; id++) {
+        for (id = 0; id < BTL_MAIN_PARTY; id++) {
             BtlChr *c;
             k = btl.activeParty[id];
             c = MsGetChr(k);
-            if (k != 0xFF && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (k != BTL_NO_ACTOR && PARTICIPATES(c)) {
                 res[n++] = k;
             }
         }
-        for (id = 0; id < 0x12; id++) {
+        for (id = 0; id < BTL_PLAYER_SLOTS; id++) {
             BtlChr *c = MsGetChr(id);
-            if (c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (PARTICIPATES(c)) {
                 int add = 1;
                 for (k = 0; k < n; k++) {
                     if (res[k] == id) {
@@ -568,25 +579,25 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
                 }
             }
         }
-        for (; n < 0x1F; n++) {
-            res[n] = 0xFF;
+        for (; n < BTL_CHR_MAX; n++) {
+            res[n] = BTL_NO_ACTOR;
         }
         break;
-    case 18:
+    case BTL_WINDOW_STATUS:
         res = btl.selection.selectable;
-        cnt = 0x1F;
+        cnt = BTL_CHR_MAX;
         n = 0;
-        for (id = 0; id < 7; id++) {
+        for (id = 0; id < BTL_MAIN_PARTY; id++) {
             BtlChr *c;
             k = btl.activeParty[id];
             c = MsGetChr(k);
-            if (k != 0xFF && c->hpListOn != 0 && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (k != BTL_NO_ACTOR && c->hpListOn != 0 && PARTICIPATES(c)) {
                 res[n++] = k;
             }
         }
-        for (id = 0; id < 0x12; id++) {
+        for (id = 0; id < BTL_PLAYER_SLOTS; id++) {
             BtlChr *c = MsGetChr(id);
-            if (c->hpListOn != 0 && c->inUse != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (c->hpListOn != 0 && PARTICIPATES(c)) {
                 int add = 1;
                 for (k = 0; k < n; k++) {
                     if (res[k] == id) {
@@ -599,23 +610,23 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
                 }
             }
         }
-        for (; n < 0x1F; n++) {
-            res[n] = 0xFF;
+        for (; n < BTL_CHR_MAX; n++) {
+            res[n] = BTL_NO_ACTOR;
         }
         break;
-    case 10:
+    case BTL_WINDOW_CHANGE:
         res = btl.selection.inactive;
-        cnt = 0x1F;
+        cnt = BTL_CHR_MAX;
         n = 0;
-        for (id = 0; id < 0x11; id++) {
+        for (id = 0; id < SAVE_RESERVE_SLOTS; id++) {
             BtlChr *c;
             k = btl.reserves[id];
             c = MsGetChr(k);
-            if (k != 0xFF && c->inUse != 0 && c->participation.bytes.active == 0 && c->condition.bytes.escaped == 0) {
+            if (k != BTL_NO_ACTOR && c->inUse != 0 && c->participation.bytes.active == 0 && c->condition.bytes.escaped == 0) {
                 res[n++] = k;
             }
         }
-        for (id = 0; id < 8; id++) {
+        for (id = 0; id < BTL_VALEFOR; id++) {
             BtlChr *c = MsGetChr(id);
             if (c->inUse != 0 && c->participation.bytes.active == 0 && c->condition.bytes.escaped == 0) {
                 int add = 1;
@@ -630,55 +641,55 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
                 }
             }
         }
-        for (; n < 0x1F; n++) {
-            res[n] = 0xFF;
+        for (; n < BTL_CHR_MAX; n++) {
+            res[n] = BTL_NO_ACTOR;
         }
         break;
-    case 11: {
+    case BTL_WINDOW_ENEMIES: {
         res = btl.selection.monsters;
-        cnt = 8;
+        cnt = BTL_MON_COUNT;
         id = 0;
         n = 0;
-        for (; id < 8; id++) {
+        for (; id < BTL_MON_COUNT; id++) {
             BtlChr *c = MsGetMon(id);
             if (c->inUse == 0) continue;
             if (c->condition.bytes.escaped != 0) continue;
             if ((c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) == 0) continue;
-            btl.selection.monsters[n++] = id + 0x14;
+            btl.selection.monsters[n++] = id + BTL_MON_TOP;
         }
-        for (; n < 8; n++) {
-            btl.selection.monsters[n] = 0xFF;
+        for (; n < BTL_MON_COUNT; n++) {
+            btl.selection.monsters[n] = BTL_NO_ACTOR;
         }
         break;
     }
-    case 6:
+    case BTL_WINDOW_ITEM:
         res = btl.inventory.items;
-        cnt = 0x14;
+        cnt = 20;
         break;
-    case 17:
+    case BTL_WINDOW_ITEM_2:
         res = btl.inventory.useItems;
-        cnt = 0x32;
+        cnt = 50;
         break;
-    case 20:
+    case BTL_WINDOW_PREPARE:
         res = g_SaveData.itemIds;
-        cnt = 0x70;
+        cnt = BTL_ITEM_SLOTS;
         break;
-    case 7:
+    case BTL_WINDOW_EQUIPMENT:
         res = btl_ply_win[id].weapons;
-        cnt = 0xC8;
+        cnt = BTL_EQUIPMENT_SLOTS;
         break;
-    case 15:
+    case BTL_WINDOW_EQUIPMENT_2:
         res = btl_ply_win[id].armor;
-        cnt = 0xC8;
+        cnt = BTL_EQUIPMENT_SLOTS;
         break;
-    case 21:
+    case BTL_WINDOW_GIL:
         res = &btl.selection.command;
-        *res = 0x3121;
+        *res = GIL_COMMAND;
         cnt = 1;
         break;
-    case 22:
+    case BTL_WINDOW_GIL_2:
         res = &btl.selection.command;
-        *res = 0x3122;
+        *res = GIL_COMMAND_ALT;
         cnt = 1;
         break;
     }
@@ -689,6 +700,9 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
     return res;
 }
 
+#undef WINDOW_ROWS
+#undef PARTICIPATES
+
 char *MsGetSaveChrName(int id) {
     if (MsBtlChrNumCheck(id)) {
         return g_SaveChrNames[id];
@@ -697,7 +711,7 @@ char *MsGetSaveChrName(int id) {
 }
 
 int MsGetSaveChrNameSize(int unused) {
-    return 0x14;
+    return sizeof(SaveCharacterName);
 }
 
 int MsGetSavePlyJoin(int id) {
