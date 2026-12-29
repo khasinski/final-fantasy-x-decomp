@@ -4,6 +4,13 @@
  * plus the pad reader, and the test which nodes a sphere item can be used on. It also starts the particle effects
  * shown on a node. */
 #include "common.h"
+#include "ffx/abmap_ids.h"
+#include "ffx/battle_ids.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_values.h"
+#include "ffx/menu_queue.h"
+#include "ffx/menu_sound.h"
+#include "ffx/op_pad.h"
 #include "ffx/particle_step.h"
 #include "ffx/gs_regs.h"
 #include "ffx/particle_slot.h"
@@ -18,6 +25,14 @@
 #include "ffx/particle_vector.h"
 #include "ffx/op_sif_ext.h"
 
+enum {
+    ABM_GIF_BUFFER_BYTES = 0x200,
+    ABM_DMA_START = 0x100,
+    ABM_RECT_DEPTH = 0xffff00,
+    ABM_NOTICE_SLOT = 7,
+    ABM_REPEAT_DELAY = 6,
+    ABM_SLOW_REPEAT_PERIOD = 3
+};
 
 /* No caller found. The original passes no arguments, so both functions use what is in the registers.
  * The second one is a tail call: ee-gcc makes it only from a direct call. */
@@ -43,10 +58,10 @@ void abmap_start_effect_part(Slot80 *o, int id,
 {
     g_PppCurrentHeapMgr = g_AbmapHeapMgr;
     _pppStartPart(o, 0x1000, DISC_PTR(PppPdt, g_AbmapPppPartTable[id]), 1);
-    o->pose.angles[0] = (int)rx;
-    o->pose.angles[1] = (int)ry;
+    o->pose.angles[0] = rx;
+    o->pose.angles[1] = ry;
     o->pose.position.x = x;
-    o->pose.angles[2] = (int)rz;
+    o->pose.angles[2] = rz;
     o->pose.position.y = y;
     o->pose.position.z = z;
     o->pose.scale[0] = sx;
@@ -130,7 +145,7 @@ void abmap_clear_lights(void)
 
 int abmap_get_node_cell(AbmNode *e)
 {
-    return (e->x + 0xA00) / 256 + (e->y + 0x920) / 256 * ABM_GRID_COLS;
+    return (e->x - ABM_GRID_LEFT) / ABM_CELL_SIZE + (e->y - ABM_GRID_TOP) / ABM_CELL_SIZE * ABM_GRID_COLS;
 }
 
 void abmap_set_node_cell(AbmNode *e)
@@ -146,16 +161,16 @@ void abmap_set_link_cells(AbmLink *r)
 
 void abmap_alloc_gif_buffers(void)
 {
-    g_AbmapGifPackets[0] = op_spr_alloc(0x200);
-    g_AbmapGifPackets[1] = op_spr_alloc(0x200);
+    g_AbmapGifPackets[0] = op_spr_alloc(ABM_GIF_BUFFER_BYTES);
+    g_AbmapGifPackets[1] = op_spr_alloc(ABM_GIF_BUFFER_BYTES);
 }
 
 void abmap_free_gif_buffers(void)
 {
-    while (DMA_GIF_CHANNEL->chcr.word & 0x100) {
+    while (DMA_GIF_CHANNEL->chcr.word & ABM_DMA_START) {
     }
-    op_spr_free(0x200);
-    op_spr_free(0x200);
+    op_spr_free(ABM_GIF_BUFFER_BYTES);
+    op_spr_free(ABM_GIF_BUFFER_BYTES);
 }
 
 void abmap_send_gs_reg(s64 value, s64 reg)
@@ -165,17 +180,17 @@ void abmap_send_gs_reg(s64 value, s64 reg)
 
     g_AbmapPacketBufIndex ^= 1;
     p = g_AbmapGifPackets[g_AbmapPacketBufIndex];
-    p[0] = 0x1000000000008001;
-    p[1] = 0xE;
+    p[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+    p[1] = GIF_REG_AD;
     qwc = 2;
     p[2] = value;
     p[3] = reg;
-    while (DMA_GIF_CHANNEL->chcr.word & 0x100) {
+    while (DMA_GIF_CHANNEL->chcr.word & ABM_DMA_START) {
     }
     DMA_STATUS = DMA_GIF_COMPLETE;
     DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(p);
     DMA_GIF_QWC = qwc;
-    DMA_GIF_CHANNEL->chcr.word = 0x100;
+    DMA_GIF_CHANNEL->chcr.word = ABM_DMA_START;
 }
 
 void abmap_send_line(int x0, int y0, int x1, int y1, s64 rgba)
@@ -187,25 +202,25 @@ void abmap_send_line(int x0, int y0, int x1, int y1, s64 rgba)
     g_AbmapPacketBufIndex ^= 1;
     p = g_AbmapGifPackets[g_AbmapPacketBufIndex];
     w = (int *)p;
-    p[0] = 0x3000C00000008001;
-    p[1] = 0x55E;
+    p[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_LINE, 0, 3);
+    p[1] = GIF_REGS3(GIF_REG_AD, GIF_REG_XYZ2, GIF_REG_XYZ2);
     p[2] = rgba;
-    p[3] = 1;
+    p[3] = GS_REG_RGBAQ;
     w[8] = x0;
     w[9] = y0;
     w[12] = x1;
     w[13] = y1;
-    w[10] = 0xFFFF00;
-    w[14] = 0xFFFF00;
+    w[10] = ABM_RECT_DEPTH;
+    w[14] = ABM_RECT_DEPTH;
     w[11] = 0;
     w[15] = 0;
     qwc = 4;
-    while (DMA_GIF_CHANNEL->chcr.word & 0x100) {
+    while (DMA_GIF_CHANNEL->chcr.word & ABM_DMA_START) {
     }
     DMA_STATUS = DMA_GIF_COMPLETE;
     DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(p);
     DMA_GIF_QWC = qwc;
-    DMA_GIF_CHANNEL->chcr.word = 0x100;
+    DMA_GIF_CHANNEL->chcr.word = ABM_DMA_START;
 }
 
 void abmap_draw_rect_outline(int x0, int y0, int x1, int y1, s64 color)
@@ -214,21 +229,22 @@ void abmap_draw_rect_outline(int x0, int y0, int x1, int y1, s64 color)
     u32 *w = (u32 *)q;
 
     g_pppPacketPtr = (u8 *)(q + 18);
-    q[2] = 0x7021400000008001;
-    q[3] = 0x55555EE;
-    q[4] = 0x44;
+    q[2] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_LINE_STRIP | GS_PRIM_BLEND, 0, 7);
+    q[3] = GIF_REGS4(GIF_REG_AD, GIF_REG_AD, GIF_REG_XYZ2, GIF_REG_XYZ2) |
+           (GIF_REGS3(GIF_REG_XYZ2, GIF_REG_XYZ2, GIF_REG_XYZ2) << 16);
+    q[4] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
     q[5] = GS_REG_ALPHA_1;
     q[6] = color;
-    q[7] = 1;
-    w[32] = w[16] = (x0 << 4) + 0x7000;
-    w[33] = w[17] = (y0 << 4) + 0x7300;
-    w[24] = (x1 << 4) + 0x7000;
-    w[25] = (y1 << 4) + 0x7300;
-    w[20] = (x1 << 4) + 0x7000;
-    w[21] = (y0 << 4) + 0x7300;
-    w[28] = (x0 << 4) + 0x7000;
-    w[29] = (y1 << 4) + 0x7300;
-    w[18] = w[22] = w[26] = w[30] = w[34] = 0xFFFF00;
+    q[7] = GS_REG_RGBAQ;
+    w[32] = w[16] = (x0 << 4) + ABM_X16;
+    w[33] = w[17] = (y0 << 4) + ABM_Y16;
+    w[24] = (x1 << 4) + ABM_X16;
+    w[25] = (y1 << 4) + ABM_Y16;
+    w[20] = (x1 << 4) + ABM_X16;
+    w[21] = (y0 << 4) + ABM_Y16;
+    w[28] = (x0 << 4) + ABM_X16;
+    w[29] = (y1 << 4) + ABM_Y16;
+    w[18] = w[22] = w[26] = w[30] = w[34] = ABM_RECT_DEPTH;
     w[19] = w[23] = w[27] = w[31] = w[35] = 0;
     op_packet_add_ot_after_ppp(q, 9, 1, 0);
 }
@@ -239,19 +255,19 @@ void abmap_draw_filled_rect(int x0, int y0, int x1, int y1, s64 color)
     u32 *w = (u32 *)q;
 
     g_pppPacketPtr = (u8 *)(q + 12);
-    q[2] = 0x4023400000008001;
-    q[3] = 0x55EE;
-    q[4] = 0x44;
+    q[2] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_SPRITE | GS_PRIM_BLEND, 0, 4);
+    q[3] = GIF_REGS4(GIF_REG_AD, GIF_REG_AD, GIF_REG_XYZ2, GIF_REG_XYZ2);
+    q[4] = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
     q[5] = GS_REG_ALPHA_1;
     q[6] = color;
-    q[7] = 1;
-    w[16] = (x0 << 4) + 0x7000;
-    w[17] = (y0 << 4) + 0x7300;
-    w[18] = 0xFFFF00;
+    q[7] = GS_REG_RGBAQ;
+    w[16] = (x0 << 4) + ABM_X16;
+    w[17] = (y0 << 4) + ABM_Y16;
+    w[18] = ABM_RECT_DEPTH;
     w[19] = 0;
-    w[20] = (x1 << 4) + 0x7000;
-    w[21] = (y1 << 4) + 0x7300;
-    w[22] = 0xFFFF00;
+    w[20] = (x1 << 4) + ABM_X16;
+    w[21] = (y1 << 4) + ABM_Y16;
+    w[22] = ABM_RECT_DEPTH;
     w[23] = 0;
     op_packet_add_ot_after_ppp(q, 6, 1, 0);
 }
@@ -264,18 +280,20 @@ void abmap_draw_gradient_rect(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u6
     u32 *w = (u32 *)q;
 
     g_pppPacketPtr = (u8 *)(q + 22);
-    q[2] = 0x9026400000008001;
-    q[3] = 0x5E5E5E5EE;
-    q[5] = q[4] = 0x42;
+    q[2] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND, 0, 9);
+    q[3] = GIF_REG_AD | (GIF_REGS4(GIF_REG_AD, GIF_REG_XYZ2, GIF_REG_AD, GIF_REG_XYZ2) << 4) |
+           (GIF_REGS4(GIF_REG_AD, GIF_REG_XYZ2, GIF_REG_AD, GIF_REG_XYZ2) << 20);
+    q[4] = SCE_GS_SET_ALPHA(2, 0, 0, 1, 0);
+    q[5] = GS_REG_ALPHA_1;
     q[6] = c0;
     q[10] = c1;
     q[14] = c2;
     q[18] = c3;
-    q[19] = q[15] = q[11] = q[7] = 1;
-    w[16] = w[32] = (x0 << 4) + 0x7000;
-    w[17] = w[25] = (y0 << 4) + 0x7300;
-    w[24] = w[40] = (x1 << 4) + 0x7000;
-    w[33] = w[41] = (y1 << 4) + 0x7300;
+    q[19] = q[15] = q[11] = q[7] = GS_REG_RGBAQ;
+    w[16] = w[32] = (x0 << 4) + ABM_X16;
+    w[17] = w[25] = (y0 << 4) + ABM_Y16;
+    w[24] = w[40] = (x1 << 4) + ABM_X16;
+    w[33] = w[41] = (y1 << 4) + ABM_Y16;
     w[18] = z << 4;
     w[19] = 1;
     w[26] = z << 4;
@@ -288,7 +306,7 @@ void abmap_draw_gradient_rect(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u6
 }
 
 
-void abmap_draw_shape(u8 *animation, float x, float y, float z)
+void abmap_draw_shape(void *data, float x, float y, float z)
 {
     float mats[3][4][4] __attribute__((aligned(16)));
     ShapeDrawWork shapeWork;
@@ -306,10 +324,11 @@ void abmap_draw_shape(u8 *animation, float x, float y, float z)
     mats[2][3][2] = z;
     mats[2][3][3] = 1.0f;
     VU0_UNIT_MATRIX_VF4(mat);
-    mats[1][3][0] = x + 1792.0f;
-    mats[1][3][1] = y + 1840.0f;
+    mats[1][3][0] = x + ABM_SCREEN_X;
+    mats[1][3][1] = y + ABM_SCREEN_Y;
     {
-        void *pkt = shapePacketAt(animation, ((ShapeAnimation *)animation)->frames[0].offset);
+        ShapeAnimation *animation = data;
+        OpShapePacket *pkt = shapePacketAt(animation, animation->frames[0].offset);
         shapeWork.draw.packet = g_pppPacketPtr;
         g_pppPacketPtr = op_shape_draw(pkt, &shapeWork.draw);
     }
@@ -363,7 +382,7 @@ void abmap_draw_window_frame(int x0, int y0, int x1, int y1)
     }
 }
 
-void abmap_dump_bytes(int label, u8 *p, int n)
+void abmap_dump_bytes(const char *label, u8 *p, int n)
 {
     int i;
 
@@ -400,25 +419,25 @@ u8 *abmap_get_text_by_hiragana(u8 *base, BattleTextOffset *tbl)
 
 u8 *abmap_get_main_mes(int row)
 {
-    return MsMenuGetText(9, row, MsGetSaveConfigHiragana() & 1);
+    return MsMenuGetText(MENU_TEXT_MAIN, row, MsGetSaveConfigHiragana() & 1);
 }
 
 u8 *abmap_get_main_help(int row)
 {
-    return MsMenuGetHelp(9, row, MsGetSaveConfigHiragana() & 1);
+    return MsMenuGetHelp(MENU_TEXT_MAIN, row, MsGetSaveConfigHiragana() & 1);
 }
 
 u8 *abmap_get_status_mes(int row)
 {
-    return MsMenuGetText(0xB, row, MsGetSaveConfigHiragana() & 1);
+    return MsMenuGetText(MENU_TEXT_STATUS, row, MsGetSaveConfigHiragana() & 1);
 }
 
 void abmap_packet_add_gs_reg(s64 value, s64 reg) {
     s64 *p = (s64 *)g_pppPacketPtr;
 
     g_pppPacketPtr = (u8 *)(p + 6);
-    p[2] = 0x1000000000008001;
-    p[3] = 0xE;
+    p[2] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+    p[3] = GIF_REG_AD;
     p[4] = value;
     p[5] = reg;
     op_packet_add_ot_after_ppp(p, 3, 1, 0);
@@ -440,7 +459,8 @@ void abmap_draw_mes_font_default(u8 *text, int x, int y)
     u8 *start = g_pppPacketPtr;
 
     if (lpamng->textAlpha != 0x80) {
-        g_pppPacketPtr = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, x, y, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
+        g_pppPacketPtr = TOAddPktBaseMesFontLClutRGBA(start + 0x10, ABM_NOTICE_SLOT, text, x, y, 0,
+                                                      0x80, 0x80, 0x80, lpamng->textAlpha);
     } else {
         g_pppPacketPtr = TOAddPktBaseMesFontPlain(start + 0x10, text, x, y);
     }
@@ -453,7 +473,7 @@ void abmap_draw_mes_font_rgba(u8 *text, s32 x, s32 y, s32 clut, s32 r, s32 g, s3
 
     abmap_push_gs_env();
     start = g_pppPacketPtr;
-    end = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, x, y, clut, r, g, b, alpha);
+    end = TOAddPktBaseMesFontLClutRGBA(start + 0x10, ABM_NOTICE_SLOT, text, x, y, clut, r, g, b, alpha);
     g_pppPacketPtr = end;
     op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
 }
@@ -466,25 +486,27 @@ void abmap_draw_notice(u8 *fallback) {
         kind = lpamng->notice.kind;
         lpamng->notice.framesLeft--;
         switch (kind) {
-        case 0:
-            TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
-            TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
-            TOMenuSetMacroCommandType(7, 2, 1);
-            TOMenuSetMacroCommandValue(7, 2, lpamng->notice.amount);
+        case ABM_NOTICE_STAT:
+            TOMenuSetMacroCommandType(ABM_NOTICE_SLOT, 0, 0);
+            TOMenuSetMacroCommandValue(ABM_NOTICE_SLOT, 0, (sptr)lpamng->notice.firstText);
+            TOMenuSetMacroCommandType(ABM_NOTICE_SLOT, 1, 0);
+            TOMenuSetMacroCommandValue(ABM_NOTICE_SLOT, 1, (sptr)lpamng->notice.secondText);
+            TOMenuSetMacroCommandType(ABM_NOTICE_SLOT, 2, 1);
+            TOMenuSetMacroCommandValue(ABM_NOTICE_SLOT, 2, lpamng->notice.amount);
             break;
-        case 1:
-            TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
-            TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
+        /* Separate calls preserve the two switch paths. Ability notices
+         * name the character and skill, changes name the old and new node. */
+        case ABM_NOTICE_ABILITY:
+            TOMenuSetMacroCommandType(ABM_NOTICE_SLOT, 0, 0);
+            TOMenuSetMacroCommandValue(ABM_NOTICE_SLOT, 0, (sptr)lpamng->notice.firstText);
+            TOMenuSetMacroCommandType(ABM_NOTICE_SLOT, 1, 0);
+            TOMenuSetMacroCommandValue(ABM_NOTICE_SLOT, 1, (sptr)lpamng->notice.secondText);
             break;
-        case 2:
-            TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
-            TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
+        case ABM_NOTICE_CHANGE:
+            TOMenuSetMacroCommandType(ABM_NOTICE_SLOT, 0, 0);
+            TOMenuSetMacroCommandValue(ABM_NOTICE_SLOT, 0, (sptr)lpamng->notice.firstText);
+            TOMenuSetMacroCommandType(ABM_NOTICE_SLOT, 1, 0);
+            TOMenuSetMacroCommandValue(ABM_NOTICE_SLOT, 1, (sptr)lpamng->notice.secondText);
             break;
         }
         text = lpamng->notice.text;
@@ -583,7 +605,7 @@ int abmap_check_getpanel_other(int skip, int i)
     int bits = lpamng->nodes[i].activatedBy;
     int j;
 
-    for (j = 0; j < 7; j++) {
+    for (j = 0; j < BTL_MAIN_PARTY; j++) {
         if (j == skip) {
             continue;
         }
@@ -604,7 +626,7 @@ void abmap_cheng_panel_thunk(int parameterId, int nodeIndex)
 
 void abmap_get_panel(int player, int nodeIndex)
 {
-    SndSepPlaySimple(0x80000050);
+    SndSepPlaySimple(MENU_SE_GRID_ACTIVATE);
     AbmapGetNodePanel(player, nodeIndex);
 }
 
@@ -628,11 +650,11 @@ int abmap_chr_node(int ch)
 }
 
 void abmap_snd_chg_panel0(void) {
-    SndSepPlaySimple(0x8000006D);
+    SndSepPlaySimple(MENU_SE_GRID_CREATE);
 }
 
 void abmap_snd_chg_panel1(void) {
-    SndSepPlaySimple(0x8000006E);
+    SndSepPlaySimple(MENU_SE_GRID_CLEAR);
 }
 
 u16 TOMenuGetControlPad2(void);
@@ -646,30 +668,31 @@ void AbmapReadPad(int mode, AbmPad *p)
 
     p->held = TOMenuGetControlPad2();
     if (mode == 0) {
-        int raw = TOMenuGetControlPadAnalogHist(0, 0, 3, -1) + 0x80;
+        int raw = TOMenuGetControlPadAnalogHist(0, 0, OP_PAD_LEFT_Y, -1) + 0x80;
         s8 v = raw;
         if (v < -0x40) {
-            p->held |= 0x1000;
+            p->held |= OP_PAD_UP;
         } else if (v > 0x40) {
-            p->held |= 0x4000;
+            p->held |= OP_PAD_DOWN;
         }
     }
     p->pressed = p->held & ~p->previous;
     p->previous = p->held;
     p->slowRepeat = 0;
     p->repeat = 0;
-    for (bit = 1, heldFrames = p->heldFrames, phase = p->repeatPhase, i = 16; i != 0; bit <<= 1, heldFrames++, i--, phase++) {
+    for (bit = 1, heldFrames = p->heldFrames, phase = p->repeatPhase, i = 16;
+         i != 0; bit <<= 1, heldFrames++, i--, phase++) {
         if (p->pressed & bit) {
             p->repeat |= bit;
             p->slowRepeat |= bit;
         } else if (p->held & bit) {
-            if (++(*heldFrames) >= 6) {
-                *heldFrames = 6;
+            if (++(*heldFrames) >= ABM_REPEAT_DELAY) {
+                *heldFrames = ABM_REPEAT_DELAY;
                 p->repeat |= bit;
                 if (*phase == 0) {
                     p->slowRepeat |= bit;
                 }
-                if (++(*phase) >= 3) {
+                if (++(*phase) >= ABM_SLOW_REPEAT_PERIOD) {
                     *phase = 0;
                 }
             }
@@ -705,7 +728,7 @@ void AbmapForEachNode(AbmSphereVisitor fn, AbmSphereRequest *req)
     int n;
 
     for (e = lpamng->nodes, n = lpamng->nodeCount; --n != -1; e++) {
-        if (e->parameterId == 0xFFFF) {
+        if (e->parameterId == ABM_NO_PARAM) {
             continue;
         }
         if (fn(e, req) != 0) {
@@ -741,7 +764,7 @@ AbmSphereParam *abmap_get_item_sphere_param(int itemId, u8 **out)
     BattleItemData *p = MsGetRomItem(itemId, out);
     AbmSphereParam *r;
 
-    if (p->sphereIndex == 0xFF) {
+    if (p->sphereIndex == SLOT_EMPTY) {
         r = 0;
     } else {
         r = abmap_get_sphere_param(p->sphereIndex, out);
@@ -750,17 +773,19 @@ AbmSphereParam *abmap_get_item_sphere_param(int itemId, u8 **out)
 }
 
 
+/* A nonzero result stops the search. Ordinary spheres return the
+ * matching stat bits, special spheres return a yes/no answer. */
 int AbmapItemAddNodeEffect(AbmNode *e, AbmSphereRequest *req)
 {
     u8 *out;
     AbmNodeParam *p = abmap_get_node_param(e->parameterId, &out);
 
-    if (req->sphere->special != 0) {
+    if (req->sphere->special != ABM_SPHERE_ACTIVATE) {
         req->result |= abmap_special_sphere_select_check(req->sphere->special, e - lpamng->nodes, p, req->player);
     } else if ((e->activatedBy & req->playerBit) == 0) {
         u16 flags = p->flags;
         u16 nodeMask = req->sphere->nodeMask;
-        if ((flags & 0x8000) == 0) {
+        if ((flags & ABM_NODE_LOCKED) == 0) {
             req->result |= flags & nodeMask;
         }
     }
@@ -795,7 +820,7 @@ int AbmapItemUsableAt(int player, int nodeIndex, int itemId)
     req.result = 0;
     req.sphere = abmap_get_item_sphere_param(itemId, &out);
     if (req.sphere != 0) {
-        if (req.sphere->range == 0x20) {
+        if (req.sphere->range == ABM_RANGE_GRID) {
             AbmapForEachNode(AbmapItemAddNodeEffect, &req);
         } else {
             AbmapForNodeAndLinked(nodeIndex, AbmapItemAddNodeEffect, &req);
@@ -804,6 +829,7 @@ int AbmapItemUsableAt(int player, int nodeIndex, int itemId)
     return req.result;
 }
 
+/* Mark every eligible target for display, without consuming the item. */
 int AbmapItemApplyNode(AbmNode *e, AbmSphereRequest *req)
 {
     if (AbmapItemAddNodeEffect(e, req) != 0) {
@@ -824,7 +850,7 @@ int AbmapItemApplyAt(int player, int nodeIndex, int itemId, u8 mask)
     req.result = 0;
     req.sphere = abmap_get_item_sphere_param(itemId, &out);
     if (req.sphere != 0) {
-        if (req.sphere->range == 0x20) {
+        if (req.sphere->range == ABM_RANGE_GRID) {
             AbmapForEachNode(AbmapItemApplyNode, &req);
         } else {
             AbmapForNodeAndLinked(nodeIndex, AbmapItemApplyNode, &req);

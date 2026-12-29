@@ -58,4 +58,30 @@ enum AbmSphereAction {
     ABM_SPHERE_CLEAR, ABM_SPHERE_ATTRIBUTE
 };
 
+enum AbmNoticeKind { ABM_NOTICE_STAT, ABM_NOTICE_ABILITY, ABM_NOTICE_CHANGE };
+
+/* Node selection is independent of which players have already activated it. */
+enum {
+    ABM_SELECTABLE = 1,
+    ABM_HIGHLIGHT = 2,
+    ABM_TARGET = ABM_SELECTABLE | ABM_HIGHLIGHT
+};
+
+enum { ABM_GRID_TYPE_0, ABM_GRID_TYPE_1, ABM_GRID_TYPE_2 };
+
+enum {
+    ABM_RANGE_GRID = 0x20,
+    ABM_NO_NODE = 0xffff,
+    ABM_UNREACHABLE = 0xffff,
+    ABM_NO_PLAYER_MARKS = 0x1000,
+    ABM_CURSOR = 7, /* follows the playable characters in AbmWork.points */
+    ABM_CELL_SIZE = 256,
+    ABM_GRID_LEFT = -2560,
+    ABM_GRID_TOP = -2336,
+    ABM_SCREEN_X = 1792,
+    ABM_SCREEN_Y = 1840,
+    ABM_X16 = ABM_SCREEN_X << 4,
+    ABM_Y16 = ABM_SCREEN_Y << 4
+};
+
 #endif
