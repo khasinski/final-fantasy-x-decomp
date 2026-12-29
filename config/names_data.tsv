@@ -3706,7 +3706,7 @@ D_00693B70	g_TkMn2ArmsRefreshIndex	ps2	agent-descr	high	loop counter -1..total i
 D_00693B78	g_TkMenuSummonWindow	ffxsym	agent-pc	high	pc@0x186a5a0 summon command list window pointer
 D_00693B7C	g_TkMenuSummonStatusWindow	ps2	agent-review	high	set by MenuSummon_OpenStatusWindow, closed by func_0022D588
 D_00693B80	g_TkMenuSummonGrowWindow	ffxsym	agent-pc	high	pc@0x186a5a8 grow window used by Restart/Close
-D_00693B84	g_TkMenuSummonWindow2	ffxsym	agent-pc	high	pc@0x186a5ac stat list window set in OpenWindow2
+D_00693B84	g_TkMenuSummonStatWindow	ffxsym	agent-pc	high	pc@0x186a5ac stat list window set in MenuSummon_OpenStatWindow
 D_00693B88	g_TkMenuSummonCmdKinds	ffxsym	agent-pc	high	pc@0x186a5b0 u8 per command row: 0 status 1 growth 2 stats
 D_00693B90	g_TkMn2SummonBattleCountPlate	ps2	agent-descr	high	plate box in DrawCrossSummonBattleCountPlate
 D_00693BA8	g_TkMn2SummonCountPlatePos	ps2	agent-descr	high	box.rect origin offset

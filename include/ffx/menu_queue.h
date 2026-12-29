@@ -394,7 +394,7 @@ extern Task *g_TkMenuSummonGrowWindow;
 
 extern char g_TkMenuSummonSeqScene16[];
 
-extern Task *g_TkMenuSummonWindow2;
+extern Task *g_TkMenuSummonStatWindow;
 
 /* Title bar that opens to its width; the names are guessed from TOMoveEntry and TOAddPktWindowEntryBar. */
 typedef struct Slot16 {

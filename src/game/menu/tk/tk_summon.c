@@ -480,7 +480,7 @@ void TkMn2CloseSummonGrowWindow(void)
     }
 }
 
-void MenuSummon_WindowCtrl(Task *window)
+void MenuSummon_StatWindowCtrl(Task *window)
 {
     TkMn2CalcStatusBGRatio();
     TkMenuCtrlSelFileWindow(window);
@@ -638,7 +638,7 @@ void MenuSummon_RefreshGrowMasks(int aeonId)
     }
 }
 
-void MenuSummon_Window2Draw(Task *window)
+void MenuSummon_StatWindowDraw(Task *window)
 {
     FlagRec box; /* DEBT(PADDING): unused local matching original stack frame size */
     s32 item;
@@ -676,21 +676,21 @@ void MenuSummon_Window2Draw(Task *window)
     TkMn2DrawKickSyncPacket();
 }
 
-void MenuSummon_Window2InitNop(Task *window) {
+void MenuSummon_StatWindowInitNop(Task *window) {
 }
 
-int MenuSummon_Window2CanClose(Task *window) { return 1; }
+int MenuSummon_StatWindowCanClose(Task *window) { return 1; }
 
-int MenuSummon_Window2SelectionCheck(Task *window, int index, int action) { return 1; }
+int MenuSummon_StatWindowSelectionCheck(Task *window, int index, int action) { return 1; }
 
-Task *MenuSummon_OpenWindow2(void)
+Task *MenuSummon_OpenStatWindow(void)
 {
     int summon = TkMenuGetCurrentSummon();
     Task *window = TkMenuMainAllocWindow();
 
-    window->onRegister = MenuSummon_Window2InitNop;
-    TkMenuInitWindow(window, MenuSummon_WindowCtrl, MenuSummon_Window2Draw, MenuSummon_Window2CanClose, 2);
-    window->control.check = MenuSummon_Window2SelectionCheck;
+    window->onRegister = MenuSummon_StatWindowInitNop;
+    TkMenuInitWindow(window, MenuSummon_StatWindowCtrl, MenuSummon_StatWindowDraw, MenuSummon_StatWindowCanClose, 2);
+    window->control.check = MenuSummon_StatWindowSelectionCheck;
     window->requiredSelections = 1;
     window->itemCount = 10;
     window->group = 3;
@@ -699,7 +699,7 @@ Task *MenuSummon_OpenWindow2(void)
     window->selectionStep = 0;
     window->openStep = 0xAA;
     TkMenuMainRegistWindow(window);
-    g_TkMenuSummonWindow2 = window;
+    g_TkMenuSummonStatWindow = window;
     TkMn2InitStatusBG();
     MenuSummon_RefreshGrowMasks(summon);
     TkMn2SeqStopScene(g_TkMenuSummonSeqScene15);
@@ -707,21 +707,21 @@ Task *MenuSummon_OpenWindow2(void)
     return window;
 }
 
-void TkMenuSummonCloseWindow2(void)
+void TkMenuSummonCloseStatWindow(void)
 {
-    Task *window = g_TkMenuSummonWindow2;
+    Task *window = g_TkMenuSummonStatWindow;
 
     if (window != 0) {
         window->closeRequested = 1;
-        g_TkMenuSummonWindow2 = 0;
+        g_TkMenuSummonStatWindow = 0;
         TkMn2SeqStopScene(g_TkMenuSummonSeqScene16);
     }
 }
 
-void MenuSummon_RestartWindow2(void)
+void MenuSummon_RestartStatWindow(void)
 {
-    if (g_TkMenuSummonWindow2 != 0) {
-        TkMenuRestartSelFileWindow(g_TkMenuSummonWindow2);
+    if (g_TkMenuSummonStatWindow != 0) {
+        TkMenuRestartSelFileWindow(g_TkMenuSummonStatWindow);
     }
 }
 
@@ -951,27 +951,27 @@ again:
         }
         break;
     case 24:
-        MenuSummon_OpenWindow2();
+        MenuSummon_OpenStatWindow();
         *state = 0x1A;
         break;
     case 25:
-        MenuSummon_RestartWindow2();
+        MenuSummon_RestartStatWindow();
         *state = 0x1A;
         break;
     case 26:
-        if (g_TkMenuSummonWindow2->selectionStep < 0) {
-            TkMenuSummonCloseWindow2();
+        if (g_TkMenuSummonStatWindow->selectionStep < 0) {
+            TkMenuSummonCloseStatWindow();
             *state = 9;
             st = 9;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
-        if (g_TkMenuSummonWindow2->selectionStep != 0) {
+        if (g_TkMenuSummonStatWindow->selectionStep != 0) {
             *state = 0x1B;
         }
         break;
     case 27:
         {
-            int statIndex = g_TkMenuSummonWindow2->selection;
+            int statIndex = g_TkMenuSummonStatWindow->selection;
             BattleUpgrade *upgrade = MenuSummon_GrowEntry(statIndex);
             u8 *message;
             u8 *yes;
@@ -1012,7 +1012,7 @@ again:
                 s16 sel = yesNo->selection;
                 TOMenuCloseYesNoWindow();
                 if (sel == 0) {
-                    int statIndex = g_TkMenuSummonWindow2->selection;
+                    int statIndex = g_TkMenuSummonStatWindow->selection;
                     MenuSummon_GrowStat(statIndex, TkMenuGetCurrentSummon());
                     printf(g_TkMenuSummonSnd103Msg);
                     SndSepPlaySimple(0x80000067);
@@ -1026,7 +1026,7 @@ again:
         break;
     case 30:
         {
-            int statIndex = g_TkMenuSummonWindow2->selection;
+            int statIndex = g_TkMenuSummonStatWindow->selection;
             BattleUpgrade *upgrade = MenuSummon_GrowEntry(statIndex);
             Task *yesNo;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());

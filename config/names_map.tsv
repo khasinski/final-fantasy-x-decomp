@@ -6349,7 +6349,7 @@ func_0022DB10	MenuSummon_GrowWindowCtrl	ffxsym	agent-pc	high	pc@0x8cd460 state m
 func_0022DDC8	MenuSummon_GrowWindowInit	ffxsym	agent-pc	high	pc@0x8cd2e0 RefreshList(3), state=0, itemCount
 func_0022DE00	TkMn2OpenSummonGrowWindow	switch	xport	high	sw@71004df5d0 via steam callgraph(high); steam@8ced00 xport agrees
 func_0022DEE8	TkMn2CloseSummonGrowWindow	ffxsym	agent-pc	high	pc@0x8cd430 close request on grow window, kept
-func_0022DF10	MenuSummon_WindowCtrl	ffxsym	agent-pc	high	pc@0x8cd6d0 StatusBG, list ctrl, help message of selected stat
+func_0022DF10	MenuSummon_StatWindowCtrl	ffxsym	agent-pc	high	pc@0x8cd6d0 StatusBG, list ctrl, help message of selected stat
 func_0022DF88	MenuSummon_GetStat	ffxsym	agent-pc	high	pc@0x8ceca0 reads u8/u32 field by descriptor width, base or current offset
 func_0022DFD0	MenuSummon_DrawGrowRow	ffxsym	agent-pc	high	pc@0x8ce5c0 stat row with grey by mask bit and value
 func_0022E158	MenuSummon_DrawGrowRows	ffxsym	agent-pc	high	pc@0x8ce520 loop rows -1..9 step 0x20 calling row draw
@@ -6359,10 +6359,10 @@ func_0022E280	Math_Clamp1To99	ffxsym	agent-pc	high	pc@0x8ced10 clamp to 1..99
 func_0022E2A0	MenuSummon_GrowStat	ffxsym	agent-pc	high	pc@0x8cd240 stat<10, cost clamp, MsSaveItemUse, limit clamp, TkMsSetSaveParam
 func_0022E380	MenuSummon_GrowInfo	ffxsym	agent-pc	high	pc@0x8cd320 (stat,chr,*item,*cost) returns can raise
 func_0022E468	MenuSummon_RefreshGrowMasks	ffxsym	agent-pc	high	pc@0x8cd3b0 masks for 10 stats from GrowInfo and item counts
-func_0022E538	MenuSummon_Window2Draw	ffxsym	agent-pc	high	pc@0x8ce750 stat list draw with item require plate, DrawPage mode 3
-func_0022E7B8	MenuSummon_OpenWindow2	ffxsym	agent-pc	high	pc@0x8ceda0 alloc window itemCount 10, extent 9, registered
-func_0022E8A8	TkMenuSummonCloseWindow2	ffxsym	agent-pc	high	pc@0x8cd440 close request and forget window 2
-func_0022E8D8	MenuSummon_RestartWindow2	ffxsym	agent-pc	high	pc@0x8cee50 TkMenuRestartSelFileWindow on window 2
+func_0022E538	MenuSummon_StatWindowDraw	ffxsym	agent-pc	high	pc@0x8ce750 stat list draw with item require plate, DrawPage mode 3
+func_0022E7B8	MenuSummon_OpenStatWindow	ffxsym	agent-pc	high	pc@0x8ceda0 registers window of ten stats with nine visible rows
+func_0022E8A8	TkMenuSummonCloseStatWindow	ffxsym	agent-pc	high	pc@0x8cd440 requests closure and clears g_TkMenuSummonStatWindow
+func_0022E8D8	MenuSummon_RestartStatWindow	ffxsym	agent-pc	high	pc@0x8cee50 TkMenuRestartSelFileWindow on stat list
 func_0022E8F8	TkMenuCtrlSummon	steam	strings	high	steam@8cc300 strs=3/3 score=3.00 e.g.'TK:SMN:Learn id = %d / command = %d(0x%x'
 func_0022F1F8	MenuSummon_Open	ffxsym	agent-pc	high	pc@0x8cc1b0 command rows by key items 0xA01E/0xA022/0xA01F, list window, cursor pos
 func_0022F340	MenuSummon_CloseAll	ps2	agent-review	high	name checked against the C body; closes command list and all summon windows (PC code_008cc300)
@@ -11093,9 +11093,9 @@ func_0022D4C0	MenuSummon_StatusWindowCanClose	ps2	agent-review	high	Task+0x14 (c
 func_0022DAE8	MenuSummon_GrowSelectionFilled	ps2	agent-review	high	SYS_TBL[selection].b2 != 0; grow list draws a row blank when b2 is 0
 func_0022DB08	MenuSummon_GrowWindowCanClose	ps2	agent-review	high	canClose callback of TkMn2OpenSummonGrowWindow, always 1
 func_0022DEC8	TkMn2RestartSummonGrowWindow	ps2	agent-review	high	TkMenuRestartSelFileWindow on g_TkMenuSummonGrowWindow; between TkMn2Open/CloseSummonGrowWindow
-func_0022E7A0	MenuSummon_Window2InitNop	ps2	agent-review	high	empty onRegister callback of MenuSummon_OpenWindow2
-func_0022E7A8	MenuSummon_Window2CanClose	ps2	agent-review	high	canClose callback of MenuSummon_OpenWindow2, always 1
-func_0022E7B0	MenuSummon_Window2SelectionCheck	ps2	agent-review	high	control.check callback of MenuSummon_OpenWindow2, always 1
+func_0022E7A0	MenuSummon_StatWindowInitNop	ps2	agent-review	high	empty onRegister callback of MenuSummon_OpenStatWindow
+func_0022E7A8	MenuSummon_StatWindowCanClose	ps2	agent-review	high	canClose callback of MenuSummon_OpenStatWindow, always 1
+func_0022E7B0	MenuSummon_StatWindowSelectionCheck	ps2	agent-review	high	control.check callback of MenuSummon_OpenStatWindow, always 1
 func_0022F1E0	MenuSummon_DrawNop	ps2	agent-review	high	empty; slot 4 (draw) of g_TkMenuSummonProcs
 func_0022F1E8	MenuSummon_InitScene	ps2	agent-review	high	slot 8 of g_TkMenuSummonProcs, calls TkMenuSummonLoadLayout; same as MenuLimit_InitScene / TkMenuEquipInitScene
 func_0022F1F0	MenuSummon_SubCmdSelectionCheck	ps2	agent-review	high	selection check given to the sub command window in MenuSummon_Open, always 1
