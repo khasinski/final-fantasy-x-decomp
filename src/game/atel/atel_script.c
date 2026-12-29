@@ -1415,6 +1415,14 @@ void Atel_CheckLineTouch(Actor *a, ActorBind *op, Actor *target) {
     }
 }
 
+/* Each endpoint has a bit per face it lies beyond, in box space.
+ * A common bit rules out a crossing. */
+enum {
+    BOX_POS_X = 1, BOX_NEG_X = 2,
+    BOX_POS_Z = 4, BOX_NEG_Z = 8,
+    BOX_POS_Y = 16, BOX_NEG_Y = 32
+};
+
 void Atel_CheckBoxTouch(Actor *a, ActorBind *op)
 {
     ActorState *st;
@@ -1425,7 +1433,7 @@ void Atel_CheckBoxTouch(Actor *a, ActorBind *op)
     float prev_x, prev_y, prev_z;
     float cur_x, cur_y, cur_z;
     float s, c;
-    int code1, code2;
+    int startMask, endMask;
     int crossed = 0;
     int inside = 0;
     int prev;
@@ -1438,7 +1446,7 @@ void Atel_CheckBoxTouch(Actor *a, ActorBind *op)
     halfHeight = st->halfHeight;
     sx = st->x;
     sz = st->z;
-    if (st->targetActor == 0xFFFF) {
+    if (st->targetActor == ATEL_NO_ACTOR) {
         EvGameState *g = g_AtelCurCtrlWork;
         prev_x = g->motion.previous[0];
         prev_y = g->motion.previous[1];
@@ -1472,82 +1480,82 @@ void Atel_CheckBoxTouch(Actor *a, ActorBind *op)
     }
     prev_y -= sy;
     cur_y -= sy;
-    code1 = 0;
-    code2 = 0;
+    startMask = 0;
+    endMask = 0;
     if (prev_x >= hx) {
-        code1 |= 1;
+        startMask |= BOX_POS_X;
     }
     if (prev_x <= -hx) {
-        code1 |= 2;
+        startMask |= BOX_NEG_X;
     }
     if (prev_z >= hz) {
-        code1 |= 4;
+        startMask |= BOX_POS_Z;
     }
     if (prev_z <= -hz) {
-        code1 |= 8;
+        startMask |= BOX_NEG_Z;
     }
     if (halfHeight > 0.0f) {
         if (prev_y >= halfHeight) {
-            code1 |= 0x10;
+            startMask |= BOX_POS_Y;
         }
         if (prev_y <= -halfHeight) {
-            code1 |= 0x20;
+            startMask |= BOX_NEG_Y;
         }
     }
     prev_x = sx;
     prev_z = sz;
     if (sx >= hx) {
         prev_x = hx;
-        code2 |= 1;
+        endMask |= BOX_POS_X;
     }
     if (sx <= -hx) {
         prev_x = -hx;
-        code2 |= 2;
+        endMask |= BOX_NEG_X;
     }
     if (sz >= hz) {
         prev_z = hz;
-        code2 |= 4;
+        endMask |= BOX_POS_Z;
     }
     if (sz <= -hz) {
         prev_z = -hz;
-        code2 |= 8;
+        endMask |= BOX_NEG_Z;
     }
     if (halfHeight > 0.0f) {
         if (cur_y >= halfHeight) {
-            code2 |= 0x10;
+            endMask |= BOX_POS_Y;
         }
         if (cur_y <= -halfHeight) {
-            code2 |= 0x20;
+            endMask |= BOX_NEG_Y;
         }
     }
-    if ((code1 & code2) == 0) {
-        if ((code1 | code2) != 0) {
+    if ((startMask & endMask) == 0) {
+        if ((startMask | endMask) != 0) {
             crossed = 1;
         }
     }
-    prev = ((u32)a->flags34.w >> 6) & 1;
-    if (code2 == 0) {
-        a->flags34.w |= 0x100;
+    prev = (a->flags34.u >> ATEL_ACTOR_TOUCHING_SHIFT) & 1;
+    if (endMask == 0) {
+        a->flags34.w |= ATEL_ACTOR_INSIDE_BOX;
         inside = 1;
     } else {
-        a->flags34.w &= ~0x100;
+        a->flags34.w &= ~ATEL_ACTOR_INSIDE_BOX;
         if (halfHeight <= 0.0f || (prev_y <= halfHeight && prev_y >= -halfHeight)) {
             if (TkMtSquareAdd(sx - prev_x, 0.0f, sz - prev_z) <= st->contactRadius * st->contactRadius) {
                 inside = 1;
             }
         }
     }
-    a->flags34.w = (a->flags34.w & ~0x40) | (inside << 6);
+    a->flags34.w = (a->flags34.w & ~ATEL_ACTOR_TOUCHING) | (inside << ATEL_ACTOR_TOUCHING_SHIFT);
     if (inside) {
         if (!prev) {
-            AtelEventSystemRequestFreeEntry(0xFFFF, a->id, 5);
+            AtelEventSystemRequestFreeEntry(ATEL_NO_ACTOR, a->id, ATEL_EVENT_ENTER);
         }
     } else {
         if (crossed && !prev) {
-            AtelEventSystemRequestFreeEntry(0xFFFF, a->id, 5);
+            AtelEventSystemRequestFreeEntry(ATEL_NO_ACTOR, a->id, ATEL_EVENT_ENTER);
         }
         if (prev == 1 || crossed) {
-            AtelEventSystemRequestFreeEntry(0xFFFF, a->id, 6);
+            AtelEventSystemRequestFreeEntry(ATEL_NO_ACTOR, a->id, ATEL_EVENT_LEAVE);
         }
     }
 }
@@ -1560,138 +1568,141 @@ void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *target)
     float prev_x, prev_y, prev_z;
     float cur_x, cur_y, cur_z;
     float hz, hx, halfHeight;
-    float t, p1, p2, p3, p4;
-    int code1;
+    float endX, startCos, startSin, endCos, endZ;
+    int startMask;
     int crossed = 0;
     int inside = 0;
-    int code2 = 0;
+    int endMask = 0;
     int prev;
 
     st = AtelGetPosWorkAdrs(a);
     st2 = AtelGetPosWorkAdrs(target);
     angle = -st->pose.box.yaw;
-    t = st->x;
+    endX = st->x;
     prev_x = g_AtelCurCtrlWork->motion.previous[0];
     prev_y = g_AtelCurCtrlWork->motion.previous[1];
-    prev_x -= t;
+    prev_x -= endX;
     cur_y = g_AtelCurCtrlWork->motion.current[1];
-    p1 = st->z;
+    startCos = st->z;
     prev_y -= st->y;
     prev_z = g_AtelCurCtrlWork->motion.previous[2];
     cur_y -= st->y;
     cur_z = g_AtelCurCtrlWork->motion.current[2];
     hx = st->pose.box.halfWidth;
-    prev_z -= p1;
+    prev_z -= startCos;
     cur_x = g_AtelCurCtrlWork->motion.current[0];
-    cur_z -= p1;
+    cur_z -= startCos;
     hz = st->pose.box.halfDepth;
     halfHeight = st->halfHeight;
-    cur_x -= t;
-    p1 = cosf(angle) * prev_x;
-    t = p1 - sinf(angle) * prev_z;
-    p2 = sinf(angle) * prev_x;
-    prev_x = t;
-    prev_z = p2 + cosf(angle) * prev_z;
-    p3 = cosf(angle) * cur_x;
-    t = p3 - sinf(angle) * cur_z;
-    p4 = sinf(angle) * cur_x;
-    p4 = p4 + cosf(angle) * cur_z;
+    cur_x -= endX;
+    /* Reuse the center coordinates during rotation. Separate start and
+     * end vectors force a spill across the EE sine and cosine calls. */
+    startCos = cosf(angle) * prev_x;
+    endX = startCos - sinf(angle) * prev_z;
+    startSin = sinf(angle) * prev_x;
+    prev_x = endX;
+    prev_z = startSin + cosf(angle) * prev_z;
+    endCos = cosf(angle) * cur_x;
+    endX = endCos - sinf(angle) * cur_z;
+    endZ = sinf(angle) * cur_x;
+    endZ = endZ + cosf(angle) * cur_z;
     a->flags34.w &= ~ATEL_TRIGGER_DIRTY;
-    code1 = 0;
+    startMask = 0;
     if (prev_x >= hx) {
-        code1 |= 1;
+        startMask |= BOX_POS_X;
     }
     if (prev_x <= -hx) {
-        code1 |= 2;
+        startMask |= BOX_NEG_X;
     }
     if (prev_z >= hz) {
-        code1 |= 4;
+        startMask |= BOX_POS_Z;
     }
     if (prev_z <= -hz) {
-        code1 |= 8;
+        startMask |= BOX_NEG_Z;
     }
     if (halfHeight > 0.0f) {
         if (prev_y >= halfHeight) {
-            code1 |= 0x10;
+            startMask |= BOX_POS_Y;
         }
         if (prev_y <= -halfHeight) {
-            code1 |= 0x20;
+            startMask |= BOX_NEG_Y;
         }
     }
-    prev_x = t;
-    prev_z = p4;
-    if (t >= hx) {
+    /* Reuse the start point for the nearest point on the box. */
+    prev_x = endX;
+    prev_z = endZ;
+    if (endX >= hx) {
         prev_x = hx;
-        code2 |= 1;
+        endMask |= BOX_POS_X;
     }
-    if (t <= -hx) {
+    if (endX <= -hx) {
         prev_x = -hx;
-        code2 |= 2;
+        endMask |= BOX_NEG_X;
     }
-    if (p4 >= hz) {
+    if (endZ >= hz) {
         prev_z = hz;
-        code2 |= 4;
+        endMask |= BOX_POS_Z;
     }
-    if (p4 <= -hz) {
+    if (endZ <= -hz) {
         prev_z = -hz;
-        code2 |= 8;
+        endMask |= BOX_NEG_Z;
     }
     if (halfHeight > 0.0f) {
         if (cur_y >= halfHeight) {
-            code2 |= 0x10;
+            endMask |= BOX_POS_Y;
         }
         if (cur_y <= -halfHeight) {
-            code2 |= 0x20;
+            endMask |= BOX_NEG_Y;
         }
     }
-    if ((code1 & code2) == 0) {
-        if ((code1 | code2) != 0) {
+    if ((startMask & endMask) == 0) {
+        if ((startMask | endMask) != 0) {
             crossed = 1;
         }
     }
-    if (crossed && !(a->flags34.w & 0x100)) {
-        AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 4);
+    if (crossed && !(a->flags34.w & ATEL_ACTOR_INSIDE_BOX)) {
+        AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_CROSS);
     }
-    prev = ((u32)a->flags34.w >> 6) & 1;
-    if (code2 == 0) {
-        a->flags34.w |= 0x100;
+    prev = (a->flags34.u >> ATEL_ACTOR_TOUCHING_SHIFT) & 1;
+    if (endMask == 0) {
+        a->flags34.w |= ATEL_ACTOR_INSIDE_BOX;
         inside = 1;
     } else {
-        a->flags34.w &= ~0x100;
+        a->flags34.w &= ~ATEL_ACTOR_INSIDE_BOX;
         if (halfHeight <= 0.0f || (prev_y <= halfHeight && prev_y >= -halfHeight)) {
-            if (TkMtSquareAdd(t - prev_x, 0.0f, p4 - prev_z) <= st->contactRadius * st->contactRadius) {
+            if (TkMtSquareAdd(endX - prev_x, 0.0f, endZ - prev_z) <= st->contactRadius * st->contactRadius) {
                 inside = 1;
             }
         }
     }
-    a->flags34.w = (a->flags34.w & ~0x40) | (inside << 6);
+    a->flags34.w = (a->flags34.w & ~ATEL_ACTOR_TOUCHING) | (inside << ATEL_ACTOR_TOUCHING_SHIFT);
     if (inside) {
-        AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 3);
+        AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_TOUCH);
         if (!prev) {
-            AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 5);
+            AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_ENTER);
         }
     } else {
         if (crossed && !prev) {
-            AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 5);
+            AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_ENTER);
         }
         if (prev == 1 || crossed) {
-            AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 6);
+            AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_LEAVE);
         }
     }
-    if (a->systemEventMask & 1) {
+    if (a->systemEventMask & (1 << ATEL_EVENT_INTERACT)) {
         int hit = 0;
         if (g_AtelCurCtrlWork->interactionActive == 1) {
             float r = st->interaction.radius + g_AtelCurCtrlWork->interactionRadiusBonus;
             float r2 = r * r;
 
-            if (code2 == 0) {
+            if (endMask == 0) {
                 hit = 1;
             } else if ((halfHeight <= 0.0f || (prev_y <= halfHeight && prev_y >= -halfHeight)) &&
-                       TkMtSquareAdd(t - prev_x, 0.0f, p4 - prev_z) <= r2) {
+                       TkMtSquareAdd(endX - prev_x, 0.0f, endZ - prev_z) <= r2) {
                 hit = 1;
             }
             if (hit) {
-                if (g_AtelCurCtrlWork->interactionActorId == 0xFFFF || r2 < g_AtelCurCtrlWork->interactionScore) {
+                if (g_AtelCurCtrlWork->interactionActorId == ATEL_NO_ACTOR || r2 < g_AtelCurCtrlWork->interactionScore) {
                     if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, g_AtelCurCtrlWork->motion.current[0], g_AtelCurCtrlWork->motion.current[2], st->x, st->z)) {
                         g_AtelCurCtrlWork->interactionScore = r2;
                         g_AtelCurCtrlWork->interactionActorId = a->id;
@@ -1705,6 +1716,7 @@ void Atel_CheckBoxTrigger(Actor *a, ActorBind *op, Actor *target)
 float fabsf(float);
 int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *player)
 {
+    enum { CONTROL_FLAGS = ATEL_ACTOR_USER_CONTROLLED | ATEL_ACTOR_UC_ENABLED | ATEL_ACTOR_CTRL_CHAR_ENABLED };
     int ret = 0;
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorState *st2 = AtelGetPosWorkAdrs(player);
@@ -1737,10 +1749,10 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *player)
         }
     }
     if (hit != 0) {
-        ret = AtelEventSystemRequestFreeLevel(0xFFFF, a->id, 3);
+        ret = AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, a->id, ATEL_EVENT_TOUCH);
     }
-    a->flags34.w = (a->flags34.w & ~0x40) | (hit << 6);
-    if (a->systemEventMask & 1) {
+    a->flags34.w = (a->flags34.w & ~ATEL_ACTOR_TOUCHING) | (hit << ATEL_ACTOR_TOUCHING_SHIFT);
+    if (a->systemEventMask & (1 << ATEL_EVENT_INTERACT)) {
         hit = 0;
         if (g_AtelCurCtrlWork->interactionActive == 1) {
             float r;
@@ -1760,17 +1772,17 @@ int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *player)
             r2 = r * r;
             if (st->interactionHalfHeight < 0.0f) {
                 if (dist < r2) {
-                    if ((a->flags34.w & 0x80220) == 0) {
+                    if ((a->flags34.w & CONTROL_FLAGS) == 0) {
                         hit = 1;
                     }
                 }
             } else {
-                if (dist < r2 && (a->flags34.w & 0x80220) == 0 && fabsf(cy - py) < st->interactionHalfHeight) {
+                if (dist < r2 && (a->flags34.w & CONTROL_FLAGS) == 0 && fabsf(cy - py) < st->interactionHalfHeight) {
                     hit = 1;
                 }
             }
             if (hit != 0) {
-                if (g_AtelCurCtrlWork->interactionActorId == 0xFFFF || dist < g_AtelCurCtrlWork->interactionScore) {
+                if (g_AtelCurCtrlWork->interactionActorId == ATEL_NO_ACTOR || dist < g_AtelCurCtrlWork->interactionScore) {
                     if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, cx, cz, px, pz)) {
                         g_AtelCurCtrlWork->interactionScore = dist;
                         g_AtelCurCtrlWork->interactionActorId = a->id;
@@ -1830,7 +1842,7 @@ void Atel_WorkerPlaceChr(Actor *a, ActorBind *op)
 {
     ActorState *st;
 
-    if (a->hdr->type != 1) {
+    if (a->hdr->type != ATEL_ACTOR_CHARACTER) {
         return;
     }
     if (a->character != 0 && (a->flags38.raw & ATEL_FORCE_POSITION)) {
@@ -1865,26 +1877,26 @@ void Atel_WorkerFrame(Actor *a, ActorBind *op)
     }
     id = g_AtelCurCtrlWork->controlledActorId;
     switch (a->hdr->type) {
-    case 2:
-        if (id != 0xFFFF) {
+    case ATEL_ACTOR_LINE:
+        if (id != ATEL_NO_ACTOR) {
             Atel_CheckLineTouch(a, op, AtelGetBasicWork(id));
         }
         break;
-    case 5:
+    case ATEL_ACTOR_COMPACT_LINE:
         Atel_CheckLineCrosses(a, op);
         break;
-    case 3:
-        if (id != 0xFFFF) {
+    case ATEL_ACTOR_BOX:
+        if (id != ATEL_NO_ACTOR) {
             Atel_CheckBoxTrigger(a, op, AtelGetBasicWork(id));
         }
         break;
-    case 6:
+    case ATEL_ACTOR_COMPACT_BOX:
         Atel_CheckBoxTouch(a, op);
         break;
-    case 1:
+    case ATEL_ACTOR_CHARACTER:
         Atel_MoveUpdate(a, op);
         Atel_TurnUpdate(a, op);
-        if (!(a->flags34.w & 0x20)) {
+        if (!(a->flags34.w & ATEL_ACTOR_USER_CONTROLLED)) {
             AtelApplyMoveToChr(a, op);
             Atel_ApplyChrDir(a, op);
             AtelApplyChrRot(a, op);
@@ -1898,7 +1910,7 @@ void Atel_WorkerFrame(Actor *a, ActorBind *op)
             Atel_SyncChrDir(a);
             Atel_SyncChrRot(a);
         }
-        if (id != 0xFFFF) {
+        if (id != ATEL_NO_ACTOR) {
             Atel_CheckTouchTalk(a, op, AtelGetBasicWork(id));
         }
         break;
