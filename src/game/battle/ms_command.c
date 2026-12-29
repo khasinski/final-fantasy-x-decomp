@@ -178,7 +178,8 @@ int MsParseCommand(BattleCommand *ent)
 #ifdef FFX_TARGET_SEP28
     {
 #if defined(_R5900) || defined(__R5900__)
-        register int command __asm__("$5") = cmd_id; /* DEBT(REG): retain the full trace argument in a1 while narrowing the switch key. */
+        /* Without a1 the switch key is reloaded with lhu instead of andi in the delay slot. */
+        register int command __asm__("$5") = cmd_id;
 #else
         int command = cmd_id;
 #endif
@@ -923,11 +924,11 @@ void MsReturnSummon(s32 reset)
             id = btl.activeParty[index];
             if (id != 0xFF)
             {
-                chr = MsGetChr((s32) id);
+                chr = MsGetChr(id);
                 MsSummonLimitLoad(chr);
                 if ((reset != 0) && (chr->params.currentHp <= 0))
                 {
-                    MsRelife((s32) id, chr, 0);
+                    MsRelife(id, chr, 0);
                 }
                 MsFreePlayer(id);
             }
@@ -1099,14 +1100,14 @@ int MsCheckTargetsNear(int id, BtlChr *c, int mask) {
                 continue;
             }
             MsGetChrBtlPos(i, pos1);
-            if ((double)(MsPointLen2D(pos0, pos1) - w0 - MsGetChrWidth(i)) < 12.0) {
+            if (MsPointLen2D(pos0, pos1) - w0 - MsGetChrWidth(i) < 12.0) {
                 u8 saved;
                 MsGetChrBtlPos(i, pos0);
                 saved = c->attackNormalFrame;
                 c->attackNormalFrame = c->attackNearFrame;
                 MsGetMoveTargetPos(id, c, 0xC, pos1, 0);
                 c->attackNormalFrame = saved;
-                if ((double)MsPointLen2D(pos0, pos1) < 0.2) {
+                if (MsPointLen2D(pos0, pos1) < 0.2) {
                     ret = 1;
                 }
             }
