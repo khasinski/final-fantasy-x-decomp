@@ -27,29 +27,36 @@ extern const char g_AtelTraceSgSetPlayerDone[];
 #define ATEL_TRACE(args...) ((void)0)
 #endif
 
-Chr *TkCh_Allocate2(int id, int v);
+/* AtelSetPos and AtelSetPos3d can reset the previous position too. */
+enum { POSITION_NORMAL, POSITION_RESET_PREVIOUS };
+enum { MODEL_ATTACHMENT_SLOTS = 2 };
+
+enum ModelLoadPhase {
+    MODEL_WAIT_BIND,
+    MODEL_WAIT_IO,
+    MODEL_READ_GROUP,
+    MODEL_WAIT_GROUP,
+    MODEL_WAIT_DATA
+};
+
+Chr *TkCh_Allocate2(int modelId, int actorId);
 
 s32 Native_0007_ChrDetachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    s32 v = AtelPopStackInteger(a, ctx);
+    s32 slot = AtelPopStackInteger(a, ctx);
 
-    AtelBindElemOff(a, v);
+    AtelBindElemOff(a, slot);
     return 1;
 }
 
 s32 Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    s32 _cond;
-    s32 temp_20;
-    s32 var_17;
-    s32 var_6;
-    u16 temp_5;
-    u8 temp_3;
+    s32 disposeData = AtelPopStackInteger(a, ctx);
+    s32 slot;
+    u16 modelId;
 
-    temp_20 = AtelPopStackInteger(a, ctx);
-    temp_3 = a->bindingType;
-    switch (temp_3) {
+    switch (a->bindingType) {
     case ATEL_BIND_NONE:
-    case 3:
+    case 3: /* Only a binding ID is stored by Native_0003_WorkerSetType3. */
         break;
     case ATEL_BIND_GROUP:
     case ATEL_BIND_DOBJ:
@@ -57,18 +64,18 @@ s32 Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         break;
     case ATEL_BIND_CHARACTER:
         if (a->character != 0) {
-            for (var_17 = 0; var_17 < 2; var_17++) {
-                AtelPushStackInteger(a, ctx, var_17);
+            for (slot = 0; slot < MODEL_ATTACHMENT_SLOTS; slot++) {
+                AtelPushStackInteger(a, ctx, slot);
                 Native_0007_ChrDetachModel(a, op, ctx);
             }
             ATEL_TRACE(g_AtelTraceChDispose, a->id, a->character);
             TkCh_Dispose(a->character);
             ATEL_TRACE(g_AtelTraceChDisposeDone);
-            a->flags38.raw &= ~0x10;
-            if (temp_20 != 0) {
-                ChN_DataDispose((s32) a->bindingId, 0);
-                temp_5 = a->bindingId;
-                printf(g_AtelChNDataDisposeFmt, temp_5, temp_5);
+            a->flags38.raw &= ~ATEL_BIND_EFFECT;
+            if (disposeData != 0) {
+                ChN_DataDispose(a->bindingId, 0);
+                modelId = a->bindingId;
+                printf(g_AtelChNDataDisposeFmt, modelId, modelId);
             }
             a->character = 0;
         }
@@ -105,10 +112,10 @@ s32 Native_0001_SetModel(Actor *actor, AtelOpState *op, ScriptCtx *script)
     ATEL_TRACE(g_AtelTraceChSoundSetId, actor->config.bytes.soundId);
     Ch_SetDirF(actor->character, state->moveYaw);
     Ch_SetRot(actor->character, state->moveYaw);
-    actor->bindingId = (u16) resource;
+    actor->bindingId = resource;
     actor->bindingType = ATEL_BIND_CHARACTER;
-    AtelSetPos3d(actor, 0, state->x, state->y, state->z);
-    if (game->controllerId == 0)
+    AtelSetPos3d(actor, POSITION_NORMAL, state->x, state->y, state->z);
+    if (game->controllerId == ATEL_EVENT_CTRL)
     {
         if (actor->bindingType == ATEL_BIND_CHARACTER)
         {
@@ -118,19 +125,19 @@ s32 Native_0001_SetModel(Actor *actor, AtelOpState *op, ScriptCtx *script)
                 Ch_SoundSetId(actor->character, actor->config.bytes.soundId);
             }
         }
-        SndEventSetPcToActorFoot((s32) actor->config.bytes.soundId, (s32) actor->id);
+        SndEventSetPcToActorFoot(actor->config.bytes.soundId, actor->id);
     }
-    if (actor->flags38.raw & 0x20)
+    if (actor->flags38.raw & ATEL_BIND_EFFECT2_0)
     {
-        AtelBindEff2On(actor, 0);
+        AtelBindEff2On(actor, ATEL_EFFECT_WALK);
     }
-    if (actor->flags38.raw & 0x40)
+    if (actor->flags38.raw & ATEL_BIND_EFFECT2_1)
     {
-        AtelBindEff2On(actor, 1);
+        AtelBindEff2On(actor, ATEL_EFFECT_BREATH);
     }
-    if (actor->flags38.raw & 0x80)
+    if (actor->flags38.raw & ATEL_BIND_EFFECT2_2)
     {
-        AtelBindEff2On(actor, 2);
+        AtelBindEff2On(actor, ATEL_EFFECT_WATER);
     }
     return 0;
 }
@@ -143,24 +150,26 @@ s32 Native_0134_ChrLoadAlias(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 void Native_0203_ChrLoadModel(Actor *a, AtelOpState *out, ScriptCtx *ctx)
 {
     out->characterLoad.character = AtelPopStackInteger(a, ctx);
-    out->characterLoad.phase = 0;
+    out->characterLoad.phase = MODEL_WAIT_BIND;
 }
 
+/* Hold the bind mask from the first disc read until SetModel in the result
+ * handler. Ready stages fall through in the same interpreter tick. */
 s32 Native_0203_ChrLoadModel_Poll(Actor *a, AtelOpState *st)
 {
-    s32 r = 0;
-    SysVt *vt = GetCD();
-    s32 chr = st->characterLoad.character;
-    s32 state = st->characterLoad.phase;
+    s32 poll = 0;
+    SysVt *cd = GetCD();
+    s32 modelId = st->characterLoad.character;
+    s32 phase = st->characterLoad.phase;
 
-    switch (state) {
-    case 0:
+    switch (phase) {
+    case MODEL_WAIT_BIND:
         if (AtelGetBindMaskStatus() != 0) {
             break;
         }
-        state = 1;
-    case 1:
-        if (vt->f8(1) != 0) {
+        phase = MODEL_WAIT_IO;
+    case MODEL_WAIT_IO:
+        if (cd->f8(1) != 0) {
             break;
         }
         if (TkSndReportStatus() != 0) {
@@ -170,37 +179,37 @@ s32 Native_0203_ChrLoadModel_Poll(Actor *a, AtelOpState *st)
             break;
         }
         Atel_SetBindMask(a->id);
-    case 2:
-        ChN_ReadSystemMGRPstart(chr, 0);
-        state = 3;
-    case 3:
-        if (ChN_ReadSystemMGRPsync(chr, 0) == 1) {
+    case MODEL_READ_GROUP:
+        ChN_ReadSystemMGRPstart(modelId, 0);
+        phase = MODEL_WAIT_GROUP;
+    case MODEL_WAIT_GROUP:
+        if (ChN_ReadSystemMGRPsync(modelId, 0) == 1) {
             break;
         }
-        Ch_DataRead(chr);
-        state = 4;
-    case 4:
-        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
-        if (Ch_DataReadSync(chr) == 1) {
-            r = 0;
+        Ch_DataRead(modelId);
+        phase = MODEL_WAIT_DATA;
+    case MODEL_WAIT_DATA:
+        poll = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+        if (Ch_DataReadSync(modelId) == 1) {
+            poll = 0;
         }
         break;
     }
-    st->characterLoad.phase = state;
-    return r;
+    st->characterLoad.phase = phase;
+    return poll;
 }
 
 int Native_0203_ChrLoadModel_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int r;
+    int result;
 
-    AtelPushStackInteger(a, ctx, op->characterLoad.character); /* op was filled by Native_0203_ChrLoadModel (same opcode record) */
-    r = Native_0001_SetModel(a, op, ctx);
+    AtelPushStackInteger(a, ctx, op->characterLoad.character);
+    result = Native_0001_SetModel(a, op, ctx);
     Atel_ClearBindMask(a->id);
-    return r;
+    return result;
 }
 
 extern Chr *TkCh_Allocate(int id);
-extern void TkCh_BindToElem(int a, Chr *b, Chr *c, int d, int e);
+extern void TkCh_BindToElem(int modelId, Chr *attachment, Chr *owner, int elementId, int slot);
 
 s32 Native_0006_ChrAttachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int elementId = AtelPopStackInteger(a, ctx);
@@ -222,13 +231,13 @@ s32 Native_0006_ChrAttachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     character = TkCh_Allocate(modelId);
     {
         ActorAttachment *characters = a->attachments.bindings.entries;
-        ActorAttachment *elements = a->attachments.bindings.entries + 2;
+        ActorAttachment *elements = a->attachments.bindings.entries + MODEL_ATTACHMENT_SLOTS;
         characterEntry = &characters[slot];
         elementEntry = &elements[slot];
         characterEntry->character = character;
         elementEntry->value = elementId;
     }
-    Ch_SoundSetId(characterEntry->character, 0xF);
+    Ch_SoundSetId(characterEntry->character, ATEL_FOOT_DEFAULT);
     if (characterEntry->character != 0) {
         TkCh_BindToElem(a->bindingId, characterEntry->character, a->character, elementEntry->value, slot);
         Ch_SetGravMode(characterEntry->character, 0);
@@ -245,20 +254,20 @@ s32 Native_0006_ChrAttachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_0002_AttachCamera(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int n;
-    int m;
+    int cameraIndex;
+    int cameraKind;
 
-    AtelPopStackInteger(a, ctx);
-    n = AtelPopStackInteger(a, ctx);
-    m = AtelPopStackInteger(a, ctx);
+    AtelPopStackInteger(a, ctx); /* The third camera argument is ignored. */
+    cameraIndex = AtelPopStackInteger(a, ctx);
+    cameraKind = AtelPopStackInteger(a, ctx);
     Native_0005_WorkerDetach(a, op, ctx);
     a->bindingType = ATEL_BIND_CAMERA;
-    a->bindingId = m;
-    MsBindCamera(a, m, n);
-    if (m == 1) {
-        a->flags34.w |= 0x100000;
+    a->bindingId = cameraKind;
+    MsBindCamera(a, cameraKind, cameraIndex);
+    if (cameraKind == 1) {
+        a->flags34.w |= ATEL_CAMERA_ATTACHED;
     } else {
-        a->flags34.w &= ~0x100000;
+        a->flags34.w &= ~ATEL_CAMERA_ATTACHED;
     }
     AtelPushStackInteger(a, ctx, 2);
     Native_007f_SetTriggerMode(a, op, ctx);
@@ -293,10 +302,10 @@ s32 Native_0008_NoOp(void)
 
 float Native_0017_SetArriveRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    float v = AtelPopStackFloat(a, ctx);
+    float radius = AtelPopStackFloat(a, ctx);
 
-    AtelSetMoveArrivalRadius(a, a->slotIdx, v);
-    return v;
+    AtelSetMoveArrivalRadius(a, a->slotIdx, radius);
+    return radius;
 }
 
 Chr *Native_0009_ChrGetHandle(Actor *a)
@@ -321,18 +330,19 @@ int Native_0076_GetOwnWorkerType(Actor *a)
 
 sptr Native_000c_SgSetPlayer(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
-    sptr v = AtelPopStackInteger(a, ctx);
+    sptr character = AtelPopStackInteger(a, ctx);
 
-    ATEL_TRACE(g_AtelTraceSgSetPlayer, v);
-    Sg_SetPlayer((Chr *)v);
+    ATEL_TRACE(g_AtelTraceSgSetPlayer, character);
+    Sg_SetPlayer((Chr *)character);
     ATEL_TRACE(g_AtelTraceSgSetPlayerDone);
-    return v;
+    return character;
 }
 
 int Native_0012_SetPosXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    float z = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
 
-    AtelSetPos(a, 0, AtelPopStackFloat(a, ctx), x);
+    AtelSetPos(a, POSITION_NORMAL, x, z);
     return 0;
 }
 
@@ -344,14 +354,15 @@ int Native_0013_SetPosXYZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     z = AtelPopStackFloat(a, ctx);
     y = AtelPopStackFloat(a, ctx);
     x = AtelPopStackFloat(a, ctx);
-    AtelSetPos3d(a, 0, x, y, z);
+    AtelSetPos3d(a, POSITION_NORMAL, x, y, z);
     return 0;
 }
 
 int Native_0125_SetPosXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    float z = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
 
-    AtelSetPos(a, 1, AtelPopStackFloat(a, ctx), x);
+    AtelSetPos(a, POSITION_RESET_PREVIOUS, x, z);
     return 0;
 }
 
@@ -361,14 +372,15 @@ int Native_0126_SetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float y = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
 
-    AtelSetPos3d(a, 1, x, y, z);
+    AtelSetPos3d(a, POSITION_RESET_PREVIOUS, x, y, z);
     return 0;
 }
 
 int Native_0014_MoveTargetXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    float z = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
 
-    Atel_SetLevelVectorsXZ(a, AtelPopStackFloat(a, ctx), x);
+    Atel_SetLevelVectorsXZ(a, x, z);
     return 0;
 }
 
@@ -383,12 +395,16 @@ int Native_0015_MoveSetTarget(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_003b_MoveSetTargetWorker(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Atel_SetLevelTarget(a, AtelPopStackInteger(a, ctx));
+    int targetId = AtelPopStackInteger(a, ctx);
+
+    Atel_SetLevelTarget(a, targetId);
     return 0;
 }
 
 int Native_003c_TurnToWorker(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Atel_TurnToWorker(a, AtelPopStackInteger(a, ctx));
+    int targetId = AtelPopStackInteger(a, ctx);
+
+    Atel_TurnToWorker(a, targetId);
     return 0;
 }
 
