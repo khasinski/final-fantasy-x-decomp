@@ -105,9 +105,9 @@ void abmap_set_node_flags(u8 mask)
     }
 }
 
-void abmap_select_nodes_by_cost(int a, u8 mask)
+void abmap_select_nodes_by_cost(int levels, u8 mask)
 {
-    u32 lim = (a * ABM_COST_PER_LEVEL) & 0xFFFC;
+    u32 lim = (levels * ABM_COST_PER_LEVEL) & 0xFFFC;
     AbmNode *e = lpamng->nodes;
     int n = lpamng->nodeCount;
 
@@ -176,15 +176,15 @@ int AbmapCalcMoveCost(u16 id, u16 dist)
     return 0;
 }
 
-void AbmapCalcMoveCosts(u16 id, u16 n, int bit)
+void AbmapCalcMoveCosts(u16 start, u16 levels, int player)
 {
     abmap_set_node_costs(0xFFFF);
     abmap_mask_link_flags(~(ABM_LINK_VISITING | ABM_LINK_BLOCKED | ABM_LINK_REACHABLE | ABM_LINK_PENDING));
     AbmapFlagConnectedLinks(ABM_LINK_BLOCKED);
-    g_AbmapMoveCostLimit = n * ABM_COST_PER_LEVEL;
-    g_AbmapMoveTraversedBit = 1 << bit;
+    g_AbmapMoveCostLimit = levels * ABM_COST_PER_LEVEL;
+    g_AbmapMoveTraversedBit = 1 << player;
     g_AbmapMoveLinkCost = 0;
-    AbmapCalcMoveCost(id, 0);
+    AbmapCalcMoveCost(start, 0);
 }
 
 /* Walk downhill from cur until *out is the first link from start. */
@@ -226,7 +226,7 @@ void abmap_store_save_and_para(void)
     abmap_update_all_para();
 }
 
-int AbmapItemEffectAtNode(int ch, int idx, int id);
+int AbmapItemEffectAtNode(int player, int nodeIndex, int itemId);
 int abmap_para_get_special(int action, int nodeIndex, int player);
 void abmap_get_panel(int ch, int idx);
 
@@ -255,62 +255,62 @@ typedef struct {
 
 extern EiArr7 g_EiAbmParaChrIds;
 
-void eiAbmParaGet(int a)
+void eiAbmParaGet(int player)
 {
     int i;
-    EiArr7 tbl = g_EiAbmParaChrIds;
+    EiArr7 characters = g_EiAbmParaChrIds;
     u8 *out;
-    s64 s0 = 0;
-    s64 s1 = 0;
-    int b0 = 0;
-    int b1 = 0;
-    int b2 = 0;
-    int b3 = 0;
-    int b4 = 0;
-    int b5 = 0;
-    int b6 = 0;
-    int b7 = 0;
-    SphereGridBonuses *dst = MsGetAbilityMap(tbl.v[a]);
+    s64 hpUnits = 0;
+    s64 mpUnits = 0;
+    int strength = 0;
+    int defense = 0;
+    int magic = 0;
+    int magicDefense = 0;
+    int agility = 0;
+    int luck = 0;
+    int evasion = 0;
+    int accuracy = 0;
+    SphereGridBonuses *dst = MsGetAbilityMap(characters.v[player]);
     SaveSphereGrid *save = (SaveSphereGrid *)MsGetSaveAbilityMap();
 
     for (i = 0; i < 0x400; i++) {
-        if ((save->nodes[i].activatedBy >> a) & 1) {
+        if ((save->nodes[i].activatedBy >> player) & 1) {
             AbmNodeParam *ent = abmap_get_node_param(save->nodes[i].content, &out);
             u16 f = ent->flags;
 
-            if (f & 1) b0 += ent->amount;
-            if (f & 2) b1 += ent->amount;
-            if (f & 4) b2 += ent->amount;
-            if (f & 8) b3 += ent->amount;
-            if (f & 0x10) b4 += ent->amount;
-            if (f & 0x20) b5 += ent->amount;
-            if (f & 0x40) b6 += ent->amount;
-            if (f & 0x80) b7 += ent->amount;
-            if (f & 0x100) s0 += ent->amount;
-            if (f & 0x200) s1 += ent->amount;
-            MsAbilityMapSetCommand(tbl.v[a], ent->commandId);
+            if (f & 1) strength += ent->amount;
+            if (f & 2) defense += ent->amount;
+            if (f & 4) magic += ent->amount;
+            if (f & 8) magicDefense += ent->amount;
+            if (f & 0x10) agility += ent->amount;
+            if (f & 0x20) luck += ent->amount;
+            if (f & 0x40) evasion += ent->amount;
+            if (f & 0x80) accuracy += ent->amount;
+            if (f & 0x100) hpUnits += ent->amount;
+            if (f & 0x200) mpUnits += ent->amount;
+            MsAbilityMapSetCommand(characters.v[player], ent->commandId);
         }
     }
-    if (s0 > 0xFFFFFFFF) s0 = 0xFFFFFFFF;
-    if (s1 > 0xFFFFFFFF) s1 = 0xFFFFFFFF;
-    if (b0 > 0xFF) b0 = 0xFF;
-    if (b1 > 0xFF) b1 = 0xFF;
-    if (b2 > 0xFF) b2 = 0xFF;
-    if (b3 > 0xFF) b3 = 0xFF;
-    if (b4 > 0xFF) b4 = 0xFF;
-    if (b5 > 0xFF) b5 = 0xFF;
-    if (b6 > 0xFF) b6 = 0xFF;
-    if (b7 > 0xFF) b7 = 0xFF;
-    dst->hpUnits = s0;
-    dst->mpUnits = s1;
-    dst->stats[0] = b0;
-    dst->stats[1] = b1;
-    dst->stats[2] = b2;
-    dst->stats[3] = b3;
-    dst->stats[4] = b4;
-    dst->stats[5] = b5;
-    dst->stats[6] = b6;
-    dst->stats[7] = b7;
+    if (hpUnits > 0xFFFFFFFF) hpUnits = 0xFFFFFFFF;
+    if (mpUnits > 0xFFFFFFFF) mpUnits = 0xFFFFFFFF;
+    if (strength > 0xFF) strength = 0xFF;
+    if (defense > 0xFF) defense = 0xFF;
+    if (magic > 0xFF) magic = 0xFF;
+    if (magicDefense > 0xFF) magicDefense = 0xFF;
+    if (agility > 0xFF) agility = 0xFF;
+    if (luck > 0xFF) luck = 0xFF;
+    if (evasion > 0xFF) evasion = 0xFF;
+    if (accuracy > 0xFF) accuracy = 0xFF;
+    dst->hpUnits = hpUnits;
+    dst->mpUnits = mpUnits;
+    dst->stats[0] = strength;
+    dst->stats[1] = defense;
+    dst->stats[2] = magic;
+    dst->stats[3] = magicDefense;
+    dst->stats[4] = agility;
+    dst->stats[5] = luck;
+    dst->stats[6] = evasion;
+    dst->stats[7] = accuracy;
 }
 
 void abmap_update_all_para(void)
@@ -347,43 +347,43 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
 {
     float v0[4];
     float v1[4];
-    float a0;
-    float a1;
-    float da;
-    float l0;
-    float l1;
+    float startAngle;
+    float endAngle;
+    float delta;
+    float startRadius;
+    float endRadius;
     s16 idx;
 
     v0[0] = p0[0] - center[0];
     v0[1] = p0[1] - center[1];
     v0[2] = 0;
     v0[3] = 1.0f;
-    a0 = atan2f(v0[1], v0[0]);
+    startAngle = atan2f(v0[1], v0[0]);
 
     v1[0] = p1[0] - center[0];
     v1[1] = p1[1] - center[1];
     v1[2] = 0;
     v1[3] = 1.0f;
-    a1 = atan2f(v1[1], v1[0]);
+    endAngle = atan2f(v1[1], v1[0]);
 
-    VU0_ABM_NORMALIZE_XYZ(l0, v0);
-    VU0_ABM_NORMALIZE_XYZ(l1, v1);
+    VU0_ABM_NORMALIZE_XYZ(startRadius, v0);
+    VU0_ABM_NORMALIZE_XYZ(endRadius, v1);
 
-    da = a1 - a0;
-    if (a1 >= a0) {
-        if (da > 3.1415927f) {
-            da -= 6.2831855f;
+    delta = endAngle - startAngle;
+    if (endAngle >= startAngle) {
+        if (delta > 3.1415927f) {
+            delta -= 6.2831855f;
         }
     } else {
-        if (da < -3.1415927f) {
-            da += 6.2831855f;
+        if (delta < -3.1415927f) {
+            delta += 6.2831855f;
         }
     }
-    a0 += da * t;
-    l0 += (l1 - l0) * t;
-    idx = (s16)(s32)(a0 * 32768.0f / 3.1415927f);
-    out[0] = eff_sin_t[((u16)(idx + 0x4000)) >> 4] * l0 + center[0];
-    out[1] = eff_sin_t[((u16)idx) >> 4] * l0 + center[1];
+    startAngle += delta * t;
+    startRadius += (endRadius - startRadius) * t;
+    idx = (s16)(s32)(startAngle * 32768.0f / 3.1415927f);
+    out[0] = eff_sin_t[((u16)(idx + 0x4000)) >> 4] * startRadius + center[0];
+    out[1] = eff_sin_t[((u16)idx) >> 4] * startRadius + center[1];
     out[2] = center[2];
     out[3] = 1.0f;
 }
@@ -433,12 +433,12 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     float v1[4];
     float t0[4];
     float t1[4];
-    float a0;
-    float a1;
-    float da;
-    float a;
-    float l0;
-    float l1;
+    float startAngle;
+    float endAngle;
+    float delta;
+    float angle;
+    float startRadius;
+    float endRadius;
     float rad;
     float step;
     float rstep;
@@ -449,42 +449,42 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     float *q;
     float *nq;
     float nx, ny, nnx, nny;
-    float dd;
+    float arc;
     u32 dummy;
 
     v0[0] = p0[0] - center[0];
     v0[1] = p0[1] - center[1];
     v0[2] = 0;
     v0[3] = 1.0f;
-    a0 = atan2f(v0[1], v0[0]);
+    startAngle = atan2f(v0[1], v0[0]);
 
     v1[0] = p1[0] - center[0];
     v1[1] = p1[1] - center[1];
     v1[2] = 0;
     v1[3] = 1.0f;
-    a1 = atan2f(v1[1], v1[0]);
+    endAngle = atan2f(v1[1], v1[0]);
 
-    VU0_ABM_NORMALIZE_XYZ(l0, v0);
-    VU0_ABM_NORMALIZE_XYZ(l1, v1);
+    VU0_ABM_NORMALIZE_XYZ(startRadius, v0);
+    VU0_ABM_NORMALIZE_XYZ(endRadius, v1);
 
-    da = a1 - a0;
-    if (a1 >= a0) {
-        if (da > 3.1415927f) {
-            da -= 6.2831855f;
+    delta = endAngle - startAngle;
+    if (endAngle >= startAngle) {
+        if (delta > 3.1415927f) {
+            delta -= 6.2831855f;
         }
     } else {
-        if (da < -3.1415927f) {
-            da += 6.2831855f;
+        if (delta < -3.1415927f) {
+            delta += 6.2831855f;
         }
     }
-    if (da > 0.0f) {
-        a = a0 + r0 / l0;
-        dd = da - r0 / l0 - r1 / l1;
+    if (delta > 0.0f) {
+        angle = startAngle + r0 / startRadius;
+        arc = delta - r0 / startRadius - r1 / endRadius;
     } else {
-        a = a0 - r0 / l0;
-        dd = da + r0 / l0 + r1 / l1;
+        angle = startAngle - r0 / startRadius;
+        arc = delta + r0 / startRadius + r1 / endRadius;
     }
-    len = dd * (l0 + l1);
+    len = arc * (startRadius + endRadius);
     if (len < 0.0f) {
         len = -len;
     }
@@ -501,16 +501,16 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     pts[n][0] = p1[0];
     pts[n][1] = p1[1];
     n--;
-    step = dd * rstep;
-    rstep = rstep * (l1 - l0);
+    step = arc * rstep;
+    rstep = rstep * (endRadius - startRadius);
     i = n;
     *cnt = i;
-    rad = l0;
+    rad = startRadius;
     q = pts[1];
     do {
         i--;
-        idx = (s16)(s32)(a * 32768.0f / 3.1415927f);
-        a += step;
+        idx = (s16)(s32)(angle * 32768.0f / 3.1415927f);
+        angle += step;
         q[0] = eff_sin_t[((u16)(idx + 0x4000)) >> 4] * rad + center[0];
         q[1] = eff_sin_t[((u16)idx) >> 4] * rad + center[1];
         rad += rstep;
@@ -591,9 +591,9 @@ void abmap_reset_link_points(void)
     AbmapCalcLinkPoints();
 }
 
-float abmap_get_icon_radius(int a)
+float abmap_get_icon_radius(int parameterId)
 {
-    s16 v = lpamng->icons[a].width;
+    s16 v = lpamng->icons[parameterId].width;
 
     return (v >> 1) + 3.0f;
 }
@@ -603,7 +603,7 @@ float AbmapNodeRadius(int i)
     return abmap_get_icon_radius(lpamng->nodes[i].parameterId);
 }
 
-AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
+AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f40, int color0, int color1, int color2)
 {
     AbmGridPoint *p = &lpamng->points[i];
     AbmNode *e = &lpamng->nodes[idx];
@@ -618,10 +618,10 @@ AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
     p->z = 0;
     p->w = 1.0f;
     p->radius = AbmapNodeRadius(idx);
-    p->f40 = f;
-    p->initialColors[0] = a2;
-    p->initialColors[1] = a3;
-    p->initialColors[2] = a4;
+    p->f40 = f40;
+    p->initialColors[0] = color0;
+    p->initialColors[1] = color1;
+    p->initialColors[2] = color2;
     p->placement = 0;
     if (i < 7) {
 #ifdef FFX_ABM_FIXED_TAGS
@@ -958,12 +958,12 @@ void AbmapPlyTagRect(AbmGridPoint *obj, AbmTagRect *out)
 }
 #endif
 
-int AbmapRangesOverlap(float a, float b, float c, float d) {
-    if (a < c) {
-        return c <= b;
+int AbmapRangesOverlap(float minA, float maxA, float minB, float maxB) {
+    if (minA < minB) {
+        return minB <= maxA;
     }
-    if (c < a) {
-        return a <= d;
+    if (minB < minA) {
+        return minA <= maxB;
     }
     return 1;
 }
@@ -1307,7 +1307,7 @@ void AbmapSetupKindShapes(void)
     int i;
     int j;
     u8 *out;
-    int c16 = 0x10;
+    int fallbackSize = 0x10;
 
     for (i = 0; i < ABM_ICON_COUNT; i++) {
         AbmNodeIcon *dst = &lpamng->icons[i];
@@ -1326,8 +1326,8 @@ void AbmapSetupKindShapes(void)
             dst->width = (v[6] - v[0]) >> 4;
             dst->height = (v[7] - v[1]) >> 4;
         } else {
-            dst->width = c16;
-            dst->height = c16;
+            dst->width = fallbackSize;
+            dst->height = fallbackSize;
         }
         if (dst->width < 0x18) {
             anim = &g_AbmapNodeHighlightShapeSmall;
