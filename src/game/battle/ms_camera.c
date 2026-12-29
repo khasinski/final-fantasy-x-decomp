@@ -14,9 +14,9 @@
 #include "ffx/yi_image.h"
 #include "ffx/battle_fx_ext.h"
 
-void MsScreenInit(int a, int b) {
-    g_MsScreenWidth = a;
-    g_MsScreenHeight = b;
+void MsScreenInit(int width, int height) {
+    g_MsScreenWidth = width;
+    g_MsScreenHeight = height;
 }
 
 extern float g_MsCameraOverrideDepth;
@@ -465,37 +465,37 @@ int MsCameraIsCurrentID(int a) {
 }
 
 /* Camera handle: (owner << 24) + (kind << 16) + (slot << 8) + camera */
-int MsCameraGet(int a, int b, int c)
+int MsCameraGet(int owner, int camera, int kind)
 {
     int i, j, k, id;
     int base;
 
-    c &= 0xF;
-    if (c == 0 || b < 0 || b >= 3) {
+    kind &= 0xF;
+    if (kind == 0 || camera < 0 || camera >= 3) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        int mid, hi;
+        int slotKind, slotOwner;
 
-        id = g_MsCameras[b].slot[i].id;
-        mid = ((id & 0xFF0000) >> 16) & 0xF;
-        hi = (u32)(id & 0xFF000000) >> 24;
-        if (a == hi && c == mid && b == (id & 0xFF)) {
+        id = g_MsCameras[camera].slot[i].id;
+        slotKind = ((id & 0xFF0000) >> 16) & 0xF;
+        slotOwner = (u32)(id & 0xFF000000) >> 24;
+        if (owner == slotOwner && kind == slotKind && camera == (id & 0xFF)) {
             return id;
         }
     }
-    base = (a << 24) + b;
+    base = (owner << 24) + camera;
     for (i = 0; i < 4; i++) {
-        if ((((g_MsCameras[b].slot[i].id & 0xFF0000) >> 16) & 0xF) == 0) {
-            k = MsCameraFindTopSlot(b);
-            id = base + ((i << 8) + (c << 16));
-            g_MsCameras[b].slot[i].id = id;
-            g_MsCameras[b].slot[i].disabled = 0;
-            g_MsCameras[b].slot[i].priorityOffset = 0;
+        if ((((g_MsCameras[camera].slot[i].id & 0xFF0000) >> 16) & 0xF) == 0) {
+            k = MsCameraFindTopSlot(camera);
+            id = base + ((i << 8) + (kind << 16));
+            g_MsCameras[camera].slot[i].id = id;
+            g_MsCameras[camera].slot[i].disabled = 0;
+            g_MsCameras[camera].slot[i].priorityOffset = 0;
             if (k != i) {
-                g_MsCameras[b].slotParams[i] = g_MsCameras[b].slotParams[k];
+                g_MsCameras[camera].slotParams[i] = g_MsCameras[camera].slotParams[k];
                 for (j = 0; j < 2; j++) {
-                    MsCameraTrack *rec = &g_MsCameras[b].rec[j];
+                    MsCameraTrack *rec = &g_MsCameras[camera].rec[j];
                     MsCameraArea *dst = &rec->area[i];
                     MsCameraArea *src = &rec->area[k];
 
@@ -931,7 +931,7 @@ void MsCameraAtelFocus(MsCameraTrack *rec, MsCameraArea *area) {
     rec->f6C = 0.0f;
 }
 
-void MsCameraSetAimPolar(int h, int which, float f0, float f1, float f2, float f3, float f4, float f5)
+void MsCameraSetAimPolar(int h, int which, float x, float z, float pitch, float pitchDivisor, float radius, float radiusDivisor)
 {
     MsCameraTrack *rec;
     MsCameraArea *area;
@@ -943,12 +943,12 @@ void MsCameraSetAimPolar(int h, int which, float f0, float f1, float f2, float f
         area = &rec->area[(h & 0xFF00) >> 8];
         area->polar = 1;
         area->mode = 4;
-        area->v30[0] = f0;
-        area->v30[2] = f1;
-        area->v40[1] = f2;
-        area->v40[2] = f4;
-        area->v50[1] = f3;
-        area->v50[2] = f5;
+        area->v30[0] = x;
+        area->v30[2] = z;
+        area->v40[1] = pitch;
+        area->v40[2] = radius;
+        area->v50[1] = pitchDivisor;
+        area->v50[2] = radiusDivisor;
         area->fadeSkipMask = 0;
         r = MsCameraGetID(h);
         if (r == h) {
@@ -974,7 +974,7 @@ void MsCameraAimPolar(MsCameraTrack *rec, MsCameraArea *area) {
     rec->f6C = 0.0f;
 }
 
-void MsCameraSetAimPolar2(int h, int which, int mode, float f0, float f1, float f2, float f3, float f4, float f5)
+void MsCameraSetAimPolar2(int h, int which, int mode, float x, float y, float z, float pitchDivisor, float radius, float radiusDivisor)
 {
     MsCameraTrack *rec;
     MsCameraArea *area;
@@ -990,12 +990,12 @@ void MsCameraSetAimPolar2(int h, int which, int mode, float f0, float f1, float 
         } else {
             area->mode = 5;
         }
-        area->v30[0] = f0;
-        area->v30[1] = f1;
-        area->v30[2] = f2;
-        area->v40[2] = f4;
-        area->v50[1] = f3;
-        area->v50[2] = f5;
+        area->v30[0] = x;
+        area->v30[1] = y;
+        area->v30[2] = z;
+        area->v40[2] = radius;
+        area->v50[1] = pitchDivisor;
+        area->v50[2] = radiusDivisor;
         if (MsCameraGetID(h) == h) {
             if (mode) {
                 MsCameraAimPolar3(rec, area);
@@ -1139,25 +1139,25 @@ void MsCameraSetFocusList(int id, int which, int flags, ScriptSpline *obj, float
 
 typedef struct {
     float x, y, z, w;
-    float a, b, c, d;
-    float e;
+    float yaw, pitch, radius, cost;
+    float heightOffset;
     u8 pad[0xC];
-} CamPt30;
+} CameraFocusPoint;
 
 typedef struct {
     int count;
     u8 pad4[0xC];
-    CamPt30 pts[1];
-} CamPtList;
+    CameraFocusPoint pts[1];
+} CameraFocusList;
 
 void MsCameraFocusWeights(MsCameraTrack *rec, MsCameraArea *area)
 {
-    CamPtList *list = (CamPtList *)area->obj;
-    CamPt30 *p = list->pts;
+    CameraFocusList *list = (CameraFocusList *)area->obj;
+    CameraFocusPoint *p = list->pts;
     int count = list->count;
     u8 flags = area->focusFlags;
     float total = 0.0f;
-    float s3, s0, s1, s2, wsum;
+    float height, yaw, pitch, radius, wsum;
     int i;
 
     if (flags & 1) {
@@ -1167,8 +1167,8 @@ void MsCameraFocusWeights(MsCameraTrack *rec, MsCameraArea *area)
             float dz = (flags & 8) ? 0.0f : (rec->v30[2] - p->z);
             float dist = sqrtf(dx * dx + dy * dy + dz * dz) + 1.0;
 
-            p->d = (dist * dist) / p->w;
-            total += p->d;
+            p->cost = (dist * dist) / p->w;
+            total += p->cost;
         }
     } else {
         for (i = 0; i < count; i++, p++) {
@@ -1177,29 +1177,29 @@ void MsCameraFocusWeights(MsCameraTrack *rec, MsCameraArea *area)
             float dz = (flags & 8) ? 0.0f : (rec->v30[2] - p->z);
             float dist = sqrtf(dx * dx + dy * dy + dz * dz) + 1.0;
 
-            p->d = dist / p->w;
-            total += p->d;
+            p->cost = dist / p->w;
+            total += p->cost;
         }
     }
-    p = ((CamPtList *)area->obj)->pts;
+    p = ((CameraFocusList *)area->obj)->pts;
     wsum = 0.0f;
-    s0 = 0.0f;
-    s1 = 0.0f;
-    s2 = 0.0f;
-    s3 = 0.0f;
+    yaw = 0.0f;
+    pitch = 0.0f;
+    radius = 0.0f;
+    height = 0.0f;
     for (i = 0; i < count; i++, p++) {
-        float w = total / p->d;
+        float w = total / p->cost;
 
-        s0 += w * p->a;
-        s1 += w * p->b;
-        s2 += w * p->c;
-        s3 += w * p->e;
+        yaw += w * p->yaw;
+        pitch += w * p->pitch;
+        radius += w * p->radius;
+        height += w * p->heightOffset;
         wsum += w;
     }
-    rec->v60[0] = s0 / wsum + area->v40[0];
-    rec->v60[1] = s1 / wsum;
-    rec->v60[2] = s2 / wsum;
-    rec->f6C = s3 / wsum;
+    rec->v60[0] = yaw / wsum + area->v40[0];
+    rec->v60[1] = pitch / wsum;
+    rec->v60[2] = radius / wsum;
+    rec->f6C = height / wsum;
 }
 
 void MsCameraSetTargetPolar(int id, int which, int flags, ScriptSpline *obj, float y, float x, float z) {
@@ -1658,20 +1658,20 @@ void MsCameraResetDirVector(int id, int which) {
     }
 }
 
-void MsCameraSetScale(s32 arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4, float fparg5) {
+void MsCameraSetScale(s32 handle, float x, float y, float z, float scaleX, float scaleY, float scaleZ) {
     MsCameraState *cam;
     s32 id;
 
-    id = MsCameraGetID(arg0);
-    if (id == arg0) {
+    id = MsCameraGetID(handle);
+    if (id == handle) {
         cam = &g_MsCameras[id & 0xFF];
         cam->fC92 = 1;
-        cam->v20[0] = fparg3;
-        cam->v20[1] = fparg4;
-        cam->v20[2] = fparg5;
-        cam->v10[0] = fparg0;
-        cam->v10[1] = fparg1;
-        cam->v10[2] = fparg2;
+        cam->v20[0] = scaleX;
+        cam->v20[1] = scaleY;
+        cam->v20[2] = scaleZ;
+        cam->v10[0] = x;
+        cam->v10[1] = y;
+        cam->v10[2] = z;
     }
 }
 
@@ -1752,8 +1752,8 @@ void *MsGetCameraMatrix(void) {
     return ms_camera_matrix;
 }
 
-void MsCopyCameraMatrix(void *a0) {
-    sceVu0CopyMatrix(a0, ms_camera_matrix);
+void MsCopyCameraMatrix(void *dst) {
+    sceVu0CopyMatrix(dst, ms_camera_matrix);
 }
 
 void Cam_GetPos(u32 id, int which, float *x, float *y, float *z) {
@@ -1820,17 +1820,17 @@ ScriptSpline *MsCameraGetSplineAddress(int side)
     return area->obj;
 }
 
-void MsSetCameraMatrix(float f, s32 a, void *b, void *c, void *d, void *e) {
-    s32 temp_4;
+void MsSetCameraMatrix(float depth, s32 flags, void *screen, void *camera, void *lookAt, void *eye) {
+    s32 enabled;
 
-    temp_4 = a & 1;
-    g_MsCameraMatrixOverride = temp_4;
-    if (temp_4 != 0) {
-        sceVu0CopyMatrix(g_ScreenMatrix, b);
-        sceVu0CopyMatrix(ms_camera_matrix, c);
-        MMI_COPY_VEC_T0(&g_MsCameraOverridePoints[0], d);
-        MMI_COPY_VEC_T0(&g_MsCameraOverridePoints[1], e);
-        g_MsCameraOverrideDepth = f;
+    enabled = flags & 1;
+    g_MsCameraMatrixOverride = enabled;
+    if (enabled != 0) {
+        sceVu0CopyMatrix(g_ScreenMatrix, screen);
+        sceVu0CopyMatrix(ms_camera_matrix, camera);
+        MMI_COPY_VEC_T0(&g_MsCameraOverridePoints[0], lookAt);
+        MMI_COPY_VEC_T0(&g_MsCameraOverridePoints[1], eye);
+        g_MsCameraOverrideDepth = depth;
     }
 }
 
@@ -1894,16 +1894,16 @@ void MsEffectCameraInit(void) {
     g_MsEffectCameraUp.f[1] = -1.0f;
 }
 
-void MsEffectCameraSet(float *pos, float *at, float a, float b) {
+void MsEffectCameraSet(float *lookAt, float *eye, float depth, float roll) {
     ms_effect_camera_flag = 1;
-    if (pos != 0) {
-        MMI_COPY_VEC_T0(&g_MsEffectCameraLookAt, pos);
+    if (lookAt != 0) {
+        MMI_COPY_VEC_T0(&g_MsEffectCameraLookAt, lookAt);
     }
-    if (at != 0) {
-        MMI_COPY_VEC_T0(&g_MsEffectCameraEye, at);
+    if (eye != 0) {
+        MMI_COPY_VEC_T0(&g_MsEffectCameraEye, eye);
     }
-    g_MsEffectCameraDepth = a;
-    g_MsEffectCameraRoll = b;
+    g_MsEffectCameraDepth = depth;
+    g_MsEffectCameraRoll = roll;
 }
 
 void MsEffectCameraReset(void) {
@@ -2018,27 +2018,27 @@ void Cam_SetScreenCameraNo(u32 i, int v) {
     }
 }
 
-void MsSetScreenData(u32 idx, int a1, int a2, int a3, int a4, int a5, int unused) {
+void MsSetScreenData(u32 idx, int x, int y, int width, int height, int drawTarget, int unused) {
     if (idx < 3) {
         MsScreen *p = &ms_screen[idx];
 
-        p->base[0][0] = a1;
-        p->base[0][1] = a2;
-        p->base[0][2] = a3;
-        p->base[0][3] = a4;
+        p->base[0][0] = x;
+        p->base[0][1] = y;
+        p->base[0][2] = width;
+        p->base[0][3] = height;
         MMI_COPY_VEC_T0(p->current[0], p->base[0]);
-        p->wC4 = a5;
+        p->wC4 = drawTarget;
     }
 }
 
-void MsSetDrawData(u32 idx, int a1, int a2, int a3, int a4) {
+void MsSetDrawData(u32 idx, int x, int y, int width, int height) {
     if (idx < 3) {
         MsScreen *p = &ms_screen[idx];
 
-        p->base[1][0] = a1;
-        p->base[1][1] = a2;
-        p->base[1][2] = a3;
-        p->base[1][3] = a4;
+        p->base[1][0] = x;
+        p->base[1][1] = y;
+        p->base[1][2] = width;
+        p->base[1][3] = height;
         MMI_COPY_VEC_T0(p->current[1], p->base[1]);
     }
 }
@@ -2163,28 +2163,29 @@ void *MsGetScreenMatrix(void) {
     return g_ScreenMatrix;
 }
 
-void MsCopyScreenMatrix(void *a0) {
-    sceVu0CopyMatrix(a0, g_ScreenMatrix);
+void MsCopyScreenMatrix(void *dst) {
+    sceVu0CopyMatrix(dst, g_ScreenMatrix);
 }
 
-void MsSetScreen(s32 arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4, float fparg5, float fparg6, float fparg7, float arg_sp0) {
+void MsSetScreen(s32 index, float depth, float scaleX, float scaleY, float originX, float originY,
+                 float minZ, float maxZ, float nearPlane, float farPlane) {
     MsScreen *scr;
-    float temp_f1;
+    float range;
 
-    if (arg0 < 3) {
-        scr = &ms_screen[arg0];
-        scr->f00 = fparg5;
-        scr->f04 = fparg6;
-        scr->f08 = fparg7;
-        temp_f1 = -fparg7 + arg_sp0;
-        scr->f28 = ((-fparg6 * fparg7) + (fparg5 * arg_sp0)) / temp_f1;
-        scr->f18 = (arg_sp0 * fparg7 * (-fparg5 + fparg6)) / temp_f1;
-        scr->f1C = fparg0;
-        scr->f10 = fparg1;
-        scr->f14 = fparg2;
-        scr->f20 = fparg3;
-        scr->f24 = fparg4;
-        scr->f0C = arg_sp0;
+    if (index < 3) {
+        scr = &ms_screen[index];
+        scr->f00 = minZ;
+        scr->f04 = maxZ;
+        scr->f08 = nearPlane;
+        range = -nearPlane + farPlane;
+        scr->f28 = ((-maxZ * nearPlane) + (minZ * farPlane)) / range;
+        scr->f18 = (farPlane * nearPlane * (-minZ + maxZ)) / range;
+        scr->f1C = depth;
+        scr->f10 = scaleX;
+        scr->f14 = scaleY;
+        scr->f20 = originX;
+        scr->f24 = originY;
+        scr->f0C = farPlane;
     }
 }
 
@@ -2211,8 +2212,9 @@ void MsScreenFocusResetAll(void) {
     Sg_EnFocus(0);
 }
 
-int MsGetChrBit(int a, int b, int c, int d);
-void MsCameraSetBtl(u32 h, int which, int a2, int mode, int a4, int a5, float f0, float f1, float f2, float f3) {
+int MsGetChrBit(int id, int kind, int dead, int all);
+void MsCameraSetBtl(u32 h, int which, int actor, int mode, int firstTarget, int secondTarget,
+                    float heightScale, float yawOffset, float pitch, float distanceFactor) {
     if (MsCameraIDcheck(h) != 0) {
         /* Signed shift in the original slot lookup. */
         int sub = (int)(h & 0xFF00) >> 8;
@@ -2251,20 +2253,20 @@ void MsCameraSetBtl(u32 h, int which, int a2, int mode, int a4, int a5, float f0
             area->polar = 1;
             break;
         }
-        area->targetIds[0] = a4;
-        area->targetIds[1] = a5;
+        area->targetIds[0] = firstTarget;
+        area->targetIds[1] = secondTarget;
         if (((h >> 16) & 0xF) == 5) {
-            area->targetBits[0] = MsGetChrBit(a2, a4, 1, 1);
-            area->targetBits[1] = MsGetChrBit(a2, a5, 1, 1);
+            area->targetBits[0] = MsGetChrBit(actor, firstTarget, 1, 1);
+            area->targetBits[1] = MsGetChrBit(actor, secondTarget, 1, 1);
         } else {
-            area->targetBits[0] = a4;
-            area->targetBits[1] = a5;
+            area->targetBits[0] = firstTarget;
+            area->targetBits[1] = secondTarget;
         }
-        area->v50[3] = f0;
+        area->v50[3] = heightScale;
         if (mode != 0) {
-            area->v40[0] = f1;
-            area->v40[1] = f2;
-            area->distanceFactor = f3;
+            area->v40[0] = yawOffset;
+            area->v40[1] = pitch;
+            area->distanceFactor = distanceFactor;
         }
         area->v30[0] = other_rec->v30[0];
         area->v30[1] = other_rec->v30[1];
