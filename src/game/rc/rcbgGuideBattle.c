@@ -7,9 +7,9 @@
 #include "ffx/yi_snd_req.h"
 
 void rcbgGuideBattleBegin(struct RcbgGuide *sub) {
-    g_GuideSavedLimit = sub->f6C;
+    g_GuideSavedLimit = sub->maxCameraHeight;
 }
 
 void rcbgGuideBattleEnd(struct RcbgGuide *sub) {
-    sub->f6C = g_GuideSavedLimit;
+    sub->maxCameraHeight = g_GuideSavedLimit;
 }
