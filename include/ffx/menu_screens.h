@@ -60,7 +60,12 @@ enum {
     TK_PLATE_GEAR = 0, TK_PLATE_IMPORTANT = 1, TK_PLATE_SUMMON = 2, TK_PLATE_SHOP = 8,
     TK_PLATE_ITEM = 10, TK_PLATE_ABILITY = 16, TK_PLATE_COMMAND = 18
 };
-enum { TK_SHAPE_ROW_ICON = 0xD7, TK_ROW_HEIGHT = 32 };
+enum {
+    TK_SHAPE_PRICE_ICON = 0xD4, TK_SHAPE_ROW_ICON = 0xD7,
+    TK_SHAPE_ROW_LEFT = 0xDA, TK_SHAPE_ROW_BAR = 0xDB,
+    TK_SHAPE_COUNT_OWNED = 0xFD
+};
+enum { TK_ROW_HEIGHT = 32 };
 
 /* TkMn2DrawScissorWipeY clips the old and new list pages to complementary heights. */
 enum { TK_WIPE_STATIC = 0, TK_WIPE_OUT = 1, TK_WIPE_IN = 2, TK_WIPE_FULL = 0x1000 };

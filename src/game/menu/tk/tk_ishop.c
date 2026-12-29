@@ -15,6 +15,19 @@
 #include "ffx/tk_sprite.h"
 #include "ffx/globals.h"
 #include "ffx/op_pad.h"
+#include "ffx/menu_screens.h"
+#include "ffx/battle_ids.h"
+
+enum { ISHOP_FILES = 47, ISHOP_PRICE_TABLE = 1, ISHOP_STOCK_TABLE = 3 };
+enum { ISHOP_BUY, ISHOP_SELL, ISHOP_EXIT, ISHOP_OPTIONS };
+enum { ISHOP_ROWS = 10, ISHOP_HEIGHT = ISHOP_ROWS * TK_ROW_HEIGHT };
+enum { ISHOP_GIL_LAYER = 2, ISHOP_LIST_LAYER, ISHOP_POPUP_LAYER };
+
+/* Buy and sell have the same quantity selector. Up and down change tens, left and right units. */
+enum {
+    QUANTITY_OPEN, QUANTITY_START, QUANTITY_ENABLE, QUANTITY_CHOOSE,
+    QUANTITY_ACCEPT, QUANTITY_DONE, QUANTITY_CANCEL, QUANTITY_CANCELLED
+};
 
 #if defined(FFX_TARGET_SEP28) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
 #define ISHOP_TRACE
@@ -76,10 +89,10 @@ void TkMn2GetIShopPos(void)
     TkMn2SeqGetPos(g_TkMn2IShopSeqPosGilstr, g_TkMn2GillPlateValueOfs);
     TkMn2SeqGetPos(g_TkMn2IShopSeqPosGilshape, g_TkMn2GillPlateBaseOfs);
     TkMn2GetCommonPlate(&g_TkMn2IShopBuyListPlate, g_TkMn2IShopSeqRectAshnoplt, g_TkMn2IShopSeqColAshnoplt0, g_TkMn2IShopSeqColAshnoplt1, 0, 0);
-    TkMn2GetCommonPlate(&g_TkMn2IShopRowPlate, g_TkMn2IShopSeqRectAprplt, g_TkMn2IShopSeqColAprplt0, g_TkMn2IShopSeqColAprplt1, 0xda, 0xdb);
+    TkMn2GetCommonPlate(&g_TkMn2IShopRowPlate, g_TkMn2IShopSeqRectAprplt, g_TkMn2IShopSeqColAprplt0, g_TkMn2IShopSeqColAprplt1, TK_SHAPE_ROW_LEFT, TK_SHAPE_ROW_BAR);
     TkMn2GetCommonPlate(&g_TkMn2IShopBuySellPlate, g_TkMn2IShopSeqRectGokei, g_TkMn2IShopSeqColMssgwind0, g_TkMn2IShopSeqColMssgwind1, 0, 0);
     TkMn2GetCommonPlate(&g_TkMn2IShopBuySellGokeiwPlate, g_TkMn2IShopSeqRectGokeiw, g_TkMn2IShopSeqColGokeiw, g_TkMn2IShopSeqColGokeiw, 0, 0);
-    TkMn2GetCommonPlate(&g_TkMn2IShopBuySellItemPlate, g_TkMn2IShopSeqRect2shohiplt, g_TkMn2IShopSeqCol2shohiplt0, g_TkMn2IShopSeqCol2shohiplt1, 0xda, 0xdb);
+    TkMn2GetCommonPlate(&g_TkMn2IShopBuySellItemPlate, g_TkMn2IShopSeqRect2shohiplt, g_TkMn2IShopSeqCol2shohiplt0, g_TkMn2IShopSeqCol2shohiplt1, TK_SHAPE_ROW_LEFT, TK_SHAPE_ROW_BAR);
 }
 
 void MenuIShop_Start(void)
@@ -88,35 +101,35 @@ void MenuIShop_Start(void)
     u8 *help[4];
 
     MenuIShop_OpenGilWindow();
-    labels[0] = TkMenuMainMes(0x16);
-    labels[1] = TkMenuMainMes(0x17);
-    labels[2] = TkMenuMainMes(0x18);
-    help[0] = TkMenuMainHelp(0x16);
-    help[1] = TkMenuMainHelp(0x17);
-    help[2] = TkMenuMainHelp(0x18);
-    TkMenuOpenSubCmdWindowRect(0, labels, help, 3, 2, g_TkMn2IShopChoPlateWidth);
+    labels[ISHOP_BUY] = TkMenuMainMes(WSHOP_TEXT_BUY);
+    labels[ISHOP_SELL] = TkMenuMainMes(WSHOP_TEXT_SELL);
+    labels[ISHOP_EXIT] = TkMenuMainMes(WSHOP_TEXT_EXIT);
+    help[ISHOP_BUY] = TkMenuMainHelp(WSHOP_TEXT_BUY);
+    help[ISHOP_SELL] = TkMenuMainHelp(WSHOP_TEXT_SELL);
+    help[ISHOP_EXIT] = TkMenuMainHelp(WSHOP_TEXT_EXIT);
+    TkMenuOpenSubCmdWindowRect(0, labels, help, ISHOP_OPTIONS, 2, g_TkMn2IShopChoPlateWidth);
     g_TkMenuIShopSelWindow = 0;
     g_TkMenuIShopSellListWindow = 0;
 }
 
 int MenuShop_Price(int id)
 {
-    s64 r;
+    s64 cost;
+    ShopPrice *price = TkMn2GetExcelData(id & BTL_ROW_MASK, g_TkMenuIShopPriceTable);
 
-    ShopPrice *price = TkMn2GetExcelData(id & 0xFFF, g_TkMenuIShopPriceTable);
-    r = (u32)price->gil;
-    r *= Get_g_AtelShopRatio();
-    r /= 100;
-    if (r == 0) {
-        r = 1;
+    cost = (u32)price->gil;
+    cost *= Get_g_AtelShopRatio();
+    cost /= 100;
+    if (cost == 0) {
+        cost = 1;
     }
-    return r;
+    return cost;
 }
 
 int MenuShop_SellPrice(int id)
 {
     long sellPrice;
-    ShopPrice *price = TkMn2GetExcelData(id & 0xFFF, g_TkMenuIShopPriceTable);
+    ShopPrice *price = TkMn2GetExcelData(id & BTL_ROW_MASK, g_TkMenuIShopPriceTable);
 
     sellPrice = NkzGetItemSellPrice(g_TkMenuIShopShopId, price->gil);
     return sellPrice;
@@ -124,17 +137,17 @@ int MenuShop_SellPrice(int id)
 
 void MenuIShop_CountSlots(void)
 {
-    ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
+    ShopStock *stock = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
     int count;
     int i;
 
 #ifdef ISHOP_TRACE
     printf(g_TkMenuIShopIdFmt, g_TkMenuIShopShopId);
-    printf(g_TkMenuIShopPriceFmt, p->pricePercent);
+    printf(g_TkMenuIShopPriceFmt, stock->pricePercent);
 #endif
     count = 0;
     for (i = 0; i < 16; i++) {
-        if (p->ids[i] != 0xFF && p->ids[i] != 0) {
+        if (stock->ids[i] != BTL_EMPTY_SLOT && stock->ids[i] != 0) {
             count++;
         } else {
             break;
@@ -159,36 +172,36 @@ void MenuShop_BuyWindowCtrl(Task *window)
     trig = TOMenuGetControlPadTrg();
     affordable = MsGetGIL() / price;
     maxCount = affordable;
-    if (maxCount + MENU_SHOP(window)->owned >= 100) {
-        maxCount = 99 - MENU_SHOP(window)->owned;
+    if (maxCount + MENU_SHOP(window)->owned > BTL_ITEM_STACK_MAX) {
+        maxCount = BTL_ITEM_STACK_MAX - MENU_SHOP(window)->owned;
     }
     st = window->state;
     state = &window->state;
     for (;;) {
         switch (st) {
-        case 0:
-            *state = 1;
+        case QUANTITY_OPEN:
+            *state = QUANTITY_START;
             return;
-        case 1:
-            st = 2;
+        case QUANTITY_START:
+            st = QUANTITY_ENABLE;
             continue;
-        case 2:
-            *state = 3;
+        case QUANTITY_ENABLE:
+            *state = QUANTITY_CHOOSE;
             /* fallthrough */
-        case 3:
+        case QUANTITY_CHOOSE:
             if (trig & OP_PAD_CIRCLE) {
-                st = 4;
+                st = QUANTITY_ACCEPT;
                 continue;
             }
             if (trig & OP_PAD_CROSS) {
-                st = 6;
+                st = QUANTITY_CANCEL;
                 continue;
             }
             if (held & OP_PAD_DOWN) {
                 if (window->selection < 2) {
                     return;
                 }
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 window->selection -= 10;
                 if (window->selection > 0) {
                     return;
@@ -200,7 +213,7 @@ void MenuShop_BuyWindowCtrl(Task *window)
                 if (window->selection >= maxCount) {
                     return;
                 }
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 window->selection += 10;
                 if (maxCount < window->selection) {
                     window->selection = maxCount;
@@ -211,7 +224,7 @@ void MenuShop_BuyWindowCtrl(Task *window)
                 if (window->selection < 2) {
                     return;
                 }
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 window->selection -= 1;
                 return;
             }
@@ -219,24 +232,24 @@ void MenuShop_BuyWindowCtrl(Task *window)
                 if (window->selection >= maxCount) {
                     return;
                 }
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 window->selection += 1;
             }
             return;
-        case 4:
+        case QUANTITY_ACCEPT:
             window->selectionStep = 1;
-            PLAY_SE(0x8000000E);
+            PLAY_SE(MENU_SE_GIL);
             MsSaveItemUse(MENU_SHOP(window)->item, window->selection);
             MsPayGIL(window->selection * MENU_SHOP(window)->price);
-            st = 5;
+            st = QUANTITY_DONE;
             break;
-        case 6:
+        case QUANTITY_CANCEL:
             window->selectionStep = -1;
-            PLAY_SE(0x80000004);
-            st = 7;
+            PLAY_SE(MENU_SE_CANCEL);
+            st = QUANTITY_CANCELLED;
             break;
-        case 5:
-        case 7:
+        case QUANTITY_DONE:
+        case QUANTITY_CANCELLED:
         default:
             return;
         }
@@ -261,8 +274,8 @@ Task *MenuShop_OpenBuyWindow(Task *src)
     Task *t = TkMenuMainAllocWindow();
     ShopStock *tbl = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
 
-    t->layer = 4;
-    t->group = 3;
+    t->layer = ISHOP_POPUP_LAYER;
+    t->group = TK_GROUP_SUBMENU;
     MENU_SHOP(t)->source = src;
     t->update = MenuShop_BuyWindowCtrl;
     t->draw = MenuShop_DrawBuySellPanel;
@@ -303,29 +316,29 @@ void MenuShop_SellWindowCtrl(Task *window)
     st = window->state;
     for (;;) {
         switch (st) {
-        case 0:
-            *state = 1;
+        case QUANTITY_OPEN:
+            *state = QUANTITY_START;
             return;
-        case 1:
-            st = 2;
+        case QUANTITY_START:
+            st = QUANTITY_ENABLE;
             continue;
-        case 2:
-            *state = 3;
+        case QUANTITY_ENABLE:
+            *state = QUANTITY_CHOOSE;
             /* fallthrough */
-        case 3:
+        case QUANTITY_CHOOSE:
             if (trig & OP_PAD_CIRCLE) {
-                st = 4;
+                st = QUANTITY_ACCEPT;
                 continue;
             }
             if (trig & OP_PAD_CROSS) {
-                st = 6;
+                st = QUANTITY_CANCEL;
                 continue;
             }
             if (held & OP_PAD_DOWN) {
                 if (window->selection < 2) {
                     return;
                 }
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 window->selection -= 10;
                 if (window->selection > 0) {
                     return;
@@ -337,7 +350,7 @@ void MenuShop_SellWindowCtrl(Task *window)
                 if (window->selection >= maxCount) {
                     return;
                 }
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 window->selection += 10;
                 if (maxCount < window->selection) {
                     window->selection = maxCount;
@@ -348,7 +361,7 @@ void MenuShop_SellWindowCtrl(Task *window)
                 if (window->selection < 2) {
                     return;
                 }
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 window->selection -= 1;
                 return;
             }
@@ -356,24 +369,24 @@ void MenuShop_SellWindowCtrl(Task *window)
                 if (window->selection >= maxCount) {
                     return;
                 }
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 window->selection += 1;
             }
             return;
-        case 4:
+        case QUANTITY_ACCEPT:
             window->selectionStep = 1;
-            PLAY_SE(0x8000000E);
+            PLAY_SE(MENU_SE_GIL);
             MsSaveItemUse(MENU_SHOP(window)->item, -window->selection);
             MsPayGIL(window->selection * -MENU_SHOP(window)->price);
-            st = 5;
+            st = QUANTITY_DONE;
             break;
-        case 6:
+        case QUANTITY_CANCEL:
             window->selectionStep = -1;
-            PLAY_SE(0x80000004);
-            st = 7;
+            PLAY_SE(MENU_SE_CANCEL);
+            st = QUANTITY_CANCELLED;
             break;
-        case 5:
-        case 7:
+        case QUANTITY_DONE:
+        case QUANTITY_CANCELLED:
         default:
             return;
         }
@@ -405,8 +418,8 @@ Task *MenuShop_OpenSellWindow(Task *src)
     t = TkMenuMainAllocWindow();
 
     TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
-    t->layer = 4;
-    t->group = 3;
+    t->layer = ISHOP_POPUP_LAYER;
+    t->group = TK_GROUP_SUBMENU;
     MENU_SHOP(t)->source = src;
     t->update = MenuShop_SellWindowCtrl;
     t->draw = MenuShop_DrawSellPanel;
@@ -432,14 +445,15 @@ void TkMenuIShopCloseWindow2(void) {
     }
 }
 
+/* The stock list is already visible while the buy/sell/exit choice has focus. */
 void MenuIShop_BuyWindowCtrl(Task *t)
 {
-    ShopStock *p;
+    ShopStock *stock;
 
     if (g_TkMenuSubCmdWindow0->selectionStep > 0) {
         TkMenuCtrlSelFileWindow(t);
-        p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
-        TkMenuSetHelpMessage(TkMn2GetItemHelp(p->ids[t->selection]));
+        stock = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
+        TkMenuSetHelpMessage(TkMn2GetItemHelp(stock->ids[t->selection]));
     }
 }
 
@@ -447,7 +461,7 @@ int MenuShop_CanBuy(int id)
 {
     int price = MenuShop_Price(id);
 
-    if (MsGetSaveItemNum(id) >= 99 || MsGetGIL() < price) {
+    if (MsGetSaveItemNum(id) >= BTL_ITEM_STACK_MAX || MsGetGIL() < price) {
         return 0;
     }
     return 1;
@@ -460,8 +474,8 @@ void MenuShop_DrawRow(Task *t, int x, int y, int index, int mode, ShopStock *sto
     int price;
     FlagRec rec;
 
-    if (mode == 0) {
-        y -= t->transition / 0x80;
+    if (mode == TK_WIPE_STATIC) {
+        y -= t->transition / (TK_WIPE_FULL / TK_ROW_HEIGHT);
     }
     if (index < 0 || index >= (u16)t->itemCount) {
         return;
@@ -472,7 +486,7 @@ void MenuShop_DrawRow(Task *t, int x, int y, int index, int mode, ShopStock *sto
     rec.rect[0] = x;
     rec.rect[1] = y;
     TkMn2DrawCommonPlateL(&rec);
-    TkMn2DrawShapeXY(x + g_TkMn2IShopRowIconOfs[0] + 0x60, y + g_TkMn2IShopRowIconOfs[1], 0xD4);
+    TkMn2DrawShapeXY(x + g_TkMn2IShopRowIconOfs[0] + 0x60, y + g_TkMn2IShopRowIconOfs[1], TK_SHAPE_PRICE_ICON);
     TkMn2DrawValueSR(x + g_TkMn2IShopRowWidth - g_TkMn2IShopRowPriceOfs[0], y + g_TkMn2IShopRowPriceOfs[1], price, 0x25);
     TkMn2DrawMenuItem(id, x, y, MenuShop_CanBuy(id) == 0);
 }
@@ -491,14 +505,14 @@ void MenuShop_DrawRows(Task *task, int mode, int firstRow, int dx, int dy, ShopS
         MenuShop_DrawRow(task, x, y, i + firstRow, mode, items);
         i += 1;
         TkMn2DrawKickSyncPacket2();
-        y += 0x20;
-    } while (i < 0xB);
+        y += TK_ROW_HEIGHT;
+    } while (i <= ISHOP_ROWS);
 }
 
 void MenuIShop_BuyListCursor(Task *t, int x, int y) {
     x += 0xC;
     y += 1;
-    TkMn2DrawHandCursor(x + g_TkMn2IShopRowRect.x, y + g_TkMn2IShopRowRect.y + ((t->selection - t->firstRow) << 5), 0);
+    TkMn2DrawHandCursor(x + g_TkMn2IShopRowRect.x, y + g_TkMn2IShopRowRect.y + (t->selection - t->firstRow) * TK_ROW_HEIGHT, 0);
 }
 
 
@@ -517,23 +531,23 @@ void MenuIShop_BuyListDraw(Task *t)
     TkMn2DrawSheetCellPlateShade(g_TkMn2IShopMojiPlate1Rect[0], g_TkMn2IShopMojiPlate1Rect[1], 9);
     px = g_TkMn2IShopBuyListPlate.rect[0] + g_TkMn2IShopBuyListRowOfs[0];
     py = g_TkMn2IShopBuyListPlate.rect[1] + g_TkMn2IShopBuyListRowOfs[1];
-    TkMn2DrawShapeXY(px, py, 0xFD);
+    TkMn2DrawShapeXY(px, py, TK_SHAPE_COUNT_OWNED);
     if (t->selectionStep >= 0) {
         int cnt = MsGetSaveItemNum(list->ids[t->selection]);
         TkMn2DrawValueMR(px + g_TkMenuIShopBuyCountPos[0], py + g_TkMenuIShopBuyCountPos[1], cnt, 0);
     }
     y = g_TkMn2IShopRowRect.y;
     if (t->firstRow == t->targetRow) {
-        TkMn2DrawScissorWipeY(y, 0x140, 0, t->transition);
-        MenuShop_DrawRows(t, 0, t->firstRow, 0, -0x20, list);
+        TkMn2DrawScissorWipeY(y, ISHOP_HEIGHT, TK_WIPE_STATIC, t->transition);
+        MenuShop_DrawRows(t, TK_WIPE_STATIC, t->firstRow, 0, -TK_ROW_HEIGHT, list);
     } else {
-        TkMn2DrawScissorWipeY(y, 0x140, 1, t->transition);
-        MenuShop_DrawRows(t, 1, t->firstRow, 0, -0x20, list);
-        TkMn2DrawScissorWipeY(y, 0x140, 2, t->transition);
-        MenuShop_DrawRows(t, 2, t->targetRow, 0, -(t->transition * 0x140) / 0x1000 - 0x20, list);
+        TkMn2DrawScissorWipeY(y, ISHOP_HEIGHT, TK_WIPE_OUT, t->transition);
+        MenuShop_DrawRows(t, TK_WIPE_OUT, t->firstRow, 0, -TK_ROW_HEIGHT, list);
+        TkMn2DrawScissorWipeY(y, ISHOP_HEIGHT, TK_WIPE_IN, t->transition);
+        MenuShop_DrawRows(t, TK_WIPE_IN, t->targetRow, 0, -(t->transition * ISHOP_HEIGHT) / TK_WIPE_FULL - TK_ROW_HEIGHT, list);
     }
     TkMn2DrawScissorClear();
-    if (g_TkMenuSubCmdWindow0->selectionStep > 0 && g_TkMenuSubCmdWindow0->selection != 2) {
+    if (g_TkMenuSubCmdWindow0->selectionStep > 0 && g_TkMenuSubCmdWindow0->selection != ISHOP_EXIT) {
         MenuIShop_BuyListCursor(t, 0, 0);
     }
     TkMn2DrawVertBar(g_TkMn2IShopScrollBarRect[0], g_TkMn2IShopScrollBarRect[1], g_TkMn2IShopScrollBarRect[2], g_TkMn2IShopScrollBarRect[3], t->firstRow, t->extent, (u16)t->itemCount);
@@ -547,7 +561,8 @@ Task *MenuIShop_OpenSelWindow(void) {
     u16 count;
 
     window = TkMenuMainAllocWindow();
-    window->group = window->layer = 3;
+    window->layer = ISHOP_LIST_LAYER;
+    window->group = TK_GROUP_SUBMENU;
     window->requiredSelections = 1;
     count = g_TkMenuIShopCount.low;
     window->selection = 0;
@@ -559,10 +574,10 @@ Task *MenuIShop_OpenSelWindow(void) {
     window->itemCount = (s16)count;
     window->selectionStep = -1;
     window->playSound = 0;
-    window->extent = 0xA;
+    window->extent = ISHOP_ROWS;
     g_TkMenuIShopSelWindow = window;
     TkMenuMainRegistWindow(window);
-    TkMn2SeqStartScene((s8 *) g_TkMn2IShopSeqScene18);
+    TkMn2SeqStartScene(g_TkMn2IShopSeqScene18);
     return window;
 }
 
@@ -598,13 +613,13 @@ void MenuItem_DrawRow(Task *t, int x, int y, int index, int mode)
     FlagRec rec; /* DEBT(PADDING): not used; MenuItem_DrawGearRow fills the same plate and does not draw it either */
     MenuListRow *e = SYS_TBL;
 
-    if (mode == 0) {
-        y -= t->transition / 128;
+    if (mode == TK_WIPE_STATIC) {
+        y -= t->transition / (TK_WIPE_FULL / TK_ROW_HEIGHT);
     }
     if (index >= 0 && index < (u16)t->itemCount) {
         e += index;
-        TkMn2DrawShapeByKind(x, y, 10);
-        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        TkMn2DrawShapeByKind(x, y, TK_PLATE_ITEM);
+        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], TK_SHAPE_ROW_ICON);
         if (e->b3 != 0) {
             TkMn2DrawValueMR(x + 0xD3, y + 6, MsGetSaveItemNum(e->id), 0);
             TkMn2DrawMenuItem(e->id, x, y, 0);
@@ -620,12 +635,13 @@ void MenuItem_DrawRowPairs(Task *t, int mode, int page, int x, int y)
     int left = page * 2 - 2;
 
     y += g_TkMenuIShopRowPairPos[1];
-    for (i = 0; i < 12; i++) {
+    /* Two columns of inventory, including one row above and below the visible page. */
+    for (i = 0; i < ISHOP_ROWS + 2; i++) {
         MenuItem_DrawRow(t, x + g_TkMenuIShopRowPairPos[0], y, left, mode);
         left += 2;
         MenuItem_DrawRow(t, x + g_TkMenuIShopRowPairRightX, y, right, mode);
         TkMn2DrawKickSyncPacket2();
-        y += 0x20;
+        y += TK_ROW_HEIGHT;
         right += 2;
     }
 }
@@ -643,7 +659,7 @@ void MenuIShop_SellWindowCursor(Task *t, int x, int y)
     }
     y0 = y + 1;
     y = y0 + g_TkMenuIShopRowPairPos[1];
-    TkMn2DrawHandCursor(x, y + ((t->selection / 2 - t->firstRow) << 5), 0);
+    TkMn2DrawHandCursor(x, y + (t->selection / 2 - t->firstRow) * TK_ROW_HEIGHT, 0);
 }
 
 void MenuIShop_DrawSellWindow(Task *t)
@@ -657,17 +673,17 @@ void MenuIShop_DrawSellWindow(Task *t)
     TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
     y = g_TkMenuIShopRowPairPos[1];
     if (t->firstRow == t->targetRow) {
-        TkMn2DrawScissorWipeY(y - 4, 0x144, 0, t->transition);
-        MenuItem_DrawRowPairs(t, 0, t->firstRow, 0, -0x20);
+        TkMn2DrawScissorWipeY(y - 4, ISHOP_HEIGHT + 4, TK_WIPE_STATIC, t->transition);
+        MenuItem_DrawRowPairs(t, TK_WIPE_STATIC, t->firstRow, 0, -TK_ROW_HEIGHT);
     } else {
-        TkMn2DrawScissorWipeY(y - 4, 0x144, 1, t->transition);
-        MenuItem_DrawRowPairs(t, 1, t->firstRow, 0, -0x20);
-        TkMn2DrawScissorWipeY(y - 4, 0x144, 2, t->transition);
-        MenuItem_DrawRowPairs(t, 2, t->targetRow, 0, -(t->transition * 0x140) / 0x1000 - 0x20);
+        TkMn2DrawScissorWipeY(y - 4, ISHOP_HEIGHT + 4, TK_WIPE_OUT, t->transition);
+        MenuItem_DrawRowPairs(t, TK_WIPE_OUT, t->firstRow, 0, -TK_ROW_HEIGHT);
+        TkMn2DrawScissorWipeY(y - 4, ISHOP_HEIGHT + 4, TK_WIPE_IN, t->transition);
+        MenuItem_DrawRowPairs(t, TK_WIPE_IN, t->targetRow, 0, -(t->transition * ISHOP_HEIGHT) / TK_WIPE_FULL - TK_ROW_HEIGHT);
     }
     TkMn2DrawScissorClear();
     TkMn2DrawVertBar(g_TkMenuIShopSellScrollBarRect[0], g_TkMenuIShopSellScrollBarRect[1], g_TkMenuIShopSellScrollBarRect[2], g_TkMenuIShopSellScrollBarRect[3], t->firstRow, t->extent, ((u16)t->itemCount + 1) >> 1);
-    if (g_TkMenuSubCmdWindow0->selectionStep > 0 && g_TkMenuSubCmdWindow0->selection != 2) {
+    if (g_TkMenuSubCmdWindow0->selectionStep > 0 && g_TkMenuSubCmdWindow0->selection != ISHOP_EXIT) {
         MenuIShop_SellWindowCursor(t, 0, 0);
     }
     TkMn2DrawKickSyncPacket();
@@ -686,7 +702,7 @@ Task *MenuIShop_OpenSellWindow(void)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    TkMn2RefreshList(7);
+    TkMn2RefreshList(TK_LIST_ITEM_SELL);
     t->selection = 0;
     t->firstRow = 0;
     t->targetRow = 0;
@@ -694,13 +710,13 @@ Task *MenuIShop_OpenSellWindow(void)
     t->draw = MenuIShop_DrawSellWindow;
     t->canClose = MenuIShop_SellWindowCanClose;
     t->control.check = MenuIShop_UsableByte;
-    t->layer = 3;
-    t->group = 3;
+    t->layer = ISHOP_LIST_LAYER;
+    t->group = TK_GROUP_SUBMENU;
     t->requiredSelections = 1;
     t->itemCount = TkMn2GetListMax();
     t->selectionStep = 0;
     t->playSound = 0;
-    t->extent = 10;
+    t->extent = ISHOP_ROWS;
     g_TkMenuIShopSellListWindow = t;
     TkMenuMainRegistWindow(t);
     TkMn2SeqStartScene(g_TkMn2IShopSeqScene9);
@@ -750,8 +766,8 @@ Task *MenuIShop_OpenGilWindow(void)
     t->update = MenuIShop_GilWindowCtrlNop;
     t->draw = MenuIShop_DrawGil;
     t->canClose = MenuIShop_GilWindowCanClose;
-    t->layer = 0x2;
-    t->group = 0x3;
+    t->layer = ISHOP_GIL_LAYER;
+    t->group = TK_GROUP_SUBMENU;
     g_TkMenuIShopGilWindow = t;
     TkMenuMainRegistWindow(t);
     return t;
@@ -771,17 +787,29 @@ void TkMenuIShopCloseGilWindow(void) {
 extern s32 g_TkMenuIShopStockSize;
 extern s32 g_TkMenuIShopPart3Size;
 
+enum {
+    ISHOP_INIT, ISHOP_READ_PRICES, ISHOP_WAIT_PRICES, ISHOP_READ_STOCK, ISHOP_WAIT_STOCK,
+    ISHOP_FADE_IN, ISHOP_RESTART_COMMAND, ISHOP_COMMAND,
+    ISHOP_OPEN_STOCK, ISHOP_RETRY_BUY, ISHOP_CHOOSE_STOCK, ISHOP_CAN_BUY,
+    ISHOP_LEAVE_STOCK, ISHOP_BUY_ERROR, ISHOP_WAIT_ERROR,
+    ISHOP_OPEN_PURCHASE, ISHOP_WAIT_PURCHASE, ISHOP_BOUGHT, ISHOP_CANCEL_PURCHASE,
+    ISHOP_OPEN_INVENTORY, ISHOP_RETRY_SELL, ISHOP_CHOOSE_INVENTORY, ISHOP_CAN_SELL,
+    ISHOP_LEAVE_INVENTORY,
+    ISHOP_OPEN_SALE = 26, ISHOP_WAIT_SALE, ISHOP_SOLD, ISHOP_CANCEL_SALE,
+    ISHOP_CLOSE_LISTS, ISHOP_FADE_OUT, ISHOP_FINISH
+};
+
 /* Checks whether the selected item can be bought, with sound. Returns the next state of TkMenuCtrlIShop. */
 static inline int MenuIShop_BuySelected(void)
 {
-    ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
+    ShopStock *stock = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
 
-    if (MenuShop_CanBuy(p->ids[g_TkMenuIShopSelWindow->selection]) != 0) {
-        PLAY_SE(0x80000001);
-        return 0xB;
+    if (MenuShop_CanBuy(stock->ids[g_TkMenuIShopSelWindow->selection]) != 0) {
+        PLAY_SE(MENU_SE_CURSOR);
+        return ISHOP_CAN_BUY;
     }
-    PLAY_SE(0x80000003);
-    return 0xD;
+    PLAY_SE(MENU_SE_ERROR);
+    return ISHOP_BUY_ERROR;
 }
 
 void TkMenuCtrlIShop(Task *task)
@@ -796,40 +824,43 @@ void TkMenuCtrlIShop(Task *task)
 
 again:
     switch (st) {
-    case 0:
-        g_TkMenuIShopStockSize = TkCdSize(0x2F, 1);
-        g_TkMenuIShopPart3Size = TkCdSize(0x2F, 3);
+    case ISHOP_INIT:
+        /* Stock starts at the next 64-byte boundary after the price records. */
+        g_TkMenuIShopStockSize = TkCdSize(ISHOP_FILES, ISHOP_PRICE_TABLE);
+        g_TkMenuIShopPart3Size = TkCdSize(ISHOP_FILES, ISHOP_STOCK_TABLE);
         g_TkMenuIShopPriceTable = TOMenuGetAbilitymapWorkAdrs_thunk();
         g_TkMenuIShopStockTable = (ExcelTable *)((u8 *)TOMenuGetAbilitymapWorkAdrs_thunk() + ((g_TkMenuIShopStockSize + 0x3F) / 64) * 64);
 #ifdef ISHOP_TRACE
         printf(g_TkMenuIShopPricesAddrFmt, g_TkMenuIShopPriceTable);
         printf(g_TkMenuIShopStockAddrFmt, g_TkMenuIShopStockTable);
 #endif
-        *state = 1;
-    case 1:
+        *state = ISHOP_READ_PRICES;
+        /* fallthrough */
+    case ISHOP_READ_PRICES:
         if (TkCdReadSync(1) != 0) {
             break;
         }
 #ifdef ISHOP_TRACE
         printf(g_TkMenuIShopPricesStart);
 #endif
-        MENU_READ_AND_SET_STATE(0x2F, 1, g_TkMenuIShopPriceTable, state, 2);
+        MENU_READ_AND_SET_STATE(ISHOP_FILES, ISHOP_PRICE_TABLE, g_TkMenuIShopPriceTable, state, ISHOP_WAIT_PRICES);
         break;
-    case 2:
+    case ISHOP_WAIT_PRICES:
         if (TkCdReadSync(1) != 0) {
             break;
         }
 #ifdef ISHOP_TRACE
         printf(g_TkMenuIShopPricesDone);
 #endif
-        *state = 3;
+        *state = ISHOP_READ_STOCK;
         break;
-    case 3:
+    case ISHOP_READ_STOCK:
 #ifdef ISHOP_TRACE
         printf(g_TkMenuIShopStockStart);
 #endif
-        MENU_READ_AND_SET_STATE(0x2F, 3, g_TkMenuIShopStockTable, state, 4);
-    case 4:
+        MENU_READ_AND_SET_STATE(ISHOP_FILES, ISHOP_STOCK_TABLE, g_TkMenuIShopStockTable, state, ISHOP_WAIT_STOCK);
+        /* fallthrough */
+    case ISHOP_WAIT_STOCK:
         if (TkCdReadSync(1) != 0) {
             break;
         }
@@ -839,70 +870,70 @@ again:
         MenuIShop_CountSlots();
         TkMn2SetMainFrameRatioDiff(-0x10);
         MenuIShop_Start();
-        *state = 5;
-        st = 5;
+        *state = ISHOP_FADE_IN;
+        st = ISHOP_FADE_IN;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 5:
+    case ISHOP_FADE_IN:
         if (TkMn2GetMainFrameRatio() > 0) {
             break;
         }
-        *state = 7;
-        st = 7;
+        *state = ISHOP_COMMAND;
+        st = ISHOP_COMMAND;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 6:
+    case ISHOP_RESTART_COMMAND:
         /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
         EE_PROTO(int (*)(void), TkMenuRestartSubCmdWindow2)();
-        *state = 7;
-        st = 7;
+        *state = ISHOP_COMMAND;
+        st = ISHOP_COMMAND;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 7:
+    case ISHOP_COMMAND:
         switch (g_TkMenuSubCmdWindow0->selection) {
-        case 0:
+        case ISHOP_BUY:
             if (g_TkMenuIShopSelWindow == 0) {
                 MenuIShop_OpenSelWindow();
             }
             MenuIShop_CloseSellWindow();
             break;
-        case 1:
+        case ISHOP_SELL:
             if (g_TkMenuIShopSellListWindow == 0) {
                 MenuIShop_OpenSellWindow();
             }
             MenuIShop_CloseSelWindow();
             break;
-        case 2:
+        case ISHOP_EXIT:
             break;
         }
         if (g_TkMenuSubCmdWindow0->selectionStep < 0) {
-            *state = 0x1E;
-            st = 0x1E;
+            *state = ISHOP_CLOSE_LISTS;
+            st = ISHOP_CLOSE_LISTS;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (g_TkMenuSubCmdWindow0->selectionStep != 0) {
             switch (g_TkMenuSubCmdWindow0->selection) {
-            case 0:
-                *state = 8;
+            case ISHOP_BUY:
+                *state = ISHOP_OPEN_STOCK;
                 break;
-            case 1:
-                *state = 0x13;
+            case ISHOP_SELL:
+                *state = ISHOP_OPEN_INVENTORY;
                 break;
-            case 2:
-                *state = 0x1E;
-                st = 0x1E;
+            case ISHOP_EXIT:
+                *state = ISHOP_CLOSE_LISTS;
+                st = ISHOP_CLOSE_LISTS;
                 goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             default:
-                *state = 6;
+                *state = ISHOP_RESTART_COMMAND;
                 break;
             }
         }
         break;
-    case 8:
-    case 9:
+    case ISHOP_OPEN_STOCK:
+    case ISHOP_RETRY_BUY:
         MenuIShop_RestartSelWindow();
-        *state = 0xA;
+        *state = ISHOP_CHOOSE_STOCK;
         break;
-    case 0xA:
+    case ISHOP_CHOOSE_STOCK:
         if (g_TkMenuIShopSelWindow->selectionStep < 0) {
-            *state = 0xC;
+            *state = ISHOP_LEAVE_STOCK;
             break;
         }
         if (g_TkMenuIShopSelWindow->selectionStep != 0) {
@@ -910,111 +941,111 @@ again:
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 0xB:
-        *state = 0xF;
+    case ISHOP_CAN_BUY:
+        *state = ISHOP_OPEN_PURCHASE;
         break;
-    case 0xD: {
-        ShopStock *p = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
+    case ISHOP_BUY_ERROR: {
+        ShopStock *stock = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
         u8 *msg;
 
-        if (MsGetSaveItemNum(p->ids[g_TkMenuIShopSelWindow->selection]) >= 99) {
-            msg = TkMenuMainMes(0x19);
+        if (MsGetSaveItemNum(stock->ids[g_TkMenuIShopSelWindow->selection]) >= BTL_ITEM_STACK_MAX) {
+            msg = TkMenuMainMes(WSHOP_TEXT_NO_ROOM);
         } else {
-            msg = TkMenuMainMes(0x1A);
+            msg = TkMenuMainMes(WSHOP_TEXT_NO_GIL);
         }
         TkMenuOpenSubCmdWindow(msg, 0, 0);
-        TOMenuGetYesNoWindow()->layer = 4;
-        *state = 0xE;
+        TOMenuGetYesNoWindow()->layer = ISHOP_POPUP_LAYER;
+        *state = ISHOP_WAIT_ERROR;
         break;
     }
-    case 0xE: {
+    case ISHOP_WAIT_ERROR: {
         Task *yn = TOMenuGetYesNoWindow();
 
         if (yn != 0 && yn->selectionStep != 0) {
-            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)(), state, 9);
+            MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)(), state, ISHOP_RETRY_BUY);
         }
         break;
     }
-    case 0xF:
+    case ISHOP_OPEN_PURCHASE:
         MenuShop_OpenBuyWindow(g_TkMenuIShopSelWindow);
-        *state = 0x10;
+        *state = ISHOP_WAIT_PURCHASE;
         break;
-    case 0x10:
+    case ISHOP_WAIT_PURCHASE:
         if (g_TkMenuIShopBuyWindow->selectionStep < 0) {
-            st = 0x12;
+            st = ISHOP_CANCEL_PURCHASE;
         } else if (g_TkMenuIShopBuyWindow->selectionStep != 0) {
-            st = 0x11;
+            st = ISHOP_BOUGHT;
         } else {
             break;
         }
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0x11:
-    case 0x12:
+    case ISHOP_BOUGHT:
+    case ISHOP_CANCEL_PURCHASE:
         TkMenuIShopCloseWindow();
-        *state = 9;
+        *state = ISHOP_RETRY_BUY;
         break;
-    case 0x13:
-    case 0x14:
+    case ISHOP_OPEN_INVENTORY:
+    case ISHOP_RETRY_SELL:
         MenuIShop_RestartSellWindow();
-        *state = 0x15;
+        *state = ISHOP_CHOOSE_INVENTORY;
         break;
-    case 0x15:
+    case ISHOP_CHOOSE_INVENTORY:
         if (g_TkMenuIShopSellListWindow->selectionStep < 0) {
-            *state = 0x17;
+            *state = ISHOP_LEAVE_INVENTORY;
             break;
         }
         if (g_TkMenuIShopSellListWindow->selectionStep != 0) {
-            PLAY_SE(0x80000001);
-            st = 0x16;
+            PLAY_SE(MENU_SE_CURSOR);
+            st = ISHOP_CAN_SELL;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 0x16:
-        *state = 0x1A;
+    case ISHOP_CAN_SELL:
+        *state = ISHOP_OPEN_SALE;
         break;
-    case 0xC:
-    case 0x17:
-        *state = 6;
+    case ISHOP_LEAVE_STOCK:
+    case ISHOP_LEAVE_INVENTORY:
+        *state = ISHOP_RESTART_COMMAND;
         break;
-    case 0x1A:
+    case ISHOP_OPEN_SALE:
         MenuShop_OpenSellWindow(g_TkMenuIShopSellListWindow);
-        *state = 0x1B;
+        *state = ISHOP_WAIT_SALE;
         break;
-    case 0x1B:
+    case ISHOP_WAIT_SALE:
         if (g_TkMenuIShopSellWindow->selectionStep < 0) {
-            st = 0x1D;
+            st = ISHOP_CANCEL_SALE;
         } else if (g_TkMenuIShopSellWindow->selectionStep != 0) {
-            st = 0x1C;
+            st = ISHOP_SOLD;
         } else {
             break;
         }
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 0x1C:
+    case ISHOP_SOLD:
         TkMenuIShopCloseWindow2();
-        TkMn2RefreshList(7);
-        *state = 0x14;
+        TkMn2RefreshList(TK_LIST_ITEM_SELL);
+        *state = ISHOP_RETRY_SELL;
         break;
-    case 0x1D:
+    case ISHOP_CANCEL_SALE:
         TkMenuIShopCloseWindow2();
-        *state = 0x14;
+        *state = ISHOP_RETRY_SELL;
         break;
-    case 0x1E:
+    case ISHOP_CLOSE_LISTS:
         MenuIShop_CloseSellWindow();
         MenuIShop_CloseSelWindow();
-        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, 0x1F);
+        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, ISHOP_FADE_OUT);
         break;
-    case 0x1F:
+    case ISHOP_FADE_OUT:
         if (TkMn2GetMainFrameRatio() < 0x80) {
             break;
         }
-        *state = 0x20;
+        *state = ISHOP_FINISH;
         break;
-    case 0x20:
+    case ISHOP_FINISH:
 #ifdef ISHOP_TRACE
         printf(g_TkMenuIShopTerm);
 #endif
         TkMenuCloseSubCmdWindow();
-        TkMenuMainSleepMenu(0xD);
+        TkMenuMainSleepMenu(TK_MENU_ITEM_SHOP);
         break;
     }
 }
