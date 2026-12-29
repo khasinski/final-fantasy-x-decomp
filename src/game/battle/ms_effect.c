@@ -214,7 +214,7 @@ void MsEffectStart(void)
                 }
                 break;
             }
-            if (ok != 0 && c->adjustPos == 0 && (*(u32 *)&c->fF4 & 0xFFFF00) == 0) {
+            if (ok != 0 && c->adjustPos == 0 && c->fF5 == 0 && c->dying == 0) {
                 u8 k;
                 MsActionRequest(i, 0xFF, 7, 0, 2, 0);
                 MsSetVoiceCheck(i, 9, 1, 0, 0);
@@ -388,7 +388,7 @@ void MsEffectProcess(int mode) {
     int i;
     BtlChr *c;
     BattleEffectOverlay *obj;
-    int called; /* DEBT(FAKE): set and never read; the original keeps a 1 in a saved register here */
+    int called; /* DEBT(FAKE): without this write the draw pass constant moves out of the loop, adding a nop. */
 
     switch (mode) {
     case EFFECT_BEFORE_CAMERA:
@@ -548,7 +548,7 @@ void MsEffectReflect(int id, BtlChr *c) {
                         if (c->deferEffectCamera == 0) {
                             MsEffectCameraEnd2(id, c);
 #ifdef FFX_TARGET_JP
-                            __asm__(""); /* DEBT(ORDER): JP shares the epilogue instead of a sibling call. */
+                            __asm__(""); /* DEBT(ORDER): a tail call duplicates JP's shared epilogue. */
 #endif
                         }
 #ifdef FFX_TARGET_SEP28
@@ -590,36 +590,27 @@ int MsEffectMotionLevel(int arg) {
     return r;
 }
 
-void MsEffectEnd(BtlChr *c, s32 target, s32 mode, s32 flag)
-{
-    u8 id;
-    u8 command;
-
-    id = c->id;
+void MsEffectEnd(BtlChr *c, s32 target, s32 useEndMotion, s32 normalSpeed) {
+    u8 id = c->id;
+    u8 motion;
     MsPopBtlPos(c);
-    command = c->presentation.motion[1];
-    c->motionSpeedNormalStart = (u8) flag;
-    if (mode == 1)
-    {
-        if (command != 0xFF)
-        {
-            MsSetMotion((s32) id, (s32) command, 1, target, 1, 0, 0);
+    motion = c->presentation.motion[1];
+    c->motionSpeedNormalStart = normalSpeed;
+    if (useEndMotion == 1) {
+        if (motion != 0xFF) {
+            MsSetMotion(id, motion, 1, target, 1, 0, 0);
         }
-    }
-    else
-    {
-        MsSetMotion((s32) id, 0x33, 1, target, 1, 0, 0);
+    } else {
+        MsSetMotion(id, 0x33, 1, target, 1, 0, 0);
     }
     MsEffectReflect(id, c);
-    if (c->fD3 == 0)
-    {
+    if (c->fD3 == 0) {
         c->fD4 = 1;
     }
-    if (c->deferEffectCamera != 0)
-    {
+    if (c->deferEffectCamera != 0) {
         MsEffectCameraEnd2(id, c);
     }
-    MsRegSEfade((s32) id, (u32) c->magicSound, 0x14);
+    MsRegSEfade(id, c->magicSound, 20);
 }
 
 void MsEffectReady(int arg, int v) {
@@ -810,7 +801,7 @@ int MsEffectSetMotion(int id, int motion) {
     chr = c->chr;
     if (chr != 0 && c->motionReady != 0 && c->condition.bytes.stone == 0) {
         int skipBlend = motion & 0x8000;
-        motion &= 0xFFFF7FFF;
+        motion &= ~0x8000;
         c->weakMotion = 0;
         c->motionDisabled = 1;
         c->motionPlaying = 1;
@@ -1052,7 +1043,7 @@ void MsEventEffectProcess(void)
             }
 #endif
 #ifdef FFX_TARGET_JP
-            __asm__(""); /* DEBT(ORDER): JP shares the epilogue instead of a sibling call. */
+            __asm__(""); /* DEBT(ORDER): a tail call duplicates JP's shared epilogue. */
 #endif
         }
     }
