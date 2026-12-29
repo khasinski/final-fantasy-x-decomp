@@ -41,6 +41,9 @@ enum {
 };
 #define TK_MENU_MODE_MASK 0xFFFF0000
 
+/* A title for word input at TkMenuAppearMainCmdWindow, still handled by TK_MENU_NAME_ENTRY. */
+enum { TK_TITLE_WORD_ENTRY = 24 };
+
 /* Entries of the main menu: TkMenuMainOption.menu, number of the text and of the help line */
 enum {
     TK_OPTION_ITEM = 0, TK_OPTION_ABILITY = 1, TK_OPTION_EQUIP = 2, TK_OPTION_ABILITY_MAP = 3,
@@ -48,7 +51,7 @@ enum {
     TK_OPTION_FORMATION = 6, /* two characters change places, in this menu */
     TK_OPTION_KAIZOU = 7, TK_OPTION_CONFIG = 8, TK_OPTION_HELP = 9, TK_OPTION_LOAD = 10, TK_OPTION_SAVE = 11,
     TK_OPTION_ITEM_SHOP = 12, TK_OPTION_WEAPON_SHOP = 13, TK_OPTION_NAME_ENTRY = 14, TK_OPTION_LIMIT = 15,
-    TK_OPTION_HDD = 20
+    TK_OPTION_HDD = 20, TK_OPTION_WORD_ENTRY = 0x37
 };
 
 /* Task.group for TkMenuMainFreeWindowGroup. The command and help windows survive a change of submenu. */
@@ -61,7 +64,8 @@ enum {
     TK_PLATE_ITEM = 10, TK_PLATE_ABILITY = 16, TK_PLATE_COMMAND = 18
 };
 enum {
-    TK_SHAPE_PRICE_ICON = 0xD4, TK_SHAPE_ROW_ICON = 0xD7,
+    TK_SHAPE_PRICE_ICON = 0xD4, TK_SHAPE_GIL_BASE = 0xD5, TK_SHAPE_GIL_OVERLAY = 0xD6,
+    TK_SHAPE_ROW_ICON = 0xD7,
     TK_SHAPE_ROW_LEFT = 0xDA, TK_SHAPE_ROW_BAR = 0xDB,
     TK_SHAPE_COUNT_OWNED = 0xFD
 };

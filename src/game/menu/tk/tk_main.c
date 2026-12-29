@@ -16,6 +16,8 @@
 #include "ffx/tk_sprite.h"
 #include "ffx/globals.h"
 #include "ffx/op_pad.h"
+#include "ffx/menu_queue.h"
+#include "ffx/menu_layout.h"
 
 typedef struct {
     s8 c[2];
@@ -205,18 +207,18 @@ void TkMenuCtrlMain(Task *task)
                     TkMenuSetMP(id, 1);
                 }
             }
-            if (trg & 0x200) {
+            if (trg & OP_PAD_L3) {
                 MsDebugFullCommand();
             }
-            if (trg & 0x400) {
+            if (trg & OP_PAD_R3) {
                 MsDebugFullItem();
             }
         }
         if (held & OP_PAD_START) {
-            if (trg & 0x400) {
+            if (trg & OP_PAD_R3) {
                 MsDebugFullMember();
             }
-            if (trg & 0x200) {
+            if (trg & OP_PAD_L3) {
                 for (i = 0; i < 8; i++) {
                     TkMenuSetSP(i, 99);
                 }
@@ -526,7 +528,7 @@ void TkMenuDrawMain(void)
     baseX = g_TkMenuMainBaseX;
     plateWidth = g_TOChrPlateWidth;
     g_TkMenuMainRowStep = 0x2C;
-    g_MenuMainOptionRowStep = 0x20;
+    g_MenuMainOptionRowStep = TK_ROW_HEIGHT;
     for (i = 0; i < playerCount; i++) {
         if (g_TkMenuMainRowSlide[i] != 0) {
             int dx = -(Math_ExpEaseLookupReverse(g_TkMenuMainRowSlide[i]) << 10) / 0x3000;
@@ -537,15 +539,15 @@ void TkMenuDrawMain(void)
                 TODrawBoxXYWHC2(dx + baseX + g_TkMn2MainPlatePos.x, py + g_TkMn2MainPlatePos.y,
                               g_TkMn2MainPlateRect[2], g_TkMn2MainPlateRect[3], g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
             }
-            TODrawMenuPlateXYWC2_Rfix(4, 5, dx + baseX, py, plateWidth, g_TOChrPlateColor0, g_TOChrPlateColor1);
+            TODrawMenuPlateXYWC2_Rfix(MENU_SHAPE_CHR_PLATE, MENU_SHAPE_CHR_PLATE_BAR, dx + baseX, py, plateWidth, g_TOChrPlateColor0, g_TOChrPlateColor1);
             TOMkpShapeXYWHC2(0x16, dx + baseX + g_TkMn2MainPos[0], py + g_TkMn2MainPos[1],
                           g_TkMn2MainRect[2], 0, 0x80808080, 0x80808080);
             TOMkpBaseMesFont(TOGetSaveChrName(chr), dx + baseX + g_TOChrPlateNameX, py + g_TOChrPlateNameY,
                           MenuPlayer_DamageClass2(chr));
-            TOMkpShapeXY(0x21, dx + baseX + g_TOChrPlateHpIconX, py + g_TOChrPlateHpIconY);
+            TOMkpShapeXY(MENU_SHAPE_HP, dx + baseX + g_TOChrPlateHpIconX, py + g_TOChrPlateHpIconY);
             sprintf(buf, g_TkMenuMainHpFmt, TkMenuGetHP(chr), TkMenuGetMaxHP(chr));
             TOMkpFont3d80StringColour(buf, dx + baseX + g_TOChrPlateHpX, py + g_TOChrPlateHpY, 0x25);
-            TOMkpShapeXY(0x22, dx + baseX + g_TOChrPlateMpIconX, py + g_TOChrPlateMpIconY);
+            TOMkpShapeXY(MENU_SHAPE_MP, dx + baseX + g_TOChrPlateMpIconX, py + g_TOChrPlateMpIconY);
             sprintf(buf, g_TkMenuMainMpFmt, TkMenuGetMP(chr), TkMenuGetMaxMP(chr));
             TOMkpFont3d80StringColour(buf, dx + baseX + g_TOChrPlateMpX, py + g_TOChrPlateMpY, 0x25);
             TOMkpShapeXY(0x3D, dx + baseX + g_TOChrPlateApBaseX, py + g_TOChrPlateApBaseY);
@@ -573,11 +575,11 @@ void TkMenuDrawMain(void)
             }
         }
     }
-    TOSeqGetPoint(1, g_TkMenuMainSeqPosGilStr, &x1.low, &y1.low);
+    TOSeqGetPoint(TO_SEQ_MENU, g_TkMenuMainSeqPosGilStr, &x1.low, &y1.low);
     TOMkpValueFont3d80(TkMenuGetGil(), x1.word, y1.word, 0x25);
     {
         u32 time = TkMenuGetTime();
-        TOSeqGetPoint(1, g_TkMenuMainSeqPosTimeStr, &x2.low, &y2.low);
+        TOSeqGetPoint(TO_SEQ_MENU, g_TkMenuMainSeqPosTimeStr, &x2.low, &y2.low);
 #ifdef FFX_TARGET_JP
         /* JP passes only the blinking colon color in the fourth argument. */
         EE_PROTO(void (*)(u32, int, int, int), TOMenuDrawTimer)(
@@ -586,17 +588,19 @@ void TkMenuDrawMain(void)
         TOMenuDrawTimer(time, x2.word, y2.word, 0x25, (time & 1) ? 0x25 : 1);
 #endif
     }
-    TOSeqGetPoint(1, g_TkMenuMainSeqPosGilShape, &x3.low, &y3.low);
+    TOSeqGetPoint(TO_SEQ_MENU, g_TkMenuMainSeqPosGilShape, &x3.low, &y3.low);
 #ifndef FFX_MSG_LEGACY
-    TOSeqGetPoint(1, g_TkMenuMainSeqPosGilShape2, &x2.low, &y2.low);
-    TOMkpShapeXY(0xD5, x3.word, y3.word);
-    TOMkpShapeXY(0xD6, x3.word + x2.word, y3.word + y2.word);
+    TOSeqGetPoint(TO_SEQ_MENU, g_TkMenuMainSeqPosGilShape2, &x2.low, &y2.low);
+    TOMkpShapeXY(TK_SHAPE_GIL_BASE, x3.word, y3.word);
+    TOMkpShapeXY(TK_SHAPE_GIL_OVERLAY, x3.word + x2.word, y3.word + y2.word);
 #else
-    TOMkpShapeXY(0xD5, x3.word, y3.word);
-    TOMkpShapeXY(0xD6, x3.word, y3.word);
+    TOMkpShapeXY(TK_SHAPE_GIL_BASE, x3.word, y3.word);
+    TOMkpShapeXY(TK_SHAPE_GIL_OVERLAY, x3.word, y3.word);
 #endif
-    TOMkpShapePair(0xD2, 0xD3, g_TkMenuMainPlateAX, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
-    TOMkpShapePair(0xD8, 0xD9, g_TkMenuMainPlateBX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
+    TOMkpShapePair(MENU_SHAPE_PLACE_SUB_PLATE_A2, MENU_SHAPE_PLACE_SUB_PLATE_BAR_A2,
+                   g_TkMenuMainPlateAX, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
+    TOMkpShapePair(MENU_SHAPE_PLACE_PLATE_A2, MENU_SHAPE_PLACE_PLATE_BAR_A2,
+                   g_TkMenuMainPlateBX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
     TOMkpShapeXY(0x27, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
     {
 #ifndef FFX_MSG_EARLY
@@ -634,32 +638,32 @@ void TkMenuOptionOpen(void)
     g_TkMenuMainCmdDone = 1;
     TkMenuMainSetIgnoreJoinFlag(0);
     g_TkMenuSkipUpperLayersFlag = 0;
-    TOSeqInitScene(1);
+    TOSeqInitScene(TO_SEQ_MENU);
     switch (g_TkMenuMainMaxOptions) {
     case 6:
-        TOSeqStartScene(1, g_TkMenuOptionSeqScene25);
+        TOSeqStartScene(TO_SEQ_MENU, g_TkMenuOptionSeqScene25);
         break;
     case 7:
-        TOSeqStartScene(1, g_TkMenuOptionSeqScene26);
+        TOSeqStartScene(TO_SEQ_MENU, g_TkMenuOptionSeqScene26);
         break;
     case 8:
-        TOSeqStartScene(1, g_TkMenuOptionSeqScene27);
+        TOSeqStartScene(TO_SEQ_MENU, g_TkMenuOptionSeqScene27);
         break;
     case 9:
-        TOSeqStartScene(1, g_TkMenuOptionSeqScene28);
+        TOSeqStartScene(TO_SEQ_MENU, g_TkMenuOptionSeqScene28);
         break;
     case 10:
-        TOSeqStartScene(1, g_TkMenuOptionSeqScene29);
+        TOSeqStartScene(TO_SEQ_MENU, g_TkMenuOptionSeqScene29);
         break;
     default:
-        TOSeqStartScene(1, g_TkMenuOptionSeqScene1);
+        TOSeqStartScene(TO_SEQ_MENU, g_TkMenuOptionSeqScene1);
         break;
     }
 }
 
 void TkMenuOptionClose(void) {
     g_TkMenuMainCmdDone = 0;
-    TOSeqStopExecScene(1);
+    TOSeqStopExecScene(TO_SEQ_MENU);
 }
 
 void TkMenuOptionLeave(void) {
@@ -847,8 +851,8 @@ void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode)
     case TK_MENU_NAME_ENTRY:
         TkMenuMainSetOneOption(TK_OPTION_NAME_ENTRY);
         break;
-    case 24:
-        TkMenuMainSetOneOption(0x37);
+    case TK_TITLE_WORD_ENTRY:
+        TkMenuMainSetOneOption(TK_OPTION_WORD_ENTRY);
         break;
     case TK_MENU_WEAPON_SHOP:
         TkMenuMainSetOneOption(TK_OPTION_WEAPON_SHOP);
@@ -940,7 +944,7 @@ void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode)
     g_TkMenuMainCmdWindow = window;
     window->update = MenuMain_UpdateCmdWindow;
     window->draw = MenuMain_DrawCmdWindow;
-    window->group = 2;
+    window->group = TK_GROUP_COMMAND;
     window->layer = 7;
     window->onRegister = 0;
     window->canClose = 0;
