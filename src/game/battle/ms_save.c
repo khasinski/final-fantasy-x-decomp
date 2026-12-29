@@ -9,6 +9,34 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
+#include "ffx/battle_ids.h"
+
+/* Initial save tables in the kernel file group. */
+enum SaveInitFile {
+    INIT_PLAYERS = 1,
+    INIT_OPTIONS = 3,
+    INIT_PARTY = 4,
+    INIT_EQUIPMENT = 5,
+    INIT_COMMAND_PANEL = 31
+};
+
+enum {
+    INIT_FILE_GROUP = 0xD,
+    INIT_BUFFER_ALIGN = 64,
+    INIT_EQUIPMENT_LIMIT = 35,
+    DEBUG_PLAYER_COMMAND_ROW = 18,
+    DEBUG_AEON_COMMAND_ROW = 19,
+    SAVE_ITEM_CAPACITY = (int)(sizeof(g_SaveData.itemIds) / sizeof(u16)),
+    SAVE_FRONT_SLOTS = 3,
+    SAVE_MEMBER_SLOTS = (int)sizeof(g_SaveData.party.members),
+    SAVE_RESERVE_SLOTS = SAVE_MEMBER_SLOTS - SAVE_FRONT_SLOTS,
+    SAVE_COUNTER_MAX = 999999999,
+    SPHERE_LEVEL_MAX = 99,
+    CONSTANT_AP_LEVEL = 101,
+    FIRST_SHARED_COMMAND = BTL_CMD_SPIRAL_CUT,
+    PLAYER_COMMAND_WORDS = (FIRST_SHARED_COMMAND - BTL_CMD_ATTACK) / 16,
+    DEBUG_SHARED_COMMANDS = BTL_CMD_ZANMATO - FIRST_SHARED_COMMAND + 1
+};
 
 BtlChr *MsGetMon(int id);
 int MsGetSavePlyFix(int id);
@@ -32,32 +60,32 @@ void MsSetSaveStartGame(void)
     u8 *str_tbl;
 
     MsStructClear(&g_SaveData, sizeof(SaveData));
-    GetCD()->f10(0xD);
+    GetCD()->f10(INIT_FILE_GROUP);
 
-    sz = GetCD()->f14(3);
-    Sg_MemSetAlign(0x40);
+    sz = GetCD()->f14(INIT_OPTIONS);
+    Sg_MemSetAlign(INIT_BUFFER_ALIGN);
     buf = user_malloc(sz, 5, g_MsSaveInitConfMemLabel, -1);
-    GetCD()->readFile(3, buf, 0, 0);
+    GetCD()->readFile(INIT_OPTIONS, buf, 0, 0);
     GetCD()->f8(0);
     g_SaveData.menu = *(SaveMenu *)MsGetExcelData(0, buf, 0);
     user_free(buf, 5);
 
-    sz = GetCD()->f14(4);
-    Sg_MemSetAlign(0x40);
+    sz = GetCD()->f14(INIT_PARTY);
+    Sg_MemSetAlign(INIT_BUFFER_ALIGN);
     buf = user_malloc(sz, 5, g_MsSaveInitPartyMemLabel, -1);
-    GetCD()->readFile(4, buf, 0, 0);
+    GetCD()->readFile(INIT_PARTY, buf, 0, 0);
     GetCD()->f8(0);
     g_SaveData.party = *(SaveParty *)MsGetExcelData(0, buf, 0);
     user_free(buf, 5);
 
-    sz = GetCD()->f14(5);
-    Sg_MemSetAlign(0x40);
+    sz = GetCD()->f14(INIT_EQUIPMENT);
+    Sg_MemSetAlign(INIT_BUFFER_ALIGN);
     buf = user_malloc(sz, 5, g_MsSaveInitWeaponMemLabel, -1);
-    GetCD()->readFile(5, buf, 0, 0);
+    GetCD()->readFile(INIT_EQUIPMENT, buf, 0, 0);
     GetCD()->f8(0);
     {
         void *first = 0;
-        for (i = 0; i < 0xC8; i++) {
+        for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++) {
             SaveEquipment *dst = &g_SaveEquipment[i];
             SaveEquipment *p = MsGetExcelData(i, buf, &str_tbl);
             if (first == 0) {
@@ -65,11 +93,11 @@ void MsSetSaveStartGame(void)
             } else if (first == p) {
                 break;
             }
-            if (i >= 0x23 && btl.loadExtraEquipment == 0) {
+            if (i >= INIT_EQUIPMENT_LIMIT && btl.loadExtraEquipment == 0) {
                 break;
             }
             *dst = *p;
-            if (dst->owner < 7) {
+            if (dst->owner < BTL_MAIN_PARTY) {
                 dst->nameId = MsWeaponNameNum(p);
                 MsWeaponName(dst->nameId, dst->owner, 0, &dst->model);
             }
@@ -77,12 +105,12 @@ void MsSetSaveStartGame(void)
     }
     user_free(buf, 5);
 
-    sz = GetCD()->f14(1);
-    Sg_MemSetAlign(0x40);
+    sz = GetCD()->f14(INIT_PLAYERS);
+    Sg_MemSetAlign(INIT_BUFFER_ALIGN);
     buf = user_malloc(sz, 5, g_MsSaveInitPlyMemLabel, -1);
-    GetCD()->readFile(1, buf, 0, 0);
+    GetCD()->readFile(INIT_PLAYERS, buf, 0, 0);
     GetCD()->f8(0);
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         PartySlot *p = MsGetExcelData(i, buf, &str_tbl);
         u8 *name_dst;
         u8 *name_src;
@@ -90,16 +118,16 @@ void MsSetSaveStartGame(void)
         name_dst = (u8 *)g_SaveData.names[i];
         name_src = str_tbl + p->nameOffset;
         /* PAL copies the full field even for names near the end of the string table. */
-        for (j = 0; j < 0x14; j++) {
+        for (j = 0; j < (int)sizeof(SaveCharacterName); j++) {
             *name_dst++ = name_src[j];
         }
     }
     user_free(buf, 5);
 
-    sz = GetCD()->f14(0x1F);
-    Sg_MemSetAlign(0x40);
+    sz = GetCD()->f14(INIT_COMMAND_PANEL);
+    Sg_MemSetAlign(INIT_BUFFER_ALIGN);
     buf = user_malloc(sz, 5, g_MsSaveInitMenuPanelMemLabel, -1);
-    GetCD()->readFile(0x1F, buf, 0, 0);
+    GetCD()->readFile(INIT_COMMAND_PANEL, buf, 0, 0);
     GetCD()->f8(0);
     g_SaveData.commandPanel = *(SaveCommandPanel *)MsGetExcelData(0, buf, 0);
     user_free(buf, 5);
@@ -107,7 +135,7 @@ void MsSetSaveStartGame(void)
     MsRandMize(g_SaveData.party.seedOffset + (s32)TkGetTotalSyncVCounter());
 
     j = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < (int)sizeof(g_SaveData.party.startingCounts); i++) {
         if (g_SaveData.party.startingItems[i] != 0xFFFF && g_SaveData.party.startingCounts[i] != 0) {
             g_SaveData.itemIds[j] = g_SaveData.party.startingItems[i];
             g_SaveData.itemCounts[j] = g_SaveData.party.startingCounts[i];
@@ -115,8 +143,9 @@ void MsSetSaveStartGame(void)
             MsSetItemCheck(g_SaveData.party.startingItems[i], MsGetItemCheck());
         }
     }
-    for (; j < 0x100; j++) {
-        g_SaveData.itemIds[j] = 0xFF;
+    /* A fresh save clears all 256 entries. The combat inventory uses 112. */
+    for (; j < SAVE_ITEM_CAPACITY; j++) {
+        g_SaveData.itemIds[j] = BTL_EMPTY_SLOT;
         g_SaveData.itemCounts[j] = 0;
     }
 
@@ -130,7 +159,7 @@ void MsSetSaveStartGame(void)
 
 void MsDebugFullMember(void) {
     int i;
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         MsSetSavePlyJoin(i, 1);
     }
     MsSaveEncountCheck();
@@ -139,12 +168,12 @@ void MsDebugFullMember(void) {
 #ifndef FFX_BTL_LEGACY
 void MsDebugFullStats(void) {
     int i;
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         PartySlot *s = &g_SavePartySlots[i];
-        s->baseHp = 99999;
-        s->hp = 99999;
-        s->baseMp = 9999;
-        s->mp = 9999;
+        s->baseHp = BTL_HP_BREAK_CAP;
+        s->hp = BTL_HP_BREAK_CAP;
+        s->baseMp = BTL_MP_BREAK_CAP;
+        s->mp = BTL_MP_BREAK_CAP;
         s->baseStats[0] = 0xFF;
         s->baseStats[1] = 0xFF;
         s->baseStats[2] = 0xFF;
@@ -159,7 +188,7 @@ void MsDebugFullStats(void) {
 
 void MsDebugFullSummon(void) {
     int i;
-    for (i = 8; i < 18; i++) {
+    for (i = BTL_VALEFOR; i < BTL_PLAYER_SLOTS; i++) {
         MsSetSavePlyJoin(i, 1);
     }
 }
@@ -170,61 +199,62 @@ void MsDebugFullCommand(void) {
     int sz;
     void *buf;
 
-    GetCD()->f10(0xD);
-    sz = GetCD()->f14(1);
-    Sg_MemSetAlign(0x40);
+    GetCD()->f10(INIT_FILE_GROUP);
+    sz = GetCD()->f14(INIT_PLAYERS);
+    Sg_MemSetAlign(INIT_BUFFER_ALIGN);
     buf = user_malloc(sz, 5, g_MsSaveInitPlyMemLabel, -1);
-    GetCD()->readFile(1, buf, 0, 0);
+    GetCD()->readFile(INIT_PLAYERS, buf, 0, 0);
     GetCD()->f8(0);
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         PartySlot *p = &g_SavePartySlots[i];
-        PartySlot *defaults = MsGetExcelData((i <= 7) ? 0x12 : 0x13, buf, 0);
+        PartySlot *defaults = MsGetExcelData(i < BTL_VALEFOR ? DEBUG_PLAYER_COMMAND_ROW : DEBUG_AEON_COMMAND_ROW, buf, 0);
         u16 *src = defaults->commandBits;
         u16 *dst = p->commandBits;
-        for (j = 0; j < 6; j++) {
+        for (j = 0; j < PLAYER_COMMAND_WORDS; j++) {
             *dst |= *src++;
             dst++;
         }
     }
     user_free(buf, 5);
-    for (i = 0; i < 0x83; i++) {
+    for (i = 0; i < DEBUG_SHARED_COMMANDS; i++) {
         g_SaveData.party.sharedCommandBits[i / 16] |= (1 << (i & 15));
     }
 }
 
 void MsDebugFullItem(void) {
     int i, j;
-    for (i = 0; i < 0x70; i++) {
+    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
         int empty = -1;
-        for (j = 0; j < 0x70; j++) {
-            if (g_SaveData.itemIds[j] == 0x2000 + i) {
-                g_SaveData.itemCounts[j] = 99;
+        for (j = 0; j < BTL_ITEM_SLOTS; j++) {
+            if (g_SaveData.itemIds[j] == BTL_ITEM_POTION + i) {
+                g_SaveData.itemCounts[j] = BTL_ITEM_STACK_MAX;
                 break;
             }
-            if (g_SaveData.itemIds[j] == 0xFF && empty < 0) {
+            if (g_SaveData.itemIds[j] == BTL_EMPTY_SLOT && empty < 0) {
                 empty = j;
             }
         }
+        /* The debug command overwrites the slot chosen by the search. */
         empty = i;
         if (empty >= 0) {
-            g_SaveData.itemIds[empty] = 0x2000 + i;
-            g_SaveData.itemCounts[empty] = 99;
+            g_SaveData.itemIds[empty] = BTL_ITEM_POTION + i;
+            g_SaveData.itemCounts[empty] = BTL_ITEM_STACK_MAX;
         }
     }
 }
 
 void MsDebugAllItemsOne(void) {
     int i;
-    for (i = 0; i < 0x70; i++) {
-        g_SaveData.itemIds[i] = 0x2000 + i;
+    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
+        g_SaveData.itemIds[i] = BTL_ITEM_POTION + i;
         g_SaveData.itemCounts[i] = 1;
     }
 }
 
 void MsDebugClearItems(void) {
     int i;
-    for (i = 0; i < 0x70; i++) {
-        g_SaveData.itemIds[i] = 0xFF;
+    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
+        g_SaveData.itemIds[i] = BTL_EMPTY_SLOT;
         g_SaveData.itemCounts[i] = 0;
     }
 }
@@ -232,27 +262,27 @@ void MsDebugClearItems(void) {
 void MsDebugAddItem(int delta) {
     SaveData *s = &g_SaveData;
     int i;
-    for (i = 0; i < 0x70; i++) {
-        s->itemIds[i] = 0x2000 + i;
-        s->itemCounts[i] = MsCheckRange(s->itemCounts[i] + delta, 0, 99);
+    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
+        s->itemIds[i] = BTL_ITEM_POTION + i;
+        s->itemCounts[i] = MsCheckRange(s->itemCounts[i] + delta, 0, BTL_ITEM_STACK_MAX);
     }
 }
 
 void MsDebugSetAllSP(void) {
     int i;
-    for (i = 0; i < 18; i++) {
-        g_SaveData.slot[i].sphereLevels = 0x62;
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
+        g_SaveData.slot[i].sphereLevels = SPHERE_LEVEL_MAX - 1;
     }
 }
 
 void MsDebugFullGill(void) {
-    g_SaveGil = 999999899;
+    g_SaveGil = SAVE_COUNTER_MAX - 100;
 }
 
 void MsDebugWeakAll(void) {
     int i;
     if (MsGetChrTop() != 0) {
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             MsGetChr(i)->params.currentHp = 1;
             MsSetChrWeak(i, -1);
         }
@@ -262,7 +292,7 @@ void MsDebugWeakAll(void) {
 void MsDebugWeakParty(int flag) {
     int i;
     if (MsGetChrTop() != 0) {
-        for (i = 0; i < 0x12; i++) {
+        for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
             BtlChr *c = MsGetChr(i);
             if (flag != 0) {
                 c->params.currentHp = 1;
@@ -277,7 +307,7 @@ void MsDebugWeakParty(int flag) {
 void MsDebugWeakMonsters(int flag) {
     int i;
     if (MsGetChrTop() != 0) {
-        for (i = 0x14; i < 0x1C; i++) {
+        for (i = BTL_MON_TOP; i < BTL_MON_TOP + BTL_MON_COUNT; i++) {
             BtlChr *c = MsGetChr(i);
             if (flag != 0) {
                 c->params.currentHp = 1;
@@ -293,9 +323,9 @@ void MsDebugAbilityOne(void) {
     int i;
     int j;
     PartySlot *s;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         s = &g_SavePartySlots[i];
-        for (j = 0; j < 20; j++) {
+        for (j = 0; j < BTL_MODE_SLOTS; j++) {
             if (s->modeUsesRemaining[j] != 0) {
                 s->modeUsesRemaining[j] = 1;
             }
