@@ -714,16 +714,24 @@ int MsGetSaveChrNameSize(int unused) {
     return sizeof(SaveCharacterName);
 }
 
+enum PartyFlagBit {
+    PARTY_JOIN = 0,
+    PARTY_LEFT = 1,
+    PARTY_FIXED = 2,
+    PARTY_EVER_JOINED = 4
+};
+
 int MsGetSavePlyJoin(int id) {
-    return g_SavePartySlots[(u8)id].partyFlags & 1;
+    return g_SavePartySlots[(u8)id].partyFlags & (1 << PARTY_JOIN);
 }
 
 int MsGetSavePlyJoined(int id) {
-    return (g_SavePartySlots[(u8)id].partyFlags >> 4) & 1;
+    return (g_SavePartySlots[(u8)id].partyFlags >> PARTY_EVER_JOINED) & 1;
 }
 
 void MsSetSavePlyBit4(int id, int on) {
-    g_SavePartySlots[(u8)id].partyFlags = (g_SavePartySlots[(u8)id].partyFlags & ~0x10) | ((on & 1) << 4);
+    g_SavePartySlots[(u8)id].partyFlags = (g_SavePartySlots[(u8)id].partyFlags & ~(1 << PARTY_EVER_JOINED)) |
+                                          ((on & 1) << PARTY_EVER_JOINED);
 }
 
 u8 *MsGetSaveOutParty(int *n);
@@ -737,13 +745,14 @@ void MsSetSavePlyJoin(int id, int join)
     id &= 0xFF;
     if (join != 0) {
         MsChangeWeaponInvisible(id, 0);
-        g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~1) | (join & 1);
-        g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~0x10) | ((join & 1) << 4);
-        if (id < 8) {
+        g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~(1 << PARTY_JOIN)) | (join & 1);
+        g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~(1 << PARTY_EVER_JOINED)) |
+                                          ((join & 1) << PARTY_EVER_JOINED);
+        if (id < BTL_VALEFOR) {
             int not_in;
             p = MsGetSaveInParty(0);
             not_in = 1;
-            for (i = 0; i < 0x14; i++) {
+            for (i = 0; i < SAVE_MEMBER_SLOTS; i++) {
                 c = p[i];
                 if (c == id) {
                     not_in = 0;
@@ -755,7 +764,7 @@ void MsSetSavePlyJoin(int id, int join)
                 p = MsGetSaveOutParty(&cnt);
                 for (i = 0; i < cnt; i++) {
                     c = p[i];
-                    if (c == 0xFF) {
+                    if (c == BTL_NO_ACTOR) {
                         p[i] = id;
                         break;
                     }
@@ -764,13 +773,13 @@ void MsSetSavePlyJoin(int id, int join)
         }
     } else {
         if (MsGetSavePlyLeft(id) == 0) {
-            g_SavePartySlots[id].partyFlags &= ~1;
+            g_SavePartySlots[id].partyFlags &= ~(1 << PARTY_JOIN);
             p = MsGetSaveInParty(0);
-            for (i = 0; i < 0x14; i++) {
+            for (i = 0; i < SAVE_MEMBER_SLOTS; i++) {
                 u8 *q = &p[i];
                 c = *q;
                 if (c == id) {
-                    *q = 0xFF;
+                    *q = BTL_NO_ACTOR;
                     break;
                 }
             }
@@ -779,27 +788,29 @@ void MsSetSavePlyJoin(int id, int join)
     MsSaveEncountCheck();
 }
 
+/* Search the reserves before the front line, both for a member already
+ * in the roster and for a free slot when a member has just joined. */
 int MsExchangeSaveParty(int actor, int destination) {
     int idx = -1;
     u8 *members = MsGetSaveInParty(0);
     int i;
 
     if (actor < 0) {
-        actor = 0xFF;
+        actor = BTL_NO_ACTOR;
     }
-    for (i = 0; i < 17; i++) {
-        if (members[i + 3] != 0xFF && members[i + 3] >= 8) {
-            members[i + 3] = 0xFF;
+    for (i = 0; i < SAVE_RESERVE_SLOTS; i++) {
+        if (members[i + SAVE_FRONT_SLOTS] != BTL_NO_ACTOR && members[i + SAVE_FRONT_SLOTS] >= BTL_VALEFOR) {
+            members[i + SAVE_FRONT_SLOTS] = BTL_NO_ACTOR;
         }
     }
-    for (i = 0; i < 17; i++) {
-        if (members[i + 3] == actor) {
-            idx = i + 3;
+    for (i = 0; i < SAVE_RESERVE_SLOTS; i++) {
+        if (members[i + SAVE_FRONT_SLOTS] == actor) {
+            idx = i + SAVE_FRONT_SLOTS;
             break;
         }
     }
     if (idx < 0) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < SAVE_FRONT_SLOTS; i++) {
             if (members[i] == actor) {
                 idx = i;
                 break;
@@ -807,15 +818,15 @@ int MsExchangeSaveParty(int actor, int destination) {
         }
     }
     if (idx < 0 && MsGetSavePlyJoin(actor) != 0) {
-        for (i = 0; i < 17; i++) {
-            if (members[i + 3] == 0xFF) {
-                idx = i + 3;
+        for (i = 0; i < SAVE_RESERVE_SLOTS; i++) {
+            if (members[i + SAVE_FRONT_SLOTS] == BTL_NO_ACTOR) {
+                idx = i + SAVE_FRONT_SLOTS;
                 break;
             }
         }
         if (idx < 0) {
-            for (i = 0; i < 3; i++) {
-                if (members[i] == 0xFF) {
+            for (i = 0; i < SAVE_FRONT_SLOTS; i++) {
+                if (members[i] == BTL_NO_ACTOR) {
                     idx = i;
                     break;
                 }
@@ -825,10 +836,11 @@ int MsExchangeSaveParty(int actor, int destination) {
     if (idx >= 0 && destination >= 0) {
         u8 *dst = &members[destination];
         int prev = *dst;
-        if (prev >= 8) {
-            prev = 0xFF;
+        if (prev >= BTL_VALEFOR) {
+            prev = BTL_NO_ACTOR;
         }
-        if ((actor == 0xFF || MsGetSavePlyFix(actor) == 0) && (prev == 0xFF || MsGetSavePlyFix(prev) == 0)) {
+        if ((actor == BTL_NO_ACTOR || MsGetSavePlyFix(actor) == 0) &&
+            (prev == BTL_NO_ACTOR || MsGetSavePlyFix(prev) == 0)) {
             members[idx] = prev;
             *dst = actor;
             return -1;
@@ -838,19 +850,19 @@ int MsExchangeSaveParty(int actor, int destination) {
 }
 
 int MsGetSavePlyLeft(u8 id) {
-    return (g_SavePartySlots[id].partyFlags >> 1) & 1;
+    return (g_SavePartySlots[id].partyFlags >> PARTY_LEFT) & 1;
 }
 
 void MsSetSavePlyLeft(u8 id, int on) {
-    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~2) | ((on & 1) << 1);
+    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~(1 << PARTY_LEFT)) | ((on & 1) << PARTY_LEFT);
 }
 
 int MsGetSavePlyFix(int id) {
-    return (g_SavePartySlots[(u8)id].partyFlags >> 2) & 1;
+    return (g_SavePartySlots[(u8)id].partyFlags >> PARTY_FIXED) & 1;
 }
 
 void MsSetSavePlyFix(u8 id, int on) {
-    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~4) | ((on & 1) << 2);
+    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~(1 << PARTY_FIXED)) | ((on & 1) << PARTY_FIXED);
 }
 
 void MsGetSavePartyMember(int *first, int *second, int *third) {
@@ -877,17 +889,17 @@ SaveData *MsGetSaveEventAddress(void) {
 
 void MsSetSaveParty(void) {
     int i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < SAVE_FRONT_SLOTS; i++) {
         g_SaveInParty[i] = g_BtlParty[i];
     }
 }
 
 void MsSetSaveOutParty(void) {
     SaveData *s = &g_SaveData;
-    u8 *d = &s->party.members[3];
+    u8 *d = &s->party.members[SAVE_FRONT_SLOTS];
     int i;
 
-    for (i = 0; i < 17; i++) {
+    for (i = 0; i < SAVE_RESERVE_SLOTS; i++) {
         *d++ = g_MsPartyReserveList[i];
     }
 }
@@ -900,7 +912,7 @@ void MsSetSaveData(void) {
     MsSetSaveParty();
     MsSetSaveOutParty();
     s = g_SavePartySlots;
-    for (i = 0; i < 18; i++, s++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++, s++) {
         BattleChrParams *c = &MsGetChr(i)->params;
         int recovery;
         s->weapon = c->equipmentIds[0];
@@ -926,7 +938,7 @@ void MsSetSaveData(void) {
         s->overdrive = c->overdrive;
         s->overdriveMax = c->maxOverdrive;
     }
-    for (i = 8; i < 18; i++) {
+    for (i = BTL_VALEFOR; i < BTL_PLAYER_SLOTS; i++) {
         MsSetSaveParam(i);
     }
 }
@@ -951,8 +963,8 @@ void MsSetGIL(s32 gil) {
     if (gil < 0) {
         gil = 0;
     }
-    if (gil > 999999999) {
-        gil = 999999999;
+    if (gil > SAVE_COUNTER_MAX) {
+        gil = SAVE_COUNTER_MAX;
     }
     g_SaveGil = gil;
 }
@@ -979,24 +991,25 @@ s32 MsGetSaveNextAP(int id) {
 int MsGetNextAP(int id) {
     BattlePlayerData *player = MsGetExcelData(id, g_MsPlayerDataTable, 0);
     int level = g_SaveData.slot[id].sphereLevels + g_SaveData.slot[id].sphereLevelsUsed;
-    if (level < 0x65) {
+    if (level < CONSTANT_AP_LEVEL) {
         int squared = level * level;
-        return ((level * player->apCubic * squared) / 100) + ((squared * player->apQuadratic) / 10) + ((level + 1) * player->apLinear);
+        return ((level * player->apCubic * squared) / 100) +
+               ((squared * player->apQuadratic) / 10) + ((level + 1) * player->apLinear);
     }
     return player->apAfterLevel100;
 }
 
 u32 MsSaveAddAP(int id, int amount) {
     u8 i = id;
-    int add = MsCheckRange(amount, 0, 999999999);
+    int add = MsCheckRange(amount, 0, SAVE_COUNTER_MAX);
     u32 next;
-    g_SaveData.slot[i].ap = MsCheckRange(g_SaveData.slot[i].ap + add, 0, 999999999);
-    g_SaveData.slot[i].nextAp = MsCheckRange(g_SaveData.slot[i].nextAp + add, 0, 999999999);
+    g_SaveData.slot[i].ap = MsCheckRange(g_SaveData.slot[i].ap + add, 0, SAVE_COUNTER_MAX);
+    g_SaveData.slot[i].nextAp = MsCheckRange(g_SaveData.slot[i].nextAp + add, 0, SAVE_COUNTER_MAX);
     while (1) {
         next = MsGetNextAP(i);
-        if ((u32)g_SaveData.slot[i].nextAp >= next && (s32)next > 0 && g_SaveData.slot[i].sphereLevels < 99) {
+        if ((u32)g_SaveData.slot[i].nextAp >= next && (s32)next > 0 && g_SaveData.slot[i].sphereLevels < SPHERE_LEVEL_MAX) {
             g_SaveData.slot[i].nextAp -= next;
-            g_SaveData.slot[i].sphereLevels = MsCheckRange(g_SaveData.slot[i].sphereLevels + 1, 0, 99);
+            g_SaveData.slot[i].sphereLevels = MsCheckRange(g_SaveData.slot[i].sphereLevels + 1, 0, SPHERE_LEVEL_MAX);
             continue;
         }
         break;
@@ -1014,14 +1027,14 @@ int MsPaySaveSP(int id, int cost) {
 
     if (remaining >= 0) {
         g_SaveData.slot[i].sphereLevels = remaining;
-        g_SaveData.slot[i].sphereLevelsUsed = MsCheckRange(g_SaveData.slot[i].sphereLevelsUsed + cost, 0, 101);
+        g_SaveData.slot[i].sphereLevelsUsed = MsCheckRange(g_SaveData.slot[i].sphereLevelsUsed + cost, 0, CONSTANT_AP_LEVEL);
         return 0;
     }
     return -1;
 }
 
 PartySlot *MsGetSavePlayerPtr(int id) {
-    if ((u8)id < 0x12) {
+    if ((u8)id < BTL_PLAYER_SLOTS) {
         return &g_SavePartySlots[(u8)id];
     }
     return 0;
@@ -1030,7 +1043,7 @@ PartySlot *MsGetSavePlayerPtr(int id) {
 void MsSetSaveParamAll(void) {
     int i;
     g_BtlEncountOn = 1;
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         MsSetSaveParam(i);
     }
 }
@@ -1301,14 +1314,14 @@ void *func_001BF420(void) {
 
 u8 *MsGetSaveInParty(int *n) {
     if (n != 0) {
-        *n = 3;
+        *n = SAVE_FRONT_SLOTS;
     }
     return g_SaveInParty;
 }
 
 u8 *MsGetSaveOutParty(int *n) {
     if (n != 0) {
-        *n = 0x11;
+        *n = SAVE_RESERVE_SLOTS;
     }
     return g_SaveOutParty;
 }
