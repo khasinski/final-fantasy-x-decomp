@@ -346,6 +346,9 @@ s32 _TOInitMessageWaitNormal(TOMsgWindow *win);
 extern s32 g_TOBtlPadScrollKeepStart;
 extern s32 g_TOBtlPadScrollStart;
 
+/* TextItem.fontMode selects the passes in TOMakePktFont1612. */
+enum { TO_FONT_SHADOW = 0, TO_FONT_EDGE = 1, TO_FONT_ITALIC = 3 };
+
 /* One character of a font texture, filled by TOFontGlyphSprite and TOGetFontInfo. */
 typedef struct TOGlyphInfo {
 #ifdef FFX_MSG_EARLY

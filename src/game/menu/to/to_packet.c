@@ -27,6 +27,7 @@ void TOInitScreen(void)
     g_TODmaChannel = sceDmaGetChan(1);
 }
 
+/* Reserve the DMA END tag and the VIF DIRECT command before writing GIF data. */
 void TOOpenPktbuff(void)
 {
     g_TOPktCursor = g_TOPktBuf;
@@ -111,7 +112,7 @@ void TOBtlInitGS(void)
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1)
 {
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND | GS_PRIM_UV, 0, 7);
-    GIF_CUR()->ul64[1] = 0x441441E;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(1, TO_REGS_BOX | (TO_REGS_BOX << 12));
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsWords4(0x10, 0x10, 0x70, 0x58);
@@ -128,7 +129,7 @@ Quad32 *TOAdpBoxXY2RGBA(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, in
     Quad32 *vertex;
 
     p->data = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_BOX_UV, 0, 5);
-    p->reg = 0x441EE;
+    p->reg = TO_REGS_SETUP(2, TO_REGS_BOX);
     p = TOAdpALPHA(p + 1, 0, 1, 0, 1, 0x80);
     p = TOAdpTEST(p, 1, 7, 0, 0, 0, 0, 0, 0);
     vertex = TOAdpWords4(p, r, g, b, a);
@@ -140,7 +141,7 @@ Quad32 *TOAdpBoxXY2RGBA(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, in
 #define DRAW_BOX(x0, y0, x1, y1, r, g, b, a) \
     { \
         GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_BOX_UV, 0, 5); \
-        GIF_CUR()->ul64[1] = 0x441EE; \
+        GIF_CUR()->ul64[1] = TO_REGS_SETUP(2, TO_REGS_BOX); \
         GIF_NEXT(); \
         TOGsALPHA(0, 1, 0, 1, 0x80); \
         TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0); \
@@ -153,7 +154,7 @@ Quad32 *TOAdpBoxXY2RGBA(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, in
 #define DRAW_BOX_TWO_COLORS(x0, y0, x1, y1, leftColor, rightColor) \
     { \
         GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND, 0, 10); \
-        GIF_CUR()->ul64[1] = 0x41414141EEUL; \
+        GIF_CUR()->ul64[1] = TO_REGS_SETUP(2, TO_REGS_COLORED_QUAD); \
         GIF_NEXT(); \
         TOGsALPHA(0, 1, 0, 1, 0x80); \
         TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0); \
@@ -181,7 +182,7 @@ void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a
 void TOMakePktDirectBoxXYWH(int x, int y, int w, int h, int r, int g, int b, int a)
 {
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_SPRITE, 0, 4);
-    GIF_CUR()->ul64[1] = 0x441E;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(1, TO_REGS_BOX);
     GIF_NEXT();
     TOGsTEST(1, 1, 0, 0, 0, 0, 0, 0);
     TOGsWords4(r, g, b, a);
@@ -210,6 +211,7 @@ void TODrawBoxXY2C2(int x0, int y0, int x1, int y1, u32 leftColor, u32 rightColo
     DRAW_BOX_TWO_COLORS(x0, y0, x1, y1, leftColor, rightColor);
 }
 
+/* A partially filled gauge uses the gradient color at w / maxw. */
 void TODrawBoxXYWHC2FW(int x, int y, int w, int h, u32 leftColor, u32 fullColor, int maxw)
 {
     int r0 = leftColor & 0xFF;
@@ -224,7 +226,7 @@ void TODrawBoxXYWHC2FW(int x, int y, int w, int h, u32 leftColor, u32 fullColor,
     u32 rightColor;
 
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND, 0, 10);
-    GIF_CUR()->ul64[1] = 0x41414141EEUL;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(2, TO_REGS_COLORED_QUAD);
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
@@ -251,14 +253,14 @@ void TOMakePktMovieFont1612(TextItem *it, TOGlyphInfo *ci)
     lowerItem.box.y0++;
 #ifndef FFX_MSG_EARLY
     switch (it->fontMode) {
-    case 1:
+    case TO_FONT_EDGE:
         TOMakePktMovieFont1612Edge(it, ci);
         TOMakePktMovieFont1612Edge(&lowerItem, ci);
         TOMakePktMovieFont1612Font(it, ci);
         TOMakePktMovieFont1612Font(&lowerItem, ci);
         it->box.x0 += ci->width + 4;
         break;
-    case 3:
+    case TO_FONT_ITALIC:
         TOMakePktFontLItalicEdge(it, ci);
         TOMakePktFontLItalicEdge(&lowerItem, ci);
         TOMakePktFontLItalicFont(it, ci);
@@ -290,7 +292,7 @@ void TOMakePktMovieFont1612(TextItem *it, TOGlyphInfo *ci)
 
 #define DRAW_EDGE_SPRITES(it, ci, tbl) \
     { \
-        GIF_AD(SCE_GIF_SET_TAG(10, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 4), 0x4343UL); \
+        GIF_AD(SCE_GIF_SET_TAG(10, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 4), TO_REGS_UV_PAIR); \
         for (i = 0; i < 10; i++) { \
             TOGsXY2(ci->u0, ci->v0); \
             TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + tbl.xy[i][1]); \
@@ -304,7 +306,7 @@ void TOMakePktMovieFont1612Font(TextItem *it, TOGlyphInfo *ci)
     int cbp = TO_CLUT_FONT;
     int pal;
 
-    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 9), 0x00043431EEEEUL);
+    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 9), TO_REGS_SETUP(4, TO_REGS_SPRITE));
     pal = it->clut & 0xF;
     if (pal >= 8) {
         cbp = TO_CLUT_FONT_2;
@@ -332,8 +334,8 @@ void TOMakePktMovieFont1612Edge(TextItem *it, TOGlyphInfo *ci)
     GlyphEdgeOffsets tbl = g_TOMovieFontEdgeOffsets;
     int i;
 
-    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_POINT, 0, 5), 0x1EEEEUL);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, 11964, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
+    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_POINT, 0, 5), TO_REGS_SETUP(4, GIF_REG_RGBAQ));
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
     GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, TO_CLUT_FONT, SCE_GS_PSMCT32, 0, ((it->clut >> 4) << 1) + ci->clut, 0), GS_REG_TEX0_1);
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
@@ -346,28 +348,28 @@ void TOMakePktFont1612(TextItem *it, TOGlyphInfo *ci)
 {
     switch (it->fontMode) {
 #ifdef FFX_TARGET_JP
-    case 0:
+    case TO_FONT_SHADOW:
         TOMakePktFont1612Shadow(it, ci);
         TOMakePktFont1612Font(it, ci);
         it->box.x0 += ci->width + 2;
         break;
 #endif
-    case 1:
+    case TO_FONT_EDGE:
         TOMakePktFont1612Edge(it, ci);
         TOMakePktFont1612Font(it, ci);
 #if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_JP)
-        /* DEBT(REG): keep the packet cursor in s0 across both draws. */
+        /* DEBT(REG): without this use, the item and glyph swap s0 and s1. */
         __asm__("" : : "r"(it));
 #endif
         it->box.x0 += ci->width + 4;
         break;
 #ifndef FFX_TARGET_JP
-    case 3:
+    case TO_FONT_ITALIC:
         TOMakePktFontLItalicEdge(it, ci);
         TOMakePktFontLItalicFont(it, ci);
         it->box.x0 += ci->width + 4;
         break;
-    case 0:
+    case TO_FONT_SHADOW:
 #endif
     default:
         TOMakePktFont1612Shadow(it, ci);
@@ -383,7 +385,7 @@ void TOMakePktFont1612Font(TextItem *it, TOGlyphInfo *ci)
     int pal;
 
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 7);
-    GIF_CUR()->ul64[1] = 0x43431EE;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(2, TO_REGS_SPRITE);
     GIF_NEXT();
     pal = it->clut & 0xF;
     if (pal >= 8) {
@@ -402,7 +404,7 @@ void _TOMakePktFont1612Font(TextItem *it, TOGlyphInfo *ci)
     int pal;
 
     GIF_CUR()->ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 7);
-    GIF_CUR()->ul64[1] = 0x43431EE;
+    GIF_CUR()->ul64[1] = TO_REGS_SETUP(2, TO_REGS_SPRITE);
     GIF_NEXT();
     pal = it->clut & 0xF;
     if (pal >= 8) {
@@ -417,8 +419,8 @@ void _TOMakePktFont1612Font(TextItem *it, TOGlyphInfo *ci)
 
 void TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *ci)
 {
-    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 7), 0x043431EEUL);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, 11964, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
+    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE, 0, 7), TO_REGS_SETUP(2, TO_REGS_SPRITE));
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, ((it->clut >> 4) << 1) + ci->clut, 0), GS_REG_TEX0_1);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_CUR()->ui32[0] = (ci->u0 << 4) + 8;
@@ -434,8 +436,8 @@ void TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *ci)
 
 void _TOMakePktFont1612Shadow(TextItem *it, TOGlyphInfo *ci)
 {
-    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 10), 0x43431EEEEEUL);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, 11964, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
+    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 10), TO_REGS_SETUP(5, TO_REGS_SPRITE));
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, 0, 2), GS_REG_TEX0_1);
     GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, ((it->clut >> 4) << 1) + ci->clut, 0), GS_REG_TEX0_1);
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 1);
@@ -456,8 +458,8 @@ void TOMakePktFont1612Edge(TextItem *it, TOGlyphInfo *ci)
     GlyphEdgeOffsets tbl = g_TOFontEdgeOffsets;
     int i;
 
-    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 3), 0x01EEUL);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, 11964, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
+    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 3), TO_REGS_SETUP(2, GIF_REG_RGBAQ));
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
     GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, TO_CLUT_FONT, SCE_GS_PSMCT32, 0, ((it->clut >> 4) << 1) + ci->clut, 0), GS_REG_TEX0_1);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     DRAW_EDGE_SPRITES(it, ci, tbl);
@@ -469,8 +471,8 @@ void _TOMakePktFont1612Edge(TextItem *it, TOGlyphInfo *ci)
     GlyphEdgeOffsets tbl = g_TOFontEdgeOffsets;
     int i;
 
-    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 3), 0x01EEUL);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, 11964, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
+    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 3), TO_REGS_SETUP(2, GIF_REG_RGBAQ));
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
     GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, TO_CLUT_FONT, SCE_GS_PSMCT32, 0, ((it->clut >> 4) << 1) + ci->clut, 0), GS_REG_TEX0_1);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     DRAW_EDGE_SPRITES(it, ci, tbl);
@@ -481,7 +483,8 @@ void TOMakePktFontLItalicFont(TextItem *it, TOGlyphInfo *ci)
     int cbp = TO_CLUT_FONT;
     int pal;
 
-    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_TEXTURED | GS_PRIM_BLEND | GS_PRIM_UV, 0, 11), 0x0434343431EEUL);
+    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_TEXTURED | GS_PRIM_BLEND | GS_PRIM_UV, 0, 11),
+           TO_REGS_SETUP(2, GIF_REG_RGBAQ | (TO_REGS_UV_QUAD << 4)));
     pal = it->clut & 0xF;
     if (pal >= 8) {
         cbp = TO_CLUT_FONT_2;
@@ -506,11 +509,11 @@ void TOMakePktFontLItalicEdge(TextItem *it, TOGlyphInfo *ci)
     GlyphEdgeOffsets tbl = g_TOFontEdgeOffsets;
     int i;
 
-    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 3), 0x01EEUL);
-    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, 11964, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
+    GIF_AD(SCE_GIF_SET_TAG(1, 1, 1, MENU_PRIM_SPRITE_GOURAUD, 0, 3), TO_REGS_SETUP(2, GIF_REG_RGBAQ));
+    GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, SCE_GS_PSMT8, 7, 10, 1, 0, TO_CLUT_FONT_2, SCE_GS_PSMCT32, 0, 0, 1), GS_REG_TEX0_1);
     GIF_AD(SCE_GS_SET_TEX0(ci->tbp, 2, ci->psm, 7, 10, 1, 0, TO_CLUT_FONT, SCE_GS_PSMCT32, 0, ((it->clut >> 4) << 1) + ci->clut, 0), GS_REG_TEX0_1);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
-    GIF_AD(SCE_GIF_SET_TAG(10, 1, 1, MENU_PRIM_QUAD, 0, 8), 0x43434343UL);
+    GIF_AD(SCE_GIF_SET_TAG(10, 1, 1, MENU_PRIM_QUAD, 0, 8), TO_REGS_UV_QUAD);
     for (i = 0; i < 10; i++) {
         TOGsXYFrac(ci->u0, 8, ci->v0, 8);
         TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0] + 5, it->box.y0 + TO_GLYPH_OFFSET_Y(ci) + tbl.xy[i][1]);
@@ -566,7 +569,7 @@ void TOMakePktXYOffset(int x, int y)
 
 #ifndef FFX_PARTIAL_EE
 /* Startup dimensions returned by TOGetScreenWH and the TOCtrlPkt kick guard. */
-s16 g_TOScreenWidth PAL_DATA("screen_w") = 512;
-s16 g_TOScreenHeight PAL_DATA("screen_h") = 416;
+s16 g_TOScreenWidth PAL_DATA("screen_w") = MENU_SCREEN_W;
+s16 g_TOScreenHeight PAL_DATA("screen_h") = MENU_SCREEN_H;
 s32 g_TOAddPktEnabled PAL_DATA("packet_enable") = 1;
 #endif
