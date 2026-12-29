@@ -6,10 +6,12 @@ typedef struct Vec4 {
     float x, y, z, w;
 } Vec4;
 
-/* The VU matrix helpers use four consecutive vectors. The map renderer
- * copies these with doubleword moves. VU buffers add quadword alignment. */
+/* OP embeds the array directly in four-byte aligned command records.
+ * The map renderer copies the same rows with doubleword moves. */
+typedef float MatrixRows[4][4];
+
 typedef union Matrix4 {
-    float m[4][4];
+    MatrixRows m;
     float flat[16];
     Vec4 rows[4];
 } __attribute__((aligned(8))) Matrix4;

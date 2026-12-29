@@ -149,7 +149,7 @@ typedef struct ScriptSub {
     u8 drawSelector;            /* OPUS_POOL_DRAW selects the pool callback table */
     OpusSlotWork work;
     union {
-        float localMatrix[4][4];
+        MatrixRows localMatrix;
         struct {
             u8 padC0[2];
             s16 alphaMode;
@@ -352,15 +352,15 @@ typedef struct ScriptThread {
     float translation[4];
     /* The parent or bone matrix of a command, or up to four work vectors. */
     union {
-        float values[4][4];
+        MatrixRows values;
         Vec4 vectors[4];
     } workMatrix;
-    float modelMatrix[4][4];            /* matrices built by opu_mdmap */
-    float drawMatrix[4][4];
+    MatrixRows modelMatrix;            /* matrices built by opu_mdmap */
+    MatrixRows drawMatrix;
     /* Character transforms and draw setup reuse this scratch area.
        Keep the thread's four-byte alignment despite the packed UV pair. */
     union {
-        float matrix[4][4];
+        MatrixRows matrix;
         OpMdDrawReq draw __attribute__((packed));
         u8 bytes[0x110];
     } scratch;
@@ -378,8 +378,8 @@ typedef struct ScriptThread {
     ScriptSub *sub;
     s16 *activeList;
     u8 pad228[0x58];
-    float localMatrix[4][4];
-    float screenMatrix[4][4];
+    MatrixRows localMatrix;
+    MatrixRows screenMatrix;
     OpusPool pool;              /* copied in and out as a whole OpusPoolHeader */
 } ScriptThread;
 
