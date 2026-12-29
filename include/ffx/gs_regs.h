@@ -3,14 +3,18 @@
 
 /* Privileged GS registers. Some transfer paths access only the low byte. */
 #define GS_CSR_ADDR     0x12001000
+#define GS_IMR_ADDR     0x12001010
 #define GS_BUSDIR_ADDR  0x12001040
 #define GS_CSR_FINISH   0x02
 
 /* GS register addresses (A+D) */
+#define GS_REG_PRIM       0x00
 #define GS_REG_RGBAQ      0x01
+#define GS_REG_XYZ2       0x05
 #define GS_REG_TEX0_1     0x06
 #define GS_REG_CLAMP_1    0x08
 #define GS_REG_FOG        0x0A
+#define GS_REG_XYZ3       0x0D
 #define GS_REG_TEX1_1     0x14
 #define GS_REG_TEX2_1     0x16
 #define GS_REG_XYOFFSET_1 0x18

@@ -436,34 +436,42 @@ int yiArc_readmem(void *ctx, YiArcHeader *header)
     NO_RESULT;
 }
 
-extern s32 g_YiFrameGifPacket[12]; /* DMA tag + VIF codes sent by yiSendFrameRegsPacket */
-void yiSendFrameRegsPacket(void) {
-    DmaChannel *temp_2_2;
-    s32 *temp_2;
-    s32 *temp_3;
+/* The tag specifies four writes, but this function prepares only the first
+ * two. Leave the trailing quadwords untouched, as in the original transfer. */
+typedef struct {
+    GifTagWords gif;
+    GsAdWords frame1;
+    GsAdWords frame2;
+} YiFrameGifPrefix;
 
-    g_YiFrameGifPacket[0] = 0x8004;
-    g_YiFrameGifPacket[1] = 0x10000000;
-    temp_3 = &g_YiFrameGifPacket[4];
-    g_YiFrameGifPacket[2] = 0xE;
-    g_YiFrameGifPacket[3] = 0;
-    temp_3[0] = 0x01000000;
-    temp_3[1] = 1;
-    temp_3[2] = GS_REG_FRAME_1;
-    temp_3[3] = 0;
-    temp_2 = &g_YiFrameGifPacket[8];
-    temp_2[0] = 0x01000000;
-    temp_2[1] = 1;
-    temp_2[2] = 0x4D;
-    temp_2[3] = 0;
-    temp_2_2 = sceDmaGetChan(2);
-    sceDmaSync(temp_2_2, 0, 0x100);
-    temp_2_2->chcr.bytes[0] |= 1;
-    *(u8 *)(temp_2_2) |= 0x40;
-    temp_2_2->chcr.bytes[0] &= 0x7F;
-    DMA_SET_NORMAL_MODE(temp_2_2);
+extern YiFrameGifPrefix g_YiFrameGifPacket;
+
+void yiSendFrameRegsPacket(void) {
+    DmaChannel *gif;
+    GsAdWords *frame1, *frame2;
+
+    g_YiFrameGifPacket.gif.tagLo = GIF_TAG_EOP | 4;
+    g_YiFrameGifPacket.gif.tagHi = SCE_GIF_SET_TAG(0, 0, 0, 0, 0, 1) >> 32;
+    frame1 = &g_YiFrameGifPacket.frame1;
+    g_YiFrameGifPacket.gif.regsLo = GIF_REG_AD;
+    g_YiFrameGifPacket.gif.regsHi = 0;
+    frame1->dataLo = SCE_GS_SET_FRAME(0, 0, SCE_GS_PSMCT24, 0);
+    frame1->dataHi = 1;
+    frame1->regLo = GS_REG_FRAME_1;
+    frame1->regHi = 0;
+    frame2 = &g_YiFrameGifPacket.frame2;
+    frame2->dataLo = SCE_GS_SET_FRAME(0, 0, SCE_GS_PSMCT24, 0);
+    frame2->dataHi = 1;
+    frame2->regLo = GS_REG_FRAME_2;
+    frame2->regHi = 0;
+    gif = sceDmaGetChan(DMA_CHAN_GIF);
+    sceDmaSync(gif, 0, 0x100);
+    gif->chcr.bytes[0] |= DMA_CHCR_DIR;
+    *(u8 *)gif |= DMA_CHCR_TTE;
+    gif->chcr.bytes[0] &= ~DMA_CHCR_TIE;
+    DMA_SET_NORMAL_MODE(gif);
     FlushCache(0);
-    sceDmaSendN(temp_2_2, g_YiFrameGifPacket, 5);
+    sceDmaSendN(gif, &g_YiFrameGifPacket, 5);
     sceGsSyncPath(0, 0);
 }
 
@@ -1023,67 +1031,68 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
 
 
 
+/* The first DMA starts at the GS upload. The second includes both VIF
+ * commands that bracket it and mask/unmask path 3. */
 typedef struct {
-    u64 d[10];
-} YiCopy80;
+    GifPacketTag gif;
+    GsAdPacket bitbltbuf, trxpos, trxreg, trxdir;
+} YiUploadSetup;
 
 typedef struct {
-    u32 w00;
-    u32 psm;
-    u32 w08;
-    u32 w;
-    u32 h;
-} YiTex17C778;
+    u32 flush, nop, maskPath3, direct;
+} YiLoadImageBegin;
 
-extern void Sg_MFIFOSync(void);
+typedef struct {
+    u32 unmaskPath3, nop1, nop2, nop3;
+} YiLoadImageEnd;
 
-void yiSendLoadImageGifVif1(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
+void yiSendLoadImageGifVif1(void *unused, YiImageTransfer *image, YiUploadSetup *upload, void *pixels)
 {
-    u32 size = a1->w * a1->h;
-    u32 *pkt;
-    u32 *start;
+    u32 size = image->w * image->h;
+    YiLoadImageBegin *pkt;
+    YiUploadSetup *start;
     u32 *p;
     int qwc;
     DmaChannel *ch;
 
-    switch (a1->psm) {
+    switch (image->psm) {
     case SCE_GS_PSMT4:
     case SCE_GS_PSMT4HL:
     case SCE_GS_PSMT4HH:
         size >>= 1;
         break;
-    case 2:
+    case SCE_GS_PSMCT16:
         size <<= 1;
         break;
-    case 1:
+    case SCE_GS_PSMCT24:
         size *= 3;
         break;
-    case 0:
+    case SCE_GS_PSMCT32:
         size <<= 2;
         break;
     }
     size >>= 4;
     pkt = Sg_PacketGetPtr();
-    p = pkt + 4;
-    start = p;
-    *(YiCopy80 *)p = *a2;
-    p += 20;
-    p[0] = size | 0x8000;
-    p[1] = 0x08000000;
-    p[2] = 0;
-    p[3] = 0;
+    p = (u32 *)(pkt + 1);
+    start = (YiUploadSetup *)p;
+    *(YiUploadSetup *)p = *upload;
+    p += sizeof(*upload) / sizeof(*p);
+    ((GifTagWords *)p)->tagLo = size | GIF_TAG_EOP;
+    ((GifTagWords *)p)->tagHi = SCE_GIF_SET_TAG(0, 0, 0, 0, 2, 0) >> 32;
+    ((GifTagWords *)p)->regsLo = 0;
+    ((GifTagWords *)p)->regsHi = 0;
     p += 4;
-    memcpy(p, a3, size << 4);
+    memcpy(p, pixels, size << 4);
     p += size << 2;
     qwc = ((u8 *)p - (u8 *)start) >> 4;
-    pkt[0] = 0x11000000;
-    pkt[1] = 0;
-    pkt[2] = 0x06000001;
-    pkt[3] = qwc | 0x51000000;
-    ch = sceDmaGetChan(2);
-    ch->chcr.bytes[0] |= 1;
-    *(u8 *)ch &= 0xBF;
-    ch->chcr.bytes[0] &= 0x7F;
+    pkt->flush = VIF_FLUSH;
+    pkt->nop = 0;
+    pkt->maskPath3 = VIF_MSKPATH3 | 1;
+    pkt->direct = qwc | VIF_DIRECTHL;
+    ch = sceDmaGetChan(DMA_CHAN_GIF);
+    ch->chcr.bytes[0] |= DMA_CHCR_DIR;
+    *(u8 *)ch &= ~DMA_CHCR_TTE;
+    ch->chcr.bytes[0] &= ~DMA_CHCR_TIE;
     DMA_SET_NORMAL_MODE(ch);
     FlushCache(0);
     Sg_MFIFOSync();
@@ -1092,15 +1101,15 @@ void yiSendLoadImageGifVif1(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     sceDmaSendN(ch, start, qwc);
     Sg_MFIFOSync();
     sceGsSyncPath(0, 0);
-    p[0] = 0x06000000;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
+    ((YiLoadImageEnd *)p)->unmaskPath3 = VIF_MSKPATH3;
+    ((YiLoadImageEnd *)p)->nop1 = 0;
+    ((YiLoadImageEnd *)p)->nop2 = 0;
+    ((YiLoadImageEnd *)p)->nop3 = 0;
     p += 4;
-    ch = sceDmaGetChan(1);
-    ch->chcr.bytes[0] |= 1;
-    *(u8 *)ch &= 0xBF;
-    ch->chcr.bytes[0] &= 0x7F;
+    ch = sceDmaGetChan(DMA_CHAN_VIF1);
+    ch->chcr.bytes[0] |= DMA_CHCR_DIR;
+    *(u8 *)ch &= ~DMA_CHCR_TTE;
+    ch->chcr.bytes[0] &= ~DMA_CHCR_TIE;
     DMA_SET_NORMAL_MODE(ch);
     FlushCache(0);
     Sg_MFIFOSync();
@@ -1112,45 +1121,56 @@ void yiSendLoadImageGifVif1(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
 }
 
 
+typedef union {
+    GsReadbackGif read;
+    struct {
+        GifTagWords gif;
+        GsAdWords trxdir;
+    } reset;
+} YiReadbackPacket;
+
+extern YiReadbackPacket g_YiGsReadbackPacket;
+
+/* The bus direction is read and written via separate addresses. An
+ * in-place change makes the compiler keep a shared base register. */
 typedef struct {
-    u8 pad[1];
-    u8 x;
-} YiOff1;
+    u8 imr;
+    u8 pad01[GS_BUSDIR_ADDR - GS_IMR_ADDR - 1];
+    u8 busdir;
+} YiGsControl;
 
-extern u32 g_YiGsReadbackPacket[];
-
-void yiExecStoreImage(const GsStoreImage *packet, void *a1)
+void yiExecStoreImage(const GsStoreImage *packet, void *pixels)
 {
     DmaChannel *ch;
-    u32 *p;
-    u32 *q;
+    YiReadbackPacket *p;
     u32 size;
-    u64 v20, v40;
-    s32 psm, w, h;
+    s32 psm;
 
 #ifdef FFX_TARGET_JP
-    volatile u8 *csr = (volatile u8 *)0x12001000;
+    volatile u8 *csr = (volatile u8 *)GS_CSR_ADDR;
 #else
-    u8 *csr = (u8 *)0x12001000;
+    u8 *csr = (u8 *)GS_CSR_ADDR;
 #endif
 
     sceGsSyncPath(0, 0);
-    *csr &= 0xFD;
-    p = g_YiGsReadbackPacket;
-    ch = sceDmaGetChan(2);
-    *(GsReadbackGif *)p = packet->gif;
-    ch->chcr.bytes[0] |= 1;
-    *(u8 *)ch &= 0xBF;
-    ch->chcr.bytes[0] &= 0x7F;
+    *csr &= ~GS_CSR_FINISH;
+    p = &g_YiGsReadbackPacket;
+    ch = sceDmaGetChan(DMA_CHAN_GIF);
+    p->read = packet->gif;
+    ch->chcr.bytes[0] |= DMA_CHCR_DIR;
+    *(u8 *)ch &= ~DMA_CHCR_TTE;
+    ch->chcr.bytes[0] &= ~DMA_CHCR_TIE;
     DMA_SET_NORMAL_MODE(ch);
     sceDmaSync(ch, 0, 0x100);
     FlushCache(0);
     sceDmaSendN(ch, p, 6);
 wait_finish:
-    if (((*(u8 *)0x12001000 >> 1) & 1) == 0) {
-        goto wait_finish; /* DEBT(GOTO): preserve ee-gcc CFG */
+    /* EE GCC reloads CSR at every branch. A volatile load materializes
+     * the full address before the byte read instead of using lbu's offset. */
+    if (((*(u8 *)GS_CSR_ADDR >> 1) & 1) == 0) {
+        goto wait_finish; /* DEBT(GOTO): a loop hoists the CSR address out of the wait. */
     }
-    ((YiOff1 *)0x1200103F)->x = *(u8 *)0x12001040 | 1;
+    ((YiGsControl *)GS_IMR_ADDR)->busdir = *(u8 *)GS_BUSDIR_ADDR | 1;
     size = (s32)packet->gif.trxreg.size.height * (s32)packet->gif.trxreg.size.width;
     psm = (s32)packet->gif.bitbltbuf.source.format;
     switch (psm) {
@@ -1159,42 +1179,42 @@ wait_finish:
     case SCE_GS_PSMT4HH:
         size >>= 1;
         break;
-    case 2:
+    case SCE_GS_PSMCT16:
         size <<= 1;
         break;
-    case 1:
+    case SCE_GS_PSMCT24:
         size *= 3;
         break;
-    case 0:
+    case SCE_GS_PSMCT32:
         size <<= 2;
         break;
     }
     size >>= 4;
-    ch->chcr.bytes[0] &= 0xFE;
-    *(u8 *)ch &= 0xBF;
-    ch->chcr.bytes[0] &= 0x7F;
+    ch->chcr.bytes[0] &= ~DMA_CHCR_DIR;
+    *(u8 *)ch &= ~DMA_CHCR_TTE;
+    ch->chcr.bytes[0] &= ~DMA_CHCR_TIE;
     DMA_SET_NORMAL_MODE(ch);
     FlushCache(0);
-    sceDmaRecvN(ch, a1, size);
+    sceDmaRecvN(ch, pixels, size);
     sceDmaSync(ch, 0, 0x100);
-    ((YiOff1 *)0x1200103F)->x = *(u8 *)0x12001040 & 0xFE;
-    p = g_YiGsReadbackPacket;
-    p[0] = 0x8001;
-    p[1] = 0x10000000;
-    p[2] = 0xE;
-    p[3] = 0;
+    ((YiGsControl *)GS_IMR_ADDR)->busdir = *(u8 *)GS_BUSDIR_ADDR & ~1;
+    p = &g_YiGsReadbackPacket;
+    p->reset.gif.tagLo = GIF_TAG_EOP | 1;
+    p->reset.gif.tagHi = SCE_GIF_SET_TAG(0, 0, 0, 0, 0, 1) >> 32;
+    p->reset.gif.regsLo = GIF_REG_AD;
+    p->reset.gif.regsHi = 0;
     {
-        u32 *qv = p + 4;
-        qv[2] = 0x53;
-        qv[3] = 0;
-        /* DEBT(ORDER): keep the GS register writes ahead of the payload clear. */
-        __asm__("" : "+r"(qv));
-        qv[1] = 0;
-        qv[0] = 0;
+        GsAdWords *trxdir = &p->reset.trxdir;
+        trxdir->regLo = GS_REG_TRXDIR;
+        trxdir->regHi = 0;
+        /* DEBT(ORDER): keep both TRXDIR address stores ahead of the payload clear. */
+        __asm__("" : "+r"(trxdir));
+        trxdir->dataHi = 0;
+        trxdir->dataLo = 0;
     }
-    ch->chcr.bytes[0] |= 1;
-    *(u8 *)ch &= 0xBF;
-    ch->chcr.bytes[0] &= 0x7F;
+    ch->chcr.bytes[0] |= DMA_CHCR_DIR;
+    *(u8 *)ch &= ~DMA_CHCR_TTE;
+    ch->chcr.bytes[0] &= ~DMA_CHCR_TIE;
     DMA_SET_NORMAL_MODE(ch);
     sceDmaSync(ch, 0, 0x100);
     FlushCache(0);

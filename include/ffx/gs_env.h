@@ -8,6 +8,18 @@ typedef struct GifPacketTag {
     u64 tag, registers;
 } GifPacketTag;
 
+/* YI issues four individual word stores for both the GIFtag and A+D
+ * writes. The doubleword forms change the stores and constant loads. */
+typedef struct {
+    u32 tagLo, tagHi;
+    u32 regsLo, regsHi;
+} GifTagWords;
+
+typedef struct {
+    u32 dataLo, dataHi;
+    u32 regLo, regHi;
+} GsAdWords;
+
 typedef union {
     GsAdPacket ad;
     u_long128 quad;
