@@ -9,6 +9,9 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
+#include "ffx/battle_ids.h"
+
+enum { COPY_ALL_AXES = 0xff };
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -20,78 +23,94 @@ extern const char g_AtelTraceSameLinePos[];
 #endif
 
 int Native_0036_WorkerStopMoveAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
-    int i;
+    int workerId = AtelPopStackInteger(a, ctx);
+    Actor *worker = AtelGetBasicWork(workerId);
+    int slot;
 
-    for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        Script_StopMove(t, i);
+    for (slot = 0; slot < ATEL_ACTOR_SLOTS; slot++) {
+        Script_StopMove(worker, slot);
     }
     return 0;
 }
 
 int Native_0077_WorkerStopMove(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Script_StopMove(AtelGetBasicWork(AtelPopStackInteger(a, ctx)), -1);
+    int workerId = AtelPopStackInteger(a, ctx);
+
+    Script_StopMove(AtelGetBasicWork(workerId), ATEL_CURRENT_SLOT);
     return 0;
 }
 
 int Native_0037_WorkerStopTurnAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
-    int i;
+    int workerId = AtelPopStackInteger(a, ctx);
+    Actor *worker = AtelGetBasicWork(workerId);
+    int slot;
 
-    for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        Script_StopTurn(t, i);
+    for (slot = 0; slot < ATEL_ACTOR_SLOTS; slot++) {
+        Script_StopTurn(worker, slot);
     }
     return 0;
 }
 
 int Native_0078_WorkerStopTurn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Script_StopTurn(AtelGetBasicWork(AtelPopStackInteger(a, ctx)), -1);
+    int workerId = AtelPopStackInteger(a, ctx);
+
+    Script_StopTurn(AtelGetBasicWork(workerId), ATEL_CURRENT_SLOT);
     return 0;
 }
 
 int Native_0033_GetWorkerId(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
-    Actor *t;
+    Actor *worker;
 
     if (id < 0) {
-        t = a;
+        worker = a;
     } else {
-        t = AtelGetBasicWork(id);
+        worker = AtelGetBasicWork(id);
     }
-    return t->id;
+    return worker->id;
 }
 
 float Native_0038_GetWorkerX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetPosWorkAdrs(AtelGetBasicWork(AtelPopStackInteger(a, ctx)))->x;
+    int workerId = AtelPopStackInteger(a, ctx);
+
+    return AtelGetPosWorkAdrs(AtelGetBasicWork(workerId))->x;
 }
 
 float Native_0039_GetWorkerY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetPosWorkAdrs(AtelGetBasicWork(AtelPopStackInteger(a, ctx)))->y;
+    int workerId = AtelPopStackInteger(a, ctx);
+
+    return AtelGetPosWorkAdrs(AtelGetBasicWork(workerId))->y;
 }
 
 float Native_003a_GetWorkerZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetPosWorkAdrs(AtelGetBasicWork(AtelPopStackInteger(a, ctx)))->z;
+    int workerId = AtelPopStackInteger(a, ctx);
+
+    return AtelGetPosWorkAdrs(AtelGetBasicWork(workerId))->z;
 }
 
 int Native_0034_EnableTrigger(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int n = AtelPopStackInteger(a, ctx);
+    int event = AtelPopStackInteger(a, ctx);
 
-    a->systemEventMask |= 1 << n;
-    return n;
+    a->systemEventMask |= 1 << event;
+    return event;
 }
 
 int Native_0035_DisableTrigger(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    a->systemEventMask &= ~(1 << AtelPopStackInteger(a, ctx));
+    int event = AtelPopStackInteger(a, ctx);
+
+    a->systemEventMask &= ~(1 << event);
     return 0;
 }
 
 int Native_003d_CopyTurnAnglesAll(Actor *a) {
-    Atel_CopyTurnAngles(a, 0xFF);
+    Atel_CopyTurnAngles(a, COPY_ALL_AXES);
     return 0;
 }
 
 int Native_003e_CopyTurnAngles(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Atel_CopyTurnAngles(a, AtelPopStackInteger(a, ctx));
+    int axes = AtelPopStackInteger(a, ctx);
+
+    Atel_CopyTurnAngles(a, axes);
     return 0;
 }
 
@@ -116,66 +135,67 @@ int Native_0043_SetPlayer(Actor *a) {
 
 int Native_0042_SetPartyIndex(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    EvGameState *g = AtelGetCurCtrlWork();
-    int v = AtelPopStackInteger(a, ctx);
-    int z;
-    int s;
+    EvGameState *game = AtelGetCurCtrlWork();
+    int pcId = AtelPopStackInteger(a, ctx);
+    int userControl;
+    int footId;
 
-    if (a->hdr->type == 1) {
-        a->boundPcId = v;
+    if (a->hdr->type == ATEL_ACTOR_CHARACTER) {
+        a->boundPcId = pcId;
         TkChSetBattleChrNum(a);
     }
-    z = 0;
-    if (v == 0) {
-        z = 1;
+    userControl = 0;
+    if (pcId == BTL_TIDUS) {
+        userControl = 1;
     }
-    AtelSetActorUcEnable(a, z);
+    AtelSetActorUcEnable(a, userControl);
     Atel_UcRestore();
-    ATEL_TRACE(g_AtelTraceSetPc, v);
-    if (v < 0 || v >= 8) {
-        s = 0xF;
+    ATEL_TRACE(g_AtelTraceSetPc, pcId);
+    if (pcId < 0 || pcId >= ATEL_PC_COUNT) {
+        footId = ATEL_FOOT_DEFAULT;
     } else {
-        s = v;
+        footId = pcId;
     }
-    if (g->controllerId == 0) {
+    if (game->controllerId == ATEL_EVENT_CTRL) {
         if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-            ATEL_TRACE(g_AtelTracePartyFootIndex, s);
-            Ch_SoundSetId(a->character, s);
+            ATEL_TRACE(g_AtelTracePartyFootIndex, footId);
+            Ch_SoundSetId(a->character, footId);
         }
-        a->config.bytes.soundId = s;
-        SndEventSetPcToActorFoot(s, a->id);
+        a->config.bytes.soundId = footId;
+        SndEventSetPcToActorFoot(footId, a->id);
     }
-    return v;
+    return pcId;
 }
 
 int Native_0158_PartySlotSet(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v = AtelPopStackInteger(a, ctx);
+    int footId = AtelPopStackInteger(a, ctx);
 
-    if (AtelGetCurCtrlWork()->controllerId == 0) {
+    if (AtelGetCurCtrlWork()->controllerId == ATEL_EVENT_CTRL) {
         if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-            Ch_SoundSetId(a->character, v);
+            Ch_SoundSetId(a->character, footId);
         }
-        a->config.bytes.soundId = v;
-        SndEventSetPcToActorFoot(v, a->id);
+        a->config.bytes.soundId = footId;
+        SndEventSetPcToActorFoot(footId, a->id);
     }
-    return v;
+    return footId;
 }
 
 int Native_0159_PartySlotSetOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    EvGameState *g = AtelGetCurCtrlWork();
-    int v = AtelPopStackInteger(a, ctx);
-    Actor *o = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
+    EvGameState *game = AtelGetCurCtrlWork();
+    int footId = AtelPopStackInteger(a, ctx);
+    int workerId = AtelPopStackInteger(a, ctx);
+    Actor *worker = AtelGetBasicWork(workerId);
 
-    if (g->controllerId == 0) {
-        if (o->bindingType == ATEL_BIND_CHARACTER && o->character != 0) {
-            Ch_SoundSetId(o->character, v);
+    if (game->controllerId == ATEL_EVENT_CTRL) {
+        if (worker->bindingType == ATEL_BIND_CHARACTER && worker->character != 0) {
+            Ch_SoundSetId(worker->character, footId);
         }
-        o->config.bytes.soundId = v;
-        SndEventSetPcToActorFoot(v, o->id);
+        worker->config.bytes.soundId = footId;
+        SndEventSetPcToActorFoot(footId, worker->id);
     }
-    return v;
+    return footId;
 }
 
 int Native_0044_PadHeld(void) {
@@ -296,38 +316,40 @@ s32 Native_0052_PadTestButtonBit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 int Native_0054_TriggerSetLine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
-    float x, y, ry, rz;
+    float x, y, endY, endZ;
 #ifdef FFX_TARGET_SEP28
     float z;
 #else
-    register float z __asm__("$f22"); /* DEBT(REG): 4 off without it, the start Z and the end X change registers */
+    register float z EE_ONLY(__asm__("$f22")); /* DEBT(REG): without this, start Z and end X trade registers. */
 #endif
-    float rx;
+    float endX;
 
-    rz = AtelPopStackFloat(a, ctx);
-    ry = AtelPopStackFloat(a, ctx);
-    rx = AtelPopStackFloat(a, ctx);
+    endZ = AtelPopStackFloat(a, ctx);
+    endY = AtelPopStackFloat(a, ctx);
+    endX = AtelPopStackFloat(a, ctx);
     z = AtelPopStackFloat(a, ctx);
     y = AtelPopStackFloat(a, ctx);
     x = AtelPopStackFloat(a, ctx);
     {
-        register ActorHdr *hdr __asm__("$2") = a->hdr; /* DEBT(REG): 3 off without it */
-        int kind = hdr->type;
-        register int lineType __asm__("$2"); /* DEBT(REG): keep the type load before the constant. */
 #ifdef FFX_TARGET_SEP28
-        if (x == rx && z == rz) {
+        int kind = a->hdr->type;
+        int lineType;
+        if (x == endX && z == endZ) {
             ATEL_TRACE(g_AtelTraceSameLinePos, x, y, z, a->id);
         }
+#else
+        register ActorHdr *hdr EE_ONLY(__asm__("$2")) = a->hdr; /* DEBT(REG): otherwise the type load uses a0. */
+        int kind = hdr->type;
+        register int lineType EE_ONLY(__asm__("$2")); /* DEBT(REG): load the type before the comparison constant. */
 #endif
-        lineType = 2;
-
-        if (kind == lineType || kind == 5) {
+        lineType = ATEL_ACTOR_LINE;
+        if (kind == lineType || kind == ATEL_ACTOR_COMPACT_LINE) {
             st->x = x;
             st->y = y;
             st->z = z;
-            st->pose.lineEnd.x = rx;
-            st->pose.lineEnd.y = ry;
-            st->pose.lineEnd.z = rz;
+            st->pose.lineEnd.x = endX;
+            st->pose.lineEnd.y = endY;
+            st->pose.lineEnd.z = endZ;
             st->halfHeight = -1.0f;
             a->flags34.w |= ATEL_TRIGGER_ENABLED | ATEL_TRIGGER_DIRTY;
             return 1;
@@ -338,29 +360,32 @@ int Native_0054_TriggerSetLine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_009b_TriggerSetLineVec(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    float *p2 = (float *)AtelPopStackInteger(a, ctx); /* DEBT(CAST): the operand variable also holds its resolved address, 14 off with two variables */
-    int i1 = AtelPopStackInteger(a, ctx);
-    float *p1;
+    /* DEBT(CAST): splitting end into an ID and a pointer shifts the live
+     * arguments out of s1..s3. AtelVarRef also changes the load offsets. */
+    float *end = (float *)AtelPopStackInteger(a, ctx);
+    int startId = AtelPopStackInteger(a, ctx);
+    float *start;
 
-    p1 = AtelGetRealVarAdrs(a, i1);
-    p2 = AtelGetRealVarAdrs(a, (u32)(uptr)p2);
-    AtelPushStackFloat(a, ctx, *p1++);
-    AtelPushStackFloat(a, ctx, *p1++);
-    AtelPushStackFloat(a, ctx, *p1);
-    AtelPushStackFloat(a, ctx, *p2++);
-    AtelPushStackFloat(a, ctx, *p2++);
-    AtelPushStackFloat(a, ctx, *p2);
+    start = AtelGetRealVarAdrs(a, startId);
+    end = AtelGetRealVarAdrs(a, (u32)(uptr)end);
+    AtelPushStackFloat(a, ctx, *start++);
+    AtelPushStackFloat(a, ctx, *start++);
+    AtelPushStackFloat(a, ctx, *start);
+    AtelPushStackFloat(a, ctx, *end++);
+    AtelPushStackFloat(a, ctx, *end++);
+    AtelPushStackFloat(a, ctx, *end);
     return Native_0054_TriggerSetLine(a, op, ctx);
 }
 
 int Native_0055_TriggerSetRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
-    float f = AtelPopStackFloat(a, ctx);
-    u8 t = a->hdr->type;
+    float halfHeight = AtelPopStackFloat(a, ctx);
+    u8 type = a->hdr->type;
 
-    if (t == 2 || t == 5 || t == 3 || t == 6) {
-        st->halfHeight = f;
+    if (type == ATEL_ACTOR_LINE || type == ATEL_ACTOR_COMPACT_LINE ||
+        type == ATEL_ACTOR_BOX || type == ATEL_ACTOR_COMPACT_BOX) {
+        st->halfHeight = halfHeight;
         a->flags34.b.triggerDirty = 1;
         return 1;
     }
@@ -369,11 +394,13 @@ int Native_0055_TriggerSetRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_0056_TriggerSetActive(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v = AtelPopStackInteger(a, ctx) != 0;
-    u8 t = a->hdr->type;
+    int enabled = AtelPopStackInteger(a, ctx) != 0;
+    u8 type = a->hdr->type;
 
-    if (t == 2 || t == 3 || t == 5 || t == 6) {
-        a->flags34.w = (a->flags34.w & ~ATEL_TRIGGER_ENABLED) | (v << 7) | ATEL_TRIGGER_DIRTY;
+    if (type == ATEL_ACTOR_LINE || type == ATEL_ACTOR_BOX ||
+        type == ATEL_ACTOR_COMPACT_LINE || type == ATEL_ACTOR_COMPACT_BOX) {
+        a->flags34.w = (a->flags34.w & ~ATEL_TRIGGER_ENABLED) |
+                       (enabled << ATEL_TRIGGER_ENABLED_SHIFT) | ATEL_TRIGGER_DIRTY;
         return 1;
     }
     return 0;
@@ -381,16 +408,19 @@ int Native_0056_TriggerSetActive(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_0132_WorkerTriggerSetActive(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v = AtelPopStackInteger(a, ctx);
-    Actor *o = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
-    u8 t;
+    int enabled = AtelPopStackInteger(a, ctx);
+    int workerId = AtelPopStackInteger(a, ctx);
+    Actor *worker = AtelGetBasicWork(workerId);
+    u8 type;
 
-    if (v) {
-        v = 1;
+    if (enabled) {
+        enabled = 1;
     }
-    t = o->hdr->type;
-    if (t == 2 || t == 3 || t == 5 || t == 6) {
-        o->flags34.w = (o->flags34.w & ~ATEL_TRIGGER_ENABLED) | ((v & 1) << 7) | ATEL_TRIGGER_DIRTY;
+    type = worker->hdr->type;
+    if (type == ATEL_ACTOR_LINE || type == ATEL_ACTOR_BOX ||
+        type == ATEL_ACTOR_COMPACT_LINE || type == ATEL_ACTOR_COMPACT_BOX) {
+        worker->flags34.w = (worker->flags34.w & ~ATEL_TRIGGER_ENABLED) |
+                            ((enabled & 1) << ATEL_TRIGGER_ENABLED_SHIFT) | ATEL_TRIGGER_DIRTY;
         return 1;
     }
     return 0;
@@ -418,7 +448,7 @@ s32 Native_0057_TriggerSetPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     y = AtelPopStackFloat(a, ctx);
     x = AtelPopStackFloat(a, ctx);
     type = a->hdr->type;
-    if ((type == 3) || (type == 6)) {
+    if (type == ATEL_ACTOR_BOX || type == ATEL_ACTOR_COMPACT_BOX) {
         position->x = x;
         position->y = y;
         position->z = z;
@@ -440,7 +470,7 @@ s32 Native_0059_TriggerSetPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     halfDepth = AtelPopStackFloat(a, ctx);
     halfWidth = AtelPopStackFloat(a, ctx);
     type = a->hdr->type;
-    if ((type == 3) || (type == 6)) {
+    if (type == ATEL_ACTOR_BOX || type == ATEL_ACTOR_COMPACT_BOX) {
         position->pose.box.halfWidth = halfWidth;
         position->pose.box.halfDepth = halfDepth;
         position->halfHeight = halfHeight;
@@ -457,10 +487,10 @@ int Native_0058_TriggerSetPointDefault(Actor *a, AtelOpState *op, ScriptCtx *ctx
 
 int Native_005a_TriggerSetPointYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
-    float v = AtelPopStackFloat(a, ctx);
+    float yaw = AtelPopStackFloat(a, ctx);
 
-    if (a->hdr->type == 3 || a->hdr->type == 6) {
-        st->pose.box.yaw = v;
+    if (a->hdr->type == ATEL_ACTOR_BOX || a->hdr->type == ATEL_ACTOR_COMPACT_BOX) {
+        st->pose.box.yaw = yaw;
         a->flags34.b.triggerDirty = 1;
         return 0;
     }
@@ -490,10 +520,11 @@ int Native_005e_ControlDisable(void) {
 }
 
 int Native_0060_SetOwnUserControl(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int r = AtelSetActorUcEnable(a, AtelPopStackInteger(a, ctx));
+    int requested = AtelPopStackInteger(a, ctx);
+    int enabled = AtelSetActorUcEnable(a, requested);
 
     Atel_UcRestore();
-    return r;
+    return enabled;
 }
 
 int Native_0031_EnableOwnUserControl(Actor *a) {
@@ -537,82 +568,86 @@ void func_00129D08(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_0064_MsgSetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int src = AtelPopStackInteger(a, ctx);
-    AtelMessageWindow *e = AtelGetMesWinWork(AtelPopStackInteger(a, ctx));
+    int messageId = AtelPopStackInteger(a, ctx);
+    int windowId = AtelPopStackInteger(a, ctx);
+    AtelMessageWindow *window = AtelGetMesWinWork(windowId);
 
-    e->message = Msg_Text(src);
-    e->alternateMessage = Msg_Text1(src);
+    window->message = Msg_Text(messageId);
+    window->alternateMessage = Msg_Text1(messageId);
 #ifdef FFX_TARGET_JP
-    e->options = AtelGetMessageOptions(src);
+    window->options = AtelGetMessageOptions(messageId);
 #else
-    e->options = AtelGetMessageOptions(src, TkGetSaveConfigEnglish());
+    window->options = AtelGetMessageOptions(messageId, TkGetSaveConfigEnglish());
 #endif
     return 0;
 }
 
 int Native_0141_MsgSetTextVar(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    sptr p = AtelPopStackInteger(a, ctx);
-    int q = AtelPopStackInteger(a, ctx);
-    int r = AtelPopStackInteger(a, ctx);
-    AtelMessageWindow *e;
+    /* Reuse the operand for the address. AtelVarRef adds a saved register. */
+    sptr text = AtelPopStackInteger(a, ctx);
+    int options = AtelPopStackInteger(a, ctx);
+    int windowId = AtelPopStackInteger(a, ctx);
+    AtelMessageWindow *window;
 
-    p = (sptr)AtelGetRealVarAdrs(a, p);
-    e = AtelGetMesWinWork(r);
-    e->alternateMessage = e->message = (char *)p;
-    e->options = q;
+    text = (sptr)AtelGetRealVarAdrs(a, text);
+    window = AtelGetMesWinWork(windowId);
+    window->alternateMessage = window->message = (char *)text;
+    window->options = options;
     return 0;
 }
 
 int Native_015a_MsgSetTextRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    sptr p = AtelPopStackInteger(a, ctx);
-    int q = AtelPopStackInteger(a, ctx);
-    AtelMessageWindow *e = AtelGetMesWinWork(AtelPopStackInteger(a, ctx));
+    sptr textAddress = AtelPopStackInteger(a, ctx);
+    int options = AtelPopStackInteger(a, ctx);
+    int windowId = AtelPopStackInteger(a, ctx);
+    AtelMessageWindow *window = AtelGetMesWinWork(windowId);
 
-    e->alternateMessage = e->message = (char *)p;
-    e->options = q;
+    window->alternateMessage = window->message = (char *)textAddress;
+    window->options = options;
     return 0;
 }
 
 int Native_007b_MsgGetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int id = AtelPopStackInteger(a, ctx);
-    char *v;
+    int messageId = AtelPopStackInteger(a, ctx);
+    char *text;
 
 #ifdef FFX_TARGET_JP
     if (AtelGetSaveConfigHiragana()) {
 #else
     if (TkGetSaveConfigEnglish()) {
 #endif
-        v = Msg_Text1(id);
+        text = Msg_Text1(messageId);
     } else {
-        v = Msg_Text(id);
+        text = Msg_Text(messageId);
     }
-    return TOGetMessageSizePackedStub(v);
+    return TOGetMessageSizePackedStub(text);
 }
 
 int Native_0065_MsgSetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int p = AtelPopStackInteger(a, ctx);
-    int q = AtelPopStackInteger(a, ctx);
-    int r = AtelPopStackInteger(a, ctx);
-    AtelMessageWindow *e = AtelGetMesWinWork(AtelPopStackInteger(a, ctx));
+    int alignment = AtelPopStackInteger(a, ctx);
+    int y = AtelPopStackInteger(a, ctx);
+    int x = AtelPopStackInteger(a, ctx);
+    int windowId = AtelPopStackInteger(a, ctx);
+    AtelMessageWindow *window = AtelGetMesWinWork(windowId);
 
-    e->alignment = p;
-    e->x = r;
-    e->y = q;
+    window->alignment = alignment;
+    window->x = x;
+    window->y = y;
     return 0;
 }
 
 int Native_0066_MsgSetStyle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
-    int id = AtelPopStackInteger(a, ctx);
+    int mode = AtelPopStackInteger(a, ctx);
+    int windowId = AtelPopStackInteger(a, ctx);
 
-    AtelGetMesWinWork(id)->mode = v;
-    return id;
+    AtelGetMesWinWork(windowId)->mode = mode;
+    return windowId;
 }
 
 int Native_009d_MsgSetFlags(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
-    int id = AtelPopStackInteger(a, ctx);
+    int messageType = AtelPopStackInteger(a, ctx);
+    int windowId = AtelPopStackInteger(a, ctx);
 
-    AtelGetMesWinWork(id)->messageType = v;
-    return id;
+    AtelGetMesWinWork(windowId)->messageType = messageType;
+    return windowId;
 }
