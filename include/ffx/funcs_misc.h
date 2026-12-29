@@ -6,7 +6,7 @@ void func_0011C340(void);
 void AtelDebugPrintLightColor(const char *s, float *v);
 void AtelDebugPrintLightDir(const char *s, float *v);
 void Atel_TkCtrlHookStub(int v);
-void func_00146B38(void);
+void Atel_TraceClearBattleSep(void);
 void AtelOperationEmpty(void);
 void AtelPs2DebugStringStub(const char *text, int b);
 void AtelEventSetUpHookStub(void);

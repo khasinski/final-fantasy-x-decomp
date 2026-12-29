@@ -1981,7 +1981,7 @@ func_00143DB8	AtelRequestMapCamera	ffxsym	agent-pc	high	pc@0x86ed80 camera worke
 func_00143E18	Atel_FreeLineSignals	ffxsym	agent-pc	high	pc@0x86d1c0 types 5/6 extra pool nodes pushed on free list
 func_00143E78	Atel_ResetLineTable	ffxsym	agent-pc	high	pc@0x86d110 types 5/6 eight slots set to (0xffff, 3)
 func_00143ED8	Script_LineActorSide	ffxsym	agent-pc	high	pc@0x8632b0 types 5/6 side of matching actor, 3 -> -1
-func_00143FB8	Script_Op7a	ffxsym	agent-pc	high	pc@0x86fab0 types 5/6 store (key, value, 3) into 8-slot table
+func_00143FB8	Script_SetCrossingTarget	ps2	agent-review	high	pc@0x86fab0 opcode 0x7a updates the compact worker's crossing target, entry and initial side
 func_00144080	Atel_SetLineTable	ffxsym	agent-pc	high	pc@0x86d190 types 5/6 set table then free signals and reset table
 func_001440C8	Atel_InitFreeSignals	ffxsym	agent-pc	high	pc@0x86d510 pushes worker signal nodes onto free list, types 5/6 clear table
 func_00144158	AtelGetBattleIdAdrs2	ffxsym	agent-review	high	name checked against the C body; pc@0x86a990 returns &a->battleCharacterId; callee of AtelGetBattleIdAdrs
@@ -2029,6 +2029,7 @@ func_00146180	Atel_BattleMusicStep	ffxsym	agent-pc	high	pc@0x862470 state machin
 func_001463B0	AtelEventSetUpForBattleMusic	ffxsym	agent-pc	high	pc@0x866240 registers MUSIC callback; fh exact
 func_00146610	AtelEventRemoveForBattle	switch	xport	high	sw@7100470da0 via steam callgraph(high); steam@865d60 xport agrees
 func_00146A68	Atel_RequestBattleEndEntries	ffxsym	agent-pc	high	pc@0x86e8d0 battle-end table signals by tag/key
+func_00146B38	Atel_TraceClearBattleSep	ps2	agent-review	high	Sep28 prints g_AtelTraceClearBattleSep, no other operation
 func_00146B40	Atel_BattleEndMusicStep	ffxsym	agent-pc	high	pc@0x862120 ++busy counter, MusicRead, CrossStart 0x78, fade out
 func_00146CB8	Atel_BattleEndSepStep	ffxsym	agent-pc	high	pc@0x862220 op_oef2_sound_cue_check, group<7 loop, EventKickBGSep
 func_00146E30	AtelRegistBattleEndMusicStep	ps2	agent-review	high	name checked against the C body; registers Atel_BattleEndMusicStep callback
@@ -2046,7 +2047,7 @@ func_00147C78	Atel_EffectDoneCallback	ffxsym	agent-review	high	name checked agai
 func_00147CD8	Atel_CameraCallback	ffxsym	agent-pc	high	pc@0x861800 first call counts, then camera free, returns 1
 func_00147D20	AtelRegistBattleEndCamera	ps2	agent-review	high	name checked against the C body; registers CAMERA callback
 func_00147D38	AtelSetEncountBattleEndStatus	switch	xport	high	sw@7100471330 via steam callgraph(high); steam@86fbb0 callgraph agrees
-func_00147D58	AtelGetStatusWinForm	switch	order	low	sw@7100471350 gap=1 size=0.81 struct=0
+func_00147D58	AtelGetStatusWinForm	ps2	agent-review	high	sw@7100471350 confirmed by WinForm and NoWinForm traces for battle end bit 15
 func_00147D70	AtelGetStatusWinFadeOut	switch	xport	high	sw@7100471370 via steam callgraph(medium); steam@86c460 callgraph agrees
 func_00147D88	AtelGetPlayStatusFanfare	switch	xport	high	sw@7100471390 via steam callgraph(high); steam@86c210 callgraph agrees
 func_00147DA0	AtelGetPlayStatusGameOver	switch	xport	high	sw@71004713b0 via steam callgraph(high); steam@86c220 callgraph agrees

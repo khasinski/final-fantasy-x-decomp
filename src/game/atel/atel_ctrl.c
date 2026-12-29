@@ -184,7 +184,7 @@ int Script_LineActorSide(Actor *a, int id)
     return res;
 }
 
-int Script_Op7a(Actor *a, int id, int signalEntry)
+int Script_SetCrossingTarget(Actor *a, int id, int signalEntry)
 {
     int type = a->hdr->type;
     int idx = -1;

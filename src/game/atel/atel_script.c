@@ -2041,7 +2041,7 @@ void Script_OpReq(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
 extern int g_ScriptOp75ConstTable[];
 int AtelGetEntryPoint(Actor *a, int n);
 int AtelGetPartyWorker(int id);
-int Script_Op7a(Actor *a, int id, int signalEntry);
+int Script_SetCrossingTarget(Actor *a, int id, int signalEntry);
 
 #ifdef FFX_TARGET_SEP28
 /* DEBT(TYPE): preserve the preview's distinct calls for array and table opcodes. */
@@ -2814,7 +2814,7 @@ next_step:
     case 0x7A: {
         int y = AtelPopStackInteger(a, ctx);
         int x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, Script_Op7a(a, x, y));
+        AtelPushStackInteger(a, ctx, Script_SetCrossingTarget(a, x, y));
         break;
     }
     case 0x54:

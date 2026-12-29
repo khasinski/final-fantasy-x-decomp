@@ -2243,7 +2243,7 @@
 0x00143E18	func_00143E18	Atel_FreeLineSignals	func	game/atel/atel_ctrl
 0x00143E78	func_00143E78	Atel_ResetLineTable	func	game/atel/atel_ctrl
 0x00143ED8	func_00143ED8	Script_LineActorSide	func	game/atel/atel_ctrl
-0x00143FB8	func_00143FB8	Script_Op7a	func	game/atel/atel_ctrl
+0x00143FB8	func_00143FB8	Script_SetCrossingTarget	func	game/atel/atel_ctrl
 0x00144080	func_00144080	Atel_SetLineTable	func	game/atel/atel_ctrl
 0x001440C8	func_001440C8	Atel_InitFreeSignals	func	game/atel/atel_ctrl
 0x00144158	func_00144158	AtelGetBattleIdAdrs2	func	game/atel/atel_ctrl
@@ -2298,6 +2298,7 @@
 0x001463F0	func_001463F0	AtelEventSetUpForBattle	func	game/atel/atel_battle
 0x00146610	func_00146610	AtelEventRemoveForBattle	func	game/atel/atel_battle
 0x00146A68	func_00146A68	Atel_RequestBattleEndEntries	func	game/atel/atel_battle
+0x00146B38	func_00146B38	Atel_TraceClearBattleSep	func	game/atel/atel_battle
 0x00146B40	func_00146B40	Atel_BattleEndMusicStep	func	game/atel/atel_battle
 0x00146CB8	func_00146CB8	Atel_BattleEndSepStep	func	game/atel/atel_battle
 0x00146E30	func_00146E30	AtelRegistBattleEndMusicStep	func	game/atel/atel_battle
@@ -2321,6 +2322,7 @@
 0x00147CD8	func_00147CD8	Atel_CameraCallback	func	game/atel/atel_battle
 0x00147D20	func_00147D20	AtelRegistBattleEndCamera	func	game/atel/atel_battle
 0x00147D38	func_00147D38	AtelSetEncountBattleEndStatus	func	game/atel/atel_battle
+0x00147D58	func_00147D58	AtelGetStatusWinForm	func	game/atel/atel_battle
 0x00147D70	func_00147D70	AtelGetStatusWinFadeOut	func	game/atel/atel_battle
 0x00147D88	func_00147D88	AtelGetPlayStatusFanfare	func	game/atel/atel_battle
 0x00147DA0	func_00147DA0	AtelGetPlayStatusGameOver	func	game/atel/atel_battle

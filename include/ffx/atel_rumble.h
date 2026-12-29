@@ -225,7 +225,7 @@ void AtelRegistBattleEndMovie(s32 a, s32 b);
 void AtelRegistBattleEndEffectDone(void);
 void AtelRegistBattleEndCamera(void);
 void AtelSetEncountBattleEndStatus(AtelBattleEndStatus status, s32 b, s32 c);
-int func_00147D58(void);
+int AtelGetStatusWinForm(void);
 int AtelGetStatusWinFadeOut(void);
 int AtelGetPlayStatusFanfare(void);
 int AtelGetPlayStatusGameOver(void);

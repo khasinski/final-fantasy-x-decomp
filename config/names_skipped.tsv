@@ -86,7 +86,6 @@ func_00138C88	AtelGetWorldRatio	low	func	confidence-low
 func_0013ABD0	AtelCheckMemory	medium	func	confidence-medium
 func_0013AF90	atelGetRequestlevelWork	low	func	confidence-low
 func_0013B2D8	AtelGetA	low	func	confidence-low
-func_00147D58	AtelGetStatusWinForm	low	func	confidence-low
 func_00147DD0	AtelGetKeepPlayStatusNoStopFanfare	low	func	confidence-low
 func_00147E00	AtelGetKeepPlayStatusRecover	low	func	confidence-low
 func_00147E18	AtelGetKeepPlayStatusOtakara	low	func	confidence-low

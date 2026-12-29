@@ -1442,7 +1442,7 @@
 <rect x="369.18" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelSetMyWorkAdrs | atel | 0x143CD8 (44 B) | C</title></rect>
 <rect x="369.94" y="338" width="5.78" height="13" fill="#22c55e"><title>AtelInitInternalActorWork (+3 more) | atel | 0x143D08 (364 B) | C</title></rect>
 <rect x="375.78" y="338" width="5.01" height="13" fill="#22c55e"><title>Atel_ResetLineTable (+1 more) | atel | 0x143E78 (316 B) | C</title></rect>
-<rect x="380.86" y="338" width="6.54" height="13" fill="#22c55e"><title>Script_Op7a (+2 more) | atel | 0x143FB8 (412 B) | C</title></rect>
+<rect x="380.86" y="338" width="6.54" height="13" fill="#22c55e"><title>Script_SetCrossingTarget (+2 more) | atel | 0x143FB8 (412 B) | C</title></rect>
 <rect x="387.46" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelGetBattleIdAdrs2 (+1 more) | atel | 0x144158 (44 B) | C</title></rect>
 <rect x="388.22" y="338" width="26.47" height="13" fill="#22c55e"><title>AtelInitBasicWork | atel | 0x144188 (1,668 B) | C</title></rect>
 <rect x="414.75" y="338" width="2.35" height="13" fill="#22c55e"><title>AtelGetMyBufferSize | atel | 0x144810 (148 B) | C</title></rect>
@@ -1470,7 +1470,7 @@
 <rect x="515.55" y="338" width="2.48" height="13" fill="#22c55e"><title>Atel_SetRunInBattle | atel | 0x1460E0 (156 B) | C</title></rect>
 <rect x="518.09" y="338" width="8.82" height="13" fill="#22c55e"><title>Atel_BattleMusicStep | atel | 0x146180 (556 B) | C</title></rect>
 <rect x="526.98" y="338" width="30.53" height="13" fill="#22c55e"><title>AtelEventSetUpForBattleMusic (+3 more) | atel | 0x1463B0 (1,924 B) | C</title></rect>
-<rect x="557.58" y="338" width="6.03" height="13" fill="#22c55e"><title>func_00146B38 (+1 more) | atel | 0x146B38 (380 B) | C</title></rect>
+<rect x="557.58" y="338" width="6.03" height="13" fill="#22c55e"><title>Atel_TraceClearBattleSep (+1 more) | atel | 0x146B38 (380 B) | C</title></rect>
 <rect x="563.67" y="338" width="23.68" height="13" fill="#22c55e"><title>Atel_BattleEndSepStep (+5 more) | atel | 0x146CB8 (1,492 B) | C</title></rect>
 <rect x="587.41" y="338" width="27.36" height="13" fill="#22c55e"><title>Atel_ChrRegCallback (+3 more) | atel | 0x147290 (1,724 B) | C</title></rect>
 <rect x="614.83" y="338" width="2.35" height="13" fill="#22c55e"><title>Atel_BattleEndDone2Step (+1 more) | atel | 0x147950 (148 B) | C</title></rect>
@@ -1478,7 +1478,7 @@
 <rect x="623.59" y="338" width="5.14" height="13" fill="#22c55e"><title>AtelRegistBattleEndMovie (+3 more) | atel | 0x147B78 (324 B) | C</title></rect>
 <rect x="628.80" y="338" width="1.46" height="13" fill="#22c55e"><title>AtelRegistBattleEndEffectDone (+1 more) | atel | 0x147CC0 (92 B) | C</title></rect>
 <rect x="630.32" y="338" width="0.83" height="13" fill="#22c55e"><title>AtelRegistBattleEndCamera (+1 more) | atel | 0x147D20 (52 B) | C</title></rect>
-<rect x="631.21" y="338" width="0.80" height="13" fill="#22c55e"><title>func_00147D58 | atel | 0x147D58 (20 B) | C</title></rect>
+<rect x="631.21" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelGetStatusWinForm | atel | 0x147D58 (20 B) | C</title></rect>
 <rect x="631.59" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelGetStatusWinFadeOut (+1 more) | atel | 0x147D70 (44 B) | C</title></rect>
 <rect x="632.35" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelGetPlayStatusGameOver | atel | 0x147DA0 (20 B) | C</title></rect>
 <rect x="632.73" y="338" width="0.80" height="13" fill="#22c55e"><title>AtelGetKeepPlayStatusFanfare | atel | 0x147DB8 (20 B) | C</title></rect>

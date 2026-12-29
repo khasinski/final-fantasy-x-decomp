@@ -2289,7 +2289,7 @@ AtelRequestMapCamera 0x143db8 0x60
 Atel_FreeLineSignals 0x143e18 0x5c
 Atel_ResetLineTable 0x143e78 0x60
 Script_LineActorSide 0x143ed8 0xdc
-Script_Op7a 0x143fb8 0xc8
+Script_SetCrossingTarget 0x143fb8 0xc8
 Atel_SetLineTable 0x144080 0x48
 Atel_InitFreeSignals 0x1440c8 0x8c
 AtelGetBattleIdAdrs2 0x144158 0x8
@@ -2344,7 +2344,7 @@ AtelEventSetUpForBattleMusic 0x1463b0 0x40
 AtelEventSetUpForBattle 0x1463f0 0x220
 AtelEventRemoveForBattle 0x146610 0x458
 Atel_RequestBattleEndEntries 0x146a68 0xcc
-func_00146B38 0x146b38 0x8
+Atel_TraceClearBattleSep 0x146b38 0x8
 Atel_BattleEndMusicStep 0x146b40 0x174
 Atel_BattleEndSepStep 0x146cb8 0x178
 AtelRegistBattleEndMusicStep 0x146e30 0x18
@@ -2368,7 +2368,7 @@ AtelRegistBattleEndEffectDone 0x147cc0 0x18
 Atel_CameraCallback 0x147cd8 0x44
 AtelRegistBattleEndCamera 0x147d20 0x18
 AtelSetEncountBattleEndStatus 0x147d38 0x1c
-func_00147D58 0x147d58 0x14
+AtelGetStatusWinForm 0x147d58 0x14
 AtelGetStatusWinFadeOut 0x147d70 0x18
 AtelGetPlayStatusFanfare 0x147d88 0x14
 AtelGetPlayStatusGameOver 0x147da0 0x14

@@ -767,7 +767,7 @@ void Atel_RequestBattleEndEntries(int battleKey)
     }
 }
 
-void func_00146B38(void) {
+void Atel_TraceClearBattleSep(void) {
     ATEL_TRACE(g_AtelTraceClearBattleSep);
 }
 
@@ -1428,7 +1428,7 @@ void AtelSetEncountBattleEndStatus(AtelBattleEndStatus status, s32 b, s32 c)
     g_AtelBattleEndStatusArg2 = c;
 }
 
-int func_00147D58(void)
+int AtelGetStatusWinForm(void)
 {
     if (g_AtelBattleEndStatus & 0x8000) {
         ATEL_TRACE(g_AtelTraceNoWinForm);
