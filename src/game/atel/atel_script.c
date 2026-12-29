@@ -212,7 +212,7 @@ sptr AtelFetchStackInteger(Actor *a, ScriptCtx *ctx) {
 
 float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
     /* Keep the stack in a2 until the underflow branch, where printf needs the PC offset. */
-    register sptr stackOrPc __asm__("$6") = (sptr)ctx;
+    register sptr stackOrPc EE_ONLY(__asm__("$6")) = (sptr)ctx;
     int n = ((ScriptCtx *)stackOrPc)->argc;
     float r;
 

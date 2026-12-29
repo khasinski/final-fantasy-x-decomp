@@ -1030,7 +1030,7 @@ void AbmapDrawNodeHalos(void)
                             {
                                 /* Keep the request in a1 before loading the model address.
                                  * A direct call reorders the argument loads. */
-                                register OpMdDrawReq *request __asm__("$5") = req;
+                                register OpMdDrawReq *request EE_ONLY(__asm__("$5")) = req;
 
                                 __asm__("" : "=r"(request) : "0"(request));
                                 op1_md_draw((OmdH *)g_AbmapNodeHaloModel, request);
