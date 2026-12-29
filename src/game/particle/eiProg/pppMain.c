@@ -313,14 +313,14 @@ void _pppStartPart(T6_ColMgr *mng, s32 step, PppPdt *part, s32 runNow)
     }
     node = (T6_PrDef *)pdt;
     if (node->next != 0) {
-        mng->p2C = 0;
+        mng->firstDefinition = 0;
     }
     mng->currentTime = 0;
     mng->stopMode = PPP_STOP_NONE;
     if (mng->count == 0) {
-        mng->p2C = 0;
+        mng->firstDefinition = 0;
     } else {
-        mng->p2C = node;
+        mng->firstDefinition = node;
     }
     mng->step = step;
     mng->list = 0;

@@ -133,8 +133,8 @@ extern char g_pppFpDispDebugRuleMsg[];   /* table rule */
 extern char g_pppFpDispDebugRowFmt[];   /* "%02d %02d %d %s %s  %s %08x %04x %04x\n" */
 extern char g_pppFpDispDebugOnPaddedStr[];   /* "ON " */
 extern char g_pppFpDispDebugEndMsg[];   /* "\n---- FP Disp Status End\n" */
-extern char *g_pppFpDebugStateNameTable[];  /* "END ", "RUN ", "STOP" */
-extern char *g_pppFpDebugKindNameTable[];  /* "-----", "MAP-D", ... */
+extern char *g_pppFpDebugStateNameTable[];  /* "STOP", "RUN ", "END " */
+extern char *g_pppFpDebugKindNameTable[];  /* "-----", "CHR  ", "MAP-G", "MAT  ", "MAP-D" */
 
 /* ---- pppAngleLoop ---- */
 void pppAngleLoopRestart(ParticleIntVectorKey *key, ParticleIntVectorWork *w);

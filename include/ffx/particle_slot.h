@@ -53,7 +53,7 @@ typedef struct PppMngFull {
     u8 stopMode;
     u16 slotIndex;             /* ABM uses this as an active flag on its standalone slot */
     float bounds[3];
-    struct T6_PrDef *p2C;
+    struct T6_PrDef *firstDefinition;
     ScriptWork *list;
     DISC_WORD(struct T6_PrOps) *callbacks;
     DISC_WORD(struct T6_PrDef) *definitions;

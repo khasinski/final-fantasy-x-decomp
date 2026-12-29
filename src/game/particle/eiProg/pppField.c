@@ -1271,13 +1271,13 @@ void pppFpRestartAll(void)
 }
 
 #ifndef FFX_PARTIAL_EE
-extern char D_00574138[], D_00574130[], D_00574128[];
-extern char D_00574160[], D_00574158[], D_00574150[], D_00574148[], D_00574140[];
+extern char g_pppFpDebugStateStopStr[], g_pppFpDebugStateRunStr[], g_pppFpDebugStateEndStr[];
+extern char g_pppFpDebugKindNoneStr[], g_pppFpDebugKindCharacterStr[], g_pppFpDebugKindMapStr[], g_pppFpDebugKindLocalStr[], g_pppFpDebugKindMapDisplayStr[];
 char *g_pppFpDebugStateNameTable[3] PAL_DATA("fp_states") = {
-    D_00574138, D_00574130, D_00574128
+    g_pppFpDebugStateStopStr, g_pppFpDebugStateRunStr, g_pppFpDebugStateEndStr
 };
 char *g_pppFpDebugKindNameTable[5] PAL_DATA("fp_kinds") = {
-    D_00574160, D_00574158, D_00574150, D_00574148, D_00574140
+    g_pppFpDebugKindNoneStr, g_pppFpDebugKindCharacterStr, g_pppFpDebugKindMapStr, g_pppFpDebugKindLocalStr, g_pppFpDebugKindMapDisplayStr
 };
 #endif
 

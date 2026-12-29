@@ -35,13 +35,6 @@ typedef struct Wkh0h2 {
     s16 h2;
 } Wkh0h2;
 
-typedef struct WkwCw1C {
-    u8 pad0[0xC];
-    int wC;
-    u8 pad10[0xC];
-    int w1C;
-} WkwCw1C;
-
 typedef struct Wkq0w8 {
     s64 q0;
     int w8;

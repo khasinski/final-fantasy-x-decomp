@@ -16,13 +16,6 @@ extern char g_ReadDebugAssertFdValid[];
 typedef struct PtrTab3 { void *p[3]; } PtrTab3;
 extern PtrTab3 g_pppPropOpsAndMatrixPtrs;
 
-typedef struct WkfCw1C {
-    u8 pad0[0xC];
-    float fC;
-    u8 pad10[0xC];
-    int w1C;
-} WkfCw1C;
-
 
 
 

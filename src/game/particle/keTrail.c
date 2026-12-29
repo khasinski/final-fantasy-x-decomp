@@ -1528,18 +1528,18 @@ void pppKeThPath(ScriptWork *base, KeThPathKey *key, T6_PrEnt *ctx)
 }
 
 void pppKeThPathCon(ScriptWork *base, T6_PrEnt *ctx) {
-    WkwCw1C *w = SLOT_WORK(WkwCw1C, base, ctx, 0);
+    KeThPath *w = SLOT_WORK(KeThPath, base, ctx, 0);
 
-    w->w1C = 0;
-    w->wC = 0;
+    w->next = 0;
+    w->untilOutside = 0;
 }
 
 void pppKeThPathLeaveRadiusCon(ScriptWork *base, T6_PrEnt *ctx)
 {
-    WkfCw1C *w = SLOT_WORK(WkfCw1C, base, ctx, 0);
+    KeThPath *w = SLOT_WORK(KeThPath, base, ctx, 0);
 
-    w->fC = 1.0f;
-    w->w1C = 0;
+    w->untilOutside = 1.0f;
+    w->next = 0;
 }
 
 void pppKeThResCon(ScriptWork *base, T6_PrEnt *ctx) {
