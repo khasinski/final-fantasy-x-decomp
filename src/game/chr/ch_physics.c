@@ -356,7 +356,7 @@ void Ch_ClothSetXZ(float v)
 #ifdef FFX_TARGET_OPM
 extern char g_ClothHandleExpr[], g_ClothSource[], g_ClothInvalidHandle[], g_ClothModelsExpr[];
 extern int g_ChrDisposeCaller;
-void Ch_FunctionHistoryPush(s32 *a0);
+void Ch_FunctionHistoryPush(s32 *chr);
 void Sg_AssertMsg(int flag, const char *expr, const char *file, int line, char *fmt, int pc, ...);
 #endif
 

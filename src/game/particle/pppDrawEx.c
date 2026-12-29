@@ -124,7 +124,7 @@ void pppDrawMdl2Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     OpMdDrawReq draw;
     OmdH *mdl;
 
-    if (param->resIdx == 0xFFFF) {
+    if (param->resIdx == PARTICLE_NO_RESOURCE) {
         return;
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);
@@ -175,7 +175,7 @@ void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     s16 *colSrc;
     OmdH *mdl;
 
-    if (param->resIdx == 0xFFFF) {
+    if (param->resIdx == PARTICLE_NO_RESOURCE) {
         return;
     }
     colSrc = SLOT_WORK(s16, base, ctx, 0);
@@ -219,7 +219,7 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     if (g_pppUpdatePaused == 0) {
         PARTICLE_STEP_MODEL_UV(work, &param->motion, base);
     }
-    if (param->motion.resIdx == 0xFFFF) {
+    if (param->motion.resIdx == PARTICLE_NO_RESOURCE) {
         return;
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);
@@ -336,7 +336,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     float mat[16];
     OmdH *mdl;
 
-    if (param->resIdx == 0xFFFF) {
+    if (param->resIdx == PARTICLE_NO_RESOURCE) {
         return;
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);
@@ -410,7 +410,7 @@ void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     float mat[16];
     OmdH *mdl;
 
-    if (param->resIdx == 0xFFFF) {
+    if (param->resIdx == PARTICLE_NO_RESOURCE) {
         return;
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);
@@ -469,7 +469,7 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     if (g_pppUpdatePaused == 0) {
         PARTICLE_STEP_MODEL_UV(w, &param->motion, base);
     }
-    if (param->motion.resIdx == 0xFFFF) {
+    if (param->motion.resIdx == PARTICLE_NO_RESOURCE) {
         return;
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);

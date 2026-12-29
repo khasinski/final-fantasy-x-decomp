@@ -161,7 +161,7 @@ void Sg_FilterSub(int, int, int, int);
 void Sg_PlayerSetSpeed(int, float);
 void Sg_IdSetMapTable(int, int);
 void Sg_AccSetAlpha(int, int);
-void Sg_PLightGetColor(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3);
+void Sg_PLightGetColor(s32 idx, s32 *r, s32 *g, s32 *b);
 void Sg_GlobalGetWind(float *x, float *y, float *z);
 void Sg_AccSetClear(int, int, int, int);
 void Sg_IdSetEffectTable(int, int);

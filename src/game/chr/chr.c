@@ -27,7 +27,7 @@ extern char g_ChrMoveFmt[], g_ChrMoveEventFmt[], g_ChrMoveLightFmt[], g_ChrSizeF
 extern char g_ChrHistoryTitle[], g_ChrHistoryFmt[];
 extern char g_ChrJumpDispose[], g_ChrJumpDisposeDone[], g_ChrJumpInitFmt[], g_ChrJumpInitDone[];
 extern int g_ChrDisposeCaller;
-void Ch_FunctionHistoryPush(s32 *a0);
+void Ch_FunctionHistoryPush(s32 *chr);
 void DebugPrintfEuc(char *fmt, ...);
 char *Sg_GetFuncName(uptr a);
 void Sg_AssertMsg(int flag, const char *expr, const char *file, int line, char *fmt, int pc, ...);
@@ -751,9 +751,9 @@ extern char g_ChrFmtAnmFile[];
 extern char g_ChrPathFmtAnmFile[];
 
 #ifdef FFX_TARGET_JP
-void Ch_ReadMotionViewer(Chr *chr, char *a3)
+void Ch_ReadMotionViewer(Chr *chr, char *motion)
 #else
-void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
+void Ch_ReadMotionViewer(Chr *chr, char *folder, char *model, char *motion)
 #endif
 {
     char path[0x80];
@@ -770,14 +770,14 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
         return;
     }
 #ifdef FFX_TARGET_JP
-    sprintf(path, g_ChrFmtAnmFile, r->motionName, a3);
+    sprintf(path, g_ChrFmtAnmFile, r->motionName, motion);
 #elif defined(FFX_MSG_EARLY)
-    sprintf(path, g_ChrPathFmtAnmFile, a1, a2, a3);
+    sprintf(path, g_ChrPathFmtAnmFile, folder, model, motion);
 #else
     if ((chr->id & 0xF000) == 0xF000) {
-        sprintf(path, g_ChrFmtAnmFile, r->motionName, a3);
+        sprintf(path, g_ChrFmtAnmFile, r->motionName, motion);
     } else {
-        sprintf(path, g_ChrPathFmtAnmFile, a1, a2, a3);
+        sprintf(path, g_ChrPathFmtAnmFile, folder, model, motion);
     }
 #endif
     data = Sg_PcRead(path);
@@ -790,7 +790,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
         slot->clip.samples = 0;
     }
     slot->clip.samples = (s16 *)data;
-    slot->name = Sg_StrDup(a3);
+    slot->name = Sg_StrDup(motion);
     if (data[4] < 2) {
         slot->clip.frameCount = data[0];
         chr->motionFrame = 0;
@@ -800,7 +800,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
         Ch_SetMotionSeq(chr, slot->clip.samples, 0, 0, -1);
     }
 #ifndef FFX_TARGET_JP
-    num = (sg_getdbnum(a2[0]) << 12) | atoi(a2 + 1);
+    num = (sg_getdbnum(model[0]) << 12) | atoi(model + 1);
     chr->boneRemap = 0;
     if (r->boneRemaps != 0) {
         for (i = 0; i < r->boneRemapCount; i++) {
@@ -1554,12 +1554,12 @@ void Ch_FunctionHistoryDump(void)
     }
 }
 
-void Ch_FunctionHistoryPush(s32 *a0)
+void Ch_FunctionHistoryPush(s32 *chr)
 {
     s32 ra_save;
 
     MIPS_STORE_RA_T7(&ra_save);
-    strncpy((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], DISC_PTR(void, a0[1]), 7);
+    strncpy((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], DISC_PTR(void, chr[1]), 7);
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].ra = ra_save;
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].arg = g_SgFrameCount;
     g_ChrFunctionHistoryIdx = (g_ChrFunctionHistoryIdx + 1) & 0x7F;

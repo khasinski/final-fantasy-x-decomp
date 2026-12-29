@@ -89,19 +89,19 @@ void Sg_PLightGetPos(s32 idx, float *x, float *y, float *z)
     }
 }
 
-void Sg_PLightGetColor(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
-    SgPointLight *temp_10;
+void Sg_PLightGetColor(s32 idx, s32 *r, s32 *g, s32 *b) {
+    SgPointLight *e;
 
-    temp_10 = &g_SgPLightList[arg0];
-    if (g_SgPLightCount >= arg0) {
-        if (arg1 != 0) {
-            *arg1 = (s32) (temp_10->color[0] * 255.0f);
+    e = &g_SgPLightList[idx];
+    if (g_SgPLightCount >= idx) {
+        if (r != 0) {
+            *r = (s32) (e->color[0] * 255.0f);
         }
-        if (arg2 != 0) {
-            *arg2 = (s32) (temp_10->color[1] * 255.0f);
+        if (g != 0) {
+            *g = (s32) (e->color[1] * 255.0f);
         }
-        if (arg3 != 0) {
-            *arg3 = (s32) (temp_10->color[2] * 255.0f);
+        if (b != 0) {
+            *b = (s32) (e->color[2] * 255.0f);
         }
     }
 }

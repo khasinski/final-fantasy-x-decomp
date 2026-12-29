@@ -10,14 +10,14 @@
 #include "ffx/movie_work.h"
 #include "ffx/tex_anim.h"
 
-void TexAnim_StartOld(int a0, int a1, int a2)
+void TexAnim_StartOld(int index, int channel, int mode)
 {
-    TexAnimSlot *r = &g_TexAnimSlots[a0];
+    TexAnimSlot *slot = &g_TexAnimSlots[index];
 
-    if (r->header != 0) {
-        TexAnimChannel *ent = &((TexAnimWorkOld *)r->work)->ent[a1];
+    if (slot->header != 0) {
+        TexAnimChannel *ent = &((TexAnimWorkOld *)slot->work)->ent[channel];
 
-        ent->mode = a2;
+        ent->mode = mode;
         ent->keyIndex = 0;
         ent->elapsed = 0;
         ent->extraDuration = 0;
@@ -31,19 +31,19 @@ void TexAnim_StartOld(int a0, int a1, int a2)
 }
 
 extern char g_TexAnimOldSrcFileName[];
-void tex_anim_pos_set_old(int a0, int a1, int a2);
+void tex_anim_pos_set_old(int index, int channel, int key);
 
 typedef struct {
-    u8 b00;
-    s8 b01;
+    u8 pad00;
+    s8 channelCount;
     u8 pad02[6];
-    TaWord0 w08;
+    TaWord0 dataOffset;
     TaBytes16 map;
 } TaFileHdrOld;
 
 typedef struct {
-    float f00;
-    float f04;
+    float stepX;
+    float stepY;
     u8 pad08[0x90 - 8];
 } TaDataEntOld;
 
@@ -75,32 +75,32 @@ void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
     }
     w->map = hdr->map;
     w->owner = owner;
-    cnt = hdr->b01;
+    cnt = hdr->channelCount;
     for (i = 0; i < 16; i++) {
         if (w->map.b[i] != -1) {
             switch (w->map.b[i]) {
             case 0:
-                TexAnim_StartOld(idx, i, 2);
+                TexAnim_StartOld(idx, i, TEX_ANIM_BLINK);
                 tex_anim_pos_set_old(idx, i, 0);
                 break;
             case 4:
-                TexAnim_StartOld(idx, i, 0);
+                TexAnim_StartOld(idx, i, TEX_ANIM_LOOP);
                 tex_anim_pos_set_old(idx, i, 0);
                 break;
             case 1:
             case 3:
-                TexAnim_StartOld(idx, i, 1);
+                TexAnim_StartOld(idx, i, TEX_ANIM_TOGGLE);
                 tex_anim_pos_set_old(idx, i, 0);
                 break;
             case 2:
-                TexAnim_StartOld(idx, i, 3);
+                TexAnim_StartOld(idx, i, TEX_ANIM_SCROLL);
                 tex_anim_pos_set_old(idx, i, 0);
                 j = w->map.b[i];
                 if (j != -1) {
-                    TaDataEntOld *d = &((TaDataEntOld *)((u8 *)hdr + hdr->w08.w))[i];
+                    TaDataEntOld *d = &((TaDataEntOld *)((u8 *)hdr + hdr->dataOffset.w))[i];
                     TexAnimChannel *e = &w->ent[i];
-                    e->stepX = d->f00;
-                    e->stepY = d->f04;
+                    e->stepX = d->stepX;
+                    e->stepY = d->stepY;
                 }
                 break;
             }
@@ -118,8 +118,8 @@ void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
 }
 
 typedef struct {
-    float f00;
-    float f04;
+    float stepX;
+    float stepY;
     s16 x, y, textureIndex, h0E;
     TexAnimSequence anim[16];
 } TaOldData;
@@ -272,7 +272,7 @@ void chr_texanim_main_sub_old(int idx)
                     ent->h10 = tex->h00;
                     ent->h12 = tex->h02;
                     ent->image = img;
-                    if (ent->mode == 3) {
+                    if (ent->mode == TEX_ANIM_SCROLL) {
                         u8 *src = img + 0x20;
                         u8 *dst = DISC_PTR(u8, w->images[dat->textureIndex].w);
                         int pitch = (s16)w->widths[dat->textureIndex].h;
@@ -312,7 +312,7 @@ sptr chr_texanim_draw_sub_old(int index, sptr value)
                 if (w->map.b[i] != -1) {
                     TexAnimChannel *ent = &w->ent[i];
 
-                    if (ent->hidden == 0 && ent->mode != 3) {
+                    if (ent->hidden == 0 && ent->mode != TEX_ANIM_SCROLL) {
                         s32 base = Ch_TextureGetImageBase(w->owner, ent->textureIndex);
 
                         value = (sptr)setLoadImageTagsTexAnim(
@@ -349,22 +349,22 @@ void chr_texanim_memory_move_old(ChrParamSub *sub, int idx)
     }
 }
 
-void tex_anim_pos_set_old(int a0, int a1, int a2)
+void tex_anim_pos_set_old(int index, int channel, int key)
 {
-    TexAnimSlot *r = &g_TexAnimSlots[a0];
+    TexAnimSlot *slot = &g_TexAnimSlots[index];
 
-    if (r->header != 0) {
-        TexAnimWorkOld *w = r->work;
+    if (slot->header != 0) {
+        TexAnimWorkOld *w = slot->work;
         TexAnimChannel *ent;
 
-        if (a1 == 1) {
+        if (channel == 1) {
             s8 *p = &w->map.b[1];
             int n;
 
             for (n = 0; n < 8; n++) {
                 if (*p == 1) {
                     ent = &w->ent[1];
-                    ent->keyIndex = a2;
+                    ent->keyIndex = key;
                     ent->elapsed = 0;
                     ent->extraDuration = 0;
                     ent->stepX = 0.0f;
@@ -376,8 +376,8 @@ void tex_anim_pos_set_old(int a0, int a1, int a2)
                 }
             }
         } else {
-            ent = &w->ent[a1];
-            ent->keyIndex = a2;
+            ent = &w->ent[channel];
+            ent->keyIndex = key;
             ent->elapsed = 0;
             ent->extraDuration = 0;
             ent->stepX = 0.0f;

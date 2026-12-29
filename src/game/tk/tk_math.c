@@ -72,21 +72,21 @@ float Math_WrapAngleFloor(float x)
     return t - 3.1415927f;
 }
 
-float Math_WrapAngle(float a) {
-    float var_f0;
+float Math_WrapAngle(float angle) {
+    float result;
 
-    var_f0 = a;
-    if (var_f0 < -3.1415927f) {
+    result = angle;
+    if (result < -3.1415927f) {
         do {
-            var_f0 += 6.2831855f;
-        } while (var_f0 < -3.1415927f);
+            result += 6.2831855f;
+        } while (result < -3.1415927f);
     }
-    if (var_f0 > 3.1415927f) {
+    if (result > 3.1415927f) {
         do {
-            var_f0 -= 6.2831855f;
-        } while (var_f0 > 3.1415927f);
+            result -= 6.2831855f;
+        } while (result > 3.1415927f);
     }
-    return var_f0;
+    return result;
 }
 
 float Math_ClampPi(float x)
@@ -665,19 +665,19 @@ float Math_CrossHeightGap(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
     return ret;
 }
 
-void Math_AngleToDegrees(float fparg0) {
-    float var_f0;
+void Math_AngleToDegrees(float angle) {
+    float degrees;
 
-    var_f0 = Math_WrapAngle(fparg0) * 57.295776f;
-    if (var_f0 > 360.0f) {
+    degrees = Math_WrapAngle(angle) * 57.295776f;
+    if (degrees > 360.0f) {
         do {
-            var_f0 -= 360.0f;
-        } while (var_f0 > 360.0f);
+            degrees -= 360.0f;
+        } while (degrees > 360.0f);
     }
-    if (var_f0 < 0.0f) {
+    if (degrees < 0.0f) {
         do {
-            var_f0 += 360.0f;
-        } while (var_f0 < 0.0f);
+            degrees += 360.0f;
+        } while (degrees < 0.0f);
     }
 }
 

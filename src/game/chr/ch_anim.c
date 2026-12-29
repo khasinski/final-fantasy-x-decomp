@@ -40,35 +40,37 @@ static __inline__ float wrapMotionAngle(float radians)
     return radians;
 }
 
-void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
+/* Sets the bones from a clip with one sample per frame and channel: rotation, position and scale of each bone. Frames
+ * have 8 fraction bits. samples[0] is the number of frames, samples[1] the number of bones. */
+void SG_ApplyRawClip(Chr *chr, s16 *samples, s32 frame, s32 nextFrame)
 {
-    s16 *base;
-    s16 *f1;
-    s16 *f0;
+    s16 *next;
+    s16 *nextFirstBone;
+    s16 *firstBone;
     s32 stride;
     s32 bones;
     s32 i;
     s32 j;
     u8 unused[0x80];
 
-    if (arg1 == 0) {
+    if (samples == 0) {
         return;
     }
-    bones = arg1[1];
+    bones = samples[1];
     if (chr->hdr->boneCount < bones) {
         bones = chr->hdr->boneCount;
     }
-    stride = arg1[0];
-    base = arg1 + 8;
-    arg1 = base + (arg2 >> 8);
-    base += arg3 >> 8;
-    f0 = arg1;
-    f1 = base;
+    stride = samples[0];
+    next = samples + 8;
+    samples = next + (frame >> 8);
+    next += nextFrame >> 8;
+    firstBone = samples;
+    nextFirstBone = next;
     for (i = 0; i < bones; i++) {
-        s32 si = stride * i;
+        s32 offset = stride * i;
         ChrSlot *bone;
-        arg1 = f0 + si * 9;
-        base = f1 + si * 9;
+        samples = firstBone + offset * 9;
+        next = nextFirstBone + offset * 9;
         if (chr->boneRemap != 0) {
             u32 idx = *(chr->boneRemap->indices + i);
             if (idx == 0xFFFF) {
@@ -80,13 +82,13 @@ void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
         }
         j = 0;
         {
-            s32 frac = arg2 & 0xFF;
-            for (; j < 9; j++, arg1 += stride, base += stride) {
+            s32 frac = frame & 0xFF;
+            for (; j < 9; j++, samples += stride, next += stride) {
                 s32 val;
                 if (frac != 0) {
                 if (j < 3 ? j >= 0 : 0) {
-                    s32 a = *arg1;
-                    s32 b = *base;
+                    s32 a = *samples;
+                    s32 b = *next;
                     s32 d;
 
                     a &= 0xFFF;
@@ -102,10 +104,10 @@ void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
                     }
                     val = a + ((d * frac) >> 8);
                 } else {
-                    val = *arg1 + (((*base - *arg1) * frac) >> 8);
+                    val = *samples + (((*next - *samples) * frac) >> 8);
                 }
             } else {
-                val = *arg1;
+                val = *samples;
             }
             switch (j) {
             case 0:

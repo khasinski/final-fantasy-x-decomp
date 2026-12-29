@@ -440,7 +440,7 @@ void DebugPrintf(char *fmt, ...);
 #endif
 
 void Sg_MainInit(void) {
-    s32 temp_16;
+    s32 videoMode;
 
     sceDevVif0Reset();
     sceDevVu0Reset();
@@ -452,18 +452,18 @@ void Sg_MainInit(void) {
     MsDebugInfoRead();
 #endif
 #ifdef FFX_TARGET_JP
-    temp_16 = 2;
+    videoMode = 2;
 #else
-    temp_16 = FFXGetVideoMode() != 1 ? 2 : 3;
+    videoMode = FFXGetVideoMode() != 1 ? 2 : 3;
 #endif
-    sceGsResetGraph(0, 1, temp_16, 0);
+    sceGsResetGraph(0, 1, videoMode, 0);
     sceGsResetPath();
     dmaGif = sceDmaGetChan(2);
     g_SgDmaVif0Chan = sceDmaGetChan(0);
     dmaVif1 = sceDmaGetChan(1);
     sceGsSyncPath(0, 0);
     Sg_SetDispMode(0);
-    sceGsResetGraph(0, 1, temp_16, 0);
+    sceGsResetGraph(0, 1, videoMode, 0);
     Sg_SetDBuffDc(1);
     Sg_SetDBuffDc(0);
     FlushCache(0);

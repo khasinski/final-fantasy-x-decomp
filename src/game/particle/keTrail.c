@@ -19,12 +19,12 @@
 #include "ke_vu0.h"
 
 void KeThVtx_DetachChildren(KeThVtx *vertex, int flags) {
-    KeThBP *n;
+    KeThBP *child;
 
-    flags |= 8;
-    for (n = vertex->chain; n != 0; n = n->link.next) {
-        n->link.pprev = 0;
-        n->flags |= flags;
+    flags |= KE_TH_DETACHED;
+    for (child = vertex->chain; child != 0; child = child->link.next) {
+        child->link.pprev = 0;
+        child->flags |= flags;
     }
 }
 
@@ -35,8 +35,20 @@ typedef struct KeThBPInitArg {
 
 typedef struct KeThCp {
     KeThBP *head;
-    u8 flags;
+    u8 flags;                   /* KE_CP_* */
 } KeThCp;
+
+/* KeThCp.flags: the request to retract, and what KeThCp_AddBp gives to a new trail */
+enum {
+    KE_CP_RETRACT = 2,
+    KE_CP_RETRACT_AT_END = 4,
+    KE_CP_NORMALIZE = 8,
+    KE_CP_FOLLOW = 0x10,
+    KE_CP_REVERSED = 0x20
+};
+
+/* KeDmaFields.id */
+enum { DMA_TAG_CNT = 0x10, DMA_TAG_END = 0x70 };
 
 typedef struct KeThCpUpdateArg {
     KeThCp *cp;
@@ -169,7 +181,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
      * 0x2811C0 overwrites $7 unread.  Without the operand 9 instructions differ. */
     KE_STRIP_SETUP(a->camMtx, a->color, a->scale, a->texData, g_KeThGifTagTable);
     bp = a->bp;
-    if (!(bp->flags & 0x1000)) {
+    if (!(bp->flags & KE_TH_REVERSED)) {
         KE_STRIP_AGE_COLORS(bp);
         s->src1 = (u8 *)bp->v;
         s->count0 = bp->activeTail;
@@ -278,16 +290,16 @@ void sceVu0InterVector(Vec4 *dst, Vec4 *a, Vec4 *b, float t); /* DEBT(NAME): sce
  * are not confirmed here */
 extern void (*g_KeThBPWobbleFuncs[])(Vec4 *dst, void *src, float angle);
 
-typedef struct KeThQ {
-    float scl;
+typedef struct KeThStep {
+    float length;
     float dist;
-    float w;
-    float w0;
-    float r1;
-    float r0;
-    float dw;
-    float k;
-} KeThQ;
+    float weight;
+    float baseWeight;
+    float pullRadius;
+    float reachRadius;
+    float pullWeight;
+    float untilOutside;
+} KeThStep;
 
 void KeThBP_Update(KeThBPUpdateArg *a)
 {
@@ -295,31 +307,31 @@ void KeThBP_Update(KeThBPUpdateArg *a)
     Vec4 d;
     Vec4 dir;
     Vec4 cur;
-    Vec4 tgt;
-    KeThQ q;
-    Vec4 sA0;
-    Vec4 sB0;
-    Vec4 sC0;
+    Vec4 target;
+    KeThStep q;
+    Vec4 oldDir;
+    Vec4 oldPos;
+    Vec4 move;
     KeThBPInitArg msg;
     KeThBP *o;
-    int fl;
+    int state;
     KeThVtx *base;
-    int pos;
-    int ti;
+    int tailT;
+    int index;
     int extra;
-    int rem;
-    int lim2;
+    int oldCount;
+    int pointCount;
     int size;
-    int lim;
-    int ok;
-    int nrm;
+    int branchMask;
+    int mayBranch;
+    int normalize;
     float t;
-    float nt;
+    float nextT;
     KeThCfg *cfg;
-    int ni;
-    int k;
-    int adv;
-    int s0;
+    int nextIndex;
+    int limit;
+    int tailSteps;
+    int retract;
     KeThPath *p;
     int head;
     KeThVtx *v;
@@ -327,57 +339,57 @@ void KeThBP_Update(KeThBPUpdateArg *a)
     int i;
     int r;
     float f;
-    KeThBP *no;
-    KeThBP *ch;
-    KeThVtx *cv;
+    KeThBP *branch;
+    KeThBP *child;
+    KeThVtx *childVertex;
 
     o = a->bp;
-    fl = o->flags;
-    if (fl & 0x800) {
-        fl |= 0x40;
-        fl &= 0xF7FF;
+    state = o->flags;
+    if (state & KE_TH_END) {
+        state |= KE_TH_END_SEEN;
+        state &= 0xFFFF & ~KE_TH_END;
     }
-    if (fl & 8) {
-        if (!(fl & 0x20)) {
-            fl |= 0x10;
-            o->flags = fl;
+    if (state & KE_TH_DETACHED) {
+        if (!(state & KE_TH_RETRACT)) {
+            state |= KE_TH_FINISHED;
+            o->flags = state;
             return;
         }
-        fl &= ~8;
-        fl |= 0x100;
+        state &= ~KE_TH_DETACHED;
+        state |= KE_TH_ROOT;
     }
     base = o->v;
     t = o->t;
     cfg = a->cfg;
-    ti = t;
-    ok = 0;
-    lim = cfg->mask;
-    pos = o->pos;
+    index = t;
+    mayBranch = 0;
+    branchMask = cfg->branchMask;
+    tailT = o->pos;
     size = o->maxSegs;
-    if (lim != 255) {
-        ok = o->depth < cfg->depthMax;
+    if (branchMask != 255) {
+        mayBranch = o->depth < cfg->depthMax;
     }
-    nt = t + cfg->speed;
-    nrm = (u16)(o->flags & 0x400);
-    ni = nt;
-    i = ni - ti;
-    adv = i;
-    if (!(fl & 2)) {
-        t = nt;
-        if (!(fl & 4)) {
-            k = cfg->limit;
-            if (ni >= k) {
-                if (fl & 0x80) {
-                    fl |= 0x20;
+    nextT = t + cfg->speed;
+    normalize = (u16)(o->flags & KE_TH_NORMALIZE);
+    nextIndex = nextT;
+    i = nextIndex - index;
+    tailSteps = i;
+    if (!(state & KE_TH_STOPPED)) {
+        t = nextT;
+        if (!(state & KE_TH_FULL)) {
+            limit = cfg->limit;
+            if (nextIndex >= limit) {
+                if (state & KE_TH_RETRACT_AT_END) {
+                    state |= KE_TH_RETRACT;
                 }
-                if (!(fl & 0x20)) {
-                    adv = ni - k;
-                    t = k;
-                    i -= adv;
+                if (!(state & KE_TH_RETRACT)) {
+                    tailSteps = nextIndex - limit;
+                    t = limit;
+                    i -= tailSteps;
                 } else {
-                    adv = ni - k;
-                    fl |= 4;
-                    fl &= ~0x200;
+                    tailSteps = nextIndex - limit;
+                    state |= KE_TH_FULL;
+                    state &= ~KE_TH_FOLLOW;
                 }
             }
         }
@@ -385,10 +397,10 @@ void KeThBP_Update(KeThBPUpdateArg *a)
     } else {
         extra = 0;
     }
-    s0 = fl & 0x20;
-    if (!s0) {
-        adv = 0;
-        if (fl & 0x100) {
+    retract = state & KE_TH_RETRACT;
+    if (!retract) {
+        tailSteps = 0;
+        if (state & KE_TH_ROOT) {
             p = a->paths;
             o->path = p;
         } else {
@@ -396,20 +408,20 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         }
     } else {
         p = o->path;
-        pos += adv;
+        tailT += tailSteps;
         if (!p) {
-            o->flags |= 0x10;
+            o->flags |= KE_TH_FINISHED;
             return;
         }
-        if (pos >= ti) {
-            o->flags |= 0x10;
+        if (tailT >= index) {
+            o->flags |= KE_TH_FINISHED;
             return;
         }
     }
     head = o->headIdx;
     v = base + head;
-    for (i = adv; i > 0; i--) {
-        KeThVtx_DetachChildren(v, s0);
+    for (i = tailSteps; i > 0; i--) {
+        KeThVtx_DetachChildren(v, retract);
         if (++head == size) {
             head = 0;
             v = base;
@@ -418,75 +430,75 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         }
     }
     o->headIdx = head;
-    o->f30 += (float)adv;
+    o->age += (float)tailSteps;
     i = 0;
-    q.scl = a->cfg->scl;
-    q.w0 = a->cfg->w0;
-    q.r1 = p->r1;
-    q.r0 = p->r0;
-    q.dw = p->dw;
-    q.k = p->k;
-    sceVu0CopyVector(&tgt, p->pos);
+    q.length = a->cfg->stepLength;
+    q.baseWeight = a->cfg->baseWeight;
+    q.pullRadius = p->pullRadius;
+    q.reachRadius = p->reachRadius;
+    q.pullWeight = p->pullWeight;
+    q.untilOutside = p->untilOutside;
+    sceVu0CopyVector(&target, p->pos);
     KeVu0CopyVecXYZ(&dir, &v->dir);
     dir.w = 0.0f;
     sceVu0CopyVector(&cur, v->pos);
-    rem = ti - pos;
-    lim2 = rem + extra;
-    if ((fl & 0x120) == 0x100) {
-        sceVu0SubVector(&d, &tgt, &cur);
+    oldCount = index - tailT;
+    pointCount = oldCount + extra;
+    if ((state & (KE_TH_ROOT | KE_TH_RETRACT)) == KE_TH_ROOT) {
+        sceVu0SubVector(&d, &target, &cur);
         q.dist = KeVu0VecLen(&d);
-        q.w = q.w0;
-        if (q.dist < q.r1) {
-            q.w = q.w0 + (q.dw - q.dw * (q.dist - q.r0) / (q.r1 - q.r0));
+        q.weight = q.baseWeight;
+        if (q.dist < q.pullRadius) {
+            q.weight = q.baseWeight + (q.pullWeight - q.pullWeight * (q.dist - q.reachRadius) / (q.pullRadius - q.reachRadius));
         }
         sceVu0Normalize(&d, &d);
-        sceVu0InterVector(&dir, &d, &dir, q.w);
-        if (nrm) {
+        sceVu0InterVector(&dir, &d, &dir, q.weight);
+        if (normalize) {
             sceVu0Normalize(&dir, &dir);
         }
         r = KeVu0RndI();
-        g_KeThBPWobbleFuncs[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
+        g_KeThBPWobbleFuncs[r % 3](m, a->mat, a->cfg->wobbleAngle * (float)(r % 1001 - 500) / 500.0f);
         sceVu0ApplyMatrix(&dir, m, &dir);
         sceVu0InterVector(&dir, &dir, &v->dir, a->cfg->lerp);
-        if (nrm) {
+        if (normalize) {
             sceVu0Normalize(&dir, &dir);
         }
     }
     while (1) {
-        sceVu0SubVector(&d, &tgt, &cur);
+        sceVu0SubVector(&d, &target, &cur);
         q.dist = KeVu0VecLen(&d);
-        if ((q.k != 0.0f && p->r0 < q.dist) || (q.k == 0.0f && q.dist < p->r0)) {
+        if ((q.untilOutside != 0.0f && p->reachRadius < q.dist) || (q.untilOutside == 0.0f && q.dist < p->reachRadius)) {
             if (!p->next) {
-                t = pos + i;
+                t = tailT + i;
                 i++;
-                fl |= 0x800;
+                state |= KE_TH_END;
                 o->tailIdx = head;
-                for (; i <= rem; i++) {
+                for (; i <= oldCount; i++) {
                     if (++head == size) {
                         head = 0;
                         v = base;
                     } else {
                         v++;
                     }
-                    KeThVtx_DetachChildren(v, fl & 0x20);
+                    KeThVtx_DetachChildren(v, state & KE_TH_RETRACT);
                 }
-                if (fl & 0x80) {
-                    fl |= 0x20;
+                if (state & KE_TH_RETRACT_AT_END) {
+                    state |= KE_TH_RETRACT;
                 }
                 break;
             }
             p = p->next;
-            sceVu0CopyVector(&tgt, p->pos);
+            sceVu0CopyVector(&target, p->pos);
             if (i == 0) {
                 o->path = p;
             }
-            q.r1 = p->r1;
-            q.r0 = p->r0;
-            q.dw = p->dw;
-            q.k = p->k;
+            q.pullRadius = p->pullRadius;
+            q.reachRadius = p->reachRadius;
+            q.pullWeight = p->pullWeight;
+            q.untilOutside = p->untilOutside;
         }
         i++;
-        if (lim2 < i) {
+        if (pointCount < i) {
             o->tailIdx = head;
             break;
         }
@@ -497,91 +509,91 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         } else {
             v++;
         }
-        sceVu0CopyVector(&sB0, &cur);
-        KeVu0CopyVecXYZ(&sA0, &dir);
-        sceVu0ScaleVector(&sC0, &dir, q.scl);
-        sceVu0AddVector(&cur, &cur, &sC0);
+        sceVu0CopyVector(&oldPos, &cur);
+        KeVu0CopyVecXYZ(&oldDir, &dir);
+        sceVu0ScaleVector(&move, &dir, q.length);
+        sceVu0AddVector(&cur, &cur, &move);
         KeVu0CopyVecXYZ(v->pos, &cur);
-        q.w = q.w0;
-        if (q.dist < q.r1) {
-            q.w = q.w0 + (q.dw - q.dw * (q.dist - q.r0) / (q.r1 - q.r0));
-            fl |= 0x2000;
+        q.weight = q.baseWeight;
+        if (q.dist < q.pullRadius) {
+            q.weight = q.baseWeight + (q.pullWeight - q.pullWeight * (q.dist - q.reachRadius) / (q.pullRadius - q.reachRadius));
+            state |= KE_TH_PULLED;
         } else {
-            fl &= ~0x2000;
+            state &= ~KE_TH_PULLED;
         }
         sceVu0Normalize(&d, &d);
-        sceVu0InterVector(&dir, &d, &dir, q.w);
-        if (nrm) {
+        sceVu0InterVector(&dir, &d, &dir, q.weight);
+        if (normalize) {
             sceVu0Normalize(&dir, &dir);
         }
         r = KeVu0RndI();
-        g_KeThBPWobbleFuncs[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
+        g_KeThBPWobbleFuncs[r % 3](m, a->mat, a->cfg->wobbleAngle * (float)(r % 1001 - 500) / 500.0f);
         sceVu0ApplyMatrix(&dir, m, &dir);
-        if (i <= rem) {
+        if (i <= oldCount) {
             sceVu0InterVector(&dir, &dir, &v->dir, a->cfg->lerp);
-            if (nrm) {
+            if (normalize) {
                 sceVu0Normalize(&dir, &dir);
             }
             f = (2.0f * ((float)r * (1.0f / 32768.0f)) + -1.0f) * a->cfg->jitter;
-            f += prev->f1c;
+            f += prev->thinning;
             if (f > 1.0f) {
                 f = 1.0f;
             } else if (f < 0.0f) {
                 f = 0.0f;
             }
-            v->f1c += (f - v->f1c) * a->cfg->lerp;
-            for (ch = v->chain; ch; ch = ch->link.next) {
-                cv = &ch->v[ch->headIdx];
-                KeVu0CopyVecXYZ(cv->pos, &sB0);
-                KeVu0CopyVecXYZ(&cv->dir, &sA0);
-                cv->f1c = v->f1c;
-                ch->path = p;
+            v->thinning += (f - v->thinning) * a->cfg->lerp;
+            for (child = v->chain; child; child = child->link.next) {
+                childVertex = &child->v[child->headIdx];
+                KeVu0CopyVecXYZ(childVertex->pos, &oldPos);
+                KeVu0CopyVecXYZ(&childVertex->dir, &oldDir);
+                childVertex->thinning = v->thinning;
+                child->path = p;
             }
         } else {
             v->chain = 0;
             v->w = 1.0f;
             f = (2.0f * ((float)r * (1.0f / 32768.0f)) + -1.0f) * a->cfg->jitter;
-            f += prev->f1c;
+            f += prev->thinning;
             if (f > 1.0f) {
                 f = 1.0f;
             } else if (f < 0.0f) {
                 f = 0.0f;
             }
-            v->f1c = f;
-            if (ok && !(r & lim)) {
-                no = KeThResHd_BPAlloc(a->pool);
-                if (no) {
+            v->thinning = f;
+            if (mayBranch && !(r & branchMask)) {
+                branch = KeThResHd_BPAlloc(a->pool);
+                if (branch) {
                     o->depth++;
-                    msg.bp = no;
+                    msg.bp = branch;
                     msg.maxSegs = a->pool->size;
                     KeThBP_Init(&msg);
-                    no->flags |= o->flags & 0x1400;
-                    no->path = p;
-                    no->depth = o->depth;
-                    no->f30 = o->f30 + (float)ti + (float)i - (float)rem;
-                    KeVu0CopyVecXYZ(no->v[0].pos, &sB0);
-                    KeVu0CopyVecXYZ(&no->v[0].dir, &sA0);
-                    no->v[0].f1c = prev->f1c;
+                    branch->flags |= o->flags & (KE_TH_NORMALIZE | KE_TH_REVERSED);
+                    branch->path = p;
+                    branch->depth = o->depth;
+                    branch->age = o->age + (float)index + (float)i - (float)oldCount;
+                    KeVu0CopyVecXYZ(branch->v[0].pos, &oldPos);
+                    KeVu0CopyVecXYZ(&branch->v[0].dir, &oldDir);
+                    branch->v[0].thinning = prev->thinning;
                     if (o->next) {
-                        o->next->pprev = &no->next;
+                        o->next->pprev = &branch->next;
                     }
-                    no->next = o->next;
-                    no->pprev = &o->next;
-                    o->next = no;
+                    branch->next = o->next;
+                    branch->pprev = &o->next;
+                    o->next = branch;
                     {
-                        KeThLink *ln = &no->link;
+                        KeThLink *link_ = &branch->link;
                         if (v->chain) {
-                            v->chain->link.pprev = &ln->next;
+                            v->chain->link.pprev = &link_->next;
                         }
-                        ln->next = v->chain;
-                        ln->pprev = &v->chain;
+                        link_->next = v->chain;
+                        link_->pprev = &v->chain;
                     }
-                    v->chain = no;
+                    v->chain = branch;
                 } else {
-                    ok = 0;
+                    mayBranch = 0;
                 }
                 if (o->depth >= a->cfg->depthMax) {
-                    ok = 0;
+                    mayBranch = 0;
                 }
             }
         }
@@ -600,15 +612,17 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         o->activeHead = 0;
     }
     o->t = t;
-    o->pos = pos;
-    o->flags = fl;
+    o->pos = tailT;
+    o->flags = state;
 }
 
-typedef struct KeTh4138Ev {
+typedef struct KeThTailKey {
     int frameId;
     ScriptWorkRef tailPosition;
     u8 enable;
-} KeTh4138Ev;
+} KeThTailKey;
+
+enum { TAIL_EVERY_FRAME = 2 }; /* spawn at the end in every frame, not only once */
 
 int KeThBP_MkGifPk(KeThDrawArg *a);
 
@@ -651,16 +665,16 @@ void KeThBP_Init(KeThBPInitArg *a)
 
 void KeThBP_Quit(KeThBP *o)
 {
-    KeThVtx *p = o->v;
-    int f = o->flags & 0x20;
+    KeThVtx *vertex = o->v;
+    int retract = o->flags & KE_TH_RETRACT;
     int i;
 
-    for (i = o->activeHead; i > 0; i--, p++) {
-        KeThVtx_DetachChildren(p, f);
+    for (i = o->activeHead; i > 0; i--, vertex++) {
+        KeThVtx_DetachChildren(vertex, retract);
     }
-    p = &o->v[o->headIdx];
-    for (i = o->activeTail; i > 0; i--, p++) {
-        KeThVtx_DetachChildren(p, f);
+    vertex = &o->v[o->headIdx];
+    for (i = o->activeTail; i > 0; i--, vertex++) {
+        KeThVtx_DetachChildren(vertex, retract);
     }
     if (o->link.pprev != 0) {
         if (o->link.next != 0) {
@@ -714,36 +728,36 @@ void KeThCp_Reset(KeThBP **list, Pool *pool)
     *list = 0;
 }
 
-void KeThCp_AddBp(KeThCp *cp, Pool *pool, void *a2, void *a3)
+void KeThCp_AddBp(KeThCp *cp, Pool *pool, void *position, void *direction)
 {
     KeThBPInitArg init;
     KeThBP *o = KeThResHd_BPAlloc(pool);
-    int flg;
+    int flags;
 
     if (o == 0) {
         return;
     }
     init.bp = o;
     init.maxSegs = pool->size;
-    flg = 0x100;
+    flags = KE_TH_ROOT;
     KeThBP_Init(&init);
-    o->v[0].f1c = 0.0f;
-    o->f30 = 0.0f;
-    if (cp->flags & 4) {
-        flg = 0x180;
+    o->v[0].thinning = 0.0f;
+    o->age = 0.0f;
+    if (cp->flags & KE_CP_RETRACT_AT_END) {
+        flags = KE_TH_ROOT | KE_TH_RETRACT_AT_END;
     }
-    if (cp->flags & 0x10) {
-        flg |= 0x200;
+    if (cp->flags & KE_CP_FOLLOW) {
+        flags |= KE_TH_FOLLOW;
     }
-    if (cp->flags & 8) {
-        flg |= 0x400;
+    if (cp->flags & KE_CP_NORMALIZE) {
+        flags |= KE_TH_NORMALIZE;
     }
-    if (cp->flags & 0x20) {
-        flg |= 0x1000;
+    if (cp->flags & KE_CP_REVERSED) {
+        flags |= KE_TH_REVERSED;
     }
-    o->flags |= flg;
-    KeVu0CopyVecXYZ(o->v[0].pos, a2);
-    KeVu0CopyVecXYZ(&o->v[0].dir, a3);
+    o->flags |= flags;
+    KeVu0CopyVecXYZ(o->v[0].pos, position);
+    KeVu0CopyVecXYZ(&o->v[0].dir, direction);
     if (cp->head != 0) {
         cp->head->pprev = &o->next;
     }
@@ -757,11 +771,11 @@ void KeThCp_Update(KeThCpUpdateArg *a)
     KeThCp *cp = a->cp;
     KeThBPUpdateArg u;
     KeThBP *o;
-    int f = 0;
+    int retract = 0;
 
-    if (cp->flags & 2) {
-        cp->flags &= ~2;
-        f = 0x20;
+    if (cp->flags & KE_CP_RETRACT) {
+        cp->flags &= ~KE_CP_RETRACT;
+        retract = KE_TH_RETRACT;
     }
     sceVu0UnitMatrix(&u);
     u.paths = a->paths;
@@ -769,16 +783,16 @@ void KeThCp_Update(KeThCpUpdateArg *a)
     u.cfg = a->cfg;
     o = cp->head;
     while (o != 0) {
-        if (o->flags & 0x200) {
+        if (o->flags & KE_TH_FOLLOW) {
             KeVu0CopyVecXYZ(o->v[o->headIdx].pos, a->pos);
             KeVu0CopyVecXYZ(&o->v[o->headIdx].dir, a->dir);
         }
-        if (o->flags & 0x100) {
-            o->flags |= f;
+        if (o->flags & KE_TH_ROOT) {
+            o->flags |= retract;
         }
         u.bp = o;
         KeThBP_Update(&u);
-        if (o->flags & 0x10) {
+        if (o->flags & KE_TH_FINISHED) {
             KeThBP *cur = o;
             o = o->next;
             if (cur->next != 0) {
@@ -794,19 +808,19 @@ void KeThCp_Update(KeThCpUpdateArg *a)
     }
 }
 
-void KeThCp_Draw(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u64 a6, void *a7)
+void KeThCp_Draw(KeThCp *cp, void *screenMatrix, void *scale, void *config, u8 **pbuf, u64 alpha, u64 test, void *tint)
 {
     KeThDrawArg d;
     u8 *cur = *pbuf;
     KeDmaFields *prev = (KeDmaFields *)cur;
     KeThBP *o = cp->head;
 
-    d.color = a3;
-    d.camMtx = a1;
-    d.scale = a2;
-    d.alpha1 = a5;
-    d.test1 = a6;
-    d.texData = a7;
+    d.color = config;
+    d.camMtx = screenMatrix;
+    d.scale = scale;
+    d.alpha1 = alpha;
+    d.test1 = test;
+    d.texData = tint;
     d.pktPtr = cur + sizeof(KeStripDmaTag);
     while (o != 0) {
         d.bp = o;
@@ -814,7 +828,7 @@ void KeThCp_Draw(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u6
             prev = (KeDmaFields *)cur;
             cur = d.pktPtr;
             ((KeStripDmaTag *)prev)->quad = 0;
-            prev->id = 0x10;
+            prev->id = DMA_TAG_CNT;
             prev->qwc = ((u32)(cur - (u8 *)prev) >> 4) - 1;
             d.pktPtr += sizeof(KeStripDmaTag);
         }
@@ -823,7 +837,7 @@ void KeThCp_Draw(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u6
     if (cur != *pbuf) {
         DmaChannel *ch = sceDmaGetChan(2);
         *d.gifTag |= 0x8000;
-        prev->id = 0x70;
+        prev->id = DMA_TAG_END;
         sceGsSyncPath(0, 0);
         FlushCache(0);
         sceDmaSend(ch, *pbuf);
@@ -1079,7 +1093,7 @@ void KeIdPoolInit(IdPool *pool, u16 *next, u16 count) {
 }
 
 
-void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
+void KeMdl_MkTkClut(u32 startColor, u32 endColor, u32 *colors, float value)
 {
     Vec4 delta;
     Vec4 color;
@@ -1089,7 +1103,7 @@ void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
     float span;
     ParticleClutSteps *steps = op_spr_alloc(sizeof(*steps));
 
-    n = (int)f;
+    n = (int)value;
     steps->quad[0] = g_KeMdlClutSteps.quad[0];
     steps->quad[1] = g_KeMdlClutSteps.quad[1];
     if (n < 0) {
@@ -1097,34 +1111,34 @@ void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
             n = -PARTICLE_CLUT_COUNT;
         }
         n += PARTICLE_CLUT_COUNT;
-        p = dst + (n & (PARTICLE_CLUT_COUNT - PARTICLE_CLUT_BLOCK)) + g_KeMdlClutBlockOfs[n & (PARTICLE_CLUT_BLOCK - 1)];
+        p = colors + (n & (PARTICLE_CLUT_COUNT - PARTICLE_CLUT_BLOCK)) + g_KeMdlClutBlockOfs[n & (PARTICLE_CLUT_BLOCK - 1)];
         for (i = n; i < PARTICLE_CLUT_COUNT; i++) {
-            *p = c0;
+            *p = startColor;
             p += steps->step[i & (PARTICLE_CLUT_BLOCK - 1)];
         }
         span = n;
         i = 0;
-        p = dst;
+        p = colors;
     } else {
         if (n >= PARTICLE_CLUT_COUNT) {
             n = PARTICLE_CLUT_COUNT - 1;
         }
-        p = dst;
+        p = colors;
         for (i = 0; i < n; i++) {
-            *p = c1;
+            *p = endColor;
             p += steps->step[i & (PARTICLE_CLUT_BLOCK - 1)];
         }
         span = (float)PARTICLE_CLUT_COUNT - n;
         n = PARTICLE_CLUT_COUNT;
     }
-    color.x = ((u8 *)&c1)[0];
-    color.y = ((u8 *)&c1)[1];
-    color.z = ((u8 *)&c1)[2];
-    color.w = ((u8 *)&c1)[3];
-    delta.x = ((u8 *)&c0)[0];
-    delta.y = ((u8 *)&c0)[1];
-    delta.z = ((u8 *)&c0)[2];
-    delta.w = ((u8 *)&c0)[3];
+    color.x = ((u8 *)&endColor)[0];
+    color.y = ((u8 *)&endColor)[1];
+    color.z = ((u8 *)&endColor)[2];
+    color.w = ((u8 *)&endColor)[3];
+    delta.x = ((u8 *)&startColor)[0];
+    delta.y = ((u8 *)&startColor)[1];
+    delta.z = ((u8 *)&startColor)[2];
+    delta.w = ((u8 *)&startColor)[3];
     sceVu0SubVector(&delta, &delta, &color);
     sceVu0DivVector(&delta, &delta, span);
     for (; i < n; i++) {
@@ -1137,7 +1151,7 @@ void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
 
 
 
-void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 paletteOffset, s32 u_off, s32 v_off, u8 flags_in, ParticleModelMatrix *secondMatrix, u16 *colorScale, u32 specular)
+void KeMdl_Draw(ScriptWork *base, s32 shape, ParticleColor16 *rgba, s32 paletteOffset, s32 u, s32 v, u8 options, ParticleModelMatrix *secondMatrix, u16 *colorScale, u32 specular)
 {
     float mat[4][4];
     OpMdDrawReq draw;
@@ -1145,20 +1159,20 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
 
     (void)colorScale; /* The draw uses the active manager scale. */
     {
-        MMI_MUL_COLOR(draw.color.channel, col_src, ppvMng->scale);
+        MMI_MUL_COLOR(draw.color.channel, rgba, ppvMng->scale);
     }
     if (draw.color.channel[3] == 0) {
         return;
     }
     draw.flags = 0;
-    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(mdl_idx)->shape);
-    if (flags_in & 2) {
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(shape)->shape);
+    if (options & 2) {
         draw.flags = 4;
         if (!(mdl->flag & 1)) {
             draw.flags = 0xC;
         }
     } else {
-        if (flags_in & 1) {
+        if (options & 1) {
             draw.flags = 0x80;
         }
         if (!(mdl->flag & 1)) {
@@ -1168,18 +1182,18 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
     }
-    if (flags_in & 4) {
+    if (options & 4) {
         draw.flags |= 0x200;
     }
-    if (flags_in & 8) {
+    if (options & 8) {
         draw.flags |= 0x100;
     }
-    if (flags_in & 0x10) {
+    if (options & 0x10) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
         sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
     }
-    if (flags_in & 0x20) {
+    if (options & 0x20) {
         draw.secondMatrix = secondMatrix;
     } else {
         draw.secondMatrix = 0;
@@ -1190,8 +1204,8 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
     draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.base.palette = paletteOffset;
-    draw.uv.offset.u = u_off << 16;
-    draw.uv.offset.v = v_off << 16;
+    draw.uv.offset.u = u << 16;
+    draw.uv.offset.v = v << 16;
     draw.matrix = base->m50;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
@@ -1271,247 +1285,241 @@ int KeHaze_MkGifPk(KeHazeArg *arg)
 
 
 typedef struct KeThEv {
-    s32 w00;
-    ScriptWorkRef source;
+    s32 triggerTime;
+    ScriptWorkRef source;       /* the path */
     s32 pad0C;
-    u16 h10[16];
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    float f40;
-    float f44;
-    float f48;
-    float f4C;
-    float f50;
-    u16 h54;
-    u8 b56;
-    u8 b57;
-    u8 b58;
-    u8 b59;
-    u8 b5A;
-    u8 b5B;
-    u8 b5C;
+    u16 channels[16];           /* colours and their steps, in 1/128 */
+    float length;
+    float width;
+    float endWidth;             /* share of the width that is left at the last point */
+    float inner;
+    float narrow;
+    float jitter;
+    float lerp;
+    float speed;
+    float baseWeight;
+    u16 wobbleDegrees;
+    u8 depthMax;
+    u8 branchMask;
+    u8 blendMode;               /* KE_TH_BLEND_* */
+    u8 retractAtEnd;
+    u8 keepDirection;           /* do not normalize */
+    u8 reversed;
+    u8 follow;
 } KeThEv;
+
+enum { KE_TH_BLEND_ADD, KE_TH_BLEND_SUBTRACT };
 
 typedef struct KeThWork {
     KeThCp cp;
     u8 pad08[8];
-    KeThCfg sub;
+    KeThCfg config;
     u8 pad54[0xC];
-    Pool *p60;
+    Pool *pool;
     KeThPath *paths;
-    float f68;
-    float f6C;
-    u16 h70[16];
+    float length;
+    float speed;
+    u16 channels[16];
 } KeThWork;
 
 /* The constructors clear the sixteen colour channels as four doublewords. */
 typedef struct KeThWorkReset {
     KeThCp cp;
     u8 pad08[8];
-    KeThCfg sub;
+    KeThCfg config;
     u8 pad54[0xC];
-    Pool *p60;
+    Pool *pool;
     KeThPath *paths;
-    float f68;
-    float f6C;
-    u64 h70[4];
+    float length;
+    float speed;
+    u64 channels[4];
 } KeThWorkReset;
 
-void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
+void pppKeTh(ScriptWork *base, KeThEv *key, T6_PrEnt *ctx)
 {
-    u8 mat[0x40];
+    Vec4 mat[4];
     Vec4 dir;
     Vec4 pos;
-    KeThCpUpdateArg upd;
+    KeThCpUpdateArg update;
     KeThWork *w = SLOT_WORK(KeThWork, base, ctx, 0);
-    KeThCfg *sub = &w->sub;
-    Vec4 *v_in = SLOT_WORK(Vec4, base, ctx, 2);
+    KeThCfg *config = &w->config;
+    Vec4 *direction = SLOT_WORK(Vec4, base, ctx, 2);
 
     if (g_pppUpdatePaused != 0) {
         return;
     }
-    sceVu0CopyMatrix(mat, base + 0x10);
-    *(u_long128 *)(mat + 0x30) = 0;
-    *(float *)(mat + 0x3C) = 1.0f;
-    sceVu0ApplyMatrix(&dir, mat, v_in);
+    sceVu0CopyMatrix(mat, base->m10);
+    *(u_long128 *)&mat[3] = 0;
+    mat[3].w = 1.0f;
+    sceVu0ApplyMatrix(&dir, mat, direction);
     sceVu0Normalize(&dir, &dir);
-    sceVu0CopyVector(&pos, (Vec4 *)(base + 0x40));
-    if (*(s32 *)(base + 0xC) == ev->w00) {
-        if (*(s32 *)(base + 0xC) == 0) {
+    sceVu0CopyVector(&pos, &base->position.vector);
+    if (base->frameTime == key->triggerTime) {
+        if (base->frameTime == 0) {
             Pool *pool = SLOT_WORK(Pool, base, ctx, 1);
-            void *src = (ev->source.classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(&ev->source) : (void *)&g_KeLensDummy;
+            void *src = (key->source.classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(&key->source) : (void *)&g_KeLensDummy;
             if (w->paths == (void *)&g_KeLensDummy) {
                 return;
             }
             w->paths = src;
-            w->p60 = pool;
-            if (ev->b5A == 0) {
-                w->cp.flags |= 8;
+            w->pool = pool;
+            if (key->keepDirection == 0) {
+                w->cp.flags |= KE_CP_NORMALIZE;
             }
-            if (ev->b59 != 0) {
-                w->cp.flags |= 4;
+            if (key->retractAtEnd != 0) {
+                w->cp.flags |= KE_CP_RETRACT_AT_END;
             }
-            if (ev->b5C != 0) {
-                w->cp.flags |= 0x10;
+            if (key->follow != 0) {
+                w->cp.flags |= KE_CP_FOLLOW;
             }
-            if (ev->b5B != 0) {
-                w->cp.flags |= 0x20;
+            if (key->reversed != 0) {
+                w->cp.flags |= KE_CP_REVERSED;
             }
-            KeThCp_AddBp(&w->cp, w->p60, &pos, &dir);
+            KeThCp_AddBp(&w->cp, w->pool, &pos, &dir);
         }
-        w->h70[0] += ev->h10[0];
-        w->h70[1] += ev->h10[1];
-        w->h70[2] += ev->h10[2];
-        w->h70[3] += ev->h10[3];
-        w->h70[4] += ev->h10[4];
-        w->h70[5] += ev->h10[5];
-        w->h70[6] += ev->h10[6];
-        w->h70[7] += ev->h10[7];
-        w->h70[8] += ev->h10[8];
-        w->h70[9] += ev->h10[9];
-        w->h70[10] += ev->h10[10];
-        w->h70[11] += ev->h10[11];
-        w->h70[12] += ev->h10[12];
-        w->h70[13] += ev->h10[13];
-        w->h70[14] += ev->h10[14];
-        w->h70[15] += ev->h10[15];
-        w->f68 = ev->f30;
-        w->f6C += ev->f4C;
-        sub->limit = w->p60->size - 1;
-        sub->f0C += ev->f34;
-        sub->f30 = ev->f3C;
-        sub->f38 = ev->f40;
-        sub->jitter = ev->f44;
-        sub->lerp += ev->f48;
-        sub->w0 += ev->f50;
-        sub->angle = ev->h54 * 3.141592654 * (3.141592654 / 180.0);
-        sub->depthMax = ev->b56;
-        sub->mask = ev->b57;
-        sub->f1C = -(sub->f0C - sub->f0C * ev->f38) / (float)sub->limit;
+        w->channels[0] += key->channels[0];
+        w->channels[1] += key->channels[1];
+        w->channels[2] += key->channels[2];
+        w->channels[3] += key->channels[3];
+        w->channels[4] += key->channels[4];
+        w->channels[5] += key->channels[5];
+        w->channels[6] += key->channels[6];
+        w->channels[7] += key->channels[7];
+        w->channels[8] += key->channels[8];
+        w->channels[9] += key->channels[9];
+        w->channels[10] += key->channels[10];
+        w->channels[11] += key->channels[11];
+        w->channels[12] += key->channels[12];
+        w->channels[13] += key->channels[13];
+        w->channels[14] += key->channels[14];
+        w->channels[15] += key->channels[15];
+        w->length = key->length;
+        w->speed += key->speed;
+        config->limit = w->pool->size - 1;
+        config->width += key->width;
+        config->inner = key->inner;
+        config->narrow = key->narrow;
+        config->jitter = key->jitter;
+        config->lerp += key->lerp;
+        config->baseWeight += key->baseWeight;
+        config->wobbleAngle = key->wobbleDegrees * 3.141592654 * (3.141592654 / 180.0);
+        config->depthMax = key->depthMax;
+        config->branchMask = key->branchMask;
+        config->widthStep = -(config->width - config->width * key->endWidth) / (float)config->limit;
     }
-    sub->scl = w->f68 / (float)sub->limit;
-    sub->speed = w->f6C / sub->scl;
-    sub->b00[0] = w->h70[0] >> 7;
-    sub->b00[1] = w->h70[1] >> 7;
-    sub->b00[2] = w->h70[2] >> 7;
-    sub->b00[3] = w->h70[3] >> 7;
-    sub->b00[4] = w->h70[4] >> 7;
-    sub->b00[5] = w->h70[5] >> 7;
-    sub->b00[6] = w->h70[6] >> 7;
-    sub->b00[7] = w->h70[7] >> 7;
-    sub->b10[0] = w->h70[8] >> 7;
-    sub->b10[1] = w->h70[9] >> 7;
-    sub->b10[2] = w->h70[10] >> 7;
-    sub->b10[3] = w->h70[11] >> 7;
-    sub->b10[4] = w->h70[12] >> 7;
-    sub->b10[5] = w->h70[13] >> 7;
-    sub->b10[6] = w->h70[14] >> 7;
-    sub->b10[7] = w->h70[15] >> 7;
-    upd.cfg = sub;
-    upd.pos = &pos;
-    upd.dir = &dir;
-    upd.pool = w->p60;
-    upd.paths = w->paths;
-    upd.cp = &w->cp;
-    KeThCp_Update(&upd);
+    config->stepLength = w->length / (float)config->limit;
+    config->speed = w->speed / config->stepLength;
+    config->colors[0] = w->channels[0] >> 7;
+    config->colors[1] = w->channels[1] >> 7;
+    config->colors[2] = w->channels[2] >> 7;
+    config->colors[3] = w->channels[3] >> 7;
+    config->colors[4] = w->channels[4] >> 7;
+    config->colors[5] = w->channels[5] >> 7;
+    config->colors[6] = w->channels[6] >> 7;
+    config->colors[7] = w->channels[7] >> 7;
+    config->colorSteps[0] = w->channels[8] >> 7;
+    config->colorSteps[1] = w->channels[9] >> 7;
+    config->colorSteps[2] = w->channels[10] >> 7;
+    config->colorSteps[3] = w->channels[11] >> 7;
+    config->colorSteps[4] = w->channels[12] >> 7;
+    config->colorSteps[5] = w->channels[13] >> 7;
+    config->colorSteps[6] = w->channels[14] >> 7;
+    config->colorSteps[7] = w->channels[15] >> 7;
+    update.cfg = config;
+    update.pos = &pos;
+    update.dir = &dir;
+    update.pool = w->pool;
+    update.paths = w->paths;
+    update.cp = &w->cp;
+    KeThCp_Update(&update);
 }
 
 
-void pppKeThDraw(char *base, u8 *ev, T6_PrEnt *ctx)
+void pppKeThDraw(char *base, const KeThEv *key, T6_PrEnt *ctx)
 {
     KeThCp *cp = SLOT_WORK(KeThCp, base, ctx, 0);
-    float col[4];
-    float sc[4];
-    u64 a5;
-    u64 a6;
+    float tint[4];
+    float scale[4];
+    u64 alpha;
+    u64 test;
     float inv = 1.0f / 4096.0f;
 
-    sc[0] = ppvMng->pose.scale[0];
-    sc[1] = ppvMng->pose.scale[1] * (13.0f / 12.0f);
-    switch (ev[0x58]) {
-    case 0:
-        a5 = 0x48;
-        a6 = 0x51801;
+    scale[0] = ppvMng->pose.scale[0];
+    scale[1] = ppvMng->pose.scale[1] * (13.0f / 12.0f);
+    switch (key->blendMode) {
+    case KE_TH_BLEND_ADD:
+        alpha = 0x48;
+        test = 0x51801;
         break;
-    case 1:
-        a5 = 0x42;
-        a6 = 0x51801;
+    case KE_TH_BLEND_SUBTRACT:
+        alpha = 0x42;
+        test = 0x51801;
         break;
     default:
-        a5 = (0x80ULL << 32) | 0xA8;
-        a6 = 0x70000;
+        alpha = (0x80ULL << 32) | 0xA8;
+        test = 0x70000;
         break;
     }
-    col[0] = ppvMng->scale[0] * inv;
-    col[1] = ppvMng->scale[1] * inv;
-    col[2] = ppvMng->scale[2] * inv;
-    col[3] = ppvMng->scale[3] * inv;
-    KeThCp_Draw(cp, g_pppWorldScreenMatrix, sc, (u8 *)cp + 0x10, &g_pppPacketPtr, a5, a6, col);
+    tint[0] = ppvMng->scale[0] * inv;
+    tint[1] = ppvMng->scale[1] * inv;
+    tint[2] = ppvMng->scale[2] * inv;
+    tint[3] = ppvMng->scale[3] * inv;
+    KeThCp_Draw(cp, g_pppWorldScreenMatrix, scale, (u8 *)cp + offsetof(KeThWork, config), &g_pppPacketPtr, alpha, test, tint);
 }
 
 void pppKeThCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     KeThWorkReset *w = SLOT_WORK(KeThWorkReset, base, ctx, 0);
-    KeThCfg *s = &w->sub;
+    KeThCfg *config = &w->config;
 
     KeThCp_Init((Pair *)&w->cp);
-    w->h70[0] = 0;
-    w->h70[1] = 0;
-    w->h70[2] = 0;
-    w->h70[3] = 0;
-    w->f6C = 0.0f;
-    s->f0C = 0.0f;
-    s->lerp = 0.0f;
-    s->w0 = 0.0f;
+    w->channels[0] = 0;
+    w->channels[1] = 0;
+    w->channels[2] = 0;
+    w->channels[3] = 0;
+    w->speed = 0.0f;
+    config->width = 0.0f;
+    config->lerp = 0.0f;
+    config->baseWeight = 0.0f;
 }
 
 void pppKeThCon2(ScriptWork *base, T6_PrEnt *ctx)
 {
     KeThWorkReset *w = SLOT_WORK(KeThWorkReset, base, ctx, 0);
-    KeThCfg *s = &w->sub;
+    KeThCfg *config = &w->config;
 
-    w->h70[0] = 0;
-    w->h70[1] = 0;
-    w->h70[2] = 0;
-    w->h70[3] = 0;
-    w->f6C = 0.0f;
-    s->f0C = 0.0f;
-    s->lerp = 0.0f;
-    s->w0 = 0.0f;
+    w->channels[0] = 0;
+    w->channels[1] = 0;
+    w->channels[2] = 0;
+    w->channels[3] = 0;
+    w->speed = 0.0f;
+    config->width = 0.0f;
+    config->lerp = 0.0f;
+    config->baseWeight = 0.0f;
 }
 
 void pppKeThDes(void) {
 }
 
-typedef struct Ke3BA0Key {
-    int owner;
-    float f4;
-    float f8;
-    float fC;
+typedef struct KeThPathKey {
+    int triggerTime;
+    float reachRadius;
+    float pullRadius;
+    float pullWeight;
     ScriptWorkRef source;
-} Ke3BA0Key;
+} KeThPathKey;
 
-typedef struct Ke3BA0Work {
-    u8 pad0[0x10];
-    float f10;
-    float f14;
-    float f18;
-    void *src;
-} Ke3BA0Work;
-
-void pppKeThPath(ScriptWork *base, Ke3BA0Key *k, T6_PrEnt *ctx)
+void pppKeThPath(ScriptWork *base, KeThPathKey *key, T6_PrEnt *ctx)
 {
-    Ke3BA0Work *w = SLOT_WORK(Ke3BA0Work, base, ctx, 0);
+    KeThPath *w = SLOT_WORK(KeThPath, base, ctx, 0);
 
-    if (base->frameTime == k->owner) {
-        w->f10 = k->f8;
-        w->f18 = k->f4;
-        w->f14 = k->fC;
-        w->src = (k->source.classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(&k->source) : (void *)&g_KeLensDummy;
-        if (w->src == &g_KeLensDummy) {
-            w->src = 0;
+    if (base->frameTime == key->triggerTime) {
+        w->pullRadius = key->pullRadius;
+        w->reachRadius = key->reachRadius;
+        w->pullWeight = key->pullWeight;
+        w->next = (key->source.classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(&key->source) : (void *)&g_KeLensDummy;
+        if (w->next == &g_KeLensDummy) {
+            w->next = 0;
         }
     }
     if (g_pppUpdatePaused == 0) {
@@ -1682,29 +1690,29 @@ void pppKeThRes64x8Con(ScriptWork *base, T6_PrEnt *ctx) {
     KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 64);
 }
 
-void KeThBPTail_Step(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
+void KeThBPTail_Step(ScriptWork *frame, KeThTailKey *key, T6_PrEnt *ctx)
 {
     u8 *flag = SLOT_WORK(u8, frame, ctx, 1);
     KeThBP *o;
 
-    if (frame->frameTime == ev->frameId) {
-        if (ev->enable != 0) {
-            *flag |= 2;
+    if (frame->frameTime == key->frameId) {
+        if (key->enable != 0) {
+            *flag |= TAIL_EVERY_FRAME;
         } else {
-            *flag &= ~2;
+            *flag &= ~TAIL_EVERY_FRAME;
         }
     }
     if (g_pppUpdatePaused != 0) {
         return;
     }
-    if (ev->tailPosition.classIndex == SCRIPT_CLASS_NONE) {
+    if (key->tailPosition.classIndex == SCRIPT_CLASS_NONE) {
         return;
     }
     o = *SLOT_WORK(KeThBP *, frame, ctx, 0);
-    if (*flag & 2) {
+    if (*flag & TAIL_EVERY_FRAME) {
         while (o != 0) {
-            if (o->flags & 0x800) {
-                T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->tailPosition);
+            if (o->flags & KE_TH_END) {
+                T6_PrCls *e = SCRIPT_WORK_CLASS(&key->tailPosition);
                 ScriptWork *m;
                 if (e != 0) {
                     m = pppCreatePObject(ppvMng, e);
@@ -1715,14 +1723,14 @@ void KeThBPTail_Step(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
                 } else {
                     m = 0;
                 }
-                KeVu0CopyVecXYZ(SCRIPT_WORK_FIELD(m, &ev->tailPosition), o->v[o->tailIdx].pos);
+                KeVu0CopyVecXYZ(SCRIPT_WORK_FIELD(m, &key->tailPosition), o->v[o->tailIdx].pos);
             }
             o = o->next;
         }
     } else {
         while (o != 0) {
-            if ((o->flags & 0x800) && !(o->flags & 0x40)) {
-                T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->tailPosition);
+            if ((o->flags & KE_TH_END) && !(o->flags & KE_TH_END_SEEN)) {
+                T6_PrCls *e = SCRIPT_WORK_CLASS(&key->tailPosition);
                 ScriptWork *m;
                 if (e != 0) {
                     m = pppCreatePObject(ppvMng, e);
@@ -1733,7 +1741,7 @@ void KeThBPTail_Step(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
                 } else {
                     m = 0;
                 }
-                KeVu0CopyVecXYZ(SCRIPT_WORK_FIELD(m, &ev->tailPosition), o->v[o->tailIdx].pos);
+                KeVu0CopyVecXYZ(SCRIPT_WORK_FIELD(m, &key->tailPosition), o->v[o->tailIdx].pos);
             }
             o = o->next;
         }
@@ -1747,17 +1755,17 @@ void KeThBPTail_Con(ScriptWork *base, T6_PrEnt *ctx) {
 void KeThAttr_Step(ScriptWork *frame, KeThAttrKey *delta, T6_PrEnt *ctx)
 {
     KeThAttrValues *values;
-    KeThWork *output;
-    KeThCfg *vectors;
+    KeThWork *trail;
+    KeThCfg *config;
 
     if (g_pppUpdatePaused != 0)
         return;
-    output = SLOT_WORK(KeThWork, frame, ctx, 1);
-    vectors = &output->sub;
+    trail = SLOT_WORK(KeThWork, frame, ctx, 1);
+    config = &trail->config;
     values = &SLOT_WORK(KeThAttrWork, frame, ctx, 0)->delta;
     if (frame->frameTime == delta->frameTime)
     {
-        output->sub.depthMax = delta->depthMax;
+        trail->config.depthMax = delta->depthMax;
         values->channels[0] = (u16) (values->channels[0] + delta->channels[0]);
         values->channels[1] = (u16) (values->channels[1] + delta->channels[1]);
         values->values[2] = (float) (values->values[2] + delta->values[2]);
@@ -1782,26 +1790,26 @@ void KeThAttr_Step(ScriptWork *frame, KeThAttrKey *delta, T6_PrEnt *ctx)
             return;
     }
 
-    output->h70[0] = (u16) (output->h70[0] + values->channels[0]);
-    output->h70[1] = (u16) (output->h70[1] + values->channels[1]);
-    output->f6C = (float) (output->f6C + values->values[2]);
-    output->h70[2] = (u16) (output->h70[2] + values->channels[2]);
-    output->h70[3] = (u16) (output->h70[3] + values->channels[3]);
-    vectors->f0C = (float) (vectors->f0C + values->values[0]);
-    output->h70[4] = (u16) (output->h70[4] + values->channels[4]);
-    output->h70[5] = (u16) (output->h70[5] + values->channels[5]);
-    vectors->lerp = (float) (vectors->lerp + values->values[1]);
-    output->h70[6] = (u16) (output->h70[6] + values->channels[6]);
-    vectors->w0 = (float) (vectors->w0 + values->values[3]);
-    output->h70[7] = (u16) (output->h70[7] + values->channels[7]);
-    output->h70[8] = (u16) (output->h70[8] + values->channels[8]);
-    output->h70[9] = (u16) (output->h70[9] + values->channels[9]);
-    output->h70[10] = (u16) (output->h70[10] + values->channels[10]);
-    output->h70[11] = (u16) (output->h70[11] + values->channels[11]);
-    output->h70[12] = (u16) (output->h70[12] + values->channels[12]);
-    output->h70[13] = (u16) (output->h70[13] + values->channels[13]);
-    output->h70[14] = (u16) (output->h70[14] + values->channels[14]);
-    output->h70[15] = (u16) (output->h70[15] + values->channels[15]);
+    trail->channels[0] = (u16) (trail->channels[0] + values->channels[0]);
+    trail->channels[1] = (u16) (trail->channels[1] + values->channels[1]);
+    trail->speed = (float) (trail->speed + values->values[2]);
+    trail->channels[2] = (u16) (trail->channels[2] + values->channels[2]);
+    trail->channels[3] = (u16) (trail->channels[3] + values->channels[3]);
+    config->width = (float) (config->width + values->values[0]);
+    trail->channels[4] = (u16) (trail->channels[4] + values->channels[4]);
+    trail->channels[5] = (u16) (trail->channels[5] + values->channels[5]);
+    config->lerp = (float) (config->lerp + values->values[1]);
+    trail->channels[6] = (u16) (trail->channels[6] + values->channels[6]);
+    config->baseWeight = (float) (config->baseWeight + values->values[3]);
+    trail->channels[7] = (u16) (trail->channels[7] + values->channels[7]);
+    trail->channels[8] = (u16) (trail->channels[8] + values->channels[8]);
+    trail->channels[9] = (u16) (trail->channels[9] + values->channels[9]);
+    trail->channels[10] = (u16) (trail->channels[10] + values->channels[10]);
+    trail->channels[11] = (u16) (trail->channels[11] + values->channels[11]);
+    trail->channels[12] = (u16) (trail->channels[12] + values->channels[12]);
+    trail->channels[13] = (u16) (trail->channels[13] + values->channels[13]);
+    trail->channels[14] = (u16) (trail->channels[14] + values->channels[14]);
+    trail->channels[15] = (u16) (trail->channels[15] + values->channels[15]);
 }
 
 void KeThAttr_Con(ScriptWork *base, T6_PrEnt *ctx) {

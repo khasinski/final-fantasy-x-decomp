@@ -10,33 +10,33 @@
 
 /* ---- ribbon (KeThBP_MkGifPk) ---- */
 
-/* DEBT(NAME): path and configuration field names are inferred from KeThBP_Update. */
+/* Field names are inferred from KeThBP_Update and the ribbon code below. */
 typedef struct KeThPath {
     float pos[3];
-    float k;                    /* 0x0C */
-    float r1;                   /* 0x10 */
-    float dw;                   /* 0x14 */
-    float r0;                   /* 0x18 */
+    float untilOutside;         /* 0x0C: 0 = the point is passed inside reachRadius, else outside of it */
+    float pullRadius;           /* 0x10: the point pulls harder from here on */
+    float pullWeight;           /* 0x14: added to KeThCfg.baseWeight at reachRadius */
+    float reachRadius;          /* 0x18 */
     struct KeThPath *next;      /* 0x1C */
 } KeThPath;
 
 typedef struct KeThCfg {
-    u8 b00[8];
+    u8 colors[8];               /* centre line, inner edges */
     u8 pad08[4];
-    float f0C;
-    u8 b10[8];
+    float width;                /* 0x0C */
+    u8 colorSteps[8];           /* 0x10: signed change of the colours per point */
     u8 pad18[4];
-    float f1C;
-    float scl;                  /* 0x20 */
+    float widthStep;            /* 0x1C */
+    float stepLength;           /* 0x20 */
     float lerp;                 /* 0x24 */
-    float angle;                /* 0x28 */
-    float w0;                   /* 0x2C */
-    float f30;
+    float wobbleAngle;          /* 0x28 */
+    float baseWeight;           /* 0x2C */
+    float inner;                /* 0x30: distance of the inner edge from the centre line, 1 = the outer edge */
     float speed;                /* 0x34 */
-    float f38;
-    float jitter;               /* 0x3C */
+    float narrow;               /* 0x38: how much KeThVtx.thinning takes from the width */
+    float jitter;               /* 0x3C: change of the thinning */
     u8 depthMax;                /* 0x40 */
-    u8 mask;                    /* 0x41 */
+    u8 branchMask;              /* 0x41: a branch starts if these random bits are 0; 255 = never */
     u8 limit;                   /* 0x42 */
     u8 pad43;
 } KeThCfg;
@@ -46,7 +46,7 @@ struct KeThVtx {
     float w;                    /* 0x0C */
     u8 pad10[8];
     KeThBP *chain;              /* 0x18 */
-    float f1c;                  /* 0x1C */
+    float thinning;             /* 0x1C: 0..1 */
     Vec4 dir;                   /* 0x20 */
 };
 
@@ -54,6 +54,23 @@ typedef struct KeThLink {
     KeThBP *next;
     KeThBP **pprev;
 } KeThLink;
+
+/* KeThBP.flags */
+enum {
+    KE_TH_STOPPED = 2,          /* the head does not move; nothing sets it here */
+    KE_TH_FULL = 4,             /* the trail has its full length and the tail follows the head */
+    KE_TH_DETACHED = 8,         /* the vertex of the parent is gone */
+    KE_TH_FINISHED = 0x10,      /* give the entry back to the pool */
+    KE_TH_RETRACT = 0x20,       /* the tail moves on */
+    KE_TH_END_SEEN = 0x40,      /* KE_TH_END was already set in the last frame */
+    KE_TH_RETRACT_AT_END = 0x80,
+    KE_TH_ROOT = 0x100,
+    KE_TH_FOLLOW = 0x200,       /* the first vertex stays at the source */
+    KE_TH_NORMALIZE = 0x400,
+    KE_TH_END = 0x800,          /* past the last point of the path */
+    KE_TH_REVERSED = 0x1000,    /* drawn from the other end */
+    KE_TH_PULLED = 0x2000       /* inside KeThPath.pullRadius */
+};
 
 /* Each pool entry has a 0x40-byte header followed by maxSegs vertices (0x30
  * bytes each) and a 0x10-byte DMA tail. The first list links all active
@@ -74,14 +91,14 @@ struct KeThBP {
     u32 pad24;
     u32 vifCmd;                 /* 0x28 */
     u32 pad2C;
-    float f30;                  /* 0x30 */
+    float age;                  /* 0x30: points that the tail has moved on */
     u16 headIdx;                /* 0x34 */
     u8 tailIdx;                 /* 0x36 */
     u8 maxSegs;                 /* 0x37 */
     u16 activeTail;             /* 0x38 */
     u16 pad3A;
     u16 activeHead;             /* 0x3C */
-    u16 flags;                  /* 0x3E */
+    u16 flags;                  /* 0x3E: KE_TH_* */
     KeThVtx v[1];               /* 0x40 */
 } __attribute__((aligned(16)));
 
@@ -108,12 +125,12 @@ typedef struct KeStrip {
     s32 clip;       /* 0x38: clip flags of the last three points */
 } KeStrip;
 
-VU0_CHECK_OFFSET(KeThCfg, b10, 0x10);
-VU0_CHECK_OFFSET(KeThCfg, f1C, 0x1C);
-VU0_CHECK_OFFSET(KeThCfg, f30, 0x30);
-VU0_CHECK_OFFSET(KeThCfg, f38, 0x38);
-VU0_CHECK_OFFSET(KeThVtx, f1c, 0x1C);
-VU0_CHECK_OFFSET(KeThBP, f30, 0x30);
+VU0_CHECK_OFFSET(KeThCfg, colorSteps, 0x10);
+VU0_CHECK_OFFSET(KeThCfg, widthStep, 0x1C);
+VU0_CHECK_OFFSET(KeThCfg, inner, 0x30);
+VU0_CHECK_OFFSET(KeThCfg, narrow, 0x38);
+VU0_CHECK_OFFSET(KeThVtx, thinning, 0x1C);
+VU0_CHECK_OFFSET(KeThBP, age, 0x30);
 VU0_CHECK_OFFSET(KeStrip, cur, 4);
 VU0_CHECK_OFFSET(KeStrip, stride, 0x14);
 VU0_CHECK_OFFSET(KeStrip, left, 0x1C);
@@ -123,7 +140,7 @@ VU0_CHECK_OFFSET(KeStrip, clip, 0x38);
  * side. The stages below share the VU0 registers (a KeRibbon in the C version):
  *   KE_STRIP_SETUP(cam, cfg, size, tint, tags)  cam = 4x4 screen matrix, cfg = KeThCfg with the colours and their change per
  *                                           point, size = factors for x and y of the width, tint = four colour factors
- *   KE_STRIP_AGE_COLORS(bp)                 start colours and width as they are bp->f30 points further on
+ *   KE_STRIP_AGE_COLORS(bp)                 start colours and width as they are bp->age points further on
  *   KE_STRIP_LOAD_FIRST(p), _SECOND(p)      the first two points of the ribbon
  *   KE_STRIP_START(s, tags)                 the pointed start: 6 vertices, 0xD0 bytes at s->pkt. Projects the first two points and the
  *                                           one at s->cur, and moves both pointers on
@@ -945,7 +962,7 @@ typedef struct KeRibbon {
     Vu0Vec tint;            /* $vf17: colour factors 0..1 */
     float size[2];          /* $vf7.xy */
     float inner;            /* $vf7.w: distance of the inner edge from the centre line, 1 = the outer edge */
-    float narrow;           /* $vf10.z: how much KeThVtx.f1c takes from the width */
+    float narrow;           /* $vf10.z: how much KeThVtx.thinning takes from the width */
     float width;            /* $vf21.x */
     float width_step;       /* $vf16.w */
     Vu0Vec p[2];            /* $vf11, $vf12: the last two points; projected from KE_STRIP_START on */
@@ -1040,18 +1057,18 @@ static inline void vu0m_ribbon_setup(const void *cam, const KeThCfg *cfg, const 
 
     vu0m_load4(r->cam, cam);
     for (i = 0; i < 4; i++) {
-        r->center.f[i] = cfg->b00[i];
-        r->edge.f[i] = cfg->b00[4 + i];
-        r->center_step.f[i] = (s8)cfg->b10[i];
-        r->edge_step.f[i] = (s8)cfg->b10[4 + i];
+        r->center.f[i] = cfg->colors[i];
+        r->edge.f[i] = cfg->colors[4 + i];
+        r->center_step.f[i] = (s8)cfg->colorSteps[i];
+        r->edge_step.f[i] = (s8)cfg->colorSteps[4 + i];
     }
     r->tint = vu0m_clampv(vu0m_load(tint), 0.0f, 1.0f, 4);
     r->size[0] = size[0];
     r->size[1] = size[1];
-    r->inner = cfg->f30;
-    r->narrow = cfg->f38;
-    r->width = cfg->f0C;
-    r->width_step = cfg->f1C;
+    r->inner = cfg->inner;
+    r->narrow = cfg->narrow;
+    r->width = cfg->width;
+    r->width_step = cfg->widthStep;
 }
 
 static inline void vu0m_ribbon_age(float points)
@@ -1076,7 +1093,7 @@ static inline void vu0m_ribbon_start(KeStrip *s, const void *tag)
     next = vu0m_ribbon_project(vu0m_load(cur->pos), &inv_w);
     r->dir = vu0m_unit_xy(vu0m_subv(r->p[1], r->p[0], 2));
     r->width = vu0m_max(r->width + r->width_step, 0.0f);
-    off = vu0m_ribbon_turn(next, inv_w, r->width * (1.0f - cur->f1c * r->narrow));
+    off = vu0m_ribbon_turn(next, inv_w, r->width * (1.0f - cur->thinning * r->narrow));
 
     out[0] = vu0m_load(tag);
     out[1] = vu0m_ftoiv(vu0m_mulv(r->edge, r->tint, 4), 0, 4);
@@ -1114,7 +1131,7 @@ static inline void vu0m_ribbon_body(KeStrip *s, const void *tag)
 
         next = vu0m_ribbon_project(vu0m_load(cur->pos), &inv_w);
         clip = (clip & 0xCCC) << 4 | vu0m_screen_flags(next) >> 4;
-        off = vu0m_ribbon_turn(next, inv_w, r->width * (1.0f - cur->f1c * r->narrow));
+        off = vu0m_ribbon_turn(next, inv_w, r->width * (1.0f - cur->thinning * r->narrow));
         vu0m_ribbon_step(&r->edge, r->edge_step);
         vu0m_ribbon_step(&r->center, r->center_step);
         *out++ = vu0m_load(tag);
@@ -1152,7 +1169,7 @@ static inline void vu0m_ribbon_end(KeStrip *s, const void *tag)
 }
 
 #define KE_STRIP_SETUP(cam, cfg, size, tint, tags) vu0m_ribbon_setup(cam, (const KeThCfg *)(cfg), (const float *)(size), tint)
-#define KE_STRIP_AGE_COLORS(bp) vu0m_ribbon_age((bp)->f30)
+#define KE_STRIP_AGE_COLORS(bp) vu0m_ribbon_age((bp)->age)
 #define KE_STRIP_LOAD_FIRST(point) (ke_ribbon.p[0] = vu0m_load(point))
 #define KE_STRIP_LOAD_SECOND(point) (ke_ribbon.p[1] = vu0m_load(point))
 #define KE_STRIP_START(s, tags) vu0m_ribbon_start(s, &(tags)[2])
