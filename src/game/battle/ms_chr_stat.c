@@ -5,6 +5,8 @@
  * the characters whose property is set, lowest or highest. */
 #include "common.h"
 #include "ffx/battle_excel.h"
+#include "ffx/battle_ids.h"
+#include "ffx/battle_party_stats.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_core_ext.h"
@@ -53,8 +55,6 @@ void MsActionInit(void) {
     ZanmatoSep = -1;
 }
 
-extern void MsAtelRequestAdd(int, int, int, int);
-extern int MsAtelRequestExe(int, int, int, int, Actor *, int *);
 extern int MsAtelParseSysTag(int, int, int);
 
 int MsActionRequest(int actorId, int sourceId, int event, int useAeonTag, int mode, BattleCommand *command)
@@ -166,9 +166,6 @@ int MsActionRequestSet(int actorId) {
     return -1;
 }
 
-int MsSetChrTarget(int id, int mask);
-void *MsGetReelEntry(u32 i);
-
 #if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
 extern char g_MsInvalidTargetsFmt[];
 #endif
@@ -230,11 +227,7 @@ int MsActCommandAdd(int id, int cmd, int mask, int forceInsert, int slot) {
     return res;
 }
 
-typedef struct {
-    u16 h0;
-    u16 h2;
-} Ev3074;
-
+/* A reaction to Wakka's reels sees the rolled attack when a result is available. */
 int MsActReCommand(int id) {
     int commandId = 0;
     if (ZanmatoSep != -1) {
@@ -243,23 +236,23 @@ int MsActReCommand(int id) {
         MsGetCommand(id, 0, -1, &command->actions[command->actionIndex], &commandId);
         idx = -1;
         switch (commandId) {
-        case 0x3074:
+        case BTL_CMD_ELEMENT_REELS:
             idx = 0;
             break;
-        case 0x3075:
+        case BTL_CMD_ATTACK_REELS:
             idx = 1;
             break;
-        case 0x3076:
+        case BTL_CMD_STATUS_REELS:
             idx = 2;
             break;
-        case 0x3077:
+        case BTL_CMD_AUROCHS_REELS:
             idx = 3;
             break;
         }
         if (idx >= 0) {
-            Ev3074 *ev = MsGetReelEntry(idx);
-            if (ev != 0 && ev->h2 != 0) {
-                commandId = ev->h2;
+            BattleReelEntry *reel = MsGetReelEntry(idx);
+            if (reel != 0 && reel->commandId != 0) {
+                commandId = reel->commandId;
             }
         }
     }
@@ -1201,10 +1194,14 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += c->nearMotion;
                 break;
             case 248:
-                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0) sum++;
+                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 &&
+                    c->params.statusTurns[BTL_SLEEP] == 0 && c->params.statusTurns[BTL_SILENCE] == 0) sum++;
                 break;
             case 249:
-                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) == 0 && ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) == 0) sum++;
+                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 &&
+                    c->params.statusTurns[BTL_SLEEP] == 0 && c->params.statusTurns[BTL_SILENCE] == 0 &&
+                    ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) == 0 &&
+                    ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) == 0) sum++;
                 break;
             case 250:
                 sum += c->nearMotionSet;
@@ -1219,7 +1216,10 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += c->ownAttackNear;
                 break;
             case 254:
-                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) == 0 && ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) == 0 && MsGetChrVigor(i) != 0) sum++;
+                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 &&
+                    c->params.statusTurns[BTL_SLEEP] == 0 && c->params.statusTurns[BTL_SILENCE] == 0 &&
+                    ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) == 0 &&
+                    ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) == 0 && MsGetChrVigor(i) != 0) sum++;
                 break;
             case 255:
                 sum += MsAutoCommandStatusCheck(c, 0, 0, 1);
@@ -1323,7 +1323,7 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 if (c->params.statusTurns[BTL_SHELL] != 0 || c->params.statusTurns[BTL_REFLECT] != 0) sum++;
                 break;
             case 287:
-                if (*(u16 *)&c->params.statusTurns[BTL_PROTECT] != 0) sum++;
+                if (c->params.statusTurns[BTL_PROTECT] != 0 || c->params.statusTurns[BTL_REFLECT] != 0) sum++;
                 break;
             case 288:
                 if (c->params.statusTurns[BTL_HASTE] != 0 || c->params.statusTurns[BTL_REFLECT] != 0) sum++;
@@ -1523,15 +1523,12 @@ extern void Ch_SetThicknessBtlCam(Chr *, float);
 extern void Ch_SetCamHeight(Chr *, float);
 extern void Ch_SetFixHeight(Chr *, float);
 extern int MsSetChrImageDamageAttack(BtlChr *);
-extern int MsDamageCheckDeath(int, int, int, int);
-
-typedef struct { u16 b0:1, b1:1, b2:1, b3:1, rest:12; } Bf2C6;
-typedef struct { u8 b0:1, b1:1, b2:1, rest:5; } Bf250;
-typedef struct { u16 low:8, b8:1, rest:7; } Bf278;
 
 int MsSetChrStatInfo(int id, int stat, int selector, int val) {
     int mask;
     int count = 0;
+    /* Case 332 can change bit for later actors. The low status and character
+     * flags and the delay immunity always take the original low bit of val. */
     int bit = val & 1;
     int r1_255 = MsCheckRange(val, 1, 255);
     int r0_255 = MsCheckRange(val, 0, 255);
@@ -1560,16 +1557,22 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->params.maxMp = val;
                 break;
             case 4:
-                ((Bf2C6 *)&c->params.statusFlags)->b0 = val; weak = 1; eff = 1; MsAliveProcess(i, c, i);
+                c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_DEATH)) | ((val & 1) << BTL_ST_DEATH);
+                weak = 1;
+                eff = 1;
+                MsAliveProcess(i, c, i);
                 break;
             case 5:
-                ((Bf2C6 *)&c->params.statusFlags)->b3 = val; eff = 1;
+                c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_POISON)) | ((val & 1) << BTL_ST_POISON);
+                eff = 1;
                 break;
             case 6:
-                ((Bf2C6 *)&c->params.statusFlags)->b2 = val; eff = 1;
+                c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_STONE)) | ((val & 1) << BTL_ST_STONE);
+                eff = 1;
                 break;
             case 7:
-                ((Bf2C6 *)&c->params.statusFlags)->b1 = val; eff = 1;
+                c->params.statusFlags = (c->params.statusFlags & ~(1 << BTL_ST_ZOMBIE)) | ((val & 1) << BTL_ST_ZOMBIE);
+                eff = 1;
                 break;
             case 8:
                 c->params.weakState = val;
@@ -1614,13 +1617,13 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->participation.bytes.active = bit;
                 break;
             case 22:
-                ((Bf250 *)&c->params.flags250)->b0 = val;
+                c->params.flags250 = (c->params.flags250 & ~1) | (val & 1);
                 break;
             case 23:
-                ((Bf250 *)&c->params.flags250)->b1 = val;
+                c->params.flags250 = (c->params.flags250 & ~(1 << 1)) | ((val & 1) << 1);
                 break;
             case 24:
-                ((Bf250 *)&c->params.flags250)->b2 = val;
+                c->params.flags250 = (c->params.flags250 & ~(1 << 2)) | ((val & 1) << 2);
                 break;
             case 26:
                 c->flying = bit;
@@ -2241,7 +2244,7 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->modelDisposeFlag = bit;
                 break;
             case 240:
-                ((Bf278 *)&c->params.specialFlags)->b8 = val;
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 8)) | ((val & 1) << 8);
                 break;
             case 241:
                 MsSetChrShadowMode(i, 0, val);
