@@ -1209,8 +1209,9 @@ void TkMenuMainOpenMode(u32 mode, u32 arg)
         TkMenuMainRegistMenu(TK_MENU_ABILITY_MAP, &g_TkMenuAbilityMap2Procs);
         TkMenuMainRegistMenu(TK_MENU_STATUS, &g_TkMenuStatusProcs);
         TkMenuMainRegistMenu(TK_MENU_FIRST_READ, &g_TkMenuFirstReadProcs);
-        TkMenuMainRegistMenu(TK_MENU_LOAD, &g_TkMenuLoadProcs);
-        TkMenuMainRegistMenu(TK_MENU_SAVE, &g_TkMenuSaveProcs);
+        /* The historical Load callback writes SaveFile. The other reads it. */
+        TkMenuMainRegistMenu(TK_MENU_SAVE, &g_TkMenuLoadProcs);
+        TkMenuMainRegistMenu(TK_MENU_LOAD, &g_TkMenuSaveProcs);
         TkMenuMainRegistMenu(TK_MENU_ITEM, &g_TkMenuItemProcs);
         TkMenuMainRegistMenu(TK_MENU_SUMMON, &g_TkMenuSummonProcs);
         TkMenuMainRegistMenu(TK_MENU_ABILITY, &g_TkMenuAbilityProcs);
@@ -1257,14 +1258,14 @@ void TkMenuMainOpenMode(u32 mode, u32 arg)
         TkMenuAppearMainCmdWindow(0, TK_MENU_WEAPON_SHOP);
         TOMenuMainWindowOpen();
         break;
-    case TK_MENU_MODE_LOAD:
-        TkMenuMainActiveMenu(TK_MENU_LOAD, 0);
-        TkMenuAppearMainCmdWindow(0, TK_MENU_LOAD);
-        TOMenuMainWindowOpen();
-        break;
     case TK_MENU_MODE_SAVE:
         TkMenuMainActiveMenu(TK_MENU_SAVE, 0);
         TkMenuAppearMainCmdWindow(0, TK_MENU_SAVE);
+        TOMenuMainWindowOpen();
+        break;
+    case TK_MENU_MODE_LOAD:
+        TkMenuMainActiveMenu(TK_MENU_LOAD, 0);
+        TkMenuAppearMainCmdWindow(0, TK_MENU_LOAD);
         TOMenuMainWindowOpen();
         break;
     case TK_MENU_MODE_HELP:

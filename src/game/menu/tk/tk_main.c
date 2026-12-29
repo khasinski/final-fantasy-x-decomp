@@ -69,8 +69,8 @@ int TkMenuMainOpenOption(int option)
     g_TkMenuMainCursorPlayer = -1;
     menu = TkMenuMainGetOptionMenu(option);
     switch (menu) {
-    case TK_OPTION_LOAD:
-        TkMenuMainActiveMenu(TK_MENU_LOAD, 0);
+    case TK_OPTION_SAVE:
+        TkMenuMainActiveMenu(TK_MENU_SAVE, 0);
         TkMenuMainSleepMenu(TK_MENU_MAIN);
         break;
     case TK_OPTION_HDD:
@@ -887,11 +887,11 @@ void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode)
     case TK_MENU_ITEM_SHOP:
         TkMenuMainSetOneOption(TK_OPTION_ITEM_SHOP);
         break;
-    case TK_MENU_LOAD:
-        TkMenuMainSetOneOption(TK_OPTION_LOAD);
-        break;
     case TK_MENU_SAVE:
         TkMenuMainSetOneOption(TK_OPTION_SAVE);
+        break;
+    case TK_MENU_LOAD:
+        TkMenuMainSetOneOption(TK_OPTION_LOAD);
         break;
     case TK_MENU_MAIN:
     default:
@@ -911,7 +911,7 @@ void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode)
 #ifdef TK_MENU_MAIN_DEBUG
         mask |= 1 << TK_OPTION_ABILITY;
         if (g_FFXPcFlag != 0) {
-            mask |= 1 << TK_OPTION_LOAD;
+            mask |= 1 << TK_OPTION_SAVE;
         }
         mask |= 1 << TK_OPTION_HDD;
         mask |= 1 << TK_OPTION_CONFIG | 1 << TK_OPTION_HELP;
@@ -1106,8 +1106,8 @@ u8 g_TkMenuMainCmdRowOrder[32] PAL_DATA("main_cmd_order") = {
     [TK_OPTION_KAIZOU] = 8,
     [TK_OPTION_CONFIG] = 9,
     [TK_OPTION_HELP] = 10,
-    [TK_OPTION_LOAD] = 20,
-    [TK_OPTION_SAVE] = 21,
+    [TK_OPTION_SAVE] = 20,
+    [TK_OPTION_LOAD] = 21,
     [TK_OPTION_ITEM_SHOP] = 22,
     [TK_OPTION_WEAPON_SHOP] = 23,
     [TK_OPTION_NAME_ENTRY] = 24,
