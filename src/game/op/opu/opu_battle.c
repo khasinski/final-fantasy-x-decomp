@@ -42,11 +42,11 @@ VU0_CHECK_OFFSET(MdcBreakPiece, xB0, 0xB0);
 s8 Ch_ModelGetHide(Chr *chr, int i);
 int Ch_ModelCalcSizeEffectPacket(Chr *chr, int i);
 OpCharacterStatus *opus_mimic_check(Chr *chr);
-int opus_mdc_size_get_mimic(int mode, int flag);
+int opus_mdc_size_get_mimic(int mode, int skipHidden);
 
 enum {
     MDC_WITH_NORMAL_INDEX = 2,
-    MDC_ENTRY_VISIBLE = 1,
+    MDC_ENTRY_VISIBILITY = 1,
     MDC_BREAK_LIMIT = 0x1000,
     MDC_BREAK_FADE_TICKS = 16,
     MDC_BREAK_PRIM = GS_PRIM_TRIANGLE | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND
@@ -131,7 +131,7 @@ void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 skipHidden, s32 
                     continue;
                 }
             } else {
-                entry->flags |= MDC_ENTRY_VISIBLE;
+                entry->flags |= MDC_ENTRY_VISIBILITY;
             }
             entry->pkt = dst;
             entry->mat = Ch_ModelGetBaseMatrix(chr, i, 0);
@@ -2580,8 +2580,13 @@ typedef struct {
     s16 group;
 } OpuDiscCommand;
 
-/* Character data from the disc. 0 / 1: read / wait. 2 / 3: the same for a motion group. 4: Ch_Allocate. 5: free character, data and
- * motion group. */
+enum {
+    OPU_READ_CHARACTER = 0, OPU_WAIT_CHARACTER = 1,
+    OPU_READ_MOTION_GROUP = 2, OPU_WAIT_MOTION_GROUP = 3,
+    OPU_ALLOCATE_CHARACTER = 4, OPU_DISPOSE_CHARACTER = 5
+};
+
+/* Character-only commands omit the motion group halfword. Disposal frees both. */
 u16 *opu_dvd(ScriptThread *th, u16 *pc)
 {
     const OpuDiscCommand *cmd = (const OpuDiscCommand *)pc;
@@ -2589,22 +2594,22 @@ u16 *opu_dvd(ScriptThread *th, u16 *pc)
     int i;
 
     switch (cmd->operation) {
-    case 0:
+    case OPU_READ_CHARACTER:
         Ch_DataRead(cmd->id);
         pc += 3;
         break;
-    case 1:
+    case OPU_WAIT_CHARACTER:
         if (Ch_DataReadSync(cmd->id) == 1) {
             th->yieldTicks = 1;
             break;
         }
         pc += 3;
         break;
-    case 2:
+    case OPU_READ_MOTION_GROUP:
         ChN_ReadSystemMGRPstart(cmd->id, cmd->group);
         pc += 4;
         break;
-    case 3:
+    case OPU_WAIT_MOTION_GROUP:
         if (ChN_ReadSystemMGRPsync(cmd->id, cmd->group) == 1) {
             th->yieldTicks = 1;
             break;
@@ -2612,13 +2617,13 @@ u16 *opu_dvd(ScriptThread *th, u16 *pc)
         ChN_ReadSystemMGRP(cmd->id, cmd->group);
         pc += 4;
         break;
-    case 4:
+    case OPU_ALLOCATE_CHARACTER:
         id = cmd->id;
         pc += 3;
         Ch_Allocate(id);
         opus_get_chr_status_index_by_chrno(id);
         break;
-    case 5:
+    case OPU_DISPOSE_CHARACTER:
         id = cmd->id;
         i = opus_get_chr_status_index_by_chrno(id);
 #ifdef FFX_OP_EARLY
@@ -2658,6 +2663,8 @@ typedef struct {
     s16 clutCount;
 } OpuFileCommand;
 
+enum { OPU_OPEN_TEXTURE_DUMP = 0x602 }; /* write-only, create, truncate */
+
 /* Writes the textures and palettes of a character to files on the development host */
 u16 *opu_file(ScriptThread *th, u16 *pc)
 {
@@ -2667,13 +2674,7 @@ u16 *opu_file(ScriptThread *th, u16 *pc)
     int height;
     int clutColors;
     int characterNumber;
-    int idx;
-#ifdef FFX_TARGET_JP
-    /* DEBT(REG): retain the texture owner in s3 while walking images and CLUTs. */
-    register Chr *chr EE_ONLY(__asm__("$19"));
-#else
     Chr *chr;
-#endif
     int expectedImages;
     int expectedCluts;
     int count;
@@ -2701,7 +2702,7 @@ u16 *opu_file(ScriptThread *th, u16 *pc)
                     pixels = Ch_TextureGetImagePtr(chr, i, &width, &height);
                     OpDebugPrintf(g_OpuFileTexWriteFmt, i, width * height);
                     sprintf(path, g_OpuFileTexPathFmt, characterNumber, i);
-                    fd = sceOpen(path, 0x602);
+                    fd = sceOpen(path, OPU_OPEN_TEXTURE_DUMP);
                     if (fd >= 0) {
                         sceWrite(fd, pixels, width * height);
                         sceClose(fd);
@@ -2717,7 +2718,7 @@ u16 *opu_file(ScriptThread *th, u16 *pc)
                     pixels = Ch_TextureGetClutPtr(chr, i, &clutColors);
                     OpDebugPrintf(g_OpuFileClutWriteFmt, i, clutColors);
                     sprintf(path, g_OpuFileClutPathFmt, characterNumber, i);
-                    fd = sceOpen(path, 0x602);
+                    fd = sceOpen(path, OPU_OPEN_TEXTURE_DUMP);
                     if (fd >= 0) {
                         sceWrite(fd, pixels, clutColors * 4);
                         sceClose(fd);
@@ -2725,18 +2726,24 @@ u16 *opu_file(ScriptThread *th, u16 *pc)
                 }
             }
         }
-        pc += 5;
+        pc += sizeof(*cmd) / sizeof(*pc);
     }
     return pc;
 }
+
+enum {
+    MIMIC_IMAGE_BASE = 0x3C00,
+    MIMIC_CLUT_BASE = 0x2EE0,
+    MIMIC_MODEL_CAPACITY = 32
+};
 
 typedef struct MimicPart {
     ScriptSub *sub;
     u16 modelIdx;
     u16 boneIdx;
     u8 pad8[8];
-    float pos[4];               /* pos[3] restores v30[1] when motion stops */
-    u8 mat[0x40];
+    float pos[4];               /* w stores the position multiplier while motion is paused */
+    MatrixRows mat;
 } MimicPart;
 VU0_CHECK_OFFSET(MimicPart, pos, 0x10);
 
@@ -2748,8 +2755,8 @@ typedef struct OpuMimicWork {
     u16 numParts;
     u8 paused;
     u8 pad11[0xF];
-    sptr positionBases[32];
-    sptr normalBases[32];
+    sptr positionBases[MIMIC_MODEL_CAPACITY];
+    sptr normalBases[MIMIC_MODEL_CAPACITY];
     MimicPart parts[0];
 } OpuMimicWork;
 
@@ -2767,7 +2774,7 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
     OpuMimicWork *mimic;
     s32 i;
 
-    switch ((s16)th->flags & 0xF000) {
+    switch ((s16)th->flags & OPUS_MODE_MASK) {
     case 0: {
         i = pc[1];
         sub->work.mimic = op_malloc(th->pool.heap, i * sizeof(MimicPart) + sizeof(OpuMimicWork));
@@ -2778,7 +2785,7 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
         mimic->srcEntry = &owu_chr_status[opus_get_chr_status_index_by_chrno(pc[2])];
         mimic->dstEntry = &owu_chr_status[opus_get_chr_status_index_by_chrno(pc[3])];
         pc += 4;
-        sub->drawSelector = 0x12;
+        sub->drawSelector = OPU_MIMIC_DRAW;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
     }
@@ -2804,11 +2811,11 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
         s32 modelCount;
         Chr *chr;
 
-        mimic = opus_get_osu_by_draw(0, 0, 0x12, 1)->work.mimic;
+        mimic = opus_get_osu_by_draw(0, 0, OPU_MIMIC_DRAW, 1)->work.mimic;
         chr = mimic->dstEntry->chr;
-        Ch_TextureSetImageBase(chr, -1, 0x3C00);
-        Ch_TextureSetClutBase(chr, -1, 0x2EE0);
-        if (op_mdc_size_get_main(chr, 2, 1, 0) == 0) {
+        Ch_TextureSetImageBase(chr, -1, MIMIC_IMAGE_BASE);
+        Ch_TextureSetClutBase(chr, -1, MIMIC_CLUT_BASE);
+        if (op_mdc_size_get_main(chr, MDC_WITH_NORMAL_INDEX, 1, 0) == 0) {
             return (u16 *)(pc + 3);
         }
         buffer = (void *)MsGetEffectMemory(0);
@@ -2818,10 +2825,10 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
                 func_002EA328(1);
             }
             OpDebugPrintf(g_OpuMdcMakeMallocFallbackMsg);
-            buffer = (void *)0x01E80000;
+            buffer = (void *)OP_MIMIC_BUFFER;
         }
         mimic->mdcBuf = buffer;
-        op_mdc_all_make_main(buffer, chr, 2, 0, 0, th->pool.slots.workBuffer);
+        op_mdc_all_make_main(buffer, chr, MDC_WITH_NORMAL_INDEX, 0, 0, th->pool.slots.workBuffer);
         op_mdc_mem_transfer_cue_free(chr);
         modelCount = Ch_GetNbModel(chr);
         for (i = 0; i < modelCount; i++) {
@@ -2841,19 +2848,21 @@ void opus_chara_root_m_get(void *dst, Chr *chr);
 /* a macro body with its own scope; the plain statement would let the store sink into the delay slot of the next call */
 #define OPU_COPY_QUAD(dst, src) do { *(u_long128 *)(dst) = *(const u_long128 *)(src); } while (0)
 
+/* Take motion, shade and textures from the source character. Each part
+ * places one model from the destination at a source bone's translation. */
 void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
 {
     s16 lights[16];
-    float pad[4]; /* DEBT(PADDING): 16 unused bytes between the light list and the root matrix */
-    Vec4 root[4];
+    float pad[4]; /* DEBT(PADDING): preserve the 16-byte gap before the root matrix. */
+    Matrix4 root;
     OpusPool *pool;
     ScriptSub *sub;
-    Vec4 *m80;
-    Vec4 *mC0;
+    float (*modelMatrix)[4];
+    float (*drawMatrix)[4];
     OpMdDrawReq *req;
     OpuMimicWork *work;
-    Chr *chr;
-    Chr *chr2;
+    Chr *source;
+    Chr *destination;
     Vec4 *rootMatrix;
     MdcHdr *mdc;
     MdcModelEntry *entry;
@@ -2867,13 +2876,13 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
 
     sub = thread->sub;
     pool = &thread->pool;
-    m80 = (Vec4 *)thread->modelMatrix;
-    mC0 = (Vec4 *)thread->drawMatrix;
+    modelMatrix = thread->modelMatrix;
+    drawMatrix = thread->drawMatrix;
     req = &thread->scratch.draw;
     work = sub->work.mimic;
-    chr = work->srcEntry->chr;
-    chr2 = work->dstEntry->chr;
-    if (Ch_GetMotionSpeed(chr) != 0) {
+    source = work->srcEntry->chr;
+    destination = work->dstEntry->chr;
+    if (Ch_GetMotionSpeed(source) != 0) {
         work->paused = 0;
     } else {
         work->paused = 1;
@@ -2886,63 +2895,63 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
         } else {
             part->pos[3] = partSub->params[0].xyz[1];
         }
-        opus_get_bone_matrix(m80, work->srcEntry->chr, part->boneIdx);
+        opus_get_bone_matrix(modelMatrix, work->srcEntry->chr, part->boneIdx);
         OPU_COPY_QUAD(thread->workMatrix.values[3], thread->modelMatrix[3]);
-        op_unit_m((float *)m80);
+        op_unit_m(modelMatrix[0]);
         translation = *(const u_long128 *)thread->workMatrix.values[3];
         MMI_SQV(translation, 0xB0, thread); /* modelMatrix[3] */
         op_xyz_scale(thread->workMatrix.values[0], part->pos, part->pos[3]);
         MMI_SQ_ZERO(0x50, thread);
         op_unit_m_scale(thread, partSub->params[0].w * (1.0f / 256.0f));
-        op_rt_m(mC0, thread, thread->workMatrix.values[0], thread->workMatrix.values[1]);
-        op_mul_m(part->mat, m80, mC0);
+        op_rt_m(drawMatrix, thread, thread->workMatrix.values[0], thread->workMatrix.values[1]);
+        op_mul_m(part->mat, modelMatrix, drawMatrix);
     }
     if (Ch_GetHide(work->srcEntry->chr) != 0) {
         return;
     }
-    if (Ch_DrawGetModelAlpha(chr, -1) <= 0.0f) {
+    if (Ch_DrawGetModelAlpha(source, -1) <= 0.0f) {
         return;
     }
-    Ch_TextureSetImageBase(work->srcEntry->chr, -1, 0x3C00);
-    Ch_TextureSetClutBase(work->srcEntry->chr, -1, 0x2EE0);
+    Ch_TextureSetImageBase(work->srcEntry->chr, -1, MIMIC_IMAGE_BASE);
+    Ch_TextureSetClutBase(work->srcEntry->chr, -1, MIMIC_CLUT_BASE);
     Ch_TextureLoadImage(work->srcEntry->chr, -1);
     Ch_TextureLoadClut(work->srcEntry->chr, -1);
-    Ch_DrawCalcShade(chr, &thread->result.vectors[0].x, &thread->result.vectors[0].y, &thread->result.vectors[0].z);
-    thread->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, -1);
+    Ch_DrawCalcShade(source, &thread->result.vectors[0].x, &thread->result.vectors[0].y, &thread->result.vectors[0].z);
+    thread->result.vectors[0].w = Ch_DrawGetModelAlpha(source, -1);
     op_xyzw_scale(&thread->result.vectors[0], &thread->result.vectors[0], 128.0f);
     OPU_COLOR_PACK_RESULT(thread, sub);
     mdc = work->mdcBuf;
-    rootMatrix = root;
+    rootMatrix = root.rows;
     for (k = 0; k < 16; k++) {
         lights[k] = 0;
     }
     header = work->mdcBuf; /* a second read of the field; a copy of mdc gets another register */
     entry = header->entries;
-    i = Ch_GetNbModel(chr2);
+    i = Ch_GetNbModel(destination);
     for (k = 0; k < i; k++, entry++) {
         OmdH *model = mdcModel(entry);
 
-        model->va = omdOffsetTo(model, Ch_ModelGetVtexPtr(chr2, k));
-        model->na = omdOffsetTo(model, Ch_ModelGetNromPtr(chr2, k));
+        model->va = omdOffsetTo(model, Ch_ModelGetVtexPtr(destination, k));
+        model->na = omdOffsetTo(model, Ch_ModelGetNromPtr(destination, k));
     }
-    opus_chara_root_m_get(rootMatrix, chr);
+    opus_chara_root_m_get(rootMatrix, source);
     part = work->parts;
     for (i = 0; i < work->numParts; i++, part++) {
         partSub = part->sub;
         opps_mdc_init_notc(req, thread, pool, partSub, -1);
         opps_mdc_point4_init(req, thread, pool, partSub, lights);
-        req->flags = 0x21C;
+        req->flags = MODEL_REQ_FOG_VALUE | MODEL_REQ_CULL_BACK | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_PATH3;
         color = sub->data.draw.color.word;
         req->baseLevel = 0x80;
         req->lightLevel = 0;
         req->specular = 0;
-        req->matrix = mC0;
+        req->matrix = drawMatrix;
         entry = &mdc->entries[part->modelIdx];
         req->color.packed = color;
-        req->localMatrix = m80;
-        op_mul_m(mC0, rootMatrix, part->mat);
-        op_mul_m(mC0, thread->localMatrix, mC0);
-        op_mul_m(mC0, thread->screenMatrix, mC0);
+        req->localMatrix = modelMatrix;
+        op_mul_m(drawMatrix, rootMatrix, part->mat);
+        op_mul_m(drawMatrix, thread->localMatrix, drawMatrix);
+        op_mul_m(drawMatrix, thread->screenMatrix, drawMatrix);
         op_md_chara_path3(mdcModel(entry), req);
     }
 }
@@ -2969,9 +2978,10 @@ OpCharacterStatus *opus_mimic_check(Chr *chr)
     return 0;
 }
 
-int opus_mdc_size_get_mimic(int mode, int flag)
+/* The scripted part list determines allocation even when skipHidden is set. */
+int opus_mdc_size_get_mimic(int mode, int skipHidden)
 {
-    ScriptSub *unit = opus_get_osu_by_draw(0, 0, 0x12, 1);
+    ScriptSub *unit = opus_get_osu_by_draw(0, 0, OPU_MIMIC_DRAW, 1);
     OpuMimicWork *mimic;
     int i;
     int total;
@@ -2989,8 +2999,8 @@ int opus_mdc_size_get_mimic(int mode, int flag)
         u32 size = (Ch_ModelCalcSizeEffectPacket(chr, part->modelIdx) + 0xF) & 0xFFFFFF0;
         u32 extra = 0;
 
-        if (mode == 2) {
-            extra = size / 0x1C * 3;
+        if (mode == MDC_WITH_NORMAL_INDEX) {
+            extra = size / sizeof(MdcTriangle) * 3;
             extra <<= 2;
             extra = (extra + 0xF) & 0xFFFFFF0;
         }
@@ -3001,7 +3011,7 @@ int opus_mdc_size_get_mimic(int mode, int flag)
 
 void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work)
 {
-    ScriptSub *unit = opus_get_osu_by_draw(0, 0, 0x12, 1);
+    ScriptSub *unit = opus_get_osu_by_draw(0, 0, OPU_MIMIC_DRAW, 1);
     MdcModelEntry *entry;
     OpuMimicWork *mimic;
     MimicPart *part;
@@ -3027,15 +3037,16 @@ void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work)
     for (i = 0; i < mimic->numParts; i++, part++, entry++, count++) {
         u32 size;
         u8 *next;
+        /* The mimic path reverses the hide test used by op_mdc_all_make_main. */
         if (Ch_ModelGetHide(chr, part->modelIdx) != 0) {
-            entry->flags |= 1;
+            entry->flags |= MDC_ENTRY_VISIBILITY;
         }
         entry->pkt = packet;
         entry->mat = part->mat;
         size = Ch_ModelCalcSizeEffectPacket(chr, part->modelIdx);
         Ch_ModelCreateEffectPacket(chr, part->modelIdx, (sptr)packet);
         next = packet + ((size + 0xF) & 0xFFFFFF0);
-        if (mode == 2) {
+        if (mode == MDC_WITH_NORMAL_INDEX) {
             next = (void *)op_md_vn_index((OmdH *)packet, (MdcNormalIndex *)next, work);
         }
         packet = next;
