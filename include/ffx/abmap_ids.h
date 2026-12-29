@@ -1,0 +1,61 @@
+#ifndef FFX_ABMAP_IDS_H
+#define FFX_ABMAP_IDS_H
+
+/* AbmNodeParam.icon indexes both shape tables. The Lv. 3 lock is the
+ * first entry, with the other three locks after the ability icons. */
+enum AbmIcon {
+    ABM_ICON_LOCK_3, ABM_ICON_EMPTY,
+    ABM_ICON_STRENGTH, ABM_ICON_MAGIC, ABM_ICON_DEFENSE, ABM_ICON_MAGIC_DEFENSE,
+    ABM_ICON_ACCURACY, ABM_ICON_EVASION, ABM_ICON_LUCK, ABM_ICON_AGILITY,
+    ABM_ICON_HP, ABM_ICON_MP,
+    ABM_ICON_WHITE_MAGIC, ABM_ICON_BLACK_MAGIC, ABM_ICON_SKILL, ABM_ICON_SPECIAL,
+    ABM_ICON_LOCK_4, ABM_ICON_LOCK_2, ABM_ICON_LOCK_1,
+    ABM_STAT_ICON_COUNT = ABM_ICON_MP - ABM_ICON_STRENGTH + 1
+};
+
+/* AbmNodeParam.flags and AbmSphereParam.nodeMask share the same stat bits. */
+enum AbmNodeFlag {
+    ABM_NODE_STRENGTH = 1,
+    ABM_NODE_DEFENSE = 2,
+    ABM_NODE_MAGIC = 4,
+    ABM_NODE_MAGIC_DEFENSE = 8,
+    ABM_NODE_AGILITY = 0x10,
+    ABM_NODE_LUCK = 0x20,
+    ABM_NODE_EVASION = 0x40,
+    ABM_NODE_ACCURACY = 0x80,
+    ABM_NODE_HP = 0x100,
+    ABM_NODE_MP = 0x200,
+    ABM_NODE_ABILITY = 0x400,
+    ABM_NODE_LOCKED = 0x8000
+};
+
+/* Node table rows written when changing the contents of a panel. */
+enum AbmNodeParamId {
+    ABM_PARAM_EMPTY = 1,
+    ABM_PARAM_STRENGTH_4 = 5,
+    ABM_PARAM_DEFENSE_4 = 9,
+    ABM_PARAM_MAGIC_4 = 13,
+    ABM_PARAM_MAGIC_DEFENSE_4 = 17,
+    ABM_PARAM_AGILITY_4 = 21,
+    ABM_PARAM_LUCK_4 = 25,
+    ABM_PARAM_EVASION_4 = 29,
+    ABM_PARAM_ACCURACY_4 = 33,
+    ABM_PARAM_HP_300 = 35,
+    ABM_PARAM_MP_40 = 36,
+    ABM_NO_PARAM = 0xffff
+};
+
+/* AbmSphereParam.special, reached via the item's sphereIndex. Multiple
+ * ordinary activation spheres use action zero with different node masks. */
+enum AbmSphereAction {
+    ABM_SPHERE_ACTIVATE,
+    ABM_SPHERE_KEY_1, ABM_SPHERE_KEY_2, ABM_SPHERE_KEY_3, ABM_SPHERE_KEY_4,
+    ABM_SPHERE_LUCK, ABM_SPHERE_HP, ABM_SPHERE_MP,
+    ABM_SPHERE_SPECIAL, ABM_SPHERE_SKILL, ABM_SPHERE_WHITE_MAGIC, ABM_SPHERE_BLACK_MAGIC,
+    ABM_SPHERE_RETURN, ABM_SPHERE_TELEPORT, ABM_SPHERE_FRIEND, ABM_SPHERE_WARP,
+    ABM_SPHERE_STRENGTH, ABM_SPHERE_DEFENSE, ABM_SPHERE_MAGIC, ABM_SPHERE_MAGIC_DEFENSE,
+    ABM_SPHERE_AGILITY, ABM_SPHERE_EVASION, ABM_SPHERE_ACCURACY,
+    ABM_SPHERE_CLEAR, ABM_SPHERE_ATTRIBUTE
+};
+
+#endif
