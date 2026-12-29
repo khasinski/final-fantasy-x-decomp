@@ -20,12 +20,12 @@ extern struct HeapMgr g_ovl_mgr;
 extern EgoPartRes *g_ovl_res;
 
 extern void op_et_bindeff_off(Chr *);
-extern void fn_ovl_2ca8(void *);
+extern void EgoChr_get_bone_pos_thunk(void *);
 
 static __inline__ void get_chr_pos(EgoChr *obj, int bone, EgoFloat4 *out) {
     struct { EgoChr *obj; int bone; EgoFloat4 *out; } m;
     m.obj = obj; m.bone = bone; m.out = out;
-    fn_ovl_2ca8(&m);
+    EgoChr_get_bone_pos_thunk(&m);
 }
 
 void dismiss_anima_scene_task(EgoTaskCall *ctx) {

@@ -17,7 +17,7 @@ extern int g_motion_seq_done;
 
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-extern void ovl_0ed0(void);
+extern void effect_optional_callback_stub(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern int effect_target_get_chr_id(int);
@@ -31,7 +31,7 @@ void spiral_cut_script_task(void *task)
 
     if (script_done != 0 && motion_done != 0) {
         scene->done = 1;
-        ovl_0ed0();
+        effect_optional_callback_stub();
         effect_task_free(task);
     }
 }

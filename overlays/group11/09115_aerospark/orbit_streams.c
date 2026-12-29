@@ -27,15 +27,15 @@ extern EgoSe g_hit_se;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-extern void func_01B09270(void *);
-extern void func_01B094D8(void *);
+extern void EgoChr_get_optpos17_thunk(void *);
+extern void EgoChr_get_yaw16_thunk(void *);
 
-static __inline__ void call_9270(EgoChr *chr, EgoFloat4 *out)
+static __inline__ void get_target_optpos17(EgoChr *chr, EgoFloat4 *out)
 {
     struct { EgoChr *chr; EgoFloat4 *out; } m;
     m.chr = chr;
     m.out = out;
-    func_01B09270(&m);
+    EgoChr_get_optpos17_thunk(&m);
 }
 
 static __inline__ void call_part_50(EgoNdPart *part, EgoNode *parent, EgoStdMat *transform, EgoPartRes *res,
@@ -51,7 +51,7 @@ static __inline__ void call_part_50(EgoNdPart *part, EgoNode *parent, EgoStdMat 
     EgoNdPart_init(&m);
 }
 
-static __inline__ void p6_94d8(void *a0, void *a1)
+static __inline__ void get_caster_yaw16(void *a0, void *a1)
 {
     struct {
         void *a0;
@@ -59,10 +59,10 @@ static __inline__ void p6_94d8(void *a0, void *a1)
     } msg;
     msg.a1 = a1;
     msg.a0 = a0;
-    func_01B094D8(&msg);
+    EgoChr_get_yaw16_thunk(&msg);
 }
 
-static __inline__ void p6_7fb0(OrbitFollower *a0, void *a1, OrbitNode *a2)
+static __inline__ void init_orbit_follower(OrbitFollower *a0, void *a1, OrbitNode *a2)
 {
     AttachFollower msg;
     msg.node = a0;
@@ -95,9 +95,9 @@ again:
 
             ego_ivec_init(rot, &g_scene_root);
             orbit = &g_orbit_circle;
-            p6_94d8(&g_ego_chrs, &rot->v);
+            get_caster_yaw16(&g_ego_chrs, &rot->v);
             rot->v.z = 0x1000;
-            p6_7fb0(fol, &g_scene_root, orbit);
+            init_orbit_follower(fol, &g_scene_root, orbit);
             fol->step = 0.065f;
             fol->multiplier = 0.8f;
 
@@ -119,10 +119,10 @@ again:
             node->v.z = 1.0f;
 
             ego_ivec_init(rot, &g_scene_root);
-            p6_94d8(&g_ego_chrs, &rot->v);
+            get_caster_yaw16(&g_ego_chrs, &rot->v);
             rot->v.z = -0x1000;
 
-            p6_7fb0(fol, &g_scene_root, &g_orbit_circle);
+            init_orbit_follower(fol, &g_scene_root, &g_orbit_circle);
             fol->multiplier = 0.8f;
             fol->step = -0.065f;
 
@@ -156,7 +156,7 @@ again:
                 o30->v.z = 1.0f;
                 o30->v.w = work->scale * 0.12f;
 
-                p6_7fb0(o40, &g_scene_root, orbit);
+                init_orbit_follower(o40, &g_scene_root, orbit);
                 o40->step = g_orbit_stream_positions[0][0].step;
                 o40->multiplier = g_orbit_stream_positions[0][0].multiplier;
 
@@ -179,7 +179,7 @@ again:
                 o30->v.z = 1.0f;
                 o30->v.w = work->scale * 0.12f;
 
-                p6_7fb0(o40, &g_scene_root, orbit);
+                init_orbit_follower(o40, &g_scene_root, orbit);
                 o40->step = f1->step;
                 o40->multiplier = f1->multiplier;
 
@@ -229,7 +229,7 @@ again:
 
             ego_vec_init(e0, &g_scene_root);
             e1 = e0 + 1;
-            call_9270(p2ca0, &e0->v);
+            get_target_optpos17(p2ca0, &e0->v);
             sceVu0Normalize(vec, orbit->axisX);
             sceVu0ScaleVector(vec, vec, 5.0f);
             sceVu0AddVector(&e0->v.x, &e0->v.x, vec);

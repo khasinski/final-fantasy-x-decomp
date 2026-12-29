@@ -30,7 +30,7 @@
       "animated_particle_pool_init": "0x01B07270",
       "shape_draw_work_reset": "0x01B04F48",
       "effect_script_run": "0x01B07170",
-      "ovl_0c88": "0x01B00C88",
+      "effect_optional_callback_stub": "0x01B00C88",
       "effect_task_free": "0x01B038E0",
       "particle_mgr_update": "0x01B03CA0"
     },

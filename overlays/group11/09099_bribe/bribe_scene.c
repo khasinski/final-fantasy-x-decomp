@@ -15,7 +15,7 @@ extern u8 g_particle_sound_seq[];
 extern u8 g_particle_sound_cmds[];
 
 extern void bribe_attach_caster_bone_cb(P8PObj *);
-extern void ovl_0da0(void);
+extern void bribe_flee_start(void);
 
 void bribe_main_task(P8Task *task)
 {
@@ -37,7 +37,7 @@ void bribe_main_task(P8Task *task)
     } else if (g_result_frames_left > 0) {
         if (--g_result_frames_left == 0) {
             if ((g_target_new_status_flags2 >> 8) & 1) {
-                ovl_0da0();
+                bribe_flee_start();
             } else {
                 effect_apply_damage(-5, 0);
                 g_damage_applied = 1;

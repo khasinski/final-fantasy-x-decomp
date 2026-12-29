@@ -28,7 +28,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void *animated_particle_pool_init(void *, int);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
-extern void ovl_0c88(void);
+extern void effect_optional_callback_stub(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
@@ -75,7 +75,7 @@ void overpass_expl1_script_task(P8Task *task)
     g_shape_packet_ptr = g_shape_packet_buf;
     if (effect_script_run(&g_scene_script) == 1) {
         w->done = 1;
-        ovl_0c88();
+        effect_optional_callback_stub();
         effect_task_free(task);
     }
 }

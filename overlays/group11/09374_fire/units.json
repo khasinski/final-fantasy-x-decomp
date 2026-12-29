@@ -145,7 +145,7 @@
     "discovered_code_bytes": 316,
     "syms": {
       "boss_fire_burst_task": "0x01B30C58",
-      "fn_ovl_32858": "0x01B32858",
+      "EgoChr_get_optpos17_thunk": "0x01B32858",
       "EgoTask_init": "0x01B39B68",
       "EgoTaskTag_push_back": "0x01B39F70",
       "g_target_ses": "0x01B02FF0",
@@ -168,7 +168,7 @@
         "text_end": "0x01B3107C",
         "syms": {
           "boss_fire_burst_task": "0x01B30C58",
-          "fn_ovl_32858": "0x01B32858",
+          "EgoChr_get_optpos17_thunk": "0x01B32858",
           "EgoTask_init": "0x01B39B68",
           "EgoTaskTag_push_back": "0x01B39F70",
           "g_target_ses": "0x01B02FF0",

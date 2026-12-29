@@ -150,7 +150,7 @@
     "discovered_code_bytes": 668,
     "syms": {
       "fn_ovl_2c38": "0x01B02C38",
-      "fn_ovl_2ca8": "0x01B02CA8",
+      "EgoChr_get_bone_pos_thunk": "0x01B02CA8",
       "fn_ovl_31b0": "0x01B031B0",
       "fn_ovl_3250": "0x01B03250",
       "fn_ovl_3358": "0x01B03358",
@@ -196,7 +196,7 @@
         "text_end": "0x01B01AC4",
         "syms": {
           "fn_ovl_2c38": "0x01B02C38",
-          "fn_ovl_2ca8": "0x01B02CA8",
+          "EgoChr_get_bone_pos_thunk": "0x01B02CA8",
           "fn_ovl_31b0": "0x01B031B0",
           "fn_ovl_3250": "0x01B03250",
           "fn_ovl_3358": "0x01B03358",
