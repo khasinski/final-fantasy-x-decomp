@@ -425,14 +425,14 @@ void rcefReverseList(void)
     int half = n / 2;
     int i;
     int j;
-    int t1, t2;
+    int frontId, backId;
 
     for (i = 0; i < half; i++) {
         j = last - i;
-        t1 = ctx->targets[i];
-        t2 = ctx->targets[j];
-        ctx->targets[i] = t2;
-        ctx->targets[j] = t1;
+        frontId = ctx->targets[i];
+        backId = ctx->targets[j];
+        ctx->targets[i] = backId;
+        ctx->targets[j] = frontId;
     }
 }
 
@@ -732,20 +732,20 @@ void rcefColorSet(u8 r, u8 g, u8 b, u8 a, int frames)
     rcefWorkSetFromVf00(&g_RcefMainCtx, &c, frames);
 }
 
-void rcefColorFade(u8 r0, u8 g0, u8 b0, u8 a0, u8 r1, u8 g1, u8 b1, u8 a1, int frames)
+void rcefColorFade(u8 startR, u8 startG, u8 startB, u8 startA, u8 endR, u8 endG, u8 endB, u8 endA, int frames)
 {
-    Vec4 c0;
-    Vec4 c1;
+    Vec4 start;
+    Vec4 end;
 
-    c0.x = r0;
-    c0.y = g0;
-    c0.z = b0;
-    c0.w = a0;
-    c1.x = r1;
-    c1.y = g1;
-    c1.z = b1;
-    c1.w = a1;
-    rcefWorkSet(&g_RcefMainCtx, &c0, &c1, frames);
+    start.x = startR;
+    start.y = startG;
+    start.z = startB;
+    start.w = startA;
+    end.x = endR;
+    end.y = endG;
+    end.z = endB;
+    end.w = endA;
+    rcefWorkSet(&g_RcefMainCtx, &start, &end, frames);
 }
 
 void rcefColorSwap(void) {
