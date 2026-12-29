@@ -44,16 +44,20 @@ typedef struct DoubleReaperScene {
     u8 follow[1];               /* 0x260 */
 } DoubleReaperScene;
 
+/* EgdBlurNode.flags */
+enum { EGD_BLUR_ACTIVE = 1, EGD_BLUR_FREE_AT_END = 2 };
+
+/* A blur of the screen that comes, stays and goes. */
 typedef struct EgdBlurNode {
     EgoNode node;               /* 0x00 */
-    float f1C;                  /* 0x1C */
-    float f20;                  /* 0x20 */
-    s16 h24;                    /* 0x24 */
-    s16 h26;                    /* 0x26 */
-    s16 h28;                    /* 0x28 */
-    u8 b2A;                     /* 0x2A */
+    float inFrames;             /* 0x1C */
+    float outFrames;            /* 0x20 */
+    s16 holdLeft;             /* 0x24 */
+    s16 inLeft;               /* 0x26 */
+    s16 outLeft;              /* 0x28 */
+    u8 alpha;                /* 0x2A */
     u8 flags;                   /* 0x2B */
-    float f2C;                  /* 0x2C */
+    float zoom;                 /* 0x2C */
 } EgdBlurNode;
 
 #if defined(__R5900__)
@@ -73,10 +77,10 @@ typedef char DoubleReaperSceneLayout[
     offsetof(DoubleReaperScene, children) == 0x040 &&
     offsetof(DoubleReaperScene, selected) == 0x220 &&
     offsetof(DoubleReaperScene, follow) == 0x260 &&
-    offsetof(EgdBlurNode, f1C) == 0x1C &&
-    offsetof(EgdBlurNode, h24) == 0x24 &&
+    offsetof(EgdBlurNode, inFrames) == 0x1C &&
+    offsetof(EgdBlurNode, holdLeft) == 0x24 &&
     offsetof(EgdBlurNode, flags) == 0x2B &&
-    offsetof(EgdBlurNode, f2C) == 0x2C ? 1 : -1];
+    offsetof(EgdBlurNode, zoom) == 0x2C ? 1 : -1];
 #endif
 
 #endif /* OVL_09317_SCENE_H */

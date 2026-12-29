@@ -9,64 +9,64 @@ extern u8 *g_ego_packet_ptr;
 extern void op_packet_add_ot_model(void *pkt, s32 qwc, s32 pri, s32 flag);
 extern void EgdBlur_free(void *p);
 
-void EgdBlur_visit(EgoShortVisit *arg0) {
-    BlurPktParams p;
-    void *arg84;
-    s32 dbIdx;
-    EgdBlurNode *cur;
+void EgdBlur_visit(EgoShortVisit *visit) {
+    BlurPktParams packet;
+    void *freed;
+    s32 bufferIndex;
+    EgdBlurNode *blur;
     float weight;
     float alpha;
-    u8 *dbuf;
+    u8 *drawBuffers;
     u8 *base;
 
-    EgoVisitShortChildren(arg0);
+    EgoVisitShortChildren(visit);
 
-    if (!(arg0->done & 1)) {
+    if (!(visit->done & 1)) {
         return;
     }
 
-    cur = (EgdBlurNode *)arg0->cur;
-    if (!(cur->flags & 1)) {
+    blur = (EgdBlurNode *)visit->cur;
+    if (!(blur->flags & EGD_BLUR_ACTIVE)) {
         return;
     }
 
-    if (cur->h26 != 0) {
-        weight = (cur->f1C - (float)cur->h26) / cur->f1C;
-        cur->h26--;
-    } else if (cur->h24 != 0) {
-        cur->h24--;
+    if (blur->inLeft != 0) {
+        weight = (blur->inFrames - (float)blur->inLeft) / blur->inFrames;
+        blur->inLeft--;
+    } else if (blur->holdLeft != 0) {
+        blur->holdLeft--;
         weight = 1.0f;
-    } else if (cur->h28 != 0) {
-        weight = 1.0f - (cur->f20 - (float)cur->h28) / cur->f20;
-        cur->h28--;
+    } else if (blur->outLeft != 0) {
+        weight = 1.0f - (blur->outFrames - (float)blur->outLeft) / blur->outFrames;
+        blur->outLeft--;
     } else {
-        cur->flags &= 0xFE;
-        if (cur->flags & 2) {
-            ego_node_detach(&cur->node);
-            arg84 = cur;
-            EgdBlur_free(&arg84);
+        blur->flags &= ~EGD_BLUR_ACTIVE;
+        if (blur->flags & EGD_BLUR_FREE_AT_END) {
+            ego_node_detach(&blur->node);
+            freed = blur;
+            EgdBlur_free(&freed);
         }
         return;
     }
 
-    alpha = (float)cur->b2A * weight;
+    alpha = (float)blur->alpha * weight;
     if (alpha > 0.0f) {
-        dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
+        drawBuffers = (u8 *)Sg_GetDBuffDC(&bufferIndex);
         base = g_ego_packet_ptr;
-        p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);
-        p.pkt = base + 16;
-        p.xyoff = *(unsigned long *)(dbuf + 128);
-        p.ctx = 0;
-        p.alpha = 68;
-        p.pos.x = 255.5f;
-        p.pos.y = 111.5f;
-        p.col[0] = 128;
-        p.col[1] = 128;
-        p.col[2] = 128;
-        p.col[3] = (u8)(s32)alpha;
-        p.zoom = cur->f2C;
-        build_blur_pkt(&p);
-        op_packet_add_ot_model(base, (u32)(p.pkt - base) >> 4, 4096, 0);
-        g_ego_packet_ptr = p.pkt;
+        packet.frame = *(unsigned long *)(drawBuffers + (bufferIndex & 1) * 40 + 16);
+        packet.pkt = base + 16;
+        packet.xyoff = *(unsigned long *)(drawBuffers + 128);
+        packet.ctx = 0;
+        packet.alpha = 68;
+        packet.pos.x = 255.5f;
+        packet.pos.y = 111.5f;
+        packet.col[0] = 128;
+        packet.col[1] = 128;
+        packet.col[2] = 128;
+        packet.col[3] = (u8)(s32)alpha;
+        packet.zoom = blur->zoom;
+        build_blur_pkt(&packet);
+        op_packet_add_ot_model(base, (u32)(packet.pkt - base) >> 4, 4096, 0);
+        g_ego_packet_ptr = packet.pkt;
     }
 }

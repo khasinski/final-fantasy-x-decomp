@@ -217,49 +217,49 @@ static __inline__ void ego_add_ivec_detach(EgoIVec *spin)
 
 void anima_summon_scene_task(EgoTaskCall *call)
 {
-    Scene *w = call->context;
+    Scene *scene = call->context;
     s32 i;
-    float t;
-    float u;
-    s32 n;
+    float elapsed;
+    float phaseTime;
+    s32 frame;
     EgoChr *target = &g_target_ego_chr;
 
-    t = w->elapsed + (1.0f / 30.0f);
-    u = w->phaseTime + (1.0f / 30.0f);
-    n = w->frame + 1;
-    w->elapsed = t;
-    w->phaseTime = u;
-    w->frame = n;
+    elapsed = scene->elapsed + (1.0f / 30.0f);
+    phaseTime = scene->phaseTime + (1.0f / 30.0f);
+    frame = scene->frame + 1;
+    scene->elapsed = elapsed;
+    scene->phaseTime = phaseTime;
+    scene->frame = frame;
 
 again:
-    switch (w->state) {
+    switch (scene->state) {
     case 0:
         if (MsGetAnimaChainOff()) {
             TkSetVibrateStream(7, 1, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
         } else {
             TkSetVibrateStream(7, 0, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
         }
-        w->state = 100;
+        scene->state = 100;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 100:
         {
-            EgoSe *e = &g_scene_ses[0];
+            EgoSe *sound = &g_scene_ses[0];
 
-            ego_se_init(e, &g_scene_root, &g_target_mat, &g_root_pos, g_model_se_oef2, 1);
-            e->flags |= 6;
-            ego_se_start(e, 0);
+            ego_se_init(sound, &g_scene_root, &g_target_mat, &g_root_pos, g_model_se_oef2, 1);
+            sound->flags |= 6;
+            ego_se_start(sound, 0);
         }
-        w->frame = 0;
-        w->state++;
+        scene->frame = 0;
+        scene->state++;
         break;
 
     case 101:
-        if (w->frame < 60) {
+        if (scene->frame < 60) {
             break;
         }
-        w->elapsed = 0.0f;
-        w->state = 90;
+        scene->elapsed = 0.0f;
+        scene->state = 90;
         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
 
     case 90:
@@ -267,33 +267,33 @@ again:
         g_target_pos.v.x = 100.0f;
         g_target_pos.v.y = 0.0f;
         g_target_pos.v.z = -50.0f;
-        ego_vec_init(&w->smokePos, &g_scene_root);
-        sceVu0CopyVector(&w->smokePos.v, &g_above_caster_pos_v);
-        ego_vec_init(&w->smokeScale, &g_scene_root);
-        w->smokeScale.v.x = 1.0f;
-        w->smokeScale.v.w = 0.9f;
-        w->smokeScale.v.y = 1.0f;
-        w->smokeScale.v.z = 1.0f;
-        ego_std_mat_init(&w->smokeMat, &g_scene_root, &g_root_mat, &w->smokePos, &g_root_rot, &w->smokeScale);
-        ego_part_init(&w->smoke, &g_effect_root, &w->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 4);
+        ego_vec_init(&scene->smokePos, &g_scene_root);
+        sceVu0CopyVector(&scene->smokePos.v, &g_above_caster_pos_v);
+        ego_vec_init(&scene->smokeScale, &g_scene_root);
+        scene->smokeScale.v.x = 1.0f;
+        scene->smokeScale.v.w = 0.9f;
+        scene->smokeScale.v.y = 1.0f;
+        scene->smokeScale.v.z = 1.0f;
+        ego_std_mat_init(&scene->smokeMat, &g_scene_root, &g_root_mat, &scene->smokePos, &g_root_rot, &scene->smokeScale);
+        ego_part_init(&scene->smoke, &g_effect_root, &scene->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 4);
         while (op_oef2_sound_cue_check(2)) {
         }
 #ifdef SCENE_09196
         {
-            EgoSe *e = &g_scene_ses[6];
+            EgoSe *sound = &g_scene_ses[6];
 
-            ego_se_init(e, &g_scene_root, &g_root_mat, &g_root_pos, g_model_se_oef2, 6);
-            e->flags |= 6;
-            ego_se_start(e, 0);
+            ego_se_init(sound, &g_scene_root, &g_root_mat, &g_root_pos, g_model_se_oef2, 6);
+            sound->flags |= 6;
+            ego_se_start(sound, 0);
         }
 #else
-        start_sound(&g_scene_ses[6], &w->smokeMat, 6);
+        start_sound(&g_scene_ses[6], &scene->smokeMat, 6);
 #endif
         g_camera_state = 90;
-        w->state++;
+        scene->state++;
 
     case 91:
-        if (w->elapsed < 2.2f) {
+        if (scene->elapsed < 2.2f) {
             break;
         }
         ChN_ReadSystemMGRP(0x300F, 1);
@@ -306,20 +306,20 @@ again:
         Ch_SetHideEffect(g_prop_chr, 0);
         Ch_SetSysMotion(g_prop_chr, 1, 178);
         Ch_MotionSetHokan(g_prop_chr, 0);
-        ego_add_ivec_init(&w->propSpin, &g_prop_rot);
-        w->propSpin.v.x = 0;
-        w->propSpin.v.y = 1024;
-        w->propSpin.v.z = 0;
-        ego_add_vec_init(&w->propVelocity, &g_prop_pos_offset);
-        w->propVelocity.v.x = 0.0f;
-        w->propVelocity.v.z = 0.0f;
-        w->propVelocity.v.w = 0.0f;
-        w->propVelocity.v.y = 3.0f;
-        ego_add_vec_init(&w->propAcceleration, &w->propVelocity);
-        w->propAcceleration.v.y = 0.45000002f;
-        w->propAcceleration.v.x = 0.0f;
-        w->propAcceleration.v.z = 0.0f;
-        w->propAcceleration.v.w = 0.0f;
+        ego_add_ivec_init(&scene->propSpin, &g_prop_rot);
+        scene->propSpin.v.x = 0;
+        scene->propSpin.v.y = 1024;
+        scene->propSpin.v.z = 0;
+        ego_add_vec_init(&scene->propVelocity, &g_prop_pos_offset);
+        scene->propVelocity.v.x = 0.0f;
+        scene->propVelocity.v.z = 0.0f;
+        scene->propVelocity.v.w = 0.0f;
+        scene->propVelocity.v.y = 3.0f;
+        ego_add_vec_init(&scene->propAcceleration, &scene->propVelocity);
+        scene->propAcceleration.v.y = 0.45000002f;
+        scene->propAcceleration.v.x = 0.0f;
+        scene->propAcceleration.v.z = 0.0f;
+        scene->propAcceleration.v.w = 0.0f;
         for (i = 0; i < 2; i++) {
             ego_vec_init(&g_prop_trail_local_pos[i], &g_scene_root);
             g_prop_trail_local_pos[i].v.y = 81250.0f;
@@ -335,48 +335,48 @@ again:
         g_prop_trail_local_pos[0].v.z = 3000.0f;
         g_prop_trail_local_pos[1].v.x = 4000.0f;
         g_prop_trail_local_pos[1].v.z = 0.0f;
-        w->state = 20;
-        w->count = 0;
-        w->frame = 0;
-        w->phaseTime = 0.0f;
+        scene->state = 20;
+        scene->count = 0;
+        scene->frame = 0;
+        scene->phaseTime = 0.0f;
 
     case 20:
-        if (w->count < 4 && w->phaseTime >= 0.17f) {
-            u32 r = MsRnd();
+        if (scene->count < 4 && scene->phaseTime >= 0.17f) {
+            u32 random = MsRnd();
 
-            ego_vec_init(&w->ringPos[w->count], &g_scene_root);
-            sceVu0CopyVector(&w->ringPos[w->count].v, &g_prop_world_pos);
-            w->ringPos[w->count].v.y += 320.0f;
-            ego_vec_init(&w->ringScale[w->count], &g_scene_root);
-            sceVu0CopyVector(&w->ringScale[w->count].v, &g_ego_unit_scale_v);
-            w->ringScale[w->count].v.y = 2.0f;
-            w->ringScale[w->count].v.w = 0.0f;
-            ego_ivec_init(&w->ringRot[w->count], &g_scene_root);
-            w->ringRot[w->count].v.x = 0x8000;
-            w->ringRot[w->count].v.y = r & 0xFFFF;
-            w->ringRot[w->count].v.z = 0;
-            ego_add_ivec_init(&w->ringSpin[w->count], &w->ringRot[w->count]);
-            w->ringSpin[w->count].v.x = 0;
-            w->ringSpin[w->count].v.y = (r & 0x400) + 512;
-            w->ringSpin[w->count].v.z = 0;
-            ego_add_vec_init(&w->ringGrowth[w->count], &w->ringScale[w->count]);
-            sceVu0CopyVector(&w->ringGrowth[w->count].v, &g_root_pos.v);
-            w->ringGrowth[w->count].v.w = (frnd() - 0.99f) * 0.0004f + 0.0001f;
-            ego_std_mat_init(&w->ringMats[w->count], &g_scene_root, &g_root_mat, &w->ringPos[w->count],
-                             &w->ringRot[w->count],
-                             &w->ringScale[w->count]);
-            ego_omd_init(&w->ringMeshes[w->count], &g_effect_root, &w->ringMats[w->count],
+            ego_vec_init(&scene->ringPos[scene->count], &g_scene_root);
+            sceVu0CopyVector(&scene->ringPos[scene->count].v, &g_prop_world_pos);
+            scene->ringPos[scene->count].v.y += 320.0f;
+            ego_vec_init(&scene->ringScale[scene->count], &g_scene_root);
+            sceVu0CopyVector(&scene->ringScale[scene->count].v, &g_ego_unit_scale_v);
+            scene->ringScale[scene->count].v.y = 2.0f;
+            scene->ringScale[scene->count].v.w = 0.0f;
+            ego_ivec_init(&scene->ringRot[scene->count], &g_scene_root);
+            scene->ringRot[scene->count].v.x = 0x8000;
+            scene->ringRot[scene->count].v.y = random & 0xFFFF;
+            scene->ringRot[scene->count].v.z = 0;
+            ego_add_ivec_init(&scene->ringSpin[scene->count], &scene->ringRot[scene->count]);
+            scene->ringSpin[scene->count].v.x = 0;
+            scene->ringSpin[scene->count].v.y = (random & 0x400) + 512;
+            scene->ringSpin[scene->count].v.z = 0;
+            ego_add_vec_init(&scene->ringGrowth[scene->count], &scene->ringScale[scene->count]);
+            sceVu0CopyVector(&scene->ringGrowth[scene->count].v, &g_root_pos.v);
+            scene->ringGrowth[scene->count].v.w = (frnd() - 0.99f) * 0.0004f + 0.0001f;
+            ego_std_mat_init(&scene->ringMats[scene->count], &g_scene_root, &g_root_mat, &scene->ringPos[scene->count],
+                             &scene->ringRot[scene->count],
+                             &scene->ringScale[scene->count]);
+            ego_omd_init(&scene->ringMeshes[scene->count], &g_effect_root, &scene->ringMats[scene->count],
                          op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_MODELS, 0));
-            w->ringMeshes[w->count].alpha = 64;
-            w->phaseTime = 0.0f;
-            w->count++;
+            scene->ringMeshes[scene->count].alpha = 64;
+            scene->phaseTime = 0.0f;
+            scene->count++;
         }
 #ifdef SCENE_09196
-        if (w->frame == 44) {
+        if (scene->frame == 44) {
             g_camera_state = 10;
         }
 #endif
-        if (w->frame < 45) {
+        if (scene->frame < 45) {
             break;
         }
         {
@@ -395,7 +395,7 @@ again:
             Ch_SetSysMotion(g_prop_chr, 1, 179);
             Ch_MotionSetHokan(g_prop_chr, 0);
             for (i = 0; i < 4; i++) {
-                ego_omd_detach_thunk(&w->ringMeshes[i]);
+                ego_omd_detach_thunk(&scene->ringMeshes[i]);
             }
             for (i = 0; i < 2; i++) {
                 ego_vec_detach(&g_prop_trail_local_pos[i]);
@@ -404,54 +404,54 @@ again:
                 ego_vec_stk_detach(&g_prop_trail_histories[i]);
                 ego_dtt_tail_detach(&g_prop_trails[i]);
             }
-            w->phaseTime = 0.0f;
-            w->frame = 0;
-            w->state = 30;
+            scene->phaseTime = 0.0f;
+            scene->frame = 0;
+            scene->state = 30;
         }
         break;
 
     case 30:
-        w->state = 31;
+        scene->state = 31;
         break;
 
     case 31:
-        if (w->frame < 7) {
+        if (scene->frame < 7) {
             break;
         }
         {
             g_prop_pos_offset.v.y = 0.0f;
-            w->propAcceleration.v.y = 0.0f;
-            w->propVelocity.v.y = 0.0f;
-            sceVu0CopyVector(&w->smokePos.v, &g_caster_btl_pos);
-            w->smokePos.v.y -= 7.5f;
-            w->smokeScale.v.w = 0.2f;
-            free_particles(&w->smoke);
-            ego_part_init(&w->smoke, &g_effect_root, &w->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 1);
+            scene->propAcceleration.v.y = 0.0f;
+            scene->propVelocity.v.y = 0.0f;
+            sceVu0CopyVector(&scene->smokePos.v, &g_caster_btl_pos);
+            scene->smokePos.v.y -= 7.5f;
+            scene->smokeScale.v.w = 0.2f;
+            free_particles(&scene->smoke);
+            ego_part_init(&scene->smoke, &g_effect_root, &scene->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 1);
             while (op_oef2_sound_cue_check(2)) {
             }
-            start_sound(&g_scene_ses[7], &w->smokeMat, 7);
+            start_sound(&g_scene_ses[7], &scene->smokeMat, 7);
             op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_SOUNDS, 8), 0, 2);
-            start_sound(&g_scene_ses[1], &w->smokeMat, 2);
+            start_sound(&g_scene_ses[1], &scene->smokeMat, 2);
             g_camera_state = 100;
-            w->state++;
+            scene->state++;
         }
         break;
 
     case 32:
-        if (w->propSpin.v.y >= 0) {
-            w->propSpin.v.y -= 64;
+        if (scene->propSpin.v.y >= 0) {
+            scene->propSpin.v.y -= 64;
             break;
         }
-        if (w->frame == 119) {
+        if (scene->frame == 119) {
             s32 count;
             s32 j;
             u8 *list;
 
             g_camera_state = 20;
-            ego_add_ivec_detach(&w->propSpin);
+            ego_add_ivec_detach(&scene->propSpin);
             g_prop_pos_offset.v.y -= g_caster_scale.v.y * 150.0f;
-            w->propVelocity.v.y = 0.0f;
-            w->propAcceleration.v.y = -0.012f;
+            scene->propVelocity.v.y = 0.0f;
+            scene->propAcceleration.v.y = -0.012f;
             Ch_SetSysMotion(g_prop_chr, 1, 176);
             Ch_MotionSetHokan(g_prop_chr, 0);
 #ifdef SCENE_09196
@@ -470,74 +470,74 @@ again:
             }
 #endif
         }
-        if (w->frame < 120) {
+        if (scene->frame < 120) {
             break;
         }
         {
-            if (!(w->smoke.flags & 4)) {
-                free_particles(&w->smoke);
+            if (!(scene->smoke.flags & 4)) {
+                free_particles(&scene->smoke);
             }
-            start_sound(&g_scene_ses[2], &w->smokeMat, 3);
-            w->phaseTime = 0.0f;
-            w->state = 40;
+            start_sound(&g_scene_ses[2], &scene->smokeMat, 3);
+            scene->phaseTime = 0.0f;
+            scene->state = 40;
         }
 
     case 40:
-        if (w->phaseTime < 1.3f) {
+        if (scene->phaseTime < 1.3f) {
             break;
         }
         {
-            EgoIVec *cr;
+            EgoIVec *casterRot;
 
-            ego_add_vec_detach(&w->propAcceleration);
-            w->propVelocity.v.y = -0.7f;
-            sceVu0CopyVector(&w->smokeScale.v, &g_ego_unit_scale_v);
-            w->smokePos.v.y += 6.0f;
-            w->smokeScale.v.w = 0.15f;
-            ego_part_init(&w->smoke, &g_effect_root, &w->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 6);
+            ego_add_vec_detach(&scene->propAcceleration);
+            scene->propVelocity.v.y = -0.7f;
+            sceVu0CopyVector(&scene->smokeScale.v, &g_ego_unit_scale_v);
+            scene->smokePos.v.y += 6.0f;
+            scene->smokeScale.v.w = 0.15f;
+            ego_part_init(&scene->smoke, &g_effect_root, &scene->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 6);
             g_caster_scale.v.w *= 4.0f;
             ChN_ReadSystemMGRP(0x3010, 1);
-            ego_vec_init(&w->pairPos, &g_scene_root);
-            w->pairPos.v.x = 0.0f;
-            w->pairPos.v.y = -0.1f;
-            w->pairPos.v.z = 205.0f;
-            w->pairPos.v.w = 1.0f;
-            ego_vec_init(&w->pairScale, &g_scene_root);
-            w->pairScale.v.x = 1.0f;
-            w->pairScale.v.w = 0.1f;
-            w->pairScale.v.y = 1.0f;
-            w->pairScale.v.z = 1.0f;
-            cr = &g_caster_rot;
+            ego_vec_init(&scene->pairPos, &g_scene_root);
+            scene->pairPos.v.x = 0.0f;
+            scene->pairPos.v.y = -0.1f;
+            scene->pairPos.v.z = 205.0f;
+            scene->pairPos.v.w = 1.0f;
+            ego_vec_init(&scene->pairScale, &g_scene_root);
+            scene->pairScale.v.x = 1.0f;
+            scene->pairScale.v.w = 0.1f;
+            scene->pairScale.v.y = 1.0f;
+            scene->pairScale.v.z = 1.0f;
+            casterRot = &g_caster_rot;
             for (i = 0; i < 2; i++) {
                 g_prop_pair_chrs[i] = Ch_Allocate(0x3010);
                 Ch_SetShadowMode(g_prop_pair_chrs[i], 0);
                 Ch_ResetMotion(g_prop_pair_chrs[i]);
                 Ch_EnClip(g_prop_pair_chrs[i], 0);
-                ego_vec_init(&w->pairChrPos[i], &g_scene_root);
-                sceVu0CopyVector(&w->pairChrPos[i].v, &g_caster_btl_pos);
-                ego_add_vec_init(&w->pairChrVelocity[i], &w->pairChrPos[i]);
-                w->pairChrVelocity[i].v.x = 0.0f;
-                w->pairChrVelocity[i].v.y = -0.2f;
-                w->pairChrVelocity[i].v.z = 0.0f;
-                ego_ivec_init(&w->pairChrRot[i], &g_scene_root);
-                w->pairChrRot[i].v.x = 0;
-                w->pairChrRot[i].v.y = cr->v.y + 40960 - i * 16384;
-                w->pairChrRot[i].v.z = 0;
-                ego_std_mat_init(&g_prop_pair_mats[i], &g_scene_root, &g_root_mat, &w->pairChrPos[i],
-                                 &w->pairChrRot[i], &g_caster_scale);
+                ego_vec_init(&scene->pairChrPos[i], &g_scene_root);
+                sceVu0CopyVector(&scene->pairChrPos[i].v, &g_caster_btl_pos);
+                ego_add_vec_init(&scene->pairChrVelocity[i], &scene->pairChrPos[i]);
+                scene->pairChrVelocity[i].v.x = 0.0f;
+                scene->pairChrVelocity[i].v.y = -0.2f;
+                scene->pairChrVelocity[i].v.z = 0.0f;
+                ego_ivec_init(&scene->pairChrRot[i], &g_scene_root);
+                scene->pairChrRot[i].v.x = 0;
+                scene->pairChrRot[i].v.y = casterRot->v.y + 40960 - i * 16384;
+                scene->pairChrRot[i].v.z = 0;
+                ego_std_mat_init(&g_prop_pair_mats[i], &g_scene_root, &g_root_mat, &scene->pairChrPos[i],
+                                 &scene->pairChrRot[i], &g_caster_scale);
                 g_prop_pair_mats[i].order = 1;
                 Ch_SetOrgMatrix(g_prop_pair_chrs[i], g_prop_pair_mats[i].localMatrix);
                 Ch_SetSysMotion(g_prop_pair_chrs[i], 1, 176);
                 Ch_MotionSetHokan(g_prop_pair_chrs[i], 0);
                 ego_std_mat_init(&g_prop_pair_origin_mats[i], &g_scene_root, &g_root_mat, &g_scene_origin_pos,
-                                 &w->pairChrRot[i], &g_ego_unit_scale);
-                ego_std_mat_init(&w->pairMats[i], &g_scene_root, &g_prop_pair_origin_mats[i], &w->pairPos,
-                                 &g_root_rot, &w->pairScale);
-                ego_part_init(&w->pairParts[i], &g_effect_root, &w->pairMats[i], g_particle_cfg,
+                                 &scene->pairChrRot[i], &g_ego_unit_scale);
+                ego_std_mat_init(&scene->pairMats[i], &g_scene_root, &g_prop_pair_origin_mats[i], &scene->pairPos,
+                                 &g_root_rot, &scene->pairScale);
+                ego_part_init(&scene->pairParts[i], &g_effect_root, &scene->pairMats[i], g_particle_cfg,
                               &g_particle_heap_mgr, 3);
             }
             g_camera_state = 30;
-            w->state = 50;
+            scene->state = 50;
         }
 
     case 50:
@@ -545,117 +545,117 @@ again:
             break;
         }
         if (MsGetAnimaChainOff()) {
-            w->state = 54;
+            scene->state = 54;
             break;
         }
-        w->frame = 0;
-        w->state++;
+        scene->frame = 0;
+        scene->state++;
         break;
 
     case 51:
-        if (w->frame == 1) {
+        if (scene->frame == 1) {
 #ifndef SCENE_09196
             g_camera_state = 40;
 #endif
-            sceVu0CopyVector(&w->pairChrPos[1].v, &g_caster_btl_pos);
+            sceVu0CopyVector(&scene->pairChrPos[1].v, &g_caster_btl_pos);
             Ch_SetSysMotion(g_prop_pair_chrs[1], 1, 177);
             Ch_MotionSetHokan(g_prop_pair_chrs[1], 0);
 #ifdef SCENE_09196
             g_camera_state = 40;
 #endif
         }
-        if (w->frame < 2) {
+        if (scene->frame < 2) {
             break;
         }
         {
             g_prop_pos_offset.v.y = g_caster_scale.v.y * -150.0f;
-            free_particles(&w->smoke);
-            ego_part_init(&w->smoke, &g_effect_root, &w->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 3);
-            w->count = 8;
-            w->phaseTime = 0.0f;
+            free_particles(&scene->smoke);
+            ego_part_init(&scene->smoke, &g_effect_root, &scene->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 3);
+            scene->count = 8;
+            scene->phaseTime = 0.0f;
             {
-                EgoSe *e = &g_scene_ses[3];
+                EgoSe *sound = &g_scene_ses[3];
 
-                ego_se_init(e, &g_scene_root, &w->smokeMat, &g_root_pos, g_model_se_oef2, 5);
-                e->flags |= 6;
-                ego_se_start(e, 0);
+                ego_se_init(sound, &g_scene_root, &scene->smokeMat, &g_root_pos, g_model_se_oef2, 5);
+                sound->flags |= 6;
+                ego_se_start(sound, 0);
             }
             while (op_oef2_sound_cue_check(2)) {
             }
-            start_sound(&g_scene_ses[8], &w->smokeMat, 8);
+            start_sound(&g_scene_ses[8], &scene->smokeMat, 8);
             op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_SOUNDS, 9), 1, 2);
-            w->frame = 0;
-            w->state++;
+            scene->frame = 0;
+            scene->state++;
         }
 
     case 52:
-        if (w->count > 0 && w->phaseTime >= 0.1f) {
-            s32 k = w->count - 1;
+        if (scene->count > 0 && scene->phaseTime >= 0.1f) {
+            s32 burst = scene->count - 1;
 
-            w->count = k;
-            w->phaseTime = 0.0f;
-            ego_vec_init(&w->burstPos[k], &g_scene_root);
-            w->burstPos[k].v.x = 0.0f;
-            w->burstPos[k].v.y = 0.0f;
-            w->burstPos[k].v.z = k * 18.0f + 70.0f;
-            w->burstPos[k].v.w = 1.0f;
-            ego_vec_init(&w->burstScale[k], &g_scene_root);
-            sceVu0CopyVector(&w->burstScale[k].v, &g_ego_unit_scale_v);
-            w->burstScale[k].v.w = (frnd() - 0.99f) * 0.05f + 0.05f;
-            ego_ivec_init(&w->burstRot[k], &g_scene_root);
-            w->burstRot[k].v.x = 0;
-            w->burstRot[k].v.y = MsRnd() & 0xFFFF;
-            w->burstRot[k].v.z = 0;
-            ego_std_mat_init(&w->burstMats[k], &g_scene_root, &g_prop_pair_origin_mat_1, &w->burstPos[k],
-                             &w->burstRot[k], &w->burstScale[k]);
-            w->burstMats[k].order = 1;
-            ego_part_init(&w->burstParts[k], &g_effect_root, &w->burstMats[k], g_particle_cfg, &g_particle_heap_mgr, 0);
+            scene->count = burst;
+            scene->phaseTime = 0.0f;
+            ego_vec_init(&scene->burstPos[burst], &g_scene_root);
+            scene->burstPos[burst].v.x = 0.0f;
+            scene->burstPos[burst].v.y = 0.0f;
+            scene->burstPos[burst].v.z = burst * 18.0f + 70.0f;
+            scene->burstPos[burst].v.w = 1.0f;
+            ego_vec_init(&scene->burstScale[burst], &g_scene_root);
+            sceVu0CopyVector(&scene->burstScale[burst].v, &g_ego_unit_scale_v);
+            scene->burstScale[burst].v.w = (frnd() - 0.99f) * 0.05f + 0.05f;
+            ego_ivec_init(&scene->burstRot[burst], &g_scene_root);
+            scene->burstRot[burst].v.x = 0;
+            scene->burstRot[burst].v.y = MsRnd() & 0xFFFF;
+            scene->burstRot[burst].v.z = 0;
+            ego_std_mat_init(&scene->burstMats[burst], &g_scene_root, &g_prop_pair_origin_mat_1, &scene->burstPos[burst],
+                             &scene->burstRot[burst], &scene->burstScale[burst]);
+            scene->burstMats[burst].order = 1;
+            ego_part_init(&scene->burstParts[burst], &g_effect_root, &scene->burstMats[burst], g_particle_cfg, &g_particle_heap_mgr, 0);
         }
-        if (w->frame < 30) {
+        if (scene->frame < 30) {
             break;
         }
         g_camera_state = 50;
         g_prop_pos_offset.v.y = g_caster_scale.v.y * -150.0f;
-        sceVu0CopyVector(&w->pairChrPos[0].v, &g_caster_btl_pos);
+        sceVu0CopyVector(&scene->pairChrPos[0].v, &g_caster_btl_pos);
         Ch_ResetMotion(g_prop_pair_chrs[0]);
         Ch_SetSysMotion(g_prop_pair_chrs[0], 1, 177);
         Ch_MotionSetHokan(g_prop_pair_chrs[0], 0);
-        w->count = 8;
-        w->phaseTime = 0.0f;
-        w->state++;
-        w->frame = 0;
+        scene->count = 8;
+        scene->phaseTime = 0.0f;
+        scene->state++;
+        scene->frame = 0;
 
     case 53:
-        if (w->count > 0 && w->phaseTime >= 0.1f) {
-            s32 k = w->count - 1;
+        if (scene->count > 0 && scene->phaseTime >= 0.1f) {
+            s32 burst = scene->count - 1;
 
-            w->phaseTime = 0.0f;
-            w->count = k;
-            w->burstPos[k].v.x = 0.0f;
-            w->burstPos[k].v.y = 0.0f;
-            w->burstPos[k].v.z = k * 18.0f + 70.0f;
-            w->burstPos[k].v.w = 1.0f;
-            sceVu0CopyVector(&w->burstScale[k].v, &g_ego_unit_scale_v);
-            w->burstScale[k].v.w = (frnd() - 0.99f) * 0.05f + 0.05f;
-            w->burstRot[k].v.x = 0;
-            w->burstRot[k].v.y = MsRnd() & 0xFFFF;
-            w->burstRot[k].v.z = 0;
+            scene->phaseTime = 0.0f;
+            scene->count = burst;
+            scene->burstPos[burst].v.x = 0.0f;
+            scene->burstPos[burst].v.y = 0.0f;
+            scene->burstPos[burst].v.z = burst * 18.0f + 70.0f;
+            scene->burstPos[burst].v.w = 1.0f;
+            sceVu0CopyVector(&scene->burstScale[burst].v, &g_ego_unit_scale_v);
+            scene->burstScale[burst].v.w = (frnd() - 0.99f) * 0.05f + 0.05f;
+            scene->burstRot[burst].v.x = 0;
+            scene->burstRot[burst].v.y = MsRnd() & 0xFFFF;
+            scene->burstRot[burst].v.z = 0;
             {
-                Scene *shifted = (Scene *)((u8 *)w + k * sizeof(EgoStdMat)); /* its burstMats[0] is w->burstMats[k] */
+                Scene *shifted = (Scene *)((u8 *)scene + burst * sizeof(EgoStdMat)); /* its burstMats[0] is scene->burstMats[burst] */
 
                 shifted->burstMats[0].parent = &g_prop_pair_origin_mats[0];
-                free_particles(&w->burstParts[k]);
-                ego_part_init(&w->burstParts[k], &g_effect_root, shifted->burstMats, g_particle_cfg,
+                free_particles(&scene->burstParts[burst]);
+                ego_part_init(&scene->burstParts[burst], &g_effect_root, shifted->burstMats, g_particle_cfg,
                               &g_particle_heap_mgr, 0);
             }
         }
-        if (w->frame < 30) {
+        if (scene->frame < 30) {
             break;
         }
 #ifdef SCENE_09196
         g_camera_state = 60;
 #endif
-        w->state++;
+        scene->state++;
 
     case 54:
         g_camera_state = 60;
@@ -666,34 +666,34 @@ again:
         for (i = 0; i < 2; i++) {
             Ch_Dispose(g_prop_pair_chrs[i]);
         }
-        w->phaseTime = 0.0f;
-        w->frame = 0;
-        w->state++;
+        scene->phaseTime = 0.0f;
+        scene->frame = 0;
+        scene->state++;
         break;
 
     case 55:
         {
             for (i = 0; i < 2; i++) {
-                ego_std_mat_detach(&w->pairMats[i]);
-                free_particles(&w->pairParts[i]);
+                ego_std_mat_detach(&scene->pairMats[i]);
+                free_particles(&scene->pairParts[i]);
             }
             if (!MsGetAnimaChainOff()) {
                 for (i = 0; i < 8; i++) {
-                    ego_std_mat_detach(&w->burstMats[i]);
-                    free_particles(&w->burstParts[i]);
+                    ego_std_mat_detach(&scene->burstMats[i]);
+                    free_particles(&scene->burstParts[i]);
                 }
             }
-            w->smokePos.v.y -= 2.0f;
-            w->smokeScale.v.w = 0.35f;
-            free_particles(&w->smoke);
-            ego_part_init(&w->smoke, &g_effect_root, &w->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 2);
-            w->state++;
+            scene->smokePos.v.y -= 2.0f;
+            scene->smokeScale.v.w = 0.35f;
+            free_particles(&scene->smoke);
+            ego_part_init(&scene->smoke, &g_effect_root, &scene->smokeMat, g_particle_cfg, &g_particle_heap_mgr, 2);
+            scene->state++;
         }
 
     case 56:
         ego_std_mat_init(&g_caster_bone_mat, &g_scene_root, &g_root_mat, &g_caster_bone_pos.position, &g_caster_rot,
                          &g_ego_unit_scale);
-        w->propVelocity.v.y = 0.0f;
+        scene->propVelocity.v.y = 0.0f;
         {
             g_prop_mat.parent = &g_caster_bone_mat;
             g_prop_rot.v.y = 0;
@@ -704,41 +704,41 @@ again:
         }
         Ch_SetSysMotion(g_prop_chr, 1, 177);
         Ch_MotionSetHokan(g_prop_chr, 0);
-        w->frame = 0;
-        start_sound(&g_scene_ses[4], &w->smokeMat, 4);
+        scene->frame = 0;
+        start_sound(&g_scene_ses[4], &scene->smokeMat, 4);
         while (op_oef2_sound_cue_check(2)) {
         }
-        start_sound(&g_scene_ses[9], &w->smokeMat, 9);
+        start_sound(&g_scene_ses[9], &scene->smokeMat, 9);
         op_oef2_stream_cue(op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_SOUNDS, 0), 0, 2);
         op_oef2_tex_clut_cue_multi(g_effect_oef2, 12, 12, 2);
-        w->phaseTime = 0.0f;
-        w->state++;
+        scene->phaseTime = 0.0f;
+        scene->state++;
 
     case 57:
-        if (w->phaseTime < 1.2f) {
+        if (scene->phaseTime < 1.2f) {
             break;
         }
         g_camera_state = 70;
-        w->state++;
+        scene->state++;
 
     case 58:
-        if (w->phaseTime < 4.45f) {
+        if (scene->phaseTime < 4.45f) {
             break;
         }
-        w->propVelocity.v.z = -0.4f;
-        w->propVelocity.v.y = -1.0f;
-        w->state = 70;
+        scene->propVelocity.v.z = -0.4f;
+        scene->propVelocity.v.y = -1.0f;
+        scene->state = 70;
         break;
 
     case 70:
         op_et_bindeff(g_caster_chr);
         g_camera_state = 80;
-        w->phaseTime = 0.0f;
-        w->state++;
+        scene->phaseTime = 0.0f;
+        scene->state++;
         break;
 
     case 71:
-        if (w->frame < 178) {
+        if (scene->frame < 178) {
             break;
         }
         g_camera_state = 110;
@@ -747,25 +747,25 @@ again:
         while (op_oef2_sound_cue_check(2)) {
         }
         {
-            EgoSe *e = &g_scene_ses[5];
+            EgoSe *sound = &g_scene_ses[5];
 
-            ego_se_init(e, &g_scene_root, &g_root_mat, &g_root_pos, g_model_se_oef2, 0);
-            e->flags |= 6;
-            ego_se_start(e, 0);
+            ego_se_init(sound, &g_scene_root, &g_root_mat, &g_root_pos, g_model_se_oef2, 0);
+            sound->flags |= 6;
+            ego_se_start(sound, 0);
         }
-        w->frame = 0;
-        w->state = 80;
+        scene->frame = 0;
+        scene->state = 80;
         break;
 
     case 80:
-        if (w->frame < 126) {
+        if (scene->frame < 126) {
             break;
         }
-        w->state = 10000;
+        scene->state = 10000;
 
     case 10000:
         g_camera_state = 10000;
-        w->state++;
+        scene->state++;
 
     case 10001:
         {

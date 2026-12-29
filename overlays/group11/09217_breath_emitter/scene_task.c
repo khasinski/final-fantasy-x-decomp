@@ -13,9 +13,9 @@
 typedef struct {
     EgoTask task;
     u32 state;
-    float f1C;
-    float f20;
-    float f24;
+    float centerAlpha;          /* of the strands when they start to fade */
+    float edgeAlpha;
+    float fade;                 /* 1 to 0 */
     u32 pad28;
     s32 timer;
 } BreathSceneWork;
@@ -28,27 +28,31 @@ typedef struct {
     u8 pad48[8];
 } BreathOriginPos;
 
+/* KeThCfg of the resident program, the look and the speed of a strand */
 typedef struct {
-    u8 pad00[3];
-    u8 b03;
-    u8 pad04[3];
-    u8 b07;
-    u8 pad08[0x1C];
-    float f24;
+    u8 centerColor[4];
+    u8 edgeColor[4];
+    u8 pad08[4];
+    float width;
+    u8 colorSteps[8];
+    u8 pad18[4];
+    float widthStep;
+    float stepLength;           /* 0x20 */
+    float lerp;
 } BreathStrandParam;
 
 extern struct Oef2Hdr *g_effect_oef2;
-extern BreathStrandParam D_01B006A0;
-extern u8 D_01B006F0[4];
+extern BreathStrandParam g_breath_strand_params;
+extern u8 g_breath_hit_done[4];
 extern u32 g_effect_id;
 extern u32 g_caster_id;
 extern EgoIVec g_root_rot;
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;
 extern EgoNode g_effect_root;
-extern u8 D_01B00B20[];
+extern u8 g_breath_path_pool[];
 extern EgoThCst g_breath_paths[8];
-extern EgoThTgt D_01B07A30[8];
+extern EgoThTgt g_breath_path_targets[8];
 extern EgoTgts g_target_group;
 extern EgoChrAng g_caster_ang;
 extern EgoChrPos2 g_target_positions[8];
@@ -58,7 +62,7 @@ extern EgoVec g_hit_part_scales[8];
 extern EgoStdMat g_origin_part_mat;
 extern EgoStdMat g_hit_part_mats[8];
 extern EgoNdPart g_origin_part;
-extern EgoNdPart D_01B08DB0[8];
+extern EgoNdPart g_hit_parts[8];
 extern EgoSe g_breath_ses[2];
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
@@ -129,20 +133,20 @@ static __inline__ void ego_th_cst_init(EgoThCst *cst, EgoNode *parent, EgoThTgt 
     EgoThCst_init(&m);
 }
 
-void ego_breath_scene_task(EgoTaskCall *ctx)
+void ego_breath_scene_task(EgoTaskCall *call)
 {
-    BreathSceneWork *obj = ctx->context;
+    BreathSceneWork *work = call->context;
 
-    switch (obj->state) {
+    switch (work->state) {
     case 0:
         ego_tgts_init(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
-        obj->state = 10;
+        work->state = 10;
         /* fall through */
 
     case 10:
         MsEffectSetMotion(g_caster_id, 0xC2);
-        obj->timer = 0;
-        obj->state++;
+        work->timer = 0;
+        work->state++;
         /* fall through */
 
     case 11: {
@@ -151,7 +155,7 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
         EgoNdPart *originPart;
         BreathOriginPos *originPos;
         EgoChrAng *casterAng;
-        if (obj->timer < 5) {
+        if (work->timer < 5) {
             break;
         }
         originMat = &g_origin_part_mat;
@@ -180,20 +184,20 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
         ego_se_init(&g_breath_ses[0], &g_scene_root, &g_root_mat, &originPos->base, g_effect_oef2, 0);
         ego_se_start(&g_breath_ses[0], 0);
 
-        obj->timer = 0;
-        obj->state = 20;
+        work->timer = 0;
+        work->state = 20;
         break;
     }
 
     case 20:
-        if (obj->timer >= 20) {
-            void *strandRes = D_01B00B20;
+        if (work->timer >= 20) {
+            void *strandRes = g_breath_path_pool;
             EgoThCst *cst = g_breath_paths;
-            EgoThTgt *tgt = D_01B07A30;
+            EgoThTgt *tgt = g_breath_path_targets;
             EgoTgts *list = &g_target_group;
             EgoChrPos2 *pos = g_target_positions;
             BreathOriginPos *originPos = &g_breath_origin_pos;
-            BreathStrandParam *strandParam = &D_01B006A0;
+            BreathStrandParam *strandParam = &g_breath_strand_params;
             EgoChrAng *casterAng = &g_caster_ang;
             s32 i;
 
@@ -213,8 +217,8 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
             }
             ego_se_init(&g_breath_ses[1], &g_scene_root, &g_root_mat, &originPos->base, g_effect_oef2, 1);
             ego_se_start(&g_breath_ses[1], 0);
-            obj->timer = 0;
-            obj->state++;
+            work->timer = 0;
+            work->state++;
         }
         break;
 
@@ -224,22 +228,22 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
         u8 *flag;
         BreathStrandParam *strandParam;
 
-        if (obj->timer >= 15) {
-            obj->state = 30;
+        if (work->timer >= 15) {
+            work->state = 30;
             break;
         }
         list = &g_target_group;
-        strandParam = &D_01B006A0;
-        flag = D_01B006F0;
+        strandParam = &g_breath_strand_params;
+        flag = g_breath_hit_done;
         for (j = 0; j < list->count; flag++, j++) {
             if (*flag == 0) {
-                struct { EgoThCst *cst; u32 out; } m0;
-                m0.cst = &g_breath_paths[j];
-                EgoThCst_get_flag_800(&m0);
-                if (m0.out != 0) {
+                struct { EgoThCst *cst; u32 out; } query;
+                query.cst = &g_breath_paths[j];
+                EgoThCst_get_flag_800(&query);
+                if (query.out != 0) {
                     EgoVec *hitScale = &g_hit_part_scales[j];
                     EgoStdMat *hitMat = &g_hit_part_mats[j];
-                    EgoNdPart *part = &D_01B08DB0[j];
+                    EgoNdPart *part = &g_hit_parts[j];
                     EgoChrPos2 *targetPos = &g_target_positions[j];
                     ego_vec_init(hitScale, &g_scene_root);
                     hitScale->v.x = 1.0f;
@@ -254,33 +258,33 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
                 }
             }
         }
-        if (strandParam->f24 < 0.8f) {
-            strandParam->f24 *= 1.2f;
-            if (strandParam->f24 > 0.8f) {
-                strandParam->f24 = 0.8f;
+        if (strandParam->lerp < 0.8f) {
+            strandParam->lerp *= 1.2f;
+            if (strandParam->lerp > 0.8f) {
+                strandParam->lerp = 0.8f;
             }
         }
         break;
     }
 
     case 30:
-        obj->f1C = (float)D_01B006A0.b03;
-        obj->f20 = (float)D_01B006A0.b07;
-        obj->f24 = 1.0f;
-        obj->state = 31;
+        work->centerAlpha = (float)g_breath_strand_params.centerColor[3];
+        work->edgeAlpha = (float)g_breath_strand_params.edgeColor[3];
+        work->fade = 1.0f;
+        work->state = 31;
         /* fall through */
 
     case 31: {
-        BreathStrandParam *strandParam = &D_01B006A0;
-        if (obj->f24 != 0.0f) {
-            obj->f24 -= 0.15f;
-            if (obj->f24 < 0.0f) {
-                obj->f24 = 0.0f;
+        BreathStrandParam *strandParam = &g_breath_strand_params;
+        if (work->fade != 0.0f) {
+            work->fade -= 0.15f;
+            if (work->fade < 0.0f) {
+                work->fade = 0.0f;
             }
-            strandParam->b03 = (s32)(obj->f1C * obj->f24);
-            strandParam->b07 = (s32)(obj->f20 * obj->f24);
+            strandParam->centerColor[3] = (s32)(work->centerAlpha * work->fade);
+            strandParam->edgeColor[3] = (s32)(work->edgeAlpha * work->fade);
         } else {
-            obj->state = 10000;
+            work->state = 10000;
         }
         break;
     }
@@ -288,10 +292,10 @@ void ego_breath_scene_task(EgoTaskCall *ctx)
     case 10000:
         if (MsEffectCheckMotion(g_caster_id) != 0) {
             MsEffectEndMotion(g_caster_id, 0);
-            ego_task_unlink(ctx->task);
+            ego_task_unlink(call->task);
         }
         break;
     }
 
-    obj->timer++;
+    work->timer++;
 }

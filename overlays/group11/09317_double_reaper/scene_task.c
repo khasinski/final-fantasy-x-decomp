@@ -174,22 +174,22 @@ static __inline__ void start_light(void *light, void *parent, void *a, void *b, 
     EgoSe_init(&m);
 }
 
-static __inline__ void flash(void *group, u8 alpha, float scale, u16 in, u16 hold, u16 out, u8 mode)
+static __inline__ void flash(void *group, u8 alpha, float scale, u16 in, u16 total, u16 out, u8 freeAtEnd)
 {
     struct {
         void *group;
         u8 alpha;
         float scale;
-        u16 in, hold, out;
-        u8 mode;
+        u16 in, total, out;
+        u8 freeAtEnd;
     } m;
     m.group = group;
     m.alpha = alpha;
     m.scale = scale;
     m.in = in;
-    m.hold = hold;
+    m.total = total;
     m.out = out;
-    m.mode = mode;
+    m.freeAtEnd = freeAtEnd;
     EgdBlur_start_fade(&m);
 }
 
