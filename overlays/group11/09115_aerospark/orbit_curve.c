@@ -32,7 +32,7 @@ void EgoCirLine_init(OrbitInitCommand *command)
     node->node.last = &node->node;
     node->node.first = &node->node;
     node->node.parent = parent;
-    node->node.b1B = 0;
+    node->node.pausable = 0;
     if (parent != 0) {
         node->node.next = parent;
         node->node.prev = parent->last;

@@ -12,7 +12,7 @@ void EgdBlur2_init(BlurNodeInit *message)
     node->last = node;
     node->first = node;
     node->parent = parent;
-    node->b1B = 0;
+    node->pausable = 0;
     if (parent) {
         node->next = parent;
         node->prev = parent->last;

@@ -69,7 +69,7 @@ void ifrit_summon_landing_impact_start(void) {
     zoom->mode = 2;
     zoom->actor = -1;
     zoom->target = 0x5C;
-    zoom->w110 = 0x76;
+    zoom->startDelay = 0x76;
     zoom->params[0] = 0.0f;
     zoom->params[1] = 0.05f;
     zoom->params[2] = 0.0f;

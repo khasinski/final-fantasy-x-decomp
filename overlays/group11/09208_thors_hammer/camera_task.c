@@ -43,13 +43,13 @@ extern EgoStdMat g_scene_mats[8];
 extern u8 g_caster_task[];
 extern float g_neg_zero;
 
-static __inline__ void call_tgts_init(TargetGroup *group, EgoNode *parent, int sourceId, int w0C, u8 flags)
+static __inline__ void call_tgts_init(TargetGroup *group, EgoNode *parent, int sourceId, int context, u8 flags)
 {
     TargetGroupInit m;
     m.group = group;
     m.parent = parent;
     m.sourceId = sourceId;
-    m.w0C = w0C;
+    m.context = context;
     m.flags = flags;
     EgoTgts_init_special_center(&m);
 }

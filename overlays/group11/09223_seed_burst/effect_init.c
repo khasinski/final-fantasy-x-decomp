@@ -56,7 +56,7 @@ s32 seed_burst_init(int id) {
     ego_task_tag_init(&g_task_tag);
 
     ego_ctrl_init(&g_scene_root, 0);
-    g_scene_root.b1B = 1;
+    g_scene_root.pausable = 1;
 
     ego_ctrl_init(&g_effect_root, 0);
 

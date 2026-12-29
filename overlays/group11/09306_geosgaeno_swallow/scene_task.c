@@ -115,13 +115,13 @@ void ego_swallow_scene_task(EgoTaskCall *task)
         /* fallthrough */
 
     case 10: {
-        struct { EgoChr *chr; float out; void *pos; s32 w0C; } m0;
+        struct { EgoChr *chr; float out; void *pos; s32 angle; } m0;
         EgoFloat4 v;
         float z;
         MsEffectSetMotion(g_caster_id, 0xB2);
         m0.chr = &g_caster_ego_chr;
         m0.pos = g_target_id;
-        m0.w0C = -0x71C;
+        m0.angle = -0x71C;
         EgoChr_calc_arc_height_to_chr_thunk(&m0);
         z = 0.0f;
         v.w = z;

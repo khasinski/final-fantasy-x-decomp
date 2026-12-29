@@ -132,10 +132,10 @@ typedef struct EgoSe {
     EgoStdMat *frame;        /* 0x1C */
     EgoVec *pos;          /* 0x20 */
     struct PtrHolder8 *se;  /* 0x24 bank-six sound entry */
-    int w28;                /* 0x28 */
+    int volumeScale;        /* 0x28 256 = as the cue says */
     int flags;              /* 0x2C bit0: start pending, bit1: non-positional */
     int delay;              /* 0x30 */
-    int vol;                /* 0x34 */
+    int pan;                /* 0x34 of a sound without a place; 64 = centre */
 } EgoSe;
 
 /* resident vector / matrix helpers */

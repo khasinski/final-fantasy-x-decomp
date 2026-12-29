@@ -26,7 +26,7 @@ int firaga_init(int id) {
 
     ego_task_tag_init(&g_task_tag);
     ego_ctrl_init(&g_scene_root, 0);
-    g_scene_root.b1B = 1;
+    g_scene_root.pausable = 1;
     ego_ctrl_init(&g_effect_root, 0);
     ego_chr_ang_init(&g_target_ang, &g_scene_root);
     g_target_ang.chrId = g_target_ids;

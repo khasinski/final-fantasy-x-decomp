@@ -30,7 +30,7 @@ void zanmato_draw_flash_start(void)
     zoom_blur->rgba[3] = 0x30;
     zoom_blur->mode = 4;
     zoom_blur->target = 0;
-    zoom_blur->w110 = 0;
+    zoom_blur->startDelay = 0;
     zoom_blur->params[0] = 0.025f;
     zoom_blur->params[1] = 0.025f;
     zoom_blur->params[2] = 0.025f;

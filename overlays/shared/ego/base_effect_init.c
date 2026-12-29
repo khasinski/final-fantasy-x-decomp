@@ -34,7 +34,7 @@ int ego_effect_init(void)
     msg[0] = &g_scene_root;
     msg[1] = 0;
     EgoCtrl_init(msg);
-    g_scene_root.b1B = 1;
+    g_scene_root.pausable = 1;
 
     msg[0] = &g_effect_root;
     msg[1] = 0;

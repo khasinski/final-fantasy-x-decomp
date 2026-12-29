@@ -45,13 +45,13 @@ static __inline__ void call_chr_play_motion(EgoChr *chr, s32 motion)
     EgoChr_play_motion_thunk(&m);
 }
 
-static __inline__ void call_target_group_init(TargetGroup *group, EgoNode *parent, s32 sourceId, s32 w0C, u8 flags)
+static __inline__ void call_target_group_init(TargetGroup *group, EgoNode *parent, s32 sourceId, s32 context, u8 flags)
 {
     TargetGroupInit m;
     m.group = group;
     m.parent = parent;
     m.sourceId = sourceId;
-    m.w0C = w0C;
+    m.context = context;
     m.flags = flags;
     EgoTgts_init(&m);
 }

@@ -32,10 +32,10 @@ int ego_effect_init_1m_no_mask4(int id)
     ego_task_tag_init(&g_task_tag);
 
     ego_ctrl_init(&g_node_0cf0, 0);
-    g_node_0cf0.b1B = 1;
+    g_node_0cf0.pausable = 1;
 
     ego_ctrl_init(&g_precam_scene_root, 0);
-    g_precam_scene_root.b1B = 1;
+    g_precam_scene_root.pausable = 1;
 
     ego_ctrl_init(&g_node_0d30, 0);
     ego_ctrl_init(&g_precam_effect_root, 0);

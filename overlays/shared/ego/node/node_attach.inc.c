@@ -8,7 +8,7 @@ void EgoNode_attach(register EgoAttachArg *arg)
     node->first = node->last = node;
     node->parent = parent;
 #ifndef FFX_EFFECT_JP_060
-    node->b1B = 0;
+    node->pausable = 0;
 #endif
     if (parent != 0) {
         node->next = parent;

@@ -20,7 +20,7 @@ typedef struct {
     void *viewMatrix;           /* 0x30 */
     u8 *packet;
     void *points, *normals;     /* 0x38 */
-    u32 unk40;                  /* 0x40 */
+    u32 drawParams;                  /* 0x40 */
     EgoFloat4 *secondMatrix;
     u8 pad48[0x28];
 } ChrOvrDraw;
@@ -59,7 +59,7 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
                 request.points = 0;
                 request.color = overlay->color;
                 request.normals = 0;
-                request.unk40 = 0;
+                request.drawParams = 0;
                 sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, overlay->transform->worldMatrix);
 
                 request.packet = g_ego_packet_ptr;

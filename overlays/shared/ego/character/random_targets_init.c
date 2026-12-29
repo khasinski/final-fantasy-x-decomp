@@ -16,7 +16,7 @@ void EgoTgts64_init_random(EgoTgtsInit64 *arg)
     group->node.mark = 255;
     group->node.first = group->node.last = &group->node;
     group->node.parent = parent;
-    group->node.b1B = 0;
+    group->node.pausable = 0;
     if (parent != 0) {
         group->node.next = parent;
         group->node.prev = parent->last;

@@ -167,8 +167,8 @@ void EgoLzrMv_visit(EgoIter *visit)
                         EgoChr_get_root_mtx_thunk(msg);
                     }
 
-                    frame.delta[0] = 1.0f / Ch_GetDataScale(trail->character->p58);
-                    f = Ch_GetScaleX(trail->character->p58);
+                    frame.delta[0] = 1.0f / Ch_GetDataScale(trail->character->chr);
+                    f = Ch_GetScaleX(trail->character->chr);
                     frame.delta[0] = frame.delta[0] * (f * 100.0f);
                     vu0_invers(frame.inverse, mat);
 

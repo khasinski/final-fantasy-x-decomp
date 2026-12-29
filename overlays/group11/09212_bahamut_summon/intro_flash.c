@@ -52,7 +52,7 @@ void bahamut_summon_intro_flash_zoom_start(void)
         p->params[1] = 0.04f;
         p->params[2] = 0.02f;
         p->actor = 0;
-        p->w110 = 0;
+        p->startDelay = 0;
         effect_zoom_blur_start(p, 0x6E);
     }
 }

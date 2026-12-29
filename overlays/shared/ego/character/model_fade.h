@@ -53,16 +53,16 @@ static __inline__ void ego_chr_ovr_init(EgoFadeDraw *draw, EgoNode *parent, EgoC
 }
 
 /* Builds the packets of the second model in `buffer`; `work` is scratch memory. */
-static __inline__ void ego_chr_ovr_build_mdc(EgoFadeDraw *draw, void *buffer, int size, int unk0C, int unk10, int unk14,
+static __inline__ void ego_chr_ovr_build_mdc(EgoFadeDraw *draw, void *buffer, int size, int imageBase, int clutBase, int mode,
                                              void *work, int hidden)
 {
-    struct { EgoFadeDraw *draw; void *buffer; int size, unk0C, unk10, unk14; void *work; int hidden; } m;
+    struct { EgoFadeDraw *draw; void *buffer; int size, imageBase, clutBase, mode; void *work; int hidden; } m;
     m.draw = draw;
     m.buffer = buffer;
     m.size = size;
-    m.unk0C = unk0C;
-    m.unk10 = unk10;
-    m.unk14 = unk14;
+    m.imageBase = imageBase;
+    m.clutBase = clutBase;
+    m.mode = mode;
     m.work = work;
     m.hidden = hidden;
     EgoChrOvr_build_mdc(&m);

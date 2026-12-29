@@ -13,7 +13,7 @@ void EgoWotPart_init(EgoWotPartInit *m) {
     o->node.last = &o->node;
     o->node.first = &o->node;
     o->node.parent = parent;
-    o->node.b1B = 0;
+    o->node.pausable = 0;
     if (parent != 0) {
         o->node.next = parent;
         o->node.prev = parent->last;

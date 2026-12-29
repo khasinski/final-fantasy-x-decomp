@@ -46,7 +46,7 @@ typedef struct {
     int count;
     float gravity;
     u8 *ids;
-    int w171C;
+    int context;
     int sourceId;
     u8 flags;
 } TargetGroup;
@@ -55,7 +55,7 @@ typedef struct {
     TargetGroup *group;
     EgoNode *parent;
     int sourceId;
-    int w0C;
+    int context;
     u8 flags;
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     float heightOffset;

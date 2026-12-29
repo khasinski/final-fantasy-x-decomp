@@ -8,13 +8,13 @@ extern float g_neg_zero;
 
 extern void EgoTgts_init_height_offset(void *);
 
-static __inline__ void ego_tgts_init(TargetGroup *group, EgoNode *parent, int sourceId, int unk0C, u8 flags, float height)
+static __inline__ void ego_tgts_init(TargetGroup *group, EgoNode *parent, int sourceId, int context, u8 flags, float height)
 {
     TargetGroupInit m;
     m.group = group;
     m.parent = parent;
     m.sourceId = sourceId;
-    m.w0C = unk0C;
+    m.context = context;
     m.flags = flags;
     m.heightOffset = height;
     EgoTgts_init_height_offset(&m);

@@ -413,7 +413,7 @@ void tanker_explosion_start_zoom_blur(void)
     blur->screenX = 0x100;
     blur->screenY = 0xD0;
     blur->mode = 0;
-    blur->w110 = 0;
+    blur->startDelay = 0;
     blur->params[0] = 0.0f;
     blur->params[2] = blur->params[1] = 0.06f;
     effect_zoom_blur_start(blur, 0x82);

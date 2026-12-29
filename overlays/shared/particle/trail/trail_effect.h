@@ -14,7 +14,7 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x58];
-    void *p58;
+    void *chr;
 } TrailCharacter;
 
 /* The emitter reads the direction immediately after the ten recorded samples. */

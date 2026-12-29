@@ -46,7 +46,7 @@ int EgoCam_init(CameraInit *args)
     cam->node.last = &cam->node;
     cam->node.first = &cam->node;
     cam->node.parent = parent;
-    cam->node.b1B = 0;
+    cam->node.pausable = 0;
     if (parent != 0) {
         cam->node.next = parent;
         cam->node.prev = parent->last;

@@ -168,10 +168,10 @@ s32 energy_ray_init(int id)
     ego_task_tag_init(&g_precam_task_tag);
 
     init_scene_root(&g_scene_root, 0);
-    g_scene_root.b1B = 1;
+    g_scene_root.pausable = 1;
 
     init_scene_root(&g_precam_scene_root, 0);
-    g_precam_scene_root.b1B = 1;
+    g_precam_scene_root.pausable = 1;
 
     init_scene_root(&g_effect_root, 0);
 

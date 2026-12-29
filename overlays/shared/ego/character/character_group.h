@@ -117,16 +117,4 @@ typedef struct {
     float value;
 } EgoGroupFade;
 
-typedef struct {
-    u8 pad00[0x30];
-    float f30;              /* 0x30 */
-    float f34;              /* 0x34 */
-    float f38;              /* 0x38 */
-    u8 pad3C[0x24];
-    float f60;              /* 0x60 */
-    float f64;              /* 0x64 */
-    float f68;              /* 0x68 */
-    float f6C;              /* 0x6C */
-} EgoFadeObj;
-
 #endif

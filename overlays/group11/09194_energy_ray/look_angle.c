@@ -11,7 +11,7 @@ void EgoLookAng_init(EgoLookAngInit *a)
     o->base.node.last = &o->base.node;
     o->base.node.first = &o->base.node;
     o->base.node.parent = p;
-    o->base.node.b1B = 0;
+    o->base.node.pausable = 0;
     if (p != 0) {
         o->base.node.next = p;
         o->base.node.prev = p->last;

@@ -144,7 +144,7 @@ void mind_blast_shatter_screen_start(void)
     zoom->screenY = 0xD0;
     zoom->params[1] = 0.05f;
     zoom->mode = 0;
-    zoom->w110 = 0;
+    zoom->startDelay = 0;
     zoom->params[0] = 0.0f;
     zoom->params[2] = 0.0f;
     effect_zoom_blur_start(zoom, 0x32);

@@ -29,13 +29,13 @@ void EgoSe_visit(register EgoIter *it)
     if (obj->flags & 1) {
         if (--obj->delay == -1) {
             if (obj->flags & 2) {
-                op_oef2_se_on(obj->se, obj->vol, obj->w28);
+                op_oef2_se_on(obj->se, obj->pan, obj->volumeScale);
             } else {
-                op_oef2_se_3d_on(obj->se, &pos, obj->w28);
+                op_oef2_se_3d_on(obj->se, &pos, obj->volumeScale);
             }
             obj->flags &= ~1;
         }
     } else if (!(obj->flags & 2)) {
-        op_oef2_se_3d_move(obj->se, &pos, obj->w28);
+        op_oef2_se_3d_move(obj->se, &pos, obj->volumeScale);
     }
 }

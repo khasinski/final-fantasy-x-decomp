@@ -159,7 +159,7 @@ void EgoTgts_init(TargetGroupInit *args)
     node->last = node;
     node->first = node;
     node->parent = parent;
-    node->b1B = 0;
+    node->pausable = 0;
     if (parent) {
         node->next = parent;
         node->prev = parent->last;
@@ -171,7 +171,7 @@ void EgoTgts_init(TargetGroupInit *args)
         parent->count++;
     }
     group = args->group;
-    group->w171C = args->w0C;
+    group->context = args->context;
     group->sourceId = args->sourceId;
     group->flags = args->flags;
     group->flags |= TARGETS_FOLLOW_GROUP;

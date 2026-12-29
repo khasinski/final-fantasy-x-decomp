@@ -24,7 +24,7 @@ void EgoLzr_init(ArgA078 *a0) {
     node->last = node;
     node->first = node;
     node->parent = p;
-    node->b1B = 0;
+    node->pausable = 0;
     if (p != 0) {
         node->next = p;
         node->prev = p->last;

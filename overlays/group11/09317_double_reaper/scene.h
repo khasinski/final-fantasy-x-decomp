@@ -18,7 +18,7 @@ typedef struct DoubleReaperHitBurst {
     int timer;                  /* 0x2C */
     int targetCount;            /* 0x30 */
     EgoChr *chr;                /* 0x34 */
-    EgoSe se;                   /* 0x38 (se.w28 at 0x60) */
+    EgoSe se;                   /* 0x38 (se.volumeScale at 0x60) */
     EgoVec pos;                 /* 0x70 (pos.v at 0x90) */
 } DoubleReaperHitBurst;
 
@@ -67,7 +67,7 @@ typedef char DoubleReaperSceneLayout[
     offsetof(DoubleReaperHitBurst, timer) == 0x2C &&
     offsetof(DoubleReaperHitBurst, chr) == 0x34 &&
     offsetof(DoubleReaperHitBurst, se) == 0x38 &&
-    offsetof(DoubleReaperHitBurst, se.w28) == 0x60 &&
+    offsetof(DoubleReaperHitBurst, se.volumeScale) == 0x60 &&
     offsetof(DoubleReaperHitBurst, pos) == 0x70 &&
     offsetof(DoubleReaperHitBurst, pos.v) == 0x90 &&
     sizeof(DoubleReaperHitBurst) == 0xA0 &&

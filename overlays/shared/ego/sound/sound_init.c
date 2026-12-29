@@ -19,7 +19,7 @@ void EgoSe_init_base(register EgoSeInit *a)
     obj->se = op_oef2_a_get(a->res, OEF2_TABLE_SOUNDS, a->index);
     obj->frame = a->frame;
     obj->pos = a->pos;
-    obj->vol = 64;
-    obj->w28 = 256;
+    obj->pan = 64;
+    obj->volumeScale = 256;
     obj->flags = 0;
 }

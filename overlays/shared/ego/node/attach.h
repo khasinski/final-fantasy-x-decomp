@@ -52,7 +52,7 @@ static inline void EgoLinkChild(EgoNode *n, EgoNode *p)
     n->last = n;
     n->first = n;
     n->parent = p;
-    n->b1B = 0;
+    n->pausable = 0;
     if (p != 0) {
         n->next = p;
         n->prev = p->last;

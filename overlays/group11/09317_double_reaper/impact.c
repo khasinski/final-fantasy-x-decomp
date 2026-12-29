@@ -14,7 +14,7 @@ void double_reaper_hit_burst_task(EgoTaskCall *call)
             ego_vec_init(&st->pos, &g_scene_root);
             ego_chr_get_ground_pos(st->chr, &st->pos.v);
             ego_se_init(&st->se, &g_scene_root, &g_root_mat, &st->pos, g_effect_oef2, 1);
-            st->se.w28 = st->se.w28 / st->targetCount;
+            st->se.volumeScale = st->se.volumeScale / st->targetCount;
             ego_se_start(&st->se, 0);
             ego_task_unlink(call->task);
         }

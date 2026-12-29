@@ -49,7 +49,7 @@ void diamond_dust_freeze_burst_start(void)
         blur->mode = 4;
         blur->params[1] = 0.05f;
         blur->target = 0;
-        blur->w110 = 0;
+        blur->startDelay = 0;
         blur->params[0] = 0.0f;
         blur->params[2] = 0.0f;
         effect_zoom_blur_start(blur, 0x32);

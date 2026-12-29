@@ -66,7 +66,7 @@ void rock_swirl_burst_and_zoom_blur(void)
     zoom_blur->mode = 2;
     zoom_blur->actor = -1;
     zoom_blur->target = 92;
-    zoom_blur->w110 = 118;
+    zoom_blur->startDelay = 118;
     zoom_blur->params[1] = 0.05f;
     zoom_blur->params[0] = 0;
     zoom_blur->params[2] = 0;

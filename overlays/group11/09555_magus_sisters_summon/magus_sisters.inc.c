@@ -43,7 +43,7 @@ void magus_summon_reveal_sister_center(void)
     blur->params[0] = 0.02f;
     blur->params[1] = 0.01f;
     blur->target = 0;
-    blur->w110 = 0;
+    blur->startDelay = 0;
     blur->params[2] = 0;
     effect_zoom_blur_start(blur, 50);
 
@@ -85,7 +85,7 @@ void magus_summon_reveal_sister_left(void)
     blur->params[0] = 0.02f;
     blur->params[1] = 0.01f;
     blur->target = 0;
-    blur->w110 = 0;
+    blur->startDelay = 0;
     blur->params[2] = 0;
     effect_zoom_blur_start(blur, 50);
 
@@ -128,7 +128,7 @@ void magus_summon_reveal_sister_right(void)
     blur->params[0] = 0.02f;
     blur->params[1] = 0.01f;
     blur->target = 0;
-    blur->w110 = 0;
+    blur->startDelay = 0;
     blur->params[2] = 0;
     effect_zoom_blur_start(blur, 50);
 

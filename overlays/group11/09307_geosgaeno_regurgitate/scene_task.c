@@ -142,14 +142,14 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
         /* fallthrough */
 
     case 10: {
-        struct { EgoChr *chr; float out; EgoFloat4 *pos; s32 w0C; } m0;
+        struct { EgoChr *chr; float out; EgoFloat4 *pos; s32 angle; } m0;
         EgoFloat4 v;
         float z;
         MsEffectSetMotion(g_caster_id, 0xBA);
         call_target_center(g_target_group, &v, &g_root_pos_vec);
         m0.chr = &g_caster_ego_chr;
         m0.pos = &v;
-        m0.w0C = -0x71C;
+        m0.angle = -0x71C;
         EgoChr_calc_arc_height_to_pos_thunk(&m0);
         z = 0.0f;
         v.w = z;

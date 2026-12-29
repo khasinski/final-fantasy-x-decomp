@@ -25,7 +25,7 @@ void diamond_dust_pillar_reset_zoom_blur(void)
     blur->rgba[3] = 0x30;
     blur->mode = 4;
     blur->target = 0;
-    blur->w110 = 0;
+    blur->startDelay = 0;
     blur->params[0] = 0.03f;
     blur->params[1] = 0.03f;
     blur->params[2] = 0.03f;

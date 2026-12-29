@@ -13,7 +13,7 @@ typedef struct EgoNode {
     struct EgoNode *parent; /* 0x14 */
     u16 count;              /* 0x18 number of children */
     u8 mark;                /* 0x1A visit mark */
-    u8 b1B;                 /* 0x1B */
+    u8 pausable;            /* 0x1B EgoCtrl_visit leaves the node and its children out while the game is paused */
 } EgoNode;
 
 typedef struct EgoAttachArg {

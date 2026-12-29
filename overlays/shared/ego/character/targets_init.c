@@ -27,7 +27,7 @@ void EgoTgts_init(GroupInit *arg)
     group->node.first = group->node.last = &group->node;
     group->node.parent = parent;
 #ifndef FFX_EFFECT_JP_060
-    group->node.b1B = 0;
+    group->node.pausable = 0;
 #endif
     if (parent != 0) {
         group->node.next = parent;

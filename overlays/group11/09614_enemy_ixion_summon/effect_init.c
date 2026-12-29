@@ -48,9 +48,9 @@ int dark_ixion_summon_init(int effect_id)
     ego_task_tag_init(&g_task_tag);
 
     ego_ctrl_init(&g_scene_root, 0);
-    g_scene_root.b1B = 1;
+    g_scene_root.pausable = 1;
     ego_ctrl_init(&g_precam_scene_root, 0);
-    g_precam_scene_root.b1B = 1;
+    g_precam_scene_root.pausable = 1;
     ego_ctrl_init(&g_effect_root, 0);
     ego_ctrl_init(&g_precam_effect_root, 0);
 

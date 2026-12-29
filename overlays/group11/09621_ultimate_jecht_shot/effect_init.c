@@ -34,9 +34,9 @@ s32 jecht_shot_init(int id)
     ego_task_tag_init(&g_task_tag);
     ego_task_tag_init(&g_precam_task_tag);
     ego_ctrl_init(&g_scene_root, 0);
-    g_scene_root.b1B = 1;
+    g_scene_root.pausable = 1;
     ego_ctrl_init(&g_precam_scene_root, 0);
-    g_precam_scene_root.b1B = 1;
+    g_precam_scene_root.pausable = 1;
     ego_ctrl_init(&g_effect_root, 0);
     ego_chr_init(&g_caster_ego_chr, &g_scene_root, g_caster_id, 0);
     screen_shake_init(&g_screen_shake, &g_scene_root);
