@@ -4,6 +4,7 @@
  * character's sounds count as ready when its last part is done. Also frees these sounds, starts character voice lines
  * through the event scripts, and reads the music for the end of the battle. */
 #include "common.h"
+#include "ffx/battle_ids.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
@@ -277,59 +278,61 @@ void MsSEPclearPlayers(void)
     }
 }
 
-int MsSoundStreamPlay(int a, int b) {
+/* A negative character selects a stream directly, bypassing the shout table. */
+int MsSoundStreamPlay(int character, int slot) {
     if (SndIsReadShoutVoiceStatus() != 0) return -1;
-    if ((u32)a < 8 && (u32)b < 8) {
-        u8 v = *(g_BtlShoutStreams[a] + b);
+    if ((u32)character < 8 && (u32)slot < 8) {
+        u8 stream = *(g_BtlShoutStreams[character] + slot);
 #ifdef FFX_TARGET_SEP28
         if (g_BtlDebugTrace != 0) {
-            printf(g_MsSoundStreamPlayFmt, a, b, v);
+            printf(g_MsSoundStreamPlayFmt, character, slot, stream);
         }
 #endif
-        if (v != 0xFF) {
-            SndStartShoutStream(v, 0x3F, 0x7F);
+        if (stream != 0xFF) {
+            SndStartShoutStream(stream, 0x3F, 0x7F);
             return 0;
         }
     } else {
-        if (a >= 0) return -1;
-        SndStartShoutStream(b, 0x3F, 0x7F);
+        if (character >= 0) return -1;
+        SndStartShoutStream(slot, 0x3F, 0x7F);
     }
     return 0;
 }
 
-int MsSetVoice(int id, int a, int b, Actor *c, int *d) {
-    int k2 = 0x4D;
+/* In each script try the actor-specific tag before the party/monster default. */
+int MsSetVoice(int id, int index, int flags, Actor *caller, int *out_same) {
+    int fallbackTag = 0x4D;
     int r = 0;
 
     if (MsGetRamChrMonster(id)) {
-        k2 = 0x4E;
+        fallbackTag = 0x4E;
     }
     MsGetChr(id);
-    if (a >= 0) {
+    if (index >= 0) {
         MsAtelRequestInit();
         id += 0x4F;
-        MsAtelRequestAdd(2, 1, id, a);
-        MsAtelRequestAdd(2, 1, k2, a);
-        MsAtelRequestAdd(2, 0, id, a);
-        MsAtelRequestAdd(2, 0, k2, a);
-        if (MsAtelRequestExe(2, 0, id, b, c, d) >= 0) {
+        MsAtelRequestAdd(2, 1, id, index);
+        MsAtelRequestAdd(2, 1, fallbackTag, index);
+        MsAtelRequestAdd(2, 0, id, index);
+        MsAtelRequestAdd(2, 0, fallbackTag, index);
+        if (MsAtelRequestExe(2, 0, id, flags, caller, out_same) >= 0) {
             r = 1;
         }
     }
     return r;
 }
 
-int MsSetVoiceCheck(int id, int n, int a, Actor *b, int *c) {
+int MsSetVoiceCheck(int id, int index, int flags, Actor *caller, int *out_same) {
     int r = 0;
     MsGetChr(id);
-    if (n >= 0) {
+    if (index >= 0) {
         MsAtelRequestInit();
         id += 0x6D;
-        MsAtelRequestAdd(2, 1, id, n);
+        MsAtelRequestAdd(2, 1, id, index);
         if (MsGetVoiceEventFlag() != 0) {
-            MsAtelRequestAdd(2, 0, id, n);
+            MsAtelRequestAdd(2, 0, id, index);
         }
-        if (MsAtelRequestExe(2, 0, id, a, b, c) >= 0) r = 1;
+        if (MsAtelRequestExe(2, 0, id, flags, caller, out_same) >= 0) r = 1;
     }
     return r;
 }
@@ -338,7 +341,7 @@ s32 MsSEPtransAmount(void) {
     return g_SepTransCount;
 }
 
-void MsMusicReadStart(int a)
+void MsMusicReadStart(int musicId)
 {
     int h;
 
@@ -347,7 +350,7 @@ void MsMusicReadStart(int a)
     h = SndGetNowPlayMusic();
     SndMusicStop(h);
     SndMusicClear(h);
-    SndMusicRead(a);
+    SndMusicRead(musicId);
 }
 
 #ifndef FFX_PARTIAL_EE
