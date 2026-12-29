@@ -4,6 +4,8 @@
  * for the battle camera and scripts. Its central function changes a target code (party, monsters, actor, targets of
  * the command) into a bit mask of characters. After a command it resets the display state of all characters. */
 #include "common.h"
+#include "ffx/battle_ids.h"
+#include "ms_move.h"
 #include "vu0.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"
@@ -147,11 +149,11 @@ void MsGetChrCenter(int id, int count, float *out) {
 
 void MsCalcChrDirAll(void) {
     int i;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         BtlChr *c = MsGetChr(i);
         float f = MsCalcChrDir(i, c);
-        c->battleDirections[0] = f;
-        c->battleDirections[1] = f;
+        c->battleDirections[BTL_FACING_NORMAL] = f;
+        c->battleDirections[BTL_FACING_SUMMON] = f;
         c->targetDirection = f;
     }
 }
@@ -162,8 +164,8 @@ float MsCalcChrDir(int id, BtlChr *c) {
     float v2[4];
     float polar[4];
 
-    MsGetChrCenter(0, 18, v0);
-    MsGetChrCenter(20, 8, v1);
+    MsGetChrCenter(0, BTL_PLAYER_SLOTS, v0);
+    MsGetChrCenter(BTL_MON_TOP, BTL_MON_COUNT, v1);
     if (MsGetRamChrMonster(id) != 0) {
         MsSubPoint(v2, v0, v1);
         MsMulVector(v2, g_MsBtlCenterScale);
@@ -181,14 +183,6 @@ float MsCalcChrDir(int id, BtlChr *c) {
     return polar[0];
 }
 
-typedef struct {
-    u8 pad0[0x1D1];
-    s8 f1D1;
-    u8 pad1D2[2];
-    float f1D4[4];
-    float f1E4[4];
-} BtlChrDirView;
-
 int MsGetChrInfoOne(int id, int kind, int attachment, float reference, float *out) {
     float value[4];
     float origin[4];
@@ -201,44 +195,45 @@ int MsGetChrInfoOne(int id, int kind, int attachment, float reference, float *ou
     MMI_SQ_ZERO(0, value);
     chr = c->chr;
     switch (kind) {
-    case 1:
+    case BTL_INFO_POSITION:
         MsGetChrPos(id, value);
         break;
-    case 8:
+    case BTL_INFO_BOTTOM_POSITION:
         MsGetChrBottomPos(id, value);
         break;
-    case 9:
+    case BTL_INFO_ORIGIN_CENTER:
         MsGetChrOrgCenterPos(id, value);
         break;
-    case 2:
+    case BTL_INFO_DIRECTION:
         MsGetChrDir(id, value);
         break;
-    case 3:
+    case BTL_INFO_HEIGHT:
         value[0] = MsGetChrHeight(id);
         break;
-    case 4:
+    case BTL_INFO_WIDTH:
         value[0] = MsGetChrWidth(id);
         break;
-    case 5:
+    case BTL_INFO_BATTLE_POSITION:
         MsGetChrBtlPos(id, value);
         break;
-    case 6:
-        value[0] = ((BtlChrDirView *)c)->f1D4[c->battleDirectionIndex];
-        value[1] = ((BtlChrDirView *)c)->f1E4[c->battleDirectionIndex];
+    case BTL_INFO_BATTLE_DIRECTION:
+        /* Each component stores all four facing modes consecutively. */
+        value[0] = c->battleDirections[c->battleDirectionIndex];
+        value[1] = c->battleDirectionsY[c->battleDirectionIndex];
         break;
-    case 7:
+    case BTL_INFO_TARGET_DIRECTION:
         value[0] = MsGetChrTargetDir(id, reference);
         break;
-    case 10:
+    case BTL_INFO_CAMERA_HEIGHT:
         value[0] = MsGetChrCamHeight(id);
         break;
-    case 11:
+    case BTL_INFO_CAMERA_WIDTH:
         value[0] = MsGetChrCamWidth(id);
         break;
-    case 12:
+    case BTL_INFO_PREDICTED_POSITION:
         MsGetChrPredictPos(id, value);
         break;
-    case 13:
+    case BTL_INFO_ATTACHMENT_OFFSET:
         if (chr != 0) {
             MsGetChrPos(id, origin);
             Ch_OptposGet(chr, attachment, value);
@@ -259,7 +254,7 @@ int MsGetChrInfo(int kind, int mask, int actorOrAttachment, float *out) {
     int count = 0;
 
     if (out != 0) {
-        int is_atel = kind & 0x100;
+        int is_atel = kind & BTL_INFO_ATEL;
 
         kind &= 0xFF;
         if (is_atel) {
@@ -272,7 +267,7 @@ int MsGetChrInfo(int kind, int mask, int actorOrAttachment, float *out) {
             MMI_SQ_ZERO(0, out);
             f = 0.0f;
             first = 1;
-            for (i = 0; i < 31; i++) {
+            for (i = 0; i < BTL_CHR_MAX; i++) {
                 if ((mask >> i) & 1) {
                     count += MsGetChrInfoOne(i, kind, actorOrAttachment, f, out);
                     if (first != 0) {
@@ -289,6 +284,8 @@ int MsGetChrInfo(int kind, int mask, int actorOrAttachment, float *out) {
     return count;
 }
 
+/* Negative selectors describe sets. Positive values are actor slots or
+ * monster row IDs, which can match several actors in the same encounter. */
 int MsGetChrBit(int id, int kind, int dead, int all) {
     int mask = 0;
     int i;
@@ -296,7 +293,7 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
     int sel;
 
     if ((kind >> 12) == 1) {
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0 && c->chrNum == kind) {
                 mask |= 1 << i;
@@ -305,33 +302,33 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
         return mask;
     }
     switch (kind) {
-    case -5:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_ACTIVE:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if ((c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0) || dead) {
                 mask |= 1 << i;
             }
         }
         break;
-    case -21:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_ALL_SLOTS:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             mask |= 1 << i;
         }
         break;
-    case -22:
+    case BTL_SELECT_OWNER:
         c = MsGetChr(id);
         if (MsBtlChrNumCheck(c->ownerId)) {
             mask = 1 << c->ownerId;
         }
         break;
-    case -3:
+    case BTL_SELECT_ACTION_TARGETS:
         i = g_BtlCommandActor;
         sel = 0;
         if (i != 0xFF && MsGetChr(i)->actionState != 0) {
             BattleCommand *e = MsGetChrCommand(i);
             sel = e->actions[e->actionIndex].targets;
         }
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if ((sel >> i) & 1) {
                 if ((c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0) || all) {
@@ -340,8 +337,8 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
             }
         }
         break;
-    case -4:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_REQUESTED:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (((u32)btl.requestedTargets >> i) & 1) {
                 if ((c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0) || all) {
@@ -350,7 +347,7 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
             }
         }
         break;
-    case -2:
+    case BTL_SELECT_COMMAND_ACTOR:
         i = g_BtlCommandActor;
         if (i != 0xFF) {
             if (MsGetChr(i)->actionState != 0) {
@@ -358,90 +355,91 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
             }
         }
         break;
-    case -14:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_PARTY:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0 && !MsGetRamChrMonster(i)) {
                 mask |= 1 << i;
             }
         }
         break;
-    case -19:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_PARTY_NO_AEONS:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0 && !MsGetRamChrMonster(i) && !MsGetRamChrSummon(i)) {
                 mask |= 1 << i;
             }
         }
         break;
-    case -25:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_PARTY_NOT_DEAD_OR_STONE:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0 && !MsGetRamChrMonster(i) && !MsGetChrStatDeath(i) && !MsGetChrStatStone(i)) {
                 mask |= 1 << i;
             }
         }
         break;
-    case -23:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_ALL_PARTY_SLOTS:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (!MsGetRamChrMonster(i)) {
                 mask |= 1 << i;
             }
         }
         break;
-    case -24:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_ALL_NON_AEON_PARTY_SLOTS:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (!MsGetRamChrMonster(i) && !MsGetRamChrSummon(i)) {
                 mask |= 1 << i;
             }
         }
         break;
-    case -20:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_AEONS:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0 && MsGetRamChrSummon(i)) {
                 mask |= 1 << i;
             }
         }
         break;
-    case -15:
-        for (i = 0; i < 31; i++) {
+    case BTL_SELECT_MONSTERS:
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             c = MsGetChr(i);
             if (c->participation.bytes.active != 0 && c->condition.bytes.escaped == 0 && MsGetRamChrMonster(i) == 1) {
                 mask |= 1 << i;
             }
         }
         break;
-    case -12:
-    case -11:
-    case -10:
-    case -9:
-    case -8:
-    case -7:
-    case -6:
-        i = btl.activeParty[-6 - kind];
+    case BTL_SELECT_PARTY_SLOT_6:
+    case BTL_SELECT_PARTY_SLOT_5:
+    case BTL_SELECT_PARTY_SLOT_4:
+    case BTL_SELECT_PARTY_SLOT_3:
+    case BTL_SELECT_PARTY_SLOT_2:
+    case BTL_SELECT_PARTY_SLOT_1:
+    case BTL_SELECT_PARTY_SLOT_0:
+        i = btl.activeParty[BTL_SELECT_PARTY_SLOT_0 - kind];
         if (MsBtlChrNumCheck(i)) {
             mask = 1 << i;
         }
         break;
-    case -16:
+    case BTL_SELECT_TARGETS:
         mask = MsGetChr(id)->targets;
         break;
-    case -26:
+    case BTL_SELECT_COMMAND_TARGETS:
         mask = MsGetChr(id)->commandTargets;
         break;
-    case -17:
+    case BTL_SELECT_SOURCE:
         mask = 1 << MsGetChr(id)->actionSourceId;
         break;
-    case -18:
+    case BTL_SELECT_LATEST_ACTOR:
         if (MsBtlChrNumCheck(btl.latestActor)) {
             mask = 1 << btl.latestActor;
         }
         break;
-    case -13:
+    case BTL_SELECT_SELF:
         kind = id;
+        /* fall through */
     default:
         if (MsBtlChrNumCheck(kind)) {
             mask = 1 << kind;
@@ -454,7 +452,7 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
 int Battle_FirstSelectedActor(int id, int selector, int dead, int all) {
     int bits = MsGetChrBit(id, selector, dead, all);
     int i;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((bits >> i) & 1) {
             return i;
         }
@@ -469,7 +467,7 @@ int MsSetChrTarget(int id, int mask) {
         int n;
         MsGetChr(id)->targets = mask;
         n = 0;
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             n += (mask >> i) & 1;
         }
         return n;
@@ -493,12 +491,12 @@ void MsSetTargetDir(int id, int mask)
     MsGetChrBtlPos(id, pos);
     dir = MsGetChrBtlDir(id);
     if (msCheckSameTarget(id, chr, mask) != 0) {
-        MsGetChrInfo(5, MsEffectCheckTarget(mask), 0, tgt);
+        MsGetChrInfo(BTL_INFO_BATTLE_POSITION, MsEffectCheckTarget(mask), 0, tgt);
         MsVectorRect2Polar(tgt, pos, &dir, 0, 0);
     }
     dir = MsNearRag(0.0f, dir + 3.1415927f);
     chr->targetDirection = dir;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if (i != id) {
             chr = MsGetChr(i);
             if ((mask >> i) & 1) {
@@ -523,7 +521,7 @@ int msCheckSameTarget(int id, BtlChr *c, int mask) {
         r = 0;
     } else if ((mask & bit) && c->centerChrFlag != 0) {
         n = 0;
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             if ((mask >> i) & 1) {
                 n++;
                 if (n >= 3) {
@@ -616,7 +614,7 @@ int MsSetChrTargetDir(int id, int on, float f) {
 void MsSetChrTargetDirFlagAll(int on) {
     int v = on & 1;
     int i;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         MsGetChr(i)->targetDirectionForced = v;
     }
 }
@@ -626,7 +624,7 @@ void func_001B8720(void) {
 
 void MsClearChrMotionSignalAll(void) {
     int i;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         MsGetChr(i)->motionSignals = 0;
     }
 }
@@ -647,7 +645,7 @@ void MsCommandReturnChrStatusAll(s32 reset)
         chr = MsGetChr(id);
         chr->bodyHitRequests[2] = 1;
         chr->shadowRequests[2] = -1;
-        if (id < 0x1F)
+        if (id < BTL_CHR_MAX)
         {
 #ifndef FFX_BTL_LEGACY
             if (reset != 0)
@@ -679,7 +677,7 @@ void MsCommandReturnChrStatusAll(s32 reset)
             }
         }
         id += 1;
-    } while (id < 0x5D);
+    } while (id < BTL_CHR_MAX + BTL_WEAPON_MAX);
 }
 
 int MsSetDirThetaMode(BtlChr *c)
@@ -688,11 +686,11 @@ int MsSetDirThetaMode(BtlChr *c)
 
     if ((((u16)c->params.statusFlags >> BTL_ST_THREATEN) & 1) != 0)
     {
-        state = 2;
+        state = BTL_FACING_THREATEN;
     }
     else if (c->params.guardedId != 0xFF)
     {
-        state = 3;
+        state = BTL_FACING_GUARD;
     }
     else
     {
@@ -705,7 +703,7 @@ int MsSetDirThetaMode(BtlChr *c)
 void MsChangeMonsterDir(void)
 {
     BtlChr *chr;
-    int i = 0x14;
+    int i = BTL_MON_TOP;
     s8 enabled = g_BtlSummonExchanged;
 
     do {
@@ -718,10 +716,10 @@ void MsChangeMonsterDir(void)
             MsSetDirThetaMode(chr);
             chr->directionChangeFlag = 1;
             if (enabled != 0) {
-                chr->battleDirections[1] = MsCalcChrDir(i, chr);
+                chr->battleDirections[BTL_FACING_SUMMON] = MsCalcChrDir(i, chr);
             }
             MsSetMotion(i, 0, 0, 0, 1, 0, 0);
         }
         i++;
-    } while (i < 0x1C);
+    } while (i < BTL_MON_TOP + BTL_MON_COUNT);
 }

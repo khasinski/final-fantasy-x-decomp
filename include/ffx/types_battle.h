@@ -320,7 +320,7 @@ enum BattleHitFlags {
     BTL_HIT_SENTINEL = 0x10,
     BTL_HIT_SHELL = 0x20,
     BTL_HIT_PROTECT = 0x40,
-    BTL_HIT_LETHAL = 0x80,
+    BTL_HIT_OVERKILL_THRESHOLD = 0x80,
     BTL_HIT_CRITICAL = 0x100,
     BTL_HIT_IMMUNE_SLEEP = 0x200,
     BTL_HIT_IMMUNE_SILENCE = 0x400,
@@ -905,7 +905,8 @@ typedef struct BtlChr {
     s8 battleDirectionIndex;
     s8 battleDirectionFixed;
     u8 pad1D3;
-    float battleDirections[8];
+    float battleDirections[4];
+    float battleDirectionsY[4]; /* second component returned by MsGetChrInfoOne */
     float battleHeight;
     float battleHeightOffset;
     float forcedTargetDirection;
