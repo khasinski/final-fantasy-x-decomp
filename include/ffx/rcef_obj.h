@@ -3,6 +3,43 @@
 
 #include "ffx/types.h"
 
+/* W3Task.flags (rcefTaskProc, rcefTaskCtrlProc) */
+enum {
+    RCEF_TASK_ACTIVE = 1,       /* set by rcefTaskInit, never tested */
+    RCEF_TASK_CONTINUE = 2,     /* run the new sequence function in the same frame */
+    RCEF_TASK_END = 4           /* the scheduler frees the task after this frame */
+};
+
+/* RcefObj.flagsBC (rcefObjCalcLocalMatrix, rcefObjCalcParentMatrix). rcefObjSetMode replaces bits 4 to 11. */
+enum {
+    RCEF_OBJ_ON_CHR = 0x2,              /* the parent matrix is an element of a character */
+    RCEF_OBJ_ON_DOBJ = 0x4,             /* the parent matrix comes from yiGetMatrixDObj */
+    RCEF_OBJ_CHR_YAW = 0x10,            /* only the position of the parent, turned like the character */
+    RCEF_OBJ_UPRIGHT = 0x20,            /* the axes of the parent with the y axis vertical */
+    RCEF_OBJ_WORLD_AXES = 0x40,         /* only the position of the parent, not turned */
+    RCEF_OBJ_KEEP_PARENT_SCALE = 0x80,  /* the axes of the parent are not normalized */
+    RCEF_OBJ_FOLLOW = 0x100,            /* read the parent matrix in every frame, not only in the first */
+    RCEF_OBJ_PARENT_READ = 0x1000,      /* the parent matrix has been read */
+    RCEF_OBJ_FACE_VELOCITY = 0x2000,    /* the z axis points against the velocity */
+    RCEF_OBJ_BILLBOARD = 0x4000         /* turned to the camera */
+};
+
+enum {
+    RCEF_OBJ_ATTACH_MASK = RCEF_OBJ_ON_CHR | RCEF_OBJ_ON_DOBJ,
+    RCEF_OBJ_MODE_MASK = 0xFF0
+};
+
+enum {
+    RCEF_COMPONENT_ACTIVE = 1, /* particle, animation or model */
+    RCEF_PARTICLE_STARTED = 2
+};
+
+enum {
+    RCEF_COLOR_BUFFERED = 1,
+    RCEF_COLOR_FLASH_OT = 2,
+    RCEF_COLOR_IMMEDIATE = 3
+};
+
 typedef struct RcefPar {
     u32 flags;
     FpPdtTbl *tbl;
