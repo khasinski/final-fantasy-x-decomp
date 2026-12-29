@@ -402,6 +402,14 @@ void Sg_ControlCamera(void);
 void Sg_CameraSetPlayer(void);
 s32 Sg_SymGetAddr(void);
 s32 Sg_SymGetSize(void);
+/* Sg_InitViewerArgs selects the OPM executable by its file name. */
+enum {
+    SG_VIEWER_NONE = -1,
+    SG_VIEWER_MAIN,
+    SG_VIEWER_EFFECT,
+    SG_VIEWER_EFFECT_TEST,
+    SG_VIEWER_PRE
+};
 s8 Sg_GetViewerProgram(void);
 s8 Sg_GetViewerMode(void);
 char *Sg_GetUserName(void);

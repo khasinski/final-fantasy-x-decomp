@@ -59,7 +59,7 @@ void Sg_InitViewerArgs(int argc, char **argv)
 #endif
 #endif
     Sg_SetLRButtonMode(0);
-    g_SgViewerProgram = -1;
+    g_SgViewerProgram = SG_VIEWER_NONE;
     g_SgEffectMatrix = 0;
     g_SgViewerMode = 0;
 #ifdef FFX_TARGET_OPM
@@ -78,20 +78,20 @@ void Sg_InitViewerArgs(int argc, char **argv)
             DebugPrintf(g_SgViewerMainMsg);
             g_SgViewerMode = 1;
             Sg_SetLRButtonMode(1);
-            g_SgViewerProgram = 0;
+            g_SgViewerProgram = SG_VIEWER_MAIN;
         } else if (strcmp(name, g_SgViewerPar) == 0) {
             DebugPrintf(g_SgViewerEffectMsg);
             g_SgEffectMatrix = 1;
             g_SgViewerMode = 1;
-            g_SgViewerProgram = 1;
+            g_SgViewerProgram = SG_VIEWER_EFFECT;
         } else if (strcmp(name, g_SgViewerParTest) == 0) {
             DebugPrintf(g_SgViewerParTestMsg);
             g_SgEffectMatrix = 1;
-            g_SgViewerProgram = 2;
+            g_SgViewerProgram = SG_VIEWER_EFFECT_TEST;
         } else if (strcmp(name, g_SgViewerPre) == 0) {
             DebugPrintf(g_SgViewerPreMsg);
             g_SgViewerMode = 1;
-            g_SgViewerProgram = 3;
+            g_SgViewerProgram = SG_VIEWER_PRE;
         }
         if (argc >= 2) {
             g_SgUserName = (sptr)args[1];

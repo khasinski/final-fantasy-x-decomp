@@ -59,8 +59,6 @@ void func_206C380(void);
 void op_et_tex_load_triger(s32);
 
 enum {
-    OP_VIEWER_EFFECT = 1,
-    OP_VIEWER_EFFECT_TEST = 2,
     OP_VRAM_CLEAR_FIRST = 0x3400,
     OP_VRAM_BLOCK_COUNT = 0x4000,
     OP_NUM_PRIMARY_BLOCK = 0x2C00,
@@ -89,7 +87,7 @@ void op_init_ffx(void)
     ops_init_work();
     if (FFXIsDebug() != 0) {
         s32 viewerProgram = Sg_GetViewerProgram();
-        if (viewerProgram == OP_VIEWER_EFFECT || viewerProgram == OP_VIEWER_EFFECT_TEST) {
+        if (viewerProgram == SG_VIEWER_EFFECT || viewerProgram == SG_VIEWER_EFFECT_TEST) {
             func_206B608();
             g_OpRuntimeState.debugMode44 = 1;
         } else {
