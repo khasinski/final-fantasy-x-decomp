@@ -33,8 +33,8 @@ int MenuAbility_CommandTargetMask(int id);
 void TkMenuMainFreeWindowGroup(int group);
 void MenuItem_OpenTargetWindow(int kind, int mode, int side);
 void MenuAbility_ApplyHeal(int chr, int user);
-void TkMenuItemCloseWindow2(void);
-void TkMenuItemCloseWindow(void);
+void TkMenuItemCloseTargetWindow(void);
+void TkMenuItemCloseListWindow(void);
 
 /* ---- AbmapPadDrawList (list window draw) ---- */
 #ifndef SCE_GS_SET_SCISSOR

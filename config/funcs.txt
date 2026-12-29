@@ -8606,9 +8606,9 @@ MenuItem_DrawGearInfo 0x24c458 0x214
 MenuItem_DrawGearList 0x24c670 0x160
 MenuItem_GearWindowCanClose 0x24c7d0 0x8
 MenuItem_OpenGearWindow 0x24c7d8 0xbc
-TkMenuItemCloseWindow4 0x24c898 0x28
-TkMenuItemCloseWindow 0x24c8c0 0x28
-TkMenuItemCloseWindow3 0x24c8e8 0x28
+TkMenuItemCloseGearWindow 0x24c898 0x28
+TkMenuItemCloseListWindow 0x24c8c0 0x28
+TkMenuItemCloseImportantWindow 0x24c8e8 0x28
 TkMenuItemRefresh 0x24c910 0x218
 TOAmapGetItemListMax 0x24cb28 0xc
 TkMenuImportantListMax 0x24cb38 0xc
@@ -8639,7 +8639,7 @@ MenuItem_TargetWindowDraw 0x24dcd0 0x4dc
 MenuItem_TargetWindowCanClose 0x24e1b0 0x8
 MenuItem_TargetWindowCheck 0x24e1b8 0x8
 MenuItem_OpenTargetWindow 0x24e1c0 0x198
-TkMenuItemCloseWindow2 0x24e358 0x20
+TkMenuItemCloseTargetWindow 0x24e358 0x20
 MenuItem_RefreshHelp 0x24e378 0x1c4
 MenuItem_ListWindowCtrl 0x24e540 0x6b8
 MenuItem_HoldImportantWindow 0x24ebf8 0x28
@@ -8647,8 +8647,8 @@ MenuItem_HoldGearWindow 0x24ec20 0x28
 MenuItem_HoldListWindow 0x24ec48 0x28
 MenuItem_HoldListWindow_thunk 0x24ec70 0x8
 MenuAbility_EntryUsable 0x24ec78 0x18
-TkMenuItemClearWindow2 0x24ec90 0x24
-TkMenuItemClearWindow 0x24ecb8 0x24
+TkMenuItemClearTargetWindow 0x24ec90 0x24
+TkMenuItemClearListWindow 0x24ecb8 0x24
 MenuItem_ListNop 0x24ece0 0x8
 MenuItem_DrawListRow 0x24ece8 0x2e0
 MenuItem_DrawListCursor 0x24efc8 0x118

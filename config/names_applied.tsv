@@ -8458,9 +8458,9 @@
 0x0024C670	func_0024C670	MenuItem_DrawGearList	func	game/menu/tk/tk_item
 0x0024C7D0	func_0024C7D0	MenuItem_GearWindowCanClose	func	game/menu/tk/tk_item
 0x0024C7D8	func_0024C7D8	MenuItem_OpenGearWindow	func	game/menu/tk/tk_item
-0x0024C898	func_0024C898	TkMenuItemCloseWindow4	func	game/menu/tk/tk_item
-0x0024C8C0	func_0024C8C0	TkMenuItemCloseWindow	func	game/menu/tk/tk_item
-0x0024C8E8	func_0024C8E8	TkMenuItemCloseWindow3	func	game/menu/tk/tk_item
+0x0024C898	func_0024C898	TkMenuItemCloseGearWindow	func	game/menu/tk/tk_item
+0x0024C8C0	func_0024C8C0	TkMenuItemCloseListWindow	func	game/menu/tk/tk_item
+0x0024C8E8	func_0024C8E8	TkMenuItemCloseImportantWindow	func	game/menu/tk/tk_item
 0x0024C910	func_0024C910	TkMenuItemRefresh	func	game/menu/tk/tk_item
 0x0024CB28	func_0024CB28	TOAmapGetItemListMax	func	game/menu/tk/tk_item
 0x0024CB38	func_0024CB38	TkMenuImportantListMax	func	game/menu/tk/tk_item
@@ -8491,7 +8491,7 @@
 0x0024E1B0	func_0024E1B0	MenuItem_TargetWindowCanClose	func	game/menu/tk/tk_item
 0x0024E1B8	func_0024E1B8	MenuItem_TargetWindowCheck	func	game/menu/tk/tk_item
 0x0024E1C0	func_0024E1C0	MenuItem_OpenTargetWindow	func	game/menu/tk/tk_item
-0x0024E358	func_0024E358	TkMenuItemCloseWindow2	func	game/menu/tk/tk_item
+0x0024E358	func_0024E358	TkMenuItemCloseTargetWindow	func	game/menu/tk/tk_item
 0x0024E378	func_0024E378	MenuItem_RefreshHelp	func	game/menu/tk/tk_item
 0x0024E540	func_0024E540	MenuItem_ListWindowCtrl	func	game/menu/tk/tk_item
 0x0024EBF8	func_0024EBF8	MenuItem_HoldImportantWindow	func	game/menu/tk/tk_item
@@ -8499,8 +8499,8 @@
 0x0024EC48	func_0024EC48	MenuItem_HoldListWindow	func	game/menu/tk/tk_item
 0x0024EC70	func_0024EC70	MenuItem_HoldListWindow_thunk	func	game/menu/tk/tk_item
 0x0024EC78	func_0024EC78	MenuAbility_EntryUsable	func	game/menu/tk/tk_item
-0x0024EC90	func_0024EC90	TkMenuItemClearWindow2	func	game/menu/tk/tk_item
-0x0024ECB8	func_0024ECB8	TkMenuItemClearWindow	func	game/menu/tk/tk_item
+0x0024EC90	func_0024EC90	TkMenuItemClearTargetWindow	func	game/menu/tk/tk_item
+0x0024ECB8	func_0024ECB8	TkMenuItemClearListWindow	func	game/menu/tk/tk_item
 0x0024ECE8	func_0024ECE8	MenuItem_DrawListRow	func	game/menu/tk/tk_item
 0x0024EFC8	func_0024EFC8	MenuItem_DrawListCursor	func	game/menu/tk/tk_item
 0x0024F0E0	func_0024F0E0	MenuItem_ListWindowDraw	func	game/menu/tk/tk_item

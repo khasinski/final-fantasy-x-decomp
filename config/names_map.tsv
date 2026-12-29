@@ -6879,9 +6879,9 @@ func_0024C438	MenuItem_GearWindowCtrl	ffxsym	agent-pc	high	pc@0x8c7630 calls lis
 func_0024C458	MenuItem_DrawGearInfo	ffxsym	agent-pc	high	pc@0x8c9570 gear pane: owner plate, worn piece by kind, gear mode flag
 func_0024C670	MenuItem_DrawGearList	ffxsym	agent-pc	high	pc@0x8c87e0 kicks, gear info, scrolling rows with scissor, cursor when selectionStep >= 0
 func_0024C7D8	MenuItem_OpenGearWindow	ffxsym	agent-pc	high	pc@0x8c9330 allocs gear list window, gear mode cleared, 9 visible rows, registers it
-func_0024C898	TkMenuItemCloseWindow4	ffxsym	agent-pc	high	pc@0x8c6ba0 close request for gear window (0x186a37c), draw cleared, pointer forgotten
-func_0024C8C0	TkMenuItemCloseWindow	ffxsym	agent-pc	high	pc@0x8c6b60 close request for item list window; callers item and ability ctrl
-func_0024C8E8	TkMenuItemCloseWindow3	ffxsym	agent-pc	high	pc@0x8c6b40 close request for important-items window (0x186a398); item menu only
+func_0024C898	TkMenuItemCloseGearWindow	ffxsym	agent-pc	high	pc@0x8c6ba0 close request for gear window (0x186a37c), draw cleared, pointer forgotten
+func_0024C8C0	TkMenuItemCloseListWindow	ffxsym	agent-pc	high	pc@0x8c6b60 close request for item list window; callers item and ability ctrl
+func_0024C8E8	TkMenuItemCloseImportantWindow	ffxsym	agent-pc	high	pc@0x8c6b40 close request for important-items window (0x186a398); item menu only
 func_0024C910	TkMenuItemRefresh	switch	xport	high	sw@71004cb5d0 via steam callgraph(high); steam@8c8e30 callgraph agrees
 func_0024CB28	TOAmapGetItemListMax	ffxsym	agent-pc	high	pc@0x8c8c30 returns g_TkMenuItemListCount (0x186a384) set by TkMenuItemRefresh; was TkMenuItemListMax (low)
 func_0024CB38	TkMenuImportantListMax	switch	xport	high	sw@71004cb930 via steam callgraph(high); steam@8c89f0 callgraph agrees
@@ -6908,11 +6908,11 @@ func_0024D888	MenuAbility_CommandTargetMask	ffxsym	agent-pc	high	pc@0x8c6bc0 com
 func_0024DA58	MenuItem_TargetWindowCtrl	ffxsym	agent-pc	high	pc@0x8c7430 target window ctrl state machine, mask test on confirm, pad cursor moves
 func_0024DCD0	MenuItem_TargetWindowDraw	ffxsym	agent-pc	high	pc@0x8c80b0 target window draw: party or aeon rows, HP/MP, open fade
 func_0024E1C0	MenuItem_OpenTargetWindow	ffxsym	agent-pc	high	pc@0x8c9240 window sized to widest party/aeon name, registers via MainRegistWindow
-func_0024E358	TkMenuItemCloseWindow2	ffxsym	agent-pc	high	pc@0x8c6b80 closeRequested on target window slot then forget (no draw clear)
+func_0024E358	TkMenuItemCloseTargetWindow	ffxsym	agent-pc	high	pc@0x8c6b80 closeRequested on target window slot then forget (no draw clear)
 func_0024E378	MenuItem_RefreshHelp	ffxsym	agent-pc	high	pc@0x8c7650 help line by window kind: item/important/command help
 func_0024E540	MenuItem_ListWindowCtrl	ffxsym	agent-pc	high	pc@0x8c6dd0 list window control, calls help refresh, pad handling
-func_0024EC90	TkMenuItemClearWindow2	ffxsym	agent-pc	high	pc@0x8c93c0 target window selectionStep=0,state=0
-func_0024ECB8	TkMenuItemClearWindow	ffxsym	agent-pc	high	pc@0x8c93a0 item window selectionStep=0,state=0
+func_0024EC90	TkMenuItemClearTargetWindow	ffxsym	agent-pc	high	pc@0x8c93c0 target window selectionStep=0,state=0
+func_0024ECB8	TkMenuItemClearListWindow	ffxsym	agent-pc	high	pc@0x8c93a0 item window selectionStep=0,state=0
 func_0024ECE8	MenuItem_DrawListRow	ffxsym	agent-pc	high	pc@0x8c7c30 (window,x,y,row,mode) row by list kind
 func_0024EFC8	MenuItem_DrawListCursor	ffxsym	agent-pc	high	pc@0x8c7af0 (window,x,y) cursor at row, blink
 func_0024F0E0	MenuItem_ListWindowDraw	ffxsym	agent-pc	high	pc@0x8c7750 list window draw step

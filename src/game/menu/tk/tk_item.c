@@ -462,7 +462,7 @@ void MenuItem_OpenGearWindow(void)
     TkMn2SeqStopScene(g_MenuItemSeqScene9);
 }
 
-void TkMenuItemCloseWindow4(void)
+void TkMenuItemCloseGearWindow(void)
 {
     if (g_TkMenuItemGearWindow) {
         g_TkMenuItemGearWindow->closeRequested = 1;
@@ -471,7 +471,7 @@ void TkMenuItemCloseWindow4(void)
     }
 }
 
-void TkMenuItemCloseWindow(void)
+void TkMenuItemCloseListWindow(void)
 {
     if (g_TkMenuItemListWindow) {
         g_TkMenuItemListWindow->closeRequested = 1;
@@ -480,7 +480,7 @@ void TkMenuItemCloseWindow(void)
     }
 }
 
-void TkMenuItemCloseWindow3(void)
+void TkMenuItemCloseImportantWindow(void)
 {
     if (g_TkMenuItemImportantWindow) {
         g_TkMenuItemImportantWindow->closeRequested = 1;
@@ -1368,7 +1368,7 @@ void MenuItem_OpenTargetWindow(s32 kind, s32 mode, s32 side)
     TkMenuMainRegistWindow(t);
 }
 
-void TkMenuItemCloseWindow2(void)
+void TkMenuItemCloseTargetWindow(void)
 {
     if (g_TkMenuItemTargetWindow) {
         g_TkMenuItemTargetWindow->closeRequested = 1;
@@ -1748,7 +1748,7 @@ int MenuAbility_EntryUsable(Task *window, int idx, int action)
     return e->b3;
 }
 
-void TkMenuItemClearWindow2(void)
+void TkMenuItemClearTargetWindow(void)
 {
     if (g_TkMenuItemTargetWindow != 0) {
         g_TkMenuItemTargetWindow->selectionStep = 0;
@@ -1756,7 +1756,7 @@ void TkMenuItemClearWindow2(void)
     }
 }
 
-void TkMenuItemClearWindow(void)
+void TkMenuItemClearListWindow(void)
 {
     if (g_TkMenuItemListWindow != 0) {
         g_TkMenuItemListWindow->selectionStep = 0;
@@ -2104,7 +2104,7 @@ loop:
         break;
     case ITEM_STEP_USE_OPEN:
         g_TkMenuItemCursorMode = TK_CURSOR_CHOOSING;
-        TkMenuItemClearWindow();
+        TkMenuItemClearListWindow();
         g_TkMenuItemListWindow->requiredSelections = 1;
         g_TkMenuItemListWindow->control.check = MenuItem_EntryUsable;
         TkMenuItemRefresh(TK_ITEMS_MENU);
@@ -2116,7 +2116,7 @@ loop:
         break;
     case ITEM_STEP_USE_LIST_AGAIN:
         g_TkMenuItemCursorMode = TK_CURSOR_CHOOSING;
-        TkMenuItemClearWindow();
+        TkMenuItemClearListWindow();
         /* fallthrough */
     case ITEM_STEP_USE_LIST:
         *state = ITEM_STEP_USE_LIST_WAIT;
@@ -2188,7 +2188,7 @@ loop:
     case ITEM_STEP_TARGET_WAIT:
         if (g_TkMenuItemTargetWindow->selectionStep < 0) {
             g_TkMenuItemCursorMode = TK_CURSOR_CHOOSING;
-            TkMenuItemCloseWindow2();
+            TkMenuItemCloseTargetWindow();
             *state = ITEM_STEP_USE_LIST_AGAIN;
             break;
         }
@@ -2207,11 +2207,11 @@ loop:
         e = SYS_TBL;
         e += g_TkMenuItemListWindow->selection * 2 + MENU_GRID(g_TkMenuItemListWindow)->positions[0];
         if (e->b2 != 0) {
-            TkMenuItemClearWindow2();
+            TkMenuItemClearTargetWindow();
             *state = ITEM_STEP_USE_MORE;
             break;
         }
-        TkMenuItemCloseWindow2();
+        TkMenuItemCloseTargetWindow();
         *state = ITEM_STEP_USE_LIST_AGAIN;
         break;
     }
@@ -2283,7 +2283,7 @@ loop:
         }
         break;
     case ITEM_STEP_SORT_HAND:
-        TkMenuItemClearWindow();
+        TkMenuItemClearListWindow();
         g_TkMenuItemListWindow->requiredSelections = 2;
         g_TkMenuItemListWindow->control.step = 0;
         TkMenuItemRefresh(TK_ITEMS_ALL);
@@ -2337,23 +2337,23 @@ loop:
                 g_TkMenuItemListWindow = MenuItem_OpenListWindow(TK_LIST_WINDOW_ITEM);
                 g_TkMenuItemListWindow->selectionStep = -1;
             }
-            TkMenuItemCloseWindow3();
-            TkMenuItemCloseWindow4();
+            TkMenuItemCloseImportantWindow();
+            TkMenuItemCloseGearWindow();
             break;
         case ITEM_COMMAND_GEAR:
             if (g_TkMenuItemGearWindow == 0) {
                 MenuItem_OpenGearWindow();
             }
-            TkMenuItemCloseWindow();
-            TkMenuItemCloseWindow3();
+            TkMenuItemCloseListWindow();
+            TkMenuItemCloseImportantWindow();
             break;
         case ITEM_COMMAND_IMPORTANT:
             if (g_TkMenuItemImportantWindow == 0) {
                 g_TkMenuItemImportantWindow = MenuItem_OpenListWindow(TK_LIST_WINDOW_IMPORTANT);
                 g_TkMenuItemImportantWindow->selectionStep = -1;
             }
-            TkMenuItemCloseWindow4();
-            TkMenuItemCloseWindow();
+            TkMenuItemCloseGearWindow();
+            TkMenuItemCloseListWindow();
             break;
         }
         if (g_TkMenuSubCmdWindow0->selectionStep < 0) {
@@ -2647,15 +2647,15 @@ void MenuItem_Open(Task *t)
 }
 
 void MenuItem_CloseAllWindows(void) {
-    TkMenuItemCloseWindow();
-    TkMenuItemCloseWindow3();
-    TkMenuItemCloseWindow4();
+    TkMenuItemCloseListWindow();
+    TkMenuItemCloseImportantWindow();
+    TkMenuItemCloseGearWindow();
     TOSeqStopScene(1, g_MenuItemSeqScene9);
     TOSeqStopScene(1, g_MenuItemSeqScene19);
-    TkMenuItemCloseWindow2();
-    TkMenuItemCloseWindow3();
-    TkMenuItemCloseWindow2();
-    TkMenuItemCloseWindow4();
+    TkMenuItemCloseTargetWindow();
+    TkMenuItemCloseImportantWindow();
+    TkMenuItemCloseTargetWindow();
+    TkMenuItemCloseGearWindow();
     TkMenuCloseSubCmdWindow();
 }
 
@@ -2704,7 +2704,7 @@ static inline void MenuAbility_Step(Task *task, int step, int pad, int rep)
         *state = ABILITY_STEP_LIST;
         break;
     case ABILITY_STEP_LIST_AGAIN:
-        TkMenuItemClearWindow();
+        TkMenuItemClearListWindow();
         /* fallthrough */
     case ABILITY_STEP_LIST:
         *state = ABILITY_STEP_LIST_WAIT;
@@ -2715,7 +2715,7 @@ static inline void MenuAbility_Step(Task *task, int step, int pad, int rep)
             break;
         }
         if (g_TkMenuItemListWindow->selectionStep < 0) {
-            TkMenuItemCloseWindow();
+            TkMenuItemCloseListWindow();
             *state = ABILITY_STEP_CLOSE;
             break;
         }
@@ -2794,7 +2794,7 @@ static inline void MenuAbility_Step(Task *task, int step, int pad, int rep)
         break;
     }
     case ABILITY_STEP_TARGET_AGAIN:
-        TkMenuItemClearWindow2();
+        TkMenuItemClearTargetWindow();
         /* fallthrough */
     case ABILITY_STEP_TARGET:
     case ABILITY_STEP_TARGET_START:
@@ -2847,7 +2847,7 @@ static inline void MenuAbility_Step(Task *task, int step, int pad, int rep)
         return;
     }
     case ABILITY_STEP_TARGET_CLOSE:
-        TkMenuItemCloseWindow2();
+        TkMenuItemCloseTargetWindow();
         *state = ABILITY_STEP_TARGET_CLOSED;
         break;
     case ABILITY_STEP_TARGET_CLOSED:
@@ -2910,7 +2910,7 @@ void MenuAbility_OpenWindow(Task *t)
     g_TkMenuItemCursorMode = TK_CURSOR_BLINK;
     t->control.step = 0;
     g_TkMenuItemListWindow = MenuItem_OpenListWindow(TK_LIST_WINDOW_ABILITY);
-    TkMenuItemClearWindow();
+    TkMenuItemClearListWindow();
     MenuItem_ListNop();
     for (i = 0; i < 8; i++) {
         int rows;
@@ -2945,9 +2945,9 @@ void MenuAbility_OpenWindow(Task *t)
 }
 
 void TkMenuCloseItemWindows(void) {
-    TkMenuItemCloseWindow();
-    TkMenuItemCloseWindow3();
-    TkMenuItemCloseWindow2();
+    TkMenuItemCloseListWindow();
+    TkMenuItemCloseImportantWindow();
+    TkMenuItemCloseTargetWindow();
     TkMenuCloseSubCmdWindow();
     TOSeqStopScene(1, g_MenuAbilitySeqScene10);
 }
