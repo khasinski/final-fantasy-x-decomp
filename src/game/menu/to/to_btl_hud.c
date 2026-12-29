@@ -1098,47 +1098,58 @@ s16 TOBtlGetLuluLimitWindowStatus(void)
     return g_TOBtlLuluLimitWin.state;
 }
 
+/* Fury reads consecutive corners of the right stick. Four transitions
+ * return to the start, so both direction tables compare five samples. */
+enum {
+    FURY_UP_RIGHT = 4, FURY_DOWN_RIGHT, FURY_DOWN_LEFT, FURY_UP_LEFT,
+    FURY_NO_DIRECTION = 0xff,
+    FURY_STICK_LOW = 0x60, FURY_STICK_HIGH = 0xa0,
+    FURY_CORNERS = 4, FURY_CYCLE = FURY_CORNERS + 1,
+    FURY_MAX_CASTS = 16, FURY_FILL_STEP = 3
+};
+enum { FURY_UNUSED = 5, FURY_REPORT, FURY_CLOSING, FURY_STOP_SCENE, FURY_RESET };
+
 void TOBtlInitLuluLimitWindow(void)
 {
-    TOSeqGetNum(2, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
+    TOSeqGetNum(TO_SEQ_BATTLE, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
     TOInitPadData();
     TOBtlInitLimitTimer();
     memset(&g_TOBtlLuluLimitWin, 0, sizeof(g_TOBtlLuluLimitWin));
-    g_TOBtlLuluLimitWin.state = 0;
-    TOSeqGetPoint(2, g_TOBtlLuluLimitSeqDum209, &g_TOBtlLuluLimitWin.x, &g_TOBtlLuluLimitWin.y);
-    g_TOBtlLuluLimitWin.width = 0xC0;
-    TOSeqGetColor(2, g_TOBtlLuluLimitSeqDum210, &g_TOBtlLuluLimitWin.color0);
-    TOSeqGetColor(2, g_TOBtlLuluLimitSeqDum211, &g_TOBtlLuluLimitWin.color1);
-    TOSeqGetPoint(2, g_TOBtlLuluLimitSeqDum212, &g_TOBtlLuluLimitWin.countX, &g_TOBtlLuluLimitWin.countY);
+    g_TOBtlLuluLimitWin.state = LIMIT_IDLE;
+    TOSeqGetPoint(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqDum209, &g_TOBtlLuluLimitWin.x, &g_TOBtlLuluLimitWin.y);
+    g_TOBtlLuluLimitWin.width = 192;
+    TOSeqGetColor(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqDum210, &g_TOBtlLuluLimitWin.color0);
+    TOSeqGetColor(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqDum211, &g_TOBtlLuluLimitWin.color1);
+    TOSeqGetPoint(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqDum212, &g_TOBtlLuluLimitWin.countX, &g_TOBtlLuluLimitWin.countY);
 }
 
 void TOBtlCtrlLuluLimitWindow(void)
 {
     DirSeq8 clockwise = g_TOBtlLuluLimitClockwiseSeq;
     DirSeq8 counterClockwise = g_TOBtlLuluLimitCounterClockwiseSeq;
-    int dir = 0xFF;
+    int dir = FURY_NO_DIRECTION;
     int i;
 
     switch (g_TOBtlLuluLimitWin.state) {
-    case 0:
+    case LIMIT_IDLE:
         break;
-    case 1:
-        TOSeqStartSceneDrawContinue(2, g_TOBtlLuluLimitSeqBlulu);
+    case LIMIT_START:
+        TOSeqStartSceneDrawContinue(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqBlulu);
         g_TOBtlLuluLimitWin.state++;
         break;
-    case 2:
-        if (TOSeqCheckTermScene(2, g_TOBtlLuluLimitSeqBlulu) == 1) {
-            TOSeqStartScene(2, g_TOBtlLuluLimitSeqBlulu2);
+    case LIMIT_OPENING:
+        if (TOSeqCheckTermScene(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqBlulu) == 1) {
+            TOSeqStartScene(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqBlulu2);
             g_TOBtlLuluLimitWin.state++;
         }
         break;
-    case 3:
+    case LIMIT_READY:
         TOBtlStartLimitTimer();
         g_TOBtlLuluLimitWin.state++;
         break;
-    case 4:
+    case LIMIT_INPUT:
         if (TOBtlGetLimitTimerNowTime() <= 0.0f) {
-            g_TOBtlLuluLimitWin.state = 6;
+            g_TOBtlLuluLimitWin.state = FURY_REPORT;
             break;
         }
         for (i = 0; i < 2; i++) {
@@ -1146,22 +1157,22 @@ void TOBtlCtrlLuluLimitWindow(void)
             u8 stickY;
 
             if (i == 0) {
-                stickX = TkGetControlerAnalogHist(0, 0, 0, -1);
-                stickY = TkGetControlerAnalogHist(0, 0, 1, -1);
+                stickX = TkGetControlerAnalogHist(0, 0, OP_PAD_RIGHT_X, -1);
+                stickY = TkGetControlerAnalogHist(0, 0, OP_PAD_RIGHT_Y, -1);
             } else {
-                stickX = TkGetControlerAnalogHist(0, 0, 0, 0);
-                stickY = TkGetControlerAnalogHist(0, 0, 1, 0);
+                stickX = TkGetControlerAnalogHist(0, 0, OP_PAD_RIGHT_X, 0);
+                stickY = TkGetControlerAnalogHist(0, 0, OP_PAD_RIGHT_Y, 0);
             }
-            if (stickX >= 0xA0 && stickY < 0x60) {
-                dir = 4;
-            } else if (stickX >= 0xA0 && stickY >= 0xA0) {
-                dir = 5;
-            } else if (stickX < 0x60 && stickY >= 0xA0) {
-                dir = 6;
-            } else if (stickX < 0x60 && stickY < 0x60) {
-                dir = 7;
+            if (stickX >= FURY_STICK_HIGH && stickY < FURY_STICK_LOW) {
+                dir = FURY_UP_RIGHT;
+            } else if (stickX >= FURY_STICK_HIGH && stickY >= FURY_STICK_HIGH) {
+                dir = FURY_DOWN_RIGHT;
+            } else if (stickX < FURY_STICK_LOW && stickY >= FURY_STICK_HIGH) {
+                dir = FURY_DOWN_LEFT;
+            } else if (stickX < FURY_STICK_LOW && stickY < FURY_STICK_LOW) {
+                dir = FURY_UP_LEFT;
             }
-            if (dir != 0xFF) {
+            if (dir != FURY_NO_DIRECTION) {
                 if (g_TOBtlLuluLimitWin.seqCount == 0) {
                     g_TOBtlLuluLimitWin.seq[0] = dir;
                     g_TOBtlLuluLimitWin.seqCount++;
@@ -1170,14 +1181,14 @@ void TOBtlCtrlLuluLimitWindow(void)
                 }
             }
         }
-        if (g_TOBtlLuluLimitWin.seqCount >= 5) {
+        if (g_TOBtlLuluLimitWin.seqCount >= FURY_CYCLE) {
             s8 first = g_TOBtlLuluLimitWin.seq[0];
 
-            if (memcmp(g_TOBtlLuluLimitWin.seq, &clockwise.d[first - 4], 5) == 0
-                || memcmp(g_TOBtlLuluLimitWin.seq, &counterClockwise.d[7 - first], 5) == 0) {
-                TOSeqStartScene(2, g_TOBtlLuluLimitSeqBgoodl);
-                if (g_TOBtlLuluLimitWin.casts >= 0x10) {
-                    g_TOBtlLuluLimitWin.casts = 0x10;
+            if (memcmp(g_TOBtlLuluLimitWin.seq, &clockwise.d[first - FURY_UP_RIGHT], FURY_CYCLE) == 0
+                || memcmp(g_TOBtlLuluLimitWin.seq, &counterClockwise.d[FURY_UP_LEFT - first], FURY_CYCLE) == 0) {
+                TOSeqStartScene(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqBgoodl);
+                if (g_TOBtlLuluLimitWin.casts >= FURY_MAX_CASTS) {
+                    g_TOBtlLuluLimitWin.casts = FURY_MAX_CASTS;
                 } else {
                     g_TOBtlLuluLimitWin.turns++;
                     if (g_TOBtlLuluLimitWin.turns >= g_TOBtlLuluLimitThresholdTbl[g_TOBtlLuluLimitWin.casts]) {
@@ -1185,33 +1196,33 @@ void TOBtlCtrlLuluLimitWindow(void)
                     }
                 }
             }
-            memmove(g_TOBtlLuluLimitWin.seq, &g_TOBtlLuluLimitWin.seq[4], 0xC);
+            memmove(g_TOBtlLuluLimitWin.seq, &g_TOBtlLuluLimitWin.seq[FURY_CORNERS], sizeof(g_TOBtlLuluLimitWin.seq) - FURY_CORNERS);
             g_TOBtlLuluLimitWin.seqCount = 0;
         }
-        if (g_TOBtlLuluLimitWin.fill < (g_TOBtlLuluLimitWin.width / 16) * g_TOBtlLuluLimitWin.casts) {
-            g_TOBtlLuluLimitWin.fill += 3;
+        if (g_TOBtlLuluLimitWin.fill < (g_TOBtlLuluLimitWin.width / FURY_MAX_CASTS) * g_TOBtlLuluLimitWin.casts) {
+            g_TOBtlLuluLimitWin.fill += FURY_FILL_STEP;
         } else {
-            g_TOBtlLuluLimitWin.fill = (g_TOBtlLuluLimitWin.width / 16) * g_TOBtlLuluLimitWin.casts;
+            g_TOBtlLuluLimitWin.fill = (g_TOBtlLuluLimitWin.width / FURY_MAX_CASTS) * g_TOBtlLuluLimitWin.casts;
         }
         break;
-    case 5:
+    case FURY_UNUSED:
         break;
-    case 6:
+    case FURY_REPORT:
         TOBtlStopLimitTimer();
         TOBtlInitLimitTimer();
         MsMenuLimitSetRequest(BTL_LULU, g_TOBtlLuluLimitWin.casts, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
-        g_TOBtlLuluLimitWin.state = 7;
+        g_TOBtlLuluLimitWin.state = FURY_CLOSING;
         break;
-    case 7:
+    case FURY_CLOSING:
         g_TOBtlLuluLimitWin.state++;
         break;
-    case 8:
-        TOSeqStopScene(2, g_TOBtlLuluLimitSeqBlulu);
-        TOSeqStopScene(2, g_TOBtlLuluLimitSeqBlulu2);
+    case FURY_STOP_SCENE:
+        TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqBlulu);
+        TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlLuluLimitSeqBlulu2);
         g_TOBtlLuluLimitWin.state++;
         break;
-    case 9:
-        g_TOBtlLuluLimitWin.state = 0;
+    case FURY_RESET:
+        g_TOBtlLuluLimitWin.state = LIMIT_IDLE;
         break;
     }
 }
@@ -1222,21 +1233,21 @@ void TOBtlDrawLuluLimitWindow(void)
     u8 *text;
 
     switch (g_TOBtlLuluLimitWin.state) {
-    case 0:
-    case 1:
-    case 2:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
+    case LIMIT_IDLE:
+    case LIMIT_START:
+    case LIMIT_OPENING:
+    case FURY_UNUSED:
+    case FURY_REPORT:
+    case FURY_CLOSING:
+    case FURY_STOP_SCENE:
+    case FURY_RESET:
         break;
-    case 3:
-    case 4:
+    case LIMIT_READY:
+    case LIMIT_INPUT:
         TOMkpBtlLimitLuluMidareCounter(g_TOBtlLuluLimitWin.casts, g_TOBtlLuluLimitWin.countX, g_TOBtlLuluLimitWin.countY, 0x80808080);
         TODrawBoxXYWHC2FW(g_TOBtlLuluLimitWin.x, g_TOBtlLuluLimitWin.y, g_TOBtlLuluLimitWin.fill, 9, g_TOBtlLuluLimitWin.color0, g_TOBtlLuluLimitWin.color1, g_TOBtlLuluLimitWin.width);
         TOMkpShapeThreePartBar(g_TOBtlLuluLimitWin.x, g_TOBtlLuluLimitWin.y, g_TOBtlLuluLimitWin.width);
-        text = MsGetRomBtlText(0x3012, 0);
+        text = MsGetRomBtlText(LIMIT_LULU_PROMPT, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
         TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
         break;
@@ -1251,13 +1262,13 @@ void TOBtlOpenLuluLimitWindow(s32 commandId)
     NkzSetLuluLimitTbl(kind);
     g_TOBtlLuluLimitWin.casts = 1;
     g_TOBtlLuluLimitWin.turns = *g_TOBtlLuluLimitThresholdTbl;
-    g_TOBtlLuluLimitWin.fill = 3;
-    g_TOBtlLuluLimitWin.state = 1;
+    g_TOBtlLuluLimitWin.fill = FURY_FILL_STEP;
+    g_TOBtlLuluLimitWin.state = LIMIT_START;
 }
 
 void TOBtlCloseLuluLimitWindow(void)
 {
-    g_TOBtlLuluLimitWin.state = 7;
+    g_TOBtlLuluLimitWin.state = FURY_CLOSING;
 }
 
 /* Sixteen digits: the turns of the stick that each further cast needs. */
@@ -1265,7 +1276,7 @@ void TOBtlSetLuluLimitTbl(u8 *digits)
 {
     int i;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < FURY_MAX_CASTS; i++) {
         if (i == 0) {
             g_TOBtlLuluLimitThresholdTbl[0] = digits[0] - '0';
         } else {
@@ -1279,40 +1290,40 @@ void TOBtlSetLuluLimitTbl(u8 *digits)
 void TOBtlInitWakkaLimitWindow(void)
 {
     TOInitPadData();
-    TOSeqGetNum(2, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
+    TOSeqGetNum(TO_SEQ_BATTLE, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
     g_TOBtlWakkaLimitWinState = 0;
 }
 
 void TOBtlOpenWakkaLimitWindow(void)
 {
     TOBtlCloseSignWindow();
-    TOSeqStartSceneDrawContinue(2, g_TOBtlWakkaLimitSeqBwakk);
+    TOSeqStartSceneDrawContinue(TO_SEQ_BATTLE, g_TOBtlWakkaLimitSeqBwakk);
     g_TOBtlWakkaLimitWinState = 1;
 }
 
 void TOBtlCloseWakkaLimitWindow(void)
 {
-    TOSeqStopScene(2, g_TOBtlWakkaLimitSeqBwakk);
+    TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlWakkaLimitSeqBwakk);
     g_TOBtlWakkaLimitWinState = 0;
 }
 
 int TOBtlGetWakkaLimitWindowStatus(void)
 {
     if (g_TOBtlWakkaLimitWinState == 1) {
-        return TOSeqCheckTermScene(2, g_TOBtlWakkaLimitSeqBwakk);
+        return TOSeqCheckTermScene(TO_SEQ_BATTLE, g_TOBtlWakkaLimitSeqBwakk);
     }
     return 0;
 }
 
 void TOBtlStartWakkaSuccessAnm(void)
 {
-    TOSeqStartScene(2, g_TOBtlAuronLimitSeqBgood);
-    SndPlayClick(0x68);
+    TOSeqStartScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBgood);
+    SndPlayClick(TO_CLICK_OVERDRIVE_SUCCESS);
 }
 
 int TOBtlGetWakkaSuccessAnmStatus(void)
 {
-    return TOSeqCheckTermScene(2, g_TOBtlAuronLimitSeqBgood);
+    return TOSeqCheckTermScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBgood);
 }
 
 void TOBtlDrawWakkaLimitWindow(void)
@@ -1322,12 +1333,13 @@ void TOBtlDrawWakkaLimitWindow(void)
 
     if (g_TOBtlWakkaLimitWinState != 0) {
         TOTransTexture();
-        TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
-        TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, 0xF0000);
+        TOTransImageHL(TOGetBtlMenuTexAdrs(), TO_VRAM_BTL_MENU, SCE_GS_PSMT8, 0, 0, 256, 256);
+        TOSetPktBuffAdrs(TO_BUF_CMD_REC_ADDR, TO_BUF_CMD_REC_SIZE, TO_BUF_CMD_REC_KICK);
         TOOpenPktbuff();
-        TOSeqDraw(2, 4);
-        if (TOSeqGetSceneStatus(2, g_TOBtlWakkaLimitSeqBwakk) == 3) {
-            text = MsGetRomBtlText(0x3013, 0);
+        TOSeqDraw(TO_SEQ_BATTLE, 4);
+        /* TOSeqCtrl holds a looping scene in state 3 until TOSeqStopScene. */
+        if (TOSeqGetSceneStatus(TO_SEQ_BATTLE, g_TOBtlWakkaLimitSeqBwakk) == 3) {
+            text = MsGetRomBtlText(LIMIT_WAKKA_PROMPT, 0);
             _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
             TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
         }
