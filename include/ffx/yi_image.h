@@ -11,6 +11,7 @@
 #include "ffx/yi_scene_ext.h"
 #include "ffx/field_particle.h"
 #include "ffx/assert_funcs.h"
+#include "ffx/gs_psm.h"
 
 /* ---- yiImage resource manager (c_17EDC8, string "yiImage_loadTIM") ---- */
 typedef struct YiImage {
@@ -39,17 +40,6 @@ typedef struct YiImage {
     struct YiImage *next;
     u32 w174;
 } YiImage;
-
-/* GS pixel storage modes (libgraph names, see the SCE_GS_PSM* strings at 0x56CA78) */
-#define SCE_GS_PSMCT32  0x00
-#define SCE_GS_PSMCT24  0x01
-#define SCE_GS_PSMCT16  0x02
-#define SCE_GS_PSMCT16S 0x0A
-#define SCE_GS_PSMT8    0x13
-#define SCE_GS_PSMT4    0x14
-#define SCE_GS_PSMT8H   0x1B
-#define SCE_GS_PSMT4HL  0x24
-#define SCE_GS_PSMT4HH  0x2C
 
 int yiImageVramAlloc(Q3Res *r);
 int yiImageTakeLastPage(Q3Res *r, YiImage *img);

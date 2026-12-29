@@ -9,8 +9,25 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
+#include "ffx/gs_image.h"
+#include "ffx/gs_values.h"
+#include "ffx/atel_chr_cmd.h"
+#include "ffx/chr_fx_slot.h"
 
-void yiImage_GSSInit(int a, int mode)
+/* YI tracks texture memory in 32-bit words. A GS base pointer counts
+ * blocks of 64 words and a texture buffer width counts 64 pixels. */
+enum {
+    BP_SHIFT = 6, BP_WORDS = 1 << BP_SHIFT, TBW_PIXELS = 64,
+    PAGE_SIDE = 256, PAGE_PIXELS = PAGE_SIDE * PAGE_SIDE,
+    REGION0_END = 0xe0000, REGION1_BASE = 0xf0000, VRAM_END = 0x100000,
+    HIGH_BYTE_END = 0xb8000 >> BP_SHIFT,
+    RESERVE_SHIFT = 14, RESERVE_WORDS = 1 << RESERVE_SHIFT
+};
+enum { TIM2_MAGIC = 0x324d4954, TIM2_IMAGE_TYPE = 0x7f, TIM2_CLUT_TYPE = 0x1f };
+enum { TIM_INDEX4, TIM_INDEX8, TIM_RGB16, TIM_RGB24 };
+enum { IMAGE_TRANSPARENT = 1, IMAGE_ERROR = 2, IMAGE_UPLOADED = 0x10, IMAGE_HALF_WIDTH = 0x100 };
+
+void yiImage_GSSInit(int reservedBlocks, int mode)
 {
     switch (mode) {
     case 0:
@@ -37,34 +54,36 @@ void yiImage_GSSInit(int a, int mode)
         break;
     }
     g_YiVramRegion0Start = g_YiVramRegion0Next = 0xBC000;
-    g_YiVramRegion0Limit = 0xE0000 - (a << 14);
-    g_YiVramRegion1Start = g_YiVramRegion1Next = 0xF0000;
-    g_YiVramRegion1Limit = 0x100000;
+    g_YiVramRegion0Limit = REGION0_END - (reservedBlocks << RESERVE_SHIFT);
+    g_YiVramRegion1Start = g_YiVramRegion1Next = REGION1_BASE;
+    g_YiVramRegion1Limit = VRAM_END;
     g_YiPsmt4PageCache = 0xFFFFFFFF;
 }
 
-u32 yiImage_AllocVram(u32 bytes, s32 fmt)
+/* Indexed textures can overflow into the high byte of 32-bit pixels
+ * in regions 2 and 3. Each word then holds one index or one nibble. */
+u32 yiImage_AllocVram(u32 words, s32 fmt)
 {
-    s32 size = bytes;
-    s32 n = (size + 0x3F) / 64;
+    s32 size = words;
+    s32 blocks = (size + BP_WORDS - 1) / BP_WORDS;
 
-    size = n << 6;
+    size = blocks << BP_SHIFT;
     if (g_YiVramRegion0Next + size <= g_YiVramRegion0Limit) {
         u32 r = g_YiVramRegion0Next;
         g_YiVramRegion0Next = r + size;
-        return r >> 6;
+        return r >> BP_SHIFT;
     }
     if (g_YiVramRegion1Next + size <= g_YiVramRegion1Limit) {
         u32 r = g_YiVramRegion1Next;
         g_YiVramRegion1Next = r + size;
-        return r >> 6;
+        return r >> BP_SHIFT;
     }
     switch (fmt) {
     case SCE_GS_PSMT4:
-        size = n << 9;
+        size = blocks << (BP_SHIFT + 3);
         break;
     case SCE_GS_PSMT8:
-        size = n << 8;
+        size = blocks << (BP_SHIFT + 2);
         break;
     default:
         return 0xFFFFFFFF;
@@ -72,25 +91,25 @@ u32 yiImage_AllocVram(u32 bytes, s32 fmt)
     if (g_YiVramRegion3Next + size <= g_YiVramRegion3Limit) {
         u32 r = g_YiVramRegion3Next;
         g_YiVramRegion3Next = r + size;
-        return r >> 6;
+        return r >> BP_SHIFT;
     }
     if (g_YiVramRegion2Next + size <= g_YiVramRegion2Limit) {
         u32 r = g_YiVramRegion2Next;
         g_YiVramRegion2Next = r + size;
-        return r >> 6;
+        return r >> BP_SHIFT;
     }
     return 0xFFFFFFFF;
 }
 
 s32 yiVramIsRegion1PartlyUsed(void) {
-    if (g_YiVramRegion1Next != g_YiVramRegion1Limit && g_YiVramRegion1Next != 0xF0000) {
+    if (g_YiVramRegion1Next != g_YiVramRegion1Limit && g_YiVramRegion1Next != REGION1_BASE) {
         return 1;
     }
     return 0;
 }
 
-void yiVramSetLimit(s32 arg0) {
-    g_YiVramRegion0Limit = 0xE0000 - (arg0 << 0xE);
+void yiVramSetLimit(s32 reservedBlocks) {
+    g_YiVramRegion0Limit = REGION0_END - (reservedBlocks << RESERVE_SHIFT);
 }
 
 extern u32 g_YiClutBase;
@@ -108,18 +127,18 @@ void yiImage_printusemem(YiRenderWork *ctx) {
 
     total = (float)(u32)(g_YiVramRegion0Limit - g_YiVramRegion0Start);
     used = (float)(u32)(g_YiVramRegion0Next - g_YiVramRegion0Start);
-    printf(g_YiImageMemUseTexMFmt, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+    printf(g_YiImageMemUseTexMFmt, (used / total) * 100.0f, used / RESERVE_WORDS, total / RESERVE_WORDS);
 
     total = (float)(u32)(g_YiVramRegion1Limit - g_YiVramRegion1Start);
     used = (float)(u32)(g_YiVramRegion1Next - g_YiVramRegion1Start);
-    printf(g_YiImageMemUseTexLFmt, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+    printf(g_YiImageMemUseTexLFmt, (used / total) * 100.0f, used / RESERVE_WORDS, total / RESERVE_WORDS);
 
     if (g_YiVramRegion3Limit != g_YiVramRegion3Start) {
         total = (float)(u32)(g_YiVramRegion3Limit - g_YiVramRegion3Start);
         used = (float)(u32)(g_YiVramRegion3Next - g_YiVramRegion3Start);
         total *= 0.25f;
         used *= 0.25f;
-        printf(g_YiImageMemUseTexULFmt, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+        printf(g_YiImageMemUseTexULFmt, (used / total) * 100.0f, used / RESERVE_WORDS, total / RESERVE_WORDS);
     }
 
     total = (float)(u32)(g_YiVramRegion2Limit - g_YiVramRegion2Start);
@@ -127,7 +146,7 @@ void yiImage_printusemem(YiRenderWork *ctx) {
     total *= 0.25f;
     used *= 0.25f;
     ratio = used / total;
-    printf(g_YiImageMemUseTexUUFmt, (double)(ratio * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+    printf(g_YiImageMemUseTexUUFmt, ratio * 100.0f, used / RESERVE_WORDS, total / RESERVE_WORDS);
 
     if (g_YiLastAreaEnd != g_YiLastAreaStart) {
         total = (float)(u32)(g_YiLastAreaEnd - g_YiLastAreaStart);
@@ -135,7 +154,7 @@ void yiImage_printusemem(YiRenderWork *ctx) {
         total *= 0.25f;
         used *= 0.25f;
         ratio = used / total;
-        printf(g_YiImageMemUseTexEFmt, (double)(ratio * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+        printf(g_YiImageMemUseTexEFmt, ratio * 100.0f, used / RESERVE_WORDS, total / RESERVE_WORDS);
     }
 
     switch (ctx->mode) {
@@ -149,33 +168,34 @@ void yiImage_printusemem(YiRenderWork *ctx) {
         break;
     case 2:
         used = (float)yiClutAlloc_get256idx();
-        total = 72.0f;
+        total = YI_PALETTE_COUNT;
         ratio = used / total;
         break;
     case 3:
         used = (float)yiClutAlloc_get256idx();
-        total = 72.0f;
+        total = YI_PALETTE_COUNT;
         ratio = used / total;
         break;
     case 4:
         used = (float)yiClutAlloc_get256idx();
-        total = 72.0f;
+        total = YI_PALETTE_COUNT;
         ratio = used / total;
         break;
     }
-    printf(g_YiImageMemUseClutFmt, (double)(ratio * 100.0f), (double)used, (double)total);
+    printf(g_YiImageMemUseClutFmt, ratio * 100.0f, used, total);
 }
 
-s32 yiVramAlloc(s32 arg0) {
-    u32 temp_2 = g_YiVramRegion0Next;
-    u32 temp_3_2 = temp_2 + (((arg0 + 0x3F) / 64) << 6);
-    if ((u32) g_YiVramRegion0Limit >= temp_3_2) {
-        g_YiVramRegion0Next = temp_3_2;
-        return temp_2 >> 6;
+s32 yiVramAlloc(s32 words) {
+    u32 start = g_YiVramRegion0Next;
+    u32 end = start + (((words + BP_WORDS - 1) / BP_WORDS) << BP_SHIFT);
+    if (g_YiVramRegion0Limit >= end) {
+        g_YiVramRegion0Next = end;
+        return start >> BP_SHIFT;
     }
     return -1;
 }
 
+/* A pair of PSMT4 pages can share the high byte, HH first and HL second. */
 int yiImageVramAlloc(Q3Res *r) {
     switch (r->psm) {
     case SCE_GS_PSMT4:
@@ -184,25 +204,25 @@ int yiImageVramAlloc(Q3Res *r) {
             r->psm = SCE_GS_PSMT4HL;
             g_YiPsmt4PageCache = 0xFFFFFFFFU;
         } else {
-            r->bp = yiImage_AllocVram(0x2000, SCE_GS_PSMT4);
-            if ((u32)r->bp < 0x2E00) {
+            r->bp = yiImage_AllocVram(PAGE_PIXELS / 8, SCE_GS_PSMT4);
+            if (r->bp < HIGH_BYTE_END) {
                 r->psm = SCE_GS_PSMT4HH;
                 g_YiPsmt4PageCache = r->bp;
             }
         }
         break;
     case SCE_GS_PSMT8:
-        r->bp = yiImage_AllocVram(0x4000, SCE_GS_PSMT8);
-        if ((u32)r->bp < 0x2E00) {
+        r->bp = yiImage_AllocVram(PAGE_PIXELS / 4, SCE_GS_PSMT8);
+        if (r->bp < HIGH_BYTE_END) {
             r->psm = SCE_GS_PSMT8H;
         }
         break;
     case SCE_GS_PSMCT16:
-        r->bp = yiImage_AllocVram(0x8000, SCE_GS_PSMCT16);
+        r->bp = yiImage_AllocVram(PAGE_PIXELS / 2, SCE_GS_PSMCT16);
         break;
     case SCE_GS_PSMCT32:
     case SCE_GS_PSMCT24:
-        r->bp = yiImage_AllocVram(0x10000, SCE_GS_PSMCT32);
+        r->bp = yiImage_AllocVram(PAGE_PIXELS, SCE_GS_PSMCT32);
         break;
     }
     NO_RESULT;
@@ -210,35 +230,36 @@ int yiImageVramAlloc(Q3Res *r) {
 
 extern u8 g_YiLastAreaPsmt4Flag;
 
-int yiImageTakeLastPage(Q3Res *a, YiImage *b) {
-    u32 diff = (u32)(g_YiLastAreaEnd - g_YiLastAreaStart) >> 8;
+/* The final area can hold a short page with a full row of 256 pixels. */
+int yiImageTakeLastPage(Q3Res *page, YiImage *img) {
+    u32 rows = (u32)(g_YiLastAreaEnd - g_YiLastAreaStart) / PAGE_SIDE;
 
-    if (diff < b->h) {
+    if (rows < img->h) {
         return 0;
     }
     if (g_YiLastAreaNext == g_YiLastAreaStart) {
         g_YiLastAreaPsmt4Flag = 0;
-        switch (a->psm) {
+        switch (page->psm) {
         case SCE_GS_PSMT4:
             g_YiLastAreaPsmt4Flag = 1;
-            a->psm = SCE_GS_PSMT4HH;
+            page->psm = SCE_GS_PSMT4HH;
             break;
         case SCE_GS_PSMT8:
-            a->psm = SCE_GS_PSMT8H;
+            page->psm = SCE_GS_PSMT8H;
             break;
         default:
             return 0;
         }
-        a->h = diff;
-        a->bp = (u32)g_YiLastAreaStart >> 6;
+        page->h = rows;
+        page->bp = (u32)g_YiLastAreaStart >> BP_SHIFT;
         g_YiLastAreaNext = g_YiLastAreaEnd;
     } else {
         if (g_YiLastAreaPsmt4Flag != 0) {
-            switch (a->psm) {
+            switch (page->psm) {
             case SCE_GS_PSMT4:
-                a->psm = SCE_GS_PSMT4HL;
-                a->bp = (u32)g_YiLastAreaStart >> 6;
-                a->h = diff;
+                page->psm = SCE_GS_PSMT4HL;
+                page->bp = (u32)g_YiLastAreaStart >> BP_SHIFT;
+                page->h = rows;
                 g_YiLastAreaPsmt4Flag = 0;
                 return 1;
             }
@@ -248,15 +269,16 @@ int yiImageTakeLastPage(Q3Res *a, YiImage *b) {
     HOST_ONLY(return 1;) /* the caller tests $v0, which holds the page address: not zero */
 }
 
-void yiImage_SetClutRange(s32 arg0, s32 arg1) {
-    g_YiClutBase = g_YiClutNext = arg0;
-    g_YiClutEnd = arg1;
+void yiImage_SetClutRange(s32 start, s32 end) {
+    g_YiClutBase = g_YiClutNext = start;
+    g_YiClutEnd = end;
     g_YiClutCbp = 0;
     g_YiClutCsaCounter = 0;
 }
 
+/* Each 16-color palette occupies an 8x2 rectangle of a shared 16x16 CLUT. */
 int yiImage_AllocUploadClut(YiRenderWork *ctx, YiImage *d, void *clut) {
-    u8 buf[0x60];
+    GsLoadImage upload;
 
     switch (d->psm) {
     case SCE_GS_PSMT4:
@@ -270,7 +292,7 @@ int yiImage_AllocUploadClut(YiRenderWork *ctx, YiImage *d, void *clut) {
                     g_YiClutCbp = yiClutAlloc_get256(ctx->mode);
                 }
             } else {
-                g_YiClutCbp = yiImage_GSmallocclut(0x100);
+                g_YiClutCbp = yiImage_GSmallocclut(YI_PALETTE_COLORS);
             }
         }
         d->cbp = g_YiClutCbp;
@@ -280,30 +302,30 @@ int yiImage_AllocUploadClut(YiRenderWork *ctx, YiImage *d, void *clut) {
                 yiClutAlloc_copy16(ctx, clut, d->clutIndex, d->csa);
             }
         }
-        sceGsSetDefLoadImage(buf, d->cbp, 1, SCE_GS_PSMCT32, (d->csa & 1) << 3, (s16)((d->csa >> 1) << 1), 8, 2);
+        sceGsSetDefLoadImage(&upload, d->cbp, 1, SCE_GS_PSMCT32, (d->csa & 1) << 3, (d->csa >> 1) << 1, 8, 2);
         g_YiClutCsaCounter++;
-        if (g_YiClutCsaCounter >= 0x10) {
+        if (g_YiClutCsaCounter >= 16) {
             g_YiClutCsaCounter = 0;
         }
         break;
     case SCE_GS_PSMT8:
     case SCE_GS_PSMT8H:
         if (ctx->mode < 2) {
-            d->cbp = yiImage_GSmallocclut(0x100);
+            d->cbp = yiImage_GSmallocclut(YI_PALETTE_COLORS);
         } else if (ctx->mode < 5) {
             d->clutIndex = yiClutAlloc_get256idx();
             d->cbp = yiClutAlloc_get256(ctx->mode);
             yiClutAlloc_copy256(ctx, clut, d->clutIndex);
         }
         d->csa = 0;
-        sceGsSetDefLoadImage(buf, d->cbp, 1, SCE_GS_PSMCT32, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(&upload, d->cbp, 1, SCE_GS_PSMCT32, 0, 0, 16, 16);
         break;
     default:
         return 0;
     }
     FlushCache(0);
     sceGsSyncPath(0, 0);
-    sceGsExecLoadImage(buf, clut);
+    sceGsExecLoadImage(&upload, clut);
     NO_RESULT;
 }
 
@@ -311,10 +333,10 @@ u32 yiImage_GetClutNext(void) {
     return g_YiClutNext;
 }
 
-int yiImage_GSmallocclut(int n) {
+int yiImage_GSmallocclut(int colors) {
     u32 p = g_YiClutNext;
 
-    g_YiClutNext = p + ((u32)(n + 63) >> 6);
+    g_YiClutNext = p + ((u32)(colors + BP_WORDS - 1) >> BP_SHIFT);
     if (g_YiClutNext > g_YiClutEnd) {
         yiAssert(0, g_YiImageGsMallocImageAssertName, g_YiImageClutOverflowMsg);
     } else {
@@ -365,31 +387,44 @@ int yiIsPow2(int mask) {
     return 1;
 }
 
-int yiImage_SizeToRegionMask(int a) {
-    return a - 1;
+int yiImage_SizeToRegionMask(int pixels) {
+    return pixels - 1;
 }
 
-int yiImage_WidthToTbw(int a) {
-    int v = a / 64;
+int yiImage_WidthToTbw(int width) {
+    int tbw = width / TBW_PIXELS;
 
-    if (v <= 0) {
-        v = 1;
+    if (tbw <= 0) {
+        tbw = 1;
     }
-    return v;
+    return tbw;
 }
 
 void yiImage_BuildTexRegs(YiRenderWork *s, YiImage *img)
 {
+    enum { REGION_CLAMP = 2, REGION_REPEAT = 3 };
+
     if (img->psm == SCE_GS_PSMT4 || img->psm == SCE_GS_PSMT4HH || img->psm == SCE_GS_PSMT4HL) {
-        img->tex0 = (u64)img->bp | ((u64)img->tbw << 14) | ((u64)SCE_GS_PSMT8 << 20) | ((u64)yiLog2Ceil16(s->res[img->res].w) << 26) | ((u64)yiLog2Ceil16(s->res[img->res].h) << 30) | (1ULL << 34) | ((u64)img->cbp << 37) | (3ULL << 61);
-        img->tex0Indexed = (u64)img->bp | ((u64)img->tbw << 14) | ((u64)img->psm << 20) | ((u64)yiLog2Ceil16(s->res[img->res].w) << 26) | ((u64)yiLog2Ceil16(s->res[img->res].h) << 30) | (1ULL << 34) | ((u64)img->cbp << 37) | ((u64)img->csa << 56);
+        /* First load all 256 colors as PSMT8, then select the 16-color bank. */
+        img->tex0 = SCE_GS_SET_TEX0(img->bp, img->tbw, SCE_GS_PSMT8,
+                                   yiLog2Ceil16(s->res[img->res].w), yiLog2Ceil16(s->res[img->res].h),
+                                   1, 0, img->cbp, SCE_GS_PSMCT32, 0, 0, 3);
+        img->tex0Indexed = SCE_GS_SET_TEX0(img->bp, img->tbw, img->psm,
+                                          yiLog2Ceil16(s->res[img->res].w), yiLog2Ceil16(s->res[img->res].h),
+                                          1, 0, img->cbp, SCE_GS_PSMCT32, 0, img->csa, 0);
     } else {
-        img->tex0 = (u64)img->bp | ((u64)img->tbw << 14) | ((u64)img->psm << 20) | ((u64)yiLog2Ceil16(s->res[img->res].w) << 26) | ((u64)yiLog2Ceil16(s->res[img->res].h) << 30) | (1ULL << 34) | ((u64)img->cbp << 37) | (3ULL << 61);
+        img->tex0 = SCE_GS_SET_TEX0(img->bp, img->tbw, img->psm,
+                                   yiLog2Ceil16(s->res[img->res].w), yiLog2Ceil16(s->res[img->res].h),
+                                   1, 0, img->cbp, SCE_GS_PSMCT32, 0, 0, 3);
     }
-    img->regionRepeat = 0xFULL | ((u64)yiImage_SizeToRegionMask(img->w) << 4) | ((u64)(u32)img->x << 14) | ((u64)yiImage_SizeToRegionMask(img->h) << 24) | ((u64)(u32)img->y << 34);
-    img->regionClamp = 0xAULL | ((u64)(u32)img->x << 4) | ((u64)(u32)(img->x + img->w - 1) << 14) | ((u64)(u32)img->y << 24) | ((u64)(u32)(img->y + img->h - 1) << 34);
+    img->regionRepeat = SCE_GS_SET_CLAMP(REGION_REPEAT, REGION_REPEAT,
+                                         yiImage_SizeToRegionMask(img->w), (u32)img->x,
+                                         yiImage_SizeToRegionMask(img->h), (u32)img->y);
+    img->regionClamp = SCE_GS_SET_CLAMP(REGION_CLAMP, REGION_CLAMP, (u32)img->x, img->x + img->w - 1,
+                                        (u32)img->y, img->y + img->h - 1);
 }
 
+/* Try occupied pages with a compatible pixel format before allocating one. */
 int yiImageRman_entry(YiRenderWork *s, YiImage *img) {
     u32 i;
     u32 psm;
@@ -422,45 +457,45 @@ int yiImageRman_entry(YiRenderWork *s, YiImage *img) {
     }
     s->res[s->w9E7D8].used = 1;
     s->res[s->w9E7D8].psm = img->psm;
-    s->res[s->w9E7D8].tbw = 4;
+    s->res[s->w9E7D8].tbw = PAGE_SIDE / TBW_PIXELS;
     s->res[s->w9E7D8].w18 = 0;
     s->res[s->w9E7D8].list = 0;
-    s->res[s->w9E7D8].w = 256;
-    s->res[s->w9E7D8].h = 256;
+    s->res[s->w9E7D8].w = PAGE_SIDE;
+    s->res[s->w9E7D8].h = PAGE_SIDE;
     s->res[s->w9E7D8].list = img;
     switch (s->res[s->w9E7D8].psm) {
     default:
         yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageRmanColorModeMsg);
         return 0;
     case SCE_GS_PSMCT32: /* size is never used; it keeps one table entry per mode */
-        size = 256 * 256 * 4;
+        size = PAGE_PIXELS * 4;
         break;
     case SCE_GS_PSMCT24:
-        size = 256 * 256 * 3;
+        size = PAGE_PIXELS * 3;
         break;
     case SCE_GS_PSMCT16:
-        size = 256 * 256 * 2;
+        size = PAGE_PIXELS * 2;
         break;
     case SCE_GS_PSMT8:
-        size = 256 * 256;
+        size = PAGE_PIXELS;
         break;
     case SCE_GS_PSMT4:
-        size = 256 * 256 / 2;
+        size = PAGE_PIXELS / 2;
         break;
     }
     yiImageVramAlloc(&s->res[s->w9E7D8]);
-        if (s->res[s->w9E7D8].bp == -1 && !yiImageTakeLastPage(&s->res[s->w9E7D8], img)) {
-            yiImage_dumpall(s);
-            yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageGsMemOverflowFmt, img->w, img->h, img->name);
-        }
-        img->bp = s->res[s->w9E7D8].bp;
-        img->tbw = s->res[s->w9E7D8].tbw;
-        img->psm = s->res[s->w9E7D8].psm;
-        img->y = 0;
-        img->x = 0;
-        img->res = s->w9E7D8;
-        s->w9E7D8++;
-        return 1;
+    if (s->res[s->w9E7D8].bp == -1 && !yiImageTakeLastPage(&s->res[s->w9E7D8], img)) {
+        yiImage_dumpall(s);
+        yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageGsMemOverflowFmt, img->w, img->h, img->name);
+    }
+    img->bp = s->res[s->w9E7D8].bp;
+    img->tbw = s->res[s->w9E7D8].tbw;
+    img->psm = s->res[s->w9E7D8].psm;
+    img->y = 0;
+    img->x = 0;
+    img->res = s->w9E7D8;
+    s->w9E7D8++;
+    return 1;
 }
 
 int yiPow2Ceil(int a) {
@@ -474,17 +509,18 @@ int yiPow2Ceil(int a) {
     return 0;
 }
 
+/* Allocate an exclusive power-of-two page for a buffer-aligned image. */
 int yiImageRman_foecrentry(YiRenderWork *s, YiImage *img) {
     int w;
     int h;
     int size;
 
-    if (img->w < 64 || (img->w & 63)) {
+    if (img->w < TBW_PIXELS || (img->w & (TBW_PIXELS - 1))) {
         return -1;
     }
     s->res[s->w9E7D8].used = 1;
     s->res[s->w9E7D8].psm = img->psm;
-    s->res[s->w9E7D8].tbw = yiPow2Ceil(img->w) / 64;
+    s->res[s->w9E7D8].tbw = yiPow2Ceil(img->w) / TBW_PIXELS;
     s->res[s->w9E7D8].w18 = 0;
     s->res[s->w9E7D8].list = 0;
     w = s->res[s->w9E7D8].w = yiPow2Ceil(img->w);
@@ -561,6 +597,7 @@ int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img) {
     return p == 0;
 }
 
+/* Check each neighbor's four edges, then both bottom corners of the page. */
 int yiImageRman_serch(YiRenderWork *s, Q3Res *r, YiImage *img) {
     YiImage *p;
 
@@ -609,12 +646,12 @@ int yiImage_dumpall(YiRenderWork *s) {
                 break;
             }
         }
-        printf(g_YiImageDumpModeFmt, g_YiPsmNameTable[k].name, s->res[i].bp << 6);
+        printf(g_YiImageDumpModeFmt, g_YiPsmNameTable[k].name, s->res[i].bp << BP_SHIFT);
         used = 0;
         for (img = s->res[i].list; img != 0; img = img->next) {
             printf(g_YiImageDumpNameFmt, img->name);
             printf(g_YiImageDumpRectFmt, img->x, img->y, img->w, img->h);
-            printf(g_YiImageDumpClutFmt, img->cbp << 6, img->csa);
+            printf(g_YiImageDumpClutFmt, img->cbp << BP_SHIFT, img->csa);
             used += img->w * img->h;
         }
         total = s->res[i].w * s->res[i].h;
@@ -650,7 +687,7 @@ u32 yiImage_readonlyTIM2(void *unused, char *name, YiImage *img)
     sprintf(path, g_YiImageHostPathFmt, name);
     fd = sceOpen(path, 1);
     if (fd < 0) {
-        img->flags |= 2;
+        img->flags |= IMAGE_ERROR;
         yiAssert(0, g_YiImageLoadTimAssertName, g_YiImageFileMissingFmt, path);
         return 0xFFFFFFFFU;
     }
@@ -665,37 +702,39 @@ u32 yiImage_readonlyTIM2(void *unused, char *name, YiImage *img)
             sceRead(fd, img->texData, tim.pic.imageSize);
         }
         {
-            register u32 *psmTbl __asm__("$4") = g_YiTim2ImagePsmTable; /* DEBT(REG): match $a0/$v1 allocation */
+            /* Direct indexing exchanges the table and image width registers
+             * and changes the following CLUT test. */
+            register u32 *psmTbl __asm__("$4") = g_YiTim2ImagePsmTable;
 
             img->w = tim.pic.width;
             img->h = tim.pic.height;
-            img->psm = psmTbl[tim.pic.imageType & 0x7F];
+            img->psm = psmTbl[tim.pic.imageType & TIM2_IMAGE_TYPE];
         }
-        if ((tim.pic.clutType & 0x1F) != 0) {
+        if ((tim.pic.clutType & TIM2_CLUT_TYPE) != 0) {
             img->clutFlag = 1;
-            img->clutPsm = g_YiTim2ClutPsmTable[tim.pic.clutType & 0x1F];
+            img->clutPsm = g_YiTim2ClutPsmTable[tim.pic.clutType & TIM2_CLUT_TYPE];
             if (tim.pic.clutSize != 0) {
                 img->clutData = yiMalloc(tim.pic.clutSize);
                 clut = img->clutData;
                 sceRead(fd, clut, tim.pic.clutSize);
             }
             if (img->clutPsm != SCE_GS_PSMCT32) {
-                img->flags |= 2;
+                img->flags |= IMAGE_ERROR;
                 yiAssert(0, g_YiImageLoadTim2AssertNameB, g_YiImageTim2ClutModeMsg);
             }
             switch (img->psm) {
             case SCE_GS_PSMT4:
-                for (i = 0; i < 0x10; i++) {
+                for (i = 0; i < 16; i++) {
                     if (clut[i * 4 + 3] == 0) {
-                        img->flags |= 1;
+                        img->flags |= IMAGE_TRANSPARENT;
                         break;
                     }
                 }
                 break;
             case SCE_GS_PSMT8:
-                for (i = 0; i < 0x100; i++) {
+                for (i = 0; i < YI_PALETTE_COLORS; i++) {
                     if (clut[i * 4 + 3] == 0) {
-                        img->flags |= 1;
+                        img->flags |= IMAGE_TRANSPARENT;
                         break;
                     }
                 }
@@ -724,24 +763,26 @@ typedef struct {
     u8 a;
 } YiTimRgba;
 
+/* The reader extracts the color mode and CLUT flag from a single
+ * doubleword load. Reading the flags as a separate word loses that load. */
 typedef struct {
-    u32 id;
-    u32 pmode : 3;
-    u32 cf : 1;
-    u32 pad : 28;
+    u32 magic;
+    u32 colorMode : 3;
+    u32 hasClut : 1;
+    u32 reserved : 28;
 } YiTimHdr;
 
-extern YiTimRgba g_YiTimClutWork[256];
+extern YiTimRgba g_YiTimClutWork[YI_PALETTE_COLORS];
 extern char g_YiImageLoadTim1AssertName[];
 extern char g_YiImageTim1ColorModeMsg[];
 
 u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
 {
     YiTimHdr hdr;
-    u8 clutHdr[0x10];
-    u8 imgHdr[0x10];
+    ChrTimBlock clutHdr;
+    ChrTimBlock imgHdr;
     char path[0x100];
-    YiTimColor clutBuf[0x100];
+    YiTimColor clutBuf[YI_PALETTE_COLORS];
     YiTimRgba tmp[8];
     int fd;
     int clutSize HOST_ONLY(= 0); /* not set in the original when the file has no palette */
@@ -754,19 +795,19 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
     sprintf(path, g_YiImageHostPathFmt, name);
     fd = sceOpen(path, 1);
     if (fd < 0) {
-        img->flags |= 2;
+        img->flags |= IMAGE_ERROR;
         yiAssert(0, g_YiImageLoadTimAssertName, g_YiImageFileMissingFmt, path);
         return 0xFFFFFFFFU;
     }
-    sceRead(fd, &hdr, 8);
-    if (hdr.id == 0x324D4954) {
+    sceRead(fd, &hdr, sizeof(hdr));
+    if (hdr.magic == TIM2_MAGIC) {
         sceClose(fd);
         return 0xFFFFFFFFU;
     }
-    if (hdr.cf == 1) {
-        sceRead(fd, clutHdr, 0xC);
+    if (hdr.hasClut == 1) {
+        sceRead(fd, &clutHdr, sizeof(clutHdr));
         FlushCache(0);
-        clutSize = *(s32 *)clutHdr - 0xC;
+        clutSize = clutHdr.bytes - sizeof(clutHdr);
         sceRead(fd, clutBuf, clutSize);
         FlushCache(0);
         for (i = 0; i < clutSize / 2; i++) {
@@ -775,11 +816,12 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
             g_YiTimClutWork[i].b = clutBuf[i].b << 3;
             if (clutBuf[i].a == 1) {
                 g_YiTimClutWork[i].a = 0;
-                img->flags |= 1;
+                img->flags |= IMAGE_TRANSPARENT;
             } else {
                 g_YiTimClutWork[i].a = 0x80;
             }
         }
+        /* Swap the two middle groups of eight colors in each 32-color GS block. */
         for (i = 0; i < clutSize / 64; i++) {
             for (j = 0; j < 8; j++) {
                 tmp[j] = g_YiTimClutWork[i * 32 + 8 + j];
@@ -795,26 +837,27 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
     allocSize = clutSize * 2;
     img->clutData = yiMalloc(allocSize);
     memcpy(img->clutData, g_YiTimClutWork, allocSize);
-    sceRead(fd, imgHdr, 0xC);
-    imgSize = *(s32 *)imgHdr - 0xC;
+    sceRead(fd, &imgHdr, sizeof(imgHdr));
+    imgSize = imgHdr.bytes - sizeof(imgHdr);
     img->texData = yiMalloc(imgSize);
     sceRead(fd, img->texData, imgSize);
     sceClose(fd);
-    img->w = *(u16 *)(imgHdr + 8);
-    img->h = *(u16 *)(imgHdr + 10);
-    switch (hdr.pmode) {
-    case 0:
+    /* A TIM scanline is measured in 16-bit words. */
+    img->w = (u16)imgHdr.rect.widthWords;
+    img->h = imgHdr.rect.height;
+    switch (hdr.colorMode) {
+    case TIM_INDEX4:
         img->psm = SCE_GS_PSMT4;
         img->w *= 4;
         break;
-    case 1:
+    case TIM_INDEX8:
         img->psm = SCE_GS_PSMT8;
         img->w *= 2;
         break;
-    case 2:
+    case TIM_RGB16:
         img->psm = SCE_GS_PSMCT16;
         break;
-    case 3:
+    case TIM_RGB24:
         img->psm = SCE_GS_PSMCT24;
         img->w = (img->w / 3) * 2;
         break;
@@ -831,40 +874,40 @@ extern char g_YiImageAllocErrorMsg[];
 /* Reads no file: uploads an image that is already in memory, and its CLUT, into a shared GS page. */
 int yiImage_readonlyTIM1(YiRenderWork *s, YiImage *img)
 {
-    u8 buf[0x60];
+    GsLoadImage upload;
 
     if (!yiImageRman_entry(s, img)) {
-        img->flags |= 2;
+        img->flags |= IMAGE_ERROR;
         yiAssert(0, g_YiImageReadTim2AssertName, g_YiImageAllocErrorMsg);
         return -1;
     }
-    sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
+    sceGsSetDefLoadImage(&upload, img->bp, img->tbw, img->psm, img->x, img->y, img->w, img->h);
     FlushCache(0);
     sceGsSyncPath(0, 0);
-    sceGsExecLoadImage(buf, img->texData);
+    sceGsExecLoadImage(&upload, img->texData);
     yiImage_AllocUploadClut(s, img, img->clutData);
     sceGsSyncPath(0, 0);
     yiImage_BuildTexRegs(s, img);
-    img->flags |= 0x10;
+    img->flags |= IMAGE_UPLOADED;
     return 0;
 }
 
 int yiImage_Upload(YiRenderWork *s, YiImage *img)
 {
-    u8 buf[0x60];
+    GsLoadImage upload;
 
     if (!yiImageRman_foecrentry(s, img)) {
-        img->flags |= 2;
+        img->flags |= IMAGE_ERROR;
         yiAssert(0, g_YiImageReadTim2AssertName, g_YiImageAllocErrorMsg);
         return -1;
     }
-    sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
+    sceGsSetDefLoadImage(&upload, img->bp, img->tbw, img->psm, img->x, img->y, img->w, img->h);
     FlushCache(0);
     sceGsSyncPath(0, 0);
-    sceGsExecLoadImage(buf, img->texData);
+    sceGsExecLoadImage(&upload, img->texData);
     yiImage_AllocUploadClut(s, img, img->clutData);
     yiImage_BuildTexRegs(s, img);
-    img->flags |= 0x10;
+    img->flags |= IMAGE_UPLOADED;
     return 0;
 }
 
@@ -944,7 +987,7 @@ void yiImage_PackHalfWidth(YiRenderWork *s, YiImage *img)
     yiFree(img->texData);
     img->texData = buf;
     img->w /= 2;
-    img->flags |= 0x100;
+    img->flags |= IMAGE_HALF_WIDTH;
 }
 
 void func_00180520(void)
@@ -961,7 +1004,7 @@ int yiImage_UploadByRefCount(YiRenderWork *s)
     for (i = 0; i < s->imageCount; i++) {
         max_val = 0;
         for (j = 0; j < s->imageCount; j++) {
-            if (!(s->images[j].flags & 0x10)) {
+            if (!(s->images[j].flags & IMAGE_UPLOADED)) {
                 if (max_val < s->images[j].referenceCount) {
                     max_val = s->images[j].referenceCount;
                     best_idx = j;
@@ -1001,10 +1044,10 @@ YiPsmName g_YiPsmNameTable[] PAL_DATA("yi_psm_names") = {
     { D_0056CAD8, SCE_GS_PSMT8H },
     { D_0056CAC8, SCE_GS_PSMT4HL },
     { D_0056CAB8, SCE_GS_PSMT4HH },
-    { D_0056CAA8, 0x30 }, /* PSMZ32 */
-    { D_0056CA98, 0x31 }, /* PSMZ24 */
-    { D_0056CA88, 0x32 }, /* PSMZ16 */
-    { D_0056CA78, 0x3a }, /* PSMZ16S */
+    { D_0056CAA8, SCE_GS_PSMZ32 },
+    { D_0056CA98, SCE_GS_PSMZ24 },
+    { D_0056CA88, SCE_GS_PSMZ16 },
+    { D_0056CA78, SCE_GS_PSMZ16S },
     { 0, 0xff }
 };
 #endif
