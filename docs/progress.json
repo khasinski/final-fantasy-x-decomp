@@ -2,7 +2,7 @@
   "quality": {
     "debt_markers": {
       "ALIAS": 1,
-      "CAST": 61,
+      "CAST": 63,
       "FAKE": 104,
       "GOTO": 194,
       "NAME": 15,
@@ -316,7 +316,7 @@
         "asm_register_pin": 1
       },
       "overlays/group11/09311_sinspawn_echuilles_death": {
-        "pointer_literal": 10
+        "pointer_literal": 8
       },
       "overlays/group11/09313_gatling_gun": {
         "data_names": 2
@@ -842,12 +842,12 @@
       "overlays/shared/draw/model": {},
       "overlays/shared/draw/overlay": {},
       "overlays/shared/draw/packet": {
-        "pointer_literal": 2
+        "pointer_literal": 4
       },
       "overlays/shared/draw/screen": {
         "func_names": 2,
         "offset_deref": 1,
-        "pointer_literal": 4
+        "pointer_literal": 1
       },
       "overlays/shared/ego": {
         "data_names": 1,
@@ -1167,7 +1167,7 @@
       "goto": 733,
       "offset_deref": 128,
       "phi": 0,
-      "pointer_literal": 77,
+      "pointer_literal": 74,
       "pointer_mmio": 298,
       "pointer_null": 42,
       "temp": 0,

@@ -753,3 +753,61 @@ Scripts set the flags of a battle actor, and the scripts use more bits than
 the code here reads. `enum BtlChrFlag` lists only the bits with a known effect.
 The guide map has a setter for bit 3 of its flags, but that file never reads
 the bit, so it has no name.
+
+## Overlay batch 1 · Shared effect code
+
+From `dbdb0086a2`, 156 files. The count is of fields named after their offset.
+
+| Directory under overlays | Files | Offset field uses | Finding or constraint |
+|---|---:|---:|---|
+| group11/09114_ixion_summon | 3 | 32 → 7 | Names of the shared transform and emitter fields. |
+| group11/09190_holy | 1 | 18 → 17 | Names of the shared transform and emitter fields. |
+| group11/09196_anima_summon | 3 | 4 → 0 | Names of the shared transform and emitter fields. |
+| group11/09199_thors_hammer | 6 | 46 → 21 | Shot values of the camera, emitter. |
+| group11/09203_ixion_dismiss | 1 | 1 → 0 | Names of the shared transform and emitter fields. |
+| group11/09208_thors_hammer | 2 | 36 → 1 | Shot values of the camera. |
+| group11/09230_blast_punch | 4 | 28 → 9 | Names of the shared transform and emitter fields. |
+| group11/09245_heave | 1 | 1 → 0 | Names of the shared transform and emitter fields. |
+| group11/09246_tail | 1 | 1 → 0 | Names of the shared transform and emitter fields. |
+| group11/09247_meteor | 5 | 62 → 0 | Rock on its way to the ground. |
+| group11/09311_sinspawn_echuilles_death | 1 | 68 → 7 | Refraction mesh with the packet macros. |
+| group11/09335_red_distortion_ring | 1 | 15 → 0 | Resident script types. |
+| group11/09341 | 3 | 34 → 20 | Names of the shared transform and emitter fields. |
+| group11/09354_anima_dismiss | 1 | 1 → 0 | Names of the shared transform and emitter fields. |
+| group11/09361_cross_cleave | 1 | 2 → 1 | Names of the shared transform and emitter fields. |
+| group11/09431_total_annihilation | 15 | 68 → 45 | Shake, emitters. |
+| group11/09432_drifting_sparks | 2 | 1 → 0 | Names of the shared transform and emitter fields. |
+| group11/09468_sunburst | 1 | 1 → 0 | Names of the shared transform and emitter fields. |
+| group11/09470_vitality | 1 | 7 → 5 | Names of the shared transform and emitter fields. |
+| group11/09526_jecht_beam | 2 | 25 → 0 | Names of the shared transform and emitter fields. |
+| group11/09556_razzia | 5 | 31 → 2 | Names of the shared transform and emitter fields. |
+| group11/09558_passado | 4 | 6 → 2 | Names of the shared transform and emitter fields. |
+| group11/09614_enemy_ixion_summon | 2 | 18 → 1 | Names of the shared transform and emitter fields. |
+| group11/09621_ultimate_jecht_shot | 6 | 8 → 0 | Names of the shared transform and emitter fields. |
+| group11/09622_power_wave | 1 | 3 → 1 | Names of the shared transform and emitter fields. |
+| group11/09629_draw_sword | 1 | 4 → 1 | Names of the shared transform and emitter fields. |
+| group11/09641_ixion_summon_short | 1 | 4 → 0 | Names of the shared transform and emitter fields. |
+| group11/09653_thors_hammer_short | 2 | 2 → 1 | Names of the shared transform and emitter fields. |
+| group11/09657_thors_hammer_underwater | 2 | 2 → 1 | Names of the shared transform and emitter fields. |
+| group11/09689_seymour_omnis_death | 2 | 2 → 0 | Names of the shared transform and emitter fields. |
+| group11/09693_power_wave | 3 | 12 → 1 | Names of the shared transform and emitter fields. |
+| shared/draw | 17 | 113 → 17 | Screen copy packet as a shared set of macros; edges, dome, orbit particles, faded triangles. |
+| shared/ego/camera | 4 | 37 → 0 | Shake with its start and range. |
+| shared/ego/character | 7 | 84 → 1 | `EgoChrFlag` and the fields of the character controller. |
+| shared/ego/draw | 1 | 2 → 1 | Names of the shared transform and emitter fields. |
+| shared/ego/math | 9 | 77 → 2 | Names of the shared transform and emitter fields. |
+| shared/ego/particle | 6 | 33 → 0 | One emitter type in place of three. |
+| shared/ego/sound | 1 | 4 → 3 | Names of the shared transform and emitter fields. |
+| shared/math | 1 | 6 → 0 | Names of the shared transform and emitter fields. |
+| shared/script | 11 | 46 → 0 | The private copies of the script types are gone. |
+| Other directories | 15 | – | Follow the renamed declarations. |
+| Total | 156 | 955 → 177 | |
+
+The effect library had three private copies of the types of a script thread and
+its slot. In one of them the parameter vector was called the position and the
+position was called the rotation. The code now uses `ScriptThread`, `ScriptSub`
+and `OpusPool` from the resident headers.
+
+Two places keep a cast, marked `DEBT(CAST)`, and the dome renderer keeps local
+views of the types: ee-gcc 2.9 puts an access through a union member in alias
+set 0, which changes the order of the loads and stores around it.
