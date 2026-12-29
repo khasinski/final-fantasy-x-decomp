@@ -97,7 +97,7 @@ void Yn_SeaResetMatrix(void)
     sceVu0UnitMatrix(&g_YnSeaMatrix);
 }
 
-struct W3Whole *Yn_SeaGetMatrix(void)
+Matrix4 *Yn_SeaGetMatrix(void)
 {
     return &g_YnSeaMatrix;
 }

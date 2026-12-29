@@ -358,7 +358,7 @@ extern SqsMusicHeader g_TkSqsMusicHeader;
 extern u8 g_TkFFXConfig[];
 extern AtelRumbleBank g_TkCommonVibrate;
 extern s32 g_TkSqsMusicHeaderSize;
-extern struct W3Whole g_YnSeaMatrix; /* sea matrix of Yn_SeaSetMatrix, Yn_SeaResetMatrix and Yn_SeaGetMatrix */
+extern Matrix4 g_YnSeaMatrix; /* sea matrix of Yn_SeaSetMatrix, Yn_SeaResetMatrix and Yn_SeaGetMatrix */
 extern s32 g_MsDebugBattleLabel;
 extern s32 g_BtlMonScriptBinCount;
 extern BattleSoundBank *g_MsBtlReadSoundBank;

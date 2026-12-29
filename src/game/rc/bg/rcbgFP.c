@@ -584,7 +584,7 @@ void rcbgFPm565Proc001(void) {
     Matrix4 orientation;
     Slot80 *mng;
     ParticleAttachment *obj;
-    W3Whole *sea;
+    Matrix4 *sea;
     YanagiGridWork *grid;
     YanagiSimulationWork *simulation;
     FieldParticleEntry *e;

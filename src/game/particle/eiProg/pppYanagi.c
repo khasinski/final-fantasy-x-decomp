@@ -53,7 +53,7 @@ void prcPacketDataDrawPtr(const void *chain)
     sceDmaSync(h, 0, 0);
 }
 
-void ScreenProjection(struct W3Whole *arg0) {
+void ScreenProjection(Matrix4 *arg0) {
     float temp_f20;
     float temp_f20_2;
     float temp_f21;
@@ -1575,8 +1575,8 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     float col[4];
     s32 iv4[4];
     s32 iv0[4];
-    struct W3Whole m1;
-    struct W3Whole m2;
+    Matrix4 m1;
+    Matrix4 m2;
     ParticleGifPacket pkt;
     YanagiStreak *p;
     s16 *c;

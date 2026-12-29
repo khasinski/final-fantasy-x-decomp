@@ -670,7 +670,7 @@ void Yn_SeaSetPos(float *a);
 float *Yn_SeaGetPos(void);
 void Yn_SeaSetMatrix(void *a);
 void Yn_SeaResetMatrix(void);
-struct W3Whole *Yn_SeaGetMatrix(void);
+Matrix4 *Yn_SeaGetMatrix(void);
 void Yn_SeaSetUvSpd(float x, float y);
 float *Yn_SeaGetUvSpd(void);
 void Yn_SeaWaveOn(void);

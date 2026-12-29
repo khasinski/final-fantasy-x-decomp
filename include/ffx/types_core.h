@@ -27,10 +27,6 @@ typedef struct Pt16 {
     u16 x, y;
 } Pt16;
 
-typedef struct W3Whole {
-    float m[4][4];
-} W3Whole;
-
 /* Saved by ATEL. Stopping playback may retain the decoded movie allocation. */
 enum AtelMovieState {
     ATEL_MOVIE_IDLE = 0,
