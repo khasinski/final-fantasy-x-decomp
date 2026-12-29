@@ -25,7 +25,7 @@ void MsRotMatrixZ(void *dst, void *src, float a);
 void MsApplyMatrix(void *dst, void *mat, void *src);
 void MsAddPoint(float *dst, float *a, float *b);
 struct Chr;
-int MsGetNextCTB(BtlChr *c, int a, int b, int d);
+int MsGetNextCTB(BtlChr *c, int rank, int haste, int slow);
 void MsUseChrMpLimit(int id);
 void MsCheckLimitUp(int id, BtlChr *c);
 int MsCheckStatusAfterInput(void);
@@ -84,7 +84,7 @@ extern char g_MsCommandCueRegistFmt[], g_MsCommandCueInsertFmt[], g_MsCommandCue
 extern char g_MsInputCueRegistFmt[], g_MsInputCueInsertFmt[], g_MsInputCueDeleteFmt[];
 #endif
 
-int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c)
+int MsRegistCommandCue(int id, BattleCommand *p, int kind, int priority, int sub)
 {
     int n = btl.commandQueue.count;
     if (n < 0x3E) {
@@ -92,18 +92,18 @@ int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c)
         BattleCommand *e = &btl.commandQueue.entries[n];
         ch->commandCueCount++;
         *e = *p;
-        e->priority = b;
-        e->sub = c;
+        e->priority = priority;
+        e->sub = sub;
         e->cueState = 0;
         e->actionIndex = 0;
         e->reflectStep = 0;
-        e->actionKind = a;
+        e->actionKind = kind;
         e->id = id;
         MsUseItem(id, p, -1);
         btl.commandQueue.count = n + 1;
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
-            printf(g_MsCommandCueRegistFmt, id, c, n, btl.commandQueue.count);
+            printf(g_MsCommandCueRegistFmt, id, sub, n, btl.commandQueue.count);
         }
 #endif
         return -1;
@@ -111,27 +111,29 @@ int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c)
     return 0;
 }
 
-int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int e)
+/* Start after the specified actor or at the first ready entry. Prioritized
+ * commands then skip earlier priorities before opening a slot. */
+int MsInsertCommandCue(int id, BattleCommand *p, int kind, int priority, int sub, int state, int afterId)
 {
     int n = btl.commandQueue.count;
     if (n < 0x3E) {
-        int found = 1;
+        int findReady = 1;
         int pos = 0;
         int i;
         BtlChr *ch;
         BattleCommand *ent;
 
-        if (MsBtlChrNumCheck(e) != 0) {
-            pos = MsGetChr(e)->commandCueIndex;
+        if (MsBtlChrNumCheck(afterId) != 0) {
+            pos = MsGetChr(afterId)->commandCueIndex;
             if (pos != 0xFF) {
                 ent = &btl.commandQueue.entries[pos];
-                if (ent->id == e) {
+                if (ent->id == afterId) {
                     pos++;
-                    found = 0;
+                    findReady = 0;
                 }
             }
         }
-        if (found != 0) {
+        if (findReady != 0) {
             ent = g_BtlCommandCue.entries;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
@@ -141,10 +143,10 @@ int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int
                 }
             }
         }
-        if ((b & 0xF0) != 0) {
+        if ((priority & 0xF0) != 0) {
             ent = &g_BtlCommandCue.entries[pos];
             for (i = pos; i < n; i++, ent++) {
-                if ((ent->priority & 0xF0) == 0 || ent->priority > b) {
+                if ((ent->priority & 0xF0) == 0 || ent->priority > priority) {
                     pos = i;
                     break;
                 }
@@ -163,18 +165,18 @@ int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int
         ch->commandCueCount++;
         ent = &g_BtlCommandCue.entries[pos];
         *ent = *(BattleCommand *)p;
-        ent->priority = b;
-        ent->sub = c;
-        ent->cueState = d;
+        ent->priority = priority;
+        ent->sub = sub;
+        ent->cueState = state;
         ent->actionIndex = 0;
         ent->reflectStep = 0;
-        ent->actionKind = a;
+        ent->actionKind = kind;
         ent->id = id;
         MsUseItem(id, (BattleCommand *)p, -1);
         btl.commandQueue.count = n + 1;
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
-            printf(g_MsCommandCueInsertFmt, id, c, n, btl.commandQueue.count, pos);
+            printf(g_MsCommandCueInsertFmt, id, sub, n, btl.commandQueue.count, pos);
         }
 #endif
         return -1;
@@ -190,7 +192,7 @@ BattleCommand *MsGetCommandCue(void)
     return 0;
 }
 
-int MsDeleteCommandCue(int id, int idx, int flag)
+int MsDeleteCommandCue(int id, int idx, int keepCurrent)
 {
 #ifdef FFX_TARGET_SEP28
     BattleCommandQueue *tbl = &btl.commandQueue;
@@ -207,7 +209,7 @@ int MsDeleteCommandCue(int id, int idx, int flag)
     if (n > 0 && idx != 0xFF) {
         chr = MsGetChr(id);
         for (i = 0, dst = 0, deleted = 0; i < n; i++) {
-            if (i == idx && tbl->entries[i].id == id && (i != chr->commandCueIndex || flag == 0)) {
+            if (i == idx && tbl->entries[i].id == id && (i != chr->commandCueIndex || keepCurrent == 0)) {
                 if (i == chr->commandCueIndex) {
                     chr->commandCueIndex = 0xFF;
                 }
@@ -245,11 +247,11 @@ int MsDeleteCommandCue(int id, int idx, int flag)
     return 0;
 }
 
-int MsCleanCommandCue(int a, int b) {
+int MsCleanCommandCue(int id, int keepCurrent) {
     int sum = 0;
     int i;
     for (i = g_BtlCommandCueCount - 1; i >= 0; i--) {
-        sum += MsDeleteCommandCue(a, i, b);
+        sum += MsDeleteCommandCue(id, i, keepCurrent);
     }
     return sum;
 }
@@ -274,7 +276,7 @@ BattleCommand *MsGetChrCommand2(int id)
     return 0;
 }
 
-int MsExeComandCue(int id, int v) {
+int MsExeComandCue(int id, int state) {
     BattleCommandQueue *t = &g_BtlCommandCue;
     int r = 0;
     if (t->count > 0) {
@@ -282,7 +284,7 @@ int MsExeComandCue(int id, int v) {
         if (c->commandCueIndex != 0xFF) {
             BattleCommand *e = &t->entries[c->commandCueIndex];
             if (e->id == id) {
-                e->cueState = v;
+                e->cueState = state;
                 r = 1;
             }
         }
@@ -290,7 +292,8 @@ int MsExeComandCue(int id, int v) {
     return r;
 }
 
-int MsUseItem(int id, BattleCommand *e, int v) {
+/* Mix consumes its ingredients later in MsSetRikkuLimit. */
+int MsUseItem(int id, BattleCommand *e, int delta) {
     int n = 0;
     int i;
     int tmp;
@@ -299,7 +302,7 @@ int MsUseItem(int id, BattleCommand *e, int v) {
         MsGetCommand(id, 0, -1, s, &tmp);
         if (tmp == 0x311E) break;
         if ((tmp >> 12) == 2 && MsGetRamChrMonster(id) == 0) {
-            n += MsSaveItemUse(tmp, v);
+            n += MsSaveItemUse(tmp, delta);
         }
     }
     return n;
@@ -336,18 +339,18 @@ int MsCheckInputCueExe(int id)
     return 0;
 }
 
-int MsRegistInputCue(int id, int a, int b, int c) {
+int MsRegistInputCue(int id, int priority, int turnInput, int sub) {
     int n = btl.commandQueue.inputCount;
     if (n < 0x3E) {
         BtlChr *ch = MsGetChr(id);
         GsEnt8 *e = &btl.ent8[n];
         ch->inputCueCount++;
-        e->priority = a;
+        e->priority = priority;
 #ifndef FFX_TARGET_SEP28
         e->id = id;
 #endif
-        e->sub = c;
-        e->turnInput = b;
+        e->sub = sub;
+        e->turnInput = turnInput;
         e->cueState = 0;
 #ifdef FFX_TARGET_SEP28
         e->id = id;
@@ -355,7 +358,7 @@ int MsRegistInputCue(int id, int a, int b, int c) {
         btl.commandQueue.inputCount = n + 1;
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
-            printf(g_MsInputCueRegistFmt, id, c, n, btl.commandQueue.inputCount);
+            printf(g_MsInputCueRegistFmt, id, sub, n, btl.commandQueue.inputCount);
         }
 #endif
         return -1;
@@ -369,27 +372,27 @@ int MsRegistInputCue(int id, int a, int b, int c) {
 #define BTL_INPUT_ENTRIES g_BtlInputCue.inputs
 #endif
 
-int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
+int MsInsertInputCue(int id, int priority, int turnInput, int sub, int afterId, int state)
 {
     int n = btl.commandQueue.inputCount;
     if (n < 0x3E) {
-        int found = 1;
+        int findReady = 1;
         int pos = 0;
         int i;
         BtlChr *ch;
         GsEnt8 *ent;
 
-        if (MsBtlChrNumCheck(d) != 0) {
-            pos = MsGetChr(d)->inputCueIndex;
+        if (MsBtlChrNumCheck(afterId) != 0) {
+            pos = MsGetChr(afterId)->inputCueIndex;
             if (pos != 0xFF) {
                 ent = &btl.ent8[pos];
-                if (ent->id == d) {
+                if (ent->id == afterId) {
                     pos++;
-                    found = 0;
+                    findReady = 0;
                 }
             }
         }
-        if (found != 0) {
+        if (findReady != 0) {
             ent = BTL_INPUT_ENTRIES;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
@@ -399,10 +402,10 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
                 }
             }
         }
-        if ((a & 0xF0) != 0) {
+        if ((priority & 0xF0) != 0) {
             ent = &BTL_INPUT_ENTRIES[pos];
             for (i = pos; i < n; i++, ent++) {
-                if ((ent->priority & 0xF0) == 0 || ent->priority > a) {
+                if ((ent->priority & 0xF0) == 0 || ent->priority > priority) {
                     pos = i;
                     break;
                 }
@@ -418,25 +421,25 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
         ch = MsGetChr(id);
         ch->inputCueCount++;
         ent = &BTL_INPUT_ENTRIES[pos];
-        ent->priority = a;
+        ent->priority = priority;
 #ifdef FFX_TARGET_SEP28
-        ent->sub = c;
-        ent->turnInput = b;
-        ent->cueState = e;
+        ent->sub = sub;
+        ent->turnInput = turnInput;
+        ent->cueState = state;
         ent->id = id;
 #else
         ent->id = id;
-        ent->turnInput = b;
-        ent->cueState = e;
-        ent->sub = c;
+        ent->turnInput = turnInput;
+        ent->cueState = state;
+        ent->sub = sub;
 #endif
-        if (c == 0) {
+        if (sub == 0) {
             ch->params.ctb = 0;
         }
 #ifdef FFX_TARGET_SEP28
         btl.commandQueue.inputCount = n + 1;
         if (btl.debugTrace != 0) {
-            printf(g_MsInputCueInsertFmt, id, c, n, btl.commandQueue.inputCount, pos);
+            printf(g_MsInputCueInsertFmt, id, sub, n, btl.commandQueue.inputCount, pos);
         }
 #else
         g_BtlInputCue.commands.inputCount = n + 1;
@@ -456,7 +459,7 @@ GsEnt8 *MsGetInputCue(void)
     return 0;
 }
 
-int MsDeleteInputCue(int id, int idx, int a2, int flag)
+int MsDeleteInputCue(int id, int idx, int checkPoison, int keepCurrent)
 {
     GsEnt8 *tbl = g_BtlInputCue.inputs;
     int n = g_BtlInputCue.commands.inputCount;
@@ -474,7 +477,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
 #endif
 
         for (i = 0, dst = 0, deleted = 0; i < n; i++) {
-            if (i == idx && tbl[i].id == id && (i != chr->inputCueIndex || flag == 0)) {
+            if (i == idx && tbl[i].id == id && (i != chr->inputCueIndex || keepCurrent == 0)) {
                 if (i == chr->inputCueIndex) {
                     chr->inputCueIndex = 0xFF;
                 }
@@ -488,7 +491,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
                     chr->params.ctb += MsGetNextCTB(chr, chr->commandCtbCost, chr->params.statusTurns[BTL_HASTE], chr->params.statusTurns[BTL_SLOW]);
                     MsCheckStatusAfterAction(id, chr);
                     MsUseChrMpLimit(id);
-                    if (a2 != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->switchedOut == 0) {
+                    if (checkPoison != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->switchedOut == 0) {
                         btl.turnEndActor = id;
                     }
                 }
@@ -520,23 +523,23 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
     return 0;
 }
 
-int MsCleanInputCue(int a, int b) {
+int MsCleanInputCue(int id, int keepCurrent) {
     int sum = 0;
     int i;
     for (i = g_BtlInputCueCount - 1; i >= 0; i--) {
-        sum += MsDeleteInputCue(a, i, 0, b);
+        sum += MsDeleteInputCue(id, i, 0, keepCurrent);
     }
     return sum;
 }
 
-int MsExeInputCue(int id, int v) {
+int MsExeInputCue(int id, int state) {
     int r = 0;
     if (g_BtlInputCue.commands.inputCount > 0) {
         BtlChr *c = MsGetChr(id);
         if (c->inputCueIndex != 0xFF) {
             GsEnt8 *e = &g_BtlInputCue.inputs[c->inputCueIndex];
             if (e->id == id) {
-                e->cueState = v;
+                e->cueState = state;
                 r = 1;
             }
         }
