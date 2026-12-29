@@ -10,6 +10,28 @@
 #include "ffx/battle_tables.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_core_ext.h"
+#include "ms_move.h"
+
+enum {
+    ACTION_TAG_YOJIMBO = 0x25,
+    ACTION_TAG_CINDY = 0x26,
+    ACTION_TAG_SANDY = 0x27,
+    ACTION_TAG_MINDY = 0x28,
+    ACTION_TAG_PLAYER_BASE = 0x29,
+    ACTION_TAG_MONSTER = 0x3D
+};
+
+enum {
+    SEARCH_ALL = 0,
+    SEARCH_HIGHEST = 1,
+    SEARCH_LOWEST = 2,
+    SEARCH_INVERT = 0x80
+};
+
+enum {
+    EXTRA_COMMAND_SLOTS = 4,
+    LEFT_MENU_SLOTS = 8
+};
 
 void msMoveReset(BtlChr *c)
 {
@@ -23,6 +45,7 @@ void MsMotionSpeedSetNormal(BtlChr *c)
     c->effectMotionSpeed = 0x100;
 }
 
+/* Turn toward the actor's own battle position even while guarding another actor. */
 void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
     float currentPos[4];
     float battlePos[4];
@@ -35,7 +58,7 @@ void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
     MsGetChrPos(id, currentPos);
     MsVectorRect2Polar(pos, 0, &moveYaw, 0, 0);
     guardedId = c->params.guardedId;
-    c->params.guardedId = 0xFF;
+    c->params.guardedId = BTL_NO_ACTOR;
     MsGetChrBtlPos(id, battlePos);
     c->params.guardedId = guardedId;
     MsVectorRect2Polar(battlePos, pos, &returnYaw, 0, 0);
@@ -52,18 +75,20 @@ void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
 }
 
 void MsActionInit(void) {
-    ZanmatoSep = -1;
+    ZanmatoSep = BTL_REQUEST_IDLE;
 }
 
 extern int MsAtelParseSysTag(int, int, int);
 
+/* The script builds a command through MsActCommandAdd. A caller can take
+ * the command back in place instead of adding it to the battle queue. */
 int MsActionRequest(int actorId, int sourceId, int event, int useAeonTag, int mode, BattleCommand *command)
 {
     u8 id = actorId;
     BtlChr *c = MsGetChr(id);
     int ret;
 
-    if (sourceId != 0xFF) {
+    if (sourceId != BTL_NO_ACTOR) {
         c->actionSourceId = sourceId;
     }
     ZanmatoSep = mode;
@@ -71,56 +96,56 @@ int MsActionRequest(int actorId, int sourceId, int event, int useAeonTag, int mo
 
     if (MsGetRamChrMonster(id) != 0) {
         MsAtelRequestInit();
-        MsAtelRequestAdd(3, id, 0x3D, event);
-        ret = MsAtelRequestExe(3, id, 0x3D, 1, 0, 0);
+        MsAtelRequestAdd(BTL_SCRIPT_MONSTER, id, ACTION_TAG_MONSTER, event);
+        ret = MsAtelRequestExe(BTL_SCRIPT_MONSTER, id, ACTION_TAG_MONSTER, 1, 0, 0);
         if (ret >= 0) {
-            MsAtelParseSysTag(3, id, 0x3D);
+            MsAtelParseSysTag(BTL_SCRIPT_MONSTER, id, ACTION_TAG_MONSTER);
         }
     } else {
         int tag = -1;
         if (useAeonTag != 0) {
             switch (id) {
-                case 0xE:
-                    tag = 0x25;
+                case BTL_YOJIMBO:
+                    tag = ACTION_TAG_YOJIMBO;
                     break;
-                case 0xF:
-                    tag = 0x26;
+                case BTL_CINDY:
+                    tag = ACTION_TAG_CINDY;
                     break;
-                case 0x10:
-                    tag = 0x27;
+                case BTL_SANDY:
+                    tag = ACTION_TAG_SANDY;
                     break;
-                case 0x11:
-                    tag = 0x28;
+                case BTL_MINDY:
+                    tag = ACTION_TAG_MINDY;
                     break;
             }
         }
         MsAtelRequestInit();
         if (tag < 0) {
-            tag = id + 0x29;
-            MsAtelRequestAdd(2, 1, tag, event);
-            ret = MsAtelRequestExe(2, 1, tag, 1, 0, 0);
+            tag = id + ACTION_TAG_PLAYER_BASE;
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, tag, event);
+            ret = MsAtelRequestExe(BTL_SCRIPT_SCENE, 1, tag, 1, 0, 0);
             if (ret >= 0) {
-                MsAtelParseSysTag(2, 1, tag);
+                MsAtelParseSysTag(BTL_SCRIPT_SCENE, 1, tag);
             }
         } else {
-            MsAtelRequestAdd(2, 1, tag, event);
-            MsAtelRequestAdd(2, 0, tag, event);
-            ret = MsAtelRequestExe(2, 0, tag, 1, 0, 0);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 1, tag, event);
+            MsAtelRequestAdd(BTL_SCRIPT_SCENE, 0, tag, event);
+            ret = MsAtelRequestExe(BTL_SCRIPT_SCENE, 0, tag, 1, 0, 0);
             if (ret >= 0) {
-                MsAtelParseSysTag(2, 0, tag);
+                MsAtelParseSysTag(BTL_SCRIPT_SCENE, 0, tag);
             }
         }
     }
 
-    if (g_MsActionRequestCommand.actionCount != 0 && (u32)mode < 2) {
+    if (g_MsActionRequestCommand.actionCount != 0 && (u32)mode < BTL_REQUEST_SCRIPT_ONLY) {
         if (command != 0) {
             g_MsActionRequestCommand.cueState = command->cueState;
             *command = g_MsActionRequestCommand;
-        } else if (mode == 0) {
+        } else if (mode == BTL_REQUEST_QUEUE) {
             MsSetBtlCommand(&g_MsActionRequestCommand, 0, 0);
         } else {
             BtlChr *chr = 0;
-            if (sourceId != 0xFF && g_MsActionRequestForceInsert == 0) {
+            if (sourceId != BTL_NO_ACTOR && g_MsActionRequestForceInsert == 0) {
                 chr = MsGetChr(sourceId);
                 if (chr != 0 && chr->activeCommandSub == 0) {
                     if (MsCheckCommandCue(id, 1) != 0) {
@@ -137,17 +162,17 @@ int MsActionRequest(int actorId, int sourceId, int event, int useAeonTag, int mo
     if (event < 9) {
         MsSetVoiceCheck(id, event, 1, 0, 0);
     }
-    ZanmatoSep = -1;
+    ZanmatoSep = BTL_REQUEST_IDLE;
     return ret;
 }
 
 int MsActionTarget(int mask, int sourceId, BattleCommand *command, int sub, int event, int mode) {
     int n = 0;
     int i;
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             MsGetChr(i)->actionSourceId = sourceId;
-            if (mode != 1 || MsCheckCommandCue(i, 1) != 0) {
+            if (mode != BTL_REQUEST_INSERT || MsCheckCommandCue(i, 1) != 0) {
                 if (MsActionRequest(i, sourceId, event, 0, mode, 0) == 0) n++;
             }
         }
@@ -156,7 +181,7 @@ int MsActionTarget(int mask, int sourceId, BattleCommand *command, int sub, int 
 }
 
 int MsActionRequestSet(int actorId) {
-    if (ZanmatoSep != -1) {
+    if (ZanmatoSep != BTL_REQUEST_IDLE) {
         MsStructClear(&g_MsActionRequestCommand, sizeof(g_MsActionRequestCommand));
         g_MsActionRequestCommand.id = actorId;
         g_MsActionRequestSlot = 0;
@@ -172,7 +197,7 @@ extern char g_MsInvalidTargetsFmt[];
 
 int MsActCommandAdd(int id, int cmd, int mask, int forceInsert, int slot) {
     int res = -1;
-    if (ZanmatoSep != -1) {
+    if (ZanmatoSep != BTL_REQUEST_IDLE) {
         if (id == g_MsActionRequestCommand.id && g_MsActionRequestCommand.actionCount < 4) {
             BattleAction *sub = &g_MsActionRequestCommand.actions[g_MsActionRequestCommand.actionCount];
             BattleActionData *cmd_obj;
@@ -194,10 +219,10 @@ int MsActCommandAdd(int id, int cmd, int mask, int forceInsert, int slot) {
                 valid_mask = 0;
 #if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
                 invalid_mask = 0;
-                last_invalid = 0xFF;
+                last_invalid = BTL_NO_ACTOR;
 #endif
                 allow_dead = (cmd_obj->targeting >> 6) & 1;
-                for (i = 0; i < 0x1F; i++) {
+                for (i = 0; i < BTL_CHR_MAX; i++) {
                     BtlChr *c = MsGetChr(i);
                     if ((mask >> i) & 1) {
                         if ((c->condition.bytes.death == 0) ? (c->participation.bytes.active != 0) : (allow_dead != 0)) {
@@ -230,7 +255,7 @@ int MsActCommandAdd(int id, int cmd, int mask, int forceInsert, int slot) {
 /* A reaction to Wakka's reels sees the rolled attack when a result is available. */
 int MsActReCommand(int id) {
     int commandId = 0;
-    if (ZanmatoSep != -1) {
+    if (ZanmatoSep != BTL_REQUEST_IDLE) {
         BattleCommand *command = MsGetChrCommand(MsGetChr(MsGetChr(id)->actionSourceId)->id);
         int idx;
         MsGetCommand(id, 0, -1, &command->actions[command->actionIndex], &commandId);
@@ -260,13 +285,13 @@ int MsActReCommand(int id) {
 }
 
 int MsActChangeCommand(int id, int commandId, int targets) {
-    if (ZanmatoSep != -1) {
+    if (ZanmatoSep != BTL_REQUEST_IDLE) {
         BtlChr *c = MsGetChr(MsGetChr(id)->actionSourceId);
         if (c->actionState != 3) {
             BattleCommand *command = MsGetChrCommand2(c->id);
             if (command != 0) {
                 command->actions[command->actionIndex].commandIds[0] = commandId;
-                command->actions[command->actionIndex].commandIds[1] = 0xFF;
+                command->actions[command->actionIndex].commandIds[1] = BTL_EMPTY_SLOT;
                 command->actions[command->actionIndex].targets = targets;
             }
         }
@@ -282,18 +307,18 @@ int MsChrAddExtraCommand(int id, int commandId, int selector, int position) {
     if (position < 0) {
         position = 0;
     }
-    if (position >= 8) {
-        position = 7;
+    if (position >= LEFT_MENU_SLOTS) {
+        position = LEFT_MENU_SLOTS - 1;
     }
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             BtlChr *chr = MsGetChr(i);
             int idx = chr->params.extraCommandCount;
-            if (idx < 4) {
+            if (idx < EXTRA_COMMAND_SLOTS) {
                 chr->params.extraCommands[idx] = commandId;
                 chr->params.extraCommandPositions[idx] = position;
                 chr->params.extraCommandCount++;
-                for (j = 7; position < j; j--) {
+                for (j = LEFT_MENU_SLOTS - 1; position < j; j--) {
                     btl_ply_win[i].left[j] = btl_ply_win[i].left[j - 1];
                 }
                 btl_ply_win[i].left[position] = commandId;
@@ -309,22 +334,22 @@ int MsChrDelExtraCommand(int id, int commandId, int selector) {
     int i, j, k, m;
     int mask = MsGetChrBit(id, selector, 0, 1);
 
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             BtlChr *chr = MsGetChr(i);
-            for (j = 0; j < 4; j++) {
+            for (j = 0; j < EXTRA_COMMAND_SLOTS; j++) {
                 if (chr->params.extraCommands[j] == commandId) {
-                    for (k = j; k < 3; k++) {
+                    for (k = j; k < EXTRA_COMMAND_SLOTS - 1; k++) {
                         chr->params.extraCommands[k] = chr->params.extraCommands[k + 1];
                     }
-                    chr->params.extraCommands[k] = 0xFF;
+                    chr->params.extraCommands[k] = BTL_EMPTY_SLOT;
                     chr->params.extraCommandCount--;
-                    for (m = 0; m < 8; m++) {
+                    for (m = 0; m < LEFT_MENU_SLOTS; m++) {
                         if (btl_ply_win[i].left[m] == commandId) {
-                            for (k = m; k < 7; k++) {
+                            for (k = m; k < LEFT_MENU_SLOTS - 1; k++) {
                                 btl_ply_win[i].left[k] = btl_ply_win[i].left[k + 1];
                             }
-                            btl_ply_win[i].left[k] = 0xFF;
+                            btl_ply_win[i].left[k] = BTL_EMPTY_SLOT;
                             break;
                         }
                     }
@@ -344,6 +369,8 @@ extern char g_MsTargetSearchRandomFmt[];
 extern char g_MsTargetSearchResultFmt[];
 #endif
 
+/* Return all tied targets. Consume a random draw only if the caller asks
+ * for a single actor in out and more than one candidate remains. */
 int MsActTargetSearch(int id, int selector, int stat, int unused, int rng, int mode, int useMask, int *out) {
     int value;
     int mask;
@@ -364,13 +391,13 @@ int MsActTargetSearch(int id, int selector, int stat, int unused, int rng, int m
         printf(g_MsTargetSearchMaskFmt, mask, selector);
     }
 #endif
-    inv = mode & 0x80;
+    inv = mode & SEARCH_INVERT;
     res_mask = 0;
     count = 0;
-    best_chr = 0xFF;
+    best_chr = BTL_NO_ACTOR;
     best_val = 0;
-    mode &= 0x7F;
-    for (i = 0; i < 0x1F; i++) {
+    mode &= SEARCH_INVERT - 1;
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             int hit = MsGetChrStatInfo(id, stat, i, &value);
 
@@ -382,20 +409,21 @@ int MsActTargetSearch(int id, int selector, int stat, int unused, int rng, int m
             if (!((hit != 0 && inv == 0) || (hit == 0 && inv != 0))) {
                 continue;
             }
-            if (best_chr == 0xFF || mode == 0) {
-                    best_chr = i;
-                    best_val = value;
-                    res_mask |= 1 << best_chr;
-                    count++;
-                } else if (best_val == value) {
-                    res_mask |= 1 << i;
-                    count++;
-                } else if ((mode == 2 && value < best_val) || (mode == 1 && best_val < value)) {
-                    best_chr = i;
-                    best_val = value;
-                    res_mask = 1 << best_chr;
-                    count = 1;
-                }
+            if (best_chr == BTL_NO_ACTOR || mode == SEARCH_ALL) {
+                best_chr = i;
+                best_val = value;
+                res_mask |= 1 << best_chr;
+                count++;
+            } else if (best_val == value) {
+                res_mask |= 1 << i;
+                count++;
+            } else if ((mode == SEARCH_LOWEST && value < best_val) ||
+                       (mode == SEARCH_HIGHEST && best_val < value)) {
+                best_chr = i;
+                best_val = value;
+                res_mask = 1 << best_chr;
+                count = 1;
+            }
         }
     }
     if (count >= 2) {
@@ -405,7 +433,7 @@ int MsActTargetSearch(int id, int selector, int stat, int unused, int rng, int m
             printf(g_MsTargetSearchRandomFmt, res_mask, value, count);
 #endif
             count = 0;
-            for (i = 0; i < 0x1F; i++) {
+            for (i = 0; i < BTL_CHR_MAX; i++) {
                 if ((res_mask >> i) & 1) {
                     if (value == count) {
                         best_chr = i;
@@ -457,12 +485,17 @@ extern s8 g_BtlStatInvert1B;
 extern s8 g_BtlDebugNoCost;
 extern int MsGetChrVigor(int);
 
+/* Numeric properties that increment cnt return the number of actors and
+ * write the mean to out. For other properties the result doubles as a
+ * predicate for MsActTargetSearch. The case numbers are script property IDs.
+ * The script reads selected byte fields as signed values. Without the s8 casts
+ * the EE uses lbu instead of lb, even for the willDie test. */
 int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
     int sum = 0;
     int cnt = 0;
     int mask = MsGetChrBit(id, selector, 0, 1);
     int i;
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             BtlChr *c = MsGetChr(i);
             BtlItemSlot *sub = c->items;
@@ -513,7 +546,11 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 if (c->flying != 0) sum++;
                 break;
             case 27:
-                if (g_BtlStatInvert1B == 0) { if ((s8)c->willDie != 0) sum++; } else { if ((s8)c->willDie == 0) sum++; }
+                if (g_BtlStatInvert1B == 0) {
+                    if ((s8)c->willDie != 0) sum++;
+                } else {
+                    if ((s8)c->willDie == 0) sum++;
+                }
                 break;
             case 9:
                 sum += c->params.strength; cnt++;
@@ -972,7 +1009,7 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += c->condition.bytes.escaped;
                 break;
             case 174:
-                sum += (s8)((u8)c->visible[1] ^ 1);
+                sum += c->visible[1] ^ 1;
                 break;
             case 175:
                 sum += c->params.statusResist[BTL_ST_DEATH];
@@ -1011,43 +1048,43 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += c->params.statusResist[BTL_ST_THREATEN];
                 break;
             case 187:
-                sum += c->params.statusResist[12];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_SLEEP];
                 break;
             case 188:
-                sum += c->params.statusResist[13];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_SILENCE];
                 break;
             case 189:
-                sum += c->params.statusResist[14];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_DARKNESS];
                 break;
             case 190:
-                sum += c->params.statusResist[15];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_SHELL];
                 break;
             case 191:
-                sum += c->params.statusResist[16];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_PROTECT];
                 break;
             case 192:
-                sum += c->params.statusResist[17];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_REFLECT];
                 break;
             case 193:
-                sum += c->params.statusResist[18];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_NUL_TIDE];
                 break;
             case 194:
-                sum += c->params.statusResist[19];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_NUL_BLAZE];
                 break;
             case 195:
-                sum += c->params.statusResist[20];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_NUL_SHOCK];
                 break;
             case 196:
-                sum += c->params.statusResist[21];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_NUL_FROST];
                 break;
             case 197:
-                sum += c->params.statusResist[22];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_REGEN];
                 break;
             case 198:
-                sum += c->params.statusResist[23];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_HASTE];
                 break;
             case 199:
-                sum += c->params.statusResist[24];
+                sum += c->params.statusResist[BTL_TIMED_FIRST + BTL_SLOW];
                 break;
             case 200:
                 sum += c->params.extraStatusResist & 1;
@@ -1103,12 +1140,18 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
             case 217:
                 sum += (s8)c->visibleOut;
                 break;
-            case 218:
-                { int v = c->turnFrames; if (c->motionSpeedNormal != 0) v = (v << 8) / c->motionSpeedNormal; sum += v; }
+            case 218: {
+                int frames = c->turnFrames;
+                if (c->motionSpeedNormal != 0) frames = (frames << 8) / c->motionSpeedNormal;
+                sum += frames;
                 break;
-            case 219:
-                { int v = c->returnTurnFrames; if (c->motionSpeedNormal != 0) v = (v << 8) / c->motionSpeedNormal; sum += v; }
+            }
+            case 219: {
+                int frames = c->returnTurnFrames;
+                if (c->motionSpeedNormal != 0) frames = (frames << 8) / c->motionSpeedNormal;
+                sum += frames;
                 break;
+            }
             case 220:
                 sum += c->winPose;
                 break;
@@ -1266,6 +1309,8 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
             case 269:
                 sum += c->returnMotionType;
                 break;
+            /* The script gets whole units converted to hundredths here, unlike
+             * property 261, which preserves the fractional part before scaling. */
             case 270:
                 sum += (int)MsGetChrCamWidth(i) * 100;
                 break;
@@ -1303,7 +1348,8 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 if ((u32)c->params.currentHp < ((u32)c->params.maxHp >> 1)) sum++;
                 break;
             case 282:
-                if ((u32)(i - 0xF) < 3 && (c->params.overdrive >= c->params.maxOverdrive || g_BtlDebugNoCost != 0) &&
+                if ((u32)(i - BTL_MAGUS_FIRST) <= BTL_MAGUS_LAST - BTL_MAGUS_FIRST &&
+                    (c->params.overdrive >= c->params.maxOverdrive || g_BtlDebugNoCost != 0) &&
                     c->condition.bytes.death == 0 &&
 #ifndef FFX_TARGET_JP
                     ((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) == 0 &&
@@ -1328,7 +1374,7 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
             case 288:
                 if (c->params.statusTurns[BTL_HASTE] != 0 || c->params.statusTurns[BTL_REFLECT] != 0) sum++;
                 break;
-            case 92:
+            case BTL_STAT_ANY:
                 sum++;
                 break;
             case 289:
@@ -1353,7 +1399,7 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += (s8)c->participation.bytes.scriptFlag295;
                 break;
             case 296:
-                sum += (int)(c->limitBarPos) * 100;
+                sum += (int)c->limitBarPos * 100;
                 break;
             case 297:
                 sum += c->centerChrFlag;
@@ -1524,18 +1570,20 @@ extern void Ch_SetCamHeight(Chr *, float);
 extern void Ch_SetFixHeight(Chr *, float);
 extern int MsSetChrImageDamageAttack(BtlChr *);
 
+/* Apply one script property to each selected actor, then refresh just the
+ * affected status effects, HP state or derived stats for that actor. */
 int MsSetChrStatInfo(int id, int stat, int selector, int val) {
     int mask;
     int count = 0;
-    /* Case 332 can change bit for later actors. The low status and character
-     * flags and the delay immunity always take the original low bit of val. */
+    /* Case 332 can change bit for later actors. Using the cached bit for
+     * the low flags or delay immunity loses the EE's individual masks. */
     int bit = val & 1;
     int r1_255 = MsCheckRange(val, 1, 255);
     int r0_255 = MsCheckRange(val, 0, 255);
     int r1_100 = MsCheckRange(val, 1, 100);
     int i;
     mask = MsGetChrBit(id, selector, 0, 1);
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         int recalc = 0;
         int weak = 0;
         int eff = 0;
@@ -1545,7 +1593,11 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
             BtlItemSlot *sub = c->items;
             switch (stat) {
             case 0:
-                c->params.currentHp = val; weak = 1; if ((c->params.statusFlags & 1) && val > 0) c->params.statusFlags &= ~1;
+                c->params.currentHp = val;
+                weak = 1;
+                if ((c->params.statusFlags & (1 << BTL_ST_DEATH)) && val > 0) {
+                    c->params.statusFlags &= ~(1 << BTL_ST_DEATH);
+                }
                 break;
             case 1:
                 c->params.currentMp = val;
@@ -1632,10 +1684,14 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->willDie = bit;
                 break;
             case 28:
-                c->battlePosition.formation = val; c->movePosition.formation = val; c->returnPosition.formation = val;
+                c->battlePosition.formation = val;
+                c->movePosition.formation = val;
+                c->returnPosition.formation = val;
                 break;
             case 29:
-                c->battlePosition.index = val; c->movePosition.index = val; c->returnPosition.index = val;
+                c->battlePosition.index = val;
+                c->movePosition.index = val;
+                c->returnPosition.index = val;
                 break;
             case 30:
                 c->distance = val;
@@ -1712,9 +1768,13 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
             case 54:
                 eff = 1; c->params.statusTurns[BTL_NUL_FROST] = val;
                 break;
-            case 55:
-                { u8 prev = c->params.statusTurns[BTL_REGEN]; c->params.statusTurns[BTL_REGEN] = val; eff = 1; if (val != 0 && prev == 0) c->params.regenCounter = 0; }
+            case 55: {
+                u8 prev = c->params.statusTurns[BTL_REGEN];
+                c->params.statusTurns[BTL_REGEN] = val;
+                eff = 1;
+                if (val != 0 && prev == 0) c->params.regenCounter = 0;
                 break;
+            }
             case 56:
                 eff = 1; c->params.statusTurns[BTL_HASTE] = val;
                 break;
@@ -1794,7 +1854,8 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->movePosition.index = val; c->returnPosition.index = val;
                 break;
             case 87:
-                c->effectLevel = val; if (chr != 0) Ch_EffectSetEffectLevel(chr, val);
+                c->effectLevel = val;
+                if (chr != 0) Ch_EffectSetEffectLevel(chr, val);
                 break;
             case 88:
                 c->modelOn = bit;
@@ -1983,7 +2044,8 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_BOOST)) | (bit << BTL_ST2_BOOST);
                 break;
             case 151:
-                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_EJECT)) | (bit << BTL_ST2_EJECT); MsBlowProcess(i, c);
+                c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_EJECT)) | (bit << BTL_ST2_EJECT);
+                MsBlowProcess(i, c);
                 break;
             case 152:
                 c->params.statusFlags2 = (c->params.statusFlags2 & ~(1 << BTL_ST2_AUTO_LIFE)) | (bit << BTL_ST2_AUTO_LIFE);
@@ -2091,43 +2153,43 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->params.statusResist[BTL_ST_THREATEN] = val;
                 break;
             case 187:
-                c->params.statusResist[12] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_SLEEP] = val;
                 break;
             case 188:
-                c->params.statusResist[13] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_SILENCE] = val;
                 break;
             case 189:
-                c->params.statusResist[14] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_DARKNESS] = val;
                 break;
             case 190:
-                c->params.statusResist[15] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_SHELL] = val;
                 break;
             case 191:
-                c->params.statusResist[16] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_PROTECT] = val;
                 break;
             case 192:
-                c->params.statusResist[17] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_REFLECT] = val;
                 break;
             case 193:
-                c->params.statusResist[18] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_NUL_TIDE] = val;
                 break;
             case 194:
-                c->params.statusResist[19] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_NUL_BLAZE] = val;
                 break;
             case 195:
-                c->params.statusResist[20] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_NUL_SHOCK] = val;
                 break;
             case 196:
-                c->params.statusResist[21] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_NUL_FROST] = val;
                 break;
             case 197:
-                c->params.statusResist[22] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_REGEN] = val;
                 break;
             case 198:
-                c->params.statusResist[23] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_HASTE] = val;
                 break;
             case 199:
-                c->params.statusResist[24] = val;
+                c->params.statusResist[BTL_TIMED_FIRST + BTL_SLOW] = val;
                 break;
             case 200:
                 c->params.extraStatusResist = (c->params.extraStatusResist & ~1) | bit;
@@ -2250,7 +2312,10 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 MsSetChrShadowMode(i, 0, val);
                 break;
             case 242:
-                if (bit != 0) { weak = 2; c->params.currentHp = 0; }
+                if (bit != 0) {
+                    weak = 2;
+                    c->params.currentHp = 0;
+                }
                 break;
             case 245:
                 c->winSe = val;
@@ -2289,7 +2354,8 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->soundHitCount = val;
                 break;
             case 261:
-                c->damageNumberPos = (float)val / 100.0f; c->damageNumberPosSet = 1;
+                c->damageNumberPos = val / 100.0f;
+                c->damageNumberPosSet = 1;
                 break;
             case 262:
                 c->params.summonerId = val;
@@ -2316,13 +2382,13 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->returnMotionType = val;
                 break;
             case 270:
-                if (chr != 0) Ch_SetThicknessBtlCam(chr, ((float)val / 100.0f) / c->scaleZ);
+                if (chr != 0) Ch_SetThicknessBtlCam(chr, (val / 100.0f) / c->scaleZ);
                 break;
             case 271:
-                if (chr != 0) Ch_SetCamHeight(chr, ((float)val / 100.0f) / c->scaleY);
+                if (chr != 0) Ch_SetCamHeight(chr, (val / 100.0f) / c->scaleY);
                 break;
             case 272:
-                if (chr != 0) Ch_SetFixHeight(chr, ((float)val / 100.0f) / c->scaleY);
+                if (chr != 0) Ch_SetFixHeight(chr, (val / 100.0f) / c->scaleY);
                 break;
             case 273:
                 MsAddYoujinbouCom(val);
@@ -2370,7 +2436,7 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->participation.bytes.scriptFlag295 = bit;
                 break;
             case 296:
-                c->limitBarPos = (float)val / 100.0f;
+                c->limitBarPos = val / 100.0f;
                 break;
             case 297:
                 c->centerChrFlag = bit;
@@ -2472,10 +2538,17 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
                 c->deathReturn = bit;
                 break;
             case 331:
-                if (bit != 0) { u8 v = c->moveMode; val = v & 0x7F; if (val != 7 && val != 0x10 && !(v & 0x80)) MsMotionSpeedReset(c); }
+                if (bit != 0) {
+                    u8 move = c->moveMode;
+                    val = move & BTL_MOVE_WITHOUT_HOMING;
+                    if (val != BTL_MOVE_SPLINE && val != BTL_MOVE_VELOCITY && !(move & BTL_MOVE_HOMING)) {
+                        MsMotionSpeedReset(c);
+                    }
+                }
                 break;
             case 332:
-                if (bit == 0) bit = (c->condition.bytes.death == 0); msSetChrBodyHit(c, 3, bit);
+                if (bit == 0) bit = c->condition.bytes.death == 0;
+                msSetChrBodyHit(c, 3, bit);
                 break;
             case 333:
                 MsSetSavePlyJoin(i, bit);
@@ -2580,7 +2653,7 @@ float MsGetChrMotionInfo(int id, int property) {
         break;
     }
     if (adjustOnEvade) {
-        if (MsGetDamageResult(id, Battle_FirstSelectedActor(id, -16, 0, 1), 0, 0, 0) == 1) {
+        if (MsGetDamageResult(id, Battle_FirstSelectedActor(id, BTL_SELECT_TARGETS, 0, 1), 0, 0, 0) == BTL_REACT_EVADE) {
             v += 10.0;
         }
     }
