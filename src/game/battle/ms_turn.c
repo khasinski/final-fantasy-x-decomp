@@ -517,7 +517,7 @@ int MsDeleteInputCue(int id, int idx, int checkPoison, int keepCurrent)
             g_BtlInputCueCount = n;
         }
         if (act != 0) {
-            MsActionRequest(id, BTL_NO_ACTOR, 6, 0, BTL_REQUEST_QUEUE, 0);
+            MsActionRequest(id, BTL_NO_ACTOR, BTL_EVENT_REMOVE_INPUT, 0, BTL_REQUEST_QUEUE, 0);
         }
         return deleted;
     }
@@ -987,19 +987,24 @@ int MsCheckChrHitMotionAll(void)
     return 0;
 }
 
+enum { ALLOW_STEAL_MOTION = 1, SKIP_STEAL_MOTION = 2 };
+
+/* A status ending can interrupt Steal or Mug. Regen recovery skips both. */
 int MsCheckSetMotion(BtlChr *c, int mode) {
     int r = 0;
     if (c->adjustPos == 0 && c->params.statusTurns[BTL_SLEEP] == 0) {
-        s8 f;
-        u8 k;
+        s8 playing;
+        u8 motion;
         switch (mode) {
-        case 1:
-            f = c->motionPlaying; k = c->currentMotion;
-            if (f == 0 || k == 0x28 || k == 0x29) r = 1;
+        case ALLOW_STEAL_MOTION:
+            playing = c->motionPlaying;
+            motion = c->currentMotion;
+            if (!playing || motion == BTL_MOTION_STEAL || motion == BTL_MOTION_MUG) r = 1;
             break;
-        case 2:
-            f = c->motionPlaying; k = c->currentMotion;
-            if (f == 0 && k != 0x28 && k != 0x29) r = 1;
+        case SKIP_STEAL_MOTION:
+            playing = c->motionPlaying;
+            motion = c->currentMotion;
+            if (!playing && motion != BTL_MOTION_STEAL && motion != BTL_MOTION_MUG) r = 1;
             break;
         default:
             if (c->motionPlaying == 0) r = 1;
@@ -1011,7 +1016,7 @@ int MsCheckSetMotion(BtlChr *c, int mode) {
 
 void MsStatusEndMotion(int id, BtlChr *c)
 {
-    if (MsCheckSetMotion(c, 1)) {
+    if (MsCheckSetMotion(c, ALLOW_STEAL_MOTION)) {
         c->hitTerminateFlag = 1;
         MsSetMotion(id, 0x36, 1, 0, 1, 0, 0);
     }
@@ -1047,7 +1052,7 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
                         MsSubHP(i, d, -val, -val, 0, 1, BTL_NUMBER_NO_WAIT);
                         MsSetChrWeak(i, -1);
                         MsCheckAutoStatus(i, d);
-                        if (MsCheckSetMotion(d, 2) != 0) {
+                        if (MsCheckSetMotion(d, SKIP_STEAL_MOTION) != 0) {
                             MsDamageSetMotion(i, BTL_REACT_RECOVER, 1);
                         }
                     }
@@ -1185,7 +1190,7 @@ void MsPoisonProcess(int id, BtlChr *c) {
         c->directionChangeFlag = 1;
         v = (u32)(c->params.maxHp * c->params.poisonPercent) / 100;
         MsSubHP(id, c, v, v, 0, 1, BTL_NUMBER_CLAMP | BTL_NUMBER_WAIT_END);
-        MsActionRequest(id, id, 8, 0, BTL_REQUEST_INSERT, 0);
+        MsActionRequest(id, id, BTL_EVENT_POISON, 0, BTL_REQUEST_INSERT, 0);
         MsSetChrWeak(id, -1);
         MsCheckAutoStatus(id, c);
         c->actionSourceId = id;
