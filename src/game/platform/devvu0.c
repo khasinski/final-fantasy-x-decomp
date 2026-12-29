@@ -10,12 +10,22 @@
 #include "ffx/platform_libc_ext.h"
 #include "ffx/vu0_dev.h"
 
+enum {
+    VU0_D_BIT = 2,
+    VU0_T_BIT = 3,
+    VU0_RUNNING = 1,
+    VU0_D_STOP = 2,
+    VU0_T_STOP = 4,
+    VU0_FORCE_BREAK = 8,
+    VU0_TPC_MASK = 0xFFFF
+};
+
 u32 sceDevVu0GetDBit(void)
 {
     u32 v;
 
     VU0_GET_FBRST(v);
-    return (v >> 2) & 1;
+    return (v >> VU0_D_BIT) & 1;
 }
 
 u32 sceDevVu0GetTBit(void)
@@ -23,7 +33,7 @@ u32 sceDevVu0GetTBit(void)
     u32 v;
 
     VU0_GET_FBRST(v);
-    return (v >> 3) & 1;
+    return (v >> VU0_T_BIT) & 1;
 }
 
 int sceDevVu0Sync(void)
@@ -31,21 +41,21 @@ int sceDevVu0Sync(void)
     u32 v;
 
     VU0_GET_VPU_STAT(v);
-    if (v & 2) {
+    if (v & VU0_D_STOP) {
         return 1;
     }
-    if (v & 4) {
+    if (v & VU0_T_STOP) {
         return 2;
     }
-    if (v & 8) {
+    if (v & VU0_FORCE_BREAK) {
         return 3;
     }
-    return (v & 1) ? 4 : 0;
+    return (v & VU0_RUNNING) ? 4 : 0;
 }
 
 void sceDevVu0Exec(int addr)
 {
-    VU0_EXEC(addr & 0xFFFF);
+    VU0_EXEC(addr & VU0_TPC_MASK);
 }
 
 int sceDevVu0GetTpc(void)
@@ -53,47 +63,50 @@ int sceDevVu0GetTpc(void)
     int v;
 
     VU0_GET_TPC(v);
-    return v & 0xFFFF;
+    return v & VU0_TPC_MASK;
 }
 
-int sceDevVu0GetCnd(u8 *buf)
+/* Each control instruction encodes its register number as an immediate. */
+int sceDevVu0GetCnd(Vu0RegisterState *state)
 {
     int v;
 
-    if (sceDevVu0CheckBusy(buf) != 0) {
+    if (sceDevVu0CheckBusy(state) != 0) {
         return 0;
     }
-    VU0_GET_CONTROL_NV(v, 16); *(u32 *)(buf + 0x200) = v;
-    VU0_GET_CONTROL_NV(v, 17); *(u32 *)(buf + 0x204) = v;
-    VU0_GET_CONTROL_NV(v, 18); *(u32 *)(buf + 0x208) = v;
-    VU0_GET_CONTROL_NV(v, 20); *(u32 *)(buf + 0x20C) = v;
-    VU0_GET_CONTROL_NV(v, 21); *(u32 *)(buf + 0x210) = v;
-    VU0_GET_CONTROL_NV(v, 22); *(u32 *)(buf + 0x214) = v;
-    VU0_GET_CONTROL_NV(v, 0); *(u16 *)(buf + 0x218) = v;
-    VU0_GET_CONTROL_NV(v, 1); *(u16 *)(buf + 0x21A) = v;
-    VU0_GET_CONTROL_NV(v, 2); *(u16 *)(buf + 0x21C) = v;
-    VU0_GET_CONTROL_NV(v, 3); *(u16 *)(buf + 0x21E) = v;
-    VU0_GET_CONTROL_NV(v, 4); *(u16 *)(buf + 0x220) = v;
-    VU0_GET_CONTROL_NV(v, 5); *(u16 *)(buf + 0x222) = v;
-    VU0_GET_CONTROL_NV(v, 6); *(u16 *)(buf + 0x224) = v;
-    VU0_GET_CONTROL_NV(v, 7); *(u16 *)(buf + 0x226) = v;
-    VU0_GET_CONTROL_NV(v, 8); *(u16 *)(buf + 0x228) = v;
-    VU0_GET_CONTROL_NV(v, 9); *(u16 *)(buf + 0x22A) = v;
-    VU0_GET_CONTROL_NV(v, 10); *(u16 *)(buf + 0x22C) = v;
-    VU0_GET_CONTROL_NV(v, 11); *(u16 *)(buf + 0x22E) = v;
-    VU0_GET_CONTROL_NV(v, 12); *(u16 *)(buf + 0x230) = v;
-    VU0_GET_CONTROL_NV(v, 13); *(u16 *)(buf + 0x232) = v;
-    VU0_GET_CONTROL_NV(v, 14); *(u16 *)(buf + 0x234) = v;
-    VU0_GET_CONTROL_NV(v, 15); *(u16 *)(buf + 0x236) = v;
+    VU0_GET_CONTROL_NV(v, 16); state->status = v;
+    VU0_GET_CONTROL_NV(v, 17); state->mac = v;
+    VU0_GET_CONTROL_NV(v, 18); state->clip = v;
+    VU0_GET_CONTROL_NV(v, 20); state->r = v;
+    VU0_GET_CONTROL_NV(v, 21); state->i = v;
+    VU0_GET_CONTROL_NV(v, 22); state->q = v;
+    VU0_GET_CONTROL_NV(v, 0);  state->vi[0] = v;
+    VU0_GET_CONTROL_NV(v, 1);  state->vi[1] = v;
+    VU0_GET_CONTROL_NV(v, 2);  state->vi[2] = v;
+    VU0_GET_CONTROL_NV(v, 3);  state->vi[3] = v;
+    VU0_GET_CONTROL_NV(v, 4);  state->vi[4] = v;
+    VU0_GET_CONTROL_NV(v, 5);  state->vi[5] = v;
+    VU0_GET_CONTROL_NV(v, 6);  state->vi[6] = v;
+    VU0_GET_CONTROL_NV(v, 7);  state->vi[7] = v;
+    VU0_GET_CONTROL_NV(v, 8);  state->vi[8] = v;
+    VU0_GET_CONTROL_NV(v, 9);  state->vi[9] = v;
+    VU0_GET_CONTROL_NV(v, 10); state->vi[10] = v;
+    VU0_GET_CONTROL_NV(v, 11); state->vi[11] = v;
+    VU0_GET_CONTROL_NV(v, 12); state->vi[12] = v;
+    VU0_GET_CONTROL_NV(v, 13); state->vi[13] = v;
+    VU0_GET_CONTROL_NV(v, 14); state->vi[14] = v;
+    VU0_GET_CONTROL_NV(v, 15); state->vi[15] = v;
     return 1;
 }
 
-int sceDevVu0PutCnd(u8 *buf)
+int sceDevVu0PutCnd(Vu0RegisterState *state)
 {
-    u8 *p = buf;
+    u_long128 *p = state->vf;
     int v;
 
-    if (EE_PROTO(int (*)(void), sceDevVu0CheckBusy)(HOST_ONLY(buf)) != 0) {
+    /* The EE call omits the unused argument. Passing it swaps the $s0 save
+     * with the move to $s1. A single transfer variable keeps loads in $v0. */
+    if (EE_PROTO(int (*)(void), sceDevVu0CheckBusy)(HOST_ONLY(state)) != 0) {
         return 0;
     }
     VU0_STORE_UNIT_W(p);
@@ -128,27 +141,27 @@ int sceDevVu0PutCnd(u8 *buf)
     VU0_SQC2(29, 0x1D0, p);
     VU0_SQC2(30, 0x1E0, p);
     VU0_SQC2(31, 0x1F0, p);
-    v = *(u32 *)(buf + 0x200); VU0_SET_CONTROL(16, v);
-    v = *(u32 *)(buf + 0x204); VU0_SET_CONTROL(17, v);
-    v = *(u32 *)(buf + 0x208); VU0_SET_CONTROL(18, v);
-    v = *(u32 *)(buf + 0x20C); VU0_SET_CONTROL(20, v);
-    v = *(u32 *)(buf + 0x210); VU0_SET_CONTROL(21, v);
-    v = *(u32 *)(buf + 0x214); VU0_SET_CONTROL(22, v);
-    v = *(u16 *)(buf + 0x218); VU0_SET_CONTROL(0, v);
-    v = *(u16 *)(buf + 0x21A); VU0_SET_CONTROL(1, v);
-    v = *(u16 *)(buf + 0x21C); VU0_SET_CONTROL(2, v);
-    v = *(u16 *)(buf + 0x21E); VU0_SET_CONTROL(3, v);
-    v = *(u16 *)(buf + 0x220); VU0_SET_CONTROL(4, v);
-    v = *(u16 *)(buf + 0x222); VU0_SET_CONTROL(5, v);
-    v = *(u16 *)(buf + 0x224); VU0_SET_CONTROL(6, v);
-    v = *(u16 *)(buf + 0x226); VU0_SET_CONTROL(7, v);
-    v = *(u16 *)(buf + 0x228); VU0_SET_CONTROL(8, v);
-    v = *(u16 *)(buf + 0x22A); VU0_SET_CONTROL(9, v);
-    v = *(u16 *)(buf + 0x22C); VU0_SET_CONTROL(10, v);
-    v = *(u16 *)(buf + 0x22E); VU0_SET_CONTROL(11, v);
-    v = *(u16 *)(buf + 0x230); VU0_SET_CONTROL(12, v);
-    v = *(u16 *)(buf + 0x232); VU0_SET_CONTROL(13, v);
-    v = *(u16 *)(buf + 0x234); VU0_SET_CONTROL(14, v);
-    v = *(u16 *)(buf + 0x236); VU0_SET_CONTROL(15, v);
+    v = state->status; VU0_SET_CONTROL(16, v);
+    v = state->mac;    VU0_SET_CONTROL(17, v);
+    v = state->clip;   VU0_SET_CONTROL(18, v);
+    v = state->r;      VU0_SET_CONTROL(20, v);
+    v = state->i;      VU0_SET_CONTROL(21, v);
+    v = state->q;      VU0_SET_CONTROL(22, v);
+    v = state->vi[0];  VU0_SET_CONTROL(0, v);
+    v = state->vi[1];  VU0_SET_CONTROL(1, v);
+    v = state->vi[2];  VU0_SET_CONTROL(2, v);
+    v = state->vi[3];  VU0_SET_CONTROL(3, v);
+    v = state->vi[4];  VU0_SET_CONTROL(4, v);
+    v = state->vi[5];  VU0_SET_CONTROL(5, v);
+    v = state->vi[6];  VU0_SET_CONTROL(6, v);
+    v = state->vi[7];  VU0_SET_CONTROL(7, v);
+    v = state->vi[8];  VU0_SET_CONTROL(8, v);
+    v = state->vi[9];  VU0_SET_CONTROL(9, v);
+    v = state->vi[10]; VU0_SET_CONTROL(10, v);
+    v = state->vi[11]; VU0_SET_CONTROL(11, v);
+    v = state->vi[12]; VU0_SET_CONTROL(12, v);
+    v = state->vi[13]; VU0_SET_CONTROL(13, v);
+    v = state->vi[14]; VU0_SET_CONTROL(14, v);
+    v = state->vi[15]; VU0_SET_CONTROL(15, v);
     return 1;
 }

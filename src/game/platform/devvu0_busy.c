@@ -10,17 +10,6 @@
 #include "ffx/platform_libc_ext.h"
 #include "ffx/vu0_dev.h"
 
-typedef struct Vu0RegisterState {
-    u_long128 vf[32];
-    u32 status;
-    u32 mac;
-    u32 clip;
-    u32 r;
-    u32 i;
-    u32 q;
-    u16 vi[16];
-} Vu0RegisterState;
-
 #ifdef FFX_TARGET_JP
 /* The two early DMA entry points both clear STR and return its old value. */
 static inline u32 dmaClearStart(volatile u32 *p) /* volatile: DMA CHCR register (HW MMIO) */

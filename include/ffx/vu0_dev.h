@@ -7,6 +7,22 @@
 
 #include "vu0.h"
 
+/* The condition buffer starts with the 32 quadword vector registers.
+ * The control words omit VI19 and the integer registers use halfwords. */
+typedef struct Vu0RegisterState {
+    u_long128 vf[32];
+    u32 status;
+    u32 mac;
+    u32 clip;
+    u32 r;
+    u32 i;
+    u32 q;
+    u16 vi[16];
+} Vu0RegisterState;
+
+int sceDevVu0GetCnd(Vu0RegisterState *state);
+int sceDevVu0PutCnd(Vu0RegisterState *state);
+
 /* VU0_GET_CONTROL(v, n), VU0_SET_CONTROL(n, v): control register n: 0-15 = integer registers, 16 = status flags, 17 = MAC flags,
  * 18 = clip flags, 20 = R, 21 = I, 22 = Q. The _NV form is not volatile, so the compiler may move it. n is a literal. */
 #if VU0_ASM
