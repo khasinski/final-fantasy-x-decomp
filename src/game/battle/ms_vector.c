@@ -11,38 +11,38 @@
 #include "ffx/yi_snd_req.h"
 #include "ms_vu0.h"
 
-int MsCameraCheckShake(int id, int which) {
-    int r = 0;
-    int i;
-    MsCameraState *u;
-    MsCameraTrack *rec;
+int MsCameraCheckShake(int handle, int endpoint) {
+    int active = 0;
+    int axis;
+    MsCameraState *camera;
+    MsCameraTrack *track;
 
-    which &= 1;
-    u = &g_MsCameras[id & 0xFF];
-    rec = &u->rec[which];
-    for (i = 0; i < 3; i++) {
-        if (rec->e5B0[i].mode != 0) {
-            r = -1;
+    endpoint &= 1;
+    camera = &g_MsCameras[handle & 0xFF];
+    track = &camera->rec[endpoint];
+    for (axis = 0; axis < 3; axis++) {
+        if (track->e5B0[axis].mode != 0) {
+            active = -1;
             break;
         }
     }
-    return r;
+    return active;
 }
 
-int MsScreenCheckShake(u32 i) {
-    int r = 0;
-    int j;
-    MsScreen *p;
-    if (i < 3) {
-        p = &ms_screen[i];
-        for (j = 0; j < 2; j++) {
-            if (p->shake[j].mode != 0) {
-                r = -1;
+int MsScreenCheckShake(u32 screenId) {
+    int active = 0;
+    int axis;
+    MsScreen *screen;
+    if (screenId < 3) {
+        screen = &ms_screen[screenId];
+        for (axis = 0; axis < 2; axis++) {
+            if (screen->shake[axis].mode != 0) {
+                active = -1;
                 break;
             }
         }
     }
-    return r;
+    return active;
 }
 
 void MsMulMatrix(Vec4 *dst, const Vec4 *matrix, const Vec4 *rhs)
@@ -141,11 +141,12 @@ void MsApplyMatrixTrans(Vec4 *dst, const Vec4 *matrix, const Vec4 *translation)
 float cosf(float);
 float sinf(float);
 
-float MsRotTransPers(s32 *dst, float *m, float *v, int unusedMode)
+/* X and Y have four fractional bits for the GS. Return the reciprocal of W. */
+float MsRotTransPers(s32 *dst, float *matrix, float *point, int unusedMode)
 {
     float out[4];
 
-    ms_project_point(out, m, v);
+    ms_project_point(out, matrix, point);
     dst[0] = (s32)(out[0] * 16.0);
     dst[1] = (s32)(out[1] * 16.0);
     dst[3] = (s32)out[3];
@@ -153,15 +154,15 @@ float MsRotTransPers(s32 *dst, float *m, float *v, int unusedMode)
     return 1.0f / out[3];
 }
 
-void MsRotMatrixX(float *dst, float *src, float a)
+void MsRotMatrixX(float *dst, float *src, float angle)
 {
     float v0[4];
     float v1[4];
     float *p1;
     float s, ns, c;
 
-    v0[1] = cosf(a);
-    s = sinf(a);
+    v0[1] = cosf(angle);
+    s = sinf(angle);
     ns = -s;
     c = v0[1];
     v0[2] = s;
@@ -171,15 +172,15 @@ void MsRotMatrixX(float *dst, float *src, float a)
     MS_ROTATE_MATRIX_X(dst, src, v0, p1);
 }
 
-void MsRotMatrixY(float *dst, float *src, float a)
+void MsRotMatrixY(float *dst, float *src, float angle)
 {
     float v0[4];
     float v1[4];
     float *p1;
     float s, ns, c;
 
-    v0[0] = cosf(a);
-    s = sinf(a);
+    v0[0] = cosf(angle);
+    s = sinf(angle);
     ns = -s;
     c = v0[0];
     v0[2] = s;
@@ -189,15 +190,15 @@ void MsRotMatrixY(float *dst, float *src, float a)
     MS_ROTATE_MATRIX_Y(dst, src, v0, p1);
 }
 
-void MsRotMatrixZ(float *dst, float *src, float a)
+void MsRotMatrixZ(float *dst, float *src, float angle)
 {
     float v0[4];
     float v1[4];
     float *p1;
     float s, ns, c;
 
-    v0[0] = cosf(a);
-    s = sinf(a);
+    v0[0] = cosf(angle);
+    s = sinf(angle);
     ns = -s;
     c = v0[0];
     v0[1] = s;
@@ -207,20 +208,20 @@ void MsRotMatrixZ(float *dst, float *src, float a)
     MS_ROTATE_MATRIX_Z(dst, src, v0, p1);
 }
 
-void MsVectorPolar2Rect(float *dst, const float *org, float a, float b, float r)
+void MsVectorPolar2Rect(float *dst, const float *origin, float yaw, float pitch, float radius)
 {
-    float v0[4];
-    float v1[4];
-    float *p1;
+    float pitchBasis[4];
+    float yawBasis[4];
+    float *yawVector;
 
-    v0[0] = cosf(b);
-    v0[1] = sinf(b);
-    v1[0] = cosf(a);
-    v1[2] = sinf(a);
-    p1 = v1;
-    ms_polar_to_vector(v0, p1, r);
-    if (org != 0) {
-        ms_add_origin(org);
+    pitchBasis[0] = cosf(pitch);
+    pitchBasis[1] = sinf(pitch);
+    yawBasis[0] = cosf(yaw);
+    yawBasis[2] = sinf(yaw);
+    yawVector = yawBasis;
+    ms_polar_to_vector(pitchBasis, yawVector, radius);
+    if (origin != 0) {
+        ms_add_origin(origin);
     }
     VU0_SQC2(7, 0, dst);
 }
@@ -304,13 +305,13 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
     }
 }
 
-void MsScaleAboutPoint(float *a, float *b, float *c)
+void MsScaleAboutPoint(float *point, float *center, float *factors)
 {
-    ms_scale_load(a, c);
-    if (b != 0) {
-        ms_scale_sub_center(b);
+    ms_scale_load(point, factors);
+    if (center != 0) {
+        ms_scale_sub_center(center);
     }
-    ms_scale_store(a);
+    ms_scale_store(point);
 }
 
 void MsMulVector(float *v, float scale)
@@ -380,7 +381,8 @@ int Rng_ClockSeed(void) {
     return (b[0] ^ b[1] ^ b[2] ^ b[3] ^ b[4] ^ b[5] ^ b[6] ^ b[7]) + 1;
 }
 
-void MsRandMize(s32 arg0)
+/* The save seed offset and current vertical sync count are combined by the caller. */
+void MsRandMize(s32 seedOffset)
 {
     s32 *output;
     s32 seed;
@@ -388,7 +390,7 @@ void MsRandMize(s32 arg0)
 
     remaining = 0x43;
     seed = Rng_ClockSeed();
-    seed *= arg0 + 1;
+    seed *= seedOffset + 1;
     g_MsRndSeed = (seed * 0x420C56D7) + 0x2E0A;
     g_MsRndSeedClock = (seed * 0x599E67E6) + 0x301D;
     MsRnd();
@@ -424,13 +426,13 @@ int MsRndClock(void) {
     return g_MsRndSeedClock & 0x7FFFFFFF;
 }
 
-int brnd(int i) {
+int brnd(int stream) {
     int v;
-    g_MsRandState[i] = g_MsRandState[i] * g_BrndMulTable[i];
-    g_MsRandState[i] ^= g_BrndXorTable[i];
-    v = g_MsRandState[i];
-    g_MsRandState[i] = (v >> 16) + (v << 16);
-    return g_MsRandState[i] & 0x7FFFFFFF;
+    g_MsRandState[stream] = g_MsRandState[stream] * g_BrndMulTable[stream];
+    g_MsRandState[stream] ^= g_BrndXorTable[stream];
+    v = g_MsRandState[stream];
+    g_MsRandState[stream] = (v >> 16) + (v << 16);
+    return g_MsRandState[stream] & 0x7FFFFFFF;
 }
 
 u8 *MsGetVectorBuildDateString(void) {
