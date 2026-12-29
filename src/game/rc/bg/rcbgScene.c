@@ -227,42 +227,46 @@ typedef struct RcbgVoice {
     u8 pad18[0xA8];
 } RcbgVoice;
 
-void rcbgSceneDrawLayerSorted(RcbgScene *p, int a1, int a2)
+enum { LAYER_LATE = 0x40, LAYER_DRAWN = 0x8000 };
+
+/* Draws the layers from the farthest to the nearest. lateOnly: those with LAYER_LATE, else the others. farOnly: also
+ * leaves out the layers in front of the split depth. */
+void rcbgSceneDrawLayerSorted(RcbgScene *scene, int lateOnly, int farOnly)
 {
     Blk64 tag = g_RcbgSceneLayerGsRegsInit;
     int i;
     int j;
-    RcbgVoice *v;
+    RcbgVoice *layer;
 
-    if (a1 != 0 || a2 != 0) {
-        rcPacketDataSetAdr((sptr *)((u8 *)p + 0x110), (sptr)RCBG_PRE()->buf0C);
+    if (lateOnly != 0 || farOnly != 0) {
+        rcPacketDataSetAdr((sptr *)&scene->w110, (sptr)RCBG_PRE()->buf0C);
     }
-    if (p->count == 0) {
+    if (scene->count == 0) {
         return;
     }
-    if ((p->flags & 1) == 0) {
+    if ((scene->flags & 1) == 0) {
         return;
     }
-    if (a2 != 0 && p->f108 == 0.0f) {
+    if (farOnly != 0 && scene->splitDepth == 0.0f) {
         return;
     }
     ((u64 *)&tag)[0] = 0x60ULL;
     ((u64 *)&tag)[2] = 0x5000FULL;
     ((u64 *)&tag)[4] = 0x8000008080ULL;
     rcbgSetReg((void *)&tag);
-    v = (RcbgVoice *)p->layers;
-    for (i = 0; i < p->count; i++, v++) {
-        v->flags &= ~0x8000;
+    layer = (RcbgVoice *)scene->layers;
+    for (i = 0; i < scene->count; i++, layer++) {
+        layer->flags &= ~LAYER_DRAWN;
     }
-    for (i = 0; i < p->count; i++) {
+    for (i = 0; i < scene->count; i++) {
         int best = -1;
         float bestZ = -1.0f;
-        RcbgVoice *layers = (RcbgVoice *)p->layers;
+        RcbgVoice *layers = (RcbgVoice *)scene->layers;
 
-        v = layers;
-        for (j = 0; j < p->count; j++, v++) {
-            if ((v->flags & 0x8000) == 0 && v->z > bestZ) {
-                bestZ = v->z;
+        layer = layers;
+        for (j = 0; j < scene->count; j++, layer++) {
+            if ((layer->flags & LAYER_DRAWN) == 0 && layer->z > bestZ) {
+                bestZ = layer->z;
                 best = j;
             }
         }
@@ -273,35 +277,35 @@ void rcbgSceneDrawLayerSorted(RcbgScene *p, int a1, int a2)
             int doDraw;
             int mode;
 
-            v = &layers[best];
-            if (a2 != 0) {
-                if (p->f108 > v->z) {
+            layer = &layers[best];
+            if (farOnly != 0) {
+                if (scene->splitDepth > layer->z) {
                     mode = 0;
                     doDraw = 0;
                 } else {
-                    doDraw = !((v->flags >> 6) & 1);
-                    mode = v->flags >> 4;
+                    doDraw = !((layer->flags >> 6) & 1);
+                    mode = layer->flags >> 4;
                     mode &= 1;
                 }
-            } else if (a1 != 0) {
+            } else if (lateOnly != 0) {
                 mode = 0;
-                doDraw = v->flags >> 6;
+                doDraw = layer->flags >> 6;
                 doDraw &= 1;
             } else {
-                doDraw = !((v->flags >> 6) & 1);
-                mode = v->flags >> 4;
+                doDraw = !((layer->flags >> 6) & 1);
+                mode = layer->flags >> 4;
                 mode &= 1;
             }
             if (doDraw != 0) {
-                rcbgLayerDraw(v, mode);
+                rcbgLayerDraw(layer, mode);
             }
-            v->flags |= 0x8000;
+            layer->flags |= LAYER_DRAWN;
         }
     }
     rcbgRestoreReg();
     {
         RcbgPre *core = RCBG_PRE();
-        s32 diff = (sptr)p->pktCur - (sptr)p->w110;
+        s32 diff = (sptr)scene->pktCur - (sptr)scene->w110;
         if (core->w10 < diff) {
             core->w10 = diff;
         }
@@ -322,12 +326,12 @@ void rcbgSceneSetChadist(RcbgScene *p)
             Ch_GetPos(chr, &v[0], &v[1], &v[2]);
             v[3] = 1.0f;
             sceVu0ApplyMatrix(v, ms_camera_matrix, v);
-            p->f108 = (v[2] / v[3]) * 0.1f;
+            p->splitDepth = (v[2] / v[3]) * 0.1f;
         } else {
-            p->f108 = 98.0f;
+            p->splitDepth = 98.0f;
         }
     } else {
-        p->f108 = 0.0f;
+        p->splitDepth = 0.0f;
     }
     core = RCBG_PRE();
     core->w10 = 0;
@@ -368,7 +372,7 @@ typedef struct {
     float fFC;
 } RcbgScenePool;
 
-float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, float ox, float oy);
+float rcbgSetProjectionMatrixSub(void *out, int unused, float fov, float *out_f, float ox, float oy);
 void rcbgSetClipMatrix(float a, float b, float c, float d, float e);
 void rcbgSetViewMatrix(float *out, float *eye, float *tgt, float *up, float ang);
 

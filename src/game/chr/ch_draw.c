@@ -19,6 +19,7 @@ int EnableDmac(int channel);
 int EnableIntc(int cause);
 #endif
 #include "ffx/dma_channel.h"
+#include "ffx/ee_regs.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -1182,7 +1183,7 @@ void Ch_DrawMain(void)
     }
 
     if (count != 0) {
-        timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
+        timer = EE_T0_COUNT;
         for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
             if (!p->active) {
                 continue;
@@ -1208,7 +1209,7 @@ void Ch_DrawMain(void)
                 op_et_chr_draw_on(p);
             }
         }
-        Ch_SetFuka(3, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
+        Ch_SetFuka(3, EE_T0_COUNT - timer);
 
         for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
             if (!p->active) {
@@ -1221,7 +1222,7 @@ void Ch_DrawMain(void)
             p->lastDrawPosition = p->position;
         }
 
-        list = (struct Chr **)0x70000000;
+        list = (struct Chr **)EE_SCRATCHPAD;
         sum = 0;
         count = 0;
         for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
@@ -1265,8 +1266,8 @@ void Ch_DrawMain(void)
             list[count - 1]->drawNext = 0;
 
             EE_PROTO(s32 (*)(void), Ch_DrawReserveCalcNorm)(); /* an int result is reserved here, the definition can only be void */
-            *(volatile u32 *)0x10000000 = 0; /* volatile: EE T0_COUNT (HW MMIO) */
-            timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
+            EE_T0_COUNT = 0;
+            timer = EE_T0_COUNT;
             pkt = Ch_DrawBuildSetupPacket(Sg_GetSpadPtr());
             if (sum != 0 || g_ChrDrawFourceSpec != 0) {
                 pkt = Ch_TextureSendSpecular(pkt);
@@ -1294,7 +1295,7 @@ void Ch_DrawMain(void)
             }
         }
     }
-    Ch_SetFuka(4, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
+    Ch_SetFuka(4, EE_T0_COUNT - timer);
 }
 
 #ifndef FFX_PARTIAL_EE

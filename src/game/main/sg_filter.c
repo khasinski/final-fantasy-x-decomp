@@ -411,9 +411,9 @@ void Sg_DrawFilter(void)
     Sg_GsEnd();
 }
 
-void Sg_DebugFill(s32 a)
+void Sg_DebugFill(s32 color)
 {
-    s32 temp_2;
+    s32 nextY;
 
     Sg_GsSetPacket(0);
     Sg_GsStart();
@@ -421,24 +421,24 @@ void Sg_DebugFill(s32 a)
     Sg_GsSCISSOR(0, 0x200, 0, 0x340);
     Sg_GsTEST(1, 1, 0, 0, 0, 0, 1, 1);
     Sg_GsPRIM(6);
-    if (a == -1) {
+    if (color == -1) {
         Sg_GsRGBAQ(0, 0, 0, 0);
         Sg_GsXYZF2(0, 0);
         Sg_GsXYZF2(0x200, 0x340);
     } else {
-        Sg_GsRGBAQ((a & 2) ? 0xFF : 0, (a & 4) ? 0xFF : 0, (a & 1) ? 0xFF : 0, 0);
+        Sg_GsRGBAQ((color & 2) ? 0xFF : 0, (color & 4) ? 0xFF : 0, (color & 1) ? 0xFF : 0, 0);
         Sg_GsXYZF2(0, g_SgDebugFillY);
         Sg_GsXYZF2(0x200, g_SgDebugFillY + 4);
-        if (a & 0xF0) {
-            a >>= 4;
-            Sg_GsRGBAQ((a & 2) ? 0xFF : 0, (a & 4) ? 0xFF : 0, (a & 1) ? 0xFF : 0, 0);
+        if (color & 0xF0) {
+            color >>= 4;
+            Sg_GsRGBAQ((color & 2) ? 0xFF : 0, (color & 4) ? 0xFF : 0, (color & 1) ? 0xFF : 0, 0);
             Sg_GsXYZF2(0, g_SgDebugFillY);
             Sg_GsXYZF2(0x100, g_SgDebugFillY + 4);
         }
     }
-    temp_2 = g_SgDebugFillY + 6;
-    g_SgDebugFillY = temp_2;
-    if (temp_2 >= 0xDD) {
+    nextY = g_SgDebugFillY + 6;
+    g_SgDebugFillY = nextY;
+    if (nextY >= 0xDD) {
         g_SgDebugFillY = 0;
     }
     Sg_GsEnd();
@@ -710,34 +710,34 @@ s32 Sg_DrawSetEnvironmentInitMovie(void)
 
 void Sg_DrawSetEnvironment(int screen)
 {
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s32 sp1C;
+    s32 x;
+    s32 y;
+    s32 width;
+    s32 height;
     s32 pad[4];
-    GsDmaPkt *temp_16;
-    s8 temp_16_2;
+    GsDmaPkt *packet;
+    s8 target;
 
-    temp_16 = Sg_GetSpadPtr();
-    g_SgDrawTarget = MsGetScreenData(&sp10, &sp14, &sp18, &sp1C, &g_SgDrawTargetAddr);
-    sp18 += 1;
-    sp1C += 1;
-    Sg_GsSetPacket(temp_16);
+    packet = Sg_GetSpadPtr();
+    g_SgDrawTarget = MsGetScreenData(&x, &y, &width, &height, &g_SgDrawTargetAddr);
+    width += 1;
+    height += 1;
+    Sg_GsSetPacket(packet);
     Sg_GsStartVIF();
-    temp_16_2 = g_SgDrawTarget;
+    target = g_SgDrawTarget;
     Sg_DrawSetFrame();
-    if (temp_16_2 != g_SgDrawTargetPrev) {
+    if (target != g_SgDrawTargetPrev) {
         Sg_GsXYOFFSET2(0, 0);
         Sg_GsSCISSOR2(0, 0x200, 0, 0x1A1);
         Sg_GsTEST2(1, 0, 0, 2, 0, 0, 1, 1);
         Sg_GsPRIM(0x206);
-        Sg_GsXYZF2(sp10, sp14);
-        Sg_GsXYZF2(sp10 + sp18, sp14 + sp1C);
+        Sg_GsXYZF2(x, y);
+        Sg_GsXYZF2(x + width, y + height);
     }
-    g_SgDrawTargetPrev = temp_16_2;
-    Sg_GsXYOFFSET2(sp10, sp14);
-    Sg_GsSCISSOR2(sp10, sp10 + sp18, sp14, sp14 + sp1C);
-    Sg_GsXYOFFSET(sp10, sp14);
-    Sg_GsSCISSOR(sp10, sp10 + sp18, sp14, sp14 + sp1C);
+    g_SgDrawTargetPrev = target;
+    Sg_GsXYOFFSET2(x, y);
+    Sg_GsSCISSOR2(x, x + width, y, y + height);
+    Sg_GsXYOFFSET(x, y);
+    Sg_GsSCISSOR(x, x + width, y, y + height);
     SendSpadToMFIFO(Sg_GsEnd2());
 }

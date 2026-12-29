@@ -332,6 +332,15 @@ typedef struct ParticleShapeKey {
     u8 randomMask;
 } ParticleShapeKey;
 
+/* The current event of an object: a slot in its event table. */
+#define PARTICLE_SHAPE_EVENT_SLOT(object, def, index) \
+    ((ParticleShapeKey **)((u8 *)(object) + (def)->eventTableOffset + (index) * 4))
+
+typedef struct ParticleShapeFrameWork {
+    u16 time;
+    u16 frame;
+} ParticleShapeFrameWork;
+
 /* ---- pppSRandUpCV ---- */
 float pppSRandUpCV_Draw(u8 range);
 s8 pppSRandUpCV_Scale(s8 a, float s);

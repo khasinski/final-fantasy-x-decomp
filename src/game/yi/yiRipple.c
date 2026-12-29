@@ -6,24 +6,25 @@
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
+#include "ffx/ee_regs.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void yiScreff_SendPacket(void *arg0, s32 arg1) {
-    DmaChannel *temp_2;
+void yiScreff_SendPacket(void *packet, s32 qwc) {
+    DmaChannel *channel;
 
     Sg_MFIFOSync();
     sceGsSyncPath(0, 0);
-    temp_2 = sceDmaGetChan(2);
-    sceDmaSync(temp_2, 0, 0x100);
-    temp_2->chcr.bytes[0] |= 1;
-    *(u8 *)(temp_2) |= 0x40;
-    temp_2->chcr.bytes[0] &= 0x7F;
-    DMA_SET_NORMAL_MODE(temp_2);
+    channel = sceDmaGetChan(2);
+    sceDmaSync(channel, 0, 0x100);
+    channel->chcr.bytes[0] |= 1;
+    *(u8 *)(channel) |= DMA_CHCR_TTE;
+    channel->chcr.bytes[0] &= 0x7F;
+    DMA_SET_NORMAL_MODE(channel);
     FlushCache(0);
-    sceDmaSendN(temp_2, arg0, arg1);
+    sceDmaSendN(channel, packet, qwc);
 }
 
 void yiScreff_entry(YiRenderWork *s, int a) {
@@ -161,7 +162,7 @@ void yiScreff_draw(YiRenderWork *s)
     float tt;
     float ss;
 
-    spr = (YiGridColumn *)0x70000000;
+    spr = (YiGridColumn *)EE_SCRATCHPAD;
     Sg_MFIFOSync();
     sceGsSyncPath(0, 0);
     fbp = 0x30000;

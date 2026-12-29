@@ -7,6 +7,7 @@
 #include "common.h"
 #include "ch_func_check.h"
 #include "ffx/chr_cmd.h"
+#include "ffx/ee_regs.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_motion_names.h"
@@ -1123,7 +1124,7 @@ void Ch_CalcMain(void)
         }
         }
     }
-    t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
+    t0 = EE_T0_COUNT;
     for (p = g_ChrPool; p != (g_ChrPool + g_ChrPoolCount); p++) {
         if (!p->active) {
             continue;
@@ -1140,7 +1141,7 @@ void Ch_CalcMain(void)
             }
         }
     }
-    g_ChrFuka[1] = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT (HW MMIO) */
+    g_ChrFuka[1] = EE_T0_COUNT - t0;
 }
 
 void func_00109B80(void) {

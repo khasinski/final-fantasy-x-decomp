@@ -7,6 +7,7 @@
 #include "ch_func_check.h"
 #include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
+#include "ffx/ee_regs.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 
@@ -32,7 +33,7 @@ extern volatile int g_ChrVif1ChainEndCount; /* volatile: VIF1 interrupt counter 
 
 int Ch_Vif1ChainEndHandler(void)
 {
-    if ((*(volatile u32 *)0x10009000 & 0xFFFF0000) == 0xF0000000) { /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
+    if (((u32)DMA_VIF1_CHCR & 0xFFFF0000) == 0xF0000000) {
         g_ChrVif1ChainEndCount++;
         Sg_StoreVif1IntrTime();
     }
@@ -179,11 +180,11 @@ void Ch_TextureLoadAnim(Chr *chr) {
                 end[0] = 0x70000000;
                 FlushCache(0);
                 do {
-                } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
+                } while (DMA_VIF1_CHCR & 0x100);
                 sceDmaSend(dmaVif1, packet);
                 do {
 
-                } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
+                } while (DMA_VIF1_CHCR & 0x100);
             }
         }
     }

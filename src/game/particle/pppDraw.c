@@ -343,51 +343,46 @@ void pppDrawShapeCon(ScriptWork *base, T6_PrEnt *ctx) {
     w->h0 = w->h2 = 0;
 }
 
-typedef struct {
-    /* 0x00 */ u16 h0;
-    /* 0x02 */ u16 h2;
-} Work26D8B0;
-
-void pppDrawShape0(u8 *base, u8 *k, T6_PrEnt *ctx)
+void pppDrawShape0(ScriptWork *base, ParticleShapeKey *key, T6_PrEnt *ctx)
 {
     ShapeDrawWork shapeWork;
-    u8 *col_src;
-    Work26D8B0 *w;
+    u8 *rgba;
+    ParticleShapeFrameWork *w;
     DISC_WORD(ShapeAnimation) *entry;
     ShapeAnimation *data;
     ShapeFrame *frame;
     s32 ofs;
 
-    w = SLOT_WORK(Work26D8B0, base, ctx, 0);
-    col_src = SLOT_WORK(u8, base, ctx, 1);
-    if (*(u32 *)(k + 4) == 0xFFFF) {
+    w = SLOT_WORK(ParticleShapeFrameWork, base, ctx, 0);
+    rgba = SLOT_WORK(u8, base, ctx, 1);
+    if (key->animation == PARTICLE_NO_RESOURCE) {
         return;
     }
-    entry = g_PppCurrentHeapMgr->tbl + *(u32 *)(k + 4);
-    shapeWork.draw.secondMatrix = base + 0x50;
-    shapeWork.draw.matrix = base + 0x50;
+    entry = g_PppCurrentHeapMgr->tbl + key->animation;
+    shapeWork.draw.secondMatrix = base->m50;
+    shapeWork.draw.matrix = base->m50;
     shapeWork.draw.flags = 0x80;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.field18 = 0;
-    MMI_MUL_COLOR(SHAPE_RGBA(shapeWork.draw), col_src, (u8 *)ppvMng + 0x70);
+    MMI_MUL_COLOR(SHAPE_RGBA(shapeWork.draw), rgba, ppvMng->scale);
     data = DISC_PTR(ShapeAnimation, *entry);
-    frame = &data->frames[w->h2];
+    frame = &data->frames[w->frame];
     ofs = frame->offset;
     shapeWork.draw.packet = g_pppPacketPtr;
     g_pppPacketPtr = op_shape_draw(shapePacketAt(data, ofs), &shapeWork.draw);
     if (g_pppUpdatePaused == 0) {
-        w->h0 += *(u16 *)(k + 8);
-        if (w->h0 >= frame->duration) {
-            u16 old = w->h2;
-            w->h0 -= (u16)frame->duration;
-            w->h2 = old + 1;
-            if (w->h2 >= data->packetCount) {
+        w->time += key->frameStep;
+        if (w->time >= frame->duration) {
+            u16 old = w->frame;
+            w->time -= (u16)frame->duration;
+            w->frame = old + 1;
+            if (w->frame >= data->packetCount) {
                 if (frame->flags & 0x80) {
-                    w->h2 = 0;
-                    w->h0 = 0;
+                    w->frame = 0;
+                    w->time = 0;
                 } else {
-                    w->h2 = old;
-                    w->h0 = 0;
+                    w->frame = old;
+                    w->time = 0;
                 }
             }
         }
@@ -395,53 +390,27 @@ void pppDrawShape0(u8 *base, u8 *k, T6_PrEnt *ctx)
 }
 
 
-typedef struct P26Node {
-    struct P26Node *next;
-    u8 pad4[8];
-    int wC;
-} P26Node;
-
-typedef struct P26List {
-    u8 pad0[4];
-    P26Node *head;
-    u8 pad8[4];
-    u16 count;
-} P26List;
-
-typedef struct P26Arg1 {
-    u8 pad0[0xC];
-    int b0 : 1;
-    u8 pad10[0x10];
-    int ofs20;
-} P26Arg1;
-
-typedef struct P26Arg2 {
-    u8 pad0[4];
-    u16 step4;
-} P26Arg2;
-
-
-void pppDrawShape(P26List *list, P26Arg1 *event, P26Arg2 *ctx, int slotIndex)
+void pppDrawShape(T6_PrCls *cls, T6_PrDef *def, T6_PrEnt *ctx, int index)
 {
-    P26Node *object;
+    ScriptWork *object;
     int count;
-    int **slot;
-    int *p;
-    int *next;
+    ParticleShapeKey **slot;
+    ParticleShapeKey *key;
+    ParticleShapeKey *next;
 
-    object = list->head;
-    switch (event->b0) {
+    object = cls->first;
+    switch (def->skipAfterFrame) {
     case 0:
-        count = list->count;
+        count = cls->count;
         do {
-            slot = (int **)((char *)object + event->ofs20 + slotIndex * 4);
-            p = *slot;
-            next = (int *)((char *)p + ctx->step4);
-            if (*next == object->wC) {
-                p = next;
-                *slot = p;
+            slot = PARTICLE_SHAPE_EVENT_SLOT(object, def, index);
+            key = *slot;
+            next = (ParticleShapeKey *)((u8 *)key + ctx->eventSize);
+            if (next->triggerTime == object->frameTime) {
+                key = next;
+                *slot = key;
             }
-            pppDrawShape0((u8 *)object, (u8 *)p, (T6_PrEnt *)ctx);
+            pppDrawShape0(object, key, ctx);
             count--;
             object = object->next;
         } while (count != 0);

@@ -636,7 +636,7 @@ void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 void rcPrimBatu(float *col, float cx, float cy, float radius);
 void rcbgSetViewMatrix(void *out, float *eye, float *target, void *up, float angle);
 void rcbgGuideGetScreen(void *, float *, float *);
-float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, float ox, float oy);
+float rcbgSetProjectionMatrixSub(void *out, int unused, float fov, float *out_f, float ox, float oy);
 void rcPrimBox(float cx, float cy, float w, float h, float *col);
 void rcPrimLine(float x0, float y0, float x1, float y1, float *col);
 void rcbgGuideUpdateWalk(struct RcbgGuide *, void *, float *);

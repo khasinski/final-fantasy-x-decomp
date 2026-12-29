@@ -287,7 +287,7 @@ typedef struct RcbgScene {
     float fFC;
     int i100;
     int i104;
-    float f108;
+    float splitDepth; /* 0x108: layers in front of it are left out of the far pass */
     int i10C;
     uptr w110;
     void *pktCur;  /* 0x114 */

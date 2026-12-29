@@ -246,45 +246,56 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
-void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
+/* Moves a sprite toward the viewer or away from it: the offset is added in the view, after the view matrix, or in the
+ * world. */
+enum { OFFSET_LOCAL, OFFSET_VIEW, OFFSET_WORLD };
+
+typedef struct ParticleOffsetKey {
+    u8 pad0[0x10];
+    Vec4 offset;
+    Vec4 scale;
+    u8 space;                   /* OFFSET_* */
+} ParticleOffsetKey;
+
+void pppKeZCrctDraw(ScriptWork *base, ParticleOffsetKey *key, T6_PrEnt *ctx)
 {
     Vec4 mat[4];
-    s32 slot0 = PROPERTY_SLOTS(ctx)[0];
-    u8 *p20 = param + 0x20;
-    u8 *mng = (u8 *)ppvMng;
-    u8 *b10;
-    u8 *dst = base + (slot0 + 0xA0);
+    s32 matrixSlot = PROPERTY_SLOTS(ctx)[0];
+    Vec4 *scale = &key->scale;
+    T6_ColMgr *mng = ppvMng;
+    Vec4 *basis;
+    u8 *dst = base->data + matrixSlot;
 
-    b10 = base + 0x10;
-    vu0_scale_basis_vf9(mat, b10, p20);
-    *(u_long128 *)&mat[3] = *(u_long128 *)(base + 0x40);
+    basis = base->m10;
+    vu0_scale_basis_vf9(mat, basis, scale);
+    *(u_long128 *)&mat[3] = *(u_long128 *)&base->position.vector;
 
-    switch (*(u8 *)(param + 0x30)) {
-    case 0:
+    switch (key->space) {
+    case OFFSET_LOCAL:
         {
             Vec4 *m3 = &mat[3];
-            VU0_ADD_XYZW_VF10_INPLACE(m3, param + 0x10);
+            VU0_ADD_XYZW_VF10_INPLACE(m3, &key->offset);
             VU0_ABM_MUL_MATRIX_SRC_FIRST(mat, g_pppWorldViewMatrix, mat);
         }
         break;
-    case 1:
+    case OFFSET_VIEW:
         {
-            u8 *p10;
+            Vec4 *offset;
             Vec4 *m3;
             VU0_ABM_MUL_MATRIX_SRC_FIRST(mat, g_pppWorldViewMatrix, mat);
-            p10 = param + 0x10;
+            offset = &key->offset;
             m3 = &mat[3];
-            VU0_ADD_XYZW_VF10_INPLACE(m3, p10);
+            VU0_ADD_XYZW_VF10_INPLACE(m3, offset);
         }
         break;
-    case 2:
+    case OFFSET_WORLD:
         {
-            u8 *p10;
+            Vec4 *offset;
             Vec4 *m3;
             VU0_ABM_MUL_MATRIX_SRC_FIRST(mat, g_pppWorldMatrix, mat);
-            p10 = 0x10 + param;
+            offset = &key->offset;
             m3 = &mat[3];
-            VU0_MUL_ADD_XYZ_VF10(m3, p10, mng + 0x60);
+            VU0_MUL_ADD_XYZ_VF10(m3, offset, mng->pose.scale);
             VU0_ABM_MUL_MATRIX_SRC_FIRST(mat, g_pppCameraMatrix, mat);
         }
         break;
@@ -293,37 +304,37 @@ void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
     VU0_ABM_MUL_MATRIX_SRC_FIRST(dst, g_pppScreenMatrix, mat);
 }
 
-void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
+void pppKeZCrctShpDraw(ScriptWork *base, ParticleOffsetKey *key, T6_PrEnt *ctx)
 {
     Vec4 mat[4];
     Vec4 v;
-    s32 slot0 = PROPERTY_SLOTS(ctx)[0];
-    u8 *b10 = base + 0x10;
-    u8 *mng60 = (u8 *)ppvMng + 0x60;
-    u8 *dst = base + (slot0 + 0xA0);
-    Vec4 *vp;
-    u8 *b40;
-    u8 *p20;
+    s32 matrixSlot = PROPERTY_SLOTS(ctx)[0];
+    Vec4 *basis = base->m10;
+    float *managerScale = ppvMng->pose.scale;
+    u8 *dst = base->data + matrixSlot;
+    Vec4 *moved;
+    Vec4 *position;
+    Vec4 *scale;
 
-    vu0_scale_basis_vf9(mat, b10, mng60);
+    vu0_scale_basis_vf9(mat, basis, managerScale);
 
-    vp = &v;
-    p20 = param + 0x20;
-    b40 = base + 0x40;
-    vu0_mul_xyz_vf10(vp, b40, p20);
+    moved = &v;
+    scale = &key->scale;
+    position = &base->position.vector;
+    vu0_mul_xyz_vf10(moved, position, scale);
 
-    switch (*(u8 *)(param + 0x30)) {
-    case 0:
-        VU0_ADD_XYZW_VF10(vp, vp, param + 0x10);
-        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldViewMatrix, vp);
+    switch (key->space) {
+    case OFFSET_LOCAL:
+        VU0_ADD_XYZW_VF10(moved, moved, &key->offset);
+        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldViewMatrix, moved);
         break;
-    case 1:
-        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldViewMatrix, vp);
-        VU0_ADD_XYZW_VF10(&mat[3], &mat[3], param + 0x10);
+    case OFFSET_VIEW:
+        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldViewMatrix, moved);
+        VU0_ADD_XYZW_VF10(&mat[3], &mat[3], &key->offset);
         break;
-    case 2:
-        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldMatrix, vp);
-        VU0_MUL_ADD_XYZ_VF10(&mat[3], param + 0x10, mng60);
+    case OFFSET_WORLD:
+        VU0_ABM_APPLY_POINT_SRC_FIRST(&mat[3], g_pppWorldMatrix, moved);
+        VU0_MUL_ADD_XYZ_VF10(&mat[3], &key->offset, managerScale);
         break;
     }
 
@@ -648,102 +659,70 @@ void pppDrawShapeXCon(ScriptWork *base, T6_PrEnt *ctx) {
 }
 
 
-typedef struct {
-    u16 time;
-    u16 frame;
-} Wk28F408;
 
-typedef struct P28Node {
-    struct P28Node *next;
-    u8 pad4[8];
-    s32 wC;
-} P28Node;
-
-typedef struct P28List {
-    u8 pad0[4];
-    P28Node *head;
-    u8 pad8[4];
-    u16 count;
-} P28List;
-
-typedef struct P28Arg1 {
-    u8 pad0[0xC];
-    int b0 : 1;
-    u8 pad10[0x10];
-    s32 ofs20;
-} P28Arg1;
-
-typedef struct P28Arg2 {
-    u8 pad0[4];
-    u16 step4;
-    u8 pad6[6];
-    s32 *info;
-} P28Arg2;
-
-
-void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
+void pppDrawShapeX(T6_PrCls *cls, T6_PrDef *def, T6_PrEnt *ctx, s32 index)
 {
     ShapeDrawWork shapeWork;
-    P28Node *node;
+    ScriptWork *object;
     s32 count;
 
-    node = a0->head;
-    switch (a1->b0) {
+    object = cls->first;
+    switch (def->skipAfterFrame) {
     case 0:
-        count = a0->count;
+        count = cls->count;
         {
-            u32 *colPtr = &shapeWork.draw.color;
+            u32 *rgba = &shapeWork.draw.color;
             do {
-                u8 **slot = (u8 **)((u8 *)node + a1->ofs20 + a3 * 4);
-                u8 *p = *slot;
-                u8 *next = p + a2->step4;
-                s32 *info;
-                Wk28F408 *w;
-                u8 *colSrc;
+                ParticleShapeKey **slot = PARTICLE_SHAPE_EVENT_SLOT(object, def, index);
+                ParticleShapeKey *key = *slot;
+                ParticleShapeKey *next = (ParticleShapeKey *)((u8 *)key + ctx->eventSize);
+                s32 *slots;
+                ParticleShapeFrameWork *w;
+                u8 *source;
 
-                if (*(s32 *)next == node->wC) {
-                    p = next;
-                    *slot = p;
+                if (next->triggerTime == object->frameTime) {
+                    key = next;
+                    *slot = key;
                 }
-                info = a2->info;
-                w = (Wk28F408 *)((u8 *)node + (info[0] + 0xA0));
-                colSrc = (u8 *)node + (info[1] + 0xA0);
-                if (*(u32 *)(p + 4) != 0xFFFF) {
-                    DISC_WORD(ShapeAnimation) *entry = g_PppCurrentHeapMgr->tbl + *(u32 *)(p + 4);
+                slots = PROPERTY_SLOTS(ctx);
+                w = (ParticleShapeFrameWork *)(object->data + slots[0]);
+                source = object->data + slots[1];
+                if (key->animation != PARTICLE_NO_RESOURCE) {
+                    DISC_WORD(ShapeAnimation) *entry = g_PppCurrentHeapMgr->tbl + key->animation;
                     ShapeAnimation *hdr;
-                    ShapeFrame *key;
+                    ShapeFrame *frame;
                     s32 ofs;
 
                     shapeWork.draw.flags = 0x80;
-                    if (p[0xC] != 0) {
+                    if (key->enable800 != 0) {
                         shapeWork.draw.flags = 0x880;
                     }
-                    if (p[0xD] != 0) {
+                    if (key->enable400 != 0) {
                         shapeWork.draw.flags |= 0x400;
                     }
-                    if (p[0xE] != 0) {
-                        shapeWork.draw.secondMatrix = (u8 *)node + (info[3] + 0xA0);
+                    if (key->useSlot4 != 0) {
+                        shapeWork.draw.secondMatrix = object->data + slots[3];
                     } else {
                         shapeWork.draw.secondMatrix = 0;
                     }
-                    shapeWork.draw.matrix = (u8 *)node + 0x50;
+                    shapeWork.draw.matrix = object->m50;
                     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
                     shapeWork.draw.field18 = 0;
-                    MMI_MUL_COLOR(colPtr, colSrc, ppvMng->scale);
+                    MMI_MUL_COLOR(rgba, source, ppvMng->scale);
                     hdr = DISC_PTR(ShapeAnimation, *entry);
-                    key = &hdr->frames[w->frame];
-                    ofs = key->offset;
+                    frame = &hdr->frames[w->frame];
+                    ofs = frame->offset;
                     shapeWork.draw.packet = g_pppPacketPtr;
                     g_pppPacketPtr = op_shape_draw(shapePacketAt(hdr, ofs), &shapeWork.draw);
                     if (g_pppUpdatePaused == 0) {
-                        w->time += *(u16 *)(p + 8);
-                        if (w->time >= key->duration) {
+                        w->time += key->frameStep;
+                        if (w->time >= frame->duration) {
                             u16 prev;
-                            w->time -= key->duration;
+                            w->time -= frame->duration;
                             prev = w->frame;
                             w->frame++;
                             if (w->frame >= hdr->packetCount) {
-                                if (key->flags & 0x80) {
+                                if (frame->flags & 0x80) {
                                     w->frame = 0;
                                     w->time = 0;
                                 } else {
@@ -755,7 +734,7 @@ void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
                     }
                 }
                 count--;
-                node = node->next;
+                object = object->next;
             } while (count != 0);
         }
         break;

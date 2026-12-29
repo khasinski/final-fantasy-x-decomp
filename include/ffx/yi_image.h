@@ -105,7 +105,7 @@ void rcbgSceneProc(RcbgScene *p);
 void rcbgSceneProcLayer(RcbgScene *p);
 void rcbgSceneDrawLayer(RcbgScene *p);
 void rcbgSceneDrawLayerAfterOt3d(void *pool, void *unused);
-void rcbgSceneDrawLayerSorted(RcbgScene *p, int a, int b);
+void rcbgSceneDrawLayerSorted(RcbgScene *scene, int lateOnly, int farOnly);
 void rcbgSceneSetChadist(RcbgScene *p);
 void rcbgSceneWaveC0Update(RcbgScene *p);
 void rcbgSceneWaveDCProc(RcbgScene *p);

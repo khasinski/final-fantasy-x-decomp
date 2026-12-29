@@ -152,6 +152,7 @@ void KeDirAngle_Step(ScriptWork *, PropertyEvent *, T6_PrEnt *);
 struct TailKey;
 struct KeTh4138Ev;
 struct HazeKey;
+struct ParticleOffsetKey;
 struct RefractEvent;
 struct ParticleLensDeltaKey;
 void KeThAttr_Step(ScriptWork *, KeThAttrKey *, T6_PrEnt *);
@@ -261,17 +262,11 @@ void pppDrawRainDraw(ScriptWork *, YanagiFieldKey *, T6_PrEnt *);
 s32 pppDrawSprite(ScriptWork *, PropertyEvent *, T6_PrEnt *);
 
 /* Shape classes and field emitters. */
-struct P26List;
-struct P26Arg1;
-struct P26Arg2;
-struct P28List;
-struct P28Arg1;
-struct P28Arg2;
 struct ParticleAccelKey;
 struct ParticleTrackKey;
-void pppDrawShape(struct P26List *, struct P26Arg1 *, struct P26Arg2 *, int);
+void pppDrawShape(T6_PrCls *, T6_PrDef *, T6_PrEnt *, int);
 void pppDrawShapeCon(ScriptWork *, T6_PrEnt *);
-void pppDrawShapeX(struct P28List *, struct P28Arg1 *, struct P28Arg2 *, s32);
+void pppDrawShapeX(T6_PrCls *, T6_PrDef *, T6_PrEnt *, s32);
 void pppDrawShapeRevDraw(ScriptWork *, ParticleShapeKey *, T6_PrEnt *);
 void pppDrawShapeFieldCon(ScriptWork *, T6_PrEnt *);
 void pppDrawShapeFieldDes(ScriptWork *, T6_PrEnt *);
@@ -333,7 +328,7 @@ void pppKeThDraw(char *, u8 *, T6_PrEnt *);
 void pppKeThPath(ScriptWork *, struct Ke3BA0Key *, T6_PrEnt *);
 void pppKeThPathLeaveRadiusCon(ScriptWork *, T6_PrEnt *);
 void pppKeTkFadeDraw(ScriptWork *, ParticleClutKey *, T6_PrEnt *);
-void pppKeZCrctDraw(u8 *, u8 *, T6_PrEnt *);
-void pppKeZCrctShpDraw(u8 *, u8 *, T6_PrEnt *);
+void pppKeZCrctDraw(ScriptWork *, struct ParticleOffsetKey *, T6_PrEnt *);
+void pppKeZCrctShpDraw(ScriptWork *, struct ParticleOffsetKey *, T6_PrEnt *);
 
 #endif
