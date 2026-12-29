@@ -140,12 +140,12 @@ void rcVec3fLerp(Vec4 *dst, Vec4 *a, Vec4 *b, float t);
 
 /* The saved form of a YiPacketNode: chunk type 1 of a map file, followed by the packet. */
 typedef struct YiPacketNodeChunk {
-    s16 h00, h02, h04, dobj;
+    s16 flags, h02, pass, dobj;
     float f08;
     u32 qwc;
-    float v10[4];
+    float center[4];
     float v20[4];
-    float v30[4];
+    float radius[4];
 } YiPacketNodeChunk;
 void yiCopyVec4(void *dst, void *src);
 
@@ -187,11 +187,11 @@ void MsMemCheckFree(void);
 
 /* The saved form of a YiDObj: chunk type 0 of a map file, see yiObjLoad and yiObjSaveChunk. */
 typedef struct YiDObjChunk {
-    u16 h00, h02;
-    int w04, w08;
+    u16 flags, kind;
+    int maskBit, w08;
     u8 pad0C[4];
-    float v10[4], v20[4];
-    u16 h30;
+    float rotation[4], translation[4];
+    u16 rotationOrder;
     u8 pad32[2];
     u32 animCount;
     u16 anims[4];

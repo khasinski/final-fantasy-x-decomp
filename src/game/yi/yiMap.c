@@ -150,7 +150,7 @@ void yiMapSetup(char *vpa, char *txa)
         yiArc_readmem(&g_YiRenderWork, p);
         g_YiRenderWork.renderFlags |= YI_RENDER_ENABLED | YI_RENDER_DOBJ_FIRST_PASS;
         g_YiRenderWork.mapFile = p;
-        g_YiRenderWork.w67F24 = 0xFFFFFFFF;
+        g_YiRenderWork.drawMask = 0xFFFFFFFF;
         yiAnimAttachDefault(&g_YiRenderWork);
     }
     yiClearLoadedObjTexIds(0);
@@ -312,9 +312,9 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) {
     }
     g_YiRenderWork.renderFlags |= YI_RENDER_ENABLED | YI_RENDER_DOBJ_FIRST_PASS;
     if (MsBattleGetMapCircleOn()) {
-        g_YiRenderWork.w67F24 = 0xFFFFFFFF;
+        g_YiRenderWork.drawMask = 0xFFFFFFFF;
     } else {
-        g_YiRenderWork.w67F24 = 0xFFFFFFF7;
+        g_YiRenderWork.drawMask = 0xFFFFFFF7;
     }
     yiAnimAttachDefault(&g_YiRenderWork);
     HOST_ONLY(return 0;) /* $v0 of yiAnimAttachDefault, zero from its last loop test */
@@ -385,12 +385,12 @@ void yiObjReadCallback(CdReadRequest *req)
     TkRestartSyncH(5);
     g_YiRenderWork.renderFlags |= YI_RENDER_ENABLED | YI_RENDER_DOBJ_FIRST_PASS;
     if (MsBattleGetMapCircleOn()) {
-        g_YiRenderWork.w67F24 = 0xFFFFFFFF;
+        g_YiRenderWork.drawMask = 0xFFFFFFFF;
     } else {
-        g_YiRenderWork.w67F24 = 0xFFFFFFF7;
+        g_YiRenderWork.drawMask = 0xFFFFFFF7;
     }
     EE_PROTO(int (*)(void *), yiAnimAttachDefault)(&g_YiRenderWork); /* an int result is reserved here, the definition can only be void */
-    g_YiRenderWork.w67F48 = req->user.model.index;
+    g_YiRenderWork.loadedObjects = req->user.model.index;
     g_YiRenderWork.renderFlags &= ~(u32)YI_RENDER_OBJECTS_BUSY;
     g_YiRenderWork.renderFlags &= ~(u32)YI_RENDER_READ_PENDING;
     TkFlushSyncH(5);
@@ -419,7 +419,7 @@ void yiTexReadCallback(CdReadRequest *req)
     yiFree(p);
     g_YiRenderWork.renderFlags &= ~(u32)YI_RENDER_TEXTURES_BUSY;
     g_YiRenderWork.renderFlags &= ~(u32)YI_RENDER_READ_PENDING;
-    g_YiRenderWork.w67F4C = req->user.model.index;
+    g_YiRenderWork.loadedTextures = req->user.model.index;
 }
 
 int yiObjReadNB(int id, int n, int c)
@@ -543,12 +543,12 @@ void yiGui_setfogparam(void) {
 }
 
 int yiGetLoadedMapIndex(void) {
-    return g_YiRenderWork.w67F48;
+    return g_YiRenderWork.loadedObjects;
 }
 
 int yiScreff_entryIfEnabled(void) {
     if (g_YiRenderWork.renderFlags & YI_RENDER_SCREEN_EFFECT) {
-        yiScreff_entry(&g_YiRenderWork, g_YiRenderWork.w67F40);
+        yiScreff_entry(&g_YiRenderWork, g_YiRenderWork.rippleArg);
     }
     return 0;
 }
@@ -556,14 +556,14 @@ int yiScreff_entryIfEnabled(void) {
 int yiScreff_enable(void)
 {
     yiRenderEnable(YI_RENDER_SCREEN_EFFECT);
-    g_YiRenderWork.w67F40 = 0;
+    g_YiRenderWork.rippleArg = 0;
     g_YiRenderWork.rippleFrame = 0;
     NO_RESULT;
 }
 
 int yiScreff_disable(void) {
     yiRenderDisable(YI_RENDER_SCREEN_EFFECT);
-    g_YiRenderWork.w67F40 = 0;
+    g_YiRenderWork.rippleArg = 0;
     NO_RESULT;
 }
 
@@ -621,8 +621,8 @@ void yiSetScreenMatrix(float *m)
 {
     if (!(g_YiRenderWork.renderFlags & YI_RENDER_LOCK_MATRICES) && m != 0) {
         sceVu0CopyMatrix(&g_YiRenderWork.screenMatrix, m);
-        g_YiRenderWork.f68398 = m[8];
-        g_YiRenderWork.f6839C = m[9];
+        g_YiRenderWork.screenCenterX = m[8];
+        g_YiRenderWork.screenCenterY = m[9];
     }
 }
 
@@ -653,8 +653,8 @@ void yiSetOverrideMatrix(float *m, float *n)
 
     if (m != 0) {
         sceVu0CopyMatrix(&g_YiRenderWork.screenMatrix, m);
-        g_YiRenderWork.f68398 = m[8];
-        g_YiRenderWork.f6839C = m[9];
+        g_YiRenderWork.screenCenterX = m[8];
+        g_YiRenderWork.screenCenterY = m[9];
     }
     if (n != 0) {
         sceVu0MulMatrix(t, n, &g_YiRenderWork.cameraMulMatrix);
@@ -681,7 +681,7 @@ void yiGetBackColor(int *v)
         col[3] = s->backColor[0].c[3];
         for (i = 0; i < 4; i++) {
             ASM_SET_MIPS3();
-            col[i] = col[i] * s->f68230[i] + s->f68240[i];
+            col[i] = col[i] * s->colorMul[i] + s->colorAdd[i];
             if (col[i] < 0.0f) {
                 col[i] = 0.0f;
                 ASM_SET_MIPS4();
@@ -724,11 +724,11 @@ int yiGetMapFlags2(void) {
 }
 
 void yiSetDrawMask(int v) {
-    g_YiRenderWork.w67F24 = v;
+    g_YiRenderWork.drawMask = v;
 }
 
 int yiGetDrawMask(void) {
-    return g_YiRenderWork.w67F24;
+    return g_YiRenderWork.drawMask;
 }
 
 void yiSetColorScale(void *a) {
@@ -741,18 +741,18 @@ void yiGetColorScale(void *a) {
 
 void yiSetColorOffset(int *c)
 {
-    g_YiRenderWork.f68240[0] = c[0] - 0x80;
-    g_YiRenderWork.f68240[1] = c[1] - 0x80;
-    g_YiRenderWork.f68240[2] = c[2] - 0x80;
-    g_YiRenderWork.f68240[3] = c[3] - 0x80;
+    g_YiRenderWork.colorAdd[0] = c[0] - 0x80;
+    g_YiRenderWork.colorAdd[1] = c[1] - 0x80;
+    g_YiRenderWork.colorAdd[2] = c[2] - 0x80;
+    g_YiRenderWork.colorAdd[3] = c[3] - 0x80;
 }
 
 void yiGetColorOffsetInt(int *c)
 {
-    c[0] = (s32)(g_YiRenderWork.f68240[0] + 128.0f);
-    c[1] = (s32)(g_YiRenderWork.f68240[1] + 128.0f);
-    c[2] = (s32)(g_YiRenderWork.f68240[2] + 128.0f);
-    c[3] = (s32)(g_YiRenderWork.f68240[3] + 128.0f);
+    c[0] = (s32)(g_YiRenderWork.colorAdd[0] + 128.0f);
+    c[1] = (s32)(g_YiRenderWork.colorAdd[1] + 128.0f);
+    c[2] = (s32)(g_YiRenderWork.colorAdd[2] + 128.0f);
+    c[3] = (s32)(g_YiRenderWork.colorAdd[3] + 128.0f);
 }
 
 void yiSetColorShift(void *a) {
@@ -783,7 +783,7 @@ void yiGetFogColor(int *v)
         col[3] = s->fogColor.c[3];
         for (i = 0; i < 4; i++) {
             ASM_SET_MIPS3_NOP_BC1TL();
-            col[i] = col[i] * s->f68230[i] + s->f68240[i];
+            col[i] = col[i] * s->colorMul[i] + s->colorAdd[i];
             if (col[i] < 0.0f) {
                 col[i] = 0.0f;
                 ASM_SET_MIPS4();
@@ -838,14 +838,14 @@ int yiGetRenderStatus(void) {
 }
 
 int yiGetnDObj(void) {
-    return g_YiRenderWork.w687B8;
+    return g_YiRenderWork.dobjCount;
 }
 
 int yiGetDObjGroup(u32 i) {
-    if (i >= g_YiRenderWork.w687B8) {
+    if (i >= g_YiRenderWork.dobjCount) {
         return -1;
     }
-    return g_YiRenderWork.ent[i].h84;
+    return g_YiRenderWork.ent[i].maskBit;
 }
 
 int yiCheckDObj(u32 i)
@@ -853,7 +853,7 @@ int yiCheckDObj(u32 i)
     u8 unused[0x20]; /* DEBT(PADDING): the original frame has 0x20 unused bytes */
     YiPacketNode *node;
 
-    if (i >= g_YiRenderWork.w687B8) {
+    if (i >= g_YiRenderWork.dobjCount) {
         return -1;
     }
     /* DEBT(FAKE): the result is not used and no code comes from this. In the original a statement about ent[i] that left no code
@@ -901,18 +901,18 @@ void sceVu0RotMatrixZ(void *d, void *a, float r);
 void yiSetRotTransDObj(u32 i, YiVec4 *a, YiVec4 *b)
 {
     Blk64 t;
-    YiVec4 *v50;
-    YiVec4 *v60;
+    YiVec4 *rotation;
+    YiVec4 *translation;
 
-    if (i < g_YiRenderWork.w687B8) {
-        v50 = (YiVec4 *)g_YiRenderWork.ent[i].v50;
-        *v50 = *a;
-        v60 = (YiVec4 *)g_YiRenderWork.ent[i].v60;
-        *v60 = *b;
+    if (i < g_YiRenderWork.dobjCount) {
+        rotation = (YiVec4 *)g_YiRenderWork.ent[i].rotation;
+        *rotation = *a;
+        translation = (YiVec4 *)g_YiRenderWork.ent[i].translation;
+        *translation = *b;
         sceVu0UnitMatrix(&t);
-        yiRotMatrixSeq(&t, v50->v, g_YiRenderWork.ent[i].h86);
-        sceVu0TransMatrix(&t, &t, v60->v);
-        *g_YiRenderWork.ent[i].m10 = t;
+        yiRotMatrixSeq(&t, rotation->v, g_YiRenderWork.ent[i].rotationOrder);
+        sceVu0TransMatrix(&t, &t, translation->v);
+        *g_YiRenderWork.ent[i].matrix = t;
     }
 }
 
@@ -926,11 +926,11 @@ void yiSetRotTransGroup(int id, YiVec4 *a, YiVec4 *b)
     sceVu0RotMatrixY(&t, &t, a->v[1]);
     sceVu0RotMatrixZ(&t, &t, a->v[2]);
     sceVu0TransMatrix(&t, &t, b->v);
-    for (i = 0; i < g_YiRenderWork.w687B8; i++) {
-        if (g_YiRenderWork.ent[i].h84 == id) {
-            *(YiVec4 *)g_YiRenderWork.ent[i].v50 = *a;
-            *(YiVec4 *)g_YiRenderWork.ent[i].v60 = *b;
-            *g_YiRenderWork.ent[i].m10 = t;
+    for (i = 0; i < g_YiRenderWork.dobjCount; i++) {
+        if (g_YiRenderWork.ent[i].maskBit == id) {
+            *(YiVec4 *)g_YiRenderWork.ent[i].rotation = *a;
+            *(YiVec4 *)g_YiRenderWork.ent[i].translation = *b;
+            *g_YiRenderWork.ent[i].matrix = t;
         }
     }
 }
@@ -938,18 +938,18 @@ void yiSetRotTransGroup(int id, YiVec4 *a, YiVec4 *b)
 void yiAddRotTransDObj(u32 i, float *a, float *b)
 {
     Blk64 t;
-    float *v50;
-    float *v60;
+    float *rotation;
+    float *translation;
 
-    if (i < g_YiRenderWork.w687B8) {
-        v50 = g_YiRenderWork.ent[i].v50;
-        sceVu0AddVector(v50, v50, a);
-        v60 = g_YiRenderWork.ent[i].v60;
-        sceVu0AddVector(v60, v60, b);
+    if (i < g_YiRenderWork.dobjCount) {
+        rotation = g_YiRenderWork.ent[i].rotation;
+        sceVu0AddVector(rotation, rotation, a);
+        translation = g_YiRenderWork.ent[i].translation;
+        sceVu0AddVector(translation, translation, b);
         sceVu0UnitMatrix(&t);
-        yiRotMatrixSeq(&t, v50, g_YiRenderWork.ent[i].h86);
-        sceVu0TransMatrix(&t, &t, v60);
-        *g_YiRenderWork.ent[i].m10 = t;
+        yiRotMatrixSeq(&t, rotation, g_YiRenderWork.ent[i].rotationOrder);
+        sceVu0TransMatrix(&t, &t, translation);
+        *g_YiRenderWork.ent[i].matrix = t;
     }
 }
 
@@ -958,8 +958,8 @@ void yiAddRotTransGroup(int id, float *a, float *b)
     Blk64 unused; /* DEBT(PADDING): the frame has 0x40 bytes more, the size of the matrix in yiSetRotTransGroup */
     u32 i;
 
-    for (i = 0; i < g_YiRenderWork.w687B8; i++) {
-        if (g_YiRenderWork.ent[i].h84 == id) {
+    for (i = 0; i < g_YiRenderWork.dobjCount; i++) {
+        if (g_YiRenderWork.ent[i].maskBit == id) {
             yiAddRotTransDObj(i, a, b);
         }
     }
@@ -967,10 +967,10 @@ void yiAddRotTransGroup(int id, float *a, float *b)
 
 int yiGetMatrixDObj(u32 i, Blk64 *out)
 {
-    if (i >= g_YiRenderWork.w687B8) {
+    if (i >= g_YiRenderWork.dobjCount) {
         return -1;
     }
-    *out = *g_YiRenderWork.ent[i].m10;
+    *out = *g_YiRenderWork.ent[i].matrix;
     return 0;
 }
 
@@ -978,9 +978,9 @@ int yiGetMatrixGroup(int id, Blk64 *out)
 {
     u32 i;
 
-    for (i = 0; i < g_YiRenderWork.w687B8; i++) {
-        if (g_YiRenderWork.ent[i].h84 == id) {
-            *out = *g_YiRenderWork.ent[i].m10;
+    for (i = 0; i < g_YiRenderWork.dobjCount; i++) {
+        if (g_YiRenderWork.ent[i].maskBit == id) {
+            *out = *g_YiRenderWork.ent[i].matrix;
             return 0;
         }
     }
@@ -989,10 +989,10 @@ int yiGetMatrixGroup(int id, Blk64 *out)
 
 int yiSetMatrixDObj(u32 i, Blk64 *in)
 {
-    if (i >= g_YiRenderWork.w687B8) {
+    if (i >= g_YiRenderWork.dobjCount) {
         return -1;
     }
-    *g_YiRenderWork.ent[i].m10 = *in;
+    *g_YiRenderWork.ent[i].matrix = *in;
     return 0;
 }
 
@@ -1000,9 +1000,9 @@ int yiSetMatrixGroup(int id, Blk64 *in)
 {
     u32 i;
 
-    for (i = 0; i < g_YiRenderWork.w687B8; i++) {
-        if (g_YiRenderWork.ent[i].h84 == id) {
-            *g_YiRenderWork.ent[i].m10 = *in;
+    for (i = 0; i < g_YiRenderWork.dobjCount; i++) {
+        if (g_YiRenderWork.ent[i].maskBit == id) {
+            *g_YiRenderWork.ent[i].matrix = *in;
             return 0;
         }
     }
@@ -1091,10 +1091,10 @@ void yiDisposeAnimDObj(int a, int b) {
 }
 
 u32 yiGetDObjStatus(u32 i) {
-    if (i >= g_YiRenderWork.w687B8) {
+    if (i >= g_YiRenderWork.dobjCount) {
         return 0xFFFFFFFF;
     }
-    return g_YiRenderWork.ent[i].h80;
+    return g_YiRenderWork.ent[i].flags;
 }
 
 void yiAttachChrDObj(int a, sptr b, int c) {
@@ -1103,14 +1103,14 @@ void yiAttachChrDObj(int a, sptr b, int c) {
 
 void yiSetMIMeParamDObj(u32 i, float *v)
 {
-    if (i < g_YiRenderWork.w687B8) {
-        g_YiRenderWork.ent[i].f98[0] = *v;
+    if (i < g_YiRenderWork.dobjCount) {
+        g_YiRenderWork.ent[i].uvOffset[0] = *v;
     }
 }
 
 void yiTexSwapSetFrame(u32 i, u32 v)
 {
-    if (i < g_YiRenderWork.wA0108) {
+    if (i < g_YiRenderWork.texSwapCount) {
         if (v < g_YiRenderWork.grp[i].frameCount) {
             g_YiRenderWork.grp[i].flags |= 1;
             g_YiRenderWork.grp[i].frame = v;
@@ -1238,14 +1238,14 @@ void yiPushRenderState(void)
     g_YiRenderWork.saved.fogLimit = g_YiRenderWork.fogLimit;
     g_YiRenderWork.saved.fogNear = g_YiRenderWork.fogNear;
     g_YiRenderWork.saved.fogFar = g_YiRenderWork.fogFar;
-    sceVu0CopyVector(g_YiRenderWork.saved.f68380, &g_YiRenderWork.f68380);
-    sceVu0CopyVector(g_YiRenderWork.saved.f68230, g_YiRenderWork.f68230);
-    sceVu0CopyVector(g_YiRenderWork.saved.f68240, g_YiRenderWork.f68240);
+    sceVu0CopyVector(g_YiRenderWork.saved.fogParams, &g_YiRenderWork.fogSlope);
+    sceVu0CopyVector(g_YiRenderWork.saved.colorMul, g_YiRenderWork.colorMul);
+    sceVu0CopyVector(g_YiRenderWork.saved.colorAdd, g_YiRenderWork.colorAdd);
     for (i = 0; i < 128; i++) {
-        g_YiRenderWork.saved.ent[i].f98 = g_YiRenderWork.ent[i].f98[0];
-        sceVu0CopyVector(g_YiRenderWork.saved.ent[i].v50, g_YiRenderWork.ent[i].v50);
-        sceVu0CopyVector(g_YiRenderWork.saved.ent[i].v60, g_YiRenderWork.ent[i].v60);
-        *g_YiRenderWork.saved.ent[i].m10 = *g_YiRenderWork.ent[i].m10;
+        g_YiRenderWork.saved.ent[i].uvOffset = g_YiRenderWork.ent[i].uvOffset[0];
+        sceVu0CopyVector(g_YiRenderWork.saved.ent[i].rotation, g_YiRenderWork.ent[i].rotation);
+        sceVu0CopyVector(g_YiRenderWork.saved.ent[i].translation, g_YiRenderWork.ent[i].translation);
+        *g_YiRenderWork.saved.ent[i].matrix = *g_YiRenderWork.ent[i].matrix;
     }
 }
 
@@ -1258,13 +1258,13 @@ void yiPopRenderState(void)
     g_YiRenderWork.fogLimit = g_YiRenderWork.saved.fogLimit;
     g_YiRenderWork.fogNear = g_YiRenderWork.saved.fogNear;
     g_YiRenderWork.fogFar = g_YiRenderWork.saved.fogFar;
-    sceVu0CopyVector(&g_YiRenderWork.f68380, g_YiRenderWork.saved.f68380);
-    sceVu0CopyVector(g_YiRenderWork.f68230, g_YiRenderWork.saved.f68230);
-    sceVu0CopyVector(g_YiRenderWork.f68240, g_YiRenderWork.saved.f68240);
+    sceVu0CopyVector(&g_YiRenderWork.fogSlope, g_YiRenderWork.saved.fogParams);
+    sceVu0CopyVector(g_YiRenderWork.colorMul, g_YiRenderWork.saved.colorMul);
+    sceVu0CopyVector(g_YiRenderWork.colorAdd, g_YiRenderWork.saved.colorAdd);
     for (i = 0; i < 128; i++) {
-        g_YiRenderWork.ent[i].f98[0] = g_YiRenderWork.saved.ent[i].f98;
-        sceVu0CopyVector(g_YiRenderWork.ent[i].v50, g_YiRenderWork.saved.ent[i].v50);
-        sceVu0CopyVector(g_YiRenderWork.ent[i].v60, g_YiRenderWork.saved.ent[i].v60);
-        *g_YiRenderWork.ent[i].m10 = *g_YiRenderWork.saved.ent[i].m10;
+        g_YiRenderWork.ent[i].uvOffset[0] = g_YiRenderWork.saved.ent[i].uvOffset;
+        sceVu0CopyVector(g_YiRenderWork.ent[i].rotation, g_YiRenderWork.saved.ent[i].rotation);
+        sceVu0CopyVector(g_YiRenderWork.ent[i].translation, g_YiRenderWork.saved.ent[i].translation);
+        *g_YiRenderWork.ent[i].matrix = *g_YiRenderWork.saved.ent[i].matrix;
     }
 }

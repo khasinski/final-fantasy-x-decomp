@@ -74,16 +74,16 @@ typedef struct YiTexSwapGroup {
 
 /* VIF packet of a map object, in the list of its YiDObj; see yiPacketNodeInit and yiMapFileRead. */
 typedef struct YiPacketNode {
-    float v00[4];
+    float center[4];     /* for the frustum test */
     float v10[4];
-    float v20[4];
-    u16 h30;
+    float radius[4];
+    u16 flags;
     u16 h32;
     u16 dobj;       /* index of the object; unsigned: all eight loads of it are lhu (yiRender_draw, yiPacketNodeSave) */
-    u16 h36;
+    u16 pass;            /* second argument of yiRender_draw */
     float f38;
-    float f3C;      /* depth, set and sorted by yiRender_draw */
-    u32 w40;        /* yiRender_draw adds it up in w67F2C of the work area */
+    float depth;    /* set and sorted by yiRender_draw */
+    u32 drawWeight; /* yiRender_draw adds it up in drawnWeight of the work area */
     void *packet;
     u32 qwc;        /* length of the packet in quadwords */
     struct YiPacketNode *next;
@@ -93,23 +93,23 @@ typedef struct YiPacketNode {
     u8 pad_5C[4];
 } YiPacketNode;
 
-/* Map object ("DObj", see yiSetMatrixDObj); YiRenderWork.w687B8 of them are in use. */
+/* Map object ("DObj", see yiSetMatrixDObj); YiRenderWork.dobjCount of them are in use. */
 typedef struct YiDObj {
     u32 vifCode[4]; /* sent to VIF1 with the matrix: three NOPs and an UNPACK of it (yiObjInit) */
-    Blk64 m10[1]; /* 64-byte block copied as a whole by yiGetMatrixDObj & co. (a Blk64, see ffx/v1.h) */
-    float v50[4];
-    float v60[4];
+    Blk64 matrix[1]; /* 64-byte block copied as a whole by yiGetMatrixDObj & co. (a Blk64, see ffx/v1.h) */
+    float rotation[4];
+    float translation[4];
     float v70[4];
-    u16 h80;
-    u16 h82;
-    u16 h84;
-    u16 h86;
+    u16 flags;
+    u16 kind;            /* 1: drawn in the first pass */
+    u16 maskBit;         /* bit of drawMask */
+    u16 rotationOrder;   /* 0-5, see yiRotMatrixSeq */
     s32 w88;
     u32 animCount;
     u16 anims[4]; /* started by yiAnimAttachDefault */
-    float f98[2]; /* set as a pair by animations of type 2 */
-    u8 rgbaA0[4];
-    u8 rgbaA4[4];
+    float uvOffset[2]; /* set as a pair by animations of type 2 */
+    u8 colorAdd[4];
+    u8 colorMul[4];
     YiPacketNode *head;
     u32 nodeCount;  /* length of the list */
     float fadeScale;
@@ -118,26 +118,26 @@ typedef struct YiDObj {
 
 typedef struct {
     u8 pad0[8];
-    u32 h8;
+    u32 type;
 } YiAnimHdr;
 
 typedef struct {
     s32 w00;
-    u32 w04;
+    u32 halfDuration;    /* in units of two ticks */
     float rot[3];
     float pos[3];
 } YiAnimKey;
 
 typedef struct {
-    u16 h00;
-    u16 h02;
-    u32 w04;
+    u16 flags;
+    u16 interpolation;   /* 0 linear, 1 Hermite, 2 constant */
+    u32 duration;
     s32 w08;
     u8 pad0C[4];
-    float f10[4];
-    float f20[4];
-    float f30[4];
-    float f40[4];
+    float tangentFrom[4];
+    float tangentTo[4];
+    float from[4];
+    float to[4];
 } YiAnimInterpKey;
 
 typedef struct {
@@ -147,8 +147,8 @@ typedef struct {
     u16 targetId;
     u16 animIndex;
     u16 keyIndex;
-    uptr w0C;
-    u32 w10;
+    uptr chr;            /* type 4: the character and its bone */
+    u32 element;
     u32 keyStart;
     u32 sampleTime;
     u8 pad1C[8];
@@ -243,24 +243,24 @@ typedef struct YiObj180618 {
 
 /* What yiPushRenderState keeps of a YiDObj */
 typedef struct YiSavedDObj {
-    float f98;
+    float uvOffset;
     u8 pad_04[0xC];
-    float v50[4];
-    float v60[4];
-    Blk64 m10[1];
+    float rotation[4];
+    float translation[4];
+    Blk64 matrix[1];
 } YiSavedDObj;
 
 /* The copy that yiPushRenderState makes and yiPopRenderState puts back */
 typedef struct YiSavedState {
     s32 renderFlags;
     u8 pad_04[0xC];
-    float f68230[4];
-    float f68240[4];
+    float colorMul[4];
+    float colorAdd[4];
     YiRgba fogColor;
     float fogLimit;
     float fogNear;
     float fogFar;
-    float f68380[4];
+    float fogParams[4];
     YiSavedDObj ent[128];
 } YiSavedState;
 
@@ -303,35 +303,35 @@ typedef struct YiRenderWork {
     u8 textureHead[0x80]; /* sent together with textureData */
     u8 textureData[0x40000]; /* copy of the texture memory from block 0x3C00 on (yiStoreVramToTextureData) */
     u8 pad_676B0[0x10];
-    u32 pkt676C0[16][4];
-    u32 pkt677C0[4][16][4]; /* one for each value of the second argument of yiRender_draw */
+    u32 vu1ParamPacket[16][4];
+    u32 gsParamPacket[4][16][4]; /* one for each value of the second argument of yiRender_draw */
     YiMatrixPacket screenPacket;
     YiMatrixPacket cameraPacket;
     YiMatrixPacket cameraRotPacket;
     YiMatrixPacket cameraAltPacket;
     YiMatrixPacket pkt67D40;
-    YiMatrixPacket pkt67DA0;
+    YiMatrixPacket scalePacket;
     YiMatrixPacket lightPacket;
     YiMatrixPacket lightColorPacket;
-    YiMatrixPacket pkt67EC0; /* of m68090 */
+    YiMatrixPacket anglePacket; /* of angleMatrix */
     s32 renderFlags;
-    u32 w67F24; /* bit mask of the h84 of the objects to draw (yiSetDrawMask) */
+    u32 drawMask; /* mask of the maskBit values of the objects to draw (yiSetDrawMask) */
     u8 pad_67F28[4];
-    u32 w67F2C;
-    u32 w67F30;
+    u32 drawnWeight;
+    u32 drawnNodeCount;
     u32 w67F34;
     u32 mode;
     u8 pad_67F3C[4];
-    s32 w67F40;
+    s32 rippleArg;
     s32 paletteMode;
-    s32 w67F48;
-    s32 w67F4C;
+    s32 loadedObjects;  /* index of the map */
+    s32 loadedTextures;
     YiMatrix screenMatrix;
     YiMatrix cameraMatrix;    /* times cameraMulMatrix, like the two copies below it */
     YiMatrix cameraRotMatrix; /* without the translation */
-    YiMatrix cameraMatrixAlt; /* for the objects with bit 0x40 of h80 */
+    YiMatrix cameraMatrixAlt; /* for the objects with bit 0x40 of flags */
     YiMatrix cameraMulMatrix;
-    float m68090[4][4]; /* rotation by angleX and angleY */
+    float angleMatrix[4][4]; /* rotation by angleX and angleY */
     YiMatrix lightMatrix;      /* sceVu0NormalLightMatrix, see yiGetLightInfo */
     YiMatrix lightColorMatrix; /* sceVu0LightColorMatrix */
     float v68150[4];
@@ -341,7 +341,7 @@ typedef struct YiRenderWork {
     u32 w681B4;
     u32 w681B8;
     u32 w681BC;
-    float v681C0[4]; /* sent to VU1, like v681D0 and f68380 */
+    float v681C0[4]; /* sent to VU1, like v681D0 and fogSlope */
     float v681D0[4];
     float boundsMin[4]; /* yiRender_calcBounds */
     float boundsMax[4];
@@ -349,30 +349,30 @@ typedef struct YiRenderWork {
     float scaleFactor[4]; /* scale vector: yiGetBattleCenter multiplies by all four, c_172DA0 sets three */
     u8 b68220[4];
     u8 pad_68224[0xC];
-    float f68230[4];
-    float f68240[4];
+    float colorMul[4];
+    float colorAdd[4];
     float battleCenter[4]; /* divided by scaleFactor */
-    s32 w68260; /* count of v68270 */
+    s32 vectorCount;
     u8 pad_68264[0xC];
-    float v68270[16][4];
+    float vectors[16][4];
     YiRgba fogColor;
     float fogLimit;
     float fogNear;
     float fogFar;
-    float f68380;
-    float f68384;
-    float f68388;
-    s32 w6838C;
+    float fogSlope;
+    float fogMax;
+    float fogOffset;
+    s32 fogPad;
     float screenDepth;
     u8 pad_68394[4];
-    float f68398;
-    float f6839C;
-    float f683A0;
+    float screenCenterX; /* GS coordinates, 2048 is the middle */
+    float screenCenterY;
+    float cullMargin;    /* shift of the screen center */
     YiRgba c683A4;
     YiRgba backColor[3]; /* only the first one is used by yiSetBackColor */
     u32 objectCount;
     YiObj180618 *objects[256];
-    u32 w687B8;
+    u32 dobjCount;
     u8 pad_687BC[0x4];
     YiDObj ent[128];
     u32 nodeCount;
@@ -391,11 +391,11 @@ typedef struct YiRenderWork {
     u32 w9F1F4;
     u32 zbufferAddress;
     YiAnimInfo anim;
-    u32 wA0108;   /* count of grp */
+    u32 texSwapCount;   /* count of grp */
     YiTexSwapGroup grp[64];
     u8 pad_BC90C[0x204];
     u8 *readBuffer;
-    u8 *wBCB14;
+    u8 *readCursor;
     u8 *readBufferEnd; /* end of the readBuffer buffer */
     u32 readBufferQwc; /* capacity of the readBuffer buffer in 16-byte units */
     u8 *packetBuffer; /* buffer of the packets built in the frame */
@@ -444,7 +444,7 @@ typedef struct {
     u32 pad1C;
 } YiArcExtra;
 
-/* Head of a map file, and its chunk of type 7: the vectors v68270. */
+/* Head of a map file, and its chunk of type 7: YiRenderWork.vectors. */
 typedef struct YiArcHeader {
     u32 magic;
     int version;                /* 0x100 or 0x110 */

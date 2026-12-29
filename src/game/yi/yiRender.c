@@ -21,9 +21,9 @@ int yiGetMatrixChunkVec(float *out, int i)
 {
     int k;
 
-    if (i < g_YiRenderWork.w68260) {
+    if (i < g_YiRenderWork.vectorCount) {
         for (k = 0; k < 4; k++) {
-            out[k] = g_YiRenderWork.v68270[i][k];
+            out[k] = g_YiRenderWork.vectors[i][k];
         }
         return 1;
     }
@@ -90,33 +90,33 @@ u32 *yiGetOutputPalette(int i)
 
 int yiSetColorDObj(u32 i, int *a, int *b)
 {
-    if (i >= g_YiRenderWork.w687B8) {
+    if (i >= g_YiRenderWork.dobjCount) {
         return -1;
     }
-    g_YiRenderWork.ent[i].rgbaA0[0] = a[0];
-    g_YiRenderWork.ent[i].rgbaA0[1] = a[1];
-    g_YiRenderWork.ent[i].rgbaA0[2] = a[2];
-    g_YiRenderWork.ent[i].rgbaA0[3] = a[3];
-    g_YiRenderWork.ent[i].rgbaA4[0] = b[0];
-    g_YiRenderWork.ent[i].rgbaA4[1] = b[1];
-    g_YiRenderWork.ent[i].rgbaA4[2] = b[2];
-    g_YiRenderWork.ent[i].rgbaA4[3] = b[3];
+    g_YiRenderWork.ent[i].colorAdd[0] = a[0];
+    g_YiRenderWork.ent[i].colorAdd[1] = a[1];
+    g_YiRenderWork.ent[i].colorAdd[2] = a[2];
+    g_YiRenderWork.ent[i].colorAdd[3] = a[3];
+    g_YiRenderWork.ent[i].colorMul[0] = b[0];
+    g_YiRenderWork.ent[i].colorMul[1] = b[1];
+    g_YiRenderWork.ent[i].colorMul[2] = b[2];
+    g_YiRenderWork.ent[i].colorMul[3] = b[3];
     return 0;
 }
 
 int yiGetColorDObj(u32 i, int *a, int *b)
 {
-    if (i >= g_YiRenderWork.w687B8) {
+    if (i >= g_YiRenderWork.dobjCount) {
         return -1;
     }
-    a[0] = g_YiRenderWork.ent[i].rgbaA0[0];
-    a[1] = g_YiRenderWork.ent[i].rgbaA0[1];
-    a[2] = g_YiRenderWork.ent[i].rgbaA0[2];
-    a[3] = g_YiRenderWork.ent[i].rgbaA0[3];
-    b[0] = g_YiRenderWork.ent[i].rgbaA4[0];
-    b[1] = g_YiRenderWork.ent[i].rgbaA4[1];
-    b[2] = g_YiRenderWork.ent[i].rgbaA4[2];
-    b[3] = g_YiRenderWork.ent[i].rgbaA4[3];
+    a[0] = g_YiRenderWork.ent[i].colorAdd[0];
+    a[1] = g_YiRenderWork.ent[i].colorAdd[1];
+    a[2] = g_YiRenderWork.ent[i].colorAdd[2];
+    a[3] = g_YiRenderWork.ent[i].colorAdd[3];
+    b[0] = g_YiRenderWork.ent[i].colorMul[0];
+    b[1] = g_YiRenderWork.ent[i].colorMul[1];
+    b[2] = g_YiRenderWork.ent[i].colorMul[2];
+    b[3] = g_YiRenderWork.ent[i].colorMul[3];
     return 0;
 }
 
@@ -190,12 +190,12 @@ void yiRender_setfogparam(YiRenderWork *s)
     float far_f = f * s->fogFar;
     float near_f = f * s->fogNear;
 
-    s->f68380 = -(255.0f / (far_f - near_f));
-    s->f68384 = 255.0f - s->fogLimit;
-    s->f68388 = -near_f;
-    *(void **)&s->w6838C = 0;
+    s->fogSlope = -(255.0f / (far_f - near_f));
+    s->fogMax = 255.0f - s->fogLimit;
+    s->fogOffset = -near_f;
+    *(void **)&s->fogPad = 0;
     if (s->renderFlags & YI_RENDER_IGNORE_FOG_LIMIT) {
-        s->f68384 = 255.0f;
+        s->fogMax = 255.0f;
     }
 }
 
@@ -244,10 +244,10 @@ void yiRender_init(YiRenderWork *s, int readQwc, int packetQwc, int chainQwc)
     mB0[2][3] = 1.0f;
     mB0[3][3] = 1.0f;
 
-    s->w67F24 = 0xFFFFFFFF;
+    s->drawMask = 0xFFFFFFFF;
     s->renderFlags = 0;
     s->objectCount = 0;
-    s->w687B8 = 0;
+    s->dobjCount = 0;
     s->nodeCount = 0;
     s->imageCount = 0;
     s->texturePageCount = 0;
@@ -267,7 +267,7 @@ void yiRender_init(YiRenderWork *s, int readQwc, int packetQwc, int chainQwc)
     s->cameraMulMatrix = *(YiMatrix *)m30;
     s->lightMatrix = *(YiMatrix *)m70;
     s->lightColorMatrix = *(YiMatrix *)mB0;
-    *(YiMatrix *)s->m68090 = *(YiMatrix *)m30;
+    *(YiMatrix *)s->angleMatrix = *(YiMatrix *)m30;
 
     yiPkUnpackMatrixDma(&s->screenMatrix, (R2Qw *)&s->screenPacket, 8);
     yiPkUnpackMatrixDma(&s->cameraMatrix, (R2Qw *)&s->cameraPacket, 0xC);
@@ -275,7 +275,7 @@ void yiRender_init(YiRenderWork *s, int readQwc, int packetQwc, int chainQwc)
     yiPkUnpackMatrixDma(&s->cameraMatrixAlt, (R2Qw *)&s->cameraAltPacket, 0xC);
     yiPkUnpackMatrixDma(&s->lightMatrix, (R2Qw *)&s->lightPacket, 0x18);
     yiPkUnpackMatrixDma(&s->lightColorMatrix, (R2Qw *)&s->lightColorPacket, 0x1C);
-    yiPkUnpackMatrixDma((YiMatrix *)s->m68090, (R2Qw *)&s->pkt67EC0, 0x20);
+    yiPkUnpackMatrixDma((YiMatrix *)s->angleMatrix, (R2Qw *)&s->anglePacket, 0x20);
 
     s->v681C0[0] = 2048.0f;
     s->v681C0[1] = 2048.0f;
@@ -286,8 +286,8 @@ void yiRender_init(YiRenderWork *s, int readQwc, int packetQwc, int chainQwc)
     s->v681D0[2] = 1.0f / 8388607.0f;
     s->v681D0[3] = 1.0f;
     s->scaleFactor[0] = s->scaleFactor[1] = s->scaleFactor[2] = s->scaleFactor[3] = 10.0f;
-    s->f68230[0] = s->f68230[1] = s->f68230[2] = s->f68230[3] = 1.0f;
-    s->f68240[0] = s->f68240[1] = s->f68240[2] = s->f68240[3] = 0.0f;
+    s->colorMul[0] = s->colorMul[1] = s->colorMul[2] = s->colorMul[3] = 1.0f;
+    s->colorAdd[0] = s->colorAdd[1] = s->colorAdd[2] = s->colorAdd[3] = 0.0f;
     s->boundsMin[0] = g_YiRenderBoundsMinInit;
     s->boundsMin[1] = g_YiRenderBoundsMinInit;
     s->boundsMin[2] = g_YiRenderBoundsMinInit;
@@ -331,17 +331,17 @@ void yiRender_init(YiRenderWork *s, int readQwc, int packetQwc, int chainQwc)
     s->battleCenter[0] = s->battleCenter[1] = s->battleCenter[2] = 0.0f;
     s->battleCenter[3] = 1.0f;
     yiAnimInfo_init(&s->anim);
-    s->wA0108 = 0;
+    s->texSwapCount = 0;
     s->w67F34 = 0;
     yiImage_GSSInit(0, 0);
     if (readQwc != 0) {
         s->readBuffer = yiMalloc(readQwc << 4);
-        s->wBCB14 = s->readBuffer;
+        s->readCursor = s->readBuffer;
         s->readBufferQwc = readQwc;
         s->readBufferEnd = s->readBuffer + (readQwc << 4);
     } else {
         s->readBuffer = 0;
-        s->wBCB14 = 0;
+        s->readCursor = 0;
         s->readBufferEnd = 0;
         s->readBufferQwc = 0;
     }
@@ -367,14 +367,14 @@ void yiRender_init(YiRenderWork *s, int readQwc, int packetQwc, int chainQwc)
     s->wC0E18 = 0;
     s->zbufferAddress = Sg_VramGetAddrZ();
     s->screenDepth = 1024.0f;
-    s->w68260 = 0;
+    s->vectorCount = 0;
     s->angleY = s->angleX = 0.0f;
-    s->w67F40 = 0;
-    s->w67F48 = -1;
-    s->w67F4C = -1;
+    s->rippleArg = 0;
+    s->loadedObjects = -1;
+    s->loadedTextures = -1;
     s->clutPacketQwc = 0;
-    s->f6839C = s->f68398 = 2048.0f;
-    s->f683A0 = 0.0f;
+    s->screenCenterY = s->screenCenterX = 2048.0f;
+    s->cullMargin = 0.0f;
     yiRender_initpacket(s);
     yiScreff_init(s);
     yiRender_initfog(s);
@@ -397,12 +397,12 @@ void yiRender_updatematrixp(YiRenderWork *s)
     yiPkUnpackMatrix(&s->cameraMatrixAlt, (R2Qw *)&s->cameraAltPacket, 0xC);
     yiPkUnpackMatrix(&s->lightMatrix, (R2Qw *)&s->lightPacket, 0x18);
     yiPkUnpackMatrix(&s->lightColorMatrix, (R2Qw *)&s->lightColorPacket, 0x1C);
-    yiPkUnpackMatrix((YiMatrix *)s->m68090, (R2Qw *)&s->pkt67EC0, 0x20);
+    yiPkUnpackMatrix((YiMatrix *)s->angleMatrix, (R2Qw *)&s->anglePacket, 0x20);
     sceVu0UnitMatrix(matrix.m);
     matrix.m[0] = s->scaleFactor[0];
     matrix.m[5] = s->scaleFactor[1];
     matrix.m[10] = s->scaleFactor[2];
-    yiPkUnpackMatrix(&matrix.block, (R2Qw *)&s->pkt67DA0, 0x10);
+    yiPkUnpackMatrix(&matrix.block, (R2Qw *)&s->scalePacket, 0x10);
 }
 
 void yiRender_destroy(YiRenderWork *s) {
@@ -414,7 +414,7 @@ void yiRender_resettex(YiRenderWork *s) {
     s->texturePageCount = 0;
     s->wC0E14 = 0;
     s->wC0E18 = 0;
-    s->w67F4C = -1;
+    s->loadedTextures = -1;
 }
 
 void yiRender_resetobj(YiRenderWork *s)
@@ -425,25 +425,25 @@ void yiRender_resetobj(YiRenderWork *s)
         yiFree(s->mapFile);
         s->mapFile = 0;
     }
-    s->w687B8 = 0;
+    s->dobjCount = 0;
     s->nodeCount = 0;
-    s->w67F24 = 0;
+    s->drawMask = 0;
     s->renderFlags = 0x10000;
-    s->wBCB14 = s->readBuffer;
+    s->readCursor = s->readBuffer;
     s->packetCursor = s->packetBuffer;
-    s->f68230[0] = s->f68230[1] = s->f68230[2] = s->f68230[3] = 1.0f;
+    s->colorMul[0] = s->colorMul[1] = s->colorMul[2] = s->colorMul[3] = 1.0f;
     s->scaleFactor[0] = s->scaleFactor[1] = s->scaleFactor[2] = s->scaleFactor[3] = 1.0f;
     for (i = 0; i < 3; i++) {
         s->backColor[i].c[0] = s->backColor[i].c[1] = s->backColor[i].c[2] = s->backColor[i].c[3] = 0;
     }
-    s->f68240[0] = s->f68240[1] = s->f68240[2] = s->f68240[3] = 0.0f;
-    s->f68230[0] = s->f68230[1] = s->f68230[2] = s->f68230[3] = 1.0f;
+    s->colorAdd[0] = s->colorAdd[1] = s->colorAdd[2] = s->colorAdd[3] = 0.0f;
+    s->colorMul[0] = s->colorMul[1] = s->colorMul[2] = s->colorMul[3] = 1.0f;
     sceVu0UnitMatrix(&s->cameraMulMatrix);
     yiRender_setupparamVU1(s);
     yiRender_setupparamGS(s);
     yiAnimInfo_init(&s->anim);
     yiTexSwap_init(s);
-    s->w67F48 = -1;
+    s->loadedObjects = -1;
 }
 
 void yiRender_reset(YiRenderWork *p) {
@@ -459,7 +459,7 @@ void yiRender_term(void *p)
     yiFree(s->readBuffer);
     yiFree(s->packetBuffer);
     s->readBuffer = 0;
-    s->wBCB14 = 0;
+    s->readCursor = 0;
     s->packetBuffer = 0;
     s->packetCursor = 0;
 }
@@ -677,7 +677,7 @@ void yiRender_addZbufTest2(YiRenderWork *s) {
  * starts the next temporaries in $v1, as the original does */
 
 /* append one DMA ref tag (qwc quadwords at addr) to the chain */
-static inline void r778_ref(YiRenderWork *s, void *addr, u32 qwc)
+static inline void yi_add_ref(YiRenderWork *s, void *addr, u32 qwc)
 {
     YiQw *tag;
 
@@ -694,7 +694,7 @@ static inline void r778_ref(YiRenderWork *s, void *addr, u32 qwc)
 }
 /* append a prebuilt packet: the low 16 bits of its first word are the quadword count, the data follows the first
  * quadword (the count is read as part of the u32 word, like the tag words that are written) */
-static inline void r778_pkt(YiRenderWork *s, void *pk)
+static inline void yi_add_packet(YiRenderWork *s, void *pk)
 {
     YiQw *tag;
 
@@ -710,11 +710,11 @@ static inline void r778_pkt(YiRenderWork *s, void *pk)
     s->chainCount++;
 }
 
-typedef float R778Vec[4] __attribute__((aligned(16)));
-typedef float R778Mat[16] __attribute__((aligned(16)));
+typedef float YiAlignedVec[4] __attribute__((aligned(16)));
+typedef float YiAlignedMat[16] __attribute__((aligned(16)));
 
 /* frustum test of one node; returns the distance, or -1 when it is outside */
-static inline float r778_cull(float *pos, float *dv, float *sc, float *c, float *r, float *rad)
+static inline float yi_cull_node(float *pos, float *dv, float *sc, float *c, float *r, float *rad)
 {
     float dist, nx, ny;
 
@@ -736,24 +736,24 @@ static inline float r778_cull(float *pos, float *dv, float *sc, float *c, float 
     return dv[0];
 }
 
-/* DEBT(FAKE): the words of f98 are plain memory, sent as they are. The cast keeps the read of f98[0] behind the read of
- * f98[1]. The nearest form without volatile, an inline getter, reads f98[0] first in one of the two places; 30
+/* DEBT(FAKE): the two words are plain memory, sent as they are. The cast keeps the read of uvOffset[0] behind the read
+ * of uvOffset[1]. The nearest form without volatile, an inline getter, reads uvOffset[0] first in one of the two places; 30
  * instructions differ in both together. */
-#define R778_IN_ORDER(field) (*(volatile u32 *)&(field))
+#define YI_READ_IN_ORDER(field) (*(volatile u32 *)&(field))
 
 void yiRender_draw(void *p, int v)
 {
     u32 prm[4];
-    R778Vec fv;
-    R778Vec sc = { 1.0f, 1.0f, 1.0f, 1.0f };
-    R778Vec r;
-    R778Vec c;
-    R778Mat m50;
-    R778Mat m90;
-    R778Mat mD0; /* DEBT(PADDING): never used; the frame has 0x40 unused bytes between m90 and m110 */
-    R778Mat m110;
-    R778Vec v150; /* DEBT(PADDING): never used; the frame has 0x10 unused bytes in front of dv */
-    R778Vec dv;
+    YiAlignedVec fv;
+    YiAlignedVec sc = { 1.0f, 1.0f, 1.0f, 1.0f };
+    YiAlignedVec r;
+    YiAlignedVec c;
+    YiAlignedMat m50;
+    YiAlignedMat m90;
+    YiAlignedMat mD0; /* DEBT(PADDING): never used; the frame has 0x40 unused bytes between m90 and m110 */
+    YiAlignedMat m110;
+    YiAlignedVec v150; /* DEBT(PADDING): never used; the frame has 0x10 unused bytes in front of dv */
+    YiAlignedVec dv;
     YiRenderWork *s = p;
     YiPacketNode *head;
     YiPacketNode *node;
@@ -766,7 +766,7 @@ void yiRender_draw(void *p, int v)
     float d;
     float range;
 
-    if (s->w687B8 == 0) {
+    if (s->dobjCount == 0) {
         return;
     }
     if (!(s->renderFlags & YI_RENDER_ENABLED)) {
@@ -778,35 +778,35 @@ void yiRender_draw(void *p, int v)
         yiRender_updatematrixp(s);
         yiRender_setupparamGS(s);
         yiRender_setupparamVU1(s);
-        if (s->w67F48 == s->w67F4C) {
-            for (i = 0; i < s->wA0108; i++) {
+        if (s->loadedObjects == s->loadedTextures) {
+            for (i = 0; i < s->texSwapCount; i++) {
                 if (s->grp[i].flags & 1) {
-                    r778_ref(s, s->grp[i].frames[s->grp[i].frame].packet, s->grp[i].frames[s->grp[i].frame].qwc);
+                    yi_add_ref(s, s->grp[i].frames[s->grp[i].frame].packet, s->grp[i].frames[s->grp[i].frame].qwc);
                     s->grp[i].flags ^= 1;
                     yiTexSwap_copyClut(s, &s->grp[i].frames[s->grp[i].frame]);
                 }
             }
         }
     }
-    r778_pkt(s, g_YiVifFlushPacket);
+    yi_add_packet(s, g_YiVifFlushPacket);
     s->wC0E18 = 0x400;
-    r778_ref(s, s->textureHead, 0x4008);
+    yi_add_ref(s, s->textureHead, 0x4008);
     if (s->renderFlags & YI_RENDER_UPDATE_PALETTE) {
         yiPalette_Update(s);
-        r778_ref(s, s->outputHead, s->clutPacketQwc);
+        yi_add_ref(s, s->outputHead, s->clutPacketQwc);
 #ifdef FFX_TARGET_INTL
     } else if (s->renderFlags & YI_RENDER_REUSE_PALETTE) {
         /* Reuse the processed palette without recalculating it. */
-        r778_ref(s, s->outputHead, s->clutPacketQwc);
+        yi_add_ref(s, s->outputHead, s->clutPacketQwc);
 #endif
     } else {
-        r778_ref(s, s, s->clutPacketQwc);
+        yi_add_ref(s, s, s->clutPacketQwc);
     }
     yiRender_sendTagsToMFIFO(s);
     s->chainCount = 0;
     s->chainEnd = s->chain;
     sceVu0MulMatrix(m50, s->screenMatrix.m, s->cameraMatrix.m);
-    yiRender_setfrustum(s->screenDepth, s->f683A0);
+    yiRender_setfrustum(s->screenDepth, s->cullMargin);
     sceVu0UnitMatrix(m90);
     m90[0] = s->scaleFactor[0];
     m90[5] = s->scaleFactor[1];
@@ -818,16 +818,16 @@ void yiRender_draw(void *p, int v)
     m90[5] = s->scaleFactor[1];
     m90[10] = s->scaleFactor[2];
     sceVu0MulMatrix(m110, s->cameraMatrix.m, m90);
-    r778_pkt(s, g_YiVifFlushPacket);
-    r778_pkt(s, g_YiRenderVu1ProgramPacket);
-    r778_pkt(s, s->pkt677C0[v]);
-    r778_pkt(s, s->pkt676C0);
-    r778_ref(s, &s->screenPacket, 5);
-    r778_ref(s, &s->pkt67DA0, 5);
-    r778_ref(s, &s->lightPacket, 5);
-    r778_ref(s, &s->lightColorPacket, 5);
-    r778_ref(s, &s->pkt67EC0, 5);
-    r778_pkt(s, g_YiVifBaseOffsetPacket);
+    yi_add_packet(s, g_YiVifFlushPacket);
+    yi_add_packet(s, g_YiRenderVu1ProgramPacket);
+    yi_add_packet(s, s->gsParamPacket[v]);
+    yi_add_packet(s, s->vu1ParamPacket);
+    yi_add_ref(s, &s->screenPacket, 5);
+    yi_add_ref(s, &s->scalePacket, 5);
+    yi_add_ref(s, &s->lightPacket, 5);
+    yi_add_ref(s, &s->lightColorPacket, 5);
+    yi_add_ref(s, &s->anglePacket, 5);
+    yi_add_packet(s, g_YiVifBaseOffsetPacket);
     prm[0] = 0xFFFF;
     if (s->renderFlags & YI_RENDER_COLOR_TRANSFORM) {
         prm[1] = 1;
@@ -840,53 +840,53 @@ void yiRender_draw(void *p, int v)
     last = -1;
     yiRender_addUnpackBlock(s, 0x2C, g_YiEmptyGifTag, 1);
     if (s->renderFlags & YI_RENDER_DOBJ_FIRST_PASS) {
-        for (i = 0; i < s->w687B8; i++) {
-            if (s->ent[i].h82 != 1) {
+        for (i = 0; i < s->dobjCount; i++) {
+            if (s->ent[i].kind != 1) {
                 continue;
             }
-            if (!(((s32)s->w67F24 >> s->ent[i].h84) & 1)) { /* DEBT(CAST): srav here, but all writers store it unsigned (lui, ori) */
+            if (!(((s32)s->drawMask >> s->ent[i].maskBit) & 1)) { /* DEBT(CAST): srav here, but all writers store it unsigned (lui, ori) */
                 continue;
             }
             node = s->ent[i].head;
             while (node != 0) {
-                if (node->h36 != v) {
+                if (node->pass != v) {
                     node = node->next;
                     continue;
                 }
                 if (last != node->dobj) {
-                    if (s->ent[i].h80 & 0x40) {
-                        r778_ref(s, &s->cameraAltPacket, 5);
-                    } else if (s->ent[i].h80 & 0x80) {
-                        r778_ref(s, &s->cameraPacket, 5);
+                    if (s->ent[i].flags & 0x40) {
+                        yi_add_ref(s, &s->cameraAltPacket, 5);
+                    } else if (s->ent[i].flags & 0x80) {
+                        yi_add_ref(s, &s->cameraPacket, 5);
                     } else {
-                        r778_ref(s, &s->cameraRotPacket, 5);
+                        yi_add_ref(s, &s->cameraRotPacket, 5);
                     }
-                    prm[2] = R778_IN_ORDER(s->ent[node->dobj].f98[1]);
-                    prm[3] = R778_IN_ORDER(s->ent[node->dobj].f98[0]);
+                    prm[2] = YI_READ_IN_ORDER(s->ent[node->dobj].uvOffset[1]);
+                    prm[3] = YI_READ_IN_ORDER(s->ent[node->dobj].uvOffset[0]);
                     yiRender_addUnpackBlock(s, 5, prm, 1);
                     last = node->dobj;
-                    r778_ref(s, &s->ent[last], 5);
+                    yi_add_ref(s, &s->ent[last], 5);
                     if (s->renderFlags & YI_RENDER_DOBJ_COLORS) {
-                        fv[0] = (float)s->ent[last].rgbaA0[0] - 128.0f;
-                        fv[1] = (float)s->ent[last].rgbaA0[1] - 128.0f;
-                        fv[2] = (float)s->ent[last].rgbaA0[2] - 128.0f;
-                        fv[3] = (float)s->ent[last].rgbaA0[3] - 128.0f;
+                        fv[0] = (float)s->ent[last].colorAdd[0] - 128.0f;
+                        fv[1] = (float)s->ent[last].colorAdd[1] - 128.0f;
+                        fv[2] = (float)s->ent[last].colorAdd[2] - 128.0f;
+                        fv[3] = (float)s->ent[last].colorAdd[3] - 128.0f;
                         yiRender_addUnpackBlock(s, 7, fv, 1);
-                        fv[0] = (float)s->ent[last].rgbaA4[0] * 0.0078125f;
-                        fv[1] = (float)s->ent[last].rgbaA4[1] * 0.0078125f;
-                        fv[2] = (float)s->ent[last].rgbaA4[2] * 0.0078125f;
-                        fv[3] = (float)s->ent[last].rgbaA4[3] * 0.0078125f;
+                        fv[0] = (float)s->ent[last].colorMul[0] * 0.0078125f;
+                        fv[1] = (float)s->ent[last].colorMul[1] * 0.0078125f;
+                        fv[2] = (float)s->ent[last].colorMul[2] * 0.0078125f;
+                        fv[3] = (float)s->ent[last].colorMul[3] * 0.0078125f;
                         yiRender_addUnpackBlock(s, 6, fv, 1);
                     }
                 }
-                r778_ref(s, node->packet, node->qwc);
-                s->w67F2C += node->w40;
+                yi_add_ref(s, node->packet, node->qwc);
+                s->drawnWeight += node->drawWeight;
                 node = node->next;
-                s->w67F30++;
+                s->drawnNodeCount++;
             }
         }
     }
-    r778_ref(s, &s->cameraPacket, 5);
+    yi_add_ref(s, &s->cameraPacket, 5);
     tail = 0;
     head = 0;
     zmin = 3.402823466e+38f;
@@ -894,14 +894,14 @@ void yiRender_draw(void *p, int v)
     for (i = 0; i < 4; i++) {
         sc[i] = s->scaleFactor[0];
     }
-    for (i = 0; i < s->w687B8; i++) {
-        if (s->ent[i].h82 == 1) {
+    for (i = 0; i < s->dobjCount; i++) {
+        if (s->ent[i].kind == 1) {
             continue;
         }
-        if (!(((s32)s->w67F24 >> s->ent[i].h84) & 1)) { /* DEBT(CAST): srav here, but all writers store it unsigned (lui, ori) */
+        if (!(((s32)s->drawMask >> s->ent[i].maskBit) & 1)) { /* DEBT(CAST): srav here, but all writers store it unsigned (lui, ori) */
             continue;
         }
-        sceVu0MulMatrix(m90, s->ent[i].m10, s->pkt67DA0.m);
+        sceVu0MulMatrix(m90, s->ent[i].matrix, s->scalePacket.m);
         sceVu0MulMatrix(m90, s->cameraMatrix.m, m90);
         VU0_LOAD_MATRIX_ROWS_NM(m90);
         node = s->ent[i].head;
@@ -909,25 +909,25 @@ void yiRender_draw(void *p, int v)
             if (node->qwc > 0xFFFF) {
                 YI_BREAK();
             }
-            if (node->h36 != v) {
+            if (node->pass != v) {
                 node = node->next;
                 continue;
             }
-            d = r778_cull(node->v00, dv, sc, c, r, node->v20);
+            d = yi_cull_node(node->center, dv, sc, c, r, node->radius);
             if (d < 0.0f) {
                 node = node->next;
                 continue;
             }
-            node->f3C = c[2];
+            node->depth = c[2];
             if (c[2] < zmin) {
                 zmin = c[2];
             }
             if (zmax < c[2]) {
                 zmax = c[2];
             }
-            node->h30 &= 0xFF;
-            if (d - 128.0f - s->f683A0 < r[3]) {
-                node->h30 |= 0x100;
+            node->flags &= 0xFF;
+            if (d - 128.0f - s->cullMargin < r[3]) {
+                node->flags |= 0x100;
             }
             if (tail == 0) {
                 head = node;
@@ -946,7 +946,7 @@ void yiRender_draw(void *p, int v)
     }
     spec = 0;
     while (node != 0) {
-        if (node->h30 & 0x10) {
+        if (node->flags & 0x10) {
             if (spec != 0) {
                 spec->link = node;
                 node->prevDrawn = spec;
@@ -956,7 +956,7 @@ void yiRender_draw(void *p, int v)
                 node->prevDrawn = 0;
             }
         } else {
-            int k = (int)((node->f3C - zmin) / range * 512.0f);
+            int k = (int)((node->depth - zmin) / range * 512.0f);
             YiPacketNode **slot;
             YiPacketNode *b;
 
@@ -987,33 +987,33 @@ void yiRender_draw(void *p, int v)
             continue;
         }
         for (node = g_YiRenderSortBuckets[i]; node != 0; node = node->prevDrawn) {
-            if ((*(u64 *)&node->h30 & 0x108) == 0x108) {
+            if ((*(u64 *)&node->flags & 0x108) == 0x108) {
                 prm[0] = 0xFFFF;
             } else {
                 prm[0] = 0;
             }
-            prm[2] = R778_IN_ORDER(s->ent[node->dobj].f98[1]);
-            prm[3] = R778_IN_ORDER(s->ent[node->dobj].f98[0]);
+            prm[2] = YI_READ_IN_ORDER(s->ent[node->dobj].uvOffset[1]);
+            prm[3] = YI_READ_IN_ORDER(s->ent[node->dobj].uvOffset[0]);
             yiRender_addUnpackBlock(s, 5, prm, 1);
             if (last != node->dobj) {
                 last = node->dobj;
-                r778_ref(s, &s->ent[last], 5);
+                yi_add_ref(s, &s->ent[last], 5);
                 if (s->renderFlags & YI_RENDER_DOBJ_COLORS) {
-                    fv[0] = (float)s->ent[last].rgbaA0[0] - 128.0f;
-                    fv[1] = (float)s->ent[last].rgbaA0[1] - 128.0f;
-                    fv[2] = (float)s->ent[last].rgbaA0[2] - 128.0f;
-                    fv[3] = (float)s->ent[last].rgbaA0[3] - 128.0f;
+                    fv[0] = (float)s->ent[last].colorAdd[0] - 128.0f;
+                    fv[1] = (float)s->ent[last].colorAdd[1] - 128.0f;
+                    fv[2] = (float)s->ent[last].colorAdd[2] - 128.0f;
+                    fv[3] = (float)s->ent[last].colorAdd[3] - 128.0f;
                     yiRender_addUnpackBlock(s, 7, fv, 1);
-                    fv[0] = (float)s->ent[last].rgbaA4[0] * 0.0078125f;
-                    fv[1] = (float)s->ent[last].rgbaA4[1] * 0.0078125f;
-                    fv[2] = (float)s->ent[last].rgbaA4[2] * 0.0078125f;
-                    fv[3] = (float)s->ent[last].rgbaA4[3] * 0.0078125f;
+                    fv[0] = (float)s->ent[last].colorMul[0] * 0.0078125f;
+                    fv[1] = (float)s->ent[last].colorMul[1] * 0.0078125f;
+                    fv[2] = (float)s->ent[last].colorMul[2] * 0.0078125f;
+                    fv[3] = (float)s->ent[last].colorMul[3] * 0.0078125f;
                     yiRender_addUnpackBlock(s, 6, fv, 1);
                 }
             }
-            r778_ref(s, node->packet, node->qwc);
-            s->w67F2C += node->w40;
-            s->w67F30++;
+            yi_add_ref(s, node->packet, node->qwc);
+            s->drawnWeight += node->drawWeight;
+            s->drawnNodeCount++;
         }
     }
     last = -1;
@@ -1021,25 +1021,25 @@ void yiRender_draw(void *p, int v)
         if (spec != 0) {
         node = spec;
         do {
-            if ((*(u64 *)&node->h30 & 0x108) == 0x108) {
+            if ((*(u64 *)&node->flags & 0x108) == 0x108) {
                 prm[0] = 0xFFFF;
             } else {
                 prm[0] = 0;
             }
-            prm[3] = R778_IN_ORDER(s->ent[node->dobj].f98[0]);
+            prm[3] = YI_READ_IN_ORDER(s->ent[node->dobj].uvOffset[0]);
             yiRender_addUnpackBlock(s, 5, prm, 1);
             if (last != node->dobj) {
                 last = node->dobj;
-                r778_ref(s, &s->ent[last], 5);
+                yi_add_ref(s, &s->ent[last], 5);
             }
-            r778_ref(s, node->packet, node->qwc);
-            s->w67F2C += node->w40;
-            s->w67F30++;
+            yi_add_ref(s, node->packet, node->qwc);
+            s->drawnWeight += node->drawWeight;
+            s->drawnNodeCount++;
         } while ((node = node->prevDrawn) != 0);
         }
     }
     yiRender_addZbufTest2(s);
-    r778_pkt(s, g_YiVifFlushEndPacket);
+    yi_add_packet(s, g_YiVifFlushEndPacket);
     yiRender_sendTagsToMFIFO(s);
 }
 
@@ -1052,9 +1052,9 @@ void yiRender_setupparamVU1(YiRenderWork *s)
     int min_v;
 
     yiRender_setfogparam(s);
-    dx = (int)(s->f68398 - 2048.0f);
-    dy = (int)(s->f6839C - 2048.0f);
-    p = (YiQw *)s->pkt676C0;
+    dx = (int)(s->screenCenterX - 2048.0f);
+    dy = (int)(s->screenCenterY - 2048.0f);
+    p = (YiQw *)s->vu1ParamPacket;
     p->w[0] = 0x20000009;
     p->w[1] = 0;
     p->w[2] = 0;
@@ -1082,12 +1082,12 @@ void yiRender_setupparamVU1(YiRenderWork *s)
     ((float *)p)[0] = (float)(0x800 - max_v) - 128.0f;
     ((float *)p)[1] = (float)(-0x800 - min_v) + 128.0f;
     ((float *)p)[2] = 1.0f;
-    s->f683A0 = 0.0f;
-    if (s->f683A0 < (float)(dx < 0 ? -dx : dx)) {
-        s->f683A0 = (float)(dx < 0 ? -dx : dx);
+    s->cullMargin = 0.0f;
+    if (s->cullMargin < (float)(dx < 0 ? -dx : dx)) {
+        s->cullMargin = (float)(dx < 0 ? -dx : dx);
     }
-    if (s->f683A0 < (float)(dy < 0 ? -dy : dy)) {
-        s->f683A0 = (float)(dy < 0 ? -dy : dy);
+    if (s->cullMargin < (float)(dy < 0 ? -dy : dy)) {
+        s->cullMargin = (float)(dy < 0 ? -dy : dy);
     }
     if (s->screenMatrix.m[0][0] < s->screenMatrix.m[1][1]) {
         ((float *)p)[3] = s->screenMatrix.m[1][1];
@@ -1099,7 +1099,7 @@ void yiRender_setupparamVU1(YiRenderWork *s)
     p++;
     *(YiBlk10 *)p = *(YiBlk10 *)s->v681D0;
     p++;
-    *(YiBlk10 *)p = *(YiBlk10 *)&s->f68380;
+    *(YiBlk10 *)p = *(YiBlk10 *)&s->fogSlope;
     p++;
     p->w[0] = 0xA000;
     p->w[1] = 0;
@@ -1111,9 +1111,9 @@ void yiRender_setupparamVU1(YiRenderWork *s)
     p->w[2] = 0;
     p->w[3] = 0;
     p++;
-    *(YiBlk10 *)p = *(YiBlk10 *)s->f68230;
+    *(YiBlk10 *)p = *(YiBlk10 *)s->colorMul;
     p++;
-    *(YiBlk10 *)p = *(YiBlk10 *)s->f68240;
+    *(YiBlk10 *)p = *(YiBlk10 *)s->colorAdd;
 }
 
 static inline void yi_set_gs_reg(R2Qw *p, s64 val, int reg)
@@ -1130,7 +1130,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
     float col[4];
     int i;
 
-    p = (R2Qw *)s->pkt677C0[0];
+    p = (R2Qw *)s->gsParamPacket[0];
     p->w[0] = 0x2000000C;
     p->w[1] = 0;
     p->w[2] = 0;
@@ -1158,7 +1158,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
         col[2] = (float)s->fogColor.c[2];
         col[3] = (float)s->fogColor.c[3];
         for (i = 0; i < 4; i++) {
-            col[i] = col[i] * s->f68230[i] + s->f68240[i];
+            col[i] = col[i] * s->colorMul[i] + s->colorAdd[i];
             if (col[i] < 0.0f) {
                 col[i] = 0.0f;
             }
@@ -1181,7 +1181,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
         yi_set_gs_reg(p++, ((u32)s->zbufferAddress >> 11) | 0x1000000, 0x4F);
     }
 
-    p = (R2Qw *)s->pkt677C0[1];
+    p = (R2Qw *)s->gsParamPacket[1];
     p->w[0] = 0x2000000C;
     p->w[1] = 0;
     p->w[2] = 0;
@@ -1209,7 +1209,7 @@ void yiRender_setupparamGS(YiRenderWork *s)
         col[2] = (float)s->fogColor.c[2];
         col[3] = (float)s->fogColor.c[3];
         for (i = 0; i < 4; i++) {
-            col[i] = col[i] * s->f68230[i] + s->f68240[i];
+            col[i] = col[i] * s->colorMul[i] + s->colorAdd[i];
             if (col[i] < 0.0f) {
                 col[i] = 0.0f;
             }
@@ -1270,7 +1270,7 @@ void yiTexSwap_copyClut(YiRenderWork *ctx, YiTexSwapFrame *c) {
 #ifndef FFX_PARTIAL_EE
 #include "ffx/dma_channel.h"
 
-/* r778_pkt skips the NEXT tag and references a single quadword of VIF
+/* yi_add_packet skips the NEXT tag and references a single quadword of VIF
  * commands. The opening and closing flush packets have separate addresses. */
 u32 g_YiVifBaseOffsetPacket[8] PAL_DATA("yi_vif_base") = {
     DMA_TAG_NEXT(1), 0, 0, 0,

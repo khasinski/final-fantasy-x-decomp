@@ -237,7 +237,7 @@ extern void MsBtlReadPlayerProcess(int id, int v);
 extern void MsBtlReadMonsterProcess(int id, int v);
 extern void *MsBtlWeaponRegist(int chr_id, int readPending, int slot);
 
-/* View of the texture swap groups in YiRenderWork (wA0108 and grp). */
+/* View of the texture swap groups in YiRenderWork (texSwapCount and grp). */
 typedef struct { int a, b, c, d, e, f, g; } S2ClrIn;
 typedef struct { int w00, w04, w08, w0C, w10, w14, w18, w1C; S2ClrIn in[64]; } S2ClrEnt;
 typedef struct S2ClrBig { char pad[0xA0108]; int count; S2ClrEnt e[64]; } S2ClrBig;

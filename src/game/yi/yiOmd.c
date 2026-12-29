@@ -538,7 +538,7 @@ u32 yiPacketConvToOMD(YiRenderWork *work, void *buf, u32 idx)
     int j;
     u32 rem;
 
-    if (idx >= work->w687B8) return 0;
+    if (idx >= work->dobjCount) return 0;
     if (work->ent[idx].head == 0) return 0;
 
     ctx = yiMalloc(sizeof(*ctx));
@@ -1584,33 +1584,33 @@ int yiOmd_BuildInBounds(YiRenderWork *work, void *insideBuffer, u32 insideBytes,
 
     head = 0;
     cnt = 0;
-    for (i = 0; i < work->w687B8; i++) {
+    for (i = 0; i < work->dobjCount; i++) {
         /* Bias the base by one object at a time. Direct ent[i] indexing
          * splits the EE multiply-add into a multiply and two additions. */
         YiRenderWork *base = (YiRenderWork *)((u8 *)work + i * sizeof(YiDObj));
         YiPacketNode *node;
-        if (base->ent[0].h82 == 1) {
+        if (base->ent[0].kind == 1) {
             continue;
         }
-        if (base->ent[0].h84 == 3) {
+        if (base->ent[0].maskBit == 3) {
             continue;
         }
         for (node = base->ent[0].head; node != 0; node = node->next) {
             if (matrix != 0) {
-                pt[0] = node->v00[0];
-                pt[1] = node->v00[1];
-                pt[2] = node->v00[2];
+                pt[0] = node->center[0];
+                pt[1] = node->center[1];
+                pt[2] = node->center[2];
                 pt[3] = 1.0f;
                 sceVu0ApplyMatrix(pt, matrix, pt);
-                bmin[0] = pt[0] - node->v20[3];
-                bmax[0] = pt[0] + node->v20[3];
-                bmin[2] = pt[2] - node->v20[3];
-                bmax[2] = pt[2] + node->v20[3];
+                bmin[0] = pt[0] - node->radius[3];
+                bmax[0] = pt[0] + node->radius[3];
+                bmin[2] = pt[2] - node->radius[3];
+                bmax[2] = pt[2] + node->radius[3];
             } else {
-                bmin[0] = node->v00[0] - node->v20[3];
-                bmax[0] = node->v00[0] + node->v20[3];
-                bmin[2] = node->v00[2] - node->v20[3];
-                bmax[2] = node->v00[2] + node->v20[3];
+                bmin[0] = node->center[0] - node->radius[3];
+                bmax[0] = node->center[0] + node->radius[3];
+                bmin[2] = node->center[2] - node->radius[3];
+                bmax[2] = node->center[2] + node->radius[3];
             }
             if (bmin[0] <= max[0] && bmax[0] >= min[0] && bmin[2] <= max[2] && bmax[2] >= min[2]) {
                 if (head == 0) {

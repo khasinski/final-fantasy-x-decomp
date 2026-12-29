@@ -166,12 +166,12 @@ void yiAnimAttachDefault(YiRenderWork *s) {
     u32 i;
     u32 j;
 
-    for (i = 0; i < s->w687B8; i++) {
+    for (i = 0; i < s->dobjCount; i++) {
         for (j = 0; j < s->ent[i].animCount; j++) {
             yiKeyFrame_attachDObj(s, i, s->ent[i].anims[j], 0);
         }
     }
-    for (i = 0; i < s->wA0108; i++) {
+    for (i = 0; i < s->texSwapCount; i++) {
         for (j = 0; j < s->grp[i].animCount; j++) {
             yiAnim_StartGroupAnim(s, i, s->grp[i].anims[j], 0);
         }
@@ -237,13 +237,13 @@ int yiKeyFrame_attachDObj(void *render, int id, int animIdx, int loop)
             return 0;
         }
     }
-    if ((u32)id >= s->w687B8) {
+    if ((u32)id >= s->dobjCount) {
         YI_BREAK();
         return 0;
     }
     for (i = 0; i < 0x40; i++) {
         if ((s->anim.entries[i].flags & 1) == 0) {
-            s->ent[id].h86 &= ~0x10000; /* bit 16 of a u16: no-op in the original too (see yiAnim_UpdateAll) */
+            s->ent[id].rotationOrder &= ~0x10000; /* bit 16 of a u16: no-op in the original too (see yiAnim_UpdateAll) */
             if (key) {
                 yiAnimDetach(s, id, 5);
                 s->anim.entries[i].flags = 1;
@@ -257,10 +257,10 @@ int yiKeyFrame_attachDObj(void *render, int id, int animIdx, int loop)
                 s->anim.entries[i].keyIndex = 0;
                 s->anim.entries[i].interpKey = 0;
             } else {
-                yiAnimDetach(s, id, s->anim.headers[animIdx]->h8);
+                yiAnimDetach(s, id, s->anim.headers[animIdx]->type);
                 s->anim.entries[i].flags = 1;
                 s->anim.entries[i].loop = loop;
-                s->anim.entries[i].type = s->anim.headers[animIdx]->h8;
+                s->anim.entries[i].type = s->anim.headers[animIdx]->type;
                 s->anim.entries[i].keyStart = t;
                 s->anim.entries[i].sampleTime = t;
                 s->anim.entries[i].interpKey = (YiAnimInterpKey *)s->anim.headers[animIdx];
@@ -294,7 +294,7 @@ int yiAnim_StartGroupAnim(void *render, int grpIdx, int animIdx, int loop)
         YI_BREAK();
         return 0;
     }
-    if ((u32)grpIdx >= s->wA0108) {
+    if ((u32)grpIdx >= s->texSwapCount) {
         YI_BREAK();
         return 0;
     }
@@ -302,7 +302,7 @@ int yiAnim_StartGroupAnim(void *render, int grpIdx, int animIdx, int loop)
         if ((s->anim.entries[i].flags & 1) == 0) {
             s->anim.entries[i].flags = 1;
             s->anim.entries[i].loop = loop;
-            s->anim.entries[i].type = s->anim.headers[animIdx]->h8;
+            s->anim.entries[i].type = s->anim.headers[animIdx]->type;
             s->anim.entries[i].keyStart = t;
             s->anim.entries[i].sampleTime = t;
             s->anim.entries[i].interpKey = (YiAnimInterpKey *)s->anim.headers[animIdx];
@@ -326,7 +326,7 @@ int yiKeyFrame_attachChrDObj(void *render, int id, sptr a, int b)
     u32 t;
     int i;
 
-    if ((u32)id >= s->w687B8) {
+    if ((u32)id >= s->dobjCount) {
         YI_BREAK();
         return 0;
     }
@@ -342,12 +342,12 @@ int yiKeyFrame_attachChrDObj(void *render, int id, sptr a, int b)
     }
     for (i = 0; i < 0x40; i++) {
         if ((s->anim.entries[i].flags & 1) == 0) {
-            s->ent[id].h86 &= ~0x10000; /* bit 16 of a u16: no-op in the original too (see yiAnim_UpdateAll) */
+            s->ent[id].rotationOrder &= ~0x10000; /* bit 16 of a u16: no-op in the original too (see yiAnim_UpdateAll) */
             s->anim.entries[i].flags = 5;
-            s->anim.entries[i].w0C = a;
+            s->anim.entries[i].chr = a;
             s->anim.entries[i].loop = 0;
             s->anim.entries[i].targetId = id;
-            s->anim.entries[i].w10 = b;
+            s->anim.entries[i].element = b;
             s->anim.entries[i].animIndex = 0;
             s->anim.entries[i].type = 4;
             s->anim.entries[i].keyStart = t;
@@ -425,8 +425,8 @@ void yiKeyFrameAdvanceLinked(YiRenderWork *s, YiAnimEnt *e, u32 t)
         e->keyStart = t;
     }
     e->sampleTime = t;
-    while (t >= e->interpKey->w04 + e->keyStart) {
-        if ((e->interpKey->h00 & 1) != 0) {
+    while (t >= e->interpKey->duration + e->keyStart) {
+        if ((e->interpKey->flags & 1) != 0) {
             e->flags = 0;
             e->keyStart = t;
             e->sampleTime = t;
@@ -438,14 +438,14 @@ void yiKeyFrameAdvanceLinked(YiRenderWork *s, YiAnimEnt *e, u32 t)
         }
         e->keyIndex++;
         if (e->keyIndex < s->anim.keyCounts[e->animIndex]) {
-            e->keyStart = e->interpKey->w04 + e->keyStart;
+            e->keyStart = e->interpKey->duration + e->keyStart;
             e->sampleTime = t;
             e->interpKey = (YiAnimInterpKey *)((u8 *)e->interpKey + 0x80);
-            if (e->interpKey->w04 == 0) {
+            if (e->interpKey->duration == 0) {
                 break;
             }
         } else if (e->loop != 0) {
-            if (t > e->interpKey->w04 + e->keyStart) {
+            if (t > e->interpKey->duration + e->keyStart) {
                 e->keyStart = t;
                 e->sampleTime = t;
                 e->flags = 0;
@@ -457,11 +457,11 @@ void yiKeyFrameAdvanceLinked(YiRenderWork *s, YiAnimEnt *e, u32 t)
             }
             break;
         } else {
-            e->keyStart = e->interpKey->w04 + e->keyStart;
+            e->keyStart = e->interpKey->duration + e->keyStart;
             e->sampleTime = t;
             e->interpKey = (YiAnimInterpKey *)s->anim.headers[e->animIndex];
             e->keyIndex = 0;
-            if (e->interpKey->w04 == 0) {
+            if (e->interpKey->duration == 0) {
                 break;
             }
         }
@@ -484,10 +484,10 @@ void yiKeyFrame_main(YiRenderWork *s, YiAnimEnt *e, u32 t)
     k = s->anim.keys[e->animIndex];
     e->sampleTime = t;
     k += e->keyIndex;
-    while (t >= (k->w04 << 1) + e->keyStart) {
+    while (t >= (k->halfDuration << 1) + e->keyStart) {
         e->keyIndex++;
         if (e->keyIndex < s->anim.keyCounts[e->animIndex]) {
-            e->keyStart = (k->w04 << 1) + e->keyStart;
+            e->keyStart = (k->halfDuration << 1) + e->keyStart;
             e->sampleTime = t;
         } else if (e->loop != 0) {
             e->keyStart = t;
@@ -500,7 +500,7 @@ void yiKeyFrame_main(YiRenderWork *s, YiAnimEnt *e, u32 t)
             e->interpKey = 0;
             return;
         } else {
-            e->keyStart = (k->w04 << 1) + e->keyStart;
+            e->keyStart = (k->halfDuration << 1) + e->keyStart;
             e->sampleTime = t;
             e->keyIndex = 0;
         }
@@ -538,8 +538,8 @@ void yiAnim_UpdateAll(void *render)
     /* The original masks bit 16 on u16 fields here and below (0x10000): the stores and the test fold to
        no-ops late (combine/reload), leaving the empty loop, the dead type == 3 compare and the
        constant-zero test in case 3. */
-    for (i = 0; i < s->w687B8; i++) {
-        s->ent[i].h86 &= ~0x10000;
+    for (i = 0; i < s->dobjCount; i++) {
+        s->ent[i].rotationOrder &= ~0x10000;
     }
     for (i = 0; i < 0x40; i++) {
         e = &s->anim.entries[i];
@@ -547,107 +547,107 @@ void yiAnim_UpdateAll(void *render)
             continue;
         }
         if (e->interpKey != 0) {
-            r = (float)(e->sampleTime - e->keyStart) / (float)e->interpKey->w04;
+            r = (float)(e->sampleTime - e->keyStart) / (float)e->interpKey->duration;
             if (r > 1.0f) {
                 r = 1.0f;
             }
         }
         if (e->type == 3) {
-            s->ent[e->targetId].h86 &= ~0x10000;
+            s->ent[e->targetId].rotationOrder &= ~0x10000;
         }
         switch (e->type) {
         case 4:
-            Ch_ElemGetMatrix((void *)e->w0C, e->w10, &m0);
+            Ch_ElemGetMatrix((void *)e->chr, e->element, &m0);
             sceVu0UnitMatrix(m40);
-            f = 1.0f / Ch_GetDataScale((void *)e->w0C) * 100.0f;
+            f = 1.0f / Ch_GetDataScale((void *)e->chr) * 100.0f;
             m40[0] = m40[5] = m40[10] = f;
             sceVu0MulMatrix(&m0, &m0, m40);
-            *s->ent[e->targetId].m10 = m0;
+            *s->ent[e->targetId].matrix = m0;
             break;
         case 5:
-            if (e->targetId < s->w687B8) {
+            if (e->targetId < s->dobjCount) {
                 key = &s->anim.keys[e->animIndex][e->keyIndex];
                 sceVu0UnitMatrix(&m80);
                 vC0[3] = 1.0f;
                 for (j = 0; j < 3; j++) {
                     vC0[j] = key->rot[j];
                 }
-                yiRotMatrixSeq(&m80, vC0, s->ent[e->targetId].h86);
+                yiRotMatrixSeq(&m80, vC0, s->ent[e->targetId].rotationOrder);
                 for (j = 0; j < 3; j++) {
-                    vC0[j] = key->pos[j] + s->ent[e->targetId].v60[j];
+                    vC0[j] = key->pos[j] + s->ent[e->targetId].translation[j];
                 }
                 sceVu0TransMatrix(&m80, &m80, vC0);
-                *s->ent[e->targetId].m10 = m80;
+                *s->ent[e->targetId].matrix = m80;
                 yiKeyFrame_main(s, e, t);
             }
             break;
         case 0:
-            if (e->targetId < s->w687B8) {
-                switch (e->interpKey->h02) {
+            if (e->targetId < s->dobjCount) {
+                switch (e->interpKey->interpolation) {
                 case 0:
-                    yiLerpVec4(r, e->interpKey->f30, e->interpKey->f40, v110);
+                    yiLerpVec4(r, e->interpKey->from, e->interpKey->to, v110);
                     break;
                 case 1:
-                    yiHermiteVec4(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v110);
+                    yiHermiteVec4(r, e->interpKey->from, e->interpKey->to, e->interpKey->tangentFrom, e->interpKey->tangentTo, v110);
                     break;
                 case 2:
-                    sceVu0CopyVector(v110, e->interpKey->f40);
+                    sceVu0CopyVector(v110, e->interpKey->to);
                     break;
                 }
                 v110[3] = 1.0f;
-                sceVu0CopyVector(s->ent[e->targetId].v60, v110);
+                sceVu0CopyVector(s->ent[e->targetId].translation, v110);
                 sceVu0UnitMatrix(&mD0);
-                yiRotMatrixSeq(&mD0, s->ent[e->targetId].v50, s->ent[e->targetId].h86);
-                sceVu0TransMatrix(&mD0, &mD0, s->ent[e->targetId].v60);
-                *s->ent[e->targetId].m10 = mD0;
+                yiRotMatrixSeq(&mD0, s->ent[e->targetId].rotation, s->ent[e->targetId].rotationOrder);
+                sceVu0TransMatrix(&mD0, &mD0, s->ent[e->targetId].translation);
+                *s->ent[e->targetId].matrix = mD0;
                 yiKeyFrameAdvanceLinked(s, e, t);
             }
             break;
         case 1:
-            if (e->targetId < s->w687B8) {
-                switch (e->interpKey->h02) {
+            if (e->targetId < s->dobjCount) {
+                switch (e->interpKey->interpolation) {
                 case 0:
-                    yiLerpVec4(r, e->interpKey->f30, e->interpKey->f40, v160);
+                    yiLerpVec4(r, e->interpKey->from, e->interpKey->to, v160);
                     break;
                 case 1:
-                    yiHermiteVec4(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v160);
+                    yiHermiteVec4(r, e->interpKey->from, e->interpKey->to, e->interpKey->tangentFrom, e->interpKey->tangentTo, v160);
                     break;
                 case 2:
-                    sceVu0CopyVector(v160, e->interpKey->f40);
+                    sceVu0CopyVector(v160, e->interpKey->to);
                     break;
                 }
                 v160[3] = 1.0f;
-                sceVu0CopyVector(s->ent[e->targetId].v50, v160);
-                yiKeyFrameWrapAngles(s->ent[e->targetId].v50);
+                sceVu0CopyVector(s->ent[e->targetId].rotation, v160);
+                yiKeyFrameWrapAngles(s->ent[e->targetId].rotation);
                 sceVu0UnitMatrix(&m120);
-                yiRotMatrixSeq(&m120, s->ent[e->targetId].v50, s->ent[e->targetId].h86);
-                sceVu0TransMatrix(&m120, &m120, s->ent[e->targetId].v60);
-                *s->ent[e->targetId].m10 = m120;
+                yiRotMatrixSeq(&m120, s->ent[e->targetId].rotation, s->ent[e->targetId].rotationOrder);
+                sceVu0TransMatrix(&m120, &m120, s->ent[e->targetId].translation);
+                *s->ent[e->targetId].matrix = m120;
                 yiKeyFrameAdvanceLinked(s, e, t);
             }
             break;
         case 2:
-            if (e->targetId < s->w687B8) {
-                switch (e->interpKey->h02) {
+            if (e->targetId < s->dobjCount) {
+                switch (e->interpKey->interpolation) {
                 case 0:
-                    yiLerpVec2(e->interpKey->f30, e->interpKey->f40, v1B0, r);
+                    yiLerpVec2(e->interpKey->from, e->interpKey->to, v1B0, r);
                     break;
                 case 1:
-                    yiHermiteVec2(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v1B0);
+                    yiHermiteVec2(r, e->interpKey->from, e->interpKey->to, e->interpKey->tangentFrom, e->interpKey->tangentTo, v1B0);
                     break;
                 case 2:
-                    sceVu0CopyVector(v1B0, e->interpKey->f40);
+                    sceVu0CopyVector(v1B0, e->interpKey->to);
                     break;
                 }
-                s->ent[e->targetId].f98[0] = v1B0[0];
-                s->ent[e->targetId].f98[1] = v1B0[1];
+                s->ent[e->targetId].uvOffset[0] = v1B0[0];
+                s->ent[e->targetId].uvOffset[1] = v1B0[1];
                 yiKeyFrameAdvanceLinked(s, e, t);
             }
             break;
         case 3:
-            if (e->targetId < s->wA0108) {
+            if (e->targetId < s->texSwapCount) {
                 if ((e->flags & 0x10000) == 0) {
-                    int idx = e->interpKey->f40[0];
+                    int idx = e->interpKey->to[0];
                     if (s->grp[e->targetId].frames[idx].packet != 0) {
                         s->grp[e->targetId].flags |= 1;
                         s->grp[e->targetId].frame = idx;

@@ -68,15 +68,15 @@ void yiObjInit(YiDObj *o)
 
     memset(v, 0, sizeof(v));
     v[3] = 1.0f;
-    o->h84 = 0;
-    o->h82 = 0;
-    o->h80 = 0;
+    o->maskBit = 0;
+    o->kind = 0;
+    o->flags = 0;
     for (i = 0; i < 4; i++) {
-        o->v50[i] = o->v60[i] = o->v70[i] = v[i];
+        o->rotation[i] = o->translation[i] = o->v70[i] = v[i];
     }
     o->nodeCount = 0;
-    o->f98[0] = 0;
-    o->h86 = 0;
+    o->uvOffset[0] = 0;
+    o->rotationOrder = 0;
     o->animCount = 0;
     for (i = 0; i < 4; i++) {
         o->anims[i] = 0;
@@ -86,13 +86,13 @@ void yiObjInit(YiDObj *o)
     o->vifCode[2] = 0;
     o->vifCode[3] = VIF_UNPACK_V4_32_CODE(4, 0x14);
     sceVu0UnitMatrix(&m);
-    *o->m10 = m;
+    *o->matrix = m;
 }
 
 int yiPacketNodeInit(YiPacketNode *o) {
-    o->h30 = 0;
+    o->flags = 0;
     o->h32 = 0;
-    o->h36 = 0;
+    o->pass = 0;
     o->qwc = 0;
     o->packet = 0;
     o->link = 0;
@@ -103,23 +103,23 @@ int yiPacketNodeInit(YiPacketNode *o) {
 }
 
 typedef struct {
-    u16 h00;
-    u16 h02;
-    u16 h04;
+    u16 flags;
+    u16 kind;
+    u16 maskBit;
     u8 pad06[0x4A];
-    float v50[4];
-    float v60[4];
+    float rotation[4];
+    float translation[4];
     float v70[4];
 } YiWideObject;
 
 typedef struct {
-    u16 h00;
+    u16 flags;
     u16 h02;
-    s32 w04;
+    s32 pass;
     u8 pad08[8];
-    float v10[4];
+    float center[4];
     float v20[4];
-    float v30[4];
+    float radius[4];
     float f40;
     float depth;
     u32 pad48;
@@ -139,45 +139,45 @@ void yiCopyVec4(void *dst, void *src) {
 }
 
 void yiObjLoadWideRecord(YiDObj *dst, YiWideObject *src) {
-    dst->h80 = src->h00;
-    dst->h82 = src->h02;
-    dst->h84 = src->h04;
-    yiCopyVec4(dst->v50, src->v50);
-    yiCopyVec4(dst->v60, src->v60);
+    dst->flags = src->flags;
+    dst->kind = src->kind;
+    dst->maskBit = src->maskBit;
+    yiCopyVec4(dst->rotation, src->rotation);
+    yiCopyVec4(dst->translation, src->translation);
     yiCopyVec4(dst->v70, src->v70);
 }
 
 void yiObjSaveWideRecord(YiWideObject *dst, YiDObj *src) {
-    dst->h00 = src->h80;
-    dst->h02 = src->h82;
-    dst->h04 = src->h84;
-    yiCopyVec4(dst->v50, src->v50);
-    yiCopyVec4(dst->v60, src->v60);
+    dst->flags = src->flags;
+    dst->kind = src->kind;
+    dst->maskBit = src->maskBit;
+    yiCopyVec4(dst->rotation, src->rotation);
+    yiCopyVec4(dst->translation, src->translation);
     yiCopyVec4(dst->v70, src->v70);
 }
 
 void yiPacketNodeLoadWideRecord(YiPacketNode *dst, YiWidePacketNode *src) {
-    dst->h30 = src->h00;
+    dst->flags = src->flags;
     dst->h32 = src->h02;
-    dst->h36 = src->w04;
+    dst->pass = src->pass;
     dst->f38 = src->f40;
-    dst->f3C = src->depth;
+    dst->depth = src->depth;
     dst->qwc = src->qwc;
-    yiCopyVec4(dst->v00, src->v10);
+    yiCopyVec4(dst->center, src->center);
     yiCopyVec4(dst->v10, src->v20);
-    yiCopyVec4(dst->v20, src->v30);
+    yiCopyVec4(dst->radius, src->radius);
 }
 
 void yiPacketNodeSaveWideRecord(YiWidePacketNode *dst, YiPacketNode *src) {
-    dst->h00 = src->h30;
+    dst->flags = src->flags;
     dst->f40 = src->f38;
     dst->h02 = src->h32;
-    dst->depth = src->f3C;
-    dst->w04 = src->h36;
+    dst->depth = src->depth;
+    dst->pass = src->pass;
     dst->qwc = src->qwc;
-    yiCopyVec4(dst->v10, src->v00);
+    yiCopyVec4(dst->center, src->center);
     yiCopyVec4(dst->v20, src->v10);
-    yiCopyVec4(dst->v30, src->v20);
+    yiCopyVec4(dst->radius, src->radius);
 }
 
 typedef struct YiFogChunk100 {
@@ -239,13 +239,13 @@ void func_0017ADB8(YiTexturePage *dst, YiTexturePage *src) {
 void yiObjLoad(YiDObj *obj, YiDObjChunk *chunk) {
     int i;
 
-    obj->h80 = chunk->h00;
-    obj->h82 = chunk->h02;
-    obj->h84 = (u16) chunk->w04;
-    obj->h86 = chunk->h30;
+    obj->flags = chunk->flags;
+    obj->kind = chunk->kind;
+    obj->maskBit = (u16) chunk->maskBit;
+    obj->rotationOrder = chunk->rotationOrder;
     obj->w88 = chunk->w08;
-    CALL_yiCopyVec4_INT(obj->v50, chunk->v10);
-    CALL_yiCopyVec4_INT(obj->v60, chunk->v20);
+    CALL_yiCopyVec4_INT(obj->rotation, chunk->rotation);
+    CALL_yiCopyVec4_INT(obj->translation, chunk->translation);
     obj->animCount = chunk->animCount;
     for (i = 0; i < 4; i++) {
         obj->anims[i] = chunk->anims[i];
@@ -256,13 +256,13 @@ void yiObjSaveChunk(YiDObjChunk *chunk, YiDObj *obj)
 {
     int i;
 
-    chunk->h00 = obj->h80;
-    chunk->h02 = obj->h82;
-    chunk->w04 = obj->h84;
-    chunk->h30 = obj->h86;
+    chunk->flags = obj->flags;
+    chunk->kind = obj->kind;
+    chunk->maskBit = obj->maskBit;
+    chunk->rotationOrder = obj->rotationOrder;
     chunk->w08 = obj->w88;
-    CALL_yiCopyVec4_INT(chunk->v10, obj->v50);
-    CALL_yiCopyVec4_INT(chunk->v20, obj->v60);
+    CALL_yiCopyVec4_INT(chunk->rotation, obj->rotation);
+    CALL_yiCopyVec4_INT(chunk->translation, obj->translation);
     chunk->animCount = obj->animCount;
     for (i = 0; i < 4; i++) {
         chunk->anims[i] = obj->anims[i];
@@ -271,28 +271,28 @@ void yiObjSaveChunk(YiDObjChunk *chunk, YiDObj *obj)
 
 void yiPacketNodeLoad(YiPacketNode *o, YiPacketNodeChunk *s)
 {
-    o->h30 = s->h00;
+    o->flags = s->flags;
     o->qwc = s->qwc;
     o->h32 = s->h02;
     o->f38 = s->f08;
-    o->h36 = s->h04;
+    o->pass = s->pass;
     o->dobj = s->dobj;
-    yiCopyVec4(o->v00, s->v10);
+    yiCopyVec4(o->center, s->center);
     yiCopyVec4(o->v10, s->v20);
-    yiCopyVec4(o->v20, s->v30);
+    yiCopyVec4(o->radius, s->radius);
 }
 
 void yiPacketNodeSave(YiPacketNodeChunk *s, YiPacketNode *o)
 {
-    s->h00 = o->h30;
+    s->flags = o->flags;
     s->qwc = o->qwc;
     s->h02 = o->h32;
     s->f08 = o->f38;
-    s->h04 = o->h36;
+    s->pass = o->pass;
     s->dobj = o->dobj;
-    yiCopyVec4(s->v10, o->v00);
+    yiCopyVec4(s->center, o->center);
     yiCopyVec4(s->v20, o->v10);
-    yiCopyVec4(s->v30, o->v20);
+    yiCopyVec4(s->radius, o->radius);
 }
 
 typedef struct {
@@ -386,23 +386,23 @@ void yiTexHeaderLoad(YiTexturePage *d, YiTexHeaderChunk *s) {
 }
 
 void yiCopyRecordFourVec4(YiAnimInterpKey *d, YiAnimInterpKey *s) {
-    d->h00 = s->h00;
-    d->w04 = s->w04;
-    d->h02 = s->h02;
+    d->flags = s->flags;
+    d->duration = s->duration;
+    d->interpolation = s->interpolation;
     d->w08 = s->w08;
-    yiCopyVec4(d->f10, s->f10);
-    yiCopyVec4(d->f20, s->f20);
-    yiCopyVec4(d->f30, s->f30);
-    yiCopyVec4(d->f40, s->f40);
+    yiCopyVec4(d->tangentFrom, s->tangentFrom);
+    yiCopyVec4(d->tangentTo, s->tangentTo);
+    yiCopyVec4(d->from, s->from);
+    yiCopyVec4(d->to, s->to);
 }
 
 void yiLoadMatrixChunk(YiRenderWork *a, YiVectorChunk *b) {
     int i;
     int j;
-    a->w68260 = b->count;
+    a->vectorCount = b->count;
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 4; j++) {
-            a->v68270[i][j] = b->v[i][j];
+            a->vectors[i][j] = b->v[i][j];
         }
     }
 }
@@ -410,10 +410,10 @@ void yiLoadMatrixChunk(YiRenderWork *a, YiVectorChunk *b) {
 void yiSaveMatrixChunk(YiRenderWork *a, YiVectorChunk *b) {
     int i;
     int j;
-    b->count = a->w68260;
+    b->count = a->vectorCount;
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 4; j++) {
-            b->v[i][j] = a->v68270[i][j];
+            b->v[i][j] = a->vectors[i][j];
         }
     }
 }
@@ -507,12 +507,12 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
         data += sizeof(*chunk);
         switch (chunk->type) {
         case YI_CHUNK_OBJECT: {
-            u32 idx = ctx->w687B8;
+            u32 idx = ctx->dobjCount;
             if (idx > 0x80) {
                 YI_BREAK();
             }
             curIdx = idx;
-            ctx->w687B8 = curIdx + 1;
+            ctx->dobjCount = curIdx + 1;
             prev = 0;
             curEnt = &ctx->ent[curIdx];
             yiObjInit(curEnt);
@@ -625,7 +625,7 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
         case YI_CHUNK_FOG: {
             float (*mat)[4];
             yiFogLoad(ctx, (YiFogChunk *)data);
-            mat = ctx->m68090;
+            mat = ctx->angleMatrix;
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixX(mat, mat, (float)((double)(ctx->angleX / 180.0f) * 3.141592653589793));
             sceVu0RotMatrixY(mat, mat, (float)((double)(ctx->angleY / 180.0f) * 3.141592653589793));
@@ -667,8 +667,8 @@ int yiMapFileRead(YiRenderWork *ctx, u8 *data)
         case YI_CHUNK_TEX_SWAP: {
             YiTexSwapChunk *swap = (YiTexSwapChunk *)data;
             u32 j;
-            if (swap->group >= ctx->wA0108) {
-                ctx->wA0108 = swap->group + 1;
+            if (swap->group >= ctx->texSwapCount) {
+                ctx->texSwapCount = swap->group + 1;
             }
             j = ctx->grp[swap->group].frameCount;
             ctx->grp[swap->group].frames[j].w00 = 0;
@@ -1420,7 +1420,7 @@ void yiArc_packetwriteV110(YiRenderWork *ctx, const char *filename)
     hdr.chunkCount = 0;
     sceWrite(fd, &hdr, sizeof(hdr));
 
-    for (i = 0; i < ctx->w687B8; i++) {
+    for (i = 0; i < ctx->dobjCount; i++) {
         YiPacketNode *p;
 
         yiArc_ClearChunkHeader(&chunk);
@@ -1454,7 +1454,7 @@ void yiArc_packetwriteV110(YiRenderWork *ctx, const char *filename)
     hdr.size += sizeof(fog);
     hdr.chunkCount++;
 
-    if (ctx->w68260 > 0) {
+    if (ctx->vectorCount > 0) {
         yiSaveMatrixChunk(ctx, &vectors);
         yiArc_ClearChunkHeader(&chunk);
         chunk.type = YI_CHUNK_VECTORS;
@@ -1504,7 +1504,7 @@ void yiArc_packetwriteV110(YiRenderWork *ctx, const char *filename)
         } while (i < ctx->anim.count);
     }
 
-    for (i = 0; i < ctx->wA0108; i++) {
+    for (i = 0; i < ctx->texSwapCount; i++) {
         for (j = 0; j < ctx->grp[i].frameCount; j++) {
             int k;
 
