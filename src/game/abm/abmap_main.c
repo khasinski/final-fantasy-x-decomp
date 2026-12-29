@@ -2283,37 +2283,43 @@ u16 g_AbmapStartPositionType2[7] PAL_DATA("start_pos2") = { 43, 9, 38, 13, 24, 1
 #undef STANDARD_POSITIONS
 
 enum { START_NODE_END = 0xffff };
-u16 D_0036E758[] PAL_DATA("nodes0_0") = { START_NODE_END };
-u16 D_0036E760[] PAL_DATA("nodes0_1") = { 335, 336, START_NODE_END };
-u16 D_0036E768[] PAL_DATA("nodes0_2") = { 541, START_NODE_END };
-u16 D_0036E770[] PAL_DATA("nodes0_3") = { 636, START_NODE_END };
-u16 D_0036E778[] PAL_DATA("nodes0_4") = { 57, START_NODE_END };
-u16 D_0036E780[] PAL_DATA("nodes0_5") = { 220, 221, 222, 223, START_NODE_END };
-u16 D_0036E790[] PAL_DATA("nodes0_6") = { 449, 450, START_NODE_END };
+u16 g_AbmapStartNodesType0Tidus[] PAL_DATA("nodes0_0") = { START_NODE_END };
+u16 g_AbmapStartNodesType0Yuna[] PAL_DATA("nodes0_1") = { 335, 336, START_NODE_END };
+u16 g_AbmapStartNodesType0Auron[] PAL_DATA("nodes0_2") = { 541, START_NODE_END };
+u16 g_AbmapStartNodesType0Kimahri[] PAL_DATA("nodes0_3") = { 636, START_NODE_END };
+u16 g_AbmapStartNodesType0Wakka[] PAL_DATA("nodes0_4") = { 57, START_NODE_END };
+u16 g_AbmapStartNodesType0Lulu[] PAL_DATA("nodes0_5") = { 220, 221, 222, 223, START_NODE_END };
+u16 g_AbmapStartNodesType0Rikku[] PAL_DATA("nodes0_6") = { 449, 450, START_NODE_END };
 
-u16 D_0036E7B8[] PAL_DATA("nodes1_0") = { START_NODE_END };
-u16 D_0036E7C0[] PAL_DATA("nodes1_1") = { 335, 336, START_NODE_END };
-u16 D_0036E7C8[] PAL_DATA("nodes1_2") = { 541, START_NODE_END };
-u16 D_0036E7D0[] PAL_DATA("nodes1_3") = { 636, START_NODE_END };
-u16 D_0036E7D8[] PAL_DATA("nodes1_4") = { 57, START_NODE_END };
-u16 D_0036E7E0[] PAL_DATA("nodes1_5") = { 220, 221, 222, 223, START_NODE_END };
-u16 D_0036E7F0[] PAL_DATA("nodes1_6") = { 449, 450, START_NODE_END };
+u16 g_AbmapStartNodesType1Tidus[] PAL_DATA("nodes1_0") = { START_NODE_END };
+u16 g_AbmapStartNodesType1Yuna[] PAL_DATA("nodes1_1") = { 335, 336, START_NODE_END };
+u16 g_AbmapStartNodesType1Auron[] PAL_DATA("nodes1_2") = { 541, START_NODE_END };
+u16 g_AbmapStartNodesType1Kimahri[] PAL_DATA("nodes1_3") = { 636, START_NODE_END };
+u16 g_AbmapStartNodesType1Wakka[] PAL_DATA("nodes1_4") = { 57, START_NODE_END };
+u16 g_AbmapStartNodesType1Lulu[] PAL_DATA("nodes1_5") = { 220, 221, 222, 223, START_NODE_END };
+u16 g_AbmapStartNodesType1Rikku[] PAL_DATA("nodes1_6") = { 449, 450, START_NODE_END };
 
-u16 D_0036E818[] PAL_DATA("nodes2_0") = { START_NODE_END };
-u16 D_0036E820[] PAL_DATA("nodes2_1") = { 0, 8, START_NODE_END };
-u16 D_0036E828[] PAL_DATA("nodes2_2") = { 39, START_NODE_END };
-u16 D_0036E830[] PAL_DATA("nodes2_3") = { 13, START_NODE_END };
-u16 D_0036E838[] PAL_DATA("nodes2_4") = { 31, START_NODE_END };
-u16 D_0036E840[] PAL_DATA("nodes2_5") = { 14, 15, 16, 17, START_NODE_END };
-u16 D_0036E850[] PAL_DATA("nodes2_6") = { 40, 41, START_NODE_END };
+u16 g_AbmapStartNodesType2Tidus[] PAL_DATA("nodes2_0") = { START_NODE_END };
+u16 g_AbmapStartNodesType2Yuna[] PAL_DATA("nodes2_1") = { 0, 8, START_NODE_END };
+u16 g_AbmapStartNodesType2Auron[] PAL_DATA("nodes2_2") = { 39, START_NODE_END };
+u16 g_AbmapStartNodesType2Kimahri[] PAL_DATA("nodes2_3") = { 13, START_NODE_END };
+u16 g_AbmapStartNodesType2Wakka[] PAL_DATA("nodes2_4") = { 31, START_NODE_END };
+u16 g_AbmapStartNodesType2Lulu[] PAL_DATA("nodes2_5") = { 14, 15, 16, 17, START_NODE_END };
+u16 g_AbmapStartNodesType2Rikku[] PAL_DATA("nodes2_6") = { 40, 41, START_NODE_END };
 
 u16 *g_AbmapStartNodeListsType0[7] PAL_DATA("start_nodes0") = {
-    D_0036E758, D_0036E760, D_0036E768, D_0036E770, D_0036E778, D_0036E780, D_0036E790
+    g_AbmapStartNodesType0Tidus, g_AbmapStartNodesType0Yuna, g_AbmapStartNodesType0Auron,
+    g_AbmapStartNodesType0Kimahri, g_AbmapStartNodesType0Wakka, g_AbmapStartNodesType0Lulu,
+    g_AbmapStartNodesType0Rikku
 };
 u16 *g_AbmapStartNodeListsType1[7] PAL_DATA("start_nodes1") = {
-    D_0036E7B8, D_0036E7C0, D_0036E7C8, D_0036E7D0, D_0036E7D8, D_0036E7E0, D_0036E7F0
+    g_AbmapStartNodesType1Tidus, g_AbmapStartNodesType1Yuna, g_AbmapStartNodesType1Auron,
+    g_AbmapStartNodesType1Kimahri, g_AbmapStartNodesType1Wakka, g_AbmapStartNodesType1Lulu,
+    g_AbmapStartNodesType1Rikku
 };
 u16 *g_AbmapStartNodeListsType2[7] PAL_DATA("start_nodes2") = {
-    D_0036E818, D_0036E820, D_0036E828, D_0036E830, D_0036E838, D_0036E840, D_0036E850
+    g_AbmapStartNodesType2Tidus, g_AbmapStartNodesType2Yuna, g_AbmapStartNodesType2Auron,
+    g_AbmapStartNodesType2Kimahri, g_AbmapStartNodesType2Wakka, g_AbmapStartNodesType2Lulu,
+    g_AbmapStartNodesType2Rikku
 };
 #endif

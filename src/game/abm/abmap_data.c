@@ -1421,25 +1421,45 @@ void eiAbmTerm(void) {
 
 #ifndef FFX_PARTIAL_EE
 /* AbmapSetupKindShapes reads frame zero of each of these disc assets. */
-extern ShapeAnimation D_0033B980, D_0033B9F0, D_0033BA60, D_0033BAD0, D_0033BB40;
-extern ShapeAnimation D_0033BBB0, D_0033BC20, D_0033BC90, D_0033BD00, D_0033BD70;
-extern ShapeAnimation D_0033BDE0, D_0033BE50, D_0033BEC0, D_0033BF30, D_0033BFA0;
-extern ShapeAnimation D_0033C010, D_0033C080, D_0033C0F0, D_0033C160;
-extern ShapeAnimation D_0033C1D0, D_0033C240, D_0033C2B0, D_0033C320, D_0033C390;
-extern ShapeAnimation D_0033C400, D_0033C470, D_0033C4E0, D_0033C550, D_0033C5C0;
-extern ShapeAnimation D_0033C630, D_0033C6A0, D_0033C710, D_0033C780, D_0033C7F0;
-extern ShapeAnimation D_0033C860, D_0033C8D0, D_0033C940, D_0033C9B0;
+extern ShapeAnimation g_AbmapIconActiveLock3, g_AbmapIconActiveEmpty;
+extern ShapeAnimation g_AbmapIconActiveStrength, g_AbmapIconActiveMagic;
+extern ShapeAnimation g_AbmapIconActiveDefense, g_AbmapIconActiveMagicDefense;
+extern ShapeAnimation g_AbmapIconActiveAccuracy, g_AbmapIconActiveEvasion;
+extern ShapeAnimation g_AbmapIconActiveLuck, g_AbmapIconActiveAgility;
+extern ShapeAnimation g_AbmapIconActiveHp, g_AbmapIconActiveMp;
+extern ShapeAnimation g_AbmapIconActiveWhiteMagic, g_AbmapIconActiveBlackMagic;
+extern ShapeAnimation g_AbmapIconActiveSkill, g_AbmapIconActiveSpecial;
+extern ShapeAnimation g_AbmapIconActiveLock4, g_AbmapIconActiveLock2, g_AbmapIconActiveLock1;
+extern ShapeAnimation g_AbmapIconInactiveLock3, g_AbmapIconInactiveEmpty;
+extern ShapeAnimation g_AbmapIconInactiveStrength, g_AbmapIconInactiveMagic;
+extern ShapeAnimation g_AbmapIconInactiveDefense, g_AbmapIconInactiveMagicDefense;
+extern ShapeAnimation g_AbmapIconInactiveAccuracy, g_AbmapIconInactiveEvasion;
+extern ShapeAnimation g_AbmapIconInactiveLuck, g_AbmapIconInactiveAgility;
+extern ShapeAnimation g_AbmapIconInactiveHp, g_AbmapIconInactiveMp;
+extern ShapeAnimation g_AbmapIconInactiveWhiteMagic, g_AbmapIconInactiveBlackMagic;
+extern ShapeAnimation g_AbmapIconInactiveSkill, g_AbmapIconInactiveSpecial;
+extern ShapeAnimation g_AbmapIconInactiveLock4, g_AbmapIconInactiveLock2, g_AbmapIconInactiveLock1;
 ShapeAnimation *g_AbmapIconShapePrimaryTable[19] PAL_DATA("icons_primary") = {
-    &D_0033B980, &D_0033B9F0, &D_0033BA60, &D_0033BAD0, &D_0033BB40,
-    &D_0033BBB0, &D_0033BC20, &D_0033BC90, &D_0033BD00, &D_0033BD70,
-    &D_0033BDE0, &D_0033BE50, &D_0033BEC0, &D_0033BF30, &D_0033BFA0,
-    &D_0033C010, &D_0033C080, &D_0033C0F0, &D_0033C160
+    &g_AbmapIconActiveLock3, &g_AbmapIconActiveEmpty,
+    &g_AbmapIconActiveStrength, &g_AbmapIconActiveMagic,
+    &g_AbmapIconActiveDefense, &g_AbmapIconActiveMagicDefense,
+    &g_AbmapIconActiveAccuracy, &g_AbmapIconActiveEvasion,
+    &g_AbmapIconActiveLuck, &g_AbmapIconActiveAgility,
+    &g_AbmapIconActiveHp, &g_AbmapIconActiveMp,
+    &g_AbmapIconActiveWhiteMagic, &g_AbmapIconActiveBlackMagic,
+    &g_AbmapIconActiveSkill, &g_AbmapIconActiveSpecial,
+    &g_AbmapIconActiveLock4, &g_AbmapIconActiveLock2, &g_AbmapIconActiveLock1
 };
 ShapeAnimation *g_AbmapIconShapeSecondaryTable[19] PAL_DATA("icons_secondary") = {
-    &D_0033C1D0, &D_0033C240, &D_0033C2B0, &D_0033C320, &D_0033C390,
-    &D_0033C400, &D_0033C470, &D_0033C4E0, &D_0033C550, &D_0033C5C0,
-    &D_0033C630, &D_0033C6A0, &D_0033C710, &D_0033C780, &D_0033C7F0,
-    &D_0033C860, &D_0033C8D0, &D_0033C940, &D_0033C9B0
+    &g_AbmapIconInactiveLock3, &g_AbmapIconInactiveEmpty,
+    &g_AbmapIconInactiveStrength, &g_AbmapIconInactiveMagic,
+    &g_AbmapIconInactiveDefense, &g_AbmapIconInactiveMagicDefense,
+    &g_AbmapIconInactiveAccuracy, &g_AbmapIconInactiveEvasion,
+    &g_AbmapIconInactiveLuck, &g_AbmapIconInactiveAgility,
+    &g_AbmapIconInactiveHp, &g_AbmapIconInactiveMp,
+    &g_AbmapIconInactiveWhiteMagic, &g_AbmapIconInactiveBlackMagic,
+    &g_AbmapIconInactiveSkill, &g_AbmapIconInactiveSpecial,
+    &g_AbmapIconInactiveLock4, &g_AbmapIconInactiveLock2, &g_AbmapIconInactiveLock1
 };
 #endif
 

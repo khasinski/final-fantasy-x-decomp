@@ -2427,13 +2427,13 @@ void eiAbmDrawImmediate(void)
 
 #ifndef FFX_PARTIAL_EE
 /* The textures themselves remain in the disc split. */
-extern u8 D_0033A4B0[], D_0033A520[], D_0033A590[], D_0033A600[];
-extern u8 D_0033A670[], D_0033A6E0[], D_0033A750[], D_0033A7C0[], D_0033A830[];
+extern u8 g_AbmapMapTex0[], g_AbmapMapTex1[], g_AbmapMapTex2[], g_AbmapMapTex3[];
+extern u8 g_AbmapMapTex4[], g_AbmapMapTex5[], g_AbmapMapTex6[], g_AbmapMapTex7[], g_AbmapGridTex0[];
 u8 *g_AbmapMapTexTable[8] PAL_DATA("map_textures") = {
-    D_0033A4B0, D_0033A520, D_0033A590, D_0033A600,
-    D_0033A670, D_0033A6E0, D_0033A750, D_0033A7C0
+    g_AbmapMapTex0, g_AbmapMapTex1, g_AbmapMapTex2, g_AbmapMapTex3,
+    g_AbmapMapTex4, g_AbmapMapTex5, g_AbmapMapTex6, g_AbmapMapTex7
 };
-u8 *g_AbmapGridTexTable[1] PAL_DATA("grid_textures") = { D_0033A830 };
+u8 *g_AbmapGridTexTable[1] PAL_DATA("grid_textures") = { g_AbmapGridTex0 };
 #endif
 
 #ifndef FFX_PARTIAL_EE

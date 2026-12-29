@@ -992,6 +992,15 @@ D_00338260	g_AbmapCursorRingModel	ps2	agent-descr	high	mdl in abmap_draw_cursor_
 D_003389D0	g_AbmapChrRingModel	ps2	agent-descr	high	op1_md_draw in chr rings and labels
 D_003395E0	g_AbmapNodeHaloModel	ps2	agent-descr	high	op1_md_draw in AbmapDrawNodeHalos
 D_0033A3F0	g_AbmapNodeMarkerModel	ps2	agent-descr	high	second op1_md_draw in AbmapDrawNodeHalos
+D_0033A4B0	g_AbmapMapTex0	ps2	agent-review	high	g_AbmapMapTexTable sizeIndex 0
+D_0033A520	g_AbmapMapTex1	ps2	agent-review	high	g_AbmapMapTexTable sizeIndex 1
+D_0033A590	g_AbmapMapTex2	ps2	agent-review	high	g_AbmapMapTexTable sizeIndex 2
+D_0033A600	g_AbmapMapTex3	ps2	agent-review	high	g_AbmapMapTexTable sizeIndex 3
+D_0033A670	g_AbmapMapTex4	ps2	agent-review	high	g_AbmapMapTexTable sizeIndex 4
+D_0033A6E0	g_AbmapMapTex5	ps2	agent-review	high	g_AbmapMapTexTable sizeIndex 5
+D_0033A750	g_AbmapMapTex6	ps2	agent-review	high	g_AbmapMapTexTable sizeIndex 6
+D_0033A7C0	g_AbmapMapTex7	ps2	agent-review	high	g_AbmapMapTexTable sizeIndex 7
+D_0033A830	g_AbmapGridTex0	ps2	agent-review	high	g_AbmapGridTexTable backgroundIndex 0
 D_0033A8A0	g_AbmapGridShapeData	ps2	agent-descr	high	base for grid cells and marks
 D_0033ADB0	g_AbmapWindowFrameTopLeftShape	ps2	agent-descr	high	abmap_draw_window_frame at fx-4 fy-8
 D_0033AE20	g_AbmapWindowFrameTopMidShape	ps2	agent-descr	high	drawn at curx fy-8
@@ -1006,6 +1015,44 @@ D_0033B7C0	g_AbmapWindowFrameBottomRightShape	ps2	agent-descr	high	drawn at fx+w
 D_0033B830	g_AbmapNodeHighlightShapeLarge	ps2	agent-review	high	AbmNodeIcon.highlight shape for icon width >= 0x20
 D_0033B8A0	g_AbmapNodeHighlightShapeMedium	ps2	agent-review	high	AbmNodeIcon.highlight shape for icon width 0x18-0x1F
 D_0033B910	g_AbmapNodeHighlightShapeSmall	ps2	agent-review	high	AbmNodeIcon.highlight shape for icon width < 0x18
+D_0033B980	g_AbmapIconActiveLock3	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 0
+D_0033B9F0	g_AbmapIconActiveEmpty	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 1
+D_0033BA60	g_AbmapIconActiveStrength	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 2
+D_0033BAD0	g_AbmapIconActiveMagic	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 3
+D_0033BB40	g_AbmapIconActiveDefense	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 4
+D_0033BBB0	g_AbmapIconActiveMagicDefense	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 5
+D_0033BC20	g_AbmapIconActiveAccuracy	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 6
+D_0033BC90	g_AbmapIconActiveEvasion	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 7
+D_0033BD00	g_AbmapIconActiveLuck	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 8
+D_0033BD70	g_AbmapIconActiveAgility	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 9
+D_0033BDE0	g_AbmapIconActiveHp	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 10
+D_0033BE50	g_AbmapIconActiveMp	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 11
+D_0033BEC0	g_AbmapIconActiveWhiteMagic	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 12
+D_0033BF30	g_AbmapIconActiveBlackMagic	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 13
+D_0033BFA0	g_AbmapIconActiveSkill	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 14
+D_0033C010	g_AbmapIconActiveSpecial	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 15
+D_0033C080	g_AbmapIconActiveLock4	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 16
+D_0033C0F0	g_AbmapIconActiveLock2	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 17
+D_0033C160	g_AbmapIconActiveLock1	ps2	agent-review	high	AbmapSetupKindShapes active, PAL 10085 icon 18
+D_0033C1D0	g_AbmapIconInactiveLock3	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 0
+D_0033C240	g_AbmapIconInactiveEmpty	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 1
+D_0033C2B0	g_AbmapIconInactiveStrength	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 2
+D_0033C320	g_AbmapIconInactiveMagic	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 3
+D_0033C390	g_AbmapIconInactiveDefense	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 4
+D_0033C400	g_AbmapIconInactiveMagicDefense	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 5
+D_0033C470	g_AbmapIconInactiveAccuracy	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 6
+D_0033C4E0	g_AbmapIconInactiveEvasion	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 7
+D_0033C550	g_AbmapIconInactiveLuck	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 8
+D_0033C5C0	g_AbmapIconInactiveAgility	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 9
+D_0033C630	g_AbmapIconInactiveHp	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 10
+D_0033C6A0	g_AbmapIconInactiveMp	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 11
+D_0033C710	g_AbmapIconInactiveWhiteMagic	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 12
+D_0033C780	g_AbmapIconInactiveBlackMagic	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 13
+D_0033C7F0	g_AbmapIconInactiveSkill	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 14
+D_0033C860	g_AbmapIconInactiveSpecial	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 15
+D_0033C8D0	g_AbmapIconInactiveLock4	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 16
+D_0033C940	g_AbmapIconInactiveLock2	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 17
+D_0033C9B0	g_AbmapIconInactiveLock1	ps2	agent-review	high	AbmapSetupKindShapes inactive, PAL 10085 icon 18
 D_0033CA20	g_AbmapMapBoardModel	ps2	agent-descr	high	op1_md_draw model in DrawMap/DrawBoard
 D_00355630	g_AbmapMapBoardModelAlt	ps2	agent-descr	high	op1_md_draw model in DrawMap/DrawBoard, same header as other board model
 D_0036E230	g_AtelMonsterCaptureGroups	ps2	agent-descr	high	capture group entries read by AtelCheckCaptMonster
@@ -1015,8 +1062,29 @@ D_0036E718	g_NkzTidusLimitTimeTable	ps2	agent-descr	high	returned by NkzGetTidus
 D_0036E728	g_AbmapStartPositionType0	ps2	agent-review	high	initial SaveSphereGrid.position per character, grid type 0
 D_0036E738	g_AbmapStartPositionType1	ps2	agent-review	high	initial SaveSphereGrid.position per character, grid type 1
 D_0036E748	g_AbmapStartPositionType2	ps2	agent-review	high	initial SaveSphereGrid.position per character, grid type 2 (default case)
+D_0036E758	g_AbmapStartNodesType0Tidus	ps2	agent-review	high	AbmapBuildInitialSave grid 0, player 0
+D_0036E760	g_AbmapStartNodesType0Yuna	ps2	agent-review	high	AbmapBuildInitialSave grid 0, player 1
+D_0036E768	g_AbmapStartNodesType0Auron	ps2	agent-review	high	AbmapBuildInitialSave grid 0, player 2
+D_0036E770	g_AbmapStartNodesType0Kimahri	ps2	agent-review	high	AbmapBuildInitialSave grid 0, player 3
+D_0036E778	g_AbmapStartNodesType0Wakka	ps2	agent-review	high	AbmapBuildInitialSave grid 0, player 4
+D_0036E780	g_AbmapStartNodesType0Lulu	ps2	agent-review	high	AbmapBuildInitialSave grid 0, player 5
+D_0036E790	g_AbmapStartNodesType0Rikku	ps2	agent-review	high	AbmapBuildInitialSave grid 0, player 6
 D_0036E798	g_AbmapStartNodeListsType0	ps2	agent-review	high	per character list (0xFFFF end) of nodes activated at start, grid type 0
+D_0036E7B8	g_AbmapStartNodesType1Tidus	ps2	agent-review	high	AbmapBuildInitialSave grid 1, player 0
+D_0036E7C0	g_AbmapStartNodesType1Yuna	ps2	agent-review	high	AbmapBuildInitialSave grid 1, player 1
+D_0036E7C8	g_AbmapStartNodesType1Auron	ps2	agent-review	high	AbmapBuildInitialSave grid 1, player 2
+D_0036E7D0	g_AbmapStartNodesType1Kimahri	ps2	agent-review	high	AbmapBuildInitialSave grid 1, player 3
+D_0036E7D8	g_AbmapStartNodesType1Wakka	ps2	agent-review	high	AbmapBuildInitialSave grid 1, player 4
+D_0036E7E0	g_AbmapStartNodesType1Lulu	ps2	agent-review	high	AbmapBuildInitialSave grid 1, player 5
+D_0036E7F0	g_AbmapStartNodesType1Rikku	ps2	agent-review	high	AbmapBuildInitialSave grid 1, player 6
 D_0036E7F8	g_AbmapStartNodeListsType1	ps2	agent-review	high	per character list (0xFFFF end) of nodes activated at start, grid type 1
+D_0036E818	g_AbmapStartNodesType2Tidus	ps2	agent-review	high	AbmapBuildInitialSave grid 2, player 0
+D_0036E820	g_AbmapStartNodesType2Yuna	ps2	agent-review	high	AbmapBuildInitialSave grid 2, player 1
+D_0036E828	g_AbmapStartNodesType2Auron	ps2	agent-review	high	AbmapBuildInitialSave grid 2, player 2
+D_0036E830	g_AbmapStartNodesType2Kimahri	ps2	agent-review	high	AbmapBuildInitialSave grid 2, player 3
+D_0036E838	g_AbmapStartNodesType2Wakka	ps2	agent-review	high	AbmapBuildInitialSave grid 2, player 4
+D_0036E840	g_AbmapStartNodesType2Lulu	ps2	agent-review	high	AbmapBuildInitialSave grid 2, player 5
+D_0036E850	g_AbmapStartNodesType2Rikku	ps2	agent-review	high	AbmapBuildInitialSave grid 2, player 6
 D_0036E858	g_AbmapStartNodeListsType2	ps2	agent-review	high	per character list (0xFFFF end) of nodes activated at start, grid type 2
 D_0036E878	g_TkLegendAbilitySetsChr0	ps2	agent-review	high	func_00227FD8 case 0: two 4-ability rows copied to that character's legend weapon
 D_0036E888	g_TkLegendAbilitySetsChr1	ps2	agent-review	high	func_00227FD8 case 1: two 4-ability rows copied to that character's legend weapon
