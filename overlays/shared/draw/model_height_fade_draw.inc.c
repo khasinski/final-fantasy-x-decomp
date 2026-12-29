@@ -12,7 +12,7 @@ extern void HEIGHT_FADE_DRAW_SUBFUNC(void *omd, void *req, void *spr);
 extern u32 g_OpTexSizeTable[];
 extern P1MdEnv g_OpMdGsEnvPacket[];
 
-void HEIGHT_FADE_DRAW_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdArg4Range *arg4)
+void HEIGHT_FADE_DRAW_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, ScriptSub *sub, P1MdBounds *bounds)
 {
     u8 stack_pad[0xA0];
     P1MdSpr *spr;
@@ -38,21 +38,21 @@ void HEIGHT_FADE_DRAW_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3,
     P1_MD_ZERO_QW(0x1E0, spr);
 
     {
-        float f1 = arg4->max_z;
-        float f0 = f1 - arg4->min_z;
-        float f2 = f0 * arg3->range44.a;
-        float f3 = 0.05f;
-        float f4 = 0.00390625f;
+        float center = bounds->max[1];
+        float halfHeight = center - bounds->min[1];
+        float depth = halfHeight * sub->params[1].xyz[1];
+        float fraction = 0.05f;
+        float unit = 1.0f / 256.0f;
         req->vtx_src = (u8 *)omd + omd->vtx_off;
         req->nrm_src = (u8 *)omd + omd->nrm_off;
-        f0 *= f3;
-        f2 *= f4;
-        spr->f428 = f0;
-        spr->f420 = f0;
-        f1 -= f2;
-        spr->f414 = f1;
-        spr->f410 = f1 - f0;
-        spr->f418 = f1 + f0;
+        halfHeight *= fraction;
+        depth *= unit;
+        P1_MD_HEIGHT_FADE(spr)->halfHeight = halfHeight;
+        P1_MD_HEIGHT_FADE(spr)->slope = halfHeight;
+        center -= depth;
+        P1_MD_HEIGHT_FADE(spr)->center = center;
+        P1_MD_HEIGHT_FADE(spr)->lower = center - halfHeight;
+        P1_MD_HEIGHT_FADE(spr)->upper = center + halfHeight;
     }
 
     P1_MD_STORE_COLOR(req->color, spr);
@@ -86,7 +86,7 @@ void HEIGHT_FADE_DRAW_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3,
         spr->alpha_hi = omd->alpha_hi;
     }
     spr->alpha_reg = 0x42UL;
-    spr->env_q30 = env->q30;
+    spr->envEntry = env->entries[3];
     spr->clamp_val = 5UL;
     spr->clamp_reg = 8UL;
 

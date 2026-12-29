@@ -10,7 +10,7 @@ extern void op_matrix_light4_vector(void *dst, void *a1, void *a2);
 extern void op_md_normal_light4_plus_ffx(void *omd, void *req, void *spr);
 
 
-u16 BAND_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, P1MdArg3 *arg3)
+u16 BAND_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, ScriptSub *sub)
 {
     P1MdSpr *spr;
     void *nrm_buf;
@@ -29,22 +29,22 @@ u16 BAND_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, P1MdArg3 *arg3)
     P1_MD_INIT_FOG_SPECULAR(req->ambient, req->fog_alpha, fog, spr);
 
     {
-        float f1 = 0.05f;
-        float g;
+        float slope = 0.05f;
+        float maxZ;
         u8 *base;
         u8 *nrm;
 #ifdef BAND_DRAW_HAS_FOG
-        spr->f414 = arg3->range94.a;
+        spr->fadeMaxY = sub->pos[1];
         base = req->vtx_base;
-        g = arg3->range94.b;
+        maxZ = sub->pos[2];
 #else
-        spr->f414 = arg3->range44.a;
+        spr->fadeMaxY = sub->params[1].xyz[1];
         base = req->vtx_base;
-        g = arg3->range44.b;
+        maxZ = sub->params[1].xyz[2];
 #endif
-        spr->f418 = g;
-        spr->f424 = f1;
-        spr->f428 = f1;
+        spr->fadeMaxZ = maxZ;
+        spr->fadeSlopeY = slope;
+        spr->fadeSlopeZ = slope;
         nrm = base + (omd->vtx_cnt << BAND_DRAW_VTX_SHIFT);
         spr->vtx_buf = base;
         spr->nrm_buf = nrm;
@@ -100,5 +100,5 @@ next_prim:
     }
     dmaWaitGif();
     op_spr_free(0x1800);
-    return spr->h430;
+    return spr->lastFading;
 }

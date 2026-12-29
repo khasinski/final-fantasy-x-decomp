@@ -20,19 +20,19 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x394];
-    u32 field394;
+    u32 projected;
     u8 pad398[0x68];
     float (*output)[4];
-    u32 field404;
+    u32 unused404;
     u8 pad408[0x0C];
     float center;
     u8 pad418[8];
     float slope;
     u8 pad424[4];
-    float field428;
-} FadeState_09044_vertex_fade;
+    float halfHeight;
+} FadeState;
 
-void opus_md_vertex_y_fade(FadeMesh *mesh, FadePart *part, FadeState_09044_vertex_fade *state)
+void opus_md_vertex_y_fade(FadeMesh *mesh, FadePart *part, FadeState *state)
 {
     OVL_FADE_BY_HEIGHT(mesh, part, state);
 }

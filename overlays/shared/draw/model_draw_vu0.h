@@ -70,7 +70,7 @@ typedef struct {
     u32 alpha_lo;             /* 0x130 */
     u32 alpha_hi;             /* 0x134 */
     unsigned long alpha_reg;  /* 0x138 */
-    u_long128 env_q30;        /* 0x140 */
+    u_long128 envEntry;       /* 0x140 copied from the drawing environment */
     unsigned long clamp_val;  /* 0x150 */
     unsigned long clamp_reg;  /* 0x158 */
     u8 pad160[0x80];          /* 0x160 */
@@ -89,16 +89,28 @@ typedef struct {
     u8 pad398[0x68];          /* 0x398 */
     u8 *uv_buf;               /* 0x400 */
     u8 pad404[0x0C];          /* 0x404 */
-    float f410;               /* 0x410 */
-    float f414;               /* 0x414 */
-    float f418;               /* 0x418 */
-    u32 pad41C;               /* 0x41C */
-    float f420;               /* 0x420 */
-    float f424;               /* 0x424 */
-    float f428;               /* 0x428 */
+    u8 pad410[4];             /* 0x410 */
+    float fadeMaxY;         /* 0x414 beyond this the weight of a vertex goes down */
+    float fadeMaxZ;         /* 0x418 */
+    u8 pad41C[8];             /* 0x41C */
+    float fadeSlopeY;          /* 0x424 */
+    float fadeSlopeZ;          /* 0x428 */
     u32 pad42C;               /* 0x42C */
-    u16 h430;                 /* 0x430 */
+    u16 lastFading;           /* 0x430 index of the last vertex that is partly faded */
 } P1MdSpr;
+
+/* The same slots in the renderer that fades around one height */
+typedef struct {
+    u8 pad000[0x410];         /* 0x000 */
+    float lower;              /* 0x410 */
+    float center;             /* 0x414 */
+    float upper;              /* 0x418 */
+    u32 pad41C;               /* 0x41C */
+    float slope;              /* 0x420 */
+    u32 pad424;               /* 0x424 */
+    float halfHeight;         /* 0x428 */
+} P1MdHeightFade;
+#define P1_MD_HEIGHT_FADE(spr) ((P1MdHeightFade *)(spr))
 
 typedef struct {
     u8 pad000[0x120];         /* 0x000 */
@@ -130,8 +142,8 @@ typedef struct {
     u8 pad398[0x68];          /* 0x398 */
     u8 *uv_buf;               /* 0x400 */
     u8 pad404[0x1C];          /* 0x404 */
-    u32 u420;                 /* 0x420 */
-    s32 s424;                 /* 0x424 */
+    u32 pieceIndex;           /* 0x420 address of the piece number of every face: -1 whole, -2 gone */
+    s32 face;                 /* 0x424 number of the next face */
     u8 pad428[8];             /* 0x428 */
     uptr pieces;              /* 0x430 address of the state of the pieces, for the drawing block */
 } P1MdSprExt;
@@ -145,44 +157,30 @@ typedef struct {
 } P1MdSavedRegs;
 #define P1_MD_SAVED(spr) ((P1MdSavedRegs *)(spr))
 
+/* Corners of the box around a model */
 typedef struct {
-    u8 pad00[0x3C];
-    float scale;
-} P1MdArg2;
+    float min[4];
+    float max[4];
+} P1MdBounds;
 
+/* A model that breaks into pieces */
 typedef struct {
-    float a;
-    float b;
-} P1MdFogRange;
+    u8 pad00[0x0C];
+    u32 pieceIndex;           /* address of the piece number of every face */
+    u8 pad10[0x20];
+    u8 pieces[1];             /* 0x60 bytes each */
+} P1MdBreakState;
 
-typedef struct {
-    u8 pad00[0x44];
-    P1MdFogRange range44;
-    u8 pad4C[0x48];
-    P1MdFogRange range94;
-} P1MdArg3;
-
+/* The start of an Oef2Texture */
 typedef struct {
     unsigned long tex0;
     u16 pad08;
-    u8 u1;
-    u8 u2;
-} P1MdArg4Tex;
+    u8 width16;               /* size / 16 */
+    u8 height16;
+} P1MdEnvTexture;
 
 typedef struct {
-    u32 pad00;
-    float min_z;
-    u32 pad08;
-    u32 u0C;
-    u32 pad10;
-    float max_z;
-    u8 pad18[0x18];
-    u8 data30[1];
-} P1MdArg4Range;
-
-typedef struct {
-    u8 pad00[0x30];
-    u_long128 q30;
+    u_long128 entries[4];
 } P1MdEnv;
 
 /* These are copies of the macros in src/game/op/op_md_vu0.h that the overlays carry, and variants of them:
@@ -2896,8 +2894,8 @@ static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void
 #define P1_MD_DRAW_BREAKING(prim, count, vtx, shift, nrm, spr, form) \
     do { \
         P1MdPieces _pieces; \
-        _pieces.index = (const s16 *)(uptr)(spr)->u420; \
-        _pieces.face = &(spr)->s424; \
+        _pieces.index = (const s16 *)(uptr)(spr)->pieceIndex; \
+        _pieces.face = &(spr)->face; \
         _pieces.pieces = (u8 *)(spr)->pieces; \
         P1_MD_RUN(prim, count, vtx, shift, nrm, spr, &_pieces, form); \
     } while (0)
@@ -2907,8 +2905,8 @@ static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void
     P1_MD_DRAW_BREAKING(prim, count, vtx_buf, 5, nrm_buf, spr, P1_MD_LIT | P1_MD_PRIM_COLOR | P1_MD_FOG)
 
 #define P1_MD_TRANSFORM_FADED(omd, req, spr, fog) \
-    p1MdTransformFaded(omd, (OpMdDrawReq *)(req), (spr)->vtx_buf, (Vu0Vec *)(spr)->uv_buf, &(spr)->h430, \
-                       (spr)->f414, (spr)->f418, (spr)->f424, (spr)->f428, fog)
+    p1MdTransformFaded(omd, (OpMdDrawReq *)(req), (spr)->vtx_buf, (Vu0Vec *)(spr)->uv_buf, &(spr)->lastFading, \
+                       (spr)->fadeMaxY, (spr)->fadeMaxZ, (spr)->fadeSlopeY, (spr)->fadeSlopeZ, fog)
 #define P1_MD_TRANSFORM_VERTS_5E50(omd, req, spr) P1_MD_TRANSFORM_FADED(omd, req, spr, 0)
 #define P1_MD_TRANSFORM_VERTS_5F98(omd, req, spr) \
     do { \

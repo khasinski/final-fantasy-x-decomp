@@ -10,7 +10,7 @@ extern void op_md_vertex_point4_plus_ffx_fog(void *omd, void *req, void *spr);
 
 extern u32 g_OpTexSizeTable[];
 
-s32 DISSOLVE_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdArg4Range *arg4, s32 arg5)
+s32 DISSOLVE_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdBreakState *state, s32 face)
 {
     P1MdSprExt *spr;
     void *nrm_buf;
@@ -38,9 +38,9 @@ s32 DISSOLVE_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, void *arg2, void *arg3, P1MdA
     }
     op_md_vertex_point4_plus_ffx_fog(omd, req, spr);
 
-    spr->u420 = arg4->u0C;
-    spr->s424 = arg5;
-    spr->pieces = (uptr)arg4->data30;
+    spr->pieceIndex = state->pieceIndex;
+    spr->face = face;
+    spr->pieces = (uptr)state->pieces;
     vtx_buf = spr->vtx_buf;
     nrm_buf = spr->nrm_buf;
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);
@@ -70,5 +70,5 @@ next_prim:
     }
     dmaWaitGif();
     op_spr_free(0x1800);
-    return spr->s424;
+    return spr->face;
 }

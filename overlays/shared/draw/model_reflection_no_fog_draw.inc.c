@@ -9,7 +9,7 @@ extern void op_md_ref_uv_make(void *omd, void *req, void *spr, void *uv_buf, s32
 
 extern u32 g_OpTexSizeTable[];
 
-void REFLECTION_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1MdArg4Tex *arg4)
+void REFLECTION_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, ScriptSub *sub, void *arg3, P1MdEnvTexture *envTex)
 {
     s32 count;
     P1MdSprTex *spr;
@@ -30,9 +30,9 @@ void REFLECTION_DRAW_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3
     spr->uv_buf = uv_buf;
     P1_MD_TRANSFORM_VERTS_NOFOG(omd, req, spr);
     {
-        s32 u0 = (s32)(arg2->scale * 16.0f);
-        s32 u1 = arg4->u1 << 4;
-        s32 u2 = arg4->u2 << 4;
+        s32 u0 = (s32)(sub->params[0].w * 16.0f);
+        s32 u1 = envTex->width16 << 4;
+        s32 u2 = envTex->height16 << 4;
         op_md_ref_uv_make(omd, req, spr, uv_buf, u0, u1, u2);
     }
     vtx_buf = spr->vtx_buf;
@@ -44,7 +44,7 @@ next_prim:
     case 0x10:
         spr->tag0 = 0x902DC00000008001UL;
         spr->reglist0 = 0x0000000412412412UL;
-        spr->tex0 = arg4->tex0;
+        spr->tex0 = envTex->tex0;
 #ifdef REFLECTION_DRAW_UNPACK_PRIM_COLOR
         P1_MD_UNPACK_PRIM_COLOR(prim, spr);
 #endif
