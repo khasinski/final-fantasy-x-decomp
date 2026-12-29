@@ -433,13 +433,25 @@ typedef struct YiRenderWork {
     s32 wC0E18;
 } YiRenderWork;
 
+/* The packet writer clears this block when it goes back to fill the
+ * archive length and chunk count. Its individual fields are unused here. */
+typedef struct {
+    u32 w00;
+    u32 w04;
+    u32 w08;
+    u16 h0C[4];
+    u16 h14[4];
+    u32 pad1C;
+} YiArcExtra;
+
 /* Head of a map file, and its chunk of type 7: the vectors v68270. */
 typedef struct YiArcHeader {
     u32 magic;
     int version;                /* 0x100 or 0x110 */
     u32 size;
     u32 chunkCount;
-    u8 pad10[0x30];
+    u8 pad10[0x10];
+    YiArcExtra extra;
 } YiArcHeader;
 
 typedef struct YiVectorChunk {

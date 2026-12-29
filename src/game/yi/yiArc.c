@@ -1206,32 +1206,26 @@ wait_finish:
 
 void yiStoreVramToTextureData(YiRenderWork *ctx) {
     GsStoreImage sp;
-    sceGsSetDefStoreImage(&sp, 0x3C00, 1, SCE_GS_PSMCT32, 0, 0, 0x40, 0x400);
+    sceGsSetDefStoreImage(&sp, YI_TEXTURE_BUFFER_BASE, 1, SCE_GS_PSMCT32, 0, 0, 0x40, 0x400);
     yiExecStoreImage(&sp, ctx->textureData);
 }
 
-int yiArc_ClearFileHeader(void *p) {
-    memset(p, 0, 0x40);
+int yiArc_ClearFileHeader(YiArcHeader *header) {
+    memset(header, 0, sizeof(*header));
     NO_RESULT;
 }
 
-int yiArc_ClearChunkHeader(void *arg0) {
-    memset(arg0, 0, 0x40);
+int yiArc_ClearChunkHeader(YiChunkHeader *chunk) {
+    memset(chunk, 0, sizeof(*chunk));
     NO_RESULT;
 }
 
-
-typedef struct {
-    u32 w00;
-    u32 w04;
-    u32 pad08[6];
-    u32 sub[8];
-} YiChunk40;
-
+/* This writer includes the chunk headers in the total size. The object
+ * writer below counts only the payloads. The reader uses chunkCount. */
 int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
 {
-    u32 hdr[16];
-    u32 chunk[16];
+    YiArcHeader hdr;
+    YiChunkHeader chunk;
     YiTexHeaderChunk header;
     GsStoreImage gs_ctx;
     int fd;
@@ -1242,12 +1236,12 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     int k;
 
     fd = sceOpen(filename, 0x602);
-    yiArc_ClearFileHeader(hdr);
-    hdr[0] = 0x214365;
-    hdr[1] = 0x110;
-    hdr[2] = 0;
-    hdr[3] = 0;
-    sceWrite(fd, hdr, 0x40);
+    yiArc_ClearFileHeader(&hdr);
+    hdr.magic = YI_ARC_MAGIC;
+    hdr.version = YI_ARC_V110;
+    hdr.size = 0;
+    hdr.chunkCount = 0;
+    sceWrite(fd, &hdr, sizeof(hdr));
 
     for (i = 0; i < ctx->texturePageCount; i++) {
         size = ctx->res[i].w * ctx->res[i].h;
@@ -1262,13 +1256,13 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
         case SCE_GS_PSMT4HH:
             size /= 2;
             break;
-        case 2:
+        case SCE_GS_PSMCT16:
             size <<= 1;
             break;
-        case 0:
+        case SCE_GS_PSMCT32:
             size <<= 2;
             break;
-        case 1:
+        case SCE_GS_PSMCT24:
             size <<= 2;
             break;
         }
@@ -1322,21 +1316,21 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
             break;
         }
 
-        yiArc_ClearChunkHeader(chunk);
-        chunk[0] = 2;
-        chunk[1] = size + 0x40;
+        yiArc_ClearChunkHeader(&chunk);
+        chunk.type = YI_CHUNK_TEXTURE;
+        chunk.size = size + sizeof(header);
         yiTexHeaderSave(&header, &ctx->res[i]);
-        sceWrite(fd, chunk, 0x40);
-        sceWrite(fd, &header, 0x40);
+        sceWrite(fd, &chunk, sizeof(chunk));
+        sceWrite(fd, &header, sizeof(header));
         sceWrite(fd, buf, size);
         if (buf != 0) {
             yiFree(buf);
         }
-        hdr[2] += size + 0x80;
-        hdr[3]++;
+        hdr.size += size + sizeof(chunk) + sizeof(header);
+        hdr.chunkCount++;
     }
 
-    size = 0x12000;
+    size = YI_PALETTE_COUNT * YI_PALETTE_COLORS * sizeof(u32);
     buf = (u8 *)yiMalloc(size);
     switch (ctx->mode) {
     case 0:
@@ -1368,154 +1362,123 @@ int yiArc_GSmemwriteV110(YiRenderWork *ctx, const char *filename)
     }
     }
     FlushCache(0);
-    yiArc_ClearChunkHeader(chunk);
-    chunk[0] = 3;
-    chunk[1] = size;
+    yiArc_ClearChunkHeader(&chunk);
+    chunk.type = YI_CHUNK_PALETTE;
+    chunk.size = size;
     {
-        u32 *sub = &chunk[8];
-        sub[1] = ctx->mode;
+        YiChunkInfo *sub = &chunk.info;
+        sub->target.paletteMode = ctx->mode;
     }
-    sceWrite(fd, chunk, 0x40);
-    sceWrite(fd, buf, 0x12000);
-    hdr[2] += size + 0x40;
-    hdr[3]++;
+    sceWrite(fd, &chunk, sizeof(chunk));
+    sceWrite(fd, buf, YI_PALETTE_COUNT * YI_PALETTE_COLORS * sizeof(u32));
+    hdr.size += size + sizeof(chunk);
+    hdr.chunkCount++;
     yiFree(buf);
     sceLseek(fd, 0, 0);
-    sceWrite(fd, hdr, 0x40);
+    sceWrite(fd, &hdr, sizeof(hdr));
     sceClose(fd);
     return 0;
 }
 
-typedef struct YiHdr3C8Sub {
-    u32 w00;
-    u32 w04;
-    u32 w08;
-    u16 h0C[4];
-    u16 h14[4];
-    u32 pad1C;
-} YiHdr3C8Sub;
-
-typedef struct YiHdr3C8 {
-    u32 w00;
-    u32 w04;
-    u32 w08;
-    u32 w0C;
-    u32 w10[4];
-    YiHdr3C8Sub sub;
-} YiHdr3C8;
-
-typedef struct YiSub6 {
-    u32 w00;
-    u32 w04;
-    u32 w08[4];
-    u32 w18;
-    u32 w1C;
-    u32 w20;
-    u32 w24;
-    u32 w28;
-    u32 pad2C[5];
-} YiSub6;
-
-void yiArc_packetwriteV110(void *ctx_p, const char *filename)
+void yiArc_packetwriteV110(YiRenderWork *ctx, const char *filename)
 {
-    YiRenderWork *ctx = (YiRenderWork *)ctx_p;
-    YiHdr3C8 hdr;
-    u32 chunk[16];
+    YiArcHeader hdr;
+    YiChunkHeader chunk;
     YiDObjChunk objChunk;
     YiPacketNodeChunk nodeChunk;
-    YiFogChunk buf100;
-    YiSub6 sub6;
+    YiFogChunk fog;
+    YiTexSwapChunk swap;
     YiVectorChunk vectors;
     int fd;
     int i;
     u32 j;
 
     fd = sceOpen(filename, 0x602);
-    hdr.w00 = 0x214365;
-    hdr.w04 = 0x110;
-    hdr.w08 = 0;
-    hdr.w0C = 0;
-    sceWrite(fd, &hdr, 0x40);
+    hdr.magic = YI_ARC_MAGIC;
+    hdr.version = YI_ARC_V110;
+    hdr.size = 0;
+    hdr.chunkCount = 0;
+    sceWrite(fd, &hdr, sizeof(hdr));
 
     for (i = 0; i < ctx->w687B8; i++) {
         YiPacketNode *p;
 
-        yiArc_ClearChunkHeader(chunk);
-        chunk[0] = 0;
-        chunk[1] = 0x40;
-        sceWrite(fd, chunk, 0x40);
+        yiArc_ClearChunkHeader(&chunk);
+        chunk.type = YI_CHUNK_OBJECT;
+        chunk.size = sizeof(objChunk);
+        sceWrite(fd, &chunk, sizeof(chunk));
         yiObjSaveChunk(&objChunk, &ctx->ent[i]);
-        sceWrite(fd, &objChunk, 0x40);
-        hdr.w08 += 0x40;
-        hdr.w0C++;
+        sceWrite(fd, &objChunk, sizeof(objChunk));
+        hdr.size += sizeof(objChunk);
+        hdr.chunkCount++;
         p = ctx->ent[i].head;
         while (p != 0) {
-            chunk[0] = 1;
-            chunk[1] = (p->qwc << 4) + 0x40;
-            sceWrite(fd, chunk, 0x40);
+            chunk.type = YI_CHUNK_PACKET;
+            chunk.size = (p->qwc << 4) + sizeof(nodeChunk);
+            sceWrite(fd, &chunk, sizeof(chunk));
             yiPacketNodeSave(&nodeChunk, p);
-            sceWrite(fd, &nodeChunk, 0x40);
+            sceWrite(fd, &nodeChunk, sizeof(nodeChunk));
             sceWrite(fd, p->packet, p->qwc << 4);
-            hdr.w08 += chunk[1];
-            hdr.w0C++;
+            hdr.size += chunk.size;
+            hdr.chunkCount++;
             p = p->next;
         }
     }
 
-    yiFogSave(&buf100, ctx);
-    yiArc_ClearChunkHeader(chunk);
-    chunk[0] = 4;
-    chunk[1] = 0x40;
-    sceWrite(fd, chunk, 0x40);
-    sceWrite(fd, &buf100, sizeof(buf100));
-    hdr.w08 += 0x40;
-    hdr.w0C++;
+    yiFogSave(&fog, ctx);
+    yiArc_ClearChunkHeader(&chunk);
+    chunk.type = YI_CHUNK_FOG;
+    chunk.size = sizeof(fog);
+    sceWrite(fd, &chunk, sizeof(chunk));
+    sceWrite(fd, &fog, sizeof(fog));
+    hdr.size += sizeof(fog);
+    hdr.chunkCount++;
 
     if (ctx->w68260 > 0) {
         yiSaveMatrixChunk(ctx, &vectors);
-        yiArc_ClearChunkHeader(chunk);
-        chunk[0] = 7;
-        chunk[1] = 0x140;
-        sceWrite(fd, chunk, 0x40);
-        sceWrite(fd, &vectors, chunk[1]);
-        hdr.w08 += chunk[1];
-        hdr.w0C++;
+        yiArc_ClearChunkHeader(&chunk);
+        chunk.type = YI_CHUNK_VECTORS;
+        chunk.size = sizeof(vectors);
+        sceWrite(fd, &chunk, sizeof(chunk));
+        sceWrite(fd, &vectors, chunk.size);
+        hdr.size += chunk.size;
+        hdr.chunkCount++;
     }
 
     i = 0;
     if (ctx->anim.count != 0) {
-        u32 *sub = &chunk[8];
+        YiChunkInfo *sub = &chunk.info;
         do {
             if (ctx->anim.headers[i] != 0) {
-                yiArc_ClearChunkHeader(chunk);
-                chunk[0] = 5;
-                chunk[1] = ctx->anim.keyCounts[i] << 7;
-                chunk[8] = 1;
-                sub[1] = i;
-                sub[2] = ctx->anim.keyCounts[i];
-                sceWrite(fd, chunk, 0x40);
-                sceWrite(fd, ctx->anim.headers[i], chunk[1]);
-                hdr.w08 += chunk[1];
-                hdr.w0C++;
+                yiArc_ClearChunkHeader(&chunk);
+                chunk.type = YI_CHUNK_ANIM_HEADERS;
+                chunk.size = ctx->anim.keyCounts[i] << 7;
+                chunk.info.indexed = 1;
+                sub->target.index = i;
+                sub->keyCount = ctx->anim.keyCounts[i];
+                sceWrite(fd, &chunk, sizeof(chunk));
+                sceWrite(fd, ctx->anim.headers[i], chunk.size);
+                hdr.size += chunk.size;
+                hdr.chunkCount++;
             }
             if (ctx->anim.keys[i] != 0) {
-                yiArc_ClearChunkHeader(chunk);
-                chunk[0] = 8;
+                yiArc_ClearChunkHeader(&chunk);
+                chunk.type = YI_CHUNK_ANIM_KEYS;
                 if (ctx->anim.keyCounts[i] & 1) {
-                    chunk[1] = (ctx->anim.keyCounts[i] + 1) << 5;
+                    chunk.size = (ctx->anim.keyCounts[i] + 1) << 5;
                 } else {
-                    chunk[1] = ctx->anim.keyCounts[i] << 5;
+                    chunk.size = ctx->anim.keyCounts[i] << 5;
                 }
-                chunk[8] = 1;
-                sub[1] = i;
-                sub[2] = ctx->anim.keyCounts[i];
-                sceWrite(fd, chunk, 0x40);
+                chunk.info.indexed = 1;
+                sub->target.index = i;
+                sub->keyCount = ctx->anim.keyCounts[i];
+                sceWrite(fd, &chunk, sizeof(chunk));
                 sceWrite(fd, ctx->anim.keys[i], ctx->anim.keyCounts[i] << 5);
                 if (ctx->anim.keyCounts[i] & 1) {
-                    sceWrite(fd, ctx->anim.keys[i], 0x20);
+                    sceWrite(fd, ctx->anim.keys[i], sizeof(YiAnimKey));
                 }
-                hdr.w08 += chunk[1];
-                hdr.w0C++;
+                hdr.size += chunk.size;
+                hdr.chunkCount++;
             }
             i++;
         } while (i < ctx->anim.count);
@@ -1525,47 +1488,47 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
         for (j = 0; j < ctx->grp[i].frameCount; j++) {
             int k;
 
-            yiArc_ClearChunkHeader(chunk);
-            sub6.w00 = i;
-            chunk[0] = 6;
-            chunk[1] = (ctx->grp[i].frames[j].qwc << 4) + 0x40;
+            yiArc_ClearChunkHeader(&chunk);
+            swap.group = i;
+            chunk.type = YI_CHUNK_TEX_SWAP;
+            chunk.size = (ctx->grp[i].frames[j].qwc << 4) + sizeof(swap);
             if (j == 0) {
-                sub6.w04 = ctx->grp[i].animCount;
+                swap.animCount = ctx->grp[i].animCount;
                 for (k = 0; k < 4; k++) {
-                    sub6.w08[k] = ctx->grp[i].anims[k];
+                    swap.anims[k] = ctx->grp[i].anims[k];
                 }
             } else {
-                sub6.w04 = 0;
+                swap.animCount = 0;
                 for (k = 0; k < 4; k++) {
-                    sub6.w08[k] = 0;
+                    swap.anims[k] = 0;
                 }
             }
-            sub6.w18 = ctx->grp[i].frames[j].qwc;
+            swap.packetQwc = ctx->grp[i].frames[j].qwc;
             if (ctx->grp[i].frames[j].clut != 0) {
-                sub6.w1C = ctx->grp[i].frames[j].h14;
-                sub6.w20 = ctx->grp[i].frames[j].csa;
-                sub6.w24 = ctx->grp[i].frames[j].colors >> 2;
-                sub6.w28 = ctx->grp[i].frames[j].clutIndex;
-                chunk[1] += sub6.w24 << 4;
+                swap.h14 = ctx->grp[i].frames[j].h14;
+                swap.csa = ctx->grp[i].frames[j].csa;
+                swap.clutQwc = ctx->grp[i].frames[j].colors >> 2;
+                swap.clutIndex = ctx->grp[i].frames[j].clutIndex;
+                chunk.size += swap.clutQwc << 4;
             } else {
-                sub6.w24 = 0;
-                sub6.w1C = 0;
-                sub6.w20 = 0;
-                sub6.w28 = 0;
+                swap.clutQwc = 0;
+                swap.h14 = 0;
+                swap.csa = 0;
+                swap.clutIndex = 0;
             }
-            sceWrite(fd, chunk, 0x40);
-            sceWrite(fd, &sub6, 0x40);
+            sceWrite(fd, &chunk, sizeof(chunk));
+            sceWrite(fd, &swap, sizeof(swap));
             sceWrite(fd, ctx->grp[i].frames[j].packet, ctx->grp[i].frames[j].qwc << 4);
             if (ctx->grp[i].frames[j].clut != 0) {
-                sceWrite(fd, ctx->grp[i].frames[j].clut, sub6.w24 << 4);
+                sceWrite(fd, ctx->grp[i].frames[j].clut, swap.clutQwc << 4);
             }
-            hdr.w08 += chunk[1];
-            hdr.w0C++;
+            hdr.size += chunk.size;
+            hdr.chunkCount++;
         }
     }
 
     {
-        YiHdr3C8Sub *hs = &hdr.sub;
+        YiArcExtra *hs = &hdr.extra;
         hs->w00 = 0;
         hs->w04 = 0;
         hs->w08 = 0;
@@ -1575,7 +1538,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
         }
     }
     sceLseek(fd, 0, 0);
-    sceWrite(fd, &hdr, 0x40);
+    sceWrite(fd, &hdr, sizeof(hdr));
     sceClose(fd);
 }
 
