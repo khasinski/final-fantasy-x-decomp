@@ -151,6 +151,15 @@ enum BattleStatusBit {
     BTL_ST_PROVOKE, BTL_ST_THREATEN
 };
 
+/* Attack and resistance tables put timed effects immediately after the flag bits. */
+enum {
+    BTL_TIMED_FIRST = BTL_ST_THREATEN + 1,
+    BTL_STATUS_RATE_COUNT = BTL_TIMED_FIRST + BTL_TIMED_COUNT,
+    BTL_STATUS_TURNS_FIXED = 0xFE, /* Neither 0xFE nor 0xFF ticks down. */
+    BTL_STATUS_TURNS_MAX = BTL_STATUS_TURNS_FIXED - 1,
+    BTL_STATUS_TURNS_PERMANENT = 0xFF
+};
+
 /* Bit numbers of statusFlags2, "flags2" and extraStatusResist. */
 enum BattleStatus2Bit {
     BTL_ST2_SCAN, BTL_ST2_DISTILL_POWER, BTL_ST2_DISTILL_MANA, BTL_ST2_DISTILL_SPEED,
@@ -968,7 +977,11 @@ typedef struct BtlWeapon {
 
 enum {
     BTL_CHR_MAX = 31,
+    BTL_NO_ACTOR = 0xFF,
     BTL_MON_TOP = 20, /* first monster among the characters */
+    BTL_MON_COUNT = 8,
+    BTL_CTB_DEFAULT_RANK = 3,
+    BTL_CTB_LIST_SIZE = 32,
     BTL_WEAPON_MAX = 2 * BTL_CHR_MAX /* all first weapons, then all second weapons */
 };
 
