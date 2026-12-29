@@ -11,9 +11,9 @@
 #include "ffx/chr_motion_names.h"
 
 /* Viewer selector. OPM distinguishes the main, effect, effect test and 2D map programs. */
-s8 func_0011A428(void)
+s8 Sg_GetViewerProgram(void)
 {
-    return D_00580822;
+    return g_SgViewerProgram;
 }
 
 void Sg_SetUserName(const char *s)
@@ -59,7 +59,7 @@ void Sg_InitViewerArgs(int argc, char **argv)
 #endif
 #endif
     Sg_SetLRButtonMode(0);
-    D_00580822 = -1;
+    g_SgViewerProgram = -1;
     g_SgEffectMatrix = 0;
     g_SgViewerMode = 0;
 #ifdef FFX_TARGET_OPM
@@ -78,20 +78,20 @@ void Sg_InitViewerArgs(int argc, char **argv)
             DebugPrintf(g_SgViewerMainMsg);
             g_SgViewerMode = 1;
             Sg_SetLRButtonMode(1);
-            D_00580822 = 0;
+            g_SgViewerProgram = 0;
         } else if (strcmp(name, g_SgViewerPar) == 0) {
             DebugPrintf(g_SgViewerEffectMsg);
             g_SgEffectMatrix = 1;
             g_SgViewerMode = 1;
-            D_00580822 = 1;
+            g_SgViewerProgram = 1;
         } else if (strcmp(name, g_SgViewerParTest) == 0) {
             DebugPrintf(g_SgViewerParTestMsg);
             g_SgEffectMatrix = 1;
-            D_00580822 = 2;
+            g_SgViewerProgram = 2;
         } else if (strcmp(name, g_SgViewerPre) == 0) {
             DebugPrintf(g_SgViewerPreMsg);
             g_SgViewerMode = 1;
-            D_00580822 = 3;
+            g_SgViewerProgram = 3;
         }
         if (argc >= 2) {
             g_SgUserName = (sptr)args[1];

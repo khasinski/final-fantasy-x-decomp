@@ -88,7 +88,7 @@ void op_init_ffx(void)
     g_OpInitFfxDone = 1;
     ops_init_work();
     if (FFXIsDebug() != 0) {
-        s32 viewerProgram = func_0011A428();
+        s32 viewerProgram = Sg_GetViewerProgram();
         if (viewerProgram == OP_VIEWER_EFFECT || viewerProgram == OP_VIEWER_EFFECT_TEST) {
             func_206B608();
             g_OpRuntimeState.debugMode44 = 1;

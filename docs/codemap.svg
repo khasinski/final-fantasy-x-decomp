@@ -543,7 +543,7 @@
 <rect x="770.22" y="293" width="17.08" height="13" fill="#22c55e"><title>Sg_LoadElfSymbols (+1 more) | main | 0x119F90 (1,076 B) | C</title></rect>
 <rect x="787.36" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SymGetAddr | main | 0x11A3C8 (44 B) | C</title></rect>
 <rect x="788.12" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_SymGetSize | main | 0x11A3F8 (44 B) | C</title></rect>
-<rect x="788.88" y="293" width="0.80" height="13" fill="#22c55e"><title>func_0011A428 | main | 0x11A428 (12 B) | C | src/game/main/sg_viewer.c</title></rect>
+<rect x="788.88" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GetViewerProgram | main | 0x11A428 (12 B) | C | src/game/main/sg_viewer.c</title></rect>
 <rect x="789.14" y="293" width="0.83" height="13" fill="#22c55e"><title>Sg_SetUserName (+1 more) | main | 0x11A438 (52 B) | C</title></rect>
 <rect x="790.03" y="293" width="0.80" height="13" fill="#22c55e"><title>Sg_GetUserName | main | 0x11A470 (12 B) | C</title></rect>
 <rect x="790.28" y="293" width="0.83" height="13" fill="#22c55e"><title>Sg_GetUserName2 | main | 0x11A480 (52 B) | C</title></rect>

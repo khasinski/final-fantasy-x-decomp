@@ -304,7 +304,7 @@ extern s32 g_SgMouseCameraEnable;
 extern u8 g_SgSymLoaded;
 extern struct Elf32Sym *g_SgSymFound;
 extern s8 g_SgViewerMode;
-extern s8 D_00580822;
+extern s8 g_SgViewerProgram;
 extern s8 g_SgDispMode;
 extern s8 g_SgDispModeBef;
 extern s8 g_SgMovieGomiAvoid;

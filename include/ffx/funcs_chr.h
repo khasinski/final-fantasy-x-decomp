@@ -402,7 +402,7 @@ void Sg_ControlCamera(void);
 void Sg_CameraSetPlayer(void);
 s32 Sg_SymGetAddr(void);
 s32 Sg_SymGetSize(void);
-s8 func_0011A428(void);
+s8 Sg_GetViewerProgram(void);
 s8 Sg_GetViewerMode(void);
 char *Sg_GetUserName(void);
 s32 Sg_GetScreenWidth(void);
