@@ -3,12 +3,12 @@
     "debt_markers": {
       "ALIAS": 1,
       "CAST": 51,
-      "FAKE": 111,
+      "FAKE": 110,
       "GOTO": 205,
       "NAME": 18,
-      "ORDER": 181,
+      "ORDER": 180,
       "PADDING": 119,
-      "REG": 221,
+      "REG": 219,
       "STACK": 1,
       "TYPE": 43,
       "VOLATILE": 1
@@ -27,7 +27,7 @@
         "asm_system": 1,
         "asm_vu0_mmi": 87,
         "data_names": 39,
-        "func_names": 163,
+        "func_names": 160,
         "goto": 1,
         "pointer_literal": 15,
         "pointer_mmio": 30,
@@ -931,25 +931,20 @@
         "var": 34
       },
       "src/game/battle": {
-        "asm_empty_barrier": 3,
-        "asm_register_pin": 2,
+        "asm_empty_barrier": 2,
+        "asm_register_pin": 1,
         "asm_symbol_alias": 1,
         "asm_vu0_mmi": 24,
         "data_names": 2,
-        "func_names": 11,
-        "goto": 1,
-        "offset_deref": 5,
-        "pointer_literal": 6,
-        "pointer_null": 1,
-        "temp": 124,
-        "var": 105
+        "func_names": 6,
+        "pointer_null": 2
       },
       "src/game/chr": {
         "asm_empty_barrier": 5,
         "asm_plain_mips": 1,
         "asm_register_pin": 8,
         "data_names": 21,
-        "func_names": 19,
+        "func_names": 18,
         "goto": 3,
         "offset_deref": 7,
         "pointer_literal": 13,
@@ -1184,22 +1179,22 @@
       }
     },
     "total": {
-      "asm_empty_barrier": 204,
+      "asm_empty_barrier": 203,
       "asm_plain_mips": 225,
-      "asm_register_pin": 188,
+      "asm_register_pin": 187,
       "asm_symbol_alias": 70,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
       "data_names": 1155,
-      "func_names": 791,
-      "goto": 734,
-      "offset_deref": 243,
+      "func_names": 782,
+      "goto": 733,
+      "offset_deref": 238,
       "phi": 0,
-      "pointer_literal": 126,
+      "pointer_literal": 120,
       "pointer_mmio": 315,
-      "pointer_null": 41,
-      "temp": 412,
-      "var": 198
+      "pointer_null": 42,
+      "temp": 288,
+      "var": 93
     }
   },
   "schema": 2,
@@ -1208,12 +1203,12 @@
       "ee": {
         "code": {
           "c": {
-            "bytes": 1623724,
-            "functions": 10578
+            "bytes": 1625288,
+            "functions": 10579
           },
           "c_with_asm": {
-            "bytes": 406964,
-            "functions": 669
+            "bytes": 405400,
+            "functions": 668
           },
           "embedded_data": 2144,
           "retail_assembly": {
@@ -1406,12 +1401,12 @@
       "ee": {
         "code": {
           "c": {
-            "bytes": 1623724,
-            "functions": 10578
+            "bytes": 1625288,
+            "functions": 10579
           },
           "c_with_asm": {
-            "bytes": 406964,
-            "functions": 669
+            "bytes": 405400,
+            "functions": 668
           },
           "embedded_data": 2144,
           "retail_assembly": {
@@ -1791,12 +1786,12 @@
       "ee": {
         "code": {
           "c": {
-            "bytes": 1605948,
-            "functions": 10510
+            "bytes": 1607508,
+            "functions": 10511
           },
           "c_with_asm": {
-            "bytes": 397860,
-            "functions": 672
+            "bytes": 396300,
+            "functions": 671
           },
           "embedded_data": 2144,
           "retail_assembly": {
@@ -2177,12 +2172,12 @@
       "ee": {
         "code": {
           "c": {
-            "bytes": 1635564,
-            "functions": 10637
+            "bytes": 1637128,
+            "functions": 10638
           },
           "c_with_asm": {
-            "bytes": 405572,
-            "functions": 665
+            "bytes": 404008,
+            "functions": 664
           },
           "embedded_data": 2144,
           "retail_assembly": {
@@ -2369,12 +2364,12 @@
       "ee": {
         "code": {
           "c": {
-            "bytes": 1593952,
-            "functions": 10313
+            "bytes": 1595516,
+            "functions": 10314
           },
           "c_with_asm": {
-            "bytes": 478332,
-            "functions": 933
+            "bytes": 476768,
+            "functions": 932
           },
           "embedded_data": 2144,
           "retail_assembly": {
@@ -2769,12 +2764,12 @@
       "ee": {
         "code": {
           "c": {
-            "bytes": 1655728,
-            "functions": 10586
+            "bytes": 1657292,
+            "functions": 10587
           },
           "c_with_asm": {
-            "bytes": 407476,
-            "functions": 669
+            "bytes": 405912,
+            "functions": 668
           },
           "embedded_data": 2144,
           "retail_assembly": {
@@ -2968,12 +2963,12 @@
       "ee": {
         "code": {
           "c": {
-            "bytes": 1636564,
-            "functions": 10641
+            "bytes": 1638128,
+            "functions": 10642
           },
           "c_with_asm": {
-            "bytes": 406220,
-            "functions": 667
+            "bytes": 404656,
+            "functions": 666
           },
           "embedded_data": 2144,
           "retail_assembly": {
