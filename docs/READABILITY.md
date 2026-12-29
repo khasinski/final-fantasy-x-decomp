@@ -714,3 +714,42 @@ offset-named fields and one-letter parameters as in batch 8.
 Each name follows from the code that sets and reads the bit. One flag,
 `CHR_FLAG_STAND_MOTION`, is set but never read. The compiler treats the flag
 word as signed in some places and unsigned in others, so the casts stay.
+
+## Batch 10 · Battle, equipment and visibility flags
+
+From `6f84b12af8`, 25 files. The first number counts places that now use a
+flag name of this batch in place of a number.
+
+| File under src/game | Bare flag numbers | One-letter parameters | Finding or constraint |
+|---|---:|---:|---|
+| battle/ms_battle.c | – | 19 → 1 | Scene, field and group parameters. |
+| battle/ms_battle_loop.c | 1 → 0 | 22 → 18 | Actor fixed during its command. |
+| battle/ms_chr_init.c | 1 → 0 | 4 → 4 | Hidden equipment. |
+| battle/ms_chr_stat.c | 32 → 0 | 5 → 5 | Special flags of a monster in the script interface. |
+| battle/ms_command.c | 3 → 0 | 6 → 6 | Actor flags. |
+| battle/ms_damage_apply.c | 5 → 0 | 21 → 21 | Actor flags and the death bit. |
+| battle/ms_damage_calc.c | 51 → 0 | 44 → 35 | Physical and magical attacks, immunities, damage parameters. |
+| battle/ms_damage_info.c | 1 → 0 | 3 → 3 | Zanmato immunity. |
+| battle/ms_effect.c | 1 → 0 | 10 → 10 | Actor flags. |
+| battle/ms_effect_common.c | 1 → 0 | 8 → 8 | Healing bit. |
+| battle/ms_limit.c | – | 16 → 14 | Actor and mode. |
+| battle/ms_menu.c | 1 → 0 | 12 → 12 | Sensor immunity. |
+| battle/ms_motion_event.c | 9 → 0 | 10 → 10 | Hidden and story equipment. |
+| battle/ms_native_motion.c | 1 → 0 | 13 → 13 | Actor flags. |
+| chr/ch_calc.c | 3 → 0 | 10 → 10 | Hide masks. |
+| chr/ch_draw.c | 4 → 0 | 9 → 9 | Hide masks. |
+| chr/ch_func_model.c | – | 16 → 0 | Setter values. |
+| chr/ch_func_motion.c | 4 → 0 | 16 → 10 | Who hides a character. |
+| chr/ch_physics.c | – | 27 → 10 | Cloth rods and switches. |
+| id/map_id.c | – | 13 → 8 | Triangle attribute and push radius. |
+| menu/tk/tk_kaizou.c | 6 → 0 | – | Equipment that cannot be customized. |
+| menu/tk/tk_mn2.c | 8 → 0 | 3 → 3 | Equipment lists. |
+| menu/tk/tk_result.c | 6 → 0 | – | Equipment without a price. |
+| menu/tk/tk_wshop.c | 6 → 0 | – | Equipment without a price. |
+| rc/bg/rcbgGuide.c | 7 → 0 | 35 → 17 | Visibility and model flags, setter values. |
+| Total | 151 → 0 | 322 → 227 | |
+
+Scripts set the flags of a battle actor, and the scripts use more bits than
+the code here reads. `enum BtlChrFlag` lists only the bits with a known effect.
+The guide map has a setter for bit 3 of its flags, but that file never reads
+the bit, so it has no name.
