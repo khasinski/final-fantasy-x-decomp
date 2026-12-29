@@ -8,7 +8,7 @@
       "NAME": 18,
       "ORDER": 180,
       "PADDING": 119,
-      "REG": 219,
+      "REG": 218,
       "STACK": 1,
       "TYPE": 43,
       "VOLATILE": 1
@@ -26,8 +26,8 @@
         "asm_symbol_alias": 7,
         "asm_system": 1,
         "asm_vu0_mmi": 87,
-        "data_names": 39,
-        "func_names": 160,
+        "data_names": 36,
+        "func_names": 156,
         "goto": 1,
         "pointer_literal": 15,
         "pointer_mmio": 30,
@@ -973,19 +973,18 @@
       },
       "src/game/menu": {},
       "src/game/menu/tk": {
-        "asm_empty_barrier": 4,
+        "asm_empty_barrier": 5,
         "asm_register_pin": 5,
-        "data_names": 31,
-        "func_names": 20,
-        "goto": 135,
-        "pointer_literal": 7
+        "data_names": 25,
+        "func_names": 13,
+        "goto": 135
       },
       "src/game/menu/to": {
         "asm_empty_barrier": 3,
         "asm_plain_mips": 1,
         "asm_register_pin": 2,
-        "data_names": 18,
-        "func_names": 36,
+        "data_names": 9,
+        "func_names": 34,
         "goto": 1
       },
       "src/game/movie": {
@@ -1179,18 +1178,18 @@
       }
     },
     "total": {
-      "asm_empty_barrier": 203,
+      "asm_empty_barrier": 204,
       "asm_plain_mips": 225,
       "asm_register_pin": 187,
       "asm_symbol_alias": 70,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
-      "data_names": 1155,
-      "func_names": 782,
+      "data_names": 1137,
+      "func_names": 769,
       "goto": 733,
       "offset_deref": 238,
       "phi": 0,
-      "pointer_literal": 120,
+      "pointer_literal": 113,
       "pointer_mmio": 315,
       "pointer_null": 42,
       "temp": 288,
