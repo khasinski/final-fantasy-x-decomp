@@ -37,39 +37,39 @@ int MsParseCommand(BattleCommand *ent)
     int cmd_id;
     int show_title;
     int use_mp;
-    int f106;
+    int commandType;
     int idx;
     int mot;
     int req_mcam;
-    int mcam_a3;
-    int mcam_t0;
-    int m34;
-    int m38;
-    int m3C;
-    int m40;
-    int flag44;
-    int flag48;
+    int camera;
+    int cameraArg;
+    int itemCamera;
+    int itemEndCamera;
+    int skillCamera;
+    int skillEndCamera;
+    int countParticipation;
+    int moveActors;
 #ifdef FFX_TARGET_JP
     enum { mot_atk = 2 };
 #else
     int mot_atk;
-    int fBA;
+    int doubleAttackDistance;
 #endif
     int do_act = -1;
     int id = ent->id;
     BattleActionData *cmd;
     BtlChr *c;
     BtlChr *wsp;
-    int mS6;
-    int mFP;
+    int castCamera;
+    int castEndCamera;
     int target_dir;
     int i;
     int eff_num;
     u16 cmd_u16;
 
     idx = ent->actionIndex;
-    flag48 = 1;
-    flag44 = -1;
+    moveActors = 1;
+    countParticipation = -1;
     cmd = MsGetCommand(id, 1, -1, &ent->actions[idx], &cmd_id);
     c = MsGetChr(id);
 
@@ -79,27 +79,27 @@ int MsParseCommand(BattleCommand *ent)
         btl.effectTitle = cmd_id;
         btl.parsedCommandId = cmd_id;
         use_mp = -1;
-        f106 = 0;
+        commandType = 0;
         mot = -1;
 #ifndef FFX_BTL_LEGACY
         mot_atk = 2;
 #endif
         req_mcam = 0;
 #ifndef FFX_TARGET_JP
-        fBA = 0;
+        doubleAttackDistance = 0;
 #ifdef FFX_BTL_LEGACY
         mot_atk = 2;
 #endif
 #endif
-        mcam_a3 = 0xFFFF;
-        mcam_t0 = 0xFFFF;
+        camera = 0xFFFF;
+        cameraArg = 0xFFFF;
 
         btl.suppressInputCue = (cmd->flags >> 29) & 1;
         btl.musicLowered = (cmd->flags >> 30) & 1;
-        c->hitEffectOn = flag48;
-        c->hitSoundOn = flag48;
+        c->hitEffectOn = moveActors;
+        c->hitSoundOn = moveActors;
         c->currentCommandId = c16;
-        c->soundHitCount = flag44;
+        c->soundHitCount = countParticipation;
     }
     c->params.actionsTaken = MsCheckRange(c->params.actionsTaken + 1, 1, 0xFF);
     c->nearMotion = 0;
@@ -119,26 +119,26 @@ int MsParseCommand(BattleCommand *ent)
     }
 
     if (MsGetRamChrMonster(id) != 0) {
-        m34 = 0x2E;
-        mS6 = 0x2C;
-        mFP = 0x2D;
-        m38 = 0x2F;
-        m3C = 0x85;
-        m40 = 0x86;
+        itemCamera = 0x2E;
+        castCamera = 0x2C;
+        castEndCamera = 0x2D;
+        itemEndCamera = 0x2F;
+        skillCamera = 0x85;
+        skillEndCamera = 0x86;
     } else {
         if (MsGetRamChrSummon(id) != 0) {
-            mS6 = 0x78;
-            mFP = 0x79;
-            m3C = 0x7A;
-            m40 = 0x7B;
+            castCamera = 0x78;
+            castEndCamera = 0x79;
+            skillCamera = 0x7A;
+            skillEndCamera = 0x7B;
         } else {
-            m3C = 0x3B;
-            mS6 = 0x1B;
-            m40 = 0x3C;
-            mFP = 0x34;
+            skillCamera = 0x3B;
+            castCamera = 0x1B;
+            skillEndCamera = 0x3C;
+            castEndCamera = 0x34;
         }
-        m34 = 0x32;
-        m38 = 0x33;
+        itemCamera = 0x32;
+        itemEndCamera = 0x33;
     }
 
     wsp = MsGetWeaponSpecial(id, 0);
@@ -147,8 +147,8 @@ int MsParseCommand(BattleCommand *ent)
     }
     if (c->actionKind == 1) {
         target_dir = 0;
-        mS6 = 0xFFFF;
-        mFP = 0x89;
+        castCamera = 0xFFFF;
+        castEndCamera = 0x89;
     } else {
         target_dir = c->targets;
     }
@@ -202,29 +202,29 @@ int MsParseCommand(BattleCommand *ent)
     switch (cmd->motionType) {
 #ifndef FFX_TARGET_JP
     case 30:
-        fBA = 1;
+        doubleAttackDistance = 1;
         mot_atk = 0x50;
         /* fallthrough */
 #endif
     case 1:
         MsCheckChrNear(id, c);
-        f106 = 1;
+        commandType = 1;
         if (MsGetRamChrMonster(id) == 0) {
-            mcam_a3 = id + 0x7B;
+            camera = id + 0x7B;
             if (id <= 0xE) {
-                mcam_a3 = id + 0x1D;
+                camera = id + 0x1D;
             }
-            mcam_t0 = 0x1A;
+            cameraArg = 0x1A;
         } else {
-            mcam_a3 = 0x31;
-            mcam_t0 = 0x1A;
+            camera = 0x31;
+            cameraArg = 0x1A;
         }
         if (c->flags & 0x10) {
             do_act = 0;
             c->presentation.motion[0] = mot_atk;
-            c->presentation.camera[0] = mcam_a3;
+            c->presentation.camera[0] = camera;
             show_title = 0;
-            c->presentation.cameraArg[0] = mcam_t0;
+            c->presentation.cameraArg[0] = cameraArg;
             MsSetMotionAttackWait(id);
         } else {
             req_mcam = 1;
@@ -234,27 +234,27 @@ int MsParseCommand(BattleCommand *ent)
     case 23:
         MsCheckChrNear(id, c);
         do_act = 0;
-        c->presentation.camera[0] = m3C;
+        c->presentation.camera[0] = skillCamera;
         c->presentation.motion[0] = 0xA;
-        c->presentation.camera[1] = m40;
+        c->presentation.camera[1] = skillEndCamera;
         c->presentation.motion[1] = 2;
-        f106 = 3;
+        commandType = 3;
         show_title = 0;
         use_mp = 0;
-        flag48 = 0;
+        moveActors = 0;
         MsEffectRead(id, eff_num);
         break;
     case 24:
         MsCheckChrNear(id, c);
         do_act = 0;
-        c->presentation.camera[0] = m3C;
+        c->presentation.camera[0] = skillCamera;
         c->presentation.motion[0] = 0xA;
-        c->presentation.camera[1] = m40;
+        c->presentation.camera[1] = skillEndCamera;
         c->presentation.motion[1] = 0x42;
-        f106 = 3;
+        commandType = 3;
         show_title = 0;
         use_mp = 0;
-        flag48 = 0;
+        moveActors = 0;
         MsEffectRead(id, eff_num);
         break;
     case 5:
@@ -315,15 +315,15 @@ int MsParseCommand(BattleCommand *ent)
         break;
     case 14:
         req_mcam = 1;
-        f106 = 1;
+        commandType = 1;
         mot = 0x28;
-        mcam_a3 = 0x40;
+        camera = 0x40;
         break;
     case 15:
         req_mcam = 1;
-        f106 = 1;
+        commandType = 1;
         mot = 0x29;
-        mcam_a3 = 0x41;
+        camera = 0x41;
         break;
     case 9:
     case 10:
@@ -331,63 +331,63 @@ int MsParseCommand(BattleCommand *ent)
     case 12:
     case 13:
         c->presentation.motion[0] = cmd->motionType + 0x14;
-        c->presentation.camera[0] = mS6;
+        c->presentation.camera[0] = castCamera;
         show_title = 0;
         do_act = 0;
-        f106 = 2;
+        commandType = 2;
         use_mp = 0;
         c->presentation.motion[1] = cmd->motionType + 0x19;
-        c->presentation.camera[1] = mFP;
+        c->presentation.camera[1] = castEndCamera;
         MsEffectRead(id, eff_num);
         break;
     case 25:
     case 26:
     case 27:
         c->presentation.motion[0] = cmd->motionType + 0x2B;
-        c->presentation.camera[0] = mS6;
+        c->presentation.camera[0] = castCamera;
         do_act = 0;
         show_title = 0;
         use_mp = 0;
-        f106 = 2;
+        commandType = 2;
         c->presentation.motion[1] = cmd->motionType + 0x2E;
-        c->presentation.camera[1] = mFP;
+        c->presentation.camera[1] = castEndCamera;
         MsEffectRead(id, eff_num);
         break;
     case 28:
-        c->presentation.camera[0] = m34;
+        c->presentation.camera[0] = itemCamera;
         do_act = 0;
         c->presentation.motion[0] = 0xFF;
-        c->presentation.camera[1] = m38;
+        c->presentation.camera[1] = itemEndCamera;
         c->presentation.motion[1] = 0x22;
         show_title = 0;
-        f106 = 2;
+        commandType = 2;
         MsEffectRead(id, eff_num);
         break;
     case 2:
-        c->presentation.camera[0] = m34;
+        c->presentation.camera[0] = itemCamera;
         do_act = 0;
         c->presentation.motion[0] = 6;
-        c->presentation.camera[1] = m38;
+        c->presentation.camera[1] = itemEndCamera;
         c->presentation.motion[1] = 7;
         show_title = 0;
-        f106 = 2;
+        commandType = 2;
         MsEffectRead(id, eff_num);
         break;
     case 3:
         c->presentation.motion[0] = 4;
         c->presentation.motion[1] = 5;
-        c->presentation.camera[0] = mS6;
-        c->presentation.camera[1] = mFP;
+        c->presentation.camera[0] = castCamera;
+        c->presentation.camera[1] = castEndCamera;
         do_act = 0;
         show_title = 0;
         use_mp = 0;
-        f106 = 2;
+        commandType = 2;
         MsEffectRead(id, eff_num);
         break;
     case 17:
-        c->presentation.camera[0] = mS6;
-        c->presentation.camera[1] = mFP;
-        f106 = 2;
+        c->presentation.camera[0] = castCamera;
+        c->presentation.camera[1] = castEndCamera;
+        commandType = 2;
         do_act = 0;
         show_title = 0;
         use_mp = 0;
@@ -396,32 +396,32 @@ int MsParseCommand(BattleCommand *ent)
     case 16:
         c->presentation.motion[0] = 0x2A;
         c->presentation.motion[1] = 0x2B;
-        c->presentation.camera[0] = mS6;
-        c->presentation.camera[1] = mFP;
+        c->presentation.camera[0] = castCamera;
+        c->presentation.camera[1] = castEndCamera;
         do_act = 0;
         show_title = 0;
         use_mp = 0;
-        f106 = 2;
+        commandType = 2;
         MsEffectRead(id, eff_num);
         break;
     case 29:
         c->presentation.motion[0] = 0x4C;
         c->presentation.motion[1] = 0x4D;
-        c->presentation.camera[0] = mS6;
-        c->presentation.camera[1] = mFP;
+        c->presentation.camera[0] = castCamera;
+        c->presentation.camera[1] = castEndCamera;
         do_act = 0;
         show_title = 0;
         use_mp = 0;
-        f106 = 2;
+        commandType = 2;
         MsEffectRead(id, eff_num);
         break;
     case 4:
-        c->presentation.camera[0] = m3C;
+        c->presentation.camera[0] = skillCamera;
         do_act = 0;
         c->presentation.motion[0] = 0xA;
-        c->presentation.camera[1] = m40;
+        c->presentation.camera[1] = skillEndCamera;
         c->presentation.motion[1] = 0xB;
-        f106 = 2;
+        commandType = 2;
         show_title = 0;
         use_mp = 0;
         MsEffectRead(id, eff_num);
@@ -430,12 +430,12 @@ int MsParseCommand(BattleCommand *ent)
         c->specialWeaponMotionPending = 1;
         c->presentation.motion[0] = 0x4B;
         c->presentation.motion[1] = 0x2B;
-        c->presentation.camera[0] = mS6;
-        c->presentation.camera[1] = mFP;
+        c->presentation.camera[0] = castCamera;
+        c->presentation.camera[1] = castEndCamera;
         do_act = 0;
         show_title = 0;
         use_mp = 0;
-        f106 = 2;
+        commandType = 2;
         MsEffectRead(id, eff_num);
         break;
     default:
@@ -485,14 +485,14 @@ int MsParseCommand(BattleCommand *ent)
                 mot = 0x11;
                 c->directionChangeFlag = 0;
                 req_mcam = 1;
-                mcam_a3 = 0x35;
+                camera = 0x35;
                 c->targetDirection = MsGetEscapeDir(id);
                 c->params.statusFlags &= ~8;
                 c->actionKind = 4;
             } else {
                 mot = 0x37;
                 req_mcam = 1;
-                mcam_a3 = 0x35;
+                camera = 0x35;
             }
             break;
         case 0x3018:
@@ -500,20 +500,20 @@ int MsParseCommand(BattleCommand *ent)
             btl.ending.bytes.checkPartyPosition = 1;
             do_act = 0;
             c->actionKind = 5;
-            mcam_a3 = 0x35;
+            camera = 0x35;
             c->params.statusFlags &= ~8;
             MsEscapeAll();
             MsSetVoiceCheck(id, 0xF, 1, 0, 0);
             break;
         case 0x3002:
-            flag44 = 0;
+            countParticipation = 0;
             cmd_u16 = ent->actions[idx].commandIds[1];
             do_act = 0;
             req_mcam = 1;
             btl.ending.bytes.checkPartyPosition = 1;
             c->actionKind = 6;
             MsExchangeChr(id, cmd_u16, 0, 0);
-            mcam_a3 = 0x36;
+            camera = 0x36;
             MsSetVoiceCheck(cmd_u16, 0xB, 1, 0, 0);
             break;
         case 0x30FF:
@@ -547,9 +547,9 @@ int MsParseCommand(BattleCommand *ent)
         break;
     }
 
-    c->fD3 = flag48;
-    c->commandType = f106;
-    if (f106 == 2 && (c->shown == 0 || c->condition.bytes.stone != 0)) {
+    c->fD3 = moveActors;
+    c->commandType = commandType;
+    if (commandType == 2 && (c->shown == 0 || c->condition.bytes.stone != 0)) {
         c->presentation.motion[0] = 0xFF;
         c->presentation.motion[1] = 0xFF;
     }
@@ -564,7 +564,7 @@ int MsParseCommand(BattleCommand *ent)
         MsMenuOpenTitleWindow(cmd_id, 0x3C);
     }
 #ifndef FFX_TARGET_JP
-    c->nextDoubleAttackDistance = fBA;
+    c->nextDoubleAttackDistance = doubleAttackDistance;
 #endif
     if (mot >= 0) {
         c->attackMotionType = 0;
@@ -578,12 +578,12 @@ int MsParseCommand(BattleCommand *ent)
     if (req_mcam != 0) {
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
-            printf(g_MsParseCameraFmt, c->id, c->currentCommandId, mcam_a3, mcam_t0);
+            printf(g_MsParseCameraFmt, c->id, c->currentCommandId, camera, cameraArg);
         }
 #endif
-        MsAtelRequestMagicCamera(0, id, c->currentCommandId, mcam_a3, mcam_t0, 0, 1, 0, 0);
+        MsAtelRequestMagicCamera(0, id, c->currentCommandId, camera, cameraArg, 0, 1, 0, 0);
     }
-    if (flag44 != 0 && id < 8) {
+    if (countParticipation != 0 && id < 8) {
         btlgetdata.participated[id] = 1;
     }
     return (s8)c->fAB2;
@@ -625,7 +625,7 @@ int MsCheckMegas(int x) {
 extern char g_MsPartyChangeFmt[];
 #endif
 
-int MsExchangeChr(int a, int b, int mode, int arg3)
+int MsExchangeChr(int a, int b, int mode, int inputPriority)
 {
     BtlChr *ca = MsGetChr(a);
     BtlChr *cb = MsGetChr(b);
@@ -742,7 +742,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
         MsBtlReadCueRegistChrWeapon(b, 3);
         if (a != 0xFF && mode >= 0) {
             cb->params.commandInputActive = 1;
-            MsInsertInputCue(b, 0, 1, 0, a, arg3);
+            MsInsertInputCue(b, 0, 1, 0, a, inputPriority);
         }
     }
     return b;
