@@ -622,19 +622,19 @@ void MsBattleSpecialInit(int mode)
         func_0019D0B8();
         p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
-        p->f838 = 0.002f;
+        p->rollVelocity = 0.002f;
         p->up = 0;
-        p->f854 = 0;
-        p->f850 = 0;
-        p->f83C = 0;
-        p->f840 = 0;
-        p->f864 = 0;
-        p->f834 = 0;
+        p->rollReversed = 0;
+        p->previousHeadingStep = 0;
+        p->previousRollVelocity = 0;
+        p->previousAngle = 0;
+        p->object2Pitch = 0;
+        p->yawDrift = 0;
         p->height = 0;
-        p->f848 = 0;
-        p->f84C = 0;
-        p->f858 = 0;
-        p->f85C = 0;
+        p->bobPhase = 0;
+        p->shakePhase = 0;
+        p->shakeDelay = 0;
+        p->shakeFramesLeft = 0;
         {
             s32 *q = &p->rotation.words[4];
             for (i = 0; i < 4; i++, q++) {
@@ -703,7 +703,8 @@ void MsBattleSpecial(void)
     Chr *ch;
     int n;
     int i;
-    float f22, f23, f21, f25;
+    float headingStep, rollOrSpeed, damping, heading;
+    float yawDelta;
 
     switch (g_BtlSpecialKind) {
     case 1:
@@ -720,62 +721,65 @@ void MsBattleSpecial(void)
             MsVectorRect2Polar(v1, 0, &ang, 0, 0);
             ang = MsNearRag(0.0f, ang);
         }
-        f25 = ang;
-        n = (int)((f25 - 1.569738) * 100.0);
-        f22 = (float)n;
-        f23 = f22 * 0.001953125f;
-        f21 = (float)(5 - SP->f854) / 5.0f;
-        if (f23 < SP->rotation.pair.current.roll) {
-            SP->f838 = (float)(SP->f838 - 0.00013);
-            ang = SP->rotation.pair.current.roll - f23;
-        } else if (f23 > SP->rotation.pair.current.roll) {
-            SP->f838 = (float)(SP->f838 + 0.00013);
-            ang = f23 - SP->rotation.pair.current.roll;
+        /* Quantize the heading before driving roll and the three yaw tracks. */
+        heading = ang;
+        n = (int)((heading - 1.569738) * 100.0);
+        headingStep = (float)n;
+        /* Reuse the roll goal for UV speed below. Splitting them moves f23 to f20. */
+        rollOrSpeed = headingStep * 0.001953125f;
+        damping = (float)(5 - SP->rollReversed) / 5.0f;
+        if (rollOrSpeed < SP->rotation.pair.current.roll) {
+            SP->rollVelocity = (float)(SP->rollVelocity - 0.00013);
+            ang = SP->rotation.pair.current.roll - rollOrSpeed;
+        } else if (rollOrSpeed > SP->rotation.pair.current.roll) {
+            SP->rollVelocity = (float)(SP->rollVelocity + 0.00013);
+            ang = rollOrSpeed - SP->rotation.pair.current.roll;
         }
-        SP->f838 = (float)(SP->f838 * 0.96);
-        if (SP->f850 == n) {
-            if ((SP->f83C < 0.0f && SP->f838 > 0.0f) || (SP->f83C > 0.0f && SP->f838 < 0.0f)) {
-                if (SP->f854 <= 0) {
-                    SP->f854++;
+        SP->rollVelocity = (float)(SP->rollVelocity * 0.96);
+        if (SP->previousHeadingStep == n) {
+            if ((SP->previousRollVelocity < 0.0f && SP->rollVelocity > 0.0f) ||
+                (SP->previousRollVelocity > 0.0f && SP->rollVelocity < 0.0f)) {
+                if (SP->rollReversed <= 0) {
+                    SP->rollReversed++;
                 }
             }
         } else {
-            SP->f854 = 0;
+            SP->rollReversed = 0;
         }
-        SP->f838 *= f21;
-        SP->rotation.pair.target.roll += SP->f838;
+        SP->rollVelocity *= damping;
+        SP->rotation.pair.target.roll += SP->rollVelocity;
         SP->rotation.pair.current.roll += (MsNearRag(SP->rotation.pair.current.roll, SP->rotation.pair.target.roll) - SP->rotation.pair.current.roll) * 0.0625f;
         SP->rotation.pair.current.roll = MsNearRag(0.0f, SP->rotation.pair.current.roll);
-        SP->f83C = SP->f838;
-        SP->f850 = n;
-        if (--SP->f858 < 0) {
-            SP->f858 = (brnd(3) & 0x1F) + 0x78;
-            SP->f85C = SP->f860 = (brnd(3) & 7) + 0x14;
-            SP->f84C = 0.0f;
+        SP->previousRollVelocity = SP->rollVelocity;
+        SP->previousHeadingStep = n;
+        if (--SP->shakeDelay < 0) {
+            SP->shakeDelay = (brnd(3) & 0x1F) + 0x78;
+            SP->shakeFramesLeft = SP->shakeDuration = (brnd(3) & 7) + 0x14;
+            SP->shakePhase = 0.0f;
         }
-        SP->f84C += 3.14;
-        SP->f834 = MsNearRag(0.0f, (float)(SP->f834 + 0.0004));
-        SP->f848 += 0.04;
+        SP->shakePhase += 3.14;
+        SP->yawDrift = MsNearRag(0.0f, (float)(SP->yawDrift + 0.0004));
+        SP->bobPhase += 0.04;
         {
             BattleSpecialWork *q = SP;
-            q->height = (sinf(q->f848) + 1.0) * 3.0;
+            q->height = (sinf(q->bobPhase) + 1.0) * 3.0;
         }
         {
             BattleSpecialWork *q = SP;
-            if (q->f85C > 0) {
+            if (q->shakeFramesLeft > 0) {
                 double tmp;
-                q->f85C--;
+                q->shakeFramesLeft--;
                 tmp = q->height;
-                q->height = tmp + (cosf(SP->f84C) + 1.0) * SP->f85C / SP->f860 * 0.0625;
+                q->height = tmp + (cosf(SP->shakePhase) + 1.0) * SP->shakeFramesLeft / SP->shakeDuration * 0.0625;
             }
         }
-        f21 = f22 / 100.0f;
+        yawDelta = headingStep / 100.0f;
         for (i = 0; i < 3; i++) {
-            SP->rotation.pair.target.yaw[i] += f21 / (float)(0x100 - i * 0x20);
+            SP->rotation.pair.target.yaw[i] += yawDelta / (float)(0x100 - i * 0x20);
             SP->rotation.pair.current.yaw[i] += (MsNearRag(SP->rotation.pair.current.yaw[i], SP->rotation.pair.target.yaw[i]) - SP->rotation.pair.current.yaw[i]) * 0.25f;
             SP->rotation.pair.current.yaw[i] = MsNearRag(0.0f, SP->rotation.pair.current.yaw[i]);
             rot[0] = 0.0f;
-            rot[1] = MsNearRag(0.0f, SP->rotation.pair.current.yaw[i] + SP->f834);
+            rot[1] = MsNearRag(0.0f, SP->rotation.pair.current.yaw[i] + SP->yawDrift);
             rot[2] = SP->rotation.pair.current.roll;
             rot[3] = 1.0f;
             tr[0] = 0.0f;
@@ -784,14 +788,14 @@ void MsBattleSpecial(void)
             tr[3] = 1.0f;
             yiSetRotTransDObj(i + 0x1C, rot, tr);
         }
-        f23 = SP->f840 - ang;
-        SP->f840 = ang;
-        if (f23 < 0.0f) {
-            f23 = -f23;
+        rollOrSpeed = SP->previousAngle - ang;
+        SP->previousAngle = ang;
+        if (rollOrSpeed < 0.0f) {
+            rollOrSpeed = -rollOrSpeed;
         }
-        f23 = 6.0f - f23 * 200.0f;
-        if (f23 < 0.0f) {
-            f23 = 0.0f;
+        rollOrSpeed = 6.0f - rollOrSpeed * 200.0f;
+        if (rollOrSpeed < 0.0f) {
+            rollOrSpeed = 0.0f;
         }
         SP->seaAngle[0] = 0.0f;
         SP->seaAngle[1] = SP->rotation.pair.current.yaw[1];
@@ -803,9 +807,9 @@ void MsBattleSpecial(void)
         tr[3] = 1.0f;
         Yn_SeaSetPos(tr);
         Yn_SeaSetAng(SP->seaAngle);
-        Yn_SeaSetUvSpd(-sinf(SP->seaAngle[1]) * f23, -cosf(SP->seaAngle[1]) * f23);
-        SP->f864 = (float)(SP->f864 - f23 * 0.03);
-        rot[0] = MsNearRag(0.0f, SP->f864);
+        Yn_SeaSetUvSpd(-sinf(SP->seaAngle[1]) * rollOrSpeed, -cosf(SP->seaAngle[1]) * rollOrSpeed);
+        SP->object2Pitch = (float)(SP->object2Pitch - rollOrSpeed * 0.03);
+        rot[0] = MsNearRag(0.0f, SP->object2Pitch);
         rot[1] = 0.0f;
         rot[2] = 0.0f;
         rot[3] = 1.0f;
@@ -823,7 +827,7 @@ void MsBattleSpecial(void)
         tr[2] = pos0[2];
         tr[3] = 1.0f;
         yiSetRotTransDObj(0x15, rot, tr);
-        rot[1] = -1.5707964f - f25;
+        rot[1] = -1.5707964f - heading;
         rot[1] = MsNearRag(0.0f, rot[1]);
         yiSetRotTransDObj(0x14, rot, tr);
         tr[0] = 0.0f;
