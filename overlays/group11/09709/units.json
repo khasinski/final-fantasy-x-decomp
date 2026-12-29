@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09709_helpers.c",
+    "src": "ring_and_matrix.c",
     "containers": [
       9709
     ],
@@ -15,7 +15,7 @@
     }
   },
   {
-    "src": "ovl_09709_part_0d30.c",
+    "src": "hand_splash.c",
     "containers": [
       9709
     ],
@@ -31,7 +31,7 @@
     }
   },
   {
-    "src": "ovl_09709_part_0ee0.c",
+    "src": "rise_splash.c",
     "containers": [
       9709
     ],
@@ -47,7 +47,7 @@
     }
   },
   {
-    "src": "ovl_09709_part_14e8.c",
+    "src": "head_splash.c",
     "containers": [
       9709
     ],
@@ -63,7 +63,7 @@
     }
   },
   {
-    "src": "ovl_09709_free_1160.c",
+    "src": "light_close.c",
     "containers": [
       9709
     ],
@@ -79,7 +79,7 @@
     }
   },
   {
-    "src": "ovl_09709_free_13c0.c",
+    "src": "ripple_close.c",
     "containers": [
       9709
     ],
@@ -95,7 +95,7 @@
     }
   },
   {
-    "src": "ovl_09709_free_1760.c",
+    "src": "swim_close.c",
     "containers": [
       9709
     ],
@@ -111,7 +111,7 @@
     }
   },
   {
-    "src": "ovl_09709_free_1980.c",
+    "src": "swim_motion_close.c",
     "containers": [
       9709
     ],
@@ -127,7 +127,7 @@
     }
   },
   {
-    "src": "ovl_09709_open_0bb8.c",
+    "src": "hand_splash_init.c",
     "containers": [
       9709
     ],
@@ -148,7 +148,7 @@
     }
   },
   {
-    "src": "ovl_09709_open_0e08.c",
+    "src": "rise_splash_init.c",
     "containers": [
       9709
     ],
@@ -165,7 +165,7 @@
     }
   },
   {
-    "src": "ovl_09709_open_0fb8.c",
+    "src": "ripple_light.c",
     "containers": [
       9709
     ],
@@ -185,7 +185,7 @@
     }
   },
   {
-    "src": "ovl_09709_open_11b0.c",
+    "src": "ripple.c",
     "containers": [
       9709
     ],
@@ -208,7 +208,7 @@
     }
   },
   {
-    "src": "ovl_09709_open_1410.c",
+    "src": "head_splash_init.c",
     "containers": [
       9709
     ],
@@ -227,7 +227,7 @@
     }
   },
   {
-    "src": "ovl_09709_open_15c0.c",
+    "src": "swim.c",
     "containers": [
       9709
     ],
@@ -246,7 +246,7 @@
     }
   },
   {
-    "src": "ovl_09709_open_17b0.c",
+    "src": "swim_motion.c",
     "containers": [
       9709
     ],
@@ -268,7 +268,7 @@
     }
   },
   {
-    "src": "ovl_09709_open_19d0.c",
+    "src": "scene.c",
     "containers": [
       9709
     ],

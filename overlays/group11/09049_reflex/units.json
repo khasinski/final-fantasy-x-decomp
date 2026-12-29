@@ -1,0 +1,47 @@
+[
+  {
+    "name": "ovl_09049_open_2da8",
+    "src": "scene.c",
+    "compiler": "ee-gcc2.9-991111-01",
+    "cflags": [
+      "-O2",
+      "-G0",
+      "-mips3",
+      "-mcpu=r5900",
+      "-mno-abicalls"
+    ],
+    "text_start": "0x01B02DA8",
+    "text_end": "0x01B030F8",
+    "syms": {
+      "g_effect_oef2": "0x01B00578",
+      "g_effect_id": "0x01B0057C",
+      "g_root_pos": "0x01B006A0",
+      "g_root_rot": "0x01B00700",
+      "g_root_mat": "0x01B00730",
+      "g_scene_root": "0x01B00958",
+      "g_effect_root": "0x01B00978",
+      "g_target_group": "0x01B009A0",
+      "g_target_part_scales": "0x01B00EE0",
+      "g_target_part_positions": "0x01B01060",
+      "g_target_part_mats": "0x01B012E0",
+      "g_target_parts": "0x01B01D60",
+      "g_target_ses": "0x01B02560",
+      "g_particle_heap_mgr": "0x01B0D8C0",
+      "g_particle_cfg": "0x01B0D8EC",
+      "EgoTgts_init": "0x01B03480",
+      "EgoChr_get_clamped_width_thunk": "0x01B04170",
+      "EgoVec_init": "0x01B077D0",
+      "EgoChrPos2_init": "0x01B07CA0",
+      "EgoStdMat_init": "0x01B093C8",
+      "EgoSe_start_thunk": "0x01B0AC80",
+      "EgoSe_init": "0x01B0ACB8",
+      "EgoNdPart_init": "0x01B0B528",
+      "EgoListItm_unlink": "0x01B0C580"
+    },
+    "containers": [
+      9049
+    ],
+    "discovered_code_bytes": 848,
+    "functions": 1
+  }
+]

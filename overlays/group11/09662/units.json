@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09662_38b8.c",
+    "src": "../../shared/airborne_hit.c",
     "containers": [
       9662,
       9455,
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "src": "ovl_09662_3a00.c",
+    "src": "../../shared/ground_hit.c",
     "containers": [
       9662,
       9455,
@@ -184,7 +184,7 @@
     ]
   },
   {
-    "src": "ovl_09662_3f28.c",
+    "src": "../../shared/heat_blaster_scene.c",
     "containers": [
       9662,
       9718
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "src": "ovl_09662_4408.c",
+    "src": "../../shared/ego_multi_init.c",
     "containers": [
       9662,
       9455,
@@ -352,7 +352,7 @@
     ]
   },
   {
-    "src": "ovl_09662_3cc8.c",
+    "src": "burst_start.c",
     "containers": [
       9662
     ],

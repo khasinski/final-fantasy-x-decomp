@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09433_3f58.c",
+    "src": "ring_pop.c",
     "containers": [
       9433
     ],
@@ -11,7 +11,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09433_3f58.c",
+    "src": "ring_pop.c",
     "containers": [
       9433
     ],
@@ -22,7 +22,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09433_3e28.c",
+    "src": "ring_reserve.c",
     "containers": [
       9433
     ],
@@ -33,7 +33,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09433_3e28.c",
+    "src": "ring_reserve.c",
     "containers": [
       9433
     ],
@@ -44,7 +44,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09433_4110.c",
+    "src": "attachment_init.c",
     "containers": [
       9433
     ],
@@ -57,7 +57,7 @@
     }
   },
   {
-    "src": "ovl_09433_3458.c",
+    "src": "scene.c",
     "containers": [
       9433
     ],
@@ -95,7 +95,7 @@
     }
   },
   {
-    "src": "ovl_09433_attached_particles.c",
+    "src": "attachment_visit.c",
     "containers": [
       9433
     ],

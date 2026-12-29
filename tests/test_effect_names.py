@@ -33,14 +33,15 @@ class EffectNames(unittest.TestCase):
             if row["source"] in ("unknown", "unverified"):
                 self.assertEqual(old, new)
             if row["layout"] != "virtual":
-                folder = new if row["layout"] == "pilot" else old
-                self.assertTrue((names.ROOT / "overlays/group11" / folder).is_dir(), folder)
+                self.assertTrue((names.ROOT / "overlays/group11" / new).is_dir(), new)
 
     def test_source_paths(self):
         for row in self.sources:
             old, new = row["old_path"], row["new_path"]
             self.assertTrue((names.ROOT / names.current(row)).is_file(), old)
-            if row["status"] == "pilot":
+            self.assertIn(row["status"], ("pilot", "renamed", "keep"))
+            self.assertEqual(row["status"] == "keep", old == new)
+            if old != new:
                 self.assertFalse((names.ROOT / old).exists(), old)
             if int(row["effects"]) > 1:
                 self.assertTrue(new.startswith("overlays/shared/"), new)
@@ -48,11 +49,9 @@ class EffectNames(unittest.TestCase):
             self.assertNotIn("ovl_", Path(new).name)
 
     def test_qualified_stems(self):
-        proposed = {names.current(r): r["new_path"] for r in self.sources}
         paths = {unit["src"] for unit in OVERLAY_UNITS}
-        for group in (paths, {proposed[path] for path in paths}):
-            identities = {unit_stem({"src": path}).casefold() for path in group}
-            self.assertEqual(len(identities), len(paths))
+        self.assertTrue(paths <= {names.current(r) for r in self.sources})
+        self.assertEqual(len({unit_stem(u).casefold() for u in OVERLAY_UNITS}), len(paths))
         self.assertIn("shared__fire_burst", {unit_stem(u) for u in OVERLAY_UNITS})
         self.assertIn("09120_fire__init_scene", {unit_stem(u) for u in OVERLAY_UNITS})
 

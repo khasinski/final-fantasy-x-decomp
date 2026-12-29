@@ -1,8 +1,8 @@
 #ifndef OVL_09418_COLLAPSE_SCENE_H
 #define OVL_09418_COLLAPSE_SCENE_H
 
-#include "ego_init.h"
-#include "p6_character_group.h"
+#include "shared/ego_init.h"
+#include "shared/ego_character_group.h"
 
 /* Fall of the character into the water. */
 typedef struct CollapseDebris {

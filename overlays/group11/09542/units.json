@@ -5,7 +5,7 @@
     ],
     "discovered_code_bytes": 2948,
     "functions": 30,
-    "src": "ovl_09542.c",
+    "src": "recoil_ripple.c",
     "syms": {
       "g_particle_prop_ops": "0x01B00040",
       "g_effect_timeline": "0x01B00630",

@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09754_more500_runtime0.c",
+    "src": "effect_runtime.c",
     "containers": [
       9754
     ],
@@ -25,7 +25,7 @@
     }
   },
   {
-    "src": "ovl_09754_0848.c",
+    "src": "init.c",
     "containers": [
       9754
     ],

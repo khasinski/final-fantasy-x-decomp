@@ -6,7 +6,7 @@
     "discovered_code_bytes": 1048,
     "functions": 7,
     "rodata_start": "0x01B012F8",
-    "src": "ovl_09581_scene_a.c",
+    "src": "pyrefly_motion.c",
     "syms": {
       "g_pyreflies_slot_args": "0x01B004C8",
       "g_pyreflies_part_positions": "0x01B00500",
@@ -27,7 +27,7 @@
     ],
     "discovered_code_bytes": 1044,
     "functions": 12,
-    "src": "ovl_09581_tail.c",
+    "src": "debug_callbacks.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00400": "0x01B00400",
@@ -61,7 +61,7 @@
     ],
     "discovered_code_bytes": 728,
     "functions": 5,
-    "src": "ovl_09581_scene.c",
+    "src": "scene.c",
     "syms": {
       "g_particle_prop_ops": "0x01B00040",
       "D_01B00470": "0x01B00470",

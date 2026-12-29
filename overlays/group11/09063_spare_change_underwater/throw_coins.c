@@ -1,10 +1,10 @@
 #include "shared/coin_motion.h"
-#include "p8_api.h"
+#include "shared/effect_api.h"
 #include "vu0.h"
-#include "vector_ops.h"
+#include "shared/vector_ops.h"
 
-#include "ovl_vec.h"
-#include "ovl_resident.h"
+#include "shared/vector_types.h"
+#include "shared/resident_api.h"
 
 extern s32 g_throw_bones[];
 extern s32 g_coin_values[];

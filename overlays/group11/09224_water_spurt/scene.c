@@ -2,12 +2,12 @@
  * frames a shape with a trail flies from the caster to the first target. On its way it leaves small fading shapes
  * behind; on arrival a particle starts at the target and the damage is applied (trail_and_impact.c). The flight itself
  * is in shared/projectile_flight.c. */
-#include "p8_motion.h"
+#include "shared/motion_sequence.h"
 #include "shared/projectile_flight.h"
-#include "p8_particle_setup.h"
+#include "shared/particle_config.h"
 #include "vu0.h"
 #include "scene_globals.h"
-#include "p8_api.h"
+#include "shared/effect_api.h"
 
 extern u8 g_work_mem[];
 extern u8 *g_particle_heap_buf;

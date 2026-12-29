@@ -15,7 +15,7 @@
     ],
     "discovered_code_bytes": 136,
     "functions": 1,
-    "src": "ovl_09250_more_pool0.c",
+    "src": "../../shared/init_animation.c",
     "syms": {
       "particle_anim_init": "0x01B01EF0",
       "particle_anim_draw_zbias": "0x01B01F78",
@@ -106,7 +106,7 @@
     ],
     "discovered_code_bytes": 144,
     "functions": 2,
-    "src": "ovl_09250_more_pool1.c",
+    "src": "particle_lifecycle.c",
     "syms": {
       "particle_anim_init": "0x01B01EF0",
       "particle_anim_draw_zbias": "0x01B01F78",
@@ -123,7 +123,7 @@
     ],
     "discovered_code_bytes": 904,
     "functions": 7,
-    "src": "ovl_09250_more_pool2.c",
+    "src": "particle_pool.c",
     "syms": {
       "particle_anim_init": "0x01B01EF0",
       "particle_anim_draw_zbias": "0x01B01F78",
@@ -150,7 +150,7 @@
     ],
     "discovered_code_bytes": 340,
     "functions": 7,
-    "src": "ovl_09250_more_helpers0.c",
+    "src": "../../shared/debug_stubs.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00400": "0x01B00400",
@@ -253,7 +253,7 @@
     ],
     "discovered_code_bytes": 720,
     "functions": 3,
-    "src": "ovl_09250_more_helpers1.c",
+    "src": "timed_effect_ring.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00400": "0x01B00400",
@@ -294,7 +294,7 @@
     ],
     "discovered_code_bytes": 888,
     "functions": 6,
-    "src": "ovl_09250_more_math0.c",
+    "src": "vector_math.c",
     "syms": {
       "g_look_at_up": "0x01B02BD0",
       "mtx_copy_z_axis": "0x01B01A08",
@@ -313,7 +313,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09250_more_particle0.c",
+    "src": "hit.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00450": "0x01B00450",
@@ -367,7 +367,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09250_more_particle1.c",
+    "src": "smoke.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00450": "0x01B00450",
@@ -421,7 +421,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09250_more_particle2.c",
+    "src": "shield.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00450": "0x01B00450",
@@ -492,7 +492,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "ovl_09250_more_small0.c",
+    "src": "../../shared/release_stubs.c",
     "syms": {
       "effect_release_stub": "0x01B01858",
       "effect_callback08_stub": "0x01B01860"
@@ -631,7 +631,7 @@
     ],
     "discovered_code_bytes": 8,
     "functions": 1,
-    "src": "ovl_09250_more_small2.c",
+    "src": "../../shared/formation_empty_callback.c",
     "syms": {
       "func_01B01EE8": "0x01B01EE8"
     },
@@ -721,7 +721,7 @@
     ]
   },
   {
-    "src": "ovl_09250_open_0990.c",
+    "src": "motes.c",
     "containers": [
       9250
     ],
@@ -767,7 +767,7 @@
     }
   },
   {
-    "src": "ovl_09250_open_12a0.c",
+    "src": "init_smoke.c",
     "containers": [
       9250
     ],
@@ -785,7 +785,7 @@
     }
   },
   {
-    "src": "ovl_09250_open_1508.c",
+    "src": "init_shield.c",
     "containers": [
       9250
     ],
@@ -802,7 +802,7 @@
     }
   },
   {
-    "src": "ovl_09250_open_16a8.c",
+    "src": "init_scene.c",
     "containers": [
       9250
     ],
@@ -838,7 +838,7 @@
     }
   },
   {
-    "src": "ovl_09250_open_1868.c",
+    "src": "scene.c",
     "containers": [
       9250
     ],

@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09584_next300_b_helpers.c",
+    "src": "ring_and_matrix.c",
     "containers": [
       9584
     ],
@@ -15,7 +15,7 @@
     }
   },
   {
-    "src": "ovl_09584_next300_b_particle1.c",
+    "src": "character_particles.c",
     "containers": [
       9584
     ],
@@ -37,7 +37,7 @@
     }
   },
   {
-    "src": "ovl_09584_next300_b_particle2.c",
+    "src": "swarm.c",
     "containers": [
       9584
     ],
@@ -59,7 +59,7 @@
     }
   },
   {
-    "src": "ovl_09584_next300_b_particle3.c",
+    "src": "charge.c",
     "containers": [
       9584
     ],
@@ -81,7 +81,7 @@
     }
   },
   {
-    "src": "ovl_09584_open_10d8.c",
+    "src": "hide_scene.c",
     "containers": [
       9584
     ],
@@ -107,7 +107,7 @@
     }
   },
   {
-    "src": "ovl_09584_open_1630.c",
+    "src": "swarm_start.c",
     "containers": [
       9584
     ],
@@ -125,7 +125,7 @@
     }
   },
   {
-    "src": "ovl_09584_open_1928.c",
+    "src": "charge_start.c",
     "containers": [
       9584
     ],
@@ -142,7 +142,7 @@
     }
   },
   {
-    "src": "ovl_09584_open_1ad8.c",
+    "src": "scene.c",
     "containers": [
       9584
     ],

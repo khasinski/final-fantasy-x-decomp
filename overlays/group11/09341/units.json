@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09341_2580.c",
+    "src": "matrix_init.c",
     "containers": [
       9341
     ],
@@ -14,7 +14,7 @@
     }
   },
   {
-    "src": "ovl_09341_2610.c",
+    "src": "matrix_update.c",
     "containers": [
       9341
     ],
@@ -34,7 +34,7 @@
     ]
   },
   {
-    "src": "ovl_09341_2878.c",
+    "src": "../../shared/fade_range.c",
     "containers": [
       9341,
       9470
@@ -60,7 +60,7 @@
     ]
   },
   {
-    "src": "ovl_09341_28b0.c",
+    "src": "overlay_mesh.c",
     "containers": [
       9341
     ],
@@ -71,7 +71,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09341_29b8.c",
+    "src": "../../shared/smoke_overlay_blend.c",
     "containers": [
       9341,
       9470
@@ -97,7 +97,7 @@
     ]
   },
   {
-    "src": "ovl_09341_2a40.c",
+    "src": "overlay_init.c",
     "containers": [
       9341
     ],
@@ -110,7 +110,7 @@
     }
   },
   {
-    "src": "ovl_09341_2ae0.c",
+    "src": "../../shared/overlay_cleanup.c",
     "containers": [
       9341,
       9470
@@ -136,7 +136,7 @@
     ]
   },
   {
-    "src": "ovl_09341_2270.c",
+    "src": "scene_init.c",
     "containers": [
       9341
     ],
@@ -164,7 +164,7 @@
     }
   },
   {
-    "src": "ovl_09341_1b78.c",
+    "src": "scene.c",
     "containers": [
       9341
     ],
@@ -219,7 +219,7 @@
     }
   },
   {
-    "src": "ovl_09341_2b28.c",
+    "src": "overlay_draw.c",
     "containers": [
       9341
     ],

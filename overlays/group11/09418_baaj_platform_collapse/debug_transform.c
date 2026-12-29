@@ -1,11 +1,11 @@
-/* The debug pad of 09418. Unlike debug_pad_transform.inc.c it returns the new buttons, R1 makes the steps larger, and up makes the
+/* The debug pad of 09418. Unlike shared/debug_pad_transform.inc.c it returns the new buttons, R1 makes the steps larger, and up makes the
  * model smaller. */
 #include "common.h"
-#include "debug_pad.h"
+#include "shared/debug_pad.h"
 
-#include "ovl_resident.h"
+#include "shared/resident_api.h"
 #include "debug_input.h"
-#include "ovl_globals.h"
+#include "shared/resident_globals.h"
 extern u16 g_debug_pad_prev_up;
 extern char g_msg_world_move[];
 extern char g_msg_view_move[];

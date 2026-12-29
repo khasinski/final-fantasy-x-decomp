@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09086_mdlflag.c",
+    "src": "../../shared/ego_background_threshold_fade.c",
     "containers": [
       9086,
       9114,
@@ -674,7 +674,7 @@
     ]
   },
   {
-    "src": "ovl_09086_89e8.c",
+    "src": "../../shared/deactivate_target.c",
     "containers": [
       9086,
       9114,
@@ -773,7 +773,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b0a330.c",
+    "src": "../../shared/camera_matrix.c",
     "containers": [
       9086,
       9196,
@@ -823,7 +823,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b141e8.c",
+    "src": "../../shared/update_model.c",
     "containers": [
       9086,
       9196,
@@ -897,7 +897,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b11a78.c",
+    "src": "../../shared/add_integer_vector.c",
     "containers": [
       9086,
       9196,
@@ -977,7 +977,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b10df8.c",
+    "src": "../../shared/transform_position.c",
     "containers": [
       9086,
       9196,
@@ -1048,7 +1048,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b10738.c",
+    "src": "../../shared/sum_vectors.c",
     "containers": [
       9086,
       9196,
@@ -1101,7 +1101,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b102d8.c",
+    "src": "../../shared/add_vector.c",
     "containers": [
       9086,
       9196,
@@ -1172,7 +1172,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b106b8.c",
+    "src": "../../shared/init_vector_pair.c",
     "containers": [
       9086,
       9196,
@@ -1252,7 +1252,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b14148.c",
+    "src": "../../shared/init_model.c",
     "containers": [
       9086,
       9196,
@@ -1314,7 +1314,7 @@
     ]
   },
   {
-    "src": "ovl_09086_7df8.c",
+    "src": "start_scene.c",
     "containers": [
       9086
     ],
@@ -1330,7 +1330,7 @@
     }
   },
   {
-    "src": "ovl_09086_82e0.c",
+    "src": "cleanup.c",
     "containers": [
       9086
     ],
@@ -1345,7 +1345,7 @@
     }
   },
   {
-    "src": "ovl_09086_a180.c",
+    "src": "init_camera_matrix.c",
     "containers": [
       9086
     ],
@@ -1361,7 +1361,7 @@
     }
   },
   {
-    "src": "ovl_09086_01b07e68.c",
+    "src": "init_scene.c",
     "containers": [
       9086
     ],
@@ -1421,7 +1421,7 @@
     }
   },
   {
-    "src": "ovl_09086_01b05ec8.c",
+    "src": "camera_task.c",
     "containers": [
       9086
     ],
@@ -1498,7 +1498,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b06a10.c",
+    "src": "start_camera.c",
     "containers": [
       9086
     ],
@@ -1571,7 +1571,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b085a8.c",
+    "src": "../../shared/screen_blur.c",
     "containers": [
       9086,
       9114,
@@ -1639,7 +1639,7 @@
     ]
   },
   {
-    "src": "ovl_09086_01b08a98.c",
+    "src": "../../shared/projected_blur.c",
     "containers": [
       9086,
       9196,
@@ -1694,7 +1694,7 @@
     ]
   },
   {
-    "src": "ovl_09086_effect_sequence.c",
+    "src": "scene.c",
     "containers": [
       9086
     ],
@@ -1847,7 +1847,7 @@
     ]
   },
   {
-    "src": "ovl_09086_point_fan.c",
+    "src": "draw_trail_fan.c",
     "containers": [
       9086
     ],

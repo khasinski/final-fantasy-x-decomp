@@ -1,9 +1,9 @@
 /* 09411 particle burst spawn (596 B). */
 
 #include "vu0.h"
-#include "simple_particle.h"
+#include "shared/simple_particle.h"
 
-#include "ovl_resident.h"
+#include "shared/resident_api.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 
 struct Oef2Hdr;

@@ -1,6 +1,6 @@
 /* 09411 bone position copy helper (84 B, 09411 @ 0x01B00CC8). */
 
-#include "p8_types.h"
+#include "shared/effect_types.h"
 #include "vu0.h"
 
 struct Chr;

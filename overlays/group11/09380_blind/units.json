@@ -1,0 +1,18 @@
+[
+  {
+    "src": "../../shared/blind_scene.c",
+    "containers": [
+      9380,
+      9407
+    ],
+    "text_start": "0x01B00468",
+    "text_end": "0x01B007B0",
+    "discovered_code_bytes": 792,
+    "functions": 16,
+    "syms": {
+      "g_particle_prop_ops_tbl": "0x01B00428",
+      "g_particle_heap_mgr": "0x01B00430",
+      "g_effect_oef2_packet": "0x01B007C0"
+    }
+  }
+]

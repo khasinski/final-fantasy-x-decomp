@@ -2,7 +2,7 @@
 #define FFX_09224_FLIGHT_H
 
 #include "particle_flight.h"
-#include "p8_api.h"
+#include "effect_api.h"
 
 typedef struct {
     ShapePlayer animation;

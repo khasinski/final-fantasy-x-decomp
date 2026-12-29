@@ -1,0 +1,579 @@
+[
+  {
+    "src": "open_window.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "text_start": "0x01B0AC08",
+    "text_end": "0x01B0AC38",
+    "discovered_code_bytes": 48,
+    "functions": 1,
+    "syms": {
+      "g_target_ids": "0x01B00464"
+    }
+  },
+  {
+    "src": "wait_window_close.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "text_start": "0x01B0AC38",
+    "text_end": "0x01B0AC7C",
+    "discovered_code_bytes": 68,
+    "functions": 1,
+    "syms": {
+      "g_libra_window_state": "0x01B0A7B4",
+      "g_libra_window_closed": "0x01B00350"
+    }
+  },
+  {
+    "src": "close_window.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "text_start": "0x01B0AC80",
+    "text_end": "0x01B0ACA0",
+    "discovered_code_bytes": 32,
+    "functions": 1,
+    "syms": {}
+  },
+  {
+    "src": "blur_fade.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "text_start": "0x01B0AEA0",
+    "text_end": "0x01B0AFF4",
+    "discovered_code_bytes": 340,
+    "functions": 1,
+    "syms": {
+      "g_libra_window_closed": "0x01B00350",
+      "g_scan_blur_tt_scene": "0x01B0A9E0",
+      "g_blur_alpha": "0x01B00348",
+      "g_blur_stop_layer": "0x01B0A7B0",
+      "g_target_count": "0x01B00468",
+      "g_target_chrs": "0x01B00470",
+      "g_target_weapon_chrs": "0x01B00338",
+      "g_scan_finished": "0x01B0A7B8",
+      "scan_draw_layered_blur": "0x01B0C268"
+    }
+  },
+  {
+    "src": "free_particle.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "text_start": "0x01B0B6F8",
+    "text_end": "0x01B0B724",
+    "discovered_code_bytes": 44,
+    "functions": 1,
+    "syms": {
+      "g_particle_heap_mgr": "0x01B004F8"
+    }
+  },
+  {
+    "src": "init_ring.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "text_start": "0x01B0B0D8",
+    "text_end": "0x01B0B16C",
+    "discovered_code_bytes": 148,
+    "functions": 1,
+    "syms": {
+      "g_particle_cfg": "0x01B004F4",
+      "g_particle_heap_mgr": "0x01B004F8"
+    }
+  },
+  {
+    "src": "blur_16_tap.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0BEB8",
+    "text_end": "0x01B0C090",
+    "discovered_code_bytes": 472,
+    "functions": 1,
+    "syms": {
+      "g_blur_packets": "0x01B00630",
+      "effect_debug_screen_locate": "0x01B0C9B8",
+      "scan_dma_blend_fb_offset": "0x01B0D930"
+    }
+  },
+  {
+    "src": "blur_8_tap.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0C090",
+    "text_end": "0x01B0C268",
+    "discovered_code_bytes": 472,
+    "functions": 1,
+    "syms": {
+      "g_blur_packets": "0x01B00630",
+      "effect_debug_screen_locate": "0x01B0C9B8",
+      "scan_dma_blend_fb_offset": "0x01B0D930"
+    }
+  },
+  {
+    "src": "darken_fade.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0AD88",
+    "text_end": "0x01B0AEA0",
+    "discovered_code_bytes": 280,
+    "functions": 1,
+    "syms": {
+      "g_libra_window_closed": "0x01B00350",
+      "g_darken_level": "0x01B0034C",
+      "g_darken_packet": "0x01B0A630",
+      "scan_dma_draw_tint_rect": "0x01B0DDE0"
+    }
+  },
+  {
+    "src": "party_visibility.c",
+    "containers": [
+      9064
+    ],
+    "text_start": "0x01B0ACA0",
+    "text_end": "0x01B0AD18",
+    "discovered_code_bytes": 120,
+    "functions": 1,
+    "syms": {
+      "scan_set_party_visible": "0x01B0ACA0"
+    },
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ]
+  },
+  {
+    "src": "update_ring.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0B170",
+    "text_end": "0x01B0B37C",
+    "discovered_code_bytes": 524,
+    "functions": 1,
+    "syms": {
+      "g_ring_part_z": "0x01B003E8",
+      "g_ring_part_z_speed": "0x01B003EC",
+      "g_particle_heap_mgr": "0x01B004F8",
+      "g_scan_ring_part_tt_scene": "0x01B0A8D0",
+      "D_006A3924": "0x006A3924",
+      "D_006A3930": "0x006A3930",
+      "D_006A3970": "0x006A3970",
+      "D_006A39B0": "0x006A39B0",
+      "D_006A3A70": "0x006A3A70",
+      "D_006A3AB0": "0x006A3AB0"
+    }
+  },
+  {
+    "src": "draw_scene.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0BCF0",
+    "text_end": "0x01B0BEA8",
+    "discovered_code_bytes": 440,
+    "functions": 1,
+    "syms": {
+      "g_target_weapon_chrs": "0x01B00338",
+      "g_scan_success": "0x01B00340",
+      "g_motion_ready": "0x01B00404",
+      "g_ppp_packet_buf": "0x01B00454",
+      "g_effect_id": "0x01B0045C",
+      "g_before_wot_hook_id": "0x01B00460",
+      "g_target_count": "0x01B00468",
+      "g_target_chrs": "0x01B00470",
+      "g_sound_cue_0": "0x01B004F0",
+      "g_particle_heap_mgr": "0x01B004F8",
+      "g_draw_call_count": "0x01B0A770",
+      "g_scan_finished": "0x01B0A7B8",
+      "g_scan_reticle_tt_scene": "0x01B0A7C0",
+      "g_scan_ring_part_tt_scene": "0x01B0A8D0",
+      "g_scan_blur_tt_scene": "0x01B0A9E0",
+      "g_scan_libra_tt_scene": "0x01B0AAF0",
+      "D_006A3924": "0x006A3924",
+      "D_006A3970": "0x006A3970",
+      "D_006A3A70": "0x006A3A70",
+      "D_006A3BCC": "0x006A3BCC",
+      "scan_set_party_visible": "0x01B0ACA0",
+      "timed_effect_ring_end_quiet": "0x01B0CBB8"
+    }
+  },
+  {
+    "src": "capture_framebuffer.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0CC60",
+    "text_end": "0x01B0D088",
+    "discovered_code_bytes": 1064,
+    "functions": 1,
+    "syms": {
+      "D_006F2CE0": "0x006F2CE0",
+      "func_002B2A80": "0x002B2A80"
+    }
+  },
+  {
+    "src": "blend_scratch.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0D088",
+    "text_end": "0x01B0D4F4",
+    "discovered_code_bytes": 1132,
+    "functions": 1,
+    "syms": {
+      "D_006F2CE0": "0x006F2CE0",
+      "func_002B2A80": "0x002B2A80"
+    }
+  },
+  {
+    "src": "copy_scratch.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0D4F8",
+    "text_end": "0x01B0D92C",
+    "discovered_code_bytes": 1076,
+    "functions": 1,
+    "syms": {
+      "D_006F2CE0": "0x006F2CE0",
+      "func_002B2A80": "0x002B2A80"
+    }
+  },
+  {
+    "src": "blend_offset.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0D930",
+    "text_end": "0x01B0DDE0",
+    "discovered_code_bytes": 1200,
+    "functions": 1,
+    "syms": {
+      "D_006F2CE0": "0x006F2CE0",
+      "func_002DB6D8": "0x002DB6D8",
+      "func_002F8660": "0x002F8660",
+      "func_002DBA28": "0x002DBA28",
+      "sceGsSyncPath": "0x002DA610"
+    }
+  },
+  {
+    "src": "tint_rectangle.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0DDE0",
+    "text_end": "0x01B0E24C",
+    "discovered_code_bytes": 1132,
+    "functions": 1,
+    "syms": {
+      "D_006F2CE0": "0x006F2CE0",
+      "func_002DB6D8": "0x002DB6D8",
+      "func_002F8660": "0x002F8660",
+      "func_002DBA28": "0x002DBA28",
+      "sceGsSyncPath": "0x002DA610"
+    }
+  },
+  {
+    "src": "blend_half_frame.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0E490",
+    "text_end": "0x01B0E8D8",
+    "discovered_code_bytes": 1096,
+    "functions": 1,
+    "syms": {
+      "D_006F2CE0": "0x006F2CE0",
+      "func_002DB6D8": "0x002DB6D8",
+      "func_002F8660": "0x002F8660",
+      "func_002DBA28": "0x002DBA28",
+      "sceGsSyncPath": "0x002DA610"
+    }
+  },
+  {
+    "src": "wait_ready.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-g",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0BA10",
+    "text_end": "0x01B0BCF0",
+    "discovered_code_bytes": 736,
+    "functions": 1,
+    "syms": {
+      "g_cue_done": "0x01B003FC",
+      "g_ready_sent": "0x01B00400",
+      "g_motion_ready": "0x01B00404",
+      "g_target_radius_scale": "0x01B00408",
+      "g_scan_success": "0x01B00340",
+      "g_scene_started": "0x01B00344",
+      "g_effect_id": "0x01B0045C",
+      "g_before_wot_hook_id": "0x01B00460",
+      "g_target_ids": "0x01B00464",
+      "g_target_count": "0x01B00468",
+      "g_target_chrs": "0x01B00470",
+      "g_target_weapon_chrs": "0x01B00338",
+      "scan_before_wot_draw_cb": "0x01B0AFF8",
+      "g_target_center_pos": "0x01B0A780",
+      "g_target_neg_z_dir": "0x01B0A790",
+      "g_target_thickness": "0x01B0A7A0",
+      "g_target_height": "0x01B0A7A4",
+      "g_target_diagonal_scaled": "0x01B0E8E0",
+      "scan_set_party_visible": "0x01B0ACA0",
+      "sqrt": "0x002E9290"
+    }
+  },
+  {
+    "src": "layered_blur.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-g",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0C268",
+    "text_end": "0x01B0C3F0",
+    "discovered_code_bytes": 392,
+    "functions": 1,
+    "syms": {
+      "g_fb_capture_packet": "0x01B05630",
+      "g_blur_offset_rects": "0x01B00410",
+      "g_blur_packets": "0x01B00630",
+      "scan_dma_capture_fb_half": "0x01B0E250",
+      "scan_dma_blend_half_to_fb": "0x01B0E490",
+      "func_00103788": "0x00103788",
+      "func_002B2730": "0x002B2730"
+    }
+  },
+  {
+    "src": "capture_half_frame.c",
+    "containers": [
+      9064
+    ],
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ],
+    "text_start": "0x01B0E250",
+    "text_end": "0x01B0E490",
+    "discovered_code_bytes": 576,
+    "functions": 1,
+    "syms": {
+      "D_006F2CE0": "0x006F2CE0",
+      "func_002DB6D8": "0x002DB6D8",
+      "func_002F8660": "0x002F8660",
+      "func_002DBA28": "0x002DBA28",
+      "sceGsSyncPath": "0x002DA610"
+    }
+  },
+  {
+    "src": "update_reticle.c",
+    "containers": [
+      9064
+    ],
+    "text_start": "0x01B0B498",
+    "text_end": "0x01B0B6F4",
+    "discovered_code_bytes": 604,
+    "functions": 1,
+    "syms": {
+      "g_scan_parts": "0x01B00530",
+      "g_reticle_part0_z": "0x01B003F8",
+      "g_scan_reticle_tt_scene": "0x01B0A7C0",
+      "g_reticle_part1_z": "0x01B003F0",
+      "g_reticle_part1_z_speed": "0x01B003F4",
+      "g_particle_heap_mgr": "0x01B004F8"
+    },
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ]
+  },
+  {
+    "src": "before_draw.c",
+    "containers": [
+      9064
+    ],
+    "text_start": "0x01B0AFF8",
+    "text_end": "0x01B0B0D4",
+    "discovered_code_bytes": 220,
+    "functions": 1,
+    "syms": {
+      "g_ppp_packet_buf": "0x01B00454",
+      "timed_effect_ring_update": "0x01B0CA58",
+      "g_scan_blur_tt_scene": "0x01B0A9E0",
+      "g_blur_alpha": "0x01B00348",
+      "g_effect_oef2": "0x01B004EC",
+      "g_scan_ring_part_tt_scene": "0x01B0A8D0",
+      "g_scan_reticle_tt_scene": "0x01B0A7C0",
+      "g_scan_libra_tt_scene": "0x01B0AAF0"
+    },
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ]
+  },
+  {
+    "src": "update_blur_layer.c",
+    "containers": [
+      9064
+    ],
+    "text_start": "0x01B0AD18",
+    "text_end": "0x01B0AD88",
+    "discovered_code_bytes": 112,
+    "functions": 1,
+    "syms": {
+      "g_scan_blur_tt_scene": "0x01B0A9E0",
+      "g_blur_stop_layer": "0x01B0A7B0"
+    },
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ]
+  },
+  {
+    "src": "init_reticle.c",
+    "containers": [
+      9064
+    ],
+    "text_start": "0x01B0B3B0",
+    "text_end": "0x01B0B494",
+    "discovered_code_bytes": 228,
+    "functions": 1,
+    "syms": {
+      "g_scan_parts": "0x01B00530",
+      "g_particle_cfg": "0x01B004F4",
+      "g_particle_heap_mgr": "0x01B004F8"
+    },
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ]
+  },
+  {
+    "src": "init_scene.c",
+    "containers": [
+      9064
+    ],
+    "text_start": "0x01B0B728",
+    "text_end": "0x01B0BA00",
+    "discovered_code_bytes": 728,
+    "functions": 1,
+    "syms": {
+      "g_work_mem": "0x01B72620",
+      "g_effect_oef2": "0x01B004EC",
+      "g_effect_oef2_data": "0x01B10610",
+      "g_particle_heap_buf": "0x01B00450",
+      "g_effect_id": "0x01B0045C",
+      "g_sound_cue_0": "0x01B004F0",
+      "g_unused_work_block": "0x01B00458",
+      "g_particle_cfg": "0x01B004F4",
+      "g_ppp_packet_buf": "0x01B00454",
+      "g_target_count": "0x01B00468",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_particle_heap_mgr": "0x01B004F8",
+      "g_target_ids": "0x01B00464",
+      "g_scan_reticle_tt_scene": "0x01B0A7C0",
+      "g_scan_reticle_effect_timeline": "0x01B00358",
+      "timed_effect_ring_init_quiet": "0x01B0C9D8",
+      "g_scan_ring_part_tt_scene": "0x01B0A8D0",
+      "g_scan_ring_part_effect_timeline": "0x01B00370",
+      "g_scan_blur_tt_scene": "0x01B0A9E0",
+      "g_scan_blur_effect_timeline": "0x01B00388",
+      "g_scan_libra_tt_scene": "0x01B0AAF0",
+      "g_scan_libra_effect_timeline": "0x01B003D0",
+      "g_blur_stop_layer": "0x01B0A7B0",
+      "g_target_chrs": "0x01B00470",
+      "g_target_weapon_chrs": "0x01B00338",
+      "g_saved_focus_0": "0x01B0A7A8",
+      "g_saved_focus_1": "0x01B0A7AC",
+      "g_scan_success": "0x01B00340"
+    },
+    "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay/"
+    ]
+  }
+]

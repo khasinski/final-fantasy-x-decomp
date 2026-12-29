@@ -5,7 +5,7 @@
     ],
     "discovered_code_bytes": 2084,
     "functions": 12,
-    "src": "ovl_09528_scene0.c",
+    "src": "scene.c",
     "syms": {
       "g_particle_prop_ops": "0x01B00040",
       "g_effect_timeline": "0x01B00450",
@@ -73,7 +73,7 @@
     ],
     "discovered_code_bytes": 1044,
     "functions": 12,
-    "src": "ovl_09528_tail.c",
+    "src": "timed_ring.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00400": "0x01B00400",

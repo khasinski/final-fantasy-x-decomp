@@ -1,0 +1,41 @@
+#include "effect_types.h"
+#include "effect_api.h"
+#include "simple_particle.h"
+/* 09286 particle pool init & alloc (288 B, 2 funcs). */
+
+extern SimpleParticle *g_simple_particle_pool;
+extern int g_simple_particle_next_index;
+extern int g_simple_particle_pool_size;
+extern int g_part_unk;
+
+extern void simple_particle_pool_update(P8Task *);
+
+void *simple_particle_pool_init(void *arg, int count)
+{
+    SimpleParticle *buf = arg;
+#include "simple_particle_pool_init.inc.c"
+}
+
+void *simple_particle_pool_alloc(void)
+{
+    int i;
+    int idx = g_simple_particle_next_index;
+
+    for (i = 0; i < g_simple_particle_pool_size; i++) {
+        SimpleParticle *p = &g_simple_particle_pool[idx];
+        idx++;
+        if (idx >= g_simple_particle_pool_size) {
+            idx = 0;
+        }
+        if (!p->active) {
+            p->active = 1;
+            p->shape.startColor.packed = 0x80808080;
+            p->shape.colorFrame = 0;
+            p->shape.endColor.packed = 0x80808080;
+            g_simple_particle_next_index = idx;
+            p->flags = 0;
+            return p;
+        }
+    }
+    return 0;
+}

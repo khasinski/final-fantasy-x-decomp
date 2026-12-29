@@ -1,0 +1,83 @@
+[
+  {
+    "src": "effect_runtime.c",
+    "containers": [
+      9651
+    ],
+    "text_start": "0x01B00B48",
+    "text_end": "0x01B01588",
+    "functions": 18,
+    "discovered_code_bytes": 2320,
+    "syms": {
+      "g_opus_ovl_callbacks": "0x01B00000",
+      "g_particle_slots": "0x01B0ABA0",
+      "g_particle_slot_keys": "0x01B0AAA0",
+      "g_particle_cfgs": "0x01B0A8A0",
+      "g_particle_heap_mgr": "0x01B0CBA0",
+      "g_msg_packet_mem_err": "0x01B0A858",
+      "g_msg_no_free_slot": "0x01B0A888",
+      "g_saved_particle_cfgs": "0x01B0A9A0",
+      "g_part_pointers": "0x01B00970",
+      "D_01B00918": "0x01B00918",
+      "opus_ovl_boot_with_bank": "0x01B01588",
+      "opus_ovl_part_init_slot": "0x01B01660"
+    }
+  },
+  {
+    "src": "particle_slot.c",
+    "containers": [
+      9651
+    ],
+    "text_start": "0x01B01660",
+    "text_end": "0x01B016F8",
+    "functions": 1,
+    "discovered_code_bytes": 152,
+    "syms": {
+      "g_opus_ovl_callbacks": "0x01B00000",
+      "g_particle_slots": "0x01B0ABA0",
+      "g_particle_slot_keys": "0x01B0AAA0",
+      "g_particle_cfgs": "0x01B0A8A0",
+      "g_particle_heap_mgr": "0x01B0CBA0",
+      "g_msg_packet_mem_err": "0x01B0A858",
+      "g_msg_no_free_slot": "0x01B0A888",
+      "g_saved_particle_cfgs": "0x01B0A9A0",
+      "D_01B00970": "0x01B00970",
+      "g_particle_prop_ops_tbl": "0x01B00918",
+      "opus_ovl_init": "0x01B00B48",
+      "opus_ovl_shutdown": "0x01B00C70",
+      "func_01B00CC0": "0x01B00CC0",
+      "opus_ovl_run_before": "0x01B00CC8",
+      "opus_ovl_run_after": "0x01B00D78",
+      "func_01B00E78": "0x01B00E78",
+      "opus_ovl_run_post": "0x01B00E80",
+      "opus_ovl_part_start": "0x01B00EE8",
+      "opus_ovl_part_run": "0x01B01080",
+      "opus_ovl_part_push_cfgs": "0x01B01120",
+      "opus_ovl_part_pop_cfgs": "0x01B01160",
+      "opus_ovl_part_reset_all": "0x01B011A0",
+      "opus_ovl_part_free": "0x01B01260",
+      "opus_ovl_part_unload_oef2": "0x01B012D8",
+      "opus_ovl_part_init_heap": "0x01B01380",
+      "opus_ovl_part_bind_data": "0x01B013E8",
+      "func_01B01500": "0x01B01500",
+      "opus_ovl_part_find_cfg": "0x01B01508",
+      "opus_ovl_boot_with_bank": "0x01B01588"
+    }
+  },
+  {
+    "src": "bank_init.c",
+    "containers": [
+      9651
+    ],
+    "text_start": "0x01B01588",
+    "text_end": "0x01B0165C",
+    "functions": 1,
+    "discovered_code_bytes": 212,
+    "syms": {
+      "g_work_mem": "0x01C394F0",
+      "g_effect_oef2": "0x01B0D200",
+      "g_tex_data_oef2": "0x01B787B0",
+      "opus_ovl_init": "0x01B00B48"
+    }
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9751
+    ],
+    "text_start": "0x01B00698",
+    "text_end": "0x01B00F08",
+    "discovered_code_bytes": 2132,
+    "functions": 14,
+    "syms": {
+      "g_particle_prop_ops": "0x01B00040",
+      "g_cue_done": "0x01B00680",
+      "g_ready_sent": "0x01B00684",
+      "g_motion_ready": "0x01B00688",
+      "g_effect_id": "0x01B00F40",
+      "g_sound_cue_0": "0x01B00F44",
+      "g_particle_heap_mgr": "0x01B00F48",
+      "g_particle_heap_mem": "0x01B00F80",
+      "g_ppp_packet_mem": "0x01C00F80",
+      "g_attached_parts": "0x01D00F80",
+      "g_effect_frame": "0x01D01780",
+      "g_caster_id": "0x01D01784",
+      "g_caster_actor": "0x01D01788",
+      "g_particle_cfg_data": "0x01D017B0",
+      "g_effect_oef2_data": "0x01D12B90"
+    }
+  }
+]

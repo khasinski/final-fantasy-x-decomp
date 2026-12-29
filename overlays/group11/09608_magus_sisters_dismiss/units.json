@@ -1,0 +1,68 @@
+[
+  {
+    "src": "scene_init.c",
+    "containers": [
+      9608
+    ],
+    "text_start": "0x01B008D8",
+    "text_end": "0x01B00C60",
+    "functions": 1,
+    "discovered_code_bytes": 904,
+    "syms": {
+      "effect_target_get_chr_id": "0x01B00F00",
+      "effect_target_get_yaw": "0x01B01028",
+      "effect_target_get_pos": "0x01B01150",
+      "effect_target_is_party": "0x01B01B50",
+      "effect_target_set_transparent": "0x01B02330",
+      "effect_motion_seq_init": "0x01B02B38",
+      "effect_se_play": "0x01B03118",
+      "effect_task_alloc": "0x01B03710",
+      "effect_task_enqueue": "0x01B038D8",
+      "particle_mgr_init": "0x01B03998",
+      "particle_mgr_start": "0x01B03A70",
+      "g_motion_seqs": "0x01B04568",
+      "g_hide_countdowns": "0x01B045C8",
+      "g_work_mem": "0x01B39900",
+      "g_effect_oef2_data": "0x01B0A130",
+      "g_particle_prop_ops": "0x01B00050",
+      "g_withdraw_motion_cmds": "0x01B00498",
+      "party_withdraw_main_task": "0x01B00C60",
+      "g_particle_mgr": "0x01B045D8",
+      "g_targets": "0x01B004E0",
+      "g_particle_heap_buf": "0x01B04AE0",
+      "g_ppp_packet_buf": "0x01B04AE4",
+      "g_target0_particle": "0x01B04620",
+      "g_caster_particles": "0x01B04750",
+      "g_target1_particle": "0x01B049B0",
+      "g_withdraw_target_ids": "0x01B00040",
+      "g_hide_delay_frames": "0x01B00488"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  },
+  {
+    "src": "withdrawal.c",
+    "containers": [
+      9608
+    ],
+    "text_start": "0x01B00C60",
+    "text_end": "0x01B00D8C",
+    "functions": 1,
+    "discovered_code_bytes": 300,
+    "syms": {
+      "g_withdraw_target_ids": "0x01B00040",
+      "effect_task_terminate_after_delay": "0x01B008B8",
+      "g_motion_seqs": "0x01B04568",
+      "g_hide_countdowns": "0x01B045C8",
+      "g_particle_mgr": "0x01B045D8",
+      "g_ppp_packet_buf": "0x01B04AE4",
+      "effect_target_set_visible": "0x01B01E18",
+      "effect_motion_seq_update": "0x01B02BF0",
+      "particle_mgr_update": "0x01B03B50"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  }
+]

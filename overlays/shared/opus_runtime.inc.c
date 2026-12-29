@@ -1,7 +1,7 @@
 #define V6_SHARED_POOL
 #include "ffx/particle_step.h"
 #include "particle_bindings.h"
-#include "v6_runtime.h"
+#include "opus_runtime.h"
 
 #ifdef FFX_EFFECT_QUIET_RUNTIME
 #define V6_RT0_PRINT(message) ((void)0)

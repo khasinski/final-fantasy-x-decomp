@@ -1,0 +1,72 @@
+[
+  {
+    "src": "scene_init.c",
+    "containers": [
+      9519
+    ],
+    "text_start": "0x01B00A20",
+    "text_end": "0x01B00BAC",
+    "functions": 1,
+    "discovered_code_bytes": 396,
+    "syms": {
+      "effect_motion_particles_wait_done_task": "0x01B00BB0",
+      "effect_target_get_yaw": "0x01B00ED8",
+      "effect_motion_seq_init": "0x01B029E8",
+      "effect_set_map_color_mod": "0x01B02E30",
+      "effect_task_alloc": "0x01B035C0",
+      "effect_task_enqueue": "0x01B03788",
+      "particle_mgr_init": "0x01B03848",
+      "particle_mgr_start": "0x01B03920",
+      "effect_screen_fade_gray_start": "0x01B04CF0",
+      "effect_sound_follower_start": "0x01B04F28",
+      "g_ovl_buf": "0x01B55380",
+      "g_gravija_particle": "0x01B051E0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_caster_sound_cmds": "0x01B005B8",
+      "g_caster_motion_cmds": "0x01B005D0",
+      "effect_apply_damage_all": "0x01B03EC0",
+      "g_motion_seq": "0x01B05098",
+      "g_screen_fades": "0x01B050C0",
+      "g_ovl_mgr": "0x01B051A0",
+      "g_caster_sound_follower": "0x01B05140",
+      "g_particle_heap_buf": "0x01B05310",
+      "g_ppp_packet_buf": "0x01B05314",
+      "g_ovl_res": "0x01B0A770"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9519,
+        "text_start": "0x01B00A20",
+        "text_end": "0x01B00BAC",
+        "syms": {
+          "effect_motion_particles_wait_done_task": "0x01B00BB0",
+          "effect_target_get_yaw": "0x01B00ED8",
+          "effect_motion_seq_init": "0x01B029E8",
+          "effect_set_map_color_mod": "0x01B02E30",
+          "effect_task_alloc": "0x01B035C0",
+          "effect_task_enqueue": "0x01B03788",
+          "particle_mgr_init": "0x01B03848",
+          "particle_mgr_start": "0x01B03920",
+          "effect_screen_fade_gray_start": "0x01B04CF0",
+          "effect_sound_follower_start": "0x01B04F28",
+          "g_ovl_buf": "0x01B55380",
+          "g_gravija_particle": "0x01B051E0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_caster_sound_cmds": "0x01B005B8",
+          "g_caster_motion_cmds": "0x01B005D0",
+          "effect_apply_damage_all": "0x01B03EC0",
+          "g_motion_seq": "0x01B05098",
+          "g_screen_fades": "0x01B050C0",
+          "g_ovl_mgr": "0x01B051A0",
+          "g_caster_sound_follower": "0x01B05140",
+          "g_particle_heap_buf": "0x01B05310",
+          "g_ppp_packet_buf": "0x01B05314",
+          "g_ovl_res": "0x01B0A770"
+        }
+      }
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 #ifndef OVL_9141_TYPES_H
 #define OVL_9141_TYPES_H
 
-#include "p6_overlay.h"
+#include "ego_runtime.h"
 
 /* A one-particle spell. Water, Watera and underwater Fira allocate the
  * scale first. Firaga and Waterga allocate the position first. The update

@@ -4,7 +4,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09127 (shared by 9127, 9130, 9131)
  * .text: 0x01B01770..0x01B019E4 (1 function, 628B).
  */
-#include "ego_objects.h"
+#include "shared/ego_objects.h"
 #include "shared/elemental_spell.h"
 #include "scene_globals.h"
 

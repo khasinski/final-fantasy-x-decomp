@@ -1,10 +1,10 @@
 #ifndef OVL_09434_SCENE_H
 #define OVL_09434_SCENE_H
 
-#include "p8_types.h"
-#include "p8_effects.h"
-#include "p8_hit_effect.h"
-#include "color_track.h"
+#include "shared/effect_types.h"
+#include "shared/sound_and_fade.h"
+#include "shared/hit_sound.h"
+#include "shared/color_track.h"
 
 /* Work memory of the Spiral Cut scene. */
 typedef struct {

@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09335_0988.c",
+    "src": "pre_update.c",
     "containers": [
       9335
     ],
@@ -13,7 +13,7 @@
     }
   },
   {
-    "src": "ovl_09335_0b40.c",
+    "src": "post_update.c",
     "containers": [
       9335
     ],
@@ -29,7 +29,7 @@
     }
   },
   {
-    "src": "ovl_09335_0e58.c",
+    "src": "particle_reset.c",
     "containers": [
       9335
     ],
@@ -45,7 +45,7 @@
     }
   },
   {
-    "src": "ovl_09335_1240.c",
+    "src": "boot.c",
     "containers": [
       9335
     ],
@@ -64,7 +64,7 @@
     }
   },
   {
-    "src": "ovl_09335_38b0.c",
+    "src": "ring_wave.c",
     "containers": [
       9335
     ],
@@ -77,7 +77,7 @@
     }
   },
   {
-    "src": "ovl_09335_7d70.c",
+    "src": "arc_command.c",
     "containers": [
       9335
     ],
@@ -91,7 +91,7 @@
     }
   },
   {
-    "src": "ovl_09335_5b40.c",
+    "src": "band_spawn.c",
     "containers": [
       9335
     ],
@@ -104,7 +104,7 @@
     }
   },
   {
-    "src": "ovl_09335_draw_arcs.c",
+    "src": "arc_draw.c",
     "containers": [
       9335
     ],
@@ -115,7 +115,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09335_ringmesh.c",
+    "src": "ring_mesh.c",
     "containers": [
       9335
     ],
@@ -134,7 +134,7 @@
     ]
   },
   {
-    "src": "ovl_09335_p1_2fe0.c",
+    "src": "mesh_height_fade.c",
     "containers": [
       9335
     ],
@@ -157,7 +157,7 @@
     ]
   },
   {
-    "src": "ovl_09335_p1_4750.c",
+    "src": "mesh_reflection_fog.c",
     "containers": [
       9335
     ],
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "src": "ovl_09335_p1_4ee0.c",
+    "src": "mesh_reflection.c",
     "containers": [
       9335
     ],
@@ -195,7 +195,7 @@
     ]
   },
   {
-    "src": "ovl_09335_p1_5e50.c",
+    "src": "mesh_band.c",
     "containers": [
       9335
     ],
@@ -214,7 +214,7 @@
     ]
   },
   {
-    "src": "ovl_09335_p1_73a8.c",
+    "src": "mesh_dissolve.c",
     "containers": [
       9335
     ],

@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09530_normalize.c",
+    "src": "debug_output.c",
     "containers": [
       9530
     ],
@@ -11,7 +11,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09530_more200_ring.c",
+    "src": "timed_ring.c",
     "containers": [
       9530
     ],
@@ -27,7 +27,7 @@
     }
   },
   {
-    "src": "ovl_09530_main.c",
+    "src": "scene.c",
     "containers": [
       9530
     ],

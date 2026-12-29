@@ -1,4 +1,4 @@
-#include "ovl_resident.h"
+#include "resident_api.h"
 /* Shared 09062-family effect ready gate (148 B, 160 containers, zero debt). */
 
 extern void fn_ovl_init(void);

@@ -1,0 +1,68 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9226
+    ],
+    "text_start": "0x01B009B8",
+    "text_end": "0x01B00B60",
+    "functions": 1,
+    "discovered_code_bytes": 424,
+    "syms": {
+      "effect_script_particles_poll": "0x01B00B60",
+      "effect_target_get_pos": "0x01B00FA0",
+      "effect_targets_get_center_pos": "0x01B015E8",
+      "effect_motion_seq_init": "0x01B02988",
+      "effect_sound_seq_init": "0x01B03048",
+      "effect_task_alloc": "0x01B03560",
+      "effect_task_enqueue": "0x01B03728",
+      "particle_mgr_init": "0x01B037E8",
+      "particle_mgr_start": "0x01B038C0",
+      "vec3_dir_to_pitch_yaw": "0x01B045F0",
+      "g_ovl_buf": "0x01B72780",
+      "g_target_center_particle": "0x01B04CC0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_sound_cmds": "0x01B00540",
+      "g_caster_motion_cmds": "0x01B00568",
+      "effect_apply_damage_all": "0x01B03E60",
+      "g_caster_motion_seq": "0x01B04C58",
+      "g_ovl_mgr": "0x01B04C78",
+      "g_particle_heap_buf": "0x01B04DF0",
+      "g_ppp_packet_buf": "0x01B04DF4",
+      "g_ovl_res": "0x01B0A4C0"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9226,
+        "text_start": "0x01B009B8",
+        "text_end": "0x01B00B60",
+        "syms": {
+          "effect_script_particles_poll": "0x01B00B60",
+          "effect_target_get_pos": "0x01B00FA0",
+          "effect_targets_get_center_pos": "0x01B015E8",
+          "effect_motion_seq_init": "0x01B02988",
+          "effect_sound_seq_init": "0x01B03048",
+          "effect_task_alloc": "0x01B03560",
+          "effect_task_enqueue": "0x01B03728",
+          "particle_mgr_init": "0x01B037E8",
+          "particle_mgr_start": "0x01B038C0",
+          "vec3_dir_to_pitch_yaw": "0x01B045F0",
+          "g_ovl_buf": "0x01B72780",
+          "g_target_center_particle": "0x01B04CC0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_sound_cmds": "0x01B00540",
+          "g_caster_motion_cmds": "0x01B00568",
+          "effect_apply_damage_all": "0x01B03E60",
+          "g_caster_motion_seq": "0x01B04C58",
+          "g_ovl_mgr": "0x01B04C78",
+          "g_particle_heap_buf": "0x01B04DF0",
+          "g_ppp_packet_buf": "0x01B04DF4",
+          "g_ovl_res": "0x01B0A4C0"
+        }
+      }
+    ]
+  }
+]

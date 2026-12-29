@@ -1,7 +1,7 @@
 #include "common.h"
 
-#include "ovl_resident.h"
-#include "clip_vert.h"
+#include "shared/resident_api.h"
+#include "shared/clip_vert.h"
 
 typedef unsigned long u64;
 
@@ -54,7 +54,7 @@ void debug_print_vec4_array(float (*m)[4], int n)
 }
 
 #define SPLINE_INIT_LINE debug_spline_init_linear
-#include "spline_line.inc.c"
+#include "shared/spline_line.inc.c"
 #undef SPLINE_INIT_LINE
 
 #define SHARED_FN debug_spline_editor_update

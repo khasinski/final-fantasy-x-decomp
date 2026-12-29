@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09715_0808.c",
+    "src": "../../shared/screen_scene.c",
     "containers": [
       9715,
       9757
@@ -80,7 +80,7 @@
     ]
   },
   {
-    "src": "ovl_09715_0920.c",
+    "src": "../../shared/white_flash.c",
     "containers": [
       9715,
       9757
@@ -99,7 +99,7 @@
     ]
   },
   {
-    "src": "ovl_09715_0b20.c",
+    "src": "../../shared/flash_callbacks.c",
     "containers": [
       9715,
       9757

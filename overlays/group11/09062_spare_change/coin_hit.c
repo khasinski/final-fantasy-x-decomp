@@ -1,7 +1,7 @@
 #include "coin_motion.h"
-#include "p8_api.h"
-#include "p8_math.h"
-#include "ovl_resident.h"
+#include "shared/effect_api.h"
+#include "shared/effect_interpolation.h"
+#include "shared/resident_api.h"
 
 extern u8 g_coin_hit_sound_seq[];
 extern u8 g_effect_oef2_data[];

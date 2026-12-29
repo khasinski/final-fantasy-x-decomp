@@ -2,8 +2,8 @@
  * that the event script has bound and starts a scene script: two particle groups on attach point 2 of the actor, then
  * small particles from four other attach points at two moments of its motion, one group at the origin of the scene
  * and one on the ground under the actor. It ends when the particles are done. */
-#include "effect_script.h"
-#include "p8_particle_setup.h"
+#include "shared/effect_script.h"
+#include "shared/particle_config.h"
 
 extern u8 g_work_mem[];
 extern int g_effect_id;

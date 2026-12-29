@@ -1,8 +1,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09237 (part 3)
  * Load base: 0x01B00000, .text: 0x01B010F0..0x01B012C0 (4 functions)
  */
-#include "rcef_overlay.h"
-#include "rcef_seq.h"
+#include "shared/rcef_overlay.h"
+#include "shared/rcef_seq.h"
 #include "ffx/funcs_battle.h"
 
 extern int g_particle_prop_ops_tbl[];

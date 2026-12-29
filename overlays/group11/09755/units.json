@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09755_helpers.c",
+    "src": "../../shared/quiet_ring_and_axis.c",
     "containers": [
       9755
     ],
@@ -18,7 +18,7 @@
     ],
     "discovered_code_bytes": 1848,
     "functions": 13,
-    "src": "ovl_09755_main.c",
+    "src": "../../shared/billboard.c",
     "syms": {
       "D_006A3924": "0x006A3924",
       "D_006A3930": "0x006A3930",

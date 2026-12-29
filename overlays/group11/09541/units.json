@@ -5,7 +5,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09541_simple0.c",
+    "src": "flash.c",
     "syms": {
       "g_cue_done": "0x01B003BC",
       "g_ready_sent": "0x01B003C0",
@@ -29,7 +29,7 @@
     ],
     "discovered_code_bytes": 188,
     "functions": 2,
-    "src": "ovl_09541_simple1.c",
+    "src": "../../shared/timed_ready_poll.c",
     "syms": {
       "g_cue_done": "0x01B003BC",
       "g_ready_sent": "0x01B003C0",
@@ -94,7 +94,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "ovl_09541_simple2.c",
+    "src": "../../shared/spatial_optional_callbacks.c",
     "syms": {
       "g_cue_done": "0x01B003BC",
       "g_ready_sent": "0x01B003C0",
@@ -149,7 +149,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "ovl_09541_simple3.c",
+    "src": "../../shared/light_stubs.c",
     "syms": {
       "g_cue_done": "0x01B003BC",
       "g_ready_sent": "0x01B003C0",
@@ -197,7 +197,7 @@
     ]
   },
   {
-    "src": "ovl_09541_helpers.c",
+    "src": "debug_transform.c",
     "containers": [
       9541
     ],
@@ -212,7 +212,7 @@
     }
   },
   {
-    "src": "ovl_09541_open_05e8.c",
+    "src": "light_particles.c",
     "containers": [
       9541
     ],
@@ -243,7 +243,7 @@
     }
   },
   {
-    "src": "ovl_09541_open_09a0.c",
+    "src": "scene_init.c",
     "containers": [
       9541
     ],
@@ -277,7 +277,7 @@
     }
   },
   {
-    "src": "ovl_09541_open_0ba0.c",
+    "src": "scene_update.c",
     "containers": [
       9541
     ],
@@ -306,7 +306,7 @@
     }
   },
   {
-    "src": "ovl_09541_shared_1448.c",
+    "src": "../../shared/pad_transform.c",
     "containers": [
       9541,
       9685,
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "src": "ovl_09541_shared_1958.c",
+    "src": "../../shared/packet_debug_lines.c",
     "containers": [
       9541,
       9685,
@@ -580,7 +580,7 @@
     ]
   },
   {
-    "src": "ovl_09541_shared_1fa8.c",
+    "src": "../../shared/spatial_debug_vectors.c",
     "containers": [
       9541,
       9685,

@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09427_4ec0.c",
+    "src": "../../shared/camera_state.c",
     "containers": [
       9206,
       9209,
@@ -818,7 +818,7 @@
     ]
   },
   {
-    "src": "ovl_09427_53f0.c",
+    "src": "../../shared/camera_track.c",
     "containers": [
       9206,
       9209,
@@ -2041,7 +2041,7 @@
     "rodata_start": "0x01B06AD0"
   },
   {
-    "src": "ovl_09427_5af0.c",
+    "src": "../../shared/effect_camera_depth_table.c",
     "containers": [
       9206,
       9209,
@@ -2778,7 +2778,7 @@
     ]
   },
   {
-    "src": "ovl_09427_5e58.c",
+    "src": "../../shared/script_motion.c",
     "containers": [
       9206,
       9209,
@@ -3515,7 +3515,7 @@
     ]
   },
   {
-    "src": "ovl_09427_5f80.c",
+    "src": "../../shared/script_visibility.c",
     "containers": [
       9206,
       9209,
@@ -4414,7 +4414,7 @@
     ]
   },
   {
-    "src": "ovl_09427_6198.c",
+    "src": "../../shared/effect_script_camera_tables.c",
     "containers": [
       9206,
       9209,
@@ -5394,7 +5394,7 @@
     ]
   },
   {
-    "src": "ovl_09427_6308.c",
+    "src": "../../shared/script_sound.c",
     "containers": [
       9206,
       9209,
@@ -6455,7 +6455,7 @@
     ]
   },
   {
-    "src": "ovl_09427_6540.c",
+    "src": "../../shared/script_target_bindings.c",
     "containers": [
       9206,
       9209,
@@ -7840,7 +7840,7 @@
     ]
   },
   {
-    "src": "ovl_09427_09d8.c",
+    "src": "scene_init.c",
     "containers": [
       9427
     ],
@@ -7868,7 +7868,7 @@
     ]
   },
   {
-    "src": "ovl_09427_0b08.c",
+    "src": "crack_start.c",
     "containers": [
       9427
     ],

@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09702_scene.c",
+    "src": "../../shared/pyrefly_scene.c",
     "containers": [
       9702
     ],
@@ -44,7 +44,7 @@
     }
   },
   {
-    "src": "ovl_09702_ring.c",
+    "src": "../../shared/pyrefly_timed_ring.c",
     "containers": [
       9702
     ],
@@ -84,7 +84,7 @@
     }
   },
   {
-    "src": "ovl_09702_math.c",
+    "src": "vector_debug.c",
     "containers": [
       9702
     ],

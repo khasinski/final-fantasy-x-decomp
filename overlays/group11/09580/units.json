@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09580_next_b_helpers.c",
+    "src": "ring_and_axis.c",
     "containers": [
       9580
     ],
@@ -15,7 +15,7 @@
     }
   },
   {
-    "src": "ovl_09580_next_b_particle.c",
+    "src": "pyrefly_lifecycle.c",
     "containers": [
       9580
     ],
@@ -56,7 +56,7 @@
     }
   },
   {
-    "src": "ovl_09580_next_b_scene_b.c",
+    "src": "scene.c",
     "containers": [
       9580
     ],

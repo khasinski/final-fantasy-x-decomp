@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09665_p6_2848.c",
+    "src": "../../shared/waterfall_strike.c",
     "containers": [
       9458,
       9544,
@@ -88,7 +88,7 @@
     ]
   },
   {
-    "src": "ovl_09665_2990.c",
+    "src": "strike_start.c",
     "containers": [
       9665
     ],

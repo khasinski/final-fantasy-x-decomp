@@ -1,12 +1,12 @@
 /* Effect 09120 (Fire): loads the particle, texture and sound data and starts the scene. fire_burst_task
  * (shared/fire_burst.c) then shows four bursts of fire at random places around the first target, 0, 0.3, 0.35 and 0.5
  * seconds after the start. The third and the fourth burst deal the damage. The underwater version is 09121. */
-#include "ego_targets_init.h"
-#include "p8_particle_setup.h"
-#include "particle_runtime.h"
-#include "ego_init.h"
+#include "shared/ego_targets_init.h"
+#include "shared/particle_config.h"
+#include "shared/particle_runtime.h"
+#include "shared/ego_init.h"
 #include "shared/fire_scene.h"
-#include "ovl_resident.h"
+#include "shared/resident_api.h"
 
 extern void *g_packet_buf_start;
 extern u8 g_packet_buf[];

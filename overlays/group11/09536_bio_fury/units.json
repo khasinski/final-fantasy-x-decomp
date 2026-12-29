@@ -1,0 +1,124 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9536
+    ],
+    "text_start": "0x01B00BE0",
+    "text_end": "0x01B00C80",
+    "functions": 1,
+    "discovered_code_bytes": 160,
+    "syms": {
+      "effect_task_terminate_after_delay": "0x01B00890",
+      "effect_motion_seq_update": "0x01B02AE0",
+      "particle_mgr_update": "0x01B03A40",
+      "g_last_target_shade_pulse": "0x01B048B0",
+      "g_caster_motion_seq": "0x01B04808",
+      "g_ovl_mgr": "0x01B048B8",
+      "g_ppp_packet_buf": "0x01B05C04",
+      "g_screen_fade_in_frames_left": "0x01B0489C"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9536,
+        "text_start": "0x01B00BE0",
+        "text_end": "0x01B00C80",
+        "syms": {
+          "effect_task_terminate_after_delay": "0x01B00890",
+          "effect_motion_seq_update": "0x01B02AE0",
+          "particle_mgr_update": "0x01B03A40",
+          "g_last_target_shade_pulse": "0x01B048B0",
+          "g_caster_motion_seq": "0x01B04808",
+          "g_ovl_mgr": "0x01B048B8",
+          "g_ppp_packet_buf": "0x01B05C04",
+          "g_screen_fade_in_frames_left": "0x01B0489C"
+        }
+      }
+    ]
+  },
+  {
+    "src": "scene_init.c",
+    "containers": [
+      9536
+    ],
+    "text_start": "0x01B008B0",
+    "text_end": "0x01B00BDC",
+    "functions": 1,
+    "discovered_code_bytes": 812,
+    "syms": {
+      "bio_fury_main_task": "0x01B00BE0",
+      "effect_target_get_chr_id": "0x01B00DF0",
+      "effect_target_get_yaw": "0x01B00F18",
+      "effect_target_get_pos": "0x01B01040",
+      "effect_target_is_flying": "0x01B01980",
+      "effect_targets_pick_weighted_hits": "0x01B02430",
+      "effect_motion_seq_init": "0x01B02A28",
+      "effect_set_map_color_mod": "0x01B02E70",
+      "effect_sound_seq_init": "0x01B030E8",
+      "effect_task_alloc": "0x01B03600",
+      "effect_task_enqueue": "0x01B037C8",
+      "particle_mgr_init": "0x01B03888",
+      "particle_mgr_start": "0x01B03960",
+      "effect_screen_fade_gray_start": "0x01B04490",
+      "effect_target_shade_pulse_start": "0x01B046C8",
+      "g_ovl_buf": "0x01B56B80",
+      "g_caster_motion_cmds": "0x01B00468",
+      "g_last_target_shade_pulse": "0x01B048B0",
+      "g_ovl_ctx": "0x01B004B8",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_hit_sound_cmds": "0x01B00450",
+      "particle_apply_damage": "0x01B03F20",
+      "g_caster_motion_seq": "0x01B04808",
+      "g_effect_oef2_data": "0x01B0C870",
+      "g_screen_fades": "0x01B04830",
+      "g_ovl_mgr": "0x01B048B8",
+      "g_hit_particles": "0x01B04900",
+      "g_particle_heap_buf": "0x01B05C00",
+      "g_ppp_packet_buf": "0x01B05C04"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9536,
+        "text_start": "0x01B008B0",
+        "text_end": "0x01B00BDC",
+        "syms": {
+          "bio_fury_main_task": "0x01B00BE0",
+          "effect_target_get_chr_id": "0x01B00DF0",
+          "effect_target_get_yaw": "0x01B00F18",
+          "effect_target_get_pos": "0x01B01040",
+          "effect_target_is_flying": "0x01B01980",
+          "effect_targets_pick_weighted_hits": "0x01B02430",
+          "effect_motion_seq_init": "0x01B02A28",
+          "effect_set_map_color_mod": "0x01B02E70",
+          "effect_sound_seq_init": "0x01B030E8",
+          "effect_task_alloc": "0x01B03600",
+          "effect_task_enqueue": "0x01B037C8",
+          "particle_mgr_init": "0x01B03888",
+          "particle_mgr_start": "0x01B03960",
+          "effect_screen_fade_gray_start": "0x01B04490",
+          "effect_target_shade_pulse_start": "0x01B046C8",
+          "g_ovl_buf": "0x01B56B80",
+          "g_caster_motion_cmds": "0x01B00468",
+          "g_last_target_shade_pulse": "0x01B048B0",
+          "g_ovl_ctx": "0x01B004B8",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_hit_sound_cmds": "0x01B00450",
+          "particle_apply_damage": "0x01B03F20",
+          "g_caster_motion_seq": "0x01B04808",
+          "g_effect_oef2_data": "0x01B0C870",
+          "g_screen_fades": "0x01B04830",
+          "g_ovl_mgr": "0x01B048B8",
+          "g_hit_particles": "0x01B04900",
+          "g_particle_heap_buf": "0x01B05C00",
+          "g_ppp_packet_buf": "0x01B05C04"
+        }
+      }
+    ]
+  }
+]

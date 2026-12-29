@@ -5,7 +5,7 @@
     ],
     "discovered_code_bytes": 504,
     "functions": 3,
-    "src": "ovl_09432_01b04d28.c",
+    "src": "shower_start.c",
     "syms": {
       "g_task_tag": "0x01B00B50",
       "ego_spark_shower_task": "0x01B045A8",
@@ -20,7 +20,7 @@
     "text_start": "0x01B04D28"
   },
   {
-    "src": "ovl_09432_42e8.c",
+    "src": "drift_start.c",
     "containers": [
       9432
     ],
@@ -36,7 +36,7 @@
     }
   },
   {
-    "src": "ovl_09432_01b04350.c",
+    "src": "spark_cleanup.c",
     "containers": [
       9432
     ],
@@ -55,7 +55,7 @@
     }
   },
   {
-    "src": "ovl_09432_3ff8.c",
+    "src": "drift.c",
     "containers": [
       9432
     ],
@@ -69,7 +69,7 @@
     }
   },
   {
-    "src": "ovl_09432_4f20.c",
+    "src": "scene.c",
     "containers": [
       9432
     ],
@@ -106,7 +106,7 @@
     }
   },
   {
-    "src": "ovl_09432_45a8.c",
+    "src": "shower.c",
     "containers": [
       9432
     ],
@@ -132,7 +132,7 @@
     }
   },
   {
-    "src": "ovl_09432_4428.c",
+    "src": "spark_spawn.c",
     "containers": [
       9432
     ],

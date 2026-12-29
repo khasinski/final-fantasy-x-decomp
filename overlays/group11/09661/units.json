@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09661_helpers.c",
+    "src": "ring_and_axis.c",
     "containers": [
       9661
     ],
@@ -15,7 +15,7 @@
     }
   },
   {
-    "src": "ovl_09661_scene_a.c",
+    "src": "dissolve.c",
     "containers": [
       9661
     ],
@@ -60,7 +60,7 @@
     }
   },
   {
-    "src": "ovl_09661_scene_b.c",
+    "src": "callbacks.c",
     "containers": [
       9661
     ],

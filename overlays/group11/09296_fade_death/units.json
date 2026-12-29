@@ -1,0 +1,147 @@
+[
+  {
+    "src": "init_scene.c",
+    "containers": [
+      9296
+    ],
+    "text_start": "0x01B00970",
+    "text_end": "0x01B00AA8",
+    "functions": 1,
+    "discovered_code_bytes": 312,
+    "syms": {
+      "death_hide_and_terminate_task": "0x01B00AA8",
+      "effect_target_get_yaw": "0x01B00DF0",
+      "effect_target_get_pos": "0x01B00F18",
+      "effect_motion_seq_init": "0x01B02900",
+      "effect_sound_seq_init": "0x01B02FC0",
+      "effect_task_alloc": "0x01B034D8",
+      "effect_task_enqueue": "0x01B036A0",
+      "particle_mgr_init": "0x01B03760",
+      "particle_mgr_start": "0x01B03838",
+      "g_ovl_buf": "0x01B82B80",
+      "g_caster_particle": "0x01B043A0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_caster_sound_cmds": "0x01B00518",
+      "g_caster_motion_cmds": "0x01B00530",
+      "fade_death_dissolve_cb": "0x01B00B30",
+      "g_caster_motion_seq": "0x01B04338",
+      "g_ovl_mgr": "0x01B04358",
+      "g_particle_heap_buf": "0x01B044D0",
+      "g_ppp_packet_buf": "0x01B044D4",
+      "g_ovl_res": "0x01B098E0"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9296,
+        "text_start": "0x01B00970",
+        "text_end": "0x01B00AA8",
+        "syms": {
+          "death_hide_and_terminate_task": "0x01B00AA8",
+          "effect_target_get_yaw": "0x01B00DF0",
+          "effect_target_get_pos": "0x01B00F18",
+          "effect_motion_seq_init": "0x01B02900",
+          "effect_sound_seq_init": "0x01B02FC0",
+          "effect_task_alloc": "0x01B034D8",
+          "effect_task_enqueue": "0x01B036A0",
+          "particle_mgr_init": "0x01B03760",
+          "particle_mgr_start": "0x01B03838",
+          "g_ovl_buf": "0x01B82B80",
+          "g_caster_particle": "0x01B043A0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_caster_sound_cmds": "0x01B00518",
+          "g_caster_motion_cmds": "0x01B00530",
+          "fade_death_dissolve_cb": "0x01B00B30",
+          "g_caster_motion_seq": "0x01B04338",
+          "g_ovl_mgr": "0x01B04358",
+          "g_particle_heap_buf": "0x01B044D0",
+          "g_ppp_packet_buf": "0x01B044D4",
+          "g_ovl_res": "0x01B098E0"
+        }
+      }
+    ]
+  },
+  {
+    "src": "../../shared/hide_and_terminate.c",
+    "containers": [
+      9296,
+      9362
+    ],
+    "text_start": "0x01B00AA8",
+    "text_end": "0x01B00B30",
+    "functions": 1,
+    "discovered_code_bytes": 136,
+    "syms": {
+      "effect_target_set_visible_appear": "0x01B01C80",
+      "effect_motion_seq_update": "0x01B029B8",
+      "particle_mgr_update": "0x01B03918",
+      "effect_task_terminate_after_delay": "0x01B00950",
+      "g_ovl_cnt": "0x01B044D4",
+      "g_ovl_dat_a": "0x01B04338",
+      "g_ovl_dat_b": "0x01B04358"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9296,
+        "text_start": "0x01B00AA8",
+        "text_end": "0x01B00B30",
+        "syms": {
+          "effect_target_set_visible_appear": "0x01B01C80",
+          "effect_motion_seq_update": "0x01B029B8",
+          "particle_mgr_update": "0x01B03918",
+          "effect_task_terminate_after_delay": "0x01B00950",
+          "g_ovl_cnt": "0x01B044D4",
+          "g_ovl_dat_a": "0x01B04338",
+          "g_ovl_dat_b": "0x01B04358"
+        }
+      },
+      {
+        "cid": 9362,
+        "text_start": "0x01B00B20",
+        "text_end": "0x01B00BA8",
+        "syms": {
+          "effect_target_set_visible_appear": "0x01B01C58",
+          "effect_motion_seq_update": "0x01B02A30",
+          "particle_mgr_update": "0x01B03990",
+          "effect_task_terminate_after_delay": "0x01B00970",
+          "g_ovl_cnt": "0x01B050D4",
+          "g_ovl_dat_a": "0x01B04DA8",
+          "g_ovl_dat_b": "0x01B04E30"
+        }
+      }
+    ]
+  },
+  {
+    "src": "dissolve.c",
+    "containers": [
+      9296
+    ],
+    "text_start": "0x01B00B30",
+    "text_end": "0x01B00B58",
+    "functions": 1,
+    "discovered_code_bytes": 40,
+    "syms": {
+      "effect_target_bindeff_off": "0x01B01A90",
+      "effect_target_set_transparent": "0x01B020F8"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9296,
+        "text_start": "0x01B00B30",
+        "text_end": "0x01B00B58",
+        "syms": {
+          "effect_target_bindeff_off": "0x01B01A90",
+          "effect_target_set_transparent": "0x01B020F8"
+        }
+      }
+    ]
+  }
+]

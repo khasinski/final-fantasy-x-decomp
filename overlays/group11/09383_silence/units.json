@@ -1,0 +1,18 @@
+[
+  {
+    "src": "../../shared/silence_scene.c",
+    "containers": [
+      9383,
+      9410
+    ],
+    "text_start": "0x01B004E0",
+    "text_end": "0x01B00868",
+    "discovered_code_bytes": 856,
+    "functions": 17,
+    "syms": {
+      "g_particle_prop_ops_tbl": "0x01B004A0",
+      "g_particle_heap_mgr": "0x01B004A8",
+      "g_effect_oef2_packet": "0x01B00870"
+    }
+  }
+]

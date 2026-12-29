@@ -1,8 +1,8 @@
 #ifndef FFX_ANIMA_SUMMON_SCENE_H
 #define FFX_ANIMA_SUMMON_SCENE_H
 
-#include "ego_init.h"
-#include "character_node_init.h"
+#include "shared/ego_init.h"
+#include "shared/character_node_init.h"
 
 /* The camera task follows this work area at 0x01B05330. */
 typedef struct AnimaScene {

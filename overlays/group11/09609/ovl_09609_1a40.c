@@ -1,8 +1,0 @@
-#include "common.h"
-#include "externs.h"
-
-extern void TOBtlDrawWakkaLimitWindow(void);
-
-#define LIMIT_WINDOW_DRAW reels_limit_window_draw
-#define LIMIT_WINDOW_EXTRA
-#include "shared/limit_window_draw.inc.c"

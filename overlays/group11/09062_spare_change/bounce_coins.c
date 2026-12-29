@@ -1,6 +1,6 @@
-#include "p8_math.h"
+#include "shared/effect_interpolation.h"
 #include "coin_motion.h"
-#include "ovl_resident.h"
+#include "shared/resident_api.h"
 
 extern void particle_mgr_free(void *, void *);
 

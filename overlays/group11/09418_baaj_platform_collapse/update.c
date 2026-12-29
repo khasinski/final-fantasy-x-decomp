@@ -1,4 +1,4 @@
-#include "p6_overlay.h"
+#include "shared/ego_runtime.h"
 #include "vu0.h"
 
 extern int g_start_state;

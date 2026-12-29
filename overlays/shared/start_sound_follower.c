@@ -1,4 +1,4 @@
-#include "p8_effects.h"
+#include "sound_and_fade.h"
 /* Shared 09193-family follower task spawner (80 B, ~35 containers). */
 
 extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);

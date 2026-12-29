@@ -1,7 +1,7 @@
 #ifndef FFX_SPRITE_BATCH_H
 #define FFX_SPRITE_BATCH_H
 
-#include "sprite_animation.h"
+#include "shared/sprite_animation.h"
 
 typedef struct {
     float previous[4];

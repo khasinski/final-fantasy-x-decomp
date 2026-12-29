@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09360_0cb0.c",
+    "src": "scene.c",
     "containers": [
       9360
     ],
@@ -52,7 +52,7 @@
     }
   },
   {
-    "src": "ovl_09360_10f0.c",
+    "src": "sparks.c",
     "containers": [
       9360
     ],
@@ -74,7 +74,7 @@
     }
   },
   {
-    "src": "ovl_09360_01b01330.c",
+    "src": "burst.c",
     "containers": [
       9360
     ],

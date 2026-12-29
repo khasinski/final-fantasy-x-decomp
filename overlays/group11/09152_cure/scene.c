@@ -2,8 +2,8 @@
  * target gets a particle part and a sound list, each target 15 frames after the one before, and its own result at
  * particle frame 10. The map is not dimmed, unlike in Cura (09154) and Curaga (09156). The effect ends when all
  * particles are finished. */
-#include "p8_particle_setup.h"
-#include "p8_api.h"
+#include "shared/particle_config.h"
+#include "shared/effect_api.h"
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];

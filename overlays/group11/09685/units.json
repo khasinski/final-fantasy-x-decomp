@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09685_next500_b_mathdebug.c",
+    "src": "../../shared/death_vector_debug.c",
     "containers": [
       9685
     ],
@@ -13,7 +13,7 @@
     }
   },
   {
-    "src": "ovl_09685_next500_b_pool1.c",
+    "src": "particle_spawn.c",
     "containers": [
       9685
     ],
@@ -26,7 +26,7 @@
     }
   },
   {
-    "src": "ovl_09685_next500_b_pool2.c",
+    "src": "../../shared/animated_particle_pool.c",
     "containers": [
       9685
     ],
@@ -42,7 +42,7 @@
     }
   },
   {
-    "src": "ovl_09685_next500_b_ring.c",
+    "src": "timed_ring.c",
     "containers": [
       9685
     ],
@@ -58,7 +58,7 @@
     }
   },
   {
-    "src": "ovl_09685_open_11e8.c",
+    "src": "ball_trail.c",
     "containers": [
       9685
     ],
@@ -103,7 +103,7 @@
     }
   },
   {
-    "src": "ovl_09685_open_1778.c",
+    "src": "windows.c",
     "containers": [
       9685
     ],
@@ -153,7 +153,7 @@
     }
   },
   {
-    "src": "ovl_09685_open_2080.c",
+    "src": "init.c",
     "containers": [
       9685
     ],
@@ -196,7 +196,7 @@
     }
   },
   {
-    "src": "ovl_09685_open_2260.c",
+    "src": "scene.c",
     "containers": [
       9685
     ],

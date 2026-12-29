@@ -1,0 +1,150 @@
+[
+  {
+    "src": "../../shared/spiral_cut_scene_init.c",
+    "containers": [
+      9491,
+      9434
+    ],
+    "text_start": "0x01B00C48",
+    "text_end": "0x01B00D34",
+    "functions": 1,
+    "discovered_code_bytes": 236,
+    "syms": {
+      "g_heap_buf": "0x01BC60C0",
+      "g_ppp_packet_buf": "0x01B0750C",
+      "g_scene_work": "0x01B07590",
+      "g_flag0": "0x01B07508",
+      "g_mgr": "0x01B074C8",
+      "g_res_data": "0x01B0D140",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_scene_script": "0x01B07510",
+      "g_seq_tbl": "0x01B006C8",
+      "particle_mgr_init": "0x01B03E90",
+      "spiral_cut_init_state": "0x01B00E28",
+      "effect_script_start": "0x01B06E48",
+      "effect_set_map_color_mod": "0x01B03478",
+      "effect_task_alloc": "0x01B03C08",
+      "effect_task_enqueue": "0x01B03DD0",
+      "spiral_cut_script_task": "0x01B00D38",
+      "spiral_cut_particle_task": "0x01B00DC0"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9491,
+        "text_start": "0x01B00C48",
+        "text_end": "0x01B00D34",
+        "syms": {
+          "g_heap_buf": "0x01BC60C0",
+          "g_ppp_packet_buf": "0x01B0750C",
+          "g_scene_work": "0x01B07590",
+          "g_flag0": "0x01B07508",
+          "g_mgr": "0x01B074C8",
+          "g_res_data": "0x01B0D140",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_scene_script": "0x01B07510",
+          "g_seq_tbl": "0x01B006C8",
+          "particle_mgr_init": "0x01B03E90",
+          "spiral_cut_init_state": "0x01B00E28",
+          "effect_script_start": "0x01B06E48",
+          "effect_set_map_color_mod": "0x01B03478",
+          "effect_task_alloc": "0x01B03C08",
+          "effect_task_enqueue": "0x01B03DD0",
+          "spiral_cut_script_task": "0x01B00D38",
+          "spiral_cut_particle_task": "0x01B00DC0"
+        }
+      },
+      {
+        "cid": 9434,
+        "text_start": "0x01B00C48",
+        "text_end": "0x01B00D34",
+        "syms": {
+          "g_heap_buf": "0x01BC6780",
+          "g_ppp_packet_buf": "0x01B07784",
+          "g_scene_work": "0x01B07808",
+          "g_flag0": "0x01B07780",
+          "g_mgr": "0x01B07740",
+          "g_res_data": "0x01B0D790",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_scene_script": "0x01B07788",
+          "g_seq_tbl": "0x01B006D8",
+          "particle_mgr_init": "0x01B04100",
+          "spiral_cut_init_state": "0x01B00E28",
+          "effect_script_start": "0x01B070B8",
+          "effect_set_map_color_mod": "0x01B036E8",
+          "effect_task_alloc": "0x01B03E78",
+          "effect_task_enqueue": "0x01B04040",
+          "spiral_cut_script_task": "0x01B00D38",
+          "spiral_cut_particle_task": "0x01B00DC0"
+        }
+      }
+    ]
+  },
+  {
+    "src": "script.c",
+    "containers": [
+      9491
+    ],
+    "text_start": "0x01B00D38",
+    "text_end": "0x01B00ED0",
+    "functions": 3,
+    "discovered_code_bytes": 404,
+    "syms": {
+      "g_scene_work": "0x01B07590",
+      "g_scene_script": "0x01B07510",
+      "g_caster_motion_seq": "0x01B07570",
+      "g_mgr": "0x01B074C8",
+      "g_ppp_packet_buf": "0x01B0750C",
+      "g_effect_id": "0x01B074C0",
+      "g_res_data": "0x01B0D140",
+      "g_caster_sound_cmds": "0x01B00680",
+      "g_caster_motion_seq_done": "0x01B07584",
+      "effect_script_run": "0x01B06E68",
+      "effect_motion_seq_update": "0x01B030E8",
+      "ovl_0ed0": "0x01B00ED0",
+      "effect_task_free": "0x01B03C88",
+      "particle_mgr_update": "0x01B04048",
+      "effect_target_get_pos": "0x01B01648",
+      "effect_target_get_yaw": "0x01B01520",
+      "effect_target_get_chr_id": "0x01B013F8",
+      "effect_sound_follower_start": "0x01B07358"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  },
+  {
+    "src": "approach.c",
+    "containers": [
+      9491
+    ],
+    "text_start": "0x01B00ED8",
+    "text_end": "0x01B01284",
+    "functions": 5,
+    "discovered_code_bytes": 932,
+    "syms": {
+      "g_scene_work": "0x01B07590",
+      "g_mgr": "0x01B074C8",
+      "g_res_data": "0x01B0D140",
+      "g_impact_success_sound_cmds": "0x01B00698",
+      "g_impact_miss_sound_cmds": "0x01B006B0",
+      "effect_apply_damage_all": "0x01B04508",
+      "effect_target_get_pos": "0x01B01648",
+      "effect_target_get_yaw": "0x01B01520",
+      "effect_target_get_width": "0x01B019B8",
+      "vec3_add_rotated_offset": "0x01B04DA0",
+      "effect_target_get_handle": "0x01B01490",
+      "effect_screen_fade_gray_start": "0x01B07120",
+      "curve_blend_5pt": "0x01B04AE0",
+      "effect_target_set_pos": "0x01B01778",
+      "particle_mgr_start": "0x01B03F68",
+      "effect_sound_seq_init": "0x01B036F0",
+      "effect_color_flash_start": "0x01B06F68"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  }
+]

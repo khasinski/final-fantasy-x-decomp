@@ -1,4 +1,4 @@
-"""Look up old, current and proposed overlay names. Audit usage without disc images."""
+"""Look up old and current overlay names. Audit usage without disc images."""
 import argparse
 from collections import defaultdict
 import csv
@@ -15,7 +15,7 @@ def rows(name):
 
 
 def current(row):
-    return row["new_path"] if row["status"] == "pilot" else row["old_path"]
+    return row["new_path"]
 
 
 def selected_sources(key, layout):
@@ -28,7 +28,7 @@ def selected_sources(key, layout):
         for pos in ov.release_layouts(key, unit):
             groups[pos["cid"] - ov.FIRST_PAL].append((pos["text_start"], path))
     for group in groups.values():
-        group.sort()
+        group.sort(key=lambda pos: pos[0])  # Keep manifest order at identical offsets.
     if key == "pal":
         for number, group in groups.items():
             for _, path in group:
@@ -88,9 +88,9 @@ def check(sources):
         count = len({n for _, n in pairs})
         if (count, len(pairs)) != (int(row["effects"]), int(row["instances"])):
             raise ValueError(f"{path} now has {count} effects and {len(pairs)} instances")
-        if row["status"] == "pilot":
+        if row["status"] != "keep":
             affected.update(pairs)
-    print(f"{len(paths)} files checked. Pilot reaches {len({n for _, n in affected})} effects "
+    print(f"{len(paths)} files checked. Renamed files reach {len({n for _, n in affected})} effects "
           f"across {len(affected)} release instances.")
 
 
@@ -104,7 +104,7 @@ def lookup(term, sources):
     for row in sources:
         if any(path == term or path.endswith("/" + term) for path in (row["old_path"], row["new_path"])):
             print(row["old_path"], "->", row["new_path"], f'({row["status"]})')
-            print("Current file", current(row))
+            print(row["evidence"])
             found = True
     return found
 

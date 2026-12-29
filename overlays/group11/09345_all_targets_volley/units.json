@@ -1,0 +1,147 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B01830",
+    "text_end": "0x01B01960",
+    "functions": 9,
+    "discovered_code_bytes": 288,
+    "syms": {
+      "g_particle_prop_ops_tbl": "0x01B00608",
+      "g_effect_oef2_packet": "0x01B019C0",
+      "g_particle_heap_mgr": "0x01B00610",
+      "g_RcefMainCtx": "0x00313CB0",
+      "all_attack_init_targets_seq": "0x01B00648"
+    }
+  },
+  {
+    "src": "first_volley_aim.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B00A20",
+    "text_end": "0x01B00BA4",
+    "functions": 5,
+    "discovered_code_bytes": 376,
+    "syms": {
+      "all_attack_spawn_muzzle_pair_seq": "0x01B01170",
+      "D_00313E48": "0x00313E48",
+      "g_RcefMainCtx": "0x00313CB0",
+      "all_attack_first_volley_fire_seq": "0x01B00BA8"
+    }
+  },
+  {
+    "src": "second_volley_aim.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B00D28",
+    "text_end": "0x01B00DF4",
+    "functions": 2,
+    "discovered_code_bytes": 200,
+    "syms": {
+      "all_attack_second_volley_fire_seq": "0x01B00DF8",
+      "all_attack_spawn_muzzle_pair_seq": "0x01B01170",
+      "g_RcefMainCtx": "0x00313CB0"
+    }
+  },
+  {
+    "src": "recovery.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B00F58",
+    "text_end": "0x01B01018",
+    "functions": 3,
+    "discovered_code_bytes": 188,
+    "syms": {
+      "D_00313E48": "0x00313E48"
+    }
+  },
+  {
+    "src": "impact.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B01608",
+    "text_end": "0x01B01830",
+    "functions": 5,
+    "discovered_code_bytes": 544,
+    "syms": {
+      "all_attack_task_end_seq": "0x01B01008",
+      "g_RcefMainCtx": "0x00313CB0"
+    }
+  },
+  {
+    "src": "target_init.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B00648",
+    "text_end": "0x01B00A20",
+    "functions": 1,
+    "discovered_code_bytes": 984,
+    "cflags": [
+      "-O2",
+      "-G0",
+      "-g"
+    ],
+    "syms": {
+      "g_projectile_landing_positions": "0x01B01970",
+      "g_volley_target_ids": "0x01B019B0",
+      "all_attack_ready_seq": "0x01B00A20",
+      "g_RcefMainCtx": "0x00313CB0"
+    }
+  },
+  {
+    "src": "first_volley_fire.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B00BA8",
+    "text_end": "0x01B00D24",
+    "functions": 1,
+    "discovered_code_bytes": 380,
+    "syms": {
+      "all_attack_second_volley_motion_seq": "0x01B00D28",
+      "all_attack_projectile_launch_seq": "0x01B01328",
+      "all_attack_damage_delay_seq": "0x01B016C8",
+      "g_RcefMainCtx": "0x00313CB0"
+    }
+  },
+  {
+    "src": "second_volley_fire.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B00DF8",
+    "text_end": "0x01B00F54",
+    "functions": 1,
+    "discovered_code_bytes": 348,
+    "syms": {
+      "all_attack_recover_motion_seq": "0x01B00F58",
+      "all_attack_projectile_launch_seq": "0x01B01328",
+      "g_RcefMainCtx": "0x00313CB0"
+    }
+  },
+  {
+    "src": "muzzle_flash.c",
+    "containers": [
+      9345
+    ],
+    "text_start": "0x01B01018",
+    "text_end": "0x01B01604",
+    "functions": 8,
+    "discovered_code_bytes": 1504,
+    "syms": {
+      "g_projectile_landing_positions": "0x01B01970",
+      "g_volley_target_ids": "0x01B019B0",
+      "all_attack_task_end_seq": "0x01B01008",
+      "all_attack_impact_se_wait_seq": "0x01B01608",
+      "all_attack_impact_blast_seq": "0x01B01650",
+      "g_RcefMainCtx": "0x00313CB0"
+    }
+  }
+]

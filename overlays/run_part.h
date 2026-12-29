@@ -1,9 +1,9 @@
 #ifndef OVERLAYS_RUN_PART_H
 #define OVERLAYS_RUN_PART_H
 
-#include "particle_step.h"
-#include "particle_runtime.h"
-#include "ovl_globals.h"
+#include "shared/particle_step.h"
+#include "shared/particle_runtime.h"
+#include "shared/resident_globals.h"
 
 extern HeapMgr g_particle_heap_mgr;
 

@@ -2,9 +2,9 @@
  * gil amount of the command into up to 24 coins worth 1000 to 1 gil and throws them from a bone of the caster at the
  * first target. When coin 0 hits, the damage is applied; drifting_coins.c then lets the coins spin, sink slowly
  * without a floor and fade out, where 09062 (above water) makes them bounce. */
-#include "p8_particle_setup.h"
-#include "p8_motion.h"
-#include "p8_api.h"
+#include "shared/particle_config.h"
+#include "shared/motion_sequence.h"
+#include "shared/effect_api.h"
 #include "shared/coin_motion.h"
 
 extern SpareChangeUwScene g_work_mem;

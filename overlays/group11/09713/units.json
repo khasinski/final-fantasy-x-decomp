@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09713_next500_b_callbacks_33e8.c",
+    "src": "../../shared/callback_stubs.c",
     "containers": [
       9713,
       9730
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "src": "ovl_09713_next500_b_callbacks_3ae8.c",
+    "src": "status_stub.c",
     "containers": [
       9713
     ],
@@ -37,7 +37,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09713_next500_b_mathdebug.c",
+    "src": "vector_debug.c",
     "containers": [
       9713
     ],
@@ -50,7 +50,7 @@
     }
   },
   {
-    "src": "ovl_09713_next500_b_pool1.c",
+    "src": "particle_spawn.c",
     "containers": [
       9713
     ],
@@ -63,7 +63,7 @@
     }
   },
   {
-    "src": "ovl_09713_next500_b_pool2.c",
+    "src": "particle_pool.c",
     "containers": [
       9713
     ],
@@ -79,7 +79,7 @@
     }
   },
   {
-    "src": "ovl_09713_next500_b_ring.c",
+    "src": "timed_ring.c",
     "containers": [
       9713
     ],
@@ -95,7 +95,7 @@
     }
   },
   {
-    "src": "ovl_09713_1bd8.c",
+    "src": "spirit_close.c",
     "containers": [
       9713
     ],
@@ -112,7 +112,7 @@
     }
   },
   {
-    "src": "ovl_09713_1dc0.c",
+    "src": "second_spirit_close.c",
     "containers": [
       9713
     ],
@@ -129,7 +129,7 @@
     }
   },
   {
-    "src": "ovl_09713_1f80.c",
+    "src": "flash_close.c",
     "containers": [
       9713
     ],
@@ -146,7 +146,7 @@
     }
   },
   {
-    "src": "ovl_09713_0fe0.c",
+    "src": "stage_close.c",
     "containers": [
       9713,
       9713,
@@ -195,7 +195,7 @@
     ]
   },
   {
-    "src": "ovl_09713_14a0.c",
+    "src": "white_tail.c",
     "containers": [
       9713
     ],
@@ -214,7 +214,7 @@
     }
   },
   {
-    "src": "ovl_09713_2248.c",
+    "src": "scene.c",
     "containers": [
       9713
     ],
@@ -238,7 +238,7 @@
     }
   },
   {
-    "src": "ovl_09713_3430.c",
+    "src": "gif_dma.c",
     "containers": [
       9713
     ],
@@ -249,7 +249,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09713_0e08.c",
+    "src": "path.c",
     "containers": [
       9713
     ],
@@ -274,7 +274,7 @@
     }
   },
   {
-    "src": "ovl_09713_1010.c",
+    "src": "second_path.c",
     "containers": [
       9713
     ],
@@ -299,7 +299,7 @@
     }
   },
   {
-    "src": "ovl_09713_1218.c",
+    "src": "red_tail.c",
     "containers": [
       9713
     ],
@@ -318,7 +318,7 @@
     }
   },
   {
-    "src": "ovl_09713_1a30.c",
+    "src": "spirit.c",
     "containers": [
       9713
     ],
@@ -337,7 +337,7 @@
     }
   },
   {
-    "src": "ovl_09713_1c28.c",
+    "src": "second_spirit.c",
     "containers": [
       9713
     ],
@@ -355,7 +355,7 @@
     }
   },
   {
-    "src": "ovl_09713_1e10.c",
+    "src": "flash.c",
     "containers": [
       9713
     ],
@@ -373,7 +373,7 @@
     }
   },
   {
-    "src": "ovl_09713_1718.c",
+    "src": "tail_init.c",
     "containers": [
       9713
     ],
@@ -395,7 +395,7 @@
     }
   },
   {
-    "src": "ovl_09713_17e8.c",
+    "src": "tail.c",
     "containers": [
       9713
     ],
@@ -424,7 +424,7 @@
     }
   },
   {
-    "src": "ovl_09713_1fd0.c",
+    "src": "init.c",
     "containers": [
       9713
     ],
@@ -458,7 +458,7 @@
     }
   },
   {
-    "src": "ovl_09713_35c0.c",
+    "src": "debug_line_log.c",
     "containers": [
       9713
     ],

@@ -2,9 +2,9 @@
  * gil amount of the command into up to 24 coins worth 1000 to 1 gil and throws them from a bone of the caster at the
  * first target, after a delay that depends on the character. The hit of coin 0 applies the damage; bounce_coins.c
  * lets the coins bounce on the ground and fade out. 09063 is the underwater version. */
-#include "p8_particle_setup.h"
-#include "p8_motion.h"
-#include "p8_api.h"
+#include "shared/particle_config.h"
+#include "shared/motion_sequence.h"
+#include "shared/effect_api.h"
 #include "coin_motion.h"
 
 extern SpareChangeScene g_work_mem;

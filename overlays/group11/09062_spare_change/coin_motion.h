@@ -1,7 +1,7 @@
 #ifndef FFX_09062_SCENE_H
 #define FFX_09062_SCENE_H
 
-#include "particle_projectile.h"
+#include "shared/particle_projectile.h"
 
 typedef struct {
     float spin[4];               /* 0x00 */

@@ -1,7 +1,7 @@
 #ifndef FFX_FIRA_SCENE_H
 #define FFX_FIRA_SCENE_H
 
-#include "ego_objects.h"
+#include "shared/ego_objects.h"
 
 /* Ground targets get a second particle at t=0.25, below the aim point. */
 typedef struct {

@@ -5,7 +5,7 @@
     ],
     "discovered_code_bytes": 72,
     "functions": 3,
-    "src": "ovl_09563_next_control0.c",
+    "src": "pad_buttons.c",
     "syms": {
       "g_pad_held": "0x01B07000",
       "g_pad_rept": "0x01B07008",
@@ -31,7 +31,7 @@
     ],
     "discovered_code_bytes": 52,
     "functions": 2,
-    "src": "ovl_09563_next_control1.c",
+    "src": "camera_lookup.c",
     "syms": {
       "D_01B07000": "0x01B07000",
       "D_01B07008": "0x01B07008",
@@ -55,7 +55,7 @@
     ],
     "discovered_code_bytes": 60,
     "functions": 3,
-    "src": "ovl_09563_next_control2.c",
+    "src": "track_controls.c",
     "syms": {
       "D_01B07000": "0x01B07000",
       "D_01B07008": "0x01B07008",
@@ -81,7 +81,7 @@
     ],
     "discovered_code_bytes": 112,
     "functions": 3,
-    "src": "ovl_09563_next_control5.c",
+    "src": "camera_frames.c",
     "syms": {
       "D_01B07000": "0x01B07000",
       "D_01B07008": "0x01B07008",
@@ -106,7 +106,7 @@
     ],
     "discovered_code_bytes": 72,
     "functions": 2,
-    "src": "ovl_09563_next_control6.c",
+    "src": "camera_playback.c",
     "syms": {
       "D_01B07000": "0x01B07000",
       "D_01B07008": "0x01B07008",
@@ -131,7 +131,7 @@
     ],
     "discovered_code_bytes": 3780,
     "functions": 6,
-    "src": "ovl_09563_01b04968.c",
+    "src": "particle_entries.c",
     "syms": {
       "g_particle_prop_ops": "0x01B00040",
       "g_black_back_color": "0x01B008B0",
@@ -177,7 +177,7 @@
     "text_start": "0x01B04968"
   },
   {
-    "src": "ovl_09563_0f38.c",
+    "src": "sync_restart.c",
     "containers": [
       9563
     ],
@@ -190,7 +190,7 @@
     }
   },
   {
-    "src": "ovl_09563_1b08.c",
+    "src": "cameras.c",
     "containers": [
       9563
     ],
@@ -204,7 +204,7 @@
     }
   },
   {
-    "src": "ovl_09563_0a90.c",
+    "src": "particle_slots.c",
     "containers": [
       9563
     ],
@@ -218,7 +218,7 @@
     }
   },
   {
-    "src": "ovl_09563_3f48.c",
+    "src": "camera_roll.c",
     "containers": [
       9563
     ],
@@ -232,7 +232,7 @@
     }
   },
   {
-    "src": "ovl_09563_4460.c",
+    "src": "particle_binding.c",
     "containers": [
       9563
     ],
@@ -243,7 +243,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09563_47c8.c",
+    "src": "character_effects.c",
     "containers": [
       9563
     ],
@@ -254,7 +254,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09563_01b01d10.c",
+    "src": "camera_switch.c",
     "containers": [
       9563
     ],
@@ -272,7 +272,7 @@
     }
   },
   {
-    "src": "ovl_09563_01b03fb0.c",
+    "src": "camera_keyframes.c",
     "containers": [
       9563
     ],
@@ -292,7 +292,7 @@
     }
   },
   {
-    "src": "ovl_09563_4178.c",
+    "src": "screen_fade.c",
     "containers": [
       9563
     ],
@@ -306,7 +306,7 @@
     }
   },
   {
-    "src": "ovl_09563_1b50.c",
+    "src": "camera_update.c",
     "containers": [
       9563
     ],
@@ -329,7 +329,7 @@
     }
   },
   {
-    "src": "ovl_09563_2310.c",
+    "src": "camera_editor.c",
     "containers": [
       9563
     ],
@@ -376,7 +376,7 @@
     }
   },
   {
-    "src": "ovl_09563_40a0.c",
+    "src": "camera_sequence.c",
     "containers": [
       9563
     ],
@@ -393,7 +393,7 @@
     }
   },
   {
-    "src": "ovl_09563_4878.c",
+    "src": "init.c",
     "containers": [
       9563
     ],
@@ -428,7 +428,7 @@
     }
   },
   {
-    "src": "ovl_09563_4500.c",
+    "src": "particle_update.c",
     "containers": [
       9563
     ],

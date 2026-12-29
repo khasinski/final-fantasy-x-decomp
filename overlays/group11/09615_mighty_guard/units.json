@@ -1,0 +1,64 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9615
+    ],
+    "text_start": "0x01B00968",
+    "text_end": "0x01B00B24",
+    "functions": 1,
+    "discovered_code_bytes": 444,
+    "syms": {
+      "effect_poll_particles_and_terminate": "0x01B00B28",
+      "effect_target_get_chr_id": "0x01B00CF0",
+      "effect_target_get_yaw": "0x01B00E18",
+      "effect_target_get_pos": "0x01B00F40",
+      "effect_sound_seq_init": "0x01B02FE8",
+      "effect_task_alloc": "0x01B03500",
+      "effect_task_enqueue": "0x01B036C8",
+      "particle_mgr_init": "0x01B03788",
+      "particle_mgr_start": "0x01B03860",
+      "g_ovl_buf": "0x01B86180",
+      "g_target_particles": "0x01B043A0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_sound_cmds": "0x01B00518",
+      "g_targets": "0x01B00568",
+      "particle_apply_damage": "0x01B03E20",
+      "g_ovl_mgr": "0x01B04358",
+      "g_particle_heap_buf": "0x01B04D20",
+      "g_ppp_packet_buf": "0x01B04D24",
+      "g_ovl_res": "0x01B0A330"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9615,
+        "text_start": "0x01B00968",
+        "text_end": "0x01B00B24",
+        "syms": {
+          "effect_poll_particles_and_terminate": "0x01B00B28",
+          "effect_target_get_chr_id": "0x01B00CF0",
+          "effect_target_get_yaw": "0x01B00E18",
+          "effect_target_get_pos": "0x01B00F40",
+          "effect_sound_seq_init": "0x01B02FE8",
+          "effect_task_alloc": "0x01B03500",
+          "effect_task_enqueue": "0x01B036C8",
+          "particle_mgr_init": "0x01B03788",
+          "particle_mgr_start": "0x01B03860",
+          "g_ovl_buf": "0x01B86180",
+          "g_target_particles": "0x01B043A0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_sound_cmds": "0x01B00518",
+          "g_targets": "0x01B00568",
+          "particle_apply_damage": "0x01B03E20",
+          "g_ovl_mgr": "0x01B04358",
+          "g_particle_heap_buf": "0x01B04D20",
+          "g_ppp_packet_buf": "0x01B04D24",
+          "g_ovl_res": "0x01B0A330"
+        }
+      }
+    ]
+  }
+]

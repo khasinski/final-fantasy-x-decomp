@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09397_23c8.c",
+    "src": "scene.c",
     "containers": [
       9397
     ],
@@ -45,7 +45,7 @@
     }
   },
   {
-    "src": "ovl_09397_2920.c",
+    "src": "intro_sparks.c",
     "containers": [
       9397
     ],
@@ -70,7 +70,7 @@
     }
   },
   {
-    "src": "ovl_09397_2c30.c",
+    "src": "desaturate.c",
     "containers": [
       9397
     ],
@@ -90,7 +90,7 @@
     }
   },
   {
-    "src": "ovl_09397_2d08.c",
+    "src": "desaturate_start.c",
     "containers": [
       9397
     ],
@@ -106,7 +106,7 @@
     }
   },
   {
-    "src": "ovl_09397_2d90.c",
+    "src": "pillar_burst.c",
     "containers": [
       9397
     ],
@@ -138,7 +138,7 @@
     }
   },
   {
-    "src": "ovl_09397_01b02788.c",
+    "src": "uv_shell.c",
     "containers": [
       9397
     ],
@@ -159,7 +159,7 @@
     }
   },
   {
-    "src": "ovl_09397_fade_points.c",
+    "src": "point_fade.c",
     "containers": [
       9397
     ],
@@ -170,7 +170,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09397_project_pipeline.c",
+    "src": "../../shared/death_project_points.c",
     "containers": [
       9397,
       9517,
@@ -207,7 +207,7 @@
     ]
   },
   {
-    "src": "ovl_09397_textured_mesh.c",
+    "src": "animated_uv_mesh.c",
     "containers": [
       9397
     ],
@@ -221,7 +221,7 @@
     }
   },
   {
-    "src": "ovl_09397_draw_influence_mesh.c",
+    "src": "influence_mesh.c",
     "containers": [
       9397
     ],

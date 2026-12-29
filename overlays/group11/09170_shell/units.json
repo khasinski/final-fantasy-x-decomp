@@ -1,0 +1,76 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9170
+    ],
+    "text_start": "0x01B009D0",
+    "text_end": "0x01B00C88",
+    "functions": 1,
+    "discovered_code_bytes": 696,
+    "syms": {
+      "effect_poll_particles_and_terminate": "0x01B00978",
+      "effect_target_get_chr_id": "0x01B00DF8",
+      "effect_target_get_pos": "0x01B01048",
+      "effect_target_get_height_scale": "0x01B01438",
+      "effect_target_get_ground_y": "0x01B01498",
+      "effect_target_is_flying": "0x01B01988",
+      "effect_set_map_color_mod": "0x01B02E78",
+      "effect_sound_seq_init": "0x01B030F0",
+      "effect_task_alloc": "0x01B03608",
+      "effect_task_enqueue": "0x01B037D0",
+      "particle_mgr_init": "0x01B03890",
+      "particle_mgr_start": "0x01B03968",
+      "effect_screen_fade_gray_start": "0x01B04498",
+      "g_ovl_buf": "0x01B5D980",
+      "g_target_particles": "0x01B047B0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_multi_target_sound_cmds": "0x01B004F0",
+      "g_single_target_sound_cmds": "0x01B00508",
+      "particle_apply_damage": "0x01B03F28",
+      "g_screen_fades": "0x01B046F0",
+      "g_ovl_hdr": "0x01B00568",
+      "g_ovl_mgr": "0x01B04770",
+      "g_particle_heap_buf": "0x01B05130",
+      "g_ppp_packet_buf": "0x01B05134",
+      "g_ovl_res": "0x01B0CC50"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9170,
+        "text_start": "0x01B009D0",
+        "text_end": "0x01B00C88",
+        "syms": {
+          "effect_poll_particles_and_terminate": "0x01B00978",
+          "effect_target_get_chr_id": "0x01B00DF8",
+          "effect_target_get_pos": "0x01B01048",
+          "effect_target_get_height_scale": "0x01B01438",
+          "effect_target_get_ground_y": "0x01B01498",
+          "effect_target_is_flying": "0x01B01988",
+          "effect_set_map_color_mod": "0x01B02E78",
+          "effect_sound_seq_init": "0x01B030F0",
+          "effect_task_alloc": "0x01B03608",
+          "effect_task_enqueue": "0x01B037D0",
+          "particle_mgr_init": "0x01B03890",
+          "particle_mgr_start": "0x01B03968",
+          "effect_screen_fade_gray_start": "0x01B04498",
+          "g_ovl_buf": "0x01B5D980",
+          "g_target_particles": "0x01B047B0",
+          "g_particle_prop_ops": "0x01B00040",
+          "g_multi_target_sound_cmds": "0x01B004F0",
+          "g_single_target_sound_cmds": "0x01B00508",
+          "particle_apply_damage": "0x01B03F28",
+          "g_screen_fades": "0x01B046F0",
+          "g_ovl_hdr": "0x01B00568",
+          "g_ovl_mgr": "0x01B04770",
+          "g_particle_heap_buf": "0x01B05130",
+          "g_ppp_packet_buf": "0x01B05134",
+          "g_ovl_res": "0x01B0CC50"
+        }
+      }
+    ]
+  }
+]

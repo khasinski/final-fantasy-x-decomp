@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09089_helpers.c",
+    "src": "timed_callbacks.c",
     "containers": [
       9089
     ],
@@ -15,7 +15,7 @@
     }
   },
   {
-    "src": "ovl_09089_dma.c",
+    "src": "gif_dma.c",
     "containers": [
       9089
     ],
@@ -26,7 +26,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09089_open_0e00.c",
+    "src": "init_character_ripples.c",
     "containers": [
       9089
     ],
@@ -46,7 +46,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_0ed8.c",
+    "src": "update_character_ripples.c",
     "containers": [
       9089
     ],
@@ -75,7 +75,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1058.c",
+    "src": "surface_ripple.c",
     "containers": [
       9089
     ],
@@ -101,7 +101,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1238.c",
+    "src": "bone_tear.c",
     "containers": [
       9089
     ],
@@ -138,7 +138,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1530.c",
+    "src": "rotated_tear.c",
     "containers": [
       9089
     ],
@@ -178,7 +178,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1858.c",
+    "src": "init_scene.c",
     "containers": [
       9089
     ],
@@ -219,7 +219,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1ac0.c",
+    "src": "draw_scene.c",
     "containers": [
       9089
     ],
@@ -251,7 +251,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_0d60.c",
+    "src": "surface_matrix.c",
     "containers": [
       9089
     ],
@@ -268,7 +268,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1a00.c",
+    "src": "wait_ready.c",
     "containers": [
       9089
     ],
@@ -286,7 +286,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1008.c",
+    "src": "close_particle.c",
     "containers": [
       9089
     ],
@@ -303,7 +303,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1008.c",
+    "src": "close_particle.c",
     "containers": [
       9089
     ],
@@ -320,7 +320,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1008.c",
+    "src": "close_particle.c",
     "containers": [
       9089
     ],
@@ -337,7 +337,7 @@
     }
   },
   {
-    "src": "ovl_09089_open_1008.c",
+    "src": "close_particle.c",
     "containers": [
       9089
     ],

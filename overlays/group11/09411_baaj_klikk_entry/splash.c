@@ -1,6 +1,6 @@
 /* 09411 slot setup helper (104 B, 09411 @ 0x01B00E18). */
 
-#include "p8_types.h"
+#include "shared/effect_types.h"
 #include "particle_runtime.h"
 
 extern P8PObj g_splash_part;

@@ -1,0 +1,56 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9457
+    ],
+    "text_start": "0x01B00920",
+    "text_end": "0x01B00CBC",
+    "functions": 2,
+    "discovered_code_bytes": 924,
+    "syms": {
+      "effect_task_terminate_after_delay": "0x01B00900",
+      "effect_env_tri_draw_shape1": "0x01B00CC0",
+      "effect_env_tri_draw_shape8": "0x01B00D38",
+      "effect_target_get_chr_id": "0x01B00F20",
+      "effect_target_get_yaw": "0x01B01048",
+      "effect_target_get_pos": "0x01B01170",
+      "effect_target_is_flying": "0x01B01AB0",
+      "effect_targets_pick_weighted_hits": "0x01B02560",
+      "effect_motion_seq_init": "0x01B02B58",
+      "effect_motion_seq_update": "0x01B02C10",
+      "effect_set_map_color_mod": "0x01B02FA0",
+      "effect_sound_seq_init": "0x01B03218",
+      "effect_task_alloc": "0x01B03730",
+      "effect_task_enqueue": "0x01B038F8",
+      "particle_mgr_init": "0x01B039B8",
+      "particle_mgr_start": "0x01B03A90",
+      "particle_mgr_update": "0x01B03B70",
+      "vu0_env_tri_set_pkt_buf": "0x01B04578",
+      "vu0_env_tri_set_rot": "0x01B04590",
+      "vu0_env_tri_add_rot": "0x01B045B0",
+      "effect_screen_fade_gray_start": "0x01B04E60",
+      "func_002B3DF8": "0x002B3DF8",
+      "g_motion_seq": "0x01B050A8",
+      "g_screen_fades": "0x01B050D0",
+      "g_screen_fade_in_frames_left": "0x01B0513C",
+      "g_ovl_buf": "0x01B811C0",
+      "g_hit_particles": "0x01B051A0",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_ground_hit_slot_callbacks": "0x01B00428",
+      "g_flying_hit_slot_callbacks": "0x01B00470",
+      "g_hit_sound_cmds": "0x01B004C0",
+      "g_caster_motion_cmds": "0x01B004D8",
+      "g_targets": "0x01B00528",
+      "particle_apply_damage": "0x01B04050",
+      "g_ovl_mgr": "0x01B05158",
+      "g_env_tri_packet_buf": "0x01B05150",
+      "g_particle_heap_buf": "0x01B064A0",
+      "g_ppp_packet_buf": "0x01B064A4",
+      "g_ovl_res": "0x01B0D130"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  }
+]

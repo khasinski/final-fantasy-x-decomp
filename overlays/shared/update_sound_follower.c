@@ -1,5 +1,5 @@
-#include "p8_effects.h"
-#include "p8_api.h"
+#include "sound_and_fade.h"
+#include "effect_api.h"
 /* Shared 09193-family follower task update (272 B, ~35 containers). */
 
 void effect_sound_follower_task(P8Task *t)

@@ -5,7 +5,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09708_simple0.c",
+    "src": "dive_close.c",
     "syms": {
       "D_01B00654": "0x01B00654",
       "D_01B00658": "0x01B00658",
@@ -31,7 +31,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09708_simple1.c",
+    "src": "second_ripple_close.c",
     "syms": {
       "D_01B00654": "0x01B00654",
       "D_01B00658": "0x01B00658",
@@ -57,7 +57,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09708_simple2.c",
+    "src": "light_close.c",
     "syms": {
       "D_01B00654": "0x01B00654",
       "D_01B00658": "0x01B00658",
@@ -83,7 +83,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09708_simple3.c",
+    "src": "leg_motion_close.c",
     "syms": {
       "D_01B00654": "0x01B00654",
       "D_01B00658": "0x01B00658",
@@ -109,7 +109,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09708_simple4.c",
+    "src": "leg_close.c",
     "syms": {
       "D_01B00654": "0x01B00654",
       "D_01B00658": "0x01B00658",
@@ -135,7 +135,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09708_simple5.c",
+    "src": "ripple_close.c",
     "syms": {
       "D_01B00654": "0x01B00654",
       "D_01B00658": "0x01B00658",
@@ -156,7 +156,7 @@
     "text_start": "0x01B01C00"
   },
   {
-    "src": "ovl_09708_helpers.c",
+    "src": "ring_and_matrix.c",
     "containers": [
       9708
     ],
@@ -171,7 +171,7 @@
     }
   },
   {
-    "src": "ovl_09708_open_0e68.c",
+    "src": "dive.c",
     "containers": [
       9708
     ],
@@ -193,7 +193,7 @@
     }
   },
   {
-    "src": "ovl_09708_open_10f8.c",
+    "src": "second_ripple.c",
     "containers": [
       9708
     ],
@@ -217,7 +217,7 @@
     }
   },
   {
-    "src": "ovl_09708_open_1378.c",
+    "src": "ripple_light.c",
     "containers": [
       9708
     ],
@@ -240,7 +240,7 @@
     }
   },
   {
-    "src": "ovl_09708_open_15a8.c",
+    "src": "leg_motion.c",
     "containers": [
       9708
     ],
@@ -263,7 +263,7 @@
     }
   },
   {
-    "src": "ovl_09708_open_1848.c",
+    "src": "leg.c",
     "containers": [
       9708
     ],
@@ -283,7 +283,7 @@
     }
   },
   {
-    "src": "ovl_09708_open_1a58.c",
+    "src": "ripple.c",
     "containers": [
       9708
     ],
@@ -303,7 +303,7 @@
     }
   },
   {
-    "src": "ovl_09708_open_1c50.c",
+    "src": "init.c",
     "containers": [
       9708
     ],
@@ -336,7 +336,7 @@
     }
   },
   {
-    "src": "ovl_09708_open_1e88.c",
+    "src": "scene.c",
     "containers": [
       9708
     ],

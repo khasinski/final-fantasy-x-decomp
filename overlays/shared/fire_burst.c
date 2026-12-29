@@ -1,6 +1,6 @@
 #include "ego_init.h"
 #include "fire_scene.h"
-#include "ovl_resident.h"
+#include "resident_api.h"
 #include "fire_globals.h"
 
 extern float g_burst_times_sec[];

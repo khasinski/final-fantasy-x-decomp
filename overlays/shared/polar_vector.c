@@ -1,0 +1,7 @@
+#include "common.h"
+
+#include "resident_api.h"
+void vec3_from_yaw_len(float *out, float len, int angle)
+{
+#include "vector_from_yaw.inc.c"
+}

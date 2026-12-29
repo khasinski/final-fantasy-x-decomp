@@ -223,8 +223,8 @@ effect	container	old_folder	new_folder	basis	evidence	confidence	source	layout
 283	09327	09327	09327_nova	descriptive	PAL Nova, Armageddon.	high	command	directory
 284	09328	09328	09328_blitzball_rush	descriptive	PAL Blitzball Rush.	high	command	directory
 285	09329	09329	09329_doze_ball	descriptive	PAL Doze Ball.	high	command	directory
-286	09330	09330	09330_blind_ball	descriptive	PAL Blind Ball.	high	command	virtual
-287	09331	09331	09331_mute_ball	descriptive	PAL Mute Ball.	high	command	virtual
+286	09330	09330	09330_blind_ball	descriptive	PAL Blind Ball.	high	command	directory
+287	09331	09331	09331_mute_ball	descriptive	PAL Mute Ball.	high	command	directory
 288	09332	09332	09332_crane	descriptive	PAL Crane.	high	command	directory
 289	09333	09333	09333_aqua_shooter	descriptive	PAL Aqua Shooter.	high	command	virtual
 290	09334	09334	09334_depth_charges	descriptive	PAL Depth Charges.	high	command	virtual

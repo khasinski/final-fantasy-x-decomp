@@ -185,7 +185,7 @@ asm volatile(SAVE(%0, %1) : : "r"(p), "i"(off));
         self.assertEqual(counts(clean(text)), Counter(asm_vu0_mmi=1, asm_plain_mips=1))
 
     def test_header_helpers(self):
-        for name in ("include/vu0.h", "overlays/vu0_overlay.h"):
+        for name in ("include/vu0.h", "overlays/shared/vu0_overlay.h"):
             with self.subTest(header=name):
                 row = counts(clean((ROOT / name).read_text()))
                 self.assertGreater(row["asm_vu0_mmi"], 0)

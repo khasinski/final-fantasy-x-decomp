@@ -1,7 +1,7 @@
 #ifndef FFX_EGO_MUL_VEC_H
 #define FFX_EGO_MUL_VEC_H
 
-#include "p6_overlay.h"
+#include "shared/ego_runtime.h"
 
 /* Another vector times a factor (EgoMulVec), member by member. */
 typedef struct EgoMulVec {

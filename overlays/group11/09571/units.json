@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09571_helpers.c",
+    "src": "timed_debug.c",
     "containers": [
       9571
     ],
@@ -19,7 +19,7 @@
     ],
     "discovered_code_bytes": 180,
     "functions": 1,
-    "src": "ovl_09571_init.c",
+    "src": "sphere_start.c",
     "syms": {
       "D_006A3924": "0x006A3924",
       "g_effect_frame": "0x01B005F8",
@@ -39,7 +39,7 @@
     ],
     "discovered_code_bytes": 1204,
     "functions": 11,
-    "src": "ovl_09571_main.c",
+    "src": "scene.c",
     "syms": {
       "D_006A3924": "0x006A3924",
       "D_006A3930": "0x006A3930",

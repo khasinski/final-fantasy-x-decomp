@@ -5,7 +5,7 @@
     ],
     "discovered_code_bytes": 1044,
     "functions": 12,
-    "src": "ovl_09583_tail.c",
+    "src": "debug_callbacks.c",
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00400": "0x01B00400",
@@ -39,7 +39,7 @@
     ],
     "discovered_code_bytes": 816,
     "functions": 5,
-    "src": "ovl_09583_scene.c",
+    "src": "scene.c",
     "syms": {
       "g_particle_prop_ops": "0x01B00040",
       "D_01B00470": "0x01B00470",
@@ -93,7 +93,7 @@
     ],
     "discovered_code_bytes": 1020,
     "functions": 7,
-    "src": "ovl_09583_main.c",
+    "src": "pyreflies.c",
     "syms": {
       "D_006A3924": "0x006A3924",
       "D_006A3930": "0x006A3930",

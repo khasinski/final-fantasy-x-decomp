@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09249_0a30.c",
+    "src": "init_scene.c",
     "containers": [
       9249
     ],
@@ -35,7 +35,7 @@
     ]
   },
   {
-    "src": "ovl_09249_0bd0.c",
+    "src": "particle_task.c",
     "containers": [
       9249
     ],
@@ -56,7 +56,7 @@
     ]
   },
   {
-    "src": "ovl_09249_0c80.c",
+    "src": "scene.c",
     "containers": [
       9249
     ],
@@ -91,7 +91,7 @@
     ]
   },
   {
-    "src": "ovl_09249_1068.c",
+    "src": "spawn_actor.c",
     "containers": [
       9249
     ],

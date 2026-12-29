@@ -1,0 +1,19 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9401
+    ],
+    "text_start": "0x01B00418",
+    "text_end": "0x01B00E30",
+    "discovered_code_bytes": 2544,
+    "functions": 24,
+    "syms": {
+      "g_particle_prop_ops_tbl": "0x01B003D8",
+      "g_particle_heap_mgr": "0x01B003E0",
+      "g_volley_frame": "0x01B00E38",
+      "g_damage_hit_count": "0x01B00E3C",
+      "g_effect_oef2_packet": "0x01B00E40"
+    }
+  }
+]

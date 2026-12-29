@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09299_scene_a.c",
+    "src": "pyreflies_and_blur.c",
     "containers": [
       9299
     ],
@@ -23,7 +23,7 @@
     }
   },
   {
-    "src": "ovl_09299_helpers.c",
+    "src": "timed_callbacks.c",
     "containers": [
       9299
     ],
@@ -38,7 +38,7 @@
     }
   },
   {
-    "src": "ovl_09299_scene.c",
+    "src": "scene.c",
     "containers": [
       9299
     ],

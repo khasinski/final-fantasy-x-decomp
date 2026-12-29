@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09241_05c0.c",
+    "src": "../../shared/delayed_init_runtime.c",
     "containers": [
       9241,
       9288,
@@ -399,7 +399,7 @@
     ]
   },
   {
-    "src": "ovl_09241_0930.c",
+    "src": "show_caster.c",
     "containers": [
       9241
     ],
@@ -425,7 +425,7 @@
     ]
   },
   {
-    "src": "ovl_09241_0808.c",
+    "src": "init_scene.c",
     "containers": [
       9241
     ],

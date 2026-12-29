@@ -1,0 +1,76 @@
+[
+  {
+    "src": "scene_init.c",
+    "containers": [
+      9484
+    ],
+    "text_start": "0x01B00A00",
+    "text_end": "0x01B00DC0",
+    "functions": 1,
+    "discovered_code_bytes": 960,
+    "syms": {
+      "blizzaga_fury_main_task": "0x01B00DC0",
+      "effect_env_tri_draw_shape1_rot094": "0x01B00ED0",
+      "effect_env_tri_draw_shape8_rot0": "0x01B00F60",
+      "effect_target_get_chr_id": "0x01B01158",
+      "effect_target_get_yaw": "0x01B01280",
+      "effect_target_get_pos": "0x01B013A8",
+      "effect_target_get_ground_y": "0x01B017F8",
+      "effect_target_is_flying": "0x01B01CE8",
+      "effect_targets_pick_weighted_hits": "0x01B02798",
+      "effect_motion_seq_init": "0x01B02D90",
+      "effect_set_map_color_mod": "0x01B031D8",
+      "effect_sound_seq_init": "0x01B03450",
+      "effect_task_alloc": "0x01B03968",
+      "effect_task_enqueue": "0x01B03B30",
+      "particle_mgr_init": "0x01B03BF0",
+      "particle_mgr_start": "0x01B03CC8",
+      "effect_screen_fade_gray_start": "0x01B05098",
+      "g_caster_motion_seq": "0x01B052E8",
+      "g_screen_fades": "0x01B05310",
+      "g_hit_particles": "0x01B053E0",
+      "g_env_tri_rot_y": "0x01B05394",
+      "g_ovl_buf": "0x01BA4180",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_ground_ice_slot_callbacks": "0x01B00450",
+      "g_flying_hit_slot_callbacks": "0x01B004D8",
+      "g_hit_sound_cmds": "0x01B005A0",
+      "g_caster_motion_cmds": "0x01B005B8",
+      "g_targets": "0x01B00608",
+      "particle_apply_damage": "0x01B04288",
+      "g_ovl_mgr": "0x01B05398",
+      "g_env_tri_packet_buf": "0x01B05390",
+      "g_particle_heap_buf": "0x01B079E0",
+      "g_ppp_packet_buf": "0x01B079E4",
+      "g_ovl_res": "0x01B0E670"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  },
+  {
+    "src": "scene.c",
+    "containers": [
+      9484
+    ],
+    "text_start": "0x01B00DC0",
+    "text_end": "0x01B00ED0",
+    "functions": 1,
+    "discovered_code_bytes": 272,
+    "syms": {
+      "effect_task_terminate_after_delay": "0x01B009E0",
+      "effect_motion_seq_update": "0x01B02E48",
+      "particle_mgr_update": "0x01B03DA8",
+      "vu0_env_tri_set_pkt_buf": "0x01B047B0",
+      "g_caster_motion_seq": "0x01B052E8",
+      "g_fade_in_frames_left": "0x01B0537C",
+      "g_env_tri_rot_y": "0x01B05394",
+      "g_ovl_mgr": "0x01B05398",
+      "g_env_tri_packet_buf": "0x01B05390",
+      "g_ppp_packet_buf": "0x01B079E4"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  }
+]

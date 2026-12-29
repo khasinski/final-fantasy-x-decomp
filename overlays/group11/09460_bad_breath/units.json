@@ -1,0 +1,31 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9460
+    ],
+    "text_start": "0x01B004B8",
+    "text_end": "0x01B014B8",
+    "functions": 27,
+    "discovered_code_bytes": 4096,
+    "syms": {
+      "g_particle_prop_ops_tbl": "0x01B00478",
+      "g_particle_heap_mgr": "0x01B00480",
+      "g_emit_frame": "0x01B014C0",
+      "g_cloud_life_frames": "0x01B014C4",
+      "g_cloud_path_frames": "0x01B014C8",
+      "g_cloud_decel_start_frame": "0x01B014CC",
+      "g_cloud_small_wave_frames": "0x01B014D0",
+      "g_cloud_big_wave_start_frame": "0x01B014D4",
+      "g_breath_start_pos": "0x01B014E0",
+      "g_breath_end_pos": "0x01B014F0",
+      "g_cloud_velocity": "0x01B01500",
+      "g_cloud_brake_accel": "0x01B01510",
+      "g_cloud_side_accel_range": "0x01B01520",
+      "g_cloud_side_accel_min": "0x01B01524",
+      "g_caster_mtx": "0x01B01530",
+      "g_caster_mtx_z_axis": "0x01B01550",
+      "g_effect_oef2_packet": "0x01B01570"
+    }
+  }
+]

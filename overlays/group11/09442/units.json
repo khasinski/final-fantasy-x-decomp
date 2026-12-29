@@ -1,7 +1,7 @@
 [
   {
     "name": "ovl_09442_open_2c58",
-    "src": "ovl_09442_open_2c58.c",
+    "src": "scene.c",
     "compiler": "ee-gcc2.9-991111-01",
     "cflags": [
       "-O2",

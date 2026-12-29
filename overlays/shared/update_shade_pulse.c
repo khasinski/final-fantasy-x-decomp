@@ -1,5 +1,5 @@
 /* Shared 09145-family color fade task update (212 B). */
-#include "p8_api.h"
+#include "effect_api.h"
 #include "target_shade_pulse.h"
 
 void effect_target_shade_pulse_task(P8Task *t)

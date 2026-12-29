@@ -1,7 +1,7 @@
 /* Battle-effect overlay 09237: 0x01B00E10..0x01B010EC */
-#include "rcef_overlay.h"
+#include "shared/rcef_overlay.h"
 #include "vu0.h"
-#include "vu0_overlay.h"
+#include "shared/vu0_overlay.h"
 
 extern int g_cloud_life_frames;
 extern int g_cloud_path_frames;

@@ -1,0 +1,134 @@
+[
+  {
+    "src": "../../shared/blizzaga_triangle_particles.c",
+    "containers": [
+      9136,
+      9137,
+      9725
+    ],
+    "text_start": "0x01B00CF0",
+    "text_end": "0x01B00D78",
+    "functions": 1,
+    "discovered_code_bytes": 136,
+    "syms": {
+      "particle_mgr_update": "0x01B03C28",
+      "vu0_env_tri_set_pkt_buf": "0x01B04630",
+      "vu0_env_tri_add_rot": "0x01B04668",
+      "effect_task_terminate_after_delay": "0x01B009F0",
+      "g_screen_fade_in_remaining": "0x01B051DC",
+      "g_env_tri_packet_buf": "0x01B051F0",
+      "g_particle_mgr": "0x01B051F8",
+      "g_ppp_packet_buf": "0x01B055D4"
+    },
+    "cflags": [
+      "-O2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9136,
+        "text_start": "0x01B00CF0",
+        "text_end": "0x01B00D78",
+        "syms": {
+          "particle_mgr_update": "0x01B03C28",
+          "vu0_env_tri_set_pkt_buf": "0x01B04630",
+          "vu0_env_tri_add_rot": "0x01B04668",
+          "effect_task_terminate_after_delay": "0x01B009F0",
+          "g_screen_fade_in_remaining": "0x01B051DC",
+          "g_env_tri_packet_buf": "0x01B051F0",
+          "g_particle_mgr": "0x01B051F8",
+          "g_ppp_packet_buf": "0x01B055D4"
+        }
+      },
+      {
+        "cid": 9137,
+        "text_start": "0x01B00B70",
+        "text_end": "0x01B00BF8",
+        "syms": {
+          "particle_mgr_update": "0x01B03A30",
+          "vu0_env_tri_set_pkt_buf": "0x01B04438",
+          "vu0_env_tri_add_rot": "0x01B04470",
+          "effect_task_terminate_after_delay": "0x01B00990",
+          "g_screen_fade_in_remaining": "0x01B04FDC",
+          "g_env_tri_packet_buf": "0x01B04FF0",
+          "g_particle_mgr": "0x01B04FF8",
+          "g_ppp_packet_buf": "0x01B05174"
+        }
+      },
+      {
+        "cid": 9725,
+        "text_start": "0x01B00C08",
+        "text_end": "0x01B00C90",
+        "syms": {
+          "particle_mgr_update": "0x01B03AC8",
+          "vu0_env_tri_set_pkt_buf": "0x01B044D0",
+          "vu0_env_tri_add_rot": "0x01B04508",
+          "effect_task_terminate_after_delay": "0x01B00970",
+          "g_screen_fade_in_remaining": "0x01B0507C",
+          "g_env_tri_packet_buf": "0x01B05090",
+          "g_particle_mgr": "0x01B05098",
+          "g_ppp_packet_buf": "0x01B063E4"
+        }
+      }
+    ]
+  },
+  {
+    "src": "draw_ice_layers.c",
+    "containers": [
+      9136
+    ],
+    "text_start": "0x01B00D78",
+    "text_end": "0x01B00E64",
+    "functions": 2,
+    "discovered_code_bytes": 232,
+    "syms": {
+      "vu0_env_tri_draw": "0x01B04740",
+      "g_ovl_res": "0x01B0BC30"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  },
+  {
+    "src": "scene.c",
+    "containers": [
+      9136
+    ],
+    "text_start": "0x01B00A10",
+    "text_end": "0x01B00CF0",
+    "functions": 1,
+    "discovered_code_bytes": 736,
+    "syms": {
+      "effect_env_tri_particles_task_slow": "0x01B00CF0",
+      "blizzaga_draw_ice_outer_cb": "0x01B00D78",
+      "blizzaga_draw_ice_inner_cb": "0x01B00DF0",
+      "effect_target_get_yaw": "0x01B01100",
+      "effect_target_get_pos": "0x01B01228",
+      "effect_target_get_ground_y": "0x01B01678",
+      "effect_target_is_flying": "0x01B01B68",
+      "effect_set_map_color_mod": "0x01B03058",
+      "effect_sound_seq_init": "0x01B032D0",
+      "effect_task_alloc": "0x01B037E8",
+      "effect_task_enqueue": "0x01B039B0",
+      "particle_mgr_init": "0x01B03A70",
+      "particle_mgr_start": "0x01B03B48",
+      "effect_apply_damage_all": "0x01B040E8",
+      "vu0_env_tri_set_rot": "0x01B04648",
+      "effect_screen_fade_gray_start": "0x01B04F18",
+      "g_screen_fades": "0x01B05170",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_heap_base": "0x01BAFF80",
+      "g_hit_particles": "0x01B05240",
+      "g_env_tri_packet_buf": "0x01B051F0",
+      "g_particle_heap_buf": "0x01B055D0",
+      "g_ppp_packet_buf": "0x01B055D4",
+      "g_res_data": "0x01B0BC30",
+      "g_ground_ice_slot_callbacks": "0x01B00450",
+      "g_flying_hit_slot_callbacks": "0x01B004D8",
+      "g_hit_sound_cmds": "0x01B005A0",
+      "g_particle_mgr": "0x01B051F8"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  }
+]

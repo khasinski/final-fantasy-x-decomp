@@ -1,5 +1,5 @@
 #include "effect_script.h"
-#include "p8_types.h"
+#include "effect_types.h"
 /* Shared 09062-family task completion check (124 B). */
 
 extern EffectScript g_motion_seq_or_script;

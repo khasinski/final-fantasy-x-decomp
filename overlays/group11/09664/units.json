@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09664_p6_31d8.c",
+    "src": "../../shared/ego_task_start.c",
     "containers": [
       9150,
       9190,
@@ -512,7 +512,7 @@
     ]
   },
   {
-    "src": "ovl_09664_p6_29d8.c",
+    "src": "../../shared/strike_cleanup.c",
     "containers": [
       9456,
       9539,
@@ -595,7 +595,7 @@
     ]
   },
   {
-    "src": "ovl_09664_p6_2ad0.c",
+    "src": "../../shared/thunderbolt_strike_start.c",
     "containers": [
       9456,
       9664,
@@ -707,7 +707,7 @@
     ]
   },
   {
-    "src": "ovl_09664_p6_2d50.c",
+    "src": "../../shared/elemental_scene.c",
     "containers": [
       9664,
       9665,

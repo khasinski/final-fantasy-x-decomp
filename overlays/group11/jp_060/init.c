@@ -1,8 +1,8 @@
 #include "ffx/oef2.h"
-#include "particle_runtime.h"
-#include "p6_character_group.h"
-#include "ego_targets_init.h"
-#include "ovl_resident.h"
+#include "shared/particle_runtime.h"
+#include "shared/ego_character_group.h"
+#include "shared/ego_targets_init.h"
+#include "shared/resident_api.h"
 
 extern u8 *g_packet_buf_start;
 extern u8 *g_packet_buf_base;

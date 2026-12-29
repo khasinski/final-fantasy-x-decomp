@@ -1,0 +1,43 @@
+[
+  {
+    "src": "opus_runtime.c",
+    "containers": [
+      9168
+    ],
+    "text_start": "0x01B006F8",
+    "text_end": "0x01B01298",
+    "functions": 20,
+    "discovered_code_bytes": 2948,
+    "syms": {
+      "g_overlay_header": "0x01B00000",
+      "g_particle_slots": "0x01B0A7E0",
+      "g_particle_slot_keys": "0x01B0A6E0",
+      "g_particle_cfgs": "0x01B0A4E0",
+      "g_particle_heap_mgr": "0x01B0C7E0",
+      "D_01B0A4A0": "0x01B0A4A0",
+      "D_01B0A4D0": "0x01B0A4D0",
+      "g_saved_particle_cfgs": "0x01B0A5E0",
+      "g_part_pointers": "0x01B00520",
+      "D_01B7DD30": "0x01B7DD30",
+      "D_01B0D720": "0x01B0D720",
+      "g_particle_prop_ops_tbl": "0x01B003F0"
+    }
+  },
+  {
+    "src": "../../shared/bind_particle_callbacks.c",
+    "containers": [
+      9168,
+      9169
+    ],
+    "text_start": "0x01B01298",
+    "text_end": "0x01B01344",
+    "functions": 1,
+    "discovered_code_bytes": 172,
+    "syms": {
+      "g_part_callbacks": "0x01B003F8",
+      "g_part_bindings": "0x01B00420",
+      "g_part_pointers": "0x01B00520",
+      "opus_ovl_part_bind_data": "0x01B00F98"
+    }
+  }
+]

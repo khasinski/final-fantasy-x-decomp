@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09705_helpers.c",
+    "src": "ring_and_matrix.c",
     "containers": [
       9705
     ],
@@ -15,7 +15,7 @@
     }
   },
   {
-    "src": "ovl_09705_part_25b8.c",
+    "src": "second_sparkle.c",
     "containers": [
       9705
     ],
@@ -31,7 +31,7 @@
     }
   },
   {
-    "src": "ovl_09705_part_2778.c",
+    "src": "second_flash.c",
     "containers": [
       9705
     ],
@@ -47,7 +47,7 @@
     }
   },
   {
-    "src": "ovl_09705_part_2938.c",
+    "src": "second_light.c",
     "containers": [
       9705
     ],
@@ -63,7 +63,7 @@
     }
   },
   {
-    "src": "ovl_09705_part_2b80.c",
+    "src": "sparkle.c",
     "containers": [
       9705
     ],
@@ -79,7 +79,7 @@
     }
   },
   {
-    "src": "ovl_09705_part_2d40.c",
+    "src": "flash.c",
     "containers": [
       9705
     ],
@@ -95,7 +95,7 @@
     }
   },
   {
-    "src": "ovl_09705_part_2f00.c",
+    "src": "light.c",
     "containers": [
       9705
     ],
@@ -111,7 +111,7 @@
     }
   },
   {
-    "src": "ovl_09705_open_2240.c",
+    "src": "weapon_rings.c",
     "containers": [
       9705
     ],
@@ -142,7 +142,7 @@
     }
   },
   {
-    "src": "ovl_09705_open_2690.c",
+    "src": "second_flash_init.c",
     "containers": [
       9705
     ],
@@ -163,7 +163,7 @@
     }
   },
   {
-    "src": "ovl_09705_open_2850.c",
+    "src": "second_light_init.c",
     "containers": [
       9705
     ],
@@ -184,7 +184,7 @@
     }
   },
   {
-    "src": "ovl_09705_open_2a10.c",
+    "src": "sparkle_init.c",
     "containers": [
       9705
     ],
@@ -207,7 +207,7 @@
     }
   },
   {
-    "src": "ovl_09705_open_2c58.c",
+    "src": "flash_init.c",
     "containers": [
       9705
     ],
@@ -228,7 +228,7 @@
     }
   },
   {
-    "src": "ovl_09705_open_2e18.c",
+    "src": "light_init.c",
     "containers": [
       9705
     ],
@@ -249,7 +249,7 @@
     }
   },
   {
-    "src": "ovl_09705_open_2fd8.c",
+    "src": "scene.c",
     "containers": [
       9705
     ],

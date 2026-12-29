@@ -1,8 +1,8 @@
 #ifndef FFX_SCENE_TRANSFORM_H
 #define FFX_SCENE_TRANSFORM_H
 
-#include "p6_node.h"
-#include "transform_node_init.h"
+#include "shared/ego_node.h"
+#include "shared/transform_node_init.h"
 
 typedef struct {
     SceneVectorNode *object;

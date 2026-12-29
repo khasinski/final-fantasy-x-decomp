@@ -5,8 +5,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09237 (part 1)
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B005A0 (3 functions)
  */
-#include "rcef_overlay.h"
-#include "rcef_seq.h"
+#include "shared/rcef_overlay.h"
+#include "shared/rcef_seq.h"
 
 extern int g_emit_frame;
 

@@ -1,0 +1,42 @@
+[
+  {
+    "src": "scene.c",
+    "containers": [
+      9416
+    ],
+    "text_start": "0x01B006F8",
+    "text_end": "0x01B0114C",
+    "discovered_code_bytes": 2592,
+    "functions": 24,
+    "syms": {
+      "g_cue_done": "0x01B00480",
+      "g_ready_sent": "0x01B00484",
+      "g_motion_ready": "0x01B00488",
+      "g_particle_heap_buf": "0x01B0048C",
+      "g_ppp_packet_buf": "0x01B00490",
+      "g_effect_id": "0x01B00494",
+      "g_effect_oef2": "0x01B00498",
+      "g_particle_cfg": "0x01B0049C",
+      "g_particle_heap_mgr": "0x01B004A0",
+      "D_01B004D0": "0x01B004D0",
+      "D_01B00550": "0x01B00550",
+      "g_wakka_chr": "0x01B005D0",
+      "g_tidus_chr": "0x01B005D4",
+      "g_msg_hamon_close": "0x01B01158",
+      "g_msg_pc_tidus": "0x01B011A8",
+      "g_msg_pc_wakka": "0x01B01198",
+      "g_effect_frame": "0x01B005D8",
+      "g_tt_scene": "0x01B005E0",
+      "g_effect_timeline": "0x01B00450",
+      "g_particle_prop_ops": "0x01B00040",
+      "g_effect_oef2_data": "0x01B01210",
+      "g_work_mem": "0x01B3D390",
+      "g_msg_splash_close": "0x01B01170",
+      "g_msg_effect_init": "0x01B01188",
+      "g_msg_time": "0x01B011B8",
+      "g_msg_effect_terminate_time": "0x01B011C0",
+      "g_msg_tt_scene_init": "0x01B011E0",
+      "g_msg_tt_scene_close": "0x01B011F0"
+    }
+  }
+]

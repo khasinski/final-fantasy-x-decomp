@@ -1,0 +1,30 @@
+#include "ego_children.h"
+#include "draw_character.h"
+#include "ego_attach.h"
+
+extern EgoClass g_ego_tbl_class; /* EgoTbl */
+
+void EgoChrDraw_visit_simple(EgoShortVisit *visit)
+{
+    draw_situation(visit);
+}
+
+void EgoChrDraw_append_child(EgoAppendChildArg *arg)
+{
+    EgoAppendChild(arg);
+}
+
+void EgoChrDraw_detach(void *message)
+{
+    EgoNode **node = message;
+
+    EgoDetachChild(*node);
+}
+
+void EgoTbl_init(EgoTblInit *arg)
+{
+    EgoAttachBuffer(arg, &g_ego_tbl_class);
+}
+
+void EgoTbl_free(void) {
+}

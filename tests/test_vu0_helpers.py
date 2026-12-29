@@ -66,7 +66,7 @@ CASES.update({
              "KE_BMP_TRI_NEXT(a0, a1, a2, KE_BMP_EMIT1, KE_BMP_LIGHT2, 2); a0 &= 0xC0; STOP_IF(a0); "
              "KE_BMP_TRI_FINISH(a0, a1, a2); a0 = 0;"),
 })
-# overlays/vu0_overlay.h
+# overlays/shared/vu0_overlay.h
 CASES.update({
     "OVL_SUB_XYZ": call("OVL_SUB_XYZ", "ppp"),
     "OVL_SUB_XYZ_SRC_FIRST": call("OVL_SUB_XYZ_SRC_FIRST", "ppp"),
@@ -1523,7 +1523,7 @@ class Vu0Helpers(unittest.TestCase):
                "#undef DMA_GIF_CHANNEL", "#define DMA_GIF_CHANNEL (test_dma.chcr.word = 0, &test_dma) /* always idle */", "#endif", '#include "game/op/opu/opu_vu0.h"',
                '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"',
                '#include "game/op/opf_vu0.h"', '#include "game/battle/ms_vu0.h"', '#include "game/tk/tk_vu0.h"', '#include "game/atel/atel_vu0.h"',
-               '#include "op_md_vu0.h"', '#include "vu0_overlay.h"', '#include "chr_vu0.h"', '#include "p1_md_vu0.h"',
+               '#include "op_md_vu0.h"', '#include "shared/vu0_overlay.h"', '#include "shared/chr_vu0.h"', '#include "shared/model_draw_vu0.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
                # a struct with an array of three pointers at offset 8: 32-bit words from fixup() here, host pointers below

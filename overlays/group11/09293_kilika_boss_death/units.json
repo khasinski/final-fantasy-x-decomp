@@ -1,0 +1,249 @@
+[
+  {
+    "src": "../../shared/dissolve_scene.c",
+    "containers": [
+      9293,
+      9606
+    ],
+    "text_start": "0x01B01DE0",
+    "text_end": "0x01B02400",
+    "discovered_code_bytes": 1544,
+    "functions": 9,
+    "syms": {
+      "g_dissolve_sphere_centers": "0x01B00690",
+      "effect_task_terminate_after_delay": "0x01B00B38",
+      "g_caster_motion_seq": "0x01B074D8",
+      "g_dissolve_spheres": "0x01B07E80",
+      "g_caster_mdc": "0x01B08180",
+      "g_dissolve_started": "0x01B08188",
+      "g_dissolve_final_growth": "0x01B0818C",
+      "g_particle_mgr": "0x01B08190",
+      "g_ppp_packet_buf": "0x01B081D4",
+      "g_effect_oef2_data": "0x01B0D520",
+      "mesh_draw_influence_spheres": "0x01B00CF8",
+      "effect_target_get_handle": "0x01B02608",
+      "effect_target_get_bone_pos": "0x01B02C60",
+      "effect_target_get_root_mtx": "0x01B02D10",
+      "effect_target_get_bone_mtx_unscaled": "0x01B02D80",
+      "effect_target_set_visible": "0x01B03488",
+      "effect_target_set_draw_en_effect": "0x01B03858",
+      "effect_target_get_root_light_mtx": "0x01B04010",
+      "effect_get_light_color_mtx": "0x01B04070",
+      "effect_target_set_texture_base": "0x01B04150",
+      "effect_motion_seq_update": "0x01B04260",
+      "effect_task_free": "0x01B04E00",
+      "particle_mgr_update": "0x01B051C0",
+      "bezier_eval_quad": "0x01B05BC8",
+      "shape_player_init": "0x01B064A8",
+      "simple_particle_pool_alloc": "0x01B06BB0"
+    },
+    "container_layouts": [
+      {
+        "cid": 9293,
+        "text_start": "0x01B01DE0",
+        "text_end": "0x01B02400",
+        "syms": {
+          "g_dissolve_sphere_centers": "0x01B00690",
+          "effect_task_terminate_after_delay": "0x01B00B38",
+          "g_caster_motion_seq": "0x01B074D8",
+          "g_dissolve_spheres": "0x01B07E80",
+          "g_caster_mdc": "0x01B08180",
+          "g_dissolve_started": "0x01B08188",
+          "g_dissolve_final_growth": "0x01B0818C",
+          "g_particle_mgr": "0x01B08190",
+          "g_ppp_packet_buf": "0x01B081D4",
+          "g_effect_oef2_data": "0x01B0D520",
+          "mesh_draw_influence_spheres": "0x01B00CF8",
+          "effect_target_get_handle": "0x01B02608",
+          "effect_target_get_bone_pos": "0x01B02C60",
+          "effect_target_get_root_mtx": "0x01B02D10",
+          "effect_target_get_bone_mtx_unscaled": "0x01B02D80",
+          "effect_target_set_visible": "0x01B03488",
+          "effect_target_set_draw_en_effect": "0x01B03858",
+          "effect_target_get_root_light_mtx": "0x01B04010",
+          "effect_get_light_color_mtx": "0x01B04070",
+          "effect_target_set_texture_base": "0x01B04150",
+          "effect_motion_seq_update": "0x01B04260",
+          "effect_task_free": "0x01B04E00",
+          "particle_mgr_update": "0x01B051C0",
+          "bezier_eval_quad": "0x01B05BC8",
+          "shape_player_init": "0x01B064A8",
+          "simple_particle_pool_alloc": "0x01B06BB0"
+        }
+      },
+      {
+        "cid": 9606,
+        "text_start": "0x01B01DC8",
+        "text_end": "0x01B023E8",
+        "syms": {
+          "g_dissolve_sphere_centers": "0x01B00690",
+          "effect_task_terminate_after_delay": "0x01B00B40",
+          "g_caster_motion_seq": "0x01B074B8",
+          "g_dissolve_spheres": "0x01B07E60",
+          "g_caster_mdc": "0x01B08160",
+          "g_dissolve_started": "0x01B08168",
+          "g_dissolve_final_growth": "0x01B0816C",
+          "g_particle_mgr": "0x01B08170",
+          "g_ppp_packet_buf": "0x01B081B4",
+          "g_effect_oef2_data": "0x01B0D450",
+          "mesh_draw_influence_spheres": "0x01B00D00",
+          "effect_target_get_handle": "0x01B025F0",
+          "effect_target_get_bone_pos": "0x01B02C48",
+          "effect_target_get_root_mtx": "0x01B02CF8",
+          "effect_target_get_bone_mtx_unscaled": "0x01B02D68",
+          "effect_target_set_visible": "0x01B03510",
+          "effect_target_set_draw_en_effect": "0x01B03840",
+          "effect_target_get_root_light_mtx": "0x01B03FF8",
+          "effect_get_light_color_mtx": "0x01B04058",
+          "effect_target_set_texture_base": "0x01B04138",
+          "effect_motion_seq_update": "0x01B04248",
+          "effect_task_free": "0x01B04DE8",
+          "particle_mgr_update": "0x01B051A8",
+          "bezier_eval_quad": "0x01B05BB0",
+          "shape_player_init": "0x01B06490",
+          "simple_particle_pool_alloc": "0x01B06B98"
+        }
+      }
+    ]
+  },
+  {
+    "src": "init_scene.c",
+    "containers": [
+      9293
+    ],
+    "text_start": "0x01B01898",
+    "text_end": "0x01B01DB0",
+    "discovered_code_bytes": 1304,
+    "functions": 1,
+    "syms": {
+      "g_particle_prop_ops": "0x01B00040",
+      "g_caster_sound_cmds": "0x01B00658",
+      "g_caster_motion_cmds": "0x01B006F0",
+      "g_targets": "0x01B00738",
+      "shape_draw_work_reset_packet": "0x01B01DB0",
+      "death_effect_update_task": "0x01B01DE0",
+      "death_blade_spark_emitter_task": "0x01B01EA0",
+      "death_sync_par_to_bone45_cb": "0x01B020D0",
+      "death_aura_activate_cb": "0x01B02140",
+      "g_effect_id": "0x01B074D0",
+      "g_caster_motion_seq": "0x01B074D8",
+      "g_death_particles": "0x01B07760",
+      "g_screen_flash": "0x01B08000",
+      "g_screen_fades": "0x01B080A0",
+      "g_caster_sound_follower": "0x01B08120",
+      "g_caster_mdc": "0x01B08180",
+      "g_shape_packet_buf": "0x01B08184",
+      "g_dissolve_started": "0x01B08188",
+      "g_dissolve_final_growth": "0x01B0818C",
+      "g_particle_mgr": "0x01B08190",
+      "g_particle_heap_buf": "0x01B081D0",
+      "g_ppp_packet_buf": "0x01B081D4",
+      "g_effect_oef2_data": "0x01B0D520",
+      "g_work_mem": "0x01BB65C0",
+      "death_aura_nodes_init": "0x01B02178",
+      "death_target_apply_tex_and_mdc": "0x01B021C0",
+      "effect_targets_init_field": "0x01B02470",
+      "effect_target_get_yaw": "0x01B02698",
+      "effect_target_get_pos": "0x01B027C0",
+      "effect_target_set_draw_en_effect": "0x01B03858",
+      "effect_motion_seq_init": "0x01B041A8",
+      "effect_set_map_color_mod": "0x01B045F0",
+      "effect_task_alloc": "0x01B04D80",
+      "effect_task_enqueue": "0x01B04F48",
+      "particle_mgr_init": "0x01B05008",
+      "particle_mgr_start": "0x01B050E0",
+      "simple_particle_pool_init": "0x01B06B18",
+      "effect_color_flash_start": "0x01B06F70",
+      "effect_screen_fade_gray_start": "0x01B07128",
+      "effect_sound_follower_start": "0x01B07360"
+    }
+  },
+  {
+    "src": "../../shared/sphere_fade.c",
+    "functions": 1,
+    "discovered_code_bytes": 256,
+    "container_layouts": [
+      {
+        "cid": 9293,
+        "text_start": "0x01B00B58",
+        "text_end": "0x01B00C58",
+        "syms": {}
+      },
+      {
+        "cid": 9606,
+        "text_start": "0x01B00B60",
+        "text_end": "0x01B00C60",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "../../shared/dissolve_project_depth.c",
+    "containers": [
+      9293,
+      9397,
+      9606
+    ],
+    "text_start": "0x01B00C58",
+    "text_end": "0x01B00CF4",
+    "functions": 1,
+    "discovered_code_bytes": 156,
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay-r5900/",
+      "-malign-loops=2"
+    ],
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9293,
+        "text_start": "0x01B00C58",
+        "text_end": "0x01B00CF4",
+        "syms": {}
+      },
+      {
+        "cid": 9397,
+        "text_start": "0x01B017A8",
+        "text_end": "0x01B01844",
+        "syms": {}
+      },
+      {
+        "cid": 9606,
+        "text_start": "0x01B00C60",
+        "text_end": "0x01B00CFC",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "draw_influence_mesh.c",
+    "containers": [
+      9293
+    ],
+    "text_start": "0x01B00CF8",
+    "text_end": "0x01B01898",
+    "functions": 1,
+    "discovered_code_bytes": 2976,
+    "syms": {
+      "effect_get_fog_params": "0x01B04678",
+      "effect_copy_screen_camera_mtx": "0x01B03E90",
+      "effect_get_light_dir_mtx": "0x01B04040",
+      "vu0_project_points_depth": "0x01B00C58",
+      "mesh_fade_points_by_spheres": "0x01B00B58"
+    },
+    "container_layouts": [
+      {
+        "cid": 9293,
+        "text_start": "0x01B00CF8",
+        "text_end": "0x01B01898",
+        "syms": {
+          "effect_get_fog_params": "0x01B04678",
+          "effect_copy_screen_camera_mtx": "0x01B03E90",
+          "effect_get_light_dir_mtx": "0x01B04040",
+          "vu0_project_points_depth": "0x01B00C58",
+          "mesh_fade_points_by_spheres": "0x01B00B58"
+        }
+      }
+    ]
+  }
+]

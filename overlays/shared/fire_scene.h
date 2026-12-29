@@ -1,7 +1,7 @@
 #ifndef FFX_FIRE_BURST_SCENE_H
 #define FFX_FIRE_BURST_SCENE_H
 
-#include "p6_overlay.h"
+#include "ego_runtime.h"
 
 /* Four bursts share the starting position sampled from the target. */
 typedef struct {

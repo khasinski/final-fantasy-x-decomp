@@ -1,0 +1,64 @@
+[
+  {
+    "src": "init_scene.c",
+    "containers": [
+      9244
+    ],
+    "text_start": "0x01B00820",
+    "text_end": "0x01B00AF4",
+    "functions": 1,
+    "discovered_code_bytes": 724,
+    "syms": {
+      "g_particle_prop_ops": "0x01B00040",
+      "g_hit_particle_delay_frames": "0x01B00388",
+      "g_caster_sound_cmds": "0x01B00398",
+      "g_caster_motion_cmds": "0x01B003C8",
+      "g_caster_motion_seq": "0x01B05128",
+      "g_hit_particles": "0x01B05150",
+      "g_caster_paths": "0x01B05610",
+      "g_caster_sound_follower": "0x01B05790",
+      "g_return_started": "0x01B057F0",
+      "g_particle_mgr": "0x01B057F8",
+      "g_particle_heap_buf": "0x01B05838",
+      "g_ppp_packet_buf": "0x01B0583C",
+      "g_effect_oef2_data": "0x01B0B1B0",
+      "g_work_mem": "0x01B76600",
+      "blades_main_task": "0x01B00AF8",
+      "effect_target_get_chr_id": "0x01B00D90",
+      "effect_target_get_pos": "0x01B00FE0",
+      "effect_motion_seq_init": "0x01B029C8",
+      "effect_task_alloc": "0x01B035A0",
+      "effect_task_enqueue": "0x01B03768",
+      "particle_mgr_init": "0x01B03828",
+      "particle_mgr_start": "0x01B03900",
+      "particle_apply_damage": "0x01B03EC0",
+      "particle_apply_hit_motion_only": "0x01B03ED0",
+      "vec3_dir_to_pitch_yaw": "0x01B04630",
+      "vec3_add_rotated_offset": "0x01B04738",
+      "effect_chr_path_start": "0x01B04C88",
+      "effect_sound_follower_start": "0x01B04FB0"
+    }
+  },
+  {
+    "src": "scene.c",
+    "containers": [
+      9244
+    ],
+    "text_start": "0x01B00AF8",
+    "text_end": "0x01B00C20",
+    "functions": 1,
+    "discovered_code_bytes": 296,
+    "syms": {
+      "g_caster_motion_seq": "0x01B05128",
+      "g_caster_paths": "0x01B05610",
+      "g_return_started": "0x01B057F0",
+      "g_particle_mgr": "0x01B057F8",
+      "g_ppp_packet_buf": "0x01B0583C",
+      "effect_task_terminate_after_delay": "0x01B00800",
+      "effect_target_get_chr_id": "0x01B00D90",
+      "effect_motion_seq_update": "0x01B02A80",
+      "particle_mgr_update": "0x01B039E0",
+      "effect_chr_path_start": "0x01B04C88"
+    }
+  }
+]

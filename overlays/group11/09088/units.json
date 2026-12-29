@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09088_pool.c",
+    "src": "../../shared/target_list_list_pool.c",
     "containers": [
       9088,
       9490,
@@ -142,7 +142,7 @@
     ],
     "discovered_code_bytes": 188,
     "functions": 2,
-    "src": "ovl_09088_next_scene0.c",
+    "src": "runtime.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -176,7 +176,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 3,
-    "src": "ovl_09088_next_scene1.c",
+    "src": "frame_tasks.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -210,7 +210,7 @@
     ],
     "discovered_code_bytes": 144,
     "functions": 3,
-    "src": "ovl_09088_next_scene2.c",
+    "src": "target_handles.c",
     "syms": {
       "g_targets": "0x01B00620",
       "g_target_ids": "0x01B00628",
@@ -243,7 +243,7 @@
     ],
     "discovered_code_bytes": 72,
     "functions": 2,
-    "src": "ovl_09088_next_scene3.c",
+    "src": "target_dimensions.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -277,7 +277,7 @@
     ],
     "discovered_code_bytes": 36,
     "functions": 1,
-    "src": "ovl_09088_next_scene4.c",
+    "src": "flying_target.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -310,7 +310,7 @@
     ],
     "discovered_code_bytes": 56,
     "functions": 2,
-    "src": "ovl_09088_next_scene5.c",
+    "src": "target_visibility.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -344,7 +344,7 @@
     ],
     "discovered_code_bytes": 176,
     "functions": 4,
-    "src": "ovl_09088_next_scene6.c",
+    "src": "motion_and_screen_state.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -378,7 +378,7 @@
     ],
     "discovered_code_bytes": 68,
     "functions": 2,
-    "src": "ovl_09088_next_scene7.c",
+    "src": "init_sound.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -412,7 +412,7 @@
     ],
     "discovered_code_bytes": 12,
     "functions": 1,
-    "src": "ovl_09088_next_scene8.c",
+    "src": "task_capacity.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -445,7 +445,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 6,
-    "src": "ovl_09088_next_scene9.c",
+    "src": "particle_damage.c",
     "syms": {
       "g_targets": "0x01B00620",
       "D_01B00628": "0x01B00628",
@@ -478,7 +478,7 @@
     "text_start": "0x01B02570"
   },
   {
-    "src": "ovl_09088_07f0.c",
+    "src": "wait_ready.c",
     "containers": [
       9088
     ],
@@ -496,7 +496,7 @@
     }
   },
   {
-    "src": "ovl_09088_0cf0.c",
+    "src": "target_position.c",
     "containers": [
       9088
     ],
@@ -511,7 +511,7 @@
     }
   },
   {
-    "src": "ovl_09088_0ea8.c",
+    "src": "target_scale.c",
     "containers": [
       9088
     ],
@@ -524,7 +524,7 @@
     }
   },
   {
-    "src": "ovl_09088_1088.c",
+    "src": "scale_matrix.c",
     "containers": [
       9088
     ],
@@ -535,7 +535,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09088_12c8.c",
+    "src": "target_appearance.c",
     "containers": [
       9088
     ],
@@ -551,7 +551,7 @@
     }
   },
   {
-    "src": "ovl_09088_1820.c",
+    "src": "init_motion.c",
     "containers": [
       9088
     ],
@@ -564,7 +564,7 @@
     }
   },
   {
-    "src": "ovl_09088_1fe0.c",
+    "src": "init_particle_manager.c",
     "containers": [
       9088
     ],
@@ -577,7 +577,7 @@
     }
   },
   {
-    "src": "ovl_09088_15b8.c",
+    "src": "load_textures.c",
     "containers": [
       9088
     ],
@@ -588,7 +588,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09088_0958.c",
+    "src": "start_particle.c",
     "containers": [
       9088
     ],
@@ -613,7 +613,7 @@
     }
   },
   {
-    "src": "ovl_09088_18a8.c",
+    "src": "update_motion.c",
     "containers": [
       9088
     ],
@@ -631,7 +631,7 @@
     ]
   },
   {
-    "src": "ovl_09088_1b20.c",
+    "src": "update_sound.c",
     "containers": [
       9088
     ],
@@ -647,7 +647,7 @@
     ]
   },
   {
-    "src": "ovl_09088_2510.c",
+    "src": "free_particle.c",
     "containers": [
       9088
     ],
@@ -664,7 +664,7 @@
     ]
   },
   {
-    "src": "ovl_09088_1418.c",
+    "src": "shuffle_hits.c",
     "containers": [
       9088
     ],
@@ -682,7 +682,7 @@
     ]
   },
   {
-    "src": "ovl_09088_20b8.c",
+    "src": "run_particles.c",
     "containers": [
       9088
     ],
@@ -725,7 +725,7 @@
     ]
   },
   {
-    "src": "ovl_09088_0a30.c",
+    "src": "init_battle_targets.c",
     "containers": [
       9088
     ],

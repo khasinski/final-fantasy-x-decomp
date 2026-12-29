@@ -3,7 +3,7 @@
  */
 #include "ego_init.h"
 #include "elemental_spell.h"
-#include "ovl_resident.h"
+#include "resident_api.h"
 
 extern int g_caster_id;
 

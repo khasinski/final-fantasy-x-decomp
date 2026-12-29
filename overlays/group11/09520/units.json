@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09520_0bf8.c",
+    "src": "scene.c",
     "containers": [
       9520
     ],
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "src": "ovl_09520_0f68.c",
+    "src": "hsv_fade.c",
     "containers": [
       9520
     ],

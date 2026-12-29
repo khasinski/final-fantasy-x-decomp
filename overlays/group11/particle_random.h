@@ -1,7 +1,7 @@
 #ifndef FFX_PARTICLE_RANDOM_H
 #define FFX_PARTICLE_RANDOM_H
 
-#include "vu0_overlay.h"
+#include "shared/vu0_overlay.h"
 
 /* DEBT(ORDER): Keep the VU read and FPU transfer together.
  * VU0_RAND_UNIT leaves the transfer to the scheduler. */

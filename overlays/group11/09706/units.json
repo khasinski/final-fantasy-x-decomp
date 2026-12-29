@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09706_math.c",
+    "src": "transforms.c",
     "containers": [
       9706
     ],
@@ -19,7 +19,7 @@
     ]
   },
   {
-    "src": "ovl_09706_0658.c",
+    "src": "vram_swap.c",
     "containers": [
       9706
     ],
@@ -57,7 +57,7 @@
     ]
   },
   {
-    "src": "ovl_09706_0848.c",
+    "src": "logo_start.c",
     "containers": [
       9706
     ],
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "src": "ovl_09706_0900.c",
+    "src": "logo_update.c",
     "containers": [
       9706
     ],
@@ -114,7 +114,7 @@
     ]
   },
   {
-    "src": "ovl_09706_0c98.c",
+    "src": "scene.c",
     "containers": [
       9706
     ],
@@ -154,7 +154,7 @@
     ]
   },
   {
-    "src": "ovl_09706_0a90.c",
+    "src": "init.c",
     "containers": [
       9706
     ],

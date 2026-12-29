@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09425_0aa0.c",
+    "src": "scene_init.c",
     "containers": [
       9425
     ],
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "src": "ovl_09425_0ce8.c",
+    "src": "scene.c",
     "containers": [
       9425
     ],
@@ -116,7 +116,7 @@
     ]
   },
   {
-    "src": "ovl_09425_0d88.c",
+    "src": "dissolve.c",
     "containers": [
       9425
     ],

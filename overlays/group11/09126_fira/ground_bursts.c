@@ -1,4 +1,4 @@
-#include "ovl_resident.h"
+#include "shared/resident_api.h"
 #include "scene_globals.h"
 
 void fira_multi_task(EgoTaskCall *task)

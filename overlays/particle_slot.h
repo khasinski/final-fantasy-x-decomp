@@ -1,7 +1,7 @@
 #ifndef OVL_PARTICLE_SLOT_H
 #define OVL_PARTICLE_SLOT_H
 
-#include "v6_runtime.h"
+#include "shared/opus_runtime.h"
 
 /* Prepares the programs of a configuration with their operators; returns the configuration. */
 static inline HeapCfg *InitSlotData(HeapCfg *cfg, T6_PrOps *ops)

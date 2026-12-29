@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09044_p1_ring.c",
+    "src": "../../shared/emit_arc.c",
     "containers": [
       9044,
       9065,
@@ -929,7 +929,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_cmd.c",
+    "src": "../../shared/arcs_shatter_command.c",
     "containers": [
       9044,
       9065,
@@ -2899,7 +2899,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_size.c",
+    "src": "../../shared/subdivision_size.c",
     "containers": [
       9044,
       9065,
@@ -3821,7 +3821,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_init.c",
+    "src": "../../shared/init_orbit_particles.c",
     "containers": [
       9044,
       9065,
@@ -4743,7 +4743,7 @@
     ]
   },
   {
-    "src": "ovl_09044_init_a.c",
+    "src": "../../shared/init_debug.c",
     "containers": [
       9044,
       9335
@@ -4811,7 +4811,7 @@
     ]
   },
   {
-    "src": "ovl_09044_init_b.c",
+    "src": "../../shared/after_camera.c",
     "containers": [
       9044,
       9335
@@ -4879,7 +4879,7 @@
     ]
   },
   {
-    "src": "ovl_09044_init_c.c",
+    "src": "../../shared/save_particle_configs.c",
     "containers": [
       9044,
       9335
@@ -4947,7 +4947,7 @@
     ]
   },
   {
-    "src": "ovl_09044_init_d.c",
+    "src": "../../shared/unload_particles.c",
     "containers": [
       9044,
       9335
@@ -5015,7 +5015,7 @@
     ]
   },
   {
-    "src": "ovl_09044_init_e.c",
+    "src": "../../shared/find_particle_config.c",
     "containers": [
       9044,
       9335
@@ -5083,7 +5083,7 @@
     ]
   },
   {
-    "src": "ovl_09044_edge26f8.c",
+    "src": "../../shared/init_screen_edges.c",
     "containers": [
       9044,
       9065,
@@ -6012,7 +6012,7 @@
     ]
   },
   {
-    "src": "ovl_09044_ops3950.c",
+    "src": "../../shared/ring_wave_command.c",
     "containers": [
       9044,
       9065,
@@ -7196,7 +7196,7 @@
     ]
   },
   {
-    "src": "ovl_09044_ops5810.c",
+    "src": "../../shared/dome_command.c",
     "containers": [
       9044,
       9065,
@@ -8389,7 +8389,7 @@
     ]
   },
   {
-    "src": "ovl_09044_pool6fd0.c",
+    "src": "../../shared/triangle_fade_pool.c",
     "containers": [
       9044,
       9065,
@@ -9318,7 +9318,7 @@
     ]
   },
   {
-    "src": "ovl_09044_pool7490.c",
+    "src": "../../shared/update_triangle_fade.c",
     "containers": [
       9044,
       9065,
@@ -10247,7 +10247,7 @@
     ]
   },
   {
-    "src": "ovl_09044_shard_cmd.c",
+    "src": "../../shared/shards_command.c",
     "cflags": [
       "-O2",
       "-Btools/cc/ee-as-delay/",
@@ -11445,7 +11445,7 @@
     ]
   },
   {
-    "src": "ovl_09044_dome5870.c",
+    "src": "../../shared/draw_screen_dome.c",
     "containers": [
       9044,
       9065,
@@ -12374,7 +12374,7 @@
     ]
   },
   {
-    "src": "ovl_09044_f2_6808.c",
+    "src": "../../shared/dissolve_command.c",
     "containers": [
       9044,
       9065,
@@ -14491,7 +14491,7 @@
     ]
   },
   {
-    "src": "ovl_09044_4478.c",
+    "src": "../../shared/reflection_command.c",
     "containers": [
       9044,
       9065,
@@ -15687,7 +15687,7 @@
     ]
   },
   {
-    "src": "ovl_09044_2c28.c",
+    "src": "../../shared/height_fade_command.c",
     "containers": [
       9044,
       9065,
@@ -17015,7 +17015,7 @@
     ]
   },
   {
-    "src": "ovl_09044_94d8.c",
+    "src": "../../shared/draw_orbit_particles.c",
     "containers": [
       9044,
       9065,
@@ -17944,7 +17944,7 @@
     ]
   },
   {
-    "src": "ovl_09044_5c48.c",
+    "src": "../../shared/band_spawn_command.c",
     "containers": [
       9044,
       9065,
@@ -19131,7 +19131,7 @@
     ]
   },
   {
-    "src": "ovl_09044_8a10.c",
+    "src": "../../shared/subdivide_mesh.c",
     "containers": [
       9044,
       9065,
@@ -20056,7 +20056,7 @@
     ]
   },
   {
-    "src": "ovl_09044_8e08.c",
+    "src": "../../shared/draw_subdivided_mesh.c",
     "containers": [
       9044,
       9065,
@@ -20983,7 +20983,7 @@
     ]
   },
   {
-    "src": "ovl_09044_0fb8.c",
+    "src": "../../shared/draw_splines.c",
     "containers": [
       9044,
       9065,
@@ -21915,7 +21915,7 @@
     ]
   },
   {
-    "src": "ovl_09044_7110.c",
+    "src": "../../shared/collect_faded_triangles.c",
     "containers": [
       9044,
       9065,
@@ -23111,7 +23111,7 @@
     ]
   },
   {
-    "src": "ovl_09044_01b02978.c",
+    "src": "../../shared/draw_screen_edges.c",
     "containers": [
       9044,
       9065,
@@ -24040,7 +24040,7 @@
     ]
   },
   {
-    "src": "ovl_09044_05a8.c",
+    "src": "../../shared/before_camera.c",
     "containers": [
       9044
     ],
@@ -24053,7 +24053,7 @@
     }
   },
   {
-    "src": "ovl_09044_0760.c",
+    "src": "../../shared/post_update.c",
     "containers": [
       9044
     ],
@@ -24069,7 +24069,7 @@
     }
   },
   {
-    "src": "ovl_09044_0a78.c",
+    "src": "../../shared/reset_particles.c",
     "containers": [
       9044
     ],
@@ -24085,7 +24085,7 @@
     }
   },
   {
-    "src": "ovl_09044_0c58.c",
+    "src": "../../shared/particle_heap.c",
     "containers": [
       9044,
       9335
@@ -24120,7 +24120,7 @@
     ]
   },
   {
-    "src": "ovl_09044_0e60.c",
+    "src": "../../shared/debug_boot.c",
     "containers": [
       9044
     ],
@@ -24139,7 +24139,7 @@
     }
   },
   {
-    "src": "ovl_09044_1a60.c",
+    "src": "../../shared/opus_init_shards.c",
     "containers": [
       9044,
       9335
@@ -24165,7 +24165,7 @@
     ]
   },
   {
-    "src": "ovl_09044_2280.c",
+    "src": "../../shared/debug_map_texture_command.c",
     "containers": [
       9044
     ],
@@ -24176,7 +24176,7 @@
     "syms": {}
   },
   {
-    "src": "ovl_09044_vertex_fade.c",
+    "src": "../../shared/vertex_height_fade.c",
     "containers": [
       9044,
       9065,
@@ -25105,7 +25105,7 @@
     ]
   },
   {
-    "src": "ovl_09044_draw_arcs.c",
+    "src": "../../shared/draw_arcs.c",
     "containers": [
       9044,
       9065,
@@ -26031,7 +26031,7 @@
     ]
   },
   {
-    "src": "ovl_09044_draw_ring.c",
+    "src": "../../shared/draw_dissolve_sparks.c",
     "containers": [
       9044,
       9065,
@@ -26966,7 +26966,7 @@
     ]
   },
   {
-    "src": "ovl_09044_draw_shards.c",
+    "src": "../../shared/opus_draw_shards.c",
     "containers": [
       9044,
       9335
@@ -26996,7 +26996,7 @@
     ]
   },
   {
-    "src": "ovl_09044_ringmesh.c",
+    "src": "../../shared/twist_ring_mesh.c",
     "containers": [
       9044,
       9065,
@@ -27918,7 +27918,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_bbox.c",
+    "src": "../../shared/model_bounds.c",
     "containers": [
       9044,
       9065,
@@ -28846,7 +28846,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_3078.c",
+    "src": "../../shared/draw_height_fade.c",
     "containers": [
       9044,
       9065,
@@ -30030,7 +30030,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_4818.c",
+    "src": "../../shared/draw_reflection_fog.c",
     "containers": [
       9044,
       9065,
@@ -30952,7 +30952,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_4fd0.c",
+    "src": "../../shared/draw_reflection_no_fog.c",
     "containers": [
       9044,
       9065,
@@ -31874,7 +31874,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_5f98.c",
+    "src": "../../shared/draw_band_fog.c",
     "containers": [
       9044,
       9065,
@@ -32796,7 +32796,7 @@
     ]
   },
   {
-    "src": "ovl_09044_p1_7518.c",
+    "src": "../../shared/opus_draw_dissolve_fog.c",
     "containers": [
       9044
     ],

@@ -1,12 +1,12 @@
 #ifndef OVL_09397_SCENE_H
 #define OVL_09397_SCENE_H
 
-#include "color_track.h"
+#include "shared/color_track.h"
 #include "common.h"
-#include "light_mgr.h"
-#include "p8_effects.h"
-#include "p8_types.h"
-#include "particle_shake.h"
+#include "shared/light_mgr.h"
+#include "shared/sound_and_fade.h"
+#include "shared/effect_types.h"
+#include "shared/particle_shake.h"
 
 typedef struct {
     P8Vec pos;           /* 0x00 */

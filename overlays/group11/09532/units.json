@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09532_next300_b_ring.c",
+    "src": "timed_ring.c",
     "containers": [
       9532
     ],
@@ -21,7 +21,7 @@
     ],
     "discovered_code_bytes": 144,
     "functions": 2,
-    "src": "ovl_09532_next_pool1.c",
+    "src": "particle_spawn.c",
     "syms": {
       "particle_anim_init": "0x01B01420",
       "particle_anim_draw_zbias": "0x01B014A8",
@@ -38,7 +38,7 @@
     ],
     "discovered_code_bytes": 904,
     "functions": 7,
-    "src": "ovl_09532_next_pool2.c",
+    "src": "particle_pool.c",
     "syms": {
       "particle_anim_init": "0x01B01420",
       "particle_anim_draw_zbias": "0x01B014A8",
@@ -57,7 +57,7 @@
     "text_start": "0x01B01908"
   },
   {
-    "src": "ovl_09532_open_09b8.c",
+    "src": "bubbles.c",
     "containers": [
       9532
     ],
@@ -91,7 +91,7 @@
     }
   },
   {
-    "src": "ovl_09532_open_0f78.c",
+    "src": "scene_init.c",
     "containers": [
       9532
     ],
@@ -123,7 +123,7 @@
     }
   },
   {
-    "src": "ovl_09532_open_1100.c",
+    "src": "lines.c",
     "containers": [
       9532
     ],
@@ -152,7 +152,7 @@
     }
   },
   {
-    "src": "ovl_09532_open_14a8.c",
+    "src": "../../shared/particle_draw.c",
     "containers": [
       9250,
       9414,
@@ -301,7 +301,7 @@
     ]
   },
   {
-    "src": "ovl_09532_open_1728.c",
+    "src": "../../shared/animated_particle_step.c",
     "containers": [
       9250,
       9414,

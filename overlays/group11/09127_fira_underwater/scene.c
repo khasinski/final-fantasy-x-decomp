@@ -1,6 +1,6 @@
-#include "ego_objects.h"
+#include "shared/ego_objects.h"
 #include "shared/elemental_spell.h"
-#include "ovl_resident.h"
+#include "shared/resident_api.h"
 
 extern int g_caster_id;
 extern ModelLight g_bg_light;

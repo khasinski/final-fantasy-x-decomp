@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09413_09e0.c",
+    "src": "aura_start.c",
     "containers": [
       9413
     ],
@@ -20,7 +20,7 @@
     ]
   },
   {
-    "src": "ovl_09413_0898.c",
+    "src": "scene_init.c",
     "containers": [
       9413
     ],

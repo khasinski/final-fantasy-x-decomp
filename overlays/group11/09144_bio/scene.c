@@ -1,4 +1,4 @@
-#include "p8_types.h"
+#include "shared/effect_types.h"
 /* 09144 task completion check (120 B). */
 
 extern char g_ovl_mgr[];

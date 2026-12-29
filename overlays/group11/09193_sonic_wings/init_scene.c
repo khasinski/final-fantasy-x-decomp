@@ -2,11 +2,11 @@
  * first target and two at the target; one of these two applies the damage to all targets. It also starts the caster's
  * motion and the sounds. The task in scene.c then updates everything and vibrates the pad after 25 and 48
  * frames. */
-#include "p8_particle_setup.h"
-#include "p8_motion.h"
-#include "p8_effects.h"
-#include "p8_api.h"
-#include "p8_math.h"
+#include "shared/particle_config.h"
+#include "shared/motion_sequence.h"
+#include "shared/sound_and_fade.h"
+#include "shared/effect_api.h"
+#include "shared/effect_interpolation.h"
 #include "vibration_timing.h"
 
 extern unsigned char g_ovl_buf[];

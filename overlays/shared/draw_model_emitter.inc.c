@@ -1,0 +1,217 @@
+#include "ego_runtime.h"
+#include "trail_effect.h"
+#include "sprite_animation.h"
+#include "vu0.h"
+#include "vu0_overlay.h"
+
+typedef float Matrix[4][4];
+typedef struct {
+    u32 flags;
+    void *drawContext; /* the work buffer of the model drawing */
+    u16 material, pad0A;
+    u32 zero0C;
+    unsigned long offset;
+    union {
+        u32 rgba;
+        u8 channel[4];
+    } color;
+    u32 zero1C;
+    void *matrix[4], *unused30, *packet, *data08, *data0C;
+    u32 zero40;
+    void *matrix44;
+    u32 field48;
+    u8 field4C, field4D, reserved4E[26];
+} ModelDraw;
+extern Matrix g_ego_camera_mtx, g_ego_screen_mtx, g_ego_world_screen_mtx;
+extern int g_update_paused;
+extern void *g_ego_packet_ptr;
+extern void *g_SgPacketPtr;
+extern void (*ROTATIONS[])(void *, u32 *);
+extern void VISIT_ATTACHMENT(EgoIter *), VISIT_TRAIL(EgoIter *);
+extern void QUERY_TRAIL(TrailQuery *), UPDATE_EMITTER(TrailEffect *, int);
+extern u32 MsRnd(void);
+extern float frnd(void);
+extern void *op1_md_draw(TrailModel *, ModelDraw *);
+
+static inline void visit_attachment(EgoNode *node, u8 mark)
+{
+    EgoIter visit;
+    visit.cur = node;
+    visit.mark = mark;
+    VISIT_ATTACHMENT(&visit);
+}
+static inline void visit_trail(EgoNode *node, u8 mark)
+{
+    EgoIter visit;
+    visit.cur = node;
+    visit.mark = mark;
+    VISIT_TRAIL(&visit);
+}
+
+static inline void random_rotation(Matrix m)
+{
+    u32 angles[4];
+    angles[0] = MsRnd();
+    angles[1] = MsRnd();
+    ROTATIONS[0](m, angles);
+}
+
+static inline void draw_emitter(EgoIter *it)
+{
+    TrailEffect *e;
+    TrailQuery query;
+    EgoFloat4 unusedQ[3];
+    Matrix world;
+    EgoFloat4 unusedW[6];
+    EgoFloat4 position, tip;
+    EgoFloat4 unusedT;
+    ModelDraw modelDraw;
+    TrailAttachment *trail;
+    ShapeAnimation *animation;
+    float opacity;
+    int i, j, count;
+    EgoFloat4 *p, *v;
+    SpriteFrameCursor *state;
+
+    e = (TrailEffect *)it->cur;
+    opacity = e->stripOpacity;
+    visit_attachment((EgoNode *)e->root, it->mark);
+    visit_trail((EgoNode *)e->trail, it->mark);
+    visit_attachment((EgoNode *)e->tip, it->mark);
+    e = (TrailEffect *)it->cur;
+    trail = e->trail;
+    query.ring = &trail->ring;
+    QUERY_TRAIL(&query);
+    sceVu0CopyVector(&position, (EgoFloat4 *)query.points[1] + query.count[1] - 1);
+    position.w = 1.0f;
+    sceVu0CopyVector(&tip, e->tip->world[3]);
+    sceVu0MulMatrix(world, g_ego_world_screen_mtx, trailWorldMatrix(e));
+    if (trail->hit) {
+        TrailModel *m;
+        struct { Matrix effect; } matrices;
+        random_rotation(matrices.effect);
+        sceVu0MulMatrix(matrices.effect, matrices.effect, trailWorldMatrix(e));
+        sceVu0ScaleVector(matrices.effect[0], matrices.effect[0], 0.0004f);
+        sceVu0ScaleVector(matrices.effect[1], matrices.effect[1], 0.0004f);
+        sceVu0ScaleVector(matrices.effect[2], matrices.effect[2], 0.0004f);
+        sceVu0CopyVector(matrices.effect[3], &position);
+        sceVu0MulMatrix(matrices.effect, g_ego_world_screen_mtx, matrices.effect);
+        m = e->model;
+        if (m->flags & 1)
+            modelDraw.flags = 128;
+        else
+            modelDraw.flags = 0;
+        if (!(m->flags & 2))
+            modelDraw.flags |= 16;
+        modelDraw.zero1C = 0;
+        modelDraw.material = m->material;
+        modelDraw.data08 = (u8 *)m + m->offset08;
+        modelDraw.data0C = (u8 *)m + m->offset0C;
+        modelDraw.zero0C = 0;
+        modelDraw.offset = 0;
+        modelDraw.zero40 = 0;
+        modelDraw.drawContext = g_SgPacketPtr;
+        modelDraw.matrix[0] = matrices.effect;
+        modelDraw.matrix44 = matrices.effect;
+        modelDraw.matrix[1] = matrices.effect;
+        modelDraw.matrix[2] = matrices.effect;
+        modelDraw.color.rgba = 0x80808080;
+        modelDraw.color.channel[3] = (int)(opacity * 128.0f);
+        modelDraw.matrix[3] = matrices.effect;
+        modelDraw.packet = g_ego_packet_ptr;
+        g_ego_packet_ptr = op1_md_draw(m, &modelDraw);
+    }
+    UPDATE_EMITTER(e, 0);
+    if (!trail->hit)
+        return;
+    {
+    struct { Matrix local, projected; } matrices;
+    SpriteDraw spriteDraw;
+    p = e->positions;
+    animation = e->sprite;
+    v = e->velocities;
+    state = e->animation;
+    if (!g_update_paused)
+        e->cooldown--;
+    if (e->cooldown <= 0) {
+        count = (MsRnd() & 3) + 1;
+        for (j = 0; j < count; j++) {
+            i = e->cursor & 63;
+            state[i].timer = state[i].frame = 0;
+            sceVu0CopyVector(&p[i], &position);
+            if (e->projected) {
+                sceVu0ScaleVector(&v[i], trail->direction, -((frnd() - 0.99f) * 5.0f + 3.0f));
+                v[i].x += (frnd() - 1.49f) * 3.0f;
+                v[i].y += (frnd() - 1.49f) * 3.0f;
+                v[i].z += (frnd() - 1.49f) * 3.0f;
+            } else {
+                v[i].x = (0.1f - (frnd() - 0.99f) * 0.2f) * 0.1f;
+                v[i].z = (0.1f - (frnd() - 0.99f) * 0.2f) * 0.1f;
+                v[i].y = -((frnd() - 0.99f) * 8.0f + 1.0f);
+            }
+            v[i].w = opacity;
+            e->cooldown = 1;
+            e->cursor++;
+        }
+    }
+    sceVu0MulMatrix(world, g_ego_camera_mtx, trailWorldMatrix(e));
+    matrices.local[0][1] = 0;
+    matrices.local[0][2] = 0;
+    matrices.local[0][3] = 0;
+    matrices.local[1][0] = 0;
+    matrices.local[1][2] = 0;
+    matrices.local[1][3] = 0;
+    matrices.local[2][0] = 0;
+    matrices.local[2][1] = 0;
+    matrices.local[2][3] = 0;
+    spriteDraw.color = 0x80808080;
+    spriteDraw.secondMatrix = matrices.projected;
+    spriteDraw.packedParams = 0;
+    spriteDraw.matrix = matrices.projected;
+    spriteDraw.field18 = 0;
+    spriteDraw.flags = 128;
+    spriteDraw.packet = g_ego_packet_ptr;
+    i = e->cursor;
+    if (i > 64)
+        i = 64;
+    for (; i > 0; state++, p++, i--, v++) {
+        ((u8 *)&spriteDraw.color)[3] = (int)(v->w * 255.0f);
+        if (!((u8 *)&spriteDraw.color)[3])
+            continue;
+        matrices.local[0][0] = matrices.local[1][1] = matrices.local[2][2] = (1.0f - v->w) * 0.04f + 0.015f;
+        sceVu0ApplyMatrix(matrices.local[3], world, p);
+        sceVu0MulMatrix(matrices.projected, g_ego_screen_mtx, matrices.local);
+        step_sprite_animation(state, animation, &spriteDraw, 1);
+        if (!g_update_paused) {
+            OVL_VEC3_ADD(p, p, v);
+            if (e->projected) {
+                v->x = 0.85f;
+                OVL_VEC3_SCALE_BY_X_SPLIT(v, v, v);
+            } else
+                v->y *= 0.85f;
+            v->w *= 0.75f;
+        }
+    }
+    g_ego_packet_ptr = spriteDraw.packet;
+}
+}
+
+void MODEL_EMITTER_DRAW(EgoIter *it)
+{
+    EgoNode *parent = it->cur, *child;
+
+    if (parent->mark == it->mark)
+        it->done = 0;
+    else {
+        for (child = parent->last; child != parent;) {
+            it->cur = child;
+            child = child->prev;
+            it->cur->klass->methods[EGO_NODE_VISIT].visit(it);
+        }
+        it->cur = parent;
+        parent->mark = it->mark;
+        it->done = 1;
+    }
+    if (it->done & 1)
+        draw_emitter(it);
+}

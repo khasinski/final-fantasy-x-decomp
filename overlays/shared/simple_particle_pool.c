@@ -1,4 +1,4 @@
-#include "p8_types.h"
+#include "effect_types.h"
 #include "simple_particle.h"
 /* Shared particle pool init & alloc (288 B, 2 funcs; 09411 @ 0x01B075B8). */
 

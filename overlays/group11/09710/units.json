@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09710_more200_helpers.c",
+    "src": "../../shared/timed_ring_and_matrix.c",
     "containers": [
       9710
     ],
@@ -20,7 +20,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09710_simple0.c",
+    "src": "opening_ripple_close.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -52,7 +52,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09710_simple1.c",
+    "src": "light_close.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -84,7 +84,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09710_simple2.c",
+    "src": "dive_splash.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -117,7 +117,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09710_simple3.c",
+    "src": "rise_splash.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -150,7 +150,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09710_simple4.c",
+    "src": "swim_motion_close.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -182,7 +182,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09710_simple5.c",
+    "src": "float_motion_close.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -214,7 +214,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09710_simple6.c",
+    "src": "second_ripple_close.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -246,7 +246,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09710_simple7.c",
+    "src": "hand_splash.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -279,7 +279,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09710_simple8.c",
+    "src": "hand_ripple.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -312,7 +312,7 @@
     ],
     "discovered_code_bytes": 212,
     "functions": 2,
-    "src": "ovl_09710_simple9.c",
+    "src": "yuna_hand.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -345,7 +345,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09710_simple10.c",
+    "src": "third_ripple_close.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -377,7 +377,7 @@
     ],
     "discovered_code_bytes": 80,
     "functions": 1,
-    "src": "ovl_09710_simple11.c",
+    "src": "third_motion_close.c",
     "syms": {
       "D_01B007E4": "0x01B007E4",
       "D_01B007E8": "0x01B007E8",
@@ -404,7 +404,7 @@
     "text_start": "0x01B030D8"
   },
   {
-    "src": "ovl_09710_1628.c",
+    "src": "surface_matrix.c",
     "containers": [
       9710
     ],
@@ -419,7 +419,7 @@
     }
   },
   {
-    "src": "ovl_09710_17b8.c",
+    "src": "opening_ripple.c",
     "containers": [
       9710
     ],
@@ -439,7 +439,7 @@
     }
   },
   {
-    "src": "ovl_09710_1938.c",
+    "src": "ripple_light.c",
     "containers": [
       9710
     ],
@@ -462,7 +462,7 @@
     }
   },
   {
-    "src": "ovl_09710_1b68.c",
+    "src": "dive_splash_init.c",
     "containers": [
       9710
     ],
@@ -479,7 +479,7 @@
     }
   },
   {
-    "src": "ovl_09710_1d18.c",
+    "src": "rise_splash_init.c",
     "containers": [
       9710
     ],
@@ -498,7 +498,7 @@
     }
   },
   {
-    "src": "ovl_09710_1ec8.c",
+    "src": "swim_motion.c",
     "containers": [
       9710
     ],
@@ -521,7 +521,7 @@
     }
   },
   {
-    "src": "ovl_09710_20f0.c",
+    "src": "float_motion.c",
     "containers": [
       9710
     ],
@@ -545,7 +545,7 @@
     }
   },
   {
-    "src": "ovl_09710_2518.c",
+    "src": "second_ripple.c",
     "containers": [
       9710
     ],
@@ -565,7 +565,7 @@
     }
   },
   {
-    "src": "ovl_09710_2698.c",
+    "src": "hand_splash_init.c",
     "containers": [
       9710
     ],
@@ -583,7 +583,7 @@
     }
   },
   {
-    "src": "ovl_09710_28a0.c",
+    "src": "hand_ripple_init.c",
     "containers": [
       9710
     ],
@@ -601,7 +601,7 @@
     }
   },
   {
-    "src": "ovl_09710_2cd0.c",
+    "src": "third_ripple.c",
     "containers": [
       9710
     ],
@@ -624,7 +624,7 @@
     }
   },
   {
-    "src": "ovl_09710_2f00.c",
+    "src": "third_motion.c",
     "containers": [
       9710
     ],
@@ -647,7 +647,7 @@
     }
   },
   {
-    "src": "ovl_09710_3128.c",
+    "src": "init.c",
     "containers": [
       9710
     ],
@@ -682,7 +682,7 @@
     }
   },
   {
-    "src": "ovl_09710_3378.c",
+    "src": "scene.c",
     "containers": [
       9710
     ],
@@ -708,7 +708,7 @@
     }
   },
   {
-    "src": "ovl_09710_16c8.c",
+    "src": "opening_ripple_init.c",
     "containers": [
       9710
     ],
@@ -727,7 +727,7 @@
     }
   },
   {
-    "src": "ovl_09710_2420.c",
+    "src": "second_ripple_init.c",
     "containers": [
       9710
     ],
@@ -746,7 +746,7 @@
     }
   },
   {
-    "src": "ovl_09710_2a98.c",
+    "src": "yuna_hand_init.c",
     "containers": [
       9710
     ],

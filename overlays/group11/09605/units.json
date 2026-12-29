@@ -1,6 +1,6 @@
 [
   {
-    "src": "ovl_09605_scene_a.c",
+    "src": "flash.c",
     "containers": [
       9605
     ],
@@ -31,7 +31,7 @@
     }
   },
   {
-    "src": "ovl_09605_helpers.c",
+    "src": "ring_and_axis.c",
     "containers": [
       9605
     ],
@@ -46,7 +46,7 @@
     }
   },
   {
-    "src": "ovl_09605_scene_b.c",
+    "src": "callbacks.c",
     "containers": [
       9605
     ],
