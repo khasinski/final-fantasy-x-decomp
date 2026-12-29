@@ -1050,9 +1050,9 @@ void MenuNameEntry_SleepWhenDone(void)
 }
 
 #ifndef FFX_PARTIAL_EE
-extern u16 D_00325C70[], D_00325C48[];
+extern u16 g_TkMenuNameEntryKeyPage0[], g_TkMenuNameEntryKeyPage1[];
 u16 *g_TkMenuNameEntryKeyPageTable[3] PAL_DATA("key_pages") = {
-    D_00325C70, D_00325C48, g_TkMenuNameEntryKeyPage2
+    g_TkMenuNameEntryKeyPage0, g_TkMenuNameEntryKeyPage1, g_TkMenuNameEntryKeyPage2
 };
 #endif
 
@@ -1089,7 +1089,7 @@ U4Id4 g_TkMenuNameEntryNoCharInfoIntl PAL_DATA("name_other_intl") = { 0x200d, 10
 
 /* Each keyboard row uses three message IDs. MenuNameEntry_KeyRowCount
  * scans through the last row to the terminating zero. */
-u16 D_00325C48[] PAL_DATA("name_page1") = {
+u16 g_TkMenuNameEntryKeyPage1[] PAL_DATA("name_page1") = {
     0x2018, 0x2019, 0x201a,
     0x201b, 0x201c, 0x201d,
     0x201e, 0x201f, 0x2020,
@@ -1098,7 +1098,7 @@ u16 D_00325C48[] PAL_DATA("name_page1") = {
     0x2027, 0x2028, 0x2029,
     0
 };
-u16 D_00325C70[] PAL_DATA("name_page0") = {
+u16 g_TkMenuNameEntryKeyPage0[] PAL_DATA("name_page0") = {
     0x202a, 0x202b, 0x202c,
     0x202d, 0x202e, 0x202f,
     0x2030, 0x2031, 0x2032,
