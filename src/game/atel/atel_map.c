@@ -51,7 +51,7 @@ u32 AtelGetLoveParamDisable(void) {
 }
 
 void AtelSetLoveParamDisable(int bit, int on) {
-    if (bit < 8) {
+    if (bit < ATEL_PC_COUNT) {
         if (on) {
             g_AtelLoveParamDisable |= 1 << bit;
         } else {
@@ -60,11 +60,14 @@ void AtelSetLoveParamDisable(int bit, int on) {
     }
 }
 
+enum { BIND_WORDS = (int)(sizeof(g_AtelBindMask) / sizeof(g_AtelBindMask[0])) };
+
+/* A set bit means any of the sixteen banks has a binding at this index. */
 void AtelUpdateBindMaskUnion(void) {
     int i;
 
     g_AtelBindMaskUnion = 0;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < BIND_WORDS; i++) {
         g_AtelBindMaskUnion |= g_AtelBindMask[i];
     }
 }
@@ -75,16 +78,16 @@ u32 AtelGetBindMaskStatus(void) {
 
 void Atel_SetBindMask(int id)
 {
-    if (id < 0x200) {
-        g_AtelBindMask[id / 32] |= 1 << (id % 32);
+    if (id < BIND_WORDS * 32) {
+        g_AtelBindMask[id / 32] |= 1U << (id % 32);
         AtelUpdateBindMaskUnion();
     }
 }
 
 void Atel_ClearBindMask(int id)
 {
-    if (id < 0x200) {
-        g_AtelBindMask[id / 32] &= ~(1 << (id % 32));
+    if (id < BIND_WORDS * 32) {
+        g_AtelBindMask[id / 32] &= ~(1U << (id % 32));
         AtelUpdateBindMaskUnion();
     }
 }
@@ -92,7 +95,7 @@ void Atel_ClearBindMask(int id)
 void AtelAllClearBindMask(void) {
     int i;
 
-    for (i = 15; i >= 0; i--) {
+    for (i = BIND_WORDS - 1; i >= 0; i--) {
         g_AtelBindMask[i] = 0;
     }
     AtelUpdateBindMaskUnion();
@@ -215,9 +218,10 @@ u32 AtelGetEffectFlags(void) {
 
 void Atel_PlayTimeUpdate(void)
 {
+    enum { MAX_PLAY_SECONDS = 1000 * 60 * 60 - 1 };
     SaveData *r = TkGetSaveEventAddress();
     u32 limit;
-    int v;
+    int seconds;
 
     g_AtelPlayTimeFrames++;
 #ifdef FFX_ATEL_FIXED_60
@@ -226,14 +230,14 @@ void Atel_PlayTimeUpdate(void)
     limit = FFXGetVideoMode() ? 50 : 60;
 #endif
     if (g_AtelPlayTimeFrames >= limit) {
-        v = r->playSeconds;
-        if (v < 0) {
+        seconds = r->playSeconds;
+        if (seconds < 0) {
             r->playSeconds = 0;
-        } else if (v < 0x36EE7F) {
-            v++;
-            r->playSeconds = v;
+        } else if (seconds < MAX_PLAY_SECONDS) {
+            seconds++;
+            r->playSeconds = seconds;
         } else {
-            r->playSeconds = 0x36EE7F;
+            r->playSeconds = MAX_PLAY_SECONDS;
         }
         g_AtelPlayTimeFrames = 0;
     }
@@ -264,16 +268,16 @@ int AtelGetInWater(void) {
     return g_AtelInWater;
 }
 
-void AtelSetInWater(int v) {
-    g_AtelInWater = v;
+void AtelSetInWater(int inWater) {
+    g_AtelInWater = inWater;
 }
 
 int AtelGetEffectState(void) {
     return g_AtelEffectState;
 }
 
-void AtelSetEffectState(int v) {
-    g_AtelEffectState = v;
+void AtelSetEffectState(int state) {
+    g_AtelEffectState = state;
 }
 
 void AtelClearSepGroupMask(void) {
@@ -299,8 +303,8 @@ int AtelGetMenuExecStatus(void) {
     return g_AtelMenuExecStatus;
 }
 
-void AtelSetMenuExecStatus(int v) {
-    g_AtelMenuExecStatus = v;
+void AtelSetMenuExecStatus(int status) {
+    g_AtelMenuExecStatus = status;
 }
 
 float AtelGetPolarMoveSpeedScale(void) {
@@ -319,10 +323,11 @@ int Atel_SetSaveEventBit(int bit) {
     return 1;
 }
 
-int AtelGetSaveEventBit(int n) {
+int AtelGetSaveEventBit(int bit) {
     int *w = TkGetSaveEventAddress()->scriptFlags;
 
-    return (w[n / 32] >> n) & 1;
+    /* EE srav already masks the shift. An explicit mask adds an andi. */
+    return (w[bit / 32] >> (bit HOST_ONLY(& 31))) & 1;
 }
 
 AtelExpansion *AtelGetBinHdrExpand(ScrBlobQ *p) {
@@ -345,23 +350,23 @@ AtelExpansionExtra *AtelGetBinHdrExpandExtra(ScrBlobQ *p) {
 
 int AtelGetBinHdrExpandAddChr(ScrBlobQ *p) {
     AtelExpansion *q = AtelGetBinHdrExpand(p);
-    int v = 0;
+    int count = 0;
 
     if (q != 0) {
-        v = q->addChr;
+        count = q->addChr;
     }
-    ATEL_TRACE(g_AtelTraceAddChrCount, v);
-    return v;
+    ATEL_TRACE(g_AtelTraceAddChrCount, count);
+    return count;
 }
 
 int AtelGetBinHdrExpandMusic(ScrBlobQ *p) {
     AtelExpansion *q = AtelGetBinHdrExpand(p);
-    int v = 0;
+    int music = 0;
 
     if (q != 0) {
-        v = q->music;
+        music = q->music;
     }
-    return v;
+    return music;
 }
 
 AtelSoundRecord *AtelGetBinHdrFootWork(ScrBlobQ *p) {
@@ -375,12 +380,12 @@ AtelSoundRecord *AtelGetBinHdrFootWork(ScrBlobQ *p) {
 
 int AtelGetBinHdrExpandSpFlags(ScrBlobQ *p) {
     AtelExpansion *q = AtelGetBinHdrExpand(p);
-    int v = 0;
+    int flags = 0;
 
     if (q != 0) {
-        v = q->spFlags;
+        flags = q->spFlags;
     }
-    return v;
+    return flags;
 }
 
 int AtelGetBinHdrSepCount(ScrBlobQ *p) {
@@ -432,12 +437,12 @@ float AtelGetBinHdrGuideRotation(ScrBlobQ *p, int i) {
 
 char *AtelGetBinHdrExpandSoundEvent(ScrBlobQ *p) {
     AtelExpansionExtra *r = AtelGetBinHdrExpandExtra(p);
-    char *v = 0;
+    char *soundEvent = 0;
 
     if (r != 0) {
-        v = (char *)p + r->soundEventOffset;
+        soundEvent = (char *)p + r->soundEventOffset;
     }
-    return v;
+    return soundEvent;
 }
 
 int AtelGetBinHdrGuideActorCount(ScrBlobQ *p) {
@@ -505,12 +510,12 @@ AtelSoundTable *AtelGetBinHdrSoundTable(ScrBlobQ *p) {
 
 int AtelGetBinHdrSoundCount(ScrBlobQ *p) {
     AtelSoundTable *x = AtelGetBinHdrSoundTable(p);
-    int v = 0;
+    int count = 0;
 
     if (x != 0) {
-        v = x->count;
+        count = x->count;
     }
-    return v;
+    return count;
 }
 
 typedef struct AtelKeyEntry {
@@ -523,6 +528,7 @@ typedef struct AtelKeyTable {
     AtelKeyEntry entries[1];
 } AtelKeyTable;
 
+/* The original compares the first key against both cached keys. */
 int AtelGetMotionRequestResult(AtelKeyTable *t, int key, int key2) {
     if (key == g_AtelMotionRequestKeyA && key == g_AtelMotionRequestKeyB) {
         return g_AtelMotionRequestResult;
@@ -552,7 +558,7 @@ void AtelScanExtraKeyTable(int unused, int key, int key2) {
 
     if (MsBattleCheck_thunk() == 0) {
         tbl = 0;
-        old = AtelChangeCurrentCtrl(0);
+        old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
         if (g_AtelCurCtrlWork->script != 0) {
             tbl = AtelGetBinHdrExtraKeyTable(g_AtelCurCtrlWork->script);
         }
@@ -588,7 +594,7 @@ char *AtelGetBinHdrExpandList(ScrBlobQ *p) {
 }
 
 u16 *AtelGetEventExpandList(int dump) {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     u16 *tbl;
     int n;
 
@@ -612,23 +618,23 @@ u16 *AtelGetEventExpandList(int dump) {
 }
 
 void AtelEventRemoveGuideMap(void) {
-    EvGameState *v = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
-    if (g_AtelCurCtrlWork->flags.w & 0x8000) {
-        g_AtelCurCtrlWork->flags.w &= ~0x8000;
+    if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_GUIDE_MAP) {
+        g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_GUIDE_MAP;
         Yn_GuideMapRemoveStub();
     }
-    AtelSetCurrentCtrl(v);
+    AtelSetCurrentCtrl(old);
 }
 
 void AtelSetGuideMapFlag(void) {
-    EvGameState *v = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
-    if ((g_AtelCurCtrlWork->flags.w & 0x8000) == 0) {
-        g_AtelCurCtrlWork->flags.w |= 0x8000;
+    if ((g_AtelCurCtrlWork->flags.w & ATEL_CTRL_GUIDE_MAP) == 0) {
+        g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_GUIDE_MAP;
         Yn_GuideMapSetupStub();
     }
-    AtelSetCurrentCtrl(v);
+    AtelSetCurrentCtrl(old);
 }
 
 void AtelEventSetupGuideMap(void) {
@@ -636,15 +642,17 @@ void AtelEventSetupGuideMap(void) {
     Yn_GuideMapSetMode(0);
 }
 
-void Atel_AddLoveParam(int id, int b) {
+/* The event bit is shared by all characters. Only the first eligible
+ * interaction in this event can change a character's affection. */
+void Atel_AddLoveParam(int id, int interaction) {
     SaveData *r;
     int add;
-    int v;
+    int eventId;
     int i;
     int bit;
 
-    if (g_AtelCurCtrlWork->flags.w & 0x400000) {
-        if (b != 0) {
+    if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_INTERACT_LOVE) {
+        if (interaction != ATEL_EVENT_INTERACT) {
             return;
         }
         if (AtelIsBind(id) == 0) {
@@ -652,9 +660,10 @@ void Atel_AddLoveParam(int id, int b) {
         }
         r = TkGetSaveEventAddress();
         id = AtelGetBasicWork(id)->boundPcId;
-        if ((u32)id >= 8) {
+        if ((u32)id >= ATEL_PC_COUNT) {
             return;
         }
+        /* Signed shifts preserve the two original srav instructions. */
         if (((s32)AtelGetLoveParamDisable() >> id) & 1) {
             return;
         }
@@ -665,10 +674,10 @@ void Atel_AddLoveParam(int id, int b) {
         if (MsGetSaveChrMan(id) == 1) {
             add = g_AtelCurCtrlWork->maleLoveGain;
         }
-        v = AtelGetNowEventJumpId();
-        bit = v % 32;
-        i = v / 32;
-        if (i < 20) {
+        eventId = AtelGetNowEventJumpId();
+        bit = eventId % 32;
+        i = eventId / 32;
+        if (i < (int)(sizeof(r->loveEventBits) / sizeof(r->loveEventBits[0]))) {
             if (((s32)r->loveEventBits[i] >> bit) & 1) {
                 return;
             }
@@ -679,43 +688,47 @@ void Atel_AddLoveParam(int id, int b) {
     }
 }
 
-void AtelStartMapRead(int a, int b, int c) {
-    if (a > 0) {
-        if (c != 0) {
-            if (b != 0) {
-                yiBattleMapRead(a, 0);
+/* Both cache paths issue the same request. Combining them removes
+ * eight instructions from the EE dispatch. */
+void AtelStartMapRead(int mapId, int noCache, int battle) {
+    if (mapId > 0) {
+        if (battle != 0) {
+            if (noCache != 0) {
+                yiBattleMapRead(mapId, 0);
             } else {
-                yiBattleMapRead(a, 0);
+                yiBattleMapRead(mapId, 0);
             }
         } else {
-            if (b != 0) {
-                yiFieldMapRead(a, 0);
+            if (noCache != 0) {
+                yiFieldMapRead(mapId, 0);
             } else {
-                yiFieldMapRead(a, 0);
+                yiFieldMapRead(mapId, 0);
             }
         }
     }
 }
 
-void AtelMapLoad(int a) {
-    TkSetEventJumpMapNo(a, 0);
-    AtelStartMapRead(a, 0, 0);
+void AtelMapLoad(int mapId) {
+    TkSetEventJumpMapNo(mapId, 0);
+    AtelStartMapRead(mapId, 0, 0);
 }
 
-void AtelMapLoadBtl(int a) {
-    TkSetEventJumpMapNo(a, 0);
-    AtelStartMapRead(a, 0, 1);
+void AtelMapLoadBtl(int mapId) {
+    TkSetEventJumpMapNo(mapId, 0);
+    AtelStartMapRead(mapId, 0, 1);
 }
 
-void AtelMapLoadNoCache(int a) {
-    TkSetEventJumpMapNo(a, 0);
-    AtelStartMapRead(a, 1, 0);
+void AtelMapLoadNoCache(int mapId) {
+    TkSetEventJumpMapNo(mapId, 0);
+    AtelStartMapRead(mapId, 1, 0);
 }
 
 extern int Atel_AddSepLoad(int, int);
 extern void AtelClearSepLoadCount(void);
 extern void SndSepClearMask(int, int, int, int, int, int, int, int);
 
+/* Leaving an event preserves a different set of tracks than entering
+ * battle. The driver receives only the first eight retained SEP IDs. */
 void Atel_LoadEventSeps(ScrBlobQ *unused, int leavingEvent, int group) {
     int keep[16];
     int i;
@@ -728,7 +741,7 @@ void Atel_LoadEventSeps(ScrBlobQ *unused, int leavingEvent, int group) {
         keep[i] = -1;
     }
     n = 0;
-    old = AtelChangeCurrentCtrl(0);
+    old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     script = g_AtelCurCtrlWork->script;
     count = AtelGetBinHdrSepCount(script);
     AtelClearSepLoadCount();
@@ -757,7 +770,8 @@ void Atel_LoadEventSeps(ScrBlobQ *unused, int leavingEvent, int group) {
                 skip = Atel_AddSepLoad(id, flags);
             }
         }
-        if (skip != 1 && !(id & 0x80000000)) {
+        /* The sign bit distinguishes SEB handles, which the mask omits. */
+        if (skip != 1 && !(id & 0x80000000U)) {
             keep[n] = id;
             if (n <= 14) {
                 n++;
@@ -788,7 +802,7 @@ void AtelEventSetUpFoot3d(ScrBlobQ *p) {
 }
 
 void AtelEventSetUpSep(ScrBlobQ *script, AtelSepHeader *header, int keepHeader) {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
     if (keepHeader == 1) {
         g_AtelCurCtrlWork->sepHeader = header;
@@ -804,7 +818,7 @@ void AtelEventRemoveSep(int leavingEvent) {
     EvGameState *old;
 
     SndStopStream();
-    old = AtelChangeCurrentCtrl(0);
+    old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     if (g_AtelCurCtrlWork->script != 0) {
         AtelLoadEventSepsAllGroups(g_AtelCurCtrlWork->script, leavingEvent);
         AtelSetCurrentCtrl(old);
@@ -916,7 +930,7 @@ void AtelEventKickBGSep(ScrBlobQ *p, int newEvent)
 
 void Atel_TranslateBGSeps(int frames, int volume, int includeExtra) {
     SaveData *r = TkGetSaveEventAddress();
-    EvGameState *old = AtelChangeCurrentCtrl(0);
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
     if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_ACTIVE) {
         int i = 0;
@@ -959,27 +973,31 @@ void AtelBGSepFade(int frames, int volume) {
 }
 
 void AtelClearCtrlSepHeader(int id) {
-    EvGameState *v = AtelChangeCurrentCtrl(id);
+    EvGameState *old = AtelChangeCurrentCtrl(id);
 
     g_AtelCurCtrlWork->sepHeader = 0;
-    AtelSetCurrentCtrl(v);
+    AtelSetCurrentCtrl(old);
 }
 
+/* The camera supplies the default map. Later layouts can replace
+ * it with a language-specific map from the expansion. */
 int AtelGetMapIndex(ScrBlobQ *p, int i) {
-    int v = p->cameraOffset;
+    /* Reuse the offset register for the map ID. Splitting them moves
+     * the camera lookup out of the branch delay slot. */
+    int mapIndex = p->cameraOffset;
 #ifdef FFX_TARGET_JP
-    if (v == 0) {
+    if (mapIndex == 0) {
         return -1;
     }
-    return ((CamInfo *)((char *)p + v))[i].mapIndex;
+    return ((CamInfo *)((char *)p + mapIndex))[i].mapIndex;
 #else
     AtelExpansionExtra *s;
 
-    if (v == 0) {
+    if (mapIndex == 0) {
         printf(g_AtelMapIndexNoneFmt);
         return -1;
     }
-    v = ((CamInfo *)((char *)p + v))[i].mapIndex;
+    mapIndex = ((CamInfo *)((char *)p + mapIndex))[i].mapIndex;
     s = AtelGetBinHdrExpandExtra(p);
     if (s != 0) {
         if (s->localizedMapsOffset != 0) {
@@ -987,45 +1005,45 @@ int AtelGetMapIndex(ScrBlobQ *p, int i) {
 
 #ifndef FFX_MSG_EARLY
 #ifdef FFX_MSG_US
-            if (FFXGetLang() == 0 && TkGetSaveConfigEnglish() != 0) {
+            if (FFXGetLang() == ATEL_LANG_JP && TkGetSaveConfigEnglish() != 0) {
 #else
             if (TkGetSaveConfigEnglish() != 0) {
 #endif
-                lang = 1;
+                lang = ATEL_LANG_US;
             }
 #endif
             if (lang >= 16) {
-                lang = 0;
+                lang = ATEL_LANG_JP;
             }
             if (lang < 0) {
-                lang = 0;
+                lang = ATEL_LANG_JP;
             }
-            v = ((int *)((char *)p + s->localizedMapsOffset))[lang];
-            printf(g_AtelMapIndexCountryFmt, v, lang);
+            mapIndex = ((int *)((char *)p + s->localizedMapsOffset))[lang];
+            printf(g_AtelMapIndexCountryFmt, mapIndex, lang);
         } else {
-            printf(g_AtelMapIndexDefaultFmt, v);
+            printf(g_AtelMapIndexDefaultFmt, mapIndex);
         }
     } else {
-        printf(g_AtelMapIndexDefaultFmt, v);
+        printf(g_AtelMapIndexDefaultFmt, mapIndex);
     }
-    return v;
+    return mapIndex;
 #endif
 }
 
-int AtelGetMapFileCdPos(int n) {
-    return (n << 1) | 1;
+int AtelGetMapFileCdPos(int mapIndex) {
+    return (mapIndex << 1) | 1;
 }
 
-int AtelGetTexFileCdPos(int n) {
-    return n << 1;
+int AtelGetTexFileCdPos(int mapIndex) {
+    return mapIndex << 1;
 }
 
-void AtelSetMapFadeFrames(int v) {
-    TkGetSaveEventAddress()->control10.bytes[2] = v;
+void AtelSetMapFadeFrames(int frames) {
+    TkGetSaveEventAddress()->control10.bytes[2] = frames;
 }
 
-void AtelSetMapFadeType(int v) {
-    TkGetSaveEventAddress()->control10.bytes[1] = v;
+void AtelSetMapFadeType(int type) {
+    TkGetSaveEventAddress()->control10.bytes[1] = type;
 }
 
 int AtelGetMapFadeFrames(void) {
@@ -1036,27 +1054,27 @@ int AtelGetMapFadeType(void) {
     return TkGetSaveEventAddress()->control10.bytes[1];
 }
 
-void AtelSetEventJump2(int a, int b, int c) {
-    int s;
+void AtelSetEventJump2(int eventId, int entry, int fade) {
+    int frames;
 
     ATEL_TRACE(g_AtelTraceEventJump);
-    if (g_AtelCurCtrlWork->flags.w & 0x80) {
+    if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_EVENT_JUMP) {
         AtelUcOff();
-        TkSetEventJump(a, b);
+        TkSetEventJump(eventId, entry);
         AtelCallEventHookA();
         MsBattleExeClear();
-        g_AtelCurCtrlWork->flags.w &= ~0x80;
-        g_AtelCurCtrlWork->eventFlags.w |= 2;
+        g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_EVENT_JUMP;
+        g_AtelCurCtrlWork->eventFlags.w |= ATEL_JUMP_PENDING;
         AtelSetSnd3dVolumeDiffRatio(-0.06666667f);
-        if (c != 0) {
-            s = AtelGetMapFadeFrames();
-            TkSetFadeOut(s);
+        if (fade != 0) {
+            frames = AtelGetMapFadeFrames();
+            TkSetFadeOut(frames);
             switch (AtelGetMapFadeType()) {
-            case 0:
-                Sg_FadeOut(s);
+            case ATEL_FADE_BLACK:
+                Sg_FadeOut(frames);
                 break;
-            case 1:
-                Sg_FadeOutW(s);
+            case ATEL_FADE_WHITE:
+                Sg_FadeOutW(frames);
                 break;
             }
         } else {
@@ -1065,8 +1083,8 @@ void AtelSetEventJump2(int a, int b, int c) {
     }
 }
 
-void AtelSetEventJumpNoFade(int a, int b) {
-    AtelSetEventJump2(a, b, 0);
+void AtelSetEventJumpNoFade(int eventId, int entry) {
+    AtelSetEventJump2(eventId, entry, 0);
 }
 
 int AtelGetLastEventJumpId(void) {
@@ -1101,8 +1119,8 @@ int AtelGetNowEventJumpMapIdNo(void) {
     return TkGetNowEventJumpMapIdNo();
 }
 
-void AtelSetEventJumpMapNoKeepMapIdNo(int a) {
-    TkSetEventJumpMapNo(a, TkGetNowEventJumpMapIdNo());
+void AtelSetEventJumpMapNoKeepMapIdNo(int mapNo) {
+    TkSetEventJumpMapNo(mapNo, TkGetNowEventJumpMapIdNo());
 }
 
 CamInfo *AtelGetBinHdrCamInfo(ScrBlobQ *p, int k) {
@@ -1169,19 +1187,20 @@ int *AtelGetCameraWorkAdrsFromID(int id) {
 
 int AtelGetWorkerExecState(int id) {
     Actor *a = AtelGetBasicWork(id);
-    int v = (a->flags34.u >> 10) & 7;
-    int n;
+    int state = (a->flags34.u >> ATEL_ACTOR_EXEC_STATE_SHIFT) & 7;
+    int result;
 
-    if (v >= 0) {
-        if (v > 5) {
-            n = 5;
+    /* The EE code retains the lower bound even for a three-bit state. */
+    if (state >= 0) {
+        if (state > ATEL_EXEC_LIMIT) {
+            result = ATEL_EXEC_LIMIT;
         } else {
-            n = v;
+            result = state;
         }
     } else {
-        n = 0;
+        result = 0;
     }
-    return n;
+    return result;
 }
 
 int AtelStrLen(const u8 *s) {
@@ -1228,8 +1247,8 @@ EvGameState *AtelSetCurrentCtrl(EvGameState *ctrl) {
     return old;
 }
 
-EvGameState *AtelChangeCurrentCtrl(int a) {
-    return AtelSetCurrentCtrl(AtelGetCtrlWork(a));
+EvGameState *AtelChangeCurrentCtrl(int controllerId) {
+    return AtelSetCurrentCtrl(AtelGetCtrlWork(controllerId));
 }
 
 #ifndef FFX_PARTIAL_EE
