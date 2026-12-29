@@ -17,8 +17,9 @@ extern char g_TkEntryNameFmt[], g_TkIopModuleFmt[], g_TkIopErrorFmt[], g_TkIopDo
 void func_002D9188(void) {
 }
 
-typedef struct { s8 a; s8 b; } S2Bytes_2D9208;
-extern S2Bytes_2D9208 g_TkMcPathSlash;
+/* "/", copied with its terminator in one store */
+typedef struct { char slash; char end; } McPathSlash;
+extern McPathSlash g_TkMcPathSlash;
 
 #ifdef FFX_TARGET_SEP28
 extern char g_TkMcResultFmt[], g_TkMcSyncMsg[], g_TkOpenErrorMsg[];
@@ -232,27 +233,29 @@ void TkDebugTagPrintNop(char *unusedFmt, char *unusedName, int unusedLen) {
 }
 #endif
 
-void TkMcMakeFilePath(char *arg0, char *arg1, int arg2)
+/* Path of a save file: /name/name */
+void TkMcMakeFilePath(char *path, char *format, int number)
 {
-    char sp[0x400];
+    char name[0x400];
 
-    sprintf(sp, arg1, arg2);
-    *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
-    strcat(arg0, sp);
-    strcat(arg0, (const char *)&g_TkMcPathSlash);
-    strcat(arg0, sp);
+    sprintf(name, format, number);
+    *(McPathSlash *)path = g_TkMcPathSlash;
+    strcat(path, name);
+    strcat(path, (const char *)&g_TkMcPathSlash);
+    strcat(path, name);
 }
 
-void TkMcMakePath(char *arg0, char *arg1) {
-    char sp[0x400];
-    int n;
+/* Search pattern for all saves: the two digits of the slot become ?? */
+void TkMcMakePath(char *path, char *format) {
+    char name[0x400];
+    int length;
 
-    sprintf(sp, arg1, 0);
-    *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
-    strcat(arg0, sp);
-    n = strlen(arg0);
-    arg0[n - 1] = '?';
-    arg0[n - 2] = '?';
+    sprintf(name, format, 0);
+    *(McPathSlash *)path = g_TkMcPathSlash;
+    strcat(path, name);
+    length = strlen(path);
+    path[length - 1] = '?';
+    path[length - 2] = '?';
 }
 
 /* two trailing ASCII digits of the string -> number */
@@ -364,15 +367,17 @@ extern int sceCdMmode(int);
 extern int sceFsReset(void);
 extern void func_2031988(void);
 
+enum { CD_MEDIA_CD = 1, CD_MEDIA_DVD = 2 };
+
 void TkSg_IOPInit(void)
 {
-    char buf[0x40];
-    char argbuf[0x100];
+    char path[0x40];
+    char args[0x100];
     IopModEntry *mods;
-    int hdd_ok;
+    int loadHdd;
     char *dir;
-    int hdd_flag;
-    int cnt;
+    int hddLoaded;
+    int count;
     int i;
 
 #ifndef FFX_MSG_EARLY
@@ -386,22 +391,22 @@ void TkSg_IOPInit(void)
     }
 #endif
 #ifdef FFX_MSG_EARLY
-    hdd_ok = 1;
-    hdd_flag = 1;
+    loadHdd = 1;
+    hddLoaded = 1;
 #else
     if (FFXGetHddEnable() != 0) {
-        hdd_ok = 1;
-        hdd_flag = 1;
+        loadHdd = 1;
+        hddLoaded = 1;
     } else {
-        hdd_ok = 0;
-        hdd_flag = 0;
+        loadHdd = 0;
+        hddLoaded = 0;
     }
 #endif
 
     sceSifInitRpc(0);
     sceCdInit(0);
 #ifndef FFX_TARGET_JP
-    sprintf(buf, g_TkIopImagePathFmt, dir, g_TkIopImageFileName);
+    sprintf(path, g_TkIopImagePathFmt, dir, g_TkIopImageFileName);
 #endif
 
     if (g_FFXPcFlag == 0) {
@@ -409,7 +414,7 @@ void TkSg_IOPInit(void)
 #ifdef FFX_TARGET_JP
             while (sceSifRebootIop(g_TkIopImageFileName) == 0) {
 #else
-            while (sceSifRebootIop(buf) == 0) {
+            while (sceSifRebootIop(path) == 0) {
 #endif
             }
             while (sceSifSyncIop() == 0) {
@@ -418,9 +423,9 @@ void TkSg_IOPInit(void)
             sceCdInit(0);
         }
         if (g_TkIopCdMediaFlag == 0) {
-            sceCdMmode(2);
+            sceCdMmode(CD_MEDIA_DVD);
         } else {
-            sceCdMmode(1);
+            sceCdMmode(CD_MEDIA_CD);
         }
         sceFsReset();
     }
@@ -428,62 +433,62 @@ void TkSg_IOPInit(void)
     g_TkIopModLoadedMask = 0;
 #ifdef FFX_TARGET_JP
     for (i = 0; (u32)i < 12; i++) {
-        IopModEntry *m = &g_TkIopModListPrimary[i];
+        IopModEntry *module = &g_TkIopModListPrimary[i];
 #else
     if (TkGetTGS() != 0) {
-        cnt = 6;
+        count = 6;
         mods = g_TkIopModListSecondary;
     } else {
-        cnt = 0xC;
+        count = 12;
         mods = g_TkIopModListPrimary;
     }
 
-    for (i = 0; i < cnt; i++) {
-        IopModEntry *m = &mods[i];
+    for (i = 0; i < count; i++) {
+        IopModEntry *module = &mods[i];
 #endif
-        int retry = m->retries;
-        int arglen;
-        char *argp;
-        int r;
+        int retry = module->retries;
+        int argBytes;
+        char *argument;
+        int id;
 
-        if (ffx_debugmode == 0 && m->debugOnly != 0) {
+        if (ffx_debugmode == 0 && module->debugOnly != 0) {
             continue;
         }
-        if (m->hdd > 0 && hdd_ok == 0) {
+        if (module->hdd > 0 && loadHdd == 0) {
             continue;
         }
-        if ((m->fromHost != 0 && g_TkIopModFromHostFlag != 0) || g_FFXPcFlag != 0) {
-            if (m->hostRoot != 0 && g_TkIopModHostRootFlag != 0) {
-                sprintf(buf, g_TkIopIrxHostPathFmt, m->name);
+        if ((module->fromHost != 0 && g_TkIopModFromHostFlag != 0) || g_FFXPcFlag != 0) {
+            if (module->hostRoot != 0 && g_TkIopModHostRootFlag != 0) {
+                sprintf(path, g_TkIopIrxHostPathFmt, module->name);
             } else {
-                sprintf(buf, g_TkIopIrxHostProjPathFmt, m->name);
+                sprintf(path, g_TkIopIrxHostProjPathFmt, module->name);
             }
         } else {
 #ifdef FFX_TARGET_JP
-            u8 *p;
+            u8 *letter;
 
-            sprintf(buf, g_TkIopIrxCdPathFmt, m->name);
-            p = (u8 *)buf + 8;
+            sprintf(path, g_TkIopIrxCdPathFmt, module->name);
+            letter = (u8 *)path + 8;
 #else
-            char *p;
+            char *letter;
 
-            sprintf(buf, g_TkIopIrxCdPathFmt, dir, m->name);
-            p = buf + strlen(dir);
+            sprintf(path, g_TkIopIrxCdPathFmt, dir, module->name);
+            letter = path + strlen(dir);
 #endif
-            while (*p != 0) {
-                if ((u8)(*p - 'a') < 26) {
-                    *p -= 0x20;
+            while (*letter != 0) {
+                if ((u8)(*letter - 'a') < 26) {
+                    *letter -= 'a' - 'A';
                 }
-                p++;
+                letter++;
             }
         }
 
 #ifdef FFX_TARGET_SEP28
-        printf(g_TkIopModuleFmt, buf);
+        printf(g_TkIopModuleFmt, path);
 #endif
-        arglen = TkCopyIopModuleArgs(argbuf, m->arg);
-        argp = (arglen != 0) ? argbuf : 0;
-        while ((r = sceSifLoadModule(buf, arglen, argp)) < 0) {
+        argBytes = TkCopyIopModuleArgs(args, module->arg);
+        argument = (argBytes != 0) ? args : 0;
+        while ((id = sceSifLoadModule(path, argBytes, argument)) < 0) {
             if (retry < 0) {
                 for (i = 0; i < 100000; i++) {
                 }
@@ -492,30 +497,30 @@ void TkSg_IOPInit(void)
                     retry--;
                 }
                 if (retry == 0) {
-                    if (m->hdd == 1) {
-                        hdd_ok = 0;
-                        hdd_flag = 0;
+                    if (module->hdd == 1) {
+                        loadHdd = 0;
+                        hddLoaded = 0;
                     }
-                    if (m->hdd != 0) {
-                        hdd_flag = 0;
+                    if (module->hdd != 0) {
+                        hddLoaded = 0;
                     }
                     break;
                 }
             }
         }
-        if (r >= 0) {
+        if (id >= 0) {
             g_TkIopModLoadedMask |= 1 << i;
         }
 #ifdef FFX_TARGET_SEP28
-        printf(r >= 0 ? g_TkIopDoneMsg : g_TkIopErrorFmt, r);
+        printf(id >= 0 ? g_TkIopDoneMsg : g_TkIopErrorFmt, id);
 #endif
     }
 
     hdd_IopInitHookStub();
 #ifdef FFX_TARGET_SEP28
-    printf(g_TkIopHddFmt, hdd_flag);
+    printf(g_TkIopHddFmt, hddLoaded);
 #endif
-    CdSetHddAvailable(hdd_flag);
+    CdSetHddAvailable(hddLoaded);
     if (ffx_debugmode != 0) {
         func_2031988();
     }

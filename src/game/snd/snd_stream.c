@@ -9,27 +9,33 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/platform_sound_ext.h"
 
-s32 SndSep_IsValidHandle(s32 a) {
-    u32 m = a & 0x80000000;
-    return m == 0;
+/* A handle of a sound effect: an index, and a flag for the common effects. The driver takes them apart. */
+#define SND_HANDLE_COMMON 0x80000000
+#define SND_VOLUME_MAX 0x7F
+#define SND_PAN_CENTER 0x3F
+
+/* Returns whether the effect was loaded separately, the first argument of the driver calls. */
+s32 SndSep_IsValidHandle(s32 handle) {
+    u32 shared = handle & SND_HANDLE_COMMON;
+    return shared == 0;
 }
 
-u32 SndSep_HandleIndex(u32 v) {
-    return v & 0x7FFFFFFF;
+u32 SndSep_HandleIndex(u32 handle) {
+    return handle & ~SND_HANDLE_COMMON;
 }
 
-void SndPlay(s32 a, s32 b, s32 c, s32 d) {
+void SndPlay(s32 separate, s32 index, s32 pan, s32 volume) {
     if (g_SndSepLockFlag == 0) {
-        SqsSePlay(a, b, c, d);
+        SqsSePlay(separate, index, pan, volume);
     }
 }
 
-void SndSeStop(int a, int b) {
-    SqsSeStop(a, b);
+void SndSeStop(int separate, int index) {
+    SqsSeStop(separate, index);
 }
 
-void SndPlayClick(u32 a) {
-    SqsSePlay(0, a & 0x7FFFFFFF, 0x3F, 0x7F);
+void SndPlayClick(u32 handle) {
+    SqsSePlay(0, handle & ~SND_HANDLE_COMMON, SND_PAN_CENTER, SND_VOLUME_MAX);
 }
 
 extern char g_SndStreamPcNameVeFmt[];
@@ -40,61 +46,75 @@ extern char g_SndStreamPcNameExt[];
 extern char g_SndStreamNameFmt[], g_SndStraightAlignment[], g_SndBattleAlignment[], g_SndShoutAlignment[];
 #endif
 
-void SndStreamPCName(u32 a, char *buf)
+/* A voice id: the number of the line (chapter, scene and line, two digits each) and two letters, 1 for a. */
+#define SND_VOICE_NUMBER(voice) ((voice) >> 12)
+#define SND_VOICE_LETTER1(voice) (((voice) >> 6) & 0x1F)
+#define SND_VOICE_LETTER2(voice) ((voice) & 0x1F)
+#define SND_LETTER_BASE ('a' - 1)
+#define SND_NO_POSITION 0xFFFFFFFF
+/* The voice that is played if the file of a voice is missing, and its place on the disc. */
+#define SND_MISSING_VOICE 0x504
+enum { SND_VOICE_GROUP_EARLY = 25, SND_VOICE_GROUP_LATE = 27, SND_VOICE_LATE_CHAPTER = 21 };
+#define SND_NAME_FRAMES 120             /* how long the debug display shows the name */
+
+void SndStreamPCName(u32 voice, char *buf)
 {
-    int c1 = (a >> 6) & 0x1F;
-    int c2 = a & 0x1F;
-    u32 id = a >> 12;
+    int letter1 = SND_VOICE_LETTER1(voice);
+    int letter2 = SND_VOICE_LETTER2(voice);
+    u32 number = SND_VOICE_NUMBER(voice);
 #ifdef FFX_TARGET_JP
-    sprintf(buf, g_SndStreamPcNameVjFmt, id);
-    c1 += 0x60;
-    c2 += 0x60;
+    sprintf(buf, g_SndStreamPcNameVjFmt, number);
+    letter1 += SND_LETTER_BASE;
+    letter2 += SND_LETTER_BASE;
 #else
     int lang = FFXGetLang();
 
-    c1 += 0x60;
-    c2 += 0x60;
+    letter1 += SND_LETTER_BASE;
+    letter2 += SND_LETTER_BASE;
     switch (lang) {
 #ifndef FFX_MSG_EARLY
     case 0:
-        sprintf(buf, g_SndStreamPcNameVeFmt, id);
+        sprintf(buf, g_SndStreamPcNameVeFmt, number);
         break;
 #endif
     case 1:
-        sprintf(buf, g_SndStreamPcNameVeFmt, id);
+        sprintf(buf, g_SndStreamPcNameVeFmt, number);
         break;
     case 2:
     case 3:
     case 4:
     case 5:
     case 6:
-        sprintf(buf, g_SndStreamPcNameVeFmt, id);
+        sprintf(buf, g_SndStreamPcNameVeFmt, number);
         break;
 #ifdef FFX_MSG_EARLY
     case 0:
 #endif
     default:
-        sprintf(buf, g_SndStreamPcNameVjFmt, id);
+        sprintf(buf, g_SndStreamPcNameVjFmt, number);
         break;
     }
 #endif
-    buf[8] = c1;
-    buf[9] = c2;
+    buf[8] = letter1;
+    buf[9] = letter2;
     buf[10] = 0;
     strcat(buf, g_SndStreamPcNameExt);
 }
 
 extern u16 *g_SndStreamDVDPosTable;
 
-u32 SndStreamDVDPos(u32 a0)
+/* Looks a voice up in the table of the disc. The table has three levels: each begins with its number of entries, and an
+ * entry is an offset in bytes, in the last level a sector relative to the file of the chapter (0xFFFF: no such line).
+ * Returns the chapter in the high half and the sector in the low half. */
+u32 SndStreamDVDPos(u32 voice)
 {
-    u32 x = a0 >> 12;
-    u32 mid = (x / 100) % 100;
-    u32 lo = x % 100;
-    u32 hi = (x / 10000) % 100;
+    u32 number = SND_VOICE_NUMBER(voice);
+    u32 scene = (number / 100) % 100;
+    u32 line = number % 100;
+    u32 chapter = (number / 10000) % 100;
     u16 *base;
-    u16 *p;
-    u32 res;
+    u16 *offsets;
+    u32 pos;
 #ifndef FFX_TARGET_JP
     u32 next;
     int i;
@@ -103,162 +123,157 @@ u32 SndStreamDVDPos(u32 a0)
 #endif
     base = g_SndStreamDVDPosTable;
     if (base != 0) {
-        p = base;
-        if (hi >= p[0]) {
-            return 0xFFFFFFFF;
+        offsets = base;
+        if (chapter >= offsets[0]) {
+            return SND_NO_POSITION;
         }
-        p = (u16 *)((u8 *)p + p[hi + 1]);
-        if (mid >= p[0]) {
-            return 0xFFFFFFFF;
+        offsets = (u16 *)((u8 *)offsets + offsets[chapter + 1]);
+        if (scene >= offsets[0]) {
+            return SND_NO_POSITION;
         }
-        p = (u16 *)((u8 *)base + p[mid + 1]);
-        if (lo >= p[0]) {
-            return 0xFFFFFFFF;
+        offsets = (u16 *)((u8 *)base + offsets[scene + 1]);
+        if (line >= offsets[0]) {
+            return SND_NO_POSITION;
         }
-        res = p[lo + 1];
-        if (res == 0xFFFF) {
-            return 0xFFFFFFFF;
+        pos = offsets[line + 1];
+        if (pos == 0xFFFF) {
+            return SND_NO_POSITION;
         }
-        res &= 0xFFFF;
-        res |= (hi << 16);
+        pos &= 0xFFFF;
+        pos |= (chapter << 16);
 #ifndef FFX_TARGET_JP
         i = 1;
-        next = p[lo + 2];
+        next = offsets[line + 2];
         while (next == 0xFFFF) {
             i++;
-            next = ((u16 *)((u8 *)p + (lo * 2)))[1 + i];
+            next = ((u16 *)((u8 *)offsets + (line * 2)))[1 + i];
         }
-        if (next > (res & 0xFFFF)) {
-            next -= (res & 0xFFFF);
+        if (next > (pos & 0xFFFF)) {
+            next -= (pos & 0xFFFF);
         } else {
             next = 0;
         }
         g_SndStreamDVDSectorCount = next;
 #endif
-        return res;
+        return pos;
     }
-    return 0xFFFFFFFF;
+    return SND_NO_POSITION;
 }
 
 /* Module: sound driver wrappers (calls into the 0x25xxxx sound library; handle = bit31 flag + 31 bit id) */
 
-s32 Atel_StreamSeek(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
+s32 Atel_StreamSeek(s32 *sector, s32 *count, s32 *group, s32 voice, u32 pos) {
     char name[0x10];
     char name2[0x10];
-    s32 base;
-    s32 ret;
-    s32 n;
+    s32 file;
+    s32 start;
+    s32 first;
     SysVt *cd;
 
-    n = 1;
+    first = 1;
     if (count != 0) {
-        n = *count;
+        first = *count;
     }
-    if (pos == 0xFFFFFFFF) {
-        n = 1;
-        SndStreamPCName(id, name);
+    if (pos == SND_NO_POSITION) {
+        first = 1;
+        SndStreamPCName(voice, name);
 #ifdef FFX_TARGET_SEP28
         printf(g_SndStreamNameFmt, name);
 #endif
-        g_SndStreamFileNameTimer = 0x78;
+        g_SndStreamFileNameTimer = SND_NAME_FRAMES;
         strcpy(g_SndStreamFileName, name);
         strcpy(g_SndCurStreamFileName, name);
         SndToUpper(g_SndStreamFileName);
-        pos = SndStreamDVDPos(0x504);
-        *mode = 0x19;
+        pos = SndStreamDVDPos(SND_MISSING_VOICE);
+        *group = SND_VOICE_GROUP_EARLY;
     } else {
-        SndStreamPCName(id, name2);
+        SndStreamPCName(voice, name2);
         strcpy(g_SndCurStreamFileName, name2);
     }
     cd = GetCD();
-    cd->selectGroup(*mode);
-    base = (pos >> 16) + n;
+    cd->selectGroup(*group);
+    file = (pos >> 16) + first;
     cd->fileSector(0);
-    ret = cd->fileSector(base) + (pos & 0xFFFF);
+    start = cd->fileSector(file) + (pos & 0xFFFF);
     if (sector != 0) {
-        *sector = base;
+        *sector = file;
     }
     if (count != 0) {
-        *count = n;
+        *count = first;
     }
-    return ret;
+    return start;
 }
 
-void Atel_GetVoiceStreamParams(u32 a, int *b, int *c)
+void Atel_GetVoiceStreamParams(u32 voice, int *group, int *firstFile)
 {
-    u32 v = a >> 12;
+    u32 number = SND_VOICE_NUMBER(voice);
 
-    if (v / 10000 % 100 < 21) {
-        *b = 25;
-        *c = 1;
+    if (number / 10000 % 100 < SND_VOICE_LATE_CHAPTER) {
+        *group = SND_VOICE_GROUP_EARLY;
+        *firstFile = 1;
     } else {
-        *b = 27;
-        *c = 0;
+        *group = SND_VOICE_GROUP_LATE;
+        *firstFile = 0;
     }
 }
-
-typedef struct {
-    u8 pad0[0x11];
-    u8 b11[0x10];
-} Cfg2D7480;
 
 extern s8 g_HddMode;
 extern char g_SndStreamEmptyFileName[];
 extern char *get_hdd_name(int a);
 extern int hdd_module_file_sector_rel(int a, int b);
 
-void SndStandbyStreamMain(u32 id, int a1, int a2) {
+void SndStandbyStreamMain(u32 voice, int group, int firstFile) {
     char buf[0x10];
-    s32 sp10;
-    Cfg2D7480 *cfg = (Cfg2D7480 *)TkGetFFXCofingAdrs();
+    s32 file;
+    FfxConfig *cfg = (FfxConfig *)TkGetFFXCofingAdrs();
 
     if (g_FFXPcFlag != 0 && g_HddMode == 0) {
-        if (SndStreamDVDPos(id) == 0xFFFFFFFF) {
-            SndStreamPCName(id, buf);
+        if (SndStreamDVDPos(voice) == SND_NO_POSITION) {
+            SndStreamPCName(voice, buf);
 #ifdef FFX_TARGET_SEP28
             printf(g_SndStreamNameFmt, buf);
 #endif
-            g_SndStreamFileNameTimer = 0x78;
+            g_SndStreamFileNameTimer = SND_NAME_FRAMES;
             strcpy(g_SndStreamFileName, buf);
-            id = 0x504;
+            voice = SND_MISSING_VOICE;
             strcpy(g_SndCurStreamFileName, buf);
             SndToUpper(g_SndStreamFileName);
-            a1 = 0x19;
-            a2 = 1;
+            group = SND_VOICE_GROUP_EARLY;
+            firstFile = 1;
         }
-        SndStreamPCName(id, buf);
+        SndStreamPCName(voice, buf);
         strcpy(g_SndCurStreamFileName, buf);
         iVoiceStandby(buf, 0, 0);
     } else {
-        u32 v = SndStreamDVDPos(id);
-        int r = Atel_StreamSeek(&sp10, &a2, &a1, id, v);
-        int bit = cfg->b11[a1 / 8] & (1 << (a1 % 8));
-        int flag;
+        u32 pos = SndStreamDVDPos(voice);
+        int sector = Atel_StreamSeek(&file, &firstFile, &group, voice, pos);
+        int discOnly = cfg->discOnlyGroups[group / 8] & (1 << (group % 8));
+        int onHdd;
         char *name = g_SndStreamEmptyFileName;
-        int off = 0;
-        if (bit != 0) {
-            flag = 0;
+        int hddSector = 0;
+        if (discOnly != 0) {
+            onHdd = 0;
         } else {
-            flag = 1;
+            onHdd = 1;
         }
-        if (g_HddMode != 0 && flag != 0) {
-            name = get_hdd_name(a1);
-            off = hdd_module_file_sector_rel(a1, sp10) + (v & 0xFFFF);
+        if (g_HddMode != 0 && onHdd != 0) {
+            name = get_hdd_name(group);
+            hddSector = hdd_module_file_sector_rel(group, file) + (pos & 0xFFFF);
         }
-        iVoiceStandby(name, r, off);
+        iVoiceStandby(name, sector, hddSector);
     }
     SndSqsIopFrame();
     g_SndStandbyState.pend |= 1;
     g_SndStandbyBusy |= g_SndStandbyState.pend;
 }
 
-void SndStandbyStream(s32 v)
+void SndStandbyStream(s32 voice)
 {
-    int first;
-    s32 second;
+    int group;
+    s32 firstFile;
 
-    Atel_GetVoiceStreamParams((u32) v, &first, &second);
-    SndStandbyStreamMain((u32) v, first, second);
+    Atel_GetVoiceStreamParams((u32) voice, &group, &firstFile);
+    SndStandbyStreamMain((u32) voice, group, firstFile);
     g_SndStandbyVoiceFlag = 1;
 }
 
@@ -272,14 +287,14 @@ void SndStopStraightStream(void)
     SqsStraightStreamingStop();
 }
 
-void SndDataSendStraightStream(void *a, void *b, void *c, int d)
+void SndDataSendStraightStream(void *pcm, void *ac3, void *unused, int block)
 {
 #ifdef FFX_TARGET_SEP28
-    if (((uptr)a & 15) || ((uptr)b & 15) || ((uptr)c & 15)) {
+    if (((uptr)pcm & 15) || ((uptr)ac3 & 15) || ((uptr)unused & 15)) {
         printf(g_SndStraightAlignment);
     }
 #endif
-    SqsStraightStreamingDataSend((sptr)a, (sptr)b, (sptr)c, d);
+    SqsStraightStreamingDataSend((sptr)pcm, (sptr)ac3, (sptr)unused, block);
 }
 
 int SndStraightStreamNextHalf(void)
@@ -287,29 +302,29 @@ int SndStraightStreamNextHalf(void)
     return SqsStraightStreamingNextHalf();
 }
 
-void SndSetStraightStreamVolumeDirect(int a)
+void SndSetStraightStreamVolumeDirect(int volume)
 {
-    SqsStraightStreamingVolumeDirect(a);
+    SqsStraightStreamingVolumeDirect(volume);
 }
 
-void SndSetStraightStreamVolumeTranslate(int a, int b)
+void SndSetStraightStreamVolumeTranslate(int volume, int frames)
 {
-    SqsStraightStreamingVolumeTranslate(a, b);
+    SqsStraightStreamingVolumeTranslate(volume, frames);
 }
 
-void SndStandbyBattleStream(sptr a, sptr b)
+void SndStandbyBattleStream(sptr buffer, sptr size)
 {
 #ifdef FFX_TARGET_SEP28
-    if ((a & 15) || (b & 15)) {
+    if ((buffer & 15) || (size & 15)) {
         printf(g_SndBattleAlignment);
     }
 #endif
-    SqsBattleStreamingDataSend(a, b);
+    SqsBattleStreamingDataSend(buffer, size);
 }
 
-void SndStartBattleStream(int a, int b, int c)
+void SndStartBattleStream(int voice, int pan, int volume)
 {
-    SqsBattleStreamingStart(a, b, c);
+    SqsBattleStreamingStart(voice, pan, volume);
     g_SndStandbyState.pend |= 1;
     g_SndStandbyBusy |= g_SndStandbyState.pend;
 }
@@ -324,45 +339,45 @@ void SndStandbyShoutStream(void *buffer, int size)
     SqsShoutStreamingDataSend((sptr)buffer, size);
 }
 
-void SndStartShoutStream(s32 arg0, s32 arg1, s32 arg2) {
-    u32 temp_2;
+void SndStartShoutStream(s32 voice, s32 pan, s32 volume) {
+    u32 pending;
 
-    SqsShoutStreamingStart(arg0, arg1, (TkCheckPlayVoice() != 0) ? arg2 : 0);
-    temp_2 = g_SndShoutStreamState.pend | 1;
-    g_SndShoutStreamState.pend = temp_2;
-    g_SndShoutStreamBusy |= temp_2;
+    SqsShoutStreamingStart(voice, pan, (TkCheckPlayVoice() != 0) ? volume : 0);
+    pending = g_SndShoutStreamState.pend | 1;
+    g_SndShoutStreamState.pend = pending;
+    g_SndShoutStreamBusy |= pending;
 }
 
 void SndStartStream(void) {
-    u32 temp_3;
-    u32 temp_5;
+    u32 standby;
+    u32 stream;
 
     g_SndStreamBusyFlags |= 1;
     g_SndVagStreamBusy |= 1;
     g_SndStandbyVoiceFlag = 0;
-    iVoiceStart(0x3F, (TkCheckPlayVoice() == 0) ? 0 : 0x7F);
-    temp_3 = g_SndStandbyState.pend | 1;
-    temp_5 = g_SndVagStreamState.pend | 1;
-    g_SndVagStreamState.pend = temp_5;
-    g_SndStandbyBusy |= temp_3;
-    g_SndVagStreamBusy |= temp_5;
-    g_SndStandbyState.pend = temp_3;
+    iVoiceStart(SND_PAN_CENTER, (TkCheckPlayVoice() == 0) ? 0 : SND_VOLUME_MAX);
+    standby = g_SndStandbyState.pend | 1;
+    stream = g_SndVagStreamState.pend | 1;
+    g_SndVagStreamState.pend = stream;
+    g_SndStandbyBusy |= standby;
+    g_SndVagStreamBusy |= stream;
+    g_SndStandbyState.pend = standby;
 }
 
-void SndStartStream2(s32 a, s32 b) {
-    u32 temp_3;
-    u32 temp_5;
+void SndStartStream2(s32 pan, s32 volume) {
+    u32 standby;
+    u32 stream;
 
     g_SndVagStreamBusy |= 1;
     g_SndStreamBusyFlags = 1;
     g_SndStandbyVoiceFlag = 0;
-    iVoiceStart(a, (TkCheckPlayVoice() != 0) ? b : 0);
-    temp_3 = g_SndStandbyState.pend | 1;
-    temp_5 = g_SndVagStreamState.pend | 1;
-    g_SndVagStreamState.pend = temp_5;
-    g_SndStandbyBusy |= temp_3;
-    g_SndVagStreamBusy |= temp_5;
-    g_SndStandbyState.pend = temp_3;
+    iVoiceStart(pan, (TkCheckPlayVoice() != 0) ? volume : 0);
+    standby = g_SndStandbyState.pend | 1;
+    stream = g_SndVagStreamState.pend | 1;
+    g_SndVagStreamState.pend = stream;
+    g_SndStandbyBusy |= standby;
+    g_SndVagStreamBusy |= stream;
+    g_SndStandbyState.pend = standby;
 }
 
 void SndStopStream(void)
@@ -379,12 +394,12 @@ void SndStopBattleStream(void)
 
 int SndGetStreamState(void)
 {
-    int a = g_SndShoutStreamBusy;
-    int b = g_SndStreamBusyFlags;
-    int c = b | a;
+    int shout = g_SndShoutStreamBusy;
+    int stream = g_SndStreamBusyFlags;
+    int busy = stream | shout;
 
-    g_SndStreamBusyFlags = c;
-    return (c | b) | a;
+    g_SndStreamBusyFlags = busy;
+    return (busy | stream) | shout;
 }
 
 u32 SndGetStandbyBusyFlag(void)
@@ -394,37 +409,37 @@ u32 SndGetStandbyBusyFlag(void)
 
 void SndSepPlaySimple(int handle)
 {
-    SndPlay(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), 0x3F, 0x7F);
+    SndPlay(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), SND_PAN_CENTER, SND_VOLUME_MAX);
 }
 
-void SndSepPlay(int handle, int a, int b)
+void SndSepPlay(int handle, int pan, int volume)
 {
-    SndPlay(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, b);
+    SndPlay(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), pan, volume);
 }
 
-void SndSepVolumeDirect(int handle, int a)
+void SndSepVolumeDirect(int handle, int volume)
 {
-    SqsSeVolumeDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a);
+    SqsSeVolumeDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), volume);
 }
 
-void SndSepPanDirect(int handle, int a)
+void SndSepPanDirect(int handle, int pan)
 {
-    SqsSePanDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a);
+    SqsSePanDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), pan);
 }
 
-void SndSepVolumeTranslate(int handle, int a, int b)
+void SndSepVolumeTranslate(int handle, int frames, int volume)
 {
-    SqsSeVolumeTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, b);
+    SqsSeVolumeTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), frames, volume);
 }
 
-void SndSepVolumeFadeOut2(int handle, int a)
+void SndSepVolumeFadeOut2(int handle, int frames)
 {
-    SqsSeVolumeTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, 0);
+    SqsSeVolumeTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), frames, 0);
 }
 
-void SndSepPanTranslate(int handle, int a, int b)
+void SndSepPanTranslate(int handle, int frames, int pan)
 {
-    SqsSePanTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, b);
+    SqsSePanTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), frames, pan);
 }
 
 void SndSepStop(int handle)
