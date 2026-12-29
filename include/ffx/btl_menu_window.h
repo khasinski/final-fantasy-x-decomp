@@ -6,6 +6,7 @@
  * How they were divided in the original is not known, only that the text is the same. */
 
 #include "ffx/battle_menu_ext.h"
+#include "ffx/battle_ids.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_popup.h"
 
@@ -16,19 +17,42 @@ enum { BTL_COMMAND_MESSAGE_ID = 0 };
 enum { BTL_COMMAND_MESSAGE_ID = -1 };
 #endif
 
-/* Kinds of battle windows: the list that TOGetSaveWindow gives, the functions of TOBtlSetCallback and the place of
- * TOBtlSetWindowLayout. A command that opens a submenu holds its kind. 1 to 4 and 14 are lists of commands. Two kinds
- * with the same functions have the same name here, what makes them different is not known. */
+/* The submenu byte on a command selects a list, callbacks and layout.
+ * PAL command rows 0x3113..0x3116 and 0x3119..0x311d identify the five
+ * command lists. MsGetSaveWindow supplies the other lists. */
 enum {
     BTL_WINDOW_MAIN = 0,
+    BTL_WINDOW_BLACK_MAGIC = 1, BTL_WINDOW_WHITE_MAGIC = 2,
+    BTL_WINDOW_SKILL = 3, BTL_WINDOW_OVERDRIVE = 4,
     BTL_WINDOW_SUMMON = 5,
-    BTL_WINDOW_ITEM = 6, BTL_WINDOW_ITEM_2 = 17,
-    BTL_WINDOW_EQUIPMENT = 7, BTL_WINDOW_EQUIPMENT_2 = 15,
+    BTL_WINDOW_ITEM = 6, BTL_WINDOW_ITEM_2 = 17, /* Item and Use */
+    BTL_WINDOW_EQUIPMENT = 7, BTL_WINDOW_EQUIPMENT_2 = 15, /* weapon and armor */
     BTL_WINDOW_CHANGE = 10,
     BTL_WINDOW_LEFT = 12, BTL_WINDOW_RIGHT = 13,
+    BTL_WINDOW_SPECIAL = 14,
     BTL_WINDOW_PREPARE = 20,
     BTL_WINDOW_ALLIES = 9, BTL_WINDOW_ENEMIES = 11, BTL_WINDOW_STATUS = 18, /* only lists: the targets and the rows of the status window */
-    BTL_WINDOW_GIL = 21, BTL_WINDOW_GIL_2 = 22
+    BTL_WINDOW_GIL = 21, BTL_WINDOW_GIL_2 = 22 /* Spare Change or Bribe, and Pay */
+};
+
+/* MsCheckLeftWindow can offer both an event command and an overdrive. */
+enum { BTL_LEFT_EVENT = 1, BTL_LEFT_OVERDRIVE = 2 };
+
+/* TOCheckBtlCommandUse also returns submenu IDs when a selection opens a list. */
+enum {
+    BTL_CHOICE_HIDDEN = -4,
+    BTL_CHOICE_EMPTY = -3,
+    BTL_CHOICE_UNAVAILABLE = -2,
+    BTL_CHOICE_DISABLED = -1,
+    BTL_CHOICE_TARGET = 0xfe,
+    BTL_CHOICE_FINISH = 0xff
+};
+
+enum {
+    BTL_MENU_ROW_PITCH = 20,
+    BTL_MENU_COLUMN_GAP = 16,
+    BTL_MENU_ICON_WIDTH = 20,
+    BTL_MENU_DIGIT_WIDTH = 12
 };
 
 /* Numbers for TOBtlSetNextAction that are no commands but open a window */
@@ -49,21 +73,21 @@ static inline void btlSendSkipCommand(BattleMenuWindow *window, int command)
     g_TOBtlPendingCommand.id = window->owner;
     g_TOBtlPendingCommand.actionCount = 1;
     g_TOBtlPendingCommand.actions[0].commandIds[0] = command;
-    g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
+    g_TOBtlPendingCommand.actions[0].commandIds[1] = BTL_EMPTY_SLOT;
     toTarget.selectedMask = 1 << window->owner;
     g_TOBtlPendingCommand.actions[0].targets = 1 << window->owner;
     MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
     TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
     TOBtlCloseHelpWin();
-    TOSeqInitAllScene(2);
-    g_TOBtlActiveChrIdx = 0xFF;
+    TOSeqInitAllScene(TO_SEQ_BATTLE);
+    g_TOBtlActiveChrIdx = BTL_NO_ACTOR;
 }
 
 /* Takes back the last of several selections in one window. */
 static inline void btlStepBackSelection(BattleMenuWindow *window)
 {
-    window->selectedItems[window->selectionIndex] = 0xFF;
-    window->selectedRows[window->selectionIndex] = 0xFF;
+    window->selectedItems[window->selectionIndex] = BTL_EMPTY_SLOT;
+    window->selectedRows[window->selectionIndex] = BTL_EMPTY_SLOT;
     window->selectionIndex--;
     window->cursor = window->selectedRows[window->selectionIndex];
     window->selectedItem = window->selectedItems[window->selectionIndex];
