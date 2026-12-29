@@ -490,11 +490,10 @@ void rcMat4fSetScale0001(float *p) {
 
 void rcefVecToField(float *v)
 {
-    float k = -651.89862f; /* 0xC422F983 */
-    int ki;
+    float k = -RC_ANGLE_PER_RADIAN;
 
     vu0_scale_xyz_vf31(v, k);
-    k = 1024.0f;
+    k = RC_QUARTER_TURN;
     v[1] -= k;
 }
 
@@ -518,23 +517,22 @@ void rcefGetChrMatrixOptY0(int id, int optPos, float *matrix) {
 
 void rcefGetChrPos(int id, int element, float *position)
 {
-    float m[16];
+    Matrix4 matrix;
 
-    Ch_ElemGetMatrix(rcefGetChrHandle(id), element, m);
-    VU0_COPY_VEC_VF31(position, m + 12);
+    Ch_ElemGetMatrix(rcefGetChrHandle(id), element, matrix.flat);
+    VU0_COPY_VEC_VF31(position, matrix.m[3]);
 }
 
 void rcefGetChrElemPos(int id, int element, float *local, float *world)
 {
-    float m[16];
+    Matrix4 matrix;
     float k;
-    int ki;
 
-    Ch_ElemGetMatrix(rcefGetChrHandle(id), element, m);
+    Ch_ElemGetMatrix(rcefGetChrHandle(id), element, matrix.flat);
     k = 1000.0f;
     vu0_scale_xyz_vf31(local, k);
     local[3] = 1.0f;
-    sceVu0ApplyMatrix(world, m, local);
+    sceVu0ApplyMatrix(world, &matrix, local);
 }
 
 void rcefGetChrPosY0(int id, int element, float *position)
@@ -598,11 +596,15 @@ float rcefGetChrDir(int id) {
 
 double fmod(double, double);
 
+#define RCEF_FULL_TURN_RAD 6.2831855f
+#define RCEF_HALF_TURN_RAD 3.1415927f
+#define RCEF_THREE_QUARTER_TURN_RAD 4.712389f
+
 float rcefAngleWrap(float angle) {
     if (angle < 0.0f) {
-        angle = (float)((double)6.2831855f - fmod((double)(-angle), (double)6.2831855f));
-    } else if (angle > 6.2831855f) {
-        angle = (float)fmod((double)angle, (double)6.2831855f);
+        angle = (float)((double)RCEF_FULL_TURN_RAD - fmod((double)(-angle), (double)RCEF_FULL_TURN_RAD));
+    } else if (angle > RCEF_FULL_TURN_RAD) {
+        angle = (float)fmod((double)angle, (double)RCEF_FULL_TURN_RAD);
     }
     return angle;
 }
@@ -611,7 +613,7 @@ float rcefVecToAngle(Vec4 *v) {
     float r = acosf(-v->z);
 
     if (v->x > 0.0f) {
-        r = 6.2831855f - r;
+        r = RCEF_FULL_TURN_RAD - r;
     }
     return r;
 }
@@ -625,7 +627,7 @@ void rcefAngleToDir(Vec4 *out, float angle) {
 
 float rcefDirToAngle(float direction)
 {
-    return 4.712389f - direction;
+    return RCEF_THREE_QUARTER_TURN_RAD - direction;
 }
 
 
@@ -638,8 +640,8 @@ float rcAngleDiff(float a, float b)
         d = dpsub(0.0, d);
     }
     r = dptofp(d);
-    if (r > 3.1415927f) {
-        r = 6.2831855f - r;
+    if (r > RCEF_HALF_TURN_RAD) {
+        r = RCEF_FULL_TURN_RAD - r;
     }
     return r;
 }
@@ -666,12 +668,15 @@ void rcefWeapon2SetHide(s32 id, s32 visible) {
     }
 }
 
+/* EE rand() returns a 31-bit value. Map each component to [-1, 1]. */
+#define RCEF_RANDOM_COMPONENT() ((float)rand() * (1.0f / 2147483648.0f) * 2.0f - 1.0f)
+
 void rcefRandomDir3D(Vec4 *v)
 {
     do {
-        v->x = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
-        v->y = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
-        v->z = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
+        v->x = RCEF_RANDOM_COMPONENT();
+        v->y = RCEF_RANDOM_COMPONENT();
+        v->z = RCEF_RANDOM_COMPONENT();
         v->w = 0.0f;
         rcVec3fNormalize(v);
     } while (v->x == 0.0f && v->y == 0.0f && v->z == 0.0f);
@@ -680,11 +685,18 @@ void rcefRandomDir3D(Vec4 *v)
 void rcRandomDirXZ(Vec4 *v)
 {
     do {
-        v->x = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
-        v->z = (float)rand() * 4.656612873077393e-10f * 2.0f - 1.0f;
+        v->x = RCEF_RANDOM_COMPONENT();
+        v->z = RCEF_RANDOM_COMPONENT();
         v->y = v->w = 0.0f;
         rcVec3fNormalize(v);
     } while (v->x == 0.0f && v->z == 0.0f);
+}
+
+/* The sine table has 4096 entries per turn. The interpolator supplies
+ * 16-bit phase angles and discards the low four fractional bits. */
+static inline float rcefSinPhase(float phase)
+{
+    return eff_sin_t[((u32)(int)phase >> 4) & 0xFFF];
 }
 
 float rcefLerp(int mode, float start, float end, float t)
@@ -696,12 +708,12 @@ float rcefLerp(int mode, float start, float end, float t)
     default:
         r = start + end * t;
         break;
-    case 1:
-        r = (eff_sin_t[((u32)(int)(t * 32768.0f - 16384.0f) >> 4) & 0xFFF] + 1.0f) * 0.5f;
+    case 1: /* ease in and out, -90 to +90 degrees */
+        r = (rcefSinPhase(t * 32768.0f - 16384.0f) + 1.0f) * 0.5f;
         r = start + end * r;
         break;
-    case 2:
-        r = eff_sin_t[((u32)(int)(t * 16384.0f) >> 4) & 0xFFF];
+    case 2: /* ease out, 0 to +90 degrees */
+        r = rcefSinPhase(t * 16384.0f);
         r = start + end * r;
         break;
     }
