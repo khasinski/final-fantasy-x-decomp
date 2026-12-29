@@ -8,6 +8,7 @@
 #include "ffx/menu_vram.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_queue.h"
+#include "ffx/menu_sound.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
@@ -639,6 +640,22 @@ void _TOBtlDrawLibraRight(s32 x, s32 y)
     TOMkpBaseMesFontPlain(text, x + g_TOBtlLibraRightRectX + widthDiff / 2, y + g_TOBtlLibraRightRectY + heightDiff / 2);
 }
 
+enum { TIMER_HIDDEN, TIMER_STANDBY, TIMER_RUNNING };
+
+/* Auron and Tidus report a success flag after the result animation.
+ * Lulu shares the opening phases but reports a cast count on timeout. */
+enum {
+    LIMIT_IDLE, LIMIT_START, LIMIT_OPENING, LIMIT_READY, LIMIT_INPUT,
+    LIMIT_SUCCESS, LIMIT_WAIT_SUCCESS, LIMIT_TIMEOUT, LIMIT_STOP_SCENE,
+    LIMIT_CLOSING, LIMIT_REPORT
+};
+enum {
+    LIMIT_TIDUS_PROMPT = 0x3010,
+    LIMIT_AURON_PROMPT = 0x3011,
+    LIMIT_LULU_PROMPT = 0x3012,
+    LIMIT_WAKKA_PROMPT = 0x3013
+};
+
 void TOBtlInitLimitTimer(void)
 {
     g_TOBtlLimitTimer.unk08 = 0;
@@ -646,10 +663,10 @@ void TOBtlInitLimitTimer(void)
     g_TOBtlLimitTimer.duration = 0;
     g_TOBtlLimitTimer.remaining = 0;
     g_TOBtlLimitTimer.displayed = 0;
-    TOSeqGetPoint(2, g_TOBtlLimitTimerSeqDum201, &g_TOBtlLimitTimer.x, &g_TOBtlLimitTimer.y);
-    g_TOBtlLimitTimer.state = 0;
-    if (SndIsSepPlay(0x8000004E) != 0) {
-        SndSepStop(0x8000004E);
+    TOSeqGetPoint(TO_SEQ_BATTLE, g_TOBtlLimitTimerSeqDum201, &g_TOBtlLimitTimer.x, &g_TOBtlLimitTimer.y);
+    g_TOBtlLimitTimer.state = TIMER_HIDDEN;
+    if (SndIsSepPlay(MENU_SE_OVERDRIVE_TIMER) != 0) {
+        SndSepStop(MENU_SE_OVERDRIVE_TIMER);
     }
 }
 
@@ -664,14 +681,14 @@ void TOBtlSetLimitTimerDuration(float seconds)
     g_TOBtlLimitTimer.duration = seconds;
     g_TOBtlLimitTimer.remaining = seconds;
     g_TOBtlLimitTimer.displayed = seconds;
-    g_TOBtlLimitTimer.state = 1;
+    g_TOBtlLimitTimer.state = TIMER_STANDBY;
 }
 
 void TOBtlCtrlLimitTimer(void)
 {
     int hundredths;
 
-    if (g_TOBtlLimitTimer.state == 2) {
+    if (g_TOBtlLimitTimer.state == TIMER_RUNNING) {
         g_TOBtlLimitTimer.elapsedFrames += 1.0f;
 #ifdef FFX_MSG_LEGACY
         g_TOBtlLimitTimer.remaining = g_TOBtlLimitTimer.duration - g_TOBtlLimitTimer.elapsedFrames / 30.0f;
@@ -690,15 +707,16 @@ void TOBtlCtrlLimitTimer(void)
             g_TOBtlLimitTimer.remaining = 0.0f;
             g_TOBtlLimitTimer.displayed = 0.0f;
         } else {
+            /* The hundredths digit is cosmetic. Only remaining controls timeout. */
             hundredths = MsRnd() % 10;
-            g_TOBtlLimitTimer.displayed = (float)((int)(g_TOBtlLimitTimer.remaining * 10.0f) * 10 + hundredths) / 100.0f;
+            g_TOBtlLimitTimer.displayed = ((int)(g_TOBtlLimitTimer.remaining * 10.0f) * 10 + hundredths) / 100.0f;
         }
     }
 }
 
 void TOBtlDrawLimitTimer(void)
 {
-    if (g_TOBtlLimitTimer.state == 0) {
+    if (g_TOBtlLimitTimer.state == TIMER_HIDDEN) {
         return;
     }
     if (g_TOBtlLimitTimer.displayed < 1.0) {
@@ -710,36 +728,36 @@ void TOBtlDrawLimitTimer(void)
 
 void TOBtlStartLimitTimer(void)
 {
-    if (g_TOBtlLimitTimer.state != 2) {
-        g_TOBtlLimitTimer.state = 2;
-        if (SndIsSepPlay(0x8000004E) != 0) {
+    if (g_TOBtlLimitTimer.state != TIMER_RUNNING) {
+        g_TOBtlLimitTimer.state = TIMER_RUNNING;
+        if (SndIsSepPlay(MENU_SE_OVERDRIVE_TIMER) != 0) {
             return;
         }
-        SndSepPlaySimple(0x8000004E);
+        SndSepPlaySimple(MENU_SE_OVERDRIVE_TIMER);
     }
 }
 
 void TOBtlStopLimitTimer(void)
 {
-    g_TOBtlLimitTimer.state = 1;
-    if (SndIsSepPlay(0x8000004E)) {
-        SndSepStop(0x8000004E);
+    g_TOBtlLimitTimer.state = TIMER_STANDBY;
+    if (SndIsSepPlay(MENU_SE_OVERDRIVE_TIMER)) {
+        SndSepStop(MENU_SE_OVERDRIVE_TIMER);
     }
 }
 
 void TOBtlStandbyLimitTimer(void)
 {
-    g_TOBtlLimitTimer.state = 1;
-    if (SndIsSepPlay(0x8000004E)) {
-        SndSepStop(0x8000004E);
+    g_TOBtlLimitTimer.state = TIMER_STANDBY;
+    if (SndIsSepPlay(MENU_SE_OVERDRIVE_TIMER)) {
+        SndSepStop(MENU_SE_OVERDRIVE_TIMER);
     }
 }
 
 void TOBtlClearLimitTimer(void)
 {
-    g_TOBtlLimitTimer.state = 0;
-    if (SndIsSepPlay(0x8000004E)) {
-        SndSepStop(0x8000004E);
+    g_TOBtlLimitTimer.state = TIMER_HIDDEN;
+    if (SndIsSepPlay(MENU_SE_OVERDRIVE_TIMER)) {
+        SndSepStop(MENU_SE_OVERDRIVE_TIMER);
     }
 }
 
@@ -760,12 +778,12 @@ s16 TOBtlGetAuronLimitWindowStatus(void)
 
 void TOBtlInitAuronLimitWindow(void)
 {
-    TOSeqGetNum(2, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
+    TOSeqGetNum(TO_SEQ_BATTLE, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
     TOInitPadData();
     TOBtlInitLimitTimer();
     memset(&g_TOBtlAuronLimitWin, 0, sizeof(g_TOBtlAuronLimitWin));
-    g_TOBtlAuronLimitWin.state = 0;
-    TOSeqGetPoint(2, g_TOBtlAuronLimitSeqDum217, &g_TOBtlAuronLimitWin.x, &g_TOBtlAuronLimitWin.y);
+    g_TOBtlAuronLimitWin.state = LIMIT_IDLE;
+    TOSeqGetPoint(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqDum217, &g_TOBtlAuronLimitWin.x, &g_TOBtlAuronLimitWin.y);
     g_TOBtlAuronLimitWin.position = 0;
     g_TOBtlAuronLimitWin.h6 = 4;
 }
@@ -773,72 +791,72 @@ void TOBtlInitAuronLimitWindow(void)
 void TOBtlCtrlAuronLimitWindow(void)
 {
     switch (g_TOBtlAuronLimitWin.state) {
-    case 0:
+    case LIMIT_IDLE:
         break;
-    case 1:
+    case LIMIT_START:
         g_TOBtlAuronLimitSuccess = 0;
-        TOSeqStartSceneDrawContinue(2, g_TOBtlAuronLimitSeqBauro);
+        TOSeqStartSceneDrawContinue(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBauro);
         g_TOBtlAuronLimitWin.state++;
         break;
-    case 2:
-        if (TOSeqCheckTermScene(2, g_TOBtlAuronLimitSeqBauro) == 1) {
-            TOSeqStartScene(2, g_TOBtlAuronLimitSeqBauro2);
+    case LIMIT_OPENING:
+        if (TOSeqCheckTermScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBauro) == 1) {
+            TOSeqStartScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBauro2);
             g_TOBtlAuronLimitWin.state++;
         }
         break;
-    case 3:
+    case LIMIT_READY:
         TOBtlStandbyLimitTimer();
         g_TOBtlAuronLimitWin.state++;
         break;
-    case 4:
+    case LIMIT_INPUT:
         TOBtlStartLimitTimer();
         if (TOBtlGetLimitTimerNowTime() <= 0.0f) {
-            g_TOBtlAuronLimitWin.state = 7;
+            g_TOBtlAuronLimitWin.state = LIMIT_TIMEOUT;
             break;
         }
         if (g_TOMenuPadTrigger != 0) {
             if (g_TOMenuPadTrigger == g_TOBtlAuronLimitWin.buttons[g_TOBtlAuronLimitWin.position]) {
                 g_TOBtlAuronLimitWin.position++;
             } else {
-                SndPlayClick(0x69);
+                SndPlayClick(TO_CLICK_OVERDRIVE_MISS);
                 g_TOBtlAuronLimitWin.position = 0;
             }
             if (g_TOBtlAuronLimitWin.position >= g_TOBtlAuronLimitWin.buttonCount) {
-                g_TOBtlAuronLimitWin.state = 5;
+                g_TOBtlAuronLimitWin.state = LIMIT_SUCCESS;
             }
         }
         break;
-    case 5:
+    case LIMIT_SUCCESS:
         TOBtlStopLimitTimer();
         g_TOBtlAuronLimitSuccess = 1;
-        TOSeqStartScene(2, g_TOBtlAuronLimitSeqBgood);
-        SndPlayClick(0x68);
-        g_TOBtlAuronLimitWin.state = 6;
+        TOSeqStartScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBgood);
+        SndPlayClick(TO_CLICK_OVERDRIVE_SUCCESS);
+        g_TOBtlAuronLimitWin.state = LIMIT_WAIT_SUCCESS;
         break;
-    case 6:
-        if (TOSeqCheckTermScene(2, g_TOBtlAuronLimitSeqBgood) == 1) {
-            TOSeqStopScene(2, g_TOBtlAuronLimitSeqBauro);
-            TOSeqStopScene(2, g_TOBtlAuronLimitSeqBauro2);
-            g_TOBtlAuronLimitWin.state = 9;
+    case LIMIT_WAIT_SUCCESS:
+        if (TOSeqCheckTermScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBgood) == 1) {
+            TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBauro);
+            TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBauro2);
+            g_TOBtlAuronLimitWin.state = LIMIT_CLOSING;
         }
         break;
-    case 7:
+    case LIMIT_TIMEOUT:
         TOBtlStopLimitTimer();
         g_TOBtlAuronLimitSuccess = 0;
-        g_TOBtlAuronLimitWin.state = 8;
+        g_TOBtlAuronLimitWin.state = LIMIT_STOP_SCENE;
         break;
-    case 8:
-        TOSeqStopScene(2, g_TOBtlAuronLimitSeqBauro);
-        TOSeqStopScene(2, g_TOBtlAuronLimitSeqBauro2);
-        g_TOBtlAuronLimitWin.state = 9;
+    case LIMIT_STOP_SCENE:
+        TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBauro);
+        TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBauro2);
+        g_TOBtlAuronLimitWin.state = LIMIT_CLOSING;
         break;
-    case 9:
+    case LIMIT_CLOSING:
         g_TOBtlAuronLimitWin.state++;
         break;
-    case 10:
+    case LIMIT_REPORT:
         MsMenuLimitSetRequest(BTL_AURON, g_TOBtlAuronLimitSuccess, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
         TOBtlInitLimitTimer();
-        g_TOBtlAuronLimitWin.state = 0;
+        g_TOBtlAuronLimitWin.state = LIMIT_IDLE;
         break;
     }
 }
@@ -850,22 +868,22 @@ void TOBtlDrawAuronLimitWindow(void)
     int i;
 
     switch (g_TOBtlAuronLimitWin.state) {
-    case 0:
-    case 1:
-    case 2:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
+    case LIMIT_IDLE:
+    case LIMIT_START:
+    case LIMIT_OPENING:
+    case LIMIT_SUCCESS:
+    case LIMIT_WAIT_SUCCESS:
+    case LIMIT_TIMEOUT:
+    case LIMIT_STOP_SCENE:
+    case LIMIT_CLOSING:
+    case LIMIT_REPORT:
         break;
-    case 3:
-    case 4:
+    case LIMIT_READY:
+    case LIMIT_INPUT:
         for (i = g_TOBtlAuronLimitWin.position; i < g_TOBtlAuronLimitWin.buttonCount; i++) {
             TOMkpPadButtonData(g_TOBtlAuronLimitWin.buttons[i], g_TOBtlAuronLimitWin.x + i * 30, g_TOBtlAuronLimitWin.y);
         }
-        text = MsGetRomBtlText(0x3011, 0);
+        text = MsGetRomBtlText(LIMIT_AURON_PROMPT, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
         TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
         break;
@@ -877,29 +895,30 @@ void TOBtlOpenAuronLimitWindow(int kind)
     int level = 0;
 
     switch (kind) {
-    case 0x22:
+    case BTL_OD_SHOOTING_STAR:
         level = 0;
         break;
-    case 0x32:
+    case BTL_OD_DRAGON_FANG:
         level = 1;
         break;
-    case 0x42:
+    case BTL_OD_BANISHING_BLADE:
         level = 2;
         break;
-    case 0x52:
+    case BTL_OD_TORNADO:
         level = 3;
         break;
     }
     TOBtlSetLimitTimerDuration(NkzGetAuronLimitTime(level));
+    /* The data accessor returns bytes. Here each button is a 16-bit pad mask. */
     g_TOBtlAuronLimitWin.buttons = (u16 *)NkzGetAuronLimitButtonData(level);
     for (g_TOBtlAuronLimitWin.buttonCount = 0; g_TOBtlAuronLimitWin.buttons[g_TOBtlAuronLimitWin.buttonCount] != 0xFFFF; g_TOBtlAuronLimitWin.buttonCount++) {
     }
-    g_TOBtlAuronLimitWin.state = 1;
+    g_TOBtlAuronLimitWin.state = LIMIT_START;
 }
 
 void TOBtlCloseAuronLimitWindow(void)
 {
-    g_TOBtlAuronLimitWin.state = 9;
+    g_TOBtlAuronLimitWin.state = LIMIT_CLOSING;
 }
 
 s16 TOBtlGetTidusLimitWindowStatus(void)
@@ -909,36 +928,36 @@ s16 TOBtlGetTidusLimitWindowStatus(void)
 
 void TOBtlInitTidusLimitWindow(void)
 {
-    TOSeqGetNum(2, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
+    TOSeqGetNum(TO_SEQ_BATTLE, g_TOBtlLimitWinSeqDum225, &g_TOBtlLimitWinTextY);
     TOInitPadData();
     TOBtlInitLimitTimer();
     memset(&g_TOBtlTidusLimitWin, 0, sizeof(g_TOBtlTidusLimitWin));
-    g_TOBtlTidusLimitWin.state = 0;
-    TOSeqGetPoint(2, g_TOBtlTidusLimitSeqDum202, &g_TOBtlTidusLimitWin.x, &g_TOBtlTidusLimitWin.y);
-    TOSeqGetNum(2, g_TOBtlTidusLimitSeqDum2021, &g_TOBtlTidusLimitWin.width);
-    TOSeqGetColor(2, g_TOBtlTidusLimitSeqDum203, &g_TOBtlTidusLimitWin.targetColor);
+    g_TOBtlTidusLimitWin.state = LIMIT_IDLE;
+    TOSeqGetPoint(TO_SEQ_BATTLE, g_TOBtlTidusLimitSeqDum202, &g_TOBtlTidusLimitWin.x, &g_TOBtlTidusLimitWin.y);
+    TOSeqGetNum(TO_SEQ_BATTLE, g_TOBtlTidusLimitSeqDum2021, &g_TOBtlTidusLimitWin.width);
+    TOSeqGetColor(TO_SEQ_BATTLE, g_TOBtlTidusLimitSeqDum203, &g_TOBtlTidusLimitWin.targetColor);
 }
 
 void TOBtlCtrlTidusLimitWindow(void)
 {
     switch (g_TOBtlTidusLimitWin.state) {
-    case 0:
+    case LIMIT_IDLE:
         break;
-    case 1:
+    case LIMIT_START:
         g_TOBtlTidusLimitSuccess = 0;
-        TOSeqStartSceneDrawContinue(2, g_TOBtlTidusLimitSeqBtidu);
+        TOSeqStartSceneDrawContinue(TO_SEQ_BATTLE, g_TOBtlTidusLimitSeqBtidu);
         g_TOBtlTidusLimitWin.state++;
         break;
-    case 2:
-        if (TOSeqCheckTermScene(2, g_TOBtlTidusLimitSeqBtidu) == 1) {
+    case LIMIT_OPENING:
+        if (TOSeqCheckTermScene(TO_SEQ_BATTLE, g_TOBtlTidusLimitSeqBtidu) == 1) {
             g_TOBtlTidusLimitWin.state++;
         }
         break;
-    case 3:
+    case LIMIT_READY:
         TOBtlStandbyLimitTimer();
         g_TOBtlTidusLimitWin.state++;
         break;
-    case 4: {
+    case LIMIT_INPUT: {
         int previousTrigger;
         int trigger;
         int cursorX;
@@ -947,28 +966,29 @@ void TOBtlCtrlTidusLimitWindow(void)
         previousTrigger = TkGetControlerTrigHist(0, 0, -1);
         trigger = TkGetControlerTrigHist(0, 0, 0);
         if (TOBtlGetLimitTimerNowTime() <= 0.0f) {
-            g_TOBtlTidusLimitWin.state = 7;
+            g_TOBtlTidusLimitWin.state = LIMIT_TIMEOUT;
             break;
         }
         if (previousTrigger & OP_PAD_CIRCLE) {
             cursorX = g_TOBtlTidusLimitWin.cursorX;
             if (cursorX >= g_TOBtlTidusLimitWin.targetLeft && cursorX <= g_TOBtlTidusLimitWin.targetRight) {
-                g_TOBtlTidusLimitWin.state = 5;
+                g_TOBtlTidusLimitWin.state = LIMIT_SUCCESS;
                 break;
             }
-            SndPlayClick(3);
+            SndPlayClick(TO_CLICK_ERROR);
             g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
             g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
         } else if (trigger & OP_PAD_CIRCLE) {
             cursorX = g_TOBtlTidusLimitWin.cursorX;
             if (cursorX >= g_TOBtlTidusLimitWin.targetLeft && cursorX <= g_TOBtlTidusLimitWin.targetRight) {
-                g_TOBtlTidusLimitWin.state = 5;
+                g_TOBtlTidusLimitWin.state = LIMIT_SUCCESS;
                 break;
             }
-            SndPlayClick(3);
+            SndPlayClick(TO_CLICK_ERROR);
             g_TOBtlTidusLimitWin.cursorSpeed = (g_TOBtlTidusLimitWin.cursorSpeed < 0) ? -g_TOBtlTidusLimitWin.cursorSpeed : g_TOBtlTidusLimitWin.cursorSpeed;
             g_TOBtlTidusLimitWin.cursorX = g_TOBtlTidusLimitWin.x;
         }
+        /* Reflect any overshoot so neither end of the bar costs a frame. */
         g_TOBtlTidusLimitWin.cursorX += g_TOBtlTidusLimitWin.cursorSpeed;
         if (g_TOBtlTidusLimitWin.cursorX > g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width) {
             g_TOBtlTidusLimitWin.cursorX = (g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width) - (g_TOBtlTidusLimitWin.cursorX - (g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width));
@@ -980,35 +1000,35 @@ void TOBtlCtrlTidusLimitWindow(void)
         }
         break;
     }
-    case 5:
+    case LIMIT_SUCCESS:
         TOBtlStopLimitTimer();
         g_TOBtlTidusLimitSuccess = 1;
-        TOSeqStartScene(2, g_TOBtlAuronLimitSeqBgood);
-        SndPlayClick(0x68);
-        g_TOBtlTidusLimitWin.state = 6;
+        TOSeqStartScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBgood);
+        SndPlayClick(TO_CLICK_OVERDRIVE_SUCCESS);
+        g_TOBtlTidusLimitWin.state = LIMIT_WAIT_SUCCESS;
         break;
-    case 6:
-        if (TOSeqCheckTermScene(2, g_TOBtlAuronLimitSeqBgood) == 1) {
-            TOSeqStopScene(2, g_TOBtlTidusLimitSeqBtidu);
-            g_TOBtlTidusLimitWin.state = 9;
+    case LIMIT_WAIT_SUCCESS:
+        if (TOSeqCheckTermScene(TO_SEQ_BATTLE, g_TOBtlAuronLimitSeqBgood) == 1) {
+            TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlTidusLimitSeqBtidu);
+            g_TOBtlTidusLimitWin.state = LIMIT_CLOSING;
         }
         break;
-    case 7:
+    case LIMIT_TIMEOUT:
         TOBtlStopLimitTimer();
         g_TOBtlTidusLimitSuccess = 0;
-        g_TOBtlTidusLimitWin.state = 8;
+        g_TOBtlTidusLimitWin.state = LIMIT_STOP_SCENE;
         break;
-    case 8:
-        TOSeqStopScene(2, g_TOBtlTidusLimitSeqBtidu);
-        g_TOBtlTidusLimitWin.state = 9;
+    case LIMIT_STOP_SCENE:
+        TOSeqStopScene(TO_SEQ_BATTLE, g_TOBtlTidusLimitSeqBtidu);
+        g_TOBtlTidusLimitWin.state = LIMIT_CLOSING;
         break;
-    case 9:
+    case LIMIT_CLOSING:
         g_TOBtlTidusLimitWin.state++;
         break;
-    case 10:
+    case LIMIT_REPORT:
         MsMenuLimitSetRequest(BTL_TIDUS, g_TOBtlTidusLimitSuccess, TOBtlGetLimitTimerNowTime(), TOBtlGetLimitTimerStartTime());
         TOBtlInitLimitTimer();
-        g_TOBtlTidusLimitWin.state = 0;
+        g_TOBtlTidusLimitWin.state = LIMIT_IDLE;
         break;
     }
 }
@@ -1019,22 +1039,22 @@ void TOBtlDrawTidusLimitWindow(void)
     u8 *text;
 
     switch (g_TOBtlTidusLimitWin.state) {
-    case 0:
-    case 1:
-    case 2:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
+    case LIMIT_IDLE:
+    case LIMIT_START:
+    case LIMIT_OPENING:
+    case LIMIT_SUCCESS:
+    case LIMIT_WAIT_SUCCESS:
+    case LIMIT_TIMEOUT:
+    case LIMIT_STOP_SCENE:
+    case LIMIT_CLOSING:
+    case LIMIT_REPORT:
         break;
-    case 3:
-    case 4:
+    case LIMIT_READY:
+    case LIMIT_INPUT:
         TOMkpShapeThreePartBar(g_TOBtlTidusLimitWin.x, g_TOBtlTidusLimitWin.y, g_TOBtlTidusLimitWin.width);
         TODrawBoxXYWHC2(g_TOBtlTidusLimitWin.targetLeft, g_TOBtlTidusLimitWin.y, g_TOBtlTidusLimitWin.targetWidth, 9, g_TOBtlTidusLimitWin.targetColor, g_TOBtlTidusLimitWin.targetColor);
         TOMkpShapeXY(MENU_SHAPE_TIDUS_CURSOR, g_TOBtlTidusLimitWin.cursorX, g_TOBtlTidusLimitWin.y);
-        text = MsGetRomBtlText(0x3010, 0);
+        text = MsGetRomBtlText(LIMIT_TIDUS_PROMPT, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
         TOMkpBaseMesFont(text, (MENU_SCREEN_W - size[0]) / 2, g_TOBtlLimitWinTextY, 0);
         break;
@@ -1046,16 +1066,16 @@ void TOBtlOpenTidusLimitWindow(int kind)
     int level = 0;
 
     switch (kind) {
-    case 0x20:
+    case BTL_OD_SPIRAL_CUT:
         level = 0;
         break;
-    case 0x30:
+    case BTL_OD_SLICE_AND_DICE:
         level = 1;
         break;
-    case 0x40:
+    case BTL_OD_ENERGY_RAIN:
         level = 2;
         break;
-    case 0x50:
+    case BTL_OD_BLITZ_ACE:
         level = 3;
         break;
     }
@@ -1065,12 +1085,12 @@ void TOBtlOpenTidusLimitWindow(int kind)
     g_TOBtlTidusLimitWin.targetWidth = NkzGetTidusLimitTargetWidth(level);
     g_TOBtlTidusLimitWin.targetLeft = g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width / 2 - g_TOBtlTidusLimitWin.targetWidth / 2;
     g_TOBtlTidusLimitWin.targetRight = g_TOBtlTidusLimitWin.x + g_TOBtlTidusLimitWin.width / 2 + g_TOBtlTidusLimitWin.targetWidth / 2;
-    g_TOBtlTidusLimitWin.state = 1;
+    g_TOBtlTidusLimitWin.state = LIMIT_START;
 }
 
 void TOBtlCloseTidusLimitWindow(void)
 {
-    g_TOBtlTidusLimitWin.state = 9;
+    g_TOBtlTidusLimitWin.state = LIMIT_CLOSING;
 }
 
 s16 TOBtlGetLuluLimitWindowStatus(void)
