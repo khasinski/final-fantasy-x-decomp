@@ -8,20 +8,27 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
-char *AtelGetTextEntryString(AtelTextEntry *p, int i) {
-    AtelTextEntry *entry = &p[i];
+enum { ATEL_PRIMARY_STRING = 0, ATEL_SECONDARY_STRING = 1 };
+#ifndef FFX_TARGET_JP
+enum { ATEL_MAIN_MESSAGES = 0, ATEL_ALTERNATE_MESSAGES = 1 };
+#endif
 
-    return (char *)p + entry->offset;
+/* Both offsets count bytes from the start of the table. */
+char *AtelGetTextEntryString(AtelTextEntry *messages, int index) {
+    AtelTextEntry *entry = &messages[index];
+
+    return (char *)messages + entry->offset;
 }
 
-char *AtelGetTextEntryAltString(AtelTextEntry *p, int i) {
-    int offset = i * (int)sizeof(*p) | (int)offsetof(AtelTextEntry, secondaryOffset);
+char *AtelGetTextEntryAltString(AtelTextEntry *messages, int index) {
+    /* A direct field reference folds the low bits into lhu. The game sets them with ori. */
+    int byteOffset = index * (int)sizeof(*messages) | (int)offsetof(AtelTextEntry, secondaryOffset);
 
-    return (char *)p + *(u16 *)((char *)p + offset);
+    return (char *)messages + *(u16 *)((char *)messages + byteOffset);
 }
 
-int AtelGetTextEntryOptions(AtelTextEntry *p, int i) {
-    AtelTextEntry *entry = &p[i];
+int AtelGetTextEntryOptions(AtelTextEntry *messages, int index) {
+    AtelTextEntry *entry = &messages[index];
 
     return entry->options;
 }
@@ -32,6 +39,7 @@ extern const char g_AtelBrokenTextFmt[];
 void func_00139FD0(void) {
 }
 
+/* The JP diagnostic checks a fixed byte regardless of the index it reports. */
 void AtelTextCheckBroken(int id, int index) {
     if (g_AtelCurCtrlWork->messages && !((s8 *)g_AtelCurCtrlWork->messages)[0xE8]) {
         printf(g_AtelBrokenTextFmt, id, index);
@@ -43,48 +51,49 @@ void func_0013A010(void) {
 
 /* JP selects either string within one table. Later builds can also
  * select a separate table of translated messages. */
-char *Msg_Get(int idx, int mode) {
-    void *t = AtelGetCurCtrlWork()->messages;
+char *Msg_Get(int index, int secondary) {
+    void *text = AtelGetCurCtrlWork()->messages;
 #else
-char *Msg_Get(int idx, int mode, int which) {
-    EvGameState *g = AtelGetCurCtrlWork();
-    void *t = which ? g->alternateMessages : g->messages;
+char *Msg_Get(int index, int secondary, int alternateTable) {
+    EvGameState *ctrl = AtelGetCurCtrlWork();
+    void *text = alternateTable ? ctrl->alternateMessages : ctrl->messages;
 #endif
 
-    if (t != 0) {
-        t = mode ? AtelGetTextEntryAltString(t, idx) : AtelGetTextEntryString(t, idx);
+    if (text != 0) {
+        text = secondary ? AtelGetTextEntryAltString(text, index) : AtelGetTextEntryString(text, index);
     } else {
-        t = g_AtelEmptyMessage;
+        text = g_AtelEmptyMessage;
     }
-    return t;
+    return text;
 }
 
 #ifdef FFX_TARGET_JP
-char *Msg_Text(int a) {
-    return Msg_Get(a, 0);
+char *Msg_Text(int index) {
+    return Msg_Get(index, ATEL_PRIMARY_STRING);
 }
 
-char *Msg_Text1(int a) {
-    return Msg_Get(a, 1);
+char *Msg_Text1(int index) {
+    return Msg_Get(index, ATEL_SECONDARY_STRING);
 }
 
-int AtelGetMessageOptions(int i) {
+int AtelGetMessageOptions(int index) {
 #else
-char *Msg_Text(int a) {
-    return Msg_Get(a, 0, 0);
+char *Msg_Text(int index) {
+    return Msg_Get(index, ATEL_PRIMARY_STRING, ATEL_MAIN_MESSAGES);
 }
 
-char *Msg_TextAlt(int a) {
-    return Msg_Get(a, 1, 0);
+char *Msg_TextAlt(int index) {
+    return Msg_Get(index, ATEL_SECONDARY_STRING, ATEL_MAIN_MESSAGES);
 }
 
-char *Msg_Text1(int a) {
-    return Msg_Get(a, 0, 1);
+char *Msg_Text1(int index) {
+    return Msg_Get(index, ATEL_PRIMARY_STRING, ATEL_ALTERNATE_MESSAGES);
 }
 
-int AtelGetMessageOptions(int i, int unused) {
+/* Options always come from the main table, even when the text does not. */
+int AtelGetMessageOptions(int index, int unused) {
 #endif
-    EvGameState *g = AtelGetCurCtrlWork();
+    EvGameState *ctrl = AtelGetCurCtrlWork();
 
-    return g->messages ? AtelGetTextEntryOptions(g->messages, i) : 0;
+    return ctrl->messages ? AtelGetTextEntryOptions(ctrl->messages, index) : 0;
 }
