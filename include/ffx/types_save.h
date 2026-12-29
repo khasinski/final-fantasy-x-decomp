@@ -268,7 +268,7 @@ typedef struct SaveData {
     /* 0xB8 */ struct { u16 entry, eventId; } resume;
     /* 0xBC */ s32 playSeconds;
     /* 0xC0 */ AtelEventSnapshot snapshot;
-    /* 0xD0 */ u8 xD0;
+    /* 0xD0 */ u8 lastBattleResult;
     /* 0xD1 */ u8 alternatePortrait;
     /* 0xD2 */ u8 xD2;
     /* 0xD3 */ u8 xD3;

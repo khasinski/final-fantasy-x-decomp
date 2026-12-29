@@ -11,6 +11,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/source_lines.h"
+#include "ffx/battle_ids.h"
 
 #ifdef FFX_TARGET_SEP28
 extern char g_TkPopStatus[], g_TkPopMapStatus[], g_TkMsgParseStartMap[];
@@ -1157,7 +1158,7 @@ void TkInitSaveWork(void)
     s->partyBackup.members[0] = 0xFF;
     s->partyBackup.members[1] = 0xFF;
     s->partyBackup.members[2] = 0xFF;
-    s->xD0 = 2;
+    s->lastBattleResult = BTL_RESULT_VICTORY;
     s->partyBackup.joinedMask = 0;
     s->effectMode = 0;
     s->x29 = 0;

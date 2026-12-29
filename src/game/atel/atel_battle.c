@@ -1757,7 +1757,7 @@ int AtelBattleEndCallback(int startedByScript, int battleKey, int battleMapNo, i
     TkSetVibrateMaskBit(1, 1);
     TkSetVibrateMaskBit(2, 1);
     TkSetVibrateMaskBit(3, 1);
-    save->xD0 = result;
+    save->lastBattleResult = result;
     if (result == BTL_RESULT_SOFT_RESET) {
         AtelResetForSoftReset();
     } else {
