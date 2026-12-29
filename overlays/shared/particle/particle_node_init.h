@@ -3,8 +3,12 @@
 
 #include "shared/ego/ego.h"
 
+/* ParticleNode.flags */
+#define EGO_TH_START_PATH 1 /* start a path at the next visit */
+
 typedef struct ParticleNode ParticleNode;
 
+/* EgoThCst, the emitter of homing paths */
 struct ParticleNode {
     EgoClass *klass;
     ParticleNode *prev;
@@ -13,34 +17,34 @@ struct ParticleNode {
     ParticleNode *head;
     ParticleNode *parent;
     u16 child_count;
-    u8 flag1A;
+    u8 mark;
     u8 flag1B;
     u32 pad1C;
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
+    float tintR;
+    float tintG;
+    float tintB;
+    float tintA;
     struct {
         struct ParticlePath *path;
         u8 flag;
         u8 pad05[0x0B];
     } pathState;
-    struct ParticlePathTiming *p40;
-    void *p44;
-    void *p48;
-    void *p4C;
+    struct ParticlePathTiming *timing;
+    void *origin;       /* EgoVec */
+    void *transform;    /* EgoBoneMat or EgoStdMat */
+    void *target;       /* LinkedEffectNode */
     void *pool;
-    u8 flag54;
+    u8 flags;
 };
 
 typedef struct {
     ParticleNode *node;
     ParticleNode *parent;
-    void *p4C;
-    void *p44;
+    void *target;
+    void *origin;
     void *pool;
-    void *p40;
-    void *p48;
+    void *timing;
+    void *transform;
 } ParticleNodeInit;
 
 #endif

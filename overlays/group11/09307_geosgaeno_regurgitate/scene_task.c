@@ -230,7 +230,7 @@ void ego_regurgitate_scene_task(EgoTaskCall *task)
             ego_std_mat_init(spitMat, &g_scene_root, &g_root_mat, &bonePos->position, &ofsAng->rotation, spitScale);
             spitMat->order = 1;
             ego_part_init(spitPart, &g_effect_root, spitMat, g_particle_cfg, &g_particle_heap_mgr, 1);
-            g_target_and_spit_part_mats[0].n0 = &g_target_move_pos;
+            g_target_and_spit_part_mats[0].positionNode = &g_target_move_pos;
             call_rt_pos_detach(&g_caster_bone_neg_z_offset_pos);
             work->ticks = 0;
             work->state++;

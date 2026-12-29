@@ -122,7 +122,7 @@ again:
         v.y = 0.0f;
         v.z = -100.0f;
         v.w = 0.0f;
-        sceVu0ApplyMatrix(&v, w->transforms[1].mA0, &v);
+        sceVu0ApplyMatrix(&v, w->transforms[1].worldMatrix, &v);
         sceVu0AddVector(&w->endOffset.v, &w->center.node.v, &v);
         ego_vec_init(&w->endScale, &g_scene_root);
         w->endScale.v.x = 1.0f;

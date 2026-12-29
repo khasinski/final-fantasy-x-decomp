@@ -43,13 +43,13 @@ void EgoCamMat_init(EgoCamMatInit *a0)
             EgoIVec *rotation = a0->rotation;
             EgoStdMat *parentMat;
             EgoVec *scale;
-            a2->base.n0 = position;
+            a2->base.positionNode = position;
             parentMat = a0->parentMat;
             scale = a0->scale;
             a2->base.order = 0;
-            a2->base.n2 = scale;
+            a2->base.scaleNode = scale;
             a2->base.parent = parentMat;
-            a2->base.n1 = rotation;
+            a2->base.rotationNode = rotation;
             ego_node_append_child(s0, s2);
         }
     }

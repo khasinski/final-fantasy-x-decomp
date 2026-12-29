@@ -238,7 +238,7 @@ retry:
         handScale->v.y = 1.0f;
         handScale->v.z = 1.0f;
         handScale->v.w = 0.4f;
-        leftMat->n0 = &hammerPos->node;
+        leftMat->positionNode = &hammerPos->node;
         w->stateFrames = 0;
         w->state++;
         /* fallthrough */
@@ -300,7 +300,7 @@ retry:
             handScale->v.y = 1.0f;
             handScale->v.z = 1.0f;
             handScale->v.w = 0.044999998f;
-            rightMat->n0 = (EgoVec *)head;
+            rightMat->positionNode = (EgoVec *)head;
             ego_part_stop(rightPart);
             ego_part_init(rightPart, &g_effect_root, rightMat, g_particle_cfg, &g_particle_heap_mgr, 6);
             ego_se_init(&g_scene_ses[2], &g_scene_root, &g_root_mat, (EgoVec *)head, g_effect_oef2, 5);
@@ -328,7 +328,7 @@ retry:
         handScale->v.z = 1.0f;
         handScale->v.w = 0.28f;
         sceVu0CopyVector(&leftPos->v, head->position);
-        leftMat->n0 = leftPos;
+        leftMat->positionNode = leftPos;
         ego_part_stop(leftPart);
         ego_part_init(leftPart, &g_effect_root, leftMat, g_particle_cfg, &g_particle_heap_mgr, 0);
         ego_se_init(&g_scene_ses[1], &g_scene_root, leftMat, &g_root_pos, g_effect_oef2, 3);

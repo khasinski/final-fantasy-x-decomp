@@ -7,10 +7,10 @@
 typedef struct {
     EgoNode node;
     u8 pad1C[4];
-    EgoFloat4 m20[4];           /* 0x020 local matrix */
-    EgoFloat4 m60[4];           /* 0x060 local rotation matrix */
-    EgoFloat4 mA0[4];           /* 0x0A0 world matrix */
-    EgoFloat4 mE0[4];           /* 0x0E0 world rotation matrix */
+    EgoFloat4 localMatrix[4];           /* 0x020 local matrix */
+    EgoFloat4 localRotation[4];           /* 0x060 local rotation matrix */
+    EgoFloat4 worldMatrix[4];           /* 0x0A0 world matrix */
+    EgoFloat4 worldRotation[4];           /* 0x0E0 world rotation matrix */
     int angleX, angleY, angleZ; /* 0x120 world rotation */
     EgoStdMat *parent;          /* 0x12C */
     EgoFloat4 worldScale;       /* 0x130 */
@@ -68,14 +68,14 @@ void EgoMovMat_init_scaled(EgoMovMatInit *arg)
     mov_mat_set_components(mat, &g_root_pos.node, arg->rotation, arg->scale, arg->parent);
     mat->character = arg->character;
     mat->scaleFactor = mat->newScaleFactor = mat->f1B0 = 1.0f;
-    mat->mA0[1].x = 0.0f;
-    mat->mA0[1].y = 1.0f;
-    mat->mA0[1].z = 0.0f;
-    mat->mA0[1].w = 0.0f;
+    mat->worldMatrix[1].x = 0.0f;
+    mat->worldMatrix[1].y = 1.0f;
+    mat->worldMatrix[1].z = 0.0f;
+    mat->worldMatrix[1].w = 0.0f;
     mat->angleX = mat->angleY = mat->angleZ = 0;
     sceVu0UnitMatrix(mat->m160);
-    sceVu0UnitMatrix(mat->m60);
-    sceVu0CopyMatrix(mat->mE0, mat->m60);
-    sceVu0CopyMatrix(mat->m20, mat->m60);
+    sceVu0UnitMatrix(mat->localRotation);
+    sceVu0CopyMatrix(mat->worldRotation, mat->localRotation);
+    sceVu0CopyMatrix(mat->localMatrix, mat->localRotation);
     vec_copy(&mat->worldScale, &g_ego_unit_scale_vec);
 }

@@ -22,11 +22,11 @@ static inline void ego_copy_vector(void *dst, const void *src)
 static inline void ego_root_rotation(EgoStdMat *mat)
 {
 #if defined(_R5900) || defined(__R5900__)
-    ego_copy_vector(&mat->rot, &mat->n1->v);
+    ego_copy_vector(&mat->rot, &mat->rotationNode->v);
 #else
-    mat->rot.x = mat->n1->v.x;
-    mat->rot.y = mat->n1->v.y;
-    mat->rot.z = mat->n1->v.z;
+    mat->rot.x = mat->rotationNode->v.x;
+    mat->rot.y = mat->rotationNode->v.y;
+    mat->rot.z = mat->rotationNode->v.z;
 #endif
 }
 

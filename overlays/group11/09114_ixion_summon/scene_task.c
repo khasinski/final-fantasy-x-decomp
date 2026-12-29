@@ -258,7 +258,7 @@ loop:
                 position.y = 0.0f;
                 position.z = 0.0f;
                 position.w = 1.0f;
-                sceVu0CopyMatrix(matrix, targetMat->mA0);
+                sceVu0CopyMatrix(matrix, targetMat->worldMatrix);
                 sceVu0CopyVector(&matrix[3], &g_root_pos.v);
                 sceVu0ApplyMatrix(&position, matrix, &position);
                 center->v.x += position.x;
@@ -366,7 +366,7 @@ loop:
                 ego_optpos_init(weaponPosition, &g_scene_root, MsGetWeaponHandle(g_target_ids, 0), 14);
                 ego_part_free(part);
                 ego_part_stop(part);
-                mat->n0 = weaponPosition;
+                mat->positionNode = weaponPosition;
                 scale->v.w = 0.025f;
                 ego_part_init(part, &D_01B00FB0, mat, g_particle_cfg, &D_01B1EB50, 2);
             }
@@ -441,8 +441,8 @@ loop:
             moveTarget = &g_offset_positions[0].node;
             move = &g_moving_part_pos;
             ego_move_vec_init(move, &g_scene_root, moveTarget);
-            sceVu0CopyVector(&move->start, &centerMat->mA0[3]);
-            centerMat->n0 = &move->node;
+            sceVu0CopyVector(&move->start, &centerMat->worldMatrix[3]);
+            centerMat->positionNode = &move->node;
             move->step = 0.35f;
             ego_chr_draw_init_simple(chrDraw, &D_01B00FB0, 255);
             ego_vec_init(offset, &g_scene_root);
@@ -482,7 +482,7 @@ loop:
                 ego_th_cst_init(arc, &D_01B00FB0, link, weaponPosition, paths, timing, joint);
                 D_01B0ACA8.camera.state = 400;
                 arc->pathState.flag |= 0x18;
-                arc->flag54 |= 1;
+                arc->flags |= EGO_TH_START_PATH;
             }
             work->state = 40;
         }
@@ -522,10 +522,10 @@ loop:
             link->f30 = 120.0f;
             link->f34 = 0.5f;
             link->f38 = 60.0f;
-            arc->p4C = link;
-            mat->n0 = &g_arc_waypoint_pos[1].node;
-            mat->n1 = targetAngles;
-            mat->n2->v.w = 0.126f;
+            arc->target = link;
+            mat->positionNode = &g_arc_waypoint_pos[1].node;
+            mat->rotationNode = targetAngles;
+            mat->scaleNode->v.w = 0.126f;
             firstLink->source = &focus->node.node;
             ego_std_mat_visit(mat, D_01B00964);
             ego_part_init(part, &D_01B00FB0, mat, g_particle_cfg, &D_01B1EB50, 4);
@@ -625,7 +625,7 @@ loop:
         if (work->stateFrames >= 12) {
             SceneTranslation *start = &g_offset_positions[0];
 
-            ego_anc_bld_init_directional(&g_sprite_burst, &D_01B00FB0, 0, 0, 0, &start->node.v, &targetMat->mA0[2]);
+            ego_anc_bld_init_directional(&g_sprite_burst, &D_01B00FB0, 0, 0, 0, &start->node.v, &targetMat->worldMatrix[2]);
             g_sprite_burst.anims[0] = op_oef2_a_get(g_effect_oef2, 9, 0);
             g_sprite_burst.anims[1] = op_oef2_a_get(g_effect_oef2, 9, 0);
             flash->current.r = flash->current.g = flash->current.b = 180.0f;
@@ -744,7 +744,7 @@ loop:
             EgoStdMat *mat = &g_scene_mats[0];
             EgoVec *scale = &g_scene_vecs[1];
 
-            mat->n0 = &focus->node;
+            mat->positionNode = &focus->node;
             focus->translation[1] = 2.5f;
             scale->v.x = 1.0f;
             scale->v.y = 1.0f;

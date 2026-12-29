@@ -14,7 +14,7 @@ typedef struct EgoMovMat {
     float v30[4];
     float v40[4];
     u8 pad50[0x50];
-    float mA0[12];
+    float worldMatrix[12];
     float vD0[4];
     u8 padE0[0x50];
     float v130[3];
@@ -77,7 +77,7 @@ void EgoMovMat_visit(Traversal *ctx)
         sceVu0OuterProduct(n->v20, v00, n->v40);
         sceVu0OuterProduct(n->v30, n->v40, n->v20);
 
-        sceVu0CopyMatrix(n->mA0, n->v20);
+        sceVu0CopyMatrix(n->worldMatrix, n->v20);
         sceVu0CopyVector(n->vD0, n->p140->v20);
     }
 }

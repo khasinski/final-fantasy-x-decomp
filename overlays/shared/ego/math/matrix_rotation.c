@@ -265,9 +265,9 @@ void EgoStdMat_init_base(register EgoStdMatInit *a)
     EgoStdMat *obj = a->obj;
 
     EgoMat_init_base(a);
-    obj->n0 = a->n0;
-    obj->n1 = a->n1;
-    obj->n2 = a->n2;
+    obj->positionNode = a->positionNode;
+    obj->rotationNode = a->rotationNode;
+    obj->scaleNode = a->scaleNode;
     obj->parent = a->parent;
     obj->order = 0;
 }

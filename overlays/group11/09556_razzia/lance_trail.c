@@ -76,7 +76,7 @@ retry:
         index = trail->samples % 16;
         index = 15 - index;
         newest = index;
-        sceVu0CopyVector(&trail->history[index], &trail->source->mA0[3]);
+        sceVu0CopyVector(&trail->history[index], &trail->source->worldMatrix[3]);
         if (++trail->samples < 2)
             break;
         {

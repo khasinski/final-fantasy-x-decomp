@@ -111,7 +111,7 @@ void contamination_scene_task(EgoTaskCall *call)
         MsEffectSetMotion(20, 0xB2);
         ego_vec_init(&g_scene_vecs[2], &g_scene_root);
         sceVu0CopyVector(&g_scene_vecs[2].v, &g_caster_optpos.v);
-        g_caster_part_mat.n0 = &g_scene_vecs[2];
+        g_caster_part_mat.positionNode = &g_scene_vecs[2];
         ego_optpos_free(&g_caster_optpos);
         st->state = 50;
         /* fallthrough */

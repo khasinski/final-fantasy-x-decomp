@@ -44,7 +44,7 @@ void EgoOmd_visit(EgoIter *visit)
         pkt.color = draw->color;
         pkt.uv = 0;
         pkt.x40 = 0;
-        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, draw->transform->mA0);
+        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, draw->transform->worldMatrix);
 
         pkt.matrix = mat;
         pkt.packet = g_ego_packet_ptr;

@@ -60,17 +60,17 @@ void EgoThCst_visit(EgoShortVisit *visit)
         ParticlePathTiming *timing;
         void *pool;
 
-        vec_scale(&direction, &((EgoBoneMat *)particle->p48)->base.mA0[2], -1.0f);
+        vec_scale(&direction, &((EgoBoneMat *)particle->transform)->base.worldMatrix[2], -1.0f);
         vec_normalize(&direction, &direction);
         direction.w = 1.0f;
-        if (particle->flag54 & 1) {
-            ego_th_cst_add_bp(particle, &((EgoVec *)particle->p44)->v, &direction);
-            particle->flag54 &= ~1;
+        if (particle->flags & EGO_TH_START_PATH) {
+            ego_th_cst_add_bp(particle, &((EgoVec *)particle->origin)->v, &direction);
+            particle->flags &= ~EGO_TH_START_PATH;
         }
-        target = &((LinkedEffectNode *)particle->p4C)->node.v;
-        position = &((EgoVec *)particle->p44)->v;
+        target = &((LinkedEffectNode *)particle->target)->node.v;
+        position = &((EgoVec *)particle->origin)->v;
         pool = particle->pool;
-        timing = particle->p40;
+        timing = particle->timing;
         step.paths = &particle->pathState;
         step.target = target;
         step.pool = pool;
@@ -81,6 +81,6 @@ void EgoThCst_visit(EgoShortVisit *visit)
         if (g_update_paused == 0) {
             KeThCp_Update(&step);
         }
-        KeThCp_Draw(&particle->pathState, g_ego_world_screen_mtx, scale, particle->p40, &g_ego_packet_ptr, 0x48, 0x51801, &particle->f20);
+        KeThCp_Draw(&particle->pathState, g_ego_world_screen_mtx, scale, particle->timing, &g_ego_packet_ptr, 0x48, 0x51801, &particle->tintR);
     }
 }

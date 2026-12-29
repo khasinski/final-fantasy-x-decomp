@@ -60,7 +60,7 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
                 request.color = overlay->color;
                 request.normals = 0;
                 request.unk40 = 0;
-                sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, overlay->transform->mA0);
+                sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, overlay->transform->worldMatrix);
 
                 request.packet = g_ego_packet_ptr;
                 request.matrix = matrix;
@@ -68,7 +68,7 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
                 request.lightColors = matrix;
                 request.lightPositions = matrix;
                 request.localMatrix = matrix;
-                g_ego_packet_ptr = (u8 *)op1_mdc_ref_nolight(overlay->model, (OpMdDrawReq *)&request, overlay->transform->mA0, 0, 0,
+                g_ego_packet_ptr = (u8 *)op1_mdc_ref_nolight(overlay->model, (OpMdDrawReq *)&request, overlay->transform->worldMatrix, 0, 0,
                                                        overlay->texture, 0.0f, overlay->matrix);
             }
             if (overlay->flags & 0x10) {

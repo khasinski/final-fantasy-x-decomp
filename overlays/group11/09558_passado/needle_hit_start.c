@@ -38,7 +38,7 @@ void passado_needle_hit_start(SecondaryEffect *s, EgoStdMat *target, EgoChr *tar
     offset.y = width * ((frnd() - 0.99f) * 14.0f + -7.0f);
     offset.z = width * ((frnd() - 0.99f) * 5.0f + 4.0f);
     offset.w = 0.0f;
-    sceVu0ApplyMatrix(&offset, target->mE0, &offset);
+    sceVu0ApplyMatrix(&offset, target->worldRotation, &offset);
     sceVu0AddVector(&s->origin.v, &s->origin.v, &offset);
 #endif
     s->origin.v.w = 1.0f;

@@ -97,7 +97,7 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
         ego_bg_val_start_fade(&g_bg_light, 0, 1.0f);
 
         ego_std_mat_init(&camera->casterFrame, &g_precam_scene_root, &g_scene_origin_pos_mat, &g_root_pos, &g_caster_rot, &g_ego_unit_scale);
-        camera->frame.n1 = &g_caster_rot;
+        camera->frame.rotationNode = &g_caster_rot;
         camera->targetOffset.v.x = 0.0f;
         camera->targetOffset.v.y = 30.0f;
         camera->targetOffset.v.z = 0.0f;
@@ -167,7 +167,7 @@ void unused_anima_summon_camera_task(EgoTaskCall *call)
 
     case 70:
         camera->casterFrame.parent = &g_root_mat;
-        camera->casterFrame.n0 = &g_caster_bone_pos;
+        camera->casterFrame.positionNode = &g_caster_bone_pos;
         camera->eyeOffset.v.x = 30.0f;
         camera->eyeOffset.v.y = -20.0f;
         camera->eyeOffset.v.z = -80.0f;

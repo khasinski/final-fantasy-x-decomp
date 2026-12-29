@@ -105,7 +105,7 @@ void aerospark_uw_camera_task(EgoTaskCall *call)
         position.y = -20.0f;
         position.z = -70.0f;
         position.w = 1.0f;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         ego_cam_start_eye_ramp(cam, &position, 0.01f);
 
         ego_vec_init(eye, &g_precam_scene_root);
@@ -159,7 +159,7 @@ void aerospark_uw_camera_task(EgoTaskCall *call)
             position.y = -25.0f;
             position.z = -70.0f;
             position.w = 1.0f;
-            sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+            sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
             ego_cam_start_eye_ramp(cam, &position, 0.01f);
             eye->v.w = 1.0f;
             eye->v.x = 0.0f;
@@ -187,7 +187,7 @@ void aerospark_uw_camera_task(EgoTaskCall *call)
             position.y = -40.0f;
             position.z = -70.0f;
             position.w = 1.0f;
-            sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+            sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
             ego_cam_start_eye_ramp(cam, &position, 1.0f);
             work->state++;
         }
@@ -198,7 +198,7 @@ void aerospark_uw_camera_task(EgoTaskCall *call)
             position.y = -20.0f;
             position.z = -70.0f;
             position.w = 1.0f;
-            sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+            sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
             ego_cam_start_eye_ramp(cam, &position, 0.4f);
             blur->fade.targetColor[3] = 0.0f;
             ego_blur_start_fade(blur, 0, 0.05f, 1.0f);

@@ -14,7 +14,7 @@ static inline void ego_rise_and_drift_step(EgoTaskCall *call, EgoRiseAndDrift *d
         drift->state = 21;
     case 21:
         drift->speed *= 0.8f;
-        drift->transform->n0->v.y += drift->speed;
+        drift->transform->positionNode->v.y += drift->speed;
         if (drift->timer > 0) {
             break;
         }
@@ -30,20 +30,20 @@ static inline void ego_rise_and_drift_step(EgoTaskCall *call, EgoRiseAndDrift *d
         drift->speed += 0.006f;
         drift->riseSpeed += 0.003f;
         drift->spinSpeed += 2;
-        drift->transform->n0->v.x -= drift->speed;
-        drift->transform->n1->v.y += drift->spinSpeed;
-        drift->transform->n0->v.y -= drift->riseSpeed;
-        drift->transform->n0->v.z += drift->speed;
+        drift->transform->positionNode->v.x -= drift->speed;
+        drift->transform->rotationNode->v.y += drift->spinSpeed;
+        drift->transform->positionNode->v.y -= drift->riseSpeed;
+        drift->transform->positionNode->v.z += drift->speed;
         if (drift->spinSpeed >= 0x80) {
             drift->timer = 80;
             drift->state++;
         }
         break;
     case 12:
-        drift->transform->n0->v.x -= drift->speed;
-        drift->transform->n1->v.y += drift->spinSpeed;
-        drift->transform->n0->v.y -= drift->riseSpeed;
-        drift->transform->n0->v.z += drift->speed;
+        drift->transform->positionNode->v.x -= drift->speed;
+        drift->transform->rotationNode->v.y += drift->spinSpeed;
+        drift->transform->positionNode->v.y -= drift->riseSpeed;
+        drift->transform->positionNode->v.z += drift->speed;
         if (drift->timer <= 0) {
             drift->timer = 240;
             drift->state++;
@@ -51,14 +51,14 @@ static inline void ego_rise_and_drift_step(EgoTaskCall *call, EgoRiseAndDrift *d
         break;
     case 13:
         drift->spinSpeed -= 4;
-        drift->transform->n1->v.y += drift->spinSpeed;
+        drift->transform->rotationNode->v.y += drift->spinSpeed;
         if (drift->spinSpeed <= 0) {
             drift->state++;
         }
     case 14:
-        drift->transform->n0->v.x -= drift->speed;
-        drift->transform->n0->v.y -= drift->riseSpeed;
-        drift->transform->n0->v.z += drift->speed;
+        drift->transform->positionNode->v.x -= drift->speed;
+        drift->transform->positionNode->v.y -= drift->riseSpeed;
+        drift->transform->positionNode->v.z += drift->speed;
         break;
     case 10000:
         ego_task_unlink(call->task);

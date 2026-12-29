@@ -48,7 +48,7 @@ retry:
             ego_chr_init(&s->characters[3], &g_scene_root, 0x17, 0);
             ego_chr_init(&s->characters[4], &g_scene_root, 0x18, 0);
 
-            s->characters[0].i70 = 1;
+            s->characters[0].endMotion = 1;
             Ch_EffectSetEffectLevel(s->characters[0].chr, Ch_EffectGetEffectLevel(s->characters[0].chr) & ~0x30);
             ego_death_boss_motion_start(&s->motion, &s->characters[0]);
             ego_death_burst_spawner_start(&s->spawner, &s->characters[0]);

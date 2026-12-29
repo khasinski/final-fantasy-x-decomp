@@ -42,7 +42,7 @@ void EgoOmd_visit(register EgoOmdVisit *s0)
         draw.request.uv.packed = 0;
         draw.request.color.packed = *(u32 *)&s0->node->red;
         draw.request.x40 = 0;
-        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, s0->node->transform->mA0);
+        sceVu0MulMatrix(mat, g_ego_world_screen_mtx, s0->node->transform->worldMatrix);
         draw.request.matrix = mat;
         draw.request.secondMatrix = 0;
         draw.request.lightColors = mat;

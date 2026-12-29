@@ -103,7 +103,7 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
     light_get_dir(2, lightDirections[2]);
 
     /* Light directions in the space of the model. */
-    sceVu0InversMatrix(matrix, ovr->transform->mA0);
+    sceVu0InversMatrix(matrix, ovr->transform->worldMatrix);
     vec_scale(vec_normalize(matrix[0]), -1.0f);
     vec_scale(vec_normalize(matrix[1]), -1.0f);
     vec_scale(vec_normalize(matrix[2]), -1.0f);
@@ -111,7 +111,7 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
     vec_transform(lightDirections[1], matrix);
     vec_transform(lightDirections[2], matrix);
 
-    sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, ovr->transform->mA0);
+    sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, ovr->transform->worldMatrix);
 
     dataScale = Ch_GetDataScale(((EgoChr *)ovr->source)->chr);
     scale.values[3] = dataScale;

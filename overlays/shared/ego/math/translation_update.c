@@ -32,5 +32,5 @@ void EgoRtPos2_visit(register IxionVisit *visit)
     source.cur = &position->source->node;
     source.mark = visit->mark;
     source.cur->klass->methods[EGO_NODE_VISIT].visitShort(&source);
-    sceVu0ApplyMatrix(&position->node.v, position->source->mA0, &position->translation);
+    sceVu0ApplyMatrix(&position->node.v, position->source->worldMatrix, &position->translation);
 }

@@ -114,11 +114,11 @@ extern EgoSumVec g_prop_pos __asm__("D_01B01F50");
 extern EgoVec g_prop_pos_offset __asm__("D_01B01F90");
 extern EgoIVec g_prop_rot __asm__("D_01B01FF0");
 extern EgoStdMat g_prop_mat __asm__("D_01B02020");
-extern EgoFloat4 g_prop_world_pos __asm__("D_01B020F0"); /* g_prop_mat.mA0[3] */
+extern EgoFloat4 g_prop_world_pos __asm__("D_01B020F0"); /* g_prop_mat.worldMatrix[3] */
 extern EgoStdMat g_prop_pair_mats[2] __asm__("D_01B02170");
 extern EgoVec g_caster_scale __asm__("D_01B02420");
 extern EgoIVec g_caster_rot __asm__("D_01B02480");
-extern EgoFloat4 g_caster_local_mtx[4] __asm__("D_01B024D0"); /* g_caster_mat.m20 */
+extern EgoFloat4 g_caster_local_mtx[4] __asm__("D_01B024D0"); /* g_caster_mat.localMatrix */
 extern EgoBonePos g_caster_bone_pos __asm__("D_01B02600");
 extern EgoVec g_target_pos __asm__("D_01B02690");
 extern EgoStdMat g_target_mat __asm__("D_01B026F0");
@@ -302,7 +302,7 @@ again:
         Ch_ResetMotion(g_prop_chr);
         Ch_EnClip(g_prop_chr, 0);
         Ch_SetHideEffect(g_prop_chr, 1);
-        Ch_SetOrgMatrix(g_prop_chr, g_prop_mat.mA0);
+        Ch_SetOrgMatrix(g_prop_chr, g_prop_mat.worldMatrix);
         Ch_SetHideEffect(g_prop_chr, 0);
         Ch_SetSysMotion(g_prop_chr, 1, 178);
         Ch_MotionSetHokan(g_prop_chr, 0);
@@ -526,7 +526,7 @@ again:
                 ego_std_mat_init(&g_prop_pair_mats[i], &g_scene_root, &g_root_mat, &w->pairChrPos[i],
                                  &w->pairChrRot[i], &g_caster_scale);
                 g_prop_pair_mats[i].order = 1;
-                Ch_SetOrgMatrix(g_prop_pair_chrs[i], g_prop_pair_mats[i].m20);
+                Ch_SetOrgMatrix(g_prop_pair_chrs[i], g_prop_pair_mats[i].localMatrix);
                 Ch_SetSysMotion(g_prop_pair_chrs[i], 1, 176);
                 Ch_MotionSetHokan(g_prop_pair_chrs[i], 0);
                 ego_std_mat_init(&g_prop_pair_origin_mats[i], &g_scene_root, &g_root_mat, &g_scene_origin_pos,

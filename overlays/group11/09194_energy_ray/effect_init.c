@@ -127,16 +127,16 @@ static __inline__ void init_character_matrix(EgoStdMat *mat, EgoNode *parent, Eg
         EgoStdMat *obj;
         EgoNode *ringParent;
         void *parent;
-        EgoVec *n0;
-        EgoIVec *n1;
-        EgoVec *n2;
+        EgoVec *positionNode;
+        EgoIVec *rotationNode;
+        EgoVec *scaleNode;
     } m;
     m.obj = mat;
     m.ringParent = parent;
     m.parent = base;
-    m.n0 = pos;
-    m.n1 = rot;
-    m.n2 = scale;
+    m.positionNode = pos;
+    m.rotationNode = rot;
+    m.scaleNode = scale;
     EgoChrMat_init(&m);
 }
 

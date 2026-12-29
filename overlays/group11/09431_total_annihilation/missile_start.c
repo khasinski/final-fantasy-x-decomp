@@ -18,7 +18,7 @@ void total_annihilation_missile_start(Missile *missile, float size, EgoFloat4 *p
     velocity.y = (frnd() - 0.99f) * 1.3f + 0.7f;
     velocity.z = (frnd() - 0.99f) * 5.0f + -2.0f;
     velocity.w = 0.0f;
-    sceVu0ApplyMatrix(&missile->velocity.v, source->mA0, &velocity);
+    sceVu0ApplyMatrix(&missile->velocity.v, source->worldMatrix, &velocity);
     ego_add_vec_init(&missile->acceleration, &missile->velocity);
     missile->acceleration.v.x = 0.0f;
     missile->acceleration.v.y = 0.1f;

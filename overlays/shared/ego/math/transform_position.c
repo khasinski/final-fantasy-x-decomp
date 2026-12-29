@@ -30,6 +30,6 @@ void EgoRtPos_visit(register EgoRtPosVisit *s0)
         m2.mark = s0->mark;
         m2.cur->klass->methods[EGO_NODE_VISIT].visit(&m2);
 
-        sceVu0ApplyMatrix(&n->node.v, n->source->mA0, &n->local->v);
+        sceVu0ApplyMatrix(&n->node.v, n->source->worldMatrix, &n->local->v);
     }
 }

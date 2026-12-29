@@ -325,7 +325,7 @@ dispatch:
             particleScale->v.y = 1.0f;
             particleScale->v.z = 1.0f;
             particleScale->v.w = 0.4f;
-            particleTransform3->n0 = &translation0->node;
+            particleTransform3->positionNode = &translation0->node;
             ego_part_stop(particleObject3);
             ego_part_init(particleObject3, &g_effect_root, particleTransform3, g_particle_cfg, &g_particle_heap_mgr, 9);
 
@@ -422,7 +422,7 @@ dispatch:
             particleScale->v.y = 1.0f;
             particleScale->v.z = 1.0f;
             particleScale->v.w = 0.044999998062849045f;
-            particleTransform4->n0 = &positionEffect0->position;
+            particleTransform4->positionNode = &positionEffect0->position;
             ego_part_stop(particleObject4);
             ego_part_init(particleObject4, &g_effect_root, particleTransform4, g_particle_cfg, &g_particle_heap_mgr, 6);
             ego_se_init(&g_scene_ses[4], &g_scene_root, &g_root_mat, &positionEffect0->position, g_effect_oef2, 5);
@@ -451,7 +451,7 @@ dispatch:
         particleScale->v.z = 1.0f;
         particleScale->v.w = 0.28f;
         sceVu0CopyVector(&vectorNode1->v, &positionEffect0->position.v);
-        particleTransform3->n0 = vectorNode1;
+        particleTransform3->positionNode = vectorNode1;
         ego_part_stop(particleObject3);
         ego_part_init(particleObject3, &g_effect_root, particleTransform3, g_particle_cfg, &g_particle_heap_mgr, 0);
         ego_se_init(&g_scene_ses[3], &g_scene_root, particleTransform3, &g_root_pos, g_effect_oef2, 3);

@@ -44,7 +44,7 @@ loop:
         arc->state++;
         /* fallthrough */
     case 0x81:
-        arc->path.f2C -= 0.125f;
+        arc->path.tintA -= 0.125f;
         if (arc->timer <= 0) {
             arc->state = 0x1000;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

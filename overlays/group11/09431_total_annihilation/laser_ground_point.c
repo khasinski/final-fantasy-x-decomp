@@ -16,7 +16,7 @@ void EgoLzrMv_get_ground_point(EgoLzrMvQuery *query)
     point.z = 0.0f;
     g_ego_rot_mtx_funcs(matrix, &emitter->rotation);
     sceVu0CopyVector(&matrix[3], &emitter->position);
-    sceVu0MulMatrix(matrix, ((EgoStdMat *)emitter->source)->mA0, matrix);
+    sceVu0MulMatrix(matrix, ((EgoStdMat *)emitter->source)->worldMatrix, matrix);
     sceVu0ApplyMatrix(query->out, matrix, &point);
     query->out->y = g_caster_ground_y;
 }

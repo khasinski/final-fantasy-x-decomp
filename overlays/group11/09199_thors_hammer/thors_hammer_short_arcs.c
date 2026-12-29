@@ -17,7 +17,7 @@ static inline void thors_hammer_short_arcs_step(EgoTaskCall *call, ShortArcs *ar
         arcs->state++;
         break;
     case 10:
-        thinArcs->flag54 |= 1;
+        thinArcs->flags |= EGO_TH_START_PATH;
         arcs->state++;
         break;
     case 11:
@@ -77,8 +77,8 @@ void thors_hammer_short_arcs_start(ShortArcs *arcs, ParticleNode *arc, ParticleN
     lastTarget->f38 = 20.0f;
     arc->pathState.flag |= 0x18;
     thinArcs->pathState.flag |= 0x10;
-    arc->flag54 |= 1;
-    thinArcs->flag54 |= 1;
+    arc->flags |= EGO_TH_START_PATH;
+    thinArcs->flags |= EGO_TH_START_PATH;
 
     arcs->firstTarget = firstTarget;
     arcs->lastTarget = lastTarget;

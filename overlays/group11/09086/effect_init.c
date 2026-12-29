@@ -37,9 +37,9 @@ static __inline__ void init_origin_matrix(EgoStdMat *mat, EgoNode *root, EgoStdM
     pos->v.w = 1.0f;
     m.ringParent = root;
     m.parent = parent;
-    m.n0 = pos;
-    m.n1 = rot;
-    m.n2 = scale;
+    m.positionNode = pos;
+    m.rotationNode = rot;
+    m.scaleNode = scale;
     EgoStdMat_init(&m);
 }
 

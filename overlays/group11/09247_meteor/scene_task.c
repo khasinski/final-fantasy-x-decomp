@@ -283,10 +283,10 @@ void meteor_scene_task(EgoTaskCall *update)
             MsSetDamage(g_caster_id, s->selected[i]->id, 2);
             if (MsGetSaveChrSummon(s->selected[i]->id)) {
                 ego_chr_play_motion_then_loop(s->selected[i], 24, 25);
-                s->selected[i]->i70 = 4;
+                s->selected[i]->endMotion = 4;
             } else {
                 ego_chr_play_motion_then_loop(s->selected[i], 72, 73);
-                s->selected[i]->i70 = 5;
+                s->selected[i]->endMotion = 5;
             }
         }
         ego_shake_start(&g_screen_shake, 2, 10, 5, 20, 28, 1);

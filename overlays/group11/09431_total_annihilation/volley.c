@@ -56,7 +56,7 @@ again:
         point.y = frnd() * 300.0f + -250.0f;
         point.z = 0.0f;
         point.w = 1.0f;
-        sceVu0ApplyMatrix(&point, w->sideMat[side].mA0, &point);
+        sceVu0ApplyMatrix(&point, w->sideMat[side].worldMatrix, &point);
         total_annihilation_bolt_start(&w->bolts[i], size, &point, &w->ends[target], rnd & 0x3FFF, side * 2 - 1,
                                       &w->targets->chrs[target], w->finalPending && w->remaining < 21, w->targets);
         if (w->finalPending && w->remaining < 21) {

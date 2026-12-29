@@ -24,15 +24,15 @@ static __inline__ void thors_hammer_arcs_step(EgoTaskCall *call, IxionArcs *arcs
         arcs->state++;
         break;
     case 10:
-        mainArc->flag54 |= 1;
+        mainArc->flags |= EGO_TH_START_PATH;
         arcs->state++;
         break;
     case 11:
-        extraArcs->flag54 |= 1;
+        extraArcs->flags |= EGO_TH_START_PATH;
         arcs->state++;
         break;
     case 12:
-        extraArcs->flag54 |= 1;
+        extraArcs->flags |= EGO_TH_START_PATH;
         arcs->timer = 0;
         arcs->state++;
         break;

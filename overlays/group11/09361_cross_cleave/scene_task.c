@@ -95,7 +95,7 @@ void cross_cleave_scene_task(EgoTaskCall *arg)
     EgoStdMat *hitMats = g_target_hit_mats;
     EgoNdPart *hitParts = g_target_hit_parts;
     EgoIVec *spinRot = &g_caster_rot - 1;
-    float *mA0 = &g_scene_mats[0].mA0[0].x;
+    float *worldMatrix = &g_scene_mats[0].worldMatrix[0].x;
     float v0[4];
     float v1[4];
     int i;
@@ -212,7 +212,7 @@ top:
                     ego_chr_get_ground_pos(&tgts->chrs[i], (EgoFloat4 *)v0);
                     sceVu0SubVector(v0, v0, &g_caster_pos_vecs[1].v.x);
                     sceVu0Normalize(v0, v0);
-                    sceVu0Normalize(v1, mA0);
+                    sceVu0Normalize(v1, worldMatrix);
                     if (ctx->flags[i] != 0) {
                         if (sceVu0InnerProduct(v0, v1) <= -0.9f) {
                             ego_ivec_init(&hitRots[i], &g_scene_root);

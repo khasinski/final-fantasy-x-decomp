@@ -13,7 +13,7 @@ void jecht_shot_caster_motion_task(EgoTaskCall *call)
 again:
     switch (w->state) {
     case 0:
-        sceVu0CopyVector(&w->start, &w->frame->n0->v);
+        sceVu0CopyVector(&w->start, &w->frame->positionNode->v);
         w->timer = 30;
         w->state++;
         /* fallthrough */
@@ -53,12 +53,12 @@ again:
         /* fallthrough */
     case 11:
         if (w->timer <= 0) {
-            w->frame->n0->v.y += 42.5f;
+            w->frame->positionNode->v.y += 42.5f;
             ego_chr_set_hide(w->actor, 0);
             MsEffectSetMotion(w->actor->id, 0xE5);
             w->angle = 0x10000;
             w->turn = -0xE00;
-            w->startAngle = w->frame->n1->v.y;
+            w->startAngle = w->frame->rotationNode->v.y;
             w->forward = 2000.0f;
             w->up = 1000.0f;
             w->timer = 40;
@@ -73,22 +73,22 @@ again:
             v.y = w->up;
             v.z = w->forward;
             v.w = 0.0f;
-            sceVu0ApplyMatrix(&v, w->frame->mA0, &v);
-            sceVu0AddVector(&w->frame->n0->v, &w->frame->n0->v, &v);
+            sceVu0ApplyMatrix(&v, w->frame->worldMatrix, &v);
+            sceVu0AddVector(&w->frame->positionNode->v, &w->frame->positionNode->v, &v);
             w->forward *= 0.7f;
             w->up *= 0.7f;
             if (w->angle <= 0) {
                 w->timer = 40;
                 w->turn = 40;
                 w->angle = 0;
-                w->frame->n1->v.y = w->startAngle;
+                w->frame->rotationNode->v.y = w->startAngle;
                 w->state++;
             }
         }
         break;
     case 13:
         w->angle += 0x30000 / w->turn;
-        w->frame->n1->v.y = w->startAngle + w->angle;
+        w->frame->rotationNode->v.y = w->startAngle + w->angle;
         if (w->timer <= 0) {
             w->state++;
         }
@@ -101,7 +101,7 @@ again:
         }
         break;
     case 10000:
-        sceVu0CopyVector(&w->frame->n0->v, &w->start);
+        sceVu0CopyVector(&w->frame->positionNode->v, &w->start);
         w->timer = 260;
         w->state++;
         break;

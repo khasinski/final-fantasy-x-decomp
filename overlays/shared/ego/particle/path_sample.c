@@ -4,7 +4,7 @@
 void EgoThCst_sample_pos(ParticlePositionQuery *arg)
 {
     ParticleNode *particle = arg->particle;
-    int index = (int)(arg->sampleTime / particle->p40->samplePeriod);
+    int index = (int)(arg->sampleTime / particle->timing->samplePeriod);
     ParticlePath *path = particle->pathState.path;
 
     if (path != 0) {

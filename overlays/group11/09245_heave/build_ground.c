@@ -42,7 +42,7 @@ void heave_build_ground_omd(GroundOmd_09245 *a0, EgoVec *a1, EgoIVec *a2) {
     v1[2] = 4.9f;
     v1[3] = 1.0f;
 
-    sceVu0CopyMatrix(mat, a0->mat.mA0);
+    sceVu0CopyMatrix(mat, a0->mat.worldMatrix);
     sceVu0InversMatrix(mat, mat);
 
     yiRectToOMD(g_ground_omd, 0x40000, 0, 0, mat, v0, v1, 1);

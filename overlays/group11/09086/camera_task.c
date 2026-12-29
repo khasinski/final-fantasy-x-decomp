@@ -214,7 +214,7 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
             );
 
             g_camera_mat.target = &s5->target;
-            s5->eye.n1 = &g_anima_rot;
+            s5->eye.rotationNode = &g_anima_rot;
             g_camera_mat.eye = &s5->eye;
             s5->targetOffset.v.x = 0.0f;
             s5->targetOffset.v.y = 0.0f;

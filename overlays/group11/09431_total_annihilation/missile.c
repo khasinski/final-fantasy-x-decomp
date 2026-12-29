@@ -50,10 +50,10 @@ loop:
     case 0x20:
         ego_chr_get_optpos17(missile->target, &missile->targetPos);
         toTarget.x = 0.0f;
-        toTarget.y = -12.0f / missile->mat.n2->v.w;
+        toTarget.y = -12.0f / missile->mat.scaleNode->v.w;
         toTarget.z = 0.0f;
         toTarget.w = 0.0f;
-        sceVu0ApplyMatrix(&toTarget, missile->mat.mA0, &toTarget);
+        sceVu0ApplyMatrix(&toTarget, missile->mat.worldMatrix, &toTarget);
         missile->velocity.v.x += toTarget.x;
         missile->velocity.v.z += toTarget.z;
         missile->speed = vec_length(&missile->velocity.v);

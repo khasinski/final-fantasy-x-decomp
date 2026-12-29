@@ -272,7 +272,7 @@ retry:
             particleScale->v.y = 1.0f;
             particleScale->v.z = 1.0f;
             particleScale->v.w = 0.4f;
-            partMat3->n0 = &arcPoint0->node;
+            partMat3->positionNode = &arcPoint0->node;
             ego_part_stop(part3);
             ego_part_init(part3, &g_effect_root, partMat3, g_particle_cfg, &g_particle_heap_mgr, 9);
 
@@ -364,7 +364,7 @@ retry:
             particleScale->v.y = 1.0f;
             particleScale->v.z = 1.0f;
             particleScale->v.w = 0.044999998062849045f;
-            partMat4->n0 = (EgoVec *)headTracker;
+            partMat4->positionNode = (EgoVec *)headTracker;
             ego_part_stop(part4);
             ego_part_init(part4, &g_effect_root, partMat4, g_particle_cfg, &g_particle_heap_mgr, 6);
             ego_se_init(&g_scene_ses[4], &g_scene_root, &g_root_mat.transform, (EgoVec *)headTracker, g_effect_oef2, 5);
@@ -393,7 +393,7 @@ retry:
         particleScale->v.z = 1.0f;
         particleScale->v.w = 0.28f;
         sceVu0CopyVector(&bonePos1->v, headTracker->position);
-        partMat3->n0 = bonePos1;
+        partMat3->positionNode = bonePos1;
         ego_part_stop(part3);
         ego_part_init(part3, &g_effect_root, partMat3, g_particle_cfg, &g_particle_heap_mgr, 0);
         ego_se_init(&g_scene_ses[3], &g_scene_root, partMat3, &g_root_pos, g_effect_oef2, 3);

@@ -28,6 +28,6 @@ void total_annihilation_arc_start(LaserArc *arc, EgoLinePos *hit, EgoBoneMat *ta
     KeThResHd_Init(&arc->pool, 2, 128);
     ego_th_cst_init(&arc->path, &g_effect_root, &arc->end, &arc->origin.node, &arc->pool, &g_arc_path_params, target);
     arc->path.pathState.flag |= 0x18;
-    arc->path.flag54 |= 1;
+    arc->path.flags |= EGO_TH_START_PATH;
     arc->state = 0;
 }

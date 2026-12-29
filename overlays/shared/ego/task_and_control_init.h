@@ -152,9 +152,9 @@ static __inline__ void ego_std_mat_init(EgoStdMat *mat, EgoNode *parent, EgoStdM
     m.obj = mat;
     m.ringParent = parent;
     m.parent = parentMat;
-    m.n0 = position;
-    m.n1 = rotation;
-    m.n2 = scale;
+    m.positionNode = position;
+    m.rotationNode = rotation;
+    m.scaleNode = scale;
     EgoStdMat_init(&m);
 }
 

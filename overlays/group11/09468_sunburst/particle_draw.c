@@ -56,7 +56,7 @@ void EgoWotPart_draw_cb(void *node, void *unused)
     g_pppChrScale[2] = 1.0f;
     g_pppChrScale[3] = 1.0f;
     sceVu0CopyVector(scale, &o->scale);
-    sceVu0CopyMatrix(g_pppWorldMatrix, o->transform->mA0);
+    sceVu0CopyMatrix(g_pppWorldMatrix, o->transform->worldMatrix);
     sceVu0ScaleVector(&g_pppWorldMatrix[0], &g_pppWorldMatrix[0], scale[0]);
     sceVu0ScaleVector(&g_pppWorldMatrix[4], &g_pppWorldMatrix[4], scale[1]);
     sceVu0ScaleVector(&g_pppWorldMatrix[8], &g_pppWorldMatrix[8], scale[2]);

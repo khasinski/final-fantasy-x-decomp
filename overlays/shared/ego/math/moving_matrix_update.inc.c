@@ -36,14 +36,14 @@ void OVL_9617_FUNC(EgoIter *visit)
     }
 
     {
-        EgoNode *n = &mat->base.n2->node;
+        EgoNode *n = &mat->base.scaleNode->node;
         m1.mark = visit->mark;
         m1.cur = n;
         n->klass->methods[EGO_NODE_VISIT].visit(&m1);
     }
 
     {
-        EgoNode *n = &mat->base.n1->node;
+        EgoNode *n = &mat->base.rotationNode->node;
         m2.mark = visit->mark;
         m2.cur = n;
         n->klass->methods[EGO_NODE_VISIT].visit(&m2);
@@ -55,19 +55,19 @@ void OVL_9617_FUNC(EgoIter *visit)
         parent->node.klass->methods[EGO_NODE_VISIT].visit(&m3);
     }
 
-    OVL_9617_ROT_TBL[mat->base.order](mat0, &mat->base.n1->v);
-    sceVu0MulMatrix(mat->base.m60, mat->turn, mat0);
-    sceVu0ScaleVector(&scale, &mat->base.n2->v, mat->base.n2->v.w * mat->scaleFactor);
-    sceVu0ScaleVector(&mat->base.m20[0], &mat->base.m60[0], scale.x);
-    sceVu0ScaleVector(&mat->base.m20[1], &mat->base.m60[1], scale.y);
-    sceVu0ScaleVector(&mat->base.m20[2], &mat->base.m60[2], scale.z);
-    sceVu0CopyVector(&mat->base.m20[3], &mat->position);
-    sceVu0MulVector(&mat->base.scale, &parent->scale, &mat->base.n2->v);
-    sceVu0MulMatrix(mat->base.mE0, parent->mE0, mat->base.m60);
-    sceVu0MulMatrix(mat->base.mA0, parent->mA0, mat->base.m20);
-    sceVu0ApplyMatrix(&mat->base.mA0[3], parent->mE0, &mat->base.m20[3]);
+    OVL_9617_ROT_TBL[mat->base.order](mat0, &mat->base.rotationNode->v);
+    sceVu0MulMatrix(mat->base.localRotation, mat->turn, mat0);
+    sceVu0ScaleVector(&scale, &mat->base.scaleNode->v, mat->base.scaleNode->v.w * mat->scaleFactor);
+    sceVu0ScaleVector(&mat->base.localMatrix[0], &mat->base.localRotation[0], scale.x);
+    sceVu0ScaleVector(&mat->base.localMatrix[1], &mat->base.localRotation[1], scale.y);
+    sceVu0ScaleVector(&mat->base.localMatrix[2], &mat->base.localRotation[2], scale.z);
+    sceVu0CopyVector(&mat->base.localMatrix[3], &mat->position);
+    sceVu0MulVector(&mat->base.scale, &parent->scale, &mat->base.scaleNode->v);
+    sceVu0MulMatrix(mat->base.worldRotation, parent->worldRotation, mat->base.localRotation);
+    sceVu0MulMatrix(mat->base.worldMatrix, parent->worldMatrix, mat->base.localMatrix);
+    sceVu0ApplyMatrix(&mat->base.worldMatrix[3], parent->worldRotation, &mat->base.localMatrix[3]);
 
-    OVL_VEC3_ADD(&mat->base.mA0[3], &mat->base.mA0[3], &parent->mA0[3]);
+    OVL_VEC3_ADD(&mat->base.worldMatrix[3], &mat->base.worldMatrix[3], &parent->worldMatrix[3]);
 
     if (EGO_MOV_MAT_MOVING(mat) != 0) {
         mat->scaleFactor = mat->newScaleFactor;
@@ -75,13 +75,13 @@ void OVL_9617_FUNC(EgoIter *visit)
         m3.mark = visit->mark;
         m3.cur->klass->methods[EGO_NODE_VISIT].visit(&m3);
 
-        sceVu0InversMatrix(mat0, mat->newParent->mA0);
-        mul_matrix(mat1, parent->mE0, mat->turn);
+        sceVu0InversMatrix(mat0, mat->newParent->worldMatrix);
+        mul_matrix(mat1, parent->worldRotation, mat->turn);
         mul_matrix(mat1, mat1, mat0);
         sceVu0Normalize(&mat->turn[0], &mat1[0]);
         sceVu0Normalize(&mat->turn[1], &mat1[1]);
         sceVu0Normalize(&mat->turn[2], &mat1[2]);
-        sceVu0ApplyMatrix(&mat->position, mat0, &mat->base.mA0[3]);
+        sceVu0ApplyMatrix(&mat->position, mat0, &mat->base.worldMatrix[3]);
         sceVu0ScaleVector(&mat->position, &mat->position, mat->scaleFactor);
         mat->position.w = 1.0f;
         mat->base.parent = mat->newParent;

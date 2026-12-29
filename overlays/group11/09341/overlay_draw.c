@@ -232,7 +232,7 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
     light_get_dir(1, frame.light_dir[1]);
     light_get_dir(2, frame.light_dir[2]);
 
-    sceVu0InversMatrix(frame.mtx, node->transform->mA0);
+    sceVu0InversMatrix(frame.mtx, node->transform->worldMatrix);
 
     normalize_row(frame.mtx[0]);
     negate_row(frame.mtx[0]);
@@ -245,7 +245,7 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
     transform_light(frame.light_dir[1], frame.mtx);
     transform_light(frame.light_dir[2], frame.mtx);
 
-    sceVu0MulMatrix(frame.mtx, g_ego_world_screen_mtx, node->transform->mA0);
+    sceVu0MulMatrix(frame.mtx, g_ego_world_screen_mtx, node->transform->worldMatrix);
 
     scale = Ch_GetDataScale((P1Chr *)node->chr->chr);
     frame.v130.values[3] = scale;

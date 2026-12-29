@@ -10,7 +10,7 @@
 typedef struct {
     EgoNode node;
     u8 pad1C[4];
-    float f20[4];
+    float tint[4];
     struct {
         ParticlePath *path;
         u8 flag;
@@ -21,19 +21,19 @@ typedef struct {
     EgoBoneMat *basis;
     LinkedEffectNode *target;
     struct Pool *pool;
-    u8 flag54;
+    u8 flags;
 } EgoThCst;
 
 #ifdef __R5900__
 typedef char EgoThCstLayout[
     sizeof(EgoThCst) == sizeof(ParticleNode) &&
     offsetof(EgoThCst, pathState) == offsetof(ParticleNode, pathState) &&
-    offsetof(EgoThCst, timing) == offsetof(ParticleNode, p40) &&
-    offsetof(EgoThCst, origin) == offsetof(ParticleNode, p44) &&
-    offsetof(EgoThCst, basis) == offsetof(ParticleNode, p48) &&
-    offsetof(EgoThCst, target) == offsetof(ParticleNode, p4C) &&
+    offsetof(EgoThCst, timing) == offsetof(ParticleNode, timing) &&
+    offsetof(EgoThCst, origin) == offsetof(ParticleNode, origin) &&
+    offsetof(EgoThCst, basis) == offsetof(ParticleNode, transform) &&
+    offsetof(EgoThCst, target) == offsetof(ParticleNode, target) &&
     offsetof(EgoThCst, pool) == offsetof(ParticleNode, pool) &&
-    offsetof(EgoThCst, flag54) == offsetof(ParticleNode, flag54) ? 1 : -1];
+    offsetof(EgoThCst, flags) == offsetof(ParticleNode, flags) ? 1 : -1];
 #endif
 
 extern const EgoFloat4 g_arc_start_dir;
@@ -63,8 +63,8 @@ static inline void ego_th_cst_add_bp(void *node, EgoFloat4 *position, EgoFloat4 
 void EgoThCst_visit(EgoShortVisit *visit)
 {
     u8 unused[0x40];
-    EgoFloat4 vec = g_arc_start_dir;
-    ThCpUpdate arg;
+    EgoFloat4 direction = g_arc_start_dir;
+    ThCpUpdate step;
     ArcDrawScale scale = g_arc_draw_scale;
     (void)unused;
 
@@ -72,22 +72,22 @@ void EgoThCst_visit(EgoShortVisit *visit)
 
     if (visit->done & 1) {
         void *object = visit->cur;
-        EgoThCst *s0 = object;
-        if (s0->flag54 & 1) {
-            ego_th_cst_add_bp(s0, &s0->origin->node.v, &vec);
-            s0->flag54 &= 0xFE;
+        EgoThCst *emitter = object;
+        if (emitter->flags & EGO_TH_START_PATH) {
+            ego_th_cst_add_bp(emitter, &emitter->origin->node.v, &direction);
+            emitter->flags &= 0xFE;
         }
-        normalize_vec(&vec, &s0->basis->base.mA0[1]);
-        vec.w = 1.0f;
-        arg.target = &s0->target->node.v;
-        arg.pool = s0->pool;
-        arg.timing = s0->timing;
-        arg.position = &s0->origin->node.v;
-        arg.direction = &vec;
-        arg.paths = &s0->pathState;
+        normalize_vec(&direction, &emitter->basis->base.worldMatrix[1]);
+        direction.w = 1.0f;
+        step.target = &emitter->target->node.v;
+        step.pool = emitter->pool;
+        step.timing = emitter->timing;
+        step.position = &emitter->origin->node.v;
+        step.direction = &direction;
+        step.paths = &emitter->pathState;
         if (g_update_paused == 0) {
-            KeThCp_Update(&arg);
+            KeThCp_Update(&step);
         }
-        KeThCp_Draw(&s0->pathState, g_ego_world_screen_mtx, scale.v, s0->timing, g_ego_packet_ptr, 0x48, 0x51801UL, s0->f20);
+        KeThCp_Draw(&emitter->pathState, g_ego_world_screen_mtx, scale.v, emitter->timing, g_ego_packet_ptr, 0x48, 0x51801UL, emitter->tint);
     }
 }

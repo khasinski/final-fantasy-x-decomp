@@ -5,13 +5,13 @@
     g_pppChrScale.z = 1.0f;
     g_pppChrScale.w = 1.0f;
 #ifdef FFX_EFFECT_JP_060
-    sceVu0CopyVector(&o->particle.early.pose.position, &o->transform->mA0[3]);
+    sceVu0CopyVector(&o->particle.early.pose.position, &o->transform->worldMatrix[3]);
     o->particle.early.pose.angles[0] = o->transform->rot.x;
     o->particle.early.pose.angles[1] = o->transform->rot.y;
     o->particle.early.pose.angles[2] = o->transform->rot.z;
 #endif
     sceVu0CopyVector(&scl, &o->scale);
-    sceVu0CopyMatrix(g_pppWorldMatrix, o->transform->mA0);
+    sceVu0CopyMatrix(g_pppWorldMatrix, o->transform->worldMatrix);
     sceVu0ScaleVector(&g_pppWorldMatrix[0], &g_pppWorldMatrix[0], scl.x);
     sceVu0ScaleVector(&g_pppWorldMatrix[1], &g_pppWorldMatrix[1], scl.y);
     sceVu0ScaleVector(&g_pppWorldMatrix[2], &g_pppWorldMatrix[2], scl.z);

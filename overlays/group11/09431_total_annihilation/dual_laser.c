@@ -30,7 +30,7 @@ again:
         point.y = 0.0f;
         point.z = 0.0f;
         point.w = 1.0f;
-        sceVu0ApplyMatrix(&w->chargePos[w->index].v, w->mat.mA0, &point);
+        sceVu0ApplyMatrix(&w->chargePos[w->index].v, w->mat.worldMatrix, &point);
 
         ego_vec_init(&w->chargeScale[w->index], &g_scene_root);
         w->chargeScale[w->index].v.x = 1.0f;

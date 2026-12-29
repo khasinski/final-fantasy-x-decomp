@@ -182,7 +182,7 @@ void ego_regurgitate_spit_task(EgoTaskCall *task)
         spinAng->speed[0] = (1 - (MsRnd() & 2)) * 0x40000;
         spinAng->speed[1] = -((1 - (MsRnd() & 2)) * 0x20000);
         spinAng->speed[2] = (1 - (MsRnd() & 2)) * 0x10000;
-        targetMat->n1 = &spinAng->base;
+        targetMat->rotationNode = &spinAng->base;
         call_chr_play_motion_loop(g_swallowed_ego_chr, 16);
         work->state++;
         work->ticks = 0;

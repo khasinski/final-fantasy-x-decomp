@@ -49,37 +49,37 @@ struct EgoStdMat;
 
 /* 0x150-byte transform object (D_01B00690 in file09047) bound to three EgoVec components */
 typedef struct EgoStdMat {
-    EgoNode node;            /* 0x000 */
+    EgoNode node;                /* 0x000 */
     u8 pad01C[4];
-    EgoFloat4 m20[4];           /* 0x020 local matrix (rotation * scale, row 3 = position) */
-    EgoFloat4 m60[4];           /* 0x060 local rotation matrix */
-    EgoFloat4 mA0[4];           /* 0x0A0 world matrix */
-    EgoFloat4 mE0[4];           /* 0x0E0 world rotation matrix */
+    EgoFloat4 localMatrix[4];    /* 0x020 local matrix (rotation * scale, row 3 = position) */
+    EgoFloat4 localRotation[4];  /* 0x060 local rotation matrix */
+    EgoFloat4 worldMatrix[4];    /* 0x0A0 world matrix */
+    EgoFloat4 worldRotation[4];  /* 0x0E0 world rotation matrix */
     struct {
         int x, y, z;
-    } rot;                      /* 0x120 world rotation angles */
-    struct EgoStdMat *parent;   /* 0x12C */
-    EgoFloat4 scale;            /* 0x130 world scale */
-    EgoVec *n0;           /* 0x140 position */
-    EgoVec *n2;           /* 0x144 scale */
-    EgoIVec *n1;        /* 0x148 rotation */
-    u8 order;               /* 0x14C rotation order, index into the euler-to-matrix table */
+    } rot;                       /* 0x120 world rotation angles */
+    struct EgoStdMat *parent;    /* 0x12C */
+    EgoFloat4 scale;             /* 0x130 world scale */
+    EgoVec *positionNode;        /* 0x140 position */
+    EgoVec *scaleNode;           /* 0x144 scale */
+    EgoIVec *rotationNode;       /* 0x148 rotation */
+    u8 order;                    /* 0x14C rotation order, index into the euler-to-matrix table */
 } EgoStdMat;
 
 typedef struct EgoStdMatInit {
     EgoStdMat *obj;
     EgoNode *ringParent;
     EgoStdMat *parent;
-    EgoVec *n0;
-    EgoIVec *n1;
-    EgoVec *n2;
+    EgoVec *positionNode;
+    EgoIVec *rotationNode;
+    EgoVec *scaleNode;
 } EgoStdMatInit;
 
 #if defined(__R5900__)
 typedef char EgoTransformLayout[
     sizeof(EgoVec) == 0x30 && sizeof(EgoIVec) == 0x30 &&
     offsetof(EgoStdMat, parent) == 0x12C &&
-    offsetof(EgoStdMat, n0) == 0x140 &&
+    offsetof(EgoStdMat, positionNode) == 0x140 &&
     offsetof(EgoStdMat, order) == 0x14C &&
     sizeof(EgoStdMat) == 0x150 ? 1 : -1];
 #endif

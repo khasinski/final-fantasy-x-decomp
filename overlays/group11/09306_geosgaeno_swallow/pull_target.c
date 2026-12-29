@@ -196,7 +196,7 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
         spinAng->speed[0] = (1 - (MsRnd() & 2)) << 16;
         spinAng->speed[1] = -((1 - (MsRnd() & 2)) << 15);
         r = MsRnd() & 2;
-        targetMat->n1 = &spinAng->base;
+        targetMat->rotationNode = &spinAng->base;
         spinAng->speed[2] = (1 - r) << 14;
         call_chr_play_motion_loop(tgt, 0x10);
         fp->state++;

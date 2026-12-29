@@ -84,7 +84,7 @@ void holy_bolt_task(EgoTaskCall *task)
                 EgoThCst_init(a);
 
                 emitter->pathState.flag |= 0x2C;
-                emitter->flag54 |= 1;
+                emitter->flags |= EGO_TH_START_PATH;
                 st->frame = 0;
                 st->state++;
             }
@@ -102,7 +102,7 @@ void holy_bolt_task(EgoTaskCall *task)
                 EgoNode *pa98 = &g_scene_root;
                 OvlArgs28 *a = &args;
 
-                emitter->p40 = &g_bolt_hit_path_params;
+                emitter->timing = &g_bolt_hit_path_params;
 
                 args.p00 = hitPosition;
                 ((EgoNodeInit *)a)->parent = pa98;

@@ -234,7 +234,7 @@ again:
                 EgoNdPart *part2 = &g_fist_flight_part;
 
                 ego_go_tgt_init(goTgt, &g_scene_root, &tgts->chrs[0], 10.0f, 0.5f);
-                sceVu0CopyVector(&goTgt->targetPos, &boneMat->base.mA0[3]);
+                sceVu0CopyVector(&goTgt->targetPos, &boneMat->base.worldMatrix[3]);
                 ego_spin_vec_init(spin0, &g_scene_root);
                 spin0->w30 = 0x1555;
                 ego_ovr_mat_init(ovrMat, &g_scene_root, &goTgt->base, &spin0->base, &g_ego_unit_scale,

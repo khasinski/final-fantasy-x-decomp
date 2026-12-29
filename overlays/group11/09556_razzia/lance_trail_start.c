@@ -11,16 +11,16 @@ void razzia_lance_trail_start(RazziaLanceTrail *o, EgoStdMat *source, int end)
     ego_task_push_back(&g_task_tag, &o->task);
 
     ego_vec_init(&o->position, &g_scene_root);
-    sceVu0CopyVector(&o->position.v, &source->mA0[3]);
+    sceVu0CopyVector(&o->position.v, &source->worldMatrix[3]);
 
     ego_vec_init(&o->scale, &g_scene_root);
-    sceVu0CopyVector(&o->scale.v, &source->n2->v);
+    sceVu0CopyVector(&o->scale.v, &source->scaleNode->v);
     o->scale.v.w *= 350.0f;
 
     ego_ivec_init(&o->rotation, &g_scene_root);
-    o->rotation.v.x = source->n1->v.x + 0x8000;
-    o->rotation.v.y = source->n1->v.y;
-    o->rotation.v.z = source->n1->v.z;
+    o->rotation.v.x = source->rotationNode->v.x + 0x8000;
+    o->rotation.v.y = source->rotationNode->v.y;
+    o->rotation.v.z = source->rotationNode->v.z;
 
     ego_std_mat_init(&o->transform, &g_scene_root, &g_root_mat, &o->position, &o->rotation, &o->scale);
 

@@ -34,7 +34,7 @@ void EgoOvrMat_init(EgoOvrMatInit *arg)
     chr = arg->chr;
     boneMtx = n->boneMtx;
     n->chr = chr;
-    n->base.n0 = arg->pos;
+    n->base.positionNode = arg->pos;
     bone = arg->bone;
     n->fading = 0;
     n->bone = bone;
@@ -42,17 +42,17 @@ void EgoOvrMat_init(EgoOvrMatInit *arg)
     {
         float one = 1.0f;
         n->alpha = one;
-        n->base.n1 = arg->rot;
-        n->base.n2 = arg->scale;
+        n->base.rotationNode = arg->rot;
+        n->base.scaleNode = arg->scale;
         n->modelPart = arg->modelPart;
         Ch_ElemGetMatrix((struct Chr *)chr, bone, boneMtx);
         scale_vec_1e6(boneMtx);
         scale_vec_1e6(&n->boneMtx[1]);
         scale_vec_1e6(&n->boneMtx[2]);
         sceVu0CopyVector(&n->boneOrigin, &n->boneMtx[3]);
-        n->base.mE0[3].w = one;
+        n->base.worldRotation[3].w = one;
     }
-    n->base.mE0[3].y = 0.0f;
-    n->base.mE0[3].x = 0.0f;
-    n->base.mE0[3].z = 0.0f;
+    n->base.worldRotation[3].y = 0.0f;
+    n->base.worldRotation[3].x = 0.0f;
+    n->base.worldRotation[3].z = 0.0f;
 }

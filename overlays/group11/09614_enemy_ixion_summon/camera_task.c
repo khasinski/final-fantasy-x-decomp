@@ -106,7 +106,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
             vector.y = -16.0f;
             vector.z = -4.0f;
             vector.w = 1.0f;
-            sceVu0ApplyMatrix(&vector, casterMat->mA0, &vector);
+            sceVu0ApplyMatrix(&vector, casterMat->worldMatrix, &vector);
             ego_cam_set_target(cam, &vector);
             vector.x = 10.0f;
             vector.y = 0.0f;
@@ -129,7 +129,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         position.y = -1.0f;
         position.z = -50.0f;
         position.w = 1.0f;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         ego_cam_set_target_goal(cam, &position);
         ego_cam_set_target_damp(cam, 0.985f);
         ego_screen_blur_init(picture, &g_effect_root);
@@ -167,7 +167,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
             position.y = -30.0f;
             position.z = -43.0f;
             position.w = 1.0f;
-            sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+            sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
             ego_cam_set_target_goal(cam, &position);
             ego_cam_set_target_damp(cam, 0.0f);
             work->state = 200;
@@ -323,7 +323,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         position.y = -9.0f;
         position.z = -25.0f;
         position.w = 0.0f;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         sceVu0AddVector(&position, &g_offset_positions[0].node.v, &position);
         ego_cam_set_target_goal(cam, &position);
         ego_cam_set_target_damp(cam, 0.0f);
@@ -333,7 +333,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         position.y = 2.5f;
         position.z = 0.0f;
         position.w = 0.0f;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         sceVu0AddVector(&position, &blurPoint->node.v, &position);
         ego_cam_set_eye(cam, &position);
         position.x = 60.0f;
@@ -351,7 +351,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         position.y = 0.0f;
         position.z = -70.0f;
         position.w = 0.0f;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         sceVu0AddVector(&position, &g_offset_positions[0].node.v, &position);
         ego_cam_set_target_goal(cam, &position);
         ego_cam_set_target_damp(cam, 0.95f);
@@ -374,7 +374,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         position.y = -14.0f;
         position.z = 0.0f;
         position.w = 1.0f;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         ego_cam_start_eye_ramp(cam, &position, 0.01f);
         eye->v.x = 0.0f;
         eye->v.y = -14.0f;
@@ -415,7 +415,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         ego_cam_set_flag(cam, 1, 0);
         cam->flags &= ~8;
         ego_cam_set_eye_src(cam, 0);
-        sceVu0ApplyMatrix(&position, casterMat->mA0, g_offset_positions[0].translation);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, g_offset_positions[0].translation);
         ego_cam_set_eye_damp(cam, 0.0f);
         ego_cam_set_eye(cam, &position);
         sceVu0CopyVector(&eye->v, g_offset_positions[0].translation);
@@ -463,7 +463,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         sceVu0CopyVector(&position, start->translation);
         position.z += 2.0f;
         position.y -= work->speed;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         ego_cam_set_eye(cam, &position);
         break;
     }
@@ -488,7 +488,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
         position.y = -20.0f;
         position.z = -70.0f;
         position.w = 1.0f;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         ego_cam_start_eye_ramp(cam, &position, 0.01f);
         eye->v.x = -7.0f;
         eye->v.y = -10.0f;
@@ -519,7 +519,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
             position.y = -25.0f;
             position.z = -70.0f;
             position.w = 1.0f;
-            sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+            sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
             ego_cam_start_eye_ramp(cam, &position, 0.01f);
             eye->v.x = 0.0f;
             eye->v.y = -5.0f;
@@ -553,7 +553,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
             position.y = -40.0f;
             position.z = -70.0f;
             position.w = 1.0f;
-            sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+            sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
             ego_cam_start_eye_ramp(cam, &position, 1.0f);
             work->state++;
         }
@@ -565,7 +565,7 @@ void dark_ixion_summon_camera_task(EgoTaskCall *call)
             position.y = -20.0f;
             position.z = -70.0f;
             position.w = 1.0f;
-            sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+            sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
             ego_cam_start_eye_ramp(cam, &position, 0.4f);
             blur->fade.targetColor[3] = 0.0f;
             ego_blur_start_fade(blur, 0, 0.05f, 1.0f);

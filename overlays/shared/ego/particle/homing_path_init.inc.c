@@ -15,7 +15,7 @@ typedef struct {
     EgoStdMat *transform;
     EgoNode *target;
     struct Pool *pool;
-    u8 flag54;
+    u8 flags;
 } EgoThCst;
 
 typedef struct {
@@ -39,7 +39,7 @@ static inline EgoThCst *set_path(EgoThCst *object, EgoNode *target, EgoVec *orig
     object->transform = transform;
     object->pool = pool;
     object->timing = timing;
-    object->flag54 = 0;
+    object->flags = 0;
     object->color[0] = object->color[1] = object->color[2] = object->color[3] = 1.0f;
     KeThCp_Init(object->path);
     return object;

@@ -47,9 +47,9 @@ static inline void init_root_transform(EgoStdMat *obj, EgoVec *pos, EgoIVec *rot
     link.obj = obj;
     link.ringParent = 0;
     link.parent = 0;
-    link.n0 = pos;
-    link.n1 = rot;
-    link.n2 = scale;
+    link.positionNode = pos;
+    link.rotationNode = rot;
+    link.scaleNode = scale;
     EgoStdMat_init(&link);
 }
 

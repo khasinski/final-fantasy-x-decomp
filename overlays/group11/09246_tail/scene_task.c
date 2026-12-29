@@ -69,7 +69,7 @@ void tail_scene_task(EgoTaskCall *ctx)
     EgoStdMat *mats = g_target_part_mats;
     EgoNdPart *parts = g_target_parts;
     EgoIVec *spinRot = &g_caster_rot - 1; /* D_01B00F60 (adjacent before g_caster_rot) */
-    float *mA0 = &D_01B012A0[0].mA0[0].x;
+    float *worldMatrix = &D_01B012A0[0].worldMatrix[0].x;
     Vector direction;
     Vector reference;
     int i;
@@ -149,7 +149,7 @@ retry:
                     ego_chr_get_ground_pos(&tgts->chrs[i], (EgoFloat4 *)direction);
                     sceVu0SubVector(direction, direction, &g_caster_ground_pos[0].v.x);
                     sceVu0Normalize(direction, direction);
-                    sceVu0Normalize(reference, mA0);
+                    sceVu0Normalize(reference, worldMatrix);
                     if (effect->pending[i] != 0) {
                         if (sceVu0InnerProduct(direction, reference) <= -0.9f) {
                             ego_ivec_init(&rots[i], &g_scene_root);

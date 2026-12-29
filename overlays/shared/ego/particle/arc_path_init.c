@@ -18,11 +18,11 @@ extern void KeThCp_Init(void *);
 static __inline__ void particle_set_sources(ParticleNode *particle, LinkedEffectNode *target, EgoVec *origin,
                                             EgoBoneMat *transform, struct Pool *pool, ParticlePathTiming *timing)
 {
-    particle->p4C = target;
-    particle->p44 = origin;
-    particle->p48 = transform;
+    particle->target = target;
+    particle->origin = origin;
+    particle->transform = transform;
     particle->pool = pool;
-    particle->p40 = timing;
+    particle->timing = timing;
 }
 
 static __inline__ ParticleNode *particle_clear_path(ParticleNode *particle)
@@ -38,7 +38,7 @@ void EgoThCst_init(void *message)
 
     EgoAttachNode((EgoNode *)particle, args->parent, &g_ego_th_cst_class);
     particle_set_sources(particle, args->target, args->origin, args->transform, args->pool, args->timing);
-    particle->flag54 = 0;
-    particle->f20 = particle->f24 = particle->f28 = particle->f2C = 1.0f;
+    particle->flags = 0;
+    particle->tintR = particle->tintG = particle->tintB = particle->tintA = 1.0f;
     particle_clear_path(particle);
 }

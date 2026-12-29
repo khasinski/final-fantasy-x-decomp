@@ -177,7 +177,7 @@ void thors_hammer_short_camera_task(EgoTaskCall *call)
         sceVu0CopyVector(eye->translation, &groupPos->v);
         ego_chr_get_ground_pos(caster, &vector);
         eye->translation[1] = vector.y - 20.0f;
-        sceVu0InversMatrix(inverse, casterMat->mA0);
+        sceVu0InversMatrix(inverse, casterMat->worldMatrix);
         sceVu0ApplyMatrix(&position->v, inverse, eye->translation);
         rotation->v.x = 0x2000;
         rotation->v.y = -0x1000;

@@ -47,11 +47,11 @@ int geosgano_collapse_update(void)
         EgoCtrl_visit(&arg);
         if (g_debug_edit_enabled != 0) {
             EgoStdMat *mat = g_debug_edit_parts[g_debug_edit_part_index].transform;
-            int pressed = effect_debug_pad_transform_ctrl(&mat->n0->v, &mat->n1->v, &mat->n2->v);
+            int pressed = effect_debug_pad_transform_ctrl(&mat->positionNode->v, &mat->rotationNode->v, &mat->scaleNode->v);
             arg.visit.cur = &g_debug_edit_parts[g_debug_edit_part_index].transform->node;
             arg.visit.mark = g_ego_visit_mark;
             EgoStdMat_visit_thunk(&arg);
-            *(u_long128 *)g_debug_cursor_pos = *(u_long128 *)&g_debug_edit_parts[g_debug_edit_part_index].transform->n0->v;
+            *(u_long128 *)g_debug_cursor_pos = *(u_long128 *)&g_debug_edit_parts[g_debug_edit_part_index].transform->positionNode->v;
             debug_draw_axis_cross();
             if (pressed & 2) {
                 g_debug_edit_part_index++;

@@ -216,7 +216,7 @@ loop:
                 position.y = 0.0f;
                 position.z = 0.0f;
                 position.w = 1.0f;
-                sceVu0CopyMatrix(matrix, casterMat->mA0);
+                sceVu0CopyMatrix(matrix, casterMat->worldMatrix);
                 sceVu0CopyVector(&matrix[3], &g_root_pos.v);
                 sceVu0ApplyMatrix(&position, matrix, &position);
                 center->v.x += position.x;
@@ -328,9 +328,9 @@ loop:
                 ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 7);
                 part->partCallbacks = g_debris_particle_callbacks;
                 ego_part_delay(part, 33);
-                parentMat->n0 = &g_offset_positions[0].node;
-                parentMat->n1 = casterAngles;
-                parentMat->n2->v.w = 0.126f;
+                parentMat->positionNode = &g_offset_positions[0].node;
+                parentMat->rotationNode = casterAngles;
+                parentMat->scaleNode->v.w = 0.126f;
                 ego_std_mat_visit(parentMat, g_ego_visit_mark);
                 ego_part_init(lastPart, &g_effect_root, parentMat, g_particle_cfg, &g_particle_heap_mgr, 4);
             }
@@ -434,7 +434,7 @@ loop:
             position.x = 0.0f;  /* retail does not set y */
             position.z = -50.0f;
             position.w = 1.0f;
-            sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+            sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
             position.y -= 50.0f;
             ego_chr_set_gravity(caster, 0);
             ego_chr_set_pos(caster, &position);
@@ -448,7 +448,7 @@ loop:
         if (work->stateFrames >= 12) {
             SceneTranslation *start = &g_offset_positions[0];
 
-            ego_anc_bld_init_directional(&g_sprite_burst, &g_effect_root, 0, 0, 0, &start->node.v, &casterMat->mA0[2]);
+            ego_anc_bld_init_directional(&g_sprite_burst, &g_effect_root, 0, 0, 0, &start->node.v, &casterMat->worldMatrix[2]);
             g_sprite_burst.anims[0] = op_oef2_a_get(g_effect_oef2, 9, 0);
             g_sprite_burst.anims[1] = op_oef2_a_get(g_effect_oef2, 9, 0);
             flash->current.r = flash->current.g = flash->current.b = 180.0f;
@@ -513,7 +513,7 @@ loop:
         position.y = 0.0f;
         position.z = 30.0f;
         position.w = 1.0f;
-        sceVu0ApplyMatrix(&position, casterMat->mA0, &position);
+        sceVu0ApplyMatrix(&position, casterMat->worldMatrix, &position);
         ego_chr_set_pos(caster, &position);
         Ch_MotionSetHokan(caster->chr, 0);
         targetPosition = &g_scene_vecs[9];
@@ -566,7 +566,7 @@ loop:
             EgoStdMat *mat = &g_scene_mats[0];
             EgoVec *scale = &g_scene_vecs[1];
 
-            mat->n0 = &focus->node;
+            mat->positionNode = &focus->node;
             focus->translation[1] = 2.5f;
             scale->v.x = 1.0f;
             scale->v.y = 1.0f;

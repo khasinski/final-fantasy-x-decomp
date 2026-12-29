@@ -52,7 +52,7 @@ again:
             target = rnd % w->targets->count;
         }
         sceVu0CopyVector(&point, &w->position);
-        sceVu0ApplyMatrix(&point, w->mat.mA0, &point);
+        sceVu0ApplyMatrix(&point, w->mat.worldMatrix, &point);
         total_annihilation_missile_start(&w->missiles[i], (frnd() + 0.2f) - 0.99f, &point, &w->rotation, rnd & 0x3FFF,
                                          side * 2 - 1, &w->targets->chrs[target], &w->mat, w->shake);
         w->sequence++;

@@ -19,19 +19,19 @@ void EgoChrMat_visit(register EgoChrMatVisit *arg)
     }
     {
         EgoIter c;
-        c.cur = &node->n0->node;
+        c.cur = &node->positionNode->node;
         c.mark = arg->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
     {
         EgoIter c;
-        c.cur = &node->n1->node;
+        c.cur = &node->rotationNode->node;
         c.mark = arg->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
     {
         EgoIter c;
-        c.cur = &node->n2->node;
+        c.cur = &node->scaleNode->node;
         c.mark = arg->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
@@ -41,31 +41,31 @@ void EgoChrMat_visit(register EgoChrMatVisit *arg)
         c.mark = arg->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
-    g_ego_rot_mtx_funcs[node->order](node->m60, &node->n1->v);
-    sceVu0ScaleVector(vec, &node->n2->v, node->n2->v.w * 0.001f);
-    sceVu0ScaleVector(node->m20, node->m60, vec[0]);
-    sceVu0ScaleVector(&node->m20[1], &node->m60[1], vec[1]);
-    sceVu0ScaleVector(&node->m20[2], &node->m60[2], vec[2]);
-    sceVu0CopyVector(&node->m20[3], &node->n0->v);
+    g_ego_rot_mtx_funcs[node->order](node->localRotation, &node->rotationNode->v);
+    sceVu0ScaleVector(vec, &node->scaleNode->v, node->scaleNode->v.w * 0.001f);
+    sceVu0ScaleVector(node->localMatrix, node->localRotation, vec[0]);
+    sceVu0ScaleVector(&node->localMatrix[1], &node->localRotation[1], vec[1]);
+    sceVu0ScaleVector(&node->localMatrix[2], &node->localRotation[2], vec[2]);
+    sceVu0CopyVector(&node->localMatrix[3], &node->positionNode->v);
     if (parent == 0) {
 #if defined(_R5900) || defined(__R5900__)
-        *(u_long128 *)&node->rot = *(u_long128 *)&node->n1->v;
+        *(u_long128 *)&node->rot = *(u_long128 *)&node->rotationNode->v;
 #else
         ego_root_rotation(node);
 #endif
-        sceVu0CopyVector(&node->scale, &node->n2->v);
+        sceVu0CopyVector(&node->scale, &node->scaleNode->v);
         node->scale.w *= 1000.0f;
-        sceVu0CopyMatrix(node->mE0, node->m60);
-        sceVu0CopyMatrix(node->mA0, node->m20);
+        sceVu0CopyMatrix(node->worldRotation, node->localRotation);
+        sceVu0CopyMatrix(node->worldMatrix, node->localMatrix);
     } else {
-        node->rot.x = parent->rot.x + node->n1->v.x;
-        node->rot.y = parent->rot.y + node->n1->v.y;
-        node->rot.z = parent->rot.z + node->n1->v.z;
-        sceVu0MulVector(&node->scale, &parent->scale, &node->n2->v);
+        node->rot.x = parent->rot.x + node->rotationNode->v.x;
+        node->rot.y = parent->rot.y + node->rotationNode->v.y;
+        node->rot.z = parent->rot.z + node->rotationNode->v.z;
+        sceVu0MulVector(&node->scale, &parent->scale, &node->scaleNode->v);
         node->scale.w *= 1000.0f;
-        sceVu0MulMatrix(node->mE0, parent->mE0, node->m60);
-        sceVu0MulMatrix(node->mA0, parent->mA0, node->m20);
-        sceVu0ApplyMatrix(&node->mA0[3], parent->mE0, &node->m20[3]);
-        ego_vec3_add(&node->mA0[3], &node->mA0[3], &parent->mA0[3]);
+        sceVu0MulMatrix(node->worldRotation, parent->worldRotation, node->localRotation);
+        sceVu0MulMatrix(node->worldMatrix, parent->worldMatrix, node->localMatrix);
+        sceVu0ApplyMatrix(&node->worldMatrix[3], parent->worldRotation, &node->localMatrix[3]);
+        ego_vec3_add(&node->worldMatrix[3], &node->worldMatrix[3], &parent->worldMatrix[3]);
     }
 }

@@ -21,9 +21,9 @@ void jecht_shot_meteor_start(Meteor *w, EgoStdMat *hand, EgoStdMat *frame, Scree
     ego_chr_set_clip(&w->model, 0);
     ego_chr_set_transparent(&w->model, 0.0f, 0);
     ego_ivec_init(&w->sourceRotation, &g_scene_root);
-    w->sourceRotation.v.x = frame->n1->v.x - 0x2000;
-    w->sourceRotation.v.y = frame->n1->v.y + 0x4000;
-    w->sourceRotation.v.z = frame->n1->v.z;
+    w->sourceRotation.v.x = frame->rotationNode->v.x - 0x2000;
+    w->sourceRotation.v.y = frame->rotationNode->v.y + 0x4000;
+    w->sourceRotation.v.z = frame->rotationNode->v.z;
     ego_add_ivec_init(&w->spin, &w->sourceRotation);
     w->spin.v.x = 0;
     w->spin.v.y = 0;
@@ -39,12 +39,12 @@ void jecht_shot_meteor_start(Meteor *w, EgoStdMat *hand, EgoStdMat *frame, Scree
     target.y = -75000.0f;
     target.z = -25000.0f;
     target.w = 1.0f;
-    sceVu0ApplyMatrix(&w->target, frame->mA0, &target);
+    sceVu0ApplyMatrix(&w->target, frame->worldMatrix, &target);
     start.x = 0.0f;
     start.y = -600000.0f;
     start.z = -450000.0f;
     start.w = 1.0f;
-    sceVu0ApplyMatrix(&w->start, frame->mA0, &start);
+    sceVu0ApplyMatrix(&w->start, frame->worldMatrix, &start);
     sceVu0CopyVector(&w->tracking.position, &w->start);
     sceVu0CopyVector(&D_01B00CF0, &w->start);
     sceVu0SubVector(&g_meteor_start_offset, &start, &target);

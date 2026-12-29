@@ -15,7 +15,7 @@ void ego_death_subpart_start(DeathSubpart *part, EgoChr *character, EgoStdMat *p
     ego_vec_init(&part->position, &g_scene_root);
     ego_chr_get_pos(character, &part->position.v);
     part->position.v.w = 1.0f;
-    sceVu0InversMatrix(inverse, parent->mA0);
+    sceVu0InversMatrix(inverse, parent->worldMatrix);
     sceVu0ApplyMatrix(&part->position.v, inverse, &part->position.v);
 
     ego_vec_init(&part->scale, &g_scene_root);

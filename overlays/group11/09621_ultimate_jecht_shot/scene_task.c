@@ -149,7 +149,7 @@ again:
             w->scale.v.z = 1.0f;
             w->scale.v.w = 0.36f;
             w->effectFrame.parent = &g_root_mat;
-            w->effectFrame.n0 = &g_root_pos;
+            w->effectFrame.positionNode = &g_root_pos;
             if (!(w->effect.flags & 4)) {
                 ego_part_free(&w->effect);
             }
@@ -221,7 +221,7 @@ again:
             w->scale.v.y = 1.0f;
             w->scale.v.z = 1.0f;
             w->scale.v.w = 0.7f / 25.0f;
-            w->effectFrame.n0 = &w->position;
+            w->effectFrame.positionNode = &w->position;
             if (!(w->effect.flags & 4)) {
                 ego_part_free(&w->effect);
             }
@@ -244,12 +244,12 @@ again:
         if (w->timer <= 0) {
             if (op_oef2_tex_clut_cue_check(2) == 0) {
                 ego_bg_val_l_start_color_fade(&w->light, &v, 1.0f, 1);
-                w->leftFrame.n0 = &w->position;
+                w->leftFrame.positionNode = &w->position;
                 w->handScale.v.x = 1.0f;
                 w->handScale.v.y = 1.0f;
                 w->handScale.v.z = 1.0f;
                 w->handScale.v.w = 0.07f;
-                w->leftFrame.n2->v.w *= 0.9f * 0.8f;
+                w->leftFrame.scaleNode->v.w *= 0.9f * 0.8f;
                 if (!(w->leftGlow.flags & 4)) {
                     ego_part_free(&w->leftGlow);
                 }

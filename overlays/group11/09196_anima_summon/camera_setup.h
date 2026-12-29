@@ -32,9 +32,9 @@ static __inline__ void init_cam_mat_base(EgoCamMatInit *init)
     init->scale = &cam->scale;
 
     EgoLinkChild(&cam->base.node, init->parent);
-    cam->base.n0 = init->position;
-    cam->base.n1 = init->rotation;
-    cam->base.n2 = init->scale;
+    cam->base.positionNode = init->position;
+    cam->base.rotationNode = init->rotation;
+    cam->base.scaleNode = init->scale;
     cam->base.parent = init->parentMat;
     cam->base.order = 0;
 }

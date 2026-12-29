@@ -231,7 +231,7 @@ center_ready:
     group->rotation.v.z = 0;
     link_group_transform(&group->drawable.components, args->parent, &group->center, &group->rotation, &group->scale);
     visit_nodes(&group->drawable.transform.node, 0);
-    sceVu0InversMatrix(matrix, group->drawable.transform.mA0);
+    sceVu0InversMatrix(matrix, group->drawable.transform.worldMatrix);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     group->center.v.y += args->heightOffset;
     visit_nodes(&group->drawable.transform.node, 1);

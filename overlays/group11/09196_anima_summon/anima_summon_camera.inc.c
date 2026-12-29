@@ -453,7 +453,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
             work->targetOffset.v.y = 30.0f;
             work->targetOffset.v.z = 0.0f;
             g_camera_mat.target = &work->viewFrame;
-            work->eyeFrame.n1 = &g_caster_rot;
+            work->eyeFrame.rotationNode = &g_caster_rot;
             g_camera_mat.eye = &g_scene_origin_mat;
 #ifdef OVL_68A0_VARIANT_9577
             work->eyeOffset.v.x = 30.0f;
@@ -517,7 +517,7 @@ void OVL_68A0_FUNC(EgoTaskCall *call)
         case 70:
             g_camera_state = 71;
             work->viewFrame.parent = &g_root_mat;
-            work->viewFrame.n0 = &g_caster_bone_pos;
+            work->viewFrame.positionNode = &g_caster_bone_pos;
             work->eyeOffset.v.x = 30.0f;
             work->eyeOffset.v.y = -20.0f;
             work->eyeOffset.v.z = -80.0f;

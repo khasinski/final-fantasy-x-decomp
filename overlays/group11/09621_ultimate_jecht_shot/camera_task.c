@@ -188,7 +188,7 @@ again:
         v.y = 100.0f;
         v.z = -20.0f;
         v.w = 0.0f;
-        sceVu0ApplyMatrix(&v, w->frame.mA0, &v);
+        sceVu0ApplyMatrix(&v, w->frame.worldMatrix, &v);
         sceVu0AddVector(w->eye.translation, &D_01B00CF0, &v);
         break;
     case 172:
@@ -202,7 +202,7 @@ again:
         v.y = 100.0f;
         v.z = -20.0f;
         v.w = 0.0f;
-        sceVu0ApplyMatrix(&v, w->frame.mA0, &v);
+        sceVu0ApplyMatrix(&v, w->frame.worldMatrix, &v);
         sceVu0AddVector(w->eye.translation, &D_01B00CF0, &v);
         if (w->timer <= 0) {
             w->state = 410;
@@ -294,7 +294,7 @@ again:
         v.y = 0.0f;
         v.z = -280.0f;
         v.w = 0.0f;
-        sceVu0ApplyMatrix(&v, w->frame.mA0, &v);
+        sceVu0ApplyMatrix(&v, w->frame.worldMatrix, &v);
         sceVu0AddVector(&w->focus.v, &w->focus.v, &v);
         sceVu0AddVector(w->eye.translation, w->eye.translation, &v);
         w->target.translation[2] -= -280.0f;
@@ -330,7 +330,7 @@ again:
                 center->w = 1.0f;
             }
         }
-        sceVu0SubVector(&w->center, &w->center, &w->bodyFrame.mA0[3]);
+        sceVu0SubVector(&w->center, &w->center, &w->bodyFrame.worldMatrix[3]);
         w->center.w = 1.0f;
         sceVu0SubVector(&w->way, &w->focus.v, &w->center);
         w->base = 1.0f;

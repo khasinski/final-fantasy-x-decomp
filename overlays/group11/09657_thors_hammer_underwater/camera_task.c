@@ -202,7 +202,7 @@ void thors_hammer_uw_camera_task(EgoTaskCall *call)
         sceVu0CopyVector(eye->translation, &groupPos->v);
         ego_chr_get_ground_pos(caster, &vector);
         eye->translation[1] = vector.y - 20.0f;
-        sceVu0InversMatrix(inverse, casterMat->mA0);
+        sceVu0InversMatrix(inverse, casterMat->worldMatrix);
         sceVu0ApplyMatrix(&position->v, inverse, eye->translation);
         scene_translation_set_source(eye, casterMat);
         eye->translation[0] = 50.0f;

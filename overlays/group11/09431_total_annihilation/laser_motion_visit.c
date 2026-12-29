@@ -43,7 +43,7 @@ static __inline__ void update_ring_samples(EgoIter *visit)
                 point.z = 0.0f;
                 g_ego_rot_mtx_funcs(matrix, &emitter->rotation);
                 sceVu0CopyVector(&matrix[3], &emitter->position);
-                sceVu0MulMatrix(matrix, ((EgoStdMat *)emitter->source)->mA0, matrix);
+                sceVu0MulMatrix(matrix, ((EgoStdMat *)emitter->source)->worldMatrix, matrix);
                 sceVu0ApplyMatrix(&point, matrix, &point);
                 point.y = g_caster_ground_y;
                 point.w = emitter->alpha;

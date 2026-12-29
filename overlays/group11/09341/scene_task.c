@@ -171,7 +171,7 @@ again:
         EgoChrMat2 *monsterMat = &g_monster_mat;
 
         ego_chr_init(monsterChr, sceneRoot, 0x14, 1);
-        monsterChr->i70 = 1;
+        monsterChr->endMotion = 1;
         call_chr_set_draw_en_effect(monsterChr, 0);
         call_chr_mat2_init(monsterMat, sceneRoot, monsterChr);
         call_chr_ovr_init(monsterOvr, &g_effect_root, monsterChr, monsterMat);

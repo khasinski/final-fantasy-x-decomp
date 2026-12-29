@@ -30,7 +30,7 @@ void razzia_slash_arc_start(RazziaSlashArc *o, EgoStdMat *from, EgoVec *end, int
     offset.y = 0.0f;
     offset.z = -1500.0f;
     offset.w = 1.0f;
-    sceVu0ApplyMatrix(&o->groundStart.v, from->mA0, &offset);
+    sceVu0ApplyMatrix(&o->groundStart.v, from->worldMatrix, &offset);
     /* The original changes `start` here, which is not set before the copy below. */
     o->start.v.y -= 0.2f;
 
@@ -51,5 +51,5 @@ void razzia_slash_arc_start(RazziaSlashArc *o, EgoStdMat *from, EgoVec *end, int
     o->targetFlying = targetFlying;
     o->delay = (1 - side) * 10;
     o->timer = (1 - side) * 11 + 10;
-    o->height = end->v.y - from->mA0[3].y;
+    o->height = end->v.y - from->worldMatrix[3].y;
 }

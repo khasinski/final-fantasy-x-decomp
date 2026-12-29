@@ -51,7 +51,7 @@ retry:
     switch (scene->state) {
     case 0:
         ego_chr_init(&scene->chr, &g_scene_root, 20, 1);
-        scene->chr.i70 = 1;
+        scene->chr.endMotion = 1;
         ego_vec_init(&scene->chrPosition, &g_scene_root);
         ego_chr_get_pos(&scene->chr, &scene->chrPosition.v);
         scene->chrPosition.v.w = 1.0f;
@@ -154,8 +154,8 @@ retry:
             scene->drift.state = 10000;
             sceVu0CopyVector(&scene->blastPosition.v, &scene->center.node.v);
             scene->state = 10000;
-            scene->glowTransform.n0 = &scene->blastPosition;
-            scene->smokeTransform.n0 = &scene->blastPosition;
+            scene->glowTransform.positionNode = &scene->blastPosition;
+            scene->smokeTransform.positionNode = &scene->blastPosition;
             goto retry; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;

@@ -6,7 +6,7 @@
 struct Chr;
 
 /* Matrix that replaces the matrix of one bone and fades the alpha of one model part (class EgoOvrMat).
- * base.m20 and base.rot are unused; base.mA0 is built without a parent matrix. */
+ * base.localMatrix and base.rot are unused; base.worldMatrix is built without a parent matrix. */
 typedef struct EgoOvrMat {
     EgoStdMat base;             /* 0x000 */
     EgoFloat4 boneMtx[4];       /* 0x150 rows 0-2: bone matrix at start * 1000000; row 3: position now */
@@ -17,7 +17,7 @@ typedef struct EgoOvrMat {
     float alpha;                /* 0x1E8 */
     sptr chr;                   /* 0x1EC handle, a Chr * */
     int bone;                   /* 0x1F0 */
-    int relative;               /* 0x1F4 base.n0 is an offset in bone axes */
+    int relative;               /* 0x1F4 base.positionNode is an offset in bone axes */
     int modelPart;              /* 0x1F8 its alpha fades */
     int fading;                 /* 0x1FC */
     int fadeFrame;              /* 0x200 */

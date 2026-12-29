@@ -43,15 +43,15 @@ static __inline__ void call_std_mat_init_n0_first(EgoStdMat *mat, EgoNode *paren
         void *obj;
         void *ringParent;
         void *parent;
-        EgoVec *n0;
-        EgoIVec *n1;
-        void *n2;
+        EgoVec *positionNode;
+        EgoIVec *rotationNode;
+        void *scaleNode;
     } m;
-    m.n0 = position;
+    m.positionNode = position;
     m.obj = mat;
     m.parent = parentMat;
-    m.n1 = rotation;
-    m.n2 = scale;
+    m.rotationNode = rotation;
+    m.scaleNode = scale;
     m.ringParent = parent;
     EgoStdMat_init(&m);
 }
@@ -163,7 +163,7 @@ void ego_effect_scene_task(EgoTaskCall *task)
         break;
     case 10000:
         op_et_bindeff_off((Chr *)caster_ego_chr->chr);
-        caster_ego_chr->i70 = 2;
+        caster_ego_chr->endMotion = 2;
         ego_chr_set_hide(caster_ego_chr, 1);
         ego_chr_detach(caster_ego_chr);
         ego_chr_restore(caster_ego_chr);
