@@ -1,7 +1,7 @@
 #ifndef FFX_EGO_CHR_DRAW_H
 #define FFX_EGO_CHR_DRAW_H
 
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Draws the characters of one situation while the scene runs (EgoChrDraw of 09114 and 09614, see
  * EgoChrDraw_visit_simple). 09247, 09316 and 09617 have versions of the class with other members from 0x1C on. */

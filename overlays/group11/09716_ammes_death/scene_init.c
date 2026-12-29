@@ -3,7 +3,7 @@
  * model shift over 80 frames. The init here copies the mesh and colors of the caster and starts the effect script and
  * the particle task. At the end the original palettes are put back. */
 #include "shared/particle_config.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "task_api.h"
 
 extern u8 g_work_mem[];

@@ -1,5 +1,5 @@
 #include "scene_state.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern void double_reaper_slash_task(EgoTaskCall *);
 

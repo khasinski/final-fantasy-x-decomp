@@ -8,10 +8,10 @@
  * Seven bolts picked in random order from the caster's lightning table, each
  * fired at a target (or a jittered random target) and finished with a flash.
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
-#include "shared/rcef_seq.h"
+#include "shared/script/rcef/rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern int g_shot_muzzle_bones[];

@@ -1,5 +1,5 @@
 #include "target_motion.h"
-#include "shared/task_transition.h"
+#include "shared/task/task_transition.h"
 #include "vu0.h"
 
 #include "shared/resident_api.h"

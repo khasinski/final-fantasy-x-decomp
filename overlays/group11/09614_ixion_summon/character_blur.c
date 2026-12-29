@@ -116,7 +116,7 @@ static __inline__ void ego_part_set_active(EgoNdPart *part, int active)
     EgoNdPart_set_active(&m);
 }
 
-/* As ego_part_set_delay of shared/ego_init.h, but here retail stores the value first. */
+/* As ego_part_set_delay of shared/ego/task_and_control_init.h, but here retail stores the value first. */
 static __inline__ void ego_part_delay(EgoNdPart *part, int delay)
 {
     EgoPartControl m;

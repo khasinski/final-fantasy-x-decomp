@@ -1,10 +1,10 @@
 /* Effect 09470 (Vitality; also Mega and Hyper Vitality, Stamina Tablet and Stamina Tonic): runs the tasks and draw
  * nodes of the scene every frame and ends the effect when none is left. The scene itself is
- * shared/ego_group_burst.c: it dims the map and starts a particle with sound at one target after the other. The
+ * shared/ego/group_burst.c: it dims the map and starts a particle with sound at one target after the other. The
  * other files here draw a second copy of a character's mesh (class EgoChrOvr) for an aura that nothing in this
  * overlay starts. */
-#include "shared/ego_init.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/node/short_visit.h"
 
 #include "shared/resident_api.h"
 

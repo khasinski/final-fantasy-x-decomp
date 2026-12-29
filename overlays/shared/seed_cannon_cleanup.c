@@ -1,5 +1,5 @@
 #include "common.h"
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern EgoChr g_target_ego_chr;
 

@@ -1,4 +1,4 @@
-#include "ego_node.h"
+#include "shared/ego/node/node.h"
 #include "resident_api.h"
 
 extern s32 g_start_state;

@@ -1,7 +1,7 @@
 /* EE battle-effect overlay 09531: byte-exact C.
  * .text 0x01B00F40..0x01B010BC (1 function).
  */
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/particle_runtime.h"
 
 #include "shared/resident_api.h"

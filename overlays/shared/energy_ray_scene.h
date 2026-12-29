@@ -3,7 +3,7 @@
 
 #include "energy_ray_beam.h"
 #include "energy_ray_vector_node.h"
-#include "transform_node_init.h"
+#include "shared/ego/transform_node_init.h"
 
 /* EgoChrMat uses character scale in thousandths. Its visit message
  * carries the same two bytes as the other short node visits. */

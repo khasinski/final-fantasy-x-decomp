@@ -720,7 +720,7 @@
     ]
   },
   {
-    "src": "../../shared/poll_wait_ready.c",
+    "src": "../../shared/task/timed/wait_ready_poll.c",
     "containers": [
       9097,
       9096,

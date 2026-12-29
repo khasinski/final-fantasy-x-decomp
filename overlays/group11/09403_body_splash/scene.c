@@ -9,8 +9,8 @@
  * sparks on the caster (optpos 27/43), a bind mote on the caster and an
  * 8-step finish counter.
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 
 extern void rcefSetMove(int chr_id, int mode, int target, int frames, int d0, int d1, float speed, float offset, float scale, float z, float accel);
 extern int g_particle_prop_ops_tbl[];
@@ -234,4 +234,4 @@ void body_splash_ground_mote_par_task(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ body_splash_seq_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

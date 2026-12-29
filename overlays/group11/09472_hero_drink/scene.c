@@ -1,6 +1,6 @@
 /* Effect 09472 (Hero Drink, Miracle Drink): the task that drives the scene. It dims the light of the map to half,
  * starts the same particle effect with a sound at one target after the other, 8 frames apart, and brings the light
- * back at the end. Apart from the size of the particles it is the same task as shared/ego_group_burst.c
+ * back at the end. Apart from the size of the particles it is the same task as shared/ego/group_burst.c
  * (Freedom, Vitality, Mana and others). */
 /* EE Battle-Effect Overlay: group 0x11, file 09472
  * .text: 0x01B02CF8..0x01B030E4 (1 function).

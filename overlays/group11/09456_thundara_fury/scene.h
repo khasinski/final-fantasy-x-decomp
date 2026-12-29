@@ -1,8 +1,8 @@
 #ifndef FFX_09456_FURY_SCENE_H
 #define FFX_09456_FURY_SCENE_H
 
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 
 /* Scenes that strike random targets many times (09456, 09469). The field names are guessed from their use. */
 

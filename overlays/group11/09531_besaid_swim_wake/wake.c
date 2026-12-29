@@ -7,7 +7,7 @@
  * .text 0x01B00A40..0x01B00E74 (4 functions).
  */
 #include "ffx/oef2.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/particle_runtime.h"
 
 #include "shared/resident_api.h"

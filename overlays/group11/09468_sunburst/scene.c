@@ -7,8 +7,8 @@
  * is not a target, plays the second sound and brings the light of the map back.
  */
 #include "particle_node.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/vector_ops.h"
 #include "shared/resident_api.h"
 

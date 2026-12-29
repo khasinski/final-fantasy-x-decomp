@@ -4,7 +4,7 @@
  * damage. The other Metamorphosis (607E) is 09392. */
 #include "shared/particle_config.h"
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/effect_types.h"
 #include "shared/effect_api.h"
 #include "shared/resident_api.h"

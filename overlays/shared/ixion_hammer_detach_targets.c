@@ -1,6 +1,6 @@
-#include "ego_camera_scene.h"
+#include "shared/ego/camera/camera_scene.h"
 #include "ixion_hammer_scene_globals.h"
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 void EgoTgts_detach_children(TargetGroup **a)
 {

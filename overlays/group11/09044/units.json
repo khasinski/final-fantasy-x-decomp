@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/emit_arc.c",
+    "src": "../../shared/script/opus/arc_emit.c",
     "containers": [
       9044,
       9065,
@@ -929,7 +929,7 @@
     ]
   },
   {
-    "src": "../../shared/arcs_shatter_command.c",
+    "src": "../../shared/script/opus/arcs_shatter_command.c",
     "containers": [
       9044,
       9065,
@@ -4811,7 +4811,7 @@
     ]
   },
   {
-    "src": "../../shared/after_camera.c",
+    "src": "../../shared/script/opus/camera_matrix_copy.c",
     "containers": [
       9044,
       9335
@@ -6012,7 +6012,7 @@
     ]
   },
   {
-    "src": "../../shared/ring_wave_command.c",
+    "src": "../../shared/script/opus/ring_wave_command.c",
     "containers": [
       9044,
       9065,
@@ -7196,7 +7196,7 @@
     ]
   },
   {
-    "src": "../../shared/dome_command.c",
+    "src": "../../shared/script/opus/dome_command.c",
     "containers": [
       9044,
       9065,
@@ -10247,7 +10247,7 @@
     ]
   },
   {
-    "src": "../../shared/shards_command.c",
+    "src": "../../shared/script/opus/shards_command.c",
     "cflags": [
       "-O2",
       "-Btools/cc/ee-as-delay/",
@@ -12374,7 +12374,7 @@
     ]
   },
   {
-    "src": "../../shared/dissolve_command.c",
+    "src": "../../shared/script/opus/dissolve_command.c",
     "containers": [
       9044,
       9065,
@@ -14491,7 +14491,7 @@
     ]
   },
   {
-    "src": "../../shared/reflection_command.c",
+    "src": "../../shared/script/opus/reflection_command.c",
     "containers": [
       9044,
       9065,
@@ -15687,7 +15687,7 @@
     ]
   },
   {
-    "src": "../../shared/height_fade_command.c",
+    "src": "../../shared/script/opus/height_fade_command.c",
     "containers": [
       9044,
       9065,
@@ -17944,7 +17944,7 @@
     ]
   },
   {
-    "src": "../../shared/band_spawn_command.c",
+    "src": "../../shared/script/opus/band_spawn_command.c",
     "containers": [
       9044,
       9065,
@@ -24139,7 +24139,7 @@
     }
   },
   {
-    "src": "../../shared/opus_init_shards.c",
+    "src": "../../shared/script/opus/shards_init.c",
     "containers": [
       9044,
       9335
@@ -26966,7 +26966,7 @@
     ]
   },
   {
-    "src": "../../shared/opus_draw_shards.c",
+    "src": "../../shared/script/opus/shards_draw.c",
     "containers": [
       9044,
       9335
@@ -32796,7 +32796,7 @@
     ]
   },
   {
-    "src": "../../shared/opus_draw_dissolve_fog.c",
+    "src": "../../shared/script/opus/dissolve_fog_draw.c",
     "containers": [
       9044
     ],

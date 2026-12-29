@@ -2,7 +2,7 @@
  * starts the parts in order, most of the particles at places from a table; the other one only drives a scroll value
  * that some of the particles read. Small sprites fly up from bone 10 of the caster. The effect ends when the main
  * script is done and all particles are gone. */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/blur_track.h"
 #include "shared/particle_shake.h"
 #include "shared/color_track.h"

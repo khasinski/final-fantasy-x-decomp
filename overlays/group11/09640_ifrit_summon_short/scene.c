@@ -3,14 +3,14 @@
  * blur, a shake and a darkened picture. After 83 frames the target disappears and the caster stays. The scene deals
  * no damage. */
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/effect_camera.h"
 #include "ffx/oef2.h"
 #include "scene_work.h"
 #include "vu0.h"
 
 #include "shared/resident_api.h"
-#include "shared/scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);

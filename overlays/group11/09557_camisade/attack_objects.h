@@ -2,9 +2,9 @@
 #define FFX_09557_CAMISADE_H
 
 #include "ffx/oef2.h"
-#include "shared/ego_tgts.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_screen_shake.h"
+#include "shared/ego/character/tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/camera/screen_shake.h"
 
 /* Objects of Camisade: the caster jumps, and lands on the target. */
 

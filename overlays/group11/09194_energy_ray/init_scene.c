@@ -1,8 +1,8 @@
-#include "shared/ego_targets_init.h"
+#include "shared/ego/character/targets_init.h"
 #include "shared/particle_runtime.h"
 #include "ffx/oef2_sound.h"
 #include "shared/energy_ray_scene.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/vector_ops.h"
 #include "ffx/oef2.h"
 

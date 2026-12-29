@@ -1,7 +1,7 @@
 #ifndef OVL_09549_EXTERNS_H
 #define OVL_09549_EXTERNS_H
 
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 
 /* Shared extern declarations for overlay container 09549. */
 extern void *g_ppp_packet_buf;

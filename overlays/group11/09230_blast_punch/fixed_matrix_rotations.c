@@ -1,1 +1,1 @@
-#include "shared/ego_matrix_rotations.inc.c"
+#include "shared/ego/math/matrix_rotations.inc.c"

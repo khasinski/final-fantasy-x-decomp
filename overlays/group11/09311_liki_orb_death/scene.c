@@ -1,5 +1,5 @@
 #include "shared/motion_sequence.h"
-#include "shared/task_transition.h"
+#include "shared/task/task_transition.h"
 #include "scene_state.h"
 #include "shared/effect_api.h"
 

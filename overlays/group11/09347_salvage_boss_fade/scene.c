@@ -1,5 +1,5 @@
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/effect_camera.h"
 #include "shared/effect_types.h"
 #include "shared/blur_track.h"

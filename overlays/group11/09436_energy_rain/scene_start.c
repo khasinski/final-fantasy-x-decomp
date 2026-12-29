@@ -2,7 +2,7 @@
  * target, a leap onto it and a jump back into the air, where a particle orb is charged at the tip of the weapon. 16
  * beams fall from there around the center of the targets, and an explosion throws up every target that can jump.
  * These get their damage at the end of the flight, the others after 4 frames. The underwater version is 09493. */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_config.h"
 
 extern u8 g_particle_prop_ops[];

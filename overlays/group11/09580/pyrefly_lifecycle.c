@@ -3,7 +3,7 @@
  * "minigenko" parts start one by one at random places of its body. The event script drives it: effect flag 0 lets the
  * timeline run, flag 1 ends the effect (scene.c). */
 #include "ffx/oef2.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/looping_particle.h"
 #include "ffx/chr_shade.h"
 

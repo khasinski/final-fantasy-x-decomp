@@ -1,4 +1,4 @@
-#include "ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "directional_sprite_emitter.h"
 #include "vu0.h"
 #include "vu0_overlay.h"

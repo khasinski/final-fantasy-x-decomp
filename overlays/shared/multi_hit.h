@@ -1,8 +1,8 @@
 #ifndef FFX_MULTI_HIT_H
 #define FFX_MULTI_HIT_H
 
-#include "ego_objects.h"
-#include "ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 
 /* Overdrives that strike several times. The director shares the hits out among the targets and starts
  * them one after another in six slots. */

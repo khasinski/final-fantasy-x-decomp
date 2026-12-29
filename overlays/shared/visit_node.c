@@ -1,6 +1,0 @@
-/* Shared P6 -O0 helper: EgoNode iterate children (212B, -O0). */
-#include "ego_runtime.h"
-
-#define SHARED_FN EgoNode_visit
-#include "ego_node_visit.inc.c"
-#undef SHARED_FN

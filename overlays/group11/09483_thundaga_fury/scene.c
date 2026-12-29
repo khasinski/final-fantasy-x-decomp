@@ -4,8 +4,8 @@
  * light returns. The burst itself is the one of Rolling Thunder, in shared/lightning_gem_burst_start.c and shared/lightning_gem_burst.c. */
 /* Thundaga Fury: the director shares the hits out among the targets and starts them one after another. */
 #include "shared/burst_work.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/resident_api.h"
 
 typedef struct {

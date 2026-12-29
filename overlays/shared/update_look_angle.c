@@ -1,4 +1,4 @@
-#include "ego_node.h"
+#include "shared/ego/node/node.h"
 #include "vu0_overlay.h"
 #include "resident_api.h"
 

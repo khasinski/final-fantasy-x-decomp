@@ -1,5 +1,5 @@
 /* Shared P6 -O2 helper: 64-slot character group node init (hash 00bd78, 272B). */
-#include "ego_character_group.h"
+#include "shared/ego/character/character_group.h"
 
 extern EgoClass g_ego_tgts_class; /* EgoTgts */
 extern void EgoChr_init(EgoChrSlotArg *);

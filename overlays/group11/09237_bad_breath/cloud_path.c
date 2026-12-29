@@ -1,4 +1,4 @@
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 #include "vu0.h"
 #include "mouth_particle.h"
 

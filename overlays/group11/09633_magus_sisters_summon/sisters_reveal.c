@@ -1,5 +1,5 @@
 #include "scene_work.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/effect_interpolation.h"
 
 extern float g_glide_in_frames[];

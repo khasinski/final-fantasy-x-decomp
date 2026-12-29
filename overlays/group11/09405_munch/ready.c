@@ -1,4 +1,4 @@
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 void munch_approach_target_seq(W3Task *);
 void munch_ready_seq(W3Task *task)
 {

@@ -1,6 +1,6 @@
 /* Group 11 effect 09614 (summon of Dark Ixion): start of the effect. */
 #include "shared/particle_config.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/debris_particle.h"
 
 #include "shared/resident_api.h"

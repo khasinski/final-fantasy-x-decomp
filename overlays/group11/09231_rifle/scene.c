@@ -4,9 +4,9 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09231
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B009D8 (1312 bytes, 18 functions)
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
-#include "shared/rcef_seq.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
+#include "shared/script/rcef/rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
@@ -111,4 +111,4 @@ void rifle_target_hit_par_task(W3Task *t)
 }
 
 #define RCEF_FIRST_SEQ rcef_seq_stream2_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

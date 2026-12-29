@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_background_threshold_fade.c",
+    "src": "../../shared/ego/background_threshold_fade.c",
     "containers": [
       9086,
       9114,
@@ -773,7 +773,7 @@
     ]
   },
   {
-    "src": "../../shared/camera_matrix.c",
+    "src": "../../shared/ego/ego_camera_matrix_visit.c",
     "containers": [
       9086,
       9196,
@@ -823,7 +823,7 @@
     ]
   },
   {
-    "src": "../../shared/update_model.c",
+    "src": "../../shared/ego/omd_visit.c",
     "containers": [
       9086,
       9196,
@@ -897,7 +897,7 @@
     ]
   },
   {
-    "src": "../../shared/add_integer_vector.c",
+    "src": "../../shared/ego/math/integer_vector_add_visit.c",
     "containers": [
       9086,
       9196,
@@ -1101,7 +1101,7 @@
     ]
   },
   {
-    "src": "../../shared/add_vector.c",
+    "src": "../../shared/ego/math/vector_add_visit.c",
     "containers": [
       9086,
       9196,

@@ -1,6 +1,6 @@
 /* PAL 0x01B042E8: motion node update. */
 #include "ego_ovr_mat.h"
-#include "shared/ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "shared/resident_api.h"
 
 typedef float Vector[4];

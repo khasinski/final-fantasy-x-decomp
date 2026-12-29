@@ -1,5 +1,5 @@
-#include "rcef_overlay.h"
-#include "rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "breath_state.h"
 #include "vu0_overlay.h"
 

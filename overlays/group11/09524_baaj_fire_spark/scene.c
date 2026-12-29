@@ -2,7 +2,7 @@
  * starts five flashes, 30 frames apart: each is a particle at the caster together with a short light. At the end two
  * lights flash once at double strength (lights.c). Then the original lights are restored. No damage is
  * applied. The light manager in shared/boss_light_init.c and shared/light_control.c is also used by Giga-Graviton (09517). */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_config.h"
 #include "shared/light_manager.h"
 

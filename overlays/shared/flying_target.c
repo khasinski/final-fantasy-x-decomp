@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09125 (shared across P6 family)
  * .text: 0x01B00F48..0x01B00FA8 (1 function), .rodata: 0x01B0AF90.
  */
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 int ego_chr_is_flying(int chr_id)
 {

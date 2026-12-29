@@ -1,7 +1,7 @@
 #include "shared/camera_types.h"
 #include "shared/resident_api.h"
 
-/* Arguments of EgoCam_start_depth_ramp_apply, see shared/ego_camera.h. */
+/* Arguments of EgoCam_start_depth_ramp_apply, see shared/ego/camera/camera.h. */
 typedef struct {
     EgoCam *cam;
     float depth, rate;

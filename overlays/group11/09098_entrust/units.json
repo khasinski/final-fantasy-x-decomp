@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_damage_callbacks.c",
+    "src": "../../shared/ego/character/damage_callbacks.c",
     "containers": [
       9098,
       9206,

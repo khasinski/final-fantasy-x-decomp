@@ -1,4 +1,4 @@
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "particle_config.h"
 #include "spiral_cut_scene.h"
 

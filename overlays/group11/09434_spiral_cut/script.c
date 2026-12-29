@@ -3,7 +3,7 @@
  * of the first target, where the hit effect applies the damage to all targets. Its look depends on the result of the
  * overdrive. The particle task ends the effect. The underwater version is 09491. */
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "scene.h"
 #include "shared/resident_api.h"
 #include "effect_runtime.h"

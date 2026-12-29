@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "particle_runtime.h"
 
 /* F2 TU rank 18: particle (ppp) effect element. Compiled with -O0.

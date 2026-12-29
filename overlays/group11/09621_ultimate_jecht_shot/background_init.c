@@ -1,5 +1,5 @@
 #include "ego_bg_val_l.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 #include "shared/vu0_overlay.h"
 
 /* Arguments of EgoBgValL_init, see ego_bg_val_l_init. */

@@ -1,6 +1,6 @@
 /* 09549: start of a blitzball match. One step of the effect; flag 2 ends it and loads the old textures again. */
 #include "common.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 
 #include "shared/resident_api.h"
 extern int g_cue_done;
@@ -30,7 +30,7 @@ extern void op_oef2_tex_clut_cue_trans(int);
 #define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
-#include "shared/timed_effect_ready_preincrement.inc.c"
+#include "shared/task/timed/timed_effect_ready_preincrement.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

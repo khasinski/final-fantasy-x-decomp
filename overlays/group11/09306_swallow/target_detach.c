@@ -1,5 +1,5 @@
-#include "shared/ego_tgts.h"
-#include "shared/ego_init.h"
+#include "shared/ego/character/tgts.h"
+#include "shared/ego/task_and_control_init.h"
 
 void EgoTgts_detach_all(EgoTgts **a)
 {

@@ -492,7 +492,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "../../shared/release_stubs.c",
+    "src": "../../shared/task/callback/release_stubs.c",
     "syms": {
       "effect_release_stub": "0x01B01858",
       "effect_callback08_stub": "0x01B01860"

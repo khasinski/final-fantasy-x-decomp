@@ -1,5 +1,5 @@
 /* Shared P6 -O0 helper: light fade cleanup (hash 56790d, 172B). */
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "model_light_fade.h"
 
 #include "resident_api.h"

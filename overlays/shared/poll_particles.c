@@ -1,4 +1,4 @@
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "effect_types.h"
 /* Shared 09062-family task completion check (124 B). */
 

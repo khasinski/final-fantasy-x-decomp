@@ -4,7 +4,7 @@
  * maps and enemies have fixed ways for the run. The underwater version is 09492. */
 #include "motion.h"
 #include "shared/particle_config.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];

@@ -3,7 +3,7 @@
  * damage to all targets. If the input was good and the hit inflicted a status, the first target flies away spinning
  * and disappears. Then the caster returns. Also used by 09440 (Banishing Blade). */
 #include "particle_config.h"
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "overdrive_blade_scene.h"
 #include "overdrive_blade_effect_runtime.h"
 

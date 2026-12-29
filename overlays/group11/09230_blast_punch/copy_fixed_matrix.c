@@ -1,4 +1,4 @@
-#include "shared/ego_node.h"
+#include "shared/ego/node/node.h"
 
 #include "shared/resident_api.h"
 extern EgoClass g_ego_fix_mat_class; /* EgoFixMat */

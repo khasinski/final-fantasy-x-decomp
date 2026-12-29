@@ -2,7 +2,7 @@
 #include "shared/effect_interpolation.h"
 #include "shared/paired_scene.h"
 #include "shared/animated_particle_slot.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "ffx/mdc_model.h"
 
 #include "shared/resident_api.h"

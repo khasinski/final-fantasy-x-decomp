@@ -1,7 +1,7 @@
 #ifndef OVL_09622_EXTERNS_H
 #define OVL_09622_EXTERNS_H
 
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Shared extern declarations for overlay container 09622. */
 extern void *g_SgPacketPtr;

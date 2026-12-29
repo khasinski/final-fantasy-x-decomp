@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/quiet_ring_and_axis.c",
+    "src": "../../shared/task/timed/quiet_ring_and_axis.c",
     "containers": [
       9755
     ],

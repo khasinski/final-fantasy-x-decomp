@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_hooked_task_start.c",
+    "src": "../../shared/ego/task/hooked_task_start.c",
     "containers": [
       9431,
       9522,
@@ -116,7 +116,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_hooked_tick.c",
+    "src": "../../shared/ego/task/hooked_tick.c",
     "containers": [
       9086,
       9431,

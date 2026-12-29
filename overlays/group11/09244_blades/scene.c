@@ -2,7 +2,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09244 (0x01B00AF8..0x01B00C20)
  * Load base: 0x01B00000, .text: 0x01B00AF8..0x01B00C20 (1 function)
  */
-#include "shared/task_transition.h"
+#include "shared/task/task_transition.h"
 
 #include "shared/vector_types.h"
 #include "scene_globals.h"

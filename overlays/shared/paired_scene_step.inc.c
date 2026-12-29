@@ -1,6 +1,6 @@
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "vu0.h"
-#include "scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 extern SceneWork *g_scene;
 extern u8 g_motion_seq[];

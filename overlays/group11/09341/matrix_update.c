@@ -1,8 +1,8 @@
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "character_matrix.h"
 #include "shared/resident_api.h"
 #include "shared/vector_quadword.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 typedef void (*RotFn)(void *, void *);
 

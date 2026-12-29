@@ -1,4 +1,4 @@
-#include "shared/ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "anchor_emitter.h"
 #include "vu0.h"
 

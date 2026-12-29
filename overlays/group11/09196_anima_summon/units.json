@@ -407,7 +407,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_full_reserve_ring.c",
+    "src": "../../shared/ego/node/full_reserve_ring.c",
     "containers": [
       9196,
       9196,

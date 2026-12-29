@@ -1,4 +1,4 @@
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "side_effect.h"
 
 static inline void power_wave_side_beam_step(EgoTaskCall *call, SideEffect *w)

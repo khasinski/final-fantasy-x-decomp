@@ -2,7 +2,7 @@
  * .text 0x01B00BC0..0x01B00D80.
  * Shared vector/matrix, particle scene, and timed callback helpers.
  */
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/particle_runtime.h"
 
 #include "shared/resident_api.h"
@@ -36,7 +36,7 @@ int effect_callback08_stub(void)
 #define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
-#include "shared/timed_effect_ready_poll.inc.c"
+#include "shared/task/timed/timed_effect_ready_poll.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -57,7 +57,7 @@ int effect_callback08_stub(void)
 #define SHARED_S11 g_msg_effect_terminate_time
 #define SHARED_S12 g_effect_frame
 #define SHARED_S13 g_effect_id
-#include "shared/atel_timed_effect_update.inc.c"
+#include "shared/task/timed/atel_timed_effect_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

@@ -1,5 +1,5 @@
 #include "ffx/oef2.h"
-#include "ego_se.h"
+#include "shared/ego/se.h"
 
 /* F2 TU rank 75: EgoSe start / constructor. Compiled with -O0. */
 

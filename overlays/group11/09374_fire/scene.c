@@ -2,8 +2,8 @@
  * starts a burst for each on its target, one after another. A burst is a task of its own (burst.c): four
  * fire particles at slightly random places around the target, the damage together with the third. */
 #include "scene.h"
-#include "shared/fire_effect_runtime.h"
-#include "shared/ego_api.h"
+#include "shared/ego/fire_heap_resources.h"
+#include "shared/ego/api.h"
 
 extern void boss_fire_burst_start(BossFireBurstCtx *a0, int a1);
 

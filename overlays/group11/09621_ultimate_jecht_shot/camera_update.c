@@ -1,5 +1,5 @@
 #include "shared/camera_types.h"
-#include "shared/ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "vu0.h"
 #include "shared/resident_api.h"
 #include "shared/resident_globals.h"
@@ -8,7 +8,7 @@
 #define ANGLE_SIN(a) eff_sin_t[((a) & 0xFFFF) >> 4]
 #define ANGLE_COS(a) eff_sin_t[(((a) + 0x4000) & 0xFFFF) >> 4]
 
-#include "shared/ego_mtx_mul.h"
+#include "shared/ego/math/mtx_mul.h"
 extern void MsCameraSetRect(int id, int which, void *position);
 extern void MsCameraSetRoll(int id, float roll);
 

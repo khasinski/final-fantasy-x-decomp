@@ -2,7 +2,7 @@
 #define OVL_09609_SCENE_H
 
 #include "trail_flight.h"
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 
 /* Like TrailScene through yaw, followed by a script queue in this variant. */
 typedef struct {

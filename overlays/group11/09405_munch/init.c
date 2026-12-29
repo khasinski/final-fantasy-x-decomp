@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09405
  * .text: 0x01B005F8..0x01B006CC (1 function).
  */
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 
 int MsGetColorStatus(int id);
 int MsGetDamageStatus(int effect, int id, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *);

@@ -1,4 +1,4 @@
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "resident_api.h"
 #include "slice_api.h"
 

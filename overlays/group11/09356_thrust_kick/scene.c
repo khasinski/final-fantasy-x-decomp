@@ -5,11 +5,11 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09356 (group_index 300)
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B013C0 (27 functions)
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
 #include "shared/vu0_overlay.h"
-#include "shared/rcef_seq.h"
+#include "shared/script/rcef/rcef_seq.h"
 
 extern int rcefGetChrElemNo(int, int);
 
@@ -296,4 +296,4 @@ void thrust_kick_stagger_step_task(W3Task *t)
 }
 
 #define RCEF_FIRST_SEQ thrust_kick_seq_init_stream1_wait_cue
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

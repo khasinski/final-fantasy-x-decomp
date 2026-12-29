@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09141 (shared -O0 helper)
  * .text: 0x01B08398..0x01B08400 (1 function, 104B).
  */
-#include "ego.h"
+#include "shared/ego/ego.h"
 
 typedef struct {
     EgoClass *klass;           /* 0x00 */

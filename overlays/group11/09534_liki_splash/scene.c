@@ -7,7 +7,7 @@
  * (24-byte entries, 8-byte slots) and debug-print stubs.
  */
 #include "ffx/oef2.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/particle_runtime.h"
 
 #include "shared/vector_normalization.h"
@@ -129,7 +129,7 @@ int effect_callback08_stub(void)
 #define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
-#include "shared/timed_effect_ready_ungated.inc.c"
+#include "shared/task/timed/timed_effect_ready_ungated.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -150,7 +150,7 @@ int effect_callback08_stub(void)
 #define SHARED_S11 g_msg_effect_terminate_time
 #define SHARED_S12 g_effect_frame
 #define SHARED_S13 g_effect_id
-#include "shared/atel_timed_effect_update.inc.c"
+#include "shared/task/timed/atel_timed_effect_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -191,4 +191,4 @@ void effect_debug_screen_locate(int a, int b)
 }
 
 #define TT_RING_STR_END g_msg_tt_scene_end
-#include "shared/timed_effect_ring_debug_init.inc.c"
+#include "shared/task/timed/timed_effect_ring_debug_init.inc.c"

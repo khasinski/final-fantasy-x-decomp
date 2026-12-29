@@ -3,7 +3,7 @@
  * blue and stand still at once. After 70 frames a spark appears at a bone of the caster, then the ice shatters into
  * 100 shards with a flash and blur, and all targets take damage 12 frames later. */
 #include "shared/particle_config.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "shared/diamond_dust_scene_work.h"
 

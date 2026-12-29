@@ -6,8 +6,8 @@
  *   BURST_PART      number of the particle
  *   BURST_DAMAGE    (optional) the numbers come 20 frames after the particle of a target
  *   BURST_FLYING    (optional, in place of BURST_PART) particle 1 for flying targets, 0 on the ground for the others */
-#include "ego_objects.h"
-#include "ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 
 typedef struct {
     EgoTask task;

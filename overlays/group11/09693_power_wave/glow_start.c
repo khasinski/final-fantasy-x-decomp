@@ -1,6 +1,6 @@
 #include "ffx/oef2.h"
-#include "shared/ego_paired_effects.h"
-#include "shared/ego_model_fade.h"
+#include "shared/ego/paired_effects.h"
+#include "shared/ego/character/model_fade.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"
 

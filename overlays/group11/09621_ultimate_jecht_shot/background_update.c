@@ -1,6 +1,6 @@
 #include "ego_bg_val_l.h"
 #include "shared/resident_api.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "shared/vu0_overlay.h"
 
 extern void yiSetFogColor(void *);

@@ -1,5 +1,5 @@
 #include "shared/motion_sequence.h"
-#include "shared/task_transition.h"
+#include "shared/task/task_transition.h"
 #include "shared/effect_api.h"
 
 extern u8 g_particle_mgr[];

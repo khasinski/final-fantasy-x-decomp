@@ -14,7 +14,7 @@ typedef unsigned long u64;
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
-#include "opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 #include "textured_mesh_geometry.h"
 
 typedef struct {

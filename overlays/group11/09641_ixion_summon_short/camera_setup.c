@@ -1,5 +1,5 @@
 #include "shared/camera_commands.h"
-#include "shared/ego_cam_type.h"
+#include "shared/ego/camera/cam_type.h"
 #include "vu0.h"
 #include "shared/resident_api.h"
 #include "shared/vu0_overlay.h"

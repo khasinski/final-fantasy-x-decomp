@@ -182,7 +182,7 @@
     ],
     "discovered_code_bytes": 8,
     "functions": 1,
-    "src": "../../shared/unused_callback.c",
+    "src": "../../shared/task/callback/unused_callback.c",
     "syms": {
       "g_cue_done": "0x01B00440",
       "g_ready_sent": "0x01B00444",
@@ -236,7 +236,7 @@
     ],
     "discovered_code_bytes": 196,
     "functions": 3,
-    "src": "../../shared/boss_release_callbacks.c",
+    "src": "../../shared/task/callback/boss_release_callbacks.c",
     "syms": {
       "g_cue_done": "0x01B00440",
       "g_ready_sent": "0x01B00444",

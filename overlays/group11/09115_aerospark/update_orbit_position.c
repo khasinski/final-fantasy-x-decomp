@@ -1,4 +1,4 @@
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "orbit.h"
 
 extern void EgoNode_visit(EgoShortVisit *);

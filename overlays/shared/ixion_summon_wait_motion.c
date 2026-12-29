@@ -1,5 +1,5 @@
 #include "resident_api.h"
-#include "ego_visit.h"
+#include "shared/ego/node/visit.h"
 #include "ixion_summon_scene_globals.h"
 
 extern int g_start_state;

@@ -1,6 +1,6 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09404 (part 1: 0x01B00738..0x01B00D68, 15 functions) */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 
 extern RcefObj *g_shell_obj;
 extern s32 g_smoke_trail_frames_left;

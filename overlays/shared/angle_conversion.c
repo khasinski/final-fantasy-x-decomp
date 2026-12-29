@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* F2 TU rank 100: angle conversions (radians to 0x10000-per-turn units). Compiled with -O0. */
 

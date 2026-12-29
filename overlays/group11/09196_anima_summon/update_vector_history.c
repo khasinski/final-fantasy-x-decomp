@@ -1,5 +1,5 @@
-#include "shared/ego_short_visit.h"
-#include "shared/ego_ring.h"
+#include "shared/ego/node/short_visit.h"
+#include "shared/ego/node/ring.h"
 
 extern void EgoRing_reserve_full_wrap(EgoReservation *);
 void sceVu0CopyVector(void *, void *);

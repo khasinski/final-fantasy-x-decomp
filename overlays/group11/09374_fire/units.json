@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/fire_init.c",
+    "src": "../../shared/ego/boss_fire_init.c",
     "containers": [
       9374,
       9537

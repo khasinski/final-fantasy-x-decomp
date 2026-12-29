@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 #include "scene_state.h"
 #include "shared/resident_api.h"
 

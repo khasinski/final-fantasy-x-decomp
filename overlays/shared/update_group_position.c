@@ -1,5 +1,5 @@
-#include "ego_camera_scene.h"
-#include "ego_node_visit.h"
+#include "shared/ego/camera/camera_scene.h"
+#include "shared/ego/node/node_visit.h"
 
 extern u8 g_root_pos_vec[];
 extern void EgoTgts_get_center(IxionGroupCenter *);

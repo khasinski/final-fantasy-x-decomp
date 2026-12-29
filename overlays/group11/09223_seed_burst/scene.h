@@ -1,7 +1,7 @@
 #ifndef FFX_09223_SCENE_H
 #define FFX_09223_SCENE_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* One launched seed of Seed Burst (09223). */
 typedef struct {

@@ -5,7 +5,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B00C10..0x01B00DB4, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B00C10..0x01B00DB4 (3 functions)
  */
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "ffx/oef2.h"
 #include "hellbiter_scene.h"

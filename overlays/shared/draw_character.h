@@ -2,7 +2,7 @@
 #define FFX_IXION_CHR_DRAW_H
 
 #include "ego_chr_draw.h"
-#include "ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "resident_api.h"
 
 /* Both visits call Ch_DrawMainSituation with jal. The unused draw result is inferred. */

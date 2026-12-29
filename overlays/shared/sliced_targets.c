@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 #include "resident_api.h"
-#include "opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 extern EffectTargetTable g_targets;
 extern Scene9478 *g_scene;
 

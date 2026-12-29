@@ -1,5 +1,5 @@
 #include "shared/three_pass_mesh_state.h"
-#include "shared/opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 
 extern MeshEffect09630 *g_scene_work;
 extern void effect_task_free(void *);

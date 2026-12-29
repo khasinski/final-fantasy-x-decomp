@@ -1,7 +1,7 @@
 #ifndef OVL_09685_EXTERNS_H
 #define OVL_09685_EXTERNS_H
 
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 
 #define WINDOW_COUNT 9          /* windows of the Jecht Shot minigame */
 

@@ -1,7 +1,7 @@
 #ifndef OVL_09196_EXTERNS_H
 #define OVL_09196_EXTERNS_H
 
-#include "ego.h"
+#include "shared/ego/ego.h"
 
 /* Shared extern declarations for overlay container 09196. */
 extern int g_caster_id;

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "scene_globals.h"
 #include "shared/resident_api.h"
 extern u8 g_seed_shot[];

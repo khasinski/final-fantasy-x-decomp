@@ -1,6 +1,6 @@
 /* 09715/09757 camera-locked sprite update, spawn, and cleanup (420 B span / 416 B code, 3 funcs). */
 
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 

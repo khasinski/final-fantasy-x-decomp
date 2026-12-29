@@ -3,7 +3,7 @@
 
 /* Common part of the water breath in 09428, 09465 and 09579: rings of water fly from the mouth of the caster and sweep
  * over the arc in which the targets stand. */
-#include "rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 #include "vu0.h"
 
 extern float g_sweep_angles[3];     /* the middle, then the two ends of the arc */

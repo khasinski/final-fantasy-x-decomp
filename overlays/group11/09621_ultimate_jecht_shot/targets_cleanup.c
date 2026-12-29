@@ -1,4 +1,4 @@
-#include "shared/ego_tgts.h"
+#include "shared/ego/character/tgts.h"
 
 void EgoTgts_cleanup(EgoTgts **arg)
 {

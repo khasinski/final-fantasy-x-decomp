@@ -2,7 +2,7 @@
  * first target and eight slashes each damage all targets. Then the game pauses for the timed input of the overdrive.
  * If it succeeds, the prop model 0x4029 is shot at the first target and damages all targets once more; otherwise that
  * part is left out. 09437 is the version above water. */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_config.h"
 #include "scene.h"
 

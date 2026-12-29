@@ -1,9 +1,9 @@
 #include "ffx/oef2.h"
-#include "shared/ego_character_group.h"
-#include "shared/ego_init.h"
+#include "shared/ego/character/character_group.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
-#include "shared/ego_paired_beams.h"
+#include "shared/ego/api.h"
+#include "shared/ego/paired_beams.h"
 /* PAL 0x01B01F48: effect state machine (particle setup, fades, target messages). */
 
 typedef struct {

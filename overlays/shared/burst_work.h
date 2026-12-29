@@ -1,7 +1,7 @@
 #ifndef OVL_09726_MULTI_HIT_BURST_H
 #define OVL_09726_MULTI_HIT_BURST_H
 
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* One hit of an overdrive that strikes several times (Rolling Thunder, Heat Blaster): the strike at the target and, a moment
  * later, a second particle. State 255 means that the slot is free. */

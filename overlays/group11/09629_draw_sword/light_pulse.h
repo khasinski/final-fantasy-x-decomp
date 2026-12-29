@@ -1,7 +1,7 @@
 #ifndef FFX_09629_LIGHT_PULSE_H
 #define FFX_09629_LIGHT_PULSE_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Changes the lights of the battle and puts them back. A delta is the way from the color at the start to the new one. */
 typedef struct {

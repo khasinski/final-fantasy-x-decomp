@@ -1,8 +1,8 @@
 #ifndef FFX_09622_PAIRED_EFFECT_H
 #define FFX_09622_PAIRED_EFFECT_H
 
-#include "shared/ego_init.h"
-#include "shared/ego_paired_effects.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/paired_effects.h"
 
 typedef struct {
     u8 pad00[0x18];

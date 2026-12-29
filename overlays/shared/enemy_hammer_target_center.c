@@ -3,7 +3,7 @@
 #include "vector_ops.h"
 #include "resident_api.h"
 #include "vu0_overlay.h"
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 typedef struct {
     EgoChr *target;

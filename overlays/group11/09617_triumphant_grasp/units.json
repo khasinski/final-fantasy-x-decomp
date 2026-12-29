@@ -38,7 +38,7 @@
     }
   },
   {
-    "src": "../../shared/ego_motion_target_scale.c",
+    "src": "../../shared/ego/character/motion_target_scale.c",
     "containers": [
       9617,
       9621

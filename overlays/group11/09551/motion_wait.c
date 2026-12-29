@@ -6,7 +6,7 @@
  *
  * Minimal effect scene.
  */
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 
 extern u8 g_particle_prop_ops_tbl[8];
 extern u8 g_particle_heap_mgr[8];
@@ -41,4 +41,4 @@ void rcef_seq_task_finish(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ rcef_seq_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

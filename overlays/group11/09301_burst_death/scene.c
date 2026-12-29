@@ -2,9 +2,9 @@
  * After 170 frames it fades out and a second particle effect starts there; 200 frames later the scene ends.
  * ego_death_scene_task runs this as a state machine once per frame with the Ego objects (EgoChr, EgoStdMat,
  * EgoNdPart, EgoSe). */
-#include "shared/ego_tgts.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 struct Oef2Hdr;
 extern struct Oef2Hdr *g_effect_oef2;

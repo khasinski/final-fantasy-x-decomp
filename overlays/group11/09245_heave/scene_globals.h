@@ -1,7 +1,7 @@
 #ifndef OVL_09245_EXTERNS_H
 #define OVL_09245_EXTERNS_H
 
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 
 /* Shared extern declarations for overlay container 09245. */
 extern s32 g_caster_id;

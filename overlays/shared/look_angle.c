@@ -1,4 +1,4 @@
-#include "ego_look_ang.h"
+#include "shared/ego/math/look_ang.h"
 
 extern EgoClass g_ego_look_ang_class; /* EgoLookAng */
 

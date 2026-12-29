@@ -1,7 +1,7 @@
 #ifndef OVL_09522_JECHT_BOMBER_H
 #define OVL_09522_JECHT_BOMBER_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Jecht Bomber: the hit presses the target flat, it springs back a little and recovers. */
 typedef struct JechtBomberHit {

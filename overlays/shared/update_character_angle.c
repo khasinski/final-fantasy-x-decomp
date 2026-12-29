@@ -2,7 +2,7 @@
  * .text: 0x01B08580..0x01B085E8 (1 function, 104B).
  */
 #include "common.h"
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 typedef struct {
     EgoIVec base;       /* 0x00 */

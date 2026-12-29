@@ -6,5 +6,5 @@
 extern void MsScreenOffset(float, float);
 
 #define SHARED_FN EgoShake_visit
-#include "shared/ego_shake_visit.inc.c"
+#include "shared/ego/camera/shake_visit.inc.c"
 #undef SHARED_FN

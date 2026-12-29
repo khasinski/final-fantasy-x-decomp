@@ -1,5 +1,5 @@
 #include "particle_bindings.h"
-#include "opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern PartPointers g_part_pointers;
 extern HeapMgr g_particle_heap_mgr;

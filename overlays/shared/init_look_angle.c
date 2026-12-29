@@ -1,5 +1,5 @@
-#include "ego_look_ang.h"
-#include "ego_attach.h"
+#include "shared/ego/math/look_ang.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_look_ang_class; /* EgoLookAng */
 

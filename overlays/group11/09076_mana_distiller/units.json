@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/free_task.c",
+    "src": "../../shared/task/task_free.c",
     "containers": [
       9053,
       9054,

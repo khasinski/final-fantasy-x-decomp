@@ -1,9 +1,9 @@
 #ifndef FFX_BLUR_NODE_H
 #define FFX_BLUR_NODE_H
 
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "color_and_scalar_fade.h"
-#include "transform_node_init.h"
+#include "shared/ego/transform_node_init.h"
 
 typedef EgoVec BlurPositionNode;
 

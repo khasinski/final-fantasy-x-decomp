@@ -3,7 +3,7 @@
  * the part "s1_genko" plays at a fixed point, which flag 2 changes. Flag 1 ends the effect. The parts themselves are
  * in pyreflies_and_blur.c. */
 #include "ffx/oef2.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/particle_scene_setup.h"
 #include "shared/effect_api.h"
 extern int D_01B00728;
@@ -52,7 +52,7 @@ int effect_callback08_stub(void)
 #define SHARED_S2 D_01B0072C
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 D_01B00730
-#include "shared/timed_effect_ready_poll.inc.c"
+#include "shared/task/timed/timed_effect_ready_poll.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -70,7 +70,7 @@ int effect_callback08_stub(void)
 #define SHARED_S8 D_01B01B18
 #define SHARED_S9 g_effect_frame
 #define SHARED_S10 g_effect_id
-#include "shared/atel_ring_flags.inc.c"
+#include "shared/task/timed/atel_ring_flags.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

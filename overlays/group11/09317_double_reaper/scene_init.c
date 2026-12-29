@@ -1,8 +1,8 @@
 #include "shared/particle_config.h"
 #include "shared/particle_runtime.h"
-#include "shared/ego_init.h"
-#include "shared/ego_api.h"
-#include "shared/ego_targets_init.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/api.h"
+#include "shared/ego/character/targets_init.h"
 #include "shared/resident_api.h"
 
 extern T6_PrOps g_particle_prop_ops;

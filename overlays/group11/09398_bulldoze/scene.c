@@ -1,7 +1,7 @@
 #include "shared/motion_sequence.h"
 /* 09398 wait/transition task (220 B, 09398 @ 0x01B00E28). */
 
-#include "shared/task_transition.h"
+#include "shared/task/task_transition.h"
 #include "shared/effect_api.h"
 
 extern int g_frames_to_arrival_motion;

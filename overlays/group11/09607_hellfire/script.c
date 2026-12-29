@@ -3,10 +3,10 @@
  * there. The caster then holds up a slab with the texture of the map floor and throws it; it breaks into 18 pieces.
  * At the end three particles hit each target, and the last one applies the damage. */
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/model_particle_scene.h"
 #include "vu0.h"
-#include "shared/scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 extern ParticleScene9607 *g_scene_work;
 extern P8Motion g_caster_motion_seq;

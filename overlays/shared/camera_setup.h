@@ -1,8 +1,8 @@
 #ifndef OVL_09577_BATTLE_EFFECT_INIT_H
 #define OVL_09577_BATTLE_EFFECT_INIT_H
 
-#include "ego_cam_mat.h"
-#include "ego_attach.h"
+#include "shared/ego/math/cam_mat.h"
+#include "shared/ego/node/attach.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 

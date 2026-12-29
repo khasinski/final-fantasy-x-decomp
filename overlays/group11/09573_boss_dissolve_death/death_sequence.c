@@ -3,8 +3,8 @@
  * at its feet, then the copy fades out within 130 frames. At the end the damage of the command is applied to the
  * caster and it stays invisible. */
 /* Overlay 09573, death of a boss: the model gives off sparks, turns transparent and disappears. */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "ffx/model_draw_types.h"
 
 extern int g_particle_prop_ops_tbl[];
@@ -262,4 +262,4 @@ void boss_death_chr_dissolve_fade_out(W3Task *task)
 
 #define RCEF_FIRST_SEQ boss_death_seq_init_wait_cue
 #define RCEF_PAR_HEAP_SIZE 0xC0000
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

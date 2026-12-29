@@ -1,5 +1,5 @@
 #include "camera_commands.h"
-#include "ego_cam_type.h"
+#include "shared/ego/camera/cam_type.h"
 #include "resident_api.h"
 
 void EgoCam_start_orbit(CameraAngularAxes *a0)

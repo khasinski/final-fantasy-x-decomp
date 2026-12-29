@@ -3,10 +3,10 @@
  * caster and shrinks it to half size, then lets it grow back while it spins, and at the end binds it to attachment
  * point 15 of the caster. 09307 (Regurgitate) is the counterpart. */
 struct Oef2Hdr;
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/ego_ofs_ivec.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 typedef struct {
     EgoTask task;

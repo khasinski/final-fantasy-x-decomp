@@ -1,5 +1,5 @@
 #include "anima_scene.h"
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern int Sg_AccSetAlpha(int, int);
 extern void MsSetScreenInfo(u32, int, int);

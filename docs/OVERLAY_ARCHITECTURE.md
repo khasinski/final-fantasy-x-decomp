@@ -62,7 +62,7 @@ callback checks readiness and motion, then stores two new functions into the
 header. The indexer decodes the stores and verifies the calls and their MIPS
 delay slots in the replacement functions. Phase 0 runs group 1. Phase 1
 runs group 0 followed by group 2. All lead to the same
-[task runner](../overlays/shared/effect_run_tasks.c).
+[task runner](../overlays/shared/task/effect_run_tasks.c).
 See the [complete transition in 09053](../overlays/shared/beam_runtime.c)
 and [another gate in 09062](../overlays/shared/effect_wait_ready.c).
 The readiness argument differs. A static call graph rooted only in the
@@ -73,10 +73,10 @@ same handler offsets relative to the first handler. The indexer finds the
 ascending, zero-terminated function-pointer run before code. The table
 starts at `0x01B00FB0` in 09206 and `0x01B01110` in 09478.
 [The first seven operations in 09478](../overlays/shared/script_flow.c)
-share a C unit with camera shake. [In 09206](../overlays/shared/script_control.c)
+share a C unit with camera shake. [In 09206](../overlays/shared/script/script_control.c)
 they sit with the other control operations. Opcode 0 waits, 5 calls, 6 returns,
-8 waits for a callback, 12 stops and [24 sets screen depth](../overlays/shared/effect_script_camera.c).
-The [usual interpreter](../overlays/shared/script_interpreter.c) has
+8 waits for a callback, 12 stops and [24 sets screen depth](../overlays/shared/script/effect_script_camera.c).
+The [usual interpreter](../overlays/shared/script/script_interpreter.c) has
 70 placements. [Ten others](../overlays/shared/shot_script.c)
 first check `Sg_GetCurExecFrames`. The P7, P8 and P9 project labels therefore
 cross the boundary of one runtime. This VM is an optional component.
@@ -84,7 +84,7 @@ cross the boundary of one runtime. This VM is an optional component.
 ### 131 Opus extensions
 
 [Resident initialization](../src/game/op/op_effect.c) builds pool 0.
-[Overlay initialization](../overlays/shared/opus_start_script.inc.c)
+[Overlay initialization](../overlays/shared/script/opus/script_start.inc.c)
 uses pool 1, capacity 512 and OEF2 table 1, entry 0. Exactly these 131
 images have a nonempty table 1. The relocation source contains the relative
 offset used to recover the program before any runtime fixups.
@@ -94,7 +94,7 @@ prefix. The [resident interpreter](../src/game/op/opus.c) uses
 bit 8 to select the command table at +0x7C. The [draw loop](../src/game/op/opp_anim.c)
 uses bit 7 to select +0x78. The index reports the span up to the draw table
 and the first three draw words. The actual opcode bounds remain unknown.
-The +0x58 entry is populated in all 131 images. In [09065](../overlays/shared/opus_runtime.c),
+The +0x58 entry is populated in all 131 images. In [09065](../overlays/shared/script/opus/runtime.c),
 `func_01B01008` clears cached references to resources from OEF2 table 8.
 The +0x64 entry points to an eight-byte stub
 except in 09168 and 09169, where it points to a
@@ -104,18 +104,18 @@ A pointer alone does not establish a live caller.
 Grouping by the ordered sequence of `hash_res` values yields eight groups,
 the largest containing 117 images. This masks internal addresses and can
 hide changes in call targets. The exact-byte example above is a stronger
-test for one pair. Another variation is [a second fixup pass](../overlays/shared/opus_start_script_with_bank.inc.c)
+test for one pair. Another variation is [a second fixup pass](../overlays/shared/script/opus/script_with_bank_start.inc.c)
 in seven loaders. It supplies additional resource data to the same header.
 
 ### 116 Ego object systems
 
-In 09047 the two [phase bodies](../overlays/shared/ego_runtime.c)
+In 09047 the two [phase bodies](../overlays/shared/ego/effect_tick.c)
 link at `0x01B030C8` and `0x01B031A8`. The first polls readiness and advances
 the state at `0x01B00044`. At state 4 the second runs the task queue and
 visits the transform and both scene roots. It signals completion when the
 queue is empty and the second root has no children.
 
-The first pointer of an Ego object identifies an [EgoClass](../overlays/shared/ego.h).
+The first pointer of an Ego object identifies an [EgoClass](../overlays/shared/ego/ego.h).
 On EE the 16-byte name is followed by the method count at +0x10, a link
 at +0x14 and a variable-length array of method pointers at +0x18.
 Across 2,323 records, **75 distinct names** each have a consistent link
@@ -138,12 +138,12 @@ records the immediate target, including forwarding functions and stubs.
 For overlapping matches it uses the source selected by the indexer.
 
 The class names come from the image. Method roles are descriptive.
-Slot zero stays class-specific. For node visits the [full packet](../overlays/shared/ego_node.h)
-and [short packet](../overlays/shared/ego_short_visit.h) share the current node,
+Slot zero stays class-specific. For node visits the [full packet](../overlays/shared/ego/node/node.h)
+and [short packet](../overlays/shared/ego/node/short_visit.h) share the current node,
 completion byte and mark at offsets 0, 4 and 5 on EE. They occupy 16 and
 8 bytes respectively. Scene-specific views can extend a common prefix.
-For example, the [09194 ring](../overlays/shared/ego_wrap_ring_children.c)
-places storage at +0x1C, while the [09114 ring](../overlays/shared/ego_attach.h)
+For example, the [09194 ring](../overlays/shared/ego/node/wrap_ring_children.c)
+places storage at +0x1C, while the [09114 ring](../overlays/shared/ego/node/attach.h)
 places capacity and stride there and storage at +0x20.
 
 The links suggest a class hierarchy. `EgoCtrl` links to `EgoNode`, which
@@ -154,14 +154,14 @@ own +0x1C. Preserve this exception. No named base is established there.
 
 * In 09047 the [group initializer](../overlays/shared/init_targets.c)
   installs `0x01B025B0`, named `EgoTgts`. Its second method at +0x1C is
-  [the child walker](../overlays/shared/visit_children.c).
+  [the child walker](../overlays/shared/task/children_visit.c).
   The visit packet carries the current node, completion flag and visit mark.
-* [The task constructor](../overlays/shared/init_task.c)
-  installs `EgoTask` at `0x01B02790`. [The ring walker](../overlays/shared/ego_task_queue.c)
+* [The task constructor](../overlays/shared/task/task_init.c)
+  installs `EgoTask` at `0x01B02790`. [The ring walker](../overlays/shared/ego/task/task_queue.c)
   calls method 2 (`run`, +0x20), which resolves to
-  [the task callback check](../overlays/shared/ego_task.c).
+  [the task callback check](../overlays/shared/ego/task/task.c).
   On this branch method 1 (`unlink`, +0x1C) takes the address of a list
-  link. In 09047 it resolves to [0x01B0B950](../overlays/shared/unlink_item.c).
+  link. In 09047 it resolves to [0x01B0B950](../overlays/shared/task/unlink_item.c).
   The queue itself has a separate `EgoTaskTag` descriptor at `0x01B027D8`.
   Its method 1 is the ring walker at `0x01B0BD50`. The embedded sentinel
   is only an `EgoListItm` and the loop skips it before dispatching `run`.

@@ -4,7 +4,7 @@
  * only to report when she is missing. */
 /* Overlay 09660: a dome and a column of light, one particle part that the list of timed effects starts, runs and closes. */
 #include "ffx/oef2.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/looping_particle.h"
 
 #include "shared/vector_normalization.h"
@@ -104,7 +104,7 @@ int effect_callback08_stub(void)
 #define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
-#include "shared/timed_effect_ready_poll.inc.c"
+#include "shared/task/timed/timed_effect_ready_poll.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -165,4 +165,4 @@ void func_01B01088(void)
 {
 }
 
-#include "shared/timed_effect_ring_debug.inc.c"
+#include "shared/task/timed/timed_effect_ring_debug.inc.c"

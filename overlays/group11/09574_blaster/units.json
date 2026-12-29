@@ -13,7 +13,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "../../shared/empty_hooks.c",
+    "src": "../../shared/task/callback/empty_hooks.c",
     "syms": {
       "func_01B01EB8": "0x01B01EB8",
       "func_01B01EC0": "0x01B01EC0"

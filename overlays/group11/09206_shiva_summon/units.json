@@ -7980,7 +7980,7 @@
     ]
   },
   {
-    "src": "../../shared/script_control.c",
+    "src": "../../shared/script/script_control.c",
     "containers": [
       9206,
       9209,
@@ -8714,7 +8714,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_script_camera.c",
+    "src": "../../shared/script/effect_script_camera.c",
     "containers": [
       9206,
       9209,
@@ -9610,7 +9610,7 @@
     ]
   },
   {
-    "src": "../../shared/script_shake_and_focus.c",
+    "src": "../../shared/script/script_shake_and_focus.c",
     "containers": [
       9206,
       9209,
@@ -12212,7 +12212,7 @@
     ]
   },
   {
-    "src": "../../shared/script_resources.c",
+    "src": "../../shared/script/script_resources.c",
     "containers": [
       9206,
       9209,
@@ -13189,7 +13189,7 @@
     ]
   },
   {
-    "src": "../../shared/script_interpreter.c",
+    "src": "../../shared/script/script_interpreter.c",
     "containers": [
       9206,
       9209,
@@ -14405,7 +14405,7 @@
     ]
   },
   {
-    "src": "../../shared/script_target_color.c",
+    "src": "../../shared/script/script_target_color.c",
     "containers": [
       9206,
       9209,

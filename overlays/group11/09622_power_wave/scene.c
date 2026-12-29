@@ -3,8 +3,8 @@
  * particles, then each gets a pair of beams between itself and a bone of the leader, and the leader glows. When its
  * motion is over, the others are shown again. The scene has no damage call. */
 #include "paired_effect.h"
-#include "shared/ego_paired_beams.h"
-#include "shared/ego_model_fade.h"
+#include "shared/ego/paired_beams.h"
+#include "shared/ego/character/model_fade.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"
 

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_append_child.c",
+    "src": "../../shared/ego/node/append_child.c",
     "containers": [
       9047,
       9048,
@@ -4397,7 +4397,7 @@
     ]
   },
   {
-    "src": "../../shared/visit_control.c",
+    "src": "../../shared/task/control_visit.c",
     "containers": [
       9047,
       9048,
@@ -11154,7 +11154,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_multiply_matrix_o0.c",
+    "src": "../../shared/ego/math/matrix_multiply_o0.c",
     "containers": [
       9047,
       9048,
@@ -15293,7 +15293,7 @@
     ]
   },
   {
-    "src": "../../shared/zero_stub.c",
+    "src": "../../shared/task/callback/zero_stub.c",
     "containers": [
       9047,
       9048,
@@ -18787,7 +18787,7 @@
     ]
   },
   {
-    "src": "../../shared/free_stub.c",
+    "src": "../../shared/task/callback/free_stub.c",
     "containers": [
       9047,
       9048,
@@ -24618,7 +24618,7 @@
     ]
   },
   {
-    "src": "../../shared/init_object.c",
+    "src": "../../shared/ego/object_init.c",
     "containers": [
       9047,
       9048,
@@ -31772,7 +31772,7 @@
     ]
   },
   {
-    "src": "../../shared/attach_node.c",
+    "src": "../../shared/ego/node_attach.c",
     "containers": [
       9047,
       9048,
@@ -36805,7 +36805,7 @@
     ]
   },
   {
-    "src": "../../shared/visit_node.c",
+    "src": "../../shared/task/node_visit.c",
     "containers": [
       9047,
       9048,
@@ -41838,7 +41838,7 @@
     ]
   },
   {
-    "src": "../../shared/detach_node.c",
+    "src": "../../shared/task/node_detach.c",
     "containers": [
       9047,
       9048,
@@ -48663,7 +48663,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_runtime.c",
+    "src": "../../shared/ego/effect_tick.c",
     "containers": [
       9047,
       9048,

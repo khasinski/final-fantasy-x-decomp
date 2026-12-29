@@ -1,5 +1,5 @@
 #include "character_overlay.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_chr_ovr_class; /* EgoChrOvr */
 

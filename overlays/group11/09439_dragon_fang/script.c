@@ -2,7 +2,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09439 (0x01B016E8..0x01B01D5C)
  * .text: 9 functions (1,644 bytes)
  */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "scene.h"
 
 #include "shared/resident_api.h"

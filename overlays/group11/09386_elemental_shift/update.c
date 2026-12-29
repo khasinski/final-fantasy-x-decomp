@@ -1,9 +1,9 @@
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "shared/resident_api.h"
-#include "shared/ego_effect_runtime.h"
-#include "shared/ego_api.h"
-#include "shared/ego_init.h"
-#include "shared/ego_visit.h"
+#include "shared/ego/packet_globals.h"
+#include "shared/ego/api.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/node/visit.h"
 
 extern void *g_ego_packet_ptr;
 extern u8 g_ego_visit_mark;

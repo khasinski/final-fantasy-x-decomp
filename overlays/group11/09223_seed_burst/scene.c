@@ -3,7 +3,7 @@
  * seed shows the hit particle, the last one applies the damage and the others make the target play a hit motion. If
  * MsGetDamageResult gives 1, the first seed applies the damage and there is no hit particle. */
 #include "common.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "scene_globals.h"
 #include "shared/resident_api.h"
 

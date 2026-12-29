@@ -1,7 +1,7 @@
 #ifndef OVL_09489_ULTIMA_FURY_BLAST_H
 #define OVL_09489_ULTIMA_FURY_BLAST_H
 
-#include "shared/ego_tgts.h"
+#include "shared/ego/character/tgts.h"
 
 /* Explosion of one hit; `state` 255 means that the slot is free. */
 typedef struct UltimaFuryBlast {

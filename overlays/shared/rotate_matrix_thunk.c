@@ -1,5 +1,5 @@
 /* Shared P6 -O0 helper (580 instances): 2-arg forwarding thunk. */
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 extern void ego_mtx_rot(void *a0, void *a1);
 

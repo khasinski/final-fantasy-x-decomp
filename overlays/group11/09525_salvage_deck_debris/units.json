@@ -6,7 +6,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "../../shared/debris_release_callbacks.c",
+    "src": "../../shared/task/callback/debris_release_callbacks.c",
     "syms": {
       "effect_release_stub": "0x01B032F0",
       "effect_callback08_stub": "0x01B032F8"
@@ -38,7 +38,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "../../shared/debris_optional_callbacks.c",
+    "src": "../../shared/task/callback/debris_optional_callbacks.c",
     "syms": {
       "effect_callback3c_stub": "0x01B045E8",
       "effect_optional_callbacks_stub": "0x01B045F0"

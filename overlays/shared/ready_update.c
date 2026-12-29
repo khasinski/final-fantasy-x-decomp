@@ -1,6 +1,6 @@
 #include "common.h"
 #include "resident_api.h"
-#include "ego_visit.h"
+#include "shared/ego/node/visit.h"
 
 extern int g_start_state;
 extern void *g_ego_packet_ptr;

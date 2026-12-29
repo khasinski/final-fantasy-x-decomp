@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 extern void EgoMat_init_base(EgoStdMatInit *);
 extern void ego_stub_return_arg(void *);

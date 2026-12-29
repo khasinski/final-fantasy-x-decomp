@@ -3,13 +3,13 @@
  * batches finish. The emitter state is block-scoped, which numbers its pseudo so that
  * GCSE hoists the ring and spawn addresses in retail's spill-slot order.
  */
-#include "shared/ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "attachment.h"
 #include "vu0.h"
 
 #include "shared/resident_api.h"
 #include "shared/vu0_overlay.h"
-#include "shared/ego_mtx_mul.h"
+#include "shared/ego/math/mtx_mul.h"
 
 extern void *g_ego_packet_ptr;
 extern float g_ego_camera_mtx[16];

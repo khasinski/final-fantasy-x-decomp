@@ -1,4 +1,4 @@
-#include "opus_mesh_draw.h"
+#include "shared/script/opus/mesh_draw.h"
 
 void opus_screen_edge_init(P3Edge *ed, float *pos)
 {

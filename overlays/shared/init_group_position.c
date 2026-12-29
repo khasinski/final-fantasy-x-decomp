@@ -1,5 +1,5 @@
-#include "ego_camera_scene.h"
-#include "ego_attach.h"
+#include "shared/ego/camera/camera_scene.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_grp_pos_class;
 

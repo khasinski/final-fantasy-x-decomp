@@ -44,7 +44,7 @@
     }
   },
   {
-    "src": "../../shared/pyrefly_timed_ring.c",
+    "src": "../../shared/task/timed/pyrefly_timed_ring.c",
     "containers": [
       9702
     ],

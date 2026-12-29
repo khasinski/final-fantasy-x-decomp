@@ -2,7 +2,7 @@
 #include "shared/particle_config.h"
 #include "shared/particle_runtime.h"
 #include "shared/animated_particle.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 
 #include "shared/resident_api.h"
 #include "effect_runtime.h"

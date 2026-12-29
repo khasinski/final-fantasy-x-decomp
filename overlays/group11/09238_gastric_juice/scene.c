@@ -5,10 +5,10 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09238
  * Load base: 0x01B00000, .text: 0x01B00490..0x01B00C70 (23 functions)
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
-#include "shared/rcef_seq.h"
+#include "shared/script/rcef/rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
@@ -189,4 +189,4 @@ void gastric_juice_chr_overlay_finish(W3Task *t)
 }
 
 #define RCEF_FIRST_SEQ gastric_juice_seq_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

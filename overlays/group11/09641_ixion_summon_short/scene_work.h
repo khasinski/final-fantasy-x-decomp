@@ -1,7 +1,7 @@
 #ifndef OVL_09641_AEROSPARK_UW_WORK_H
 #define OVL_09641_AEROSPARK_UW_WORK_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* The work of aerospark_uw_scene_task */
 typedef struct SceneWork {

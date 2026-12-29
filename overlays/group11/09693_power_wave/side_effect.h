@@ -1,8 +1,8 @@
 #ifndef FFX_09693_PAIRED_EFFECT_H
 #define FFX_09693_PAIRED_EFFECT_H
 
-#include "shared/ego_paired_effects.h"
-#include "shared/ego_model_fade.h"
+#include "shared/ego/paired_effects.h"
+#include "shared/ego/character/model_fade.h"
 
 /* This variant activates only the first emitter in the pair. */
 typedef struct {

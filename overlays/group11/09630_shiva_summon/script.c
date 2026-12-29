@@ -3,10 +3,10 @@
  * together with a prop model. A crystal of 20 parts is drawn at its place, then a flash and a particle burst follow
  * and a second prop appears. Effect 09206 is a longer version, in which the first target plays motions too. */
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/three_pass_mesh_state.h"
 #include "vu0.h"
-#include "shared/scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 extern P8Motion g_caster_motion_seq;
 extern P8Motion g_prop_motion_seq;

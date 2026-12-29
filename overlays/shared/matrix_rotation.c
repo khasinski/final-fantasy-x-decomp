@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* F2 TU rank 7: Euler angle (0x10000 = full turn) to rotation matrix. Compiled with -O0. */
 
@@ -11,7 +11,7 @@ void ego_mtx_mul(float (*dst)[4], float (*a)[4], float (*b)[4]);
 
 #define SHARED_FN ego_mtx_rot_xyz
 #define SHARED_S1 ego_mtx_mul
-#include "ego_rotation_xyz.inc.c"
+#include "shared/ego/math/rotation_xyz.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 

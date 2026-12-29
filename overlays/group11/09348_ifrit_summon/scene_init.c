@@ -2,7 +2,7 @@
  * ground with two particle models and lifts target 0 up. The models burst into pieces, and the caster and target 0
  * rise further and then drop to the ground, where the screen shakes and blurs. One script drives the scene, a second
  * one the camera. This init starts both scripts and the particle managers. */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_part_scene.h"
 #include "shared/particle_config.h"
 #include "scene_state.h"

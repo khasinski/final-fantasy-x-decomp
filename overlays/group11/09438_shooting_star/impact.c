@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09438 (0x01B01F80..0x01B02384)
  * .text: 2 functions (1,028 bytes)
  */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "shared/overdrive_blade_scene.h"
 #include "shared/effect_interpolation.h"

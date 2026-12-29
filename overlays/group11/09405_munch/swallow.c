@@ -1,4 +1,4 @@
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 extern int g_RcefMainCaster;
 extern W3Task *g_target_task;
 void rcefTaskWaitMoveSeq(W3Task *);

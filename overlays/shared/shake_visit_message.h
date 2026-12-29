@@ -1,7 +1,7 @@
 #ifndef OVL_TYPES_MSGB860_H
 #define OVL_TYPES_MSGB860_H
 
-#include "ego.h"
+#include "shared/ego/ego.h"
 
 typedef struct MsgB860 MsgB860;
 typedef struct NodeB860 NodeB860;

@@ -3,7 +3,7 @@
  * without her the ball flies in alone. Then the script waits for the overdrive input: with a hit the caster shoots
  * the ball at the target, with a miss he falls back to his place upside down. The underwater version is 09494. */
 #include "shared/particle_config.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "shared/blitz_ace_scene.h"
 

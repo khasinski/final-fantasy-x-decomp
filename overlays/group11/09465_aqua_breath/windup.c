@@ -1,4 +1,4 @@
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 extern int g_RcefMainCaster;
 void aqua_breath_spawn_waves_vibrate_seq(W3Task *);
 void aqua_breath_windup_m192_25f_seq(W3Task *task)

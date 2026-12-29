@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09405
  * .text: 0x01B00718..0x01B00848 (1 function).
  */
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 
 extern int g_use_long_approach_dist;
 

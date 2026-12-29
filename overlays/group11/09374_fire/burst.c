@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/fire_effect_runtime.h"
+#include "shared/ego/fire_heap_resources.h"
 #include "shared/resident_api.h"
 
 extern float g_burst_times_sec[];

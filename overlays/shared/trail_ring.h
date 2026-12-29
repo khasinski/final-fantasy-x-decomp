@@ -1,7 +1,7 @@
 #ifndef FFX_TRAIL_RING_H
 #define FFX_TRAIL_RING_H
 
-#include "ego_node.h"
+#include "shared/ego/node/node.h"
 
 typedef struct {
     EgoNode node;

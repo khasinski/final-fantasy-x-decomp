@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/timed_ring_and_matrix.c",
+    "src": "../../shared/task/timed/timed_ring_and_matrix.c",
     "containers": [
       9710
     ],

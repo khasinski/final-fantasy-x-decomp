@@ -1,9 +1,9 @@
-#include "shared/ego_node.h"
-#include "shared/ego_node_visit.h"
+#include "shared/ego/node/node.h"
+#include "shared/ego/node/node_visit.h"
 #include "vu0.h"
 #include "shared/vu0_overlay.h"
-#include "shared/ego_api.h"
-#include "shared/ego_init.h"
+#include "shared/ego/api.h"
+#include "shared/ego/task_and_control_init.h"
 
 typedef float Vector[4];
 

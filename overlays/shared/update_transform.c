@@ -1,5 +1,5 @@
-#include "ego_vector_copy.h"
-#include "ego_runtime.h"
+#include "shared/ego/math/vector_copy.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* F2 TU rank 31: EgoStdMat transform update (node visit). Compiled with -O0. */
 

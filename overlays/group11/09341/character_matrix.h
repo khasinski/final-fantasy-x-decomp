@@ -1,7 +1,7 @@
 #ifndef OVL_09341_EGO_CHR_MAT2_H
 #define OVL_09341_EGO_CHR_MAT2_H
 
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "shared/effect_character.h"
 
 /* Matrix with the position and yaw of a battle character, scale 0.001 (class EgoChrMat2). */

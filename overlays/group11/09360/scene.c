@@ -4,7 +4,7 @@
  * whole scene. The callbacks and particle functions are in the other two files. */
 #include "shared/particle_config.h"
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "scene.h"
 #include "shared/effect_api.h"
 

@@ -1,5 +1,5 @@
 /* Three classes in the earlier scene have their own copy of this constructor. */
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 extern EgoClass g_ego_node_class;
 

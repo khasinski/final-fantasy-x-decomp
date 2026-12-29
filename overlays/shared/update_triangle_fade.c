@@ -1,4 +1,4 @@
-#include "opus_mesh_draw.h"
+#include "shared/script/opus/mesh_draw.h"
 
 void opus_tri_fade_pool_update(P3FadePool *pool)
 {

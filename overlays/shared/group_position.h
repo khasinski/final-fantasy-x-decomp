@@ -1,7 +1,7 @@
 #ifndef FFX_09653_GROUP_POSITION_H
 #define FFX_09653_GROUP_POSITION_H
 
-#include "ego_node.h"
+#include "shared/ego/node/node.h"
 #ifndef TARGET_GROUP_HEIGHT_OFFSET
 #define TARGET_GROUP_HEIGHT_OFFSET
 #endif

@@ -5,7 +5,7 @@
 #include "ffx/model_work.h"
 #include "shared/particle_config.h"
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/effect_types.h"
 
 #include "shared/resident_api.h"

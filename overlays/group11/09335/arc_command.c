@@ -1,4 +1,4 @@
-#include "shared/opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 
 extern void opus_arc_emit(P1Ring *ring, P1Sub *sub);
 extern void opus_arcs_draw_hooked(void *work, P1Sub *sub, P1Th *th, int h212);

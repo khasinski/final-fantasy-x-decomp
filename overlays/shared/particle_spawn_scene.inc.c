@@ -1,6 +1,6 @@
 /* Start, script, particles and end of a scene that only starts particle objects from a table (09682, 09733). The includer
  * defines the names SPAWN_SCENE_* and the type SPAWN_SCENE_WORK. */
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "particle_config.h"
 #include "particle_spawn.h"
 

@@ -17,7 +17,7 @@ void func_01B01158(void)
 {
 }
 
-#include "shared/timed_effect_ring_debug.inc.c"
+#include "shared/task/timed/timed_effect_ring_debug.inc.c"
 
 void effect_debug_pad_transform_ctrl(float *pos, s32 *rot, float *scale) {}
 void func_01B01440(void) {}

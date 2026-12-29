@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_background_fade.c",
+    "src": "../../shared/ego/background_fade.c",
     "containers": [
       9086,
       9114,
@@ -2623,7 +2623,7 @@
   },
   {
     "name": "ovl_09448_open_2ed8",
-    "src": "../../shared/ego_group_burst.c",
+    "src": "../../shared/ego/group_burst.c",
     "compiler": "ee-gcc2.9-991111-01",
     "cflags": [
       "-O2",

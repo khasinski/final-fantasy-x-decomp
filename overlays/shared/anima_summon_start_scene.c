@@ -1,5 +1,5 @@
 #include "anima_summon_scene_globals.h"
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Task and clocks at the end of Scene in update_ribbon_battle_scene.inc.c. */
 typedef struct {

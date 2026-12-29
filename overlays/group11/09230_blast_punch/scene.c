@@ -3,11 +3,11 @@
  * starts the hit particle and applies the damage. When the caster's motion is over, the part spins back into its
  * place on the caster. The flight and the bone override are the Ego nodes in the other files. */
 #include "ffx/oef2.h"
-#include "shared/ego_init.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/resident_api.h"
-#include "shared/ego_chr_pos2.h"
+#include "shared/ego/math/chr_pos2.h"
 #include "ego_ovr_mat.h"
 
 typedef struct {

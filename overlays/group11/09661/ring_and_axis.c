@@ -17,4 +17,4 @@ void func_01B01260(void)
 {
 }
 
-#include "shared/timed_effect_ring_debug.inc.c"
+#include "shared/task/timed/timed_effect_ring_debug.inc.c"

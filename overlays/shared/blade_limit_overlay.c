@@ -2,7 +2,7 @@
  * Shared across 5 open containers: 9438, 9439, 9440, 9441, 9494
  * .text: 3 functions (404 bytes)
  */
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 #include "blade_effect_runtime.h"

@@ -1,7 +1,7 @@
 #ifndef FFX_ENERGY_RAY_BEAM_H
 #define FFX_ENERGY_RAY_BEAM_H
 
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "trail_effect.h"
 
 enum { BEAM_HITS = 10 };

@@ -1,6 +1,6 @@
 #include "shared/resident_api.h"
 #include "shared/resident_globals.h"
-#include "shared/timed_effect_runtime.h"
+#include "shared/task/timed/motion_heap_globals.h"
 extern void *g_ppp_packet_buf;
 extern int g_effect_id;
 extern int g_effect_frame;

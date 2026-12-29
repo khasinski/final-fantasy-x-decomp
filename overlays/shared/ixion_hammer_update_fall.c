@@ -1,7 +1,7 @@
-#include "ego_short_visit.h"
-#include "ego_init.h"
-#include "ego_camera_scene.h"
-#include "ego_children.h"
+#include "shared/ego/node/short_visit.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/camera/camera_scene.h"
+#include "shared/ego/node/children.h"
 
 extern int g_caster_id;
 extern float MsGetChrHeight(s32);

@@ -2,8 +2,8 @@
 #define FFX_09558_SCENE_H
 
 #include "character_overlay.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 
 /* Objects of Passado: the caster glows and shoots needles at the target. */
 

@@ -3,7 +3,7 @@
  *   AQUA_BREATH_MOUTH_MIST, AQUA_BREATH_SWEEP_NEXT   where the sweep function is wanted too: the task of the mist at the
  *                                                    mouth and the function after the sweep */
 #include "aqua_breath.h"
-#include "rcef_pose.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0_overlay.h"
 
 #define VEC3_ADD(d, a, b) \

@@ -5,7 +5,7 @@
 #define TARGET_GROUP_HEIGHT_OFFSET
 #endif
 #include "target_group.h"
-#include "ego_objects.h"
+#include "shared/ego/objects.h"
 
 /* Objects of the short version of Thor's Hammer. */
 

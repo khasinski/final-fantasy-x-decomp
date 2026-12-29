@@ -1,4 +1,4 @@
-#include "opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 #include "screen_dome_mesh.h"
 #include "ffx/model_draw_types.h"
 

@@ -1,9 +1,9 @@
 #ifndef OVL_09647_ENERGY_RAY_SHORT_H
 #define OVL_09647_ENERGY_RAY_SHORT_H
 
-#include "shared/ego_objects.h"
-#include "shared/ego_look_ang.h"
-#include "shared/ego_screen_blur.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/math/look_ang.h"
+#include "shared/ego/camera/screen_blur.h"
 #include "shared/energy_ray_beam.h"
 
 /* The battle camera of the effect: it stands at `eye` and looks at `target`, or both follow `frame`. */

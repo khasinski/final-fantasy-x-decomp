@@ -93,7 +93,7 @@
     }
   },
   {
-    "src": "../../shared/ego_hooked_wait_ready.c",
+    "src": "../../shared/ego/task/hooked_wait_ready.c",
     "containers": [
       9197,
       9307,

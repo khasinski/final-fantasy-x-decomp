@@ -1,8 +1,8 @@
 #include "ego_trw_gd_hit.h"
-#include "ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "resident_api.h"
 #include "effect_api.h"
-#include "ego_api.h"
+#include "shared/ego/api.h"
 
 extern void ego_vec3_scale(void *, void *, float);
 

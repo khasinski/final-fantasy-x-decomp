@@ -151,7 +151,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_release_stub.c",
+    "src": "../../shared/task/callback/effect_release_stub.c",
     "containers": [
       9053,
       9054,
@@ -2366,7 +2366,7 @@
     ]
   },
   {
-    "src": "../../shared/timed_ready.c",
+    "src": "../../shared/task/timed/timed_ready.c",
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
       "-O2",

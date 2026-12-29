@@ -3,7 +3,7 @@
 #include "common.h"
 #include "vector_normalization.h"
 #include "resident_api.h"
-#include "timed_effect_vector.h"
+#include "shared/task/timed/timed_effect_vector.h"
 
 extern float g_look_dir_up[4];
 extern float g_look_at_up[4];

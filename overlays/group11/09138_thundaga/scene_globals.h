@@ -1,7 +1,7 @@
 #ifndef OVL_09138_EXTERNS_H
 #define OVL_09138_EXTERNS_H
 
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 
 /* Shared extern declarations for overlay container 09138. */
 extern unsigned char g_target_ids;

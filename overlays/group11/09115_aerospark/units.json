@@ -67,7 +67,7 @@
     }
   },
   {
-    "src": "../../shared/ego_init_table.c",
+    "src": "../../shared/ego/table_node_init.c",
     "containers": [
       9115,
       9196,
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_init_ring.c",
+    "src": "../../shared/ego/node/ring_init.c",
     "containers": [
       9115,
       9196,

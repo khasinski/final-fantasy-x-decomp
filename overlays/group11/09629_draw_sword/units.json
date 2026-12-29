@@ -52,7 +52,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_overlay_blend.c",
+    "src": "../../shared/ego/overlay_blend.c",
     "containers": [
       9629,
       9693

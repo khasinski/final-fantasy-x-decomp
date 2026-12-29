@@ -1,5 +1,5 @@
-#include "ego_runtime.h"
-#include "ego_short_visit.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/node/short_visit.h"
 #include "vu0.h"
 
 #include "resident_api.h"

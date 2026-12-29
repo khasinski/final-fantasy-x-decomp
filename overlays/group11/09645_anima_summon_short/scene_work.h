@@ -3,9 +3,9 @@
 
 /* Objects of the summoning of Anima in 09645. Member names are inferred from their use. */
 #define EGO_CAM_MAT_INIT dark_anima_summon_battle_effect_init   /* accepted name of the constructor in this container */
-#include "shared/ego_cam_mat.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_screen_blur.h"
+#include "shared/ego/math/cam_mat.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/camera/screen_blur.h"
 
 /* Work of unused_anima_summon_camera_task. */
 typedef struct AnimaCamera {

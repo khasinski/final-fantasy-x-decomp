@@ -119,7 +119,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_dual_camera_sources.c",
+    "src": "../../shared/ego/camera/dual_camera_sources.c",
     "containers": [
       9621,
       9641

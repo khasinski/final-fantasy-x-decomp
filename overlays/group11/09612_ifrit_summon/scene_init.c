@@ -2,7 +2,7 @@
  * sets and starts two effect scripts, one for the scene and one for the camera. The script lifts the caster from
  * below the ground on two particle objects, breaks these into pieces, lets the caster go up and then drop to the
  * ground with a shake and blur. Part of its data is the same as in Hellfire (09607, 09351). */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_part_scene.h"
 #include "shared/particle_config.h"
 #include "scene_state.h"

@@ -11,8 +11,8 @@ function that uses it. The ATEL script that comes with most effects
 
 [tools/effect_script.py](../tools/effect_script.py) disassembles the scripts, assembles them back
 and shows when each instruction runs. The C types are in
-[effect_script.h](../overlays/shared/effect_script.h), the operands of each instruction in
-[effect_script_commands.h](../overlays/shared/effect_script_commands.h).
+[effect_script.h](../overlays/shared/script/effect_script.h), the operands of each instruction in
+[effect_script_commands.h](../overlays/shared/script/effect_script_commands.h).
 
 ## Use
 
@@ -125,7 +125,7 @@ The scripts found here never use loops, calls, registers as jump targets or
 The 53 handlers have the same code in all 80 images, apart from addresses.
 Only the loop around them differs.
 
-- **Plain**, 70 images: [script_interpreter.c](../overlays/shared/script_interpreter.c).
+- **Plain**, 70 images: [script_interpreter.c](../overlays/shared/script/script_interpreter.c).
 - **Gated**, 10 images (09490, 09587 to 09590, 09599 to 09603):
   [shot_script.c](../overlays/shared/shot_script.c). It returns at
   once while `Sg_GetCurExecFrames()` is 0. Then the script, its waits and its

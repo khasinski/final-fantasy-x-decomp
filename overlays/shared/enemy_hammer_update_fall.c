@@ -1,10 +1,10 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #include "target_group.h"
-#include "ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "enemy_hammer_scene_globals.h"
 #include "resident_api.h"
-#include "ego_init.h"
-#include "ego_children.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/node/children.h"
 
 extern int g_caster_id;
 extern float MsGetChrHeight(s32);

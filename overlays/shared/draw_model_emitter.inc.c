@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "trail_effect.h"
 #include "sprite_animation.h"
 #include "vu0.h"

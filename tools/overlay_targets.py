@@ -24,20 +24,20 @@ FIRST_PAL = 9044
 JP_CLOTH_RESET2 = {70, 150, 152, 178, 420, 478, 533, 570, 597}
 JP_LIBRARY_UNITS = {
     "09168_dispel__opus_runtime", "09169_dispel_underwater__opus_runtime",
-    "shared__effect_motion_sequence", "shared__ego_multiply_matrix_o0", "shared__init_battle_targets",
-    "shared__init_field_targets", "shared__opus_runtime", "shared__trajectory_math",
+    "shared__effect_motion_sequence", "shared__ego__math__matrix_multiply_o0", "shared__init_battle_targets",
+    "shared__init_field_targets", "shared__script__opus__runtime", "shared__trajectory_math",
 }
 # JP uses the same unscheduled shard and triangle routines as PAL effect 0.
 JP_SOURCES = {
-    "shared__opus_hooked_init_shards": "shared__opus_init_shards",
-    "shared__opus_hooked_draw_shards": "shared__opus_draw_shards",
-    "shared__opus_hooked_draw_dissolve_fog": "shared__opus_draw_dissolve_fog",
+    "shared__script__opus__hooked_shards_init": "shared__script__opus__shards_init",
+    "shared__script__opus__hooked_shards_draw": "shared__script__opus__shards_draw",
+    "shared__script__opus__hooked_dissolve_fog_draw": "shared__script__opus__dissolve_fog_draw",
 }
 
 # Korean effect 662 uses the earlier compiler for these shared units.
 TITLE = {
     "09706__init", "09706__logo_start", "09706__logo_update", "09706__scene", "09706__transforms",
-    "09706__vram_swap", "shared__normalize", "shared__timed_effect_ring", "shared__timed_ready",
+    "09706__vram_swap", "shared__normalize", "shared__task__timed__timed_effect_ring", "shared__task__timed__timed_ready",
 }
 
 # Wakka's earlier slot code sends only the reel symbols to the battle system.
@@ -81,7 +81,7 @@ JP_EFFECT_UNITS = {
 JP_TARGET_UNITS = {
     "09230_blast_punch__fixed_matrix_rotations", "09230_blast_punch__override_matrix_rotations",
     "09251_electrocute__fixed_matrix_rotations", "09433__attachment_visit",
-    "09621_ultimate_jecht_shot__camera_update", "shared__ego_update_camera",
+    "09621_ultimate_jecht_shot__camera_update", "shared__ego__camera__camera_update",
 }
 
 JP_GCC29_UNITS = {
@@ -141,7 +141,7 @@ def variant(key, effect, unit):
         if effect == 662 and key != "jp":
             if stem in ("09706__vram_swap", "09706__scene"):
                 return "earlytitle"
-            if stem in ("09706__logo_start", "09706__logo_update", "09706__init", "shared__timed_ready"):
+            if stem in ("09706__logo_start", "09706__logo_update", "09706__init", "shared__task__timed__timed_ready"):
                 return "title"
         if key in ("jp", "sep28", "oct26", "usa") and stem in EARLY_UNITS:
             return "early"
@@ -177,10 +177,10 @@ def variant(key, effect, unit):
         if stem in ("shared__projectile_move", "09436_energy_rain__backflip_plan",
                     "09434_spiral_cut__afterimage"):
             return "early"
-    if key == "oct26" and stem in ("shared__draw_split_scanlines", "shared__scanline_command"):
+    if key == "oct26" and stem in ("shared__draw_split_scanlines", "shared__script__opus__scanline_command"):
         return "sprites"
     if (key in ("jp", "sep28", "opm", "eudemo", "eubeta") and not 691 <= effect <= 698
-            and stem == "shared__effect_list_pool"):
+            and stem == "shared__task__effect_list_pool"):
         return "pool"
     if key == "jp" and stem in JP_RUNTIMES:
         if effect in (154, 608):
@@ -192,7 +192,7 @@ def variant(key, effect, unit):
         if stem == "shared__trajectory_math" and effect in (178, 179, 420, 478):
             return ""
         return "jpeffect"
-    if key == "jp" and stem == "shared__ego_chr" and effect not in JP_CLOTH_RESET2:
+    if key == "jp" and stem == "shared__ego__character__chr" and effect not in JP_CLOTH_RESET2:
         return "cloth"
     if (key == "jp" and effect not in (162, 304, 430, 596, 598)
             and stem == "shared__reset_cloth"):

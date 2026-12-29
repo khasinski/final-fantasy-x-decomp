@@ -1,5 +1,5 @@
 #include "hit_emitter.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "resources.h"
 #include "shared/effect_api.h"
 

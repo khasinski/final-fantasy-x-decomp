@@ -1,5 +1,5 @@
 #include "common.h"
-#include "ego_cam_mat.h"
+#include "shared/ego/math/cam_mat.h"
 #include "anima_summon_scene_globals.h"
 
 struct Chr;

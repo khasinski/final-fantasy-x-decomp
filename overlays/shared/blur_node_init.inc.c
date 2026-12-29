@@ -1,5 +1,5 @@
 #include "blur_node.h"
-#include "ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass BLUR_NODE_INIT_VT;
 

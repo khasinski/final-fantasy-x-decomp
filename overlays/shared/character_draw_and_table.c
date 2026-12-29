@@ -1,6 +1,6 @@
-#include "ego_children.h"
+#include "shared/ego/node/children.h"
 #include "draw_character.h"
-#include "ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_tbl_class; /* EgoTbl */
 

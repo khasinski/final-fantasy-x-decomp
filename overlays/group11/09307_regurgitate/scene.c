@@ -3,11 +3,11 @@
  * frees the character from attachment point 15 of the caster, throws it spinning at the centre of the targets, starts
  * a fourth particle part there and applies the damage of all targets. */
 struct Oef2Hdr;
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/ego_ofs_ivec.h"
 #include "shared/resident_api.h"
 #include "target_center.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 typedef struct {
     EgoTask task;

@@ -1,5 +1,5 @@
 #include "shared/anima_scene.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern EgoTaskTag g_precam_task_tag;
 extern int g_camera_state;

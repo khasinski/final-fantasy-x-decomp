@@ -3,10 +3,10 @@
  * targets are lifted, and a strike, a blur and a white flash follow. Last the targets fall back; shared/ixion_hammer_update_fall.c
  * deals the damage when each one hits the ground. */
 struct Oef2Hdr;
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/particle_config.h"
 #include "shared/particle_node_init.h"
-#include "shared/ego_camera_scene.h"
+#include "shared/ego/camera/camera_scene.h"
 #include "shared/resident_api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;

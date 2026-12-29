@@ -1,4 +1,4 @@
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 extern int g_RcefMainCaster;
 extern int g_cast_done;
 void aqua_breath_init_bone4a_seq(W3Task *task);

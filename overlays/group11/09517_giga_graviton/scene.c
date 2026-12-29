@@ -4,7 +4,7 @@
  * frame 370, behind the white, all targets take the damage. The steps are in shell_lights.c. */
 #include "shared/particle_config.h"
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "scene.h"
 
 extern u8 g_work_mem[];

@@ -4,8 +4,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09426
  * Load base: 0x01B00000, .text: 0x01B00760..0x01B01738 (32 functions)
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
 #include "shared/vu0_overlay.h"
 
@@ -429,4 +429,4 @@ void megiddo_flame_shadow_track_seq(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ megiddo_flame_init_seq
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

@@ -1,8 +1,8 @@
 #ifndef FFX_09522_SCENE_H
 #define FFX_09522_SCENE_H
 
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 
 /* Objects of Jecht Bomber: the scene darkens the map and squashes the target. */
 

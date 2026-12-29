@@ -1,5 +1,5 @@
 #include "motion.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 
 extern void slice_dice_dash_setup(TargetMotion_09435 *);
 extern int slice_dice_near_waypoint_xz(TargetMotion_09435 *);

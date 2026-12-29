@@ -52,7 +52,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_priority_run_tasks.c",
+    "src": "../../shared/ego/task/priority_run_tasks.c",
     "containers": [
       9194,
       9196,
@@ -271,7 +271,7 @@
     }
   },
   {
-    "src": "../../shared/ring_spans.c",
+    "src": "../../shared/task/timed/ring_spans.c",
     "containers": [
       9194,
       9431,
@@ -322,7 +322,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_wrap_ring_children.c",
+    "src": "../../shared/ego/node/wrap_ring_children.c",
     "containers": [
       9194,
       9431,
@@ -363,7 +363,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_step_wait_ready.c",
+    "src": "../../shared/ego/task/step_wait_ready.c",
     "containers": [
       9194,
       9199,
@@ -635,7 +635,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_wrap_reserve_ring.c",
+    "src": "../../shared/ego/node/wrap_reserve_ring.c",
     "containers": [
       9194,
       9431,

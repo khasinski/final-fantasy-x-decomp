@@ -124,7 +124,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_wait_ready.c",
+    "src": "../../shared/ego/task/wait_ready.c",
     "containers": [
       9047,
       9048,

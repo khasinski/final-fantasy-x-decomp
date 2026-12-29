@@ -1,5 +1,5 @@
 /* Battle-effect overlay 09580: byte-exact C helpers and callbacks. */
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/particle_runtime.h"
 
 #include "shared/resident_api.h"
@@ -29,7 +29,7 @@ int effect_callback08_stub(void)
 #define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
-#include "shared/timed_effect_ready_poll.inc.c"
+#include "shared/task/timed/timed_effect_ready_poll.inc.c"
 #include "shared/resident_globals.h"
 #undef SHARED_FN
 #undef SHARED_S1

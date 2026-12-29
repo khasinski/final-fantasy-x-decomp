@@ -1,6 +1,6 @@
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "resident_api.h"
-#include "visit.h"
+#include "shared/ego/ixion_visit.h"
 
 extern void EgoMat_visit(IxionVisit *);
 extern void ego_vec_visit(EgoVec *, u32);

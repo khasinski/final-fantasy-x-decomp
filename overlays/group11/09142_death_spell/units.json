@@ -40,7 +40,7 @@
     ]
   },
   {
-    "src": "../../shared/timed_effect_ring.c",
+    "src": "../../shared/task/timed/timed_effect_ring.c",
     "containers": [
       9142,
       9064,
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "src": "../../shared/fade_close_stub.c",
+    "src": "../../shared/task/callback/fade_close_stub.c",
     "containers": [
       9142,
       9232,
@@ -183,7 +183,7 @@
     ]
   },
   {
-    "src": "../../shared/close_reaper_stub.c",
+    "src": "../../shared/task/callback/reaper_close_stub.c",
     "containers": [
       9142,
       9142,
@@ -310,7 +310,7 @@
     ]
   },
   {
-    "src": "../../shared/timed_optional_callbacks.c",
+    "src": "../../shared/task/timed/timed_optional_callbacks.c",
     "containers": [
       9142,
       9232,
@@ -355,7 +355,7 @@
     ]
   },
   {
-    "src": "../../shared/empty_callbacks.c",
+    "src": "../../shared/task/callback/empty_callbacks.c",
     "containers": [
       9142,
       9142,
@@ -706,7 +706,7 @@
     ]
   },
   {
-    "src": "../../shared/timed_wait_motion.c",
+    "src": "../../shared/task/timed/timed_wait_motion.c",
     "containers": [
       9142,
       9395,
@@ -869,7 +869,7 @@
     ]
   },
   {
-    "src": "../../shared/dispose_reaper.c",
+    "src": "../../shared/task/callback/dispose_reaper.c",
     "containers": [
       9142,
       9395,
@@ -1735,7 +1735,7 @@
     ]
   },
   {
-    "src": "../../shared/emit_line_xyz.c",
+    "src": "../../shared/script/opus/line_xyz_emit.c",
     "functions": 1,
     "discovered_code_bytes": 292,
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -1813,7 +1813,7 @@
     ]
   },
   {
-    "src": "../../shared/emit_line_xy.c",
+    "src": "../../shared/script/opus/line_xy_emit.c",
     "functions": 1,
     "discovered_code_bytes": 284,
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

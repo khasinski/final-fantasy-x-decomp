@@ -1,10 +1,10 @@
 #ifndef FFX_EGO_SCENE_CALLS_H
 #define FFX_EGO_SCENE_CALLS_H
 
-#include "ego_camera.h"
-#include "ego_objects.h"
+#include "shared/ego/camera/camera.h"
+#include "shared/ego/objects.h"
 
-/* Calls of the Ego runtime that the camera and scene tasks of the summons share, see ego_init.h. */
+/* Calls of the Ego runtime that the camera and scene tasks of the summons share, see task_and_control_init.h. */
 
 extern void EgoCam_start_eye_ramp(void *);
 extern void EgoCam_start_screen_offset(void *);

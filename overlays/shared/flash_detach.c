@@ -1,5 +1,5 @@
 #include "color_transition.h"
-#include "ego_children.h"
+#include "shared/ego/node/children.h"
 
 typedef struct {
     ColorTransition *flash;

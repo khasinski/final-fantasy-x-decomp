@@ -1,5 +1,5 @@
 #include "ffx/gs_regs.h"
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 

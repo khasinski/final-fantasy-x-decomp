@@ -34,4 +34,4 @@
 #define V6_RT0_FN_BOOT opus_ovl_boot
 #define V6_RT0_FN_INIT_SLOT opus_ovl_part_init_slot
 
-#include "shared/opus_runtime.inc.c"
+#include "shared/script/opus/runtime.inc.c"

@@ -1,5 +1,5 @@
-#include "shared/ego_paired_effects.h"
-#include "shared/ego_init.h"
+#include "shared/ego/paired_effects.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"
 

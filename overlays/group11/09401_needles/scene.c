@@ -8,8 +8,8 @@
  * Sibling of 09400: wave of motes between caster and first target, with a
  * different tail (spawn cue, damage-motion cues, and a caster-bone mote).
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
 
 extern int g_particle_prop_ops_tbl[];
@@ -149,4 +149,4 @@ void needles_caster_aura_par_task(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ needles_10k_seq_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

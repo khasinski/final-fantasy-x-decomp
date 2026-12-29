@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/character/tgts.h"
 
 typedef struct {
     EgoTask task;

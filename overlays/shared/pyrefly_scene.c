@@ -2,7 +2,7 @@
  * "genko". Atel effect flag 0 runs it and flag 1 ends it. No battle command uses this effect. */
 /* Overlay 09702: scene; byte-exact C. */
 #include "ffx/oef2.h"
-#include "timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "looping_particle.h"
 
 #include "resident_api.h"
@@ -67,7 +67,7 @@ int sin_pyrefly_close(Slot80 *p)
 #define SHARED_S11 timed_effect_ring_init
 #define SHARED_S12 g_tt_scene
 #define SHARED_S13 g_effect_timeline
-#include "timed_effect_single_ring_init.inc.c"
+#include "shared/task/timed/timed_effect_single_ring_init.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -98,7 +98,7 @@ int effect_callback08_stub(void)
 #define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
-#include "timed_effect_ready_poll.inc.c"
+#include "shared/task/timed/timed_effect_ready_poll.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -116,7 +116,7 @@ int effect_callback08_stub(void)
 #define SHARED_S8 g_msg_effect_terminate_time
 #define SHARED_S9 g_effect_frame
 #define SHARED_S10 g_effect_id
-#include "atel_ring_flags.inc.c"
+#include "shared/task/timed/atel_ring_flags.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

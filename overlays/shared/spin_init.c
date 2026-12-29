@@ -1,5 +1,5 @@
-#include "ego_runtime.h"
-#include "ego_attach.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_spin_ang_class; /* EgoSpinAng */
 

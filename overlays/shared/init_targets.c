@@ -1,5 +1,5 @@
 /* Shared P6 -O2 helper: character group node init (hash a3c1ad, 272B). */
-#include "ego_character_group.h"
+#include "shared/ego/character/character_group.h"
 #include "resident_api.h"
 
 extern EgoClass g_ego_tgts_class; /* EgoTgts */

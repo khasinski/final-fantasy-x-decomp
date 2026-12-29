@@ -2,7 +2,7 @@
  * battle map and starts one motion of the actor. 30 frames later a particle effect starts just above the actor's
  * place on the ground, and 150 frames after that sprites begin to appear around one of its bones. Then the light
  * comes back, the sprites stop, and the scene ends with the motion. No command record names this effect. */
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "attachment.h"
 #include "shared/resident_api.h"
 

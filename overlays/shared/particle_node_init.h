@@ -1,7 +1,7 @@
 #ifndef FFX_PARTICLE_NODE_INIT_H
 #define FFX_PARTICLE_NODE_INIT_H
 
-#include "ego.h"
+#include "shared/ego/ego.h"
 
 typedef struct ParticleNode ParticleNode;
 

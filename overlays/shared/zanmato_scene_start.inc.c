@@ -1,7 +1,7 @@
 /* Memory, tasks and scripts of Yojimbo's Zanmato (09478, short form 09654). The includer defines ZanmatoScene
  * and ZANMATO_SCENE_START; BLADE_MDC where the scene draws the blade from a copy. */
 #include "particle_config.h"
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "effect_target_table.h"
 #include "paired_scene.h"

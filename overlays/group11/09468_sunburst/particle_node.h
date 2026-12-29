@@ -2,7 +2,7 @@
 #define OVL_09468_NODE_H
 
 #include "ffx/types.h"
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "ffx/particle_step.h"
 
 /* Particle that is drawn before the overdrive window texture (op_func_before_wot_set). It is an EgoNdPart up to `delay`. */

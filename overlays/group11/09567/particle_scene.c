@@ -5,7 +5,7 @@
 #include "ffx/particle_step.h"
 /* Overlay 09567: start and frame of the scene outside of Home, and the flash that lights the second monster. */
 #include "ffx/oef2.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/particle_runtime.h"
 
 #include "shared/vector_normalization.h"
@@ -130,7 +130,7 @@ int effect_callback08_stub(void)
 #define SHARED_S2 g_ready_sent
 #define SHARED_S3 g_effect_id
 #define SHARED_S4 g_motion_ready
-#include "shared/timed_effect_ready_poll.inc.c"
+#include "shared/task/timed/timed_effect_ready_poll.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -151,7 +151,7 @@ int effect_callback08_stub(void)
 #define SHARED_S11 g_msg_effect_terminate_time
 #define SHARED_S12 g_effect_frame
 #define SHARED_S13 g_effect_id
-#include "shared/atel_timed_effect_update.inc.c"
+#include "shared/task/timed/atel_timed_effect_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -191,4 +191,4 @@ void effect_debug_screen_locate(int a, int b)
 {
 }
 
-#include "shared/timed_effect_ring_debug_init.inc.c"
+#include "shared/task/timed/timed_effect_ring_debug_init.inc.c"

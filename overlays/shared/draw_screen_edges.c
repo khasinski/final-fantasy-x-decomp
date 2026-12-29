@@ -1,6 +1,6 @@
 #include "ffx/gs_regs.h"
 #include "ffx/dma_channel.h"
-#include "opus_mesh_draw.h"
+#include "shared/script/opus/mesh_draw.h"
 #include "draw_packet.h"
 
 typedef struct P3EdgeQuad {

@@ -2,7 +2,7 @@
 #define FFX_COLOR_TRANSITION_UPDATE_H
 
 #include "color_transition.h"
-#include "ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "vu0.h"
 #include "vu0_overlay.h"
 

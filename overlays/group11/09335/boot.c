@@ -2,7 +2,7 @@
  * effect's OEF2 archive to the Opus interpreter, and the scene itself is that program, not C code. The other files of
  * the directory are the runtime with 64 particle slots and this container's own versions of drawing commands for the
  * program: ring waves, arcs, and models with a light band, a reflection or dissolving triangles. */
-#include "shared/opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern T6_PrOps *g_particle_prop_ops_tbl[];
 extern HeapCfg *g_particle_cfgs[64];
@@ -18,13 +18,13 @@ extern OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int
 #define SHARED_S1 D_01BB0930
 #define SHARED_S2 D_01B0AE90
 #define SHARED_S3 opus_ovl_init_debug_direct
-#include "shared/opus_start_debug_script.inc.c"
+#include "shared/script/opus/debug_script_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
 #undef SHARED_S3
 
-#include "shared/opus_particle_slot_init.inc.c"
+#include "shared/script/opus/particle_slot_init.inc.c"
 
 void opus_ovl_callback64_stub(void)
 {

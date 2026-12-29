@@ -1,8 +1,8 @@
 #include "shared/effect_resource_nodes.h"
-#include "shared/ego_init.h"
-#include "shared/ego_th_cst.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/th_cst.h"
 #include "shared/resident_api.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 
 extern const EgoFloat4 g_arc_start_dir;
 extern const ArcDrawScale g_arc_draw_scale;

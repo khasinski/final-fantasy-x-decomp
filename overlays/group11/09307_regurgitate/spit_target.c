@@ -1,9 +1,9 @@
 struct Oef2Hdr;
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/resident_api.h"
 #include "target_center.h"
-#include "shared/ego_api.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/api.h"
+#include "shared/ego/character/tgts.h"
 
 typedef struct {
     EgoTask task;

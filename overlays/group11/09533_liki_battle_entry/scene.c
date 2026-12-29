@@ -6,7 +6,7 @@
 
 #include "shared/resident_api.h"
 #include "shared/resident_globals.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "effect_runtime.h"
 
 extern s32 g_motion_ready;

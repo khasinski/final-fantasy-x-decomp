@@ -4,12 +4,12 @@
  * in overlay_draw.c. */
 #include "shared/smoke_character_overlay.h"
 #include "character_matrix.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/color_transition.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
-#include "shared/ego_chr_pos2.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/api.h"
+#include "shared/ego/math/chr_pos2.h"
+#include "shared/ego/objects.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoVec g_ego_unit_scale;

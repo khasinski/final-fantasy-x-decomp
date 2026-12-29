@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* F2 TU rank 54: EgoNdPart control messages. Compiled with -O0. */
 

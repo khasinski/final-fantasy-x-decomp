@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/rcef_environment.c",
+    "src": "../../shared/script/rcef/rcef_environment.c",
     "containers": [
       9231,
       9235,

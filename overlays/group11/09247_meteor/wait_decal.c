@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 void meteor_decal_wait_task(EgoTaskCall *arg) {
     MeteorDecalWork *s = arg->context;

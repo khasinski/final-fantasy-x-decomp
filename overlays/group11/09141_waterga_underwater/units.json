@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_follow_init_character_position.c",
+    "src": "../../shared/ego/math/follow_character_position_init.c",
     "containers": [
       9126,
       9127,
@@ -161,7 +161,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_follow_update_character_position.c",
+    "src": "../../shared/ego/math/follow_character_position_update.c",
     "containers": [
       9126,
       9127,

@@ -4,14 +4,14 @@
  * the real characters, each with a flash; the three then line up and glide to their places. */
 #include "shared/particle_config.h"
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/effect_camera.h"
 #include "scene_work.h"
 
 #include "shared/resident_api.h"
 #include "scene_state.h"
 #include "vu0.h"
-#include "shared/scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 static inline void copy_vec(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);

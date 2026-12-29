@@ -1,8 +1,8 @@
 #ifndef OVL_09317_SCENE_H
 #define OVL_09317_SCENE_H
 
-#include "shared/ego_chrs.h"
-#include "shared/ego_runtime.h"
+#include "shared/ego/character/chrs.h"
+#include "shared/ego/effect_scheduler.h"
 
 typedef struct DoubleReaperDelayWork {
     EgoTask task;               /* 0x00 */

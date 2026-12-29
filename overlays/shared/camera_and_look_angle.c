@@ -1,4 +1,4 @@
-#include "ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 
 struct Ctx8540;
 

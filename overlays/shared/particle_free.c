@@ -1,4 +1,4 @@
-#include "timed_effect_runtime.h"
+#include "shared/task/timed/motion_heap_globals.h"
 struct PppMngFull;
 extern void _pppAllFreePObject(struct PppMngFull *);
 int particle_free_pobject_done(void *pobj) {

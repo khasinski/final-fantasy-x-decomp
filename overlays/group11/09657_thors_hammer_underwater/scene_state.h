@@ -1,7 +1,7 @@
 #ifndef OVL_09657_EXTERNS_H
 #define OVL_09657_EXTERNS_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Shared extern declarations for overlay container 09657. */
 extern EgoVec g_ego_unit_scale;               /* scale 1 */

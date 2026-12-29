@@ -1,6 +1,6 @@
-#include "shared/ego_camera.h"
+#include "shared/ego/camera/camera.h"
 #include "shared/actor_controller.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/hide_bystander.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"

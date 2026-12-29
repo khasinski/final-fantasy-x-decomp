@@ -1,4 +1,4 @@
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern EgoChr g_ego_chrs[2];
 

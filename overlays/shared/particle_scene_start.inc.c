@@ -1,4 +1,4 @@
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "model_particle_scene.h"
 #include "ffx/oef2.h"
 

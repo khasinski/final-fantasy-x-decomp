@@ -332,7 +332,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_base_init_character_position.c",
+    "src": "../../shared/ego/math/base_character_position_init.c",
     "containers": [
       9048,
       9049,
@@ -457,7 +457,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_base_update_character_position.c",
+    "src": "../../shared/ego/math/base_character_position_update.c",
     "containers": [
       9048,
       9049,

@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "ffx/op_debug.h"
 
 /* F7 TU rank 5: ray / sphere intersection, direction angles and an orbit solver. Compiled

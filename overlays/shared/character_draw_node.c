@@ -1,5 +1,5 @@
 #include "draw_character.h"
-#include "ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_chr_draw_class; /* EgoChrDraw */
 

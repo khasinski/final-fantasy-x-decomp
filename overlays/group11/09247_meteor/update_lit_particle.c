@@ -1,11 +1,11 @@
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "particle_node.h"
 #include "vu0.h"
 
 #include "shared/resident_api.h"
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "shared/vu0_overlay.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[16];
 extern float g_pppWorldViewMatrix[16];

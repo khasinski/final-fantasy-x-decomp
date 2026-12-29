@@ -1,7 +1,7 @@
 #ifndef OVL_09120_EXTERNS_H
 #define OVL_09120_EXTERNS_H
 
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Shared extern declarations for overlay container 09120. */
 extern EgoStdMat g_root_mat;

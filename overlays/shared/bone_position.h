@@ -1,7 +1,7 @@
 #ifndef OVL_09386_EGO_BONE_POS_H
 #define OVL_09386_EGO_BONE_POS_H
 
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 struct Chr;
 

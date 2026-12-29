@@ -1,7 +1,7 @@
 #ifndef FFX_09115_SCRIPT_H
 #define FFX_09115_SCRIPT_H
 
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 typedef struct OrbitNode {
     EgoNode node;

@@ -1,4 +1,4 @@
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 void rcefMainKickPar(RcefMainCtx *, RcefObj *, int, int);
 extern int g_cast_done;
 extern int g_target_hit_flags[];

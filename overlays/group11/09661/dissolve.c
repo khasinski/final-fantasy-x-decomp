@@ -7,7 +7,7 @@
  * Shared vector/matrix, particle scene, and timed callback helpers.
  */
 #include "ffx/oef2.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/looping_particle.h"
 
 #include "shared/resident_api.h"

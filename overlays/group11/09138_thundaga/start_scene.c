@@ -3,7 +3,7 @@
  * thundaga_task starts a second part together with the damage, after 1 second (1.3 if it flies), at 1.9 a third part
  * 50 units above the first one, and at 2 seconds brings the map light back. The underwater version is 09139. */
 
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "scene_globals.h"
 
 typedef struct {

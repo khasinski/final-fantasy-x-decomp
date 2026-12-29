@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ffx/types.h"
-#include "shared/opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 
 struct OpD07A0Out;
 extern void op_oef2_tex0_get(void *a0, s16 id, struct OpD07A0Out *out);

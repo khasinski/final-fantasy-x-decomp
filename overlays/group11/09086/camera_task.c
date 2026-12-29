@@ -1,6 +1,6 @@
 #include "ffx/oef2.h"
 #include "camera.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/resident_api.h"
 #include "scene_globals.h"
 

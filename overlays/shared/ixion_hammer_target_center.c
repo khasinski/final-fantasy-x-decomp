@@ -1,4 +1,4 @@
-#include "ego_camera_scene.h"
+#include "shared/ego/camera/camera_scene.h"
 #include "resident_api.h"
 
 void EgoTgts_get_center(IxionGroupCenter *a)

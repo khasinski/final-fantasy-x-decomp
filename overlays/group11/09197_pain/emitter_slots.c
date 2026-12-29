@@ -1,5 +1,5 @@
-#include "shared/ego_ring_reserve.inc"
-#include "shared/ego_ring_consume.h"
+#include "shared/ego/node/ring_reserve.inc"
+#include "shared/ego/node/ring_consume.h"
 
 void EgoAncBld_reserve(EgoReservation *a)
 {

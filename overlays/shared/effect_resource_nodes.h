@@ -1,8 +1,8 @@
 #ifndef FFX_EFFECT_RESOURCE_NODES_H
 #define FFX_EFFECT_RESOURCE_NODES_H
 
-#include "ego_runtime.h"
-#include "transform_node_init.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/transform_node_init.h"
 
 struct Oef2Hdr;
 

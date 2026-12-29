@@ -416,7 +416,7 @@
     ]
   },
   {
-    "src": "../../shared/visit_vector.c",
+    "src": "../../shared/ego/math/vector_visit.c",
     "containers": [
       9114,
       9115,
@@ -1029,7 +1029,7 @@
     ]
   },
   {
-    "src": "../../shared/add_arc_point.c",
+    "src": "../../shared/ego/arc_point_add.c",
     "containers": [
       9114,
       9190,
@@ -1408,7 +1408,7 @@
     ]
   },
   {
-    "src": "../../shared/visit_integer_vector.c",
+    "src": "../../shared/ego/math/integer_vector_visit.c",
     "containers": [
       9114,
       9115,
@@ -1802,7 +1802,7 @@
     ]
   },
   {
-    "src": "../../shared/pop_ring.c",
+    "src": "../../shared/task/timed/pop_ring.c",
     "containers": [
       9086,
       9114,
@@ -1884,7 +1884,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_multiply_matrix.c",
+    "src": "../../shared/ego/math/matrix_multiply.c",
     "containers": [
       9114,
       9199,
@@ -2412,7 +2412,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_update_camera.c",
+    "src": "../../shared/ego/camera/camera_update.c",
     "containers": [
       9114,
       9199,
@@ -2497,7 +2497,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_camera_sources.c",
+    "src": "../../shared/ego/camera/camera_sources.c",
     "containers": [
       9114,
       9199,
@@ -2659,7 +2659,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_init_camera.c",
+    "src": "../../shared/ego/camera_init.c",
     "containers": [
       9114,
       9199,
@@ -2854,7 +2854,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_camera_init_projected_blur.c",
+    "src": "../../shared/ego/camera/camera_projected_blur_init.c",
     "containers": [
       9114,
       9199,
@@ -2977,7 +2977,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_reserve_ring.c",
+    "src": "../../shared/ego/node/reserve_ring.c",
     "containers": [
       9114,
       9114,
@@ -3343,7 +3343,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/ego_ring_children.c",
+    "src": "../../shared/ego/node/ring_children.c",
     "containers": [
       9114,
       9194,

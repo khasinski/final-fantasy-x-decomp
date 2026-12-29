@@ -1,5 +1,5 @@
 #include "orbit.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern EgoTaskTag g_task_tag;
 extern EgoNode g_scene_root;

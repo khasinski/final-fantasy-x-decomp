@@ -2,8 +2,8 @@
  * and starts a first particle effect with sound at the target, waits for the motions of the target, then starts the
  * second effect with sound and brings the light back. At the end the target fades out until it is invisible.
  * banish_init in init.c starts the task. */
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/resident_api.h"
 
 typedef struct {
@@ -21,7 +21,7 @@ typedef struct {
     u8 pad35[11];
 } ChrAngle;
 
-/* The scene stores the character at 0x34; EgoChrScl of shared/ego_init.h has it at 0x40. */
+/* The scene stores the character at 0x34; EgoChrScl of shared/ego/task_and_control_init.h has it at 0x40. */
 typedef struct {
     EgoVec base;
     u8 pad30[4];

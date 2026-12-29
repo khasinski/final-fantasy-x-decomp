@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* F2 TU rank 51: positional sound emitter node (node visit). Compiled with -O0. */
 

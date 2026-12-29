@@ -252,7 +252,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_multi_init.c",
+    "src": "../../shared/ego/heap_1m_init.c",
     "containers": [
       9662,
       9455,

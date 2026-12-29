@@ -1,5 +1,5 @@
 #include "ego_mul_vec.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 
 extern void EgoVec_visit(EgoShortVisit *visit);
 

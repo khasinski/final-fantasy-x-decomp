@@ -1,7 +1,7 @@
 /* Shared 09217/09190 scene node update A (264 B; 09217 @ 0x01B0A3A8). */
 
-#include "ego_th.h"
-#include "ego_node_visit.h"
+#include "shared/ego/th.h"
+#include "shared/ego/node/node_visit.h"
 
 void EgoThTgt_visit_with_aux(EgoIter *ctx)
 {

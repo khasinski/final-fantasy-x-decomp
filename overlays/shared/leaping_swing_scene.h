@@ -1,9 +1,9 @@
 #ifndef OVL_09316_SCENE_H
 #define OVL_09316_SCENE_H
 
-#include "ego_chrs.h"
-#include "ego_runtime.h"
-#include "ego_short_visit.h"
+#include "shared/ego/character/chrs.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/node/short_visit.h"
 
 typedef struct LeapingSwingDelayWork {
     EgoTask task;               /* 0x00 */

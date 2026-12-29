@@ -3,7 +3,7 @@
  * of four fire bursts around the target within half a second (burst.c); the third one applies the damage.
  * With the last hit the caster plays its end motion. */
 #include "burst.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/resident_api.h"
 
 /* Spreads the hits over the targets, each with the probability of its share of the hits that are left. */

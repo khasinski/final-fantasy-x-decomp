@@ -123,7 +123,7 @@
     ]
   },
   {
-    "src": "../../shared/seed_start_task.c",
+    "src": "../../shared/ego/task/frame_clear_task_start.c",
     "containers": [
       9222,
       9223,

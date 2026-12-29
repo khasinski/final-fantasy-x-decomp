@@ -1,5 +1,5 @@
 /* Shared P6 -O0 helper: light fade init (hash dbac5b, 312B). */
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "model_light_fade.h"
 
 #include "resident_api.h"

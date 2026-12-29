@@ -1,6 +1,6 @@
 #ifndef OVL_09247_EXTERNS_H
 #define OVL_09247_EXTERNS_H
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Shared extern declarations for overlay container 09247. */
 extern EgoTaskTag g_task_tag;

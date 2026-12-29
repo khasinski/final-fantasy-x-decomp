@@ -1,8 +1,8 @@
 #ifndef FFX_TRANSFORM_COPY_H
 #define FFX_TRANSFORM_COPY_H
 
-#include "ego_attach.h"
-#include "ego_runtime.h"
+#include "shared/ego/node/attach.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Attach a transform to the scene and copy three matrices and scale. */
 typedef struct {

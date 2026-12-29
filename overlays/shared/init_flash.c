@@ -1,5 +1,5 @@
 #include "color_transition.h"
-#include "ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 /* The constructor writes a halfword at 0x5E. The visitor reads only the mode byte. */
 typedef struct {

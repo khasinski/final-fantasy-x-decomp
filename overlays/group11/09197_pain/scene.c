@@ -2,8 +2,8 @@
  * screen blur in front of a slightly dimmed background; particles start at 2.2 seconds. After 5 seconds the
  * background goes almost black and sprites fly out from the caster. At 5.2 seconds a second particle effect appears
  * on the first target, damage goes to all targets and the background comes back. The task ends with the motion. */
-#include "shared/ego_objects.h"
-#include "shared/ego_look_ang.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/math/look_ang.h"
 #include "anchor_emitter.h"
 #include "ambient_light.h"
 #include "shared/resident_api.h"

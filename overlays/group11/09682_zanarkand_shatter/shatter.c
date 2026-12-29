@@ -1,7 +1,7 @@
 #include "shared/effect_types.h"
 /* 09682 spawn helper & wrapper (144 B, 2 funcs). */
 
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_spawn.h"
 #include "vu0.h"
 

@@ -47,7 +47,7 @@ class EffectNames(unittest.TestCase):
             if old != new:
                 self.assertFalse((names.ROOT / old).exists(), old)
             if int(row["effects"]) > 1:
-                self.assertTrue(new.startswith("overlays/shared/"), new)
+                self.assertTrue(new.startswith(("overlays/shared/", "overlays/group11/", "overlays/families/")), new)
             self.assertEqual(Path(old).suffixes, Path(new).suffixes)
             self.assertNotIn("ovl_", Path(new).name)
             for path in names.source_names(row):
@@ -76,7 +76,7 @@ class EffectNames(unittest.TestCase):
     def test_lookup(self):
         with redirect_stdout(StringIO()) as out:
             self.assertTrue(names.lookup("ovl_09224_0c48.c", self.sources))
-            self.assertTrue(names.lookup("shared/opus_start_script.inc.c", self.sources))
+            self.assertTrue(names.lookup("shared/script/opus/script_start.inc.c", self.sources))
             self.assertTrue(names.lookup("09118", self.sources))
             self.assertFalse(names.lookup("not_a_source.c", self.sources))
         self.assertIn("09224_water_spurt/trail_and_impact.c", out.getvalue())

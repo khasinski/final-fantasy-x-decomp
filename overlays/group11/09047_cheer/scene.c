@@ -5,9 +5,9 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09047
  * .text: 0x01B02BE8..0x01B02F34 (1 function).
  */
-#include "shared/ego_character_group.h"
-#include "shared/ego_init.h"
-#include "shared/ego_scene_globals.h"
+#include "shared/ego/character/character_group.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/scene_globals.h"
 
 extern EgoVec g_root_pos;
 extern EgoIVec g_root_rot;

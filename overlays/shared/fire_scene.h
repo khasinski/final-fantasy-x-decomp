@@ -1,7 +1,7 @@
 #ifndef FFX_FIRE_BURST_SCENE_H
 #define FFX_FIRE_BURST_SCENE_H
 
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Four bursts share the starting position sampled from the target. */
 typedef struct {

@@ -13,7 +13,7 @@ Run these commands from the repository root. They need no disc image.
 ```sh
 python3 -m tools.effect_names 09118
 python3 -m tools.effect_names ovl_09224_0c48.c
-python3 -m tools.effect_names shared/opus_start_script.inc.c
+python3 -m tools.effect_names shared/script/opus/script_start.inc.c
 python3 -m tools.effect_names --check
 ```
 
@@ -84,7 +84,7 @@ preprocessor branch is inactive.
 **1,467 files** serve more than one effect. The map puts all of them under
 `overlays/shared/`, including 949 ordinary C files. The directory
 contains 1,503 files in total. For example,
-[opus_start_script.inc.c](../overlays/shared/opus_start_script.inc.c)
+[script_start.inc.c](../overlays/shared/script/opus/script_start.inc.c)
 reaches 120 effects and [point_distance.c](../overlays/shared/point_distance.c)
 reaches 159. Shared functions retain separate units for separate compiler
 options or implementations. Keep the Opus runtime and its wrappers, the

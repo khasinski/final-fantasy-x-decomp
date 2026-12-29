@@ -1,5 +1,5 @@
-#include "ego_th.h"
-#include "ego_attach.h"
+#include "shared/ego/th.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_th_tgt_class; /* EgoThTgt */
 

@@ -49,7 +49,7 @@
     }
   },
   {
-    "src": "../../shared/ego_clear_cleanup.c",
+    "src": "../../shared/ego/cleanup_clear.c",
     "containers": [
       9489,
       9190

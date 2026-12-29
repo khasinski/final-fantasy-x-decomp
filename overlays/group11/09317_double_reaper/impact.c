@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoStdMat g_root_mat;

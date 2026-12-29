@@ -1,5 +1,5 @@
 #include "bone_position.h"
-#include "ego_api.h"
+#include "shared/ego/api.h"
 #include "resident_api.h"
 
 void EgoBonePos_visit(EgoBonePosVisitMsg *msg) {

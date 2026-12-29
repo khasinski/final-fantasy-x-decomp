@@ -1,8 +1,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09405
  * .text: 0x01B00D00..0x01B01AD8 (12 functions).
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
 #include "shared/vu0_overlay.h"
 

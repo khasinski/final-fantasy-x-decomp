@@ -1,4 +1,4 @@
-#include "ego_ring.h"
+#include "shared/ego/node/ring.h"
 
 extern EgoClass g_ego_vec_stk_class; /* EgoVecStk */
 

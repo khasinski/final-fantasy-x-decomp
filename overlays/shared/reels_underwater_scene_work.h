@@ -3,7 +3,7 @@
 
 #include "color_track.h"
 #include "effect_types.h"
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "trail_flight.h"
 
 typedef struct {

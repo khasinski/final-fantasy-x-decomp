@@ -1,6 +1,6 @@
 /* Draw a fading trail of rotating sprites along the sixteen most recent source positions. */
 #include "attack_objects.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "vu0.h"
 #include "shared/resident_api.h"
 #include "shared/vu0_overlay.h"

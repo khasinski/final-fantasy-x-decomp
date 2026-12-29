@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/callback_stubs.c",
+    "src": "../../shared/task/callback/callback_stubs.c",
     "containers": [
       9713,
       9730

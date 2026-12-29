@@ -1,5 +1,5 @@
-#include "shared/ego_runtime.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/node/attach.h"
 
 typedef struct MeshData20968 MeshData20968;
 

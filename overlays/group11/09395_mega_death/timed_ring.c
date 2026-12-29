@@ -2,4 +2,4 @@
 #define TT_RING_FN_UPDATE timed_effect_ring_update
 #define TT_RING_FN_END timed_effect_ring_end_quiet
 
-#include "shared/timed_effect_ring.inc.c"
+#include "shared/task/timed/timed_effect_ring.inc.c"

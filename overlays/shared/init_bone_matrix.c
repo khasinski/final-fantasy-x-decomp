@@ -1,5 +1,5 @@
-#include "ego_init.h"
-#include "transform_node_init.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/transform_node_init.h"
 
 extern void EgoMat_init_base(void *);
 extern void ego_stub_return_arg(void *);

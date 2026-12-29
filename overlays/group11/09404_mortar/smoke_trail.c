@@ -3,8 +3,8 @@
  * and the damage to all targets follow. This file has the smoke, the explosion and rcef_ovl_init, which starts the
  * sequence of rcef tasks in scene.c. */
 /* EE Battle-Effect Overlay: group 0x11, file 09404 (part 2: 0x01B01048..0x01B012A8, 4 functions) */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
 
 extern int g_particle_prop_ops_tbl[];

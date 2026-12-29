@@ -3,12 +3,12 @@
  * particles start there and the damage is applied. Then the strands fade out and the task waits for the end of the
  * caster's motion. */
 #include "ffx/oef2.h"
-#include "shared/ego_character_group.h"
-#include "shared/ego_chr_pos2.h"
-#include "shared/ego_init.h"
-#include "shared/ego_th.h"
+#include "shared/ego/character/character_group.h"
+#include "shared/ego/math/chr_pos2.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/th.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 typedef struct {
     EgoTask task;

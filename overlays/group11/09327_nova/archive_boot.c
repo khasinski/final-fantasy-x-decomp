@@ -2,7 +2,7 @@
  * effect's OEF2 archive; this boot function resolves the archive, adds a second block of resource data to it and
  * gives the program to the Opus interpreter with room for 512 units. The other two files are the usual Opus runtime
  * for overlays: the per-frame calls and 64 particle slots that the program can use. */
-#include "shared/opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern Oef2Hdr D_01B0D5E0;
 extern u8 D_01C177B0[];
@@ -17,7 +17,7 @@ extern u8 D_01BA8EF0[];
 #define SHARED_S2 D_01B0D5E0
 #define SHARED_S3 D_01BA8EF0
 #define SHARED_S4 opus_ovl_init
-#include "shared/opus_start_script_with_bank.inc.c"
+#include "shared/script/opus/script_with_bank_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

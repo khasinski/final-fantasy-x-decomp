@@ -13,7 +13,7 @@ typedef union {
     u32 w[4];
 } Word;
 #include "textured_mesh_geometry.h"
-#include "opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 
 extern int sceGsSyncPath(int, int);
 extern void DEPTH_PARAMS(Vec, int *);

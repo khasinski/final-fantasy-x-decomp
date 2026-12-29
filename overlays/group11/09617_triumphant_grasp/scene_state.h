@@ -1,7 +1,7 @@
 #ifndef OVL_09617_EXTERNS_H
 #define OVL_09617_EXTERNS_H
 
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Shared extern declarations for overlay container 09617. */
 extern struct Oef2Hdr *g_effect_oef2;

@@ -4,11 +4,11 @@
 #include "ffx/model_draw_types.h"
 #include "ffx/mdc_model.h"
 #include "ffx/oef2.h"
-#include "shared/ego_runtime.h"
-#include "shared/ego_init.h"
-#include "shared/scene_translation.h"
-#include "shared/ego_attach.h"
-#include "shared/ego_node_visit.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/task/scene_translation.h"
+#include "shared/ego/node/attach.h"
+#include "shared/ego/node/node_visit.h"
 
 typedef struct {
     EgoNode node;

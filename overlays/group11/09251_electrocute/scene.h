@@ -2,9 +2,9 @@
 #define FFX_09251_ELECTROCUTE_H
 
 #include "ffx/oef2.h"
-#include "shared/ego_character_group.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_chr_pos2.h"
+#include "shared/ego/character/character_group.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/math/chr_pos2.h"
 
 typedef struct {
     EgoTask task;

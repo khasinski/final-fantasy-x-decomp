@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "shared/resident_api.h"
 
 extern void EgoRing_get_spans(PointSpans *);

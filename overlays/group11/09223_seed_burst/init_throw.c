@@ -1,8 +1,8 @@
 #include "common.h"
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "shared/resident_api.h"
 #include "shared/effect_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 extern s32 ego_solve_arc_intercept(s32, float, float, float, float, float *, float *);
 

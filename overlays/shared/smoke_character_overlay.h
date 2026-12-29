@@ -2,7 +2,7 @@
 #define OVL_09341_EGO_CHR_OVR_H
 
 #include "effect_character.h"
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "ffx/oef2.h"
 
 /* EgoChrOvr (fog layout, 09341 / 09470): draws a second pass with a height-fog texture. */

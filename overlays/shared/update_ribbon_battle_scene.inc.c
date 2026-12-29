@@ -33,8 +33,8 @@ extern void EgoChr_restore_thunk(void *) __asm__(SYM_closeSecond);
 extern void EgoListItm_unlink(void *) __asm__(SYM_closeOwner);
 
 #include "vu0_overlay.h"
-#include "ego_objects.h"
-#include "ego_trail.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/trail.h"
 #include "ffx/oef2.h"
 
 enum { ANIMA_RINGS = 4, ANIMA_BURSTS = 8 };

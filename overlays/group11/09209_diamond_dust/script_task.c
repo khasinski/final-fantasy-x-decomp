@@ -1,9 +1,9 @@
 #include "vu0.h"
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/diamond_dust_scene.h"
 #include "shared/effect_api.h"
-#include "shared/scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 extern DiamondDustScene *g_scene_work;
 extern P8Motion g_caster_motion_seq;

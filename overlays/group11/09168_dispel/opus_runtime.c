@@ -3,7 +3,7 @@
  * in three phases per frame. The other functions start, run and free the program's particle parts, up to 64 at a
  * time. */
 #include "ffx/particle_step.h"
-#include "shared/opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 #include "ffx/op_debug.h"
 #include "shared/part_bindings.h"
 
@@ -28,7 +28,7 @@ void opus_ovl_part_reset_all(int a);
 #define SHARED_S2 g_particle_slot_keys
 #define SHARED_S3 g_particle_cfgs
 #define SHARED_S4 g_particle_heap_mgr
-#include "shared/opus_pool_init.inc.c"
+#include "shared/script/opus/pool_init.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -55,13 +55,13 @@ void opus_ovl_callback08_stub(void)
 #define SHARED_FN opus_ovl_run_before
 #define SHARED_S1 OpDebugPrintf
 #define SHARED_S2 D_01B0A4A0
-#include "shared/opus_run_before.inc.c"
+#include "shared/script/opus/before_run.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
 
 #define SHARED_FN opus_ovl_run_after
-#include "shared/opus_run_after.inc.c"
+#include "shared/script/opus/after_run.inc.c"
 #undef SHARED_FN
 
 void opus_ovl_callback3c_stub(void)
@@ -90,7 +90,7 @@ void opus_ovl_run_post(void)
 #define SHARED_S3 OpDebugPrintf
 #define SHARED_S4 D_01B0A4D0
 #define SHARED_S5 g_particle_slots
-#include "shared/opus_particle_start.inc.c"
+#include "shared/script/opus/particle_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -101,7 +101,7 @@ void opus_ovl_run_post(void)
 #define SHARED_FN opus_ovl_part_run
 #define SHARED_S1 g_particle_heap_mgr
 #define SHARED_S2 g_particle_slot_keys
-#include "shared/opus_particle_update.inc.c"
+#include "shared/script/opus/particle_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -219,10 +219,10 @@ int opus_ovl_part_find_cfg(void *target)
 #define SHARED_S1 D_01B7DD30
 #define SHARED_S2 D_01B0D720
 #define SHARED_S3 opus_ovl_init
-#include "shared/opus_start_script.inc.c"
+#include "shared/script/opus/script_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
 #undef SHARED_S3
 
-#include "shared/opus_particle_slot_init.inc.c"
+#include "shared/script/opus/particle_slot_init.inc.c"

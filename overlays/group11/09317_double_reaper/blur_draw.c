@@ -1,7 +1,7 @@
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "shared/blur_pkt.h"
 #include "shared/resident_api.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "scene.h"
 
 extern u8 *g_ego_packet_ptr;

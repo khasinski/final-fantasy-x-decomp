@@ -3,7 +3,7 @@
 #include "particle_node.h"
 
 #include "shared/resident_api.h"
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "shared/vu0_overlay.h"
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[16];

@@ -1,9 +1,9 @@
 #include "shared/camera_types.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 #include "shared/resident_api.h"
 #include "shared/vu0_overlay.h"
 
-/* Arguments of EgoCam_init_no_pause, see shared/ego_camera.h. */
+/* Arguments of EgoCam_init_no_pause, see shared/ego/camera/camera.h. */
 typedef struct {
     EgoCam *cam;
     EgoNode *parent;

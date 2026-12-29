@@ -3,9 +3,9 @@
  * particles and its damage when this direction passes it, so the order of the hits depends on where the targets
  * stand. When all are hit and the motion is over, the task ends itself. */
 #include "ffx/oef2.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 typedef float Vector[4];
 typedef struct {

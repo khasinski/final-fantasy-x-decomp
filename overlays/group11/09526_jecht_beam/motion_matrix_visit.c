@@ -1,5 +1,5 @@
 #include "beam.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "shared/resident_api.h"
 
 extern void sceVu0InterVector(void *, void *, void *, float);

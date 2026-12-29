@@ -5,7 +5,7 @@
 struct Oef2Hdr;
 #include "shared/heave_scene.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;

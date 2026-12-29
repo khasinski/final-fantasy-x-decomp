@@ -1,10 +1,10 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09141 (shared by 8 P6 overlays)
  * .text: 0x01B019E8..0x01B01BC4 (1 function, 476B).
  */
-#include "ego_targets_init.h"
+#include "shared/ego/character/targets_init.h"
 #include "particle_config.h"
 #include "particle_runtime.h"
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "resident_api.h"
 
 extern void *g_packet_buf_start;

@@ -81,7 +81,7 @@
     }
   },
   {
-    "src": "../../shared/opus_empty_callback.c",
+    "src": "../../shared/script/opus/empty_callback.c",
     "containers": [
       9198,
       9214,

@@ -1,7 +1,7 @@
 #ifndef OVL_09556_EXTERNS_H
 #define OVL_09556_EXTERNS_H
 
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Shared extern declarations for overlay container 09556. */
 extern EgoStdMat g_root_mat;            /* identity transform */

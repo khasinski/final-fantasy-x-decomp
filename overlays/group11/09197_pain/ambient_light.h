@@ -1,7 +1,7 @@
 #ifndef OVL_09197_BG_AMBIENT_H
 #define OVL_09197_BG_AMBIENT_H
 
-#include "shared/ego_node.h"
+#include "shared/ego/node/node.h"
 
 /* Background ambient color offset node (EgoBgAmb) in 09197 (Pain). */
 typedef struct EgoBgAmb {

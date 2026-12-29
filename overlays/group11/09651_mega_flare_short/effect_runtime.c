@@ -27,4 +27,4 @@
 #define V6_RT0_FN_NOOP3 func_01B01500
 #define V6_RT0_FN_FIND_CFG opus_ovl_part_find_cfg
 
-#include "shared/opus_runtime.inc.c"
+#include "shared/script/opus/runtime.inc.c"

@@ -2,7 +2,7 @@
  * for cameras and sounds. First particles start at the weapon of the first target and a warp grid covers the screen;
  * then the scene shows battle character 0x1E, which belongs to Yojimbo, a loaded prop model, and at last the caster,
  * hidden until then. The other files are the steps that the scene script calls. */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_config.h"
 #include "shared/resident_api.h"
 #include "shared/yojimbo_scene.h"

@@ -1,5 +1,5 @@
-#include "ego_attach.h"
-#include "ego_screen_blur.h"
+#include "shared/ego/node/attach.h"
+#include "shared/ego/camera/screen_blur.h"
 
 void EgdBlur_init(EgdBlurInit *init)
 {

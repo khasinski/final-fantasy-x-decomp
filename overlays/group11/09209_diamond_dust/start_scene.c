@@ -3,7 +3,7 @@
  * camera and the sounds. One task runs both scripts every frame, a second one updates the particles and ends the
  * effect. The targets turn blue and slow down, and take damage shortly after the shatter. */
 #include "shared/particle_config.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "shared/effect_api.h"
 

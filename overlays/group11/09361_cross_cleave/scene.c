@@ -6,11 +6,11 @@
  * .text: 0x01B02908..0x01B03378 (1 function, 2668B).
  */
 #include "ffx/oef2.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/model_light_fade.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/api.h"
+#include "shared/ego/objects.h"
 
 typedef struct {
     EgoTask task;           /* 0x00 */

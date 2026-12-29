@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/opus_runtime.c",
+    "src": "../../shared/script/opus/runtime.c",
     "containers": [
       9065,
       9066,
@@ -2365,7 +2365,7 @@
     ]
   },
   {
-    "src": "../../shared/opus_hooked_map_texture_command.c",
+    "src": "../../shared/script/opus/hooked_map_texture_command.c",
     "containers": [
       9065,
       9066,
@@ -3280,7 +3280,7 @@
     ]
   },
   {
-    "src": "../../shared/scanline_command.c",
+    "src": "../../shared/script/opus/scanline_command.c",
     "cflags": [
       "-O2",
       "-Btools/cc/ee-as-delay/",
@@ -6838,7 +6838,7 @@
     ]
   },
   {
-    "src": "../../shared/bound_particle_command.c",
+    "src": "../../shared/script/opus/bound_particle_command.c",
     "containers": [
       9044,
       9065,
@@ -8034,7 +8034,7 @@
     ]
   },
   {
-    "src": "../../shared/edge_command.c",
+    "src": "../../shared/script/opus/edge_command.c",
     "containers": [
       9044,
       9065,
@@ -10295,7 +10295,7 @@
     ]
   },
   {
-    "src": "../../shared/opus_hooked_init_shards.c",
+    "src": "../../shared/script/opus/hooked_shards_init.c",
     "containers": [
       9065,
       9066,
@@ -12133,7 +12133,7 @@
     ]
   },
   {
-    "src": "../../shared/opus_hooked_draw_shards.c",
+    "src": "../../shared/script/opus/hooked_shards_draw.c",
     "containers": [
       9065,
       9066,
@@ -13052,7 +13052,7 @@
     ]
   },
   {
-    "src": "../../shared/opus_hooked_draw_dissolve_fog.c",
+    "src": "../../shared/script/opus/hooked_dissolve_fog_draw.c",
     "containers": [
       9065,
       9066,

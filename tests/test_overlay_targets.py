@@ -113,7 +113,7 @@ class OverlayLink(unittest.TestCase):
 
     def test_library_selection_is_per_effect(self):
         ray = {"src": "overlays/shared/trajectory_math.c"}
-        pool = {"src": "overlays/shared/effect_list_pool.c"}
+        pool = {"src": "overlays/shared/task/effect_list_pool.c"}
         self.assertEqual(ov.variant("jp", 178, ray), "")
         self.assertEqual(ov.variant("jp", 3, ray), "jpeffect")
         self.assertEqual(ov.variant("sep28", 691, pool), "")
@@ -126,13 +126,13 @@ class OverlayLink(unittest.TestCase):
             self.assertEqual(version(key, 390, "09434_spiral_cut__afterimage"), "early")
             self.assertEqual(version(key, 662, "09706__vram_swap"), "earlytitle")
             self.assertEqual(version(key, 662, "09706__logo_start"), "title")
-            self.assertEqual(version(key, 429, "shared__timed_ready"), "")
+            self.assertEqual(version(key, 429, "shared__task__timed__timed_ready"), "")
         for key in ("pal", "intl", "jp-intl"):
             self.assertEqual(version(key, 565, "shared__reel_spin"), "")
         self.assertEqual(version("jp", 9, "shared__reset_cloth"), "cloth")
         self.assertEqual(version("jp", 162, "shared__reset_cloth"), "")
-        self.assertEqual(version("jp", 3, "shared__ego_multiply_matrix_o0"), "jpeffect")
-        self.assertEqual(version("pal", 3, "shared__ego_multiply_matrix_o0"), "")
+        self.assertEqual(version("jp", 3, "shared__ego__math__matrix_multiply_o0"), "jpeffect")
+        self.assertEqual(version("pal", 3, "shared__ego__math__matrix_multiply_o0"), "")
 
     def test_signed_carry_and_multiple_highs(self):
         raw = words(0x3c020000, 0x3c030000, 0x24420008, 0x0c000001, 12)

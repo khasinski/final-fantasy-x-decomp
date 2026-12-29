@@ -1,7 +1,7 @@
 #ifndef OVL_09345_EXTERNS_H
 #define OVL_09345_EXTERNS_H
 
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 
 /* Shared extern declarations for overlay container 09345. */
 extern void rcefSetChrDirTarget2(int, int, int, int);

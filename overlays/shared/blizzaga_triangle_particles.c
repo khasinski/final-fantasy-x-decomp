@@ -1,5 +1,5 @@
 /* Shared 09136-family update step (136 B, PI/20). */
-#include "task_transition.h"
+#include "shared/task/task_transition.h"
 
 extern int g_screen_fade_in_remaining;
 extern void *g_env_tri_packet_buf;

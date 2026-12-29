@@ -1,4 +1,4 @@
-#include "shared/ego_paired_beams.h"
+#include "shared/ego/paired_beams.h"
 #include "scene_state.h"
 
 void power_wave_caster_motion_task(EgoTaskCall *);

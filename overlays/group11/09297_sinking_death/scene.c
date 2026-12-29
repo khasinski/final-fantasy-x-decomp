@@ -3,9 +3,9 @@
  * points, the sinking, the sounds, the camera views and a screen shake at their times. */
 #include "shared/effect_camera.h"
 #include "shared/particle_shake.h"
-#include "shared/task_transition.h"
+#include "shared/task/task_transition.h"
 #include "shared/character_path.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_config.h"
 #include "vu0.h"
 #include "shared/resident_api.h"

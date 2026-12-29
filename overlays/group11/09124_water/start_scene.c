@@ -1,7 +1,7 @@
 /* Effect 09124 (Water): starts the scene on the first target. A flying target gets one particle effect at the point
  * where it is aimed at; a target on the ground gets another one on the ground below. Two sounds play, and a task
  * deals the damage after 0.5 seconds. */
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/elemental_spell.h"
 #include "scene_globals.h"
 

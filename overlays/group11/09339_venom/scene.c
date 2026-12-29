@@ -4,8 +4,8 @@
  * moves a second time. */
 #include "common.h"
 #include "shared/resident_api.h"
-#include "shared/ego_init.h"
-#include "shared/ego_paired_beams.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/paired_beams.h"
 
 typedef struct {
     EgoTask task;

@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09125 (shared by 9124, 9125)
  * .text: 0x01B01298..0x01B01314 (1 function, 124B).
  */
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "elemental_spell.h"
 #include "resident_api.h"
 

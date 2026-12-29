@@ -1,5 +1,5 @@
 #include "common.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "vu0.h"
 
 #include "shared/resident_api.h"

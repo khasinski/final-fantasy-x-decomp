@@ -2,7 +2,7 @@
  * .text: 0x01B078E0..0x01B079C0 (1 function, 224B).
  */
 #include "common.h"
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 typedef struct {
     EgoChrScl *p;       /* 0x00 */

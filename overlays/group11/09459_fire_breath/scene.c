@@ -5,8 +5,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09459
  * Load base: 0x01B00000, .text: 0x01B00490..0x01B011A8 (26 functions)
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
 #include "shared/vu0_overlay.h"
 
@@ -331,4 +331,4 @@ void fire_breath_target_impact_par_se1(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ fire_breath_seq_init_wait_cue
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

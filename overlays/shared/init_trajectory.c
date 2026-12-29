@@ -1,6 +1,6 @@
 #include "ego_trw_gd_hit.h"
 #include "effect_api.h"
-#include "ego_api.h"
+#include "shared/ego/api.h"
 
 typedef struct {
     float f00;

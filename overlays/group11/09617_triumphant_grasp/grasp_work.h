@@ -2,8 +2,8 @@
 #define OVL_09617_TRIUMPHANT_GRASP_H
 
 #include "shared/effect_character.h"
-#include "shared/ego_init.h"
-#include "shared/ego_mov_mat.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/math/mov_mat.h"
 
 /* Triumphant Grasp: the objects of its scene. */
 

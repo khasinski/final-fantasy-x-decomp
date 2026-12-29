@@ -1030,7 +1030,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_list_pool.c",
+    "src": "../../shared/task/effect_list_pool.c",
     "containers": [
       9053,
       9054,
@@ -96827,7 +96827,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_success_stub.c",
+    "src": "../../shared/task/callback/effect_success_stub.c",
     "containers": [
       9053,
       9054,
@@ -138477,7 +138477,7 @@
     ]
   },
   {
-    "src": "../../shared/task_alloc.c",
+    "src": "../../shared/task/task_alloc.c",
     "containers": [
       9053,
       9054,
@@ -141433,7 +141433,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_task_queue.c",
+    "src": "../../shared/task/effect_task_queue.c",
     "containers": [
       9053,
       9054,
@@ -151076,7 +151076,7 @@
     ]
   },
   {
-    "src": "../../shared/delayed_termination.c",
+    "src": "../../shared/task/delayed_termination.c",
     "containers": [
       9053,
       9054,
@@ -159780,7 +159780,7 @@
     ]
   },
   {
-    "src": "../../shared/task_pool.c",
+    "src": "../../shared/task/task_pool.c",
     "containers": [
       9053,
       9054,
@@ -187924,7 +187924,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_run_tasks.c",
+    "src": "../../shared/task/effect_run_tasks.c",
     "containers": [
       9053,
       9054,

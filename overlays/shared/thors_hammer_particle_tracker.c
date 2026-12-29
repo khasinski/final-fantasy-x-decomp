@@ -1,7 +1,7 @@
 #define SAMPLE_PARTICLE_POSITION fn_01b0ed30
 #include "tracker_update.h"
-#include "ego_attach.h"
-#include "ego_children.h"
+#include "shared/ego/node/attach.h"
+#include "shared/ego/node/children.h"
 #include "group_position.h"
 
 extern EgoClass g_ego_grp_pos_class; /* EgoGrpPos */

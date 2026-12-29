@@ -1,5 +1,5 @@
 /* Debug spline point editor for 09142 (0x01B042B0..0x01B04480) and 09395 (0x01B055B8..0x01B05788). */
-#include "ego_node.h"
+#include "shared/ego/node/node.h"
 
 #include "resident_api.h"
 #include "resident_globals.h"

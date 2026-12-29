@@ -3,9 +3,9 @@
  * particles then start above the centre of the targets, followed by a white flash, the last particles and, 90 frames
  * later, the damage. At the end the hidden characters and the light come back. */
 #include "shared/color_transition.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_ofs_vec.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/math/ofs_vec.h"
+#include "shared/ego/character/tgts.h"
 #include "shared/model_light_fade.h"
 #include "shared/vector_ops.h"
 #include "shared/effect_targets.h"

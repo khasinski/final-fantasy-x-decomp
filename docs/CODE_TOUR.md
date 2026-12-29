@@ -14,7 +14,7 @@ around the end of the buffer.
 ## Scene traversal
 
 Sprite emitters and [particle trackers](../overlays/shared/tracker_update.h) share a
-[scene traversal routine](../overlays/shared/ego_node_visit.h). It walks the children of a [P6 node](../overlays/shared/ego_node.h)
+[scene traversal routine](../overlays/shared/ego/node/node_visit.h). It walks the children of a [P6 node](../overlays/shared/ego/node/node.h)
 from last to first, saving the previous sibling before each callback so the current child can detach safely.
 A matching visit mark skips the traversal and the subsequent emitter or tracker update.
 
@@ -61,7 +61,7 @@ successive cues in one tick until it reaches a wait or stop command.
 
 In [scene 09657](../overlays/shared/actor_controller.h), the controller tracks elapsed frames for both the
 scene and its current state. The [paired effect in 09693](../overlays/group11/09693_power_wave/side_effect.h) shares
-[actor and emitter types](../overlays/shared/ego_paired_effects.h) with scene 09622 but activates only the first emitter.
+[actor and emitter types](../overlays/shared/ego/paired_effects.h) with scene 09622 but activates only the first emitter.
 
 [Scene 09115](../overlays/group11/09115_aerospark/orbit.h) stores the origin and two axes of an orbit in
 `OrbitNode`. Its update command pairs that node with a point and an angle.

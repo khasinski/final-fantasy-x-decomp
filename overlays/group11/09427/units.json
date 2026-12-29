@@ -2778,7 +2778,7 @@
     ]
   },
   {
-    "src": "../../shared/script_motion.c",
+    "src": "../../shared/script/script_motion.c",
     "containers": [
       9206,
       9209,
@@ -3515,7 +3515,7 @@
     ]
   },
   {
-    "src": "../../shared/script_visibility.c",
+    "src": "../../shared/script/script_visibility.c",
     "containers": [
       9206,
       9209,
@@ -4414,7 +4414,7 @@
     ]
   },
   {
-    "src": "../../shared/effect_script_camera_tables.c",
+    "src": "../../shared/script/effect_script_camera_tables.c",
     "containers": [
       9206,
       9209,
@@ -5394,7 +5394,7 @@
     ]
   },
   {
-    "src": "../../shared/script_sound.c",
+    "src": "../../shared/script/script_sound.c",
     "containers": [
       9206,
       9209,
@@ -6455,7 +6455,7 @@
     ]
   },
   {
-    "src": "../../shared/script_target_bindings.c",
+    "src": "../../shared/script/script_target_bindings.c",
     "containers": [
       9206,
       9209,

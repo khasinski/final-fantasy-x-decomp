@@ -1,6 +1,6 @@
-#include "ego_power_character_overlay.h"
+#include "shared/ego/character/power_character_overlay.h"
 #include "resident_api.h"
-#include "ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 /* Arguments of EgoChrOvr_init, see ego_chr_ovr_init. */
 typedef struct {

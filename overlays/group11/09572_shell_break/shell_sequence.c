@@ -7,8 +7,8 @@
  * Effect scene: a shielding aura blinks on the target while its mesh alpha
  * pulses, then sparks burst upward and the target flashes twice.
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
@@ -158,4 +158,4 @@ void rcef_seq_reset_caster_and_finish(W3Task *task)
 
 #define RCEF_FIRST_SEQ broken_shell_seq_init_wait_cue
 #define RCEF_PAR_HEAP_SIZE 0xC0000
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

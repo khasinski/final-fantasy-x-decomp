@@ -4512,7 +4512,7 @@
     ]
   },
   {
-    "src": "../../shared/update_tasks.c",
+    "src": "../../shared/task/tasks_update.c",
     "containers": [
       9062,
       9063,

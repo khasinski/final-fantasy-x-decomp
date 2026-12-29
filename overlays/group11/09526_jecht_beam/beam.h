@@ -1,7 +1,7 @@
 #ifndef FFX_09526_JECHT_BEAM_H
 #define FFX_09526_JECHT_BEAM_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Matrix that spans two points, see EgoMovMat_init. */
 typedef struct BeamSpan {

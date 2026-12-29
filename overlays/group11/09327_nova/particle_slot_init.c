@@ -1,1 +1,1 @@
-#include "shared/opus_particle_slot_init.inc.c"
+#include "shared/script/opus/particle_slot_init.inc.c"

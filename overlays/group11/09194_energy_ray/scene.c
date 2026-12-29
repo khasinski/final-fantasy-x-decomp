@@ -2,7 +2,7 @@
  * after 1.75 seconds and fires after 4.5 seconds. The beam sweeps along a line across the targets; up to ten hit
  * particles follow it (beam_damage.c), and from the sixth step on the damage is applied. The camera has its
  * own task in camera_task.c. 09647 is the short version. */
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 #include "shared/resident_api.h"
 #include "shared/aeon_attack_scene_globals.h"

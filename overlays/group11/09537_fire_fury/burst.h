@@ -1,7 +1,7 @@
 #ifndef OVL_09537_FIRE_FURY_H
 #define OVL_09537_FIRE_FURY_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Fire Fury: four explosions around the target, one after the other. */
 typedef struct FireFuryBurst {

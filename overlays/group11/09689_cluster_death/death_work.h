@@ -2,7 +2,7 @@
 #define OVL_09689_DEATH_SCENE_H
 
 #include "shared/effect_character.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/sprite_animation.h"
 
 /* The parts of the boss death scene. Every part starts with the task that updates it. */

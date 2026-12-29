@@ -2,7 +2,7 @@
  * The init here starts an effect script that shows both, waits for the end request and then ends the effect. The
  * request comes from the effect's end hook, which MsEffectForceFree calls only for this effect number (0x29F) instead
  * of freeing the overlay. Also used by 09757. */
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "particle_config.h"
 
 extern u8 g_ovl_buf[];

@@ -4,14 +4,14 @@
  * above and lands with a blur and a camera shake. Also used by 09643. */
 #include "particle_config.h"
 #include "motion_sequence.h"
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "effect_camera.h"
 #include "bahamut_summon_scene.h"
 
 #include "resident_api.h"
 #include "vector_ops.h"
 #include "effect_api.h"
-#include "scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];

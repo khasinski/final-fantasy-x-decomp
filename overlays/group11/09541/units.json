@@ -29,7 +29,7 @@
     ],
     "discovered_code_bytes": 188,
     "functions": 2,
-    "src": "../../shared/timed_ready_poll.c",
+    "src": "../../shared/task/timed/timed_ready_poll.c",
     "syms": {
       "g_cue_done": "0x01B003BC",
       "g_ready_sent": "0x01B003C0",
@@ -94,7 +94,7 @@
     ],
     "discovered_code_bytes": 16,
     "functions": 2,
-    "src": "../../shared/spatial_optional_callbacks.c",
+    "src": "../../shared/task/callback/spatial_optional_callbacks.c",
     "syms": {
       "g_cue_done": "0x01B003BC",
       "g_ready_sent": "0x01B003C0",

@@ -164,7 +164,7 @@
     ]
   },
   {
-    "src": "../../shared/update_scene.c",
+    "src": "../../shared/ego/scene_tick.c",
     "containers": [
       9199,
       9614,
@@ -405,7 +405,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_camera_roll.c",
+    "src": "../../shared/ego/camera/camera_roll.c",
     "containers": [
       9199,
       9208,

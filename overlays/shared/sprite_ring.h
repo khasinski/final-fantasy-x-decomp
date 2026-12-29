@@ -1,7 +1,7 @@
 #ifndef FFX_SPRITE_RING_H
 #define FFX_SPRITE_RING_H
 
-#include "ego_ring.h"
+#include "shared/ego/node/ring.h"
 #include "sprite_animation.h"
 
 typedef struct {

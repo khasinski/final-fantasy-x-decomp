@@ -2,7 +2,7 @@
  * ends it. First come air bubbles from Tidus and a distortion effect, then a shock and a ripple, then the roof with
  * smoke, two ripples and five splashes, and at last falling rocks with smoke. Except for the bubbles from Tidus, all
  * effects are at fixed places. No battle command uses it. */
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 
 #include "shared/resident_api.h"
 #include "shared/resident_globals.h"

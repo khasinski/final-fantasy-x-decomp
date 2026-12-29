@@ -1,5 +1,5 @@
 #include "effect_resource_nodes.h"
-#include "ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 
 void EgoThTgt_visit(EgoIter *visit)
 {

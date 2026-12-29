@@ -1,9 +1,9 @@
 struct Oef2Hdr;
-#include "shared/ego_camera.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/camera/camera.h"
+#include "shared/ego/objects.h"
 #include "shared/resident_api.h"
 
-#include "shared/ego_camera_scene.h"
+#include "shared/ego/camera/camera_scene.h"
 
 typedef struct {
     float matrix[4][4];

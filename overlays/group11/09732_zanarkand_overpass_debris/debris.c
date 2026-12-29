@@ -1,6 +1,6 @@
 #include "shared/animated_particle_slot.h"
 #include "shared/particle_config.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_spawn.h"
 #include "vu0.h"
 

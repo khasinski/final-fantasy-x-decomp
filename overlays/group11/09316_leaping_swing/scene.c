@@ -3,10 +3,10 @@
  * into the strike the damage is applied and a particle starts at the target; then it moves back to its place. Written
  * with the Ego object classes; the init in scene_init.c starts the task. */
 #include "shared/leaping_swing_scene.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
-#include "shared/ego_chr_pos2.h"
+#include "shared/ego/api.h"
+#include "shared/ego/math/chr_pos2.h"
 
 extern EgoStdMat g_root_mat;
 extern EgoNode g_scene_root;

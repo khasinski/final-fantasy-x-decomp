@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* F2 TU rank 180: destroy a EgoNdPart. Compiled with -O0. */
 

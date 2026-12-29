@@ -3,7 +3,7 @@
  * 09194. The beam sweeps along a line across the targets; up to ten hit particles follow it, and from the sixth step
  * on the damage is applied. The camera has its own task in camera_task.c. */
 #include "beam_work.h"
-#include "shared/scene_translation.h"
+#include "shared/task/scene_translation.h"
 #include "ffx/oef2.h"
 #include "shared/resident_api.h"
 

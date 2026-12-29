@@ -1,4 +1,4 @@
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "scene.h"
 #include "shared/vector_ops.h"

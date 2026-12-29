@@ -118,7 +118,7 @@
     }
   },
   {
-    "src": "../../shared/ego_projectile_path_target.c",
+    "src": "../../shared/ego/projectile_path_target.c",
     "containers": [
       9622,
       9657
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_projectile_particle_tracker.c",
+    "src": "../../shared/ego/projectile_particle_tracker.c",
     "containers": [
       9622,
       9657
@@ -219,7 +219,7 @@
     "syms": {}
   },
   {
-    "src": "../../shared/ego_power_overlay_fade.c",
+    "src": "../../shared/ego/character/power_overlay_fade.c",
     "containers": [
       9622,
       9629,

@@ -1,4 +1,4 @@
-#include "shared/ego_node.h"
+#include "shared/ego/node/node.h"
 
 void EgoNode_prepend_child(EgoAttachArg *msg) {
     EgoNode *list = msg->node;

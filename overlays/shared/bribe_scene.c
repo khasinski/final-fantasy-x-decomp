@@ -1,5 +1,5 @@
 #include "motion_sequence.h"
-#include "task_transition.h"
+#include "shared/task/task_transition.h"
 #include "bribe_scene_globals.h"
 
 extern int g_result_frames_left;

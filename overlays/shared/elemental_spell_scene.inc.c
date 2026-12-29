@@ -1,4 +1,4 @@
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern void ego_strike_damage_task(EgoTaskCall *);
 extern void EgoBgVal_init(void *msg);

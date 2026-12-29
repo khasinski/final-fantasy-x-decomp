@@ -2,7 +2,7 @@
  * has placed, and starts the two tasks of the scene. The scene task drops the second model (0x300F, also used by the
  * battle version in 09577), then shows Anima and plays her motions; the camera task changes shots, map light and
  * screen blur on its orders. */
-#include "shared/ego_targets_init.h"
+#include "shared/ego/character/targets_init.h"
 #include "shared/particle_config.h"
 #include "shared/particle_runtime.h"
 #include "common.h"
@@ -11,9 +11,9 @@
 #include "scene_globals.h"
 #include "scene.h"
 #include "camera.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_trail.h"
-#include "shared/ego_vector_copy.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/trail.h"
+#include "shared/ego/math/vector_copy.h"
 
 extern void *g_packet_buf_start;
 extern T6_PrOps g_particle_prop_ops;

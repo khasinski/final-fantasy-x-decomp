@@ -1,8 +1,8 @@
 #ifndef FFX_09190_SCENE_H
 #define FFX_09190_SCENE_H
 
-#include "shared/ego_character_group.h"
-#include "shared/ego_paired_effects.h"
+#include "shared/ego/character/character_group.h"
+#include "shared/ego/paired_effects.h"
 #include "shared/particle_tracker.h"
 
 /* This EgoTgts variant keeps a pointer to the primary target ahead of the count.

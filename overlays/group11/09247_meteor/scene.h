@@ -2,8 +2,8 @@
 #define OVL_09247_SCENE_H
 
 #include "particle_node.h"
-#include "shared/ego_chrs.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/character/chrs.h"
+#include "shared/ego/objects.h"
 
 typedef struct MeteorDecalWork {
     EgoTask task;               /* 0x00 */

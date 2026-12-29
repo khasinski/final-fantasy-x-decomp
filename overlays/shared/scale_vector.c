@@ -1,5 +1,5 @@
 /* Shared P6 -O0 helper (118 instances): VU0 3-component vector scale. */
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "vu0_overlay.h"
 
 void ego_vec3_scale(register void *dst, register void *src, register float s)

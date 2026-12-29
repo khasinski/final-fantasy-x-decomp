@@ -1,10 +1,10 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09316 (0x01B03200..0x01B03380)
  * Shared across open battle-effect containers (2 functions, 384 bytes)
  */
-#include "ego_chrs.h"
+#include "shared/ego/character/chrs.h"
 #include "resident_api.h"
-#include "ego_init.h"
-#include "ego_attach.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_chrs_class; /* EgoChrs */
 

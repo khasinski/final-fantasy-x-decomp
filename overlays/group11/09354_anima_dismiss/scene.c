@@ -1,7 +1,7 @@
 /* Effect 09354 (Seymour dismisses Anima!): makes the caster of the command disappear. The task starts one particle
  * part and one sound at bone 0 of the caster and fades the caster out over 30 frames. When the particle part is
  * finished it switches off the effect bound to the character and ends. */
-#include "shared/ego_summon_scene.h"
+#include "shared/ego/anima_dismissal_state.h"
 
 extern EgoVec g_root_pos;
 extern EgoIVec g_root_rot;

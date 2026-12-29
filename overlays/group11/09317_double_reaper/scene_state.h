@@ -1,8 +1,8 @@
 #ifndef OVL_09317_EXTERNS_H
 #define OVL_09317_EXTERNS_H
 
-#include "shared/ego.h"
-#include "shared/ego_init.h"
+#include "shared/ego/ego.h"
+#include "shared/ego/task_and_control_init.h"
 
 typedef struct {
     EgoTask task;

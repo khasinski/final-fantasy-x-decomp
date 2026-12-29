@@ -1,7 +1,7 @@
 #ifndef FFX_EGO_OFS_IVEC_H
 #define FFX_EGO_OFS_IVEC_H
 
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Rotation of another EgoIVec node plus fixed integer angles (09306, 09307). */
 typedef struct EgoOfsIVec {

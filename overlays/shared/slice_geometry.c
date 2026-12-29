@@ -4,7 +4,7 @@
 #include "ffx/mdc_model.h"
 
 #include "resident_api.h"
-#include "opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 #include "textured_mesh_geometry.h"
 
 /* A triangle of the halves: three colors, then the first 20 bytes of a Triangle */

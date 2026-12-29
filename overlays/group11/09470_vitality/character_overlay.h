@@ -1,7 +1,7 @@
 #ifndef OVL_09470_CHR_OVR_H
 #define OVL_09470_CHR_OVR_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "ffx/mdc_model.h"
 
 /* Second drawing of a character: the model again, with a texture that covers it from a height on. */

@@ -3,7 +3,7 @@
  * at the centre of the targets, the others at random places around it; each blast (blast_start.c) applies damage
  * to all targets. At the end the hidden characters and the light come back. */
 #include "blast.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/vector_ops.h"
 #include "shared/resident_api.h"
 

@@ -3,7 +3,7 @@
  * monster 4 and lets blood sprites fly from a bone of monster 1. No battle command uses it. */
 /* 09414: a sahagin is eaten. One step of the effect: three scenes by the effect flags 0 to 2, flag 3 ends it. */
 #include "common.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 
 #include "shared/resident_api.h"
 #include "effect_runtime.h"

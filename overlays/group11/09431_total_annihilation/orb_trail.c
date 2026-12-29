@@ -2,8 +2,8 @@
 #include "vu0.h"
 #include "position_trail.h"
 #include "ffx/shape_animation.h"
-#include "shared/ego_node_visit.h"
-#include "shared/ego_init.h"
+#include "shared/ego/node/node_visit.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/resident_api.h"
 
 typedef float Vector[4];

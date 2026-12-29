@@ -3,7 +3,7 @@
 
 /* Frequently referenced resident globals shared across group11 overlay units.
  * Pure C types are used so this header can be included before common.h, and
- * declarations match oef_overlay.h / ego_runtime.h without conflicting with
+ * declarations match oef_overlay.h / effect_scheduler.h without conflicting with
  * particle_runtime.h (which declares g_PppCurrentHeapMgr separately). */
 extern int g_RcefMainCaster;
 extern float eff_sin_t[];

@@ -2,7 +2,7 @@
 #define FFX_TRACKER_UPDATE_H
 
 #include "particle_tracker.h"
-#include "ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 
 extern void SAMPLE_PARTICLE_POSITION(ParticlePositionQuery *);
 

@@ -1,7 +1,7 @@
-#include "ego_targets_init.h"
+#include "shared/ego/character/targets_init.h"
 #include "particle_config.h"
-#include "ego_init.h"
-#include "ego_camera_scene.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/camera/camera_scene.h"
 #include "resident_api.h"
 
 extern void *g_packet_buf_start;

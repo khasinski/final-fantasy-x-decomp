@@ -1,6 +1,6 @@
-#include "ego_runtime.h"
-#include "ego_short_visit.h"
-#include "ego_ring_consume.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/node/short_visit.h"
+#include "shared/ego/node/ring_consume.h"
 
 void EgoRing_reserve_full_wrap(EgoReservation *);
 void sceVu0CopyVector(void *, void *);

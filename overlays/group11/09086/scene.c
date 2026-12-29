@@ -6,9 +6,9 @@
 #include "scene_globals.h"
 #include "shared/vu0_overlay.h"
 #include "scene.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_trail.h"
-#include "shared/scene_translation.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/trail.h"
+#include "shared/task/scene_translation.h"
 
 extern EgoVec D_01B00860;
 extern u8 g_ego_unit_scale_vec[];

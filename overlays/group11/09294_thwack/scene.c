@@ -1,5 +1,5 @@
 #include "shared/character_path.h"
-#include "shared/task_transition.h"
+#include "shared/task/task_transition.h"
 #include "shared/shape_particle.h"
 
 #include "shared/resident_api.h"

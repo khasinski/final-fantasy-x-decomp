@@ -1,4 +1,4 @@
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "scene_work.h"
 
 extern int g_wing_trail_bone_ids[];

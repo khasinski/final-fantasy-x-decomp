@@ -1,4 +1,4 @@
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "ffx/oef2.h"
 #include "shared/effect_types.h"
 

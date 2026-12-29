@@ -1,7 +1,7 @@
 #ifndef OVL_09432_EGO_SPARK_H
 #define OVL_09432_EGO_SPARK_H
 
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 
 /* One spark: a particle under its own matrix. `state` 20000 means that the slot is free. */
 typedef struct EgoSpark {

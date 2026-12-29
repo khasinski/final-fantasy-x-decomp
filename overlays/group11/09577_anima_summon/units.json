@@ -32,7 +32,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_blur_init.c",
+    "src": "../../shared/ego/blur_init.c",
     "containers": [
       9577,
       9086,
@@ -156,7 +156,7 @@
     ]
   },
   {
-    "src": "../../shared/tail_init.c",
+    "src": "../../shared/ego/node/dtt_tail_init.c",
     "containers": [
       9577,
       9086
@@ -188,7 +188,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_relative_position_init.c",
+    "src": "../../shared/ego/math/relative_position_init.c",
     "containers": [
       9577,
       9086

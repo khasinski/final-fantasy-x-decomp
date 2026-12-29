@@ -2,7 +2,7 @@
  * archive; this boot function adds a second block of resource data to the archive and starts the program on the Opus
  * interpreter of the main program. The two runtime files next to it hold the calls for each frame and 64 particle
  * slots that the program can use. */
-#include "shared/opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern Oef2Hdr g_effect_oef2;
 extern u8 g_work_mem[];
@@ -17,7 +17,7 @@ extern u8 g_tex_data_oef2[];
 #define SHARED_S2 g_effect_oef2
 #define SHARED_S3 g_tex_data_oef2
 #define SHARED_S4 opus_ovl_init
-#include "shared/opus_start_script_with_bank.inc.c"
+#include "shared/script/opus/script_with_bank_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

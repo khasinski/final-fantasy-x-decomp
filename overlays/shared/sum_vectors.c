@@ -1,4 +1,4 @@
-#include "ego_trail.h"
+#include "shared/ego/trail.h"
 #include "resident_api.h"
 
 typedef struct {

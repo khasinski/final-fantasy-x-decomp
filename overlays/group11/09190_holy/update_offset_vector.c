@@ -1,4 +1,4 @@
-#include "shared/ego_ofs_vec.h"
+#include "shared/ego/math/ofs_vec.h"
 
 extern void EgoVec_visit(EgoOfsVecVisit *);
 

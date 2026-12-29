@@ -7,7 +7,7 @@
  * .text 0x01B006F0..0x01B00A70.
  */
 #include "ffx/oef2.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 #include "shared/particle_runtime.h"
 
 #include "shared/resident_api.h"

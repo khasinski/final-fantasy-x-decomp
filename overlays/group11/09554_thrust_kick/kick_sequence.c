@@ -9,8 +9,8 @@
  * (_par0_ to _par2_) start the particles of the kick. A target with the status "eject" turns and flies out of the battle, any
  * other one only staggers.
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
 #include "shared/vu0_overlay.h"
 
@@ -306,4 +306,4 @@ void thrust_kick_stagger_step_task(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ thrust_kick_kimahri_seq_init_wait_cue
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

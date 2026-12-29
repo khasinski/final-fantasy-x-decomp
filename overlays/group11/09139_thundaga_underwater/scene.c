@@ -2,7 +2,7 @@
  * first particle part and two sounds start at the first target and the map is dimmed to a third. At 1.35 seconds the
  * task starts a second part together with the damage, at 1.9 a third part 50 units above the target, and at 2 seconds
  * it brings the map light back. The version for dry land is 09138. */
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 
 #include "shared/resident_api.h"
 

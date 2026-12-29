@@ -1,8 +1,8 @@
 #ifndef FFX_ANIMA_EVENT_CAMERA_H
 #define FFX_ANIMA_EVENT_CAMERA_H
 
-#include "shared/ego_cam_mat.h"
-#include "shared/ego_screen_blur.h"
+#include "shared/ego/math/cam_mat.h"
+#include "shared/ego/camera/screen_blur.h"
 #include "shared/blur_node.h"
 #include "shared/model_light_fade.h"
 

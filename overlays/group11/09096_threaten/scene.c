@@ -1,5 +1,5 @@
 #include "shared/motion_sequence.h"
-#include "shared/task_transition.h"
+#include "shared/task/task_transition.h"
 #include "shared/threaten_scene_globals.h"
 
 extern P8Motion g_caster_motion_seq;

@@ -6,9 +6,9 @@
  * Load base: 0x01B00000, .text: 0x01B00648..0x01B00F48
  *
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
-#include "shared/rcef_seq.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
+#include "shared/script/rcef/rcef_seq.h"
 
 extern void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
 
@@ -272,4 +272,4 @@ void single_shot_target_impact_par_task(W3Task *t)
 }
 
 #define RCEF_FIRST_SEQ rcef_seq_stream2_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

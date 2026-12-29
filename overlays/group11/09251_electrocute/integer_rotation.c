@@ -1,4 +1,4 @@
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 
 extern void EgoIVec_visit_thunk(void *);
 extern void ego_mtx_mul(float (*dst)[4], float (*a)[4], float (*b)[4]);
@@ -17,6 +17,6 @@ void ego_ivec_visit(register void *a0, register unsigned char a1)
 
 #define SHARED_FN ego_mtx_rot_xyz
 #define SHARED_S1 ego_mtx_mul
-#include "shared/ego_rotation_xyz.inc.c"
+#include "shared/ego/math/rotation_xyz.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

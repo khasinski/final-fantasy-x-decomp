@@ -1,4 +1,4 @@
-#include "shared/ego_model_fade.h"
+#include "shared/ego/character/model_fade.h"
 
 void power_wave_chr_glow_task(EgoTaskCall *call)
 {

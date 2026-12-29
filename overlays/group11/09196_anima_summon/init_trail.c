@@ -1,5 +1,5 @@
-#include "shared/ego_trail.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/trail.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_dtt_tail_class; /* EgoDttTail */
 

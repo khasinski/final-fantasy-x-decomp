@@ -1,5 +1,5 @@
-#include "ego_short_visit.h"
-#include "ego_screen_blur.h"
+#include "shared/ego/node/short_visit.h"
+#include "shared/ego/camera/screen_blur.h"
 #include "blur_pkt.h"
 
 extern u8 *g_ego_packet_ptr;

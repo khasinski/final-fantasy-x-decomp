@@ -69,7 +69,7 @@ void EgoNdPart_visit(EgoIter *it)
         return;
     }
 
-#include "shared/ego_part_transform.inc.c"
+#include "shared/ego/math/part_transform.inc.c"
     if (ego_ppp_run_part(o->heap, pobj, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = o->heap;
         _pppAllFreePObject(pobj);

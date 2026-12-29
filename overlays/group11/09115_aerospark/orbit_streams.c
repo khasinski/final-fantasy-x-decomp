@@ -1,5 +1,5 @@
 #include "ffx/oef2.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "orbit.h"
 #include "vu0.h"
 

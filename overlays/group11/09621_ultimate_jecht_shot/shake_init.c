@@ -1,5 +1,5 @@
-#include "shared/ego_screen_shake.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/camera/screen_shake.h"
+#include "shared/ego/node/attach.h"
 
 /* Arguments of EgoShake_start, see screen_shake_start. */
 typedef struct {

@@ -5,8 +5,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09565
  * Load base: 0x01B00000, .text: 0x01B00558..0x01B00A88 (1328 bytes, 21 functions)
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
@@ -119,4 +119,4 @@ void bingo_caster_motion_187_finish(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ rcef_seq_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

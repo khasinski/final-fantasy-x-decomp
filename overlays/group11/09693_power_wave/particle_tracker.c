@@ -1,5 +1,5 @@
 #include "shared/particle_tracker.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 /* Arguments of EgoThLine_init, see ego_th_line_init. */
 typedef struct {

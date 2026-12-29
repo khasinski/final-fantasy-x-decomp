@@ -3,7 +3,7 @@
 
 #include "shared/vector_normalization.h"
 #include "shared/resident_api.h"
-#include "shared/timed_effect_vector.h"
+#include "shared/task/timed/timed_effect_vector.h"
 extern float g_look_at_up[4];
 
 void mtx_copy_z_axis(float *dst, float *src)

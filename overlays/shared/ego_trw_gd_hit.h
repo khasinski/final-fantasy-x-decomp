@@ -1,7 +1,7 @@
 #ifndef FFX_EGO_TRW_GD_HIT_H
 #define FFX_EGO_TRW_GD_HIT_H
 
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Velocity of a thrown object. Moves its parent, an EgoVec, and bounces it off the ground. */
 typedef struct EgoTrwGdHit {

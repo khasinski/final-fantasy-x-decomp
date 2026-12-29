@@ -1,6 +1,6 @@
-#include "ego_targets_init.h"
-#include "ego_runtime.h"
-#include "ego_scene_globals.h"
+#include "shared/ego/character/targets_init.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/scene_globals.h"
 
 /* F14 (docs/overlay-families.tsv): effect target-list setup, linked into 116 containers.
  * The TU starts with func_01B02898 (a switch on MsGetChrModelID(id) - 4209 with a 28-entry

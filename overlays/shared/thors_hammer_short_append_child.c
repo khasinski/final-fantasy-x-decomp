@@ -1,5 +1,5 @@
-#include "ego_runtime.h"
-#include "ego_children.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/node/children.h"
 
 void EgoNode_append_child(EgoAppendChildArg *args)
 {

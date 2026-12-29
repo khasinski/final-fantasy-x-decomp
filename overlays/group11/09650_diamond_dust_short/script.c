@@ -1,9 +1,9 @@
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "vu0.h"
 #include "shared/diamond_dust_scene_work.h"
-#include "shared/scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 static inline void copy_vec(void *dst, void *src)
 {

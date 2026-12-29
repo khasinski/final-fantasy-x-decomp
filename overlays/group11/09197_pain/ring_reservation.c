@@ -1,4 +1,4 @@
-#include "shared/ego_ring_reserve.inc"
+#include "shared/ego/node/ring_reserve.inc"
 
 extern EgoClass g_ego_ring_class; /* EgoRing */
 

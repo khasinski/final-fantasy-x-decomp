@@ -5,8 +5,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09357
  * .text: 0x01B00768..0x01B01040 (18 functions, 2264B).
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_seq.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_seq.h"
 
 extern float rcefLerp(int, float, float, float);
 extern void flamethrower_init_aim_seq(W3Task *t);

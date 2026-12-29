@@ -8,7 +8,7 @@
  * Wave of motes sweeping between the caster and the first target, followed by
  * damage-motion cues on the target.
  */
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 #include "vu0.h"
 
 extern int g_particle_prop_ops_tbl[];
@@ -127,4 +127,4 @@ void rcef_seq_apply_damage_finish(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ needles_seq_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

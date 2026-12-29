@@ -4,4 +4,4 @@
 #define DEBUG_STUB_C func_01B02210
 #define DEBUG_STUB_D func_01B02218
 #define DEBUG_STUB_E func_01B02220
-#include "shared/timed_effect_helpers.inc.c"
+#include "shared/task/timed/ring_debug_callbacks.inc.c"

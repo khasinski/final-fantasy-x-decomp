@@ -1,7 +1,7 @@
 #ifndef FFX_09222_SCENE_H
 #define FFX_09222_SCENE_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/ego_trw_gd_hit.h"
 
 /* State of a Seed Cannon shot (09222, 0x830 bytes). */

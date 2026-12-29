@@ -1,4 +1,4 @@
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 typedef struct {
     EgoRing *ring;

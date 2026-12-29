@@ -1,5 +1,5 @@
 /* Vector and matrix helpers and the debug output that retail compiles to nothing (09549, 09685, 09713, 09734 and, through
- * timed_effect_helpers.inc.c, five more). The includer defines DEBUG_STUB_A to DEBUG_STUB_E: five empty functions whose names are
+ * ring_debug_callbacks.inc.c, five more). The includer defines DEBUG_STUB_A to DEBUG_STUB_E: five empty functions whose names are
  * not known. */
 #include "common.h"
 #include "resident_api.h"

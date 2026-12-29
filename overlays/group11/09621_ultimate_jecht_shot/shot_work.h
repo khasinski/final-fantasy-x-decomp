@@ -2,11 +2,11 @@
 #define FFX_09621_JECHT_SHOT_H
 
 #include "ego_bg_val_l.h"
-#include "shared/ego_camera.h"
-#include "shared/ego_mov_mat.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_screen_shake.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/camera/camera.h"
+#include "shared/ego/math/mov_mat.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/camera/screen_shake.h"
+#include "shared/ego/character/tgts.h"
 #include "vu0.h"
 
 /* The meteor of Jecht Shot: it falls, is kicked at the targets and breaks into pieces. */

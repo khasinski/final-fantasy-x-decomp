@@ -4,7 +4,7 @@
  * along a curve to the target and deals the damage there. The second motion comes with a burst of sprites. */
 /* PAL 0x01B06060 (1880 B): effect script state machine. */
 #include "ffx/oef2.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "orbit.h"
 #include "sprite_emitter.h"
 

@@ -1,9 +1,9 @@
 #define TARGET_GROUP_SPECIAL_CENTER
 #include "ffx/oef2.h"
-#include "shared/ego_camera.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/camera/camera.h"
+#include "shared/ego/objects.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 typedef struct {
     EgoTask task;

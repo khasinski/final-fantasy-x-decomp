@@ -2,7 +2,7 @@
  * particle effect at the point where it is aimed at; a target on the ground gets another one on the ground below. One
  * sound plays and the background darkens to half. A task deals the damage after 0.5 seconds and brings the background
  * back after 1 second. */
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/elemental_spell.h"
 
 extern void ego_multi_hit_strike_damage_fade_task_05s(EgoTaskCall *);

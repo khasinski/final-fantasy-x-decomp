@@ -3,7 +3,7 @@
  * the camera and sets the screen blur. This init starts both scripts; the task in scene.c runs them, hides
  * the actor and ends the effect. */
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/effect_camera.h"
 #include "shared/sound_and_fade.h"
 #include "shared/particle_config.h"

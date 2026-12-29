@@ -173,7 +173,7 @@
     ]
   },
   {
-    "src": "../../shared/pool_alloc.c",
+    "src": "../../shared/task/pool_alloc.c",
     "containers": [
       9313,
       9328,

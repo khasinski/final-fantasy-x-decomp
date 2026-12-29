@@ -5,7 +5,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09439 (0x01B015E8..0x01B016E8)
  * Load base: 0x01B00000, .text: 0x01B015E8..0x01B016E8 (1 function)
  */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "ffx/oef2.h"
 #include "scene.h"
 

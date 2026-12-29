@@ -1,4 +1,4 @@
-#include "ego_children.h"
+#include "shared/ego/node/children.h"
 
 void EgoNode_push_front(EgoAppendChildArg *arg)
 {

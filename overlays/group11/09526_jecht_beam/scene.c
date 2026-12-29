@@ -4,8 +4,8 @@
  * plays the second motion of the caster. */
 #include "ffx/oef2.h"
 struct Pool;
-#include "shared/ego_objects.h"
-#include "shared/ego_character_group.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/character_group.h"
 #include "beam.h"
 #include "shared/resident_api.h"
 

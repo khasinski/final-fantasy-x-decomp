@@ -1,4 +1,4 @@
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 #include "resident_api.h"

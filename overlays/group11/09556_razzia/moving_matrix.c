@@ -1,5 +1,5 @@
 #include "attack_objects.h"
-#include "shared/ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "shared/resident_api.h"
 #include "vu0.h"
 #include "shared/vu0_overlay.h"

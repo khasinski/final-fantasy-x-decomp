@@ -1,4 +1,4 @@
-#include "ego_node_visit.h"
+#include "shared/ego/node/node_visit.h"
 #include "trail_effect.h"
 
 #include "resident_api.h"

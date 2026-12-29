@@ -1,7 +1,7 @@
 #ifndef FFX_JP_060_GROUP_H
 #define FFX_JP_060_GROUP_H
 
-#include "ego_node.h"
+#include "shared/ego/node/node.h"
 
 /* In this early version the character nodes have no cached transforms. */
 typedef struct {

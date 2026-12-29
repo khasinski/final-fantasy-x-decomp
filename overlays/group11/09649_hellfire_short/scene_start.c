@@ -3,7 +3,7 @@
  * hang high above the ground and turn slowly; there the slab breaks apart. Then the targets fall one after the other,
  * and each takes its damage when it hits the ground, with an impact effect and a screen shake. */
 #include "shared/particle_config.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/model_particle_scene.h"
 #include "shared/resident_api.h"
 

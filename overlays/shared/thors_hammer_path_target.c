@@ -1,7 +1,7 @@
-#include "ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "blur_node.h"
 #include "effect_resource_nodes.h"
-#include "ego_children.h"
+#include "shared/ego/node/children.h"
 
 /* Copies the position of the source and keeps the position of the linked target, if there is one. */
 void EgoThTgt_visit(EgoShortVisit *visit)

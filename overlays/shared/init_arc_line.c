@@ -1,5 +1,5 @@
 #include "particle_tracker.h"
-#include "ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_th_line_class; /* EgoThLine */
 

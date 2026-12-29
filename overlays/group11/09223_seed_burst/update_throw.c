@@ -1,6 +1,6 @@
 #include "common.h"
-#include "shared/ego_runtime.h"
-#include "shared/ego_api.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/api.h"
 
 extern void ego_vec3_add(void *, void *, void *);
 

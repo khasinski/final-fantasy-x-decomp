@@ -1,4 +1,4 @@
-#include "shared/opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern HeapCfg *g_particle_cfgs[64];
 extern int g_particle_slot_keys[64];

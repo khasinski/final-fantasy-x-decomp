@@ -1,6 +1,6 @@
 #include "shared/heave_scene.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 extern s32 g_caster_id;
 extern EgoVec g_root_pos;

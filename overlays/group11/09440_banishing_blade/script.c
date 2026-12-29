@@ -6,7 +6,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09440 (0x01B01868..0x01B0227C)
  * .text: 15 functions (2,580 bytes)
  */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "paths.h"
 #include "shared/effect_interpolation.h"

@@ -1,5 +1,5 @@
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 extern int g_RcefMainCaster;
 extern int g_cast_done;
 void aqua_breath_sustain_m193_90f_seq(W3Task *task);

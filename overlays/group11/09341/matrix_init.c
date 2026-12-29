@@ -1,5 +1,5 @@
 #include "character_matrix.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 /* Constructor view: float at 0x144 between two void * zeros preserves ROM store order
  * (12C, class, 150, 140, 148, 144) and exact 0x88 byte size (names/types/EgoChrMat2.md). */

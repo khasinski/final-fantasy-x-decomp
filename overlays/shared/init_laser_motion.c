@@ -1,5 +1,5 @@
 #include "energy_ray_scene.h"
-#include "ego_attach.h"
+#include "shared/ego/node/attach.h"
 #include "ffx/model_work.h"
 
 extern EgoClass g_ego_lzr_mv_class; /* EgoLzrMv */

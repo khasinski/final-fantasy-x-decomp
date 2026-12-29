@@ -1,5 +1,5 @@
 #include "scene.h"
-#include "shared/fire_effect_runtime.h"
+#include "shared/ego/fire_heap_resources.h"
 
 extern void boss_fire_burst_task(EgoTaskCall *);
 extern void fn_ovl_32858(void *msg);

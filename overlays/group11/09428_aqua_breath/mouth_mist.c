@@ -1,5 +1,5 @@
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 void rcefMainKickPar(RcefMainCtx *, RcefObj *, int, int);
 void aqua_breath_sustain_m179_60f_seq(W3Task *);
 void aqua_breath_target_splash_seq(W3Task *);

@@ -3,7 +3,7 @@
  * appears around the caster and two slash arcs run to the first target, where a hit particle and a sound start and
  * the damage is applied. A flying target also gets an arc and a hit on the ground below. */
 #include "attack_objects.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/particle_config.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"

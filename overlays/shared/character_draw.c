@@ -3,8 +3,8 @@
  */
 #include "leaping_swing_scene.h"
 #include "resident_api.h"
-#include "ego_init.h"
-#include "ego_attach.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_chr_draw_class; /* EgoChrDraw */
 

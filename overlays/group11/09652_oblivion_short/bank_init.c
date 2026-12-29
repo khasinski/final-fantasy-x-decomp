@@ -2,7 +2,7 @@
  * of the overlay with a second data block and hands the scene program stored in it to the resident Opus interpreter.
  * The archive holds one program, 24 textures, two models, one vibration pattern, sounds and one particle set. The
  * callbacks for the particles are in the two runtime files next to this one. */
-#include "shared/opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern Oef2Hdr g_effect_oef2;
 extern u8 g_work_mem[];

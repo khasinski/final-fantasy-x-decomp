@@ -5,8 +5,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09460
  * Load base: 0x01B00000, .text: 0x01B004B8..0x01B014B8 (27 functions)
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 #include "vu0.h"
 
 extern int g_particle_prop_ops_tbl[];
@@ -309,4 +309,4 @@ void rcef_seq_end_caster_motion0_finish(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ bad_breath_seq_init_stream2_wait_cue
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

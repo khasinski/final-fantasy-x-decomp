@@ -1,8 +1,8 @@
 #ifndef OVL_09245_SCENE_H
 #define OVL_09245_SCENE_H
 
-#include "ego_chrs.h"
-#include "ego_objects.h"
+#include "shared/ego/character/chrs.h"
+#include "shared/ego/objects.h"
 
 typedef struct HeaveTaskTagSlot {
     EgoTaskTag tag;             /* 0x00 */

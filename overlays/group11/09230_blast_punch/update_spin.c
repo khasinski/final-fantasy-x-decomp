@@ -1,6 +1,6 @@
-#include "shared/ego.h"
-#include "shared/ego_short_visit.h"
-#include "shared/ego_runtime.h"
+#include "shared/ego/ego.h"
+#include "shared/ego/node/short_visit.h"
+#include "shared/ego/effect_scheduler.h"
 
 typedef struct {
     s32 x, y, z;

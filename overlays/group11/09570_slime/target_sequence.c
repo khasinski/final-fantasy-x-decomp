@@ -2,7 +2,7 @@
  * turns the caster, starts a particle at its bone 49 and sends a second particle from there, which reaches the target
  * after 8 frames. Then a third particle and the damage follow. After the last shot the caster plays its end motion. */
 /* Overlay 09570: the caster spits slime at one target after the other. */
-#include "shared/rcef_overlay.h"
+#include "shared/script/rcef/rcef_overlay.h"
 #include "vu0.h"
 
 extern int g_particle_prop_ops_tbl[];
@@ -209,4 +209,4 @@ void slime_splash_hit_and_damage(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ slime_seq_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

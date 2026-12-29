@@ -1,8 +1,8 @@
-#include "shared/ego_power_character_overlay.h"
+#include "shared/ego/character/power_character_overlay.h"
 #include "ffx/model_draw_types.h"
 #include "scene_state.h"
 #include "shared/resident_api.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 
 /* An OpMdDrawReq, with the plain members that this function sets. */
 typedef struct {

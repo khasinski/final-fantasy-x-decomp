@@ -1,4 +1,4 @@
-#include "shared/ego_camera.h"
+#include "shared/ego/camera/camera.h"
 #include "shared/thors_hammer_short_scene_work.h"
 #include "shared/hide_bystander.h"
 #include "shared/resident_api.h"

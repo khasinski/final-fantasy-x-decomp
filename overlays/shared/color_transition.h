@@ -1,7 +1,7 @@
 #ifndef FFX_COLOR_TRANSITION_H
 #define FFX_COLOR_TRANSITION_H
 
-#include "ego_node.h"
+#include "shared/ego/node/node.h"
 
 typedef struct {
     float r, g, b, a;

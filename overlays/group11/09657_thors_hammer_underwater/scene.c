@@ -4,7 +4,7 @@
  * In one battle scene a character is moved 80 units away during the attack. */
 #include "ffx/oef2.h"
 #include "shared/actor_controller.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"
 

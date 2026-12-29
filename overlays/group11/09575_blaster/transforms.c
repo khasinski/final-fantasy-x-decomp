@@ -5,7 +5,7 @@
 #include "shared/resident_api.h"
 extern float g_look_dir_up[4];
 extern float g_look_at_up[4];
-#include "shared/timed_effect_vector.h"
+#include "shared/task/timed/timed_effect_vector.h"
 
 void mtx_normalize_3x3(float *m)
 {

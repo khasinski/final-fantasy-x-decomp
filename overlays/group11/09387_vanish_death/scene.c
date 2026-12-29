@@ -2,11 +2,11 @@
  * dimmed; two particles with sounds start one after the other at bone 1 of the caster, each with its own motion of
  * the caster. Then the caster sinks, a third particle starts on the ground, the map gets bright again and the caster
  * fades to transparent. */
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 extern int op_oef2_tex_clut_cue_check(int);
 typedef struct {
     u8 pad00[0x18];

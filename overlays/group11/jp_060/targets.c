@@ -1,9 +1,9 @@
 /* Each pass starts a particle at the next character, using a fixed scale. */
 #include "shared/target_types.h"
 #include "particle_types.h"
-#include "shared/ego_character_group.h"
-#include "shared/ego_init.h"
-#include "shared/ego_chr_pos2.h"
+#include "shared/ego/character/character_group.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/math/chr_pos2.h"
 
 extern int g_effect_id;
 extern EgoIVec g_root_rot;

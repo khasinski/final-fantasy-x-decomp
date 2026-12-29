@@ -78,7 +78,7 @@
     ]
   },
   {
-    "src": "../../shared/default_release_stub.c",
+    "src": "../../shared/task/callback/default_release_stub.c",
     "containers": [
       9047,
       9048,
@@ -2949,7 +2949,7 @@
     ]
   },
   {
-    "src": "../../shared/default_optional_callbacks.c",
+    "src": "../../shared/task/callback/default_optional_callbacks.c",
     "containers": [
       9044,
       9047,
@@ -5085,7 +5085,7 @@
     ]
   },
   {
-    "src": "../../shared/zero_callback.c",
+    "src": "../../shared/task/callback/callback08_stub.c",
     "containers": [
       9227,
       9228,

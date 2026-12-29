@@ -2,7 +2,7 @@
 #define FFX_PARTICLE_TRACKER_H
 
 #include "particle_node_init.h"
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Samples begin at +0x40 with three four-float vectors per entry. */
 typedef struct ParticlePath {

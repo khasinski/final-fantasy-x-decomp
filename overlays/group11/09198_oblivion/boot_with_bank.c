@@ -2,7 +2,7 @@
  * data (OEF2), which the opu script interpreter of the main program runs. This function links the resource header
  * with its separate data block and starts the interpreter on that script; opus_runtime.c adds the
  * callbacks for each frame and for the particle parts. */
-#include "shared/opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern Oef2Hdr D_01B0D050;
 extern u8 D_01C54550[];
@@ -17,7 +17,7 @@ extern u8 D_01BAB430[];
 #define SHARED_S2 D_01B0D050
 #define SHARED_S3 D_01BAB430
 #define SHARED_S4 opus_ovl_init
-#include "shared/opus_start_script_with_bank.inc.c"
+#include "shared/script/opus/script_with_bank_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

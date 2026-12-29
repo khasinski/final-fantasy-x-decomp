@@ -2,8 +2,8 @@
 #define OVL_09662_MULTI_HIT_SCENE_H
 
 #include "shared/burst_work.h"
-#include "shared/ego_objects.h"
-#include "shared/ego_tgts.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/character/tgts.h"
 
 /* Scene of Heat Blaster (09662, 09718) and Fira Fury (09455): the hits are shared out among the targets at random. */
 

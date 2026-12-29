@@ -1,7 +1,7 @@
 #include "particle_config.h"
 #include "particle_runtime.h"
-#include "ego_init.h"
-#include "ego_api.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/api.h"
 #include "resident_api.h"
 
 extern void ego_targets_init(void);

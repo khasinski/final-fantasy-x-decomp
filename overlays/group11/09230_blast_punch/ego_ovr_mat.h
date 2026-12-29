@@ -1,7 +1,7 @@
 #ifndef OVL_09230_EGO_OVR_MAT_H
 #define OVL_09230_EGO_OVR_MAT_H
 
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 struct Chr;
 

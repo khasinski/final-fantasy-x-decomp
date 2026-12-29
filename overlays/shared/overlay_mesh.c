@@ -1,4 +1,4 @@
-#include "ego_power_character_overlay.h"
+#include "shared/ego/character/power_character_overlay.h"
 #include "ffx/model_work.h"
 #include "resident_api.h"
 

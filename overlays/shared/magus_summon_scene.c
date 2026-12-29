@@ -4,13 +4,13 @@
  * sisters replace the models one by one, each with a flash and blur. Effect 09646 uses the same models. */
 #include "particle_config.h"
 #include "motion_sequence.h"
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "effect_camera.h"
 
 #include "resident_api.h"
 #include "vector_ops.h"
 #include "magus_summon_scene_work.h"
-#include "scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 extern u8 g_particle_prop_ops[];
 extern EffectScriptWord g_scene_script_code[];

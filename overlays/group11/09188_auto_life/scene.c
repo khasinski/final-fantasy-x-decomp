@@ -5,8 +5,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09188
  * .text: 0x01B020F8..0x01B02818 (1 function).
  */
-#include "shared/ego_character_group.h"
-#include "shared/ego_objects.h"
+#include "shared/ego/character/character_group.h"
+#include "shared/ego/objects.h"
 
 extern void *g_effect_oef2;
 extern int g_effect_id;

@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_immediate_ready.c",
+    "src": "../../shared/ego/task/immediate_ready.c",
     "containers": [
       9115,
       9203,
@@ -470,7 +470,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_tick.c",
+    "src": "../../shared/ego/task/tick.c",
     "containers": [
       9047,
       9048,

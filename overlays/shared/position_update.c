@@ -1,7 +1,7 @@
 /* Shared 09339-family -O0 update helper (136 B, 6 containers). */
-#include "position_node.h"
+#include "shared/ego/position_node.h"
 #include "resident_api.h"
-#include "ego_api.h"
+#include "shared/ego/api.h"
 
 
 void EgoOptpos_visit(register EgoOptposVisit *a0)

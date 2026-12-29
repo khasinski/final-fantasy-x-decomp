@@ -2,7 +2,7 @@
  * that run them. The script plays the caster's motion with a glint at the sword, then the slash, a particle with a
  * glowing ribbon along the blade. Three frames later one wave per target flies from the caster to that target; when
  * it arrives, a particle applies the damage. */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_config.h"
 
 extern u8 g_particle_prop_ops[];

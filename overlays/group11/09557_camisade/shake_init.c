@@ -1,6 +1,6 @@
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 
-/* ScreenShake of shared/ego_screen_shake.h, with the current strength at 0x34. */
+/* ScreenShake of shared/ego/camera/screen_shake.h, with the current strength at 0x34. */
 typedef struct {
     EgoNode node;
     float x, xRange;            /* 0x1C */

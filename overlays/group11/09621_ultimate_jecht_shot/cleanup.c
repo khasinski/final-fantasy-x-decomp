@@ -1,4 +1,4 @@
-#include "shared/ego_screen_shake.h"
+#include "shared/ego/camera/screen_shake.h"
 
 extern ScreenShake g_screen_shake;
 extern EgoChr g_caster_ego_chr;               /* the caster */

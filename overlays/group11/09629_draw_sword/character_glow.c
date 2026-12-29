@@ -1,5 +1,5 @@
 /* Group 11 effect 09629: the model of Auron drawn a second time over him, with a moving texture. */
-#include "shared/ego_model_fade.h"
+#include "shared/ego/character/model_fade.h"
 
 /* A step that goes on at once calls the function again; the compiler makes a jump of it. */
 static inline void draws_sword_chr_glow_step(EgoTaskCall *call, EgoFadeModel *work)

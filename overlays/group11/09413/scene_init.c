@@ -3,7 +3,7 @@
  * only step is field_aura_start_cb, which starts the particles. The effect ends when they are finished. */
 #include "shared/particle_config.h"
 
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 
 extern u32 g_effect_id;

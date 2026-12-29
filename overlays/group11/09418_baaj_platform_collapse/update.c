@@ -1,4 +1,4 @@
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "vu0.h"
 
 extern int g_start_state;

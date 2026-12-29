@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_2m_init_stream.c",
+    "src": "../../shared/ego/stream_2m_init.c",
     "containers": [
       9124,
       9217,

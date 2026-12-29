@@ -17,7 +17,7 @@ See [overlay architecture](../docs/OVERLAY_ARCHITECTURE.md) for the frame callba
 
 The directory number identifies the reference container. For example,
 [09237](group11/09237_bad_breath/units.json) registers
-[a callback unit](shared/finish_callbacks.c) shared by five effects.
+[a callback unit](shared/task/callback/finish_callbacks.c) shared by five effects.
 The [name map](../docs/OVERLAY_NAMES.md) links the former paths to their current names.
 Use `python3 -m tools.effect_names ovl_09224_0c48.c` to follow an old name.
 

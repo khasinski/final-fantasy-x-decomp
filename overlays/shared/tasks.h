@@ -1,7 +1,7 @@
 #ifndef FFX_IXION_TASKS_H
 #define FFX_IXION_TASKS_H
 
-#include "ego.h"
+#include "shared/ego/ego.h"
 
 typedef struct {
     EgoTask task;

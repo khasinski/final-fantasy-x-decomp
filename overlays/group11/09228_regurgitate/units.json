@@ -13,7 +13,7 @@
     }
   },
   {
-    "src": "../../shared/final_callback_stub.c",
+    "src": "../../shared/task/callback/final_callback_stub.c",
     "containers": [
       9228,
       9229

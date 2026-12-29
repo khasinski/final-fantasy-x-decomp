@@ -1,7 +1,7 @@
 #ifndef FFX_09490_SCENE_H
 #define FFX_09490_SCENE_H
 
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "trail_flight.h"
 #include "animated_particle_slot.h"
 #include "vu0_overlay.h"

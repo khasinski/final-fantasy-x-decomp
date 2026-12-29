@@ -1,6 +1,6 @@
 #include "resident_api.h"
-#include "visit.h"
-#include "scene_translation.h"
+#include "shared/ego/ixion_visit.h"
+#include "shared/task/scene_translation.h"
 
 /* In this variant of SceneTranslation the source's visit method runs before its
  * world matrix transforms the local offset. */

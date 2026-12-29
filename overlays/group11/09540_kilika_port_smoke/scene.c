@@ -4,7 +4,7 @@
  * callbacks of the parts are in the other files of this directory. */
 #include "shared/particle_config.h"
 #include "shared/particle_runtime.h"
-#include "shared/timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 
 #include "shared/resident_api.h"
 #include "shared/resident_globals.h"

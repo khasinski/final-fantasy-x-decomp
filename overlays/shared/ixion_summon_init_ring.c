@@ -1,4 +1,4 @@
-#include "ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_ring_class; /* EgoRing */
 

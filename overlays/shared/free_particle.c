@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "particle_runtime.h"
 
 /* F2 TU rank 136: EgoNdPart destructor. Compiled with -O0. */

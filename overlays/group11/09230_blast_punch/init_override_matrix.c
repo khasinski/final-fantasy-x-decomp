@@ -1,5 +1,5 @@
 #include "ego_ovr_mat.h"
-#include "shared/ego_attach.h"
+#include "shared/ego/node/attach.h"
 
 #include "shared/resident_api.h"
 

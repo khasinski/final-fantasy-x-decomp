@@ -1,6 +1,6 @@
 #include "character_overlay.h"
 #include "shared/chr_vu0.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 
 #include "shared/resident_api.h"
 

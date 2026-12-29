@@ -1,5 +1,5 @@
-#include "ego_camera_scene.h"
-#include "ego_init.h"
+#include "shared/ego/camera/camera_scene.h"
+#include "shared/ego/task_and_control_init.h"
 
 extern void g_fn_cb(EgoTaskCall *);
 extern EgoTaskTag g_task_tag;

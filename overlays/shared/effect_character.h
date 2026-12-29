@@ -1,7 +1,7 @@
 #ifndef FFX_EFFECT_CHARACTER_H
 #define FFX_EFFECT_CHARACTER_H
 
-#include "ego.h"
+#include "shared/ego/ego.h"
 
 #ifndef FFX_TYPES_CHR_H
 typedef struct Chr Chr;

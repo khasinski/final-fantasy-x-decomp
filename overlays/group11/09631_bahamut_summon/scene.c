@@ -5,11 +5,11 @@
 #include "shared/vector_ops.h"
 #include "shared/particle_config.h"
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/effect_camera.h"
 #include "common.h"
 #include "scene_work.h"
-#include "shared/scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 extern u8 g_stream_oef2_data[];
 extern u8 g_work_mem[];

@@ -1,5 +1,5 @@
-#include "ego_objects.h"
-#include "ego_attach.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/node/attach.h"
 
 extern EgoClass g_ego_shake_class; /* EgoShake */
 

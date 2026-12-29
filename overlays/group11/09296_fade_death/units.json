@@ -64,7 +64,7 @@
     ]
   },
   {
-    "src": "../../shared/hide_and_terminate.c",
+    "src": "../../shared/task/hide_and_terminate.c",
     "containers": [
       9296,
       9362

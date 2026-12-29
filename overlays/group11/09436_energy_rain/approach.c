@@ -1,6 +1,6 @@
 #include "shared/vector_ops.h"
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "common.h"
 #include "scene.h"
 

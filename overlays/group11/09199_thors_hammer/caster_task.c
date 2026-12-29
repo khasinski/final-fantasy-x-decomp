@@ -1,4 +1,4 @@
-#include "shared/ego_camera_scene.h"
+#include "shared/ego/camera/camera_scene.h"
 
 extern void EgoChr_check_motion_thunk(void *);
 extern void EgoChr_play_motion_thunk(void *);

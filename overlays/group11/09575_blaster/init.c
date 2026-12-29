@@ -6,7 +6,7 @@
 #include "shared/particle_runtime.h"
 
 #include "shared/resident_api.h"
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 extern u8 g_work_mem[];
 extern Oef2Hdr g_effect_oef2_data;
 extern T6_PrOps g_particle_prop_ops[];

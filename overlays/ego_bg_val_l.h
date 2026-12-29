@@ -1,7 +1,7 @@
 #ifndef FFX_EGO_BG_VAL_L_H
 #define FFX_EGO_BG_VAL_L_H
 
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 
 /* Light of the battle map with a background color, a larger version of EgoBgVal (ModelLight). */
 typedef struct EgoBgValL {

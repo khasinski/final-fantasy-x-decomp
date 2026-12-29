@@ -1,4 +1,4 @@
-#include "ego_objects.h"
+#include "shared/ego/objects.h"
 #include "anima_scene.h"
 #include "ffx/oef2.h"
 
@@ -149,7 +149,7 @@ static __inline__ void ego_chr_cloth_reset(EgoChr *chr)
 }
 
 #ifndef OVL_68A0_VARIANT_9577
-/* ego_chr_set_hide() of ego_init.h through the forwarder of this overlay */
+/* ego_chr_set_hide() of task_and_control_init.h through the forwarder of this overlay */
 static __inline__ void ego_chr_set_hide_by_thunk(EgoChr *chr, int hide)
 {
     struct { EgoChr *chr; int hide; } m;

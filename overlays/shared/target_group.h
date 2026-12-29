@@ -1,9 +1,9 @@
 #ifndef FFX_TARGET_GROUP_H
 #define FFX_TARGET_GROUP_H
 
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "effect_character.h"
-#include "transform_node_init.h"
+#include "shared/ego/transform_node_init.h"
 
 typedef union {
     EgoStdMat transform;

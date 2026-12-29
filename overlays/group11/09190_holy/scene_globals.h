@@ -1,8 +1,8 @@
 #ifndef OVL_09190_EXTERNS_H
 #define OVL_09190_EXTERNS_H
 
-#include "shared/ego_objects.h"
-#include "shared/ego_ofs_vec.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/math/ofs_vec.h"
 
 /* Shared extern declarations for overlay container 09190. */
 extern int g_effect_id;

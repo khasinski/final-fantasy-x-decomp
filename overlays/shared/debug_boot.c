@@ -2,7 +2,7 @@
  * script and no textures, models, sounds or particles. In debug mode it runs an effect read from test files instead.
  * Most of the other files in this directory are the command library that some 130 Opus effects share: shards, arcs,
  * ring waves, screen dome, dissolving models. */
-#include "opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern T6_PrOps *g_particle_prop_ops_tbl[];
 extern HeapCfg *g_particle_cfgs[64];
@@ -18,13 +18,13 @@ extern OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int
 #define SHARED_S1 D_01B0CBC0
 #define SHARED_S2 D_01B0C520
 #define SHARED_S3 opus_ovl_init_debug_direct
-#include "opus_start_debug_script.inc.c"
+#include "shared/script/opus/debug_script_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
 #undef SHARED_S3
 
-#include "opus_particle_slot_init.inc.c"
+#include "shared/script/opus/particle_slot_init.inc.c"
 
 void opus_ovl_callback64_stub(void)
 {

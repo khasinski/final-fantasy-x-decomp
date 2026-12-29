@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_task_start.c",
+    "src": "../../shared/ego/task/task_start.c",
     "containers": [
       9150,
       9190,

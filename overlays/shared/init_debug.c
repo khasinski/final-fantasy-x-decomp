@@ -1,4 +1,4 @@
-#include "opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern u8 g_overlay_header[];
 extern HeapCfg *g_particle_cfgs[64];

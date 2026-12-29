@@ -1,7 +1,7 @@
 #include "particle_step.h"
 #include "ffx/script_slot.h"
 /* Shared P6 -O0 helper (115 instances): P6 ppp effect update node. */
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "vu0_overlay.h"
 
 extern void *g_ego_packet_ptr;
@@ -50,7 +50,7 @@ void EgoNdPart_visit(register EgoIter *it)
         }
         o->remaining--;
     }
-#include "ego_part_transform.inc.c"
+#include "shared/ego/math/part_transform.inc.c"
     if (ego_ppp_run_part(o->heap, pobj, PARTICLE_STEP_CALLBACKS) != 0) {
         ego_part_free(o);
         o->flags |= 4;

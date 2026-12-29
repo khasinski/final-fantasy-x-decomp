@@ -308,7 +308,7 @@
     ],
     "discovered_code_bytes": 180,
     "functions": 1,
-    "src": "../../shared/ring_ready.c",
+    "src": "../../shared/task/timed/ring_ready.c",
     "syms": {
       "g_cue_done": "0x01B007B8",
       "g_ready_sent": "0x01B007BC",
@@ -630,7 +630,7 @@
     }
   },
   {
-    "src": "../../shared/timed_success_stub.c",
+    "src": "../../shared/task/timed/timed_success_stub.c",
     "containers": [
       9419,
       9419,

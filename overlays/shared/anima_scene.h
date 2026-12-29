@@ -1,7 +1,7 @@
 #ifndef FFX_ANIMA_SCENE_H
 #define FFX_ANIMA_SCENE_H
 
-#include "scene_translation.h"
+#include "shared/task/scene_translation.h"
 
 /* Camera clocks reset together on start. Only stateTime resets on a cut. */
 typedef struct {

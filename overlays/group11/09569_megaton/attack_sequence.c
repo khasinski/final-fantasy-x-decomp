@@ -3,8 +3,8 @@
  * does not kill the target, it is also knocked down: it plays the motions 72 to 74 and gets up again as far as its HP
  * state allows. */
 /* Overlay 09569, Megaton: the caster moves to the target, hits it and moves back. A target that survives plays motions of its own. */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 
 extern void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
 extern void rcefResetMotion(int chr_id);
@@ -232,4 +232,4 @@ void rcef_seq_reset_target0_and_finish(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ megaton_seq_init_status_wait_cue
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

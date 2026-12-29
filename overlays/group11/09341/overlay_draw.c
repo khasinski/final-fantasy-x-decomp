@@ -1,11 +1,11 @@
 #include "ffx/gs_regs.h"
-#include "shared/ego_short_visit.h"
+#include "shared/ego/node/short_visit.h"
 #include "shared/chr_vu0.h"
 #include "ffx/dma_channel.h"
-#include "shared/opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 #include "shared/smoke_character_overlay.h"
 #include "shared/resident_api.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 #define GIF_CHANNEL_BUSY 0x100

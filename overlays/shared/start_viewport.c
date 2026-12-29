@@ -1,5 +1,5 @@
 #include "common.h"
-#include "ego_objects.h"
+#include "shared/ego/objects.h"
 #include "anima_scene.h"
 
 extern EgoTaskTag g_task_tag;

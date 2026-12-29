@@ -1,4 +1,4 @@
-#include "shared/ego_power_character_overlay.h"
+#include "shared/ego/character/power_character_overlay.h"
 
 typedef struct {
     EgoChrOvr *overlay;

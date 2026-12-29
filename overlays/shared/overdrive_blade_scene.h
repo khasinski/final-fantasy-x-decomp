@@ -1,7 +1,7 @@
 #ifndef FFX_09438_SCENE_H
 #define FFX_09438_SCENE_H
 
-#include "effect_script.h"
+#include "shared/script/effect_script.h"
 #include "particle_emit_types.h"
 #include "effect_types.h"
 

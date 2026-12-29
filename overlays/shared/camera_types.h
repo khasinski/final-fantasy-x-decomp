@@ -1,10 +1,10 @@
 #ifndef FFX_09621_EGO_CAM_STATE_H
 #define FFX_09621_EGO_CAM_STATE_H
 
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Camera of an effect with all members, for the functions of the object itself. The scenes use the short form in
- * ego_camera.h; both cannot be included together. */
+ * camera.h; both cannot be included together. */
 typedef struct EgoCam {
     EgoNode node;
     u8 pad1C[4];

@@ -1,5 +1,5 @@
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/model_particle_scene.h"
 #include "shared/effect_api.h"
 #include "shared/resident_api.h"

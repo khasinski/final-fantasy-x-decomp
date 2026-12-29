@@ -3,7 +3,7 @@
 
 #include "shared/particle_runtime.h"
 #include "shared/particle_step.h"
-#include "shared/ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* This earlier node has no colour fade or delay. The particle starts
  * at 0x40, with its callback table immediately after the slot. */

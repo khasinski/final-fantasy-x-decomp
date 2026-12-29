@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/finish_callbacks.c",
+    "src": "../../shared/task/callback/finish_callbacks.c",
     "containers": [
       9237,
       9357,

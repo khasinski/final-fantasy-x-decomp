@@ -2,8 +2,8 @@
 #define OVL_09556_RAZZIA_H
 
 #include "shared/effect_character.h"
-#include "shared/ego_init.h"
-#include "shared/ego_character_group.h"
+#include "shared/ego/task_and_control_init.h"
+#include "shared/ego/character/character_group.h"
 #include "ffx/shape_animation.h"
 
 /* Razzia, the overdrive of the aeon Sandy: the objects of its scene. */

@@ -1,8 +1,8 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09237 (part 2)
  * Load base: 0x01B00000, .text: 0x01B008E8..0x01B00E10 (7 functions)
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_seq.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_seq.h"
 #include "mouth_particle.h"
 
 extern int g_emit_frame;

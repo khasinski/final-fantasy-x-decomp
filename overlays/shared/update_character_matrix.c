@@ -1,4 +1,4 @@
-#include "ego_vector_copy.h"
+#include "shared/ego/math/vector_copy.h"
 #include "energy_ray_scene.h"
 #include "resident_api.h"
 

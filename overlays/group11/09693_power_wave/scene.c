@@ -3,7 +3,7 @@
  * motions and charge particles, then a beam joins each of them to the first target. The target glows violet at the
  * end. */
 #include "side_effect.h"
-#include "shared/ego_paired_beams.h"
+#include "shared/ego/paired_beams.h"
 #include "shared/resident_api.h"
 #include "scene_state.h"
 

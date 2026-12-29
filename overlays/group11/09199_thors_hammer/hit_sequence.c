@@ -1,9 +1,9 @@
 #include "ffx/oef2.h"
 #include "shared/target_group.h"
-#include "shared/ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "shared/resident_api.h"
 
-#include "shared/ego_camera_scene.h"
+#include "shared/ego/camera/camera_scene.h"
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern EgoVec g_root_pos;

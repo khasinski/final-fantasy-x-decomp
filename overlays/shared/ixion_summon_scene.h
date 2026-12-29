@@ -1,10 +1,10 @@
 #ifndef FFX_IXION_SCENE_H
 #define FFX_IXION_SCENE_H
 
-#include "ego.h"
+#include "shared/ego/ego.h"
 #include "tasks.h"
 #include "effect_character.h"
-#include "scene_translation.h"
+#include "shared/task/scene_translation.h"
 
 extern ComponentTransformNode g_root_mat;
 extern EgoNode D_01B00FB0;

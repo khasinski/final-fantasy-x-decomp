@@ -1,4 +1,4 @@
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/elemental_spell.h"
 #include "shared/resident_api.h"
 

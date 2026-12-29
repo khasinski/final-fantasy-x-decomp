@@ -1,5 +1,5 @@
-#include "ego_objects.h"
-#include "ego_attach.h"
+#include "shared/ego/objects.h"
+#include "shared/ego/node/attach.h"
 
 /* Arguments of EgoThCst_init, see ego_th_cst_init. */
 typedef struct {

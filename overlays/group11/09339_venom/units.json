@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/ego_option_position_init.c",
+    "src": "../../shared/ego/math/option_position_init.c",
     "containers": [
       9114,
       9197,

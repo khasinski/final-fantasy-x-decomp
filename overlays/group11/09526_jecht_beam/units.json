@@ -1,6 +1,6 @@
 [
   {
-    "src": "../../shared/translation_visit.c",
+    "src": "../../shared/ego/translation_visit.c",
     "cflags": [
       "-O0"
     ],
@@ -186,7 +186,7 @@
     ]
   },
   {
-    "src": "../../shared/ego_vector_math.c",
+    "src": "../../shared/ego/math/vector_math.c",
     "cflags": [
       "-O0"
     ],

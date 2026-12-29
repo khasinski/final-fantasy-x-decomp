@@ -1,5 +1,5 @@
 /* Shared P6 -O0 helper (117 instances): VU0 scalar sqrtf. */
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 #include "vu0_overlay.h"
 
 float ego_sqrtf(register float x)

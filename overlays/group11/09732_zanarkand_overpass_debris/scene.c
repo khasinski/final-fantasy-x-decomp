@@ -2,7 +2,7 @@
  * the particle task. The script starts one particle part at a position from a table and then, for 150 frames, one
  * flying sprite per frame from one of five bones of the acting character, picked at random (debris.c). The
  * effect ends when the script and the particle part are finished; it does not wait for the sprites. */
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/particle_config.h"
 #include "shared/particle_spawn.h"
 

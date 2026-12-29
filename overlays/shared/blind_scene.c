@@ -6,9 +6,9 @@
  * Load base: 0x01B00000, .text: 0x01B00468..0x01B007B0
  *
  *  */
-#include "rcef_overlay.h"
-#include "rcef_pose.h"
-#include "rcef_seq.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
+#include "shared/script/rcef/rcef_seq.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
@@ -79,4 +79,4 @@ void rcef_par_target_opt6_scale006(W3Task *t)
 }
 
 #define RCEF_FIRST_SEQ rcef_seq_wait_cue_idle
-#include "rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

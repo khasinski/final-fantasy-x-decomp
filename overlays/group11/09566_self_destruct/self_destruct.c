@@ -8,8 +8,8 @@
  * Effect scene: rise-up charge — bind to caster, charge aura pulses in a
  * 5-pulse loop, targets get marked, then a radial burst of ring sparks.
  */
-#include "shared/rcef_overlay.h"
-#include "shared/rcef_pose.h"
+#include "shared/script/rcef/rcef_overlay.h"
+#include "shared/script/rcef/rcef_pose.h"
 
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[8];
@@ -207,4 +207,4 @@ void self_destruct_motion_179_delay(W3Task *task)
 }
 
 #define RCEF_FIRST_SEQ self_destruct_seq_wait_cue_idle
-#include "shared/rcef_callbacks.inc.c"
+#include "shared/script/rcef/rcef_callbacks.inc.c"

@@ -6,7 +6,7 @@
 typedef float Vec[4];
 typedef Vec Matrix[4];
 
-#include "shared/opus_draw_lists.h"
+#include "shared/script/opus/lists_draw.h"
 #include "shared/textured_mesh_geometry.h"
 
 extern void *Sg_PacketGetPtr(void);

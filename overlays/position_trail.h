@@ -1,8 +1,8 @@
 #ifndef FFX_OVERLAY_POSITION_TRAIL_H
 #define FFX_OVERLAY_POSITION_TRAIL_H
 
-#include "shared/ego_runtime.h"
-#include "shared/ego.h"
+#include "shared/ego/effect_scheduler.h"
+#include "shared/ego/ego.h"
 
 /* 09431:1B880 constructs this effect and registers 1B290 as its update. */
 typedef struct {

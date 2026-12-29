@@ -3,10 +3,10 @@
  * model (0x3013) in a burst of particles and disappears after 50 frames; then the prop gives off sparks. At the end
  * the first target appears with the prop, plays a motion, and the picture brightens. */
 #include "shared/motion_sequence.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "scene_work.h"
 #include "vu0.h"
-#include "shared/scene_scripts.h"
+#include "shared/script/scene_scripts.h"
 
 static __inline__ void copy_vec4_a3(void *dst, void *src)
 {

@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "shared/effect_types.h"
-#include "shared/effect_script.h"
+#include "shared/script/effect_script.h"
 #include "shared/model_trail.h"
 #include "shared/effect_api.h"
 #include "shared/effect_interpolation.h"

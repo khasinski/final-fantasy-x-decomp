@@ -1,5 +1,5 @@
 #include "shared/heave_scene.h"
-#include "shared/ego_api.h"
+#include "shared/ego/api.h"
 
 extern EgoVec g_root_pos;
 extern EgoVec g_ego_unit_scale;

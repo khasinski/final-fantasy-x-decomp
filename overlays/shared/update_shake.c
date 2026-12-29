@@ -1,5 +1,5 @@
-#include "ego_short_visit.h"
-#include "ego_objects.h"
+#include "shared/ego/node/short_visit.h"
+#include "shared/ego/objects.h"
 #include "resident_api.h"
 #include "heave_scene.h"
 

@@ -1,4 +1,4 @@
-#include "ego_runtime.h"
+#include "shared/ego/effect_scheduler.h"
 
 /* Shared constructor for EgoSumVec (two vectors) and EgoRtPos (a vector and a transform). */
 typedef struct {

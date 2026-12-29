@@ -1,4 +1,4 @@
-#include "ego_init.h"
+#include "shared/ego/task_and_control_init.h"
 #include "fire_scene.h"
 #include "resident_api.h"
 #include "fire_globals.h"

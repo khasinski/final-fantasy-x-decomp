@@ -1,5 +1,5 @@
 #include "ffx/particle_step.h"
-#include "opus_runtime.h"
+#include "shared/script/opus/runtime.h"
 
 extern char D_01B09B98[];
 extern int g_particle_slot_keys[64];
@@ -28,7 +28,7 @@ void opus_ovl_run_post_unchecked(void)
 #define SHARED_S3 printf
 #define SHARED_S4 D_01B09B98
 #define SHARED_S5 g_particle_slots
-#include "opus_particle_start.inc.c"
+#include "shared/script/opus/particle_start.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
@@ -39,7 +39,7 @@ void opus_ovl_run_post_unchecked(void)
 #define SHARED_FN opus_ovl_part_run
 #define SHARED_S1 g_particle_heap_mgr
 #define SHARED_S2 g_particle_slot_keys
-#include "opus_particle_update.inc.c"
+#include "shared/script/opus/particle_update.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

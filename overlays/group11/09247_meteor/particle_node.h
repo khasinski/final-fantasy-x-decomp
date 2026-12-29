@@ -1,7 +1,7 @@
 #ifndef FFX_09247_PARTICLE_NODE_H
 #define FFX_09247_PARTICLE_NODE_H
 
-#include "shared/ego.h"
+#include "shared/ego/ego.h"
 #include "shared/particle_step.h"
 #include "particle_node_config.h"
 #include "ffx/script_slot.h"

@@ -1,6 +1,6 @@
 /* Overlay 9250: particle and scene helpers. */
 
-#include "timed_effect.h"
+#include "shared/task/timed/timed_effect.h"
 
 #include "vector_normalization.h"
 

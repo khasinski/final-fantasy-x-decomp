@@ -2,7 +2,7 @@
  * target: part 0 at ground height, or part 1 at the point that is aimed at if the target flies. The map is dimmed to
  * a third. The task, shared with the underwater version 09141, applies the damage at 0.95 seconds and brings the map
  * light back at 2 seconds. */
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/elemental_spell.h"
 
 extern void ego_multi_hit_strike_damage_fade_task_095s(EgoTaskCall *);

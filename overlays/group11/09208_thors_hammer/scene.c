@@ -4,7 +4,7 @@
  * take damage at the end, then the four tasks are told to stop. */
 struct Oef2Hdr;
 #define TARGET_GROUP_SPECIAL_CENTER
-#include "shared/ego_objects.h"
+#include "shared/ego/objects.h"
 #include "shared/particle_config.h"
 #include "scene_controller_state.h"
 #include "shared/resident_api.h"
