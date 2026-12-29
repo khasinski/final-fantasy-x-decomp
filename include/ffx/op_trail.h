@@ -46,7 +46,8 @@ enum { OP_SCRATCH_DEPTH = 32 };
 enum {
     OP_GLOBAL_PACKET_BASE = 0x01D00000,
     OP_SPR_BASE = 0x70000000,
-    OP_SPR_END = OP_SPR_BASE + 0x4000
+    OP_SPR_END = OP_SPR_BASE + 0x4000,
+    OP_SPR_LAST_PAGE = OP_SPR_END - 0x100
 };
 typedef struct OpScratchDump {
     OpChain10 *previous;
