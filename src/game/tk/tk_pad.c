@@ -6,52 +6,86 @@
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
+#include "ffx/op_pad.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/op_sif_ext.h"
 
-void TkSetPadButtonMap(s32 a, s32 b, s32 c, s32 d) {
-    g_TkPadButtonMap[a][b][c] = d;
+/* libpad: scePadGetState, scePadGetReqState, controller types and query terms */
+enum {
+    PAD_STATE_DISCONNECTED, PAD_STATE_FIND_PAD, PAD_STATE_FIND_CTP1,
+    PAD_STATE_EXEC_CMD = 5, PAD_STATE_STABLE, PAD_STATE_ERROR
+};
+enum { PAD_REQ_COMPLETE, PAD_REQ_FAILED, PAD_REQ_BUSY };
+enum { PAD_ID_STANDARD = 4, PAD_ID_JOYSTICK = 5, PAD_ID_DUALSHOCK = 7 };
+enum { PAD_MODE_CUR_ID = 1, PAD_MODE_CUR_EX_ID, PAD_MODE_CUR_EX_OFFS, PAD_MODE_ID_TABLE };
+enum { PAD_ACT_FUNC = 1, PAD_ACT_SUB_FUNC, PAD_ACT_SIZE };
+enum { PAD_NO_ACTUATOR = 0xFF };
+
+/* TkControler.state */
+enum {
+    TK_PAD_WAIT_INFO = 1,   /* ask for the type of the controller */
+    TK_PAD_SET_ANALOG,      /* switch a DualShock to analog mode */
+    TK_PAD_SET_ACTUATORS,   /* assign the motors */
+    TK_PAD_ALIGNED,         /* the assignment was sent */
+    TK_PAD_READY,
+    TK_PAD_MODE_REQUESTED,  /* wait until the mode has changed */
+    TK_PAD_PRESS_REQUESTED  /* wait until the buttons report pressure */
+};
+
+/* TkControler.result */
+enum { TK_PAD_NO_DATA, TK_PAD_NEW_DATA, TK_PAD_KEEP_LAST };
+
+/* TkControler.actShift for a motor that the controller does not have */
+enum { TK_ACT_NONE = 8 };
+
+/* Entries of the analog arrays */
+enum { PAD_STICKS = 0, PAD_PRESSURES = 4, PAD_AXIS_X = 12, PAD_AXIS_Y = 13, PAD_ANALOG_COUNT = 16 };
+enum { PAD_ANALOG_CENTER = 0x80, STICK_LOW = 0x20, STICK_HIGH = 0xE0 };
+
+void TkSetPadButtonMap(s32 port, s32 slot, s32 button, s32 action) {
+    g_TkPadButtonMap[port][slot][button] = action;
 }
 
-int TkFindPadButton(int a, int b, int c) {
-    u8 target = g_TkPadButtonBitTable[c];
+int TkFindPadButton(int port, int slot, int pressure) {
+    u8 target = g_TkPadButtonBitTable[pressure];
     int i;
 
     for (i = 0; i < 16; i++) {
-        if (g_TkPadButtonMap[a][b][i] == target) {
+        if (g_TkPadButtonMap[port][slot][i] == target) {
             return i;
         }
     }
     return -1;
 }
 
-int TkGetControlerBindAnalogIndex(int a, int b, int c) {
-    int v;
+/* Analog entry of a button after the reassignment. Sticks and axes are not reassigned. */
+int TkGetControlerBindAnalogIndex(int port, int slot, int index) {
+    int bit;
     int i;
     s8 *p;
 
-    if (c < 4) {
-        return c;
+    if (index < PAD_PRESSURES) {
+        return index;
     }
-    if (c >= 12) {
-        return c;
+    if (index >= PAD_AXIS_X) {
+        return index;
     }
-    c -= 4;
-    v = TkFindPadButton(a, b, c);
-    if (v < 0) {
-        printf(g_TkPadIllegalControllerFmt, c);
+    index -= PAD_PRESSURES;
+    bit = TkFindPadButton(port, slot, index);
+    if (bit < 0) {
+        printf(g_TkPadIllegalControllerFmt, index);
         return 0;
     }
     for (i = 0, p = g_TkPadButtonBitTable; ; i++) {
-        if (v == *p++) {
-            return i + 4;
+        if (bit == *p++) {
+            return i + PAD_PRESSURES;
         }
     }
 }
 
-int TkGetControlerBind(s32 a, s32 b, int maskArg) {
+int TkGetControlerBind(s32 port, s32 slot, int maskArg) {
     u16 mask = maskArg;
-    u8 *map = g_TkPadButtonMap[a][b];
+    u8 *map = g_TkPadButtonMap[port][slot];
     u16 v = 0;
     s32 i;
 
@@ -63,75 +97,76 @@ int TkGetControlerBind(s32 a, s32 b, int maskArg) {
     return v;
 }
 
-TkControlerHist *Pad_GetFrame(s32 a, s32 b, s32 c) {
-    TkControler *p = &g_TkControlerPads[a][b];
+/* age 0 is the newest sample, -1 the one before */
+TkControlerHist *Pad_GetFrame(s32 port, s32 slot, s32 age) {
+    TkControler *p = &g_TkControlerPads[port][slot];
 
-    return &p->ring[(p->head + c) & 3];
+    return &p->ring[(p->head + age) & 3];
 }
 
-void TkSetControlerPadActuatorMode(s32 a, s32 b, s32 v) {
-    TkControler *p = &g_TkControlerPads[a][b];
+void TkSetControlerPadActuatorMode(s32 port, s32 slot, s32 v) {
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     p->actuatorMode = v;
 }
 
-u8 TkGetControlerActuatorMode(s32 a, s32 b) {
-    TkControler *p = &g_TkControlerPads[a][b];
+u8 TkGetControlerActuatorMode(s32 port, s32 slot) {
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     return p->actuatorMode;
 }
 
-s32 TkGetControlerActuatorCount(s32 a, s32 b) {
-    TkControler *p = &g_TkControlerPads[a][b];
+s32 TkGetControlerActuatorCount(s32 port, s32 slot) {
+    TkControler *p = &g_TkControlerPads[port][slot];
     s32 v = 0;
-    if (p->state == 5) {
-        v = p->actShift[0] != 8;
-        if (p->actShift[1] != 8) {
+    if (p->state == TK_PAD_READY) {
+        v = p->actShift[0] != TK_ACT_NONE;
+        if (p->actShift[1] != TK_ACT_NONE) {
             v++;
         }
     }
     return v;
 }
 
-void Pad_SetActuatorFE(s32 a, s32 b, s32 v) {
-    TkControler *p = &g_TkControlerPads[a][b];
+void Pad_SetActuatorFE(s32 port, s32 slot, s32 v) {
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     p->actuator[0] = v;
 }
 
-void Pad_SetActuatorFF(s32 a, s32 b, s32 v) {
-    TkControler *p = &g_TkControlerPads[a][b];
+void Pad_SetActuatorFF(s32 port, s32 slot, s32 v) {
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     p->actuator[1] = v;
 }
 
-u8 TkGetControlerId(s32 a, s32 b) {
-    TkControler *p = &g_TkControlerPads[a][b];
+u8 TkGetControlerId(s32 port, s32 slot) {
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     return p->id;
 }
 
-u8 TkGetControlerPress(s32 a, s32 b) {
-    TkControler *p = &g_TkControlerPads[a][b];
+u8 TkGetControlerPress(s32 port, s32 slot) {
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     return p->press;
 }
 
-u8 TkGetControlerIdHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->id;
+u8 TkGetControlerIdHist(s32 port, s32 slot, s32 age) {
+    return Pad_GetFrame(port, slot, age)->id;
 }
 
-u8 TkGetControlerPressHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->press;
+u8 TkGetControlerPressHist(s32 port, s32 slot, s32 age) {
+    return Pad_GetFrame(port, slot, age)->press;
 }
 
-int TkGetControlerHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->held;
+int TkGetControlerHist(s32 port, s32 slot, s32 age) {
+    return Pad_GetFrame(port, slot, age)->held;
 }
 
-void TkClearControlerHist(int a, int b, int c)
+void TkClearControlerHist(int port, int slot, int age)
 {
-    TkControlerHist *sample = Pad_GetFrame(a, b, c);
+    TkControlerHist *sample = Pad_GetFrame(port, slot, age);
 
     sample->held = 0;
     sample->trig = 0;
@@ -141,30 +176,30 @@ void TkClearControlerHist(int a, int b, int c)
 #endif
 }
 
-u16 TkGetControlerReptHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->rept;
+u16 TkGetControlerReptHist(s32 port, s32 slot, s32 age) {
+    return Pad_GetFrame(port, slot, age)->rept;
 }
 
 #ifndef FFX_TARGET_JP
-u16 TkGetControlerRept2Hist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->rept2;
+u16 TkGetControlerRept2Hist(s32 port, s32 slot, s32 age) {
+    return Pad_GetFrame(port, slot, age)->rept2;
 }
 
 #endif
-u16 TkGetControlerTrigHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->trig;
+u16 TkGetControlerTrigHist(s32 port, s32 slot, s32 age) {
+    return Pad_GetFrame(port, slot, age)->trig;
 }
 
-u16 TkGetControlerTrigRHist(s32 a, s32 b, s32 c) {
-    return Pad_GetFrame(a, b, c)->trigR;
+u16 TkGetControlerTrigRHist(s32 port, s32 slot, s32 age) {
+    return Pad_GetFrame(port, slot, age)->trigR;
 }
 
-u8 TkGetControlerAnalogHist(s32 a, s32 b, s32 idx, s32 c) {
-    return Pad_GetFrame(a, b, c)->analog[idx];
+u8 TkGetControlerAnalogHist(s32 port, s32 slot, s32 idx, s32 age) {
+    return Pad_GetFrame(port, slot, age)->analog[idx];
 }
 
-u8 TkGetControlerAnalog(s32 a, s32 b, s32 idx) {
-    TkControler *p = &g_TkControlerPads[a][b];
+u8 TkGetControlerAnalog(s32 port, s32 slot, s32 idx) {
+    TkControler *p = &g_TkControlerPads[port][slot];
 
     return p->analog[idx];
 }
@@ -172,28 +207,28 @@ u8 TkGetControlerAnalog(s32 a, s32 b, s32 idx) {
 void Pad_ResetAnalogAt0C(TkControlerHist *e) {
     s32 i;
 
-    for (i = 0; i < 4; i++) {
-        e->analog[i] = 0x80;
+    for (i = 0; i < PAD_PRESSURES; i++) {
+        e->analog[i] = PAD_ANALOG_CENTER;
     }
-    for (i = 4; i < 12; i++) {
+    for (i = PAD_PRESSURES; i < PAD_AXIS_X; i++) {
         e->analog[i] = 0;
     }
-    for (; i < 16; i++) {
-        e->analog[i] = 0x80;
+    for (; i < PAD_ANALOG_COUNT; i++) {
+        e->analog[i] = PAD_ANALOG_CENTER;
     }
 }
 
 void Pad_ResetAnalog(TkControler *p) {
     s32 i;
 
-    for (i = 0; i < 4; i++) {
-        p->analog[i] = 0x80;
+    for (i = 0; i < PAD_PRESSURES; i++) {
+        p->analog[i] = PAD_ANALOG_CENTER;
     }
-    for (i = 4; i < 12; i++) {
+    for (i = PAD_PRESSURES; i < PAD_AXIS_X; i++) {
         p->analog[i] = 0;
     }
-    for (; i < 16; i++) {
-        p->analog[i] = 0x80;
+    for (; i < PAD_ANALOG_COUNT; i++) {
+        p->analog[i] = PAD_ANALOG_CENTER;
     }
 }
 
@@ -210,8 +245,8 @@ void Pad_ResetWork(TkControlerHist *e) {
 }
 
 void Pad_ResetMode(TkControler *p) {
-    p->actShift[0] = 8;
-    p->actShift[1] = 8;
+    p->actShift[0] = TK_ACT_NONE;
+    p->actShift[1] = TK_ACT_NONE;
 }
 
 void op_slot_bytes_reset(TkControler *p) {
@@ -219,10 +254,10 @@ void op_slot_bytes_reset(TkControler *p) {
 
     p->actuator[0] = 0;
     p->actuator[1] = 0;
-    p->actShift[0] = 8;
-    p->actShift[1] = 8;
+    p->actShift[0] = TK_ACT_NONE;
+    p->actShift[1] = TK_ACT_NONE;
     for (i = 0; i < 6; i++) {
-        p->actAlign[i] = 0xFF;
+        p->actAlign[i] = PAD_NO_ACTUATOR;
         p->actDirect[i] = 0;
     }
 }
@@ -302,6 +337,7 @@ u16 Pad_RepeatButtons(TkControler *p, TkControlerHist *entry, u16 now, u16 old, 
 #endif
 }
 
+/* Sticks and pressures of one report. Controllers without pressure give fixed values for pressed buttons. */
 void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)
 {
     u8 *src = buf + 4;
@@ -310,6 +346,7 @@ void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)
     s32 i;
     u8 *dpad;
 
+    /* The low nibble counts halfwords, the first one holds the buttons. */
     rem &= 0xF;
     rem <<= 1;
     rem -= 2;
@@ -317,7 +354,7 @@ void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)
         rem = -1;
     }
     Pad_ResetAnalog(p);
-    if (type != 5 && type != 7) {
+    if (type != PAD_ID_JOYSTICK && type != PAD_ID_DUALSHOCK) {
         return;
     }
     for (i = 0; rem > 0 && i < 4; i++) {
@@ -329,58 +366,58 @@ void Pad_UpdateAnalog(TkControler *p, u8 *buf, u16 buttons)
     if (rem > 0) {
         for (i = 0; rem > 0 && i < 8; i++, src++) {
             if ((buttons >> (u8)g_TkPadButtonBitTable[i]) & 1) {
-                p->analog[i + 4] = *src;
+                p->analog[i + PAD_PRESSURES] = *src;
             }
             rem--;
         }
     } else {
         for (i = 0; i < 8; i++) {
             if ((buttons >> (u8)g_TkPadButtonBitTable[i]) & 1) {
-                p->analog[i + 4] = 0x3F;
+                p->analog[i + PAD_PRESSURES] = 0x3F;
             }
         }
     }
     if (rem > 0) {
-        if (buttons & 0x2000) {
+        if (buttons & OP_PAD_RIGHT) {
             int v = dpad[0];
-            p->analog[12] = (v >> 1) - 0x80;
+            p->analog[PAD_AXIS_X] = (v >> 1) - 0x80;
         }
-        if (buttons & 0x8000) {
+        if (buttons & OP_PAD_LEFT) {
             int v = dpad[1];
-            p->analog[12] = 0x7F - (v >> 1);
+            p->analog[PAD_AXIS_X] = 0x7F - (v >> 1);
         }
-        if (buttons & 0x1000) {
+        if (buttons & OP_PAD_UP) {
             int v = dpad[2];
-            p->analog[13] = 0x7F - (v >> 1);
+            p->analog[PAD_AXIS_Y] = 0x7F - (v >> 1);
         }
-        if (buttons & 0x4000) {
+        if (buttons & OP_PAD_DOWN) {
             int v = dpad[3];
-            p->analog[13] = (v >> 1) - 0x80;
+            p->analog[PAD_AXIS_Y] = (v >> 1) - 0x80;
         }
     } else {
-        if (buttons & 0x2000) {
-            p->analog[12] = 0xBF;
+        if (buttons & OP_PAD_RIGHT) {
+            p->analog[PAD_AXIS_X] = 0xBF;
         }
-        if (buttons & 0x8000) {
-            p->analog[12] = 0x40;
+        if (buttons & OP_PAD_LEFT) {
+            p->analog[PAD_AXIS_X] = 0x40;
         }
-        if (buttons & 0x1000) {
-            p->analog[13] = 0x40;
+        if (buttons & OP_PAD_UP) {
+            p->analog[PAD_AXIS_Y] = 0x40;
         }
-        if (buttons & 0x4000) {
-            p->analog[13] = 0xBF;
+        if (buttons & OP_PAD_DOWN) {
+            p->analog[PAD_AXIS_Y] = 0xBF;
         }
     }
 #ifndef FFX_TARGET_JP
-    if (p->analog[2] < 0x20) {
-        p->buttonsStick = (p->buttonsStick | 0x8000) & 0xDFFF;
-    } else if (p->analog[2] >= 0xE1) {
-        p->buttonsStick = (p->buttonsStick | 0x2000) & 0x7FFF;
+    if (p->analog[OP_PAD_LEFT_X] < STICK_LOW) {
+        p->buttonsStick = (p->buttonsStick | OP_PAD_LEFT) & (0xFFFF & ~OP_PAD_RIGHT);
+    } else if (p->analog[OP_PAD_LEFT_X] >= STICK_HIGH + 1) {
+        p->buttonsStick = (p->buttonsStick | OP_PAD_RIGHT) & (0xFFFF & ~OP_PAD_LEFT);
     }
-    if (p->analog[3] >= 0xE1) {
-        p->buttonsStick = (p->buttonsStick | 0x4000) & 0xEFFF;
-    } else if (p->analog[3] < 0x20) {
-        p->buttonsStick = (p->buttonsStick | 0x1000) & 0xBFFF;
+    if (p->analog[OP_PAD_LEFT_Y] >= STICK_HIGH + 1) {
+        p->buttonsStick = (p->buttonsStick | OP_PAD_DOWN) & (0xFFFF & ~OP_PAD_UP);
+    } else if (p->analog[OP_PAD_LEFT_Y] < STICK_LOW) {
+        p->buttonsStick = (p->buttonsStick | OP_PAD_UP) & (0xFFFF & ~OP_PAD_DOWN);
     }
 #endif
 }
@@ -396,57 +433,57 @@ void Pad_UpdateFrame(s32 port, s32 slot, u8 *buf)
     u8 old_head = p->head;
     TkControlerHist *prev;
     TkControlerHist *cur;
-    u16 b0;
+    u16 buttons;
 #ifndef FFX_TARGET_JP
-    u16 b1;
+    u16 stick;
 #endif
-    u8 st0;
-    u8 st1;
+    u8 id;
+    u8 result;
 
-    st0 = p->id;
-    st1 = p->result;
-    b0 = p->buttons;
+    id = p->id;
+    result = p->result;
+    buttons = p->buttons;
     p->head = (old_head + 1) & 3;
 #ifndef FFX_TARGET_JP
-    b1 = p->buttonsStick;
+    stick = p->buttonsStick;
 #endif
     prev = _tk_pad_ring(p, old_head);
     cur = _tk_pad_ring(p, p->head);
-    cur->id = st0;
+    cur->id = id;
     cur->press = p->press;
-    switch (st1) {
-    case 0:
+    switch (result) {
+    case TK_PAD_NO_DATA:
         break;
-    case 1:
+    case TK_PAD_NEW_DATA:
         {
-            u16 p_w2;
+            u16 oldButtons;
 #ifndef FFX_TARGET_JP
-            u16 p_w1E;
+            u16 oldStick;
 #endif
             s32 i;
-            cur->buttons = b0;
-            cur->held = b0;
+            cur->buttons = buttons;
+            cur->held = buttons;
 #ifndef FFX_TARGET_JP
-            cur->buttonsStick = b1;
+            cur->buttonsStick = stick;
 #endif
-            p_w2 = prev->buttons;
+            oldButtons = prev->buttons;
 #ifndef FFX_TARGET_JP
-            p_w1E = prev->buttonsStick;
+            oldStick = prev->buttonsStick;
 #endif
-            cur->trig = b0 & (p_w2 ^ b0);
-            cur->trigR = p_w2 & (p_w2 ^ b0);
-            for (i = 0; i < 16; i++) {
+            cur->trig = buttons & (oldButtons ^ buttons);
+            cur->trigR = oldButtons & (oldButtons ^ buttons);
+            for (i = 0; i < PAD_ANALOG_COUNT; i++) {
                 cur->analog[i] = p->analog[i];
             }
 #ifdef FFX_TARGET_JP
-            Pad_RepeatButtons(p, cur, b0, p_w2);
+            Pad_RepeatButtons(p, cur, buttons, oldButtons);
 #else
-            cur->rept = Pad_RepeatButtons(p, cur, b0, p_w2, 0);
-            cur->rept2 = Pad_RepeatButtons(p, cur, b1, p_w1E, 1);
+            cur->rept = Pad_RepeatButtons(p, cur, buttons, oldButtons, 0);
+            cur->rept2 = Pad_RepeatButtons(p, cur, stick, oldStick, 1);
 #endif
         }
         break;
-    case 2:
+    case TK_PAD_KEEP_LAST:
         *cur = *prev;
         cur->trig = 0;
         cur->trigR = 0;
@@ -471,7 +508,7 @@ int Pad_CheckPressMode(int port, int slot, int state, u8 *info)
     if (scePadInfoPressMode(port, slot) == 1) {
         if ((info[1] & 0xF) != 9) {
             if (scePadEnterPressMode(port, slot) != 0) {
-                state = 7;
+                state = TK_PAD_PRESS_REQUESTED;
             }
         }
     } else {
@@ -480,42 +517,43 @@ int Pad_CheckPressMode(int port, int slot, int state, u8 *info)
     return state;
 }
 
+/* The motors of the first usable combination, small in the low byte, large in the next */
 int Pad_ActuatorIds(int port, int slot)
 {
-    int a;
-    int b;
-    int n;
+    int small;
+    int large;
+    int combinations;
     int i;
-    int m;
+    int count;
     int j;
     int id;
     int r;
 
     r = scePadInfoAct(port, slot, -1, 0);
-    a = 0xFF;
-    b = 0xFF;
+    small = PAD_NO_ACTUATOR;
+    large = PAD_NO_ACTUATOR;
     if (r != 0) {
-        n = scePadInfoComb(port, slot, -1, 0);
-        for (i = 0; i < n; i++) {
-            m = scePadInfoComb(port, slot, i, -1);
-            a = 0xFF;
-            b = 0xFF;
-            for (j = 0; j < m; j++) {
+        combinations = scePadInfoComb(port, slot, -1, 0);
+        for (i = 0; i < combinations; i++) {
+            count = scePadInfoComb(port, slot, i, -1);
+            small = PAD_NO_ACTUATOR;
+            large = PAD_NO_ACTUATOR;
+            for (j = 0; j < count; j++) {
                 id = scePadInfoComb(port, slot, i, j);
-                r = scePadInfoAct(port, slot, id, 2);
+                r = scePadInfoAct(port, slot, id, PAD_ACT_SUB_FUNC);
                 if (r == 1) {
-                    a = id;
+                    small = id;
                 }
                 if (r == 2) {
-                    b = id;
+                    large = id;
                 }
             }
-            if ((a | b) != 0xFF) {
+            if ((small | large) != PAD_NO_ACTUATOR) {
                 break;
             }
         }
     }
-    return a | (b << 8);
+    return small | (large << 8);
 }
 
 void TkUpdateControlerActuator(TkControler *o) {
@@ -534,74 +572,76 @@ void TkUpdateControlerActuator(TkControler *o) {
     o->actDirect[1] = r1;
 }
 
-int TkPadInfoAct(int a, int b, int c)
+/* Bits that the motor takes: 1 for a switch, 8 for a strength */
+int TkPadInfoAct(int port, int slot, int id)
 {
-    if (c == 0xFF) {
+    if (id == PAD_NO_ACTUATOR) {
         return 0;
     }
-    return scePadInfoAct(a, b, c, 3) == 0 ? 1 : 8;
+    return scePadInfoAct(port, slot, id, PAD_ACT_SIZE) == 0 ? 1 : 8;
 }
 
-void Pad_SetActuatorPair(TkControler *a, u8 b, u8 c) {
-    a->actAlign[0] = b;
-    a->actAlign[1] = c;
-    a->actDirect[0] = 0;
-    a->actDirect[1] = 0;
+void Pad_SetActuatorPair(TkControler *p, u8 small, u8 large) {
+    p->actAlign[0] = small;
+    p->actAlign[1] = large;
+    p->actDirect[0] = 0;
+    p->actDirect[1] = 0;
 }
 
 #ifdef FFX_TARGET_JP
-void Pad_ReadCurrDevice(TkControler *a2, u8 *a3)
+void Pad_ReadCurrDevice(TkControler *p, u8 *report)
 #else
-void Pad_ReadCurrDevice(s32 a0, s32 a1, TkControler *a2, u8 *a3)
+void Pad_ReadCurrDevice(s32 port, s32 slot, TkControler *p, u8 *report)
 #endif
 {
-    u16 s0 = ~((a3[2] << 8) | a3[3]);
+    u16 buttons = ~((report[2] << 8) | report[3]);
     s32 type;
     s32 len;
     s32 i;
     u16 old;
 
-    if ((s0 & 0xA000) == 0xA000) {
-        s0 &= 0x5FFF;
+    if ((buttons & (OP_PAD_LEFT | OP_PAD_RIGHT)) == (OP_PAD_LEFT | OP_PAD_RIGHT)) {
+        buttons &= 0xFFFF & ~(OP_PAD_LEFT | OP_PAD_RIGHT);
     }
-    if ((s0 & 0x5000) == 0x5000) {
-        s0 &= 0xAFFF;
+    if ((buttons & (OP_PAD_UP | OP_PAD_DOWN)) == (OP_PAD_UP | OP_PAD_DOWN)) {
+        buttons &= 0xFFFF & ~(OP_PAD_UP | OP_PAD_DOWN);
     }
-    len = a3[1];
+    len = report[1];
     type = (u32)len >> 4;
     len &= 0xF;
     len <<= 1;
     switch (type) {
     case 6:
-        s0 = 0;
+        buttons = 0;
         for (i = 3; i < len; i++) {
-            a3[i] = 0x80;
+            report[i] = 0x80;
         }
-        a3[1] = 0x42;
+        report[1] = 0x42;
         break;
     case 2:
-        a3[1] = 0x22;
+        report[1] = 0x22;
         break;
     }
 #ifndef FFX_TARGET_JP
 #if defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA) || defined(FFX_TARGET_OPM)
-    if (FFXGetLang() != 0 && a0 == 0 && a1 == 0) {
+    if (FFXGetLang() != 0 && port == 0 && slot == 0) {
 #else
-    if (TkGetSavedLang() != 0 && a0 == 0 && a1 == 0) {
+    if (TkGetSavedLang() != 0 && port == 0 && slot == 0) {
 #endif
-        old = s0;
-        s0 &= 0xFF9F;
-        if (old & 0x40) {
-            s0 |= 0x20;
+        /* Outside Japanese, cross and circle change places on the first pad. */
+        old = buttons;
+        buttons &= 0xFFFF & ~(OP_PAD_CROSS | OP_PAD_CIRCLE);
+        if (old & OP_PAD_CROSS) {
+            buttons |= OP_PAD_CIRCLE;
         }
-        if (old & 0x20) {
-            s0 |= 0x40;
+        if (old & OP_PAD_CIRCLE) {
+            buttons |= OP_PAD_CROSS;
         }
     }
 #endif
-    a2->buttons = s0;
+    p->buttons = buttons;
 #ifndef FFX_TARGET_JP
-    a2->buttonsStick = s0;
+    p->buttonsStick = buttons;
 #endif
 }
 
@@ -631,81 +671,81 @@ int scePadSetActDirect(int, int, void *);
 void Pad_ScanPort(s32 port, s32 slot, u8 *buf)
 {
     TkControler *p = &g_TkControlerPads[port][slot];
-    s32 ret = 0;
+    s32 ret = TK_PAD_NO_DATA;
     s32 st;
     s32 r;
 
     r = scePadGetState(port, slot);
     st = p->state;
     switch (r) {
-    case 0:
-        st = 1;
+    case PAD_STATE_DISCONNECTED:
+        st = TK_PAD_WAIT_INFO;
         op_slot_bytes_reset(p);
         Pad_ResetSlots(p);
         p->press = 0;
         break;
-    case 7:
-        ret = 2;
+    case PAD_STATE_ERROR:
+        ret = TK_PAD_KEEP_LAST;
         break;
-    case 2:
-    case 6:
+    case PAD_STATE_FIND_CTP1:
+    case PAD_STATE_STABLE:
         Pad_ReadAndUpdate(port, slot, buf);
-        if (st == 6 && scePadGetReqState(port, slot) == 1) {
-            st = 1;
+        if (st == TK_PAD_MODE_REQUESTED && scePadGetReqState(port, slot) == PAD_REQ_FAILED) {
+            st = TK_PAD_WAIT_INFO;
             break;
         }
-        if (st == 7) {
+        if (st == TK_PAD_PRESS_REQUESTED) {
             s32 r = scePadGetReqState(port, slot);
-            if (r == 1) {
-                st = Pad_CheckPressMode(port, slot, 3, buf);
+            if (r == PAD_REQ_FAILED) {
+                st = Pad_CheckPressMode(port, slot, TK_PAD_SET_ACTUATORS, buf);
                 break;
             }
-            if (r == 0) {
+            if (r == PAD_REQ_COMPLETE) {
                 p->press = 1;
-                st = 3;
+                st = TK_PAD_SET_ACTUATORS;
             }
         }
-        if (st == 4) {
-            st = 5;
+        if (st == TK_PAD_ALIGNED) {
+            st = TK_PAD_READY;
         }
         switch (st) {
-        case 2:
-            if (scePadInfoMode(port, slot, 4, -1) != 0) {
-                st = scePadSetMainMode(port, slot, 1, 3) ? 6 : 1;
+        case TK_PAD_SET_ANALOG:
+            if (scePadInfoMode(port, slot, PAD_MODE_ID_TABLE, -1) != 0) {
+                st = scePadSetMainMode(port, slot, 1, 3) ? TK_PAD_MODE_REQUESTED : TK_PAD_WAIT_INFO;
             } else {
-                st = 5;
+                st = TK_PAD_READY;
             }
             break;
-        case 6:
+        case TK_PAD_MODE_REQUESTED:
             p->press = 0;
-            st = Pad_CheckPressMode(port, slot, 3, buf);
+            st = Pad_CheckPressMode(port, slot, TK_PAD_SET_ACTUATORS, buf);
             break;
-        case 1:
+        case TK_PAD_WAIT_INFO:
             p->press = 0;
             if (p->infoWait == 0) {
                 p->infoWait++;
             } else {
-                s32 m = scePadInfoMode(port, slot, 1, 0);
-                if (m != 0) {
-                    u16 m2 = scePadInfoMode(port, slot, 2, 0);
-                    if (m2 != 0) {
-                        m = m2;
+                s32 id = scePadInfoMode(port, slot, PAD_MODE_CUR_ID, 0);
+                if (id != 0) {
+                    u16 exId = scePadInfoMode(port, slot, PAD_MODE_CUR_EX_ID, 0);
+                    if (exId != 0) {
+                        id = exId;
                     }
-                    switch (m) {
-                    case 7:
-                        st = 6;
+                    switch (id) {
+                    case PAD_ID_DUALSHOCK:
+                        st = TK_PAD_MODE_REQUESTED;
                         break;
-                    case 4:
-                        st = 2;
+                    case PAD_ID_STANDARD:
+                        st = TK_PAD_SET_ANALOG;
                         break;
                     default:
-                        st = 5;
+                        st = TK_PAD_READY;
                         break;
                     }
                 }
             }
             break;
-        case 3: {
+        case TK_PAD_SET_ACTUATORS: {
             u32 lo = Pad_ActuatorIds(port, slot);
             u32 hi = (lo >> 8) & 0xFF;
 
@@ -713,42 +753,42 @@ void Pad_ScanPort(s32 port, s32 slot, u8 *buf)
             Pad_SetActuatorPair(p, lo, hi);
             hi = TkPadInfoAct(port, slot, hi);
             lo = TkPadInfoAct(port, slot, lo);
-            p->actShift[1] = 8 - hi;
-            p->actShift[0] = 8 - lo;
+            p->actShift[1] = TK_ACT_NONE - hi;
+            p->actShift[0] = TK_ACT_NONE - lo;
             if ((hi | lo) == 0) {
-                st = 5;
+                st = TK_PAD_READY;
             } else {
                 scePadSetActAlign(port, slot, p->actAlign);
-                st = 4;
+                st = TK_PAD_ALIGNED;
             }
             break;
         }
         }
-        if (st == 5) {
-            st = Pad_CheckPressMode(port, slot, 5, buf);
-            if (st == 5) {
-                ret = 2;
+        if (st == TK_PAD_READY) {
+            st = Pad_CheckPressMode(port, slot, TK_PAD_READY, buf);
+            if (st == TK_PAD_READY) {
+                ret = TK_PAD_KEEP_LAST;
                 TkUpdateControlerActuator(p);
                 scePadSetActDirect(port, slot, p->actDirect);
                 if (*(s8 *)buf == 0) {
-                    ret = 1;
+                    ret = TK_PAD_NEW_DATA;
                 }
             } else {
                 p->press = 0;
             }
         }
         break;
-    case 1:
+    case PAD_STATE_FIND_PAD:
     case 3:
     case 4:
-    case 5:
+    case PAD_STATE_EXEC_CMD:
     default:
         break;
     }
     p->state = st;
-    if (ret == 1) {
+    if (ret == TK_PAD_NEW_DATA) {
         p->id = buf[1] >> 4;
-    } else if (ret != 2) {
+    } else if (ret != TK_PAD_KEEP_LAST) {
         p->id = 0xFF;
     }
     p->result = ret;
@@ -808,24 +848,20 @@ void TkOpenControler(s32 port, s32 slot) {
 #endif
 }
 
-void Pad_PortClose(s32 a, s32 b) {
-    s32 var_16;
-    s32 var_17;
+/* A negative port closes all of them. */
+void Pad_PortClose(s32 port, s32 slot) {
+    s32 i, j;
 
-    if (a < 0) {
-        var_17 = 0;
-        do {
-            var_16 = 0;
-            do {
-                Pad_PortClose(var_17, var_16);
-                var_16 += 1;
-            } while (var_16 <= 0);
-            var_17 += 1;
-        } while (var_17 < 2);
+    if (port < 0) {
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 1; j++) {
+                Pad_PortClose(i, j);
+            }
+        }
     }
-    if (((s32) g_TkControlerOpenMask[a] >> b) & 1) {
-        scePadPortClose(a, b);
-        g_TkControlerOpenMask[a] &= ~(1 << b);
+    if (((s32) g_TkControlerOpenMask[port] >> slot) & 1) {
+        scePadPortClose(port, slot);
+        g_TkControlerOpenMask[port] &= ~(1 << slot);
     }
 }
 
@@ -862,7 +898,7 @@ void Pad_InitWork(s32 port, s32 slot)
 
     p->state = p->enabled = 1;
     p->actuatorMode = 0;
-    p->repDelay = 0xC;
+    p->repDelay = 12;
     p->repRate = 5;
     Pad_ResetMode(p);
     op_slot_bytes_reset(p);
@@ -870,7 +906,7 @@ void Pad_InitWork(s32 port, s32 slot)
     Pad_ClearAnalogWork(port, slot);
     p->head = 0;
     p->infoWait = 0;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < 16; i++) {
         TkSetPadButtonMap(port, slot, i, i);
     }
 }
@@ -888,5 +924,10 @@ void Pad_InitWorks(void) {
 #ifndef FFX_PARTIAL_EE
 /* Logical button slots map to input bits. The remapping loop stops on -1. */
 s8 g_TkPadButtonBitTable[9] PAL_DATA("tk_pad_bits") = { 4, 5, 6, 7, 2, 3, 0, 1, -1 };
-u16 g_PadRepeatMasks[4] PAL_DATA("tk_pad_repeat") = { 0x5000, 0xA000, 0x00F0, 0x060F };
+u16 g_PadRepeatMasks[4] PAL_DATA("tk_pad_repeat") = {
+    OP_PAD_UP | OP_PAD_DOWN,
+    OP_PAD_LEFT | OP_PAD_RIGHT,
+    OP_PAD_TRIANGLE | OP_PAD_CIRCLE | OP_PAD_CROSS | OP_PAD_SQUARE,
+    OP_PAD_L1 | OP_PAD_R1 | OP_PAD_L2 | OP_PAD_R2 | OP_PAD_L3 | OP_PAD_R3
+};
 #endif

@@ -1,7 +1,7 @@
 /* tu_034 0x11eda0-0x11ee40: low; unk_11EDA0 (config/tu_map.tsv) */
-/* The magazine demo prints a matrix or a hex dump. In PAL one function is empty, three only count down the size, and one
- * calls another of them. One is still called in ch_draw_tex.c with the address and size of the VU1 data memory, just
- * before a break into the debugger. */
+/* Dumps for the developers. The magazine demo prints a matrix or a hex dump. In the other releases the printing was
+ * compiled out and only the loops over the size remain. ch_draw_tex.c still dumps the VU1 data memory just before a
+ * break into the debugger. */
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
@@ -38,7 +38,7 @@ void Sg_DumpMatrix(float *m, char *label)
     DebugPrintf(g_SgDumpNewline); \
 }
 
-void func_0011EDA8(u32 *p, s32 n, void *label)
+void Sg_DumpWords(u32 *p, s32 n, void *label)
 {
     SG_DUMP_ROWS(p, n, label, g_SgDumpWordsFmt, 7, g_SgDumpWordFmt);
 }
@@ -48,63 +48,44 @@ void Sg_DumpBytes(u8 *p, s32 n, char *label)
     SG_DUMP_ROWS(p, n, label, g_SgDumpBytesFmt, 15, g_SgDumpByteFmt);
 }
 
-void func_0011EE08(u8 *p, s32 n, char *label)
+void Sg_DumpBytesByLabel(u8 *p, s32 n, char *label)
 {
     Sg_DumpBytes(p, n, label);
 }
 
-void func_0011EE10(u32 *p, s32 n, char *label)
+void Sg_DumpQuads(u32 *p, s32 n, char *label)
 {
     SG_DUMP_ROWS(p, n, label, g_SgDumpFourFmt, 3, g_SgDumpWordFmt);
 }
 #else
-void func_0011EDA0(void) {
+/* Without the output only the counter of SG_DUMP_ROWS is left. */
+#define SG_DUMP_COUNT(n) { \
+    int i; \
+    for (i = 0; i < n; i++) { \
+    } \
 }
 
-void func_0011EDA8(u32 *unused0, s32 arg1, void *unused)
+void Sg_DumpMatrix(void)
 {
-    s32 remaining;
-
-    remaining = arg1;
-    if (remaining > 0)
-    {
-        do
-        {
-            remaining -= 1;
-        } while (remaining != 0);
-    }
 }
 
-void func_0011EDD8(s32 a, s32 n)
+void Sg_DumpWords(u32 *p, s32 n, void *label)
 {
-    s32 remaining;
-
-    remaining = n;
-    if (remaining > 0)
-    {
-        do
-        {
-            remaining -= 1;
-        } while (remaining != 0);
-    }
+    SG_DUMP_COUNT(n);
 }
 
-void func_0011EE08(s32 a, s32 n)
+void Sg_DumpBytes(s32 p, s32 n)
 {
-    func_0011EDD8(a, n);
+    SG_DUMP_COUNT(n);
 }
 
-void func_0011EE10(int unused0, s32 arg1)
+void Sg_DumpBytesByLabel(s32 p, s32 n)
 {
-    s32 remaining;
+    Sg_DumpBytes(p, n);
+}
 
-    remaining = arg1;
-    if (remaining > 0)
-    {
-        do
-        {
-            remaining -= 1;
-        } while (remaining != 0);
-    }
+void Sg_DumpQuads(int p, s32 n)
+{
+    SG_DUMP_COUNT(n);
 }
 #endif

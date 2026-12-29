@@ -26,6 +26,20 @@ typedef struct TexAnimSequence {
     s16 pad;
 } TexAnimSequence;
 
+/* TexAnimChannel.mode */
+enum {
+    TEX_ANIM_LOOP = 0,   /* step through the keys, as in every mode without its own case */
+    TEX_ANIM_TOGGLE = 1, /* key 0 or 1, chosen by the caller (mouth) */
+    TEX_ANIM_BLINK = 2,  /* wait 60 to 149 frames, then play the keys once */
+    TEX_ANIM_SCROLL = 3, /* move the image over the texture in memory */
+    TEX_ANIM_TOGGLE2 = 4
+};
+/* TexAnimWorkNew.map: channel types of the file, -1 for an unused channel */
+enum {
+    TEX_CHANNEL_NONE = -1, TEX_CHANNEL_EYES, TEX_CHANNEL_MOUTH, TEX_CHANNEL_SCROLL,
+    TEX_CHANNEL_MOUTH2, TEX_CHANNEL_LOOP
+};
+
 /* Shared 0x34-byte channel record for both texture animation formats. */
 typedef struct TexAnimChannel {
     u8 *image;
@@ -50,6 +64,12 @@ typedef struct TexAnimWorkOld {
     TaWord0 images[4]; /* addresses, read them with DISC_PTR */
     TaOldHalf widths[4], heights[4];
 } TexAnimWorkOld;
+
+/* TexAnimWorkNew.status */
+enum {
+    TEX_ANIM_OK, TEX_ANIM_BAD_HEADER, TEX_ANIM_BAD_WORK, TEX_ANIM_BAD_OFFSET,
+    TEX_ANIM_BAD_DATA, TEX_ANIM_BAD_CHANNEL
+};
 
 typedef struct TexAnimWorkNew {
     s32 count;

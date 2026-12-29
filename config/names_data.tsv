@@ -1357,7 +1357,7 @@ D_00569568	g_ChrFmtNameUnderscore	ps2	agent-descr	high	%s_%s
 D_005695C0	g_ChrRadianErrorFmt	ps2	agent-review	high	'radian value error =%f' in Ch_CalcElement
 D_005695F8	g_ChrBlkSrcFileName	ps2	agent-descr	high	source-file string arg to user_malloc in Ch_ClothResetAll/MoveChrBlk_
 D_00569600	g_ChrCheckLineFmt	ps2	agent-review	high	'%s:%s:%d\n' in Ch_Check
-D_00569618	g_ChrVu1Label	ps2	agent-review	high	'vu1' label passed with VU1 mem address and size to func_0011EDA8
+D_00569618	g_ChrVu1Label	ps2	agent-review	high	'vu1' label passed with VU1 mem address and size to Sg_DumpWords
 D_00569620	g_SgPLightSrcFileName	ps2	agent-descr	high	file arg of user_malloc in Sg_PLightAllocate
 D_00569628	g_SgVifResetFmt	ps2	agent-review	high	'SG:%d:VIF_RESET' in Sg_MFIFOSync
 D_00569640	g_ChrVu1DrawModeTable	ps2	agent-review	high	{VU1 start addr, first-flag, tex mode}[8] indexed by draw mode bits in Ch_CreateVu1Packet

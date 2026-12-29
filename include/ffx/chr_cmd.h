@@ -14,7 +14,6 @@ void Cache_ClearFast(void);
 void Sg_MemFree(void *payload, s32 kind);
 struct GuideSrc;
 void Sg_IdSetPtr(struct GuideSrc *map);
-void func_0011EDD8(s32 a, s32 n);
 void Sg_SjisToEucStr(const char *src, char *dst);
 void Sg_IdFixupAndSet(struct GuideSrc *map);
 void AtelDrawSemiTrans(void);

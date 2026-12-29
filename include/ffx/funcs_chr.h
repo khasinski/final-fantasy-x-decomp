@@ -478,7 +478,6 @@ void Sg_DbLineStrip(void);
 void Sg_Db2DVertex(s32 a, s32 b);
 void Sg_DbDraw(void);
 void Sg_Dmy(void);
-void func_0011EDA0(void);
 void Sg_PcReadSetErrIgnore(s32 v);
 s32 Sg_PcReadGetLen(void);
 void Ch_Check(const char *file, s32 line);

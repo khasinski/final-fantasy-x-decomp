@@ -16,12 +16,12 @@
 
 
 extern char g_ChrVu1Label[];
-extern void func_0011EDA8(u32 *addr, int size, void *p);
+extern void Sg_DumpWords(u32 *addr, int size, void *p);
 extern void Sg_Break(void);
 
 int func_0010D008(void)
 {
-    func_0011EDA8((u32 *)0x1100C000, 0x4000, g_ChrVu1Label);
+    Sg_DumpWords((u32 *)0x1100C000, 0x4000, g_ChrVu1Label);
     SYNC();
     EI();
     Sg_Break();

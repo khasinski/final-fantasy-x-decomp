@@ -10,12 +10,12 @@ typedef struct {
     s32 count;
     Chr *owner;
     TexAnimChannel ent[64];
-    s8 flags[64];
+    s8 map[64]; /* the first 32 entries are TexAnimWorkNew.map, the loop reads on */
 } TexAnimChannels;
 
-static inline void set_channel_value(TexAnimChannel *entry, int value)
+static inline void set_channel_value(TexAnimChannel *entry, int key)
 {
-    entry->keyIndex = value;
+    entry->keyIndex = key;
     entry->elapsed = 0;
     entry->extraDuration = 0;
     entry->stepX = 0.0f;
@@ -26,7 +26,7 @@ static inline void set_channel_value(TexAnimChannel *entry, int value)
     entry->phase = 0;
 }
 
-void TexAnim_ResetPos(int slot, int channel, int value)
+void TexAnim_ResetPos(int slot, int channel, int key)
 {
     TexAnimSlot *r = &g_TexAnimSlots[slot];
 
@@ -34,34 +34,34 @@ void TexAnim_ResetPos(int slot, int channel, int value)
         TexAnimChannels *work = r->work;
         TexAnimChannel *entry;
 
-        if (channel == 1) {
-            int active = 1;
+        if (channel == TEX_CHANNEL_MOUTH) {
+            int mouth = TEX_CHANNEL_MOUTH;
             int i;
 
             for (i = 0; i < 64; i++) {
-                if (work->flags[i] == active) {
+                if (work->map[i] == mouth) {
                     entry = &work->ent[i];
-                    set_channel_value(entry, value);
+                    set_channel_value(entry, key);
                 }
             }
         } else {
             entry = &work->ent[channel];
-            set_channel_value(entry, value);
+            set_channel_value(entry, key);
         }
     }
 }
 
-void tex_anim_no_set_new(int a0, int a1, int a2, int a3) {
-    if (a1 == 4) {
-        TexAnimSlot *r = &g_TexAnimSlots[a0];
+void tex_anim_no_set_new(int slot, int channel, int animation, int flags) {
+    if (channel == TEX_CHANNEL_LOOP) {
+        TexAnimSlot *r = &g_TexAnimSlots[slot];
 
         if (r->header != 0) {
-            r->flags[a2] = a3;
-            if (r->animation == 0 || r->animation != a2) {
+            r->flags[animation] = flags;
+            if (r->animation == 0 || r->animation != animation) {
                 TexAnimChannel *ent = ((TexAnimWorkNew *)r->work)->ent;
                 int i;
 
-                r->animation = a2;
+                r->animation = animation;
                 for (i = 0; i < 64; i++, ent++) {
                     ent->keyIndex = 0;
                     ent->elapsed = 0;
