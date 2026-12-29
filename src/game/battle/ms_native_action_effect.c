@@ -57,11 +57,11 @@ s8 Native_711e_BtlGetCommand3029Count(void)
 
 int Native_7017_btlSetNormalEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int entry = AtelPopStackInteger(a, ctx);
+    int table = AtelPopStackInteger(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
 
-    if (MsSetChrEffect(id, y, 7, x, 1) != 0) {
+    if (MsSetChrEffect(id, table, 7, entry, 1) != 0) {
         MsGetChr(id)->normalEffectCount++;
     }
     return 0;
@@ -69,21 +69,21 @@ int Native_7017_btlSetNormalEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_7082_btlSetFreeEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int entry = AtelPopStackInteger(a, ctx);
+    int table = AtelPopStackInteger(a, ctx);
 
-    return MsSetChrEffect(*AtelGetBattleIdAdrs2(a), y, 1, x, 1);
+    return MsSetChrEffect(*AtelGetBattleIdAdrs2(a), table, 1, entry, 1);
 }
 
 int Native_7083_btlSetAfterImage(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int n = AtelPopStackInteger(a, ctx);
+    int enable = AtelPopStackInteger(a, ctx);
     BtlChr *c;
     int v;
 
     AtelPopStackInteger(a, ctx);
     c = MsGetChr(*AtelGetBattleIdAdrs2(a));
-    if (n > 0 && c->afterimageAllowed != 0 && c->afterimageId == 0) {
+    if (enable > 0 && c->afterimageAllowed != 0 && c->afterimageId == 0) {
         v = op_et_weapon_afterimage(c->chr, 0, 0, 0, 0, 0, 0);
         if (v != 0) {
             c->afterimageId = v;
@@ -100,10 +100,10 @@ int Native_7084_btlResetAfterImage(Actor *ctx)
 
 int Native_7062_btlSetHitEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int entry = AtelPopStackInteger(a, ctx);
+    int table = AtelPopStackInteger(a, ctx);
 
-    return MsSetChrEffect8(*AtelGetBattleIdAdrs2(a), y, x, 1);
+    return MsSetChrEffect8(*AtelGetBattleIdAdrs2(a), table, entry, 1);
 }
 
 int Native_7090_btlSetCriticalEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -116,44 +116,44 @@ int Native_7090_btlSetCriticalEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_70d3_btlSetNomEff(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int i = AtelPopStackInteger(a, ctx);
+    int entry = AtelPopStackInteger(a, ctx);
+    int table = AtelPopStackInteger(a, ctx);
+    int target = AtelPopStackInteger(a, ctx);
 
-    i = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), i, 0, 1);
-    if (MsSetChrEffect(i, y, 7, x, 1) != 0) {
-        MsGetChr(i)->normalEffectCount++;
+    target = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), target, 0, 1);
+    if (MsSetChrEffect(target, table, 7, entry, 1) != 0) {
+        MsGetChr(target)->normalEffectCount++;
     }
     return 0;
 }
 
 int Native_70e5_btlSetNomEffReg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
+    int entry = AtelPopStackInteger(a, ctx);
+    int table = AtelPopStackInteger(a, ctx);
+    int selector = AtelPopStackInteger(a, ctx);
 
-    MsSetCommonEffect7(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x);
+    MsSetCommonEffect7(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), selector, 0, 1), table, entry);
     return 0;
 }
 
 int Native_70e6_btlSetHitEffReg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
+    int entry = AtelPopStackInteger(a, ctx);
+    int table = AtelPopStackInteger(a, ctx);
+    int selector = AtelPopStackInteger(a, ctx);
 
-    MsSetCommonEffect8(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x);
+    MsSetCommonEffect8(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), selector, 0, 1), table, entry);
     return 0;
 }
 
 int Native_70d4_btlSetHitEff(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
+    int entry = AtelPopStackInteger(a, ctx);
+    int table = AtelPopStackInteger(a, ctx);
+    int selector = AtelPopStackInteger(a, ctx);
 
-    return MsSetChrEffect8(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x, 1);
+    return MsSetChrEffect8(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), selector, 0, 1), table, entry, 1);
 }
 
 int Native_705d_btlSetBindEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -182,10 +182,10 @@ int Native_7020_btlCheckStartEffect(Actor *a)
 
 int Native_7040_btlMagicStart(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v = AtelPopStackInteger(a, ctx);
+    int summon = AtelPopStackInteger(a, ctx);
     int id = *AtelGetBattleIdAdrs2(a);
 
-    return id == 255 ? 0 : MsMagicEffectStart(id, v);
+    return id == 255 ? 0 : MsMagicEffectStart(id, summon);
 }
 
 int Native_7041_btlMagicEnd(Actor *a)
