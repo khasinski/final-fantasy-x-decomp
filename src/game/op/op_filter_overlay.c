@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ffx/gs_regs.h"
 #include "ffx/gs_prim.h"
+#include "ffx/gs_values.h"
 #include "ffx/disc_ptr.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
@@ -19,9 +20,12 @@
 #include "op_md_scratch.h"
 
 #define MODEL_SCRATCH_SIZE 0x1800
-#define DMA_TAG_NEXT(qwc) (0x20000000ULL | (qwc))
-#define DMA_TAG_END(qwc) (0x70000000ULL | (qwc))
-#define MODEL_REGS_TEX_QUAD 0x412412412412ULL
+enum { QUAD_VERTICES = 4, REGISTERS_PER_VERTEX = 3, VECTORS_PER_VERTEX = 2 };
+
+/* Each corner sends texture coordinates, color and a fogged position. */
+#define OVERLAY_VERTEX_REGS GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2)
+#define MODEL_REGS_TEX_QUAD (OVERLAY_VERTEX_REGS | (OVERLAY_VERTEX_REGS << 12) | \
+                             (OVERLAY_VERTEX_REGS << 24) | (OVERLAY_VERTEX_REGS << 36))
 #define MODEL_OVERLAY_PRIM (GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND | GS_PRIM_TEXTURED)
 
 extern u32 g_OpTexSizeTable[];
@@ -63,24 +67,27 @@ u8 *op_md_point4_overlay_draw(OmdH *omd, OpMdDrawReq *req, float strength, float
 {
     u8 *spr;
     OmdPrimH *prim;
-    register u8 *vertices EE_ONLY(__asm__("$25")); /* DEBT(REG): retail loads vertices into $t9 before normals. */
+    /* DEBT(REG): without t9, vertices and normals exchange t9 and s6. */
+    register u8 *vertices EE_ONLY(__asm__("$25"));
     u8 *normals;
 
-    EE_ONLY(__asm__("");) /* DEBT(ORDER): keep the register saves before scratch allocation. */
+    EE_ONLY(__asm__("");) /* DEBT(ORDER): without this the s0 save precedes the s5 save. */
     spr = op_spr_alloc(MODEL_SCRATCH_SIZE);
     req = op_md_spr_init(omd, req, spr);
-    MMI_SQ_ZERO(0x1E0, spr);
+    MMI_SQ_ZERO(0x1E0, spr); /* triangles and quads, checked by op_md_vu0.h */
     OP_MD_UNPACK_COLOR_STORE(req->color.packed, spr);
     OP_MD_UNPACK_SPECULAR(&req->specular, spr);
 
     /* One position and one quadword of UV offsets per vertex, then the lighting rows. */
-    MODEL_ROWS(spr)->normals = req->workBuffer + (omd->vc << 5);
+    MODEL_ROWS(spr)->normals = req->workBuffer + omd->vc * (VECTORS_PER_VERTEX * sizeof(Vec4));
     op_md_vertex_point4_overlay_s16(omd, req, MODEL_RENDER(spr), strength, radius);
     vertices = MODEL_RENDER(spr)->vertices;
     normals = MODEL_RENDER(spr)->normals;
     prim = omdPrimitives(omd);
     OP_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 
+    /* DEBT(GOTO): while and loop-with-break both add a saved register
+     * for the group test and grow the EE frame from 160 to 176 bytes. */
 nextGroup:
     if (prim->ptype == OMD_GT4L) {
         s32 count;
@@ -90,7 +97,8 @@ nextGroup:
         const u16 *texture = &req->textureOffsets.base.texture;
         const u16 *palette = &req->textureOffsets.base.palette;
 
-        MODEL_RENDER(spr)->primitiveTag.control = SCE_GIF_SET_TAG(1, 1, 1, MODEL_OVERLAY_PRIM, 0, 12);
+        MODEL_RENDER(spr)->primitiveTag.control =
+            SCE_GIF_SET_TAG(1, 1, 1, MODEL_OVERLAY_PRIM, 0, QUAD_VERTICES * REGISTERS_PER_VERTEX);
         MODEL_DRAW(spr)->tex0.words[0] = tex0[0] + *texture;
         MODEL_RENDER(spr)->primitiveTag.registers = MODEL_REGS_TEX_QUAD;
         MODEL_DRAW(spr)->tex0.words[1] = tex0[1] + (*palette << 5);
@@ -101,7 +109,7 @@ nextGroup:
         g_OpDrawStats.submittedQuads += count;
         prim++;
         OP_OVERLAY_DRAW_QUADS(prim, count, spr, vertices, normals);
-        goto nextGroup; /* DEBT(GOTO): while duplicates the group test after the drawing loop. */
+        goto nextGroup;
     }
     g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
     g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
