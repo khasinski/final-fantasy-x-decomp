@@ -148,16 +148,16 @@ void rcefAnimeStart(RcefAnimation *r, void *mdl, void *mtx, void *col);
 void rcefSetupDraw(RcefDrawObj *o, int *mdl, float *mtx, float *col);
 
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *obj, s32 tableIndex, s32 particleIndex) {
-    rcefParSetup(&obj->particle, ctx->par_tbl[tableIndex], particleIndex, obj->worldMatrix, obj->particleScale, obj->rgba);
+    rcefParSetup(&obj->particle, ctx->par_tbl[tableIndex], particleIndex, &obj->worldMatrix, obj->particleScale, obj->rgba);
 }
 
 void rcefObjAnimeStart(RcefMainCtx *ctx, RcefObj *obj, s32 animationIndex) {
     rcefAnimeStart(&obj->animation, op_oef2_a_get(ctx->res, OEF2_TABLE_MODELS, animationIndex),
-                   obj->worldMatrix, obj->rgba);
+                   &obj->worldMatrix, obj->rgba);
 }
 
 void rcefObjSetupDraw(RcefMainCtx *ctx, RcefObj *obj, s32 modelIndex) {
-    rcefSetupDraw(&obj->draw, op_oef2_a_get(ctx->res, OEF2_TABLE_MODELS, modelIndex), obj->worldMatrix, obj->rgba);
+    rcefSetupDraw(&obj->draw, op_oef2_a_get(ctx->res, OEF2_TABLE_MODELS, modelIndex), obj->worldMatrix.flat, obj->rgba);
 }
 
 void rcefObjAttachChr(RcefObj *, s32, s32);
@@ -521,9 +521,9 @@ void rcefObjInit(void *p)
     o->particleScale[2] = o->particleScale[1] = o->particleScale[0] = 1.0f;
     o->rgba[2] = o->rgba[1] = o->rgba[0] = 1.0f;
     o->rgba[3] = 1.0f;
-    sceVu0UnitMatrix(o->localMatrix);
-    sceVu0UnitMatrix(o->worldMatrix);
-    sceVu0UnitMatrix(o->parentMatrix);
+    sceVu0UnitMatrix(&o->localMatrix);
+    sceVu0UnitMatrix(&o->worldMatrix);
+    sceVu0UnitMatrix(&o->parentMatrix);
     rcefParInit(&o->particle);
     rcefAnimeInit(&o->animation);
     rcefModelInit(&o->draw);
@@ -550,23 +550,17 @@ void rcefObjProc(RcefObj *o) {
 
 void rcVec3fMul(float *, float *, float *);
 
-/* VU transfers operate on four floats and the scalar normalizer uses Vec4. */
-typedef union RcefVector {
-    float v[4];
-    Vec4 vec;
-} RcefVector;
-
 void rcefObjCalcLocalMatrix(RcefObj *o)
 {
-    float *rot_acc;
-    float m0[4][4];
+    float *acceleration;
+    Matrix4 transform;
     float rot[4];
-    union { float v[4][4]; Vec4 rows[4]; } basis;
-    float m2[4][4];
-    RcefVector direction;
-    float v1[4];
-    float m3[4][4];
-    float v2[4];
+    Matrix4 basis;
+    Matrix4 rotated;
+    V2Vec4 direction;
+    float down[4];
+    Matrix4 roll;
+    float origin[4];
     float *vel;
     float *pos;
     float *pRot;
@@ -583,8 +577,8 @@ void rcefObjCalcLocalMatrix(RcefObj *o)
 
     {
         float *rot_vel = o->rot_vel;
-        rot_acc = o->rot_acc;
-        VU0_ADD_XYZ_VF31_INPLACE(rot_vel, rot_acc);
+        acceleration = o->rot_acc;
+        VU0_ADD_XYZ_VF31_INPLACE(rot_vel, acceleration);
         angles = o->rot;
         VU0_ADD_XYZ_VF31_INPLACE(angles, rot_vel);
     }
@@ -596,109 +590,108 @@ void rcefObjCalcLocalMatrix(RcefObj *o)
     }
     {
         float *rgba_vel = o->rgba_vel;
-        rot_acc = o->rgba_acc;
-        RC_VEC4_ADD_INPLACE(rgba_vel, rot_acc);
+        acceleration = o->rgba_acc;
+        RC_VEC4_ADD_INPLACE(rgba_vel, acceleration);
         RC_VEC4_ADD_INPLACE(o->rgba, rgba_vel);
     }
     {
-        float k = 11.377778053283691f;
+        float k = RC_ANGLE_PER_DEGREE;
         pRot = rot;
         VU0_SCALE_XYZ_VF31(pRot, angles, k);
     }
-    sceVu0UnitMatrix(m0);
-    rcMat4fSetScaleVec3f((float *)m0, scale);
+    sceVu0UnitMatrix(&transform);
+    rcMat4fSetScaleVec3f(transform.flat, scale);
     if (o->flagsBC & RCEF_OBJ_FACE_VELOCITY) {
         float neg1 = -1.0f;
-        float *m1_2;
-        u32 ni;
-        sceVu0UnitMatrix(basis.v);
-        direction.v[0] = direction.v[1] = direction.v[2] = direction.v[3] = 0.0f;
-        op_rt_m_yxz((float *)m2, (float *)m0, pRot, direction.v);
+        float *zAxis;
+        u32 scaleBits;
+        sceVu0UnitMatrix(&basis);
+        direction.f[0] = direction.f[1] = direction.f[2] = direction.f[3] = 0.0f;
+        op_rt_m_yxz(&rotated, &transform, pRot, direction.f);
         rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
-        RC_VEC3_SCALE_F(direction.v, vel, neg1, ni);
+        RC_VEC3_SCALE_F(direction.f, vel, neg1, scaleBits);
         rcVec3fNormalize(&direction.vec);
-        m1_2 = basis.v[2];
-        VU0_COPY_VEC_VF31(m1_2, direction.v);
-        v1[0] = 0.0f;
-        v1[1] = neg1;
-        v1[2] = 0.0f;
-        v1[3] = 0.0f;
-        rcVec3fMul(basis.v[0], direction.v, v1);
+        zAxis = basis.m[2];
+        VU0_COPY_VEC_VF31(zAxis, direction.f);
+        down[0] = 0.0f;
+        down[1] = neg1;
+        down[2] = 0.0f;
+        down[3] = 0.0f;
+        rcVec3fMul(basis.m[0], direction.f, down);
         rcVec3fNormalize(&basis.rows[0]);
-        rcVec3fMul(basis.v[1], basis.v[0], m1_2);
+        rcVec3fMul(basis.m[1], basis.m[0], zAxis);
         rcVec3fNormalize(&basis.rows[1]);
-        sceVu0MulMatrix(m0, basis.v, m2);
+        sceVu0MulMatrix(&transform, &basis, &rotated);
     }
     if (o->flagsBC & RCEF_OBJ_BILLBOARD) {
         rot[1] = 0.0f;
         rot[0] = 0.0f;
-        sceVu0UnitMatrix(m3);
-        v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
-        op_rt_m_yxz((float *)m3, (float *)m3, pRot, v2);
-        sceVu0MulMatrix(m0, m3, m0);
-        sceVu0MulMatrix(m0, g_RcefInvCameraRotMatrix, m0);
+        sceVu0UnitMatrix(&roll);
+        origin[0] = origin[1] = origin[2] = origin[3] = 0.0f;
+        op_rt_m_yxz(&roll, &roll, pRot, origin);
+        sceVu0MulMatrix(&transform, &roll, &transform);
+        sceVu0MulMatrix(&transform, g_RcefInvCameraRotMatrix, &transform);
         rot[2] = 0.0f;
     }
-    op_rt_m_yxz(o->localMatrix, (float *)m0, pRot, pos);
+    op_rt_m_yxz(&o->localMatrix, &transform, pRot, pos);
 }
 
-extern void rcefObjCalcParentMatrix(RcefObj *o, Vec4 *rows);
+extern void rcefObjCalcParentMatrix(RcefObj *o, Matrix4 *parent);
 
 void rcefObjCalcWorldMatrix(RcefObj *o)
 {
     if (!(o->flagsBC & RCEF_OBJ_PARENT_READ) || (o->flagsBC & RCEF_OBJ_FOLLOW)) {
-        rcefObjCalcParentMatrix(o, o->parentMatrix);
+        rcefObjCalcParentMatrix(o, &o->parentMatrix);
         o->flagsBC |= RCEF_OBJ_PARENT_READ;
     }
-    sceVu0MulMatrix(o->worldMatrix, o->parentMatrix, o->localMatrix);
+    sceVu0MulMatrix(&o->worldMatrix, &o->parentMatrix, &o->localMatrix);
 }
 
 extern void rcefGetChrMatrix(int, int, float *);
 extern int yiGetMatrixDObj(int, float *);
 
-void rcefObjCalcParentMatrix(RcefObj *o, Vec4 *rows)
+void rcefObjCalcParentMatrix(RcefObj *o, Matrix4 *parent)
 {
-    RcefVector direction;
-    float v1[4];
-    float v2[4];
+    V2Vec4 direction;
+    float reference[4];
+    float rotation[4];
+    Vec4 *rows = parent->rows;
 
     if ((o->flagsBC & RCEF_OBJ_ATTACH_MASK) == 0) {
         if (o->parent != 0) {
-            sceVu0CopyMatrix(rows, o->parent->worldMatrix);
+            sceVu0CopyMatrix(parent, &o->parent->worldMatrix);
         } else {
-            sceVu0UnitMatrix(rows);
+            sceVu0UnitMatrix(parent);
         }
     } else if (o->flagsBC & RCEF_OBJ_ON_CHR) {
-        rcefGetChrMatrix(o->character, o->optPos, (float *)rows);
+        rcefGetChrMatrix(o->character, o->optPos, parent->flat);
     } else {
-        yiGetMatrixDObj(o->character, (float *)rows);
+        yiGetMatrixDObj(o->character, parent->flat);
     }
     if (o->flagsBC & RCEF_OBJ_UPRIGHT) {
-        float *m2 = (float *)&rows[2];
-        VU0_COPY_VEC_VF31(direction.v, m2);
-        direction.v[1] = 0.0f;
+        float *zAxis = parent->m[2];
+        VU0_COPY_VEC_VF31(direction.f, zAxis);
+        direction.f[1] = 0.0f;
         rcVec3fNormalize(&direction.vec);
-        if (direction.v[0] != 0.0f || direction.v[1] != 0.0f || direction.v[2] != 0.0f) {
-            VU0_COPY_VEC_VF31(m2, direction.v);
-            v1[0] = 0.0f;
-            v1[1] = 1.0f;
-            v1[2] = 0.0f;
-            v1[3] = 0.0f;
-            rcVec3fMul((float *)rows, direction.v, v1);
-            rcVec3fMul((float *)&rows[1], (float *)rows, m2);
+        if (direction.f[0] != 0.0f || direction.f[1] != 0.0f || direction.f[2] != 0.0f) {
+            VU0_COPY_VEC_VF31(zAxis, direction.f);
+            reference[0] = 0.0f;
+            reference[1] = 1.0f;
+            reference[2] = 0.0f;
+            reference[3] = 0.0f;
+            rcVec3fMul(parent->m[0], direction.f, reference);
+            rcVec3fMul(parent->m[1], parent->m[0], zAxis);
         } else {
-            sceVu0UnitMatrix(rows);
+            sceVu0UnitMatrix(parent);
         }
     }
     if (o->flagsBC & RCEF_OBJ_CHR_YAW) {
-        float *p1 = v1;
-        float *m3;
-        m3 = (float *)&rows[3];
-        VU0_COPY_VEC_VF31(p1, m3);
-        v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
-        v2[1] = -Ch_GetRot(rcefGetChrHandle(o->character)) * 651.89862060546875f - 1024.0f;
-        sceVu0UnitMatrix(rows);
-        op_rt_m_yxz((float *)rows, (float *)rows, v2, p1);
+        float *position = reference;
+        VU0_COPY_VEC_VF31(position, parent->m[3]);
+        rotation[0] = rotation[1] = rotation[2] = rotation[3] = 0.0f;
+        rotation[1] = -Ch_GetRot(rcefGetChrHandle(o->character)) * RC_ANGLE_PER_RADIAN - RC_QUARTER_TURN;
+        sceVu0UnitMatrix(parent);
+        op_rt_m_yxz(parent, parent, rotation, position);
     }
     if (o->flagsBC & RCEF_OBJ_WORLD_AXES) {
         rows[0].x = 1.0f;
@@ -1028,7 +1021,7 @@ void rcefSetupDraw(RcefDrawObj *o, int *mdl, float *mtx, float *col)
     req->workBuffer = g_SgPacketPtr;
     /* The EE writes only the low byte of drawId. */
     ((u8 *)&req->drawId)[0] = 0x44;
-    req->matrix = o->transformed;
+    req->matrix = o->transformed.m;
     req->lightColors = g_pppLightColors.vectors;
     req->lightPositions = g_pppLightPositions.vectors;
     req->localMatrix = mtx;
@@ -1054,7 +1047,7 @@ static inline void storeEffectChannel(u8 *dst, s32 value)
 
 void rcefObjDrawModel(RcefDrawObj *effect) {
     OpMdDrawReq *request = &effect->draw.request;
-    float (*transform)[4] = effect->transformed;
+    float (*transform)[4] = effect->transformed.m;
     float *color;
     s32 r, g, b, a;
 

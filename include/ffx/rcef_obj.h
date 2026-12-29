@@ -63,7 +63,7 @@ typedef struct RcefDrawObj {
     float *matrix;
     float *color;
     u8 pad88[8];
-    float transformed[4][4];
+    Matrix4 transformed;
 } RcefDrawObj;
 
 /* rcefObjNew allocates one 0x490-byte scene node per scheduled effect. */
@@ -88,9 +88,9 @@ typedef struct RcefObj {
     float rgba_vel[4];
     float rgba_acc[4];
     u8 pad1A0[0x10];
-    float localMatrix[16];      /* 0x1B0 */
-    float worldMatrix[16];      /* 0x1F0 */
-    Vec4 parentMatrix[4];     /* 0x230 */
+    Matrix4 localMatrix;        /* 0x1B0 */
+    Matrix4 worldMatrix;        /* 0x1F0 */
+    Matrix4 parentMatrix;       /* 0x230 */
     int character;
     int optPos;
     u8 pad278[8];
