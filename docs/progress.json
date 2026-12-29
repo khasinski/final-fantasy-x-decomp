@@ -5,7 +5,7 @@
       "CAST": 61,
       "FAKE": 104,
       "GOTO": 194,
-      "NAME": 16,
+      "NAME": 15,
       "ORDER": 181,
       "PADDING": 118,
       "REG": 205,
@@ -30,7 +30,7 @@
         "func_names": 148,
         "goto": 1,
         "pointer_literal": 16,
-        "pointer_mmio": 30,
+        "pointer_mmio": 37,
         "pointer_null": 1
       },
       "iop/iopsound": {
@@ -942,10 +942,8 @@
         "func_names": 16,
         "goto": 3,
         "offset_deref": 6,
-        "pointer_literal": 13,
-        "pointer_mmio": 19,
-        "temp": 11,
-        "var": 8
+        "pointer_literal": 4,
+        "pointer_mmio": 2
       },
       "src/game/id": {
         "data_names": 2,
@@ -963,8 +961,7 @@
         "goto": 5,
         "offset_deref": 6,
         "pointer_literal": 4,
-        "pointer_mmio": 32,
-        "temp": 16
+        "pointer_mmio": 32
       },
       "src/game/menu": {},
       "src/game/menu/tk": {
@@ -1019,7 +1016,7 @@
         "asm_vu0_mmi": 25,
         "func_names": 1,
         "goto": 10,
-        "offset_deref": 15
+        "offset_deref": 2
       },
       "src/game/particle/eiProg": {
         "asm_empty_barrier": 2,
@@ -1028,8 +1025,7 @@
         "data_names": 16,
         "func_names": 4,
         "goto": 7,
-        "offset_deref": 42,
-        "temp": 3
+        "offset_deref": 1
       },
       "src/game/platform": {
         "asm_symbol_alias": 1,
@@ -1037,8 +1033,7 @@
         "pointer_mmio": 36
       },
       "src/game/rc": {
-        "func_names": 14,
-        "var": 12
+        "func_names": 14
       },
       "src/game/rc/bg": {
         "asm_empty_barrier": 2,
@@ -1047,8 +1042,7 @@
         "func_names": 7
       },
       "src/game/rc/dt": {
-        "func_names": 1,
-        "temp": 9
+        "func_names": 1
       },
       "src/game/rc/fx": {
         "func_names": 1
@@ -1075,8 +1069,7 @@
         "asm_vu0_mmi": 7,
         "data_names": 25,
         "func_names": 15,
-        "pointer_mmio": 2,
-        "var": 17
+        "pointer_mmio": 2
       },
       "src/game/yi": {
         "asm_empty_barrier": 8,
@@ -1085,9 +1078,8 @@
         "data_names": 1,
         "func_names": 13,
         "goto": 1,
-        "pointer_literal": 4,
-        "pointer_mmio": 2,
-        "temp": 8
+        "pointer_literal": 3,
+        "pointer_mmio": 2
       },
       "src/sdk/libcdvd": {
         "asm_empty_barrier": 1,
@@ -1173,13 +1165,13 @@
       "data_names": 904,
       "func_names": 740,
       "goto": 733,
-      "offset_deref": 182,
+      "offset_deref": 128,
       "phi": 0,
-      "pointer_literal": 87,
-      "pointer_mmio": 308,
+      "pointer_literal": 77,
+      "pointer_mmio": 298,
       "pointer_null": 42,
-      "temp": 47,
-      "var": 37
+      "temp": 0,
+      "var": 0
     }
   },
   "schema": 2,
