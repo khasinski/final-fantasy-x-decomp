@@ -710,8 +710,8 @@ int MsSetWeaponEffectAttribute(int id, BtlChr *c) {
                 break;
             }
             if (on != 0 && c->weaponEffects[i] == 0) {
-                u32 eff = MsGetEffID(*(u16 *)c->padAE8, 13, id);
-                (*(u16 *)c->padAE8)++;
+                u32 eff = MsGetEffID(c->weaponEffectSerial, 13, id);
+                c->weaponEffectSerial++;
                 if (op_et_eff(btl.battleEffect, 0, eff_type, eff) > 0) {
                     c->weaponEffects[i] = eff;
                     count++;

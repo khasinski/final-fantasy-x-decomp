@@ -949,7 +949,7 @@ typedef struct BtlChr {
     u16 chrEffectSerial;
     u16 magicStartEffectSerial;
     u16 reflectEffectSerial;
-    u8 padAE8[0x2];
+    u16 weaponEffectSerial;
     u16 nextEffectSerial;
     s32 effectLevel; /* Ch_EffectSetEffectLevel */
     s32 statusEffects[24];
