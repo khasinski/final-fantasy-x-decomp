@@ -1031,23 +1031,23 @@ u32 g_YiTim2ImagePsmTable[] PAL_DATA("yi_tim2_image") = {
 
 /* yiImage_dumpall stops at the null name. Keep the names in their
  * original read-only string slots. */
-extern char D_0056CB38[], D_0056CB28[], D_0056CB18[], D_0056CB08[];
-extern char D_0056CAF8[], D_0056CAE8[], D_0056CAD8[], D_0056CAC8[], D_0056CAB8[];
-extern char D_0056CAA8[], D_0056CA98[], D_0056CA88[], D_0056CA78[];
+extern char g_YiPsmNameCT32[], g_YiPsmNameCT24[], g_YiPsmNameCT16[], g_YiPsmNameCT16S[];
+extern char g_YiPsmNameT8[], g_YiPsmNameT4[], g_YiPsmNameT8H[], g_YiPsmNameT4HL[], g_YiPsmNameT4HH[];
+extern char g_YiPsmNameZ32[], g_YiPsmNameZ24[], g_YiPsmNameZ16[], g_YiPsmNameZ16S[];
 YiPsmName g_YiPsmNameTable[] PAL_DATA("yi_psm_names") = {
-    { D_0056CB38, SCE_GS_PSMCT32 },
-    { D_0056CB28, SCE_GS_PSMCT24 },
-    { D_0056CB18, SCE_GS_PSMCT16 },
-    { D_0056CB08, SCE_GS_PSMCT16S },
-    { D_0056CAF8, SCE_GS_PSMT8 },
-    { D_0056CAE8, SCE_GS_PSMT4 },
-    { D_0056CAD8, SCE_GS_PSMT8H },
-    { D_0056CAC8, SCE_GS_PSMT4HL },
-    { D_0056CAB8, SCE_GS_PSMT4HH },
-    { D_0056CAA8, SCE_GS_PSMZ32 },
-    { D_0056CA98, SCE_GS_PSMZ24 },
-    { D_0056CA88, SCE_GS_PSMZ16 },
-    { D_0056CA78, SCE_GS_PSMZ16S },
+    { g_YiPsmNameCT32, SCE_GS_PSMCT32 },
+    { g_YiPsmNameCT24, SCE_GS_PSMCT24 },
+    { g_YiPsmNameCT16, SCE_GS_PSMCT16 },
+    { g_YiPsmNameCT16S, SCE_GS_PSMCT16S },
+    { g_YiPsmNameT8, SCE_GS_PSMT8 },
+    { g_YiPsmNameT4, SCE_GS_PSMT4 },
+    { g_YiPsmNameT8H, SCE_GS_PSMT8H },
+    { g_YiPsmNameT4HL, SCE_GS_PSMT4HL },
+    { g_YiPsmNameT4HH, SCE_GS_PSMT4HH },
+    { g_YiPsmNameZ32, SCE_GS_PSMZ32 },
+    { g_YiPsmNameZ24, SCE_GS_PSMZ24 },
+    { g_YiPsmNameZ16, SCE_GS_PSMZ16 },
+    { g_YiPsmNameZ16S, SCE_GS_PSMZ16S },
     { 0, 0xff }
 };
 #endif
