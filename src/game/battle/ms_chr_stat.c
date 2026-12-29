@@ -22,23 +22,23 @@ void MsMotionSpeedSetNormal(BtlChr *c)
 }
 
 void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
-    float sp0[4];
-    float sp10[4];
-    float a1;
-    float a2;
-    u8 saved;
+    float currentPos[4];
+    float battlePos[4];
+    float moveYaw;
+    float returnYaw;
+    u8 guardedId;
     float x, z;
     float s, cs;
 
-    MsGetChrPos(id, sp0);
-    MsVectorRect2Polar(pos, 0, &a1, 0, 0);
-    saved = c->params.guardedId;
+    MsGetChrPos(id, currentPos);
+    MsVectorRect2Polar(pos, 0, &moveYaw, 0, 0);
+    guardedId = c->params.guardedId;
     c->params.guardedId = 0xFF;
-    MsGetChrBtlPos(id, sp10);
-    c->params.guardedId = saved;
-    MsVectorRect2Polar(sp10, pos, &a2, 0, 0);
-    a2 = MsNearRag(a1, a2);
-    if (dpcmp(fptodp(a2 - a1), 0) < 0) {
+    MsGetChrBtlPos(id, battlePos);
+    c->params.guardedId = guardedId;
+    MsVectorRect2Polar(battlePos, pos, &returnYaw, 0, 0);
+    returnYaw = MsNearRag(moveYaw, returnYaw);
+    if (dpcmp(fptodp(returnYaw - moveYaw), 0) < 0) {
         angle = -angle;
     }
     x = pos[0];
@@ -57,28 +57,28 @@ extern void MsAtelRequestAdd(int, int, int, int);
 extern int MsAtelRequestExe(int, int, int, int, Actor *, int *);
 extern int MsAtelParseSysTag(int, int, int);
 
-int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5)
+int MsActionRequest(int actorId, int sourceId, int event, int useAeonTag, int mode, BattleCommand *command)
 {
-    u8 id = id_in;
+    u8 id = actorId;
     BtlChr *c = MsGetChr(id);
     int ret;
 
-    if (a1 != 0xFF) {
-        c->actionSourceId = a1;
+    if (sourceId != 0xFF) {
+        c->actionSourceId = sourceId;
     }
-    ZanmatoSep = a4;
+    ZanmatoSep = mode;
     MsActionRequestSet(id);
 
     if (MsGetRamChrMonster(id) != 0) {
         MsAtelRequestInit();
-        MsAtelRequestAdd(3, id, 0x3D, a2);
+        MsAtelRequestAdd(3, id, 0x3D, event);
         ret = MsAtelRequestExe(3, id, 0x3D, 1, 0, 0);
         if (ret >= 0) {
             MsAtelParseSysTag(3, id, 0x3D);
         }
     } else {
         int tag = -1;
-        if (a3 != 0) {
+        if (useAeonTag != 0) {
             switch (id) {
                 case 0xE:
                     tag = 0x25;
@@ -97,14 +97,14 @@ int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5
         MsAtelRequestInit();
         if (tag < 0) {
             tag = id + 0x29;
-            MsAtelRequestAdd(2, 1, tag, a2);
+            MsAtelRequestAdd(2, 1, tag, event);
             ret = MsAtelRequestExe(2, 1, tag, 1, 0, 0);
             if (ret >= 0) {
                 MsAtelParseSysTag(2, 1, tag);
             }
         } else {
-            MsAtelRequestAdd(2, 1, tag, a2);
-            MsAtelRequestAdd(2, 0, tag, a2);
+            MsAtelRequestAdd(2, 1, tag, event);
+            MsAtelRequestAdd(2, 0, tag, event);
             ret = MsAtelRequestExe(2, 0, tag, 1, 0, 0);
             if (ret >= 0) {
                 MsAtelParseSysTag(2, 0, tag);
@@ -112,16 +112,16 @@ int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5
         }
     }
 
-    if (g_MsActionRequestCommand.actionCount != 0 && (u32)a4 < 2) {
-        if (a5 != 0) {
-            g_MsActionRequestCommand.cueState = a5->cueState;
-            *a5 = g_MsActionRequestCommand;
-        } else if (a4 == 0) {
+    if (g_MsActionRequestCommand.actionCount != 0 && (u32)mode < 2) {
+        if (command != 0) {
+            g_MsActionRequestCommand.cueState = command->cueState;
+            *command = g_MsActionRequestCommand;
+        } else if (mode == 0) {
             MsSetBtlCommand(&g_MsActionRequestCommand, 0, 0);
         } else {
             BtlChr *chr = 0;
-            if (a1 != 0xFF && g_MsActionRequestForceInsert == 0) {
-                chr = MsGetChr(a1);
+            if (sourceId != 0xFF && g_MsActionRequestForceInsert == 0) {
+                chr = MsGetChr(sourceId);
                 if (chr != 0 && chr->activeCommandSub == 0) {
                     if (MsCheckCommandCue(id, 1) != 0) {
                         chr = 0;
@@ -129,36 +129,36 @@ int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5
                 }
             }
             if (chr == 0) {
-                MsInsertBtlCommand(&g_MsActionRequestCommand, g_MsActionRequestSlot, a4, a1);
+                MsInsertBtlCommand(&g_MsActionRequestCommand, g_MsActionRequestSlot, mode, sourceId);
             }
         }
     }
 
-    if (a2 < 9) {
-        MsSetVoiceCheck(id, a2, 1, 0, 0);
+    if (event < 9) {
+        MsSetVoiceCheck(id, event, 1, 0, 0);
     }
     ZanmatoSep = -1;
     return ret;
 }
 
-int MsActionTarget(int mask, int v, BattleCommand *command, int unused3, int w, int mode) {
+int MsActionTarget(int mask, int sourceId, BattleCommand *command, int sub, int event, int mode) {
     int n = 0;
     int i;
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
-            MsGetChr(i)->actionSourceId = v;
+            MsGetChr(i)->actionSourceId = sourceId;
             if (mode != 1 || MsCheckCommandCue(i, 1) != 0) {
-                if (MsActionRequest(i, v, w, 0, mode, 0) == 0) n++;
+                if (MsActionRequest(i, sourceId, event, 0, mode, 0) == 0) n++;
             }
         }
     }
     return n;
 }
 
-int MsActionRequestSet(int a) {
+int MsActionRequestSet(int actorId) {
     if (ZanmatoSep != -1) {
         MsStructClear(&g_MsActionRequestCommand, sizeof(g_MsActionRequestCommand));
-        g_MsActionRequestCommand.id = a;
+        g_MsActionRequestCommand.id = actorId;
         g_MsActionRequestSlot = 0;
         g_MsActionRequestForceInsert = 0;
         return 0;
@@ -173,7 +173,7 @@ void *MsGetReelEntry(u32 i);
 extern char g_MsInvalidTargetsFmt[];
 #endif
 
-int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
+int MsActCommandAdd(int id, int cmd, int mask, int forceInsert, int slot) {
     int res = -1;
     if (ZanmatoSep != -1) {
         if (id == g_MsActionRequestCommand.id && g_MsActionRequestCommand.actionCount < 4) {
@@ -191,8 +191,8 @@ int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
             sub->commandIds[1] = 0;
             cmd_obj = MsGetCommand(id, 0, -1, sub, 0);
             if (cmd_obj != 0) {
-                if (e >= 0) {
-                    g_MsActionRequestSlot = e;
+                if (slot >= 0) {
+                    g_MsActionRequestSlot = slot;
                 }
                 valid_mask = 0;
 #if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
@@ -217,7 +217,7 @@ int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
                 if (valid_mask != 0) {
                     MsSetChrTarget(id, valid_mask);
                     res = 0;
-                    g_MsActionRequestForceInsert = d;
+                    g_MsActionRequestForceInsert = forceInsert;
                     g_MsActionRequestCommand.actionCount++;
 #if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
                 } else if (invalid_mask != 0) {
@@ -236,13 +236,13 @@ typedef struct {
 } Ev3074;
 
 int MsActReCommand(int id) {
-    int sp0 = 0;
+    int commandId = 0;
     if (ZanmatoSep != -1) {
-        BattleCommand *e = MsGetChrCommand(MsGetChr(MsGetChr(id)->actionSourceId)->id);
+        BattleCommand *command = MsGetChrCommand(MsGetChr(MsGetChr(id)->actionSourceId)->id);
         int idx;
-        MsGetCommand(id, 0, -1, &e->actions[e->actionIndex], &sp0);
+        MsGetCommand(id, 0, -1, &command->actions[command->actionIndex], &commandId);
         idx = -1;
-        switch (sp0) {
+        switch (commandId) {
         case 0x3074:
             idx = 0;
             break;
@@ -259,51 +259,51 @@ int MsActReCommand(int id) {
         if (idx >= 0) {
             Ev3074 *ev = MsGetReelEntry(idx);
             if (ev != 0 && ev->h2 != 0) {
-                sp0 = ev->h2;
+                commandId = ev->h2;
             }
         }
     }
-    return sp0;
+    return commandId;
 }
 
-int MsActChangeCommand(int id, int h, int targets) {
+int MsActChangeCommand(int id, int commandId, int targets) {
     if (ZanmatoSep != -1) {
         BtlChr *c = MsGetChr(MsGetChr(id)->actionSourceId);
         if (c->actionState != 3) {
-            BattleCommand *e = MsGetChrCommand2(c->id);
-            if (e != 0) {
-                e->actions[e->actionIndex].commandIds[0] = h;
-                e->actions[e->actionIndex].commandIds[1] = 0xFF;
-                e->actions[e->actionIndex].targets = targets;
+            BattleCommand *command = MsGetChrCommand2(c->id);
+            if (command != 0) {
+                command->actions[command->actionIndex].commandIds[0] = commandId;
+                command->actions[command->actionIndex].commandIds[1] = 0xFF;
+                command->actions[command->actionIndex].targets = targets;
             }
         }
     }
     return 0;
 }
 
-int MsChrAddExtraCommand(int id, int a, int b, int c) {
+int MsChrAddExtraCommand(int id, int commandId, int selector, int position) {
     int count = 0;
     int i, j;
-    int mask = MsGetChrBit(id, b, 0, 1);
+    int mask = MsGetChrBit(id, selector, 0, 1);
 
-    if (c < 0) {
-        c = 0;
+    if (position < 0) {
+        position = 0;
     }
-    if (c >= 8) {
-        c = 7;
+    if (position >= 8) {
+        position = 7;
     }
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
             BtlChr *chr = MsGetChr(i);
             int idx = chr->params.extraCommandCount;
             if (idx < 4) {
-                chr->params.extraCommands[idx] = a;
-                chr->params.extraCommandPositions[idx] = c;
+                chr->params.extraCommands[idx] = commandId;
+                chr->params.extraCommandPositions[idx] = position;
                 chr->params.extraCommandCount++;
-                for (j = 7; c < j; j--) {
+                for (j = 7; position < j; j--) {
                     btl_ply_win[i].left[j] = btl_ply_win[i].left[j - 1];
                 }
-                btl_ply_win[i].left[c] = a;
+                btl_ply_win[i].left[position] = commandId;
                 count++;
             }
         }
@@ -311,23 +311,23 @@ int MsChrAddExtraCommand(int id, int a, int b, int c) {
     return count;
 }
 
-int MsChrDelExtraCommand(int id, int a, int b) {
+int MsChrDelExtraCommand(int id, int commandId, int selector) {
     int count = 0;
     int i, j, k, m;
-    int mask = MsGetChrBit(id, b, 0, 1);
+    int mask = MsGetChrBit(id, selector, 0, 1);
 
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
             BtlChr *chr = MsGetChr(i);
             for (j = 0; j < 4; j++) {
-                if (chr->params.extraCommands[j] == a) {
+                if (chr->params.extraCommands[j] == commandId) {
                     for (k = j; k < 3; k++) {
                         chr->params.extraCommands[k] = chr->params.extraCommands[k + 1];
                     }
                     chr->params.extraCommands[k] = 0xFF;
                     chr->params.extraCommandCount--;
                     for (m = 0; m < 8; m++) {
-                        if (btl_ply_win[i].left[m] == a) {
+                        if (btl_ply_win[i].left[m] == commandId) {
                             for (k = m; k < 7; k++) {
                                 btl_ply_win[i].left[k] = btl_ply_win[i].left[k + 1];
                             }
@@ -351,8 +351,8 @@ extern char g_MsTargetSearchRandomFmt[];
 extern char g_MsTargetSearchResultFmt[];
 #endif
 
-int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out) {
-    int sp0;
+int MsActTargetSearch(int id, int selector, int stat, int unused, int rng, int mode, int useMask, int *out) {
+    int value;
     int mask;
     int inv;
     int res_mask;
@@ -361,45 +361,45 @@ int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out)
     int best_val;
     int i;
 
-    if (g != 0) {
-        mask = b;
+    if (useMask != 0) {
+        mask = selector;
     } else {
-        mask = MsGetChrBit(a, b, 0, 1);
+        mask = MsGetChrBit(id, selector, 0, 1);
     }
 #ifdef FFX_TARGET_SEP28
     if (out != 0) {
-        printf(g_MsTargetSearchMaskFmt, mask, b);
+        printf(g_MsTargetSearchMaskFmt, mask, selector);
     }
 #endif
-    inv = f & 0x80;
+    inv = mode & 0x80;
     res_mask = 0;
     count = 0;
     best_chr = 0xFF;
     best_val = 0;
-    f &= 0x7F;
+    mode &= 0x7F;
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
-            int hit = MsGetChrStatInfo(a, c, i, &sp0);
+            int hit = MsGetChrStatInfo(id, stat, i, &value);
 
 #ifdef FFX_TARGET_SEP28
             if (out != 0) {
-                printf(g_MsTargetSearchStatFmt, i, hit, sp0);
+                printf(g_MsTargetSearchStatFmt, i, hit, value);
             }
 #endif
             if (!((hit != 0 && inv == 0) || (hit == 0 && inv != 0))) {
                 continue;
             }
-            if (best_chr == 0xFF || f == 0) {
+            if (best_chr == 0xFF || mode == 0) {
                     best_chr = i;
-                    best_val = sp0;
+                    best_val = value;
                     res_mask |= 1 << best_chr;
                     count++;
-                } else if (best_val == sp0) {
+                } else if (best_val == value) {
                     res_mask |= 1 << i;
                     count++;
-                } else if ((f == 2 && sp0 < best_val) || (f == 1 && best_val < sp0)) {
+                } else if ((mode == 2 && value < best_val) || (mode == 1 && best_val < value)) {
                     best_chr = i;
-                    best_val = sp0;
+                    best_val = value;
                     res_mask = 1 << best_chr;
                     count = 1;
                 }
@@ -407,14 +407,14 @@ int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out)
     }
     if (count >= 2) {
         if (out != 0) {
-            sp0 = brnd(e) % count;
+            value = brnd(rng) % count;
 #ifdef FFX_TARGET_SEP28
-            printf(g_MsTargetSearchRandomFmt, res_mask, sp0, count);
+            printf(g_MsTargetSearchRandomFmt, res_mask, value, count);
 #endif
             count = 0;
             for (i = 0; i < 0x1F; i++) {
                 if ((res_mask >> i) & 1) {
-                    if (sp0 == count) {
+                    if (value == count) {
                         best_chr = i;
                         break;
                     }
@@ -464,10 +464,10 @@ extern s8 g_BtlStatInvert1B;
 extern s8 g_BtlDebugNoCost;
 extern int MsGetChrVigor(int);
 
-int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
+int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
     int sum = 0;
     int cnt = 0;
-    int mask = MsGetChrBit(a0, a2, 0, 1);
+    int mask = MsGetChrBit(id, selector, 0, 1);
     int i;
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
@@ -1529,7 +1529,7 @@ typedef struct { u16 b0:1, b1:1, b2:1, b3:1, rest:12; } Bf2C6;
 typedef struct { u8 b0:1, b1:1, b2:1, rest:5; } Bf250;
 typedef struct { u16 low:8, b8:1, rest:7; } Bf278;
 
-int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
+int MsSetChrStatInfo(int id, int stat, int selector, int val) {
     int mask;
     int count = 0;
     int bit = val & 1;
@@ -1537,7 +1537,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
     int r0_255 = MsCheckRange(val, 0, 255);
     int r1_100 = MsCheckRange(val, 1, 100);
     int i;
-    mask = MsGetChrBit(a0, a2, 0, 1);
+    mask = MsGetChrBit(id, selector, 0, 1);
     for (i = 0; i < 0x1F; i++) {
         int recalc = 0;
         int weak = 0;
@@ -2537,19 +2537,19 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
     return count;
 }
 
-float MsGetChrMotionInfo(int id, int a) {
-    int scaled = 0;
+float MsGetChrMotionInfo(int id, int property) {
+    int adjustOnEvade = 0;
     float v = 0.0f;
     BtlChr *c = MsGetChr(id);
 
-    switch (a) {
+    switch (property) {
     case 0:
         v = c->attackDistance;
-        scaled = 1;
+        adjustOnEvade = 1;
         break;
     case 1:
         v = c->f180;
-        scaled = 1;
+        adjustOnEvade = 1;
         break;
     case 2:
         v = c->f188;
@@ -2576,7 +2576,7 @@ float MsGetChrMotionInfo(int id, int a) {
         v = c->thickness;
         break;
     }
-    if (scaled) {
+    if (adjustOnEvade) {
         if (MsGetDamageResult(id, Battle_FirstSelectedActor(id, -16, 0, 1), 0, 0, 0) == 1) {
             v += 10.0;
         }
@@ -2584,43 +2584,43 @@ float MsGetChrMotionInfo(int id, int a) {
     return v;
 }
 
-void MsSetChrMotionInfo(int id, int a, float f) {
+void MsSetChrMotionInfo(int id, int property, float value) {
     BtlChr *c = MsGetChr(id);
     Chr *chr = c->chr;
 
-    switch (a) {
+    switch (property) {
     case 0:
-        c->attackDistance = f;
+        c->attackDistance = value;
         break;
     case 1:
-        c->f180 = f;
+        c->f180 = value;
         break;
     case 2:
-        c->f188 = f;
+        c->f188 = value;
         break;
     case 3:
-        c->cueMoveSpeed = f;
+        c->cueMoveSpeed = value;
         break;
     case 4:
-        c->f198 = f;
+        c->f198 = value;
         break;
     case 5:
-        c->cueMoveInitialSpeed = f;
+        c->cueMoveInitialSpeed = value;
         break;
     case 6:
-        c->cueMoveAccel = f;
+        c->cueMoveAccel = value;
         break;
     case 7:
-        c->weight = f;
+        c->weight = value;
         break;
     case 8:
-        c->f184 = f;
+        c->f184 = value;
         break;
     case 9:
-        c->thickness = f;
+        c->thickness = value;
         c->thicknessSet = 1;
         if (chr != 0) {
-            Ch_SetThickness(chr, f);
+            Ch_SetThickness(chr, value);
         }
         break;
     }
