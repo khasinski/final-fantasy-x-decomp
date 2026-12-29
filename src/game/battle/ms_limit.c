@@ -17,7 +17,7 @@
 int MsCountChrActing(void) {
     int i;
     int n = 0;
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if (MsGetChr(i)->actionState != 0) {
             n++;
         }
@@ -33,7 +33,7 @@ void MsLimitTypeProcess(void) {
 
     if (btl.cameraState == 0 && btl.mainPhaseStarted == 1 && btl.pendingOverdriveUnlocks != 0 && MsCountChrActing() == 0) {
         found = 0;
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < BTL_MAIN_PARTY; i++) {
             int id = btl.activeParty[i];
             if (id != 0xFF) {
                 PartySlot *slot;
@@ -41,7 +41,7 @@ void MsLimitTypeProcess(void) {
                 MsGetChr(id);
                 slot = &g_SavePartySlots[id];
                 mask = slot->learnedModeMask;
-                for (k = 0; k < 20; k++) {
+                for (k = 0; k < BTL_MODE_SLOTS; k++) {
                     if (!((mask >> k) & 1) && slot->modeUsesRemaining[k] == 0) {
                         found = 1;
                         if (MsMessageCueRegist(BTL_MSG_LEARN_MODE, id, k, 0x1E, 0x32) != 0) {
@@ -55,8 +55,8 @@ void MsLimitTypeProcess(void) {
         command = btl.limitCommand;
         if (command != 0) {
             found = 1;
-            if (MsMessageCueRegist(BTL_MSG_LEARN_COMMAND, 0, command, 0x1E, 0x32) != 0) {
-                MsSetSaveCommand(0, command, 1);
+            if (MsMessageCueRegist(BTL_MSG_LEARN_COMMAND, BTL_TIDUS, command, 0x1E, 0x32) != 0) {
+                MsSetSaveCommand(BTL_TIDUS, command, 1);
                 btl.limitCommand = 0;
             }
         }
@@ -73,8 +73,8 @@ int MsLimitTidusLearn(int id) {
     int r = 0;
     int i;
 
-    if (id == 0 && btl.battleType != 2) {
-        MsGetChr(0);
+    if (id == BTL_TIDUS && btl.battleType != 2) {
+        MsGetChr(BTL_TIDUS);
         g_SaveData.party.tidusOverdriveUses++;
         for (i = 0; i < 4; i++) {
             u16 cmd = g_TidusLimits[i];
@@ -88,6 +88,7 @@ int MsLimitTidusLearn(int id) {
     return r;
 }
 
+/* Credit each mode once until the actor's creditedModeMask is reset. */
 int MsLimitTypeExpGet(int i, int k, int force) {
     GameState *g = &btl;
     int r = 0;
@@ -96,7 +97,7 @@ int MsLimitTypeExpGet(int i, int k, int force) {
     PartySlot *p;
     s32 m;
 
-    if (g->battleType == 0 && i >= 0 && i < 7 && (u32)k < 17) {
+    if (g->battleType == 0 && i >= 0 && i < BTL_MAIN_PARTY && (u32)k < BTL_LEARNABLE_MODES) {
         c = MsGetChr(i);
         if ((c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) || force) {
             bits = c->params.creditedModeMask;
@@ -133,7 +134,7 @@ int MsLimitUp(int id, BtlChr *c, int amount) {
     if (g_BtlLimitFrozen == 0 && !((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
         if ((c->params.abilityFlags[1] >> BTL_AB1_TRIPLE_OVERDRIVE) & 1) {
             amount *= 3;
-        } else if (c->params.abilityFlags[1] & 1) {
+        } else if (c->params.abilityFlags[1] & (1 << BTL_AB1_DOUBLE_OVERDRIVE)) {
             amount *= 2;
         } else if ((c->params.abilityFlags[1] >> BTL_AB1_SOS_OVERDRIVE) & 1) {
 #ifdef FFX_BTL_EARLY
@@ -182,22 +183,22 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
     int dst_mon = MsGetRamChrMonster(dst_id);
     int i;
 
-    if (dst->params.overdriveMode == 0x13 && dmg >= 0 && src_mon == 1 && dst_mon == 0) {
+    if (dst->params.overdriveMode == BTL_MODE_AEONS && dmg >= 0 && src_mon == 1 && dst_mon == 0) {
         MsLimitUp(dst_id, dst, (u32)(baseDamage * 18) / dst->params.maxHp + 1);
     }
     if (dmg > 0) {
         if (src_mon == 1 && dst_mon == 0) {
             count++;
-            MsLimitTypeExpGet(dst_id, 2, 0);
-            if (dst->params.overdriveMode == 2) {
+            MsLimitTypeExpGet(dst_id, BTL_MODE_STOIC, 0);
+            if (dst->params.overdriveMode == BTL_MODE_STOIC) {
                 MsLimitUp(dst_id, dst, (u32)(dmg * 30) / dst->params.maxHp + 1);
             }
-            for (i = 0; i < 7; i++) {
+            for (i = 0; i < BTL_MAIN_PARTY; i++) {
                 BtlChr *c = MsGetChr(i);
                 if (c->participation.bytes.active != 0 && i != dst_id) {
                     count++;
-                    MsLimitTypeExpGet(i, 1, 0);
-                    if (c->params.overdriveMode == 1) {
+                    MsLimitTypeExpGet(i, BTL_MODE_COMRADE, 0);
+                    if (c->params.overdriveMode == BTL_MODE_COMRADE) {
                         MsLimitUp(i, c, (u32)(dmg * 20) / dst->params.maxHp + 1);
                     }
                 }
@@ -205,8 +206,8 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
         } else if (src_mon == 0 && dst_mon == 1) {
             count++;
             if (raisesOverdrive != 0) {
-                MsLimitTypeExpGet(src_id, 0, 0);
-                if (src->params.overdriveMode == 0) {
+                MsLimitTypeExpGet(src_id, BTL_MODE_WARRIOR, 0);
+                if (src->params.overdriveMode == BTL_MODE_WARRIOR) {
                     int v = (dmg * 10) / src->params.expectedDamage;
 #ifndef FFX_TARGET_JP
                     v++;
@@ -216,7 +217,7 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
                     }
                     MsLimitUp(src_id, src, v);
                 }
-                if (src->params.overdriveMode == 0x13) {
+                if (src->params.overdriveMode == BTL_MODE_AEONS) {
                     MsLimitUp(src_id, src, ((dmg * 16) / src->params.expectedDamage) / 10 + 1);
                 }
             }
@@ -224,8 +225,8 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
     } else if (dmg < 0) {
         if (src_mon == 0 && dst_mon == 0 && src_id != dst_id) {
             count++;
-            MsLimitTypeExpGet(src_id, 3, 0);
-            if (src->params.overdriveMode == 3) {
+            MsLimitTypeExpGet(src_id, BTL_MODE_HEALER, 0);
+            if (src->params.overdriveMode == BTL_MODE_HEALER) {
                 dmg = -dmg;
                 if (dmg > dst->params.maxHp - dst->params.currentHp) {
                     dmg = dst->params.maxHp - dst->params.currentHp;
@@ -245,30 +246,30 @@ int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr 
     if (source_kind == 1 && target_kind == 0) {
         if (applied > 0) {
             count++;
-            MsLimitTypeExpGet(target_id, 5, 1);
-            if (target->params.overdriveMode == 5) {
+            MsLimitTypeExpGet(target_id, BTL_MODE_VICTIM, 1);
+            if (target->params.overdriveMode == BTL_MODE_VICTIM) {
                 MsLimitUp(target_id, target, 0x10);
             }
         }
         if (hitMode & 1) {
             count++;
-            MsLimitTypeExpGet(target_id, 6, 1);
-            if (target->params.overdriveMode == 6) {
+            MsLimitTypeExpGet(target_id, BTL_MODE_DANCER, 1);
+            if (target->params.overdriveMode == BTL_MODE_DANCER) {
                 MsLimitUp(target_id, target, 0x10);
             }
         }
         if (hitMode & 2) {
             count++;
-            MsLimitTypeExpGet(target_id, 10, 1);
-            if (target->params.overdriveMode == 10) {
+            MsLimitTypeExpGet(target_id, BTL_MODE_ROOK, 1);
+            if (target->params.overdriveMode == BTL_MODE_ROOK) {
                 MsLimitUp(target_id, target, 10);
             }
         }
     } else if (source_kind == 0 && target_kind == 1) {
         if (applied > 0) {
             count++;
-            MsLimitTypeExpGet(source_id, 4, 0);
-            if (source->params.overdriveMode == 4) {
+            MsLimitTypeExpGet(source_id, BTL_MODE_TACTICIAN, 0);
+            if (source->params.overdriveMode == BTL_MODE_TACTICIAN) {
                 MsLimitUp(source_id, source, 0x10);
             }
         }
@@ -297,28 +298,28 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
             if ((chr->participation.bytes.active != 0) && (id != target_id))
             {
                 count += 1;
-                MsLimitTypeExpGet(id, 7, 0);
-                if (chr->params.overdriveMode == 7)
+                MsLimitTypeExpGet(id, BTL_MODE_AVENGER, 0);
+                if (chr->params.overdriveMode == BTL_MODE_AVENGER)
                 {
                     MsLimitUp(id, chr, 0x1E);
                 }
             }
             id += 1;
-        } while (id < 7);
+        } while (id < BTL_MAIN_PARTY);
     }
     else if ((source_kind == 0) && (target_kind == 1))
     {
-        MsLimitTypeExpGet(source_id, 8, 0);
-        if (source->params.overdriveMode == 8)
+        MsLimitTypeExpGet(source_id, BTL_MODE_SLAYER, 0);
+        if (source->params.overdriveMode == BTL_MODE_SLAYER)
         {
             MsLimitUp(source_id, source, 0x14);
         }
         value = target->params.maxHp;
         if (((source->params.expectedDamage * 0x14) < value) || (value >= 0x2710))
         {
-            MsLimitTypeExpGet(source_id, 9, 0);
+            MsLimitTypeExpGet(source_id, BTL_MODE_HERO, 0);
         }
-        if (source->params.overdriveMode == 9)
+        if (source->params.overdriveMode == BTL_MODE_HERO)
         {
             u32 maxHp = target->params.maxHp;
 
@@ -342,21 +343,21 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
     int i;
     BtlChr *t;
 
-    if (id >= 0 && id < 7) {
+    if (id >= 0 && id < BTL_MAIN_PARTY) {
         count = 1;
-        MsLimitTypeExpGet(id, 0xD, 0);
-        if (c->params.overdriveMode == 0xD) {
+        MsLimitTypeExpGet(id, BTL_MODE_ALLY, 0);
+        if (c->params.overdriveMode == BTL_MODE_ALLY) {
             MsLimitUp(id, c, turnGain);
         }
         if (MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) >= weakLevel) {
             count = 2;
-            MsLimitTypeExpGet(id, 0xF, 0);
-            if (c->params.overdriveMode == 0xF) {
+            MsLimitTypeExpGet(id, BTL_MODE_DAREDEVIL, 0);
+            if (c->params.overdriveMode == BTL_MODE_DAREDEVIL) {
                 MsLimitUp(id, c, weakGain);
             }
         }
         n = 0;
-        for (i = 0; i < 18; i++) {
+        for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
             if (i != id) {
                 t = MsGetChr(i);
                 if (t->participation.bytes.active != 0 && t->actionOn != 0 && t->condition.bytes.death == 0 && t->condition.bytes.stone == 0) {
@@ -366,16 +367,16 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
         }
         if (n == 0) {
             count++;
-            MsLimitTypeExpGet(id, 0x10, 0);
-            if (c->params.overdriveMode == 0x10) {
+            MsLimitTypeExpGet(id, BTL_MODE_LONER, 0);
+            if (c->params.overdriveMode == BTL_MODE_LONER) {
                 MsLimitUp(id, c, 0x10);
             }
         }
         if (((c->params.statusFlags >> BTL_ST_ZOMBIE) & 1) || ((c->params.statusFlags >> BTL_ST_POISON) & 1) || ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) ||
             c->params.statusTurns[BTL_SLEEP] != 0 || c->params.statusTurns[BTL_SILENCE] != 0 || c->params.statusTurns[BTL_DARKNESS] != 0 || c->params.statusTurns[BTL_SLOW] != 0 || ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1)) {
             count++;
-            MsLimitTypeExpGet(id, 0xE, 0);
-            if (c->params.overdriveMode == 0xE) {
+            MsLimitTypeExpGet(id, BTL_MODE_SUFFERER, 0);
+            if (c->params.overdriveMode == BTL_MODE_SUFFERER) {
                 MsLimitUp(id, c, 0x10);
             }
         }
@@ -385,8 +386,8 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
 
 int MsLimitTypeEscapeCheck(int id, BtlChr *c)
 {
-    MsLimitTypeExpGet(id, 0xC, 0);
-    if (c->params.overdriveMode == 0xC) {
+    MsLimitTypeExpGet(id, BTL_MODE_COWARD, 0);
+    if (c->params.overdriveMode == BTL_MODE_COWARD) {
         MsLimitUp(id, c, 0xA);
     }
     return 0;
@@ -406,14 +407,14 @@ s32 MsLimitTypeWinCheck(void)
         if (chr->participation.bytes.active != 0)
         {
             count += 1;
-            MsLimitTypeExpGet(i, 0xB, 0);
-            if (chr->params.overdriveMode == 0xB)
+            MsLimitTypeExpGet(i, BTL_MODE_VICTOR, 0);
+            if (chr->params.overdriveMode == BTL_MODE_VICTOR)
             {
                 MsLimitUp(i, chr, 0x14);
             }
         }
         i += 1;
-    } while (i < 7);
+    } while (i < BTL_MAIN_PARTY);
     return count;
 }
 
@@ -943,7 +944,7 @@ void MsCheckLimitUp(int unused, BtlChr *c)
 void MsSetLimitParty(int id, BtlChr *c) {
     int i;
     c->params.ctb = 0;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < BTL_MAIN_PARTY; i++) {
         u8 k = g_BtlParty[i];
         if (k != 0xFF && k != id) {
             BtlChr *t = MsGetChr(k);
@@ -995,7 +996,7 @@ void MsSetReelResult(int id, u8 *reels, float bonus, float base)
     }
 #endif
     cmd_idx = MsGetChrCommand(id)->actionIndex;
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         BtlChr *c = MsGetChr(i);
         for (j = 0; j < 2; j++) {
             slot = &c->damage[j];
@@ -1105,7 +1106,7 @@ u8 *MsGetTargetListWakka(int character, int *hitCount, int reel, int *result) {
         for (i = 0; i < e->hitCount; i++) {
             r[i] = src[off + i];
         }
-        for (; i < 31; i++) {
+        for (; i < BTL_CHR_MAX; i++) {
             r[i] = 0xFF;
         }
     }
@@ -1251,7 +1252,7 @@ int MsSetHeadTarget(int id, int mask) {
         if (c->chr != 0 && c->neckTargetFlag != 0) {
             int t = id;
             int i;
-            for (i = 0; i < 0x1F; i++) {
+            for (i = 0; i < BTL_CHR_MAX; i++) {
                 if (((mask >> i) & 1) && id != i) {
                     t = i;
                     r++;

@@ -160,6 +160,19 @@ enum BattleCommandId {
     BTL_CMD_ATTACK_REELS_HIT = 0x312e
 };
 
+/* PAL text file 10102, rows 51..70. The save holds 20 counters but only
+ * the first 17 modes are earned through MsLimitTypeExpGet. */
+enum BattleOverdriveMode {
+    BTL_MODE_WARRIOR, BTL_MODE_COMRADE, BTL_MODE_STOIC, BTL_MODE_HEALER,
+    BTL_MODE_TACTICIAN, BTL_MODE_VICTIM, BTL_MODE_DANCER, BTL_MODE_AVENGER,
+    BTL_MODE_SLAYER, BTL_MODE_HERO, BTL_MODE_ROOK, BTL_MODE_VICTOR,
+    BTL_MODE_COWARD, BTL_MODE_ALLY, BTL_MODE_SUFFERER, BTL_MODE_DAREDEVIL,
+    BTL_MODE_LONER,
+    BTL_LEARNABLE_MODES = 17,
+    BTL_MODE_AEONS = 19,
+    BTL_MODE_SLOTS = 20
+};
+
 /* The input handler is selected by BattleActionData.overdriveKind. */
 enum BattleOverdriveKind {
     BTL_OD_SPIRAL_CUT = 0x20,
@@ -194,6 +207,7 @@ enum {
     BTL_MP_CAP = 999,
     BTL_HP_BREAK_CAP = 99999,
     BTL_MP_BREAK_CAP = 9999,
+    BTL_MAIN_PARTY = 7,
     BTL_PLAYER_SLOTS = 18
 };
 
