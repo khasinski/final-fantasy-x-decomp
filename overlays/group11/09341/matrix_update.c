@@ -21,8 +21,8 @@ void EgoChrMat2_visit(EgoShortVisit *s1)
         Vec128 vec10;
         EgoShortVisit ta;
         struct {
-            void *p00;
-            void *p04;
+            void *character;
+            void *out;
         } c;
         __typeof__(c) *cp;
         EgoFloat4 *localRotation;
@@ -40,9 +40,9 @@ void EgoChrMat2_visit(EgoShortVisit *s1)
         cp = &c;
         {
             EgoChr *v0 = s4->character;
-            cp->p00 = v0;
+            cp->character = v0;
         }
-        cp->p04 = vec10.v;
+        cp->out = vec10.v;
         EgoChr_get_yaw16_thunk(cp);
 
         vec10.v[2] = 0.0f;
@@ -55,8 +55,8 @@ void EgoChrMat2_visit(EgoShortVisit *s1)
 
         {
             EgoChr *v1 = s4->character;
-            c.p04 = &s4->base.localMatrix[3];
-            c.p00 = v1;
+            c.out = &s4->base.localMatrix[3];
+            c.character = v1;
         }
         EgoChr_get_pos_thunk(cp);
 

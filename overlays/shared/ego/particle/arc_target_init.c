@@ -3,15 +3,15 @@
 
 extern EgoClass g_ego_th_tgt_class; /* EgoThTgt */
 
-void EgoThTgt_init(LinkedEffectInit *arg)
+void EgoThTgt_init(EgoThTgtInit *arg)
 {
-    LinkedEffectNode *target = arg->node;
+    EgoThTgt *target = arg->target;
 
-    EgoAttachNode(&target->node.node, arg->parent, &g_ego_th_tgt_class);
+    EgoAttachNode(&target->node, arg->parent, &g_ego_th_tgt_class);
     {
-        EgoVec *source = arg->source;
-        LinkedEffectNode *link = arg->link;
+        EgoVec *position = arg->position;
+        EgoThTgt *link = arg->link;
         target->link = link;
-        target->source = source;
+        target->position = position;
     }
 }

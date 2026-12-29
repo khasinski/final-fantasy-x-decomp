@@ -48,18 +48,18 @@ typedef union {
 
 typedef struct {
     u8 pad00[8];
-    unsigned long q08;
+    unsigned long tex0;
     float (*light_colors)[4];
     float (*light_directions)[4];
     u8 pad18[0x18];
-    Vec *vector30;
+    Vec *color;
     u8 pad34[0x10];
     float (*matrix)[4];
     void *payload;
-    Vec *vector4C;
-    float f50;
-    float f54;
-    unsigned long q58;
+    Vec *scale;
+    float fogFullY;
+    float fogEdgeY;
+    unsigned long zbuf;
 } DrawCtx;
 
 typedef struct {
@@ -68,8 +68,8 @@ typedef struct {
     DrawCtx ctx;
     float light_col[4][4];
     float light_dir[3][4];
-    Vec v120;
-    Vec v130;
+    Vec color;
+    Vec scale;
     EgoChrOvr *arg1;
     EgoChrOvr *arg2;
     EgoChrOvr *arg3;
@@ -175,8 +175,8 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
         }
     }
 
-    frame.v120.copy = g_vec4_ones;
-    frame.v130.copy = frame.v120.copy;
+    frame.color.copy = g_vec4_ones;
+    frame.scale.copy = frame.color.copy;
 
     if (node->flags & EGO_CHR_OVR_LOAD_TEXTURE) {
         Ch_TextureLoadImage((struct Chr *)node->chr->chr, -1);
@@ -248,21 +248,21 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
     sceVu0MulMatrix(frame.mtx, g_ego_world_screen_mtx, node->transform->worldMatrix);
 
     scale = Ch_GetDataScale((struct Chr *)node->chr->chr);
-    frame.v130.values[3] = scale;
+    frame.scale.values[3] = scale;
 
     {
         u8 *ctx = (u8 *)&frame.ctx;
-        frame.ctx.q08 = node->tex0;
+        frame.ctx.tex0 = node->tex0;
         frame.ctx.payload = node->mdc;
-        frame.ctx.q58 = g_GsEnvZbufEntry;
-        frame.ctx.vector30 = &frame.v120;
+        frame.ctx.zbuf = g_GsEnvZbufEntry;
+        frame.ctx.color = &frame.color;
         f94 = node->fogEdgeY * scale * 10.0f;
-        frame.ctx.f54 = f94;
-        frame.ctx.vector4C = &frame.v130;
+        frame.ctx.fogEdgeY = f94;
+        frame.ctx.scale = &frame.scale;
         frame.ctx.light_colors = frame.light_col;
         frame.ctx.light_directions = frame.light_dir;
         frame.ctx.matrix = frame.mtx;
-        frame.ctx.f50 = f94 + node->fogBlendHeight * scale * 10.0f;
+        frame.ctx.fogFullY = f94 + node->fogBlendHeight * scale * 10.0f;
         {
             ChrSpr *spr;
             u8 *nrm_base;
@@ -283,12 +283,12 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
                 spr->buf_end = spr->dma_buf[1];
                 spr->cur = spr->dma_buf[0];
                 spr->gif_tag = g_chr_ovr_gif_consts[0];
-                spr->fog_tex0 = frame.ctx.q08;
+                spr->fog_tex0 = frame.ctx.tex0;
                 spr->fog_reg = GS_REG_TEX0_1;
                 tbl = g_chr_ovr_gif_consts - 1;
                 mtx = frame.ctx.matrix;
-                col = frame.ctx.vector30;
-                scl = frame.ctx.vector4C;
+                col = frame.ctx.color;
+                scl = frame.ctx.scale;
                 CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scl, col, frame.ctx);
             }
 

@@ -74,18 +74,18 @@ typedef struct {
 
 typedef struct {
     u8 pad00[8];
-    unsigned long q08;
+    unsigned long tex0;
     void *light_colors;
     void *light_directions;
     u8 pad18[0x18];
-    void *col;
+    void *color;
     u8 pad34[0x10];
-    void *mtx;
+    void *matrix;
     ChrPayload *payload;
-    void *scl;
-    float f50;
-    float f54;
-    unsigned long q58;
+    void *scale;
+    float fogFullY;
+    float fogEdgeY;
+    unsigned long zbuf;
 } ChrDrawCtx;
 
 typedef struct {
@@ -614,7 +614,7 @@ static inline void chrDrawTriangle(ChrSpr *spr, const ChrTri *triangle, const u8
 }
 
 #define CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scale, col, context) \
-    chrInitState(spr, tbl, (context).q58, mtx, scale, col, &(context).f50, (context).light_colors, (context).light_directions)
+    chrInitState(spr, tbl, (context).zbuf, mtx, scale, col, &(context).fogFullY, (context).light_colors, (context).light_directions)
 #define CHR_VU0_MUL_MTX(spr, local_mtx) \
     (OVL_LOAD_ROWS4(27, 28, 29, 30, local_mtx), vu0m_mul_matrix(&vu0_regs.vf[16], (spr)->vu0_state, local_mtx))
 #define CHR_VU0_DRAW_TRI(spr, tri_ptr, nrm_base) chrDrawTriangle(spr, tri_ptr, nrm_base)

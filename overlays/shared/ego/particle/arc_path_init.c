@@ -3,9 +3,9 @@
 
 /* Arguments of EgoThCst_init, see ego_th_cst_init. */
 typedef struct {
-    ParticleNode *particle;
+    EgoThCst *particle;
     EgoNode *parent;
-    LinkedEffectNode *target;
+    EgoThTgt *target;
     EgoVec *origin;
     struct Pool *pool;
     ParticlePathTiming *timing;
@@ -15,7 +15,7 @@ typedef struct {
 extern EgoClass g_ego_th_cst_class; /* EgoThCst */
 extern void KeThCp_Init(void *);
 
-static __inline__ void particle_set_sources(ParticleNode *particle, LinkedEffectNode *target, EgoVec *origin,
+static __inline__ void particle_set_sources(EgoThCst *particle, EgoThTgt *target, EgoVec *origin,
                                             EgoBoneMat *transform, struct Pool *pool, ParticlePathTiming *timing)
 {
     particle->target = target;
@@ -25,18 +25,18 @@ static __inline__ void particle_set_sources(ParticleNode *particle, LinkedEffect
     particle->timing = timing;
 }
 
-static __inline__ ParticleNode *particle_clear_path(ParticleNode *particle)
+static __inline__ EgoThCst *particle_clear_path(EgoThCst *particle)
 {
-    KeThCp_Init(&particle->pathState);
+    KeThCp_Init(&particle->paths);
     return particle;
 }
 
 void EgoThCst_init(void *message)
 {
     ParticlePathInit *args = message;
-    ParticleNode *particle = args->particle;
+    EgoThCst *particle = args->particle;
 
-    EgoAttachNode((EgoNode *)particle, args->parent, &g_ego_th_cst_class);
+    EgoAttachNode(&particle->node, args->parent, &g_ego_th_cst_class);
     particle_set_sources(particle, args->target, args->origin, args->transform, args->pool, args->timing);
     particle->flags = 0;
     particle->tintR = particle->tintG = particle->tintB = particle->tintA = 1.0f;

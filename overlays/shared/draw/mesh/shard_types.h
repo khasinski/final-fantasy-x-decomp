@@ -18,15 +18,15 @@ typedef struct P4SrcTri {
     u32 uv[3];         /* 0x14 */
 } P4SrcTri;
 
-/* Shard model header; vertex table at (u8 *)hdr + vtx_ofs. */
+/* Shard model header, an OmdH with one group of triangles; vertex table at (u8 *)hdr + vtx_ofs. */
 typedef struct P4SrcModel {
     u32 flags;         /* 0x00: bit 2 enables texture repeat on both axes */
-    u32 w04;
+    s32 prim_ofs;
     s32 vtx_ofs;       /* 0x08 */
-    u32 w0C;
+    s32 nrm_ofs;
     s16 count;         /* 0x10 */
-    s16 h12;
-    s16 h14;
+    s16 vtx_count;
+    s16 nrm_count;
     u16 alpha;         /* 0x16: ALPHA_1 selectors in the low byte, FIX in the high byte */
     u8 pad18[0x10];
     unsigned long long tex0; /* 0x28 */

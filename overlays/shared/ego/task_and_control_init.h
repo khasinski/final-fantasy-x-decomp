@@ -64,11 +64,14 @@ typedef struct EgoBoneMat {
     int bone;                   /* 0x154 */
 } EgoBoneMat;
 
+/* EgoChrPos.flags */
+#define EGO_CHR_POS_CENTER 1    /* the centre of the character, not the place it stands on */
+
 /* Position, rotation and scale of a battle character. */
 typedef struct EgoChrPos {
     EgoVec base;
     u8 chrId;                   /* 0x30 */
-    u8 b31;
+    u8 flags;                   /* 0x31 EGO_CHR_POS_* */
     u8 pad32[14];
 } EgoChrPos;
 

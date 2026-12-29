@@ -10,6 +10,8 @@
 #include "shared/ego/math/chr_pos2.h"
 #include "ego_ovr_mat.h"
 #include "target_flight.h"
+#include "spin_vec.h"
+#include "shared/ego/math/look_ang.h"
 
 typedef struct {
     EgoTask task;
@@ -18,25 +20,6 @@ typedef struct {
     s32 timer;
 } BlastPunchScene;
 
-
-typedef struct {
-    EgoIVec base;
-    s32 w30;
-    s32 pad34;
-    s32 w38;
-    s32 w3C;
-    u8 pad40[0x10];
-} EgoSpinVec;
-
-typedef struct {
-    EgoNode node;
-    u8 pad1C[0x1C];
-    s32 w38;
-    u8 pad3C[8];
-    float f44;
-    float f48;
-    float f4C;
-} BlastPunchLookAng;
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_effect_id;
@@ -55,7 +38,7 @@ extern EgoVec g_fist_bone_vecs[6];
 extern EgoGoTgt g_fist_flight;
 extern EgoIVec g_fist_bone_rot[2];
 extern EgoSpinVec g_fist_spins[2];
-extern BlastPunchLookAng g_hit_look_ang;
+extern EgoLookAng g_hit_look_ang;
 extern EgoStdMat g_fist_flight_part_mat[3];
 extern EgoBoneMat g_fist_bone_mat;
 extern EgoStdMat g_fist_bone_mat_copy;
@@ -150,9 +133,9 @@ static __inline__ void ego_chr_pos2_init(EgoChrPos2 *pos, EgoNode *parent, EgoCh
     EgoChrPos2_init(&m);
 }
 
-static __inline__ void ego_look_ang_init(BlastPunchLookAng *ang, EgoIVec *rot, EgoChrPos2 *from, EgoBonePos *to)
+static __inline__ void ego_look_ang_init(EgoLookAng *ang, EgoIVec *rot, EgoChrPos2 *from, EgoBonePos *to)
 {
-    struct { BlastPunchLookAng *ang; EgoIVec *rot; EgoChrPos2 *from; EgoBonePos *to; } m;
+    struct { EgoLookAng *ang; EgoIVec *rot; EgoChrPos2 *from; EgoBonePos *to; } m;
     m.ang = ang;
     m.rot = rot;
     m.from = from;
@@ -230,7 +213,7 @@ again:
                 ego_go_tgt_init(goTgt, &g_scene_root, &tgts->chrs[0], 10.0f, 0.5f);
                 sceVu0CopyVector(&goTgt->origin, &boneMat->base.worldMatrix[3]);
                 ego_spin_vec_init(spin0, &g_scene_root);
-                spin0->w30 = 0x1555;
+                spin0->velocity.x = 0x1555;
                 ego_ovr_mat_init(ovrMat, &g_scene_root, &goTgt->base, &spin0->base, &g_ego_unit_scale,
                                  MsGetChrHandle(g_caster_id), 0x63, 0);
                 ovrMat->base.order = 1;
@@ -241,7 +224,7 @@ again:
                 scale->v.w = 0.05f;
                 ego_spin_vec_init(spin1, &g_scene_root);
                 spin1->base.v.y = -0x4000;
-                spin1->w38 = spin0->w30;
+                spin1->velocity.z = spin0->velocity.x;
                 ego_std_mat_init(mat, &g_scene_root, &ovrMat->base, &g_root_pos, &spin1->base, scale);
                 ego_part_init(part2, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 2);
                 ego_se_init(&g_fist_launch_se[0], &g_scene_root, fixMat, &g_root_pos, g_effect_oef2, 2);
@@ -254,7 +237,7 @@ again:
     case 20:
         if (g_fist_flight.finished) {
             EgoTgts *tgts = &g_target_group;
-            BlastPunchLookAng *lookAng = &g_hit_look_ang;
+            EgoLookAng *lookAng = &g_hit_look_ang;
             EgoIVec *rot = &g_fist_bone_rot[1];
             EgoStdMat *mat = &g_fist_flight_part_mat[1];
             EgoVec *scale = &g_fist_bone_vecs[3];
@@ -267,10 +250,10 @@ again:
             chrPos->mode = 3;
             ego_ivec_init(rot, &g_scene_root);
             ego_look_ang_init(lookAng, rot, chrPos, bonePos);
-            lookAng->w38 = -0x4000;
-            lookAng->f48 = 1.0f;
-            lookAng->f4C = 1.0f;
-            lookAng->f44 = 1.0f;
+            lookAng->angleOffset[0] = -0x4000;
+            lookAng->rate[1] = 1.0f;
+            lookAng->rate[2] = 1.0f;
+            lookAng->rate[0] = 1.0f;
             ego_vec_init(scale, &g_scene_root);
             scale->v.x = 1.0f;
             scale->v.y = 1.0f;
@@ -327,8 +310,8 @@ again:
         ovrMat->base.order = 1;
         ovrMat->relative = 1;
         spin->base.v.x = 0xAAAB;
-        spin->w30 = 0xCCC;
-        spin->w3C = -0xB6;
+        spin->velocity.x = 0xCCC;
+        spin->acceleration.x = -0xB6;
         st->timer = 0;
         st->state++;
         break;

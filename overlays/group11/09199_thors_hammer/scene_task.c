@@ -5,7 +5,7 @@
 struct Oef2Hdr;
 #include "shared/ego/objects.h"
 #include "shared/particle/particle_config.h"
-#include "shared/particle/particle_node_init.h"
+#include "shared/ego/particle/th.h"
 #include "shared/ego/camera/camera_scene.h"
 #include "shared/battle/resident_api.h"
 
@@ -22,9 +22,9 @@ extern EgoNode g_effect_root;
 struct Pool;
 extern struct Pool g_main_arc_pool;
 extern struct Pool g_extra_arc_pool;
-extern ParticleNode g_main_arc;
-extern ParticleNode g_extra_arcs;
-extern LinkedEffectNode g_arc_targets[2];
+extern EgoThCst g_main_arc;
+extern EgoThCst g_extra_arcs;
+extern EgoThTgt g_arc_targets[2];
 extern ParticleTracker g_arc_head_tracker;
 extern ParticleTracker g_camera_arc_tracker;
 extern EgoBoneMat g_caster_bone_mat;
@@ -71,10 +71,10 @@ void ixion_thors_hammer_scene_task(EgoTaskCall *arg)
     EgoNdPart *part1 = &g_scene_parts[1];
     EgoStdMat *partMat3 = &g_scene_mats[3];
     EgoStdMat *partMat4 = &g_scene_mats[4];
-    ParticleNode *mainArc = &g_main_arc;
-    ParticleNode *extraArcs = &g_extra_arcs;
-    LinkedEffectNode *arcEndTarget = &g_arc_targets[0];
-    LinkedEffectNode *arcWaypointTarget = &g_arc_targets[1];
+    EgoThCst *mainArc = &g_main_arc;
+    EgoThCst *extraArcs = &g_extra_arcs;
+    EgoThTgt *arcEndTarget = &g_arc_targets[0];
+    EgoThTgt *arcWaypointTarget = &g_arc_targets[1];
     ParticleTracker *cameraTracker = &g_camera_arc_tracker;
     EgoChr *summonerChr = &g_summoner_ego_chr;
     EgoStdMat *partMat2 = &g_scene_mats[2];

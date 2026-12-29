@@ -7,13 +7,13 @@
  * Load base: 0x01B00000, .text: 0x01B01348..0x01B0167C (1 function)
  */
 
-typedef struct Task09393 {
+typedef struct BiteTask {
     u8 pad00[0x14];
-    s8 b14;
-    s8 b15;
-    s8 b16;
-    s8 b17;
-} Task09393;
+    s8 delay;
+    s8 target;
+    s8 head;
+    s8 bite;
+} BiteTask;
 
 extern u8 g_bite_sound_cmds[];
 extern const P8MotCmd g_head_bite_motion_cmds[];
@@ -29,7 +29,7 @@ extern void hellbiter_trigger_hit_motion_cb(P8PObj *);
 void hellbiter_bite_strike_task(P8Task *task)
 {
     void *raw = task;
-    Task09393 *t = raw;
+    BiteTask *t = raw;
     HellbiterWork *w = g_scene_work;
     int flip;
     float vec[4];
@@ -39,17 +39,17 @@ void hellbiter_bite_strike_task(P8Task *task)
     int owner;
     u8 *buf;
 
-    if (t->b14 > 0) {
-        t->b14--;
+    if (t->delay > 0) {
+        t->delay--;
     } else {
         int slot;
         int chr;
         int idx;
         void *cb;
-        idx = t->b17;
+        idx = t->bite;
         ctx = &w->biteA[idx];
-        slot = t->b16;
-        chr = t->b15;
+        slot = t->head;
+        chr = t->target;
 
         particle_mgr_start(g_particle_mgr, ctx, 2, 0.1f, 2, 0, 0);
         ctx->rot.v.y = w->casterYaw;

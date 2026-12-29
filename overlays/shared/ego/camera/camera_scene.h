@@ -28,10 +28,10 @@ typedef struct {
 typedef struct {
     EgoTask task;
     u32 state;                  /* 0x18 */
-    LinkedEffectNode *first;    /* 0x1C */
-    LinkedEffectNode *second;
-    ParticleNode *mainArc;      /* 0x24 */
-    ParticleNode *extraArcs;
+    EgoThTgt *first;    /* 0x1C */
+    EgoThTgt *second;
+    EgoThCst *mainArc;      /* 0x24 */
+    EgoThCst *extraArcs;
     ParticleTracker *tracker;   /* 0x2C */
     u8 pad30[0x0C];
     int frames;                 /* 0x3C */
@@ -103,7 +103,7 @@ extern EgoGrpPos g_target_center;
 extern TargetGroup g_target_group;
 extern TargetDrawable g_root_mat;
 
-void thors_hammer_arcs_start(IxionArcs *, ParticleNode *, ParticleNode *, LinkedEffectNode *, LinkedEffectNode *, ParticleTracker *);
+void thors_hammer_arcs_start(IxionArcs *, EgoThCst *, EgoThCst *, EgoThTgt *, EgoThTgt *, ParticleTracker *);
 
 #if defined(__R5900__)
 typedef char IxionTasksLayout[

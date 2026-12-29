@@ -49,7 +49,7 @@ void holy_bolt_task(EgoTaskCall *call)
                 EgoIVec *rotation = &bolt->rotation;
                 EgoNode *sceneRoot = &g_scene_root;
                 PairOrigin *target = &bolt->target;
-                ParticleNode *emitter = &bolt->emitter;
+                EgoThCst *emitter = &bolt->emitter;
                 InitMessage *message;
 
                 msg.args[0] = rotation;
@@ -80,7 +80,7 @@ void holy_bolt_task(EgoTaskCall *call)
                 init.object = emitter;
                 EgoThCst_init(message);
 
-                emitter->pathState.flag |= 0x2C;
+                emitter->paths.flags |= 0x2C;
                 emitter->flags |= EGO_TH_START_PATH;
                 bolt->frame = 0;
                 bolt->state++;
@@ -89,12 +89,12 @@ void holy_bolt_task(EgoTaskCall *call)
         break;
     case 1:
         {
-            ParticleNode *emitter;
+            EgoThCst *emitter;
             msg.query.emitter = &bolt->emitter;
             emitter = msg.query.emitter;
             EgoThCst_get_flag_2000(&msg.query);
             if (msg.query.result != 0) {
-                ParticlePath *path = msg.query.emitter->pathState.path;
+                ParticlePath *path = msg.query.emitter->paths.head;
                 EgoVec *hitPosition = &bolt->hitPosition;
                 EgoNode *sceneRoot = &g_scene_root;
                 InitMessage *message = &init;

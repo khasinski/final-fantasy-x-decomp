@@ -39,10 +39,10 @@ void hellbiter_work_init(void)
     HellbiterWork *w = g_scene_work;
     int i;
 
-    w->unk1A10 = 0;
+    w->casterPitch = 0.0f;
     w->casterYaw = effect_target_get_yaw(-1);
-    w->unk1A18 = 0;
-    w->unk1A1C = 0;
+    w->casterRoll = 0.0f;
+    w->casterRotW = 0.0f;
     effect_target_get_pos(-1, w->casterPos.f, 3);
     w->finished = 0;
     g_caster_motion_seq_done = 1;

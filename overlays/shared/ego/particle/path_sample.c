@@ -3,9 +3,9 @@
 /* Position of the path at `sampleTime`. */
 void EgoThCst_sample_pos(ParticlePositionQuery *arg)
 {
-    ParticleNode *particle = arg->particle;
+    EgoThCst *particle = arg->particle;
     int index = (int)(arg->sampleTime / particle->timing->samplePeriod);
-    ParticlePath *path = particle->pathState.path;
+    ParticlePath *path = particle->paths.head;
 
     if (path != 0) {
         int last = (int)path->lastSample;

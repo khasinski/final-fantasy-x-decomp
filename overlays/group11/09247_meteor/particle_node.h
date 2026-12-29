@@ -10,8 +10,8 @@ typedef struct {
     u8 pad00[0xA0];
     float mtx[16];                  /* 0xA0 */
     u8 padE0[0x50];
-    float vec130[3];                /* 0x130 */
-    float f13C;                     /* 0x13C */
+    float scale[3];                /* 0x130 */
+    float scaleFactor;                     /* 0x13C */
 } Transform;
 
 typedef struct EffectNode EffectNode;
@@ -40,7 +40,7 @@ struct EffectNode {
     s16 duration;                   /* 0xF6 */
     u32 flags;                      /* 0xF8 */
     int delay;                      /* 0xFC */
-    void *w100;                     /* 0x100 */
+    void *unused100;                     /* 0x100 */
     void *parameter;                /* 0x104 */
     EffectNode *modulator;          /* 0x108 */
 };

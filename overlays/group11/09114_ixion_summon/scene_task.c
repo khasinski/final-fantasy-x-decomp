@@ -29,8 +29,8 @@ extern struct { u8 pad00[0x20]; EgoFloat4 v; } g_target_org_pos;
 extern struct Pool g_arc_path_pool;
 extern BlurNode g_target_blur;
 extern EgoChrDraw g_caster_chr_draw;
-extern ParticleNode g_weapon_arc;
-extern LinkedEffectNode g_arc_targets[2];
+extern EgoThCst g_weapon_arc;
+extern EgoThTgt g_arc_targets[2];
 extern EgoVec g_weapon_optpos;
 extern EgoMoveVec g_moving_part_pos;
 extern EgoBoneMat g_bone_mats[2];
@@ -458,8 +458,8 @@ loop:
             ego_part_set_delay(trail, 33);
             {
                 EgoBoneMat *joint = &g_bone_mats[0];
-                LinkedEffectNode *link = &g_arc_targets[0];
-                ParticleNode *arc = &g_weapon_arc;
+                EgoThTgt *link = &g_arc_targets[0];
+                EgoThCst *arc = &g_weapon_arc;
                 struct Pool *paths = &g_arc_path_pool;
                 ParticlePathTiming *timing = &g_arc_path_params;
 
@@ -467,13 +467,13 @@ loop:
                 joint->chr = MsGetWeaponHandle(g_target_ids, 0);
                 joint->bone = 0;
                 ego_th_tgt_init(link, &g_scene_root, &move->base, 0);
-                link->f30 = 30.0f;
-                link->f34 = 1.0f;
-                link->f38 = 2.0f;
+                link->homingRadius = 30.0f;
+                link->homingGain = 1.0f;
+                link->arrivalRadius = 2.0f;
                 KeThResHd_Init(paths, 2, 0x80);
                 ego_th_cst_init(arc, &g_effect_root, link, weaponPosition, paths, timing, joint);
                 g_ixion_scene.camera.state = 400;
-                arc->pathState.flag |= 0x18;
+                arc->paths.flags |= 0x18;
                 arc->flags |= EGO_TH_START_PATH;
             }
             work->state = 40;
@@ -483,12 +483,12 @@ loop:
         if (op_oef2_tex_clut_cue_check(2) == 0 && g_moving_part_pos.ratio >= 1.0f) {
             EgoStdMat *mat = &g_scene_mats[1];
             EgoNdPart *part = &g_scene_parts[0];
-            ParticleNode *arc;
+            EgoThCst *arc;
             EgoBoneMat *joint;
             EgoBoneMat *weaponJoint;
             SceneTranslation *waypoint;
-            LinkedEffectNode *firstLink;
-            LinkedEffectNode *link;
+            EgoThTgt *firstLink;
+            EgoThTgt *link;
 
             ego_part_free(part);
             ego_part_stop(part);
@@ -511,14 +511,14 @@ loop:
             waypoint->translation[1] = 0.0f;
             waypoint->translation[2] = 0.0f;
             ego_th_tgt_init(link, &g_scene_root, &waypoint->node, firstLink);
-            link->f30 = 120.0f;
-            link->f34 = 0.5f;
-            link->f38 = 60.0f;
+            link->homingRadius = 120.0f;
+            link->homingGain = 0.5f;
+            link->arrivalRadius = 60.0f;
             arc->target = link;
             mat->positionNode = &g_arc_waypoint_pos[1].node;
             mat->rotationNode = targetAngles;
             mat->scaleNode->v.w = 0.126f;
-            firstLink->source = &focus->node.node;
+            *(EgoNode **)&firstLink->position = &focus->node.node; /* DEBT(CAST): keeps the order of the stores */
             ego_std_mat_visit(mat, g_tick_0964);
             ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 4);
             work->state++;

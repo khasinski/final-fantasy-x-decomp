@@ -61,7 +61,7 @@ void contamination_scene_task(EgoTaskCall *call)
     case 0:
         ego_chr_pos_init(&g_target_pos, &g_scene_root);
         g_target_pos.chrId = g_target_ids;
-        g_target_pos.b31 |= 1;
+        g_target_pos.flags |= EGO_CHR_POS_CENTER;
         g_caster_chr = MsGetChrHandle(20);
         ego_optpos_init(&g_caster_optpos, &g_scene_root, g_caster_chr, 13);
         st->state = 10;

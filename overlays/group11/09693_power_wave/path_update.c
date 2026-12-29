@@ -37,9 +37,9 @@ static __inline__ EgoFloat4 *vec_normalize(EgoFloat4 *out, EgoFloat4 *in)
 }
 
 /* Starts a path at `position`. */
-static __inline__ void ego_th_cst_add_bp(ParticleNode *particle, EgoFloat4 *position, EgoFloat4 *direction)
+static __inline__ void ego_th_cst_add_bp(EgoThCst *particle, EgoFloat4 *position, EgoFloat4 *direction)
 {
-    struct { ParticleNode *particle; EgoFloat4 *position, *direction; } m;
+    struct { EgoThCst *particle; EgoFloat4 *position, *direction; } m;
     m.particle = particle;
     m.position = position;
     m.direction = direction;
@@ -55,7 +55,7 @@ void EgoThCst_visit(EgoShortVisit *visit)
 
     EgoVisitShortChildren(visit);
     if (visit->done & 1) {
-        ParticleNode *particle = (ParticleNode *)visit->cur;
+        EgoThCst *particle = (EgoThCst *)visit->cur;
         EgoFloat4 *target, *position;
         ParticlePathTiming *timing;
         void *pool;
@@ -64,14 +64,14 @@ void EgoThCst_visit(EgoShortVisit *visit)
         vec_normalize(&direction, &direction);
         direction.w = 1.0f;
         if (particle->flags & EGO_TH_START_PATH) {
-            ego_th_cst_add_bp(particle, &((EgoVec *)particle->origin)->v, &direction);
+            ego_th_cst_add_bp(particle, &particle->origin->v, &direction);
             particle->flags &= ~EGO_TH_START_PATH;
         }
-        target = &((LinkedEffectNode *)particle->target)->node.v;
-        position = &((EgoVec *)particle->origin)->v;
+        target = &particle->target->pos;
+        position = &particle->origin->v;
         pool = particle->pool;
         timing = particle->timing;
-        step.paths = &particle->pathState;
+        step.paths = &particle->paths;
         step.target = target;
         step.pool = pool;
         step.timing = timing;
@@ -81,6 +81,6 @@ void EgoThCst_visit(EgoShortVisit *visit)
         if (g_update_paused == 0) {
             KeThCp_Update(&step);
         }
-        KeThCp_Draw(&particle->pathState, g_ego_world_screen_mtx, scale, particle->timing, &g_ego_packet_ptr, 0x48, 0x51801, &particle->tintR);
+        KeThCp_Draw(&particle->paths, g_ego_world_screen_mtx, scale, particle->timing, &g_ego_packet_ptr, 0x48, 0x51801, &particle->tintR);
     }
 }

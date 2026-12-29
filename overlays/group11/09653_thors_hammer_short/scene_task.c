@@ -36,10 +36,10 @@ void thors_hammer_short_scene_task(EgoTaskCall *call)
     EgoStdMat *rightMat = &g_scene_mats[4];
     EgoChr *summoner = &g_summoner_ego_chr;
     EgoNdPart *chargePart = &g_scene_parts[0];
-    ParticleNode *arc = &g_main_arc;
+    EgoThCst *arc = &g_main_arc;
     EgoVec *impactScale = &g_scene_vecs[8];
     EgoNdPart *burstPart = &g_scene_parts[2];
-    ParticleNode *thinArcs = &g_extra_arcs;
+    EgoThCst *thinArcs = &g_extra_arcs;
     struct Pool *thinPool = &g_extra_arc_pool;
     EgoVec *groupPos = &g_target_center;
     EgoNdPart *rightPart = &g_scene_parts[4];
@@ -52,11 +52,11 @@ void thors_hammer_short_scene_task(EgoTaskCall *call)
     EgoNdPart *leftPart = &g_scene_parts[3];
     SceneTranslation *arcOriginPos = &g_arc_origin_pos;
     EgoStdMat *burstMat = &g_scene_mats[2];
-    LinkedEffectNode *lastTarget = &g_arc_targets[1];
+    EgoThTgt *lastTarget = &g_arc_targets[1];
     EgoVec *burstPos = &g_scene_vecs[2];
     SceneTranslation *bonePoint = &g_offset_positions[0];
     ParticleTracker *cameraHead = &g_arc_trackers[1];
-    LinkedEffectNode *firstTarget = &g_arc_targets[0];
+    EgoThTgt *firstTarget = &g_arc_targets[0];
     ParticlePathTiming *timing = &g_main_arc_path_params;
     ParticlePathTiming *thinTiming = &g_extra_arc_path_params;
 

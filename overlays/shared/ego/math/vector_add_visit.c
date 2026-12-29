@@ -1,33 +1,33 @@
 #include "common.h"
 #include "shared/battle/resident_api.h"
 
-typedef struct Node102D8 Node102D8;
-struct Node102D8 {
+typedef struct VecNode VecNode;
+struct VecNode {
     u8 pad00[0x14];
-    Node102D8 *parent;
+    VecNode *parent;
     u8 pad18[0x08];
-    u8 v20[0x10];
+    u8 value[0x10];
 };
 
 typedef struct {
-    Node102D8 *node;
+    VecNode *node;
     u8 flags;
-} Msg102D8;
+} VecVisit;
 
-extern void EgoVec_visit(Msg102D8 *);
+extern void EgoVec_visit(VecVisit *);
 
-void EgoAddVec_visit(register Msg102D8 *s0)
+void EgoAddVec_visit(register VecVisit *s0)
 {
     EgoVec_visit(s0);
     if (!(s0->flags & 1)) {
         return;
     }
     {
-        Node102D8 *p;
+        VecNode *p;
         int dummy;
 
         p = s0->node->parent;
-        sceVu0AddVector(p->v20, p->v20, s0->node->v20);
+        sceVu0AddVector(p->value, p->value, s0->node->value);
         dummy = 0;
     }
 }

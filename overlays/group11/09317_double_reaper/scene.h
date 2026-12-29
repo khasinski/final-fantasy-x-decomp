@@ -16,7 +16,7 @@ typedef struct DoubleReaperHitBurst {
     int state;                  /* 0x18 */
     u8 pad1C[0x10];             /* 0x1C */
     int timer;                  /* 0x2C */
-    int w30;                    /* 0x30 */
+    int hitCount;               /* 0x30 */
     EgoChr *chr;                /* 0x34 */
     EgoSe se;                   /* 0x38 (se.w28 at 0x60) */
     EgoVec pos;                 /* 0x70 (pos.v at 0x90) */

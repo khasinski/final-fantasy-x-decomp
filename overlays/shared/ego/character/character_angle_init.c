@@ -6,22 +6,22 @@
 typedef struct {
     EgoClass *klass;           /* 0x00 */
     u8 pad04[0x1C];
-    s32 w20;            /* 0x20 */
-    s32 pad24;          /* 0x24 */
-    unsigned long d28[1];  /* 0x28 */
+    s32 pitch;            /* 0x20 */
+    s32 yaw;          /* 0x24 */
+    unsigned long rollAndW[1];  /* 0x28 */
 } EgoChrAng;
 
 typedef struct {
-    EgoChrAng *p; /* 0x00 */
-} Ovl9141Arg8398;
+    EgoChrAng *node; /* 0x00 */
+} EgoChrAngInit;
 
 extern EgoClass g_ego_chr_ang_class; /* EgoChrAng */
-extern void EgoChrAng_init_base(Ovl9141Arg8398 *arg);
+extern void EgoChrAng_init_base(EgoChrAngInit *arg);
 
-void EgoChrAng_init(Ovl9141Arg8398 *arg)
+void EgoChrAng_init(EgoChrAngInit *arg)
 {
     EgoChrAng_init_base(arg);
-    arg->p->klass = &g_ego_chr_ang_class;
-    arg->p->w20 = 0;
-    *arg->p->d28 = 0;
+    arg->node->klass = &g_ego_chr_ang_class;
+    arg->node->pitch = 0;
+    *arg->node->rollAndW = 0;
 }

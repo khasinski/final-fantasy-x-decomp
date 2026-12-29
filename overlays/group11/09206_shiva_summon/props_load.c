@@ -1,19 +1,11 @@
 #include "common.h"
 #include "shared/battle/resident_api.h"
 #include "shared/battle/effect_api.h"
+#include "shared/target/target_set.h"
 
-typedef struct {
-    u8 pad00[0x04];
-    int w04;
-    u8 pad08[0x0D];
-    u8 b15;
-    u8 b16;
-    u8 pad17[0xAD];
-    void *pC4;
-    void *pC8;
-} StateB48_09206_3cb0;
+/* Numbers of the two props in the target set */
+enum { PROP_CHR = 32 };
 
-extern StateB48_09206_3cb0 g_targets;
 extern void shiva_summon_capture_prop_mdc(void);
 
 void shiva_summon_load_props(void)
@@ -24,19 +16,19 @@ void shiva_summon_load_props(void)
 
 void shiva_summon_alloc_props(void)
 {
-    StateB48_09206_3cb0 *s = &g_targets;
+    P7Targets *targets = &g_targets;
     void *h;
 
     h = effect_chr_alloc_with_mgrp(0x3011);
-    s->pC4 = h;
-    s->b15 = 0x20;
+    targets->handles[PROP_CHR] = (sptr)h;
+    targets->ids[1] = PROP_CHR;
     Ch_EnClip(h, 0);
 
     h = effect_chr_alloc_with_mgrp(0x3013);
-    s->pC8 = h;
-    s->b16 = 0x21;
+    targets->handles[PROP_CHR + 1] = (sptr)h;
+    targets->ids[2] = PROP_CHR + 1;
     Ch_EnClip(h, 0);
 
-    s->w04 = 3;
+    targets->count = 3;
     shiva_summon_capture_prop_mdc();
 }

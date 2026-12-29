@@ -115,9 +115,8 @@ typedef struct {
     EgoIVec rotation;           /* 0x3100 */
     EgoStdMat mat;              /* 0x3130 */
     SceneTranslation origin;    /* 0x3280 */
-    ParticleNode path;          /* 0x32D0 */
-    u8 pad3328[8];
-    LinkedEffectNode end;       /* 0x3330 */
+    EgoThCst path;              /* 0x32D0 */
+    EgoThTgt end;               /* 0x3330 */
     EgoNdPart part;             /* 0x3380 */
 } LaserArc;
 
@@ -157,8 +156,7 @@ typedef struct {
     EgoStdMat hitMat;           /* 0x8D0 */
     EgoNdPart part;             /* 0xA20 */
     EgoNdPart hitPart;          /* 0xB20 */
-    ParticleNode path;          /* 0xC20 */
-    u8 padC78[8];
+    EgoThCst path;              /* 0xC20 */
 } Bolt;
 
 /* Volley of bolts from both sides of the caster. */
@@ -181,7 +179,7 @@ typedef struct {
     EgoStdMat sideMat[2];       /* 0x6620 */
     EgoStdMat mat;              /* 0x68C0 */
     EgoNdPart sidePart[2];      /* 0x6A10 */
-    LinkedEffectNode ends[3];   /* 0x6C10 */
+    EgoThTgt ends[3];           /* 0x6C10 */
 } BoltVolley;
 
 /* Matrix of an object that moves with `velocity`. */
@@ -483,7 +481,7 @@ extern void total_annihilation_missile_start(Missile *, float, EgoFloat4 *, EgoI
 extern void total_annihilation_orb_trail_start(PositionTrail *, EgoStdMat *);
 extern void total_annihilation_bolt_task(EgoTaskCall *);
 extern void total_annihilation_bolt_volley_task(EgoTaskCall *);
-extern void total_annihilation_bolt_start(Bolt *, float, EgoFloat4 *, LinkedEffectNode *, int, int, EgoChr *, int,
+extern void total_annihilation_bolt_start(Bolt *, float, EgoFloat4 *, EgoThTgt *, int, int, EgoChr *, int,
                                           EgoTgts *);
 
 #endif

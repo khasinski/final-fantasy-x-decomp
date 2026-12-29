@@ -17,7 +17,7 @@ typedef struct EgoChrOvr {
     u8 pad9C[0x18];
     u16 flags;                  /* 0xB4 */
     u16 mode;                   /* 0xB6 */
-    u16 hB8;
+    u16 rampWidth;
     s16 delay;                  /* 0xBA frames before it is drawn */
     u8 padBC[4];
 } EgoChrOvr;
@@ -46,7 +46,7 @@ typedef struct {
     s32 size;                   /* of the buffer; receives the size of the model */
     u32 imageBase, clutBase;    /* bytes in video memory */
     s32 mode;
-    s32 i18;                    /* EgoChrOvr_build_mdc does not read it */
+    s32 unused18;                    /* EgoChrOvr_build_mdc does not read it */
     s32 deleteHidden;
 } EgoChrOvrBuild;
 
@@ -78,7 +78,7 @@ static __inline__ void ego_chr_ovr_init(EgoChrOvr *ovr, EgoNode *parent, EgoChr 
 }
 
 static __inline__ void ego_chr_ovr_build_mdc(EgoChrOvr *ovr, MdcHdr *buffer, s32 size, u32 imageBase, u32 clutBase,
-                                             s32 mode, s32 i18, s32 deleteHidden)
+                                             s32 mode, s32 unused18, s32 deleteHidden)
 {
     EgoChrOvrBuild m;
     m.ovr = ovr;
@@ -87,7 +87,7 @@ static __inline__ void ego_chr_ovr_build_mdc(EgoChrOvr *ovr, MdcHdr *buffer, s32
     m.imageBase = imageBase;
     m.clutBase = clutBase;
     m.mode = mode;
-    m.i18 = i18;
+    m.unused18 = unused18;
     m.deleteHidden = deleteHidden;
     EgoChrOvr_build_mdc(&m);
 }

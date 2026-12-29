@@ -19,10 +19,10 @@
 
 typedef struct {
     P8PObj parts[11];        /* 0x0000 */
-    int wD10;                /* 0x0D10 */
+    float casterPitch;                /* 0x0D10 */
     float casterYaw;         /* 0x0D14 */
-    int wD18;                /* 0x0D18 */
-    int wD1C;                /* 0x0D1C */
+    float casterRoll;                /* 0x0D18 */
+    float casterRotW;                /* 0x0D1C */
     P8Vec casterPos;         /* 0x0D20 */
     u8 triParticles[0xC600]; /* 0x0D30 */
     ColorTrack flash;        /* 0xD330 */
@@ -139,10 +139,10 @@ void metamorphosis1_work_init(void)
     Metamorphosis1Work *s0 = g_scene_work;
 
     effect_set_party_visible(0);
-    s0->wD10 = 0;
+    s0->casterPitch = 0.0f;
     s0->casterYaw = effect_target_get_yaw(-1);
-    s0->wD18 = 0;
-    s0->wD1C = 0;
+    s0->casterRoll = 0.0f;
+    s0->casterRotW = 0.0f;
     effect_target_get_pos(-1, &s0->casterPos, 3);
     s0->done = 0;
     g_caster_motion_seq_done = 1;

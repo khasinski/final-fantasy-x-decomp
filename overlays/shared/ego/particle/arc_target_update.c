@@ -6,7 +6,7 @@ void EgoThTgt_visit(EgoIter *visit)
     EgoIter sourceVisit;
     EgoIter linkVisit;
     void *obj;
-    LinkedEffectNode *target;
+    EgoThTgt *target;
 
     EgoVisitChildren(visit);
     if (!(visit->done & 1)) {
@@ -15,20 +15,20 @@ void EgoThTgt_visit(EgoIter *visit)
 
     obj = visit->cur;
     target = obj;
-    sourceVisit.cur = target->source;
+    sourceVisit.cur = &target->position->node;
     sourceVisit.mark = visit->mark;
     EgoVisitNode(&sourceVisit);
 
     if (target->link != 0) {
-        linkVisit.cur = &target->link->node.node;
+        linkVisit.cur = &target->link->node;
         linkVisit.mark = visit->mark;
         EgoVisitNode(&linkVisit);
-        target->linkPosition = &target->link->node.v;
+        target->nextPath = &target->link->pos;
     } else {
-        target->linkPosition = 0;
+        target->nextPath = 0;
     }
 
-    target->node.v.x = ((EgoVec *)target->source)->v.x;
-    target->node.v.y = ((EgoVec *)target->source)->v.y;
-    target->node.v.z = ((EgoVec *)target->source)->v.z;
+    target->pos.x = target->position->v.x;
+    target->pos.y = target->position->v.y;
+    target->pos.z = target->position->v.z;
 }

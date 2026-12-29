@@ -5,7 +5,7 @@ extern void EgoThCst_get_flag_800(void *);
 void total_annihilation_arc_task(EgoTaskCall *call)
 {
     LaserArc *arc = call->context;
-    struct { ParticleNode *path; int arrived; } query;
+    struct { EgoThCst *path; int arrived; } query;
     EgoFloat4 color;
 
 loop:

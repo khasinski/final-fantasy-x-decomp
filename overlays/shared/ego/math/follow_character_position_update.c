@@ -22,7 +22,7 @@ void EgoChrPos_visit(register EgoChrPosVisitArg *arg)
         return;
     }
     d = arg->p;
-    if ((u8)(d->b31 & 1) != 0) {
+    if ((u8)(d->flags & EGO_CHR_POS_CENTER) != 0) {
         MsGetChrCenterPos(d->chrId, &d->base.v.x);
     } else {
         MsGetChrPos(d->chrId, &d->base.v.x);

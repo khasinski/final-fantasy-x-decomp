@@ -5,7 +5,7 @@
 typedef struct {
     ParticleTracker *tracker;
     EgoNode *parent;
-    ParticleNode *particle;
+    EgoThCst *particle;
 } ThLineInit;
 
 extern EgoClass g_ego_th_line_class; /* EgoThLine */

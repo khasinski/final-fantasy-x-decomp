@@ -161,12 +161,12 @@ static __inline__ void ego_add_ivec_init(EgoIVec *spin, EgoIVec *rotation)
 }
 
 /* Position that runs along the path of a particle. */
-static __inline__ void ego_th_line_init(ParticleTracker *tracker, EgoNode *parent, ParticleNode *particle)
+static __inline__ void ego_th_line_init(ParticleTracker *tracker, EgoNode *parent, EgoThCst *particle)
 {
     struct {
         ParticleTracker *tracker;
         EgoNode *parent;
-        ParticleNode *particle;
+        EgoThCst *particle;
     } m;
     m.tracker = tracker;
     m.parent = parent;
@@ -174,14 +174,14 @@ static __inline__ void ego_th_line_init(ParticleTracker *tracker, EgoNode *paren
     EgoThLine_init(&m);
 }
 
-static __inline__ void ego_th_tgt_init(LinkedEffectNode *target, EgoNode *parent, EgoVec *position,
-                                       LinkedEffectNode *link)
+static __inline__ void ego_th_tgt_init(EgoThTgt *target, EgoNode *parent, EgoVec *position,
+                                       EgoThTgt *link)
 {
     struct {
-        LinkedEffectNode *target;
+        EgoThTgt *target;
         EgoNode *parent;
         EgoVec *position;
-        LinkedEffectNode *link;
+        EgoThTgt *link;
     } m;
     m.target = target;
     m.parent = parent;
@@ -191,14 +191,14 @@ static __inline__ void ego_th_tgt_init(LinkedEffectNode *target, EgoNode *parent
 }
 
 /* Path of particles from `origin` to `target`. */
-static __inline__ void ego_th_cst_init(ParticleNode *particle, EgoNode *parent, LinkedEffectNode *target,
+static __inline__ void ego_th_cst_init(EgoThCst *particle, EgoNode *parent, EgoThTgt *target,
                                        EgoVec *origin, struct Pool *pool, ParticlePathTiming *timing,
                                        EgoBoneMat *transform)
 {
     struct {
-        ParticleNode *particle;
+        EgoThCst *particle;
         EgoNode *parent;
-        LinkedEffectNode *target;
+        EgoThTgt *target;
         EgoVec *origin;
         struct Pool *pool;
         ParticlePathTiming *timing;
@@ -368,27 +368,27 @@ static __inline__ void ego_th_line_free(ParticleTracker *tracker)
     EgoThLine_free(&m);
 }
 
-static __inline__ void ego_th_tgt_detach(LinkedEffectNode *target)
+static __inline__ void ego_th_tgt_detach(EgoThTgt *target)
 {
-    LinkedEffectNode *m = target;
+    EgoThTgt *m = target;
     EgoThTgt_detach(&m);
 }
 
-static __inline__ void ego_th_tgt_free(LinkedEffectNode *target)
+static __inline__ void ego_th_tgt_free(EgoThTgt *target)
 {
-    LinkedEffectNode *m = target;
+    EgoThTgt *m = target;
     EgoThTgt_free(&m);
 }
 
-static __inline__ void ego_th_cst_detach(ParticleNode *particle)
+static __inline__ void ego_th_cst_detach(EgoThCst *particle)
 {
-    ParticleNode *m = particle;
+    EgoThCst *m = particle;
     EgoThCst_detach(&m);
 }
 
-static __inline__ void ego_th_cst_free(ParticleNode *particle)
+static __inline__ void ego_th_cst_free(EgoThCst *particle)
 {
-    ParticleNode *m = particle;
+    EgoThCst *m = particle;
     EgoThCst_free(&m);
 }
 

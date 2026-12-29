@@ -116,16 +116,16 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
     dataScale = Ch_GetDataScale(((EgoChr *)ovr->source)->chr);
     scale.values[3] = dataScale;
 
-    ctx.q08 = *(unsigned long *)ovr->tex0;
+    ctx.tex0 = *(unsigned long *)ovr->tex0;
     ctx.payload = (ChrPayload *)ovr->model;
-    ctx.q58 = g_GsEnvZbufEntry;
-    ctx.col = &color;
-    ctx.f54 = ovr->height * dataScale * 10.0f;
-    ctx.scl = &scale;
+    ctx.zbuf = g_GsEnvZbufEntry;
+    ctx.color = &color;
+    ctx.fogEdgeY = ovr->height * dataScale * 10.0f;
+    ctx.scale = &scale;
     ctx.light_colors = lightColors;
     ctx.light_directions = lightDirections;
-    ctx.mtx = matrix;
-    ctx.f50 = ctx.f54 + ovr->blend * dataScale * 10.0f;
+    ctx.matrix = matrix;
+    ctx.fogFullY = ctx.fogEdgeY + ovr->blend * dataScale * 10.0f;
     EgoChrOvr_draw_mdc(&ctx);
     if (ovr->flags & CHR_OVR_DONE) {
         ego_node_detach(&ovr->node);

@@ -30,7 +30,7 @@ typedef struct {
 void EgoTgts_init_link_list(HolyTargetsInit *);
 
 typedef struct {
-    ParticleNode *emitter;
+    EgoThCst *emitter;
     int result;
 } HolyPathQuery;
 
@@ -47,7 +47,7 @@ typedef struct {
     EgoStdMat transform;        /* 0x1C0 */
     u8 pool[0xC60];             /* 0x310 KeThResHd_Init(..., 1, 64) */
     PairOrigin target;          /* 0xF70 */
-    ParticleNode emitter;       /* 0xFC0 */
+    EgoThCst emitter;       /* 0xFC0 */
 } HolyBolt;
 
 #if defined(__R5900__)

@@ -37,9 +37,9 @@ extern EgoStdMat g_root_mat;            /* world */
 extern EgoNode g_effect_root;
 extern struct Pool g_main_arc_pool;
 extern struct Pool g_extra_arc_pool;
-extern ParticleNode g_main_arc;
-extern ParticleNode g_extra_arcs;
-extern LinkedEffectNode g_arc_targets[2];
+extern EgoThCst g_main_arc;
+extern EgoThCst g_extra_arcs;
+extern EgoThTgt g_arc_targets[2];
 extern ParticleTracker g_arc_trackers[2];
 extern EgoBoneMat g_caster_bone_mat;
 extern BlurNode g_screen_blur;
@@ -60,8 +60,8 @@ extern int MsSetChrPos(int, EgoFloat4 *);
 extern void MsEffectEndMotion(s32, s32);
 extern int MsGetSummonerNum(int);
 
-extern void thors_hammer_short_arcs_start(ShortArcs *, ParticleNode *, ParticleNode *, LinkedEffectNode *,
-                                          LinkedEffectNode *, ParticleTracker *);
+extern void thors_hammer_short_arcs_start(ShortArcs *, EgoThCst *, EgoThCst *, EgoThTgt *,
+                                          EgoThTgt *, ParticleTracker *);
 
 void thors_hammer_uw_scene_task(EgoTaskCall *call)
 {
@@ -84,10 +84,10 @@ void thors_hammer_uw_scene_task(EgoTaskCall *call)
     EgoStdMat *rightMat = &g_scene_mats[4];
     EgoChr *summoner = &g_summoner_ego_chr;
     EgoNdPart *chargePart = &g_scene_parts[0];
-    ParticleNode *arc = &g_main_arc;
+    EgoThCst *arc = &g_main_arc;
     EgoVec *impactScale = &g_scene_vecs[8];
     EgoNdPart *burstPart = &g_scene_parts[2];
-    ParticleNode *thinArcs = &g_extra_arcs;
+    EgoThCst *thinArcs = &g_extra_arcs;
     struct Pool *thinPool = &g_extra_arc_pool;
     EgoVec *groupPos = &g_target_group_pos;
     EgoNdPart *rightPart = &g_scene_parts[4];
@@ -100,11 +100,11 @@ void thors_hammer_uw_scene_task(EgoTaskCall *call)
     EgoNdPart *leftPart = &g_scene_parts[3];
     SceneTranslation *hammerPos = &g_arc_origin_pos;
     EgoStdMat *burstMat = &g_scene_mats[2];
-    LinkedEffectNode *lastTarget = &g_arc_targets[1];
+    EgoThTgt *lastTarget = &g_arc_targets[1];
     EgoVec *burstPos = &g_scene_vecs[2];
     SceneTranslation *bonePoint = &g_arc_waypoint_pos;
     ParticleTracker *cameraHead = &g_arc_trackers[1];
-    LinkedEffectNode *firstTarget = &g_arc_targets[0];
+    EgoThTgt *firstTarget = &g_arc_targets[0];
     ParticlePathTiming *timing = &g_main_arc_path_params;
     ParticlePathTiming *thinTiming = &g_extra_arc_path_params;
 

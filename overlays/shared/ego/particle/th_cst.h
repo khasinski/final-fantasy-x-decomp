@@ -1,11 +1,11 @@
 #ifndef FFX_EGO_TH_CST_H
 #define FFX_EGO_TH_CST_H
 
-#include "shared/particle/particle_node_init.h"
+#include "shared/ego/particle/th.h"
 #include "shared/ego/node/node.h"
 
 typedef struct {
-    ParticleNode *node;
+    EgoThCst *node;
     EgoFloat4 *position;
     EgoFloat4 *direction;
 } EgoThCstAddBp;

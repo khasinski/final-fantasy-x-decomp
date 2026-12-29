@@ -15,10 +15,10 @@ struct Pool;
 typedef struct {
     EgoTask task;
     u32 state;
-    LinkedEffectNode *firstTarget;
-    LinkedEffectNode *lastTarget;   /* 0x20 */
-    ParticleNode *arc;
-    ParticleNode *thinArcs;
+    EgoThTgt *firstTarget;
+    EgoThTgt *lastTarget;   /* 0x20 */
+    EgoThCst *arc;
+    EgoThCst *thinArcs;
     ParticleTracker *tracker;       /* 0x2C head of the lightning */
     u8 pad30[0x0C];
     int totalFrames;                /* 0x3C */
@@ -80,9 +80,9 @@ extern EgoNode g_effect_root;
 extern EgoNode g_precam_effect_root;
 extern struct Pool g_main_arc_pool;
 extern struct Pool g_extra_arc_pool;
-extern ParticleNode g_main_arc;
-extern ParticleNode g_extra_arcs;
-extern LinkedEffectNode g_arc_targets[2];
+extern EgoThCst g_main_arc;
+extern EgoThCst g_extra_arcs;
+extern EgoThTgt g_arc_targets[2];
 extern ParticleTracker g_arc_trackers[2];   /* 0: lightning, 1: camera */
 extern TargetGroup g_target_group;
 extern EgoBoneMat g_caster_bone_mat;
@@ -108,7 +108,7 @@ extern EgoPartRes *g_particle_cfg;
 
 extern void thors_hammer_short_caster_start(ShortCaster *, EgoChr *);
 extern void thors_hammer_short_hits_start(ShortHits *, TargetGroup *);
-extern void thors_hammer_short_arcs_start(ShortArcs *, ParticleNode *, ParticleNode *, LinkedEffectNode *,
-                                          LinkedEffectNode *, ParticleTracker *);
+extern void thors_hammer_short_arcs_start(ShortArcs *, EgoThCst *, EgoThCst *, EgoThTgt *,
+                                          EgoThTgt *, ParticleTracker *);
 
 #endif

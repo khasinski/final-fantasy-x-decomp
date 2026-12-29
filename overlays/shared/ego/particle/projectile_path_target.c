@@ -1,21 +1,13 @@
 #include "shared/battle/effect_resource_nodes.h"
 #include "shared/ego/node/attach.h"
 
-/* Arguments of EgoThTgt_init, see ego_th_tgt_init. */
-typedef struct {
-    LinkedEffectNode *target;
-    EgoNode *parent;
-    EgoVec *position;
-    LinkedEffectNode *link;
-} ThTgtInit;
-
 extern EgoClass g_ego_th_tgt_class; /* EgoThTgt */
 
-void EgoThTgt_init(ThTgtInit *arg)
+void EgoThTgt_init(EgoThTgtInit *arg)
 {
-    LinkedEffectNode *target = arg->target;
+    EgoThTgt *target = arg->target;
 
-    EgoAttachNode(&target->node.node, arg->parent, &g_ego_th_tgt_class);
-    target->source = arg->position;
+    EgoAttachNode(&target->node, arg->parent, &g_ego_th_tgt_class);
+    target->position = arg->position;
     target->link = arg->link;
 }

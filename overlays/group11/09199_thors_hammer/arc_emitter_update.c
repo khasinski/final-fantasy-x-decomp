@@ -5,37 +5,6 @@
 #include "shared/ego/camera/camera_scene.h"
 #include "shared/ego/particle/th_cst.h"
 
-/* The lightning arc stores three typed sources where ParticleNode has
- * generic pointers. Its basis provides the second world matrix vector. */
-typedef struct {
-    EgoNode node;
-    u8 pad1C[4];
-    float tint[4];
-    struct {
-        ParticlePath *path;
-        u8 flag;
-        u8 pad05[0x0B];
-    } pathState;
-    ParticlePathTiming *timing;
-    SceneTranslation *origin;
-    EgoBoneMat *basis;
-    LinkedEffectNode *target;
-    struct Pool *pool;
-    u8 flags;
-} EgoThCst;
-
-#ifdef __R5900__
-typedef char EgoThCstLayout[
-    sizeof(EgoThCst) == sizeof(ParticleNode) &&
-    offsetof(EgoThCst, pathState) == offsetof(ParticleNode, pathState) &&
-    offsetof(EgoThCst, timing) == offsetof(ParticleNode, timing) &&
-    offsetof(EgoThCst, origin) == offsetof(ParticleNode, origin) &&
-    offsetof(EgoThCst, basis) == offsetof(ParticleNode, transform) &&
-    offsetof(EgoThCst, target) == offsetof(ParticleNode, target) &&
-    offsetof(EgoThCst, pool) == offsetof(ParticleNode, pool) &&
-    offsetof(EgoThCst, flags) == offsetof(ParticleNode, flags) ? 1 : -1];
-#endif
-
 extern const EgoFloat4 g_arc_start_dir;
 extern const ArcDrawScale g_arc_draw_scale;
 extern int g_update_paused;
@@ -74,20 +43,20 @@ void EgoThCst_visit(EgoShortVisit *visit)
         void *object = visit->cur;
         EgoThCst *emitter = object;
         if (emitter->flags & EGO_TH_START_PATH) {
-            ego_th_cst_add_bp(emitter, &emitter->origin->node.v, &direction);
+            ego_th_cst_add_bp(emitter, &emitter->origin->v, &direction);
             emitter->flags &= 0xFE;
         }
-        normalize_vec(&direction, &emitter->basis->base.worldMatrix[1]);
+        normalize_vec(&direction, &((EgoBoneMat *)emitter->transform)->base.worldMatrix[1]);
         direction.w = 1.0f;
-        step.target = &emitter->target->node.v;
+        step.target = &emitter->target->pos;
         step.pool = emitter->pool;
         step.timing = emitter->timing;
-        step.position = &emitter->origin->node.v;
+        step.position = &emitter->origin->v;
         step.direction = &direction;
-        step.paths = &emitter->pathState;
+        step.paths = &emitter->paths;
         if (g_update_paused == 0) {
             KeThCp_Update(&step);
         }
-        KeThCp_Draw(&emitter->pathState, g_ego_world_screen_mtx, scale.v, emitter->timing, g_ego_packet_ptr, 0x48, 0x51801UL, emitter->tint);
+        KeThCp_Draw(&emitter->paths, g_ego_world_screen_mtx, scale.v, emitter->timing, g_ego_packet_ptr, 0x48, 0x51801UL, &emitter->tintR);
     }
 }

@@ -6,10 +6,10 @@
 
 typedef struct {
     EgoTask task;
-    s32 state18;
+    s32 state;
     u8 pad1C[0x14];
-    s32 w30;
-    void *p34;
+    s32 hitCount;
+    void *chr;
 } SceneTask09317;
 
 extern EgoTaskTag g_task_tag;

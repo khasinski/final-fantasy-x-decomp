@@ -13,10 +13,10 @@ typedef struct {
     P8Mtx headMtx[3];         /* 0x18F0 */
     P8Vec headRot[3];         /* 0x19B0 */
     P8Vec headPos[3];         /* 0x19E0 */
-    int unk1A10;              /* 0x1A10 */
+    float casterPitch;        /* 0x1A10 */
     float casterYaw;          /* 0x1A14 */
-    int unk1A18;              /* 0x1A18 */
-    int unk1A1C;              /* 0x1A1C */
+    float casterRoll;         /* 0x1A18 */
+    float casterRotW;         /* 0x1A1C */
     P8Vec casterPos;          /* 0x1A20 */
     ParticleShake shake;      /* 0x1A30 */
     P8Fade fade;              /* 0x1A60 */

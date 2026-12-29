@@ -6,24 +6,25 @@
 
 #include "shared/battle/resident_api.h"
 
+/* Work of the scene: each of the three particle parts has a position, a scale and a matrix. */
 typedef struct {
-    EgoTask task;       /* 0x000 */
+    EgoTask task;
     u8 pad18[8];
-    EgoNdPart part20;   /* 0x020 */
-    EgoNdPart part120;  /* 0x120 */
-    EgoNdPart part220;  /* 0x220 */
-    EgoVec pos320;      /* 0x320 */
-    EgoVec pos350;      /* 0x350 */
-    EgoVec pos380;      /* 0x380 */
-    EgoVec scl3B0;      /* 0x3B0 */
-    EgoVec scl3E0;      /* 0x3E0 */
-    EgoVec scl410;      /* 0x410 */
-    EgoStdMat mat440;   /* 0x440 */
-    EgoStdMat mat590;   /* 0x590 */
-    EgoStdMat mat6E0;   /* 0x6E0 */
-    float f830;         /* 0x830 */
-    u16 state;          /* 0x834 */
-} Work9139;
+    EgoNdPart strikePart;       /* 0x020 */
+    EgoNdPart hitPart;          /* 0x120 */
+    EgoNdPart afterPart;        /* 0x220 */
+    EgoVec afterPos;            /* 0x320 */
+    EgoVec hitPos;              /* 0x350 */
+    EgoVec strikePos;           /* 0x380 */
+    EgoVec strikeScale;         /* 0x3B0 */
+    EgoVec hitScale;            /* 0x3E0 */
+    EgoVec afterScale;          /* 0x410 */
+    EgoStdMat strikeMat;        /* 0x440 */
+    EgoStdMat hitMat;           /* 0x590 */
+    EgoStdMat afterMat;         /* 0x6E0 */
+    float time;                 /* 0x830 seconds */
+    u16 state;
+} ThundagaWork;
 
 extern struct Oef2Hdr *g_effect_oef2;
 extern s32 g_caster_id;
@@ -42,26 +43,26 @@ extern EgoPartRes *g_particle_cfg;
 
 void thundaga_uw_task(EgoTaskCall *a0)
 {
-    Work9139 *w = (Work9139 *)a0->context;
+    ThundagaWork *w = (ThundagaWork *)a0->context;
     float t;
 
-    t = w->f830 + (1.0f / 30.0f);
-    w->f830 = t;
+    t = w->time + (1.0f / 30.0f);
+    w->time = t;
     switch (w->state) {
     case 0:
         if (t >= 1.35f) {
-            ego_vec_init(&w->pos350, &g_scene_root);
-            ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->pos350.v, 0);
-            w->pos350.v.y += 10.0f;
+            ego_vec_init(&w->hitPos, &g_scene_root);
+            ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->hitPos.v, 0);
+            w->hitPos.v.y += 10.0f;
 
-            ego_vec_init(&w->scl3E0, &g_scene_root);
-            w->scl3E0.v.x = 1.0f;
-            w->scl3E0.v.y = 1.0f;
-            w->scl3E0.v.z = 1.0f;
-            w->scl3E0.v.w = 0.8f;
-            ego_std_mat_init(&w->mat590, &g_scene_root, &g_root_mat, &w->pos350, &g_target_ang, &w->scl3E0);
+            ego_vec_init(&w->hitScale, &g_scene_root);
+            w->hitScale.v.x = 1.0f;
+            w->hitScale.v.y = 1.0f;
+            w->hitScale.v.z = 1.0f;
+            w->hitScale.v.w = 0.8f;
+            ego_std_mat_init(&w->hitMat, &g_scene_root, &g_root_mat, &w->hitPos, &g_target_ang, &w->hitScale);
 
-            ego_part_init(&w->part120, &g_effect_root, &w->mat590, g_particle_cfg, &g_particle_heap_mgr, 0);
+            ego_part_init(&w->hitPart, &g_effect_root, &w->hitMat, g_particle_cfg, &g_particle_heap_mgr, 0);
 
             MsSetDamage(g_caster_id, -5, 0);
             w->state = 1;
@@ -69,18 +70,18 @@ void thundaga_uw_task(EgoTaskCall *a0)
         break;
     case 1:
         if (t >= 1.9f) {
-            ego_vec_init(&w->pos320, &g_scene_root);
-            ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->pos320.v, 0);
-            w->pos320.v.y -= 50.0f;
+            ego_vec_init(&w->afterPos, &g_scene_root);
+            ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->afterPos.v, 0);
+            w->afterPos.v.y -= 50.0f;
 
-            ego_vec_init(&w->scl410, &g_scene_root);
-            w->scl410.v.x = 1.0f;
-            w->scl410.v.y = 1.0f;
-            w->scl410.v.z = 1.0f;
-            w->scl410.v.w = 0.8f;
-            ego_std_mat_init(&w->mat6E0, &g_scene_root, &g_root_mat, &w->pos320, &g_target_ang, &w->scl410);
+            ego_vec_init(&w->afterScale, &g_scene_root);
+            w->afterScale.v.x = 1.0f;
+            w->afterScale.v.y = 1.0f;
+            w->afterScale.v.z = 1.0f;
+            w->afterScale.v.w = 0.8f;
+            ego_std_mat_init(&w->afterMat, &g_scene_root, &g_root_mat, &w->afterPos, &g_target_ang, &w->afterScale);
 
-            ego_part_init(&w->part220, &g_effect_root, &w->mat6E0, g_particle_cfg, &g_particle_heap_mgr, 2);
+            ego_part_init(&w->afterPart, &g_effect_root, &w->afterMat, g_particle_cfg, &g_particle_heap_mgr, 2);
 
             w->state++;
         }
@@ -102,32 +103,32 @@ void thundaga_uw_task(EgoTaskCall *a0)
     }
 }
 
-void thundaga_uw_start(Work9139 *w)
+void thundaga_uw_start(ThundagaWork *w)
 {
     ego_task_init(&w->task, thundaga_uw_task, w);
     ego_task_push_back(&g_task_tag, &w->task);
 
-    w->f830 = 0.0f;
+    w->time = 0.0f;
     w->state = 0;
 
     ego_chr_init(&g_target_ego_chr, &g_scene_root, g_target_ids, 0);
 
-    ego_vec_init(&w->pos380, &g_scene_root);
-    ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->pos380.v, 0);
+    ego_vec_init(&w->strikePos, &g_scene_root);
+    ego_chr_get_optpos17_grounded(&g_target_ego_chr, &w->strikePos.v, 0);
 
-    ego_vec_init(&w->scl3B0, &g_scene_root);
-    w->scl3B0.v.x = 1.0f;
-    w->scl3B0.v.y = 1.0f;
-    w->scl3B0.v.z = 1.0f;
-    w->scl3B0.v.w = 0.8f;
-    ego_std_mat_init(&w->mat440, &g_scene_root, &g_root_mat, &w->pos380, &g_target_ang, &w->scl3B0);
+    ego_vec_init(&w->strikeScale, &g_scene_root);
+    w->strikeScale.v.x = 1.0f;
+    w->strikeScale.v.y = 1.0f;
+    w->strikeScale.v.z = 1.0f;
+    w->strikeScale.v.w = 0.8f;
+    ego_std_mat_init(&w->strikeMat, &g_scene_root, &g_root_mat, &w->strikePos, &g_target_ang, &w->strikeScale);
 
-    ego_part_init(&w->part20, &g_effect_root, &w->mat440, g_particle_cfg, &g_particle_heap_mgr, 1);
+    ego_part_init(&w->strikePart, &g_effect_root, &w->strikeMat, g_particle_cfg, &g_particle_heap_mgr, 1);
 
-    ego_se_init(&g_scene_ses[0], &g_scene_root, &w->mat440, &g_root_pos, g_effect_oef2, 0);
+    ego_se_init(&g_scene_ses[0], &g_scene_root, &w->strikeMat, &g_root_pos, g_effect_oef2, 0);
     ego_se_start(&g_scene_ses[0], 0);
 
-    ego_se_init(&g_scene_ses[1], &g_scene_root, &w->mat440, &g_root_pos, g_effect_oef2, 1);
+    ego_se_init(&g_scene_ses[1], &g_scene_root, &w->strikeMat, &g_root_pos, g_effect_oef2, 1);
     ego_se_start(&g_scene_ses[1], 0);
 
     ego_bg_val_init(&g_bg_light, &g_effect_root);

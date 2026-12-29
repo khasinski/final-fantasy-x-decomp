@@ -137,23 +137,24 @@ static __inline__ void call_chr_ovr_enable(EgoChrOvr *obj)
     EgoChrOvr_enable(&m);
 }
 
-static __inline__ void call_chr_ovr_set_fade_range(EgoChrOvr *obj, float f04, float f08, float f0C, float f10)
+static __inline__ void call_chr_ovr_set_fade_range(EgoChrOvr *obj, float fogBlendHeight, float fogEdgeY, float fogEdgeYGoal,
+                                                   float fogEdgeYStep)
 {
-    struct { EgoChrOvr *obj; float f04, f08, f0C, f10; } m;
-    m.obj = obj;
-    m.f04 = f04;
-    m.f08 = f08;
-    m.f0C = f0C;
-    m.f10 = f10;
+    EgoChrOvrFadeRange m;
+    m.overlay = obj;
+    m.fogBlendHeight = fogBlendHeight;
+    m.fogEdgeY = fogEdgeY;
+    m.fogEdgeYGoal = fogEdgeYGoal;
+    m.fogEdgeYStep = fogEdgeYStep;
     EgoChrOvr_set_fade_range(&m);
 }
 
-static __inline__ void call_chr_ovr_start_alpha_fade(EgoChrOvr *obj, s32 frames, s32 h08)
+static __inline__ void call_chr_ovr_start_alpha_fade(EgoChrOvr *obj, s32 frames, s32 rampWidth)
 {
-    struct { EgoChrOvr *obj; s32 frames; s32 h08; } m;
+    struct { EgoChrOvr *obj; s32 frames; s32 rampWidth; } m;
     m.obj = obj;
     m.frames = frames;
-    m.h08 = h08;
+    m.rampWidth = rampWidth;
     EgoChrOvr_start_alpha_fade(&m);
 }
 

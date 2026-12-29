@@ -5,22 +5,22 @@ extern EgoTaskTag g_task_tag;
 
 static __inline__ void thors_hammer_arcs_step(EgoTaskCall *call, IxionArcs *arcs)
 {
-    LinkedEffectNode *first = arcs->first;
-    LinkedEffectNode *second = arcs->second;
-    ParticleNode *mainArc = arcs->mainArc;
-    ParticleNode *extraArcs = arcs->extraArcs;
+    EgoThTgt *first = arcs->first;
+    EgoThTgt *second = arcs->second;
+    EgoThCst *mainArc = arcs->mainArc;
+    EgoThCst *extraArcs = arcs->extraArcs;
     ParticleTracker *tracker = arcs->tracker;
 
     switch (arcs->state) {
     case 0:
-        first->f30 = 30.0f;
-        first->f34 = 1.0f;
-        first->f38 = 5.0f;
-        second->f30 = 30.0f;
-        second->f34 = 1.0f;
-        second->f38 = 20.0f;
-        mainArc->pathState.flag |= 0x18;
-        extraArcs->pathState.flag |= 0x10;
+        first->homingRadius = 30.0f;
+        first->homingGain = 1.0f;
+        first->arrivalRadius = 5.0f;
+        second->homingRadius = 30.0f;
+        second->homingGain = 1.0f;
+        second->arrivalRadius = 20.0f;
+        mainArc->paths.flags |= 0x18;
+        extraArcs->paths.flags |= 0x10;
         arcs->state++;
         break;
     case 10:
@@ -66,7 +66,7 @@ void thors_hammer_arcs_task(EgoTaskCall *call)
     thors_hammer_arcs_step(call, arcs);
 }
 
-void thors_hammer_arcs_start(IxionArcs *a0, ParticleNode *a1, ParticleNode *a2, LinkedEffectNode *a3, LinkedEffectNode *t0, ParticleTracker *t1)
+void thors_hammer_arcs_start(IxionArcs *a0, EgoThCst *a1, EgoThCst *a2, EgoThTgt *a3, EgoThTgt *t0, ParticleTracker *t1)
 {
     ego_task_init(&a0->task, thors_hammer_arcs_task, a0);
     ego_task_push_back(&g_task_tag, &a0->task);

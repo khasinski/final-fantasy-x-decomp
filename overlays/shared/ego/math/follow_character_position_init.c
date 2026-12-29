@@ -5,20 +5,20 @@
 
 typedef struct {
     u8 pad00[0x2C];
-    float f2C;          /* 0x2C */
+    float w;          /* 0x2C */
     u8 pad30;
-    u8 b31;             /* 0x31 */
-} Ovl9141Data7190;
+    u8 flags;             /* 0x31 */
+} EgoChrPos;
 
 typedef struct {
-    Ovl9141Data7190 *p; /* 0x00 */
-} Ovl9141Arg7190;
+    EgoChrPos *node; /* 0x00 */
+} EgoChrPosInit;
 
-extern void EgoNode_attach(Ovl9141Arg7190 *arg);
+extern void EgoNode_attach(EgoChrPosInit *arg);
 
-void EgoChrPos_init_base(register Ovl9141Arg7190 *arg)
+void EgoChrPos_init_base(register EgoChrPosInit *arg)
 {
     EgoNode_attach(arg);
-    arg->p->f2C = 1.0f;
-    arg->p->b31 = 0;
+    arg->node->w = 1.0f;
+    arg->node->flags = 0;
 }

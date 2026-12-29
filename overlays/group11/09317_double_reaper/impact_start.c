@@ -3,12 +3,12 @@
 
 extern void double_reaper_hit_burst_task(EgoTaskCall *);
 
-void double_reaper_hit_burst_start(SceneTask09317 *a0, void *a1, s32 a2)
+void double_reaper_hit_burst_start(SceneTask09317 *task, void *chr, s32 hitCount)
 {
-    ego_task_init(&a0->task, double_reaper_hit_burst_task, a0);
-    ego_task_push_back(&g_task_tag, &a0->task);
+    ego_task_init(&task->task, double_reaper_hit_burst_task, task);
+    ego_task_push_back(&g_task_tag, &task->task);
 
-    a0->w30 = a2;
-    a0->p34 = a1;
-    a0->state18 = 0;
+    task->hitCount = hitCount;
+    task->chr = chr;
+    task->state = 0;
 }

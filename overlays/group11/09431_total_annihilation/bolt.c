@@ -7,7 +7,7 @@ extern void KeVu0CopyVecXYZ(void *, void *);
 void total_annihilation_bolt_task(EgoTaskCall *call)
 {
     Bolt *bolt = call->context;
-    struct { ParticleNode *path; int arrived; } query;
+    struct { EgoThCst *path; int arrived; } query;
     int i;
 
 retry:
@@ -20,7 +20,7 @@ retry:
         query.path = &bolt->path;
         EgoThCst_get_flag_800(&query);
         if (query.arrived) {
-            ParticlePath *path = query.path->pathState.path;
+            ParticlePath *path = query.path->paths.head;
 
             ego_vec_init(&bolt->hitPos, &g_scene_root);
             KeVu0CopyVecXYZ(&bolt->hitPos.v, path->samples[path->lastIndex]);

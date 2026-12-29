@@ -111,10 +111,10 @@ void EgoChrOvr_draw_mdc(ChrDrawCtx *ctx)
     spr->buf_start = spr->dma_buf[0];
     spr->buf_end = spr->dma_buf[1];
     spr->cur = spr->dma_buf[0];
-    spr->fog_tex0 = ctx->q08;
+    spr->fog_tex0 = ctx->tex0;
     spr->fog_reg = 6;
     {
-        void *mtx = ctx->mtx, *col = ctx->col, *scl = ctx->scl;
+        void *mtx = ctx->matrix, *col = ctx->color, *scl = ctx->scale;
 
         CHR_VU0_INIT_STATE(spr, ctx, g_chr_ovr_gif_consts - 1, mtx, scl, col, *ctx);
     }

@@ -1,19 +1,19 @@
 #include "thors_hammer_short_scene_work.h"
 
 /* A step that goes on at once calls the function again; the compiler makes a jump of it. */
-static inline void thors_hammer_short_arcs_step(EgoTaskCall *call, ShortArcs *arcs, LinkedEffectNode *firstTarget, LinkedEffectNode *lastTarget,
-                                                ParticleNode *arc, ParticleNode *thinArcs, ParticleTracker *tracker)
+static inline void thors_hammer_short_arcs_step(EgoTaskCall *call, ShortArcs *arcs, EgoThTgt *firstTarget, EgoThTgt *lastTarget,
+                                                EgoThCst *arc, EgoThCst *thinArcs, ParticleTracker *tracker)
 {
     switch (arcs->state) {
     case 0:
-        firstTarget->f30 = 30.0f;
-        firstTarget->f34 = 1.0f;
-        firstTarget->f38 = 5.0f;
-        lastTarget->f30 = 30.0f;
-        lastTarget->f34 = 1.0f;
-        lastTarget->f38 = 20.0f;
-        arc->pathState.flag |= 0x18;
-        thinArcs->pathState.flag |= 0x10;
+        firstTarget->homingRadius = 30.0f;
+        firstTarget->homingGain = 1.0f;
+        firstTarget->arrivalRadius = 5.0f;
+        lastTarget->homingRadius = 30.0f;
+        lastTarget->homingGain = 1.0f;
+        lastTarget->arrivalRadius = 20.0f;
+        arc->paths.flags |= 0x18;
+        thinArcs->paths.flags |= 0x10;
         arcs->state++;
         break;
     case 10:
@@ -54,29 +54,29 @@ static inline void thors_hammer_short_arcs_step(EgoTaskCall *call, ShortArcs *ar
 void thors_hammer_short_arcs_task(EgoTaskCall *call)
 {
     ShortArcs *arcs = call->context;
-    LinkedEffectNode *firstTarget = arcs->firstTarget;
-    LinkedEffectNode *lastTarget = arcs->lastTarget;
-    ParticleNode *arc = arcs->arc;
-    ParticleNode *thinArcs = arcs->thinArcs;
+    EgoThTgt *firstTarget = arcs->firstTarget;
+    EgoThTgt *lastTarget = arcs->lastTarget;
+    EgoThCst *arc = arcs->arc;
+    EgoThCst *thinArcs = arcs->thinArcs;
     ParticleTracker *tracker = arcs->tracker;
 
     thors_hammer_short_arcs_step(call, arcs, firstTarget, lastTarget, arc, thinArcs, tracker);
 }
 
-void thors_hammer_short_arcs_start(ShortArcs *arcs, ParticleNode *arc, ParticleNode *thinArcs, LinkedEffectNode *firstTarget,
-                                   LinkedEffectNode *lastTarget, ParticleTracker *tracker)
+void thors_hammer_short_arcs_start(ShortArcs *arcs, EgoThCst *arc, EgoThCst *thinArcs, EgoThTgt *firstTarget,
+                                   EgoThTgt *lastTarget, ParticleTracker *tracker)
 {
     ego_task_init(&arcs->task, thors_hammer_short_arcs_task, arcs);
     ego_task_push_back(&g_task_tag, &arcs->task);
 
-    firstTarget->f38 = 5.0f;
-    firstTarget->f30 = 30.0f;
-    firstTarget->f34 = 1.0f;
-    lastTarget->f30 = 30.0f;
-    lastTarget->f34 = 1.0f;
-    lastTarget->f38 = 20.0f;
-    arc->pathState.flag |= 0x18;
-    thinArcs->pathState.flag |= 0x10;
+    firstTarget->arrivalRadius = 5.0f;
+    firstTarget->homingRadius = 30.0f;
+    firstTarget->homingGain = 1.0f;
+    lastTarget->homingRadius = 30.0f;
+    lastTarget->homingGain = 1.0f;
+    lastTarget->arrivalRadius = 20.0f;
+    arc->paths.flags |= 0x18;
+    thinArcs->paths.flags |= 0x10;
     arc->flags |= EGO_TH_START_PATH;
     thinArcs->flags |= EGO_TH_START_PATH;
 

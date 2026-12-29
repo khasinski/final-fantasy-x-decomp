@@ -3,24 +3,9 @@
 
 #include "shared/ego/effect_scheduler.h"
 #include "shared/ego/transform_node_init.h"
+#include "shared/ego/particle/th.h"
 
 struct Oef2Hdr;
-
-typedef struct LinkedEffectNode {
-    EgoVec node;
-    float f30, f34, f38;
-    EgoFloat4 *linkPosition;    /* 0x3C: position of `link`, null without a link */
-    EgoNode *source;            /* 0x40 EgoVec */
-    struct LinkedEffectNode *link;
-    u8 pad48[8];
-} LinkedEffectNode;
-
-typedef struct {
-    LinkedEffectNode *node;
-    void *parent;
-    void *source;
-    LinkedEffectNode *link;
-} LinkedEffectInit;
 
 typedef struct {
     u8 pad00[0x1C];

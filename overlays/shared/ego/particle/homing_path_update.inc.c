@@ -39,7 +39,7 @@ void EgoThCst_visit(EgoIter *visit)
     }
 
     if (visit->done & 1) {
-        ParticleNode *emitter = (ParticleNode *)visit->cur;
+        EgoThCst *emitter = (EgoThCst *)visit->cur;
         EgoIter originVisit;
         EgoIter rotationVisit;
         EgoIter targetVisit;
@@ -86,8 +86,8 @@ void EgoThCst_visit(EgoIter *visit)
 #endif
 
         {
-            EgoFloat4 *target = &((EgoVec *)emitter->target)->v; /* EgoThTgt has its position at the same place */
-            EgoFloat4 *position = &((EgoVec *)emitter->origin)->v;
+            EgoFloat4 *target = &emitter->target->pos;
+            EgoFloat4 *position = &emitter->origin->v;
             void *pool = emitter->pool;
             struct ParticlePathTiming *timing = emitter->timing;
             step.target = target;
@@ -95,11 +95,11 @@ void EgoThCst_visit(EgoIter *visit)
             step.timing = timing;
             step.position = position;
             step.direction = &direction;
-            step.paths = &emitter->pathState;
+            step.paths = &emitter->paths;
         }
         KeThCp_Update(&step);
 
-        KeThCp_Draw(&emitter->pathState, g_ego_world_screen_mtx, scale, emitter->timing, g_ego_packet_ptr, 0x48, 0x51801UL,
+        KeThCp_Draw(&emitter->paths, g_ego_world_screen_mtx, scale, emitter->timing, g_ego_packet_ptr, 0x48, 0x51801UL,
                     &emitter->tintR);
     }
 }

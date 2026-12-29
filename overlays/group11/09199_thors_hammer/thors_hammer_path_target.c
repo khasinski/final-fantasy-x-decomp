@@ -11,22 +11,22 @@ void EgoThTgt_visit(EgoShortVisit *visit)
 
     EgoVisitShortChildren(visit);
     if (visit->done & 1) {
-        LinkedEffectNode *self = (LinkedEffectNode *)visit->cur;
-        EgoNode *source = self->source;
+        EgoThTgt *self = (EgoThTgt *)visit->cur;
+        EgoNode *source = &self->position->node;
         sourceVisit.mark = visit->mark;
         sourceVisit.cur = source;
         EgoVisitShortNode(source, &sourceVisit);
         if (self->link != 0) {
-            linkVisit.cur = &self->link->node.node;
+            linkVisit.cur = &self->link->node;
             linkVisit.mark = visit->mark;
             EgoVisitShortNode(linkVisit.cur, &linkVisit);
-            self->linkPosition = &self->link->node.v;
+            self->nextPath = &self->link->pos;
         } else {
-            self->linkPosition = 0;
+            self->nextPath = 0;
         }
-        self->node.v.x = ((EgoVec *)self->source)->v.x;
-        self->node.v.y = ((EgoVec *)self->source)->v.y;
-        self->node.v.z = ((EgoVec *)self->source)->v.z;
+        self->pos.x = self->position->v.x;
+        self->pos.y = self->position->v.y;
+        self->pos.z = self->position->v.z;
     }
 }
 
@@ -35,9 +35,9 @@ void EgoThTgt_push_front(EgoAppendChildArg *arg)
     EgoAppendChild(arg);
 }
 
-void EgoThTgt_detach(LinkedEffectNode **target)
+void EgoThTgt_detach(EgoThTgt **target)
 {
-    EgoDetachChild(&(*target)->node.node);
+    EgoDetachChild(&(*target)->node);
 }
 
 /* The caller passes a blur (ixion_summon_update). */

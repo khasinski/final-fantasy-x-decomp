@@ -26,9 +26,9 @@ again:
             ego_chr_get_optpos17(&w->targets->chrs[i], &w->targetPos[i].v);
             w->targetPos[i].v.w = 1.0f;
             ego_th_tgt_init(&w->ends[i], &g_scene_root, &w->targetPos[i], 0);
-            w->ends[i].f30 = 50.0f;
-            w->ends[i].f34 = 0.0f;
-            w->ends[i].f38 = 10.0f;
+            w->ends[i].homingRadius = 50.0f;
+            w->ends[i].homingGain = 0.0f;
+            w->ends[i].arrivalRadius = 10.0f;
         }
         w->finalPending = 1;
         w->remaining = 56;

@@ -22,9 +22,9 @@ typedef struct {
     u8 pad14E[2];
     EgoStdMat *newParent;       /* 0x150 */
     u8 pad154[0x0C];
-    EgoFloat4 m160[4];          /* 0x160 rotation from the old parent to the new one */
+    EgoFloat4 turn[4];          /* 0x160 rotation from the old parent to the new one */
     EgoFloat4 origin;           /* 0x1A0 position under the parent */
-    float f1B0;
+    float unused1B0;
     float scaleFactor;          /* 0x1B4 for the scale and the position */
     float newScaleFactor;       /* 0x1B8 after the move */
     EgoChr *character;          /* 0x1BC */
@@ -67,13 +67,13 @@ void EgoMovMat_init_scaled(EgoMovMatInit *arg)
     EgoAttachNode(&mat->node, arg->ringParent, &g_ego_mov_mat_class);
     mov_mat_set_components(mat, &g_root_pos.node, arg->rotation, arg->scale, arg->parent);
     mat->character = arg->character;
-    mat->scaleFactor = mat->newScaleFactor = mat->f1B0 = 1.0f;
+    mat->scaleFactor = mat->newScaleFactor = mat->unused1B0 = 1.0f;
     mat->worldMatrix[1].x = 0.0f;
     mat->worldMatrix[1].y = 1.0f;
     mat->worldMatrix[1].z = 0.0f;
     mat->worldMatrix[1].w = 0.0f;
     mat->angleX = mat->angleY = mat->angleZ = 0;
-    sceVu0UnitMatrix(mat->m160);
+    sceVu0UnitMatrix(mat->turn);
     sceVu0UnitMatrix(mat->localRotation);
     sceVu0CopyMatrix(mat->worldRotation, mat->localRotation);
     sceVu0CopyMatrix(mat->localMatrix, mat->localRotation);

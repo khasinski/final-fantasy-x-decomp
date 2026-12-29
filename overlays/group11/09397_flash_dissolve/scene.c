@@ -100,10 +100,10 @@ void dissolve_death_work_init(void)
 {
     DissolveDeathWork *s0 = g_scene_work;
 
-    s0->wE40 = 0;
+    s0->casterPitch = 0.0f;
     s0->casterYaw = effect_target_get_yaw(-1);
-    s0->wE48 = 0;
-    s0->wE4C = 0;
+    s0->casterRoll = 0.0f;
+    s0->casterRotW = 0.0f;
     effect_target_get_pos(-1, &s0->casterPos, 3);
     s0->dissolveTask = 0;
     s0->done = 0;

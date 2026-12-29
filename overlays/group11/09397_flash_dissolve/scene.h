@@ -21,10 +21,10 @@ typedef struct {
 
 typedef struct {
     P8PObj parts[12];    /* 0x0000 */
-    int wE40;            /* 0x0E40 */
+    float casterPitch;            /* 0x0E40 */
     float casterYaw;     /* 0x0E44 */
-    int wE48;            /* 0x0E48 */
-    int wE4C;            /* 0x0E4C */
+    float casterRoll;            /* 0x0E48 */
+    float casterRotW;            /* 0x0E4C */
     P8Vec casterPos;     /* 0x0E50 */
     ColorTrack flashes[4]; /* 0x0E60 */
     ParticleShake shake; /* 0x10E0 */

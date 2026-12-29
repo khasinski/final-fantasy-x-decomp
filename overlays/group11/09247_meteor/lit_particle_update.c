@@ -81,9 +81,9 @@ void EgoNdPartL_visit(Update *ctx)
     sceVu0ScaleVector(&g_pppWorldMatrix[8], &g_pppWorldMatrix[8], scale[2]);
     {
         Transform *owner = o->owner;
-        float f = owner->f13C;
+        float f = owner->scaleFactor;
         OVL_VEC3_SCALE_SPLIT(scale, scale, f);
-        sceVu0MulVector(scale, scale, owner->vec130);
+        sceVu0MulVector(scale, scale, owner->scale);
     }
     scale[3] = 1.0f;
     sceVu0CopyVector(o->particle.pose.scale, scale);

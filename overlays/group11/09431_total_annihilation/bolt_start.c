@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "shared/battle/resident_api.h"
 
-void total_annihilation_bolt_start(Bolt *bolt, float size, EgoFloat4 *position, LinkedEffectNode *end, int angle,
+void total_annihilation_bolt_start(Bolt *bolt, float size, EgoFloat4 *position, EgoThTgt *end, int angle,
                                    int direction, EgoChr *target, int hitAll, EgoTgts *targets)
 {
     ego_task_init(&bolt->task, total_annihilation_bolt_task, bolt);
@@ -24,7 +24,7 @@ void total_annihilation_bolt_start(Bolt *bolt, float size, EgoFloat4 *position, 
     KeThResHd_Init(&bolt->pool, 1, 32);
     ego_th_cst_init(&bolt->path, &g_effect_root, end, &bolt->position, &bolt->pool, &g_bolt_path_params,
                     (EgoBoneMat *)&bolt->mat);
-    bolt->path.pathState.flag |= 0x2C;
+    bolt->path.paths.flags |= 0x2C;
     bolt->path.flags |= EGO_TH_START_PATH;
     bolt->targets = targets;
     bolt->hitAll = hitAll;
