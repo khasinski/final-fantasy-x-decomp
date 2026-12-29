@@ -1338,14 +1338,22 @@ void MsSaveAddMP(int id, int add) {
     p->mp = MsCheckRange(p->mp, 0, p->maxMp);
 }
 
+/* The first 96 commands belong to a character. Spiral Cut starts a
+ * second bitset shared by the party. The menu has fewer shared words
+ * than the save, so only its accessors check the shared index. */
+enum {
+    PANEL_SHARED_WORDS = (int)(sizeof(g_SaveData.commandPanel.sharedBits) / sizeof(u16)),
+    SPHERE_MONITOR_BATTLE = 2
+};
+
 int MsSetSaveCommand(int id, int cmd, int on) {
-    if ((cmd >> 12) == 3) {
+    if ((cmd >> 12) == BTL_TABLE_COMMAND) {
         int i;
         int inv;
         int m;
-        if (cmd < 0x3060) {
+        if (cmd < FIRST_SHARED_COMMAND) {
             PartySlot *p;
-            cmd &= 0xFFF;
+            cmd &= BTL_ROW_MASK;
             p = &g_SavePartySlots[id];
             i = cmd / 16;
             cmd &= 15;
@@ -1357,8 +1365,8 @@ int MsSetSaveCommand(int id, int cmd, int on) {
             p->commandBits[i] = (p->commandBits[i] & inv) | m;
         } else {
             SaveData *p;
-            cmd -= 0x3060;
-            cmd &= 0xFFF;
+            cmd -= FIRST_SHARED_COMMAND;
+            cmd &= BTL_ROW_MASK;
             p = &g_SaveData;
             i = cmd / 16;
             cmd &= 15;
@@ -1379,12 +1387,12 @@ int MsSetSaveCommand(int id, int cmd, int on) {
 
 int MsGetSaveCommand(int id, int cmd) {
     int r = 0;
-    if ((cmd >> 12) == 3) {
+    if ((cmd >> 12) == BTL_TABLE_COMMAND) {
         int i;
         int m;
-        if (cmd < 0x3060) {
+        if (cmd < FIRST_SHARED_COMMAND) {
             PartySlot *p;
-            cmd &= 0xFFF;
+            cmd &= BTL_ROW_MASK;
             p = &g_SavePartySlots[id];
             i = cmd / 16;
             cmd &= 15;
@@ -1394,8 +1402,8 @@ int MsGetSaveCommand(int id, int cmd) {
             }
         } else {
             SaveData *p;
-            cmd -= 0x3060;
-            cmd &= 0xFFF;
+            cmd -= FIRST_SHARED_COMMAND;
+            cmd &= BTL_ROW_MASK;
             p = &g_SaveData;
             i = cmd / 16;
             cmd &= 15;
@@ -1411,26 +1419,26 @@ int MsGetSaveCommand(int id, int cmd) {
 int MsSaveAddInfoData(int id, int kind) {
     int ret = 0;
 
-    if (id < 0x12 && (u8)g_BtlBattleType != 2) {
+    if (id < BTL_PLAYER_SLOTS && (u8)g_BtlBattleType != SPHERE_MONITOR_BATTLE) {
         switch (kind) {
         case 0:
             ret = g_SaveData.slot[id].battles;
-            ret = MsCheckRange(ret + 1, 0, 999999999);
+            ret = MsCheckRange(ret + 1, 0, SAVE_COUNTER_MAX);
             g_SaveData.slot[id].battles = ret;
             break;
         case 1:
             ret = g_SaveData.slot[id].kills;
-            ret = MsCheckRange(ret + 1, 0, 999999999);
+            ret = MsCheckRange(ret + 1, 0, SAVE_COUNTER_MAX);
             g_SaveData.slot[id].kills = ret;
             break;
         case 2:
             ret = g_SaveData.slot[id].knockouts;
-            ret = MsCheckRange(ret + 1, 0, 999999999);
+            ret = MsCheckRange(ret + 1, 0, SAVE_COUNTER_MAX);
             g_SaveData.slot[id].knockouts = ret;
             break;
         case 3:
             ret = g_SaveData.slot[id].overdriveFills;
-            ret = MsCheckRange(ret + 1, 0, 999999999);
+            ret = MsCheckRange(ret + 1, 0, SAVE_COUNTER_MAX);
             g_SaveData.slot[id].overdriveFills = ret;
             break;
         }
@@ -1440,12 +1448,12 @@ int MsSaveAddInfoData(int id, int kind) {
 
 int MsGetSaveCommandMenuPanel(int cmd) {
     int r = 0;
-    if ((cmd >> 12) == 3) {
+    if ((cmd >> 12) == BTL_TABLE_COMMAND) {
         SaveCommandPanel *p = MsGetSaveMenuPanel();
         int i;
         int m;
-        if (cmd < 0x3060) {
-            cmd &= 0xFFF;
+        if (cmd < FIRST_SHARED_COMMAND) {
+            cmd &= BTL_ROW_MASK;
             i = cmd / 16;
             cmd &= 15;
             m = 1 << cmd;
@@ -1453,12 +1461,12 @@ int MsGetSaveCommandMenuPanel(int cmd) {
                 r = 1;
             }
         } else {
-            cmd -= 0x3060;
-            cmd &= 0xFFF;
+            cmd -= FIRST_SHARED_COMMAND;
+            cmd &= BTL_ROW_MASK;
             i = cmd / 16;
             cmd &= 15;
             m = 1 << cmd;
-            if (i < 10) {
+            if (i < PANEL_SHARED_WORDS) {
                 if (p->sharedBits[i] & m) {
                     r = 1;
                 }
@@ -1472,14 +1480,14 @@ int MsSetSaveCommandMenuPanel(int cmd, int enabled)
 {
     int result = 0;
 
-    if ((cmd >> 12) == 3) {
+    if ((cmd >> 12) == BTL_TABLE_COMMAND) {
         SaveCommandPanel *p = MsGetSaveMenuPanel();
         int i;
         int mask;
         int clear;
 
-        if (cmd < 0x3060) {
-            cmd &= 0xfff;
+        if (cmd < FIRST_SHARED_COMMAND) {
+            cmd &= BTL_ROW_MASK;
             i = cmd / 16;
             cmd &= 15;
             mask = 1 << cmd;
@@ -1489,8 +1497,8 @@ int MsSetSaveCommandMenuPanel(int cmd, int enabled)
             }
             p->characterBits[i] = (p->characterBits[i] & clear) | result;
         } else {
-            cmd -= 0x3060;
-            cmd &= 0xfff;
+            cmd -= FIRST_SHARED_COMMAND;
+            cmd &= BTL_ROW_MASK;
             i = cmd / 16;
             cmd &= 15;
             mask = 1 << cmd;
@@ -1498,7 +1506,7 @@ int MsSetSaveCommandMenuPanel(int cmd, int enabled)
             if (enabled) {
                 result = mask;
             }
-            if (i < 10) {
+            if (i < PANEL_SHARED_WORDS) {
                 p->sharedBits[i] = (p->sharedBits[i] & clear) | result;
             }
         }
