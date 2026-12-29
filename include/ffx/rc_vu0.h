@@ -9,6 +9,12 @@
 
 #include "vu0.h"
 
+/* op_rt_m_yxz takes 4096 units per turn. The RC tables store degrees,
+ * while the character and sea APIs return radians. */
+#define RC_ANGLE_PER_DEGREE 11.377778053283691f
+#define RC_ANGLE_PER_RADIAN 651.89862060546875f
+#define RC_QUARTER_TURN 1024.0f
+
 /*   RC_VEC4_SCALE(dst, src, s)        dst = src * s
  *   RC_VEC4_SCALE_INPLACE(v, s)       v *= s
  *   RC_VEC4_SUB(dst, a, b)            dst = a - b
