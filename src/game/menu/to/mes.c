@@ -41,10 +41,10 @@ void TOApplyMacroCommandBaseType(int id)
 {
     int j;
 
-    for (j = 0; j < 32; j++) {
+    for (j = 0; j < TO_MACRO_SLOTS; j++) {
         g_TOMacroCmds[id][j]->type = g_TOMacroCmds[id][j]->baseType;
     }
-    for (j = 0; j < 32; j++) {
+    for (j = 0; j < TO_MACRO_SLOTS; j++) {
         g_TOMacroCmds[id][j]->baseType = -1;
     }
 }
@@ -56,39 +56,39 @@ void TOInitMessage(int id)
     memset(g_TOMsgWindows[id], 0, sizeof(TOMsgWindow));
     memset(g_TOMsgSelects[id], 0, sizeof(MessageInput));
     g_TOMsgWindows[id]->slot = g_TOMsgSelects[id];
-    for (j = 0; j < 32; j++) {
+    for (j = 0; j < TO_MACRO_SLOTS; j++) {
         g_TOMacroCmds[id][j]->type = g_TOMacroCmds[id][j]->baseType;
     }
 }
 
 extern TOMsgWindow g_TOMsgWindowBufA[];
 extern TOMsgWindow g_TOMsgWindowBufB[];
-extern MessageInput g_TOMsgSelectBufA[8];
-extern MessageInput g_TOMsgSelectBufB[8];
-extern MenuMacroArg g_TOMacroCmdBufA[][32];
-extern MenuMacroArg g_TOMacroCmdBufB[][32];
+extern MessageInput g_TOMsgSelectBufA[TO_MESSAGE_SLOTS];
+extern MessageInput g_TOMsgSelectBufB[TO_MESSAGE_SLOTS];
+extern MenuMacroArg g_TOMacroCmdBufA[][TO_MACRO_SLOTS];
+extern MenuMacroArg g_TOMacroCmdBufB[][TO_MACRO_SLOTS];
 
 void TOSetExeMessageArea(s32 area)
 {
     int i, j;
 
-    if (area == 0) {
-        for (i = 0; i < 8; i++) {
+    if (area == TO_AREA_FIELD) {
+        for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
             g_TOMsgWindows[i] = &g_TOMsgWindowBufA[i];
             g_TOMsgSelects[i] = &g_TOMsgSelectBufA[i];
         }
-        for (i = 0; i < 8; i++) {
-            for (j = 0; j < 32; j++) {
+        for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
+            for (j = 0; j < TO_MACRO_SLOTS; j++) {
                 g_TOMacroCmds[i][j] = &g_TOMacroCmdBufA[i][j];
             }
         }
     } else {
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
             g_TOMsgWindows[i] = &g_TOMsgWindowBufB[i];
             g_TOMsgSelects[i] = &g_TOMsgSelectBufB[i];
         }
-        for (i = 0; i < 8; i++) {
-            for (j = 0; j < 32; j++) {
+        for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
+            for (j = 0; j < TO_MACRO_SLOTS; j++) {
                 g_TOMacroCmds[i][j] = &g_TOMacroCmdBufB[i][j];
             }
         }
@@ -99,7 +99,7 @@ void TOInitMacroCmd(int id)
 {
     int index;
 
-    for (index = 0; index < 32; index++) {
+    for (index = 0; index < TO_MACRO_SLOTS; index++) {
         g_TOMacroCmds[id][index]->baseType = -1;
         g_TOMacroCmds[id][index]->type = -1;
         g_TOMacroCmds[id][index]->value = -1;
@@ -119,9 +119,9 @@ MessageInput *_TOGetSelectStructAdrs(s32 id)
 void TOOpenMessage(int id)
 {
     g_TOMsgWindows[id]->open = 1;
-    g_TOMsgWindows[id]->state = 0;
-    g_TOMsgWindows[id]->fn[0](g_TOMsgWindows[id]);
-    g_TOMsgWindows[id]->fn[5] = g_TOMsgWindows[id]->fn[1];
+    g_TOMsgWindows[id]->state = TO_MSG_IDLE;
+    g_TOMsgWindows[id]->fn[TO_MSG_IDLE](g_TOMsgWindows[id]);
+    g_TOMsgWindows[id]->fn[TO_MSG_ACTIVE_FN] = g_TOMsgWindows[id]->fn[TO_MSG_OPENING];
     g_TOMsgWindows[id]->initWindow(g_TOMsgWindows[id]);
 }
 
@@ -132,10 +132,10 @@ int TOControlMessage(int id)
     if (window->open != 1) {
         return 0;
     }
-    if (window->fn[5] == 0) {
+    if (window->fn[TO_MSG_ACTIVE_FN] == 0) {
         return 0;
     }
-    return window->fn[5](window);
+    return window->fn[TO_MSG_ACTIVE_FN](window);
 }
 
 void TOCloseMessage(int id)
@@ -143,8 +143,8 @@ void TOCloseMessage(int id)
     TOMsgWindow *window = g_TOMsgWindows[id];
 
     if (window->open != 0) {
-        window->state = 3;
-        window->fn[5] = window->fn[3];
+        window->state = TO_MSG_CLOSING;
+        window->fn[TO_MSG_ACTIVE_FN] = window->fn[TO_MSG_CLOSING];
     }
 }
 
@@ -160,15 +160,16 @@ void TODrawMessage(int id)
     }
 #endif
     {
-        if (g_TOMsgWindows[id]->hasInput == 1 && TOGetWindowStatus(id) == 2 && g_TOMsgWindows[id]->inputMode == MESSAGE_INPUT_NUMBER) {
+        /* Digit highlighting sits behind the text, the choice cursor in front. */
+        if (g_TOMsgWindows[id]->hasInput == 1 && TOGetWindowStatus(id) == TO_MSG_OPEN && g_TOMsgWindows[id]->inputMode == MESSAGE_INPUT_NUMBER) {
             TODrawSelectCursor(id);
         }
-        if (TOGetMessageWindowMode() == 1) {
+        if (TOGetMessageWindowMode() == TO_MSG_MOVIE) {
             _TODrawMovieMessageWaitNamesp(g_TOMsgWindows[id]);
         } else {
             g_TOMsgWindows[id]->draw(g_TOMsgWindows[id]);
         }
-        if (g_TOMsgWindows[id]->hasInput == 1 && TOGetWindowStatus(id) == 2 && g_TOMsgWindows[id]->inputMode == MESSAGE_INPUT_CHOICE) {
+        if (g_TOMsgWindows[id]->hasInput == 1 && TOGetWindowStatus(id) == TO_MSG_OPEN && g_TOMsgWindows[id]->inputMode == MESSAGE_INPUT_CHOICE) {
             TODrawSelectCursor(id);
         }
     }
@@ -180,13 +181,13 @@ void TODrawSelectCursor(int id)
 {
     TextItem *item = &g_TOTextItem;
 
-    memset(item, 0, 0x14);
-    if (g_TOMsgWindows[id]->state == 2) {
-        if (g_TOMsgSelects[id]->state == 0) {
-            g_TOMsgSelects[id]->state = 1;
+    memset(item, 0, sizeof(*item));
+    if (g_TOMsgWindows[id]->state == TO_MSG_OPEN) {
+        if (g_TOMsgSelects[id]->state == TO_INPUT_IDLE) {
+            g_TOMsgSelects[id]->state = TO_INPUT_ACTIVE;
         }
     }
-    if (g_TOMsgSelects[id]->state == 1) {
+    if (g_TOMsgSelects[id]->state == TO_INPUT_ACTIVE) {
         item->col.c[0] = 0x70;
         item->col.c[1] = 0x70;
         item->col.c[2] = 0x10;
@@ -206,7 +207,7 @@ void TODrawSelectCursor(int id)
             }
 #endif
         } else {
-            TOMakePktShapeCursor(0, item->box.x0, item->box.y0 - 0x14);
+            TOMakePktShapeCursor(TO_CURSOR_HAND, item->box.x0, item->box.y0 - 0x14);
         }
     }
 }
@@ -215,32 +216,32 @@ void TOInitMessageCallBack(TOMsgWindow *m);
 
 int TOSetMessageType(int id, int flags)
 {
-    g_TOMsgWindows[id]->type = flags & 0xF;
-    if (flags & 0x4000) {
-        g_TOMsgWindows[id]->albhed = 0x4000;
+    g_TOMsgWindows[id]->type = flags & TO_MSG_TYPE_MASK;
+    if (flags & TO_MSG_AL_BHED) {
+        g_TOMsgWindows[id]->albhed = TO_MSG_AL_BHED;
     } else {
         g_TOMsgWindows[id]->albhed = 0;
     }
-    if (flags & 0x2000) {
+    if (flags & TO_MSG_EDGE) {
 #ifdef FFX_TARGET_JP
-        g_TOMsgWindows[id]->fontMode = 1;
+        g_TOMsgWindows[id]->fontMode = TO_FONT_EDGE;
 #else
-        if (flags & 0x8000) {
-            g_TOMsgWindows[id]->fontMode = 3;
+        if (flags & TO_MSG_ITALIC) {
+            g_TOMsgWindows[id]->fontMode = TO_FONT_ITALIC;
         } else {
-            g_TOMsgWindows[id]->fontMode = 1;
+            g_TOMsgWindows[id]->fontMode = TO_FONT_EDGE;
         }
 #endif
     } else {
-        g_TOMsgWindows[id]->fontMode = 0;
+        g_TOMsgWindows[id]->fontMode = TO_FONT_SHADOW;
     }
-    if (flags & 0x1000) {
+    if (flags & TO_MSG_ALWAYS_DRAW) {
         g_TOMsgWindows[id]->alwaysDraw = 1;
     } else {
         g_TOMsgWindows[id]->alwaysDraw = 0;
     }
 #ifndef FFX_MSG_LEGACY
-    if (flags & 0x400) {
+    if (flags & TO_MSG_AUTO_PAGE) {
         g_TOMsgWindows[id]->autoPage = 1;
     } else {
         g_TOMsgWindows[id]->autoPage = 0;
@@ -249,14 +250,15 @@ int TOSetMessageType(int id, int flags)
     if (!((MsGetSaveMenu()->options.flags >> 8) & 1)) {
         g_TOMsgWindows[id]->alwaysDraw = 1;
     }
+    /* Row 3 of g_TOMessageCallbackTable always outlines the speaker text. */
     if (g_TOMsgWindows[id]->type == 3) {
 #ifdef FFX_ATEL_SHORT_WINDOW
-        g_TOMsgWindows[id]->fontMode = 1;
+        g_TOMsgWindows[id]->fontMode = TO_FONT_EDGE;
 #else
-        if (flags & 0x8000) {
-            g_TOMsgWindows[id]->fontMode = 3;
+        if (flags & TO_MSG_ITALIC) {
+            g_TOMsgWindows[id]->fontMode = TO_FONT_ITALIC;
         } else {
-            g_TOMsgWindows[id]->fontMode = 1;
+            g_TOMsgWindows[id]->fontMode = TO_FONT_EDGE;
         }
 #endif
     }
@@ -270,7 +272,7 @@ void TOSetMessageFunc(s32 id, s32 func)
 
     if (window->open != 0) {
         if (window->fn[func] != 0) {
-            window->fn[5] = window->fn[func];
+            window->fn[TO_MSG_ACTIVE_FN] = window->fn[func];
         }
     }
 }
@@ -755,7 +757,7 @@ void TOSwapInternationalMessageWindow(void)
 {
     int i;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
         TOMsgWindow *message = g_TOMsgWindows[i];
 
         if ((unsigned)((u16)message->state - 1) < 3 && message->pageStart != 0) {
@@ -803,7 +805,7 @@ int TOSwapRenewMessage(TOMsgWindow *window)
 #else
         _TOGetMessageWH(window->id, text, &window->textW, &window->textH, window->fontMode, 1);
 #endif
-        if (TOGetMessageWindowMode() == 1) {
+        if (TOGetMessageWindowMode() == TO_MSG_MOVIE) {
             boxX = window->x + (window->w - window->textW) / 2;
             boxY = 1;
         } else {
@@ -891,7 +893,7 @@ int TOGetTableKind2Byte7(int id)
 {
     MessageInput *input = g_TOMsgSelects[id];
 
-    if (input->state != 2) {
+    if (input->state != TO_INPUT_DONE) {
         return -1;
     }
     return input->choiceCount;
@@ -901,12 +903,14 @@ u8 *TOGetTableKind2Data(int id)
 {
     MessageInput *input = g_TOMsgSelects[id];
 
-    if (input->state != 2) {
+    if (input->state != TO_INPUT_DONE) {
         return 0;
     }
     return input->choices;
 }
 
+/* Digital directions take priority over the stick. Repeat starts after
+ * seven frames and recurs every three, except on Start and Select. */
 void TOGetPadStatus(void)
 {
     int i;
@@ -928,23 +932,23 @@ void TOGetPadStatus(void)
     }
     toPad.hold = TkGetControlerHist(0, 0, 0);
     toPad.trigger = toPad.hold & (previousHold ^ toPad.hold);
-    toPad.leftX = TkGetControlerAnalogHist(0, 0, 2, 0);
-    toPad.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
-    toPad.stickHold = toPad.hold & 0xFFF;
-    if (toPad.leftY < 0x18) {
+    toPad.leftX = TkGetControlerAnalogHist(0, 0, OP_PAD_LEFT_X, 0);
+    toPad.leftY = TkGetControlerAnalogHist(0, 0, OP_PAD_LEFT_Y, 0);
+    toPad.stickHold = toPad.hold & ~OP_PAD_DIRECTIONS;
+    if (toPad.leftY < MENU_STICK_LOW) {
         toPad.stickHold |= OP_PAD_UP;
     }
-    if (toPad.leftY > 0xE8) {
+    if (toPad.leftY >= MENU_STICK_HIGH) {
         toPad.stickHold |= OP_PAD_DOWN;
     }
-    if (toPad.leftX < 0x18) {
+    if (toPad.leftX < MENU_STICK_LOW) {
         toPad.stickHold |= OP_PAD_LEFT;
     }
-    if (toPad.leftX > 0xE8) {
+    if (toPad.leftX >= MENU_STICK_HIGH) {
         toPad.stickHold |= OP_PAD_RIGHT;
     }
     toPad.stickTrigger = toPad.stickHold & (previousStickHold ^ toPad.stickHold);
-    if ((toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT)) == 0) {
+    if ((toPad.hold & OP_PAD_DIRECTIONS) == 0) {
         hold = &toPad.stickHold;
         trigger = &toPad.stickTrigger;
         repeat = &toPad.stickRepeat;
@@ -972,7 +976,7 @@ void TOGetPadStatus(void)
             toPad.repeatTimer[i] = 4;
         }
     }
-    if ((toPad.hold & (OP_PAD_UP | OP_PAD_RIGHT | OP_PAD_DOWN | OP_PAD_LEFT)) == 0) {
+    if ((toPad.hold & OP_PAD_DIRECTIONS) == 0) {
         toPad.hold = toPad.stickHold;
         toPad.trigger = toPad.stickTrigger;
         toPad.repeat = toPad.stickRepeat;
@@ -988,7 +992,7 @@ void TOGetControlPadStatus(int id)
 {
     TOMsgWindow *window = g_TOMsgWindows[id];
 
-    if (window->state == 2) {
+    if (window->state == TO_MSG_OPEN) {
         window->handlePad(id);
     }
 }

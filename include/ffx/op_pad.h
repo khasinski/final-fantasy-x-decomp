@@ -15,6 +15,7 @@ enum { OP_PAD_HELD = 0, OP_PAD_PRESSED = 2, OP_PAD_REPEATED = 3 };
 
 /* Third argument of TkGetControlerAnalogHist, see sg_player.c. */
 enum { OP_PAD_RIGHT_X = 0, OP_PAD_RIGHT_Y = 1, OP_PAD_LEFT_X = 2, OP_PAD_LEFT_Y = 3 };
+enum { MENU_STICK_LOW = 0x18, MENU_STICK_HIGH = 0xE9 };
 
 /* Pad_ReadCurrDevice puts the first button byte (Select, L3, R3, Start and D-pad) in bits 8..15. */
 enum {

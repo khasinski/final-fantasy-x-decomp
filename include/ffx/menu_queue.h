@@ -7,7 +7,27 @@
 #include "ffx/funcs.h"
 #include "ffx/menu_draw.h"
 
-extern MessageInput *g_TOMsgSelects[];
+enum { TO_MESSAGE_SLOTS = 8, TO_MACRO_SLOTS = 32 };
+extern MessageInput *g_TOMsgSelects[TO_MESSAGE_SLOTS];
+
+/* The frame state indexes the first five message callbacks. TOControlMessage
+ * runs the active callback. Slots 6 to 9 remember handlers for later frames. */
+enum {
+    TO_MSG_IDLE, TO_MSG_OPENING, TO_MSG_OPEN, TO_MSG_CLOSING, TO_MSG_CLEAR,
+    TO_MSG_ACTIVE_FN, TO_MSG_LAST_INIT, TO_MSG_LAST_SCROLL, TO_MSG_LAST_WAIT, TO_MSG_LAST_CLOSE
+};
+/* Results from TOGetMessageStatus are separate from the frame state. */
+enum { TO_MSG_INACTIVE, TO_MSG_REVEALING, TO_MSG_WAITING, TO_MSG_DONE };
+enum { TO_INPUT_IDLE, TO_INPUT_ACTIVE, TO_INPUT_DONE };
+enum { TO_MSG_MOVIE = 1 };
+enum {
+    TO_MSG_TYPE_MASK = 0xF,
+    TO_MSG_AUTO_PAGE = 0x400,
+    TO_MSG_ALWAYS_DRAW = 0x1000,
+    TO_MSG_EDGE = 0x2000,
+    TO_MSG_AL_BHED = 0x4000,
+    TO_MSG_ITALIC = 0x8000
+};
 
 /* Message routing and sequence playback use different indices for battle. */
 enum TOMessageArea { TO_AREA_FIELD = 0, TO_AREA_BATTLE = 1, TO_AREA_MENU = 2 };
@@ -45,7 +65,7 @@ typedef struct MenuMacroArg {
     u8 pad02[2];
     sptr value; /* number, or the address of the text for type 0 */
 } MenuMacroArg;
-extern MenuMacroArg *g_TOMacroCmds[][32];
+extern MenuMacroArg *g_TOMacroCmds[][TO_MACRO_SLOTS];
 
 /* Pad state of the menus, 0x40 bytes: TOGetPadStatus and TOMenuGetPadStatus fill it. The words at 0x12..0x1C are also
    g_TOMenuPadHold, g_TOMenuPadTrigger, g_TOMenuPadRepeat and g_TOMenuPadHold2 to g_TOMenuPadRepeat2.
@@ -82,7 +102,7 @@ typedef struct ReqQueue {
 extern ReqQueue g_TOMenuQueueA;
 extern ReqQueue g_TOMenuQueueB;
 
-extern TOMsgWindow *g_TOMsgWindows[];
+extern TOMsgWindow *g_TOMsgWindows[TO_MESSAGE_SLOTS];
 extern MenuSlot *g_TOWindows[];
 
 extern s8 g_BtlDoublecastActions;
