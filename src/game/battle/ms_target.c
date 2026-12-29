@@ -17,8 +17,8 @@ extern char g_MsTargetDirFmt[];
 #endif
 
 void MsDivVector(float *v, float f);
-int MsAtelChrInfo(int a, int b, float *out);
-int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out);
+int MsAtelChrInfo(int actor, int kind, float *out);
+int MsGetChrInfoOne(int id, int kind, int attachment, float reference, float *out);
 
 s32 MsGetChrBtlPos(s32 id, float *pos) {
     id &= 0xFF;
@@ -63,8 +63,8 @@ float MsGetChrBtlPosHeight2(int id) {
     return r;
 }
 
-void MsSetBtlChrWeight(int arg, int dir) {
-    u8 id = arg;
+void MsSetBtlChrWeight(int character, int dir) {
+    u8 id = character;
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
         Chr *p = c->chr;
@@ -100,28 +100,28 @@ int MsGetChrEscapePos(int id, float *out) {
     return 0;
 }
 
-void MsGetChrTargetPos(int arg, s32 *a, s32 *b) {
-    u8 id = arg;
+void MsGetChrTargetPos(int character, s32 *x, s32 *y) {
+    u8 id = character;
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
-        if (a != 0) {
-            *a = c->cursor.x;
+        if (x != 0) {
+            *x = c->cursor.x;
         }
-        if (b != 0) {
-            *b = c->cursor.y;
+        if (y != 0) {
+            *y = c->cursor.y;
         }
     }
 }
 
-void MsGetChrGroundPos(int arg, s32 *a, s32 *b) {
-    u8 id = arg;
+void MsGetChrGroundPos(int character, s32 *x, s32 *y) {
+    u8 id = character;
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
-        if (a != 0) {
-            *a = c->groundPosition.x;
+        if (x != 0) {
+            *x = c->groundPosition.x;
         }
-        if (b != 0) {
-            *b = c->groundPosition.y;
+        if (y != 0) {
+            *y = c->groundPosition.y;
         }
     }
 }
@@ -189,60 +189,60 @@ typedef struct {
     float f1E4[4];
 } BtlChrDirView;
 
-int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out) {
-    float sp0[4];
-    float sp10[4];
+int MsGetChrInfoOne(int id, int kind, int attachment, float reference, float *out) {
+    float value[4];
+    float origin[4];
     int ret = 1;
     BtlChr *c;
     Chr *chr;
 
     id &= 0xFF;
     c = MsGetChr(id);
-    MMI_SQ_ZERO(0, sp0);
+    MMI_SQ_ZERO(0, value);
     chr = c->chr;
     switch (kind) {
     case 1:
-        MsGetChrPos(id, sp0);
+        MsGetChrPos(id, value);
         break;
     case 8:
-        MsGetChrBottomPos(id, sp0);
+        MsGetChrBottomPos(id, value);
         break;
     case 9:
-        MsGetChrOrgCenterPos(id, sp0);
+        MsGetChrOrgCenterPos(id, value);
         break;
     case 2:
-        MsGetChrDir(id, sp0);
+        MsGetChrDir(id, value);
         break;
     case 3:
-        sp0[0] = MsGetChrHeight(id);
+        value[0] = MsGetChrHeight(id);
         break;
     case 4:
-        sp0[0] = MsGetChrWidth(id);
+        value[0] = MsGetChrWidth(id);
         break;
     case 5:
-        MsGetChrBtlPos(id, sp0);
+        MsGetChrBtlPos(id, value);
         break;
     case 6:
-        sp0[0] = ((BtlChrDirView *)c)->f1D4[c->battleDirectionIndex];
-        sp0[1] = ((BtlChrDirView *)c)->f1E4[c->battleDirectionIndex];
+        value[0] = ((BtlChrDirView *)c)->f1D4[c->battleDirectionIndex];
+        value[1] = ((BtlChrDirView *)c)->f1E4[c->battleDirectionIndex];
         break;
     case 7:
-        sp0[0] = MsGetChrTargetDir(id, f);
+        value[0] = MsGetChrTargetDir(id, reference);
         break;
     case 10:
-        sp0[0] = MsGetChrCamHeight(id);
+        value[0] = MsGetChrCamHeight(id);
         break;
     case 11:
-        sp0[0] = MsGetChrCamWidth(id);
+        value[0] = MsGetChrCamWidth(id);
         break;
     case 12:
-        MsGetChrPredictPos(id, sp0);
+        MsGetChrPredictPos(id, value);
         break;
     case 13:
         if (chr != 0) {
-            MsGetChrPos(id, sp10);
-            Ch_OptposGet(chr, arg2, sp0);
-            MsSubPoint(sp0, sp0, sp10);
+            MsGetChrPos(id, origin);
+            Ch_OptposGet(chr, attachment, value);
+            MsSubPoint(value, value, origin);
         }
         break;
     default:
@@ -250,12 +250,12 @@ int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out) {
         break;
     }
     if (out != 0) {
-        MsAddPoint(out, out, sp0);
+        MsAddPoint(out, out, value);
     }
     return ret;
 }
 
-int MsGetChrInfo(int kind, int mask, int arg2, float *out) {
+int MsGetChrInfo(int kind, int mask, int actorOrAttachment, float *out) {
     int count = 0;
 
     if (out != 0) {
@@ -263,7 +263,7 @@ int MsGetChrInfo(int kind, int mask, int arg2, float *out) {
 
         kind &= 0xFF;
         if (is_atel) {
-            count = MsAtelChrInfo(arg2, kind, out);
+            count = MsAtelChrInfo(actorOrAttachment, kind, out);
         } else {
             float f;
             int first;
@@ -274,7 +274,7 @@ int MsGetChrInfo(int kind, int mask, int arg2, float *out) {
             first = 1;
             for (i = 0; i < 31; i++) {
                 if ((mask >> i) & 1) {
-                    count += MsGetChrInfoOne(i, kind, arg2, f, out);
+                    count += MsGetChrInfoOne(i, kind, actorOrAttachment, f, out);
                     if (first != 0) {
                         f = out[0];
                         first = 0;
@@ -451,8 +451,8 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
     return mask;
 }
 
-int Battle_FirstSelectedActor(int a, int b, int c, int d) {
-    int bits = MsGetChrBit(a, b, c, d);
+int Battle_FirstSelectedActor(int id, int selector, int dead, int all) {
+    int bits = MsGetChrBit(id, selector, dead, all);
     int i;
     for (i = 0; i < 31; i++) {
         if ((bits >> i) & 1) {
@@ -552,8 +552,8 @@ u8 MsGetDeathLevel(u8 id) {
     return 0;
 }
 
-int MsGetChrMotionSpeedNormal(int arg) {
-    u8 id = arg;
+int MsGetChrMotionSpeedNormal(int character) {
+    u8 id = character;
     u16 r = 0;
     if (MsBtlChrNumCheck(id)) {
         r = MsGetChr(id)->motionSpeedNormal;
@@ -575,8 +575,8 @@ int MsCheckChrDisableMove(int id) {
     return r;
 }
 
-int MsCheckChrDisableJump(int arg) {
-    u8 id = arg;
+int MsCheckChrDisableJump(int character) {
+    u8 id = character;
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->disableJumpFlag;
     }
