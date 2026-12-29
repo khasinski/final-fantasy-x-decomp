@@ -4,6 +4,7 @@
  * slots. It is used by battle, menus and event scripts. Two small groups at the start mark which commands a character
  * has used and keep the affection values that change when Tidus heals, hurts or guards a party member. */
 #include "common.h"
+#include "ffx/battle_ids.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
@@ -14,12 +15,12 @@
 extern u16 g_BtlWeaponList[];
 
 int MsSetSaveCommandUse(int id, int cmd, int on) {
-    if ((cmd >> 12) == 3 && id < 18) {
+    if ((cmd >> 12) == BTL_TABLE_COMMAND && id < BTL_PLAYER_SLOTS) {
         int i;
         SaveCommandUse *p;
         int inv;
         int m;
-        cmd &= 0xFFF;
+        cmd &= BTL_ROW_MASK;
         i = cmd / 16;
         p = &g_SaveCommandUse[id];
         cmd &= 15;
@@ -36,11 +37,11 @@ int MsSetSaveCommandUse(int id, int cmd, int on) {
 int MsGetSaveCommandUse(int id, int cmd) {
     int r = 0;
 
-    if ((cmd >> 12) == 3 && id < 18) {
+    if ((cmd >> 12) == BTL_TABLE_COMMAND && id < BTL_PLAYER_SLOTS) {
         int i;
         SaveCommandUse *p;
         int m;
-        cmd &= 0xFFF;
+        cmd &= BTL_ROW_MASK;
         i = cmd / 16;
         p = &g_SaveCommandUse[id];
         cmd &= 15;
@@ -67,21 +68,21 @@ int MsAddLoveParam(int i, int add) {
 
 u16 *MsSaveItemTypeBuffer(int *n) {
     if (n != 0) {
-        *n = 0x70;
+        *n = BTL_ITEM_SLOTS;
     }
     return g_SaveItemIds;
 }
 
 void MsSetItemCheck(int n, u16 *bits) {
     int mask;
-    n &= 0xFFF;
+    n &= BTL_ROW_MASK;
     mask = 1 << (n & 15);
     bits[n / 16] |= mask;
 }
 
 u8 *MsSaveItemNumBuffer(int *n) {
     if (n != 0) {
-        *n = 0x70;
+        *n = BTL_ITEM_SLOTS;
     }
     return g_SaveItemCounts;
 }
@@ -92,14 +93,14 @@ int MsSaveItemUse(int item, int delta) {
     int empty = -1;
     int i;
 
-    if ((item >> 12) != 2 || delta == 0) {
+    if ((item >> 12) != BTL_TABLE_ITEM || delta == 0) {
         return -1;
     }
-    for (i = 0; i < 0x70; i++) {
+    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
         if (item == g_SaveData.itemIds[i] && g_SaveData.itemCounts[i] != 0) {
             if (delta >= 0 || g_SaveData.itemCounts[i] + delta >= 0) {
                 int cur = g_SaveData.itemCounts[i];
-                int next = MsCheckRange(cur + delta, 0, 99);
+                int next = MsCheckRange(cur + delta, 0, BTL_ITEM_STACK_MAX);
                 g_SaveData.itemCounts[i] = next;
                 if (next != cur) {
                     if (delta > 0) {
@@ -109,7 +110,7 @@ int MsSaveItemUse(int item, int delta) {
                     }
                 }
                 if (next == 0) {
-                    g_SaveData.itemIds[i] = 0xFF;
+                    g_SaveData.itemIds[i] = BTL_EMPTY_SLOT;
                 }
                 MsSetItemWindow();
                 return 0;
@@ -121,13 +122,14 @@ int MsSaveItemUse(int item, int delta) {
     }
     if (empty >= 0 && delta > 0) {
         g_SaveData.itemIds[empty] = item;
-        g_SaveData.itemCounts[empty] = MsCheckRange(delta, 0, 99);
+        g_SaveData.itemCounts[empty] = MsCheckRange(delta, 0, BTL_ITEM_STACK_MAX);
         MsSetItemWindow();
         return 0;
     }
     return -1;
 }
 
+/* Bit 1 enables battle use. Bit 10 routes an item to Use instead of Item. */
 void MsSetItemWindow(void) {
     int n;
     u16 *list = MsSaveItemTypeBuffer(&n);
@@ -139,7 +141,7 @@ void MsSetItemWindow(void) {
 
     for (i = 0; i < n; i++) {
         k = list[i];
-        if (k == 0xFF) {
+        if (k == BTL_EMPTY_SLOT) {
             continue;
         }
         f = MsGetRomItem(k, 0)->action.flags;
@@ -151,18 +153,19 @@ void MsSetItemWindow(void) {
             }
         }
     }
-    for (; useCount < 0x70; useCount++) {
-        btl.inventory.useItems[useCount] = 0xFF;
+    for (; useCount < BTL_ITEM_SLOTS; useCount++) {
+        btl.inventory.useItems[useCount] = BTL_EMPTY_SLOT;
     }
-    for (; itemCount < 0x70; itemCount++) {
-        btl.inventory.items[itemCount] = 0xFF;
+    for (; itemCount < BTL_ITEM_SLOTS; itemCount++) {
+        btl.inventory.items[itemCount] = BTL_EMPTY_SLOT;
     }
 }
 
+/* A pending command reserves one unit until it is consumed. */
 int MsGetSaveItemNum(int id) {
     int r = 0;
     int i;
-    for (i = 0; i < 0x70; i++) {
+    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
         if (id == g_SaveData.itemIds[i] && g_SaveData.itemCounts[i] != 0) {
             r = g_SaveData.itemCounts[i];
             if (id == btl.pendingUseItem) {
@@ -197,22 +200,22 @@ SaveEquipment *MsGetSaveWeapon(int id, u8 **name_out) {
         return 0;
     }
     raw = id;
-    id &= 0xFFF;
+    id &= BTL_ROW_MASK;
     switch (raw >> 12) {
-    case 7:
+    case BTL_TABLE_DROP_EQUIPMENT:
         if ((u32)id >= 8) {
             id = 0;
         }
         p = &g_BtlGetDataEquipment[id];
         break;
-    case 0xB:
+    case BTL_TABLE_MESSAGE_EQUIPMENT:
         if ((u32)id >= 8) {
             id = 0;
         }
         p = &g_BtlGetDataMesEquipment[id];
         break;
     default:
-        if ((u32)id >= 200) {
+        if ((u32)id >= BTL_EQUIPMENT_SLOTS) {
             id = 0;
         }
         p = &g_SaveEquipment[id];
@@ -228,7 +231,7 @@ void MsEquipSaveWeapon(int arg, int which, int id) {
     u8 slot = arg;
     PartySlot *p = &g_SavePartySlots[slot];
     u8 old;
-    id &= 0xFFF;
+    id &= BTL_ROW_MASK;
     if (which == 0) old = p->weapon; else old = p->armor;
     if (old != 0xFF) MsGetSaveWeapon(old, 0)->equippedBy = 0xFF;
     if (id != 0xFF) MsGetSaveWeapon(id, 0)->equippedBy = slot;
@@ -271,32 +274,34 @@ int MsGetSaveWeaponModel(int id) {
     return 0;
 }
 
+/* Bit 1 excludes a piece from the regular list but it still occupies a slot. */
 int MsGetSaveWeaponAmount(int *out) {
     SaveData *s = &g_SaveData;
-    u8 *p = &s->equipment[0].flags;
+    /* A record cursor changes the load offsets from -1/0 to 2/3. */
+    u8 *flags = &s->equipment[0].flags;
     int used = 0;
     int n = 0;
     int i;
-    for (i = 0; i < 200; i++, p += sizeof(SaveEquipment)) {
-        if (p[-1] != 0) {
+    for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++, flags += sizeof(SaveEquipment)) {
+        if (flags[-1] != 0) { /* occupied */
             used++;
-            if (((p[0] >> 1) & 1) == 0) {
+            if (((*flags >> 1) & 1) == 0) {
                 n++;
             }
         }
     }
     if (out != 0) {
-        *out = 200 - used;
+        *out = BTL_EQUIPMENT_SLOTS - used;
     }
     return n;
 }
 
 void MsInitSaveWeaponEquipFlag(void) {
     int i;
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++) {
         g_SaveData.equipment[i].equippedBy = 0xFF;
     }
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         SaveData *s = &g_SaveData;
         if (s->slot[i].weapon != 0xFF) {
             s->equipment[s->slot[i].weapon].equippedBy = i;
@@ -311,7 +316,7 @@ u16 *MsGetSaveWeaponList(int chr, int kind, int unequipped, int *out) {
     SaveEquipment *p = g_SaveEquipment;
     int n = 0;
     int i;
-    for (i = 0; i < 200; i++, p++) {
+    for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++, p++) {
         int ok = 1;
         if (p->occupied != 0) {
             if (((p->flags >> 1) & 1) && chr < 8) {
@@ -331,7 +336,7 @@ u16 *MsGetSaveWeaponList(int chr, int kind, int unequipped, int *out) {
             }
         }
         if (ok != 0) {
-            btl.inventory.equipment[n++] = 0x5000 + i;
+            btl.inventory.equipment[n++] = BTL_EQUIPMENT_BASE + i;
         }
     }
     if (out != 0) {
@@ -346,10 +351,10 @@ int MsRemoveSaveWeapon(int id) {
         e = MsGetSaveWeapon(id, 0);
         if (e->occupied != 0) {
             e->occupied = 0;
-            if ((id >> 12) != 7) {
+            if ((id >> 12) != BTL_TABLE_DROP_EQUIPMENT) {
                 int i;
-                id &= 0xFFF;
-                for (i = 0; i < 18; i++) {
+                id &= BTL_ROW_MASK;
+                for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
                     if (g_SaveData.slot[i].weapon == id) g_SaveData.slot[i].weapon = 0xFF;
                     if (g_SaveData.slot[i].armor == id) g_SaveData.slot[i].armor = 0xFF;
                 }
@@ -375,17 +380,17 @@ int SwapSaveGear(int id1, int id2)
         tmp = *w1;
         *w1 = *w2;
         *w2 = tmp;
-        if ((id1 >> 12) != 7) {
-            id1 &= 0xFFF;
+        if ((id1 >> 12) != BTL_TABLE_DROP_EQUIPMENT) {
+            id1 &= BTL_ROW_MASK;
         } else {
             ok = 0;
         }
-        if ((id2 >> 12) != 7) {
-            id2 &= 0xFFF;
+        if ((id2 >> 12) != BTL_TABLE_DROP_EQUIPMENT) {
+            id2 &= BTL_ROW_MASK;
         } else {
             ok = 0;
         }
-        for (i = 0; i < 18; i++) {
+        for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
             if (g_SaveData.slot[i].weapon == id1) {
                 if (ok != 0) {
                     w2->equippedBy = i;
@@ -429,12 +434,12 @@ int SwapSaveGear(int id1, int id2)
 int MsAddEquipment(SaveEquipment *src) {
     SaveEquipment *p = g_SaveEquipment;
     int i;
-    for (i = 0; i < 200; i++, p++) {
+    for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++, p++) {
         if (p->occupied == 0) {
             *p = *src;
             p->occupied = 1;
             p->equippedBy = 0xFF;
-            return 0x5000 + i;
+            return BTL_EQUIPMENT_BASE + i;
         }
     }
     return 0;

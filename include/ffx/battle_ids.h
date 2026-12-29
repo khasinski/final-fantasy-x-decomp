@@ -1,6 +1,44 @@
 #ifndef FFX_BATTLE_IDS_H
 #define FFX_BATTLE_IDS_H
 
+enum BattleActorId {
+    BTL_TIDUS = 0,
+    BTL_YUNA = 1,
+    BTL_AURON = 2,
+    BTL_KIMAHRI = 3,
+    BTL_WAKKA = 4,
+    BTL_LULU = 5,
+    BTL_RIKKU = 6,
+    BTL_SEYMOUR = 7,
+    BTL_VALEFOR = 8,
+    BTL_YOJIMBO = 14,
+    BTL_WAKKA_WEAPON = 0x1c,
+    BTL_LULU_WEAPON = 0x1d,
+    BTL_YOJIMBO_WEAPON = 0x1e
+};
+
+enum BattleTargetSelector {
+    BTL_SELECT_PARTY = -14,
+    BTL_SELECT_MONSTERS = -15,
+    BTL_SELECT_TARGETS = -16,
+    BTL_SELECT_SOURCE = -17,
+    BTL_SELECT_COMMAND_TARGETS = -26
+};
+
+/* High nibble selects the source of the row, low twelve bits its index. */
+enum {
+    BTL_TABLE_ITEM = 2,
+    BTL_TABLE_COMMAND = 3,
+    BTL_TABLE_DROP_EQUIPMENT = 7,
+    BTL_TABLE_MESSAGE_EQUIPMENT = 11,
+    BTL_ROW_MASK = 0xfff,
+    BTL_EQUIPMENT_BASE = 0x5000,
+    BTL_ITEM_SLOTS = 112,
+    BTL_EQUIPMENT_SLOTS = 200,
+    BTL_ITEM_STACK_MAX = 99,
+    BTL_EMPTY_SLOT = 0xff
+};
+
 /* English battle action tables. The command index includes the table ID
  * in its upper four bits. Quick Pockets is absent from early builds. */
 enum BattleCommandId {
