@@ -229,12 +229,12 @@ void MsDebugClearItems(void) {
     }
 }
 
-void MsDebugAddItem(int d) {
+void MsDebugAddItem(int delta) {
     SaveData *s = &g_SaveData;
     int i;
     for (i = 0; i < 0x70; i++) {
         s->itemIds[i] = 0x2000 + i;
-        s->itemCounts[i] = MsCheckRange(s->itemCounts[i] + d, 0, 99);
+        s->itemCounts[i] = MsCheckRange(s->itemCounts[i] + delta, 0, 99);
     }
 }
 
@@ -366,27 +366,27 @@ int MsGetBattleMessageFlag(void) {
 }
 
 int MsGetSaveConfigEnglish(void) {
-    int a = FFXGetLang();
-    s16 v;
+    int lang = FFXGetLang();
+    s16 highFlags;
 #ifdef FFX_BTL_US
-    if (a == 0) {
+    if (lang == 0) {
 #else
-    if (MsGetCheckEnglish() != 0 && a != 6) {
+    if (MsGetCheckEnglish() != 0 && lang != 6) {
 #endif
-        v = g_SaveMenuOptionsHigh;
-        return v & 1;
+        highFlags = g_SaveMenuOptionsHigh;
+        return highFlags & 1;
     }
     return 0;
 }
 
-void MsSetSaveConfigEnglish(int a) {
-    int mode = FFXGetLang();
+void MsSetSaveConfigEnglish(int on) {
+    int lang = FFXGetLang();
 #ifdef FFX_BTL_US
-    if (mode == 0) {
+    if (lang == 0) {
 #else
-    if (MsGetCheckEnglish() != 0 && mode != 6) {
+    if (MsGetCheckEnglish() != 0 && lang != 6) {
 #endif
-        g_SaveMenu.options.flags = (g_SaveMenu.options.flags & 0xFFFEFFFF) | ((a & 1) << 16);
+        g_SaveMenu.options.flags = (g_SaveMenu.options.flags & 0xFFFEFFFF) | ((on & 1) << 16);
 #ifndef FFX_TARGET_OCT26
     } else {
         g_SaveMenu.options.flags &= 0xFFFEFFFF;
@@ -657,7 +657,7 @@ char *MsGetSaveChrName(int id) {
     return 0;
 }
 
-int MsGetSaveChrNameSize(int v) {
+int MsGetSaveChrNameSize(int unused) {
     return 0x14;
 }
 
@@ -726,58 +726,58 @@ void MsSetSavePlyJoin(int id, int join)
     MsSaveEncountCheck();
 }
 
-int MsExchangeSaveParty(int a, int b) {
+int MsExchangeSaveParty(int actor, int destination) {
     int idx = -1;
-    u8 *p = MsGetSaveInParty(0);
+    u8 *members = MsGetSaveInParty(0);
     int i;
 
-    if (a < 0) {
-        a = 0xFF;
+    if (actor < 0) {
+        actor = 0xFF;
     }
     for (i = 0; i < 17; i++) {
-        if (p[i + 3] != 0xFF && p[i + 3] >= 8) {
-            p[i + 3] = 0xFF;
+        if (members[i + 3] != 0xFF && members[i + 3] >= 8) {
+            members[i + 3] = 0xFF;
         }
     }
     for (i = 0; i < 17; i++) {
-        if (p[i + 3] == a) {
+        if (members[i + 3] == actor) {
             idx = i + 3;
             break;
         }
     }
     if (idx < 0) {
         for (i = 0; i < 3; i++) {
-            if (p[i] == a) {
+            if (members[i] == actor) {
                 idx = i;
                 break;
             }
         }
     }
-    if (idx < 0 && MsGetSavePlyJoin(a) != 0) {
+    if (idx < 0 && MsGetSavePlyJoin(actor) != 0) {
         for (i = 0; i < 17; i++) {
-            if (p[i + 3] == 0xFF) {
+            if (members[i + 3] == 0xFF) {
                 idx = i + 3;
                 break;
             }
         }
         if (idx < 0) {
             for (i = 0; i < 3; i++) {
-                if (p[i] == 0xFF) {
+                if (members[i] == 0xFF) {
                     idx = i;
                     break;
                 }
             }
         }
     }
-    if (idx >= 0 && b >= 0) {
-        u8 *dst = &p[b];
+    if (idx >= 0 && destination >= 0) {
+        u8 *dst = &members[destination];
         int prev = *dst;
         if (prev >= 8) {
             prev = 0xFF;
         }
-        if ((a == 0xFF || MsGetSavePlyFix(a) == 0) && (prev == 0xFF || MsGetSavePlyFix(prev) == 0)) {
-            p[idx] = prev;
-            *dst = a;
+        if ((actor == 0xFF || MsGetSavePlyFix(actor) == 0) && (prev == 0xFF || MsGetSavePlyFix(prev) == 0)) {
+            members[idx] = prev;
+            *dst = actor;
             return -1;
         }
     }
@@ -800,22 +800,22 @@ void MsSetSavePlyFix(u8 id, int on) {
     g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~4) | ((on & 1) << 2);
 }
 
-void MsGetSavePartyMember(int *a, int *b, int *c) {
-    if (a != 0) {
-        *a = g_SaveInParty[0];
+void MsGetSavePartyMember(int *first, int *second, int *third) {
+    if (first != 0) {
+        *first = g_SaveInParty[0];
     }
-    if (b != 0) {
-        *b = g_SaveInParty[1];
+    if (second != 0) {
+        *second = g_SaveInParty[1];
     }
-    if (c != 0) {
-        *c = g_SaveInParty[2];
+    if (third != 0) {
+        *third = g_SaveInParty[2];
     }
 }
 
-void MsSetSavePartyMember(int a, int b, int c) {
-    MsExchangeSaveParty(a, 0);
-    MsExchangeSaveParty(b, 1);
-    MsExchangeSaveParty(c, 2);
+void MsSetSavePartyMember(int first, int second, int third) {
+    MsExchangeSaveParty(first, 0);
+    MsExchangeSaveParty(second, 1);
+    MsExchangeSaveParty(third, 2);
 }
 
 SaveData *MsGetSaveEventAddress(void) {
@@ -849,24 +849,24 @@ void MsSetSaveData(void) {
     s = g_SavePartySlots;
     for (i = 0; i < 18; i++, s++) {
         BattleChrParams *c = &MsGetChr(i)->params;
-        int cnt;
+        int recovery;
         s->weapon = c->equipmentIds[0];
         s->armor = c->equipmentIds[1];
-        cnt = c->recoveryBattles;
-        if (c->currentHp > 0 || cnt != 0) {
+        recovery = c->recoveryBattles;
+        if (c->currentHp > 0 || recovery != 0) {
             s->hp = c->currentHp;
         } else {
             s->hp = 1;
         }
         s->mp = c->currentMp;
-        if (cnt != 0) {
-            if (--cnt <= 0) {
-                cnt = 0;
+        if (recovery != 0) {
+            if (--recovery <= 0) {
+                recovery = 0;
                 s->hp = s->maxHp;
                 s->mp = s->maxMp;
             }
         }
-        s->recoveryBattles = cnt;
+        s->recoveryBattles = recovery;
         s->hp = MsCheckRange(s->hp, 0, s->maxHp);
         s->mp = MsCheckRange(s->mp, 0, s->maxMp);
         s->overdriveMode = c->overdriveMode;
@@ -923,19 +923,19 @@ s32 MsGetSaveNextAP(int id) {
     return g_SaveData.slot[(u8)id].nextAp;
 }
 
-int MsGetNextAP(int a0) {
-    BattlePlayerData *player = MsGetExcelData(a0, g_MsPlayerDataTable, 0);
-    int lvl = g_SaveData.slot[a0].sphereLevels + g_SaveData.slot[a0].sphereLevelsUsed;
-    if (lvl < 0x65) {
-        int lvl2 = lvl * lvl;
-        return ((lvl * player->apCubic * lvl2) / 100) + ((lvl2 * player->apQuadratic) / 10) + ((lvl + 1) * player->apLinear);
+int MsGetNextAP(int id) {
+    BattlePlayerData *player = MsGetExcelData(id, g_MsPlayerDataTable, 0);
+    int level = g_SaveData.slot[id].sphereLevels + g_SaveData.slot[id].sphereLevelsUsed;
+    if (level < 0x65) {
+        int squared = level * level;
+        return ((level * player->apCubic * squared) / 100) + ((squared * player->apQuadratic) / 10) + ((level + 1) * player->apLinear);
     }
     return player->apAfterLevel100;
 }
 
-u32 MsSaveAddAP(int a, int b) {
-    u8 i = a;
-    int add = MsCheckRange(b, 0, 999999999);
+u32 MsSaveAddAP(int id, int amount) {
+    u8 i = id;
+    int add = MsCheckRange(amount, 0, 999999999);
     u32 next;
     g_SaveData.slot[i].ap = MsCheckRange(g_SaveData.slot[i].ap + add, 0, 999999999);
     g_SaveData.slot[i].nextAp = MsCheckRange(g_SaveData.slot[i].nextAp + add, 0, 999999999);
@@ -955,13 +955,13 @@ int MsGetSaveSP(int id) {
     return g_SaveData.slot[(u8)id].sphereLevels;
 }
 
-int MsPaySaveSP(int a, int n) {
-    u8 i = a;
-    int v = g_SaveData.slot[i].sphereLevels - n;
+int MsPaySaveSP(int id, int cost) {
+    u8 i = id;
+    int remaining = g_SaveData.slot[i].sphereLevels - cost;
 
-    if (v >= 0) {
-        g_SaveData.slot[i].sphereLevels = v;
-        g_SaveData.slot[i].sphereLevelsUsed = MsCheckRange(g_SaveData.slot[i].sphereLevelsUsed + n, 0, 101);
+    if (remaining >= 0) {
+        g_SaveData.slot[i].sphereLevels = remaining;
+        g_SaveData.slot[i].sphereLevelsUsed = MsCheckRange(g_SaveData.slot[i].sphereLevelsUsed + cost, 0, 101);
         return 0;
     }
     return -1;
@@ -982,7 +982,7 @@ void MsSetSaveParamAll(void) {
     }
 }
 
-SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out);
+SphereGridBonuses *MsGetChrAbilityMap(int id, PartyStatBlock *out);
 
 void MsSetSaveParam(int id)
 {
@@ -1156,45 +1156,45 @@ void MsSetSaveParam(int id)
 }
 
 
-SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out) {
-    PartySlot *p = &g_SavePartySlots[i];
-    SphereGridBonuses *e = MsGetAbilityMap(i);
-    s32 w20 = p->baseHp;
-    s32 w24;
-    u8 b0, b1, b2, b3, b4, b5, b6, b7;
+SphereGridBonuses *MsGetChrAbilityMap(int id, PartyStatBlock *out) {
+    PartySlot *p = &g_SavePartySlots[id];
+    SphereGridBonuses *grid = MsGetAbilityMap(id);
+    s32 hp = p->baseHp;
+    s32 mp;
+    u8 strength, defense, magic, magicDefense, agility, luck, evasion, accuracy;
 
-    out->fields.maxHp = w20;
-    w24 = p->baseMp;
-    out->fields.maxMp = w24;
-    b0 = p->baseStats[0];
-    out->fields.stats[0] = b0;
-    b1 = p->baseStats[1];
-    out->fields.stats[1] = b1;
-    b2 = p->baseStats[2];
-    out->fields.stats[2] = b2;
-    b3 = p->baseStats[3];
-    out->fields.stats[3] = b3;
-    b4 = p->baseStats[4];
-    out->fields.stats[4] = b4;
-    b5 = p->baseStats[5];
-    out->fields.stats[5] = b5;
-    b6 = p->baseStats[6];
-    out->fields.stats[6] = b6;
-    b7 = p->baseStats[7];
-    out->fields.stats[7] = b7;
-    if (e != 0) {
-        out->fields.maxHp = e->hpUnits * 50 + w20;
-        out->fields.maxMp = w24 + e->mpUnits * 5;
-        out->fields.stats[0] = b0 + e->stats[0];
-        out->fields.stats[1] = b1 + e->stats[1];
-        out->fields.stats[2] = b2 + e->stats[2];
-        out->fields.stats[3] = b3 + e->stats[3];
-        out->fields.stats[4] = b4 + e->stats[4];
-        out->fields.stats[5] = b5 + e->stats[5];
-        out->fields.stats[6] = b6 + e->stats[6];
-        out->fields.stats[7] = b7 + e->stats[7];
+    out->fields.maxHp = hp;
+    mp = p->baseMp;
+    out->fields.maxMp = mp;
+    strength = p->baseStats[0];
+    out->fields.stats[0] = strength;
+    defense = p->baseStats[1];
+    out->fields.stats[1] = defense;
+    magic = p->baseStats[2];
+    out->fields.stats[2] = magic;
+    magicDefense = p->baseStats[3];
+    out->fields.stats[3] = magicDefense;
+    agility = p->baseStats[4];
+    out->fields.stats[4] = agility;
+    luck = p->baseStats[5];
+    out->fields.stats[5] = luck;
+    evasion = p->baseStats[6];
+    out->fields.stats[6] = evasion;
+    accuracy = p->baseStats[7];
+    out->fields.stats[7] = accuracy;
+    if (grid != 0) {
+        out->fields.maxHp = grid->hpUnits * 50 + hp;
+        out->fields.maxMp = mp + grid->mpUnits * 5;
+        out->fields.stats[0] = strength + grid->stats[0];
+        out->fields.stats[1] = defense + grid->stats[1];
+        out->fields.stats[2] = magic + grid->stats[2];
+        out->fields.stats[3] = magicDefense + grid->stats[3];
+        out->fields.stats[4] = agility + grid->stats[4];
+        out->fields.stats[5] = luck + grid->stats[5];
+        out->fields.stats[6] = evasion + grid->stats[6];
+        out->fields.stats[7] = accuracy + grid->stats[7];
     }
-    return e;
+    return grid;
 }
 
 u8 MsSaveEncountCheck(void) {
@@ -1212,20 +1212,20 @@ void MsInitParamData(void) {
     MsStructClear(g_MsDamagePercentMods, sizeof(g_MsDamagePercentMods));
 }
 
-int MsGetSaveChrMan(int a) {
-    BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
+int MsGetSaveChrMan(int id) {
+    BattlePlayerData *e = MsGetExcelData(id, g_MsPlayerDataTable, 0);
 
     return e->flags & 1;
 }
 
-int MsGetSaveChrFemale(int a) {
-    BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
+int MsGetSaveChrFemale(int id) {
+    BattlePlayerData *e = MsGetExcelData(id, g_MsPlayerDataTable, 0);
 
     return (e->flags >> 1) & 1;
 }
 
-int MsGetSaveChrSummon(int a) {
-    BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
+int MsGetSaveChrSummon(int id) {
+    BattlePlayerData *e = MsGetExcelData(id, g_MsPlayerDataTable, 0);
 
     return (e->flags >> 2) & 1;
 }
