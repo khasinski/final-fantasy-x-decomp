@@ -276,7 +276,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *soundTarget, 
         if ((slot->processingFlags & 1) && !(slot->processingFlags & 2)) {
             chr->params.f39D = 0;
             slot->processingFlags |= 2;
-            MsActionRequest(id, sourceId, 3, 0, BTL_REQUEST_INSERT, 0);
+            MsActionRequest(id, sourceId, BTL_EVENT_REACT, 0, BTL_REQUEST_INSERT, 0);
         }
         if (flags & DAMAGE_RELEASE_SLOT) {
             slot->id = BTL_NO_ACTOR;
@@ -574,7 +574,7 @@ int MsDamageCheckDeath(int sourceId, int id, int skipRewards, int motionFlags) {
             if (target->deathPattern != 0) {
                 target->participation.bytes.active = 0;
             }
-            MsActionRequest(id, sourceId, 4, 0, BTL_REQUEST_INSERT, 0);
+            MsActionRequest(id, sourceId, BTL_EVENT_DEATH, 0, BTL_REQUEST_INSERT, 0);
             if (skipRewards == 0) {
                 MsGetItem(sourceId, target, target->items, target->overkillAchieved, savedFlags2);
             }
