@@ -10,6 +10,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/model_draw_types.h"
+#include "ffx/model_draw.h"
 #include "op_md_scratch.h"
 #include "op_light_vu0.h"
 
@@ -55,9 +56,9 @@ void func_002D0F50(void) {
 /* Lights at the start of the normals in the scratchpad; OP_MD_LIGHT_NORMALS_FFX loads them before it writes there. */
 typedef struct ModelLightWork {
     u8 reserved[0x40];
-    Vec4 requestDirections[4];
-    Vec4 sceneColors[4];
-    Vec4 sceneDirections[4];
+    ModelLightTable requestDirections;
+    ModelLightTable sceneColors;
+    ModelLightTable sceneDirections;
     u32 sceneAmbient;
 } ModelLightWork;
 
@@ -65,32 +66,33 @@ typedef struct ModelLightWork {
 void op_md_normal_light4_plus_ffx(OmdH *omd, OpMdDrawReq *request, ModelRenderScratch *scratch)
 {
     ModelLightWork *work = (ModelLightWork *)scratch->normals;
-    Vec4 *sceneDirections = work->sceneDirections;
+    ModelLightTable *sceneDirections = &work->sceneDirections;
 
-    op_ffxlight_to_omdlight((u8 *)work->sceneColors, (u8 *)sceneDirections, &work->sceneAmbient);
-    op_matrix_light4_vector(work->requestDirections, request->lightPositions, (Vec4 *)request->localMatrix);
-    op_matrix_light4_vector(sceneDirections, sceneDirections, (Vec4 *)request->localMatrix);
+    op_ffxlight_to_omdlight(&work->sceneColors, sceneDirections, &work->sceneAmbient);
+    op_matrix_light4_vector(work->requestDirections.vectors, request->lightPositions, request->localMatrix);
+    op_matrix_light4_vector(sceneDirections->vectors, sceneDirections->vectors, request->localMatrix);
     OP_MD_LIGHT_NORMALS_FFX(omd, request, scratch, (u8 *)work);
 }
 
 
 
-void op_md_vertex_point4_plus_ffx_fog(OmdH *p0, OpMdDrawReq *p1, ModelRenderScratch *p2)
+/* Point lighting and fog share the scene light slots with the normal pass. */
+void op_md_vertex_point4_plus_ffx_fog(OmdH *omd, OpMdDrawReq *request, ModelRenderScratch *scratch)
 {
-    u_long128 unused[16];
-    u8 *w = p2->normals;
-    u8 *w_c0 = w + 0xC0;
+    u_long128 unused[16]; /* DEBT(PADDING): preserve the unused 0x100 bytes of frame */
+    ModelLightWork *work = (ModelLightWork *)scratch->normals;
+    ModelLightTable *directions = &work->sceneDirections;
     u8 *vna;
 
-    op_ffxlight_to_omdlight(w + 0x80, w_c0, (u32 *)(w + 0x100));
-    op_matrix_light4_vector((Vec4 *)w_c0, (Vec4 *)w_c0, (Vec4 *)p1->localMatrix);
+    op_ffxlight_to_omdlight(&work->sceneColors, directions, &work->sceneAmbient);
+    op_matrix_light4_vector(directions->vectors, directions->vectors, request->localMatrix);
     {
         OpFogParam *env = &g_OpFogParam;
-        OP_MD_KEEP_FOG(env, p2);
-        OP_MD_KEEP_FOG_FADE(env, p2);
+        OP_MD_KEEP_FOG(env, scratch);
+        OP_MD_KEEP_FOG_FADE(env, scratch);
     }
-    vna = (u8 *)((sptr)p0->vna + (uptr)p0) + 0x10;
-    OP_MD_POINT_LIGHT_FFX_FOG(p0, p1, p2, w, vna);
+    vna = (u8 *)((sptr)omd->vna + (uptr)omd) + 0x10;
+    OP_MD_POINT_LIGHT_FFX_FOG(omd, request, scratch, (u8 *)work, vna);
 }
 
 

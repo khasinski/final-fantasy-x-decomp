@@ -393,35 +393,35 @@ next##corner:
 
 /* Reads the three lights of the scene and the ambient light in the form the model drawers want: directions turned round,
  * w = 1, and the ambient colour as RGBA8. */
-void op_ffxlight_to_omdlight(u8 *colors, u8 *directions, u32 *ambient)
+void op_ffxlight_to_omdlight(ModelLightTable *colors, ModelLightTable *directions, u32 *ambient)
 {
-    float color[4] __attribute__((aligned(16)));
+    V2Vec4 color;
     u32 packed;
 
-    Sg_LightGetDir(0, directions);
-    Sg_LightGetDir(1, directions + 0x10);
-    Sg_LightGetDir(2, directions + 0x20);
+    Sg_LightGetDir(0, &directions->vectors[0]);
+    Sg_LightGetDir(1, &directions->vectors[1]);
+    Sg_LightGetDir(2, &directions->vectors[2]);
     MMI_SQ_ZERO(0x30, directions);
     op_light_flip_directions(directions);
-    Sg_LightGetColor(0, colors);
-    Sg_LightGetColor(1, colors + 0x10);
-    Sg_LightGetColor(2, colors + 0x20);
+    Sg_LightGetColor(0, &colors->vectors[0]);
+    Sg_LightGetColor(1, &colors->vectors[1]);
+    Sg_LightGetColor(2, &colors->vectors[2]);
     MMI_SQ_ZERO(0x30, colors);
-    EE_PROTO(int (*)(int, void *), Sg_LightGetColor)(3, color);
+    EE_PROTO(int (*)(int, void *), Sg_LightGetColor)(3, color.f);
     __asm__("" : : "r"(OP_SPR_LAST_PAGE)); /* DEBT(FAKE): the original loads the scratchpad base here and never uses it */
-    OP_LIGHT_COLOR_RGBA(packed, color);
+    OP_LIGHT_COLOR_RGBA(packed, color.f);
     *ambient = packed;
 }
 
 /* ambient light colour packed to RGBA8 */
 u32 op_ffxambient_to_omdambient(void)
 {
-    float color[4] __attribute__((aligned(16)));
+    V2Vec4 color;
     u32 packed;
 
-    EE_PROTO(int (*)(int, void *), Sg_LightGetColor)(3, color);
+    EE_PROTO(int (*)(int, void *), Sg_LightGetColor)(3, color.f);
     __asm__("" : : "r"(OP_SPR_LAST_PAGE)); /* DEBT(FAKE): the original loads the scratchpad base here and never uses it */
-    OP_LIGHT_COLOR_RGB(packed, color);
+    OP_LIGHT_COLOR_RGB(packed, color.f);
     return packed;
 }
 
@@ -785,9 +785,9 @@ u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
  * ones of the current view are used. */
 u8 *op1_mdc_draw(MdcHdr *mdc, OpMdDrawReq *req, void *rootMatrix, void *cameraMatrix, void *screenMatrix)
 {
-    u8 cameraScreen[0x40];
-    u8 partScreen[0x40];
-    u8 partLocal[0x40];
+    MatrixRows cameraScreen;
+    MatrixRows partScreen;
+    MatrixRows partLocal;
     u8 pad[0x80]; /* DEBT(PADDING): unused stack space */
     void *savedMatrix;
     void *savedLocalMatrix HOST_ONLY(= req->localMatrix); /* never set in the original: a wrong pointer is restored */
@@ -821,9 +821,9 @@ u8 *op1_mdc_draw(MdcHdr *mdc, OpMdDrawReq *req, void *rootMatrix, void *cameraMa
 /* The same for a reflection map (op_md_ref_nolight). envRootMatrix turns the normals that select the place in envTex. */
 sptr op1_mdc_ref_nolight(MdcHdr *mdc, OpMdDrawReq *req, void *rootMatrix, void *cameraMatrix, void *screenMatrix, const Oef2Texture *envTex, float scale, void *envRootMatrix)
 {
-    u8 cameraScreen[0x40];
-    u8 partScreen[0x40];
-    u8 partLocal[0x40];
+    MatrixRows cameraScreen;
+    MatrixRows partScreen;
+    MatrixRows partLocal;
     u8 pad[0x80]; /* DEBT(PADDING): unused stack space */
     void *savedMatrix;
     void *savedLocalMatrix HOST_ONLY(= req->localMatrix); /* never set in the original: a wrong pointer is restored */
@@ -875,7 +875,7 @@ int op_mdc_triangle_count(MdcHdr *mdc)
  * matrix. The box is kept in $vf16 and $vf17; it starts inside out, at +-2^24. */
 void op_md_list_bounds(MdcHdr *mdc, void *matrix, float *min, float *max)
 {
-    float partMatrix[4][4];
+    MatrixRows partMatrix;
     int i;
     MdcModelEntry *part;
 
@@ -903,7 +903,7 @@ extern char g_OpMdOne8LightErrMsg[];
 extern char g_OpMdOnefLightErrMsg[];
 extern char g_OpMdCharaPath3Fmt[];
 extern char g_OpMdDrawZbufLightErrMsg[];
-extern void op_matrix_light4_vector(void *, void *, void *);
+extern void op_matrix_light4_vector(Vec4 *output, const Vec4 *input, const Vec4 *axes);
 extern void op_md_vertex_point4_s16(void *, void *, void *);
 extern void op_md_vertex_point4_float(void *, void *, void *);
 extern OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr);
@@ -985,7 +985,7 @@ static inline void opMdCopyRequest(OpMdDrawReq *dst, const u8 *src)
 u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x150 stack frame */
-    u8 mtxBuf[0x80]; /* the lights relative to the model */
+    ModelLightTable localLights[2]; /* Only the first table is filled. */
     u32 savedPacket; /* address of the packets, for OP_MD_DRAW_OT_QUAD_TEX* */
     u8 *reqPtr = (u8 *)reqArg; /* the request as given, then its copy in the scratchpad */
     u8 *spr2;
@@ -1046,8 +1046,8 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
                 u8 *normalSrc;
                 u8 *normalDst = MODEL_RENDER(spr)->normals;
 
-                op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
-                OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
+                op_matrix_light4_vector(localLights[0].vectors, reqBuf->lightPositions, reqBuf->localMatrix);
+                OP_MD_LOAD_LIGHT_MATRICES(localLights[0].vectors, reqBuf);
                 normalSrc = reqBuf->geometry.normals;
                 for (count = omd->nc; count > 0; count--) {
                     OP_MD_LIGHT_NORMAL_S16(normalSrc, normalDst);
@@ -1475,7 +1475,7 @@ extern u_long128 g_OpMdStripEndPacket[2];
 u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x150 stack frame */
-    u8 mtxBuf[0x80]; /* the lights relative to the model */
+    ModelLightTable localLights[2]; /* Only the first table is filled. */
     uptr vertexCount;
     u8 *normalDst;
     s32 count;
@@ -1525,8 +1525,8 @@ u8 *op_md_path3(OmdH *omd, OpMdDrawReq *reqBuf)
             if (omd->nc != 0) {
                 if (!(flags & MODEL_REQ_UNLIT)) {
                     normalDst = MODEL_RENDER(spr)->normals;
-                    op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
-                    OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
+                    op_matrix_light4_vector(localLights[0].vectors, reqBuf->lightPositions, reqBuf->localMatrix);
+                    OP_MD_LOAD_LIGHT_MATRICES(localLights[0].vectors, reqBuf);
                     {
                         u8 *normalSrc = reqBuf->geometry.normals;
                         for (count = omd->nc; count > 0; count--) {
@@ -2188,7 +2188,7 @@ next_prim:
 u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x140 stack frame */
-    u8 mtxBuf[0x80];
+    ModelLightTable localLights[2]; /* Only the first table is filled. */
     u8 *spr2;
     register u8 *vtxBuf __asm__("$20"); /* DEBT(REG): the drawing blocks read it once each, too little weight for this register */
     u8 *spr;
@@ -2245,8 +2245,8 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
                 u8 *normalSrc;
                 u8 *normalDst = normals;
 
-                op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
-                OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
+                op_matrix_light4_vector(localLights[0].vectors, reqBuf->lightPositions, reqBuf->localMatrix);
+                OP_MD_LOAD_LIGHT_MATRICES(localLights[0].vectors, reqBuf);
                 normalSrc = reqBuf->geometry.normals;
                 for (count = omd->nc; count > 0; count--) {
                     OP_MD_LIGHT_NORMAL_S16(normalSrc, normalDst);
