@@ -4,6 +4,9 @@
  * exchanges party members, brings in an aeon and later restores the party. It also chooses between the full and the
  * short aeon effect, the underwater effect and the language versions, and sorts the command menus. */
 #include "common.h"
+#include "ffx/battle_ids.h"
+#include "ms_load.h"
+#include "ms_move.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -694,11 +697,11 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
     }
 #endif
     if (b != 0xFF && cb->inUse != 0) {
-        s32 f04 = cb->modelId;
-        s32 f08 = cb->motionGroupId;
+        s32 modelId = cb->modelId;
+        s32 motionGroup = cb->motionGroupId;
         int cue_type;
         if (cb->condition.bytes.escaped != 0) {
-            cue_type = 10;
+            cue_type = ATTACH_ESCAPED_PLAYER;
 #ifndef FFX_TARGET_JP
             MsPushBtlPos(cb);
 #endif
@@ -718,7 +721,7 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
             cb->participation.bytes.active = 1;
             if (mode > 0) {
                 MsSummonLimitSave(cb);
-                cue_type = 8;
+                cue_type = ATTACH_SUMMON;
                 cb->bindEffectPending = 0;
                 cb->appearMotionFlag = 4;
             } else {
@@ -726,19 +729,19 @@ int MsExchangeChr(int a, int b, int mode, int inputPriority)
                 if (mode < 0) {
                     cb->participation.bytes.fA8B = 0;
                     cb->f1A = 0;
-                    cue_type = 0;
+                    cue_type = ATTACH_NONE;
                     msSetChrBodyHit(cb, 3, 1);
                     MsSetDirThetaMode(cb);
                     MsStatusEffectCheck(b);
                 } else {
                     cb->normalCalc.bytes.temporary = 1;
-                    cue_type = 6;
+                    cue_type = ATTACH_SWITCHED_PLAYER;
                 }
             }
         }
-        MsBtlReadCueRegist(3, b, b, 0, 0);
-        MsBtlReadCueRegist(0, b, b, f04, 0);
-        MsBtlReadCueRegist(2, b, b, f08, cue_type);
+        MsBtlReadCueRegist(READ_WEAPON_BANK, b, b, 0, ATTACH_NONE);
+        MsBtlReadCueRegist(READ_MODEL, b, b, modelId, ATTACH_NONE);
+        MsBtlReadCueRegist(READ_MOTION_GROUP, b, b, motionGroup, cue_type);
         MsBtlReadCueRegistChrWeapon(b, 3);
         if (a != 0xFF && mode >= 0) {
             cb->params.commandInputActive = 1;

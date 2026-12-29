@@ -11,36 +11,14 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
 #include "ffx/battle_ids.h"
+#include "ms_load.h"
 
 /* The read queue serializes models, motion groups and the associated
  * sound/effect banks. Only a bank read completes through a CD callback. */
-enum BattleReadType {
-    READ_MODEL = 0,
-    READ_UNUSED = 1,
-    READ_MOTION_GROUP = 2,
-    READ_WEAPON_BANK = 3
-};
-
 enum BattleReadState {
     READ_QUEUED = 0,
     READ_PENDING = 1,
     READ_COMPLETE = 2
-};
-
-/* Completion actions, including the mid-battle switches queued by
- * MsExchangeChr and the weapon bank request queued by MsWeaponRead. */
-enum BattleReadAction {
-    ATTACH_NONE = 0,
-    ATTACH_PLAYER_MODEL = 1,
-    ATTACH_PLAYER_MOTION = 2,
-    ATTACH_MONSTER_MOTION = 3,
-    ATTACH_WEAPON = 4,
-    ATTACH_ARMOR = 5,
-    ATTACH_SWITCHED_PLAYER = 6,
-    ATTACH_MONSTER_ALT = 7,
-    ATTACH_SUMMON = 8,
-    ATTACH_WEAPON_BANK = 9,
-    ATTACH_ESCAPED_PLAYER = 10
 };
 
 enum {
