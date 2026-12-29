@@ -14,6 +14,36 @@
 #include "ffx/tk_sprite.h"
 #include "ffx/particle_entry.h"
 #include "ffx/op_pad.h"
+#include "ffx/battle_ids.h"
+#include "ffx/menu_sound.h"
+
+/* Two-column list shared by the Overdrive menu and the item shop. */
+enum SelectionStep {
+    SELECT_INIT,
+    SELECT_RESTART,
+    SELECT_WAIT_INPUT,
+    SELECT_INPUT,
+    SELECT_START_ROW_UP,
+    SELECT_ROW_UP,
+    SELECT_START_PAGE_UP,
+    SELECT_PAGE_UP,
+    SELECT_START_ROW_DOWN,
+    SELECT_ROW_DOWN,
+    SELECT_START_PAGE_DOWN,
+    SELECT_PAGE_DOWN,
+    SELECT_ACCEPT,
+    SELECT_ACCEPTED,
+    SELECT_CANCEL,
+    SELECT_CANCELLED
+};
+
+enum {
+    LIST_VISIBLE_ROWS = 7,
+    LIST_HEIGHT = LIST_VISIBLE_ROWS * TK_ROW_HEIGHT,
+    LIST_ROW_STEP = TK_WIPE_FULL / 5,
+    LIST_PAGE_STEP = TK_WIPE_FULL / 15,
+    MODE_TEXT_BASE = 0x1033 /* Menu1 rows 51..70 follow BattleOverdriveMode */
+};
 
 char *AtelGetSummonNameforFinalBattleSelector(int id);
 
@@ -66,14 +96,14 @@ void TkMn2DrawSelItemsHelp(Task *window)
             }
             break;
         case TK_ROW_SUMMON:
-            if (row->id != 0xF) {
+            if (row->id != BTL_MAGUS_FIRST) {
                 help = MsGetMenuChrInfo(row->id, 0);
             } else {
-                help = TkMn2GetCommandHelp(0x30FF);
+                help = TkMn2GetCommandHelp(BTL_CMD_MAGUS_SISTERS);
             }
             break;
         case TK_ROW_OVERDRIVE_MODE:
-            help = TkMenuMenu1Help(row->id + 0x1033);
+            help = TkMenuMenu1Help(row->id + MODE_TEXT_BASE);
             break;
         }
     }
@@ -92,18 +122,19 @@ void TkMn2CtrlSelItemsWindow(Task *window)
 
 loop:
     switch (state) {
-    case 0:
-    case 1:
+    case SELECT_INIT:
+    case SELECT_RESTART:
         TkMn2DrawSelItemsHelp(window);
-        *statep = 2;
+        *statep = SELECT_WAIT_INPUT;
         break;
-    case 2:
+    case SELECT_WAIT_INPUT:
         TkMenuSetPlayerSwitchEnabled(1);
         if (((trg & rep) & 0xFFFF) == 0) {
             break;
         }
-        *statep = 3;
-    case 3: {
+        *statep = SELECT_INPUT;
+        /* fall through */
+    case SELECT_INPUT: {
         int row = t->selection >> 1;
         int maxrow = ((u16)t->itemCount + 1) >> 1;
 
@@ -121,20 +152,20 @@ loop:
             if (t->playSound != 0) {
                 SndSepPlaySimple(MENU_SE_CURSOR);
             }
-            *statep = 12;
+            *statep = SELECT_ACCEPT;
             break;
         }
         if (trg & OP_PAD_CROSS) {
             /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
-            EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CANCEL);
-            *statep = 14;
+            PLAY_SE(MENU_SE_CANCEL);
+            *statep = SELECT_CANCEL;
             break;
         }
         if (trg & OP_PAD_LEFT) {
             if (!(t->selection & 1)) {
                 break;
             }
-            EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CURSOR);
+            PLAY_SE(MENU_SE_CURSOR);
             t->selection &= ~1;
             TkMn2DrawSelItemsHelp(window);
             break;
@@ -166,7 +197,7 @@ loop:
             t->targetRow = dst;
             SndSepPlaySimple(MENU_SE_CURSOR);
             TkMenuSetPlayerSwitchEnabled(0);
-            state = 6;
+            state = SELECT_START_PAGE_UP;
         } else if ((rep & OP_PAD_R2) && pad == OP_PAD_R2 && row < maxrow - 1) {
             int lim = maxrow - t->extent;
             int dst = t->firstRow + t->extent;
@@ -182,17 +213,17 @@ loop:
             t->targetRow = dst;
             SndSepPlaySimple(MENU_SE_CURSOR);
             TkMenuSetPlayerSwitchEnabled(0);
-            state = 10;
+            state = SELECT_START_PAGE_DOWN;
         } else if ((rep & OP_PAD_UP) && row > 0) {
             row--;
-            EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CURSOR);
+            PLAY_SE(MENU_SE_CURSOR);
             t->selection -= 2;
             TkMn2DrawSelItemsHelp(window);
             if (row >= t->firstRow) {
                 break;
             }
             TkMenuSetPlayerSwitchEnabled(0);
-            state = 4;
+            state = SELECT_START_ROW_UP;
         } else if ((rep & OP_PAD_DOWN) && row < maxrow - 1) {
             SndSepPlaySimple(MENU_SE_CURSOR);
             if (t->selection < (u16)t->itemCount - 2) {
@@ -207,19 +238,20 @@ loop:
                 break;
             }
             TkMenuSetPlayerSwitchEnabled(0);
-            state = 8;
+            state = SELECT_START_ROW_DOWN;
         } else {
             break;
         }
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
     }
-    case 4:
-        t->transition = 0x1000;
-        *statep = 5;
+    case SELECT_START_ROW_UP:
+        t->transition = TK_WIPE_FULL;
+        *statep = SELECT_ROW_UP;
         t->targetRow = t->firstRow = t->firstRow - 1;
         trg = 0;
-    case 5:
-        t->transition -= 0x333;
+        /* fall through */
+    case SELECT_ROW_UP:
+        t->transition -= LIST_ROW_STEP;
         if (t->transition <= 0 || (trg & OP_PAD_UP)) {
             trg = 0;
             t->transition = 0;
@@ -227,16 +259,17 @@ loop:
             t->firstRow = t->targetRow;
             TkMn2DrawSelItemsHelp(window);
             TkMenuSetPlayerSwitchEnabled(1);
-            *statep = 3;
-            state = 3;
+            *statep = SELECT_INPUT;
+            state = SELECT_INPUT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 6:
-        t->transition = 0x1000;
-        *statep = 7;
-    case 7:
-        t->transition -= 0x111;
+    case SELECT_START_PAGE_UP:
+        t->transition = TK_WIPE_FULL;
+        *statep = SELECT_PAGE_UP;
+        /* fall through */
+    case SELECT_PAGE_UP:
+        t->transition -= LIST_PAGE_STEP;
         if (t->transition <= 0) {
             trg = 0;
             t->transition = 0;
@@ -244,18 +277,19 @@ loop:
             t->firstRow = t->targetRow;
             TkMn2DrawSelItemsHelp(window);
             TkMenuSetPlayerSwitchEnabled(1);
-            *statep = 3;
-            state = 3;
+            *statep = SELECT_INPUT;
+            state = SELECT_INPUT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 8:
-        t->transition = -0x1000;
-        *statep = 9;
+    case SELECT_START_ROW_DOWN:
+        t->transition = -TK_WIPE_FULL;
+        *statep = SELECT_ROW_DOWN;
         t->targetRow = t->firstRow = t->firstRow + 1;
         trg = 0;
-    case 9:
-        t->transition += 0x333;
+        /* fall through */
+    case SELECT_ROW_DOWN:
+        t->transition += LIST_ROW_STEP;
         if (t->transition >= 0 || (trg & OP_PAD_DOWN)) {
             t->transition = 0;
             t->selection += (t->targetRow - t->firstRow) * 2;
@@ -266,16 +300,17 @@ loop:
             }
             trg = 0;
             TkMenuSetPlayerSwitchEnabled(1);
-            *statep = 3;
-            state = 3;
+            *statep = SELECT_INPUT;
+            state = SELECT_INPUT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 10:
-        t->transition = -0x1000;
-        *statep = 11;
-    case 11:
-        t->transition += 0x111;
+    case SELECT_START_PAGE_DOWN:
+        t->transition = -TK_WIPE_FULL;
+        *statep = SELECT_PAGE_DOWN;
+        /* fall through */
+    case SELECT_PAGE_DOWN:
+        t->transition += LIST_PAGE_STEP;
         if (t->transition >= 0) {
             t->transition = 0;
             t->selection += (t->targetRow - t->firstRow) * 2;
@@ -286,22 +321,22 @@ loop:
             trg = 0;
             TkMn2DrawSelItemsHelp(window);
             TkMenuSetPlayerSwitchEnabled(1);
-            *statep = 3;
-            state = 3;
+            *statep = SELECT_INPUT;
+            state = SELECT_INPUT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 12:
+    case SELECT_ACCEPT:
         t->results[t->selectionStep] = t->selection;
         t->selectionStep++;
-        *statep = 13;
+        *statep = SELECT_ACCEPTED;
         break;
-    case 14:
+    case SELECT_CANCEL:
         t->selectionStep--;
-        *statep = 15;
+        *statep = SELECT_CANCELLED;
         break;
-    case 13:
-    case 15:
+    case SELECT_ACCEPTED:
+    case SELECT_CANCELLED:
     default:
         break;
     }
@@ -310,7 +345,7 @@ loop:
 void TkMenuRestartWindow(Task *window) {
     if (window != 0) {
         window->selectionStep = 0;
-        window->state = 1;
+        window->state = SELECT_RESTART;
     }
 }
 
@@ -326,14 +361,14 @@ void MenuSelList_DrawRow(Task *list, int x, int y, int index, int mode)
     MenuListRow *rows = SYS_TBL;
     MenuListRow *row;
 
-    if (mode == 0) {
+    if (mode == TK_WIPE_STATIC) {
         y -= list->transition / 128;
     }
     if (index < 0 || index >= (u16)list->itemCount) {
         return;
     }
-    TkMn2DrawShapeByKind(x, y, 0x10);
-    TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    TkMn2DrawShapeByKind(x, y, TK_PLATE_ABILITY);
+    TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], TK_SHAPE_ROW_ICON);
     row = &rows[index];
     if (row->b3 != 0) {
         u8 *text;
@@ -346,7 +381,7 @@ void MenuSelList_DrawRow(Task *list, int x, int y, int index, int mode)
             TkMn2DrawMesL(x + 0xC, y + 1, text, 0);
             break;
         case TK_ROW_OVERDRIVE_MODE:
-            text = TkMenuMenu1Mes(row->id + 0x1033);
+            text = TkMenuMenu1Mes(row->id + MODE_TEXT_BASE);
             TkMn2DrawMesL(x + 0x1D, y + 1, text, 0);
             break;
         }
@@ -360,12 +395,13 @@ void MenuSelList_DrawRows(Task *list, int mode, int page, int x, int y)
     int left = page * 2 - 2;
 
     y += g_TkMenuSelListRowPos[1];
-    for (i = 0; i < 9; i++) {
+    /* One extra row on each side stays clipped until the list scrolls. */
+    for (i = 0; i < LIST_VISIBLE_ROWS + 2; i++) {
         MenuSelList_DrawRow(list, x + g_TkMenuSelListRowPos[0], y, left, mode);
         left += 2;
         MenuSelList_DrawRow(list, x + g_TkMenuSelListRightColPos[0], y, right, mode);
         TkMn2DrawKickSyncPacket2();
-        y += 0x20;
+        y += TK_ROW_HEIGHT;
         right += 2;
     }
 }
@@ -373,7 +409,7 @@ void MenuSelList_DrawRows(Task *list, int mode, int page, int x, int y)
 void MenuSelList_DrawCursor(Task *list, int dx, int dy)
 {
     int x;
-    int y = g_TkMenuSelListRightColPos[1] + dy + (((list->selection >> 1) - list->firstRow) << 5);
+    int y = g_TkMenuSelListRightColPos[1] + dy + ((list->selection >> 1) - list->firstRow) * TK_ROW_HEIGHT;
 
     if (list->selection & 1) {
         x = dx + g_TkMenuSelListRightColPos[0];
@@ -388,13 +424,14 @@ void MenuSelList_DrawList(Task *list, s32 unused)
     s16 y = g_TkMenuSelListRightColPos[1];
 
     if (list->firstRow == list->targetRow) {
-        TkMn2DrawScissorWipeY(y, 0xE0, 0, list->transition);
-        MenuSelList_DrawRows(list, 0, list->firstRow, 0, -0x20);
+        TkMn2DrawScissorWipeY(y, LIST_HEIGHT, TK_WIPE_STATIC, list->transition);
+        MenuSelList_DrawRows(list, TK_WIPE_STATIC, list->firstRow, 0, -TK_ROW_HEIGHT);
     } else {
-        TkMn2DrawScissorWipeY(y, 0xE0, 1, list->transition);
-        MenuSelList_DrawRows(list, 1, list->firstRow, 0, -0x20);
-        TkMn2DrawScissorWipeY(y, 0xE0, 2, list->transition);
-        MenuSelList_DrawRows(list, 2, list->targetRow, 0, -(list->transition * 0xE0) / 0x1000 - 0x20);
+        TkMn2DrawScissorWipeY(y, LIST_HEIGHT, TK_WIPE_OUT, list->transition);
+        MenuSelList_DrawRows(list, TK_WIPE_OUT, list->firstRow, 0, -TK_ROW_HEIGHT);
+        TkMn2DrawScissorWipeY(y, LIST_HEIGHT, TK_WIPE_IN, list->transition);
+        MenuSelList_DrawRows(list, TK_WIPE_IN, list->targetRow, 0,
+                             -(list->transition * LIST_HEIGHT) / TK_WIPE_FULL - TK_ROW_HEIGHT);
     }
     TkMn2DrawScissorClear();
     TkMn2DrawVertBar(g_TkMenuSelListScrollBarRect[0], g_TkMenuSelListScrollBarRect[1], g_TkMenuSelListScrollBarRect[2], g_TkMenuSelListScrollBarRect[3], list->firstRow, list->extent,
@@ -435,14 +472,14 @@ int MenuLimit_WindowCanClose(Task *window) { return 1; }
 
 int func_00230828(void) { return -1; }
 
-void MenuLimit_WindowInit(Task *window) { window->state = 0; }
+void MenuLimit_WindowInit(Task *window) { window->state = SELECT_INIT; }
 
 void TkMenuLimitClearWindow(void)
 {
     Task *window = g_TkMenuLimitWindow;
 
     if (window != 0) {
-        window->state = 0;
+        window->state = SELECT_INIT;
         window->selectionStep = 0;
     }
 }
@@ -452,7 +489,7 @@ void TkMenuLimitClearWindow2(void)
     Task *window = g_TkMenuLimitModeWindow;
 
     if (window != 0) {
-        window->state = 0;
+        window->state = SELECT_INIT;
         window->selectionStep = 0;
     }
 }
@@ -499,8 +536,8 @@ void MenuLimit_OpenWindow(int player)
     MenuLimit_InitWindow(window, player, 2);
     window->data.learn.active = 1;
     window->itemCount = TkMn2GetListMax();
-    window->group = 3;
-    window->extent = 7;
+    window->group = TK_GROUP_SUBMENU;
+    window->extent = LIST_VISIBLE_ROWS;
     window->playSound = 1;
     TkMenuMainRegistWindow(window);
     g_TkMenuLimitWindow = window;
@@ -513,12 +550,12 @@ void MenuLimit_OpenModeWindow(int player)
     Task *window = TkMenuMainAllocWindow();
 
     TkMn2RefreshList(TK_LIST_OVERDRIVE_MODE);
-    window->control.step = 0;
+    window->control.check = 0;
     MenuLimit_InitWindow(window, player, 2);
     window->data.learn.active = 0;
     window->itemCount = TkMn2GetListMax();
-    window->group = 3;
-    window->extent = 7;
+    window->group = TK_GROUP_SUBMENU;
+    window->extent = LIST_VISIBLE_ROWS;
     window->playSound = 0;
     window->firstRow = g_TkMenuLimitScrolls[player];
     window->targetRow = g_TkMenuLimitScrolls[player];
