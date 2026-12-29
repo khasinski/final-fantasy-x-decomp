@@ -41,6 +41,31 @@ enum {
 };
 #define TK_MENU_MODE_MASK 0xFFFF0000
 
+/* Entries of the main menu: TkMenuMainOption.menu, number of the text and of the help line */
+enum {
+    TK_OPTION_ITEM = 0, TK_OPTION_ABILITY = 1, TK_OPTION_EQUIP = 2, TK_OPTION_ABILITY_MAP = 3,
+    TK_OPTION_STATUS = 4, TK_OPTION_SUMMON = 5,
+    TK_OPTION_FORMATION = 6, /* two characters change places, in this menu */
+    TK_OPTION_KAIZOU = 7, TK_OPTION_CONFIG = 8, TK_OPTION_HELP = 9, TK_OPTION_LOAD = 10, TK_OPTION_SAVE = 11,
+    TK_OPTION_ITEM_SHOP = 12, TK_OPTION_WEAPON_SHOP = 13, TK_OPTION_NAME_ENTRY = 14, TK_OPTION_LIMIT = 15,
+    TK_OPTION_HDD = 20
+};
+
+/* Task.group for TkMenuMainFreeWindowGroup. The command and help windows survive a change of submenu. */
+enum { TK_GROUP_DEFAULT = 0, TK_GROUP_HELP = 1, TK_GROUP_COMMAND = 2, TK_GROUP_SUBMENU = 3 };
+
+/* TkMn2DrawShapeByKind: the high bits select the pair of colors, the low bits the icon on the plate.
+ * The plain plates get their icon separately at the position specified in the scene. */
+enum {
+    TK_PLATE_GEAR = 0, TK_PLATE_IMPORTANT = 1, TK_PLATE_SUMMON = 2, TK_PLATE_SHOP = 8,
+    TK_PLATE_ITEM = 10, TK_PLATE_ABILITY = 16, TK_PLATE_COMMAND = 18
+};
+enum { TK_SHAPE_ROW_ICON = 0xD7, TK_ROW_HEIGHT = 32 };
+
+/* TkMn2DrawScissorWipeY clips the old and new list pages to complementary heights. */
+enum { TK_WIPE_STATIC = 0, TK_WIPE_OUT = 1, TK_WIPE_IN = 2, TK_WIPE_FULL = 0x1000 };
+enum { TK_FADE_FULL = 0x1000, TK_STATUS_BG_STEP = TK_FADE_FULL / 12 };
+
 /* Lists of TkMn2BuildItemList */
 enum {
     TK_LIST_COMMAND = 0, /* of the character; Yuna: her aeons */

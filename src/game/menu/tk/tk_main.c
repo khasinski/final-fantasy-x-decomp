@@ -60,16 +60,6 @@ void TkMn2GetMainPos(void)
     g_TkMn2MainPlateColor1 = TkMn2SeqGetColor(g_TkMn2SeqColNoActive1);
 }
 
-/* Entries of the main menu: TkMenuMainOption.menu, number of the text and of the help line */
-enum {
-    TK_OPTION_ITEM = 0, TK_OPTION_ABILITY = 1, TK_OPTION_EQUIP = 2, TK_OPTION_ABILITY_MAP = 3,
-    TK_OPTION_STATUS = 4, TK_OPTION_SUMMON = 5,
-    TK_OPTION_FORMATION = 6, /* two characters change places, in this menu */
-    TK_OPTION_KAIZOU = 7, TK_OPTION_CONFIG = 8, TK_OPTION_HELP = 9, TK_OPTION_LOAD = 10, TK_OPTION_SAVE = 11,
-    TK_OPTION_ITEM_SHOP = 12, TK_OPTION_WEAPON_SHOP = 13, TK_OPTION_NAME_ENTRY = 14, TK_OPTION_LIMIT = 15,
-    TK_OPTION_HDD = 20
-};
-
 int TkMenuMainOpenOption(int option)
 {
     int menu;
