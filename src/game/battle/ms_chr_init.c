@@ -191,11 +191,6 @@ void MsSetRamChrData(void)
             c->visible[j] = 1;
         }
         c->bodyHitFlag = 1;
-#ifdef FFX_BTL_LEGACY
-        /* DEBT(ORDER): keep the visibility stores before the body-hit
-         * requests in builds without the eventFlag store above. */
-        __asm__("" : "+m"(c->weaponVisible));
-#endif
         for (j = 0; j < 4; j++) {
             c->bodyHitRequests[j] = 1;
         }
@@ -238,7 +233,7 @@ void MsSetRamChrData(void)
         c->cueMoveAccel = 0.4f;
         c->turnFrames = 6;
         c->returnTurnFrames = 6;
-        c->idle2Probability = j;
+        c->idle2Probability = 4;
         c->attackIncSpeed = 0x20;
         c->attackDecSpeed = 0x20;
         c->weight = 50.0f;
@@ -454,7 +449,7 @@ int MsGetCommandUse(int id, int cmd)
         }
         break;
     case 2:
-        if (cmd == *(u16 *)&g_BtlPendingUseItem && MsGetSaveItemNum(cmd) <= 0) {
+        if (cmd == (u16)g_BtlPendingUseItem && MsGetSaveItemNum(cmd) <= 0) {
             r = 1;
         }
         break;
