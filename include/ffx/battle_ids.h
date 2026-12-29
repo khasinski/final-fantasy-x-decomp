@@ -63,6 +63,17 @@ enum BattleTargetSelector {
     BTL_SELECT_COMMAND_TARGETS = -26
 };
 
+/* MsGetBattleList uses the switch submenu ID to collect eligible actors. */
+enum BattleListMode {
+    LIST_AEONS = 5,
+    LIST_PLAYERS = 8,
+    LIST_PARTICIPATING_PLAYERS = 9,
+    LIST_SWITCH_CANDIDATES = 10,
+    LIST_PARTICIPATING_MONSTERS = 11,
+    LIST_BOTH_SIDES = 16,
+    LIST_MONSTERS_WITH_CURSOR = 19
+};
+
 /* High nibble selects the source of the row, low twelve bits its index. */
 enum {
     BTL_TABLE_ITEM = 2,

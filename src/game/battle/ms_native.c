@@ -14,16 +14,6 @@
 #include "ffx/effect_overlay.h"
 #include "ms_move.h"
 
-enum BattleListMode {
-    LIST_AEONS = 5,
-    LIST_PLAYERS = 8,
-    LIST_PARTICIPATING_PLAYERS = 9,
-    LIST_SWITCH_CANDIDATES = 10,
-    LIST_PARTICIPATING_MONSTERS = 11,
-    LIST_BOTH_SIDES = 16,
-    LIST_MONSTERS_WITH_CURSOR = 19
-};
-
 enum {
     PARTY_ORDER_SLOTS = 7,
     EFFECT_EXIT_MOTION = 0x12,

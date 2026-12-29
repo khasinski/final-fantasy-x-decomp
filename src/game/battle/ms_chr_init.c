@@ -12,6 +12,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_misc_ext.h"
+#include "ffx/battle_ids.h"
 
 float MsGetChrBetweenDist(int a, int b) {
     float va[4];
@@ -752,7 +753,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                     }
                 }
                 break;
-            case 5:
+            case LIST_AEONS:
                 for (j = 8; j < 0x12; j++) {
                     if (g_SavePartySlots[j].partyFlags & 1) {
                         has = 1;
@@ -782,7 +783,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                     }
                 }
                 break;
-            case 10:
+            case LIST_SWITCH_CANDIDATES:
                 MsGetBattleList(sub, &has);
                 if (has != 0) {
                     has = 1;
