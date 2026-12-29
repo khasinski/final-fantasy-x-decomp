@@ -318,3 +318,68 @@ rows 51–70, supplies the Overdrive mode names.
 An action's motion type and its animation number are separate values.
 For example, Steal and Mug select types 14 and 15 and play motions
 0x28 and 0x29. The status code tests the latter pair.
+
+## Batch 2 · Menu
+
+The battle follow-up from `e0a741410f` cleared all 101 remaining argument
+matches in five files. A sixth file, `ms_save.c`, shares the first Fury
+command ID with the menu. It is outside the menu totals.
+
+| File under src/game/battle | Lines | Offsets | Pointers | func_ | D_ | temp_ | var_ | phi_ | goto | Pins | Barriers | Args | Min | Finding or constraint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| ms_atel.c | 759 → 759 | – | – | – | – | – | – | – | – | – | – | 17 → 0 | 2 | System event and actor passed to the ATEL request. |
+| ms_chr.c | 554 → 554 | – | – | – | – | – | – | – | – | – | – | 2 → 0 | 1 | Pending read flag agrees with the loader. |
+| ms_formation.c | 438 → 438 | – | – | – | – | – | – | – | – | – | – | 2 → 0 | 1 | Party count selects the formation. |
+| ms_native_action.c | 1654 → 1656 | – | – | – | – | – | – | – | – | – | – | 44 → 0 | 2.5 | Identified motion IDs, request actors and command filters. |
+| ms_reward.c | 464 → 464 | – | – | – | – | – | – | – | – | – | – | 36 → 0 | 1.25 | Traced the defeated enemy and overkill reward table. |
+| ms_save.c | 1335 → 1334 | – | – | 1 → 1 | 1 → 1 | – | – | – | – | – | – | – | 1 | Shared Fury ID. The unused address getter remains unidentified. |
+| Total | 5204 → 5205 | – | – | 1 → 1 | 1 → 1 | – | – | – | – | – | – | 101 → 0 | 8.75 | |
+
+The 30 menu files include all 28 with hits in the ten counters, plus
+`to_prim.c` for alpha components and `tk_wshop.c` for shared shop constants.
+The ten counters fell from **262 to 232**. All 14 Args matches here were
+alpha components. The 136 jumps retain their [existing evidence](GOTO_EVIDENCE.md).
+Minutes are approximate and overlap across contributors.
+
+| File under src/game/menu | Lines | Offsets | Pointers | func_ | D_ | temp_ | var_ | phi_ | goto | Pins | Barriers | Args | Min | Finding or constraint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| to/mes.c | 1486 → 1494 | – | – | 1 → 1 | – | – | – | – | – | – | 1 → 1 | – | 6.5 | Sep28 swaps a3 and t0 without the dictionary barrier. Empty stub. |
+| to/mes_draw.c | 987 → 994 | – | – | – | – | – | – | – | – | 1 → 1 | – | – | 3 | JP needs v1 for the palette decrement in the branch delay slot. |
+| to/meswin_main.c | 1260 → 1248 | – | – | 1 → 1 | – | – | – | – | – | – | – | – | 7.25 | Early builds inline the shared update only with Select outside it. Empty stub. |
+| tk/tk_draw.c | 1210 → 1215 | – | – | 2 → 2 | – | – | – | – | – | 1 → 1 | – | – | 4.25 | Without v1 the A+D store moves next to TEX1. Two empty stubs. |
+| tk/tk_equip.c | 601 → 625 | – | – | – | – | – | – | – | 8 → 8 | – | – | – | 2.5 | HP and MP confirmation precedes model reload. Keep tail calls. |
+| tk/tk_hdd.c | 90 → 94 | – | – | 1 → 1 | – | – | – | – | – | – | – | – | 1.5 | Registration confirms V5Proc. Uncalled function returns one. |
+| tk/tk_ishop.c | 986 → 1006 | – | – | – | – | – | – | – | 9 → 9 | – | – | – | 5.25 | File 1 holds prices. Its size locates the stock table from file 3. |
+| tk/tk_item.c | 2727 → 2735 | – | – | 6 → 0 | – | – | – | – | 23 → 23 | – | – | – | 10 | Typed target window. MenuPos casts preserve unaligned loads. |
+| tk/tk_kaizou.c | 601 → 648 | – | – | 1 → 1 | – | – | – | – | – | – | 1 → 1 | – | 3.75 | Barrier keeps the result branch. Uncalled function returns one. |
+| tk/tk_limit.c | 788 → 830 | – | – | 1 → 1 | – | – | – | – | 10 → 10 | – | – | – | 2 | Task access reaches beyond V5Proc. Uncalled function returns −1. |
+| tk/tk_main.c | 957 → 965 | – | – | 5 → 5 | – | – | – | – | 3 → 3 | – | – | – | 5.25 | Named command and grid transitions. No callers identify five stubs. |
+| tk/tk_name.c | 955 → 960 | – | – | – | 6 → 0 | – | – | – | – | – | 1 → 2 | – | 3.75 | Keyboard pages follow pointer order. One barrier per build, explained below. |
+| tk/tk_result.c | 1581 → 1594 | – | – | – | 17 → 17 | – | – | – | – | – | 1 → 1 | – | 6.75 | Eight globals only written. Barrier keeps AP subtraction before xori. |
+| tk/tk_save.c | 2757 → 2811 | – | – | 1 → 1 | 2 → 2 | – | – | – | 74 → 74 | 4 → 4 | 1 → 1 | – | 14.5 | Pins keep row and text registers. Stack slot keeps 1120 bytes. Empty stub and unused reset. |
+| tk/tk_summon.c | 1262 → 1296 | – | – | – | – | – | – | – | 8 → 8 | – | – | – | 7 | Growth window uses both byte and word stats through an offset table. |
+| tk/tk_wshop.c | 1297 → 1295 | – | – | – | – | – | – | – | – | – | – | – | 2 | Shares equipment loss flags and shop labels. |
+| tk/tkmenuctrl.c | 1466 → 1493 | – | 7 → 0 | 3 → 2 | 6 → 6 | – | – | – | – | – | – | – | 4.5 | Named backup buffers. Two stubs and three globals only cleared. |
+| to/to_btl_command.c | 1048 → 1057 | – | – | 18 → 18 | – | – | – | – | – | – | – | – | 4.5 | Eighteen constant returns have no known callers or callback slots. |
+| to/to_btl_ctb.c | 565 → 586 | – | – | 7 → 7 | 4 → 4 | – | – | – | – | – | – | – | 3.25 | Removed nine casts. Seven stubs and two globals only cleared. |
+| to/to_btl_hud.c | 1448 → 1493 | – | – | – | 3 → 0 | – | – | – | – | – | – | – | 13 | Signed HP and MP animation counters. Preserve the mixed-width Libra read. |
+| to/to_btl_menu.c | 1001 → 1001 | – | – | 3 → 3 | 9 → 5 | – | – | – | – | – | – | – | 5.75 | Last cost slot aliases reserved MP. Two stubs, an unused setter and write-only data remain. |
+| to/to_btl_target.c | 892 → 909 | – | – | – | – | – | – | – | – | 1 → 1 | – | – | 5.5 | Six releases need a0 to preserve the two cursor loads. |
+| to/to_icon.c | 418 → 427 | – | – | – | – | – | – | – | – | – | 1 → 1 | – | 3 | Barrier keeps the V increment in the delay slot. |
+| to/to_menu.c | 299 → 306 | – | – | 1 → 1 | 2 → 0 | – | – | – | – | – | – | – | 4 | Mode 2 flag follows paired writes. Empty stub. |
+| to/to_menu_data.c | 210 → 210 | – | – | 3 → 1 | – | – | – | – | – | – | – | – | 3 | Named main work area and size getters. Empty stub. |
+| to/to_packet.c | 430 → 431 | – | – | – | – | – | – | – | – | – | 1 → 1 | – | 3 | Four releases swap the item and glyph registers without the barrier. |
+| to/to_prim.c | 313 → 313 | – | – | – | – | – | – | – | – | – | – | 4 → 0 | 2 | Named alpha channels and the hand sprite. |
+| to/to_shape.c | 1706 → 1710 | – | – | 1 → 1 | – | – | – | – | – | – | – | 10 → 0 | 4 | Shared portrait and cursor IDs. Empty stub. Pad table bounds remain as shipped. |
+| to/to_subcmd.c | 624 → 589 | – | – | – | – | – | – | – | 1 → 1 | – | – | – | 4.75 | Four prompts share setup. Moving the style into the helper grows the frame. |
+| to/to_text_packet.c | 616 → 616 | – | – | 1 → 1 | – | – | – | – | – | – | – | – | 2.25 | Single glyph needs the original store order. No caller identifies 0x2edc. |
+| Total | 30581 → 30951 | – | 7 → 0 | 56 → 47 | 49 → 34 | – | – | – | 136 → 136 | 7 → 7 | 7 → 8 | 14 → 0 | 147.75 | |
+
+Menu 15 writes a SaveFile through `MenuSave_McWrite`. Menu 16 reads one
+through `TkMcRead`. The old PC correspondence `TOLoadMenuOpen` pointed
+to the writer. The PS2 names follow the card operations.
+
+In `tk_name.c` the fixed-column path reserves an output register for
+the offset. The variable-column path only needs the plate in memory.
+The two alternatives avoid reading an uninitialized offset. Each build
+still emits one empty asm statement here.
