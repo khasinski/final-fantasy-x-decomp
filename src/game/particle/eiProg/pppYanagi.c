@@ -53,29 +53,29 @@ void prcPacketDataDrawPtr(const void *chain)
     sceDmaSync(h, 0, 0);
 }
 
-void ScreenProjection(Matrix4 *arg0) {
-    float temp_f20;
-    float temp_f20_2;
-    float temp_f21;
-    float temp_f22;
-    float temp_f23;
-    float temp_f24;
-    float temp_f2;
+void ScreenProjection(Matrix4 *projection) {
+    float distance;
+    float twiceDistance;
+    float farZ;
+    float nearZ;
+    float height;
+    float width;
+    float depthRange;
 
-    temp_f20 = ms_screen->f1C;
-    temp_f24 = 512.0f / ms_screen->f10;
-    temp_f23 = 416.0f / ms_screen->f14;
-    temp_f22 = ms_screen->f08;
-    temp_f21 = ms_screen->f0C;
-    sceVu0UnitMatrix(arg0);
-    temp_f2 = temp_f21 - temp_f22;
-    temp_f20_2 = 2.0f * temp_f20;
-    arg0->m[3][3] = 0.0f;
-    arg0->m[2][3] = 1.0f;
-    arg0->m[0][0] = (float) (temp_f20_2 / temp_f24);
-    arg0->m[1][1] = (float) (temp_f20_2 / temp_f23);
-    arg0->m[2][2] = (float) ((temp_f21 + temp_f22) / temp_f2);
-    arg0->m[3][2] = (float) ((temp_f21 * -2.0f * temp_f22) / temp_f2);
+    distance = ms_screen->f1C;
+    width = 512.0f / ms_screen->f10;
+    height = 416.0f / ms_screen->f14;
+    nearZ = ms_screen->f08;
+    farZ = ms_screen->f0C;
+    sceVu0UnitMatrix(projection);
+    depthRange = farZ - nearZ;
+    twiceDistance = 2.0f * distance;
+    projection->m[3][3] = 0.0f;
+    projection->m[2][3] = 1.0f;
+    projection->m[0][0] = (float) (twiceDistance / width);
+    projection->m[1][1] = (float) (twiceDistance / height);
+    projection->m[2][2] = (float) ((farZ + nearZ) / depthRange);
+    projection->m[3][2] = (float) ((farZ * -2.0f * nearZ) / depthRange);
 }
 
 /* Clips the vertices from v on against the matrix set by vu0_clip_begin. f keeps the planes that all vertices so far are
