@@ -6,7 +6,13 @@
 #define TO_BUF_WORK_SIZE     0x200000
 #define TO_BUF_WORK          ((void *)TO_BUF_WORK_ADDR)
 
-/* Fixed work memory of the menus, between the battle overlay and the end of main memory. The original has the
+/* TkMenuStart clears the last 5 MiB. The first 13 blocks of 64 KiB hold the displaced
+ * VRAM contents. The displayed picture follows in 13 strips of 48 KiB (PSMCT24). */
+#define TK_VRAM_BACKUP_ADDR  0x1B00000
+#define TK_FRAME_BACKUP_ADDR 0x1BD0000
+#define TK_WORK_SIZE         0x500000
+
+/* Fixed work memory of the menus, after the saved picture. The original has the
    addresses as numbers in the code; the names are guessed from the use. The include of the type is up to the user.
    TO_BUF_*: integer addresses, see to_menu_data.c. The packet areas belong to TOSetPktBuffAdrs. */
 #define TO_BUF_MAIN_ADDR     0x1C80000 /* area of TOMenuGetMainWorkAdrs */
@@ -20,8 +26,9 @@
 #define MENU_ATEL_WORK       ((u8 *)0x1D34B00)             /* event controller 6, see TOMenuAtelStart */
 #define MENU_ATEL_SCRIPT     ((ScrBlobQ *)0x1D36B00)
 #define MENU_ATEL_TEXT       ((AtelTextEntry *)0x1D3EB00)
-#define MENU_SA_TASK_WORK    ((SaTaskGroup *)0x1D46B00)    /* 0x8000 bytes */
-                                                           /* 0x1D4EB00: returned by func_00245458, no user known */
+#define MENU_SA_TASK_WORK    ((SaTaskGroup *)0x1D46B00)
+#define MENU_SA_TASK_SIZE    0x8000
+#define MENU_SA_TASK_END     0x1D4EB00                     /* returned by func_00245458, no user known */
 #define SYS_TBL_IMPORTANT    ((u16 *)0x1D56B00)            /* ids of the important items, 0x200 entries */
 #define SYS_TBL2             ((u16 *)0x1D56F00)            /* numbers for the rows of SYS_TBL, 0x200 entries */
 #define SYS_TBL              ((MenuListRow *)0x1D57300)    /* list of the open menu, 0x200 rows */

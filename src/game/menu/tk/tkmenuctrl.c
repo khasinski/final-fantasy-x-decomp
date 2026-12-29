@@ -15,12 +15,21 @@
 #include "ffx/menu_aeon.h"
 #include "ffx/op_pad.h"
 #include "ffx/menu_screens.h"
+#include "ffx/menu_layout.h"
+#include "ffx/menu_queue.h"
+#include "ffx/menu_work_addr.h"
+#include "ffx/battle_ids.h"
 
 /* A block of the picture memory that is saved for the time of the menu: 32 lines of 512 pixels */
 enum {
-    BLOCK_BYTES = 0x10000,      /* PSMCT32 */
-    FRAME_BLOCK_BYTES = 0xC000, /* PSMCT24 */
-    BLOCK_WORDS = 0x4000        /* distance in the memory of the GS, in words */
+    BLOCK_LINES = 32,
+    BLOCK_WORDS = BLOCK_LINES * MENU_SCREEN_W, /* distance in GS memory, in 32-bit words */
+    BLOCK_BYTES = 4 * BLOCK_WORDS,             /* PSMCT32 */
+    FRAME_BLOCK_BYTES = 3 * BLOCK_WORDS,       /* PSMCT24 */
+    SCREEN_BLOCKS = MENU_SCREEN_H / BLOCK_LINES,
+    PAUSE_BLOCKS = 7,
+    MENU_VRAM_WORD = 0xBC000,
+    PAUSE_VRAM_WORD = 0x68000 /* also the upload area for a single strip */
 };
 
 extern GsStoreImage g_TkMenuStoreImage;
@@ -38,7 +47,8 @@ void func_00242058(void) {
 
 void MenuMain_StoreVramBlock(void *buffer, int vramWord, int size)
 {
-    sceGsSetDefStoreImage(&g_TkMenuStoreImage, (s16)(vramWord / 64), 8, SCE_GS_PSMCT32, 0, 0, 0x200, (s16)(size / 2048));
+    sceGsSetDefStoreImage(&g_TkMenuStoreImage, vramWord / 64, MENU_SCREEN_W / 64, SCE_GS_PSMCT32,
+                          0, 0, MENU_SCREEN_W, size / (4 * MENU_SCREEN_W));
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecStoreImage(&g_TkMenuStoreImage, buffer);
@@ -47,7 +57,8 @@ void MenuMain_StoreVramBlock(void *buffer, int vramWord, int size)
 
 void MenuMain_LoadVramBlock(void *buffer, int vramWord, int size)
 {
-    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(vramWord / 64), 8, SCE_GS_PSMCT32, 0, 0, 0x200, (s16)(size / 2048));
+    sceGsSetDefLoadImage(&g_TkMenuLoadImage, vramWord / 64, MENU_SCREEN_W / 64, SCE_GS_PSMCT32,
+                         0, 0, MENU_SCREEN_W, size / (4 * MENU_SCREEN_W));
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, buffer);
@@ -56,7 +67,8 @@ void MenuMain_LoadVramBlock(void *buffer, int vramWord, int size)
 
 void MenuMain_StoreFrameBlock(void *buffer, int vramWord, int size)
 {
-    sceGsSetDefStoreImage(&g_TkMenuStoreImage, (s16)(vramWord / 64), 8, SCE_GS_PSMCT24, 0, 0, 0x200, (s16)(size / 0x600));
+    sceGsSetDefStoreImage(&g_TkMenuStoreImage, vramWord / 64, MENU_SCREEN_W / 64, SCE_GS_PSMCT24,
+                          0, 0, MENU_SCREEN_W, size / (3 * MENU_SCREEN_W));
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecStoreImage(&g_TkMenuStoreImage, buffer);
@@ -65,7 +77,8 @@ void MenuMain_StoreFrameBlock(void *buffer, int vramWord, int size)
 
 void MenuMain_LoadFrameBlock(void *buffer, int vramWord, int size)
 {
-    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(vramWord / 64), 8, SCE_GS_PSMCT24, 0, 0, 0x200, (s16)(size / 0x600));
+    sceGsSetDefLoadImage(&g_TkMenuLoadImage, vramWord / 64, MENU_SCREEN_W / 64, SCE_GS_PSMCT24,
+                         0, 0, MENU_SCREEN_W, size / (3 * MENU_SCREEN_W));
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, buffer);
@@ -74,7 +87,7 @@ void MenuMain_LoadFrameBlock(void *buffer, int vramWord, int size)
 
 void MenuMain_LoadPsmt8Image256(void *buffer, int vramWord)
 {
-    sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(vramWord / 64), 4, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
+    sceGsSetDefLoadImage(&g_TkMenuLoadImage, vramWord / 64, 4, SCE_GS_PSMT8, 0, 0, 0x100, 0x100);
     FlushCache(0);
     sceGsSyncPath(0, 0);
     sceGsExecLoadImage(&g_TkMenuLoadImage, buffer);
@@ -1240,25 +1253,25 @@ void TkMenuMainOpenMode(u32 mode, u32 arg)
 
 void MenuMain_SaveVram(void) {
     int i;
-    u8 *src = (u8 *)0x1B00000;
-    int dst = 0xBC000;
+    u8 *backup = (u8 *)TK_VRAM_BACKUP_ADDR;
+    int vramWord = MENU_VRAM_WORD;
 
-    for (i = 0; i < 13; i++) {
-        MenuMain_StoreVramBlock(src, dst, BLOCK_BYTES);
-        src += BLOCK_BYTES;
-        dst += BLOCK_WORDS;
+    for (i = 0; i < SCREEN_BLOCKS; i++) {
+        MenuMain_StoreVramBlock(backup, vramWord, BLOCK_BYTES);
+        backup += BLOCK_BYTES;
+        vramWord += BLOCK_WORDS;
     }
 }
 
 void MenuMain_SaveVram7Blocks(void) {
     int i;
-    u8 *src = (u8 *)0x1B00000;
-    int dst = 0x68000;
+    u8 *backup = (u8 *)TK_VRAM_BACKUP_ADDR;
+    int vramWord = PAUSE_VRAM_WORD;
 
-    for (i = 0; i < 7; i++) {
-        MenuMain_StoreVramBlock(src, dst, BLOCK_BYTES);
-        src += BLOCK_BYTES;
-        dst += BLOCK_WORDS;
+    for (i = 0; i < PAUSE_BLOCKS; i++) {
+        MenuMain_StoreVramBlock(backup, vramWord, BLOCK_BYTES);
+        backup += BLOCK_BYTES;
+        vramWord += BLOCK_WORDS;
     }
 }
 
@@ -1266,14 +1279,15 @@ void MenuMain_SaveFrameBuffer(void)
 {
     SgDispEnv *disp = Sg_GetDBuffDC(&g_TkMenuMainDBuffIndex)->disp;
     int src;
-    u8 *dst = (u8 *)0x1BD0000;
+    u8 *dst = (u8 *)TK_FRAME_BACKUP_ADDR;
     int i;
 
     g_TkMenuMainDBuffIndex &= 1;
     disp += g_TkMenuMainDBuffIndex;
+    /* DISPFB stores the base in pages of 2048 words. */
     src = disp->dispfb.words[0] & 0x1FF;
     src <<= 11;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < SCREEN_BLOCKS; i++) {
         MenuMain_StoreFrameBlock(dst, src, FRAME_BLOCK_BYTES);
         dst += FRAME_BLOCK_BYTES;
         src += BLOCK_WORDS;
@@ -1285,7 +1299,7 @@ extern void TkMn2DrawScreenStrip(int x, int y, int alpha, int gray);
 void TkMn2DrawScreenStrips(int alpha, int gray, int pos, int unused)
 {
     int i;
-    u8 *src = (u8 *)0x1BD0000;
+    u8 *src = (u8 *)TK_FRAME_BACKUP_ADDR;
     int stripY = pos;
     int size = FRAME_BLOCK_BYTES;
 
@@ -1294,15 +1308,16 @@ void TkMn2DrawScreenStrips(int alpha, int gray, int pos, int unused)
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
     sceGsSyncPath(0, 0);
-    for (i = 0; i < 13; i++) {
-        sceGsSetDefLoadImage(&g_TkMenuLoadImage, (s16)(0x68000 / 64), 8, SCE_GS_PSMCT24, 0, 0, 0x200, (s16)(size / 0x600));
+    for (i = 0; i < SCREEN_BLOCKS; i++) {
+        sceGsSetDefLoadImage(&g_TkMenuLoadImage, PAUSE_VRAM_WORD / 64, MENU_SCREEN_W / 64, SCE_GS_PSMCT24,
+                             0, 0, MENU_SCREEN_W, size / (3 * MENU_SCREEN_W));
         FlushCache(0);
         sceGsSyncPath(0, 0);
         sceGsExecLoadImage(&g_TkMenuLoadImage, src);
         sceGsSyncPath(0, 0);
         src += FRAME_BLOCK_BYTES;
         TkMn2DrawScreenStrip(pos, stripY, alpha, gray);
-        stripY += 0x200;
+        stripY += BLOCK_LINES * 16; /* GS coordinates count sixteenths of a pixel. */
         TkMn2DrawKickSyncPacket();
     }
     sceGsSyncPath(0, 0);
@@ -1310,10 +1325,10 @@ void TkMn2DrawScreenStrips(int alpha, int gray, int pos, int unused)
 
 void MenuMain_RestoreVram(void) {
     int i;
-    u8 *src = (u8 *)0x1B00000;
-    int dst = 0xBC000;
+    u8 *src = (u8 *)TK_VRAM_BACKUP_ADDR;
+    int dst = MENU_VRAM_WORD;
 
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < SCREEN_BLOCKS; i++) {
         MenuMain_LoadVramBlock(src, dst, BLOCK_BYTES);
         src += BLOCK_BYTES;
         dst += BLOCK_WORDS;
@@ -1322,10 +1337,10 @@ void MenuMain_RestoreVram(void) {
 
 void MenuMain_RestoreVram7Blocks(void) {
     int i;
-    u8 *src = (u8 *)0x1B00000;
-    int dst = 0x68000;
+    u8 *src = (u8 *)TK_VRAM_BACKUP_ADDR;
+    int dst = PAUSE_VRAM_WORD;
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < PAUSE_BLOCKS; i++) {
         MenuMain_LoadVramBlock(src, dst, BLOCK_BYTES);
         src += BLOCK_BYTES;
         dst += BLOCK_WORDS;
@@ -1664,12 +1679,12 @@ void TkMenuStart(int request)
         return;
     }
     TkMn2InitWork();
-    memset((void *)0x1B00000, 0, 0x500000);
+    memset((void *)TK_VRAM_BACKUP_ADDR, 0, TK_WORK_SIZE);
     TkMn2GetMainPos();
     TkMenuDrawShadeRatioDiff(0);
     TkMenuSetDrawShadeRatioStep(0);
     g_TkMenuMainSaTask = 0;
-    if (sa_task_buff_size_get(2) > 0x7FFF) {
+    if (sa_task_buff_size_get(2) >= MENU_SA_TASK_SIZE) {
         yiAssert(1, g_TkMenuSaTaskOverflowMsg, g_TkMenuStartAssertEmptyMsg);
     }
     g_TkMenuMainSaTask = sa_task_init2(2, MENU_SA_TASK_WORK, 0);
@@ -1697,7 +1712,7 @@ void TkMenuStart(int request)
 void AtelInitTotalMenuHookStub(void) {
 }
 
-u32 func_00245458(void) { return 0x1D4EB00; }
+u32 func_00245458(void) { return MENU_SA_TASK_END; }
 
 u32 TkMenuGetWorkAdrs(void) { return TO_BUF_TK_MENU_ADDR; }
 
