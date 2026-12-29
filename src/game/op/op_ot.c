@@ -55,14 +55,14 @@ void op_packet_add_ot_main(OpChain10 *, int, int, int);
 extern s8 g_OpsInitDrawDone;
 extern u8 g_OpEffectPacketBuf[];
 extern sptr g_OpGlobalPacketBufPtr;
-extern u8 g_OpInitUnitMatrices[];
+extern Matrix4 g_OpInitUnitMatrices[4];
 extern s16 g_OpLoopEndSyncH[3];
 extern DmaChannel *g_OpDmaVif0;
 extern DmaChannel *g_OpDmaVif1;
 extern DmaChannel *g_OpDmaFromSpr;
 extern DmaChannel *g_OpDmaToSpr;
 extern u32 g_OpInitDrawColor;
-extern float g_OpInitOneVec[4];
+extern Vec4 g_OpInitOneVec;
 
 void ops_init_draw_work(void)
 {
@@ -73,27 +73,27 @@ void ops_init_draw_work(void)
     }
     g_OpsInitDrawDone = 1;
     g_OpEffectPacketBufPtr = g_OpEffectPacketBuf;
-    g_OpGlobalPacketBufPtr = 0x01D00000;
-    sceVu0UnitMatrix(g_OpInitUnitMatrices + 0x00);
-    sceVu0UnitMatrix(g_OpInitUnitMatrices + 0x40);
-    sceVu0UnitMatrix(g_OpInitUnitMatrices + 0x80);
-    sceVu0UnitMatrix(g_OpInitUnitMatrices + 0xC0);
+    g_OpGlobalPacketBufPtr = OP_GLOBAL_PACKET_BASE;
+    sceVu0UnitMatrix(&g_OpInitUnitMatrices[0]);
+    sceVu0UnitMatrix(&g_OpInitUnitMatrices[1]);
+    sceVu0UnitMatrix(&g_OpInitUnitMatrices[2]);
+    sceVu0UnitMatrix(&g_OpInitUnitMatrices[3]);
     g_OpLoopEndSyncH[2] = 0;
     g_OpLoopEndSyncH[1] = 0;
     g_OpLoopEndSyncH[0] = 0;
     g_OpOtDrawTime[2] = 0;
     g_OpOtDrawTime[1] = 0;
     g_OpOtDrawTime[0] = 0;
-    g_OpDmaVif0 = sceDmaGetChan(0);
-    g_OpDmaVif1 = sceDmaGetChan(1);
-    g_OpDmaGif = sceDmaGetChan(2);
-    g_OpDmaFromSpr = sceDmaGetChan(8);
-    g_OpDmaToSpr = sceDmaGetChan(9);
+    g_OpDmaVif0 = sceDmaGetChan(DMA_CHAN_VIF0);
+    g_OpDmaVif1 = sceDmaGetChan(DMA_CHAN_VIF1);
+    g_OpDmaGif = sceDmaGetChan(DMA_CHAN_GIF);
+    g_OpDmaFromSpr = sceDmaGetChan(DMA_CHAN_FROM_SPR);
+    g_OpDmaToSpr = sceDmaGetChan(DMA_CHAN_TO_SPR);
     g_OpInitDrawColor = 0x80808080;
-    g_OpInitOneVec[3] = 1.0f;
-    g_OpInitOneVec[2] = 1.0f;
-    g_OpInitOneVec[1] = 1.0f;
-    g_OpInitOneVec[0] = 1.0f;
+    g_OpInitOneVec.w = 1.0f;
+    g_OpInitOneVec.z = 1.0f;
+    g_OpInitOneVec.y = 1.0f;
+    g_OpInitOneVec.x = 1.0f;
     for (i = 0; i < OP_TIMED_CAPACITY; i++) {
         g_OpTimedActiveIds[i] = -1;
         g_OpTimedCallbacks[i].fn = 0;
@@ -112,13 +112,13 @@ static inline void initGsEnvRegisters(GsEnvPacket *packet, const SgDrawEnv *env)
     packet->scissor.ad.reg = GS_REG_SCISSOR_1;
     packet->test.ad.data = SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 2); /* alpha > 0, depth >= */
     packet->test.ad.reg = GS_REG_TEST_1;
-    packet->tex1.ad.data = 0x21; /* fixed level 0, linear when magnified */
+    packet->tex1.ad.data = SCE_GS_SET_TEX1(1, 0, 1, 0, 0, 0, 0); /* fixed level 0, linear when magnified */
     packet->tex1.ad.reg = GS_REG_TEX1_1;
     packet->clamp.ad.reg = GS_REG_CLAMP_1;
-    packet->texa.ad.data = 0x80ULL << 32; /* alpha of 16-bit texels: 0, or 0x80 if their top bit is set */
+    packet->texa.ad.data = SCE_GS_SET_TEXA(0, 0, 0x80);
     packet->texa.ad.reg = GS_REG_TEXA;
     packet->clamp.ad.data = 0;
-    packet->fogcol.ad.data = (u64)g_OpFogParam.color[0] | ((u64)g_OpFogParam.color[1] << 8) | ((u64)g_OpFogParam.color[2] << 16);
+    packet->fogcol.ad.data = SCE_GS_SET_FOGCOL(g_OpFogParam.color[0], g_OpFogParam.color[1], g_OpFogParam.color[2]);
     packet->fogcol.ad.reg = GS_REG_FOGCOL;
 }
 
@@ -135,8 +135,8 @@ void op_gs1_init(SgDBuff *base, int page)
     op_fog_param_set();
     lowWord = 0xFFFFFFFFULL;
     packet = &g_GsEnvInitPacket;
-    packet->gif.ul64[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 9);
-    packet->gif.ul64[1] = 0x00000EEEEEEEEEEEULL; /* A+D; the tag uses nine of them */
+    packet->gif.fields.tag = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 9);
+    packet->gif.fields.registers = GIF_REGS_AD(11); /* A+D; the tag uses nine of them */
     packet->frame.ad.data = env->ad.frame.data;
     packet->frame.ad.reg = GS_REG_FRAME_1;
     zbufData = env->ad.zbuf.data;
@@ -145,8 +145,8 @@ void op_gs1_init(SgDBuff *base, int page)
     initGsEnvRegisters(packet, env);
 
     packet = &g_OpMdGsEnvPacket;
-    packet->gif.ul64[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 9);
-    packet->gif.ul64[1] = 0x00000EEEEEEEEEEEULL; /* A+D; the tag uses nine of them */
+    packet->gif.fields.tag = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 9);
+    packet->gif.fields.registers = GIF_REGS_AD(11); /* A+D; the tag uses nine of them */
     packet->frame.ad.data = env->ad.frame.data;
     packet->frame.ad.reg = GS_REG_FRAME_1;
     zbufData = env->ad.zbuf.data;
@@ -172,29 +172,32 @@ void op_gs1_init_thunk(SgDBuff *base, int page) {
 /* Sends the registers of the first packet at once, in a chain of its own. */
 void op_gs1_transfer(void)
 {
-    u_long128 chain[11];
+    struct {
+        u_long128 dma, gif, frame, zbuf, xyoffset, scissor;
+        u_long128 test, tex1, texa, clamp, fogcol;
+    } chain;
     GsEnvPacket *env = &g_GsEnvInitPacket;
 
-    chain[0] = DMA_TAG_END(10);
-    chain[1] = env->gif.ul128;
-    chain[2] = env->frame.quad;
-    chain[3] = env->zbuf.quad;
-    chain[4] = env->xyoffset.quad;
-    chain[5] = env->scissor.quad;
-    chain[6] = env->test.quad;
-    chain[7] = env->tex1.quad;
-    chain[8] = env->texa.quad;
-    chain[9] = env->clamp.quad;
-    chain[10] = env->fogcol.quad;
+    chain.dma = DMA_TAG_END(10);
+    chain.gif = env->gif.quad;
+    chain.frame = env->frame.quad;
+    chain.zbuf = env->zbuf.quad;
+    chain.xyoffset = env->xyoffset.quad;
+    chain.scissor = env->scissor.quad;
+    chain.test = env->test.quad;
+    chain.tex1 = env->tex1.quad;
+    chain.texa = env->texa.quad;
+    chain.clamp = env->clamp.quad;
+    chain.fogcol = env->fogcol.quad;
     sceGsSyncPath(0, 0);
     FlushCache(0);
-    sceDmaSend(g_OpDmaGif, chain);
+    sceDmaSend(g_OpDmaGif, &chain);
     sceGsSyncPath(0, 0);
 }
 
 void op_random_seed(void)
 {
-    register int seed __asm__("$3") = rand(); /* DEBT(REG): the original copies the result to $3 */
+    register int seed __asm__("$3") = rand(); /* DEBT(REG): VU seed comes from v1, not the return register. */
 
     VU0_RAND_SEED(seed);
 }
@@ -213,7 +216,7 @@ int op_log2_ceil(int n)
 /* One upload of the 16x16 block in the scratchpad: transfer registers inline, pixels by reference. */
 typedef struct OpVramTransfer {
     OpDmaTag count;
-    struct { u64 tag, registers; } gif;
+    GifPacketTag gif;
     union {
         u_long128 quad;
         struct {
@@ -225,6 +228,17 @@ typedef struct OpVramTransfer {
     u_long128 imageTag;
     OpDmaTag reference;
 } OpVramTransfer;
+
+/* sceGsSetDefLoadImage writes six quadwords. The first REF sends
+ * everything up to the image tag. Each block reuses that tag below.
+ * The first REF and final END use just the count field of the same
+ * packet cursor. Separate tag pointers change the loop registers. */
+typedef struct OpVramFill {
+    Qword gif, bitbltbuf, trxpos, trxreg, trxdir, imageTag;
+    Qword reserved[10];
+    OpDmaTag setupRef;
+    OpVramTransfer blocks[8 + 1]; /* last slot holds just DMA_TAG_END */
+} OpVramFill;
 
 /* The fill functions build a chain in the scratchpad and send it once for 32 blocks of VRAM (256 bytes each):
  *   0x000 registers of sceGsSetDefLoadImage, 0x100 REF tag for them, 0x110 eight OpVramTransfer and the END tag,
@@ -239,32 +253,32 @@ void op_vram_clear(s32 block, s32 blockCount)
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
     s32 firstBlock = block;
     u16 destination;
-    Qword *setup;
+    OpVramFill *setup;
     OpVramTransfer *packet;
     u8 *pixels;
     u8 *cpuPixels;
     s32 i;
     s32 j;
     s32 k;
-    register u32 tag __asm__("$4"); /* DEBT(REG): all tag words are built in $4 */
+    register u32 tag __asm__("$4"); /* DEBT(REG): releasing a0 reallocates the tag and block index. */
 
-    setup = (Qword *)op_spr_alloc(FILL_SCRATCH_SIZE);
+    setup = op_spr_alloc(FILL_SCRATCH_SIZE);
     destination = firstBlock;
     sceGsSetDefLoadImage(setup, (s16)destination, 1, SCE_GS_PSMCT32, 0, 0, 16, 16);
     {
-        u32 offset = 0x80000000;
+        u32 offset = DMA_SPR_BIT;
 
-        tag = 0x30000000;
+        tag = DMA_TAG_REF(0);
         offset |= FILL_PIXELS;
-        packet = (OpVramTransfer *)(setup + 16);
+        packet = (OpVramTransfer *)&setup->setupRef;
         pixels = (u8 *)setup + offset;
         tag |= 5;
         /* DEBT(ORDER): the two constants are built interleaved */
         __asm__("" : "+r"(offset), "+r"(tag), "+r"(packet));
     }
     packet->count.tag = tag;
-    __asm__(""); /* DEBT(ORDER) */
-    packet->count.address = (u32)((u8 *)setup - (u8 *)0x80000000);
+    __asm__(""); /* DEBT(ORDER): store the REF tag before computing its scratchpad address. */
+    packet->count.address = (u32)(uptr)setup + DMA_SPR_BIT;
     __asm__(""); /* DEBT(ORDER) */
     cpuPixels = (u8 *)DMA_SCRATCHPAD_CPU(pixels);
     for (k = 0; k < FILL_PIXEL_BYTES; k += 0x10) {
@@ -272,18 +286,18 @@ void op_vram_clear(s32 block, s32 blockCount)
     }
     for (i = 0; i < blockCount / 32; i++) {
         sceGsSyncPath(0, 0);
-        packet = (OpVramTransfer *)(setup + 17);
+        packet = setup->blocks;
         for (j = 0; j < 8; j++) {
             MMI_SQ_ZERO(0, packet);
             tag = DMA_TAG_CNT(4);
             packet->count.tag = tag;
-            packet->buffer.quad = setup[1].ul128;
+            packet->buffer.quad = setup->bitbltbuf.ul128;
             packet->gif.tag = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 2);
-            packet->gif.registers = 0xEEEE; /* A+D */
-            packet->direction = setup[4].ul128;
+            packet->gif.registers = GIF_REGS_AD(4);
+            packet->direction = setup->trxdir.ul128;
             __asm__(""); /* DEBT(ORDER) */
             packet->buffer.bitblt.destination = destination;
-            packet->imageTag = setup[5].ul128;
+            packet->imageTag = setup->imageTag.ul128;
             MMI_SQ_ZERO(0x50, packet);
             tag = DMA_TAG_REF(FILL_PIXEL_BYTES / 16);
             packet->reference.tag = tag;
@@ -309,17 +323,18 @@ void op_vram_clear(s32 block, s32 blockCount)
         MMI_SQ_ZERO(0, packet); \
         (tag) = DMA_TAG_CNT(4); \
         (packet)->count.tag = (tag); \
-        (packet)->buffer.quad = (setup)[1].ul128; \
+        (packet)->buffer.quad = (setup)->bitbltbuf.ul128; \
         (packet)->gif.tag = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 2); \
-        (packet)->gif.registers = 0xEEEE; /* A+D */ \
+        (packet)->gif.registers = GIF_REGS_AD(4); \
     } while (0)
 
 /* Fills blockCount blocks of VRAM from block on with one color; format is a GS pixel format of 24 bits. */
 void op_vram_fill_rgb(s32 block, s32 blockCount, s32 color, s32 format)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
-    Qword *setup = (Qword *)op_spr_alloc(FILL_SCRATCH_SIZE);
+    OpVramFill *setup = op_spr_alloc(FILL_SCRATCH_SIZE);
     OpVramTransfer *packet;
+    OpDmaTag *header;
     u8 *pixels;
     u8 *pixel;
     u8 *end;
@@ -331,17 +346,17 @@ void op_vram_fill_rgb(s32 block, s32 blockCount, s32 color, s32 format)
     {
         /* DEBT(ORDER): the two constants are built interleaved */
         u32 offset;
-        offset = 0x80000000;
-        tag = 0x30000000;
+        offset = DMA_SPR_BIT;
+        tag = DMA_TAG_REF(0);
         offset |= FILL_PIXELS;
-        packet = (OpVramTransfer *)(setup + 16);
+        packet = (OpVramTransfer *)&setup->setupRef;
         pixels = (u8 *)setup + offset;
         tag |= 5;
         __asm__("" : "+r"(offset), "+r"(tag), "+r"(packet)); /* DEBT(ORDER): both constants and packet are complete before the first store */
         packet->count.tag = tag;
         __asm__(""); /* DEBT(ORDER): the tag is stored before the address is computed */
     }
-    packet->count.address = (u8 *)setup - (u8 *)0x80000000;
+    packet->count.address = (u32)(uptr)setup + DMA_SPR_BIT;
     __asm__(""); /* DEBT(ORDER) */
     pixel = (u8 *)DMA_SCRATCHPAD_CPU(pixels);
     red = color;
@@ -363,12 +378,12 @@ void op_vram_fill_rgb(s32 block, s32 blockCount, s32 color, s32 format)
     for (i = 0; i < blockCount / 32; i++) {
         s32 j;
         sceGsSyncPath(0, 0);
-        packet = (OpVramTransfer *)(setup + 17);
+        packet = setup->blocks;
         for (j = 7; j >= 0; j--) {
             OP_IMAGE_HEAD(packet, setup, tag);
-            packet->direction = setup[4].ul128;
+            packet->direction = setup->trxdir.ul128;
             packet->buffer.bitblt.destination = block;
-            packet->imageTag = setup[5].ul128;
+            packet->imageTag = setup->imageTag.ul128;
             DMA_PACKET_TAG(packet, 0x50, reference, tag, DMA_TAG_REF(FILL_PIXEL_BYTES * 3 / 4 / 16)); /* three bytes a pixel */
             packet->reference.address = (u32)(uptr)pixels;
             block += 4;
@@ -382,7 +397,6 @@ void op_vram_fill_rgb(s32 block, s32 blockCount, s32 color, s32 format)
 }
 
 /* Addresses in VRAM, in blocks: the frame buffers of 512x416 pixels are at 0 and OP_FRAME_BLOCKS. */
-#define OP_FRAME_BLOCKS 0xD00
 #define OP_ZBUF_BLOCK 0x2100
 
 void op_zbuf_fill(s32 depth) {
@@ -414,7 +428,7 @@ void op_spr_free(s32);
 /* A chain of one packet that writes one GS register */
 typedef struct OpRegisterPacket {
     u64 dmaTag, dmaPad;
-    struct { u64 tag, registers; } gif;
+    GifPacketTag gif;
     GsAdPacket write;
 } OpRegisterPacket;
 
@@ -424,7 +438,7 @@ void op_texflush(void)
 
     packet->dmaTag = DMA_TAG_END(2);
     packet->gif.tag = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
-    packet->gif.registers = 0xE; /* A+D */
+    packet->gif.registers = GIF_REG_AD;
     packet->write.data = 0;
     packet->write.reg = GS_REG_TEXFLUSH;
     sceGsSyncPath(0, 0);
@@ -531,15 +545,15 @@ static inline int init_ordered_packet(OpChain10 *pkt, int qwc, int prio)
     /* DEBT(REG): Keep the working priority and its scaled offset in v1. */
     register int p __asm__("$3") = prio;
     /* DEBT(REG): The lower clamp updates the incoming priority in a2. */
-    register int r_prio __asm__("$6") = prio;
+    register int clamped __asm__("$6") = prio;
     MMI_SQ_ZERO(0x0, pkt);
     pkt->tag = DMA_TAG_NEXT(qwc - 1);
     /* DEBT(ORDER): Keep both priority copies live until the packet tag has been stored. */
-    __asm__ volatile("" : "+r"(r_prio) : "r"(p));
+    __asm__ volatile("" : "+r"(clamped) : "r"(p));
     if (p <= 0) {
-        r_prio = 0;
+        clamped = 0;
     }
-    p = r_prio;
+    p = clamped;
     return p;
 }
 
@@ -598,8 +612,14 @@ void op_ot_chain_check(void)
             OpDebugPrintf(g_OpOtChainCodeErrMsg);
             OpDebugPrintf(g_OpOtChainOldAddrFmt, previous);
             OpDebugPrintf(g_OpOtChainNowAddrFmt, packet);
-            *(OpChain10 **)0x70003F80 = previous; /* for the crash dump */
-            *(OpChain10 **)0x70003F90 = packet;
+            /* Address the slots independently. Keeping a dump base across
+             * the loop adds a saved register and grows the frame by 16. */
+            {
+                OpChain10 **oldSlot = &OP_SPR_DUMP->previous;
+                OpChain10 **badSlot = &OP_SPR_DUMP->packet;
+                *oldSlot = previous;
+                *badSlot = packet;
+            }
 #ifdef FFX_TARGET_JP
             *(volatile s32 *)0 = 0;
 #else

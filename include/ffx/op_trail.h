@@ -44,6 +44,7 @@ enum { OP_SCRATCH_DEPTH = 32 };
 /* Fixed scratchpad slots inspected after a failed allocation or a bad OT link.
  * The dump lives in the same 16 KiB as the normal allocator. */
 enum {
+    OP_GLOBAL_PACKET_BASE = 0x01D00000,
     OP_SPR_BASE = 0x70000000,
     OP_SPR_END = OP_SPR_BASE + 0x4000
 };

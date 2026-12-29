@@ -17,7 +17,10 @@ typedef union {
 /* The two packets use the same GS context with different Z write masks. */
 typedef struct {
     OpChain10 dma;
-    Qword gif;
+    union {
+        GifPacketTag fields;
+        u_long128 quad;
+    } gif;
     GsEnvEntry frame;
     GsEnvEntry zbuf;
     GsEnvEntry xyoffset;

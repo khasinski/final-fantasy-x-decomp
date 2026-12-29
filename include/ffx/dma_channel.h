@@ -80,8 +80,9 @@ typedef struct DmaRegisterMap {
     } while (0)
 
 /* MADR and TADR select scratchpad memory with bit 31. */
-#define DMA_SCRATCHPAD_ADDR(packet) ((u32)(uptr)(packet) | 0x80000000U)
-#define DMA_SCRATCHPAD_CHAIN(packet) ((const void *)((uptr)(packet) | 0x80000000U))
+#define DMA_SPR_BIT 0x80000000U
+#define DMA_SCRATCHPAD_ADDR(packet) ((u32)(uptr)(packet) | DMA_SPR_BIT)
+#define DMA_SCRATCHPAD_CHAIN(packet) ((const void *)((uptr)(packet) | DMA_SPR_BIT))
 
 /* The top four bits of an EE address choose the cached, uncached or scratchpad view of the memory. DMA addresses
  * leave them out. DMA_SCRATCHPAD_CPU turns a scratchpad DMA address back into the pointer it was made from.

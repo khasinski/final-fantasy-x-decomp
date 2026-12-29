@@ -62,6 +62,7 @@
 #define GIF_REG_TEX0_1 6ULL
 #define GIF_REG_AD     14ULL
 #define GIF_REG_NOP    15ULL
+#define GIF_REGS_AD(n) (0xEEEEEEEEEEEEEEEEULL >> (64 - 4 * (n)))
 #define GIF_REGS2(a, b) ((a) | ((b) << 4))
 #define GIF_REGS3(a, b, c) (GIF_REGS2(a, b) | ((c) << 8))
 #define GIF_REGS4(a, b, c, d) (GIF_REGS2(a, b) | (GIF_REGS2(c, d) << 8))

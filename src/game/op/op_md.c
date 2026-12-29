@@ -65,7 +65,6 @@ enum {
 #define MODEL_AD_TAG(nreg) SCE_GIF_SET_TAG(1, 1, 0, 0, 0, nreg)
 
 /* Register lists of the tags, first register in the low nibble: 1 RGBAQ, 2 ST, 4 XYZF2, 0xE A+D */
-#define GIF_REGS_AD(n) (0xEEEEEEEEEEEEEEEEULL >> (64 - 4 * (n)))
 #define MODEL_REGS_VERTEX 0x41ULL
 #define MODEL_REGS_TRI 0x414141ULL
 #define MODEL_REGS_QUAD 0x41414141ULL
