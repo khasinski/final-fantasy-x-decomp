@@ -4,6 +4,7 @@
  * and start screen color, shake and blur. They also play the sounds and vibration of the effect's resource file. The
  * first functions are waiting steps for rcef tasks. */
 #include "common.h"
+#include "ffx/oef2.h"
 #include "ffx/oef2_sound.h"
 #include "ffx/model_draw.h"
 #include "ffx/yi_scene_ext.h"
@@ -21,9 +22,15 @@ void MsEffectReady(int id, int flag);
 void MsSetMove(int id, int mode, int targetId, float initialSpeed, int frames, int accelRatio, int brakeRatio,
                float targetOffset, float offset14C, float heightScale, float verticalAccel);
 int MsSetChrPos(int id, float *pos);
-struct Oef2Hdr;
-void *op_oef2_a_get(struct Oef2Hdr *base, int b, int c);
 extern s32 g_RcefMainCaster;
+
+enum {
+    RCEF_CUE_MASK = 0x800, /* matches resources selected by rcefMainInit */
+    RCEF_VIBRATE_SLOT = 7,
+    RCEF_CHR_IMAGE_BASE = 0x3C00,
+    RCEF_CHR_CLUT_BASE = 0x2EE0,
+    RCEF_LIGHT_UNITY = 0x80
+};
 
 void rcefTaskWaitOnlyTaskSeq(W3Task *t)
 {
@@ -77,16 +84,27 @@ void rcefTaskWaitEffectFlagSeq(W3Task *t)
 
 void rcefTaskWaitSoundCueSeq(W3Task *t)
 {
-    if (op_oef2_sound_cue_check(0x800) == 0) {
+    if (op_oef2_sound_cue_check(RCEF_CUE_MASK) == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
+
+/* Effect-owned copy of a character's model packets and draw state. */
+typedef struct RcefChrDraw {
+    s32 w00;
+    Chr *chr;
+    MdcHdr *models;
+    u8 pad0C[4];
+    OpMdDrawBlock draw;
+    Matrix4 projected;     /* 0x80 */
+    Matrix4 root;          /* 0xC0 */
+} RcefChrDraw;
 
 void *rcefChrAlloc(void)
 {
     void *obj;
 
-    obj = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, 0x100);
+    obj = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, sizeof(RcefChrDraw));
     rcefChrInit(obj);
     return obj;
 }
@@ -97,86 +115,82 @@ void rcefChrDelete(void *obj)
     pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, obj);
 }
 
-typedef struct RcefObj100 {
-    s32 w00;
-    Chr *chr;
-    MdcHdr *buf;
-    u8 pad0C[4];
-    OpMdDrawBlock draw;
-    float m80[16];
-    float mC0[16];
-} RcefObj100;
-
 void rcefChrInit(void *work)
 {
-    RcefObj100 *obj = work;
+    RcefChrDraw *obj = work;
     OpMdDrawReq *sub = &obj->draw.request;
 
     obj->w00 = 0;
     obj->chr = 0;
-    obj->buf = 0;
+    obj->models = 0;
     memset(&obj->draw, 0, sizeof(obj->draw));
     sub->flags = 0x1C;
     sub->workBuffer = g_SgPacketPtr;
     *(u8 *)&sub->drawId = 0x44;
-    sub->color.channel[3] = 0x80;
-    sub->color.channel[2] = 0x80;
-    sub->color.channel[1] = 0x80;
-    sub->color.channel[0] = 0x80;
-    sub->matrix = obj->m80;
+    sub->color.channel[3] = RCEF_LIGHT_UNITY;
+    sub->color.channel[2] = RCEF_LIGHT_UNITY;
+    sub->color.channel[1] = RCEF_LIGHT_UNITY;
+    sub->color.channel[0] = RCEF_LIGHT_UNITY;
+    sub->matrix = &obj->projected;
     sub->lightColors = Sg_GetLightColorMatrix();
     sub->lightPositions = Sg_GetLightDirMatrix();
-    sub->localMatrix = obj->mC0;
-    sub->lightLevel = 0x80;
-    sub->baseLevel = 0x80;
-    sceVu0UnitMatrix(obj->m80);
-    sceVu0UnitMatrix(obj->mC0);
+    sub->localMatrix = &obj->root;
+    sub->lightLevel = RCEF_LIGHT_UNITY;
+    sub->baseLevel = RCEF_LIGHT_UNITY;
+    sceVu0UnitMatrix(&obj->projected);
+    sceVu0UnitMatrix(&obj->root);
 }
 
 void rcefChrFini(void *work) {
-    RcefObj100 *obj = work;
-    void *buf;
+    RcefChrDraw *obj = work;
+    MdcHdr *models;
 
     Ch_TextureSetImageBase(obj->chr, -1, -1);
     Ch_TextureSetClutBase(obj->chr, -1, -1);
     Ch_DrawEnEffect(obj->chr, 0);
-    buf = obj->buf;
-    if (buf != 0) {
-        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, buf);
-        obj->buf = 0;
+    models = obj->models;
+    if (models != 0) {
+        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, models);
+        obj->models = 0;
     }
 }
 
 int op_mdc_size_get(Chr *chr, int mode, int skipHidden);
 
-void rcefChrNew(RcefObj100 *o, int id, int mode, int skipHidden)
+void rcefChrNew(RcefChrDraw *o, int id, int mode, int skipHidden)
 {
     int size;
 
     o->chr = rcefGetChrHandle(id);
     size = op_mdc_size_get(o->chr, mode, skipHidden);
-    o->buf = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, size);
-    Ch_TextureSetImageBase(o->chr, -1, 0x3C00);
-    Ch_TextureSetClutBase(o->chr, -1, 0x2EE0);
+    o->models = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, size);
+    Ch_TextureSetImageBase(o->chr, -1, RCEF_CHR_IMAGE_BASE);
+    Ch_TextureSetClutBase(o->chr, -1, RCEF_CHR_CLUT_BASE);
     if (skipHidden == 0) {
-        op_mdc_all_make(o->buf, o->chr, mode, g_SgPacketPtr);
+        op_mdc_all_make(o->models, o->chr, mode, g_SgPacketPtr);
     } else {
-        op_mdc_all_make_delhide(o->buf, o->chr, mode, g_SgPacketPtr);
+        op_mdc_all_make_delhide(o->models, o->chr, mode, g_SgPacketPtr);
     }
-    Ch_GetRootGlobalMatrix(o->chr, o->mC0);
+    Ch_GetRootGlobalMatrix(o->chr, o->root.flat);
     Ch_DrawEnEffect(o->chr, 1);
 }
 
-void rcefChrDraw(RcefObj100 *obj) {
-    float *mC0 = obj->mC0;
-    float *m80 = obj->m80;
+void rcefChrDraw(RcefChrDraw *obj) {
+    Matrix4 *root = &obj->root;
+    Matrix4 *projected = &obj->projected;
 
-    sceVu0MulMatrix(m80, ms_camera_matrix, mC0);
-    sceVu0MulMatrix(m80, g_ScreenMatrix, m80);
+    sceVu0MulMatrix(projected, ms_camera_matrix, root);
+    sceVu0MulMatrix(projected, g_ScreenMatrix, projected);
     Ch_TextureLoadImage(obj->chr, -1);
     Ch_TextureLoadClut(obj->chr, -1);
-    op1_mdc_draw(obj->buf, &obj->draw.request, mC0, 0, 0);
+    op1_mdc_draw(obj->models, &obj->draw.request, root->flat, 0, 0);
 }
+
+enum {
+    RCEF_TARGET_SLOTS = 16,
+    RCEF_TARGET_ALIGNED = 1,
+    RCEF_TARGET_DONE = 2
+};
 
 typedef struct RcefTarget {
     u16 flags;
@@ -190,7 +204,7 @@ typedef struct RcefTarget {
 } RcefTarget;
 
 typedef struct RcefTargetGroup {
-    RcefTarget slots[16];
+    RcefTarget slots[RCEF_TARGET_SLOTS];
     s16 count;
     s16 init_timer;
     float originAngle;
@@ -220,8 +234,8 @@ void rcefSetTargets(int casterAnchor, int casterUseOptPos, int targetAnchor, int
     memset(&g_RcefTargetGroup, 0, sizeof(g_RcefTargetGroup));
     cb = &g_RcefMainCtx;
     g_RcefTargetGroup.count = cb->target_count;
-    if (g_RcefTargetGroup.count > 16) {
-        g_RcefTargetGroup.count = 16;
+    if (g_RcefTargetGroup.count > RCEF_TARGET_SLOTS) {
+        g_RcefTargetGroup.count = RCEF_TARGET_SLOTS;
     }
     g_RcefTargetGroup.originAngle = rcefDirToAngle(rcefGetChrDir(cb->caster));
     {
@@ -260,7 +274,6 @@ void rcefSetTargets(int casterAnchor, int casterUseOptPos, int targetAnchor, int
         float one = 1.0f;
         float cnt = (float)w->count;
         float *center = w->center;
-        int ki;
         float inv;
         inv = one / cnt;
         vu0_scale_xyz_vf31(center, inv);
@@ -276,26 +289,27 @@ void rcefTargetUpdateAngle(float angle)
     rcefAngleToDir(&direction, angle);
     slot = g_RcefTargetGroup.slots;
     for (; i < g_RcefTargetGroup.count; i++, slot++) {
-        if (!(slot->flags & 1)) {
+        if (!(slot->flags & RCEF_TARGET_ALIGNED)) {
             double delta = acosf(rcVec3fDot(&direction, &slot->direction));
             if (delta < 0.0) {
                 delta = 0.0 - delta;
             }
+            /* The first pass within five degrees starts the delay. */
             if (delta < 0.0872664600610733) {
-                slot->flags |= 1;
+                slot->flags |= RCEF_TARGET_ALIGNED;
                 slot->timer = g_RcefTargetGroup.init_timer;
             }
         }
-        if ((slot->flags & 1) && !(slot->flags & 2)) {
+        if ((slot->flags & RCEF_TARGET_ALIGNED) && !(slot->flags & RCEF_TARGET_DONE)) {
             if (slot->timer == 0 || --slot->timer == 0) {
-                slot->flags |= 2;
+                slot->flags |= RCEF_TARGET_DONE;
             }
         }
     }
 }
 
 s32 rcefTargetIsDone(s32 index) {
-    int ready = g_RcefTargetGroup.slots[index].flags & 2;
+    int ready = g_RcefTargetGroup.slots[index].flags & RCEF_TARGET_DONE;
     return ready != 0;
 }
 
@@ -1007,24 +1021,24 @@ void rcefCalcRotMatrix(float *m, float *rot)
 }
 
 void rcefPlaySe(s32 id) {
-    Oef2SoundCue *se = op_oef2_a_get(g_RcefMainCtx.res, 6, id);
+    Oef2SoundCue *se = op_oef2_a_get(g_RcefMainCtx.res, OEF2_TABLE_SOUNDS, id);
 
     op_oef2_sep_number_get(se);
-    op_oef2_se_on(se, 0x40, 0x100);
+    op_oef2_se_on(se, CUE_PAN_CENTER, CUE_VOLUME_UNITY);
 }
 
 void rcefPlayStream(s32 id, s32 cue) {
-    op_oef2_stream_cue(op_oef2_a_get(g_RcefMainCtx.res, 6, id), cue, 0x800);
+    op_oef2_stream_cue(op_oef2_a_get(g_RcefMainCtx.res, OEF2_TABLE_SOUNDS, id), cue, RCEF_CUE_MASK);
 }
 
 void rcefPlaySeIfCueIdle(s32 id) {
-    if (op_oef2_sound_cue_check(0x800) == 0) {
-        op_oef2_se_on(op_oef2_a_get(g_RcefMainCtx.res, 6, id), 0x40, 0x100);
+    if (op_oef2_sound_cue_check(RCEF_CUE_MASK) == 0) {
+        op_oef2_se_on(op_oef2_a_get(g_RcefMainCtx.res, OEF2_TABLE_SOUNDS, id), CUE_PAN_CENTER, CUE_VOLUME_UNITY);
     }
 }
 
 void rcefSetVibrate(s32 id, s32 effect) {
-    TkSetVibrateStream(7, effect, op_oef2_a_get(g_RcefMainCtx.res, 5, id));
+    TkSetVibrateStream(RCEF_VIBRATE_SLOT, effect, op_oef2_a_get(g_RcefMainCtx.res, OEF2_TABLE_VIBRATIONS, id));
 }
 
 #ifndef FFX_PARTIAL_EE
