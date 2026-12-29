@@ -7,11 +7,11 @@ typedef struct {
     float val;
 } EgoBgAmbFadeArg;
 
-void EgoBgAmb_start_fade(EgoBgAmbFadeArg *a0)
+void EgoBgAmb_start_fade(EgoBgAmbFadeArg *args)
 {
-    EgoBgAmb *obj = a0->obj;
-    obj->step = a0->val;
-    if (a0->flag != 0) {
+    EgoBgAmb *obj = args->obj;
+    obj->step = args->val;
+    if (args->flag != 0) {
         obj->smooth = 1;
     } else {
         obj->smooth = 0;

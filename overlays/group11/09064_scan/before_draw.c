@@ -9,7 +9,7 @@ extern u8 g_scan_blur_tt_scene[];
 extern int timed_effect_ring_update(void *);
 extern void op_oef2_tex_clut_cue_trans(int);
 
-void scan_before_wot_draw_cb(void *arg0, void *arg1) {
+void scan_before_wot_draw_cb(void *first, void *second) {
     g_pppPacketPtr = g_ppp_packet_buf;
     sceGsSyncPath(0, 0);
     Sg_SetFocus(0, 0);

@@ -66,16 +66,16 @@ void thors_hammer_arcs_task(EgoTaskCall *call)
     thors_hammer_arcs_step(call, arcs);
 }
 
-void thors_hammer_arcs_start(IxionArcs *a0, EgoThCst *a1, EgoThCst *a2, EgoThTgt *a3, EgoThTgt *t0, ParticleTracker *t1)
+void thors_hammer_arcs_start(IxionArcs *arcs, EgoThCst *mainArc, EgoThCst *extraArcs, EgoThTgt *first, EgoThTgt *second, ParticleTracker *tracker)
 {
-    ego_task_init(&a0->task, thors_hammer_arcs_task, a0);
-    ego_task_push_back(&g_task_tag, &a0->task);
+    ego_task_init(&arcs->task, thors_hammer_arcs_task, arcs);
+    ego_task_push_back(&g_task_tag, &arcs->task);
 
-    a0->first = a3;
-    a0->second = t0;
-    a0->mainArc = a1;
-    a0->extraArcs = a2;
-    a0->tracker = t1;
-    a0->frames = 0;
-    a0->state = 0;
+    arcs->first = first;
+    arcs->second = second;
+    arcs->mainArc = mainArc;
+    arcs->extraArcs = extraArcs;
+    arcs->tracker = tracker;
+    arcs->frames = 0;
+    arcs->state = 0;
 }

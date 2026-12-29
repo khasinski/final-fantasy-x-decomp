@@ -14,7 +14,7 @@ extern int g_effect_id;
 
 extern void ego_sync_camera_and_pause(void);
 extern void MsEffectTerminate(int);
-void ixion_summon_update(void *arg0, void *arg1)
+void ixion_summon_update(void *first, void *second)
 {
     u32 empty;
 

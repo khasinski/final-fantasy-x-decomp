@@ -26,8 +26,8 @@ extern u8 *g_ppp_packet_buf;
 extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
-void heavenly_strike_main_task(P8Task *a0);
-void heavenly_strike_fall_cb(P8PObj *a0);
+void heavenly_strike_main_task(P8Task *task);
+void heavenly_strike_fall_cb(P8PObj *particle);
 
 int heavenly_strike_scene_init(void)
 {
@@ -136,7 +136,7 @@ int heavenly_strike_scene_init(void)
     return 0;
 }
 
-void heavenly_strike_main_task(P8Task *a0)
+void heavenly_strike_main_task(P8Task *task)
 {
     if (g_vibrate_delay_frames > 0) {
         if (--g_vibrate_delay_frames == 0) {
@@ -144,19 +144,19 @@ void heavenly_strike_main_task(P8Task *a0)
         }
     }
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1) {
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 
-void heavenly_strike_fall_cb(P8PObj *a0)
+void heavenly_strike_fall_cb(P8PObj *particle)
 {
-    if (a0->frame < 16) {
-        a0->trans.v.y += 9.375f;
-    } else if (a0->frame < 18) {
-        float d = (float)a0->frame / 18.0f;
-        a0->trans.v.y += d + d;
+    if (particle->frame < 16) {
+        particle->trans.v.y += 9.375f;
+    } else if (particle->frame < 18) {
+        float d = (float)particle->frame / 18.0f;
+        particle->trans.v.y += d + d;
     } else {
-        a0->on_tick = 0;
+        particle->on_tick = 0;
     }
 }

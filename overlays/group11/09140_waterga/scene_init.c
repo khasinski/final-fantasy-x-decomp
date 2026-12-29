@@ -22,39 +22,39 @@ extern EgoPartRes *g_particle_cfg;
 
 extern int ego_chr_is_flying(int);
 
-void waterga_start(ElementalSpell *arg0)
+void waterga_start(ElementalSpell *spell)
 {
     enum { POSITION, SCALE };
 
-    ego_task_init(&arg0->task, ego_multi_hit_strike_damage_fade_task_095s, arg0);
-    ego_task_push_back(&g_task_tag, &arg0->task);
+    ego_task_init(&spell->task, ego_multi_hit_strike_damage_fade_task_095s, spell);
+    ego_task_push_back(&g_task_tag, &spell->task);
 
-    arg0->elapsed = 0.0f;
-    arg0->state = 0;
+    spell->elapsed = 0.0f;
+    spell->state = 0;
 
     ego_chr_init(&g_target_ego_chr, &g_scene_root, g_target_ids, 0);
 
-    ego_vec_init(&arg0->vectors[POSITION], &g_scene_root);
-    ego_vec_init(&arg0->vectors[SCALE], &g_scene_root);
-    arg0->vectors[SCALE].v.x = 1.0f;
-    arg0->vectors[SCALE].v.y = 1.0f;
-    arg0->vectors[SCALE].v.z = 1.0f;
-    arg0->vectors[SCALE].v.w = 1.0f;
-    ego_std_mat_init(&arg0->transform, &g_scene_root, &g_root_mat, &arg0->vectors[POSITION], &g_target_ang, &arg0->vectors[SCALE]);
+    ego_vec_init(&spell->vectors[POSITION], &g_scene_root);
+    ego_vec_init(&spell->vectors[SCALE], &g_scene_root);
+    spell->vectors[SCALE].v.x = 1.0f;
+    spell->vectors[SCALE].v.y = 1.0f;
+    spell->vectors[SCALE].v.z = 1.0f;
+    spell->vectors[SCALE].v.w = 1.0f;
+    ego_std_mat_init(&spell->transform, &g_scene_root, &g_root_mat, &spell->vectors[POSITION], &g_target_ang, &spell->vectors[SCALE]);
 
     if (ego_chr_is_flying(g_target_ids) != 0) {
-        ego_chr_get_optpos17_grounded(&g_target_ego_chr, &arg0->vectors[POSITION].v, 0);
-        ego_part_init(&arg0->particle, &g_effect_root, &arg0->transform, g_particle_cfg, &g_particle_heap_mgr, 1);
+        ego_chr_get_optpos17_grounded(&g_target_ego_chr, &spell->vectors[POSITION].v, 0);
+        ego_part_init(&spell->particle, &g_effect_root, &spell->transform, g_particle_cfg, &g_particle_heap_mgr, 1);
     } else {
-        ego_chr_get_optpos17_grounded(&g_target_ego_chr, &arg0->vectors[POSITION].v, 1);
-        arg0->vectors[POSITION].v.y -= 0.2f;
-        ego_part_init(&arg0->particle, &g_effect_root, &arg0->transform, g_particle_cfg, &g_particle_heap_mgr, 0);
+        ego_chr_get_optpos17_grounded(&g_target_ego_chr, &spell->vectors[POSITION].v, 1);
+        spell->vectors[POSITION].v.y -= 0.2f;
+        ego_part_init(&spell->particle, &g_effect_root, &spell->transform, g_particle_cfg, &g_particle_heap_mgr, 0);
     }
 
-    ego_se_init(&g_scene_ses[0], &g_scene_root, &arg0->transform, &g_root_pos, g_effect_oef2, 0);
+    ego_se_init(&g_scene_ses[0], &g_scene_root, &spell->transform, &g_root_pos, g_effect_oef2, 0);
     ego_se_start(&g_scene_ses[0], 0);
 
-    ego_se_init(&g_scene_ses[1], &g_scene_root, &arg0->transform, &g_root_pos, g_effect_oef2, 1);
+    ego_se_init(&g_scene_ses[1], &g_scene_root, &spell->transform, &g_root_pos, g_effect_oef2, 1);
     ego_se_start(&g_scene_ses[1], 0);
 
     ego_bg_val_init(&g_bg_light, &g_effect_root);

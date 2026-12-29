@@ -5,16 +5,16 @@
 extern SCENE_TYPE *SCENE;
 extern MdcHdr *MODEL;
 
-void yiSetBackColor(void *a0);
-struct Chr *GET_CHARACTER(int a0);
-void SET_RANGE(int a0, int a1, int a2);
+void yiSetBackColor(void *rgba);
+struct Chr *GET_CHARACTER(int idx);
+void SET_RANGE(int idx, int imageBase, int clutBase);
 void *Sg_PacketGetPtr(void);
-void Ch_TextureLoadImage(struct Chr *a0, int a1);
-void Ch_TextureLoadClut(void *a0, int a1);
-void GET_MATRICES(void *a0, void *a1);
-void sceVu0MulMatrix(void *a0, void *a1, void *a2);
-int sceGsSyncPath(int a0, int a1);
-void op_oef2_tex_clut_ovl_trans(u32 a0);
+void Ch_TextureLoadImage(struct Chr *chr, int index);
+void Ch_TextureLoadClut(void *chr, int index);
+void GET_MATRICES(void *screen, void *camera);
+void sceVu0MulMatrix(void *dst, void *lhs, void *rhs);
+int sceGsSyncPath(int mode, int timeout);
+void op_oef2_tex_clut_ovl_trans(u32 mask);
 void INIT_RESOURCE(ModelTrail *, TrailRes *);
 
 void UPDATE_COLOR(ModelColorFade *fade)

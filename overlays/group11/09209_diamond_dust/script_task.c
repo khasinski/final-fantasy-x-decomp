@@ -10,7 +10,7 @@ extern P8Motion g_caster_motion_seq;
 
 extern void diamond_dust_scene_cleanup(void);
 
-void diamond_dust_script_task(P8Task *a0)
+void diamond_dust_script_task(P8Task *task)
 {
     DiamondDustScene *scene = g_scene_work;
     int r;
@@ -23,6 +23,6 @@ void diamond_dust_script_task(P8Task *a0)
     } else {
         scene->done = 1;
         diamond_dust_scene_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

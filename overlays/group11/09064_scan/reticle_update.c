@@ -25,13 +25,13 @@ static __inline__ void set_offset(float *vec, const float *z_offset, u16 alpha, 
     vec[2] = z;
 }
 
-s32 scan_reticle_part_update(Slot80 *a0)
+s32 scan_reticle_part_update(Slot80 *part)
 {
     float m00[4][4];
     float m40[4][4];
     float m80[4][4];
     float vC0[4];
-    int idx = a0 - g_scan_parts;
+    int idx = part - g_scan_parts;
 
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
@@ -45,12 +45,12 @@ s32 scan_reticle_part_update(Slot80 *a0)
     sceVu0MulMatrix(m00, m00, m80);
 
     if (idx == 0) {
-        set_offset(vC0, &g_reticle_part0_z, 0x800, a0);
+        set_offset(vC0, &g_reticle_part0_z, 0x800, part);
     } else if (idx == 1) {
         if (g_scan_reticle_tt_scene >= 116) {
             g_reticle_part1_z -= g_reticle_part1_z_speed;
             g_reticle_part1_z_speed += 1.0f;
-            a0->scale[3] = (u16)((float)a0->scale[3] * 0.800000012f);
+            part->scale[3] = (u16)((float)part->scale[3] * 0.800000012f);
         }
         vC0[0] = 0.0f;
         vC0[1] = 0.0f;
@@ -68,9 +68,9 @@ s32 scan_reticle_part_update(Slot80 *a0)
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
 
     SelectParticleHeap(&g_particle_heap_mgr);
-    if (_pppRunPart(a0, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(part, PARTICLE_STEP_CALLBACKS) != 0) {
         SelectParticleHeap(&g_particle_heap_mgr);
-        _pppAllFreePObject(a0);
+        _pppAllFreePObject(part);
         return 0;
     }
     return 1;

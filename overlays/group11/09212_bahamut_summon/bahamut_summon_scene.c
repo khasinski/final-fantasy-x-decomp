@@ -38,7 +38,7 @@ void bahamut_summon_build_mdc_model(void);
 void effect_target_set_shadow(s32, s32);
 void effect_set_map_render(s32);
 
-void bahamut_summon_script_task(P8Task *a0);
+void bahamut_summon_script_task(P8Task *task);
 void bahamut_summon_particles_task(P8Task *);
 void bahamut_summon_work_init(void);
 void bahamut_summon_camera_init(void);
@@ -75,7 +75,7 @@ s32 bahamut_summon_scene_init(void)
     return 0;
 }
 
-void bahamut_summon_script_task(P8Task *a0)
+void bahamut_summon_script_task(P8Task *task)
 {
     BahamutSummonWork *w = g_scene_work;
     s32 ret;
@@ -91,7 +91,7 @@ void bahamut_summon_script_task(P8Task *a0)
     } else {
         w->finished = 1;
         bahamut_summon_scene_cleanup();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }
 
@@ -170,13 +170,13 @@ void bahamut_summon_scene_cleanup(void)
     effect_set_map_render(1);
 }
 
-void bahamut_summon_back_color_lerp_start(void *a0, s32 a1)
+void bahamut_summon_back_color_lerp_start(void *color, s32 frames)
 {
     BahamutSummonWork *w = g_scene_work;
     s32 *f = &w->backColorCur.s.r;
 
     copy_vec(&w->backColorStart, f);
-    copy_vec(&w->backColorEnd, a0);
-    f[0x34 / 4] = a1;
-    f[0x30 / 4] = a1;
+    copy_vec(&w->backColorEnd, color);
+    f[0x34 / 4] = frames;
+    f[0x30 / 4] = frames;
 }

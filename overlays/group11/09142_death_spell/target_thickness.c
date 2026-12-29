@@ -4,10 +4,10 @@
 extern s32 MsGetChrModelID(s32);
 extern float Ch_GetThicknessBtl(void *);
 
-float death_get_target_thickness(s32 a0)
+float death_get_target_thickness(s32 chr_id)
 {
-    s32 id = MsGetChrModelID(a0);
-    void *p = MsGetChrHandle(a0);
+    s32 id = MsGetChrModelID(chr_id);
+    void *p = MsGetChrHandle(chr_id);
     float ret;
 
     switch (id) {

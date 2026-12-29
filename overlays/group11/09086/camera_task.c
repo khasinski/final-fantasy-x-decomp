@@ -18,18 +18,18 @@ static __inline__ void call_EgoThTgt_clear_active(BlurNode *obj) {
     EgoThTgt_clear_active(&m);
 }
 
-void anima_summon_event_camera_task(EgoTaskCall *arg0) {
-    AnimaEventCamera *s5 = arg0->context;
-    float t18;
-    float t1C;
-    u32 cnt;
+void anima_summon_event_camera_task(EgoTaskCall *call) {
+    AnimaEventCamera *camera = call->context;
+    float elapsed;
+    float phaseTime;
+    u32 frames;
 
-    t18 = s5->elapsed + (1.0f / 30.0f);
-    t1C = s5->phaseTime + (1.0f / 30.0f);
-    cnt = s5->frames + 1;
-    s5->elapsed = t18;
-    s5->phaseTime = t1C;
-    s5->frames = cnt;
+    elapsed = camera->elapsed + (1.0f / 30.0f);
+    phaseTime = camera->phaseTime + (1.0f / 30.0f);
+    frames = camera->frames + 1;
+    camera->elapsed = elapsed;
+    camera->phaseTime = phaseTime;
+    camera->frames = frames;
 
     switch (g_camera_state) {
         case 0:
@@ -48,26 +48,26 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
                 ego_bg_val_start_fade(&g_bg_light, 0, 0.02f);
             }
             g_camera_state++;
-            s5->frames = 0;
+            camera->frames = 0;
             break;
 
         case 1:
-            if (cnt >= 0x28) {
+            if (frames >= 0x28) {
                 g_camera_state = 2;
             }
             break;
 
         case 2:
-            s5->targetOffset.v.y -= 4.0f;
+            camera->targetOffset.v.y -= 4.0f;
             break;
 
         case 90:
-            s5->targetOffset.v.x = 0.0f;
-            s5->targetOffset.v.y = 90000.0f;
-            s5->targetOffset.v.z = 0.0f;
-            s5->eyeOffset.v.x = 0.0f;
-            s5->eyeOffset.v.y = -500.0f;
-            s5->eyeOffset.v.z = -35.0f;
+            camera->targetOffset.v.x = 0.0f;
+            camera->targetOffset.v.y = 90000.0f;
+            camera->targetOffset.v.z = 0.0f;
+            camera->eyeOffset.v.x = 0.0f;
+            camera->eyeOffset.v.y = -500.0f;
+            camera->eyeOffset.v.z = -35.0f;
             g_camera_mat.target = &g_prop_mat;
             g_camera_mat.eye = &g_scene_origin_pos_mat;
             g_bg_light.factors[0] = 0.6f;
@@ -84,19 +84,19 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
 
         case 91:
             g_camera_mat.damp = 0.2f;
-            s5->phaseTime = 0.0f;
+            camera->phaseTime = 0.0f;
             MsCameraSetRoll(g_camera_mat.id, 0.47123894f);
-            s5->blur.zoom = 0.95f;
+            camera->blur.zoom = 0.95f;
             g_camera_state++;
             break;
 
         case 92:
-            s5->eyeOffset.v.y += 2.2f;
-            if (t1C < 2.0f) {
+            camera->eyeOffset.v.y += 2.2f;
+            if (phaseTime < 2.0f) {
                 break;
             }
-            s5->blur.alpha = (u8)(s32)((t1C - 2.0f) * 37.0f);
-            if (t1C >= 3.0f) {
+            camera->blur.alpha = (u8)(s32)((phaseTime - 2.0f) * 37.0f);
+            if (phaseTime >= 3.0f) {
                 g_camera_state++;
             }
             break;
@@ -106,36 +106,36 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
 
         case 10:
             yiSetDrawMask(yiGetDrawMask() | 4U);
-            s5->targetOffset.v.y = -5.0f;
-            s5->targetOffset.v.x = 0.0f;
-            s5->targetOffset.v.z = 0.0f;
-            s5->eyeOffset.v.x = 0.0f;
+            camera->targetOffset.v.y = -5.0f;
+            camera->targetOffset.v.x = 0.0f;
+            camera->targetOffset.v.z = 0.0f;
+            camera->eyeOffset.v.x = 0.0f;
             g_camera_mat.target = &g_scene_origin_pos_mat;
             g_camera_mat.eye = &g_scene_origin_pos_mat;
             g_camera_mat.damp = 1.0f;
             MsCameraSetRoll(g_camera_mat.id, 0.0f);
-            s5->blur.alpha = 1;
-            s5->rotation.v.y = 0x1800;
-            s5->shakeScale = 30.0f;
-            s5->weight = 1.0f;
-            s5->phaseTime = 0.0f;
-            s5->blur.zoom = 1.0f;
+            camera->blur.alpha = 1;
+            camera->rotation.v.y = 0x1800;
+            camera->shakeScale = 30.0f;
+            camera->weight = 1.0f;
+            camera->phaseTime = 0.0f;
+            camera->blur.zoom = 1.0f;
             g_camera_state++;
 
         case 11:
-            ego_add_ivec_init(&s5->rotationStep, &s5->rotation);
+            ego_add_ivec_init(&camera->rotationStep, &camera->rotation);
             {
-                float d = 1.0f - s5->weight;
+                float d = 1.0f - camera->weight;
                 float f354;
                 float f358;
-                g_camera_mat.eye = &s5->eye;
-                s5->blur.alpha = 0x55;
+                g_camera_mat.eye = &camera->eye;
+                camera->blur.alpha = 0x55;
                 g_camera_state++;
                 f354 = -40.0f - d * 20.0f;
                 f358 = d * 90.0f + 80.0f;
-                s5->eyeOffset.v.z = f358;
-                s5->weight *= 0.85f;
-                s5->eyeOffset.v.y = f354;
+                camera->eyeOffset.v.z = f358;
+                camera->weight *= 0.85f;
+                camera->eyeOffset.v.y = f354;
             }
             break;
 
@@ -144,26 +144,26 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
 
         case 100:
             {
-                float d = 1.0f - s5->weight;
-                s5->rotationStep.v.y++;
-                s5->eyeOffset.v.y = -40.0f - d * 20.0f;
-                s5->eyeOffset.v.z = d * 90.0f + 80.0f;
-                s5->weight *= 0.85f;
-                if (s5->blur.alpha >= 3) {
-                    float r = (frnd() - 1.49f) * s5->shakeScale;
+                float d = 1.0f - camera->weight;
+                camera->rotationStep.v.y++;
+                camera->eyeOffset.v.y = -40.0f - d * 20.0f;
+                camera->eyeOffset.v.z = d * 90.0f + 80.0f;
+                camera->weight *= 0.85f;
+                if (camera->blur.alpha >= 3) {
+                    float r = (frnd() - 1.49f) * camera->shakeScale;
                     MsScreenOffset(r, r);
-                    s5->shakeScale *= 0.9f;
-                    s5->blur.alpha = (u8)(s32)((float)s5->blur.alpha * 0.98f);
+                    camera->shakeScale *= 0.9f;
+                    camera->blur.alpha = (u8)(s32)((float)camera->blur.alpha * 0.98f);
                     break;
                 }
                 MsScreenOffset(0.0f, 0.0f);
-                s5->blur.alpha = 1;
+                camera->blur.alpha = 1;
                 g_camera_state++;
             }
 
         case 101:
-            s5->rotationStep.v.y++;
-            if (s5->rotationStep.v.y >= 0x80) {
+            camera->rotationStep.v.y++;
+            if (camera->rotationStep.v.y >= 0x80) {
                 g_camera_state++;
             }
             break;
@@ -174,23 +174,23 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
         case 20:
             MsCameraSetRoll(g_camera_mat.id, 0.15707964f);
             MsCameraSetScrDpt(g_camera_mat.id, 400.0f);
-            s5->targetOffset.v.x = -18.0f;
-            s5->targetOffset.v.y = -55.0f;
-            s5->targetOffset.v.z = 0.0f;
-            s5->eyeOffset.v.x = 18.0f;
-            s5->eyeOffset.v.y = -50.0f;
-            s5->eyeOffset.v.z = 68.0f;
+            camera->targetOffset.v.x = -18.0f;
+            camera->targetOffset.v.y = -55.0f;
+            camera->targetOffset.v.z = 0.0f;
+            camera->eyeOffset.v.x = 18.0f;
+            camera->eyeOffset.v.y = -50.0f;
+            camera->eyeOffset.v.z = 68.0f;
             g_camera_mat.target = &g_scene_origin_pos_mat;
             g_camera_mat.eye = &g_scene_origin_pos_mat;
             g_camera_mat.damp = 1.0f;
-            s5->blur.alpha = 0x70;
-            s5->blur.bufferOffset = 1;
+            camera->blur.alpha = 0x70;
+            camera->blur.bufferOffset = 1;
             g_camera_state++;
             break;
 
         case 21:
-            s5->targetOffset.v.x -= 0.05f;
-            s5->eyeOffset.v.x += 0.05f;
+            camera->targetOffset.v.x -= 0.05f;
+            camera->eyeOffset.v.x += 0.05f;
             break;
 
         case 60:
@@ -203,25 +203,25 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
 
             TkSetVibrateStream(7, 2, op_oef2_a_get(g_model_se_oef2, OEF2_TABLE_VIBRATIONS, 0));
 
-            ego_screen_blur_detach(&s5->blur);
+            ego_screen_blur_detach(&camera->blur);
 
             MsCameraSetRoll(g_camera_mat.id, 0.0f);
             MsCameraSetScrDpt(g_camera_mat.id, 1024.0f);
 
             ego_std_mat_init(
-                &s5->target, &g_scene_root, &g_root_mat,
+                &camera->target, &g_scene_root, &g_root_mat,
                 &g_anima_bone_pos.position, &g_anima_rot, &g_ego_unit_scale
             );
 
-            g_camera_mat.target = &s5->target;
-            s5->eye.rotationNode = &g_anima_rot;
-            g_camera_mat.eye = &s5->eye;
-            s5->targetOffset.v.x = 0.0f;
-            s5->targetOffset.v.y = 0.0f;
-            s5->targetOffset.v.z = 0.0f;
-            s5->eyeOffset.v.x = 60.0f;
-            s5->eyeOffset.v.y = -90.0f;
-            s5->eyeOffset.v.z = -50.0f;
+            g_camera_mat.target = &camera->target;
+            camera->eye.rotationNode = &g_anima_rot;
+            g_camera_mat.eye = &camera->eye;
+            camera->targetOffset.v.x = 0.0f;
+            camera->targetOffset.v.y = 0.0f;
+            camera->targetOffset.v.z = 0.0f;
+            camera->eyeOffset.v.x = 60.0f;
+            camera->eyeOffset.v.y = -90.0f;
+            camera->eyeOffset.v.z = -50.0f;
             g_camera_mat.damp = 1.0f;
             g_camera_state++;
             break;
@@ -253,10 +253,10 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
                 float cm20 = -20.0f;
                 float cm80 = -80.0f;
                 g_camera_state = 71;
-                s5->eyeOffset.v.z = cm80;
-                s5->eyeOffset.v.x = c30;
-                s5->eyeOffset.v.y = cm20;
-                s5->targetOffset.v.y = 0.0f;
+                camera->eyeOffset.v.z = cm80;
+                camera->eyeOffset.v.x = c30;
+                camera->eyeOffset.v.y = cm20;
+                camera->targetOffset.v.y = 0.0f;
             }
             break;
 
@@ -281,12 +281,12 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
                 s32 st = g_camera_state;
                 g_camera_mat.target = &g_scene_origin_pos_mat;
                 g_camera_mat.eye = &g_scene_origin_pos_mat;
-                s5->targetOffset.v.x = 0.0f;
-                s5->targetOffset.v.y = -90.0f;
-                s5->targetOffset.v.z = 0.0f;
-                s5->eyeOffset.v.x = 80.0f;
-                s5->eyeOffset.v.y = 50.0f;
-                s5->eyeOffset.v.z = -100.0f;
+                camera->targetOffset.v.x = 0.0f;
+                camera->targetOffset.v.y = -90.0f;
+                camera->targetOffset.v.z = 0.0f;
+                camera->eyeOffset.v.x = 80.0f;
+                camera->eyeOffset.v.y = 50.0f;
+                camera->eyeOffset.v.z = -100.0f;
                 g_camera_state = st + 1;
             }
             break;
@@ -301,29 +301,29 @@ void anima_summon_event_camera_task(EgoTaskCall *arg0) {
         case 110:
             MsCameraSetScrDpt(g_camera_mat.id, 1024.0f);
             MsScreenOffset(0.0f, 0.0f);
-            s5->targetOffset.v.x = 0.0f;
-            s5->targetOffset.v.y = -70.0f;
-            s5->targetOffset.v.z = 0.0f;
-            s5->eyeOffset.v.x = 40.0f;
-            s5->eyeOffset.v.y = -120.0f;
-            s5->eyeOffset.v.z = -50.0f;
+            camera->targetOffset.v.x = 0.0f;
+            camera->targetOffset.v.y = -70.0f;
+            camera->targetOffset.v.z = 0.0f;
+            camera->eyeOffset.v.x = 40.0f;
+            camera->eyeOffset.v.y = -120.0f;
+            camera->eyeOffset.v.z = -50.0f;
             g_camera_mat.damp = 0.1f;
-            s5->frames = 0;
+            camera->frames = 0;
             g_camera_state++;
             g_camera_mat.target = &g_scene_origin_pos_mat;
             g_camera_mat.eye = &g_scene_origin_pos_mat;
-            s5->weight = 1.0f;
+            camera->weight = 1.0f;
             break;
 
         case 111:
-            if (cnt >= 0xF) {
-                s5->eyeOffset.v.z = s5->weight * 75.0f + -125.0f;
-                s5->weight *= 0.9f;
+            if (frames >= 0xF) {
+                camera->eyeOffset.v.z = camera->weight * 75.0f + -125.0f;
+                camera->weight *= 0.9f;
             }
             break;
 
         case 10000:
-            ego_task_unlink(arg0->task);
+            ego_task_unlink(call->task);
             break;
     }
 }

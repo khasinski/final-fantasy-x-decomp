@@ -6,7 +6,7 @@
 
 extern int g_wing_trail_bone_ids[];
 
-void model_trail_draw(void *a0, void *a1, void *a2);
+void model_trail_draw(void *trail, void *basis, void *curPos);
 
 void bahamut_summon_set_back_color_from_script(EffectScript *script)
 {

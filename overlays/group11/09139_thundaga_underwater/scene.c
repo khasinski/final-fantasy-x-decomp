@@ -41,9 +41,9 @@ extern ModelLight g_bg_light;
 extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
-void thundaga_uw_task(EgoTaskCall *a0)
+void thundaga_uw_task(EgoTaskCall *call)
 {
-    ThundagaWork *w = (ThundagaWork *)a0->context;
+    ThundagaWork *w = (ThundagaWork *)call->context;
     float t;
 
     t = w->time + (1.0f / 30.0f);
@@ -97,7 +97,7 @@ void thundaga_uw_task(EgoTaskCall *a0)
             g_bg_light.color[0] = 1.0f;
 
             ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.05f, 1.0f);
-            ego_task_unlink(a0->task);
+            ego_task_unlink(call->task);
         }
         break;
     }

@@ -4,9 +4,9 @@ extern void EgoChr_check_motion_thunk(void *);
 extern void EgoChr_play_motion_thunk(void *);
 extern void EgoListItm_unlink(void *);
 
-void ixion_thors_hammer_caster_task(EgoTaskCall *a0)
+void ixion_thors_hammer_caster_task(EgoTaskCall *call)
 {
-    IxionActor *s0 = a0->context;
+    IxionActor *s0 = call->context;
     IxionMotion initial;
     IxionMotion first;
     IxionMotion second;
@@ -115,7 +115,7 @@ loop:
     case 62:
         break;
     case 10000:
-        task = a0->task;
+        task = call->task;
         EgoListItm_unlink(&task);
         break;
     }

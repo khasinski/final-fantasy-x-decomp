@@ -45,10 +45,10 @@ extern u8 g_work_mem[];
 extern float atan2f(float, float);
 
 
-void shade_breath_main_task(P8Task *a0);
+void shade_breath_main_task(P8Task *task);
 int shade_breath_update_targets(void);
-void shade_breath_attach_mouth_cb(P8PObj *a0);
-void shade_breath_attach_ground_cb(P8PObj *a0);
+void shade_breath_attach_mouth_cb(P8PObj *particle);
+void shade_breath_attach_ground_cb(P8PObj *particle);
 
 static inline void copy_vec(Vec4 *dst, Vec4 *src)
 {
@@ -109,7 +109,7 @@ int shade_breath_scene_init(void)
     return 0;
 }
 
-void shade_breath_main_task(P8Task *a0)
+void shade_breath_main_task(P8Task *task)
 {
     int r = particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf);
     int i;
@@ -119,8 +119,8 @@ void shade_breath_main_task(P8Task *a0)
         for (i = 0; i < g_targets.count; i++) {
             effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 1);
         }
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 
@@ -176,32 +176,32 @@ int shade_breath_update_targets(void)
     return ret;
 }
 
-void shade_breath_attach_mouth_cb(P8PObj *a0)
+void shade_breath_attach_mouth_cb(P8PObj *particle)
 {
     float mat[4][4];
 
-    if (a0->frame >= 81) {
-        a0->on_tick = 0;
+    if (particle->frame >= 81) {
+        particle->on_tick = 0;
         return;
     }
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixX(mat, mat, 0.095993116f);
     mat[3][2] = 3.0f;
-    effect_target_get_bone_mtx_unscaled(-1, 21, a0->basis.matrix);
-    sceVu0MulMatrix(a0->basis.matrix, a0->basis.matrix, mat);
-    MMI_COPY_VEC_A3(&a0->trans.v, a0->basis.matrix[3]);
-    a0->mode = 2;
+    effect_target_get_bone_mtx_unscaled(-1, 21, particle->basis.matrix);
+    sceVu0MulMatrix(particle->basis.matrix, particle->basis.matrix, mat);
+    MMI_COPY_VEC_A3(&particle->trans.v, particle->basis.matrix[3]);
+    particle->mode = 2;
 }
 
-void shade_breath_attach_ground_cb(P8PObj *a0)
+void shade_breath_attach_ground_cb(P8PObj *particle)
 {
     float mat[4][4];
     Vec4 in;
     Vec4 out;
     float ang;
 
-    if (a0->frame >= 81) {
-        a0->on_tick = 0;
+    if (particle->frame >= 81) {
+        particle->on_tick = 0;
         return;
     }
     effect_target_get_bone_mtx_unscaled(-1, 21, mat);
@@ -215,9 +215,9 @@ void shade_breath_attach_ground_cb(P8PObj *a0)
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
-    sceVu0UnitMatrix(a0->basis.matrix);
-    sceVu0RotMatrixY(a0->basis.matrix, a0->basis.matrix, ang);
-    effect_target_get_bone_pos(-1, 21, 0, &a0->trans.v);
-    a0->trans.v.y = effect_target_get_ground_y(-1) - 0.1f;
-    a0->mode = 2;
+    sceVu0UnitMatrix(particle->basis.matrix);
+    sceVu0RotMatrixY(particle->basis.matrix, particle->basis.matrix, ang);
+    effect_target_get_bone_pos(-1, 21, 0, &particle->trans.v);
+    particle->trans.v.y = effect_target_get_ground_y(-1) - 0.1f;
+    particle->mode = 2;
 }

@@ -3,30 +3,30 @@
 
 extern EgoClass g_ego_anc_bld_class; /* EgoAncBld */
 
-void EgoAncBld_init(EgoAncBldInit *a0)
+void EgoAncBld_init(EgoAncBldInit *args)
 {
     EgoClass *klass = &g_ego_anc_bld_class;
-    EgoAncBld *n = a0->node;
-    EgoNode *p = a0->parent;
+    EgoAncBld *emitter = args->node;
+    EgoNode *parent = args->parent;
 
-    a0->capacity = sizeof(n->particles) / sizeof(n->particles[0]);
-    a0->storage = n->particles;
-    a0->stride = sizeof(n->particles[0]);
+    args->capacity = sizeof(emitter->particles) / sizeof(emitter->particles[0]);
+    args->storage = emitter->particles;
+    args->stride = sizeof(emitter->particles[0]);
 
-    EgoAttachNode(&n->ring.node, p, klass);
+    EgoAttachNode(&emitter->ring.node, parent, klass);
 
     {
-        EgoAncBld *m = a0->node;
-        void *spawnPos = a0->spawnPos;
-        m->ring.capacity = a0->capacity;
-        m->ring.storage = (u8 *)a0->storage;
-        m->ring.stride = a0->stride;
+        EgoAncBld *m = args->node;
+        void *spawnPos = args->spawnPos;
+        m->ring.capacity = args->capacity;
+        m->ring.storage = (u8 *)args->storage;
+        m->ring.stride = args->stride;
         m->ring.readIndex = 0;
         m->ring.usedCount = 0;
         m->ring.writeIndex = 0;
-        sceVu0CopyVector(n->spawnPos, spawnPos);
+        sceVu0CopyVector(emitter->spawnPos, spawnPos);
     }
 
-    n->age = 0;
-    n->cooldown = 0;
+    emitter->age = 0;
+    emitter->cooldown = 0;
 }

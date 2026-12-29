@@ -22,16 +22,16 @@ extern u8 *g_particle_heap_buf;
 extern u8 *g_ppp_packet_buf;
 extern u8 g_work_mem[];
 
-void lancet_beam_init(void *a0, void *a1, void *a2);
-int effect_target_get_chr_id(int a0);
-void effect_target_get_pos(int a0, float *a1, int a2);
-void effect_sound_seq_init(void *a0, void *a1, void *a2);
+void lancet_beam_init(void *origin, void *end, void *angles);
+int effect_target_get_chr_id(int idx);
+void effect_target_get_pos(int idx, float *out, int kind);
+void effect_sound_seq_init(void *seq, void *res, void *cmds);
 P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_enqueue(P8Task *a0);
-void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, void *a5);
-void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
-void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
+void effect_task_enqueue(P8Task *task);
+void particle_mgr_init(void *mgr, void *data, void *buf, int size);
+void *particle_mgr_start(void *mgr, void *obj, int idx, float scale, int delay, int trigger, void *on_frame);
+void vec3_dir_to_pitch_yaw(float *out, float *from, float *to);
+void vec3_add_rotated_offset(float *rot, float *pos, float *offset);
 
 int lancet_scene_init(void)
 {

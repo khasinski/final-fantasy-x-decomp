@@ -12,17 +12,17 @@ extern s32 g_target_count;
 struct Chr;
 extern struct Chr *g_target_chrs[];
 extern struct Chr *g_target_weapon_chrs[];
-extern void scan_before_wot_draw_cb(void *arg0, void *arg1);
+extern void scan_before_wot_draw_cb(void *first, void *second);
 extern u8 g_target_center_pos[];
 extern float g_target_neg_z_dir[];
 extern float g_target_thickness;
 extern float g_target_height;
 extern float g_target_diagonal_scaled;
 
-extern void MsGetChrCenterPos(s32 a0, void *a1);
+extern void MsGetChrCenterPos(s32 id, void *pos);
 extern float Ch_GetThicknessBtlCam(struct Chr *chr);
-extern void scan_set_party_visible(s32 a0);
-extern u8 *MsGetTargetLinkList(s32 a0, s32 *a1);
+extern void scan_set_party_visible(s32 visible);
+extern u8 *MsGetTargetLinkList(s32 id, s32 *count);
 extern double sqrt(double x);
 #ifdef FFX_EFFECT_JP
 extern void effect_debug_print_vec(char *, float *);

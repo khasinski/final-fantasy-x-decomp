@@ -1,9 +1,9 @@
 #include "shared/target/target_list_scene.h"
 
 #include "shared/battle/resident_api.h"
-void effect_targets_init_battle(int a0_in)
+void effect_targets_init_battle(int effect_id_in)
 {
-    int a0 = a0_in;
+    int effect_id = effect_id_in;
     int zero = 0;
     int i;
     int sum;
@@ -22,9 +22,9 @@ void effect_targets_init_battle(int a0_in)
 
     i = 0;
     sum = zero;
-    ctx->caster = MsGetEff2Chr(a0);
+    ctx->caster = MsGetEff2Chr(effect_id);
     ctx->casterObj = effect_chr_get_handle(ctx->caster);
-    p = MsGetTargetList(a0, &ctx->count);
+    p = MsGetTargetList(effect_id, &ctx->count);
     if (ctx->count > zero) {
         do {
             TargetDamage *damage = &ctx->damage[i];
@@ -33,7 +33,7 @@ void effect_targets_init_battle(int a0_in)
 
             ctx->ids[i] = id;
             ctx->byId.objects[id] = effect_chr_get_handle(id);
-            n = MsGetDamageInfo(a0, id, &damage->a, &damage->b, &damage->c);
+            n = MsGetDamageInfo(effect_id, id, &damage->a, &damage->b, &damage->c);
             damage->hits = n;
             sum += n;
             i++;

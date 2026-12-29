@@ -27,16 +27,16 @@ void energy_ray_beam_motion_task(EgoTaskCall *call)
     }
 
     {
-        int t0 = beam->rotation.v.x;
-        int v1 = beam->rotation.v.y;
-        int v0 = beam->rotation.v.z;
-        int a2 = beam->spin[0];
-        int a3 = beam->spin[1];
-        int t1 = beam->spin[2];
-        t0 += a2;
-        beam->rotation.v.x = t0;
-        beam->rotation.v.y = v1 + a3;
-        beam->rotation.v.z = v0 + t1;
+        int x = beam->rotation.v.x;
+        int y = beam->rotation.v.y;
+        int z = beam->rotation.v.z;
+        int spinX = beam->spin[0];
+        int spinY = beam->spin[1];
+        int spinZ = beam->spin[2];
+        x += spinX;
+        beam->rotation.v.x = x;
+        beam->rotation.v.y = y + spinY;
+        beam->rotation.v.z = z + spinZ;
     }
 
     sceVu0ScaleVector(v, g_beam_sweep_vec, beam->emitter.elapsedSquared);

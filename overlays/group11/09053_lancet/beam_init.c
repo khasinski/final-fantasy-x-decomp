@@ -6,12 +6,12 @@ extern float g_beam_segment_angles[];
 struct Oef2Hdr;
 extern struct Oef2Hdr g_effect_oef2_data;
 
-float vec3_distance(void *a0, void *a1);
-void mtx_rot_zxy(void *a0, void *a1);
+float vec3_distance(void *from, void *to);
+void mtx_rot_zxy(void *mtx, void *angles);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
 void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 
-void lancet_beam_init(float *a0, void *a1, void *a2)
+void lancet_beam_init(float *origin, void *end, void *angles)
 {
     Beam *beam = g_beam;
     BeamSegment *segment;
@@ -24,13 +24,13 @@ void lancet_beam_init(float *a0, void *a1, void *a2)
         float *position = segment->position;
         AnimatedTrail *trail = &segment->trail;
         shape_player_init(&segment->player, segmentData);
-        MMI_COPY_VEC_A3(position, a0);
+        MMI_COPY_VEC_A3(position, origin);
         segment->color.rgba[0] = 0x80;
         segment->color.rgba[1] = 0x80;
         segment->color.rgba[2] = 0x80;
         segment->color.rgba[3] = 0x80;
         segment->scale = 0.2f;
-        animated_trail_init(trail, trailData, a0);
+        animated_trail_init(trail, trailData, origin);
         trail->startColor.rgba[0] = 0x96;
         trail->startColor.rgba[1] = 0x78;
         trail->startColor.rgba[2] = 0x50;
@@ -45,15 +45,15 @@ void lancet_beam_init(float *a0, void *a1, void *a2)
     }
 
     sceVu0UnitMatrix(beam->transform);
-    mtx_rot_zxy(beam->transform, a2);
-    MMI_COPY_VEC_A3(beam->origin, a0);
+    mtx_rot_zxy(beam->transform, angles);
+    MMI_COPY_VEC_A3(beam->origin, origin);
     beam->start[0] = 0.0f;
     beam->start[1] = 0.0f;
     beam->start[2] = 0.0f;
     beam->start[3] = 1.0f;
     beam->end[0] = 0.0f;
     beam->end[1] = 0.0f;
-    beam->end[2] = vec3_distance(a0, a1);
+    beam->end[2] = vec3_distance(origin, end);
     beam->end[3] = 1.0f;
     beam->unkA30 = 0;
     beam->unkA34 = 0;

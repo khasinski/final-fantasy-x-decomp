@@ -24,7 +24,7 @@ extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec
 extern void mtx_make_scale_uniform(void *, float);
 extern void vec4_swap(void *, void *);
 
-s32 death_scythe_slash_init(Slot80 *a0)
+s32 death_scythe_slash_init(Slot80 *part)
 {
     float m0[16];
     float m1[16];
@@ -34,32 +34,32 @@ s32 death_scythe_slash_init(Slot80 *a0)
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
 
     SelectParticleHeap(&g_particle_heap_mgr);
-    _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
+    _pppStartPart(part, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
 #ifdef FFX_EFFECT_JP
-    a0->pose.position.x = 0.0f;
-    a0->pose.position.y = 0.0f;
-    a0->pose.position.z = 0.0f;
-    a0->pose.position.w = 1.0f;
-    a0->pose.angles[2] = a0->pose.angles[1] = a0->pose.angles[0] = 0;
-    a0->pose.angles[3] = 1;
-    a0->pose.scale[2] = a0->pose.scale[1] = a0->pose.scale[0] = 0.04f;
-    a0->pose.scale[3] = 1.0f;
+    part->pose.position.x = 0.0f;
+    part->pose.position.y = 0.0f;
+    part->pose.position.z = 0.0f;
+    part->pose.position.w = 1.0f;
+    part->pose.angles[2] = part->pose.angles[1] = part->pose.angles[0] = 0;
+    part->pose.angles[3] = 1;
+    part->pose.scale[2] = part->pose.scale[1] = part->pose.scale[0] = 0.04f;
+    part->pose.scale[3] = 1.0f;
     MsDamageSetMotion(g_target_id, 5, 1);
 #else
-    a0->pose.position.x = 0.0f;
-    a0->pose.position.w = 1.0f;
-    a0->pose.scale[3] = 1.0f;
-    a0->pose.angles[3] = 1;
+    part->pose.position.x = 0.0f;
+    part->pose.position.w = 1.0f;
+    part->pose.scale[3] = 1.0f;
+    part->pose.angles[3] = 1;
     {
         s32 p = g_target_id;
         /* DEBT(ORDER): keep g_target_id load before angles[3]/scale[2] stores without swapping $2/$3 with angles[3] = 1. */
-        __asm__("" : "+r"(a0) : "r"(p));
-        a0->pose.position.y = 0.0f;
-        a0->pose.position.z = 0.0f;
-        a0->pose.angles[0] = 0;
-        a0->pose.angles[1] = 0;
-        a0->pose.angles[2] = 0;
-        a0->pose.scale[2] = a0->pose.scale[1] = a0->pose.scale[0] = 0.04f;
+        __asm__("" : "+r"(part) : "r"(p));
+        part->pose.position.y = 0.0f;
+        part->pose.position.z = 0.0f;
+        part->pose.angles[0] = 0;
+        part->pose.angles[1] = 0;
+        part->pose.angles[2] = 0;
+        part->pose.scale[2] = part->pose.scale[1] = part->pose.scale[0] = 0.04f;
         MsDamageSetMotion(p, 5, 1);
     }
 #endif
@@ -69,9 +69,9 @@ s32 death_scythe_slash_init(Slot80 *a0)
     v90[3] = 0.0f;
     {
         struct Chr **chrSlot = &g_reaper_chr;
-        struct Chr *a0_val = *chrSlot;
-        s32 a1 = g_slash_pos_bone;
-        Ch_ElemGetPos(a0_val, a1, 0, (struct Vec4 *)v80);
+        struct Chr *chr = *chrSlot;
+        s32 bone = g_slash_pos_bone;
+        Ch_ElemGetPos(chr, bone, 0, (struct Vec4 *)v80);
         Ch_ElemGetMatrix(*chrSlot, g_slash_mtx_bone, m0);
     }
     mtx_make_scale_uniform(m1, 1000.0f);

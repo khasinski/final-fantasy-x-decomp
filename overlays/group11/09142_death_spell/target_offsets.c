@@ -25,7 +25,7 @@ extern int abs(int);
 extern void death_debug_vector(char *, float *);
 #endif
 
-void death_compute_cardinal_offsets(u8 *a0)
+void death_compute_cardinal_offsets(u8 *mtx)
 {
     float v[4];
     float mat[4][4];
@@ -34,7 +34,7 @@ void death_compute_cardinal_offsets(u8 *a0)
     float d;
     float f;
 
-    mtx_flatten_yaw_copy_pos(mat, a0);
+    mtx_flatten_yaw_copy_pos(mat, mtx);
 
     v[0] = 0.0f;
     v[1] = 0.0f;
@@ -64,7 +64,7 @@ void death_compute_cardinal_offsets(u8 *a0)
     sceVu0ApplyMatrix(g_camera_point_pos_x, mat, v);
     func_01B04150(g_camera_point_pos_x, 5.0f);
 
-    sceVu0Normalize(u0, a0 + 0x20);
+    sceVu0Normalize(u0, mtx + 0x20);
     sceVu0Normalize(u1, mat[2]);
     d = sceVu0InnerProduct(u0, u1);
     f = (float)atan((double)d / sqrt((double)(1.0f - d * d)));
@@ -73,7 +73,7 @@ void death_compute_cardinal_offsets(u8 *a0)
     func_01B04148(mat, 20.0f);
 }
 
-void death_compute_target_front_pos(float *a0, void *a1)
+void death_compute_target_front_pos(float *out, void *chr)
 {
     float mat[4][4];
     float v40[4];
@@ -83,31 +83,31 @@ void death_compute_target_front_pos(float *a0, void *a1)
     float r;
     int dy;
 
-    Ch_GetRootGlobalMatrix(a1, mat);
+    Ch_GetRootGlobalMatrix(chr, mat);
     sceVu0CopyVector(v40, mat[3]);
     sceVu0CopyVector(v50, mat[2]);
     sceVu0Normalize(v50, v50);
     sceVu0ScaleVectorXYZ(v50, v50, -1.0f);
     r = death_get_target_thickness(g_target_id);
-    Ch_GetFixHeight(a1);
-    Ch_OptposGet(a1, 16, v60);
+    Ch_GetFixHeight(chr);
+    Ch_OptposGet(chr, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));
-    sceVu0AddVector(a0, v60, v70);
+    sceVu0AddVector(out, v60, v70);
 
     dy = abs((int)(v60[1] - v40[1]));
     if ((float)dy < 19.200001f) {
-        a0[1] = v40[1] - 19.200001f;
+        out[1] = v40[1] - 19.200001f;
     } else {
-        a0[1] -= 8.0f;
+        out[1] -= 8.0f;
     }
 #ifdef FFX_EFFECT_JP
     death_debug_vector("t_pos", v40);
     death_debug_vector("t_hitpos", v60);
-    death_debug_vector("death pos", a0);
+    death_debug_vector("death pos", out);
 #endif
 }
 
-void death_compute_caster_to_target_pos(float *a0, void *a1)
+void death_compute_caster_to_target_pos(float *out, void *chr)
 {
     float mat[4][4];
     float v40[4];
@@ -119,27 +119,27 @@ void death_compute_caster_to_target_pos(float *a0, void *a1)
     float r;
     int dy;
 
-    Ch_GetRootGlobalMatrix(a1, mat);
+    Ch_GetRootGlobalMatrix(chr, mat);
     sceVu0CopyVector(v40, mat[3]);
     MsGetChrPos(g_target_id, v80);
     MsGetChrPos(g_caster_id, v90);
     sceVu0SubVector(v50, v90, v80);
     sceVu0Normalize(v50, v50);
     r = death_get_target_thickness(g_target_id) + g_target_thickness_bias;
-    Ch_GetFixHeight(a1);
-    Ch_OptposGet(a1, 16, v60);
+    Ch_GetFixHeight(chr);
+    Ch_OptposGet(chr, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));
-    sceVu0AddVector(a0, v60, v70);
+    sceVu0AddVector(out, v60, v70);
 
     dy = abs((int)(v60[1] - v40[1]));
     if ((float)dy < 19.200001f) {
-        a0[1] = v40[1] - 19.200001f;
+        out[1] = v40[1] - 19.200001f;
     } else {
-        a0[1] -= 8.0f;
+        out[1] -= 8.0f;
     }
 #ifdef FFX_EFFECT_JP
     death_debug_vector("t_pos", v40);
     death_debug_vector("t_hitpos", v60);
-    death_debug_vector("death pos", a0);
+    death_debug_vector("death pos", out);
 #endif
 }

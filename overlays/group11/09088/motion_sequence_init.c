@@ -10,12 +10,12 @@ void mtx_make_unit_scale_001(float (*m)[4])
     m[0][0] = 0.01f;
 }
 
-void effect_motion_seq_init(int a0, MotionSequence *s, MotionCommand *commands)
+void effect_motion_seq_init(int idx, MotionSequence *seq, MotionCommand *commands)
 {
-    s->commands = commands;
-    s->chr = effect_target_get_chr_id(a0);
-    s->index = -1;
-    s->wait = 1;
-    s->finished = 0;
-    s->elapsed = 0;
+    seq->commands = commands;
+    seq->chr = effect_target_get_chr_id(idx);
+    seq->index = -1;
+    seq->wait = 1;
+    seq->finished = 0;
+    seq->elapsed = 0;
 }

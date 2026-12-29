@@ -6,7 +6,7 @@
 #include "shared/color/color_transition.h"
 
 extern void *g_ego_packet_ptr;
-extern void *op_flash_ot(void *a0, u32 a1, unsigned char a2, unsigned char a3);
+extern void *op_flash_ot(void *buffer, u32 color, unsigned char blend, unsigned char fix);
 extern void EgoNode_detach(void *msg);
 
 void EgoFlash_visit_clamp(EgoShortVisit *ctx)

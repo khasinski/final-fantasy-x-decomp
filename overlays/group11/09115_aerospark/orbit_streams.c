@@ -51,23 +51,23 @@ static __inline__ void call_part_50(EgoNdPart *part, EgoNode *parent, EgoStdMat 
     EgoNdPart_init(&m);
 }
 
-static __inline__ void get_caster_yaw16(void *a0, void *a1)
+static __inline__ void get_caster_yaw16(void *chr, void *yaw)
 {
     struct {
-        void *a0;
-        void *a1;
+        void *chr;
+        void *yaw;
     } msg;
-    msg.a1 = a1;
-    msg.a0 = a0;
+    msg.yaw = yaw;
+    msg.chr = chr;
     EgoChr_get_yaw16_thunk(&msg);
 }
 
-static __inline__ void init_orbit_follower(OrbitFollower *a0, void *a1, OrbitNode *a2)
+static __inline__ void init_orbit_follower(OrbitFollower *follower, void *parent, OrbitNode *basis)
 {
     AttachFollower msg;
-    msg.node = a0;
-    msg.parent = a1;
-    msg.basis = a2;
+    msg.node = follower;
+    msg.parent = parent;
+    msg.basis = basis;
     EgoCirPos_init(&msg);
 }
 

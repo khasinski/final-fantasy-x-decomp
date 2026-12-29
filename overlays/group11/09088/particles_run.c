@@ -17,7 +17,7 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void sceVu0CopyVectorXYZ(void *, void *);
 extern s32 effect_sound_seq_update_2d(SoundSequence *);
 
-SceneParticle *particle_mgr_start(ParticleManager *mgr, SceneParticle *obj, s32 idx, float scale, s32 a3, s32 t0, void *t1)
+SceneParticle *particle_mgr_start(ParticleManager *mgr, SceneParticle *obj, s32 idx, float scale, s32 delay, s32 trigger, void *on_frame)
 {
     obj->position[0] = obj->position[1] = obj->position[2] = 0.0f;
     obj->position[3] = 1.0f;
@@ -25,12 +25,12 @@ SceneParticle *particle_mgr_start(ParticleManager *mgr, SceneParticle *obj, s32 
     g_PppCurrentHeapMgr = mgr;
     obj->angles[0] = obj->angles[1] = obj->angles[2] = obj->angles[3] = 0;
     _pppStartPart((Slot80 *)obj, 0x1000, PARTICLE_PART(mgr->cfg->parts, idx), 1);
-    particle_obj_init(obj, a3, t0, t1);
+    particle_obj_init(obj, delay, trigger, on_frame);
     effect_list_push_back(&mgr->list, obj);
     return obj;
 }
 
-s32 particle_mgr_update_2d_sound(ParticleManager *mgr, void *a1)
+s32 particle_mgr_update_2d_sound(ParticleManager *mgr, void *packet)
 {
     float m00[4][4];
     float m40[4][4];
@@ -43,8 +43,8 @@ s32 particle_mgr_update_2d_sound(ParticleManager *mgr, void *a1)
     list->links.iter.cur = list->links.node.prev;
     cnt = 0;
     g_PppCurrentHeapMgr = mgr;
-    if (a1 != 0) {
-        g_pppPacketPtr = a1;
+    if (packet != 0) {
+        g_pppPacketPtr = packet;
     }
     effect_copy_screen_camera_mtx(g_pppScreenMatrix, g_pppCameraMatrix);
     m40p = m40;

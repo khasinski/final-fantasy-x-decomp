@@ -33,18 +33,18 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
 int rand(void);
-P8Task *impact_particle_pool_init(ImpactParticle *a0, int a1);
-int effect_target_get_chr_id(int a0);
-void effect_target_get_pos(int a0, float *a1, int a2);
+P8Task *impact_particle_pool_init(ImpactParticle *particles, int count);
+int effect_target_get_chr_id(int idx);
+void effect_target_get_pos(int idx, float *out, int kind);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void effect_set_map_color_mod(int a0);
-void effect_sound_seq_init(void *a0, void *a1, void *a2);
+void effect_set_map_color_mod(int on);
+void effect_sound_seq_init(void *seq, void *res, void *cmds);
 P8Task *effect_task_alloc(P8TaskFn);
-void effect_task_enqueue(P8Task *a0);
-void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void *particle_mgr_start(void *a0, void *a1, int a2, float a6, int a3, int a4, void *a5);
-void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
-float vec3_distance(float *a0, float *a1);
+void effect_task_enqueue(P8Task *task);
+void particle_mgr_init(void *mgr, void *data, void *buf, int size);
+void *particle_mgr_start(void *mgr, void *obj, int idx, float scale, int delay, int trigger, void *on_frame);
+void vec3_dir_to_pitch_yaw(float *out, float *from, float *to);
+float vec3_distance(float *from, float *to);
 void effect_screen_fade_gray_start(P8Fade *fade, float start, float end, int frames, int delay);
 
 int cone_breath_scene_init(void)

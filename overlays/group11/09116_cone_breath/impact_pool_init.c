@@ -8,19 +8,19 @@ extern void impact_particle_pool_update(P8Task *);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 
-P8Task *impact_particle_pool_init(ImpactParticle *a0, int a1)
+P8Task *impact_particle_pool_init(ImpactParticle *particles, int count)
 {
     int i;
-    P8Task *s0;
+    P8Task *task;
 
-    g_impact_particle_pool = a0;
-    for (i = 0; i < a1; i++, a0++) {
-        a0->active = 0;
+    g_impact_particle_pool = particles;
+    for (i = 0; i < count; i++, particles++) {
+        particles->active = 0;
     }
     g_impact_particle_next_index = 0;
-    g_impact_particle_pool_size = a1;
+    g_impact_particle_pool_size = count;
     g_impact_particle_active_count = 0;
-    s0 = effect_task_alloc(impact_particle_pool_update);
-    effect_task_enqueue(s0);
-    return s0;
+    task = effect_task_alloc(impact_particle_pool_update);
+    effect_task_enqueue(task);
+    return task;
 }

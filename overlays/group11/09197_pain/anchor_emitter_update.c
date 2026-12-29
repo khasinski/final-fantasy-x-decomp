@@ -18,12 +18,12 @@ void EgoAncBld_visit(EgoIter *arg)
     float mtx[4][4];
     EgoReservation spawn;
     SpriteDraw spr;
-    EgoIter a1;
-    EgoIter a2;
+    EgoIter originIter;
+    EgoIter transformIter;
     float dir[4];
     float sc[4];
     EgoAncBldAnchor *kill_arg;
-    EgoAncBldAnchor *st;
+    EgoAncBldAnchor *anchor;
     s32 k;
     s32 i;
 
@@ -33,22 +33,22 @@ void EgoAncBld_visit(EgoIter *arg)
         return;
     }
 
-    st = (EgoAncBldAnchor *)arg->cur;
-    a1.cur = &st->origin->node;
-    a1.mark = arg->mark;
-    EgoVisitNode(&a1);
+    anchor = (EgoAncBldAnchor *)arg->cur;
+    originIter.cur = &anchor->origin->node;
+    originIter.mark = arg->mark;
+    EgoVisitNode(&originIter);
 
-    a2.cur = &st->transform->node;
-    a2.mark = arg->mark;
-    EgoVisitNode(&a2);
+    transformIter.cur = &anchor->transform->node;
+    transformIter.mark = arg->mark;
+    EgoVisitNode(&transformIter);
 
-    if (st->age < 0.4f) {
+    if (anchor->age < 0.4f) {
         spawn.count = ((s32)MsRnd() >> 2 & 3) + 2;
-        spawn.ring = &st->ring;
+        spawn.ring = &anchor->ring;
         EgoAncBld_reserve(&spawn);
 
-        sceVu0ApplyMatrix(dir, st->transform->basis, st->direction);
-        sceVu0SubVector(dir, dir, st->transform->translation);
+        sceVu0ApplyMatrix(dir, anchor->transform->basis, anchor->direction);
+        sceVu0SubVector(dir, dir, anchor->transform->translation);
 
         for (k = 0; k < 2; k++) {
             SpriteParticle *p = SpriteSegment(spawn.segments[k]);
@@ -75,11 +75,11 @@ void EgoAncBld_visit(EgoIter *arg)
                 p->vx = dir[0] * r * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
                 p->vy = dir[1] * r * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
                 p->vz = dir[2] * r * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
-                sceVu0CopyVector(p->pos, st->origin->position);
+                sceVu0CopyVector(p->pos, anchor->origin->position);
             }
         }
-    } else if (st->live == 0) {
-        kill_arg = st;
+    } else if (anchor->live == 0) {
+        kill_arg = anchor;
         EgoNode_detach(&kill_arg);
         return;
     }
@@ -100,13 +100,13 @@ void EgoAncBld_visit(EgoIter *arg)
     spr.packedParams = 0;
     {
         void *tmp = g_ego_packet_ptr;
-        st->live = 0;
+        anchor->live = 0;
         spr.packet = tmp;
     }
 
     for (k = 0; k < 2; k++) {
-        SpriteParticle *p = SpriteSegment(st->ring.segments[k]);
-        for (i = 0; i < (s32)st->ring.lengths[k]; i++, p++) {
+        SpriteParticle *p = SpriteSegment(anchor->ring.segments[k]);
+        for (i = 0; i < (s32)anchor->ring.lengths[k]; i++, p++) {
             if (p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
@@ -127,17 +127,17 @@ void EgoAncBld_visit(EgoIter *arg)
                     }
                 }
                 spr.color = p->c.color;
-                step_sprite_animation(&p->anim, st->anims[p->animationIndex], &spr, 1);
+                step_sprite_animation(&p->anim, anchor->anims[p->animationIndex], &spr, 1);
                 p->c.rgba.a -= 4;
                 p->pos[0] += p->vx;
                 p->pos[1] += p->vy;
                 p->pos[2] += p->vz;
                 p->vy += 0.03f;
-                st->live++;
+                anchor->live++;
             }
         }
     }
 
     g_ego_packet_ptr = spr.packet;
-    st->age += (1.0f / 30.0f);
+    anchor->age += (1.0f / 30.0f);
 }

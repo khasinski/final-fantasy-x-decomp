@@ -3,22 +3,22 @@
 #define SHARED_SCENE_TYPE FadeScene      /* the scene type */
 #endif
 
-void bahamut_summon_fade_ascent_emitters_step(EffectScript *a0)
+void bahamut_summon_fade_ascent_emitters_step(EffectScript *script)
 {
     SHARED_SCENE_TYPE *scene = (SHARED_SCENE_TYPE *)g_scene_work;
-    int cnt = a0->reg[0].number;
+    int cnt = script->reg[0].number;
 
     cnt--;
     if (cnt == 0) {
         particle_mgr_free(g_particle_mgr, &scene->actors[3]);
         particle_mgr_free(g_particle_mgr, &scene->actors[4]);
-        a0->state = EFFECT_SCRIPT_RUNNING;
+        script->state = EFFECT_SCRIPT_RUNNING;
     } else {
         int d = 10;
         int val;
         FadeActor *obj;
 
-        a0->reg[0].number = cnt;
+        script->reg[0].number = cnt;
         val = (cnt << 12) / d;
         obj = &scene->actors[3];
         obj->channels[2] = val;

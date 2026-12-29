@@ -13,7 +13,7 @@ extern float g_pppWorldViewMatrix[4][4];
 extern float g_pppScreenMatrix[4][4];
 extern float g_pppWorldScreenMatrix[4][4];
 
-s32 scan_ring_part_update(Slot80 *a0)
+s32 scan_ring_part_update(Slot80 *part)
 {
     float m00[4][4];
     float m40[4][4];
@@ -34,7 +34,7 @@ s32 scan_ring_part_update(Slot80 *a0)
     if (g_scan_ring_part_tt_scene >= 76) {
         g_ring_part_z -= g_ring_part_z_speed;
         g_ring_part_z_speed += 1.0f;
-        a0->scale[3] = (u16)((float)a0->scale[3] * 0.800000012f);
+        part->scale[3] = (u16)((float)part->scale[3] * 0.800000012f);
     }
 
     vC0[0] = 0.0f;
@@ -51,9 +51,9 @@ s32 scan_ring_part_update(Slot80 *a0)
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
 
     SelectParticleHeap(&g_particle_heap_mgr);
-    if (_pppRunPart(a0, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(part, PARTICLE_STEP_CALLBACKS) != 0) {
         SelectParticleHeap(&g_particle_heap_mgr);
-        _pppAllFreePObject(a0);
+        _pppAllFreePObject(part);
         return 0;
     }
     return 1;

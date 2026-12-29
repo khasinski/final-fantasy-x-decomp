@@ -8,10 +8,10 @@ extern s8 Ch_GetGravMode(struct Chr *chr);
 extern void Ch_SetPos3(struct Chr *, float, float, float);
 extern void Ch_SetPos(struct Chr *, float, float);
 
-void effect_target_get_pos(int a0, float *out, int mode)
+void effect_target_get_pos(int idx, float *out, int mode)
 {
     float tmp[4];
-    struct Chr *chr = effect_target_get_handle(a0);
+    struct Chr *chr = effect_target_get_handle(idx);
 
     Ch_GetPos(chr, &out[0], &out[1], &out[2]);
     switch (mode) {
@@ -35,16 +35,16 @@ void effect_target_get_pos(int a0, float *out, int mode)
     out[3] = 1.0f;
 }
 
-void effect_target_set_pos(int a0, float *v)
+void effect_target_set_pos(int idx, float *pos)
 {
     if (g_targets_mode == 0) {
-        MsSetChrPos(effect_target_get_chr_id(a0), v);
+        MsSetChrPos(effect_target_get_chr_id(idx), pos);
     } else {
-        struct Chr *chr = effect_target_get_handle(a0);
+        struct Chr *chr = effect_target_get_handle(idx);
         if (Ch_GetGravMode(chr) == 0) {
-            Ch_SetPos3(chr, v[0], v[1], v[2]);
+            Ch_SetPos3(chr, pos[0], pos[1], pos[2]);
         } else {
-            Ch_SetPos(chr, v[0], v[2]);
+            Ch_SetPos(chr, pos[0], pos[2]);
         }
     }
 }

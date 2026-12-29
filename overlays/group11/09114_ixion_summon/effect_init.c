@@ -22,7 +22,7 @@ extern u8 g_debris_particle_ids[];
 extern u8 ego_random_debris_particle_step[];
 extern int g_caster_id;
 extern IxionAction g_scene_task;
-extern void ixion_summon_update(void *arg0, void *arg1);
+extern void ixion_summon_update(void *first, void *second);
 extern int g_before_wot_hook_id;
 
 extern void _pppInitData(P8PppCfg *, void *);

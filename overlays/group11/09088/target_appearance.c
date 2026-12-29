@@ -8,28 +8,28 @@ extern int MsSetChrTransparent(int, float, int);
 extern int MsSetChrDirTarget(int, int, int, int, int);
 
 
-void effect_target_set_transparent(int a0, int a1, float f)
+void effect_target_set_transparent(int idx, int frames, float alpha)
 {
-    MsSetChrTransparent(effect_target_get_chr_id(a0), f, a1);
+    MsSetChrTransparent(effect_target_get_chr_id(idx), alpha, frames);
 }
 
-void effect_target_set_org_mtx(int a0, void *a1)
+void effect_target_set_org_mtx(int idx, void *mtx)
 {
     float buf[4];
-    struct Chr *s2 = effect_target_get_handle(a0);
+    struct Chr *chr = effect_target_get_handle(idx);
 
-    if (a1 != 0) {
-        Ch_GetRootGlobalMatrix(s2, a1);
+    if (mtx != 0) {
+        Ch_GetRootGlobalMatrix(chr, mtx);
     } else if (g_targets_mode == 0) {
-        int s0 = effect_target_get_chr_id(a0);
-        MsGetChrPos(s0, buf);
-        MsSetChrPos(s0, buf);
+        int chr_id = effect_target_get_chr_id(idx);
+        MsGetChrPos(chr_id, buf);
+        MsSetChrPos(chr_id, buf);
     }
-    Ch_SetOrgMatrix(s2, a1);
+    Ch_SetOrgMatrix(chr, mtx);
 }
 
-void effect_target_face_target(int a0, int a1, int a2)
+void effect_target_face_target(int idx, int rampFrames, int holdFrames)
 {
-    int p = effect_target_get_chr_id(a0);
-    MsSetChrDirTarget(g_targets.caster, 2, p, a1, a2);
+    int chr_id = effect_target_get_chr_id(idx);
+    MsSetChrDirTarget(g_targets.caster, 2, chr_id, rampFrames, holdFrames);
 }

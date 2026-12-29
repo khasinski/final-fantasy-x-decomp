@@ -16,7 +16,7 @@ extern P8Motion g_cloak_motion_seq;
 extern MeshEffect09206 *g_scene_work;
 
 
-void shiva_summon_script_task(P8Task *a0)
+void shiva_summon_script_task(P8Task *task)
 {
     MeshEffect09206 *s1 = g_scene_work;
     s32 s0;
@@ -34,6 +34,6 @@ void shiva_summon_script_task(P8Task *a0)
         effect_camera_update_all();
     } else {
         s1->finished = 1;
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

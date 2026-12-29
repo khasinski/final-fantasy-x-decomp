@@ -28,16 +28,16 @@ extern void effect_timed_opt1_particle_burst_task(P8Task *);
 int provoke_uw_scene_init(void)
 {
     u8 *p = g_ovl_buf;
-    int a0;
+    int newStatus;
     int flag;
     int idx;
     int val;
     int *dat;
     P8Task *t;
 
-    a0 = g_target_new_status_flags;
+    newStatus = g_target_new_status_flags;
     g_shape_packet_buf = p;
-    flag = a0 >> 10;
+    flag = newStatus >> 10;
     flag &= 1;
     g_provoke_succeeded = flag;
     idx = effect_get_caster_chr_id();

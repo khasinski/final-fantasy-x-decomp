@@ -12,7 +12,7 @@ void diamond_dust_gray_fade_in(void)
     Sg_SetFocus(1, 0x20000);
 }
 
-void diamond_dust_get_hand_pos(void *a0)
+void diamond_dust_get_hand_pos(void *out)
 {
-    effect_target_get_bone_pos(-1, 0x8A, 0, a0);
+    effect_target_get_bone_pos(-1, 0x8A, 0, out);
 }

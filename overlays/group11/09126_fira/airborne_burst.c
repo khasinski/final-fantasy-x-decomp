@@ -1,10 +1,10 @@
 #include "shared/battle/resident_api.h"
 #include "scene_globals.h"
 
-void fira_single_task(EgoTaskCall *a0)
+void fira_single_task(EgoTaskCall *call)
 {
     ModelLight *o = &g_bg_light;
-    FiraScene *w = a0->context;
+    FiraScene *w = call->context;
     float t;
 
     t = w->elapsed + (1.0f / 30.0f);
@@ -27,7 +27,7 @@ void fira_single_task(EgoTaskCall *a0)
             o->color[0] = 1.0f;
 
             ego_bg_val_start_fade_with_threshold(o, 0, 0.05f, 1.0f);
-            ego_task_unlink(a0->task);
+            ego_task_unlink(call->task);
         }
         break;
     }

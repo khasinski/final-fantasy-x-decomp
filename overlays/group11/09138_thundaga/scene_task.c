@@ -6,9 +6,9 @@
 extern s32 g_caster_id;
 extern int ego_chr_is_flying(s32);
 
-void thundaga_task(EgoTaskCall *a0)
+void thundaga_task(EgoTaskCall *call)
 {
-    ThundagaWork *w = (ThundagaWork *)a0->context;
+    ThundagaWork *w = (ThundagaWork *)call->context;
     float t;
 
     t = w->time + (1.0f / 30.0f);
@@ -68,7 +68,7 @@ void thundaga_task(EgoTaskCall *a0)
             g_bg_light.color[0] = 1.0f;
 
             ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.05f, 1.0f);
-            ego_task_unlink(a0->task);
+            ego_task_unlink(call->task);
         }
         break;
     }

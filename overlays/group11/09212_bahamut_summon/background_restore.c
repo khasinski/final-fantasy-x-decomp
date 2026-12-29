@@ -3,7 +3,7 @@
 
 extern BahamutSummonWork *g_scene_work;
 
-void effect_get_saved_back_color(void *a0);
+void effect_get_saved_back_color(void *color);
 
 void bahamut_summon_restore_bg_and_fade(void)
 {

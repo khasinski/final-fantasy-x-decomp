@@ -9,7 +9,7 @@ extern OvlDraw70 g_glow_draw_req;
 extern void *g_model_draw_work_buf;
 extern void *g_reaper_mdc;
 
-int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *rootMatrix, void *cameraMatrix, void *screenMatrix, void *envTex, float scale, void *envRootMatrix);
 
 static __inline__ void scroll(int *offset, int step1, int step2)
 {
