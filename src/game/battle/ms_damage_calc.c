@@ -1897,7 +1897,7 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
 #endif
         return 0;
     }
-    if (btl.f4F != 0) {
+    if (btl.forceMiss != 0) {
         return 1;
     }
     r = brnd(MsGetRndChr(src->id, 1)) % 101;
@@ -2061,7 +2061,7 @@ int DmgCalc_InflictStatus(int casterId, BtlChr *caster, int targetId, BtlChr *ta
             undid = 0;
             immune = 0;
             st = 0;
-            if (hit && btl.f4F == 0) {
+            if (hit && btl.forceMiss == 0) {
                 if (j < 0) {
                     bit = 1 << i;
                     st = MsCheckStat(i);
@@ -2395,7 +2395,7 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int targetId, BtlChr *c,
             st = MsCheckStat2(i);
             resisted = 0;
 
-            if (btl.f4F == 0) {
+            if (btl.forceMiss == 0) {
                 if (((out->statusFlags >> BTL_ST_STONE) & 1) &&
 #ifdef FFX_BTL_LEGACY
                     !((mask >> BTL_ST2_EJECT) & 1) && !(mask & 1)) {

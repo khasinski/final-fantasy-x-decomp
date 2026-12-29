@@ -1133,7 +1133,7 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
             if (v > 0 && v < BTL_STATUS_TURNS_FIXED) {
                 if ((e->flags & BTL_TICK_TURN) != 0) {
                     p[i] = v - 1;
-                    if ((e->flags & BTL_UPDATE_TURN_EFFECT) != 0 && c->participation.bytes.fA8B == 0) {
+                    if ((e->flags & BTL_UPDATE_TURN_EFFECT) != 0 && c->participation.bytes.awayForSummon == 0) {
                         MsStatusEffect(id, c, e, v - 1, c->statusEffects);
                     }
                 }

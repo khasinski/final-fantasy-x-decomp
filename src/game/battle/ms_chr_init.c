@@ -231,7 +231,7 @@ void MsSetRamChrData(void)
         c->inputCueIndex = 0xFF;
         c->commandCueIndex = 0xFF;
         c->effectHitCount = 8;
-        c->fACF = 1;
+        c->castEffectOn = 1;
         c->effectLevel = 1;
         c->afterimageAllowed = 1;
         c->waitMotion = 0x10;
@@ -257,10 +257,10 @@ void MsSetRamChrData(void)
         c->scaleZ = 1.0f;
         c->bindScale = 1.0f;
         c->currentMotion = 0xFF;
-        c->f180 = 0;
-        c->f184 = 0;
+        c->motionInfo1 = 0;
+        c->motionInfo8 = 0;
         c->cueMoveSpeed = 3.0f;
-        c->f198 = 3.0f;
+        c->motionInfo4 = 3.0f;
         c->cueMoveAccel = 0.4f;
         c->turnFrames = 6;
         c->returnTurnFrames = 6;

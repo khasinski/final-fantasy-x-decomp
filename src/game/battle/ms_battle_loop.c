@@ -986,7 +986,7 @@ void MsBattleProcess_ChrDamage(void)
 #endif
         MsBattleSpecialCameraFree();
         MsResetAfterImage(c);
-        c->fACF = 1;
+        c->castEffectOn = 1;
         c->soundHitCount = -1;
         c->actionKind = 0;
         c->damageFlags = 0;
@@ -1394,7 +1394,7 @@ int MsCountChrReady(int mask) {
     for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             BtlChr *c = MsGetChr(i);
-            if (c->fCB != 0) {
+            if (c->waitForReturn != 0) {
                 if (c->attackReturnFlag != 0) {
                     n++;
                 }

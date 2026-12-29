@@ -100,7 +100,7 @@ typedef struct BattleCueQueues {
     BattleCommandQueue commands;
 } BattleCueQueues;
 extern BattleCueQueues g_BtlInputCue;
-int MsMessageCueRegist(int op, int arg0, int arg1, int skipBelow, int duration);
+int MsMessageCueRegist(int op, int subject, int detail, int skipBelow, int duration);
 int MsActChangeCommand(int id, int a, int b);
 float MsGetChrGround(int id);
 float MsPointLen2D(float *a, float *b);

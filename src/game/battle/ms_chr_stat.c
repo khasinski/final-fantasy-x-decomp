@@ -1540,7 +1540,7 @@ int MsGetChrStatInfo(int id, int stat, int selector, int *out) {
                 sum += c->captureResult;
                 break;
             case 343:
-                sum += c->f1C6;
+                sum += c->placeOnRead;
                 break;
             case 344:
                 sum += c->nameConvertOn;
@@ -2582,7 +2582,7 @@ int MsSetChrStatInfo(int id, int stat, int selector, int val) {
 #endif
 #ifndef FFX_BTL_LEGACY
             case 343:
-                c->f1C6 = bit;
+                c->placeOnRead = bit;
                 break;
             case 344:
                 c->nameConvertOn = bit;
@@ -2624,17 +2624,17 @@ float MsGetChrMotionInfo(int id, int property) {
         adjustOnEvade = 1;
         break;
     case 1:
-        v = c->f180;
+        v = c->motionInfo1;
         adjustOnEvade = 1;
         break;
     case 2:
-        v = c->f188;
+        v = c->motionInfo2;
         break;
     case 3:
         v = c->cueMoveSpeed;
         break;
     case 4:
-        v = c->f198;
+        v = c->motionInfo4;
         break;
     case 5:
         v = c->cueMoveInitialSpeed;
@@ -2646,7 +2646,7 @@ float MsGetChrMotionInfo(int id, int property) {
         v = c->weight;
         break;
     case 8:
-        v = c->f184;
+        v = c->motionInfo8;
         break;
     case 9:
         v = c->thickness;
@@ -2669,16 +2669,16 @@ void MsSetChrMotionInfo(int id, int property, float value) {
         c->attackDistance = value;
         break;
     case 1:
-        c->f180 = value;
+        c->motionInfo1 = value;
         break;
     case 2:
-        c->f188 = value;
+        c->motionInfo2 = value;
         break;
     case 3:
         c->cueMoveSpeed = value;
         break;
     case 4:
-        c->f198 = value;
+        c->motionInfo4 = value;
         break;
     case 5:
         c->cueMoveInitialSpeed = value;
@@ -2690,7 +2690,7 @@ void MsSetChrMotionInfo(int id, int property, float value) {
         c->weight = value;
         break;
     case 8:
-        c->f184 = value;
+        c->motionInfo8 = value;
         break;
     case 9:
         c->thickness = value;

@@ -174,8 +174,8 @@ int MsParseCommand(BattleCommand *ent)
     if ((cmd->flags >> 22) & 1) {
         c->params.dieAfterAction = 1;
     }
-    if (!((cmd->flags >> 26) & 1)) {
-        c->fACF = 0;
+    if (!((cmd->flags >> BTL_ACTION_CAST_EFFECT) & 1)) {
+        c->castEffectOn = 0;
     }
     for (i = 0; i < 4; i++) {
         /* The reset also covers the motion padding and both camera arguments. */
@@ -662,7 +662,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputState)
             ca->returnPosition.index = ca->movePosition.index;
 #endif
             if (mode > 0) {
-                ca->participation.bytes.fA8B = 1;
+                ca->participation.bytes.awayForSummon = 1;
                 ca->f1A = 1;
                 MsSetBtlChrWeight(outgoing, -1);
                 btl.summoner = incoming;
@@ -736,7 +736,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputState)
             } else {
                 btlgetdata.present[incoming] = 1;
                 if (mode < 0) {
-                    cb->participation.bytes.fA8B = 0;
+                    cb->participation.bytes.awayForSummon = 0;
                     cb->f1A = 0;
                     cue_type = ATTACH_NONE;
                     msSetChrBodyHit(cb, 3, 1);
@@ -879,7 +879,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
 
     effect = MsGetSummonMagicEffect(id, command, mode, &kind, &lower);
     if (mode == SUMMON_ENTER) {
-        if (btl.noEffectLoad != 0 || btl.f34 != 0 || effect == 0) {
+        if (btl.noEffectLoad != 0 || btl.noSummonEffect != 0 || effect == 0) {
             effect = 0;
             chr->bindEffectPending = 1;
         }

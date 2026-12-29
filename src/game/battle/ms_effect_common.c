@@ -593,7 +593,7 @@ s32 MsMagicEffectStart(s32 id, s32 summon) {
     if (id != BTL_NO_ACTOR) {
         caster = MsGetChr(id);
         if (caster->prayerEffectId == 0) {
-            if (caster->fACF != 0) {
+            if (caster->castEffectOn != 0) {
                 if (summon == 0) {
                     if ((btl.underwater != 0) || (caster->flying != 0)) {
                         entry = CAST_OVERDRIVE_WATER;

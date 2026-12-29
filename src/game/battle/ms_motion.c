@@ -20,7 +20,7 @@ s32 MsCheckMotionPosEnable(BtlChr *c) {
 
     if (c->linkParent == 0xFF) {
         if ((c->condition.bytes.death != 2 && c->condition.bytes.stone == 0
-                && (c->participation.bytes.active != 0 || c->participation.bytes.fA8B != 0 || c->deathReturn != 0))
+                && (c->participation.bytes.active != 0 || c->participation.bytes.awayForSummon != 0 || c->deathReturn != 0))
             || ((c->inputCueCount != 0 || c->commandCueCount != 0)
                 && (id = c->id, MsCheckInputCueExe(id) != 0 || MsCheckCommandCueExe(id) != 0))) {
             r = 1;

@@ -440,7 +440,7 @@ void MsBattleInit(void)
         if (FFXIsDebug() != 0) {
             func_204B058(btl.fieldIndex, btl.groupIndex, btl.memberIndex, (u32)g_MsDebugBattleLabel >> 16, g_MsDebugBattleLabel & 0xFFFF);
         }
-        btl.encountRequest = btl.f25;
+        btl.encountRequest = btl.keepEncountRequest;
     } else {
         btl.encountRequest = 0;
     }
@@ -1145,7 +1145,7 @@ int MsBattleLabelExe(int scene, int byScript, int kind) {
 int MsBattleExeClear(void) {
     s8 v = btl.encountRequest;
 
-    if (btl.f25 == 0) {
+    if (btl.keepEncountRequest == 0) {
         btl.encountRequest = 0;
 #ifdef FFX_TARGET_SEP28
         if (v != 0) {

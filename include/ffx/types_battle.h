@@ -27,7 +27,7 @@ typedef union BattleParticipation {
         s8 active;
         s8 savedActive;
         u8 scriptFlag295;
-        s8 fA8B;
+        s8 awayForSummon; /* an aeon has taken the place of the character */
     } bytes;
     u32 packed;
 } BattleParticipation;
@@ -309,7 +309,8 @@ enum BattleActionBit {
     BTL_ACTION_USE_WEAPON = 18,
     BTL_ACTION_REQUIRE_DEAD_OR_ZOMBIE = 23,
     BTL_ACTION_RAISES_OVERDRIVE = 24,
-    BTL_ACTION_TRANSFER_OVERDRIVE = 25
+    BTL_ACTION_TRANSFER_OVERDRIVE = 25,
+    BTL_ACTION_CAST_EFFECT = 26
 };
 
 /* The two low bits of attackFlags. Protect halves physical damage, Shell magical damage. */
@@ -820,7 +821,7 @@ typedef struct BtlChr {
     u8 attackMotionType; /* stat_attack_motion_type */
     u8 returnMotionType; /* stat_return_motion_type */
     u8 attackReturnFlag; /* stat_attack_return_flag */
-    u8 fCB;
+    u8 waitForReturn; /* the command cue waits while this character returns; nothing sets it by name */
     u8 attackNormalFrame; /* stat_attack_normal_frame */
     u8 attackNearFrame; /* stat_attack_near_frame */
     u8 attackMotionFrame; /* stat_attack_motion_frame */
@@ -923,13 +924,13 @@ typedef struct BtlChr {
     u8 attackIncSpeed, attackDecSpeed; /* stat_attack_dec_speed; stat_attack_inc_speed */
     u8 motionNumber; /* stat_motion_num; motion bin index (MsSetMotBinAddress) */
     float attackDistance;
-    float f180;
-    float f184;
-    float f188;
+    float motionInfo1; /* values 1, 8, 2 and 4 of MsGetChrMotionInfo, only for scripts */
+    float motionInfo8;
+    float motionInfo2;
     float cueMoveInitialSpeed;
     float cueMoveAccel;
     float cueMoveSpeed;
-    float f198;
+    float motionInfo4;
     float weight;
     u8 pad1A0[0x4];
     float thickness;
@@ -944,7 +945,7 @@ typedef struct BtlChr {
     u8 pad1C3[0x1];
     u8 group; /* stat_group */
     s8 flying; /* stat_fly */
-    s8 f1C6;
+    s8 placeOnRead; /* stat 343: put at the battle position when the model is read */
     u8 pad1C7[0x1];
     s8 adjustPos; /* stat_adjust_pos */
     BattlePositionRef movePosition; /* stat_move_area, stat_move_pos */
@@ -1038,7 +1039,7 @@ typedef struct BtlChr {
     u8 effectVar; /* stat_effvar */
     s8 reflectDone;
     u8 effectHitCount; /* stat_effect_hit_num */
-    u8 fACF;
+    u8 castEffectOn; /* effect and sound before the action (MsMagicEffectStart) */
     u8 magicEffectGround; /* stat_magic_effect_ground */
     u8 magicEffectWater; /* stat_magic_effect_water */
     u8 normalEffectCount;

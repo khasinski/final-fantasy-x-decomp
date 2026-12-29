@@ -209,8 +209,9 @@ typedef struct BattleReadCue {
 /* Game/system work area at btl (0x2148 bytes).
    About a hundred named globals between 0x3172F0 and 0x319438 (g_BtlCameraState, g_BtlDebugCameraSleepOn, ...) are
    members of it, and those members have their names.
-   DEBT(NAME): the meaning of the members named by letter and offset is unknown: f25, f37 and f4F are never written,
-   f58, f5B, f151C and f151D are only cleared, p6C is only freed, and f2109 is the unexplained first argument of MsBattleExe. The other names follow the use. */
+   DEBT(NAME): the meaning of the members named by letter and offset is unknown: f37 is never written, f58, f5B, f151C
+   and f151D are only cleared, p6C is only freed, and f2109 is the unexplained first argument of MsBattleExe. The other
+   names follow the use; nothing writes keepEncountRequest and forceMiss by name. */
 typedef struct GameState {
     /* Set by a script (Native_70a5), used instead of yiGetBattleCenter while mapCenterOn is set. */
 #ifdef FFX_TARGET_JP
@@ -232,7 +233,7 @@ typedef struct GameState {
     s32 battleSceneFile;
     s32 effectCameraKey;
     u8 pad24[0x1];
-    s8 f25;
+    s8 keepEncountRequest; /* MsBattleExeClear leaves the request, so the battle starts again */
     u8 debugPcFileTableSelect;
     s8 encountFade;
     s8 debugNoDamageMonster;
@@ -247,7 +248,7 @@ typedef struct GameState {
     u8 debugFreeMp;
     s8 forceEffectZero;
     s8 forceEventEffectZero;
-    s8 f34; /* tested with noEffectLoad in MsInsertChrCommand; nothing sets it by name */
+    s8 noSummonEffect; /* tested with noEffectLoad in MsInsertChrCommand; nothing sets it by name */
     s8 debugFull;
     s8 noStatusChange, f37, debugNoVariance, debugNoCrit;
     s8 forceHit;
@@ -264,7 +265,7 @@ typedef struct GameState {
     u8 mapCircleOn;
     s8 holdEffectStart;
     s8 forcePartyHpOne, forceMonsterHpOne;
-    s8 f4F;
+    s8 forceMiss; /* attacks, status changes and escapes all fail */
     s8 loadExtraEquipment;
     u8 pad51;
     s8 menuSkipAll;

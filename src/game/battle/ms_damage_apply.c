@@ -1247,7 +1247,7 @@ int MsCalcEscape(int id, BtlChr *unusedChr) {
 #ifdef FFX_TARGET_SEP28
     printf(g_MsCalcEscapeFmt, roll, rule);
 #endif
-    if (rule != ESCAPE_FORBIDDEN && btl.f4F == 0 && (roll < ESCAPE_THRESHOLD || rule == ESCAPE_GUARANTEED)) return 1;
+    if (rule != ESCAPE_FORBIDDEN && btl.forceMiss == 0 && (roll < ESCAPE_THRESHOLD || rule == ESCAPE_GUARANTEED)) return 1;
     return 0;
 }
 

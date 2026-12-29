@@ -275,7 +275,7 @@ Chr *MsBtlChrRegist(int a, s32 model)
 #ifdef FFX_BTL_LEGACY
     if (created != 0 || g_BtlPlaceChrsOnRead != 0) {
 #else
-    if (created != 0 || g_BtlPlaceChrsOnRead != 0 || c->f1C6 != 0) {
+    if (created != 0 || g_BtlPlaceChrsOnRead != 0 || c->placeOnRead != 0) {
 #endif
         MsGetChrBtlPos(id, pos);
         Ch_SetPos3(chr, pos[0], pos[1], pos[2]);
