@@ -44,9 +44,9 @@ void MsEffectEnvFree(void) {
     }
 }
 
-void MsEffectWeaponInit(struct Oef2Hdr *a, int b) {
-    MsGetChr(b)->weaponEffectOn = 1;
-    op_et_weapon_init(a, b);
+void MsEffectWeaponInit(struct Oef2Hdr *resource, int id) {
+    MsGetChr(id)->weaponEffectOn = 1;
+    op_et_weapon_init(resource, id);
 }
 
 void MsEffectWeaponFree(int id) {
@@ -173,7 +173,7 @@ int Sg_FilterReset(void);
 void MsWeaponRead(int id, int a, int b);
 void MsSetChrMoveFlagAll(int flag);
 int MsEffectMotionDone(int unused, BtlChr *c);
-void MsEffectBackToIdle(int a, BtlChr *c);
+void MsEffectBackToIdle(int id, BtlChr *c);
 void MsEffectCamRegist(BtlChr *o);
 void MsEffectReflect(int id, BtlChr *c);
 void MsEffectEnd(BtlChr *c, s32 target, s32 mode, s32 flag);
@@ -373,15 +373,15 @@ int MsEffectMotionDone(int unused, BtlChr *c) {
     return r;
 }
 
-void MsEffectBackToIdle(int a, BtlChr *c) {
-    u8 k;
-    MsActionRequest(a, 0xFF, 7, 0, 2, 0);
+void MsEffectBackToIdle(int id, BtlChr *c) {
+    u8 motion;
+    MsActionRequest(id, 0xFF, 7, 0, 2, 0);
     MsPopBtlPos(c);
     MsMenuOpenTitleWindow(g_BtlParsedCommand, 0x3C);
-    k = c->presentation.motion[0];
+    motion = c->presentation.motion[0];
     c->nextMotion = 0xFF;
-    MsSetMotion(a, k, 1, 1, 1, 0, 0);
-    MsAtelRequestMagicCamera(0, a, c->currentCommandId, c->presentation.camera[0], c->presentation.cameraArg[0], 1, 1, 0, 0);
+    MsSetMotion(id, motion, 1, 1, 1, 0, 0);
+    MsAtelRequestMagicCamera(0, id, c->currentCommandId, c->presentation.camera[0], c->presentation.cameraArg[0], 1, 1, 0, 0);
 }
 
 void MsEffectProcess(int mode) {
@@ -792,16 +792,16 @@ int MsEffectCheck(void) {
     return n;
 }
 
-int MsGetEff2Chr(int xArg) {
-    u8 x = xArg;
-    return x;
+int MsGetEff2Chr(int effectKey) {
+    u8 actorId = effectKey;
+    return actorId;
 }
 
 int MsMotBinFrame(int id, BtlChr *c, int b, int b0);
 void Ch_MotionSetHokan(Chr *chr, int v);
 
-int MsEffectSetMotion(int id, int b) {
-    int res = 0;
+int MsEffectSetMotion(int id, int motion) {
+    int frames = 0;
     BtlChr *c;
     Chr *chr;
 
@@ -809,8 +809,8 @@ int MsEffectSetMotion(int id, int b) {
     c = MsGetChr(id);
     chr = c->chr;
     if (chr != 0 && c->motionReady != 0 && c->condition.bytes.stone == 0) {
-        int flag = b & 0x8000;
-        b &= 0xFFFF7FFF;
+        int skipBlend = motion & 0x8000;
+        motion &= 0xFFFF7FFF;
         c->weakMotion = 0;
         c->motionDisabled = 1;
         c->motionPlaying = 1;
@@ -822,28 +822,28 @@ int MsEffectSetMotion(int id, int b) {
             MsEffectSetSpeed(id, c->motionSpeed);
         }
         Ch_ResetMotion(chr);
-        Ch_SetSysMotion(chr, c->systemMotionType, b);
-        if (flag != 0) {
+        Ch_SetSysMotion(chr, c->systemMotionType, motion);
+        if (skipBlend != 0) {
             Ch_MotionSetNextHokan(chr, 0);
             Ch_MotionSetHokan(chr, 0);
         } else {
             if ((c->flags & 0x80) == 0) {
                 Ch_MotionSetNextHokan(chr, 0);
             }
-            Ch_MotionSetHokan(chr, MsMotBinFrame(id, c, b, c->currentMotion));
+            Ch_MotionSetHokan(chr, MsMotBinFrame(id, c, motion, c->currentMotion));
         }
-        c->currentMotion = b;
-        res = Ch_GetSeqFrame(chr);
-        if (res <= 0) {
+        c->currentMotion = motion;
+        frames = Ch_GetSeqFrame(chr);
+        if (frames <= 0) {
             c->fF4 = 1;
         } else {
             c->fF4 = 0;
         }
 #ifdef FFX_TARGET_SEP28
-        printf(g_MsEffectSetMotionFmt, id, chr, b, res);
+        printf(g_MsEffectSetMotionFmt, id, chr, motion, frames);
 #endif
     }
-    return res;
+    return frames;
 }
 
 int MsEffectCheckMotion(int arg) {
@@ -879,21 +879,21 @@ int MsEffectResetMotionDisable(BtlChr *c) {
     return 0;
 }
 
-void MsEffectEndMotion(int id, int a) {
+void MsEffectEndMotion(int id, int endMode) {
     int ch = id & 0xFF;
     BtlChr *c = MsGetChr(ch);
-    int run;
-    int arg;
+    int startMotion;
+    int motion;
 
     if (MsEffectResetMotionDisable(c) != 0) {
-        if (a != 3) {
+        if (endMode != 3) {
             MsSetChrMoveFlag(ch, 0);
         }
-        run = 0;
-        arg = 0;
-        switch (a) {
+        startMotion = 0;
+        motion = 0;
+        switch (endMode) {
         case 5:
-            run = 1;
+            startMotion = 1;
             c->weakMotion = 3;
             break;
         case 4:
@@ -904,35 +904,35 @@ void MsEffectEndMotion(int id, int a) {
             }
         case 0:
         case 3:
-            run = 1;
+            startMotion = 1;
             break;
         case 1:
         case 6:
-            c->f109 = a;
+            c->f109 = endMode;
             c->directionChangeFlag = 0;
             break;
         }
         c->weakMotionOff = 0;
         if (c->dying != 0) {
-            run = 1;
-            arg = 8;
+            startMotion = 1;
+            motion = 8;
         }
         MsSetChrWeak(ch, -1);
-        if (run != 0) {
-            MsSetMotion(ch, arg, 0, 0, 1, 0, 0);
+        if (startMotion != 0) {
+            MsSetMotion(ch, motion, 0, 0, 1, 0, 0);
         }
 #ifdef FFX_TARGET_SEP28
-        printf(g_MsEffectEndMotionFmt, ch, a, arg, c->weakMotion, c->params.weakState);
+        printf(g_MsEffectEndMotionFmt, ch, endMode, motion, c->weakMotion, c->params.weakState);
 #endif
     }
 }
 
-void MsEffectSetSpeed(int id, int v) {
+void MsEffectSetSpeed(int id, int speed) {
     BtlChr *c = MsGetChr((u8)id);
-    if (v < 0) {
+    if (speed < 0) {
         c->effectMotionSpeedOn = 0;
     } else {
-        c->effectMotionSpeed = v;
+        c->effectMotionSpeed = speed;
         c->effectMotionSpeedOn = 1;
     }
     MsCalcMotionSpeed(c);
@@ -999,20 +999,20 @@ void MsEventEffectReadDone(CdReadRequest *req) {
 #endif
 }
 
-int MsEventEffectRead(int a) {
+int MsEventEffectRead(int effectId) {
     if (g_MsEventEffectState == EFFECT_STATE_IDLE) {
         int idx;
         int size;
-        btl.lastMagic2 = a;
+        btl.lastMagic2 = effectId;
         if (btl.forceEventEffectZero != 0) {
-            a = 0;
+            effectId = 0;
         }
         GetCD()->f10(BATTLE_EFFECT_GROUP);
-        idx = MsEffectFileNumber(a, -1);
+        idx = MsEffectFileNumber(effectId, -1);
         size = GetCD()->f14(idx);
 #ifdef FFX_TARGET_SEP28
         if (btl.debugTrace != 0) {
-            printf(g_MsEventEffectReadFmt, GetCD()->fileName.pc(idx), a, idx, size);
+            printf(g_MsEventEffectReadFmt, GetCD()->fileName.pc(idx), effectId, idx, size);
         }
 #endif
         if (size > 0) {
@@ -1072,12 +1072,12 @@ s8 MsEventEffectGetStat(void) {
     return g_MsEventEffectState;
 }
 
-int MsEventEffectStart(int a) {
+int MsEventEffectStart(int actorId) {
     if (g_MsEventEffectState == EFFECT_STATE_WAIT_READY) {
         int id;
         BattleEffectOverlay *cb;
         EVENT_EFFECT_KEEP_FPS = Sg_SetKeepFps(0);
-        id = MsGetEffID(g_MsEventEffectCounter, EFFECT_KIND_EVENT, a);
+        id = MsGetEffID(g_MsEventEffectCounter, EFFECT_KIND_EVENT, actorId);
         g_MsEventEffectId = id;
         g_MsEventEffectState = EFFECT_STATE_RUNNING;
         cb = g_MsEventEffectOverlay;
@@ -1099,11 +1099,11 @@ int MsEventEffectStart(int a) {
     return g_MsEventEffectState;
 }
 
-void MsEffectCameraCall(int v, int b) {
-    if (v >= 0) {
-        btl.effectCameraKey = v;
+void MsEffectCameraCall(int effectKey, int enabled) {
+    if (effectKey >= 0) {
+        btl.effectCameraKey = effectKey;
     }
-    btl.effectCameraOn = b;
+    btl.effectCameraOn = enabled;
 }
 
 #ifndef FFX_PARTIAL_EE
