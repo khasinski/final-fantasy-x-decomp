@@ -533,7 +533,7 @@ D_00323648	g_TOMessageCallbackTable	ps2	agent-descr	high	V4MenuDef table indexed
 D_003236E0	g_TOPowersOfTen	ffxsym	agent-pc	high	pc@0xc5a040 s32 powers of ten used by TOIntToMes and TOFuncPadMessageInputValue
 D_00323708	g_TOMacroFallbackText	ps2	agent-review	high	ROM text 3B 3B 3B 00 returned by TOGetChangeMacroAddress when the macro has no value; MacroDic_Load never touches it
 D_00323710	g_TOWindowCallbacks	ps2	agent-descr	high	table of window style callbacks (init/opening/onOpen/closing/onClose/draw)
-D_00323848	g_TOMessageWindowFrameTable	ps2	agent-descr	high	R4Frame[] x/y/w/h per window kind in Place/SetPosition/GetWH
+D_00323848	g_TOMessageWindowFrameTable	ps2	agent-descr	high	MessageFrameInsets[] left/top/right/bottom per window style in TOPlaceMessageWindow
 D_003238A8	g_TOSwapEnvNBState	ps2	agent-descr	high	state counter printed in SwapInternationalEnvExecNonBlock
 D_003238AC	g_TOSwapEnvLanguage	ps2	agent-descr	high	language id passed to TODVDFileRead (4 or 0x12) in SwapInternationalEnv
 D_003238B0	g_TOSwapEnvDone	ps2	agent-review	high	NonBlock sets it to 1 only in the last state (28), where ExecFlag goes to 0, and returns it: finished, not busy
