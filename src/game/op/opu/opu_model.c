@@ -250,7 +250,7 @@ u16 *ope_md(ScriptThread *th, u16 *pc)
     sub->drawSelector = 2;
     sub->data.draw.playback.resource = model;
     sub->data.draw.flags = 0x80;
-    sub->data.draw.mode.drawId = 0x48;
+    sub->data.draw.mode.alphaBlend = 0x48;
 
     sub->scratch.ub[0] = ((s16)th->flags & 0xE000) >> 13;
     sub->scratch.ub[1] = ((u32)th->flags & 0xE00) >> 9;

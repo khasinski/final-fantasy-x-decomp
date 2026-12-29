@@ -234,8 +234,8 @@ void pppDrawMdlDraw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
     }
-    draw.drawId = omdDrawId(mdl);
-    draw.x0A = 0;
+    draw.alphaBlend = omdAlphaBlend(mdl);
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -247,12 +247,12 @@ void pppDrawMdlDraw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.secondMatrix = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
-void pppDrawMdlSemiDraw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
+void pppDrawMdlSemiDraw(ScriptWork *base, ParticleAlphaBlendKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     OmdH *mdl;
@@ -269,15 +269,15 @@ void pppDrawMdlSemiDraw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ct
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
     }
-    draw.x0A = 0;
-    draw.drawId = param->drawId;
+    draw.unused0A = 0;
+    draw.alphaBlend = param->alphaBlend;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.secondMatrix = draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
@@ -318,8 +318,8 @@ void pppDrawMdlTsDraw(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
     }
-    draw.drawId = omdDrawId(mdl);
-    draw.x0A = 0;
+    draw.alphaBlend = omdAlphaBlend(mdl);
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -332,7 +332,7 @@ void pppDrawMdlTsDraw(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *
     draw.textureOffsets.packed = 0;
     draw.uv.offset.u = (s32)(w->u * 65536.0f);
     draw.uv.offset.v = (s32)(w->v * 65536.0f);
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.secondMatrix = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }

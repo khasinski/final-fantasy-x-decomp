@@ -178,7 +178,7 @@ s8 pppSRandDownHCV_Scale(s16 a, float s);
     ((T6_LtRes *)((u8 *)g_PppCurrentHeapMgr->res + ((u32)(index) << 5)))
 
 /* Model events start with the trigger time and a resource index.
- * The draw options follow the optional draw ID or UV animation data. */
+ * The draw options follow the optional blend mode or UV animation data. */
 typedef struct ParticleModelOptions {
     u8 flags;
     u8 enable200;
@@ -194,12 +194,12 @@ typedef struct ParticleModelKey {
     u8 randomize[3];
 } ParticleModelKey;
 
-typedef struct ParticleDrawIdKey {
+typedef struct ParticleAlphaBlendKey {
     s32 triggerTime;
     u32 resIdx;
-    u16 drawId;
+    u16 alphaBlend;
     ParticleModelOptions options;
-} ParticleDrawIdKey;
+} ParticleAlphaBlendKey;
 
 /* The image and palette share a frame. Initializing frame to count
  * makes the first advance wrap to frame zero. */

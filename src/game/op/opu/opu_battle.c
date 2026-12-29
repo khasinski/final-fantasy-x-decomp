@@ -1640,15 +1640,15 @@ void opus_encount0_draw(ScriptThread *th, ScriptSub *sub, EncGrid *grid)
 
     {
         float unit;
-        uptr value; /* DEBT(TYPE): one register for the draw ID, then the address of the work buffer. */
+        uptr value; /* DEBT(TYPE): one register for the blend mode, then the address of the work buffer. */
         u32 word; /* the texture offsets, then the draw parameters */
         u32 flags;
         const s32 *params = &sub->data.draw.params.word;
         ctx->color.packed = 0x80808080;
         drawMatrix = th->drawMatrix;
         scaleMatrix = th->workMatrix.values;
-        value = sub->data.draw.mode.drawId;
-        ctx->drawId = value;
+        value = sub->data.draw.mode.alphaBlend;
+        ctx->alphaBlend = value;
         *(u64 *)&ctx->uv.packed = 0; /* DEBT(CAST): keep the UV clear after the ID store. */
         f = sub->params[0].w;
         unit = f * (1.0f / 2097152.0f);
@@ -1662,7 +1662,7 @@ void opus_encount0_draw(ScriptThread *th, ScriptSub *sub, EncGrid *grid)
         MODEL_GEOMETRY_CLEAR(&ctx->geometry);
         ctx->secondMatrix = 0;
         word = *params;
-        ctx->x40 = word;
+        ctx->drawParams = word;
         ctx->matrix = drawMatrix;
         ctx->workBuffer = (u8 *)value;
         op_unit_m_scale(scaleMatrix, unit);
@@ -2276,18 +2276,18 @@ void opus_encount4_draw(void *models, void *command)
     Vec4 *projectedMatrix;
     Vec4 *localMatrix;
     void *workBuffer;
-    u16 *drawId;
+    u16 *alphaBlend;
     s16 *lightArgs;
 
     slot = opus_no_get(pool, source, drawCommand->slot);
     opus_view_screen_matrix(camera.rows);
 
     workBuffer = pool->slots.workBuffer;
-    drawId = &slot->data.draw.mode.drawId;
+    alphaBlend = &slot->data.draw.mode.alphaBlend;
     block.request.flags = ENC_MODEL_FLAGS;
     request = &block.request;
     request->workBuffer = workBuffer;
-    request->drawId = *drawId;
+    request->alphaBlend = *alphaBlend;
     request->textureOffsets.packed = 0;
     request->uv.packed = 0;
     request->color.packed = 0x80808080;
@@ -2349,18 +2349,18 @@ void opus_encount4_ref_draw(void *models, void *command)
     OpMdDrawReq *request;
     Vec4 *projectedMatrix;
     Vec4 *localMatrix;
-    u16 *drawId;
+    u16 *alphaBlend;
     s16 *lightArgs;
 
     slot = opus_no_get(pool, source, drawCommand->slot);
     opus_view_screen_matrix(camera.rows);
 
     {
-        drawId = &slot->data.draw.mode.drawId;
+        alphaBlend = &slot->data.draw.mode.alphaBlend;
         block.request.flags = ENC_MODEL_FLAGS;
         request = &block.request;
         request->workBuffer = pool->slots.workBuffer;
-        request->drawId = *drawId;
+        request->alphaBlend = *alphaBlend;
         /* DEBT(CAST): word stores keep the UV loads after the scale constant. */
         *(u32 *)&request->textureOffsets = 0;
         ((s32 *)&request->uv)[0] = (s32)(slot->params[0].xyz[0] * 65536.0f);

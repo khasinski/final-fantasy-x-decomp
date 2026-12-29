@@ -404,7 +404,7 @@ void megiddo_flame_shadow_init_seq(W3Task *task)
     obj->rgba[2] = 1.0f;
     obj->rgba[3] = 0.4f;
     rcefObjSetupDraw(&g_RcefMainCtx, obj, 2);
-    *(u8 *)&obj->draw.draw.request.drawId = 72; /* low byte only */
+    *(u8 *)&obj->draw.draw.request.alphaBlend = 72; /* low byte only */
     rcefTaskSetSeq(task, megiddo_flame_shadow_track_seq);
 }
 

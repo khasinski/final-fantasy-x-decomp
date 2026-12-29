@@ -468,15 +468,15 @@ int penance_death_draw(void)
     sceVu0MulMatrix(worldScreen, g_pppScreenMatrix, worldScreen);
     draw.request.color.packed = 0x80808080;
     draw.request.flags = 0x1C;
-    draw.request.drawId = 0x44;
+    draw.request.alphaBlend = 0x44;
     draw.request.specular = 0x808080;
     draw.request.workBuffer = g_SgPacketPtr;
-    draw.request.x0A = 0;
+    draw.request.unused0A = 0;
     draw.request.geometry.normals = 0;
     draw.request.geometry.points = 0;
     draw.request.textureOffsets.packed = 0;
     draw.request.uv.packed = 0;
-    draw.request.x40 = 0;
+    draw.request.drawParams = 0;
     sceVu0UnitMatrix(lightColors);
     sceVu0UnitMatrix(lightPositions);
     sceVu0UnitMatrix(localMatrix);

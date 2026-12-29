@@ -504,7 +504,7 @@ u16 *ope_anm(ScriptThread *th, u16 *pc)
 
     sub->drawSelector = 1;
     sub->data.draw.flags = OPP_SHAPE_DEFAULT_FLAGS;
-    sub->data.draw.mode.drawId = 0x48;
+    sub->data.draw.mode.alphaBlend = 0x48;
     sub->data.draw.playback.anim.animation = animation;
     sub->data.draw.playback.anim.scale = 0x100;
     sub->data.draw.playback.anim.rotation = 0;
@@ -584,7 +584,7 @@ u16 *opu_otz(ScriptThread *th, u16 *pc) {
 }
 
 u16 *opu_alpha(ScriptThread *th, u16 *pc) {
-    th->sub->data.draw.mode.drawId = pc[1];
+    th->sub->data.draw.mode.alphaBlend = pc[1];
     return pc + 2;
 }
 
@@ -645,7 +645,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
 
     opus_draw_on(&th->pool.slots, th->slotIndex);
     sub->data.draw.flags = OPP_SHAPE_DEFAULT_FLAGS;
-    sub->data.draw.mode.drawId = 0x48;
+    sub->data.draw.mode.alphaBlend = 0x48;
     sub->data.draw.params.word = 0;
     sub->data.draw.playback.yodare.count = 0;
 

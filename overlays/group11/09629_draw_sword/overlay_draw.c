@@ -7,7 +7,7 @@
 typedef struct {
     s32 flags;
     void *workBuffer;
-    u16 drawId;
+    u16 alphaBlend;
     u8 pad0A[2];
     u32 textureOffsets;
     s32 u, v;                   /* 0x10 16.16 */
@@ -54,7 +54,7 @@ void EgoChrOvr_visit(EgoShortVisit *visit)
                 request.flags = 0x1C;
                 request.specular = 0;
                 request.textureOffsets = 0;
-                request.drawId = 0x48;
+                request.alphaBlend = 0x48;
                 request.u = overlay->offsetU;
                 request.workBuffer = g_SgPacketPtr;
                 request.v = overlay->offsetV;

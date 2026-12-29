@@ -9,7 +9,7 @@ extern void Ch_TextureLoadClut(struct Chr *, s32);
 typedef struct {
     s32 flags;
     void *workBuffer;
-    u16 drawId, pad0A;
+    u16 alphaBlend, pad0A;
     u32 textureOffsets;
     s32 u, v;
     u32 color, specular;
@@ -17,9 +17,9 @@ typedef struct {
     void *viewMatrix;
     u8 *packet;
     void *positions, *normals;
-    u32 x40;
+    u32 drawParams;
     void *secondMatrix;
-    u32 x48;
+    u32 unused48;
     u8 baseLevel, lightLevel;
     u8 pad4E[0x22];
 } __attribute__((aligned(8))) NodeDrawRequest;
@@ -67,7 +67,7 @@ void EgoChrOvr_visit(EgoIter *visit)
                 pkt.textureOffsets = 0;
                 pkt.u = 0;
                 pkt.v = 0;
-                pkt.drawId = 0x44;
+                pkt.alphaBlend = 0x44;
                 positions[0].w = 0.035f;
                 pkt.workBuffer = g_SgPacketPtr;
                 pkt.color = draw->color;
@@ -85,7 +85,7 @@ void EgoChrOvr_visit(EgoIter *visit)
                 colors[3].x = 0.0f;
                 pkt.positions = 0;
                 pkt.normals = 0;
-                pkt.x40 = 0;
+                pkt.drawParams = 0;
                 sceVu0MulMatrix(matrix, g_ego_world_screen_mtx, draw->transform->worldMatrix);
 
                 pkt.lightColors = colors;

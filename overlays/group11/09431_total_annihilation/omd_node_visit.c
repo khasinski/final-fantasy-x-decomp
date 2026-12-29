@@ -26,13 +26,13 @@ void EgoOmd_visit(EgoShortVisit *visit)
         draw.flags = 0x1C;
         draw.specular = 0;
         draw.positions = (u8 *)mesh + mesh->va;
-        draw.drawId = *(u16 *)&mesh->blend.bytes.alpha;
+        draw.alphaBlend = *(u16 *)&mesh->blend.bytes.alpha;
         draw.normals = (u8 *)mesh + mesh->na;
         draw.textureOffsets = 0;
         draw.workBuffer = g_SgPacketPtr;
         draw.color = *(u32 *)&omd->red;
         draw.uv = 0;
-        draw.x40 = 0;
+        draw.drawParams = 0;
         sceVu0MulMatrix(screenMatrix, g_ego_world_screen_mtx, omd->transform->worldMatrix);
 
         draw.matrix = screenMatrix;

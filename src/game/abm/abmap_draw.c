@@ -805,15 +805,15 @@ void abmap_draw_cursor_ring(void)
     param.flags = 4;
     param.color.packed = g_AbmapPlayerCursorRingColors[base->currentPlayer];
     param.color.channel[3] = base->pulseLevel >> 1;
-    param.drawId = 0x48;
+    param.alphaBlend = 0x48;
     param.workBuffer = (void *)TO_BUF_CMD_REC_ADDR;
     param.specular = 0;
-    param.x0A = 0;
+    param.unused0A = 0;
     param.geometry.normals = 0;
     param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
-    param.x40 = 0;
+    param.drawParams = 0;
     param.matrix = viewMatrix;
     param.secondMatrix = placementMatrix;
     param.localMatrix = 0;
@@ -958,12 +958,12 @@ void AbmapDrawNodeHalos(void)
     ang = lpamng->frameCounter << 11;
     param.workBuffer = (void *)TO_BUF_CMD_REC_ADDR;
     param.specular = 0;
-    param.x0A = 0;
+    param.unused0A = 0;
     param.geometry.normals = 0;
     param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
-    param.x40 = 0;
+    param.drawParams = 0;
     param.matrix = viewMatrix;
     param.secondMatrix = placementMatrix;
     param.lightPositions = 0;
@@ -1015,7 +1015,7 @@ void AbmapDrawNodeHalos(void)
 
                         d = 0x10000 - d;
                         e = (peakBrightness * d) >> 16;
-                        param.drawId = 0x48;
+                        param.alphaBlend = 0x48;
                         param.color.packed = 0x80808080;
                         d = e & 0xFF;
                         placementMatrix[14] = 16896.0f;
@@ -1055,7 +1055,7 @@ void AbmapDrawNodeHalos(void)
                         v += k >> 3;
                         MMI_ABM_SPLAT(bright, v, v);
                     }
-                    param.drawId = alpha8 | 0x64;
+                    param.alphaBlend = alpha8 | 0x64;
                     for (j = 0; j < BTL_MAIN_PARTY; j++, offs++, mask >>= 1) {
                         if (mask & 1) {
                             u32 c;
@@ -1880,7 +1880,7 @@ void AbmapDrawBoard(void)
 #endif
     }
 #endif
-    param.drawId = 0x44;
+    param.alphaBlend = 0x44;
     modelWork = TO_BUF_CMD_REC_ADDR;
     view = viewMatrix;
 #else
@@ -1891,12 +1891,12 @@ void AbmapDrawBoard(void)
     param.workBuffer = (void *)modelWork;
     param.secondMatrix = placementMatrix;
     param.specular = 0;
-    param.x0A = 0;
+    param.unused0A = 0;
     param.geometry.normals = 0;
     param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
-    param.x40 = 0;
+    param.drawParams = 0;
     param.matrix = view;
     param.lightPositions = 0;
     param.lightColors = 0;
@@ -1914,10 +1914,10 @@ void AbmapDrawBoard(void)
     op1_md_draw((OmdH *)g_AbmapMapBoardModel, &param);
 #else
     if (((menu->options.flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK) != ABM_GRID_TYPE_2) {
-        param.drawId = 0x44;
+        param.alphaBlend = 0x44;
         op1_md_draw((OmdH *)g_AbmapMapBoardModel, &param);
     } else {
-        param.drawId = 0x48;
+        param.alphaBlend = 0x48;
         op1_md_draw((OmdH *)g_AbmapMapBoardModelAlt, &param);
     }
 #endif
@@ -1973,14 +1973,14 @@ void abmap_draw_chr_rings_and_labels(void)
     e = lpamng->points;
     currentNode = lpamng->points[lpamng->currentPlayer].nodeIndex;
     param.specular = 0;
-    param.drawId = 0x48;
-    param.x0A = 0;
+    param.alphaBlend = 0x48;
+    param.unused0A = 0;
     param.geometry.normals = 0;
     param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
     param.workBuffer = (void *)TO_BUF_CMD_REC_ADDR;
-    param.x40 = 0;
+    param.drawParams = 0;
     param.matrix = viewMatrix;
     param.secondMatrix = placementMatrix;
     param.localMatrix = 0;

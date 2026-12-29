@@ -126,7 +126,7 @@ void rcefChrInit(void *work)
     memset(&obj->draw, 0, sizeof(obj->draw));
     sub->flags = RCEF_MODEL_FLAGS;
     sub->workBuffer = g_SgPacketPtr;
-    *(u8 *)&sub->drawId = RCEF_ALPHA_SOURCE_OVER;
+    *(u8 *)&sub->alphaBlend = RCEF_ALPHA_SOURCE_OVER;
     sub->color.channel[3] = RCEF_LIGHT_UNITY;
     sub->color.channel[2] = RCEF_LIGHT_UNITY;
     sub->color.channel[1] = RCEF_LIGHT_UNITY;

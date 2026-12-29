@@ -84,12 +84,12 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
         draw.viewMatrix = 0;
     }
     draw.workBuffer = g_SgPacketPtr;
-    if (k->drawId.low == 0xFF) {
-        draw.drawId = omdDrawId(mdl);
+    if (k->alphaBlend.low == 0xFF) {
+        draw.alphaBlend = omdAlphaBlend(mdl);
     } else {
-        draw.drawId = k->drawId.value;
+        draw.alphaBlend = k->alphaBlend.value;
     }
-    draw.x0A = 0;
+    draw.unused0A = 0;
     draw.textureOffsets.packed = 0;
     draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
@@ -106,7 +106,7 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
     draw.specular = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
@@ -189,12 +189,12 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
         draw.viewMatrix = 0;
     }
     draw.workBuffer = g_SgPacketPtr;
-    if (k->drawId.low == 0xFF) {
-        draw.drawId = omdDrawId(mdl);
+    if (k->alphaBlend.low == 0xFF) {
+        draw.alphaBlend = omdAlphaBlend(mdl);
     } else {
-        draw.drawId = k->drawId.value;
+        draw.alphaBlend = k->alphaBlend.value;
     }
-    draw.x0A = 0;
+    draw.unused0A = 0;
     draw.textureOffsets.packed = 0;
     draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
@@ -211,7 +211,7 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
     draw.specular = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 

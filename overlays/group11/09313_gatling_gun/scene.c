@@ -112,29 +112,29 @@ void gatling_gun_shell_draw_init(void)
 
     p->flags = 0x80;
     p->packetStart = Sg_PacketGetPtr();
-    p->drawIdHi = 0x80;
+    p->alphaFix = 0x80;
     p->red = 0x80;
     p->green = 0x80;
     p->blue = 0x80;
     p->alpha = 0x80;
-    p->drawIdLo = 0x44;
-    p->x42 = 9;
-    p->x0A = 0;
-    p->x0C = 0;
-    p->x0E = 0;
+    p->alphaMode = 0x44;
+    p->depthBias = 9;
+    p->unused0A = 0;
+    p->textureOffset = 0;
+    p->paletteOffset = 0;
     p->u = 0;
     p->v = 0;
-    p->x1C = 0;
-    p->x1D = 0;
-    p->x1E = 0;
-    p->x1F = 0;
+    p->specularRed = 0;
+    p->specularGreen = 0;
+    p->specularBlue = 0;
+    p->specularAlpha = 0;
     p->matrix = 0;
     mdcRequest(p)->packet = 0;
     mdcRequest(p)->geometry.points = 0;
     mdcRequest(p)->geometry.normals = 0;
-    p->x40 = 0;
+    p->otIndex = 0;
     mdcRequest(p)->secondMatrix = 0;
-    mdcRequest(p)->x48 = 0;
+    mdcRequest(p)->unused48 = 0;
 }
 
 void gatling_gun_packet_reset_task(P8Task *task)

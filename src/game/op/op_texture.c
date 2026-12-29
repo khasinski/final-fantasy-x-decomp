@@ -419,7 +419,7 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, Oef2Texture *tex, int base, int test, i
     GsEnvPacket *env = &g_GsEnvInitPacket;
     u32 bw = tex->bufferWidth;
     /* DEBT(REG): Preserve the height across GS packet setup. */
-    register u32 bh __asm__("$22") = tex->b0B;
+    register u32 bh __asm__("$22") = tex->bufferHeight;
     int width = bw << 4;
     int height = bh << 4;
     int x = env->xyoffset.words[0];

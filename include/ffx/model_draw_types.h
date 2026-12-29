@@ -42,8 +42,8 @@ typedef struct __attribute__((aligned(8))) ModelGeometry {
 typedef struct OpMdDrawReq {
     s32 flags;
     u8 *workBuffer;
-    u16 drawId;
-    u8 x0A;
+    u16 alphaBlend; /* the low bytes of both halves of the GS ALPHA register: mode, FIX. 0 = as the model says */
+    u8 unused0A;
     u8 pad0B;
     ModelTextureOffsets textureOffsets;
     union {
@@ -62,9 +62,9 @@ typedef struct OpMdDrawReq {
     void *viewMatrix;
     u8 *packet;
     ModelGeometry geometry;
-    u32 x40;
+    u32 drawParams; /* ordering table index and depth bias of an Opus slot; the renderers do not read it */
     void *secondMatrix;
-    u32 x48;
+    u32 unused48;
     u8 baseLevel;
     u8 lightLevel;
     u8 pad4E[2];

@@ -16,13 +16,13 @@ void EgoOmd_visit(EgoIter *visit)
         pkt.flags = 0x1C;
         pkt.specular = 0;
         pkt.positions = (u8 *)mesh + mesh->positions;
-        pkt.drawId = mesh->drawId;
+        pkt.alphaBlend = mesh->alphaBlend;
         pkt.normals = (u8 *)mesh + mesh->normals;
         pkt.textureOffsets = 0;
         pkt.workBuffer = g_SgPacketPtr;
         pkt.color = draw->color;
         pkt.uv = 0;
-        pkt.x40 = 0;
+        pkt.drawParams = 0;
         sceVu0MulMatrix(mat, g_ego_world_screen_mtx, draw->transform->worldMatrix);
 
         pkt.matrix = mat;

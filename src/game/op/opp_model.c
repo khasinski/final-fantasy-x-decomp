@@ -481,7 +481,7 @@ void opp_md(ScriptThread *thread, OpusPool *pool)
         break;
     }
     modelMatrix = thread->modelMatrix;
-    req->drawId = sub->data.draw.mode.drawId;
+    req->alphaBlend = sub->data.draw.mode.alphaBlend;
     drawMatrix = thread->drawMatrix;
     req->flags = sub->data.draw.flags;
     req->textureOffsets.packed = sub->data.draw.textureOffsets.packed;
@@ -491,7 +491,7 @@ void opp_md(ScriptThread *thread, OpusPool *pool)
     op_mul_m(drawMatrix, thread->screenMatrix, modelMatrix);
     req->workBuffer = pool->slots.workBuffer;
     req->specular = 0;
-    req->x40 = sub->data.draw.params.word;
+    req->drawParams = sub->data.draw.params.word;
     req->matrix = drawMatrix;
     req->viewMatrix = modelMatrix;
     req->packet = pool->packetCursor;
@@ -585,12 +585,12 @@ void opp_md_point4_overlay(ScriptThread *thread, OpusPool *pool)
         float strength = args->strength * (1.0f / 4096.0f);
         float radius = args->radius * (1.0f / 256.0f);
 
-        ((u8 *)&req->drawId)[0] = 104;
-        ((u8 *)&req->drawId)[1] = 80;
+        ((u8 *)&req->alphaBlend)[0] = 104;
+        ((u8 *)&req->alphaBlend)[1] = 80;
         req->packet = op_md_point4_overlay_draw(model, req, strength, radius);
     }
-    ((u8 *)&req->drawId)[0] = 98;
-    ((u8 *)&req->drawId)[1] = 80;
+    ((u8 *)&req->alphaBlend)[0] = 98;
+    ((u8 *)&req->alphaBlend)[1] = 80;
     pool->packetCursor = op1_md_draw(model, req);
     if (args->pass.overlayTexture >= 0) {
         op_md_tex0_change(textured, oldTex0);
@@ -608,7 +608,7 @@ static inline void opMdClearPair(unsigned long *pair)
 void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
     u32 *textureOffsets = &req->textureOffsets.packed;
-    const u16 *drawId = &sub->data.draw.mode.drawId;
+    const u16 *alphaBlend = &sub->data.draw.mode.alphaBlend;
 
     req->color.packed = sub->data.draw.color.word;
     req->specular = 0;
@@ -619,14 +619,14 @@ void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, 
     req->lightLevel = 0x80;
     req->secondMatrix = 0;
     *textureOffsets = 0;
-    req->x40 = 0;
+    req->drawParams = 0;
     MODEL_GEOMETRY_CLEAR(&req->geometry);
     req->lightColors = thread->result.vectors;
     req->packet = pool->packetCursor;
     req->lightPositions = thread->workMatrix.vectors;
     req->localMatrix = thread->modelMatrix;
     req->matrix = thread->drawMatrix;
-    req->drawId = *drawId;
+    req->alphaBlend = *alphaBlend;
     if (index >= 0) {
         return op_oef2_a_get(pool->resources[sub->resourceIndex].effect, OEF2_TABLE_MODELS, index);
     }
@@ -826,7 +826,7 @@ void opp_mdc_point4(ScriptThread *thread, OpusPool *pool)
 /* Like opps_md_init_notc for a model copy (-1: none), and loads the textures of the character */
 void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    const u16 *drawId = &sub->data.draw.mode.drawId;
+    const u16 *alphaBlend = &sub->data.draw.mode.alphaBlend;
     Chr *chr;
 
     req->specular = sub->data.draw.color.word;
@@ -836,7 +836,7 @@ void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scri
     req->uv.packed = 0;
     req->flags = sub->data.draw.flags;
     req->textureOffsets.packed = 0;
-    req->x40 = sub->data.draw.params.word;
+    req->drawParams = sub->data.draw.params.word;
     req->workBuffer = pool->slots.workBuffer;
     req->baseLevel = 0x80;
     req->lightLevel = 0x80;
@@ -847,7 +847,7 @@ void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scri
     req->lightPositions = thread->workMatrix.vectors;
     req->localMatrix = thread->modelMatrix;
     req->matrix = thread->drawMatrix;
-    req->drawId = *drawId;
+    req->alphaBlend = *alphaBlend;
     chr = (Chr *)owu_chr_hd[sub->characterId];
     Ch_TextureLoadImage(chr, -1);
     EE_PROTO(int (*)(Chr *, int), Ch_TextureLoadClut)(chr, -1);
@@ -860,7 +860,7 @@ void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scri
 /* The same without loading the textures */
 void *opps_mdc_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 index)
 {
-    const u16 *drawId = &sub->data.draw.mode.drawId;
+    const u16 *alphaBlend = &sub->data.draw.mode.alphaBlend;
     s32 none = -1;
 
     req->specular = sub->data.draw.color.word;
@@ -870,7 +870,7 @@ void *opps_mdc_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
     req->uv.packed = 0;
     req->flags = sub->data.draw.flags;
     req->textureOffsets.packed = 0;
-    req->x40 = sub->data.draw.params.word;
+    req->drawParams = sub->data.draw.params.word;
     req->workBuffer = pool->slots.workBuffer;
     req->baseLevel = 0x80;
     req->lightLevel = 0x80;
@@ -881,7 +881,7 @@ void *opps_mdc_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
     req->lightPositions = thread->workMatrix.vectors;
     req->localMatrix = thread->modelMatrix;
     req->matrix = thread->drawMatrix;
-    req->drawId = *drawId;
+    req->alphaBlend = *alphaBlend;
     if (index != none) {
         return op_oef2_a_get(pool->resources[sub->resourceIndex].effect, OEF2_TABLE_MODELS, index);
     }

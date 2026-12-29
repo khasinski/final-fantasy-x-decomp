@@ -4,13 +4,13 @@
 #include "ffx/particle_light.h"
 
 /* In this variant the 0x100 switch precedes the matrix switch.
- * A low byte of 0xff selects the model's default draw ID. */
+ * A low byte of 0xff selects the blend mode of the model. */
 typedef struct ParticleScrollKey {
     ParticleModelUv motion;
     union {
         u16 value;
         u8 low;
-    } drawId;
+    } alphaBlend;
     u8 flags;
     u8 enable200;
     u8 enable100;

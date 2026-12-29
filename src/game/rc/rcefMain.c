@@ -1020,8 +1020,8 @@ void rcefSetupDraw(RcefDrawObj *o, int *mdl, float *mtx, float *col)
     o->color = col;
     req->flags = RCEF_MODEL_FLAGS;
     req->workBuffer = g_SgPacketPtr;
-    /* The EE writes only the low byte of drawId. */
-    ((u8 *)&req->drawId)[0] = RCEF_ALPHA_SOURCE_OVER;
+    /* The EE writes only the low byte of alphaBlend. */
+    ((u8 *)&req->alphaBlend)[0] = RCEF_ALPHA_SOURCE_OVER;
     req->matrix = o->transformed.m;
     req->lightColors = g_pppLightColors.vectors;
     req->lightPositions = g_pppLightPositions.vectors;

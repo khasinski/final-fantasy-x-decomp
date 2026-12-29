@@ -104,8 +104,8 @@ typedef union {
 #define MODEL_ROWS(spr) ((ModelRowsSlot *)&MODEL_RENDER(spr)->normals)
 
 /* The draw request overrides both ALPHA bytes together. */
-#define MODEL_ALPHA(req) (((const u8 *)&(req)->drawId)[0])
-#define MODEL_ALPHA_FIX(req) (((const u8 *)&(req)->drawId)[1])
+#define MODEL_ALPHA(req) (((const u8 *)&(req)->alphaBlend)[0])
+#define MODEL_ALPHA_FIX(req) (((const u8 *)&(req)->alphaBlend)[1])
 
 /* The model renderers build their DMA chain at scratchpad offset 0x100.
  * Four-register draws omit TEST. The extra texture pass replaces the

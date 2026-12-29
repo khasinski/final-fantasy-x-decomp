@@ -4,22 +4,23 @@
 #include "ffx/mdc_model.h"
 #include "ffx/model_draw_types.h"
 
-/* Overlay callers build the request in a 0x70-byte slot, writing drawId
- * and x1C a byte at a time and x0C and x40 in halfwords. */
+/* Overlay callers build the request in a 0x70-byte slot, writing the blend
+ * mode and the specular color a byte at a time and the texture offsets and
+ * the depth in halfwords. */
 typedef struct {
     s32 flags;
     void *packetStart;
-    u8 drawIdLo, drawIdHi, x0A, pad0B;
-    u16 x0C, x0E;
+    u8 alphaMode, alphaFix, unused0A, pad0B;
+    u16 textureOffset, paletteOffset;
     s32 u, v;
     u8 red, green, blue, alpha;
-    s8 x1C, x1D, x1E;
-    u8 x1F;
+    s8 specularRed, specularGreen, specularBlue;
+    u8 specularAlpha;
     void *matrix, *lightColors, *lightPositions, *localMatrix;
-    void *x30;
+    void *viewMatrix;
     /* These callers clear the packet, point list and extension words as floats. */
     float clearPacket, clearPoints, clear3C;
-    u16 x40, x42;
+    u16 otIndex, depthBias;
     float clear44, clear48;
     u8 baseLevel, lightLevel;
     u8 pad4E[0x22];

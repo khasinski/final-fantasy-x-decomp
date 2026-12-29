@@ -147,12 +147,12 @@ typedef struct RcQuad {
     s16 uv[4][2];
 } RcQuad;
 
-/* The layout of OpMdDrawReq. The model constructor writes draw ID and color components byte by byte. */
+/* The layout of OpMdDrawReq. The model constructor writes the blend mode and the color components byte by byte. */
 typedef struct RcDrawSetup {
     s32 flags; /* MODEL_REQ_* */
     sptr workBuffer;
-    u8 drawId, drawIdHigh;
-    u8 x0A;
+    u8 alphaMode, alphaFix;
+    u8 unused0A;
     u8 pad0B;
     s16 textureOffset, paletteOffset;
     s32 u, v;

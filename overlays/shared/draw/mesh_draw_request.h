@@ -12,7 +12,7 @@ extern u8 *op1_md_draw(struct OmdH *, OpMdDrawReq *);
 typedef struct {
     s32 flags;
     void *workBuffer;
-    u16 drawId, pad0A;
+    u16 alphaBlend, pad0A;
     u32 textureOffsets;
     unsigned long uv;
     u32 color, specular;
@@ -20,9 +20,9 @@ typedef struct {
     void *viewMatrix;
     u8 *packet;
     void *positions, *normals;
-    u32 x40;
+    u32 drawParams;
     void *secondMatrix;
-    u32 x48;
+    u32 unused48;
     u8 baseLevel, lightLevel;
     u8 pad4E[0x22];
 } __attribute__((aligned(8))) MeshDrawRequest;

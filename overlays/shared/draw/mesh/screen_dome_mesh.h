@@ -26,7 +26,7 @@ typedef struct P3Mesh {
     u16 nquad;              /* 0x10 */
     s16 vertexCount;        /* 0x12 */
     s16 normalCount;        /* 0x14 */
-    u16 drawId;             /* 0x16 */
+    u16 alphaBlend;             /* 0x16 */
     u8 pad18[8];
     P3MeshPrim prim;        /* 0x20 */
     P3MeshQuad quad[16 * 32];   /* 0x30 */

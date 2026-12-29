@@ -37,7 +37,7 @@ typedef struct Oef2Texture {
     u8 x;
     u8 y;
     u8 bufferWidth;
-    u8 b0B;
+    u8 bufferHeight;
     u16 width;
     u16 height;
     s32 size;

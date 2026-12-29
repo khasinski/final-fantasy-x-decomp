@@ -330,7 +330,7 @@ typedef struct ModelEvent {
 typedef struct ModelDrawEvent {
     s32 frameTime;
     u32 model;
-    u16 drawId;
+    u16 alphaBlend;
     u8 padA[2];
     ModelLights lights;
 } ModelDrawEvent;
@@ -394,8 +394,8 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
     }
-    draw.drawId = omdDrawId(mdl);
-    draw.x0A = 0;
+    draw.alphaBlend = omdAlphaBlend(mdl);
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -417,7 +417,7 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.secondMatrix = 0;
     g_pppPacketPtr = op1_md_draw((OmdH *)mdl, &draw);
 }
@@ -445,8 +445,8 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
     }
-    draw.x0A = 0;
-    draw.drawId = param->drawId;
+    draw.unused0A = 0;
+    draw.alphaBlend = param->alphaBlend;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -462,7 +462,7 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     }
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->screenMatrix;
     draw.secondMatrix = base->screenMatrix;
@@ -512,8 +512,8 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
     }
-    draw.drawId = omdDrawId(mdl);
-    draw.x0A = 0;
+    draw.alphaBlend = omdAlphaBlend(mdl);
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -536,7 +536,7 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
     draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.secondMatrix = 0;
     g_pppPacketPtr = op1_md_draw((OmdH *)mdl, &draw);
 }

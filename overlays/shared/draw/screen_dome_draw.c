@@ -17,7 +17,7 @@ typedef struct DomeSub {
     u8 pad40[0x50];
     float position[4];          /* 0x90 */
     u8 padA0[0x22];
-    u16 drawId;                 /* 0xC2 */
+    u16 alphaBlend;                 /* 0xC2 */
     u32 drawParams;             /* 0xC4 */
     u32 color;                  /* 0xC8 */
 } DomeSub;
@@ -25,7 +25,7 @@ typedef struct DomeSub {
 typedef struct DomeReq {
     u32 flags;
     void *workBuffer;
-    u16 drawId;
+    u16 alphaBlend;
     u16 pad0A;
     u32 textureOffsets;
     unsigned long uv;
@@ -38,7 +38,7 @@ typedef struct DomeReq {
     void *viewMatrix;
     u8 *packet;
     unsigned long geometry;
-    u32 drawParams;             /* 0x40: OpMdDrawReq.x40 */
+    u32 drawParams;             /* 0x40: OpMdDrawReq.drawParams */
     void *secondMatrix;
 } DomeReq;
 
@@ -62,7 +62,7 @@ typedef struct DomeThread {
 #if defined(__R5900__)
 typedef char DomeLayout[
     sizeof(DomeReq) == 0x48 &&
-    offsetof(DomeReq, drawId) == offsetof(OpMdDrawReq, drawId) &&
+    offsetof(DomeReq, alphaBlend) == offsetof(OpMdDrawReq, alphaBlend) &&
     offsetof(DomeReq, uv) == offsetof(OpMdDrawReq, uv) &&
     offsetof(DomeReq, color) == offsetof(OpMdDrawReq, color) &&
     offsetof(DomeReq, packet) == offsetof(OpMdDrawReq, packet) &&
@@ -70,7 +70,7 @@ typedef char DomeLayout[
     offsetof(DomeReq, secondMatrix) == offsetof(OpMdDrawReq, secondMatrix) &&
     offsetof(DomeSub, distance) == offsetof(ScriptSub, params[0]) &&
     offsetof(DomeSub, position) == offsetof(ScriptSub, pos) &&
-    offsetof(DomeSub, drawId) == offsetof(ScriptSub, data.draw.mode.drawId) &&
+    offsetof(DomeSub, alphaBlend) == offsetof(ScriptSub, data.draw.mode.alphaBlend) &&
     offsetof(DomeSub, color) == offsetof(ScriptSub, data.draw.color) &&
     offsetof(DomeThread, modelMatrix) == offsetof(ScriptThread, modelMatrix) &&
     offsetof(DomeThread, request) == offsetof(ScriptThread, scratch.draw) &&
@@ -100,7 +100,7 @@ void opus_screen_dome_draw(ScriptThread *thread, ScriptSub *slot)
     model->ofs_vtx = (u8 *)vtx - buffer;
     model->nquad = 0x200;
     model->vertexCount = 0x800;
-    model->drawId = 0x88;
+    model->alphaBlend = 0x88;
     model->normalCount = 0;
     model->flags = 0;
     model->ofs_normals = 0;
@@ -161,7 +161,7 @@ void opus_screen_dome_draw(ScriptThread *thread, ScriptSub *slot)
     req->workBuffer = vtx_end;
     req->geometry = 0;
     req->matrix = th->drawMatrix;
-    req->drawId = sub->drawId;
+    req->alphaBlend = sub->alphaBlend;
     req->secondMatrix = 0;
     req->drawParams = sub->drawParams;
 

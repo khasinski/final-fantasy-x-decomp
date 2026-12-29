@@ -53,7 +53,7 @@ void NEEDLES_PROJECTILE_TASK(W3Task *task)
     obj->scale[3] = 0;
     obj->scale[2] = obj->scale[1] = obj->scale[0] = 0.01f;
     rcefObjSetupDraw(&g_RcefMainCtx, obj, 1);
-    *(u8 *)&obj->draw.draw.request.drawId = 66; /* low byte only */
+    *(u8 *)&obj->draw.draw.request.alphaBlend = 66; /* low byte only */
     random = rand();
     if (NEEDLES_PROJECTILE_HITS(random)) {
         rcefTaskSetSeq(task, needles_spawn_hit_anime);

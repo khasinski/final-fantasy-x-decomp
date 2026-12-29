@@ -1198,7 +1198,7 @@ void KeMdl_Draw(ScriptWork *base, s32 shape, ParticleColor16 *rgba, s32 paletteO
     } else {
         draw.secondMatrix = 0;
     }
-    draw.drawId = omdDrawId(mdl);
+    draw.alphaBlend = omdAlphaBlend(mdl);
     draw.specular = specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -1212,8 +1212,8 @@ void KeMdl_Draw(ScriptWork *base, s32 shape, ParticleColor16 *rgba, s32 paletteO
     draw.localMatrix = base->matrix;
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.base.texture = 0;
-    draw.x40 = 0;
-    draw.x0A = 0;
+    draw.drawParams = 0;
+    draw.unused0A = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 

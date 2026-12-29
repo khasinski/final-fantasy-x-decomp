@@ -95,7 +95,7 @@ typedef struct OmdH {
     s16 pc, vc, nc;
     union {
         struct { u8 alpha, alphafix; } bytes;
-        u16 drawId;
+        u16 alphaBlend;
     } blend;
     s16 res[2];
     s32 vna;                    /* packed vertex-to-normal index offset when flag bit 3 is set */
@@ -134,9 +134,9 @@ typedef struct {
     s16 normal[4];
 } OmdGT4L;
 
-static inline u16 omdDrawId(const OmdH *model)
+static inline u16 omdAlphaBlend(const OmdH *model)
 {
-    return model->blend.drawId;
+    return model->blend.alphaBlend;
 }
 
 static inline OmdPrimH *omdPrimitives(OmdH *model)

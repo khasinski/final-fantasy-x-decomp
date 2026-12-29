@@ -532,7 +532,7 @@ typedef struct YanagiWaveKey {
     YanagiWave wave;
     u8 texture;
     u8 interval;
-    u16 drawId;
+    u16 alphaBlend;
     u8 flag10, useLocalMatrix, flag200, flag8;
 } YanagiWaveKey;
 
@@ -731,10 +731,10 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
         draw.flags |= 0x8;
     }
     draw.workBuffer = g_SgPacketPtr;
-    if ((u8)k->drawId == 0xFF) {
-        draw.drawId = omdDrawId(mdl2);
+    if ((u8)k->alphaBlend == 0xFF) {
+        draw.alphaBlend = omdAlphaBlend(mdl2);
     } else {
-        draw.drawId = k->drawId;
+        draw.alphaBlend = k->alphaBlend;
     }
     draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
@@ -745,11 +745,11 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     draw.packet = g_pppPacketPtr;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
-    draw.x0A = 0;
+    draw.unused0A = 0;
     draw.textureOffsets.packed = 0;
     draw.specular = 0;
     draw.secondMatrix = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     g_pppPacketPtr = op1_md_draw((OmdH *)mdl2, &draw);
 }
 
@@ -760,7 +760,7 @@ typedef struct YanagiGridKey {
     YanagiWave waveXZ;
     YanagiWave waveX;
     u8 texture, interval;
-    u16 drawId;
+    u16 alphaBlend;
     u8 flag10, localMatrix, flag200, flag8;
     u8 disableFlag20, includeCenter;
     u8 pad8A[2];
@@ -1116,10 +1116,10 @@ void pppDrawMdlInfDraw(ScriptWork *base, YanagiGridKey *k, T6_PrEnt *ctx)
         draw.flags |= 0x20;
     }
     draw.workBuffer = g_SgPacketPtr;
-    if ((u8)k->drawId == 0xFF) {
-        draw.drawId = omdDrawId(mdl);
+    if ((u8)k->alphaBlend == 0xFF) {
+        draw.alphaBlend = omdAlphaBlend(mdl);
     } else {
-        draw.drawId = k->drawId;
+        draw.alphaBlend = k->alphaBlend;
     }
     {
         Vec4 screen[4] __attribute__((aligned(16)));
@@ -1132,7 +1132,7 @@ void pppDrawMdlInfDraw(ScriptWork *base, YanagiGridKey *k, T6_PrEnt *ctx)
         draw.lightPositions = g_pppLightPositions.vectors;
         draw.geometry.normals = base->normals;
         draw.uv.offset.u = (s32)(w->u.offset * 65536.0f);
-        draw.x0A = 0;
+        draw.unused0A = 0;
         draw.uv.offset.v = (s32)(w->v.offset * 65536.0f);
         draw.textureOffsets.packed = 0;
         draw.specular = 0;
@@ -1140,7 +1140,7 @@ void pppDrawMdlInfDraw(ScriptWork *base, YanagiGridKey *k, T6_PrEnt *ctx)
         draw.secondMatrix = 0;
         draw.localMatrix = base->matrix;
         draw.viewMatrix = model;
-        draw.x40 = 0;
+        draw.drawParams = 0;
         pos.y = pos.w = 0.0f;
         for (i = -nz; i <= nz; i++) {
             for (x = -nx; x <= nx; x++) {
@@ -1195,7 +1195,7 @@ typedef struct SimulationEvent {
     s32 frameTime;
     u32 model;
     YanagiScroll u, v;
-    u16 drawId;
+    u16 alphaBlend;
     u8 anchorCount;
     u8 useDamping;
     float damping;
@@ -1393,12 +1393,12 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
         return;
     }
     draw->workBuffer = g_SgPacketPtr;
-    if ((u8)k->drawId == 0xFF) {
-        draw->drawId = omdDrawId(mdl);
+    if ((u8)k->alphaBlend == 0xFF) {
+        draw->alphaBlend = omdAlphaBlend(mdl);
     } else {
-        draw->drawId = k->drawId;
+        draw->alphaBlend = k->alphaBlend;
     }
-    draw->x0A = 0;
+    draw->unused0A = 0;
     {
         float u = w->u.offset * 65536.0f;
         float v = w->v.offset * 65536.0f;
@@ -1422,7 +1422,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     draw->localMatrix = base->matrix;
     sim = ((SimulationHandle *)w)->simulation;
     draw->secondMatrix = 0;
-    draw->x40 = 0;
+    draw->drawParams = 0;
     draw->matrix = base->screenMatrix;
     draw->lightColors = g_pppLightColors.vectors;
     draw->lightPositions = g_pppLightPositions.vectors;
@@ -1692,7 +1692,7 @@ typedef struct YanagiMotionKey {
     u32 model;
     ParticleUvMotion uv;
     u8 animId, frameDelay;
-    u16 drawId;
+    u16 alphaBlend;
     u8 flag10, flag2000, flag200, flag8, disable20, mode;
 } YanagiMotionKey;
 
@@ -1849,17 +1849,17 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         draw.flags |= 0x20;
     }
     draw.workBuffer = g_SgPacketPtr;
-    if ((u8)k->drawId == 0xFF) {
-        draw.drawId = omdDrawId(mdl);
+    if ((u8)k->alphaBlend == 0xFF) {
+        draw.alphaBlend = omdAlphaBlend(mdl);
     } else {
-        draw.drawId = k->drawId;
+        draw.alphaBlend = k->alphaBlend;
     }
     {
         Vec4 screen[4] __attribute__((aligned(16)));
         Vec4 model[4] __attribute__((aligned(16)));
 
         draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
-        draw.x0A = 0;
+        draw.unused0A = 0;
         draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
         draw.textureOffsets.packed = 0;
         draw.specular = 0;
@@ -1871,7 +1871,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         draw.geometry.points = base->pts;
         draw.geometry.normals = base->normals;
         draw.viewMatrix = model;
-        draw.x40 = 0;
+        draw.drawParams = 0;
         sceVu0InversMatrix(inv, g_pppCameraMatrix);
         offset[3].x = inv[3].x + w->translation.x;
         offset[3].y = inv[3].y + w->translation.y;

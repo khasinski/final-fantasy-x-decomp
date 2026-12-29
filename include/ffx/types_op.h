@@ -177,7 +177,7 @@ typedef struct ScriptSub {
         struct {
             u16 flags;
             union {
-                u16 drawId;
+                u16 alphaBlend;
                 struct {
                     u8 low, high;
                 } alpha;

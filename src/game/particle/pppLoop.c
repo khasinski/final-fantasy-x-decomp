@@ -84,10 +84,10 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
         draw.viewMatrix = 0;
     }
     draw.workBuffer = g_SgPacketPtr;
-    if (k->drawId.low == 0xFF) {
-        draw.drawId = omdDrawId(mdl);
+    if (k->alphaBlend.low == 0xFF) {
+        draw.alphaBlend = omdAlphaBlend(mdl);
     } else {
-        draw.drawId = k->drawId.value;
+        draw.alphaBlend = k->alphaBlend.value;
     }
     draw.matrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
@@ -98,11 +98,11 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     draw.packet = g_pppPacketPtr;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
-    draw.x0A = 0;
+    draw.unused0A = 0;
     draw.textureOffsets.packed = 0;
     draw.specular = 0;
     draw.secondMatrix = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
@@ -303,7 +303,7 @@ void pppSclMoveLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
 typedef struct TextureMotionKey {
     ParticleModelUv motion;
     u8 billboard, animate, animId, frameDelay;
-    u16 drawId;
+    u16 alphaBlend;
     u8 mode, flag200, flag100, flag2000;
 } TextureMotionKey;
 
@@ -433,10 +433,10 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
         draw.viewMatrix = 0;
     }
     draw.workBuffer = g_SgPacketPtr;
-    if ((u8)k->drawId == 0xFF) {
-        draw.drawId = omdDrawId(mdl);
+    if ((u8)k->alphaBlend == 0xFF) {
+        draw.alphaBlend = omdAlphaBlend(mdl);
     } else {
-        draw.drawId = k->drawId;
+        draw.alphaBlend = k->alphaBlend;
     }
     draw.lightColors = g_pppLightColors.vectors;
     draw.matrix = mat2;
@@ -447,11 +447,11 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
-    draw.x0A = 0;
+    draw.unused0A = 0;
     draw.textureOffsets.packed = 0;
     draw.specular = 0;
     draw.secondMatrix = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     g_pppPacketPtr = op1_md_draw((OmdH *)mdl, &draw);
 }
 

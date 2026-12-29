@@ -46,13 +46,13 @@ void mega_death_draw_glow_model(float opacity)
     draw.lightColors = mat1;
 
     draw.baseLevel = 0x80;
-    draw.drawIdLo = 0x44;
-    draw.x1F = 0;
-    draw.x1E = 0;
-    draw.x1D = 0;
-    draw.x1C = 0;
+    draw.alphaMode = 0x44;
+    draw.specularAlpha = 0;
+    draw.specularBlue = 0;
+    draw.specularGreen = 0;
+    draw.specularRed = 0;
     draw.lightLevel = 0;
-    draw.drawIdHi = 0;
+    draw.alphaFix = 0;
 
 #ifndef FFX_EFFECT_JP
     draw.packetStart = g_model_draw_work_buf;

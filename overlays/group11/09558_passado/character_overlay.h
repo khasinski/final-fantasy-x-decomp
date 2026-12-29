@@ -70,7 +70,7 @@ typedef struct {
     u8 pad00[8];
     s32 positions, normals;     /* offsets from the start of the mesh */
     u8 pad10[6];
-    u16 drawId;
+    u16 alphaBlend;
 } MeshData;
 
 /* EgoOmd as the runtime sees it, with the color as one word. */

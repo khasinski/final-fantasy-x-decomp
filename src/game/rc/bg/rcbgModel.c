@@ -114,9 +114,9 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
     ds = &o->drawState.setup;
     ds->flags = MODEL_REQ_PATH3 | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_CULL_BACK;
     ds->workBuffer = (sptr)g_SgPacketPtr;
-    ds->drawId = 68;
-    ds->drawIdHigh = 0;
-    ds->x0A = 0;
+    ds->alphaMode = 68;
+    ds->alphaFix = 0;
+    ds->unused0A = 0;
     ds->textureOffset = 0;
     ds->paletteOffset = 0;
     ds->u = 0;

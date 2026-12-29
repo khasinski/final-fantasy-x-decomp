@@ -481,7 +481,7 @@ OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr)
     draw->head.gif.tag = MODEL_AD_TAG(4);
     draw->head.gif.registers = GIF_REGS_AD(8);
     draw->head.tex0.reg = GS_REG_TEX0_1;
-    if (copy->drawId != 0) {
+    if (copy->alphaBlend != 0) {
         draw->head.blend.alpha = MODEL_ALPHA(copy);
         draw->head.blend.fix = MODEL_ALPHA_FIX(copy);
     } else {
@@ -604,7 +604,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     sceVu0InversMatrix((u_long128 *)local, (const u_long128 *)local);
     block.request.flags = MODEL_REQ_FLOAT_VERTICES | MODEL_REQ_CULL_BACK | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_PATH3;
     block.request.workBuffer = packet;
-    block.request.drawId = MODEL_TEST_ALPHA;
+    block.request.alphaBlend = MODEL_TEST_ALPHA;
     block.request.textureOffsets.packed = 0;
     block.request.color.packed = 0x80808080;
     block.request.specular = 0x40404040;
@@ -615,7 +615,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     block.request.localMatrix = local;
     block.request.packet = OP_DEV_MODEL_WORK;
     __builtin_memset(&block.request.geometry, 0, sizeof(ModelGeometry));
-    block.request.x40 = 0;
+    block.request.drawParams = 0;
     op_md_chara_path3(model, &block.request);
 }
 
@@ -626,7 +626,7 @@ void op_md_draw_map_test(OmdH *model, void *matrix, void *packet)
 
     req.matrix = matrix;
     req.workBuffer = packet;
-    req.drawId = MODEL_TEST_ALPHA;
+    req.alphaBlend = MODEL_TEST_ALPHA;
     req.color.packed = 0x80808080;
     req.flags = MODEL_REQ_FLOAT_VERTICES | MODEL_REQ_CULL_BACK | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_PATH3;
     req.textureOffsets.packed = 0;
@@ -635,7 +635,7 @@ void op_md_draw_map_test(OmdH *model, void *matrix, void *packet)
     req.secondMatrix = 0;
     req.packet = 0;
     __builtin_memset(&req.geometry, 0, sizeof(ModelGeometry));
-    req.x40 = 0;
+    req.drawParams = 0;
     op_md_path3(model, &req);
 }
 
@@ -975,7 +975,7 @@ static inline void opMdCopyRequest(OpMdDrawReq *dst, const u8 *src)
     OP_MD_COPY_REQUEST(&dst->uv, src + 0x10, 1);
     OP_MD_COPY_REQUEST(&dst->matrix, src + 0x20, 2);
     OP_MD_COPY_REQUEST(&dst->viewMatrix, src + 0x30, 3);
-    OP_MD_COPY_REQUEST(&dst->x40, src + 0x40, 4);
+    OP_MD_COPY_REQUEST(&dst->drawParams, src + 0x40, 4);
 }
 
 /* Draws a model through the ordering table: every face becomes a packet of its own, with DMA tag and settings, built in
@@ -1075,7 +1075,7 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->gif.registers = GIF_REGS_AD(5);
             MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
 
-            if (reqBuf->drawId != 0) {
+            if (reqBuf->alphaBlend != 0) {
                 MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
                 MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
             } else {
@@ -1330,7 +1330,7 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
         initEnv = &g_GsEnvInitPacket;
         packetEnv = &g_OpMdGsEnvPacket;
         prim = omdPrimitives(omd);
-        if ((s16)reqBuf->drawId != 0) {
+        if ((s16)reqBuf->alphaBlend != 0) {
             MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
             MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
         } else {
@@ -1834,7 +1834,7 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *req)
     MODEL_DRAW(spr)->gif.registers = GIF_REGS_AD(4);
     MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
 
-    if ((s16)reqBuf->drawId != 0) {
+    if ((s16)reqBuf->alphaBlend != 0) {
         MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
         MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
     } else {
@@ -2074,7 +2074,7 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->gif.tag = MODEL_AD_TAG(4);
             MODEL_DRAW(spr)->gif.registers = GIF_REGS_AD(4);
             MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
-            if ((s16)reqBuf->drawId != 0) {
+            if ((s16)reqBuf->alphaBlend != 0) {
                 MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
                 MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
             } else {
@@ -2280,7 +2280,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *req)
     MODEL_DRAW(spr)->gif.registers = GIF_REGS_AD(5);
     MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
 
-    if (reqBuf->drawId != 0) {
+    if (reqBuf->alphaBlend != 0) {
         MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
         MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
     } else {
@@ -2455,7 +2455,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *req)
     MODEL_DRAW(spr)->gif.registers = GIF_REGS_AD(5);
     MODEL_DRAW(spr)->tex0.reg = GS_REG_TEX0_1;
 
-    if ((s16)reqBuf->drawId != 0) {
+    if ((s16)reqBuf->alphaBlend != 0) {
         MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
         MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
     } else {
@@ -2635,7 +2635,7 @@ u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
         vtxBuf = MODEL_RENDER(spr)->vertices;
         normBuf = MODEL_RENDER(spr)->normals;
 
-        if ((s16)reqBuf->drawId != 0) {
+        if ((s16)reqBuf->alphaBlend != 0) {
             MODEL_DRAW(spr)->blend.alpha = MODEL_ALPHA(reqBuf);
             MODEL_DRAW(spr)->blend.fix = MODEL_ALPHA_FIX(reqBuf);
         } else {
@@ -2722,7 +2722,7 @@ void op_md_ref_nolight(OmdH *omd, OpMdDrawReq *reqBuf, const Oef2Texture *envTex
     ((ModelReflectionScratch *)spr)->envUv = envUv;
 
     OP_MD_TRANSFORM_VERTS_DUAL(omd, reqBuf, spr);
-    op_md_ref_uv_make(omd, reqBuf, spr, envUv, (int)scale, envTex->bufferWidth * 16, envTex->b0B * 16);
+    op_md_ref_uv_make(omd, reqBuf, spr, envUv, (int)scale, envTex->bufferWidth * 16, envTex->bufferHeight * 16);
 
     prim = omdPrimitives(omd);
     vtxBuf = MODEL_RENDER(spr)->vertices;

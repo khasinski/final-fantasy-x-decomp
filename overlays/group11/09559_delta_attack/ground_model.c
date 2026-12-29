@@ -28,17 +28,17 @@ void scene_draw_formation_ground_model(void)
     sceVu0MulMatrix(&mtx[0][0], g_pppScreenMatrix, &mtx[0][0]);
 
     request.color.channel[3] = 0;
-    request.drawId = model->blend.drawId;
+    request.alphaBlend = model->blend.alphaBlend;
     request.flags = 12;
     request.workBuffer = g_SgPacketPtr;
-    request.x0A = 0;
+    request.unused0A = 0;
     request.specular = 0;
     request.matrix = mtx;
     request.geometry.normals = 0;
     request.geometry.points = 0;
     request.textureOffsets.packed = 0;
     request.uv.packed = 0;
-    request.x40 = 0;
+    request.drawParams = 0;
     request.secondMatrix = 0;
     request.localMatrix = 0;
     request.lightPositions = 0;

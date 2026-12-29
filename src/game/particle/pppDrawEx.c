@@ -152,15 +152,15 @@ void pppDrawMdl2Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
     }
-    draw.drawId = omdDrawId(mdl);
-    draw.x0A = 0;
+    draw.alphaBlend = omdAlphaBlend(mdl);
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.matrix = draw.secondMatrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
@@ -169,7 +169,7 @@ void pppDrawMdl2Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
-void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
+void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleAlphaBlendKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     s16 *colSrc;
@@ -186,15 +186,15 @@ void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     }
     mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
-    draw.x0A = 0;
-    draw.drawId = param->drawId;
+    draw.unused0A = 0;
+    draw.alphaBlend = param->alphaBlend;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
     draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.matrix = draw.secondMatrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
@@ -228,8 +228,8 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     }
     mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->motion.resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
-    draw.drawId = omdDrawId(mdl);
-    draw.x0A = 0;
+    draw.alphaBlend = omdAlphaBlend(mdl);
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -237,7 +237,7 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     draw.uv.offset.v = (s32)(work->v * 65536.0f);
     draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     draw.matrix = draw.secondMatrix = base->screenMatrix;
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
@@ -358,14 +358,14 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.flags = 0;
     if (param->options.flags & 4) {
         draw.flags = 0xC;
-        *(u8 *)&draw.drawId = 0x44;
+        *(u8 *)&draw.alphaBlend = 0x44;
     } else if (param->options.flags & 2) {
         draw.flags = 4;
         if (!(mdl->flag & 1)) {
             draw.flags = 0xC;
-            *(u8 *)&draw.drawId = 0x44;
+            *(u8 *)&draw.alphaBlend = 0x44;
         } else {
-            draw.drawId = omdDrawId(mdl);
+            draw.alphaBlend = omdAlphaBlend(mdl);
         }
     } else {
         if (param->options.flags & 1) {
@@ -374,7 +374,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
         if (!(mdl->flag & 1)) {
             draw.flags |= 8;
         }
-        draw.drawId = omdDrawId(mdl);
+        draw.alphaBlend = omdAlphaBlend(mdl);
     }
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
@@ -395,7 +395,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     } else {
         draw.secondMatrix = 0;
     }
-    draw.x0A = 0;
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -407,7 +407,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     if (param->options.flags & 4) {
         op_md_draw_zbuf(mdl, &draw, 0, 0xFFFFFFFFU);
     } else {
@@ -415,7 +415,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     }
 }
 
-void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
+void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleAlphaBlendKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     float mat[16];
@@ -446,8 +446,8 @@ void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     } else {
         draw.secondMatrix = 0;
     }
-    draw.x0A = 0;
-    draw.drawId = param->drawId;
+    draw.unused0A = 0;
+    draw.alphaBlend = param->alphaBlend;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -459,7 +459,7 @@ void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
@@ -505,8 +505,8 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     } else {
         draw.secondMatrix = 0;
     }
-    draw.drawId = omdDrawId(mdl);
-    draw.x0A = 0;
+    draw.alphaBlend = omdAlphaBlend(mdl);
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -519,7 +519,7 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     draw.textureOffsets.packed = 0;
     draw.uv.offset.u = (s32)(w->u * 65536.0f);
     draw.uv.offset.v = (s32)(w->v * 65536.0f);
-    draw.x40 = 0;
+    draw.drawParams = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 

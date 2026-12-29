@@ -144,8 +144,8 @@ void pppDrawMdlRevDraw(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
     } else {
         draw.secondMatrix = 0;
     }
-    draw.drawId = omdDrawId(mdl);
-    draw.x0A = 0;
+    draw.alphaBlend = omdAlphaBlend(mdl);
+    draw.unused0A = 0;
     draw.specular = ppvMng->specular;
     draw.geometry.points = base->pts;
     draw.geometry.normals = base->normals;
@@ -157,7 +157,7 @@ void pppDrawMdlRevDraw(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
     draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
-    draw.x40 = 0;
+    draw.drawParams = 0;
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
