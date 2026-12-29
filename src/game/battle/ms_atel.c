@@ -713,23 +713,23 @@ int MsAtelRequestSystem(int a, int b, Actor *c, int *d) {
     return res;
 }
 
-s32 MsAtelRequestSystemCheckExe(s32 arg0, s32 arg1, Actor *arg2, int *arg3)
+s32 MsAtelRequestSystemCheckExe(s32 eventIndex, s32 flags, Actor *caller, int *sameActor)
 {
-    s32 state0;
+    s32 result;
 
     MsAtelRequestInit();
-    MsAtelRequestAdd(2, 1, 0x6C, arg0);
-    if (MsAtelRequestExe(2, 1, 0x6C, arg1, arg2, arg3) >= 0)
+    MsAtelRequestAdd(2, 1, 0x6C, eventIndex);
+    if (MsAtelRequestExe(2, 1, 0x6C, flags, caller, sameActor) >= 0)
     {
         MsAtelParseSysTag(2, 1, 0x6C);
     }
     if (MsGetVoiceEventFlag() != 0)
     {
         MsAtelRequestInit();
-        MsAtelRequestAdd(2, 1, 0x89, arg0);
-        MsAtelRequestAdd(2, 0, 0x89, arg0);
-        state0 = MsAtelRequestExe(2, 0, 0x89, arg1, arg2, arg3);
-        if (state0 >= 0)
+        MsAtelRequestAdd(2, 1, 0x89, eventIndex);
+        MsAtelRequestAdd(2, 0, 0x89, eventIndex);
+        result = MsAtelRequestExe(2, 0, 0x89, flags, caller, sameActor);
+        if (result >= 0)
         {
             MsAtelParseSysTag(2, 0, 0x89);
         }
@@ -737,14 +737,14 @@ s32 MsAtelRequestSystemCheckExe(s32 arg0, s32 arg1, Actor *arg2, int *arg3)
     else
     {
         MsAtelRequestInit();
-        MsAtelRequestAdd(2, 1, 0x89, arg0);
-        state0 = MsAtelRequestExe(2, 1, 0x89, arg1, arg2, arg3);
-        if (state0 >= 0)
+        MsAtelRequestAdd(2, 1, 0x89, eventIndex);
+        result = MsAtelRequestExe(2, 1, 0x89, flags, caller, sameActor);
+        if (result >= 0)
         {
             MsAtelParseSysTag(2, 1, 0x89);
         }
     }
-    return state0;
+    return result;
 }
 
 void MsAtelActorWorkInit(int a, int b, int c) {
