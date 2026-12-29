@@ -481,10 +481,10 @@ void TkMenuInitSaveChoice(Task *window)
             g_TkMenuSaveChoiceWidth = width;
         }
     }
-    TOSeqStartScene(1, g_MenuSaveSeqScene2);
-    TOSeqStopScene(1, g_MenuSaveSeqScene3);
-    TOSeqStopScene(1, g_MenuSaveSeqScene33);
-    TOSeqStopScene(1, g_MenuSaveSeqScene34);
+    TOSeqStartScene(TO_SEQ_MENU, g_MenuSaveSeqScene2);
+    TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene3);
+    TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene33);
+    TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene34);
 }
 
 int TkMenuSaveChoiceCanClose(Task *window) { return 1; }
@@ -1073,9 +1073,9 @@ Task *MenuSaveLoad_OpenWindow(Task *source)
     t->requiredSelections = 1;
     t->layer = 1;
     TkMenuMainRegistWindow(t);
-    TOSeqStartScene(1, g_MenuSaveSeqScene3);
-    TOSeqStartScene(1, g_MenuSaveSeqScene33);
-    TOSeqStartScene(1, g_MenuSaveSeqScene34);
+    TOSeqStartScene(TO_SEQ_MENU, g_MenuSaveSeqScene3);
+    TOSeqStartScene(TO_SEQ_MENU, g_MenuSaveSeqScene33);
+    TOSeqStartScene(TO_SEQ_MENU, g_MenuSaveSeqScene34);
     return t;
 }
 
@@ -1090,44 +1090,53 @@ void TkMenuSaveLoadCloseWindow(void) {
 void MenuSaveLoad_MarkSlots(int freeKB, int requiredKB)
 {
     int i;
-    u8 *p;
+    u8 *status;
 
     g_TkMenuSaveHasValidSlot = 0;
-    p = g_TkMenuSaveSlotStates;
-    for (i = 0; i < 99; i++, p++) {
-        switch (*p) {
-        case 0:
-        case 3:
-            *p = 0;
+    /* Re-evaluate free slots after every write. Existing files can
+     * still be overwritten, even when the card cannot fit a new one. */
+    status = g_TkMenuSaveSlotStates;
+    for (i = 0; i < SAVE_FILE_COUNT; i++, status++) {
+        switch (*status) {
+        case SAVE_SLOT_EMPTY:
+        case SAVE_SLOT_FULL:
+            *status = SAVE_SLOT_EMPTY;
             break;
-        case 1:
-        case 2:
-        case 4:
+        case SAVE_SLOT_VALID:
+        case SAVE_SLOT_INVALID:
+        case SAVE_SLOT_OTHER_EMPTY:
             break;
         }
     }
-    p = g_TkMenuSaveSlotStates;
-    for (i = 0; i < 99; i++, p++) {
-        switch (*p) {
-        case 0:
+    status = g_TkMenuSaveSlotStates;
+    for (i = 0; i < SAVE_FILE_COUNT; i++, status++) {
+        switch (*status) {
+        case SAVE_SLOT_EMPTY:
             if (freeKB >= requiredKB) {
                 freeKB -= requiredKB;
             } else {
-                *p = 3;
+                *status = SAVE_SLOT_FULL;
             }
             break;
-        case 1:
+        case SAVE_SLOT_VALID:
             g_TkMenuSaveHasValidSlot = 1;
             break;
-        case 2:
-        case 3:
-        case 4:
+        case SAVE_SLOT_INVALID:
+        case SAVE_SLOT_FULL:
+        case SAVE_SLOT_OTHER_EMPTY:
             break;
         }
     }
 }
 
 extern s32 g_TkMenuMcCardType;
+
+enum { CARD_POLL_IDLE, CARD_POLL_INFO, CARD_POLL_WAIT };
+enum {
+    SCAN_START, SCAN_DIRECTORY, SCAN_DIRECTORY_WAIT, SCAN_OPEN, SCAN_OPEN_WAIT,
+    SCAN_READ_HEADER, SCAN_READ_WAIT, SCAN_CLOSE, SCAN_CLOSE_WAIT, SCAN_NEXT,
+    SCAN_CAPACITY, SCAN_CAPACITY_WAIT, SCAN_DONE
+};
 
 void MenuSaveLoad_SyncToggle(void)
 {
@@ -1140,24 +1149,26 @@ void MenuSaveLoad_SyncToggle(void)
         port = 0;
     }
     switch (g_TkMenuSaveSyncStep) {
-    case 0:
+    case CARD_POLL_IDLE:
         if (MenuSave_McSync(1, 0, 0) == 0) {
             break;
         }
-        g_TkMenuSaveSyncStep = 1;
-    case 1:
+        g_TkMenuSaveSyncStep = CARD_POLL_INFO;
+        /* fall through */
+    case CARD_POLL_INFO:
         if (TkMcGetInfo(port, &g_TkMenuMcCardType, 0, 0) != 0) {
             break;
         }
-        g_TkMenuSaveSyncStep = 2;
-    case 2:
+        g_TkMenuSaveSyncStep = CARD_POLL_WAIT;
+        /* fall through */
+    case CARD_POLL_WAIT:
         if (MenuSave_McSync(1, 0, &res) == 1) {
-            if (res == 0 && g_TkMenuMcCardType == 2) {
+            if (res == 0 && g_TkMenuMcCardType == SAVE_CARD_PS2) {
                 g_TkMenuSaveChoiceEnabled[port] = 1;
             } else {
                 g_TkMenuSaveChoiceEnabled[port] = 0;
             }
-            g_TkMenuSaveSyncStep = 0;
+            g_TkMenuSaveSyncStep = CARD_POLL_IDLE;
             g_TkMenuSaveSyncPort = g_TkMenuSaveSyncPort == 0;
         }
         break;
@@ -1176,19 +1187,19 @@ int MenuSaveLoad_FinishSyncToggle(void)
         port = 0;
     }
     ret = 1;
-    if (g_TkMenuSaveSyncStep == 2) {
+    if (g_TkMenuSaveSyncStep == CARD_POLL_WAIT) {
         int r;
 
         ret = 0;
         r = MenuSave_McSync(1, 0, &res);
         if (r == 1) {
-            if (res == 0 && g_TkMenuMcCardType == 2) {
+            if (res == 0 && g_TkMenuMcCardType == SAVE_CARD_PS2) {
                 g_TkMenuSaveChoiceEnabled[port] = 1;
             } else {
                 g_TkMenuSaveChoiceEnabled[port] = 0;
             }
             ret = 1;
-            g_TkMenuSaveSyncStep = 0;
+            g_TkMenuSaveSyncStep = CARD_POLL_IDLE;
             g_TkMenuSaveSyncPort = g_TkMenuSaveSyncPort == 0;
         }
         if (r < 0) {
@@ -1200,12 +1211,12 @@ int MenuSaveLoad_FinishSyncToggle(void)
 
 void MenuSaveLoad_ResetToggles(void) {
     g_TkMenuSaveSyncPort = 0;
-    g_TkMenuSaveSyncStep = 0;
+    g_TkMenuSaveSyncStep = CARD_POLL_IDLE;
 }
 
 void MenuSaveLoad_Reset(int port) {
     g_TkMenuSaveScanSlot = 0;
-    g_TkMenuSaveScanState = 0;
+    g_TkMenuSaveScanState = SCAN_START;
     g_MenuSaveCounter = 0;
     g_TkMenuSaveLatestSlot = 0;
     MENU_RAW(g_TkMenuSaveMesWindow)->words[0] = port;
@@ -1233,19 +1244,20 @@ int MenuSaveLoad_ScanSlots(int port)
     MenuSave_PathData(path, g_TkMenuSaveScanSlot);
 loop:
     switch (g_TkMenuSaveScanState) {
-    case 0:
+    case SCAN_START:
         if (MenuSave_McSync(1, 0, 0) == 0) {
             break;
         }
-        g_TkMenuSaveScanState = 1;
-    case 1:
-    case_1: {
+        g_TkMenuSaveScanState = SCAN_DIRECTORY;
+        /* fall through */
+    case SCAN_DIRECTORY:
+    scanDirectory: {
         int r;
 
-        g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = 0;
+        g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = SAVE_SLOT_EMPTY;
         g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot] = 0;
         if (((g_AtelCardSlotUsedMask[g_TkMenuSaveScanSlot / 32] >> (g_TkMenuSaveScanSlot % 32)) & 1) == 0) {
-            g_TkMenuSaveScanState = 9;
+            g_TkMenuSaveScanState = SCAN_NEXT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         r = TkMcGetDir(path, 0, 1, &g_TkMenuMcDirInfo);
@@ -1256,9 +1268,10 @@ loop:
             }
             break;
         }
-        g_TkMenuSaveScanState = 2;
+        g_TkMenuSaveScanState = SCAN_DIRECTORY_WAIT;
     }
-    case 2:
+        /* fall through */
+    case SCAN_DIRECTORY_WAIT:
         if (MenuSave_McSync(1, 0, &dirResult) != 1) {
             break;
         }
@@ -1269,24 +1282,25 @@ loop:
             g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot] += 4;
             SAVE_TRACE(g_MenuSaveTraceFileSize, g_TkMenuSaveScanSlot, g_TkMenuMcDirInfo.size, sizeof(SaveFile));
             if (g_TkMenuMcDirInfo.size == sizeof(SaveFile)) {
-                g_TkMenuSaveScanState = 3;
+                g_TkMenuSaveScanState = SCAN_OPEN;
             } else {
-                g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = 2;
-                g_TkMenuSaveScanState = 9;
+                g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = SAVE_SLOT_INVALID;
+                g_TkMenuSaveScanState = SCAN_NEXT;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         } else {
             if (dirResult == -4 || dirResult == -2 || dirResult == 0) {
-                g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = 2;
-                g_TkMenuSaveScanState = 9;
+                g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = SAVE_SLOT_INVALID;
+                g_TkMenuSaveScanState = SCAN_NEXT;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceScanDirResult, dirResult);
             ret = -1;
             break;
         }
-    case 3: {
-        int r = TkMcOpen(path, 1);
+        /* fall through */
+    case SCAN_OPEN: {
+        int r = TkMcOpen(path, SAVE_OPEN_READ);
 
         if (r != 0) {
             if (r < 0) {
@@ -1295,9 +1309,10 @@ loop:
             }
             break;
         }
-        g_TkMenuSaveScanState = 4;
+        g_TkMenuSaveScanState = SCAN_OPEN_WAIT;
     }
-    case 4:
+        /* fall through */
+    case SCAN_OPEN_WAIT:
         if (MenuSave_McSync(1, 0, &openResult) != 1) {
             break;
         }
@@ -1307,8 +1322,9 @@ loop:
             break;
         }
         g_TkMenuMcFileHandle = openResult;
-        g_TkMenuSaveScanState = 5;
-    case 5: {
+        g_TkMenuSaveScanState = SCAN_READ_HEADER;
+        /* fall through */
+    case SCAN_READ_HEADER: {
         int r = TkMcRead(g_TkMenuMcFileHandle, TkMenuGetSaveFileInfo(g_TkMenuSaveScanSlot), sizeof(SaveSummary));
 
         if (r != 0) {
@@ -1318,38 +1334,40 @@ loop:
             }
             break;
         }
-        g_TkMenuSaveScanState = 6;
+        g_TkMenuSaveScanState = SCAN_READ_WAIT;
     }
-    case 6:
+        /* fall through */
+    case SCAN_READ_WAIT:
         if (MenuSave_McSync(1, 0, &readResult) != 1) {
             break;
         }
-        g_TkMenuSaveScanState = 7;
+        g_TkMenuSaveScanState = SCAN_CLOSE;
         if (readResult >= 0) {
-            if (readResult == 0x40) {
+            if (readResult == sizeof(SaveSummary)) {
                 SaveSummary *summary = TkMenuGetSaveFileInfo(g_TkMenuSaveScanSlot);
 
-                if (summary->version == 1) {
+                if (summary->version == SAVE_VERSION) {
                     SaveSummary *rec = TkMenuGetSaveFileInfo(g_TkMenuSaveScanSlot);
 
-                    g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = 1;
+                    g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = SAVE_SLOT_VALID;
                     if ((u32)g_MenuSaveCounter < rec->sequence) {
                         g_MenuSaveCounter = rec->sequence;
                         g_TkMenuSaveLatestSlot = g_TkMenuSaveScanSlot;
                     }
                 } else {
                     SAVE_TRACE(g_MenuSaveTraceBadVersion, summary->version);
-                    g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = 2;
+                    g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = SAVE_SLOT_INVALID;
                 }
             } else {
                 SAVE_TRACE(g_MenuSaveTraceBadSize, readResult);
-                g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = 2;
+                g_TkMenuSaveSlotStates[g_TkMenuSaveScanSlot] = SAVE_SLOT_INVALID;
             }
         } else {
             SAVE_TRACE(g_MenuSaveTraceScanReadResult, readResult);
             break;
         }
-    case 7: {
+        /* fall through */
+    case SCAN_CLOSE: {
         int r = TkMcClose(g_TkMenuMcFileHandle);
 
         if (r != 0) {
@@ -1359,9 +1377,10 @@ loop:
             }
             break;
         }
-        g_TkMenuSaveScanState = 8;
+        g_TkMenuSaveScanState = SCAN_CLOSE_WAIT;
     }
-    case 8:
+        /* fall through */
+    case SCAN_CLOSE_WAIT:
         if (MenuSave_McSync(1, 0, &closeResult) != 1) {
             break;
         }
@@ -1371,17 +1390,18 @@ loop:
                 ret = -1;
             }
         }
-        g_TkMenuSaveScanState = 9;
+        g_TkMenuSaveScanState = SCAN_NEXT;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 9:
+    case SCAN_NEXT:
         SAVE_TRACE(g_MenuSaveTraceFileKB, g_TkMenuSaveScanSlot, g_TkMenuSaveSlotUsedKB[g_TkMenuSaveScanSlot]);
-        if (++g_TkMenuSaveScanSlot < 99) {
-            g_TkMenuSaveScanState = 1;
+        if (++g_TkMenuSaveScanSlot < SAVE_FILE_COUNT) {
+            g_TkMenuSaveScanState = SCAN_DIRECTORY;
             MenuSave_PathData(path, g_TkMenuSaveScanSlot);
-            goto case_1; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto scanDirectory; /* DEBT(GOTO): skip the idle poll between consecutive slots. */
         }
-        g_TkMenuSaveScanState = 10;
-    case 10: {
+        g_TkMenuSaveScanState = SCAN_CAPACITY;
+        /* fall through */
+    case SCAN_CAPACITY: {
         int r = TkMcGetInfo(port, 0, &g_TkMenuMcFreeKB, &g_TkMenuMcFormatState);
 
         if (r != 0) {
@@ -1392,24 +1412,25 @@ loop:
             }
             break;
         }
-        g_TkMenuSaveScanState = 11;
+        g_TkMenuSaveScanState = SCAN_CAPACITY_WAIT;
     }
-    case 11: {
+        /* fall through */
+    case SCAN_CAPACITY_WAIT: {
         int r = MenuSave_McSync(1, 0, &infoResult);
 
         if (r == 1) {
             SAVE_TRACE(g_MenuSaveTraceCapacityDone);
-            g_TkMenuSaveScanState = 12;
+            g_TkMenuSaveScanState = SCAN_DONE;
             ret = 1;
             if (infoResult == 0) {
                 if (g_TkMenuMcFormatState == 0) {
-                    g_TkMenuMcFreeKB = 0x2000;
+                    g_TkMenuMcFreeKB = SAVE_CARD_KB;
                 }
             } else {
                 SAVE_TRACE(g_MenuSaveTraceInfoResult, infoResult);
                 ret = -1;
                 if (infoResult == -2) {
-                    g_TkMenuMcFreeKB = 0x2000;
+                    g_TkMenuMcFreeKB = SAVE_CARD_KB;
                     ret = 1;
                 }
             }
@@ -1419,7 +1440,7 @@ loop:
         }
         break;
     }
-    case 12:
+    case SCAN_DONE:
         SAVE_TRACE(g_MenuSaveTraceLastResult, g_TkMenuSaveScanResult);
         ret = g_TkMenuSaveScanResult;
         break;
@@ -1732,7 +1753,8 @@ loop:
             int slot = TkParseLast2Digits(g_AtelCardDirEntry.name);
 
             SAVE_TRACE(g_MenuSaveTraceCacheEntry, slot);
-            g_AtelCardSlotUsedMask[slot / 32] |= 1 << slot;
+            /* EE variable shifts take the low five bits of the slot. */
+            g_AtelCardSlotUsedMask[slot / 32] |= 1U << (slot HOST_ONLY(& 31));
             *state = 0x17;
             st = 0x17;
         } else if (res == 0 || res == -2) {
