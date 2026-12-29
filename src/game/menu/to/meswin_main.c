@@ -1204,16 +1204,29 @@ void *TOGetSeqBattleAdrs(void)
 #endif
 }
 
+/* Each read start has its own poll state. Only the battle sequence bank
+ * changes with the language. The system and menu banks stay resident. */
+enum {
+    SWAP_BEGIN, SWAP_DELAY,
+    SWAP_MENU, SWAP_WAIT_MENU, SWAP_BATTLE, SWAP_WAIT_BATTLE,
+    SWAP_STRINGS, SWAP_WAIT_STRINGS, SWAP_ICONS, SWAP_WAIT_ICONS,
+    SWAP_PALETTES, SWAP_WAIT_PALETTES, SWAP_MACROS, SWAP_WAIT_MACROS,
+    SWAP_AL_BHED, SWAP_WAIT_AL_BHED, SWAP_SJIS, SWAP_WAIT_SJIS,
+    SWAP_CLEAR_SEQUENCE, SWAP_SEQUENCE, SWAP_WAIT_SEQUENCE, SWAP_INSTALL_SEQUENCE,
+    SWAP_FIRST_FILE, SWAP_READ_FILE, SWAP_WAIT_FILE, SWAP_NEXT_FILE,
+    SWAP_DRAIN_1, SWAP_DRAIN_2, SWAP_DONE
+};
+
 void TOSwapInternationalEnvInit(int english)
 {
     MsSetSaveConfigEnglish(english);
-    g_TOSwapEnvNBState = 0;
+    g_TOSwapEnvNBState = SWAP_BEGIN;
     switch (english) {
     case 1:
-        g_TOSwapEnvLanguage = 4;
+        g_TOSwapEnvLanguage = TO_GROUP_ENGLISH;
         break;
     default:
-        g_TOSwapEnvLanguage = 0x12;
+        g_TOSwapEnvLanguage = TO_GROUP_DEFAULT;
         break;
     }
     g_TOSwapEnvDone = 0;
@@ -1225,17 +1238,17 @@ void TOSwapInternationalEnvInit(int english)
 s32 TOSwapInternationalEnvExec(void)
 {
     g_TOSwapEnvExecFlag = 1;
-    TODVDFileRead(g_TOSwapEnvLanguage, 0xB, TOGetMenuTexAdrs());
-    TODVDFileRead(g_TOSwapEnvLanguage, 0xA, TOGetBtlMenuTexAdrs());
-    TODVDFileRead(g_TOSwapEnvLanguage, 0xF, TOGetStrTexAdrs());
-    TODVDFileRead(g_TOSwapEnvLanguage, 0xE, TOGetIconTexAdrs());
-    TODVDFileRead(g_TOSwapEnvLanguage, 8, TOGetClutPackAdrs());
-    TODVDFileRead(g_TOSwapEnvLanguage, 6, g_TOChangeMacroBuf);
-    TODVDFileRead(g_TOSwapEnvLanguage, 5, TOGetFFXToAlbhedTblAdrs());
-    TODVDFileRead(g_TOSwapEnvLanguage, 7, g_TOSjisConvTable);
-    TOSeqInitAllScene(2);
-    TODVDFileRead(g_TOSwapEnvLanguage, 0x16, g_TOSeqBattleData);
-    TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_MENU, TOGetMenuTexAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_BATTLE, TOGetBtlMenuTexAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_STRINGS, TOGetStrTexAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_ICONS, TOGetIconTexAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_PALETTES, TOGetClutPackAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_MACROS, g_TOChangeMacroBuf);
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_AL_BHED, TOGetFFXToAlbhedTblAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_SJIS, g_TOSjisConvTable);
+    TOSeqInitAllScene(TO_SEQ_BATTLE);
+    TODVDFileRead(g_TOSwapEnvLanguage, TO_FILE_BATTLE_SEQ, g_TOSeqBattleData);
+    TkMenuSetSceneDataAdrs(TO_SEQ_BATTLE, g_TOSeqBattleData);
     TOSeqInitParam();
     MsBattleReadData();
     g_TOSwapEnvExecFlag = 0;
@@ -1250,134 +1263,134 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
     s32 *state = &g_TOSwapEnvNBState;
 
     switch (*state) {
-    case 0:
+    case SWAP_BEGIN:
         g_TOSwapEnvExecFlag = 1;
-        *state = 1;
+        *state = SWAP_DELAY;
         break;
-    case 1:
-        *state = 2;
+    case SWAP_DELAY:
+        *state = SWAP_MENU;
         break;
-    case 2:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 0xB, TOGetMenuTexAdrs());
-        *state = 3;
+    case SWAP_MENU:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_MENU, TOGetMenuTexAdrs());
+        *state = SWAP_WAIT_MENU;
         break;
-    case 3:
+    case SWAP_WAIT_MENU:
         if (TODVDFileReadPoll() == 0) {
-            *state = 4;
+            *state = SWAP_BATTLE;
         }
         break;
-    case 4:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 0xA, TOGetBtlMenuTexAdrs());
-        *state = 5;
+    case SWAP_BATTLE:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_BATTLE, TOGetBtlMenuTexAdrs());
+        *state = SWAP_WAIT_BATTLE;
         break;
-    case 5:
+    case SWAP_WAIT_BATTLE:
         if (TODVDFileReadPoll() == 0) {
-            *state = 6;
+            *state = SWAP_STRINGS;
         }
         break;
-    case 6:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 0xF, TOGetStrTexAdrs());
-        *state = 7;
+    case SWAP_STRINGS:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_STRINGS, TOGetStrTexAdrs());
+        *state = SWAP_WAIT_STRINGS;
         break;
-    case 7:
+    case SWAP_WAIT_STRINGS:
         if (TODVDFileReadPoll() == 0) {
-            *state = 8;
+            *state = SWAP_ICONS;
         }
         break;
-    case 8:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 0xE, TOGetIconTexAdrs());
-        *state = 9;
+    case SWAP_ICONS:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_ICONS, TOGetIconTexAdrs());
+        *state = SWAP_WAIT_ICONS;
         break;
-    case 9:
+    case SWAP_WAIT_ICONS:
         if (TODVDFileReadPoll() == 0) {
-            *state = 10;
+            *state = SWAP_PALETTES;
         }
         break;
-    case 10:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 8, TOGetClutPackAdrs());
-        *state = 11;
+    case SWAP_PALETTES:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_PALETTES, TOGetClutPackAdrs());
+        *state = SWAP_WAIT_PALETTES;
         break;
-    case 11:
+    case SWAP_WAIT_PALETTES:
         if (TODVDFileReadPoll() == 0) {
-            *state = 12;
+            *state = SWAP_MACROS;
         }
         break;
-    case 12:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 6, g_TOChangeMacroBuf);
-        *state = 13;
+    case SWAP_MACROS:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_MACROS, g_TOChangeMacroBuf);
+        *state = SWAP_WAIT_MACROS;
         break;
-    case 13:
+    case SWAP_WAIT_MACROS:
         if (TODVDFileReadPoll() == 0) {
-            *state = 14;
+            *state = SWAP_AL_BHED;
         }
         break;
-    case 14:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 5, TOGetFFXToAlbhedTblAdrs());
-        *state = 15;
+    case SWAP_AL_BHED:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_AL_BHED, TOGetFFXToAlbhedTblAdrs());
+        *state = SWAP_WAIT_AL_BHED;
         break;
-    case 15:
+    case SWAP_WAIT_AL_BHED:
         if (TODVDFileReadPoll() == 0) {
-            *state = 16;
+            *state = SWAP_SJIS;
         }
         break;
-    case 16:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 7, g_TOSjisConvTable);
-        *state = 17;
+    case SWAP_SJIS:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_SJIS, g_TOSjisConvTable);
+        *state = SWAP_WAIT_SJIS;
         break;
-    case 17:
+    case SWAP_WAIT_SJIS:
         if (TODVDFileReadPoll() == 0) {
-            *state = 18;
+            *state = SWAP_CLEAR_SEQUENCE;
         }
         break;
-    case 18:
-        TOSeqInitAllScene(2);
-        *state = 19;
+    case SWAP_CLEAR_SEQUENCE:
+        TOSeqInitAllScene(TO_SEQ_BATTLE);
+        *state = SWAP_SEQUENCE;
         /* fallthrough */
-    case 19:
-        TODVDFileStartRead(g_TOSwapEnvLanguage, 0x16, g_TOSeqBattleData);
-        *state = 20;
+    case SWAP_SEQUENCE:
+        TODVDFileStartRead(g_TOSwapEnvLanguage, TO_FILE_BATTLE_SEQ, g_TOSeqBattleData);
+        *state = SWAP_WAIT_SEQUENCE;
         break;
-    case 20:
+    case SWAP_WAIT_SEQUENCE:
         if (TODVDFileReadPoll() == 0) {
-            *state = 21;
+            *state = SWAP_INSTALL_SEQUENCE;
         }
         break;
-    case 21:
-        TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
+    case SWAP_INSTALL_SEQUENCE:
+        TkMenuSetSceneDataAdrs(TO_SEQ_BATTLE, g_TOSeqBattleData);
         TOSeqInitParam();
-        *state = 22;
+        *state = SWAP_FIRST_FILE;
 #ifdef FFX_TARGET_OCT26
         /* fallthrough */
 #else
         break;
 #endif
-    case 22:
-        *state = 23;
+    case SWAP_FIRST_FILE:
+        *state = SWAP_READ_FILE;
         g_TOSwapEnvBattleReadIdx = 0;
         break;
-    case 23:
+    case SWAP_READ_FILE:
         if (MsBattleReadDataNB(g_TOSwapEnvBattleReadIdx) != 0) {
-            *state = 24;
+            *state = SWAP_WAIT_FILE;
         } else {
-            *state = 26;
+            *state = SWAP_DRAIN_1;
         }
         break;
-    case 24:
+    case SWAP_WAIT_FILE:
         if (GetCD()->f8(1) == 0) {
-            *state = 25;
+            *state = SWAP_NEXT_FILE;
         }
         break;
-    case 25:
-        *state = 23;
+    case SWAP_NEXT_FILE:
+        *state = SWAP_READ_FILE;
         g_TOSwapEnvBattleReadIdx++;
         break;
-    case 26:
-        *state = 27;
+    case SWAP_DRAIN_1:
+        *state = SWAP_DRAIN_2;
         break;
-    case 27:
-        *state = 28;
+    case SWAP_DRAIN_2:
+        *state = SWAP_DONE;
         break;
-    case 28:
+    case SWAP_DONE:
         g_TOSwapEnvDone = 1;
         g_TOSwapEnvExecFlag = 0;
         break;
@@ -1408,21 +1421,23 @@ int TOGetMenuLangFileGroup(void)
 
     if (swapFlag == 1 && MsGetSaveConfigEnglish() == swapFlag) {
 #endif
-        return 4;
+        return TO_GROUP_ENGLISH;
     }
-    return 0x12;
+    return TO_GROUP_DEFAULT;
 }
+
+enum { ATEL_BEGIN, ATEL_DELAY, ATEL_READ_TEXT, ATEL_WAIT_TEXT, ATEL_READY = 6 };
 
 void TOSwapInternationalEnvInitMenu(int english)
 {
     MsSetSaveConfigEnglish(english);
-    g_TOSwapEnvMenuState = 0;
+    g_TOSwapEnvMenuState = ATEL_BEGIN;
     switch (english) {
     case 1:
-        g_TOSwapEnvMenuLanguage = 4;
+        g_TOSwapEnvMenuLanguage = TO_GROUP_ENGLISH;
         break;
     default:
-        g_TOSwapEnvMenuLanguage = 0x12;
+        g_TOSwapEnvMenuLanguage = TO_GROUP_DEFAULT;
         break;
     }
     g_TOSwapEnvMenuDone = 0;
@@ -1433,22 +1448,22 @@ int TOSwapInternationalEnvExecMenu(void)
     s32 *state = &g_TOSwapEnvMenuState;
 
     switch (*state) {
-    case 0:
-        *state = 1;
+    case ATEL_BEGIN:
+        *state = ATEL_DELAY;
         break;
-    case 1:
-        *state = 2;
+    case ATEL_DELAY:
+        *state = ATEL_READ_TEXT;
         break;
-    case 2:
-        TODVDFileStartRead(g_TOSwapEnvMenuLanguage, 0xD, MENU_ATEL_TEXT);
-        *state = 3;
+    case ATEL_READ_TEXT:
+        TODVDFileStartRead(g_TOSwapEnvMenuLanguage, TO_FILE_ATEL_TEXT, MENU_ATEL_TEXT);
+        *state = ATEL_WAIT_TEXT;
         break;
-    case 3:
+    case ATEL_WAIT_TEXT:
         if (TODVDFileReadPoll() == 0) {
-            *state = 6;
+            *state = ATEL_READY;
         }
         break;
-    case 6:
+    case ATEL_READY:
         g_TOSwapEnvMenuDone = 1;
         break;
     }
@@ -1465,8 +1480,8 @@ MessageFrameInsets g_TOMessageWindowFrameTable[12] PAL_DATA("message_frame") = {
 
 #ifndef FFX_PARTIAL_EE
 /* Initial DVD groups for the two TOSwapInternationalEnvInit paths. */
-s32 g_TOSwapEnvLanguage PAL_DATA("swap_lang") = 0x12;
-s32 g_TOSwapEnvMenuLanguage PAL_DATA("swap_menu_lang") = 0x12;
+s32 g_TOSwapEnvLanguage PAL_DATA("swap_lang") = TO_GROUP_DEFAULT;
+s32 g_TOSwapEnvMenuLanguage PAL_DATA("swap_menu_lang") = TO_GROUP_DEFAULT;
 #endif
 
 #ifndef FFX_PARTIAL_EE
