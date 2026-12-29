@@ -1,1 +1,1 @@
-int ovl_09473_0c50_b(void) { return 1; }
+int instant_death_success_stub(void) { return 1; }

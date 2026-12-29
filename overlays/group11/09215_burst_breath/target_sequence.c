@@ -13,7 +13,7 @@ extern ParticleProjectile g_breath_projectiles[];
 extern u8 g_projectile_sound_seqs[][64], g_effect_oef2_data[], g_projectile_sound_cmds[];
 extern void burst_breath_emit_sparks_cb(ParticleProjectile *);
 
-void ovl_09215_sequence(void)
+void burst_breath_sequence_task(void)
 {
     Sequence *state = &g_breath_sequence;
     int index, frames;

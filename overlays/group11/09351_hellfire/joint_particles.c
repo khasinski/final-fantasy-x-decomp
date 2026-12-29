@@ -8,10 +8,10 @@
 #define ROTATE_MATRIX mtx_rot_zxy
 #define ALLOC_SLOT animated_particle_pool_alloc
 #define PLAY_SHAPE shape_player_init
-#define EMIT_JOINT func_01B049F8
+#define EMIT_JOINT hellfire_slab_emitter_hold_step
 #define ANIMATION_ID 2
 #define SCALE_MATRIX mtx_scale_xyz
 #define END_TASK effect_task_free
-#define EMIT_SLOTS func_01B04738
+#define EMIT_SLOTS hellfire_slab_pieces_emit_task
 #include "timed_slots_emit.inc.c"
 #include "joint_slots_emit.inc.c"

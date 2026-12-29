@@ -4,7 +4,7 @@
  * together with the damage. At the end the light comes back. Also used by 09727 (underwater). */
 #include "shared/particle/burst_work.h"
 
-#define DIRECTOR_TASK ovl_09726_p6_41f8
+#define DIRECTOR_TASK lightning_gem_scene_task
 #define STRIKE_TYPE MultiHitBurst
 #define START_STRIKE rolling_thunder_burst_start
 #define LIGHT_LEVEL 0.3f

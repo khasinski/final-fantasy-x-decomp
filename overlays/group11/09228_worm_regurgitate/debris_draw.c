@@ -1,4 +1,4 @@
-#define PARTICLE_FRAME_RENDER func_01B004E0
+#define PARTICLE_FRAME_RENDER regurgitate_debris_draw
 #define PARTICLE_SLOTS g_debris_particles
 #define PARTICLE_COUNT 64
 #define PARTICLE_ANIMATION D_01D0C360

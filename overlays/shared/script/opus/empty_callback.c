@@ -1,3 +1,3 @@
-void ovl_09198_noop(void)
+void opus_empty_callback(void)
 {
 }

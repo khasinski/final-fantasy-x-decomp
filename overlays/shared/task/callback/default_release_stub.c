@@ -1,4 +1,4 @@
-int ovl_09227_ret0(void)
+int effect_default_release_stub(void)
 {
     return 0;
 }

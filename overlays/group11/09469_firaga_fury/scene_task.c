@@ -2,7 +2,7 @@
  * gets and starts them one after the other; each time it chooses a target at random, weighted by the hits still open.
  * families/elemental_magic/fire_gem_strike_start.c starts the particles and sound of a hit with a random size, and
  * families/elemental_magic/fire_gem_strike.c applies the damage 0.7 seconds later. */
-#define DIRECTOR_TASK ovl_09469_p6_2cf8
+#define DIRECTOR_TASK firaga_fury_scene_task
 #define STRIKE_TYPE MultiHitStrike
 #define START_STRIKE firaga_fury_hit_start
 #define LIGHT_LEVEL 0.3f
