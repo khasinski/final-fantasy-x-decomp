@@ -365,39 +365,39 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
     }
 }
 
-s32 MsDebugAddWeapon(s32 arg0, s32 arg1, s32 arg2) {
-    SaveEquipment *var_16;
-    s32 temp_2;
-    s32 var_5;
+s32 MsDebugAddWeapon(s32 asReward, s32 owner, s32 nameId) {
+    SaveEquipment *weapon;
+    s32 rewardIndex;
+    s32 i;
 
-    var_16 = NULL;
-    if (arg0 != 0) {
-        temp_2 = BattleRewards_NewGear(&btlgetdata);
-        if (temp_2 >= 0) {
-            var_16 = &btlgetdata.equipment[temp_2];
+    weapon = NULL;
+    if (asReward != 0) {
+        rewardIndex = BattleRewards_NewGear(&btlgetdata);
+        if (rewardIndex >= 0) {
+            weapon = &btlgetdata.equipment[rewardIndex];
         }
     } else {
-        for (var_5 = 0; var_5 < 0xC8; var_5++) {
-            SaveEquipment *temp_2_2 = &g_SaveEquipment[var_5];
-            if (temp_2_2->occupied == 0) {
-                var_16 = temp_2_2;
+        for (i = 0; i < 0xC8; i++) {
+            SaveEquipment *candidate = &g_SaveEquipment[i];
+            if (candidate->occupied == 0) {
+                weapon = candidate;
                 break;
             }
         }
     }
-    if (var_16 != NULL) {
-        var_16->nameId = arg2;
-        var_16->occupied = 1;
-        var_16->flags = 0;
-        var_16->owner = arg1;
-        var_16->kind = 0;
-        var_16->equippedBy = 0xFF;
-        var_16->damageFormula = 1;
-        var_16->attackPower = 1;
-        var_16->critBonus = 0;
-        var_16->slots = 1;
-        for (var_5 = 0; var_5 < 4; var_5++) {
-            var_16->abilities[var_5] = 0xFF;
+    if (weapon != NULL) {
+        weapon->nameId = nameId;
+        weapon->occupied = 1;
+        weapon->flags = 0;
+        weapon->owner = owner;
+        weapon->kind = 0;
+        weapon->equippedBy = 0xFF;
+        weapon->damageFormula = 1;
+        weapon->attackPower = 1;
+        weapon->critBonus = 0;
+        weapon->slots = 1;
+        for (i = 0; i < 4; i++) {
+            weapon->abilities[i] = 0xFF;
         }
         return 0;
     }
