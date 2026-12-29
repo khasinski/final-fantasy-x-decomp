@@ -769,7 +769,7 @@ void Atel_CheckPause(void)
 {
     enum {
         PAUSE_BUTTONS = 0xffff ^ OP_PAD_DIRECTIONS, PAUSE_DELAY_FRAMES = 12,
-        ATEL_PAUSE_MENU = 0x40000000 | TK_MENU_MODE_PAUSE
+        ATEL_PAUSE_MENU = ATEL_RESERVED_MENU | TK_MENU_MODE_PAUSE
     };
     int pressed = AtelGetControler();
     int held = AtelGetPadHeld();

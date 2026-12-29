@@ -29,7 +29,6 @@ extern const char g_AtelTraceSgSetPlayerDone[];
 
 /* AtelSetPos and AtelSetPos3d can reset the previous position too. */
 enum { POSITION_NORMAL, POSITION_RESET_PREVIOUS };
-enum { MODEL_ATTACHMENT_SLOTS = 2 };
 
 enum ModelLoadPhase {
     MODEL_WAIT_BIND,

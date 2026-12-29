@@ -11,8 +11,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/inventory_ids.h"
 
-enum { MODEL_WEAPON, MODEL_ARMOR };
-enum { ANALOG_INPUTS = 14, LOVE_EVENT_WORDS = 20 };
+enum { ANALOG_INPUTS = 14 };
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)

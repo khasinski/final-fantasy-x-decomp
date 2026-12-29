@@ -25,10 +25,10 @@ enum {
 enum { FIELD_MSG_CENTER = 4, FIELD_CHOICE_CODE = 0x10, FIELD_CHOICE_COUNT_SHIFT = 8 };
 enum { REWARD_WAIT_MESSAGE, REWARD_AFTER_MESSAGE, REWARD_DONE };
 enum { EQUIPMENT_CHECK_SPACE, EQUIPMENT_DONE };
-enum { EQUIPMENT_OVERFLOW_MENU = 0x10001 };
+enum { EQUIPMENT_OVERFLOW_MENU = TK_MENU_MODE_BTL_END | 1 };
 #define FIELD_REWARD_SOUND 0x80000026
 
-enum { STICK_CENTER = 0x80, SOUND_MAX_VOLUME = 0x7f };
+enum { STICK_CENTER = 0x80 };
 enum { SOUND_SIGNED_MIN = -128, SOUND_SIGNED_MAX = 127, PITCH_LOW_MAX = 255 };
 
 #ifdef FFX_TARGET_SEP28
@@ -236,7 +236,7 @@ s32 Native_0144_BgSepFadeIn(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         step = 1.0f / ((float) duration * 0.5f);
     }
     AtelSetSnd3dVolumeDiffRatio(step);
-    AtelBGSepFade(duration, SOUND_MAX_VOLUME);
+    AtelBGSepFade(duration, SEP_VOLUME_MAX);
     return duration;
 }
 
@@ -1410,14 +1410,13 @@ int Native_01bf_SetNotAuronPatchFlag(void) {
 }
 
 int Native_01c0_SetEffectParam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    enum { EFFECT_PARAMS = 4 };
     int value = AtelPopStackInteger(a, ctx);
     int requested = AtelPopStackInteger(a, ctx);
     int index;
 
     if (requested >= 0) {
-        if (requested >= EFFECT_PARAMS) {
-            index = EFFECT_PARAMS - 1;
+        if (requested >= ATEL_EFFECT_PARAMS) {
+            index = ATEL_EFFECT_PARAMS - 1;
         } else {
             index = requested;
         }

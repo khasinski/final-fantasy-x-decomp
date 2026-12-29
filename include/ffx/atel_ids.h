@@ -21,6 +21,12 @@ enum {
 enum { ATEL_LANG_JP, ATEL_LANG_US, ATEL_LANG_DE, ATEL_LANG_FR, ATEL_LANG_IT, ATEL_LANG_ES, ATEL_LANG_UK };
 enum { ATEL_FADE_BLACK, ATEL_FADE_WHITE };
 
+/* Character binding IDs differ from party indices. */
+enum { MODEL_AURON = 3, MODEL_RIKKU = 7, MODEL_SAVE_SPHERE = 0x5001 };
+enum { MODEL_WEAPON, MODEL_ARMOR, MODEL_ATTACHMENT_SLOTS };
+enum { LOVE_EVENT_WORDS = 20, ATEL_EFFECT_PARAMS = 4 };
+enum { ATEL_RESERVED_MENU = 0x40000000 };
+
 /* Native operations use a 4-bit table number and 12-bit index. */
 enum {
     ATEL_NATIVE_TABLE_SHIFT = 12, ATEL_NATIVE_INDEX_MASK = 0xfff,

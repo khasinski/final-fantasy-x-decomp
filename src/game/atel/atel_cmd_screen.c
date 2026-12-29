@@ -12,7 +12,6 @@
 
 /* Sg_Fade_Common takes direction and background as independent switches. */
 enum { FADE_OUT, FADE_IN };
-enum { FADE_BLACK, FADE_WHITE };
 
 void func_0014F3E0(void) {
 }
@@ -37,7 +36,7 @@ int Native_4004_FadeIn(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int frames = AtelPopStackInteger(a, ctx);
 
-    Sg_Fade_Common(frames, FADE_IN, FADE_BLACK);
+    Sg_Fade_Common(frames, FADE_IN, ATEL_FADE_BLACK);
     return 0;
 }
 
@@ -45,7 +44,7 @@ int Native_4005_FadeOut(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int frames = AtelPopStackInteger(a, ctx);
 
-    Sg_Fade_Common(frames, FADE_OUT, FADE_BLACK);
+    Sg_Fade_Common(frames, FADE_OUT, ATEL_FADE_BLACK);
     return 0;
 }
 
@@ -53,7 +52,7 @@ int Native_4006_FadeInWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int frames = AtelPopStackInteger(a, ctx);
 
-    Sg_Fade_Common(frames, FADE_IN, FADE_WHITE);
+    Sg_Fade_Common(frames, FADE_IN, ATEL_FADE_WHITE);
     return 0;
 }
 
@@ -61,7 +60,7 @@ int Native_4007_FadeOutWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int frames = AtelPopStackInteger(a, ctx);
 
-    Sg_Fade_Common(frames, FADE_OUT, FADE_WHITE);
+    Sg_Fade_Common(frames, FADE_OUT, ATEL_FADE_WHITE);
     return 0;
 }
 

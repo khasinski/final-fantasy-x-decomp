@@ -677,7 +677,7 @@ void Atel_AddLoveParam(int id, int interaction) {
         eventId = AtelGetNowEventJumpId();
         bit = eventId % 32;
         i = eventId / 32;
-        if (i < (int)(sizeof(r->loveEventBits) / sizeof(r->loveEventBits[0]))) {
+        if (i < LOVE_EVENT_WORDS) {
             if (((s32)r->loveEventBits[i] >> bit) & 1) {
                 return;
             }

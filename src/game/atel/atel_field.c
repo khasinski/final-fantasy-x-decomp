@@ -14,9 +14,6 @@
 #include "ffx/effect_overlay.h"
 #include "ffx/inventory_ids.h"
 
-/* Character model numbers differ from party member indices. */
-enum { MODEL_AURON = 3, MODEL_RIKKU = 7 };
-
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
 extern const char g_AtelTraceQueueSepCount[];
@@ -959,7 +956,7 @@ void TkCh_BindToElem(s32 modelId, Chr *attachment, Chr *owner, s32 elementId, s3
     {
         if (owner != 0)
         {
-            if (slot == 0)
+            if (slot == MODEL_WEAPON)
             {
                 ATEL_TRACE(g_AtelTraceHideRikkuPart2);
                 Ch_ModelSetHide(owner, 1, 1);
@@ -1155,7 +1152,7 @@ void AtelClearEffectParam(void)
 {
     int i;
 
-    for (i = 3; i >= 0; i--) {
+    for (i = ATEL_EFFECT_PARAMS - 1; i >= 0; i--) {
         g_AtelEffectParams[i] = 0;
     }
 }
@@ -1287,7 +1284,7 @@ void AtelBindElemOff(Actor *actor, s32 index)
         *slot = 0;
         ATEL_TRACE(g_AtelTraceDisposedElem, actor->id, *slot);
     }
-    if (index == 0 && actor->bindingId == MODEL_RIKKU && actor->character != 0) {
+    if (index == MODEL_WEAPON && actor->bindingId == MODEL_RIKKU && actor->character != 0) {
         Ch_ModelSetHide(actor->character, 1, 0);
     }
     actor->attachmentMask &= ~(1 << index);

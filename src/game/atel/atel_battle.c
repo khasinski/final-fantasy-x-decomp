@@ -14,13 +14,11 @@
 #include "ffx/op_pad.h"
 #include "ffx/menu_screens.h"
 
-/* Character binding IDs differ from party indices. */
-enum { MODEL_AURON = 3, MODEL_RIKKU = 7, MODEL_SAVE_SPHERE = 0x5001 };
 enum { MOTION_FIELD = 0, MOTION_SWIM = 2 };
 enum { LINK_KEEP_MOTION = 0x80, ACTOR_RESTORED = 1 };
 enum { MUSIC_BATTLE = 0x10, MUSIC_FADE_FRAMES = 120 };
 enum { FIELD_OBJECTS_BUSY = 0x20, FIELD_TEXTURES_BUSY = 0x40 };
-enum { REWARDS_MENU = 0x40000000 | TK_MENU_MODE_BTL_END | 2 };
+enum { REWARDS_MENU = ATEL_RESERVED_MENU | TK_MENU_MODE_BTL_END | 2 };
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -259,10 +257,10 @@ int AtelGetElemId(int pcId, int attachment)
     int modelId;
 
     switch (attachment) {
-    case 1:
+    case MODEL_ARMOR:
         modelId = MsGetSaveChrArmorModel(pcId);
         break;
-    case 0:
+    case MODEL_WEAPON:
     default:
         modelId = MsGetSaveChrWeaponModel(pcId);
         break;
@@ -339,7 +337,7 @@ void Atel_SetElemsHideEventShadowOff(Actor *a, int hide)
 {
     int i;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < MODEL_ATTACHMENT_SLOTS; i++) {
         if ((a->attachmentMask >> i) & 1) {
             if (a->attachments.modelIds[i] != 0xFF) {
                 if (a->attachments.bindings.parts.characters[i]) {
@@ -1108,7 +1106,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
     case 4: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->flags38.raw & ATEL_BATTLE_END_ELEM_0_OFF) {
-            AtelBindElemOff(a, 0);
+            AtelBindElemOff(a, MODEL_WEAPON);
             a->flags38.raw &= ~ATEL_BATTLE_END_ELEM_0_OFF;
         }
         if (a->attachments.bindings.parts.characters[0] != 0 || !(a->attachmentMask & 1)) {
@@ -1127,7 +1125,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
     case 6: {
         Actor *a = AtelGetBasicWork(g_AtelChrRegIndex);
         if (a->flags38.raw & ATEL_BATTLE_END_ELEM_1_OFF) {
-            AtelBindElemOff(a, 1);
+            AtelBindElemOff(a, MODEL_ARMOR);
             a->flags38.raw &= ~ATEL_BATTLE_END_ELEM_1_OFF;
         }
         if (a->attachments.bindings.parts.characters[1] == 0 && (a->attachmentMask & 2)) {
@@ -1200,7 +1198,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
             }
         }
         a->eventLinkFlags &= ~ATEL_LINK_RELOAD_CHARACTER;
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < MODEL_ATTACHMENT_SLOTS; i++) {
             if (a->attachments.bindings.parts.characters[i] == 0 && ((a->attachmentMask >> i) & 1)) {
                 a->attachments.modelIds[i] = AtelGetElemId(a->boundPcId, i);
                 if (a->attachments.modelIds[i] != 0) {
