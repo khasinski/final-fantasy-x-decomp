@@ -214,7 +214,7 @@
     "functions": 1,
     "syms": {
       "g_ego_rot_mtx_funcs": "0x01B027C0",
-      "func_01B055D8": "0x01B055D8"
+      "EgoChr_calc_elements_thunk": "0x01B055D8"
     }
   }
 ]

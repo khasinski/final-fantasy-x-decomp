@@ -3,9 +3,8 @@
 
 #include "ffx/oef2.h"
 
-/* P7: F3 family (docs/overlay-families.tsv), the battle-effect "target" helper library that is
- * linked next to ovl_09053_pool into ~215 containers. Names are file09053 addresses.
- * Overlay-internal addresses are relocated per container (overlays/units/p7.py). */
+/* Battle-effect target helpers linked alongside the task pool.
+ * The manifest supplies local addresses for each container. */
 
 #include "common.h"
 #include "ffx/chr_shade.h"

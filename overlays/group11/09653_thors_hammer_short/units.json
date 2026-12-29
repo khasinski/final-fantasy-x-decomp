@@ -357,7 +357,7 @@
     "functions": 5,
     "syms": {
       "g_ego_grp_pos_class": "0x01B09EE0",
-      "fn_01b0ed30": "0x01B0ED30"
+      "ego_particle_sample_position": "0x01B0ED30"
     },
     "container_layouts": [
       {
@@ -366,7 +366,7 @@
         "text_end": "0x01B0DEA8",
         "syms": {
           "g_ego_grp_pos_class": "0x01B09ED0",
-          "fn_01b0ed30": "0x01B0F768"
+          "ego_particle_sample_position": "0x01B0F768"
         }
       },
       {
@@ -375,7 +375,7 @@
         "text_end": "0x01B0FF50",
         "syms": {
           "g_ego_grp_pos_class": "0x01B0BD00",
-          "fn_01b0ed30": "0x01B11980"
+          "ego_particle_sample_position": "0x01B11980"
         }
       },
       {
@@ -384,7 +384,7 @@
         "text_end": "0x01B0D438",
         "syms": {
           "g_ego_grp_pos_class": "0x01B09EE0",
-          "fn_01b0ed30": "0x01B0ED30"
+          "ego_particle_sample_position": "0x01B0ED30"
         }
       },
       {
@@ -393,7 +393,7 @@
         "text_end": "0x01B0D008",
         "syms": {
           "g_ego_grp_pos_class": "0x01B09D20",
-          "fn_01b0ed30": "0x01B0EA38"
+          "ego_particle_sample_position": "0x01B0EA38"
         }
       }
     ]

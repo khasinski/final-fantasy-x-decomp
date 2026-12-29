@@ -1,5 +1,5 @@
 #include "fury_packet_globals.h"
-/* Shared 09391/09535 target index lookup (112 B, same as ovl_09053_f3_01b015c0). */
+/* Shared target index lookup for 09391 and 09535. Matches the 112 bytes at 0x01B015C0 in 09053. */
 
 extern int g_target_count;
 

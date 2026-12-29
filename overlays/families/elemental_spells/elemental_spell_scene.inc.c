@@ -29,7 +29,7 @@ typedef struct {
     u16 h2D4;               /* 0x2D4 */
 } Ovl9130Eff;
 
-static __inline__ void call_5ff8(void *obj, EgoNode *parent) {
+static __inline__ void init_background_light(void *obj, EgoNode *parent) {
     struct {
         void *obj;
         EgoNode *parent;
@@ -101,7 +101,7 @@ void OVL_9130_FUNC(Ovl9130Eff *eff) {
 #endif
 
 #ifdef OVL_9130_HAS_TAIL
-    call_5ff8(g_bg_light, &g_effect_root);
+    init_background_light(g_bg_light, &g_effect_root);
 
     *(float *)(g_bg_light + 108) = 0.5f;
     *(float *)(g_bg_light + 104) = 0.5f;

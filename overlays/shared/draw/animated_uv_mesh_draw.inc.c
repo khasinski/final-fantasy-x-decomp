@@ -109,7 +109,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
             copy_qword(&p[5], color);
             copy_qword(&p[8], color);
             /* DEBT(ORDER): p += 10 in the steps of the tag and of each corner's colour and position. In one step gcse
-             * sees fewer instructions and orders the spill slots of ovl_09397 differently. */
+             * sees fewer instructions and orders the spill slots of effect 09397 differently. */
             p++;
             p += 2;
             p++;

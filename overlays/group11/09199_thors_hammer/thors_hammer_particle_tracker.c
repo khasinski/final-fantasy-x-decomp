@@ -1,4 +1,4 @@
-#define SAMPLE_PARTICLE_POSITION fn_01b0ed30
+#define SAMPLE_PARTICLE_POSITION ego_particle_sample_position
 #include "shared/particle/path/particle_tracker_update.h"
 #include "shared/ego/node/attach.h"
 #include "shared/ego/node/children.h"

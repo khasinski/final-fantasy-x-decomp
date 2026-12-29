@@ -1,7 +1,7 @@
 #ifndef FFX_P8_OVERLAY_H
 #define FFX_P8_OVERLAY_H
 
-/* Package p8: shared Ch/Ms/ppp helpers linked next to ovl_09053_pool in ~215 containers. */
+/* Shared Ch/Ms/ppp helpers linked alongside the effect task pool. */
 
 #include "shared/battle/effect_types.h"
 
