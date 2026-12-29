@@ -2195,7 +2195,7 @@
 <rect x="1064.37" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelSaveCommand_30e8 | sa | 0x16E7F8 (28 B) | C</title></rect>
 <rect x="1064.88" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelSaveCommand_30e9 | sa | 0x16E818 (28 B) | C</title></rect>
 <rect x="1065.39" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelSaveCommand_30ea | sa | 0x16E838 (28 B) | C</title></rect>
-<rect x="1065.90" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotGilCost | sa | 0x16E858 (28 B) | C</title></rect>
+<rect x="1065.90" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterGilCost | sa | 0x16E858 (28 B) | C</title></rect>
 <rect x="1066.40" y="368" width="1.21" height="13" fill="#22c55e"><title>KernelGilAfter | sa | 0x16E878 (76 B) | C</title></rect>
 <rect x="1067.67" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelSaveCommand_30ff | sa | 0x16E8C8 (28 B) | C | src/game/sa/sa_menu_cmd5.c</title></rect>
 <rect x="1068.18" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelSaveCommand_3100 | sa | 0x16E8E8 (28 B) | C</title></rect>
@@ -2222,56 +2222,56 @@
 <rect x="1078.85" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelSaveCommand_311c | sa | 0x16EB88 (28 B) | C</title></rect>
 <rect x="1079.35" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelSaveCommand_311d | sa | 0x16EBA8 (28 B) | C</title></rect>
 <rect x="1079.86" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelSaveCommand_311e | sa | 0x16EBC8 (28 B) | C</title></rect>
-<rect x="1080.37" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotMonsterName | sa | 0x16EBE8 (28 B) | C</title></rect>
-<rect x="1080.88" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotWord20 | sa | 0x16EC08 (28 B) | C</title></rect>
-<rect x="1081.38" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte32 | sa | 0x16EC28 (28 B) | C</title></rect>
-<rect x="1081.89" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte34 | sa | 0x16EC48 (28 B) | C</title></rect>
-<rect x="1082.40" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte43 | sa | 0x16EC68 (28 B) | C</title></rect>
-<rect x="1082.91" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte44 | sa | 0x16EC88 (28 B) | C</title></rect>
-<rect x="1083.42" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte45 | sa | 0x16ECA8 (28 B) | C</title></rect>
-<rect x="1083.92" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte46 | sa | 0x16ECC8 (28 B) | C</title></rect>
-<rect x="1084.43" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte47 | sa | 0x16ECE8 (28 B) | C</title></rect>
-<rect x="1084.94" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte48 | sa | 0x16ED08 (28 B) | C</title></rect>
-<rect x="1085.45" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte49 | sa | 0x16ED28 (28 B) | C</title></rect>
-<rect x="1085.96" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte50 | sa | 0x16ED48 (28 B) | C</title></rect>
-<rect x="1086.46" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte51 | sa | 0x16ED68 (28 B) | C</title></rect>
-<rect x="1086.97" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte52 | sa | 0x16ED88 (28 B) | C</title></rect>
-<rect x="1087.48" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte53 | sa | 0x16EDA8 (28 B) | C</title></rect>
-<rect x="1087.99" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte54 | sa | 0x16EDC8 (28 B) | C</title></rect>
-<rect x="1088.49" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte55 | sa | 0x16EDE8 (28 B) | C</title></rect>
-<rect x="1089.00" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte56 | sa | 0x16EE08 (28 B) | C</title></rect>
-<rect x="1089.51" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte57 | sa | 0x16EE28 (28 B) | C</title></rect>
-<rect x="1090.02" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte58 | sa | 0x16EE48 (28 B) | C</title></rect>
-<rect x="1090.53" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte59 | sa | 0x16EE68 (28 B) | C</title></rect>
-<rect x="1091.03" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte60 | sa | 0x16EE88 (28 B) | C</title></rect>
-<rect x="1091.54" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte61 | sa | 0x16EEA8 (28 B) | C</title></rect>
-<rect x="1092.05" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte62 | sa | 0x16EEC8 (28 B) | C</title></rect>
-<rect x="1092.56" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte63 | sa | 0x16EEE8 (28 B) | C</title></rect>
-<rect x="1093.06" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte64 | sa | 0x16EF08 (28 B) | C</title></rect>
-<rect x="1093.57" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte65 | sa | 0x16EF28 (28 B) | C</title></rect>
-<rect x="1094.08" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte66 | sa | 0x16EF48 (28 B) | C</title></rect>
-<rect x="1094.59" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte67 | sa | 0x16EF68 (28 B) | C</title></rect>
-<rect x="1095.10" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte68 | sa | 0x16EF88 (28 B) | C</title></rect>
-<rect x="1095.60" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte69 | sa | 0x16EFA8 (28 B) | C</title></rect>
-<rect x="1096.11" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte70 | sa | 0x16EFC8 (28 B) | C</title></rect>
-<rect x="1096.62" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte71 | sa | 0x16EFE8 (28 B) | C</title></rect>
-<rect x="1097.13" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotHalf78 | sa | 0x16F008 (28 B) | C</title></rect>
-<rect x="1097.63" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotHalf128 | sa | 0x16F028 (28 B) | C</title></rect>
-<rect x="1098.14" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotHalf130 | sa | 0x16F048 (28 B) | C</title></rect>
-<rect x="1098.65" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotHalf132 | sa | 0x16F068 (28 B) | C</title></rect>
-<rect x="1099.16" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte136 | sa | 0x16F088 (28 B) | C</title></rect>
-<rect x="1099.67" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte137 | sa | 0x16F0A8 (28 B) | C</title></rect>
-<rect x="1100.17" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte138 | sa | 0x16F0C8 (28 B) | C</title></rect>
-<rect x="1100.68" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte139 | sa | 0x16F0E8 (28 B) | C</title></rect>
+<rect x="1080.37" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterName | sa | 0x16EBE8 (28 B) | C</title></rect>
+<rect x="1080.88" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterMaxHp | sa | 0x16EC08 (28 B) | C</title></rect>
+<rect x="1081.38" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterStrength | sa | 0x16EC28 (28 B) | C</title></rect>
+<rect x="1081.89" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterMagic | sa | 0x16EC48 (28 B) | C</title></rect>
+<rect x="1082.40" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterElementAbsorb | sa | 0x16EC68 (28 B) | C</title></rect>
+<rect x="1082.91" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterElementNull | sa | 0x16EC88 (28 B) | C</title></rect>
+<rect x="1083.42" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterElementResist | sa | 0x16ECA8 (28 B) | C</title></rect>
+<rect x="1083.92" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterElementWeak | sa | 0x16ECC8 (28 B) | C</title></rect>
+<rect x="1084.43" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterDeathResist | sa | 0x16ECE8 (28 B) | C</title></rect>
+<rect x="1084.94" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterZombieResist | sa | 0x16ED08 (28 B) | C</title></rect>
+<rect x="1085.45" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterStoneResist | sa | 0x16ED28 (28 B) | C</title></rect>
+<rect x="1085.96" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterPoisonResist | sa | 0x16ED48 (28 B) | C</title></rect>
+<rect x="1086.46" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterPowerBreakResist | sa | 0x16ED68 (28 B) | C</title></rect>
+<rect x="1086.97" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterMagicBreakResist | sa | 0x16ED88 (28 B) | C</title></rect>
+<rect x="1087.48" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterArmorBreakResist | sa | 0x16EDA8 (28 B) | C</title></rect>
+<rect x="1087.99" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterMentalBreakResist | sa | 0x16EDC8 (28 B) | C</title></rect>
+<rect x="1088.49" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterConfuseResist | sa | 0x16EDE8 (28 B) | C</title></rect>
+<rect x="1089.00" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterBerserkResist | sa | 0x16EE08 (28 B) | C</title></rect>
+<rect x="1089.51" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterProvokeResist | sa | 0x16EE28 (28 B) | C</title></rect>
+<rect x="1090.02" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterThreatenResist | sa | 0x16EE48 (28 B) | C</title></rect>
+<rect x="1090.53" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterSleepResist | sa | 0x16EE68 (28 B) | C</title></rect>
+<rect x="1091.03" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterSilenceResist | sa | 0x16EE88 (28 B) | C</title></rect>
+<rect x="1091.54" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterDarknessResist | sa | 0x16EEA8 (28 B) | C</title></rect>
+<rect x="1092.05" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterShellResist | sa | 0x16EEC8 (28 B) | C</title></rect>
+<rect x="1092.56" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterProtectResist | sa | 0x16EEE8 (28 B) | C</title></rect>
+<rect x="1093.06" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterReflectResist | sa | 0x16EF08 (28 B) | C</title></rect>
+<rect x="1093.57" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterNulTideResist | sa | 0x16EF28 (28 B) | C</title></rect>
+<rect x="1094.08" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterNulBlazeResist | sa | 0x16EF48 (28 B) | C</title></rect>
+<rect x="1094.59" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterNulShockResist | sa | 0x16EF68 (28 B) | C</title></rect>
+<rect x="1095.10" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterNulFrostResist | sa | 0x16EF88 (28 B) | C</title></rect>
+<rect x="1095.60" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterRegenResist | sa | 0x16EFA8 (28 B) | C</title></rect>
+<rect x="1096.11" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterHasteResist | sa | 0x16EFC8 (28 B) | C</title></rect>
+<rect x="1096.62" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterSlowResist | sa | 0x16EFE8 (28 B) | C</title></rect>
+<rect x="1097.13" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterExtraStatusResist | sa | 0x16F008 (28 B) | C</title></rect>
+<rect x="1097.63" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterGil | sa | 0x16F028 (28 B) | C</title></rect>
+<rect x="1098.14" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterAp | sa | 0x16F048 (28 B) | C</title></rect>
+<rect x="1098.65" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterOverkillAp | sa | 0x16F068 (28 B) | C</title></rect>
+<rect x="1099.16" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterDropRate0 | sa | 0x16F088 (28 B) | C</title></rect>
+<rect x="1099.67" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterDropRate1 | sa | 0x16F0A8 (28 B) | C</title></rect>
+<rect x="1100.17" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterStealRate | sa | 0x16F0C8 (28 B) | C</title></rect>
+<rect x="1100.68" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterEquipmentRate | sa | 0x16F0E8 (28 B) | C</title></rect>
 <rect x="1101.19" y="368" width="0.95" height="13" fill="#22c55e"><title>Kernel_GetItemName | sa | 0x16F108 (60 B) | C | src/game/sa/sa_menu_names.c</title></rect>
-<rect x="1102.21" y="368" width="8.06" height="13" fill="#22c55e"><title>KernelSlotItemName_8c (+10 more) | sa | 0x16F148 (508 B) | C</title></rect>
-<rect x="1110.33" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte169 | sa | 0x16F348 (28 B) | C</title></rect>
+<rect x="1102.21" y="368" width="8.06" height="13" fill="#22c55e"><title>KernelMonsterNormalDropName0 (+10 more) | sa | 0x16F148 (508 B) | C</title></rect>
+<rect x="1110.33" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterStealRareQuantity | sa | 0x16F348 (28 B) | C</title></rect>
 <rect x="1110.84" y="368" width="0.80" height="13" fill="#22c55e"><title>Kernel_GetAbilityName | sa | 0x16F368 (44 B) | C</title></rect>
-<rect x="1111.60" y="368" width="1.21" height="13" fill="#22c55e"><title>KernelSlotAbilityName_aa (+1 more) | sa | 0x16F398 (76 B) | C</title></rect>
-<rect x="1112.87" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelGetSlotByte177 | sa | 0x16F3E8 (28 B) | C</title></rect>
-<rect x="1113.38" y="368" width="48.62" height="13" fill="#22c55e"><title>KernelSlotAbilityName_b2 (+63 more) | sa | 0x16F408 (3,064 B) | C</title></rect>
-<rect x="122.00" y="383" width="14.60" height="13" fill="#22c55e"><title>KernelSlotAbilityName_130 (+19 more) | sa | 0x170000 (920 B) | C</title></rect>
-<rect x="136.60" y="383" width="22.53" height="13" fill="#22c55e"><title>KernelSlotAbilityName_158 (+29 more) | sa | 0x170398 (1,420 B) | C | src/game/sa/sa_menu_names_ext.c</title></rect>
+<rect x="1111.60" y="368" width="1.21" height="13" fill="#22c55e"><title>KernelMonsterBribeItemName (+1 more) | sa | 0x16F398 (76 B) | C</title></rect>
+<rect x="1112.87" y="368" width="0.80" height="13" fill="#22c55e"><title>KernelMonsterAbilityRollBase | sa | 0x16F3E8 (28 B) | C</title></rect>
+<rect x="1113.38" y="368" width="48.62" height="13" fill="#22c55e"><title>KernelMonsterTidusWeaponAbility0 (+63 more) | sa | 0x16F408 (3,064 B) | C</title></rect>
+<rect x="122.00" y="383" width="14.60" height="13" fill="#22c55e"><title>KernelMonsterKimahriArmorAbility7 (+19 more) | sa | 0x170000 (920 B) | C</title></rect>
+<rect x="136.60" y="383" width="22.53" height="13" fill="#22c55e"><title>KernelMonsterLuluWeaponAbility3 (+29 more) | sa | 0x170398 (1,420 B) | C | src/game/sa/sa_menu_names_ext.c</title></rect>
 <rect x="159.20" y="383" width="2.92" height="13" fill="#22c55e"><title>KernelSetEventByte (+3 more) | sa | 0x170928 (184 B) | C</title></rect>
 <rect x="162.12" y="383" width="2.35" height="13" fill="#22c55e"><title>KernelPostRequest1 (+2 more) | sa | 0x1709E0 (148 B) | C | src/game/sa/sa_menu_action.c</title></rect>
 <rect x="164.53" y="383" width="0.80" height="13" fill="#22c55e"><title>KernelPlaySfx | sa | 0x170A78 (12 B) | C</title></rect>
@@ -2453,9 +2453,9 @@
 <rect x="1011.94" y="398" width="1.46" height="13" fill="#22c55e"><title>Native_8023_BgSetScrOffset | yi | 0x18DB10 (92 B) | C</title></rect>
 <rect x="1013.46" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8024_BgGetScrOffsetX | yi | 0x18DB70 (28 B) | C</title></rect>
 <rect x="1013.97" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8025_BgGetScrOffsetY | yi | 0x18DB90 (28 B) | C</title></rect>
-<rect x="1014.48" y="398" width="4.38" height="13" fill="#22c55e"><title>Native_8026_SceneWaveC0Start (+3 more) | yi | 0x18DBB0 (276 B) | C | src/game/yi/yiAtelScene.c</title></rect>
-<rect x="1018.92" y="398" width="2.35" height="13" fill="#22c55e"><title>Native_802a_SceneWaveDCStart | yi | 0x18DCC8 (148 B) | C</title></rect>
-<rect x="1021.34" y="398" width="2.98" height="13" fill="#22c55e"><title>Native_802b_SceneWaveDCStop (+3 more) | yi | 0x18DD60 (188 B) | C</title></rect>
+<rect x="1014.48" y="398" width="4.38" height="13" fill="#22c55e"><title>Native_8026_SceneShakeStart (+3 more) | yi | 0x18DBB0 (276 B) | C | src/game/yi/yiAtelScene.c</title></rect>
+<rect x="1018.92" y="398" width="2.35" height="13" fill="#22c55e"><title>Native_802a_SceneRollStart | yi | 0x18DCC8 (148 B) | C</title></rect>
+<rect x="1021.34" y="398" width="2.98" height="13" fill="#22c55e"><title>Native_802b_SceneRollStop (+3 more) | yi | 0x18DD60 (188 B) | C</title></rect>
 <rect x="1024.38" y="398" width="2.09" height="13" fill="#22c55e"><title>Native_802f_MapPartLastFrame (+1 more) | yi | 0x18DE20 (132 B) | C</title></rect>
 <rect x="1026.54" y="398" width="0.80" height="13" fill="#22c55e"><title>Native_8031_MapPartGetAlpha | yi | 0x18DEA8 (36 B) | C</title></rect>
 <rect x="1027.18" y="398" width="1.08" height="13" fill="#22c55e"><title>Native_8032_GuideMapSetLimit (+1 more) | yi | 0x18DED0 (68 B) | C</title></rect>
@@ -2593,7 +2593,7 @@
 <rect x="730.87" y="413" width="1.21" height="13" fill="#22c55e"><title>rcbgSceneDrawLayer (+1 more) | rc | 0x1995E0 (76 B) | C</title></rect>
 <rect x="732.14" y="413" width="13.90" height="13" fill="#22c55e"><title>rcbgSceneDrawLayerSorted (+1 more) | rc | 0x199630 (876 B) | C</title></rect>
 <rect x="746.10" y="413" width="6.67" height="13" fill="#22c55e"><title>rcbgSceneForceChadistStub (+2 more) | rc | 0x1999A0 (420 B) | C</title></rect>
-<rect x="752.83" y="413" width="4.38" height="13" fill="#22c55e"><title>rcbgSceneWaveDCProc (+1 more) | rc | 0x199B48 (276 B) | C</title></rect>
+<rect x="752.83" y="413" width="4.38" height="13" fill="#22c55e"><title>rcbgSceneRollUpdate (+1 more) | rc | 0x199B48 (276 B) | C</title></rect>
 <rect x="757.27" y="413" width="6.60" height="13" fill="#22c55e"><title>rcbgSceneSetPal (+1 more) | rc | 0x199C60 (416 B) | C</title></rect>
 <rect x="763.88" y="413" width="3.36" height="13" fill="#22c55e"><title>rcbgSceneGetLayerPixelsStub (+1 more) | rc | 0x199E00 (212 B) | C | src/game/rc/bg/rcbgTrx.c</title></rect>
 <rect x="767.30" y="413" width="8.70" height="13" fill="#22c55e"><title>rcbgTrxNew (+5 more) | rc | 0x199ED8 (548 B) | C</title></rect>
@@ -2626,9 +2626,9 @@
 <rect x="884.99" y="413" width="3.36" height="13" fill="#22c55e"><title>Yn_PreBgChangeStage (+5 more) | rc | 0x19BBD0 (212 B) | C</title></rect>
 <rect x="888.42" y="413" width="1.59" height="13" fill="#22c55e"><title>Yn_PreBgLayerDispOff | rc | 0x19BCA8 (100 B) | C</title></rect>
 <rect x="890.07" y="413" width="3.49" height="13" fill="#22c55e"><title>Yn_MapPartSetOffset (+1 more) | rc | 0x19BD10 (220 B) | C</title></rect>
-<rect x="893.62" y="413" width="1.59" height="13" fill="#22c55e"><title>Yn_MapPartGet10 | rc | 0x19BDF0 (100 B) | C</title></rect>
-<rect x="895.27" y="413" width="6.67" height="13" fill="#22c55e"><title>Yn_MapPartSet14 (+3 more) | rc | 0x19BE58 (420 B) | C</title></rect>
-<rect x="902.00" y="413" width="1.59" height="13" fill="#22c55e"><title>Yn_MapPartGet28 | rc | 0x19C000 (100 B) | C</title></rect>
+<rect x="893.62" y="413" width="1.59" height="13" fill="#22c55e"><title>Yn_MapPartGetOffsetY | rc | 0x19BDF0 (100 B) | C</title></rect>
+<rect x="895.27" y="413" width="6.67" height="13" fill="#22c55e"><title>Yn_MapPartSetDepth (+3 more) | rc | 0x19BE58 (420 B) | C</title></rect>
+<rect x="902.00" y="413" width="1.59" height="13" fill="#22c55e"><title>Yn_MapPartGetV | rc | 0x19C000 (100 B) | C</title></rect>
 <rect x="903.65" y="413" width="3.49" height="13" fill="#22c55e"><title>Yn_MapPartSetSize (+1 more) | rc | 0x19C068 (220 B) | C</title></rect>
 <rect x="907.21" y="413" width="1.59" height="13" fill="#22c55e"><title>Yn_MapPartGetHeight | rc | 0x19C148 (100 B) | C</title></rect>
 <rect x="908.86" y="413" width="3.24" height="13" fill="#22c55e"><title>Yn_MapPartSetAlpha (+1 more) | rc | 0x19C1B0 (204 B) | C</title></rect>
@@ -2641,9 +2641,9 @@
 <rect x="924.34" y="413" width="0.95" height="13" fill="#22c55e"><title>Yn_PreBgSetScrOffset | rc | 0x19C580 (60 B) | C</title></rect>
 <rect x="925.36" y="413" width="0.83" height="13" fill="#22c55e"><title>Yn_PreBgGetScrOffsetX | rc | 0x19C5C0 (52 B) | C</title></rect>
 <rect x="926.25" y="413" width="0.83" height="13" fill="#22c55e"><title>Yn_PreBgGetScrOffsetY | rc | 0x19C5F8 (52 B) | C</title></rect>
-<rect x="927.14" y="413" width="1.08" height="13" fill="#22c55e"><title>Yn_SceneWaveC0Start | rc | 0x19C630 (68 B) | C</title></rect>
-<rect x="928.28" y="413" width="2.48" height="13" fill="#22c55e"><title>Yn_SceneWaveC0Stop (+2 more) | rc | 0x19C678 (156 B) | C</title></rect>
-<rect x="930.82" y="413" width="2.73" height="13" fill="#22c55e"><title>Yn_SceneSetDC (+2 more) | rc | 0x19C718 (172 B) | C</title></rect>
+<rect x="927.14" y="413" width="1.08" height="13" fill="#22c55e"><title>Yn_SceneShakeStart | rc | 0x19C630 (68 B) | C</title></rect>
+<rect x="928.28" y="413" width="2.48" height="13" fill="#22c55e"><title>Yn_SceneShakeStop (+2 more) | rc | 0x19C678 (156 B) | C</title></rect>
+<rect x="930.82" y="413" width="2.73" height="13" fill="#22c55e"><title>Yn_SceneRollStart (+2 more) | rc | 0x19C718 (172 B) | C</title></rect>
 <rect x="933.61" y="413" width="1.08" height="13" fill="#22c55e"><title>YnMapChain_clearBit0 | rc | 0x19C7C8 (68 B) | C</title></rect>
 <rect x="934.75" y="413" width="5.78" height="13" fill="#22c55e"><title>Yn_MapPartAnimeSetRate (+2 more) | rc | 0x19C810 (364 B) | C</title></rect>
 <rect x="940.59" y="413" width="15.04" height="13" fill="#22c55e"><title>Yn_MapPartScaleTo (+9 more) | rc | 0x19C980 (948 B) | C</title></rect>
@@ -4256,18 +4256,18 @@
 <rect x="422.62" y="563" width="0.80" height="13" fill="#22c55e"><title>MenuNameEntry_StopScenes (+1 more) | menu | 0x234A00 (48 B) | C</title></rect>
 <rect x="423.39" y="563" width="5.65" height="13" fill="#22c55e"><title>MenuConfig_LoadLayout | menu/tk | 0x234A30 (356 B) | C | src/game/menu/tk/tk_config.c</title></rect>
 <rect x="429.10" y="563" width="4.00" height="13" fill="#22c55e"><title>MenuConfig_GetSoundMode (+2 more) | menu/tk | 0x234B98 (252 B) | C</title></rect>
-<rect x="433.16" y="563" width="1.84" height="13" fill="#22c55e"><title>MenuConfig_SetOption1 | menu/tk | 0x234C98 (116 B) | C</title></rect>
-<rect x="435.07" y="563" width="3.49" height="13" fill="#22c55e"><title>MenuConfig_GetBit9 (+1 more) | menu/tk | 0x234D10 (220 B) | C</title></rect>
-<rect x="438.62" y="563" width="1.59" height="13" fill="#22c55e"><title>MenuConfig_GetBit5 | menu/tk | 0x234DF0 (100 B) | C</title></rect>
-<rect x="440.27" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetBit5 | menu/tk | 0x234E58 (84 B) | C</title></rect>
-<rect x="441.67" y="563" width="1.08" height="13" fill="#22c55e"><title>MenuConfig_GetBit1 | menu/tk | 0x234EB0 (68 B) | C</title></rect>
-<rect x="442.81" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetBit1 | menu/tk | 0x234EF8 (84 B) | C</title></rect>
-<rect x="444.21" y="563" width="1.08" height="13" fill="#22c55e"><title>MenuConfig_GetBit10 | menu/tk | 0x234F50 (68 B) | C</title></rect>
-<rect x="445.35" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetBit10 | menu/tk | 0x234F98 (84 B) | C</title></rect>
-<rect x="446.75" y="563" width="1.08" height="13" fill="#22c55e"><title>MenuConfig_GetBit11 | menu/tk | 0x234FF0 (68 B) | C</title></rect>
-<rect x="447.89" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetBit11 | menu/tk | 0x235038 (84 B) | C</title></rect>
-<rect x="449.29" y="563" width="1.08" height="13" fill="#22c55e"><title>MenuConfig_GetBit6 | menu/tk | 0x235090 (68 B) | C</title></rect>
-<rect x="450.43" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetBit6 | menu/tk | 0x2350D8 (84 B) | C</title></rect>
+<rect x="433.16" y="563" width="1.84" height="13" fill="#22c55e"><title>MenuConfig_SetVoice | menu/tk | 0x234C98 (116 B) | C</title></rect>
+<rect x="435.07" y="563" width="3.49" height="13" fill="#22c55e"><title>MenuConfig_GetSubtitle (+1 more) | menu/tk | 0x234D10 (220 B) | C</title></rect>
+<rect x="438.62" y="563" width="1.59" height="13" fill="#22c55e"><title>MenuConfig_GetCreditName | menu/tk | 0x234DF0 (100 B) | C</title></rect>
+<rect x="440.27" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetCreditName | menu/tk | 0x234E58 (84 B) | C</title></rect>
+<rect x="441.67" y="563" width="1.08" height="13" fill="#22c55e"><title>MenuConfig_GetCursorSave | menu/tk | 0x234EB0 (68 B) | C</title></rect>
+<rect x="442.81" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetCursorSave | menu/tk | 0x234EF8 (84 B) | C</title></rect>
+<rect x="444.21" y="563" width="1.08" height="13" fill="#22c55e"><title>MenuConfig_GetBattleHelp | menu/tk | 0x234F50 (68 B) | C</title></rect>
+<rect x="445.35" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetBattleHelp | menu/tk | 0x234F98 (84 B) | C</title></rect>
+<rect x="446.75" y="563" width="1.08" height="13" fill="#22c55e"><title>MenuConfig_GetFullMagicEffect | menu/tk | 0x234FF0 (68 B) | C</title></rect>
+<rect x="447.89" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetFullMagicEffect | menu/tk | 0x235038 (84 B) | C</title></rect>
+<rect x="449.29" y="563" width="1.08" height="13" fill="#22c55e"><title>MenuConfig_GetGuideMap | menu/tk | 0x235090 (68 B) | C</title></rect>
+<rect x="450.43" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetGuideMap | menu/tk | 0x2350D8 (84 B) | C</title></rect>
 <rect x="451.82" y="563" width="1.71" height="13" fill="#22c55e"><title>MenuConfig_GetVibration | menu/tk | 0x235130 (108 B) | C</title></rect>
 <rect x="453.60" y="563" width="1.33" height="13" fill="#22c55e"><title>MenuConfig_SetVibration | menu/tk | 0x2351A0 (84 B) | C</title></rect>
 <rect x="455.00" y="563" width="0.83" height="13" fill="#22c55e"><title>MenuConfig_GetEnglish | menu/tk | 0x2351F8 (52 B) | C</title></rect>
@@ -5314,8 +5314,8 @@
 <rect x="748.77" y="653" width="1.08" height="13" fill="#22c55e"><title>op_et_bindeff2_water_off | op | 0x299A48 (68 B) | C</title></rect>
 <rect x="749.91" y="653" width="1.08" height="13" fill="#22c55e"><title>op_et_bindeff2_water_on | op | 0x299A90 (68 B) | C</title></rect>
 <rect x="751.05" y="653" width="0.80" height="13" fill="#22c55e"><title>op_et_bind_default_water | op | 0x299AD8 (28 B) | C</title></rect>
-<rect x="751.56" y="653" width="0.80" height="13" fill="#22c55e"><title>EtBindDefault_setOnlyBit11 | op | 0x299AF8 (28 B) | C</title></rect>
-<rect x="752.07" y="653" width="5.01" height="13" fill="#22c55e"><title>EtBindDefault_setBits10to13 (+7 more) | op | 0x299B18 (316 B) | C</title></rect>
+<rect x="751.56" y="653" width="0.80" height="13" fill="#22c55e"><title>EtBindDefault_setFieldModeOnly | op | 0x299AF8 (28 B) | C</title></rect>
+<rect x="752.07" y="653" width="5.01" height="13" fill="#22c55e"><title>EtBindDefault_setAll (+7 more) | op | 0x299B18 (316 B) | C</title></rect>
 <rect x="757.15" y="653" width="2.22" height="13" fill="#22c55e"><title>op_et_bindeff2_ripple_check_all | op | 0x299C58 (140 B) | C</title></rect>
 <rect x="759.43" y="653" width="5.90" height="13" fill="#22c55e"><title>op_et_chr_field_mode_save (+1 more) | op | 0x299CE8 (372 B) | C</title></rect>
 <rect x="765.40" y="653" width="1.97" height="13" fill="#22c55e"><title>func_00299E60 (+1 more) | op | 0x299E60 (124 B) | C</title></rect>

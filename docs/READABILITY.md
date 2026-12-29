@@ -607,3 +607,74 @@ The flags of a background layer are unsigned in the script interface and
 signed in the depth sort, so the sort has a cast. A name is given only if the
 code shows what a field does. Fields that are copied or cleared but never
 used keep their offset.
+
+## Batch 8 · Parameters and offset-named functions
+
+From `71efe4c32d`, 51 files. This batch counts three things outside comments:
+uses of fields named after their offset, parameters with one letter, and
+functions named after an offset or a bit that a file defines or calls. No time was
+recorded per file. Other files changed only because they use the same names.
+
+| File under src/game | Offset-named field uses | One-letter parameters | Offset-named functions | Finding or constraint |
+|---|---:|---:|---:|---|
+| battle/ms_atel.c | – | 55 → 2 | – | Requests to the battle scripts: controller, source and tag. Three kinds of script have names. |
+| battle/ms_battle.c | 11 → 9 | 19 → 19 | – | Damage numbers and moving actors. |
+| battle/ms_battle_loop.c | 14 → 3 | 22 → 22 | – | State of moving, evading and shattering actors. |
+| battle/ms_camera.c | 12 → 12 | 101 → 5 | – | Camera, bank, shake and fade parameters. |
+| battle/ms_chr_visible.c | – | 33 → 5 | – | Which part of the game asks for a change, and the value. |
+| battle/ms_command.c | 7 → 6 | 6 → 6 | – | The running command. |
+| battle/ms_damage_apply.c | 13 → 1 | 21 → 21 | – | Hit motion, evasion and the scripted command. |
+| battle/ms_damage_calc.c | 6 → 3 | 44 → 44 | – | Hit motion state. |
+| battle/ms_damage_info.c | – | 25 → 3 | – | Attacker and target. |
+| battle/ms_effect.c | 10 → 0 | 10 → 10 | – | How an effect ends. |
+| battle/ms_limit.c | 2 → 1 | 16 → 16 | – | The running command. |
+| battle/ms_native.c | 3 → 0 | 15 → 15 | – | Moving actors. |
+| battle/ms_native_motion.c | 4 → 0 | 13 → 13 | – | Mixed motions. |
+| battle/ms_number.c | 4 → 0 | 1 → 1 | – | Pending numbers. |
+| battle/ms_target.c | 2 → 0 | 7 → 7 | – | Target position in use. |
+| menu/tk/tk_config.c | – | – | 14 → 0 | Handlers are named after the option, not its bit. |
+| op/op_effect_run.c | 5 → 3 | – | – | Text block of the debug display. |
+| op/op_main.c | 16 → 13 | 1 → 1 | – | Test text switch. |
+| particle/eiProg/pppLens.c | 13 → 5 | 1 → 1 | – | Object and screen matrices. |
+| particle/eiProg/pppMain.c | 3 → 3 | 17 → 17 | 3 → 0 | The three program callbacks. |
+| particle/eiProg/pppMaterial.c | 7 → 5 | 1 → 1 | – | Object and screen matrices. |
+| particle/eiProg/pppMatrix.c | 2 → 0 | 9 → 9 | – | Object and screen matrices. |
+| particle/eiProg/pppPointLight.c | 16 → 6 | 2 → 2 | – | Object and screen matrices. |
+| particle/eiProg/pppRibbon.c | 12 → 9 | 1 → 1 | – | Object and screen matrices. |
+| particle/eiProg/pppYanagi.c | 30 → 8 | 54 → 54 | – | Cloth drawing options. |
+| particle/keShapeTrail.c | 4 → 2 | – | – | Object and screen matrices. |
+| particle/keTrail.c | 13 → 4 | 16 → 16 | – | Object and screen matrices. |
+| particle/pppDraw.c | 62 → 8 | 15 → 15 | – | Object and screen matrices. |
+| particle/pppDrawEx.c | 69 → 14 | – | – | Object and screen matrices. |
+| particle/pppFieldShape.c | 11 → 4 | 39 → 39 | – | Object and screen matrices. |
+| particle/pppLoop.c | 14 → 4 | 15 → 15 | – | Object and screen matrices. |
+| particle/pppMirror.c | 22 → 2 | 20 → 20 | – | Object and screen matrices. |
+| particle/pppPoint.c | 2 → 0 | 2 → 2 | – | Object and screen matrices. |
+| particle/pppShapeTail.c | 4 → 2 | – | – | Object and screen matrices. |
+| rc/bg/rcbgGuide.c | 22 → 1 | 35 → 35 | – | Model draw request and camera height. |
+| rc/bg/rcbgLoad.c | 2 → 1 | 9 → 9 | – | Guide record. |
+| rc/bg/rcbgModel.c | 37 → 17 | 4 → 4 | – | Model draw request, bounds and matrices. |
+| rc/bg/rcbgScene.c | – | 16 → 16 | 4 → 0 | Shake and roll. |
+| rc/ynBg.c | – | 45 → 3 | 14 → 0 | Script access to layers and scenes. |
+| rc/ynSea.c | 4 → 0 | 11 → 3 | – | Sea handle, texture speed and flags. |
+| sa/sa_menu.c | 26 → 26 | 3 → 3 | 170 → 0 | The table of conditions reads as a list of monster fields. |
+| sa/sa_menu_cmd4.c | – | – | 1 → 0 | The price of a record. |
+| sa/sa_menu_monster.c | – | – | 41 → 0 | Stats, elements and 25 status resistances. |
+| sa/sa_menu_names.c | – | – | 98 → 0 | Drops, stolen items and abilities per character and kind of equipment. |
+| sa/sa_menu_names_ext.c | – | – | 29 → 0 | The remaining equipment abilities. |
+| yi/yiAtelColor.c | – | – | 1 → 0 | Script names of the scene shake and roll. |
+| yi/yiAtelFp.c | – | – | 8 → 0 | Script names of the scene shake and roll. |
+| yi/yiAtelPart.c | – | – | 3 → 0 | Script names of the scene shake and roll. |
+| yi/yiAtelScene.c | – | – | 8 → 0 | Script names of the scene shake and roll. |
+| yi/yiMap.c | 3 → 3 | 73 → 28 | – | File, map and color parameters. |
+| yi/yiRender.c | 50 → 35 | 46 → 35 | – | Clip range and palette parameters. |
+| Total | 537 → 210 | 823 → 518 | 394 → 0 | |
+
+The help menu had about 170 getters such as `KernelGetSlotByte52`. Each returns
+one field of a monster record, so its name now says which one, for example
+`KernelMonsterMagicBreakResist` or `KernelMonsterAuronArmorAbility0`. The order
+of the resistances comes from the battle code, which adds the same table to the
+resistances of an actor.
+
+An actor parameter named `a` stays, because all script functions use it.
+Functions without a caller and without a body also keep their address names.
