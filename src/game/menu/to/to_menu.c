@@ -133,8 +133,8 @@ void TOMenuGetPadStatus(void)
         toPad.trigger2 = TkMenuGetDummyControlerT();
         toPad.repeat = TkMenuGetDummyControlerR();
         toPad.repeat2 = TkMenuGetDummyControlerR();
-        toPad.leftX = TOMenuGetDummyAnalogControler(2);
-        toPad.leftY = TOMenuGetDummyAnalogControler(3);
+        toPad.leftX = TOMenuGetDummyAnalogControler(OP_PAD_LEFT_X);
+        toPad.leftY = TOMenuGetDummyAnalogControler(OP_PAD_LEFT_Y);
     } else {
         toPad.hold = TkGetControlerHist(0, 0, 0);
         toPad.trigger = TkGetControlerTrigHist(0, 0, 0);
@@ -145,8 +145,8 @@ void TOMenuGetPadStatus(void)
         toPad.trigger2 |= TkGetControlerTrigHist(0, 0, -1);
         toPad.repeat2 = TkGetControlerReptHist(0, 0, 0);
         toPad.repeat2 |= TkGetControlerReptHist(0, 0, -1);
-        toPad.leftX = TkGetControlerAnalogHist(0, 0, 2, 0);
-        toPad.leftY = TkGetControlerAnalogHist(0, 0, 3, 0);
+        toPad.leftX = TkGetControlerAnalogHist(0, 0, OP_PAD_LEFT_X, 0);
+        toPad.leftY = TkGetControlerAnalogHist(0, 0, OP_PAD_LEFT_Y, 0);
         toPad.stickHold = toPad.hold & ~OP_PAD_DIRECTIONS;
         if (toPad.leftY < MENU_STICK_LOW) {
             toPad.stickHold |= OP_PAD_UP;
