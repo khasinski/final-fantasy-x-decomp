@@ -48,7 +48,7 @@ void yiRender_initfog(YiRenderWork *s) {
     s->ripplePhaseSpeed = 0.03f;
     s->rippleFrequency = 0.02f;
     s->rippleAmplitude = 0.005f;
-    s->fC0E04 = 64.0f;
+    s->rippleFadeDz = 64.0f;
     s->rippleAlpha = 0x60;
     s->rippleR = 0x80;
     s->rippleG = 0x80;

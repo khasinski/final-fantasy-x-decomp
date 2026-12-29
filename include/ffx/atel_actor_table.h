@@ -114,7 +114,7 @@ void Sg_MapSaveNamesToReg(void);
 extern s32 g_TkEventJumpRequest;
 void TkSetupScene(int v);
 void Atel_EventFrame(void);
-void func_00124E70(void);
+void TkCtrlStep(void);
 extern s8 g_HddMode;
 extern char g_TkHddModeEmptyString[];
 extern char g_TkMsgBattleMusic1[];

@@ -582,11 +582,11 @@ int yiScreff_setColor(int r, int g, int b) {
     NO_RESULT;
 }
 
-void yiScreff_setFadeLine(int a, float height, float y) {
+void yiScreff_setFadeLine(int a, float height, float dz) {
     u32 fl = g_YiRenderWork.rippleFlags;
 
     g_YiRenderWork.rippleFadeHeight = height;
-    g_YiRenderWork.fC0E04 = y;
+    g_YiRenderWork.rippleFadeDz = dz;
     g_YiRenderWork.rippleFlags = fl | 1;
     if (a != 0) {
         g_YiRenderWork.rippleFlags = fl | 3;
@@ -713,14 +713,14 @@ int yiGetMapFlags(void) {
     if (g_YiRenderWork.mapFile == 0) {
         return -1;
     }
-    return g_YiRenderWork.mapFile->w04;
+    return g_YiRenderWork.mapFile->flags;
 }
 
 int yiGetMapFlags2(void) {
     if (g_YiRenderWork.mapFile == 0) {
         return -1;
     }
-    return g_YiRenderWork.mapFile->w04;
+    return g_YiRenderWork.mapFile->flags;
 }
 
 void yiSetDrawMask(int mask) {

@@ -211,7 +211,7 @@ void yiFogLoadWithoutAngles(YiRenderWork *ctx, YiFogChunk100 *record) {
 
 /* Both uncalled copies use the in-memory offset for d20. The V110
  * texture header below stores that field at 0x38 instead. */
-void func_0017AD78(YiTexturePage *dst, YiTexturePage *src) {
+void yiTexPageCopy(YiTexturePage *dst, YiTexturePage *src) {
     dst->used = src->used;
     dst->d20 = src->d20;
     dst->bp = src->bp;
@@ -221,7 +221,7 @@ void func_0017AD78(YiTexturePage *dst, YiTexturePage *src) {
     dst->h = src->h;
 }
 
-void func_0017ADB8(YiTexturePage *dst, YiTexturePage *src) {
+void yiTexPageCopy2(YiTexturePage *dst, YiTexturePage *src) {
     dst->used = src->used;
     dst->d20 = src->d20;
     dst->bp = src->bp;

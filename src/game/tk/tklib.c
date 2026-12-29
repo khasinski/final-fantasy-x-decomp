@@ -200,12 +200,12 @@ s32 TkGetEncountCounterEventStart(void)
 
 int TkGetEventNewGame(void)
 {
-    return TkGetSaveEventAddress()->x2B;
+    return TkGetSaveEventAddress()->newGame;
 }
 
 void TkSetEventNewGame(int v)
 {
-    TkGetSaveEventAddress()->x2B = v;
+    TkGetSaveEventAddress()->newGame = v;
 }
 
 void TkSetDebugMenuStatus(s32 v)
@@ -525,7 +525,7 @@ void TkSetupScene(int event)
     g_TkEncountCounterEventStart = MsGetSaveBattleCount();
 }
 
-void func_00124E70(void)
+void TkCtrlStep(void)
 {
     func_0014E6F8();
     g_TkCtrlStepDone = 1;
@@ -547,7 +547,7 @@ void TkCtrl(void)
     }
     Atel_EventFrame();
     g_TkCtrlStepDone = 0;
-    func_00124E70();
+    TkCtrlStep();
     Atel_TkCtrlHookStub(1);
 #ifdef FFX_TARGET_SEP28
     if (TkIsDebug() && TkGetSoundSyncVFlag2()) {
@@ -645,7 +645,7 @@ void Pad_InitWorks_thunk(void)
     Pad_InitWorks();
 }
 
-void func_00125068(void)
+void TkInitPadWorksAndEventJump(void)
 {
     Pad_InitWorks_thunk();
     TkInitPadAndEventJump();
@@ -796,7 +796,7 @@ extern char g_TkInitEmpty[];
 extern char g_TkMsgFontLoaded[];
 void MsDebugInfoRead(void);
 
-void func_001254E0(void)
+void TkLoadFont(void)
 {
     void *font = TkCdReadWithMalloc(FILE_GROUP_SYSTEM, SYSTEM_FILE_FONT);
 
@@ -818,7 +818,7 @@ void TkInitMessage(int cont, const char *tag, char *fmt)
 
 #define TK_INIT_MSG(msg) TkInitMessage(1, msg, g_TkInitEmpty)
 #else
-void func_001254E0(void) {
+void TkLoadFont(void) {
 }
 
 void TkConfig_SetByteC(s32 v)
@@ -1132,12 +1132,12 @@ void TkInitSaveWork(void)
     save->location.previousEntry = 0;
     save->location.area = 0;
     save->control10.b.hi = 0;
-    save->control10.b.b25 = 1;
-    save->control10.b.b26 = 0;
+    save->control10.b.encounters = 1;
+    save->control10.b.dummyEncounters = 0;
     save->w14 = 0;
     save->scriptFlags[0] = 0;
     save->scriptFlags[1] = 0;
-    save->xD2 = 0;
+    save->hideShadows = 0;
     save->xD3 = 0;
     save->areaOverride = 0;
     save->hasAreaOverride = 0;
@@ -1166,8 +1166,8 @@ void TkInitSaveWork(void)
     save->lastBattleResult = BTL_RESULT_VICTORY;
     save->partyBackup.joinedMask = 0;
     save->effectMode = 0;
-    save->x29 = 0;
-    save->x2B = 0;
+    save->mapHasWater = 0;
+    save->newGame = 0;
     save->battleEnd = 0;
     save->dispatchAllBattleEndSignals = 0;
     save->sphereMonitor = 0;
@@ -1334,7 +1334,7 @@ void TkInit(void)
     TK_TRACE(g_TkMsgToStart);
     TOInit();
     TK_TRACE(g_TkMsgToDone);
-    func_001254E0();
+    TkLoadFont();
 #ifdef FFX_TARGET_SEP28
     printf(g_TkMsgReadFont);
     if (TkIsDebug()) {

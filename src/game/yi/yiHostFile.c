@@ -16,7 +16,7 @@ void yiImage_CountReferences(YiRenderWork *s)
 
     for (i = 0; i < s->objectCount; i++) {
         for (j = 0; j < s->objects[i]->count; j++) {
-            YiSub180618 *sub = &s->objects[i]->subs[j];
+            YiImageObjectPart *sub = &s->objects[i]->subs[j];
             if (sub->imgIdx != 0) {
                 s->images[sub->imgIdx - 1].referenceCount++;
             }

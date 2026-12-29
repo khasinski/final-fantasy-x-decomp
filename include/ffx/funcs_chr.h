@@ -553,7 +553,7 @@ void TkDrawDebug(void);
 void func_00125018(void);
 void func_00125020(void);
 s32 TkCdSize(int group, int file);
-void func_001254E0(void);
+void TkLoadFont(void);
 void TkResetCycleCounter(void);
 void TkPrintMsgStub(const char *msg); /* debug print stub */
 s32 *TkGetBuildDateStringA(void);

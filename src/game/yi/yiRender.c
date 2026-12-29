@@ -157,7 +157,7 @@ int yiGetFCount(void) {
     return g_SgFrameCount << 1;
 }
 
-void func_00175358(YiRenderDefaults *record)
+void yiRenderDefaults_init(YiRenderDefaults *record)
 {
     s32 remaining;
     s16 *value;
@@ -472,9 +472,9 @@ void yiRender_calcBounds(YiRenderWork *s)
     int m;
 
     for (i = 0; i < s->objectCount; i++) {
-        if (s->objects[i]->w14 != 1) {
+        if (s->objects[i]->noBounds != 1) {
             for (j = 0; j < s->objects[i]->count; j++) {
-                YiSub180618 *sub = &s->objects[i]->subs[j];
+                YiImageObjectPart *sub = &s->objects[i]->subs[j];
                 for (k = 0; k < sub->pointCount; k++) {
                     for (m = 0; m < 3; m++) {
                         if (s->boundsMin[m] > sub->points[k][m]) {

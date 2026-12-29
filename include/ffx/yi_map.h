@@ -172,7 +172,7 @@ typedef struct {
 enum { YI_MAP_SECTIONS = 28 };
 typedef struct YiMapHeader {
     u8 magic[4];
-    s32 w04;
+    s32 flags;  /* bit 0: the characters stand in water (AtelGetMapWaterFlag) */
     u8 reserved[8];
     s32 ofs[YI_MAP_SECTIONS];
 } YiMapHeader;
@@ -224,22 +224,22 @@ typedef struct YiRgba {
 typedef Matrix4 YiMatrix;
 
 /* One of YiRenderWork.objects, and its parts */
-typedef struct YiSub180618 {
+typedef struct YiImageObjectPart {
     u32 w00;
     u32 imgIdx;         /* 0: none, else index + 1 in YiRenderWork.images */
     u8 pad_08[6];
     u16 pointCount;
     u8 pad_10[0x10];
     float points[16][4]; /* around the object, for yiRender_calcBounds */
-} YiSub180618;
+} YiImageObjectPart;
 
-typedef struct YiObj180618 {
+typedef struct YiImageObject {
     u8 pad_00[0x14];
-    s32 w14;            /* 1: left out of the bounds */
+    s32 noBounds;       /* 1: left out of the bounds */
     u8 pad_18[8];
-    YiSub180618 *subs;
+    YiImageObjectPart *subs;
     u32 count;
-} YiObj180618;
+} YiImageObject;
 
 /* What yiPushRenderState keeps of a YiDObj */
 typedef struct YiSavedDObj {
@@ -371,7 +371,7 @@ typedef struct YiRenderWork {
     YiRgba c683A4;
     YiRgba backColor[3]; /* only the first one is used by yiSetBackColor */
     u32 objectCount;
-    YiObj180618 *objects[256];
+    YiImageObject *objects[256];
     u32 dobjCount;
     u8 pad_687BC[0x4];
     YiDObj ent[128];
@@ -422,7 +422,7 @@ typedef struct YiRenderWork {
     float ripplePhaseSpeed;
     float rippleFrequency;
     float rippleAmplitude;
-    float fC0E04;
+    float rippleFadeDz; /* second value of the fade line, only set; "dz" in the debug text of the script command */
     s32 rippleAlpha;
     u8 rippleR;
     u8 rippleG;

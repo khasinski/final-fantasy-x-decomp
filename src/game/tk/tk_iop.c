@@ -530,30 +530,30 @@ void TkSg_IOPInit(void)
 /* TkSg_IOPInit loads the named IRX modules in order. With TkGetTGS set
  * it omits the memory card and HDD stacks. The module names remain
  * shared with the read-only string pool. */
-extern char D_005763E0[], D_005763D0[], D_005763C8[], D_005763C0[];
-extern char D_005763B8[], D_005763B0[], D_005763A8[], D_005763A0[];
-extern char D_00576398[], D_00576390[], D_00576388[], D_00576378[];
+extern char g_TkIopModNameUsbd[], g_TkIopModNameSgMouse[], g_TkIopModNameSio2man[], g_TkIopModNamePadman[];
+extern char g_TkIopModNameMcman[], g_TkIopModNameMcserv[], g_TkIopModNameDev9[], g_TkIopModNameAtad[];
+extern char g_TkIopModNameHdd[], g_TkIopModNamePfs[], g_TkIopModNameLibsd[], g_TkIopModNameIopsound[];
 
 static char hddArgs[] PAL_DATA("iop_hdd_args") = "-o\n1";
 static char pfsArgs[] PAL_DATA("iop_pfs_args") = "-m\n1\n-o\n1\n-n\n8";
 
 #define IOP_INPUT_MODULES \
-    { .debugOnly = 1, .retries = -1, .name = D_005763E0 }, /* usbd */ \
-    { .debugOnly = 1, .retries = -1, .name = D_005763D0 }, /* sg_mouse */ \
-    { .retries = -1, .name = D_005763C8 }, /* sio2man */ \
-    { .retries = -1, .name = D_005763C0 }  /* padman */
+    { .debugOnly = 1, .retries = -1, .name = g_TkIopModNameUsbd }, \
+    { .debugOnly = 1, .retries = -1, .name = g_TkIopModNameSgMouse }, \
+    { .retries = -1, .name = g_TkIopModNameSio2man }, \
+    { .retries = -1, .name = g_TkIopModNamePadman }
 #define IOP_SOUND_MODULES \
-    { .retries = -1, .name = D_00576388 }, /* libsd */ \
-    { .hostRoot = 1, .fromHost = 1, .retries = -1, .name = D_00576378 } /* iopsound */
+    { .retries = -1, .name = g_TkIopModNameLibsd }, \
+    { .hostRoot = 1, .fromHost = 1, .retries = -1, .name = g_TkIopModNameIopsound }
 
 IopModEntry g_TkIopModListPrimary[12] PAL_DATA("iop_primary") = {
     IOP_INPUT_MODULES,
-    { .retries = -1, .name = D_005763B8 }, /* mcman */
-    { .retries = -1, .name = D_005763B0 }, /* mcserv */
-    { .unused1 = 1, .hostRoot = 1, .hdd = 1, .retries = 3, .name = D_005763A8 }, /* dev9 */
-    { .unused1 = 1, .hostRoot = 1, .hdd = 1, .retries = 3, .name = D_005763A0 }, /* atad */
-    { .unused1 = 1, .hostRoot = 1, .hdd = 2, .retries = -1, .name = D_00576398, .arg = hddArgs },
-    { .unused1 = 1, .hostRoot = 1, .hdd = 2, .retries = -1, .name = D_00576390, .arg = pfsArgs },
+    { .retries = -1, .name = g_TkIopModNameMcman },
+    { .retries = -1, .name = g_TkIopModNameMcserv },
+    { .unused1 = 1, .hostRoot = 1, .hdd = 1, .retries = 3, .name = g_TkIopModNameDev9 },
+    { .unused1 = 1, .hostRoot = 1, .hdd = 1, .retries = 3, .name = g_TkIopModNameAtad },
+    { .unused1 = 1, .hostRoot = 1, .hdd = 2, .retries = -1, .name = g_TkIopModNameHdd, .arg = hddArgs },
+    { .unused1 = 1, .hostRoot = 1, .hdd = 2, .retries = -1, .name = g_TkIopModNamePfs, .arg = pfsArgs },
     IOP_SOUND_MODULES
 };
 IopModEntry g_TkIopModListSecondary[6] PAL_DATA("iop_secondary") = {

@@ -641,19 +641,19 @@ int AtelGetBattleStatus(void) {
 }
 
 void Atel_SetSaveEvent13Bit1(int enabled) {
-    TkGetSaveEventAddress()->control10.b.b25 = (enabled != 0);
+    TkGetSaveEventAddress()->control10.b.encounters = (enabled != 0);
 }
 
 int AtelGetBattleStatusSys(void) {
-    return TkGetSaveEventAddress()->control10.b.b25;
+    return TkGetSaveEventAddress()->control10.b.encounters;
 }
 
 void AtelSetBattleStatusDummyEnc(int enabled) {
-    TkGetSaveEventAddress()->control10.b.b26 = (enabled != 0);
+    TkGetSaveEventAddress()->control10.b.dummyEncounters = (enabled != 0);
 }
 
 int AtelGetBattleStatusDummyEnc(void) {
-    return TkGetSaveEventAddress()->control10.b.b26;
+    return TkGetSaveEventAddress()->control10.b.dummyEncounters;
 }
 
 int AtelGetMapWaterFlag(void) {
@@ -665,9 +665,9 @@ int AtelGetMapWaterFlag(void) {
     }
     v = yiGetMapFlags();
     if (v >= 0) {
-        r->x29 = v & 1;
+        r->mapHasWater = v & 1;
     }
-    return r->x29;
+    return r->mapHasWater;
 }
 
 void AtelSetInWater(int v);

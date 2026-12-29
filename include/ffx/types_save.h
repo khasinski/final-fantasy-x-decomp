@@ -256,8 +256,8 @@ typedef struct SaveData {
         u8 bytes[4];
         struct {
             unsigned lo : 25;
-            unsigned b25 : 1;
-            unsigned b26 : 1;
+            unsigned encounters : 1;      /* SAVE_ENCOUNTERS */
+            unsigned dummyEncounters : 1; /* SAVE_DUMMY_ENCOUNTERS */
             unsigned hi : 5;
         } b;
     } control10;
@@ -265,9 +265,9 @@ typedef struct SaveData {
     /* 0x18 */ s32 scriptFlags[2];
     /* 0x20 */ AtelPartySnapshot partyBackup;
     /* 0x28 */ u8 effectMode;
-    /* 0x29 */ u8 x29;
+    /* 0x29 */ u8 mapHasWater; /* bit 0 of the map file flags, kept during a battle (AtelGetMapWaterFlag) */
     /* 0x2A */ u8 restoreEvent;
-    /* 0x2B */ u8 x2B; /* read by an ATEL opcode only in debug builds (Native_00f9_GetEventNewGame) */
+    /* 0x2B */ u8 newGame; /* read by an ATEL opcode only in debug builds (Native_00f9_GetEventNewGame) */
     /* 0x2C */ s32 loveParams[8];
     /* 0x4C */ u32 loveEventBits[20];
     /* 0x9C */ u8 pad9C[0x10];
@@ -278,7 +278,7 @@ typedef struct SaveData {
     /* 0xC0 */ AtelEventSnapshot snapshot;
     /* 0xD0 */ u8 lastBattleResult;
     /* 0xD1 */ u8 alternatePortrait;
-    /* 0xD2 */ u8 xD2;
+    /* 0xD2 */ u8 hideShadows; /* in battle, see Ch_IsShadowHidden */
     /* 0xD3 */ u8 xD3;
     /* 0xD4 */ u16 areaOverride;
     /* 0xD6 */ u8 hasAreaOverride;

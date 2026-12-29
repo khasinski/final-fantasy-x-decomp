@@ -8,7 +8,7 @@
 #define MOVIE_CALL(work, fn) fn()
 #endif
 
-/* func_00175358 clears the numbered fields, sets scale to 1 and fills
+/* yiRenderDefaults_init clears the numbered fields, sets scale to 1 and fills
  * eight color bytes with 0x80. No other code accesses this record. */
 /* DEBT(TYPE): record layout inferred from initializer and indexed halfwords. */
 typedef struct YiRenderDefaults {
