@@ -162,12 +162,12 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *soundTarget, 
             }
             if (slot->flags & 2) {
                 BtlItemSlot *p = MsGetChr(slot->lastTarget)->items;
-                if (id == 3 && p != 0) {
+                if (id == BTL_KIMAHRI && p != 0) {
                     if (p->learnCommand != 0) {
                         int cmd = p->learnCommand;
-                        if (MsGetSaveCommand(3, cmd) == 0) {
-                            MsSetSaveCommand(3, cmd, 1);
-                            MsMessageCueRegist(BTL_MSG_LEARN_COMMAND, 3, cmd, 0x1E, 0x32);
+                        if (MsGetSaveCommand(BTL_KIMAHRI, cmd) == 0) {
+                            MsSetSaveCommand(BTL_KIMAHRI, cmd, 1);
+                            MsMessageCueRegist(BTL_MSG_LEARN_COMMAND, BTL_KIMAHRI, cmd, 0x1E, 0x32);
                             chr->params.overdrive = chr->params.maxOverdrive;
                         }
                     }
@@ -280,7 +280,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *soundTarget, 
         if ((slot->processingFlags & 1) && !(slot->processingFlags & 2)) {
             chr->params.f39D = 0;
             slot->processingFlags |= 2;
-            MsActionRequest(id, sourceId, 3, 0, 1, 0);
+            MsActionRequest(id, sourceId, 3, 0, BTL_REQUEST_INSERT, 0);
         }
         if (flags & DAMAGE_RELEASE_SLOT) {
             slot->id = BTL_NO_ACTOR;
@@ -463,8 +463,8 @@ void MsDamageSetMotion(int targetId, int kind, int motionFlags)
         mot = 0x38;
 #elif !defined(FFX_BTL_LEGACY)
         if (c->actionSourceId == id) {
-            if (id == 5) {
-                MsSetMotion(0x1D, 0, 1, 0, motionFlags, 0, 0);
+            if (id == BTL_LULU) {
+                MsSetMotion(BTL_LULU_WEAPON, 0, 1, 0, motionFlags, 0, 0);
             }
             MsAttachWeapon(id, 0);
         }
@@ -578,7 +578,7 @@ int MsDamageCheckDeath(int sourceId, int id, int skipRewards, int motionFlags) {
             if (target->deathPattern != 0) {
                 target->participation.bytes.active = 0;
             }
-            MsActionRequest(id, sourceId, 4, 0, 1, 0);
+            MsActionRequest(id, sourceId, 4, 0, BTL_REQUEST_INSERT, 0);
             if (skipRewards == 0) {
                 MsGetItem(sourceId, target, target->items, target->overkillAchieved, savedFlags2);
             }
