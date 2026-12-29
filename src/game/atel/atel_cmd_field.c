@@ -1031,12 +1031,12 @@ int Native_0195_WaitEffectStateZero_Poll(void) {
 
 int Native_0196_FpBindAttached(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v = AtelPopStackInteger(a, ctx);
+    int effectId = AtelPopStackInteger(a, ctx);
 
     switch (a->bindingType) {
     case ATEL_BIND_GROUP:
     case ATEL_BIND_DOBJ:
-        AtelBindFp(a, v, a->bindingId);
+        AtelBindFp(a, effectId, a->bindingId);
 #ifdef FFX_TARGET_SEP28
         break;
     default:
@@ -1049,103 +1049,106 @@ int Native_0196_FpBindAttached(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_0198_AttachAnimDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
+    int loop = AtelPopStackInteger(a, ctx);
+    int animation = AtelPopStackInteger(a, ctx);
+    int objectId = AtelPopStackInteger(a, ctx);
 
     if (a->bindingType != ATEL_BIND_DOBJ) {
         return 0;
     }
-    yiAttachAnimDObj(z, y, x);
+    yiAttachAnimDObj(objectId, animation, loop);
     return 1;
 }
 
 int Native_0199_AttachAnimOwnDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int loop = AtelPopStackInteger(a, ctx);
+    int animation = AtelPopStackInteger(a, ctx);
 
     if (a->bindingType == ATEL_BIND_DOBJ) {
         AtelPushStackInteger(a, ctx, a->bindingId);
-        AtelPushStackInteger(a, ctx, y);
-        AtelPushStackInteger(a, ctx, x);
+        AtelPushStackInteger(a, ctx, animation);
+        AtelPushStackInteger(a, ctx, loop);
         return Native_0198_AttachAnimDobj(a, op, ctx);
     }
     return 0;
 }
 
 int Native_01c9_DisposeAnimDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int animation = AtelPopStackInteger(a, ctx);
+    int objectId = AtelPopStackInteger(a, ctx);
 
-    yiDisposeAnimDObj(y, x);
+    yiDisposeAnimDObj(objectId, animation);
     return 1;
 }
 
 int Native_01c8_DisposeAnimOwnDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int animation = AtelPopStackInteger(a, ctx);
 
     if (a->bindingType == ATEL_BIND_DOBJ) {
         AtelPushStackInteger(a, ctx, a->bindingId);
-        AtelPushStackInteger(a, ctx, v);
+        AtelPushStackInteger(a, ctx, animation);
         return Native_01c9_DisposeAnimDobj(a, op, ctx);
     }
     return 0;
 }
 
 int Native_019a_AttachChrDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
-    int z = AtelPopStackInteger(a, ctx);
+    int element = AtelPopStackInteger(a, ctx);
+    int unused = AtelPopStackInteger(a, ctx);
+    int objectId = AtelPopStackInteger(a, ctx);
 
+    /* The binding always follows the invoking actor's character. */
     if (a->character != 0) {
         ATEL_TRACE(g_AtelTraceAttach);
-        yiAttachChrDObj(z, (sptr)a->character, x);
+        yiAttachChrDObj(objectId, (sptr)a->character, element);
     }
     return 1;
 }
 
 int Native_019b_AttachChrOwnDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int element = AtelPopStackInteger(a, ctx);
+    int unused = AtelPopStackInteger(a, ctx);
 
     AtelPushStackInteger(a, ctx, a->bindingId);
-    AtelPushStackInteger(a, ctx, y);
-    AtelPushStackInteger(a, ctx, x);
+    AtelPushStackInteger(a, ctx, unused);
+    AtelPushStackInteger(a, ctx, element);
     return Native_019a_AttachChrDobj(a, op, ctx);
 }
 
 int Native_019c_GetSubTitleIfVoiceOn(void) {
     SaveMenu *menu = MsGetSaveMenu();
-    int r = 0;
+    int subtitles = 0;
 
-    if ((menu->options.flags >> 8) & 1) {
-        r = (menu->options.flags >> 9) & 1;
+    if ((menu->options.flags >> SAVE_OPTION_VOICE) & 1) {
+        subtitles = (menu->options.flags >> SAVE_OPTION_SUBTITLE) & 1;
     }
-    return r;
+    return subtitles;
 }
 
 int Native_019f_IsCtrlRunning(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Atel_CtrlRunning(AtelPopStackInteger(a, ctx));
+    int controller = AtelPopStackInteger(a, ctx);
+
+    return Atel_CtrlRunning(controller);
 }
 
 int Native_019e_IsCtrl0Running(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    AtelPushStackInteger(a, ctx, 0);
+    AtelPushStackInteger(a, ctx, ATEL_EVENT_CTRL);
     return Native_019f_IsCtrlRunning(a, op, ctx);
 }
 
 int Native_01a1_DobjSetMimeParam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    Vec4 v;
-    float f0 = AtelPopStackFloat(a, ctx);
-    float f1 = AtelPopStackFloat(a, ctx);
-    float f2 = AtelPopStackFloat(a, ctx);
-    float f3 = AtelPopStackFloat(a, ctx);
-    int id = AtelPopStackInteger(a, ctx);
+    Vec4 params;
+    float w = AtelPopStackFloat(a, ctx);
+    float z = AtelPopStackFloat(a, ctx);
+    float y = AtelPopStackFloat(a, ctx);
+    float x = AtelPopStackFloat(a, ctx);
+    int objectId = AtelPopStackInteger(a, ctx);
 
-    v.x = f3;
-    v.y = f2;
-    v.z = f1;
-    v.w = f0;
-    yiSetMIMeParamDObj(id, &v);
+    params.x = x;
+    params.y = y;
+    params.z = z;
+    params.w = w;
+    yiSetMIMeParamDObj(objectId, &params);
     return 1;
 }
 
@@ -1168,59 +1171,61 @@ int Native_01a4_DobjSetMimeParam1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_01a5_TexSwapSetFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int frame = AtelPopStackInteger(a, ctx);
+    int swapId = AtelPopStackInteger(a, ctx);
 
-    yiTexSwapSetFrame(y, x);
+    yiTexSwapSetFrame(swapId, frame);
     return 1;
 }
 
+/* Fill empty party slots in character ID order, skipping active members. */
 int Native_01a6_PartyFillSlots(void) {
-    int party[3];
-    int mask = 0;
+    int party[ATEL_PARTY_SIZE];
+    int available = 0;
     int i;
-    int j;
+    int candidate;
 
     MsGetSavePartyMember(&party[0], &party[1], &party[2]);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ATEL_PC_COUNT; i++) {
         if (MsGetSavePlyJoin(i) == 1) {
-            mask |= 1 << i;
+            available |= 1 << i;
         }
     }
-    for (i = 0; i < 3; i++) {
-        if (party[i] != 0xFF) {
-            mask &= ~(1 << party[i]);
+    for (i = 0; i < ATEL_PARTY_SIZE; i++) {
+        if (party[i] != SLOT_EMPTY) {
+            available &= ~(1 << party[i]);
         }
     }
-    j = 0;
+    candidate = 0;
     i = 0;
     do {
-        if (party[i] == 0xFF) {
-            if (mask == 0) {
+        if (party[i] == SLOT_EMPTY) {
+            if (available == 0) {
                 break;
             }
-            for (;; j++) {
-                if ((mask >> j) & 1) {
-                    party[i] = j;
-                    mask &= ~(1 << j);
-                    j++;
+            for (;; candidate++) {
+                if ((available >> candidate) & 1) {
+                    party[i] = candidate;
+                    available &= ~(1 << candidate);
+                    candidate++;
                     break;
                 }
             }
         }
         i++;
-    } while (i < 3);
+    } while (i < ATEL_PARTY_SIZE);
     MsSetSavePartyMember(party[0], party[1], party[2]);
     return 1;
 }
 
 void Native_01a7_BtlGet(Actor *a, AtelOpState *st, ScriptCtx *ctx)
 {
-    u8 *buf[2];
-    u16 wpn = 0;
-    s32 f = 0;
+    u8 *equipmentNames[2];
+    u16 equipment = 0;
+    s32 full = 0;
+    int rewardId = AtelPopStackInteger(a, ctx);
 
-    MsFieldItemGet(AtelPopStackInteger(a, ctx));
+    MsFieldItemGet(rewardId);
     if (btlgetdata.itemCount != 0) {
         MsSaveItemUse(btlgetdata.itemIds[0], btlgetdata.quantities[0]);
     }
@@ -1228,46 +1233,46 @@ void Native_01a7_BtlGet(Actor *a, AtelOpState *st, ScriptCtx *ctx)
         TkMsImportantSet(btlgetdata.keyItemId);
     }
     if (btlgetdata.equipmentCount != 0) {
-        wpn = btlgetdata.equipmentIds[0];
+        equipment = btlgetdata.equipmentIds[0];
         /* one variable for the result and the flag, as in the original; a separate test gives sltiu instead of the branch (35 off) */
-        f = MsAddEquipment(MsGetSaveWeapon(wpn, &buf[0]));
-        if (f != 0) {
-            f = 0;
+        full = MsAddEquipment(MsGetSaveWeapon(equipment, &equipmentNames[0]));
+        if (full != 0) {
+            full = 0;
         } else {
-            f = 1;
+            full = 1;
         }
     }
     if (btlgetdata.gil != 0) {
         MsPayGIL(-btlgetdata.gil);
     }
-    st->reward.equipment = wpn;
-    st->reward.phase = 0;
-    st->reward.inventoryFull = f;
-    if (f == 0) {
+    st->reward.equipment = equipment;
+    st->reward.phase = EQUIPMENT_CHECK_SPACE;
+    st->reward.inventoryFull = full;
+    if (full == 0) {
         ATEL_TRACE(g_AtelTraceClearItem);
         MsBtlGetInit();
     }
 }
 
 int Native_01a7_BtlGet_Poll(Actor *a, AtelOpState *op) {
-    int r = 0;
-    u16 st = op->reward.phase;
+    int poll = 0;
+    u16 phase = op->reward.phase;
 
     if (op->reward.inventoryFull == 0) {
-        r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+        poll = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
     } else {
-        switch (st) {
-        case 0:
-            Sg_MenuSetReserve(0x10001);
-            st = 1;
+        switch (phase) {
+        case EQUIPMENT_CHECK_SPACE:
+            Sg_MenuSetReserve(EQUIPMENT_OVERFLOW_MENU);
+            phase = EQUIPMENT_DONE;
             break;
-        case 1:
-            r = 1;
+        case EQUIPMENT_DONE:
+            poll = ATEL_POLL_DONE;
             break;
         }
     }
-    op->reward.phase = st;
-    return r;
+    op->reward.phase = phase;
+    return poll;
 }
 
 int Native_01a7_BtlGet_Result(Actor *a, AtelOpState *op) {
@@ -1279,15 +1284,21 @@ int Native_01a7_BtlGet_Result(Actor *a, AtelOpState *op) {
 }
 
 int Native_01a8_GetChrKills(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->kills;
+    int character = AtelPopStackInteger(a, ctx);
+
+    return MsGetSavePlayerPtr(character)->kills;
 }
 
 int Native_01a9_GetChrBattles(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->battles;
+    int character = AtelPopStackInteger(a, ctx);
+
+    return MsGetSavePlayerPtr(character)->battles;
 }
 
 int Native_01aa_GetChrKnockouts(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->knockouts;
+    int character = AtelPopStackInteger(a, ctx);
+
+    return MsGetSavePlayerPtr(character)->knockouts;
 }
 
 int Native_01ab_GetBattleCount(void) {
@@ -1295,30 +1306,36 @@ int Native_01ab_GetBattleCount(void) {
 }
 
 int Native_01ac_GetMonsterCapture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetMonsterCapture(AtelPopStackInteger(a, ctx));
+    int monster = AtelPopStackInteger(a, ctx);
+
+    return MsGetMonsterCapture(monster);
 }
 
 int Native_01ad_AddMonsterCapture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AddMonsterCapture(AtelPopStackInteger(a, ctx), 1);
+    int monster = AtelPopStackInteger(a, ctx);
+
+    return AddMonsterCapture(monster, 1);
 }
 
 int Native_01ae_RemoveMonsterCapture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AddMonsterCapture(AtelPopStackInteger(a, ctx), -1);
+    int monster = AtelPopStackInteger(a, ctx);
+
+    return AddMonsterCapture(monster, -1);
 }
 
 int Native_01af_AddMonsterCaptureN(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int count = AtelPopStackInteger(a, ctx);
+    int monster = AtelPopStackInteger(a, ctx);
 
-    return AddMonsterCapture(y, x);
+    return AddMonsterCapture(monster, count);
 }
 
 int Native_01b0_MovieSetTexture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
-    int y = AtelPopStackInteger(a, ctx);
+    int flags = AtelPopStackInteger(a, ctx);
+    int movie = AtelPopStackInteger(a, ctx);
 
-    Atel_SetMovieTexture(y, x);
-    return y;
+    Atel_SetMovieTexture(movie, flags);
+    return movie;
 }
 
 int Native_01b1_MovieRelease(void) {
@@ -1327,7 +1344,9 @@ int Native_01b1_MovieRelease(void) {
 }
 
 int Native_01b2_GetItemCount(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetSaveItemNum(AtelPopStackInteger(a, ctx));
+    int itemId = AtelPopStackInteger(a, ctx);
+
+    return MsGetSaveItemNum(itemId);
 }
 
 int Native_01b4_IsShoutVoiceRead(void) {
@@ -1343,17 +1362,17 @@ int Native_01b6_EquipHasUnmarked(void) {
 }
 
 int Native_01b7_ChangeWeaponWakka(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int r = 0;
-    int v = AtelPopStackInteger(a, ctx);
+    int changed = 0;
+    int rewardId = AtelPopStackInteger(a, ctx);
 
     if (MsEquipmentHasUnmarked()) {
-        MsChangeWeaponWakka(v);
-        ATEL_TRACE(g_AtelTraceChangeWakka, v);
-        r = 1;
+        MsChangeWeaponWakka(rewardId);
+        ATEL_TRACE(g_AtelTraceChangeWakka, rewardId);
+        changed = 1;
     } else {
         ATEL_TRACE(g_AtelTraceNoWakka);
     }
-    return r;
+    return changed;
 }
 
 int Native_01b8_EquipMarkFirst(void) {
@@ -1369,12 +1388,16 @@ int Native_01bb_GetMusicPlayState(void) {
 }
 
 int Native_01bc_SetForcePlaceId(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    AtelSetForcePlaceId(AtelPopStackInteger(a, ctx));
+    int placeId = AtelPopStackInteger(a, ctx);
+
+    AtelSetForcePlaceId(placeId);
     return 1;
 }
 
 int Native_01bd_SetWaterBattleEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    AtelSetWaterBattleEffect(AtelPopStackInteger(a, ctx));
+    int effect = AtelPopStackInteger(a, ctx);
+
+    AtelSetWaterBattleEffect(effect);
     return 1;
 }
 
@@ -1388,21 +1411,22 @@ int Native_01bf_SetNotAuronPatchFlag(void) {
 }
 
 int Native_01c0_SetEffectParam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
-    int i = AtelPopStackInteger(a, ctx);
-    int n;
+    enum { EFFECT_PARAMS = 4 };
+    int value = AtelPopStackInteger(a, ctx);
+    int requested = AtelPopStackInteger(a, ctx);
+    int index;
 
-    if (i >= 0) {
-        if (i > 3) {
-            n = 3;
+    if (requested >= 0) {
+        if (requested >= EFFECT_PARAMS) {
+            index = EFFECT_PARAMS - 1;
         } else {
-            n = i;
+            index = requested;
         }
     } else {
-        n = 0;
+        index = 0;
     }
-    AtelSetEffectParam(n, v);
-    return v;
+    AtelSetEffectParam(index, value);
+    return value;
 }
 
 int Native_01c1_MovieStopKeepBuffers(void) {
@@ -1416,42 +1440,60 @@ int Native_01c2_MovieLoad(void) {
 }
 
 int Native_01c3_SetBattleEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx);
+    int status = AtelPopStackInteger(a, ctx);
 
-    AtelSetBattleEnd(v);
-    return v;
+    AtelSetBattleEnd(status);
+    return status;
 }
 
 int Native_01c4_SetDispatchBattleEndSignals(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int v = AtelPopStackInteger(a, ctx) != 0;
+    int enabled = AtelPopStackInteger(a, ctx) != 0;
 
-    AtelSetDispatchBattleEndSignals(v);
-    return v;
+    AtelSetDispatchBattleEndSignals(enabled);
+    return enabled;
 }
 
 int Native_0227_SetDispatchBattleEndSignals(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Native_01c4_SetDispatchBattleEndSignals(a, op, ctx);
 }
 
-void Native_01c5_AlBhedDictionary(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    EvGameState *g = AtelGetCurCtrlWork();
-    int x;
-    int y;
+enum DictionaryPhase {
+    DICT_START, DICT_WAIT_IDLE, DICT_RETRY, DICT_GET_INFO, DICT_WAIT_INFO,
+    DICT_FIRST_DIR, DICT_WAIT_DIR, DICT_NEXT_DIR, DICT_FIND_FILE, DICT_WAIT_FILE,
+    DICT_OPEN, DICT_WAIT_OPEN, DICT_SEEK, DICT_WAIT_SEEK, DICT_READ, DICT_WAIT_READ,
+    DICT_CLOSE, DICT_WAIT_CLOSE, DICT_FINISH
+};
+enum DictionaryResult {
+    DICT_NO_CARD = 0, DICT_NOT_FOUND = 2, DICT_NO_SPACE = 3,
+    DICT_CAN_SAVE = 4, DICT_INTERRUPTED = 5, DICT_SCAN_COMPLETE = 6
+};
+enum {
+    DICT_CHECK_SPACE = 1, DICT_RETRIES = 4, DICT_SLOT_WORDS = 4,
+    SAVE_FILE_COUNT = 99, SAVE_CARD_PS2 = 2, SAVE_OPEN_READ = 1, SAVE_REQUIRED_KB = 26
+};
+enum { CARD_CHANGED = -1, CARD_UNFORMATTED = -2, CARD_NO_ENTRY = -4 };
 
-    g->f210.w &= ~0x10;
-    x = AtelPopStackInteger(a, ctx);
-    y = AtelPopStackInteger(a, ctx);
-    ATEL_TRACE(g_AtelTraceCardMode, x);
-    op->card.port = y;
-    op->card.mode = x;
-    op->card.phase = 0;
+/* The same command either checks space for a save or merges the Al Bhed
+ * letters from every save on one card. Suppress pause and reset during I/O. */
+void Native_01c5_AlBhedDictionary(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    EvGameState *game = AtelGetCurCtrlWork();
+    int mode;
+    int port;
+
+    game->f210.w &= ~ATEL_INPUT_READY;
+    mode = AtelPopStackInteger(a, ctx);
+    port = AtelPopStackInteger(a, ctx);
+    ATEL_TRACE(g_AtelTraceCardMode, mode);
+    op->card.port = port;
+    op->card.mode = mode;
+    op->card.phase = DICT_START;
     op->card.dictionary = 0;
     op->card.slot = 0;
     op->card.found = 0;
-    op->card.result = 2;
+    op->card.result = DICT_NOT_FOUND;
     op->card.firstAttempt = 1;
-    op->card.retries = 4;
-    TkMcSetExecPort(y);
+    op->card.retries = DICT_RETRIES;
+    TkMcSetExecPort(port);
 }
 
 extern s32 g_AtelCardType;
@@ -1461,328 +1503,332 @@ extern s32 g_AtelCardFileHandle;
 extern s32 g_AtelCardDictionaryBuf;
 
 
-extern s32 g_AtelCardSlotUsedMask[4];
+extern s32 g_AtelCardSlotUsedMask[DICT_SLOT_WORDS];
 extern McTblGetDir g_AtelCardDirEntry;
 extern char g_MenuSaveFilePath[];
 
-/* One step of the search for Al Bhed dictionaries on the memory card. op->card.phase is where the next call goes on; a step that needs
- * no wait continues with the next one at once. Step 0x12 ends the search with 5, until then the result is 0. ret is a parameter as in
- * Atel_ChrRegCallback (atel_battle.c), where it can change on the way; here only step 0x12 sets it. */
-static inline int AlBhedDictionary_Step(AtelOpState *op, int state, int ret)
+/* A pending request yields with its wait phase saved in op. Completed
+ * stages can run the next step immediately, including skipping empty slots. */
+static inline int AlBhedDictionary_Step(AtelOpState *op, int phase, int poll)
 {
-    s32 res4;
-    s32 res6;
-    s32 res9;
-    s32 res13;
-    s32 res15;
-    s32 res17;
+    s32 infoResult;
+    s32 dirEntries;
+    s32 files;
+    s32 position;
+    s32 bytesRead;
+    s32 closeResult;
 
-    switch (state) {
-    case 0:
-        op->card.phase = 1;
+    switch (phase) {
+    case DICT_START:
+        op->card.phase = DICT_WAIT_IDLE;
         /* fallthrough */
-    case 1:
+    case DICT_WAIT_IDLE:
         if (MenuSave_McSync(1, 0, 0) != 0) {
-            op->card.phase = 3;
-            return AlBhedDictionary_Step(op, 3, ret);
+            op->card.phase = DICT_GET_INFO;
+            return AlBhedDictionary_Step(op, DICT_GET_INFO, poll);
         }
         break;
-    case 2:
-        op->card.retries = 4;
-        op->card.phase = 3;
+    case DICT_RETRY:
+        op->card.retries = DICT_RETRIES;
+        op->card.phase = DICT_GET_INFO;
         /* fallthrough */
-    case 3:
+    case DICT_GET_INFO:
         g_AtelCardType = 0;
         g_AtelCardFreeKB = 0;
         g_AtelCardFormatted = 0;
         if (TkMcGetInfo(TkMcGetExecPort(), &g_AtelCardType, &g_AtelCardFreeKB, &g_AtelCardFormatted) != 0) {
-            op->card.phase = 1;
+            op->card.phase = DICT_WAIT_IDLE;
             break;
         }
-        op->card.phase = 4;
+        op->card.phase = DICT_WAIT_INFO;
         /* fallthrough */
-    case 4: {
-        int st = MenuSave_McSync(1, 0, &res4);
-        if (st == 0) {
+    case DICT_WAIT_INFO: {
+        int sync = MenuSave_McSync(1, 0, &infoResult);
+        if (sync == 0) {
             break;
         }
-        if (st < 0) {
+        if (sync < 0) {
             if ((s8)(--op->card.retries) < 0) {
                 if (op->card.slot != 0) {
-                    op->card.result = 5;
+                    op->card.result = DICT_INTERRUPTED;
                 } else {
-                    op->card.result = 0;
+                    op->card.result = DICT_NO_CARD;
                 }
-                return AlBhedDictionary_Step(op, 0x12, ret);
+                return AlBhedDictionary_Step(op, DICT_FINISH, poll);
             }
-            op->card.phase = 2;
+            op->card.phase = DICT_RETRY;
         }
-        switch (res4) {
-        case -2:
-            if (op->card.mode == 1) {
-                op->card.result = 4;
+        switch (infoResult) {
+        case CARD_UNFORMATTED:
+            if (op->card.mode == DICT_CHECK_SPACE) {
+                op->card.result = DICT_CAN_SAVE;
             } else {
                 ATEL_TRACE(g_AtelTraceCardUnregistered);
-                op->card.result = 2;
+                op->card.result = DICT_NOT_FOUND;
             }
-            if (g_AtelCardType != 2) {
-                op->card.result = 0;
+            if (g_AtelCardType != SAVE_CARD_PS2) {
+                op->card.result = DICT_NO_CARD;
             }
-            return AlBhedDictionary_Step(op, 0x12, ret);
-        case -1:
+            return AlBhedDictionary_Step(op, DICT_FINISH, poll);
+        case CARD_CHANGED:
             if (op->card.firstAttempt == 0) {
-                op->card.result = 5;
-                if (g_AtelCardType != 2) {
-                    op->card.result = 0;
+                op->card.result = DICT_INTERRUPTED;
+                if (g_AtelCardType != SAVE_CARD_PS2) {
+                    op->card.result = DICT_NO_CARD;
                 }
-                return AlBhedDictionary_Step(op, 0x12, ret);
+                return AlBhedDictionary_Step(op, DICT_FINISH, poll);
             }
             /* fallthrough */
         case 0:
             op->card.firstAttempt = 0;
             if (g_AtelCardFormatted == 0) {
-                if (op->card.mode == 1) {
-                    if (g_AtelCardType != 2) {
-                        op->card.result = 0;
+                if (op->card.mode == DICT_CHECK_SPACE) {
+                    if (g_AtelCardType != SAVE_CARD_PS2) {
+                        op->card.result = DICT_NO_CARD;
                     } else {
-                        op->card.result = 4;
+                        op->card.result = DICT_CAN_SAVE;
                     }
                 } else {
                     ATEL_TRACE(g_AtelTraceCardUnformatted);
-                    if (g_AtelCardType != 2) {
-                        op->card.result = 0;
+                    if (g_AtelCardType != SAVE_CARD_PS2) {
+                        op->card.result = DICT_NO_CARD;
                     } else {
-                        op->card.result = 2;
+                        op->card.result = DICT_NOT_FOUND;
                     }
                 }
-                return AlBhedDictionary_Step(op, 0x12, ret);
+                return AlBhedDictionary_Step(op, DICT_FINISH, poll);
             }
-            if (g_AtelCardType != 2) {
-                op->card.result = 0;
-                return AlBhedDictionary_Step(op, 0x12, ret);
+            if (g_AtelCardType != SAVE_CARD_PS2) {
+                op->card.result = DICT_NO_CARD;
+                return AlBhedDictionary_Step(op, DICT_FINISH, poll);
             }
-            if (op->card.mode == 1 && g_AtelCardFreeKB >= TkCdSizeKBCached()) {
-                op->card.result = 4;
-                return AlBhedDictionary_Step(op, 0x12, ret);
+            if (op->card.mode == DICT_CHECK_SPACE && g_AtelCardFreeKB >= TkCdSizeKBCached()) {
+                op->card.result = DICT_CAN_SAVE;
+                return AlBhedDictionary_Step(op, DICT_FINISH, poll);
             }
             op->card.slot = 0;
-            op->card.phase = 5;
-            return AlBhedDictionary_Step(op, 5, ret);
+            op->card.phase = DICT_FIRST_DIR;
+            return AlBhedDictionary_Step(op, DICT_FIRST_DIR, poll);
         default:
             if (op->card.slot != 0) {
-                op->card.result = 5;
+                op->card.result = DICT_INTERRUPTED;
             } else {
-                op->card.result = 0;
+                op->card.result = DICT_NO_CARD;
             }
-            return AlBhedDictionary_Step(op, 0x12, ret);
+            return AlBhedDictionary_Step(op, DICT_FINISH, poll);
         }
     }
-    case 5: {
+    case DICT_FIRST_DIR: {
         int i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < DICT_SLOT_WORDS; i++) {
             g_AtelCardSlotUsedMask[i] = 0;
         }
         TkMcMakePath(g_AtelCardPathBuf, g_MenuSaveFilePath);
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
-            op->card.phase = 6;
-            return AlBhedDictionary_Step(op, 6, ret);
+            op->card.phase = DICT_WAIT_DIR;
+            return AlBhedDictionary_Step(op, DICT_WAIT_DIR, poll);
         }
-        op->card.phase = 2;
+        op->card.phase = DICT_RETRY;
         break;
     }
-    case 7:
+    case DICT_NEXT_DIR:
         if (TkMcGetDir(g_AtelCardPathBuf, 1, 1, &g_AtelCardDirEntry) == 0) {
-            op->card.phase = 6;
-            return AlBhedDictionary_Step(op, 6, ret);
+            op->card.phase = DICT_WAIT_DIR;
+            return AlBhedDictionary_Step(op, DICT_WAIT_DIR, poll);
         }
-        op->card.phase = 2;
+        op->card.phase = DICT_RETRY;
         break;
-    case 6: {
-        int st = MenuSave_McSync(1, 0, &res6);
-        if (st == 0) {
+    case DICT_WAIT_DIR: {
+        int sync = MenuSave_McSync(1, 0, &dirEntries);
+        if (sync == 0) {
             break;
         }
-        if (st < 0) {
-            op->card.phase = 2;
+        if (sync < 0) {
+            op->card.phase = DICT_RETRY;
             break;
         }
-        if (res6 == 1) {
-            int idx = TkParseLast2Digits(g_AtelCardDirEntry.name);
-            ATEL_TRACE(g_AtelTraceCardCacheEntry, idx);
-            g_AtelCardSlotUsedMask[idx / 32] |= 1 << idx;
-            op->card.phase = 7;
-            return AlBhedDictionary_Step(op, 7, ret);
+        if (dirEntries == 1) {
+            int slot = TkParseLast2Digits(g_AtelCardDirEntry.name);
+            ATEL_TRACE(g_AtelTraceCardCacheEntry, slot);
+            /* EE variable shifts already use the low five bits, like the
+             * same slot scan in tk_save.c. Explicit masks add two andi. */
+            g_AtelCardSlotUsedMask[slot / 32] |= 1U << (slot HOST_ONLY(& 31));
+            op->card.phase = DICT_NEXT_DIR;
+            return AlBhedDictionary_Step(op, DICT_NEXT_DIR, poll);
         }
-        if (res6 == 0) {
-            op->card.phase = 8;
-            return AlBhedDictionary_Step(op, 8, ret);
+        if (dirEntries == 0) {
+            op->card.phase = DICT_FIND_FILE;
+            return AlBhedDictionary_Step(op, DICT_FIND_FILE, poll);
         }
         ATEL_TRACE(g_AtelTraceCardNoEntry);
-        op->card.phase = 2;
+        op->card.phase = DICT_RETRY;
         break;
     }
-    case 8: {
-        int idx;
-        if (op->card.slot >= 0x63) {
-            op->card.result = 6;
-            return AlBhedDictionary_Step(op, 0x12, ret);
+    case DICT_FIND_FILE: {
+        int slot;
+        if (op->card.slot >= SAVE_FILE_COUNT) {
+            op->card.result = DICT_SCAN_COMPLETE;
+            return AlBhedDictionary_Step(op, DICT_FINISH, poll);
         }
-        idx = op->card.slot;
-        if (!((g_AtelCardSlotUsedMask[idx / 32] >> idx) & 1)) {
-            op->card.slot = idx + 1;
-            return AlBhedDictionary_Step(op, 8, ret);
+        slot = op->card.slot;
+        if (!((g_AtelCardSlotUsedMask[slot / 32] >> (slot HOST_ONLY(& 31))) & 1)) {
+            op->card.slot = slot + 1;
+            return AlBhedDictionary_Step(op, DICT_FIND_FILE, poll);
         }
-        TkMcMakeFilePath(g_AtelCardPathBuf, g_MenuSaveFilePath, idx);
+        TkMcMakeFilePath(g_AtelCardPathBuf, g_MenuSaveFilePath, slot);
         ATEL_TRACE(g_AtelTraceCardCheck, g_AtelCardPathBuf);
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
-            op->card.phase = 9;
-            return AlBhedDictionary_Step(op, 9, ret);
+            op->card.phase = DICT_WAIT_FILE;
+            return AlBhedDictionary_Step(op, DICT_WAIT_FILE, poll);
         }
-        op->card.phase = 2;
+        op->card.phase = DICT_RETRY;
         break;
     }
-    case 9: {
-        int st = MenuSave_McSync(1, 0, &res9);
-        if (st == 0) {
+    case DICT_WAIT_FILE: {
+        int sync = MenuSave_McSync(1, 0, &files);
+        if (sync == 0) {
             break;
         }
-        if (st < 0) {
-            op->card.phase = 2;
+        if (sync < 0) {
+            op->card.phase = DICT_RETRY;
         }
-        if (res9 == 0) {
+        if (files == 0) {
             ATEL_TRACE(g_AtelTraceCardNoFile);
-            op->card.phase = 8;
+            op->card.phase = DICT_FIND_FILE;
             op->card.slot++;
             break;
         }
-        if (res9 == 1) {
+        if (files == 1) {
             ATEL_TRACE(g_AtelTraceCardFileExists);
             if (g_AtelCardDirEntry.size == sizeof(SaveFile)) {
-                if (op->card.mode == 1) {
-                    op->card.result = 4;
-                    return AlBhedDictionary_Step(op, 0x12, ret);
+                if (op->card.mode == DICT_CHECK_SPACE) {
+                    op->card.result = DICT_CAN_SAVE;
+                    return AlBhedDictionary_Step(op, DICT_FINISH, poll);
                 }
-                op->card.phase = 0xA;
-                return AlBhedDictionary_Step(op, 0xA, ret);
+                op->card.phase = DICT_OPEN;
+                return AlBhedDictionary_Step(op, DICT_OPEN, poll);
             }
-            if (op->card.mode == 1 && g_AtelCardFreeKB + (int)((u32)(g_AtelCardDirEntry.size + 0x3FF) >> 10) >= 0x1A) {
-                op->card.result = 4;
-                return AlBhedDictionary_Step(op, 0x12, ret);
+            /* Overwriting a malformed file reclaims its rounded-up size. */
+            if (op->card.mode == DICT_CHECK_SPACE &&
+                g_AtelCardFreeKB + (int)((g_AtelCardDirEntry.size + 1023) >> 10) >= SAVE_REQUIRED_KB) {
+                op->card.result = DICT_CAN_SAVE;
+                return AlBhedDictionary_Step(op, DICT_FINISH, poll);
             }
             ATEL_TRACE(g_AtelTraceCardErrorFile);
-            op->card.phase = 8;
+            op->card.phase = DICT_FIND_FILE;
             op->card.slot++;
             break;
         }
-        if (res9 == -4) {
+        if (files == CARD_NO_ENTRY) {
             ATEL_TRACE(g_AtelTraceCardNoDir);
-            op->card.phase = 8;
+            op->card.phase = DICT_FIND_FILE;
             op->card.slot++;
             break;
         }
         ATEL_TRACE(g_AtelTraceCardError);
-        op->card.phase = 2;
+        op->card.phase = DICT_RETRY;
         break;
     }
-    case 0xA:
-        if (TkMcOpen(g_AtelCardPathBuf, 1) == 0) {
+    case DICT_OPEN:
+        if (TkMcOpen(g_AtelCardPathBuf, SAVE_OPEN_READ) == 0) {
             ATEL_TRACE(g_AtelTraceCardOpen, g_AtelCardPathBuf);
-            op->card.phase = 0xB;
-            return AlBhedDictionary_Step(op, 0xB, ret);
+            op->card.phase = DICT_WAIT_OPEN;
+            return AlBhedDictionary_Step(op, DICT_WAIT_OPEN, poll);
         }
         ATEL_TRACE(g_AtelTraceCardOpenError, g_AtelCardPathBuf);
-        op->card.phase = 2;
+        op->card.phase = DICT_RETRY;
         break;
-    case 0xB: {
-        int st = MenuSave_McSync(1, 0, &g_AtelCardFileHandle);
-        if (st == 0) {
+    case DICT_WAIT_OPEN: {
+        int sync = MenuSave_McSync(1, 0, &g_AtelCardFileHandle);
+        if (sync == 0) {
             break;
         }
-        if (st < 0) {
-            op->card.phase = 2;
+        if (sync < 0) {
+            op->card.phase = DICT_RETRY;
         }
         if (g_AtelCardFileHandle < 0) {
-            op->card.phase = 8;
+            op->card.phase = DICT_FIND_FILE;
             op->card.slot++;
         }
-        op->card.phase = 0xC;
-        return AlBhedDictionary_Step(op, 0xC, ret);
+        /* Even a failed open proceeds to the seek in the original handler. */
+        op->card.phase = DICT_SEEK;
+        return AlBhedDictionary_Step(op, DICT_SEEK, poll);
     }
-    case 0xC:
-        if (TkMcSeek(g_AtelCardFileHandle, 0x3D50, 0) != 0) {
-            op->card.phase = 2;
+    case DICT_SEEK:
+        if (TkMcSeek(g_AtelCardFileHandle, offsetof(SaveFile, body.menu.alBhedFlags), 0) != 0) {
+            op->card.phase = DICT_RETRY;
             break;
         }
-        op->card.phase = 0xD;
-        return AlBhedDictionary_Step(op, 0xD, ret);
-    case 0xD: {
-        int st = MenuSave_McSync(1, 0, &res13);
-        if (st == 0) {
+        op->card.phase = DICT_WAIT_SEEK;
+        return AlBhedDictionary_Step(op, DICT_WAIT_SEEK, poll);
+    case DICT_WAIT_SEEK: {
+        int sync = MenuSave_McSync(1, 0, &position);
+        if (sync == 0) {
             break;
         }
-        if (st < 0) {
-            op->card.phase = 2;
+        if (sync < 0) {
+            op->card.phase = DICT_RETRY;
         }
-        if (res13 != 0x3D50) {
-            op->card.phase = 2;
+        if (position != offsetof(SaveFile, body.menu.alBhedFlags)) {
+            op->card.phase = DICT_RETRY;
             break;
         }
-        op->card.phase = 0xE;
-        return AlBhedDictionary_Step(op, 0xE, ret);
+        op->card.phase = DICT_READ;
+        return AlBhedDictionary_Step(op, DICT_READ, poll);
     }
-    case 0xE:
+    case DICT_READ:
         if (TkMcRead(g_AtelCardFileHandle, &g_AtelCardDictionaryBuf, sizeof(g_AtelCardDictionaryBuf)) != 0) {
-            op->card.phase = 2;
+            op->card.phase = DICT_RETRY;
             break;
         }
-        op->card.phase = 0xF;
-        return AlBhedDictionary_Step(op, 0xF, ret);
-    case 0xF: {
-        int st = MenuSave_McSync(1, 0, &res15);
-        if (st == 0) {
+        op->card.phase = DICT_WAIT_READ;
+        return AlBhedDictionary_Step(op, DICT_WAIT_READ, poll);
+    case DICT_WAIT_READ: {
+        int sync = MenuSave_McSync(1, 0, &bytesRead);
+        if (sync == 0) {
             break;
         }
-        if (st < 0) {
-            op->card.phase = 2;
+        if (sync < 0) {
+            op->card.phase = DICT_RETRY;
             break;
         }
-        if (res15 != 4) {
-            op->card.phase = 2;
+        if (bytesRead != sizeof(g_AtelCardDictionaryBuf)) {
+            op->card.phase = DICT_RETRY;
             break;
         }
-        op->card.phase = 0x10;
-        return AlBhedDictionary_Step(op, 0x10, ret);
+        op->card.phase = DICT_CLOSE;
+        return AlBhedDictionary_Step(op, DICT_CLOSE, poll);
     }
-    case 0x10:
+    case DICT_CLOSE:
         if (TkMcClose(g_AtelCardFileHandle) != 0) {
-            op->card.phase = 2;
+            op->card.phase = DICT_RETRY;
             break;
         }
-        op->card.phase = 0x11;
-        return AlBhedDictionary_Step(op, 0x11, ret);
-    case 0x11: {
-        int st = MenuSave_McSync(1, 0, &res17);
-        if (st == 0) {
+        op->card.phase = DICT_WAIT_CLOSE;
+        return AlBhedDictionary_Step(op, DICT_WAIT_CLOSE, poll);
+    case DICT_WAIT_CLOSE: {
+        int sync = MenuSave_McSync(1, 0, &closeResult);
+        if (sync == 0) {
             break;
         }
-        if (st < 0) {
-            op->card.phase = 2;
+        if (sync < 0) {
+            op->card.phase = DICT_RETRY;
         }
-        if (res17 == 0) {
+        if (closeResult == 0) {
             op->card.slot++;
             op->card.dictionary |= g_AtelCardDictionaryBuf;
             op->card.found = 1;
-            op->card.phase = 8;
+            op->card.phase = DICT_FIND_FILE;
             break;
         }
-        op->card.phase = 2;
+        op->card.phase = DICT_RETRY;
         break;
     }
-    case 0x12:
-        ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
+    case DICT_FINISH:
+        poll = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
         break;
     }
-    return ret;
+    return poll;
 }
 
 int Native_01c5_AlBhedDictionary_Poll(Actor *a, AtelOpState *op)
@@ -1792,32 +1838,32 @@ int Native_01c5_AlBhedDictionary_Poll(Actor *a, AtelOpState *op)
 
 int Native_01c5_AlBhedDictionary_Result(Actor *a, AtelOpState *op)
 {
-    EvGameState *g = AtelGetCurCtrlWork();
-    int r = op->card.result;
+    EvGameState *game = AtelGetCurCtrlWork();
+    int result = op->card.result;
 
-    if (op->card.mode == 1) {
-        switch (r) {
-        case 6:
-            r = 3;
+    if (op->card.mode == DICT_CHECK_SPACE) {
+        switch (result) {
+        case DICT_SCAN_COMPLETE:
+            result = DICT_NO_SPACE;
             break;
-        case 4:
-            r = 4;
+        case DICT_CAN_SAVE:
+            result = DICT_CAN_SAVE;
             break;
-        case 0:
-        case 2:
-        case 5:
-            r = 0;
+        case DICT_NO_CARD:
+        case DICT_NOT_FOUND:
+        case DICT_INTERRUPTED:
+            result = DICT_NO_CARD;
             break;
         }
-    } else if (r == 6) {
+    } else if (result == DICT_SCAN_COMPLETE) {
         AtelRegistAlbhedDic(op->card.found, op->card.dictionary);
         if (op->card.found == 0) {
             ATEL_TRACE(g_AtelTraceCardNotFound);
-            r = 2;
+            result = DICT_NOT_FOUND;
         }
     }
-    g->f210.w |= 0x10;
-    return r;
+    game->f210.w |= ATEL_INPUT_READY;
+    return result;
 }
 
 int Native_01c6_TakeFirstCallFlag(void) {
@@ -2969,6 +3015,6 @@ int D_0036F0E0[] PAL_DATA("native_0222_values") = { [0] = 0x02590001 };
 #ifndef FFX_PARTIAL_EE
 /* AlBhedDictionary_Step scans one directory entry per request and
  * records occupied save slots in a four-word bitset. */
-s32 g_AtelCardSlotUsedMask[4] PAL_DATA("atel_card_used") = { 0 };
+s32 g_AtelCardSlotUsedMask[DICT_SLOT_WORDS] PAL_DATA("atel_card_used") = { 0 };
 McTblGetDir g_AtelCardDirEntry PAL_DATA("atel_card_entry") = { 0 };
 #endif
