@@ -6,7 +6,7 @@
       "FAKE": 111,
       "GOTO": 205,
       "NAME": 18,
-      "ORDER": 180,
+      "ORDER": 181,
       "PADDING": 119,
       "REG": 221,
       "STACK": 1,
@@ -26,7 +26,7 @@
         "asm_symbol_alias": 7,
         "asm_system": 1,
         "asm_vu0_mmi": 87,
-        "data_names": 44,
+        "data_names": 39,
         "func_names": 163,
         "goto": 1,
         "pointer_literal": 15,
@@ -103,7 +103,6 @@
         "goto": 3
       },
       "overlays/group11/09115_aerospark": {
-        "func_names": 4,
         "goto": 4
       },
       "overlays/group11/09116_cone_breath": {},
@@ -180,11 +179,10 @@
         "asm_empty_barrier": 21,
         "asm_register_pin": 12,
         "data_names": 31,
-        "func_names": 10,
         "goto": 7
       },
       "overlays/group11/09196_anima_summon": {
-        "asm_symbol_alias": 71,
+        "asm_symbol_alias": 36,
         "data_names": 1,
         "func_names": 1,
         "goto": 2
@@ -238,11 +236,10 @@
       },
       "overlays/group11/09228_worm_regurgitate": {
         "data_names": 5,
-        "func_names": 3
+        "func_names": 2
       },
       "overlays/group11/09229_worm_earthquake": {
         "data_names": 1,
-        "func_names": 1,
         "offset_deref": 1
       },
       "overlays/group11/09230_blast_punch": {
@@ -376,7 +373,6 @@
       "overlays/group11/09349_meteor_strike": {},
       "overlays/group11/09351_hellfire": {
         "data_names": 5,
-        "func_names": 4,
         "pointer_null": 2
       },
       "overlays/group11/09352_ifrit_dismiss": {},
@@ -664,7 +660,6 @@
       "overlays/group11/09615_mighty_guard": {},
       "overlays/group11/09616_mighty_guard_and_mighty_g": {},
       "overlays/group11/09617_triumphant_grasp": {
-        "func_names": 1,
         "goto": 7
       },
       "overlays/group11/09621_ultimate_jecht_shot": {
@@ -794,7 +789,7 @@
       "overlays/group11/jp_060": {},
       "overlays/shared/battle": {
         "data_names": 4,
-        "func_names": 2
+        "func_names": 1
       },
       "overlays/shared/battle/attack": {
         "func_names": 1
@@ -866,7 +861,6 @@
       },
       "overlays/shared/ego/node": {},
       "overlays/shared/ego/particle": {
-        "func_names": 1,
         "offset_deref": 1
       },
       "overlays/shared/ego/sound": {},
@@ -947,8 +941,8 @@
         "offset_deref": 5,
         "pointer_literal": 6,
         "pointer_null": 1,
-        "temp": 131,
-        "var": 130
+        "temp": 124,
+        "var": 105
       },
       "src/game/chr": {
         "asm_empty_barrier": 5,
@@ -974,7 +968,7 @@
         "asm_register_pin": 3,
         "asm_symbol_alias": 3,
         "asm_vu0_mmi": 1,
-        "data_names": 62,
+        "data_names": 47,
         "func_names": 23,
         "goto": 5,
         "offset_deref": 6,
@@ -997,8 +991,7 @@
         "asm_register_pin": 2,
         "data_names": 18,
         "func_names": 36,
-        "goto": 1,
-        "pointer_literal": 3
+        "goto": 1
       },
       "src/game/movie": {
         "asm_empty_barrier": 12,
@@ -1012,9 +1005,9 @@
         "pointer_mmio": 23
       },
       "src/game/op": {
-        "asm_empty_barrier": 90,
+        "asm_empty_barrier": 89,
         "asm_plain_mips": 83,
-        "asm_register_pin": 93,
+        "asm_register_pin": 88,
         "asm_symbol_alias": 1,
         "asm_system": 3,
         "asm_vu0_mmi": 169,
@@ -1039,7 +1032,7 @@
         "asm_vu0_mmi": 25,
         "func_names": 1,
         "goto": 10,
-        "offset_deref": 51
+        "offset_deref": 15
       },
       "src/game/particle/eiProg": {
         "asm_empty_barrier": 2,
@@ -1054,7 +1047,6 @@
       "src/game/platform": {
         "asm_symbol_alias": 1,
         "func_names": 1,
-        "offset_deref": 44,
         "pointer_mmio": 36
       },
       "src/game/rc": {
@@ -1074,8 +1066,7 @@
       },
       "src/game/rc/dt": {
         "func_names": 1,
-        "temp": 19,
-        "var": 6
+        "temp": 9
       },
       "src/game/rc/fx": {
         "func_names": 1
@@ -1116,7 +1107,7 @@
         "offset_deref": 24,
         "pointer_literal": 4,
         "pointer_mmio": 9,
-        "temp": 77
+        "temp": 69
       },
       "src/sdk/libcdvd": {
         "asm_empty_barrier": 1,
@@ -1193,22 +1184,22 @@
       }
     },
     "total": {
-      "asm_empty_barrier": 205,
+      "asm_empty_barrier": 204,
       "asm_plain_mips": 225,
-      "asm_register_pin": 193,
-      "asm_symbol_alias": 105,
+      "asm_register_pin": 188,
+      "asm_symbol_alias": 70,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
-      "data_names": 1175,
-      "func_names": 814,
+      "data_names": 1155,
+      "func_names": 791,
       "goto": 734,
-      "offset_deref": 323,
+      "offset_deref": 243,
       "phi": 0,
-      "pointer_literal": 129,
+      "pointer_literal": 126,
       "pointer_mmio": 315,
       "pointer_null": 41,
-      "temp": 437,
-      "var": 229
+      "temp": 412,
+      "var": 198
     }
   },
   "schema": 2,
