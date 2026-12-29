@@ -20,7 +20,7 @@
 #include "ffx/menu_layout.h"
 
 typedef struct {
-    s8 c[2];
+    char text[2];
 } ColonStr;
 
 extern ColonStr g_TOMenuTimerColonStr;
@@ -122,21 +122,36 @@ void TkMenuSetNextPlayer2(void);
 void TkMenuExchangePlayerPos(int first, int target);
 int TkMenuGetDrawShadeRatio(void);
 
+/* Options requesting a player can include the characters currently outside the party. */
+enum { MAIN_NO_PLAYER, MAIN_JOINED_PLAYER, MAIN_ANY_PLAYER };
+enum {
+    MAIN_START, MAIN_WAIT_OPEN, MAIN_RESET_SELECTION, MAIN_AFTER_FORMATION, MAIN_ENABLE, MAIN_CHOOSE_OPTION,
+    MAIN_SHOW_PLAYER, MAIN_CHOOSE_PLAYER, MAIN_HIDE_PLAYER, MAIN_CANCEL_PLAYER,
+    MAIN_ENTER_FORMATION, MAIN_RESET_SWAP, MAIN_PREPARE_FIRST, MAIN_ENABLE_FIRST, MAIN_CHOOSE_FIRST,
+    MAIN_EXIT_FORMATION, MAIN_REFRESH_PARTY,
+    MAIN_START_SECOND, MAIN_PREPARE_SECOND, MAIN_ENABLE_SECOND, MAIN_CHOOSE_SECOND,
+    MAIN_EXCHANGE, MAIN_AFTER_EXCHANGE, MAIN_CANCEL_SECOND, MAIN_AFTER_CANCEL,
+    MAIN_OPEN_SUBMENU, MAIN_WAIT_SUBMENU,
+    MAIN_SHADE_GRID, MAIN_OPEN_GRID, MAIN_WAIT_GRID, MAIN_REVEAL_AFTER_GRID,
+    MAIN_SHADE_HELP, MAIN_OPEN_HELP, MAIN_WAIT_HELP, MAIN_REVEAL_AFTER_HELP,
+    MAIN_EXIT, MAIN_WAIT_FIRST_READ, MAIN_WAIT_CLOSE, MAIN_REMOVE
+};
+
 /* Opens the menu of the selected main menu entry, stores the matching state and returns it. */
 static inline int TkMenuMainOpenSelected(s32 *state)
 {
     int menu = TkMenuMainOpenOption(g_TkMenuMainOptionCursor);
 
     if (menu == TK_OPTION_ABILITY_MAP) {
-        *state = 0x1B;
-        return 0x1B;
+        *state = MAIN_SHADE_GRID;
+        return MAIN_SHADE_GRID;
     }
     if (menu == TK_OPTION_HELP) {
-        *state = 0x1F;
-        return 0x1F;
+        *state = MAIN_SHADE_HELP;
+        return MAIN_SHADE_HELP;
     }
-    *state = 0x19;
-    return 0x19;
+    *state = MAIN_OPEN_SUBMENU;
+    return MAIN_OPEN_SUBMENU;
 }
 
 #if defined(FFX_TARGET_SEP28) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA)
@@ -162,7 +177,7 @@ void TkMenuCtrlMain(Task *task)
 #endif
     rep = TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
-    g_TkMenuMainFade += 0xAA;
+    g_TkMenuMainFade += TK_FADE_FULL / 24;
 #ifdef TK_MENU_MAIN_DEBUG
     /* SELECT and START modify the debug shortcuts for party data. */
     if (TkIsDebug()) {
@@ -226,38 +241,39 @@ void TkMenuCtrlMain(Task *task)
         }
     }
 #endif
-    if (g_TkMenuMainFade >= 0x1000) {
-        g_TkMenuMainFade = 0x1000;
+    if (g_TkMenuMainFade >= TK_FADE_FULL) {
+        g_TkMenuMainFade = TK_FADE_FULL;
     }
     st = task->control.step;
     state = &task->control.step;
 again:
     switch (st) {
-    case 0:
-        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(-0x10), state, 1);
+    case MAIN_START:
+        MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(-0x10), state, MAIN_WAIT_OPEN);
         break;
-    case 1:
-        if (g_TkMenuMainFade >= 0x1000 && g_TkMenuMainRowSlideDone == 0) {
-            *state = 2;
+    case MAIN_WAIT_OPEN:
+        if (g_TkMenuMainFade >= TK_FADE_FULL && g_TkMenuMainRowSlideDone == 0) {
+            *state = MAIN_RESET_SELECTION;
         }
         break;
-    case 2:
-    case 3:
+    case MAIN_RESET_SELECTION:
+    case MAIN_AFTER_FORMATION:
         TkMenuMainSetIgnoreJoinFlag(0);
-        *state = 4;
+        *state = MAIN_ENABLE;
         break;
-    case 4:
-        *state = 5;
-    case 5:
+    case MAIN_ENABLE:
+        *state = MAIN_CHOOSE_OPTION;
+        /* fallthrough */
+    case MAIN_CHOOSE_OPTION:
         if (trg & OP_PAD_CIRCLE) {
             if (TkMenuMainGetOptionEnabled(g_TkMenuMainOptionCursor) != 0) {
                 SndSepPlaySimple(MENU_SE_CURSOR);
                 if (TkMenuMainGetOptionMenu(g_TkMenuMainOptionCursor) == TK_OPTION_FORMATION) {
-                    st = 0xA;
-                } else if (MenuMain_OptionPlayerSelect(g_TkMenuMainOptionCursor) == 0) {
+                    st = MAIN_ENTER_FORMATION;
+                } else if (MenuMain_OptionPlayerSelect(g_TkMenuMainOptionCursor) == MAIN_NO_PLAYER) {
                     st = TkMenuMainOpenSelected(state);
                 } else {
-                    if (MenuMain_OptionPlayerSelect(g_TkMenuMainOptionCursor) == 2) {
+                    if (MenuMain_OptionPlayerSelect(g_TkMenuMainOptionCursor) == MAIN_ANY_PLAYER) {
                         TkMenuMainSetIgnoreJoinFlag(1);
                     } else {
                         TkMenuMainSetIgnoreJoinFlag(0);
@@ -265,7 +281,7 @@ again:
                             TkMenuSetCurrentPlayerPos(TkMenuGetPlayerListMax() - 1);
                         }
                     }
-                    *state = 6;
+                    *state = MAIN_SHOW_PLAYER;
                     break;
                 }
                 goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
@@ -275,7 +291,7 @@ again:
         } else if (trg & OP_PAD_CROSS) {
             /* EE_PROTO in this file: the original probably had no prototype here: the code keeps $v0 free for an int result. */
             EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CANCEL);
-            *state = 0x23;
+            *state = MAIN_EXIT;
         } else if (rep & OP_PAD_UP) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CURSOR);
             g_TkMenuMainOptionCursor--;
@@ -292,10 +308,11 @@ again:
             TkMenuSetHelpMessage(TkMenuMainHelp(TkMenuMainGetOptionMenu(g_TkMenuMainOptionCursor)));
         }
         break;
-    case 6:
+    case MAIN_SHOW_PLAYER:
         g_TkMenuMainCursorPlayer = TkMenuGetCurrentPlayer();
-        *state = 7;
-    case 7:
+        *state = MAIN_CHOOSE_PLAYER;
+        /* fallthrough */
+    case MAIN_CHOOSE_PLAYER:
         if (trg & OP_PAD_CIRCLE) {
             if (TkMenuGetCurrentPlayerPos() < TkMenuGetPlayerListMax()) {
                 EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CURSOR);
@@ -305,7 +322,7 @@ again:
             SndSepPlaySimple(MENU_SE_ERROR);
         } else if (trg & OP_PAD_CROSS) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CANCEL);
-            *state = 8;
+            *state = MAIN_HIDE_PLAYER;
         } else if (TkMenuGetPlayerListMax2() >= 2) {
             if (rep & OP_PAD_UP) {
                 SndSepPlaySimple(MENU_SE_CURSOR);
@@ -319,38 +336,39 @@ again:
             g_TkMenuMainCursorPlayer = TkMenuGetCurrentPlayer();
         }
         break;
-    case 8:
+    case MAIN_HIDE_PLAYER:
         g_TkMenuMainCursorPlayer = -1;
-        *state = 9;
-    case 9:
-        *state = 2;
+        *state = MAIN_CANCEL_PLAYER;
+        /* fallthrough */
+    case MAIN_CANCEL_PLAYER:
+        *state = MAIN_RESET_SELECTION;
         break;
-    case 10:
+    case MAIN_ENTER_FORMATION:
         g_TkMenuMainSwapRows[0] = TkMenuGetCurrentPlayerPos();
         g_TkMenuMainSwapRows[1] = -1;
-        *state = 0xC;
+        *state = MAIN_PREPARE_FIRST;
         break;
-    case 11:
+    case MAIN_RESET_SWAP:
         g_TkMenuMainSwapRows[1] = -1;
-        *state = 0xC;
+        *state = MAIN_PREPARE_FIRST;
         break;
-    case 12:
-        *state = 0xD;
+    case MAIN_PREPARE_FIRST:
+        *state = MAIN_ENABLE_FIRST;
         break;
-    case 13:
-        *state = 0xE;
+    case MAIN_ENABLE_FIRST:
+        *state = MAIN_CHOOSE_FIRST;
         break;
-    case 14:
+    case MAIN_CHOOSE_FIRST:
         if (trg & OP_PAD_CIRCLE) {
             if (MsGetSavePlyJoin(TkMenuGetPlayerFromIndex2(g_TkMenuMainSwapRows[0])) != 0) {
                 EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CURSOR);
-                *state = 0x11;
+                *state = MAIN_START_SECOND;
             } else {
                 SndSepPlaySimple(MENU_SE_ERROR);
             }
         } else if (trg & OP_PAD_CROSS) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CANCEL);
-            *state = 0xF;
+            *state = MAIN_EXIT_FORMATION;
         } else if (rep & OP_PAD_DOWN) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CURSOR);
             g_TkMenuMainSwapRows[0]++;
@@ -365,34 +383,37 @@ again:
             }
         }
         break;
-    case 15:
+    case MAIN_EXIT_FORMATION:
         g_TkMenuMainSwapRows[0] = -1;
         g_TkMenuMainSwapRows[1] = -1;
-        *state = 0x10;
-    case 16:
+        *state = MAIN_REFRESH_PARTY;
+        /* fallthrough */
+    case MAIN_REFRESH_PARTY:
         TkMsSetSaveParamAll();
-        *state = 3;
+        *state = MAIN_AFTER_FORMATION;
         break;
-    case 17:
+    case MAIN_START_SECOND:
         g_TkMenuMainSwapRows[1] = g_TkMenuMainSwapRows[0];
-        *state = 0x12;
-    case 18:
-        *state = 0x13;
+        *state = MAIN_PREPARE_SECOND;
+        /* fallthrough */
+    case MAIN_PREPARE_SECOND:
+        *state = MAIN_ENABLE_SECOND;
         break;
-    case 19:
-        *state = 0x14;
-    case 20:
+    case MAIN_ENABLE_SECOND:
+        *state = MAIN_CHOOSE_SECOND;
+        /* fallthrough */
+    case MAIN_CHOOSE_SECOND:
         if (trg & OP_PAD_CIRCLE) {
             if (g_TkMenuMainSwapRows[0] != g_TkMenuMainSwapRows[1] &&
                 MsGetSavePlyJoin(TkMenuGetPlayerFromIndex2(g_TkMenuMainSwapRows[1])) != 0) {
                 EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CURSOR);
-                *state = 0x15;
+                *state = MAIN_EXCHANGE;
             } else {
                 SndSepPlaySimple(MENU_SE_ERROR);
             }
         } else if (trg & OP_PAD_CROSS) {
             EE_PROTO(int (*)(int), SndSepPlaySimple)(MENU_SE_CANCEL);
-            *state = 0x17;
+            *state = MAIN_CANCEL_SECOND;
         } else if (rep & OP_PAD_UP) {
             SndSepPlaySimple(MENU_SE_CURSOR);
             g_TkMenuMainSwapRows[1]--;
@@ -407,84 +428,87 @@ again:
             }
         }
         break;
-    case 21:
+    case MAIN_EXCHANGE:
         TkMenuExchangePlayerPos(g_TkMenuMainSwapRows[0], g_TkMenuMainSwapRows[1]);
         g_TkMenuMainSwapRows[0] = g_TkMenuMainSwapRows[1];
         g_TkMenuMainSwapRows[1] = -1;
-        *state = 0x16;
-    case 22:
-        *state = 0xB;
+        *state = MAIN_AFTER_EXCHANGE;
+        /* fallthrough */
+    case MAIN_AFTER_EXCHANGE:
+        *state = MAIN_RESET_SWAP;
         break;
-    case 23:
-        *state = 0x18;
-    case 24:
-        *state = 0xB;
+    case MAIN_CANCEL_SECOND:
+        *state = MAIN_AFTER_CANCEL;
+        /* fallthrough */
+    case MAIN_AFTER_CANCEL:
+        *state = MAIN_RESET_SWAP;
         break;
-    case 25:
+    case MAIN_OPEN_SUBMENU:
         TkMsSetSaveParamAll();
-        *state = 0x1A;
+        *state = MAIN_WAIT_SUBMENU;
         break;
-    case 26:
+    case MAIN_WAIT_SUBMENU:
         if (g_TkMenuMainCmdDone != 0) {
-            TkMenuMainFreeWindowGroup(0);
-            TkMenuMainFreeWindowGroup(3);
-            *state = 2;
+            TkMenuMainFreeWindowGroup(TK_GROUP_DEFAULT);
+            TkMenuMainFreeWindowGroup(TK_GROUP_SUBMENU);
+            *state = MAIN_RESET_SELECTION;
         }
         break;
-    case 27:
-        MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(0xA), state, 0x1C);
+    case MAIN_SHADE_GRID:
+        MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(0xA), state, MAIN_OPEN_GRID);
         break;
-    case 28:
+    case MAIN_OPEN_GRID:
         if (TkMenuGetDrawShadeRatio() >= 0x80) {
             TkMenuMainActiveMenu(TK_MENU_ABILITY_MAP, 0);
             TkMenuMainSleepMenu(TK_MENU_MAIN);
-            *state = 0x1D;
+            *state = MAIN_WAIT_GRID;
         }
         break;
-    case 29:
+    case MAIN_WAIT_GRID:
         if (g_TkMenuMainCmdDone != 0) {
-            TkMenuMainFreeWindowGroup(0);
-            TkMenuMainFreeWindowGroup(3);
-            MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(-0xA), state, 0x1E);
+            TkMenuMainFreeWindowGroup(TK_GROUP_DEFAULT);
+            TkMenuMainFreeWindowGroup(TK_GROUP_SUBMENU);
+            MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(-0xA), state, MAIN_REVEAL_AFTER_GRID);
         }
         break;
-    case 31:
-        MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(0xA), state, 0x20);
+    case MAIN_SHADE_HELP:
+        MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(0xA), state, MAIN_OPEN_HELP);
         break;
-    case 32:
+    case MAIN_OPEN_HELP:
         if (TkMenuGetDrawShadeRatio() >= 0x80) {
             TkMenuMainActiveMenu(TK_MENU_HELP, 0);
             TkMenuMainSleepMenu(TK_MENU_MAIN);
-            *state = 0x21;
+            *state = MAIN_WAIT_HELP;
         }
         break;
-    case 33:
+    case MAIN_WAIT_HELP:
         if (g_TkMenuMainCmdDone != 0) {
-            TkMenuMainFreeWindowGroup(0);
-            TkMenuMainFreeWindowGroup(3);
-            MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(-0xA), state, 0x22);
+            TkMenuMainFreeWindowGroup(TK_GROUP_DEFAULT);
+            TkMenuMainFreeWindowGroup(TK_GROUP_SUBMENU);
+            MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(-0xA), state, MAIN_REVEAL_AFTER_HELP);
         }
         break;
-    case 30:
-    case 34:
+    case MAIN_REVEAL_AFTER_GRID:
+    case MAIN_REVEAL_AFTER_HELP:
         if (TkMenuGetDrawShadeRatio() > 0) {
             break;
         }
-        *state = 2;
+        *state = MAIN_RESET_SELECTION;
         break;
-    case 35:
-        *state = 0x24;
-    case 36:
+    case MAIN_EXIT:
+        *state = MAIN_WAIT_FIRST_READ;
+        /* fallthrough */
+    case MAIN_WAIT_FIRST_READ:
         if (TOMenuGetFirstReadEndFlag() != 0) {
-            MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, 0x25);
+            MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, MAIN_WAIT_CLOSE);
         }
         break;
-    case 37:
+    case MAIN_WAIT_CLOSE:
         if (TkMn2GetMainFrameRatio() >= 0x80) {
-            *state = 0x26;
+            *state = MAIN_REMOVE;
         }
         break;
-    case 38:
+    case MAIN_REMOVE:
         TkMenuMainRemoveMenu(TK_MENU_MAIN);
         break;
     }
@@ -694,7 +718,7 @@ void TOMenuDrawTimer(u32 seconds, int x, int y, int digitColor, int colonColor)
     sprintf(text, g_TOMenuTimerMinutesFmt, minutes);
     TOMkpFont3d80StringColour(text, x, y, digitColor);
     x -= 0xA;
-    TOMkpFont3d80StringColour((char *)&colon, x, y, colonColor);
+    TOMkpFont3d80StringColour(colon.text, x, y, colonColor);
     x -= 0x1E;
     sprintf(text, g_TOMenuTimerHoursFmt, hours);
     TOMkpFont3d80StringColour(text, x, y, digitColor);
@@ -716,29 +740,30 @@ int MenuMain_OptionPlayerSelect(int option) {
     return g_TkMenuMainOptionTable[option].playerSelect;
 }
 
+/* Each successive character plate starts four frames later, independently of the options. */
 void MenuMain_UpdateCmdWindow(Task *window)
 {
     int i;
 
     if (g_TkMenuMainCmdDone != 0) {
-        g_TkMenuMainCmdSlide += 0x155;
-        if (g_TkMenuMainCmdSlide > 0x1000) {
-            g_TkMenuMainCmdSlide = 0x1000;
+        g_TkMenuMainCmdSlide += TK_FADE_FULL / 12;
+        if (g_TkMenuMainCmdSlide > TK_FADE_FULL) {
+            g_TkMenuMainCmdSlide = TK_FADE_FULL;
         }
-        g_TkMenuMainRowSlideDone = 0x1000;
+        g_TkMenuMainRowSlideDone = TK_FADE_FULL;
         for (i = 0; i < 8; i++) {
             if (g_TkMenuMainRowDelay[i] != 0) {
                 g_TkMenuMainRowDelay[i]--;
             } else {
-                g_TkMenuMainRowSlide[i] += 0xE3;
-                if (g_TkMenuMainRowSlide[i] > 0x1000) {
-                    g_TkMenuMainRowSlide[i] = 0x1000;
+                g_TkMenuMainRowSlide[i] += TK_FADE_FULL / 18;
+                if (g_TkMenuMainRowSlide[i] > TK_FADE_FULL) {
+                    g_TkMenuMainRowSlide[i] = TK_FADE_FULL;
                 }
             }
             g_TkMenuMainRowSlideDone &= g_TkMenuMainRowSlide[i];
         }
     } else {
-        g_TkMenuMainCmdSlide -= 0x155;
+        g_TkMenuMainCmdSlide -= TK_FADE_FULL / 12;
         if (g_TkMenuMainCmdSlide < 0) {
             g_TkMenuMainCmdSlide = 0;
         }
@@ -756,12 +781,12 @@ extern s32 g_TOMesBoxColor0;
 extern s32 g_TOMesBoxColor1;
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a);
 void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1);
-void TOMkpBaseMesFontAlpha(void *a, int b, int c, int d, int e);
+void TOMkpBaseMesFontAlpha(void *text, int x, int y, int clut, int alpha);
 
 
-static inline int tk_lerp_4096(int a, int b, int ratio)
+static inline int tk_lerp_4096(int end, int start, int ratio)
 {
-    return (a * ratio + b * (0x1000 - ratio)) / 0x1000;
+    return (end * ratio + start * (TK_FADE_FULL - ratio)) / TK_FADE_FULL;
 }
 
 void MenuMain_DrawOptionRow(int index, int x, int unusedY, int unusedStep, int ratio)
@@ -800,7 +825,7 @@ void MenuMain_DrawOptionRow(int index, int x, int unusedY, int unusedStep, int r
 #else
     TOMkpBaseMesFontAlpha(TkMenuMainMes(menu), x + g_MenuMainCmdWindowX + 0xF, py + 2, disabled, alpha);
 #endif
-    if (index == g_TkMenuMainOptionCursor && ratio == 0x1000) {
+    if (index == g_TkMenuMainOptionCursor && ratio == TK_FADE_FULL) {
         TOMakePktShapeCursor(0, x + g_MenuMainCmdWindowX + 0xF, py + 2);
     }
 }
@@ -830,11 +855,13 @@ static inline void TkMenuMainSetOneOption(int menu)
 {
     g_TkMenuMainOptionTable[0].menu = menu;
     g_TkMenuMainOptionTable[0].enabled = 1;
-    g_TkMenuMainOptionTable[0].playerSelect = 0;
+    g_TkMenuMainOptionTable[0].playerSelect = MAIN_NO_PLAYER;
     g_TkMenuMainMaxOptions = 1;
     g_TkMenuMainCmdDone = 0;
 }
 
+/* A zero scenario flag bypasses the story thresholds. Formation also requires two players
+ * and permission from the event, and Summon requires an available aeon. */
 void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode)
 {
     TkMenuMainOption options[32];
@@ -909,13 +936,13 @@ void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode)
                 case TK_OPTION_ABILITY_MAP:
                 case TK_OPTION_STATUS:
                 case TK_OPTION_LIMIT:
-                    options[g_TkMenuMainCmdRowOrder[i]].playerSelect = 2;
+                    options[g_TkMenuMainCmdRowOrder[i]].playerSelect = MAIN_ANY_PLAYER;
                     break;
                 case TK_OPTION_ABILITY:
-                    options[g_TkMenuMainCmdRowOrder[i]].playerSelect = 1;
+                    options[g_TkMenuMainCmdRowOrder[i]].playerSelect = MAIN_JOINED_PLAYER;
                     break;
                 default:
-                    options[g_TkMenuMainCmdRowOrder[i]].playerSelect = 0;
+                    options[g_TkMenuMainCmdRowOrder[i]].playerSelect = MAIN_NO_PLAYER;
                     break;
                 }
             }
@@ -962,6 +989,7 @@ void TkMenuAppearMainCmdWindow(int alreadyOpen, int mode)
 void TkMenuFaceSlideUpdateNop(int summon, s32 *ratio, s32 *from, s32 *to, s32 *current) {
 }
 
+/* Five stubs with no known callers. The middle one reserves a stack frame. */
 void func_0024B628(void) {
 }
 
@@ -979,6 +1007,8 @@ void func_0024B648(void) {
 void func_0024B650(void) {
 }
 
+enum { GRID_WAIT_READ, GRID_ACTIVE };
+
 void TkMenuCtrlAbilityMap2(Task *task) {
     s32 *state = &task->control.step;
     int st;
@@ -989,15 +1019,15 @@ void TkMenuCtrlAbilityMap2(Task *task) {
     st = task->control.step;
 again:
     switch (st) {
-    case 0:
+    case GRID_WAIT_READ:
         if (TOMenuGetFirstReadEndFlag() != 0) {
             eiAbmStart();
-            *state = 1;
-            st = 1;
+            *state = GRID_ACTIVE;
+            st = GRID_ACTIVE;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 1:
+    case GRID_ACTIVE:
         eiAbmCalc();
         break;
     }
@@ -1012,7 +1042,7 @@ void TkMenuDrawAbilityMap2(Task *task) {
     TkVU1SyncPath();
     TkMenuDrawKick();
     TkMenuDrawKick();
-    if (task->control.check != 0) {
+    if (task->control.step != GRID_WAIT_READ) {
         eiAbmDraw();
     }
     TkMenuDrawKick();
@@ -1021,7 +1051,7 @@ void TkMenuDrawAbilityMap2(Task *task) {
 }
 
 void TOMenuEndScreenX2(Task *task) {
-    task->control.step = 0;
+    task->control.step = GRID_WAIT_READ;
     TkMenuSetScreenX2Flag(0);
     g_TkMenuAbmActive = 1;
 }
