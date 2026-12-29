@@ -704,8 +704,16 @@ typedef union KeThAttrWork {
 } KeThAttrWork;
 
 /* ---- abmap_alloc_draw_work ---- */
-typedef struct AbmStripPoint {
+typedef struct AbmStripPosition {
     int x, y, z, w;
+} AbmStripPosition;
+
+/* Link strips emit just XY, but carry the whole projected point forward
+ * as one quadword for the next pair of samples. */
+typedef union AbmStripPoint {
+    AbmStripPosition pos;
+    s64 xy;
+    u_long128 quad;
 } AbmStripPoint;
 
 typedef union AbmColorQuad {
@@ -718,8 +726,8 @@ typedef union AbmColorQuad {
 typedef struct AbmPlainStrip {
     float input[3][4];
     float projected[3][4];
-    AbmStripPoint previous[7];
-    AbmStripPoint current[7];
+    AbmStripPosition previous[7];
+    AbmStripPosition current[7];
     int colors[8];
     u8 pad160[0x80];
     int primitive, z, outerZ;

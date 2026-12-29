@@ -31,8 +31,15 @@
 enum {
     ABM_ROW_STEP = 53, ABM_ROW_END = 140, ABM_PAGE_FRAMES = 8,
     ABM_ITEM_WIDTH = 143,
+    ABM_CLIP_XY = 0xc0,
     ABM_PACKET_OFFSET = 0x20000 /* after the model work buffer */
 };
+
+/* 4096.0f in both lanes, the upper limit for GS 12.4 coordinates. */
+#define ABM_XY_LIMIT 0x4580000045800000ULL
+#define ABM_ZBUF(mask) SCE_GS_SET_ZBUF(0x108, SCE_GS_PSMZ24, mask)
+#define ABM_ALPHA_BLEND SCE_GS_SET_ALPHA(0, 1, 0, 1, 0x80)
+#define ABM_VERTEX_REGS GIF_REGS3(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZ2)
 
 void abmap_menu_init(AbmMenuState *menus)
 {
@@ -610,7 +617,7 @@ void abmap_call_active_draw(void)
     }
 }
 
-extern u8 *g_AbmapMapTexTable[];
+extern ShapeAnimation *g_AbmapMapTexTable[];
 void abmap_send_gs_reg(s64 value, s64 reg);
 /* STQ, RGBAQ and XYZF2 of one GS vertex, as PACKED data */
 typedef struct { float s, t, q, w; u_long128 rgba; int x, y, z, f; } AbmGsVtx;
@@ -636,7 +643,7 @@ static inline void abmap_ScaleSt(AbmGsVtx *dst, float *st, u32 q)
 void AbmapDrawMap(void)
 {
     float model[4][4] __attribute__((aligned(16)));
-    float pad40[16] __attribute__((aligned(16))); /* DEBT(PADDING): unused 0x40 bytes of the original frame */
+    float pad40[16] __attribute__((aligned(16))); /* Removing this gap shifts the corner and UV slots. */
     float v[4][4] __attribute__((aligned(16)));
     float uv[4][4] __attribute__((aligned(16)));
     float lo[4] __attribute__((aligned(16)));
@@ -644,8 +651,8 @@ void AbmapDrawMap(void)
     int col[4] __attribute__((aligned(16)));
     AbmMarker *ent;
     int n;
-    u8 *tex;
-    u8 *shape;
+    ShapeAnimation *tex;
+    OpShapePacket *shape;
     u8 *vtx;
     float *p1, *p2, *p3;
     float *q1, *q2, *q3;
@@ -662,24 +669,24 @@ void AbmapDrawMap(void)
     col[0] = col[1] = col[2] = col[3] = 0x40;
 #ifdef FFX_TARGET_JP
     if (dpcmp(fptodp(w->scale[0]), 0.5) < 0) {
-        tag = 0xD02A400000008001LL;
+        tag = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_TEXTURED | GS_PRIM_BLEND, 0, 13);
         col[3] = (u8)((w->scale[0] - 0.25f) * 256.0f) + 0x40;
     } else
 #endif
     {
-        tag = 0xD00A400000008001LL;
+        tag = SCE_GIF_SET_TAG(1, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_TEXTURED, 0, 13);
     }
     z = 0.0f;
     lo[0] = 1728.0f; lo[1] = 1792.0f; lo[2] = lo[3] = z;
     hi[0] = 2368.0f; hi[1] = 2304.0f; hi[2] = hi[3] = z;
     abmap_alloc_gif_buffers();
-    abmap_send_gs_reg(0x31000108, GS_REG_ZBUF_1);
-    abmap_send_gs_reg(0x3000D, GS_REG_TEST_1);
-    abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
+    abmap_send_gs_reg(ABM_ZBUF(0), GS_REG_ZBUF_1);
+    abmap_send_gs_reg(SCE_GS_SET_TEST(1, 6, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    abmap_send_gs_reg(ABM_ALPHA_BLEND, GS_REG_ALPHA_1);
     for (; n-- != 0; ent++) {
         tex = g_AbmapMapTexTable[ent->sizeIndex];
-        shape = tex + *(s16 *)(tex + 0x10);
-        vtx = shape + 0x20;
+        shape = shapePacketAt(tex, tex->frames[0].offset);
+        vtx = (u8 *)shape->vertices;
         MMI_ZERO_MAT4(model);
         model[0][0] = model[1][1] = model[2][2] = 1.0f;
         VU0_ABM_PACK_XYZ1(model[3], ent);
@@ -721,28 +728,29 @@ void AbmapDrawMap(void)
         VU0_ABM_PERSP_DIV_Q(q3, v[3][3], qd);
         VU0_ABM_LOAD_LIMITS(lo, hi);
         VU0_ABM_ON_SCREEN(flag, v[0], c);
-        if (flag & 0xC0) {
+        if (flag & ABM_CLIP_XY) {
             VU0_ABM_ON_SCREEN(flag, q1, c);
-            if (flag & 0xC0) {
+            if (flag & ABM_CLIP_XY) {
                 VU0_ABM_ON_SCREEN(flag, q2, c);
-                if (flag & 0xC0) {
+                if (flag & ABM_CLIP_XY) {
                     VU0_ABM_ON_SCREEN(flag, q3, c);
-                    if (flag & 0xC0) {
+                    if (flag & ABM_CLIP_XY) {
                         continue;
                     }
                 }
             }
         }
         VU0_ABM_CLEAR_LOW();
-        VU0_ABM_RANGE_XY4(clipped, v[0], p1, p2, p3, 0x4580000045800000ULL);
-        if (clipped & 0xC0) {
+        VU0_ABM_RANGE_XY4(clipped, v[0], p1, p2, p3, ABM_XY_LIMIT);
+        if (clipped & ABM_CLIP_XY) {
             continue;
         }
         VU0_ABM_PACK_XY_FIX12(uv[0], vtx + 0x10);
         VU0_ABM_PACK_XY_FIX12(uv[3], vtx + 0x14);
         g_AbmapPacketBufIndex ^= 1;
         pkt = g_AbmapGifPackets[g_AbmapPacketBufIndex];
-        pkt->tag[1] = 0x000512512512512ELL;
+        pkt->tag[1] = GIF_REG_AD | (ABM_VERTEX_REGS << 4) | (ABM_VERTEX_REGS << 16)
+                      | (ABM_VERTEX_REGS << 28) | (ABM_VERTEX_REGS << 40);
         pkt->tag[0] = tag;
         uv[0][2] = uv[1][2] = uv[2][2] = uv[3][2] = 1.0f;
         uv[0][3] = uv[1][3] = uv[2][3] = uv[3][3] = 0.0f;
@@ -752,7 +760,8 @@ void AbmapDrawMap(void)
         uv[1][1] = uv[0][1];
         uv[2][0] = uv[0][0];
         uv[2][1] = uv[3][1];
-        pkt->tex0 = *(s64 *)(shape + 0x10);
+        /* A direct doubleword load retains the order of the tag and UV stores. */
+        pkt->tex0 = *(s64 *)&shape->tex0;
         pkt->tex0Reg = GS_REG_TEX0_1;
         VU0_ABM_FTOI4_XY_SRC_FIRST(&pkt->v[0].x, v[0]);
         pkt->v[0].z = 0x3000;
@@ -788,16 +797,16 @@ void abmap_draw_cursor_ring(void)
     float viewMatrix[16] __attribute__((aligned(16)));
     float placementMatrix[16] __attribute__((aligned(16)));
     OpMdDrawReq param;
-    u8 *base = (u8 *)lpamng;
+    AbmWork *base = lpamng;
     u8 *mdl = g_AbmapCursorRingModel;
     u8 *mat;
     float s;
 
     param.flags = 4;
-    param.color.packed = g_AbmapPlayerCursorRingColors[((AbmWork *)base)->currentPlayer];
-    param.color.channel[3] = ((AbmWork *)base)->pulseLevel >> 1;
+    param.color.packed = g_AbmapPlayerCursorRingColors[base->currentPlayer];
+    param.color.channel[3] = base->pulseLevel >> 1;
     param.drawId = 0x48;
-    param.workBuffer = (void *)0x01F00000;
+    param.workBuffer = (void *)TO_BUF_CMD_REC_ADDR;
     param.specular = 0;
     param.x0A = 0;
     param.geometry.normals = 0;
@@ -817,6 +826,7 @@ void abmap_draw_cursor_ring(void)
     {
         AbmWork *b2 = lpamng;
         s = (b2->pulseSine * 3.0f + 125.0f) * 0.00078125f;
+        /* Copy the two position floats in one load and store. */
         *(u64 *)&modelMatrix[12] = *(u64 *)b2->lightPositions;
         mat = b2->gridToScreen;
     }
@@ -878,7 +888,7 @@ void AbmapDrawNodesEamap(void)
     placementMatrix[15] = 1.0f;
     if (n-- != 0) {
         do {
-            u32 none = 0xFFFF;
+            u32 none = ABM_NO_PARAM;
 
             if (ent->parameterId != none && vis[ent->cell] != 0) {
                 u8 *mat;
@@ -899,7 +909,7 @@ void AbmapDrawNodesEamap(void)
                     shape = e->inactive;
                 }
                 op_shape_draw(shape, &shapeWork.draw);
-                if (flag && (ent->selectionFlags & 2)) {
+                if (flag && (ent->selectionFlags & ABM_HIGHLIGHT)) {
                     shape = e->highlight;
                     shapeWork.draw.color = col;
                     op_shape_draw(shape, &shapeWork.draw);
@@ -945,7 +955,7 @@ void AbmapDrawNodeHalos(void)
     }
     alpha8 = (alpha << 8) & 0xFFFF;
     ang = lpamng->frameCounter << 11;
-    param.workBuffer = (void *)0x01F00000;
+    param.workBuffer = (void *)TO_BUF_CMD_REC_ADDR;
     param.specular = 0;
     param.x0A = 0;
     param.geometry.normals = 0;
@@ -973,7 +983,7 @@ void AbmapDrawNodeHalos(void)
     }
     if (n-- != 0) {
         do {
-            if (rec->parameterId != 0xFFFF && tbl[rec->cell] != 0) {
+            if (rec->parameterId != ABM_NO_PARAM && tbl[rec->cell] != 0) {
                 AbmNodeIcon *obj = &lpamng->icons[rec->parameterId];
                 float s;
                 float dist2;
@@ -1017,20 +1027,19 @@ void AbmapDrawNodeHalos(void)
                             OpMdDrawReq *req = &param;
 
                             {
-                                /* DEBT(REG): 11 off when declared together with req */
-                                register OpMdDrawReq *arg __asm__("$5") = req;
+                                /* Keep the request in a1 before loading the model address.
+                                 * A direct call reorders the argument loads. */
+                                register OpMdDrawReq *request __asm__("$5") = req;
 
-                                /* DEBT(ORDER): loads the request before the address of the model, as in the original; 2 off without
-                                 * the barrier and the pin. The load needs a longer path to the call, a copy in C is folded. */
-                                __asm__("" : "=r"(arg) : "0"(arg));
-                                op1_md_draw((OmdH *)g_AbmapNodeHaloModel, arg);
+                                __asm__("" : "=r"(request) : "0"(request));
+                                op1_md_draw((OmdH *)g_AbmapNodeHaloModel, request);
                             }
                         }
                     }
                 } else {
                     param.lightLevel = 0;
                 }
-                if (alpha != 0 && obj->offsets[0].x != 0x1000) {
+                if (alpha != 0 && obj->offsets[0].x != ABM_NO_PLAYER_MARKS) {
                     int j;
                     u_long128 bright;
 
@@ -1046,7 +1055,7 @@ void AbmapDrawNodeHalos(void)
                         MMI_ABM_SPLAT(bright, v, v);
                     }
                     param.drawId = alpha8 | 0x64;
-                    for (j = 0; j < 7; j++, offs++, mask >>= 1) {
+                    for (j = 0; j < BTL_MAIN_PARTY; j++, offs++, mask >>= 1) {
                         if (mask & 1) {
                             u32 c;
                             MMI_ABM_COLOR_SCALE(c, &g_AbmapNodeMarkerLitColors[j], bright);
@@ -1101,12 +1110,19 @@ void abmap_free_draw_work(void) {
     op_spr_free(sizeof(AbmDrawWork));
 }
 
-/* Unvisited link strip, five color/position pairs per cross-section. */
-typedef struct { s64 col; s64 one; s64 xy; int z; int f; s64 xy2; int z2; int f2; } AbmStrip5Vtx;
-typedef struct { s64 tag[2]; AbmStrip5Vtx v[5]; } AbmStrip5Pkt;
+/* Each link line joins two consecutive samples with the same color. */
+typedef struct {
+    s64 col, colorReg;
+    s64 xy;
+    int z, f;
+    s64 xy2;
+    int z2, f2;
+} AbmStripVtx;
+typedef struct { s64 tag[2]; AbmStripVtx v[5]; } AbmStrip5Pkt;
+typedef struct { s64 tag[2]; AbmStripVtx v[7]; } AbmStripPkt;
 
 /* one doubling step along an edge: the edge vector is doubled, the point becomes an offset from point 0 */
-#define STEP_25D7E8(o, d, base) \
+#define STEP_LINK_EDGE(o, d, base) \
     (o)[0] += (o)[0]; (d).x += (base).x; (d).y += (base).y; (o)[1] += (o)[1]
 
 void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
@@ -1135,9 +1151,9 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
     }
     VU0_ABM_PERSP_DIV_TO(w->projected[0], w->projected[0], qa);
     VU0_ABM_CLEAR_LOW();
-    c = 0x4580000045800000ULL;
+    c = ABM_XY_LIMIT;
     VU0_ABM_CLIP_XY(flag, w->projected[0], c);
-    if (flag & 0xC0) {
+    if (flag & ABM_CLIP_XY) {
         return;
     }
     *(u64 *)w->input[1] = src->pairs[1];
@@ -1158,12 +1174,12 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
     VU0_ABM_PERSP_DIV_TO(w->projected[2], w->projected[2], w->projected[0][3]);
     VU0_ABM_FTOI4_XY(&w->previous[0], w->projected[0]);
     VU0_ABM_FTOI4_XY(&w->previous[1], w->projected[1]);
-    STEP_25D7E8(w->projected[1], w->previous[1], w->previous[0]);
+    STEP_LINK_EDGE(w->projected[1], w->previous[1], w->previous[0]);
     VU0_ABM_FTOI4_XY(&w->previous[3], w->projected[1]);
     w->previous[3].x += w->previous[0].x;
     w->previous[3].y += w->previous[0].y;
     VU0_ABM_FTOI4_XY(&w->previous[2], w->projected[2]);
-    STEP_25D7E8(w->projected[2], w->previous[2], w->previous[0]);
+    STEP_LINK_EDGE(w->projected[2], w->previous[2], w->previous[0]);
     VU0_ABM_FTOI4_XY(&w->previous[4], w->projected[2]);
     w->previous[4].x += w->previous[0].x;
     w->previous[4].y += w->previous[0].y;
@@ -1175,18 +1191,18 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         g_AbmapPacketBufIndex ^= 1;
         p = (AbmStrip5Pkt *)g_AbmapGifPackets[g_AbmapPacketBufIndex];
         k--;
-        p->tag[0] = ((s64)w->primitive << 47) | 0x3000400000008005;
-        p->tag[1] = 0x55E;
+        p->tag[0] = SCE_GIF_SET_TAG(5, 1, 1, w->primitive, 0, 3);
+        p->tag[1] = GIF_REGS3(GIF_REG_AD, GIF_REG_XYZ2, GIF_REG_XYZ2);
         p->v[0].col = w->colors[0];
         p->v[1].col = w->colors[1];
         p->v[2].col = w->colors[2];
         p->v[3].col = w->colors[3];
         p->v[4].col = w->colors[4];
-        p->v[0].one = 1;
-        p->v[1].one = 1;
-        p->v[2].one = 1;
-        p->v[3].one = 1;
-        p->v[4].one = 1;
+        p->v[0].colorReg = GS_REG_RGBAQ;
+        p->v[1].colorReg = GS_REG_RGBAQ;
+        p->v[2].colorReg = GS_REG_RGBAQ;
+        p->v[3].colorReg = GS_REG_RGBAQ;
+        p->v[4].colorReg = GS_REG_RGBAQ;
         p->v[0].z = w->z;
         p->v[0].f = 0x8000;
         p->v[0].z2 = w->z;
@@ -1208,7 +1224,8 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         p->v[4].z2 = w->z;
         p->v[4].f2 = 0;
     }
-    goto enter; /* DEBT(FAKE): loop entered past its increment, as in the original (the loop is not loop-optimised) */ /* DEBT(GOTO): preserve ee-gcc CFG */
+    /* A tail increment lets ee-gcc hoist loads and enlarges the sample loop. */
+    goto enter;
     do {
         s++;
     enter:
@@ -1223,9 +1240,9 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         }
         VU0_ABM_PERSP_DIV_TO(w->projected[0], w->projected[0], qb);
         VU0_ABM_CLEAR_LOW();
-    c = 0x4580000045800000ULL;
+    c = ABM_XY_LIMIT;
     VU0_ABM_CLIP_XY(flag, w->projected[0], c);
-        if (flag & 0xC0) {
+        if (flag & ABM_CLIP_XY) {
             return;
         }
         *(u64 *)w->input[1] = s->pairs[1];
@@ -1242,18 +1259,19 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         VU0_ABM_PERSP_DIV_TO(w->projected[2], w->projected[2], w->projected[0][3]);
         VU0_ABM_FTOI4_XY(&w->current[0], w->projected[0]);
         VU0_ABM_FTOI4_XY(&w->current[1], w->projected[1]);
-        STEP_25D7E8(w->projected[1], w->current[1], w->current[0]);
+        STEP_LINK_EDGE(w->projected[1], w->current[1], w->current[0]);
         VU0_ABM_FTOI4_XY(&w->current[3], w->projected[1]);
         w->current[3].x += w->current[0].x;
         w->current[3].y += w->current[0].y;
         VU0_ABM_FTOI4_XY(&w->current[2], w->projected[2]);
-        STEP_25D7E8(w->projected[2], w->current[2], w->current[0]);
+        STEP_LINK_EDGE(w->projected[2], w->current[2], w->current[0]);
         VU0_ABM_FTOI4_XY(&w->current[4], w->projected[2]);
         x = g_AbmapPacketBufIndex ^ 1;
         p = (AbmStrip5Pkt *)g_AbmapGifPackets[x];
         i = 0x10;
         w->current[4].x += w->current[0].x;
         w->current[4].y += w->current[0].y;
+        /* The five-line loop requires direct XY loads for the original register allocation. */
         p->v[0].xy = *(s64 *)&w->previous[1];
         p->v[0].xy2 = *(s64 *)&w->current[1];
         p->v[1].xy = *(s64 *)&w->previous[2];
@@ -1266,6 +1284,8 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         p->v[4].xy2 = *(s64 *)&w->current[0];
         g_AbmapPacketBufIndex = x;
         cnt--;
+        /* Access the whole quadword. Union member loads here change the
+         * register allocation of the five-line loop. */
         t0 = *(u_long128 *)&w->current[0];
         t1 = *(u_long128 *)&w->current[1];
         t2 = *(u_long128 *)&w->current[2];
@@ -1284,16 +1304,9 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         *(u_long128 *)&w->previous[4] = t4;
     } while (cnt != 0);
 }
-#undef STEP_25D7E8
 
 
 /* Traversed link strip, seven color/position pairs per cross-section. */
-typedef struct { s64 col; s64 one; s64 xy; int z; int f; s64 xy2; int z2; int f2; } AbmStripVtx;
-typedef struct { s64 tag[2]; AbmStripVtx v[7]; } AbmStripPkt;
-
-#define STEP_25DFD0(o, d, base) \
-    (o)[0] += (o)[0]; (d).x += (base).x; (d).y += (base).y; (o)[1] += (o)[1]
-
 void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
 {
     float *o1, *o2;
@@ -1320,9 +1333,9 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
     }
     VU0_ABM_PERSP_DIV_TO(w->projected[0], w->projected[0], qa);
     VU0_ABM_CLEAR_LOW();
-    c = 0x4580000045800000ULL;
+    c = ABM_XY_LIMIT;
     VU0_ABM_CLIP_XY(flag, w->projected[0], c);
-    if (flag & 0xC0) {
+    if (flag & ABM_CLIP_XY) {
         return;
     }
     *(u64 *)w->input[1] = src->pairs[1];
@@ -1345,19 +1358,19 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
     VU0_ABM_PERSP_DIV_TO(o2, o2, w->projected[0][3]);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[0], w->projected[0]);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[1], o1);
-    STEP_25DFD0(w->projected[1], w->previous[1], w->previous[0]);
+    STEP_LINK_EDGE(w->projected[1], w->previous[1].pos, w->previous[0].pos);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[3], o1);
-    STEP_25DFD0(w->projected[1], w->previous[3], w->previous[0]);
+    STEP_LINK_EDGE(w->projected[1], w->previous[3].pos, w->previous[0].pos);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[5], o1);
-    w->previous[5].x += w->previous[0].x;
-    w->previous[5].y += w->previous[0].y;
+    w->previous[5].pos.x += w->previous[0].pos.x;
+    w->previous[5].pos.y += w->previous[0].pos.y;
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[2], o2);
-    STEP_25DFD0(w->projected[2], w->previous[2], w->previous[0]);
+    STEP_LINK_EDGE(w->projected[2], w->previous[2].pos, w->previous[0].pos);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[4], o2);
-    STEP_25DFD0(w->projected[2], w->previous[4], w->previous[0]);
+    STEP_LINK_EDGE(w->projected[2], w->previous[4].pos, w->previous[0].pos);
     VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[6], o2);
-    w->previous[6].x += w->previous[0].x;
-    w->previous[6].y += w->previous[0].y;
+    w->previous[6].pos.x += w->previous[0].pos.x;
+    w->previous[6].pos.y += w->previous[0].pos.y;
     cnt = n - 1;
     s = src + 1;
     while (GIF_CHCR & ABM_DMA_START) {
@@ -1366,8 +1379,8 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         g_AbmapPacketBufIndex ^= 1;
         p = (AbmStripPkt *)g_AbmapGifPackets[g_AbmapPacketBufIndex];
         i--;
-        p->tag[0] = ((s64)w->primitive << 47) | 0x3000400000008007;
-        p->tag[1] = 0x55E;
+        p->tag[0] = SCE_GIF_SET_TAG(7, 1, 1, w->primitive, 0, 3);
+        p->tag[1] = GIF_REGS3(GIF_REG_AD, GIF_REG_XYZ2, GIF_REG_XYZ2);
         p->v[0].col = w->colors[0];
         p->v[1].col = w->colors[1];
         p->v[2].col = w->colors[2];
@@ -1375,13 +1388,13 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         p->v[4].col = w->colors[4];
         p->v[5].col = w->colors[5];
         p->v[6].col = w->colors[6];
-        p->v[0].one = 1;
-        p->v[1].one = 1;
-        p->v[2].one = 1;
-        p->v[3].one = 1;
-        p->v[4].one = 1;
-        p->v[5].one = 1;
-        p->v[6].one = 1;
+        p->v[0].colorReg = GS_REG_RGBAQ;
+        p->v[1].colorReg = GS_REG_RGBAQ;
+        p->v[2].colorReg = GS_REG_RGBAQ;
+        p->v[3].colorReg = GS_REG_RGBAQ;
+        p->v[4].colorReg = GS_REG_RGBAQ;
+        p->v[5].colorReg = GS_REG_RGBAQ;
+        p->v[6].colorReg = GS_REG_RGBAQ;
         p->v[0].z = w->z;
         p->v[0].f = 0x8000;
         p->v[0].z2 = w->z;
@@ -1411,7 +1424,8 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         p->v[6].z2 = w->z;
         p->v[6].f2 = 0;
     }
-    goto enter; /* DEBT(FAKE): loop entered past its increment, as in the original (the loop is not loop-optimised) */ /* DEBT(GOTO): preserve ee-gcc CFG */
+    /* As in AbmapDrawLink, enter past the increment to keep loads inside the loop. */
+    goto enter;
     do {
         s++;
     enter:
@@ -1426,9 +1440,9 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         }
         VU0_ABM_PERSP_DIV_TO(w->projected[0], w->projected[0], qb);
         VU0_ABM_CLEAR_LOW();
-        c = 0x4580000045800000ULL;
+        c = ABM_XY_LIMIT;
         VU0_ABM_CLIP_XY(flag, w->projected[0], c);
-        if (flag & 0xC0) {
+        if (flag & ABM_CLIP_XY) {
             return;
         }
         *(u64 *)w->input[1] = s->pairs[1];
@@ -1445,76 +1459,77 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         VU0_ABM_PERSP_DIV_TO(o2, o2, w->projected[0][3]);
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[0], w->projected[0]);
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[1], o1);
-        STEP_25DFD0(w->projected[1], w->current[1], w->current[0]);
+        STEP_LINK_EDGE(w->projected[1], w->current[1].pos, w->current[0].pos);
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[3], o1);
-        STEP_25DFD0(w->projected[1], w->current[3], w->current[0]);
+        STEP_LINK_EDGE(w->projected[1], w->current[3].pos, w->current[0].pos);
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[5], o1);
-        w->current[5].x += w->current[0].x;
-        w->current[5].y += w->current[0].y;
+        w->current[5].pos.x += w->current[0].pos.x;
+        w->current[5].pos.y += w->current[0].pos.y;
         VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[2], o2);
-        STEP_25DFD0(w->projected[2], w->current[2], w->current[0]);
+        STEP_LINK_EDGE(w->projected[2], w->current[2].pos, w->current[0].pos);
         {
             AbmStripPoint *d = &w->current[4];
             VU0_ABM_FTOI4_XY_SRC_FIRST(d, o2);
-            STEP_25DFD0(w->projected[2], w->current[4], w->current[0]);
+            STEP_LINK_EDGE(w->projected[2], w->current[4].pos, w->current[0].pos);
             d = &w->current[6];
             VU0_ABM_FTOI4_XY_SRC_FIRST(d, o2);
         }
         x = g_AbmapPacketBufIndex ^ 1;
         p = (AbmStripPkt *)g_AbmapGifPackets[x];
-        g6 = w->current[6].y;
-        r6 = w->current[6].x;
-        r0 = w->current[0].x;
-        g0 = w->current[0].y;
+        g6 = w->current[6].pos.y;
+        r6 = w->current[6].pos.x;
+        r0 = w->current[0].pos.x;
+        g0 = w->current[0].pos.y;
         r = r6 + r0;
         g = g6 + g0;
-        p->v[0].xy = *(s64 *)&w->previous[1];
+        p->v[0].xy = w->previous[1].xy;
         cnt--;
-        w->current[6].x = r;
-        w->current[6].y = g;
-        p->v[0].xy2 = *(s64 *)&w->current[1];
+        w->current[6].pos.x = r;
+        w->current[6].pos.y = g;
+        p->v[0].xy2 = w->current[1].xy;
         g_AbmapPacketBufIndex = x;
-        p->v[1].xy = *(s64 *)&w->previous[2];
-        p->v[1].xy2 = *(s64 *)&w->current[2];
-        p->v[2].xy = *(s64 *)&w->previous[3];
-        p->v[2].xy2 = *(s64 *)&w->current[3];
-        p->v[3].xy = *(s64 *)&w->previous[4];
-        p->v[3].xy2 = *(s64 *)&w->current[4];
-        p->v[4].xy = *(s64 *)&w->previous[5];
-        p->v[4].xy2 = *(s64 *)&w->current[5];
-        p->v[5].xy = *(s64 *)&w->previous[6];
-        p->v[5].xy2 = *(s64 *)&w->current[6];
-        p->v[6].xy = *(s64 *)&w->previous[0];
-        t0 = *(u_long128 *)&w->current[0];
-        t1 = *(u_long128 *)&w->current[1];
-        t2 = *(u_long128 *)&w->current[2];
-        t3 = *(u_long128 *)&w->current[3];
-        t4 = *(u_long128 *)&w->current[4];
-        t5 = *(u_long128 *)&w->current[5];
-        t6 = *(u_long128 *)&w->current[6];
-        p->v[6].xy2 = *(s64 *)&w->current[0];
+        p->v[1].xy = w->previous[2].xy;
+        p->v[1].xy2 = w->current[2].xy;
+        p->v[2].xy = w->previous[3].xy;
+        p->v[2].xy2 = w->current[3].xy;
+        p->v[3].xy = w->previous[4].xy;
+        p->v[3].xy2 = w->current[4].xy;
+        p->v[4].xy = w->previous[5].xy;
+        p->v[4].xy2 = w->current[5].xy;
+        p->v[5].xy = w->previous[6].xy;
+        p->v[5].xy2 = w->current[6].xy;
+        p->v[6].xy = w->previous[0].xy;
+        t0 = w->current[0].quad;
+        t1 = w->current[1].quad;
+        t2 = w->current[2].quad;
+        t3 = w->current[3].quad;
+        t4 = w->current[4].quad;
+        t5 = w->current[5].quad;
+        t6 = w->current[6].quad;
+        p->v[6].xy2 = w->current[0].xy;
         abmap_SendGif(p, 0x16);
+        /* The first quadword store precedes the GIF kick only with a direct store. */
         *(u_long128 *)&w->previous[0] = t0;
-        *(u_long128 *)&w->previous[1] = t1;
-        *(u_long128 *)&w->previous[2] = t2;
-        *(u_long128 *)&w->previous[3] = t3;
-        *(u_long128 *)&w->previous[4] = t4;
-        *(u_long128 *)&w->previous[5] = t5;
-        *(u_long128 *)&w->previous[6] = t6;
+        w->previous[1].quad = t1;
+        w->previous[2].quad = t2;
+        w->previous[3].quad = t3;
+        w->previous[4].quad = t4;
+        w->previous[5].quad = t5;
+        w->previous[6].quad = t6;
     } while (cnt != 0);
 }
-#undef STEP_25DFD0
-
-void abmap_send_gs_reg(s64 value, s64 reg);
+#undef STEP_LINK_EDGE
 
 
 /* x = x + (((y - x) * fac) >> 7) on each colour byte (fac = four copies of the 0..128 blend weight) */
 #define BLEND_LINK_COLOR(x, y) MMI_ABM_LERP_COLOR(x, y, fac)
 
+/* The blend weight in s3 spans calls to both strip emitters. This declaration
+ * also selects quadword saves for subsequent users of s3 in this unit. */
 void AbmapDrawLinks(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawLinks(void)
 {
-    AbmDrawWork *w = abmap_alloc_draw_work(1, 0x1000);
+    AbmDrawWork *w = abmap_alloc_draw_work(GS_PRIM_LINE, 0x1000);
     AbmWork *base = lpamng;
     AbmWork *b2;
     u8 *flag;
@@ -1534,9 +1549,9 @@ void AbmapDrawLinks(void)
     ent = base->links;
     MMI_ABM_SPLAT_V(fac, t);
     w->lit.outerZ = 0x3000;
-    abmap_send_gs_reg(0x31000108, GS_REG_ZBUF_1);
-    abmap_send_gs_reg(0x30000, GS_REG_TEST_1);
-    abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
+    abmap_send_gs_reg(ABM_ZBUF(0), GS_REG_ZBUF_1);
+    abmap_send_gs_reg(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1), GS_REG_TEST_1);
+    abmap_send_gs_reg(ABM_ALPHA_BLEND, GS_REG_ALPHA_1);
     w->lit.unvisited[0].w[0] = w->lit.unvisited[0].w[1] = 0x80131313;
     w->lit.unvisited[0].w[2] = w->lit.unvisited[0].w[3] = 0x80181818;
     w->lit.unvisited[1].w[0] = 0x80090909;
@@ -1561,7 +1576,7 @@ void AbmapDrawLinks(void)
         if (flag[ent->cellA] | flag[ent->cellB]) {
             if (ent->traversedMask & mask) {
                 if (ent == lpamng->animatingLink) {
-                    w->lit.primitive = 0x41;
+                    w->lit.primitive = GS_PRIM_LINE | GS_PRIM_BLEND;
                     {
                         int x = w->lit.unvisited[0].w[0];
                         int y = w->lit.traversed[0].w[0];
@@ -1591,7 +1606,7 @@ void AbmapDrawLinks(void)
                         w->lit.colors[6] = x;
                     }
                     AbmapDrawLinkStrip(&w->lit, ent->samples, ent->sampleCount);
-                    w->lit.primitive = 1;
+                    w->lit.primitive = GS_PRIM_LINE;
                 } else {
                     w->packed.colors[0].q = w->lit.traversed[0].q;
                     w->packed.colors[1].q = w->lit.traversed[1].q;
@@ -1608,6 +1623,7 @@ void AbmapDrawLinks(void)
 }
 #undef BLEND_LINK_COLOR
 
+/* A cell is visible if any of its four projected corners is on screen. */
 void AbmapProjectGrid(void)
 {
     float v0[4] __attribute__((aligned(16)));
@@ -1624,13 +1640,13 @@ void AbmapProjectGrid(void)
 
     v0[2] = 0.0f;
     v0[3] = 1.0f;
-    z0 = *(float *)&v0[2];
+    z0 = v0[2];
     dst = lpamng->gridVertices;
     cp = clip;
     clip0 = cp;
     v1p = v1;
-    for (v0[1] = -2336.0f; v0[1] <= 2080.0f; v0[1] += 256.0f) {
-        for (v0[0] = -2560.0f; v0[0] <= 2560.0f; v0[0] += 256.0f) {
+    for (v0[1] = ABM_GRID_TOP; v0[1] <= 2080.0f; v0[1] += ABM_CELL_SIZE) {
+        for (v0[0] = ABM_GRID_LEFT; v0[0] <= -ABM_GRID_LEFT; v0[0] += ABM_CELL_SIZE) {
             u8 *mtx = lpamng->gridToScreen;
             VU0_ABM_APPLY_POINT_SRC_FIRST(v1p, mtx, v0);
             if (v1[3] > z0) {
@@ -1640,7 +1656,7 @@ void AbmapProjectGrid(void)
 
                 VU0_ABM_PERSP_DIV_Q(v1p, v1[3], q);
                 VU0_ABM_ON_SCREEN(flag, v1p, c);
-                *cp++ = flag & 0xC0;
+                *cp++ = flag & ABM_CLIP_XY;
                 VU0_ABM_FTOI4XY(dst, v1p);
                 dst->q = q;
             } else {
@@ -1666,15 +1682,14 @@ void AbmapProjectGrid(void)
 
 /* Draws the 20x17 background grid: one textured GS quad (4 STQ/RGBAQ/XYZF2 vertices) per visible cell, sent over GIF DMA. */
 typedef struct { s64 tag[2]; AbmGsVtx v[4]; } AbmGsQuadPkt;
-extern u8 *g_AbmapGridTexTable[];
-void abmap_send_gs_reg(s64 value, s64 reg);
+extern ShapeAnimation *g_AbmapGridTexTable[];
 
-void AbmapDrawGridCells(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawGridCells(void)
 {
     int col[4] __attribute__((aligned(16)));
     u8 *flag;
-    u8 *tex;
+    ShapeAnimation *tex;
+    OpShapePacket *shape;
     AbmGridVtx *row, *v;
     AbmGridVtx *v1, *v2, *v3;
     AbmGsQuadPkt *p;
@@ -1682,25 +1697,25 @@ void AbmapDrawGridCells(void)
 
     flag = lpamng->visibleCells;
     tex = g_AbmapGridTexTable[lpamng->backgroundIndex];
-    tex += *(s16 *)(tex + 0x10);
+    shape = shapePacketAt(tex, tex->frames[0].offset);
     col[0] = col[1] = col[2] = col[3] = 0x40;
     abmap_alloc_gif_buffers();
-    abmap_send_gs_reg(0x31000108, GS_REG_ZBUF_1);
-    abmap_send_gs_reg(0x70000, GS_REG_TEST_1);
-    abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
-    abmap_send_gs_reg(*(s64 *)(tex + 0x10), GS_REG_TEX0_1);
+    abmap_send_gs_reg(ABM_ZBUF(0), GS_REG_ZBUF_1);
+    abmap_send_gs_reg(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 3), GS_REG_TEST_1);
+    abmap_send_gs_reg(ABM_ALPHA_BLEND, GS_REG_ALPHA_1);
+    abmap_send_gs_reg(shape->tex0.value, GS_REG_TEX0_1);
     row = lpamng->gridVertices;
-    for (i = 0; i < 17; i++, row += 21) {
+    for (i = 0; i < ABM_GRID_ROWS; i++, row += ABM_GRID_STRIDE) {
         v = row;
-        for (j = 0; j < 20; j++, v++) {
+        for (j = 0; j < ABM_GRID_COLS; j++, v++) {
             if (*flag++ != 0) {
                 v1 = v + 1;
-                v2 = v + 21;
-                v3 = v + 22;
+                v2 = v + ABM_GRID_STRIDE;
+                v3 = v + ABM_GRID_STRIDE + 1;
                 g_AbmapPacketBufIndex ^= 1;
                 p = g_AbmapGifPackets[g_AbmapPacketBufIndex];
-                p->tag[0] = 0x300A400000008004;
-                p->tag[1] = 0x512;
+                p->tag[0] = SCE_GIF_SET_TAG(4, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_TEXTURED, 0, 3);
+                p->tag[1] = ABM_VERTEX_REGS;
                 p->v[0].x = v->x;
                 p->v[0].y = v->y;
                 p->v[0].z = 0x2100;
@@ -1738,17 +1753,15 @@ void AbmapDrawGridCells(void)
 
 
 /* Scrolling overlay on the 20x17 background grid: two textured GS quads per visible cell (STQ scaled by the vertex q on VU0). */
-typedef struct { s64 tag[2]; AbmGsVtx v[4]; } AbmGsQuad;
-typedef struct { AbmGsQuad a, b; } AbmGsQuad2Pkt;
-extern u8 g_AbmapGridShapeData[];
+typedef struct { AbmGsQuadPkt a, b; } AbmGsQuad2Pkt;
+extern ShapeAnimation g_AbmapGridShapeData;
 
-void AbmapDrawGridMarks(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawGridMarks(void)
 {
     int col[4] __attribute__((aligned(16)));
     float st[8][4] __attribute__((aligned(16)));
     u8 *flag;
-    u8 *tex;
+    OpShapePacket *shape;
     float a, b, c;
     AbmGridVtx *row, *v;
     AbmGridVtx *v1, *v2, *v3;
@@ -1757,8 +1770,8 @@ void AbmapDrawGridMarks(void)
 
     flag = lpamng->visibleCells;
     {
-        u8 *base = g_AbmapGridShapeData;
-        tex = base + *(s16 *)(base + 0x10);
+        ShapeAnimation *base = &g_AbmapGridShapeData;
+        shape = shapePacketAt(base, base->frames[0].offset);
     }
     col[0] = col[1] = col[2] = col[3] = 0x40;
     a = (float)(lpamng->frameCounter & 0x1FF) * (1.0f / 256.0f) - 1.0f;
@@ -1785,28 +1798,28 @@ void AbmapDrawGridMarks(void)
     st[4][2] = st[5][2] = st[6][2] = st[7][2] = 1.0f;
     st[4][3] = st[5][3] = st[6][3] = st[7][3] = 0.0f;
     abmap_alloc_gif_buffers();
-    abmap_send_gs_reg(0x131000108, GS_REG_ZBUF_1);
-    abmap_send_gs_reg(0x70000, GS_REG_TEST_1);
-    abmap_send_gs_reg(0x8000000068, GS_REG_ALPHA_1);
-    abmap_send_gs_reg(*(s64 *)(tex + 0x10), GS_REG_TEX0_1);
+    abmap_send_gs_reg(ABM_ZBUF(1), GS_REG_ZBUF_1);
+    abmap_send_gs_reg(SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 3), GS_REG_TEST_1);
+    abmap_send_gs_reg(SCE_GS_SET_ALPHA(0, 2, 2, 1, 0x80), GS_REG_ALPHA_1);
+    abmap_send_gs_reg(shape->tex0.value, GS_REG_TEX0_1);
     row = lpamng->gridVertices;
-    for (i = 0; i < 17; i++, row += 21) {
+    for (i = 0; i < ABM_GRID_ROWS; i++, row += ABM_GRID_STRIDE) {
         v = row;
-        for (j = 0; j < 20; j++, v++) {
+        for (j = 0; j < ABM_GRID_COLS; j++, v++) {
             if (*flag++ != 0) {
                 v1 = v + 1;
-                v2 = v + 21;
-                v3 = v + 22;
+                v2 = v + ABM_GRID_STRIDE;
+                v3 = v + ABM_GRID_STRIDE + 1;
                 g_AbmapPacketBufIndex ^= 1;
                 p = g_AbmapGifPackets[g_AbmapPacketBufIndex];
-                p->a.tag[0] = 0x302A400000000004;
-                p->a.tag[1] = 0x512;
+                p->a.tag[0] = SCE_GIF_SET_TAG(4, 0, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_TEXTURED | GS_PRIM_BLEND, 0, 3);
+                p->a.tag[1] = ABM_VERTEX_REGS;
                 p->a.v[0].x = p->b.v[0].x = v->x;
                 p->a.v[0].y = p->b.v[0].y = v->y;
                 p->a.v[0].z = p->b.v[0].z = 0x2000;
                 p->a.v[0].f = p->b.v[0].f = 0;
-                p->b.tag[0] = 0x302A400000008004;
-                p->b.tag[1] = 0x512;
+                p->b.tag[0] = SCE_GIF_SET_TAG(4, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_TEXTURED | GS_PRIM_BLEND, 0, 3);
+                p->b.tag[1] = ABM_VERTEX_REGS;
                 p->a.v[1].x = p->b.v[1].x = v1->x;
                 p->a.v[1].y = p->b.v[1].y = v1->y;
                 p->a.v[1].z = p->b.v[1].z = 0x2000;
@@ -1856,7 +1869,7 @@ void AbmapDrawBoard(void)
 #ifdef FFX_TARGET_JP
     param.color.packed = 0x40808080;
 #else
-    if (((menu->options.flags >> 14) & 3) != 2) {
+    if (((menu->options.flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK) != ABM_GRID_TYPE_2) {
         param.color.packed = 0x40808080;
     } else {
 #ifdef FFX_ABM_FIXED_TAGS
@@ -1867,10 +1880,10 @@ void AbmapDrawBoard(void)
     }
 #endif
     param.drawId = 0x44;
-    modelWork = 0x01F00000;
+    modelWork = TO_BUF_CMD_REC_ADDR;
     view = viewMatrix;
 #else
-    modelWork = 0x01F00000;
+    modelWork = TO_BUF_CMD_REC_ADDR;
     view = viewMatrix;
     param.color.packed = 0x40808080;
 #endif
@@ -1899,7 +1912,7 @@ void AbmapDrawBoard(void)
 #ifdef FFX_ABM_FOUR_LINKS
     op1_md_draw((OmdH *)g_AbmapMapBoardModel, &param);
 #else
-    if (((menu->options.flags >> 14) & 3) != 2) {
+    if (((menu->options.flags >> SAVE_OPTION_SPHERE_GRID) & SAVE_OPTION_SPHERE_GRID_MASK) != ABM_GRID_TYPE_2) {
         param.drawId = 0x44;
         op1_md_draw((OmdH *)g_AbmapMapBoardModel, &param);
     } else {
@@ -1913,8 +1926,6 @@ typedef struct { int x, y, pad, valid; } AbmLabelPos;
 typedef struct { s64 tag[2]; int v[8][4]; } AbmLabelLinePkt;
 extern u32 g_AbmapChrRingColorTable[];
 extern u8 g_AbmapChrRingModel[];
-int MsGetSaveConfigEnglish(void);
-
 #define QUAD(A0, A1, R0, R1) \
     p->v[3][0] = (A0); \
     p->v[3][1] = y0; \
@@ -1923,10 +1934,9 @@ int MsGetSaveConfigEnglish(void);
     p->v[7][0] = (R1); \
     p->v[7][1] = (A1); \
 
-void abmap_draw_chr_rings_and_labels(void) __attribute__((register_precision(s3, 128)));
 void abmap_draw_chr_rings_and_labels(void)
 {
-    AbmLabelPos pos[8];
+    AbmLabelPos pos[ABM_POINT_COUNT];
     float modelMatrix[16] __attribute__((aligned(16)));
     float viewMatrix[16] __attribute__((aligned(16)));
     float placementMatrix[16] __attribute__((aligned(16)));
@@ -1968,7 +1978,7 @@ void abmap_draw_chr_rings_and_labels(void)
     param.geometry.points = 0;
     param.textureOffsets.packed = 0;
     param.uv.packed = 0;
-    param.workBuffer = (void *)0x01F00000;
+    param.workBuffer = (void *)TO_BUF_CMD_REC_ADDR;
     param.x40 = 0;
     param.matrix = viewMatrix;
     param.secondMatrix = placementMatrix;
@@ -1996,8 +2006,8 @@ void abmap_draw_chr_rings_and_labels(void)
     param.flags = 0x24;
     ang = ang0;
     tblp = g_AbmapChrRingColorTable;
-    cursor = 7; /* DEBT(FAKE): the cursor is points[7]; a variable only for the register allocation, 23 off with 7 written below */
-    for (n = 0; n < 8; n++, e++, ang += 0x2000, tblp++) {
+    cursor = ABM_CURSOR; /* Comparing to the constant directly changes register allocation. */
+    for (n = 0; n < ABM_POINT_COUNT; n++, e++, ang += 0x2000, tblp++) {
         if (e->radius > 0.0f) {
             u8 *mat;
             float s;
@@ -2028,7 +2038,7 @@ void abmap_draw_chr_rings_and_labels(void)
             op1_md_draw((OmdH *)g_AbmapChrRingModel, &param);
         }
     }
-    abmap_send_gs_reg(0x3F80000080FFFFFF, 1);
+    abmap_send_gs_reg(0x3F80000080FFFFFF, GS_REG_RGBAQ);
     {
 
         float *v2;
@@ -2036,7 +2046,7 @@ void abmap_draw_chr_rings_and_labels(void)
         pp = pos;
         v2 = vp;
         e = lpamng->points;
-        for (n = 7; n != 0; pp++, e++, n--) {
+        for (n = BTL_MAIN_PARTY; n != 0; pp++, e++, n--) {
             u8 *mat = lpamng->gridToScreen;
             float *v = e->labelPos;
             float f;
@@ -2051,7 +2061,7 @@ void abmap_draw_chr_rings_and_labels(void)
 
                     VU0_ABM_PERSP_DIV_TO(v2, v2, w->projected[0][3]);
                     VU0_ABM_ON_SCREEN(cflag, v2, c);
-                    if ((cflag & 0xC0) == 0) {
+                    if ((cflag & ABM_CLIP_XY) == 0) {
                         VU0_ABM_FTOI4XY(w->previous, v2);
                         pp->x = (w->previous[0].x + e->labelOffsetX16) >> 4;
                         pp->y = (w->previous[0].y + e->labelOffsetY16) >> 4;
@@ -2075,7 +2085,7 @@ void abmap_draw_chr_rings_and_labels(void)
         SHAPE_RGBA(tag.draw)[3] = (int)(lpamng->labelLevel * 128.0f);
     }
     e = lpamng->points;
-    n = 7;
+    n = BTL_MAIN_PARTY;
     pp = pos;
     for (; n != 0; pp++, e++, n--) {
         if (e->radius > 0.0f && pp->valid != 0) {
@@ -2089,9 +2099,9 @@ void abmap_draw_chr_rings_and_labels(void)
     alpha = (int)(lpamng->labelLevel * 128.0f) & 0xFF;
     e = lpamng->points;
     pp = pos;
-    n = 7;
+    n = BTL_MAIN_PARTY;
     i = 0;
-    abmap_send_gs_reg(0x8000000044, GS_REG_ALPHA_1);
+    abmap_send_gs_reg(ABM_ALPHA_BLEND, GS_REG_ALPHA_1);
     for (; n != 0; pp++, e++, i++, n--) {
         if (e->radius > 0.0f && pp->valid != 0) {
             AbmLabelLinePkt *p;
@@ -2100,8 +2110,8 @@ void abmap_draw_chr_rings_and_labels(void)
             int qwc;
 
             p = g_AbmapGifPackets[g_AbmapPacketBufIndex ^= 1];
-            p->tag[0] = 0x2026400000008004;
-            p->tag[1] = 0x51;
+            p->tag[0] = SCE_GIF_SET_TAG(4, 1, 1, GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND, 0, 2);
+            p->tag[1] = GIF_REGS2(GIF_REG_RGBAQ, GIF_REG_XYZ2);
             q = (u8 *)p->v[1];
             VU0_ABM_FTOI4XY(q, vp);
             x = p->v[1][0];
@@ -2137,17 +2147,17 @@ void abmap_draw_chr_rings_and_labels(void)
             p->v[1][0] = x0;
             y0 = pp->y << 4;
             p->v[1][1] = y0;
-            switch (e->placement & 3) {
-            case 0:
+            switch (e->placement & ABM_TAG_SIDE_MASK) {
+            case ABM_TAG_UPPER_RIGHT:
                 QUAD(x0 + dx, y0 - dh, x0 + dw, x0 + dx + dw);
                 break;
-            case 1:
+            case ABM_TAG_UPPER_LEFT:
                 QUAD(x0 - dx, y0 - dh, x0 - dw, x0 - dx - dw);
                 break;
-            case 2:
+            case ABM_TAG_LOWER_LEFT:
                 QUAD(x0 - dx, y0 + dh, x0 - dw, x0 - dx - dw);
                 break;
-            case 3:
+            case ABM_TAG_LOWER_RIGHT:
                 QUAD(x0 + dx, y0 + dh, x0 + dw, x0 + dx + dw);
                 break;
             }
@@ -2166,21 +2176,21 @@ void abmap_draw_chr_rings_and_labels(void)
 #endif
     e = lpamng->points;
     z4 = 0.0f;
-    n = 7;
+    n = BTL_MAIN_PARTY;
     pp = pos;
     for (; n != 0; pp++, e++, n--) {
         if (e->radius > z4 && pp->valid != 0) {
 #ifdef FFX_TARGET_JP
-            abmap_draw_mes_font1612_wot(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
+            abmap_draw_mes_font1612_wot(e->name, pp->x + e->textOffsetX - ABM_SCREEN_X, pp->y + e->textOffsetY - ABM_SCREEN_Y);
 #else
 #ifdef FFX_ABM_FIXED_TAGS
             if (FFXGetLang() == 0) {
 #else
             if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
 #endif
-                abmap_draw_mes_font1612_wot(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
+                abmap_draw_mes_font1612_wot(e->name, pp->x + e->textOffsetX - ABM_SCREEN_X, pp->y + e->textOffsetY - ABM_SCREEN_Y);
             } else {
-                abmap_draw_mes_font_wot(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
+                abmap_draw_mes_font_wot(e->name, pp->x + e->textOffsetX - ABM_SCREEN_X, pp->y + e->textOffsetY - ABM_SCREEN_Y);
             }
 #endif
         }
@@ -2198,7 +2208,6 @@ void abmap_draw_window_bg(int x0, int y0, int x1, int y1);
 void abmap_draw_shape(void *data, float x, float y, float z);
 void abmap_draw_value_right(int val, int x, int y, int z);
 
-void AbmapDrawChrFace(int x, int y) __attribute__((register_precision(s3, 128)));
 void AbmapDrawChrFace(int x, int y)
 {
     u8 mode;
@@ -2207,11 +2216,11 @@ void AbmapDrawChrFace(int x, int y)
 
     abmap_packet_add_gs_reg(0x44, GS_REG_ALPHA_1);
     mode = lpamng->portraitSlideMode;
-    if (mode == 1) {
+    if (mode == ABM_PORTRAIT_PREVIOUS) {
         off = (lpamng->portraitSlideStep * 0x5B) / 4 - 0x50;
     anim:
         if (++lpamng->portraitSlideStep >= 5) {
-            lpamng->portraitSlideMode = 0;
+            lpamng->portraitSlideMode = ABM_PORTRAIT_IDLE;
         } else {
             int x0 = (x >= 0) ? x : 0;
             int x1 = (x + 0x5C < 0x200) ? (x + 0x5C) : 0x1FF;
@@ -2227,9 +2236,9 @@ void AbmapDrawChrFace(int x, int y)
             abmap_packet_add_gs_reg(g_GsEnvScissorEntry, GS_REG_SCISSOR_1);
             return;
         }
-    } else if (mode == 2) {
+    } else if (mode == ABM_PORTRAIT_NEXT) {
         off = -(lpamng->portraitSlideStep * 0x5B) / 4 + 0x50;
-        goto anim; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto anim; /* Combining the two modes removes a branch and its delay slot. */
     }
     p = g_pppPacketPtr;
     g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x, y, 0x80, 0x80, 0x80, lpamng->textAlpha);
@@ -2245,7 +2254,6 @@ static __inline__ u8 *abmap_panel_chr_name(int player)
 #endif
 }
 
-void AbmapDrawChrPanel(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawChrPanel(void)
 {
 #ifndef FFX_ABM_FOUR_LINKS
@@ -2442,13 +2450,13 @@ void eiAbmDrawImmediate(void)
 
 #ifndef FFX_PARTIAL_EE
 /* The textures themselves remain in the disc split. */
-extern u8 g_AbmapMapTex0[], g_AbmapMapTex1[], g_AbmapMapTex2[], g_AbmapMapTex3[];
-extern u8 g_AbmapMapTex4[], g_AbmapMapTex5[], g_AbmapMapTex6[], g_AbmapMapTex7[], g_AbmapGridTex0[];
-u8 *g_AbmapMapTexTable[8] PAL_DATA("map_textures") = {
-    g_AbmapMapTex0, g_AbmapMapTex1, g_AbmapMapTex2, g_AbmapMapTex3,
-    g_AbmapMapTex4, g_AbmapMapTex5, g_AbmapMapTex6, g_AbmapMapTex7
+extern ShapeAnimation g_AbmapMapTex0, g_AbmapMapTex1, g_AbmapMapTex2, g_AbmapMapTex3;
+extern ShapeAnimation g_AbmapMapTex4, g_AbmapMapTex5, g_AbmapMapTex6, g_AbmapMapTex7, g_AbmapGridTex0;
+ShapeAnimation *g_AbmapMapTexTable[8] PAL_DATA("map_textures") = {
+    &g_AbmapMapTex0, &g_AbmapMapTex1, &g_AbmapMapTex2, &g_AbmapMapTex3,
+    &g_AbmapMapTex4, &g_AbmapMapTex5, &g_AbmapMapTex6, &g_AbmapMapTex7
 };
-u8 *g_AbmapGridTexTable[1] PAL_DATA("grid_textures") = { g_AbmapGridTex0 };
+ShapeAnimation *g_AbmapGridTexTable[1] PAL_DATA("grid_textures") = { &g_AbmapGridTex0 };
 #endif
 
 #ifndef FFX_PARTIAL_EE
