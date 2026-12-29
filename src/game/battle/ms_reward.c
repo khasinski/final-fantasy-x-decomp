@@ -11,6 +11,45 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
 
+enum {
+    REWARD_CHARACTERS = 18,
+    GEAR_OWNERS = 7,
+    REWARD_ITEMS = 8,
+    REWARD_GEAR = 8,
+    BATTLE_GEAR_CATEGORY = 7,
+    MESSAGE_GEAR_CATEGORY = 11,
+    MAX_ITEM_QUANTITY = 99,
+    MAX_REWARD_AP = 999999999,
+    MAX_REWARD_GIL = 999999999,
+    /* A size_t bound changes the inventory loop from slti to sltiu. */
+    SAVE_GEAR_COUNT = (int)(sizeof(g_SaveEquipment) / sizeof(g_SaveEquipment[0])),
+    GEAR_SLOTS = 4,
+    ABILITIES_PER_KIND = 8,
+    ABILITIES_PER_OWNER = 2 * ABILITIES_PER_KIND,
+    NOT_EQUIPPED = 0xff,
+    EMPTY_ABILITY = 0xff,
+    RNG_DROP = 10,
+    RNG_RARITY = 11,
+    RNG_GEAR = 12,
+    RNG_ABILITY = 13,
+    RARE_THRESHOLD = 32,
+    DEATH_BY_BRIBE = 2,
+    DROP_POWER_SPHERE = 0x2046,
+    DROP_MANA_SPHERE = 0x2047,
+    DROP_SPEED_SPHERE = 0x2048,
+    DROP_ABILITY_SPHERE = 0x2049
+};
+
+enum {
+    FIELD_REWARD_GROUP = 0x0d,
+    FIELD_REWARD_FILE = 0x19,
+    FIELD_GEAR_FILE = 0x1a,
+    FIELD_TABLE_ALIGNMENT = 64,
+    FIELD_ITEM = 2,
+    FIELD_GEAR = 5,
+    FIELD_KEY_ITEM = 10
+};
+
 #ifdef FFX_TARGET_SEP28
 extern char g_MsRewardApFmt[];
 extern char g_MsRewardGilFmt[];
@@ -41,16 +80,16 @@ int MsTestCheckMotion(int v)
 }
 
 void MsBtlGetInit(void) {
-    MsBtlGetClear(&btlgetdata, 7);
+    MsBtlGetClear(&btlgetdata, BATTLE_GEAR_CATEGORY);
 }
 
-void MsBtlGetClear(BattleRewards *b, int n)
+void MsBtlGetClear(BattleRewards *b, int category)
 {
     int i;
 
     MsStructClear(b, sizeof(*b));
-    for (i = 0; i < 8; i++) {
-        b->equipmentIds[i] = (n << 12) + i;
+    for (i = 0; i < REWARD_GEAR; i++) {
+        b->equipmentIds[i] = (category << 12) + i;
     }
 }
 
@@ -58,14 +97,14 @@ void MsBtlStartAP(void)
 {
     int i;
 
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < REWARD_CHARACTERS; i++) {
         btlgetdata.currentAP[i] = btlgetdata.nextAP[i];
     }
 }
 
 void MsBtlGetTerm(void) {
     int i;
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < REWARD_CHARACTERS; i++) {
         BtlChr *c = MsGetChr(i);
         if (btlgetdata.participated[i] == 0 || c->condition.bytes.death != 0 || c->condition.bytes.stone != 0) {
             btlgetdata.nextAP[i] = btlgetdata.currentAP[i];
@@ -80,6 +119,7 @@ void MsBtlGetTerm(void) {
 #ifdef FFX_TARGET_SEP28
     printf(g_MsRewardGilFmt, btlgetdata.gil);
 #endif
+    /* The EE binary counts down from seven even though the body is empty. */
     for (i = 0; i < 8; i++) {
     }
     btlgetdata.valueC8 = 0;
@@ -91,13 +131,13 @@ void BattleRewards_AddItem(int id, int n, BattleRewards *s) {
         int i;
         for (i = 0; i < cnt; i++) {
             if (id == s->itemIds[i]) {
-                s->quantities[i] = MsCheckRange(s->quantities[i] + n, 0, 99);
+                s->quantities[i] = MsCheckRange(s->quantities[i] + n, 0, MAX_ITEM_QUANTITY);
                 return;
             }
         }
-        if (cnt < 8) {
+        if (cnt < REWARD_ITEMS) {
             s->itemIds[cnt] = id;
-            s->quantities[cnt] = MsCheckRange(n, 0, 99);
+            s->quantities[cnt] = MsCheckRange(n, 0, MAX_ITEM_QUANTITY);
             s->itemCount++;
         }
     }
@@ -105,7 +145,7 @@ void BattleRewards_AddItem(int id, int n, BattleRewards *s) {
 
 int BattleRewards_NewGear(BattleRewards *rewards) {
     int n = rewards->equipmentCount;
-    if (n < 8) {
+    if (n < REWARD_GEAR) {
         MsStructClear(&rewards->equipment[n], sizeof(SaveEquipment));
         rewards->equipmentCount++;
         return n;
@@ -139,16 +179,16 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
         int slots;
         u16 a;
         SaveEquipment *r = &rewards->equipment[n];
-        u16 *abil_base;
+        u16 *abilities;
         u16 *abil_tbl;
         int is_ply;
 
         r->occupied = 1;
         r->flags = 0;
         i = 0;
-        is_ply = chr_id < 7;
-        abil_base = &tbl->equipmentAbilities[0][0][0];
-        for (; i < 7; i++) {
+        is_ply = chr_id < GEAR_OWNERS;
+        abilities = &tbl->equipmentAbilities[0][0][0];
+        for (; i < GEAR_OWNERS; i++) {
             if (MsGetSavePlyJoined(i)) {
                 joined++;
             }
@@ -163,9 +203,10 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
         } else {
             owner = 0;
         }
-        rnd = brnd(12) % joined;
+        /* Extra rolls beyond the joined party leave the killer as owner. */
+        rnd = brnd(RNG_GEAR) % joined;
         cnt = 0;
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < GEAR_OWNERS; i++) {
             if (MsGetSavePlyJoined(i)) {
                 cnt++;
                 if (cnt > rnd) {
@@ -178,16 +219,18 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
         printf(g_MsRewardOwnerFmt, owner, chr_id, cnt, joined);
 #endif
         r->owner = owner;
-        r->kind = brnd(12) & 1;
-        r->equippedBy = 0xFF;
+        r->kind = brnd(RNG_GEAR) & 1;
+        r->equippedBy = NOT_EQUIPPED;
         r->damageFormula = tbl->equipmentDamageFormula;
         r->attackPower = tbl->equipmentAttackPower;
         r->critBonus = tbl->equipmentCritBonus;
-        r1 = (brnd(12) & 7) + 1;
-        r2 = (brnd(12) & 7) + 1;
-        r->slots = MsCheckRange((tbl->slotRollBase + r1 - 5) / 4, 1, 4);
+        r1 = (brnd(RNG_GEAR) & 7) + 1;
+        r2 = (brnd(RNG_GEAR) & 7) + 1;
+        r->slots = MsCheckRange((tbl->slotRollBase + r1 - 5) / 4, 1, GEAR_SLOTS);
         num_abil = (tbl->abilityRollBase + r2 - 5) / 8;
-        abil_tbl = abil_base + ((r->owner << 4) + (r->kind << 3));
+        /* Indexing [owner][kind] directly moves the table base load and
+         * changes the order of the two index calculations on EE. */
+        abil_tbl = abilities + (r->owner * ABILITIES_PER_OWNER + r->kind * ABILITIES_PER_KIND);
 #ifdef FFX_TARGET_SEP28
         printf(g_MsRewardGearFmt, r->owner, r->kind, r->damageFormula, r->attackPower, r->critBonus,
                r->slots, tbl->slotRollBase, r1, num_abil, tbl->abilityRollBase, r2);
@@ -207,7 +250,8 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
             int idx;
 
             if (slots < r->slots) {
-                idx = (brnd(13) % 7) + 1;
+                /* Entry zero was tried above as the fixed ability. */
+                idx = (brnd(RNG_ABILITY) % 7) + 1;
                 a = abil_tbl[idx];
                 if (a != 0) {
                     int g = MsGetAbilityGroup(a);
@@ -229,8 +273,8 @@ int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
                 break;
             }
         }
-        for (; slots < 4; slots++) {
-            r->abilities[slots] = 0xFF;
+        for (; slots < GEAR_SLOTS; slots++) {
+            r->abilities[slots] = EMPTY_ABILITY;
         }
         r->nameId = MsWeaponNameNum(r);
         MsWeaponName(r->nameId, r->owner, 0, &r->model);
@@ -257,7 +301,7 @@ int MsApUp(int idx, BtlChr *c, int v, int r) {
                 add <<= (c->params.abilityFlags[1] >> BTL_AB1_DOUBLE_AP) & 1;
             }
         }
-        btlgetdata.nextAP[idx] = MsCheckRange(btlgetdata.nextAP[idx] + add, 0, 999999999);
+        btlgetdata.nextAP[idx] = MsCheckRange(btlgetdata.nextAP[idx] + add, 0, MAX_REWARD_AP);
     }
     return r;
 }
@@ -298,23 +342,25 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
         if (btl.multiplyGil100 != 0) {
             gil *= 100;
         }
-        for (i = 0; i < 18; i++) {
+        for (i = 0; i < REWARD_CHARACTERS; i++) {
             r = MsApUp(i, MsGetChr(i), ap, r);
         }
-        if (a1->params.deathCause == 2) {
+        if (a1->params.deathCause == DEATH_BY_BRIBE) {
 #ifdef FFX_BTL_EARLY
             int cnt = a2->bribeQuantity;
 #else
             int r1 = brnd(MsGetRndChr(a0, 0));
             int r2 = brnd(MsGetRndChr(a0, 0));
-            int cnt = MsCheckRange((int)((a2->bribeQuantity * sqrtf((float)a1->params.bribeThreshold) * 0.0625f * ((r1 % 11) + 20)) / 25.0f + (r2 & 1)), 1, 99);
+            int cnt = MsCheckRange((int)((a2->bribeQuantity * sqrtf((float)a1->params.bribeThreshold)
+                                          * 0.0625f * ((r1 % 11) + 20)) / 25.0f + (r2 & 1)),
+                                   1, MAX_ITEM_QUANTITY);
 #endif
             BattleRewards_AddItem(a2->bribeItem, cnt, &btlgetdata);
         } else {
             BattleRewards *bg = &btlgetdata;
-            bg->gil = MsCheckRange(bg->gil + gil * r, 0, 999999999);
+            bg->gil = MsCheckRange(bg->gil + gil * r, 0, MAX_REWARD_GIL);
             for (i = 0; i < 2; i++) {
-                roll = brnd(10) % 255;
+                roll = brnd(RNG_DROP) % 255;
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsRewardItemRateFmt, i, roll, a2->dropRates[i]);
 #endif
@@ -323,8 +369,8 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
                     int idx;
                     u16 id;
                     int cnt;
-                    rareRoll = brnd(11) & 0xFF;
-                    if (rareRoll < 0x20 || btl.forceRareDrop != 0) {
+                    rareRoll = brnd(RNG_RARITY) & 0xFF;
+                    if (rareRoll < RARE_THRESHOLD || btl.forceRareDrop != 0) {
                         rare = 1;
                     } else {
                         rare = 0;
@@ -333,14 +379,15 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
                     id = item_id[idx];
                     cnt = item_cnt[idx];
                     if ((a4 >> BTL_ST2_DISTILL_POWER) & 1) {
-                        id = 0x2046;
+                        id = DROP_POWER_SPHERE;
                     } else if ((a4 >> BTL_ST2_DISTILL_MANA) & 1) {
-                        id = 0x2047;
+                        id = DROP_MANA_SPHERE;
                     } else if ((a4 >> BTL_ST2_DISTILL_SPEED) & 1) {
-                        id = 0x2048;
+                        id = DROP_SPEED_SPHERE;
                     } else if ((a4 >> BTL_ST2_DISTILL_MOVE) & 1) {
+                        /* Keep the original drop and skip the Ability test. */
                     } else if ((a4 >> BTL_ST2_DISTILL_ABILITY) & 1) {
-                        id = 0x2049;
+                        id = DROP_ABILITY_SPHERE;
                     }
                     BattleRewards_AddItem(id, cnt, &btlgetdata);
 #ifdef FFX_TARGET_SEP28
@@ -351,7 +398,7 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
                 }
             }
         }
-        roll = brnd(10) % 255;
+        roll = brnd(RNG_DROP) % 255;
 #ifdef FFX_TARGET_SEP28
         printf(g_MsRewardEquipRateFmt, roll, a2->equipmentRate);
 #endif
@@ -377,7 +424,7 @@ s32 MsDebugAddWeapon(s32 asReward, s32 owner, s32 nameId) {
             weapon = &btlgetdata.equipment[rewardIndex];
         }
     } else {
-        for (i = 0; i < 0xC8; i++) {
+        for (i = 0; i < SAVE_GEAR_COUNT; i++) {
             SaveEquipment *candidate = &g_SaveEquipment[i];
             if (candidate->occupied == 0) {
                 weapon = candidate;
@@ -391,13 +438,13 @@ s32 MsDebugAddWeapon(s32 asReward, s32 owner, s32 nameId) {
         weapon->flags = 0;
         weapon->owner = owner;
         weapon->kind = 0;
-        weapon->equippedBy = 0xFF;
+        weapon->equippedBy = NOT_EQUIPPED;
         weapon->damageFormula = 1;
         weapon->attackPower = 1;
         weapon->critBonus = 0;
         weapon->slots = 1;
-        for (i = 0; i < 4; i++) {
-            weapon->abilities[i] = 0xFF;
+        for (i = 0; i < GEAR_SLOTS; i++) {
+            weapon->abilities[i] = EMPTY_ABILITY;
         }
         return 0;
     }
@@ -405,20 +452,20 @@ s32 MsDebugAddWeapon(s32 asReward, s32 owner, s32 nameId) {
 }
 
 void MsFieldItemRead(void) {
-    GetCD()->f10(0xD);
-    g_MsFieldItemTable0Size = GetCD()->f14(0x19);
-    Sg_MemSetAlign(0x40);
+    GetCD()->f10(FIELD_REWARD_GROUP);
+    g_MsFieldItemTable0Size = GetCD()->f14(FIELD_REWARD_FILE);
+    Sg_MemSetAlign(FIELD_TABLE_ALIGNMENT);
     g_MsFieldItemTable0 = user_malloc(g_MsFieldItemTable0Size, 5, g_MsFieldItemMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable0, g_MsFieldItemTable0Size);
-    GetCD()->readFile(0x19, g_MsFieldItemTable0, 0, 0);
+    GetCD()->readFile(FIELD_REWARD_FILE, g_MsFieldItemTable0, 0, 0);
 #ifdef FFX_BTL_EARLY
     GetCD()->f8(0);
 #endif
-    g_MsFieldItemTable1Size = GetCD()->f14(0x1A);
-    Sg_MemSetAlign(0x40);
+    g_MsFieldItemTable1Size = GetCD()->f14(FIELD_GEAR_FILE);
+    Sg_MemSetAlign(FIELD_TABLE_ALIGNMENT);
     g_MsFieldItemTable1 = user_malloc(g_MsFieldItemTable1Size, 5, g_MsFieldItemWeaponMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable1, g_MsFieldItemTable1Size);
-    GetCD()->readFile(0x1A, g_MsFieldItemTable1, 0, 0);
+    GetCD()->readFile(FIELD_GEAR_FILE, g_MsFieldItemTable1, 0, 0);
 #ifdef FFX_BTL_EARLY
     GetCD()->f8(0);
 #endif
@@ -443,7 +490,7 @@ BattleRewards *MsFieldItemGet(int a)
 
 BattleRewards *MsFieldItemGetMes(int a)
 {
-    MsBtlGetClear(&btlgetdata_mes, 0xB);
+    MsBtlGetClear(&btlgetdata_mes, MESSAGE_GEAR_CATEGORY);
     MsFieldItemGetRewards(a, &btlgetdata_mes);
     return &btlgetdata_mes;
 }
@@ -455,14 +502,14 @@ void MsFieldItemGetRewards(int idx, BattleRewards *buf)
 
     ent = MsGetExcelData(idx, g_MsFieldItemTable0, 0);
     switch (ent->kind) {
-    case 2:
+    case FIELD_ITEM:
         BattleRewards_AddItem(ent->id, ent->quantity, buf);
         break;
-    case 10:
+    case FIELD_KEY_ITEM:
         buf->hasKeyItem = 1;
         buf->keyItemId = ent->id;
         break;
-    case 5:
+    case FIELD_GEAR:
         slot = BattleRewards_NewGear(buf);
         if (slot >= 0) {
             FieldEquipment *wrom = MsGetExcelData(ent->id, g_MsFieldItemTable1, 0);
@@ -475,19 +522,19 @@ void MsFieldItemGetRewards(int idx, BattleRewards *buf)
             w->flags = wrom->flags;
             w->owner = wrom->owner;
             w->kind = wrom->kind;
-            w->equippedBy = 0xFF;
+            w->equippedBy = NOT_EQUIPPED;
             w->damageFormula = wrom->damageFormula;
             w->attackPower = wrom->attackPower;
             w->critBonus = wrom->critBonus;
             slots = wrom->slots;
             n = 0;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < GEAR_SLOTS; i++) {
                 int ab = wrom->abilities[i];
                 if (ab == 0) {
-                    ab = 0xFF;
+                    ab = EMPTY_ABILITY;
                 }
                 w->abilities[i] = ab;
-                if (ab != 0xFF) {
+                if (ab != EMPTY_ABILITY) {
                     n++;
                 }
             }
