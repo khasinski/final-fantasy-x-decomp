@@ -4070,7 +4070,7 @@ overlays/types/Vec128.h	overlays/shared/math/vector_quadword.h	descriptive	Chara
 overlays/types/Vec2F.h	overlays/types/vec2.h	descriptive	The vector normalizer takes two float components.	medium	0	0		removed
 overlays/types/Vec4Q.h	overlays/group11/09351_hellfire/facing_vector.h	descriptive	The paired facing helpers read four float components or one quadword.	high	2	14	overlays/shared/facing_vector.h	renamed
 overlays/types/Vec4Q_09414.h	overlays/shared/math/look_at_vector.h	descriptive	The look-at helper copies the up vector as two unsigned halves.	high	2	14	overlays/shared/look_at_vector.h	renamed
-overlays/types/VecNode5008.h	overlays/shared/particle/beam/energy_ray_vector_node.h	descriptive	Energy Ray reads vec20 for the target center and caster ground position.	high	3	27	overlays/shared/energy_ray_vector_node.h	renamed
+overlays/types/VecNode5008.h	overlays/shared/particle/beam/energy_ray_vector_node.h	descriptive	Energy Ray reads vec20 for the target center and caster ground position.	high	0	0	overlays/shared/energy_ray_vector_node.h	removed
 overlays/types/VecObj.h	overlays/types/transform_vector.h	descriptive	The position, rotation and scale objects in NodeMsg expose four floats in v20.	medium	0	0		removed
 overlays/types/VecObj_09641.h	overlays/types/aerospark_vector.h	descriptive	The underwater Aerospark node names each component x, y, z and w.	medium	0	0		removed
 overlays/types/VectorNode_09150.h	overlays/types/vector_node.h	descriptive	A padded node stores four float components in value.	medium	0	0		removed

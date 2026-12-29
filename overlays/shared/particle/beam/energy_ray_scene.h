@@ -2,7 +2,6 @@
 #define FFX_09194_ENERGY_RAY_H
 
 #include "energy_ray_beam.h"
-#include "energy_ray_vector_node.h"
 #include "shared/ego/transform_node_init.h"
 #include "shared/ego/math/look_ang.h"
 

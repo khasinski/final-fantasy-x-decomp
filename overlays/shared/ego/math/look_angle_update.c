@@ -1,73 +1,48 @@
-#include "shared/ego/node/node.h"
+#include "shared/ego/math/look_ang.h"
 #include "shared/draw/vu0_overlay.h"
 #include "shared/battle/resident_api.h"
-
-typedef struct EgoLookAng EgoLookAng;
-typedef struct Ovl09194Ctx87D0 Ovl09194Ctx87D0;
-
-struct EgoLookAng {
-    EgoClass *klass;     /* 0x00 */
-    u8 pad4[4];
-    EgoLookAng *next;     /* 0x08 */
-    u8 padC[4];
-    EgoLookAng *child;    /* 0x10 */
-    u8 *f14;                    /* 0x14 */
-    u8 pad18[2];
-    u8 tick;                    /* 0x1A */
-    u8 pad1B[5];
-    float vec20[4];             /* 0x20 */
-    EgoLookAng *src0;     /* 0x30 */
-    EgoLookAng *src1;     /* 0x34 */
-    s32 ofs[3];                 /* 0x38..0x40 */
-    float rate[3];              /* 0x44..0x4C */
-};
-
-struct Ovl09194Ctx87D0 {
-    EgoLookAng *node;     /* 0x00 */
-    u8 dirty;                   /* 0x04 */
-    u8 tick;                    /* 0x05 */
-    u8 pad6[10];
-};
 
 extern float ego_vec_angle_wy(float *v);
 extern float ego_vec_angle_xz(float *v);
 
-void EgoLookAng_visit(Ovl09194Ctx87D0 *ctx) {
-    EgoLookAng *node = ctx->node;
+/* Turns the parent, an EgoIVec, to look from originPos to targetPos; `rate` is the part of the way per visit. */
+void EgoLookAng_visit(EgoIter *visit)
+{
+    EgoNode *node = visit->cur;
 
-    if (node->tick == ctx->tick) {
-        ctx->dirty = 0;
+    if (node->mark == visit->mark) {
+        visit->done = 0;
     } else {
-        EgoLookAng *child = node->child;
+        EgoNode *child = node->last;
         while (child != node) {
-            ctx->node = child;
-            child = child->next;
-            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
+            visit->cur = child;
+            child = child->prev;
+            visit->cur->klass->methods[EGO_NODE_VISIT].visit(visit);
         }
-        ctx->node = node;
-        node->tick = ctx->tick;
-        ctx->dirty = 1;
+        visit->cur = node;
+        node->mark = visit->mark;
+        visit->done = 1;
     }
 
-    if (ctx->dirty & 1) {
+    if (visit->done & 1) {
         float vec[4];
         s32 ang[3];
-        Ovl09194Ctx87D0 c0;
-        Ovl09194Ctx87D0 c1;
-        EgoLookAng *cur = ctx->node;
-        s32 *dst = (s32 *)(cur->f14 + 0x20);
+        EgoIter targetVisit;
+        EgoIter originVisit;
+        EgoLookAng *look = (EgoLookAng *)visit->cur;
+        s32 *angles = &((EgoIVec *)look->base.node.parent)->v.x;
         float len;
         s32 i;
 
-        c0.node = cur->src0;
-        c0.tick = ctx->tick;
-        c0.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c0);
+        targetVisit.cur = &look->targetPos->node;
+        targetVisit.mark = visit->mark;
+        targetVisit.cur->klass->methods[EGO_NODE_VISIT].visit(&targetVisit);
 
-        c1.node = cur->src1;
-        c1.tick = ctx->tick;
-        c1.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c1);
+        originVisit.cur = &look->originPos->node;
+        originVisit.mark = visit->mark;
+        originVisit.cur->klass->methods[EGO_NODE_VISIT].visit(&originVisit);
 
-        sceVu0SubVector(vec, cur->src0->vec20, cur->src1->vec20);
+        sceVu0SubVector(vec, &look->targetPos->v, &look->originPos->v);
 
         OVL_LENGTH_XZ(len, vec);
         vec[3] = len;
@@ -76,8 +51,8 @@ void EgoLookAng_visit(Ovl09194Ctx87D0 *ctx) {
         ang[2] = 0;
 
         for (i = 2; i >= 0; i--) {
-            ang[i] += cur->ofs[i];
-            dst[i] += (s32)((float)((s16)ang[i] - (s16)dst[i]) * cur->rate[i]);
+            ang[i] += look->angleOffset[i];
+            angles[i] += (s32)((float)((s16)ang[i] - (s16)angles[i]) * look->rate[i]);
         }
     }
 }

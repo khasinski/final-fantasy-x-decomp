@@ -927,3 +927,34 @@ the bounds of the model, the state of a breaking model and a texture.
 A bit in `EgoChrPos` selects the centre of a character instead of the place it
 stands on. About 120 of the uses that the count still shows are not fields of
 this kind, but packet words such as `ui32` and `ul64`.
+
+## Overlay batch 5 · Pause flag, sounds and the rest
+
+From `4fe200e416`, 95 files. The count is of fields named after their offset.
+
+| Directory under overlays | Files | Offset field uses | Finding or constraint |
+|---|---:|---:|---|
+| group11/09194_energy_ray | 4 | 6 → 0 | The scene vectors are `EgoVec`. |
+| group11/09199_thors_hammer | 3 | 5 → 0 | Context of the target group. |
+| group11/09306_geosgaeno_swallow | 1 | 1 → 0 | Angle of the throw. |
+| group11/09317_double_reaper | 3 | 5 → 0 | The sound of a hit is divided by the number of targets. |
+| group11/09393_hellbiter | 1 | 0 → 0 | The three heads are handles of the target set. |
+| shared/draw | 1 | 0 → 0 | Frames before a zoom blur starts. |
+| shared/ego/math | 3 | 1 → 0 | `EgoLookAng_visit` with the shared types. |
+| shared/ego/node | 4 | 3 → 0 | The pause flag of a node. |
+| shared/ego/sound | 2 | 4 → 0 | Volume scale and pan. |
+| Other directories | 73 | 76 → 0 | Mostly the pause flag of the scene root. |
+| Total | 95 | 101 → 0 | |
+
+The byte at 0x1B of an Ego node, which every scene sets in its root, is the pause
+flag: `EgoCtrl_visit` leaves out a node that has it while the game is paused.
+
+`EgoSe` had a field `vol`. The main program takes it as the pan of a sound without
+a place, with 64 in the middle. The volume is the other field, a scale with 256
+for the volume of the cue.
+
+What remains has no name on purpose. About 110 of the counted uses are packet
+words such as `ui32`. The others are fields that the code only sets to 0, so
+nothing shows what they mean. The same holds for about 70 empty functions, most
+of them next to debug output, and for the symbols that one function writes and
+nothing reads.

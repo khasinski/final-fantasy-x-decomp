@@ -3,12 +3,12 @@
 typedef struct {
     unsigned char pad[0xB4];
     PartPointers *bindings;
-} Obj09168;
+} BoundParticle;
 
 extern PartCallback g_part_callbacks[10];
 extern PartBinding g_part_bindings[];
 
-void opus_ovl_part_bind_callbacks(Obj09168 *obj, struct PppMngFull *owner, int key, int callbackIndex)
+void opus_ovl_part_bind_callbacks(BoundParticle *obj, struct PppMngFull *owner, int key, int callbackIndex)
 {
     int i;
     PartBinding *p;

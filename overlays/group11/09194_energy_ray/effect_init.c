@@ -28,8 +28,8 @@ extern EgoNode g_precam_effect_root;
 extern EgoVec g_caster_pos;
 extern EgoIVec g_caster_rot;
 extern EgoStdMat g_caster_mat;
-extern VecNode5008 g_target_center;
-extern VecNode5008 g_caster_ground_pos;
+extern EgoVec g_target_center;
+extern EgoVec g_caster_ground_pos;
 extern float g_caster_start_pos[4];
 extern float g_caster_to_target[4];
 extern float g_beam_sweep_start[4];
@@ -37,7 +37,7 @@ extern float g_beam_sweep_vec[4];
 extern struct Chr *g_caster_chr;
 extern SceneTranslation g_beam_origin;
 extern EgoBoneMat g_caster_bone_mat;
-extern VecNode5008 g_beam_aim_pos;
+extern EgoVec g_beam_aim_pos;
 extern s32 g_target_model_kind;
 extern s32 g_target_model_id;
 extern EgoVec g_caster_scale;
@@ -182,14 +182,14 @@ s32 energy_ray_init(int id)
 
     init_scene_vector(&g_caster_ground_pos, &g_scene_root);
 
-    sceVu0CopyVector(g_caster_ground_pos.vec20, g_caster_start_pos);
-    g_caster_ground_pos.vec20[1] = g_caster_ground_y;
+    sceVu0CopyVector(&g_caster_ground_pos.v, g_caster_start_pos);
+    g_caster_ground_pos.v.y = g_caster_ground_y;
 
     g_caster_chr = MsGetChrHandle(g_caster_id);
 
     init_scene_vector(&g_target_center, &g_scene_root);
 
-    calc_center(g_target_center.vec20);
+    calc_center(&g_target_center.v);
 
     init_scene_rotation(&g_caster_rot, &g_scene_root);
     g_caster_rot.v.x = 0;
@@ -223,7 +223,7 @@ s32 energy_ray_init(int id)
     g_beam_origin.translation[1] = -0.2f;
     g_beam_origin.translation[2] = 0.0f;
 
-    sceVu0SubVector(g_caster_to_target, g_target_center.vec20, g_caster_start_pos);
+    sceVu0SubVector(g_caster_to_target, &g_target_center.v, g_caster_start_pos);
 
     init_scene_vector(&g_beam_aim_pos, &g_scene_root);
 
@@ -239,19 +239,19 @@ s32 energy_ray_init(int id)
         g_target_model_kind = 1;
         ofs[0] = dir[0] * 300.0f;
         ofs[2] = dir[2] * 300.0f;
-        sceVu0AddVector(g_beam_sweep_start, g_target_center.vec20, ofs);
+        sceVu0AddVector(g_beam_sweep_start, &g_target_center.v, ofs);
         ofs[0] = dir[0] * 200.0f;
         ofs[2] = dir[2] * 200.0f;
-        sceVu0SubVector(ofs, g_target_center.vec20, ofs);
+        sceVu0SubVector(ofs, &g_target_center.v, ofs);
         break;
     case 0x1089:
         g_target_model_kind = 1;
         ofs[0] = dir[0] * -200.0f;
         ofs[2] = dir[2] * -200.0f;
-        sceVu0AddVector(g_beam_sweep_start, g_target_center.vec20, ofs);
+        sceVu0AddVector(g_beam_sweep_start, &g_target_center.v, ofs);
         ofs[0] = dir[0] * -300.0f;
         ofs[2] = dir[2] * -300.0f;
-        sceVu0SubVector(ofs, g_target_center.vec20, ofs);
+        sceVu0SubVector(ofs, &g_target_center.v, ofs);
         break;
     case 0x108C:
         g_target_model_kind = 1;
@@ -262,20 +262,20 @@ s32 energy_ray_init(int id)
         case 0:
             ofs[0] = dir[0] * 220.0f;
             ofs[2] = dir[2] * 220.0f;
-            g_target_center.vec20[1] -= 160.0f;
-            sceVu0AddVector(g_beam_sweep_start, g_target_center.vec20, ofs);
+            g_target_center.v.y -= 160.0f;
+            sceVu0AddVector(g_beam_sweep_start, &g_target_center.v, ofs);
             ofs[0] = dir[0] * 10.0f;
             ofs[2] = dir[2] * 10.0f;
-            sceVu0SubVector(ofs, g_target_center.vec20, ofs);
+            sceVu0SubVector(ofs, &g_target_center.v, ofs);
             break;
         case 2:
             ofs[0] = dir[0] * 220.0f;
             ofs[2] = dir[2] * 220.0f;
-            g_target_center.vec20[1] -= 120.0f;
-            sceVu0AddVector(g_beam_sweep_start, g_target_center.vec20, ofs);
+            g_target_center.v.y -= 120.0f;
+            sceVu0AddVector(g_beam_sweep_start, &g_target_center.v, ofs);
             ofs[0] = dir[0] * 10.0f;
             ofs[2] = dir[2] * 10.0f;
-            sceVu0SubVector(ofs, g_target_center.vec20, ofs);
+            sceVu0SubVector(ofs, &g_target_center.v, ofs);
             break;
         default:
             goto common; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -289,10 +289,10 @@ s32 energy_ray_init(int id)
     common:
         ofs[0] = dir[0] * 90.0f;
         ofs[2] = dir[2] * 90.0f;
-        sceVu0AddVector(g_beam_sweep_start, g_target_center.vec20, ofs);
+        sceVu0AddVector(g_beam_sweep_start, &g_target_center.v, ofs);
         ofs[0] = dir[0] * 120.0f;
         ofs[2] = dir[2] * 120.0f;
-        sceVu0SubVector(ofs, g_target_center.vec20, ofs);
+        sceVu0SubVector(ofs, &g_target_center.v, ofs);
         break;
     }
 

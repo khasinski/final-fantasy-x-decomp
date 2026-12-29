@@ -74,7 +74,7 @@ class EffectNames(unittest.TestCase):
             with (names.ROOT / "docs" / name).open(encoding="utf-8") as file:
                 return list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
 
-        self.assertEqual(sum(r["status"] == "removed" for r in self.sources), 237)
+        self.assertEqual(sum(r["status"] == "removed" for r in self.sources), 238)
         review = table("overlay-name-review.tsv")
         paths = {r["path"]: r["confidence"] for r in review}
         self.assertEqual(len(paths), len(review))

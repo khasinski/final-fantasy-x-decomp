@@ -6,16 +6,16 @@
 #include "shared/battle/effect_api.h"
 #include "shared/battle/resident_api.h"
 
-/* Same layout as P8Targets; typed chrs[] avoids pointer-to-sptr cast on handles[0x20..0x22]. */
-typedef struct Cfg09393_09393_0eb8 {
-    int unk00;
+/* Same layout as P8Targets; typed heads[] avoids pointer-to-sptr cast on handles[0x20..0x22]. */
+typedef struct HeadTargets {
+    int casterId;
     int count;
     u8 pad08[0x0C];
     u8 ids[0xB0];
-    void *chrs[3];
-} Cfg09393_09393_0eb8;
+    void *heads[3];              /* handles 0x20 to 0x22 */
+} HeadTargets;
 
-extern Cfg09393_09393_0eb8 g_targets;
+extern HeadTargets g_targets;
 extern int g_effect_id;
 extern u8 g_particle_mgr[];
 extern void *g_ppp_packet_buf;
@@ -65,22 +65,22 @@ void hellbiter_dispose_head_chrs(void)
 void hellbiter_alloc_head_chrs(void)
 {
     HellbiterWork *w = g_scene_work;
-    Cfg09393_09393_0eb8 *p = &g_targets;
+    HeadTargets *p = &g_targets;
     void *c;
     int i;
 
     c = effect_chr_alloc_with_mgrp(0x10AF);
-    p->chrs[0] = c;
+    p->heads[0] = c;
     p->ids[0] = 0x20;
     Ch_EnClip(c, 0);
 
     c = effect_chr_alloc_with_mgrp(0x10AF);
-    p->chrs[1] = c;
+    p->heads[1] = c;
     p->ids[1] = 0x21;
     Ch_EnClip(c, 0);
 
     c = effect_chr_alloc_with_mgrp(0x10AF);
-    p->chrs[2] = c;
+    p->heads[2] = c;
     p->ids[2] = 0x22;
     Ch_EnClip(c, 0);
 

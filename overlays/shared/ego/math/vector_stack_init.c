@@ -9,9 +9,9 @@ typedef struct {
     u16 cap;            /* 0x0C */
     u16 stride;         /* 0x0E */
     EgoNode *src;        /* 0x10 */
-} ArgABC8;
+} EgoVecStkInit;
 
-void EgoVecStk_init(ArgABC8 *a)
+void EgoVecStk_init(EgoVecStkInit *a)
 {
     EgoAttachNode(&a->obj->ring.node, a->parent, &g_ego_vec_stk_class);
     a->obj->ring.capacity = a->cap;

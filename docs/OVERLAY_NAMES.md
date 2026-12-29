@@ -7,9 +7,9 @@ paths. Only the scene header for 09086 retained its original path. No unit
 was split or merged.
 
 The readability work added nine headers later, listed with the status `keep`,
-and removed three that had no user left: `effect_messages.h` of 09615,
-`ego_nodes.h` of 09431 and `shared/particle/particle_node_init.h`, whose type
-was a copy of `EgoThCst`.
+and removed four: `effect_messages.h` of 09615 and `ego_nodes.h` of 09431 had
+no user left, and in `shared/particle` the types of `particle_node_init.h` and
+`beam/energy_ray_vector_node.h` were copies of `EgoThCst` and `EgoVec`.
 
 ## Follow an old link
 
