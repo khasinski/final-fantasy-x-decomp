@@ -8,13 +8,13 @@ Dobrym przykładem są kontenery `09117` i `09201`. W całym rozpoznanym przedzi
 
 W 116 overlayach zachowały się **2323 deskryptory z 75 różnymi nazwami typów**. Wszystkie 4414 wskaźników metod trafiają w początki funkcji rozpoznane przez narzędzia projektu. Dla każdej nazwy liczba metod i nazwa powiązanego typu są spójne między kontenerami.
 
-[EgoClass](overlays/ego.h) opisuje 16-bajtową nazwę, liczbę metod pod `+0x10`, wskaźnik `base` pod `+0x14` i tablicę metod od `+0x18` na EE. Typy zachowują szerokość wskaźników platformy. [EgoNode](overlays/p6_node.h) i `EgoListItm` mają na początku wskaźnik `klass`. Przy wywołaniu metody o sygnaturze decyduje rodzina obiektu.
+[EgoClass](overlays/shared/ego.h) opisuje 16-bajtową nazwę, liczbę metod pod `+0x10`, wskaźnik `base` pod `+0x14` i tablicę metod od `+0x18` na EE. Typy zachowują szerokość wskaźników platformy. [EgoNode](overlays/shared/ego_node.h) i `EgoListItm` mają na początku wskaźnik `klass`. Przy wywołaniu metody o sygnaturze decyduje rodzina obiektu.
 
 [Tabela klas, metod i funkcji C](docs/ego-methods.tsv) zawiera 247 powiązań dla wszystkich 4414 wskaźników. Kolumna `images` wskazuje obrazy korzystające z danej implementacji. Adres w `reference_address` dotyczy obrazu z `reference_image`. Nazwy klas pochodzą z danych gry, a nazwy metod opisują zaobserwowane zachowanie. `EgoBs` nie ma metod.
 
-- W `09047` [inicjalizator grupy](overlays/group11/09047/ovl_09047_p6_32c0.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/group11/09047/ovl_09047_p6_33d8.c).
-- W tym samym kontenerze [konstruktor zadania](overlays/group11/09047/ovl_09047_task2.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/group11/09047/ovl_09047_link.c) wywołuje `run`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/group11/09047/ovl_09047_task.c) sprawdza flagi zadania i wywołuje jego funkcję.
-- W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115/ovl_09115_72d0.c). Każdy z pięciu obrazów z tą klasą ma inną implementację wizyty. W `09433` [emiter](overlays/group11/09433/ovl_09433_attached_particles.c) odczytuje pozycję stawu postaci.
+- W `09047` [inicjalizator grupy](overlays/shared/init_targets.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/shared/visit_children.c).
+- W tym samym kontenerze [konstruktor zadania](overlays/shared/init_task.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/shared/ego_task_queue.c) wywołuje `run`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/shared/ego_task.c) sprawdza flagi zadania i wywołuje jego funkcję.
+- W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115_aerospark/update_sprite_emitter.c). Każdy z pięciu obrazów z tą klasą ma inną implementację wizyty. W `09433` [emiter](overlays/group11/09433/attachment_visit.c) odczytuje pozycję stawu postaci.
 
 ### Hipoteza o hierarchii typów
 
@@ -33,7 +33,7 @@ Pole nazwane roboczo `base` zwykle wskazuje kolejny nazwany deskryptor. Jeśli i
 
 Dla efektu postaci typu 2 kod startowy działa w stanie 4. `MsEffectReady` przełącza stan na 5, `MsEffectTerminate` oczekuje stanu 5 i ustawia 6, a `MsEffectFree` wywołuje `release`. Zdarzenia typu `0x80` mają osobny stan. W obu przypadkach [MsEffectProcess](src/game/battle/ms_effect.c) najpierw uruchamia rezydentny Opus, a następnie aktywne efekty.
 
-[Główna pętla gry](src/game/main/sg_main.c) wywołuje dwie fazy z [nagłówka overlayu](include/ffx/effect_overlay.h). Faza 0 (`beforeCamera`, `+0x0C`) poprzedza obsługę kamery. Faza 1 (`drawPass`, `+0x10`) przypada na przebieg rysowania przed `op_ot_draw`. Nazwy faz powinny opisywać moment wywołania. Przykładowo [09114](overlays/group11/09114/ovl_09114_01b0f678.c) aktualizuje scenę w fazie 0, a w fazie 1 pozostawia pustą funkcję.
+[Główna pętla gry](src/game/main/sg_main.c) wywołuje dwie fazy z [nagłówka overlayu](include/ffx/effect_overlay.h). Faza 0 (`beforeCamera`, `+0x0C`) poprzedza obsługę kamery. Faza 1 (`drawPass`, `+0x10`) przypada na przebieg rysowania przed `op_ot_draw`. Nazwy faz powinny opisywać moment wywołania. Przykładowo [09114](overlays/shared/ixion_summon_wait_motion.c) aktualizuje scenę w fazie 0, a w fazie 1 pozostawia pustą funkcję.
 
 ## Sześć profili overlayów
 
@@ -41,13 +41,13 @@ Podział łączy obserwacje o sposobie wykonania, układzie nagłówka i pakowan
 
 ### 226 — zadania i podmiana funkcji w nagłówku
 
-Początkowo `+0x0C` wskazuje tę samą pustą funkcję co `+0x08`. Po sprawdzeniu gotowości zasobów i ruchu funkcja z `+0x10` zapisuje do nagłówka dwa nowe adresy. We wszystkich 226 obrazach faza 0 uruchamia grupę 1, a faza 1 kolejno grupy 0 i 2. Wszystkie prowadzą do [wspólnej pętli zadań](overlays/group11/09053/ovl_09053_task_run.c).
+Początkowo `+0x0C` wskazuje tę samą pustą funkcję co `+0x08`. Po sprawdzeniu gotowości zasobów i ruchu funkcja z `+0x10` zapisuje do nagłówka dwa nowe adresy. We wszystkich 226 obrazach faza 0 uruchamia grupę 1, a faza 1 kolejno grupy 0 i 2. Wszystkie prowadzą do [wspólnej pętli zadań](overlays/shared/effect_run_tasks.c).
 
-Widać to w [09053](overlays/group11/09053/ovl_09053_tu0.c) i [09062](overlays/shared/effect_wait_ready.c). Graf wywołań zbudowany wyłącznie z początkowych adresów pomija właściwy przebieg sceny.
+Widać to w [09053](overlays/shared/beam_runtime.c) i [09062](overlays/shared/effect_wait_ready.c). Graf wywołań zbudowany wyłącznie z początkowych adresów pomija właściwy przebieg sceny.
 
-**80 z tych 226 overlayów ma dodatkowy interpreter z 53 operacjami.** We wszystkich tablicach funkcje mają takie same przesunięcia względem pierwszej. W [09206](overlays/group11/09206/ovl_09206_a930.c) tablica zaczyna się pod `0x01B00FB0`, a w [09478](overlays/group11/09478/ovl_09478_01b0e5c0.c) pod `0x01B01110`. Granice plików C przecinają tę samą rodzinę operacji w różnych miejscach.
+**80 z tych 226 overlayów ma dodatkowy interpreter z 53 operacjami.** We wszystkich tablicach funkcje mają takie same przesunięcia względem pierwszej. W [09206](overlays/shared/script_control.c) tablica zaczyna się pod `0x01B00FB0`, a w [09478](overlays/shared/script_flow.c) pod `0x01B01110`. Granice plików C przecinają tę samą rodzinę operacji w różnych miejscach.
 
-Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną, 12 kończy wykonanie, a [24 ustawia głębię ekranu](overlays/group11/09206/ovl_09206_acf0.c). [Podstawowa pętla interpretera](overlays/group11/09206/ovl_09206_b430.c) występuje 70 razy. [Pozostałe 10 kopii](overlays/group11/09490/ovl_09490_a9c0.c) najpierw sprawdza `Sg_GetCurExecFrames`.
+Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną, 12 kończy wykonanie, a [24 ustawia głębię ekranu](overlays/shared/effect_script_camera.c). [Podstawowa pętla interpretera](overlays/shared/script_interpreter.c) występuje 70 razy. [Pozostałe 10 kopii](overlays/shared/shot_script.c) najpierw sprawdza `Sg_GetCurExecFrames`.
 
 ### 131 — rozszerzenia Opus
 
@@ -55,7 +55,7 @@ Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną,
 
 [OpusCallbacks](include/ffx/types_op.h) rozszerza wspólny nagłówek o rozmiarze `0x40`. [Interpreter](src/game/op/opus.c) używa bitu 8 instrukcji do wyboru tablicy poleceń pod `+0x7C`. [Pętla rysowania](src/game/op/opp_anim.c) używa bitu 7 selektora do wyboru tablicy pod `+0x78`.
 
-We wszystkich 131 obrazach pod `+0x58` jest wskaźnik funkcji. W [09065](overlays/group11/09065/ovl_09065_tu0.c) usuwa ona odwołania do zasobów z tabeli 8 OEF2. Pod `+0x64` zwykle znajduje się adres ośmiobajtowej funkcji. W `09168` i `09169` prowadzi on do [wiązania danych cząstek](overlays/group11/09168/ovl_09168_1298.c).
+We wszystkich 131 obrazach pod `+0x58` jest wskaźnik funkcji. W [09065](overlays/shared/opus_runtime.c) usuwa ona odwołania do zasobów z tabeli 8 OEF2. Pod `+0x64` zwykle znajduje się adres ośmiobajtowej funkcji. W `09168` i `09169` prowadzi on do [wiązania danych cząstek](overlays/shared/bind_particle_callbacks.c).
 
 Porównanie uporządkowanych sekwencji `hash_res` daje osiem grup. Największa obejmuje 117 obrazów. Normalizacja maskuje adresy wewnętrzne, więc może ukryć zmianę celu wywołania. Dla pary `09117` i `09201` identyczność kodu potwierdza dodatkowo bezpośrednie porównanie bajtów.
 
@@ -63,7 +63,7 @@ Porównanie uporządkowanych sekwencji `hash_res` daje osiem grup. Największa o
 
 Te obrazy zawierają opisane wyżej nazwane deskryptory. W opcjonalnej części nagłówka pola od `+0x20` do `+0x38` są puste, a `+0x3C` zawiera adres funkcji. Najlepszym punktem wejścia do rekonstrukcji jest `09047`, gdzie można prześledzić zarówno węzły sceny, jak i zadania.
 
-W `09047` mamy 17 deskryptorów i 32 wpisy metod. [Obie fazy](overlays/group11/09125/ovl_09125_open_1678.c) korzystają ze stanu pod `0x01B00044`. Funkcja `beforeCamera` pod `0x01B030C8` sprawdza gotowość zasobów i ruchu. Od stanu 4 funkcja `drawPass` pod `0x01B031A8` uruchamia kolejkę zadań, odwiedza transformację i dwa korzenie sceny. Zgłasza koniec efektu, kiedy kolejka jest pusta, a drugi korzeń nie ma dzieci.
+W `09047` mamy 17 deskryptorów i 32 wpisy metod. [Obie fazy](overlays/shared/ego_runtime.c) korzystają ze stanu pod `0x01B00044`. Funkcja `beforeCamera` pod `0x01B030C8` sprawdza gotowość zasobów i ruchu. Od stanu 4 funkcja `drawPass` pod `0x01B031A8` uruchamia kolejkę zadań, odwiedza transformację i dwa korzenie sceny. Zgłasza koniec efektu, kiedy kolejka jest pusta, a drugi korzeń nie ma dzieci.
 
 ### 50 — dwa dodatkowe wpisy
 
@@ -75,7 +75,7 @@ W opcjonalnej części nagłówka obsadzone są tylko `+0x20` i `+0x3C`. W 38 ob
 
 ### 21 — osobna konfiguracja PPP
 
-Każdy obraz zawiera oddzielny blok [HeapCfg](include/ffx/particle_slot.h) zaczynający się od `0x31` lub `0x32`. Offset części wynosi `0x20 + 16 * partCount`, a tabela 8 we wszystkich katalogach OEF2 jest pusta. [09227](overlays/group11/09227/ovl_09227_06d8.c) przekazuje `0x01D01550` bezpośrednio do `_pppInitData` i osobno ładuje OEF2 spod `0x01D15500`.
+Każdy obraz zawiera oddzielny blok [HeapCfg](include/ffx/particle_slot.h) zaczynający się od `0x31` lub `0x32`. Offset części wynosi `0x20 + 16 * partCount`, a tabela 8 we wszystkich katalogach OEF2 jest pusta. [09227](overlays/group11/09227_swallow/init_scene.c) przekazuje `0x01D01550` bezpośrednio do `_pppInitData` i osobno ładuje OEF2 spod `0x01D15500`.
 
 ## Granice zasobów i wyjątek 09252
 

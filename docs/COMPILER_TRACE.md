@@ -7,7 +7,7 @@ unit as usual afterwards.
 
 ```sh
 python3 -P tools/ctrace.py src/game/battle/ms_camera.c MsNearRag
-python3 -P tools/ctrace.py overlays/group11/09206/ovl_09206_a930.c effect_script_op_loop --all
+python3 -P tools/ctrace.py overlays/shared/script_control.c effect_script_op_loop --all
 ```
 
 `--all` also prints the trace of the matching version. It shows what a pin or a

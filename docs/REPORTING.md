@@ -57,7 +57,7 @@ remaining zero-filled gaps have separate fields.
   release defines and unit flags. A `#APP` inside `.ent` and `.end` assigns the
   **entire function** to `c_with_asm`. This includes emitted empty barriers
   and instructions introduced by a macro or inlined helper from
-  `include/vu0.h` or `overlays/vu0_overlay.h`. A register binding, symbol
+  `include/vu0.h` or `overlays/shared/vu0_overlay.h`. A register binding, symbol
   alias, inactive conditional branch or unused helper alone does not emit
   such a block.
 * `c` covers the other compiler functions. This designation allows intrinsics

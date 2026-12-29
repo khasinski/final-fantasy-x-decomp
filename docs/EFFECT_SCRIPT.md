@@ -11,8 +11,8 @@ function that uses it. The ATEL script that comes with most effects
 
 [tools/effect_script.py](../tools/effect_script.py) disassembles the scripts, assembles them back
 and shows when each instruction runs. The C types are in
-[effect_script.h](../overlays/effect_script.h), the operands of each instruction in
-[effect_script_commands.h](../overlays/effect_script_commands.h).
+[effect_script.h](../overlays/shared/effect_script.h), the operands of each instruction in
+[effect_script_commands.h](../overlays/shared/effect_script_commands.h).
 
 ## Use
 
@@ -125,9 +125,9 @@ The scripts found here never use loops, calls, registers as jump targets or
 The 53 handlers have the same code in all 80 images, apart from addresses.
 Only the loop around them differs.
 
-- **Plain**, 70 images: [ovl_09206_b430.c](../overlays/group11/09206/ovl_09206_b430.c).
+- **Plain**, 70 images: [script_interpreter.c](../overlays/shared/script_interpreter.c).
 - **Gated**, 10 images (09490, 09587 to 09590, 09599 to 09603):
-  [ovl_09490_a9c0.c](../overlays/group11/09490/ovl_09490_a9c0.c). It returns at
+  [shot_script.c](../overlays/shared/shot_script.c). It returns at
   once while `Sg_GetCurExecFrames()` is 0. Then the script, its waits and its
   `ON_TICK` callback all stand still.
 
@@ -137,13 +137,13 @@ tick. `ON_TICK` runs on every waiting tick, including the last one. A frame
 count above 1 does not speed the gated loop up.
 
 The gated images select their script through a
-[table](../overlays/group11/09490/ovl_09490_3a00.c) of four lists. The scene
+[table](../overlays/shared/shot_scene.c) of four lists. The scene
 uses only the first list, and the images order the table differently.
 
 ## Example: 09209
 
-[The initializer](../overlays/group11/09209/ovl_09209_01b01f50.c) starts two
-scripts, and [the scene task](../overlays/group11/09209/ovl_09209_01b02090.c)
+[The initializer](../overlays/group11/09209_diamond_dust/start_scene.c) starts two
+scripts, and [the scene task](../overlays/group11/09209_diamond_dust/script_task.c)
 runs both on every tick. The first (`0x01B00740`, 37 instructions) drives the
 scene, the second (`0x01B00A90`, 73) the camera and sound. Both stop on tick
 741, and the first decides when the scene ends. It sets register 1 to 60 and

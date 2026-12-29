@@ -13,12 +13,12 @@ See [overlay architecture](../docs/OVERLAY_ARCHITECTURE.md) for the frame callba
 - `shared/` holds reusable compilation units, headers and included fragments.
 - `wip/<reference>/`: local unfinished drafts, git-ignored and excluded from progress.
 - `resident_symbols.json`: extra names for symbols in the main ELF.
-- `*_overlay.h`: shared types and declarations.
+- `types/` holds individual type declarations.
 
 The directory number identifies the reference container. For example,
 [09237](group11/09237_bad_breath/units.json) registers
 [a callback unit](shared/finish_callbacks.c) shared by five effects.
-The [name map](../docs/OVERLAY_NAMES.md) distinguishes proposed and current paths.
+The [name map](../docs/OVERLAY_NAMES.md) links the former paths to their current names.
 Use `python3 -m tools.effect_names ovl_09224_0c48.c` to follow an old name.
 
 ## Verify
@@ -30,7 +30,7 @@ under `tools/cc/`. Each manifest records any compiler override.
 
 ```sh
 python3 overlays/verify_overlays.py --container 9227
-python3 overlays/verify_overlays.py --unit ovl_09228_particle_slot
+python3 overlays/verify_overlays.py --unit 09228_regurgitate__alloc_debris
 python3 overlays/verify_overlays.py --unit 09120_fire__init_scene
 python3 overlays/verify_overlays.py                 # all registered units
 ```
@@ -74,7 +74,7 @@ also gives deduplicated bytes per disc, separately from the resident ELF.
 See the [reporting guide](../docs/REPORTING.md) for the inputs to `make progress`.
 
 The model-bounds function shared by the resident executable and 131 overlays is C in both places
-(`func_002B7EA0` in `src/game/op/op_md.c` and the unit `group11/09044/ovl_09044_p1_bbox.c`).
+(`func_002B7EA0` in `src/game/op/op_md.c` and the unit `shared/model_bounds.c`).
 `tools/overlay_map.py --verify-handwritten` still checks overlay copies of resident `INCLUDE_HASM` functions
 listed in an optional `overlays/handwritten_aliases.json`; none are listed now. Bytes it confirms appear
 under `proven_handwritten_bytes`. The open instruction-class candidates in `policy_assembly_bytes`
