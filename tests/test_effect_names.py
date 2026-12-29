@@ -25,7 +25,7 @@ class EffectNames(unittest.TestCase):
                 self.assertIn(row["basis"], ("original", "family", "descriptive"))
                 self.assertIn(row["confidence"], ("high", "medium", "low"))
                 self.assertTrue(row["evidence"])
-        self.assertEqual(len(self.sources), 4101)
+        self.assertEqual(len(self.sources), 4109)
         self.assertEqual(len(self.effects), 586)
         pal = {line.split("|")[1].strip() for line in (names.ROOT / "docs/BATTLE_EFFECTS.md")
                .read_text().splitlines() if line.startswith("| 0")}
@@ -74,7 +74,7 @@ class EffectNames(unittest.TestCase):
             with (names.ROOT / "docs" / name).open(encoding="utf-8") as file:
                 return list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
 
-        self.assertEqual(sum(r["status"] == "removed" for r in self.sources), 234)
+        self.assertEqual(sum(r["status"] == "removed" for r in self.sources), 236)
         review = table("overlay-name-review.tsv")
         paths = {r["path"]: r["confidence"] for r in review}
         self.assertEqual(len(paths), len(review))

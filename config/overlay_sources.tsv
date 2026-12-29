@@ -75,7 +75,7 @@ overlays/ego_chr_draw.h	overlays/group11/09114_ixion_summon/ego_chr_draw.h	origi
 overlays/ego_chr_pos2.h	overlays/shared/ego/math/chr_pos2.h	original	EgoChrPos2 in PAL 09048. Defines the EgoChrPos2 node and its constructor message.	high	13	85	overlays/shared/ego_chr_pos2.h	renamed
 overlays/ego_chrs.h	overlays/shared/ego/character/chrs.h	original	EgoChrs in PAL 09245. Defines the EgoChrs node and EgoChrsInit argument block.	high	5	35	overlays/shared/ego_chrs.h	renamed
 overlays/ego_init.h	overlays/shared/ego/task_and_control_init.h	family	Initializes Ego task tags, list entries and control nodes.	high	117	837	overlays/shared/ego_init.h	renamed
-overlays/ego_look_ang.h	overlays/shared/ego/math/look_ang.h	original	EgoLookAng in PAL 09194. EgoLookAng turns its parent toward the target from an origin.	high	4	34	overlays/shared/ego_look_ang.h	renamed
+overlays/ego_look_ang.h	overlays/shared/ego/math/look_ang.h	original	EgoLookAng in PAL 09194. EgoLookAng turns its parent toward the target from an origin.	high	5	41	overlays/shared/ego_look_ang.h	renamed
 overlays/ego_mov_mat.h	overlays/shared/ego/math/mov_mat.h	original	EgoMovMat in PAL 09431. EgoMovMat can change its parent while interpolating a transform.	high	2	14	overlays/shared/ego_mov_mat.h	renamed
 overlays/ego_mtx_mul.h	overlays/shared/ego/math/mtx_mul.h	family	Provides the ego_mtx_mul matrix product.	high	11	77	overlays/shared/ego_mtx_mul.h	renamed
 overlays/ego_mul_vec.h	overlays/group11/09423_banish/ego_mul_vec.h	original	EgoMulVec in PAL 09423. EgoMulVec applies a per-component scale to another vector.	high	1	7		renamed
@@ -1790,7 +1790,7 @@ overlays/group11/09429/ovl_09429_1120.c	overlays/group11/09429_rainbow/scene.c	d
 overlays/group11/09429/ovl_09429_6148.c	overlays/group11/09429_rainbow/pool_init.c	descriptive	Defines attached_particle_pool_init.	high	1	7		renamed
 overlays/group11/09429/ovl_09429_61e0.c	overlays/group11/09429_rainbow/pool_alloc.c	descriptive	Defines attached_particle_pool_alloc.	high	1	7		renamed
 overlays/group11/09429/ovl_09429_6290.c	overlays/group11/09429_rainbow/pool_update.c	descriptive	Defines attached_particle_pool_update.	high	1	7		renamed
-overlays/group11/09431/externs.h	overlays/group11/09431_total_annihilation/ego_nodes.h	descriptive	Declares EgoShake_start, EgoThTgt_init, g_root_mat and g_ego_packet_ptr.	high	1	7	overlays/group11/09431_total_annihilation/effect_runtime.h	renamed
+overlays/group11/09431/externs.h	overlays/group11/09431_total_annihilation/ego_nodes.h	descriptive	Declares EgoShake_start, EgoThTgt_init, g_root_mat and g_ego_packet_ptr.	high	0	0	overlays/group11/09431_total_annihilation/effect_runtime.h	removed
 overlays/group11/09431/ovl_09431_01b1a198.c	overlays/group11/09431_total_annihilation/caster_motion.c	descriptive	Defines total_annihilation_caster_motion_task.	high	1	7		renamed
 overlays/group11/09431/ovl_09431_01b1a2d0.c	overlays/group11/09431_total_annihilation/caster_motion_start.c	descriptive	Defines total_annihilation_caster_motion_start.	high	1	7		renamed
 overlays/group11/09431/ovl_09431_01b1a340.c	overlays/group11/09431_total_annihilation/bolt.c	descriptive	Defines total_annihilation_bolt_task.	high	1	7		renamed
@@ -3608,7 +3608,7 @@ overlays/ovl_9617_47e8.inc.c	overlays/shared/ego/math/moving_matrix_update.inc.c
 overlays/ovl_9622_d080.inc.c	overlays/shared/ego/character/ego_character_alpha_fade.inc.c	family	EgoChrOvr_start_alpha_fade initializes alpha and sets the per-frame decrement.	medium	0	0	overlays/ego_character_alpha_fade.inc.c	removed
 overlays/ovl_9664_types.h	overlays/shared/battle/damage/multi_hit_director_state.h	descriptive	Eight weights and six 800-byte slots match the DirectorWork and MultiHitStrike layouts.	medium	0	0	overlays/multi_hit_director_state.h	removed
 overlays/ovl_globals.h	overlays/shared/battle/resident_globals.h	descriptive	Declares g_RcefMainCaster, eff_sin_t and the resident particle matrices.	high	209	1475	overlays/shared/resident_globals.h	renamed
-overlays/ovl_msg_types.h	overlays/group11/09615_mighty_guard/effect_messages.h	descriptive	Groups argument records and CtxTick with node, dirty and tick fields.	high	2	14	overlays/shared/effect_messages.h	renamed
+overlays/ovl_msg_types.h	overlays/group11/09615_mighty_guard/effect_messages.h	descriptive	Groups argument records and CtxTick with node, dirty and tick fields.	high	0	0	overlays/shared/effect_messages.h	removed
 overlays/ovl_node_init_b.inc.c	overlays/shared/ego/particle/homing_path_init.inc.c	family	EgoThCst_init attaches a particle path with origin, target, transform and timing.	high	8	56	overlays/shared/ego_homing_path_init.inc.c	renamed
 overlays/ovl_qword.h	overlays/shared/draw/packet/qword.h	descriptive	Qword views a 128-bit value as two doublewords, four words or four floats.	high	55	390	overlays/shared/qword.h	renamed
 overlays/ovl_resident.h	overlays/shared/battle/resident_api.h	descriptive	Declares the resident vector, matrix and battle helpers called from the overlays.	high	537	3844	overlays/shared/resident_api.h	renamed
@@ -4100,3 +4100,11 @@ overlays/zanmato_init_state.inc.c	overlays/group11/09478_zanmato/caster_motion_i
 overlays/zanmato_scene_start.inc.c	overlays/group11/09478_zanmato/zanmato_scene_start.inc.c	descriptive	ZANMATO_SCENE_START allocates work, schedules tasks and starts the scripts.	high	2	14	overlays/shared/zanmato_scene_start.inc.c	renamed
 overlays/zanmato_slice_targets_start.inc.c	overlays/group11/09478_zanmato/zanmato_slice_targets_start.inc.c	descriptive	zanmato_slice_targets_start splits each hit target into upper and lower halves.	high	2	14	overlays/shared/zanmato_slice_targets_start.inc.c	renamed
 overlays/zoom_blur.h	overlays/shared/draw/blur/zoom_blur.h	descriptive	Burst stores the screen blur center, color and zoom range.	high	18	132	overlays/shared/zoom_blur.h	renamed
+overlays/group11/09230_blast_punch/target_flight.h	overlays/group11/09230_blast_punch/target_flight.h	descriptive	EgoGoTgt, the point that flies from its origin to a character.	high	1	7		keep
+overlays/group11/09249_descending_angel/scene_work.h	overlays/group11/09249_descending_angel/scene_work.h	descriptive	AngelSceneWork, the work memory of the scene.	high	1	7		keep
+overlays/shared/draw/mesh_draw_request.h	overlays/shared/draw/mesh_draw_request.h	descriptive	MeshDrawRequest, OpMdDrawReq as plain words without unions.	high	2	14		keep
+overlays/shared/draw/packet/resident_packet.h	overlays/shared/draw/packet/resident_packet.h	descriptive	Macros that write a GIF packet at the packet pointer of the main program.	high	17	123		keep
+overlays/shared/ego/math/move_vector.h	overlays/shared/ego/math/move_vector.h	descriptive	EgoMoveVec, a point on the way from its start to a target.	high	3	21		keep
+overlays/shared/ego/math/spin_angle.h	overlays/shared/ego/math/spin_angle.h	descriptive	EgoSpinAng, angles with an offset that is damped on every frame.	high	2	14		keep
+overlays/shared/script/opus/arcs.h	overlays/shared/script/opus/arcs.h	descriptive	Types of the arcs that the Opus commands draw.	high	132	927		keep
+overlays/shared/target/target_set.h	overlays/shared/target/target_set.h	descriptive	P7Targets, the owner and the targets of the running effect.	high	283	2051		keep

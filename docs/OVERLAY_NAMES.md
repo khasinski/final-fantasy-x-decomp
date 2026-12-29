@@ -6,6 +6,10 @@ C files, headers and fragments at `304b702c4`. The rename changed 4,100
 paths. Only the scene header for 09086 retained its original path. No unit
 was split or merged.
 
+The readability work added eight headers later, listed with the status `keep`,
+and removed two that had no user left: `effect_messages.h` of 09615 and
+`ego_nodes.h` of 09431.
+
 ## Follow an old link
 
 Run these commands from the repository root. They need no disc image.

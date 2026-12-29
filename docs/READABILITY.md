@@ -839,3 +839,48 @@ Function templates (`*.inc.c`) took their symbols through numbered parameters,
 `SHARED_S1` and so on. Nearly all users passed the same objects. The templates
 now name these objects directly, and the few parameters that differ have a name:
 1139 definitions became 127.
+
+## Overlay batch 3 · Shared types and scene symbols
+
+From `7f1ca25f95`, 348 files. The count is of fields named after their offset.
+
+| Directory under overlays | Files | Offset field uses | Finding or constraint |
+|---|---:|---:|---|
+| families/death_magic | 3 | 16 → 0 | One type for the targets of the reaper, in place of two partial ones. |
+| group11/09086 | 8 | 1 → 1 | Matrices and camera state of the scene. |
+| group11/09114_ixion_summon | 9 | 20 → 9 | The roots, the particle heap and the vectors of the scene. |
+| group11/09194_energy_ray | 10 | 0 → 0 | The globals have their real types; about 40 casts are gone. |
+| group11/09199_thors_hammer | 4 | 15 → 2 | Fall of the targets: speed, bounces, spin and gravity. |
+| group11/09208_thors_hammer | 5 | 15 → 0 | As 09199. |
+| group11/09222_seed_cannon | 2 | 13 → 0 | Solution of the throw. |
+| group11/09230_blast_punch | 5 | 20 → 9 | One type for the flight of the fist, in place of three. |
+| group11/09245_heave | 2 | 17 → 0 | Speed, height of the impact and turn of the thrown target. |
+| group11/09306_geosgaeno_swallow | 5 | 27 → 1 | `EgoMoveVec` and `EgoSpinAng` from shared headers. |
+| group11/09307_geosgaeno_regurgitate | 2 | 2 → 0 | As 09306. |
+| group11/09319_voodoo | 2 | 12 → 9 | The clone is an entry of the common target set. |
+| group11/09437_blitz_ace | 2 | 4 → 0 | The ball and the partner are entries of the common target set. |
+| group11/09558_passado | 9 | 15 → 0 | Fog edge, palette and TEX0 of the character overlay. |
+| group11/09622_power_wave | 1 | 10 → 0 | As 09558. |
+| shared/ego/draw | 4 | 20 → 0 | As 09558. |
+| shared/ego/math | 4 | 0 → 0 | New headers for the moving vector and the spinning angle. |
+| shared/script | 12 | 46 → 2 | The runtime uses `OpusPool` and `HwRegs2008250` of the main program. |
+| Other directories | 259 | 78 → 46 | Symbol names and template parameters, see below. |
+| Total | 348 | 331 → 79 | |
+
+The manifests had 9228 entries for symbols that no source uses any more, most of
+them left from the old target list code. They are gone. Of the 295 unnamed pairs
+of container and address that were left, 116 more have a name now.
+
+Several scenes had a private view of `g_targets`; they now use `P7Targets` from
+`shared/target/target_set.h`. In the same way the Opus runtime of the overlays
+had a private view of the pool and of the test controls.
+
+Three copies of the character overlay called the palette fields blend
+parameters. The copy in 09341 shows what they are: its scene passes an entry of
+the palette table of the effect file.
+
+Templates named their parameters after the address of the first copy, such as
+`OVL_9130_F1`. The parameters that were the same everywhere are gone, the others
+say what they change. The Opus runtime took about 30 symbols as parameters; now it has
+three switches. `EgoGoTgt_init` keeps its nested blocks, because the order of the
+loads depends on them.
