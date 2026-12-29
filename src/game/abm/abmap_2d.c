@@ -27,7 +27,6 @@
 
 enum {
     ABM_GIF_BUFFER_BYTES = 0x200,
-    ABM_DMA_START = 0x100,
     ABM_RECT_DEPTH = 0xffff00,
     ABM_NOTICE_SLOT = 7,
     ABM_REPEAT_DELAY = 6,

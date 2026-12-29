@@ -4,8 +4,16 @@
  * grid, map markers, nodes, board model, links, node halos, the pulsing ring at the current character, fade,
  * character panel, rings and name labels, then the windows on top. */
 #include "common.h"
+#include "ffx/abmap_ids.h"
+#include "ffx/battle_ids.h"
+#include "ffx/gs_prim.h"
 #include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
+#include "ffx/menu_layout.h"
+#include "ffx/menu_queue.h"
 #include "ffx/menu_sound.h"
+#include "ffx/menu_work_addr.h"
+#include "ffx/op_pad.h"
 #include "ffx/dma_channel.h"
 #include "ffx/oef2_range.h"
 #include "ffx/gs_env.h"
@@ -18,6 +26,13 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
+
+/* Scroll progress counts eighths of a pixel for a row and frames for a page. */
+enum {
+    ABM_ROW_STEP = 53, ABM_ROW_END = 140, ABM_PAGE_FRAMES = 8,
+    ABM_ITEM_WIDTH = 143,
+    ABM_PACKET_OFFSET = 0x20000 /* after the model work buffer */
+};
 
 void abmap_menu_init(AbmMenuState *menus)
 {
@@ -34,19 +49,19 @@ void abmap_menu_setup_window(int slot, int x, int y, int cols, int rows, int ite
 
     w->bounds.y = y;
     w->bounds.x = x;
-    w->bounds.width = cols << 4;
+    w->bounds.width = cols * ABM_COLUMN_WIDTH;
     if (wide) {
         w->bounds.x = x + 0x20;
-        w->bounds.width = (cols << 4) + 0x20;
+        w->bounds.width = cols * ABM_COLUMN_WIDTH + 0x20;
     }
     w->start.x = w->bounds.x;
-    w->bounds.height = rows * 20;
+    w->bounds.height = rows * ABM_ROW_HEIGHT;
     w->start.y = w->bounds.y;
     w->rows = rows;
     w->start.width = w->bounds.width;
     w->columns = cols;
     w->entryCount = 0;
-    w->start.height = rows * 20;
+    w->start.height = rows * ABM_ROW_HEIGHT;
     w->selection = 0;
     w->topRow = 0;
     w->startRows = rows;
@@ -89,7 +104,7 @@ AbmMenuWindow *abmap_menu_activate_window(int slot, AbmMenuReqFn onChoice)
 
     window->visible = 1;
     window->showCursor = 1;
-    window->inputFlags = 3;
+    window->inputFlags = 1 | ABM_MENU_ALLOW_CANCEL;
     g_AbmapMenuState->activeSlot = slot;
     g_AbmapMenuState->onChoice = onChoice;
     return window;
@@ -130,6 +145,7 @@ void abmap_menu_update_windows(void)
     } while (--n != 0);
 }
 
+/* Page changes take precedence over single steps. Input is suspended while a list scrolls. */
 void AbmapPadCtrl(void)
 {
     s16 slot = g_AbmapMenuState->activeSlot;
@@ -148,9 +164,9 @@ void AbmapPadCtrl(void)
         s16 rows = w->rows;
         pad = lpamng->input.slowRepeat;
         if (count > rows) {
-            if (pad & 1) {
+            if (pad & OP_PAD_L2) {
                 if (w->topRow > 0) {
-                    PLAY_SE(0x80000001);
+                    PLAY_SE(MENU_SE_CURSOR);
                     w->previousTopRow = w->topRow;
                     w->topRow -= w->rows;
                     if (w->topRow < 0) {
@@ -161,9 +177,9 @@ void AbmapPadCtrl(void)
                     w->selection += w->topRow - w->previousTopRow;
                     return;
                 }
-            } else if (pad & 2) {
+            } else if (pad & OP_PAD_R2) {
                 if (w->topRow < count - rows) {
-                    PLAY_SE(0x80000001);
+                    PLAY_SE(MENU_SE_CURSOR);
                     w->previousTopRow = w->topRow;
                     w->topRow += w->rows;
                     if (w->topRow >= w->entryCount - (s16)w->rows) {
@@ -177,9 +193,9 @@ void AbmapPadCtrl(void)
             }
         }
     }
-    if (pad & 0x1000) {
+    if (pad & OP_PAD_UP) {
         if (w->selection > 0) {
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
         }
         w->selection--;
         if (w->selection <= 0) {
@@ -190,9 +206,9 @@ void AbmapPadCtrl(void)
             w->scrollMode = ABM_SCROLL_ROW_UP;
             w->scrollProgress = 0;
         }
-    } else if (pad & 0x4000) {
+    } else if (pad & OP_PAD_DOWN) {
         if (w->selection < w->entryCount - 1) {
-            PLAY_SE(0x80000001);
+            PLAY_SE(MENU_SE_CURSOR);
         }
         w->selection++;
         if (w->selection >= w->entryCount) {
@@ -204,31 +220,31 @@ void AbmapPadCtrl(void)
             w->topRow = w->selection - w->rows + 1;
         }
     }
-    if (lpamng->input.pressed & 0x20) {
+    if (lpamng->input.pressed & OP_PAD_CIRCLE) {
         AbmMenuEntry *sub = &w->entries[w->selection];
         if (sub->disabled == 0) {
             if (!(w->inputFlags & ABM_MENU_SILENT_CONFIRM)) {
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
             }
             w->visible = 0;
             g_AbmapMenuState->activeSlot = -1;
             g_AbmapMenuState->onChoice(w, sub, w->selection, 1);
         } else {
-            PLAY_SE(0x80000003);
+            PLAY_SE(MENU_SE_ERROR);
         }
-    } else if (lpamng->input.pressed & 0x40) {
+    } else if (lpamng->input.pressed & OP_PAD_CROSS) {
         if (w->inputFlags & (ABM_MENU_ALLOW_CANCEL | ABM_MENU_CANCEL_SELECT_SECOND)) {
             if (w->inputFlags & ABM_MENU_CANCEL_SELECT_SECOND) {
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 w->selection = 1;
             } else {
-                PLAY_SE(0x80000004);
+                PLAY_SE(MENU_SE_CANCEL);
                 w->visible = 0;
                 g_AbmapMenuState->activeSlot = -1;
                 g_AbmapMenuState->onChoice(w, &w->entries[w->selection], w->selection, 0);
             }
         } else {
-            PLAY_SE(0x80000003);
+            PLAY_SE(MENU_SE_ERROR);
         }
     }
 }
@@ -239,9 +255,10 @@ void AbmapDrawPadArrow(AbmMenuWindow *w, int top, int ofs)
     u8 *end;
 
     ofs += 12;
-    end = TOAdpShapeCursorId8Id9(start + 0x10, 0, w->bounds.x + ofs, w->bounds.y + (w->selection - top) * 20 + 8);
+    end = TOAdpShapeCursorId8Id9(start + 0x10, TO_CURSOR_HAND, w->bounds.x + ofs,
+                                 w->bounds.y + (w->selection - top) * ABM_ROW_HEIGHT + 8);
     g_pppPacketPtr = end;
-    op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
+    op_packet_add_ot_after_ppp((OpChain10 *)start, (end - start) >> 4, 1, 0);
 }
 
 void abmap_draw_rect_outline(int x0, int y0, int x1, int y1, s64 color);
@@ -280,6 +297,7 @@ int FFXGetLang(void);
 int MsGetSaveConfigEnglish(void);
 void abmap_draw_window_frame(int x0, int y0, int x1, int y1);
 
+/* Clip the outgoing and incoming rows to the same window as the selection moves. */
 void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
 {
     int x = w->bounds.x + ofs;
@@ -326,7 +344,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
 #endif
                 col = 0;
                 curX = baseX;
-                curY += 20;
+                curY += ABM_ROW_HEIGHT;
             }
         }
         break;
@@ -334,16 +352,15 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
     case ABM_SCROLL_ROW_UP: {
         int idx = top;
         AbmMenuEntry *sub = &w->entries[idx];
-        u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
-               | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
+        u64 sc = SCE_GS_SET_SCISSOR(x, x + w->bounds.width - 1, w->bounds.y, w->bounds.y + w->bounds.height - 1);
 
         abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
-        curY += (w->scrollProgress >> 3) - 20;
-        for (i = 0; i < (s16)w->rows + 1; i++, curY += 20, idx++, sub++) {
+        curY += (w->scrollProgress >> 3) - ABM_ROW_HEIGHT;
+        for (i = 0; i < (s16)w->rows + 1; i++, curY += ABM_ROW_HEIGHT, idx++, sub++) {
             w->drawEntry(w, sub, idx, baseX, curY);
         }
-        w->scrollProgress += 0x35;
-        if (w->scrollProgress >= 0x8C) {
+        w->scrollProgress += ABM_ROW_STEP;
+        if (w->scrollProgress >= ABM_ROW_END) {
             w->scrollMode = ABM_SCROLL_IDLE;
         }
         abmap_packet_add_gs_reg(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
@@ -352,16 +369,15 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
     case ABM_SCROLL_ROW_DOWN: {
         int idx = top - 1;
         AbmMenuEntry *sub = &w->entries[idx];
-        u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
-               | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
+        u64 sc = SCE_GS_SET_SCISSOR(x, x + w->bounds.width - 1, w->bounds.y, w->bounds.y + w->bounds.height - 1);
 
         abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
         curY -= (w->scrollProgress >> 3);
-        for (i = 0; i < (s16)w->rows + 1; i++, curY += 20, idx++, sub++) {
+        for (i = 0; i < (s16)w->rows + 1; i++, curY += ABM_ROW_HEIGHT, idx++, sub++) {
             w->drawEntry(w, sub, idx, baseX, curY);
         }
-        w->scrollProgress += 0x35;
-        if (w->scrollProgress >= 0x8C) {
+        w->scrollProgress += ABM_ROW_STEP;
+        if (w->scrollProgress >= ABM_ROW_END) {
             w->scrollMode = ABM_SCROLL_IDLE;
         }
         abmap_packet_add_gs_reg(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
@@ -372,23 +388,21 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         AbmMenuEntry *sub = &w->entries[idx];
         int dy;
 
-        if (++w->scrollProgress >= 8) {
+        if (++w->scrollProgress >= ABM_PAGE_FRAMES) {
             w->scrollMode = ABM_SCROLL_IDLE;
         }
-        dy = (w->scrollProgress * w->bounds.height) / 8;
+        dy = (w->scrollProgress * w->bounds.height) / ABM_PAGE_FRAMES;
         if (w->scrollMode != ABM_SCROLL_IDLE) {
-            u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
-                   | ((u64)(w->bounds.y + dy) << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
+            u64 sc = SCE_GS_SET_SCISSOR(x, x + w->bounds.width - 1, w->bounds.y + dy, w->bounds.y + w->bounds.height - 1);
 
             abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
             for (i = 0; i < total; i++, idx++, sub++) {
                 w->drawEntry(w, sub, idx, baseX, curY);
-                curY += 20;
+                curY += ABM_ROW_HEIGHT;
             }
         }
         {
-            u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
-                   | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
+            u64 sc = SCE_GS_SET_SCISSOR(x, x + w->bounds.width - 1, w->bounds.y, w->bounds.y + w->bounds.height - 1);
 
             abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
         }
@@ -397,7 +411,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         curY = w->bounds.y + dy - w->bounds.height;
         for (i = 0; i < total; i++, idx++, sub++) {
             w->drawEntry(w, sub, idx, baseX, curY);
-            curY += 20;
+            curY += ABM_ROW_HEIGHT;
         }
         abmap_packet_add_gs_reg(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
         break;
@@ -407,23 +421,21 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         AbmMenuEntry *sub = &w->entries[idx];
         int dy;
 
-        if (++w->scrollProgress >= 8) {
+        if (++w->scrollProgress >= ABM_PAGE_FRAMES) {
             w->scrollMode = ABM_SCROLL_IDLE;
         }
-        dy = w->bounds.height - (w->scrollProgress * w->bounds.height) / 8;
+        dy = w->bounds.height - (w->scrollProgress * w->bounds.height) / ABM_PAGE_FRAMES;
         if (w->scrollMode != ABM_SCROLL_IDLE) {
-            u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
-                   | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + dy - 1) << 48);
+            u64 sc = SCE_GS_SET_SCISSOR(x, x + w->bounds.width - 1, w->bounds.y, w->bounds.y + dy - 1);
 
             abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
             for (i = 0; i < total; i++, idx++, sub++) {
                 w->drawEntry(w, sub, idx, baseX, curY);
-                curY += 20;
+                curY += ABM_ROW_HEIGHT;
             }
         }
         {
-            u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
-                   | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
+            u64 sc = SCE_GS_SET_SCISSOR(x, x + w->bounds.width - 1, w->bounds.y, w->bounds.y + w->bounds.height - 1);
 
             abmap_packet_add_gs_reg(sc, GS_REG_SCISSOR_1);
         }
@@ -432,7 +444,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         curY = w->bounds.y + dy;
         for (i = 0; i < total; i++, idx++, sub++) {
             w->drawEntry(w, sub, idx, baseX, curY);
-            curY += 20;
+            curY += ABM_ROW_HEIGHT;
         }
         abmap_packet_add_gs_reg(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
         break;
@@ -444,6 +456,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
 }
 
 
+/* Draw sliding windows on both sides until their trailing edge leaves the screen. */
 void AbmapDrawPanels(void)
 {
     AbmMenuWindow *w = g_AbmapMenuState->windows;
@@ -467,12 +480,14 @@ void AbmapDrawPanels(void)
     }
     commandSlide = commandWidth;
     cursorSlide = cursorWidth;
-    itemSlide = 0x8F;
+    /* Only the animated offset is variable. Keeping the width constant
+     * avoids an extra saved register in the language-dependent layout. */
+    itemSlide = ABM_ITEM_WIDTH;
     commandWrap = (0x200 - commandSlide) - commandSlide;
     cursorWrap = (0x200 - cursorSlide) - cursorSlide;
 #else
     /* Fixed window widths let the compiler fold all three slide offsets. */
-    enum { commandSlide = 0x3F, cursorSlide = 0x5F, itemSlide = 0x8F,
+    enum { commandSlide = 0x3F, cursorSlide = 0x5F, itemSlide = ABM_ITEM_WIDTH,
            commandWidth = commandSlide, cursorWidth = cursorSlide, moveX = 0x14E, quitX = 0x15A,
            commandWrap = 0x200 - 2 * commandSlide, cursorWrap = 0x200 - 2 * cursorSlide };
 #endif
@@ -480,16 +495,16 @@ void AbmapDrawPanels(void)
         if (w->visible == 0) {
             continue;
         }
-        if (i == 7) {
+        if (i == ABM_WIN_COMMAND) {
             if (lpamng->windowSliding != 0) {
-                if (lpamng->windowSide == 0) {
+                if (lpamng->windowSide == ABM_WINDOWS_LEFT) {
                     v = (lpamng->windowSlideStep * commandSlide) / 4 + commandSlide / 5;
                 } else {
                     v = ((3 - lpamng->windowSlideStep) * commandSlide) / 4 + commandSlide / 5;
                 }
             } else {
                 v = commandWidth;
-                if (lpamng->windowSide != 0) v = 0;
+                if (lpamng->windowSide != ABM_WINDOWS_LEFT) v = 0;
             }
             if (v > 0) {
                 AbmapPadDrawList(w, v - commandWidth);
@@ -497,31 +512,31 @@ void AbmapDrawPanels(void)
             if (v < commandWidth) {
                 AbmapPadDrawList(w, commandWrap + v);
             }
-        } else if (i == 8) {
+        } else if (i == ABM_WIN_ITEMS) {
             if (lpamng->windowSliding != 0) {
-                if (lpamng->windowSide == 0) {
+                if (lpamng->windowSide == ABM_WINDOWS_LEFT) {
                     v = (lpamng->windowSlideStep * itemSlide) / 4 + itemSlide / 5;
                 } else {
                     v = ((3 - lpamng->windowSlideStep) * itemSlide) / 4 + itemSlide / 5;
                 }
             } else {
-                v = (lpamng->windowSide != 0) ? 0 : 0x8F;
+                v = (lpamng->windowSide != ABM_WINDOWS_LEFT) ? 0 : ABM_ITEM_WIDTH;
             }
             if (v > 0) {
-                AbmapPadDrawList(w, v - 0x8F);
+                AbmapPadDrawList(w, v - ABM_ITEM_WIDTH);
             }
-            if (v < 0x8F) {
-                AbmapPadDrawList(w, v + 0xE2);
+            if (v < ABM_ITEM_WIDTH) {
+                AbmapPadDrawList(w, v + (512 - 2 * ABM_ITEM_WIDTH));
             }
-        } else if (i == 6) {
+        } else if (i == ABM_WIN_CURSOR) {
             if (lpamng->windowSliding != 0) {
-                if (lpamng->windowSide == 0) {
+                if (lpamng->windowSide == ABM_WINDOWS_LEFT) {
                     v = (lpamng->windowSlideStep * cursorSlide) / 4 + cursorSlide / 5;
                 } else {
                     v = ((3 - lpamng->windowSlideStep) * cursorSlide) / 4 + cursorSlide / 5;
                 }
             } else {
-                v = (lpamng->windowSide != 0) ? 0 : cursorWidth;
+                v = (lpamng->windowSide != ABM_WINDOWS_LEFT) ? 0 : cursorWidth;
             }
             if (v > 0) {
                 AbmapPadDrawList(w, v - cursorWidth);
@@ -529,16 +544,16 @@ void AbmapDrawPanels(void)
             if (v < cursorWidth) {
                 AbmapPadDrawList(w, cursorWrap + v);
             }
-        } else if (i == 9) {
+        } else if (i == ABM_WIN_CONFIRM_MOVE) {
             v = moveX;
-            AbmapPadDrawList(w, (lpamng->windowSide != 0) ? v : 0);
-        } else if (i == 10) {
+            AbmapPadDrawList(w, (lpamng->windowSide != ABM_WINDOWS_LEFT) ? v : 0);
+        } else if (i == ABM_WIN_CONFIRM_QUIT) {
 #ifdef FFX_ABM_FIXED_TAGS
             v = 0x129;
-            AbmapPadDrawList(w, (lpamng->windowSide != 0) ? v : 0);
+            AbmapPadDrawList(w, (lpamng->windowSide != ABM_WINDOWS_LEFT) ? v : 0);
 #else
             v = 0;
-            if (lpamng->windowSide != 0) {
+            if (lpamng->windowSide != ABM_WINDOWS_LEFT) {
                 if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     v = 0x129;
                 } else {
@@ -547,9 +562,9 @@ void AbmapDrawPanels(void)
             }
             AbmapPadDrawList(w, v);
 #endif
-        } else if (i == 11) {
+        } else if (i == ABM_WIN_YES_NO) {
             v = 0x177;
-            AbmapPadDrawList(w, (lpamng->windowSide != 0) ? v : 0);
+            AbmapPadDrawList(w, (lpamng->windowSide != ABM_WINDOWS_LEFT) ? v : 0);
         } else {
             AbmapPadDrawList(w, 0);
         }
@@ -573,7 +588,7 @@ void AbmapDrawPanels(void)
 
 void AbmapSetHelpMessage(void) {
     u8 *out;
-    AbmNodeParam *t = abmap_get_node_param(lpamng->nodes[lpamng->points[7].nodeIndex].parameterId, &out);
+    AbmNodeParam *t = abmap_get_node_param(lpamng->nodes[lpamng->points[ABM_CURSOR].nodeIndex].parameterId, &out);
 
     abmap_draw_notice(abmap_get_text_by_hiragana(out, t->help.parts));
 }
@@ -604,12 +619,12 @@ typedef struct { s64 tag[2]; s64 tex0; s64 tex0Reg; AbmGsVtx v[4]; } AbmGsTexQua
 /* Waits for the GIF channel, then sends qwc quadwords from the scratchpad. */
 static inline void abmap_SendGif(void *pkt, int qwc)
 {
-    while (GIF_CHCR & 0x100) {
+    while (GIF_CHCR & ABM_DMA_START) {
     }
     DMA_STATUS = DMA_GIF_COMPLETE;
     DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(pkt);
     DMA_GIF_QWC = qwc;
-    GIF_CHCR = 0x100;
+    GIF_CHCR = ABM_DMA_START;
 }
 
 static inline void abmap_ScaleSt(AbmGsVtx *dst, float *st, u32 q)
@@ -1154,7 +1169,7 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
     w->previous[4].y += w->previous[0].y;
     cnt = n - 1;
     s = src + 1;
-    while (GIF_CHCR & 0x100) {
+    while (GIF_CHCR & ABM_DMA_START) {
     }
     for (k = 2; k != 0; ) {
         g_AbmapPacketBufIndex ^= 1;
@@ -1256,12 +1271,12 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         t2 = *(u_long128 *)&w->current[2];
         t3 = *(u_long128 *)&w->current[3];
         t4 = *(u_long128 *)&w->current[4];
-        while (GIF_CHCR & 0x100) {
+        while (GIF_CHCR & ABM_DMA_START) {
         }
         DMA_STATUS = DMA_GIF_COMPLETE;
         DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(p);
         DMA_GIF_QWC = i;
-        GIF_CHCR = 0x100;
+        GIF_CHCR = ABM_DMA_START;
         *(u_long128 *)&w->previous[0] = t0;
         *(u_long128 *)&w->previous[1] = t1;
         *(u_long128 *)&w->previous[2] = t2;
@@ -1345,7 +1360,7 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
     w->previous[6].y += w->previous[0].y;
     cnt = n - 1;
     s = src + 1;
-    while (GIF_CHCR & 0x100) {
+    while (GIF_CHCR & ABM_DMA_START) {
     }
     for (i = 2; i != 0; ) {
         g_AbmapPacketBufIndex ^= 1;
@@ -2137,7 +2152,7 @@ void abmap_draw_chr_rings_and_labels(void)
                 break;
             }
             qwc = 9;
-            while (GIF_CHCR & 0x100) {
+            while (GIF_CHCR & ABM_DMA_START) {
             }
             {
                 volatile u32 *madr = &DMA_GIF_MADR; /* volatile: DMA D2_MADR (GIF) (HW MMIO) */
@@ -2145,7 +2160,7 @@ void abmap_draw_chr_rings_and_labels(void)
                 *madr = DMA_SCRATCHPAD_ADDR(p);
             }
             DMA_GIF_QWC = qwc;
-            GIF_CHCR = 0x100;
+            GIF_CHCR = ABM_DMA_START;
         }
     }
 #endif
@@ -2179,7 +2194,6 @@ void abmap_draw_chr_rings_and_labels(void)
 extern u64 g_GsEnvScissorEntry;
 extern u8 g_AbmapChrPanelShapePrimary[];
 extern u8 g_AbmapChrPanelShapeSecondary[];
-void *TOAdpFacePlySmnSprite(void *list, int id, int x, int y, int r, int g, int b, int a);
 void abmap_draw_window_bg(int x0, int y0, int x1, int y1);
 void abmap_draw_shape(void *data, float x, float y, float z);
 void abmap_draw_value_right(int val, int x, int y, int z);
@@ -2382,12 +2396,12 @@ void AbmapDrawGridTexture(int alpha, int depth)
     w[23] = 0;
     w[27] = 0;
     qwc = 7;
-    while (GIF_CHCR & 0x100) {
+    while (GIF_CHCR & ABM_DMA_START) {
     }
     DMA_STATUS = DMA_GIF_COMPLETE;
     DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(p);
     DMA_GIF_QWC = qwc;
-    GIF_CHCR = 0x100;
+    GIF_CHCR = ABM_DMA_START;
     abmap_free_gif_buffers();
 }
 
