@@ -110,7 +110,7 @@ void opp_anm(ScriptThread *th, OpusPool *pool)
     scale = value;
     value = sub->data.draw.playback.anim.rotation;
     rot = value;
-    modes = sub->a8.drawModes;
+    modes = sub->scratch.drawModes;
     switch (modes[0]) {
     case OPP_SCALE:
         scale = sub->params[0].w;
@@ -431,8 +431,8 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
         return;
     }
-    other = opus_no_get(pool, sub, sub->a8.h);
-    value = (s16)sub->a8.operands[1];
+    other = opus_no_get(pool, sub, sub->scratch.h);
+    value = (s16)sub->scratch.operands[1];
     fifo = sub->work.fifo;
     if (value >= OPP_TRAIL_NO_GROUND) {
         value = 65536.0f;
@@ -604,7 +604,7 @@ void opp_flash(ScriptThread *th, OpusPool *pool)
     int rgba;
 
     OPP_PACK_COLOR(rgba, sub);
-    pool->packetCursor = op_flash_ot(pool->packetCursor, rgba, sub->a8.ub[0], sub->a8.ub[1]);
+    pool->packetCursor = op_flash_ot(pool->packetCursor, rgba, sub->scratch.ub[0], sub->scratch.ub[1]);
 }
 
 void op_packet_add_ot_model(OpChain10 *pkt, int qwc, int prio, int unused);
@@ -629,7 +629,7 @@ void opp_dtt(ScriptThread *th, OpusPool *pool)
     if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
         return;
     }
-    args = (const OppHazeArgs *)sub->a8.p;
+    args = (const OppHazeArgs *)sub->scratch.p;
     env = &g_GsEnvInitPacket;
     haze = (KeHazeArg *)th->scratch.bytes;
     MMI_SQ_ZERO(0, haze);
@@ -751,7 +751,7 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
     s64 paused; /* 64 bits: a 32-bit zero is stored again below */
 
     sub = th->sub;
-    list = sub->a8.animations;
+    list = sub->scratch.animations;
     th->yieldTicks = 0;
     work = list->entries;
     local = opus_local_get(th, sub);

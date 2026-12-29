@@ -696,7 +696,7 @@ u16 *ope_blur(ScriptThread *th, u16 *pc) {
     sub = th->sub;
     switch ((s16)th->flags & OPUS_MODE_MASK) {
     case 0:
-        sub->a8.h = 0;
+        sub->scratch.h = 0;
         sub->drawSelector = OPUS_BLUR_DRAW;
         pc++;
         opus_draw_on(&th->pool.slots, th->slotIndex);

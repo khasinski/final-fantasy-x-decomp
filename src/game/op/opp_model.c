@@ -27,7 +27,7 @@ enum {
 void opp_dbg(ScriptThread *thread, OpusPool *pool)
 {
     ScriptSub *sub = thread->sub;
-    s16 kind = *sub->a8.drawArgs;
+    s16 kind = *sub->scratch.drawArgs;
 
     switch (kind) {
     case OPP_DEBUG_SPLINE:
@@ -55,7 +55,7 @@ struct ScriptSub;
 void opp_dbg_draw_spl(ScriptThread *thread, OpusPool *pool)
 {
     ScriptSub *sub = thread->sub;
-    s16 id = sub->a8.drawArgs[1];
+    s16 id = sub->scratch.drawArgs[1];
     ScriptSub *source;
     OpuSplBuf *spline;
     void *loc;
@@ -123,7 +123,7 @@ typedef struct OppBlendPacket {
 void opp_dbg_draw_texture(ScriptThread *thread, OpusPool *pool)
 {
     OppTexturePacket *packet = (OppTexturePacket *)pool->packetCursor;
-    s16 *args = thread->sub->a8.drawArgs;
+    s16 *args = thread->sub->scratch.drawArgs;
     u16 *tex0 = (u16 *)((u8 *)args + args[1]);
 
     packet->header.gif.tag = SCE_GIF_SET_TAG(1, 1, 1, OPP_TEXTURE_PRIM, 0, 8);
@@ -275,7 +275,7 @@ void opp_dbg_draw_line(ScriptThread *thread, OpusPool *pool)
     ScriptSub *sub = thread->sub;
     u8 *packet = pool->packetCursor;
     OppLinePacket *line;
-    s16 *args = sub->a8.drawArgs;
+    s16 *args = sub->scratch.drawArgs;
     s16 firstId = args[1];
     s16 secondId = args[2];
     ScriptSub *first = opus_no_get(pool, sub, firstId);
@@ -304,7 +304,7 @@ void opp_dbg_draw_line_circle(ScriptThread *thread, sptr poolAddress)
 {
     OpusPool *pool = (OpusPool *)poolAddress;
     ScriptSub *sub = thread->sub;
-    s16 *args = sub->a8.drawArgs;
+    s16 *args = sub->scratch.drawArgs;
     s16 secondId = args[2];
     s16 circleId = args[3];
     ScriptSub *first;
@@ -451,7 +451,7 @@ void opp_md(ScriptThread *thread, OpusPool *pool)
     req->color.packed = sub->data.draw.color.word;
     req->uv.packed = 0;
     scale = 256.0f;
-    mode = sub->a8.drawModes;
+    mode = sub->scratch.drawModes;
     switch (mode[0]) {
     case OPP_SCALE:
         scale = sub->params[0].w;
@@ -507,7 +507,7 @@ void opp_md_point4(ScriptThread *thread, OpusPool *pool)
     void *modelMatrix = thread->modelMatrix;
     void *drawMatrix = thread->drawMatrix;
     ScriptSub *sub = thread->sub;
-    s16 *args = sub->a8.drawArgs;
+    s16 *args = sub->scratch.drawArgs;
     s16 *lights = args + 1;
     float scale = sub->params[0].w;
     OpMdDrawReq *req;
@@ -545,7 +545,7 @@ void opp_md_point4_overlay(ScriptThread *thread, OpusPool *pool)
     void *modelMatrix = thread->modelMatrix;
     void *drawMatrix = thread->drawMatrix;
     ScriptSub *sub = thread->sub;
-    OppPointOverlay *args = (OppPointOverlay *)sub->a8.drawArgs;
+    OppPointOverlay *args = (OppPointOverlay *)sub->scratch.drawArgs;
     float scale = sub->params[0].w;
     Oef2Hdr *effect = pool->resources[sub->resourceIndex].effect;
     OpMdDrawReq *req;
@@ -724,7 +724,7 @@ void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
 void opp_gline(ScriptThread *thread, OpusPool *pool)
 {
     ScriptSub *sub = thread->sub;
-    ScriptSub *other = opus_no_get(pool, sub, sub->a8.h);
+    ScriptSub *other = opus_no_get(pool, sub, sub->scratch.h);
     u8 *packet = pool->packetCursor;
     OppLinePacket *line;
     void *loc = opus_local_get(thread, sub);
@@ -774,7 +774,7 @@ void opp_mdc(ScriptThread *thread, OpusPool *drawPool) {
     draw->baseLevel = 0x80;
     draw->lightLevel = 0;
 #endif
-    model = opps_mdc_init(draw, thread, pool, sub, sub->a8.h);
+    model = opps_mdc_init(draw, thread, pool, sub, sub->scratch.h);
 #ifndef FFX_OP_PRE_US
     draw->baseLevel = 0x80;
     draw->lightLevel = 0;
@@ -789,7 +789,7 @@ void opp_mdc_parallel4(ScriptThread *thread, OpusPool *pool)
     void *drawMatrix = thread->drawMatrix;
     OpMdDrawReq *request = &thread->scratch.draw;
     ScriptSub *sub = thread->sub;
-    s16 *args = sub->a8.drawArgs;
+    s16 *args = sub->scratch.drawArgs;
     MdcHdr *model;
 
     MMI_COPY_VEC_V0_MEM(thread->result.values[0], &sub->params[0]);
@@ -809,7 +809,7 @@ void opp_mdc_point4(ScriptThread *thread, OpusPool *pool)
     void *drawMatrix = thread->drawMatrix;
     OpMdDrawReq *request = &thread->scratch.draw;
     ScriptSub *sub = thread->sub;
-    s16 *args = sub->a8.drawArgs;
+    s16 *args = sub->scratch.drawArgs;
     MdcHdr *model;
 
     MMI_COPY_VEC_V0_MEM(thread->result.values[0], &sub->params[0]);
@@ -932,7 +932,7 @@ void opp_weapon_shadow(ScriptThread *thread, OpusPool *pool)
 
     OPP_FTOI0_INPLACE(value);
     pool->packetCursor = weaponShadowDraw(sub->work.trail, value, packet, sub->data.shadow.color,
-                                    sub->a8.trailColor, sub->data.shadow.alphaMode);
+                                    sub->scratch.trailColor, sub->data.shadow.alphaMode);
 }
 
 /* Draw function 11, empty here (see opu_et_ovl) */

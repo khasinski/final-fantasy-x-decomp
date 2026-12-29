@@ -4,6 +4,7 @@
  * length), and pushes them out of the body's collision shapes. Extra passes settle the cloth when the character jumps
  * to another place; their number depends on the character. It also holds the global and per-character wind. */
 #include "common.h"
+#include "ffx/ee_regs.h"
 #include "vu0.h"
 #include "ffx/vu0_lib.h"
 #include "ffx/chr_cmd.h"
@@ -30,7 +31,7 @@ float sqrtf(float x);
 
 void Sg_ClothRodMaxPin(ClothSpring *c, int n, ClothVec4 *verts)
 {
-    ClothVec4 *sp = (ClothVec4 *)0x70000000;
+    ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
         ClothVec4 *v0 = &verts[c->h0];
@@ -49,7 +50,7 @@ void Sg_ClothRodMaxPin(ClothSpring *c, int n, ClothVec4 *verts)
 
 void Sg_ClothRodMax(ClothSpring *c, int n, ClothVec4 *verts)
 {
-    ClothVec4 *sp = (ClothVec4 *)0x70000000;
+    ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
         ClothVec4 *v0 = &verts[c->h0];
@@ -69,7 +70,7 @@ void Sg_ClothRodMax(ClothSpring *c, int n, ClothVec4 *verts)
 
 void Sg_ClothRodMinPin(ClothSpring *c, int n, ClothVec4 *verts)
 {
-    ClothVec4 *sp = (ClothVec4 *)0x70000000;
+    ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
         ClothVec4 *v0 = &verts[c->h0];
@@ -88,7 +89,7 @@ void Sg_ClothRodMinPin(ClothSpring *c, int n, ClothVec4 *verts)
 
 void Sg_ClothRodMin(ClothSpring *c, int n, ClothVec4 *verts)
 {
-    ClothVec4 *sp = (ClothVec4 *)0x70000000;
+    ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
         ClothVec4 *v0 = &verts[c->h0];
@@ -108,7 +109,7 @@ void Sg_ClothRodMin(ClothSpring *c, int n, ClothVec4 *verts)
 
 void Sg_ClothRodFixPin(ClothSpring *c, int n, ClothVec4 *verts)
 {
-    ClothVec4 *sp = (ClothVec4 *)0x70000000;
+    ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
         ClothVec4 *v0 = &verts[c->h0];
@@ -126,7 +127,7 @@ void Sg_ClothRodFixPin(ClothSpring *c, int n, ClothVec4 *verts)
 
 void Sg_ClothRodFix(ClothSpring *c, int n, ClothVec4 *verts)
 {
-    ClothVec4 *sp = (ClothVec4 *)0x70000000;
+    ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
         ClothVec4 *v0 = &verts[c->h0];
@@ -443,7 +444,7 @@ void Sg_CreateVectorFromHV(void *out, float a, float b);
 void sceVu0TransposeMatrix(void *a, void *b);
 
 #define CF(off, T) (*(T *)((u8 *)chr + (off)))
-#define SPR ((ClothVec4 *)0x70000000)
+#define SPR ((ClothVec4 *)EE_SCRATCHPAD)
 #define BONE(n) ((u8 *)CF(0x320, u8 *) + (n) * 0x140 + 0x90)
 
 /* DEBT(TYPE): non-void (no value is produced): v0 stays live at the exit, which keeps the first flag test out of the delay slot */
@@ -477,7 +478,7 @@ int Sg_ClothStep(Chr *chr)
     ClothCol *col;
     ClothVec4 *cw;
     ClothVert *v;
-    ClothVec4 *spr = (ClothVec4 *)0x70000000;
+    ClothVec4 *spr = (ClothVec4 *)EE_SCRATCHPAD;
 
     if (!((s32)(((s64)chr->flags.raw << 11) >> 32) & 1)) {
         NO_RESULT;

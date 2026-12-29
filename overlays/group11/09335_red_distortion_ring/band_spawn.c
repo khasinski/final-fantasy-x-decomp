@@ -49,8 +49,8 @@ u8 *opus_cmd_md_band_spawn_nofog(ScriptThread *ctx, u8 *cmd)
         {
             u32 color = obj->data.shadow.color;
             work->specular = 0;
-            sub->a8.operands[0] = 0;
-            sub->a8.operands[1] = 0;
+            sub->scratch.operands[0] = 0;
+            sub->scratch.operands[1] = 0;
             work->color.packed = color;
         }
         tmp = opus_local_get(ctx, sub);
@@ -66,8 +66,8 @@ u8 *opus_cmd_md_band_spawn_nofog(ScriptThread *ctx, u8 *cmd)
             op_mul_m(m0, p80, ent->mat);
             ret = (u16)opus_md_draw_band_nofog(ent->pkt, work, sub, obj);
             if (ret != 0) {
-                sub->a8.operands[0] = ret;
-                sub->a8.operands[1] = i;
+                sub->scratch.operands[0] = ret;
+                sub->scratch.operands[1] = i;
             }
         }
         cmd += 14;
@@ -77,7 +77,7 @@ u8 *opus_cmd_md_band_spawn_nofog(ScriptThread *ctx, u8 *cmd)
         if (ctx->updatesPaused != 0) {
             return cmd + 6;
         }
-        if (sub->a8.operands[0] != 0) {
+        if (sub->scratch.operands[0] != 0) {
             obj = opus_osu_set((struct T6_BlkPool *)p300, sub, cmd + *(s16 *)(cmd + 2), 1);
             if (obj != 0) {
                 u32 idx;
@@ -85,11 +85,11 @@ u8 *opus_cmd_md_band_spawn_nofog(ScriptThread *ctx, u8 *cmd)
                 u8 *vert;
 
                 list = op_oef2_a_get(p0, OEF2_TABLE_MODELS, *(s16 *)(cmd + 4));
-                idx = sub->a8.operands[1];
+                idx = sub->scratch.operands[1];
                 ent = list->entries;
                 ent += idx;
                 data = opus_hd_ptr_get(list, idx);
-                vert = data + *(u32 *)(data + 8) + (sub->a8.operands[0] << 4);
+                vert = data + *(u32 *)(data + 8) + (sub->scratch.operands[0] << 4);
 
                 opus_rt_m_chara(ctx, sub->characterId, 256.0f, sub->params, sub->pos, ctx->inBattle);
                 op_mul_m(ctx, ctx, ent->mat);

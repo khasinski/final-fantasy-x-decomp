@@ -149,7 +149,7 @@ typedef struct ScriptSub {
         s16 h;
         s8 b;
         u8 ub[4];               /* two 3-bit fields stored by ope_md */
-    } a8;                       /* 0xA8: scratch word, accessed at several widths */
+    } scratch;                  /* 0xA8, accessed at several widths */
     u16 *pAC;                   /* jump target saved by opu_et_ovl */
     OpusSlotFlags flags;
     union {

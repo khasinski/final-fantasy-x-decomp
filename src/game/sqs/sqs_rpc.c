@@ -307,12 +307,12 @@ int SqsDataSendingCompleted(int wait)
     return sending;
 }
 
-void (*SqsSetStandbyEndFunc(void (*a0)(int), int a1))(int)
+void (*SqsSetStandbyEndFunc(void (*func)(int), int arg))(int)
 {
     void (*old)(int) = g_SqsStandbyEndFunc;
 
-    g_SqsStandbyEndFunc = a0;
-    g_SqsStandbyEndFuncArg = a1;
+    g_SqsStandbyEndFunc = func;
+    g_SqsStandbyEndFuncArg = arg;
     return old;
 }
 

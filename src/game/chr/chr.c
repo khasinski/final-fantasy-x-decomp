@@ -5,6 +5,7 @@
  * file also sets up character drawing at boot and resets it when an event is loaded or removed. */
 #include "ffx/source_lines.h"
 #include "common.h"
+#include "ffx/ee_regs.h"
 #include "ffx/chr_shade.h"
 #include "vu0.h"
 #include "ffx/chr_cmd.h"
@@ -1578,8 +1579,8 @@ s32 Sg_PacketGetSize(void)
 void Sg_InitAll(void)
 {
     Sg_LoadVramResource();
-    *(volatile u32 *)0x10000010 = 0x83; /* EE timer 0 mode register */
-    *(volatile u32 *)0x10000810 = 0x83; /* EE timer 1 mode register */
+    EE_T0_MODE = EE_TIMER_COUNT_HBLANK;
+    EE_T1_MODE = EE_TIMER_COUNT_HBLANK;
     g_SgPacketPtr = (void *)0x1F00000;
     if (ffx_debugmode) {
         func_2026AC0();

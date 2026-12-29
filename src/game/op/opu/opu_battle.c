@@ -611,7 +611,7 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
         int afterimage = op_et_weapon_afterimage((Chr *)owu_chr_hd[sub->characterId], 0, 0, 0, 0, 0, 0);
         pool = &th->pool;
         {
-            int *afterimageId = &sub->a8.afterimageId;
+            int *afterimageId = &sub->scratch.afterimageId;
             *afterimageId = afterimage;
         }
         if (pool->slots.owner == g_OpusPools[OP_POOL_RESIDENT]) {
@@ -624,7 +624,7 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
         break;
     }
     case 3:
-        op_et_weapon_afterimage_fade(sub->a8.afterimageId);
+        op_et_weapon_afterimage_fade(sub->scratch.afterimageId);
         pc += 1;
         break;
     case 4:
@@ -1094,7 +1094,7 @@ u16 *opu_et_ovl(ScriptThread *th, u16 *pc)
     case 0:
         break;
     case 0x1000:
-        sub->a8.h = operand;
+        sub->scratch.h = operand;
         sub->pAC = target;
         sub->drawSelector = OPU_OVERLAY_DRAW;
         opus_draw_on(&th->pool.slots, th->slotIndex);

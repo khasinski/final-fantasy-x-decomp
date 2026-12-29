@@ -216,9 +216,9 @@ void yiAnimSys_ClearEntries(YiRenderWork *t) {
 u32 yiGetFCount(void);
 u32 yiGetVCount(void);
 
-int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
+int yiKeyFrame_attachDObj(void *render, int id, int animIdx, int loop)
 {
-    YiRenderWork *s = arg0;
+    YiRenderWork *s = render;
     int i;
     u32 t;
     int key;
@@ -279,9 +279,9 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
     NO_RESULT;
 }
 
-int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
+int yiAnim_StartGroupAnim(void *render, int grpIdx, int animIdx, int loop)
 {
-    YiRenderWork *s = arg0;
+    YiRenderWork *s = render;
     u32 t;
     int i;
 
@@ -320,9 +320,9 @@ int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
     NO_RESULT;
 }
 
-int yiKeyFrame_attachChrDObj(void *arg0, int id, sptr a, int b)
+int yiKeyFrame_attachChrDObj(void *render, int id, sptr a, int b)
 {
-    YiRenderWork *s = arg0;
+    YiRenderWork *s = render;
     u32 t;
     int i;
 
@@ -508,9 +508,9 @@ void yiKeyFrame_main(YiRenderWork *s, YiAnimEnt *e, u32 t)
 }
 
 
-void yiAnim_UpdateAll(void *arg0)
+void yiAnim_UpdateAll(void *render)
 {
-    YiRenderWork *s = arg0;
+    YiRenderWork *s = render;
     Blk64 m0;
     float m40[16];
     Blk64 m80;

@@ -1384,7 +1384,7 @@ u16 *opu_etc(ScriptThread *th, u16 *pc) {
 
     switch (((s16)th->flags & 0xF000) >> 12) {
     case 0:
-        OPUS_BYTES_AT(sub, offset)[offsetof(ScriptSub, a8)] = value;
+        OPUS_BYTES_AT(sub, offset)[offsetof(ScriptSub, scratch)] = value;
         pc += 3;
         break;
     case 1:
@@ -1572,7 +1572,7 @@ u16 *ope_dbg_draw(ScriptThread *th, u16 *pc)
     ScriptSub *sub = th->sub;
     s16 extra = pc[1];
 
-    sub->a8.p = pc + 2;
+    sub->scratch.p = pc + 2;
     sub->drawSelector = 8;
     opus_draw_on(&th->pool.slots, th->slotIndex);
     return pc + 3 + extra;

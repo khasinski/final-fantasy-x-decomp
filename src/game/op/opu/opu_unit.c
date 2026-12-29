@@ -510,7 +510,7 @@ u16 *ope_anm(ScriptThread *th, u16 *pc)
     sub->data.draw.playback.anim.rotation = 0;
     sub->data.draw.params.word = 0;
     {
-        u8 *modes = sub->a8.ub;
+        u8 *modes = sub->scratch.ub;
         modes[0] = ((s16)th->flags & 0xE000) >> 13;
         modes[1] = (th->flags & 0xE00) >> 9;
         modes[2] = *(u8 *)&th->flags - 0x24; /* the opcode: one command without and one with rotation by params[0] */
@@ -595,7 +595,7 @@ u16 *ope_flash(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
-    sub->a8.operands[0] = pc[1];
+    sub->scratch.operands[0] = pc[1];
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
         sub->drawSelector = 4;
@@ -703,8 +703,8 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
             *(u_long128 *)cursor = *(u_long128 *)sub->pos;
             cursor += sizeof(u_long128);
         }
-        sub->a8.operands[0] = pc[3];
-        sub->a8.operands[1] = pc[4];
+        sub->scratch.operands[0] = pc[3];
+        sub->scratch.operands[1] = pc[4];
 #if !(defined(FFX_TARGET_JP) || defined(FFX_TARGET_OPM) || defined(FFX_TARGET_EUDEMO) || defined(FFX_TARGET_EUBETA))
         if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
             sub->flags.events |= 1;
@@ -743,7 +743,7 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
         list->drawParams.half[0] = sub->data.draw.params.half[0];
         list->drawParams.half[1] = sub->data.draw.params.half[1];
         list->color.word = sub->data.draw.color.word;
-        sub->a8.animations = list;
+        sub->scratch.animations = list;
         while (count != 0) {
             entry->pc = 0;
             count--;
@@ -765,7 +765,7 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
                 uptr value;
                 u_long128 lanes;
 
-                list = sub->a8.animations;
+                list = sub->scratch.animations;
                 cursor = list->writeCursor;
                 capacity = list->count;
                 nextCursor = cursor + 1;

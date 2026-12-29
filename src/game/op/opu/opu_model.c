@@ -252,8 +252,8 @@ u16 *ope_md(ScriptThread *th, u16 *pc)
     sub->data.draw.flags = 0x80;
     sub->data.draw.mode.drawId = 0x48;
 
-    sub->a8.ub[0] = ((s16)th->flags & 0xE000) >> 13;
-    sub->a8.ub[1] = ((u32)th->flags & 0xE00) >> 9;
+    sub->scratch.ub[0] = ((s16)th->flags & 0xE000) >> 13;
+    sub->scratch.ub[1] = ((u32)th->flags & 0xE00) >> 9;
 
     opus_draw_on(&th->pool.slots, th->slotIndex);
     return pc + 2;
@@ -357,8 +357,8 @@ u16 *ope_draw(ScriptThread *th, u16 *pc)
     case 0x0000:
         selector = pc[1];
         sub->drawSelector = selector;
-        sub->a8.operands[0] = pc[2];
-        sub->a8.operands[1] = pc[3];
+        sub->scratch.operands[0] = pc[2];
+        sub->scratch.operands[1] = pc[3];
         pc += 4;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
@@ -369,7 +369,7 @@ u16 *ope_draw(ScriptThread *th, u16 *pc)
     case 0x2000:
         selector = pc[1];
         sub->drawSelector = selector;
-        sub->a8.p = pc + 3;
+        sub->scratch.p = pc + 3;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         pc = (u16 *)((u8 *)pc + (u16)((s16)pc[2] * 2) + 6);
         break;
@@ -1149,7 +1149,7 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
             op_mdc_all_make_delhide((MdcHdr *)MDC_BREAK_MODEL, chr, 0, pool->slots.workBuffer);
             op_mdc_mem_transfer_cue_free(chr);
             params = (MdcBreakParams *)((u8 *)pc + (s16)pc[1]);
-            sub->a8.breakWork = work;
+            sub->scratch.breakWork = work;
             opus_rt_m_chara(th, sub->characterId, sub->params[0].w, sub->params[0].xyz, sub->pos, th->inBattle);
             pc += 2;
             opus_get_bone_vertex(center, chr, 0x8010);
@@ -1157,7 +1157,7 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x1000:
-        work = sub->a8.breakWork;
+        work = sub->scratch.breakWork;
         Ch_TextureLoadImage(chr, -1);
         pc += 1;
         Ch_TextureLoadClut(chr, -1);
@@ -1169,7 +1169,7 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
         opu_code_name_print(th, pc);
         Ch_TextureSetImageBase(chr, -1, -1);
         Ch_TextureSetClutBase(chr, -1, -1);
-        i = sub->a8.w;
+        i = sub->scratch.w;
         i = (i - MDC_BREAK_BASE) / MDC_BREAK_STRIDE;
         bit = 1;
         while (i > 0) {

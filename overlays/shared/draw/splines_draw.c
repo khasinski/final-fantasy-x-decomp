@@ -30,7 +30,7 @@ void opus_draw_spline_shapes(ScriptThread *th, OpusPool *pool)
     u8 *packet;
 
     node = th->sub;
-    args = node->a8.drawArgs;
+    args = node->scratch.drawArgs;
     if (args[0] != 0) {
         node2 = opus_no_get(pool, node, args[0]);
     } else {
