@@ -180,8 +180,8 @@ int MsGetSaveItemNum(int id) {
     return r;
 }
 
-void MsSetUseItem(int vArg) {
-    s16 v = vArg;
+void MsSetUseItem(int item) {
+    s16 v = item;
     g_BtlPendingUseItem = v;
 }
 
@@ -227,8 +227,8 @@ SaveEquipment *MsGetSaveWeapon(int id, u8 **name_out) {
     return p;
 }
 
-void MsEquipSaveWeapon(int arg, int which, int id) {
-    u8 slot = arg;
+void MsEquipSaveWeapon(int character, int which, int id) {
+    u8 slot = character;
     PartySlot *p = &g_SavePartySlots[slot];
     u8 old;
     id &= BTL_ROW_MASK;
@@ -238,11 +238,11 @@ void MsEquipSaveWeapon(int arg, int which, int id) {
     if (which == 0) p->weapon = id; else p->armor = id;
 }
 
-u8 *MsGetSaveWeaponName(int a) {
-    int k = MsGetSaveConfigHiragana();
-    SaveEquipment *p = MsGetSaveWeapon(a, 0);
+u8 *MsGetSaveWeaponName(int id) {
+    int hiragana = MsGetSaveConfigHiragana();
+    SaveEquipment *p = MsGetSaveWeapon(id, 0);
     if (p != 0) {
-        return MsWeaponName(p->nameId, p->owner, k, 0);
+        return MsWeaponName(p->nameId, p->owner, hiragana, 0);
     }
     return 0;
 }
@@ -445,26 +445,27 @@ int MsAddEquipment(SaveEquipment *src) {
     return 0;
 }
 
-int MsCalcLevelFromAP(int a, int b) {
-    int i = 0;
-    while (MsCalcLevelAP(a, i + 1) <= b) {
-        i++;
+int MsCalcLevelFromAP(int player, int ap) {
+    int level = 0;
+    while (MsCalcLevelAP(player, level + 1) <= ap) {
+        level++;
     }
-    return i;
+    return level;
 }
 
-int MsCalcLevelAP(int a, int x) {
-    BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
-    int sq = x * x;
-    return (x * e->apCubic + e->apQuadratic) * sq - e->apLinear;
+int MsCalcLevelAP(int player, int level) {
+    BattlePlayerData *e = MsGetExcelData(player, g_MsPlayerDataTable, 0);
+    int sq = level * level;
+    return (level * e->apCubic + e->apQuadratic) * sq - e->apLinear;
 }
 
-int func_001C06D0(int a) {
-    MsGetExcelData(a, g_MsPlayerDataTable, 0);
+/* Both stubs fetch the player row but ignore it. No callers distinguish them. */
+int func_001C06D0(int player) {
+    MsGetExcelData(player, g_MsPlayerDataTable, 0);
     return 100;
 }
 
-int func_001C06F8(int a) {
-    MsGetExcelData(a, g_MsPlayerDataTable, 0);
+int func_001C06F8(int player) {
+    MsGetExcelData(player, g_MsPlayerDataTable, 0);
     return 100;
 }
