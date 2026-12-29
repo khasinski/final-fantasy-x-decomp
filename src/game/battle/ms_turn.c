@@ -610,6 +610,13 @@ void MsBattleSpecialCameraFree(void)
     }
 }
 
+enum {
+    SEA_TILT = 1,
+    SEA_ATTACHMENT_14 = 2,
+    SEA_ATTACHMENT_5 = 3,
+    SPECIAL_WORK_SIZE = 0x870 /* includes tail space beyond the known fields */
+};
+
 void MsBattleSpecialInit(int mode)
 {
     BattleSpecialWork *p;
@@ -617,10 +624,10 @@ void MsBattleSpecialInit(int mode)
 
     g_BtlSpecialMem = 0;
     switch (mode) {
-    case 1:
+    case SEA_TILT:
         func_0019D0B0();
         func_0019D0B8();
-        p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
+        p = user_malloc(SPECIAL_WORK_SIZE, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->rollVelocity = 0.002f;
         p->up = 0;
@@ -646,14 +653,14 @@ void MsBattleSpecialInit(int mode)
             yiDisposeAnimDObj(i + 0x1C, -1);
         }
         break;
-    case 2:
-        p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
+    case SEA_ATTACHMENT_14:
+        p = user_malloc(SPECIAL_WORK_SIZE, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->up = 0;
         p->height = 0;
         break;
-    case 3:
-        p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
+    case SEA_ATTACHMENT_5:
+        p = user_malloc(SPECIAL_WORK_SIZE, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->up = 0;
         p->height = 0;
@@ -667,19 +674,19 @@ void MsBattleSpecialInit(int mode)
 
 void MsBattleSpecialFree(void) {
     switch (btl.specialKind) {
-    case 1:
+    case SEA_TILT:
         MsScreenResetShake(0);
         MsSetNormalUpVector(g_BtlSpecialMem->up);
         user_free(g_BtlSpecialMem, 5);
         g_BtlSpecialMem = 0;
         break;
-    case 2:
+    case SEA_ATTACHMENT_14:
         Yn_SeaResetMatrix();
         MsSetNormalUpVector(g_BtlSpecialMem->up);
         user_free(g_BtlSpecialMem, 5);
         g_BtlSpecialMem = 0;
         break;
-    case 3:
+    case SEA_ATTACHMENT_5:
         Yn_SeaResetMatrix();
         MsSetNormalUpVector(g_BtlSpecialMem->up);
         user_free(g_BtlSpecialMem, 5);
@@ -707,8 +714,8 @@ void MsBattleSpecial(void)
     float yawDelta;
 
     switch (g_BtlSpecialKind) {
-    case 1:
-        ch = MsGetChrHandle(0x17);
+    case SEA_TILT:
+        ch = MsGetChrHandle(BTL_MON_TOP + 3);
         handle = Yn_PSimGetHandle(0);
         ang = 1.569738f;
         if (ch != 0) {
@@ -854,17 +861,17 @@ void MsBattleSpecial(void)
         yiSetRotTransDObj(0x1A, rot, tr);
         MsSpecialChrMatrix(SP->seaAngle, 0.0f);
         break;
-    case 2:
-        MsGetChr(0x14);
-        ch = MsGetChrHandle(0x14);
+    case SEA_ATTACHMENT_14:
+        MsGetChr(BTL_MON_TOP);
+        ch = MsGetChrHandle(BTL_MON_TOP);
         if (ch != 0) {
             MsSpecialSeaMatrix(ch, 0xE, g_BtlSpecialMem);
         }
         Yn_SeaSetUvSpd(0.0f, 6.0f);
         break;
-    case 3:
-        MsGetChr(0x14);
-        ch = MsGetChrHandle(0x14);
+    case SEA_ATTACHMENT_5:
+        MsGetChr(BTL_MON_TOP);
+        ch = MsGetChrHandle(BTL_MON_TOP);
         if (ch != 0) {
             MsSpecialSeaMatrix(ch, 5, g_BtlSpecialMem);
         }
@@ -891,7 +898,7 @@ void MsSpecialChrMatrix(float *rot, float unused)
     int i;
 
     if (g_BtlSpecialMem != 0) {
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             BtlChr *c = MsGetChr(i);
             Chr *ch = c->chr;
             float *m;
@@ -926,7 +933,7 @@ void MsTransSpPos(int inverse, float *pos) {
     float mat[16];
 
     switch (g_BtlSpecialKind) {
-    case 1:
+    case SEA_TILT:
         sceVu0UnitMatrix(mat);
         pos[1] -= g_BtlSpecialMem->height;
         if (inverse != 0) {
@@ -938,8 +945,8 @@ void MsTransSpPos(int inverse, float *pos) {
         }
         MsApplyMatrix(pos, mat, pos);
         break;
-    case 2:
-    case 3:
+    case SEA_ATTACHMENT_14:
+    case SEA_ATTACHMENT_5:
         g_BtlSpecialMem->seaMatrix[12] = 0.0f;
         g_BtlSpecialMem->seaMatrix[13] = 0.0f;
         g_BtlSpecialMem->seaMatrix[14] = 0.0f;
@@ -971,7 +978,7 @@ int MsCheckChrHitMotionAll(void)
     int i;
     BtlChr *c;
 
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         c = MsGetChr(i);
         if (c->participation.bytes.active != 0 && c->hitTerminateFlag != 0 && c->params.statusTurns[BTL_REGEN] != 0) {
             return -1;
@@ -1018,7 +1025,7 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
         u8 *st;
         BattleStatusEffect *e;
 
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             BtlChr *d = MsGetChr(i);
             if (d->params.statusTurns[BTL_REGEN] != 0 && d->participation.bytes.active != 0 && d->params.currentHp > 0 && (d->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
                 int val = ((u32)(d->params.maxHp * d->params.regenCounter) >> 8) + 100;
@@ -1029,18 +1036,19 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
                     d->captureOnDeath = 0;
                     if ((d->params.statusFlags >> BTL_ST_ZOMBIE) & 1) {
                         d->actionSourceId = i;
-                        MsSubHP(i, d, val, val, 0, 1, BTL_REGEN_DAMAGE_FLAG(d) != 0 ? 0x81 : 1);
+                        MsSubHP(i, d, val, val, 0, 1, BTL_REGEN_DAMAGE_FLAG(d) != 0 ?
+                                BTL_NUMBER_CLAMP | BTL_NUMBER_WAIT_DAMAGE : BTL_NUMBER_WAIT_DAMAGE);
                         MsSetChrWeak(i, -1);
                         MsCheckAutoStatus(i, d);
                         if (MsDamageCheckDeath(i, i, 0, 1) == 0) {
-                            MsDamageSetMotion(i, 8, 1);
+                            MsDamageSetMotion(i, BTL_REACT_STATUS_DAMAGE, 1);
                         }
                     } else {
-                        MsSubHP(i, d, -val, -val, 0, 1, 3);
+                        MsSubHP(i, d, -val, -val, 0, 1, BTL_NUMBER_NO_WAIT);
                         MsSetChrWeak(i, -1);
                         MsCheckAutoStatus(i, d);
                         if (MsCheckSetMotion(d, 2) != 0) {
-                            MsDamageSetMotion(i, 2, 1);
+                            MsDamageSetMotion(i, BTL_REACT_RECOVER, 1);
                         }
                     }
                 }
@@ -1051,7 +1059,7 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
         e = g_BtlEffectTables.timed;
         for (i = 0; i < BTL_TIMED_COUNT; i++, e++) {
             u8 v = st[i];
-            if ((u32)(v - 1) < 0xFD && (e->flags & BTL_TICK_ROUND)) {
+            if ((u32)(v - 1) < BTL_STATUS_TURNS_MAX && (e->flags & BTL_TICK_ROUND)) {
                 st[i] = v - 1;
                 if (e->flags & BTL_UPDATE_ROUND_EFFECT) {
                     MsStatusEffect(id, c, e, v - 1, c->statusEffects);
@@ -1061,22 +1069,22 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
     }
 
     if (((c->params.statusFlags2 >> BTL_ST2_DEFEND) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_DEFEND) & 1)) {
-        c->params.statusFlags2 &= ~0x800;
+        c->params.statusFlags2 &= ~(1 << BTL_ST2_DEFEND);
         MsStatusEndMotion(id, c);
     }
     if (((c->params.statusFlags2 >> BTL_ST2_GUARD) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_GUARD) & 1)) {
-        c->params.statusFlags2 &= ~0x1000;
+        c->params.statusFlags2 &= ~(1 << BTL_ST2_GUARD);
     }
     if (((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_SENTINEL) & 1)) {
-        c->params.statusFlags2 &= ~0x2000;
+        c->params.statusFlags2 &= ~(1 << BTL_ST2_SENTINEL);
         MsStatusEndMotion(id, c);
     }
     if (((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_SHIELD) & 1)) {
-        c->params.statusFlags2 &= ~0x40;
+        c->params.statusFlags2 &= ~(1 << BTL_ST2_SHIELD);
         MsStatusEndMotion(id, c);
     }
     if (((c->params.statusFlags2 >> BTL_ST2_BOOST) & 1) && !((c->params.autoStatus.flags2 >> BTL_ST2_BOOST) & 1)) {
-        c->params.statusFlags2 &= ~0x80;
+        c->params.statusFlags2 &= ~(1 << BTL_ST2_BOOST);
     }
 
     MsThreatOff(id, c);
@@ -1088,7 +1096,7 @@ int MsCheckRegenBeforeAction(BtlChr *c) {
     int damaging = 0;
     int i;
     if (c->participation.bytes.active != 0 && c->params.commandInputActive == 0) {
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             BtlChr *d = MsGetChr(i);
             if (d->participation.bytes.active != 0 && d->params.statusTurns[BTL_REGEN] != 0 && (int)((u32)(d->params.maxHp * d->params.regenCounter) >> 8) + 100 > 0) {
                 if ((d->params.statusFlags >> BTL_ST_ZOMBIE) & 1) {
@@ -1117,7 +1125,7 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
 
         for (i = 0; i < BTL_TIMED_COUNT; i++, e++) {
             int v = p[i];
-            if (v > 0 && v < 0xFE) {
+            if (v > 0 && v < BTL_STATUS_TURNS_FIXED) {
                 if ((e->flags & BTL_TICK_TURN) != 0) {
                     p[i] = v - 1;
                     if ((e->flags & BTL_UPDATE_TURN_EFFECT) != 0 && c->participation.bytes.fA8B == 0) {
@@ -1134,7 +1142,7 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
         } else if ((silence != 0 && c->params.statusTurns[BTL_SILENCE] == 0) ||
                    (darkness != 0 && c->params.statusTurns[BTL_DARKNESS] == 0)) {
             if (MsCheckSetMotion(c, 0) != 0) {
-                MsDamageSetMotion(id, 2, 1);
+                MsDamageSetMotion(id, BTL_REACT_RECOVER, 1);
             }
         }
     }
@@ -1144,7 +1152,7 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
 int MsCheckStatusAfterInput(void) {
     int i;
     int n = 0;
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         BtlChr *c = MsGetChr(i);
         c->params.creditedModeMask = 0;
         c->params.blockedHit = 0;
@@ -1176,13 +1184,13 @@ void MsPoisonProcess(int id, BtlChr *c) {
         MsResetDirMove(c);
         c->directionChangeFlag = 1;
         v = (u32)(c->params.maxHp * c->params.poisonPercent) / 100;
-        MsSubHP(id, c, v, v, 0, 1, 0x82);
-        MsActionRequest(id, id, 8, 0, 1, 0);
+        MsSubHP(id, c, v, v, 0, 1, BTL_NUMBER_CLAMP | BTL_NUMBER_WAIT_END);
+        MsActionRequest(id, id, 8, 0, BTL_REQUEST_INSERT, 0);
         MsSetChrWeak(id, -1);
         MsCheckAutoStatus(id, c);
         c->actionSourceId = id;
         if (!MsDamageCheckDeath(id, id, 0, 1)) {
-            MsDamageSetMotion(id, 8, 1);
+            MsDamageSetMotion(id, BTL_REACT_STATUS_DAMAGE, 1);
         }
     }
     btl.turnEndActor = -1;
@@ -1197,19 +1205,19 @@ void MsDefenseStartProcess(void)
     float guardOffset[4];
     int i;
 
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         BtlChr *c = MsGetChr(i);
         if (c->participation.bytes.active != 0) {
             int guarded = c->params.guardedId;
             int attacker = c->params.guardAttackerId;
-            if (guarded != 0xFF) {
+            if (guarded != BTL_NO_ACTOR) {
                 c->defensePosOn = 1;
                 MsGetChr(guarded);
                 MsGetChrBtlPos(attacker, attackerPos);
                 MsGetChrBtlPos(guarded, guardedPos);
                 MsVectorNormal2(guardOffset, attackerPos, guardedPos, (MsGetChrWidth(i) + MsGetChrWidth(guarded)) + 5.0);
                 MsAddPoint(c->positionOverride, guardedPos, guardOffset);
-                MsVectorRect2Polar(attackerPos, c->positionOverride, &c->battleDirections[3], 0, 0);
+                MsVectorRect2Polar(attackerPos, c->positionOverride, &c->battleDirections[BTL_FACING_GUARD], 0, 0);
                 MsSetDirThetaMode(c);
                 MsSetMotion(i, ((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) ? 0x3D : 0x3C, 0, 0, 1, 0, 0);
                 if (MsCheckSetMotion(MsGetChr(attacker), 0)) {
@@ -1226,10 +1234,10 @@ void MsDefenseStartProcess(void)
 int MsDefenseProcess(void) {
     int r = 1;
     int i;
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         BtlChr *c = MsGetChr(i);
         int t = c->params.guardedId;
-        if (t != 0xFF && c->participation.bytes.active != 0) {
+        if (t != BTL_NO_ACTOR && c->participation.bytes.active != 0) {
             btl.touchIgnoredChrs |= (1 << i) | (1 << t);
             if (c->adjustPos != 0) {
                 r = 0;
@@ -1247,9 +1255,9 @@ int MsDefenseProcess(void) {
 void MsDefenseEndProcess(void) {
     int i;
     if (btl.defenseState != 0) {
-        for (i = 0; i < 0x1F; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             BtlChr *c = MsGetChr(i);
-            if (c->params.guardedId != 0xFF) {
+            if (c->params.guardedId != BTL_NO_ACTOR) {
                 MsDefensePosOff(c);
             }
         }
@@ -1259,8 +1267,8 @@ void MsDefenseEndProcess(void) {
 
 void MsDefensePosOff(BtlChr *c)
 {
-    c->params.guardAttackerId = 0xFF;
-    c->params.guardedId = 0xFF;
+    c->params.guardAttackerId = BTL_NO_ACTOR;
+    c->params.guardedId = BTL_NO_ACTOR;
     MsSetDirThetaMode(c);
 }
 
