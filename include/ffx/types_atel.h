@@ -167,7 +167,7 @@ typedef union GameFlags {
         unsigned inWater : 1;
         unsigned overrideWater : 1;
         unsigned waterKick : 1;
-        unsigned runningActors : 1;
+        unsigned positionSet : 1;
         unsigned disableHyouka : 1;
         unsigned interactLove : 1;
         unsigned minimapCtrlTop : 1;

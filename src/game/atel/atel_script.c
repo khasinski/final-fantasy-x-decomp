@@ -15,7 +15,7 @@ extern char g_AtelMoveWarningFmt[], g_AtelExecSpaceFmt[], g_AtelExecCharFmt[], g
 extern char g_AtelSystemCommandFmt[], g_AtelBadOpcodeFmt[];
 
 #define ATEL_TRACE_CROSS() { \
-    if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_RUNNING_ACTORS) { \
+    if (g_AtelCurCtrlWork->flags.w & ATEL_CTRL_POSITION_SET) { \
         printf(g_AtelAcrossRequest); \
     } \
 }
