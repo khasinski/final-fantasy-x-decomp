@@ -1050,6 +1050,14 @@ void MsSetSaveParamAll(void) {
 
 SphereGridBonuses *MsGetChrAbilityMap(int id, PartyStatBlock *out);
 
+enum {
+    STAT_VALUES = (int)(sizeof(PartyStatBlock) / sizeof(s32)),
+    AEON_TIER_BATTLES = 30,
+    AEON_TIER_MAX = 20,
+    /* TOBtlOpenLuluLimitWindow indexes the Fury table from this command. */
+    FIRST_FURY_COMMAND = 0x3078
+};
+
 void MsSetSaveParam(int id)
 {
     PartyStatBlock stat;
@@ -1062,18 +1070,20 @@ void MsSetSaveParam(int id)
     int limit;
     BattleDamagePercent *mods;
 
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < STAT_VALUES; i++) {
         stat.values[i] = 0;
         percents.values[i] = 0;
     }
-    if (id >= 8) {
+    if (id >= BTL_VALEFOR) {
         BattlePlayerData *data = MsGetExcelData(id, btl.playerTable, 0);
         int total;
         int level;
 
-        MsGetChrAbilityMap(1, &sum);
-        sum.fields.maxHp = MsCheckRange(sum.fields.maxHp, 0, 9999);
-        sum.fields.maxMp = MsCheckRange(sum.fields.maxMp, 0, 999);
+        /* Aeons scale from Yuna's base and grid stats before equipment.
+         * Luck is copied directly and has no row in the growth table. */
+        MsGetChrAbilityMap(BTL_YUNA, &sum);
+        sum.fields.maxHp = MsCheckRange(sum.fields.maxHp, 0, BTL_HP_CAP);
+        sum.fields.maxMp = MsCheckRange(sum.fields.maxMp, 0, BTL_MP_CAP);
         sum.fields.stats[0] = MsCheckRange(sum.fields.stats[0], 1, 255);
         sum.fields.stats[1] = MsCheckRange(sum.fields.stats[1], 1, 255);
         sum.fields.stats[2] = MsCheckRange(sum.fields.stats[2], 1, 255);
@@ -1082,7 +1092,9 @@ void MsSetSaveParam(int id)
         sum.fields.stats[5] = MsCheckRange(sum.fields.stats[5], 1, 255);
         sum.fields.stats[6] = MsCheckRange(sum.fields.stats[6], 0, 255);
         sum.fields.stats[7] = MsCheckRange(sum.fields.stats[7], 1, 255);
-        total = sum.fields.stats[0] + sum.fields.stats[1] + sum.fields.stats[2] + sum.fields.stats[3] + sum.fields.stats[4] + sum.fields.stats[6] + sum.fields.stats[7] + sum.fields.maxHp / 100 + sum.fields.maxMp / 10;
+        total = sum.fields.stats[0] + sum.fields.stats[1] + sum.fields.stats[2] +
+                sum.fields.stats[3] + sum.fields.stats[4] + sum.fields.stats[6] +
+                sum.fields.stats[7] + sum.fields.maxHp / 100 + sum.fields.maxMp / 10;
         stat.fields.maxHp = total * data->hpMultiplier + sum.fields.maxHp * data->summonerHpPercent / 100;
         stat.fields.maxMp = total * data->mpMultiplierTenths / 10 + sum.fields.maxMp * data->summonerMpPercent / 100;
         stat.fields.stats[0] = total / data->growth[0].divisor + sum.fields.stats[0] * data->growth[0].summonerTenths / 10;
@@ -1093,14 +1105,15 @@ void MsSetSaveParam(int id)
         stat.fields.stats[5] = sum.fields.stats[5];
         stat.fields.stats[6] = total / data->growth[5].divisor + sum.fields.stats[6] * data->growth[5].summonerTenths / 10;
         stat.fields.stats[7] = total / data->growth[6].divisor + sum.fields.stats[7] * data->growth[6].summonerTenths / 10;
-        level = (u32)g_SaveMenu.battleCount / 30;
+        /* Apply the battle-count minimum before adding the aeon's own bonuses. */
+        level = (u32)g_SaveMenu.battleCount / AEON_TIER_BATTLES;
         if (level > 0) {
             AeonStatMinimum *minimum;
 
-            if (level > 20) {
-                level = 20;
+            if (level > AEON_TIER_MAX) {
+                level = AEON_TIER_MAX;
             }
-            minimum = MsGetExcelData((level - 1) * 10 + id - 8, btl.aeonMinimumTable, 0);
+            minimum = MsGetExcelData((level - 1) * AEON_SLOTS + id - BTL_VALEFOR, btl.aeonMinimumTable, 0);
             if (stat.fields.maxHp < minimum->hp) {
                 stat.fields.maxHp = minimum->hp;
             }
@@ -1143,15 +1156,16 @@ void MsSetSaveParam(int id)
         SphereGridBonuses *grid = MsGetChrAbilityMap(id, &stat);
 
         if (grid != 0) {
-            for (i = 0; i < 6; i++) {
+            for (i = 0; i < PLAYER_COMMAND_WORDS; i++) {
                 slot->commandBits[i] |= grid->commandBits[i];
             }
         }
     }
-    if (id == 5) {
-        for (i = 0x3041; i < 0x3054; i++) {
+    if (id == BTL_LULU) {
+        /* Each known spell unlocks its counterpart in the Fury menu. */
+        for (i = BTL_CMD_BLIZZARD; i < BTL_CMD_SHIELD; i++) {
             if (MsGetSaveCommand(id, i) != 0) {
-                MsSetSaveCommand(id, i + 0x37, 1);
+                MsSetSaveCommand(id, i + (FIRST_FURY_COMMAND - BTL_CMD_BLIZZARD), 1);
             }
         }
     }
@@ -1165,8 +1179,8 @@ void MsSetSaveParam(int id)
             for (j = 0; j < 4; j++) {
                 u16 ability = equip->abilities[j];
 
-                if (ability != 0 && ability != 0xFF) {
-                    BattleAutoAbility *autoAbility = MsGetExcelData(ability & 0xFFF, btl.autoAbilityTable, 0);
+                if (ability != 0 && ability != BTL_EMPTY_SLOT) {
+                    BattleAutoAbility *autoAbility = MsGetExcelData(ability & BTL_ROW_MASK, btl.autoAbilityTable, 0);
                     int mask;
                     int percent;
 
@@ -1175,7 +1189,7 @@ void MsSetSaveParam(int id)
                     }
                     mask = autoAbility->statMask;
                     percent = autoAbility->statPercent;
-                    for (k = 0; k < 14; k++) {
+                    for (k = 0; k < STAT_VALUES; k++) {
                         if ((mask >> k) & 1) {
                             percents.values[k] += percent;
                         }
@@ -1184,7 +1198,7 @@ void MsSetSaveParam(int id)
             }
         }
     }
-    for (k = 0; k < 14; k++) {
+    for (k = 0; k < STAT_VALUES; k++) {
         if (percents.values[k] != 0) {
             stat.values[k] += stat.values[k] * percents.values[k] / 100;
         }
@@ -1195,15 +1209,15 @@ void MsSetSaveParam(int id)
     mods->physicalReduction = percents.fields.physicalReduction;
     mods->magicReduction = percents.fields.magicReduction;
     if ((slot->abilityFlags[1] >> BTL_AB1_BREAK_HP_LIMIT) & 1) {
-        limit = 99999;
+        limit = BTL_HP_BREAK_CAP;
     } else {
-        limit = 9999;
+        limit = BTL_HP_CAP;
     }
     slot->maxHp = MsCheckRange(stat.fields.maxHp, 0, limit);
     if ((slot->abilityFlags[1] >> BTL_AB1_BREAK_MP_LIMIT) & 1) {
-        limit = 9999;
+        limit = BTL_MP_BREAK_CAP;
     } else {
-        limit = 999;
+        limit = BTL_MP_CAP;
     }
     slot->maxMp = MsCheckRange(stat.fields.maxMp, 0, limit);
     slot->stats[0] = MsCheckRange(stat.fields.stats[0], 1, 255);
@@ -1266,7 +1280,7 @@ SphereGridBonuses *MsGetChrAbilityMap(int id, PartyStatBlock *out) {
 u8 MsSaveEncountCheck(void) {
     int i;
     btl.encountOn = 1;
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < BTL_PLAYER_SLOTS; i++) {
         if (MsGetSavePlyJoin(i) != 0 && ((g_SavePartySlots[i].abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1)) {
             btl.encountOn = 0;
         }
@@ -1522,5 +1536,5 @@ int MsSetSaveCommandMenuPanel(int cmd, int enabled)
 SaveData g_SaveData PAL_DATA("ms_save_body") = { 0 };
 
 /* MsInitParamData clears one set of boosts and reductions per battle slot. */
-BattleDamagePercent g_MsDamagePercentMods[31] PAL_DATA("ms_damage_percent") = { 0 };
+BattleDamagePercent g_MsDamagePercentMods[BTL_CHR_MAX] PAL_DATA("ms_damage_percent") = { 0 };
 #endif
