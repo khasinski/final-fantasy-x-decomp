@@ -280,7 +280,7 @@ void TOGetMainMenuDataP(void)
     }
     if (toPad.trigger & OP_PAD_L2) {
         SndPlayClick(TO_CLICK_CURSOR);
-        D_00692C3C = 1;
+        g_TODrawMenuMode2Flag = 1;
         TOInitMessageWindow(7);
         g_TODrawMenuMode = MENU_DRAW_MODE2;
     } else {
@@ -311,7 +311,7 @@ void TODrawMenuMode2Nop(void) {
 void TODrawMenuResetOnZero(int keepMode)
 {
     if (keepMode == 0) {
-        D_00692C3C = 0;
+        g_TODrawMenuMode2Flag = 0;
         g_TODrawMenuMode = MENU_DRAW_ENV;
     }
 }

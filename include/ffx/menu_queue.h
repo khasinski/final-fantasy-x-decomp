@@ -323,7 +323,7 @@ extern s16 g_TOBtlInfoWinLastTarget;
 
 extern s32 g_TOPktSide;
 
-extern s8 D_00692C3C;
+extern s8 g_TODrawMenuMode2Flag;
 
 extern s16 g_TODrawMenuMode;
 

@@ -199,7 +199,7 @@ void TOClearBtlWindow(void)
     g_TOBtlWindowActive = 0;
 }
 
-extern s16 D_00692040[];
+extern s16 g_TOBtlCastCostWork[];
 void TOBtlInitAnm(void);
 void TOBtlInitCtbWindow(void);
 
@@ -212,7 +212,7 @@ void TOSetBtlActiveChr(int chr)
         g_TOBtlGilInputAmount = 0;
         memset(g_TOBtlMenuWindowStack, 0, sizeof(g_TOBtlMenuWindowStack));
         g_BtlActionDepth = -1;
-        memset(D_00692040, 0, 8);
+        memset(g_TOBtlCastCostWork, 0, 8);
         memset(&g_TOBtlPendingCommand, 0, sizeof(g_TOBtlPendingCommand));
         TOBtlInitAnm();
         TOBtlInitCtbWindow();
@@ -252,7 +252,7 @@ int TOBtlSetNextAction(int chr, int commandId)
         if (g_TOBtlTwoSelectMode == 0x10000) {
             u8 *textBase;
             BattleActionData *data = MsGetComData(g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId, &textBase);
-            D_00692040[3] = MsGetCommandMP(g_TOBtlMenuWindowStack[g_BtlActionDepth].owner, data);
+            g_TOBtlCastCostWork[3] = MsGetCommandMP(g_TOBtlMenuWindowStack[g_BtlActionDepth].owner, data);
         }
     }
 
@@ -360,7 +360,7 @@ int TOBtlSetPrevAction(void)
     }
     if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 1) {
         __builtin_memcpy(&toTarget, &g_TOBtlSavedTargetSelection, sizeof(toTarget));
-        D_00692040[3] = 0;
+        g_TOBtlCastCostWork[3] = 0;
     }
     return 1;
 }

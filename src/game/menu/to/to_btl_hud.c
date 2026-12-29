@@ -1289,7 +1289,7 @@ void TOBtlPadScrollNop(BattleMenuWindow *window)
 
 void TOBtlPadScrollUp(BattleMenuWindow *window)
 {
-    BtlPadScrollData scroll = D_00571140;
+    BtlPadScrollData scroll = g_TOBtlPadScrollData;
 
     window->scrollY -= TOGetLineFeedHeight();
     window->draw = TOBtlPadScrollNop;
@@ -1297,9 +1297,9 @@ void TOBtlPadScrollUp(BattleMenuWindow *window)
 
 void TOBtlPadScrollDown(BattleMenuWindow *window)
 {
-    BtlPadScrollData scroll = D_00571140;
+    BtlPadScrollData scroll = g_TOBtlPadScrollData;
 
-    if (D_003249B4 == 0) {
+    if (g_TOBtlPadScrollKeepStart == 0) {
         g_TOBtlPadScrollStart = window->scrollY;
     }
     window->scrollY += TOGetLineFeedHeight();

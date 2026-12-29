@@ -273,7 +273,7 @@ extern char g_TOSeqPrimMesTestStr[];
 typedef struct BtlPadScrollData {
     s8 values[3];
 } BtlPadScrollData;
-extern BtlPadScrollData D_00571140;
+extern BtlPadScrollData g_TOBtlPadScrollData;
 
 #define R4PT(i) (g_TOMessageWindows[i])
 void TOFuncPadMessageSelect(int id);
@@ -343,7 +343,7 @@ extern s32 g_TOSwapEnvMenuDone;
 int TOGetFFXVideoMode(void);
 s32 _TOInitMessageWaitNormal(TOMsgWindow *win);
 
-extern s32 D_003249B4;
+extern s32 g_TOBtlPadScrollKeepStart;
 extern s32 g_TOBtlPadScrollStart;
 
 /* One character of a font texture, filled by TOFontGlyphSprite and TOGetFontInfo. */
