@@ -14,6 +14,10 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 #include "ffx/menu_screens.h"
+#include "ffx/menu_queue.h"
+#include "ffx/menu_sound.h"
+
+enum { PROMPT_ICON = 1, PROMPT_ANIMATED = 2 };
 
 void TOMkpBaseMesFontL(int id, void *text, int x, int y);
 
@@ -62,33 +66,33 @@ void TOMenuDrawYesNoWindow(Task *window)
             h = 0x1E;
         }
     }
-    wx = (0x200 - w) / 2;
-    wy = (0x1A0 - h) / 2 + window->data.prompt.offsetY;
+    wx = (MENU_SCREEN_W - w) / 2;
+    wy = (MENU_SCREEN_H - h) / 2 + window->data.prompt.offsetY;
     TOMkpWindowPlain(wx, wy, w, h);
     x = wx + icon_dx;
     y = wy + icon_dy;
-    if (window->data.prompt.style == 1) {
-        TOMkpShapeXY(0xF3, x, y);
+    if (window->data.prompt.style == PROMPT_ICON) {
+        TOMkpShapeXY(MENU_SHAPE_A2(MENU_SHAPE_PROMPT_ICON), x, y);
     }
-    if (window->data.prompt.style == 2) {
-        TOSeqStartScene(1, g_TOMenuYesNoSeqScene7);
-        TOSeqSetScenePosByName(1, g_TOMenuYesNoSeqScene7, wx, wy);
+    if (window->data.prompt.style == PROMPT_ANIMATED) {
+        TOSeqStartScene(TO_SEQ_MENU, g_TOMenuYesNoSeqScene7);
+        TOSeqSetScenePosByName(TO_SEQ_MENU, g_TOMenuYesNoSeqScene7, wx, wy);
     }
     x = wx + text_dx;
     y = wy + text_dy;
     TOMkpBaseMesFontL(0, window->message, x, y);
     if (window->data.prompt.first != 0) {
-        x = (0x200 - choiceW) / 2;
+        x = (MENU_SCREEN_W - choiceW) / 2;
         wy = y + textH;
         y = wy + 8;
         TOMkpBaseMesFontPlain(window->data.prompt.first, x, y);
         if (window->selection == 0) {
-            TOMakePktShapeCursor(0, x, y);
+            TOMakePktShapeCursor(TO_CURSOR_HAND, x, y);
         }
         y = wy + 0x1A;
         TOMkpBaseMesFontPlain(window->data.prompt.second, x, y);
         if (window->selection != 0) {
-            TOMakePktShapeCursor(0, x, y);
+            TOMakePktShapeCursor(TO_CURSOR_HAND, x, y);
         }
     }
     TOMenuDrawKickTmp();
@@ -97,7 +101,9 @@ void TOMenuDrawYesNoWindow(Task *window)
 
 int TOMenuYesNoWindowCanClose(Task *window) { return 1; }
 
-Task *MenuSubCmd_OpenMain(u8 *text, u8 *first, u8 *second, int offsetY)
+/* A missing first label selects the message-only layer. The second choice
+ * is highlighted initially when both labels are present. */
+static inline Task *preparePrompt(u8 *text, u8 *first, u8 *second, int offsetY, int playSound)
 {
     Task *window = TkMenuMainAllocWindow();
 
@@ -111,7 +117,9 @@ Task *MenuSubCmd_OpenMain(u8 *text, u8 *first, u8 *second, int offsetY)
     window->selection = 1;
     window->requiredSelections = 1;
     window->extent = 2;
-    window->playSound = 1;
+    if (playSound) {
+        window->playSound = 1;
+    }
     if (first != 0) {
         window->layer = 2;
     } else {
@@ -121,97 +129,41 @@ Task *MenuSubCmd_OpenMain(u8 *text, u8 *first, u8 *second, int offsetY)
     window->data.prompt.first = first;
     window->data.prompt.second = second;
     window->data.prompt.offsetY = offsetY;
+    return window;
+}
+
+Task *MenuSubCmd_OpenMain(u8 *text, u8 *first, u8 *second, int offsetY)
+{
+    Task *window = preparePrompt(text, first, second, offsetY, 1);
     window->data.prompt.waitForInput = 1;
-    window->data.prompt.style = 1;
+    window->data.prompt.style = PROMPT_ICON;
     TkMenuMainRegistWindow(window);
     return window;
 }
 
 Task *MenuSubCmd_OpenMainA(u8 *text, u8 *first, u8 *second, int offsetY)
 {
-    Task *window = TkMenuMainAllocWindow();
-
-    g_TOMenuYesNoWindow = window;
-    window->onRegister = 0;
-    window->control.step = 0;
-    window->update = TOMenuCtrlYesNoWindow;
-    window->draw = TOMenuDrawYesNoWindow;
-    window->canClose = TOMenuYesNoWindowCanClose;
-    window->itemCount = 2;
-    window->selection = 1;
-    window->extent = 2;
-    window->requiredSelections = 1;
-    if (first != 0) {
-        window->layer = 2;
-    } else {
-        window->layer = 3;
-    }
-    window->message = text;
-    window->data.prompt.first = first;
-    window->data.prompt.second = second;
-    window->data.prompt.offsetY = offsetY;
+    Task *window = preparePrompt(text, first, second, offsetY, 0);
     window->data.prompt.waitForInput = 0;
-    window->data.prompt.style = 1;
+    window->data.prompt.style = PROMPT_ICON;
     TkMenuMainRegistWindow(window);
     return window;
 }
 
 Task *MenuSubCmd_OpenMainB(u8 *text, u8 *first, u8 *second, int offsetY)
 {
-    Task *window = TkMenuMainAllocWindow();
-
-    g_TOMenuYesNoWindow = window;
-    window->onRegister = 0;
-    window->control.step = 0;
-    window->update = TOMenuCtrlYesNoWindow;
-    window->draw = TOMenuDrawYesNoWindow;
-    window->canClose = TOMenuYesNoWindowCanClose;
-    window->itemCount = 2;
-    window->selection = 1;
-    window->requiredSelections = 1;
-    window->extent = 2;
-    window->playSound = 1;
-    if (first != 0) {
-        window->layer = 2;
-    } else {
-        window->layer = 3;
-    }
-    window->message = text;
-    window->data.prompt.first = first;
-    window->data.prompt.second = second;
-    window->data.prompt.offsetY = offsetY;
+    Task *window = preparePrompt(text, first, second, offsetY, 1);
     window->data.prompt.waitForInput = 1;
-    window->data.prompt.style = 2;
+    window->data.prompt.style = PROMPT_ANIMATED;
     TkMenuMainRegistWindow(window);
     return window;
 }
 
 Task *MenuSubCmd_OpenMainC(u8 *text, u8 *first, u8 *second, int offsetY)
 {
-    Task *window = TkMenuMainAllocWindow();
-
-    g_TOMenuYesNoWindow = window;
-    window->onRegister = 0;
-    window->control.step = 0;
-    window->update = TOMenuCtrlYesNoWindow;
-    window->draw = TOMenuDrawYesNoWindow;
-    window->canClose = TOMenuYesNoWindowCanClose;
-    window->itemCount = 2;
-    window->selection = 1;
-    window->requiredSelections = 1;
-    window->extent = 2;
-    window->playSound = 1;
-    if (first != 0) {
-        window->layer = 2;
-    } else {
-        window->layer = 3;
-    }
-    window->message = text;
-    window->data.prompt.first = first;
-    window->data.prompt.second = second;
-    window->data.prompt.offsetY = offsetY;
+    Task *window = preparePrompt(text, first, second, offsetY, 1);
     window->data.prompt.waitForInput = 0;
-    window->data.prompt.style = 2;
+    window->data.prompt.style = PROMPT_ANIMATED;
     TkMenuMainRegistWindow(window);
     return window;
 }
@@ -219,8 +171,8 @@ Task *MenuSubCmd_OpenMainC(u8 *text, u8 *first, u8 *second, int offsetY)
 void TOMenuCloseYesNoWindow(void)
 {
     if (g_TOMenuYesNoWindow != 0) {
-        if (g_TOMenuYesNoWindow->data.prompt.style == 2) {
-            TOSeqStopScene(1, g_TOMenuYesNoSeqScene7);
+        if (g_TOMenuYesNoWindow->data.prompt.style == PROMPT_ANIMATED) {
+            TOSeqStopScene(TO_SEQ_MENU, g_TOMenuYesNoSeqScene7);
         }
         g_TOMenuYesNoWindow->closeRequested = 1;
         g_TOMenuYesNoWindow = 0;
