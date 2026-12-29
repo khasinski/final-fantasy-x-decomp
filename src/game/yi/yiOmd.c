@@ -511,8 +511,15 @@ void yiOmd_InitEmpty(OmdH *o) {
     group->secondTex0Hi = 0;
 }
 
-typedef struct { u8 rgba[3][4]; u16 idx[3]; u16 pad12; u16 uv[3][2]; } YiOmdTexTri;
-typedef struct { u8 rgba[3][4]; u16 idx[3]; u16 pad12; } YiOmdColTri;
+/* The colours of the three corners of a triangle, from one VU word per channel. */
+static inline void yi_vu_colors(u32 *colors, YiVuQ *v)
+{
+    u8 (*rgba)[4] = (u8 (*)[4])colors;
+    rgba[0][0] = v[0].w[0]; rgba[0][1] = v[0].w[1]; rgba[0][2] = v[0].w[2]; rgba[0][3] = v[0].w[3];
+    rgba[1][0] = v[1].w[0]; rgba[1][1] = v[1].w[1]; rgba[1][2] = v[1].w[2]; rgba[1][3] = v[1].w[3];
+    rgba[2][0] = v[2].w[0]; rgba[2][1] = v[2].w[1]; rgba[2][2] = v[2].w[2]; rgba[2][3] = v[2].w[3];
+}
+
 /* Each batch supplies colors, UVs and positions in separate VU ranges.
  * Stage positions at the high end of the buffer until all groups are written. */
 u32 yiPacketConvToOMD(YiRenderWork *work, void *buf, u32 idx)
@@ -607,39 +614,63 @@ u32 yiPacketConvToOMD(YiRenderWork *work, void *buf, u32 idx)
             if (vu[0].w[0] > YI_VU_MAX_TRIANGLES) YI_BREAK();
             if (has_tex != 0) {
                 for (i = 0; i < vu[0].w[0]; i++) {
-                    YiOmdTexTri *tri = (YiOmdTexTri *)p; p += 0x20;
+                    OmdTriangle20 *tri = (OmdTriangle20 *)p;
+                    u8 (*rgba)[4] = (u8 (*)[4])tri->face.col;
+                    p += sizeof(*tri);
                     dst->pc++;
                     sub->pc++;
-                    tri->pad12 = 0;
-                    tri->rgba[0][0] = vu[col_idx].w[0]; tri->rgba[0][1] = vu[col_idx].w[1]; tri->rgba[0][2] = vu[col_idx].w[2]; tri->rgba[0][3] = vu[col_idx].w[3]; col_idx++;
-                    tri->rgba[1][0] = vu[col_idx].w[0]; tri->rgba[1][1] = vu[col_idx].w[1]; tri->rgba[1][2] = vu[col_idx].w[2]; tri->rgba[1][3] = vu[col_idx].w[3]; col_idx++;
-                    tri->rgba[2][0] = vu[col_idx].w[0]; tri->rgba[2][1] = vu[col_idx].w[1]; tri->rgba[2][2] = vu[col_idx].w[2]; tri->rgba[2][3] = vu[col_idx].w[3]; col_idx++;
-                    tri->uv[0][0] = vu[uv_idx].w[0]; tri->uv[0][1] = vu[uv_idx].w[1]; uv_idx++;
-                    tri->uv[1][0] = vu[uv_idx].w[0]; tri->uv[1][1] = vu[uv_idx].w[1]; uv_idx++;
-                    tri->uv[2][0] = vu[uv_idx].w[0]; tri->uv[2][1] = vu[uv_idx].w[1]; uv_idx++;
-                    tri->idx[0] = dst->vc++;
-                    tri->idx[1] = dst->vc++;
-                    tri->idx[2] = dst->vc++;
+                    tri->face.pad = 0;
+                    /* This converter advances the VU cursor once per vertex.
+                     * Sharing the bounds helper instead drops 26 instructions. */
+                    rgba[0][0] = vu[col_idx].w[0]; rgba[0][1] = vu[col_idx].w[1];
+                    rgba[0][2] = vu[col_idx].w[2]; rgba[0][3] = vu[col_idx].w[3];
+                    col_idx++;
+                    rgba[1][0] = vu[col_idx].w[0]; rgba[1][1] = vu[col_idx].w[1];
+                    rgba[1][2] = vu[col_idx].w[2]; rgba[1][3] = vu[col_idx].w[3];
+                    col_idx++;
+                    rgba[2][0] = vu[col_idx].w[0]; rgba[2][1] = vu[col_idx].w[1];
+                    rgba[2][2] = vu[col_idx].w[2]; rgba[2][3] = vu[col_idx].w[3];
+                    col_idx++;
+                    tri->st[0][0] = vu[uv_idx].w[0]; tri->st[0][1] = vu[uv_idx].w[1]; uv_idx++;
+                    tri->st[1][0] = vu[uv_idx].w[0]; tri->st[1][1] = vu[uv_idx].w[1]; uv_idx++;
+                    tri->st[2][0] = vu[uv_idx].w[0]; tri->st[2][1] = vu[uv_idx].w[1]; uv_idx++;
+                    tri->face.v[0] = dst->vc++;
+                    tri->face.v[1] = dst->vc++;
+                    tri->face.v[2] = dst->vc++;
                     for (j = 0; j < 3; j++) {
-                        ((u32 *)vout)[0] = vu[pos_idx].w[0]; ((u32 *)vout)[1] = vu[pos_idx].w[1]; ((u32 *)vout)[2] = vu[pos_idx].w[2];
-                        pos_idx++; vout += 0x10;
+                        ((u32 *)vout)[0] = vu[pos_idx].w[0];
+                        ((u32 *)vout)[1] = vu[pos_idx].w[1];
+                        ((u32 *)vout)[2] = vu[pos_idx].w[2];
+                        pos_idx++;
+                        vout += sizeof(Vec4);
                     }
                 }
             } else {
                 for (i = 0; i < vu[0].w[0]; i++) {
-                    YiOmdColTri *tri = (YiOmdColTri *)p; p += 0x14;
+                    OmdG3 *tri = (OmdG3 *)p;
+                    u8 (*rgba)[4] = (u8 (*)[4])tri->col;
+                    p += sizeof(*tri);
                     dst->pc++;
                     sub->pc++;
-                    tri->pad12 = 0;
-                    tri->rgba[0][0] = vu[col_idx].w[0]; tri->rgba[0][1] = vu[col_idx].w[1]; tri->rgba[0][2] = vu[col_idx].w[2]; tri->rgba[0][3] = vu[col_idx].w[3]; col_idx++;
-                    tri->rgba[1][0] = vu[col_idx].w[0]; tri->rgba[1][1] = vu[col_idx].w[1]; tri->rgba[1][2] = vu[col_idx].w[2]; tri->rgba[1][3] = vu[col_idx].w[3]; col_idx++;
-                    tri->rgba[2][0] = vu[col_idx].w[0]; tri->rgba[2][1] = vu[col_idx].w[1]; tri->rgba[2][2] = vu[col_idx].w[2]; tri->rgba[2][3] = vu[col_idx].w[3]; col_idx++;
-                    tri->idx[0] = dst->vc++;
-                    tri->idx[1] = dst->vc++;
-                    tri->idx[2] = dst->vc++;
+                    tri->pad = 0;
+                    rgba[0][0] = vu[col_idx].w[0]; rgba[0][1] = vu[col_idx].w[1];
+                    rgba[0][2] = vu[col_idx].w[2]; rgba[0][3] = vu[col_idx].w[3];
+                    col_idx++;
+                    rgba[1][0] = vu[col_idx].w[0]; rgba[1][1] = vu[col_idx].w[1];
+                    rgba[1][2] = vu[col_idx].w[2]; rgba[1][3] = vu[col_idx].w[3];
+                    col_idx++;
+                    rgba[2][0] = vu[col_idx].w[0]; rgba[2][1] = vu[col_idx].w[1];
+                    rgba[2][2] = vu[col_idx].w[2]; rgba[2][3] = vu[col_idx].w[3];
+                    col_idx++;
+                    tri->v[0] = dst->vc++;
+                    tri->v[1] = dst->vc++;
+                    tri->v[2] = dst->vc++;
                     for (j = 0; j < 3; j++) {
-                        ((u32 *)vout)[0] = vu[pos_idx].w[0]; ((u32 *)vout)[1] = vu[pos_idx].w[1]; ((u32 *)vout)[2] = vu[pos_idx].w[2];
-                        pos_idx++; vout += 0x10;
+                        ((u32 *)vout)[0] = vu[pos_idx].w[0];
+                        ((u32 *)vout)[1] = vu[pos_idx].w[1];
+                        ((u32 *)vout)[2] = vu[pos_idx].w[2];
+                        pos_idx++;
+                        vout += sizeof(Vec4);
                     }
                 }
             }
@@ -657,8 +688,12 @@ u32 yiPacketConvToOMD(YiRenderWork *work, void *buf, u32 idx)
     dst->va = (((s32)(p - (u8 *)dst)) >> 2) << 2;
     vout = p;
     for (i = 0; (int)i < dst->vc; i++) {
-        ((u32 *)vout)[0] = ((u32 *)vbuf)[0]; ((u32 *)vout)[1] = ((u32 *)vbuf)[1]; ((u32 *)vout)[2] = ((u32 *)vbuf)[2]; ((u32 *)vout)[3] = 0x3F800000;
-        vbuf += 0x10; vout += 0x10;
+        ((u32 *)vout)[0] = ((u32 *)vbuf)[0];
+        ((u32 *)vout)[1] = ((u32 *)vbuf)[1];
+        ((u32 *)vout)[2] = ((u32 *)vbuf)[2];
+        ((u32 *)vout)[3] = 0x3F800000;
+        vbuf += sizeof(Vec4);
+        vout += sizeof(Vec4);
     }
     rem = (u32)(vout - (u8 *)dst);
     yiFree(ctx);
@@ -774,14 +809,6 @@ static inline int yiSplit_clip(float *min, float *max, float *mtx, YiVuQ *v)
     return 0;
 }
 
-/* The colours of the three corners of a triangle, from one VU word per channel */
-static inline void yi_vu_colors(u8 (*rgba)[4], YiVuQ *v)
-{
-    rgba[0][0] = v[0].w[0]; rgba[0][1] = v[0].w[1]; rgba[0][2] = v[0].w[2]; rgba[0][3] = v[0].w[3];
-    rgba[1][0] = v[1].w[0]; rgba[1][1] = v[1].w[1]; rgba[1][2] = v[1].w[2]; rgba[1][3] = v[1].w[3];
-    rgba[2][0] = v[2].w[0]; rgba[2][1] = v[2].w[1]; rgba[2][2] = v[2].w[2]; rgba[2][3] = v[2].w[3];
-}
-
 #ifdef FFX_TARGET_JP
 /* One sub-header (two quadwords) plus up to 21 textured triangles,
  * each with two record quadwords and three vertex quadwords.
@@ -805,8 +832,8 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst1, OmdH
 {
     YiOmdPrefix hdr;
     YiOmdGroupWords sub;
-    YiOmdColTri ct;
-    YiOmdTexTri tt;
+    OmdG3 ct;
+    OmdTriangle20 tt;
     YiOmdGroupWords unused; /* DEBT(PADDING): only the split path reserves another 0x20 bytes after tt. */
     YiOmdGroupWords *subp2;
     YiOmdGroupWords *subp1;
@@ -1003,20 +1030,20 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst1, OmdH
             }
             if (has_tex != 0) {
                 for (i = 0; i < vu[0].w[0]; i++) {
-                    tt.pad12 = 0;
+                    tt.face.pad = 0;
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x7F;
                     }
-                    yi_vu_colors(tt.rgba, &vu[col_idx]);
+                    yi_vu_colors(tt.face.col, &vu[col_idx]);
                     col_idx += 3;
-                    tt.uv[0][0] = vu[uv_idx].w[0]; tt.uv[0][1] = vu[uv_idx].w[1];
-                    tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
-                    tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
+                    tt.st[0][0] = vu[uv_idx].w[0]; tt.st[0][1] = vu[uv_idx].w[1];
+                    tt.st[1][0] = vu[uv_idx + 1].w[0]; tt.st[1][1] = vu[uv_idx + 1].w[1];
+                    tt.st[2][0] = vu[uv_idx + 2].w[0]; tt.st[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
                     if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
-                        tt.idx[0] = dst1->vc++;
-                        tt.idx[1] = dst1->vc++;
-                        tt.idx[2] = dst1->vc++;
+                        tt.face.v[0] = dst1->vc++;
+                        tt.face.v[1] = dst1->vc++;
+                        tt.face.v[2] = dst1->vc++;
                         for (j = 0; j < 3; j++) {
                             ((u32 *)vout1)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout1)[1] = vu[pos_idx].w[1];
@@ -1050,9 +1077,9 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst1, OmdH
                          * twice gives the same values with the two instructions swapped. */
                         u8 *e2 = p2 + sizeof(tt);
 
-                        tt.idx[0] = dst2->vc++;
-                        tt.idx[1] = dst2->vc++;
-                        tt.idx[2] = dst2->vc++;
+                        tt.face.v[0] = dst2->vc++;
+                        tt.face.v[1] = dst2->vc++;
+                        tt.face.v[2] = dst2->vc++;
                         for (j = 0; j < 3; j++) {
                             ((u32 *)vout2)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout2)[1] = vu[pos_idx].w[1];
@@ -1085,16 +1112,16 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst1, OmdH
                 }
             } else {
                 for (i = 0; i < vu[0].w[0]; i++) {
-                    ct.pad12 = 0;
+                    ct.pad = 0;
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x80;
                     }
-                    yi_vu_colors(ct.rgba, &vu[col_idx]);
+                    yi_vu_colors(ct.col, &vu[col_idx]);
                     col_idx += 3;
                     if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
-                        ct.idx[0] = dst1->vc++;
-                        ct.idx[1] = dst1->vc++;
-                        ct.idx[2] = dst1->vc++;
+                        ct.v[0] = dst1->vc++;
+                        ct.v[1] = dst1->vc++;
+                        ct.v[2] = dst1->vc++;
                         for (j = 0; j < 3; j++) {
                             ((u32 *)vout1)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout1)[1] = vu[pos_idx].w[1];
@@ -1113,9 +1140,9 @@ int yiOmd_SplitByBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst1, OmdH
                             YI_BREAK();
                         }
                     } else {
-                        ct.idx[0] = dst2->vc++;
-                        ct.idx[1] = dst2->vc++;
-                        ct.idx[2] = dst2->vc++;
+                        ct.v[0] = dst2->vc++;
+                        ct.v[1] = dst2->vc++;
+                        ct.v[2] = dst2->vc++;
                         for (j = 0; j < 3; j++) {
                             ((u32 *)vout2)[0] = vu[pos_idx].w[0];
                             ((u32 *)vout2)[1] = vu[pos_idx].w[1];
@@ -1210,8 +1237,8 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst, u32
 {
     YiOmdPrefix hdr;
     YiOmdGroupWords sub;
-    YiOmdColTri ct;
-    YiOmdTexTri tt;
+    OmdG3 ct;
+    OmdTriangle20 tt;
 #ifndef FFX_TARGET_JP
     u8 *p;
 #endif
@@ -1383,20 +1410,20 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst, u32
             }
             if (has_tex != 0) {
                 for (i = 0; i < cnt; i++) {
-                    tt.pad12 = 0;
+                    tt.face.pad = 0;
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x7F;
                     }
-                    yi_vu_colors(tt.rgba, &vu[col_idx]);
+                    yi_vu_colors(tt.face.col, &vu[col_idx]);
                     col_idx += 3;
-                    tt.uv[0][0] = vu[uv_idx + 0].w[0]; tt.uv[0][1] = vu[uv_idx + 0].w[1];
-                    tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
-                    tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
+                    tt.st[0][0] = vu[uv_idx + 0].w[0]; tt.st[0][1] = vu[uv_idx + 0].w[1];
+                    tt.st[1][0] = vu[uv_idx + 1].w[0]; tt.st[1][1] = vu[uv_idx + 1].w[1];
+                    tt.st[2][0] = vu[uv_idx + 2].w[0]; tt.st[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
                     if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
-                        tt.idx[0] = dst->vc++;
-                        tt.idx[1] = dst->vc++;
-                        tt.idx[2] = dst->vc++;
+                        tt.face.v[0] = dst->vc++;
+                        tt.face.v[1] = dst->vc++;
+                        tt.face.v[2] = dst->vc++;
                         for (j = 0, first = p + sizeof(tt); j < 3; j++) {
                             if (((vout - vbase) >> 4) > 0xFFFF) {
                                 YI_BREAK();
@@ -1438,18 +1465,18 @@ int yiOmd_ExtractInBounds(YiRenderWork *work, YiPacketNode *node, OmdH *dst, u32
                 }
             } else {
                 for (i = 0; i < cnt; i++) {
-                    ct.pad12 = 0;
+                    ct.pad = 0;
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x80;
                     }
-                    yi_vu_colors(ct.rgba, &vu[col_idx]);
+                    yi_vu_colors(ct.col, &vu[col_idx]);
                     col_idx += 3;
                     if (yiSplit_clip(min, max, mtx, &vu[pos_idx])) {
                         u8 *e;
 
-                        ct.idx[0] = dst->vc++;
-                        ct.idx[1] = dst->vc++;
-                        ct.idx[2] = dst->vc++;
+                        ct.v[0] = dst->vc++;
+                        ct.v[1] = dst->vc++;
+                        ct.v[2] = dst->vc++;
                         for (j = 0, e = p + sizeof(ct); j < 3; j++) {
                             if (((vout - vbase) >> 4) > 0xFFFF) {
                                 YI_BREAK();
