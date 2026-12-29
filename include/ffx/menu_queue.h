@@ -13,6 +13,21 @@ extern MessageInput *g_TOMsgSelects[];
 enum TOMessageArea { TO_AREA_FIELD = 0, TO_AREA_BATTLE = 1, TO_AREA_MENU = 2 };
 enum TOSequenceBank { TO_SEQ_MENU = 1, TO_SEQ_BATTLE = 2 };
 
+/* Banks of g_BtlMenuText shared by the label and help lookups. */
+enum MenuTextBank {
+    MENU_TEXT_MENU1 = 1,
+    MENU_TEXT_MENU2 = 2,
+    MENU_TEXT_SAVE = 3,
+    MENU_TEXT_ARMS = 5,
+    MENU_TEXT_BUILD = 6,
+    MENU_TEXT_CONFIG = 7,
+    MENU_TEXT_ITEM = 8,
+    MENU_TEXT_MAIN = 9,
+    MENU_TEXT_NAME = 10,
+    MENU_TEXT_STATUS = 11,
+    MENU_TEXT_SUMMON = 12
+};
+
 /* SndPlayClick takes the sound index without the SndSepPlaySimple flag. */
 enum {
     TO_CLICK_CURSOR = 1,

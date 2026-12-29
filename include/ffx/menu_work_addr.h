@@ -33,9 +33,11 @@
 
 #define TO_BUF_PKT_TMP_ADDR  0x1D80000 /* packets of TOMenuOpenPktBuffTmp */
 #define TO_BUF_PKT_TMP_SIZE  0x80000
+#define TO_BUF_PKT_TMP_KICK  0x75300 /* byte offset that triggers a kick before the buffer fills */
 #define TO_BUF_TK_MENU_ADDR  0x1E00000 /* work of the Sphere Grid, the shops and the tutorial, see TOMenuGetAbilitymapWorkAdrs */
 #define TO_BUF_TK_MENU_SIZE  0x100000
 #define TO_BUF_CMD_REC_ADDR  0x1F00000 /* packets, see TOMenuGetPacketBuffAdrs */
 #define TO_BUF_CMD_REC_SIZE  0x100000
+#define TO_BUF_CMD_REC_KICK  0xF0000
 
 #endif
