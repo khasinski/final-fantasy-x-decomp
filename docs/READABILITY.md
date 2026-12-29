@@ -1,4 +1,6 @@
-# Readability pilot
+# Source readability
+
+## Pilot
 
 Starting at `4d2e90eb7d`, nine resident files were edited by hand. The ten
 source counters below fell from **185 to 25**. Six files reached zero on
@@ -269,3 +271,50 @@ account for about 17 minutes. Overlay tracing, edits and local comparisons
 took about nine minutes. The full regional build took about 19 minutes and
 the effect build and relinks about ten minutes. Those jobs ran in parallel
 with source review and reporting.
+
+## Batch 1 · Battle
+
+From `f912d7d34c`, the 24 files include all 17 with pilot hits and seven
+related units that use the same fields or had unclear arguments. The ten
+counters fell from **259 to 11**. The extra Args column counts occurrences
+of `argN` and `aN` in code, including uses. Another 101 occur in five files
+outside this batch, mostly `ms_native_action.c` and `ms_reward.c`.
+Minutes include local checks and overlap across contributors.
+A dash still means zero before and after.
+
+| File under src/game/battle | Lines | Offsets | Pointers | func_ | D_ | temp_ | var_ | phi_ | goto | Pins | Barriers | Args | Min | Finding or constraint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| ms_battle_loop.c | 1781 → 1832 | – | – | – | – | – | – | – | – | – | – | – | 8.5 | Shared queue states. Mask casts preserve immediate loads. |
+| ms_camera.c | 2407 → 2435 | 4 → 0 | – | – | – | 8 → 0 | – | – | – | – | – | 44 → 0 | 9 | Field offsets keep the track loop's index and spills. |
+| ms_chr_init.c | 838 → 862 | – | – | – | – | – | – | – | – | – | 1 → 0 | – | 4.5 | Setting the idle probability independently removes a barrier. |
+| ms_chr_param.c | 253 → 261 | – | – | – | – | – | – | – | – | – | – | 12 → 0 | 3.75 | CTB prediction distinguishes fixed and ticking durations. |
+| ms_chr_stat.c | 2536 → 2592 | – | – | – | – | – | – | – | – | – | – | 41 → 0 | 7.25 | Signed byte views preserve script reads with lb. |
+| ms_command.c | 1088 → 1091 | – | – | – | – | – | – | – | – | 1 → 1 | – | 2 → 0 | 8 | Sep28 needs a1 for andi in the delay slot. |
+| ms_damage_apply.c | 1250 → 1268 | – | – | – | – | – | – | – | 1 → 0 | – | – | 21 → 0 | 8 | Sharing the final motion test avoids an extra 8 bytes on JP. |
+| ms_damage_calc.c | 2451 → 2471 | – | – | – | – | 16 → 0 | 36 → 0 | – | – | – | – | 288 → 0 | 12 | Named formula inputs, hit flags and kill counters. |
+| ms_effect.c | 953 → 946 | – | 3 → 0 | 1 → 0 | – | – | – | – | – | – | 2 → 2 | – | 5.5 | Both barriers prevent duplication of JP's shared epilogue. |
+| ms_effect_common.c | 804 → 796 | – | 1 → 0 | – | – | 33 → 0 | 46 → 0 | – | – | 1 → 0 | – | 25 → 0 | 5 | The Sep28 path no longer needs s2 pinned. |
+| ms_inventory.c | 418 → 418 | – | – | 2 → 2 | – | – | – | – | – | – | – | – | 2.5 | Two uncalled stubs read a player row and return 100. |
+| ms_limit.c | 1166 → 1171 | 1 → 0 | 2 → 0 | – | – | – | – | – | – | – | – | – | 6.5 | Mix uses the fixed EE buffer for group 13, file 32. |
+| ms_load.c | 879 → 899 | – | – | 2 → 0 | – | – | – | – | – | – | – | 2 → 0 | 4.25 | The OPM assertion identifies the battle character count check. |
+| ms_motion_event.c | 759 → 799 | – | – | 1 → 0 | – | – | – | – | – | – | – | 18 → 0 | 6 | Sep28 identifies the motion binary printer. |
+| ms_move.c | 911 → 924 | – | – | – | – | – | – | – | – | – | – | 44 → 0 | 6 | Shared vector and spline types preserve all four lanes. |
+| ms_native.c | 1585 → 1599 | – | – | 1 → 0 | – | 42 → 0 | – | – | – | – | – | 26 → 0 | 5.5 | Paired aeon commands with their action events. |
+| ms_native_action_effect.c | 153 → 153 | – | – | – | – | – | – | – | – | – | – | – | 1.5 | Uses the same reel entry as the Overdrive code. |
+| ms_native_motion.c | 842 → 851 | – | – | – | – | 25 → 0 | 23 → 0 | – | – | – | – | 31 → 0 | 4 | Named motion arguments at the script stack boundary. |
+| ms_number.c | 385 → 397 | – | – | – | – | – | – | – | – | – | – | 7 → 0 | 2.5 | Wait mode and clamp flag share a byte. |
+| ms_save.c | 1286 → 1335 | – | – | 1 → 1 | 1 → 1 | – | – | – | – | – | – | 4 → 0 | 6.75 | No caller identifies the 128 bytes at save offset 0x3e4c. |
+| ms_sound_load.c | 302 → 315 | – | – | – | 1 → 1 | – | – | – | – | – | – | – | 3.5 | D_00662EE8 is only cleared. No read establishes a role. |
+| ms_target.c | 647 → 640 | – | – | 1 → 1 | – | – | – | – | – | – | – | 6 → 0 | 3 | The empty function at 0x1b8720 has no callers. |
+| ms_turn.c | 1120 → 1137 | – | – | 2 → 2 | – | – | – | – | – | – | – | 2 → 0 | 9 | The sea setup calls two empty hooks in ynSea.c. |
+| ms_vector.c | 397 → 403 | – | – | – | – | – | – | – | – | – | – | 2 → 0 | 2 | Double zero literals preserve EE comparisons and stores. |
+| Total | 25211 → 25595 | 5 → 0 | 6 → 0 | 11 → 6 | 2 → 2 | 124 → 0 | 105 → 0 | – | 1 → 0 | 2 → 1 | 3 → 2 | 575 → 0 | 134.5 | |
+
+Outside the table, `chr/ch_draw.c` only renames the definition of
+`Ch_CheckNbBattleChr` (one more `func_` removed). The seven-digit debug
+references in the loop, camera, effect and loader still lack resident
+definitions. PAL file 10070 supplies the command records. File 10102,
+rows 51–70, supplies the Overdrive mode names.
+An action's motion type and its animation number are separate values.
+For example, Steal and Mug select types 14 and 15 and play motions
+0x28 and 0x29. The status code tests the latter pair.
