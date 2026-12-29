@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* ATEL event script of the effect, not the EffectScript VM of overlays/effect_script.h.
+/* ATEL event script of the effect, not the EffectScript VM of overlays/shared/script/effect_script.h.
  * 532 group 11 overlays contain three sections with the script at +0x10.
  * Overlay 09252 has a non-null pointer but a different payload layout. */
 typedef struct BattleEffectScript {
