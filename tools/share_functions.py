@@ -2,7 +2,7 @@
 """Replace copies of one overlay function (same text, other addresses) by one shared .inc.c.
 
 Copies may differ only in the overlay symbols they reference (func_/D_ with 8 hex digits);
-those become SHARED_* macros the includer defines, like overlays/draw_arcs.inc.c does.
+those become SHARED_* macros the includer defines, like overlays/shared/draw_arcs.inc.c does.
 Each copy becomes  #define SHARED_FN func_X ... #include "shared/<name>.inc.c" ... #undef.
 Every unit whose source changes is byte-verified with tools/dehack.py; failing groups are reverted.
 """

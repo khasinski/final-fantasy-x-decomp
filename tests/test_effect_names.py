@@ -32,8 +32,10 @@ class EffectNames(unittest.TestCase):
             old, new = row["old_folder"], row["new_folder"]
             if row["source"] in ("unknown", "unverified"):
                 self.assertEqual(old, new)
-            if row["layout"] != "virtual":
-                self.assertTrue((names.ROOT / "overlays/group11" / new).is_dir(), new)
+            self.assertIn(row["layout"], ("pilot", "directory", "virtual"))
+        actual = {p.name for p in (names.ROOT / "overlays/group11").iterdir()
+                  if p.is_dir() and not p.name.startswith(".")}
+        self.assertEqual(actual, {r["new_folder"] for r in self.effects if r["layout"] != "virtual"})
 
     def test_source_paths(self):
         for row in self.sources:
