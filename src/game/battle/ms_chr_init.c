@@ -78,34 +78,34 @@ void MsBtlFreeItemMem(void) {
     }
 }
 
-int MsGetChrID(BtlChr *o)
+int MsGetChrID(BtlChr *actor)
 {
-    int a = 0;
-    int b = 0;
-    int r = 0;
-    int cmd = o->chrNum;
-    int i = cmd & 0xFFF;
+    int model = 0;
+    int motionGroup = 0;
+    int index = 0;
+    int character = actor->chrNum;
+    int row = character & 0xFFF;
 
-    switch (cmd >> 12) {
+    switch (character >> 12) {
     case 0:
-        b = g_MsChrModelIds[i];
-        if (i == 6 && AtelGetAlbhedRikku(6) != 0) {
-            a = 0x29;
-            o->weaponVisible = 0;
+        motionGroup = g_MsChrModelIds[row];
+        if (row == 6 && AtelGetAlbhedRikku(6) != 0) {
+            model = 0x29;
+            actor->weaponVisible = 0;
         } else {
-            a = b;
+            model = motionGroup;
         }
-        r = i;
+        index = row;
         break;
     case 1:
-        b = i + 0x1000;
-        r = i;
-        a = b;
+        motionGroup = row + 0x1000;
+        index = row;
+        model = motionGroup;
         break;
     }
-    o->motionGroupId = b;
-    o->modelId = a;
-    return r;
+    actor->motionGroupId = motionGroup;
+    actor->modelId = model;
+    return index;
 }
 
 /* clamp(val, lo, hi) */
@@ -144,8 +144,8 @@ void MsSetRamChrData(void)
 
     MsStructClear(&g_MsPlayerCommandData, sizeof(g_MsPlayerCommandData));
     for (i = 0; i < 0x5D; i++) {
-        int a;
-        int b;
+        int motionType;
+        int shadow;
 
         c = MsGetChr(i);
         c->id = i;
@@ -155,22 +155,22 @@ void MsSetRamChrData(void)
         c->modelOn = 1;
         c->hideCalc = 1;
         if (btl.underwater != 0) {
-            a = (i <= 0x11) ? 3 : 1;
-            b = 0;
+            motionType = (i <= 0x11) ? 3 : 1;
+            shadow = 0;
         } else {
-            a = 1;
-            b = 1;
+            motionType = 1;
+            shadow = 1;
         }
         c->shadowModes[2] = 3;
         c->motionDisposeFlag = 1;
         c->modelDisposeFlag = 1;
-        c->shadowEntry = b;
+        c->shadowEntry = shadow;
         c->shadowRequests[1] = -1;
         c->shadowRequests[2] = -1;
         c->shadowModes[0] = 0;
         c->shadowModes[1] = 1;
-        c->shadowRequests[0] = b;
-        c->systemMotionType = a;
+        c->shadowRequests[0] = shadow;
+        c->systemMotionType = motionType;
     }
     for (i = 0; i < 0x1F; i++) {
         c = MsGetChr(i);
@@ -363,51 +363,51 @@ void MsSetRamMonData(void) {
     }
 }
 
-int MsGetChrCommandFlag(int id, int n) {
+int MsGetChrCommandFlag(int id, int command) {
     BtlChr *c = MsGetChr(id);
-    int r = 0;
-    int i;
-    int m;
+    int flags = 0;
+    int word;
+    int mask;
 
-    n &= 0xFFF;
-    m = 1 << (n & 15);
-    i = n / 16;
-    if (c->params.knownCommands[i] & m) {
-        r = 1;
+    command &= 0xFFF;
+    mask = 1 << (command & 15);
+    word = command / 16;
+    if (c->params.knownCommands[word] & mask) {
+        flags = 1;
     }
-    if (c->params.commandUseFlags[i] & m) {
-        r |= 2;
+    if (c->params.commandUseFlags[word] & mask) {
+        flags |= 2;
     }
-    return r;
+    return flags;
 }
 
-void MsSetRamChrCommand(int id, int n, int on) {
+void MsSetRamChrCommand(int id, int command, int known) {
     BtlChr *c = MsGetChr(id);
-    int i;
-    int m;
+    int word;
+    int mask;
 
-    n &= 0xFFF;
-    i = n / 16;
-    m = 1 << (n & 15);
-    if (on) {
-        c->params.knownCommands[i] |= m;
+    command &= 0xFFF;
+    word = command / 16;
+    mask = 1 << (command & 15);
+    if (known) {
+        c->params.knownCommands[word] |= mask;
     } else {
-        c->params.knownCommands[i] &= ~m;
+        c->params.knownCommands[word] &= ~mask;
     }
 }
 
-void MsSetRamChrCommandUse(int id, int n, int on) {
+void MsSetRamChrCommandUse(int id, int command, int disabled) {
     BtlChr *c = MsGetChr(id);
-    int i;
-    int m;
+    int word;
+    int mask;
 
-    n &= 0xFFF;
-    i = n / 16;
-    m = 1 << (n & 15);
-    if (on) {
-        c->params.commandUseFlags[i] |= m;
+    command &= 0xFFF;
+    word = command / 16;
+    mask = 1 << (command & 15);
+    if (disabled) {
+        c->params.commandUseFlags[word] |= mask;
     } else {
-        c->params.commandUseFlags[i] &= ~m;
+        c->params.commandUseFlags[word] &= ~mask;
     }
 }
 
@@ -600,12 +600,12 @@ void MsSetRamChr(int unused, int id)
 #else
         MonsterData *lang = c->monsterData[MsGetSaveConfigEnglish()];
 #endif
-        BattleMonsterFile *m48 = c->file.monsterFile;
-        int cnt;
+        BattleMonsterFile *file = c->file.monsterFile;
+        int commandCount;
         int i;
         int k;
 
-        if (m48 != 0) {
+        if (file != 0) {
             u8 *name;
 
             c->motionGroupId = m->motionGroupId;
@@ -667,7 +667,7 @@ void MsSetRamChr(int unused, int id)
             params->extraAutoStatus.timed = 0;
             params->extraAutoStatus.flags2 = 0;
             items = &g_BtlItemMem[id];
-            *items = *(BtlItemSlot *)((u8 *)m48 + m48->itemsOffset);
+            *items = *(BtlItemSlot *)((u8 *)file + file->itemsOffset);
             c->items = items;
             for (i = 0; i < 0x19; i++) {
                 params->statusResist[i] = MsCheckRange(params->statusResist[i] + m->statusResist[i], 0, 0xFF);
@@ -683,15 +683,15 @@ void MsSetRamChr(int unused, int id)
         params->apMultiplier = 1.0f;
 #endif
         MsSetChrImageDamageAttack(c);
-        cnt = 0;
-        btl_ply_win[id].commands[cnt++] = 0x3001;
+        commandCount = 0;
+        btl_ply_win[id].commands[commandCount++] = 0x3001;
         for (k = 0; k < 16; k++) {
-            if (cnt < 0x14 && m->commands[k] != 0) {
-                btl_ply_win[id].commands[cnt++] = m->commands[k];
+            if (commandCount < 0x14 && m->commands[k] != 0) {
+                btl_ply_win[id].commands[commandCount++] = m->commands[k];
             }
         }
-        for (; cnt < 0x14; cnt++) {
-            btl_ply_win[id].commands[cnt] = 0xFF;
+        for (; commandCount < 0x14; commandCount++) {
+            btl_ply_win[id].commands[commandCount] = 0xFF;
         }
         if (btl.forceMonsterHpOne != 0) {
             params->currentHp = 1;
