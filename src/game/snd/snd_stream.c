@@ -307,9 +307,9 @@ void SndSetStraightStreamVolumeDirect(int volume)
     SqsStraightStreamingVolumeDirect(volume);
 }
 
-void SndSetStraightStreamVolumeTranslate(int volume, int frames)
+void SndSetStraightStreamVolumeTranslate(int frames, int volume)
 {
-    SqsStraightStreamingVolumeTranslate(volume, frames);
+    SqsStraightStreamingVolumeTranslate(frames, volume);
 }
 
 void SndStandbyBattleStream(sptr buffer, sptr size)

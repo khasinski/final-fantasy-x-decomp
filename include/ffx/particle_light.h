@@ -660,7 +660,8 @@ int sceSifDmaStat(int a);
 /* ---- SqsReportStandbyStatus ---- */
 /* One command for the IOP sound driver */
 typedef struct {
-    int w0, w4, w8, wC, w10, w14, w18, w1C;
+    int id;             /* SQS_CMD_* */
+    int args[7];
 } SqsCmdPkt;
 extern SqsCmdPkt *g_SqsCmdPacketBase;
 extern SqsCmdPkt *g_SqsCmdPacketCursor;

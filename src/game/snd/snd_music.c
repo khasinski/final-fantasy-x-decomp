@@ -21,9 +21,11 @@ int SndSyncMusicStandby(int a)
     return SndSyncStandby(a);
 }
 
+#define SND_MUSIC_COUNT 0x100
+
 void SndMusicStart(u32 id)
 {
-    if (id < 0x100) {
+    if (id < SND_MUSIC_COUNT) {
         SND_TRACE(g_SndMusicStartFmt, id);
         SndCancelMusicClear(id);
         SndSyncMusicStandby(1);
@@ -33,21 +35,21 @@ void SndMusicStart(u32 id)
     }
 }
 
-void SndMusicPhraseStart(u32 id, int a)
+void SndMusicPhraseStart(u32 id, int phrase)
 {
-    if (id < 0x100) {
+    if (id < SND_MUSIC_COUNT) {
         SND_TRACE(g_SndMusicStartFmt, id);
         SndCancelMusicClear(id);
         SndSyncMusicStandby(1);
         SndRegistNowPlayMusic(id);
-        iMusicPhrasePlay(id, a);
+        iMusicPhrasePlay(id, phrase);
         SndMusicVolumeDirect(id, 0x7F);
     }
 }
 
 void SndMusicMultiStart(u32 id)
 {
-    if (id < 0x100) {
+    if (id < SND_MUSIC_COUNT) {
         SND_TRACE(g_SndMultiStartFmt, id);
         SndCancelMusicClear(id);
         SndSyncMusicStandby(1);
@@ -59,22 +61,22 @@ void SndMusicMultiStart(u32 id)
 
 /* Module: sound driver wrappers (calls into the 0x25xxxx sound library; handle = bit31 flag + 31 bit id) */
 
-void SndMusicVolumeFadeOut(u32 id, int b)
+void SndMusicVolumeFadeOut(u32 id, int frames)
 {
-    if (id < 0x100) {
-        SND_TRACE(g_SndMusicFadeFmt, id, b);
-        iMusicVolumeFadeOut(id, b);
+    if (id < SND_MUSIC_COUNT) {
+        SND_TRACE(g_SndMusicFadeFmt, id, frames);
+        iMusicVolumeFadeOut(id, frames);
         SndClearNowPlayMusic(id);
         SndCancelMusicClear(id);
     }
 }
 
-void SndSepVolumeFadeOut(int handle, int a)
+void SndSepVolumeFadeOut(int handle, int frames)
 {
-    SqsSeVolumeFadeOut(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a);
+    SqsSeVolumeFadeOut(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), frames);
 }
 
-void SndMusicCrossStart(u32 id, int a)
+void SndMusicCrossStart(u32 id, int frames)
 {
 #ifdef FFX_TARGET_SEP28
     if (id == (u32)SndGetNowPlayMusic()) {
@@ -83,14 +85,14 @@ void SndMusicCrossStart(u32 id, int a)
 #else
     if (id != (u32)SndGetNowPlayMusic()) {
 #endif
-        if (id >= 0x100) {
+        if (id >= SND_MUSIC_COUNT) {
 #ifdef FFX_TARGET_SEP28
-            EE_PROTO(void (*)(int, int), SndMusicVolumeFadeOut)(SndGetNowPlayMusic(), a);
+            EE_PROTO(void (*)(int, int), SndMusicVolumeFadeOut)(SndGetNowPlayMusic(), frames);
 #else
-            SndMusicVolumeFadeOut(SndGetNowPlayMusic(), *(u32 *)&a);
+            SndMusicVolumeFadeOut(SndGetNowPlayMusic(), *(u32 *)&frames);
 #endif
         } else {
-            SND_TRACE(g_SndCrossStartFmt, id, a);
+            SND_TRACE(g_SndCrossStartFmt, id, frames);
             if (SndGetNowPlayMusic() >= 0) {
                 SndGetNowPlayMusic();
             }
@@ -98,59 +100,59 @@ void SndMusicCrossStart(u32 id, int a)
             SndSyncMusicStandby(1);
             SndRegistNowPlayMusic(id);
 #ifdef FFX_TARGET_SEP28
-            EE_PROTO(int (*)(int, int), iMusicCrossPlay)(id, a);
+            EE_PROTO(int (*)(int, int), iMusicCrossPlay)(id, frames);
 #else
-            iMusicCrossPlay(id, a);
+            iMusicCrossPlay(id, frames);
 #endif
         }
     }
 }
 
-void SndMusicTempoDirect(int a)
+void SndMusicTempoDirect(int tempo)
 {
-    iMusicTempoDirect(a);
+    iMusicTempoDirect(tempo);
 }
 
-void SndMusicTempoTranslate(int a, int b)
+void SndMusicTempoTranslate(int frames, int tempo)
 {
-    iMusicTempoTranslate(a, b);
+    iMusicTempoTranslate(frames, tempo);
 }
 
-void SndMusicPitchDirect(int aArg, int b)
+void SndMusicPitchDirect(int pitchArg, int fraction)
 {
-    u8 a = aArg;
-    iMusicPitchDirect(a, b);
+    u8 pitch = pitchArg;
+    iMusicPitchDirect(pitch, fraction);
 }
 
-void SndMusicPitchTranslate(int a, int bArg, int c)
+void SndMusicPitchTranslate(int frames, int pitchArg, int fraction)
 {
-    u8 b = bArg;
-    iMusicPitchTranslate(a, b, c);
+    u8 pitch = pitchArg;
+    iMusicPitchTranslate(frames, pitch, fraction);
 }
 
-void SndVagStreamVolumeDirect(int a)
+void SndVagStreamVolumeDirect(int volume)
 {
-    iVoiceVolumeDirect(TkCheckPlayVoice() ? a : 0);
+    iVoiceVolumeDirect(TkCheckPlayVoice() ? volume : 0);
 }
 
-void SndVagStreamVolumeTranslate(int a, int b)
+void SndVagStreamVolumeTranslate(int frames, int volume)
 {
-    iVoiceVolumeTranslate(a, TkCheckPlayVoice() ? b : 0);
+    iVoiceVolumeTranslate(frames, TkCheckPlayVoice() ? volume : 0);
 }
 
-void SndVagStreamPanDirect(int a)
+void SndVagStreamPanDirect(int pan)
 {
-    iVoicePanDirect(a);
+    iVoicePanDirect(pan);
 }
 
-void SndVagStreamPanTranslate(int a, int b)
+void SndVagStreamPanTranslate(int frames, int pan)
 {
-    iVoicePanTranslate(a, b);
+    iVoicePanTranslate(frames, pan);
 }
 
 void SndMusicStop(int id)
 {
-    if ((u32)id < 0x100) {
+    if ((u32)id < SND_MUSIC_COUNT) {
         iMusicStop(id);
         SndClearNowPlayMusic(id);
     }
@@ -158,15 +160,15 @@ void SndMusicStop(int id)
 
 void SndMusicClear(int id)
 {
-    if ((u32)id < 0x100) {
+    if ((u32)id < SND_MUSIC_COUNT) {
         iMusicClear(id);
         SndClearNowPlayMusic(id);
     }
 }
 
-int SndDataSendSync(int a)
+int SndDataSendSync(int wait)
 {
-    return g_SndDataSendingFlag = SqsDataSendingCompleted(a);
+    return g_SndDataSendingFlag = SqsDataSendingCompleted(wait);
 }
 
 void SndMusicReplayPointSet(void)
@@ -181,9 +183,9 @@ void SndMusicReplayPointClear(u32 id)
     iMusicReplayPointClear(id);
 }
 
-void SndMusicPlayFast(int a)
+void SndMusicPlayFast(int music)
 {
-    iMusicMultiPlay(a);
+    iMusicMultiPlay(music);
 }
 
 void SndMusicMuteSet(int a, int b)
@@ -191,32 +193,32 @@ void SndMusicMuteSet(int a, int b)
     iMusicMuteSet(a, b);
 }
 
-void SndMusicVolumeTranslate(u32 id, int b, int c)
+void SndMusicVolumeTranslate(u32 id, int frames, int volume)
 {
     if (g_SndMusicMute != 0) {
-        c = 0;
+        volume = 0;
     }
-    if (id < 0x100) {
-        SND_TRACE(g_SndVolumeTranslateFmt, id, c);
-        iMusicVolumeTranslate(id, b, c);
+    if (id < SND_MUSIC_COUNT) {
+        SND_TRACE(g_SndVolumeTranslateFmt, id, volume);
+        iMusicVolumeTranslate(id, frames, volume);
 #ifdef FFX_TARGET_SEP28
     } else {
-        printf(g_SndVolumeTranslateErrFmt, id, c);
+        printf(g_SndVolumeTranslateErrFmt, id, volume);
 #endif
     }
 }
 
-void SndMusicVolumeDirect(u32 id, int a)
+void SndMusicVolumeDirect(u32 id, int volume)
 {
     if (g_SndMusicMute != 0) {
-        a = 0;
+        volume = 0;
     }
-    if (id < 0x100) {
-        SND_TRACE(g_SndVolumeDirectFmt, id, a);
-        iMusicVolumeDirect(id, a);
+    if (id < SND_MUSIC_COUNT) {
+        SND_TRACE(g_SndVolumeDirectFmt, id, volume);
+        iMusicVolumeDirect(id, volume);
 #ifdef FFX_TARGET_SEP28
     } else {
-        printf(g_SndVolumeDirectErrFmt, id, a);
+        printf(g_SndVolumeDirectErrFmt, id, volume);
 #endif
     }
 }
@@ -232,18 +234,18 @@ int SndIsSepPlay(int handle)
     return SqsSeBlockPlaying(id);
 }
 
-void SndSePitchDirect(int handle, int pitch, int b)
+void SndSePitchDirect(int handle, int pitch, int fraction)
 {
     s8 value = pitch;
 
-    SqsSePitchDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), (u8)value, b);
+    SqsSePitchDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), (u8)value, fraction);
 }
 
-void SndSePitchTranslate(int handle, int a, int pitch, int c)
+void SndSePitchTranslate(int handle, int frames, int pitch, int fraction)
 {
     s8 value = pitch;
 
-    SqsSePitchTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, (u8)value, c);
+    SqsSePitchTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), frames, (u8)value, fraction);
 }
 
 void SndSetReverbPlaySwitch(int a)
