@@ -31,7 +31,16 @@ enum {
 
 /* Message routing and sequence playback use different indices for battle. */
 enum TOMessageArea { TO_AREA_FIELD = 0, TO_AREA_BATTLE = 1, TO_AREA_MENU = 2 };
-enum TOSequenceBank { TO_SEQ_MENU = 1, TO_SEQ_BATTLE = 2 };
+enum TOSequenceBank { TO_SEQ_SYSTEM = 0, TO_SEQ_MENU = 1, TO_SEQ_BATTLE = 2 };
+
+/* Message archive groups and file IDs used at startup and on a language change. */
+enum { TO_GROUP_DEFAULT = 0x12, TO_GROUP_ENGLISH = 4 };
+enum {
+    TO_FILE_FTC = 0, TO_FILE_DICTIONARY = 4, TO_FILE_AL_BHED = 5, TO_FILE_MACROS = 6,
+    TO_FILE_SJIS = 7, TO_FILE_PALETTES = 8, TO_FILE_BATTLE = 0xA, TO_FILE_MENU = 0xB,
+    TO_FILE_ATEL_TEXT = 0xD, TO_FILE_ICONS = 0xE, TO_FILE_STRINGS = 0xF,
+    TO_FILE_TEXTURE = 0x13, TO_FILE_SYSTEM_SEQ = 0x14, TO_FILE_MENU_SEQ = 0x15, TO_FILE_BATTLE_SEQ = 0x16
+};
 
 /* Banks of g_BtlMenuText shared by the label and help lookups. */
 enum MenuTextBank {

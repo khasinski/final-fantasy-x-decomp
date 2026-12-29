@@ -1464,13 +1464,13 @@ int MacroDic_Load(void)
     int i;
 
 #ifdef FFX_MSG_EARLY
-    g_TOMacroDicFile = user_malloc(TODVDFileGetSize(4), 2, g_TOMesSrcFileName, MACRO_DIC_LINE);
+    g_TOMacroDicFile = user_malloc(TODVDFileGetSize(TO_FILE_DICTIONARY), 2, g_TOMesSrcFileName, MACRO_DIC_LINE);
     if (!g_TOMacroDicFile) {
         NO_RESULT;
     }
-    TOReadMessageFile(4, g_TOMacroDicFile, 0);
+    TOReadMessageFile(TO_FILE_DICTIONARY, g_TOMacroDicFile, 0);
 #else
-    g_TOMacroDicFile = (MacroDic *)TODVDFileReadAuto(0x12, 4);
+    g_TOMacroDicFile = TODVDFileReadAuto(TO_GROUP_DEFAULT, TO_FILE_DICTIONARY);
 #endif
     g_TOMacroDic[0] = g_TOMacroDicFile;
     for (i = 0; i < 16; i++) {
@@ -1488,7 +1488,7 @@ int MacroDic_Load(void)
 #else
     if (TOGetFFXLangSwapFlag() == 1) {
 #endif
-        g_TOMacroDicFile = (MacroDic *)TODVDFileReadAuto(4, 4);
+        g_TOMacroDicFile = TODVDFileReadAuto(TO_GROUP_ENGLISH, TO_FILE_DICTIONARY);
         g_TOMacroDic[1] = g_TOMacroDicFile;
         for (i = 0; i < 16; i++) {
             if (g_TOMacroDicFile->sections[i] > 0) {
@@ -1505,9 +1505,9 @@ int MacroDic_Load(void)
 #ifdef FFX_MSG_EARLY
 void TOLoadChangeMacroTable(void)
 {
-    g_TOChangeMacroTablePtr = user_malloc(TODVDFileGetSize(6), 2, g_TOMesSrcFileName, MACRO_DIC_LINE + 45);
+    g_TOChangeMacroTablePtr = user_malloc(TODVDFileGetSize(TO_FILE_MACROS), 2, g_TOMesSrcFileName, MACRO_DIC_LINE + 45);
     if (g_TOChangeMacroTablePtr) {
-        TOReadMessageFile(6, g_TOChangeMacroTablePtr, 0);
+        TOReadMessageFile(TO_FILE_MACROS, g_TOChangeMacroTablePtr, 0);
     }
 }
 

@@ -16,6 +16,10 @@
 #include "ffx/globals.h"
 #include "ffx/menu_screens.h"
 #include "ffx/op_pad.h"
+#include "ffx/message_codes.h"
+
+enum { ANCHOR_TOP_LEFT, ANCHOR_BOTTOM_LEFT, ANCHOR_TOP_RIGHT, ANCHOR_BOTTOM_RIGHT, ANCHOR_CENTER };
+enum { PRIORITY_UNUSED = 0x7FFF };
 
 void TOSortMessageWindowPriority(s16 *order);
 
@@ -28,12 +32,12 @@ void TOSetExeWindowArea(int area)
 {
     int i;
 
-    if (area == 0) {
-        for (i = 7; i >= 0; i--) {
+    if (area == TO_AREA_FIELD) {
+        for (i = TO_MESSAGE_SLOTS - 1; i >= 0; i--) {
             g_TOWindows[i] = &g_TOWindowBufA[i];
         }
     } else {
-        for (i = 7; i >= 0; i--) {
+        for (i = TO_MESSAGE_SLOTS - 1; i >= 0; i--) {
             g_TOWindows[i] = &g_TOWindowBufB[i];
         }
     }
@@ -58,10 +62,10 @@ void TOOpenWindow(int id)
     MenuSlot *window = g_TOWindows[id];
 
     window->active = 1;
-    window->state = 0;
+    window->state = TO_MSG_IDLE;
     window->init(window);
     window = g_TOWindows[id];
-    window->state = 1;
+    window->state = TO_MSG_OPENING;
     window->update = window->opening;
 }
 
@@ -80,7 +84,7 @@ void TOCloseWindow(int id)
     MenuSlot *window = g_TOWindows[id];
 
     if (window->active != 0) {
-        window->state = 3;
+        window->state = TO_MSG_CLOSING;
         window->update = window->closing;
     }
 }
@@ -165,18 +169,37 @@ extern u8 *g_TOSeqMenuPtr;
 extern u8 *g_TOSeqBattlePtr;
 #endif
 
+/* Windows and macro arguments share the current area. Leave field active. */
+static inline void initMessageAreas(void)
+{
+    int i;
+
+    TOSetExeMessageWindowArea(TO_AREA_BATTLE);
+    for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
+        TOInitMessageWindow(i);
+    }
+    for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
+        TOInitMacroCmd(i);
+    }
+    TOSetExeMessageWindowArea(TO_AREA_FIELD);
+    for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
+        TOInitMessageWindow(i);
+    }
+    for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
+        TOInitMacroCmd(i);
+    }
+}
+
 void TOInit(void)
 {
 #ifndef FFX_MSG_EARLY
     void *file;
 #if defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
-    enum { lang = 0x12 };
+    enum { lang = TO_GROUP_DEFAULT };
 #else
     int lang;
 #endif
 #endif
-    int i;
-
 #ifdef FFX_MSG_EARLY
 #ifndef FFX_TARGET_JP
     g_TOLang = FFXGetLang();
@@ -206,20 +229,20 @@ void TOInit(void)
 #endif
     TOInitPadData();
     TOInitScreen();
-    g_TOExeMessageWindowArea = 0;
+    g_TOExeMessageWindowArea = TO_AREA_FIELD;
     g_TOMessageWindowMode = 0;
 #ifdef FFX_MSG_EARLY
-    g_TOMenuTexAdrs = TOReadMessageFileAuto(0xB, 0);
-    g_TOBtlMenuTexAdrs = TOReadMessageFileAuto(0xA, 0);
-    g_TOTextureImage = TOReadMessageFileAuto(0x13, 0);
-    g_TOIconTexAdrs = TOReadMessageFileAuto(0xE, 0);
-    g_TOStrTexAdrs = TOReadMessageFileAuto(0xF, 0);
-    g_TOClutPackAdrs = TOReadMessageFileAuto(8, 0);
-    g_TOSeqSysPtr = TOReadMessageFileAuto(0x14, 0);
-    g_TOSeqMenuPtr = TOReadMessageFileAuto(0x15, 0);
-    g_TOSeqBattlePtr = TOReadMessageFileAuto(0x16, 0);
+    g_TOMenuTexAdrs = TOReadMessageFileAuto(TO_FILE_MENU, 0);
+    g_TOBtlMenuTexAdrs = TOReadMessageFileAuto(TO_FILE_BATTLE, 0);
+    g_TOTextureImage = TOReadMessageFileAuto(TO_FILE_TEXTURE, 0);
+    g_TOIconTexAdrs = TOReadMessageFileAuto(TO_FILE_ICONS, 0);
+    g_TOStrTexAdrs = TOReadMessageFileAuto(TO_FILE_STRINGS, 0);
+    g_TOClutPackAdrs = TOReadMessageFileAuto(TO_FILE_PALETTES, 0);
+    g_TOSeqSysPtr = TOReadMessageFileAuto(TO_FILE_SYSTEM_SEQ, 0);
+    g_TOSeqMenuPtr = TOReadMessageFileAuto(TO_FILE_MENU_SEQ, 0);
+    g_TOSeqBattlePtr = TOReadMessageFileAuto(TO_FILE_BATTLE_SEQ, 0);
 #else
-    file = TODVDFileReadAuto(0x12, 0);
+    file = TODVDFileReadAuto(TO_GROUP_DEFAULT, TO_FILE_FTC);
     TOFTCTransfer(file);
     user_free(file, 2);
 #ifdef FFX_TARGET_JP_INTL
@@ -229,39 +252,39 @@ void TOInit(void)
 #else
     if (TOGetFFXLangSwapFlag() == 1) {
 #endif
-        file = TODVDFileReadAuto(4, 0);
+        file = TODVDFileReadAuto(TO_GROUP_ENGLISH, TO_FILE_FTC);
         TOFTCTransfer(file);
         user_free(file, 2);
     }
 #if !defined(FFX_TARGET_JP_INTL) && !defined(FFX_MSG_US)
     if (TOGetFFXLang() == 0x11 || TOGetFFXLang() == 0x12) {
-        lang = 4;
+        lang = TO_GROUP_ENGLISH;
     } else {
-        lang = 0x12;
+        lang = TO_GROUP_DEFAULT;
     }
 #endif
-    g_TOMenuTexAdrs = TODVDFileReadAuto(lang, 0xB);
-    g_TOBtlMenuTexAdrs = TODVDFileReadAuto(lang, 0xA);
+    g_TOMenuTexAdrs = TODVDFileReadAuto(lang, TO_FILE_MENU);
+    g_TOBtlMenuTexAdrs = TODVDFileReadAuto(lang, TO_FILE_BATTLE);
 #if defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
-    g_TOTextureImage = TODVDFileReadAuto(lang, 0x13);
-    g_TOIconTexAdrs = TODVDFileReadAuto(lang, 0xE);
-    g_TOStrTexAdrs = TODVDFileReadAuto(lang, 0xF);
-    g_TOClutPackAdrs = TODVDFileReadAuto(lang, 8);
-    TODVDFileRead(lang, 0x14, g_TOSeqSysData);
-    TODVDFileRead(lang, 0x15, g_TOSeqMenuData);
-    TODVDFileRead(lang, 0x16, g_TOSeqBattleData);
+    g_TOTextureImage = TODVDFileReadAuto(lang, TO_FILE_TEXTURE);
+    g_TOIconTexAdrs = TODVDFileReadAuto(lang, TO_FILE_ICONS);
+    g_TOStrTexAdrs = TODVDFileReadAuto(lang, TO_FILE_STRINGS);
+    g_TOClutPackAdrs = TODVDFileReadAuto(lang, TO_FILE_PALETTES);
+    TODVDFileRead(lang, TO_FILE_SYSTEM_SEQ, g_TOSeqSysData);
+    TODVDFileRead(lang, TO_FILE_MENU_SEQ, g_TOSeqMenuData);
+    TODVDFileRead(lang, TO_FILE_BATTLE_SEQ, g_TOSeqBattleData);
 #else
-    g_TOStrTexAdrs = TODVDFileReadAuto(lang, 0xF);
-    g_TOIconTexAdrs = TODVDFileReadAuto(lang, 0xE);
-    g_TOClutPackAdrs = TODVDFileReadAuto(lang, 8);
-    TODVDFileRead(lang, 6, g_TOChangeMacroBuf);
+    g_TOStrTexAdrs = TODVDFileReadAuto(lang, TO_FILE_STRINGS);
+    g_TOIconTexAdrs = TODVDFileReadAuto(lang, TO_FILE_ICONS);
+    g_TOClutPackAdrs = TODVDFileReadAuto(lang, TO_FILE_PALETTES);
+    TODVDFileRead(lang, TO_FILE_MACROS, g_TOChangeMacroBuf);
     g_TOChangeMacroTablePtr = g_TOChangeMacroBuf;
-    TODVDFileRead(lang, 5, TOGetFFXToAlbhedTblAdrs());
-    TODVDFileRead(lang, 7, g_TOSjisConvTable);
-    TODVDFileRead(lang, 0x16, g_TOSeqBattleData);
-    g_TOTextureImage = TODVDFileReadAuto(0x12, 0x13);
-    TODVDFileRead(0x12, 0x14, g_TOSeqSysData);
-    TODVDFileRead(0x12, 0x15, g_TOSeqMenuData);
+    TODVDFileRead(lang, TO_FILE_AL_BHED, TOGetFFXToAlbhedTblAdrs());
+    TODVDFileRead(lang, TO_FILE_SJIS, g_TOSjisConvTable);
+    TODVDFileRead(lang, TO_FILE_BATTLE_SEQ, g_TOSeqBattleData);
+    g_TOTextureImage = TODVDFileReadAuto(TO_GROUP_DEFAULT, TO_FILE_TEXTURE);
+    TODVDFileRead(TO_GROUP_DEFAULT, TO_FILE_SYSTEM_SEQ, g_TOSeqSysData);
+    TODVDFileRead(TO_GROUP_DEFAULT, TO_FILE_MENU_SEQ, g_TOSeqMenuData);
 #endif
 #ifdef FFX_MSG_US
     g_TOSeqSysPtr = g_TOSeqSysData;
@@ -271,46 +294,33 @@ void TOInit(void)
 #endif
 #ifdef FFX_MSG_LEGACY
     TkMenuInitSeq();
-    TkMenuSetSceneDataAdrs(0, g_TOSeqSysPtr);
-    TkMenuSetSceneDataAdrs(1, g_TOSeqMenuPtr);
-    TkMenuSetSceneDataAdrs(2, g_TOSeqBattlePtr);
+    TkMenuSetSceneDataAdrs(TO_SEQ_SYSTEM, g_TOSeqSysPtr);
+    TkMenuSetSceneDataAdrs(TO_SEQ_MENU, g_TOSeqMenuPtr);
+    TkMenuSetSceneDataAdrs(TO_SEQ_BATTLE, g_TOSeqBattlePtr);
     TOSeqClearSlots();
 #else
     TOSeqClearSlots();
     TkMenuInitSeq();
-    TkMenuSetSceneDataAdrs(0, g_TOSeqSysData);
-    TkMenuSetSceneDataAdrs(1, g_TOSeqMenuData);
-    TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
+    TkMenuSetSceneDataAdrs(TO_SEQ_SYSTEM, g_TOSeqSysData);
+    TkMenuSetSceneDataAdrs(TO_SEQ_MENU, g_TOSeqMenuData);
+    TkMenuSetSceneDataAdrs(TO_SEQ_BATTLE, g_TOSeqBattleData);
     TOSeqInitParam();
 #endif
     MacroDic_Load();
-    g_TONameSeparatorMacro[0] = 0x12;
-    g_TONameSeparatorMacro[1] = 0x50;
+    g_TONameSeparatorMacro[0] = MESSAGE_MACRO_COMMAND;
+    g_TONameSeparatorMacro[1] = 0x50; /* first change-macro table entry */
     g_TONameSeparatorMacro[2] = 0;
 #ifdef FFX_MSG_EARLY
     TOLoadChangeMacroTable();
     TOLoadAlbhedTable();
-    TOReadMessageFile(7, TOGetSjisConvTable(), 0);
+    TOReadMessageFile(TO_FILE_SJIS, TOGetSjisConvTable(), 0);
 #elif defined(FFX_TARGET_JP_INTL) || defined(FFX_MSG_US)
-    TODVDFileRead(lang, 6, g_TOChangeMacroBuf);
+    TODVDFileRead(lang, TO_FILE_MACROS, g_TOChangeMacroBuf);
     g_TOChangeMacroTablePtr = g_TOChangeMacroBuf;
-    TODVDFileRead(lang, 5, TOGetFFXToAlbhedTblAdrs());
-    TODVDFileRead(lang, 7, g_TOSjisConvTable);
+    TODVDFileRead(lang, TO_FILE_AL_BHED, TOGetFFXToAlbhedTblAdrs());
+    TODVDFileRead(lang, TO_FILE_SJIS, g_TOSjisConvTable);
 #endif
-    TOSetExeMessageWindowArea(1);
-    for (i = 0; i < 8; i++) {
-        TOInitMessageWindow(i);
-    }
-    for (i = 0; i < 8; i++) {
-        TOInitMacroCmd(i);
-    }
-    TOSetExeMessageWindowArea(0);
-    for (i = 0; i < 8; i++) {
-        TOInitMessageWindow(i);
-    }
-    for (i = 0; i < 8; i++) {
-        TOInitMacroCmd(i);
-    }
+    initMessageAreas();
     TODapsInit();
     TOMenuInit();
     TOBtlInit();
@@ -328,25 +338,10 @@ void TOReset1(void)
     TOBtlInit();
     TODapsInit();
 #else
-    int i;
-
     TOInitPadData();
-    g_TOExeMessageWindowArea = 0;
+    g_TOExeMessageWindowArea = TO_AREA_FIELD;
     g_TOMessageWindowMode = 0;
-    TOSetExeMessageWindowArea(1);
-    for (i = 0; i < 8; i++) {
-        TOInitMessageWindow(i);
-    }
-    for (i = 0; i < 8; i++) {
-        TOInitMacroCmd(i);
-    }
-    TOSetExeMessageWindowArea(0);
-    for (i = 0; i < 8; i++) {
-        TOInitMessageWindow(i);
-    }
-    for (i = 0; i < 8; i++) {
-        TOInitMacroCmd(i);
-    }
+    initMessageAreas();
     TOMenuInit();
     TOBtlInit();
     TODapsInit();
@@ -357,9 +352,9 @@ void TOReset2(void)
 {
     TOSeqClearSlots();
     TkMenuInitSeq();
-    TkMenuSetSceneDataAdrs(0, g_TOSeqSysData);
-    TkMenuSetSceneDataAdrs(1, g_TOSeqMenuData);
-    TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
+    TkMenuSetSceneDataAdrs(TO_SEQ_SYSTEM, g_TOSeqSysData);
+    TkMenuSetSceneDataAdrs(TO_SEQ_MENU, g_TOSeqMenuData);
+    TkMenuSetSceneDataAdrs(TO_SEQ_BATTLE, g_TOSeqBattleData);
     TOSeqInitParam();
 }
 
