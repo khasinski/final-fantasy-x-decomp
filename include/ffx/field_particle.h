@@ -235,7 +235,7 @@ extern int Ch_DataReadSync(int h);
 extern int MsCDreadWeapon(int id, BtlChr *c, int mode);
 extern void MsBtlReadPlayerProcess(int id, int v);
 extern void MsBtlReadMonsterProcess(int id, int v);
-extern void *MsBtlWeaponRegist(int chr_id, int a1, int slot);
+extern void *MsBtlWeaponRegist(int chr_id, int readPending, int slot);
 
 /* View of the texture swap groups in YiRenderWork (wA0108 and grp). */
 typedef struct { int a, b, c, d, e, f, g; } S2ClrIn;

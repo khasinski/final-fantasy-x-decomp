@@ -209,7 +209,7 @@ int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *
     return ret;
 }
 
-void MsSelectRandomFormation(int arg0)
+void MsSelectRandomFormation(int partyCount)
 {
     BattleFormation *p = (BattleFormation *)btl.sceneBanks[0].data;
     int n = p->formationCount;
@@ -218,7 +218,7 @@ void MsSelectRandomFormation(int arg0)
     int idx;
 
     for (idx = 0; idx < n; idx++, p++) {
-        if (p->partyCount == arg0) {
+        if (p->partyCount == partyCount) {
             if (first < 0) {
                 first = idx;
             }

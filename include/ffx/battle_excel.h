@@ -87,7 +87,7 @@ int MsActionRequest(int id, int b, int c, int d, int e, BattleCommand *command);
 int MsCheckSummon(int id, BtlChr *chr, int mode, BattleCommand *command);
 void TkChPatchM160(Chr *chr, int v);
 int MsDetachWeapon(int a, int b);
-void MsSelectRandomFormation(int a);
+void MsSelectRandomFormation(int partyCount);
 typedef struct MagicEffectOverride {
     u16 commandId;
     u16 magicEffect[2];

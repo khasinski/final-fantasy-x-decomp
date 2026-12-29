@@ -386,7 +386,7 @@ BtlChr *MsGetWeaponSpecial(int kind, int flag) {
 extern int MsSetChrDirF(int, float);
 extern int MsSetWeaponEffectAttribute(int, void *);
 
-void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
+void *MsBtlWeaponRegist(int chr_id, int readPending, int slot)
 {
     float pos[4];
     BtlChr *chr = MsGetChr(chr_id);
@@ -479,7 +479,7 @@ void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
             Ch_SetTransparent(hdl, 1.0f, 8);
         }
         MsAttachWeapon(chr_id, slot);
-        if (a1 == 0) {
+        if (readPending == 0) {
             MsSetWeaponEffectAttribute(chr_id, chr);
         }
     }
