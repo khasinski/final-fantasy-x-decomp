@@ -45,7 +45,7 @@ void t_md_init(OmdH *omd, const u8 *r, u8 *out, u32 eeOmd, const u8 *zbuf)
     __builtin_memset(&req, 0, sizeof(req));
     req.flags = GET(0);
     req.workBuffer = (void *)(uptr)GET(4);
-    req.drawId = GET(8);
+    req.alphaBlend = GET(8);
     req.color.packed = GET(0x18);
     req.geometry.points = (void *)(uptr)GET(0x38);
     req.geometry.normals = (void *)(uptr)GET(0x3C);

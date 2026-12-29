@@ -255,17 +255,17 @@ CASES.update({
                            "ovl_trace_triangle(a0, a1, a2, (float *)(a3 + 208), (s32 *)(a3 + 212), (s8)a3[219], a4));"),
     "chr triangle": ("tppppppp", "T_SEL(CHR_VU0_INIT_STATE(a0, a1, a2, a3, a1 + 0x60, a1 + 0x70, 0), T_NONE); T_SEL(CHR_VU0_MUL_MTX(a0, a4), T_NONE); "
                      "T_SEL(CHR_VU0_DRAW_TRI(a0, a5, a6), chr_test(a0, a1, a2, a3, a4, a5, a6, a7));"),
-    "p1 reflection": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4818(prim, a8, a2, a3, a0, \"4\"), "
+    "p1 reflection": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_REFLECTION_FOG(prim, a8, a2, a3, a0, \"4\"), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_ENV));"),
-    "p1 reflection unlit": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4FD0(prim, a8, a2, a3, a0, \"5\"), "
+    "p1 reflection unlit": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_REFLECTION(prim, a8, a2, a3, a0, \"5\"), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_ENV));"),
-    "p1 fade": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_2FE0(prim, a8, a2, a3, a0), "
+    "p1 fade": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_WEIGHT_FADE_VTX16(prim, a8, a2, a3, a0), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_FADE));"),
-    "p1 fade fog": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_3078(prim, a8, a2, a3, a0), "
+    "p1 fade fog": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_WEIGHT_FADE(prim, a8, a2, a3, a0), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_LIT | P1_MD_FADE | P1_MD_PRIM_COLOR | P1_MD_FOG));"),
-    "p1 pieces": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_73A8(prim, a8, a2, a3, a0), "
+    "p1 pieces": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_DISSOLVE_VTX16(prim, a8, a2, a3, a0), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_PRIM_COLOR | 256));"),
-    "p1 pieces fog": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_7938(prim, a8, a2, a3, a0, \"b 5b\\n\\taddi $14, $14, 1\\n\\t\"), "
+    "p1 pieces fog": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_DISSOLVE(prim, a8, a2, a3, a0, \"b 5b\\n\\taddi $14, $14, 1\\n\\t\"), "
            "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_LIT | P1_MD_PRIM_COLOR | P1_MD_FOG | 256));"),
     "p1 transform": ("ptppphtp", "T_SEL(P1_MD_TRANSFORM_VERTS_5E50(a5, a0, a1), p1_test_transform(a0, a1, a2, a3, a4, a5, a6, a7));"),
 })
@@ -590,8 +590,8 @@ static void chr_test(u8 *b, u8 *c, u8 *tbl, u8 *projection, u8 *local, u8 *tri, 
     __builtin_memcpy(&spr, b, 0x100);
     __builtin_memcpy(&spr.fog_tex0, b + 0x110, 16);
     __builtin_memcpy(spr.vu0_state, b + 0x120, sizeof(spr.vu0_state));
-    __builtin_memcpy(&ctx.f50, c + 0x50, 8);
-    ctx.q58 = *(u64 *)(c + 0x58);
+    __builtin_memcpy(&ctx.fogFullY, c + 0x50, 8);
+    ctx.zbuf = *(u64 *)(c + 0x58);
     ctx.light_colors = p + 0x200, ctx.light_directions = p + 0x280;
     spr.cur = p;
     CHR_VU0_INIT_STATE(&spr, &ctx, tbl, projection, c + 0x60, p + 0x2C0, ctx);

@@ -7,7 +7,7 @@ from tools import overlay_targets as ov
 from tools.shift_pal import OUT, PAL
 from tools.status_sections import symbols
 
-# The V6 wrappers in 09192 and 09613 call the table D_01B006E8.
+# The V6 wrappers in 09192 and 09613 call the table at 0x01B006E8.
 # 09754 uses g_particle_prop_ops for the vector rather than its first row.
 VECTORS = {9192: 0x6e8, 9613: 0x6e8, 9754: 0x620}
 ROW = struct.Struct("<10I")  # T6_PrOps in include/ffx/types_abm.h
