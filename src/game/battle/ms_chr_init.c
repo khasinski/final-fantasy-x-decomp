@@ -92,7 +92,7 @@ void MsBtlGetItemMem(void) {
     }
     btl_ply_win = user_malloc(BTL_CHR_MAX * sizeof(*btl_ply_win), 5, g_MsBtlPlyWinMemLabel, -1);
     if (btl_ply_win) {
-        MsStructFill((u16 *)btl_ply_win, BTL_CHR_MAX * sizeof(*btl_ply_win), BTL_EMPTY_SLOT);
+        MsStructFill((u16 *)btl_ply_win, BTL_CHR_MAX * sizeof(*btl_ply_win), SLOT_EMPTY);
     }
 }
 
@@ -114,7 +114,7 @@ int MsGetChrID(BtlChr *actor)
     int motionGroup = 0;
     int index = 0;
     int character = actor->chrNum;
-    int row = character & BTL_ROW_MASK;
+    int row = character & TABLE_ROW_MASK;
 
     switch (character >> 12) {
     case 0:
@@ -395,7 +395,7 @@ int MsGetChrCommandFlag(int id, int command) {
     int word;
     int mask;
 
-    command &= BTL_ROW_MASK;
+    command &= TABLE_ROW_MASK;
     mask = 1 << (command & 15);
     word = command / 16;
     if (c->params.knownCommands[word] & mask) {
@@ -412,7 +412,7 @@ void MsSetRamChrCommand(int id, int command, int known) {
     int word;
     int mask;
 
-    command &= BTL_ROW_MASK;
+    command &= TABLE_ROW_MASK;
     word = command / 16;
     mask = 1 << (command & 15);
     if (known) {
@@ -427,7 +427,7 @@ void MsSetRamChrCommandUse(int id, int command, int disabled) {
     int word;
     int mask;
 
-    command &= BTL_ROW_MASK;
+    command &= TABLE_ROW_MASK;
     word = command / 16;
     mask = 1 << (command & 15);
     if (disabled) {
@@ -452,14 +452,14 @@ int MsGetSaveItemNum(int);
 /* A set bit blocks a command. Summoning the Sisters requires all three. */
 int MsGetCommandUse(int id, int cmd)
 {
-    int i = cmd & BTL_ROW_MASK;
+    int i = cmd & TABLE_ROW_MASK;
     int r = 0;
     BtlChr *c;
     int w;
     int m;
 
     switch (cmd >> 12) {
-    case BTL_TABLE_COMMAND:
+    case TABLE_COMMAND:
         c = MsGetChr(id);
         w = i / 16;
         m = 1 << (cmd & 0xF);
@@ -480,7 +480,7 @@ int MsGetCommandUse(int id, int cmd)
             r = 1;
         }
         break;
-    case BTL_TABLE_ITEM:
+    case TABLE_ITEM:
         if (cmd == (u16)g_BtlPendingUseItem && MsGetSaveItemNum(cmd) <= 0) {
             r = 1;
         }
@@ -492,7 +492,7 @@ int MsGetCommandUse(int id, int cmd)
 void MsSetCommandUse(int id, int cmd, int on)
 {
     BtlChr *c;
-    int i = cmd & BTL_ROW_MASK;
+    int i = cmd & TABLE_ROW_MASK;
     int w;
     int m;
 
@@ -500,7 +500,7 @@ void MsSetCommandUse(int id, int cmd, int on)
     case 0:
         MsGetChr(i)->commandUseOn = on;
         break;
-    case BTL_TABLE_COMMAND:
+    case TABLE_COMMAND:
         c = MsGetChr(id);
         w = i / 16;
         m = 1 << (cmd & 0xF);
@@ -515,7 +515,7 @@ void MsSetCommandUse(int id, int cmd, int on)
 
 int MsCheckIdBit(s16 *bits, int n) {
     int mask;
-    n &= BTL_ROW_MASK;
+    n &= TABLE_ROW_MASK;
     mask = 1 << (n & 15);
     if (bits[n / 16] & mask) {
         return -1;
@@ -641,7 +641,7 @@ void MsSetRamChr(int unused, int id)
                 params->name[j] = name[j];
             }
             for (j = 0; j < 2; j++) {
-                params->equipmentIds[j] = BTL_EMPTY_SLOT;
+                params->equipmentIds[j] = SLOT_EMPTY;
             }
             params->maxHp = m->hp;
             params->maxMp = m->mp;
@@ -701,7 +701,7 @@ void MsSetRamChr(int unused, int id)
             }
             params->extraStatusResist = m->extraStatusResist;
             params->forcedCommand = m->forcedCommand;
-            params->guardedId = params->guardAttackerId = params->skipCommand = BTL_EMPTY_SLOT;
+            params->guardedId = params->guardAttackerId = params->skipCommand = SLOT_EMPTY;
             params->iconType = m->iconType;
             params->iconNumber = 0;
         }
@@ -718,7 +718,7 @@ void MsSetRamChr(int unused, int id)
             }
         }
         for (; commandCount < COMMAND_WINDOW_SLOTS; commandCount++) {
-            btl_ply_win[id].commands[commandCount] = BTL_EMPTY_SLOT;
+            btl_ply_win[id].commands[commandCount] = SLOT_EMPTY;
         }
         if (btl.forceMonsterHpOne != 0) {
             params->currentHp = 1;
@@ -780,7 +780,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
             switch (sub) {
             case 6:
             case 17:
-                for (j = 0; j < BTL_ITEM_SLOTS; j++) {
+                for (j = 0; j < ITEM_SLOTS; j++) {
                     if (g_SaveData.itemIds[j] != 0 && g_SaveData.itemCounts[j] != 0) {
                         has = 1;
                     }
@@ -795,7 +795,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                 }
                 break;
             case MENU_WEAPON:
-                for (j = 0; j < BTL_EQUIPMENT_SLOTS; j++) {
+                for (j = 0; j < EQUIPMENT_SLOTS; j++) {
                     if (g_SaveData.equipment[j].occupied != 0 &&
                         g_SaveData.equipment[j].kind == 0 &&
                         g_SaveData.equipment[j].owner == id &&
@@ -806,7 +806,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                 }
                 break;
             case MENU_ARMOR:
-                for (j = 0; j < BTL_EQUIPMENT_SLOTS; j++) {
+                for (j = 0; j < EQUIPMENT_SLOTS; j++) {
                     if (g_SaveData.equipment[j].occupied != 0 &&
                         g_SaveData.equipment[j].kind == 1 &&
                         g_SaveData.equipment[j].owner == id &&
@@ -849,7 +849,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
         int empty;
 
         cmd = MsGetRomPlyCommand(i, 0);
-        cmd_id = i + (BTL_TABLE_COMMAND << 12);
+        cmd_id = i + (TABLE_COMMAND << 12);
         list = 0;
         max = 0;
         if ((cmd->action.menuFlags & 7) == 0) {
@@ -891,12 +891,12 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
         empty = -1;
         if (list != 0) {
             for (j = 0; j < max; j++) {
-                if (list[j] == BTL_EMPTY_SLOT && empty < 0) {
+                if (list[j] == SLOT_EMPTY && empty < 0) {
                     empty = j;
                 }
                 if (list[j] == cmd_id) {
                     if (on == 0) {
-                        list[j] = BTL_EMPTY_SLOT;
+                        list[j] = SLOT_EMPTY;
                     } else {
                         on = -1;
                     }
@@ -933,9 +933,9 @@ void MsBuildGearList(int id) {
         } else {
             dst = win[id].armor;
         }
-        for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++) {
+        for (i = 0; i < EQUIPMENT_SLOTS; i++) {
             if (g_SaveEquipment[i].occupied != 0 && g_SaveEquipment[i].kind == kind && g_SaveEquipment[i].owner == id && !((g_SaveEquipment[i].flags >> 1) & 1)) {
-                dst[n++] = i + BTL_EQUIPMENT_BASE;
+                dst[n++] = i + EQUIPMENT_BASE;
             }
         }
     }

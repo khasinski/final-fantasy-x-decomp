@@ -640,7 +640,7 @@ static inline void TkBtlEnd_Step(s32 *state, int step, int pad, int rep, int trg
             return;
         }
         if (trg & OP_PAD_CIRCLE) {
-            if (BtlEnd_SelectedWeapon()->equippedBy != BTL_EMPTY_SLOT) {
+            if (BtlEnd_SelectedWeapon()->equippedBy != SLOT_EMPTY) {
                 SndSepPlaySimple(MENU_SE_ERROR);
             } else {
                 SndSepPlaySimple(MENU_SE_CURSOR);
@@ -808,7 +808,7 @@ static inline void TkBtlEnd_Step(s32 *state, int step, int pad, int rep, int trg
         }
         if (trg & OP_PAD_CIRCLE) {
             SaveEquipment *weapon = MsGetSaveWeapon(g_BtlEndSaveWeaponList[g_BtlEndSpoilWeaponTop + g_TkBtlEndSpoilWeaponCursor[BTLEND_OWNED]], &buf);
-            if (weapon->equippedBy == BTL_EMPTY_SLOT || !weapon->occupied) {
+            if (weapon->equippedBy == SLOT_EMPTY || !weapon->occupied) {
                 SndSepPlaySimple(MENU_SE_CURSOR);
                 MsExchangeSaveWeapon();
                 TkBtlEnd_Step(state, BTLEND_SWAP_END, pad, rep, trg);
@@ -1304,7 +1304,7 @@ void BtlEnd_DrawWeaponPlate(s32 index, s32 x, s32 y, s32 fixed)
         weapon = MsGetSaveWeapon(id, buf);
         if (weapon->occupied != 0) {
             TOMkpShapeByKind(x, y, 1);
-            if (weapon->equippedBy != BTL_EMPTY_SLOT) {
+            if (weapon->equippedBy != SLOT_EMPTY) {
                 TOMkpMenuIconWeaponName(id, x, y, 1);
                 return;
             }
@@ -1427,7 +1427,7 @@ void BtlEnd_DrawWeaponAbilities(int slideX)
     if (weapon->occupied != 0) {
         for (i = 0; i < weapon->slots; i++) {
             u16 ability = weapon->abilities[i];
-            if (ability == 0 || ability == BTL_EMPTY_SLOT) {
+            if (ability == 0 || ability == SLOT_EMPTY) {
                 TOMkpShapeByKind(px, y, 0x11);
             } else {
                 TOMkpShapeByKind(px, y, 0x11);
@@ -1586,7 +1586,7 @@ int BtlEnd_InParty(int id) {
 
     MsGetSavePartyMember(&members[0], &members[1], &members[2]);
     for (i = 0; i < 3; i++) {
-        if (id == members[i] && id != BTL_EMPTY_SLOT) {
+        if (id == members[i] && id != SLOT_EMPTY) {
             return 1;
         }
     }

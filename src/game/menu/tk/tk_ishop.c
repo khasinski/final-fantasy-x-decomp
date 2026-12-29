@@ -16,7 +16,7 @@
 #include "ffx/globals.h"
 #include "ffx/op_pad.h"
 #include "ffx/menu_screens.h"
-#include "ffx/battle_ids.h"
+#include "ffx/inventory_ids.h"
 
 enum { ISHOP_FILES = 47, ISHOP_PRICE_TABLE = 1, ISHOP_STOCK_TABLE = 3 };
 enum { ISHOP_BUY, ISHOP_SELL, ISHOP_EXIT, ISHOP_OPTIONS };
@@ -115,7 +115,7 @@ void MenuIShop_Start(void)
 int MenuShop_Price(int id)
 {
     s64 cost;
-    ShopPrice *price = TkMn2GetExcelData(id & BTL_ROW_MASK, g_TkMenuIShopPriceTable);
+    ShopPrice *price = TkMn2GetExcelData(id & TABLE_ROW_MASK, g_TkMenuIShopPriceTable);
 
     cost = (u32)price->gil;
     cost *= Get_g_AtelShopRatio();
@@ -129,7 +129,7 @@ int MenuShop_Price(int id)
 int MenuShop_SellPrice(int id)
 {
     long sellPrice;
-    ShopPrice *price = TkMn2GetExcelData(id & BTL_ROW_MASK, g_TkMenuIShopPriceTable);
+    ShopPrice *price = TkMn2GetExcelData(id & TABLE_ROW_MASK, g_TkMenuIShopPriceTable);
 
     sellPrice = NkzGetItemSellPrice(g_TkMenuIShopShopId, price->gil);
     return sellPrice;
@@ -147,7 +147,7 @@ void MenuIShop_CountSlots(void)
 #endif
     count = 0;
     for (i = 0; i < 16; i++) {
-        if (stock->ids[i] != BTL_EMPTY_SLOT && stock->ids[i] != 0) {
+        if (stock->ids[i] != SLOT_EMPTY && stock->ids[i] != 0) {
             count++;
         } else {
             break;
@@ -172,8 +172,8 @@ void MenuShop_BuyWindowCtrl(Task *window)
     trig = TOMenuGetControlPadTrg();
     affordable = MsGetGIL() / price;
     maxCount = affordable;
-    if (maxCount + MENU_SHOP(window)->owned > BTL_ITEM_STACK_MAX) {
-        maxCount = BTL_ITEM_STACK_MAX - MENU_SHOP(window)->owned;
+    if (maxCount + MENU_SHOP(window)->owned > ITEM_STACK_MAX) {
+        maxCount = ITEM_STACK_MAX - MENU_SHOP(window)->owned;
     }
     st = window->state;
     state = &window->state;
@@ -461,7 +461,7 @@ int MenuShop_CanBuy(int id)
 {
     int price = MenuShop_Price(id);
 
-    if (MsGetSaveItemNum(id) >= BTL_ITEM_STACK_MAX || MsGetGIL() < price) {
+    if (MsGetSaveItemNum(id) >= ITEM_STACK_MAX || MsGetGIL() < price) {
         return 0;
     }
     return 1;
@@ -948,7 +948,7 @@ again:
         ShopStock *stock = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
         u8 *msg;
 
-        if (MsGetSaveItemNum(stock->ids[g_TkMenuIShopSelWindow->selection]) >= BTL_ITEM_STACK_MAX) {
+        if (MsGetSaveItemNum(stock->ids[g_TkMenuIShopSelWindow->selection]) >= ITEM_STACK_MAX) {
             msg = TkMenuMainMes(WSHOP_TEXT_NO_ROOM);
         } else {
             msg = TkMenuMainMes(WSHOP_TEXT_NO_GIL);

@@ -90,7 +90,7 @@ extern char g_MenuItemSortGearExchangeFmt[];
 /* Within each owner's weapons or armor, break ties by slot count, then by ability ID in slot order. */
 void MenuItem_SortGear(MenuListRow *tbl, int ofs, int count)
 {
-    u32 masks[BTL_EQUIPMENT_SLOTS * GEAR_MASK_WORDS];
+    u32 masks[EQUIPMENT_SLOTS * GEAR_MASK_WORDS];
     u8 *name;
     int i;
     int j;
@@ -105,7 +105,7 @@ void MenuItem_SortGear(MenuListRow *tbl, int ofs, int count)
         printf(g_MenuItemSortGearIdPosFmt, (tbl + ofs)[i].id, ofs + i);
         for (j = 0; j < weapon->slots; j++) {
             u16 ability = weapon->abilities[j];
-            if (ability != BTL_EMPTY_SLOT) {
+            if (ability != SLOT_EMPTY) {
                 int word;
                 int bit;
                 printf(g_MenuItemSortGearAbilityIdFmt, ability);
@@ -405,7 +405,7 @@ void MenuItem_DrawGearInfo(Task *t) {
             } else {
                 eq = TkMenuGetWeapon(chr);
             }
-            if (eq != BTL_EMPTY_SLOT) {
+            if (eq != SLOT_EMPTY) {
                 cur = MsGetSaveWeapon(eq, &buf);
             } else {
                 cur = 0;
@@ -1973,7 +1973,7 @@ void MenuItem_SortInventory(void)
     types = MsSaveItemTypeBuffer(&size);
     numbers = MsSaveItemNumBuffer(&size);
     for (; i < 256; i++) {
-        types[i] = BTL_EMPTY_SLOT;
+        types[i] = SLOT_EMPTY;
         numbers[i] = 0;
         counts[i] = 0;
     }
@@ -1981,14 +1981,14 @@ void MenuItem_SortInventory(void)
         int quantity;
         int index = item->id;
         quantity = item->b2;
-        index &= BTL_ROW_MASK;
+        index &= TABLE_ROW_MASK;
         if (quantity != 0) counts[index] = item->b2;
     }
     order = g_TkMenuItemSortOrder;
     while ((type = *order++) != 0xFFFF) {
-        if (counts[type & BTL_ROW_MASK] != 0) {
+        if (counts[type & TABLE_ROW_MASK] != 0) {
             *types++ = type;
-            *numbers++ = counts[type & BTL_ROW_MASK];
+            *numbers++ = counts[type & TABLE_ROW_MASK];
         }
     }
     TkMenuItemRefresh(TK_ITEMS_ALL);

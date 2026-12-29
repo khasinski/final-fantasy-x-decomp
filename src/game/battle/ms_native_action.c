@@ -822,7 +822,7 @@ int Native_70f1_btlCommandClear(Actor *a) {
     BtlPlyWin *win = &btl_ply_win[id];
     int i;
     for (i = 0; i < 20; i++) {
-        win->commands[i] = BTL_EMPTY_SLOT;
+        win->commands[i] = SLOT_EMPTY;
     }
     return 0;
 }
@@ -834,7 +834,7 @@ int Native_70f2_btlCommandSet(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     int i;
 
     for (i = 0; i < 20; i++) {
-        if (list[i] == BTL_EMPTY_SLOT) {
+        if (list[i] == SLOT_EMPTY) {
             list[i] = v;
             break;
         }

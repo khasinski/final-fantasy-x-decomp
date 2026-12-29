@@ -967,7 +967,7 @@ void MsBattleProcess_ChrDamage(void)
             btl.musicLowered = 0;
             MsMusicVolume(0x7F, 0x1E);
         }
-        btl.parsedCommandId = BTL_EMPTY_SLOT;
+        btl.parsedCommandId = SLOT_EMPTY;
         btl.touchIgnoredChrs = 0;
         btl.effects.bytes.cursorActive = 0;
         btl.reflected = 0;
@@ -1565,7 +1565,7 @@ void MsBattleProcess_DebugStatus(void)
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }
-    if (btl.parsedCommandId != BTL_EMPTY_SLOT) {
+    if (btl.parsedCommandId != SLOT_EMPTY) {
         u8 c = btl.commandActor;
         sprintf(buf, g_MsDebugStatusMotionFmt, c, btl.parsedCommandId, MsGetMotionNum(c));
         TODapsSetPos(0xC8, line * 13 + 8);
@@ -1611,13 +1611,13 @@ int MsSetBerserkCommand(int id, BtlChr *c, BattleCommand *e, int sub, int sameSi
             r = -1;
         } else {
             r = -2;
-            cmd = BTL_EMPTY_SLOT;
+            cmd = SLOT_EMPTY;
             targets = 0;
         }
         e->id = id;
         e->actionCount = 1;
         e->actions[0].commandIds[0] = cmd;
-        e->actions[0].commandIds[1] = BTL_EMPTY_SLOT;
+        e->actions[0].commandIds[1] = SLOT_EMPTY;
         e->actions[0].targets = targets;
         MsSetBtlCommand(e, 0, sub);
     }
@@ -1684,14 +1684,14 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int sub) {
                 r = -1;
             } else {
                 r = -2;
-                cmd = BTL_EMPTY_SLOT;
+                cmd = SLOT_EMPTY;
                 mask = 0;
             }
             e->id = id;
             e->actions[0].targets = mask;
             e->actionCount = 1;
             e->actions[0].commandIds[0] = cmd;
-            e->actions[0].commandIds[1] = BTL_EMPTY_SLOT;
+            e->actions[0].commandIds[1] = SLOT_EMPTY;
             MsSetBtlCommand(e, 0, sub);
         }
     }
@@ -1803,7 +1803,7 @@ int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int sub) {
             if (c->params.doomCount == 0 || --c->params.doomCount == 0) {
                 r = 1;
                 e->actions[0].commandIds[0] = BTL_CMD_DEATH;
-                e->actions[0].commandIds[1] = BTL_EMPTY_SLOT;
+                e->actions[0].commandIds[1] = SLOT_EMPTY;
                 e->actions[0].targets = 1 << id;
                 e->id = id;
                 e->actionCount = 1;
@@ -1836,7 +1836,7 @@ int MsSetChrMimic(int id, BtlChr *c, BattleCommand *ent) {
                 flag = -1;
                 break;
             }
-            if (cmd_id != BTL_EMPTY_SLOT) {
+            if (cmd_id != SLOT_EMPTY) {
                 BattleActionData *cd = MsGetComData(cmd_id, 0);
                 flag |= (cd->flags >> ACTION_COPYABLE_BIT) & 1;
 #ifdef FFX_TARGET_SEP28

@@ -1297,15 +1297,15 @@ int MsAutoPotionProcess(int id, BtlChr *c, int sourceId) {
 
     if ((u32)c->params.currentHp <= (u32)c->params.maxHp / 2 && MsCheckCommandCue2(id, CUE_AUTO_POTION) != 0 &&
         MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
-        if (MsGetSaveItemNum(BTL_ITEM_POTION) > 0) {
+        if (MsGetSaveItemNum(ITEM_POTION) > 0) {
             sub = 1;
-            item = BTL_ITEM_POTION;
-        } else if (MsGetSaveItemNum(BTL_ITEM_HI_POTION) > 0) {
+            item = ITEM_POTION;
+        } else if (MsGetSaveItemNum(ITEM_HI_POTION) > 0) {
             sub = 2;
-            item = BTL_ITEM_HI_POTION;
-        } else if (MsGetSaveItemNum(BTL_ITEM_X_POTION) > 0) {
+            item = ITEM_HI_POTION;
+        } else if (MsGetSaveItemNum(ITEM_X_POTION) > 0) {
             sub = 3;
-            item = BTL_ITEM_X_POTION;
+            item = ITEM_X_POTION;
         }
         if (item > 0) {
             MsAutoInsertCommand(id, id, sourceId, item, sub | CUE_AUTO_POTION);
@@ -1344,24 +1344,24 @@ int MsAutoCureProcess(int id, BtlChr *c, int sourceId, int oldPoison, int oldZom
             silence = 1;
         }
         if (cnt > 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
-            if (cnt >= 2 && MsGetSaveItemNum(BTL_ITEM_REMEDY) > 0) {
+            if (cnt >= 2 && MsGetSaveItemNum(ITEM_REMEDY) > 0) {
                 sub = 5;
-                item = BTL_ITEM_REMEDY;
-            } else if (poison != 0 && MsGetSaveItemNum(BTL_ITEM_ANTIDOTE) > 0) {
+                item = ITEM_REMEDY;
+            } else if (poison != 0 && MsGetSaveItemNum(ITEM_ANTIDOTE) > 0) {
                 sub = 1;
-                item = BTL_ITEM_ANTIDOTE;
-            } else if (zombie != 0 && MsGetSaveItemNum(BTL_ITEM_HOLY_WATER) > 0) {
+                item = ITEM_ANTIDOTE;
+            } else if (zombie != 0 && MsGetSaveItemNum(ITEM_HOLY_WATER) > 0) {
                 sub = 2;
-                item = BTL_ITEM_HOLY_WATER;
-            } else if (darkness != 0 && MsGetSaveItemNum(BTL_ITEM_EYE_DROPS) > 0) {
+                item = ITEM_HOLY_WATER;
+            } else if (darkness != 0 && MsGetSaveItemNum(ITEM_EYE_DROPS) > 0) {
                 sub = 3;
-                item = BTL_ITEM_EYE_DROPS;
-            } else if (silence != 0 && MsGetSaveItemNum(BTL_ITEM_ECHO_SCREEN) > 0) {
+                item = ITEM_EYE_DROPS;
+            } else if (silence != 0 && MsGetSaveItemNum(ITEM_ECHO_SCREEN) > 0) {
                 sub = 4;
-                item = BTL_ITEM_ECHO_SCREEN;
-            } else if (MsGetSaveItemNum(BTL_ITEM_REMEDY) > 0) {
+                item = ITEM_ECHO_SCREEN;
+            } else if (MsGetSaveItemNum(ITEM_REMEDY) > 0) {
                 sub = 5;
-                item = BTL_ITEM_REMEDY;
+                item = ITEM_REMEDY;
             }
         }
         if (item > 0) {
@@ -1377,7 +1377,7 @@ int MsAutoPhenixProcess(int id, BtlChr *unusedChr, int sourceId) {
     int end;
     int ok;
     if (MsGetRamChrMonster(id) == 0) {
-        ok = MsGetSaveItemNum(BTL_ITEM_PHOENIX_DOWN);
+        ok = MsGetSaveItemNum(ITEM_PHOENIX_DOWN);
         i = 0;
         end = BTL_MON_TOP;
     } else {
@@ -1390,8 +1390,8 @@ int MsAutoPhenixProcess(int id, BtlChr *unusedChr, int sourceId) {
             BtlChr *chr = MsGetChr(i);
             if (chr->condition.bytes.death == 0 && ((chr->params.abilityFlags[0] >> BTL_AB0_AUTO_PHOENIX) & 1) &&
                 MsAutoCommandStatusCheck(chr, 1, 1, 1) != 0) {
-                r = BTL_ITEM_PHOENIX_DOWN;
-                MsAutoInsertCommand(i, id, sourceId, BTL_ITEM_PHOENIX_DOWN, CUE_AUTO_PHOENIX);
+                r = ITEM_PHOENIX_DOWN;
+                MsAutoInsertCommand(i, id, sourceId, ITEM_PHOENIX_DOWN, CUE_AUTO_PHOENIX);
                 break;
             }
         }

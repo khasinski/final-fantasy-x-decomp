@@ -50,7 +50,7 @@ void MenuEquip_DrawWeaponAbilities(void)
     int x;
     int y;
 
-    if (g_TkMenuEquipAbilityGear != BTL_EMPTY_SLOT) {
+    if (g_TkMenuEquipAbilityGear != SLOT_EMPTY) {
         i = 0;
         weapon = MsGetSaveWeapon(g_TkMenuEquipAbilityGear, &buf);
         x = g_TkMenuEquipAbilityPos[0];
@@ -64,7 +64,7 @@ void MenuEquip_DrawWeaponAbilities(void)
         for (i = 0; i < 4; i++, y += TK_ROW_HEIGHT) {
             int id = weapon->abilities[i];
 
-            if (id != 0 && id != BTL_EMPTY_SLOT) {
+            if (id != 0 && id != SLOT_EMPTY) {
                 TkMenuDrawMenuAbility(id, x, y, 0);
             }
         }
@@ -201,7 +201,7 @@ void MenuEquip_PickItem(void)
     if (e->id != 0) {
         g_TkMenuEquipAbilityGear = e->id;
     } else {
-        g_TkMenuEquipAbilityGear = BTL_EMPTY_SLOT;
+        g_TkMenuEquipAbilityGear = SLOT_EMPTY;
     }
 }
 
@@ -520,7 +520,7 @@ again:
         type = MenuEquip_IsArmorMode();
         e = SYS_TBL;
         e += g_TkMenuEquipWeaponWindow->results[0];
-        item = (e->id != 0) ? e->id : BTL_EMPTY_SLOT;
+        item = (e->id != 0) ? e->id : SLOT_EMPTY;
         /* Recalculate with the new gear, then restore both gauges before asking about a loss. */
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
@@ -592,7 +592,7 @@ again:
         MenuListRow *e = SYS_TBL;
         int item;
         e += g_TkMenuEquipWeaponWindow->results[0];
-        item = (e->id != 0) ? e->id : BTL_EMPTY_SLOT;
+        item = (e->id != 0) ? e->id : SLOT_EMPTY;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
         g_TkMenuEquipKeptHP[chr] = TkMenuGetHP(chr);
@@ -655,7 +655,7 @@ void MenuEquip_Open(Task *t)
 
     t->control.step = EQUIP_INIT;
     g_TkMenuEquipListOpen = 0;
-    g_TkMenuEquipAbilityGear = BTL_EMPTY_SLOT;
+    g_TkMenuEquipAbilityGear = SLOT_EMPTY;
     g_TkMenuFaceSlideRatio = 0;
     g_TkMenuFaceSlideFromPos = TkMenuGetCurrentPlayerPos();
     g_TkMenuFaceSlideToPos = TkMenuGetCurrentPlayerPos();

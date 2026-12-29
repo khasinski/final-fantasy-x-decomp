@@ -365,7 +365,7 @@ int TODrawWaitBtlWinMain(BattleMenuWindow *window)
         int x;
         int y;
 
-        if (window->items[i] == BTL_EMPTY_SLOT) {
+        if (window->items[i] == SLOT_EMPTY) {
             continue;
         }
         usage = TOCheckBtlCommandUse(window->owner, window->items[i]);
@@ -761,7 +761,7 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *window)
         int y;
         int j;
 
-        if (window->items[i] == BTL_EMPTY_SLOT) {
+        if (window->items[i] == SLOT_EMPTY) {
             continue;
         }
         usage = TOCheckBtlCommandUse(window->owner, window->items[i]);
@@ -941,7 +941,7 @@ s32 TODrawWaitBtlWinWeapon(BattleMenuWindow *window)
         TOBtlAddCursorQueue(TO_CURSOR_HAND, x, y);
     }
     weapon = window->items[window->cursor];
-    if (weapon != BTL_EMPTY_SLOT) {
+    if (weapon != SLOT_EMPTY) {
         TOBtlDrawWeaponAbilityWindow(weapon, window->frame[2] + 20, 365);
     }
     return 0;

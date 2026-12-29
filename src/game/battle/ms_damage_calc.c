@@ -899,7 +899,7 @@ int DmgCalc_MagicBooster(BtlChr *c, BattleActionData *t, int kind, int *dmg) {
 }
 
 int DmgCalc_Alchemy(BtlChr *c, BattleActionData *act, int commandId, int formula, int dmg) {
-    if (((c->params.abilityFlags[0] >> BTL_AB0_ALCHEMY) & 1) && (commandId >> 12) == BTL_TABLE_ITEM &&
+    if (((c->params.abilityFlags[0] >> BTL_AB0_ALCHEMY) & 1) && (commandId >> 12) == TABLE_ITEM &&
         ((act->attackFlags >> BTL_ATTACK_HEALS) & 1)) {
         if (formula == BTL_FORMULA_FIXED || formula == BTL_FORMULA_MAX_RATIO) {
             dmg <<= 1;
@@ -989,10 +989,10 @@ BattleActionData *MsGetCommand(int id, int logError, int stop_cmd, const BattleA
                 cmd = *io_cmd;
             }
         }
-        sub = cmd & BTL_ROW_MASK;
+        sub = cmd & TABLE_ROW_MASK;
         t = 0;
         switch (cmd >> 12) {
-        case BTL_TABLE_COMMAND:
+        case TABLE_COMMAND:
             /* The action is the first member. Preserve a null result from the table lookup. */
             t = (BattleActionData *)MsGetRomPlyCommand(sub, 0);
             break;
@@ -1002,7 +1002,7 @@ BattleActionData *MsGetCommand(int id, int logError, int stop_cmd, const BattleA
         case 6:
             t = MsGetRomMonCommand2(sub, 0);
             break;
-        case BTL_TABLE_ITEM:
+        case TABLE_ITEM:
             t = (BattleActionData *)MsGetRomItem(sub, 0);
             break;
         }
@@ -1507,7 +1507,7 @@ int MsCounterCommandProcess(int id, BtlChr *c, int counterId, BtlChr *counter) {
         e.id = counterId;
         e.actionCount = 1;
         e.actions[0].commandIds[0] = counter->params.forcedCommand;
-        e.actions[0].commandIds[1] = BTL_EMPTY_SLOT;
+        e.actions[0].commandIds[1] = SLOT_EMPTY;
         e.actions[0].targets = 1 << id;
         MsInsertBtlCommand(&e, 0, 1, id);
     }

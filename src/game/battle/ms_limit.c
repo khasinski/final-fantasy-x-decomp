@@ -886,7 +886,7 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
             for (j = 0; j < 2; j++) {
                 item = act->commandIds[j];
 
-                if (item != BTL_EMPTY_SLOT && item != BTL_CMD_MIX && item != BTL_CMD_ITEM && n < 2) {
+                if (item != SLOT_EMPTY && item != BTL_CMD_MIX && item != BTL_CMD_ITEM && n < 2) {
                     items[n++] = item;
                 }
             }
@@ -897,11 +897,11 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
         } else {
             MsSaveItemUse(items[0], -1);
             MsSaveItemUse(items[1], -1);
-            items[0] &= BTL_ROW_MASK;
+            items[0] &= TABLE_ROW_MASK;
             if (items[0] < 0) {
                 items[0] = 0;
             }
-            items[1] &= BTL_ROW_MASK;
+            items[1] &= TABLE_ROW_MASK;
             if (items[1] < 0) {
                 items[1] = 0;
             }

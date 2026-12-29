@@ -291,7 +291,7 @@ int MsActChangeCommand(int id, int commandId, int targets) {
             BattleCommand *command = MsGetChrCommand2(c->id);
             if (command != 0) {
                 command->actions[command->actionIndex].commandIds[0] = commandId;
-                command->actions[command->actionIndex].commandIds[1] = BTL_EMPTY_SLOT;
+                command->actions[command->actionIndex].commandIds[1] = SLOT_EMPTY;
                 command->actions[command->actionIndex].targets = targets;
             }
         }
@@ -342,14 +342,14 @@ int MsChrDelExtraCommand(int id, int commandId, int selector) {
                     for (k = j; k < EXTRA_COMMAND_SLOTS - 1; k++) {
                         chr->params.extraCommands[k] = chr->params.extraCommands[k + 1];
                     }
-                    chr->params.extraCommands[k] = BTL_EMPTY_SLOT;
+                    chr->params.extraCommands[k] = SLOT_EMPTY;
                     chr->params.extraCommandCount--;
                     for (m = 0; m < LEFT_MENU_SLOTS; m++) {
                         if (btl_ply_win[i].left[m] == commandId) {
                             for (k = m; k < LEFT_MENU_SLOTS - 1; k++) {
                                 btl_ply_win[i].left[k] = btl_ply_win[i].left[k + 1];
                             }
-                            btl_ply_win[i].left[k] = BTL_EMPTY_SLOT;
+                            btl_ply_win[i].left[k] = SLOT_EMPTY;
                             break;
                         }
                     }

@@ -90,7 +90,7 @@ void MsSetSaveStartGame(void)
     GetCD()->f8(0);
     {
         void *first = 0;
-        for (i = 0; i < BTL_EQUIPMENT_SLOTS; i++) {
+        for (i = 0; i < EQUIPMENT_SLOTS; i++) {
             SaveEquipment *dst = &g_SaveEquipment[i];
             SaveEquipment *p = MsGetExcelData(i, buf, &str_tbl);
             if (first == 0) {
@@ -150,7 +150,7 @@ void MsSetSaveStartGame(void)
     }
     /* A fresh save clears all 256 entries. The combat inventory uses 112. */
     for (; j < SAVE_ITEM_CAPACITY; j++) {
-        g_SaveData.itemIds[j] = BTL_EMPTY_SLOT;
+        g_SaveData.itemIds[j] = SLOT_EMPTY;
         g_SaveData.itemCounts[j] = 0;
     }
 
@@ -228,38 +228,38 @@ void MsDebugFullCommand(void) {
 
 void MsDebugFullItem(void) {
     int i, j;
-    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
+    for (i = 0; i < ITEM_SLOTS; i++) {
         int empty = -1;
-        for (j = 0; j < BTL_ITEM_SLOTS; j++) {
-            if (g_SaveData.itemIds[j] == BTL_ITEM_POTION + i) {
-                g_SaveData.itemCounts[j] = BTL_ITEM_STACK_MAX;
+        for (j = 0; j < ITEM_SLOTS; j++) {
+            if (g_SaveData.itemIds[j] == ITEM_POTION + i) {
+                g_SaveData.itemCounts[j] = ITEM_STACK_MAX;
                 break;
             }
-            if (g_SaveData.itemIds[j] == BTL_EMPTY_SLOT && empty < 0) {
+            if (g_SaveData.itemIds[j] == SLOT_EMPTY && empty < 0) {
                 empty = j;
             }
         }
         /* The debug command overwrites the slot chosen by the search. */
         empty = i;
         if (empty >= 0) {
-            g_SaveData.itemIds[empty] = BTL_ITEM_POTION + i;
-            g_SaveData.itemCounts[empty] = BTL_ITEM_STACK_MAX;
+            g_SaveData.itemIds[empty] = ITEM_POTION + i;
+            g_SaveData.itemCounts[empty] = ITEM_STACK_MAX;
         }
     }
 }
 
 void MsDebugAllItemsOne(void) {
     int i;
-    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
-        g_SaveData.itemIds[i] = BTL_ITEM_POTION + i;
+    for (i = 0; i < ITEM_SLOTS; i++) {
+        g_SaveData.itemIds[i] = ITEM_POTION + i;
         g_SaveData.itemCounts[i] = 1;
     }
 }
 
 void MsDebugClearItems(void) {
     int i;
-    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
-        g_SaveData.itemIds[i] = BTL_EMPTY_SLOT;
+    for (i = 0; i < ITEM_SLOTS; i++) {
+        g_SaveData.itemIds[i] = SLOT_EMPTY;
         g_SaveData.itemCounts[i] = 0;
     }
 }
@@ -267,9 +267,9 @@ void MsDebugClearItems(void) {
 void MsDebugAddItem(int delta) {
     SaveData *s = &g_SaveData;
     int i;
-    for (i = 0; i < BTL_ITEM_SLOTS; i++) {
-        s->itemIds[i] = BTL_ITEM_POTION + i;
-        s->itemCounts[i] = MsCheckRange(s->itemCounts[i] + delta, 0, BTL_ITEM_STACK_MAX);
+    for (i = 0; i < ITEM_SLOTS; i++) {
+        s->itemIds[i] = ITEM_POTION + i;
+        s->itemCounts[i] = MsCheckRange(s->itemCounts[i] + delta, 0, ITEM_STACK_MAX);
     }
 }
 
@@ -672,15 +672,15 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         break;
     case BTL_WINDOW_PREPARE:
         res = g_SaveData.itemIds;
-        cnt = BTL_ITEM_SLOTS;
+        cnt = ITEM_SLOTS;
         break;
     case BTL_WINDOW_EQUIPMENT:
         res = btl_ply_win[id].weapons;
-        cnt = BTL_EQUIPMENT_SLOTS;
+        cnt = EQUIPMENT_SLOTS;
         break;
     case BTL_WINDOW_EQUIPMENT_2:
         res = btl_ply_win[id].armor;
-        cnt = BTL_EQUIPMENT_SLOTS;
+        cnt = EQUIPMENT_SLOTS;
         break;
     case BTL_WINDOW_GIL:
         res = &btl.selection.command;
@@ -1177,8 +1177,8 @@ void MsSetSaveParam(int id)
             for (j = 0; j < 4; j++) {
                 u16 ability = equip->abilities[j];
 
-                if (ability != 0 && ability != BTL_EMPTY_SLOT) {
-                    BattleAutoAbility *autoAbility = MsGetExcelData(ability & BTL_ROW_MASK, btl.autoAbilityTable, 0);
+                if (ability != 0 && ability != SLOT_EMPTY) {
+                    BattleAutoAbility *autoAbility = MsGetExcelData(ability & TABLE_ROW_MASK, btl.autoAbilityTable, 0);
                     int mask;
                     int percent;
 
@@ -1359,13 +1359,13 @@ enum {
 };
 
 int MsSetSaveCommand(int id, int cmd, int on) {
-    if ((cmd >> 12) == BTL_TABLE_COMMAND) {
+    if ((cmd >> 12) == TABLE_COMMAND) {
         int i;
         int inv;
         int m;
         if (cmd < FIRST_SHARED_COMMAND) {
             PartySlot *p;
-            cmd &= BTL_ROW_MASK;
+            cmd &= TABLE_ROW_MASK;
             p = &g_SavePartySlots[id];
             i = cmd / 16;
             cmd &= 15;
@@ -1378,7 +1378,7 @@ int MsSetSaveCommand(int id, int cmd, int on) {
         } else {
             SaveData *p;
             cmd -= FIRST_SHARED_COMMAND;
-            cmd &= BTL_ROW_MASK;
+            cmd &= TABLE_ROW_MASK;
             p = &g_SaveData;
             i = cmd / 16;
             cmd &= 15;
@@ -1399,12 +1399,12 @@ int MsSetSaveCommand(int id, int cmd, int on) {
 
 int MsGetSaveCommand(int id, int cmd) {
     int r = 0;
-    if ((cmd >> 12) == BTL_TABLE_COMMAND) {
+    if ((cmd >> 12) == TABLE_COMMAND) {
         int i;
         int m;
         if (cmd < FIRST_SHARED_COMMAND) {
             PartySlot *p;
-            cmd &= BTL_ROW_MASK;
+            cmd &= TABLE_ROW_MASK;
             p = &g_SavePartySlots[id];
             i = cmd / 16;
             cmd &= 15;
@@ -1415,7 +1415,7 @@ int MsGetSaveCommand(int id, int cmd) {
         } else {
             SaveData *p;
             cmd -= FIRST_SHARED_COMMAND;
-            cmd &= BTL_ROW_MASK;
+            cmd &= TABLE_ROW_MASK;
             p = &g_SaveData;
             i = cmd / 16;
             cmd &= 15;
@@ -1460,12 +1460,12 @@ int MsSaveAddInfoData(int id, int kind) {
 
 int MsGetSaveCommandMenuPanel(int cmd) {
     int r = 0;
-    if ((cmd >> 12) == BTL_TABLE_COMMAND) {
+    if ((cmd >> 12) == TABLE_COMMAND) {
         SaveCommandPanel *p = MsGetSaveMenuPanel();
         int i;
         int m;
         if (cmd < FIRST_SHARED_COMMAND) {
-            cmd &= BTL_ROW_MASK;
+            cmd &= TABLE_ROW_MASK;
             i = cmd / 16;
             cmd &= 15;
             m = 1 << cmd;
@@ -1474,7 +1474,7 @@ int MsGetSaveCommandMenuPanel(int cmd) {
             }
         } else {
             cmd -= FIRST_SHARED_COMMAND;
-            cmd &= BTL_ROW_MASK;
+            cmd &= TABLE_ROW_MASK;
             i = cmd / 16;
             cmd &= 15;
             m = 1 << cmd;
@@ -1492,14 +1492,14 @@ int MsSetSaveCommandMenuPanel(int cmd, int enabled)
 {
     int result = 0;
 
-    if ((cmd >> 12) == BTL_TABLE_COMMAND) {
+    if ((cmd >> 12) == TABLE_COMMAND) {
         SaveCommandPanel *p = MsGetSaveMenuPanel();
         int i;
         int mask;
         int clear;
 
         if (cmd < FIRST_SHARED_COMMAND) {
-            cmd &= BTL_ROW_MASK;
+            cmd &= TABLE_ROW_MASK;
             i = cmd / 16;
             cmd &= 15;
             mask = 1 << cmd;
@@ -1510,7 +1510,7 @@ int MsSetSaveCommandMenuPanel(int cmd, int enabled)
             p->characterBits[i] = (p->characterBits[i] & clear) | result;
         } else {
             cmd -= FIRST_SHARED_COMMAND;
-            cmd &= BTL_ROW_MASK;
+            cmd &= TABLE_ROW_MASK;
             i = cmd / 16;
             cmd &= 15;
             mask = 1 << cmd;

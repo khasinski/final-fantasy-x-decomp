@@ -1,6 +1,8 @@
 #ifndef FFX_BATTLE_IDS_H
 #define FFX_BATTLE_IDS_H
 
+#include "ffx/inventory_ids.h"
+
 /* Both queues order automatic actions by the high nibble. A dying
  * aeon's return uses the same priority class as Auto-Life. */
 enum BattleCuePriority {
@@ -157,20 +159,6 @@ enum BattleListMode {
     LIST_MONSTERS_WITH_CURSOR = 19
 };
 
-/* High nibble selects the source of the row, low twelve bits its index. */
-enum {
-    BTL_TABLE_ITEM = 2,
-    BTL_TABLE_COMMAND = 3,
-    BTL_TABLE_DROP_EQUIPMENT = 7,
-    BTL_TABLE_MESSAGE_EQUIPMENT = 11,
-    BTL_ROW_MASK = 0xfff,
-    BTL_EQUIPMENT_BASE = 0x5000,
-    BTL_ITEM_SLOTS = 112,
-    BTL_EQUIPMENT_SLOTS = 200,
-    BTL_ITEM_STACK_MAX = 99,
-    BTL_EMPTY_SLOT = 0xff
-};
-
 /* BattleActionData.targeting bits 2..3, also used in the Item and Ability menus. */
 enum {
     BTL_TARGET_SINGLE = 0, BTL_TARGET_GROUP = 1,
@@ -290,18 +278,6 @@ enum BattleOverdriveKind {
     BTL_OD_STATUS_REELS = 0x44,
     BTL_OD_AUROCHS_REELS = 0x54,
     BTL_OD_FURY = 0x25
-};
-
-enum BattleItemId {
-    BTL_ITEM_POTION = 0x2000,
-    BTL_ITEM_HI_POTION = 0x2001,
-    BTL_ITEM_X_POTION = 0x2002,
-    BTL_ITEM_PHOENIX_DOWN = 0x2006,
-    BTL_ITEM_ANTIDOTE = 0x200a,
-    BTL_ITEM_EYE_DROPS = 0x200c,
-    BTL_ITEM_ECHO_SCREEN = 0x200d,
-    BTL_ITEM_HOLY_WATER = 0x200e,
-    BTL_ITEM_REMEDY = 0x200f
 };
 
 enum {

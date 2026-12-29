@@ -13,7 +13,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/menu_screens.h"
 #include "ffx/menu_sound.h"
-#include "ffx/battle_ids.h"
+#include "ffx/inventory_ids.h"
 
 /* The equipment window drives the ability list and both confirmation
  * dialogs. Steps shared with the next frame live in g_MenuKaizouState. */
@@ -78,7 +78,7 @@ void MenuKaizou_AddAbility(SaveEquipment *equipment, int id) {
     for (i = 0; i < equipment->slots; i++) {
         u16 ability = equipment->abilities[i];
 
-        if (ability == 0 || ability == BTL_EMPTY_SLOT) {
+        if (ability == 0 || ability == SLOT_EMPTY) {
             equipment->abilities[i] = id;
             break;
         }
@@ -411,7 +411,7 @@ void MenuKaizou_DrawWeaponAbilities(int index)
     for (slot = 0; slot < 4; slot++, y += TK_ROW_HEIGHT) {
         u16 id = equipment->abilities[slot];
 
-        if (id != 0 && id != BTL_EMPTY_SLOT) {
+        if (id != 0 && id != SLOT_EMPTY) {
             TkMenuDrawMenuAbility(id, x, y, 0);
         }
     }
@@ -508,7 +508,7 @@ int MenuKaizou_ItemUsable(Task *window, int index, int action)
     MenuListRow *row = SYS_TBL;
 
     row += index;
-    return row->b3 != BTL_EMPTY_SLOT;
+    return row->b3 != SLOT_EMPTY;
 }
 void MenuKaizou_DrawWeaponTitle(int x, int y, int index)
 {
@@ -531,7 +531,7 @@ void MenuKaizouItem_DrawRow(Task *window, int x, int y, int index, int mode)
         row += index;
         TkMn2DrawShapeByKind(x, y, TK_PLATE_ABILITY);
         TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], TK_SHAPE_ROW_ICON);
-        if (row->b3 != BTL_EMPTY_SLOT) {
+        if (row->b3 != SLOT_EMPTY) {
             int dim;
             int type = row->b2;
 
@@ -577,7 +577,7 @@ void DrawGearCustomizationMenu(Task *window)
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
     row = &list[window->selection];
-    if (row->b3 != BTL_EMPTY_SLOT) {
+    if (row->b3 != SLOT_EMPTY) {
         BattleUpgrade *upgrade = &TkMn2GetKaizou()[row->b3];
         item = upgrade->materialId;
         cost = upgrade->amount;

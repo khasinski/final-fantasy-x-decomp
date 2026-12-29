@@ -306,7 +306,7 @@ int MsUseItem(int id, BattleCommand *e, int delta) {
     for (i = 0; i < e->actionCount; s++, i++) {
         MsGetCommand(id, 0, -1, s, &tmp);
         if (tmp == BTL_CMD_MIX) break;
-        if ((tmp >> 12) == BTL_TABLE_ITEM && MsGetRamChrMonster(id) == 0) {
+        if ((tmp >> 12) == TABLE_ITEM && MsGetRamChrMonster(id) == 0) {
             n += MsSaveItemUse(tmp, delta);
         }
     }

@@ -49,9 +49,9 @@ void TOBtlInit(void)
         for (j = 0; j < BTL_CURSOR_SAVE_DEPTH; j++) {
             g_TOBtlCursorSaveTable[i][j] = (BattleCursorSave){0};
             for (k = 0; k < BTL_WINDOW_SELECTIONS; k++) {
-                g_TOBtlCursorSaveTable[i][j].selectedItems[k] = BTL_EMPTY_SLOT;
+                g_TOBtlCursorSaveTable[i][j].selectedItems[k] = SLOT_EMPTY;
             }
-            g_TOBtlCursorSaveTable[i][j].commandId = BTL_EMPTY_SLOT;
+            g_TOBtlCursorSaveTable[i][j].commandId = SLOT_EMPTY;
         }
     }
 }
@@ -291,7 +291,7 @@ int TOBtlSetNextAction(int chr, int commandId)
         }
         g_BtlActionDepth++;
         memset(&g_TOBtlMenuWindowStack[g_BtlActionDepth], 0, sizeof(BattleMenuWindow));
-        g_TOBtlMenuWindowStack[g_BtlActionDepth].selectedItems[0] = BTL_EMPTY_SLOT;
+        g_TOBtlMenuWindowStack[g_BtlActionDepth].selectedItems[0] = SLOT_EMPTY;
         g_TOBtlMenuWindowStack[g_BtlActionDepth].owner = chr;
         g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId = commandId;
         if (g_BtlActionDepth == 0) {
@@ -351,7 +351,7 @@ int TOBtlSetPrevAction(void)
     window = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
     window->state = BTL_WIN_WAIT_CLOSE;
     window->owner = g_TOBtlActiveChrIdx;
-    window->selectedItems[0] = BTL_EMPTY_SLOT;
+    window->selectedItems[0] = SLOT_EMPTY;
     if (window->commandId == BTL_CMD_MIX) {
         g_TOBtlTwoSelectMode = 0;
     }
@@ -391,8 +391,8 @@ void TOControlMsSetMenuCommand(void)
     u32 targets;
 
     for (i = 0; i < 3; i++) {
-        g_TOBtlPendingCommand.actions[i].commandIds[0] = BTL_EMPTY_SLOT;
-        g_TOBtlPendingCommand.actions[i].commandIds[1] = BTL_EMPTY_SLOT;
+        g_TOBtlPendingCommand.actions[i].commandIds[0] = SLOT_EMPTY;
+        g_TOBtlPendingCommand.actions[i].commandIds[1] = SLOT_EMPTY;
         g_TOBtlPendingCommand.actions[i].targets = 0;
     }
     actionCount = 0;
@@ -437,7 +437,7 @@ void TOControlMsSetMenuCommand(void)
     } else {
         targets = toTarget.selectedMask;
     }
-    if (g_TOBtlPendingCommand.actions[0].commandIds[1] == BTL_EMPTY_SLOT) {
+    if (g_TOBtlPendingCommand.actions[0].commandIds[1] == SLOT_EMPTY) {
         TOBtlCtrlCtbWindow((s16)g_TOBtlPendingCommand.actions[0].commandIds[0], targets);
     } else {
         TOBtlCtrlCtbWindow((s16)g_TOBtlPendingCommand.actions[0].commandIds[1], targets);
@@ -489,7 +489,7 @@ int TOCheckBtlCommandUse(int owner, int item)
     if (item == BTL_OPEN_MAIN_WINDOW) {
         return BTL_WINDOW_MAIN;
     }
-    if (item == BTL_EMPTY_SLOT) {
+    if (item == SLOT_EMPTY) {
         return BTL_CHOICE_UNAVAILABLE;
     }
     command = MsGetComData(item, &output.text);
@@ -552,7 +552,7 @@ u16 *TOGetSaveWindow(int chr, int kind, s32 *out)
         break;
     case BTL_WINDOW_EQUIPMENT:
     case BTL_WINDOW_EQUIPMENT_2:
-        for (; count > 0 && items[count - 1] == BTL_EMPTY_SLOT; count--) {
+        for (; count > 0 && items[count - 1] == SLOT_EMPTY; count--) {
         }
         *out = count;
         if (*out <= 0) {
@@ -560,7 +560,7 @@ u16 *TOGetSaveWindow(int chr, int kind, s32 *out)
         }
         break;
     default:
-        for (; count > 0 && items[count - 1] == BTL_EMPTY_SLOT; count--) {
+        for (; count > 0 && items[count - 1] == SLOT_EMPTY; count--) {
         }
         *out = count;
         break;
@@ -650,7 +650,7 @@ void TOBtlScanCommandWH(BattleMenuWindow *window)
         s16 commandId = window->items[i];
         BattleActionData *command;
 
-        if (commandId == BTL_EMPTY_SLOT) {
+        if (commandId == SLOT_EMPTY) {
             continue;
         }
         command = MsGetComData(commandId, &textBase);

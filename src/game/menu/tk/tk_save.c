@@ -312,7 +312,7 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int slot)
         hdr->party[i] = TkMenuGetPlayerFromIndex2(i);
     }
     for (; i < SAVE_PARTY_SIZE; i++) {
-        hdr->party[i] = BTL_EMPTY_SLOT;
+        hdr->party[i] = SLOT_EMPTY;
     }
     hdr->slot = slot;
     hdr->seconds = body->playSeconds;
@@ -995,7 +995,7 @@ void TkMenuDrawSavePartyFaces(Task *window, int x, int y)
         TOMenuTransSmallFacePlyTex();
         TOMakePktScissor(0, 0, MENU_SCREEN_W - 1, MENU_SCREEN_H - 1);
         for (i = 0; i < SAVE_PARTY_SIZE; i++) {
-            if (rec->party[i] != BTL_EMPTY_SLOT) {
+            if (rec->party[i] != SLOT_EMPTY) {
                 int id = rec->party[i];
 
                 if (id == BTL_RIKKU && rec->alternatePortrait != 0) {

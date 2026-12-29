@@ -592,8 +592,8 @@ int Math_Clamp1To99(int x) {
     if (x < 1) {
         x = 1;
     }
-    if (x > BTL_ITEM_STACK_MAX) {
-        x = BTL_ITEM_STACK_MAX;
+    if (x > ITEM_STACK_MAX) {
+        x = ITEM_STACK_MAX;
     }
     return x;
 }

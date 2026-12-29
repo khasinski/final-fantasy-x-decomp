@@ -106,7 +106,7 @@ static inline void btlSendSkipCommand(BattleMenuWindow *window, int command)
     g_TOBtlPendingCommand.id = window->owner;
     g_TOBtlPendingCommand.actionCount = 1;
     g_TOBtlPendingCommand.actions[0].commandIds[0] = command;
-    g_TOBtlPendingCommand.actions[0].commandIds[1] = BTL_EMPTY_SLOT;
+    g_TOBtlPendingCommand.actions[0].commandIds[1] = SLOT_EMPTY;
     toTarget.selectedMask = 1 << window->owner;
     g_TOBtlPendingCommand.actions[0].targets = 1 << window->owner;
     MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
@@ -119,8 +119,8 @@ static inline void btlSendSkipCommand(BattleMenuWindow *window, int command)
 /* Takes back the last of several selections in one window. */
 static inline void btlStepBackSelection(BattleMenuWindow *window)
 {
-    window->selectedItems[window->selectionIndex] = BTL_EMPTY_SLOT;
-    window->selectedRows[window->selectionIndex] = BTL_EMPTY_SLOT;
+    window->selectedItems[window->selectionIndex] = SLOT_EMPTY;
+    window->selectedRows[window->selectionIndex] = SLOT_EMPTY;
     window->selectionIndex--;
     window->cursor = window->selectedRows[window->selectionIndex];
     window->selectedItem = window->selectedItems[window->selectionIndex];

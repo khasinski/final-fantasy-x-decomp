@@ -1067,7 +1067,7 @@ void MsSortCommandList(u16 *src, u16 *dst, int n) {
     for (i = 0; i < n; i++) {
         int k = src[i];
         v = 0x100;
-        if (k != BTL_EMPTY_SLOT && (k >> 12) == BTL_TABLE_COMMAND) {
+        if (k != SLOT_EMPTY && (k >> 12) == TABLE_COMMAND) {
             v = MsGetRomPlyCommand(k, 0)->commandOrder;
         }
         dst[i] = v;
