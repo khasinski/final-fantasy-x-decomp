@@ -191,10 +191,10 @@ void yiRender_setfogparam(YiRenderWork *s)
     float near_f = f * s->fogNear;
 
     s->f68380 = -(255.0f / (far_f - near_f));
-    s->f68384 = 255.0f - s->f68374;
+    s->f68384 = 255.0f - s->fogLimit;
     s->f68388 = -near_f;
     *(void **)&s->w6838C = 0;
-    if (s->renderFlags & YI_RENDER_IGNORE_FOG_BIAS) {
+    if (s->renderFlags & YI_RENDER_IGNORE_FOG_LIMIT) {
         s->f68384 = 255.0f;
     }
 }
@@ -313,7 +313,7 @@ void yiRender_init(YiRenderWork *s, int a1, int a2, int a3)
     s->fogColor.c[3] = 0x80;
     s->fogNear = 0.0f;
     s->fogFar = 0.0f;
-    s->f68374 = 0.0f;
+    s->fogLimit = 0.0f;
     for (i = 0; i < 3; i++) {
         s->backColor[i].c[0] = s->backColor[i].c[1] = s->backColor[i].c[2] = s->backColor[i].c[3] = 0;
     }

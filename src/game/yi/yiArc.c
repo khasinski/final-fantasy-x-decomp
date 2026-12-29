@@ -182,7 +182,7 @@ void yiPacketNodeSaveWideRecord(YiWidePacketNode *dst, YiPacketNode *src) {
 
 typedef struct YiFogChunk100 {
     YiRgba fogColor;
-    float f04;
+    float fogLimit;
     float fogNear;
     float fogFar;
     u8 pad10[0x10];
@@ -195,7 +195,7 @@ void yiFogLoadWithoutAngles(YiRenderWork *ctx, YiFogChunk100 *record) {
     s32 i;
 
     ctx->fogColor = record->fogColor;
-    ctx->f68374 = record->f04;
+    ctx->fogLimit = record->fogLimit;
     ctx->fogNear = record->fogNear;
     ctx->fogFar = record->fogFar;
     dst = ctx->backColor;
@@ -310,7 +310,7 @@ typedef struct {
 typedef struct {
     YiRgba backColor[3];
     YiRgba fogColor;
-    float f10;
+    float fogLimit;
     float fogNear;
     float fogFar;
     float angleX;
@@ -325,7 +325,7 @@ void yiFogLoad(YiRenderWork *ctx, YiFogChunk *record) {
     YiRgba *src;
     s32 i;
     ctx->fogColor = record->fogColor;
-    ctx->f68374 = record->f10;
+    ctx->fogLimit = record->fogLimit;
     ctx->fogNear = record->fogNear;
     ctx->fogFar = record->fogFar;
     ctx->angleX = record->angleX;
@@ -348,7 +348,7 @@ void yiFogSave(YiFogChunk *record, YiRenderWork *ctx) {
     YiRgba *src;
     s32 i;
     record->fogColor = ctx->fogColor;
-    record->f10 = ctx->f68374;
+    record->fogLimit = ctx->fogLimit;
     record->fogNear = ctx->fogNear;
     record->fogFar = ctx->fogFar;
     record->angleX = ctx->angleX;

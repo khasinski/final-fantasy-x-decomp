@@ -257,7 +257,7 @@ typedef struct YiSavedState {
     float f68230[4];
     float f68240[4];
     YiRgba fogColor;
-    float f68374;
+    float fogLimit;
     float fogNear;
     float fogFar;
     float f68380[4];
@@ -275,7 +275,7 @@ typedef struct YiMatrixPacket {
 enum YiRenderFlags {
     YI_RENDER_ENABLED          = 0x1,
     YI_RENDER_COLOR_TRANSFORM  = 0x4,
-    YI_RENDER_IGNORE_FOG_BIAS  = 0x8,
+    YI_RENDER_IGNORE_FOG_LIMIT = 0x8,
     YI_RENDER_DOBJ_FIRST_PASS  = 0x10, /* native 8001 toggles the type 1 pass before sorting */
     YI_RENDER_OBJECTS_BUSY     = 0x20,
     YI_RENDER_TEXTURES_BUSY    = 0x40,
@@ -356,7 +356,7 @@ typedef struct YiRenderWork {
     u8 pad_68264[0xC];
     float v68270[16][4];
     YiRgba fogColor;
-    float f68374;
+    float fogLimit;
     float fogNear;
     float fogFar;
     float f68380;

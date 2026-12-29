@@ -767,7 +767,7 @@ void yiGetFogParam(float *x, float *y, float *z)
 {
     *y = g_YiRenderWork.scaleFactor[0] * 0.03125f * 32.0f * g_YiRenderWork.fogFar;
     *x = g_YiRenderWork.scaleFactor[0] * 0.03125f * 32.0f * g_YiRenderWork.fogNear;
-    *z = g_YiRenderWork.f68374;
+    *z = g_YiRenderWork.fogLimit;
 }
 
 void yiGetFogColor(int *v)
@@ -811,7 +811,7 @@ void yiSetFogParam(float x, float y, float z)
     s = g_YiRenderWork.scaleFactor[0] * 0.03125f * 32.0f;
     g_YiRenderWork.fogFar = y / s;
     g_YiRenderWork.fogNear = x / s;
-    g_YiRenderWork.f68374 = z;
+    g_YiRenderWork.fogLimit = z;
 }
 
 void yiGetFogCoef(void *a) {
@@ -1235,7 +1235,7 @@ void yiPushRenderState(void)
 
     g_YiRenderWork.saved.renderFlags = g_YiRenderWork.renderFlags;
     g_YiRenderWork.saved.fogColor = g_YiRenderWork.fogColor;
-    g_YiRenderWork.saved.f68374 = g_YiRenderWork.f68374;
+    g_YiRenderWork.saved.fogLimit = g_YiRenderWork.fogLimit;
     g_YiRenderWork.saved.fogNear = g_YiRenderWork.fogNear;
     g_YiRenderWork.saved.fogFar = g_YiRenderWork.fogFar;
     sceVu0CopyVector(g_YiRenderWork.saved.f68380, &g_YiRenderWork.f68380);
@@ -1255,7 +1255,7 @@ void yiPopRenderState(void)
 
     g_YiRenderWork.renderFlags = g_YiRenderWork.saved.renderFlags;
     g_YiRenderWork.fogColor = g_YiRenderWork.saved.fogColor;
-    g_YiRenderWork.f68374 = g_YiRenderWork.saved.f68374;
+    g_YiRenderWork.fogLimit = g_YiRenderWork.saved.fogLimit;
     g_YiRenderWork.fogNear = g_YiRenderWork.saved.fogNear;
     g_YiRenderWork.fogFar = g_YiRenderWork.saved.fogFar;
     sceVu0CopyVector(&g_YiRenderWork.f68380, g_YiRenderWork.saved.f68380);
