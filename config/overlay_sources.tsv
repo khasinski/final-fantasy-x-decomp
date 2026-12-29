@@ -28,7 +28,7 @@ overlays/color_track.h	overlays/shared/color/color_track.h	descriptive	ColorTrac
 overlays/color_transition.h	overlays/shared/color/color_transition.h	descriptive	ColorTransition is initialized by initWhiteFade and initWhiteFadeOut.	high	115	829	overlays/shared/color_transition.h	renamed
 overlays/color_transition_update.h	overlays/shared/color/color_transition_update.h	descriptive	Provides UpdateColorTransition for stepping a color fade.	high	3	21	overlays/shared/color_transition_update.h	renamed
 overlays/debris_particle.h	overlays/group11/09114_ixion_summon/debris_particle.h	descriptive	DebrisParticle carries the velocity and acceleration used by the random update.	high	3	21	overlays/shared/debris_particle.h	renamed
-overlays/debug_gif_packet.h	overlays/shared/draw/packet/debug_gif_packet.h	descriptive	DbgPkt starts with the DMA word for debug drawing.	medium	0	0		renamed
+overlays/debug_gif_packet.h	overlays/shared/draw/packet/debug_gif_packet.h	descriptive	DbgPkt starts with the DMA word for debug drawing.	medium	0	0		removed
 overlays/debug_line_packet.h	overlays/shared/debug/debug_line_packet.h	descriptive	DebugLinePacket groups line tags, register settings and endpoints.	high	13	91	overlays/shared/debug_line_packet.h	renamed
 overlays/debug_pad.h	overlays/shared/debug/debug_pad.h	descriptive	Defines the DEBUG_MOVE_WORLD, DEBUG_MOVE_VIEW and DEBUG_MOVE_LOCK modes.	high	12	84	overlays/shared/debug_pad.h	renamed
 overlays/debug_pad_transform.inc.c	overlays/shared/debug/debug_pad_transform.inc.c	descriptive	effect_debug_pad_transform_ctrl edits a transform using controller input.	high	10	40	overlays/shared/debug_pad_transform.inc.c	renamed
@@ -536,7 +536,7 @@ overlays/group11/09114/ovl_09114_d258.c	overlays/group11/09114_ixion_summon/scen
 overlays/group11/09114/ovl_09114_fd40.c	overlays/shared/ego/node/pop_ring.c	descriptive	Defines EgoRing_pop.	high	8	56	overlays/shared/pop_ring.c	renamed
 overlays/group11/09114/ovl_09114_random_particle_update.c	overlays/group11/09114_ixion_summon/debris_update.c	descriptive	ego_random_debris_particle_step uses g_debris_particles and g_debris_particle_index.	high	1	7	overlays/group11/09114_ixion_summon/update_debris.c	renamed
 overlays/group11/09114/ovl_09114_vector_commands.c	overlays/shared/ego/camera/camera_positions.c	descriptive	Defines EgoCam_set_target, EgoCam_set_target_goal, EgoCam_set_eye.	high	8	56	overlays/shared/camera_positions.c	renamed
-overlays/group11/09115/externs.h	overlays/group11/09115_aerospark/scene_globals.h	descriptive	Declares g_caster_id, g_root_pos and g_root_rot.	medium	0	0		renamed
+overlays/group11/09115/externs.h	overlays/group11/09115_aerospark/scene_globals.h	descriptive	Declares g_caster_id, g_root_pos and g_root_rot.	medium	0	0		removed
 overlays/group11/09115/ovl_09115_01b05698.c	overlays/group11/09115_aerospark/orbit_streams.c	descriptive	aerospark_orbit_streams_task drives the particle streams, sound and vibration.	high	1	7		renamed
 overlays/group11/09115/ovl_09115_01b05fc0.c	overlays/group11/09115_aerospark/orbit_streams_start.c	descriptive	Defines aerospark_orbit_streams_start.	high	1	7	overlays/group11/09115_aerospark/start_orbit_streams.c	renamed
 overlays/group11/09115/ovl_09115_01b06060.c	overlays/group11/09115_aerospark/scene_task.c	descriptive	Defines ego_anc_bld_init, ego_std_mat_init_late, aerospark_scene_task.	high	1	7	overlays/group11/09115_aerospark/scene.c	renamed
@@ -1070,7 +1070,7 @@ overlays/group11/09229/ovl_09229_10a0.c	overlays/group11/09229_worm_earthquake/s
 overlays/group11/09229/ovl_09229_particle_slot.c	overlays/group11/09229_worm_earthquake/debris_alloc.c	descriptive	Defines earthquake_debris_alloc.	high	1	7	overlays/group11/09229_earthquake/alloc_debris.c	renamed
 overlays/group11/09229/scene.h	overlays/group11/09229_worm_earthquake/scene.h	descriptive	Defines aligned SceneVector and Mat4 types for the earthquake scene.	high	1	7	overlays/group11/09229_earthquake/scene.h	renamed
 overlays/group11/09230/ego_ovr_mat.h	overlays/group11/09230_blast_punch/ego_ovr_mat.h	original	EgoOvrMat in PAL 09230. The EgoOvrMat class descriptor names the node that replaces a bone matrix.	high	1	7		renamed
-overlays/group11/09230/externs.h	overlays/group11/09230_blast_punch/scene_roots.h	descriptive	Declares g_scene_root and g_effect_root.	medium	0	0	overlays/group11/09230_blast_punch/scene_globals.h	renamed
+overlays/group11/09230/externs.h	overlays/group11/09230_blast_punch/scene_roots.h	descriptive	Declares g_scene_root and g_effect_root.	medium	0	0	overlays/group11/09230_blast_punch/scene_globals.h	removed
 overlays/group11/09230/ovl_09230_01b03260.c	overlays/group11/09230_blast_punch/effect_init.c	descriptive	Defines blast_punch_init.	high	1	7	overlays/group11/09230_blast_punch/init_scene.c	renamed
 overlays/group11/09230/ovl_09230_01b03580.c	overlays/group11/09230_blast_punch/spin_init.c	descriptive	Defines EgoSpinVec_init.	high	1	7	overlays/group11/09230_blast_punch/init_spin.c	renamed
 overlays/group11/09230/ovl_09230_01b03ba8.c	overlays/group11/09230_blast_punch/fixed_matrix_copy.c	descriptive	Defines copy_vec_ret, EgoFixMat_copy_from.	high	1	7	overlays/group11/09230_blast_punch/copy_fixed_matrix.c	renamed
@@ -1262,7 +1262,7 @@ overlays/group11/09304/ovl_09304_0e78.c	overlays/group11/09304_spines/impact.c	d
 overlays/group11/09304/ovl_09304_56a8.c	overlays/shared/particle/projectile/projectile_launch.c	descriptive	Defines particle_projectile_start.	high	8	59	overlays/shared/projectile_launch.c	renamed
 overlays/group11/09304/ovl_09304_5778.c	overlays/shared/particle/projectile/projectile_move.c	descriptive	Defines particle_projectile_move_task.	high	8	59	overlays/shared/projectile_move.c	renamed
 overlays/group11/09304/ovl_09304_5938.c	overlays/shared/particle/trail/trail_fade.c	descriptive	Defines particle_projectile_trail_fade_task.	high	8	59	overlays/shared/trail_fade.c	renamed
-overlays/group11/09306/externs.h	overlays/group11/09306_geosgaeno_swallow/caster_bone_attachment.h	descriptive	Declares g_caster_bone_pos and g_caster_bone_offset_pos for the swallow attachment.	medium	0	0	overlays/group11/09306_swallow/scene_state.h	renamed
+overlays/group11/09306/externs.h	overlays/group11/09306_geosgaeno_swallow/caster_bone_attachment.h	descriptive	Declares g_caster_bone_pos and g_caster_bone_offset_pos for the swallow attachment.	medium	0	0	overlays/group11/09306_swallow/scene_state.h	removed
 overlays/group11/09306/ovl_09306_01b09d08.c	overlays/group11/09306_geosgaeno_swallow/offset_vector_update.c	descriptive	Defines EgoOfsIVec_visit.	high	2	14	overlays/shared/offset_vector_update.c	renamed
 overlays/group11/09306/ovl_09306_1f48.c	overlays/group11/09306_geosgaeno_swallow/pull_target.c	descriptive	Defines ego_swallow_pull_task.	high	1	7	overlays/group11/09306_swallow/pull_target.c	renamed
 overlays/group11/09306/ovl_09306_2470.c	overlays/group11/09306_geosgaeno_swallow/pull_start.c	descriptive	Defines ego_swallow_pull_start.	high	1	7	overlays/group11/09306_swallow/pull_start.c	renamed
@@ -1385,7 +1385,7 @@ overlays/group11/09339/ovl_09339_33c8.c	overlays/shared/ego/math/option_position
 overlays/group11/09339/ovl_09339_36b8.c	overlays/shared/ego/character/position_update.c	descriptive	Defines EgoOptpos_visit.	high	6	42	overlays/shared/position_update.c	renamed
 overlays/group11/09341/ego_chr_mat2.h	overlays/group11/09341/character_matrix.h	descriptive	Declares EgoChrMat2, EgoChrMat2Init.	high	1	7		renamed
 overlays/group11/09341/ego_chr_ovr.h	overlays/shared/ego/draw/smoke_character_overlay.h	descriptive	Declares EgoChrOvr, EgoChrOvrInit.	high	2	14	overlays/shared/smoke_character_overlay.h	renamed
-overlays/group11/09341/externs.h	overlays/group11/09341/scene_roots.h	descriptive	Declares g_scene_root, g_effect_root and the particle heap manager.	medium	0	0	overlays/group11/09341/scene_state.h	renamed
+overlays/group11/09341/externs.h	overlays/group11/09341/scene_roots.h	descriptive	Declares g_scene_root, g_effect_root and the particle heap manager.	medium	0	0	overlays/group11/09341/scene_state.h	removed
 overlays/group11/09341/ovl_09341_1b78.c	overlays/group11/09341/scene_task.c	descriptive	Defines ego_chr_ovr_death_scene_task.	high	1	7	overlays/group11/09341/scene.c	renamed
 overlays/group11/09341/ovl_09341_2270.c	overlays/group11/09341/effect_init.c	descriptive	Defines ego_chr_ovr_death_init.	high	1	7	overlays/group11/09341/scene_init.c	renamed
 overlays/group11/09341/ovl_09341_2580.c	overlays/group11/09341/matrix_init.c	descriptive	Defines EgoChrMat2_init.	high	1	7		renamed
@@ -1749,7 +1749,7 @@ overlays/group11/09421/ovl_09421_0d00.c	overlays/group11/09421_pollen/spores.c	d
 overlays/group11/09421/ovl_09421_0f00.c	overlays/group11/09421_pollen/cloud.c	descriptive	Defines pollen_emit_cloud_task.	high	1	7		renamed
 overlays/group11/09421/pollen.h	overlays/group11/09421_pollen/targets.h	descriptive	Declares PollenTarget, g_ovl_mgr.	high	1	7		renamed
 overlays/group11/09422/ovl_09422.c	overlays/group11/09422_break/scene.c	descriptive	Runs break_seq_spawn_petrify_par1 after motion readiness.	high	1	7		renamed
-overlays/group11/09423/externs.h	overlays/group11/09423_banish/scene_resources.h	descriptive	Declares both scene roots alongside g_effect_oef2, g_particle_heap_mgr and g_particle_cfg.	medium	0	0	overlays/group11/09423_banish/effect_runtime.h	renamed
+overlays/group11/09423/externs.h	overlays/group11/09423_banish/scene_resources.h	descriptive	Declares both scene roots alongside g_effect_oef2, g_particle_heap_mgr and g_particle_cfg.	medium	0	0	overlays/group11/09423_banish/effect_runtime.h	removed
 overlays/group11/09423/ovl_09423_1e38.c	overlays/group11/09423_banish/scene_task.c	descriptive	Defines banish_scene_task.	high	1	7	overlays/group11/09423_banish/scene.c	renamed
 overlays/group11/09423/ovl_09423_2438.c	overlays/group11/09423_banish/effect_init.c	descriptive	Defines banish_init.	high	1	7	overlays/group11/09423_banish/init.c	renamed
 overlays/group11/09423/ovl_09423_8d78.c	overlays/group11/09423_banish/vector_scale_init.c	descriptive	Defines EgoMulVec_init.	high	1	7		renamed
@@ -1827,7 +1827,7 @@ overlays/group11/09431/ovl_09431_1f340.c	overlays/group11/09431_total_annihilati
 overlays/group11/09431/ovl_09431_20740.c	overlays/group11/09431_total_annihilation/motion_matrix_visit.c	descriptive	Defines EgoMovMat_visit.	high	1	7		renamed
 overlays/group11/09431/total_annihilation.h	overlays/group11/09431_total_annihilation/scene.h	descriptive	Declares laser nodes and inline ego_lzr_init and ego_mov_mat_init helpers.	high	1	7		renamed
 overlays/group11/09432/ego_spark.h	overlays/group11/09432_drifting_sparks/sparks.h	descriptive	Declares EgoSpark, EgoSparkShower.	high	1	7	overlays/group11/09432/sparks.h	renamed
-overlays/group11/09432/externs.h	overlays/group11/09432_drifting_sparks/spark_nodes.h	descriptive	Declares EgoFlash_start_fade_and_detach and the matrix, particle and task constructors.	medium	0	0	overlays/group11/09432/effect_runtime.h	renamed
+overlays/group11/09432/externs.h	overlays/group11/09432_drifting_sparks/spark_nodes.h	descriptive	Declares EgoFlash_start_fade_and_detach and the matrix, particle and task constructors.	medium	0	0	overlays/group11/09432/effect_runtime.h	removed
 overlays/group11/09432/ovl_09432_01b04350.c	overlays/group11/09432_drifting_sparks/spark_cleanup.c	descriptive	Defines ego_spark_cleanup_task.	high	1	7	overlays/group11/09432/spark_cleanup.c	renamed
 overlays/group11/09432/ovl_09432_01b04d28.c	overlays/group11/09432_drifting_sparks/shower_start.c	descriptive	Defines ego_spark_shower_start, ego_actor_motion_wait_task.	high	1	7	overlays/group11/09432/shower_start.c	renamed
 overlays/group11/09432/ovl_09432_3ff8.c	overlays/group11/09432_drifting_sparks/drift.c	descriptive	Defines ego_rise_and_drift_task.	high	1	7	overlays/group11/09432/drift.c	renamed
@@ -1969,7 +1969,7 @@ overlays/group11/09448/ovl_09448_o0_7d40.c	overlays/shared/ego/draw/background_r
 overlays/group11/09448/ovl_09448_o0_7df0.c	overlays/shared/ego/draw/background_visit.c	descriptive	Defines EgoBgVal_visit.	high	73	517	overlays/shared/background_visit.c	renamed
 overlays/group11/09448/ovl_09448_open_2ed8.c	overlays/shared/ego/group_burst.c	descriptive	Defines ego_group_staggered_burst_task.	high	3	21	overlays/shared/ego_group_burst.c	renamed
 overlays/group11/09455/ovl_09455_4050.c	overlays/group11/09455_fira_fury/scene_task.c	descriptive	Instantiates fira_fury_scene_task from the multi hit director.	high	1	7	overlays/group11/09455_fira_fury/scene.c	renamed
-overlays/group11/09456/fury_scene.h	overlays/group11/09456_thundara_fury/hit_sequence.h	descriptive	FuryScene holds eight target chances, remaining counts and six FuryHit slots.	medium	0	0	overlays/group11/09456_thundara_fury/scene.h	renamed
+overlays/group11/09456/fury_scene.h	overlays/group11/09456_thundara_fury/hit_sequence.h	descriptive	FuryScene holds eight target chances, remaining counts and six FuryHit slots.	medium	0	0	overlays/group11/09456_thundara_fury/scene.h	removed
 overlays/group11/09456/ovl_09456_p6_2d80.c	overlays/families/fury/fury_tier_two_scene.c	descriptive	Schedules ego_multi_hit_strike_start at 20 frame intervals.	high	2	14	overlays/shared/fury_tier_two_scene.c	renamed
 overlays/group11/09457/ovl_09457_0920.c	overlays/group11/09457_blizzara_fury/scene.c	descriptive	Defines blizzara_fury_scene_init, blizzara_fury_main_task.	high	1	7		renamed
 overlays/group11/09458/ovl_09458_2a10.c	overlays/families/elemental_magic/water_fury_hit_start.c	descriptive	Instantiates water_fury_ego_scene_init.	high	3	24	overlays/shared/water_fury_hit_start.c	renamed
@@ -2014,7 +2014,7 @@ overlays/group11/09468/ovl_09468_2ce0.c	overlays/group11/09468_sunburst/node_det
 overlays/group11/09468/ovl_09468_node.h	overlays/group11/09468_sunburst/particle_node.h	descriptive	Declares EgoWotPart, EgoWotPartRef.	high	1	7		renamed
 overlays/group11/09469/ovl_09469_p6_2cf8.c	overlays/group11/09469_firaga_fury/scene_task.c	descriptive	The multi-hit director schedules firaga_fury_hit_start with HIT_INTERVAL set to 28.	high	1	7	overlays/group11/09469_firaga_fury/scene.c	renamed
 overlays/group11/09470/chr_ovr.h	overlays/group11/09470_vitality/character_overlay.h	descriptive	Declares EgoChrOvr, EgoChrMat.	high	1	7		renamed
-overlays/group11/09470/externs.h	overlays/group11/09470_vitality/scene_roots.h	descriptive	Declares g_root_mat, g_scene_root.	medium	0	0	overlays/group11/09470_vitality/effect_runtime.h	renamed
+overlays/group11/09470/externs.h	overlays/group11/09470_vitality/scene_roots.h	descriptive	Declares g_root_mat, g_scene_root.	medium	0	0	overlays/group11/09470_vitality/effect_runtime.h	removed
 overlays/group11/09470/ovl_09470_34e8.c	overlays/group11/09470_vitality/aura.c	descriptive	Defines vitality_chr_aura_task, vitality_chr_aura_start.	high	1	7		renamed
 overlays/group11/09470/ovl_09470_3e20.c	overlays/group11/09470_vitality/scene_update.c	descriptive	Defines vitality_update.	high	1	7	overlays/group11/09470_vitality/update.c	renamed
 overlays/group11/09470/ovl_09470_3f40.c	overlays/group11/09470_vitality/mdc_draw.c	descriptive	Defines EgoChrOvr_draw_mdc.	high	1	7		renamed
@@ -2179,7 +2179,7 @@ overlays/group11/09487/ovl_09487_next500_callbacks_5530.c	overlays/group11/09487
 overlays/group11/09487/ovl_09487_next500_callbacks_5a68.c	overlays/group11/09487_death_fury/unused_callbacks.c	descriptive	Defines effect_unused_stub_return_1 and four empty handlers.	high	1	7		renamed
 overlays/group11/09487/ovl_09487_next500_math.c	overlays/group11/09487_death_fury/vector_math.c	descriptive	Provides mtx_look_at and vec3_random_unit.	high	1	7		renamed
 overlays/group11/09488/ovl_09488_0a00.c	overlays/group11/09488_flare_fury/scene_init.c	descriptive	Defines flare_fury_scene_init.	high	1	7		renamed
-overlays/group11/09489/externs.h	overlays/group11/09489_ultima_fury/scene_resources.h	descriptive	Declares g_task_tag and both scene roots alongside g_effect_oef2 and g_particle_cfg.	medium	0	0	overlays/group11/09489_ultima_fury/effect_runtime.h	renamed
+overlays/group11/09489/externs.h	overlays/group11/09489_ultima_fury/scene_resources.h	descriptive	Declares g_task_tag and both scene roots alongside g_effect_oef2 and g_particle_cfg.	medium	0	0	overlays/group11/09489_ultima_fury/effect_runtime.h	removed
 overlays/group11/09489/ovl_09489_2f78.c	overlays/group11/09489_ultima_fury/blast.c	descriptive	Defines ultima_fury_blast_task.	high	1	7		renamed
 overlays/group11/09489/ovl_09489_30f0.c	overlays/group11/09489_ultima_fury/blast_start.c	descriptive	Defines ultima_fury_blast_start.	high	1	7		renamed
 overlays/group11/09489/ovl_09489_3370.c	overlays/group11/09489_ultima_fury/scene_task.c	descriptive	Defines ultima_fury_scene_task.	high	1	7	overlays/group11/09489_ultima_fury/scene.c	renamed
@@ -2321,8 +2321,8 @@ overlays/group11/09521/ovl_09521_main3.c	overlays/group11/09521_besaid_beach_spr
 overlays/group11/09521/ovl_09521_pool1.c	overlays/group11/09521_besaid_beach_spray/particle_spawn.c	descriptive	Defines anim_particle_spawn, anim_particle_reset.	high	1	7		renamed
 overlays/group11/09521/ovl_09521_pool2.c	overlays/group11/09521_besaid_beach_spray/particle_pool.c	descriptive	Selects particle_anim_draw_zbias in the animated particle pool.	high	1	7		renamed
 overlays/group11/09521/ovl_09521_small2.c	overlays/group11/09521_besaid_beach_spray/ready_poll.c	descriptive	Instantiates timed_effect_ready_poll_ungated alongside release and callback stubs.	high	1	7	overlays/group11/09521_besaid_beach_spray/release_callbacks.c	renamed
-overlays/group11/09522/externs.h	overlays/group11/09522_jecht_bomber/hit_nodes.h	descriptive	Declares EgoChr_get_yaw16_thunk, EgoStdMat_init and EgoTaskTag_push_back for hit setup.	medium	0	0	overlays/group11/09522_jecht_bomber/effect_runtime.h	renamed
-overlays/group11/09522/jecht_bomber.h	overlays/group11/09522_jecht_bomber/hit.h	descriptive	Declares JechtBomberHit, jecht_bomber_hit_start.	medium	0	0		renamed
+overlays/group11/09522/externs.h	overlays/group11/09522_jecht_bomber/hit_nodes.h	descriptive	Declares EgoChr_get_yaw16_thunk, EgoStdMat_init and EgoTaskTag_push_back for hit setup.	medium	0	0	overlays/group11/09522_jecht_bomber/effect_runtime.h	removed
+overlays/group11/09522/jecht_bomber.h	overlays/group11/09522_jecht_bomber/hit.h	descriptive	Declares JechtBomberHit, jecht_bomber_hit_start.	medium	0	0		removed
 overlays/group11/09522/ovl_09522_1f48.c	overlays/group11/09522_jecht_bomber/hit.c	descriptive	Defines jecht_bomber_hit_task.	high	1	7		renamed
 overlays/group11/09522/ovl_09522_2270.c	overlays/group11/09522_jecht_bomber/hit_start.c	descriptive	Defines jecht_bomber_hit_start.	high	1	7		renamed
 overlays/group11/09522/ovl_09522_23f0.c	overlays/group11/09522_jecht_bomber/scene_task.c	descriptive	Defines jecht_bomber_scene_task.	high	1	7	overlays/group11/09522_jecht_bomber/scene.c	renamed
@@ -2404,7 +2404,7 @@ overlays/group11/09535/ovl_09535_0d40.c	overlays/group11/09535_osmose_fury/damag
 overlays/group11/09536/ovl_09536_08b0.c	overlays/group11/09536_bio_fury/scene_init.c	descriptive	Defines bio_fury_scene_init.	high	1	7		renamed
 overlays/group11/09536/ovl_09536_0be0.c	overlays/group11/09536_bio_fury/scene_task.c	descriptive	Defines bio_fury_main_task.	high	1	7	overlays/group11/09536_bio_fury/scene.c	renamed
 overlays/group11/09536/shade_pulse.h	overlays/group11/09536_bio_fury/shade_pulse.h	descriptive	Declares TargetShadePulse, g_last_target_shade_pulse.	high	1	7		renamed
-overlays/group11/09537/externs.h	overlays/group11/09537_fire_fury/burst_nodes.h	descriptive	Declares EgoVec_init, EgoListItm_unlink and root transforms for the burst.	medium	0	0	overlays/group11/09537_fire_fury/effect_runtime.h	renamed
+overlays/group11/09537/externs.h	overlays/group11/09537_fire_fury/burst_nodes.h	descriptive	Declares EgoVec_init, EgoListItm_unlink and root transforms for the burst.	medium	0	0	overlays/group11/09537_fire_fury/effect_runtime.h	removed
 overlays/group11/09537/fire_fury.h	overlays/group11/09537_fire_fury/burst.h	descriptive	Declares FireFuryBurst, g_caster_id.	high	1	10		renamed
 overlays/group11/09537/ovl_09537_57d8.c	overlays/group11/09537_fire_fury/burst.c	descriptive	Defines fire_fury_burst_task.	high	1	10		renamed
 overlays/group11/09537/ovl_09537_5c58.c	overlays/group11/09537_fire_fury/scene.c	descriptive	Defines fire_fury_burst_start, fire_fury_scene_task.	high	1	10		renamed
@@ -2589,7 +2589,7 @@ overlays/group11/09559/ovl_09559_more500_69d0.c	overlays/group11/09559_delta_att
 overlays/group11/09559/ovl_09559_more500_7180.c	overlays/group11/09559_delta_attack/callback_stub.c	descriptive	Defines effect_stub_return_0.	high	4	28	overlays/shared/callback_stub.c	renamed
 overlays/group11/09559/ovl_09559_render_pool.c	overlays/group11/09559_delta_attack/sprites.c	descriptive	Defines scene_sprite_pool_draw.	high	4	28	overlays/shared/sprites.c	renamed
 overlays/group11/09559/scene.h	overlays/group11/09559_delta_attack/camera_script.h	descriptive	Declares CameraKeyframe.	high	4	28	overlays/shared/camera_script.h	renamed
-overlays/group11/09559/shape_draw.h	overlays/group11/09559_delta_attack/shape_draw.h	descriptive	ShapeDraw carries the drawing packet, two matrices, color and flags.	medium	0	0		renamed
+overlays/group11/09559/shape_draw.h	overlays/group11/09559_delta_attack/shape_draw.h	descriptive	ShapeDraw carries the drawing packet, two matrices, color and flags.	medium	0	0		removed
 overlays/group11/09559/transform_point.h	overlays/group11/09559_delta_attack/transform_point.h	descriptive	TRANSFORM_POINT applies VU0_ABM_APPLY_POINT with homogeneous coordinate one.	high	4	28	overlays/shared/transform_point.h	renamed
 overlays/group11/09563/externs.h	overlays/group11/09563/event_timing.h	descriptive	Tracks g_flag0_frame through g_flag7_frame and the current effect camera.	high	1	7	overlays/group11/09563/scene_state.h	renamed
 overlays/group11/09563/ovl_09563_01b01d10.c	overlays/group11/09563/camera_switch.c	descriptive	Defines get_slot, effect_camera_set_active.	high	1	7		renamed
@@ -2798,7 +2798,7 @@ overlays/group11/09612/ovl_09612_2630.c	overlays/group11/09612_enemy_ifrit_summo
 overlays/group11/09612/ovl_09612_2c38.c	overlays/group11/09612_enemy_ifrit_summon/debris_burst.c	descriptive	Defines ifrit_summon_debris_explode_start.	high	1	7	overlays/group11/09612_ifrit_summon/debris_burst.c	renamed
 overlays/group11/09612/ovl_09612_7ef8.c	overlays/group11/09348_ifrit_summon/ifrit_summon_camera_update.c	descriptive	Defines effect_camera_update_all_cb.	high	2	14	overlays/shared/ifrit_summon_camera_update.c	renamed
 overlays/group11/09613/ovl_09613_more500_runtime0.c	overlays/group11/09613_enemy_valefor_summon/opus_runtime.c	descriptive	Binds opus_ovl_init, opus_ovl_run_before and opus_ovl_run_after to the Opus runtime.	high	1	7	overlays/group11/09613_valefor_summon/effect_runtime.c	renamed
-overlays/group11/09614/externs.h	overlays/group11/09614_enemy_ixion_summon/character_nodes.h	descriptive	Declares EgoChr_get_scale_thunk, EgoChr_set_org_mtx_thunk and the node visit mark.	medium	0	0	overlays/group11/09614_ixion_summon/scene_state.h	renamed
+overlays/group11/09614/externs.h	overlays/group11/09614_enemy_ixion_summon/character_nodes.h	descriptive	Declares EgoChr_get_scale_thunk, EgoChr_set_org_mtx_thunk and the node visit mark.	medium	0	0	overlays/group11/09614_ixion_summon/scene_state.h	removed
 overlays/group11/09614/ovl_09614_01b0eb50.c	overlays/group11/09614_enemy_ixion_summon/effect_init.c	descriptive	Defines dark_ixion_summon_init.	high	1	7	overlays/group11/09614_ixion_summon/init.c	renamed
 overlays/group11/09614/ovl_09614_01b0ed78.c	overlays/group11/09114_ixion_summon/ixion_summon_cleanup.c	descriptive	Defines dark_ixion_summon_cleanup.	high	2	14	overlays/shared/ixion_summon_cleanup.c	renamed
 overlays/group11/09614/ovl_09614_01b10060.c	overlays/group11/09614_enemy_ixion_summon/blur_clear.c	descriptive	Defines EgdBlur_init_zero_flag.	high	1	7	overlays/group11/09614_ixion_summon/blur_clear.c	renamed
@@ -3023,7 +3023,7 @@ overlays/group11/09644/ovl_09644_17b0.c	overlays/group11/09644_yojimbo_summon_sh
 overlays/group11/09644/ovl_09644_1838.c	overlays/group11/09644_yojimbo_summon_short/gate_texture.c	descriptive	Defines yojimbo_summon_load_gate_tex.	high	1	7		renamed
 overlays/group11/09644/ovl_09644_1898.c	overlays/group11/09644_yojimbo_summon_short/yojimbo_offset.c	descriptive	Defines yojimbo_summon_offset_yojimbo.	high	1	7		renamed
 overlays/group11/09645/anima_summon.h	overlays/group11/09645_anima_summon_short/scene_tasks.h	descriptive	AnimaCamera holds eye and target offsets and AnimaScene stores the particle nodes.	high	1	7	overlays/group11/09645_anima_summon_short/scene_work.h	renamed
-overlays/group11/09645/externs.h	overlays/group11/09645_anima_summon_short/scene_state.h	descriptive	Exposes g_anima_chr, g_caster_chr, g_precam_task_tag and g_camera_state.	medium	0	0		renamed
+overlays/group11/09645/externs.h	overlays/group11/09645_anima_summon_short/scene_state.h	descriptive	Exposes g_anima_chr, g_caster_chr, g_precam_task_tag and g_camera_state.	medium	0	0		removed
 overlays/group11/09645/ovl_09645_01b06780.c	overlays/group11/09645_anima_summon_short/camera_task.c	descriptive	Defines unused_anima_summon_camera_task, chr_set_hide.	high	1	7		renamed
 overlays/group11/09645/ovl_09645_01b07090.c	overlays/group11/09645_anima_summon_short/camera_start.c	descriptive	Defines unused_anima_summon_camera_start.	high	1	7		renamed
 overlays/group11/09645/ovl_09645_01b07100.c	overlays/group11/09645_anima_summon_short/scene_task.c	descriptive	Defines unused_anima_summon_scene_task, scene_se_start.	high	1	7	overlays/group11/09645_anima_summon_short/scene.c	renamed
@@ -3106,7 +3106,7 @@ overlays/group11/09651/ovl_09651_more500_runtime1.c	overlays/group11/09651_mega_
 overlays/group11/09652/ovl_09652_1498.c	overlays/group11/09652_oblivion_short/bank_init.c	descriptive	Defines opus_ovl_boot_with_bank_late.	high	1	7		renamed
 overlays/group11/09652/ovl_09652_more500_runtime0.c	overlays/group11/09652_oblivion_short/opus_runtime.c	descriptive	Defines Opus frame and particle callbacks with the g_opus_ovl_callbacks table.	high	1	7	overlays/group11/09652_oblivion_short/effect_runtime.c	renamed
 overlays/group11/09652/ovl_09652_more500_runtime1.c	overlays/group11/09652_oblivion_short/particle_slot.c	descriptive	opus_ovl_part_init_slot binds particle heap resources from the slot config.	high	1	7		renamed
-overlays/group11/09653/externs.h	overlays/group11/09653_thors_hammer_short/task_api.h	descriptive	Declares EgoTask_init and EgoTaskTag_push_back for g_task_tag.	medium	0	0		renamed
+overlays/group11/09653/externs.h	overlays/group11/09653_thors_hammer_short/task_api.h	descriptive	Declares EgoTask_init and EgoTaskTag_push_back for g_task_tag.	medium	0	0		removed
 overlays/group11/09653/group_position.h	overlays/group11/09199_thors_hammer/group_position.h	descriptive	Declares GroupPosition, GroupPositionInit.	high	4	28	overlays/shared/group_position.h	renamed
 overlays/group11/09653/ovl_09653_01b0a638.c	overlays/group11/09199_thors_hammer/thors_hammer_short_caster_motion.c	descriptive	Defines thors_hammer_short_caster_task.	high	2	14	overlays/shared/thors_hammer_short_caster_motion.c	renamed
 overlays/group11/09653/ovl_09653_01b0a880.c	overlays/group11/09653_thors_hammer_short/caster_start.c	descriptive	Defines thors_hammer_short_caster_start.	high	1	7		renamed
@@ -3198,8 +3198,8 @@ overlays/group11/09660/ovl_09660.c	overlays/group11/09660_dark_column/column_tra
 overlays/group11/09661/ovl_09661_helpers.c	overlays/group11/09661_death_particles/timed_ring_vectors.c	descriptive	Combines mtx_copy_z_axis, vec3_random_unit and the timed effect ring.	medium	1	7	overlays/group11/09661/ring_and_axis.c	renamed
 overlays/group11/09661/ovl_09661_scene_a.c	overlays/group11/09661_death_particles/dissolve.c	descriptive	Defines dome_death_dissolve_init, dome_death_dissolve_update.	high	1	7	overlays/group11/09661/dissolve.c	renamed
 overlays/group11/09661/ovl_09661_scene_b.c	overlays/group11/09661_death_particles/timed_effect_callbacks.c	descriptive	Defines timed_effect_atel_main_update, timed_effect_ready_poll.	high	1	7	overlays/group11/09661/callbacks.c	renamed
-overlays/group11/09662/externs.h	overlays/group11/09662/character_api.h	descriptive	Declares EgoChr_get_optpos17_grounded_thunk, EgoVec_init and g_caster_id.	medium	0	0		renamed
-overlays/group11/09662/multi_hit_scene.h	overlays/group11/09662/hit_sequence.h	descriptive	MultiHitScene stores eight hit shares, a remaining hit count and six burst slots.	medium	0	0	overlays/group11/09662/scene_work.h	renamed
+overlays/group11/09662/externs.h	overlays/group11/09662/character_api.h	descriptive	Declares EgoChr_get_optpos17_grounded_thunk, EgoVec_init and g_caster_id.	medium	0	0		removed
+overlays/group11/09662/multi_hit_scene.h	overlays/group11/09662/hit_sequence.h	descriptive	MultiHitScene stores eight hit shares, a remaining hit count and six burst slots.	medium	0	0	overlays/group11/09662/scene_work.h	removed
 overlays/group11/09662/ovl_09662_38b8.c	overlays/shared/battle/damage/airborne_hit.c	descriptive	ego_multi_hit_strike_damage_task_025s handles a flying target with one particle.	high	3	21	overlays/shared/airborne_hit.c	renamed
 overlays/group11/09662/ovl_09662_3a00.c	overlays/shared/battle/damage/ground_hit.c	descriptive	ego_multi_hit_strike_burst_damage_task_025s adds a second particle at ground level.	high	3	21	overlays/shared/ground_hit.c	renamed
 overlays/group11/09662/ovl_09662_3cc8.c	overlays/group11/09662/burst_start.c	descriptive	Defines heat_blaster_uw_burst_start.	high	1	7		renamed
@@ -3369,7 +3369,7 @@ overlays/group11/09711/ovl_09711_5f20.c	overlays/group11/09559_delta_attack/form
 overlays/group11/09711/ovl_09711_6448.c	overlays/group11/09559_delta_attack/formation_variant_camera_roll.c	descriptive	Defines scene_camera_set_roll_lerp_until.	high	2	14	overlays/shared/formation_variant_camera_roll.c	renamed
 overlays/group11/09711/ovl_09711_65a0.c	overlays/group11/09559_delta_attack/formation_variant_camera_sequence.c	descriptive	Defines scene_camera_seq_step.	high	2	14	overlays/shared/formation_variant_camera_sequence.c	renamed
 overlays/group11/09711/ovl_09711_6640.c	overlays/group11/09559_delta_attack/formation_init.c	descriptive	Defines delta_attack_formation_init.	high	2	14	overlays/shared/formation_init.c	renamed
-overlays/group11/09711/ovl_09711_a6c0.c	overlays/group11/09711_delta_attack_variant/formation_draw.c	descriptive	Outside both registries. Defines delta_attack_formation_draw.	medium	0	0	overlays/group11/09711_delta_attack_variant/draw.c	renamed
+overlays/group11/09711/ovl_09711_a6c0.c	overlays/group11/09711_delta_attack_variant/formation_draw.c	descriptive	Outside both registries. Defines delta_attack_formation_draw.	medium	0	0	overlays/group11/09711_delta_attack_variant/draw.c	removed
 overlays/group11/09711/ovl_09711_formation_scene.c	overlays/group11/09711_delta_attack_variant/scene.c	descriptive	Defines delta_attack_formation_scene_update with scene_formation_place_circle.	high	1	7		renamed
 overlays/group11/09711/ovl_09711_more500_1750.c	overlays/group11/09711_delta_attack_variant/sync_restart.c	descriptive	Defines scene_sync_h_restart.	high	1	7		renamed
 overlays/group11/09711/ovl_09711_more500_2180.c	overlays/group11/09711_delta_attack_variant/pad_held.c	descriptive	Defines scene_pad_get_held.	high	1	7		renamed
@@ -3385,7 +3385,7 @@ overlays/group11/09711/ovl_09711_more500_60d0.c	overlays/group11/09711_delta_att
 overlays/group11/09711/ovl_09711_more500_6100.c	overlays/group11/09711_delta_attack_variant/camera_frame_read.c	descriptive	Defines scene_camera_frame_get.	high	1	7		renamed
 overlays/group11/09711/ovl_09711_more500_6550.c	overlays/group11/09711_delta_attack_variant/camera_script_start.c	descriptive	Defines scene_camera_start_script.	high	1	7		renamed
 overlays/group11/09711/ovl_09711_more500_6608.c	overlays/group11/09711_delta_attack_variant/pools_draw.c	descriptive	Defines scene_after_ot3d_draw_pools.	high	1	7	overlays/group11/09711_delta_attack_variant/draw_pools.c	renamed
-overlays/group11/09712/ovl_09712_a548.c	overlays/group11/09712_delta_attack_variant_short/formation_draw.c	descriptive	Outside both registries. Defines delta_attack_formation_alt_draw.	medium	0	0	overlays/group11/09712_delta_attack_variant_short/draw.c	renamed
+overlays/group11/09712/ovl_09712_a548.c	overlays/group11/09712_delta_attack_variant_short/formation_draw.c	descriptive	Outside both registries. Defines delta_attack_formation_alt_draw.	medium	0	0	overlays/group11/09712_delta_attack_variant_short/draw.c	removed
 overlays/group11/09712/ovl_09712_formation_scene.c	overlays/group11/09712_delta_attack_variant_short/scene.c	descriptive	Defines delta_attack_formation_scene_update with g_short_finale_sound.	high	1	7		renamed
 overlays/group11/09712/ovl_09712_more500_1750.c	overlays/group11/09712_delta_attack_variant_short/sync_restart.c	descriptive	Defines scene_sync_h_restart.	high	1	7		renamed
 overlays/group11/09712/ovl_09712_more500_2180.c	overlays/group11/09712_delta_attack_variant_short/pad_held.c	descriptive	Defines scene_pad_get_held.	high	1	7		renamed
@@ -3453,7 +3453,7 @@ overlays/group11/09724/ovl_09724_09f0.c	overlays/group11/09724_ice_gem/scene_ini
 overlays/group11/09724/ovl_09724_0d88.c	overlays/group11/09724_ice_gem/scene_task.c	descriptive	Defines add_angle, icefall_main_task.	high	1	7	overlays/group11/09724_ice_gem/scene.c	renamed
 overlays/group11/09724/ovl_09724_0e78.c	overlays/families/elemental_magic/blizzaga_fury_triangles_draw.c	descriptive	Defines effect_env_tri_draw_shape1_rot094, effect_env_tri_draw_shape8_rot0.	high	2	14	overlays/shared/blizzaga_fury_draw_triangles.c	renamed
 overlays/group11/09725/ovl_09725_0990.c	overlays/group11/09725_ice_gem_underwater/scene_init.c	descriptive	Defines icefall_uw_scene_init.	high	1	7	overlays/group11/09725_ice_gem_underwater/scene.c	renamed
-overlays/group11/09726/externs.h	overlays/group11/09726_lightning_gem/character_api.h	descriptive	Declares ego_chr_is_flying, EgoVec_init and EgoNdPart_init.	medium	0	0		renamed
+overlays/group11/09726/externs.h	overlays/group11/09726_lightning_gem/character_api.h	descriptive	Declares ego_chr_is_flying, EgoVec_init and EgoNdPart_init.	medium	0	0		removed
 overlays/group11/09726/multi_hit_burst.h	overlays/shared/particle/burst_work.h	descriptive	Declares MultiHitBurst.	high	6	42	overlays/shared/burst_work.h	renamed
 overlays/group11/09726/ovl_09726_3bd8.c	overlays/families/elemental_magic/lightning_gem_burst.c	descriptive	Defines rolling_thunder_burst_task.	high	2	14	overlays/shared/lightning_gem_burst.c	renamed
 overlays/group11/09726/ovl_09726_3eb8.c	overlays/families/elemental_magic/lightning_gem_burst_start.c	descriptive	Defines rolling_thunder_burst_start.	high	2	14	overlays/shared/lightning_gem_burst_start.c	renamed
@@ -3487,7 +3487,7 @@ overlays/group11/09732/ovl_09732_0a60.c	overlays/group11/09732_zanarkand_overpas
 overlays/group11/09732/ovl_09732_0c90.c	overlays/group11/09732_zanarkand_overpass_debris/debris.c	descriptive	Defines overpass_expl1_emit_debris, overpass_expl1_start_entry.	high	1	10		renamed
 overlays/group11/09733/ovl_09733_0bb0.c	overlays/group11/09733_zanarkand_overpass_flash/scene.c	descriptive	Defines overpass_expl2_scene_init and overpass_expl2_script_task.	high	1	10		renamed
 overlays/group11/09733/ovl_09733_0d80.c	overlays/group11/09733_zanarkand_overpass_flash/flash_fade.c	descriptive	Defines overpass_expl2_fade_cb, overpass_expl2_start_fade.	high	1	10		renamed
-overlays/group11/09734/debug_packet.h	overlays/group11/09734_candle_of_life/debug_packets.h	descriptive	Declares g_GsEnvInitPacket, g_debug_line_pkt_index, g_debug_line_pkts.	medium	0	0		renamed
+overlays/group11/09734/debug_packet.h	overlays/group11/09734_candle_of_life/debug_packets.h	descriptive	Declares g_GsEnvInitPacket, g_debug_line_pkt_index, g_debug_line_pkts.	medium	0	0		removed
 overlays/group11/09734/externs.h	overlays/group11/09232_doom/doom_scene_state.h	descriptive	Declares g_PppCurrentHeapMgr, g_reaper_scale, g_finger_beam_scale.	high	2	8	overlays/shared/doom_scene_state.h	renamed
 overlays/group11/09734/ovl_09734_01b00e10.c	overlays/group11/09232_doom/doom_target_thickness.c	descriptive	Defines doom_get_target_thickness.	high	2	8	overlays/shared/doom_target_thickness.c	renamed
 overlays/group11/09734/ovl_09734_01b00f48.c	overlays/group11/09232_doom/doom_team_side.c	descriptive	Defines effect_chr_get_team_side.	high	2	8	overlays/shared/doom_team_side.c	renamed
@@ -3554,7 +3554,7 @@ overlays/group11/jp_060/task.c	overlays/group11/jp_060/target_particles.c	descri
 overlays/group11/jp_060/tick.c	overlays/group11/jp_060/scene_update.c	descriptive	Defines ego_effect_tick.	high	1	1	overlays/group11/jp_060/update.c	renamed
 overlays/group11/mesh_centroids.inc	overlays/group11/09351_hellfire/mesh_centroids.inc	descriptive	MESH_CENTROID_INIT reads mesh triangles and quads to locate their centers.	high	4	28	overlays/shared/mesh_centroids.inc	renamed
 overlays/group11/particle_frame_draw.inc	overlays/shared/particle/particle_frame_draw.inc	descriptive	PARTICLE_FRAME_RENDER draws the active FrameParticle slots in the debris pool.	high	2	14	overlays/shared/particle_frame_draw.inc	renamed
-overlays/group11/particle_random.h	overlays/group11/09229_worm_earthquake/particle_random.h	descriptive	PARTICLE_RANDOM_FLOAT wraps OVL_RANDOM_FLOAT for a VU-to-FPU transfer.	medium	0	0		renamed
+overlays/group11/particle_random.h	overlays/group11/09229_worm_earthquake/particle_random.h	descriptive	PARTICLE_RANDOM_FLOAT wraps OVL_RANDOM_FLOAT for a VU-to-FPU transfer.	medium	0	0		removed
 overlays/group11/transform_copy.h	overlays/shared/ego/math/transform_copy.h	descriptive	TransformCopy gives EgoFixMat_init the source, parent and destination.	high	2	14	overlays/shared/transform_copy.h	renamed
 overlays/group11/transform_copy.inc	overlays/shared/math/transform_copy.inc	descriptive	Attaches the fixed transform and copies three matrices and the scale.	high	2	14	overlays/shared/transform_copy.inc	renamed
 overlays/gs_packet.h	overlays/shared/draw/packet/gs_packet.h	descriptive	GS_PACKET_BEGIN, GS_PACKET_ADD and GS_PACKET_SEND build and submit GS register lists.	high	53	376	overlays/shared/gs_packet.h	renamed
@@ -3593,7 +3593,7 @@ overlays/oef_texture.h	overlays/shared/battle/oef_texture.h	descriptive	oef2Text
 overlays/omd_triangle.h	overlays/group11/09206_shiva_summon/omd_triangle.h	descriptive	Defines an OMD textured triangle with per-vertex color and its mesh header.	high	2	14	overlays/shared/omd_triangle.h	renamed
 overlays/open_ring_spawn.inc.c	overlays/group11/09428_chimera_aqua_breath/aqua_breath_ring.inc.c	descriptive	aqua_breath_ring_particle_spawn starts a water ring at the caster's mouth.	high	3	21	overlays/shared/aqua_breath_ring.inc.c	renamed
 overlays/opus_ovl_part_init_slot.inc.c	overlays/shared/script/opus/particle_slot_init.inc.c	descriptive	opus_ovl_part_init_slot resolves a particle configuration through the pool callbacks.	high	129	907	overlays/shared/opus_particle_slot_init.inc.c	renamed
-overlays/ovl_5008_task.inc.c	overlays/shared/particle/beam/energy_ray_hit_sequence.inc.c	family	The ten positions, particle nodes and MsSetDamage after hit five match energy_ray_beam_damage_task.	medium	0	0	overlays/energy_ray_hit_sequence.inc.c	renamed
+overlays/ovl_5008_task.inc.c	overlays/shared/particle/beam/energy_ray_hit_sequence.inc.c	family	The ten positions, particle nodes and MsSetDamage after hit five match energy_ray_beam_damage_task.	medium	0	0	overlays/energy_ray_hit_sequence.inc.c	removed
 overlays/ovl_68a0_scene.inc.c	overlays/group11/09196_anima_summon/anima_summon_camera.inc.c	family	Anima and Dark Anima supply their camera task names and shot distances.	high	2	14	overlays/shared/anima_summon_camera.inc.c	renamed
 overlays/ovl_9076_init.inc.c	overlays/shared/battle/item/item_distiller_scene.inc.c	family	item_distiller_scene_init places the hit particle at the target and binds effect_apply_damage_all.	high	7	51	overlays/shared/item_distiller_scene.inc.c	renamed
 overlays/ovl_9130_eff.inc.c	overlays/families/elemental_spells/elemental_spell_scene.inc.c	family	Thunder, Thundara, Water and Watera instantiate elemental_spell_ego_scene_init with different scales.	high	6	45	overlays/shared/elemental_spell_scene.inc.c	pilot
@@ -3605,8 +3605,8 @@ overlays/ovl_9458_eff.inc.c	overlays/shared/battle/damage/fury_hit_start.inc.c	f
 overlays/ovl_9487_3af0.inc.c	overlays/families/death_magic/reaper_hit_update.inc.c	family	reaper_targets_update advances each active part, plays the hit sound and applies damage.	high	2	14	overlays/shared/reaper_hit_update.inc.c	renamed
 overlays/ovl_9539_p6.inc.c	overlays/shared/battle/damage/multi_hit_strike_start.inc.c	descriptive	Queues ego_multi_hit_strike_task and sets the particle and sound for one MultiHitStrike.	high	7	52	overlays/shared/multi_hit_strike_start.inc.c	renamed
 overlays/ovl_9617_47e8.inc.c	overlays/shared/ego/math/moving_matrix_update.inc.c	family	EgoMovMat_visit composes the transform with a rotation selected from g_ego_rot_mtx_funcs.	high	2	14	overlays/shared/ego_moving_matrix_update.inc.c	renamed
-overlays/ovl_9622_d080.inc.c	overlays/shared/ego/character/ego_character_alpha_fade.inc.c	family	EgoChrOvr_start_alpha_fade initializes alpha and sets the per-frame decrement.	medium	0	0	overlays/ego_character_alpha_fade.inc.c	renamed
-overlays/ovl_9664_types.h	overlays/shared/battle/damage/multi_hit_director_state.h	descriptive	Eight weights and six 800-byte slots match the DirectorWork and MultiHitStrike layouts.	medium	0	0	overlays/multi_hit_director_state.h	renamed
+overlays/ovl_9622_d080.inc.c	overlays/shared/ego/character/ego_character_alpha_fade.inc.c	family	EgoChrOvr_start_alpha_fade initializes alpha and sets the per-frame decrement.	medium	0	0	overlays/ego_character_alpha_fade.inc.c	removed
+overlays/ovl_9664_types.h	overlays/shared/battle/damage/multi_hit_director_state.h	descriptive	Eight weights and six 800-byte slots match the DirectorWork and MultiHitStrike layouts.	medium	0	0	overlays/multi_hit_director_state.h	removed
 overlays/ovl_globals.h	overlays/shared/battle/resident_globals.h	descriptive	Declares g_RcefMainCaster, eff_sin_t and the resident particle matrices.	high	209	1475	overlays/shared/resident_globals.h	renamed
 overlays/ovl_msg_types.h	overlays/group11/09615_mighty_guard/effect_messages.h	descriptive	Groups argument records and CtxTick with node, dirty and tick fields.	high	2	14	overlays/shared/effect_messages.h	renamed
 overlays/ovl_node_init_b.inc.c	overlays/shared/ego/particle/homing_path_init.inc.c	family	EgoThCst_init attaches a particle path with origin, target, transform and timing.	high	8	56	overlays/shared/ego_homing_path_init.inc.c	renamed
@@ -3627,14 +3627,14 @@ overlays/p3_fade_pool.h	overlays/shared/draw/dissolve/triangle_fade_pool.h	descr
 overlays/p3_mesh_geometry.h	overlays/shared/draw/mesh/triangle_mesh_geometry.h	descriptive	P3MeshFace holds vertex, texture and normal indices for subdivision and fading.	high	132	927	overlays/shared/triangle_mesh_geometry.h	renamed
 overlays/p3_overlay.h	overlays/shared/script/opus/mesh_draw.h	family	Defines the script draw request and the screen edge and particle collections.	high	132	927	overlays/shared/opus_mesh_draw.h	renamed
 overlays/p4_overlay.h	overlays/shared/draw/mesh/shard_types.h	descriptive	P4SrcTri and P4Shards describe the source triangles and shard output.	high	132	927	overlays/shared/shard_types.h	renamed
-overlays/p4_shard_init.inc.c	overlays/shared/draw/mesh/shards_init.inc.c	descriptive	Copies source triangle attributes and computes a center and displacement for each shard.	medium	0	0	overlays/init_shards.inc.c	renamed
+overlays/p4_shard_init.inc.c	overlays/shared/draw/mesh/shards_init.inc.c	descriptive	Copies source triangle attributes and computes a center and displacement for each shard.	medium	0	0	overlays/init_shards.inc.c	removed
 overlays/p5_overlay.h	overlays/shared/ego/character/character_commands.h	family	Declares the character operations used by EgoChr and the early character adapter.	high	114	816	overlays/shared/ego_character_commands.h	renamed
 overlays/p6_attach.h	overlays/shared/ego/node/attach.h	family	EgoAttachNode, EgoAttachBuffer and EgoAttachRing link nodes and their storage.	high	42	300	overlays/shared/ego_attach.h	renamed
 overlays/p6_beam.h	overlays/shared/ego/paired_beams.h	family	Builds paired beam origin, target and path nodes and the PairFlash effect.	high	4	28	overlays/shared/ego_paired_beams.h	renamed
 overlays/p6_character_group.h	overlays/shared/ego/character/character_group.h	family	Defines eight-slot and 64-slot EgoTgts groups with per-character nodes.	high	69	486	overlays/shared/ego_character_group.h	renamed
 overlays/p6_consume.h	overlays/shared/ego/node/ring_consume.h	family	ConsumeRingSegments advances one or two live spans after a ring pop.	high	8	56	overlays/shared/ego_ring_consume.h	renamed
 overlays/p6_fade_model.h	overlays/shared/ego/character/model_fade.h	family	EgoFadeModel tracks timing and alpha for the model drawn over a character.	high	3	21	overlays/shared/ego_model_fade.h	renamed
-overlays/p6_messages.h	overlays/shared/ego/ego_message_buffers.h	family	EgoMessages5 and EgoMessages6 place a second setup message one quadword in.	medium	0	0	overlays/ego_message_buffers.h	renamed
+overlays/p6_messages.h	overlays/shared/ego/ego_message_buffers.h	family	EgoMessages5 and EgoMessages6 place a second setup message one quadword in.	medium	0	0	overlays/ego_message_buffers.h	removed
 overlays/p6_node.h	overlays/shared/ego/node/node.h	original	EgoNode in PAL 09047. The EgoNode class uses the parent as sentinel for its circular child list.	high	121	865	overlays/shared/ego_node.h	renamed
 overlays/p6_overlay.h	overlays/shared/ego/effect_scheduler.h	family	Groups EgoVec, EgoIVec, EgoStdMat and EgoNdPart with the battle and camera calls.	high	119	851	overlays/shared/ego_runtime.h	renamed
 overlays/p6_pair.h	overlays/shared/ego/paired_effects.h	family	EgoPairState holds the actor, side, origins and scales for two effects.	high	5	35	overlays/shared/ego_paired_effects.h	renamed
@@ -3667,13 +3667,13 @@ overlays/particle_part_scene.h	overlays/group11/09348_ifrit_summon/particle_part
 overlays/particle_pose.h	overlays/shared/particle/particle_pose.h	descriptive	ParticlePoseView exposes rotation and translation as float arrays.	high	3	21	overlays/shared/particle_pose.h	renamed
 overlays/particle_projectile.h	overlays/shared/particle/particle_projectile.h	descriptive	ParticleProjectile pairs a particle object with its flight trail and target.	high	8	59	overlays/shared/particle_projectile.h	renamed
 overlays/particle_runtime.h	overlays/shared/particle/particle_resource_bindings.h	descriptive	BindParticleResources switches configuration while preserving allocation lists.	high	320	2239	overlays/shared/particle_runtime.h	renamed
-overlays/particle_scene_410.h	overlays/shared/particle/particle_scene_resource.h	descriptive	Exposes the OEF2 resource pointer read by the particle scene initializers.	medium	0	0	overlays/particle_scene_resource.h	renamed
+overlays/particle_scene_410.h	overlays/shared/particle/particle_scene_resource.h	descriptive	Exposes the OEF2 resource pointer read by the particle scene initializers.	medium	0	0	overlays/particle_scene_resource.h	removed
 overlays/particle_scene_bounds.inc.c	overlays/group11/09607_hellfire/particle_scene_bounds.inc.c	descriptive	BUILD_BOUNDS uses the model buffer and transformed points to obtain bounds.	high	2	14	overlays/shared/particle_scene_bounds.inc.c	renamed
 overlays/particle_scene_finish.inc.c	overlays/group11/09607_hellfire/particle_scene_finish.inc.c	descriptive	model_particle_scene_particles_task polls particle_mgr_update to end the scene.	high	2	14	overlays/shared/particle_scene_finish.inc.c	renamed
 overlays/particle_scene_setup.h	overlays/shared/particle/particle_scene_setup.h	descriptive	SetupSceneParticles connects the scene work area, OEF2 data and heap.	high	10	70	overlays/shared/particle_scene_setup.h	renamed
 overlays/particle_scene_start.inc.c	overlays/group11/09607_hellfire/particle_scene_start.inc.c	descriptive	model_particle_scene_init creates the particle arena and script work area.	high	2	14	overlays/shared/particle_scene_start.inc.c	renamed
 overlays/particle_shake.h	overlays/shared/particle/particle_shake.h	descriptive	ParticleShake combines per-channel controls with an alternating frame sign.	medium	35	257	overlays/shared/particle_shake.h	renamed
-overlays/particle_slot.h	overlays/shared/particle/particle_slot_init.h	descriptive	INIT_PARTICLE_SLOT binds heap resources and looks up a slot for the particle configuration.	medium	0	0		renamed
+overlays/particle_slot.h	overlays/shared/particle/particle_slot_init.h	descriptive	INIT_PARTICLE_SLOT binds heap resources and looks up a slot for the particle configuration.	medium	0	0		removed
 overlays/particle_slot_pose.h	overlays/shared/particle/particle_slot_pose.h	descriptive	Provides SetPartPosition, SetPartAngles, SetPartScale and SetSlotTransform.	high	50	345	overlays/shared/particle_slot_pose.h	renamed
 overlays/particle_spawn.h	overlays/shared/particle/particle_spawn.h	descriptive	ParticleSpawn describes an entry in the particle-only scene table.	high	3	30	overlays/shared/particle_spawn.h	renamed
 overlays/particle_spawn_scene.inc.c	overlays/shared/particle/particle_spawn_scene.inc.c	descriptive	Starts the table-driven spawn scene and runs its script and particle tasks.	high	2	20	overlays/shared/particle_spawn_scene.inc.c	renamed
@@ -3706,10 +3706,10 @@ overlays/reels_target_slots.inc.c	overlays/group11/09609_wakka_reels/target_slot
 overlays/ribbon.h	overlays/shared/particle/trail/ribbon.h	descriptive	Defines RibbonVector, RibbonColor, Ribbon and DelayedRibbon.	high	4	28	overlays/shared/ribbon.h	renamed
 overlays/ring_mesh.h	overlays/shared/draw/mesh/ring_mesh.h	descriptive	Defines the mesh, texture, wave and ring records for the radial model.	high	132	927	overlays/shared/ring_mesh.h	renamed
 overlays/ring_mesh.inc.c	overlays/shared/draw/mesh/ring_mesh.inc.c	descriptive	RING_MESH_FUNCTION builds an OMD disc with 32 angular sectors and 32 radial bands.	high	132	927	overlays/shared/ring_mesh.inc.c	renamed
-overlays/run_part.h	overlays/shared/particle/particle_step_world.h	descriptive	run_part_at_world advances a particle using g_pppWorldMatrix.	medium	0	0		renamed
+overlays/run_part.h	overlays/shared/particle/particle_step_world.h	descriptive	run_part_at_world advances a particle using g_pppWorldMatrix.	medium	0	0		removed
 overlays/scene_54a0.inc.c	overlays/group11/09194_energy_ray/energy_ray_beam_start.inc.c	family	The short and long beam variants schedule damage and motion tasks.	high	2	20	overlays/shared/energy_ray_beam_start.inc.c	renamed
 overlays/scene_camera.h	overlays/shared/camera/scene_camera.h	descriptive	SceneCamera groups position, target, roll, depth and shake tracks.	high	5	35	overlays/shared/scene_camera.h	renamed
-overlays/scene_camera_copy.inc	overlays/shared/camera/scene_camera_copy.inc	descriptive	Copies the aligned eye and reference vectors with MMI load and store macros.	medium	0	0		renamed
+overlays/scene_camera_copy.inc	overlays/shared/camera/scene_camera_copy.inc	descriptive	Copies the aligned eye and reference vectors with MMI load and store macros.	medium	0	0		removed
 overlays/scene_controller_state.h	overlays/group11/09208_thors_hammer/scene_controller_state.h	descriptive	SceneControllerState exposes the state field signaled by a scene task.	high	1	7		renamed
 overlays/scene_line_trail_pool_add.inc.c	overlays/group11/09559_delta_attack/scene_line_trail_pool_add.inc.c	descriptive	scene_line_trail_pool_add allocates a line trail through alloc_line_trail.	high	4	28	overlays/shared/scene_line_trail_pool_add.inc.c	renamed
 overlays/scene_objects.h	overlays/group11/09559_delta_attack/scene_objects.h	descriptive	Defines scene actors, sprites and line trail points used by the formation effects.	high	4	28	overlays/shared/scene_objects.h	renamed
@@ -3718,7 +3718,7 @@ overlays/scene_slot64_pool_clear.inc.c	overlays/group11/09559_delta_attack/line_
 overlays/scene_slot80_pool_alloc.inc.c	overlays/group11/09559_delta_attack/scene_sprite_alloc.inc.c	descriptive	Searches g_sprite_pool for an available SceneSlot80.	high	4	28	overlays/shared/alloc_scene_sprite.inc.c	renamed
 overlays/scene_slot80_pool_clear.inc.c	overlays/group11/09559_delta_attack/scene_sprites_clear.inc.c	descriptive	Clears the animation fields of all 256 entries in g_sprite_pool.	high	4	28	overlays/shared/clear_scene_sprites.inc.c	renamed
 overlays/scene_sprite_pool_spawn_on_bones.inc.c	overlays/group11/09559_delta_attack/scene_sprite_pool_spawn_on_bones.inc.c	descriptive	scene_sprite_pool_spawn_on_bones reads each bone with Ch_ElemGetPos.	high	4	28	overlays/shared/scene_sprite_pool_spawn_on_bones.inc.c	renamed
-overlays/scene_transform.h	overlays/shared/task/scene_transform.h	descriptive	SceneTransformInit binds a component transform to its parent and position.	medium	0	0		renamed
+overlays/scene_transform.h	overlays/shared/task/scene_transform.h	descriptive	SceneTransformInit binds a component transform to its parent and position.	medium	0	0		removed
 overlays/scene_translation.h	overlays/shared/task/scene_translation.h	descriptive	scene_translation_set_source connects SceneTranslation with its source transform.	high	115	829	overlays/shared/scene_translation.h	renamed
 overlays/screen_projection.h	overlays/shared/draw/screen/screen_projection.h	descriptive	ScreenProjection holds a color, offset and projection callback.	high	21	150	overlays/shared/screen_projection.h	renamed
 overlays/screen_sprite_packet.h	overlays/shared/draw/packet/screen_sprite_packet.h	descriptive	ScreenSpritePacket pairs the DMA and GIF tags with color, alpha and opposite corners.	high	8	47	overlays/shared/screen_sprite_packet.h	renamed
@@ -3730,18 +3730,18 @@ overlays/shared/blitz_ace_ball_toss.inc.c	overlays/group11/09437_blitz_ace/blitz
 overlays/shared/blitz_ace_place_partner.inc.c	overlays/group11/09437_blitz_ace/blitz_ace_place_partner.inc.c	descriptive	blitz_ace_place_partner positions the partner and sets the facing with Ch_SetDirF.	high	2	17		renamed
 overlays/shared/calc_center_09150.inc.c	overlays/shared/target/target_center_from_origin.inc.c	descriptive	Averages positions selected by MsEffectGetTargetFlag relative to the supplied origin.	high	2	14	overlays/shared/target_center_from_origin.inc.c	renamed
 overlays/shared/calc_center_09194.inc.c	overlays/group11/09194_energy_ray/energy_ray_target_center.inc.c	descriptive	The Energy Ray scenes compute the target center relative to g_caster_start_pos.	high	2	20	overlays/shared/energy_ray_target_center.inc.c	renamed
-overlays/shared/call_func_01B11270_store_09196.inc.c	overlays/shared/ego/math/vector_init_with_store.inc.c	descriptive	No current include. Stores the supplied value immediately before dispatching the two-word EgoVec_init message.	medium	0	0	overlays/shared/ego_vector_init_with_store.inc.c	renamed
-overlays/shared/call_func_01B14AC8_a_09196.inc.c	overlays/shared/ego/math/matrix_register_init.inc.c	descriptive	No current include. Passes the first EgoStdMat_init message word through a0 before filling the remaining fields.	medium	0	0	overlays/shared/ego_matrix_init_register.inc.c	renamed
-overlays/shared/call_func_01B14AC8_c_09196.inc.c	overlays/shared/ego/math/matrix_stack_init.inc.c	descriptive	No current include. Forms the six-word EgoStdMat_init stack message address in a0 before filling it.	medium	0	0	overlays/shared/ego_matrix_init_stack.inc.c	renamed
-overlays/shared/copy_q_09474.inc.c	overlays/shared/math/quadword_copy.inc.c	descriptive	No current include. Copies one vector with MMI_COPY_VEC_A3.	medium	0	0	overlays/shared/copy_quadword.inc.c	renamed
+overlays/shared/call_func_01B11270_store_09196.inc.c	overlays/shared/ego/math/vector_init_with_store.inc.c	descriptive	No current include. Stores the supplied value immediately before dispatching the two-word EgoVec_init message.	medium	0	0	overlays/shared/ego_vector_init_with_store.inc.c	removed
+overlays/shared/call_func_01B14AC8_a_09196.inc.c	overlays/shared/ego/math/matrix_register_init.inc.c	descriptive	No current include. Passes the first EgoStdMat_init message word through a0 before filling the remaining fields.	medium	0	0	overlays/shared/ego_matrix_init_register.inc.c	removed
+overlays/shared/call_func_01B14AC8_c_09196.inc.c	overlays/shared/ego/math/matrix_stack_init.inc.c	descriptive	No current include. Forms the six-word EgoStdMat_init stack message address in a0 before filling it.	medium	0	0	overlays/shared/ego_matrix_init_stack.inc.c	removed
+overlays/shared/copy_q_09474.inc.c	overlays/shared/math/quadword_copy.inc.c	descriptive	No current include. Copies one vector with MMI_COPY_VEC_A3.	medium	0	0	overlays/shared/copy_quadword.inc.c	removed
 overlays/shared/ego_part_transform.inc.c	overlays/shared/ego/math/part_transform.inc.c	descriptive	EgoNdPart_visit copies the transform rotation and applies g_pppChrScale.	high	116	830		renamed
 overlays/shared/energy_rain_script_task.inc.c	overlays/group11/09436_energy_rain/energy_rain_script_task.inc.c	descriptive	energy_rain_script_task resets the shape packet and runs the scene script.	high	2	17		renamed
 overlays/shared/func_01B005A8_09044.inc.c	overlays/shared/script/opus/before_run.inc.c	descriptive	Runs opu_main_host before drawing and records g_OpEffectRunBeforeTime.	high	123	862	overlays/shared/opus_run_before.inc.c	renamed
 overlays/shared/func_01B007B0_09337.inc.c	overlays/shared/task/timed/timed_effect_single_ring_init.inc.c	descriptive	Cues textures, binds particle resources and starts a one-entry timed effect ring.	high	4	22	overlays/shared/timed_effect_single_ring_init.inc.c	renamed
 overlays/shared/func_01B007C0_09044.inc.c	overlays/shared/script/opus/particle_start.inc.c	descriptive	Binds particle resources and calls _pppStartPart on the script slot.	high	123	862	overlays/shared/opus_particle_start.inc.c	renamed
 overlays/shared/func_01B00878_09065.inc.c	overlays/shared/script/opus/pool_init.inc.c	descriptive	opus_ovl_init clears VRAM, assigns 64 slot indices and resets the particle heap.	high	120	847	overlays/shared/opus_pool_init.inc.c	renamed
-overlays/shared/func_01B008A0_09744.inc.c	overlays/shared/battle/damage/extract_target_hsv_fade.inc.c	descriptive	No current include. Interpolates the two HSV offsets for op_chara_hsv over a frame interval.	medium	0	0	overlays/shared/extract_target_hsv_fade.inc.c	renamed
-overlays/shared/func_01B008F0_09745.inc.c	overlays/shared/battle/damage/extract_hit_update.inc.c	descriptive	No current include. Waits for the motion signal, calls MsSetDamage and applies the target HSV flash.	medium	0	0	overlays/shared/extract_hit_update.inc.c	renamed
+overlays/shared/func_01B008A0_09744.inc.c	overlays/shared/battle/damage/extract_target_hsv_fade.inc.c	descriptive	No current include. Interpolates the two HSV offsets for op_chara_hsv over a frame interval.	medium	0	0	overlays/shared/extract_target_hsv_fade.inc.c	removed
+overlays/shared/func_01B008F0_09745.inc.c	overlays/shared/battle/damage/extract_hit_update.inc.c	descriptive	No current include. Waits for the motion signal, calls MsSetDamage and applies the target HSV flash.	medium	0	0	overlays/shared/extract_hit_update.inc.c	removed
 overlays/shared/func_01B00958_09044.inc.c	overlays/shared/script/opus/particle_update.inc.c	descriptive	Calls _pppRunPart and frees completed slot objects with _pppAllFreePObject.	high	123	862	overlays/shared/opus_particle_update.inc.c	renamed
 overlays/shared/func_01B00990_09337.inc.c	overlays/shared/task/timed/atel_timed_effect_update.inc.c	descriptive	Handles two AtelGetEffectFlag values and logs the current ring frame.	high	7	49	overlays/shared/atel_timed_effect_update.inc.c	renamed
 overlays/shared/func_01B00A70_09459.inc.c	overlays/group11/09578_biran_yenke_fire_breath/fire_breath_stream_trail.inc.c	descriptive	fire_breath_stream_trail_tick launches trail tasks with RcefStartTask.	high	1	7	overlays/shared/fire_breath_stream_trail.inc.c	renamed
@@ -3755,9 +3755,9 @@ overlays/shared/func_01B00D98_09459.inc.c	overlays/group11/09578_biran_yenke_fir
 overlays/shared/func_01B00E58_09713.inc.c	overlays/group11/09713_spirit_flash/yu_yevon_spirit_path.inc.c	descriptive	Evaluates g_spirit_path_pos using op_spline_xyz and the current path parameter.	high	1	7	overlays/shared/yu_yevon_spirit_path.inc.c	renamed
 overlays/shared/func_01B00E60_09044.inc.c	overlays/shared/script/opus/debug_script_start.inc.c	descriptive	Uses the debug overlay directly whenever g_OpDebugMode is enabled, then calls opu_init.	high	3	15	overlays/shared/opus_start_debug_script.inc.c	renamed
 overlays/shared/func_01B00EC8_09436.inc.c	overlays/group11/09436_energy_rain/energy_rain_scene_start.inc.c	descriptive	Schedules the Energy Rain script and particle tasks in separate groups.	high	2	17	overlays/shared/energy_rain_scene_start.inc.c	renamed
-overlays/shared/func_01B00F60_09528.inc.c	overlays/shared/math/normalize_vector.inc.c	descriptive	No current include. Normalizes nonzero XYZ inputs and returns the original length.	medium	0	0	overlays/shared/normalize_vector.inc.c	renamed
+overlays/shared/func_01B00F60_09528.inc.c	overlays/shared/math/normalize_vector.inc.c	descriptive	No current include. Normalizes nonzero XYZ inputs and returns the original length.	medium	0	0	overlays/shared/normalize_vector.inc.c	removed
 overlays/shared/func_01B01038_09232.inc.c	overlays/group11/09232_doom/doom_anchor_position.inc.c	descriptive	doom_compute_anchor_pos uses target thickness and the character root matrix.	high	2	14	overlays/shared/doom_anchor_position.inc.c	renamed
-overlays/shared/func_01B01098_09336.inc.c	overlays/shared/task/timed/timed_ring_end_checked.inc.c	descriptive	No current include. Dispatches enabled on_end callbacks and reports a nonzero remaining active count.	medium	0	0	overlays/shared/timed_ring_end_checked.inc.c	renamed
+overlays/shared/func_01B01098_09336.inc.c	overlays/shared/task/timed/timed_ring_end_checked.inc.c	descriptive	No current include. Dispatches enabled on_end callbacks and reports a nonzero remaining active count.	medium	0	0	overlays/shared/timed_ring_end_checked.inc.c	removed
 overlays/shared/func_01B010A0_09299.inc.c	overlays/shared/task/timed/timed_effect_ready_poll.inc.c	descriptive	Polls the cue, calls MsEffectReady in mode zero and returns the motion counter after assignment.	high	24	162	overlays/shared/timed_effect_ready_poll.inc.c	renamed
 overlays/shared/func_01B010F0_09237.inc.c	overlays/group11/09237_malboro_bad_breath/bad_breath_target_hit.inc.c	descriptive	Attaches a hit particle to target point six and waits for rcefTaskWaitParEndSeq.	high	2	14	overlays/shared/bad_breath_target_hit.inc.c	pilot
 overlays/shared/func_01B01158_09299.inc.c	overlays/shared/task/timed/atel_ring_flags.inc.c	descriptive	Runs or closes a timed effect ring according to AtelGetEffectFlag and terminates the scene.	high	3	15	overlays/shared/atel_ring_flags.inc.c	renamed
@@ -3788,29 +3788,29 @@ overlays/shared/func_01B01EC0_09089.inc.c	overlays/shared/math/matrix_look_at.in
 overlays/shared/func_01B01EE0_09607.inc.c	overlays/group11/09607_hellfire/dark_hellfire_mesh_draw.inc.c	descriptive	dark_hellfire_draw_mesh_mtx sends the combined matrix to op1_md_draw.	high	2	14	overlays/shared/dark_hellfire_draw_mesh.inc.c	renamed
 overlays/shared/func_01B01F78_09710.inc.c	overlays/group11/09710_tidus_yuna_float/lake_yuna_swim_update.inc.c	descriptive	Builds the surface transform from g_yuna_chr bone six and the water height.	high	1	7	overlays/shared/lake_yuna_swim_update.inc.c	renamed
 overlays/shared/func_01B020F0_09474.inc.c	overlays/group11/09474_yojimbo_summon/yojimbo_camera_init.inc.c	descriptive	yojimbo_summon_camera_init enables the camera transform and rotates it around Y.	high	2	14	overlays/shared/yojimbo_camera_init.inc.c	renamed
-overlays/shared/func_01B02158_09089.inc.c	overlays/shared/task/timed/timed_ring_init_checked.inc.c	descriptive	No current include. Checks the 32-entry limit, clears TtRing and enables each slot.	medium	0	0	overlays/shared/timed_ring_init_checked.inc.c	renamed
-overlays/shared/func_01B02360_09089.inc.c	overlays/shared/task/timed/timed_ring_end_logged.inc.c	descriptive	No current include. Logs before visiting enabled slots and reports a nonzero remaining active count.	medium	0	0	overlays/shared/timed_ring_end_logged.inc.c	renamed
+overlays/shared/func_01B02158_09089.inc.c	overlays/shared/task/timed/timed_ring_init_checked.inc.c	descriptive	No current include. Checks the 32-entry limit, clears TtRing and enables each slot.	medium	0	0	overlays/shared/timed_ring_init_checked.inc.c	removed
+overlays/shared/func_01B02360_09089.inc.c	overlays/shared/task/timed/timed_ring_end_logged.inc.c	descriptive	No current include. Logs before visiting enabled slots and reports a nonzero remaining active count.	medium	0	0	overlays/shared/timed_ring_end_logged.inc.c	removed
 overlays/shared/func_01B02380_09437.inc.c	overlays/group11/09437_blitz_ace/blitz_ace_combo_slashes.inc.c	descriptive	blitz_ace_combo_slashes_start spawns randomized particles at the target.	high	2	17	overlays/shared/blitz_ace_combo_slashes.inc.c	renamed
 overlays/shared/func_01B023C8_09232.inc.c	overlays/group11/09232_doom/timed_ring_pause_update.inc.c	descriptive	Sets g_pppUpdatePaused according to execution frames before stepping the timed effect ring.	high	2	14	overlays/shared/timed_ring_pause_update.inc.c	renamed
 overlays/shared/func_01B023E0_09250.inc.c	overlays/group11/09395_mega_death/animated_particle_pool_init.inc.c	descriptive	Clears AnimatedParticlePool, assigns the item array and resets every particle.	high	1	7	overlays/shared/animated_particle_pool_init.inc.c	renamed
 overlays/shared/func_01B023E0_09351.inc.c	overlays/group11/09351_hellfire/hellfire_mesh_packet_draw.inc.c	descriptive	hellfire_draw_mesh_mtx assigns the draw packet and advances it with op1_md_draw.	high	2	14	overlays/shared/hellfire_draw_mesh_packet.inc.c	renamed
-overlays/shared/func_01B02458_09250.inc.c	overlays/shared/particle/animated/animated_particle_pool_update.inc.c	descriptive	No current include. Resets finished particles or applies ApplyParticleForces to active items.	medium	0	0	overlays/shared/animated_particle_pool_update.inc.c	renamed
+overlays/shared/func_01B02458_09250.inc.c	overlays/shared/particle/animated/animated_particle_pool_update.inc.c	descriptive	No current include. Resets finished particles or applies ApplyParticleForces to active items.	medium	0	0	overlays/shared/animated_particle_pool_update.inc.c	removed
 overlays/shared/func_01B02518_09710.inc.c	overlays/group11/09710_tidus_yuna_float/lake_character_ripple_update.inc.c	descriptive	Chooses Yuna or Tidus and builds a surface matrix at the corresponding ripple height.	high	1	7	overlays/shared/lake_character_ripple_update.inc.c	renamed
 overlays/shared/func_01B02528_09563_body.inc.c	overlays/shared/camera/scene_camera_switch.inc.c	descriptive	Deactivates the previous camera slot, sets g_active_camera_index and returns the old index.	high	5	35	overlays/shared/scene_camera_switch.inc.c	renamed
 overlays/shared/func_01B02590_09250.inc.c	overlays/group11/09395_mega_death/animated_particle_pool_alloc.inc.c	descriptive	Scans AnimatedParticlePool for an inactive slot and assigns a ShapeAnimation.	high	1	7	overlays/shared/animated_particle_pool_alloc.inc.c	renamed
 overlays/shared/func_01B025F0_09250.inc.c	overlays/group11/09395_mega_death/animated_particle_pool_draw.inc.c	descriptive	Calls UpdateParticlePosition and draws each active animation into the output packet.	high	1	7	overlays/shared/animated_particle_pool_draw.inc.c	renamed
-overlays/shared/func_01B026C8_09250.inc.c	overlays/shared/particle/animated/animated_particle_pool_forces.inc.c	descriptive	No current include. Sets gravity, drag and the optional transform matrix in AnimatedParticlePool.	medium	0	0	overlays/shared/animated_particle_pool_forces.inc.c	renamed
-overlays/shared/func_01B027A0_09437.inc.c	overlays/shared/battle/overdrive/blitz_ace_partner_facing.inc.c	descriptive	No current include. Moves target two with effect_target_set_pos and sets the partner facing via Ch_SetDirF.	medium	0	0	overlays/shared/blitz_ace_partner_facing.inc.c	renamed
+overlays/shared/func_01B026C8_09250.inc.c	overlays/shared/particle/animated/animated_particle_pool_forces.inc.c	descriptive	No current include. Sets gravity, drag and the optional transform matrix in AnimatedParticlePool.	medium	0	0	overlays/shared/animated_particle_pool_forces.inc.c	removed
+overlays/shared/func_01B027A0_09437.inc.c	overlays/shared/battle/overdrive/blitz_ace_partner_facing.inc.c	descriptive	No current include. Moves target two with effect_target_set_pos and sets the partner facing via Ch_SetDirF.	medium	0	0	overlays/shared/blitz_ace_partner_facing.inc.c	removed
 overlays/shared/func_01B02AD0_09142.inc.c	overlays/shared/task/timed/timed_effect_motion_ready.inc.c	descriptive	Signals MsEffectReady in mode one and waits for MsEffectMotionLevel.	high	4	27	overlays/shared/timed_effect_motion_ready.inc.c	renamed
 overlays/shared/func_01B02C28_09607_body.inc.c	overlays/group11/09607_hellfire/hellfire_slab_emitter_task.inc.c	descriptive	Switches between slab hold, throw and debris integration in hellfire_slab_emitter_task.	high	2	14	overlays/shared/hellfire_slab_emitter_task.inc.c	renamed
 overlays/shared/func_01B02C88_09212.inc.c	overlays/group11/09212_bahamut_summon/bahamut_ascent_emitter_fade.inc.c	descriptive	Uses a script counter to fade actors three and four before resuming the script.	high	2	14	overlays/shared/bahamut_ascent_emitter_fade.inc.c	renamed
-overlays/shared/func_01B02CD8_09557.inc.c	overlays/shared/battle/attack/camisade_burst_cleanup.inc.c	descriptive	No current include. The leap and landing burst tasks call EgoListItm_unlink when the completion flag is set.	medium	0	0	overlays/shared/camisade_burst_cleanup.inc.c	renamed
+overlays/shared/func_01B02CD8_09557.inc.c	overlays/shared/battle/attack/camisade_burst_cleanup.inc.c	descriptive	No current include. The leap and landing burst tasks call EgoListItm_unlink when the completion flag is set.	medium	0	0	overlays/shared/camisade_burst_cleanup.inc.c	removed
 overlays/shared/func_01B02D80_09559.inc.c	overlays/shared/debug/scene_camera_editor.inc.c	descriptive	Handles pad movement, camera angles and keyframe edits in scene_camera_debug_edit_update.	high	3	21	overlays/shared/scene_camera_editor.inc.c	renamed
 overlays/shared/func_01B02F20_09142.inc.c	overlays/shared/math/matrix_look_direction_gcc296.inc.c	descriptive	The GCC 2.96 mtx_look_dir variant clears the first axis w component before storing xyz.	high	10	70	overlays/shared/matrix_look_direction_gcc296.inc.c	renamed
 overlays/shared/func_01B02FA0_09212.inc.c	overlays/group11/09212_bahamut_summon/bahamut_lit_descent.inc.c	descriptive	Starts the lit descent with actor positions, model parameters and a color transition.	high	2	14	overlays/shared/bahamut_lit_descent.inc.c	renamed
 overlays/shared/func_01B03018_09142.inc.c	overlays/shared/math/matrix_look_at_gcc296.inc.c	descriptive	The GCC 2.96 mtx_look_at variant clears the first axis w component before storing xyz.	high	10	70	overlays/shared/matrix_look_at_gcc296.inc.c	renamed
 overlays/shared/func_01B03248_09474.inc.c	overlays/group11/09474_yojimbo_summon/yojimbo_caster_offset.inc.c	descriptive	Applies vec3_add_rotated_offset to position Yojimbo using the scene yaw.	high	2	14	overlays/shared/yojimbo_caster_offset.inc.c	renamed
-overlays/shared/func_01B034E0_09142.inc.c	overlays/shared/task/timed/timed_ring_end_quiet.inc.c	descriptive	No current include. Ends enabled TtRing slots and decrements the active count without logging.	medium	0	0	overlays/shared/timed_ring_end_quiet.inc.c	renamed
+overlays/shared/func_01B034E0_09142.inc.c	overlays/shared/task/timed/timed_ring_end_quiet.inc.c	descriptive	No current include. Ends enabled TtRing slots and decrements the active count without logging.	medium	0	0	overlays/shared/timed_ring_end_quiet.inc.c	removed
 overlays/shared/func_01B03510_09420.inc.c	overlays/shared/task/timed/timed_effect_ready_ungated.inc.c	descriptive	Polls op_et_cue_busy_check and MsEffectMotionLevel without checking the execution frame.	high	3	21	overlays/shared/timed_effect_ready_ungated.inc.c	renamed
 overlays/shared/func_01B035E0_09212.inc.c	overlays/group11/09212_bahamut_summon/bahamut_landing_impact.inc.c	descriptive	Sets focus, actor transforms, blurs and shake in bahamut_summon_landing_impact_start.	high	2	14	overlays/shared/bahamut_landing_impact.inc.c	renamed
 overlays/shared/func_01B03680_09418.inc.c	overlays/shared/debug/debug_subdivided_line_draw.inc.c	descriptive	Projects nine samples, clips them with sceVu0ClipScreen and emits visible XY segments.	high	2	14	overlays/shared/debug_draw_subdivided_line.inc.c	pilot
@@ -3821,7 +3821,7 @@ overlays/shared/func_01B03868_09047.inc.c	overlays/shared/ego/node/node_visit.in
 overlays/shared/func_01B03900_09487.inc.c	overlays/families/death_magic/reaper_target_list_init.inc.c	descriptive	Checks MsGetDamageStatus and builds the target list and hit counters.	high	2	14	overlays/shared/reaper_target_list_init.inc.c	renamed
 overlays/shared/func_01B03940_09047.inc.c	overlays/shared/ego/node/node_detach.inc.c	descriptive	EgoNode_detach unlinks a node and repairs the parent list and count.	high	117	837	overlays/shared/ego_node_detach.inc.c	renamed
 overlays/shared/func_01B03AA0_09418.inc.c	overlays/shared/debug/debug_edit_spline_points.inc.c	descriptive	Selects and edits a control point before rebuilding the table with op_spline_xyz_table.	high	2	14	overlays/shared/debug_edit_spline_points.inc.c	pilot
-overlays/shared/func_01B03B90_09487.inc.c	overlays/shared/draw/dissolve/reaper_aura_init.inc.c	descriptive	No current include. Starts part two, adds g_aura_offset_y and sets the particle scale.	medium	0	0	overlays/shared/reaper_aura_init.inc.c	renamed
+overlays/shared/func_01B03B90_09487.inc.c	overlays/shared/draw/dissolve/reaper_aura_init.inc.c	descriptive	No current include. Starts part two, adds g_aura_offset_y and sets the particle scale.	medium	0	0	overlays/shared/reaper_aura_init.inc.c	removed
 overlays/shared/func_01B03C48_09487.inc.c	overlays/families/death_magic/reaper_aura_update.inc.c	descriptive	Tracks g_reaper_anchor_pos and g_aura_offset_y while updating the particle matrices.	high	2	14	overlays/shared/reaper_aura_update.inc.c	renamed
 overlays/shared/func_01B03DB8_09487.inc.c	overlays/families/death_magic/reaper_orbit_init.inc.c	descriptive	Starts particle part three and initializes g_reaper_part3_local_pos.	high	2	14	overlays/shared/reaper_orbit_init.inc.c	renamed
 overlays/shared/func_01B03E68_09142.inc.c	overlays/shared/debug/debug_clipped_line_xyz_draw.inc.c	descriptive	Clips projected line segments and passes both endpoint depths to the XYZ emitter.	high	5	34	overlays/shared/debug_draw_clipped_line_xyz.inc.c	renamed
@@ -3831,40 +3831,40 @@ overlays/shared/func_01B04028_09142.inc.c	overlays/shared/debug/debug_axis_cross
 overlays/shared/func_01B04110_09487.inc.c	overlays/families/death_magic/reaper_fade_update.inc.c	descriptive	Applies Ch_SetTransparent to g_reaper_chr according to execution frames.	high	2	14	overlays/shared/reaper_fade_update.inc.c	renamed
 overlays/shared/func_01B04218_09142.inc.c	overlays/shared/math/spline_linear_segment_init.inc.c	descriptive	Interpolates points between two endpoints and calls op_spline_xyz_table.	high	5	34	overlays/shared/spline_init_linear_segment.inc.c	renamed
 overlays/shared/func_01B042D0_09487.inc.c	overlays/families/death_magic/reaper_portal_init.inc.c	descriptive	Starts particle part zero at g_reaper_anchor_pos and applies the reaper scale.	high	2	14	overlays/shared/reaper_portal_init.inc.c	renamed
-overlays/shared/func_01B04328_09557.inc.c	overlays/shared/ego/camera/shake_start.inc.c	descriptive	No current include. Initializes the axis ranges, frame timer and detach flag of EgoShake_start.	medium	0	0	overlays/shared/ego_shake_start.inc.c	renamed
+overlays/shared/func_01B04328_09557.inc.c	overlays/shared/ego/camera/shake_start.inc.c	descriptive	No current include. Initializes the axis ranges, frame timer and detach flag of EgoShake_start.	medium	0	0	overlays/shared/ego_shake_start.inc.c	removed
 overlays/shared/func_01B04540_09487.inc.c	overlays/families/death_magic/reaper_character_init.inc.c	descriptive	Allocates g_reaper_chr and configures its motion, field and gravity modes.	high	2	14	overlays/shared/reaper_character_init.inc.c	renamed
 overlays/shared/func_01B047B8_09559.inc.c	overlays/group11/09559_delta_attack/screen_fade_in.inc.c	descriptive	Draws a ScreenSpritePacket whose color fades in and stays on screen.	high	4	28	overlays/shared/screen_fade_in.inc.c	renamed
 overlays/shared/func_01B048A8_09559.inc.c	overlays/shared/draw/screen/screen_flash.inc.c	descriptive	Draws a ScreenSpritePacket with separate fade-in and fade-out periods.	high	8	47	overlays/shared/screen_flash.inc.c	renamed
 overlays/shared/func_01B04BC0_09487.inc.c	overlays/families/death_magic/reaper_main_update.inc.c	descriptive	Sets g_pppUpdatePaused and copies both particle matrices in reaper_main_update.	high	2	14	overlays/shared/reaper_main_update.inc.c	renamed
 overlays/shared/func_01B05660_09549.inc.c	overlays/group11/09549_spinning_ball_bubbles/blitzoff_ball_update.inc.c	descriptive	Binds ball particle resources and copies the current ball position into the pose.	high	1	7	overlays/shared/blitzoff_ball_update.inc.c	renamed
 overlays/shared/func_01B05FF0_09478.inc.c	overlays/group11/09478_zanmato/zanmato_scene_cleanup.inc.c	descriptive	Disposes prop characters and restores target drawing flags at scene end.	high	2	14	overlays/shared/zanmato_scene_cleanup.inc.c	renamed
-overlays/shared/func_01B062E8_09559.inc.c	overlays/shared/character/bone_sprite_spawn.inc.c	descriptive	No current include. Samples character bones with Ch_GetNbElem and Ch_ElemGetPos to place sprites.	medium	0	0	overlays/shared/bone_sprite_spawn.inc.c	renamed
+overlays/shared/func_01B062E8_09559.inc.c	overlays/shared/character/bone_sprite_spawn.inc.c	descriptive	No current include. Samples character bones with Ch_GetNbElem and Ch_ElemGetPos to place sprites.	medium	0	0	overlays/shared/bone_sprite_spawn.inc.c	removed
 overlays/shared/func_01B088C8_09047.inc.c	overlays/shared/ego/math/rotation_xyz.inc.c	descriptive	ego_mtx_rot_xyz constructs rotation matrices from P6_SIN and P6_COS.	high	117	837	overlays/shared/ego_rotation_xyz.inc.c	renamed
 overlays/shared/func_01B0B278_09622.inc.c	overlays/group11/09622_power_wave/power_wave_orb_decay.inc.c	descriptive	Stops the orb particle and releases its transform after the decay timer.	high	2	14	overlays/shared/power_wave_orb_decay.inc.c	renamed
 overlays/shared/func_01B0B3B8_09622.inc.c	overlays/group11/09622_power_wave/power_wave_orb_decay_start.inc.c	descriptive	Registers the decay task and initializes the trail tracker and scale vector.	high	2	14	overlays/shared/power_wave_orb_decay_start.inc.c	renamed
 overlays/shared/func_01B0B860_09557.inc.c	overlays/shared/ego/camera/shake_visit.inc.c	descriptive	EgoShake_visit generates jitter and applies it with MsScreenOffset.	high	2	14	overlays/shared/ego_shake_visit.inc.c	renamed
 overlays/shared/func_01B0BF88_09622.inc.c	overlays/group11/09622_power_wave/power_wave_character_glow_start.inc.c	descriptive	Registers power_wave_chr_glow_task and initializes the character overlay.	high	2	14	overlays/shared/power_wave_character_glow_start.inc.c	renamed
 overlays/shared/func_01B18BE0_09521.inc.c	overlays/shared/battle/environment/splash_bubble_init.inc.c	descriptive	Starts the shared bubble particle with start_splash_part and g_bubble_part.	high	2	14	overlays/shared/splash_bubble_init.inc.c	renamed
-overlays/shared/init_node_09230_body.inc.c	overlays/shared/ego/node/child_node_init.inc.c	descriptive	No current include. Sets the class and parent, initializes the list and links the child at the parent tail.	medium	0	0	overlays/shared/ego_child_node_init.inc.c	renamed
+overlays/shared/init_node_09230_body.inc.c	overlays/shared/ego/node/child_node_init.inc.c	descriptive	No current include. Sets the class and parent, initializes the list and links the child at the parent tail.	medium	0	0	overlays/shared/ego_child_node_init.inc.c	removed
 overlays/shared/limit_window_draw.inc.c	overlays/shared/battle/overdrive/limit_window_draw.inc.c	descriptive	Captures and restores the framebuffer while drawing the limit window fade.	high	16	116		renamed
 overlays/shared/ovl_09194_01b05008_09194.inc.c	overlays/group11/09194_energy_ray/energy_ray_beam_damage.inc.c	descriptive	Uses damageTime and nextHitTime to schedule MsSetDamage for beam hits.	high	2	20	overlays/shared/energy_ray_beam_damage.inc.c	renamed
 overlays/shared/ovl_09286_51d8_09109.inc.c	overlays/shared/particle/trail/animated_shape_trail_draw.inc.c	descriptive	Advances ShapePlayerTick and interpolates ShapeTrailSample positions to draw the trail.	high	88	632	overlays/shared/animated_shape_trail_draw.inc.c	renamed
-overlays/shared/ovl_09286_55e8_09286.inc.c	overlays/shared/particle/simple_particle_pool_setup.inc.c	descriptive	No current include. Clears every OvlPoolPart, resets g_active_particle_count and queues the update task.	medium	0	0	overlays/shared/simple_particle_pool_setup.inc.c	renamed
-overlays/shared/ovl_09286_5680_09286.inc.c	overlays/shared/particle/simple_particle_pool_alloc.inc.c	descriptive	No current include. Searches from g_simple_particle_next_index for a free OvlPoolPart.	medium	0	0	overlays/shared/simple_particle_pool_alloc.inc.c	renamed
-overlays/shared/ovl_09316_2da0_09316.inc.c	overlays/shared/draw/mesh/ground_mesh_effect_init.inc.c	descriptive	No current include. Reserves ground model space before g_packet_buf_start and initializes the particle heap.	medium	0	0	overlays/shared/ground_mesh_effect_init.inc.c	renamed
+overlays/shared/ovl_09286_55e8_09286.inc.c	overlays/shared/particle/simple_particle_pool_setup.inc.c	descriptive	No current include. Clears every OvlPoolPart, resets g_active_particle_count and queues the update task.	medium	0	0	overlays/shared/simple_particle_pool_setup.inc.c	removed
+overlays/shared/ovl_09286_5680_09286.inc.c	overlays/shared/particle/simple_particle_pool_alloc.inc.c	descriptive	No current include. Searches from g_simple_particle_next_index for a free OvlPoolPart.	medium	0	0	overlays/shared/simple_particle_pool_alloc.inc.c	removed
+overlays/shared/ovl_09316_2da0_09316.inc.c	overlays/shared/draw/mesh/ground_mesh_effect_init.inc.c	descriptive	No current include. Reserves ground model space before g_packet_buf_start and initializes the particle heap.	medium	0	0	overlays/shared/ground_mesh_effect_init.inc.c	removed
 overlays/shared/ovl_09351_01b02488_09351.inc.c	overlays/group11/09351_hellfire/hellfire_slab_particles_draw.inc.c	descriptive	Prepares the mesh draw state and draws model particles with their displacements.	high	3	21	overlays/shared/hellfire_draw_slab_particles.inc.c	renamed
 overlays/shared/pool_part_09286_body.inc.c	overlays/shared/particle/simple_particle_pool_init.inc.c	descriptive	Clears SimpleParticle entries and enqueues simple_particle_pool_update.	high	16	112	overlays/shared/simple_particle_pool_init.inc.c	pilot
 overlays/shared/slot80_09419_body.inc.c	overlays/group11/09419_baaj_escape/atel_particle_step.inc.c	descriptive	Steps _pppRunPart until completion or AtelGetEffectFlag signals the end.	high	1	7	overlays/shared/atel_particle_step.inc.c	renamed
 overlays/shared/splash_bubble_update.inc.c	overlays/shared/battle/environment/splash_bubble_update.inc.c	descriptive	Tracks Tidus with Ch_ElemGetPos and moves g_bubble_part before RunPart.	high	2	14		renamed
-overlays/shared/start_group_09150.inc.c	overlays/shared/ego/character/target_group_message.inc.c	descriptive	No current include. Packs the group selector, context and flags for EgoTgts_init.	medium	0	0	overlays/shared/ego_target_group_message.inc.c	renamed
-overlays/shared/start_particles_09150.inc.c	overlays/shared/ego/particle/particle_node_message.inc.c	descriptive	No current include. Packs the parent, transform, resources and particle index for EgoNdPart_init.	medium	0	0	overlays/shared/ego_particle_node_message.inc.c	renamed
-overlays/shared/start_transform_09150.inc.c	overlays/shared/ego/math/matrix_message.inc.c	descriptive	No current include. Packs six arguments including position, rotation and scale for EgoStdMat_init.	medium	0	0	overlays/shared/ego_matrix_message.inc.c	renamed
+overlays/shared/start_group_09150.inc.c	overlays/shared/ego/character/target_group_message.inc.c	descriptive	No current include. Packs the group selector, context and flags for EgoTgts_init.	medium	0	0	overlays/shared/ego_target_group_message.inc.c	removed
+overlays/shared/start_particles_09150.inc.c	overlays/shared/ego/particle/particle_node_message.inc.c	descriptive	No current include. Packs the parent, transform, resources and particle index for EgoNdPart_init.	medium	0	0	overlays/shared/ego_particle_node_message.inc.c	removed
+overlays/shared/start_transform_09150.inc.c	overlays/shared/ego/math/matrix_message.inc.c	descriptive	No current include. Packs six arguments including position, rotation and scale for EgoStdMat_init.	medium	0	0	overlays/shared/ego_matrix_message.inc.c	removed
 overlays/shared/vec_polar_09559_body.inc.c	overlays/shared/math/vector_from_yaw.inc.c	descriptive	Builds a vector from yaw and length with pppGetRotMatrixY and sceVu0ApplyMatrix.	high	8	44	overlays/shared/vector_from_yaw.inc.c	renamed
 overlays/simple_particle.h	overlays/shared/particle/simple_particle.h	descriptive	SimpleParticle adds an active flag and state bits to ShapeParticle.	high	16	112	overlays/shared/simple_particle.h	renamed
 overlays/splash_part.h	overlays/shared/battle/environment/splash_part.h	descriptive	start_splash_part starts one particle at the origin on the selected heap.	high	2	14	overlays/shared/splash_part.h	renamed
 overlays/spline_line.inc.c	overlays/shared/math/spline_line.inc.c	descriptive	SPLINE_INIT_LINE fills the points and spline table for a straight segment.	high	4	22	overlays/shared/spline_line.inc.c	renamed
 overlays/sprite_animation.h	overlays/shared/draw/sprite_animation.h	descriptive	draw_sprite_key and step_sprite_animation handle key drawing and playback.	high	16	118	overlays/shared/sprite_animation.h	renamed
-overlays/sprite_batch.h	overlays/shared/draw/sprite_batch.h	descriptive	SpriteBatch contains positions, velocities, angles and frame cursors for 96 sprites.	medium	0	0		renamed
+overlays/sprite_batch.h	overlays/shared/draw/sprite_batch.h	descriptive	SpriteBatch contains positions, velocities, angles and frame cursors for 96 sprites.	medium	0	0		removed
 overlays/sprite_ring.h	overlays/shared/draw/sprite_ring.h	descriptive	Defines the SpriteSegment and SpriteParticle records for the ring.	high	5	35	overlays/shared/sprite_ring.h	renamed
 overlays/start_trails.inc.c	overlays/group11/09212_bahamut_summon/trails_start.inc.c	descriptive	START_TRAILS starts the wing emitters using the supplied scene and particle manager.	high	2	14	overlays/shared/start_trails.inc.c	renamed
 overlays/target_burst_scene.inc.c	overlays/shared/target/target_burst_scene.inc.c	descriptive	TargetBurstScene darkens the map and applies a particle to each target in turn.	high	11	77	overlays/shared/target_burst_scene.inc.c	renamed
@@ -3872,7 +3872,7 @@ overlays/target_center.inc.c	overlays/shared/target/target_center.inc.c	descript
 overlays/target_group.h	overlays/shared/ego/character/target_group.h	descriptive	Each Target pairs an EgoChr with its drawable transform.	high	115	829	overlays/shared/target_group.h	renamed
 overlays/target_group_init.inc.c	overlays/group11/09199_thors_hammer/target_group_init.inc.c	descriptive	Attaches character, vector and rotation nodes and selects the target position source.	high	4	28	overlays/shared/target_group_init.inc.c	renamed
 overlays/target_shade_pulse.h	overlays/shared/target/target_shade_pulse.h	descriptive	TargetShadePulse tints a target and returns its shade to the original color.	high	6	42	overlays/shared/target_shade_pulse.h	renamed
-overlays/target_spread.h	overlays/shared/target/target_spread.h	descriptive	targetSpread expands the angular range to include another target.	medium	0	0		renamed
+overlays/target_spread.h	overlays/shared/target/target_spread.h	descriptive	targetSpread expands the angular range to include another target.	medium	0	0		removed
 overlays/target_track.h	overlays/families/bushido/target_track.h	descriptive	TargetTrack records start and end positions, delay and flags.	high	2	17	overlays/shared/target_track.h	renamed
 overlays/task_transition.h	overlays/shared/task/task_transition.h	descriptive	SetTaskCountdown installs the frame count and callback for a P8Task.	high	21	147	overlays/shared/task_transition.h	renamed
 overlays/textured_mesh_geometry.h	overlays/shared/draw/mesh/textured_mesh_geometry.h	descriptive	Provides textured triangle indices and accessors for mesh groups, vertices and normals.	high	17	128	overlays/shared/textured_mesh_geometry.h	renamed
@@ -3895,190 +3895,190 @@ overlays/transform_node_init.h	overlays/shared/ego/transform_node_init.h	descrip
 overlays/triangle_particle_mesh.h	overlays/group11/09392_metamorphosis/triangle_particle_mesh.h	descriptive	Describes each triangle particle with center, motion, spin and damping.	high	1	7		renamed
 overlays/triangle_scene.h	overlays/group11/09475_kozuka/knife_attachment.h	descriptive	TriangleScene tracks three selected triangles and g_embedded_knife_mdc for Kozuka.	high	1	7		renamed
 overlays/triangle_selection.h	overlays/group11/09475_kozuka/triangle_selection.h	descriptive	Hit links a triangle to its vertices and transform for selection.	high	1	7		renamed
-overlays/types/AliasP5008.h	overlays/types/pointer_bytes.h	descriptive	AliasP5008 overlays one pointer and four bytes in the Energy Ray argument buffer.	medium	0	0		renamed
-overlays/types/Arg0CE8.h	overlays/types/camera_source_args.h	descriptive	The argument view pairs an object with the source used by the camera eye and target setters.	medium	0	0		renamed
-overlays/types/Arg0D88.h	overlays/types/camera_eye_damping_args.h	descriptive	EgoCam_set_eye_damp pairs the object with a float value.	medium	0	0		renamed
-overlays/types/Arg0DA0.h	overlays/types/camera_target_damping_args.h	descriptive	EgoCam_set_target_damp takes the matching object and float pair.	medium	0	0		renamed
-overlays/types/Arg1120.h	overlays/types/camera_flag_args.h	descriptive	EgoCam_set_flag takes an object, shift and set value.	medium	0	0		renamed
-overlays/types/Arg1CE0.h	overlays/types/linked_target_args_init.h	descriptive	EgoThTgt_init links node and parent with two inputs.	medium	0	0	overlays/types/linked_target_init_args.h	renamed
-overlays/types/Arg4698.h	overlays/types/motion_matrix_scale_args.h	descriptive	EgoMovMat_set_target_scale receives a pointer, a word and a float.	medium	0	0		renamed
-overlays/types/Arg4908.h	overlays/types/overlay_blend_args.h	descriptive	EgoChrOvr_set_blend_params copies from src to the overlay at dst.	medium	0	0		renamed
-overlays/types/Arg4938.h	overlays/types/overlay_alpha_fade_args.h	descriptive	EgoChrOvr_start_alpha_fade takes the overlay, signed frame count and final halfword in this order.	medium	0	0	overlays/types/overlay_word_args.h	renamed
-overlays/types/Arg4_09418.h	overlays/types/collapse_character_args.h	descriptive	Collapse debris initialization packs three arguments and a byte for the character.	medium	0	0		renamed
-overlays/types/Arg5D38.h	overlays/types/overlay_texture_args.h	descriptive	EgoChrOvr_set_tex_mode takes an object, mode and pair.	medium	0	0		renamed
-overlays/types/Arg6P.h	overlays/types/collapse_transform_args.h	descriptive	Collapse debris composes the water entry transform from six pointers.	medium	0	0		renamed
-overlays/types/Arg8.h	overlays/types/pointer_pair_args.h	descriptive	Leaping Swing and Double Reaper initialization use this pair of pointers.	medium	0	0		renamed
-overlays/types/ArgA000.h	overlays/types/look_angle_args_init.h	descriptive	EgoLookAng_init couples the object and parent to two inputs.	medium	0	0	overlays/types/look_angle_init_args.h	renamed
-overlays/types/ArgECC8.h	overlays/types/camera_roll_args.h	descriptive	EgoCam_set_roll_rad uses the signed value beside the camera pointer.	medium	0	0		renamed
-overlays/types/Args2.h	overlays/types/node_pair_args.h	descriptive	Waterga and Jecht Shot use a two-pointer argument block.	medium	0	0		renamed
-overlays/types/Args20.h	overlays/types/camisade_burst_args.h	descriptive	Camisade landing and impact bursts pass a block of eight pointers.	medium	0	0	overlays/types/camisade_pointer_args.h	renamed
-overlays/types/Args2B.h	overlays/types/pointer_byte_args.h	descriptive	Grasp and Jecht Shot use a pointer with the byte b after a padding byte.	medium	0	0		renamed
-overlays/types/Args3.h	overlays/types/node_triple_args.h	descriptive	The three argument pointers a, b and c occur in Waterga setup.	medium	0	0		renamed
-overlays/types/Args4B.h	overlays/types/character_node_args.h	descriptive	Character setup uses pointers a and b, integer c and byte d.	medium	0	0		renamed
-overlays/types/AttachMsg.h	overlays/types/node_attach_message.h	descriptive	Energy Ray attachment pairs obj with group grp.	medium	0	0		renamed
-overlays/types/BlurPktParams.h	overlays/types/blur_packet_params.h	descriptive	BlurPktParams stores frame, alpha, xyoff and zoom for build_blur_pkt.	medium	0	0		renamed
-overlays/types/BlurVec2.h	overlays/types/blur_vec2.h	descriptive	Blur packet position uses the x and y components.	medium	0	0		renamed
-overlays/types/BonePositionMessage.h	overlays/types/bone_position_message.h	descriptive	Carries an EgoChr, bone index and position output.	medium	0	0		renamed
-overlays/types/Call2.h	overlays/types/overlay_pair_call.h	descriptive	A two-pointer call record used in character matrix and aura code.	medium	0	0		renamed
-overlays/types/Call2_09387.h	overlays/types/character_pair_call.h	descriptive	Paired a0 and a1 pointers are passed by character motion wrappers.	medium	0	0		renamed
-overlays/types/Call4F.h	overlays/types/character_float_call.h	descriptive	Two pointer arguments are followed by two float slots in the motion wrappers.	medium	0	0		renamed
-overlays/types/Call5C58.h	overlays/types/character_enable_args_draw.h	descriptive	EgoChrOvr_restore_chr pairs the source character with the draw enable value.	medium	0	0	overlays/types/character_draw_enable_args.h	renamed
-overlays/types/Call6.h	overlays/types/character_pointer_call.h	descriptive	The vanish scene uses all six pointer slots a0 through a5.	medium	0	0		renamed
-overlays/types/CallMsg.h	overlays/types/call_message.h	descriptive	CallMsg overlays six arguments as pointers, integers, floats or bytes.	medium	0	0		renamed
-overlays/types/CenterFrame.h	overlays/types/target_center_frame.h	descriptive	The target center calculation uses pos, sum and origin as four-component vectors.	medium	0	0	overlays/types/center_frame.h	renamed
-overlays/types/Cfg09393.h	overlays/types/hellbiter_head_config.h	descriptive	Hellbiter head loading uses ids, count and three character pointers.	medium	0	0		renamed
-overlays/types/Cfg578.h	overlays/types/breath_target_count.h	descriptive	Stream and Shade Breath iterate the target count held after one word.	medium	0	0		renamed
-overlays/types/ChrMin.h	overlays/types/character_handle.h	descriptive	ChrMin pairs a character id with its handle.	medium	0	0		renamed
-overlays/types/Cmd2.h	overlays/types/pointer_pair_command.h	descriptive	Two command pointers share the Heave argument buffer.	medium	0	0		renamed
-overlays/types/Cmd3.h	overlays/types/script_command.h	descriptive	The script op and first short operand precede two word operands.	medium	0	0		renamed
-overlays/types/Cmd6.h	overlays/types/pointer_group_command.h	descriptive	Heave command setup uses six pointer fields through p14.	medium	0	0		renamed
-overlays/types/Cnt2258.h	overlays/types/knockback_target_count.h	descriptive	Energy Rain knockback reads count after an initial word.	medium	0	0		renamed
-overlays/types/Copy176.h	overlays/types/gs_environment_copy.h	descriptive	Earthquake restores GS state with a 22-element unsigned long copy.	medium	0	0		renamed
-overlays/types/Ctx21B0.h	overlays/types/combo_slash_pose.h	descriptive	Blitz Ace combo slashes access rotation and position in a padded pose record.	medium	0	0		renamed
-overlays/types/Ctx2D40.h	overlays/types/ball_shot_pose.h	descriptive	Blitz Ace shot sparks read rot and pos without the longer combo record tail.	medium	0	0		renamed
-overlays/types/Data880.h	overlays/types/seed_cannon_angles.h	descriptive	The three seed cannon words supply the hit rotation with a half-turn added to yaw.	medium	0	0		renamed
-overlays/types/DrawNode5008.h	overlays/types/energy_ray_draw_slot.h	descriptive	The Energy Ray work array uses ten opaque draw entries of 256 bytes each.	medium	0	0		renamed
-overlays/types/EffObj.h	overlays/types/petal_pose.h	descriptive	Yojimbo petal emission uses a scalar and quadword in the pose record.	medium	0	0		renamed
+overlays/types/AliasP5008.h	overlays/types/pointer_bytes.h	descriptive	AliasP5008 overlays one pointer and four bytes in the Energy Ray argument buffer.	medium	0	0		removed
+overlays/types/Arg0CE8.h	overlays/types/camera_source_args.h	descriptive	The argument view pairs an object with the source used by the camera eye and target setters.	medium	0	0		removed
+overlays/types/Arg0D88.h	overlays/types/camera_eye_damping_args.h	descriptive	EgoCam_set_eye_damp pairs the object with a float value.	medium	0	0		removed
+overlays/types/Arg0DA0.h	overlays/types/camera_target_damping_args.h	descriptive	EgoCam_set_target_damp takes the matching object and float pair.	medium	0	0		removed
+overlays/types/Arg1120.h	overlays/types/camera_flag_args.h	descriptive	EgoCam_set_flag takes an object, shift and set value.	medium	0	0		removed
+overlays/types/Arg1CE0.h	overlays/types/linked_target_args_init.h	descriptive	EgoThTgt_init links node and parent with two inputs.	medium	0	0	overlays/types/linked_target_init_args.h	removed
+overlays/types/Arg4698.h	overlays/types/motion_matrix_scale_args.h	descriptive	EgoMovMat_set_target_scale receives a pointer, a word and a float.	medium	0	0		removed
+overlays/types/Arg4908.h	overlays/types/overlay_blend_args.h	descriptive	EgoChrOvr_set_blend_params copies from src to the overlay at dst.	medium	0	0		removed
+overlays/types/Arg4938.h	overlays/types/overlay_alpha_fade_args.h	descriptive	EgoChrOvr_start_alpha_fade takes the overlay, signed frame count and final halfword in this order.	medium	0	0	overlays/types/overlay_word_args.h	removed
+overlays/types/Arg4_09418.h	overlays/types/collapse_character_args.h	descriptive	Collapse debris initialization packs three arguments and a byte for the character.	medium	0	0		removed
+overlays/types/Arg5D38.h	overlays/types/overlay_texture_args.h	descriptive	EgoChrOvr_set_tex_mode takes an object, mode and pair.	medium	0	0		removed
+overlays/types/Arg6P.h	overlays/types/collapse_transform_args.h	descriptive	Collapse debris composes the water entry transform from six pointers.	medium	0	0		removed
+overlays/types/Arg8.h	overlays/types/pointer_pair_args.h	descriptive	Leaping Swing and Double Reaper initialization use this pair of pointers.	medium	0	0		removed
+overlays/types/ArgA000.h	overlays/types/look_angle_args_init.h	descriptive	EgoLookAng_init couples the object and parent to two inputs.	medium	0	0	overlays/types/look_angle_init_args.h	removed
+overlays/types/ArgECC8.h	overlays/types/camera_roll_args.h	descriptive	EgoCam_set_roll_rad uses the signed value beside the camera pointer.	medium	0	0		removed
+overlays/types/Args2.h	overlays/types/node_pair_args.h	descriptive	Waterga and Jecht Shot use a two-pointer argument block.	medium	0	0		removed
+overlays/types/Args20.h	overlays/types/camisade_burst_args.h	descriptive	Camisade landing and impact bursts pass a block of eight pointers.	medium	0	0	overlays/types/camisade_pointer_args.h	removed
+overlays/types/Args2B.h	overlays/types/pointer_byte_args.h	descriptive	Grasp and Jecht Shot use a pointer with the byte b after a padding byte.	medium	0	0		removed
+overlays/types/Args3.h	overlays/types/node_triple_args.h	descriptive	The three argument pointers a, b and c occur in Waterga setup.	medium	0	0		removed
+overlays/types/Args4B.h	overlays/types/character_node_args.h	descriptive	Character setup uses pointers a and b, integer c and byte d.	medium	0	0		removed
+overlays/types/AttachMsg.h	overlays/types/node_attach_message.h	descriptive	Energy Ray attachment pairs obj with group grp.	medium	0	0		removed
+overlays/types/BlurPktParams.h	overlays/types/blur_packet_params.h	descriptive	BlurPktParams stores frame, alpha, xyoff and zoom for build_blur_pkt.	medium	0	0		removed
+overlays/types/BlurVec2.h	overlays/types/blur_vec2.h	descriptive	Blur packet position uses the x and y components.	medium	0	0		removed
+overlays/types/BonePositionMessage.h	overlays/types/bone_position_message.h	descriptive	Carries an EgoChr, bone index and position output.	medium	0	0		removed
+overlays/types/Call2.h	overlays/types/overlay_pair_call.h	descriptive	A two-pointer call record used in character matrix and aura code.	medium	0	0		removed
+overlays/types/Call2_09387.h	overlays/types/character_pair_call.h	descriptive	Paired a0 and a1 pointers are passed by character motion wrappers.	medium	0	0		removed
+overlays/types/Call4F.h	overlays/types/character_float_call.h	descriptive	Two pointer arguments are followed by two float slots in the motion wrappers.	medium	0	0		removed
+overlays/types/Call5C58.h	overlays/types/character_enable_args_draw.h	descriptive	EgoChrOvr_restore_chr pairs the source character with the draw enable value.	medium	0	0	overlays/types/character_draw_enable_args.h	removed
+overlays/types/Call6.h	overlays/types/character_pointer_call.h	descriptive	The vanish scene uses all six pointer slots a0 through a5.	medium	0	0		removed
+overlays/types/CallMsg.h	overlays/types/call_message.h	descriptive	CallMsg overlays six arguments as pointers, integers, floats or bytes.	medium	0	0		removed
+overlays/types/CenterFrame.h	overlays/types/target_center_frame.h	descriptive	The target center calculation uses pos, sum and origin as four-component vectors.	medium	0	0	overlays/types/center_frame.h	removed
+overlays/types/Cfg09393.h	overlays/types/hellbiter_head_config.h	descriptive	Hellbiter head loading uses ids, count and three character pointers.	medium	0	0		removed
+overlays/types/Cfg578.h	overlays/types/breath_target_count.h	descriptive	Stream and Shade Breath iterate the target count held after one word.	medium	0	0		removed
+overlays/types/ChrMin.h	overlays/types/character_handle.h	descriptive	ChrMin pairs a character id with its handle.	medium	0	0		removed
+overlays/types/Cmd2.h	overlays/types/pointer_pair_command.h	descriptive	Two command pointers share the Heave argument buffer.	medium	0	0		removed
+overlays/types/Cmd3.h	overlays/types/script_command.h	descriptive	The script op and first short operand precede two word operands.	medium	0	0		removed
+overlays/types/Cmd6.h	overlays/types/pointer_group_command.h	descriptive	Heave command setup uses six pointer fields through p14.	medium	0	0		removed
+overlays/types/Cnt2258.h	overlays/types/knockback_target_count.h	descriptive	Energy Rain knockback reads count after an initial word.	medium	0	0		removed
+overlays/types/Copy176.h	overlays/types/gs_environment_copy.h	descriptive	Earthquake restores GS state with a 22-element unsigned long copy.	medium	0	0		removed
+overlays/types/Ctx21B0.h	overlays/types/combo_slash_pose.h	descriptive	Blitz Ace combo slashes access rotation and position in a padded pose record.	medium	0	0		removed
+overlays/types/Ctx2D40.h	overlays/types/ball_shot_pose.h	descriptive	Blitz Ace shot sparks read rot and pos without the longer combo record tail.	medium	0	0		removed
+overlays/types/Data880.h	overlays/types/seed_cannon_angles.h	descriptive	The three seed cannon words supply the hit rotation with a half-turn added to yaw.	medium	0	0		removed
+overlays/types/DrawNode5008.h	overlays/types/energy_ray_draw_slot.h	descriptive	The Energy Ray work array uses ten opaque draw entries of 256 bytes each.	medium	0	0		removed
+overlays/types/EffObj.h	overlays/types/petal_pose.h	descriptive	Yojimbo petal emission uses a scalar and quadword in the pose record.	medium	0	0		removed
 overlays/types/Elem3900.h	overlays/families/death_magic/reaper_target.h	descriptive	reaper_targets_init stores target id, hit flag, attachment position and particle slot.	high	2	14	overlays/shared/reaper_target.h	renamed
-overlays/types/Elem90.h	overlays/types/blender_target_spin.h	descriptive	Blender updates target position, rotation, angular offset, speed and timer.	medium	0	0		renamed
-overlays/types/Emitter_09150.h	overlays/types/sound_emitter_flags.h	descriptive	Ultima sets flags on the sound nodes before ego_se_start.	medium	0	0		renamed
-overlays/types/Entry0630.h	overlays/types/scan_blur_packet.h	descriptive	Scan blur passes 320-byte packet entries to framebuffer offset blending.	medium	0	0		renamed
-overlays/types/F3aMat.h	overlays/types/model_band_matrix.h	descriptive	The Opus model band command uses a four by four float matrix.	medium	0	0		renamed
-overlays/types/F3aWork.h	overlays/types/model_band_work.h	descriptive	Opus band spawning uses a work record with a pointer and two trailing byte fields.	medium	0	0		renamed
-overlays/types/Fade.h	overlays/types/light_fade.h	descriptive	Tracks currentColor, targetColor and targetAmbient vectors.	medium	0	0		renamed
-overlays/types/FadeMsg.h	overlays/types/fade_message.h	descriptive	Couples a fade node and parent with rate and end values.	medium	0	0		renamed
-overlays/types/FlagObj.h	overlays/types/group_flags.h	descriptive	The group object exposes the byte set on Energy Ray scene roots.	medium	0	0		renamed
-overlays/types/Info510.h	overlays/types/blender_target_count.h	descriptive	Blender scene setup reads the second word as the target count.	medium	0	0		renamed
-overlays/types/InitMsg.h	overlays/types/node_message_init.h	descriptive	Energy Ray initialization pairs the object with one signed argument.	medium	0	0	overlays/types/node_init_message.h	renamed
-overlays/types/Light9524.h	overlays/types/light_channels.h	descriptive	The Baaj light manager groups three direction slots and four color slots.	medium	0	0		renamed
-overlays/types/LightObj.h	overlays/types/aerospark_light.h	descriptive	The underwater Aerospark scene accesses two groups of four light components.	medium	0	0		renamed
-overlays/types/LightSlot9524.h	overlays/types/light_fade_slot.h	descriptive	Each light slot keeps current, start and end vectors with timer and duration.	medium	0	0		renamed
-overlays/types/LinkMsg.h	overlays/types/bone_matrix_message.h	descriptive	Energy Ray uses the link object, parent and three inputs for a bone matrix.	medium	0	0		renamed
-overlays/types/LinkObj.h	overlays/types/bone_matrix_link.h	descriptive	Energy Ray supplies a character handle and bone index in this matrix extension.	medium	0	0		renamed
-overlays/types/List9435.h	overlays/types/slice_dice_target_count.h	descriptive	The target weight and visibility loops read the list count.	medium	0	0		renamed
-overlays/types/Methods.h	overlays/types/node_update_methods.h	descriptive	The node update table has seven unused pointers before update(Update *).	medium	0	0	overlays/types/update_methods.h	renamed
-overlays/types/ModelHdr.h	overlays/types/mesh_header.h	descriptive	The submesh and vertex offsets accompany a count field.	medium	0	0		renamed
-overlays/types/Msg1_09386.h	overlays/types/effect_object_message.h	descriptive	Single pointer argument a is passed during Elemental Shift setup.	medium	0	0		renamed
-overlays/types/Msg2.h	overlays/types/pointer_pair_message.h	descriptive	Message fields p0 and p4 each hold one pointer.	medium	0	0		renamed
-overlays/types/Msg2_09386.h	overlays/types/effect_pair_init.h	descriptive	Elemental Shift and Banish setup use pointers a and b.	medium	0	0	overlays/types/effect_init_pair.h	renamed
-overlays/types/Msg2c88.h	overlays/types/water_character_args.h	descriptive	Water setup passes the character, scene root, target ID and zero mode to ego_chr_init.	medium	0	0	overlays/types/water_init_message.h	renamed
-overlays/types/Msg3.h	overlays/types/task_message_start.h	descriptive	Razzia task setup fills the object, callback and context pointers.	medium	0	0	overlays/types/task_start_message.h	renamed
-overlays/types/Msg3E30.h	overlays/types/sisters_animation_args.h	descriptive	Sandy and Mindy animation starts use the four pointer fields.	medium	0	0		renamed
-overlays/types/Msg6.h	overlays/types/six_pointer_message.h	descriptive	The call wrappers in Cross Cleave pass all six pointer slots a0 through a5.	medium	0	0		renamed
+overlays/types/Elem90.h	overlays/types/blender_target_spin.h	descriptive	Blender updates target position, rotation, angular offset, speed and timer.	medium	0	0		removed
+overlays/types/Emitter_09150.h	overlays/types/sound_emitter_flags.h	descriptive	Ultima sets flags on the sound nodes before ego_se_start.	medium	0	0		removed
+overlays/types/Entry0630.h	overlays/types/scan_blur_packet.h	descriptive	Scan blur passes 320-byte packet entries to framebuffer offset blending.	medium	0	0		removed
+overlays/types/F3aMat.h	overlays/types/model_band_matrix.h	descriptive	The Opus model band command uses a four by four float matrix.	medium	0	0		removed
+overlays/types/F3aWork.h	overlays/types/model_band_work.h	descriptive	Opus band spawning uses a work record with a pointer and two trailing byte fields.	medium	0	0		removed
+overlays/types/Fade.h	overlays/types/light_fade.h	descriptive	Tracks currentColor, targetColor and targetAmbient vectors.	medium	0	0		removed
+overlays/types/FadeMsg.h	overlays/types/fade_message.h	descriptive	Couples a fade node and parent with rate and end values.	medium	0	0		removed
+overlays/types/FlagObj.h	overlays/types/group_flags.h	descriptive	The group object exposes the byte set on Energy Ray scene roots.	medium	0	0		removed
+overlays/types/Info510.h	overlays/types/blender_target_count.h	descriptive	Blender scene setup reads the second word as the target count.	medium	0	0		removed
+overlays/types/InitMsg.h	overlays/types/node_message_init.h	descriptive	Energy Ray initialization pairs the object with one signed argument.	medium	0	0	overlays/types/node_init_message.h	removed
+overlays/types/Light9524.h	overlays/types/light_channels.h	descriptive	The Baaj light manager groups three direction slots and four color slots.	medium	0	0		removed
+overlays/types/LightObj.h	overlays/types/aerospark_light.h	descriptive	The underwater Aerospark scene accesses two groups of four light components.	medium	0	0		removed
+overlays/types/LightSlot9524.h	overlays/types/light_fade_slot.h	descriptive	Each light slot keeps current, start and end vectors with timer and duration.	medium	0	0		removed
+overlays/types/LinkMsg.h	overlays/types/bone_matrix_message.h	descriptive	Energy Ray uses the link object, parent and three inputs for a bone matrix.	medium	0	0		removed
+overlays/types/LinkObj.h	overlays/types/bone_matrix_link.h	descriptive	Energy Ray supplies a character handle and bone index in this matrix extension.	medium	0	0		removed
+overlays/types/List9435.h	overlays/types/slice_dice_target_count.h	descriptive	The target weight and visibility loops read the list count.	medium	0	0		removed
+overlays/types/Methods.h	overlays/types/node_update_methods.h	descriptive	The node update table has seven unused pointers before update(Update *).	medium	0	0	overlays/types/update_methods.h	removed
+overlays/types/ModelHdr.h	overlays/types/mesh_header.h	descriptive	The submesh and vertex offsets accompany a count field.	medium	0	0		removed
+overlays/types/Msg1_09386.h	overlays/types/effect_object_message.h	descriptive	Single pointer argument a is passed during Elemental Shift setup.	medium	0	0		removed
+overlays/types/Msg2.h	overlays/types/pointer_pair_message.h	descriptive	Message fields p0 and p4 each hold one pointer.	medium	0	0		removed
+overlays/types/Msg2_09386.h	overlays/types/effect_pair_init.h	descriptive	Elemental Shift and Banish setup use pointers a and b.	medium	0	0	overlays/types/effect_init_pair.h	removed
+overlays/types/Msg2c88.h	overlays/types/water_character_args.h	descriptive	Water setup passes the character, scene root, target ID and zero mode to ego_chr_init.	medium	0	0	overlays/types/water_init_message.h	removed
+overlays/types/Msg3.h	overlays/types/task_message_start.h	descriptive	Razzia task setup fills the object, callback and context pointers.	medium	0	0	overlays/types/task_start_message.h	removed
+overlays/types/Msg3E30.h	overlays/types/sisters_animation_args.h	descriptive	Sandy and Mindy animation starts use the four pointer fields.	medium	0	0		removed
+overlays/types/Msg6.h	overlays/types/six_pointer_message.h	descriptive	The call wrappers in Cross Cleave pass all six pointer slots a0 through a5.	medium	0	0		removed
 overlays/types/MsgB860.h	overlays/shared/ego/camera/shake_visit_message.h	descriptive	EgoShake_visit consumes the node with its flags and tag.	high	2	14	overlays/shared/shake_visit_message.h	renamed
-overlays/types/MtxNode5008.h	overlays/types/energy_ray_matrix_slot.h	descriptive	Energy Ray stores ten matrix entries with a 0x150 stride.	medium	0	0		renamed
-overlays/types/Node.h	overlays/types/blur_node.h	descriptive	The blur node has linked siblings, children, a parent and a count.	medium	0	0		renamed
-overlays/types/Node5E20.h	overlays/types/overlay_enable_flags.h	descriptive	EgoChrOvr_enable accesses the halfword flagsA4.	medium	0	0		renamed
-overlays/types/NodeFlagMsg.h	overlays/types/node_visit_message.h	descriptive	Character matrix visits pass a node followed by two status bytes.	medium	0	0		renamed
-overlays/types/NodeInit.h	overlays/types/node_init.h	descriptive	The Jecht Shot constructor supplies an object, parent and source.	medium	0	0		renamed
-overlays/types/NodeMsg.h	overlays/types/transform_node_message.h	descriptive	Pairs the node and group with a resource and position, rotation and scale inputs.	medium	0	0		renamed
-overlays/types/NodeObj.h	overlays/types/transform_node_order.h	descriptive	The transform exposes its matrix order byte in b14C.	medium	0	0		renamed
-overlays/types/NodeTick.h	overlays/types/node_tick.h	descriptive	The Ixion updater checks an empty bit and a node count in two views of this layout.	medium	0	0		renamed
-overlays/types/Obj0CE8.h	overlays/types/camera_sources.h	descriptive	The camera eye and target setters write adjacent source pointers.	medium	0	0		renamed
-overlays/types/Obj4908.h	overlays/types/character_overlay_blend.h	descriptive	EgoChrOvr_set_blend_params writes the overlay word, halfwords and byte.	medium	0	0		renamed
-overlays/types/Obj4DB0.h	overlays/types/character_node_draw.h	descriptive	EgoChrDraw_enable and EgoChrDraw_free use the node and flags.	medium	0	0	overlays/types/character_draw_node.h	renamed
-overlays/types/Obj5D38.h	overlays/types/overlay_texture_state.h	descriptive	EgoChrOvr_set_tex_mode updates two words and two halfwords.	medium	0	0		renamed
-overlays/types/ObjA000.h	overlays/types/look_angle_node.h	descriptive	EgoLookAng_init sets the node inputs, integer parameters and flags.	medium	0	0		renamed
-overlays/types/ObjC30.h	overlays/types/fira_background_light.h	descriptive	Fira resets three background color channels and four light factors.	medium	0	0		renamed
-overlays/types/ObjF80.h	overlays/types/thundaga_background_light.h	descriptive	Thundaga restores the light color and four factors.	medium	0	0		renamed
-overlays/types/OffsetMsg.h	overlays/types/offset_message.h	descriptive	Combines the offset object and its group with a link source.	medium	0	0		renamed
-overlays/types/OffsetObj.h	overlays/types/offset_vector.h	descriptive	The object referenced by OffsetMsg contains three floats in v30.	medium	0	0		renamed
-overlays/types/Ovl09114CamNode1280.h	overlays/types/camera_node.h	descriptive	EgoCam_visit traverses the camera tree and reads its two vector sources.	medium	0	0		renamed
-overlays/types/Ovl09114Ctx1280.h	overlays/types/camera_visit.h	descriptive	Camera traversal carries a node with dirty and tick bytes.	medium	0	0		renamed
-overlays/types/Ovl09114VecNode1280.h	overlays/types/camera_vector_node.h	descriptive	Camera source nodes pair a method table with a vector at vec20.	medium	0	0		renamed
-overlays/types/Ovl09114Vtbl1280.h	overlays/types/camera_methods.h	descriptive	The update pointer takes the camera visit context.	medium	0	0		renamed
-overlays/types/Ovl09145Task.h	overlays/types/shade_task.h	descriptive	Shade pulses and color flashes supply the arg field after the task header.	medium	0	0		renamed
-overlays/types/Ovl09158Obj.h	overlays/types/life_particle_scale.h	descriptive	Life and Full Life double the vertical particle scale stored at f64.	medium	0	0		renamed
-overlays/types/Ovl09245Node.h	overlays/types/launch_matrix_order.h	descriptive	Heave assigns order four to the matrix byte before binding the target.	medium	0	0		renamed
-overlays/types/Ovl09317A.h	overlays/types/double_reaper_task.h	descriptive	The hit burst and slash starts reset state18 and pass two task arguments.	medium	0	0		renamed
-overlays/types/Ovl09341Obj_28b0.h	overlays/types/character_overlay_mdc.h	descriptive	EgoChrOvr_build_mdc reads a source object alongside the overlay flags and texture fields.	medium	0	0		renamed
-overlays/types/Ovl09432Ctx.h	overlays/types/motion_task_context.h	descriptive	Two pointers hold the task and context in character motion waits.	medium	0	0		renamed
+overlays/types/MtxNode5008.h	overlays/types/energy_ray_matrix_slot.h	descriptive	Energy Ray stores ten matrix entries with a 0x150 stride.	medium	0	0		removed
+overlays/types/Node.h	overlays/types/blur_node.h	descriptive	The blur node has linked siblings, children, a parent and a count.	medium	0	0		removed
+overlays/types/Node5E20.h	overlays/types/overlay_enable_flags.h	descriptive	EgoChrOvr_enable accesses the halfword flagsA4.	medium	0	0		removed
+overlays/types/NodeFlagMsg.h	overlays/types/node_visit_message.h	descriptive	Character matrix visits pass a node followed by two status bytes.	medium	0	0		removed
+overlays/types/NodeInit.h	overlays/types/node_init.h	descriptive	The Jecht Shot constructor supplies an object, parent and source.	medium	0	0		removed
+overlays/types/NodeMsg.h	overlays/types/transform_node_message.h	descriptive	Pairs the node and group with a resource and position, rotation and scale inputs.	medium	0	0		removed
+overlays/types/NodeObj.h	overlays/types/transform_node_order.h	descriptive	The transform exposes its matrix order byte in b14C.	medium	0	0		removed
+overlays/types/NodeTick.h	overlays/types/node_tick.h	descriptive	The Ixion updater checks an empty bit and a node count in two views of this layout.	medium	0	0		removed
+overlays/types/Obj0CE8.h	overlays/types/camera_sources.h	descriptive	The camera eye and target setters write adjacent source pointers.	medium	0	0		removed
+overlays/types/Obj4908.h	overlays/types/character_overlay_blend.h	descriptive	EgoChrOvr_set_blend_params writes the overlay word, halfwords and byte.	medium	0	0		removed
+overlays/types/Obj4DB0.h	overlays/types/character_node_draw.h	descriptive	EgoChrDraw_enable and EgoChrDraw_free use the node and flags.	medium	0	0	overlays/types/character_draw_node.h	removed
+overlays/types/Obj5D38.h	overlays/types/overlay_texture_state.h	descriptive	EgoChrOvr_set_tex_mode updates two words and two halfwords.	medium	0	0		removed
+overlays/types/ObjA000.h	overlays/types/look_angle_node.h	descriptive	EgoLookAng_init sets the node inputs, integer parameters and flags.	medium	0	0		removed
+overlays/types/ObjC30.h	overlays/types/fira_background_light.h	descriptive	Fira resets three background color channels and four light factors.	medium	0	0		removed
+overlays/types/ObjF80.h	overlays/types/thundaga_background_light.h	descriptive	Thundaga restores the light color and four factors.	medium	0	0		removed
+overlays/types/OffsetMsg.h	overlays/types/offset_message.h	descriptive	Combines the offset object and its group with a link source.	medium	0	0		removed
+overlays/types/OffsetObj.h	overlays/types/offset_vector.h	descriptive	The object referenced by OffsetMsg contains three floats in v30.	medium	0	0		removed
+overlays/types/Ovl09114CamNode1280.h	overlays/types/camera_node.h	descriptive	EgoCam_visit traverses the camera tree and reads its two vector sources.	medium	0	0		removed
+overlays/types/Ovl09114Ctx1280.h	overlays/types/camera_visit.h	descriptive	Camera traversal carries a node with dirty and tick bytes.	medium	0	0		removed
+overlays/types/Ovl09114VecNode1280.h	overlays/types/camera_vector_node.h	descriptive	Camera source nodes pair a method table with a vector at vec20.	medium	0	0		removed
+overlays/types/Ovl09114Vtbl1280.h	overlays/types/camera_methods.h	descriptive	The update pointer takes the camera visit context.	medium	0	0		removed
+overlays/types/Ovl09145Task.h	overlays/types/shade_task.h	descriptive	Shade pulses and color flashes supply the arg field after the task header.	medium	0	0		removed
+overlays/types/Ovl09158Obj.h	overlays/types/life_particle_scale.h	descriptive	Life and Full Life double the vertical particle scale stored at f64.	medium	0	0		removed
+overlays/types/Ovl09245Node.h	overlays/types/launch_matrix_order.h	descriptive	Heave assigns order four to the matrix byte before binding the target.	medium	0	0		removed
+overlays/types/Ovl09317A.h	overlays/types/double_reaper_task.h	descriptive	The hit burst and slash starts reset state18 and pass two task arguments.	medium	0	0		removed
+overlays/types/Ovl09341Obj_28b0.h	overlays/types/character_overlay_mdc.h	descriptive	EgoChrOvr_build_mdc reads a source object alongside the overlay flags and texture fields.	medium	0	0		removed
+overlays/types/Ovl09432Ctx.h	overlays/types/motion_task_context.h	descriptive	Two pointers hold the task and context in character motion waits.	medium	0	0		removed
 overlays/types/Ovl09436Work.h	overlays/group11/09436_energy_rain/energy_rain_flash.h	descriptive	The Energy Rain flash populates the ColorTrack at ff0.	high	2	17	overlays/shared/energy_rain_flash.h	renamed
-overlays/types/Ovl09474Work.h	overlays/types/yojimbo_completion.h	descriptive	The particle task checks the finished word before terminating the summon.	medium	0	0		renamed
-overlays/types/Ovl09474Work_20f0.h	overlays/types/yojimbo_camera_pose.h	descriptive	Camera setup reads the Yuna position quadword and yaw.	medium	0	0		renamed
-overlays/types/Ovl09474Work_31e8.h	overlays/types/yojimbo_caster_pose.h	descriptive	The caster offset helper applies yaw to a rotated position offset.	medium	0	0		renamed
-overlays/types/Ovl09476Work.h	overlays/types/wakizashi_completion.h	descriptive	The script task sets scriptDone after script and motion both finish.	medium	0	0		renamed
-overlays/types/Ovl09494Work.h	overlays/types/blitz_ace_ball_work.h	descriptive	Ball matrix and tracking code use two embedded pose objects and several vectors.	medium	0	0		renamed
-overlays/types/Ovl09494Work_09437.h	overlays/types/blitz_ace_dash_work.h	descriptive	The two Blitz Ace versions share this afterimage and approach view.	medium	0	0		renamed
-overlays/types/Ovl09513Ctx.h	overlays/types/boss_particle_attachment.h	descriptive	The bone position callback passes the address of fD0 as its translation output.	medium	0	0		renamed
-overlays/types/Ovl09632State_1de8.h	overlays/types/yojimbo_warp_state.h	descriptive	The warp grid callback updates the remaining frames and phase.	medium	0	0		renamed
-overlays/types/Ovl9124Eff.h	overlays/types/water_effect_work.h	descriptive	Water and Watera place a particle with position and scale vectors and a transform.	medium	0	0		renamed
-overlays/types/Ovl9141S0.h	overlays/types/scene_root_flags.h	descriptive	ego_effect_init_with_stream sets the root byte b1B to one.	medium	0	0		renamed
-overlays/types/Ovl9141S1.h	overlays/types/target_scale_id.h	descriptive	The streamed scene assigns the target ID to the scale node at b40.	medium	0	0		renamed
-overlays/types/Ovl9141S2.h	overlays/types/target_angle_id.h	descriptive	The streamed scene assigns the target ID to the angle node at b34.	medium	0	0		renamed
-overlays/types/Ovl9141S3.h	overlays/types/target_position_id.h	descriptive	The streamed scene assigns the target ID to the position node at b30.	medium	0	0		renamed
-overlays/types/Ovl9664B10.h	overlays/types/fury_targets.h	descriptive	The multi-hit director takes a count and up to eight 160-byte target entries.	medium	0	0		renamed
-overlays/types/Ovl9664Ctx.h	overlays/types/fury_director.h	descriptive	The multi-hit task tracks probabilities, remaining hits, frames and six strike slots.	medium	0	0		renamed
-overlays/types/OvlArg.h	overlays/types/particle_entry_index.h	descriptive	Door explosion and shatter callbacks use the idx field.	medium	0	0		renamed
-overlays/types/OvlArgs6.h	overlays/types/effect_transform_args.h	descriptive	Standard matrix initialization takes six pointer inputs.	medium	0	0		renamed
-overlays/types/OvlColorFade.h	overlays/types/bio_color_fade.h	descriptive	Bio setup uses two RGB triples with timing, id and flags.	medium	0	0		renamed
-overlays/types/OvlCount.h	overlays/types/effect_target_count.h	descriptive	Scene constructors use a count after the leading word.	medium	0	0		renamed
+overlays/types/Ovl09474Work.h	overlays/types/yojimbo_completion.h	descriptive	The particle task checks the finished word before terminating the summon.	medium	0	0		removed
+overlays/types/Ovl09474Work_20f0.h	overlays/types/yojimbo_camera_pose.h	descriptive	Camera setup reads the Yuna position quadword and yaw.	medium	0	0		removed
+overlays/types/Ovl09474Work_31e8.h	overlays/types/yojimbo_caster_pose.h	descriptive	The caster offset helper applies yaw to a rotated position offset.	medium	0	0		removed
+overlays/types/Ovl09476Work.h	overlays/types/wakizashi_completion.h	descriptive	The script task sets scriptDone after script and motion both finish.	medium	0	0		removed
+overlays/types/Ovl09494Work.h	overlays/types/blitz_ace_ball_work.h	descriptive	Ball matrix and tracking code use two embedded pose objects and several vectors.	medium	0	0		removed
+overlays/types/Ovl09494Work_09437.h	overlays/types/blitz_ace_dash_work.h	descriptive	The two Blitz Ace versions share this afterimage and approach view.	medium	0	0		removed
+overlays/types/Ovl09513Ctx.h	overlays/types/boss_particle_attachment.h	descriptive	The bone position callback passes the address of fD0 as its translation output.	medium	0	0		removed
+overlays/types/Ovl09632State_1de8.h	overlays/types/yojimbo_warp_state.h	descriptive	The warp grid callback updates the remaining frames and phase.	medium	0	0		removed
+overlays/types/Ovl9124Eff.h	overlays/types/water_effect_work.h	descriptive	Water and Watera place a particle with position and scale vectors and a transform.	medium	0	0		removed
+overlays/types/Ovl9141S0.h	overlays/types/scene_root_flags.h	descriptive	ego_effect_init_with_stream sets the root byte b1B to one.	medium	0	0		removed
+overlays/types/Ovl9141S1.h	overlays/types/target_scale_id.h	descriptive	The streamed scene assigns the target ID to the scale node at b40.	medium	0	0		removed
+overlays/types/Ovl9141S2.h	overlays/types/target_angle_id.h	descriptive	The streamed scene assigns the target ID to the angle node at b34.	medium	0	0		removed
+overlays/types/Ovl9141S3.h	overlays/types/target_position_id.h	descriptive	The streamed scene assigns the target ID to the position node at b30.	medium	0	0		removed
+overlays/types/Ovl9664B10.h	overlays/types/fury_targets.h	descriptive	The multi-hit director takes a count and up to eight 160-byte target entries.	medium	0	0		removed
+overlays/types/Ovl9664Ctx.h	overlays/types/fury_director.h	descriptive	The multi-hit task tracks probabilities, remaining hits, frames and six strike slots.	medium	0	0		removed
+overlays/types/OvlArg.h	overlays/types/particle_entry_index.h	descriptive	Door explosion and shatter callbacks use the idx field.	medium	0	0		removed
+overlays/types/OvlArgs6.h	overlays/types/effect_transform_args.h	descriptive	Standard matrix initialization takes six pointer inputs.	medium	0	0		removed
+overlays/types/OvlColorFade.h	overlays/types/bio_color_fade.h	descriptive	Bio setup uses two RGB triples with timing, id and flags.	medium	0	0		removed
+overlays/types/OvlCount.h	overlays/types/effect_target_count.h	descriptive	Scene constructors use a count after the leading word.	medium	0	0		removed
 overlays/types/OvlDraw70.h	overlays/families/death_magic/glow_model_draw.h	descriptive	Death and Death Fury use the blend, texture offset, light and specular fields.	high	3	21	overlays/shared/glow_model_draw.h	renamed
-overlays/types/OvlFade.h	overlays/types/target_shade_pulse.h	descriptive	Target shading uses two RGB values and separate start and duration fields.	medium	0	0		renamed
-overlays/types/OvlItem.h	overlays/types/fire_fury_target.h	descriptive	Fire Fury uses the word inside each target entry as the damage recipient ID.	medium	0	0		renamed
-overlays/types/OvlParam.h	overlays/types/provoke_shade_params.h	descriptive	Provoke fills target shade colors and fade durations.	medium	0	0		renamed
-overlays/types/OvlPoolItem.h	overlays/types/particle_pool_item.h	descriptive	The particle pool allocator checks the used word and particle flags.	medium	0	0		renamed
-overlays/types/OvlPoolPart.h	overlays/types/simple_particle_slot.h	descriptive	The simple particle pool uses active and a trailing halfword.	medium	0	0		renamed
-overlays/types/OvlState.h	overlays/types/diamond_dust_shatter_work.h	descriptive	Shatter stop and camera focus use a position vector and task pointer.	medium	0	0		renamed
-overlays/types/OvlSub.h	overlays/types/overlay_character_source.h	descriptive	Character overlay MDC construction obtains its source character through p58.	medium	0	0		renamed
-overlays/types/OvlSub2D0.h	overlays/types/spark_task_slot.h	descriptive	The spark shower resets state18 on each of twelve padded entries.	medium	0	0		renamed
-overlays/types/OvlTarget.h	overlays/types/rolling_thunder_target.h	descriptive	Rolling Thunder checks the target ID at w54 to decide flying height.	medium	0	0		renamed
-overlays/types/OvlTask.h	overlays/types/task_work_pair.h	descriptive	Two fields hold one word and one pointer in the task helpers.	medium	0	0		renamed
-overlays/types/OvlTaskObj.h	overlays/types/drain_task.h	descriptive	Drain and Drain Fury assign a work pointer and task group.	medium	0	0		renamed
-overlays/types/OvlVec3.h	overlays/types/vec3.h	descriptive	OvlVec3 exposes three floats x, y and z for spatial calculations.	medium	0	0		renamed
-overlays/types/OvlWork.h	overlays/types/drain_flight_work.h	descriptive	Drain initializes target, flight frames and launch delay in the last three words.	medium	0	0		renamed
-overlays/types/P2Param.h	overlays/types/map_texture_params.h	descriptive	Map texture commands use the scale factors, vectors and buffer pointer.	medium	0	0		renamed
-overlays/types/P2TexObj.h	overlays/types/map_texture_object.h	descriptive	Texture mapping accesses TEX0, matrices, parameters and a heap pointer.	medium	0	0		renamed
-overlays/types/P2Upload.h	overlays/types/texture_upload.h	descriptive	The texture transfer carries tbp, tbw, psm and a destination rectangle.	medium	0	0		renamed
-overlays/types/P6LinkArg1.h	overlays/types/list_item_args.h	descriptive	EgoListItmArg holds the link passed to EgoListItm_unlink.	medium	0	0		renamed
-overlays/types/PPool.h	overlays/types/splash_particle_pool.h	descriptive	Besaid splash stores two opaque pool records each spanning 112 bytes.	medium	0	0		renamed
-overlays/types/Pair8.h	overlays/types/mana_beam_hit_emitter.h	descriptive	Hit sparks use a target index and the number of frames left.	medium	0	0		renamed
-overlays/types/Param.h	overlays/types/mixed_args.h	descriptive	An eight-slot union exposes pointer, float and signed word views.	medium	0	0		renamed
-overlays/types/Param1.h	overlays/types/ground_model_visit.h	descriptive	Heave and meteor ground transforms accept an object with pointer or status bytes.	medium	0	0		renamed
-overlays/types/Param2.h	overlays/types/ground_model_transform.h	descriptive	Ground model setup uses six pointer operands for its matrix.	medium	0	0		renamed
-overlays/types/PartEnt.h	overlays/types/bone_sprite_entry.h	descriptive	Random bone sprite emission fills the position, callback and color fields.	medium	0	0		renamed
-overlays/types/PartItem.h	overlays/types/tail_particle.h	descriptive	Yu Yevon tail spawns use velocity, lifetime, scale, rotation and RGB components.	medium	0	0		renamed
-overlays/types/PartObj.h	overlays/types/breath_particle_scale.h	descriptive	Breath effects adjust the third particle scale component at f68.	medium	0	0		renamed
-overlays/types/PoolSlot.h	overlays/types/animated_particle_slot.h	descriptive	Animated pool initialization resets the active flag within each slot.	medium	0	0		renamed
-overlays/types/PtObj.h	overlays/types/bubble_particle.h	descriptive	The bubble updates inspect active and per-particle numeric fields.	medium	0	0		renamed
-overlays/types/PtPool.h	overlays/types/bubble_pool.h	descriptive	The bubble update iterates count entries through objs.	medium	0	0		renamed
-overlays/types/PtrMsg.h	overlays/types/object_message.h	descriptive	Character cloth and position wrappers pass a single object pointer.	medium	0	0		renamed
-overlays/types/PulseArgs.h	overlays/types/pulse_args.h	descriptive	Jecht Shot changes X, Y and gain between initial and final values over a duration.	medium	0	0		renamed
-overlays/types/QVec.h	overlays/types/quadword_vector.h	descriptive	The Wakizashi and Yojimbo helpers use float components and a quadword view.	medium	0	0		renamed
-overlays/types/RingEnt.h	overlays/types/line_trail_entry.h	descriptive	The trail ring pairs two endpoints with texture and timing data.	medium	0	0		renamed
-overlays/types/RotObj.h	overlays/types/rotation_components.h	descriptive	The Aerospark rotation object exposes signed x, y and z fields.	medium	0	0		renamed
-overlays/types/SpawnTbl.h	overlays/types/explosion_spawn.h	descriptive	Shatter and explosion callbacks read a position and four scalar parameters per spawn.	medium	0	0		renamed
-overlays/types/SprQword.h	overlays/types/sprite_packet_word.h	descriptive	The flash renderer can access the packet as one quadword, two halves or four words.	medium	0	0		renamed
-overlays/types/Src4908.h	overlays/types/overlay_blend_values.h	descriptive	EgoChrOvr_set_blend_params copies two halfwords, one integer and one byte.	medium	0	0		renamed
-overlays/types/StateB48.h	overlays/types/shiva_prop_state.h	descriptive	Shiva prop setup records two model handles and two slot IDs.	medium	0	0		renamed
-overlays/types/Sub130.h	overlays/types/magus_actor_pose.h	descriptive	The sisters scene uses padded actor records containing rotation and position.	medium	0	0		renamed
-overlays/types/Sub260.h	overlays/types/blitz_ace_approach_pose.h	descriptive	The Blitz Ace approach record combines a rotation value and position vector.	medium	0	0		renamed
-overlays/types/Sub720.h	overlays/types/diamond_dust_pose.h	descriptive	Diamond Dust target code accesses two angles and a position vector.	medium	0	0		renamed
-overlays/types/SubHdr.h	overlays/types/submesh_header.h	descriptive	The planar UV builder reads a submesh type and a halfword count.	medium	0	0		renamed
-overlays/types/SubObj.h	overlays/types/blitz_ace_actor.h	descriptive	The ball tracking code uses a transform matrix, pose and callback fields.	medium	0	0		renamed
-overlays/types/Targets.h	overlays/types/volley_targets.h	descriptive	Total Annihilation selects from eight target records and their count.	medium	0	0		renamed
-overlays/types/Task9126.h	overlays/types/fira_task.h	descriptive	Fira task functions read a Work9126 pointer after the task pointer.	medium	0	0		renamed
-overlays/types/TaskArg.h	overlays/types/camisade_task_args.h	descriptive	Camisade leap tasks fetch the effect object through o.	medium	0	0		renamed
-overlays/types/TaskCtx5008.h	overlays/types/energy_ray_task.h	descriptive	Energy Ray task setup passes the task with its Obj5008 context.	medium	0	0		renamed
-overlays/types/TtTask.h	overlays/types/timed_scene_slot.h	descriptive	The Celestial Mirror scene stores fourteen timed ring entries of 272 bytes.	medium	0	0		renamed
+overlays/types/OvlFade.h	overlays/types/target_shade_pulse.h	descriptive	Target shading uses two RGB values and separate start and duration fields.	medium	0	0		removed
+overlays/types/OvlItem.h	overlays/types/fire_fury_target.h	descriptive	Fire Fury uses the word inside each target entry as the damage recipient ID.	medium	0	0		removed
+overlays/types/OvlParam.h	overlays/types/provoke_shade_params.h	descriptive	Provoke fills target shade colors and fade durations.	medium	0	0		removed
+overlays/types/OvlPoolItem.h	overlays/types/particle_pool_item.h	descriptive	The particle pool allocator checks the used word and particle flags.	medium	0	0		removed
+overlays/types/OvlPoolPart.h	overlays/types/simple_particle_slot.h	descriptive	The simple particle pool uses active and a trailing halfword.	medium	0	0		removed
+overlays/types/OvlState.h	overlays/types/diamond_dust_shatter_work.h	descriptive	Shatter stop and camera focus use a position vector and task pointer.	medium	0	0		removed
+overlays/types/OvlSub.h	overlays/types/overlay_character_source.h	descriptive	Character overlay MDC construction obtains its source character through p58.	medium	0	0		removed
+overlays/types/OvlSub2D0.h	overlays/types/spark_task_slot.h	descriptive	The spark shower resets state18 on each of twelve padded entries.	medium	0	0		removed
+overlays/types/OvlTarget.h	overlays/types/rolling_thunder_target.h	descriptive	Rolling Thunder checks the target ID at w54 to decide flying height.	medium	0	0		removed
+overlays/types/OvlTask.h	overlays/types/task_work_pair.h	descriptive	Two fields hold one word and one pointer in the task helpers.	medium	0	0		removed
+overlays/types/OvlTaskObj.h	overlays/types/drain_task.h	descriptive	Drain and Drain Fury assign a work pointer and task group.	medium	0	0		removed
+overlays/types/OvlVec3.h	overlays/types/vec3.h	descriptive	OvlVec3 exposes three floats x, y and z for spatial calculations.	medium	0	0		removed
+overlays/types/OvlWork.h	overlays/types/drain_flight_work.h	descriptive	Drain initializes target, flight frames and launch delay in the last three words.	medium	0	0		removed
+overlays/types/P2Param.h	overlays/types/map_texture_params.h	descriptive	Map texture commands use the scale factors, vectors and buffer pointer.	medium	0	0		removed
+overlays/types/P2TexObj.h	overlays/types/map_texture_object.h	descriptive	Texture mapping accesses TEX0, matrices, parameters and a heap pointer.	medium	0	0		removed
+overlays/types/P2Upload.h	overlays/types/texture_upload.h	descriptive	The texture transfer carries tbp, tbw, psm and a destination rectangle.	medium	0	0		removed
+overlays/types/P6LinkArg1.h	overlays/types/list_item_args.h	descriptive	EgoListItmArg holds the link passed to EgoListItm_unlink.	medium	0	0		removed
+overlays/types/PPool.h	overlays/types/splash_particle_pool.h	descriptive	Besaid splash stores two opaque pool records each spanning 112 bytes.	medium	0	0		removed
+overlays/types/Pair8.h	overlays/types/mana_beam_hit_emitter.h	descriptive	Hit sparks use a target index and the number of frames left.	medium	0	0		removed
+overlays/types/Param.h	overlays/types/mixed_args.h	descriptive	An eight-slot union exposes pointer, float and signed word views.	medium	0	0		removed
+overlays/types/Param1.h	overlays/types/ground_model_visit.h	descriptive	Heave and meteor ground transforms accept an object with pointer or status bytes.	medium	0	0		removed
+overlays/types/Param2.h	overlays/types/ground_model_transform.h	descriptive	Ground model setup uses six pointer operands for its matrix.	medium	0	0		removed
+overlays/types/PartEnt.h	overlays/types/bone_sprite_entry.h	descriptive	Random bone sprite emission fills the position, callback and color fields.	medium	0	0		removed
+overlays/types/PartItem.h	overlays/types/tail_particle.h	descriptive	Yu Yevon tail spawns use velocity, lifetime, scale, rotation and RGB components.	medium	0	0		removed
+overlays/types/PartObj.h	overlays/types/breath_particle_scale.h	descriptive	Breath effects adjust the third particle scale component at f68.	medium	0	0		removed
+overlays/types/PoolSlot.h	overlays/types/animated_particle_slot.h	descriptive	Animated pool initialization resets the active flag within each slot.	medium	0	0		removed
+overlays/types/PtObj.h	overlays/types/bubble_particle.h	descriptive	The bubble updates inspect active and per-particle numeric fields.	medium	0	0		removed
+overlays/types/PtPool.h	overlays/types/bubble_pool.h	descriptive	The bubble update iterates count entries through objs.	medium	0	0		removed
+overlays/types/PtrMsg.h	overlays/types/object_message.h	descriptive	Character cloth and position wrappers pass a single object pointer.	medium	0	0		removed
+overlays/types/PulseArgs.h	overlays/types/pulse_args.h	descriptive	Jecht Shot changes X, Y and gain between initial and final values over a duration.	medium	0	0		removed
+overlays/types/QVec.h	overlays/types/quadword_vector.h	descriptive	The Wakizashi and Yojimbo helpers use float components and a quadword view.	medium	0	0		removed
+overlays/types/RingEnt.h	overlays/types/line_trail_entry.h	descriptive	The trail ring pairs two endpoints with texture and timing data.	medium	0	0		removed
+overlays/types/RotObj.h	overlays/types/rotation_components.h	descriptive	The Aerospark rotation object exposes signed x, y and z fields.	medium	0	0		removed
+overlays/types/SpawnTbl.h	overlays/types/explosion_spawn.h	descriptive	Shatter and explosion callbacks read a position and four scalar parameters per spawn.	medium	0	0		removed
+overlays/types/SprQword.h	overlays/types/sprite_packet_word.h	descriptive	The flash renderer can access the packet as one quadword, two halves or four words.	medium	0	0		removed
+overlays/types/Src4908.h	overlays/types/overlay_blend_values.h	descriptive	EgoChrOvr_set_blend_params copies two halfwords, one integer and one byte.	medium	0	0		removed
+overlays/types/StateB48.h	overlays/types/shiva_prop_state.h	descriptive	Shiva prop setup records two model handles and two slot IDs.	medium	0	0		removed
+overlays/types/Sub130.h	overlays/types/magus_actor_pose.h	descriptive	The sisters scene uses padded actor records containing rotation and position.	medium	0	0		removed
+overlays/types/Sub260.h	overlays/types/blitz_ace_approach_pose.h	descriptive	The Blitz Ace approach record combines a rotation value and position vector.	medium	0	0		removed
+overlays/types/Sub720.h	overlays/types/diamond_dust_pose.h	descriptive	Diamond Dust target code accesses two angles and a position vector.	medium	0	0		removed
+overlays/types/SubHdr.h	overlays/types/submesh_header.h	descriptive	The planar UV builder reads a submesh type and a halfword count.	medium	0	0		removed
+overlays/types/SubObj.h	overlays/types/blitz_ace_actor.h	descriptive	The ball tracking code uses a transform matrix, pose and callback fields.	medium	0	0		removed
+overlays/types/Targets.h	overlays/types/volley_targets.h	descriptive	Total Annihilation selects from eight target records and their count.	medium	0	0		removed
+overlays/types/Task9126.h	overlays/types/fira_task.h	descriptive	Fira task functions read a Work9126 pointer after the task pointer.	medium	0	0		removed
+overlays/types/TaskArg.h	overlays/types/camisade_task_args.h	descriptive	Camisade leap tasks fetch the effect object through o.	medium	0	0		removed
+overlays/types/TaskCtx5008.h	overlays/types/energy_ray_task.h	descriptive	Energy Ray task setup passes the task with its Obj5008 context.	medium	0	0		removed
+overlays/types/TtTask.h	overlays/types/timed_scene_slot.h	descriptive	The Celestial Mirror scene stores fourteen timed ring entries of 272 bytes.	medium	0	0		removed
 overlays/types/TtVec.h	overlays/shared/task/timed/timed_effect_vector.h	descriptive	The math helpers view a vector as four floats or two doubles.	high	30	208	overlays/shared/timed_effect_vector.h	renamed
-overlays/types/UnkFD40Arg.h	overlays/types/ring_pop_args.h	descriptive	EgoRing_pop receives a ring pointer and a halfword count.	medium	0	0		renamed
-overlays/types/UnkFD40Inner.h	overlays/types/ring_segments.h	descriptive	Ring consumption updates two byte offsets and two lengths using the stride.	medium	0	0		renamed
-overlays/types/Update_09150.h	overlays/types/node_update.h	descriptive	The update message pairs a node with a controller.	medium	0	0		renamed
+overlays/types/UnkFD40Arg.h	overlays/types/ring_pop_args.h	descriptive	EgoRing_pop receives a ring pointer and a halfword count.	medium	0	0		removed
+overlays/types/UnkFD40Inner.h	overlays/types/ring_segments.h	descriptive	Ring consumption updates two byte offsets and two lengths using the stride.	medium	0	0		removed
+overlays/types/Update_09150.h	overlays/types/node_update.h	descriptive	The update message pairs a node with a controller.	medium	0	0		removed
 overlays/types/UvOut.h	overlays/group11/09206_shiva_summon/planar_uv.h	descriptive	The planar UV builder outputs u and v in a four-float record.	high	2	14	overlays/shared/planar_uv.h	renamed
 overlays/types/Vec128.h	overlays/shared/math/vector_quadword.h	descriptive	Character matrix and Stone Breath code use four floats overlaid with a quadword.	high	2	14	overlays/shared/vector_quadword.h	renamed
-overlays/types/Vec2F.h	overlays/types/vec2.h	descriptive	The vector normalizer takes two float components.	medium	0	0		renamed
+overlays/types/Vec2F.h	overlays/types/vec2.h	descriptive	The vector normalizer takes two float components.	medium	0	0		removed
 overlays/types/Vec4Q.h	overlays/group11/09351_hellfire/facing_vector.h	descriptive	The paired facing helpers read four float components or one quadword.	high	2	14	overlays/shared/facing_vector.h	renamed
 overlays/types/Vec4Q_09414.h	overlays/shared/math/look_at_vector.h	descriptive	The look-at helper copies the up vector as two unsigned halves.	high	2	14	overlays/shared/look_at_vector.h	renamed
 overlays/types/VecNode5008.h	overlays/shared/particle/beam/energy_ray_vector_node.h	descriptive	Energy Ray reads vec20 for the target center and caster ground position.	high	3	27	overlays/shared/energy_ray_vector_node.h	renamed
-overlays/types/VecObj.h	overlays/types/transform_vector.h	descriptive	The position, rotation and scale objects in NodeMsg expose four floats in v20.	medium	0	0		renamed
-overlays/types/VecObj_09641.h	overlays/types/aerospark_vector.h	descriptive	The underwater Aerospark node names each component x, y, z and w.	medium	0	0		renamed
-overlays/types/VectorNode_09150.h	overlays/types/vector_node.h	descriptive	A padded node stores four float components in value.	medium	0	0		renamed
-overlays/types/VectorNode_09621.h	overlays/types/meteor_vector_node.h	descriptive	The Jecht Shot meteor task uses a node containing a Vec value.	medium	0	0		renamed
-overlays/types/Vtx3.h	overlays/types/mesh_vertex.h	descriptive	The planar UV input uses signed halfword x, y and z coordinates.	medium	0	0		renamed
+overlays/types/VecObj.h	overlays/types/transform_vector.h	descriptive	The position, rotation and scale objects in NodeMsg expose four floats in v20.	medium	0	0		removed
+overlays/types/VecObj_09641.h	overlays/types/aerospark_vector.h	descriptive	The underwater Aerospark node names each component x, y, z and w.	medium	0	0		removed
+overlays/types/VectorNode_09150.h	overlays/types/vector_node.h	descriptive	A padded node stores four float components in value.	medium	0	0		removed
+overlays/types/VectorNode_09621.h	overlays/types/meteor_vector_node.h	descriptive	The Jecht Shot meteor task uses a node containing a Vec value.	medium	0	0		removed
+overlays/types/Vtx3.h	overlays/types/mesh_vertex.h	descriptive	The planar UV input uses signed halfword x, y and z coordinates.	medium	0	0		removed
 overlays/types/Word_09150.h	overlays/group11/09317_double_reaper/argument_word.h	descriptive	Emitter and transform commands use one pointer, integer or float per slot.	high	1	7	overlays/types/argument_word.h	renamed
-overlays/types/Work9126.h	overlays/types/fira_scene.h	descriptive	Fira updates positions and scales for two transforms and advances its state.	medium	0	0		renamed
-overlays/types/Work9435.h	overlays/types/slice_dice_afterimage.h	descriptive	The fade helper passes wD34 to the weapon afterimage routine and resets it to minus one.	medium	0	0		renamed
+overlays/types/Work9126.h	overlays/types/fira_scene.h	descriptive	Fira updates positions and scales for two transforms and advances its state.	medium	0	0		removed
+overlays/types/Work9435.h	overlays/types/slice_dice_afterimage.h	descriptive	The fade helper passes wD34 to the weapon afterimage routine and resets it to minus one.	medium	0	0		removed
 overlays/update_formation_scene.inc.c	overlays/group11/09559_delta_attack/formation_scene_update.inc.c	descriptive	UPDATE_FORMATION_SCENE positions actors around the formation center and advances the effects.	high	4	28	overlays/shared/update_formation_scene.inc.c	renamed
 overlays/update_ribbon_battle_scene.inc.c	overlays/group11/09196_anima_summon/ribbon_battle_scene_update.inc.c	descriptive	The shared Anima summon task advances the scene clocks and ribbon motion.	high	2	14	overlays/shared/update_ribbon_battle_scene.inc.c	renamed
 overlays/update_shards.inc.c	overlays/group11/09209_diamond_dust/shards_update.inc.c	descriptive	UPDATE_SHARDS steps the Diamond Dust shards around the focus and counts down to damage.	high	2	14	overlays/shared/update_shards.inc.c	renamed

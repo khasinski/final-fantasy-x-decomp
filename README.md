@@ -47,7 +47,7 @@ The table counts 11,412 linked C functions, including local functions.
 An inline assembly instruction from a macro or inlined helper puts the entire
 function in the second row. Pinning a variable to a register emits no inline
 assembly, so functions that only use register pins stay in the first row.
-The [source report](docs/progress.json) counts 201 register pins across the tree.
+The [source report](docs/progress.json) counts 193 register pins across the tree.
 See [how the counts work](docs/REPORTING.md).
 
 ### Initialized data

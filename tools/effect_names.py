@@ -75,13 +75,17 @@ def usage(paths):
 
 
 def check(sources):
-    paths = {current(row) for row in sources}
     aliases = {}
     for row in sources:
         for path in source_names(row):
             previous = aliases.setdefault(path.casefold(), current(row))
             if previous != current(row):
                 raise ValueError(f"Ambiguous source path {path} for {previous} and {current(row)}")
+    # Rows of deleted files stay so that their names still resolve.
+    if any(int(row["instances"]) for row in sources if row["status"] == "removed"):
+        raise ValueError("A removed source still has users in the map")
+    sources = [row for row in sources if row["status"] != "removed"]
+    paths = {current(row) for row in sources}
     actual = {str(p.relative_to(ROOT)) for p in (ROOT / "overlays").rglob("*")
               if p.suffix in (".c", ".h", ".inc") and "wip" not in p.parts and not p.name.startswith(".")}
     if paths != actual or len(paths) != len(sources):

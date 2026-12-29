@@ -14,7 +14,6 @@ See [overlay architecture](../docs/OVERLAY_ARCHITECTURE.md) for the frame callba
 - `shared/` groups cross-effect code by class or subsystem. Follow the [directory guide](../docs/OVERLAY_NAMES.md#where-code-lives).
 - `wip/<reference>/`: local unfinished drafts, git-ignored and excluded from progress.
 - `resident_symbols.json`: extra names for symbols in the main ELF.
-- `types/` holds individual type declarations.
 
 The directory number identifies the container. For example,
 [09237](group11/09237_malboro_bad_breath/units.json) registers

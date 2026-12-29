@@ -4,11 +4,11 @@
       "ALIAS": 1,
       "CAST": 51,
       "FAKE": 111,
-      "GOTO": 206,
+      "GOTO": 205,
       "NAME": 18,
-      "ORDER": 188,
+      "ORDER": 180,
       "PADDING": 119,
-      "REG": 229,
+      "REG": 221,
       "STACK": 1,
       "TYPE": 43,
       "VOLATILE": 1
@@ -488,7 +488,6 @@
       "overlays/group11/09444_hot_spurs": {},
       "overlays/group11/09446_nul_all": {},
       "overlays/group11/09455_fira_fury": {},
-      "overlays/group11/09456_thundara_fury": {},
       "overlays/group11/09457_blizzara_fury": {},
       "overlays/group11/09459_ronso_rage_fire_breath": {},
       "overlays/group11/09460_ronso_rage_bad_breath": {},
@@ -798,8 +797,7 @@
         "func_names": 2
       },
       "overlays/shared/battle/attack": {
-        "func_names": 1,
-        "goto": 1
+        "func_names": 1
       },
       "overlays/shared/battle/damage": {},
       "overlays/shared/battle/environment": {
@@ -822,16 +820,15 @@
         "goto": 1
       },
       "overlays/shared/draw": {
-        "asm_empty_barrier": 10,
+        "asm_empty_barrier": 9,
         "asm_plain_mips": 28,
-        "asm_register_pin": 9,
+        "asm_register_pin": 7,
         "asm_system": 1,
         "asm_vu0_mmi": 286,
         "func_names": 8,
         "goto": 6,
         "offset_deref": 6,
-        "pointer_literal": 1,
-        "pointer_null": 1
+        "pointer_literal": 1
       },
       "overlays/shared/draw/blur": {
         "asm_empty_barrier": 2,
@@ -845,7 +842,6 @@
       "overlays/shared/draw/mesh": {
         "asm_empty_barrier": 7,
         "asm_register_pin": 6,
-        "asm_symbol_alias": 1,
         "offset_deref": 2
       },
       "overlays/shared/draw/model": {},
@@ -863,13 +859,9 @@
         "func_names": 1
       },
       "overlays/shared/ego/camera": {},
-      "overlays/shared/ego/character": {
-        "asm_empty_barrier": 1
-      },
+      "overlays/shared/ego/character": {},
       "overlays/shared/ego/draw": {},
       "overlays/shared/ego/math": {
-        "asm_empty_barrier": 4,
-        "asm_register_pin": 2,
         "asm_system": 1
       },
       "overlays/shared/ego/node": {},
@@ -888,14 +880,9 @@
         "asm_register_pin": 1
       },
       "overlays/shared/motion": {},
-      "overlays/shared/particle": {
-        "asm_register_pin": 1
-      },
+      "overlays/shared/particle": {},
       "overlays/shared/particle/animated": {},
-      "overlays/shared/particle/beam": {
-        "asm_register_pin": 2,
-        "pointer_literal": 4
-      },
+      "overlays/shared/particle/beam": {},
       "overlays/shared/particle/path": {},
       "overlays/shared/particle/projectile": {},
       "overlays/shared/particle/trail": {},
@@ -911,9 +898,7 @@
       },
       "overlays/shared/script/rcef": {},
       "overlays/shared/sound": {},
-      "overlays/shared/target": {
-        "asm_register_pin": 1
-      },
+      "overlays/shared/target": {},
       "overlays/shared/task": {},
       "overlays/shared/task/callback": {
         "func_names": 13
@@ -922,7 +907,6 @@
         "data_names": 4,
         "func_names": 30
       },
-      "overlays/types": {},
       "src/game": {
         "asm_empty_barrier": 3,
         "asm_register_pin": 3,
@@ -1209,20 +1193,20 @@
       }
     },
     "total": {
-      "asm_empty_barrier": 211,
+      "asm_empty_barrier": 205,
       "asm_plain_mips": 225,
-      "asm_register_pin": 201,
-      "asm_symbol_alias": 106,
+      "asm_register_pin": 193,
+      "asm_symbol_alias": 105,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
       "data_names": 1175,
       "func_names": 814,
-      "goto": 735,
+      "goto": 734,
       "offset_deref": 323,
       "phi": 0,
-      "pointer_literal": 133,
+      "pointer_literal": 129,
       "pointer_mmio": 315,
-      "pointer_null": 42,
+      "pointer_null": 41,
       "temp": 437,
       "var": 229
     }

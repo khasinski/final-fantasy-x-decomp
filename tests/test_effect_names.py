@@ -50,8 +50,10 @@ class EffectNames(unittest.TestCase):
         aliases = {}
         for row in self.sources:
             old, new = row["old_path"], row["new_path"]
-            self.assertTrue((names.ROOT / names.current(row)).is_file(), old)
-            self.assertIn(row["status"], ("pilot", "renamed", "keep"))
+            removed = row["status"] == "removed"
+            self.assertEqual((names.ROOT / names.current(row)).is_file(), not removed, new)
+            self.assertEqual(removed, row["instances"] == "0", new)
+            self.assertIn(row["status"], ("pilot", "renamed", "keep", "removed"))
             self.assertEqual(row["status"] == "keep", old == new)
             if old != new:
                 self.assertFalse((names.ROOT / old).exists(), old)
@@ -72,11 +74,7 @@ class EffectNames(unittest.TestCase):
             with (names.ROOT / "docs" / name).open(encoding="utf-8") as file:
                 return list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
 
-        unused = table("overlay-unselected.tsv")
-        self.assertEqual({r["path"] for r in unused},
-                         {r["new_path"] for r in self.sources if r["instances"] == "0"})
-        self.assertEqual(len(unused), 234)
-        self.assertTrue(all(r["reason"] for r in unused))
+        self.assertEqual(sum(r["status"] == "removed" for r in self.sources), 234)
         review = table("overlay-name-review.tsv")
         paths = {r["path"]: r["confidence"] for r in review}
         self.assertEqual(len(paths), len(review))
@@ -119,8 +117,10 @@ class EffectNames(unittest.TestCase):
             self.assertTrue(names.lookup("ovl_09224_0c48.c", self.sources))
             self.assertTrue(names.lookup("shared/script/opus/script_start.inc.c", self.sources))
             self.assertTrue(names.lookup("09118", self.sources))
+            self.assertTrue(names.lookup("overlays/types/submesh_header.h", self.sources))
             self.assertFalse(names.lookup("not_a_source.c", self.sources))
         self.assertIn("09224_water_spurt/trail_and_impact.c", out.getvalue())
         self.assertIn("func_01B012B8_09065.inc.c", out.getvalue())
         self.assertIn("09118_blizzard", out.getvalue())
+        self.assertIn("submesh_header.h (removed)", out.getvalue())
         self.assertIn(pilot["new_path"], out.getvalue())

@@ -2,8 +2,8 @@
 
 The [folder map](../config/effect_names.tsv) covers 584 PAL effects and both
 JP-only slots. The [source map](../config/overlay_sources.tsv) covers all 4,101
-C files, headers and fragments at `304b702c4`. The current tree uses 4,100 changed
-paths. Only the scene header for 09086 retains its original path. No unit
+C files, headers and fragments at `304b702c4`. The rename changed 4,100
+paths. Only the scene header for 09086 retained its original path. No unit
 was split or merged.
 
 ## Follow an old link
@@ -63,8 +63,8 @@ command labels. The command text comes from the game. The folder names are ours.
 
 Each row gives the current path in `new_path`, its basis, a concrete
 observation, confidence, effect count, instance count and status.
-`pilot` identifies the first 98 moves, `renamed` the other 4,002 and
-`keep` the unchanged path. The `previous_path` column preserves the
+`pilot` identifies the first 98 moves, `renamed` the later ones, `keep` the
+unchanged path and `removed` a file deleted after the renames. The `previous_path` column preserves the
 intermediate spelling for 2,569 paths that had already changed once,
 including 63 from the pilot. The folder map uses `previous_folder`
 for the same purpose. The final review changed 2,597 paths relative
@@ -81,7 +81,7 @@ to `f6d69bcbda`, including 1,234 changes to the filename itself.
   no current consumer. A name can describe the local role even when the
   story purpose remains unknown.
 
-The inventory includes 3,138 ordinary C files, 692 headers, 262 included
+The inventory at the rename includes 3,138 ordinary C files, 692 headers, 262 included
 C fragments and nine other includes. The [usage audit](../tools/effect_names.py)
 counts each logical effect once and each release/effect pair once, across
 all ten releases. It follows regional substitutions, whole and partial units,
@@ -105,7 +105,7 @@ the full set of users across releases, including JP substitutions.
   instance, [elemental spells](../overlays/families/elemental_spells)
   share a template across elements and tiers. Wakka's shots and reels
   share [overdrive mechanics](../overlays/families/wakka_overdrive).
-* Cross-subject code follows the class or subsystem. The 868 files under
+* Cross-subject code follows the class or subsystem. The 830 files under
   `shared/` occupy 45 directories with files. The [Ego classes](../overlays/shared/ego)
   keep node, camera, character, particle, draw, task and math operations
   together. [Opus startup](../overlays/shared/script/opus/script_start.inc.c)
@@ -115,8 +115,8 @@ the full set of users across releases, including JP substitutions.
 
 All **2,400 single-effect files** live in `group11/`. Blind Ball and Mute
 Ball use 09330 and 09331 with the 09329 manifest. The long Zanmato slice
-uses 09478. All **234 unselected files** remain in the tree. The
-[unselected inventory](overlay-unselected.tsv) gives a reason for each.
+uses 09478. The **234 files without a user** were
+[deleted afterwards](#files-outside-the-release-builds).
 
 ### Naming and review
 
@@ -210,8 +210,12 @@ commands share both Yu Pagoda users, so ownership cannot distinguish them.
 
 ### Files outside the release builds
 
+These 234 files are no longer in the tree. The source map keeps their rows
+with the status `removed`, so old names still resolve. Their last version and
+`docs/overlay-unselected.tsv`, which gives a reason for each, are at `4d2e90eb7d`.
+
 Tracing the selected sources and quoted includes across all ten layouts
-leaves 234 files unreachable. The two Delta Attack draw wrappers repeat
+left 234 files unreachable. The two Delta Attack draw wrappers repeat
 the macro and body inclusion already present in the selected scenes.
 Of the other 232 files, 231 have no incoming include and the debug GIF
 packet header has one incoming include from an unreachable header.
