@@ -707,7 +707,7 @@ void rcbgGuideUpdateEx(struct RcbgGuide *sub, int hold)
     }
     alpha = (float)g_RcbgGuideFadeAlpha * (1.0f / 128.0f);
     setup = &m->drawState.setup;
-    setup->alphaBlend = 0x48;
+    setup->alphaMode = 0x48;
     setup->color[0] = 0x20;
     setup->color[1] = 0x20;
     setup->color[2] = 0x40;
