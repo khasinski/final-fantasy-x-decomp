@@ -6,6 +6,8 @@
 #include "common.h"
 #include "ffx/haze.h"
 #include "ffx/gs_env.h"
+#include "ffx/gs_psm.h"
+#include "ffx/gs_values.h"
 #include "opp_vu0.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
@@ -31,9 +33,17 @@ VU0_CHECK_OFFSET(AnimWork, acceleration.parts.angle, 0x3C);
 extern float g_OpCameraMatrix[];
 extern float g_OpScreenMatrix[];
 
+enum {
+    OPP_ANIM_REPEAT = 0x80,
+    OPP_SIXTEENTH_BITS = 0x3D800000, /* float 1/16 transferred directly to vf31 or vf27 */
+    OPP_TRAIL_NO_GROUND = 10000
+};
+
+/* Temporarily substitute the screen transform for every slot requesting
+ * the alternate camera. The list cursor can move during the callback. */
 void opp_main(u16 id)
 {
-    ScriptThread *th = op_spr_alloc(0x400);
+    ScriptThread *th = op_spr_alloc(OPUS_THREAD_SIZE);
     OpusPool *pool = g_OpusPools[id];
     ScriptSub *slots = pool->slots.subs;
     s16 *drawList;
@@ -73,16 +83,18 @@ void opp_main(u16 id)
             OPP_COPY_MATRIX(th->screenMatrix, g_OpScreenMatrix);
         }
     }
-    op_spr_free(0x400);
+    op_spr_free(OPUS_THREAD_SIZE);
 }
 
-void op_rot_m(void *a, void *b, void *c);
+void op_rot_m(void *dst, void *src, void *angles);
 void op_rot_m_z(Vec4 *dst, const Vec4 *src, float angle);
 float MsGetChrGround(int id);
 void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
-void op_mul_m(void *a, void *b, void *c);
+void op_mul_m(void *product, void *left, void *right);
 void op_xyz_scale(float *dst, const Vec4 *src, float scale);
 
+/* Advance the shape timer before drawing. Removing a completed slot
+ * shifts its successor into the current position in the draw list. */
 void opp_anm(ScriptThread *th, OpusPool *pool)
 {
     ScriptSub *sub = th->sub;
@@ -98,20 +110,20 @@ void opp_anm(ScriptThread *th, OpusPool *pool)
     scale = value;
     value = sub->data.draw.playback.anim.rotation;
     rot = value;
-    modes = (s8 *)sub->a8.ub;
+    modes = sub->a8.drawModes;
     switch (modes[0]) {
-    case 1:
+    case OPP_SCALE:
         scale = sub->params[0].w;
         break;
-    case 2:
+    case OPP_ALPHA:
         OPP_CLAMP_ALPHA(sub, 0, draw, clamped)
         break;
     }
     switch (modes[1]) {
-    case 1:
+    case OPP_SCALE:
         scale = sub->params[1].w;
         break;
-    case 2:
+    case OPP_ALPHA:
         OPP_CLAMP_ALPHA(sub, 1, draw, clamped)
         break;
     }
@@ -121,7 +133,7 @@ void opp_anm(ScriptThread *th, OpusPool *pool)
         draw->flags = flags;
         th->result.words[2] = offsets;
     }
-    op_unit_m_scale(th->modelMatrix, scale * 0.000244140625f);
+    op_unit_m_scale(th->modelMatrix, scale * (1.0f / 4096.0f));
     if (modes[2] != 0) {
         op_rot_m(th->modelMatrix, th->modelMatrix, sub->params[0].xyz);
     } else if (rot != 0.0f) {
@@ -132,7 +144,7 @@ void opp_anm(ScriptThread *th, OpusPool *pool)
         void *local = opus_local_get(th, sub);
         op_apply_m_w1((Vec4 *)th->modelMatrix[3], local, th->workMatrix.vectors);
     }
-    if (sub->data.draw.flags & 0x100) {
+    if (sub->data.draw.flags & OPP_SHAPE_LOCAL_OFFSET) {
         th->modelMatrix[3][0] += sub->params[0].xyz[0] * 0.0625f;
         th->modelMatrix[3][1] += sub->params[0].xyz[1] * 0.0625f;
         th->modelMatrix[3][2] += sub->params[0].xyz[2] * 0.0625f;
@@ -158,24 +170,24 @@ void opp_anm(ScriptThread *th, OpusPool *pool)
             sub->data.draw.playback.anim.index++;
             n = sub->data.draw.playback.anim.index;
             if (n >= animation->frameCount) {
-                if ((animation->frames + (u16)(n - 1))->flags & 0x80) {
-                reset:
+                if ((animation->frames + (u16)(n - 1))->flags & SHAPE_FRAME_LOOP) {
+reset:
                     sub->data.draw.playback.anim.index = 0;
                     n = 0;
                 } else {
-                    if (sub->data.draw.flags & 0x8000) {
-                        goto reset; /* DEBT(GOTO): both restarts share this block */
+                    if (sub->data.draw.flags & OPP_SHAPE_REPEAT) {
+                        goto reset; /* DEBT(GOTO): combining the tests reverses the branch and its delay slot. */
                     }
                     opus_draw_off(&pool->slots, th->slotIndex);
                     --th->listCursor;
-                    sub->flags.events |= 0x8000;
+                    sub->flags.events |= OPP_SHAPE_ENDED;
                     return;
                 }
             }
             entry = &animation->frames[n];
             sub->data.draw.playback.anim.current = entry;
             n = entry->offset;
-            sub->data.draw.playback.anim.packet = (OpShapePacket *)(n + (sptr)animation);
+            sub->data.draw.playback.anim.packet = (OpShapePacket *)(n + (sptr)animation); /* EE adds the offset first. */
             value = (u16)entry->duration;
             sub->data.draw.playback.anim.delay = value;
         }
@@ -215,6 +227,9 @@ typedef struct {
 
 /* DEBT(ORDER): empty asm statement that keeps the memory accesses around it in order */
 #define TRAIL_MEM() __asm__("" : : : "memory")
+/* Sample the stored path at equal distances. The table address and the
+ * chosen shape share a temporary in both trails. A separate typed lookup
+ * shortens each inner loop by two instructions. */
 void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
 {
     ScriptSub *sub = th->sub;
@@ -254,7 +269,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     }
     fifo = sub->work.fifo;
     points = fifo->points;
-    scratchpad = 0x70003F00;
+    scratchpad = OP_SPR_LAST_PAGE;
     other = &pool->slots.subs[fifo->parameter];
     stored = fifo->count;
     if (stored == 0) {
@@ -270,7 +285,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
         return;
     }
     state = (OppTrailDrawState *)(th->scratch.bytes + 0x40);
-    step = sub->params[0].xyz[1] * 0.00390625f;
+    step = sub->params[0].xyz[1] * (1.0f / 256.0f);
     oldest = (u16)(fifo->head - stored + 1);
     offset = oldest % fifo->capacity * sizeof(OpFifoPoint);
     from = TRAIL_POINT_AT(points, offset);
@@ -296,7 +311,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
     passed = 0;
     op_m_copy(th->workMatrix.values, local);
     *(s32 *)&draw->params.p0 = 0;
-    draw->flags = 0x80;
+    draw->flags = OPP_SHAPE_DEFAULT_FLAGS;
     draw->matrix = th->modelMatrix;
     {
         const s32 *params = &sub->data.draw.params.word;
@@ -320,7 +335,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
                 __asm__("" : : "r"(scratchpad)); /* DEBT(FAKE): preserve the dead scratchpad address load in a0 */
                 from = TRAIL_POINT_AT(from, offset);
                 OPP_TRAIL_LERP(th, from, next, distance, z);
-                op_unit_m_scale(th->scratch.matrix, state->scale * 0.000244140625f);
+                op_unit_m_scale(th->scratch.matrix, state->scale * (1.0f / 4096.0f));
                 op_apply_m_w1((Vec4 *)th->scratch.matrix[3], local, (Vec4 *)th->drawMatrix[3]);
                 op_mul_m(th->modelMatrix, th->screenMatrix, th->scratch.matrix);
                 if (sub->data.draw.params.half[1] != 0) {
@@ -358,7 +373,7 @@ void opp_anm_sippo(ScriptThread *th, OpusPool *pool)
         }
     }
 done:
-    sub->data.draw.flags &= 0x4000;
+    sub->data.draw.flags &= OPP_TRAIL_HOLD_PHASE;
     if (sub->data.draw.flags == 0) {
         sub->data.draw.playback.yodare.phase += 0x200;
     }
@@ -372,6 +387,8 @@ typedef union {
 } TrailCell;
 
 #define TRAIL_HITS(th) (((TrailCell *)(th)->workMatrix.values[1])->count)
+/* Drag the second half of the ring behind its head, clamp to the floor
+ * and set event bit zero once every point is on the ground. */
 void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
 {
     ScriptSub *sub = th->sub;
@@ -405,9 +422,11 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     u32 capacity;
     u16 *events;
     void *model;
-    register sptr segments __asm__("$20"); /* DEBT(REG): Keep the segment count, then the projection matrix, in s4. */
-    register u32 remainder __asm__("$2"); /* DEBT(REG): Keep the remainder of the ring index in v0. */
-    register u32 byteOffset __asm__("$5"); /* DEBT(REG): Keep the byte offset of a point in a1. */
+    /* DEBT(REG): freeing s4 shrinks the frame from 240 to 224 bytes.
+     * Without v0 and a1 the compiler reschedules the ring lookup. */
+    register sptr segments EE_ONLY(__asm__("$20"));
+    register u32 remainder EE_ONLY(__asm__("$2"));
+    register u32 byteOffset EE_ONLY(__asm__("$5"));
 
     if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
         return;
@@ -415,7 +434,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     other = opus_no_get(pool, sub, sub->a8.h);
     value = (s16)sub->a8.operands[1];
     fifo = sub->work.fifo;
-    if (value >= 10000.0f) {
+    if (value >= OPP_TRAIL_NO_GROUND) {
         value = 65536.0f;
     } else {
         value = MsGetChrGround(sub->characterId) + value * 0.0625f;
@@ -428,7 +447,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     index = fifo->head;
     distance = 0.0f;
     matrix = th->workMatrix.values[0];
-    op_xyz_scale(matrix, (Vec4 *)other->params[1].xyz, 0.00390625f);
+    op_xyz_scale(matrix, (Vec4 *)other->params[1].xyz, (1.0f / 256.0f));
     TRAIL_HITS(th) = 0;
     capacity = fifo->capacity;
     remainder = index % capacity;
@@ -503,7 +522,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
     i = 0;
     passed = 0;
     op_m_copy(matrix, local);
-    draw->flags = 0x80;
+    draw->flags = OPP_SHAPE_DEFAULT_FLAGS;
     draw->field18 = 0;
     draw->matrix = th->modelMatrix;
     *(s32 *)&draw->params.p0 = 0;
@@ -519,7 +538,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
             next = &point[previous % capacity];
             value = next->point.distance.value;
             if (distance <= value) {
-                u32 scratchpad = 0x70003F00;
+                u32 scratchpad = OP_SPR_LAST_PAGE;
 
                 work = index % capacity;
                 count = work * sizeof(OpFifoPoint);
@@ -530,7 +549,7 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
                 OPP_TRAIL_LOAD_T(distance);
                 OPP_TRAIL_LERP_LOADED(th);
                 segments = (sptr)th->screenMatrix;
-                op_unit_m_scale(th->scratch.matrix, state->scale * 0.000244140625f);
+                op_unit_m_scale(th->scratch.matrix, state->scale * (1.0f / 4096.0f));
                 op_apply_m_w1((Vec4 *)th->scratch.matrix[3], local, (Vec4 *)th->drawMatrix[3]);
                 op_mul_m(th->modelMatrix, (void *)segments, th->scratch.matrix);
                 if (sub->data.draw.params.half[1] != 0) {
@@ -570,14 +589,14 @@ void opp_anm_yodare(ScriptThread *th, OpusPool *pool)
         }
     }
 done:
-    sub->data.draw.flags &= 0x4000;
+    sub->data.draw.flags &= OPP_TRAIL_HOLD_PHASE;
     if (sub->data.draw.flags == 0) {
         other->data.draw.playback.yodare.phase += 0x200;
     }
     pool->packetCursor = packet;
 }
 
-void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3);
+void *op_flash_ot(u8 *buffer, u32 color, u8 blend, u8 fix);
 
 void opp_flash(ScriptThread *th, OpusPool *pool)
 {
@@ -590,10 +609,15 @@ void opp_flash(ScriptThread *th, OpusPool *pool)
 
 void op_packet_add_ot_model(OpChain10 *pkt, int qwc, int prio, int unused);
 
+typedef struct OppHazeArgs {
+    u16 otherBuffer, width, height;
+} OppHazeArgs;
+
+/* Project the displacement vector and draw a distorted frame sample. */
 void opp_dtt(ScriptThread *th, OpusPool *pool)
 {
     ScriptSub *sub = th->sub;
-    u16 *operands;
+    const OppHazeArgs *args;
     GsEnvPacket *env;
     KeHazeArg *haze;
     u8 *pkt;
@@ -605,7 +629,7 @@ void opp_dtt(ScriptThread *th, OpusPool *pool)
     if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
         return;
     }
-    operands = sub->a8.p;
+    args = (const OppHazeArgs *)sub->a8.p;
     env = &g_GsEnvInitPacket;
     haze = (KeHazeArg *)th->scratch.bytes;
     MMI_SQ_ZERO(0, haze);
@@ -637,25 +661,26 @@ void opp_dtt(ScriptThread *th, OpusPool *pool)
     haze->offset[1] = th->result.vectors[0].y;
     haze->offset[2] = th->result.vectors[0].z;
     haze->offset[3] = 0.0f;
-    sx = (float)operands[1] * 0.0625f;
-    sy = (float)operands[2] * 0.0625f;
+    sx = (float)args->width * 0.0625f;
+    sy = (float)args->height * 0.0625f;
     tbp = gsEnvData(&env->frame) & 0x1FF;
-    swap = operands[0];
-    haze->width = sx * sub->params[0].w * 0.00390625f;
-    haze->height = sy * sub->params[0].w * 0.00390625f;
+    swap = args->otherBuffer;
+    haze->width = sx * sub->params[0].w * (1.0f / 256.0f);
+    haze->height = sy * sub->params[0].w * (1.0f / 256.0f);
     if (swap != 0) {
         if (tbp == 0) {
-            tbp = 0xD00;
+            tbp = OP_FRAME_BLOCKS;
         } else {
             tbp = 0;
         }
     } else {
         if (tbp != 0) {
-            tbp = 0xD00;
+            tbp = OP_FRAME_BLOCKS;
         }
     }
     pkt = pool->packetCursor;
-    haze->tex0 = tbp | 8 << 14 | 9 << 26 | 8ULL << 30; /* TBW, TW and TH: 512 x 256 texels, 512 wide */
+    /* Sample 512 x 256 texels from the selected frame buffer. */
+    haze->tex0 = SCE_GS_SET_TEX0(tbp, 8, SCE_GS_PSMCT32, 9, 8, 0, 0, 0, 0, 0, 0, 0);
     haze->out = pkt + 0x10;
     haze->scissor = gsEnvData(&env->scissor);
     haze->xyoffset = gsEnvData(&env->xyoffset);
@@ -722,7 +747,7 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
     Chr *chr;
     s32 i;
     OpShapePacket *model;
-    register u32 id __asm__("$8"); /* DEBT(REG): character id of case 5; case 4 loads a constant that nothing reads into it */
+    register u32 id EE_ONLY(__asm__("$8")); /* DEBT(REG): without t0 the bone lookup reuses v0. */
     s64 paused; /* 64 bits: a 32-bit zero is stored again below */
 
     sub = th->sub;
@@ -738,7 +763,7 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
 
         th->result.words[3] = *params;
     }
-    draw->flags = 0x80;
+    draw->flags = OPP_SHAPE_DEFAULT_FLAGS;
     draw->field18 = 0;
     draw->secondMatrix = *(void **)&draw->matrix = th->modelMatrix;
     packet = pool->packetCursor;
@@ -767,45 +792,45 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
             OPP_ANM_INTEGRATE(work, th);
         }
         switch (work->finishMode) {
-        case 0:
-            OPP_ANM_SCALE(0x3D800000);
+        case OPP_FIN_CARTESIAN:
+            OPP_ANM_SCALE(OPP_SIXTEENTH_BITS);
             break;
-        case 2:
+        case OPP_FIN_POLAR_OFFSET:
             oppPolarPosition(th, work);
             OPP_ANM_LOAD(30, work, finishArgs);
             OPP_ANM_ADD_VF30_SCALE();
             break;
-        case 3:
+        case OPP_FIN_POLAR:
             oppPolarPosition(th, work);
             OPP_ANM_SCALE_KEPT();
             break;
-        case 4:
-            chr = owu_chr_hd[slot->characterId];
+        case OPP_FIN_BONE_LERP:
+            chr = (Chr *)owu_chr_hd[slot->characterId];
             Ch_ElemGetPos(chr, (s32)work->finishArgs[0], 0, (Vec4 *)th->drawMatrix[0]);
             Ch_ElemGetPos(chr, (s32)work->finishArgs[1], 0, (Vec4 *)th->drawMatrix[1]);
-            id = 0x70000000;
+            id = OP_SPR_BASE;
             __asm__("" : : "r"(id)); /* DEBT(FAKE): keep the unused constant */
-            OPP_ANM_SCALE_VF27(0x3D800000);
+            OPP_ANM_SCALE_VF27(OPP_SIXTEENTH_BITS);
             OPP_ANM_LOAD(29, work, finishArgs);
             OPP_ANM_ADD_LERP(th);
             break;
-        case 5: {
+        case OPP_FIN_BONE_LOCAL: {
             float len;
             void *root;
             void *bone;
-            float *pos;
+            Vec4 *pos;
 
             OPP_ANM_SAVE(th);
             id = slot->characterId;
             root = th->scratch.matrix;
             bone = th->scratch.bytes + 0x40;
-            pos = th->drawMatrix[0];
-            chr = owu_chr_hd[id];
+            pos = (Vec4 *)th->drawMatrix[0];
+            chr = (Chr *)owu_chr_hd[id];
             len = Ch_GetDataScale(chr);
             opus_chara_root_m_get(root, chr);
             opus_get_bone_matrix(bone, chr, (s32)work->finishArgs[0]);
             op_mul_m(root, root, bone);
-            op_xyz_scale(pos, pos, 10.0f / len);
+            op_xyz_scale(&pos->x, pos, 10.0f / len);
             op_apply_m_w1(pos, root, pos);
             OPP_ANM_RELOAD(th);
             break;
@@ -827,20 +852,20 @@ void opp_anmm(ScriptThread *th, OpusPool *pool)
                 if (frame >= animation->frameCount) {
                     frame = (u8)(animation->frameCount - 1);
                     entry = &animation->frames[frame];
-                    if (entry->flags & 0x80) {
-                    reset:
+                    if (entry->flags & SHAPE_FRAME_LOOP) {
+reset:
                         work->control.state.frame = 0;
                         frame = 0;
                     } else {
-                        if (work->control.state.flags & 0x80) {
-                            goto reset; /* DEBT(GOTO): both restarts share this block */
+                        if (work->control.state.flags & OPP_ANIM_REPEAT) {
+                            goto reset; /* DEBT(GOTO): joining the conditions shortens the frame advance. */
                         }
                         work->pc = 0;
                         continue;
                     }
                 }
                 entry = &animation->frames[frame];
-                work->control.state.frameDelay = entry->duration / 512;
+                work->control.state.frameDelay = entry->duration / OPP_FRAME_TICKS;
             }
         }
         if (owu_chr_drawoff_back[slot->characterId] & slot->flags.drawOffMask) {
@@ -896,6 +921,7 @@ u8 *opp_anmm_anm(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
     OppAnmBlk *resource = pool->resources[sub->resourceIndex].animation;
 
     work->animation = DISC_PTR(ShapeAnimation, ((DISC_WORD(ShapeAnimation) *)(resource->tableOffset + (sptr)resource))[select->arg]);
+    /* Start at frame -1 with one tick left. The first update draws frame zero. */
     work->control.word = 0xFF010000;
     work->control.state.flags = sub->flags.drawOffMask;
     work->scale.word = 0x100;
@@ -907,8 +933,8 @@ u8 *opp_anmm_anm(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 
 u8 *opp_anmm_f(ScriptThread *th, OpusPool *pool, u8 *command, AnimWork *work)
 {
-    if (!((s16)th->flags & 0xF000)) {
-        work->control.state.flags |= 0x80;
+    if (!((s16)th->flags & OPUS_MODE_MASK)) {
+        work->control.state.flags |= OPP_ANIM_REPEAT;
     }
     return command + sizeof(u16);
 }
