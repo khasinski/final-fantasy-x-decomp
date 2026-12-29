@@ -995,7 +995,7 @@ void MsBattleProcess_InputCue(void)
         int st;
         int need_menu;
 
-        if (cue == 0 || cue->f3 != 0) {
+        if (cue == 0 || cue->cueState != 0) {
             break;
         }
         id = cue->id;
@@ -1013,7 +1013,7 @@ void MsBattleProcess_InputCue(void)
             }
             MsCheckStatusBeforeAction(id, c);
             cue = MsGetInputCue();
-            if (cue == 0 || cue->f3 != 0) {
+            if (cue == 0 || cue->cueState != 0) {
                 break;
             }
             if (c->condition.bytes.death == 0 && MsGetEndBattleStatus(0) == 0) {
@@ -1035,7 +1035,7 @@ void MsBattleProcess_InputCue(void)
                 if (btl.cameraState != 0) {
                     break;
                 }
-                cue->f3 = 1;
+                cue->cueState = 1;
                 c->inputCueIndex = 0;
                 c->inputActionRequested = 0;
                 need_menu = 1;
@@ -1228,7 +1228,7 @@ int MsCommandCueProcess(void)
                             }
 #endif
                         }
-                        if (e->f7 == 0x30 && MsAutoCommandStatusCheck(c, 1, 1, 1) == 0) {
+                        if (e->priority == 0x30 && MsAutoCommandStatusCheck(c, 1, 1, 1) == 0) {
                             targets = 0;
                             e->actions[sub].targets = 0;
                         }

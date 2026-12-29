@@ -56,7 +56,7 @@ int MsCheckCommandCue2(int id, int hi)
 
     hi &= 0xF0;
     for (i = 0; i < n; i++, p++) {
-        if (p->id == id && (p->f7 & 0xF0) == hi) {
+        if (p->id == id && (p->priority & 0xF0) == hi) {
             return 0;
         }
     }
@@ -70,7 +70,7 @@ int MsCheckCommandCueExe(int id) {
     int n = g->commandQueue.count;
     BattleCommand *e = g->commandQueue.entries;
     for (i = 0; i < n; i++, e++) {
-        if (e->id == id && c->commandCueIndex != i && (e->f7 & 0xF0) != 0x40) {
+        if (e->id == id && c->commandCueIndex != i && (e->priority & 0xF0) != 0x40) {
             return 1;
         }
     }
@@ -92,7 +92,7 @@ int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c)
         BattleCommand *e = &btl.commandQueue.entries[n];
         ch->commandCueCount++;
         *e = *p;
-        e->f7 = b;
+        e->priority = b;
         e->sub = c;
         e->cueState = 0;
         e->actionIndex = 0;
@@ -144,7 +144,7 @@ int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int
         if ((b & 0xF0) != 0) {
             ent = &g_BtlCommandCue.entries[pos];
             for (i = pos; i < n; i++, ent++) {
-                if ((ent->f7 & 0xF0) == 0 || ent->f7 > b) {
+                if ((ent->priority & 0xF0) == 0 || ent->priority > b) {
                     pos = i;
                     break;
                 }
@@ -163,7 +163,7 @@ int MsInsertCommandCue(int id, BattleCommand *p, int a, int b, int c, int d, int
         ch->commandCueCount++;
         ent = &g_BtlCommandCue.entries[pos];
         *ent = *(BattleCommand *)p;
-        ent->f7 = b;
+        ent->priority = b;
         ent->sub = c;
         ent->cueState = d;
         ent->actionIndex = 0;
@@ -329,7 +329,7 @@ int MsCheckInputCueExe(int id)
     n = btl.commandQueue.inputCount;
     p = btl.ent8;
     for (i = 0; i < n; i++, p++) {
-        if (p->id == id && (p->f4 & 0xF0) != 0x40) {
+        if (p->id == id && (p->priority & 0xF0) != 0x40) {
             return 1;
         }
     }
@@ -342,13 +342,13 @@ int MsRegistInputCue(int id, int a, int b, int c) {
         BtlChr *ch = MsGetChr(id);
         GsEnt8 *e = &btl.ent8[n];
         ch->inputCueCount++;
-        e->f4 = a;
+        e->priority = a;
 #ifndef FFX_TARGET_SEP28
         e->id = id;
 #endif
         e->sub = c;
-        e->f2 = b;
-        e->f3 = 0;
+        e->turnInput = b;
+        e->cueState = 0;
 #ifdef FFX_TARGET_SEP28
         e->id = id;
 #endif
@@ -393,7 +393,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
             ent = BTL_INPUT_ENTRIES;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
-                if (ent->f3 == 0) {
+                if (ent->cueState == 0) {
                     pos = i;
                     break;
                 }
@@ -402,7 +402,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
         if ((a & 0xF0) != 0) {
             ent = &BTL_INPUT_ENTRIES[pos];
             for (i = pos; i < n; i++, ent++) {
-                if ((ent->f4 & 0xF0) == 0 || ent->f4 > a) {
+                if ((ent->priority & 0xF0) == 0 || ent->priority > a) {
                     pos = i;
                     break;
                 }
@@ -418,16 +418,16 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
         ch = MsGetChr(id);
         ch->inputCueCount++;
         ent = &BTL_INPUT_ENTRIES[pos];
-        ent->f4 = a;
+        ent->priority = a;
 #ifdef FFX_TARGET_SEP28
         ent->sub = c;
-        ent->f2 = b;
-        ent->f3 = e;
+        ent->turnInput = b;
+        ent->cueState = e;
         ent->id = id;
 #else
         ent->id = id;
-        ent->f2 = b;
-        ent->f3 = e;
+        ent->turnInput = b;
+        ent->cueState = e;
         ent->sub = c;
 #endif
         if (c == 0) {
@@ -488,7 +488,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
                     chr->params.ctb += MsGetNextCTB(chr, chr->commandCtbCost, chr->params.statusTurns[BTL_HASTE], chr->params.statusTurns[BTL_SLOW]);
                     MsCheckStatusAfterAction(id, chr);
                     MsUseChrMpLimit(id);
-                    if (a2 != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->fAB8 == 0) {
+                    if (a2 != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->switchedOut == 0) {
                         btl.turnEndActor = id;
                     }
                 }
@@ -536,7 +536,7 @@ int MsExeInputCue(int id, int v) {
         if (c->inputCueIndex != 0xFF) {
             GsEnt8 *e = &g_BtlInputCue.inputs[c->inputCueIndex];
             if (e->id == id) {
-                e->f3 = v;
+                e->cueState = v;
                 r = 1;
             }
         }
@@ -551,7 +551,7 @@ int MsCheckTurnInputCue(int id) {
         if (c->inputCueIndex != 0xFF) {
             GsEnt8 *e = &g_BtlInputCue.inputs[c->inputCueIndex];
             if (e->id == id) {
-                r = e->f2 != 0;
+                r = e->turnInput != 0;
             }
         }
     }
@@ -562,7 +562,7 @@ void MsCheckInputCuePos(int id) {
     GameState *g = &btl;
     GsEnt8 *e = g->ent8;
     if (g->commandQueue.inputCount > 0) {
-        if (e->f3 != 0 && g->ent8[0].id == id) {
+        if (e->cueState != 0 && g->ent8[0].id == id) {
             BtlChr *c = MsGetChr(id);
             if (c->inputCueIndex == 0xFF) {
                 c->inputCueIndex = 0;
@@ -1155,7 +1155,7 @@ int MsCheckAutoStatus(int a, BtlChr *c)
 void MsPoisonProcess(int id, BtlChr *c) {
     int v;
 
-    c->fAB8 = 0;
+    c->switchedOut = 0;
     if (id == btl.turnEndActor) {
         c->captureOnDeath = 0;
         MsResetDirMove(c);

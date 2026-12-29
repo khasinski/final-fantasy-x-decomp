@@ -651,7 +651,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputPriority)
 #endif
         if (ca->condition.bytes.escaped == 0) {
             ca->participation.bytes.active = 0;
-            ca->fAB8 = 1;
+            ca->switchedOut = 1;
             ca->directionChangeFlag = 0;
             MsProvOff(outgoing);
             MsThreatOff(outgoing, ca);
@@ -726,7 +726,7 @@ int MsExchangeChr(int outgoing, int incoming, int mode, int inputPriority)
                 cb->params.ctb = 0;
             }
             MsPushBtlPos(cb);
-            cb->fAB8 = 0;
+            cb->switchedOut = 0;
             cb->participation.bytes.active = 1;
             if (mode > 0) {
                 MsSummonLimitSave(cb);

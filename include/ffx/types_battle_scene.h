@@ -9,9 +9,9 @@
 typedef struct GsEnt8 { /* 8-byte entry: id/sub pair */
     u8 id;
     u8 sub;
-    u8 f2;
-    u8 f3;
-    u8 f4;
+    u8 turnInput;
+    u8 cueState;
+    u8 priority;
     u8 pad5[3];
 } GsEnt8;
 

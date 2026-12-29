@@ -100,7 +100,7 @@ typedef struct BattleCommand {
     u8 cueState;
     u8 reflectStep;
     u8 actionKind;
-    u8 f7;
+    u8 priority;
     BattleAction actions[4];
 } BattleCommand;
 
@@ -992,7 +992,7 @@ typedef struct BtlChr {
     s8 scriptBin;
     s8 scriptActorCount;
     s8 inputActionRequested; /* suppress duplicate requests while the input cue waits */
-    s8 fAB8;
+    s8 switchedOut;
     s8 cursorElement; /* stat_cursor_element */
     u8 padABA;
     s8 effectState;
