@@ -65,9 +65,9 @@ extern void yiClutAlloc_copy16(struct YiRenderWork *o, struct R2Quad *src, int i
 extern int sceGsSetDefLoadImage(void *buf, short h, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f);
 
 extern void rcefScaleMatrix100(float *v);
-extern int rcefGetChrElemNo(int a, int b);
-extern void rcefGetChrPos(int a, int b, float *c);
-extern void rcefGetChrPosY0(int a, int b, float *c);
+extern int rcefGetChrElemNo(int id, int optPos);
+extern void rcefGetChrPos(int id, int element, float *position);
+extern void rcefGetChrPosY0(int id, int element, float *position);
 
 extern float MsPointLen2D(float *a, float *b);
 extern void MsAtelRegistInit(void);extern char g_YiReadMapFileFmt[], g_RcbgPreBgHiResoMsg[];
