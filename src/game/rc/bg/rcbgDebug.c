@@ -1204,6 +1204,26 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     pool->pktCur = q;
 }
 
+/* Each UV and XYZ2 is a separate packed register. Use the same conversion
+ * scratch for both so the VU stores and GS writes stay interleaved. */
+#define RCBG_PACK_UV(cursor, fixed, coords) { \
+    sceVu0FTOI4Vector((fixed), (coords)); \
+    (cursor)->uv.u = (fixed)[0]; \
+    (cursor)->uv.v = (fixed)[1]; \
+    (cursor)++; \
+}
+
+#define RCBG_PACK_XYZ2(cursor, fixed, coords, depth) { \
+    sceVu0FTOI4Vector((fixed), (coords)); \
+    (fixed)[0] += RCBG_CENTER; \
+    (fixed)[1] += RCBG_CENTER; \
+    (cursor)->xyz2.x = (fixed)[0]; \
+    (cursor)->xyz2.y = (fixed)[1]; \
+    (cursor)->xyz2.z = (depth); \
+    (cursor)->xyz2.flags = 0; \
+    (cursor)++; \
+}
+
 R2Qw *rcbgLayerPackQuad(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, float sx, float sy)
 {
     float fv[4];
@@ -1248,71 +1268,31 @@ R2Qw *rcbgLayerPackQuad(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, floa
 
     fv[0] = u0;
     fv[1] = v0;
-    sceVu0FTOI4Vector(iv, fv);
-    q->w[0] = iv[0];
-    q->w[1] = iv[1];
-    q++;
+    RCBG_PACK_UV(q, iv, fv);
     fv[0] = x0 * c - y0 * s_xy;
     fv[1] = y0 * c + x0 * s_yx;
-    sceVu0FTOI4Vector(iv, fv);
-    iv[0] += 0x7FF8;
-    iv[1] += 0x7FF8;
-    q->w[0] = iv[0];
-    q->w[1] = iv[1];
-    q->w[2] = z;
-    q->w[3] = 0;
-    q++;
+    RCBG_PACK_XYZ2(q, iv, fv, z);
 
     fv[0] = u0;
     fv[1] = v1;
-    sceVu0FTOI4Vector(iv, fv);
-    q->w[0] = iv[0];
-    q->w[1] = iv[1];
-    q++;
+    RCBG_PACK_UV(q, iv, fv);
     fv[0] = x0 * c - y1 * s_xy;
     fv[1] = y1 * c + x0 * s_yx;
-    sceVu0FTOI4Vector(iv, fv);
-    iv[0] += 0x7FF8;
-    iv[1] += 0x7FF8;
-    q->w[0] = iv[0];
-    q->w[1] = iv[1];
-    q->w[2] = z;
-    q->w[3] = 0;
-    q++;
+    RCBG_PACK_XYZ2(q, iv, fv, z);
 
     fv[0] = u1;
     fv[1] = v0;
-    sceVu0FTOI4Vector(iv, fv);
-    q->w[0] = iv[0];
-    q->w[1] = iv[1];
-    q++;
+    RCBG_PACK_UV(q, iv, fv);
     fv[0] = x1 * c - y0 * s_xy;
     fv[1] = y0 * c + x1 * s_yx;
-    sceVu0FTOI4Vector(iv, fv);
-    iv[0] += 0x7FF8;
-    iv[1] += 0x7FF8;
-    q->w[0] = iv[0];
-    q->w[1] = iv[1];
-    q->w[2] = z;
-    q->w[3] = 0;
-    q++;
+    RCBG_PACK_XYZ2(q, iv, fv, z);
 
     fv[0] = u1;
     fv[1] = v1;
-    sceVu0FTOI4Vector(iv, fv);
-    q->w[0] = iv[0];
-    q->w[1] = iv[1];
-    q++;
+    RCBG_PACK_UV(q, iv, fv);
     fv[0] = x1 * c - y1 * s_xy;
     fv[1] = y1 * c + x1 * s_yx;
-    sceVu0FTOI4Vector(iv, fv);
-    iv[0] += 0x7FF8;
-    iv[1] += 0x7FF8;
-    q->w[0] = iv[0];
-    q->w[1] = iv[1];
-    q->w[2] = z;
-    q->w[3] = 0;
-    q++;
+    RCBG_PACK_XYZ2(q, iv, fv, z);
 
     return q;
 }
@@ -1427,40 +1407,20 @@ R2Qw *rcbgLayerPackGrid(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, floa
         z = Yn_DepthToScreen(zt);
         fv[0] = u;
         fv[1] = vt;
-        sceVu0FTOI4Vector(iv, fv);
-        q->w[0] = iv[0];
-        q->w[1] = iv[1];
-        q++;
+        RCBG_PACK_UV(q, iv, fv);
         fv[0] = xc0 - y0s;
         fv[1] = y0c + xs0;
         y1s = y * s_xy;
         y1c = y * c;
-        sceVu0FTOI4Vector(iv, fv);
-        iv[0] += 0x7FF8;
-        iv[1] += 0x7FF8;
-        q->w[0] = iv[0];
-        q->w[1] = iv[1];
-        q->w[2] = z;
-        q->w[3] = 0;
-        q++;
+        RCBG_PACK_XYZ2(q, iv, fv, z);
 
         z = Yn_DepthToScreen(zu);
         fv[0] = u;
         fv[1] = v;
-        sceVu0FTOI4Vector(iv, fv);
-        q->w[0] = iv[0];
-        q->w[1] = iv[1];
-        q++;
+        RCBG_PACK_UV(q, iv, fv);
         fv[0] = xc0 - y1s;
         fv[1] = y1c + xs0;
-        sceVu0FTOI4Vector(iv, fv);
-        iv[0] += 0x7FF8;
-        iv[1] += 0x7FF8;
-        q->w[0] = iv[0];
-        q->w[1] = iv[1];
-        q->w[2] = z;
-        q->w[3] = 0;
-        q++;
+        RCBG_PACK_XYZ2(q, iv, fv, z);
 
         for (j = 0; j < nx; j++) {
             zt += dzt;
@@ -1473,38 +1433,18 @@ R2Qw *rcbgLayerPackGrid(R2Qw *q, RcbgLayerRect *rect, float *zp, float ang, floa
             xs = x * s_yx;
             fv[0] = u;
             fv[1] = vt;
-            sceVu0FTOI4Vector(iv, fv);
-            q->w[0] = iv[0];
-            q->w[1] = iv[1];
-            q++;
+            RCBG_PACK_UV(q, iv, fv);
             fv[0] = xc - yt * s_xy;
             fv[1] = yt * c + xs;
-            sceVu0FTOI4Vector(iv, fv);
-            iv[0] += 0x7FF8;
-            iv[1] += 0x7FF8;
-            q->w[0] = iv[0];
-            q->w[1] = iv[1];
-            q->w[2] = z;
-            q->w[3] = 0;
-            q++;
+            RCBG_PACK_XYZ2(q, iv, fv, z);
 
             z = Yn_DepthToScreen(zu);
             fv[0] = u;
             fv[1] = v;
-            sceVu0FTOI4Vector(iv, fv);
-            q->w[0] = iv[0];
-            q->w[1] = iv[1];
-            q++;
+            RCBG_PACK_UV(q, iv, fv);
             fv[0] = xc - y1s;
             fv[1] = y1c + xs;
-            sceVu0FTOI4Vector(iv, fv);
-            iv[0] += 0x7FF8;
-            iv[1] += 0x7FF8;
-            q->w[0] = iv[0];
-            q->w[1] = iv[1];
-            q->w[2] = z;
-            q->w[3] = 0;
-            q++;
+            RCBG_PACK_XYZ2(q, iv, fv, z);
         }
         za = za1;
         zb = zb1;
