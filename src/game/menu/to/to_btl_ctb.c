@@ -41,8 +41,7 @@ enum {
     SHAPE_CTB_NUMBERED_BOSS = 0x1c3,
     SHAPE_CTB_LETTERED = 0x1cb,
     SHAPE_CTB_FIXED = 0x1d3,
-    SHAPE_CTB_TARGET_MARK = 0x1d6,
-    SCENARIO_RIKKU_PORTRAIT_CHANGE = 0x434
+    SHAPE_CTB_TARGET_MARK = 0x1d6
 };
 
 /* The unnamed callback stubs in this block have no known callers. */

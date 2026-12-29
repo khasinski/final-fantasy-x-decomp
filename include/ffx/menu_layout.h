@@ -142,6 +142,7 @@ extern s32 g_TOBtlTwoSelectMode;
 
 /* TOMakePktShapeCursor selects both a shape and a color. */
 enum { TO_CURSOR_HAND = 0, TO_CURSOR_ALLY = 4, TO_CURSOR_ENEMY = 5 };
+enum { SCENARIO_RIKKU_PORTRAIT_CHANGE = 0x434 };
 
 /* Shape numbers of the TOAdp... and TOMkpShape... functions. Below 0xC8 and from _A2 the shapes of g_TOShapeBank0, from _B those of
  * g_TOShapeBank1, from _C those of g_TOShapeBank2, see TOGetEasyShapeAdrs. */
@@ -160,6 +161,7 @@ enum {
     /* Plates for TODrawMenuPlateXYWC2_Rfix and TOMkpShapePair: the left end, and the part that is stretched. */
     MENU_SHAPE_CHR_PLATE = 4, MENU_SHAPE_CHR_PLATE_BAR = 5,       /* name, HP and MP of a character */
     MENU_SHAPE_HELP_PLATE = 6, MENU_SHAPE_HELP_PLATE_BAR = 7,     /* g_TOHelpPlateX, behind the help text */
+    MENU_SHAPE_ALLY_CURSOR = 8, MENU_SHAPE_ENEMY_CURSOR = 9,
     MENU_SHAPE_HELP_WINDOW = 0x45, MENU_SHAPE_HELP_WINDOW_BAR = 0x46, /* g_TOHelpWinX */
     MENU_SHAPE_PLACE_SUB_PLATE_A2 = 0xD2, MENU_SHAPE_PLACE_SUB_PLATE_BAR_A2 = 0xD3, /* g_TkMenuMainPlateAX, named after g_TOSeqKeyRectPlaceSubPlt */
     MENU_SHAPE_PLACE_PLATE_A2 = 0xD8, MENU_SHAPE_PLACE_PLATE_BAR_A2 = 0xD9,         /* g_TkMenuMainPlateBX, after g_TOSeqKeyRectPlacePlt */
