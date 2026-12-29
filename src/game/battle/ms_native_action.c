@@ -1097,7 +1097,7 @@ int Native_702c_btlSetHoming(Actor *a, AtelOpState *b, ScriptCtx *ctx)
         chr->moveSpeed = f20;
         chr->moveAccel = f21;
         chr->targetOffset = 0.0f;
-        chr->f150[2] = 0.0f;
+        chr->moveHeightScale = 0.0f;
         chr->moveMode = mode | BTL_MOVE_HOMING;
         MsGetChrPos(id, pos0);
         t_off = MsGetMoveTargetPos(id, chr, mode, pos1, 0);
@@ -1120,11 +1120,11 @@ int Native_702c_btlSetHoming(Actor *a, AtelOpState *b, ScriptCtx *ctx)
         dir = MsNearRag(0.0f, dir);
         polar0 = MsNearRag(dir, polar0);
         diff = polar0 - dir;
-        chr->f150[1] = diff;
+        chr->turnDelta = diff;
         if ((double)diff < 0.0) {
             diff = -diff;
         }
-        chr->f150[0] = dir;
+        chr->direction = dir;
         if (chr->directionFixFlag != 0) {
             chr->homingRate = 0.0f;
             ff = (float)frames;

@@ -33,23 +33,24 @@ void Ch_SoundFootEffect(Chr *chr)
     }
 }
 
+/* A view of Chr with the counters that alternate the sounds of an event. */
 typedef struct ChrSeView {
     u8 pad000[0x190];
-    s8 b190;
+    s8 soundId;
     u8 pad191[7];
-    s32 w198;
+    s32 battleChrNum;
     u8 pad19C[4];
     struct {
         u64 pad0 : 29;
         u32 bit29 : 1;
-    } f1A0;
+    } flagBits;
     u8 pad1A8[0x830 - 0x1A8];
     struct {
         u64 pad0 : 32;
-        u32 bf32 : 2;
-        u32 bf34 : 1;
-        u32 bf35 : 2;
-    } f830;
+        u32 footstep : 2;
+        u32 landing : 1;
+        u32 swim : 2;
+    } variants;
 } ChrSeView;
 
 void SndKickFoot(int a, int b, int c, int d);
@@ -70,37 +71,37 @@ void Ch_Sound(Chr *chr, s32 event)
     if (group == 0) {
         switch (kind) {
         case 1:
-            SndKickFoot(1, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
+            SndKickFoot(1, v->soundId, Ch_IdGetSound(chr), v->variants.footstep++);
             Ch_SoundFootEffect(chr);
             break;
         case 2:
-            SndKickFoot(0, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
+            SndKickFoot(0, v->soundId, Ch_IdGetSound(chr), v->variants.footstep++);
             Ch_SoundFootEffect(chr);
             break;
         case 10:
         case 11:
-            SndKickFoot(0, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
+            SndKickFoot(0, v->soundId, Ch_IdGetSound(chr), v->variants.footstep++);
             break;
         case 3:
-            SndKickFoot(4, v->b190, Ch_IdGetSound(chr), v->f830.bf34++);
+            SndKickFoot(4, v->soundId, Ch_IdGetSound(chr), v->variants.landing++);
             break;
         case 4:
 #ifdef FFX_TARGET_OPM
             if (Ch_GetDumpMotEv()) {
-                DebugPrintf(g_ChSoundSwimFmt, chr->name, g_SgFrameCount, v->f1A0.bit29 ? '2' : '1',
-                            v->b190, Ch_IdGetSound(chr), v->f830.bf35);
+                DebugPrintf(g_ChSoundSwimFmt, chr->name, g_SgFrameCount, v->flagBits.bit29 ? '2' : '1',
+                            v->soundId, Ch_IdGetSound(chr), v->variants.swim);
             }
 #else
             Ch_GetDumpMotEv();
 #endif
-            if (v->f1A0.bit29 != 0) {
-                SndKickFoot(3, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
+            if (v->flagBits.bit29 != 0) {
+                SndKickFoot(3, v->soundId, Ch_IdGetSound(chr), v->variants.swim++);
             } else {
-                SndKickFoot(2, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
+                SndKickFoot(2, v->soundId, Ch_IdGetSound(chr), v->variants.swim++);
             }
             break;
         case 5:
-            SndKickFoot(5, v->b190, Ch_IdGetSound(chr), 0);
+            SndKickFoot(5, v->soundId, Ch_IdGetSound(chr), 0);
             break;
         case 17:
             cnt++;
@@ -116,16 +117,16 @@ void Ch_Sound(Chr *chr, s32 event)
             cnt += 2;
 #ifdef FFX_TARGET_OPM
             if (Ch_GetDumpMotEv()) {
-                DebugPrintf(g_ChSoundEventFmt, chr->name, g_SgFrameCount, v->b190, cnt);
+                DebugPrintf(g_ChSoundEventFmt, chr->name, g_SgFrameCount, v->soundId, cnt);
             }
 #else
             Ch_GetDumpMotEv();
 #endif
-            SndKickFoot(0xFF, v->b190, 0, cnt);
+            SndKickFoot(0xFF, v->soundId, 0, cnt);
             break;
         }
     } else if (group == 1) {
-        MsChrSEplayMotion(v->w198, kind);
+        MsChrSEplayMotion(v->battleChrNum, kind);
         if (kind == 6) {
             Ch_SoundFootEffect(chr);
         }

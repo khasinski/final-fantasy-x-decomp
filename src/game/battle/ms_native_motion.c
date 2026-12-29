@@ -639,7 +639,7 @@ int Native_7107_btlDirPosBasic2(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int n = AtelPopStackInteger(a, ctx);
     BtlChr *c = MsGetChr(*AtelGetBattleIdAdrs2(a));
 
-    return (MsDirTurn(c, c->battleDirections[c->battleDirectionIndex]) - c->f150[0]) / 3.1415927f * (float)n;
+    return (MsDirTurn(c, c->battleDirections[c->battleDirectionIndex]) - c->direction) / 3.1415927f * (float)n;
 }
 
 int Native_7028_btlSetScale(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {

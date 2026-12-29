@@ -888,7 +888,7 @@ void MsBattleProcess_ChrDamage(void)
         }
         if (c->actionState == ACTION_WAIT_HIT_EFFECTS) {
             MsCheckChrDamageEnd(c);
-        } else if ((s8)c->fAB2 == 0) { /* Without s8 the load becomes lbu. */
+        } else if ((s8)c->actionPending == 0) { /* Without s8 the load becomes lbu. */
             if (c->effectState == EFFECT_STATE_IDLE || c->effectState == EFFECT_STATE_RELEASE) {
                 if (btl.titleWindowFrames > 0 && btl.titleWindowDuration - 0x14 < btl.titleWindowFrames) {
                     continue;
@@ -1364,7 +1364,7 @@ int MsCommandCueProcess(void)
                             }
                             c->params.useMp = 0;
                             c->params.useOverdrive = 0;
-                            c->fAB2 = 0;
+                            c->actionPending = 0;
                         }
                         if (c->params.consent != 0) {
                             MsPaymentProcessStart(c);

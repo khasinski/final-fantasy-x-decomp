@@ -595,7 +595,7 @@ int MsParseCommand(BattleCommand *ent)
     if (countParticipation != 0 && id < 8) {
         btlgetdata.participated[id] = 1;
     }
-    return (s8)c->fAB2;
+    return (s8)c->actionPending;
 }
 
 int MsCheckCommand3029(u16 *p) {
@@ -816,7 +816,7 @@ void MsEscapeAll(void) {
 
 s32 MsInsertScriptCommand(int id, int afterId, int command) {
     BattleCommand e;
-    MsGetChr(id)->fAB2 = 0;
+    MsGetChr(id)->actionPending = 0;
     MsStructClear(&e, sizeof(e));
     e.actionCount = 1;
     e.actions[0].commandIds[0] = command;
@@ -884,7 +884,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
             chr->bindEffectPending = 1;
         }
     }
-    chr->fAB2 = 0;
+    chr->actionPending = 0;
     e.actionCount = 1;
     e.actions[0].commandIds[0] = command;
     e.actions[0].targets = 1 << target;

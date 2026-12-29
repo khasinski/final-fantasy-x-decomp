@@ -428,19 +428,19 @@ int MsSetChrDirTarget(int id, int a, int b, int c, int d, int e) {
                 e = 1;
             }
             chr->directionHoldFrames = e;
-            chr->fEC = b;
+            chr->keepTurnSide = b;
             chr->directionCached = 0;
             chr->directionFramesLeft = d + e + d;
             chr->directionRampFrames = d;
             chr->directionTargetId = c;
             MsGetChrDir(id, &dir);
             dir = MsNearRag(0.0f, dir);
-            chr->f150[0] = dir;
+            chr->direction = dir;
             if (b == 0) {
                 float target;
                 MMI_SQ_ZERO(0, zero_pos);
                 target = MsGetDirMode(id, chr, zero_pos, 0, 0, 0);
-                chr->f150[1] = MsNearRag(dir, target) - dir;
+                chr->turnDelta = MsNearRag(dir, target) - dir;
             }
             return -1;
         }

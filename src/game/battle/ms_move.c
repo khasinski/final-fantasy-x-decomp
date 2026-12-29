@@ -130,16 +130,16 @@ void MsMoveChrOne(int id)
                 s8 flg;
 
                 MsVectorRect2Polar(pos, 0, &ang, 0, 0);
-                ang = MsNearRag(chr->f150[0], ang);
-                d = ang - chr->f150[0];
-                flg = (s8)chr->fEA;
+                ang = MsNearRag(chr->direction, ang);
+                d = ang - chr->direction;
+                flg = (s8)chr->turnSign;
                 if (flg < 0 && d > 1.5707964f) {
                     d = -d;
                 } else if (flg > 0 && d < -1.5707964f) {
                     d = -d;
                 }
-                chr->f150[0] = chr->f150[0] + d * chr->homingRate;
-                Ch_SetDirF(chr->chr, chr->f150[0]);
+                chr->direction = chr->direction + d * chr->homingRate;
+                Ch_SetDirF(chr->chr, chr->direction);
             }
         }
         break;
@@ -206,16 +206,16 @@ void MsMoveChrOne(int id)
             MsVectorPolar2Rect(vel, 0, chr->moveYaw, chr->movePitch, chr->moveSpeed);
             MsAddPoint(pos, pos, vel);
             if (chr->homingRate != 0.0) {
-                ang = MsNearRag(chr->f150[0], chr->moveYaw);
-                d = ang - chr->f150[0];
+                ang = MsNearRag(chr->direction, chr->moveYaw);
+                d = ang - chr->direction;
                 if (d > chr->homingRate) {
                     d = chr->homingRate;
                 }
                 if (d < -chr->homingRate) {
                     d = -chr->homingRate;
                 }
-                chr->f150[0] += d;
-                Ch_SetDirF(chr->chr, chr->f150[0]);
+                chr->direction += d;
+                Ch_SetDirF(chr->chr, chr->direction);
             }
             chr->moveFrame += 1;
             MsSetChrPos(id, pos);
@@ -228,7 +228,7 @@ void MsMoveChrOne(int id)
                     /* After twice the allotted time, finish with a straight approach and brake for its final quarter. */
                     MsSetChrDirTarget(id, BTL_DIR_POINT, 0, 0, frames / 4, 1);
                     MsSetMove(id, chr->moveMode & BTL_MOVE_WITHOUT_HOMING, chr->moveTargetId, chr->moveSpeed, frames,
-                              0, MOVE_PHASE_SCALE / 4, chr->targetOffset, chr->f14C, chr->f150[2], chr->verticalAccel);
+                              0, MOVE_PHASE_SCALE / 4, chr->targetOffset, chr->f14C, chr->moveHeightScale, chr->verticalAccel);
                 }
             }
         } else {
@@ -269,10 +269,10 @@ void MsMoveChrOne(int id)
         ang = MsGetDirMode(id, chr, target_pos, 1, &out_ok, &out_ang_flag);
         chr->fixedDirection = ang;
         if (out_ok != 0) {
-            MsCameraMoveCalc(out_ang_flag, &ang, &fade, chr->f150[0]);
+            MsCameraMoveCalc(out_ang_flag, &ang, &fade, chr->direction);
 #ifdef FFX_TARGET_SEP28
             if (ang < -62.831856f || ang > 62.831856f) {
-                printf(g_MsDirectionStartFmt, id, chr->directionMode, chr->fixedDirection, chr->f150[0]);
+                printf(g_MsDirectionStartFmt, id, chr->directionMode, chr->fixedDirection, chr->direction);
                 printf(g_MsDirectionAngleFmt, out_ang_flag, fade.mode, ang);
                 printf(g_MsDirectionFramesFmt, chr->directionRampFrames, chr->directionHoldFrames,
                        chr->directionRampFrames, chr->directionFramesLeft);
@@ -378,7 +378,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int cacheSource, s32 *outValid
         break;
     }
 
-    if (c->fEC != 0) {
+    if (c->keepTurnSide != 0) {
         wrapAngle = 0;
         ang = MsDirTurn(c, ang);
     }
@@ -396,15 +396,15 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int cacheSource, s32 *outValid
 float MsDirTurn(BtlChr *chr, float angle)
 {
     float current, delta;
-    angle = MsNearRag(chr->f150[0], angle);
-    current = chr->f150[0];
+    angle = MsNearRag(chr->direction, angle);
+    current = chr->direction;
     delta = angle - current;
     if (delta >= 0.0) {
-        if (chr->f150[1] < -2.094395160675049 && delta > 2.094395160675049) {
+        if (chr->turnDelta < -2.094395160675049 && delta > 2.094395160675049) {
             angle = current + delta - 6.2831854820251465f;
         }
     } else {
-        if (chr->f150[1] > 2.094395160675049 && delta < -2.094395160675049) {
+        if (chr->turnDelta > 2.094395160675049 && delta < -2.094395160675049) {
             angle = current + delta + 6.2831854820251465f;
         }
     }
@@ -415,7 +415,7 @@ void MsResetDirMove(BtlChr *c)
 {
     c->directionFramesLeft = 0;
     c->directionMode = BTL_DIR_NONE;
-    c->fEC = 0;
+    c->keepTurnSide = 0;
 }
 
 void MsMotionSpeedResetChr(int arg)
@@ -535,13 +535,13 @@ s32 MsSetMotion(s32 id, s32 motion, s32 trackMotion, s32 actionPending, s32 flag
         chr->heightOn = 0;
         chr->waitMotionFlag = 0;
         chr->motionSignalCount = 0;
-        if (chr->fD4 != 0)
+        if (chr->clearMotionSignals != 0)
         {
             chr->motionSignals = -1;
         }
         if (trackMotion != 0)
         {
-            chr->fAB2 = actionPending;
+            chr->actionPending = actionPending;
             chr->motionPlaying = 1;
         }
         if (MsGetRamChrMonster(id) != 0)
@@ -583,7 +583,7 @@ s32 MsSetMotion(s32 id, s32 motion, s32 trackMotion, s32 actionPending, s32 flag
             chr->heightOn = savedHeightOn;
             if (trackMotion != 0)
             {
-                chr->fAB2 = 0;
+                chr->actionPending = 0;
                 MsTerminateMotion(chr);
             }
         }
@@ -702,7 +702,7 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
         MsGetChrTargetInfo(id, BTL_INFO_POSITION, pos, &w, &h);
         if ((1 << id) != c->targets) {
             float cw = MsGetChrWidth(id);
-            float py = pos[1] - h * c->f150[2];
+            float py = pos[1] - h * c->moveHeightScale;
             ret = w + cw + c->targetOffset;
             pos[1] = py;
         } else {
@@ -713,7 +713,7 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
         MsGetChrTargetInfo(id, BTL_INFO_POSITION, pos, &w, &h);
         if ((1 << id) != c->targets) {
             ret = c->targetOffset;
-            pos[1] -= h * c->f150[2];
+            pos[1] -= h * c->moveHeightScale;
         } else {
             ret = 0.0f;
         }
@@ -731,7 +731,7 @@ float MsGetMoveTargetPos(int id, BtlChr *c, int mode, float *pos, int *out_flag)
             MsGetChrTargetInfo(id, BTL_INFO_PREDICTED_POSITION, pos, &w, &h);
             {
                 float cw = MsGetChrWidth(id);
-                float py = pos[1] - h * c->f150[2];
+                float py = pos[1] - h * c->moveHeightScale;
                 ret = w + cw + c->targetOffset;
                 pos[1] = py;
             }
@@ -831,7 +831,7 @@ void MsSetMove(int id, int mode, int targetId, float initialSpeed, int frames, i
     chr->moveFrames = frames;
     chr->targetOffset = targetOffset;
     chr->f14C = offset14C;
-    chr->f150[2] = heightScale;
+    chr->moveHeightScale = heightScale;
     MsGetChrPos(id, pos);
     chr->moveStartPos[0] = pos[0];
     chr->moveStartPos[1] = pos[1];
@@ -901,8 +901,8 @@ void MsMoveSpline(s32 spline, s32 id, s32 frames, float homingRate, s32 turnSign
                 rate = 0.0f;
             }
             chr->homingRate = rate;
-            chr->fEA = turnSign;
-            MsGetChrDir(id, chr->f150);
+            chr->turnSign = turnSign;
+            MsGetChrDir(id, &chr->direction);
         }
     }
 }

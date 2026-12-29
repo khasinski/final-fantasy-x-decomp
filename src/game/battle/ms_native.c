@@ -1416,7 +1416,7 @@ int Native_7000_btlTerminateAction(Actor *ctx)
     u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != BTL_NO_ACTOR) {
-        MsGetChr(id)->fAB2 = 0;
+        MsGetChr(id)->actionPending = 0;
     }
     return 0;
 }

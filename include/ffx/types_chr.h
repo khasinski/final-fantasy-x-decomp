@@ -267,8 +267,8 @@ struct ChrParam {
     s8 isFallback; /* the block of model 1 stands in for a model that is not loaded */
     u8 padF9[3];
     ChrViewerSlot viewer;
-    MotionTblOld1 *p108;
-    MotionTblOld2 *p10C;
+    MotionTblOld1 *oldMotions;
+    MotionTblOld2 *boneRemapTable;
     s16 boneRemapCount;
     u8 pad112[2];
     u32 *boneRemaps; /* addresses of ChrBoneRemap */

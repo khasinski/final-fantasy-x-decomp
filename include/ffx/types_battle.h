@@ -797,7 +797,7 @@ typedef struct BtlChr {
     u8 defensePosOn;
     u8 moveFlag; /* stat_move_flag */
     u8 fD3;
-    u8 fD4;
+    u8 clearMotionSignals;
     u8 moveMode;
     u8 moveTargetId;
     u8 moveTargetPosSet;
@@ -819,9 +819,9 @@ typedef struct BtlChr {
     u8 blockedIdleFrames;
     u8 idleFrames;
     u8 motionSignalCount;
-    u8 fEA;
+    u8 turnSign;
     u8 directionMode;
-    u8 fEC;
+    u8 keepTurnSide;
     u8 directionCached;
     u8 directionFramesLeft;
     u8 directionRampFrames;
@@ -875,7 +875,9 @@ typedef struct BtlChr {
     float pitchAccel;
     float targetOffset;
     float f14C;
-    float f150[3];
+    float direction;
+    float turnDelta;          /* of the last turn, keeps the way round (MsDirTurn) */
+    float moveHeightScale;    /* part of the target's height */
     float targetDirection;
     float distanceMoved;
     float moveDistance;
@@ -986,7 +988,7 @@ typedef struct BtlChr {
     u8 fAAF;
     s8 actionState;
     s8 activeCommandSub;
-    u8 fAB2;
+    u8 actionPending;
     s8 autoInput;
     u8 fAB4;
     s8 scriptBin;

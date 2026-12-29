@@ -605,7 +605,7 @@ void MsEffectEnd(BtlChr *c, s32 target, s32 useEndMotion, s32 normalSpeed) {
     }
     MsEffectReflect(id, c);
     if (c->fD3 == 0) {
-        c->fD4 = 1;
+        c->clearMotionSignals = 1;
     }
     if (c->deferEffectCamera != 0) {
         MsEffectCameraEnd2(id, c);
@@ -863,7 +863,7 @@ int MsEffectResetMotionDisable(BtlChr *c) {
         c->nextMotion = 0xFF;
         c->motionDisabled = 0;
         c->damageFlags &= 0xFD;
-        c->fAB2 = 0;
+        c->actionPending = 0;
         MsTerminateMotion(c);
         return 1;
     }

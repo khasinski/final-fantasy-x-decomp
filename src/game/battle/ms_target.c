@@ -665,7 +665,7 @@ void MsCommandReturnChrStatusAll(s32 reset)
                 chr->footSoundOn = 1;
                 chr->avoidFlag = 0;
                 chr->moveFlag = 0;
-                chr->fD4 = 0;
+                chr->clearMotionSignals = 0;
                 chr->effectMotionSpeedOn = 0;
                 chr->motionSpeedNormalStart = 0;
                 MsSetChrSpecular(id, chr->specular, 0x1E);

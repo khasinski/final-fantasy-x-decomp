@@ -476,7 +476,7 @@ extern s8 g_ChrSysMotionTblIndex[];
 void Ch_SetSysMotion(Chr *chr, int grp, int idx)
 {
     ChrParam *param;
-    MotionTblOld1 *p108;
+    MotionTblOld1 *oldMotions;
     SysMotOldPair *pair;
     u32 *tbl;
     u32 seq;
@@ -511,13 +511,13 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
         idx = 0;
         goto again; /* DEBT(GOTO): distance 55 as a loop */
     } else {
-        p108 = param->p108;
-        if (p108 == 0) {
+        oldMotions = param->oldMotions;
+        if (oldMotions == 0) {
             return;
         }
     old:
-        pair = DISC_PTR(SysMotOldPair, p108->entries[grp].ptr);
-        count = p108->entries[grp].count;
+        pair = DISC_PTR(SysMotOldPair, oldMotions->entries[grp].ptr);
+        count = oldMotions->entries[grp].count;
         for (i = 0; i < count; i++) {
             if (idx == pair[i].id) {
                 Ch_SetSequence(chr, pair[i].seq | ((u32)param->id << 16));
@@ -579,7 +579,7 @@ void Chb_AttachMotionTBL_OLD(ChrParam *blk)
 
     sprintf(buf, g_ChrFmtSysmotTbl, name);
     p1 = Sg_PcRead(buf);
-    blk->p108 = p1;
+    blk->oldMotions = p1;
     if (p1 != 0) {
         diff = DISC_ADDR(p1) - p1->self;
         p1->self = DISC_ADDR(p1);
@@ -591,7 +591,7 @@ void Chb_AttachMotionTBL_OLD(ChrParam *blk)
     }
     sprintf(buf, g_ChrFmtRelationTbl, name);
     p2 = Sg_PcRead(buf);
-    blk->p10C = p2;
+    blk->boneRemapTable = p2;
     if (p2 != 0) {
         diff = DISC_ADDR(p2) - p2->self;
         p2->self = DISC_ADDR(p2);
@@ -1018,10 +1018,10 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                     } while (i < m->boneRemapCount);
                 }
             }
-        } else if (m->p10C != 0) {
-            for (i = 0; i < m->p10C->count; i++) {
-                if (DISC_PTR(ChrBoneRemap, m->p10C->ptrs[i])->group == (s32)grp) {
-                    chr->boneRemap = DISC_PTR(ChrBoneRemap, m->p10C->ptrs[i]);
+        } else if (m->boneRemapTable != 0) {
+            for (i = 0; i < m->boneRemapTable->count; i++) {
+                if (DISC_PTR(ChrBoneRemap, m->boneRemapTable->ptrs[i])->group == (s32)grp) {
+                    chr->boneRemap = DISC_PTR(ChrBoneRemap, m->boneRemapTable->ptrs[i]);
                     break;
                 }
             }

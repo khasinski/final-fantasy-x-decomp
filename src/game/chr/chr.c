@@ -665,8 +665,8 @@ void Ch_BlkDispose(ChrParam *r)
         } else {
             user_free(r->hdr, MEM_OWNER_SUGI);
             user_free(r->textures, MEM_OWNER_SUGI);
-            user_free(r->p10C, MEM_OWNER_SUGI);
-            user_free(r->p108, MEM_OWNER_SUGI);
+            user_free(r->boneRemapTable, MEM_OWNER_SUGI);
+            user_free(r->oldMotions, MEM_OWNER_SUGI);
         }
         if ((r->identity.flagsWord & 3) == 3) {
             user_free(r->tbl6C, MEM_OWNER_SUGI);
