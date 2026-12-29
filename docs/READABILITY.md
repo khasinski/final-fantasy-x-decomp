@@ -433,3 +433,50 @@ Outside these totals, the Save and Load screens now follow the card
 operation names. Inventory limits and table selectors live in
 `inventory_ids.h`. TK startup and menu control use the shared save and
 input fields. The effect and debug units follow the new symbol names.
+
+## Batch 4 · Graphics
+
+From `f9ac12d164`, the 20 highest totals in OP, YI and RC, including
+Args and excluding the Korean pilot unit `op_deferred.c`. The ten
+counters fell from **569 to 339**. Args fell from **473 to 25**.
+All remaining Args hits are fields, 24 uses of the scratch word
+`ScriptSub.a8` and one task frame slot `arg1`. Minutes include local
+checks and overlap across contributors.
+
+| File under src/game | Lines | Offsets | Pointers | func_ | D_ | temp_ | var_ | phi_ | goto | Pins | Barriers | Args | Min | Finding or constraint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| op/op_effect.c | 2056 → 2089 | – | – | 7 → 7 | – | – | – | – | 14 → 14 | 8 → 8 | 5 → 5 | – | 7.5 | Bind handles and list ownership. The free list fill and shared exits depend on register order. |
+| op/op_main.c | 1000 → 1012 | – | – | 21 → 20 | – | – | – | – | 3 → 3 | – | – | – | 7 | Shared viewer program and 64-byte flag bank. First-fit search and cue handling share exits. |
+| op/op_md.c | 2656 → 2642 | 4 → 0 | 1 → 0 | 8 → 7 | – | – | – | – | 55 → 55 | 35 → 35 | 38 → 38 | – | 14 | Typed strip, deferred request and shape depth. Loop alignment and the clip address allocation constrain dispatch. |
+| op/op_ot.c | 564 → 573 | – | 4 → 0 | – | 4 → 4 | – | – | – | – | 5 → 5 | 11 → 11 | 24 → 0 | 6 | VRAM transfer packets and callback phases. Two globals are only cleared. Each tested VRAM barrier changes scheduling when removed. |
+| op/op_scratch.c | 510 → 517 | 2 → 0 | 2 → 0 | 19 → 19 | – | – | – | – | – | 5 → 4 | 3 → 3 | – | 3 | Scratch dump and FIFO slots. Ring indexing needs four bindings. Debug hooks forward into unloaded code. |
+| op/opp_anim.c | 840 → 848 | – | – | – | – | – | – | – | 5 → 5 | 4 → 4 | 6 → 6 | 9 → 7 | 4 | Haze and restart commands. Combining restart conditions reverses the delay slot. Releasing s4 trims 16 frame bytes. |
+| op/opp_model.c | 771 → 783 | – | – | 2 → 2 | – | – | – | – | – | 4 → 4 | 3 → 3 | 45 → 13 | 4 | Draw flags and light rows. Grouping clears changes the counter register. Two empty hooks. |
+| op/opu/opu_battle.c | 2665 → 2730 | – | 3 → 0 | 4 → 4 | – | – | – | – | 7 → 7 | 2 → 1 | 4 → 4 | 8 → 3 | 12.25 | Encounter, shadow and ray packets. Removed JP s3. Preserved the shadow FIX write at +0x34 and the wave opacity register. |
+| op/opu_color.c | 1017 → 1074 | – | – | 2 → 2 | – | – | – | – | 10 → 10 | 4 → 4 | 4 → 4 | 8 → 1 | 8.5 | Shared shade and alpha paths. A zero operand retains the previous light source. |
+| op/opus.c | 1081 → 1117 | – | – | – | – | – | – | – | 14 → 14 | 3 → 3 | 3 → 3 | – | 3.5 | Execution lists, arithmetic and resource keys. Loops change alignment. Scale and flags swap without v0. |
+| rc/bg/rcbgDebug.c | 1363 → 1312 | 14 → 0 | – | 5 → 5 | 2 → 0 | 11 → 0 | – | – | – | 2 → 2 | 2 → 2 | 33 → 0 | 10 | Layer depths, skeleton and texture preview. The rectangle needs both bindings, barriers and 16 bytes of frame padding. |
+| rc/bg/rcbgFP.c | 562 → 555 | – | – | – | – | 3 → 0 | – | – | – | – | – | 23 → 0 | 9 | Sea work and transforms shared with Yanagi. Kept separate frame 75 attachment locals. |
+| rc/bg/rcbgMain.c | 315 → 310 | – | – | – | 26 → 0 | – | – | – | – | – | – | – | 3.5 | Identified 13 map chunk tags from the strings compared by the loader. |
+| rc/rcefBattle.c | 864 → 876 | – | – | – | – | 8 → 0 | – | – | – | – | – | 95 → 1 | 6.5 | Character anchors, cue ownership and movement. Kept the shared frame operand and the unknown argument at +0x14c. |
+| rc/rcefMain.c | 1158 → 1050 | – | 1 → 0 | 1 → 0 | – | 21 → 0 | 12 → 0 | – | – | – | – | 75 → 0 | 10.5 | Fade packets, task flags and object reset. Debug context shares the last overlay header slot at +0x3c. |
+| yi/yiArc.c | 1457 → 1445 | – | – | 2 → 2 | – | 20 → 0 | – | – | 1 → 1 | – | 1 → 1 | 37 → 0 | 10 | Frame and GS transfers. Keep TRXDIR ordering and the two indistinguishable texture page copies. |
+| yi/yiAtelFp.c | 292 → 288 | – | – | – | – | 27 → 0 | – | – | – | – | – | 31 → 0 | 2.5 | Map object passes and script parameters. Bit 0x10 selects the first pass. |
+| yi/yiImage.c | 920 → 940 | 2 → 0 | – | 2 → 2 | 26 → 0 | 6 → 0 | – | – | – | 1 → 1 | – | 8 → 0 | 6 | Identified 13 pixel format strings. TIM2 v1 width requires a0. Empty hooks remain. |
+| yi/yiOmd.c | 1425 → 1501 | 22 → 0 | – | 1 → 1 | – | – | – | – | – | – | 4 → 4 | 44 → 0 | 12 | VIF decoder, packet nodes and bounds. Nested group access changes 42 instructions at initialization. A layout check ties the word view to the shared group. |
+| yi/yiOmdTex.c | 864 → 830 | – | – | – | – | 8 → 0 | – | – | – | – | – | 33 → 0 | 7.5 | Map texture projection uses the shared OMD layouts. The unset sc_bits case is preserved. |
+| Total | 22380 → 22492 | 44 → 0 | 11 → 0 | 74 → 71 | 58 → 4 | 104 → 0 | 12 → 0 | – | 109 → 109 | 73 → 71 | 84 → 84 | 473 → 25 | 147.25 | |
+
+The field at +0x18 in the extended OMD group supplies CLAMP_1. PAL `op_md_spr_init`
+writes register 8 at scratch +0x158 in its return delay slot (0x2b7588).
+The second TEX0 follows that pair. The two development addresses at
+0x06800000 and 0x06c00000 are shared workspaces outside retail RAM.
+The [dispatch comparisons](GOTO_EVIDENCE.md) explain the backward jumps.
+In `op_md_path3_clip`, removing the repeated barriers changes register
+allocation even when the instruction count stays fixed.
+
+One boundary needs separate review. The last 0x60 bytes assigned to
+`g_YiAsciiFont8x16` start at PAL 0x187200, just before `yiHermiteVec4`.
+The 24 instructions evaluate the same Hermite basis for one scalar.
+Each of the ten ELFs has one copy. No direct jump or aligned pointer
+to its entry was found. The font extent and code totals are unchanged.
