@@ -241,7 +241,8 @@ void MsEffectStart(void)
                     MsSetMotion(i, k, 1, 0, 1, 0, 0);
                 }
                 if (c->effectOverlay != 0) {
-                    MsAtelRequestCamera(0, i, c->presentation.camera[0], c->presentation.cameraArg[0], 0, 1, 0, 0);
+                    MsAtelRequestCamera(0, i, c->presentation.camera[BTL_CAMERA_FIRST],
+                                        c->presentation.camera[BTL_CAMERA_FIRST_ARG], 0, 1, 0, 0);
                 }
             }
             break;
@@ -377,7 +378,8 @@ void MsEffectBackToIdle(int id, BtlChr *c) {
     motion = c->presentation.motion[0];
     c->nextMotion = 0xFF;
     MsSetMotion(id, motion, 1, 1, 1, 0, 0);
-    MsAtelRequestMagicCamera(0, id, c->currentCommandId, c->presentation.camera[0], c->presentation.cameraArg[0], 1, 1, 0, 0);
+    MsAtelRequestMagicCamera(0, id, c->currentCommandId, c->presentation.camera[BTL_CAMERA_FIRST],
+                             c->presentation.camera[BTL_CAMERA_FIRST_ARG], 1, 1, 0, 0);
 }
 
 void MsEffectProcess(int mode) {
@@ -492,7 +494,8 @@ void MsEffectCamRegist(BtlChr *o) {
 
 void MsEffectCameraEnd2(int a, BtlChr *c) {
     if (c->effectOverlay != 0) {
-        c->magicCameraState = MsAtelRequestMagicCamera(0, a, c->currentCommandId, c->presentation.camera[1], c->presentation.cameraArg[1], 1, 1, 0, 0);
+        c->magicCameraState = MsAtelRequestMagicCamera(0, a, c->currentCommandId,
+            c->presentation.camera[BTL_CAMERA_SECOND], c->presentation.camera[BTL_CAMERA_SECOND_ARG], 1, 1, 0, 0);
     }
     MsEffectCameraCall(-1, 1);
 }

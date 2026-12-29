@@ -168,13 +168,8 @@ int MsParseCommand(BattleCommand *ent)
     }
     for (i = 0; i < 4; i++) {
         /* The reset also covers the motion padding and both camera arguments. */
-        struct PresentationReset {
-            u8 pad[offsetof(BtlChr, presentation)];
-            u8 motion[4];
-            u16 camera[4];
-        };
-        ((struct PresentationReset *)c)->motion[i] = 0xFF;
-        ((struct PresentationReset *)c)->camera[i] = 0xFFFF;
+        c->presentation.motion[i] = 0xFF;
+        c->presentation.camera[i] = 0xFFFF;
     }
     eff_num = MsGetMagicEffNum(id, cmd_id, cmd);
     MsSetSaveCommandUse(id, cmd_id, 1);
@@ -225,9 +220,9 @@ int MsParseCommand(BattleCommand *ent)
         if (c->flags & 0x10) {
             do_act = 0;
             c->presentation.motion[0] = mot_atk;
-            c->presentation.camera[0] = camera;
+            c->presentation.camera[BTL_CAMERA_FIRST] = camera;
             show_title = 0;
-            c->presentation.cameraArg[0] = cameraArg;
+            c->presentation.camera[BTL_CAMERA_FIRST_ARG] = cameraArg;
             MsSetMotionAttackWait(id);
         } else {
             req_mcam = 1;

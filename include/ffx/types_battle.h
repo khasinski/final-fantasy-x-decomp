@@ -676,12 +676,14 @@ typedef struct BattleChrParams {
     u8 pad3EA[0x2];
 } BattleChrParams;
 
-/* Phases 0 and 1 supply the two motion and camera requests for an action. */
+/* MsParseCommand clears both arrays in a single four-step loop. The
+ * first two camera slots hold request IDs, the last two their arguments. */
+enum BattleCameraSlot {
+    BTL_CAMERA_FIRST, BTL_CAMERA_SECOND, BTL_CAMERA_FIRST_ARG, BTL_CAMERA_SECOND_ARG
+};
 typedef struct BattleActionPresentation {
-    u8 motion[2];
-    u8 pad02[2];
-    u16 camera[2];
-    u16 cameraArg[2];
+    u8 motion[4]; /* two phases followed by two padding bytes, reset together */
+    u16 camera[4];
 } BattleActionPresentation;
 
 typedef struct BattleScreenPoint {
