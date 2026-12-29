@@ -774,7 +774,7 @@ typedef struct MotBlendRule {
 enum { MOTION_WILDCARD = 0xFFFF };
 
 /* Dump the motion table. JP retains the traversal without the print calls. */
-void func_001E1C68(BtlChr *chr, int id) {
+void MsMotBinPrint(BtlChr *chr, int id) {
 #if defined(FFX_TARGET_JP) || defined(FFX_TARGET_SEP28)
     int count;
     u8 *base;

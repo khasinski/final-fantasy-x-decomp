@@ -8504,7 +8504,7 @@
       "start": "0x1e0880",
       "size": "0xc"
     },
-    "func_001E1C68": {
+    "MsMotBinPrint": {
       "unit": "game/battle/ms_motion_event",
       "start": "0x1e0b50",
       "size": "0x8"

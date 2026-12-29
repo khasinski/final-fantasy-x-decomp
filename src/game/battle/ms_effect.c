@@ -287,7 +287,7 @@ void MsEffectStart(void)
                 MsMagicEffectEnd(i);
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsEffectOverlayInitFmt, eff_id, fx, fx->start, c->magicCameraState);
-                func_001E4F50(eff_id);
+                MsDebugPrintTargets(eff_id);
 #elif defined(FFX_TARGET_JP)
                 func_20B8E0(eff_id);
 #endif

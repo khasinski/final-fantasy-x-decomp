@@ -124,7 +124,7 @@ int MsGetBtlGilAmount(int unused)
 }
 
 /* Target list diagnostic. JP retains the traversal with the prints stripped. */
-void func_001E4F50(int id) {
+void MsDebugPrintTargets(int id) {
 #if defined(FFX_TARGET_JP) || defined(FFX_TARGET_SEP28)
     if (g_FFXPcFlag == 1) {
         int count;
