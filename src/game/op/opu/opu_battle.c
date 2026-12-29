@@ -5,7 +5,12 @@
  * encounter code draws a grid of one model, models that fly off, a lit surface and rays from the screen center. */
 #include "common.h"
 #include "ffx/op_debug.h"
+#include "ffx/battle_ids.h"
+#include "ffx/effect_overlay.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_values.h"
 #include "ffx/gs_regs.h"
+#include "../op_bind.h"
 #include "ffx/oef2_sound.h"
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
@@ -39,6 +44,22 @@ int Ch_ModelCalcSizeEffectPacket(Chr *chr, int i);
 OpCharacterStatus *opus_mimic_check(Chr *chr);
 int opus_mdc_size_get_mimic(int mode, int flag);
 
+enum {
+    MDC_WITH_NORMAL_INDEX = 2,
+    MDC_ENTRY_VISIBLE = 1,
+    MDC_BREAK_LIMIT = 0x1000,
+    MDC_BREAK_FADE_TICKS = 16,
+    MDC_BREAK_PRIM = GS_PRIM_TRIANGLE | GS_PRIM_GOURAUD | GS_PRIM_TEXTURED | GS_PRIM_BLEND
+};
+
+/* The map test writes its draw packet above the relocatable model copies. */
+enum {
+    OP_MAP_TEST_MODEL = 0x06800000,
+    OP_MAP_TEST_PACKET = 0x01F00000,
+    OP_ENCOUNTER_WORK = 0x01F80000,
+    OP_MIMIC_BUFFER = 0x01E80000
+};
+
 /* Bytes that op_mdc_all_make_main needs. Mode 2 adds room for the normal index of op_md_vn_index. */
 int op_mdc_size_get_main(Chr *chr, int mode, int skipHidden, int check_mimic)
 {
@@ -60,15 +81,15 @@ int op_mdc_size_get_main(Chr *chr, int mode, int skipHidden, int check_mimic)
             if (Ch_ModelGetHide(chr, i) == 0 || skipHidden == 0) {
                 size = (Ch_ModelCalcSizeEffectPacket(chr, i) + 0xF) & 0xFFFFFF0;
                 extra = 0;
-                if (mode == 2) {
-                    extra = (size / 0x1C * 3) << 2;
+                if (mode == MDC_WITH_NORMAL_INDEX) {
+                    extra = (size / sizeof(MdcTriangle) * 3) << 2;
                     extra = (extra + 0xF) & 0xFFFFFF0;
                 }
                 total = total + size + extra;
             }
         }
-        bytes = total + 0x10;
-        return bytes + modelCount * 16;
+        bytes = total + sizeof(MdcHdr);
+        return bytes + modelCount * sizeof(MdcModelEntry);
     } else {
         return opus_mdc_size_get_mimic(mode, skipHidden);
     }
@@ -110,7 +131,7 @@ void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 skipHidden, s32 
                     continue;
                 }
             } else {
-                entry->flags |= 1;
+                entry->flags |= MDC_ENTRY_VISIBLE;
             }
             entry->pkt = dst;
             entry->mat = Ch_ModelGetBaseMatrix(chr, i, 0);
@@ -118,7 +139,7 @@ void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 skipHidden, s32 
             size = Ch_ModelCalcSizeEffectPacket(chr, i);
             Ch_ModelCreateEffectPacket(chr, i, (sptr)dst);
             next = dst + ((size + 0xF) & 0xFFFFFF0);
-            if (mode == 2) {
+            if (mode == MDC_WITH_NORMAL_INDEX) {
                 next = (void *)op_md_vn_index((OmdH *)dst, (MdcNormalIndex *)next, work);
             }
             dst = next;
@@ -160,21 +181,21 @@ void opus_mdc_free(Oef2Hdr *resource, Chr *chr, void *heap)
         return;
     }
     status = &owu_chr_status[index];
-    if ((sptr)heap <= 0x1AFFFFF) {
-        slot = status->mdcSlot[0];
-        status->mdcSlot[0] = 0xFF;
+    if ((sptr)heap < BATTLE_EFFECT_OVERLAY_ADDR) {
+        slot = status->mdcSlot[OP_POOL_RESIDENT];
+        status->mdcSlot[OP_POOL_RESIDENT] = OP_NO_RESOURCE;
     } else {
-        slot = status->mdcSlot[1];
-        status->mdcSlot[1] = 0xFF;
+        slot = status->mdcSlot[OP_POOL_OVERLAY];
+        status->mdcSlot[OP_POOL_OVERLAY] = OP_NO_RESOURCE;
     }
     Ch_TextureSetImageBase(chr, -1, -1);
     Ch_TextureSetClutBase(chr, -1, -1);
-    if (slot != 0xFF) {
-        void *model = op_oef2_a_get(resource, 4, slot);
+    if (slot != OP_NO_RESOURCE) {
+        void *model = op_oef2_a_get(resource, OEF2_TABLE_MODELS, slot);
 
         if (model != 0) {
             op_free(heap, model);
-            op_oef2_a_set(resource, 4, slot, 0);
+            op_oef2_a_set(resource, OEF2_TABLE_MODELS, slot, 0);
         }
     }
 }
@@ -206,7 +227,7 @@ void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
 {
     MdcTransferCue *cue;
 
-    if ((sptr)model > 0x1EFFFFF) {
+    if ((sptr)model >= OP_MAP_TEST_PACKET) {
         return;
     }
     cue = opFindTransferCue(chr);
@@ -282,7 +303,7 @@ extern char g_OpusMotionSetNoHandleMsg[];
 int opus_motion_set(int character, int motion, int isSequence)
 {
     int frames HOST_ONLY(= 0);
-    Chr *chr = owu_chr_hd[character];
+    Chr *chr = (Chr *)owu_chr_hd[character];
 
     if (MsBattleChrStart() != 0) {
         if (isSequence != 0) {
@@ -291,7 +312,7 @@ int opus_motion_set(int character, int motion, int isSequence)
         if (character < OP_BATTLE_HANDLES) {
             OpDebugPrintf(g_OpusMotionSetBattleFmt, character, motion);
             frames = MsEffectSetMotion(character, motion);
-            goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto out; /* DEBT(GOTO): an early return bypasses the common move from s4. */
         } else if (chr != 0) {
             OpDebugPrintf(g_OpusMotionSetExMotionFmt, chr, motion);
             Ch_ResetMotion(chr);
@@ -306,7 +327,7 @@ int opus_motion_set(int character, int motion, int isSequence)
             Ch_ResetMotion(chr);
             Ch_SetSequence(chr, motion);
             frames = Ch_GetSeqFrame(chr);
-            goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
+            goto out; /* DEBT(GOTO): falling through repeats the null check after Ch_SetSequence. */
         }
     }
     if (chr != 0) {
@@ -322,7 +343,7 @@ out:
  * The Japanese assembler leaves a nop after jal. Later builds schedule the int-to-float conversions there. */
 void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *work, MdcBreakParams *params, void *placement, u_long128 *center, float ground)
 {
-    u8 matrix[0x40];
+    MatrixRows matrix;
     MdcBreakPiece *piece;
     MdcModelEntry *entry;
     int i;
@@ -338,7 +359,7 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *work, MdcBreakParam
     for (i = 0; i < mdc->count; i++, entry++) {
         OmdH *model;
         s32 offset;
-        u8 *vertices;
+        Vec4 *vertices;
         MdcTriangleGroup *group;
         MdcTriangle *triangle;
 
@@ -346,7 +367,8 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *work, MdcBreakParam
         OPU_BREAK_SET_MATRIX(matrix);
         model = mdcModel(entry);
         offset = model->va;
-        vertices = (u8 *)(sptr)offset + (sptr)model;
+        /* DEBT(CAST): address arithmetic puts the relative offset first in addu. */
+        vertices = (Vec4 *)((sptr)offset + (sptr)model);
         for (group = mdcTriangleGroups(model); group->type != -1; group = (MdcTriangleGroup *)triangle) {
             int added;
             int total;
@@ -358,7 +380,7 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *work, MdcBreakParam
             added = group->count;
             total = work->count + added;
             triangle = group->triangles;
-            if (total >= 0x1000) {
+            if (total >= MDC_BREAK_LIMIT) {
                 triangle += added;
             } else {
                 work->count = total;
@@ -371,22 +393,22 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *work, MdcBreakParam
                         float x1, y1, z1;
                         float x2, y2, z2;
                         float cx, cy, cz;
-                        float *vertex;
+                        Vec4 *vertex;
                         int i0 = triangle->vertex[0];
                         int i1 = triangle->vertex[1];
                         int i2 = triangle->vertex[2];
-                        vertex = (float *)(vertices + i0 * 16);
-                        x0 = vertex[0];
-                        y0 = vertex[1];
-                        z0 = vertex[2];
-                        vertex = (float *)(vertices + i1 * 16);
-                        x1 = vertex[0];
-                        y1 = vertex[1];
-                        z1 = vertex[2];
-                        vertex = (float *)(vertices + i2 * 16);
-                        x2 = vertex[0];
-                        y2 = vertex[1];
-                        z2 = vertex[2];
+                        vertex = &vertices[i0];
+                        x0 = vertex->x;
+                        y0 = vertex->y;
+                        z0 = vertex->z;
+                        vertex = &vertices[i1];
+                        x1 = vertex->x;
+                        y1 = vertex->y;
+                        z1 = vertex->z;
+                        vertex = &vertices[i2];
+                        x2 = vertex->x;
+                        y2 = vertex->y;
+                        z2 = vertex->z;
                         cx = (x0 + x1 + x2) / 3.0f;
                         cy = (y0 + y1 + y2) / 3.0f;
                         cz = (z0 + z1 + z2) / 3.0f;
@@ -417,7 +439,7 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *work, MdcBreakParam
                     piece->spin[0] = op_random(params->spinRange[0]);
                     piece->spin[1] = op_random(params->spinRange[1]);
                     piece->spin[2] = op_random(params->spinRange[2]);
-                    piece->framesLeft = params->lifetime + op_irandom_p(params->lifetimeRange) + 0x10;
+                    piece->framesLeft = params->lifetime + op_irandom_p(params->lifetimeRange) + MDC_BREAK_FADE_TICKS;
                     piece->tex0[0] = group->tex0[0];
                     piece->tex0[1] = group->tex0[1];
                     piece->color = group->color;
@@ -456,7 +478,7 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
             e->distance += e->radialSpeed;
             e->verticalOffset += e->verticalSpeed;
             OPU_BREAK_SPIN(e);
-            __asm__("" : : "r"(0), "r"(0)); /* DEBT(ORDER): the original loads 0 into $a0 in front of the loop and never reads it; two uses in the loop give that */
+            __asm__("" : : "r"(0), "r"(0)); /* DEBT(ORDER): keep a0 at zero and the fade limit in a1. */
             frames = e->framesLeft - 1;
             if (frames <= 0) {
                 frames = 0;
@@ -479,10 +501,10 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
         GsEnvPacket *env = &g_GsEnvInitPacket;
         Vec4 *unitMtx = ctx->identity;
 
-        spr->setup.dma[0] = 0x70000005ULL;
-        spr->setup.gif[0] = 0x402DC00000008001ULL;
-        spr->setup.gif[1] = 0x0EEEEEEEULL;
-        spr->setup.alpha.value = 0x44;
+        spr->setup.dma[0] = DMA_TAG_END(5);
+        spr->setup.gif[0] = SCE_GIF_SET_TAG(1, 1, 1, MDC_BREAK_PRIM, 0, 4);
+        spr->setup.gif[1] = GIF_REGS_AD(7);
+        spr->setup.alpha.value = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
         spr->setup.alpha.high = 0;
         spr->setup.alpha.reg = GS_REG_ALPHA_1;
         spr->setup.test = gsEnvQuad(&env->test);
@@ -494,10 +516,10 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
         sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(packet));
         sceGsSyncPath(0, 0);
 
-        spr->pieceTag.ul64[0] = 0xA02DC00000008001ULL;
-        spr->pieceTag.ul64[1] = 0x0000412412412EULL;
+        spr->pieceTag.ul64[0] = SCE_GIF_SET_TAG(1, 1, 1, MDC_BREAK_PRIM, 0, 10);
+        spr->pieceTag.ul64[1] = GIF_REG_AD | (GIF_REGS_TRIANGLE(GIF_REG_ST, GIF_REG_RGBAQ, GIF_REG_XYZF2) << 4);
         op_mul_m(ctx->viewLocal, camera, local);
-        op_unit_m(unitMtx);
+        op_unit_m(&unitMtx->x);
 
         OP_MDC_BREAK_INIT_VU0(&g_OpClipBounds, ctx);
         packet = &spr->buffers[0][2];
@@ -524,15 +546,21 @@ void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, v
 }
 
 void opus_mdc_rec_init(OpWeaponTrail *trail, int history, int subdivisions, int segments);
-int MsDetachWeapon(int a, int b);
+int MsDetachWeapon(int character, int mode);
 
 /* The second bone matrix spans the regular modelMatrix and drawMatrix scratch slots. */
 typedef struct {
-    float root[4][4];
-    float first[4][4];
+    MatrixRows root;
+    MatrixRows first;
     float reserved80[2][4];
-    float second[4][4];
+    MatrixRows second;
 } OpTrailTransforms;
+
+enum {
+    TRAIL_HISTORY = 8,
+    TRAIL_SUBDIVISIONS = 16,
+    TRAIL_REBASE_SAMPLE = 0x1000
+};
 
 /* 0: start a trail between two bones, 1: add the points of now, of the weapon if the character id is below 0x14.
  * 2: op_et_weapon_afterimage, 3: fade it. 4 / 5: MsDetachWeapon 0 / 1, characters below 8 only. 6 / 7: MsSetChrShadow 2 / 0. */
@@ -540,7 +568,7 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
-    switch (((s16)th->flags & 0xF000) >> 12) {
+    switch (((s16)th->flags & OPUS_MODE_MASK) >> 12) {
     case 0: {
         u16 count = (int)sub->params[1].xyz[0];
         int size;
@@ -548,23 +576,23 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
 
         sub->drawSelector = pc[1];
         sub->data.shadow.count = count;
-        size = (count * 16 * sizeof(OpTrailPair)) | (sizeof(OpWeaponTrail) + 8 * sizeof(OpTrailPair));
+        size = (count * TRAIL_SUBDIVISIONS * sizeof(OpTrailPair)) | (sizeof(OpWeaponTrail) + TRAIL_HISTORY * sizeof(OpTrailPair));
         sub->data.shadow.firstBone = pc[2];
         sub->data.shadow.secondBone = pc[3];
         pc += 4;
         trail = op_malloc(th->pool.heap, size);
         sub->work.trail = trail;
-        opus_mdc_rec_init(trail, 8, 16, sub->data.shadow.count);
+        opus_mdc_rec_init(trail, TRAIL_HISTORY, TRAIL_SUBDIVISIONS, sub->data.shadow.count);
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
     }
     case 1: {
         if (th->updatesPaused == 0) {
             Chr *chr;
-            if (sub->characterId < 0x14) {
+            if (sub->characterId < BTL_MON_TOP) {
                 chr = MsGetWeaponHandle(sub->characterId, 0);
             } else {
-                chr = owu_chr_hd[sub->characterId];
+                chr = (Chr *)owu_chr_hd[sub->characterId];
             }
             if (chr != 0) {
                 OpTrailTransforms *matrices = (OpTrailTransforms *)th;
@@ -581,13 +609,13 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
     }
     case 2: {
         OpusPool *pool;
-        int afterimage = op_et_weapon_afterimage(owu_chr_hd[sub->characterId], 0, 0, 0, 0, 0, 0);
+        int afterimage = op_et_weapon_afterimage((Chr *)owu_chr_hd[sub->characterId], 0, 0, 0, 0, 0, 0);
         pool = &th->pool;
         {
             int *afterimageId = &sub->a8.afterimageId;
             *afterimageId = afterimage;
         }
-        if (pool->slots.owner == g_OpusPools[0]) {
+        if (pool->slots.owner == g_OpusPools[OP_POOL_RESIDENT]) {
             pool->cur_used++;
             if (pool->slots.max_used < pool->cur_used) {
                 pool->slots.max_used = pool->cur_used;
@@ -601,20 +629,20 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 4:
-        if (sub->characterId < 8) {
+        if (sub->characterId < BTL_VALEFOR) {
             MsDetachWeapon(sub->characterId, 0);
         }
         pc += 1;
         break;
     case 5:
-        if (sub->characterId < 8) {
+        if (sub->characterId < BTL_VALEFOR) {
             MsDetachWeapon(sub->characterId, 1);
         }
         pc += 1;
         break;
     case 6: {
         int flag = 2;
-        goto set_shadow; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto set_shadow; /* DEBT(GOTO): the jump table loads the argument before the shared call. */
     case 7:
         flag = 0;
     set_shadow:
@@ -733,7 +761,7 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
         op_spr_free(size);
     }
     trail->sampleCount++;
-    if (trail->sampleCount >= 0x1000) {
+    if (trail->sampleCount >= TRAIL_REBASE_SAMPLE) {
         trail->sampleCount = trail->historyCapacity + trail->sampleCount % trail->historyCapacity;
     }
 }
@@ -741,20 +769,27 @@ void op_2point_shadow(OpWeaponTrail *trail, void *first, void *second)
 
 void op_rtp_w1(void *dst, void *mat, void *src);
 void op_packet_add_ot_model(void *pkt, s32 qwc, s32 pri, s32 flag);
-extern float g_OpCameraMatrix[4][4];
-extern float g_OpScreenMatrix[4][4];
+extern MatrixRows g_OpCameraMatrix;
+extern MatrixRows g_OpScreenMatrix;
+
+enum {
+    TRAIL_PRIM = GS_PRIM_TRIANGLE_STRIP | GS_PRIM_GOURAUD | GS_PRIM_BLEND,
+    TRAIL_CLIP_MIN = 0x5000,
+    TRAIL_CLIP_SPAN = 0x6000,
+    TRAIL_ADC = 0x8000, /* skip the drawing kick across a break in the strip */
+    TRAIL_PRIORITY = 0x3FF
+};
 
 typedef struct {
-    u64 q0;
-    u64 q8;
-    u64 q10;
-    u64 q18;
-    s16 h20;
-    s16 h22;
-    u32 w24;
-    u64 q28;
-    u64 q30;
-    u64 q38;
+    u64 ot[2];
+    u64 setupTag;
+    u64 setupRegs;
+    s16 alphaMode;
+    s16 pad22;
+    u32 alphaFix;
+    u64 alphaReg;
+    u64 drawTag;
+    u64 drawRegs;
 } Shadow2PHdr;
 
 typedef struct {
@@ -764,10 +799,10 @@ typedef struct {
     u32 xyz1[4];
 } Shadow2PPair;
 
-u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastColor, u32 firstColor, s16 alpha_mode)
+/* Fade the second edge along the ribbon. The first is fully transparent. */
+u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt, u32 lastColor, u32 firstColor, s16 alphaMode)
 {
-    float mat[4][4];
-    u8 *pkt = pkt_arg;
+    MatrixRows mat;
     s32 i;
     s32 r, g, a;
     s32 dr, dg, db, da;
@@ -821,29 +856,31 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastCo
 
     {
         Shadow2PHdr *hdr;
-        s16 *half; /* the packet as halfwords */
-        u64 tag = (s64)((count * 2) | 0x8000) | 0x2026400000000000ULL;
+        s16 *half; /* DEBT(CAST): halfword aliases order the two alpha writes after the setup tag. */
+        u64 tag = (s64)((count * 2) | GIF_TAG_EOP) | SCE_GIF_SET_TAG(0, 0, 1, TRAIL_PRIM, 0, 2);
         cur = pkt;
         hdr = (Shadow2PHdr *)cur;
         half = (s16 *)cur;
-        hdr->q10 = 0x1000000000000001ULL;
-        hdr->q18 = 0xE;
-        half[0x10] = alpha_mode;
-        half[0x1A] = alpha_mode >> 8; /* game bug: FIX of ALPHA_1 is halfword 0x12; the tag below overwrites this one */
-        hdr->q28 = GS_REG_ALPHA_1;
-        hdr->q30 = tag;
-        hdr->q38 = 0x41;
+        hdr->setupTag = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
+        hdr->setupRegs = GIF_REG_AD;
+        half[offsetof(Shadow2PHdr, alphaMode) / sizeof(*half)] = alphaMode;
+        /* Game bug: the FIX write lands at +0x34 instead of +0x24.
+         * The next GIF tag overwrites it before the GS sees it. */
+        half[offsetof(Shadow2PHdr, drawTag) / sizeof(*half) + 2] = alphaMode >> 8;
+        hdr->alphaReg = GS_REG_ALPHA_1;
+        hdr->drawTag = tag;
+        hdr->drawRegs = GIF_REGS2(GIF_REG_RGBAQ, GIF_REG_XYZF2);
     }
-    op_unit_m(mat);
-    cur += 0x40;
+    op_unit_m(mat[0]);
+    cur += sizeof(Shadow2PHdr);
     sceVu0MulMatrix(mat, g_OpCameraMatrix, mat);
     sceVu0MulMatrix(mat, g_OpScreenMatrix, mat);
 
     prev_ok = 0;
     capacity = (s16)trail->subdivisions * (s16)trail->segmentCapacity;
-    for (i = 0; i < count; i++, cur += 0x40, idx++) {
+    for (i = 0; i < count; i++, cur += sizeof(Shadow2PPair), idx++) {
         Shadow2PPair *pair = (Shadow2PPair *)cur;
-        u8 *vertex = (u8 *)&trail->pairs[idx % capacity];
+        OpTrailPair *vertex = &trail->pairs[idx % capacity];
         u32 *xyz;
 
         pair->rgba0[0] = 0;
@@ -861,36 +898,38 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *pkt_arg, u32 lastCo
         b -= db;
         a -= da;
 
-        op_rtp_w1(pair->xyz0, mat, vertex);
+        op_rtp_w1(pair->xyz0, mat, vertex->first);
         xyz = pair->xyz0;
-        if ((s32)xyz[3] >= 2 && (x = xyz[0], y = xyz[1], x - 0x5000 <= 0x6000 && y - 0x5000 <= 0x6000)) {
+        if ((s32)xyz[3] >= 2 && (x = xyz[0], y = xyz[1],
+            x - TRAIL_CLIP_MIN <= TRAIL_CLIP_SPAN && y - TRAIL_CLIP_MIN <= TRAIL_CLIP_SPAN)) {
             if (prev_ok != 0) {
                 xyz[3] = 0;
             } else {
-                xyz[3] = 0x8000;
+                xyz[3] = TRAIL_ADC;
             }
             prev_ok = 1;
         } else {
             prev_ok = 0;
-            xyz[3] = 0x8000;
+            xyz[3] = TRAIL_ADC;
         }
 
-        op_rtp_w1(pair->xyz1, mat, vertex + 0x10);
+        op_rtp_w1(pair->xyz1, mat, vertex->second);
         xyz = pair->xyz1;
-        if ((s32)xyz[3] >= 2 && (x = xyz[0], y = xyz[1], x - 0x5000 <= 0x6000 && y - 0x5000 <= 0x6000)) {
+        if ((s32)xyz[3] >= 2 && (x = xyz[0], y = xyz[1],
+            x - TRAIL_CLIP_MIN <= TRAIL_CLIP_SPAN && y - TRAIL_CLIP_MIN <= TRAIL_CLIP_SPAN)) {
             if (prev_ok != 0) {
                 xyz[3] = 0;
             } else {
-                xyz[3] = 0x8000;
+                xyz[3] = TRAIL_ADC;
             }
             prev_ok = 1;
         } else {
             prev_ok = 0;
-            xyz[3] = 0x8000;
+            xyz[3] = TRAIL_ADC;
         }
     }
 
-    op_packet_add_ot_model(pkt, (cur - pkt) / 16, 0x3FF, 0);
+    op_packet_add_ot_model(pkt, (cur - pkt) / (s32)sizeof(Qword), TRAIL_PRIORITY, 0);
     g_OpDrawStats.submittedQuads += count;
     g_OpDrawStats.drawnQuads += count;
     return cur;
@@ -917,6 +956,13 @@ typedef struct {
     s16 effect;
 } OpuVibrationCommand;
 
+enum {
+    OPU_SE_SHARED = 0x800,
+    OPU_SE_SHARED_MASK = 8,
+    OPU_SE_CUE_LIMIT = 1000,
+    OPU_VIBRATION_SLOT = 7
+};
+
 /* Sound. 0: play. 0x1000: op_oef2_sound_cue_multi, 0x2000: free, 0x3000: wait for op_oef2_sound_cue_check
  * (0x800: mask 8 instead of the bit of the effect file). 0x4000: play at the unit, 0x5000: move there. 0x6000: stream.
  * 0x7000 / 0x8000: steps of the character on / off, 0x9000 / 0xA000: of all battle characters.
@@ -928,11 +974,11 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
     OpuSoundCommand *cmd = (OpuSoundCommand *)pc;
     u16 cue = cmd->first.cue;
     Oef2Hdr *resource = th->pool.resources[resourceIndex].effect;
-    int mask = 8;
+    int mask = OPU_SE_SHARED_MASK;
     int i;
 
-    if (!(th->flags & 0x800)) {
-        mask = 0x10000;
+    if (!(th->flags & OPU_SE_SHARED)) {
+        mask = OEF2_RESOURCE_MASK_FIRST;
         if (resourceIndex != 0) {
             i = resourceIndex;
             do {
@@ -942,13 +988,13 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
         }
     }
 
-    switch (th->flags & 0xF000) {
+    switch (th->flags & OPUS_MODE_MASK) {
         case 0x0000:
             pc += 2;
-            op_oef2_se_on(op_oef2_a_get(resource, 6, cue), 0x40, 0x100);
+            op_oef2_se_on(op_oef2_a_get(resource, OEF2_TABLE_SOUNDS, cue), CUE_PAN_CENTER, CUE_VOLUME_UNITY);
             break;
         case 0x1000:
-            op_oef2_sound_cue_multi(resource, 0, 0x3E8, mask);
+            op_oef2_sound_cue_multi(resource, 0, OPU_SE_CUE_LIMIT, mask);
             pc += 1;
             break;
         case 0x2000:
@@ -964,14 +1010,14 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
             break;
         case 0x4000:
             pc = (u16 *)(cmd + 1);
-            op_oef2_se_3d_on(op_oef2_a_get(resource, 6, cue), sub->pos, 0x100);
+            op_oef2_se_3d_on(op_oef2_a_get(resource, OEF2_TABLE_SOUNDS, cue), sub->pos, CUE_VOLUME_UNITY);
             break;
         case 0x5000:
             pc = (u16 *)(cmd + 1);
-            op_oef2_se_3d_move(op_oef2_a_get(resource, 6, cue), sub->pos, 0x100);
+            op_oef2_se_3d_move(op_oef2_a_get(resource, OEF2_TABLE_SOUNDS, cue), sub->pos, CUE_VOLUME_UNITY);
             break;
         case 0x6000:
-            op_oef2_stream_cue(op_oef2_a_get(resource, 6, cue), cmd->second.streamChannel, mask);
+            op_oef2_stream_cue(op_oef2_a_get(resource, OEF2_TABLE_SOUNDS, cue), cmd->second.streamChannel, mask);
             pc = (u16 *)(cmd + 1);
             break;
         case 0x7000:
@@ -999,7 +1045,7 @@ u16 *opu_se(ScriptThread *th, u16 *pc)
             pc += 1;
             break;
         case 0xB000:
-            op_oef2_se_fade_out(op_oef2_a_get(resource, 6, cue), cmd->second.fadeDuration);
+            op_oef2_se_fade_out(op_oef2_a_get(resource, OEF2_TABLE_SOUNDS, cue), cmd->second.fadeDuration);
             pc = (u16 *)(cmd + 1);
             break;
         case 0xC000:
@@ -1019,28 +1065,39 @@ u16 *opu_vibration(ScriptThread *th, u16 *pc)
     OpuVibrationCommand *cmd = (OpuVibrationCommand *)pc;
     AtelRumbleBank *bank;
 
-    if (((s16)th->flags & 0xF000) == 0) {
-        bank = op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, 5, cmd->bankIndex);
-        TkStopVibrate(7);
-        TkSetVibrateStream(7, cmd->effect, bank);
+    /* DEBT(CAST): these handlers load the flags with lh rather than lhu. */
+    if (((s16)th->flags & OPUS_MODE_MASK) == 0) {
+        bank = op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, OEF2_TABLE_VIBRATIONS, cmd->bankIndex);
+        TkStopVibrate(OPU_VIBRATION_SLOT);
+        TkSetVibrateStream(OPU_VIBRATION_SLOT, cmd->effect, bank);
         pc = (u16 *)(cmd + 1);
     }
     return pc;
 }
 
+enum {
+    OPU_OVERLAY_DRAW = 11,
+    OPU_MIMIC_DRAW = 0x12,
+    OPU_GENKO_MAX = 250,
+    OPU_GENKO_THRESHOLD = 10,
+    OPU_WEAPON_LEVEL_THRESHOLD = 0x21,
+    OPU_GROUND_COUNT = 10
+};
+
+/* Save the argument and callback target for the overlay draw pass. */
 u16 *opu_et_ovl(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     u16 *target = opusJumpAt(pc, 2);
     s16 operand = pc[1];
 
-    switch ((s16)th->flags & 0xF000) {
+    switch ((s16)th->flags & OPUS_MODE_MASK) {
     case 0:
         break;
     case 0x1000:
         sub->a8.h = operand;
         sub->pAC = target;
-        sub->drawSelector = 11;
+        sub->drawSelector = OPU_OVERLAY_DRAW;
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
     }
@@ -1056,15 +1113,15 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
     OpusPool *pool = &th->pool;
     ScriptSub *sub = th->sub;
     u8 character = sub->characterId;
-    Chr *chr = owu_chr_hd[character];
+    Chr *chr = (Chr *)owu_chr_hd[character];
     int index; /* of the weapon or of the character status */
     int mask;
 
     switch ((s16)(pc[1] - 1)) {
     case 0:
         pool->genkoCounter++;
-        if (pool->genkoCounter >= 0xFA) {
-            pool->genkoCounter = 0xFA;
+        if (pool->genkoCounter >= OPU_GENKO_MAX) {
+            pool->genkoCounter = OPU_GENKO_MAX;
         }
         pc += 2;
         break;
@@ -1075,7 +1132,7 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 2:
-        if (pool->genkoCounter >= 10) {
+        if (pool->genkoCounter >= OPU_GENKO_THRESHOLD) {
             pc = opusJumpAt(pc, 2);
         } else {
             pc += 3;
@@ -1116,19 +1173,19 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 11:
-        sub->flags.drawOffMask = 0x7F;
+        sub->flags.drawOffMask = OP_HIDE_MASK;
         pc += 2;
         break;
     case 12: {
         HandlePool *handles;
         index = opus_get_weapon_index_by_chrid(character);
         handles = &g_OpusHandlePool;
-        /* reused: here the effect file of the weapon, only compared with 0 */
+        /* DEBT(CAST): the null test reuses the saved character register (s1). */
         chr = (Chr *)handles->weapon[index];
         if (chr == 0) {
             pc += 3;
         } else {
-            if (handles->weaponLevel[index] >= 0x21) {
+            if (handles->weaponLevel[index] >= OPU_WEAPON_LEVEL_THRESHOLD) {
                 pc = opusJumpAt(pc, 2);
             } else {
                 pc += 3;
@@ -1137,19 +1194,19 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         break;
     }
     case 13:
-        mask = 0x100;
+        mask = OP_BIND2_WALK_OFF;
         goto check_status; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 14:
-        mask = 0x200;
+        mask = OP_BIND2_BREATH_OFF;
         goto check_status; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 15:
-        mask = 0x2000;
+        mask = OP_BIND2_WATER_BIT13;
         goto check_status; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 16:
-        mask = 0x1000;
+        mask = OP_BIND2_WATER_BIT12;
         goto check_status; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 17:
-        mask = 0x800;
+        mask = OP_BIND2_FIELD_MODE;
 check_status:
         if (Ch_GetHide(chr) != 0) {
             pc = opusJumpAt(pc, 2);
@@ -1159,7 +1216,7 @@ check_status:
                 pc = opusJumpAt(pc, 2);
             } else {
                 OpCharacterStatus *status = &owu_chr_status[index];
-                mask |= 0x4020;
+                mask |= OP_BIND2_TEST_MASK;
                 if ((mask & (status->flags | g_OpEtBindDefaultFlags)) != 0) {
                     pc = opusJumpAt(pc, 2);
                 } else {
@@ -1169,14 +1226,14 @@ check_status:
         }
         break;
     case 18:
-        if (g_OpuEtCondFlags & 1) {
+        if (g_OpuEtCondFlags & OP_SWORD_ATTRIBUTE_ORIGIN_OFF) {
             pc = opusJumpAt(pc, 2);
         } else {
             pc += 3;
         }
         break;
     case 19:
-        if (g_OpuEtCondFlags & 2) {
+        if (g_OpuEtCondFlags & OP_NOTICE3_ORIGIN_OFF) {
             pc = opusJumpAt(pc, 2);
         } else {
             pc += 3;
@@ -1189,18 +1246,18 @@ check_status:
 /* Jumps through a table with an entry for each kind of ground under the character */
 u16 *opu_bind2(ScriptThread *th, u16 *pc)
 {
-    Chr *chr = owu_chr_hd[th->sub->characterId];
+    Chr *chr = (Chr *)owu_chr_hd[th->sub->characterId];
     int ground;
     u16 *entry;
 
-    if (((s16)th->flags & 0xF000) == 0) {
+    if (((s16)th->flags & OPUS_MODE_MASK) == 0) {
         ground = Ch_IdGetEffectTable(chr);
-        if (ground >= 10) {
+        if (ground >= OPU_GROUND_COUNT) {
             OpDebugPrintf(g_OpuBind2NoGroundIdFmt, ground);
             func_002EA328(1);
         }
         entry = opusJumpAt(pc, 1) + ground;
-        pc = (u16 *)((s16)*entry + (sptr)entry); /* DEBT(CAST): The signed byte offset precedes the table entry address in addu. */
+        pc = (u16 *)((s16)*entry + (sptr)entry); /* DEBT(CAST): signed displacement first in addu. */
     }
     return pc;
 }
@@ -1208,9 +1265,10 @@ u16 *opu_bind2(ScriptThread *th, u16 *pc)
 /* Marks the character as stone, or not (0x1000) */
 u16 *opu_astatus(ScriptThread *th, u16 *pc)
 {
-    OpCharacterStatus *status = &owu_chr_status[opus_get_chr_status_index(owu_chr_hd[th->sub->characterId], 0, 0)];
+    Chr *chr = (Chr *)owu_chr_hd[th->sub->characterId];
+    OpCharacterStatus *status = &owu_chr_status[opus_get_chr_status_index(chr, 0, 0)];
 
-    switch ((s16)th->flags & 0xF000) {
+    switch ((s16)th->flags & OPUS_MODE_MASK) {
     case 0:
         status->statusFlags |= OP_STATUS_STONE;
         pc += 2;
@@ -1228,9 +1286,9 @@ u16 *opu_mdmap(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
-    switch ((s16)th->flags & 0xF000) {
+    switch ((s16)th->flags & OPUS_MODE_MASK) {
     case 0:
-        yiDObjToOMD(0x6800000, 0);
+        yiDObjToOMD(OP_MAP_TEST_MODEL, 0);
         pc += 1;
         break;
     case 0x1000:
@@ -1239,7 +1297,7 @@ u16 *opu_mdmap(ScriptThread *th, u16 *pc)
         op_rt_m(th->modelMatrix, th->modelMatrix, sub->params[0].xyz, sub->pos);
         op_mul_m(th->modelMatrix, opus_local_get(th, sub), th->modelMatrix);
         op_mul_m(th->drawMatrix, th->screenMatrix, th->modelMatrix);
-        op_md_draw_map_test((OmdH *)0x6800000, th->drawMatrix, (void *)0x1F00000);
+        op_md_draw_map_test((OmdH *)OP_MAP_TEST_MODEL, th->drawMatrix, (void *)OP_MAP_TEST_PACKET);
         break;
     case 0x2000:
         break;
