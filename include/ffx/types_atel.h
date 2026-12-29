@@ -58,6 +58,7 @@ enum AtelMoveFlags {
     ATEL_MOVE_SNAP_POSITION = 0x0800,
     ATEL_MOVE_REACHED = 0x1000,
     ATEL_MOVE_TRACK_ACTOR = 0x2000,
+    ATEL_MOVE_STOP_TURN = 0x4000,
     ATEL_MOVE_FACE_TARGET = 0x8000
 };
 
@@ -689,7 +690,7 @@ typedef struct Actor {
             unsigned b5 : 1;
             unsigned b6 : 1;
             unsigned b7 : 1;
-            unsigned b8 : 1;
+            unsigned keepBattlePosParty : 1;
             unsigned b9 : 1;
             unsigned b10 : 1;
             unsigned b11 : 1;
@@ -948,7 +949,7 @@ typedef struct EvGameState {
     int w200;
     AtelSepHeader *sepHeader;
     float cameraWaterLevel;
-    int w20C;
+    int initPass;
     union {
         s32 w;
         struct {

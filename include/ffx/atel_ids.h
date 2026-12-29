@@ -70,6 +70,10 @@ enum AtelControlFlags {
 #define ATEL_CTRL_UC_BLOCKED (ATEL_CTRL_UC_RECOVERY | ATEL_CTRL_REWARD_MESSAGE | ATEL_CTRL_SELECTING)
 
 enum { ATEL_BATTLE_NONE, ATEL_BATTLE_ACTIVE, ATEL_BATTLE_END };
+/* SaveData.control10, read by the field encounter check. */
+enum { SAVE_ENCOUNTERS = 1 << 25, SAVE_DUMMY_ENCOUNTERS = 1 << 26 };
+enum { ATEL_WINDOWS_IDLE, ATEL_WINDOWS_WAIT, ATEL_WINDOWS_CHOICE };
+enum { ATEL_SHARE_ALL_LEVELS = 0x20, ATEL_PRESERVE_CONFIGURED = 0x100 };
 
 /* The September overlay status display names the three users of the
  * shared area and their completion states in the same order. */
@@ -162,6 +166,7 @@ enum { ATEL_SIGNAL_REQUEST, ATEL_SIGNAL_WAIT_START, ATEL_SIGNAL_WAIT_END, ATEL_S
 enum { ATEL_WAIT_NONE, ATEL_WAIT_REPLY, ATEL_WAIT_ENTRY };
 enum {
     ATEL_EVENT_INTERACT = 0,
+    ATEL_EVENT_SQUARE = 1, /* the other interaction button after pad remapping */
     ATEL_EVENT_TOUCH = 3,
     ATEL_EVENT_CROSS = 4,
     ATEL_EVENT_ENTER = 5,

@@ -7,6 +7,9 @@
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
+#include "ffx/inventory_ids.h"
+#include "ffx/menu_queue.h"
+#include "ffx/op_pad.h"
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -32,6 +35,8 @@ extern const char g_AtelTraceVarAccess[];
 #define ATEL_TRACE(args...) ((void)0)
 #endif
 
+/* Combine all samples since the last sync. The original tests the
+ * address of the getter here, so it never reads the step flag. */
 void AtelUpdatePadState(void)
 {
     if (TkGetCtrlStepDone != 0) {
@@ -90,39 +95,40 @@ int AtelGetPadTrigR(void) {
     return g_AtelPadTrigR;
 }
 
-s32 AtelReportError(Actor *a, s32 b) {
+/* Only consecutive high actor IDs share the eight-bit repeat counter. */
+s32 AtelReportError(Actor *a, s32 error) {
 #ifndef FFX_TARGET_SEP28
-    s32 v0;
+    s32 count;
 #endif
-    if (b != 0xA) {
+    if (error != ATEL_ERROR_ID_OUT_OF_RANGE) {
         g_AtelErrorCount = 0;
     }
 #ifdef FFX_TARGET_SEP28
     if (g_AtelErrorCount == 0) {
-        printf(g_AtelTraceFatal, g_AtelCurCtrlWork->controllerId, g_AtelErrorNames[b]);
+        printf(g_AtelTraceFatal, g_AtelCurCtrlWork->controllerId, g_AtelErrorNames[error]);
     }
-    if (b == 0xA) {
+    if (error == ATEL_ERROR_ID_OUT_OF_RANGE) {
         g_AtelErrorCount = (g_AtelErrorCount + 1) & 0xFF;
     }
     NO_RESULT;
 #else
     /* DEBT(ORDER): keeps the second test of the error code apart from the first, 15 off without it */
     __asm__("");
-    if (b == 0xA) {
-        v0 = (g_AtelErrorCount + 1) & 0xFF;
-        g_AtelErrorCount = v0;
+    if (error == ATEL_ERROR_ID_OUT_OF_RANGE) {
+        count = (g_AtelErrorCount + 1) & 0xFF;
+        g_AtelErrorCount = count;
         /* DEBT(ORDER): both branches share one return, 5 off without it */
         __asm__("");
     } else {
-        v0 = g_AtelErrorCount;
+        count = g_AtelErrorCount;
     }
-    return v0;
+    return count;
 #endif
 }
 
 AtelMessageWindow *AtelGetMesWinWork(int id)
 {
-    id = id < 0 ? 0 : (id < 8 ? id : 7);
+    id = id < 0 ? 0 : (id < TO_MESSAGE_SLOTS ? id : TO_MESSAGE_SLOTS - 1);
     return &g_AtelMesWinWorks[AtelGetMenuExecStatus()][id];
 }
 
@@ -137,7 +143,7 @@ int AtelGetCurrentActorTotal(void) {
     EvGameState *s = g_AtelCurCtrlWork;
     int r = 0;
 
-    if (s->flags.w & 1) {
+    if (s->flags.w & ATEL_CTRL_ACTIVE) {
         r = s->actorCount;
     }
     return r;
@@ -150,6 +156,8 @@ void AtelClearBasicWorkCache(void) {
 extern s16 g_AtelBasicWorkCacheCtrlId;
 extern s16 g_AtelBasicWorkCacheId;
 
+/* Follow the storage order from AtelGetActorBufferSize. A bad ID
+ * aliases actor zero but retains its original key in the cache. */
 Actor *AtelGetBasicWork(int id) {
     u8 *base;
     u8 *res;
@@ -168,12 +176,12 @@ Actor *AtelGetBasicWork(int id) {
     if (id < 0) {
         ATEL_TRACE(g_AtelTraceActorRange, g_AtelCurCtrlWork->controllerId, g_AtelCurCtrlWork->namespaceCount, id);
         id = 0;
-        AtelReportError(0, 9);
+        AtelReportError(0, ATEL_ERROR_NEGATIVE_ID);
     }
     if (id >= g_AtelCurCtrlWork->namespaceCount) {
         ATEL_TRACE(g_AtelTraceActorRange, g_AtelCurCtrlWork->controllerId, g_AtelCurCtrlWork->namespaceCount, id);
         id = 0;
-        AtelReportError(0, 10);
+        AtelReportError(0, ATEL_ERROR_ID_OUT_OF_RANGE);
     }
     lines = g_AtelCurCtrlWork->lineCount;
     eventLines = g_AtelCurCtrlWork->eventLineCount;
@@ -237,16 +245,19 @@ Actor *AtelGetBasicWork(int id) {
     return (Actor *)res;
 }
 
+/* Decode the bank before stripping the type and bank bits. The event
+ * controller also checks the result against the script and save ranges. */
 void *AtelGetRealVarAdrs(Actor *a, u32 var) {
+    enum { SAVE_CHECK_BYTES = 0x2000 };
     char *res = 0;
-    u32 uvar = var;
-    enum AtelVarBank bank = (uvar >> ATEL_VAR_BANK_SHIFT) & ATEL_VAR_BANK_MASK;
-    uvar &= ATEL_VAR_ADDRESS_MASK;
+    u32 offset = var;
+    enum AtelVarBank bank = (offset >> ATEL_VAR_BANK_SHIFT) & ATEL_VAR_BANK_MASK;
+    offset &= ATEL_VAR_ADDRESS_MASK;
 
     switch (bank) {
     case ATEL_BANK_SAVE:
-        uvar &= ATEL_VAR_CLEAR_BANK;
-        res = (char *)g_AtelCurCtrlWork->saveVars->bytes + uvar;
+        offset &= ATEL_VAR_CLEAR_BANK;
+        res = (char *)g_AtelCurCtrlWork->saveVars->bytes + offset;
         break;
     case ATEL_BANK_EXTERNAL:
 #ifdef FFX_TARGET_SEP28
@@ -254,36 +265,36 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
             printf(g_AtelTraceNoLocal);
         }
 #endif
-        uvar &= ATEL_VAR_CLEAR_BANK;
-        res = g_AtelCurCtrlWork->externalVars + uvar;
+        offset &= ATEL_VAR_CLEAR_BANK;
+        res = g_AtelCurCtrlWork->externalVars + offset;
         break;
     case ATEL_BANK_SHARED:
         res = (char *)a->blob + a->blob->sharedVarsOffset;
-        uvar &= ATEL_VAR_CLEAR_BANK;
-        res += uvar;
+        offset &= ATEL_VAR_CLEAR_BANK;
+        res += offset;
         break;
     case ATEL_BANK_OFFSETS:
         res = (char *)a->blob + a->hdr->offsetTableOffset;
-        uvar &= ATEL_VAR_CLEAR_BANK;
-        res += uvar;
+        offset &= ATEL_VAR_CLEAR_BANK;
+        res += offset;
         break;
     case ATEL_BANK_LOCAL:
         if (g_AtelCurCtrlWork->resolveLocal == 0) {
             res = (char *)a->blob + a->hdr->localsOffset;
-            uvar &= ATEL_VAR_CLEAR_BANK;
-            res += uvar;
+            offset &= ATEL_VAR_CLEAR_BANK;
+            res += offset;
         } else {
-            res = g_AtelCurCtrlWork->resolveLocal(a, uvar & ATEL_VAR_CLEAR_BANK);
+            res = g_AtelCurCtrlWork->resolveLocal(a, offset & ATEL_VAR_CLEAR_BANK);
         }
         break;
     case ATEL_BANK_EMBEDDED:
         res = (char *)a->blob + a->hdr->embeddedDataOffset;
-        uvar &= ATEL_VAR_CLEAR_BANK;
-        res += uvar;
+        offset &= ATEL_VAR_CLEAR_BANK;
+        res += offset;
         break;
     case ATEL_BANK_REGISTERS:
-        uvar &= ATEL_VAR_CLEAR_BANK;
-        res = (char *)a + (uvar + offsetof(Actor, intRegs));
+        offset &= ATEL_VAR_CLEAR_BANK;
+        res = (char *)a + (offset + offsetof(Actor, intRegs));
         break;
     default:
     {
@@ -292,11 +303,11 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
     }
         break;
     }
-    if (g_AtelCurCtrlWork->controllerId == 0) {
+    if (g_AtelCurCtrlWork->controllerId == ATEL_EVENT_CTRL) {
         char *base = (char *)TkGetSaveEventAddress();
         char *blob = (char *)a->blob;
         if (!(res < blob + a->blob->byteSize && res >= blob)) {
-            if (!(res >= base && res < base + 0x2000)) {
+            if (!(res >= base && res < base + SAVE_CHECK_BYTES)) {
                 ActorBind *bind = AtelGetSlotBind(a, a->slotIdx);
                 ATEL_TRACE(g_AtelTraceVarFatal);
                 ATEL_TRACE(g_AtelTraceVarAccess, a->id, AtelGetBindPCOffset(a, bind), a->blob, res);
@@ -318,22 +329,23 @@ int AtelGetIDFromBindPC(int id) {
     return -1;
 }
 
-int AtelGetPartyWorker(int v) {
-    int id[3];
-    int r;
+int AtelGetPartyWorker(int slotOrCharacter) {
+    int party[ATEL_PARTY_SIZE];
+    int worker;
 
-    if (v >= 3) {
-        r = -1;
+    if (slotOrCharacter >= ATEL_PARTY_SIZE) {
+        worker = -1;
     } else {
-        MsGetSavePartyMember(&id[0], &id[1], &id[2]);
-        v = id[v];
-        if (v == 0xFF) {
-            r = -1;
+        MsGetSavePartyMember(&party[0], &party[1], &party[2]);
+        /* Reuse the slot register for the character ID (s0 on EE). */
+        slotOrCharacter = party[slotOrCharacter];
+        if (slotOrCharacter == SLOT_EMPTY) {
+            worker = -1;
         } else {
-            r = AtelGetIDFromBindPC(v);
+            worker = AtelGetIDFromBindPC(slotOrCharacter);
         }
     }
-    return r;
+    return worker;
 }
 
 int AtelGetBoundPcId(Actor *a) {
@@ -353,11 +365,11 @@ int AtelGetHideStatusFromID(int id) {
 }
 
 int AtelGetKeepBattleParty(Actor *a) {
-    return ((u32)a->flags38.raw >> 8) & 1;
+    return a->flags38.bits.keepBattlePosParty;
 }
 
 int AtelGetKeepBattlePartyFromID(int id) {
-    return ((u32)AtelGetBasicWork(id)->flags38.raw >> 8) & 1;
+    return AtelGetBasicWork(id)->flags38.bits.keepBattlePosParty;
 }
 
 Chr *AtelGetCharHandleFromBindPC(int id) {
@@ -448,12 +460,12 @@ float func_0013B2D8(ScrBlobQ *bin) {
     return bin->data28.value;
 }
 
-void AtelSetMoveFrameLimit(Actor *a, int slot, int v) {
-    a->movements[slot].frameLimit = v;
+void AtelSetMoveFrameLimit(Actor *a, int slot, int frames) {
+    a->movements[slot].frameLimit = frames;
 }
 
-void AtelSetTurnFrameLimit(Actor *a, int slot, int v) {
-    a->rotations[slot].frameLimit = v;
+void AtelSetTurnFrameLimit(Actor *a, int slot, int frames) {
+    a->rotations[slot].frameLimit = frames;
 }
 
 Chr *AtelGetCharHandle(Actor *a) {
@@ -464,28 +476,28 @@ int AtelGetElemHandle(Actor *a, int i) {
     return a->attachments.bindings.entries[i].value;
 }
 
-void AtelSetElemHandle(Actor *a, int i, int v) {
-    a->attachments.bindings.entries[i].value = v;
+void AtelSetElemHandle(Actor *a, int i, int handle) {
+    a->attachments.bindings.entries[i].value = handle;
 }
 
-void AtelSetMoveFrameLimitAll(Actor *a, int v) {
+void AtelSetMoveFrameLimitAll(Actor *a, int frames) {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; ) {
-        AtelSetMoveFrameLimit(a, i++, v);
+        AtelSetMoveFrameLimit(a, i++, frames);
     }
 }
 
-void AtelSetTurnFrameLimitAll(Actor *a, int v) {
+void AtelSetTurnFrameLimitAll(Actor *a, int frames) {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; ) {
-        AtelSetTurnFrameLimit(a, i++, v);
+        AtelSetTurnFrameLimit(a, i++, frames);
     }
 }
 
-void AtelSetMoveArrivalRadius(Actor *a, int i, float f) {
-    a->movements[i].arrivalRadius = f;
+void AtelSetMoveArrivalRadius(Actor *a, int i, float radius) {
+    a->movements[i].arrivalRadius = radius;
 }
 
 void AtelSetMoveArrivalRadiusAll(Actor *a, float arrivalRadius) {
@@ -504,12 +516,12 @@ void AtelSetCurMoveSpline(Actor *a, ScriptSpline *data) {
     a->movements[a->slotIdx].spline = data;
 }
 
-void AtelSetCurMoveDuration(Actor *a, float v) {
-    a->movements[a->slotIdx].durationOrStep = v;
+void AtelSetCurMoveDuration(Actor *a, float duration) {
+    a->movements[a->slotIdx].durationOrStep = duration;
 }
 
-void AtelSetCurMoveProgress(Actor *a, float v) {
-    a->movements[a->slotIdx].progress = v;
+void AtelSetCurMoveProgress(Actor *a, float progress) {
+    a->movements[a->slotIdx].progress = progress;
 }
 
 void AtelSetCurMoveAcceleration(Actor *a, float acceleration) {
@@ -524,81 +536,81 @@ void AtelSetMoveSpeedAll(Actor *a, float speed) {
     }
 }
 
-float AtelSetMoveYawStep(Actor *a, int i, float v) {
-    return a->movements[i].yawStep = v;
+float AtelSetMoveYawStep(Actor *a, int i, float step) {
+    return a->movements[i].yawStep = step;
 }
 
-float AtelSetMovePitchStep(Actor *a, int i, float v) {
-    return a->movements[i].pitchStep = v;
+float AtelSetMovePitchStep(Actor *a, int i, float step) {
+    return a->movements[i].pitchStep = step;
 }
 
-float AtelSetTurnSpeed(Actor *a, int i, float v) {
-    return a->rotations[i].speed = v;
+float AtelSetTurnSpeed(Actor *a, int i, float speed) {
+    return a->rotations[i].speed = speed;
 }
 
-float AtelSetTurnAlternateSpeed(Actor *a, int i, float v) {
-    return a->rotations[i].alternateSpeed = v;
+float AtelSetTurnAlternateSpeed(Actor *a, int i, float speed) {
+    return a->rotations[i].alternateSpeed = speed;
 }
 
-float AtelSetTurnPitchStep(Actor *a, int i, float v) {
-    return a->rotations[i].pitchStep = v;
+float AtelSetTurnPitchStep(Actor *a, int i, float step) {
+    return a->rotations[i].pitchStep = step;
 }
 
-float AtelSetTurnRollStep(Actor *a, int i, float v) {
-    return a->rotations[i].rollStep = v;
+float AtelSetTurnRollStep(Actor *a, int i, float step) {
+    return a->rotations[i].rollStep = step;
 }
 
-void AtelSetMoveYawStepAll(Actor *a, float f) {
+void AtelSetMoveYawStepAll(Actor *a, float step) {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; ) {
-        AtelSetMoveYawStep(a, i++, f);
+        AtelSetMoveYawStep(a, i++, step);
     }
 }
 
-float AtelSetTurnAlternateSpeedAll(Actor *a, float f)
+float AtelSetTurnAlternateSpeedAll(Actor *a, float speed)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        AtelSetTurnAlternateSpeed(a, i, f);
+        AtelSetTurnAlternateSpeed(a, i, speed);
     }
-    return f;
+    return speed;
 }
 
-void AtelSetMovePitchStepAll(Actor *a, float f)
+void AtelSetMovePitchStepAll(Actor *a, float step)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        AtelSetMovePitchStep(a, i, f);
+        AtelSetMovePitchStep(a, i, step);
     }
 }
 
-void AtelSetTurnSpeedAll(Actor *a, float f)
+void AtelSetTurnSpeedAll(Actor *a, float speed)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        AtelSetTurnSpeed(a, i, f);
+        AtelSetTurnSpeed(a, i, speed);
     }
 }
 
-void AtelSetTurnPitchStepAll(Actor *a, float f)
+void AtelSetTurnPitchStepAll(Actor *a, float step)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        AtelSetTurnPitchStep(a, i, f);
+        AtelSetTurnPitchStep(a, i, step);
     }
 }
 
-void AtelSetTurnRollStepAll(Actor *a, float f)
+void AtelSetTurnRollStepAll(Actor *a, float step)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        AtelSetTurnRollStep(a, i, f);
+        AtelSetTurnRollStep(a, i, step);
     }
 }
 
@@ -640,7 +652,9 @@ int AtelIsElemBind(int id, int idx) {
     return 0;
 }
 
-void AtelSetPos(Actor *a, int flag, float x, float z) {
+/* Synchronizing both samples prevents a teleport from counting as
+ * distance walked. The first placement always resets the samples. */
+void AtelSetPos(Actor *a, int resetMotion, float x, float z) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorState *st2;
     EvGameState *g;
@@ -663,7 +677,7 @@ void AtelSetPos(Actor *a, int flag, float x, float z) {
         g->motion.current[1] = st2->y;
         g->motion.current[2] = st2->z;
         g->motion.current[3] = 1.0f;
-        if (!(a->flags34.w & 0x10) || flag) {
+        if (!(a->flags34.w & ATEL_ACTOR_INIT_DONE) || resetMotion) {
             g->motion.previous[0] = g->motion.current[0];
             g->motion.previous[1] = g->motion.current[1];
             g->motion.previous[2] = g->motion.current[2];
@@ -677,19 +691,19 @@ void AtelSetPos(Actor *a, int flag, float x, float z) {
             AtelSetSaveDicIndex(0);
         }
     }
-    if (!(a->flags34.w & 0x10) || flag) {
+    if (!(a->flags34.w & ATEL_ACTOR_INIT_DONE) || resetMotion) {
         st->px = st->x;
         st->py = st->y;
         st->pz = st->z;
     }
-    g_AtelCurCtrlWork->flags.w |= 0x100000;
+    g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_POSITION_SET;
 }
 
 void Ch_SetPos3_thunk(Chr *c, float x, float y, float z) {
     Ch_SetPos3(c, x, y, z);
 }
 
-void AtelSetPos3d(Actor *a, int flag, float x, float y, float z) {
+void AtelSetPos3d(Actor *a, int resetMotion, float x, float y, float z) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float v[4];
 
@@ -723,7 +737,7 @@ void AtelSetPos3d(Actor *a, int flag, float x, float y, float z) {
         g_AtelCurCtrlWork->motion.current[1] = st->y;
         g_AtelCurCtrlWork->motion.current[2] = st->z;
         g_AtelCurCtrlWork->motion.current[3] = 1.0f;
-        if (!(a->flags34.w & 0x10) || flag) {
+        if (!(a->flags34.w & ATEL_ACTOR_INIT_DONE) || resetMotion) {
             g_AtelCurCtrlWork->motion.previous[0] = g_AtelCurCtrlWork->motion.current[0];
             g_AtelCurCtrlWork->motion.previous[1] = g_AtelCurCtrlWork->motion.current[1];
             g_AtelCurCtrlWork->motion.previous[2] = g_AtelCurCtrlWork->motion.current[2];
@@ -737,12 +751,12 @@ void AtelSetPos3d(Actor *a, int flag, float x, float y, float z) {
             AtelSetSaveDicIndex(0);
         }
     }
-    if (!(a->flags34.w & 0x10) || flag) {
+    if (!(a->flags34.w & ATEL_ACTOR_INIT_DONE) || resetMotion) {
         st->px = st->x;
         st->py = st->y;
         st->pz = st->z;
     }
-    g_AtelCurCtrlWork->flags.w |= 0x100000;
+    g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_POSITION_SET;
 }
 
 ActorMovement *AtelGetCurMoveBlock(Actor *a) {
@@ -765,6 +779,7 @@ void Atel_SetLevelVectorsXZ(Actor *a, float x, float z) {
     Atel_SetLevelVectors(a, x, 0.0f, z);
 }
 
+/* Detach every slot sharing the stopped movement and preserve its target. */
 void Script_StopMove(Actor *actor, s32 slotIndex)
 {
     ActorBind *bind;
@@ -776,10 +791,10 @@ void Script_StopMove(Actor *actor, s32 slotIndex)
     selected = slotIndex;
     if (selected < 0)
     {
-        selected = (s32) actor->slotIdx;
+        selected = actor->slotIdx;
     }
     source = AtelGetSlotBind(actor, selected)->movement;
-    if (source->flags & 0x4000)
+    if (source->flags & ATEL_MOVE_STOP_TURN)
     {
         Script_StopTurn(actor, selected);
     }
@@ -794,7 +809,7 @@ void Script_StopMove(Actor *actor, s32 slotIndex)
             destination->flags = 0;
             destination->target.y = source->target.y;
             destination->target.z = source->target.z;
-            destination->arrivalRadius = (float) source->arrivalRadius;
+            destination->arrivalRadius = source->arrivalRadius;
             destination->f44 = source->f44;
             destination->f48 = source->f48;
             destination->progress = source->progress;
@@ -803,6 +818,7 @@ void Script_StopMove(Actor *actor, s32 slotIndex)
     }
 }
 
+/* Restore each binding's own rotation block before the next turn. */
 void Script_StopTurn(Actor *actor, s32 slotIndex)
 {
     ActorBind *bind;
@@ -814,7 +830,7 @@ void Script_StopTurn(Actor *actor, s32 slotIndex)
     selected = slotIndex;
     if (selected < 0)
     {
-        selected = (s32) actor->slotIdx;
+        selected = actor->slotIdx;
     }
     source = AtelGetSlotBind(actor, selected)->rotation;
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++)
@@ -837,21 +853,24 @@ void Script_StopTurn(Actor *actor, s32 slotIndex)
     }
 }
 
+/* Sharing stops at level seven even though each actor has nine slots. */
+enum { LAST_SHARED_LEVEL = 7 };
+
 void Atel_ShareMoveBlock(Actor *a, int n, int mask, int flags) {
     ActorMovement *slot;
     int i = 0;
 
     AtelGetSlotBind(a, n)->movement = slot = &a->movements[n];
     mask |= 1 << n;
-    if (flags & 0x20) {
-        n = 7;
+    if (flags & ATEL_SHARE_ALL_LEVELS) {
+        n = LAST_SHARED_LEVEL;
     }
     if (n >= 0) {
         do {
             ActorBind *b = AtelGetSlotBind(a, i);
 
             if ((mask >> i) & 1) {
-                if (!(flags & 0x100) || !(b->movement->flags & ATEL_MOVE_OPTIONS)) {
+                if (!(flags & ATEL_PRESERVE_CONFIGURED) || !(b->movement->flags & ATEL_MOVE_OPTIONS)) {
                     b->movement = slot;
                 }
             }
@@ -866,15 +885,15 @@ void AtelShareTurnBlock(Actor *a, int n, int mask, int flags) {
 
     AtelGetSlotBind(a, n)->rotation = slot = &a->rotations[n];
     mask |= 1 << n;
-    if (flags & 0x20) {
-        n = 7;
+    if (flags & ATEL_SHARE_ALL_LEVELS) {
+        n = LAST_SHARED_LEVEL;
     }
     if (n >= 0) {
         do {
             ActorBind *b = AtelGetSlotBind(a, i);
 
             if ((mask >> i) & 1) {
-                if (!(flags & 0x100) || !(b->rotation->flags & ATEL_ROT_OPTIONS)) {
+                if (!(flags & ATEL_PRESERVE_CONFIGURED) || !(b->rotation->flags & ATEL_ROT_OPTIONS)) {
                     b->rotation = slot;
                 }
             }
@@ -883,60 +902,59 @@ void AtelShareTurnBlock(Actor *a, int n, int mask, int flags) {
     }
 }
 
-void Atel_StartMoveBlock(Actor *a, int p, int q, int h) {
+void Atel_StartMoveBlock(Actor *a, int shareMask, int flags, int targetActor) {
     AtelGetSlotBind(a, a->slotIdx);
-    a->movements[a->slotIdx].targetActor = h;
-    a->movements[a->slotIdx].flags = q;
+    a->movements[a->slotIdx].targetActor = targetActor;
+    a->movements[a->slotIdx].flags = flags;
     a->movements[a->slotIdx].elapsedFrames = 0;
-    Atel_ShareMoveBlock(a, a->slotIdx, p, q);
+    Atel_ShareMoveBlock(a, a->slotIdx, shareMask, flags);
 }
 
-void AtelStartTurnBlock(Actor *a, int p, int q, int h) {
-    a->rotations[a->slotIdx].targetActor = h;
-    a->rotations[a->slotIdx].flags = q;
+void AtelStartTurnBlock(Actor *a, int shareMask, int flags, int targetActor) {
+    a->rotations[a->slotIdx].targetActor = targetActor;
+    a->rotations[a->slotIdx].flags = flags;
     a->rotations[a->slotIdx].elapsedFrames = 0;
-    AtelShareTurnBlock(a, a->slotIdx, p, q);
+    AtelShareTurnBlock(a, a->slotIdx, shareMask, flags);
 }
 
 void Atel_CopyTurnAngles(Actor *a, int mask) {
+    enum { COPY_YAW = 1, COPY_PITCH = 2, COPY_ROLL = 4 };
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorRotation *b = AtelGetSlotBind(a, a->slotIdx)->rotation;
 
-    if (mask & 1) {
+    if (mask & COPY_YAW) {
         b->saved.yaw = st->pose.rotation.yaw;
     }
-    if (mask & 2) {
+    if (mask & COPY_PITCH) {
         b->saved.pitch = st->pose.rotation.pitch;
     }
-    if (mask & 4) {
+    if (mask & COPY_ROLL) {
         b->saved.roll = st->pose.rotation.roll;
     }
 }
 
-void AtelExecInitFunc(EvGameState *p) {
-    s32 temp_2;
-    s32 var_16;
-    u8 temp_19;
-    Actor *temp_16;
+/* Finish every initializer before delivering any queued signals. */
+void AtelExecInitFunc(EvGameState *ctrl) {
+    int count = AtelGetCtrlworkActorTotal(ctrl);
+    u8 debugMode = ctrl->debugMode;
+    int id;
 
-    temp_2 = AtelGetCtrlworkActorTotal(p);
-    temp_19 = p->debugMode;
-    for (var_16 = 0; var_16 < temp_2; var_16++) {
-        temp_16 = AtelGetBasicWork(var_16);
+    for (id = 0; id < count; id++) {
+        Actor *actor = AtelGetBasicWork(id);
         do {
-            Script_Run(temp_16, temp_19, 1);
-        } while (!((temp_16->flags34.w) & 0x10));
+            Script_Run(actor, debugMode, 1);
+        } while (!(actor->flags34.w & ATEL_ACTOR_INIT_DONE));
     }
-    for (var_16 = 0; var_16 < temp_2; var_16++) {
-        AtelDecodeSignal(var_16, -1);
+    for (id = 0; id < count; id++) {
+        AtelDecodeSignal(id, -1);
     }
-    p->flags.u |= 8;
+    ctrl->flags.u |= ATEL_CTRL_INIT_DONE;
 }
 
-void AtelSetInteractionEvent(int v) {
-    g_AtelCurCtrlWork->interactionEvent = v;
+void AtelSetInteractionEvent(int event) {
+    g_AtelCurCtrlWork->interactionEvent = event;
     g_AtelCurCtrlWork->interactionActive = 1;
-    g_AtelCurCtrlWork->interactionActorId = 0xFFFF;
+    g_AtelCurCtrlWork->interactionActorId = ATEL_NO_ACTOR;
 }
 
 void AtelClearInteractionActive(void) {
@@ -948,12 +966,14 @@ extern int Atel_WindowsBusy(void);
 extern void Atel_AddLoveParam(int, int);
 extern int g_AtelCtrlWorkIndex;
 
-void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
+/* A full pass polls input and runs every actor. Between full passes
+ * only actors with queued work consume cycles and decode signals. */
+void Atel_RunCtrlWorkers(EvGameState *w, int fullPass, int clearPropagation)
 {
-    int b8;
+    int debugMode;
     SaveData *save;
     int total;
-    int res;
+    int runFlags;
     int i;
     u16 trig;
 #ifdef FFX_TARGET_SEP28
@@ -962,11 +982,11 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
 
     save = TkGetSaveEventAddress();
     total = AtelGetCtrlworkActorTotal(w);
-    b8 = w->debugMode;
+    debugMode = w->debugMode;
 
     do {
-        res = 0;
-        if (flag != 0) {
+        runFlags = 0;
+        if (fullPass != 0) {
             AtelClearInteractionActive();
             w->flags.init.closeMessage = 0;
             if (g_AtelCtrlWorkIndex < 2) {
@@ -984,48 +1004,48 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
 #endif
             }
 #ifdef FFX_TARGET_SEP28
-            if (save->control10.flags & 0x04000000) {
-                g_AtelCurCtrlWork->flags.w &= ~0x10;
+            if (save->control10.flags & SAVE_DUMMY_ENCOUNTERS) {
+                g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_DEBUG_NO_ENCOUNTER;
                 MsBattleEncountFlag(1);
             } else {
                 MsBattleEncountFlag(0);
                 if (TkIsDebug()) {
-                    if (held & 0xA0) {
-                        if (save->control10.flags & 0x02000000) {
-                            g_AtelCurCtrlWork->flags.w &= ~0x10;
+                    if (held & (OP_PAD_CIRCLE | OP_PAD_SQUARE)) {
+                        if (save->control10.flags & SAVE_ENCOUNTERS) {
+                            g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_DEBUG_NO_ENCOUNTER;
                             MsBattleEncountFlag(1);
                         } else {
-                            g_AtelCurCtrlWork->flags.w |= 0x10;
+                            g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_DEBUG_NO_ENCOUNTER;
                         }
                     } else {
-                        g_AtelCurCtrlWork->flags.w &= ~0x10;
+                        g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_DEBUG_NO_ENCOUNTER;
                     }
                 } else {
-                    g_AtelCurCtrlWork->flags.w &= ~0x10;
+                    g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_DEBUG_NO_ENCOUNTER;
                 }
             }
 #else
             MsBattleEncountFlag(0);
-            save->control10.flags = (save->control10.flags | 0x02000000) & ~0x04000000;
-            g_AtelCurCtrlWork->flags.w &= ~0x10;
+            save->control10.flags = (save->control10.flags | SAVE_ENCOUNTERS) & ~SAVE_DUMMY_ENCOUNTERS;
+            g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_DEBUG_NO_ENCOUNTER;
 #endif
-            if (trig & 0xA0) {
+            if (trig & (OP_PAD_CIRCLE | OP_PAD_SQUARE)) {
                 switch (Atel_WindowsBusy()) {
-                    case 0:
-                        if (g_AtelCurCtrlWork->flags.w & 0x22) {
-                            int arg = 1;
-                            if (trig & 0x20) {
-                                arg = 0;
+                    case ATEL_WINDOWS_IDLE:
+                        if (g_AtelCurCtrlWork->flags.w & (ATEL_CTRL_UC | ATEL_CTRL_CHAR)) {
+                            int event = ATEL_EVENT_SQUARE;
+                            if (trig & OP_PAD_CIRCLE) {
+                                event = ATEL_EVENT_INTERACT;
                             }
-                            AtelSetInteractionEvent(arg);
+                            AtelSetInteractionEvent(event);
                         }
                         break;
-                    case 1:
-                        if (trig & 0x20) {
+                    case ATEL_WINDOWS_WAIT:
+                        if (trig & OP_PAD_CIRCLE) {
                             w->flags.init.closeMessage = 1;
                         }
                         break;
-                    case 2:
+                    case ATEL_WINDOWS_CHOICE:
                         break;
                 }
             }
@@ -1036,26 +1056,28 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
             int r;
             g_AtelCurActorIndex = i;
             a = AtelGetBasicWork(i);
-            if (flag != 0) {
-                r = Script_Run(a, b8, 1);
+            if (fullPass != 0) {
+                r = Script_Run(a, debugMode, 1);
             } else if (a->flags34.w & ATEL_ACTIVE_CYCLES) {
-                r = Script_Run(a, b8, 0);
+                r = Script_Run(a, debugMode, 0);
             } else {
                 r = 0;
             }
-            res |= r;
+            runFlags |= r;
         }
 
-        g_AtelCurCtrlWork->flags.w &= ~0x00100000;
-        if (g_AtelCurCtrlWork->interactionActive == 1 && g_AtelCurCtrlWork->interactionActorId != 0xFFFF && (g_AtelCurCtrlWork->flags.w & 0x22) && flag != 0) {
+        g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_POSITION_SET;
+        if (g_AtelCurCtrlWork->interactionActive == 1 &&
+            g_AtelCurCtrlWork->interactionActorId != ATEL_NO_ACTOR &&
+            (g_AtelCurCtrlWork->flags.w & (ATEL_CTRL_UC | ATEL_CTRL_CHAR)) && fullPass != 0) {
             ATEL_TRACE(g_AtelTraceTalkRegist, g_AtelCurCtrlWork->interactionActorId);
             Atel_AddLoveParam(g_AtelCurCtrlWork->interactionActorId, g_AtelCurCtrlWork->interactionEvent);
-            AtelEventSystemRequestFreeLevel(0xFFFF, g_AtelCurCtrlWork->interactionActorId, g_AtelCurCtrlWork->interactionEvent);
+            AtelEventSystemRequestFreeLevel(ATEL_NO_ACTOR, g_AtelCurCtrlWork->interactionActorId, g_AtelCurCtrlWork->interactionEvent);
         }
 
         for (i = 0; i < total; i++) {
             Actor *a = AtelGetBasicWork(i);
-            if (flag != 0) {
+            if (fullPass != 0) {
                 AtelDecodeSignal(i, -1);
                 a->flags34.b.activeCycles = a->flags34.b.queuedCycles;
                 a->flags34.b.queuedCycles = 0;
@@ -1069,17 +1091,17 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
                     a->flags34.b.activeCycles--;
                 }
             }
-            if (clear_flag != 0) {
+            if (clearPropagation != 0) {
                 a->flags34.b.propagateCycle = 0;
             }
         }
 
-        if (res & 0x8000) {
-            g_AtelCurCtrlWork->debugMode = 3;
-            res &= ~0x8000;
+        if (runFlags & ATEL_EXEC_BREAKPOINT) {
+            g_AtelCurCtrlWork->debugMode = ATEL_DEBUG_PAUSED;
+            runFlags &= ~ATEL_EXEC_BREAKPOINT;
         }
-        res &= ~0xC000;
-    } while (res != 0);
+        runFlags &= ~(ATEL_EXEC_BREAKPOINT | ATEL_EXEC_STEP);
+    } while (runFlags != 0);
 }
 
 extern char g_AtelCtrlEventIniFmt[];
@@ -1089,7 +1111,7 @@ extern char g_AtelCtrlEventInitFmt[];
 void op_event_effect_init(void);
 void AtelClearPauseFlag(void);
 
-void AtelExecCtrlEventInit(EvGameState *w, int flag)
+void AtelExecCtrlEventInit(EvGameState *w, int clearBattle)
 {
     char buf[0x80];
     int total;
@@ -1097,7 +1119,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     int done;
     int trig;
 
-    if (flag != 0) {
+    if (clearBattle != 0) {
         MsBattleExeClear();
     }
     done = 1;
@@ -1108,8 +1130,8 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     } else {
         trig = 0;
     }
-    if (trig & 0x20) {
-        if (Atel_WindowsBusy() == 1) {
+    if (trig & OP_PAD_CIRCLE) {
+        if (Atel_WindowsBusy() == ATEL_WINDOWS_WAIT) {
             w->flags.init.closeMessage = 1;
         }
     }
@@ -1120,13 +1142,13 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
         Actor *a;
 
         g_AtelCurActorIndex = i;
-        sprintf(buf, g_AtelCtrlEventIniFmt, i, w->w20C);
+        sprintf(buf, g_AtelCtrlEventIniFmt, i, w->initPass);
         AtelPs2DebugString(buf);
         a = AtelGetBasicWork(g_AtelCurActorIndex);
-        if (!(a->flags34.w & 0x10)) {
-            Script_Run(a, 0, 1);
+        if (!(a->flags34.w & ATEL_ACTOR_INIT_DONE)) {
+            Script_Run(a, ATEL_DEBUG_NORMAL, 1);
         }
-        if (!(a->flags34.w & 0x10)) {
+        if (!(a->flags34.w & ATEL_ACTOR_INIT_DONE)) {
             done = 0;
         }
     }
@@ -1149,9 +1171,9 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
         AtelClearPauseFlag();
         w->f210.b.b4 = 1;
     } else {
-        sprintf(buf, g_AtelCtrlEventInitFmt, w->w20C);
+        sprintf(buf, g_AtelCtrlEventInitFmt, w->initPass);
         EE_PROTO(int (*)(const char *), AtelPs2DebugString)(buf); /* an int result is reserved here, AtelEventSetUp calls it as void */
-        w->w20C++;
+        w->initPass++;
     }
 }
 
@@ -1181,8 +1203,8 @@ ActorBind *AtelGetSlotBind(Actor *a, int slot) {
 
     slot = slot > -1 ? slot : 0;
     t = a->hdr->type;
-    if (t < 7) {
-        if (t >= 5) {
+    if (t < ATEL_ACTOR_INVALID) {
+        if (t >= ATEL_ACTOR_COMPACT_LINE) {
             slot = slot < ATEL_COMPACT_SLOTS ? slot : ATEL_COMPACT_SLOTS - 1;
             return &a->work.compact.bindings[slot];
         }

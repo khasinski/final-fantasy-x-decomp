@@ -700,7 +700,6 @@ extern int MsBattleEncountExe(int, int, float);
  * requires the event and save switches and excludes pause frames. */
 void AtelUpdateBattleStatus(void)
 {
-    enum { SAVE_ENCOUNTERS = 1 << 25, SAVE_DUMMY_ENCOUNTERS = 1 << 26 };
     const u32 required = ATEL_CTRL_INIT_DONE | ATEL_CTRL_UC;
     const u32 blocked = ATEL_CTRL_UC_BLOCKED | ATEL_CTRL_SKIP_WALK | ATEL_CTRL_DEBUG_NO_ENCOUNTER;
     int encounter = 0;

@@ -391,7 +391,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     a->flags38.bits.b5 = 1;
     a->flags38.bits.b6 = 0;
     a->flags38.bits.b7 = 0;
-    a->flags38.bits.b8 = 0;
+    a->flags38.bits.keepBattlePosParty = 0;
     a->flags38.bits.b9 = 0;
     a->flags38.bits.b10 = 0;
     a->flags38.bits.b11 = 0;
@@ -693,14 +693,14 @@ int Atel_WindowsBusy(void)
         {
             flags = window->flags;
             if (flags & (ATEL_MSG_CHOICE | ATEL_MSG_WAIT_CHOICE))
-                return 2;
+                return ATEL_WINDOWS_CHOICE;
             if (window->options)
-                return 1;
+                return ATEL_WINDOWS_WAIT;
             if (flags & ATEL_MSG_WAIT)
-                return 1;
+                return ATEL_WINDOWS_WAIT;
         }
     }
-    return 0;
+    return ATEL_WINDOWS_IDLE;
 }
 
 void AtelSetVibrateStreamExt(AtelRumbleBank *v) {
@@ -760,7 +760,7 @@ EvGameState *AtelRequireCtrlWork(int controllerId, ScrBlobQ *script, u8 *actorWo
     r->femaleLoveGain = 4;
     r->maleLoveGain = 2;
     r->lastLoveParamId = 0xFF;
-    r->w20C = 0;
+    r->initPass = 0;
     r->getActor = 0;
     r->onOpcode = 0;
     r->saveVars = 0;
