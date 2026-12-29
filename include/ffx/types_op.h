@@ -650,7 +650,7 @@ typedef struct HwRegs2008250 {
     s8 b0B;
     u8 pad0C[0x34];
     u16 resourceMask; /* OP_TEST_* resource mask */
-    s16 h42;
+    s16 textBlock; /* video memory of the debug text, in units of 256 */
     s16 maxCameraDistance;
     u8 pad46[0x3A];
     OpTestResource battle;

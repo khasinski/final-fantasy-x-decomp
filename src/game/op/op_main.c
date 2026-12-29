@@ -114,7 +114,7 @@ void op_init_ffx(void)
             TkSetDebugMenuStatus(0);
         }
         if (controls->b2 != 0) {
-            func_002B4220(controls->h42 << 8);
+            func_002B4220(controls->textBlock << 8);
         }
         func_2069D88();
     }
@@ -141,7 +141,7 @@ void op_init_ffx(void)
         }
         op_et_ffx_init(g_OpusHandlePool.encounter);
     }
-    if (g_OpRuntimeState.w1C != 0) {
+    if (g_OpRuntimeState.showTestText != 0) {
         func_002B4220(0x3000);
         func_002B4340();
         op_num(g_OpInitTestStr);
@@ -155,7 +155,7 @@ void op_init_ffx(void)
         func_206C380();
     }
     if (g_OpRuntimeState.primary != 0) {
-        controls->h42 = OP_NUM_PRIMARY_BLOCK;
+        controls->textBlock = OP_NUM_PRIMARY_BLOCK;
         func_002B4220(OP_NUM_PRIMARY_BLOCK << 8);
         op_et_tex_load_triger(0);
         op_tex_vdisp_load_triger(0);

@@ -16,7 +16,6 @@ void func_2038588(void);
 
 
 typedef struct R2Pair08 { int f0; int f4; int f8; } R2Pair08;
-typedef struct R2Obj6C { u8 pad0[0x6C]; float f6C; } R2Obj6C;
 
 
 extern u32 g_YiClutNext;

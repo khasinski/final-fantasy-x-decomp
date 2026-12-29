@@ -305,7 +305,7 @@ void rcbgGuideInit(void *p) {
     struct RcbgGuide *o = p;
 
     memset(o, 0, sizeof(*o));
-    o->f6C = 350.0f;
+    o->maxCameraHeight = 350.0f;
     g_GuideFlags |= 0x100;
     Guide_FadeOff();
 }
@@ -721,8 +721,8 @@ void rcbgGuideUpdateEx(struct RcbgGuide *sub, int a)
     RC_VEC4_COPY(v, sub->center);
     RC_VEC4_COPY(tgt, sub->center);
     v[1] -= sub->extent * 4.0f / scale;
-    if (v[1] < -sub->f6C) {
-        v[1] = -sub->f6C;
+    if (v[1] < -sub->maxCameraHeight) {
+        v[1] = -sub->maxCameraHeight;
         n = AtelGetGideMapActorNumber();
         for (i = 0; i < n; i++) {
             if (AtelGetGideMapActorInfo(i, &info) && (info.flags & 0x800)) {
@@ -1181,11 +1181,11 @@ S2Vt *Guide_MeshObject(struct RcbgGuide *sub) {
 }
 
 void rcbgGuideSetLimit(struct RcbgGuide *sub, float f) {
-    sub->f6C = f;
+    sub->maxCameraHeight = f;
 }
 
 float rcbgGuideGetLimit(struct RcbgGuide *sub) {
-    return sub->f6C;
+    return sub->maxCameraHeight;
 }
 
 int rcbgGuideGetFlags(void) {

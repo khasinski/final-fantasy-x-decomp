@@ -228,9 +228,9 @@ typedef struct YiSub180618 {
     u32 w00;
     u32 imgIdx;         /* 0: none, else index + 1 in YiRenderWork.images */
     u8 pad_08[6];
-    u16 h0E;            /* count of v20 */
+    u16 pointCount;
     u8 pad_10[0x10];
-    float v20[16][4];
+    float points[16][4]; /* around the object, for yiRender_calcBounds */
 } YiSub180618;
 
 typedef struct YiObj180618 {
@@ -341,8 +341,8 @@ typedef struct YiRenderWork {
     u32 w681B4;
     u32 w681B8;
     u32 w681BC;
-    float v681C0[4]; /* sent to VU1, like v681D0 and fogSlope */
-    float v681D0[4];
+    float clipCenter[4]; /* sent to VU1, like clipScale and fogSlope */
+    float clipScale[4]; /* 1 / largest distance from clipCenter */
     float boundsMin[4]; /* yiRender_calcBounds */
     float boundsMax[4];
     float boundsSize[4];

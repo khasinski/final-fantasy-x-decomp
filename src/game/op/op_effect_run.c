@@ -56,7 +56,7 @@ void op_effect_run_before(void)
     OpusPool *pool;
 
     if (g_OpDebugMode != 0 && debug->b2 != 0) {
-        func_002B4280(debug->h42 << 8);
+        func_002B4280(debug->textBlock << 8);
     }
     pool = g_OpusPools[0];
     if (pool->packetBase != 0) {
@@ -89,7 +89,7 @@ void op_effect_run_after(void)
     op_oef2_sound_cue_loop();
     debug = &g_OpDebugControls;
     if (g_OpDebugMode != 0 && debug->b2 != 0) {
-        func_002B4280(debug->h42 << 8);
+        func_002B4280(debug->textBlock << 8);
     }
     pool = g_OpusPools[0];
     if (pool->packetBase == 0) {

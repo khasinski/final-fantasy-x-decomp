@@ -277,14 +277,14 @@ void yiRender_init(YiRenderWork *s, int readQwc, int packetQwc, int chainQwc)
     yiPkUnpackMatrixDma(&s->lightColorMatrix, (R2Qw *)&s->lightColorPacket, 0x1C);
     yiPkUnpackMatrixDma((YiMatrix *)s->angleMatrix, (R2Qw *)&s->anglePacket, 0x20);
 
-    s->v681C0[0] = 2048.0f;
-    s->v681C0[1] = 2048.0f;
-    s->v681C0[2] = 8388608.0f;
-    s->v681C0[3] = 1.0f;
-    s->v681D0[0] = 1.0f / 1983.0f;
-    s->v681D0[1] = 1.0f / 1983.0f;
-    s->v681D0[2] = 1.0f / 8388607.0f;
-    s->v681D0[3] = 1.0f;
+    s->clipCenter[0] = 2048.0f;
+    s->clipCenter[1] = 2048.0f;
+    s->clipCenter[2] = 8388608.0f;
+    s->clipCenter[3] = 1.0f;
+    s->clipScale[0] = 1.0f / 1983.0f;
+    s->clipScale[1] = 1.0f / 1983.0f;
+    s->clipScale[2] = 1.0f / 8388607.0f;
+    s->clipScale[3] = 1.0f;
     s->scaleFactor[0] = s->scaleFactor[1] = s->scaleFactor[2] = s->scaleFactor[3] = 10.0f;
     s->colorMul[0] = s->colorMul[1] = s->colorMul[2] = s->colorMul[3] = 1.0f;
     s->colorAdd[0] = s->colorAdd[1] = s->colorAdd[2] = s->colorAdd[3] = 0.0f;
@@ -475,13 +475,13 @@ void yiRender_calcBounds(YiRenderWork *s)
         if (s->objects[i]->w14 != 1) {
             for (j = 0; j < s->objects[i]->count; j++) {
                 YiSub180618 *sub = &s->objects[i]->subs[j];
-                for (k = 0; k < sub->h0E; k++) {
+                for (k = 0; k < sub->pointCount; k++) {
                     for (m = 0; m < 3; m++) {
-                        if (s->boundsMin[m] > sub->v20[k][m]) {
-                            s->boundsMin[m] = sub->v20[k][m];
+                        if (s->boundsMin[m] > sub->points[k][m]) {
+                            s->boundsMin[m] = sub->points[k][m];
                         }
-                        if (s->boundsMax[m] < sub->v20[k][m]) {
-                            s->boundsMax[m] = sub->v20[k][m];
+                        if (s->boundsMax[m] < sub->points[k][m]) {
+                            s->boundsMax[m] = sub->points[k][m];
                         }
                     }
                 }
@@ -1095,9 +1095,9 @@ void yiRender_setupparamVU1(YiRenderWork *s)
         ((float *)p)[3] = s->screenMatrix.m[0][0];
     }
     p++;
-    *(YiBlk10 *)p = *(YiBlk10 *)s->v681C0;
+    *(YiBlk10 *)p = *(YiBlk10 *)s->clipCenter;
     p++;
-    *(YiBlk10 *)p = *(YiBlk10 *)s->v681D0;
+    *(YiBlk10 *)p = *(YiBlk10 *)s->clipScale;
     p++;
     *(YiBlk10 *)p = *(YiBlk10 *)&s->fogSlope;
     p++;

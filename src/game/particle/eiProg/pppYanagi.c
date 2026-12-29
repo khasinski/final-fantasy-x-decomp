@@ -1207,11 +1207,11 @@ typedef struct SimulationEvent {
     Vec4 direction;
     Vec4 variation;
     float windInterval;
-    u8 b74;
+    u8 cullBack;
     u8 useMatrix;
-    u8 b76;
-    u8 b77;
-    u8 b78;
+    u8 fog;
+    u8 modelZbuf;
+    u8 lit;
     u8 pad79;
     s16 group[4];
 } SimulationEvent;
@@ -1295,21 +1295,21 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
         rcbgPSimAddWind(w->simulation, &v1, &v2, key->windInterval);
     }
     drawFlags = &rcbgPSimGetDrawRequest(w->simulation)->flags;
-    *drawFlags = 4;
-    if (key->b74 != 0) {
-        *drawFlags = 0x14;
+    *drawFlags = MODEL_REQ_PATH3;
+    if (key->cullBack != 0) {
+        *drawFlags = MODEL_REQ_PATH3 | MODEL_REQ_CULL_BACK;
     }
     if (key->useMatrix != 0) {
-        *drawFlags = (*drawFlags & ~0x10) | 0x2000;
+        *drawFlags = (*drawFlags & ~MODEL_REQ_CULL_BACK) | MODEL_REQ_CLIP;
     }
-    if (key->b76 != 0) {
-        *drawFlags |= 0x200;
+    if (key->fog != 0) {
+        *drawFlags |= MODEL_REQ_FOG_VALUE;
     }
-    if (key->b77 != 0) {
-        *drawFlags |= 8;
+    if (key->modelZbuf != 0) {
+        *drawFlags |= MODEL_REQ_MODEL_ZBUF;
     }
-    if (key->b78 == 0) {
-        *drawFlags |= 0x20;
+    if (key->lit == 0) {
+        *drawFlags |= MODEL_REQ_UNLIT;
     }
     w->event = key;
     w->u.offset = w->u.velocity = w->u.acceleration = w->v.offset = w->v.velocity = w->v.acceleration = 0.0f;

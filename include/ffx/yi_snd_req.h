@@ -14,7 +14,7 @@ struct RcbgGuide {
     float matrix[16];
     float center[4];
     float extent, width, depth;
-    float f6C;       /* saved/restored through g_GuideSavedLimit */
+    float maxCameraHeight; /* saved/restored through g_GuideSavedLimit */
     u8 *walkBits; /* 64 by 64 map cells, one bit per cell */
     int frame;
     u8 pad78[8];

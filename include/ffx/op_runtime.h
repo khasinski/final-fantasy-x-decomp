@@ -18,7 +18,7 @@ typedef struct OpRuntimeState {
     s8 mode15;
     u8 pad16[2];
     int cameraHandle;
-    s32 w1C;
+    s32 showTestText;
     u8 pad20[0x1F];
     s8 b3F;
     u8 pad40[4];
