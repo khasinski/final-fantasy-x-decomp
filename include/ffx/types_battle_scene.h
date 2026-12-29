@@ -337,7 +337,7 @@ typedef struct GameState {
     u8 pad151F;
     BattleCommand previewCommand;
     BattleCommand mimicCommand;
-    u8 reelEntries[4][4]; /* MsGetReelEntry */
+    BattleReelEntry reelEntries[4]; /* MsGetReelEntry */
     s32 commandGil;
     s32 mimicGil;
     void *effectMemory; /* MsGetEffectMemory */

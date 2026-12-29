@@ -31,7 +31,7 @@ extern u8 g_BtlScriptListIndex;
 extern s32 g_BtlMoveSplineCounts[];
 extern float g_BtlEffectCameraFloats[];
 extern s32 g_BtlEffectCameraWords[];
-extern s32 g_BtlReelEntries[];
+extern BattleReelEntry g_BtlReelEntries[4];
 extern u16 g_BtlRandFixed;
 extern float g_MsBtlCenterScale;
 

@@ -113,6 +113,12 @@ typedef struct BattleCommandQueue {
     u8 ctbInterval;
 } BattleCommandQueue;
 
+/* Wakka's four reel results. Hit lists are concatenated in BtlChr.hitTargets. */
+typedef struct BattleReelEntry {
+    u8 result;
+    u8 hitCount;
+    u16 commandId;
+} BattleReelEntry;
 
 /* ======== types from the 0x1A8850-0x1D0D48 battle/party/system code (w4) ======== */
 

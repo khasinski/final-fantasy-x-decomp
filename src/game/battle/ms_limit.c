@@ -4,6 +4,8 @@
  * It turns the input windows of Tidus, Auron and Lulu (to_btl_hud.c) and Wakka's reels (effects 09609 and 09688) into
  * damage, and the two items of Rikku's mix into a command. The rest chooses whom a character's head looks at. */
 #include "common.h"
+#include "ffx/battle_ids.h"
+#include "ffx/effect_overlay.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -811,6 +813,13 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
 extern char g_MsRikkuPrepareReadFmt[], g_MsRikkuPrepareReadEnd[];
 #endif
 
+/* Group 13 file 32 is loaded on demand into a fixed EE buffer. */
+enum {
+    MIX_TABLE_GROUP = 13,
+    MIX_TABLE_FILE = 32,
+    MIX_TABLE_ADDR = 0x01ef0000
+};
+
 void MsRikkuLimitReadDone(CdReadRequest *req)
 {
     MsGetChr(req->user.character.id)->readPending = 0;
@@ -824,7 +833,7 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
     int tmp;
     int r = 0;
     MsGetCommand(id, 0, -1, &e->actions[e->actionIndex], &tmp);
-    if (tmp == 0x311E) {
+    if (tmp == BTL_CMD_MIX) {
 #ifdef FFX_TARGET_SEP28
         int size;
 #endif
@@ -834,13 +843,13 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
         e->cueState = 4;
         c->readPending = 1;
         c->params.usingOverdrive = 1;
-        GetCD()->f10(0xD);
+        GetCD()->f10(MIX_TABLE_GROUP);
 #ifdef FFX_TARGET_SEP28
-        size = GetCD()->f14(0x20);
+        size = GetCD()->f14(MIX_TABLE_FILE);
 #else
-        GetCD()->f14(0x20);
+        GetCD()->f14(MIX_TABLE_FILE);
 #endif
-        GetCD()->readFile(0x20, (void *)0x1EF0000, MsRikkuLimitReadDone, &arg);
+        GetCD()->readFile(MIX_TABLE_FILE, (void *)MIX_TABLE_ADDR, MsRikkuLimitReadDone, &arg);
 #ifdef FFX_TARGET_SEP28
         printf(g_MsRikkuPrepareReadFmt, size);
 #endif
@@ -873,7 +882,7 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
             for (j = 0; j < 2; j++) {
                 item = act->commandIds[j];
 
-                if (item != 0xFF && item != 0x311E && item != 0x3001 && n < 2) {
+                if (item != BTL_EMPTY_SLOT && item != BTL_CMD_MIX && item != BTL_CMD_ITEM && n < 2) {
                     items[n++] = item;
                 }
             }
@@ -884,11 +893,11 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
         } else {
             MsSaveItemUse(items[0], -1);
             MsSaveItemUse(items[1], -1);
-            items[0] &= 0xFFF;
+            items[0] &= BTL_ROW_MASK;
             if (items[0] < 0) {
                 items[0] = 0;
             }
-            items[1] &= 0xFFF;
+            items[1] &= BTL_ROW_MASK;
             if (items[1] < 0) {
                 items[1] = 0;
             }
@@ -898,7 +907,8 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
                 items[0] = i;
                 items[1] = item;
             }
-            cmd = ((MixCommandRow *)MsGetExcelData(items[1], (ExcelTable *)0x1EF0000, 0))->commandIds[items[0]];
+            /* The larger item selects a row, the smaller selects its column. */
+            cmd = ((MixCommandRow *)MsGetExcelData(items[1], (ExcelTable *)MIX_TABLE_ADDR, 0))->commandIds[items[0]];
         }
         act = e->actions;
         e->actionCount = 1;
@@ -970,12 +980,12 @@ void MsSetReelResult(int id, u8 *reels, float bonus, float base)
     u8 cmd_idx;
     BtlDamageSlot *slot;
     BattleActionData *cmd;
-    u8 *rec;
+    BattleReelEntry *rec;
 
     id = (u8)id;
     chr = MsGetChr(id);
 #ifndef FFX_BTL_LEGACY
-    if (id == 4) {
+    if (id == BTL_WAKKA) {
         chr->limitBonusValue = bonus;
         chr->limitBonusOn = 1;
         chr->limitBonusBase = base;
@@ -999,7 +1009,7 @@ void MsSetReelResult(int id, u8 *reels, float bonus, float base)
     hit_list = chr->hitTargets;
     hit_idx = 0;
     for (i = 0; i < 4; i++) {
-        rec = (u8 *)MsGetReelEntry(i);
+        rec = MsGetReelEntry(i);
         symbols = reels + i * 3;
         res = MsGetReelResultKind(symbols, &cnt);
 
@@ -1042,9 +1052,9 @@ void MsSetReelResult(int id, u8 *reels, float bonus, float base)
             res = 0;
             cnt = 0;
         }
-        rec[0] = res;
-        rec[1] = cnt;
-        *(u16 *)(rec + 2) = cmd_id;
+        rec->result = res;
+        rec->hitCount = cnt;
+        rec->commandId = cmd_id;
 #if defined(FFX_TARGET_OPM) || defined(FFX_TARGET_SEP28)
         printf(g_MsReelResultFmt, i, symbols[0], symbols[1], symbols[2], res, cnt, cmd_id);
 #endif
@@ -1069,7 +1079,7 @@ u8 *MsGetTargetListWakka(int character, int *hitCount, int reel, int *result) {
     u8 *r = 0;
     BtlChr *c;
     u8 *src;
-    u8 *e;
+    BattleReelEntry *e;
     int off;
     int i;
 
@@ -1080,16 +1090,16 @@ u8 *MsGetTargetListWakka(int character, int *hitCount, int reel, int *result) {
         r = c->targetList;
         for (; i < reel; i++) {
             e = MsGetReelEntry(i);
-            off += e[1];
+            off += e->hitCount;
         }
         e = MsGetReelEntry(i);
         if (hitCount != 0) {
-            *hitCount = e[1];
+            *hitCount = e->hitCount;
         }
         if (result != 0) {
-            *result = e[0];
+            *result = e->result;
         }
-        for (i = 0; i < e[1]; i++) {
+        for (i = 0; i < e->hitCount; i++) {
             r[i] = src[off + i];
         }
         for (; i < 31; i++) {
@@ -1214,16 +1224,16 @@ int MsGetChrReelKind(int character)
 
     if (MsBtlChrNumCheck(id)) {
         switch (MsGetChr(id)->currentCommandId) {
-        case 0x3074:
+        case BTL_CMD_ELEMENT_REELS:
             r = 0;
             break;
-        case 0x3075:
+        case BTL_CMD_ATTACK_REELS:
             r = 1;
             break;
-        case 0x3076:
+        case BTL_CMD_STATUS_REELS:
             r = 2;
             break;
-        case 0x3077:
+        case BTL_CMD_AUROCHS_REELS:
             r = 3;
             break;
         }
@@ -1281,7 +1291,7 @@ s32 msResetHeadTarget(BtlChr *c) {
 /* MsLimitTidusLearn compares the use counter against the threshold
  * at the same index as the overdrive command. */
 u16 g_TidusLimits[4] PAL_DATA("btl_tidus_limits") = {
-    0x3060, 0x3061, 0x3062, 0x3063,
+    BTL_CMD_SPIRAL_CUT, BTL_CMD_SLICE_AND_DICE, BTL_CMD_ENERGY_RAIN, BTL_CMD_BLITZ_ACE,
 };
 s32 g_TidusLimitNeeds[4] PAL_DATA("btl_tidus_limit_needs") = { 0, 10, 30, 80 };
 
