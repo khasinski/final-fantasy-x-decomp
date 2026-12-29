@@ -178,10 +178,6 @@ void MsEffectCamRegist(BtlChr *o);
 void MsEffectReflect(int id, BtlChr *c);
 void MsEffectEnd(BtlChr *c, s32 target, s32 mode, s32 flag);
 
-#ifdef FFX_TARGET_JP
-extern void func_20B8E0(int effectId);
-#endif
-
 void MsEffectStart(void)
 {
     int i;
@@ -287,9 +283,9 @@ void MsEffectStart(void)
                 MsMagicEffectEnd(i);
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsEffectOverlayInitFmt, eff_id, fx, fx->start, c->magicCameraState);
+#endif
+#if defined(FFX_TARGET_SEP28) || defined(FFX_TARGET_JP)
                 MsDebugPrintTargets(eff_id);
-#elif defined(FFX_TARGET_JP)
-                func_20B8E0(eff_id);
 #endif
                 FlushCache(0);
                 FlushCache(2);
