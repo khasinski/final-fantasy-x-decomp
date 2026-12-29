@@ -46,6 +46,17 @@ enum {
 enum { BTL_SIDE_ALLY = 0, BTL_SIDE_ENEMY = 1 };
 enum { BTL_TARGET_COUNT = BTL_MON_TOP + BTL_MON_COUNT };
 
+/* Allied and enemy Overdrive gauges grow in pixels per frame. */
+enum { BTL_GAUGE_FILL_STEP = 6 };
+
+/* Menu text follows the same order as the two status bitfields and the
+ * intervening turn counters. Libra uses the same IDs for immunities. */
+enum {
+    BTL_STATUS_TEXT_FIRST = 0x1006,
+    BTL_STATUS_TEXT_TIMED = 0x1012,
+    BTL_STATUS_TEXT_SECOND = 0x1020
+};
+
 /* Cursor memory is per player, with ten saved steps and up to four choices
  * per step. The live window stack only holds eight steps. */
 enum {
