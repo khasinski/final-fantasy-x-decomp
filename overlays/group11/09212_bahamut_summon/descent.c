@@ -8,16 +8,7 @@
 extern u8 *g_scene_work;
 extern u8 g_particle_mgr[];
 
-
-#define SHARED_FN bahamut_summon_fade_ascent_emitters_step
-#define SHARED_S1 g_scene_work
-#define SHARED_S2 particle_mgr_free
-#define SHARED_S3 g_particle_mgr
 #include "bahamut_ascent_emitter_fade.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
 
 void bahamut_summon_start_descent(void)
 {

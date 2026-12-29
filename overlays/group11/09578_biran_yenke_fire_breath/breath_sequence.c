@@ -193,21 +193,9 @@ void fire_breath_bone48_stream_par_task(W3Task *task)
     rcefTaskSetSeq(task, fire_breath_stream_trail_tick);
 }
 
-#define SHARED_FN fire_breath_stream_trail_tick
-#define SHARED_S1 fire_breath_smoke_puff_anime_task
-#define SHARED_S2 fire_breath_ember_puff_anime_task
-#define SHARED_S3 fire_breath_target_impact_par_task
 #include "fire_breath_stream_trail.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
 
-#define SHARED_FN fire_breath_smoke_puff_anime_task
-#define SHARED_S1 fire_breath_fade_out_12f
 #include "fire_breath_smoke_puff.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 void fire_breath_fade_out_12f(W3Task *task)
 {
@@ -221,11 +209,7 @@ void fire_breath_fade_out_12f(W3Task *task)
     rcefTaskWait(task, 12);
 }
 
-#define SHARED_FN fire_breath_ember_puff_anime_task
-#define SHARED_S1 fire_breath_fade_out_6f
 #include "fire_breath_ember_puff.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 void fire_breath_fade_out_6f(W3Task *task)
 {

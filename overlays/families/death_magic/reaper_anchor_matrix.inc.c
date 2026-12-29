@@ -1,5 +1,5 @@
-/* One function shared by containers 09487, 09730: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(float (*dst)[4], struct Chr *a1)
+/* One function shared by containers 09487, 09730; the includer declares the types and externs. */
+void reaper_compute_anchor_mtx(float (*dst)[4], struct Chr *a1)
 {
     float mat[4][4];
     float v[4];

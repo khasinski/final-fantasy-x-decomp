@@ -1,4 +1,4 @@
-/* One function shared by containers 09710, 09710: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
+/* One function shared by containers 09710, 09710: the includer defines SHARED_FN and SHARED_MOVE_Y, and declares the types and externs. */
 int SHARED_FN(Slot80 *p)
 {
     float m0[4][4];
@@ -12,7 +12,7 @@ int SHARED_FN(Slot80 *p)
     sceVu0ScaleVectorXYZ(v0, v0, 1.0f);
     mtx_look_dir(m0, v0);
     sceVu0CopyVector(m0[3], m1[3]);
-    m0[3][1] = SHARED_S1;
+    m0[3][1] = SHARED_MOVE_Y;
     func_01B04860(m0, 20.0f);
     mtx_make_scale_uniform(m2, p->pose.scale[0]);
     sceVu0MulMatrix(m0, m0, m2);

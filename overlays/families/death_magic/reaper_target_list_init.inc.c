@@ -1,5 +1,5 @@
-/* One function shared by containers 09487, 09730: the includer defines SHARED_FN and declares the types and externs. */
-int SHARED_FN(Elem3900 *p)
+/* One function shared by containers 09487, 09730; the includer declares the types and externs. */
+int reaper_targets_init(Elem3900 *p)
 {
     int flag;
     int i;

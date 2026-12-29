@@ -30,10 +30,6 @@ void scene_ppp_step_part(Slot80 *part)
     }
 }
 
-#define SHARED_FN scene_screen_fade_in_draw
 #include "screen_fade_in.inc.c"
-#undef SHARED_FN
 
-#define SHARED_FN scene_screen_flash_draw
 #include "shared/draw/screen/screen_flash.inc.c"
-#undef SHARED_FN

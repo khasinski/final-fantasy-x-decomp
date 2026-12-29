@@ -27,9 +27,9 @@ void blitzoff_ballup_init(void)
 }
 
 #define SHARED_FN blitzoff_ballup_update
-#define SHARED_S1 g_ballup_part
-#define SHARED_S2 g_ballup_pos
+#define SHARED_BALL_PART g_ballup_part
+#define SHARED_BALL_POSITION g_ballup_pos
 #include "blitzoff_ball_update.inc.c"
 #undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
+#undef SHARED_BALL_PART
+#undef SHARED_BALL_POSITION

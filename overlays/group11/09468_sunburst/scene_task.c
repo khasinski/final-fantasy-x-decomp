@@ -71,15 +71,9 @@ static __inline__ void light_set_target(ModelLight *light, float level)
     light->color[0] = light->color[1] = light->color[2] = level;
 }
 
-#define SHARED_FN calc_center
-#define SHARED_S1 g_root_pos_vec
-#define SHARED_S2 g_target_count
-#define SHARED_S3 g_target_ids
+#define SHARED_SCENE_ORIGIN g_root_pos_vec
 #include "shared/target/target_center_from_origin.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
+#undef SHARED_SCENE_ORIGIN
 
 /* Hides a battle character that is not a target, and remembers it for the end of the scene. */
 static __inline__ void hide_other(SunburstScene *scene, EgoTgts *targets, u8 *id)

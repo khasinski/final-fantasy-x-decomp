@@ -1,10 +1,10 @@
-/* One function shared by containers 09089, 09250, 09299, 09541, 09542, 09549, 09580, 09584, 09605, 09660, 09661, 09685, 09702, 09705, 09708, 09709, 09710, 09713, 09734, 09755: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(float *m, float *dir)
+/* One function shared by containers 09089, 09250, 09299, 09541, 09542, 09549, 09580, 09584, 09605, 09660, 09661, 09685, 09702, 09705, 09708, 09709, 09710, 09713, 09734, 09755; the includer declares the types and externs. */
+void mtx_look_dir(float *m, float *dir)
 {
     float x[4];
     float y[4];
     float z[4];
-    TtVec up = *(const TtVec *)SHARED_S1;
+    TtVec up = *(const TtVec *)g_look_at_up;
 
     sceVu0Normalize(z, dir);
     sceVu0OuterProduct(x, &up, z);

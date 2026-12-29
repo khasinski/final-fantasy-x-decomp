@@ -1,7 +1,7 @@
-/* One function shared by containers 09563, 09711: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
+/* One function shared by containers 09563, 09711; the includer declares the types and externs. */
 #include "shared/math/vector_ops.h"
 
-void SHARED_FN(SceneCamera *s)
+void scene_camera_update_slot(SceneCamera *s)
 {
     float eye[4] __attribute__((aligned(16)));
     float ref[4] __attribute__((aligned(16)));
@@ -9,17 +9,17 @@ void SHARED_FN(SceneCamera *s)
 
     if (Sg_GetCurExecFrames() != 0) {
         u8 mode;
-        SHARED_S1(&s->refTrack, s->ref);
-        SHARED_S1(&s->eyeTrack, s->eye);
-        SHARED_S2(&s->rollTrack, &s->roll);
-        SHARED_S3(&s->depthTrack, &s->screenDepth);
+        effect_camera_track_step_checked(&s->refTrack, s->ref);
+        effect_camera_track_step_checked(&s->eyeTrack, s->eye);
+        effect_camera_roll_step_checked(&s->rollTrack, &s->roll);
+        effect_camera_depth_step_checked(&s->depthTrack, &s->screenDepth);
         mode = s->mode;
         if (mode != 0) {
             if (mode == 1) {
-                SHARED_S4(s);
+                effect_camera_shake_apply(s);
             } else {
-                printf(SHARED_S5, mode);
-                SHARED_S6(14, SHARED_S7, 305);
+                printf(g_msg_camera_bad_mode, mode);
+                effect_debug_error_screen(14, g_kacam_file_name, 305);
             }
         }
     }
@@ -31,7 +31,7 @@ void SHARED_FN(SceneCamera *s)
             sceVu0ApplyMatrix(eye, s->transform, s->eye);
             sceVu0ApplyMatrix(ref, s->transform, s->ref);
         }
-        cam = SHARED_S8;
+        cam = g_effect_camera_id;
         MsCameraSetRect(cam, 1, eye);
         MsCameraSetRect(cam, 0, ref);
         MsCameraSetRoll(cam, s->roll);
@@ -40,10 +40,10 @@ void SHARED_FN(SceneCamera *s)
         ref[1] = 0.0f;
         ref[2] = 0.0f;
         ref[3] = 1.0f;
-        SHARED_S9(ref);
-        Cam_GetPos(SHARED_S8, 1, &eye[0], &eye[1], &eye[2]);
+        effect_get_map_center(ref);
+        Cam_GetPos(g_effect_camera_id, 1, &eye[0], &eye[1], &eye[2]);
         eye[3] = 1.0f;
         eye[1] = 0.0f;
-        op_num(SHARED_S10, (double)SHARED_S11(ref, eye));
+        op_num(g_msg_field_len, (double)vec3_distance(ref, eye));
     }
 }

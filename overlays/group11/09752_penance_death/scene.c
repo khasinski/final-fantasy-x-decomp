@@ -125,9 +125,7 @@ void effect_path3_flash_trapezoid(int cur, int start, int in, int hold_end, int 
     }
 }
 
-#define SHARED_FN scene_screen_flash_draw
 #include "shared/draw/screen/screen_flash.inc.c"
-#undef SHARED_FN
 
 OefParticleSlot *particle_slot_pool_alloc(OefParticleSlot *slot, int count)
 {
@@ -284,11 +282,7 @@ int mdc_count_total_vertices(MdcHdr *model)
 
 #include "families/penance/oef_slot_start.inc.c"
 
-#define SHARED_FN particle_slot_update_active
-#define SHARED_S1 g_particle_heap_mgr
 #include "families/penance/particle_slot_active_update.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 static __inline__ void penance_death_prepare_model(void)
 {

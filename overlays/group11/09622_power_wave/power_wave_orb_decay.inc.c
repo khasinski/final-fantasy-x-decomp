@@ -1,5 +1,5 @@
-/* One function shared by containers 09622, 09693: the includer defines SHARED_FN. */
-void SHARED_FN(EgoTaskCall *call)
+/* One function shared by containers 09622, 09693: the includer defines power_wave_orb_decay_task. */
+void power_wave_orb_decay_task(EgoTaskCall *call)
 {
     EgoDecayEffect *w = call->context;
 
@@ -12,7 +12,7 @@ void SHARED_FN(EgoTaskCall *call)
         if (w->remaining <= 0.0f) {
             w->remaining = 0.0f;
             w->state = 20;
-            SHARED_FN(call);
+            power_wave_orb_decay_task(call);
             return;
         }
         break;

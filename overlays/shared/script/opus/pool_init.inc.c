@@ -1,5 +1,5 @@
-/* One function shared by containers 09065, 09168, 09169, 09192, 09198, 09214, 09327, 09466, 09613, 09651, 09652, 09750: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(OvlR6Obj *o)
+/* One function shared by containers 09065, 09168, 09169, 09192, 09198, 09214, 09327, 09466, 09613, 09651, 09652, 09750; the includer declares the types and externs. */
+void opus_ovl_init(OvlR6Obj *o)
 {
     Slot80 *s;
     int i;
@@ -17,16 +17,16 @@ void SHARED_FN(OvlR6Obj *o)
         }
     }
     o->vt50 = g_overlay_header;
-    s = SHARED_S1;
+    s = g_particle_slots;
     for (i = 0; i < 64; i++) {
         memset(s, 0, sizeof(Slot80));
         s->slotIndex = i;
         s++;
-        SHARED_S2[i] = 0;
+        g_particle_slot_keys[i] = 0;
     }
     for (i = 63; i >= 0; i--) {
-        SHARED_S3[i] = 0;
+        g_particle_cfgs[i] = 0;
     }
-    memset(&SHARED_S4, 0, sizeof(HeapMgr));
+    memset(&g_particle_heap_mgr, 0, sizeof(HeapMgr));
     o->p0C = (char *)o + 0x21200;
 }

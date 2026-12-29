@@ -24,17 +24,7 @@ OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
 void opus_ovl_part_reset_all(int a);
 
-#define SHARED_FN opus_ovl_init
-#define SHARED_S1 g_particle_slots
-#define SHARED_S2 g_particle_slot_keys
-#define SHARED_S3 g_particle_cfgs
-#define SHARED_S4 g_particle_heap_mgr
 #include "pool_init.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
 
 void opus_ovl_shutdown(void)
 {
@@ -53,17 +43,11 @@ void effect_callback08_stub(void)
 {
 }
 
-#define SHARED_FN opus_ovl_run_before
-#define SHARED_S1 OpDebugPrintf
-#define SHARED_S2 g_msg_opus_packet_overflow
+#define SHARED_DEBUG_PRINTF OpDebugPrintf
 #include "before_run.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
+#undef SHARED_DEBUG_PRINTF
 
-#define SHARED_FN opus_ovl_run_after
 #include "after_run.inc.c"
-#undef SHARED_FN
 
 void effect_callback3c_stub(void)
 {
@@ -85,27 +69,11 @@ void opus_ovl_run_post(void)
     }
 }
 
-#define SHARED_FN opus_ovl_part_start
-#define SHARED_S1 g_particle_heap_mgr
-#define SHARED_S2 g_particle_slot_keys
-#define SHARED_S3 OpDebugPrintf
-#define SHARED_S4 g_msg_opus_no_particle_slot
-#define SHARED_S5 g_particle_slots
+#define SHARED_DEBUG_PRINTF OpDebugPrintf
 #include "particle_start.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
-#undef SHARED_S5
+#undef SHARED_DEBUG_PRINTF
 
-#define SHARED_FN opus_ovl_part_run
-#define SHARED_S1 g_particle_heap_mgr
-#define SHARED_S2 g_particle_slot_keys
 #include "particle_update.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
 
 void opus_ovl_part_push_cfgs(void)
 {
@@ -216,15 +184,7 @@ int opus_ovl_part_find_cfg(void *target)
     return -1;
 }
 
-#define SHARED_FN opus_ovl_boot
-#define SHARED_S1 g_work_mem
-#define SHARED_S2 g_effect_oef2
-#define SHARED_S3 opus_ovl_init
 #include "script_start.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
 
 #include "particle_slot_init.inc.c"
 

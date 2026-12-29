@@ -155,9 +155,7 @@ void obliteration_color_scale_step(int cur, int start, int fadeIn, int holdEnd, 
     yiSetColorScale(scale);
 }
 
-#define SHARED_FN scene_screen_flash_draw
 #include "shared/draw/screen/screen_flash.inc.c"
-#undef SHARED_FN
 
 void effect_ot_restore_gs_env(void)
 {
@@ -180,11 +178,7 @@ void obliteration_fb_fade_quad_step(int cur, int start, int fadeIn, int holdEnd,
 
 #include "families/penance/oef_slot_start.inc.c"
 
-#define SHARED_FN particle_slot_update_active
-#define SHARED_S1 g_particle_heap_mgr
 #include "families/penance/particle_slot_active_update.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 int obliteration_init(int eff_id)
 {

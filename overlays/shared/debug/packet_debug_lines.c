@@ -59,10 +59,4 @@ void vu0_ftoi4_xy(s32 *dst, float *src)
 #define DEBUG_LINE_EMIT effect_debug_draw_line_3d_gs
 #include "effect_debug_line_3d_draw.inc.c"
 
-#define SHARED_FN effect_debug_draw_axis_cross
-#define SHARED_S1 g_debug_cursor_pos
-#define SHARED_S2 effect_debug_draw_line_3d
 #include "debug_axis_cross_draw.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2

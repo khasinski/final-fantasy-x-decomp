@@ -17,10 +17,4 @@ extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 #define DEBUG_LINE_EMIT effect_debug_emit_line_xyz
 #include "shared/debug/effect_debug_line_3d_draw.inc.c"
 
-#define SHARED_FN effect_debug_draw_axis_cross
-#define SHARED_S1 g_debug_cursor_pos
-#define SHARED_S2 effect_debug_draw_line_3d
 #include "shared/debug/debug_axis_cross_draw.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2

@@ -1,5 +1,5 @@
-/* One function shared by containers 09142, 09232, 09575: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(float *a0, float (*dst)[4], int n, float x0, float y0, float z0, float x1, float y1, float z1)
+/* One function shared by containers 09142, 09232, 09575; the includer declares the types and externs. */
+void spline_init_linear_segment(float *a0, float (*dst)[4], int n, float x0, float y0, float z0, float x1, float y1, float z1)
 {
     int i;
     float (*p)[4] = dst;

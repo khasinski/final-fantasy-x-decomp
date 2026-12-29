@@ -41,16 +41,8 @@ void vec4_swap(float *a, float *b)
     sceVu0CopyVector(b, tmp);
 }
 
-#define SHARED_FN mtx_look_dir
-#define SHARED_S1 g_look_at_up
 #include "matrix_look_direction.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
-#define SHARED_FN mtx_look_at
-#define SHARED_S1 g_look_at_up
 #include "matrix_look_at.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 #include "shared/debug/effect_debug_output.inc.c"

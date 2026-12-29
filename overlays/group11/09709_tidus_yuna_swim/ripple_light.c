@@ -11,15 +11,9 @@ extern char g_msg_s1_hamonlight_init[];
 int effect_debug_log(char *, ...);
 void lake_build_surface_mtx_bone(float (*)[4], void *, int, float, float);
 
-#define SHARED_FN lake_ripple_light_init
-#define SHARED_S1 effect_debug_log
-#define SHARED_S2 g_msg_s1_hamonlight_init
-#define SHARED_S3 g_effect_frame
+#define SHARED_INIT_MESSAGE g_msg_s1_hamonlight_init
 #include "shared/battle/environment/lake_ripple_light_init.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
+#undef SHARED_INIT_MESSAGE
 
 int macalania_spring2_ripple_light_update(Slot80 *p)
 {

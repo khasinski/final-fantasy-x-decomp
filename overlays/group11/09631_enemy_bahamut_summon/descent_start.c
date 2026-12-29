@@ -8,17 +8,9 @@ int particle_mgr_free(void *mgr, void *particle);
 void *particle_mgr_start(void *mgr, void *particle, int index, float scale, int delay, int trigger, void *onFrame);
 void effect_target_set_transparent(int idx, int frames, float alpha);
 
-#define SHARED_FN bahamut_summon_fade_ascent_emitters_step
-#define SHARED_S1 g_scene_work
-#define SHARED_S2 particle_mgr_free
-#define SHARED_S3 g_particle_mgr
-#define SHARED_S4 DarkBahamutWork
+#define SHARED_SCENE_TYPE DarkBahamutWork
 #include "group11/09212_bahamut_summon/bahamut_ascent_emitter_fade.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
+#undef SHARED_SCENE_TYPE
 
 void bahamut_summon_start_descent(void)
 {

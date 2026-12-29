@@ -1,5 +1,5 @@
-/* One function shared by containers 09478, 09654: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(void)
+/* One function shared by containers 09478, 09654; the includer declares the types and externs. */
+void zanmato_scene_cleanup(void)
 {
     int i;
 

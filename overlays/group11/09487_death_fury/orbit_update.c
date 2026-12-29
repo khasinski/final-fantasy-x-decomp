@@ -16,6 +16,4 @@ extern u8 g_pppWorldScreenMatrix;
 
 extern void func_01B05610(void *, int, int, int, float, float);
 
-#define SHARED_FN reaper_orbit_part3_update
 #include "families/death_magic/reaper_orbit_update.inc.c"
-#undef SHARED_FN

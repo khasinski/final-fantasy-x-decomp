@@ -1,7 +1,7 @@
-/* One function shared by containers 09212, 09643: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(void)
+/* One function shared by containers 09212, 09643; the includer declares the types and externs. */
+void bahamut_summon_start_lit_descent(void)
 {
-    FadeScene *scene = (FadeScene *)SHARED_S1;
+    FadeScene *scene = (FadeScene *)g_scene_work;
     void *s4;
     ModelTrail *trail;
     FadeActor *first;
@@ -10,25 +10,25 @@ void SHARED_FN(void)
     P8Task *t;
     int i;
 
-    s4 = *SHARED_S2(SHARED_S3, 8);
+    s4 = *particle_mgr_get_shape_anim(g_particle_mgr, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
-        SHARED_S4(trail, s4);
+        model_trail_init(trail, s4);
         trail->steps = 0x96;
         trail->spacing = 2.0f;
         trail->startColor.rgba[3] = 0x18;
         trail++;
     }
     scene->set.enabled = 1;
-    SHARED_S5(SHARED_S3, &scene->actors[1]);
+    particle_mgr_free(g_particle_mgr, &scene->actors[1]);
     first = &scene->actors[6];
-    SHARED_S6(SHARED_S3, first, 6, 0.3f, 0, 0, 0);
+    particle_mgr_start(g_particle_mgr, first, 6, 0.3f, 0, 0, 0);
     MMI_COPY_VEC_A3(first->position, scene->origin);
     first->position[1] += -850.0f;
     first->rotation[1] = scene->set.yaw;
     first->scale[1] *= 1.5f;
     second = &scene->actors[7];
-    SHARED_S6(SHARED_S3, second, 7, 0.075f, 0, 0, 0);
+    particle_mgr_start(g_particle_mgr, second, 7, 0.075f, 0, 0, 0);
     MMI_COPY_VEC_A3(second->position, scene->origin);
     second->position[1] += -1070.0f;
     second->rotation[1] = scene->set.yaw;
@@ -40,11 +40,11 @@ void SHARED_FN(void)
         ang += 6.2831855f;
     }
     scene->angles[1] = ang;
-    SHARED_S7(-1, scene->model, scene->angles);
+    effect_target_make_scale_rot_mtx(-1, scene->model, scene->angles);
     INIT_TRAIL_LIGHTING(scene);
     scene->set.state = 1;
     scene->set.fadeFrames = 100;
-    t = SHARED_S8(SHARED_S9);
+    t = effect_task_alloc(bahamut_summon_fading_model_task);
     scene->set.drawTask = t;
-    SHARED_S10(t);
+    effect_task_enqueue(t);
 }

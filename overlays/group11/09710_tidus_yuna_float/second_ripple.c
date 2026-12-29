@@ -6,11 +6,10 @@ extern Slot80 g_s2_ripple_parts[];
 extern struct Chr *g_tidus_chr;
 extern struct Chr *g_yuna_chr;
 
-
 extern void lake_build_surface_mtx_bone3(void *, struct Chr *, float, float);
 
 #define SHARED_FN macalania_spring3_s2_ripple_update
-#define SHARED_S1 g_s2_ripple_parts
+#define SHARED_RIPPLE_PARTS g_s2_ripple_parts
 #include "lake_character_ripple_update.inc.c"
 #undef SHARED_FN
-#undef SHARED_S1
+#undef SHARED_RIPPLE_PARTS

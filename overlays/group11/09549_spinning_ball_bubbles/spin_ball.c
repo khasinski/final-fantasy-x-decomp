@@ -52,9 +52,9 @@ void blitzoff_spinball_init(void)
 }
 
 #define SHARED_FN blitzoff_spinball_update
-#define SHARED_S1 g_spinball_part
-#define SHARED_S2 g_spinball_pos
+#define SHARED_BALL_PART g_spinball_part
+#define SHARED_BALL_POSITION g_spinball_pos
 #include "blitzoff_ball_update.inc.c"
 #undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
+#undef SHARED_BALL_PART
+#undef SHARED_BALL_POSITION

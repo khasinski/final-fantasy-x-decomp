@@ -1,5 +1,5 @@
-/* One function shared by containers 09206, 09475: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(float *out, float *p0, float *p1, float *p2)
+/* One function shared by containers 09206, 09475; the includer declares the types and externs. */
+void tri_calc_normal(float *out, float *p0, float *p1, float *p2)
 {
     float ax = p1[0] - p0[0];
     float ay = p1[1] - p0[1];

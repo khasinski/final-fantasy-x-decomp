@@ -1,36 +1,36 @@
-/* One function shared by containers 09418, 09525: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(float *a0, u_long128 *pts, int n)
+/* One function shared by containers 09418, 09525: the includer defines SHARED_POINT_MESSAGE, SHARED_SPLINE_PACKET and SHARED_SPLINE_POINT_INDEX and declares the types and externs. */
+void debug_spline_editor_update(float *a0, u_long128 *pts, int n)
 {
     float mtx[16];
-    u_long128 *cur = &pts[SHARED_S1];
+    u_long128 *cur = &pts[SHARED_SPLINE_POINT_INDEX];
 
-    SHARED_S2 = *cur;
-    SHARED_S3(&SHARED_S2, 0, 0);
-    if (SHARED_S4 != 0) {
-        if (SHARED_S5 & 0x100) {
-            SHARED_S6((float (*)[4])pts, n);
-        } else if (SHARED_S7 < 2) {
-            if (SHARED_S5 & 2) {
-                SHARED_S1++;
-                if (SHARED_S1 >= n) {
-                    SHARED_S1 = 0;
+    g_debug_cursor_pos = *cur;
+    effect_debug_pad_transform_ctrl(&g_debug_cursor_pos, 0, 0);
+    if (g_debug_pad_held != 0) {
+        if (g_debug_pad_trig & 0x100) {
+            debug_print_vec4_array((float (*)[4])pts, n);
+        } else if (g_debug_move_mode < 2) {
+            if (g_debug_pad_trig & 2) {
+                SHARED_SPLINE_POINT_INDEX++;
+                if (SHARED_SPLINE_POINT_INDEX >= n) {
+                    SHARED_SPLINE_POINT_INDEX = 0;
                 }
             reload:
-                cur = &pts[SHARED_S1];
-                SHARED_S2 = *cur;
-            } else if (SHARED_S5 & 1) {
-                SHARED_S1--;
-                if (SHARED_S1 < 0) {
-                    SHARED_S1 = n - 1;
+                cur = &pts[SHARED_SPLINE_POINT_INDEX];
+                g_debug_cursor_pos = *cur;
+            } else if (g_debug_pad_trig & 1) {
+                SHARED_SPLINE_POINT_INDEX--;
+                if (SHARED_SPLINE_POINT_INDEX < 0) {
+                    SHARED_SPLINE_POINT_INDEX = n - 1;
                 }
                 goto reload; /* goto: shared point-reload tail with previous branch */
             }
         }
-        *cur = SHARED_S2;
-        printf(SHARED_S8, ((float *)cur)[0], ((float *)cur)[1], ((float *)cur)[2]);
+        *cur = g_debug_cursor_pos;
+        printf(SHARED_POINT_MESSAGE, ((float *)cur)[0], ((float *)cur)[1], ((float *)cur)[2]);
         op_spline_xyz_table(a0, (float *)pts, n);
     }
-    SHARED_S9();
+    debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
-    op_spline_draw_path3(pts, a0, n, mtx, SHARED_S10);
+    op_spline_draw_path3(pts, a0, n, mtx, SHARED_SPLINE_PACKET);
 }

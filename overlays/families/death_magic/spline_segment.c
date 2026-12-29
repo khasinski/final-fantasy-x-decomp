@@ -10,6 +10,4 @@ void effect_debug_print_vec4_array(float (*v)[4], int n)
     }
 }
 
-#define SHARED_FN spline_init_linear_segment
 #include "shared/math/spline_linear_segment_init.inc.c"
-#undef SHARED_FN

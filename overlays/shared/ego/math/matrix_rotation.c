@@ -9,11 +9,7 @@ extern float eff_sin_t[];   /* sine table, 4096 entries */
 
 void ego_mtx_mul(float (*dst)[4], float (*a)[4], float (*b)[4]);
 
-#define SHARED_FN ego_mtx_rot_xyz
-#define SHARED_S1 ego_mtx_mul
 #include "rotation_xyz.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 void ego_mtx_rot_yxz(register float (*out)[4], register int *ang)
 {

@@ -1,5 +1,5 @@
-/* One function shared by containers 09194, 09647: the includer defines SHARED_FN and declares the types and externs. */
-static __inline__ void SHARED_FN(float *dst)
+/* One function shared by containers 09194, 09647; the includer declares the types and externs. */
+static __inline__ void calc_center(float *dst)
 {
     float pos[4];
     float sum[4];

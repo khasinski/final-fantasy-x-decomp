@@ -7,15 +7,4 @@ extern int g_ready_sent;
 extern int g_motion_ready;
 extern int g_effect_id;
 
-
-#define SHARED_FN timed_effect_ready_poll_motion
-#define SHARED_S1 g_cue_done
-#define SHARED_S2 g_ready_sent
-#define SHARED_S3 g_effect_id
-#define SHARED_S4 g_motion_ready
 #include "timed_effect_motion_ready.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4

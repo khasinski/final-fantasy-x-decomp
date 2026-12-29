@@ -1,8 +1,8 @@
-/* One function shared by containers 09047, 09125: the includer defines SHARED_FN and declares the types and externs. */
+/* One function shared by containers 09047, 09125; the includer declares the types and externs. */
 #ifdef FFX_EFFECT_JP_060
-void SHARED_FN(EgoAttachArg *arg)
+void EgoNode_detach(EgoAttachArg *arg)
 #else
-void SHARED_FN(register EgoAttachArg *arg)
+void EgoNode_detach(register EgoAttachArg *arg)
 #endif
 {
     EgoNode *node = arg->node;

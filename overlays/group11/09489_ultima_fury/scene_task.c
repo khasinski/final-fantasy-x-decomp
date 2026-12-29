@@ -31,15 +31,9 @@ static __inline__ void ego_flash_free(ColorTransition *flash)
     EgoFlash_free(&m);
 }
 
-#define SHARED_FN calc_center
-#define SHARED_S1 &g_root_pos.v
-#define SHARED_S2 g_target_count
-#define SHARED_S3 g_target_ids
+#define SHARED_SCENE_ORIGIN &g_root_pos.v
 #include "shared/target/target_center_from_origin.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
+#undef SHARED_SCENE_ORIGIN
 
 static __inline__ void hide_bystander(EgoTgts *targets, UltimaFuryScene *scene, u8 *list)
 {

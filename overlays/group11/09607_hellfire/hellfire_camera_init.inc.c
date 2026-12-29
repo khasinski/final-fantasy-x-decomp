@@ -1,11 +1,11 @@
-/* One function shared by containers 09607, 09656: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(void)
+/* One function shared by containers 09607, 09656; the includer declares the types and externs. */
+void hellfire_camera_init(void)
 {
-    ParticleScene9607 *scene = SHARED_S1;
+    ParticleScene9607 *scene = g_scene_work;
     ParticleMeshTransform *obj;
 
-    SHARED_S2(0);
-    obj = SHARED_S3(0);
+    effect_camera_init(0);
+    obj = effect_camera_get_slot(0);
     obj->active = 1;
     sceVu0UnitMatrix(obj->matrix);
     sceVu0RotMatrixY(obj->matrix, obj->matrix, scene->heading);

@@ -24,25 +24,9 @@ extern void effect_debug_line_pkt_free(void);
 extern void effect_debug_emit_line_xy(u32, u32, u32, u32, u64);
 extern void vu0_ftoi4_xy(s32 *, float *);
 
-#define SHARED_FN debug_draw_subdivided_line
-#define SHARED_S1 effect_debug_line_pkt_alloc
-#define SHARED_S2 vu0_ftoi4_xy
-#define SHARED_S3 effect_debug_emit_line_xy
-#define SHARED_S4 effect_debug_line_pkt_free
 #include "shared/debug/debug_subdivided_line_draw.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
 
-#define SHARED_FN debug_draw_axis_cross
-#define SHARED_S1 g_debug_cursor_pos
-#define SHARED_S2 debug_draw_subdivided_line
 #include "shared/debug/debug_cursor_axes_draw.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
 
 void debug_print_vec4_array(float (*m)[4], int n)
 {
@@ -57,29 +41,13 @@ void debug_print_vec4_array(float (*m)[4], int n)
 #include "shared/math/spline_line.inc.c"
 #undef SPLINE_INIT_LINE
 
-#define SHARED_FN debug_spline_editor_update
-#define SHARED_S1 g_debug_spline_point
-#define SHARED_S2 g_debug_cursor_pos
-#define SHARED_S3 effect_debug_pad_transform_ctrl
-#define SHARED_S4 g_debug_pad_held
-#define SHARED_S5 g_debug_pad_trig
-#define SHARED_S6 debug_print_vec4_array
-#define SHARED_S7 g_debug_move_mode
-#define SHARED_S8 g_msg_debug_spline_point
-#define SHARED_S9 debug_draw_axis_cross
-#define SHARED_S10 g_debug_spline_color
+#define SHARED_SPLINE_POINT_INDEX g_debug_spline_point
+#define SHARED_POINT_MESSAGE g_msg_debug_spline_point
+#define SHARED_SPLINE_PACKET g_debug_spline_color
 #include "shared/debug/debug_edit_spline_points.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
-#undef SHARED_S5
-#undef SHARED_S6
-#undef SHARED_S7
-#undef SHARED_S8
-#undef SHARED_S9
-#undef SHARED_S10
+#undef SHARED_SPLINE_POINT_INDEX
+#undef SHARED_POINT_MESSAGE
+#undef SHARED_SPLINE_PACKET
 
 void salvage_sin_debris_clear(void)
 {

@@ -4,21 +4,12 @@
 extern float g_dive_surface_y;
 extern char g_msg_s1_dive_init[];
 
-
 extern int effect_debug_log(char *, ...);
 struct Chr;
 struct Vec4;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-#define SHARED_FN lake_build_surface_mtx_bone3
-#define SHARED_S1 chr_get_elem_mtx_normalized
-#define SHARED_S2 mtx_look_dir
-#define SHARED_S3 mtx_make_scale_uniform
 #include "shared/battle/environment/lake_surface_matrix.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
 
 int macalania_spring1_dive_init(Slot80 *p)
 {

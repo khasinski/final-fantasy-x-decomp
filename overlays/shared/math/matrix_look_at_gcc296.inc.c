@@ -1,11 +1,11 @@
-/* One function shared by containers 09142, 09232, 09395, 09473, 09487, 09574, 09575, 09706, 09730: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(float *m, float *from, float *to)
+/* One function shared by containers 09142, 09232, 09395, 09473, 09487, 09574, 09575, 09706, 09730; the includer declares the types and externs. */
+void mtx_look_at(float *m, float *from, float *to)
 {
     float delta[4];
     float x[4];
     float y[4];
     float z[4];
-    TtVec up = *(const TtVec *)SHARED_S1;
+    TtVec up = *(const TtVec *)g_look_at_up;
 
     sceVu0SubVector(delta, to, from);
     sceVu0Normalize(z, delta);

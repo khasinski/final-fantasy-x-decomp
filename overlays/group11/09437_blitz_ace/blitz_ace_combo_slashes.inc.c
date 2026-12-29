@@ -1,8 +1,8 @@
-/* One function shared by containers 09437, 09494: the includer defines SHARED_WORK, the type of its scene. */
+/* One function shared by containers 09437, 09494: the includer defines BlitzAceWork, the type of its scene. */
 void blitz_ace_combo_slashes_start(void)
 {
     float pos[4];
-    SHARED_WORK *w = g_scene_work;
+    BlitzAceWork *w = g_scene_work;
     P8PObj *slash;
     int i;
 

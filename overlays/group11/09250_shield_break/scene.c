@@ -18,18 +18,8 @@ extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 
 extern int timed_effect_ring_end(void *);
-#define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 g_cue_done
-#define SHARED_S2 g_ready_sent
-#define SHARED_S3 g_effect_id
-#define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_preincrement.inc.c"
 #include "shared/battle/resident_globals.h"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
 
 int shield_break_effect_update(void)
 {

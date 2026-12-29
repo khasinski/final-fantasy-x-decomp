@@ -1,5 +1,5 @@
-/* One function shared by containers 09047, 09251, 09526: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(register float (*out)[4], register int *ang)
+/* One function shared by containers 09047, 09251, 09526; the includer declares the types and externs. */
+void ego_mtx_rot_xyz(register float (*out)[4], register int *ang)
 {
     float m0[4][4];
     float m1[4][4];
@@ -42,7 +42,7 @@ void SHARED_FN(register float (*out)[4], register int *ang)
     m1[3][1] = 0.0f;
     m1[3][2] = 0.0f;
     m1[3][3] = 1.0f;
-    SHARED_S1(m1, m1, m0);
+    ego_mtx_mul(m1, m1, m0);
     s = P6_SIN(ang[0]);
     c = P6_COS(ang[0]);
     m0[0][0] = 1.0f;
@@ -57,5 +57,5 @@ void SHARED_FN(register float (*out)[4], register int *ang)
     m0[2][1] = -s;
     m0[2][2] = c;
     m0[2][3] = 0.0f;
-    SHARED_S1(out, m0, m1);
+    ego_mtx_mul(out, m0, m1);
 }

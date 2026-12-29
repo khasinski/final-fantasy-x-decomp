@@ -1,5 +1,5 @@
-/* One function shared by containers 09459, 09578: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(W3Task *t)
+/* One function shared by containers 09459, 09578; the includer declares the types and externs. */
+void fire_breath_smoke_puff_anime_task(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
     RcefObj *s = (RcefObj *)t->frame[t->sp].count;
@@ -40,6 +40,6 @@ void SHARED_FN(W3Task *t)
     o->scale_vel[1] = 0.008f;
     o->scale_vel[2] = 0.008f;
     rcefObjAnimeStart(&g_RcefMainCtx, o, 0);
-    rcefTaskSetSeq(t, SHARED_S1);
+    rcefTaskSetSeq(t, fire_breath_fade_out_12f);
     rcefTaskWait(t, 20);
 }

@@ -1,23 +1,23 @@
-/* One function shared by containers 09337, 09412, 09702: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
+/* One function shared by containers 09337, 09412, 09702: the includer defines SHARED_INIT_MESSAGE and declares the types and externs. */
 #include "ffx/oef2.h"
-int SHARED_FN(int a)
+int timed_effect_single_ring_init(int a)
 {
     u8 *base;
     HeapCfg *c;
 
-    SHARED_S1(SHARED_S2);
-    base = SHARED_S3;
-    SHARED_S4 = base;
-    SHARED_S5 = base + 0x80000;
-    SHARED_S6 = a;
-    SHARED_S7 = (Oef2Hdr *)SHARED_S8;
-    op_oef2_set2(SHARED_S7);
-    op_oef2_tex_clut_cue_multi(SHARED_S7, 0, 1000, 0x2000);
-    SHARED_S9 = op_oef2_a_get(SHARED_S7, OEF2_TABLE_PARTICLES, 0);
-    _pppInitData(SHARED_S9, g_particle_prop_ops);
-    pppInitEnv(&SHARED_S10, SHARED_S9, SHARED_S4, 0x80000);
-    c = SHARED_S9;
-    BindParticleResources(&SHARED_S10, c);
-    SHARED_S11(&SHARED_S12, SHARED_S13, 1);
+    effect_debug_log(SHARED_INIT_MESSAGE);
+    base = g_work_mem;
+    g_particle_heap_buf = base;
+    g_ppp_packet_buf = base + 0x80000;
+    g_effect_id = a;
+    g_effect_oef2 = (Oef2Hdr *)g_effect_oef2_data;
+    op_oef2_set2(g_effect_oef2);
+    op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
+    g_particle_cfg = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_PARTICLES, 0);
+    _pppInitData(g_particle_cfg, g_particle_prop_ops);
+    pppInitEnv(&g_particle_heap_mgr, g_particle_cfg, g_particle_heap_buf, 0x80000);
+    c = g_particle_cfg;
+    BindParticleResources(&g_particle_heap_mgr, c);
+    timed_effect_ring_init(&g_tt_scene, g_effect_timeline, 1);
     return 1;
 }

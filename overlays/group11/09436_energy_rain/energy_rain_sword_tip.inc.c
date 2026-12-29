@@ -1,12 +1,12 @@
-/* One function shared by containers 09436, 09493: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(P8PObj *ctx)
+/* One function shared by containers 09436, 09493; the includer declares the types and externs. */
+void energy_rain_track_sword_tip(P8PObj *ctx)
 {
     sceVu0FMATRIX m;
     sceVu0FVECTOR v;
     void *s0;
     float s;
 
-    s0 = SHARED_S1(-1, 0);
+    s0 = effect_target_get_weapon_handle(-1, 0);
     Ch_ElemGetMatrix(s0, 0, m);
     s = 1000.0f / Ch_GetDataScale(s0);
     sceVu0ScaleVectorXYZ(m[0], m[0], s);

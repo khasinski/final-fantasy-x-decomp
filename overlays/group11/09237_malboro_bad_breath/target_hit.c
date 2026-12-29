@@ -15,11 +15,7 @@ void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 void bad_breath_seq_init_stream2_wait_cue(W3Task *t);
 void rcef_seq_end_caster_motion0_finish(W3Task *t);
 
-#define SHARED_FN bad_breath_target_hit_par_task
-#define SHARED_S1 rcef_seq_task_finish
 #include "bad_breath_target_hit.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 void bad_breath_caster_motion_7a_wait(W3Task *t)
 {

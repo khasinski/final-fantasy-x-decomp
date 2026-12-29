@@ -1,5 +1,5 @@
-/* One function shared by containers 09109, 09286, 09437: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
+/* One function shared by containers 09109, 09286, 09437; the includer declares the types and externs. */
+void animated_trail_draw(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
 {
     EffectVec mat0[4];
     EffectVec mat1[4];

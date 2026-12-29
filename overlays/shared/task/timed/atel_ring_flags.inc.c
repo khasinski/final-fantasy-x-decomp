@@ -1,20 +1,20 @@
-/* One function shared by containers 09299, 09702: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
+/* One function shared by containers 09299, 09702: the includer defines SHARED_FN, and declares the types and externs. */
 int SHARED_FN(void)
 {
-    if (SHARED_S1 == 0) return 0;
-    g_PppCurrentHeapMgr = &SHARED_S2;
+    if (g_motion_ready == 0) return 0;
+    g_PppCurrentHeapMgr = &g_particle_heap_mgr;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = SHARED_S3;
+    g_pppPacketPtr = g_ppp_packet_buf;
     if (AtelGetEffectFlag(0) != 0) {
-        SHARED_S4(&SHARED_S5);
+        timed_effect_ring_update(&g_tt_scene);
     }
     if (AtelGetEffectFlag(1) != 0) {
-        SHARED_S6(&SHARED_S5);
-        SHARED_S7(SHARED_S8, SHARED_S9);
-        MsEffectTerminate(SHARED_S10);
+        timed_effect_ring_end(&g_tt_scene);
+        effect_debug_log(g_msg_effect_terminate_time, g_effect_frame);
+        MsEffectTerminate(g_effect_id);
         return 1;
     }
-    SHARED_S9 = SHARED_S9 + 1;
+    g_effect_frame = g_effect_frame + 1;
     return 1;
 }

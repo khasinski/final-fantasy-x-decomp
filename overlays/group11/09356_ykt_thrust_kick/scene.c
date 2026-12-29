@@ -216,23 +216,7 @@ void thrust_kick_eject_setup_delay18(W3Task *t)
     rcefTaskWait(t, 18);
 }
 
-#define SHARED_FN thrust_kick_eject_spin_phase1
-#define SHARED_S1 g_target_motion_frame
-#define SHARED_S2 g_target_base_mtx
-#define SHARED_S3 g_target_offset
-#define SHARED_S4 g_target_velocity
-#define SHARED_S5 g_target_accel
-#define SHARED_S6 g_target_scale
-#define SHARED_S7 thrust_kick_eject_spin_phase2
 #include "thrust_kick_eject_spin.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
-#undef SHARED_S5
-#undef SHARED_S6
-#undef SHARED_S7
 
 void thrust_kick_eject_spin_phase2(W3Task *t)
 {

@@ -16,6 +16,4 @@ extern u8 g_pppWorldViewMatrix;
 extern u8 g_pppScreenMatrix;
 extern u8 g_pppWorldScreenMatrix;
 
-#define SHARED_FN reaper_aura_part2_update
 #include "families/death_magic/reaper_aura_update.inc.c"
-#undef SHARED_FN

@@ -15,17 +15,7 @@ extern float doom_get_target_thickness(s32);
 extern void MsGetMapCenter(void *);
 extern void mtx_look_at(void *, void *, void *);
 
-#define SHARED_FN doom_compute_anchor_pos
-#define SHARED_S1 effect_chr_get_team_side
-#define SHARED_S2 g_caster_id
-#define SHARED_S3 g_target_id
-#define SHARED_S4 doom_get_target_thickness
 #include "doom_anchor_position.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
 
 void doom_build_reaper_mtx(void *out_mtx) {
     float scale_mtx[16];

@@ -10,7 +10,6 @@ extern int g_cloud_life_frames;
 extern float g_breath_start_pos[4];
 extern float g_cloud_velocity[4];
 
-
 void bad_breath_seq_emit_clouds_loop(W3Task *t);
 void bad_breath_seq_apply_all_damage_wait(W3Task *t);
 void bad_breath_cloud_puff_spawn_task(W3Task *t);
@@ -82,14 +81,4 @@ void bad_breath_bone119_mouth_par_task(W3Task *t)
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-#define SHARED_FN bad_breath_cloud_puff_spawn_task
-#define SHARED_S1 g_cloud_life_frames
-#define SHARED_S2 g_breath_start_pos
-#define SHARED_S3 g_cloud_velocity
-#define SHARED_S4 bad_breath_cloud_puff_wave_tick
 #include "bad_breath_spawn_cloud_puff.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4

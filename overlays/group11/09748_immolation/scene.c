@@ -11,7 +11,6 @@
  */
 #include "families/penance/oef_particle_slot.h"
 
-
 extern T6_PrOps g_particle_prop_ops[];
 extern int g_cue_done;
 extern int g_ready_sent;
@@ -55,9 +54,7 @@ void vec3_from_yaw_len(float *out, int angle, float len)
 #include "shared/math/vector_from_yaw.inc.c"
 }
 
-#define SHARED_FN scene_screen_flash_draw
 #include "shared/draw/screen/screen_flash.inc.c"
-#undef SHARED_FN
 
 #ifdef FFX_EFFECT_EARLY_PENANCE
 #define TARGET_SCALE 0.15f
@@ -108,11 +105,7 @@ void penance_actor_set_motion(PenanceActor *actor, int motion)
 
 #include "families/penance/oef_slot_start.inc.c"
 
-#define SHARED_FN particle_slot_update_active
-#define SHARED_S1 g_particle_heap_mgr
 #include "families/penance/particle_slot_active_update.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 int immolation_init(int eff_id)
 {

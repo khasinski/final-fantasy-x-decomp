@@ -8,7 +8,6 @@ extern struct Chr *g_tidus_chr;
 extern struct Chr *g_yuna_chr;
 extern char g_msg_s3_hamon_init[];
 
-
 extern void lake_build_surface_mtx_bone3(void *, struct Chr *, float, float);
 extern int effect_debug_log(char *, ...);
 
@@ -24,7 +23,7 @@ int macalania_spring3_s3_ripple_init(Slot80 *p)
 }
 
 #define SHARED_FN macalania_spring3_s3_ripple_update
-#define SHARED_S1 g_s3_ripple_parts
+#define SHARED_RIPPLE_PARTS g_s3_ripple_parts
 #include "lake_character_ripple_update.inc.c"
 #undef SHARED_FN
-#undef SHARED_S1
+#undef SHARED_RIPPLE_PARTS

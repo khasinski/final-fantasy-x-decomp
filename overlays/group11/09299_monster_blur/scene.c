@@ -47,41 +47,11 @@ int effect_callback08_stub(void)
     return 1;
 }
 
-#define SHARED_FN timed_effect_ready_poll
-#define SHARED_S1 g_cue_done
-#define SHARED_S2 g_ready_sent
-#define SHARED_S3 g_effect_id
-#define SHARED_S4 g_motion_ready
 #include "shared/task/timed/timed_effect_ready_poll.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
 
 #define SHARED_FN timed_effect_flag_update
-#define SHARED_S1 g_motion_ready
-#define SHARED_S2 g_particle_heap_mgr
-#define SHARED_S3 g_ppp_packet_buf
-#define SHARED_S4 timed_effect_ring_update
-#define SHARED_S5 g_tt_scene
-#define SHARED_S6 timed_effect_ring_end
-#define SHARED_S7 effect_debug_log
-#define SHARED_S8 g_msg_effect_terminate_time
-#define SHARED_S9 g_effect_frame
-#define SHARED_S10 g_effect_id
 #include "shared/task/timed/atel_ring_flags.inc.c"
 #undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
-#undef SHARED_S5
-#undef SHARED_S6
-#undef SHARED_S7
-#undef SHARED_S8
-#undef SHARED_S9
-#undef SHARED_S10
 
 int effect_callback3c_stub(void)
 {

@@ -1,5 +1,5 @@
-/* One function shared by containers 09356, 09554: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(W3Task *t)
+/* One function shared by containers 09356, 09554; the includer declares the types and externs. */
+void thrust_kick_eject_spin_phase1(W3Task *t)
 {
     int tgt = g_RcefMainCtx.targets[0];
     int hnd;
@@ -8,31 +8,31 @@ void SHARED_FN(W3Task *t)
     float m[16];
 
     hnd = rcefGetChrElemNo(tgt, 6);
-    if (SHARED_S1 < 20) {
-        ang = rcefLerp(2, 0.0f, 3.1415927f, (float)SHARED_S1 / 20.0f);
+    if (g_target_motion_frame < 20) {
+        ang = rcefLerp(2, 0.0f, 3.1415927f, (float)g_target_motion_frame / 20.0f);
     } else {
         ang = 3.1415927f;
     }
     p[0] = 0;
     p[1] = rcefGetChrDir(tgt);
     p[2] = ang;
-    rcefCalcChrElemRotMatrix(tgt, hnd, SHARED_S2, p);
-    VEC3_ADD(SHARED_S2 + 48, SHARED_S2 + 48, SHARED_S3);
-    VEC3_ADD(SHARED_S3, SHARED_S3, SHARED_S4);
-    VEC3_ADD(SHARED_S4, SHARED_S4, SHARED_S5);
-    rcefSetChrBaseMatrix(tgt, (float *)SHARED_S2, 0);
-    SHARED_S1++;
-    if (SHARED_S1 >= 21) {
+    rcefCalcChrElemRotMatrix(tgt, hnd, g_target_base_mtx, p);
+    VEC3_ADD(g_target_base_mtx + 48, g_target_base_mtx + 48, g_target_offset);
+    VEC3_ADD(g_target_offset, g_target_offset, g_target_velocity);
+    VEC3_ADD(g_target_velocity, g_target_velocity, g_target_accel);
+    rcefSetChrBaseMatrix(tgt, (float *)g_target_base_mtx, 0);
+    g_target_motion_frame++;
+    if (g_target_motion_frame >= 21) {
         int caster = g_RcefMainCtx.caster;
 
         rcefSetDamage(tgt, 28);
-        SHARED_S3[1] -= SHARED_S6[1] * 4.0f;
-        SHARED_S1 = 0;
+        g_target_offset[1] -= g_target_scale[1] * 4.0f;
+        g_target_motion_frame = 0;
         rcefBlurStart(2, 64, 30);
         rcefGetChrMatrixOpt(caster, 0, m);
-        VEC3_SCALE(SHARED_S4, m + 8, -100.0f);
-        SHARED_S5[0] = SHARED_S5[1] = SHARED_S5[2] = SHARED_S5[3] = 0;
+        VEC3_SCALE(g_target_velocity, m + 8, -100.0f);
+        g_target_accel[0] = g_target_accel[1] = g_target_accel[2] = g_target_accel[3] = 0;
         rcefPlaySeIfCueIdle(1);
-        rcefTaskSetSeq(t, SHARED_S7);
+        rcefTaskSetSeq(t, thrust_kick_eject_spin_phase2);
     }
 }

@@ -1,22 +1,22 @@
-/* One function shared by containers 09420, 09521, 09534: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
+/* One function shared by containers 09420, 09521, 09534: the includer defines SHARED_FN, and declares the types and externs. */
 int SHARED_FN(void)
 {
-    if (SHARED_S1 == 0) {
+    if (g_cue_done == 0) {
         if (op_et_cue_busy_check(0x2000) != 0) {
             return 1;
         }
-        SHARED_S1 = SHARED_S1 + 1;
+        g_cue_done = g_cue_done + 1;
     }
-    if (SHARED_S2 == 0) {
-        SHARED_S2 = 1;
-        MsEffectReady(SHARED_S3, 0);
+    if (g_ready_sent == 0) {
+        g_ready_sent = 1;
+        MsEffectReady(g_effect_id, 0);
     }
-    if (SHARED_S4 == 0) {
-        if (MsEffectMotionLevel(SHARED_S3) > 0) {
-            SHARED_S4 = SHARED_S4 + 1;
-            return SHARED_S4;
+    if (g_motion_ready == 0) {
+        if (MsEffectMotionLevel(g_effect_id) > 0) {
+            g_motion_ready = g_motion_ready + 1;
+            return g_motion_ready;
         }
         return 1;
     }
-    return SHARED_S4;
+    return g_motion_ready;
 }

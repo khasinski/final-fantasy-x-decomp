@@ -1,5 +1,5 @@
-/* One function shared by containers 09559, 09563: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(void)
+/* One function shared by containers 09559, 09563; the includer declares the types and externs. */
+void scene_camera_debug_edit_update(void)
 {
     float mtx[16];
     float vec[4];
@@ -12,39 +12,39 @@ void SHARED_FN(void)
     float da, dv;
     int i;
 
-    p0 = SHARED_S1(0);
-    t0 = SHARED_S2(0);
-    p1 = SHARED_S1(1);
-    t1 = SHARED_S2(1);
+    p0 = scene_pad_get_held(0);
+    t0 = scene_pad_get_trigger(0);
+    p1 = scene_pad_get_held(1);
+    t1 = scene_pad_get_trigger(1);
 
-    op_num(SHARED_S3);
-    op_num(SHARED_S4, SHARED_S5());
+    op_num(g_msg_camera_edit_head);
+    op_num(g_msg_camera_active, effect_camera_get_active_index());
 
     if (t1 & 0x10) {
-        if (SHARED_S5() == 0) {
-            SHARED_S6(1);
+        if (effect_camera_get_active_index() == 0) {
+            effect_camera_set_active(1);
         } else {
-            SHARED_S6(0);
+            effect_camera_set_active(0);
         }
     }
 
     t1_2 = t1 & 2;
     if (t1_2) {
-        if (SHARED_S7 == 1) {
-            SHARED_S7 = 0;
+        if (g_camera_marker_enabled == 1) {
+            g_camera_marker_enabled = 0;
         } else {
-            SHARED_S7 = 1;
+            g_camera_marker_enabled = 1;
         }
     }
 
-    cam = SHARED_S8(-1);
+    cam = scene_camera_get_slot(-1);
     if (t0 & 0x10) {
         cam->targetSelect = (cam->targetSelect + 1) & 1;
     }
     if (cam->targetSelect == 0) {
-        op_num(SHARED_S9);
+        op_num(g_msg_camera_move_eye);
     } else {
-        op_num(SHARED_S10);
+        op_num(g_msg_camera_move_ref);
     }
 
     if (p0 & 0x40) {
@@ -98,7 +98,7 @@ void SHARED_FN(void)
             dst[0] += vec[0];
             dst[1] += vec[1];
             dst[2] += vec[2];
-            SHARED_S11(ang, cam->eye, cam->ref);
+            vec3_dir_to_pitch_yaw(ang, cam->eye, cam->ref);
             cam->pitch = ang[0];
             cam->yaw = ang[1];
         } else {
@@ -135,47 +135,47 @@ void SHARED_FN(void)
     }
 
     if (t1 & 0x80) {
-        printf(SHARED_S12, cam->frame);
-        printf(SHARED_S13, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
-        printf(SHARED_S14, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);
-        printf(SHARED_S15, (double)cam->ref[0], (double)cam->ref[1], (double)cam->ref[2]);
-        printf(SHARED_S16, (double)cam->dist, (double)cam->screenDepth);
+        printf(g_msg_camera_log_frame, cam->frame);
+        printf(g_msg_camera_log_angles, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
+        printf(g_msg_camera_log_eye, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);
+        printf(g_msg_camera_log_ref, (double)cam->ref[0], (double)cam->ref[1], (double)cam->ref[2]);
+        printf(g_msg_camera_log_dist, (double)cam->dist, (double)cam->screenDepth);
     } else if (t1 & 8) {
-        if (SHARED_S17 >= 0) {
-            SHARED_S17--;
+        if (g_camera_edit_last_key >= 0) {
+            g_camera_edit_last_key--;
         }
     } else if (!t1_2 && (t1 & 1)) {
-        if (SHARED_S17 >= 0) {
-            SHARED_S18(cam, 0, SHARED_S19, SHARED_S17 + 1, 32);
-            SHARED_S18(cam, 1, SHARED_S20, SHARED_S17 + 1, 32);
-            SHARED_S21(cam, SHARED_S22, SHARED_S17 + 1, 32);
-            SHARED_S23(cam, SHARED_S24, SHARED_S17 + 1, 32);
+        if (g_camera_edit_last_key >= 0) {
+            effect_camera_track_set_table(cam, 0, g_camera_edit_eyes, g_camera_edit_last_key + 1, 32);
+            effect_camera_track_set_table(cam, 1, g_camera_edit_refs, g_camera_edit_last_key + 1, 32);
+            effect_camera_roll_set_table(cam, g_camera_edit_rolls, g_camera_edit_last_key + 1, 32);
+            effect_camera_depth_set_table(cam, g_camera_edit_depths, g_camera_edit_last_key + 1, 32);
         }
     }
 
     sceVu0SubVector(vec, cam->ref, cam->eye);
     cam->dist = (float)sqrt((double)(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]));
 
-    op_num(SHARED_S25, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
-    op_num(SHARED_S26, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);
-    op_num(SHARED_S27, (double)cam->ref[0], (double)cam->ref[1], (double)cam->ref[2]);
-    op_num(SHARED_S28, (double)cam->dist, (double)cam->screenDepth);
+    op_num(g_msg_camera_angles, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
+    op_num(g_msg_camera_eye, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);
+    op_num(g_msg_camera_ref, (double)cam->ref[0], (double)cam->ref[1], (double)cam->ref[2]);
+    op_num(g_msg_camera_dist, (double)cam->dist, (double)cam->screenDepth);
 
     v70[0] = 0.0f;
     v70[1] = 0.0f;
     v70[2] = 0.0f;
     v70[3] = 1.0f;
-    SHARED_S29(v70);
-    Cam_GetPos(SHARED_S30, 1, &v60[0], &v60[1], &v60[2]);
+    effect_get_map_center(v70);
+    Cam_GetPos(g_effect_camera_id, 1, &v60[0], &v60[1], &v60[2]);
     v60[3] = 1.0f;
     v60[1] = 0.0f;
-    op_num(SHARED_S31, (double)SHARED_S32(v70, v60));
+    op_num(g_msg_field_len, (double)vec3_distance(v70, v60));
 
-    for (i = 0; i <= SHARED_S17; i++) {
-        Vec3 *p = &SHARED_S19[i];
-        op_num(SHARED_S33, (double)p->x, (double)p->y, (double)p->z, (double)SHARED_S22[i]);
-        p = &SHARED_S20[i];
-        op_num(SHARED_S34, (double)p->x, (double)p->y, (double)p->z, (double)SHARED_S24[i]);
+    for (i = 0; i <= g_camera_edit_last_key; i++) {
+        Vec3 *p = &g_camera_edit_eyes[i];
+        op_num(g_msg_camera_key_eye, (double)p->x, (double)p->y, (double)p->z, (double)g_camera_edit_rolls[i]);
+        p = &g_camera_edit_refs[i];
+        op_num(g_msg_camera_key_ref, (double)p->x, (double)p->y, (double)p->z, (double)g_camera_edit_depths[i]);
     }
-    op_num(SHARED_S35);
+    op_num(g_msg_camera_edit_tail);
 }

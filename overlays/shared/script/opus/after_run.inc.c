@@ -1,5 +1,5 @@
-/* One function shared by containers 09065, 09168, 09169, 09192, 09198, 09214, 09327, 09466, 09613, 09651, 09652, 09750, 09754: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(void)
+/* One function shared by containers 09065, 09168, 09169, 09192, 09198, 09214, 09327, 09466, 09613, 09651, 09652, 09750, 09754; the includer declares the types and externs. */
+void opus_ovl_run_after(void)
 {
     OvlR6Obj *o = g_OpusPools[1];
     u16 t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */

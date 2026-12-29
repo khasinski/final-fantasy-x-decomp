@@ -1,7 +1,7 @@
 #include "shared/ego/node/short_visit.h"
 
-/* One function shared by containers 09557, 09621: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(EgoShakeVisit *visit)
+/* One function shared by containers 09557, 09621; the includer declares the types and externs. */
+void EgoShake_visit(EgoShakeVisit *visit)
 {
     void *detached;
     void *cleared;

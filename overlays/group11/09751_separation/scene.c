@@ -101,11 +101,7 @@ void penance_actor_set_motion(PenanceActor *actor, int motion)
 
 #include "families/penance/oef_slot_start.inc.c"
 
-#define SHARED_FN particle_slot_update_active
-#define SHARED_S1 g_particle_heap_mgr
 #include "families/penance/particle_slot_active_update.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 int separation_init(int eff_id)
 {

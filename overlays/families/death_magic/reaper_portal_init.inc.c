@@ -1,5 +1,5 @@
-/* One function shared by containers 09487, 09730: the includer defines SHARED_FN and declares the types and externs. */
-int SHARED_FN(Slot80 *a0)
+/* One function shared by containers 09487, 09730; the includer declares the types and externs. */
+int reaper_portal_part0_init(Slot80 *a0)
 {
     HeapCfg *cfg = particle_data;
     DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);

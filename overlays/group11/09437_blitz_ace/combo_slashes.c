@@ -5,5 +5,4 @@
 
 extern int g_combo_slash_frames[];
 
-#define SHARED_WORK BlitzAceWork
 #include "blitz_ace_combo_slashes.inc.c"

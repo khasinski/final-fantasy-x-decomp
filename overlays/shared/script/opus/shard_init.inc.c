@@ -1,5 +1,5 @@
-/* One function shared by containers 09044, 09065: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(P4SrcModel *src, P4Shards *dst, P4Param *prm)
+/* One function shared by containers 09044, 09065; the includer declares the types and externs. */
+void opus_shards_init(P4SrcModel *src, P4Shards *dst, P4Param *prm)
 {
     P4SrcTri *t = src->tri;
     P4Shard *e = dst->shard;

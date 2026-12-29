@@ -15,6 +15,4 @@ void kozuka_capture_target_mdc(void)
     Ch_TextureSetClutBase(chr, -1, -1);
 }
 
-#define SHARED_FN tri_calc_normal
 #include "shared/math/triangle_normal.inc.c"
-#undef SHARED_FN

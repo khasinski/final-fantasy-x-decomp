@@ -12,11 +12,7 @@ extern int g_reaper_fade_done;
 extern void Sg_PLightDefine(int, float, float, float, float, int, int, int, int);
 struct Chr;
 
-#define SHARED_FN effect_plight_init_4
-#define SHARED_S1 g_reaper_chr
 #include "shared/light/character_point_lights_init.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
 
 int reaper_plight_update(void)
 {

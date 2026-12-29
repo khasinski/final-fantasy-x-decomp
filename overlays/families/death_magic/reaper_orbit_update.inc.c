@@ -1,5 +1,5 @@
-/* One function shared by containers 09487, 09730: the includer defines SHARED_FN and declares the types and externs. */
-int SHARED_FN(Slot80 *p)
+/* One function shared by containers 09487, 09730; the includer declares the types and externs. */
+int reaper_orbit_part3_update(Slot80 *p)
 {
     float v[4];
 

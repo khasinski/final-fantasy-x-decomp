@@ -148,9 +148,7 @@ static __inline__ void visit_character_matrix(EgoStdMat *node, u8 mark)
     EgoChrMat_visit_thunk(&m);
 }
 
-#define SHARED_FN calc_center
 #include "energy_ray_target_center.inc.c"
-#undef SHARED_FN
 
 s32 energy_ray_init(int id)
 {

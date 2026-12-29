@@ -1,8 +1,8 @@
-/* One function shared by containers 09559, 09711, 09748, 09749, 09752: the includer defines SHARED_FN and declares the types and externs. */
+/* One function shared by containers 09559, 09711, 09748, 09749, 09752; the includer declares the types and externs. */
 #include "shared/draw/packet/screen_sprite_packet.h"
 
 /* Covers the screen with a color that fades in from frame start on and then out again. blend is the value of the GS register ALPHA_1. */
-void SHARED_FN(int cur, int start, int fadeIn, int fadeOut, u8 r, u8 g, u8 b, int blend)
+void scene_screen_flash_draw(int cur, int start, int fadeIn, int fadeOut, u8 r, u8 g, u8 b, int blend)
 {
     int frame = cur - start;
     int total;

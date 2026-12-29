@@ -1,7 +1,7 @@
-/* One function shared by containers 09436, 09493: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(void)
+/* One function shared by containers 09436, 09493; the includer declares the types and externs. */
+void energy_rain_flash_start(void)
 {
-    ColorTrack *v0 = &SHARED_S1->ff0;
+    ColorTrack *v0 = &g_scene_work->ff0;
 
     v0->start[3] = 0x80;
     v0->start[2] = 0xFF;
@@ -14,5 +14,5 @@ void SHARED_FN(void)
     v0->delay = 0x18;
     v0->blend = 0x48;
     v0->fix = 0;
-    SHARED_S2(v0, 0x1E);
+    effect_color_flash_start(v0, 0x1E);
 }

@@ -1,5 +1,5 @@
-/* One function shared by containers 09047, 09125: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(register EgoAttachArg *arg)
+/* One function shared by containers 09047, 09125; the includer declares the types and externs. */
+void EgoNode_attach(register EgoAttachArg *arg)
 {
     EgoNode *node = arg->node;
     EgoNode *parent = arg->parent;

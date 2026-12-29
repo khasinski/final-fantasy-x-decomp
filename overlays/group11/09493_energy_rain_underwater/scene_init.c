@@ -25,40 +25,8 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 
-#define SHARED_FN energy_rain_scene_start
-#define SHARED_S1 g_work_mem
-#define SHARED_S2 g_particle_mgr
-#define SHARED_S3 g_particle_heap_buf
-#define SHARED_S4 g_ppp_packet_buf
-#define SHARED_S5 g_shape_packet_buf
-#define SHARED_S6 g_scene_work
-#define SHARED_S7 g_effect_oef2_data
-#define SHARED_S8 particle_mgr_init
-#define SHARED_S9 energy_rain_uw_init_state
-#define SHARED_S10 effect_script_start
-#define SHARED_S11 g_scene_script
-#define SHARED_S12 g_scene_script_code
-#define SHARED_S13 effect_set_map_color_mod
-#define SHARED_S14 effect_task_alloc
-#define SHARED_S15 energy_rain_script_task
-#define SHARED_S16 effect_task_enqueue
-#define SHARED_S17 energy_rain_uw_particle_task
+#define SHARED_INIT_STATE energy_rain_uw_init_state
+#define SHARED_PARTICLE_TASK energy_rain_uw_particle_task
 #include "group11/09436_energy_rain/energy_rain_scene_start.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
-#undef SHARED_S5
-#undef SHARED_S6
-#undef SHARED_S7
-#undef SHARED_S8
-#undef SHARED_S9
-#undef SHARED_S10
-#undef SHARED_S11
-#undef SHARED_S12
-#undef SHARED_S13
-#undef SHARED_S14
-#undef SHARED_S15
-#undef SHARED_S16
-#undef SHARED_S17
+#undef SHARED_INIT_STATE
+#undef SHARED_PARTICLE_TASK

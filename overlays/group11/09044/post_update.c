@@ -22,24 +22,8 @@ void opus_ovl_run_post_unchecked(void)
     }
 }
 
-#define SHARED_FN opus_ovl_part_start
-#define SHARED_S1 g_particle_heap_mgr
-#define SHARED_S2 g_particle_slot_keys
-#define SHARED_S3 printf
-#define SHARED_S4 g_msg_opus_no_particle_slot
-#define SHARED_S5 g_particle_slots
+#define SHARED_DEBUG_PRINTF printf
 #include "shared/script/opus/particle_start.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2
-#undef SHARED_S3
-#undef SHARED_S4
-#undef SHARED_S5
+#undef SHARED_DEBUG_PRINTF
 
-#define SHARED_FN opus_ovl_part_run
-#define SHARED_S1 g_particle_heap_mgr
-#define SHARED_S2 g_particle_slot_keys
 #include "shared/script/opus/particle_update.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
-#undef SHARED_S2

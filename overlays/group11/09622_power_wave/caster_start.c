@@ -14,6 +14,4 @@ void power_wave_caster_motion_start(EgoPair9622 *w, EgoPairActor *actor, int sid
     w->common.state = 0;
 }
 
-#define SHARED_FN power_wave_orb_decay_task
 #include "power_wave_orb_decay.inc.c"
-#undef SHARED_FN

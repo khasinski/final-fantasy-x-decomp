@@ -15,8 +15,4 @@ void ego_ivec_visit(register void *a0, register unsigned char a1)
     EgoIVec_visit_thunk(&m);
 }
 
-#define SHARED_FN ego_mtx_rot_xyz
-#define SHARED_S1 ego_mtx_mul
 #include "shared/ego/math/rotation_xyz.inc.c"
-#undef SHARED_FN
-#undef SHARED_S1
