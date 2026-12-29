@@ -2,6 +2,18 @@
 #define FFX_MENU_VRAM_H
 
 #include "ffx/gs_prim.h"
+#include "ffx/gs_values.h"
+
+/* Packed GIF register lists, low nibble first. TO emits XYZF2 for vertices.
+ * Prefix a list with A+D writes to set up GS state before the first vertex. */
+#define TO_REGS_COLOR_VERTEX GIF_REGS2(GIF_REG_RGBAQ, GIF_REG_XYZF2)
+#define TO_REGS_UV_VERTEX GIF_REGS2(GIF_REG_UV, GIF_REG_XYZF2)
+#define TO_REGS_TEX_VERTEX GIF_REGS3(GIF_REG_RGBAQ, GIF_REG_UV, GIF_REG_XYZF2)
+#define TO_REGS_SPRITE (TO_REGS_TEX_VERTEX | (TO_REGS_UV_VERTEX << 12))
+#define TO_REGS_SHADED_SPRITE (TO_REGS_TEX_VERTEX | (TO_REGS_TEX_VERTEX << 12))
+#define TO_REGS_COLORED_PAIR (TO_REGS_COLOR_VERTEX | (TO_REGS_COLOR_VERTEX << 8))
+#define TO_REGS_BOX GIF_REGS3(GIF_REG_RGBAQ, GIF_REG_XYZF2, GIF_REG_XYZF2)
+#define TO_REGS_SETUP(count, regs) (((regs) << (4 * (count))) | (0xEEEEEEEEULL >> (4 * (8 - (count)))))
 
 /* Primitives of the 2D interface */
 enum {

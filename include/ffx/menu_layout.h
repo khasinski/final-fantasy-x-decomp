@@ -161,6 +161,7 @@ enum {
 
     /* Labels: each stands beside the numbers it names */
     MENU_SHAPE_HP = 0x21, MENU_SHAPE_MP = 0x22, MENU_SHAPE_SPHERE_LEVEL = 0x3F,
+    MENU_SHAPE_HAND_CURSOR = 0x2D,
     MENU_SHAPE_HELP_LABEL = 0x3E,                                 /* on the help window */
     MENU_SHAPE_CHR_PLATE_LINE = 0x1F,                             /* over the whole width at the plate of a character */
 
