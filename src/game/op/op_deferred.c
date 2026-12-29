@@ -34,6 +34,18 @@ int EnableDmac(int channel);
 int DisableDmac(int channel);
 int RemoveDmacHandler(int channel, int id);
 
+enum {
+    GIF_CHANNEL = 2,
+    DMA_MODE_MASK = 3 << 2,
+    DMA_RUNNING = 1 << 8,
+    DMA_START_INTERRUPT_CHAIN = DMA_RUNNING | (1 << 7) | (1 << 2) | 1,
+    DMA_TAG_ID_MASK = 7 << 28,
+    DMA_TAG_IRQ = 0x80000000U,
+    MODEL_BUCKETS = 0x1000,
+    DRAW_MODEL = 0,
+    DRAW_SHAPE = 1
+};
+
 void op_ot_draw(void) {
     s32 startTime;
 
@@ -48,21 +60,21 @@ void op_ot_draw(void) {
     {
         int handler;
         OpChain10 *head;
-        /* DEBT(REG): keep the GIF channel, current control word and chain address in v1, a0 and a1. */
+        /* DEBT(REG): without v1 the GIF base is materialized after polling. */
         register DmaChannel *gif __asm__("$3");
-        register u32 control __asm__("$4");
-        register s32 address __asm__("$5");
+        u32 control;
+        s32 address;
 
         head = g_OpOtBucketMain;
-        handler = AddDmacHandler(2, op_deferred_handler, 0);
-        EnableDmac(2);
+        handler = AddDmacHandler(GIF_CHANNEL, op_deferred_handler, 0);
+        EnableDmac(GIF_CHANNEL);
         gif = DMA_GIF_CHANNEL;
 #if VU0_ASM
         /* D2_TADR is sampled before polling D2_CHCR. A tag address of -1 suppresses the write. */
         __asm__("lw %0, 0x1000A030" : "=r"(address));
         do {
             __asm__ volatile("lw %0, 0x1000A000" : "=r"(control) : : "memory");
-        } while (control & 0x100);
+        } while (control & DMA_RUNNING);
         if (address != -1) {
             __asm__ volatile("sw %0, 0x1000A030" : : "r"(head) : "memory");
         }
@@ -70,25 +82,25 @@ void op_ot_draw(void) {
         address = gif->tadr;
         do {
             control = gif->chcr.word;
-        } while (control & 0x100);
+        } while (control & DMA_RUNNING);
         if (address != -1) {
             gif->tadr = (u32)(uptr)head;
         }
 #endif
         {
-            /* DEBT(ORDER): the channel mode mask is in v0 before QWC is zeroed. */
-            register u32 command __asm__("$2") = ~0xCU;
+            /* DEBT(ORDER): keep the QWC store between loading and applying the mask. */
+            u32 command = ~DMA_MODE_MASK;
             __asm__ volatile("" : "+r"(command) : : "memory");
             gif->qwc = 0;
             __asm__ volatile("" : "+r"(command) : : "memory");
             command &= control;
-            gif->chcr.word = command | 0x185;
+            gif->chcr.word = command | DMA_START_INTERRUPT_CHAIN;
         }
         /* DEBT(ORDER): keep the chain address live through the transfer start. */
         __asm__ volatile("" : : "r"(head));
         sceGsSyncPath(0, 0);
-        DisableDmac(2);
-        RemoveDmacHandler(2, handler);
+        DisableDmac(GIF_CHANNEL);
+        RemoveDmacHandler(GIF_CHANNEL, handler);
     }
     pppCallbackListRun(&g_pppOtList);
     op_func_after_ot3d_run();
@@ -134,29 +146,30 @@ extern OpDeferredQueue g_OpDeferredQueue;
 /* A DMA interrupt tag marks the depth at which the callback should process this entry. */
 void op_packet_add_ot_deferred(void *pkt, s32 depth, int unused, int isShape, int kind)
 {
-    /* DEBT(REG): t2 keeps the queue entry while a2 holds its DMA tag. */
+    /* DEBT(REG): the tag and entry alias, but the link stores use a2 and
+     * the queue stores use t2. Unpinning the bucket changes v1 to a0. */
     register OpDeferredPacket *entry __asm__("$10") = pkt;
     register OpChain10 *chain __asm__("$6");
-    register int p __asm__("$3");
+    register int bucket __asm__("$3");
     register int priority __asm__("$5") = depth;
     register OpDeferredQueue *queue __asm__("$3");
 
-    /* DEBT(ORDER): take the two halfwords before setting up the bucket priority. */
-    __asm__ volatile("" : "+r"(entry));
-    isShape &= 0xffff;
-    kind &= 0xffff;
+    /* DEBT(ORDER): narrow both fields before clamping the bucket. */
+    isShape = (u16)isShape;
+    kind = (u16)kind;
     __asm__ volatile("" : "+r"(entry), "+r"(priority) : "r"(isShape), "r"(kind));
-    p = priority;
+    bucket = priority;
     chain = &entry->chain;
     __asm__ volatile("" : "+r"(chain));
     MMI_SQ_ZERO(0, chain);
-    chain->tag = DMA_TAG_NEXT(0) | 0x80000000U;
-    __asm__ volatile("" : "+r"(priority) : "r"(p));
-    if (p <= 0) {
+    chain->tag = DMA_TAG_NEXT(0) | DMA_TAG_IRQ;
+    __asm__ volatile("" : "+r"(priority) : "r"(bucket));
+    if (bucket <= 0) {
         priority = 0;
     }
-    p = priority;
-    link_ordered_packet(chain, p, g_OpModelOrderingTable, 0x1000);
+    bucket = priority;
+    link_ordered_packet(chain, bucket, g_OpModelOrderingTable, MODEL_BUCKETS);
+    /* DEBT(ORDER): otherwise isShape is stored before loading the queue base. */
     __asm__ volatile("" : "+r"(entry));
     entry->isShape = isShape;
     entry->kind = kind;
@@ -185,14 +198,14 @@ int op_deferred_reset(void)
  * request, then resume the interrupted chain at the saved tag address. */
 int op_deferred_handler(int channel)
 {
-    /* DEBT(REG): retain the GIF channel in s2 across renderer calls. */
+    /* DEBT(REG): otherwise the queue and channel swap s1 and s2. */
     register DmaChannel *gif __asm__("$18") = DMA_GIF_CHANNEL;
     OpDeferredQueue *queue = &g_OpDeferredQueue;
     OpDeferredPacket *entry;
     u32 control = gif->chcr.word;
 
     queue->control = control;
-    if ((control & 0x70000000) == 0x20000000) {
+    if ((control & DMA_TAG_ID_MASK) == DMA_TAG_NEXT(0)) {
         u32 madr, tadr;
 #if VU0_ASM
         /* The two MMIO reads use absolute addresses, independently of s2. */
@@ -208,15 +221,15 @@ int op_deferred_handler(int channel)
             entry = queue->first;
             g_OpDeferredProcessed++;
             switch (entry->isShape) {
-            case 0:
+            case DRAW_MODEL:
                 op1_md_draw(entry->object, (OpMdDrawReq *)(entry + 1));
                 break;
-            case 1:
+            case DRAW_SHAPE:
                 op_shape_draw(entry->object, (ShapeDrawParams *)(entry + 1));
                 break;
             }
             {
-                /* DEBT(REG): the remaining count is carried through a1. */
+                /* DEBT(REG): the compiler otherwise reuses v0 for the pending count. */
                 register int pending __asm__("$5") = queue->count;
                 queue->first = entry->next;
                 queue->count = pending - 1;
@@ -224,13 +237,15 @@ int op_deferred_handler(int channel)
             /* DEBT(ORDER): finish unlinking before reloading the saved channel. */
             __asm__ volatile("" : "+r"(gif) : : "memory");
             {
-                /* DEBT(REG): restore the three registers in descending address order. */
-                register u32 tadr __asm__("$4") = ((volatile OpDeferredQueue *)queue)->tadr;
-                register u32 madr __asm__("$3") = ((volatile OpDeferredQueue *)queue)->madr;
-                register u32 chcr __asm__("$2") = ((volatile OpDeferredQueue *)queue)->control;
+                /* DEBT(REG): volatile preserves descending loads. Without a0,
+                 * the compiler exchanges the TADR and MADR registers. */
+                volatile OpDeferredQueue *saved = queue;
+                register u32 tadr __asm__("$4") = saved->tadr;
+                u32 madr = saved->madr;
+                u32 chcr = saved->control;
                 gif->tadr = tadr;
                 gif->madr = madr;
-                gif->chcr.word = chcr | 0x185;
+                gif->chcr.word = chcr | DMA_START_INTERRUPT_CHAIN;
             }
             __asm__ volatile("nop");
         }
