@@ -52,6 +52,25 @@ enum {
     MOTION_MIX_FAILED = 0x22
 };
 
+/* Bits 2 and 3 of BattleActionData.targeting determine how a chosen
+ * target expands to a mask after range and event filtering. */
+enum TargetScope {
+    TARGET_SINGLE = 0,
+    TARGET_GROUP = 1,
+    TARGET_ALL = 2,
+    TARGET_SELF = 3
+};
+
+enum {
+    TARGET_ALLOW_DEAD_BIT = 6,
+    TARGET_NORMAL_ACTOR_BIT = 10,
+    TARGET_EVENT_ACTOR_BIT = 11,
+    TARGET_EXCLUDE_SELF = 0x100,
+    TARGET_EXPLICIT_ID = 0x200,
+    ACTION_RESET_HEAD_TARGET_BIT = 27,
+    ACTION_COPYABLE_BIT = 28
+};
+
 void MsBattleProcess_Status(void);
 void MsBattleProcess_ChrDamage(void);
 void MsBattleProcess_InputCue(void);
@@ -1372,7 +1391,7 @@ int MsCommandCueProcess(void)
 int MsCountChrReady(int mask) {
     int i;
     int n = 0;
-    for (i = 0; i < 0x1F; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             BtlChr *c = MsGetChr(i);
             if (c->fCB != 0) {
@@ -1386,6 +1405,8 @@ int MsCountChrReady(int mask) {
 }
 
 
+/* Remove unreachable targets before starting their reaction motions.
+ * The caller uses the range count to decide whether to reopen input. */
 int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
 {
     int ret = -1;
@@ -1403,11 +1424,11 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
     if (cmd != 0) {
         int i;
 
-        resetHeadTarget = (cmd->flags >> 27) & 1;
-        allow_dead = (cmd->targeting >> 6) & 1;
+        resetHeadTarget = (cmd->flags >> ACTION_RESET_HEAD_TARGET_BIT) & 1;
+        allow_dead = (cmd->targeting >> TARGET_ALLOW_DEAD_BIT) & 1;
         far = MsGetCommandFar(id, cmd);
 
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             BtlChr *c = MsGetChr(i);
 
             if ((targets >> i) & 1) {
@@ -1434,9 +1455,10 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
             }
         }
 #ifdef FFX_BTL_EARLY
-        if (cmd->hitCount != 0 || ((cmd->flags >> 9) & 1)) {
+        if (cmd->hitCount != 0 || ((cmd->flags >> BTL_ACTION_STEAL) & 1)) {
 #else
-        if (cmd->hitCount != 0 || ((cmd->flags >> 9) & 1) || ((cmd->attackFlags >> 8) & 1)) {
+        if (cmd->hitCount != 0 || ((cmd->flags >> BTL_ACTION_STEAL) & 1) ||
+            ((cmd->attackFlags >> BTL_ATTACK_STEAL_GIL) & 1)) {
 #endif
             if (mask == 0) {
                 ret = 0;
@@ -1461,7 +1483,7 @@ s8 MsGetActiveCursorFlag(int id) {
     s8 r = btl.effects.bytes.cursorActive;
     BtlChr *c;
 
-    if (id != 0xFF) {
+    if (id != BTL_NO_ACTOR) {
         c = MsGetChr(id);
         if (c->shown == 0 || c->opacity == 0.0) {
             r = 0;
@@ -1476,7 +1498,7 @@ int MsCheckPartyDying(void) {
     while (i < 3) {
         u8 id = g_BtlParty[i];
         i++;
-        if (id == 0xFF) continue;
+        if (id == BTL_NO_ACTOR) continue;
         if (MsGetChr(id)->dying != 0) {
             r = -1;
             break;
@@ -1538,11 +1560,12 @@ void MsBattleProcess_DebugStatus(void)
     TODapsString(buf);
 #endif
     if (btl.summonExchanged != 0) {
-        sprintf(buf, g_MsDebugStatusYoujinbouFmt, MsGetYoujinbouCom(), MsGetSummonEnergy(0xF), MsGetSummonEnergy(0x10), MsGetSummonEnergy(0x11));
+        sprintf(buf, g_MsDebugStatusYoujinbouFmt, MsGetYoujinbouCom(), MsGetSummonEnergy(BTL_CINDY),
+                MsGetSummonEnergy(BTL_SANDY), MsGetSummonEnergy(BTL_MINDY));
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }
-    if (btl.parsedCommandId != 0xFF) {
+    if (btl.parsedCommandId != BTL_EMPTY_SLOT) {
         u8 c = btl.commandActor;
         sprintf(buf, g_MsDebugStatusMotionFmt, c, btl.parsedCommandId, MsGetMotionNum(c));
         TODapsSetPos(0xC8, line * 13 + 8);
@@ -1588,13 +1611,13 @@ int MsSetBerserkCommand(int id, BtlChr *c, BattleCommand *e, int sub, int sameSi
             r = -1;
         } else {
             r = -2;
-            cmd = 0xFF;
+            cmd = BTL_EMPTY_SLOT;
             targets = 0;
         }
         e->id = id;
         e->actionCount = 1;
         e->actions[0].commandIds[0] = cmd;
-        e->actions[0].commandIds[1] = 0xFF;
+        e->actions[0].commandIds[1] = BTL_EMPTY_SLOT;
         e->actions[0].targets = targets;
         MsSetBtlCommand(e, 0, sub);
     }
@@ -1610,7 +1633,7 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int sub) {
         int cmd;
         BtlChr *prov = MsGetChr(prov_id);
         if (prov->participation.bytes.active == 0 || (prov->condition.packed & BATTLE_DEATH_OR_STONE_MASK) != 0) {
-            c->params.statusFlags &= 0xFBFF;
+            c->params.statusFlags &= ~(1 << BTL_ST_PROVOKE);
             return 0;
         }
         if (c->params.provokeCommandFlag != 0) {
@@ -1618,9 +1641,9 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int sub) {
         }
         {
             BattleActionData *t;
-            int mask = -15;
+            int mask = BTL_SELECT_MONSTERS;
             if (MsGetRamChrMonster(prov_id) == 0) {
-                mask = -14;
+                mask = BTL_SELECT_PARTY;
             }
             t = MsGetComData(forced, 0);
 #ifdef FFX_BTL_LEGACY
@@ -1630,15 +1653,15 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int sub) {
 #endif
             if ((mask >> prov_id) & 1) {
                 switch ((t->targeting >> 2) & 3) {
-                case 0:
-                case 3:
+                case TARGET_SINGLE:
+                case TARGET_SELF:
                     mask = 1 << prov_id;
                     break;
-                case 1:
+                case TARGET_GROUP:
                     {
                         int i;
                         int grp = MsGetChrGroup(prov_id);
-                        for (i = 0; i < 31; i++) {
+                        for (i = 0; i < BTL_CHR_MAX; i++) {
                             if ((mask >> i) & 1) {
                                 if (MsGetChrGroup(i) != grp) {
                                     mask &= ~(1 << i);
@@ -1647,7 +1670,7 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int sub) {
                         }
                     }
                     break;
-                case 2:
+                case TARGET_ALL:
                     break;
                 default:
                     mask = 0;
@@ -1661,14 +1684,14 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int sub) {
                 r = -1;
             } else {
                 r = -2;
-                cmd = 0xFF;
+                cmd = BTL_EMPTY_SLOT;
                 mask = 0;
             }
             e->id = id;
             e->actions[0].targets = mask;
             e->actionCount = 1;
             e->actions[0].commandIds[0] = cmd;
-            e->actions[0].commandIds[1] = 0xFF;
+            e->actions[0].commandIds[1] = BTL_EMPTY_SLOT;
             MsSetBtlCommand(e, 0, sub);
         }
     }
@@ -1684,9 +1707,9 @@ int MsGetCommandTarget(int id, int commandId, int mode, int cursorArg) {
         mode = ((t->targeting >> 1) & 1) ^ 1;
     }
     if (MsGetRamChrMonster(id) == 0) {
-        r = (u8)mode ? -14 : -15;
+        r = (u8)mode ? BTL_SELECT_PARTY : BTL_SELECT_MONSTERS;
     } else {
-        r = (u8)mode ? -15 : -14;
+        r = (u8)mode ? BTL_SELECT_MONSTERS : BTL_SELECT_PARTY;
     }
 #ifdef FFX_BTL_LEGACY
     r = MsGetCursorTarget(id, r, t, cursorArg);
@@ -1694,18 +1717,18 @@ int MsGetCommandTarget(int id, int commandId, int mode, int cursorArg) {
     r = MsGetCursorTarget(id, r, t, commandId, cursorArg);
 #endif
     switch ((t->targeting >> 2) & 3) {
-    case 0:
+    case TARGET_SINGLE:
         if (r != 0) {
-            MsActTargetSearch(id, r, 0x5C, 0, 4, 0, 1, &out);
+            MsActTargetSearch(id, r, BTL_STAT_ANY, 0, 4, 0, 1, &out);
             r = 1 << out;
         }
         break;
-    case 1:
+    case TARGET_GROUP:
         r = MsGetRandomGroupTarget(r);
         break;
-    case 2:
+    case TARGET_ALL:
         break;
-    case 3:
+    case TARGET_SELF:
         r = 1 << id;
         break;
     }
@@ -1723,7 +1746,7 @@ int MsGetCursorTarget(int id, int kind, BattleActionData *t, int commandId, int 
     int far;
 
     mask = MsGetChrBit(id, kind, 0, 1);
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             fail = 0;
             if (MsGetChrCursorFlag(i) == 0) {
@@ -1731,21 +1754,21 @@ int MsGetCursorTarget(int id, int kind, BattleActionData *t, int commandId, int 
             }
 #ifdef FFX_BTL_LEGACY
             if (MsGetChrEventFlag(i)) {
-                if (!((t->targeting >> 11) & 1)) {
+                if (!((t->targeting >> TARGET_EVENT_ACTOR_BIT) & 1)) {
                     fail = 1;
                 }
-            } else if (!((t->targeting >> 10) & 1)) {
+            } else if (!((t->targeting >> TARGET_NORMAL_ACTOR_BIT) & 1)) {
                 fail = 1;
             }
 #else
             switch (MsGetChrEventFlag(i, commandId)) {
             case 1:
-                if (!((t->targeting >> 11) & 1)) {
+                if (!((t->targeting >> TARGET_EVENT_ACTOR_BIT) & 1)) {
                     fail = 1;
                 }
                 break;
             case 0:
-                if (!((t->targeting >> 10) & 1)) {
+                if (!((t->targeting >> TARGET_NORMAL_ACTOR_BIT) & 1)) {
                     fail = 1;
                 }
                 break;
@@ -1761,7 +1784,7 @@ int MsGetCursorTarget(int id, int kind, BattleActionData *t, int commandId, int 
                 }
             }
             if (MsGetChrStatDeath(i) != 0) {
-                if (!((t->targeting >> 6) & 1)) {
+                if (!((t->targeting >> TARGET_ALLOW_DEAD_BIT) & 1)) {
                     fail = 1;
                 }
             }
@@ -1779,8 +1802,8 @@ int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int sub) {
         if (c->params.commandInputActive == 0 && e != 0) {
             if (c->params.doomCount == 0 || --c->params.doomCount == 0) {
                 r = 1;
-                e->actions[0].commandIds[0] = 0x3120;
-                e->actions[0].commandIds[1] = 0xFF;
+                e->actions[0].commandIds[0] = BTL_CMD_DEATH;
+                e->actions[0].commandIds[1] = BTL_EMPTY_SLOT;
                 e->actions[0].targets = 1 << id;
                 e->id = id;
                 e->actionCount = 1;
@@ -1794,6 +1817,8 @@ int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int sub) {
 int MsCheckTargetsGone(int mask, BattleActionData *command);
 int MsCheckSameSide(int a, int mask);
 
+/* Copycat reuses the saved action list. Retarget missing actors on
+ * the original side and cap a copied payment at the current gil. */
 int MsSetChrMimic(int id, BtlChr *c, BattleCommand *ent) {
     int cmd_id;
     int ret = 0;
@@ -1801,21 +1826,21 @@ int MsSetChrMimic(int id, BtlChr *c, BattleCommand *ent) {
     int idx = ent->actionIndex;
     int i;
 
-    if (ent->sub == 0 && idx == 0 && id < 8) {
+    if (ent->sub == 0 && idx == 0 && id < BTL_VALEFOR) {
         for (i = 0; i < 2; i++) {
             cmd_id = ent->actions[idx].commandIds[i];
-            if (cmd_id == 0x3028) {
+            if (cmd_id == BTL_CMD_COPYCAT) {
 #ifdef FFX_TARGET_SEP28
                 printf(g_MsMimicFmt);
 #endif
                 flag = -1;
                 break;
             }
-            if (cmd_id != 0xFF) {
+            if (cmd_id != BTL_EMPTY_SLOT) {
                 BattleActionData *cd = MsGetComData(cmd_id, 0);
-                flag |= (cd->flags >> 28) & 1;
+                flag |= (cd->flags >> ACTION_COPYABLE_BIT) & 1;
 #ifdef FFX_TARGET_SEP28
-                printf(g_MsMimicFlagFmt, id, flag, cmd_id, (cd->flags >> 28) & 1);
+                printf(g_MsMimicFlagFmt, id, flag, cmd_id, (cd->flags >> ACTION_COPYABLE_BIT) & 1);
 #endif
             }
         }
@@ -1834,7 +1859,7 @@ int MsSetChrMimic(int id, BtlChr *c, BattleCommand *ent) {
                 BattleAction *sub = &ent->actions[i];
                 u32 targets = sub->targets;
                 BattleActionData *cmd = MsGetCommand(id, 0, -1, sub, &cmd_id);
-                if (((cmd->targeting >> 2) & 3) == 3) {
+                if (((cmd->targeting >> 2) & 3) == TARGET_SELF) {
                     targets = 1 << id;
                 }
                 if (MsCheckTargetsGone(targets, cmd) != 0) {
@@ -1872,10 +1897,10 @@ int MsCheckTargetsGone(int mask, BattleActionData *command)
     int valid = 0;
     int selected = 0;
     int i = 0;
-    int allow_dead = (command->targeting >> 6) & 1;
+    int allow_dead = (command->targeting >> TARGET_ALLOW_DEAD_BIT) & 1;
 
     result = 1;
-    for (; i < 31; i++) {
+    for (; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             BtlChr *c;
 
@@ -1897,7 +1922,7 @@ int MsCheckTargetsGone(int mask, BattleActionData *command)
 int MsCheckSameSide(int a, int mask) {
     int r = 1;
     int i;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((mask >> i) & 1) {
             if (MsGetRamChrMonster(a) != MsGetRamChrMonster(i)) {
                 r = 0;
@@ -1915,13 +1940,15 @@ void MsInitMimic(void) {
 int MsGetCommandFar(int id, BattleActionData *command) {
     int range = (command->targeting >> 7) & 3;
     if ((command->targeting >> 9) & 1) {
-        if (id == 4 || id == 8 || id == 13) {
+        if (id == BTL_WAKKA || id == BTL_VALEFOR || id == BTL_ANIMA) {
             range = 3;
         }
     }
     return range;
 }
 
+/* Pick uniformly among non-empty groups, then include every candidate
+ * in the chosen group regardless of the number of actors in it. */
 s32 MsGetRandomGroupTarget(s32 r) {
     u8 sp[8];
     u8 *p;
@@ -1936,7 +1963,7 @@ s32 MsGetRandomGroupTarget(s32 r) {
         *p = 0;
         p--;
     }
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         if ((r >> i) & 1) {
             sp[MsGetChrGroup(i)]++;
         }
@@ -1961,7 +1988,7 @@ s32 MsGetRandomGroupTarget(s32 r) {
                 }
             }
         }
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             if (((r >> i) & 1) && (MsGetChrGroup(i) == cnt)) {
                 ret |= 1 << i;
             }
@@ -1974,16 +2001,16 @@ s32 MsGetCommandTarget2(s32 id, s32 commandId, s32 mode, s32 cursorArg) {
     BattleActionData *t = MsGetComData(commandId, 0);
     s32 r;
 
-    if (mode >= 0 && (mode & 0x200)) {
+    if (mode >= 0 && (mode & TARGET_EXPLICIT_ID)) {
         r = (u8)mode;
     } else {
         if (mode < 0) {
             mode = ((t->targeting >> 1) & 1) ^ 1;
         }
         if (MsGetRamChrMonster(id) == 0) {
-            r = (u8)mode ? -14 : -15;
+            r = (u8)mode ? BTL_SELECT_PARTY : BTL_SELECT_MONSTERS;
         } else {
-            r = (u8)mode ? -15 : -14;
+            r = (u8)mode ? BTL_SELECT_MONSTERS : BTL_SELECT_PARTY;
         }
     }
 #ifdef FFX_BTL_LEGACY
@@ -1991,7 +2018,7 @@ s32 MsGetCommandTarget2(s32 id, s32 commandId, s32 mode, s32 cursorArg) {
 #else
     r = MsGetCursorTarget(id, r, t, commandId, cursorArg);
 #endif
-    if (mode >= 0 && (mode & 0x100)) {
+    if (mode >= 0 && (mode & TARGET_EXCLUDE_SELF)) {
         r &= ~(1 << id);
     }
     return r;
@@ -2004,21 +2031,21 @@ int MsGetSameTarget(int id, int candidates, int mask, int commandId) {
     int i;
 
     switch ((t->targeting >> 2) & 3) {
-    case 0:
+    case TARGET_SINGLE:
         break;
-    case 2:
+    case TARGET_ALL:
         mask = candidates;
         break;
-    case 1:
+    case TARGET_GROUP:
         r = mask;
         v = -1;
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             if ((mask >> i) & 1) {
                 v = MsGetChrGroup(i);
                 break;
             }
         }
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             if ((candidates >> i) & 1) {
                 if (v == MsGetChrGroup(i)) {
                     r |= 1 << i;
@@ -2027,7 +2054,7 @@ int MsGetSameTarget(int id, int candidates, int mask, int commandId) {
         }
         mask = r;
         break;
-    case 3:
+    case TARGET_SELF:
         mask = 1 << id;
         break;
     }
