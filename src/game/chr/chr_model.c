@@ -137,10 +137,10 @@ int Ch_ModelPurgePacket(Chr *chr, int level)
     s32 i;
     s32 size;
 
-    if ((s32)((u64)chr->flags.raw >> 37) & 1) {
+    if ((s32)((u64)chr->flags.raw >> CHR_FLAG_PACKET_FREED) & 1) {
         return 0;
     }
-    chr->flags.raw |= (u64)1 << 37;
+    chr->flags.raw |= (u64)1 << CHR_FLAG_PACKET_FREED;
     size = 0;
     for (i = 0; i < chr->hdr->modelCount; i++) {
         ChrEnt *entry = &chr->ents[i];
@@ -198,11 +198,11 @@ void Ch_ModelCreatePacket(Chr *chr)
     int reset = 0;
 
 #ifdef FFX_TARGET_OPM
-    if ((s32)((u64)chr->flags.raw >> 37) & 1) {
+    if ((s32)((u64)chr->flags.raw >> CHR_FLAG_PACKET_FREED) & 1) {
         DebugPrintf(g_ChrPacketTrace, chr->name);
     }
 #endif
-    chr->flags.raw |= 1ULL << 43;
+    chr->flags.raw |= 1ULL << CHR_FLAG_MAKING_PACKET;
     for (i = 0; i < chr->hdr->modelCount; i++) {
         ChrEnt *entry = &chr->ents[i];
         ChrPackedVector *src;
@@ -257,9 +257,9 @@ void Ch_ModelCreatePacket(Chr *chr)
             reset = 1;
         }
     }
-    if (((s32)((u64)chr->flags.raw >> 37) & 1) && reset) {
+    if (((s32)((u64)chr->flags.raw >> CHR_FLAG_PACKET_FREED) & 1) && reset) {
         Ch_ClothReset(chr);
     }
-    FLAGS_SET(chr, 43, 0);
-    FLAGS_SET(chr, 37, 0);
+    FLAGS_SET(chr, CHR_FLAG_MAKING_PACKET, 0);
+    FLAGS_SET(chr, CHR_FLAG_PACKET_FREED, 0);
 }

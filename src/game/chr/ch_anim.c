@@ -387,7 +387,7 @@ void Ch_MotionCalcHokan(Chr *chr, int n)
     ChrFcurve *p;
     int i;
 
-    if ((int)(chr->flags.raw >> 16) & 1) {
+    if ((int)(chr->flags.raw >> CHR_FLAG_HOKAN_ACTIVE) & 1) {
         for (p = chr->activeChannels; p != 0; p = p->next) {
             if (p->isAngle != 0) {
                 p->current = _ch_HokanAngle(p->current, p->target, n);
@@ -410,7 +410,7 @@ void Ch_MotionCalcHokan(Chr *chr, int n)
             p[0].changed = p[1].changed = p[2].changed = p[3].changed = p[4].changed = p[5].changed = p[6].changed = p[7].changed = p[8].changed = 1;
         }
         if (n == 1) {
-            chr->flags.raw |= 0x10000;
+            chr->flags.raw |= (1 << CHR_FLAG_HOKAN_ACTIVE);
         }
     }
 }
@@ -552,7 +552,7 @@ int Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y)
     if (chr->hokanFrames == 0) {
         chr->hokanFrames = 1;
     }
-    chr->flags.raw &= ~0x10000L;
+    chr->flags.raw &= ~(1L << CHR_FLAG_HOKAN_ACTIVE);
     vm->playing = 1;
     NO_RESULT;
 }
@@ -635,15 +635,15 @@ void Ch_SysSetKeepSpeed(int a)
 
 s32 Ch_SetKeepFps(Chr *chr, s32 v)
 {
-    s32 old = FLAGS_BIT(chr, 20);
+    s32 old = FLAGS_BIT(chr, CHR_FLAG_KEEP_FPS);
 
-    FLAGS_SET(chr, 20, v);
+    FLAGS_SET(chr, CHR_FLAG_KEEP_FPS, v);
     return old;
 }
 
 s32 Ch_GetKeepFps(Chr *chr)
 {
-    return FLAGS_BIT(chr, 20);
+    return FLAGS_BIT(chr, CHR_FLAG_KEEP_FPS);
 }
 
 void Ch_MotionSetHalf(s32 v)
@@ -677,11 +677,11 @@ void Ch_Anim(Chr *chr, s32 apply)
     ChrSlot *src;
     ChrSlot *dst;
 
-    if (FLAGS_BIT(chr, 6)) {
+    if (FLAGS_BIT(chr, CHR_FLAG_CLIP_MOTION)) {
         if (chr->motionClip == 0) {
             return;
         }
-        if (!FLAGS_BIT(chr, 31)) {
+        if (!FLAGS_BIT(chr, CHR_FLAG_RAW_CLIP)) {
             Ch_IncrementFrame(chr);
             step = (chr->frameStep * chr->motionSpeed) >> 8;
             step = step * chr->motionFps / 0x1E00;
@@ -716,7 +716,7 @@ void Ch_Anim(Chr *chr, s32 apply)
     } else if (chr->vm.pc != 0) {
         step = (chr->frameStep * chr->motionSpeed) >> 8;
         step = step * chr->motionFps / 0x1E00;
-        if (FLAGS_BIT(chr, 20)) {
+        if (FLAGS_BIT(chr, CHR_FLAG_KEEP_FPS)) {
             if (Sg_GetKeepFps() != 0) {
                 step = (u32)(step * g_SgFrameStepFixed) >> 8;
             }

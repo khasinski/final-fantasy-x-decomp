@@ -191,7 +191,7 @@ static inline int Sg_IdSurfaceBlocks(Chr *chr, u32 kind)
     case 14:
         return chr == Sg_GetPlayer();
     case 13:
-        return (u32)((u64)chr->flags.raw >> 34) & 1;
+        return (u32)((u64)chr->flags.raw >> CHR_FLAG_CHOCOBO) & 1;
     case 0x30: case 0x31: case 0x32: case 0x33:
     case 0x34: case 0x35: case 0x36: case 0x37:
     case 0x38: case 0x39: case 0x3A: case 0x3B:
@@ -500,7 +500,7 @@ void Sg_IdSetEffectTable(s32 i, int v)
 int Ch_IdGetEffectTable(Chr *chr)
 {
     if (chr->motionType == 2) {
-        return (((int)(chr->flags.raw >> 29) & 1) == 0) ? 9 : 8;
+        return (((int)(chr->flags.raw >> CHR_FLAG_UNDER_WATER) & 1) == 0) ? 9 : 8;
     }
     return g_SgIdEffectTables[Ch_IdGetEffect(chr) + g_SgIdEffectTableIndex * 4];
 }
@@ -543,7 +543,7 @@ void Sg_IdChrMove(Chr *chr)
     pos[1] = chr->mapPosition[1] = chr->position.y * scale;
     pos[2] = chr->mapPosition[2] = chr->position.z * scale;
     ignore = 0;
-    if (Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0) {
+    if (Sg_GetIgnoreID() != 0 && chr->flags.collision.player != 0) {
         ignore = 1;
         chr->clothState.s.triangleIndex = -1;
     }
@@ -571,7 +571,7 @@ void Sg_IdChrMove(Chr *chr)
                 return;
             }
             g_SgIdWalkDepth = 0;
-            if (Sg_IdWalk(chr, pos, chr->clothState.s.triangleIndex) != 0 && !(Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0)) {
+            if (Sg_IdWalk(chr, pos, chr->clothState.s.triangleIndex) != 0 && !(Sg_GetIgnoreID() != 0 && chr->flags.collision.player != 0)) {
                 if (chr->clothState.s.triangleIndex != -1) {
                     Sg_IdSlideEdge(chr->mapPosition, pos);
                 }
@@ -649,14 +649,14 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
             a->displacement[0] += dir[0] * d;
             a->displacement[2] += dir[2] * d;
             if (a->displacement[0] != 0.0f || a->displacement[2] != 0.0f) {
-                a->flags.raw |= 0x20;
+                a->flags.raw |= (1 << CHR_FLAG_PUSHED);
             }
         }
         if (other != 0.0f) {
             b->displacement[0] -= dir[0] * other;
             b->displacement[2] -= dir[2] * other;
             if (b->displacement[0] != 0.0f || b->displacement[2] != 0.0f) {
-                b->flags.raw |= 0x20;
+                b->flags.raw |= (1 << CHR_FLAG_PUSHED);
             }
         }
     } else {
@@ -664,18 +664,18 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
             a->displacement[0] += dir[0] * other;
             a->displacement[2] += dir[2] * other;
             if (a->displacement[0] != 0.0f || a->displacement[2] != 0.0f) {
-                a->flags.raw |= 0x20;
+                a->flags.raw |= (1 << CHR_FLAG_PUSHED);
             }
         }
         if (d != 0.0f) {
             b->displacement[0] -= dir[0] * d;
             b->displacement[2] -= dir[2] * d;
             if (b->displacement[0] != 0.0f || b->displacement[2] != 0.0f) {
-                b->flags.raw |= 0x20;
+                b->flags.raw |= (1 << CHR_FLAG_PUSHED);
             }
         }
     }
-    return a->flags.collision.b5 | b->flags.collision.b5;
+    return a->flags.collision.pushed | b->flags.collision.pushed;
 }
 extern Chr *g_SgPushChrs[];
 
@@ -718,7 +718,7 @@ void Sg_ChrMovePushApart(void)
 
     for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
         if (c->active != 0 && (c->hideFlags == 0 || c->hideCalc != 0)) {
-            c->flags.raw &= ~0x4000ULL;
+            c->flags.raw &= ~(1ULL << CHR_FLAG_PLAYER_PUSH);
         }
     }
     iter = 0;
@@ -726,10 +726,10 @@ void Sg_ChrMovePushApart(void)
         g_SgPushChrCount = 0;
         for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
             if (c->active != 0 && (c->hideFlags == 0 || c->hideCalc != 0)) {
-                if (c->flags.collision.b8 == 0) {
+                if (c->flags.collision.noBodyHit == 0) {
                     g_SgPushChrs[g_SgPushChrCount++] = c;
                 }
-                if (c->flags.collision.b7 != 0) {
+                if (c->flags.collision.noMapId != 0) {
                     c->position.x += c->displacement[0];
                     c->position.y += c->displacement[1];
                     c->position.z += c->displacement[2];
@@ -763,7 +763,7 @@ void Sg_ChrMovePushApart(void)
                 if (c->position.x - c->collisionRadius * 2.0f > b->position.x + b->collisionRadius * 2.0f) {
                     continue;
                 }
-                if (c->flags.collision.b30 != 0 && b->flags.collision.b30 != 0) {
+                if (c->flags.collision.heightHit != 0 && b->flags.collision.heightHit != 0) {
                     if (c->collisionTop > b->bottom.y || c->bottom.y < b->collisionTop) {
                         continue;
                     }
@@ -774,11 +774,11 @@ void Sg_ChrMovePushApart(void)
                     continue;
                 }
                 moved += Sg_ChrPushApart(c, b, rsum, dist);
-                if (c->flags.collision.b9 != 0 && c->speed != 0.0f) {
-                    b->flags.raw |= 0x4000;
+                if (c->flags.collision.player != 0 && c->speed != 0.0f) {
+                    b->flags.raw |= (1 << CHR_FLAG_PLAYER_PUSH);
                 }
-                if (b->flags.collision.b9 != 0 && b->speed != 0.0f) {
-                    c->flags.raw |= 0x4000;
+                if (b->flags.collision.player != 0 && b->speed != 0.0f) {
+                    c->flags.raw |= (1 << CHR_FLAG_PLAYER_PUSH);
                 }
             }
         }
@@ -786,10 +786,10 @@ void Sg_ChrMovePushApart(void)
     } while (moved != 0 && iter < 2);
     for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
         if (c->active != 0 && (c->hideFlags == 0 || c->hideCalc != 0)) {
-            if ((c->flags.raw & 0xC000) == 0x4000) {
+            if ((c->flags.raw & ((1 << CHR_FLAG_PLAYER_PUSH) | (1 << CHR_FLAG_PLAYER_PUSH_LAST))) == 1 << CHR_FLAG_PLAYER_PUSH) {
                 AtelEventSystemRequestByChar(c, 2);
             }
-            c->flags.collision.b15 = c->flags.collision.b14;
+            c->flags.collision.playerPushLast = c->flags.collision.playerPush;
         }
     }
 }

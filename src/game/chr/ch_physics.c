@@ -230,7 +230,7 @@ void Ch_ClothReset2(void *a)
     ClothVert unused; /* DEBT(PADDING): unused 16-byte vector in the original frame */
     s32 i;
 
-    if (!((s32)(((s64)chr->flags.raw << 11) >> 32) & 1)) {
+    if (!((s32)(((s64)chr->flags.raw << (32 - CHR_FLAG_HAS_CLOTH)) >> 32) & 1)) {
         return;
     }
 
@@ -263,7 +263,7 @@ void Ch_ClothReset2(void *a)
         }
     }
 
-    chr->flags.raw |= 0x800000;
+    chr->flags.raw |= (1 << CHR_FLAG_CLOTH_RESET);
     Ch_ClothResetRelation(chr);
 }
 
@@ -306,12 +306,12 @@ void Sg_GlobalInitWind(void) {
 
 void Ch_WindSetEnable(Chr *chr, s32 v)
 {
-    FLAGS_SET(chr, 33, v);
+    FLAGS_SET(chr, CHR_FLAG_WIND, v);
 }
 
 s32 Ch_WindGetEnable(Chr *chr)
 {
-    return (s32)((u64)chr->flags.raw >> 33) & 1;
+    return (s32)((u64)chr->flags.raw >> CHR_FLAG_WIND) & 1;
 }
 
 void Ch_WindSet(Chr *chr, float x, float y, float z)
@@ -460,10 +460,10 @@ int Sg_ClothStep(Chr *chr)
     ClothVert *v;
     ClothVec4 *spr = (ClothVec4 *)EE_SCRATCHPAD;
 
-    if (!((s32)(((s64)chr->flags.raw << 11) >> 32) & 1)) {
+    if (!((s32)(((s64)chr->flags.raw << (32 - CHR_FLAG_HAS_CLOTH)) >> 32) & 1)) {
         NO_RESULT;
     }
-    if (!((s32)(((s64)chr->flags.raw << 10) >> 32) & 1)) {
+    if (!((s32)(((s64)chr->flags.raw << (32 - CHR_FLAG_CLOTH_ON)) >> 32) & 1)) {
         NO_RESULT;
     }
     scale = chr->param->invDataScale;
@@ -471,7 +471,7 @@ int Sg_ClothStep(Chr *chr)
         chr->clothState.flags &= ~(1UL << CHR_CLOTH_SETTLE);
     }
     has_plane = (u32)(chr->clothState.flags >> CHR_CLOTH_GROUND_PLANE) & 1;
-    if ((u32)((u64)chr->flags.raw >> 33) & 1) {
+    if ((u32)((u64)chr->flags.raw >> CHR_FLAG_WIND) & 1) {
         wind = chr->windSpeed * scale;
         Sg_CreateVectorFromHV(&v120, chr->windDirH, chr->windDirV);
     } else {
@@ -555,7 +555,7 @@ int Sg_ClothStep(Chr *chr)
             }
             sceVu0MulMatrix(m1, chr->rootBone.matrix10, BONE(info->bone));
             soft = chr->clothFast == 0;
-            if ((s32)(((s64)chr->flags.raw << 9) >> 32) & 1) {
+            if ((s32)(((s64)chr->flags.raw << (32 - CHR_FLAG_CLOTH_RESET)) >> 32) & 1) {
                 v150.x = v150.y = v150.z = 0.0f;
             } else {
                 v150.x = work->lastX - m1[12];
@@ -803,7 +803,7 @@ int Sg_ClothStep(Chr *chr)
         reset = 0;
     } while (repeat-- != 0);
     chr->clothFast = 0;
-    chr->flags.raw &= ~0x800000;
+    chr->flags.raw &= ~(1 << CHR_FLAG_CLOTH_RESET);
     NO_RESULT;
 }
 

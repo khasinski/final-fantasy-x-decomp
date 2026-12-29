@@ -494,7 +494,7 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
         if (tbl == 0) {
             return;
         }
-        if ((s32)((u64)chr->flags.raw >> 41) & 1) {
+        if ((s32)((u64)chr->flags.raw >> CHR_FLAG_BATTLE_TEXTURE_ANIM) & 1) {
             if (grp == 1 && idx == 16) {
                 Ch_TextureSetAnim(chr, 4, 1);
             }
@@ -1098,7 +1098,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                     } else {
                         vm->hokanFrames = 4;
                     }
-                    d1a0 = chr->flags.raw | 0x1000000;
+                    d1a0 = chr->flags.raw | (1 << CHR_FLAG_ANIMATED);
                     w10 = hdl->group;
                     chr->missingSequence = c_neg1;
                     chr->motionGroup = w10;

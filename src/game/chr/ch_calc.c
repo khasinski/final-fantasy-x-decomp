@@ -80,7 +80,7 @@ void Ch_Sound(Chr *chr, s32 a);
 
 void Ch_MoveMotion(Chr *chr)
 {
-    if ((s32)((s64)((u64)chr->flags.raw << 22) >> 32) & 1) {
+    if ((s32)((s64)((u64)chr->flags.raw << (32 - CHR_FLAG_SMOOTH_TURN)) >> 32) & 1) {
         float step;
         float from, to;
 
@@ -97,25 +97,25 @@ void Ch_MoveMotion(Chr *chr)
         chr->rot = Sg_AngleApproach(from, to, step);
     }
     if (chr->vm.waitMotion) {
-        chr->flags.raw &= (s32)0xF7FFFFFF;
+        chr->flags.raw &= ~(1 << CHR_FLAG_MOVE_MOTION);
         return;
     }
     if (chr->speed > chr->runSpeed) {
         SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[2]);
         chr->vm.waitMotion = 0;
-        chr->flags.raw |= 0x8000000;
+        chr->flags.raw |= (1 << CHR_FLAG_MOVE_MOTION);
     } else if (chr->speed != 0.0f) {
         SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[1]);
         chr->vm.waitMotion = 0;
-        chr->flags.raw |= 0x8000000;
+        chr->flags.raw |= (1 << CHR_FLAG_MOVE_MOTION);
     } else {
-        if ((s32)((s64)((u64)chr->flags.raw << 5) >> 32) & 1) {
+        if ((s32)((s64)((u64)chr->flags.raw << (32 - CHR_FLAG_MOVE_MOTION)) >> 32) & 1) {
             Ch_Sound(chr, 5);
         }
-        chr->flags.raw &= (s32)0xF7FFFFFF;
+        chr->flags.raw &= ~(1 << CHR_FLAG_MOVE_MOTION);
         SET_MOTION_OR_SEQUENCE(chr, 0, chr->moves[0]);
         chr->vm.waitMotion = 0;
-        chr->flags.raw |= 0x4000000;
+        chr->flags.raw |= (1 << CHR_FLAG_STAND_MOTION);
     }
     Ch_MotionSetLoop(chr, 0);
 }
@@ -142,7 +142,7 @@ void Ch_AutoMotion(Chr *chr)
     register float held __asm__("$f2"); /* DEBT(REG): second copy of the speed in f2, distance 3 without it */
 
     held = speed;
-    if ((s32)((s64)((u64)chr->flags.raw << 22) >> 32) & 1) {
+    if ((s32)((s64)((u64)chr->flags.raw << (32 - CHR_FLAG_SMOOTH_TURN)) >> 32) & 1) {
         float step;
         float from, to;
 
@@ -209,31 +209,31 @@ s32 Ch_GuiGetCalcNormal(void)
 void Ch_ReserveCalcNorm(Chr *chr)
 {
     CH_CHECK(g_ChCalc, chr, 527);
-    if (!((s32)chr->flags.raw & 1)) {
-        chr->flags.raw |= 8;
+    if (!((s32)chr->flags.raw & (1 << CHR_FLAG_CALC_NORMALS))) {
+        chr->flags.raw |= (1 << CHR_FLAG_NORMALS_REQUESTED);
     }
 }
 
 void Ch_ReserveCalcNorm2(Chr *chr)
 {
     CH_CHECK(g_ChCalc, chr, 533);
-    if (!((s32)chr->flags.raw & 1)) {
-        chr->flags.raw |= 0x10;
+    if (!((s32)chr->flags.raw & (1 << CHR_FLAG_CALC_NORMALS))) {
+        chr->flags.raw |= (1 << CHR_FLAG_NORMALS_ONCE);
     }
 }
 
 s32 Ch_SetCalcNorm(Chr *chr, s32 v)
 {
-    s32 old = (s32)chr->flags.raw & 1;
+    s32 old = (s32)chr->flags.raw & (1 << CHR_FLAG_CALC_NORMALS);
 
-    FLAGS_SET(chr, 0, v);
+    FLAGS_SET(chr, CHR_FLAG_CALC_NORMALS, v);
     return old;
 }
 
 s32 Ch_GetCalcNorm(Chr *chr)
 {
     CH_CHECK(g_ChCalc, chr, 545);
-    return (s32)chr->flags.raw & 0x1;
+    return (s32)chr->flags.raw & (1 << CHR_FLAG_CALC_NORMALS);
 }
 
 void Ch_SetCalcNorm2(Chr *chr, s32 v)
@@ -244,7 +244,7 @@ void Ch_SetCalcNorm2(Chr *chr, s32 v)
     CH_CHECK(g_ChCalc, chr, 550);
     DebugPrintf(g_ChCalcNorm2Fmt, g_SgFrameCount, chr->name, v);
 #endif
-    FLAGS_SET(chr, 2, v);
+    FLAGS_SET(chr, CHR_FLAG_NORMALS_IN_TURN, v);
 }
 
 void Ch_AllSetCalcNorm(int v)
@@ -300,7 +300,7 @@ void Ch_DrawReserveCalcNorm(void)
         if (p == g_ChrCalcNormCursor) {
             break;
         }
-        if (p->active && (p->flags.raw & 6) && ((s32)((u64)p->flags.raw >> 38) & 1)) {
+        if (p->active && (p->flags.raw & ((1 << CHR_FLAG_NORMALS_IN_TURN_ID) | (1 << CHR_FLAG_NORMALS_IN_TURN))) && ((s32)((u64)p->flags.raw >> CHR_FLAG_DRAWN) & 1)) {
             Ch_ReserveCalcNorm2(p);
             n--;
             g_ChrCalcNormCursor = p;
@@ -326,17 +326,17 @@ void Apply_Envelope(Chr *chr)
     s32 prev;
     s32 i;
 
-    if (g_ChrGuiCalcNormal != 0 || ((s32)chr->flags.raw & 1) || (FLAGS_BIT(chr, 3) && g_ChrCalcNormalRequest != 0) || FLAGS_BIT(chr, 4)) {
+    if (g_ChrGuiCalcNormal != 0 || ((s32)chr->flags.raw & (1 << CHR_FLAG_CALC_NORMALS)) || (FLAGS_BIT(chr, CHR_FLAG_NORMALS_REQUESTED) && g_ChrCalcNormalRequest != 0) || FLAGS_BIT(chr, CHR_FLAG_NORMALS_ONCE)) {
         s32 b4;
 
         do_norm = 1;
-        if (FLAGS_BIT(chr, 3)) {
-            chr->flags.raw &= ~8;
+        if (FLAGS_BIT(chr, CHR_FLAG_NORMALS_REQUESTED)) {
+            chr->flags.raw &= ~(1 << CHR_FLAG_NORMALS_REQUESTED);
             g_ChrCalcNormalRequest--;
         }
-        b4 = FLAGS_BIT(chr, 4);
+        b4 = FLAGS_BIT(chr, CHR_FLAG_NORMALS_ONCE);
         if (b4 != 0) {
-            chr->flags.raw = (chr->flags.raw & ~0x10) | ((s64)(b4 ^ 1) << 4);
+            chr->flags.raw = (chr->flags.raw & ~(1 << CHR_FLAG_NORMALS_ONCE)) | ((s64)(b4 ^ 1) << CHR_FLAG_NORMALS_ONCE);
         }
     }
     prev = -1;
@@ -773,7 +773,7 @@ float Sg_VectorGetLength(float *v)
 
 void Ch_IdEnableShade(Chr *chr, s32 v)
 {
-    FLAGS_SET(chr, 18, v);
+    FLAGS_SET(chr, CHR_FLAG_MAP_SHADE, v);
 }
 
 typedef struct {
@@ -798,7 +798,7 @@ void Ch_IdShadeCalc(Chr *chr)
     if (Sg_IdExistShade() == 0) {
         return;
     }
-    if (!FLAGS_BIT(chr, 18)) {
+    if (!FLAGS_BIT(chr, CHR_FLAG_MAP_SHADE)) {
         return;
     }
     v[0] = Sg_VectorGetLength2(sv->pos40, sv->pos90);
@@ -908,9 +908,9 @@ void Ch_AllClearFlags24(void)
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active) {
-            p->flags.raw &= ~(1L << 24);
-            p->flags.raw &= ~(1L << 25);
-            p->flags.raw &= ~(1L << 26);
+            p->flags.raw &= ~(1L << CHR_FLAG_ANIMATED);
+            p->flags.raw &= ~(1L << CHR_FLAG_MOVED);
+            p->flags.raw &= ~(1L << CHR_FLAG_STAND_MOTION);
         }
     }
 }
@@ -952,7 +952,7 @@ void Ch_ClothResetRelation(Chr *chr)
     Chr *p;
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
-        if (p->active && !FLAGS_BIT(p, 23) && p != chr && p->bindTarget == chr) {
+        if (p->active && !FLAGS_BIT(p, CHR_FLAG_CLOTH_RESET) && p != chr && p->bindTarget == chr) {
             Ch_ClothReset(p);
         }
     }
@@ -1028,7 +1028,7 @@ void Ch_CalcMain(void)
         if (p->hideFlags != 0 && p->hideCalc == 0) {
             continue;
         }
-        if (!FLAGS_BIT(p, 6)) {
+        if (!FLAGS_BIT(p, CHR_FLAG_CLIP_MOTION)) {
             switch (p->motionType) {
             case 0:
                 Ch_MoveMotion(p);
@@ -1045,14 +1045,14 @@ void Ch_CalcMain(void)
             float spd;
 
             tmp = p->dir;
-            if (Sg_GetKeepFps() == 2 && FLAGS_BIT(p, 20)) {
+            if (Sg_GetKeepFps() == 2 && FLAGS_BIT(p, CHR_FLAG_KEEP_FPS)) {
                 spd = p->speed * 0.05f * g_SgFrameStepScale;
             } else {
                 spd = p->speed * 0.05f;
             }
             p->displacement[0] = cosf(tmp) * spd;
             p->displacement[2] = sinf(tmp) * spd;
-            p->flags.raw |= (1ULL << 25);
+            p->flags.raw |= (1ULL << CHR_FLAG_MOVED);
         } else {
             p->displacement[0] = 0.0f;
             p->displacement[2] = 0.0f;
@@ -1076,7 +1076,7 @@ void Ch_CalcMain(void)
         switch (p->gravityMode) {
         case 0:
             p->grav = 0.0f;
-            if (!FLAGS_BIT(p, 7)) {
+            if (!FLAGS_BIT(p, CHR_FLAG_NO_MAP_ID)) {
                 if (p->groundY < p->position.y) {
                     p->position.y = p->groundY;
                 }
@@ -1132,8 +1132,8 @@ void Ch_CalcMain(void)
         if (p->hideFlags != 0 && p->hideCalc == 0) {
             continue;
         }
-        p->flags.raw |= (1ULL << 24);
-        Ch_Anim(p, FLAGS_BIT(p, 24));
+        p->flags.raw |= (1ULL << CHR_FLAG_ANIMATED);
+        Ch_Anim(p, FLAGS_BIT(p, CHR_FLAG_ANIMATED));
         {
             s32 i;
             for (i = 0; i < CHR_TWEEN_COUNT; i++) {

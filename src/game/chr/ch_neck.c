@@ -326,31 +326,31 @@ void Ch_CalcMiddle_Batch(void)
                         continue;
                     }
                 }
-                if ((s32)((u64)p->flags.raw >> 32) & 1) {
+                if ((s32)((u64)p->flags.raw >> CHR_FLAG_EFFECT_DRAW_ON) & 1) {
                     op_et_chr_draw_off(p);
-                    p->flags.raw &= ~(1LL << 32);
+                    p->flags.raw &= ~(1LL << CHR_FLAG_EFFECT_DRAW_ON);
                 }
                 if (p->hideFlags == 0 || p->hideCalc != 0) {
                     if (Sg_GetPause() == 0) {
                         Ch_Mouth(p);
                         Ch_Neck(p);
-                        if (p->flags.raw & 0x3000000) {
+                        if (p->flags.raw & ((1 << CHR_FLAG_ANIMATED) | (1 << CHR_FLAG_MOVED))) {
                             Ch_CalcElement(p);
                             Ch_OptposCalc(p);
                         }
                         Ch_IdShadeCalc(p);
-                        if (FLAGS_BIT(p, 24)) {
+                        if (FLAGS_BIT(p, CHR_FLAG_ANIMATED)) {
                             Ch_MotEvent(p);
-                            p->flags.raw &= ~0x1000;
+                            p->flags.raw &= ~(1 << CHR_FLAG_SKINNED);
                         } else {
-                            p->flags.raw |= 0x1000;
+                            p->flags.raw |= (1 << CHR_FLAG_SKINNED);
                         }
                         if (p->textureAnim != 0 && Sg_GuiGetTextureAnim() != 0) {
                             chr_texanim_main(p->textureAnimSlot);
                         }
                         {
                             s32 is_player = (Sg_GetPlayer() == p);
-                            FLAGS_SET(p, 9, is_player);
+                            FLAGS_SET(p, CHR_FLAG_PLAYER, is_player);
                         }
                     }
                 }

@@ -161,11 +161,11 @@ void SG_InitBones(Chr *chr)
 
         p->data = res = Ch_ModelGetData(i, hdr->models, hdr->version);
         p->alpha = 1.0f;
-        flag = FLAGS_BIT(chr, 21);
+        flag = FLAGS_BIT(chr, CHR_FLAG_HAS_CLOTH);
         if (res->groupCount != 0) {
             flag |= 1;
         }
-        FLAGS_SET(chr, 21, flag);
+        FLAGS_SET(chr, CHR_FLAG_HAS_CLOTH, flag);
     }
     Ch_ModelCreatePacket(chr);
 }
@@ -766,7 +766,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *folder, char *model, char *motion)
     s32 i;
 #endif
 
-    chr->flags.raw &= ~0x80000000ULL;
+    chr->flags.raw &= ~(1ULL << CHR_FLAG_RAW_CLIP);
     if (r->isFallback != 0) {
         return;
     }
@@ -796,7 +796,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *folder, char *model, char *motion)
         slot->clip.frameCount = data[0];
         chr->motionFrame = 0;
         chr->frameStep = 0x100;
-        chr->flags.raw |= 0x80000000ULL;
+        chr->flags.raw |= (1ULL << CHR_FLAG_RAW_CLIP);
     } else {
         Ch_SetMotionSeq(chr, slot->clip.samples, 0, 0, -1);
     }
@@ -816,7 +816,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *folder, char *model, char *motion)
         }
     }
 #endif
-    chr->flags.raw |= 0x40;
+    chr->flags.raw |= (1 << CHR_FLAG_CLIP_MOTION);
     chr->hokanFrames = 4;
     chr->motionClip = &slot->clip;
 }
@@ -973,27 +973,27 @@ void Ch_WorkRestore(Chr *dst, Chr *src)
     dst->drawSituation = src->drawSituation;
     dst->pointLightEnable = src->pointLightEnable;
 
-    COPY_FLAG_LO(dst, src, 0);
-    COPY_FLAG_LO(dst, src, 1);
-    COPY_FLAG_LO(dst, src, 2);
-    COPY_FLAG_LO(dst, src, 6);
-    COPY_FLAG_LO(dst, src, 7);
-    COPY_FLAG_LO(dst, src, 8);
-    COPY_FLAG_LO(dst, src, 11);
-    COPY_FLAG_LO(dst, src, 18);
-    COPY_FLAG_LO(dst, src, 19);
-    COPY_FLAG_LO(dst, src, 20);
-    COPY_FLAG_LO(dst, src, 21);
-    COPY_FLAG_LO(dst, src, 22);
-    COPY_FLAG_LO(dst, src, 29);
-    COPY_FLAG_LO(dst, src, 30);
-    COPY_FLAG_LO(dst, src, 31);
-    COPY_FLAG_HI(dst, src, 33);
-    COPY_FLAG_HI(dst, src, 34);
-    COPY_FLAG_HI(dst, src, 35);
-    COPY_FLAG_HI(dst, src, 39);
-    COPY_FLAG_HI(dst, src, 40);
-    dst->flags.raw = (dst->flags.raw & ~(1ULL << 41)) | ((s64)(((s32)((u64)src->flags.raw >> 41)) & 1) << 41);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_CALC_NORMALS);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_NORMALS_IN_TURN_ID);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_NORMALS_IN_TURN);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_CLIP_MOTION);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_NO_MAP_ID);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_NO_BODY_HIT);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_CLIP);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_MAP_SHADE);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_CULL);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_KEEP_FPS);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_HAS_CLOTH);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_CLOTH_ON);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_UNDER_WATER);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_HEIGHT_HIT);
+    COPY_FLAG_LO(dst, src, CHR_FLAG_RAW_CLIP);
+    COPY_FLAG_HI(dst, src, CHR_FLAG_WIND);
+    COPY_FLAG_HI(dst, src, CHR_FLAG_CHOCOBO);
+    COPY_FLAG_HI(dst, src, CHR_FLAG_CLIP_MODE);
+    COPY_FLAG_HI(dst, src, CHR_FLAG_FIXED_TEXTURE);
+    COPY_FLAG_HI(dst, src, CHR_FLAG_TEXTURE_ANIM);
+    dst->flags.raw = (dst->flags.raw & ~(1ULL << CHR_FLAG_BATTLE_TEXTURE_ANIM)) | ((s64)(((s32)((u64)src->flags.raw >> CHR_FLAG_BATTLE_TEXTURE_ANIM)) & 1) << CHR_FLAG_BATTLE_TEXTURE_ANIM);
 
     dst->bindElement = src->bindElement;
     *(ChrVec16 *)dst->bindOffset = *(ChrVec16 *)src->bindOffset;
@@ -1205,7 +1205,7 @@ Chr *Ch_Allocate(s32 inputId)
     Ch_SetOrgMatrixScale(chr, 1.0f);
     /* DEBT(CAST): called unprototyped in the original: the code after it needs an int result, the definition can only be void */
     EE_PROTO(int (*)(s32, s32, s32), Cache_SetLock)(1, id, 1);
-    chr->flags.raw |= 1ULL << 42;
+    chr->flags.raw |= 1ULL << CHR_FLAG_INITIALIZING;
     SG_InitBones(chr);
     Ch_TextureSetup(chr);
     Ch_TextureSetImageBase(chr, -1, -1);
@@ -1213,7 +1213,7 @@ Chr *Ch_Allocate(s32 inputId)
     op_et_monster_init(chr, id);
     Ch_EffectSetEffectLevel(chr, 1);
     Cache_SetLock(1, id, 0);
-    chr->flags.raw &= ~(1ULL << 42);
+    chr->flags.raw &= ~(1ULL << CHR_FLAG_INITIALIZING);
     switch (chr->id >> 12) {
     case 0:
     case 1:
@@ -1228,7 +1228,7 @@ Chr *Ch_Allocate(s32 inputId)
         break;
     case 15:
         Ch_SetShadowMode(chr, 3);
-        chr->flags.raw |= 0x40;
+        chr->flags.raw |= (1 << CHR_FLAG_CLIP_MOTION);
         break;
     }
     Ch_MouthInit(chr);
@@ -1242,7 +1242,7 @@ Chr *Ch_Allocate(s32 inputId)
         u32 k;
         for (i = 0; (u32)i < 0x62; i++, p++) {
             if (chr->id == *p) {
-                chr->flags.raw |= 2;
+                chr->flags.raw |= (1 << CHR_FLAG_NORMALS_IN_TURN_ID);
             }
         }
         chr->clothFollowY = g_ChrIdFloats[0].f4;
@@ -1258,7 +1258,7 @@ Chr *Ch_Allocate(s32 inputId)
     case 0x1088:
     case 0x1089:
     case 0x108C:
-        chr->flags.raw |= (1ULL << 39);
+        chr->flags.raw |= (1ULL << CHR_FLAG_FIXED_TEXTURE);
         break;
     }
     switch (chr->id) {
@@ -1274,14 +1274,14 @@ Chr *Ch_Allocate(s32 inputId)
     case 0x3009:
     case 0x300A:
     case 0x300B:
-        chr->flags.raw |= (1ULL << 41);
+        chr->flags.raw |= (1ULL << CHR_FLAG_BATTLE_TEXTURE_ANIM);
         break;
     }
 #ifdef FFX_TARGET_OPM
     if (Sg_GetViewerMode() && (strcmp(chr->name, g_ChrViewerM136) == 0 ||
                                strcmp(chr->name, g_ChrViewerM137) == 0 ||
                                strcmp(chr->name, g_ChrViewerM140) == 0)) {
-        chr->flags.raw |= (1ULL << 39);
+        chr->flags.raw |= (1ULL << CHR_FLAG_FIXED_TEXTURE);
     }
 #endif
     return chr;
@@ -1395,7 +1395,7 @@ s32 Ch_MemMove(void)
         }
         {
             u64 f = c->flags.raw;
-            if (((u32)(f >> 42) & 1) || ((u32)(f >> 43) & 1)) {
+            if (((u32)(f >> CHR_FLAG_INITIALIZING) & 1) || ((u32)(f >> CHR_FLAG_MAKING_PACKET) & 1)) {
                 continue;
             }
         }

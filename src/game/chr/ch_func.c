@@ -46,7 +46,7 @@ void Ch_SetPos(Chr *chr, float x, float z)
     chr->position.z = z;
     chr->previousPosition = chr->position;
     chr->clothState.s.triangleIndex = -1;
-    chr->flags.raw |= 0x2000000;
+    chr->flags.raw |= (1 << CHR_FLAG_MOVED);
 }
 
 void Ch_GetPosSg(void)
@@ -66,7 +66,7 @@ void Ch_SetPos3(Chr *chr, float x, float y, float z)
     chr->position.z = z;
     chr->previousPosition = chr->position;
     chr->clothState.s.triangleIndex = -1;
-    chr->flags.raw |= 0x2000000;
+    chr->flags.raw |= (1 << CHR_FLAG_MOVED);
 }
 
 void Ch_GetPos(Chr *chr, float *x, float *y, float *z)
@@ -169,9 +169,9 @@ s32 Ch_EnRotHokan(Chr *chr, s32 v)
     s32 old;
 
     CH_FUNC_CHECK(chr, 120);
-    old = FLAGS_BIT(chr, 10);
+    old = FLAGS_BIT(chr, CHR_FLAG_SMOOTH_TURN);
 
-    FLAGS_SET(chr, 10, v);
+    FLAGS_SET(chr, CHR_FLAG_SMOOTH_TURN, v);
     return old;
 }
 
@@ -273,8 +273,8 @@ void Ch_SetJimen(Chr *chr, float v)
 void Ch_EnMapID(Chr *chr, int v)
 {
     CH_FUNC_CHECK(chr, 207);
-    FLAGS_SET(chr, 7, 1 - v);
-    if (FLAGS_BIT(chr, 7)) {
+    FLAGS_SET(chr, CHR_FLAG_NO_MAP_ID, 1 - v);
+    if (FLAGS_BIT(chr, CHR_FLAG_NO_MAP_ID)) {
         chr->normal[0] = 0;
         chr->normal[1] = -1.0f;
         chr->normal[2] = 0;
@@ -295,20 +295,20 @@ s32 Ch_EnBodyHit(Chr *chr, int b)
     CH_FUNC_CHECK(chr, 224);
     old = chr->flags.raw;
 
-    chr->flags.raw = (old & ~0x100) | (((1 - b) & 1) << 8);
+    chr->flags.raw = (old & ~(1 << CHR_FLAG_NO_BODY_HIT)) | (((1 - b) & 1) << CHR_FLAG_NO_BODY_HIT);
     return (s32)(old >> 8) & 1;
 }
 
 s32 Ch_GetBodyHit(Chr *chr)
 {
     CH_FUNC_CHECK(chr, 231);
-    return ~(s32)(chr->flags.raw >> 8) & 1;
+    return ~(s32)(chr->flags.raw >> CHR_FLAG_NO_BODY_HIT) & 1;
 }
 
 s32 Ch_GetClip(Chr *chr)
 {
     CH_FUNC_CHECK(chr, 236);
-    return FLAGS_BIT(chr, 11);
+    return FLAGS_BIT(chr, CHR_FLAG_CLIP);
 }
 
 s32 Ch_EnClip(Chr *chr, s32 v)
@@ -316,9 +316,9 @@ s32 Ch_EnClip(Chr *chr, s32 v)
     s32 old;
 
     CH_FUNC_CHECK(chr, 242);
-    old = FLAGS_BIT(chr, 11);
+    old = FLAGS_BIT(chr, CHR_FLAG_CLIP);
 
-    FLAGS_SET(chr, 11, v);
+    FLAGS_SET(chr, CHR_FLAG_CLIP, v);
     return old;
 }
 

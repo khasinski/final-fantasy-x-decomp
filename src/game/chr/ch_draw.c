@@ -332,7 +332,7 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m)
 #ifdef FFX_TARGET_OPM
     ((struct { unsigned long padding:28, visible:1; } *)&chr->flags)->visible = vis;
 #else
-    chr->flags.raw = (chr->flags.raw & 0xFFFFFFFFEFFFFFFFULL) | (vis << 28);
+    chr->flags.raw = (chr->flags.raw & ~(1ULL << CHR_FLAG_ON_SCREEN)) | (vis << CHR_FLAG_ON_SCREEN);
 #endif
 
     if (max_x < 0x6E70) {
@@ -352,7 +352,7 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m)
     }
 #ifdef FFX_TARGET_OPM
     if (g_ChrDrawIcon) {
-        if ((s32)(chr->flags.raw >> 28) & 1) {
+        if ((s32)(chr->flags.raw >> CHR_FLAG_ON_SCREEN) & 1) {
             Sg_DbColor(255, 0, 255);
         } else {
             Sg_DbColor(255, 0, 0);
@@ -376,7 +376,7 @@ s32 Ch_CullByDistance(Chr *chr)
     s32 r;
 
     chr->hideFlags &= 0xD7;
-    chr->flags.raw &= ~0x10000000L;
+    chr->flags.raw &= ~(1L << CHR_FLAG_ON_SCREEN);
     v = chr->bottom;
     MsCameraGetPosNow(1, &cam.x);
     v.x -= cam.x;
@@ -390,7 +390,7 @@ s32 Ch_CullByDistance(Chr *chr)
     r = Ch_CalcScreenBounds(chr, g_ChrWorldToScreen);
     sceVu0RotTransPers(out, g_ChrWorldToScreen, &chr->bottom, 0);
     chr->drawOrderZ = out[2];
-    if (FLAGS_BIT(chr, 11)) {
+    if (FLAGS_BIT(chr, CHR_FLAG_CLIP)) {
         if (r != 0) {
             chr->hideFlags |= 0x8;
             return 1;
@@ -423,7 +423,7 @@ void Ch_TextureSetTex0(Chr *chr)
 
 void Ch_DrawEnEffect(Chr *chr, s32 v)
 {
-    FLAGS_SET(chr, 13, v);
+    FLAGS_SET(chr, CHR_FLAG_EFFECT_DRAWS, v);
 }
 
 void Ch_ModelGetMatrix(Chr *chr, s32 i, void *dst)
@@ -518,7 +518,7 @@ ChrDmaTag *Ch_EffectPacketAddRefTag(Chr *unused, ChrDmaTag *p)
 void Ch_TextureAnimSetEnable(Chr *chr, s32 v)
 {
     CH_CHECK(g_ChDraw, chr, 459);
-    FLAGS_SET(chr, 40, v);
+    FLAGS_SET(chr, CHR_FLAG_TEXTURE_ANIM, v);
 }
 
 void Sg_GuiSetTextureAnim(s8 v)
@@ -665,7 +665,7 @@ QwPkt *Ch_TextureUploadDynamic(Chr *chr, QwPkt *pkt)
         }
         g_ChrImagePrevEnd = last_end;
         g_ChrImagePrevStart = first;
-        if (chr->textureAnim != 0 && ((s32)((u64)chr->flags.raw >> 40) & 1) && g_ChrTextureAnimOn != 0) {
+        if (chr->textureAnim != 0 && ((s32)((u64)chr->flags.raw >> CHR_FLAG_TEXTURE_ANIM) & 1) && g_ChrTextureAnimOn != 0) {
             pkt = chr_texanim_draw(chr->textureAnimSlot, pkt, first);
         }
         FlushCache(0);
@@ -738,7 +738,7 @@ void Ch_CalcHeight(Chr *chr)
 
 void Ch_DrawSetCull(Chr *chr, s32 v)
 {
-    FLAGS_SET(chr, 19, v);
+    FLAGS_SET(chr, CHR_FLAG_CULL, v);
 }
 
 void Ch_SetEnableClothSystem(s8 v)
@@ -932,7 +932,7 @@ void Ch_DrawSetPacketParams(Chr *chr, void *unused)
 #ifdef FFX_TARGET_OPM
     func_0010EA50((sptr)chr->name);
 #endif
-    Ch_PacketSetCull((s32)(chr->flags.raw >> 19) & 1);
+    Ch_PacketSetCull((s32)(chr->flags.raw >> CHR_FLAG_CULL) & 1);
     Ch_PacketSetTexture(Ch_EnableGetTexture());
     if (mode == 2 || mode == 3) {
 #ifdef FFX_TARGET_OPM
@@ -969,7 +969,7 @@ void Ch_DrawSetPacketParams(Chr *chr, void *unused)
     Ch_DrawCalcShade(chr, &shadeX, &shadeY, &shadeZ);
     Ch_EffectSetColor(shadeX, shadeY, shadeZ);
     Ch_PacketSetName(chr->hdr->materials);
-    Sg_CalcViewClipMatrix(mat180, ((u64)chr->flags.raw >> 35) & 1);
+    Sg_CalcViewClipMatrix(mat180, ((u64)chr->flags.raw >> CHR_FLAG_CLIP_MODE) & 1);
     sceVu0MulMatrix(mat140, mat180, Ch_SysGetScreenMatrixPtr());
     if (mode == 2 || mode == 3) {
         if (mode == 2) {
@@ -1073,7 +1073,7 @@ void Ch_DrawShadow(s32 use_spad)
         if (!p->active) {
             continue;
         }
-        if (!(((u64)p->flags.raw >> 36) & 1)) {
+        if (!(((u64)p->flags.raw >> CHR_FLAG_SHADOW_READY) & 1)) {
             continue;
         }
         if (Ch_IsShadowHidden(p) != 0) {
@@ -1169,11 +1169,11 @@ void Ch_DrawMain(void)
         if (!p->active) {
             continue;
         }
-        p->flags.raw &= ~(1ULL << 38);
-        if ((s32)((u64)p->flags.raw >> 37) & 1) {
+        p->flags.raw &= ~(1ULL << CHR_FLAG_DRAWN);
+        if ((s32)((u64)p->flags.raw >> CHR_FLAG_PACKET_FREED) & 1) {
             continue;
         }
-        p->flags.raw &= ~(1ULL << 36);
+        p->flags.raw &= ~(1ULL << CHR_FLAG_SHADOW_READY);
         if (Ch_CullByDistance(p) != 0) {
             continue;
         }
@@ -1191,21 +1191,21 @@ void Ch_DrawMain(void)
             if (p->hideFlags != 0) {
                 continue;
             }
-            if (FLAGS_BIT(p, 12)) {
+            if (FLAGS_BIT(p, CHR_FLAG_SKINNED)) {
                 continue;
             }
             if (p->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
                 continue;
             }
-            if ((s32)((u64)p->flags.raw >> 37) & 1) {
+            if ((s32)((u64)p->flags.raw >> CHR_FLAG_PACKET_FREED) & 1) {
                 continue;
             }
-            p->flags.raw |= 0x1000;
+            p->flags.raw |= (1 << CHR_FLAG_SKINNED);
             Apply_Envelope(p);
             Sg_ClothStep(p);
             Ch_PLightCalc(p);
-            if (!FLAGS_BIT(p, 32)) {
-                p->flags.raw |= (1ULL << 32);
+            if (!FLAGS_BIT(p, CHR_FLAG_EFFECT_DRAW_ON)) {
+                p->flags.raw |= (1ULL << CHR_FLAG_EFFECT_DRAW_ON);
                 op_et_chr_draw_on(p);
             }
         }
@@ -1232,10 +1232,10 @@ void Ch_DrawMain(void)
             if (p->hideFlags != 0) {
                 continue;
             }
-            if ((s32)((u64)p->flags.raw >> 37) & 1) {
+            if ((s32)((u64)p->flags.raw >> CHR_FLAG_PACKET_FREED) & 1) {
                 continue;
             }
-            if (FLAGS_BIT(p, 13)) {
+            if (FLAGS_BIT(p, CHR_FLAG_EFFECT_DRAWS)) {
                 continue;
             }
             if (p->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
@@ -1249,8 +1249,8 @@ void Ch_DrawMain(void)
                 ChrParam *param = p->param;
                 u64 fl = p->flags.raw;
                 u32 b64;
-                fl |= (1ULL << 36);
-                fl |= (1ULL << 38);
+                fl |= (1ULL << CHR_FLAG_SHADOW_READY);
+                fl |= (1ULL << CHR_FLAG_DRAWN);
                 p->flags.raw = fl;
                 b64 = param->useSpecular;
                 sum += b64;
@@ -1282,7 +1282,7 @@ void Ch_DrawMain(void)
             for (p = head; p != 0; p = p->drawNext) {
                 pkt = Ch_EffectPacketAddRefTag(p, Sg_GetSpadPtr());
                 pkt = Ch_TextureUploadDynamic(p, pkt);
-                if ((s32)((u64)p->flags.raw >> 39) & 1) {
+                if ((s32)((u64)p->flags.raw >> CHR_FLAG_FIXED_TEXTURE) & 1) {
                     pkt = Ch_TextureUploadFixed(p, pkt);
                 }
                 pkt = SendSpadToMFIFO(pkt);

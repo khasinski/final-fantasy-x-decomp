@@ -109,7 +109,7 @@ void Ch_AllSetThicknessEvent(float fparg0) {
 void Ch_MotionSetHokan(Chr *chr, int v)
 {
     CH_FUNC_CHECK(chr, 494);
-    chr->flags.raw &= ~0x10000;
+    chr->flags.raw &= ~(1 << CHR_FLAG_HOKAN_ACTIVE);
     chr->vm.hokanFrames = v;
     if (v == 0) {
         chr->clothState.flags |= 1L << CHR_CLOTH_SETTLE;
@@ -147,7 +147,7 @@ s32 Ch_GetHideCalc(Chr *chr)
     CH_FUNC_CHECK(chr, 525);
     r = 0;
 
-    if (chr->hideCalc != 0 || FLAGS_BIT(chr, 13) || chr->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
+    if (chr->hideCalc != 0 || FLAGS_BIT(chr, CHR_FLAG_EFFECT_DRAWS) || chr->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
         r = 1;
     }
     return r;
@@ -192,13 +192,13 @@ void Ch_EffectSetEffectLevel(Chr *chr, s32 v)
 s32 Ch_GetOverlapHit(Chr *chr)
 {
     CH_FUNC_CHECK(chr, 560);
-    return FLAGS_BIT(chr, 30);
+    return FLAGS_BIT(chr, CHR_FLAG_HEIGHT_HIT);
 }
 
 void Ch_SetOverlapHit(Chr *chr, s32 v)
 {
     CH_FUNC_CHECK(chr, 565);
-    FLAGS_SET(chr, 30, v);
+    FLAGS_SET(chr, CHR_FLAG_HEIGHT_HIT, v);
 }
 
 s8 Ch_ModelSetHide(Chr *chr, s32 i, s32 v)
@@ -272,17 +272,17 @@ void Ch_SetHitHeight(Chr *chr, float v)
 void Ch_SetChocobo(Chr *chr, s32 v)
 {
     CH_FUNC_CHECK(chr, 630);
-    FLAGS_SET(chr, 34, v);
+    FLAGS_SET(chr, CHR_FLAG_CHOCOBO, v);
 }
 
 void Ch_ClothSetEnable(Chr *chr, s32 v)
 {
     CH_FUNC_CHECK(chr, 635);
-    FLAGS_SET(chr, 22, v);
+    FLAGS_SET(chr, CHR_FLAG_CLOTH_ON, v);
 }
 
 void Ch_Vu1SetClipmode(Chr *chr, s32 v)
 {
     CH_FUNC_CHECK(chr, 640);
-    FLAGS_SET(chr, 35, v);
+    FLAGS_SET(chr, CHR_FLAG_CLIP_MODE, v);
 }
