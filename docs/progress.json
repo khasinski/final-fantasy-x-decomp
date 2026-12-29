@@ -26,8 +26,8 @@
         "asm_symbol_alias": 7,
         "asm_system": 1,
         "asm_vu0_mmi": 87,
-        "data_names": 35,
-        "func_names": 148,
+        "data_names": 30,
+        "func_names": 115,
         "goto": 1,
         "pointer_literal": 16,
         "pointer_mmio": 37,
@@ -45,7 +45,7 @@
       "overlays/families/death_magic": {
         "asm_empty_barrier": 2,
         "asm_register_pin": 1,
-        "func_names": 3,
+        "func_names": 1,
         "goto": 1
       },
       "overlays/families/distillers": {},
@@ -123,9 +123,7 @@
       "overlays/group11/09140_waterga": {},
       "overlays/group11/09141_waterga_underwater": {},
       "overlays/group11/09142_death_spell": {
-        "asm_empty_barrier": 1,
-        "data_names": 2,
-        "func_names": 11
+        "asm_empty_barrier": 1
       },
       "overlays/group11/09144_bio": {},
       "overlays/group11/09145_bio_underwater": {},
@@ -162,9 +160,7 @@
       "overlays/group11/09190_holy": {
         "goto": 5
       },
-      "overlays/group11/09192_valefor_summon": {
-        "func_names": 4
-      },
+      "overlays/group11/09192_valefor_summon": {},
       "overlays/group11/09193_sonic_wings": {},
       "overlays/group11/09194_energy_ray": {
         "asm_empty_barrier": 21,
@@ -182,7 +178,6 @@
       },
       "overlays/group11/09198_oblivion": {},
       "overlays/group11/09199_thors_hammer": {
-        "data_names": 3,
         "func_names": 1,
         "goto": 13
       },
@@ -214,11 +209,10 @@
         "offset_deref": 2
       },
       "overlays/group11/09228_worm_regurgitate": {
-        "data_names": 5,
+        "data_names": 4,
         "func_names": 2
       },
       "overlays/group11/09229_worm_earthquake": {
-        "data_names": 1,
         "offset_deref": 1
       },
       "overlays/group11/09230_blast_punch": {
@@ -227,7 +221,6 @@
       "overlays/group11/09231_rifle": {},
       "overlays/group11/09232_doom": {
         "asm_register_pin": 2,
-        "func_names": 6,
         "goto": 2
       },
       "overlays/group11/09233_sonic_wave": {},
@@ -289,13 +282,10 @@
       "overlays/group11/09311_sinspawn_echuilles_death": {
         "pointer_literal": 8
       },
-      "overlays/group11/09313_gatling_gun": {
-        "data_names": 2
-      },
+      "overlays/group11/09313_gatling_gun": {},
       "overlays/group11/09314_mana_beam": {},
       "overlays/group11/09315_karma": {},
       "overlays/group11/09316_leaping_swing": {
-        "data_names": 1,
         "goto": 4
       },
       "overlays/group11/09317_double_reaper": {
@@ -378,7 +368,7 @@
       "overlays/group11/09395_mega_death": {
         "asm_empty_barrier": 2,
         "asm_register_pin": 2,
-        "func_names": 12,
+        "func_names": 5,
         "offset_deref": 1
       },
       "overlays/group11/09396_mind_blast": {
@@ -530,7 +520,7 @@
         "func_names": 2
       },
       "overlays/group11/09541_seymour_flash": {
-        "func_names": 6
+        "func_names": 4
       },
       "overlays/group11/09542": {
         "func_names": 3
@@ -570,12 +560,10 @@
       "overlays/group11/09572_shell_break": {},
       "overlays/group11/09573_neslug_death": {},
       "overlays/group11/09574_blaster": {
-        "asm_register_pin": 1,
-        "func_names": 5
+        "asm_register_pin": 1
       },
       "overlays/group11/09575_hyper_blaster": {
-        "asm_register_pin": 1,
-        "func_names": 2
+        "asm_register_pin": 1
       },
       "overlays/group11/09577_enemy_anima_summon": {},
       "overlays/group11/09578_biran_yenke_fire_breath": {},
@@ -686,15 +674,13 @@
       "overlays/group11/09709_tidus_yuna_swim": {
         "func_names": 5
       },
-      "overlays/group11/09710_tidus_yuna_float": {
-        "func_names": 5
-      },
+      "overlays/group11/09710_tidus_yuna_float": {},
       "overlays/group11/09711_delta_attack_variant": {},
       "overlays/group11/09712_delta_attack_variant_short": {},
       "overlays/group11/09713_spirit_flash": {
         "asm_empty_barrier": 1,
         "asm_register_pin": 2,
-        "func_names": 17
+        "func_names": 14
       },
       "overlays/group11/09716_ammes_death": {},
       "overlays/group11/09717_zanarkand_tanker": {},
@@ -855,8 +841,8 @@
         "asm_empty_barrier": 3,
         "asm_register_pin": 8,
         "asm_vu0_mmi": 8,
-        "data_names": 6,
-        "func_names": 25,
+        "data_names": 2,
+        "func_names": 15,
         "goto": 9
       },
       "src/game/battle": {
@@ -872,8 +858,8 @@
         "asm_empty_barrier": 5,
         "asm_plain_mips": 1,
         "asm_register_pin": 8,
-        "data_names": 21,
-        "func_names": 16,
+        "data_names": 12,
+        "func_names": 12,
         "goto": 3,
         "offset_deref": 6,
         "pointer_literal": 4,
@@ -881,7 +867,7 @@
       },
       "src/game/id": {
         "data_names": 2,
-        "func_names": 3,
+        "func_names": 2,
         "goto": 4
       },
       "src/game/main": {
@@ -890,7 +876,7 @@
         "asm_register_pin": 3,
         "asm_symbol_alias": 3,
         "asm_vu0_mmi": 1,
-        "data_names": 41,
+        "data_names": 8,
         "func_names": 12,
         "goto": 5,
         "offset_deref": 6,
@@ -902,7 +888,7 @@
         "asm_empty_barrier": 5,
         "asm_register_pin": 5,
         "data_names": 25,
-        "func_names": 13,
+        "func_names": 12,
         "goto": 135
       },
       "src/game/menu/to": {
@@ -910,14 +896,14 @@
         "asm_plain_mips": 1,
         "asm_register_pin": 2,
         "data_names": 9,
-        "func_names": 34,
+        "func_names": 11,
         "goto": 1
       },
       "src/game/movie": {
         "asm_empty_barrier": 12,
         "asm_register_pin": 7,
         "asm_symbol_alias": 3,
-        "data_names": 15,
+        "data_names": 11,
         "func_names": 4,
         "goto": 5,
         "pointer_literal": 2,
@@ -931,7 +917,7 @@
         "asm_system": 3,
         "asm_vu0_mmi": 169,
         "data_names": 9,
-        "func_names": 66,
+        "func_names": 64,
         "goto": 106,
         "offset_deref": 1,
         "pointer_literal": 1,
@@ -956,7 +942,6 @@
         "asm_empty_barrier": 2,
         "asm_register_pin": 2,
         "asm_vu0_mmi": 14,
-        "data_names": 16,
         "func_names": 4,
         "goto": 7,
         "offset_deref": 1
@@ -988,21 +973,18 @@
       },
       "src/game/snd": {
         "asm_empty_barrier": 1,
-        "asm_symbol_alias": 1,
-        "func_names": 2
+        "asm_symbol_alias": 1
       },
       "src/game/sqs": {
         "asm_symbol_alias": 1,
-        "data_names": 8,
-        "func_names": 2,
         "goto": 1,
         "pointer_null": 1
       },
       "src/game/tk": {
         "asm_symbol_alias": 1,
         "asm_vu0_mmi": 7,
-        "data_names": 25,
-        "func_names": 15,
+        "data_names": 1,
+        "func_names": 9,
         "pointer_mmio": 2
       },
       "src/game/yi": {
@@ -1010,7 +992,7 @@
         "asm_register_pin": 3,
         "asm_symbol_alias": 2,
         "data_names": 1,
-        "func_names": 13,
+        "func_names": 10,
         "goto": 1,
         "pointer_literal": 3,
         "pointer_mmio": 2
@@ -1026,7 +1008,6 @@
       "src/sdk/libgcc": {
         "asm_plain_mips": 1,
         "asm_symbol_alias": 1,
-        "data_names": 2,
         "func_names": 2,
         "pointer_null": 2
       },
@@ -1035,11 +1016,9 @@
         "asm_register_pin": 2,
         "asm_symbol_alias": 2,
         "asm_vu0_mmi": 5,
-        "func_names": 1,
         "pointer_mmio": 91
       },
       "src/sdk/libipu": {
-        "func_names": 5,
         "pointer_mmio": 46
       },
       "src/sdk/libkernl": {
@@ -1048,8 +1027,8 @@
         "asm_register_pin": 2,
         "asm_symbol_alias": 2,
         "asm_system": 29,
-        "data_names": 6,
-        "func_names": 22,
+        "data_names": 2,
+        "func_names": 19,
         "goto": 3,
         "offset_deref": 3,
         "pointer_literal": 2,
@@ -1061,8 +1040,7 @@
         "asm_symbol_alias": 2
       },
       "src/sdk/libpad": {
-        "asm_empty_barrier": 1,
-        "data_names": 16
+        "asm_empty_barrier": 1
       },
       "src/sdk/newlib/compiler": {
         "pointer_null": 1
@@ -1096,8 +1074,8 @@
       "asm_symbol_alias": 50,
       "asm_system": 42,
       "asm_vu0_mmi": 832,
-      "data_names": 265,
-      "func_names": 703,
+      "data_names": 130,
+      "func_names": 560,
       "goto": 733,
       "offset_deref": 118,
       "phi": 0,

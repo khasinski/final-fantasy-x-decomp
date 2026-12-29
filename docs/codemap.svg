@@ -349,7 +349,7 @@
 <rect x="1045.08" y="278" width="3.87" height="13" fill="#22c55e"><title>Sg_MFIFOSync | main | 0x10E338 (244 B) | C</title></rect>
 <rect x="1049.01" y="278" width="6.92" height="13" fill="#22c55e"><title>Ch_EffectPacketStoreStrip | main | 0x10E430 (436 B) | C</title></rect>
 <rect x="1055.99" y="278" width="17.84" height="13" fill="#22c55e"><title>Ch_EffectPacketCreateMain | main | 0x10E5E8 (1,124 B) | C</title></rect>
-<rect x="1073.89" y="278" width="0.80" height="13" fill="#22c55e"><title>func_0010EA50 | chr | 0x10EA50 (12 B) | C | src/game/chr/ch_packet.c</title></rect>
+<rect x="1073.89" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_PacketSetChrName | chr | 0x10EA50 (12 B) | C | src/game/chr/ch_packet.c</title></rect>
 <rect x="1074.15" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_PacketSetCull | chr | 0x10EA60 (12 B) | C</title></rect>
 <rect x="1074.40" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_PacketSetTexture | chr | 0x10EA70 (12 B) | C</title></rect>
 <rect x="1074.66" y="278" width="0.80" height="13" fill="#22c55e"><title>Ch_PacketSetShadow | chr | 0x10EA80 (12 B) | C</title></rect>
@@ -699,7 +699,7 @@
 <rect x="232.07" y="308" width="1.71" height="13" fill="#22c55e"><title>Ch_IdGetShade1 (+1 more) | id | 0x121B18 (108 B) | C</title></rect>
 <rect x="233.85" y="308" width="0.80" height="13" fill="#22c55e"><title>Sg_IdSetMapTable | id | 0x121B88 (28 B) | C</title></rect>
 <rect x="234.35" y="308" width="0.80" height="13" fill="#22c55e"><title>Sg_IdGetMapTable | id | 0x121BA8 (28 B) | C</title></rect>
-<rect x="234.86" y="308" width="0.80" height="13" fill="#22c55e"><title>func_00121BC8 | id | 0x121BC8 (44 B) | C</title></rect>
+<rect x="234.86" y="308" width="0.80" height="13" fill="#22c55e"><title>Sg_IdDumpMapTable | id | 0x121BC8 (44 B) | C</title></rect>
 <rect x="235.62" y="308" width="0.80" height="13" fill="#22c55e"><title>Ch_IdSetDefPid | id | 0x121BF8 (12 B) | C</title></rect>
 <rect x="235.88" y="308" width="0.80" height="13" fill="#22c55e"><title>Ch_IdGetEffect (+1 more) | id | 0x121C08 (28 B) | C</title></rect>
 <rect x="236.38" y="308" width="0.80" height="13" fill="#22c55e"><title>Sg_IdSetEffectTable | id | 0x121C28 (36 B) | C</title></rect>
@@ -765,7 +765,7 @@
 <rect x="427.96" y="308" width="0.80" height="13" fill="#22c55e"><title>TkGetCtrlStepDone | tk | 0x124B50 (12 B) | C</title></rect>
 <rect x="428.21" y="308" width="9.08" height="13" fill="#22c55e"><title>TkSetEventJumpMapNo (+11 more) | tk | 0x124B60 (572 B) | C</title></rect>
 <rect x="437.35" y="308" width="3.24" height="13" fill="#22c55e"><title>TkRemoveScene (+2 more) | tk | 0x124DA0 (204 B) | C</title></rect>
-<rect x="440.65" y="308" width="2.60" height="13" fill="#22c55e"><title>func_00124E70 (+3 more) | tk | 0x124E70 (164 B) | C</title></rect>
+<rect x="440.65" y="308" width="2.60" height="13" fill="#22c55e"><title>TkCtrlStep (+3 more) | tk | 0x124E70 (164 B) | C</title></rect>
 <rect x="443.32" y="308" width="2.73" height="13" fill="#22c55e"><title>TkVU1SendChain (+1 more) | tk | 0x124F18 (172 B) | C</title></rect>
 <rect x="446.11" y="308" width="0.80" height="13" fill="#22c55e"><title>TkDrawNoTrans | tk | 0x124FC8 (28 B) | C</title></rect>
 <rect x="446.62" y="308" width="0.80" height="13" fill="#22c55e"><title>TkGsSyncPath | tk | 0x124FE8 (28 B) | C</title></rect>
@@ -2356,8 +2356,8 @@
 <rect x="817.70" y="383" width="1.59" height="13" fill="#22c55e"><title>yiObjLoadWideRecord | yi | 0x17AB40 (100 B) | C</title></rect>
 <rect x="819.35" y="383" width="1.59" height="13" fill="#22c55e"><title>yiObjSaveWideRecord | yi | 0x17ABA8 (100 B) | C</title></rect>
 <rect x="821.00" y="383" width="5.65" height="13" fill="#22c55e"><title>yiPacketNodeLoadWideRecord (+2 more) | yi | 0x17AC10 (356 B) | C</title></rect>
-<rect x="826.72" y="383" width="0.95" height="13" fill="#22c55e"><title>func_0017AD78 | yi | 0x17AD78 (60 B) | C</title></rect>
-<rect x="827.73" y="383" width="0.95" height="13" fill="#22c55e"><title>func_0017ADB8 | yi | 0x17ADB8 (60 B) | C</title></rect>
+<rect x="826.72" y="383" width="0.95" height="13" fill="#22c55e"><title>yiTexPageCopy | yi | 0x17AD78 (60 B) | C</title></rect>
+<rect x="827.73" y="383" width="0.95" height="13" fill="#22c55e"><title>yiTexPageCopy2 | yi | 0x17ADB8 (60 B) | C</title></rect>
 <rect x="828.75" y="383" width="15.17" height="13" fill="#22c55e"><title>yiObjLoad (+6 more) | yi | 0x17ADF8 (956 B) | C</title></rect>
 <rect x="843.98" y="383" width="0.95" height="13" fill="#22c55e"><title>yiTexHeaderLoad | yi | 0x17B1B8 (60 B) | C</title></rect>
 <rect x="845.00" y="383" width="3.75" height="13" fill="#22c55e"><title>yiCopyRecordFourVec4 (+1 more) | yi | 0x17B1F8 (236 B) | C</title></rect>
@@ -3936,14 +3936,14 @@
 <rect x="122.00" y="533" width="1.59" height="13" fill="#22c55e"><title>TkMenuGetSceneOffsetY (+1 more) | menu/tk | 0x210000 (100 B) | C</title></rect>
 <rect x="123.65" y="533" width="11.55" height="13" fill="#22c55e"><title>TkMenuGetSceneHandle (+4 more) | menu/tk | 0x210068 (728 B) | C</title></rect>
 <rect x="135.20" y="533" width="39.80" height="13" fill="#22c55e"><title>TOBtlInitAnm (+9 more) | menu/to | 0x210340 (2,508 B) | C | src/game/menu/to/to_btl_command.c</title></rect>
-<rect x="175.07" y="533" width="9.20" height="13" fill="#22c55e"><title>func_00210D10 (+5 more) | menu/to | 0x210D10 (580 B) | C</title></rect>
-<rect x="184.33" y="533" width="21.39" height="13" fill="#22c55e"><title>func_00210F58 (+1 more) | menu/to | 0x210F58 (1,348 B) | C</title></rect>
+<rect x="175.07" y="533" width="9.20" height="13" fill="#22c55e"><title>TODrawCloseBtlWinMainNop (+5 more) | menu/to | 0x210D10 (580 B) | C</title></rect>
+<rect x="184.33" y="533" width="21.39" height="13" fill="#22c55e"><title>TODrawCloseBtlWinLeftNop (+1 more) | menu/to | 0x210F58 (1,348 B) | C</title></rect>
 <rect x="205.79" y="533" width="9.08" height="13" fill="#22c55e"><title>TOOpenBtlWinRight (+4 more) | menu/to | 0x2114A0 (572 B) | C</title></rect>
-<rect x="214.93" y="533" width="21.39" height="13" fill="#22c55e"><title>func_002116E0 (+1 more) | menu/to | 0x2116E0 (1,348 B) | C</title></rect>
+<rect x="214.93" y="533" width="21.39" height="13" fill="#22c55e"><title>TODrawCloseBtlWinRightNop (+1 more) | menu/to | 0x2116E0 (1,348 B) | C</title></rect>
 <rect x="236.38" y="533" width="9.33" height="13" fill="#22c55e"><title>func_00211C28 (+6 more) | menu/to | 0x211C28 (588 B) | C</title></rect>
-<rect x="245.78" y="533" width="31.42" height="13" fill="#22c55e"><title>func_00211E78 (+13 more) | menu/to | 0x211E78 (1,980 B) | C</title></rect>
-<rect x="277.26" y="533" width="34.21" height="13" fill="#22c55e"><title>func_00212638 (+12 more) | menu/to | 0x212638 (2,156 B) | C</title></rect>
-<rect x="311.54" y="533" width="5.40" height="13" fill="#22c55e"><title>func_00212EA8 (+7 more) | menu/to | 0x212EA8 (340 B) | C | src/game/menu/to/to_btl_ctb.c</title></rect>
+<rect x="245.78" y="533" width="31.42" height="13" fill="#22c55e"><title>TODrawCloseBtlWinSubNop (+13 more) | menu/to | 0x211E78 (1,980 B) | C</title></rect>
+<rect x="277.26" y="533" width="34.21" height="13" fill="#22c55e"><title>TODrawCloseBtlWinWeaponNop (+12 more) | menu/to | 0x212638 (2,156 B) | C</title></rect>
+<rect x="311.54" y="533" width="5.40" height="13" fill="#22c55e"><title>TODrawCloseBtlWinInputGilNop (+7 more) | menu/to | 0x212EA8 (340 B) | C | src/game/menu/to/to_btl_ctb.c</title></rect>
 <rect x="317.00" y="533" width="3.87" height="13" fill="#22c55e"><title>TOKickOpenLimitBreakSecond (+1 more) | menu/to | 0x213000 (244 B) | C</title></rect>
 <rect x="320.94" y="533" width="5.90" height="13" fill="#22c55e"><title>TOBtlWinRangeNoop (+1 more) | menu/to | 0x2130F8 (372 B) | C</title></rect>
 <rect x="326.90" y="533" width="25.58" height="13" fill="#22c55e"><title>TOBtlCtrlCtbWindow | menu/to | 0x213270 (1,612 B) | C</title></rect>
@@ -3969,7 +3969,7 @@
 <rect x="503.88" y="533" width="22.03" height="13" fill="#22c55e"><title>_TOBtlGetMainPad | menu/to | 0x215E00 (1,388 B) | C</title></rect>
 <rect x="525.96" y="533" width="26.47" height="13" fill="#22c55e"><title>_TOBtlGetStdPad | menu/to | 0x216370 (1,668 B) | C</title></rect>
 <rect x="552.50" y="533" width="20.00" height="13" fill="#22c55e"><title>_TOGetPadStatusPrepare | menu/to | 0x2169F8 (1,260 B) | C</title></rect>
-<rect x="572.56" y="533" width="2.92" height="13" fill="#22c55e"><title>func_00216EE8 (+2 more) | menu/to | 0x216EE8 (184 B) | C</title></rect>
+<rect x="572.56" y="533" width="2.92" height="13" fill="#22c55e"><title>_TOBtlDrawStdCursor (+2 more) | menu/to | 0x216EE8 (184 B) | C</title></rect>
 <rect x="575.48" y="533" width="0.83" height="13" fill="#22c55e"><title>TOBtlInitSimpleHelpMes | menu/to | 0x216FA0 (52 B) | C | src/game/menu/to/to_btl_message.c</title></rect>
 <rect x="576.37" y="533" width="4.51" height="13" fill="#22c55e"><title>TOBtlCtrlSimpleHelpMesNop (+1 more) | menu/to | 0x216FD8 (284 B) | C</title></rect>
 <rect x="580.94" y="533" width="2.09" height="13" fill="#22c55e"><title>TOBtlOpenSimpleHelpMes | menu/to | 0x2170F8 (132 B) | C</title></rect>
@@ -4043,7 +4043,7 @@
 <rect x="1143.08" y="533" width="10.09" height="13" fill="#22c55e"><title>TOBtlDrawActiveChrCursor | menu/to | 0x21FB58 (636 B) | C</title></rect>
 <rect x="1153.24" y="533" width="0.80" height="13" fill="#22c55e"><title>TOMenuInit | menu/to | 0x21FDD8 (44 B) | C | src/game/menu/to/to_menu.c</title></rect>
 <rect x="1154.00" y="533" width="3.24" height="13" fill="#22c55e"><title>TOMenuOpen | menu/to | 0x21FE08 (204 B) | C</title></rect>
-<rect x="1157.30" y="533" width="4.70" height="13" fill="#22c55e"><title>func_0021FED8 (+4 more) | menu/to | 0x21FED8 (296 B) | C</title></rect>
+<rect x="1157.30" y="533" width="4.70" height="13" fill="#22c55e"><title>TOEscapeMenu (+4 more) | menu/to | 0x21FED8 (296 B) | C</title></rect>
 <rect x="122.00" y="548" width="13.77" height="13" fill="#22c55e"><title>TOMenuGetPadStatus (+2 more) | menu/to | 0x220000 (868 B) | C</title></rect>
 <rect x="135.84" y="548" width="1.21" height="13" fill="#22c55e"><title>TOMenuGetControlPadTrg | menu/to | 0x220368 (76 B) | C</title></rect>
 <rect x="137.11" y="548" width="1.21" height="13" fill="#22c55e"><title>TOMenuGetControlPadRep | menu/to | 0x2203B8 (76 B) | C</title></rect>
@@ -4663,7 +4663,7 @@
 <rect x="363.85" y="593" width="1.84" height="13" fill="#22c55e"><title>SqsSpuVoiceSetDryWet (+1 more) | sqs | 0x253B88 (116 B) | C</title></rect>
 <rect x="365.75" y="593" width="0.80" height="13" fill="#22c55e"><title>SqsClearSeTrackCmdCounts | sqs | 0x253C00 (44 B) | C</title></rect>
 <rect x="366.51" y="593" width="0.80" height="13" fill="#22c55e"><title>SqsSeTrackElapsedTime | sqs | 0x253C30 (44 B) | C</title></rect>
-<rect x="367.27" y="593" width="6.79" height="13" fill="#22c55e"><title>func_00253C60 (+5 more) | sqs | 0x253C60 (428 B) | C</title></rect>
+<rect x="367.27" y="593" width="6.79" height="13" fill="#22c55e"><title>SqsSpuReadVoice0Volume (+5 more) | sqs | 0x253C60 (428 B) | C</title></rect>
 <rect x="374.13" y="593" width="0.80" height="13" fill="#22c55e"><title>SqsPrintWaveInfo | sqs | 0x253E10 (12 B) | C</title></rect>
 <rect x="374.38" y="593" width="0.80" height="13" fill="#22c55e"><title>SqsPrintMusicInfo | sqs | 0x253E20 (12 B) | C</title></rect>
 <rect x="374.64" y="593" width="0.80" height="13" fill="#22c55e"><title>SqsPrintSePlayInfo | sqs | 0x253E30 (12 B) | C</title></rect>
@@ -5237,7 +5237,7 @@
 <rect x="381.37" y="653" width="13.39" height="13" fill="#22c55e"><title>op_dvd_debug_print (+7 more) | op | 0x293FD8 (844 B) | C</title></rect>
 <rect x="394.82" y="653" width="2.22" height="13" fill="#22c55e"><title>op_oef2_sep_free_all | op | 0x294328 (140 B) | C</title></rect>
 <rect x="397.11" y="653" width="0.80" height="13" fill="#22c55e"><title>op_oef2_sep_number_get | op | 0x2943B8 (36 B) | C</title></rect>
-<rect x="397.74" y="653" width="0.80" height="13" fill="#22c55e"><title>func_002943E0 | op | 0x2943E0 (36 B) | C</title></rect>
+<rect x="397.74" y="653" width="0.80" height="13" fill="#22c55e"><title>op_oef2_wave_number_get | op | 0x2943E0 (36 B) | C</title></rect>
 <rect x="398.38" y="653" width="1.46" height="13" fill="#22c55e"><title>op_oef2_sound_cue_push | op | 0x294408 (92 B) | C</title></rect>
 <rect x="399.90" y="653" width="1.08" height="13" fill="#22c55e"><title>op_oef2_stream_cue | op | 0x294468 (68 B) | C</title></rect>
 <rect x="401.04" y="653" width="3.11" height="13" fill="#22c55e"><title>op_oef2_sound_cue_multi | op | 0x2944B0 (196 B) | C</title></rect>
@@ -5768,7 +5768,7 @@
 <rect x="854.77" y="713" width="9.08" height="13" fill="#22c55e"><title>sceGsSetDefDrawEnv2 (+1 more) | sdk/libgraph | 0x2DB460 (572 B) | C</title></rect>
 <rect x="863.91" y="713" width="0.83" height="13" fill="#22c55e"><title>memclr | sdk/libgraph | 0x2DB6A0 (52 B) | C</title></rect>
 <rect x="864.80" y="713" width="4.13" height="13" fill="#22c55e"><title>sceDmaGetChan (+1 more) | sdk/libgraph | 0x2DB6D8 (260 B) | C</title></rect>
-<rect x="868.99" y="713" width="8.63" height="13" fill="#22c55e"><title>func_002DB7E0 (+2 more) | sdk/libgraph | 0x2DB7E0 (544 B) | C</title></rect>
+<rect x="868.99" y="713" width="8.63" height="13" fill="#22c55e"><title>sceDmaDebug (+2 more) | sdk/libgraph | 0x2DB7E0 (544 B) | C</title></rect>
 <rect x="877.62" y="713" width="7.68" height="13" fill="#22c55e"><title>sceDmaPutStallAddr (+2 more) | sdk/libdma | 0x2DBA00 (484 B) | C | src/sdk/libdma/libdma.c</title></rect>
 <rect x="885.37" y="713" width="3.62" height="13" fill="#22c55e"><title>sceDmaSendI | sdk/libdma | 0x2DBBE8 (228 B) | C</title></rect>
 <rect x="889.05" y="713" width="3.11" height="13" fill="#22c55e"><title>sceDmaRecv | sdk/libdma | 0x2DBCD0 (196 B) | C</title></rect>
@@ -5864,7 +5864,7 @@
 <rect x="243.11" y="728" width="13.52" height="13" fill="#22c55e"><title>sceCdGetDiskType (+4 more) | sdk/libcdvd | 0x2E1DD0 (852 B) | C</title></rect>
 <rect x="256.70" y="728" width="3.94" height="13" fill="#22c55e"><title>sceCdReadClock | sdk/libcdvd | 0x2E2128 (248 B) | C</title></rect>
 <rect x="260.63" y="728" width="1.59" height="13" fill="#22c55e"><title>setD3_CHCR | sdk/libipu | 0x2E2220 (100 B) | C | src/sdk/libipu/ipu.c</title></rect>
-<rect x="262.28" y="728" width="1.59" height="13" fill="#22c55e"><title>func_002E2288 | sdk/libipu | 0x2E2288 (100 B) | C</title></rect>
+<rect x="262.28" y="728" width="1.59" height="13" fill="#22c55e"><title>setD4_CHCR | sdk/libipu | 0x2E2288 (100 B) | C</title></rect>
 <rect x="263.93" y="728" width="3.62" height="13" fill="#22c55e"><title>sceIpuStopDMA | sdk/libipu | 0x2E22F0 (228 B) | C</title></rect>
 <rect x="267.62" y="728" width="8.57" height="13" fill="#22c55e"><title>sceIpuRestartDMA (+2 more) | sdk/libipu | 0x2E23D8 (540 B) | C</title></rect>
 <rect x="276.25" y="728" width="9.01" height="13" fill="#22c55e"><title>sceIpuInit | sdk/libipu | 0x2E25F8 (568 B) | C</title></rect>
@@ -6054,7 +6054,7 @@
 <rect x="708.14" y="743" width="0.89" height="13" fill="#22c55e"><title>kCopy | sdk/libkernl | 0x2F9048 (56 B) | C</title></rect>
 <rect x="709.03" y="743" width="0.80" height="13" fill="#475569"><title>GetEntryAddress | sdk/libkernl | 0x2F9080 (16 B) | POLICY</title></rect>
 <rect x="709.29" y="743" width="3.36" height="13" fill="#22c55e"><title>InitAlarm | sdk/libkernl | 0x2F9090 (212 B) | C | src/sdk/libkernl/tty_patch.c</title></rect>
-<rect x="712.71" y="743" width="6.79" height="13" fill="#22c55e"><title>func_002F9168 (+1 more) | sdk/libkernl | 0x2F9168 (428 B) | C | src/sdk/libkernl/tty_thread.c</title></rect>
+<rect x="712.71" y="743" width="6.79" height="13" fill="#22c55e"><title>KernelThreadRequestLoop (+1 more) | sdk/libkernl | 0x2F9168 (428 B) | C | src/sdk/libkernl/tty_thread.c</title></rect>
 <rect x="719.57" y="743" width="2.35" height="13" fill="#22c55e"><title>iWakeupThread | sdk/libkernl | 0x2F9318 (148 B) | C | src/sdk/libkernl/tty_io.c</title></rect>
 <rect x="721.98" y="743" width="1.97" height="13" fill="#22c55e"><title>iRotateThreadReadyQueue | sdk/libkernl | 0x2F93B0 (124 B) | C</title></rect>
 <rect x="724.01" y="743" width="3.49" height="13" fill="#22c55e"><title>iSuspendThread (+1 more) | sdk/libkernl | 0x2F9430 (220 B) | C</title></rect>
@@ -6074,7 +6074,7 @@
 <rect x="759.43" y="743" width="34.34" height="13" fill="#22c55e"><title>ftoi (+5 more) | sdk/libkernl | 0x2F9CE8 (2,164 B) | C</title></rect>
 <rect x="793.84" y="743" width="0.80" height="13" fill="#22c55e"><title>_change_addr | sdk/libkernl | 0x2FA560 (12 B) | C</title></rect>
 <rect x="794.09" y="743" width="0.83" height="13" fill="#22c55e"><title>sceSifGetSreg (+1 more) | sdk/libkernl | 0x2FA570 (52 B) | C</title></rect>
-<rect x="794.98" y="743" width="0.80" height="13" fill="#22c55e"><title>func_002FA5A8 | sdk/libkernl | 0x2FA5A8 (12 B) | C</title></rect>
+<rect x="794.98" y="743" width="0.80" height="13" fill="#22c55e"><title>SifCmdGetState | sdk/libkernl | 0x2FA5A8 (12 B) | C</title></rect>
 <rect x="795.23" y="743" width="10.98" height="13" fill="#22c55e"><title>sceSifInitCmd (+1 more) | sdk/libkernl | 0x2FA5B8 (692 B) | C</title></rect>
 <rect x="806.28" y="743" width="1.46" height="13" fill="#22c55e"><title>sceSifSetCmdBuffer (+2 more) | sdk/libkernl | 0x2FA870 (92 B) | C</title></rect>
 <rect x="807.80" y="743" width="5.52" height="13" fill="#22c55e"><title>sceSifRemoveCmdHandler (+1 more) | sdk/libkernl | 0x2FA8D0 (348 B) | C</title></rect>

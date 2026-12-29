@@ -962,3 +962,32 @@ What remains is there on purpose. Most of the counted uses are packet words such
 as `ui32`. The other fields are only set, nearly all to 0, in the code read for
 this batch, so nothing shows what they mean. About 70 empty functions keep their
 address for the same reason.
+
+## Last names · Arguments, offsets and addresses
+
+From `7e157023ca`, the resident program and all overlays. The counts leave out
+comments, but include a few registers and packet words.
+
+| Tree | Offset field uses | Symbols named by address | Parameters named by number |
+|---|---:|---:|---:|
+| src and include | 398 → 197 | 292 → 185 | 114 → 85 |
+| overlays | 60 → 59 | 225 → 204 | 1,814 → 43 |
+
+Reading the users corrected some older names. `RcModelPartHdr.flags` is a texture
+number. Three fields of the VIF state in `platform/devvu1_state.c` had the names of
+other registers. `EgoThTgt_clear_active` works on a blur, now `EgdBlur2_hide`, and
+the arguments of `op_oef2_se_on` are a pan and a volume scale.
+
+Some names have weaker evidence. `SndClearWave`, `TOEscapeMenu`,
+`TOBtlSearchFreeAnmBuff`, `_TOBtlDrawStdCursor` and `_TOBtlNothing` follow from the
+order of the functions between known neighbours, since their bodies are empty or
+return a constant. `opd_heap_display_init` follows from its place and callers.
+
+What stays:
+
+* **Fields.** Most are only set, or copied from a file and never read. The two
+  words of `ShapeDrawParams` at 0x00 and 0x18 are always 0, and `op_shape_draw`
+  does not read them.
+* **Functions.** Most are empty or return a constant. `func_002EA328` is `exit` of
+  libgcc. The compiler treats that name as a builtin, so it keeps its address.
+* **Parameters.** What is left in `src` is mostly newlib code.
