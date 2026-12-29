@@ -10,7 +10,8 @@ import struct
 import subprocess
 import tempfile
 
-from overlays.verify_overlays import BASE, OVERLAY_UNITS, load_funcs_txt, resident_symbol, unit_layouts, unit_stem
+from overlays.verify_overlays import (BASE, OVERLAY_UNITS, load_funcs_txt, resident_symbol,
+                                     unit_layouts, unit_stem)
 from tools.overlay_disc import bundle_digest, read_bundle, reference_path
 from tools.overlay_map import function_ranges
 from tools.port_units import (Object, candidates, read_object, relocate,
@@ -20,19 +21,17 @@ from tools.verify_target import CC, CROSS, sections
 LAYOUTS = Path("config/overlay_targets")
 FIRST_PAL = 9044
 # Both character command libraries occur on the original Japanese disc.
-CLOTH = "overlays/group11/09047/ovl_09047_chr.c"
 JP_CLOTH_RESET2 = {70, 150, 152, 178, 420, 478, 533, 570, 597}
-JP_EFFECTS = {
-    "ovl_09053_f3_01b01428", "ovl_09053_01b01498", "ovl_09053_01b03288",
-    "ovl_09047_ray", "ovl_09065_tu0",
-    "ovl_09168_next500_runtime", "ovl_09169_next500_runtime",
-    "ovl_09125_o0_7f98",
+JP_LIBRARY_UNITS = {
+    "09168_dispel__opus_runtime", "09169_dispel_underwater__opus_runtime",
+    "shared__effect_motion_sequence", "shared__ego_multiply_matrix_o0", "shared__init_battle_targets",
+    "shared__init_field_targets", "shared__opus_runtime", "shared__trajectory_math",
 }
 # JP uses the same unscheduled shard and triangle routines as PAL effect 0.
 JP_SOURCES = {
-    "ovl_09065_shard_init": "ovl_09044_1a60",
-    "ovl_09065_draw_shards": "ovl_09044_draw_shards",
-    "ovl_09065_p1_7938": "ovl_09044_p1_7518",
+    "shared__opus_hooked_init_shards": "shared__opus_init_shards",
+    "shared__opus_hooked_draw_shards": "shared__opus_draw_shards",
+    "shared__opus_hooked_draw_dissolve_fog": "shared__opus_draw_dissolve_fog",
 }
 SOURCE_INDEX = {unit_stem(u): i for i, u in enumerate(OVERLAY_UNITS)}
 if len(SOURCE_INDEX) != len({u["src"] for u in OVERLAY_UNITS}):
@@ -40,15 +39,76 @@ if len(SOURCE_INDEX) != len({u["src"] for u in OVERLAY_UNITS}):
 
 # Korean effect 662 uses the earlier compiler for these shared units.
 TITLE = {
-    "ovl_09706_0658", "ovl_09706_0848", "ovl_09706_0900", "ovl_09706_math",
-    "ovl_09706_0c98", "ovl_09473_0c58", "ovl_09142_next500_ring",
-    "ovl_09706_0a90", "ovl_09473_norm",
+    "09706__init", "09706__logo_start", "09706__logo_update", "09706__scene", "09706__transforms",
+    "09706__vram_swap", "shared__normalize", "shared__timed_effect_ring", "shared__timed_ready",
 }
-
 
 # Wakka's earlier slot code sends only the reel symbols to the battle system.
 EARLY_REELS = {
-    "ovl_09609_20c0", "ovl_09609_01b02168", "ovl_09609_2248_p1", "ovl_09609_35f0",
+    "shared__reel_spin", "shared__result_strip", "shared__slot_group_init", "shared__slot_start",
+}
+
+FORMATION_SCENES = {
+    "09559_delta_attack__scene", "09655_delta_attack_short__scene",
+    "09711_delta_attack_variant__scene", "09712_delta_attack_variant_short__scene",
+}
+
+EARLY_FORMATION = FORMATION_SCENES | {
+    "shared__delta_attack_actor_init", "shared__delta_attack_scene_init", "shared__formation_init",
+}
+
+JP_RUNTIMES = {
+    "09192_valefor_summon__opus_runtime", "09198_oblivion__opus_runtime",
+    "09214_mega_flare__opus_runtime", "09327_nova__runtime", "09466_nova__runtime",
+    "09613_valefor_summon__effect_runtime", "09651_mega_flare_short__effect_runtime",
+    "09652_oblivion_short__effect_runtime", "09750_judgment_day__effect_runtime",
+    "09754__effect_runtime",
+}
+
+EARLY_UNITS = {
+    "09114_ixion_summon__camera_task", "09148_flare__scene", "09208_thors_hammer__scene",
+    "09209_diamond_dust__init_state", "09223_seed_burst__init_scene", "09223_seed_burst__seed_task",
+    "09441_tornado__burst_impact", "09476_wakizashi__waves", "09641_ixion_summon_short__camera_task",
+    "09650_diamond_dust_short__state_init", "09657_thors_hammer_underwater__scene",
+}
+
+JP_EFFECT_UNITS = {
+    "09086__draw_trail_fan", "09196_anima_summon__camera_task", "09196_anima_summon__draw_trail_fan",
+    "09209_diamond_dust__update_shards", "09228_regurgitate__init_scene", "09243_gnaw__scene",
+    "09392_metamorphosis__scene", "09394_metamorphosis__uv_shell", "09469_firaga_fury__scene",
+    "09478_zanmato__blade_draw", "09483_thundaga_fury__scene", "09485_waterga_fury__scene",
+    "09489_ultima_fury__scene", "09558_passado__volley", "09577_anima_summon__point_fan",
+    "09645_anima_summon_short__camera_task", "09650_diamond_dust_short__shard_update",
+}
+
+JP_TARGET_UNITS = {
+    "09230_blast_punch__fixed_matrix_rotations", "09230_blast_punch__override_matrix_rotations",
+    "09251_electrocute__fixed_matrix_rotations", "09433__attachment_visit",
+    "09621_ultimate_jecht_shot__camera_update", "shared__ego_update_camera",
+}
+
+JP_GCC29_UNITS = {
+    "09064_scan__before_draw", "09064_scan__blend_half_frame", "09064_scan__blend_offset",
+    "09064_scan__blur_16_tap", "09064_scan__blur_8_tap", "09064_scan__capture_half_frame",
+    "09064_scan__copy_scratch", "09064_scan__darken_fade", "09064_scan__init_scene",
+    "09064_scan__tint_rectangle", "09064_scan__update_blur_layer", "09064_scan__update_reticle",
+    "09064_scan__wait_ready", "09142_death_spell__darken_screen", "09142_death_spell__draw_glow",
+    "09142_death_spell__init_impact", "09142_death_spell__init_reaper",
+    "09142_death_spell__init_scene", "09142_death_spell__init_scythe_slash",
+    "09142_death_spell__target_offsets", "09142_death_spell__update_fade", "09232_doom__init_portal",
+    "09395_mega_death__fade", "09395_mega_death__flash_init", "09395_mega_death__glow_model",
+    "09395_mega_death__path_jitter", "09395_mega_death__portal_init", "09395_mega_death__scene_init",
+    "09395_mega_death__screen_tint", "09395_mega_death__soul_update",
+    "09395_mega_death__wisp_pool_init", "09395_mega_death__wisp_pool_update",
+    "09473_instant_death__particle_start", "09473_instant_death__scene",
+    "09473_instant_death__scene_init", "09487_death_fury__debug_line", "09487_death_fury__end_motion",
+    "09487_death_fury__fade_update", "09487_death_fury__orbit_init", "09487_death_fury__portal_init",
+    "09487_death_fury__scene_init", "09487_death_fury__targets_update", "09574_blaster__beam_start",
+    "09574_blaster__init", "09575_blaster__hit_start", "09575_blaster__init", "09706__init",
+    "09706__logo_start", "09706__scene", "09730_farplane_wind__fade",
+    "09730_farplane_wind__orbit_init", "09730_farplane_wind__portal_init",
+    "09730_farplane_wind__scene_init", "09730_farplane_wind__targets", "shared__blaster_scene",
+    "shared__darken", "shared__death_glow_model",
 }
 
 
@@ -57,7 +117,9 @@ def scene_sources():
     folder = Path("overlays/group11/jp_060")
     for item in json.loads((folder / "sources.json").read_text()):
         stem = item["source"]
-        i = SOURCE_INDEX.get(stem)
+        # Local scene units use a basename. Reused PAL units name their
+        # directory too, so a stale reference cannot become a local file.
+        i = SOURCE_INDEX[stem] if "__" in stem else None
         src = OVERLAY_UNITS[i]["src"] if i is not None else str(folder / (stem + ".c"))
         yield dict(src=src, originals=i, mode=item.get("mode", ""), starts=item["starts"])
 
@@ -68,104 +130,76 @@ RELEASE_UNITS = [*OVERLAY_UNITS, *scene_sources()]
 def variant(key, effect, unit):
     if unit.get("mode"):
         return unit["mode"]
+    stem = unit_stem(unit)
     if key in ("jp", "usa", "oct26", "sep28", "opm", "eudemo", "eubeta"):
-        stem = Path(unit["src"]).stem
         if (key in ("usa", "oct26", "sep28", "jp") and effect in (515, 611, 667, 668)
-                and stem in ("ovl_09559_01b05268", "ovl_09559_01b06a08", "ovl_09711_6640",
-                             "ovl_09559_formation_scene", "ovl_09655_formation_scene",
-                             "ovl_09711_formation_scene", "ovl_09712_formation_scene")):
-            if key == "jp" and stem in ("ovl_09655_formation_scene", "ovl_09712_formation_scene"):
+                and stem in EARLY_FORMATION):
+            if key == "jp" and stem in (
+                    "09655_delta_attack_short__scene", "09712_delta_attack_variant_short__scene"):
                 return "jpdelta"
             return "delta"
         if effect == 662 and key != "jp":
-            if stem in ("ovl_09706_0658", "ovl_09706_0c98"):
+            if stem in ("09706__vram_swap", "09706__scene"):
                 return "earlytitle"
-            if stem in ("ovl_09706_0848", "ovl_09706_0900", "ovl_09706_0a90", "ovl_09473_0c58"):
+            if stem in ("09706__logo_start", "09706__logo_update", "09706__init", "shared__timed_ready"):
                 return "title"
-        if key in ("jp", "sep28", "oct26", "usa") and stem in (
-                "ovl_09114_b778", "ovl_09641_b828", "ovl_09148_0a68", "ovl_09441_2b80",
-                "ovl_09476_17b0", "ovl_09223_43d8", "ovl_09223_4ca8", "ovl_09657_01b0b4a0",
-                "ovl_09209_01b021a8", "ovl_09650_1cb0", "ovl_09208_dfa0"):
+        if key in ("jp", "sep28", "oct26", "usa") and stem in EARLY_UNITS:
             return "early"
-        if key in ("jp", "sep28", "oct26") and stem == "ovl_09525_01b02000":
+        if key in ("jp", "sep28", "oct26") and stem == "09525_salvage_deck_debris__debug_transform":
             return "early"
-        if key in ("jp", "sep28", "oct26", "usa") and stem == "ovl_09558_45a8":
+        if key in ("jp", "sep28", "oct26", "usa") and stem == "09558_passado__needle_hit_start":
             return "jpeffect" if key == "jp" else "early"
-        if key == "jp" and stem in (
-                "ovl_09392_23e8", "ovl_09394_01b01928", "ovl_09478_01b06b70",
-                "ovl_09489_3370", "ovl_09645_01b06780",
-                "ovl_09228_01b008d0", "ovl_09243_0900",
-                "ovl_09086_point_fan", "ovl_09196_point_fan", "ovl_09577_point_fan",
-                "ovl_09196_01b068a0", "ovl_09209_update_shards", "ovl_09650_update_shards",
-                "ovl_09469_p6_2cf8", "ovl_09483_41f8", "ovl_09485_p6_2d78", "ovl_09558_4b18"):
+        if key == "jp" and stem in JP_EFFECT_UNITS:
             return "jpeffect"
-        if key == "jp" and stem in (
-                "ovl_09114_11280", "ovl_09621_c380", "ovl_09230_37a0", "ovl_09230_3e08",
-                "ovl_09251_3868", "ovl_09433_attached_particles"):
+        if key == "jp" and stem in JP_TARGET_UNITS:
             return "jpintr"
-        if key in ("usa", "oct26") and stem in ("ovl_09744", "ovl_09745", "ovl_09746", "ovl_09747"):
+        if key in ("usa", "oct26") and stem in (
+                "09744_extract_power__scene", "09745_extract_mana__scene",
+                "09746_extract_speed__scene", "09747_extract_ability__scene"):
             return "extract"
         if key == "jp" and effect == 777:
             return "debugcopy"
-        if key == "jp" and stem in (
-                "ovl_09064_ad18", "ovl_09064_01b0ad88", "ovl_09064_b728",
-                "ovl_09064_01b0ba10", "ovl_09064_01b0beb8", "ovl_09064_01b0c090",
-                "ovl_09395_1ac0", "ovl_09395_01b01410", "ovl_09395_2148",
-                "ovl_09487_3af0", "ovl_09730_3a08", "ovl_09395_15d0",
-                "ovl_09064_aff8", "ovl_09064_b498",
-                "ovl_09064_01b0d4f8", "ovl_09064_01b0d930", "ovl_09064_01b0dde0",
-                "ovl_09064_01b0e250", "ovl_09064_01b0e490",
-                "ovl_09142_18d0", "ovl_09142_1b08", "ovl_09142_1c38",
-                "ovl_09142_1df0", "ovl_09142_20c8", "ovl_09142_1700",
-                "ovl_09395_31d8", "ovl_09487_5720",
-                "ovl_09142_01b01040", "ovl_09142_25c8", "ovl_09232_1b18",
-                "ovl_09473_08b8", "ovl_09473_0d18", "ovl_09473_0ad0",
-                "ovl_09487_34f8", "ovl_09487_37a8", "ovl_09487_3ea0",
-                "ovl_09487_4110", "ovl_09487_4258", "ovl_09487_43b8",
-                "ovl_09487_4898", "ovl_09730_3db8", "ovl_09730_4028",
-                "ovl_09730_42d0", "ovl_09730_4790", "ovl_09395_2990",
-                "ovl_09395_2f08", "ovl_09395_1948", "ovl_09395_1cb8",
-                "ovl_09395_1b50", "ovl_09574_0d28", "ovl_09575_0cc8",
-                "ovl_09574_1208", "ovl_09575_11a8", "ovl_09575_14d8",
-                "ovl_09706_0848", "ovl_09706_0c98", "ovl_09706_0a90"):
+        if key == "jp" and stem in JP_GCC29_UNITS:
             return "jp29effect"
-        if key == "jp" and (stem == "ovl_09232_2030" or
-                            effect == 429 and stem in ("ovl_09142_01b01a90", "ovl_09473_0a18")):
+        if key == "jp" and (stem == "09232_doom__init_scene" or effect == 429 and stem in (
+                "shared__apply_stored_damage", "shared__object_particle_step")):
             return "jp29"
         if (key == "jp" and effect in (20, 98, 351, 443, 530, 531, 686)
-                and stem != "ovl_09142_01b03598"
+                and stem != "shared__transform_editor"
                 and unit.get("cc", "") == "tools/cc/ee-gcc2.96/bin/ee-gcc"):
             return "jp29"
-        if key == "usa" and stem in ("ovl_09748", "ovl_09749", "ovl_09751", "ovl_09752"):
+        if key == "usa" and stem in (
+                "09748_immolation__scene", "09749_obliteration__scene",
+                "09751_separation__scene", "09752_penance_death__scene"):
             return "penance"
         if stem in EARLY_REELS:
             return "reels"
-        if (stem in ("ovl_09304_5778", "ovl_09436_1450")
-                or unit["src"].endswith("/09434_spiral_cut/afterimage.c")):
+        if stem in ("shared__projectile_move", "09436_energy_rain__backflip_plan",
+                    "09434_spiral_cut__afterimage"):
             return "early"
-    if key == "oct26" and Path(unit["src"]).stem in ("ovl_09065_a008", "ovl_09065_sprites_cmd"):
+    if key == "oct26" and stem in ("shared__draw_split_scanlines", "shared__scanline_command"):
         return "sprites"
     if (key in ("jp", "sep28", "opm", "eudemo", "eubeta") and not 691 <= effect <= 698
-            and unit["src"].endswith("ovl_09053_pool.c")):
+            and stem == "shared__effect_list_pool"):
         return "pool"
-    if key == "jp" and unit["src"].endswith(("_runtime0.c", "/09192_valefor_summon/opus_runtime.c")):
+    if key == "jp" and stem in JP_RUNTIMES:
         if effect in (154, 608):
             return "quiet"
         if effect in (148, 170, 283, 422, 569, 607):
             return "jpstdio"
-    if key == "jp" and Path(unit["src"]).stem in JP_EFFECTS:
+    if key == "jp" and stem in JP_LIBRARY_UNITS:
         # These copies omit the arc solver's diagnostic print.
-        if unit["src"].endswith("ovl_09047_ray.c") and effect in (178, 179, 420, 478):
+        if stem == "shared__trajectory_math" and effect in (178, 179, 420, 478):
             return ""
         return "jpeffect"
-    if key == "jp" and unit["src"] == CLOTH and effect not in JP_CLOTH_RESET2:
+    if key == "jp" and stem == "shared__ego_chr" and effect not in JP_CLOTH_RESET2:
         return "cloth"
     if (key == "jp" and effect not in (162, 304, 430, 596, 598)
-            and unit["src"].endswith("ovl_09053_f3_01b022c0.c")):
+            and stem == "shared__reset_cloth"):
         return "cloth"
-    if key == "jp-intl" and unit["src"].endswith("_formation_scene.c"):
+    if key == "jp-intl" and stem in FORMATION_SCENES:
         return "formation"
-    if key == "intl" and effect == 662 and Path(unit["src"]).stem in TITLE:
+    if key == "intl" and effect == 662 and stem in TITLE:
         return "title"
     return ""
 
@@ -179,7 +213,7 @@ def source_index(key, i):
         old = RELEASE_UNITS[i]["originals"]
         return i if old is None else old
     if key == "jp":
-        alt = JP_SOURCES.get(Path(OVERLAY_UNITS[i]["src"]).stem)
+        alt = JP_SOURCES.get(unit_stem(OVERLAY_UNITS[i]))
         if alt:
             return SOURCE_INDEX[alt]
     return i
@@ -256,7 +290,7 @@ def release_layouts(key, unit):
         yield item
         # The extra debug copy in JP is a variant of effect zero.
         if (key == "jp" and item["cid"] == FIRST_PAL
-                and Path(unit["src"]).stem in ("ovl_09044_0e60", "ovl_09044_2280")):
+                and unit_stem(unit) in ("shared__debug_boot", "shared__debug_map_texture_command")):
             yield dict(item, cid=FIRST_PAL + 777)
 
 
@@ -341,7 +375,9 @@ def placements(folder, key="pal"):
             groups[effect].append(Placement(RELEASE_UNITS[source]["src"], obj, start - BASE, syms,
                                             object_name(source, version)))
     for group in groups.values():
-        group.sort(key=lambda p: (p.offset, p.src))
+        # Layout selections index this list. Equal addresses keep manifest
+        # order, independently of the source file names.
+        group.sort(key=lambda p: p.offset)
     return groups
 
 

@@ -84,8 +84,6 @@ def load_funcs_txt() -> dict[str, int]:
 def unit_stem(unit: dict) -> str:
     """Give equally named files in different effect directories separate outputs."""
     src = Path(unit["src"])
-    if src.stem.startswith("ovl_"):
-        return src.stem
     return src.parent.name + "__" + src.stem
 
 

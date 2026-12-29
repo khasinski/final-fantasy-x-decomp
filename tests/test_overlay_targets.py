@@ -7,6 +7,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from tools import overlay_disc as disc
@@ -17,6 +18,10 @@ from tools.targets import REGISTRY
 
 def words(*args):
     return struct.pack(f"<{len(args)}I", *args)
+
+
+def version(key, effect, stem):
+    return ov.variant(key, effect, ov.OVERLAY_UNITS[ov.SOURCE_INDEX[stem]])
 
 
 class OverlayInputs(unittest.TestCase):
@@ -85,9 +90,30 @@ class OverlayLink(unittest.TestCase):
         item["moves"][".rodata@64"] = 72
         self.assertEqual(ov.build_effect([unit], item, {}, body), ([(64, 72)], 1))
 
+    def test_equal_offsets_keep_manifest_order(self):
+        # The saved layout uses indices into the ordered placements. A rename
+        # must not swap two units that start at the same address.
+        obj = ov.Object(words(0x03e00008, 0), {}, [], {}, 0)
+        units = [
+            dict(src=f"overlays/group11/{folder}/scene.c", containers=[ov.FIRST_PAL],
+                 text_start=ov.BASE + start, text_end=ov.BASE + start + len(obj.text), syms={})
+            for folder, start in [("third", 128), ("second", 64), ("first", 64)]
+        ]
+        with patch.object(ov, "RELEASE_UNITS", units), patch.object(ov, "load_funcs_txt", return_value={}), \
+                patch.object(ov, "read_source", return_value=(obj, {})):
+            group = ov.placements(Path("."))[0]
+        self.assertEqual([p.src for p in group], [units[i]["src"] for i in (1, 2, 0)])
+
+    def test_identical_basenames_keep_separate_variants(self):
+        delta = {"src": "overlays/group11/09559_delta_attack/scene.c"}
+        other = {"src": "overlays/group11/09744_extract_power/scene.c"}
+        self.assertNotEqual(ov.unit_stem(delta), ov.unit_stem(other))
+        self.assertEqual(ov.variant("jp-intl", 515, delta), "formation")
+        self.assertEqual(ov.variant("jp-intl", 515, other), "")
+
     def test_library_selection_is_per_effect(self):
-        ray = {"src": "overlays/group11/09047/ovl_09047_ray.c"}
-        pool = {"src": "overlays/group11/09053/ovl_09053_pool.c"}
+        ray = {"src": "overlays/shared/trajectory_math.c"}
+        pool = {"src": "overlays/shared/effect_list_pool.c"}
         self.assertEqual(ov.variant("jp", 178, ray), "")
         self.assertEqual(ov.variant("jp", 3, ray), "jpeffect")
         self.assertEqual(ov.variant("sep28", 691, pool), "")
@@ -95,21 +121,18 @@ class OverlayLink(unittest.TestCase):
         self.assertEqual(ov.variant("pal", 9, pool), "")
 
     def test_early_battle_and_title_libraries(self):
-        def version(key, effect, stem):
-            return ov.variant(key, effect, {"src": f"overlays/group11/{stem}.c"})
-
         for key in ("usa", "oct26", "sep28", "opm", "eudemo", "eubeta"):
-            self.assertEqual(version(key, 565, "ovl_09609_2248_p1"), "reels")
-            self.assertEqual(version(key, 390, "09434_spiral_cut/afterimage"), "early")
-            self.assertEqual(version(key, 662, "ovl_09706_0658"), "earlytitle")
-            self.assertEqual(version(key, 662, "ovl_09706_0848"), "title")
-            self.assertEqual(version(key, 429, "ovl_09473_0c58"), "")
+            self.assertEqual(version(key, 565, "shared__reel_spin"), "reels")
+            self.assertEqual(version(key, 390, "09434_spiral_cut__afterimage"), "early")
+            self.assertEqual(version(key, 662, "09706__vram_swap"), "earlytitle")
+            self.assertEqual(version(key, 662, "09706__logo_start"), "title")
+            self.assertEqual(version(key, 429, "shared__timed_ready"), "")
         for key in ("pal", "intl", "jp-intl"):
-            self.assertEqual(version(key, 565, "ovl_09609_2248_p1"), "")
-        self.assertEqual(version("jp", 9, "ovl_09053_f3_01b022c0"), "cloth")
-        self.assertEqual(version("jp", 162, "ovl_09053_f3_01b022c0"), "")
-        self.assertEqual(version("jp", 3, "ovl_09125_o0_7f98"), "jpeffect")
-        self.assertEqual(version("pal", 3, "ovl_09125_o0_7f98"), "")
+            self.assertEqual(version(key, 565, "shared__reel_spin"), "")
+        self.assertEqual(version("jp", 9, "shared__reset_cloth"), "cloth")
+        self.assertEqual(version("jp", 162, "shared__reset_cloth"), "")
+        self.assertEqual(version("jp", 3, "shared__ego_multiply_matrix_o0"), "jpeffect")
+        self.assertEqual(version("pal", 3, "shared__ego_multiply_matrix_o0"), "")
 
     def test_signed_carry_and_multiple_highs(self):
         raw = words(0x3c020000, 0x3c030000, 0x24420008, 0x0c000001, 12)
@@ -172,22 +195,19 @@ class OverlayLink(unittest.TestCase):
                 ov.build_effect(*args, changed)
 
     def test_variant_flags_are_release_specific(self):
-        def version(key, effect, stem):
-            return ov.variant(key, effect, {"src": f"overlays/group11/{stem}.c"})
-
         for release in ("sep28", "oct26", "usa", "jp"):
-            self.assertEqual(version(release, 515, "ovl_09559_formation_scene"), "delta")
-            self.assertEqual(version(release, 164, "ovl_09208_dfa0"), "early")
-        self.assertEqual(version("jp", 611, "ovl_09655_formation_scene"), "jpdelta")
-        self.assertEqual(version("usa", 611, "ovl_09655_formation_scene"), "delta")
-        self.assertEqual(version("jp", 154, "ovl_09198_next500_runtime0"), "quiet")
-        self.assertEqual(version("jp", 148, "09192_valefor_summon/opus_runtime"), "jpstdio")
-        self.assertEqual(version("oct26", 700, "ovl_09744"), "extract")
+            self.assertEqual(version(release, 515, "09559_delta_attack__scene"), "delta")
+            self.assertEqual(version(release, 164, "09208_thors_hammer__scene"), "early")
+        self.assertEqual(version("jp", 611, "09655_delta_attack_short__scene"), "jpdelta")
+        self.assertEqual(version("usa", 611, "09655_delta_attack_short__scene"), "delta")
+        self.assertEqual(version("jp", 154, "09198_oblivion__opus_runtime"), "quiet")
+        self.assertEqual(version("jp", 148, "09192_valefor_summon__opus_runtime"), "jpstdio")
+        self.assertEqual(version("oct26", 700, "09744_extract_power__scene"), "extract")
         for release in ("pal", "intl", "jp-intl", "eubeta", "eudemo", "opm"):
-            self.assertEqual(version(release, 515, "ovl_09559_formation_scene"),
+            self.assertEqual(version(release, 515, "09559_delta_attack__scene"),
                              "formation" if release == "jp-intl" else "")
-            self.assertEqual(version(release, 164, "ovl_09208_dfa0"), "")
-            self.assertEqual(version(release, 700, "ovl_09744"), "")
+            self.assertEqual(version(release, 164, "09208_thors_hammer__scene"), "")
+            self.assertEqual(version(release, 700, "09744_extract_power__scene"), "")
 
     def test_split_units_relocate_calls_across_function_boundaries(self):
         obj = ov.Object(words(0x03e00008, 0, 0x0c000000, 0), {"init": 0, "work": 8},
