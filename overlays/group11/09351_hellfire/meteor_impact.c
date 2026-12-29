@@ -12,64 +12,64 @@ extern ParticleScene9351 *g_scene_work;
 
 void hellfire_meteor_impact_cb(ParticleImpactModel *meteor)
 {
-    ParticleScene9351 *s3 = g_scene_work;
-    ColorTrack *v0 = &s3->colors[1];
-    ParticleShake *s0;
+    ParticleScene9351 *scene = g_scene_work;
+    ColorTrack *flash = &scene->colors[1];
+    ParticleShake *shake;
     BlurTrack *blur;
-    ParticleModel *s5;
+    ParticleModel *model;
     s32 i;
-    ParticleTarget *e;
+    ParticleTarget *target;
 
-    v0->start[0] = 0xFF;
-    v0->start[1] = 0xFF;
-    v0->start[2] = 0xFF;
-    v0->start[3] = 0x80;
-    v0->end[0] = 0xFF;
-    v0->end[1] = 0x20;
-    v0->end[2] = 0x20;
-    v0->end[3] = 0;
-    v0->delay = 0;
-    v0->blend = 0x48;
-    v0->fix = 0;
-    effect_color_flash_start(v0, 0x14);
+    flash->start[0] = 0xFF;
+    flash->start[1] = 0xFF;
+    flash->start[2] = 0xFF;
+    flash->start[3] = 0x80;
+    flash->end[0] = 0xFF;
+    flash->end[1] = 0x20;
+    flash->end[2] = 0x20;
+    flash->end[3] = 0;
+    flash->delay = 0;
+    flash->blend = 0x48;
+    flash->fix = 0;
+    effect_color_flash_start(flash, 0x14);
 
-    blur = &s3->impactBlur;
+    blur = &scene->impactBlur;
     blur->start = 100;
     blur->delay = 3;
     blur->onFinish = 0;
     blur->end = 0;
     effect_screen_blur_start(blur, 100);
 
-    s0 = &s3->shakes[1];
-    effect_screen_shake_start(s0, 0x30);
-    s0->curve[0][0] = 4.0f;
-    s0->curve[0][1] = 2.0f;
-    s0->curve[0][2] = 0;
-    s0->curve[1][0] = 4.0f;
-    s0->curve[1][1] = 2.0f;
-    s0->curve[1][2] = 0;
-    s0->flags |= 3;
+    shake = &scene->shakes[1];
+    effect_screen_shake_start(shake, 0x30);
+    shake->curve[0][0] = 4.0f;
+    shake->curve[0][1] = 2.0f;
+    shake->curve[0][2] = 0;
+    shake->curve[1][0] = 4.0f;
+    shake->curve[1][1] = 2.0f;
+    shake->curve[1][2] = 0;
+    shake->flags |= 3;
 
     {
-        void *s2 = g_particle_mgr;
-        ParticleModel *s1 = g_ground_burst_floor_model;
-        particle_mgr_free(s2, s1);
+        void *mgr = g_particle_mgr;
+        ParticleModel *floorModel = g_ground_burst_floor_model;
+        particle_mgr_free(mgr, floorModel);
 
-        s5 = s1 - 7;
-        particle_mgr_start(s2, s5, 5, 0.120000005f, 0, 0, 0);
-        copy_vec(s5->position, meteor->target);
-        s5->heading = s3->heading;
-        s5->update = hellfire_explosion_sparks_update;
+        model = floorModel - 7;
+        particle_mgr_start(mgr, model, 5, 0.120000005f, 0, 0, 0);
+        copy_vec(model->position, meteor->target);
+        model->heading = scene->heading;
+        model->update = hellfire_explosion_sparks_update;
 
-        s5 = s1 - 9;
-        particle_mgr_start(s2, s5, 3, 0.10800001f, 0, 0, 0);
-        copy_vec(s5->position, meteor->target);
-        s5->heading = s3->heading;
-        s5->update = hellfire_blast_wave_grow_update;
+        model = floorModel - 9;
+        particle_mgr_start(mgr, model, 3, 0.10800001f, 0, 0, 0);
+        copy_vec(model->position, meteor->target);
+        model->heading = scene->heading;
+        model->update = hellfire_blast_wave_grow_update;
     }
 
-    e = s3->targets;
-    for (i = 0; i < g_targets.count; i++, e++) {
-        e->slowRotation = 1;
+    target = scene->targets;
+    for (i = 0; i < g_targets.count; i++, target++) {
+        target->slowRotation = 1;
     }
 }

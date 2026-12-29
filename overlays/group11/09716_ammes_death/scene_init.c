@@ -34,7 +34,7 @@ int boss_hsv_death_scene_init(void)
 {
     u8 *s1 = g_work_mem;
     int *p = g_targets;
-    P8PppMgr *s0;
+    P8PppMgr *particles;
     P8Task *task;
 
     g_particle_heap_buf = 0;
@@ -46,9 +46,9 @@ int boss_hsv_death_scene_init(void)
     p[1] = 0;
     effect_targets_init_field(g_effect_id);
 
-    s0 = &g_particle_mgr;
-    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, s1, 0x40000);
     boss_hsv_death_work_init();
     boss_hsv_death_build_mdc();
     boss_hsv_death_init_hsv();

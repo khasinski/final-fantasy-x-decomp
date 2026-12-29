@@ -37,7 +37,7 @@ s32 float_death_scene_init(void)
     Vec4 v;
     u8 *s3 = g_work_mem;
     u8 *s2;
-    P8PppMgr *s1;
+    P8PppMgr *particles;
     EffectCamera *cam;
     P8Task *n;
 
@@ -49,10 +49,10 @@ s32 float_death_scene_init(void)
     effect_targets_init_field(g_effect_id);
 
     s2 = g_effect_oef2_data;
-    s1 = &g_particle_mgr;
-    s1->cfg = P8ParticleConfig(s2, 0);
-    particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
-    particle_mgr_start(s1, &g_caster_particle, 1, 0.4f, 0, 0, 0);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(s2, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particle_mgr_start(particles, &g_caster_particle, 1, 0.4f, 0, 0, 0);
     effect_target_get_pos(-1, g_caster_particle.trans.f, 1);
     effect_motion_seq_init(-1, &g_caster_motion_seq, g_caster_motion_cmds);
     effect_script_start(&g_scene_script, g_scene_script_code);

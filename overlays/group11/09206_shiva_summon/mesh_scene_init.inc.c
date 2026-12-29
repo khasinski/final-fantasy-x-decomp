@@ -32,7 +32,7 @@ extern void *animated_particle_pool_init(void *, s32);
 s32 three_pass_mesh_scene_init(void)
 {
     u8 *s1 = g_work_mem;
-    P8PppMgr *s0;
+    P8PppMgr *particles;
     P8Task *p;
 
     g_particle_heap_buf = 0;
@@ -41,9 +41,9 @@ s32 three_pass_mesh_scene_init(void)
     g_shiva_mdc = s1 + 0x160000;
     g_prop_mdc = s1 + 0x1A0000;
     g_scene_work = (MeshSceneWork *)(s1 + 0x1D0000);
-    s0 = &g_particle_mgr;
-    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, s1, 0x40000);
     shiva_summon_capture_shiva_mdc();
     mesh_scene_init_state();
     shiva_summon_camera_init();

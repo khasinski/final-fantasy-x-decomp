@@ -1,18 +1,18 @@
 /* One function shared by containers 09436, 09493; the includer declares the types and externs. */
 void energy_rain_flash_start(void)
 {
-    ColorTrack *v0 = &g_scene_work->ff0;
+    ColorTrack *flash = &g_scene_work->flash;
 
-    v0->start[3] = 0x80;
-    v0->start[2] = 0xFF;
-    v0->start[1] = 0xFF;
-    v0->start[0] = 0xFF;
-    v0->end[0] = 0xFF;
-    v0->end[1] = 0xFF;
-    v0->end[2] = 0xFF;
-    v0->end[3] = 0;
-    v0->delay = 0x18;
-    v0->blend = 0x48;
-    v0->fix = 0;
-    effect_color_flash_start(v0, 0x1E);
+    flash->start[3] = 0x80;
+    flash->start[2] = 0xFF;
+    flash->start[1] = 0xFF;
+    flash->start[0] = 0xFF;
+    flash->end[0] = 0xFF;
+    flash->end[1] = 0xFF;
+    flash->end[2] = 0xFF;
+    flash->end[3] = 0;
+    flash->delay = 0x18;
+    flash->blend = 0x48;
+    flash->fix = 0;
+    effect_color_flash_start(flash, 0x1E);
 }

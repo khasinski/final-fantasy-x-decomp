@@ -27,9 +27,9 @@ struct EffectNode {
     u8 tick;
     u8 state;
     u8 pad1C[4];
-    float pos20[4];                 /* 0x20 */
-    float col30[4];                 /* 0x30 */
-    float dst40[4];                 /* 0x40 */
+    float vec[4];                   /* 0x20: scale of a particle, colour of a modulator */
+    float startColor[4];            /* 0x30 */
+    float targetColor[4];           /* 0x40 */
     float color[4];
     Transform *owner;               /* 0x60 */
     HeapMgr *mgr;                   /* 0x64 */

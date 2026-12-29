@@ -11,19 +11,19 @@ extern void Ch_Vu1SetClipmode(void *, int);
 void ifrit_summon_drop_prepare(void) {
     PartScene9348 *s = g_scene_work;
     float y;
-    s->vec14E0[0] = s->vec1540[0];
-    y = s->vec1570[1] - 120.0f;
-    s->vec1540[1] = y;
-    s->vec1560[1] = y;
-    s->vec14E0[1] = y;
+    s->yunaTranslation[0] = s->yunaPosition[0];
+    y = s->yunaStart[1] - 120.0f;
+    s->yunaPosition[1] = y;
+    s->ifritPosition[1] = y;
+    s->yunaTranslation[1] = y;
 }
 
 void ifrit_summon_drop_step(void) {
     PartScene9348 *s = g_scene_work;
-    float y = s->vec1540[1] + 1.5f;
-    s->vec1540[1] = y;
-    s->vec1560[1] += 1.5f;
-    s->vec14E0[1] = y;
+    float y = s->yunaPosition[1] + 1.5f;
+    s->yunaPosition[1] = y;
+    s->ifritPosition[1] += 1.5f;
+    s->yunaTranslation[1] = y;
 }
 
 void ifrit_summon_landing_impact_start(void) {
@@ -35,8 +35,8 @@ void ifrit_summon_landing_impact_start(void) {
     float y;
 
     particle_mgr_start(&g_particle_mgr_cfg2, obj, 2, 0.3f, 21, 0, 0);
-    copy_vec(obj->trans.f, s->vec1570);
-    *(obj->rot.f + 1) = s->f1840;
+    copy_vec(obj->trans.f, s->yunaStart);
+    *(obj->rot.f + 1) = s->yaw;
     *(obj->trans.f + 1) -= 2.0f;
 
     blur = &s->blurs[1];
@@ -44,10 +44,10 @@ void ifrit_summon_landing_impact_start(void) {
     blur->start = 40;
     blur->end = 0;
     blur->delay = 50;
-    s->vec1560[1] = s->vec1570[1];
-    y = s->vec1570[1] - 9.0f;
-    s->vec1540[1] = y;
-    s->vec14E0[1] = y;
+    s->ifritPosition[1] = s->yunaStart[1];
+    y = s->yunaStart[1] - 9.0f;
+    s->yunaPosition[1] = y;
+    s->yunaTranslation[1] = y;
     effect_screen_blur_start(blur, 1);
 
     wave = &s->shakes[1];
@@ -61,7 +61,7 @@ void ifrit_summon_landing_impact_start(void) {
     wave->curve[1][1] = 4.0f;
     wave->curve[0][2] = 0.0f;
 
-    zoom = (ScreenProjection *)s->buf16C0;
+    zoom = (ScreenProjection *)s->zoomWork;
     zoom->rgba[0] = 0x80;
     zoom->rgba[1] = 0x80;
     zoom->rgba[2] = 0x80;
@@ -75,14 +75,14 @@ void ifrit_summon_landing_impact_start(void) {
     zoom->params[2] = 0.0f;
     effect_zoom_blur_start(zoom, 48);
 
-    effect_screen_fade_gray_start(s->buf1630, 0.5f, 1.0f, 16, 180);
+    effect_screen_fade_gray_start(s->fadeWork, 0.5f, 1.0f, 16, 180);
 }
 
 void ifrit_summon_yuna_ground_snap(void) {
     PartScene9348 *s = g_scene_work;
-    float y = s->vec1570[1];
-    s->vec1540[1] = y;
-    s->vec14E0[1] = y;
+    float y = s->yunaStart[1];
+    s->yunaPosition[1] = y;
+    s->yunaTranslation[1] = y;
 }
 
 void ifrit_summon_staff_clip_on(void) {

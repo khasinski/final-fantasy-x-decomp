@@ -9,12 +9,12 @@ extern P8PObj g_hit_particles[];
 void bash_charge_orient_targets_cb(P8PObj *obj)
 {
     s32 i;
-    P8PObj *s1 = g_hit_particles;
+    P8PObj *particle = g_hit_particles;
 
     (void)obj;
 
-    for (i = 0; i < g_targets.count; i++, s1++) {
-        s1->rot.v.y = wrapped_angle(effect_target_get_yaw(-1) + 3.1415927f);
+    for (i = 0; i < g_targets.count; i++, particle++) {
+        particle->rot.v.y = wrapped_angle(effect_target_get_yaw(-1) + 3.1415927f);
     }
 }
 

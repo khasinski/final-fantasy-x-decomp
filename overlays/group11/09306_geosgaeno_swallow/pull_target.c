@@ -95,27 +95,27 @@ static __inline__ void call_tgts_cleanup_simple(EgoTgts *tgts)
 
 void ego_swallow_pull_task(EgoTaskCall *call)
 {
-    SwallowPullWork *fp = call->context;
+    SwallowPullWork *work = call->context;
     EgoChr *tgt = &g_target_group.slots[0].character;
 
-    switch (fp->state) {
+    switch (work->state) {
     case 0:
-        fp->timer = 0;
-        fp->state++;
+        work->timer = 0;
+        work->state++;
         break;
 
     case 1:
-        if (fp->timer >= 30) {
-            fp->state = 10;
+        if (work->timer >= 30) {
+            work->state = 10;
         }
         break;
 
     case 10:
-        fp->state = 11;
+        work->state = 11;
     /* fallthrough */
 
     case 11:
-        if (fp->timer >= 45) {
+        if (work->timer >= 45) {
             EgoMoveVec *movePos = &g_target_move_pos;
             EgoVec *bonePos = &g_caster_bone_pos;
             EgoStdMat *targetMat = &g_target_mat;
@@ -137,24 +137,24 @@ void ego_swallow_pull_task(EgoTaskCall *call)
             MsEffectSetMotion(tgt->id, 0x51);
             MsEffectSetSpeed(tgt->id, 0x200);
             movePos->acceleration = 0.000005f;
-            fp->state++;
-            fp->timer = 0;
+            work->state++;
+            work->timer = 0;
         }
         break;
 
     case 12:
-        if (fp->timer >= 90) {
+        if (work->timer >= 90) {
             MsEffectSetSpeed(tgt->id, 0x300);
             g_target_move_pos.acceleration = 0.00008f;
-            fp->state++;
-            fp->timer = 0;
+            work->state++;
+            work->timer = 0;
         }
         break;
 
     case 13:
         g_target_scale.v.w -= 1.0f / 60.0f;
-        if (fp->timer >= 30) {
-            fp->state = 20;
+        if (work->timer >= 30) {
+            work->state = 20;
         }
         break;
 
@@ -186,8 +186,8 @@ void ego_swallow_pull_task(EgoTaskCall *call)
         targetMat->rotationNode = &spinAng->base;
         spinAng->offset[2] = (1 - r) << 14;
         call_chr_play_motion_loop(tgt, 0x10);
-        fp->state++;
-        fp->timer = 0;
+        work->state++;
+        work->timer = 0;
         break;
     }
 
@@ -196,17 +196,17 @@ void ego_swallow_pull_task(EgoTaskCall *call)
         if (g_target_scale.v.w >= 1.0f) {
             g_target_scale.v.w = 1.0f;
         }
-        if (fp->timer >= 10) {
-            fp->timer = 0;
-            fp->state = 22;
+        if (work->timer >= 10) {
+            work->timer = 0;
+            work->state = 22;
         }
         break;
 
     case 22:
-        if (fp->timer >= 50) {
+        if (work->timer >= 50) {
             ego_chr_clear_org_mtx(tgt);
-            fp->timer = 0;
-            fp->state = 10000;
+            work->timer = 0;
+            work->state = 10000;
         }
         break;
 
@@ -218,5 +218,5 @@ void ego_swallow_pull_task(EgoTaskCall *call)
         break;
     }
 
-    fp->timer++;
+    work->timer++;
 }

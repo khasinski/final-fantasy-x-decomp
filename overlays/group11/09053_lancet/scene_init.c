@@ -36,10 +36,10 @@ void vec3_add_rotated_offset(float *rot, float *pos, float *offset);
 int lancet_scene_init(void)
 {
     u8 *base = g_work_mem;
-    float v00[4];
-    float v10[4];
-    float v20[4];
-    float v30[4];
+    float angles[4];
+    float offset[4];
+    float targetPos[4];
+    float casterPos[4];
     P8PppMgr *mgr;
     P8PObj *p;
     P8Task *t;
@@ -53,33 +53,33 @@ int lancet_scene_init(void)
     mgr->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
     particle_mgr_init(mgr, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    effect_target_get_pos(0, v20, 5);
-    v20[1] -= 3.0f;
-    effect_target_get_pos(-1, v30, 5);
-    v30[1] -= 3.0f;
+    effect_target_get_pos(0, targetPos, 5);
+    targetPos[1] -= 3.0f;
+    effect_target_get_pos(-1, casterPos, 5);
+    casterPos[1] -= 3.0f;
 
-    vec3_dir_to_pitch_yaw(v00, v30, v20);
-    v10[0] = 0.0f;
-    v10[1] = 0.0f;
-    v10[2] = 6.0f;
-    vec3_add_rotated_offset(v00, v20, v10);
+    vec3_dir_to_pitch_yaw(angles, casterPos, targetPos);
+    offset[0] = 0.0f;
+    offset[1] = 0.0f;
+    offset[2] = 6.0f;
+    vec3_add_rotated_offset(angles, targetPos, offset);
 
     p = &g_target_particle;
     particle_mgr_start(mgr, p, 1, 0.07f, 0, 0, particle_apply_damage);
-    MMI_COPY_VEC_A3(p->trans.f, v20);
-    p->rot.v.y = wrapped_angle(v00[1] + 3.1415927f);
+    MMI_COPY_VEC_A3(p->trans.f, targetPos);
+    p->rot.v.y = wrapped_angle(angles[1] + 3.1415927f);
     p->param.chr = effect_target_get_chr_id(0);
 
     p = &g_caster_particle;
     particle_mgr_start(mgr, p, 0, 0.06f, 0x12, 0, particle_apply_damage);
-    MMI_COPY_VEC_A3(p->trans.f, v30);
-    p->rot.v.y = v00[1];
+    MMI_COPY_VEC_A3(p->trans.f, casterPos);
+    p->rot.v.y = angles[1];
     p->param.chr = effect_target_get_chr_id(-1);
 
     effect_sound_seq_init(g_beam_sound_seq, g_effect_oef2_data, g_beam_sound_cmds);
-    v10[2] = 3.0f;
-    vec3_add_rotated_offset(v00, v30, v10);
-    lancet_beam_init(v20, v30, v00);
+    offset[2] = 3.0f;
+    vec3_add_rotated_offset(angles, casterPos, offset);
+    lancet_beam_init(targetPos, casterPos, angles);
 
     t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;

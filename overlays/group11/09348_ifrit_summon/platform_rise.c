@@ -12,17 +12,17 @@ void ifrit_summon_platform_rise_step(void)
     float side3Y;
     float side5Y;
 
-    side3Y = work->vec1570[1];
+    side3Y = work->yunaStart[1];
     side3Y += 65.0f;
     side3Y += rise;
     work->parts.objects[3].trans.v.y = side3Y;
 
-    side5Y = work->vec1570[1];
+    side5Y = work->yunaStart[1];
     side5Y += 65.0f;
     side5Y += rise;
     work->parts.objects[5].trans.v.y = side5Y;
 
-    work->vec14E0[1] = work->vec1540[1] = work->vec1570[1] + rise;
-    work->vec1560[1] = work->vec1570[1] + 47.0f + rise;
+    work->yunaTranslation[1] = work->yunaPosition[1] = work->yunaStart[1] + rise;
+    work->ifritPosition[1] = work->yunaStart[1] + 47.0f + rise;
     work->phase += 0.1f;
 }

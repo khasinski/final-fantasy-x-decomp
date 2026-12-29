@@ -81,12 +81,12 @@ loop_1:
     switch (state->state) {
     case 0x0:
         ego_chr_init(&g_monster1_ego_chr, &g_scene_root, 0x14, 0);
-        state->counter2C = 0;
+        state->timer = 0;
         state->state = 0x3C;
         break;
 
     case 0x3C:
-        if (state->counter2C >= 0x1E) {
+        if (state->timer >= 0x1E) {
             state->state = 0x3D;
         }
         break;
@@ -131,12 +131,12 @@ loop_1:
 
     case 0x14:
         call_chr_play_motion(&g_monster1_ego_chr, 0xB1);
-        state->counter2C = 0;
+        state->timer = 0;
         state->state++;
         break;
 
     case 0x15:
-        if (state->counter2C >= 5) {
+        if (state->timer >= 5) {
             EgoVec *pos = g_slash_part_vecs;
             EgoNdPart *part = g_slash_parts;
             EgoStdMat *mat = g_slash_part_mats;
@@ -256,5 +256,5 @@ loop_1:
         break;
     }
 
-    state->counter2C++;
+    state->timer++;
 }

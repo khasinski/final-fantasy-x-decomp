@@ -8,12 +8,12 @@ extern ParticleModel g_slab_burst_model;
 
 void hellfire_slab_emitter_stop(void)
 {
-    ParticleScene9351 *s0 = g_scene_work;
-    P8Task *p = s0->updateTask;
+    ParticleScene9351 *scene = g_scene_work;
+    P8Task *p = scene->updateTask;
 
     if (p != 0) {
         effect_task_free(p);
-        s0->updateTask = 0;
+        scene->updateTask = 0;
     }
     particle_mgr_free(g_particle_mgr, &g_slab_burst_model);
 }

@@ -30,7 +30,7 @@ extern void diamond_dust_camera_init(void);
 int diamond_dust_scene_start(void)
 {
     u8 *s1 = g_work_mem;
-    P8PppMgr *s0;
+    P8PppMgr *particles;
     P8Task *p;
 
     g_particle_heap_buf = 0;
@@ -38,9 +38,9 @@ int diamond_dust_scene_start(void)
     g_shape_packet_buf = s1 + 0x1C0000;
     g_shiva_mdc = s1 + 0x1E0000;
     g_scene_work = s1 + 0x230000;
-    s0 = &g_particle_mgr;
-    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, s1, 0x40000);
     diamond_dust_init_state();
     diamond_dust_capture_shiva_mdc();
     diamond_dust_camera_init();

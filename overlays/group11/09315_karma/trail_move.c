@@ -38,11 +38,11 @@ void karma_trail_update_task(P8Task *task)
 
     if (elem->remaining <= 0) {
         if (elem->remaining == 0) {
-            P8PObj *s0 = &elem->impact;
-            particle_mgr_start(&g_particle_mgr, s0, 2, 0.15f, 0, 0, 0);
-            MMI_COPY_VEC_A3(&s0->trans.q, &elem->control[3].q);
+            P8PObj *particle = &elem->impact;
+            particle_mgr_start(&g_particle_mgr, particle, 2, 0.15f, 0, 0, 0);
+            MMI_COPY_VEC_A3(&particle->trans.q, &elem->control[3].q);
             /* As a float array: through the union of P8Vec the store would hold up the counter below. */
-            ((float *)&s0->rot)[1] = base->yaw;
+            ((float *)&particle->rot)[1] = base->yaw;
             elem->remaining--;
         }
         if (sub->steps > 0) {

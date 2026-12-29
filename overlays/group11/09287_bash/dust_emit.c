@@ -31,10 +31,10 @@ void bash_charge_emit_dust_task(P8Task *task)
 
     i = 0;
     do {
-        ShapeParticle *s0 = simple_particle_pool_alloc();
+        ShapeParticle *particle = simple_particle_pool_alloc();
         s32 sz;
 
-        if (s0 == 0) {
+        if (particle == 0) {
             return;
         }
         if ((i & 1) == 0) {
@@ -42,29 +42,29 @@ void bash_charge_emit_dust_task(P8Task *task)
         } else {
             MMI_COPY_VEC_A3(&v00, &v20);
         }
-        shape_player_init(s0, *particle_mgr_get_shape_anim(g_particle_mgr, 1));
-        s0->position[0] = v00.x + op_random(5.0f);
-        s0->position[1] = v00.y + op_random(5.0f);
-        s0->position[2] = v00.z + op_random(5.0f);
-        s0->position[3] = 1.0f;
-        s0->velocity[0] = (frnd() - 1.5f) * 0.6f;
-        s0->velocity[1] = (frnd() - 1.5f) * 0.8f - 0.38f;
-        s0->velocity[2] = (frnd() - 1.5f) * 0.6f;
-        s0->angle = op_random(3.1415927f);
-        s0->scale = (op_random(1.0f) + 1.0f) * 0.03f;
+        shape_player_init(particle, *particle_mgr_get_shape_anim(g_particle_mgr, 1));
+        particle->position[0] = v00.x + op_random(5.0f);
+        particle->position[1] = v00.y + op_random(5.0f);
+        particle->position[2] = v00.z + op_random(5.0f);
+        particle->position[3] = 1.0f;
+        particle->velocity[0] = (frnd() - 1.5f) * 0.6f;
+        particle->velocity[1] = (frnd() - 1.5f) * 0.8f - 0.38f;
+        particle->velocity[2] = (frnd() - 1.5f) * 0.6f;
+        particle->angle = op_random(3.1415927f);
+        particle->scale = (op_random(1.0f) + 1.0f) * 0.03f;
         sz = (rand() % 16) + 16;
-        s0->endColor.rgba[3] = 0;
-        s0->life = sz;
-        s0->colorDuration = sz;
+        particle->endColor.rgba[3] = 0;
+        particle->life = sz;
+        particle->colorDuration = sz;
         i++;
     } while (i < 8);
 
     i = 0;
     do {
-        ShapeParticle *s0 = simple_particle_pool_alloc();
+        ShapeParticle *particle = simple_particle_pool_alloc();
         s32 sz;
 
-        if (s0 == 0) {
+        if (particle == 0) {
             return;
         }
         if ((i & 1) == 0) {
@@ -72,23 +72,23 @@ void bash_charge_emit_dust_task(P8Task *task)
         } else {
             MMI_COPY_VEC_A3(&v00, &v20);
         }
-        shape_player_init(s0, *particle_mgr_get_shape_anim(g_particle_mgr, 0));
-        s0->position[0] = v00.x + op_random(5.0f);
-        s0->position[1] = v00.y + op_random(5.0f);
-        s0->position[2] = v00.z + op_random(5.0f);
-        s0->position[3] = 1.0f;
-        s0->velocity[0] = (frnd() - 1.5f) * 0.6f;
-        s0->velocity[1] = (frnd() - 1.5f) * 0.8f - 0.38f;
-        s0->velocity[2] = (frnd() - 1.5f) * 0.6f;
-        s0->angle = op_random(3.1415927f);
-        s0->scale = (op_random(1.0f) + 1.0f) * 0.15f;
+        shape_player_init(particle, *particle_mgr_get_shape_anim(g_particle_mgr, 0));
+        particle->position[0] = v00.x + op_random(5.0f);
+        particle->position[1] = v00.y + op_random(5.0f);
+        particle->position[2] = v00.z + op_random(5.0f);
+        particle->position[3] = 1.0f;
+        particle->velocity[0] = (frnd() - 1.5f) * 0.6f;
+        particle->velocity[1] = (frnd() - 1.5f) * 0.8f - 0.38f;
+        particle->velocity[2] = (frnd() - 1.5f) * 0.6f;
+        particle->angle = op_random(3.1415927f);
+        particle->scale = (op_random(1.0f) + 1.0f) * 0.15f;
         sz = (rand() % 16) + 16;
-        s0->startColor.rgba[3] = 64;
-        s0->endColor.rgba[3] = 0;
-        s0->startColor.rgba[1] = 160;
-        s0->endColor.rgba[1] = 160;
-        s0->life = sz;
-        s0->colorDuration = sz;
+        particle->startColor.rgba[3] = 64;
+        particle->endColor.rgba[3] = 0;
+        particle->startColor.rgba[1] = 160;
+        particle->endColor.rgba[1] = 160;
+        particle->life = sz;
+        particle->colorDuration = sz;
         i++;
     } while (i < 2);
 }

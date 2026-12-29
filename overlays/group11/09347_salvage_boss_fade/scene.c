@@ -76,11 +76,11 @@ void float_death_sink_accel_step(void)
 
 void float_death_burst_start(void)
 {
-    P8PObj *s0 = &g_burst_particle;
+    P8PObj *particle = &g_burst_particle;
 
-    particle_mgr_start(&g_particle_mgr, s0, 0, 0.4f, 0, 8, float_death_fade_out_cb);
-    effect_target_get_pos(-1, s0->trans.f, 1);
-    s0->trans.f[1] += 5.0f;
+    particle_mgr_start(&g_particle_mgr, particle, 0, 0.4f, 0, 8, float_death_fade_out_cb);
+    effect_target_get_pos(-1, particle->trans.f, 1);
+    particle->trans.f[1] += 5.0f;
 }
 
 void float_death_cam_track1_start(void)

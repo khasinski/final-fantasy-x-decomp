@@ -27,7 +27,7 @@ typedef struct DoubleReaperSlashWork {
     u32 state;                  /* 0x18 */
     char pad1C[0x0C];           /* 0x1C */
     int counter28;              /* 0x28 */
-    int counter2C;              /* 0x2C */
+    int timer;                  /* 0x2C */
     int count;                  /* 0x30 */
     EgoChr **nodes;             /* 0x34 */
 } DoubleReaperSlashWork;

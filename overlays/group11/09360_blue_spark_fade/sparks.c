@@ -19,26 +19,26 @@ void spark_death_ambient_sparks_task(P8Task *task)
         effect_task_free(task);
     }
     if ((task->arg.value & 1) == 0) {
-        AnimatedParticleSlot *s1 = animated_particle_pool_alloc();
-        if (s1 != 0) {
-            ShapePlayer *s0 = &s1->animation;
+        AnimatedParticleSlot *particle = animated_particle_pool_alloc();
+        if (particle != 0) {
+            ShapePlayer *player = &particle->animation;
             effect_target_get_pos(-1, pos, 3);
-            shape_player_init(s0, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
-            s1->pos[0] = pos[0] + op_random(35.0f);
-            s1->pos[1] = pos[1] - op_random_p(50.0f) - 8.0f;
-            s1->pos[2] = pos[2] + op_random(35.0f);
-            s1->pos[3] = 1.0f;
-            s1->acceleration[0] = 0.0f;
-            s1->acceleration[1] = 0.0f;
-            s1->acceleration[2] = 0.0f;
-            s1->accelerationScale = 1.0f;
-            s1->velocity[0] = 0.0f;
-            s1->velocity[1] = 0.0f;
-            s1->velocity[2] = 0.0f;
-            s1->angle = op_random(3.1415927410125732f);
-            s1->baseScale = (op_random_p(1.0f) + 1.0f) * 0.17f;
-            s1->colorDuration = 0;
-            s1->life = -1;
+            shape_player_init(player, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
+            particle->pos[0] = pos[0] + op_random(35.0f);
+            particle->pos[1] = pos[1] - op_random_p(50.0f) - 8.0f;
+            particle->pos[2] = pos[2] + op_random(35.0f);
+            particle->pos[3] = 1.0f;
+            particle->acceleration[0] = 0.0f;
+            particle->acceleration[1] = 0.0f;
+            particle->acceleration[2] = 0.0f;
+            particle->accelerationScale = 1.0f;
+            particle->velocity[0] = 0.0f;
+            particle->velocity[1] = 0.0f;
+            particle->velocity[2] = 0.0f;
+            particle->angle = op_random(3.1415927410125732f);
+            particle->baseScale = (op_random_p(1.0f) + 1.0f) * 0.17f;
+            particle->colorDuration = 0;
+            particle->life = -1;
         }
     }
 }
@@ -62,19 +62,19 @@ void spark_death_hide_target_cb(P8PObj *obj)
 
 void spark_death_flash_start(void)
 {
-    ColorTrack *s0 = &g_scene_work->flash;
+    ColorTrack *flash = &g_scene_work->flash;
 
-    effect_color_flash_start(s0, 0x10);
-    s0->start[3] = 0x80;
-    s0->start[2] = 0x80;
-    s0->start[1] = 0x80;
-    s0->start[0] = 0x80;
-    s0->end[3] = 0;
-    s0->end[2] = 0;
-    s0->end[1] = 0;
-    s0->end[0] = 0;
-    s0->delay = 0;
-    s0->hold = 0;
-    s0->blend = 0x48;
-    s0->fix = 0;
+    effect_color_flash_start(flash, 0x10);
+    flash->start[3] = 0x80;
+    flash->start[2] = 0x80;
+    flash->start[1] = 0x80;
+    flash->start[0] = 0x80;
+    flash->end[3] = 0;
+    flash->end[2] = 0;
+    flash->end[1] = 0;
+    flash->end[0] = 0;
+    flash->delay = 0;
+    flash->hold = 0;
+    flash->blend = 0x48;
+    flash->fix = 0;
 }

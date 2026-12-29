@@ -29,7 +29,7 @@ extern void hellfire_camera_init(void);
 s32 hellfire_scene_start(void)
 {
     u8 *s1;
-    P8PppMgr *s0;
+    P8PppMgr *particles;
     P8Task *p;
 
     op_oef2_set2(g_se_oef2_data);
@@ -39,9 +39,9 @@ s32 hellfire_scene_start(void)
     g_shape_packet_buf = s1 + 0x140000;
     g_ground_slab_mesh = (struct YiMesh1854D8 *)(s1 + 0x170000);
     g_scene_work = (ParticleScene9351 *)(s1 + 0x200000);
-    s0 = &g_particle_mgr;
-    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(s0, g_particle_prop_ops, s1, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, s1, 0x40000);
     hellfire_init_arena_layout();
     hellfire_camera_init();
     effect_set_map_color_mod(1);

@@ -62,20 +62,20 @@ void diamond_dust_hand_trail_start(void)
 {
     float pos[4];             /* sp+0x00 */
     DiamondDustScene *g = g_scene_work;
-    AnimatedTrail *s0 = &g->handTrail;
+    AnimatedTrail *trail = &g->handTrail;
     ShapeAnimation *tex;
 
     tex = *particle_mgr_get_shape_anim(g_particle_mgr, 2);
     diamond_dust_get_hand_pos(pos);
-    animated_trail_init(s0, tex, pos);
-    s0->startColor.rgba[3] = 64;
-    s0->startColor.rgba[2] = 64;
-    s0->startColor.rgba[1] = 64;
-    s0->startColor.rgba[0] = 64;
-    s0->steps = 160;
-    s0->endScale = 0.0f;
+    animated_trail_init(trail, tex, pos);
+    trail->startColor.rgba[3] = 64;
+    trail->startColor.rgba[2] = 64;
+    trail->startColor.rgba[1] = 64;
+    trail->startColor.rgba[0] = 64;
+    trail->steps = 160;
+    trail->endScale = 0.0f;
     g->handTrailFramesLeft = 500;
     g->trailParticleFramesLeft = 544;
-    s0->spacing = 0.15f;
+    trail->spacing = 0.15f;
     effect_task_enqueue(effect_task_alloc(diamond_dust_hand_trail_task));
 }

@@ -28,40 +28,40 @@ extern void vu0_env_tri_set_rot(float, float);
 int blizzara_scene_init(void)
 {
     u8 *s3 = g_heap_base;
-    P8PppMgr *s2;
-    P8PObj *s1;
+    P8PppMgr *particles;
+    P8PObj *particle;
     u8 *s0;
 
     g_particle_heap_buf = s3;
     g_ppp_packet_buf = s3 + 0x40000;
     g_env_tri_packet_buf = s3 + 0xC0000;
-    s2 = &g_particle_mgr;
-    s2->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
-    particle_mgr_init(s2, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
     if (effect_target_is_flying(0) == 0) {
         ScriptSlotCallback *tbl;
-        s1 = &g_ground_hit_particle;
-        particle_mgr_start(s2, s1, 0, 0.2f, 0, 0x14, effect_apply_damage_all);
-        effect_target_get_pos(0, &s1->trans, 7);
-        *(s1->trans.f + 1) -= 0.5f;
+        particle = &g_ground_hit_particle;
+        particle_mgr_start(particles, particle, 0, 0.2f, 0, 0x14, effect_apply_damage_all);
+        effect_target_get_pos(0, &particle->trans, 7);
+        *(particle->trans.f + 1) -= 0.5f;
         tbl = g_ground_hit_slot_callbacks;
         tbl[10] = effect_env_tri_draw_shape1;
-        s1->slotCallbacks = tbl;
+        particle->slotCallbacks = tbl;
     } else {
         ScriptSlotCallback *tbl;
-        s1 = &g_flying_hit_particle;
-        particle_mgr_start(s2, s1, 1, 0.2f, 0, 0x14, effect_apply_damage_all);
-        effect_target_get_pos(0, &s1->trans, 5);
+        particle = &g_flying_hit_particle;
+        particle_mgr_start(particles, particle, 1, 0.2f, 0, 0x14, effect_apply_damage_all);
+        effect_target_get_pos(0, &particle->trans, 5);
         tbl = g_flying_hit_slot_callbacks;
         tbl[13] = effect_env_tri_draw_shape8;
-        s1->slotCallbacks = tbl;
+        particle->slotCallbacks = tbl;
     }
 
-    s1->rot.v.y = effect_target_get_yaw(-1);
+    particle->rot.v.y = effect_target_get_yaw(-1);
     s0 = s3 + 0x140000;
     effect_sound_seq_init(s0, &g_res_data, g_hit_sound_cmds);
-    s1->attachment = s0;
+    particle->attachment = s0;
     vu0_env_tri_set_rot(-0.2f, 0.0f);
     effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.5f, 8, 0);
     effect_screen_fade_gray_start(&g_screen_fades[1], 0.5f, 1.0f, 0x10, 0x28);

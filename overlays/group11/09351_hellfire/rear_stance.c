@@ -11,45 +11,45 @@ extern ParticleScene9351 *g_scene_work;
 
 void hellfire_rear_stance_start(void)
 {
-    ParticleScene9351 *s2 = g_scene_work;
-    ParticleModel *s0;
-    ParticleShake *s1;
+    ParticleScene9351 *scene = g_scene_work;
+    ParticleModel *model;
+    ParticleShake *shake;
     Burst *impact;
     P8Task *t;
 
-    s2->facing[0] = 0.0f;
-    s2->facing[1] = s2->heading;
-    s2->facing[2] = 0.0f;
-    wrap_angle(&s2->facing[1], -0.5235988f);
+    scene->facing[0] = 0.0f;
+    scene->facing[1] = scene->heading;
+    scene->facing[2] = 0.0f;
+    wrap_angle(&scene->facing[1], -0.5235988f);
 
-    effect_target_make_scale_rot_mtx(-1, s2->transform, s2->facing);
-    copy_vec(s2->transform[3], s2->rear);
+    effect_target_make_scale_rot_mtx(-1, scene->transform, scene->facing);
+    copy_vec(scene->transform[3], scene->rear);
 
-    s0 = g_rear_stance_model;
-    particle_mgr_start(g_particle_mgr, s0, 2, 0.12f, 0x11, 0, 0);
-    copy_vec(s0->position, s2->rear);
-    s0->pitch = s2->facing[0];
-    s0->heading = s2->facing[1];
-    s0->position[1] -= 1.0f;
-    s0->scale[0] = 10.0f;
-    s0->scale[2] = 30.0f;
+    model = g_rear_stance_model;
+    particle_mgr_start(g_particle_mgr, model, 2, 0.12f, 0x11, 0, 0);
+    copy_vec(model->position, scene->rear);
+    model->pitch = scene->facing[0];
+    model->heading = scene->facing[1];
+    model->position[1] -= 1.0f;
+    model->scale[0] = 10.0f;
+    model->scale[2] = 30.0f;
 
-    s1 = &s2->shakes[0];
-    effect_screen_shake_start(s1, 0x10);
-    s1->flags |= 3;
-    s1->curve[0][1] = 1.0f;
-    s1->curve[1][1] = 1.0f;
-    s1->curve[0][0] = 2.0f;
-    s1->curve[0][2] = 0.0f;
-    s1->curve[1][0] = 2.0f;
-    s1->curve[1][2] = 0.0f;
-    s1->delay = 0xF;
+    shake = &scene->shakes[0];
+    effect_screen_shake_start(shake, 0x10);
+    shake->flags |= 3;
+    shake->curve[0][1] = 1.0f;
+    shake->curve[1][1] = 1.0f;
+    shake->curve[0][0] = 2.0f;
+    shake->curve[0][2] = 0.0f;
+    shake->curve[1][0] = 2.0f;
+    shake->curve[1][2] = 0.0f;
+    shake->delay = 0xF;
 
-    s1 = &s2->shakes[1];
-    effect_screen_shake_start(s1, 0x65);
-    SetImpactShake(s1);
+    shake = &scene->shakes[1];
+    effect_screen_shake_start(shake, 0x65);
+    SetImpactShake(shake);
 
-    impact = &s2->impact;
+    impact = &scene->impact;
     SetImpactBurst(impact, 124);
     effect_zoom_blur_start(impact, 0x50);
 

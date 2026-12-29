@@ -14,42 +14,42 @@ void dissolve_death_arm_fade60_cb(P8PObj *particle)
 
 void dissolve_death_pillar_burst_start(void)
 {
-    DissolveDeathWork *s0 = g_scene_work;
+    DissolveDeathWork *work = g_scene_work;
     float *transY;
-    ColorTrack *v0;
+    ColorTrack *flash;
 
-    particle_mgr_start(&g_particle_mgr, &s0->parts[0], 0, 0.3f, 0, 500, dissolve_death_arm_fade60_cb);
-    P8CopyTaskVector(&s0->parts[0].trans.q, &s0->casterPos.q);
-    transY = &s0->parts[0].trans.v.y;
+    particle_mgr_start(&g_particle_mgr, &work->parts[0], 0, 0.3f, 0, 500, dissolve_death_arm_fade60_cb);
+    P8CopyTaskVector(&work->parts[0].trans.q, &work->casterPos.q);
+    transY = &work->parts[0].trans.v.y;
     *transY -= 20.0f;
-    s0->parts[0].rot.v.y = s0->casterYaw;
-    v0 = &s0->flashes[0];
-    v0->delay = 0;
-    v0->start[2] = 0xFF;
-    v0->start[1] = 0xFF;
-    v0->start[0] = 0xFF;
-    v0->start[3] = 0x80;
-    v0->end[3] = 0;
-    v0->end[2] = 0;
-    v0->end[1] = 0;
-    v0->end[0] = 0;
-    v0->blend = 0x48;
-    v0->fix = 0;
-    effect_color_flash_start(v0, 60);
+    work->parts[0].rot.v.y = work->casterYaw;
+    flash = &work->flashes[0];
+    flash->delay = 0;
+    flash->start[2] = 0xFF;
+    flash->start[1] = 0xFF;
+    flash->start[0] = 0xFF;
+    flash->start[3] = 0x80;
+    flash->end[3] = 0;
+    flash->end[2] = 0;
+    flash->end[1] = 0;
+    flash->end[0] = 0;
+    flash->blend = 0x48;
+    flash->fix = 0;
+    effect_color_flash_start(flash, 60);
 }
 
 void dissolve_death_quake_start(void)
 {
-    ParticleShake *s0 = &g_scene_work->shake;
+    ParticleShake *shake = &g_scene_work->shake;
 
-    effect_screen_shake_start(s0, 85);
-    s0->flags |= 3;
-    s0->curve[0][0] = 0.2f;
-    s0->curve[0][1] = 0.1f;
-    s0->curve[1][0] = 5.0f;
-    s0->curve[1][1] = 3.0f;
-    s0->curve[1][2] = 0.0f;
-    s0->curve[0][2] = 0.0f;
+    effect_screen_shake_start(shake, 85);
+    shake->flags |= 3;
+    shake->curve[0][0] = 0.2f;
+    shake->curve[0][1] = 0.1f;
+    shake->curve[1][0] = 5.0f;
+    shake->curve[1][1] = 3.0f;
+    shake->curve[1][2] = 0.0f;
+    shake->curve[0][2] = 0.0f;
 }
 
 int dissolve_death_dissolve_sphere_step(void)
@@ -86,26 +86,26 @@ int dissolve_death_dissolve_sphere_step(void)
 
 void dissolve_death_dissolve_draw_task(P8Task *task)
 {
-    float m0[4][4];
-    float m1[4][4];
-    float m2[4][4];
-    DissolveDeathWork *s4 = g_scene_work;
-    int s3;
-    struct Chr *s0;
+    float root[4][4];
+    float lightDir[4][4];
+    float lightColor[4][4];
+    DissolveDeathWork *work = g_scene_work;
+    int finished;
+    struct Chr *chr;
 
-    s3 = dissolve_death_dissolve_sphere_step();
-    effect_target_get_root_mtx(-1, m0);
-    effect_target_get_root_light_mtx(-1, m1);
-    effect_get_light_color_mtx(m2);
-    s0 = effect_target_get_handle(-1);
-    Ch_TextureSetImageBase(s0, -1, 0x3C00);
-    Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    mesh_draw_influence_spheres(s0, g_caster_mdc, m0, m1, m2, s4->spheres, 1);
-    Ch_TextureSetImageBase(s0, -1, -1);
-    Ch_TextureSetClutBase(s0, -1, -1);
-    if (s3 == 1) {
+    finished = dissolve_death_dissolve_sphere_step();
+    effect_target_get_root_mtx(-1, root);
+    effect_target_get_root_light_mtx(-1, lightDir);
+    effect_get_light_color_mtx(lightColor);
+    chr = effect_target_get_handle(-1);
+    Ch_TextureSetImageBase(chr, -1, 0x3C00);
+    Ch_TextureSetClutBase(chr, -1, 0x2EE0);
+    mesh_draw_influence_spheres(chr, g_caster_mdc, root, lightDir, lightColor, work->spheres, 1);
+    Ch_TextureSetImageBase(chr, -1, -1);
+    Ch_TextureSetClutBase(chr, -1, -1);
+    if (finished == 1) {
         effect_task_free(task);
-        s4->dissolveTask = 0;
+        work->dissolveTask = 0;
     }
 }
 
@@ -141,27 +141,27 @@ void dissolve_death_dissolve_start(void)
 
 void dissolve_death_restore_lights_start(void)
 {
-    DissolveDeathWork *s1 = g_scene_work;
-    LightMgr *s0 = &s1->lightMgr;
+    DissolveDeathWork *work = g_scene_work;
+    LightMgr *lights = &work->lightMgr;
 
-    effect_light_mgr_set_dir(s0, 0, s0->orig_angles[0], 30);
-    effect_light_mgr_set_dir(s0, 1, s0->orig_angles[1], 30);
-    effect_light_mgr_set_dir(s0, 2, s0->orig_angles[2], 30);
-    effect_light_mgr_set_color(s0, 0, s0->orig_col[0], 30);
-    effect_light_mgr_set_color(s0, 1, s0->orig_col[1], 30);
-    effect_light_mgr_set_color(s0, 2, s0->orig_col[2], 30);
-    effect_light_mgr_set_color(s0, 3, s0->orig_col[3], 30);
-    effect_screen_fade_gray_start(&s1->fades[1], 0.5f, 1.0f, 30, 0);
-    s1->fades[1].start[0] = 0.65f;
+    effect_light_mgr_set_dir(lights, 0, lights->orig_angles[0], 30);
+    effect_light_mgr_set_dir(lights, 1, lights->orig_angles[1], 30);
+    effect_light_mgr_set_dir(lights, 2, lights->orig_angles[2], 30);
+    effect_light_mgr_set_color(lights, 0, lights->orig_col[0], 30);
+    effect_light_mgr_set_color(lights, 1, lights->orig_col[1], 30);
+    effect_light_mgr_set_color(lights, 2, lights->orig_col[2], 30);
+    effect_light_mgr_set_color(lights, 3, lights->orig_col[3], 30);
+    effect_screen_fade_gray_start(&work->fades[1], 0.5f, 1.0f, 30, 0);
+    work->fades[1].start[0] = 0.65f;
 }
 
 void dissolve_death_stop_dissolve(void)
 {
-    DissolveDeathWork *s0 = g_scene_work;
+    DissolveDeathWork *work = g_scene_work;
 
-    particle_mgr_free(&g_particle_mgr, &s0->parts[0]);
-    if (s0->dissolveTask != 0) {
-        effect_task_free(s0->dissolveTask);
-        s0->dissolveTask = 0;
+    particle_mgr_free(&g_particle_mgr, &work->parts[0]);
+    if (work->dissolveTask != 0) {
+        effect_task_free(work->dissolveTask);
+        work->dissolveTask = 0;
     }
 }

@@ -9,9 +9,9 @@
 
 void mana_beam_charge_sparks_task(P8Task *task)
 {
-    Vec4 v00;
-    Vec4 v10;
-    Vec4 v20;
+    Vec4 center;
+    Vec4 offset;
+    Vec4 rotation;
     s32 i;
 
     task->arg.value--;
@@ -20,35 +20,35 @@ void mana_beam_charge_sparks_task(P8Task *task)
         return;
     }
 
-    effect_target_get_pos(-1, &v00, 3);
-    v00.y -= 1.0f;
-    v20.x = 0.0f;
-    v20.z = 0.0f;
-    v20.w = 0.0f;
-    v10.x = 0.0f;
-    v10.y = 0.0f;
-    v10.w = 1.0f;
+    effect_target_get_pos(-1, &center, 3);
+    center.y -= 1.0f;
+    rotation.x = 0.0f;
+    rotation.z = 0.0f;
+    rotation.w = 0.0f;
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.w = 1.0f;
 
     for (i = 0; i < 6; i++) {
-        ShapeParticle *s1 = simple_particle_pool_alloc();
-        if (s1 == 0) {
+        ShapeParticle *particle = simple_particle_pool_alloc();
+        if (particle == 0) {
             return;
         }
-        shape_player_init(s1, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
-        MMI_COPY_VEC_A3(&s1->position, &v00);
-        v20.y = op_random(6.2831855f);
-        v10.z = op_random(10.0f) + 20.0f;
-        vec3_add_rotated_offset(&v20, &s1->position, &v10);
-        s1->velocity[0] = 0.0f;
-        s1->velocity[1] = 0.0f;
-        s1->velocity[2] = 0.0f;
-        s1->angle = op_random(6.2831855f);
+        shape_player_init(particle, op_oef2_a_get(&g_effect_oef2_data, 9, 0));
+        MMI_COPY_VEC_A3(&particle->position, &center);
+        rotation.y = op_random(6.2831855f);
+        offset.z = op_random(10.0f) + 20.0f;
+        vec3_add_rotated_offset(&rotation, &particle->position, &offset);
+        particle->velocity[0] = 0.0f;
+        particle->velocity[1] = 0.0f;
+        particle->velocity[2] = 0.0f;
+        particle->angle = op_random(6.2831855f);
         {
             float sz = (op_random_p(0.5f) + 1.0f) * 0.3f;
-            s1->life = -1;
-            s1->colorDuration = 0;
-            s1->scale = sz;
-            s1->endColor.rgba[3] = 16;
+            particle->life = -1;
+            particle->colorDuration = 0;
+            particle->scale = sz;
+            particle->endColor.rgba[3] = 16;
         }
     }
 }

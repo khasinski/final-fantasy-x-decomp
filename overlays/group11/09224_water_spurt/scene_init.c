@@ -30,8 +30,8 @@ s32 water_spurt_scene_init(void)
     EffectVec v20;
     u8 *s6 = g_work_mem;
     u8 *s2;
-    P8PppMgr *s4;
-    P8PObj *s0;
+    P8PppMgr *particles;
+    P8PObj *particle;
     Flight *w;
     ShapeAnimation *tex;
     P8Task *n;
@@ -40,37 +40,37 @@ s32 water_spurt_scene_init(void)
     g_shape_packet_buf = s6 + 0x140000;
     g_particle_heap_buf = s6;
     s2 = g_effect_oef2_data;
-    s4 = &g_particle_mgr;
-    s4->cfg = P8ParticleConfig(s2, 0);
-    particle_mgr_init(s4, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(s2, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    s0 = &g_particles[0];
-    particle_mgr_start(s4, s0, 0, 0.03f, 24, 0, 0);
-    effect_target_get_pos(-1, &s0->trans.f, 0);
-    s0->rot.v.y = effect_target_get_yaw(-1);
-    s0->trans.v.y -= 8.0f;
+    particle = &g_particles[0];
+    particle_mgr_start(particles, particle, 0, 0.03f, 24, 0, 0);
+    effect_target_get_pos(-1, &particle->trans.f, 0);
+    particle->rot.v.y = effect_target_get_yaw(-1);
+    particle->trans.v.y -= 8.0f;
     effect_sound_seq_init(g_caster_sound_seq, s2, g_caster_sound_cmds);
-    s0->attachment = g_caster_sound_seq;
+    particle->attachment = g_caster_sound_seq;
 
     effect_target_get_pos(0, &v10, 1);
-    vec3_dir_to_pitch_yaw(&v00, &s0->trans.f, &v10);
+    vec3_dir_to_pitch_yaw(&v00, &particle->trans.f, &v10);
     v00.x = 0.0f;
     v20.x = -0.5f;
     v20.y = 0.0f;
     v20.z = -10.5f;
-    vec3_add_rotated_offset(&v00, &s0->trans.f, &v20);
+    vec3_add_rotated_offset(&v00, &particle->trans.f, &v20);
 
     w = &g_water_projectile;
     {
         EffectVec *pos = &w->pos;
-        MMI_COPY_VEC_A3(pos, &s0->trans.f);
+        MMI_COPY_VEC_A3(pos, &particle->trans.f);
         MMI_COPY_VEC_A3(&w->target, &v10);
         w->flags = 1;
         w->cbMove = water_spurt_trail_cb;
         w->cbHit = water_spurt_impact_cb;
         w->delay = 28;
         w->index = 0;
-        tex = *particle_mgr_get_shape_anim(s4, 0);
+        tex = *particle_mgr_get_shape_anim(particles, 0);
         shape_player_init(&w->animation, tex);
         w->flags = 1;
         w->color.packed = 0x80808080;

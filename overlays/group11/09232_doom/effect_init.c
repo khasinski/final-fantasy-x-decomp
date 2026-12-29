@@ -56,8 +56,8 @@ static __inline__ void init_resources(int id, u8 **block1, u8 **block2,
 int doom_effect_setup(int effect_id)
 {
     float mat[4][4];
-    int sp40;
-    int sp44;
+    int targetCount;
+    int newStatus;
     u8 *p;
 
     init_resources(effect_id, &g_ppp_packet_buf, &g_model_draw_work_buf, &g_reaper_mdc_buf, &g_effect_id);
@@ -74,7 +74,7 @@ int doom_effect_setup(int effect_id)
     ChN_ReadSystemMGRPstart(0x3015, 1);
     g_caster_id = MsGetEff2Chr(g_effect_id);
     g_caster_chr = MsGetChrHandle(g_caster_id);
-    p = MsGetTargetList(g_effect_id, &sp40);
+    p = MsGetTargetList(g_effect_id, &targetCount);
     g_target_id = *p;
     g_target_chr = MsGetChrHandle(g_target_id);
     Ch_GetRootGlobalMatrix(g_target_chr, mat);
@@ -85,9 +85,9 @@ int doom_effect_setup(int effect_id)
     g_target_thickness = Ch_GetThicknessBtl(g_target_chr);
     g_target_height = Ch_GetFixHeight(g_target_chr);
     doom_compute_anchor_pos(g_reaper_pos, g_target_chr);
-    MsGetDamageStatus(g_effect_id, g_target_id, 0, 0, &sp44, 0, 0, 0);
+    MsGetDamageStatus(g_effect_id, g_target_id, 0, 0, &newStatus, 0, 0, 0);
     {
-        s32 f = (sp44 >> BTL_ST2_DOOM) & 1;
+        s32 f = (newStatus >> BTL_ST2_DOOM) & 1;
         g_doom_inflicted = f;
     }
     timed_effect_ring_init_quiet(g_tt_scene, g_effect_timeline, 7);

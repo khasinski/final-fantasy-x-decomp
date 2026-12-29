@@ -36,57 +36,57 @@ void spark_death_particles_task(P8Task *task);
 
 int spark_death_scene_init(void)
 {
-    u8 *s4 = g_work_mem;
-    P8PppMgr *s1;
-    P8PObj *s3;
-    u8 *p1;
-    u8 *p2;
-    SparkDeathWork *obj;
+    u8 *heap = g_work_mem;
+    P8PppMgr *particles;
+    P8PObj *particle;
+    u8 *brightenSound;
+    u8 *fadeOutSound;
+    SparkDeathWork *work;
     P8Task *task;
-    float fs0;
+    float yaw;
 
-    g_particle_heap_buf = s4;
-    g_ppp_packet_buf = s4 + 0x40000;
-    g_shape_packet_buf = s4 + 0x140000;
+    g_particle_heap_buf = heap;
+    g_ppp_packet_buf = heap + 0x40000;
+    g_shape_packet_buf = heap + 0x140000;
     g_targets.chr = 0x14;
     g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
 
-    s1 = &g_particle_mgr;
-    s1->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    fs0 = effect_target_get_yaw(-1);
-    s3 = &g_particles[1];
-    particle_mgr_start(s1, s3, 1, 0.3f, 0xB9, 0x78, spark_death_brighten_target);
-    effect_target_get_pos(-1, &s3->trans.v.x, 3);
-    s3->trans.v.y -= 0.5f;
-    s3->rot.v.y = fs0;
-    p1 = s4 + 0x180130;
-    effect_sound_seq_init(p1, g_effect_oef2_data, g_brighten_particle_sound_cmds);
-    s3->attachment = p1;
+    yaw = effect_target_get_yaw(-1);
+    particle = &g_particles[1];
+    particle_mgr_start(particles, particle, 1, 0.3f, 0xB9, 0x78, spark_death_brighten_target);
+    effect_target_get_pos(-1, &particle->trans.v.x, 3);
+    particle->trans.v.y -= 0.5f;
+    particle->rot.v.y = yaw;
+    brightenSound = heap + 0x180130;
+    effect_sound_seq_init(brightenSound, g_effect_oef2_data, g_brighten_particle_sound_cmds);
+    particle->attachment = brightenSound;
 
-    s3 = &g_particles[0];
-    particle_mgr_start(s1, s3, 0, 0.5f, 0x131, 0x3C, spark_death_fade_out_cb);
-    effect_target_get_pos(-1, &s3->trans.v.x, 0);
+    particle = &g_particles[0];
+    particle_mgr_start(particles, particle, 0, 0.5f, 0x131, 0x3C, spark_death_fade_out_cb);
+    effect_target_get_pos(-1, &particle->trans.v.x, 0);
     {
-        float f2 = fs0 + 3.1415927410125732f;
+        float f2 = yaw + 3.1415927410125732f;
         if (f2 > 3.1415927410125732f) {
             f2 -= 6.2831854820251465f;
         } else if (f2 < -3.1415927410125732f) {
             f2 += 6.2831854820251465f;
         }
-        s3->rot.v.y = f2;
+        particle->rot.v.y = f2;
     }
-    s3->trans.v.y -= 5.0f;
-    p2 = s4 + 0x180170;
-    effect_sound_seq_init(p2, g_effect_oef2_data, g_fade_out_particle_sound_cmds);
-    s3->attachment = p2;
+    particle->trans.v.y -= 5.0f;
+    fadeOutSound = heap + 0x180170;
+    effect_sound_seq_init(fadeOutSound, g_effect_oef2_data, g_fade_out_particle_sound_cmds);
+    particle->attachment = fadeOutSound;
 
-    obj = (SparkDeathWork *)(s4 + 0x180000);
-    g_scene_work = obj;
-    effect_screen_fade_gray_start(&obj->fades[0], 1.0f, 0.5f, 0x40, 0);
-    effect_screen_fade_gray_start(&obj->fades[1], 0.5f, 1.0f, 0x34, 0x1C7);
+    work = (SparkDeathWork *)(heap + 0x180000);
+    g_scene_work = work;
+    effect_screen_fade_gray_start(&work->fades[0], 1.0f, 0.5f, 0x40, 0);
+    effect_screen_fade_gray_start(&work->fades[1], 0.5f, 1.0f, 0x34, 0x1C7);
     effect_set_map_color_mod(1);
     effect_se_play(g_effect_oef2_data, 0, 0x40, 0x100);
     effect_se_play(g_effect_oef2_data, 1, 0x40, 0x100);
@@ -97,7 +97,7 @@ int spark_death_scene_init(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    animated_particle_pool_init(s4 + 0x170000, 0x200);
+    animated_particle_pool_init(heap + 0x170000, 0x200);
 
     task = effect_task_alloc(spark_death_ambient_sparks_task);
     task->arg.value = 0xA0;
@@ -112,19 +112,19 @@ int spark_death_scene_init(void)
 
 void spark_death_script_task(P8Task *task)
 {
-    SparkDeathWork *s0 = g_scene_work;
+    SparkDeathWork *work = g_scene_work;
 
     shape_draw_work_reset();
     g_shape_packet_ptr = g_shape_packet_buf;
-    s0->scriptDone = effect_script_run(&g_scene_script);
-    s0->motionDone = effect_motion_seq_update(&g_caster_motion_seq);
+    work->scriptDone = effect_script_run(&g_scene_script);
+    work->motionDone = effect_motion_seq_update(&g_caster_motion_seq);
 }
 
 void spark_death_particles_task(P8Task *task)
 {
-    SparkDeathWork *s0 = g_scene_work;
+    SparkDeathWork *work = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->motionDone == 1 && s0->scriptDone == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && work->motionDone == 1 && work->scriptDone == 1) {
         task->arg.value = 3;
         task->top->fn = effect_task_terminate_after_delay;
     }

@@ -23,18 +23,20 @@ typedef struct {
 
 typedef struct {
     ParticleParts parts;
-    u8 buf14B0[0x30];
-    float vec14E0[4];
-    u8 buf14F0[0x30];
-    float vec1520[4], vec1530[4], vec1540[4], vec1550[4];
-    float vec1560[4], vec1570[4], vec1580[4];
+    u8 yunaBasis[0x30];               /* 0x14B0: with yunaTranslation the matrix of Yuna */
+    float yunaTranslation[4];         /* 0x14E0 */
+    u8 ifritBasis[0x30];              /* 0x14F0: with ifritTranslation the matrix of Ifrit */
+    float ifritTranslation[4];        /* 0x1520 */
+    float yunaAngles[4], yunaPosition[4], ifritAngles[4], ifritPosition[4]; /* 0x1530 */
+    float yunaStart[4];               /* 0x1570: where Yuna stood at the start */
+    float eruption[4];                /* 0x1580: yunaStart plus (0, 0, -5) turned by the yaw */
     BlurTrack blurs[2];
     ParticleShake shakes[2];
     u8 pad1628[8];
-    u8 buf1630[0x90];
-    u8 buf16C0[0x140];
-    u8 buf1800[0x40];
-    float f1840;
+    u8 fadeWork[0x90];                /* 0x1630: P8Fade */
+    u8 zoomWork[0x140];               /* 0x16C0: ScreenProjection */
+    u8 eruptionSound[0x40];           /* 0x1800: P8SoundSequence */
+    float yaw;
     float liftVelocity, phase;
     int finished;
 } PartScene9348;

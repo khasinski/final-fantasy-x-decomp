@@ -45,7 +45,7 @@ s32 blitzball_rush_scene_init(void)
     s32 s2;
     s32 s3 = 20;
     s32 s4 = 0;
-    P8PObj *s0;
+    P8PObj *particle;
     P8Task *t;
     P8PppMgr *mgr;
 
@@ -81,15 +81,15 @@ s32 blitzball_rush_scene_init(void)
     vec3_add_rotated_offset(vA0, v90, vB0);
 
     for (s2 = 0; s2 < 14; s2++) {
-        s0 = particle_obj_pool_alloc();
-        if (s0 == 0) {
+        particle = particle_obj_pool_alloc();
+        if (particle == 0) {
             break;
         }
-        particle_mgr_start(mgr, s0, 1, 0.12f, s3, 0, 0);
-        copy_vec(s0->trans.f, v90);
-        s0->rot.v.y = fs0f;
-        s0->trans.f[1] += g_launch_y_offsets[s4];
-        copy_vec(&s1->pos, s0->trans.f);
+        particle_mgr_start(mgr, particle, 1, 0.12f, s3, 0, 0);
+        copy_vec(particle->trans.f, v90);
+        particle->rot.v.y = fs0f;
+        particle->trans.f[1] += g_launch_y_offsets[s4];
+        copy_vec(&s1->pos, particle->trans.f);
         v80[1] = 60.0f - op_random_p(50.0f);
         sceVu0RotMatrixY(m00, m40, wrapped_angle(fs0 + op_random_p(1.5707964f)));
         s4++;

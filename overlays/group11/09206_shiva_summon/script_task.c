@@ -18,22 +18,22 @@ extern MeshEffect09206 *g_scene_work;
 
 void shiva_summon_script_task(P8Task *task)
 {
-    MeshEffect09206 *s1 = g_scene_work;
+    MeshEffect09206 *work = g_scene_work;
     s32 s0;
 
     s0 = run_scene_scripts();
     if (s0 == 0) {
-        copy_vec(s1->transforms[0].r[3].f, s1->poses[0].position.f);
-        copy_vec(s1->transforms[1].r[3].f, s1->poses[1].position.f);
-        copy_vec(s1->transforms[2].r[3].f, s1->poses[2].position.f);
-        copy_vec(s1->transforms[3].r[3].f, s1->poses[3].position.f);
+        copy_vec(work->transforms[0].r[3].f, work->poses[0].position.f);
+        copy_vec(work->transforms[1].r[3].f, work->poses[1].position.f);
+        copy_vec(work->transforms[2].r[3].f, work->poses[2].position.f);
+        copy_vec(work->transforms[3].r[3].f, work->poses[3].position.f);
         effect_motion_seq_update(&g_yuna_motion_seq);
         effect_motion_seq_update(&g_shiva_motion_seq);
         effect_motion_seq_update(&g_prop_motion_seq);
         effect_motion_seq_update(&g_cloak_motion_seq);
         effect_camera_update_all();
     } else {
-        s1->finished = 1;
+        work->finished = 1;
         effect_task_free(task);
     }
 }

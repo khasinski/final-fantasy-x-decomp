@@ -32,7 +32,7 @@ void ifrit_summon_spawn_rising_sparks(void) {
             }
             tex = particle_mgr_get_shape_anim(&g_particle_mgr_cfg1, 2);
             shape_player_init(&p->animation, *tex);
-            copy_vec(p->pos, s->vec1560);
+            copy_vec(p->pos, s->ifritPosition);
             p->pos[1] += op_random(20.0f) - 30.0f;
             r = op_random(3.14159274f);
             sceVu0RotMatrixY(mat1, mat0, r);
@@ -61,9 +61,9 @@ void ifrit_summon_spawn_rising_sparks(void) {
 
 void ifrit_summon_yuna_rise_step(void) {
     PartScene9348 *s = g_scene_work;
-    float y = s->vec1540[1] - 1.0f;
-    s->vec1540[1] = y;
-    s->vec14E0[1] = y;
+    float y = s->yunaPosition[1] - 1.0f;
+    s->yunaPosition[1] = y;
+    s->yunaTranslation[1] = y;
 }
 
 void ifrit_summon_yuna_hover_offset(void) {
@@ -73,32 +73,32 @@ void ifrit_summon_yuna_hover_offset(void) {
     float y;
 
     sceVu0UnitMatrix(mat);
-    sceVu0RotMatrixY(mat, mat, s->vec1530[1]);
+    sceVu0RotMatrixY(mat, mat, s->yunaAngles[1]);
     v[0] = -10.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
     sceVu0ApplyMatrix(v, mat, v);
-    s->vec14E0[0] = s->vec1540[0] + v[0];
-    y = s->vec1570[1] - 80.0f;
-    s->vec1540[1] = y;
-    s->vec14E0[1] = y;
+    s->yunaTranslation[0] = s->yunaPosition[0] + v[0];
+    y = s->yunaStart[1] - 80.0f;
+    s->yunaPosition[1] = y;
+    s->yunaTranslation[1] = y;
 }
 
 void ifrit_summon_ascent_step(void) {
     PartScene9348 *s = g_scene_work;
     float y;
-    s->vec1560[1] -= 1.0f;
-    y = s->vec1540[1] - 0.5f;
-    s->vec1540[1] = y;
-    s->vec14E0[1] = y;
+    s->ifritPosition[1] -= 1.0f;
+    y = s->yunaPosition[1] - 0.5f;
+    s->yunaPosition[1] = y;
+    s->yunaTranslation[1] = y;
 }
 
 void ifrit_summon_pillar_flame_start(void) {
     PartScene9348 *s = g_scene_work;
     P8PObj *obj = &s->parts.objects[6];
     particle_mgr_start(&g_particle_mgr_cfg2, obj, 1, 0.055f, 0, 0, 0);
-    copy_vec(obj->trans.f, s->vec1560);
-    obj->rot.v.y = s->f1840;
+    copy_vec(obj->trans.f, s->ifritPosition);
+    obj->rot.v.y = s->yaw;
     obj->trans.f[1] += 20.0f;
 }

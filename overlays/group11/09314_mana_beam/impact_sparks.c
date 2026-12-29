@@ -7,54 +7,54 @@
 
 void mana_beam_hit_sparks_task(P8Task *task)
 {
-    Vec4 v00;
-    Vec4 v10;
-    Vec4 v20;
-    Vec4 v30;
-    ManaBeamHitEmitter *p = (ManaBeamHitEmitter *)task->arg.work;
-    ShapeParticle *s0;
+    Vec4 position;
+    Vec4 rotation;
+    Vec4 velocity;
+    Vec4 offset;
+    ManaBeamHitEmitter *emitter = (ManaBeamHitEmitter *)task->arg.work;
+    ShapeParticle *particle;
 
-    p->framesLeft--;
-    if (p->framesLeft <= 0) {
+    emitter->framesLeft--;
+    if (emitter->framesLeft <= 0) {
         effect_task_free(task);
         return;
     }
 
-    effect_target_get_pos(p->targetIndex, &v00, 1);
-    v10.x = 0.0f;
-    v10.y = effect_target_get_yaw(-1);
-    v10.z = 0.0f;
-    v10.w = 0.0f;
-    v30.x = 0.0f;
-    v30.y = 0.0f;
-    v30.z = 2.0f;
-    v30.w = 1.0f;
-    vec3_add_rotated_offset(&v10, &v00, &v30);
+    effect_target_get_pos(emitter->targetIndex, &position, 1);
+    rotation.x = 0.0f;
+    rotation.y = effect_target_get_yaw(-1);
+    rotation.z = 0.0f;
+    rotation.w = 0.0f;
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = 2.0f;
+    offset.w = 1.0f;
+    vec3_add_rotated_offset(&rotation, &position, &offset);
 
-    v20.x = v20.y = v20.z = 0.0f;
-    v20.w = 1.0f;
-    v30.x = 0.0f;
-    v30.y = 0.0f;
-    v30.z = -0.2f;
-    v30.w = 1.0f;
-    vec3_add_rotated_offset(&v10, &v20, &v30);
+    velocity.x = velocity.y = velocity.z = 0.0f;
+    velocity.w = 1.0f;
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = -0.2f;
+    offset.w = 1.0f;
+    vec3_add_rotated_offset(&rotation, &velocity, &offset);
 
-    s0 = simple_particle_pool_alloc();
-    if (s0 != 0) {
-        shape_player_init(&s0->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 1));
-        s0->position[0] = v00.x + op_random(3.0f);
-        s0->position[1] = v00.y + op_random(6.0f);
-        s0->position[2] = v00.z + op_random(3.0f);
-        s0->position[3] = 1.0f;
-        s0->velocity[0] = v20.x * (op_random_p(0.5f) + 1.0f);
-        s0->velocity[1] = op_random(0.1f);
-        s0->velocity[2] = v20.z * (op_random_p(0.5f) + 1.0f);
-        s0->angle = op_random(6.2831855f);
+    particle = simple_particle_pool_alloc();
+    if (particle != 0) {
+        shape_player_init(&particle->animation, op_oef2_a_get(&g_effect_oef2_data, 9, 1));
+        particle->position[0] = position.x + op_random(3.0f);
+        particle->position[1] = position.y + op_random(6.0f);
+        particle->position[2] = position.z + op_random(3.0f);
+        particle->position[3] = 1.0f;
+        particle->velocity[0] = velocity.x * (op_random_p(0.5f) + 1.0f);
+        particle->velocity[1] = op_random(0.1f);
+        particle->velocity[2] = velocity.z * (op_random_p(0.5f) + 1.0f);
+        particle->angle = op_random(6.2831855f);
         {
             float sz = (op_random_p(1.0f) + 1.0f) * 0.12f;
-            s0->colorDuration = 0;
-            s0->life = -1;
-            s0->scale = sz;
+            particle->colorDuration = 0;
+            particle->life = -1;
+            particle->scale = sz;
         }
     }
 }

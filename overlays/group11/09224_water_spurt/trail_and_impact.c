@@ -37,12 +37,12 @@ void water_spurt_trail_cb(Flight *flight)
 
 void water_spurt_impact_cb(Flight *flight)
 {
-    P8PObj *s1 = &g_particles[1];
+    P8PObj *particle = &g_particles[1];
 
-    particle_mgr_start(&g_particle_mgr, s1, 1, 0.03f, 0, 0, effect_apply_damage_all);
-    sceVu0CopyVector(s1->trans.f, &flight->target);
-    s1->rot.v.y = wrapped_angle(g_particles[0].rot.v.y + 3.1415927f);
+    particle_mgr_start(&g_particle_mgr, particle, 1, 0.03f, 0, 0, effect_apply_damage_all);
+    sceVu0CopyVector(particle->trans.f, &flight->target);
+    particle->rot.v.y = wrapped_angle(g_particles[0].rot.v.y + 3.1415927f);
     effect_sound_seq_init(g_hit_sound_seq, g_effect_oef2_data, g_hit_sound_cmds);
-    s1->attachment = g_hit_sound_seq;
+    particle->attachment = g_hit_sound_seq;
     g_finish_allowed = 1;
 }

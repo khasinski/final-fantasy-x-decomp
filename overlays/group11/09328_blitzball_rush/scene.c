@@ -59,12 +59,12 @@ void blitzball_rush_ground_hit_cb(Flight *s0)
 
 void blitzball_rush_target_hit_cb(Flight *s1)
 {
-    P8PObj *s0 = particle_obj_pool_alloc();
+    P8PObj *particle = particle_obj_pool_alloc();
 
-    if (s0 != 0) {
-        particle_mgr_start(&g_particle_mgr, s0, 0, 0.12f, 0, 0, particle_apply_damage);
-        sceVu0CopyVector(&s0->trans, &s1->target);
-        s0->param.chr = effect_target_get_chr_id(s1->index);
+    if (particle != 0) {
+        particle_mgr_start(&g_particle_mgr, particle, 0, 0.12f, 0, 0, particle_apply_damage);
+        sceVu0CopyVector(&particle->trans, &s1->target);
+        particle->param.chr = effect_target_get_chr_id(s1->index);
         shape_projectile_spawn_bounce_debris(s1);
     }
 }

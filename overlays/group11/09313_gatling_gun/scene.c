@@ -75,7 +75,7 @@ void gatling_gun_hit_spawner_task(P8Task *task);
 int gatling_gun_scene_init(void)
 {
     u8 *base = g_work_mem;
-    P8PppMgr *s0 = &g_particle_mgr;
+    P8PppMgr *particles = &g_particle_mgr;
     int i;
     P8Task *t;
 
@@ -83,8 +83,8 @@ int gatling_gun_scene_init(void)
     g_shell_packet_buf = base + 0x140000;
     g_shell_particles = (Shell *)(base + 0x165000);
     g_particle_heap_buf = base;
-    s0->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
-    particle_mgr_init(s0, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particles->cfg = P8ParticleConfig(&g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.75f, 0x10, 0);
     effect_screen_fade_gray_start(g_screen_fades + 1, 0.75f, 1.0f, 0x10, 0xBD);
     effect_set_map_color_mod(1);

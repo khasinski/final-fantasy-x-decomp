@@ -39,7 +39,7 @@ void dissolve_death_init_hsv(void);
 int dissolve_death_scene_init(void)
 {
     u8 *base = g_work_mem;
-    P8PppMgr *s0;
+    P8PppMgr *particles;
     P8Task *task;
 
     g_particle_heap_buf = 0;
@@ -51,9 +51,9 @@ int dissolve_death_scene_init(void)
     g_targets.count = 0;
     effect_targets_init_field(g_effect_id);
 
-    s0 = &g_particle_mgr;
-    s0->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
-    particle_mgr_init(s0, g_particle_prop_ops, base, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = P8ParticleConfig(g_effect_oef2_data, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, base, 0x40000);
     dissolve_death_work_init();
     dissolve_death_build_mdc();
     dissolve_death_init_hsv();
@@ -76,12 +76,12 @@ int dissolve_death_scene_init(void)
 
 void dissolve_death_script_task(P8Task *task)
 {
-    DissolveDeathWork *s1 = g_scene_work;
-    int s0 = effect_script_run(&g_scene_script);
+    DissolveDeathWork *work = g_scene_work;
+    int finished = effect_script_run(&g_scene_script);
 
     effect_motion_seq_update(&g_caster_motion_seq);
-    if (s0 == 1) {
-        s1->done = 1;
+    if (finished == 1) {
+        work->done = 1;
         dissolve_death_cleanup();
         effect_task_free(task);
     }
@@ -89,24 +89,24 @@ void dissolve_death_script_task(P8Task *task)
 
 void dissolve_death_particles_task(P8Task *task)
 {
-    DissolveDeathWork *s0 = g_scene_work;
+    DissolveDeathWork *work = g_scene_work;
 
-    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && s0->done == 1) {
+    if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && work->done == 1) {
         MsEffectTerminate(g_effect_id);
     }
 }
 
 void dissolve_death_work_init(void)
 {
-    DissolveDeathWork *s0 = g_scene_work;
+    DissolveDeathWork *work = g_scene_work;
 
-    s0->casterPitch = 0.0f;
-    s0->casterYaw = effect_target_get_yaw(-1);
-    s0->casterRoll = 0.0f;
-    s0->casterRotW = 0.0f;
-    effect_target_get_pos(-1, &s0->casterPos, 3);
-    s0->dissolveTask = 0;
-    s0->done = 0;
+    work->casterPitch = 0.0f;
+    work->casterYaw = effect_target_get_yaw(-1);
+    work->casterRoll = 0.0f;
+    work->casterRotW = 0.0f;
+    effect_target_get_pos(-1, &work->casterPos, 3);
+    work->dissolveTask = 0;
+    work->done = 0;
     g_caster_motion_seq_done = 1;
 }
 
@@ -120,20 +120,20 @@ void dissolve_death_cleanup(void)
 
 void dissolve_death_build_mdc(void)
 {
-    struct Chr *s0 = effect_target_get_handle(-1);
+    struct Chr *chr = effect_target_get_handle(-1);
 
-    Ch_TextureSetImageBase(s0, -1, 0x3C00);
-    Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    op_mdc_all_make_delhide(g_caster_mdc, s0, 1, 0);
-    Ch_TextureSetImageBase(s0, -1, -1);
-    Ch_TextureSetClutBase(s0, -1, -1);
+    Ch_TextureSetImageBase(chr, -1, 0x3C00);
+    Ch_TextureSetClutBase(chr, -1, 0x2EE0);
+    op_mdc_all_make_delhide(g_caster_mdc, chr, 1, 0);
+    Ch_TextureSetImageBase(chr, -1, -1);
+    Ch_TextureSetClutBase(chr, -1, -1);
     effect_target_set_calc_norm(-1, 1);
 }
 
 void dissolve_death_init_hsv(void)
 {
-    struct Chr *s0 = effect_target_get_handle(-1);
+    struct Chr *chr = effect_target_get_handle(-1);
 
-    Ch_ClutCreate(s0);
-    op_chara_hsv_make(s0, (struct T6_PackBuf *)g_caster_hsv_palette);
+    Ch_ClutCreate(chr);
+    op_chara_hsv_make(chr, (struct T6_PackBuf *)g_caster_hsv_palette);
 }

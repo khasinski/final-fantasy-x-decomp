@@ -30,57 +30,57 @@ int blizzaga_scene_init(void)
 {
     P8Vec pos;
     u8 *s3 = g_heap_base;
-    P8PppMgr *s2;
-    P8PObj *s1;
+    P8PppMgr *particles;
+    P8PObj *particle;
     P8Fade *fade;
     float f20;
 
     g_particle_heap_buf = s3;
     g_ppp_packet_buf = s3 + 0x40000;
     g_env_tri_packet_buf = s3 + 0xC0000;
-    s2 = &g_particle_mgr;
-    s2->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
-    particle_mgr_init(s2, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
     f20 = effect_target_get_yaw(-1);
     effect_target_get_pos(0, &pos, 5);
 
     if (effect_target_is_flying(0) == 0) {
         u8 *s0;
 
-        s1 = &g_hit_particles[1];
-        particle_mgr_start(s2, s1, 1, 0.4f, 0, 0x12, effect_apply_damage_all);
-        copy_vec(&s1->trans, &pos);
-        *(s1->rot.f + 1) = f20;
+        particle = &g_hit_particles[1];
+        particle_mgr_start(particles, particle, 1, 0.4f, 0, 0x12, effect_apply_damage_all);
+        copy_vec(&particle->trans, &pos);
+        *(particle->rot.f + 1) = f20;
         s0 = s3 + 0x140000;
         effect_sound_seq_init(s0, &g_res_data, g_hit_sound_cmds);
-        s1->attachment = s0;
+        particle->attachment = s0;
 
-        s1 = &g_hit_particles[0];
-        particle_mgr_start(s2, s1, 0, 0.3f, 0x14, 0, 0);
-        copy_vec(&s1->trans, &pos);
+        particle = &g_hit_particles[0];
+        particle_mgr_start(particles, particle, 0, 0.3f, 0x14, 0, 0);
+        copy_vec(&particle->trans, &pos);
         {
             float y = effect_target_get_ground_y(0) - 0.5f;
             ScriptSlotCallback *tbl = g_ground_ice_slot_callbacks;
-            *(s1->rot.f + 1) = f20;
-            *(s1->trans.f + 1) = y;
+            *(particle->rot.f + 1) = f20;
+            *(particle->trans.f + 1) = y;
             tbl[30] = blizzaga_draw_ice_outer_cb;
-            s1->slotCallbacks = tbl;
+            particle->slotCallbacks = tbl;
             vu0_env_tri_set_rot(0.94f, 0.0f);
         }
     } else {
         u8 *s0;
 
-        s1 = &g_hit_particles[2];
-        particle_mgr_start(s2, s1, 2, 0.3f, 0, 0x12, effect_apply_damage_all);
-        copy_vec(&s1->trans, &pos);
-        *(s1->rot.f + 1) = f20;
+        particle = &g_hit_particles[2];
+        particle_mgr_start(particles, particle, 2, 0.3f, 0, 0x12, effect_apply_damage_all);
+        copy_vec(&particle->trans, &pos);
+        *(particle->rot.f + 1) = f20;
         s0 = s3 + 0x140000;
         effect_sound_seq_init(s0, &g_res_data, g_hit_sound_cmds);
         {
             ScriptSlotCallback *tbl = g_flying_hit_slot_callbacks;
-            s1->attachment = s0;
+            particle->attachment = s0;
             tbl[30] = blizzaga_draw_ice_inner_cb;
-            s1->slotCallbacks = tbl;
+            particle->slotCallbacks = tbl;
             vu0_env_tri_set_rot(0.0f, 0.0f);
         }
     }

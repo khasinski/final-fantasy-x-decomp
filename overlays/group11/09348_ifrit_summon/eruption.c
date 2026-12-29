@@ -40,35 +40,35 @@ void ifrit_summon_eruption_intro_start(void)
         i++;
     }
 
-    y = s->vec1580[1];
+    y = s->eruption[1];
     if (found != -1) base_y = y - 0.2f; else base_y = y;
 
     part = &s->parts.objects[0];
     particle_mgr_start(g_particle_mgr_cfg0, part, 0, 0.035f, 0, 0, 0);
-    MMI_COPY_VEC_A3(part->trans.f, s->vec1580);
+    MMI_COPY_VEC_A3(part->trans.f, s->eruption);
     part->trans.f[1] -= 12.0f;
-    part->rot.v.y = s->f1840;
+    part->rot.v.y = s->yaw;
     part->offset.v.x = -0.5f;
     part->on_tick = ifrit_summon_emblem_lift_cb;
 
     part = &s->parts.objects[2];
     particle_mgr_start(g_particle_mgr_cfg0, part, 2, 0.003f, 0x98, 0, 0);
-    MMI_COPY_VEC_A3(part->trans.f, s->vec1580);
-    part->rot.v.y = s->f1840;
+    MMI_COPY_VEC_A3(part->trans.f, s->eruption);
+    part->rot.v.y = s->yaw;
     part->trans.f[1] = base_y - 0.2f;
 
     part = &s->parts.objects[1];
     particle_mgr_start(g_particle_mgr_cfg0, part, 1, 0.035f, 0x66, 0, 0);
-    MMI_COPY_VEC_A3(part->trans.f, s->vec1580);
+    MMI_COPY_VEC_A3(part->trans.f, s->eruption);
 
-    effect_sound_seq_init(s->buf1800, g_tex_se_oef2_data, g_eruption_intro_sound_cmds);
+    effect_sound_seq_init(s->eruptionSound, g_tex_se_oef2_data, g_eruption_intro_sound_cmds);
     half = 0.5f;
-    part->rot.v.y = s->f1840;
-    part->attachment = s->buf1800;
+    part->rot.v.y = s->yaw;
+    part->attachment = s->eruptionSound;
     part->trans.f[1] = base_y - half;
     opacity = -0.7f;
     part->offset.v.x = opacity;
-    effect_screen_fade_gray_start(s->buf1630, 1.0f, half, 0x1E, 0);
+    effect_screen_fade_gray_start(s->fadeWork, 1.0f, half, 0x1E, 0);
 
     firstBlur = &s->blurs[0];
     firstBlur->start = 0x50;

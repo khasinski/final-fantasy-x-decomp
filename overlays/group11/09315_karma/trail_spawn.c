@@ -15,100 +15,100 @@ void sceVu0InterVectorXYZ(float *, float *, float *, float);
 
 void karma_spawn_trails_task(P8Task *task) {
     float mat[16];
-    Vec4 sp40;
-    Vec4 sp50;
-    HazeScene *w = g_scene_work;
-    HazeParticle *e;
+    Vec4 angles;
+    Vec4 offset;
+    HazeScene *scene = g_scene_work;
+    HazeParticle *hazeParticle;
     ShapeAnimation *tex;
-    float lim;
+    float lowest;
 
-    w->spawnDelay--;
-    if (w->spawnDelay > 0) {
+    scene->spawnDelay--;
+    if (scene->spawnDelay > 0) {
         return;
     }
 
-    w->pending--;
+    scene->pending--;
     tex = op_oef2_a_get(&g_effect_oef2_data, 9, 1);
-    e = &w->particles[w->pending];
+    hazeParticle = &scene->particles[scene->pending];
     {
-        SeededTrail *sub = &e->trail;
-        seeded_trail_init(sub, tex);
-        sub->steps = 16;
-        sub->spacing = 1.5f;
-        sub->endScale = 0.7f;
+        SeededTrail *trail = &hazeParticle->trail;
+        seeded_trail_init(trail, tex);
+        trail->steps = 16;
+        trail->spacing = 1.5f;
+        trail->endScale = 0.7f;
     }
-    karma_trail_anchor_bone24_cb(e);
+    karma_trail_anchor_bone24_cb(hazeParticle);
 
-    effect_target_get_pos(0, e->control[3].f, 1);
-    e->control[3].f[1] += op_random(5.0f);
+    effect_target_get_pos(0, hazeParticle->control[3].f, 1);
+    hazeParticle->control[3].f[1] += op_random(5.0f);
 
-    sp50[0] = 0.0f;
-    sp50[1] = 0.0f;
-    sp50[2] = op_random_p(2.0f) + 1.0f;
-    sp50[3] = 1.0f;
+    offset[0] = 0.0f;
+    offset[1] = 0.0f;
+    offset[2] = op_random_p(2.0f) + 1.0f;
+    offset[3] = 1.0f;
     sceVu0UnitMatrix(mat);
 
-    sceVu0RotMatrixY(mat, mat, wrapped_angle(w->yaw + op_random(1.41371667f)));
-    sceVu0ApplyMatrix(sp50, mat, sp50);
+    sceVu0RotMatrixY(mat, mat, wrapped_angle(scene->yaw + op_random(1.41371667f)));
+    sceVu0ApplyMatrix(offset, mat, offset);
 
-    e->control[3].f[0] += sp50[0];
-    e->control[3].f[2] += sp50[2];
+    hazeParticle->control[3].f[0] += offset[0];
+    hazeParticle->control[3].f[2] += offset[2];
 
-    lim = effect_target_get_ground_y(0) + 5.0f;
-    vec3_dir_to_pitch_yaw(sp40, e->control[0].f, e->control[3].f);
+    lowest = effect_target_get_ground_y(0) + 5.0f;
+    vec3_dir_to_pitch_yaw(angles, hazeParticle->control[0].f, hazeParticle->control[3].f);
 
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixZ(mat, mat, op_random(1.5707964f));
-    sceVu0RotMatrixY(mat, mat, sp40[1]);
+    sceVu0RotMatrixY(mat, mat, angles[1]);
 
-    sp50[0] = 0.0f;
-    sp50[1] = op_random(40.0f);
-    sp50[2] = 0.0f;
-    sp50[3] = 1.0f;
-    sceVu0ApplyMatrix(sp50, mat, sp50);
+    offset[0] = 0.0f;
+    offset[1] = op_random(40.0f);
+    offset[2] = 0.0f;
+    offset[3] = 1.0f;
+    sceVu0ApplyMatrix(offset, mat, offset);
 
-    sceVu0InterVectorXYZ(e->control[1].f, e->control[0].f, e->control[3].f, 0.33f);
-    VU0_ADD_XYZ_INPLACE(e->control[1].f, sp50);
-    e->control[1].f[3] = 1.0f;
-    if (e->control[1].f[1] > lim) {
-        e->control[1].f[1] = lim;
+    sceVu0InterVectorXYZ(hazeParticle->control[1].f, hazeParticle->control[0].f, hazeParticle->control[3].f, 0.33f);
+    VU0_ADD_XYZ_INPLACE(hazeParticle->control[1].f, offset);
+    hazeParticle->control[1].f[3] = 1.0f;
+    if (hazeParticle->control[1].f[1] > lowest) {
+        hazeParticle->control[1].f[1] = lowest;
     }
 
-    sceVu0InterVectorXYZ(e->control[2].f, e->control[0].f, e->control[3].f, 0.66f);
-    sp50[0] = -sp50[0];
-    sp50[1] = -sp50[1];
-    sp50[2] = -sp50[2];
-    VU0_ADD_XYZ_INPLACE(e->control[2].f, sp50);
-    e->control[2].f[3] = 1.0f;
-    if (e->control[2].f[1] > lim) {
-        e->control[2].f[1] = lim;
+    sceVu0InterVectorXYZ(hazeParticle->control[2].f, hazeParticle->control[0].f, hazeParticle->control[3].f, 0.66f);
+    offset[0] = -offset[0];
+    offset[1] = -offset[1];
+    offset[2] = -offset[2];
+    VU0_ADD_XYZ_INPLACE(hazeParticle->control[2].f, offset);
+    hazeParticle->control[2].f[3] = 1.0f;
+    if (hazeParticle->control[2].f[1] > lowest) {
+        hazeParticle->control[2].f[1] = lowest;
     }
 
-    e->remaining = 30;
-    e->unk3C4 = 0;
+    hazeParticle->remaining = 30;
+    hazeParticle->unk3C4 = 0;
     {
         P8Task *t = effect_task_alloc(karma_trail_update_task);
-        t->arg.value = w->pending;
+        t->arg.value = scene->pending;
         effect_task_enqueue(t);
     }
 
-    w->spawnDelay = (rand() % 6) + 1;
-    if (w->pending <= 0) {
-        P8PObj *s0 = &g_hit_particle;
-        u8 *b1f00;
-        float *v;
-        particle_mgr_start(&g_particle_mgr, s0, 1, 0.18f, 0x23, 0, effect_apply_damage_all);
-        b1f00 = w->attachment;
-        v = w->fades[1].start;
-        effect_target_get_pos(0, s0->trans.f, 0);
-        s0->trans.f[1] -= 3.0f;
-        s0->rot.v.y = w->yaw;
-        effect_sound_seq_init(b1f00, &g_effect_oef2_data, g_hit_sound_cmds);
-        s0->attachment = b1f00;
-        effect_screen_fade_gray_start(&w->fades[1], 0.5f, 1.0f, 16, 60);
-        w->finished = 1;
-        w->fades[1].start[0] = 0.7f;
-        v[2] = 0.7f;
+    scene->spawnDelay = (rand() % 6) + 1;
+    if (scene->pending <= 0) {
+        P8PObj *particle = &g_hit_particle;
+        u8 *hitSound;
+        float *endFade;
+        particle_mgr_start(&g_particle_mgr, particle, 1, 0.18f, 0x23, 0, effect_apply_damage_all);
+        hitSound = scene->attachment;
+        endFade = scene->fades[1].start;
+        effect_target_get_pos(0, particle->trans.f, 0);
+        particle->trans.f[1] -= 3.0f;
+        particle->rot.v.y = scene->yaw;
+        effect_sound_seq_init(hitSound, &g_effect_oef2_data, g_hit_sound_cmds);
+        particle->attachment = hitSound;
+        effect_screen_fade_gray_start(&scene->fades[1], 0.5f, 1.0f, 16, 60);
+        scene->finished = 1;
+        scene->fades[1].start[0] = 0.7f;
+        endFade[2] = 0.7f;
         effect_task_free(task);
     }
 }

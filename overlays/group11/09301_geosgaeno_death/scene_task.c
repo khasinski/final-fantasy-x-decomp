@@ -51,9 +51,9 @@ static __inline__ void call_get_center_pos(EgoChr *chr, EgoFloat4 *dst)
 
 void ego_death_scene_task(EgoTaskCall *call)
 {
-    EgoDeathScene *st = call->context;
+    EgoDeathScene *scene = call->context;
 
-    switch (st->state) {
+    switch (scene->state) {
     case 0:
         ego_tgts_init(&g_target_group, &g_scene_root, g_effect_id, 0, 1);
         {
@@ -61,85 +61,85 @@ void ego_death_scene_task(EgoTaskCall *call)
             u32 t = g_caster_id;
             ego_chr_init(p, &g_scene_root, t, 0);
         }
-        st->state = 10;
+        scene->state = 10;
         /* fallthrough */
     case 10: {
-        EgoVec *s0;
-        EgoVec *s1;
-        EgoStdMat *s2;
-        EgoNdPart *s3;
-        EgoNode *s4;
-        EgoChr *s5;
+        EgoVec *position;
+        EgoVec *scale;
+        EgoStdMat *mat;
+        EgoNdPart *part;
+        EgoNode *root;
+        EgoChr *caster;
 
-        s5 = &g_caster_ego_chr;
+        caster = &g_caster_ego_chr;
         MsEffectSetMotion(g_caster_id, 74);
-        s4 = &g_scene_root;
-        s0 = &g_start_part_vecs[0];
-        s2 = &g_start_part_mat;
-        s3 = &g_start_part;
-        s1 = &g_start_part_vecs[1];
+        root = &g_scene_root;
+        position = &g_start_part_vecs[0];
+        mat = &g_start_part_mat;
+        part = &g_start_part;
+        scale = &g_start_part_vecs[1];
 
-        ego_vec_init(s0, s4);
-        call_get_center_pos(s5, &s0->v);
-        s0->v.w = 1.0f;
+        ego_vec_init(position, root);
+        call_get_center_pos(caster, &position->v);
+        position->v.w = 1.0f;
 
-        ego_vec_init(s1, s4);
-        s1->v.x = 1.0f;
-        s1->v.y = 1.0f;
-        s1->v.z = 1.0f;
-        s1->v.w = 0.26f;
+        ego_vec_init(scale, root);
+        scale->v.x = 1.0f;
+        scale->v.y = 1.0f;
+        scale->v.z = 1.0f;
+        scale->v.w = 0.26f;
 
-        ego_std_mat_init(s2, s4, &g_root_mat, s0, &g_root_rot, s1);
-        s2->order = 1;
+        ego_std_mat_init(mat, root, &g_root_mat, position, &g_root_rot, scale);
+        mat->order = 1;
 
-        ego_part_init(s3, &g_effect_root, s2, g_particle_cfg, &g_particle_heap_mgr, 0);
-        Ch_EffectSetEffectLevel((Chr *)s5->chr, Ch_EffectGetEffectLevel((Chr *)s5->chr) & ~3);
+        ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 0);
+        Ch_EffectSetEffectLevel((Chr *)caster->chr, Ch_EffectGetEffectLevel((Chr *)caster->chr) & ~3);
 
-        ego_se_init(&g_start_se, s4, s2, &g_root_pos, g_effect_oef2, 0);
+        ego_se_init(&g_start_se, root, mat, &g_root_pos, g_effect_oef2, 0);
         ego_se_start(&g_start_se, 0);
 
-        st->timer = 0;
-        st->state = 30;
+        scene->timer = 0;
+        scene->state = 30;
         break;
     }
     case 30:
-        if (st->timer >= 170) {
+        if (scene->timer >= 170) {
             ego_chr_set_transparent(&g_caster_ego_chr, 0.0f, 10);
-            st->timer = 0;
-            st->state = 60;
+            scene->timer = 0;
+            scene->state = 60;
         }
         break;
     case 60:
-        if (st->timer >= 0) {
-            EgoVec *s0 = &g_vanish_part_vecs[0];
-            EgoVec *s1 = &g_vanish_part_vecs[1];
-            EgoNode *s2 = &g_scene_root;
-            EgoStdMat *s3 = &g_vanish_part_mat;
-            EgoNdPart *s4 = &g_vanish_part;
+        if (scene->timer >= 0) {
+            EgoVec *position = &g_vanish_part_vecs[0];
+            EgoVec *scale = &g_vanish_part_vecs[1];
+            EgoNode *root = &g_scene_root;
+            EgoStdMat *mat = &g_vanish_part_mat;
+            EgoNdPart *part = &g_vanish_part;
 
-            ego_vec_init(s0, s2);
-            call_get_center_pos(&g_caster_ego_chr, &s0->v);
-            s0->v.y += 10.0f;
-            s0->v.w = 1.0f;
+            ego_vec_init(position, root);
+            call_get_center_pos(&g_caster_ego_chr, &position->v);
+            position->v.y += 10.0f;
+            position->v.w = 1.0f;
 
-            ego_vec_init(s1, s2);
-            s1->v.x = 1.0f;
-            s1->v.y = 1.0f;
-            s1->v.z = 1.0f;
-            s1->v.w = 1.8f;
+            ego_vec_init(scale, root);
+            scale->v.x = 1.0f;
+            scale->v.y = 1.0f;
+            scale->v.z = 1.0f;
+            scale->v.w = 1.8f;
 
-            ego_std_mat_init(s3, s2, &g_root_mat, s0, &g_root_rot, s1);
-            s3->order = 1;
+            ego_std_mat_init(mat, root, &g_root_mat, position, &g_root_rot, scale);
+            mat->order = 1;
 
-            ego_part_init(s4, &g_effect_root, s3, g_particle_cfg, &g_particle_heap_mgr, 1);
+            ego_part_init(part, &g_effect_root, mat, g_particle_cfg, &g_particle_heap_mgr, 1);
 
-            st->timer = 0;
-            st->state++;
+            scene->timer = 0;
+            scene->state++;
         }
         break;
     case 61:
-        if (st->timer >= 200) {
-            st->state = 10000;
+        if (scene->timer >= 200) {
+            scene->state = 10000;
         }
         break;
     case 10000:
@@ -149,5 +149,5 @@ void ego_death_scene_task(EgoTaskCall *call)
         break;
     }
 
-    st->timer++;
+    scene->timer++;
 }

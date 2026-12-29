@@ -15,21 +15,21 @@ extern float g_pppWorldScreenMatrix[4][4];
 
 s32 scan_ring_part_update(Slot80 *part)
 {
-    float m00[4][4];
-    float m40[4][4];
-    float m80[4][4];
-    float vC0[4];
+    float world[4][4];
+    float cameraWorld[4][4];
+    float scale[4][4];
+    float offset[4];
 
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    sceVu0InversMatrix(m40, g_pppCameraMatrix);
-    sceVu0CopyMatrix(m00, m40);
-    sceVu0UnitMatrix(m80);
+    sceVu0InversMatrix(cameraWorld, g_pppCameraMatrix);
+    sceVu0CopyMatrix(world, cameraWorld);
+    sceVu0UnitMatrix(scale);
 
-    m80[2][2] = 0.13197001f;
-    m80[1][1] = 0.13197001f;
-    m80[0][0] = 0.13197001f;
-    sceVu0MulMatrix(m00, m00, m80);
+    scale[2][2] = 0.13197001f;
+    scale[1][1] = 0.13197001f;
+    scale[0][0] = 0.13197001f;
+    sceVu0MulMatrix(world, world, scale);
 
     if (g_scan_ring_part_tt_scene >= 76) {
         g_ring_part_z -= g_ring_part_z_speed;
@@ -37,16 +37,16 @@ s32 scan_ring_part_update(Slot80 *part)
         part->scale[3] = (u16)((float)part->scale[3] * 0.800000012f);
     }
 
-    vC0[0] = 0.0f;
-    vC0[1] = 0.0f;
-    vC0[2] = g_ring_part_z;
-    vC0[3] = 0.0f;
-    sceVu0ApplyMatrix(vC0, m40, vC0);
+    offset[0] = 0.0f;
+    offset[1] = 0.0f;
+    offset[2] = g_ring_part_z;
+    offset[3] = 0.0f;
+    sceVu0ApplyMatrix(offset, cameraWorld, offset);
 
-    m00[3][0] += vC0[0];
-    m00[3][1] += vC0[1];
-    m00[3][2] += vC0[2];
-    sceVu0CopyMatrix(g_pppWorldMatrix, m00);
+    world[3][0] += offset[0];
+    world[3][1] += offset[1];
+    world[3][2] += offset[2];
+    sceVu0CopyMatrix(g_pppWorldMatrix, world);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
 

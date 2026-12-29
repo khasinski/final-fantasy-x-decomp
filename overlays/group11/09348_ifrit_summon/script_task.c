@@ -17,7 +17,7 @@ void ifrit_summon_script_task(P8Task *task) {
 
     r = run_scene_scripts();
     if (r == 0) {
-        copy_vec(s->vec1520, s->vec1560);
+        copy_vec(s->ifritTranslation, s->ifritPosition);
         effect_motion_seq_update(&g_yuna_motion_seq);
         effect_motion_seq_update(&g_caster_motion_seq);
         effect_camera_update_all();

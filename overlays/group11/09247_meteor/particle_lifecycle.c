@@ -8,11 +8,11 @@ void EgoNdPartL_start_scale_lerp(EffectNodeScaleLerp *arg) {
     EffectNode *o = arg->node;
     u16 v;
 
-    o->col30[0] = (float)o->particle.scale[0] * (1.0f / 4096.0f);
-    o->col30[1] = (float)o->particle.scale[1] * (1.0f / 4096.0f);
-    o->col30[2] = (float)o->particle.scale[2] * (1.0f / 4096.0f);
-    o->col30[3] = (float)o->particle.scale[3] * (1.0f / 4096.0f);
-    sceVu0CopyVector(o->dst40, arg->vec);
+    o->startColor[0] = (float)o->particle.scale[0] * (1.0f / 4096.0f);
+    o->startColor[1] = (float)o->particle.scale[1] * (1.0f / 4096.0f);
+    o->startColor[2] = (float)o->particle.scale[2] * (1.0f / 4096.0f);
+    o->startColor[3] = (float)o->particle.scale[3] * (1.0f / 4096.0f);
+    sceVu0CopyVector(o->targetColor, arg->vec);
     v = arg->frames;
     o->duration = v;
     o->remaining = v;
@@ -59,7 +59,7 @@ void EgoNdPartL_init(EffectNodeInit *arg) {
     {
         s32 idx = arg->idx;
         ParticleNodeConfig *cfg = arg->cfg;
-        sceVu0CopyVector(arg->node->pos20, cfg->vecs[idx]);
+        sceVu0CopyVector(arg->node->vec, cfg->vecs[idx]);
     }
     node->modulator = arg->modulator;
     node->parameter = 0;

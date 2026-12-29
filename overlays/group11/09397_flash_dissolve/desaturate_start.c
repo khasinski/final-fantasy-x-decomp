@@ -7,10 +7,10 @@ extern void dissolve_death_hsv_desat_task(P8Task *);
 
 void dissolve_death_hsv_desat_start(void)
 {
-    P8Task *v0;
+    P8Task *task;
 
     g_scene_work->hsvFrames = 80;
-    v0 = effect_task_alloc(dissolve_death_hsv_desat_task);
-    v0->group = 1;
-    effect_task_enqueue(v0);
+    task = effect_task_alloc(dissolve_death_hsv_desat_task);
+    task->group = 1;
+    effect_task_enqueue(task);
 }

@@ -5,11 +5,11 @@ extern char g_regurgitate_init_msg[];
 #endif
 
 s32 regurgitate_init(s32 effect_id) {
-    Mat4 m00;
+    Mat4 rotation;
     SceneVector v40;
-    Vec4 v50 __attribute__((aligned(16)));
-    Vec4 v60 __attribute__((aligned(16)));
-    s32 sp70;
+    Vec4 mouthPointA __attribute__((aligned(16)));
+    Vec4 mouthPointB __attribute__((aligned(16)));
+    s32 targetCount;
 
     g_effect_id = effect_id;
 #ifdef FFX_EFFECT_JP
@@ -18,7 +18,7 @@ s32 regurgitate_init(s32 effect_id) {
 #else
     g_caster_id = MsGetEff2Chr(effect_id);
 #endif
-    g_target_id = MsGetTargetList(g_effect_id, &sp70)[0];
+    g_target_id = MsGetTargetList(g_effect_id, &targetCount)[0];
     g_caster_chr = MsGetChrHandle(g_caster_id);
     g_target_chr = MsGetChrHandle(g_target_id);
     MsGetChrPos(g_target_id, g_target_home_pos);
@@ -28,14 +28,14 @@ s32 regurgitate_init(s32 effect_id) {
     Ch_GetRootGlobalMatrix(g_target_chr, g_target_base_mtx);
     *(u_long128 *)g_target_base_mtx[3] = 0;
     g_target_base_mtx[3][3] = 1.0f;
-    Ch_ElemGetPos(g_caster_chr, 0xA8, 0, &v50);
-    Ch_ElemGetPos(g_caster_chr, 0xEB, 0, &v60);
-    SetBoneMidpoint(g_mouth_pos, &v50, &v60);
+    Ch_ElemGetPos(g_caster_chr, 0xA8, 0, &mouthPointA);
+    Ch_ElemGetPos(g_caster_chr, 0xEB, 0, &mouthPointB);
+    SetBoneMidpoint(g_mouth_pos, &mouthPointA, &mouthPointB);
     sceVu0UnitMatrix(g_flight_mtx);
     *(u_long128 *)g_flight_mtx[3] = *(u_long128 *)g_mouth_pos;
     g_flight_mtx[3][3] = 1.0f;
-    pppGetRotMatrixX(m00, 0);
-    sceVu0MulMatrix(g_target_org_mtx, g_target_base_mtx, m00);
+    pppGetRotMatrixX(rotation, 0);
+    sceVu0MulMatrix(g_target_org_mtx, g_target_base_mtx, rotation);
     v40[0] = v40[2] = 0.0f;
     v40[1] = g_target_pivot_height * 100.0f;
     v40[3] = 1.0f;

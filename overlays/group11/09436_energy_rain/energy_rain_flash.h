@@ -5,7 +5,7 @@
 
 typedef struct {
     u8 pad00[0xFF0];
-    ColorTrack ff0;
+    ColorTrack flash;
 } Ovl09436Work;
 
 #endif

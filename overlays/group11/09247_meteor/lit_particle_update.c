@@ -55,8 +55,8 @@ void EgoNdPartL_visit(Update *ctx)
             int frames = o->remaining;
             float *color = o->color;
             u16 previous = (u16)o->remaining;
-            float *start = o->col30;
-            float *end = o->dst40;
+            float *start = o->startColor;
+            float *end = o->targetColor;
             framePair[0] = frames;
             framePair[1] = o->duration;
             OVL_FADE_FIX12(color, start, end);
@@ -66,15 +66,15 @@ void EgoNdPartL_visit(Update *ctx)
             o->remaining = previous - 1;
         }
     }
-    o->particle.scale[0] = (int)(o->color[0] * o->modulator->pos20[0]);
-    o->particle.scale[1] = (int)(o->color[1] * o->modulator->pos20[1]);
-    o->particle.scale[2] = (int)(o->color[2] * o->modulator->pos20[2]);
-    o->particle.scale[3] = (int)(o->color[3] * o->modulator->pos20[3]);
+    o->particle.scale[0] = (int)(o->color[0] * o->modulator->vec[0]);
+    o->particle.scale[1] = (int)(o->color[1] * o->modulator->vec[1]);
+    o->particle.scale[2] = (int)(o->color[2] * o->modulator->vec[2]);
+    o->particle.scale[3] = (int)(o->color[3] * o->modulator->vec[3]);
     g_pppChrScale[0] = 1.0f;
     g_pppChrScale[1] = 1.0f;
     g_pppChrScale[2] = 1.0f;
     g_pppChrScale[3] = 1.0f;
-    sceVu0CopyVector(scale, o->pos20);
+    sceVu0CopyVector(scale, o->vec);
     sceVu0CopyMatrix(g_pppWorldMatrix, o->owner->mtx);
     sceVu0ScaleVector(&g_pppWorldMatrix[0], &g_pppWorldMatrix[0], scale[0]);
     sceVu0ScaleVector(&g_pppWorldMatrix[4], &g_pppWorldMatrix[4], scale[1]);

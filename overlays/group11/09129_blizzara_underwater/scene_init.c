@@ -25,8 +25,8 @@ extern void vu0_env_tri_set_rot(float, float);
 int blizzara_uw_scene_init(void)
 {
     u8 *s2 = g_heap_base;
-    P8PppMgr *s1;
-    P8PObj *s0;
+    P8PppMgr *particles;
+    P8PObj *particle;
 
     {
         u8 *p1 = s2 + 0x40000;
@@ -35,22 +35,22 @@ int blizzara_uw_scene_init(void)
         g_ppp_packet_buf = p1;
         g_env_tri_packet_buf = p2;
     }
-    s1 = &g_particle_mgr;
-    s1->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
-    particle_mgr_init(s1, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
+    particles = &g_particle_mgr;
+    particles->cfg = op_oef2_a_get(&g_res_data, OEF2_TABLE_PARTICLES, 0);
+    particle_mgr_init(particles, g_particle_prop_ops, g_particle_heap_buf, 0x40000);
 
-    s0 = &g_hit_particle;
-    particle_mgr_start(s1, s0, 0, 0.2f, 0, 0x14, effect_apply_damage_all);
-    effect_target_get_pos(0, &s0->trans, 5);
-    s0->rot.v.y = effect_target_get_yaw(-1);
+    particle = &g_hit_particle;
+    particle_mgr_start(particles, particle, 0, 0.2f, 0, 0x14, effect_apply_damage_all);
+    effect_target_get_pos(0, &particle->trans, 5);
+    particle->rot.v.y = effect_target_get_yaw(-1);
 
     s2 = s2 + 0x140000;
     effect_sound_seq_init(s2, &g_res_data, g_hit_sound_cmds);
     {
         ScriptSlotCallback *tbl = g_hit_slot_callbacks;
-        s0->attachment = s2;
+        particle->attachment = s2;
         tbl[15] = blizzara_uw_draw_ice_cb;
-        s0->slotCallbacks = tbl;
+        particle->slotCallbacks = tbl;
         vu0_env_tri_set_rot(0.0f, 0.0f);
     }
     effect_screen_fade_gray_start(g_screen_fades, 1.0f, 0.5f, 8, 0);
