@@ -34,20 +34,20 @@ extern int anim_particle_pool_count_active(void *);
 struct Chr;
 struct Vec4;
 
-void shield_break_spawn_blue_mote(void *a0, void *a1, float *a2)
+void shield_break_spawn_blue_mote(void *pool, void *anim, float *origin)
 {
     AnimatedParticle *p;
 
-    p = anim_particle_pool_alloc(a0, a1);
+    p = anim_particle_pool_alloc(pool, anim);
     if (p == 0) {
         effect_debug_log(g_msg_per_overflow);
         return;
     }
     p->flags = 2;
     p->life = p->remaining = (int)g_blue_mote_life_frames;
-    p->pos[0] = a2[0] + g_mote_spread * RANDOM_SIGNED();
-    p->pos[1] = a2[1] + g_mote_spread * RANDOM_SIGNED();
-    p->pos[2] = a2[2] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[0] = origin[0] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[1] = origin[1] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[2] = origin[2] + g_mote_spread * RANDOM_SIGNED();
     p->velocity[0] = g_blue_mote_speed * RANDOM_SIGNED();
     p->velocity[1] = g_blue_mote_speed * RANDOM_SIGNED();
     p->velocity[2] = g_blue_mote_speed * RANDOM_SIGNED();
@@ -59,20 +59,20 @@ void shield_break_spawn_blue_mote(void *a0, void *a1, float *a2)
     p->anim.b = 0xCF;
 }
 
-void shield_break_spawn_white_mote(void *a0, void *a1, float *a2)
+void shield_break_spawn_white_mote(void *pool, void *anim, float *origin)
 {
     AnimatedParticle *p;
 
-    p = anim_particle_pool_alloc(a0, a1);
+    p = anim_particle_pool_alloc(pool, anim);
     if (p == 0) {
         effect_debug_log(g_msg_per_overflow);
         return;
     }
     p->flags = 2;
     p->life = p->remaining = (int)g_white_mote_life_frames;
-    p->pos[0] = a2[0] + g_mote_spread * RANDOM_SIGNED();
-    p->pos[1] = a2[1] + g_mote_spread * RANDOM_SIGNED();
-    p->pos[2] = a2[2] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[0] = origin[0] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[1] = origin[1] + g_mote_spread * RANDOM_SIGNED();
+    p->pos[2] = origin[2] + g_mote_spread * RANDOM_SIGNED();
     p->velocity[0] = g_white_mote_speed * RANDOM_SIGNED();
     p->velocity[1] = g_white_mote_speed * RANDOM_SIGNED();
     p->velocity[2] = g_white_mote_speed * RANDOM_SIGNED();

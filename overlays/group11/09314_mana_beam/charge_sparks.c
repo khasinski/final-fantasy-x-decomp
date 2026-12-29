@@ -7,16 +7,16 @@
 #include "resources.h"
 
 
-void mana_beam_charge_sparks_task(P8Task *a0)
+void mana_beam_charge_sparks_task(P8Task *task)
 {
     Vec4 v00;
     Vec4 v10;
     Vec4 v20;
     s32 i;
 
-    a0->arg.value--;
-    if (a0->arg.value <= 0) {
-        effect_task_free(a0);
+    task->arg.value--;
+    if (task->arg.value <= 0) {
+        effect_task_free(task);
         return;
     }
 

@@ -19,7 +19,7 @@ typedef struct {
     EgoStdMat mat;
 } GroundOmd_09247;
 
-void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
+void meteor_decal_init(GroundOmd_09247 *decal, EgoVec *position, EgoIVec *angles) {
     float mat[16];
     float v0[4];
     float v1[4];
@@ -27,12 +27,12 @@ void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
 
     tex = op_oef2_a_get(g_effect_oef2, OEF2_TABLE_TEXTURES, 5);
 
-    ego_vec_init(&a0->pos, &g_scene_root);
-    sceVu0ScaleVector(&a0->pos.v, &a1->v, 0.1f);
-    a0->pos.v.w = 1.0f;
+    ego_vec_init(&decal->pos, &g_scene_root);
+    sceVu0ScaleVector(&decal->pos.v, &position->v, 0.1f);
+    decal->pos.v.w = 1.0f;
 
-    ego_std_mat_init(&a0->mat, &g_scene_root, &g_root_mat, &a0->pos, a2, &g_ego_unit_scale);
-    ego_std_mat_visit(&a0->mat, g_ego_visit_mark);
+    ego_std_mat_init(&decal->mat, &g_scene_root, &g_root_mat, &decal->pos, angles, &g_ego_unit_scale);
+    ego_std_mat_visit(&decal->mat, g_ego_visit_mark);
 
     v0[0] = -8.0f;
     v0[1] = 0.0f;
@@ -44,7 +44,7 @@ void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
     v1[2] = 8.0f;
     v1[3] = 1.0f;
 
-    sceVu0CopyMatrix(mat, a0->mat.worldMatrix);
+    sceVu0CopyMatrix(mat, decal->mat.worldMatrix);
     sceVu0InversMatrix(mat, mat);
 
     yiRectToOMD(g_ground_omd, 0x40000, 0, 0, mat, v0, v1, 1);
@@ -58,5 +58,5 @@ void meteor_decal_init(GroundOmd_09247 *a0, EgoVec *a1, EgoIVec *a2) {
         1.0f
     );
 
-    a0->state = 0;
+    decal->state = 0;
 }

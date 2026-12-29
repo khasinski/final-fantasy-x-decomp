@@ -13,7 +13,7 @@ extern float g_orb_normal_rot_y;
 
 extern void mesh_draw_lit_dual_mode(void *, void *, void *, u32, int);
 
-void orb_death_mesh_draw_cb(void *arg0, void *arg1)
+void orb_death_mesh_draw_cb(void *first, void *second)
 {
     sceVu0FMATRIX m0;
     sceVu0FMATRIX m1;

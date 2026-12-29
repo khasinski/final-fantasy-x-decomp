@@ -10,10 +10,10 @@
 #include "shared/script/rcef/rcef_pose.h"
 #include "shared/script/rcef/rcef_seq.h"
 
-extern void rcefGetChrElemPos(int chr, int a1, float out1[4], float out2[4]);
+extern void rcefGetChrElemPos(int chr, int bone, float offset[4], float pos[4]);
 
 
-extern void rcefGetChrPosOpt(int chr, int a1, float out[4]);
+extern void rcefGetChrPosOpt(int chr, int optPos, float position[4]);
 extern int g_particle_prop_ops_tbl[];
 extern u8 g_particle_heap_mgr[0x38];
 extern u8 g_effect_oef2_packet[];

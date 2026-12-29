@@ -12,7 +12,7 @@ extern void effect_debug_pad_transform_ctrl(void *, void *, void *);
 extern void effect_debug_draw_axis_cross(void);
 extern void effect_debug_print_vec4_array(void *, int);
 
-void effect_debug_spline_editor(float *a0, P8Vec *pts, int count)
+void effect_debug_spline_editor(float *table, P8Vec *pts, int count)
 {
     float mtx[16];
     P8Vec *p;
@@ -41,9 +41,9 @@ reload:
             }
         }
         p->q = g_debug_cursor_pos.q;
-        op_spline_xyz_table(a0, pts[0].f, count);
+        op_spline_xyz_table(table, pts[0].f, count);
     }
     effect_debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
-    op_spline_draw_path3(pts, a0, count, mtx, g_debug_spline_packet_buf);
+    op_spline_draw_path3(pts, table, count, mtx, g_debug_spline_packet_buf);
 }

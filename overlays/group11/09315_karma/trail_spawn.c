@@ -13,7 +13,7 @@ extern u8 g_hit_sound_cmds[];
 void seeded_trail_init(SeededTrail *, ShapeAnimation *);
 void sceVu0InterVectorXYZ(float *, float *, float *, float);
 
-void karma_spawn_trails_task(P8Task *arg0) {
+void karma_spawn_trails_task(P8Task *task) {
     float mat[16];
     Vec4 sp40;
     Vec4 sp50;
@@ -109,6 +109,6 @@ void karma_spawn_trails_task(P8Task *arg0) {
         w->finished = 1;
         w->fades[1].start[0] = 0.7f;
         v[2] = 0.7f;
-        effect_task_free(arg0);
+        effect_task_free(task);
     }
 }

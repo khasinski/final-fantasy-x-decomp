@@ -23,13 +23,13 @@ float rcVec3fLength(Vec4 *v);
     OVL_VEC3_SCALE_L(d, a, ki)
 
 struct Chr;
-void rcefBindEffDrawOff(struct Chr *arg0);
-void rcefSetChrDirTarget2(int a0, int a1, int a2, int a3);
-void rcefSetChrDirTarget(int chr, int a1, int a2);
+void rcefBindEffDrawOff(struct Chr *chr);
+void rcefSetChrDirTarget2(int chr, int target, int rampFrames, int holdFrames);
+void rcefSetChrDirTarget(int chr, int rampFrames, int holdFrames);
 struct Chr;
-void rcefBindEffDrawOn(struct Chr *arg0);
+void rcefBindEffDrawOn(struct Chr *chr);
 void rcefGetChrPosOpt(int chr_id, int idx, float *out);
-void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
+void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int tableIndex, int particleIndex);
 
 void flame_ball_seq_face_target(W3Task *t);
 void flame_ball_seq_windup_delay22(W3Task *t);

@@ -15,7 +15,7 @@ extern u16 g_scene_state;
 extern float g_state_time_sec;
 extern u8 g_seed_volley[];
 
-void seed_burst_scene_task(EgoTaskCall *a0) {
+void seed_burst_scene_task(EgoTaskCall *call) {
     u16 next;
 
     switch (g_scene_state) {
@@ -51,7 +51,7 @@ void seed_burst_scene_task(EgoTaskCall *a0) {
         case 4:
             if (MsTestCheckMotion(g_caster_id) != 0) {
                 MsEffectEndMotion(g_caster_id, 0);
-                ego_task_unlink(a0->task);
+                ego_task_unlink(call->task);
             }
             break;
     }

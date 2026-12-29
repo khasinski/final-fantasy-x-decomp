@@ -19,18 +19,18 @@ typedef struct EgoChrMat2Ctor {
 extern EgoStdMat g_root_mat;
 extern EgoClass g_ego_chr_mat2_class; /* EgoChrMat2 */
 
-void EgoChrMat2_init(EgoChrMat2Init *a)
+void EgoChrMat2_init(EgoChrMat2Init *args)
 {
-    EgoChrMat2Ctor *a2 = (EgoChrMat2Ctor *)a->obj;
-    EgoChr *p08;
+    EgoChrMat2Ctor *node = (EgoChrMat2Ctor *)args->obj;
+    EgoChr *character;
 
-    EgoLinkChild(&a2->node, a->parent);
-    p08 = a->character;
-    a2->order = 0;
-    a2->parentMat = &g_root_mat;
-    ((EgoNode *)a->obj)->klass = &g_ego_chr_mat2_class;
-    a2->character = p08;
-    a2->rotation = 0;
-    a2->scaleZero = 0.0f;
-    a2->position = 0;
+    EgoLinkChild(&node->node, args->parent);
+    character = args->character;
+    node->order = 0;
+    node->parentMat = &g_root_mat;
+    ((EgoNode *)args->obj)->klass = &g_ego_chr_mat2_class;
+    node->character = character;
+    node->rotation = 0;
+    node->scaleZero = 0.0f;
+    node->position = 0;
 }

@@ -5,18 +5,18 @@
 #include "resources.h"
 
 
-void mana_beam_hit_sparks_task(P8Task *a0)
+void mana_beam_hit_sparks_task(P8Task *task)
 {
     Vec4 v00;
     Vec4 v10;
     Vec4 v20;
     Vec4 v30;
-    ManaBeamHitEmitter *p = (ManaBeamHitEmitter *)a0->arg.work;
+    ManaBeamHitEmitter *p = (ManaBeamHitEmitter *)task->arg.work;
     ShapeParticle *s0;
 
     p->framesLeft--;
     if (p->framesLeft <= 0) {
-        effect_task_free(a0);
+        effect_task_free(task);
         return;
     }
 

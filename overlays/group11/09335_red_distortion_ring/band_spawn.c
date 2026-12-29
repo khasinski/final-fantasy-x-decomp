@@ -5,12 +5,12 @@
 #include "shared/battle/resident_api.h"
 #include "ffx/oef2.h"
 
-ScriptSub *opus_no_get(void *a0, void *a1, s16 a2);
-MdcHdr *opps_mdc_init(void *a0, void *a1, void *a2, void *a3, s32 a4);
-void opps_mdc_point4_init(void *a0, void *a1, void *a2, void *a3, void *a4);
-void *opus_local_get(void *a0, void *a1);
-void opus_rt_m_chara(void *dst, s32 a1, float f0, void *a2, void *a3, s32 a4);
-s32 opus_md_draw_band_nofog(void *a0, void *a1, void *a2, void *a3);
+ScriptSub *opus_no_get(void *pool, void *sub, s16 id);
+MdcHdr *opps_mdc_init(void *req, void *thread, void *pool, void *sub, s32 index);
+void opps_mdc_point4_init(void *req, void *thread, void *pool, void *sub, void *args);
+void *opus_local_get(void *thread, void *sub);
+void opus_rt_m_chara(void *thread, s32 chr, float scale, void *angles, void *position, s32 inBattle);
+s32 opus_md_draw_band_nofog(void *packet, void *req, void *sub, void *obj);
 struct T6_BlkPool;
 ScriptSub *opus_osu_set(struct T6_BlkPool *p, void *arg, void *w, int key);
 void op_apply_m_w1(void *dst, void *a, void *b);

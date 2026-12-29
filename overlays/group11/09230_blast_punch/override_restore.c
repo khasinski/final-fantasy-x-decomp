@@ -9,8 +9,8 @@ static __inline__ struct Chr *set_model_alpha_ret(struct Chr *chr, s32 i, float 
     return chr;
 }
 
-void EgoOvrMat_cleanup(EgoOvrMat **a0)
+void EgoOvrMat_cleanup(EgoOvrMat **msg)
 {
-    EgoOvrMat *v0 = *a0;
-    set_model_alpha_ret((struct Chr *)v0->chr, v0->modelPart, 1.0f);
+    EgoOvrMat *override = *msg;
+    set_model_alpha_ret((struct Chr *)override->chr, override->modelPart, 1.0f);
 }

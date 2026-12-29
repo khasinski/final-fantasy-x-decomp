@@ -7,10 +7,10 @@ extern int g_ready_sent;
 extern u8 g_res_data[];
 
 
-int sink_death_init(int arg0)
+int sink_death_init(int effect_id)
 {
-    g_effect_id = arg0;
-    effect_targets_init_battle(arg0);
+    g_effect_id = effect_id;
+    effect_targets_init_battle(effect_id);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

@@ -3,7 +3,7 @@
 #include "shared/script/opus/lists_draw.h"
 
 struct OpD07A0Out;
-extern void op_oef2_tex0_get(void *a0, s16 id, struct OpD07A0Out *out);
+extern void op_oef2_tex0_get(void *resource, s16 id, struct OpD07A0Out *out);
 extern void op_unit_m_scale(void *dst, float scale);
 extern void sceVu0ViewScreenMatrix(void *m40, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
 extern void opus_ring_wave_draw(void *obj, ScriptSub *sub, ScriptSub *other, void *buf, s16 *pc, ScriptThread *th, void *local, void *m40);

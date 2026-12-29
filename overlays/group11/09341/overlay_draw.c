@@ -70,10 +70,10 @@ typedef struct {
     float light_dir[3][4];
     Vec color;
     Vec scale;
-    EgoChrOvr *arg1;
-    EgoChrOvr *arg2;
-    EgoChrOvr *arg3;
-    EgoChrOvr *arg4;
+    EgoChrOvr *expiredDetach;
+    EgoChrOvr *expiredCleanup;
+    EgoChrOvr *clearedDetach;
+    EgoChrOvr *clearedCleanup;
 } DrawFrame;
 
 extern s8 g_KeMdlClutBlockOfs[];
@@ -152,10 +152,10 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
     node = (EgoChrOvr *)visitor->cur;
     if (g_update_paused == 0) {
         if (--node->countdown == -1) {
-            frame.arg1 = node;
-            EgoNode_detach(&frame.arg1);
-            frame.arg2 = node;
-            EgoChrOvr_cleanup(&frame.arg2);
+            frame.expiredDetach = node;
+            EgoNode_detach(&frame.expiredDetach);
+            frame.expiredCleanup = node;
+            EgoChrOvr_cleanup(&frame.expiredCleanup);
             return;
         }
         if (node->flags & EGO_CHR_OVR_FOG_MOVES) {
@@ -215,10 +215,10 @@ void EgoChrOvr_visit(EgoShortVisit *visitor)
         FlushCache(0);
         sceGsExecLoadImage(node->loadImage, node->clutData);
         if (zero_cnt >= 256) {
-            frame.arg3 = node;
-            EgoNode_detach(&frame.arg3);
-            frame.arg4 = node;
-            EgoChrOvr_cleanup(&frame.arg4);
+            frame.clearedDetach = node;
+            EgoNode_detach(&frame.clearedDetach);
+            frame.clearedCleanup = node;
+            EgoChrOvr_cleanup(&frame.clearedCleanup);
             return;
         }
     }

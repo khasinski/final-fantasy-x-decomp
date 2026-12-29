@@ -53,14 +53,14 @@ static __inline__ void init_resources(int id, u8 **block1, u8 **block2,
     g_effect_oef2 = &g_effect_oef2_data;
 }
 
-int doom_effect_setup(int a0)
+int doom_effect_setup(int effect_id)
 {
     float mat[4][4];
     int sp40;
     int sp44;
     u8 *p;
 
-    init_resources(a0, &g_ppp_packet_buf, &g_model_draw_work_buf, &g_reaper_mdc_buf, &g_effect_id);
+    init_resources(effect_id, &g_ppp_packet_buf, &g_model_draw_work_buf, &g_reaper_mdc_buf, &g_effect_id);
     op_oef2_set2(g_effect_oef2);
     op_oef2_tex_clut_cue_multi(g_effect_oef2, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(g_effect_oef2, 0, 1000, 0x2000);

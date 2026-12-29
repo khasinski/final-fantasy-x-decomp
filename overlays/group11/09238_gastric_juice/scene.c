@@ -18,7 +18,7 @@ extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
 void rcefGetChrPosOpt(int chr_id, int idx, float *out);
-void rcefChrNew(void *obj, int a1, int a2, int a3);
+void rcefChrNew(void *obj, int id, int mode, int skipHidden);
 void rcefChrDraw(void *obj);
 
 void gastric_juice_seq_windup_delay(W3Task *t);

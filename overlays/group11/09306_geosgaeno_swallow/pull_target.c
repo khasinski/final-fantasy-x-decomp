@@ -31,8 +31,8 @@ extern EgoVec g_target_scale;
 extern EgoMoveVec g_target_move_pos;
 extern EgoStdMat g_target_mat;
 
-extern void MsSetBindToElem(s32 a0, s32 a1, s32 a2);
-extern void MsEffectSetSpeed(s32 a0, s32 a1);
+extern void MsSetBindToElem(s32 id, s32 target_id, s32 elem);
+extern void MsEffectSetSpeed(s32 id, s32 speed);
 
 extern void EgoTgts_cleanup_simple(void *msg);
 extern void EgoTgts_detach_all(void *msg);
@@ -93,9 +93,9 @@ static __inline__ void call_tgts_cleanup_simple(EgoTgts *tgts)
     EgoTgts_cleanup_simple(&m);
 }
 
-void ego_swallow_pull_task(EgoTaskCall *a0)
+void ego_swallow_pull_task(EgoTaskCall *call)
 {
-    SwallowPullWork *fp = a0->context;
+    SwallowPullWork *fp = call->context;
     EgoChr *tgt = &g_target_group.slots[0].character;
 
     switch (fp->state) {
@@ -214,7 +214,7 @@ void ego_swallow_pull_task(EgoTaskCall *a0)
         MsSetBindToElem(g_target_ids, g_caster_id, 15);
         call_tgts_detach_all(&g_target_group);
         call_tgts_cleanup_simple(&g_target_group);
-        ego_task_unlink(a0->task);
+        ego_task_unlink(call->task);
         break;
     }
 

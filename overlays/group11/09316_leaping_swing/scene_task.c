@@ -74,9 +74,9 @@ static __inline__ void call_chr_pos2_visit(EgoChrPos2Local *obj, u8 mark)
     EgoChrPos2_visit_thunk(&m);
 }
 
-void leaping_swing_scene_task(EgoTaskCall *arg0)
+void leaping_swing_scene_task(EgoTaskCall *call)
 {
-    LeapingSwingScene *st = arg0->context;
+    LeapingSwingScene *st = call->context;
     EgoChrs *chrs = &g_battle_chrs;
 
 again:
@@ -215,7 +215,7 @@ again:
             EgoChrDrawLocal *detach = &g_chr_draw;
             EgoChrDraw_mark_done(&detach);
             MsEffectEndMotion(g_caster_id, 0);
-            ego_task_unlink(arg0->task);
+            ego_task_unlink(call->task);
         }
         break;
     }

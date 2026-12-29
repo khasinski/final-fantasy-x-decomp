@@ -28,7 +28,7 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 s32 Ch_EffectGetEffectLevel(Chr *chr);
-void Ch_EffectSetEffectLevel(Chr *a0, s32 a1);
+void Ch_EffectSetEffectLevel(Chr *chr, s32 level);
 
 
 typedef struct {
@@ -49,9 +49,9 @@ static __inline__ void call_get_center_pos(EgoChr *chr, EgoFloat4 *dst)
     EgoChr_get_center_pos_thunk(&m);
 }
 
-void ego_death_scene_task(EgoTaskCall *a0)
+void ego_death_scene_task(EgoTaskCall *call)
 {
-    EgoDeathScene *st = a0->context;
+    EgoDeathScene *st = call->context;
 
     switch (st->state) {
     case 0:
@@ -145,7 +145,7 @@ void ego_death_scene_task(EgoTaskCall *a0)
     case 10000:
         ego_chr_detach(&g_caster_ego_chr);
         ego_chr_restore(&g_caster_ego_chr);
-        ego_task_unlink(a0->task);
+        ego_task_unlink(call->task);
         break;
     }
 

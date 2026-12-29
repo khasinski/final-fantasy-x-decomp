@@ -6,9 +6,9 @@ extern s32 g_effect_id;
 extern s32 g_ready_sent;
 
 
-s32 ifrit_summon_init(s32 a0) {
-    g_effect_id = a0;
-    effect_targets_init_battle(a0);
+s32 ifrit_summon_init(s32 effect_id) {
+    g_effect_id = effect_id;
+    effect_targets_init_battle(effect_id);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

@@ -28,7 +28,7 @@ extern void *g_particle_heap_buf;
 
 extern void orb_death_spin_scale_task_thunk(P8Task *);
 extern void orb_death_main_task(P8Task *);
-extern void orb_death_mesh_draw_cb(void *arg0, void *arg1);
+extern void orb_death_mesh_draw_cb(void *first, void *second);
 
 int orb_death_scene_init(void)
 {
@@ -66,8 +66,8 @@ int orb_death_scene_init(void)
     particle_mgr_start(mgr, ctx, 1, 0.7f, 0xF0, 0, 0);
     d0 = ctx->trans.f;
     {
-        float *a1 = d0;
-        effect_target_get_pos(-1, a1, 0);
+        float *position = d0;
+        effect_target_get_pos(-1, position, 0);
     }
     ctx->rot.v.y = effect_target_get_yaw(-1);
     MMI_COPY_VEC_A3(d0, &vec);

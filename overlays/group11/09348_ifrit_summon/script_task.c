@@ -11,7 +11,7 @@ extern P8Motion g_caster_motion_seq;
 
 extern void effect_camera_free_thunk(void);
 
-void ifrit_summon_script_task(P8Task *a0) {
+void ifrit_summon_script_task(P8Task *task) {
     PartScene9348 *s = g_scene_work;
     s32 r;
 
@@ -24,6 +24,6 @@ void ifrit_summon_script_task(P8Task *a0) {
     } else {
         s->finished = 1;
         effect_camera_free_thunk();
-        effect_task_free(a0);
+        effect_task_free(task);
     }
 }

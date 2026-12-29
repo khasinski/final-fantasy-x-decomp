@@ -23,7 +23,7 @@ extern u8 g_effect_oef2_data[];
 extern u8 g_work_mem[];
 
 
-void gnaw_main_task(P8Task *a0);
+void gnaw_main_task(P8Task *task);
 #ifdef FFX_EFFECT_JP
 static void gnaw_return(P8CharacterPath *path);
 #endif
@@ -82,7 +82,7 @@ int gnaw_scene_init(void)
     return 0;
 }
 
-void gnaw_main_task(P8Task *a0)
+void gnaw_main_task(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_caster_motion_seq);
     if (particle_mgr_update(&g_particle_mgr, g_ppp_packet_buf) == 1 && r == 1 &&
@@ -91,8 +91,8 @@ void gnaw_main_task(P8Task *a0)
         && (g_caster_path[1].flags & P8_PATH_COMPLETE)
 #endif
     ) {
-        a0->arg.value = 3;
-        a0->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 

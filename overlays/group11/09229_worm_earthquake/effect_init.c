@@ -1,14 +1,14 @@
 #include "scene.h"
 
-s32 earthquake_init(s32 arg0) {
+s32 earthquake_init(s32 effect_id) {
     Mat4 m00;
     SceneVector v40;
     SceneVector v50;
     u8 *targets;
     s32 i;
 
-    g_effect_id = arg0;
-    g_caster_id = MsGetEff2Chr(arg0);
+    g_effect_id = effect_id;
+    g_caster_id = MsGetEff2Chr(effect_id);
     targets = MsGetTargetList(g_effect_id, &g_target_count);
     g_caster_chr = MsGetChrHandle(g_caster_id);
     g_caster_yaw16 = (s32)((Ch_GetDir(g_caster_chr) * 32768.0f) / 3.14159274f);

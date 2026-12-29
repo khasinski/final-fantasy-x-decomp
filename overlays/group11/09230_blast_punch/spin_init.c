@@ -9,19 +9,19 @@ typedef struct EgoSpinVecInitArg {
 
 extern EgoClass g_ego_spin_vec_class; /* EgoSpinVec */
 
-void EgoSpinVec_init(EgoSpinVecInitArg *a0)
+void EgoSpinVec_init(EgoSpinVecInitArg *args)
 {
-    EgoSpinVec *n = a0->node;
+    EgoSpinVec *spinVec = args->node;
 
-    EgoLinkChild(&n->base.node, a0->parent);
-    a0->node->base.node.klass = &g_ego_spin_vec_class;
-    n->acceleration.z = 0;
-    n->acceleration.y = 0;
-    n->acceleration.x = 0;
-    n->velocity.z = 0;
-    n->velocity.y = 0;
-    n->velocity.x = 0;
-    n->base.v.z = 0;
-    n->base.v.y = 0;
-    n->base.v.x = 0;
+    EgoLinkChild(&spinVec->base.node, args->parent);
+    args->node->base.node.klass = &g_ego_spin_vec_class;
+    spinVec->acceleration.z = 0;
+    spinVec->acceleration.y = 0;
+    spinVec->acceleration.x = 0;
+    spinVec->velocity.z = 0;
+    spinVec->velocity.y = 0;
+    spinVec->velocity.x = 0;
+    spinVec->base.v.z = 0;
+    spinVec->base.v.y = 0;
+    spinVec->base.v.x = 0;
 }

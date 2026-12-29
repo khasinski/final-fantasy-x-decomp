@@ -38,7 +38,7 @@ void mana_beam_apply_hit(EffectScript *s2)
     effect_task_enqueue(n);
 }
 
-void mana_beam_face_target(EffectScript *a0)
+void mana_beam_face_target(EffectScript *script)
 {
-    effect_caster_face_target(a0->reg[0].number, a0->reg[1].number, a0->reg[2].number);
+    effect_caster_face_target(script->reg[0].number, script->reg[1].number, script->reg[2].number);
 }

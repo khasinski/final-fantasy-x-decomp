@@ -4,19 +4,19 @@
 extern char g_regurgitate_init_msg[];
 #endif
 
-s32 regurgitate_init(s32 arg0) {
+s32 regurgitate_init(s32 effect_id) {
     Mat4 m00;
     SceneVector v40;
     Vec4 v50 __attribute__((aligned(16)));
     Vec4 v60 __attribute__((aligned(16)));
     s32 sp70;
 
-    g_effect_id = arg0;
+    g_effect_id = effect_id;
 #ifdef FFX_EFFECT_JP
     printf(g_regurgitate_init_msg);
     g_caster_id = MsGetEff2Chr(g_effect_id);
 #else
-    g_caster_id = MsGetEff2Chr(arg0);
+    g_caster_id = MsGetEff2Chr(effect_id);
 #endif
     g_target_id = MsGetTargetList(g_effect_id, &sp70)[0];
     g_caster_chr = MsGetChrHandle(g_caster_id);

@@ -10,7 +10,7 @@ extern u8 g_particle_heap_mgr[0x38];
 extern u8 g_effect_oef2_packet[];
 extern s32 g_RcefMainCaster;
 
-void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
+void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int tableIndex, int particleIndex);
 
 void bad_breath_seq_init_stream2_wait_cue(W3Task *t);
 void rcef_seq_end_caster_motion0_finish(W3Task *t);
