@@ -54,7 +54,6 @@ enum {
 
 /* The map test writes its draw packet above the relocatable model copies. */
 enum {
-    OP_MAP_TEST_MODEL = 0x06800000,
     OP_MAP_TEST_PACKET = 0x01F00000,
     OP_ENCOUNTER_WORK = 0x01F80000,
     OP_MIMIC_BUFFER = 0x01E80000
@@ -1288,7 +1287,7 @@ u16 *opu_mdmap(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & OPUS_MODE_MASK) {
     case 0:
-        yiDObjToOMD(OP_MAP_TEST_MODEL, 0);
+        yiDObjToOMD(OP_DEV_MODEL_BASE, 0);
         pc += 1;
         break;
     case 0x1000:
@@ -1297,7 +1296,7 @@ u16 *opu_mdmap(ScriptThread *th, u16 *pc)
         op_rt_m(th->modelMatrix, th->modelMatrix, sub->params[0].xyz, sub->pos);
         op_mul_m(th->modelMatrix, opus_local_get(th, sub), th->modelMatrix);
         op_mul_m(th->drawMatrix, th->screenMatrix, th->modelMatrix);
-        op_md_draw_map_test((OmdH *)OP_MAP_TEST_MODEL, th->drawMatrix, (void *)OP_MAP_TEST_PACKET);
+        op_md_draw_map_test((OmdH *)OP_DEV_MODEL_BASE, th->drawMatrix, (void *)OP_MAP_TEST_PACKET);
         break;
     case 0x2000:
         break;
@@ -1343,7 +1342,7 @@ typedef struct EncModelInitCommand {
 typedef struct EncModelDrawCommand {
     s16 opcode, operation;
     s16 slot, lightOffset;
-    s16 arg4;
+    s16 x08; /* counted in the command length, never read here */
 } EncModelDrawCommand;
 
 enum {

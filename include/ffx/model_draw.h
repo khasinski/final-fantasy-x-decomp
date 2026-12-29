@@ -18,7 +18,7 @@ extern ModelClipData g_OpClipBounds;
 
 /* The development unit has 128 MiB. The model tests reuse the normal
  * indexing workspace for PATH3 packets after building the index. */
-#define OP_DEV_NORMAL_INDEX ((MdcNormalIndex *)0x06800000)
+enum { OP_DEV_MODEL_BASE = 0x06800000 }; /* converted map model or normal index */
 #define OP_DEV_MODEL_WORK ((void *)0x06C00000)
 
 /* The model and shape paths count input and emitted primitives separately. */
