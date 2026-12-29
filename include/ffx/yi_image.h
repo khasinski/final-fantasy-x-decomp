@@ -215,7 +215,7 @@ int rcdtTm2LoadEx(Tim2Img *o, char *file, int swizzle);
 void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h);
 typedef struct Tim2Clut16 { u32 c[16]; } Tim2Clut16; /* a 16 colour CLUT */
 /* polygon written into the model by rcbgGuideMakeModelFromId */
-typedef struct GuidePoly { u8 col[3][4]; u16 v[3]; u16 h12; } GuidePoly;
+typedef struct GuidePoly { u8 col[3][4]; u16 v[3]; u16 pad; } GuidePoly;
 extern char g_RcbgGuideSrcFileName[];
 extern char g_RcbgGuideTooManyPolygonsFmt[]; /* "Guide Map Error:ID MAP no POLYGON oosugi desu!! [%d MAX:%d]" */
 void rcbgModelCreateOnePrimH(S2Vt *m, int type, int n, int nvtx, int normals);
@@ -284,8 +284,6 @@ void pppFpIDonAll(void);
 void pppFpFreeAll(void);
 void pppFpGrpForceOff(u16 id);
 /* debug dumps of c_18EF98 (printf stub rcPrint) */
-typedef struct RsdPoly { s32 type; s32 v[4]; u8 pad14[0x10]; s32 w24; u8 pad28[0x38]; } RsdPoly; /* 0x60 bytes */
-typedef struct Rsd { s32 nvert; float (*vert)[4]; s32 nnorm; float (*norm)[4]; s32 npoly; RsdPoly *poly; } Rsd;
 typedef struct OmdPrimSize { u8 size[8]; } OmdPrimSize;   /* byte stride for each primitive type */
 typedef struct OmdPrimName { char *name[8]; } OmdPrimName; /* "OMD_G3", "OMD_G3L", ... */
 extern OmdPrimSize g_RcbgOmdPrimSizes;

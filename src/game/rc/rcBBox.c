@@ -169,23 +169,23 @@ void rcDumpTex0(u64 tex0) {
                   (int)(tex0 >> 56 & 0x1F), (int)(tex0 >> 61 & 7));
 }
 
-void rcdtRsdDump(Rsd *rsd) {
+void rcdtRsdDump(RsdData *rsd) {
     int i;
-    RsdPoly *p;
+    RsdPrim *p;
 
     rcPrint(g_RcdtRsdDumpBeginMsg);
-    rcPrint(g_RcdtRsdDumpVertexCountFmt, rsd->nvert);
-    for (i = 0; i < rsd->nvert; i++) {
-        rcPrint(g_RcdtRsdDumpVectorFmt, i, rsd->vert[i][0], rsd->vert[i][1], rsd->vert[i][2]);
+    rcPrint(g_RcdtRsdDumpVertexCountFmt, rsd->nvtx);
+    for (i = 0; i < rsd->nvtx; i++) {
+        rcPrint(g_RcdtRsdDumpVectorFmt, i, rsd->vtx[i].x, rsd->vtx[i].y, rsd->vtx[i].z);
     }
-    rcPrint(g_RcdtRsdDumpNormalCountFmt, rsd->nnorm);
-    for (i = 0; i < rsd->nnorm; i++) {
-        rcPrint(g_RcdtRsdDumpVectorFmt, i, rsd->norm[i][0], rsd->norm[i][1], rsd->norm[i][2]);
+    rcPrint(g_RcdtRsdDumpNormalCountFmt, rsd->nnrm);
+    for (i = 0; i < rsd->nnrm; i++) {
+        rcPrint(g_RcdtRsdDumpVectorFmt, i, rsd->nrm[i].x, rsd->nrm[i].y, rsd->nrm[i].z);
     }
-    rcPrint(g_RcdtRsdDumpPolygonCountFmt, rsd->npoly);
-    p = rsd->poly;
-    for (i = 0; i < rsd->npoly; i++, p++) {
-        rcPrint(g_RcdtRsdDumpPolygonFmt, i, p->type, p->v[0], p->v[1], p->v[2], p->v[3], p->w24);
+    rcPrint(g_RcdtRsdDumpPolygonCountFmt, rsd->nprim);
+    p = rsd->prim;
+    for (i = 0; i < rsd->nprim; i++, p++) {
+        rcPrint(g_RcdtRsdDumpPolygonFmt, i, p->flags, p->vtx[0], p->vtx[1], p->vtx[2], p->vtx[3], p->tex);
     }
     rcPrint(g_RcdtRsdDumpEndMsg);
 }

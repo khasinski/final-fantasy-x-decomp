@@ -32,7 +32,7 @@ void rcbgModelCreateOnePrimH(S2Vt *model, int type, int count, int vertices, int
     desc.num_nrm = normals;
     part.count = count;
     desc.parts = &part;
-    part.flags = 0;
+    part.textureNo = 0;
     rcbgModelCreate(model, &desc);
 }
 
@@ -398,7 +398,7 @@ void rcbgGuideMakeModelFromId(struct RcbgGuide *g) {
                 q->v[0] = tri[j].v[0];
                 q->v[1] = tri[j].v[1];
                 q->v[2] = tri[j].v[2];
-                q->h12 = 0;
+                q->pad = 0;
                 q++;
             }
         }

@@ -105,7 +105,7 @@ extern void rcbgTrxAllocEntries(void *o, short a, short b, short c, int d);
 typedef struct RcModelPartDesc {
     s32 type;
     s32 count;
-    s32 flags;
+    s32 textureNo;
 } RcModelPartDesc;
 
 typedef struct RcModelDesc {
@@ -115,30 +115,30 @@ typedef struct RcModelDesc {
     s32 num_nrm;
 } RcModelDesc;
 
+/* The head of an OmdH without its first group; the drawing functions take it as an OmdH. */
 typedef struct RcModelHdr {
-    s32 w00;
+    s32 flags; /* OMD_TEXTURE_REPEAT etc. */
     s32 partsOffset;
     s32 verticesOffset;
     s32 normalsOffset;
     s16 primitiveCount;
     s16 vertexCount;
     s16 normalCount;
-    u8 b16;
-    u8 b17;
-    s16 h18;
-    s16 h1A;
-    s32 w1C;
+    u8 alphaMode;
+    u8 alphaFix;
+    s16 reserved[2];
+    s32 vertexNormalsOffset; /* OmdH.vna */
 } RcModelHdr;
 
+/* The layout of OmdPrimH. */
 typedef struct RcModelPartHdr {
-    s8 b00;
+    s8 flag; /* OMD_PRIM_END: end of the list */
     s8 type;
     s16 count;
-    u8 flags;
-    u8 b05;
-    u8 b06;
-    u8 b07;
-    u64 d08;
+    u8 textureNo;
+    u8 textureX;
+    u8 reserved[2];
+    u64 tex0;
 } RcModelPartHdr;
 
 typedef struct RcQuad {
@@ -234,10 +234,6 @@ extern void MsBtlReadPlayerProcess(int id, int v);
 extern void MsBtlReadMonsterProcess(int id, int v);
 extern void *MsBtlWeaponRegist(int chr_id, int readPending, int slot);
 
-/* View of the texture swap groups in YiRenderWork (texSwapCount and grp). */
-typedef struct { int a, b, c, d, e, f, g; } S2ClrIn;
-typedef struct { int w00, w04, w08, w0C, w10, w14, w18, w1C; S2ClrIn in[64]; } S2ClrEnt;
-typedef struct S2ClrBig { char pad[0xA0108]; int count; S2ClrEnt e[64]; } S2ClrBig;
 
 
 void AtelExecReturn2(int id, int b, int c);

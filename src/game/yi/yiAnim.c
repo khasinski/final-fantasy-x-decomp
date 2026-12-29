@@ -140,23 +140,23 @@ int yiAnimInfo_init(YiAnimInfo *info) {
     NO_RESULT;
 }
 
-int yiTexSwap_init(S2ClrBig *p) {
+int yiTexSwap_init(YiRenderWork *s) {
     int i, j;
-    p->count = 0;
+    s->texSwapCount = 0;
     for (i = 0; i < 64; i++) {
-        p->e[i].w00 = 0;
-        p->e[i].w04 = 0;
-        p->e[i].w08 = 0;
-        p->e[i].w0C = 0;
-        p->e[i].w10 = 0;
-        p->e[i].w14 = 0;
-        p->e[i].w18 = 0;
-        p->e[i].w1C = 0;
+        s->grp[i].flags = 0;
+        s->grp[i].frame = 0;
+        s->grp[i].animCount = 0;
+        s->grp[i].anims[0] = 0;
+        s->grp[i].anims[1] = 0;
+        s->grp[i].anims[2] = 0;
+        s->grp[i].anims[3] = 0;
+        s->grp[i].frameCount = 0;
         for (j = 0; j < 64; j++) {
-            p->e[i].in[j].a = 0;
-            p->e[i].in[j].b = 0;
-            p->e[i].in[j].c = 0;
-            p->e[i].in[j].d = 0;
+            s->grp[i].frames[j].w00 = 0;
+            s->grp[i].frames[j].p04 = 0;
+            s->grp[i].frames[j].packet = 0;
+            s->grp[i].frames[j].qwc = 0;
         }
     }
     NO_RESULT;
