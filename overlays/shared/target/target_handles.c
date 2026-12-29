@@ -12,7 +12,7 @@ void *effect_target_get_handle(int idx)
     return (void *)t->handles[t->list[idx]];
 }
 
-void *effect_target_get_weapon_handle(int idx, int a1)
+void *effect_target_get_weapon_handle(int idx, int slot)
 {
-    return MsGetWeaponHandle(effect_target_get_chr_id(idx), a1);
+    return MsGetWeaponHandle(effect_target_get_chr_id(idx), slot);
 }

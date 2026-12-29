@@ -7,9 +7,9 @@ extern int g_ready_sent;
 extern unsigned char g_ovl_res[];
 
 
-int effect_ovl_init_no_targets(int arg)
+int effect_ovl_init_no_targets(int effectId)
 {
-    g_effect_id = arg;
+    g_effect_id = effectId;
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

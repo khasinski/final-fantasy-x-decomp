@@ -4,15 +4,15 @@
 
 extern void effect_target_shade_pulse_task(P8Task *);
 
-void effect_target_shade_pulse_start(TargetShadePulse *f)
+void effect_target_shade_pulse_start(TargetShadePulse *pulse)
 {
     P8Task *t;
 
-    f->flags = 0;
-    f->endR = 1.0f;
-    f->endG = 1.0f;
-    f->endB = 1.0f;
+    pulse->flags = 0;
+    pulse->endR = 1.0f;
+    pulse->endG = 1.0f;
+    pulse->endB = 1.0f;
     t = effect_task_alloc(effect_target_shade_pulse_task);
-    t->arg.work = f;
+    t->arg.work = pulse;
     effect_task_enqueue(t);
 }

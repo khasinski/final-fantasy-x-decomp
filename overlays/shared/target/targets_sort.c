@@ -2,9 +2,9 @@
 
 /* F3 TU rank 77. */
 
-void effect_targets_sort_list(int arg, int a1)
+void effect_targets_sort_list(int effectId, int mode)
 {
-    effect_targets_fill_damage_info(arg, &g_targets, MsGetTargetSortList(arg, &g_targets.count, a1));
+    effect_targets_fill_damage_info(effectId, &g_targets, MsGetTargetSortList(effectId, &g_targets.count, mode));
 }
 
 int effect_target_get_chr_id(int idx)

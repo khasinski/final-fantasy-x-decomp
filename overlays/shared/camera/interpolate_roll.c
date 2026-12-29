@@ -7,11 +7,11 @@
 
 float angle_table_sample_smooth(float x, float *tbl, int n, int stride);
 
-void effect_camera_roll_step_lerp(EffectRamp *r, float *out)
+void effect_camera_roll_step_lerp(EffectRamp *ramp, float *out)
 {
-    if (--r->left != 0) {
-        float t = (float)r->left / (float)r->len;
-        float v = r->a * (1.0f - t) + r->b * t;
+    if (--ramp->left != 0) {
+        float t = (float)ramp->left / (float)ramp->len;
+        float v = ramp->a * (1.0f - t) + ramp->b * t;
 
         if (v > PI) {
             v -= TWO_PI;
@@ -20,21 +20,21 @@ void effect_camera_roll_step_lerp(EffectRamp *r, float *out)
         }
         *out = v;
     } else {
-        *out = r->end;
-        r->type = 0;
+        *out = ramp->end;
+        ramp->type = 0;
     }
 }
 
-void effect_camera_roll_step_table(EffectRamp *r, float *out)
+void effect_camera_roll_step_table(EffectRamp *ramp, float *out)
 {
-    float *tbl = r->table;
+    float *tbl = ramp->table;
 
-    if (--r->left != 0) {
-        r->a += r->b;
-        *out = angle_table_sample_smooth(r->a, tbl, r->len, 1);
+    if (--ramp->left != 0) {
+        ramp->a += ramp->b;
+        *out = angle_table_sample_smooth(ramp->a, tbl, ramp->len, 1);
     } else {
-        r->type = 0;
-        tbl += r->len - 1;
+        ramp->type = 0;
+        tbl += ramp->len - 1;
         *out = *tbl;
     }
 }

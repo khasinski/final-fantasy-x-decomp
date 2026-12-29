@@ -15,11 +15,11 @@ void effect_camera_stop_tracks(EffectCamera *s);
 void effect_camera_update(EffectCamera *s);
 void effect_camera_update_all_cb(P8Task *task);
 
-void effect_camera_init(s32 a0)
+void effect_camera_init(s32 startUpdateTask)
 {
     s32 i;
-    EffectCamera *s;
-    P8Task *node;
+    EffectCamera *camera;
+    P8Task *task;
 
     g_effect_camera_id = MsEffectCameraGet(0, 0, 7);
     MsCameraResetMove(g_effect_camera_id, 0);
@@ -29,36 +29,36 @@ void effect_camera_init(s32 a0)
         effect_pause_special_camera();
     }
 
-    s = g_effect_cameras;
-    for (i = 0; i < 3; i++, s++) {
-        s->shakeMode = 0;
-        s->unk145 = 0;
-        s->useTransform = 0;
-        s->active = 0;
-        s->position.w = 1.0f;
-        s->target.w = 1.0f;
-        effect_camera_stop_tracks(s);
-        s->unk40 = 0;
-        s->unk44 = 0;
-        s->roll = 0;
-        s->position.x = 0;
-        s->position.y = 0;
-        s->position.z = 0;
-        s->target.x = 0;
-        s->target.y = 0;
-        s->target.z = 0;
-        s->screenDepth = 1024.0f;
+    camera = g_effect_cameras;
+    for (i = 0; i < 3; i++, camera++) {
+        camera->shakeMode = 0;
+        camera->unk145 = 0;
+        camera->useTransform = 0;
+        camera->active = 0;
+        camera->position.w = 1.0f;
+        camera->target.w = 1.0f;
+        effect_camera_stop_tracks(camera);
+        camera->unk40 = 0;
+        camera->unk44 = 0;
+        camera->roll = 0;
+        camera->position.x = 0;
+        camera->position.y = 0;
+        camera->position.z = 0;
+        camera->target.x = 0;
+        camera->target.y = 0;
+        camera->target.z = 0;
+        camera->screenDepth = 1024.0f;
     }
 
     g_active_camera_index = 0;
-    if (a0 == 1) {
-        node = effect_task_alloc(effect_camera_update_all_cb);
-        node->group = a0;
-        effect_task_enqueue(node);
+    if (startUpdateTask == 1) {
+        task = effect_task_alloc(effect_camera_update_all_cb);
+        task->group = startUpdateTask;
+        effect_task_enqueue(task);
     } else {
-        node = 0;
+        task = 0;
     }
-    g_camera_update_task = node;
+    g_camera_update_task = task;
 }
 
 void effect_camera_free(void)

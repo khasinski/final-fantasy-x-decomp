@@ -4,13 +4,13 @@
 
 void effect_camera_depth_step_table(EffectRamp *r, float *out);
 
-void effect_camera_depth_step(EffectRamp *r, float *out)
+void effect_camera_depth_step(EffectRamp *ramp, float *out)
 {
-    switch (r->type) {
+    switch (ramp->type) {
     case 0:
         break;
     case 1:
-        effect_camera_depth_step_table(r, out);
+        effect_camera_depth_step_table(ramp, out);
         break;
     }
 }

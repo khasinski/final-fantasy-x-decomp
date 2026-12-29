@@ -51,7 +51,7 @@ void TT_RING_STUB_5(void)
 }
 #endif
 
-void TT_RING_FN_INIT(TtRing *r, TtEnt *tbl, int n)
+void TT_RING_FN_INIT(TtRing *ring, TtEnt *tbl, int n)
 {
     int i;
 
@@ -61,21 +61,21 @@ void TT_RING_FN_INIT(TtRing *r, TtEnt *tbl, int n)
         TT_RING_FN_ERR(TT_RING_STR_INIT);
     }
 #endif
-    memset(r, 0, sizeof(*r));
-    r->entries = tbl;
-    r->count = n;
-    r->active = n;
+    memset(ring, 0, sizeof(*ring));
+    ring->entries = tbl;
+    ring->count = n;
+    ring->active = n;
     for (i = 0; i < n; i++) {
-        r->slot[i].enabled = 1;
+        ring->slot[i].enabled = 1;
     }
 }
 
-int TT_RING_FN_UPDATE(TtRing *r)
+int TT_RING_FN_UPDATE(TtRing *ring)
 {
 #include "timed_effect_update.inc"
 }
 
-int TT_RING_FN_END(TtRing *r)
+int TT_RING_FN_END(TtRing *ring)
 {
     int i;
     TtEnt *e;
@@ -84,22 +84,22 @@ int TT_RING_FN_END(TtRing *r)
 #ifdef TT_RING_LOG_END
     TT_RING_FN_LOG(TT_RING_STR_END);
 #endif
-    if (r->active == 0) {
+    if (ring->active == 0) {
         return 0;
     }
-    sl = r->slot;
-    e = r->entries;
-    for (i = 0; i < r->count; i++, sl++, e++) {
+    sl = ring->slot;
+    e = ring->entries;
+    for (i = 0; i < ring->count; i++, sl++, e++) {
         if (sl->enabled != 0) {
             if (e->on_end != 0) {
                 e->on_end(e->arg);
             }
             sl->enabled = 0;
-            r->active = r->active - 1;
+            ring->active = ring->active - 1;
         }
     }
 #ifdef TT_RING_FN_ERR
-    if (r->active != 0) {
+    if (ring->active != 0) {
         TT_RING_FN_ERR(TT_RING_STR_END);
     }
 #endif

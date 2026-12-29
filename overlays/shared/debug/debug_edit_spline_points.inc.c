@@ -1,5 +1,5 @@
 /* One function shared by containers 09418, 09525: the includer defines SHARED_POINT_MESSAGE, SHARED_SPLINE_PACKET and SHARED_SPLINE_POINT_INDEX and declares the types and externs. */
-void debug_spline_editor_update(float *a0, u_long128 *pts, int n)
+void debug_spline_editor_update(float *table, u_long128 *pts, int n)
 {
     float mtx[16];
     u_long128 *cur = &pts[SHARED_SPLINE_POINT_INDEX];
@@ -28,9 +28,9 @@ void debug_spline_editor_update(float *a0, u_long128 *pts, int n)
         }
         *cur = g_debug_cursor_pos;
         printf(SHARED_POINT_MESSAGE, ((float *)cur)[0], ((float *)cur)[1], ((float *)cur)[2]);
-        op_spline_xyz_table(a0, (float *)pts, n);
+        op_spline_xyz_table(table, (float *)pts, n);
     }
     debug_draw_axis_cross();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
-    op_spline_draw_path3(pts, a0, n, mtx, SHARED_SPLINE_PACKET);
+    op_spline_draw_path3(pts, table, n, mtx, SHARED_SPLINE_PACKET);
 }

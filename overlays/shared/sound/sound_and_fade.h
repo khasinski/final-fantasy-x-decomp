@@ -5,9 +5,9 @@
 
 typedef struct {
     int type;
-    int arg1;
-    s16 arg2;
-    s16 arg3;
+    int value;           /* sound index; frames for a wait */
+    s16 pan;
+    s16 volumeScale;
 } P8SeqCmd;
 
 typedef struct {

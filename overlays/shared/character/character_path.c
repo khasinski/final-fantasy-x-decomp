@@ -6,96 +6,96 @@
 extern int MsSetChrPos(int, P8Point *);
 
 
-void effect_chr_path_task(P8Task *a0);
+void effect_chr_path_task(P8Task *task);
 
-void effect_chr_path_start(void *pathArg, int a1, void *destArg, float f12, float f13, float f14, int a3)
+void effect_chr_path_start(void *pathArg, int idx, void *destArg, float fraction1, float fraction2, float fraction3, int frames)
 {
-    P8CharacterPath *a0 = pathArg;
-    P8Point *a2 = destArg;
-    P8Point v00;
-    P8Point v10;
+    P8CharacterPath *path = pathArg;
+    P8Point *destination = destArg;
+    P8Point position;
+    P8Point offset;
     int id;
     int i;
-    P8Task *t;
+    P8Task *task;
 
-    id = effect_target_get_chr_id(a1);
-    MsGetChrPos(id, (float *)&v00);
-    copy_vec(&a0->origin, &v00);
-    copy_vec(&a0->destination, a2);
-    sceVu0SubVector(&v10, a2, &v00);
+    id = effect_target_get_chr_id(idx);
+    MsGetChrPos(id, (float *)&position);
+    copy_vec(&path->origin, &position);
+    copy_vec(&path->destination, destination);
+    sceVu0SubVector(&offset, destination, &position);
 
     {
         float z = 0.0f;
-        a0->control[0].z = z;
-        a0->control[0].y = z;
-        a0->control[0].x = z;
+        path->control[0].z = z;
+        path->control[0].y = z;
+        path->control[0].x = z;
     }
-    copy_vec(&a0->control[4], &v10);
-    sceVu0ScaleVector(&a0->control[1], &v10, f12);
-    sceVu0ScaleVector(&a0->control[2], &v10, f13);
-    sceVu0ScaleVector(&a0->control[3], &v10, f14);
+    copy_vec(&path->control[4], &offset);
+    sceVu0ScaleVector(&path->control[1], &offset, fraction1);
+    sceVu0ScaleVector(&path->control[2], &offset, fraction2);
+    sceVu0ScaleVector(&path->control[3], &offset, fraction3);
 
     for (i = 4; i >= 0; i--) {
-        a0->control[i].w = 1.0f;
+        path->control[i].w = 1.0f;
     }
 
-    a0->characterId = id;
-    a0->remaining = a3;
-    a0->progress = 0.0f;
-    a0->increment = 1.0f / (float)a3;
-    a0->onStep = 0;
-    a0->onArrival = 0;
-    a0->delay = 0;
-    a0->flags = 0;
+    path->characterId = id;
+    path->remaining = frames;
+    path->progress = 0.0f;
+    path->increment = 1.0f / (float)frames;
+    path->onStep = 0;
+    path->onArrival = 0;
+    path->delay = 0;
+    path->flags = 0;
 
-    t = effect_task_alloc(effect_chr_path_task);
-    t->group = 1;
-    t->arg.work = a0;
-    effect_task_enqueue(t);
+    task = effect_task_alloc(effect_chr_path_task);
+    task->group = 1;
+    task->arg.work = path;
+    effect_task_enqueue(task);
 }
 
-void effect_chr_path_task(P8Task *a0)
+void effect_chr_path_task(P8Task *task)
 {
     P8Point pos;
-    P8CharacterPath *s0 = a0->arg.work;
-    int r;
+    P8CharacterPath *path = task->arg.work;
+    int motionDone;
 
-    if (s0->delay > 0) {
-        if (s0->flags & P8_PATH_RUN_SEQUENCE_DURING_DELAY) {
-            effect_motion_seq_update(&s0->motion);
+    if (path->delay > 0) {
+        if (path->flags & P8_PATH_RUN_SEQUENCE_DURING_DELAY) {
+            effect_motion_seq_update(&path->motion);
         }
-        s0->delay--;
+        path->delay--;
         return;
     }
 
-    if (s0->remaining > 0 && --s0->remaining > 0) {
-        float t = s0->progress + s0->increment;
-        s0->progress = t;
-        pos.x = curve_blend_5pt(s0->control[0].x, s0->control[1].x, s0->control[2].x, s0->control[3].x, s0->control[4].x, t);
-        pos.y = curve_blend_5pt(s0->control[0].y, s0->control[1].y, s0->control[2].y, s0->control[3].y, s0->control[4].y, t);
-        pos.z = curve_blend_5pt(s0->control[0].z, s0->control[1].z, s0->control[2].z, s0->control[3].z, s0->control[4].z, t);
-        sceVu0AddVector(&pos, &s0->origin, &pos);
+    if (path->remaining > 0 && --path->remaining > 0) {
+        float t = path->progress + path->increment;
+        path->progress = t;
+        pos.x = curve_blend_5pt(path->control[0].x, path->control[1].x, path->control[2].x, path->control[3].x, path->control[4].x, t);
+        pos.y = curve_blend_5pt(path->control[0].y, path->control[1].y, path->control[2].y, path->control[3].y, path->control[4].y, t);
+        pos.z = curve_blend_5pt(path->control[0].z, path->control[1].z, path->control[2].z, path->control[3].z, path->control[4].z, t);
+        sceVu0AddVector(&pos, &path->origin, &pos);
     } else {
-        copy_vec(&pos, &s0->destination);
+        copy_vec(&pos, &path->destination);
     }
 
-    MsSetChrPos(s0->characterId, &pos);
+    MsSetChrPos(path->characterId, &pos);
 
-    if (s0->remaining >= 0) {
-        if (s0->onStep != 0) {
-            s0->onStep(s0);
+    if (path->remaining >= 0) {
+        if (path->onStep != 0) {
+            path->onStep(path);
         }
-        if (s0->remaining == 0) {
-            if (s0->onArrival != 0) {
-                s0->onArrival(s0);
+        if (path->remaining == 0) {
+            if (path->onArrival != 0) {
+                path->onArrival(path);
             }
-            s0->remaining--;
+            path->remaining--;
         }
     }
 
-    r = effect_motion_seq_update(&s0->motion);
-    if (s0->remaining <= 0 && r == 1) {
-        s0->flags |= P8_PATH_COMPLETE;
-        effect_task_free(a0);
+    motionDone = effect_motion_seq_update(&path->motion);
+    if (path->remaining <= 0 && motionDone == 1) {
+        path->flags |= P8_PATH_COMPLETE;
+        effect_task_free(task);
     }
 }

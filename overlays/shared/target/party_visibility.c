@@ -63,39 +63,39 @@ void effect_set_party_visible(int visible)
     }
 }
 
-int effect_target_set_model_hide(int idx, int a1, int a2)
+int effect_target_set_model_hide(int idx, int model, int hide)
 {
-    return Ch_ModelSetHide(effect_target_get_handle(idx), a1, a2);
+    return Ch_ModelSetHide(effect_target_get_handle(idx), model, hide);
 }
 
-void effect_target_set_shadow(int idx, int a1)
+void effect_target_set_shadow(int idx, int entry)
 {
-    MsSetChrShadow(effect_target_get_chr_id(idx), a1);
+    MsSetChrShadow(effect_target_get_chr_id(idx), entry);
 }
 
-void effect_target_set_draw_en_effect(int idx, int a1)
+void effect_target_set_draw_en_effect(int idx, int enable)
 {
     void *h = effect_target_get_handle(idx);
 
-    Ch_DrawEnEffect(h, a1);
-    if (a1 == 0) {
+    Ch_DrawEnEffect(h, enable);
+    if (enable == 0) {
         op_et_draw_flags_restore(h);
     } else {
         op_et_draw_flags_save(h);
     }
 }
 
-int effect_target_set_calc_norm(int idx, int a1)
+int effect_target_set_calc_norm(int idx, int enable)
 {
-    return Ch_SetCalcNorm(effect_target_get_handle(idx), a1);
+    return Ch_SetCalcNorm(effect_target_get_handle(idx), enable);
 }
 
-void effect_target_play_foot_se(int idx, int a1)
+void effect_target_play_foot_se(int idx, int on)
 {
-    MsChrSEfoot(effect_target_get_chr_id(idx), a1);
+    MsChrSEfoot(effect_target_get_chr_id(idx), on);
 }
 
-void effect_target_set_weight(int idx, int a1)
+void effect_target_set_weight(int idx, int dir)
 {
-    MsSetBtlChrWeight(effect_target_get_chr_id(idx), a1);
+    MsSetBtlChrWeight(effect_target_get_chr_id(idx), dir);
 }

@@ -55,26 +55,26 @@ void effect_target_set_texture_base(int id, int image, int clut)
     Ch_TextureSetClutBase(chr, -1, clut);
 }
 
-void effect_motion_seq_init(int id, P8Motion *r, const P8MotCmd *cmds)
+void effect_motion_seq_init(int id, P8Motion *motion, const P8MotCmd *cmds)
 {
-    r->cmds = cmds;
-    r->id = id;
-    r->slot = effect_target_get_chr_id(id);
-    r->handle = (sptr)effect_chr_get_handle(r->slot);
-    r->pc = -1;
-    r->done = 0;
-    r->wait = 1;
-    r->timer = 0;
+    motion->cmds = cmds;
+    motion->id = id;
+    motion->slot = effect_target_get_chr_id(id);
+    motion->handle = (sptr)effect_chr_get_handle(motion->slot);
+    motion->pc = -1;
+    motion->done = 0;
+    motion->wait = 1;
+    motion->timer = 0;
     if (g_targets.mode == 0) {
-        r->kind = 0;
+        motion->kind = 0;
     } else {
-        r->kind = 1;
+        motion->kind = 1;
     }
 }
 
-void effect_motion_seq_init_sys(int id, P8Motion *r, const P8MotCmd *cmds)
+void effect_motion_seq_init_sys(int id, P8Motion *motion, const P8MotCmd *cmds)
 {
-    effect_motion_seq_init(-1, r, cmds);
-    r->kind = 2;
-    r->handle = (sptr)effect_target_get_handle(id);
+    effect_motion_seq_init(-1, motion, cmds);
+    motion->kind = 2;
+    motion->handle = (sptr)effect_target_get_handle(id);
 }

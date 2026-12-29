@@ -2,9 +2,9 @@
 #include "shared/battle/effect_api.h"
 /* Shared 09193-family follower task update (272 B, ~35 containers). */
 
-void effect_sound_follower_task(P8Task *t)
+void effect_sound_follower_task(P8Task *task)
 {
-    P8SoundFollower *obj = t->arg.work;
+    P8SoundFollower *obj = task->arg.work;
     float rot[4];
     float pos[4];
 
@@ -28,6 +28,6 @@ void effect_sound_follower_task(P8Task *t)
     }
     if (effect_sound_seq_update(&obj->sound) == 1 && (obj->sound.flags & 0x4000)) {
         obj->flags |= 0x8000;
-        effect_task_free(t);
+        effect_task_free(task);
     }
 }

@@ -35,7 +35,7 @@ void effect_set_map_draw_group2(int on)
     }
 }
 
-void effect_get_fog_params(float *out, void *a1)
+void effect_get_fog_params(float *out, void *color)
 {
     float t[3];
 
@@ -44,7 +44,7 @@ void effect_get_fog_params(float *out, void *a1)
     out[2] = -t[0];
     out[1] = 255.0f - t[2];
     out[0] = -(255.0f / (t[1] - t[0]));
-    yiGetFogColor(a1);
+    yiGetFogColor(color);
 }
 
 void effect_sound_cue_range(void *res, int from, int to)
@@ -52,9 +52,9 @@ void effect_sound_cue_range(void *res, int from, int to)
     op_oef2_sound_cue_multi(res, (u16)from, (u16)to, 1);
 }
 
-void effect_sound_stream_cue(void *res, int idx, int a2)
+void effect_sound_stream_cue(void *res, int idx, int channel)
 {
-    op_oef2_stream_cue(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), a2, 1);
+    op_oef2_stream_cue(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), channel, 1);
 }
 
 int effect_sound_cue_poll(void)
@@ -68,27 +68,27 @@ int effect_sound_cue_poll(void)
     return r;
 }
 
-void effect_se_play(void *res, int idx, int a, int b)
+void effect_se_play(void *res, int idx, int pan, int volumeScale)
 {
-    op_oef2_se_on(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), a, b);
+    op_oef2_se_on(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), pan, volumeScale);
 }
 
-void effect_se_3d_play(void *res, int idx, P8SoundSequence *a, int b)
+void effect_se_3d_play(void *res, int idx, P8SoundSequence *sequence, int volumeScale)
 {
-    op_oef2_se_3d_on(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), a, b);
+    op_oef2_se_3d_on(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), sequence, volumeScale);
 }
 
-int effect_se_3d_move(void *res, int idx, P8SoundSequence *a, int b)
+int effect_se_3d_move(void *res, int idx, P8SoundSequence *sequence, int volumeScale)
 {
-    return op_oef2_se_3d_move(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), a, b) == 0;
+    return op_oef2_se_3d_move(op_oef2_a_get(res, OEF2_TABLE_SOUNDS, idx), sequence, volumeScale) == 0;
 }
 
-void effect_sound_seq_init(P8SoundSequence *g, void *resource, P8SeqCmd *commands)
+void effect_sound_seq_init(P8SoundSequence *sequence, void *resource, P8SeqCmd *commands)
 {
-    effect_list_init(&g->list);
-    g->resource = resource;
-    g->commands = commands;
-    g->pc = 0;
-    g->wait = 0;
-    g->flags = 0;
+    effect_list_init(&sequence->list);
+    sequence->resource = resource;
+    sequence->commands = commands;
+    sequence->pc = 0;
+    sequence->wait = 0;
+    sequence->flags = 0;
 }

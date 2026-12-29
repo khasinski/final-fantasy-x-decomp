@@ -9,17 +9,17 @@ void effect_apply_damage_all_no_motion(void)
     effect_apply_damage(-5, 2);
 }
 
-void particle_apply_damage(P8PObj *w)
+void particle_apply_damage(P8PObj *particle)
 {
-    effect_apply_damage(w->param.chr, 0);
+    effect_apply_damage(particle->param.chr, 0);
 }
 
-void particle_apply_hit_motion_only(P8PObj *w)
+void particle_apply_hit_motion_only(P8PObj *particle)
 {
-    effect_apply_damage(w->param.chr, 8);
+    effect_apply_damage(particle->param.chr, 8);
 }
 
-void particle_apply_damage_no_motion(P8PObj *w)
+void particle_apply_damage_no_motion(P8PObj *particle)
 {
-    effect_apply_damage(w->param.chr, 2);
+    effect_apply_damage(particle->param.chr, 2);
 }

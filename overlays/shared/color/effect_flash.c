@@ -4,11 +4,11 @@
 #include "shared/battle/effect_types.h"
 
 extern void effect_task_free(P8Task *);
-extern void *op_flash_ot(u8 *p, unsigned int col, u8 a2, u8 a3);
+extern void *op_flash_ot(u8 *p, unsigned int col, u8 blend, u8 fix);
 
-void effect_color_flash_task(P8Task *t)
+void effect_color_flash_task(P8Task *task)
 {
-    ColorTrack *obj = t->arg.work;
+    ColorTrack *obj = task->arg.work;
     u8 c[4];
     u32 packed;
 
@@ -18,7 +18,7 @@ void effect_color_flash_task(P8Task *t)
     }
     if (obj->remaining == 0) {
         if (obj->hold == 0) {
-            effect_task_free(t);
+            effect_task_free(task);
             return;
         }
         obj->hold--;

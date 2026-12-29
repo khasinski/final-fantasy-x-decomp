@@ -126,7 +126,8 @@ extern void rcefSetTargets(int a, int b, int c, int d);
 extern float rcefTargetGetDist(int);
 extern float rcefTargetGetOriginAngle(void);
 extern float rcefTargetGetHeight(int);
-extern void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
+extern void rcefSetMove(int chr_id, int mode, int target_id, int frames, int accel_ratio, int brake_ratio,
+                        float initial_speed, float target_offset, float f14, float height_scale, float vertical_accel);
 extern void rcefGetChrPosOptY0(int, int, float *);
 extern float MsCameraGetScrDpt(void);
 extern int MsGetDamageLimit(int, int);

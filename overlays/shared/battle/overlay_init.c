@@ -12,10 +12,10 @@ extern void effect_list_pool_init(void);
 extern void effect_tex_clut_cue_range(void *, unsigned short, unsigned short);
 extern void effect_sound_cue_range(void *, int, int);
 
-int effect_ovl_init(int arg)
+int effect_ovl_init(int effectId)
 {
-    g_effect_id = arg;
-    effect_targets_init_battle(arg);
+    g_effect_id = effectId;
+    effect_targets_init_battle(effectId);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

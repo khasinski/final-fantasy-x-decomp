@@ -3,29 +3,29 @@
 #include "camera_track.h"
 
 
-void effect_camera_track_set_lerp(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
+void effect_camera_track_set_lerp(EffectCamera *camera, s32 trackIndex, void *start, void *end, s32 frames)
 {
-    EffectTrack *p = effect_camera_get_track(a0, a1);
+    EffectTrack *track = effect_camera_get_track(camera, trackIndex);
 
-    MMI_COPY_VEC_A3(&p->from, a2);
-    MMI_COPY_VEC_A3(&p->to, a3);
-    p->pos = 0;
-    p->type = 1;
-    p->to.w = 1.0f;
-    p->from.w = 1.0f;
-    p->step = 1.0f / (float)t0;
+    MMI_COPY_VEC_A3(&track->from, start);
+    MMI_COPY_VEC_A3(&track->to, end);
+    track->pos = 0;
+    track->type = 1;
+    track->to.w = 1.0f;
+    track->from.w = 1.0f;
+    track->step = 1.0f / (float)frames;
 }
 
-void effect_camera_track_set_vel(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
+void effect_camera_track_set_vel(EffectCamera *camera, s32 trackIndex, void *velocity, void *acceleration, s32 frames)
 {
-    EffectTrack *p = effect_camera_get_track(a0, a1);
+    EffectTrack *track = effect_camera_get_track(camera, trackIndex);
     float z;
 
-    MMI_COPY_VEC_A3(&p->from, a2);
-    MMI_COPY_VEC_A3(&p->to, a3);
+    MMI_COPY_VEC_A3(&track->from, velocity);
+    MMI_COPY_VEC_A3(&track->to, acceleration);
     z = 0.0f;
-    p->total = t0;
-    p->to.w = z;
-    p->from.w = z;
-    p->type = 2;
+    track->total = frames;
+    track->to.w = z;
+    track->from.w = z;
+    track->type = 2;
 }

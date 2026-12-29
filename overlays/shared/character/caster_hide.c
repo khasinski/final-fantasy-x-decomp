@@ -9,7 +9,7 @@ extern unsigned char g_ovl_dat_b[];
 extern void *g_ovl_cnt;
 
 
-void effect_motion_particles_hide_caster_task(P8Task *t)
+void effect_motion_particles_hide_caster_task(P8Task *task)
 {
     int a;
     int b;
@@ -23,7 +23,7 @@ void effect_motion_particles_hide_caster_task(P8Task *t)
     a = effect_motion_seq_update(&g_ovl_dat_a);
     b = particle_mgr_update(g_ovl_dat_b, g_ovl_cnt);
     if (b == 1 && a == 1) {
-        t->arg.value = 3;
-        t->top->fn = effect_task_terminate_after_delay;
+        task->arg.value = 3;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

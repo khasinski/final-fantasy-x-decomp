@@ -16,44 +16,44 @@ extern void Ch_SetSysMotion(void *, int, int);
 extern int Ch_GetSeqFrame(void *);
 extern void effect_motion_seq_end(P8Motion *, int);
 
-int effect_motion_seq_update(P8Motion *m)
+int effect_motion_seq_update(P8Motion *motion)
 {
     int ready;
     const P8MotCmd *c;
     int wait_val;
 
-    if (m->done == 1) {
+    if (motion->done == 1) {
         return 1;
     }
-    if (m->wait == 0) {
-        m->timer++;
-        if (m->kind == 0) {
-            ready = MsEffectCheckMotion(m->slot);
+    if (motion->wait == 0) {
+        motion->timer++;
+        if (motion->kind == 0) {
+            ready = MsEffectCheckMotion(motion->slot);
         } else {
             int r = 1;
-            if (Ch_GetWaitMotion((void *)m->handle) != 0) {
+            if (Ch_GetWaitMotion((void *)motion->handle) != 0) {
                 r = 0;
             }
             ready = r;
         }
     } else {
-        m->wait--;
-        ready = (m->wait == 0);
+        motion->wait--;
+        ready = (motion->wait == 0);
     }
     if (!ready) {
-        return m->done;
+        return motion->done;
     }
     for (;;) {
-        c = &m->cmds[++m->pc];
+        c = &motion->cmds[++motion->pc];
         switch (c->cmd) {
         case -2:
-            effect_motion_seq_set_speed(m, c->arg);
+            effect_motion_seq_set_speed(motion, c->arg);
             continue;
         case -3:
-            Ch_MotionSetNextHokan((void *)m->handle, 0);
+            Ch_MotionSetNextHokan((void *)motion->handle, 0);
             continue;
         case -4:
-            effect_target_cloth_reset(m->id);
+            effect_target_cloth_reset(motion->id);
             continue;
 #ifndef FFX_EFFECT_JP
         case -5:
@@ -65,19 +65,19 @@ int effect_motion_seq_update(P8Motion *m)
             wait_val = 1;
             break;
         default:
-            switch (m->kind) {
+            switch (motion->kind) {
             case 0:
-                wait_val = MsEffectSetMotion(m->slot, c->cmd);
+                wait_val = MsEffectSetMotion(motion->slot, c->cmd);
                 break;
             case 1:
-                Ch_ResetMotion((void *)m->handle);
-                Ch_SetSequence((void *)m->handle, c->cmd);
-                wait_val = Ch_GetSeqFrame((void *)m->handle);
+                Ch_ResetMotion((void *)motion->handle);
+                Ch_SetSequence((void *)motion->handle, c->cmd);
+                wait_val = Ch_GetSeqFrame((void *)motion->handle);
                 break;
             case 2:
-                Ch_ResetMotion((void *)m->handle);
-                Ch_SetSysMotion((void *)m->handle, 1, c->cmd);
-                wait_val = Ch_GetSeqFrame((void *)m->handle);
+                Ch_ResetMotion((void *)motion->handle);
+                Ch_SetSysMotion((void *)motion->handle, 1, c->cmd);
+                wait_val = Ch_GetSeqFrame((void *)motion->handle);
                 break;
             default:
                 wait_val = 1;
@@ -87,28 +87,28 @@ int effect_motion_seq_update(P8Motion *m)
         }
         switch (c->arg) {
         case -1:
-            effect_motion_seq_end(m, 0);
+            effect_motion_seq_end(motion, 0);
             break;
         case -2:
-            m->wait = 0;
-            m->timer = 0;
+            motion->wait = 0;
+            motion->timer = 0;
             break;
         case -3:
-            effect_motion_seq_end(m, 1);
+            effect_motion_seq_end(motion, 1);
             break;
         case -4:
-            m->done = 1;
+            motion->done = 1;
             break;
         case -5:
-            effect_motion_seq_end(m, 3);
+            effect_motion_seq_end(motion, 3);
             break;
         case -6:
-            effect_motion_seq_end(m, 2);
+            effect_motion_seq_end(motion, 2);
             break;
         case -7:
             if (wait_val <= 0) {
-                if (m->kind == 0) {
-                    wait_val = MsEffectSetMotion(m->slot, 0x10);
+                if (motion->kind == 0) {
+                    wait_val = MsEffectSetMotion(motion->slot, 0x10);
                     if (wait_val <= 0) {
                         wait_val = 1;
                     }
@@ -116,13 +116,13 @@ int effect_motion_seq_update(P8Motion *m)
                     wait_val = 1;
                 }
             }
-            m->wait = wait_val;
-            m->pc--;
+            motion->wait = wait_val;
+            motion->pc--;
             break;
         default:
-            m->wait = c->arg;
+            motion->wait = c->arg;
             break;
         }
-        return m->done;
+        return motion->done;
     }
 }

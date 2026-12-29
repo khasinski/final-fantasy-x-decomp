@@ -1,36 +1,36 @@
     int i;
     int res;
-    TtEnt *e;
-    TtSlot *sl;
+    TtEnt *entry;
+    TtSlot *slot;
 
-    if (r->active == 0) {
+    if (ring->active == 0) {
         return 0;
     }
-    sl = r->slot;
-    e = r->entries;
-    for (i = 0; i < r->count; i++, sl++, e++) {
+    slot = ring->slot;
+    entry = ring->entries;
+    for (i = 0; i < ring->count; i++, slot++, entry++) {
         /* No run callback means an indefinite entry stays active. */
         res = 777;
-        if (sl->enabled != 0) {
-            if (r->frame < e->start) {
+        if (slot->enabled != 0) {
+            if (ring->frame < entry->start) {
                 continue;
             }
-            if (r->frame == e->start) {
-                if (e->on_start != 0) {
-                    e->on_start(e->arg);
+            if (ring->frame == entry->start) {
+                if (entry->on_start != 0) {
+                    entry->on_start(entry->arg);
                 }
             }
-            if (e->on_run != 0) {
-                res = e->on_run(e->arg);
+            if (entry->on_run != 0) {
+                res = entry->on_run(entry->arg);
             }
-            if (e->len != -1) {
-                if (r->frame == e->start + e->len - 1) {
-                    if (!TtFinish(r, e, sl)) {
+            if (entry->len != -1) {
+                if (ring->frame == entry->start + entry->len - 1) {
+                    if (!TtFinish(ring, entry, slot)) {
                         return 0;
                     }
                 }
             } else if (res == 0) {
-                if (!TtFinish(r, e, sl)) {
+                if (!TtFinish(ring, entry, slot)) {
                     return 0;
                 }
             }
@@ -39,5 +39,5 @@
     if (Sg_GetCurExecFrames() == 0) {
         return 1;
     }
-    r->frame = r->frame + 1;
+    ring->frame = ring->frame + 1;
     return 1;

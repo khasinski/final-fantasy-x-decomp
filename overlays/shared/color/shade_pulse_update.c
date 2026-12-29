@@ -2,9 +2,9 @@
 #include "shared/battle/effect_api.h"
 #include "shared/target/target_shade_pulse.h"
 
-void effect_target_shade_pulse_task(P8Task *t)
+void effect_target_shade_pulse_task(P8Task *task)
 {
-    TargetShadePulse *f = t->arg.work;
+    TargetShadePulse *f = task->arg.work;
 
     if (f->shadeFadeDelay > 0) {
         f->shadeFadeDelay--;
@@ -21,6 +21,6 @@ void effect_target_shade_pulse_task(P8Task *t)
         f->endWait--;
     } else {
         f->flags |= 0x8000;
-        effect_task_free(t);
+        effect_task_free(task);
     }
 }

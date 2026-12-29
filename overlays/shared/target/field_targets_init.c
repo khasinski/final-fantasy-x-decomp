@@ -1,13 +1,13 @@
 /* Shared 09053-family helper (TU rank 36, 215 containers): init target handles. */
 #include "effect_targets.h"
 
-void effect_targets_init_field(int arg)
+void effect_targets_init_field(int effectId)
 {
     P7Targets *t = &g_targets;
     int i;
 
 #ifndef FFX_EFFECT_JP
-    t->arg = arg;
+    t->arg = effectId;
 #endif
     t->mode = 1;
     t->handle = effect_chr_get_handle(t->chr);

@@ -2,9 +2,9 @@
 
 float CAMERA_RANDOM(float a);
 
-void CAMERA_SHAKE(EffectCamera *s)
+void CAMERA_SHAKE(EffectCamera *camera)
 {
-    EffectCameraShake *p = &s->shake;
+    EffectCameraShake *p = &camera->shake;
     s32 i;
     float sum;
 
@@ -12,15 +12,15 @@ void CAMERA_SHAKE(EffectCamera *s)
     for (i = 0; i < p->samples1; i++) {
         sum += CAMERA_RANDOM(p->amplitude1);
     }
-    s->position.x += sum;
-    s->position.y += sum;
-    s->position.z += sum;
+    camera->position.x += sum;
+    camera->position.y += sum;
+    camera->position.z += sum;
 
     sum = 0.0f;
     for (i = 0; i < p->samples0; i++) {
         sum += CAMERA_RANDOM(p->amplitude0);
     }
-    s->target.x += sum;
-    s->target.y += sum;
-    s->target.z += sum;
+    camera->target.x += sum;
+    camera->target.y += sum;
+    camera->target.z += sum;
 }

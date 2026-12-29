@@ -19,7 +19,7 @@ int effect_sound_seq_update(P8SoundSequence *seq)
     list = &seq->list;
     list->links.iter.cur = list->links.iter.head;
     while ((cmd = (P8SeqCmd *)effect_list_iter_get(list)) != 0) {
-        if (effect_se_3d_move(seq->resource, cmd->arg1, seq, cmd->arg3) == 1) {
+        if (effect_se_3d_move(seq->resource, cmd->value, seq, cmd->volumeScale) == 1) {
             effect_list_remove(list, cmd);
         }
         if (cmd == (P8SeqCmd *)effect_list_iter_get(list)) {
@@ -32,15 +32,15 @@ int effect_sound_seq_update(P8SoundSequence *seq)
             cmd = &seq->commands[seq->pc++];
             switch (cmd->type) {
             case 0:
-                effect_se_play(seq->resource, cmd->arg1, cmd->arg2, cmd->arg3);
+                effect_se_play(seq->resource, cmd->value, cmd->pan, cmd->volumeScale);
                 break;
             case 2:
                 effect_list_push_back(list, cmd);
             case 1:
-                effect_se_3d_play(seq->resource, cmd->arg1, seq, cmd->arg3);
+                effect_se_3d_play(seq->resource, cmd->value, seq, cmd->volumeScale);
                 break;
             case 3:
-                seq->wait = cmd->arg1;
+                seq->wait = cmd->value;
                 cont = 0;
                 break;
             case 5:

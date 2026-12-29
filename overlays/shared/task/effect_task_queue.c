@@ -9,36 +9,36 @@ P8Task *effect_task_alloc(P8TaskFn fn);
 void effect_task_free(P8Task *t);
 void effect_task_pop_child(P8Task *t);
 
-void effect_task_enqueue(P8Task *t)
+void effect_task_enqueue(P8Task *task)
 {
     if (g_task_list_head != 0) {
-        t->prev = g_task_list_tail;
-        t->next = 0;
-        g_task_list_tail->next = t;
+        task->prev = g_task_list_tail;
+        task->next = 0;
+        g_task_list_tail->next = task;
     } else {
-        t->next = 0;
-        t->prev = 0;
-        g_task_list_head = t;
+        task->next = 0;
+        task->prev = 0;
+        g_task_list_head = task;
     }
-    t->top = t;
-    g_task_list_tail = t;
+    task->top = task;
+    g_task_list_tail = task;
 }
 
-void effect_task_push_child(P8Task *t, P8TaskFn fn)
+void effect_task_push_child(P8Task *task, P8TaskFn fn)
 {
     P8Task *c = effect_task_alloc(fn);
 
     if (c != 0) {
-        c->link = t->top;
-        t->top = c;
+        c->link = task->top;
+        task->top = c;
     }
 }
 
-void effect_task_pop_child(P8Task *t)
+void effect_task_pop_child(P8Task *task)
 {
-    P8Task *link = t->top->link;
+    P8Task *link = task->top->link;
 
-    t->top->link = 0;
-    effect_task_free(t->top);
-    t->top = link;
+    task->top->link = 0;
+    effect_task_free(task->top);
+    task->top = link;
 }

@@ -11,7 +11,7 @@ extern void effect_list_pool_init(void);
 extern void effect_tex_clut_cue_range(void *, u16, u16);
 extern void effect_sound_cue_range(void *, s32, s32);
 
-s32 magus_summon_init(s32 a0)
+s32 magus_summon_init(s32 effectId)
 {
 #include "shared/battle/battle_effect_resource_init.inc.c"
 }

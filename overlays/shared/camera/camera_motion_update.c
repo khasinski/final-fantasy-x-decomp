@@ -4,24 +4,24 @@
 
 void sceVu0InterVectorXYZ(float *dst, EffectVec *v1, EffectVec *v0, float t);
 
-void effect_camera_track_step_lerp(EffectTrack *s, float *dst)
+void effect_camera_track_step_lerp(EffectTrack *track, float *dst)
 {
-    s->pos += s->step;
-    if (s->pos < 1.0f) {
-        sceVu0InterVectorXYZ(dst, &s->to, &s->from, s->pos);
+    track->pos += track->step;
+    if (track->pos < 1.0f) {
+        sceVu0InterVectorXYZ(dst, &track->to, &track->from, track->pos);
     } else {
-        copy_vec(dst, &s->to);
-        s->type = 0;
+        copy_vec(dst, &track->to);
+        track->type = 0;
     }
 }
 
-void effect_camera_track_step_vel(EffectTrack *s, float *dst)
+void effect_camera_track_step_vel(EffectTrack *track, float *dst)
 {
-    OVL_ADD_XYZ_SPLIT_LOAD(&s->from, &s->from, &s->to);
+    OVL_ADD_XYZ_SPLIT_LOAD(&track->from, &track->from, &track->to);
 
-    VU0_ADD_XYZ_INPLACE(dst, &s->from);
+    VU0_ADD_XYZ_INPLACE(dst, &track->from);
 
-    if (--s->total <= 0) {
-        s->type = 0;
+    if (--track->total <= 0) {
+        track->type = 0;
     }
 }

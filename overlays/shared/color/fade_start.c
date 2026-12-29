@@ -4,13 +4,13 @@
 
 extern void effect_screen_fade_task(P8Task *);
 
-void effect_screen_fade_start(P8Fade *f, int frames)
+void effect_screen_fade_start(P8Fade *fade, int frames)
 {
     P8Task *t;
-    f->duration = frames;
-    f->remaining = frames;
+    fade->duration = frames;
+    fade->remaining = frames;
     t = effect_task_alloc(effect_screen_fade_task);
-    t->arg.work = f;
+    t->arg.work = fade;
     t->group = 1;
     effect_task_enqueue(t);
 }

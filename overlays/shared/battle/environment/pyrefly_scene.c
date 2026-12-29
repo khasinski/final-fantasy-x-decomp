@@ -31,26 +31,26 @@ void timed_effect_ring_init(TtRing *r, TtEnt *tbl, int n);
 int timed_effect_ring_update(TtRing *r);
 int timed_effect_ring_end(TtRing *r);
 
-int sin_pyrefly_init(Slot80 *p)
+int sin_pyrefly_init(Slot80 *slot)
 {
     effect_debug_log(g_msg_s1_genko_init, g_effect_frame);
     g_PppCurrentHeapMgr = &g_particle_heap_mgr;
-    _pppStartPart(p, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
-    SetPartPosition(p, 0.0f, -2.0f, -30.59998893737793f);
-    SetPartAngles(p, 0, 0, 0);
-    SetPartScale(p, 0.208064004778862f);
+    _pppStartPart(slot, 0x1000, PARTICLE_PART(g_particle_cfg->parts, 0), 1);
+    SetPartPosition(slot, 0.0f, -2.0f, -30.59998893737793f);
+    SetPartAngles(slot, 0, 0, 0);
+    SetPartScale(slot, 0.208064004778862f);
     return 1;
 }
 
-int sin_pyrefly_update(Slot80 *p)
+int sin_pyrefly_update(Slot80 *slot)
 {
-    return RunPart(p);
+    return RunPart(slot);
 }
 
-int sin_pyrefly_close(Slot80 *p)
+int sin_pyrefly_close(Slot80 *slot)
 {
     effect_debug_log(g_msg_s1_genko_close, g_effect_frame);
-    return FreePart(p);
+    return FreePart(slot);
 }
 
 #define SHARED_INIT_MESSAGE g_msg_op_effect_init

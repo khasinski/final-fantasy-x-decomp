@@ -15,10 +15,10 @@ extern void effect_ovl_setup_hook(void);
 extern void effect_tex_clut_cue_range(void *, u16, u16);
 extern void effect_sound_cue_range(void *, int, int);
 
-int effect_ovl_init_with_setup(int a0)
+int effect_ovl_init_with_setup(int effectId)
 {
-    g_effect_id = a0;
-    effect_targets_init_battle(a0);
+    g_effect_id = effectId;
+    effect_targets_init_battle(effectId);
     effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();

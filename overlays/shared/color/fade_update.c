@@ -4,9 +4,9 @@
 
 extern void effect_task_free(P8Task *);
 
-void effect_screen_fade_task(P8Task *t)
+void effect_screen_fade_task(P8Task *task)
 {
-    P8Fade *f = t->arg.work;
+    P8Fade *f = task->arg.work;
     float col[4];
     int bg[4];
     float ratio;
@@ -32,6 +32,6 @@ void effect_screen_fade_task(P8Task *t)
         yiSetColorOffset(bg);
     }
     if (f->remaining <= 0) {
-        effect_task_free(t);
+        effect_task_free(task);
     }
 }

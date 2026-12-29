@@ -2,37 +2,37 @@
 
 /* F3 TU rank 43: chr data load / dispose and misc wrappers. */
 
-void effect_chr_load_start(int a0)
+void effect_chr_load_start(int chrId)
 {
-    Ch_DataRead(a0);
-    ChN_ReadSystemMGRPstart(a0, 1);
+    Ch_DataRead(chrId);
+    ChN_ReadSystemMGRPstart(chrId, 1);
 }
 
-int effect_chr_load_poll(int a0)
+int effect_chr_load_poll(int chrId)
 {
-    if (Ch_DataReadSync(a0) != 0) {
+    if (Ch_DataReadSync(chrId) != 0) {
         return 0;
     }
-    return ChN_ReadSystemMGRPsync(a0, 1) == 0;
+    return ChN_ReadSystemMGRPsync(chrId, 1) == 0;
 }
 
-void *effect_chr_alloc_with_mgrp(int a0)
+void *effect_chr_alloc_with_mgrp(int chrId)
 {
-    void *r = Ch_Allocate(a0);
+    void *chr = Ch_Allocate(chrId);
 
-    ChN_ReadSystemMGRP(a0, 1);
-    return r;
+    ChN_ReadSystemMGRP(chrId, 1);
+    return chr;
 }
 
-void effect_chr_dispose_with_mgrp(int a0)
+void effect_chr_dispose_with_mgrp(int chrId)
 {
-    ChN_DisposeSystemMGRP(a0, 1);
-    ChN_DataDispose(a0, 0);
+    ChN_DisposeSystemMGRP(chrId, 1);
+    ChN_DataDispose(chrId, 0);
 }
 
-void effect_tex_clut_cue_range(struct Oef2Hdr *a0, u16 a1, u16 a2)
+void effect_tex_clut_cue_range(struct Oef2Hdr *res, u16 from, u16 to)
 {
-    op_oef2_tex_clut_cue_multi(a0, a1, a2, 1);
+    op_oef2_tex_clut_cue_multi(res, from, to, 1);
 }
 
 int effect_tex_clut_cue_poll(void)

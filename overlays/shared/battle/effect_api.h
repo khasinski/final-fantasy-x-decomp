@@ -24,7 +24,7 @@ void effect_poll_particles_and_terminate(P8Task *task);
 /* Particle manager and pools */
 void particle_mgr_init(void *mgr, void *data, void *buf, int size);
 void *particle_mgr_start(void *mgr, void *obj, int idx, float scale, int delay, int trigger, void *on_frame);
-int particle_mgr_update(void *mgr, void *arg);
+int particle_mgr_update(void *mgr, void *packet);
 int particle_mgr_free(void *mgr, void *obj);
 struct ShapeAnimation **particle_mgr_get_shape_anim(void *mgr, int idx);
 void particle_apply_damage(P8PObj *obj);
@@ -42,7 +42,7 @@ void *particle_obj_pool_alloc(void);
 void anim_particle_pool_init(void *pool, void *buf, int count);
 void *anim_particle_pool_alloc(void *pool, void *arg);
 void anim_particle_pool_update(void *pool);
-void *anim_particle_pool_draw(void *pool, void *a1, void *a2, float f);
+void *anim_particle_pool_draw(void *pool, void *draw, void *packet, float depth);
 void anim_particle_pool_set_forces(void *pool, float gravity, float drag, float *matrix);
 void particle_anim_init(void *anim, void *data);
 void particle_projectile_start(void *obj, int mode, float speed);
@@ -57,7 +57,7 @@ void effect_motion_particles_hide_caster_task(P8Task *task);
 void death_hide_and_terminate_task(P8Task *task);
 
 /* Target table and character queries */
-void effect_targets_init_battle(int arg);
+void effect_targets_init_battle(int effect_id);
 void effect_targets_init_field(int arg);
 int effect_target_get_chr_id(int idx);
 int effect_get_caster_chr_id(void);
@@ -85,17 +85,17 @@ void effect_target_set_org_mtx(int idx, void *mtx);
 void effect_target_set_visible(int idx, int visible);
 void effect_target_set_visible_appear(int idx, int visible);
 void effect_target_set_motion_speed(int idx, int speed);
-void effect_target_set_damage_motion(int idx, int motion);
+void effect_target_set_damage_motion(int idx, int kind);
 void effect_target_set_shade_color(int idx, float r, float g, float b, int frames);
 void effect_target_shade_pulse_start(struct TargetShadePulse *pulse);
 void effect_target_set_transparent(int idx, float alpha, int frames);
-void effect_targets_sort_list(int a, int b);
+void effect_targets_sort_list(int effect_id, int mode);
 int effect_targets_pick_weighted_hits(s8 *out);
 void effect_get_caster_bone_pos_indexed(int idx, void *dst);
 void effect_get_fog_params(void *fog_dist, void *fog_color);
 void effect_apply_damage_all(P8PObj *obj);
 void effect_apply_damage_all_no_motion(void);
-void effect_target_play_foot_se(int idx, int kind);
+void effect_target_play_foot_se(int idx, int on);
 void effect_target_set_draw_en_effect(int idx, int enable);
 void effect_target_set_effect_level(int idx, int level);
 void effect_target_set_texture_base(int idx, int image, int clut);
@@ -103,11 +103,11 @@ int effect_target_set_calc_norm(int idx, int enable);
 int effect_target_set_gravity(int idx, int mode);
 void effect_target_bindeff_on(int idx);
 void effect_target_bindeff_off(int idx);
-int effect_apply_damage(int idx, int flags);
+int effect_apply_damage(int target_selector, int flags);
 void effect_set_party_visible(int visible);
 void effect_set_other_allies_visible(int visible);
 void effect_set_opponents_visible(int visible);
-void effect_caster_face_target(int idx, int a1, int a2);
+void effect_caster_face_target(int idx, int ramp_frames, int hold_frames);
 
 /* Motion, sound, and resource cues */
 void effect_motion_seq_init(int target, void *seq, const void *cmds);
@@ -120,10 +120,10 @@ void effect_sound_seq_init(void *seq, void *res, const void *cmds);
 int effect_sound_seq_update(void *seq);
 void effect_sound_follower_start(void *obj, void *res, const void *cmds, int mode);
 void effect_sound_cue_range(void *res, int from, int to);
-void effect_sound_stream_cue(void *res, int idx, int a2);
+void effect_sound_stream_cue(void *res, int idx, int channel);
 void effect_tex_clut_cue_range(void *res, u16 from, u16 to);
-void effect_se_play(void *res, int idx, int a, int b);
-void effect_vibrate_stream_play(void *res, int a1, int a2);
+void effect_se_play(void *res, int idx, int pan, int volume_scale);
+void effect_vibrate_stream_play(void *res, int idx, int effect);
 
 /* Screen effects, camera, lighting, GS state, and character loading */
 void effect_set_map_color_mod(int on);
@@ -175,7 +175,7 @@ void effect_script_particles_poll(P8Task *task);
 int timed_effect_ring_update(void *ring);
 void timed_effect_ring_init_quiet(void *ring, void *tbl, int count);
 void mesh_draw_animated_uv(void *chr, void *mesh, void *model, void *texture, unsigned long tex0, float u, float v, int alpha);
-void mesh_draw_influence_spheres(void *chr, void *mesh, void *a2, void *a3, void *a4, void *a5, int a6);
+void mesh_draw_influence_spheres(void *chr, void *mesh, void *model, void *normal_matrix, void *light, void *influences, int count);
 void vu0_vec3_sub(void *dst, const void *left, const void *right);
 float vu0_vec3_length_xz(void *v);
 

@@ -8,17 +8,17 @@ extern u_long128 g_saved_color_scale;
 extern u_long128 g_saved_color_offset;
 extern u_long128 g_saved_back_color;
 
-void effect_motion_seq_set_speed(P8Motion *m, int speed)
+void effect_motion_seq_set_speed(P8Motion *sequence, int speed)
 {
-    effect_target_set_motion_speed(m->id, speed);
+    effect_target_set_motion_speed(sequence->id, speed);
 }
 
-void effect_motion_seq_end(P8Motion *m, int motion)
+void effect_motion_seq_end(P8Motion *sequence, int motion)
 {
-    if (m->kind == 0) {
-        MsEffectEndMotion(m->slot, motion);
+    if (sequence->kind == 0) {
+        MsEffectEndMotion(sequence->slot, motion);
     }
-    m->done = 1;
+    sequence->done = 1;
 }
 
 void effect_clear_blur_and_offset(void)

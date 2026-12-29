@@ -14,7 +14,7 @@ typedef struct SysMotionSeq {
     int total;
 } SysMotionSeq;
 
-void Ch_SetSysMotion(void *ctx, int a1, int id);
+void Ch_SetSysMotion(void *chr, int group, int id);
 int Ch_GetSeqFrame(void *ctx);
 int Ch_MotionGetFrame(void *ctx);
 void Ch_ResetMotion(void *ctx);

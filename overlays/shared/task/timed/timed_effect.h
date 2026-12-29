@@ -29,13 +29,13 @@ typedef struct {
 
 int Sg_GetCurExecFrames(void);
 
-static inline int TtFinish(TtRing *r, TtEnt *e, TtSlot *sl)
+static inline int TtFinish(TtRing *ring, TtEnt *entry, TtSlot *sl)
 {
-    if (e->on_end != 0) {
-        e->on_end(e->arg);
+    if (entry->on_end != 0) {
+        entry->on_end(entry->arg);
     }
     sl->enabled = 0;
-    return --r->active;
+    return --ring->active;
 }
 
 #endif
