@@ -6,6 +6,10 @@
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_movie.h"
 #include "ffx/atel_actor_table.h"
+#include "ffx/menu_queue.h"
+#include "ffx/menu_screens.h"
+
+enum { ATEL_DEBUG_BUFFERS = 8, SYSTEM_EVENTS_ALL = (1 << ATEL_SYSTEM_EVENT_COUNT) - 1 };
 
 #ifdef FFX_TARGET_SEP28
 #define ATEL_TRACE(args...) printf(args)
@@ -31,6 +35,7 @@ int AtelGetMyWorkSize(int id) {
     return (AtelGetBasicWork(id)->hdr->localBytes + 15) / 16 * 16;
 }
 
+/* A separate battle work area takes precedence over the script's embedded local variables. */
 void AtelClearActorLocalVars(Actor *a) {
     ActorHdr *hdr = a->hdr;
     char *p = 0;
@@ -72,28 +77,29 @@ void AtelInitInternalActorWork(int id) {
 }
 
 int AtelGetEventMapCameraId(void) {
-    EvGameState *old = AtelChangeCurrentCtrl(0);
-    int r = g_AtelCurCtrlWork->script->h18;
+    EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
+    int cameraActorId = g_AtelCurCtrlWork->script->cameraActorId;
 
     AtelSetCurrentCtrl(old);
-    return r;
+    return cameraActorId;
 }
 
-int AtelRequestMapCamera(ScrBlobQ *a) {
-    int x = a->h18;
-    int r = 0;
-    int t;
+int AtelRequestMapCamera(ScrBlobQ *script) {
+    int cameraActorId = script->cameraActorId;
+    int requested = 0;
+    int entry;
 
-    if (x != 0xFFFF) {
-        t = AtelGetBinHdrCamInfo(a, -1)->entrance;
-        if (t != 0) {
-            AtelRegistSignal(0xFFFF, x, 0, 1, t);
-            r = 1;
+    if (cameraActorId != ATEL_NO_ACTOR) {
+        entry = AtelGetBinHdrCamInfo(script, -1)->entrance;
+        if (entry != 0) {
+            AtelRegistSignal(ATEL_NO_ACTOR, cameraActorId, ATEL_SIGNAL_REQUEST, 1, entry);
+            requested = 1;
         }
     }
-    return r;
+    return requested;
 }
 
+/* Extend the compact actor's free list with all nodes from the additional pool. */
 void Atel_FreeLineSignals(Actor *a)
 {
     int type = a->hdr->type;
@@ -103,8 +109,8 @@ void Atel_FreeLineSignals(Actor *a)
     AtelSignalLink *next;
     int remaining;
 
-    if (type < 7) {
-        if (type >= 5) {
+    if (type < ATEL_ACTOR_INVALID) {
+        if (type >= ATEL_ACTOR_COMPACT_LINE) {
             pool = a->work.compact.extraPool;
             if (pool != 0) {
                 node = pool->nodes;
@@ -132,8 +138,8 @@ void Atel_ResetLineTable(Actor *a)
     AtelExtraSignalPool *pool;
     int index;
 
-    if (type < 7) {
-        if (type >= 5) {
+    if (type < ATEL_ACTOR_INVALID) {
+        if (type >= ATEL_ACTOR_COMPACT_LINE) {
             pool = a->work.compact.extraPool;
             if (pool != 0) {
                 for (index = 0; index < ATEL_CROSSING_TARGETS; index++) {
@@ -146,6 +152,7 @@ void Atel_ResetLineTable(Actor *a)
     }
 }
 
+/* A negative ID accepts the first matching signal entry, regardless of the crossing actor. */
 int Script_LineActorSide(Actor *a, int id)
 {
     int type = a->hdr->type;
@@ -154,8 +161,8 @@ int Script_LineActorSide(Actor *a, int id)
     AtelSignal *signal;
     int i;
 
-    if (type < 7) {
-        if (type >= 5) {
+    if (type < ATEL_ACTOR_INVALID) {
+        if (type >= ATEL_ACTOR_COMPACT_LINE) {
             pool = a->work.compact.extraPool;
             signal = a->activeSignal;
             if (pool != 0 && signal != 0) {
@@ -191,8 +198,9 @@ int Script_SetCrossingTarget(Actor *a, int id, int signalEntry)
     AtelExtraSignalPool *pool;
     int i;
 
-    if (type < 7) {
-        if (type >= 5) {
+    /* Update the actor in place or take the last free slot. */
+    if (type < ATEL_ACTOR_INVALID) {
+        if (type >= ATEL_ACTOR_COMPACT_LINE) {
             pool = a->work.compact.extraPool;
             if (pool != 0) {
                 for (i = 0; i < ATEL_CROSSING_TARGETS; i++) {
@@ -223,12 +231,12 @@ int Script_SetCrossingTarget(Actor *a, int id, int signalEntry)
     return idx;
 }
 
-void Atel_SetLineTable(Actor *a, AtelExtraSignalPool *v) {
+void Atel_SetLineTable(Actor *a, AtelExtraSignalPool *pool) {
     int type = a->hdr->type;
 
-    if (type < 7) {
-        if (type >= 5) {
-            a->work.compact.extraPool = v;
+    if (type < ATEL_ACTOR_INVALID) {
+        if (type >= ATEL_ACTOR_COMPACT_LINE) {
+            a->work.compact.extraPool = pool;
         }
     }
     Atel_FreeLineSignals(a);
@@ -243,9 +251,9 @@ void Atel_InitFreeSignals(Actor *a)
     AtelSignalNode *node;
     int remaining;
 
-    if (type < 7) {
+    if (type < ATEL_ACTOR_INVALID) {
         head = &a->freeSignals;
-        if (type >= 5) {
+        if (type >= ATEL_ACTOR_COMPACT_LINE) {
             a->work.compact.extraPool = 0;
             node = a->work.compact.signalNodes;
             remaining = ATEL_COMPACT_SIGNAL_NODES - 1;
@@ -292,11 +300,11 @@ extern void AtelResetLevel(Actor *a, int i);
 
 void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
 {
-    int flag = arg->initialize;
+    int initialize = arg->initialize;
     int id = arg->id;
-    int p2 = arg->controller;
-    int p3 = arg->bin;
-    int p4 = arg->index;
+    int controller = arg->controller;
+    int bin = arg->bin;
+    int index = arg->index;
     ActorHdr *hdr = arg->hdr;
     void *blob = arg->blob;
     int scriptFlags = arg->scriptFlags;
@@ -312,14 +320,14 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     a->scriptFlags = scriptFlags;
     a->hdr = hdr;
     a->id = id;
-    for (i = 7; i >= 0; i--) {
+    for (i = ATEL_DEBUG_BUFFERS - 1; i >= 0; i--) {
         a->data.debugBuffers[i] = 0;
     }
-    if (flag == 0) {
+    if (initialize == 0) {
         return;
     }
-    a->config.origin.controller = p2;
-    a->config.origin.bin = p3;
+    a->config.origin.controller = controller;
+    a->config.origin.bin = bin;
     a->localVars = 0;
     AtelClearStack(&a->stack);
     {
@@ -332,24 +340,24 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
             a->floatRegs[i] = 0;
         }
         switch (h->type) {
-        case 5:
-        case 6:
+        case ATEL_ACTOR_COMPACT_LINE:
+        case ATEL_ACTOR_COMPACT_BOX:
             for (j = 0; j < ATEL_COMPACT_SLOTS; j++) {
                 ActorBind *b = AtelGetSlotBind(a, j);
-                b->controller = p2;
-                b->bin = p3;
-                b->index = p4;
+                b->controller = controller;
+                b->bin = bin;
+                b->index = index;
                 AtelResetLevel(a, j);
             }
             break;
         default:
             for (j = 0; j < ATEL_ACTOR_SLOTS; j++) {
                 bind = AtelGetSlotBind(a, j);
-                bind->controller = p2;
-                bind->bin = p3;
-                bind->index = p4;
+                bind->controller = controller;
+                bind->bin = bin;
+                bind->index = index;
                 AtelResetLevel(a, j);
-                if (a->hdr->type == 1) {
+                if (a->hdr->type == ATEL_ACTOR_CHARACTER) {
                     AtelInitLevelMoveParams(a, bind, j);
                 }
             }
@@ -407,7 +415,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     a->flags34.b.propagateCycle = 0;
     a->flags34.b.savedMotionGroups = 0;
     a->flags34.b.runInBattleEnd = 0;
-    a->config.bytes.soundId = 0xF;
+    a->config.bytes.soundId = ATEL_FOOT_DEFAULT;
     a->boundPcId = ATEL_PC_NONE;
     a->frameScale = 1.0f;
     a->systemEntries = 0;
@@ -420,10 +428,10 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     type = a->hdr->type;
     pos = AtelGetPosWorkAdrs(a);
     switch (type) {
-    case 4:
+    case ATEL_ACTOR_NO_POSITION:
         a->flags34.b.triggerEnabled = 1;
         break;
-    case 1:
+    case ATEL_ACTOR_CHARACTER:
         for (i = 0; i < 2; i++) {
             a->attachments.bindings.parts.characters[i] = 0;
             a->attachments.bindings.parts.elementIds[i] = 0;
@@ -441,11 +449,12 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
             a->particles[i].target = 0;
             a->particles[i].position.z = 0;
         }
-    case 2:
-    case 3:
-    case 5:
-    case 6:
-        pos->targetActor = 0xFFFF;
+        /* fallthrough */
+    case ATEL_ACTOR_LINE:
+    case ATEL_ACTOR_BOX:
+    case ATEL_ACTOR_COMPACT_LINE:
+    case ATEL_ACTOR_COMPACT_BOX:
+        pos->targetActor = ATEL_NO_ACTOR;
         pos->x = 0.0f;
         pos->y = 0.0f;
         pos->z = 0.0f;
@@ -462,7 +471,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
         pos->pose.rotation.roll = 0.0f;
         pos->interaction.facingAngle = 1.0471976f;
         pos->f4C = 1.0471976f;
-        if (type == 1) {
+        if (type == ATEL_ACTOR_CHARACTER) {
             pos->f44 = 1.0f;
             pos->interaction.radius = 2.0f;
             pos->contactRadius = 1.5f;
@@ -481,17 +490,17 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
         break;
     }
     switch (hdr->type) {
-    case 1:
-        a->systemEventMask = 0xF7;
+    case ATEL_ACTOR_CHARACTER:
+        a->systemEventMask = SYSTEM_EVENTS_ALL & ~(1 << ATEL_EVENT_TOUCH);
         break;
-    case 4:
+    case ATEL_ACTOR_NO_POSITION:
         a->systemEventMask = 0;
         break;
-    case 2:
-    case 3:
-    case 5:
-    case 6:
-        a->systemEventMask = 0xFF;
+    case ATEL_ACTOR_LINE:
+    case ATEL_ACTOR_BOX:
+    case ATEL_ACTOR_COMPACT_LINE:
+    case ATEL_ACTOR_COMPACT_BOX:
+        a->systemEventMask = SYSTEM_EVENTS_ALL;
         break;
     }
     Atel_InitFreeSignals(a);
@@ -499,21 +508,22 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
         AtelClearActorLocalVars(a);
     }
     {
-        ActorBind *b0 = AtelGetSlotBind(a, 0);
-        sig.request.sender = 0xFFFF;
-        sig.controller = b0->controller;
-        sig.bin = b0->bin;
-        sig.index = b0->index;
+        /* Entry 0 initializes the actor at high priority. Entry 1 runs at the base level. */
+        ActorBind *base = AtelGetSlotBind(a, 0);
+        sig.request.sender = ATEL_NO_ACTOR;
+        sig.controller = base->controller;
+        sig.bin = base->bin;
+        sig.index = base->index;
         sig.request.level = 7;
         sig.request.receiver = id;
-        sig.request.kind = 0;
+        sig.request.kind = ATEL_SIGNAL_REQUEST;
         sig.request.entry = 0;
     }
     AtelRegistSignal2(&sig.request);
     sig.request.level = 0;
     sig.request.entry = 1;
     AtelRegistSignal2(&sig.request);
-    AtelDecodeSignal(id, 10);
+    AtelDecodeSignal(id, ATEL_DECODE_ANY_LEVEL);
 }
 
 s32 AtelGetMyBufferSize(ScrBlobQ *bin) {
@@ -535,7 +545,7 @@ void AtelInitSourceCodeDebugWork(int id, AtelDbgWork *src)
     if (src != 0) {
         Actor *x = AtelGetBasicWork(id);
         int i = src->count - 1;
-        i = (i >= 0) ? ((i < 8) ? i : 7) : 0;
+        i = (i >= 0) ? ((i < ATEL_DEBUG_BUFFERS) ? i : ATEL_DEBUG_BUFFERS - 1) : 0;
         for (; i >= 0; i--) {
             x->data.debugBuffers[i] = src->entries[i].buffer;
         }
@@ -545,7 +555,7 @@ void AtelInitSourceCodeDebugWork(int id, AtelDbgWork *src)
 void AtelRemoveCtrlWork(int i) {
     EvGameState *r = AtelGetCtrlWork(i);
 
-    r->flags.w &= ~1;
+    r->flags.w &= ~ATEL_CTRL_ACTIVE;
     r->script = 0;
 }
 
@@ -556,7 +566,7 @@ void Event_SetPlayer(int id)
     float x, y, z;
 
     g_AtelCurCtrlWork->controlledActorId = id;
-    if (id != 0xFFFF) {
+    if (id != ATEL_NO_ACTOR) {
         st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
         s = g_AtelCurCtrlWork;
         x = st->x;
@@ -579,18 +589,18 @@ void Atel_ResetMsgWindowBank(s32 mode) {
     s32 i;
 
     AtelSetMenuExecStatus(mode);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
         win = AtelGetMesWinWork(i);
         win->x = 0;
         win->y = 0;
-        win->width = 0x200;
-        win->height = 0x1A0;
+        win->width = MENU_SCREEN_W;
+        win->height = MENU_SCREEN_H;
         win->col.w = 0x50000080;
 #ifndef FFX_ATEL_SHORT_WINDOW
         win->extraTypeFlags = 0;
 #endif
         win->message = g_AtelEmptyMessage;
-        win->status = 0;
+        win->status = TO_MSG_IDLE;
         win->options = 0;
         win->alignment = 0;
         win->flags = 0;
@@ -614,36 +624,32 @@ int Atel_GetWindowStatus(int id) {
 }
 
 
+/* Give the last waiting window focus and restore player control after battle and choices. */
 void AtelUpdateWindowStatus(void)
 {
-#ifdef FFX_TARGET_SEP28
-    /* DEBT(REG): keep the active window in s6 across the recovery trace. */
-    register int activeWindow EE_ONLY(__asm__("$22")) = 0;
-#else
     int activeWindow = 0;
-#endif
     int refresh = 0;
     int hasSelection = 0;
     int i;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < TO_MESSAGE_SLOTS; i++) {
         AtelMessageWindow *window = AtelGetMesWinWork(i);
         window->status = TOGetWindowStatus(i);
-        if (window->status == 4) {
-            window->status = 0;
+        if (window->status == TO_MSG_CLEAR) {
+            window->status = TO_MSG_IDLE;
         }
-        if (window->status != 0) {
-            if (window->flags & 2) {
+        if (window->status != TO_MSG_IDLE) {
+            if (window->flags & ATEL_MSG_CHOICE) {
                 hasSelection = 1;
             }
         }
-        if (window->status == 2) {
-            if (window->flags & 0x32) {
+        if (window->status == TO_MSG_OPEN) {
+            if (window->flags & (ATEL_MSG_CHOICE | ATEL_MSG_WAIT | ATEL_MSG_WAIT_CHOICE)) {
                 activeWindow = i;
             }
         }
     }
-    if (g_AtelCurCtrlWork->controllerId == 0) {
+    if (g_AtelCurCtrlWork->controllerId == ATEL_EVENT_CTRL) {
         if (g_AtelCurCtrlWork->ucRecoveryFrames != 0 && !AtelCheckMenuOtakaraFlag() && !AtelGetMenuExecStatus() && !MsBattleCheck_thunk()) {
             int c = g_AtelCurCtrlWork->ucRecoveryFrames;
             c--;
@@ -658,7 +664,7 @@ void AtelUpdateWindowStatus(void)
             g_AtelCurCtrlWork->ucRecoveryFrames = c;
         }
         if (g_AtelCurCtrlWork->flags.init.selecting != hasSelection) {
-            if (!(g_AtelCurCtrlWork->flags.u & 0x800)) {
+            if (!(g_AtelCurCtrlWork->flags.u & ATEL_CTRL_BLOCK_ON_CHOICE)) {
                 g_AtelCurCtrlWork->flags.init.selecting = 0;
             } else {
                 g_AtelCurCtrlWork->flags.init.selecting = hasSelection;
@@ -668,28 +674,29 @@ void AtelUpdateWindowStatus(void)
         if (refresh) {
             Atel_UcRestore();
         }
-        g_AtelCurCtrlWork->flags.init.hideMap = ((g_AtelCurCtrlWork->flags.u & 0x402) != 2);
+        g_AtelCurCtrlWork->flags.init.hideMap = ((g_AtelCurCtrlWork->flags.u & (ATEL_CTRL_UC | ATEL_CTRL_SELECTING)) != ATEL_CTRL_UC);
     }
     TOSetMessageWindowFocus(activeWindow);
 }
 
+/* Return 2 for a choice, 1 for an ordinary message awaiting input and 0 for no blocking window. */
 int Atel_WindowsBusy(void)
 {
     int i;
     AtelMessageWindow *window;
     u8 flags;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < TO_MESSAGE_SLOTS; i++)
     {
         window = AtelGetMesWinWork(i);
-        if ((u32)(window->status - 1) < 2U)
+        if ((u32)(window->status - TO_MSG_OPENING) < 2U)
         {
             flags = window->flags;
-            if (flags & 0x22)
+            if (flags & (ATEL_MSG_CHOICE | ATEL_MSG_WAIT_CHOICE))
                 return 2;
             if (window->options)
                 return 1;
-            if (flags & 0x10)
+            if (flags & ATEL_MSG_WAIT)
                 return 1;
         }
     }
@@ -700,16 +707,17 @@ void AtelSetVibrateStreamExt(AtelRumbleBank *v) {
     g_AtelCurCtrlWork->rumbleBank = v;
 }
 
-EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorWorkSize)
+/* A multi-script battle controller supplies its counts separately in AtelBattleSetUp. */
+EvGameState *AtelRequireCtrlWork(int controllerId, ScrBlobQ *script, u8 *actorWork, s32 actorWorkSize)
 {
     EvGameState *r;
     int i;
 
     ATEL_TRACE(g_AtelTraceCtrlSeparator);
-    ATEL_TRACE(g_AtelTraceCtrlExec, a0);
+    ATEL_TRACE(g_AtelTraceCtrlExec, controllerId);
     ATEL_TRACE(g_AtelTraceCtrlBasic, actorWork);
     ATEL_TRACE(g_AtelTraceCtrlSeparator);
-    r = AtelGetCtrlWork(a0);
+    r = AtelGetCtrlWork(controllerId);
 
     r->flags.init.active = 0;
     r->flags.init.closeMessage = 0;
@@ -762,7 +770,7 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->afterExec = 0;
     r->allowSignal = 0;
     r->messages = 0;
-    r->controllerId = a0;
+    r->controllerId = controllerId;
     r->rumbleBank = 0;
     r->ucRecoveryFrames = 0;
     r->w200 = 0;
@@ -771,15 +779,15 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->scriptFlags = 0;
     r->activeFrames = 0;
     r->resolveLocal = 0;
-    r->debugMode = 0;
-    r->controlledActorId = 0xFFFF;
-    r->script = a1;
+    r->debugMode = ATEL_DEBUG_NORMAL;
+    r->controlledActorId = ATEL_NO_ACTOR;
+    r->script = script;
     r->motion.previous[0] = 0;
     r->motion.previous[1] = 0;
     r->motion.previous[2] = 0;
     r->motion.previous[3] = 1.0f;
     r->motion.current[3] = 1.0f;
-    r->interactionActorId = 0xFFFF;
+    r->interactionActorId = ATEL_NO_ACTOR;
     r->flags.init.hideMap = 1;
     r->flags.init.blitzMap = 1;
     r->flags.init.drawMap = 0;
@@ -797,13 +805,13 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->interactionScore = 0;
     r->interactionRadiusBonus = 0;
     r->cameraWaterLevel = 0;
-    if (a1 != 0) {
-        r->actorCount = AtelGetActorNumber(a1);
-        r->namespaceCount = AtelGetNamespaceNumber(a1);
+    if (script != 0) {
+        r->actorCount = AtelGetActorNumber(script);
+        r->namespaceCount = AtelGetNamespaceNumber(script);
         r->h12 = r->actorCount;
-        r->lineCount = AtelGetLineNumber(a1);
-        r->eventLineCount = AtelGetELineNumber(a1);
-        r->backgroundCount = AtelGetBgNumber(a1);
+        r->lineCount = AtelGetLineNumber(script);
+        r->eventLineCount = AtelGetELineNumber(script);
+        r->backgroundCount = AtelGetBgNumber(script);
     } else {
         r->actorCount = 0;
         r->namespaceCount = 0;
@@ -812,7 +820,7 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
         r->eventLineCount = 0;
         r->backgroundCount = 0;
     }
-    AtelClearCtrlBreakPointers(a0);
+    AtelClearCtrlBreakPointers(controllerId);
     for (i = 0; i < 32; i++) {
         r->subA4[i].b0 = 0;
         r->subA4[i].b1 = 0;
@@ -827,9 +835,9 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
 void AtelSetUpCtrlWork(int i) {
     EvGameState *w = AtelGetCtrlWork(i);
 
-    w->flags.w |= 1;
+    w->flags.w |= ATEL_CTRL_ACTIVE;
     if (w->actorWork == 0) {
-        AtelReportError(0, 8);
+        AtelReportError(0, ATEL_ERROR_NO_ACTOR_WORK);
     }
     if (w->getActor == 0) {
         w->getActor = AtelGetBasicWork;
@@ -858,12 +866,12 @@ void AtelClearCtrlWorkActive(int id)
     AtelClearBasicWorkCache();
     r = AtelGetCtrlWork(id);
     r->activeFrames = 0;
-    r->flags.w &= ~1;
+    r->flags.w &= ~ATEL_CTRL_ACTIVE;
 }
 
 int AtelGetCtrlWorkStatus(int id)
 {
-    return AtelGetCtrlWork(id)->flags.byte & 1;
+    return AtelGetCtrlWork(id)->flags.byte & ATEL_CTRL_ACTIVE;
 }
 
 void AtelUcOff(void)
@@ -873,11 +881,11 @@ void AtelUcOff(void)
 
     for (; i < total; i++) {
         int type = AtelGetActorType(i);
-        if (type == 1) {
+        if (type == ATEL_ACTOR_CHARACTER) {
             Actor *a = AtelGetBasicWork(i);
             ActorState *pos = AtelGetPosWorkAdrs(a);
-            if (a->bindingType == type) {
-                if (a->flags34.w & 0x20) {
+            if (a->bindingType == ATEL_BIND_CHARACTER) {
+                if (a->flags34.w & ATEL_ACTOR_USER_CONTROLLED) {
                     a->flags34.b.userControlled = 0;
                     pos->speed = 0.0f;
                     if (a->character) {
@@ -897,17 +905,17 @@ void AtelUcOn(void)
     int i;
     int total = AtelGetCtrlworkActorTotal(g_AtelCurCtrlWork);
 
-    if (!(g_AtelCurCtrlWork->flags.u & 0x84000400)) {
+    if (!(g_AtelCurCtrlWork->flags.u & ATEL_CTRL_UC_BLOCKED)) {
         for (i = 0; i < total; i++) {
-            if (AtelGetActorType(i) == 1) {
+            if (AtelGetActorType(i) == ATEL_ACTOR_CHARACTER) {
                 Actor *a = AtelGetBasicWork(i);
-                int ok;
-                if (g_AtelCurCtrlWork->flags.u & 0x20) {
-                    ok = (a->flags34.u >> 19) & 1;
+                int enabled;
+                if (g_AtelCurCtrlWork->flags.u & ATEL_CTRL_CHAR) {
+                    enabled = (a->flags34.u >> ATEL_ACTOR_CTRL_CHAR_ENABLED_SHIFT) & 1;
                 } else {
-                    ok = (a->flags34.u >> 9) & 1;
+                    enabled = (a->flags34.u >> ATEL_ACTOR_UC_ENABLED_SHIFT) & 1;
                 }
-                if (a->bindingType == ATEL_BIND_CHARACTER && a->boundPcId != ATEL_PC_NONE && ok) {
+                if (a->bindingType == ATEL_BIND_CHARACTER && a->boundPcId != ATEL_PC_NONE && enabled) {
                     a->flags34.b.userControlled = 1;
                     if (a->id == g_AtelCurCtrlWork->controlledActorId && a->character) {
                         Sg_SetPlayer(a->character);
@@ -925,20 +933,20 @@ void AtelUcOn(void)
 
 void Atel_UcResume(void)
 {
-    int f = (g_AtelCurCtrlWork->flags.u & 0x22) != 0;
+    int requested = (g_AtelCurCtrlWork->flags.u & (ATEL_CTRL_UC | ATEL_CTRL_CHAR)) != 0;
 
     AtelUcOff();
-    if (!(g_AtelCurCtrlWork->flags.u & 0x84000400) && f) {
+    if (!(g_AtelCurCtrlWork->flags.u & ATEL_CTRL_UC_BLOCKED) && requested) {
         AtelUcOn();
     }
 }
 
 void Atel_UcRestore(void)
 {
-    int f = (g_AtelCurCtrlWork->flags.u >> 1) & 1;
+    int wasEnabled = (g_AtelCurCtrlWork->flags.u >> ATEL_CTRL_UC_SHIFT) & 1;
 
     Atel_UcResume();
-    g_AtelCurCtrlWork->flags.init.userControl = f;
+    g_AtelCurCtrlWork->flags.init.userControl = wasEnabled;
 }
 
 int AtelSetActorUcEnable(Actor *a, int on)
@@ -963,17 +971,17 @@ int AtelSetActorUcEnableCtrlChar(Actor *a, int on)
 
 int AtelGetNowCtrlTopId(void)
 {
-    int h = g_AtelCurCtrlWork->controlledActorId;
+    int actorId = g_AtelCurCtrlWork->controlledActorId;
 
-    if (h == 0xFFFF) {
-        h = -1;
+    if (actorId == ATEL_NO_ACTOR) {
+        actorId = -1;
     }
-    return h;
+    return actorId;
 }
 
 int AtelEventGetNowCtrlTopId(void)
 {
-    EvGameState *a = AtelChangeCurrentCtrl(0);
+    EvGameState *a = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     int r = AtelGetNowCtrlTopId();
 
     AtelSetCurrentCtrl(a);
@@ -1008,31 +1016,32 @@ int AtelGetActorBin(Actor *a) {
     return (a->config.raw >> 20) & 0xF;
 }
 
-void AtelSetCtrlChar(int v)
+/* Save the original actor once, even when control changes several times before restoration. */
+void AtelSetCtrlChar(int actorId)
 {
-    if (v >= 0) {
-        if (!(g_AtelCurCtrlWork->flags.u & 0x40)) {
-            g_AtelCurCtrlWork->flags.u |= 0x40;
+    if (actorId >= 0) {
+        if (!(g_AtelCurCtrlWork->flags.u & ATEL_CTRL_SAVED_ACTOR)) {
+            g_AtelCurCtrlWork->flags.u |= ATEL_CTRL_SAVED_ACTOR;
             g_AtelCurCtrlWork->savedActorId = g_AtelCurCtrlWork->controlledActorId;
         }
     } else {
-        if (g_AtelCurCtrlWork->flags.u & 0x40) {
-            v = g_AtelCurCtrlWork->savedActorId;
-            g_AtelCurCtrlWork->flags.w &= ~0x40;
+        if (g_AtelCurCtrlWork->flags.u & ATEL_CTRL_SAVED_ACTOR) {
+            actorId = g_AtelCurCtrlWork->savedActorId;
+            g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_SAVED_ACTOR;
         } else {
-            v = -1;
+            actorId = -1;
         }
     }
-    if (g_AtelCurCtrlWork->controlledActorId != 0xFFFF) {
+    if (g_AtelCurCtrlWork->controlledActorId != ATEL_NO_ACTOR) {
         AtelSetActorUcEnableCtrlChar(AtelGetBasicWork(g_AtelCurCtrlWork->controlledActorId), 0);
         Atel_UcRestore();
     }
-    if (v >= 0 && v != 0xFFFF) {
-        Event_SetPlayer(v);
-        AtelSetActorUcEnableCtrlChar(AtelGetBasicWork(v), 1);
-        g_AtelCurCtrlWork->flags.u |= 0x20;
+    if (actorId >= 0 && actorId != ATEL_NO_ACTOR) {
+        Event_SetPlayer(actorId);
+        AtelSetActorUcEnableCtrlChar(AtelGetBasicWork(actorId), 1);
+        g_AtelCurCtrlWork->flags.u |= ATEL_CTRL_CHAR;
     } else {
-        g_AtelCurCtrlWork->flags.w &= ~0x20;
+        g_AtelCurCtrlWork->flags.w &= ~ATEL_CTRL_CHAR;
     }
     Atel_UcRestore();
 }
@@ -1046,15 +1055,15 @@ void Atel_ExecCtrlWorks(int from, int to)
     for (i = from; i < to; i++) {
         AtelChangeCurrentCtrl(i);
         g_AtelCtrlWorkIndex = i;
-        if (g_AtelCurCtrlWork->debugMode < 3) {
-            if (g_AtelCurCtrlWork->flags.u & 1) {
+        if (g_AtelCurCtrlWork->debugMode < ATEL_DEBUG_PAUSED) {
+            if (g_AtelCurCtrlWork->flags.u & ATEL_CTRL_ACTIVE) {
                 g_AtelCurCtrlWork->onEvent(g_AtelCurCtrlWork);
-                if (g_AtelCurCtrlWork->flags.u & 8) {
+                if (g_AtelCurCtrlWork->flags.u & ATEL_CTRL_INIT_DONE) {
                     g_AtelCurCtrlWork->activeFrames++;
                 }
             }
-            if (g_AtelCurCtrlWork->debugMode == 1 || g_AtelCurCtrlWork->debugMode == 2) {
-                g_AtelCurCtrlWork->debugMode = 3;
+            if (g_AtelCurCtrlWork->debugMode == ATEL_DEBUG_STEP || g_AtelCurCtrlWork->debugMode == ATEL_DEBUG_RUN_TO_PAUSE) {
+                g_AtelCurCtrlWork->debugMode = ATEL_DEBUG_PAUSED;
             }
         }
     }
@@ -1064,12 +1073,12 @@ void Atel_ExecCtrlWorks(int from, int to)
 
 void AtelExec(void)
 {
-    Atel_ExecCtrlWorks(0, 6);
+    Atel_ExecCtrlWorks(ATEL_EVENT_CTRL, ATEL_MENU_CTRL);
 }
 
 void AtelMenuExec(void)
 {
-    Atel_ExecCtrlWorks(6, 7);
+    Atel_ExecCtrlWorks(ATEL_MENU_CTRL, ATEL_CTRL_COUNT);
 }
 
 void AtelInitActor(void)
@@ -1084,7 +1093,7 @@ void AtelRemoveTotal(void)
     AtelRemoveActorBuffer();
 }
 
-void AtelBindActorHeader(int id, ScrBlobQ *bin, int aux, int index)
+void AtelBindActorHeader(int id, ScrBlobQ *bin, int scriptFlags, int index)
 {
     Actor *x;
     int i;
@@ -1093,9 +1102,9 @@ void AtelBindActorHeader(int id, ScrBlobQ *bin, int aux, int index)
     x = AtelGetBasicWork(id);
     hdr = AtelGetIndexWork(bin, index);
     x->blob = bin;
-    x->scriptFlags = aux;
+    x->scriptFlags = scriptFlags;
     x->hdr = hdr;
-    for (i = 7; i >= 0; i--) {
+    for (i = ATEL_DEBUG_BUFFERS - 1; i >= 0; i--) {
         x->data.debugBuffers[i] = 0;
     }
 }

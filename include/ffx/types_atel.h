@@ -349,7 +349,7 @@ typedef struct ScrBlobQ {
     int byteSize;
     u16 lineCount;
     u16 backgroundCount;
-    u16 h18;
+    u16 cameraActorId;
     u16 h1A;
     u16 eventLineCount;
     u16 h1E;
