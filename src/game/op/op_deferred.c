@@ -126,14 +126,6 @@ void op_ot_draw(void) {
 
 #include "op_bucket.h"
 
-typedef struct OpDeferredPacket {
-    OpChain10 chain;
-    u16 isShape, kind;
-    struct OpDeferredPacket *next;
-    u32 reserved;
-    void *object;
-} OpDeferredPacket;
-
 typedef struct OpDeferredQueue {
     int count;
     OpDeferredPacket *first;
@@ -222,10 +214,10 @@ int op_deferred_handler(int channel)
             g_OpDeferredProcessed++;
             switch (entry->isShape) {
             case DRAW_MODEL:
-                op1_md_draw(entry->object, (OpMdDrawReq *)(entry + 1));
+                op1_md_draw(entry->object, (OpMdDrawReq *)entry->request);
                 break;
             case DRAW_SHAPE:
-                op_shape_draw(entry->object, (ShapeDrawParams *)(entry + 1));
+                op_shape_draw(entry->object, (ShapeDrawParams *)entry->request);
                 break;
             }
             {

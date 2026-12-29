@@ -685,7 +685,7 @@ u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
     if (!(mode & MODEL_REQ_PATH3) && (flags & OP_DRAW_DEFERRED)) {
         /* DEBT(REG): retain the packet and saved request across the
          * ordering table call. The transform stores use s0 as their base. */
-        register u8 *pkt __asm__("$19");
+        register OpDeferredPacket *pkt __asm__("$19");
         u_long128 header;
         register OpMdDrawReq *copy __asm__("$16");
         register OpMdDrawReq *saved __asm__("$20");
@@ -698,13 +698,13 @@ u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
         /* Queue eight quadwords of request data after the packet header. */
         in = (const u_long128 *)req;
         header = in[0];
-        pkt = req->packet;
+        pkt = (OpDeferredPacket *)req->packet;
         secondMatrix = req->secondMatrix;
-        *(u_long128 *)(pkt + 32) = header;
+        pkt->request[0] = header;
         /* DEBT(ORDER): write the first quadword relative to pkt before
          * deriving the two request pointers for the remaining stores. */
         __asm__ volatile("" : "+r"(pkt));
-        copy = (OpMdDrawReq *)(pkt + 32);
+        copy = (OpMdDrawReq *)pkt->request;
         saved = copy;
         __asm__ volatile("" : "+r"(copy), "+r"(saved));
         ((u_long128 *)copy)[1] = in[1];
@@ -717,12 +717,12 @@ u8 *op1_md_draw(OmdH *omd, OpMdDrawReq *req)
         OP_SAVE_TRANSFORMS(copy, req, secondMatrix, 128, 192, 32, 68);
         /* The original cursor is relative to pkt even when a second
          * transform extends past that offset. */
-        next = pkt + 256;
+        next = (u8 *)pkt + 256;
         __asm__ volatile("" : "+r"(next)); /* DEBT(ORDER): advance before projecting the origin. */
         scale = 0x3000;
         OP_DRAW_DEPTH(depth, saved, scale);
         op_packet_add_ot_deferred(pkt, depth / scale, 0, 0, 0);
-        *(OmdH **)(pkt + 28) = omd;
+        pkt->object = omd;
         saved->flags |= MODEL_REQ_PATH3;
         saved->flags &= ~(OP_DRAW_DEFERRED | MODEL_REQ_ORDERED);
 
@@ -3072,8 +3072,8 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
         if (draw->flags & OP_DRAW_DEFERRED) {
             /* DEBT(REG): pkt and copy must survive the bucket insertion.
              * The middle quadword uses v1 between the two transfers via v0. */
-            register u8 *pkt __asm__("$18") = draw->packet;
-            register ShapeDrawParams *copy __asm__("$16") = (ShapeDrawParams *)(pkt + 32);
+            register OpDeferredPacket *pkt __asm__("$18") = (OpDeferredPacket *)draw->packet;
+            register ShapeDrawParams *copy __asm__("$16") = (ShapeDrawParams *)pkt->request;
             s32 scale;
             register u_long128 middle __asm__("$3");
             void *secondMatrix = draw->secondMatrix;
@@ -3087,7 +3087,8 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
             scale = 0x3000;
             OP_DRAW_DEPTH(lastDepth, copy, scale);
             op_packet_add_ot_deferred(pkt, lastDepth / scale, 0, 1, 1);
-            *(OpShapePacket **)(pkt + 28) = shape;
+            /* DEBT(CAST): a void pointer store delays the secondMatrix load. */
+            *(OpShapePacket **)&pkt->object = shape;
             copy->flags |= SHAPE_DRAW_PATH3;
             copy->flags &= ~OP_DRAW_DEFERRED;
             if (draw->secondMatrix == 0) {
