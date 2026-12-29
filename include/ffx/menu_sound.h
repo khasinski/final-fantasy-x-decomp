@@ -8,6 +8,8 @@
 #define MENU_SE_ERROR 0x80000003 /* cannot be chosen */
 #define MENU_SE_CANCEL 0x80000004 /* also a change of the page or character */
 #define MENU_SE_GIL 0x8000000E /* bought or sold */
+#define MENU_SE_SPHERE_LEVEL 0x80000017 /* an AP row flashes */
+#define MENU_SE_REWARD_COUNT 0x80000018 /* loops while tallying AP or gil */
 #define MENU_SE_EQUIP 0x80000038
 #define MENU_SE_HEAL 0x80000062 /* an item or command gives HP or MP back */
 #define MENU_SE_CUSTOMIZE 0x80000063 /* added an ability to a weapon or armor */
