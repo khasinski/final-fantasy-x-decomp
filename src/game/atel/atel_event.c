@@ -770,7 +770,7 @@ void Atel_CheckPause(void)
     save = AtelChangeCurrentCtrl(0);
     gs = AtelGetCurCtrlWork();
 
-    gs->f210.w &= ~4;
+    gs->eventFlags.w &= ~4;
     if (g_AtelPauseDelay != 0) {
         g_AtelPauseDelay--;
     }
@@ -824,16 +824,16 @@ void Atel_CheckPause(void)
             }
         }
     }
-    if ((((u32)gs->f210.w >> 4) & 1) == 0) {
+    if ((((u32)gs->eventFlags.w >> 4) & 1) == 0) {
         AtelClearPauseFlag();
         ok = 0;
         g_AtelPauseDelay = 12;
     }
-    if ((((u32)gs->f210.w >> 3) & 1) == 0) {
+    if ((((u32)gs->eventFlags.w >> 3) & 1) == 0) {
         AtelClearPauseFlag();
         ok = 0;
     }
-    if ((((u32)gs->f210.w >> 1) & 1) != 0) {
+    if ((((u32)gs->eventFlags.w >> 1) & 1) != 0) {
         AtelClearPauseFlag();
         ok = 0;
         g_AtelPauseDelay = 12;
@@ -851,7 +851,7 @@ void Atel_CheckPause(void)
     if (ok != 0 && g_AtelPauseFlag != 0) {
         ATEL_TRACE(g_AtelTracePause);
         Sg_MenuSetReserve(hdd | 0x41000000U);
-        gs->f210.w |= 4;
+        gs->eventFlags.w |= 4;
         AtelClearPauseFlag();
         g_AtelPauseDelay = 12;
     }
@@ -876,7 +876,7 @@ void AtelExecSoftWareReset(void)
     if (gs->flags.u & 0x80000000) {
         ok = 0;
     }
-    if (((u32)gs->f210.w >> 1) & 1) {
+    if (((u32)gs->eventFlags.w >> 1) & 1) {
         ok = 0;
     }
     if (MovieIsActive()) {
@@ -889,7 +889,7 @@ void AtelExecSoftWareReset(void)
         ok = 0;
         break;
     }
-    if ((((u32)gs->f210.w >> 4) & 1) == 0) {
+    if ((((u32)gs->eventFlags.w >> 4) & 1) == 0) {
         ok = 0;
     }
     if (AtelGetNowEventJumpId() == 0x15C) {
@@ -901,7 +901,7 @@ void AtelExecSoftWareReset(void)
     if (AtelGetNowEventJumpId() == 0x17) {
         ok = 0;
     }
-    if ((((u32)gs->f210.w >> 6) & 1) == 0) {
+    if ((((u32)gs->eventFlags.w >> 6) & 1) == 0) {
         ok = 0;
     }
     if (TkSndIsStandbyVoice()) {

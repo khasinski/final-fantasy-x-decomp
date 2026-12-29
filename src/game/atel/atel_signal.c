@@ -628,13 +628,13 @@ void Atel_GetEventActorRot(int id, float *pitch, float *yaw, float *roll) {
 void AtelSetBattleStatus(int enabled) {
     EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
 
-    g_AtelCurCtrlWork->f210.b.b0 = (enabled != 0);
+    g_AtelCurCtrlWork->eventFlags.b.encounters = (enabled != 0);
     AtelSetCurrentCtrl(old);
 }
 
 int AtelGetBattleStatus(void) {
     EvGameState *old = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
-    int enabled = g_AtelCurCtrlWork->f210.b.b0;
+    int enabled = g_AtelCurCtrlWork->eventFlags.b.encounters;
 
     AtelSetCurrentCtrl(old);
     return enabled;
@@ -711,7 +711,7 @@ void AtelUpdateBattleStatus(void)
     if (AtelGetCtrlWorkStatus(ATEL_EVENT_CTRL) != 0) {
         SaveData *rec = TkGetSaveEventAddress();
         float dist;
-        if (((u32)g_AtelCurCtrlWork->f210.w >> ATEL_JUMP_PENDING_SHIFT) & 1) {
+        if (((u32)g_AtelCurCtrlWork->eventFlags.w >> ATEL_JUMP_PENDING_SHIFT) & 1) {
             MsBattleExeClear();
         }
         dist = TkMtSquareRoot(TkMtSquareAdd(
@@ -720,7 +720,7 @@ void AtelUpdateBattleStatus(void)
             g_AtelCurCtrlWork->motion.previous[2] - g_AtelCurCtrlWork->motion.current[2]));
         if (g_AtelCurCtrlWork->controlledActorId != ATEL_NO_ACTOR &&
             (g_AtelCurCtrlWork->flags.w & (blocked | required)) == required && g_AtelCurCtrlWork->activeFrames >= 7) {
-            u32 flags = g_AtelCurCtrlWork->f210.w;
+            u32 flags = g_AtelCurCtrlWork->eventFlags.w;
             if ((flags & ATEL_ENCOUNTERS) && (rec->control10.flags & (SAVE_ENCOUNTERS | SAVE_DUMMY_ENCOUNTERS))) {
                 if (!((flags >> ATEL_PAUSE_REQUEST_SHIFT) & 1)) {
                     encounterDistance = dist;

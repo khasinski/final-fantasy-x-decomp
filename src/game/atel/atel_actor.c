@@ -1169,7 +1169,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int clearBattle)
         op_event_effect_init();
         ATEL_TRACE(g_AtelTraceEffectInitialized);
         AtelClearPauseFlag();
-        w->f210.b.b4 = 1;
+        w->eventFlags.b.inputReady = 1;
     } else {
         sprintf(buf, g_AtelCtrlEventInitFmt, w->initPass);
         EE_PROTO(int (*)(const char *), AtelPs2DebugString)(buf); /* an int result is reserved here, AtelEventSetUp calls it as void */

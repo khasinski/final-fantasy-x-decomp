@@ -1479,7 +1479,7 @@ void Native_01c5_AlBhedDictionary(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int mode;
     int port;
 
-    game->f210.w &= ~ATEL_INPUT_READY;
+    game->eventFlags.w &= ~ATEL_INPUT_READY;
     mode = AtelPopStackInteger(a, ctx);
     port = AtelPopStackInteger(a, ctx);
     ATEL_TRACE(g_AtelTraceCardMode, mode);
@@ -1861,7 +1861,7 @@ int Native_01c5_AlBhedDictionary_Result(Actor *a, AtelOpState *op)
             result = DICT_NOT_FOUND;
         }
     }
-    game->f210.w |= ATEL_INPUT_READY;
+    game->eventFlags.w |= ATEL_INPUT_READY;
     return result;
 }
 

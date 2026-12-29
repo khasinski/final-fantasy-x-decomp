@@ -75,7 +75,7 @@ int Native_0241_SetPauseEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
     EvGameState *g = AtelGetCurCtrlWork();
 
-    g->f210.w = (g->f210.w & ~ATEL_PAUSE_ENABLE) | (on << ATEL_PAUSE_ENABLE_SHIFT);
+    g->eventFlags.w = (g->eventFlags.w & ~ATEL_PAUSE_ENABLE) | (on << ATEL_PAUSE_ENABLE_SHIFT);
     return on;
 }
 
@@ -83,7 +83,7 @@ int Native_024d_SetSoftResetEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
     EvGameState *g = AtelGetCurCtrlWork();
 
-    g->f210.w = (g->f210.w & ~ATEL_RESET_ENABLE) | (on << ATEL_RESET_ENABLE_SHIFT);
+    g->eventFlags.w = (g->eventFlags.w & ~ATEL_RESET_ENABLE) | (on << ATEL_RESET_ENABLE_SHIFT);
     return on;
 }
 

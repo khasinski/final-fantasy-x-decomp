@@ -746,13 +746,13 @@ EvGameState *AtelRequireCtrlWork(int controllerId, ScrBlobQ *script, u8 *actorWo
     r->flags.init.waterKick = 1;
     r->flags.init.minimapCtrlTop = 1;
     r->flags.init.forceMap = 0;
-    r->f210.b.b0 = 1;
-    r->f210.b.b1 = 0;
-    r->f210.b.b2 = 0;
-    r->f210.b.b3 = 1;
-    r->f210.b.b4 = 0;
+    r->eventFlags.b.encounters = 1;
+    r->eventFlags.b.jumpPending = 0;
+    r->eventFlags.b.pauseRequested = 0;
+    r->eventFlags.b.pauseEnabled = 1;
+    r->eventFlags.b.inputReady = 0;
 #ifndef FFX_TARGET_JP
-    r->f210.b.b5 = 0;
+    r->eventFlags.b.b5 = 0;
 #endif
     r->actorWork = actorWork;
     r->actorWorkSize = actorWorkSize;
@@ -792,9 +792,9 @@ EvGameState *AtelRequireCtrlWork(int controllerId, ScrBlobQ *script, u8 *actorWo
     r->flags.init.blitzMap = 1;
     r->flags.init.drawMap = 0;
 #ifdef FFX_TARGET_JP
-    r->f210.b.b5 = 0;
+    r->eventFlags.b.b5 = 0;
 #endif
-    r->f210.b.b6 = 1;
+    r->eventFlags.b.resetEnabled = 1;
 #ifndef FFX_TARGET_JP
     r->w214 = -1;
 #endif

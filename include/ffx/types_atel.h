@@ -953,16 +953,16 @@ typedef struct EvGameState {
     union {
         s32 w;
         struct {
-            unsigned b0 : 1;
-            unsigned b1 : 1;
-            unsigned b2 : 1;
-            unsigned b3 : 1;
-            unsigned b4 : 1;
+            unsigned encounters : 1;
+            unsigned jumpPending : 1;
+            unsigned pauseRequested : 1;
+            unsigned pauseEnabled : 1;
+            unsigned inputReady : 1;
             unsigned b5 : 1;
-            unsigned b6 : 1;
+            unsigned resetEnabled : 1;
             unsigned pad : 25;
         } b;
-    } f210;
+    } eventFlags;
     s32 w214;
     AtelActorMotion motion;
 } EvGameState;

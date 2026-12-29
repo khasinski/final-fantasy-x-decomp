@@ -1663,7 +1663,7 @@ void AtelResetForSoftReset(void)
     Sg_CacheClear();
     prev = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_EVENT_JUMP;
-    g_AtelCurCtrlWork->f210.w |= ATEL_JUMP_PENDING;
+    g_AtelCurCtrlWork->eventFlags.w |= ATEL_JUMP_PENDING;
     AtelResetScreenFilters();
 #if !defined(FFX_MSG_EARLY)
     Atel_ResetTextLanguage();
@@ -1710,7 +1710,7 @@ void AtelResetForGameOver(void) {
     AtelSetMovieState(ATEL_MOVIE_RELEASE);
     prev = AtelChangeCurrentCtrl(ATEL_EVENT_CTRL);
     g_AtelCurCtrlWork->flags.w |= ATEL_CTRL_EVENT_JUMP;
-    g_AtelCurCtrlWork->f210.w |= ATEL_JUMP_PENDING;
+    g_AtelCurCtrlWork->eventFlags.w |= ATEL_JUMP_PENDING;
     AtelResetScreenFilters();
 #ifndef FFX_MSG_LEGACY
     Atel_ResetTextLanguage();

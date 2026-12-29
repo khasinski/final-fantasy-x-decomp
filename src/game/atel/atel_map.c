@@ -1046,7 +1046,7 @@ void AtelSetEventJump2(int a, int b, int c) {
         AtelCallEventHookA();
         MsBattleExeClear();
         g_AtelCurCtrlWork->flags.w &= ~0x80;
-        g_AtelCurCtrlWork->f210.w |= 2;
+        g_AtelCurCtrlWork->eventFlags.w |= 2;
         AtelSetSnd3dVolumeDiffRatio(-0.06666667f);
         if (c != 0) {
             s = AtelGetMapFadeFrames();

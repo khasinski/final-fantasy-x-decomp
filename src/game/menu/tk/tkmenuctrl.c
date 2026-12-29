@@ -1591,7 +1591,7 @@ void TkMenuPause(int showMessage)
     if (showMessage != 0) {
         resumeButtons = 0xFFFF;
     }
-    if (work->f210.b.b4) {
+    if (work->eventFlags.b.inputReady) {
         SgDBuffDc *db = Sg_GetDBuffDC(&frameCount);
         int gray = 0x80;
         int waitRelease = 1;
