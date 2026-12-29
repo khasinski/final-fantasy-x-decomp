@@ -468,11 +468,11 @@ void op_ot_draw(void) {
     sceGsSyncPath(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketAfterPpp);
-    if (g_OpSysFlags.b[7] != 0) {
+    if (g_OpSysFlags.b[OP_SYS_WOT] != 0) {
         op_wot_chain_init();
     }
     op_func_before_wot_run();
-    if (g_OpSysFlags.b[7] != 0) {
+    if (g_OpSysFlags.b[OP_SYS_WOT] != 0) {
         sceGsSyncPath(0, 0);
         FlushCache(0);
         sceDmaSend(g_OpDmaGif, g_OpWotBucket);
