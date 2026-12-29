@@ -210,13 +210,6 @@ int op_log2_ceil(int n)
     return log;
 }
 
-/* One quadword as the DMA controller reads it, so the address is a 32-bit word on every host. */
-typedef struct OpDmaTag {
-    u32 tag;
-    u32 address;
-    u64 upper;
-} OpDmaTag;
-
 /* One upload of the 16x16 block in the scratchpad: transfer registers inline, pixels by reference. */
 typedef struct OpVramTransfer {
     OpDmaTag count;

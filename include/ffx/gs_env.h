@@ -3,6 +3,11 @@
 
 #include "ffx/types.h"
 
+/* GIFtag written as two doublewords. The low nibble of registers is REGS0. */
+typedef struct GifPacketTag {
+    u64 tag, registers;
+} GifPacketTag;
+
 typedef union {
     GsAdPacket ad;
     u_long128 quad;

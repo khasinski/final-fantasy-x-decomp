@@ -38,6 +38,22 @@ typedef struct DmaChannelRegs {
 
 typedef volatile DmaChannelRegs DmaChannel; /* volatile: DMA channel registers (HW MMIO) */
 
+/* CHCR. STR also reads back as one while a transfer is in progress. */
+#define DMA_CHCR_STR 0x100
+#define DMA_CHCR_SEND_CHAIN (DMA_CHCR_STR | 0x5)
+
+enum {
+    DMA_CHAN_VIF0 = 0, DMA_CHAN_VIF1 = 1, DMA_CHAN_GIF = 2,
+    DMA_CHAN_FROM_SPR = 8, DMA_CHAN_TO_SPR = 9
+};
+
+/* Wire format, including on hosts with 64-bit pointers. */
+typedef struct OpDmaTag {
+    u32 tag;
+    u32 address;
+    u32 upper[2];
+} OpDmaTag;
+
 /* The three graphics channels are addressed relative to VIF0 at 0x10008000. */
 typedef struct DmaRegisterMap {
     DmaChannel vif0;
@@ -101,7 +117,7 @@ typedef struct DmaRegisterMap {
 static inline void dmaWaitGif(void)
 {
 wait:
-    if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
+    if (*(volatile u32 *)0x1000A000 & DMA_CHCR_STR) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
         goto wait; /* DEBT(GOTO): the original builds the address again in every round; gcc moves it out of a while or do loop */
     }
 }
