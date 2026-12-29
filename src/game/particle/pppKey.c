@@ -1,236 +1,156 @@
 /* tu_290 0x26ac38-0x26b218: low; unk_26AC38 (config/tu_map.tsv) */
-/* Particle programs that animate a value of four numbers in the work area of an object, as floats, 32-bit or 16-bit
- * integers. When the time of an event comes, its numbers are added to the value, or to a rate that is added to the
- * value every frame. The matching clear functions reset the value or the rate. */
+/* A key changes either the value itself or its rate. Integration applies the
+ * new rate on the frame of the key and keeps adding it until the next change.
+ * The B and Float4Key2 callbacks have distinct entries with the same math. */
 #include "common.h"
-#include "vu0.h"
-#include "ffx/particle_vector.h"
+#include "ffx/particle_key.h"
 #include "ffx/particle_prog_ext.h"
-#include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
 #include "ffx/particle_tables.h"
-#include "ffx/particle_work_ext.h"
 
-void pppFloat4KeyAdd(char *a0, int *a1, char *a2) {
-    char *p;
-    int *q;
-    int off;
+enum { VALUE_SLOT, RATE_SLOT };
 
-    if (g_pppUpdatePaused == 0 && a1[0] == *(int *)(a0 + 0xC)) {
-        q = a1 + 4;
-        off = **(int **)(a2 + 0xC) + 0xA0;
-        p = a0 + off;
-        VU0_ADD_XYZW_VF10(p, p, q);
+static inline void addFloatKey(ScriptWork *base, ParticleKeyFloat4 *key, T6_PrEnt *ctx) {
+    if (!g_pppUpdatePaused && key->frameTime == base->frameTime) {
+        float *value = SLOT_WORK(float, base, ctx, VALUE_SLOT);
+        VU0_ADD_XYZW_VF10(value, value, key->delta);
     }
 }
 
-void pppFloat4KeyClear(char *a0, char *a1) {
-    a0 += **(int **)(a1 + 0xC) + 0xA0;
-    VU0_STORE_UNIT_W_NOP(a0);
-}
+static inline void integrateFloatKey(ScriptWork *base, ParticleKeyFloat4 *key, T6_PrEnt *ctx) {
+    float *value = SLOT_WORK(float, base, ctx, VALUE_SLOT);
+    float *rate = SLOT_WORK(float, base, ctx, RATE_SLOT);
 
-void pppFloat4KeyIntegrate(char *a0, int *a1, char *a2) {
-    int *offs = *(int **)(a2 + 0xC);
-    char *p0 = a0 + (offs[0] + 0xA0);
-    char *p1 = a0 + (offs[1] + 0xA0);
-
-    if (g_pppUpdatePaused == 0) {
-        if (a1[0] == *(int *)(a0 + 0xC)) {
-            int *q = a1 + 4;
-            VU0_ADD_XYZW_VF10(p1, p1, q);
+    if (!g_pppUpdatePaused) {
+        if (key->frameTime == base->frameTime) {
+            VU0_ADD_XYZW_VF10(rate, rate, key->delta);
         }
-        VU0_ADD_XYZW_VF10(p0, p0, p1);
+        VU0_ADD_XYZW_VF10(value, value, rate);
     }
 }
 
-void pppFloat4KeyClearRate(char *a0, char *a1) {
-    a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    VU0_STORE_UNIT_W_NOP(a0);
+void pppFloat4KeyAdd(ScriptWork *base, ParticleKeyFloat4 *key, T6_PrEnt *ctx) {
+    addFloatKey(base, key, ctx);
 }
 
-void pppFloat4KeyIntegrateB(char *a0, int *a1, char *a2) {
-    int *offs = *(int **)(a2 + 0xC);
-    char *p0 = a0 + (offs[0] + 0xA0);
-    char *p1 = a0 + (offs[1] + 0xA0);
+void pppFloat4KeyClear(ScriptWork *base, T6_PrEnt *ctx) {
+    VU0_STORE_UNIT_W_NOP(SLOT_WORK(float, base, ctx, VALUE_SLOT));
+}
 
-    if (g_pppUpdatePaused == 0) {
-        if (a1[0] == *(int *)(a0 + 0xC)) {
-            int *q = a1 + 4;
-            VU0_ADD_XYZW_VF10(p1, p1, q);
+void pppFloat4KeyIntegrate(ScriptWork *base, ParticleKeyFloat4 *key, T6_PrEnt *ctx) {
+    integrateFloatKey(base, key, ctx);
+}
+
+void pppFloat4KeyClearRate(ScriptWork *base, T6_PrEnt *ctx) {
+    VU0_STORE_UNIT_W_NOP(SLOT_WORK(float, base, ctx, RATE_SLOT));
+}
+
+void pppFloat4KeyIntegrateB(ScriptWork *base, ParticleKeyFloat4 *key, T6_PrEnt *ctx) {
+    integrateFloatKey(base, key, ctx);
+}
+
+void pppFloat4KeyClearRateB(ScriptWork *base, T6_PrEnt *ctx) {
+    VU0_STORE_UNIT_W_NOP(SLOT_WORK(float, base, ctx, RATE_SLOT));
+}
+
+void pppInt4KeyAdd(ScriptWork *base, ParticleKeyInt4 *key, T6_PrEnt *ctx) {
+    if (!g_pppUpdatePaused && key->frameTime == base->frameTime) {
+        s32 *value = SLOT_WORK(s32, base, ctx, VALUE_SLOT);
+        mmi_add_s32x4(value, value, key->delta);
+    }
+}
+
+void pppInt4KeyClear(ScriptWork *base, T6_PrEnt *ctx) {
+    MMI_SQ_ZERO(0, SLOT_WORK(s32, base, ctx, VALUE_SLOT));
+}
+
+static inline void integrateIntKey(ScriptWork *base, ParticleKeyInt4 *key, T6_PrEnt *ctx) {
+    s32 *value = SLOT_WORK(s32, base, ctx, VALUE_SLOT);
+    s32 *rate = SLOT_WORK(s32, base, ctx, RATE_SLOT);
+
+    if (!g_pppUpdatePaused) {
+        if (key->frameTime == base->frameTime) {
+            mmi_add_s32x4(rate, rate, key->delta);
         }
-        VU0_ADD_XYZW_VF10(p0, p0, p1);
+        mmi_add_s32x4(value, value, rate);
     }
 }
 
-void pppFloat4KeyClearRateB(char *a0, char *a1) {
-    a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    VU0_STORE_UNIT_W_NOP(a0);
+void pppInt4KeyIntegrate(ScriptWork *base, ParticleKeyInt4 *key, T6_PrEnt *ctx) {
+    integrateIntKey(base, key, ctx);
 }
 
-void pppInt4KeyAdd(char *a0, int *a1, char *a2) {
-    char *p;
-    int *q;
-    int off;
+void pppInt4KeyClearRate(ScriptWork *base, T6_PrEnt *ctx) {
+    MMI_SQ_ZERO(0, SLOT_WORK(s32, base, ctx, RATE_SLOT));
+}
 
-    if (g_pppUpdatePaused == 0 && a1[0] == *(int *)(a0 + 0xC)) {
-        q = a1 + 4;
-        off = **(int **)(a2 + 0xC) + 0xA0;
-        p = a0 + off;
-        mmi_add_s32x4(p, p, q);
+void pppInt4KeyIntegrateB(ScriptWork *base, ParticleKeyInt4 *key, T6_PrEnt *ctx) {
+    integrateIntKey(base, key, ctx);
+}
+
+void pppInt4KeyClearRateB(ScriptWork *base, T6_PrEnt *ctx) {
+    MMI_SQ_ZERO(0, SLOT_WORK(s32, base, ctx, RATE_SLOT));
+}
+
+void pppFloat4Key2Add(ScriptWork *base, ParticleKeyFloat4 *key, T6_PrEnt *ctx) {
+    addFloatKey(base, key, ctx);
+}
+
+void pppFloat4Key2Clear(ScriptWork *base, T6_PrEnt *ctx) {
+    VU0_STORE_UNIT_W_NOP(SLOT_WORK(float, base, ctx, VALUE_SLOT));
+}
+
+void pppFloat4Key2Integrate(ScriptWork *base, ParticleKeyFloat4 *key, T6_PrEnt *ctx) {
+    integrateFloatKey(base, key, ctx);
+}
+
+void pppFloat4Key2ClearRate(ScriptWork *base, T6_PrEnt *ctx) {
+    VU0_STORE_UNIT_W_NOP(SLOT_WORK(float, base, ctx, RATE_SLOT));
+}
+
+void pppFloat4Key2IntegrateB(ScriptWork *base, ParticleKeyFloat4 *key, T6_PrEnt *ctx) {
+    integrateFloatKey(base, key, ctx);
+}
+
+void pppFloat4Key2ClearRateB(ScriptWork *base, T6_PrEnt *ctx) {
+    VU0_STORE_UNIT_W_NOP(SLOT_WORK(float, base, ctx, RATE_SLOT));
+}
+
+void pppShort4KeyAdd(ScriptWork *base, ParticleKeyShort4 *key, T6_PrEnt *ctx) {
+    if (!g_pppUpdatePaused && key->frameTime == base->frameTime) {
+        s16 *value = SLOT_WORK(s16, base, ctx, VALUE_SLOT);
+        mmi_add_s16x4(value, value, key->delta);
     }
 }
 
-void pppInt4KeyClear(char *a0, char *a1) {
-    a0 += **(int **)(a1 + 0xC) + 0xA0;
-    MMI_SQ_ZERO(0, a0);
+void pppShort4KeyClear(ScriptWork *base, T6_PrEnt *ctx) {
+    MMI_SD_ZERO_NOP(SLOT_WORK(s16, base, ctx, VALUE_SLOT));
 }
 
-void pppInt4KeyIntegrate(char *a0, int *a1, char *a2) {
-    int *offs = *(int **)(a2 + 0xC);
-    char *p0 = a0 + (offs[0] + 0xA0);
-    char *p1 = a0 + (offs[1] + 0xA0);
+static inline void integrateShortKey(ScriptWork *base, ParticleKeyShort4 *key, T6_PrEnt *ctx) {
+    s16 *value = SLOT_WORK(s16, base, ctx, VALUE_SLOT);
+    s16 *rate = SLOT_WORK(s16, base, ctx, RATE_SLOT);
 
-    if (g_pppUpdatePaused == 0) {
-        if (a1[0] == *(int *)(a0 + 0xC)) {
-            int *q = a1 + 4;
-            mmi_add_s32x4(p1, p1, q);
+    if (!g_pppUpdatePaused) {
+        if (key->frameTime == base->frameTime) {
+            mmi_add_s16x4(rate, rate, key->delta);
         }
-        mmi_add_s32x4(p0, p0, p1);
+        mmi_add_s16x4(value, value, rate);
     }
 }
 
-void pppInt4KeyClearRate(char *a0, char *a1) {
-    a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    MMI_SQ_ZERO(0, a0);
+void pppShort4KeyIntegrate(ScriptWork *base, ParticleKeyShort4 *key, T6_PrEnt *ctx) {
+    integrateShortKey(base, key, ctx);
 }
 
-void pppInt4KeyIntegrateB(char *a0, int *a1, char *a2) {
-    int *offs = *(int **)(a2 + 0xC);
-    char *p0 = a0 + (offs[0] + 0xA0);
-    char *p1 = a0 + (offs[1] + 0xA0);
-
-    if (g_pppUpdatePaused == 0) {
-        if (a1[0] == *(int *)(a0 + 0xC)) {
-            int *q = a1 + 4;
-            mmi_add_s32x4(p1, p1, q);
-        }
-        mmi_add_s32x4(p0, p0, p1);
-    }
+void pppShort4KeyClearRate(ScriptWork *base, T6_PrEnt *ctx) {
+    MMI_SD_ZERO_NOP(SLOT_WORK(s16, base, ctx, RATE_SLOT));
 }
 
-void pppInt4KeyClearRateB(char *a0, char *a1) {
-    a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    MMI_SQ_ZERO(0, a0);
+void pppShort4KeyIntegrateB(ScriptWork *base, ParticleKeyShort4 *key, T6_PrEnt *ctx) {
+    integrateShortKey(base, key, ctx);
 }
 
-void pppFloat4Key2Add(char *a0, int *a1, char *a2) {
-    char *p;
-    int *q;
-    int off;
-
-    if (g_pppUpdatePaused == 0 && a1[0] == *(int *)(a0 + 0xC)) {
-        q = a1 + 4;
-        off = **(int **)(a2 + 0xC) + 0xA0;
-        p = a0 + off;
-        VU0_ADD_XYZW_VF10(p, p, q);
-    }
-}
-
-void pppFloat4Key2Clear(char *a0, char *a1) {
-    a0 += **(int **)(a1 + 0xC) + 0xA0;
-    VU0_STORE_UNIT_W_NOP(a0);
-}
-
-void pppFloat4Key2Integrate(char *a0, int *a1, char *a2) {
-    int *offs = *(int **)(a2 + 0xC);
-    char *p0 = a0 + (offs[0] + 0xA0);
-    char *p1 = a0 + (offs[1] + 0xA0);
-
-    if (g_pppUpdatePaused == 0) {
-        if (a1[0] == *(int *)(a0 + 0xC)) {
-            int *q = a1 + 4;
-            VU0_ADD_XYZW_VF10(p1, p1, q);
-        }
-        VU0_ADD_XYZW_VF10(p0, p0, p1);
-    }
-}
-
-void pppFloat4Key2ClearRate(char *a0, char *a1) {
-    a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    VU0_STORE_UNIT_W_NOP(a0);
-}
-
-void pppFloat4Key2IntegrateB(char *a0, int *a1, char *a2) {
-    int *offs = *(int **)(a2 + 0xC);
-    char *p0 = a0 + (offs[0] + 0xA0);
-    char *p1 = a0 + (offs[1] + 0xA0);
-
-    if (g_pppUpdatePaused == 0) {
-        if (a1[0] == *(int *)(a0 + 0xC)) {
-            int *q = a1 + 4;
-            VU0_ADD_XYZW_VF10(p1, p1, q);
-        }
-        VU0_ADD_XYZW_VF10(p0, p0, p1);
-    }
-}
-
-void pppFloat4Key2ClearRateB(char *a0, char *a1) {
-    a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    VU0_STORE_UNIT_W_NOP(a0);
-}
-
-void pppShort4KeyAdd(char *a0, int *a1, char *a2) {
-    char *p;
-    int *q;
-    int off;
-
-    if (g_pppUpdatePaused == 0 && a1[0] == *(int *)(a0 + 0xC)) {
-        q = a1 + 2;
-        off = **(int **)(a2 + 0xC) + 0xA0;
-        p = a0 + off;
-        mmi_add_s16x4(p, p, q);
-    }
-}
-
-void pppShort4KeyClear(char *a0, char *a1) {
-    a0 += **(int **)(a1 + 0xC) + 0xA0;
-    MMI_SD_ZERO_NOP(a0);
-}
-
-void pppShort4KeyIntegrate(char *a0, int *a1, char *a2) {
-    int *offs = *(int **)(a2 + 0xC);
-    char *p0 = a0 + (offs[0] + 0xA0);
-    char *p1 = a0 + (offs[1] + 0xA0);
-
-    if (g_pppUpdatePaused == 0) {
-        if (a1[0] == *(int *)(a0 + 0xC)) {
-            int *q = a1 + 2;
-            mmi_add_s16x4(p1, p1, q);
-        }
-        mmi_add_s16x4(p0, p0, p1);
-    }
-}
-
-void pppShort4KeyClearRate(char *a0, char *a1) {
-    a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    MMI_SD_ZERO_NOP(a0);
-}
-
-void pppShort4KeyIntegrateB(char *a0, int *a1, char *a2) {
-    int *offs = *(int **)(a2 + 0xC);
-    char *p0 = a0 + (offs[0] + 0xA0);
-    char *p1 = a0 + (offs[1] + 0xA0);
-
-    if (g_pppUpdatePaused == 0) {
-        if (a1[0] == *(int *)(a0 + 0xC)) {
-            int *q = a1 + 2;
-            mmi_add_s16x4(p1, p1, q);
-        }
-        mmi_add_s16x4(p0, p0, p1);
-    }
-}
-
-void pppShort4KeyClearRateB(char *a0, char *a1) {
-    a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    MMI_SD_ZERO_NOP(a0);
+void pppShort4KeyClearRateB(ScriptWork *base, T6_PrEnt *ctx) {
+    MMI_SD_ZERO_NOP(SLOT_WORK(s16, base, ctx, RATE_SLOT));
 }
