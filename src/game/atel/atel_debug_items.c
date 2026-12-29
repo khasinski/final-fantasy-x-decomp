@@ -112,8 +112,8 @@ int Native_c02f_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float f = AtelPopStackFloat(a, ctx);
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    g->f208 = f;
-    g->flags.b.b16 = on;
+    g->cameraWaterLevel = f;
+    g->flags.init.cameraWater = on;
     return on;
 }
 

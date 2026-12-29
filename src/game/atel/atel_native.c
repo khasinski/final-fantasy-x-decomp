@@ -373,7 +373,7 @@ void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *m
     info.controller = ctrl_id;
     info.bin = 0;
     info.blob = bin;
-    info.w1C = arg4;
+    info.scriptFlags = arg4;
     for (i = 0; i < actor_num; i++) {
         ActorHdr *idx_work = AtelGetIndexWork(bin, i);
 
@@ -451,7 +451,7 @@ void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTe
     info.controller = 0;
     info.bin = 0;
     info.blob = bin;
-    info.w1C = e;
+    info.scriptFlags = e;
     for (i = 0; i < actor_num; i++) {
         ActorHdr *idx_work = AtelGetIndexWork(bin, i);
 
@@ -565,7 +565,7 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
         sub = scriptFlags ? scriptFlags[i] : 0;
         total_actors = AtelGetActorNumber(bin);
         total_ns = AtelGetNamespaceNumber(bin);
-        info.w1C = sub;
+        info.scriptFlags = sub;
         info.bin = i;
         info.blob = bin;
         for (j = 0; j < total_actors; j++) {
@@ -587,7 +587,7 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
         sub = scriptFlags ? scriptFlags[i] : 0;
         total_actors = AtelGetActorNumber(bin);
         total_ns = AtelGetNamespaceNumber(bin);
-        info.w1C = sub;
+        info.scriptFlags = sub;
         info.bin = i;
         info.blob = bin;
         for (j = total_actors; j < total_ns; j++) {

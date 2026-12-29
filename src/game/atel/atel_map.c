@@ -660,10 +660,10 @@ void Atel_AddLoveParam(int id, int b) {
         }
         add = 0;
         if (MsGetSaveChrFemale(id) == 1) {
-            add = g_AtelCurCtrlWork->h4;
+            add = g_AtelCurCtrlWork->femaleLoveGain;
         }
         if (MsGetSaveChrMan(id) == 1) {
-            add = g_AtelCurCtrlWork->h6;
+            add = g_AtelCurCtrlWork->maleLoveGain;
         }
         v = AtelGetNowEventJumpId();
         bit = v % 32;

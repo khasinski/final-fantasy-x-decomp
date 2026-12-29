@@ -920,7 +920,7 @@ void AtelExecInitFunc(EvGameState *p) {
     Actor *temp_16;
 
     temp_2 = AtelGetCtrlworkActorTotal(p);
-    temp_19 = p->b08;
+    temp_19 = p->debugMode;
     for (var_16 = 0; var_16 < temp_2; var_16++) {
         temp_16 = AtelGetBasicWork(var_16);
         do {
@@ -962,13 +962,13 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
 
     save = TkGetSaveEventAddress();
     total = AtelGetCtrlworkActorTotal(w);
-    b8 = w->b08;
+    b8 = w->debugMode;
 
     do {
         res = 0;
         if (flag != 0) {
             AtelClearInteractionActive();
-            w->flags.init.b2 = 0;
+            w->flags.init.closeMessage = 0;
             if (g_AtelCtrlWorkIndex < 2) {
                 trig = TkGetControlerBind(0, 0, AtelGetControler());
                 TkGetControlerBind(0, 0, AtelGetPadHeld());
@@ -1022,7 +1022,7 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
                         break;
                     case 1:
                         if (trig & 0x20) {
-                            w->flags.init.b2 = 1;
+                            w->flags.init.closeMessage = 1;
                         }
                         break;
                     case 2:
@@ -1075,7 +1075,7 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
         }
 
         if (res & 0x8000) {
-            g_AtelCurCtrlWork->b08 = 3;
+            g_AtelCurCtrlWork->debugMode = 3;
             res &= ~0x8000;
         }
         res &= ~0xC000;
@@ -1102,7 +1102,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     }
     done = 1;
     total = AtelGetCtrlworkActorTotal(w);
-    w->flags.init.b2 = 0;
+    w->flags.init.closeMessage = 0;
     if (g_AtelCtrlWorkIndex < 2) {
         trig = TkGetControlerBind(0, 0, AtelGetControler());
     } else {
@@ -1110,7 +1110,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     }
     if (trig & 0x20) {
         if (Atel_WindowsBusy() == 1) {
-            w->flags.init.b2 = 1;
+            w->flags.init.closeMessage = 1;
         }
     }
     if (w->script->initOffset != 0) {
@@ -1130,7 +1130,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
             done = 0;
         }
     }
-    w->flags.init.b3 = done;
+    w->flags.init.initDone = done;
     if (done != 0) {
         AtelPs2DebugString(g_AtelMsgDecodeSignal);
         ATEL_TRACE(g_AtelTraceInitDecode);

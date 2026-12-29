@@ -52,7 +52,7 @@ int Native_00e9_SetHyoukaMenuEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_00ea_GetHyoukaMenuEnable(void) {
-    return AtelGetCurCtrlWork()->flags.b.b12;
+    return AtelGetCurCtrlWork()->flags.init.hyoukaMenu;
 }
 
 int Native_00eb_GetSlotIndex(Actor *a) {

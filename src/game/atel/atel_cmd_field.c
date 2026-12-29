@@ -262,7 +262,7 @@ int Native_0149_MinimapSetCtrlTopMarker(Actor *a, AtelOpState *op, ScriptCtx *ct
     int on = AtelPopStackInteger(a, ctx) != 0;
     EvGameState *ctrl = AtelGetCurCtrlWork();
 
-    ctrl->flags.init.b23 = on;
+    ctrl->flags.init.minimapCtrlTop = on;
     return on;
 }
 
@@ -2468,7 +2468,7 @@ int Native_0216_LearnCommandMsg_Result(Actor *a, AtelOpState *op) {
 
     ATEL_TRACE(g_AtelTraceLearnCommand, h, k, k);
     f = &AtelGetCurCtrlWork()->flags;
-    f->b.b26 = 0;
+    f->init.rewardMessage = 0;
     Atel_UcResume();
     return MsSetSaveCommandWithPrefix(h, k, 1);
 }
@@ -2558,8 +2558,8 @@ int Native_0212_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float f = AtelPopStackFloat(a, ctx);
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    g->f208 = f;
-    g->flags.b.b16 = on;
+    g->cameraWaterLevel = f;
+    g->flags.init.cameraWater = on;
     return on;
 }
 

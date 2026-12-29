@@ -665,7 +665,7 @@ void AtelUpdateWaterStatus(void) {
     if (AtelGetMapWaterFlag() == 0) {
         if (g_AtelCurCtrlWork->flags.w & 0x10000) {
             MsCameraGetPosNow(1, pos);
-            if (((EvGameState *)g_AtelCurCtrlWork)->f208 <= pos[1]) {
+            if (((EvGameState *)g_AtelCurCtrlWork)->cameraWaterLevel <= pos[1]) {
                 AtelSetInWater(1);
             } else {
                 AtelSetInWater(0);

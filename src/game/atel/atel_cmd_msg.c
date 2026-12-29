@@ -342,19 +342,19 @@ int Native_007f_SetTriggerMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 float Native_0080_GetEntranceX(Actor *a) {
-    return AtelGetActorCamInfo(a)->f0C;
+    return AtelGetActorCamInfo(a)->x;
 }
 
 float Native_0081_GetEntranceY(Actor *a) {
-    return AtelGetActorCamInfo(a)->f10;
+    return AtelGetActorCamInfo(a)->y;
 }
 
 float Native_0082_GetEntranceZ(Actor *a) {
-    return AtelGetActorCamInfo(a)->f14;
+    return AtelGetActorCamInfo(a)->z;
 }
 
 float Native_0083_GetEntranceYaw(Actor *a) {
-    return AtelGetActorCamInfo(a)->f08;
+    return AtelGetActorCamInfo(a)->yaw;
 }
 
 int Native_0086_GetEventJumpMap(void) {

@@ -85,7 +85,7 @@ int AtelRequestMapCamera(ScrBlobQ *a) {
     int t;
 
     if (x != 0xFFFF) {
-        t = AtelGetBinHdrCamInfo(a, -1)->h06;
+        t = AtelGetBinHdrCamInfo(a, -1)->entrance;
         if (t != 0) {
             AtelRegistSignal(0xFFFF, x, 0, 1, t);
             r = 1;
@@ -299,7 +299,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     int p4 = arg->index;
     ActorHdr *hdr = arg->hdr;
     void *blob = arg->blob;
-    int w1C = arg->w1C;
+    int scriptFlags = arg->scriptFlags;
     Actor *a = AtelGetBasicWork(id);
     int i;
     int j;
@@ -309,7 +309,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     AtelScriptSignal sig;
 
     a->blob = blob;
-    a->w8 = w1C;
+    a->scriptFlags = scriptFlags;
     a->hdr = hdr;
     a->id = id;
     for (i = 7; i >= 0; i--) {
@@ -644,31 +644,31 @@ void AtelUpdateWindowStatus(void)
         }
     }
     if (g_AtelCurCtrlWork->controllerId == 0) {
-        if (g_AtelCurCtrlWork->b1EA != 0 && !AtelCheckMenuOtakaraFlag() && !AtelGetMenuExecStatus() && !MsBattleCheck_thunk()) {
-            int c = g_AtelCurCtrlWork->b1EA;
+        if (g_AtelCurCtrlWork->ucRecoveryFrames != 0 && !AtelCheckMenuOtakaraFlag() && !AtelGetMenuExecStatus() && !MsBattleCheck_thunk()) {
+            int c = g_AtelCurCtrlWork->ucRecoveryFrames;
             c--;
             if (c == 0) {
-                g_AtelCurCtrlWork->flags.init.b31 = 0;
+                g_AtelCurCtrlWork->flags.init.ucRecovery = 0;
                 refresh = 1;
                 ATEL_TRACE(g_AtelTraceRecoverUC);
             }
             if (c < 0) {
                 c = 0;
             }
-            g_AtelCurCtrlWork->b1EA = c;
+            g_AtelCurCtrlWork->ucRecoveryFrames = c;
         }
-        if (g_AtelCurCtrlWork->flags.init.b10 != hasSelection) {
+        if (g_AtelCurCtrlWork->flags.init.selecting != hasSelection) {
             if (!(g_AtelCurCtrlWork->flags.u & 0x800)) {
-                g_AtelCurCtrlWork->flags.init.b10 = 0;
+                g_AtelCurCtrlWork->flags.init.selecting = 0;
             } else {
-                g_AtelCurCtrlWork->flags.init.b10 = hasSelection;
+                g_AtelCurCtrlWork->flags.init.selecting = hasSelection;
             }
             refresh = 1;
         }
         if (refresh) {
             Atel_UcRestore();
         }
-        g_AtelCurCtrlWork->flags.init.b28 = ((g_AtelCurCtrlWork->flags.u & 0x402) != 2);
+        g_AtelCurCtrlWork->flags.init.hideMap = ((g_AtelCurCtrlWork->flags.u & 0x402) != 2);
     }
     TOSetMessageWindowFocus(activeWindow);
 }
@@ -711,33 +711,33 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     ATEL_TRACE(g_AtelTraceCtrlSeparator);
     r = AtelGetCtrlWork(a0);
 
-    r->flags.init.b0 = 0;
-    r->flags.init.b2 = 0;
-    r->flags.init.b3 = 0;
-    r->flags.init.b7 = 1;
-    r->flags.init.b21 = 0;
-    r->flags.init.b4 = 0;
-    r->flags.init.b8 = 0;
+    r->flags.init.active = 0;
+    r->flags.init.closeMessage = 0;
+    r->flags.init.initDone = 0;
+    r->flags.init.eventJump = 1;
+    r->flags.init.disableHyouka = 0;
+    r->flags.init.debugNoEncounter = 0;
+    r->flags.init.skipWalk = 0;
     r->flags.init.b9 = 0;
     r->flags.init.b14 = 0;
-    r->flags.init.b15 = 1;
-    r->flags.init.b10 = 0;
-    r->flags.init.b26 = 0;
-    r->flags.init.b31 = 0;
-    r->flags.init.b11 = 1;
-    r->flags.init.b24_25 = 0;
-    r->flags.init.b22 = 1;
-    r->flags.init.b1 = 0;
-    r->flags.init.b5 = 0;
-    r->flags.init.b6 = 0;
-    r->flags.init.b12 = 1;
+    r->flags.init.guideMap = 1;
+    r->flags.init.selecting = 0;
+    r->flags.init.rewardMessage = 0;
+    r->flags.init.ucRecovery = 0;
+    r->flags.init.blockOnChoice = 1;
+    r->flags.init.battleState = 0;
+    r->flags.init.interactLove = 1;
+    r->flags.init.userControl = 0;
+    r->flags.init.controlCharacter = 0;
+    r->flags.init.savedActor = 0;
+    r->flags.init.hyoukaMenu = 1;
     r->flags.init.b13 = 0;
-    r->flags.init.b16 = 0;
-    r->flags.init.b17 = 0;
-    r->flags.init.b18 = 0;
-    r->flags.init.b19 = 1;
-    r->flags.init.b23 = 1;
-    r->flags.init.b27 = 0;
+    r->flags.init.cameraWater = 0;
+    r->flags.init.inWater = 0;
+    r->flags.init.overrideWater = 0;
+    r->flags.init.waterKick = 1;
+    r->flags.init.minimapCtrlTop = 1;
+    r->flags.init.forceMap = 0;
     r->f210.b.b0 = 1;
     r->f210.b.b1 = 0;
     r->f210.b.b2 = 0;
@@ -749,8 +749,8 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->actorWork = actorWork;
     r->actorWorkSize = actorWorkSize;
     r->onInit = AtelExecInitFunc;
-    r->h4 = 4;
-    r->h6 = 2;
+    r->femaleLoveGain = 4;
+    r->maleLoveGain = 2;
     r->lastLoveParamId = 0xFF;
     r->w20C = 0;
     r->getActor = 0;
@@ -764,14 +764,14 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->messages = 0;
     r->controllerId = a0;
     r->rumbleBank = 0;
-    r->b1EA = 0;
+    r->ucRecoveryFrames = 0;
     r->w200 = 0;
     r->sepHeader = 0;
     r->scripts = 0;
     r->scriptFlags = 0;
     r->activeFrames = 0;
     r->resolveLocal = 0;
-    r->b08 = 0;
+    r->debugMode = 0;
     r->controlledActorId = 0xFFFF;
     r->script = a1;
     r->motion.previous[0] = 0;
@@ -780,9 +780,9 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->motion.previous[3] = 1.0f;
     r->motion.current[3] = 1.0f;
     r->interactionActorId = 0xFFFF;
-    r->flags.init.b28 = 1;
-    r->flags.init.b29 = 1;
-    r->flags.init.b30 = 0;
+    r->flags.init.hideMap = 1;
+    r->flags.init.blitzMap = 1;
+    r->flags.init.drawMap = 0;
 #ifdef FFX_TARGET_JP
     r->f210.b.b5 = 0;
 #endif
@@ -796,7 +796,7 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     r->interactionActive = 0;
     r->interactionScore = 0;
     r->interactionRadiusBonus = 0;
-    r->f208 = 0;
+    r->cameraWaterLevel = 0;
     if (a1 != 0) {
         r->actorCount = AtelGetActorNumber(a1);
         r->namespaceCount = AtelGetNamespaceNumber(a1);
@@ -888,7 +888,7 @@ void AtelUcOff(void)
         }
     }
     Sg_SetPlayer(0);
-    g_AtelCurCtrlWork->flags.init.b1 = 0;
+    g_AtelCurCtrlWork->flags.init.userControl = 0;
 }
 
 void AtelUcOn(void)
@@ -920,7 +920,7 @@ void AtelUcOn(void)
     if (!set) {
         Sg_SetPlayer(0);
     }
-    g_AtelCurCtrlWork->flags.init.b1 = 1;
+    g_AtelCurCtrlWork->flags.init.userControl = 1;
 }
 
 void Atel_UcResume(void)
@@ -938,7 +938,7 @@ void Atel_UcRestore(void)
     int f = (g_AtelCurCtrlWork->flags.u >> 1) & 1;
 
     Atel_UcResume();
-    g_AtelCurCtrlWork->flags.init.b1 = f;
+    g_AtelCurCtrlWork->flags.init.userControl = f;
 }
 
 int AtelSetActorUcEnable(Actor *a, int on)
@@ -1046,15 +1046,15 @@ void Atel_ExecCtrlWorks(int from, int to)
     for (i = from; i < to; i++) {
         AtelChangeCurrentCtrl(i);
         g_AtelCtrlWorkIndex = i;
-        if (g_AtelCurCtrlWork->b08 < 3) {
+        if (g_AtelCurCtrlWork->debugMode < 3) {
             if (g_AtelCurCtrlWork->flags.u & 1) {
                 g_AtelCurCtrlWork->onEvent(g_AtelCurCtrlWork);
                 if (g_AtelCurCtrlWork->flags.u & 8) {
                     g_AtelCurCtrlWork->activeFrames++;
                 }
             }
-            if (g_AtelCurCtrlWork->b08 == 1 || g_AtelCurCtrlWork->b08 == 2) {
-                g_AtelCurCtrlWork->b08 = 3;
+            if (g_AtelCurCtrlWork->debugMode == 1 || g_AtelCurCtrlWork->debugMode == 2) {
+                g_AtelCurCtrlWork->debugMode = 3;
             }
         }
     }
@@ -1093,7 +1093,7 @@ void AtelBindActorHeader(int id, ScrBlobQ *bin, int aux, int index)
     x = AtelGetBasicWork(id);
     hdr = AtelGetIndexWork(bin, index);
     x->blob = bin;
-    x->w8 = aux;
+    x->scriptFlags = aux;
     x->hdr = hdr;
     for (i = 7; i >= 0; i--) {
         x->data.debugBuffers[i] = 0;

@@ -1,6 +1,8 @@
 #ifndef FFX_TYPES_ATEL_H
 #define FFX_TYPES_ATEL_H
 
+#include "ffx/atel_ids.h"
+
 /* ======== types from the 0x127880-0x13xxxx field-script opcode handlers (w1) ======== */
 
 /*
@@ -104,13 +106,6 @@ typedef struct ActorRotation {
     AtelAngles saved;
 } ActorRotation; /* size 0x44 */
 
-enum {
-    ATEL_TRIGGER_ENABLED = 1 << 7,
-    ATEL_TRIGGER_DIRTY = 1 << 16,
-    ATEL_CAMERA_ATTACHED = 1 << 20,
-    ATEL_CAMERA_OP_UNATTACHED = 1 << 21
-};
-
 /* AtelInitBasicWork clears bits 0 and 15. Neither is tested or set again.
  * AtelCallNative records group 6 dispatches without a camera in bit 21. No reader tests it. */
 typedef struct ActorFlags {
@@ -141,13 +136,6 @@ typedef struct ActorFlags {
     unsigned runInBattleEnd : 1;     /* Native_013e_WorkerSetRunInBattleEnd */
 } ActorFlags;
 
-/* A signal from an actor with bit 28 set queues a cycle on its receiver. */
-enum {
-    ATEL_ACTIVE_CYCLES = 3 << 23,
-    ATEL_QUEUED_CYCLES = 3 << 25,
-    ATEL_PROPAGATE_CYCLE = 1 << 28
-};
-
 typedef union ActorFlagWord {
     ActorFlags b;
     s32 w; /* whole word, for tests and updates of several bits */
@@ -155,55 +143,41 @@ typedef union ActorFlagWord {
 } ActorFlagWord;
 
 typedef union GameFlags {
-    struct {
-        unsigned b0 : 7;
-        unsigned b7 : 1;
-        unsigned b8 : 3;
-        unsigned b11 : 1;
-        unsigned b12 : 1;
-        unsigned b13 : 3;
-        unsigned b16 : 1;
-        unsigned b17 : 1;
-        unsigned b18 : 1;
-        unsigned b19 : 7;
-        unsigned b26 : 1;
-        unsigned b27 : 5;
-    } b;
     s32 w;
     u32 u;
     u8 byte;
     struct {
-        unsigned b0 : 1;
-        unsigned b1 : 1;
-        unsigned b2 : 1;
-        unsigned b3 : 1;
-        unsigned b4 : 1;
-        unsigned b5 : 1;
-        unsigned b6 : 1;
-        unsigned b7 : 1;
-        unsigned b8 : 1;
+        unsigned active : 1;
+        unsigned userControl : 1;
+        unsigned closeMessage : 1;
+        unsigned initDone : 1;
+        unsigned debugNoEncounter : 1;
+        unsigned controlCharacter : 1;
+        unsigned savedActor : 1;
+        unsigned eventJump : 1;
+        unsigned skipWalk : 1;
         unsigned b9 : 1;
-        unsigned b10 : 1;
-        unsigned b11 : 1;
-        unsigned b12 : 1;
+        unsigned selecting : 1;
+        unsigned blockOnChoice : 1;
+        unsigned hyoukaMenu : 1;
         unsigned b13 : 1;
         unsigned b14 : 1;
-        unsigned b15 : 1;
-        unsigned b16 : 1;
-        unsigned b17 : 1;
-        unsigned b18 : 1;
-        unsigned b19 : 1;
-        unsigned b20 : 1;
-        unsigned b21 : 1;
-        unsigned b22 : 1;
-        unsigned b23 : 1;
-        unsigned b24_25 : 2;
-        unsigned b26 : 1;
-        unsigned b27 : 1;
-        unsigned b28 : 1;
-        unsigned b29 : 1;
-        unsigned b30 : 1;
-        unsigned b31 : 1;
+        unsigned guideMap : 1;
+        unsigned cameraWater : 1;
+        unsigned inWater : 1;
+        unsigned overrideWater : 1;
+        unsigned waterKick : 1;
+        unsigned runningActors : 1;
+        unsigned disableHyouka : 1;
+        unsigned interactLove : 1;
+        unsigned minimapCtrlTop : 1;
+        unsigned battleState : 2;
+        unsigned rewardMessage : 1;
+        unsigned forceMap : 1;
+        unsigned hideMap : 1;
+        unsigned blitzMap : 1;
+        unsigned drawMap : 1;
+        unsigned ucRecovery : 1;
     } init;
 } GameFlags;
 
@@ -430,7 +404,7 @@ typedef struct AtelBasicInitInfo {
     int index;
     ActorHdr *hdr;
     ScrBlobQ *blob;
-    int w1C;
+    int scriptFlags;
 } AtelBasicInitInfo;
 
 typedef struct AtelInteractionRange {
@@ -492,6 +466,8 @@ typedef struct AtelMessageState {
 
 typedef union AtelOpState {
     struct { s32 v0, v1; } args;
+    struct { s32 window, waitForClose; } close;
+    struct { s32 worker, minLevel; } waitSignal;
     struct { u16 entry, actor, level; } signal;
     AtelMessageState message;
     struct { s32 screen; } battleMessage;
@@ -688,7 +664,7 @@ enum {
 typedef struct Actor {
     /* 0x000 */ ActorHdr *hdr;
     /* 0x004 */ ScrBlobQ *blob;
-    /* 0x008 */ int w8;
+    /* 0x008 */ int scriptFlags;
     /* 0x00C */ union {
         void *debugBuffers[8];
         struct {
@@ -818,11 +794,9 @@ typedef struct AtelMessageWindow {
 typedef struct CamInfo {
     s16 mapIndex;
     u8 pad2[4];
-    s16 h06;
-    float f08;
-    float f0C;
-    float f10;
-    float f14;
+    s16 entrance;
+    float yaw;
+    float x, y, z;
     u8 pad18[8];
 } CamInfo;
 
@@ -932,8 +906,8 @@ typedef struct AtelActorMotion {
 
 typedef struct EvGameState {
     GameFlags flags;
-    u16 h4, h6;
-    u8 b08, pad09;
+    u16 femaleLoveGain, maleLoveGain;
+    u8 debugMode, pad09;
     u16 controlledActorId, actorCount, savedActorId;
     u16 namespaceCount, h12, lineCount, backgroundCount, eventLineCount, controllerId;
     u8 *actorWork;
@@ -964,7 +938,7 @@ typedef struct EvGameState {
     Pair32 pairs1A4[8];
     u8 interactionActive, pad1E5, interactionEvent, lastLoveParamId;
     u16 interactionActorId;
-    u8 b1EA, pad1EB;
+    u8 ucRecoveryFrames, pad1EB;
     /* Lines and boxes rank by squared radius, characters by squared distance. */
     float interactionScore;
     float interactionRadiusBonus;
@@ -973,7 +947,7 @@ typedef struct EvGameState {
     s32 *scriptFlags;
     int w200;
     AtelSepHeader *sepHeader;
-    float f208;
+    float cameraWaterLevel;
     int w20C;
     union {
         s32 w;

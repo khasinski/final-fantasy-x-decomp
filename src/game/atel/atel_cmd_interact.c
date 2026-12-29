@@ -173,11 +173,11 @@ int Native_0114_CtrlSetByte2Bits(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (x) {
         t = 1;
     }
-    g->flags.b.b17 = t;
+    g->flags.init.inWater = t;
     if (!y) {
         r = 0;
     }
-    g->flags.b.b18 = r;
+    g->flags.init.overrideWater = r;
     return r;
 }
 
@@ -400,8 +400,8 @@ int Native_012c_SetInteractLoveParamGain(Actor *a, AtelOpState *op, ScriptCtx *c
     EvGameState *ev = AtelGetCurCtrlWork();
     int x = AtelPopStackInteger(a, ctx);
 
-    ev->h6 = AtelPopStackInteger(a, ctx);
-    ev->h4 = x;
+    ev->maleLoveGain = AtelPopStackInteger(a, ctx);
+    ev->femaleLoveGain = x;
     return 1;
 }
 

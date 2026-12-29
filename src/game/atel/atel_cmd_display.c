@@ -107,17 +107,17 @@ int Native_00be_SetEventJumpEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 float Native_00bf_GetEntranceAtX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->f0C;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->x;
 }
 
 float Native_00c0_GetEntranceAtY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->f10;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->y;
 }
 
 float Native_00c1_GetEntranceAtZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->f14;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->z;
 }
 
 float Native_00c2_GetEntranceAtYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->f08;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->yaw;
 }

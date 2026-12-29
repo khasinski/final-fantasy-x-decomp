@@ -1214,7 +1214,7 @@ static inline int Atel_ChrRegStep(s32 *st, int step, int ret)
             AtelGetBasicWork(i)->flags34.w |= 4;
         }
         ATEL_TRACE(g_AtelTraceRecoverUc);
-        g_AtelCurCtrlWork->b1EA = 3;
+        g_AtelCurCtrlWork->ucRecoveryFrames = 3;
         ret = 1;
         AtelClearNotAuronPatchFlag();
         break;

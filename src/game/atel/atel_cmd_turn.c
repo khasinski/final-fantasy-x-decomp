@@ -114,5 +114,5 @@ int Native_0228_TurnTargetDistance(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 float Native_00c9_GetEntranceAtCameraEntry(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->h06;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->entrance;
 }
