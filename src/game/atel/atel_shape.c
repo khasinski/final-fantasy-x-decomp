@@ -5,68 +5,83 @@
  * numbers to digits, removing or replacing leading characters, and reading a hex number. */
 #include "common.h"
 #include "ffx/gs_env.h"
+#include "ffx/gs_values.h"
 #include "ffx/chr_motion_names.h"
 #include "ffx/atel_rumble.h"
 #include "ffx/atel_movie.h"
 #include "ffx/chr_atel_ext.h"
 #include "ffx/atel_actor_table.h"
 
+enum {
+    SPRITE_LOOP = 0x80,
+    SPRITE_UNIT = 256, /* scale and elapsed time have eight fractional bits */
+    SPRITE_TEXTURE = 0x1A00,
+    SPRITE_PALETTE = 0x1B00,
+    SPRITE_UPLOAD_PRIORITY = 8,
+    SPRITE_OT = 0x1030,
+    SPRITE_PACKET_RESERVE = 0xA0,
+    SPRITE_NEAREST = 0,
+    SPRITE_DEFAULT = 1
+};
+
+/* A finished clip loops only if the last frame requests it. */
 void Atel_StepSprites(void) {
-    AtelShapeSlot *e = atelShapeSlots;
+    AtelShapeSlot *slot = atelShapeSlots;
     ShapeAnimation *anim;
-    ShapeFrame *f;
+    ShapeFrame *current;
     int i;
     int frame;
-    int t;
+    int elapsed;
 
     if (g_AtelShapeBuffer != 0 && MsBattleCheck_thunk() == 0 && g_AtelShapeEnable != 0) {
-        for (i = 0x7F; i >= 0; i--, e++) {
-            if (e->active != 0) {
-                frame = e->frame;
-                anim = e->animation;
-                f = &anim->frames[frame];
-                t = e->elapsed + 0x100;
-                if (t >= f->duration) {
+        for (i = ATEL_SHAPE_SLOTS - 1; i >= 0; i--, slot++) {
+            if (slot->active != 0) {
+                frame = slot->frame;
+                anim = slot->animation;
+                current = &anim->frames[frame];
+                elapsed = slot->elapsed + SPRITE_UNIT;
+                if (elapsed >= current->duration) {
                     frame++;
-                    t = 0;
+                    elapsed = 0;
                     if (frame >= anim->frameCount) {
                         frame = 0;
-                        if (!(f->flags & 0x80)) {
-                            e->active = 0;
+                        if (!(current->flags & SPRITE_LOOP)) {
+                            slot->active = 0;
                         }
                     }
-                    e->frame = frame;
+                    slot->frame = frame;
                 }
-                e->elapsed = t;
+                slot->elapsed = elapsed;
             }
         }
     }
 }
 
 
-u64 *AtelAddShapeTex1Nearest(int a, u64 *p)
+/* One OT link, one packed GIF tag and one A+D write to TEX1. */
+u64 *AtelAddShapeTex1Nearest(int otIndex, u64 *p)
 {
     u64 *next;
 
-    p[2] = 0x1000000000000001ULL;
-    p[3] = 0xE;
+    p[2] = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
+    p[3] = GIF_REG_AD;
     next = p + 6;
-    p[4] = 1;
+    p[4] = SCE_GS_SET_TEX1(1, 0, 0, 0, 0, 0, 0);
     p[5] = g_GsEnvInitPacket.tex1.ad.reg;
-    op_packet_add_ot_main(p, 3, a, 0);
+    op_packet_add_ot_main(p, 3, otIndex, 0);
     return next;
 }
 
-u64 *AtelAddShapeTex1Default(int a, u64 *p)
+u64 *AtelAddShapeTex1Default(int otIndex, u64 *p)
 {
     u64 *next;
 
-    p[2] = 0x1000000000000001ULL;
-    p[3] = 0xE;
+    p[2] = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
+    p[3] = GIF_REG_AD;
     next = p + 6;
     p[4] = g_GsEnvInitPacket.tex1.ad.data;
     p[5] = g_GsEnvInitPacket.tex1.ad.reg;
-    op_packet_add_ot_main(p, 3, a, 0);
+    op_packet_add_ot_main(p, 3, otIndex, 0);
     return next;
 }
 
@@ -77,12 +92,14 @@ typedef struct {
 
 extern ShapeMat g_AtelShapeBaseMatrix;
 struct OpTim2;
-void *op_tim2_upload_packet(u8 *arg0, int a1, struct OpTim2 *tim2, s16 tbp, s16 cbp);
+void *op_tim2_upload_packet(u8 *packet, int priority, struct OpTim2 *tim2, s16 tbp, s16 cbp);
 
 #ifdef FFX_TARGET_SEP28
 extern const char g_AtelTracePacketOver[];
 #endif
 
+/* Change the filter only between runs of different modes. Restore the
+ * environment's TEX1 at the end if the final run used nearest sampling. */
 void AtelExecDrawShape(void) {
     ShapeMat mat;
     ShapeDrawWork shapeWork;
@@ -102,8 +119,8 @@ void AtelExecDrawShape(void) {
     }
     e = atelShapeSlots;
     ptr = g_AtelShapeBuffer;
-    shapeWork.draw.flags = 0x70;
-    mode = 1;
+    shapeWork.draw.flags = 0x70; /* alpha test and main OT, bit 6 has no known reader here */
+    mode = SPRITE_DEFAULT;
     shapeWork.draw.field00 = 0;
     shapeWork.draw.matrix = &mat;
     shapeWork.draw.secondMatrix = 0;
@@ -112,28 +129,29 @@ void AtelExecDrawShape(void) {
     shapeWork.draw.field18 = 0;
     shapeWork.draw.params.depthBias = 0;
     if (g_AtelShapeTexture != 0) {
-        ptr = op_tim2_upload_packet((u8 *)ptr, 8, g_AtelShapeTexture, 0x1A00, 0x1B00);
+        ptr = op_tim2_upload_packet((u8 *)ptr, SPRITE_UPLOAD_PRIORITY, g_AtelShapeTexture, SPRITE_TEXTURE, SPRITE_PALETTE);
     }
-    for (i = 0; i < 0x80; i++, e++) {
+    for (i = 0; i < ATEL_SHAPE_SLOTS; i++, e++) {
         if (e->active != 0 && e->animation != 0) {
             ShapeAnimation *base = e->animation;
             OpShapePacket *shape;
             mat = g_AtelShapeBaseMatrix;
-            mat.m[0][0] = (float)e->scaleX * (1.0f / 256.0f);
-            mat.m[1][1] = (float)e->scaleY * (1.0f / 256.0f);
-            mat.m[3][0] += (float)e->x;
-            mat.m[3][1] += (float)e->y;
+            mat.m[0][0] = e->scaleX * (1.0f / SPRITE_UNIT);
+            mat.m[1][1] = e->scaleY * (1.0f / SPRITE_UNIT);
+            mat.m[3][0] += e->x;
+            mat.m[3][1] += e->y;
+            /* Array indexing reverses the two operands of addu. */
             shape = shapePacketAt(base, (e->frame + base->frames)->offset);
             SHAPE_RGBA(shapeWork.draw)[0] = (u32)(e->brightness * e->red) / 0xFFU;
             SHAPE_RGBA(shapeWork.draw)[1] = (u32)(e->brightness * e->green) / 0xFFU;
             SHAPE_RGBA(shapeWork.draw)[2] = (u32)(e->brightness * e->blue) / 0xFFU;
             SHAPE_RGBA(shapeWork.draw)[3] = e->alpha;
-            shapeWork.draw.params.otIndex = 0x1030;
+            shapeWork.draw.params.otIndex = SPRITE_OT;
             if (e->drawMode != mode) {
-                if (e->drawMode != 0) {
-                    ptr = AtelAddShapeTex1Default(0x1030, ptr);
+                if (e->drawMode != SPRITE_NEAREST) {
+                    ptr = AtelAddShapeTex1Default(SPRITE_OT, ptr);
                 } else {
-                    ptr = AtelAddShapeTex1Nearest(0x1030, ptr);
+                    ptr = AtelAddShapeTex1Nearest(SPRITE_OT, ptr);
                 }
                 mode = e->drawMode;
             }
@@ -148,7 +166,7 @@ void AtelExecDrawShape(void) {
             }
         }
     }
-    if (mode == 0) {
+    if (mode == SPRITE_NEAREST) {
         AtelAddShapeTex1Default(shapeWork.draw.params.otIndex, ptr);
     }
 }
@@ -156,7 +174,7 @@ void AtelExecDrawShape(void) {
 void AtelSetupShape(u64 *buffer, s32 size, struct OpTim2 *texture)
 {
     g_AtelShapeBuffer = buffer;
-    g_AtelShapeBufferLimit = (u8 *)buffer + size - 0xA0;
+    g_AtelShapeBufferLimit = (u8 *)buffer + size - SPRITE_PACKET_RESERVE;
     g_AtelShapeTexture = texture;
     g_AtelShapeEnable = 1;
 }
@@ -171,7 +189,7 @@ void AtelRegistShape(int i, ShapeAnimation *animation)
     AtelShapeSlot *e;
 
     i = AtelShapeIndex(i);
-    op_shape_tex0_set_uv(animation, 0x1A00, 0x1B00);
+    op_shape_tex0_set_uv(animation, SPRITE_TEXTURE, SPRITE_PALETTE);
     e = &atelShapeSlots[i];
     e->animation = animation;
     e->active = 1;
@@ -180,7 +198,7 @@ void AtelRegistShape(int i, ShapeAnimation *animation)
     e->green = 0x80;
     e->blue = 0x80;
     e->alpha = 0x80;
-    e->drawMode = 1;
+    e->drawMode = SPRITE_DEFAULT;
     e->elapsed = 0;
     e->frame = 0;
 }
@@ -203,91 +221,64 @@ void AtelSetShapeBrightness(int i, int v)
     atelShapeSlots[i].brightness = v;
 }
 
-void Atel_SetSpriteColor(int i, int r, int g, int b)
+void Atel_SetSpriteColor(int index, int red, int green, int blue)
 {
+    AtelShapeSlot *slot;
     int max;
-    int b0;
-    AtelShapeSlot *e;
-
-    i = AtelShapeIndex(i);
-    if (r >= 0) {
-        max = 0xFF;
-        if (r >= 0x100) {
-            r = max;
+    index = AtelShapeIndex(index);
+    /* Clamping all three through ClampU8 moves red and green out of
+     * a1 and a2. Only blue uses a fresh result register. */
+    if (red >= 0) {
+        max = 255;
+        if (red > 255) {
+            red = max;
         }
     } else {
-        r = 0;
+        red = 0;
     }
-    if (g >= 0) {
-        max = 0xFF;
-        if (g >= 0x100) {
-            g = max;
+    if (green >= 0) {
+        max = 255;
+        if (green > 255) {
+            green = max;
         }
     } else {
-        g = 0;
+        green = 0;
     }
-    if (b >= 0) {
-        if (b >= 0x100) {
-            b0 = 0xFF;
-        } else {
-            b0 = b;
-        }
-    } else {
-        b0 = 0;
-    }
-    e = &atelShapeSlots[i];
-    e->red = r;
-    e->green = g;
-    e->blue = b0;
+    blue = ClampU8(blue);
+    slot = &atelShapeSlots[index];
+    slot->red = red;
+    slot->green = green;
+    slot->blue = blue;
 }
 
-void Atel_SetSpriteAlpha(int i, int v)
+void Atel_SetSpriteAlpha(int index, int alpha)
 {
-    ATEL_SHAPE(i)->alpha = v;
+    ATEL_SHAPE(index)->alpha = alpha;
 }
 
-void Atel_SetSpritePos(int i, int a, int b)
+void Atel_SetSpritePos(int index, int x, int y)
 {
-    AtelShapeSlot *e = ATEL_SHAPE(i);
+    AtelShapeSlot *slot = ATEL_SHAPE(index);
 
-    e->x = a;
-    e->y = b;
+    slot->x = x;
+    slot->y = y;
 }
 
-void Atel_SetSpriteScale(s32 a, float x, float y)
+void Atel_SetSpriteScale(s32 index, float x, float y)
 {
-    s32 n;
-
-    if (a >= 0) {
-        if (a > 0x7F) {
-            n = 0x7F;
-        } else {
-            n = a;
-        }
-    } else {
-        n = 0;
-    }
-    atelShapeSlots[n].scaleX = x * 256.0f;
-    atelShapeSlots[n].scaleY = y * 256.0f;
+    int slot = AtelShapeIndex(index);
+    atelShapeSlots[slot].scaleX = x * SPRITE_UNIT;
+    atelShapeSlots[slot].scaleY = y * SPRITE_UNIT;
 }
 
-void Atel_SetSpriteFlag(s32 a, s32 b)
+void Atel_SetSpriteFlag(s32 index, s32 useDefault)
 {
-    s32 n;
-
-    if (a >= 0) {
-        if (a > 0x7F) {
-            n = 0x7F;
-        } else {
-            n = a;
-        }
-    } else {
-        n = 0;
+    int slot = AtelShapeIndex(index);
+    /* A ternary expression emits sltu in place of movn. */
+    if (useDefault) {
+        useDefault = SPRITE_DEFAULT;
     }
-    if (b) {
-        b = 1;
-    }
-    atelShapeSlots[n].drawMode = b;
+    atelShapeSlots[slot].drawMode = useDefault;
 }
 
 void Atel_ClearSprite(int i)
@@ -305,14 +296,14 @@ void AtelClearShape(void)
     AtelShapeSlot *e = atelShapeSlots;
     int i;
 
-    for (i = 0; i < 128; i++, e++) {
+    for (i = 0; i < ATEL_SHAPE_SLOTS; i++, e++) {
         e->active = 0;
         e->b2 = 0;
         e->brightness = 0x80;
         e->x = 0;
         e->y = 0;
-        e->scaleX = 0x100;
-        e->scaleY = 0x100;
+        e->scaleX = SPRITE_UNIT;
+        e->scaleY = SPRITE_UNIT;
         e->alpha = 0x80;
         e->red = 0x80;
         e->green = 0x80;
@@ -384,6 +375,7 @@ void AtelReplaceLeadingChars(char *p, int n, int from, int to)
     }
 }
 
+/* If every tested character matches, preserve the last one inspected. */
 void Atel_StrTrimLeading(char *str, int max, int ch)
 {
     char *p = str;

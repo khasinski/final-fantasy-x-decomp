@@ -30,8 +30,8 @@ int Ch_CheckHandle(Chr *chr);
 static inline int AtelShapeIndex(int i)
 {
     if (i >= 0) {
-        if (i >= 0x80) {
-            return 0x7F;
+        if (i >= ATEL_SHAPE_SLOTS) {
+            return ATEL_SHAPE_SLOTS - 1;
         }
         return i;
     }

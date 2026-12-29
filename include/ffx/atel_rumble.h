@@ -127,7 +127,8 @@ typedef struct AtelRumbleSlot {
     u8 mode;
     u8 pad23;
 } AtelRumbleSlot;
-extern AtelShapeSlot atelShapeSlots[128];
+enum { ATEL_SHAPE_SLOTS = 128 };
+extern AtelShapeSlot atelShapeSlots[ATEL_SHAPE_SLOTS];
 extern AtelRumbleSlot g_AtelRumbleSlots[8];
 extern AtelOperation *g_AtelNativeTables[];
 extern s32 g_AtelBattleEndMovieId;
