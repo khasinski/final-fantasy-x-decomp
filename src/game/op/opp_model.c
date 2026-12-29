@@ -18,26 +18,26 @@
 #include "opp_vu0.h"
 
 /* Debug pictures, the first word of the list of the unit says which: 1 spline, 2 texture, 3 bone, 4 line, 5 line and circle */
-void opp_dbg(ScriptThread *th, OpusPool *pool)
+void opp_dbg(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptSub *sub = th->sub;
+    ScriptSub *sub = thread->sub;
     s16 kind = *sub->a8.drawArgs;
 
     switch (kind) {
     case 1:
-        opp_dbg_draw_spl(th, pool);
+        opp_dbg_draw_spl(thread, pool);
         break;
     case 2:
-        opp_dbg_draw_texture(th, pool);
+        opp_dbg_draw_texture(thread, pool);
         break;
     case 3:
-        opp_dbg_line_en_bone3(th, pool);
+        opp_dbg_line_en_bone3(thread, pool);
         break;
     case 4:
-        opp_dbg_draw_line(th, pool);
+        opp_dbg_draw_line(thread, pool);
         break;
     case 5:
-        opp_dbg_draw_line_circle(th, (sptr)pool);
+        opp_dbg_draw_line_circle(thread, (sptr)pool);
         break;
     }
 }
@@ -46,9 +46,9 @@ extern char g_OppDbgDrawSplErrStr[];
 void op_num(const char *fmt, ...);
 struct ScriptSub;
 /* The spline of this unit (id 0) or another one */
-void opp_dbg_draw_spl(ScriptThread *o, OpusPool *pool)
+void opp_dbg_draw_spl(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptSub *sub = o->sub;
+    ScriptSub *sub = thread->sub;
     s16 id = sub->a8.drawArgs[1];
     ScriptSub *source;
     OpuSplBuf *spline;
@@ -66,15 +66,15 @@ void opp_dbg_draw_spl(ScriptThread *o, OpusPool *pool)
         }
         return;
     }
-    loc = opus_local_get(o, sub);
+    loc = opus_local_get(thread, sub);
     if (spline->local != 0) {
-        op_unit_m_scale(o, 1.0f / 16.0f);
-        sceVu0MulMatrix(o, loc, o);
-        sceVu0MulMatrix(o, o->screenMatrix, o);
+        op_unit_m_scale(thread, 1.0f / 16.0f);
+        sceVu0MulMatrix(thread, loc, thread);
+        sceVu0MulMatrix(thread, thread->screenMatrix, thread);
     } else {
-        sceVu0MulMatrix(o, o->screenMatrix, loc);
+        sceVu0MulMatrix(thread, thread->screenMatrix, loc);
     }
-    op_spline_draw_path3(spline->path.values, spline->table, spline->count, o, pool->slots.workBuffer);
+    op_spline_draw_path3(spline->path.values, spline->table, spline->count, thread, pool->slots.workBuffer);
 }
 
 typedef struct OppTextureHeader {
@@ -102,10 +102,10 @@ typedef struct OppBlendPacket {
 } OppBlendPacket;
 
 /* A sprite with the TEX0 that stands behind the list, by the offset in its second word */
-void opp_dbg_draw_texture(ScriptThread *th, OpusPool *pool)
+void opp_dbg_draw_texture(ScriptThread *thread, OpusPool *pool)
 {
     OppTexturePacket *packet = (OppTexturePacket *)pool->packetCursor;
-    s16 *args = th->sub->a8.drawArgs;
+    s16 *args = thread->sub->a8.drawArgs;
     u16 *tex0 = (u16 *)((u8 *)args + args[1]);
 
     packet->header.tag = 0x800B400000008001ULL;
@@ -200,7 +200,7 @@ void opus_get_bone_matrix(void *, void *, int);
 void op_apply_m_w1(void *, void *, void *);
 void op_rtp_w1(void *, void *, void *);
 void op_packet_add_ot_model(void *, s32, s32, s32);
-void op_mul_m(void *a, void *b, void *c);
+void op_mul_m(void *product, void *left, void *right);
 
 /* dst and src: quadword-aligned vectors, copied in one piece */
 #define OP_COPY_QUAD(dst, src) do { *(u_long128 *)(dst) = *(const u_long128 *)(src); } while (0)
@@ -215,13 +215,13 @@ static inline void oppInitDebugLine(OppLinePacket *line)
 }
 
 /* A line from bone params[1].x of the character to the point params[0] in the space of that bone */
-void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *pool)
+void opp_dbg_line_en_bone3(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptSub *sub = o->sub;
-    void *offset = o->drawMatrix;
-    void *boneMatrix = o->workMatrix.values;
-    void *start = o->modelMatrix;
-    void *tip = o->modelMatrix[1];
+    ScriptSub *sub = thread->sub;
+    void *offset = thread->drawMatrix;
+    void *boneMatrix = thread->workMatrix.values;
+    void *start = thread->modelMatrix;
+    void *tip = thread->modelMatrix[1];
     OppLinePacket *line;
     Chr *chr;
     int bone;
@@ -234,27 +234,27 @@ void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *pool)
     bone = (int)sub->params[1].xyz[0];
     scale = 10.0f / Ch_GetDataScale(chr);
     op_xyz_scale(offset, sub->params[0].xyz, scale);
-    opus_chara_root_m_get(o, chr);
+    opus_chara_root_m_get(thread, chr);
     opus_get_bone_matrix(boneMatrix, chr, bone);
-    op_mul_m(o, o, boneMatrix);
-    MMI_COPY_VEC_V0(start, o->translation);
-    op_apply_m_w1(tip, o, offset);
-    local = opus_local_get(o, sub);
-    op_mul_m(o, o->screenMatrix, local);
+    op_mul_m(thread, thread, boneMatrix);
+    MMI_COPY_VEC_V0(start, thread->translation);
+    op_apply_m_w1(tip, thread, offset);
+    local = opus_local_get(thread, sub);
+    op_mul_m(thread, thread->screenMatrix, local);
     oppInitDebugLine(line);
     op_store_rgba_words(&line->color0.packed, 0xF0F0F0F0);
-    op_rtp_w1(&line->position0, o, start);
+    op_rtp_w1(&line->position0, thread, start);
     op_store_rgba_words(&line->color1.packed, 0xF00000F0);
-    op_rtp_w1(&line->position1, o, tip);
+    op_rtp_w1(&line->position1, thread, tip);
     end = (u8 *)(line + 1);
     op_packet_add_ot_model(pool->packetCursor, (s32)(end - pool->packetCursor) / 16, 0, 0);
     pool->packetCursor = end;
 }
 
 /* A line between two units */
-void opp_dbg_draw_line(ScriptThread *o, OpusPool *pool)
+void opp_dbg_draw_line(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptSub *sub = o->sub;
+    ScriptSub *sub = thread->sub;
     u8 *packet = pool->packetCursor;
     OppLinePacket *line;
     s16 *args = sub->a8.drawArgs;
@@ -262,15 +262,15 @@ void opp_dbg_draw_line(ScriptThread *o, OpusPool *pool)
     s16 secondId = args[2];
     ScriptSub *first = opus_no_get(pool, sub, firstId);
     ScriptSub *second = opus_no_get(pool, sub, secondId);
-    void *loc = opus_local_get(o, sub);
+    void *loc = opus_local_get(thread, sub);
 
-    op_mul_m(o, o->screenMatrix, loc);
+    op_mul_m(thread, thread->screenMatrix, loc);
     line = (OppLinePacket *)packet;
     oppInitDebugLine(line);
     op_store_rgba_words(&line->color0.packed, 0xF0F0F0F0);
-    op_rtp_w1(&line->position0, o, first->pos);
+    op_rtp_w1(&line->position0, thread, first->pos);
     op_store_rgba_words(&line->color1.packed, 0xF00000F0);
-    op_rtp_w1(&line->position1, o, second->pos);
+    op_rtp_w1(&line->position1, thread, second->pos);
     packet = (u8 *)(line + 1);
     op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
     pool->packetCursor = packet;
@@ -282,10 +282,10 @@ s32 op_point_get_line_circle(void *, void *, float, float, float, float, float, 
 
 /* A line between two units and, as 64 small squares, a circle around a third with the radius params[0].w / 16. Larger squares
  * mark the points where op_point_get_line_circle finds that they meet. */
-void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
+void opp_dbg_draw_line_circle(ScriptThread *thread, sptr poolAddress)
 {
     OpusPool *pool = (OpusPool *)poolAddress;
-    ScriptSub *sub = o->sub;
+    ScriptSub *sub = thread->sub;
     s16 *args = sub->a8.drawArgs;
     s16 secondId = args[2];
     s16 circleId = args[3];
@@ -305,15 +305,15 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     first = opus_no_get(pool, sub, args[1]);
     second = opus_no_get(pool, sub, secondId);
     circle = opus_no_get(pool, sub, circleId);
-    local = opus_local_get(o, sub);
-    op_mul_m(o, o->screenMatrix, local);
+    local = opus_local_get(thread, sub);
+    op_mul_m(thread, thread->screenMatrix, local);
     packet = pool->packetCursor;
     line = (OppLinePacket *)packet;
     oppInitDebugLine(line);
     op_store_rgba_words(&line->color0.packed, 0xF0F0F0F0);
-    op_rtp_w1(&line->position0, o, first->pos);
+    op_rtp_w1(&line->position0, thread, first->pos);
     op_store_rgba_words(&line->color1.packed, 0xF00000F0);
-    op_rtp_w1(&line->position1, o, second->pos);
+    op_rtp_w1(&line->position1, thread, second->pos);
     packet = (u8 *)(line + 1);
     op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
     pool->packetCursor = packet;
@@ -332,12 +332,12 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     for (i = 0; i < 64; i++) {
         OppMarker *marker = (OppMarker *)packet;
 
-        MMI_SQ_ZERO(0x100, o);
-        o->scratch.matrix[0][0] = circle->pos[0];
-        o->scratch.matrix[0][1] = 0.0f;
-        o->scratch.matrix[0][2] = circle->pos[2] + circle->params[0].w * (1.0f / 16.0f);
+        MMI_SQ_ZERO(0x100, thread);
+        thread->scratch.matrix[0][0] = circle->pos[0];
+        thread->scratch.matrix[0][1] = 0.0f;
+        thread->scratch.matrix[0][2] = circle->pos[2] + circle->params[0].w * (1.0f / 16.0f);
         func_002B37A0();
-        op_point_mirror_rot_y(o->scratch.matrix[1], circle->pos, o->scratch.matrix[0], angle);
+        op_point_mirror_rot_y(thread->scratch.matrix[1], circle->pos, thread->scratch.matrix[0], angle);
         func_002B37A8();
         marker->high.bytes[4] = 0;
         marker->alpha.signedByte[0] = -0x78;
@@ -347,7 +347,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
         marker->color.bytes[4] = color;
         marker->color.bytes[8] = color;
         marker->color.bytes[12] = color;
-        op_rtp_w1(marker->low.bytes, o, o->scratch.matrix[1]);
+        op_rtp_w1(marker->low.bytes, thread, thread->scratch.matrix[1]);
         MMI_COPY_VEC_V0_MEM(&marker->high, &marker->low);
         marker->high.lane[0] = marker->low.lane[0] + 0x10;
         marker->low.lane[0] -= 0x10;
@@ -358,10 +358,10 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
     }
     op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
     pool->packetCursor = packet;
-    hits = op_point_get_line_circle(o->scratch.matrix[0], o->scratch.matrix[1], circle->pos[0], circle->pos[2], circle->params[0].w * (1.0f / 16.0f),
+    hits = op_point_get_line_circle(thread->scratch.matrix[0], thread->scratch.matrix[1], circle->pos[0], circle->pos[2], circle->params[0].w * (1.0f / 16.0f),
                                     first->pos[0], first->pos[2], second->pos[0], second->pos[2]);
     packet = pool->packetCursor;
-    point = (u8 *)o->scratch.matrix[0];
+    point = (u8 *)thread->scratch.matrix[0];
     ((OppMarkerPacket *)packet)->tag = (u64)(hits | 0x8000) | 0x4003400000000000ULL;
     ((OppMarkerPacket *)packet)->regs = 0x441EULL;
     packet = (u8 *)((OppMarkerPacket *)packet)->markers;
@@ -375,7 +375,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
         marker->color.signedByte[4] = -0x80;
         marker->color.signedByte[8] = -0x10;
         marker->color.signedByte[12] = -0x10;
-        op_rtp_w1(marker->low.bytes, o, point);
+        op_rtp_w1(marker->low.bytes, thread, point);
         MMI_COPY_VEC_V0_MEM(&marker->high, &marker->low);
         marker->high.lane[0] = marker->low.lane[0] + 0x40;
         marker->low.lane[0] -= 0x40;
@@ -417,12 +417,12 @@ static inline void OPP_STORE_UV(void *dst, int doff, const void *src, int soff)
 
 /* Draw function 2, model of the effect file. Two modes say what params[0].w and params[1].w are: 1 scale (256 is 1), 2 alpha,
  * 3 and 4 the offset of the texture in u and v. */
-void opp_md(ScriptThread *o, OpusPool *pool)
+void opp_md(ScriptThread *thread, OpusPool *pool)
 {
-    OpMdDrawReq *req = (OpMdDrawReq *)o;
-    ScriptSub *sub = o->sub;
-    void *p80;
-    void *pC0;
+    OpMdDrawReq *req = (OpMdDrawReq *)thread;
+    ScriptSub *sub = thread->sub;
+    void *modelMatrix;
+    void *drawMatrix;
     float scale;
     s8 *mode;
     OpMdDrawReq *d;
@@ -463,20 +463,20 @@ void opp_md(ScriptThread *o, OpusPool *pool)
         OPP_STORE_UV(d, offsetof(OpMdDrawReq, uv.offset.v), sub, offsetof(ScriptSub, params[1].w));
         break;
     }
-    p80 = o->modelMatrix;
+    modelMatrix = thread->modelMatrix;
     req->drawId = sub->data.draw.mode.drawId;
-    pC0 = o->drawMatrix;
+    drawMatrix = thread->drawMatrix;
     req->flags = sub->data.draw.flags;
     req->textureOffsets.packed = sub->data.draw.textureOffsets.packed;
-    op_unit_m_scale(p80, scale * (1.0f / 2097152.0f));
-    op_rt_m(p80, p80, sub->params[0].xyz, sub->pos);
-    op_mul_m(p80, opus_local_get(o, sub), p80);
-    op_mul_m(pC0, o->screenMatrix, p80);
+    op_unit_m_scale(modelMatrix, scale * (1.0f / 2097152.0f));
+    op_rt_m(modelMatrix, modelMatrix, sub->params[0].xyz, sub->pos);
+    op_mul_m(modelMatrix, opus_local_get(thread, sub), modelMatrix);
+    op_mul_m(drawMatrix, thread->screenMatrix, modelMatrix);
     req->workBuffer = pool->slots.workBuffer;
     req->specular = 0;
     req->x40 = sub->data.draw.params.word;
-    req->matrix = pC0;
-    req->viewMatrix = p80;
+    req->matrix = drawMatrix;
+    req->viewMatrix = modelMatrix;
     req->packet = pool->packetCursor;
     __builtin_memset(&req->geometry, 0, sizeof(ModelGeometry));
     req->secondMatrix = 0;
@@ -485,28 +485,28 @@ void opp_md(ScriptThread *o, OpusPool *pool)
 
 /* Draw function 16, model of the effect file with point lights.
  * List of the unit: a word not used here, model, four light units (0: none). */
-void opp_md_point4(ScriptThread *arg0, OpusPool *pool)
+void opp_md_point4(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptThread *o = arg0;
-    void *p80 = o->modelMatrix;
-    void *pC0 = o->drawMatrix;
-    ScriptSub *sub = o->sub;
+
+    void *modelMatrix = thread->modelMatrix;
+    void *drawMatrix = thread->drawMatrix;
+    ScriptSub *sub = thread->sub;
     s16 *args = sub->a8.drawArgs;
     s16 *lights = args + 1;
     float scale = sub->params[0].w;
     OpMdDrawReq *req;
     OmdH *model;
 
-    MMI_COPY_VEC_V0_MEM(o->result.values[0], &sub->params[0]);
-    o->result.words[0] = 0;
-    req = &o->scratch.draw;
-    op_unit_m_scale(p80, scale * (1.0f / 2097152.0f));
-    op_rt_m(p80, p80, sub->params[0].xyz, sub->pos);
-    op_mul_m(pC0, opus_local_get(arg0, sub), p80);
-    op_mul_m(pC0, o->screenMatrix, pC0);
-    model = opps_md_init_notc(req, arg0, pool, sub, args[1]);
-    o->scratch.draw.flags |= 0x40;
-    opps_md_point4_init(req, arg0, pool, sub, lights);
+    MMI_COPY_VEC_V0_MEM(thread->result.values[0], &sub->params[0]);
+    thread->result.words[0] = 0;
+    req = &thread->scratch.draw;
+    op_unit_m_scale(modelMatrix, scale * (1.0f / 2097152.0f));
+    op_rt_m(modelMatrix, modelMatrix, sub->params[0].xyz, sub->pos);
+    op_mul_m(drawMatrix, opus_local_get(thread, sub), modelMatrix);
+    op_mul_m(drawMatrix, thread->screenMatrix, drawMatrix);
+    model = opps_md_init_notc(req, thread, pool, sub, args[1]);
+    thread->scratch.draw.flags |= 0x40;
+    opps_md_point4_init(req, thread, pool, sub, lights);
     pool->packetCursor = op1_md_draw(model, req);
 }
 
@@ -514,11 +514,11 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *pool)
 u8 *op_md_point4_overlay_draw(OmdH *model, OpMdDrawReq *req, float strength, float scale);
 
 /* Two model passes with optional texture overrides and a light-dependent overlay. */
-void opp_md_point4_overlay(ScriptThread *o, OpusPool *pool)
+void opp_md_point4_overlay(ScriptThread *thread, OpusPool *pool)
 {
-    void *p80 = o->modelMatrix;
-    void *pC0 = o->drawMatrix;
-    ScriptSub *sub = o->sub;
+    void *modelMatrix = thread->modelMatrix;
+    void *drawMatrix = thread->drawMatrix;
+    ScriptSub *sub = thread->sub;
     s16 *args = sub->a8.drawArgs;
     float scale = sub->params[0].w;
     Oef2Hdr *effect = pool->resources[sub->resourceIndex].effect;
@@ -528,15 +528,15 @@ void opp_md_point4_overlay(ScriptThread *o, OpusPool *pool)
     Oef2Texture *tex;
     u64 oldTex0;
 
-    MMI_COPY_VEC_V0_MEM(o->result.values[0], &sub->params[0]);
-    o->result.words[0] = 0;
-    req = &o->scratch.draw;
-    op_unit_m_scale(p80, scale * (1.0f / 2097152.0f));
-    op_rt_m(p80, p80, sub->params[0].xyz, sub->pos);
-    op_mul_m(pC0, opus_local_get(o, sub), p80);
-    op_mul_m(pC0, o->screenMatrix, pC0);
-    model = opps_md_init_notc(req, o, pool, sub, args[0]);
-    o->scratch.draw.flags |= 4;
+    MMI_COPY_VEC_V0_MEM(thread->result.values[0], &sub->params[0]);
+    thread->result.words[0] = 0;
+    req = &thread->scratch.draw;
+    op_unit_m_scale(modelMatrix, scale * (1.0f / 2097152.0f));
+    op_rt_m(modelMatrix, modelMatrix, sub->params[0].xyz, sub->pos);
+    op_mul_m(drawMatrix, opus_local_get(thread, sub), modelMatrix);
+    op_mul_m(drawMatrix, thread->screenMatrix, drawMatrix);
+    model = opps_md_init_notc(req, thread, pool, sub, args[0]);
+    thread->scratch.draw.flags |= 4;
     if (args[1] >= 0) {
         textured = op_oef2_a_get(effect, OEF2_TABLE_MODELS, args[0]);
         tex = op_oef2_a_get(effect, OEF2_TABLE_TEXTURES, args[1]);
@@ -546,10 +546,10 @@ void opp_md_point4_overlay(ScriptThread *o, OpusPool *pool)
     if (args[1] >= 0) {
         op_md_tex0_change(textured, oldTex0);
     }
-    opps_md_point4_init(req, o, pool, sub, args + 3);
-    model = opps_md_init_notc(req, o, pool, sub, args[2]);
-    o->scratch.draw.flags |= 0x44;
-    o->scratch.draw.flags &= ~0x20;
+    opps_md_point4_init(req, thread, pool, sub, args + 3);
+    model = opps_md_init_notc(req, thread, pool, sub, args[2]);
+    thread->scratch.draw.flags |= 0x44;
+    thread->scratch.draw.flags &= ~0x20;
     if (args[3] >= 0) {
         textured = op_oef2_a_get(effect, OEF2_TABLE_MODELS, args[2]);
         tex = op_oef2_a_get(effect, OEF2_TABLE_TEXTURES, args[3]);
@@ -693,15 +693,15 @@ void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
 }
 
 /* Draw function 6, a line from this unit to another, each end in the colour of its unit */
-void opp_gline(ScriptThread *arg0, OpusPool *pool)
+void opp_gline(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptSub *sub = arg0->sub;
+    ScriptSub *sub = thread->sub;
     ScriptSub *other = opus_no_get(pool, sub, sub->a8.h);
     u8 *packet = pool->packetCursor;
     OppLinePacket *line;
-    void *loc = opus_local_get(arg0, sub);
+    void *loc = opus_local_get(thread, sub);
 
-    op_mul_m(arg0, arg0->screenMatrix, loc);
+    op_mul_m(thread, thread->screenMatrix, loc);
     line = (OppLinePacket *)packet;
     line->tag = 0x5024C00000008001ULL;
     line->regs = 0x4141EULL;
@@ -712,15 +712,15 @@ void opp_gline(ScriptThread *arg0, OpusPool *pool)
         line->color0.bytes[4] = fix;
     }
     op_store_rgba_words(&line->color0.packed, sub->data.draw.color.word);
-    op_rtp_w1(&line->position0, arg0, sub->pos);
+    op_rtp_w1(&line->position0, thread, sub->pos);
     op_store_rgba_words(&line->color1.packed, other->data.draw.color.word);
-    op_rtp_w1(&line->position1, arg0, other->pos);
+    op_rtp_w1(&line->position1, thread, other->pos);
     packet = (u8 *)(line + 1);
     op_packet_add_ot_model(pool->packetCursor, (s32)(packet - pool->packetCursor) / 16, 0, 0);
     pool->packetCursor = packet;
 }
 
-void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int live);
+void opus_rt_m_chara(void *dst, int id, float scale, void *angles, void *position, int inBattle);
 
 /* Draw function 13, model copy of the character (see opu_mdc) */
 void opp_mdc(ScriptThread *thread, OpusPool *drawPool) {
@@ -755,46 +755,46 @@ void opp_mdc(ScriptThread *thread, OpusPool *drawPool) {
 }
 
 /* Draw function 14, the same with parallel lights. List of the unit: model, four light units. The x angle is not used. */
-void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
+void opp_mdc_parallel4(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptThread *o = arg0;
-    void *p80 = o->modelMatrix;
-    void *pC0 = o->drawMatrix;
-    OpMdDrawReq *p100 = &o->scratch.draw;
-    ScriptSub *sub = o->sub;
-    s16 *args = sub->a8.drawArgs;
-    MdcHdr *ret;
 
-    MMI_COPY_VEC_V0_MEM(o->result.values[0], &sub->params[0]);
-    o->result.words[0] = 0;
-    opus_rt_m_chara(p80, sub->characterId, sub->params[0].w, arg0, sub->pos, o->inBattle);
-    op_mul_m(pC0, opus_local_get(arg0, sub), p80);
-    op_mul_m(pC0, o->screenMatrix, pC0);
-    ret = opps_mdc_init(p100, o, arg1, sub, *args);
-    opps_mdc_parallel4_init(p100, arg0, arg1, sub, args);
-    arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->screenMatrix);
+    void *modelMatrix = thread->modelMatrix;
+    void *drawMatrix = thread->drawMatrix;
+    OpMdDrawReq *request = &thread->scratch.draw;
+    ScriptSub *sub = thread->sub;
+    s16 *args = sub->a8.drawArgs;
+    MdcHdr *model;
+
+    MMI_COPY_VEC_V0_MEM(thread->result.values[0], &sub->params[0]);
+    thread->result.words[0] = 0;
+    opus_rt_m_chara(modelMatrix, sub->characterId, sub->params[0].w, thread, sub->pos, thread->inBattle);
+    op_mul_m(drawMatrix, opus_local_get(thread, sub), modelMatrix);
+    op_mul_m(drawMatrix, thread->screenMatrix, drawMatrix);
+    model = opps_mdc_init(request, thread, pool, sub, *args);
+    opps_mdc_parallel4_init(request, thread, pool, sub, args);
+    pool->packetCursor = op1_mdc_draw(model, request, modelMatrix, thread->localMatrix, thread->screenMatrix);
 }
 
 /* Draw function 15, the same with point lights */
-void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
+void opp_mdc_point4(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptThread *o = arg0;
-    void *p80 = o->modelMatrix;
-    void *pC0 = o->drawMatrix;
-    OpMdDrawReq *p100 = &o->scratch.draw;
-    ScriptSub *sub = o->sub;
-    s16 *args = sub->a8.drawArgs;
-    MdcHdr *ret;
 
-    MMI_COPY_VEC_V0_MEM(o->result.values[0], &sub->params[0]);
-    o->result.words[0] = 0;
-    opus_rt_m_chara(p80, sub->characterId, sub->params[0].w, arg0, sub->pos, o->inBattle);
-    op_mul_m(pC0, opus_local_get(arg0, sub), p80);
-    op_mul_m(pC0, o->screenMatrix, pC0);
-    ret = opps_mdc_init(p100, o, arg1, sub, *args);
-    o->scratch.draw.flags |= 0x40;
-    opps_mdc_point4_init(p100, arg0, arg1, sub, args);
-    arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->screenMatrix);
+    void *modelMatrix = thread->modelMatrix;
+    void *drawMatrix = thread->drawMatrix;
+    OpMdDrawReq *request = &thread->scratch.draw;
+    ScriptSub *sub = thread->sub;
+    s16 *args = sub->a8.drawArgs;
+    MdcHdr *model;
+
+    MMI_COPY_VEC_V0_MEM(thread->result.values[0], &sub->params[0]);
+    thread->result.words[0] = 0;
+    opus_rt_m_chara(modelMatrix, sub->characterId, sub->params[0].w, thread, sub->pos, thread->inBattle);
+    op_mul_m(drawMatrix, opus_local_get(thread, sub), modelMatrix);
+    op_mul_m(drawMatrix, thread->screenMatrix, drawMatrix);
+    model = opps_mdc_init(request, thread, pool, sub, *args);
+    thread->scratch.draw.flags |= 0x40;
+    opps_mdc_point4_init(request, thread, pool, sub, args);
+    pool->packetCursor = op1_mdc_draw(model, request, modelMatrix, thread->localMatrix, thread->screenMatrix);
 }
 
 /* Like opps_md_init_notc for a model copy (-1: none), and loads the textures of the character */
@@ -901,9 +901,9 @@ int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
 }
 
 /* Draw function 5, trail of a weapon (see opu_weapon_etc), moved along by params[1].y */
-void opp_weapon_shadow(ScriptThread *th, OpusPool *pool)
+void opp_weapon_shadow(ScriptThread *thread, OpusPool *pool)
 {
-    ScriptSub *sub = th->sub;
+    ScriptSub *sub = thread->sub;
     u8 *packet = pool->packetCursor;
     union { float f; int bits; } progress;
     int value;
