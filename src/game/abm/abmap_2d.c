@@ -158,7 +158,7 @@ void abmap_free_gif_buffers(void)
     op_spr_free(0x200);
 }
 
-void abmap_send_gs_reg(s64 a, s64 b)
+void abmap_send_gs_reg(s64 value, s64 reg)
 {
     s64 *p;
     int qwc;
@@ -168,8 +168,8 @@ void abmap_send_gs_reg(s64 a, s64 b)
     p[0] = 0x1000000000008001;
     p[1] = 0xE;
     qwc = 2;
-    p[2] = a;
-    p[3] = b;
+    p[2] = value;
+    p[3] = reg;
     while (DMA_GIF_CHANNEL->chcr.word & 0x100) {
     }
     DMA_STATUS = DMA_GIF_COMPLETE;
@@ -256,7 +256,7 @@ void abmap_draw_filled_rect(int x0, int y0, int x1, int y1, s64 color)
     op_packet_add_ot_after_ppp(q, 6, 1, 0);
 }
 
-void op_packet_add_ot_model(void *p, int qwc, int a, int b);
+void op_packet_add_ot_model(void *p, int qwc, int priority, int unused);
 
 void abmap_draw_gradient_rect(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u64 c2, u64 c3, int z)
 {
@@ -288,7 +288,7 @@ void abmap_draw_gradient_rect(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u6
 }
 
 
-void abmap_draw_shape(u8 *arg0, float x, float y, float z)
+void abmap_draw_shape(u8 *animation, float x, float y, float z)
 {
     float mats[3][4][4] __attribute__((aligned(16)));
     ShapeDrawWork shapeWork;
@@ -309,7 +309,7 @@ void abmap_draw_shape(u8 *arg0, float x, float y, float z)
     mats[1][3][0] = x + 1792.0f;
     mats[1][3][1] = y + 1840.0f;
     {
-        void *pkt = shapePacketAt(arg0, ((ShapeAnimation *)arg0)->frames[0].offset);
+        void *pkt = shapePacketAt(animation, ((ShapeAnimation *)animation)->frames[0].offset);
         shapeWork.draw.packet = g_pppPacketPtr;
         g_pppPacketPtr = op_shape_draw(pkt, &shapeWork.draw);
     }
@@ -363,11 +363,11 @@ void abmap_draw_window_frame(int x0, int y0, int x1, int y1)
     }
 }
 
-void abmap_dump_bytes(int a, u8 *p, int n)
+void abmap_dump_bytes(int label, u8 *p, int n)
 {
     int i;
 
-    printf(g_AbmapDumpBytesHeaderFmt, a, p);
+    printf(g_AbmapDumpBytesHeaderFmt, label, p);
     for (i = 0; i < n; i++) {
         if ((i & 0xF) == 0xF) {
             printf(g_AbmapDumpBytesByteNewlineFmt, *p);
@@ -383,14 +383,14 @@ void abmap_dump_panel(AbmNodeParam *d) {
     printf(g_AbmapDumpPanelFmt, d->name.parts[0].offset, d->name.parts[1].offset, d->help.parts[0].offset, d->help.parts[1].offset, d->flags, d->commandId, d->amount, d->spEffect, d->icon);
 }
 
-AbmNodeParam *abmap_get_node_param(int a, u8 **out)
+AbmNodeParam *abmap_get_node_param(int parameterId, u8 **out)
 {
-    return MsGetExcelData(a, g_AbmapExcelTable, out);
+    return MsGetExcelData(parameterId, g_AbmapExcelTable, out);
 }
 
-AbmSphereParam *abmap_get_sphere_param(int a, u8 **out)
+AbmSphereParam *abmap_get_sphere_param(int sphereIndex, u8 **out)
 {
-    return MsGetExcelData(a, g_AbmapSphereParams, out);
+    return MsGetExcelData(sphereIndex, g_AbmapSphereParams, out);
 }
 
 u8 *abmap_get_text_by_hiragana(u8 *base, BattleTextOffset *tbl)
@@ -398,29 +398,29 @@ u8 *abmap_get_text_by_hiragana(u8 *base, BattleTextOffset *tbl)
     return base + tbl[MsGetSaveConfigHiragana() & 1].offset;
 }
 
-u8 *abmap_get_main_mes(int a)
+u8 *abmap_get_main_mes(int row)
 {
-    return MsMenuGetText(9, a, MsGetSaveConfigHiragana() & 1);
+    return MsMenuGetText(9, row, MsGetSaveConfigHiragana() & 1);
 }
 
-u8 *abmap_get_main_help(int a)
+u8 *abmap_get_main_help(int row)
 {
-    return MsMenuGetHelp(9, a, MsGetSaveConfigHiragana() & 1);
+    return MsMenuGetHelp(9, row, MsGetSaveConfigHiragana() & 1);
 }
 
-u8 *abmap_get_status_mes(int a)
+u8 *abmap_get_status_mes(int row)
 {
-    return MsMenuGetText(0xB, a, MsGetSaveConfigHiragana() & 1);
+    return MsMenuGetText(0xB, row, MsGetSaveConfigHiragana() & 1);
 }
 
-void abmap_packet_add_gs_reg(s64 a, s64 b) {
+void abmap_packet_add_gs_reg(s64 value, s64 reg) {
     s64 *p = (s64 *)g_pppPacketPtr;
 
     g_pppPacketPtr = (u8 *)(p + 6);
     p[2] = 0x1000000000008001;
     p[3] = 0xE;
-    p[4] = a;
-    p[5] = b;
+    p[4] = value;
+    p[5] = reg;
     op_packet_add_ot_after_ppp(p, 3, 1, 0);
 }
 
@@ -435,25 +435,25 @@ void abmap_draw_window_bg(int x0, int y0, int x1, int y1)
                   ((u64)a << 24) | 0x4B739E, 0x7300);
 }
 
-void abmap_draw_mes_font_default(u8 *text, int b, int c)
+void abmap_draw_mes_font_default(u8 *text, int x, int y)
 {
     u8 *start = g_pppPacketPtr;
 
     if (lpamng->textAlpha != 0x80) {
-        g_pppPacketPtr = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, b, c, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
+        g_pppPacketPtr = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, x, y, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
     } else {
-        g_pppPacketPtr = TOAddPktBaseMesFontPlain(start + 0x10, text, b, c);
+        g_pppPacketPtr = TOAddPktBaseMesFontPlain(start + 0x10, text, x, y);
     }
     op_packet_add_ot_after_ppp(start, (g_pppPacketPtr - start) >> 4, 1, 0);
 }
 
-void abmap_draw_mes_font_rgba(u8 *text, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+void abmap_draw_mes_font_rgba(u8 *text, s32 x, s32 y, s32 clut, s32 r, s32 g, s32 b, s32 alpha) {
     u8 *start;
     u8 *end;
 
     abmap_push_gs_env();
     start = g_pppPacketPtr;
-    end = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    end = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, x, y, clut, r, g, b, alpha);
     g_pppPacketPtr = end;
     op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
 }
@@ -495,31 +495,31 @@ void abmap_draw_notice(u8 *fallback) {
         abmap_draw_mes_font_default(fallback, 0x28, 4);
     }
 }
-void abmap_draw_mes_font_clut(u8 *text, int b, int c, int d)
+void abmap_draw_mes_font_clut(u8 *text, int x, int y, int clut)
 {
     u8 *start = g_pppPacketPtr;
-    u8 *end = TOAddPktBaseMesFontRGBA(start + 0x10, text, b, c, d, 0x80, 0x80, 0x80, lpamng->textAlpha);
+    u8 *end = TOAddPktBaseMesFontRGBA(start + 0x10, text, x, y, clut, 0x80, 0x80, 0x80, lpamng->textAlpha);
 
     g_pppPacketPtr = end;
     op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
 }
 
-void abmap_draw_str_font_mcode(u8 *a, int b, int c)
+void abmap_draw_str_font_mcode(u8 *text, int x, int y)
 {
     u8 *start = g_pppPacketPtr;
-    u8 *end = TOAdpStrFontMCode(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
+    u8 *end = TOAdpStrFontMCode(start + 0x10, text, x, y, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
 
     g_pppPacketPtr = end;
     op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
 }
 
-void abmap_draw_mes_font1612_wot(u8 *a, int b, int c)
+void abmap_draw_mes_font1612_wot(u8 *text, int x, int y)
 {
     u8 *start = g_pppPacketPtr;
 #ifdef FFX_ABM_FIXED_TAGS
-    u8 *end = TOAdpStrFontMCode(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
+    u8 *end = TOAdpStrFontMCode(start + 0x10, text, x, y, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
 #else
-    u8 *end = TOAddPktMesFont1612(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->textAlpha, 1);
+    u8 *end = TOAddPktMesFont1612(start + 0x10, text, x, y, 0, 0x80, 0x80, 0x80, lpamng->textAlpha, 1);
 #endif
 
     g_pppPacketPtr = end;
@@ -527,47 +527,47 @@ void abmap_draw_mes_font1612_wot(u8 *a, int b, int c)
 }
 
 #ifndef FFX_TARGET_JP
-void abmap_draw_mes_font_wot(u8 *a, int b, int c)
+void abmap_draw_mes_font_wot(u8 *text, int x, int y)
 {
     u8 *start = g_pppPacketPtr;
-    u8 *end = TOAddPktBaseMesFontRGBA(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
+    u8 *end = TOAddPktBaseMesFontRGBA(start + 0x10, text, x, y, 0, 0x80, 0x80, 0x80, lpamng->textAlpha);
 
     g_pppPacketPtr = end;
     op_packet_add_wot((OpChain10 *)start, (end - start) >> 4, 1, 0);
 }
 #endif
 
-void abmap_draw_item_icon_name(int a, int b, int c, int d)
+void abmap_draw_item_icon_name(int itemId, int x, int y, int clut)
 {
     u8 *start = g_pppPacketPtr;
-    u8 *end = TOAdpMenuIconItemAbmap(start + 0x10, a, b, c, d);
+    u8 *end = TOAdpMenuIconItemAbmap(start + 0x10, itemId, x, y, clut);
 
     g_pppPacketPtr = end;
     op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
 }
 
-void abmap_draw_command_icon_name(int a, int b, int c, int d)
+void abmap_draw_command_icon_name(int commandId, int x, int y, int clut)
 {
     u8 *start = g_pppPacketPtr;
-    u8 *end = TOAddPktCommandIconName(start + 0x10, a, b, c, d);
+    u8 *end = TOAddPktCommandIconName(start + 0x10, commandId, x, y, clut);
 
     g_pppPacketPtr = end;
     op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
 }
 
-void abmap_draw_mes_value(int a, int b, int c, int d)
+void abmap_draw_mes_value(int value, int x, int y, int clut)
 {
     u8 *start = g_pppPacketPtr;
-    u8 *end = TOAddPktMesValueRGBA(start + 0x10, a, b, c, d, 0x80, 0x80, 0x80, lpamng->textAlpha);
+    u8 *end = TOAddPktMesValueRGBA(start + 0x10, value, x, y, clut, 0x80, 0x80, 0x80, lpamng->textAlpha);
 
     g_pppPacketPtr = end;
     op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
 }
 
-void abmap_draw_value_right(int a, int b, int c, int d)
+void abmap_draw_value_right(int value, int x, int y, int clut)
 {
     u8 *start = g_pppPacketPtr;
-    u8 *end = TOAdpValueFontLClutRightRGBA(start + 0x10, a, b, c, d, 0x80, 0x80, 0x80, lpamng->textAlpha);
+    u8 *end = TOAdpValueFontLClutRightRGBA(start + 0x10, value, x, y, clut, 0x80, 0x80, 0x80, lpamng->textAlpha);
 
     g_pppPacketPtr = end;
     op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
@@ -602,10 +602,10 @@ void abmap_cheng_panel_thunk(int parameterId, int nodeIndex)
     abmap_cheng_panel(parameterId, nodeIndex);
 }
 
-void abmap_get_panel(int a, int b)
+void abmap_get_panel(int player, int nodeIndex)
 {
     SndSepPlaySimple(0x80000050);
-    AbmapGetNodePanel(a, b);
+    AbmapGetNodePanel(player, nodeIndex);
 }
 
 void abmap_lost_panel(int ch, int i)
@@ -637,15 +637,15 @@ void abmap_snd_chg_panel1(void) {
 
 u16 TOMenuGetControlPad2(void);
 
-void AbmapReadPad(int a, AbmPad *p)
+void AbmapReadPad(int mode, AbmPad *p)
 {
     int i;
     u16 bit;
-    u8 *p0A;
-    u8 *p1A;
+    u8 *heldFrames;
+    u8 *phase;
 
     p->held = TOMenuGetControlPad2();
-    if (a == 0) {
+    if (mode == 0) {
         int raw = TOMenuGetControlPadAnalogHist(0, 0, 3, -1) + 0x80;
         s8 v = raw;
         if (v < -0x40) {
@@ -658,24 +658,24 @@ void AbmapReadPad(int a, AbmPad *p)
     p->previous = p->held;
     p->slowRepeat = 0;
     p->repeat = 0;
-    for (bit = 1, p0A = p->heldFrames, p1A = p->repeatPhase, i = 16; i != 0; bit <<= 1, p0A++, i--, p1A++) {
+    for (bit = 1, heldFrames = p->heldFrames, phase = p->repeatPhase, i = 16; i != 0; bit <<= 1, heldFrames++, i--, phase++) {
         if (p->pressed & bit) {
             p->repeat |= bit;
             p->slowRepeat |= bit;
         } else if (p->held & bit) {
-            if (++(*p0A) >= 6) {
-                *p0A = 6;
+            if (++(*heldFrames) >= 6) {
+                *heldFrames = 6;
                 p->repeat |= bit;
-                if (*p1A == 0) {
+                if (*phase == 0) {
                     p->slowRepeat |= bit;
                 }
-                if (++(*p1A) >= 3) {
-                    *p1A = 0;
+                if (++(*phase) >= 3) {
+                    *phase = 0;
                 }
             }
         } else {
-            *p0A = 0;
-            *p1A = 0;
+            *heldFrames = 0;
+            *phase = 0;
         }
     }
 }
@@ -736,9 +736,9 @@ void abmap_read_current_node_param(void)
     abmap_get_node_param(lpamng->nodes[lpamng->points[lpamng->currentPlayer].nodeIndex].parameterId, &out);
 }
 
-AbmSphereParam *abmap_get_item_sphere_param(int a, u8 **out)
+AbmSphereParam *abmap_get_item_sphere_param(int itemId, u8 **out)
 {
-    BattleItemData *p = MsGetRomItem(a, out);
+    BattleItemData *p = MsGetRomItem(itemId, out);
     AbmSphereParam *r;
 
     if (p->sphereIndex == 0xFF) {
@@ -755,50 +755,50 @@ int AbmapItemAddNodeEffect(AbmNode *e, AbmSphereRequest *req)
     u8 *out;
     AbmNodeParam *p = abmap_get_node_param(e->parameterId, &out);
 
-    if (req->tbl->special != 0) {
-        req->result |= abmap_special_sphere_select_check(req->tbl->special, e - lpamng->nodes, p, req->ch);
-    } else if ((e->flags & req->bit) == 0) {
-        u16 x = p->flags;
-        u16 m = req->tbl->nodeMask;
-        if ((x & 0x8000) == 0) {
-            req->result |= x & m;
+    if (req->sphere->special != 0) {
+        req->result |= abmap_special_sphere_select_check(req->sphere->special, e - lpamng->nodes, p, req->player);
+    } else if ((e->flags & req->playerBit) == 0) {
+        u16 flags = p->flags;
+        u16 nodeMask = req->sphere->nodeMask;
+        if ((flags & 0x8000) == 0) {
+            req->result |= flags & nodeMask;
         }
     }
     return req->result;
 }
 
-int AbmapItemEffectAtNode(int ch, int idx, int id)
+int AbmapItemEffectAtNode(int player, int nodeIndex, int itemId)
 {
     AbmSphereRequest req;
     u8 *out;
 
-    if (MsGetSaveItemNum(id) == 0) {
+    if (MsGetSaveItemNum(itemId) == 0) {
         return 0;
     }
-    req.ch = ch;
-    req.bit = 1 << ch;
+    req.player = player;
+    req.playerBit = 1 << player;
     req.result = 0;
-    req.tbl = abmap_get_item_sphere_param(id, &out);
-    return AbmapItemAddNodeEffect(&lpamng->nodes[idx], &req);
+    req.sphere = abmap_get_item_sphere_param(itemId, &out);
+    return AbmapItemAddNodeEffect(&lpamng->nodes[nodeIndex], &req);
 }
 
-int AbmapItemUsableAt(int ch, int idx, int id)
+int AbmapItemUsableAt(int player, int nodeIndex, int itemId)
 {
     AbmSphereRequest req;
     u8 *out;
 
-    if (MsGetSaveItemNum(id) == 0) {
+    if (MsGetSaveItemNum(itemId) == 0) {
         return 0;
     }
-    req.ch = ch;
-    req.bit = 1 << ch;
+    req.player = player;
+    req.playerBit = 1 << player;
     req.result = 0;
-    req.tbl = abmap_get_item_sphere_param(id, &out);
-    if (req.tbl != 0) {
-        if (req.tbl->range == 0x20) {
+    req.sphere = abmap_get_item_sphere_param(itemId, &out);
+    if (req.sphere != 0) {
+        if (req.sphere->range == 0x20) {
             AbmapForEachNode(AbmapItemAddNodeEffect, &req);
         } else {
-            AbmapForNodeAndLinked(idx, AbmapItemAddNodeEffect, &req);
+            AbmapForNodeAndLinked(nodeIndex, AbmapItemAddNodeEffect, &req);
         }
     }
     return req.result;
@@ -807,27 +807,27 @@ int AbmapItemUsableAt(int ch, int idx, int id)
 int AbmapItemApplyNode(AbmNode *e, AbmSphereRequest *req)
 {
     if (AbmapItemAddNodeEffect(e, req) != 0) {
-        e->selectionFlags |= req->mask;
+        e->selectionFlags |= req->selectionMask;
         req->result = 0;
     }
     return 0;
 }
 
-int AbmapItemApplyAt(int ch, int idx, int id, u8 mask)
+int AbmapItemApplyAt(int player, int nodeIndex, int itemId, u8 mask)
 {
     AbmSphereRequest req;
     u8 *out;
 
-    req.ch = ch;
-    req.bit = 1 << ch;
-    req.mask = mask;
+    req.player = player;
+    req.playerBit = 1 << player;
+    req.selectionMask = mask;
     req.result = 0;
-    req.tbl = abmap_get_item_sphere_param(id, &out);
-    if (req.tbl != 0) {
-        if (req.tbl->range == 0x20) {
+    req.sphere = abmap_get_item_sphere_param(itemId, &out);
+    if (req.sphere != 0) {
+        if (req.sphere->range == 0x20) {
             AbmapForEachNode(AbmapItemApplyNode, &req);
         } else {
-            AbmapForNodeAndLinked(idx, AbmapItemApplyNode, &req);
+            AbmapForNodeAndLinked(nodeIndex, AbmapItemApplyNode, &req);
         }
     }
     return req.result;

@@ -194,11 +194,11 @@ typedef struct AbmSphereParam {
 } AbmSphereParam;
 
 typedef struct AbmSphereRequest {
-    AbmSphereParam *tbl;
-    int ch;
-    int bit;
+    AbmSphereParam *sphere;
+    int player;
+    int playerBit;
     int result;
-    u8 mask;
+    u8 selectionMask;
 } AbmSphereRequest;
 
 typedef struct AbmGridPoint {
