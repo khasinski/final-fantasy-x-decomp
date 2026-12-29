@@ -569,9 +569,29 @@ extern s32 g_TkMenuLimitListCursors[16];
 extern char g_TkMenuLimitSndOverdriveMsg[];
 extern char g_TkMenuLimitSrcDstFmt[];
 
-void TkMenuCtrlLimit(Task *t)
+enum LimitStep {
+    LIMIT_INIT,
+    LIMIT_START,
+    LIMIT_RESTART_TAB,
+    LIMIT_SELECT_TAB,
+    LIMIT_OPEN_MODES,
+    LIMIT_RESET_MODES,
+    LIMIT_SELECT_MODE,
+    LIMIT_OPEN_COMMANDS,
+    LIMIT_RESET_COMMANDS,
+    LIMIT_VIEW_COMMANDS,
+    LIMIT_CLOSE,
+    LIMIT_LEAVE,
+    LIMIT_RETURN_TO_MAIN
+};
+
+enum { LIMIT_TAB_COMMANDS, LIMIT_TAB_MODES, LIMIT_TAB_COUNT };
+
+/* The two tabs keep separate selection and scroll positions per player.
+ * The controller may enter a tab on the same frame as the confirm press. */
+void TkMenuCtrlLimit(V5Proc *menu)
 {
-    s32 *statep = &t->control.step;
+    s32 *statep = &menu->state;
     u16 pad = TOMenuGetControlPad();
     u16 rep = TOMenuGetControlPadRep();
     int state;
@@ -581,24 +601,25 @@ void TkMenuCtrlLimit(Task *t)
     state = *statep;
 loop:
     switch (state) {
-    case 0:
-        *statep = 7;
-    case 1:
-        *statep = 3;
-        state = 3;
+    case LIMIT_INIT:
+        *statep = LIMIT_OPEN_COMMANDS;
+        /* fall through */
+    case LIMIT_START:
+        *statep = LIMIT_SELECT_TAB;
+        state = LIMIT_SELECT_TAB;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 2:
+    case LIMIT_RESTART_TAB:
         EE_PROTO(int (*)(void), TkMenuRestartSubCmdWindow2)();
-        *statep = 3;
-        state = 3;
+        *statep = LIMIT_SELECT_TAB;
+        state = LIMIT_SELECT_TAB;
         goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-    case 3: {
+    case LIMIT_SELECT_TAB: {
         Task *subWindow = g_TkMenuSubCmdWindow0;
         s16 selection = subWindow->selection;
         s8 step = subWindow->selectionStep;
 
         switch (selection) {
-        case 0: {
+        case LIMIT_TAB_COMMANDS: {
             int player = TkMenuGetCurrentPlayer();
             if (g_TkMenuLimitWindow == 0) {
                 MenuLimit_OpenWindow(player);
@@ -613,7 +634,7 @@ loop:
             TkMenuLimitCloseWindow2();
             break;
         }
-        case 1: {
+        case LIMIT_TAB_MODES: {
             int player = TkMenuGetCurrentPlayer();
             if (g_TkMenuLimitModeWindow == 0) {
                 MenuLimit_OpenModeWindow(player);
@@ -631,27 +652,29 @@ loop:
         }
         if (step > 0) {
             switch (selection) {
-            case 0:
-                state = 8;
+            case LIMIT_TAB_COMMANDS:
+                state = LIMIT_RESET_COMMANDS;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            case 1:
-                state = 4;
+            case LIMIT_TAB_MODES:
+                state = LIMIT_OPEN_MODES;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         if (step < 0) {
-            state = 10;
+            state = LIMIT_CLOSE;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
     }
-    case 4:
+    case LIMIT_OPEN_MODES:
         TkMenuLimitClearWindow2();
-        *statep = 6;
-    case 5:
+        *statep = LIMIT_SELECT_MODE;
+        /* fall through */
+    case LIMIT_RESET_MODES:
         TkMenuLimitClearWindow2();
-        *statep = 6;
-    case 6:
+        *statep = LIMIT_SELECT_MODE;
+        /* fall through */
+    case LIMIT_SELECT_MODE:
         if (g_TkMenuLimitModeWindow != 0) {
             int player = TkMenuGetCurrentPlayer();
             if (g_TkMenuLimitModeWindow->selectionStep > 0) {
@@ -671,7 +694,7 @@ loop:
             if (g_TkMenuLimitModeWindow->selectionStep < 0) {
                 g_TkMenuLimitScrolls[player] = g_TkMenuLimitModeWindow->firstRow;
                 g_TkMenuLimitCursors[player] = g_TkMenuLimitModeWindow->selection;
-                *statep = 2;
+                *statep = LIMIT_RESTART_TAB;
                 break;
             }
         }
@@ -716,19 +739,21 @@ loop:
             break;
         }
         break;
-    case 7:
+    case LIMIT_OPEN_COMMANDS:
         TkMenuLimitClearWindow();
-        *statep = 9;
-    case 8:
+        *statep = LIMIT_VIEW_COMMANDS;
+        /* fall through */
+    case LIMIT_RESET_COMMANDS:
         TkMenuLimitClearWindow();
-        *statep = 9;
-    case 9:
+        *statep = LIMIT_VIEW_COMMANDS;
+        /* fall through */
+    case LIMIT_VIEW_COMMANDS:
         if (g_TkMenuLimitWindow != 0 && g_TkMenuLimitWindow->selectionStep != 0) {
             int player = TkMenuGetCurrentPlayer();
             g_TkMenuLimitListScrolls[player] = g_TkMenuLimitWindow->firstRow;
             g_TkMenuLimitListCursors[player] = g_TkMenuLimitWindow->selection;
             g_TkMenuLimitWindow->selectionStep = -1;
-            *statep = 2;
+            *statep = LIMIT_RESTART_TAB;
             break;
         }
         if (TkMenuGetPlayerListMax() < 2) {
@@ -772,11 +797,13 @@ loop:
             break;
         }
         break;
-    case 10:
-        *statep = 11;
-    case 11:
-        *statep = 12;
-    case 12:
+    case LIMIT_CLOSE:
+        *statep = LIMIT_LEAVE;
+        /* fall through */
+    case LIMIT_LEAVE:
+        *statep = LIMIT_RETURN_TO_MAIN;
+        /* fall through */
+    case LIMIT_RETURN_TO_MAIN:
         TkMenuMainSleepMenu(TK_MENU_LIMIT);
         TkMenuMainActiveMenu(TK_MENU_MAIN, 0);
         break;
@@ -802,17 +829,19 @@ void MenuLimit_InitScene(void) { MenuLimit_LoadLayout(); }
 
 void TkMenuSetCurrentPlayerPos(int pos);
 
+/* Activation also stores startArg at +0x20, the word immediately after
+ * the V5Proc header. Task exposes both that word and the step at +0x1C. */
 void MenuLimit_Open(Task *task, int startArg)
 {
-    u8 *labels[2];
-    u8 *help[2];
+    u8 *labels[LIMIT_TAB_COUNT];
+    u8 *help[LIMIT_TAB_COUNT];
     int i;
     int currentPos;
     int playerCount;
 
     task->startArg = startArg;
-    task->control.step = 0;
-    for (i = 0; i < 16; i++) {
+    task->control.step = LIMIT_INIT;
+    for (i = 0; i < (int)(sizeof(g_TkMenuLimitListScrolls) / sizeof(s32)); i++) {
         g_TkMenuLimitListScrolls[i] = 0;
         g_TkMenuLimitListCursors[i] = 0;
     }
@@ -838,6 +867,7 @@ void MenuLimit_Open(Task *task, int startArg)
             }
         }
 #ifdef FFX_TARGET_JP
+        /* JP positions the cursor four rows below the top when possible. */
         if (g_TkMenuLimitCursors[player] >= 8) {
             g_TkMenuLimitScrolls[player] = (g_TkMenuLimitCursors[player] - 8) / 2;
         } else {
@@ -845,13 +875,13 @@ void MenuLimit_Open(Task *task, int startArg)
         }
 #else
         g_TkMenuLimitScrolls[player] = 0;
-        if (g_TkMenuLimitCursors[player] >= 7) {
+        if (g_TkMenuLimitCursors[player] >= LIST_VISIBLE_ROWS) {
             int row = g_TkMenuLimitCursors[player] / 2;
             int rowCount = (count + 1) / 2;
 
-            g_TkMenuLimitScrolls[player] = row - 3;
-            if (row + 4 >= rowCount) {
-                g_TkMenuLimitScrolls[player] = rowCount - 7;
+            g_TkMenuLimitScrolls[player] = row - LIST_VISIBLE_ROWS / 2;
+            if (row + (LIST_VISIBLE_ROWS + 1) / 2 >= rowCount) {
+                g_TkMenuLimitScrolls[player] = rowCount - LIST_VISIBLE_ROWS;
                 if (g_TkMenuLimitScrolls[player] < 0) {
                     g_TkMenuLimitScrolls[player] = 0;
                 }
@@ -863,14 +893,14 @@ void MenuLimit_Open(Task *task, int startArg)
     }
     TkMenuSetCurrentPlayerPos(currentPos);
     TkMn2RefreshList(TK_LIST_COMMAND);
-    labels[0] = TOMenuGetStatusMes(2);
-    labels[1] = TOMenuGetStatusMes(3);
-    help[0] = TOMenuGetStatusHelp(2);
-    help[1] = TOMenuGetStatusHelp(3);
-    TkMenuOpenSubCmdWindowStdWidth(0, labels, help, 2, 0);
+    labels[LIMIT_TAB_COMMANDS] = TOMenuGetStatusMes(2);
+    labels[LIMIT_TAB_MODES] = TOMenuGetStatusMes(3);
+    help[LIMIT_TAB_COMMANDS] = TOMenuGetStatusHelp(2);
+    help[LIMIT_TAB_MODES] = TOMenuGetStatusHelp(3);
+    TkMenuOpenSubCmdWindowStdWidth(0, labels, help, LIMIT_TAB_COUNT, 0);
     MenuSubCmd_CenterOpen();
     MenuLimit_OpenWindow(TkMenuGetCurrentPlayer());
-    TkMenuSetSubCmdWindowCursor(0);
+    TkMenuSetSubCmdWindowCursor(LIMIT_TAB_COMMANDS);
     TkMn2SeqStartScene(g_TkMenuLimitSeqScene0);
     TkMn2SeqStartScene(g_TkMenuLimitSeqScene14);
 }
