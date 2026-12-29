@@ -5,6 +5,7 @@
  * in the frame buffer, and a bump-mapped model lit from one point. */
 #include "common.h"
 #include "ffx/gs_regs.h"
+#include "ffx/gs_values.h"
 #include "vu0.h"
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_entry.h"
@@ -15,22 +16,22 @@
 #include "../particle_angle.h"
 
 void KeBornPtOriTimed_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
-    const ParticleOrientationKey *ev = &event->orientation;
-    ParticleTimedPoints *w;
-    int cnt;
+    const ParticleOrientationKey *key = &event->orientation;
+    ParticleTimedPoints *work;
+    int interval;
 
     if (g_pppUpdatePaused == 0) {
-        cnt = ev->burst.gate.interval;
-        if (cnt != 0) {
-            w = SLOT_WORK(ParticleTimedPoints, base, ctx, 0);
-            if (w->remaining != 0) {
-                w->remaining--;
+        interval = key->burst.gate.interval;
+        if (interval != 0) {
+            work = SLOT_WORK(ParticleTimedPoints, base, ctx, 0);
+            if (work->remaining != 0) {
+                work->remaining--;
             } else {
-                w->remaining = cnt;
-                if (ev->position.classIndex != SCRIPT_CLASS_NONE && ev->orientation.classIndex != SCRIPT_CLASS_NONE) {
-                    if (KeBornPtBurst(base, event, KeBornPtOriTimed_Spawn, &w->nextPoint,
-                                    ev->groupIndex, ev->burst.randomOrder, ev->burst.count)) {
-                        w->remaining--;
+                work->remaining = interval;
+                if (key->position.classIndex != SCRIPT_CLASS_NONE && key->orientation.classIndex != SCRIPT_CLASS_NONE) {
+                    if (KeBornPtBurst(base, event, KeBornPtOriTimed_Spawn, &work->nextPoint,
+                                    key->groupIndex, key->burst.randomOrder, key->burst.count)) {
+                        work->remaining--;
                     }
                 }
             }
@@ -51,51 +52,51 @@ typedef struct {
     float step;
 } ParticleInterpolationWork;
 
-void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *ctx, ScriptWork **out) {
-    T6_PrCls *e = SCRIPT_WORK_CLASS(&p->position);
-    ScriptWork *m;
+void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *key, T6_PrEnt *ctx, ScriptWork **out) {
+    T6_PrCls *cls = SCRIPT_WORK_CLASS(&key->position);
+    ScriptWork *child;
     Vec4 *position;
     ParticleInterpolationWork *work;
     float remaining, step;
     Vec4 previous, delta, offset;
 
-    if (e == 0) {
+    if (cls == 0) {
         *out = 0;
     } else {
-        m = pppCreatePObject(ppvMng, e);
-        *out = m;
-        if (m == 0) {
+        child = pppCreatePObject(ppvMng, cls);
+        *out = child;
+        if (child == 0) {
             return;
         }
-        m->user = base;
+        child->user = base;
     }
-    position = SCRIPT_WORK_FIELD(*out, &p->position);
+    position = SCRIPT_WORK_FIELD(*out, &key->position);
     KeVu0CopyVecXYZ(position, SLOT_WORK(Vec4, base, ctx, 1));
     work = SLOT_WORK(ParticleInterpolationWork, base, ctx, 0);
     if (work->previous == 0) {
-        work->step = 1.0f / (float)(p->count + 1);
+        work->step = 1.0f / (float)(key->count + 1);
     } else {
         sceVu0CopyVector(&previous, work->previous);
         sceVu0SubVector(&delta, position, &previous);
-        remaining = p->count;
+        remaining = key->count;
         step = work->step;
         while (remaining > 0.0f) {
             Vec4 *sample;
             float t;
 
-            e = SCRIPT_WORK_CLASS(&p->position);
-            if (e == 0) {
+            cls = SCRIPT_WORK_CLASS(&key->position);
+            if (cls == 0) {
                 *out = 0;
             } else {
-                m = pppCreatePObject(ppvMng, e);
-                *out = m;
-                if (m == 0) {
+                child = pppCreatePObject(ppvMng, cls);
+                *out = child;
+                if (child == 0) {
                     return;
                 }
-                m->user = base;
+                child->user = base;
             }
             t = step * remaining;
-            sample = SCRIPT_WORK_FIELD(*out, &p->position);
+            sample = SCRIPT_WORK_FIELD(*out, &key->position);
             remaining -= 1.0f;
             sceVu0ScaleVector(&offset, &delta, t);
             KeVu0AddVecXYZ(sample, &previous, &offset);
@@ -104,12 +105,12 @@ void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *c
     work->previous = position;
 }
 
-void pppKeBornPtCmpl(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *ctx) {
-    ScriptWork *out;
+void pppKeBornPtCmpl(ScriptWork *base, const ParticleInterpolateKey *key, T6_PrEnt *ctx) {
+    ScriptWork *child;
 
     if (g_pppUpdatePaused == 0) {
-        if (p->position.classIndex != SCRIPT_CLASS_NONE && p->w10 != 0xFFFFFFFF) {
-            KeBornPtCmlp(base, p, ctx, &out);
+        if (key->position.classIndex != SCRIPT_CLASS_NONE && key->w10 != 0xFFFFFFFF) {
+            KeBornPtCmlp(base, key, ctx, &child);
         }
     }
 }
@@ -131,8 +132,8 @@ void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
     Vec4 *direction;
     s32 *angles;
     float y, x;
-    Vec4 v;
-    float out;
+    Vec4 side;
+    float angle;
 
     if (g_pppUpdatePaused == 0) {
         direction = SLOT_WORK(Vec4, base, ctx, 1);
@@ -140,27 +141,33 @@ void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
         x = direction->x;
         if (y != 0.0f || x != 0.0f || direction->z != 0.0f) {
             angles = SLOT_WORK(s32, base, ctx, 0);
-            v.x = -y;
-            v.y = x;
-            if (KeDirAtan2(&v, &out) != 0) {
-                angles[2] = out * 32768.0f / 3.141592654;
+            side.x = -y;
+            side.y = x;
+            if (KeDirAtan2(&side, &angle) != 0) {
+                angles[2] = angle * 32768.0f / 3.141592654;
             }
-            v.x = KeVu0Sqrt(y * y + x * x);
-            v.y = -direction->z;
-            if (KeDirAtan2(&v, &out) != 0) {
-                angles[0] = out * 32768.0f / 3.141592654;
+            side.x = KeVu0Sqrt(y * y + x * x);
+            side.y = -direction->z;
+            if (KeDirAtan2(&side, &angle) != 0) {
+                angles[0] = angle * 32768.0f / 3.141592654;
             }
         }
     }
 }
 
 
+/* Uploads a palette of 16 by 16 colors over the CLUT of a texture; tex is the high word of its TEX0. */
+#define SET_FADE_PALETTE_IMAGE(image, tex, clutOffset) { \
+    (image) = &((ParticleFadePacket *)g_pppPacketPtr)->image; \
+    sceGsSetDefLoadImage(image, (((tex) >> 5) & 0x3FFF) + (clutOffset), 4, ((tex) >> 19) & 0xF, 0, 0, 16, 16); \
+}
+
 void pppTexFade_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
     float value;
     float velocity;
     float acceleration;
     s32 id;
-    s32 off;
+    s32 clutOffset;
     u32 tex;
     GsLoadImage *image;
     ParticleFadePacket *packet;
@@ -180,17 +187,16 @@ void pppTexFade_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
         }
     }
     id = key->gradient.resIdx;
-    if (id != 0xFFFF) {
-        off = key->palette * 4;
+    if (id != PARTICLE_NO_RESOURCE) {
+        clutOffset = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
-        sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        SET_FADE_PALETTE_IMAGE(image, tex, clutOffset);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)g_pppPacketPtr;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, packet->colors, w->value);
         op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
         g_pppPacketPtr = (u8 *)(packet + 1);
-        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, 1, 0, ppvMng->scale, ppvMng->specular);
+        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), clutOffset, 0, 0, 1, 0, ppvMng->scale, ppvMng->specular);
     }
 }
 
@@ -201,6 +207,8 @@ void pppTexFade_Con(ScriptWork *base, T6_PrEnt *ctx) {
     w->velocity = 0.0f;
     w->acceleration = 0.0f;
 }
+
+enum { FADE_UPLOAD_NOW = 2 }; /* load the palette at once, not with the draw list */
 
 #define RESET_FADE_UV(w) \
     ((w)->fade.value = (w)->fade.velocity = (w)->fade.acceleration = \
@@ -224,7 +232,7 @@ void pppTexFade_Con(ScriptWork *base, T6_PrEnt *ctx) {
 void pppTexFadeUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
     ParticleFadeUvWork *w;
     s32 id;
-    s32 off;
+    s32 clutOffset;
     u32 tex;
     GsLoadImage *image;
     ParticleFadePacket *packet;
@@ -234,17 +242,16 @@ void pppTexFadeUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) 
         STEP_FADE_UV(w, key, base);
     }
     id = key->gradient.resIdx;
-    if (id != 0xFFFF) {
-        off = key->palette * 4;
+    if (id != PARTICLE_NO_RESOURCE) {
+        clutOffset = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
-        sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        SET_FADE_PALETTE_IMAGE(image, tex, clutOffset);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)g_pppPacketPtr;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, packet->colors, w->fade.value);
         op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
         g_pppPacketPtr = (u8 *)(packet + 1);
-        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, 1, 0, ppvMng->scale, ppvMng->specular);
+        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), clutOffset, (s32)w->uv.u, (s32)w->uv.v, 1, 0, ppvMng->scale, ppvMng->specular);
     }
 }
 
@@ -259,7 +266,7 @@ void pppTexFadeUv_Con(ScriptWork *base, T6_PrEnt *ctx)
 void pppTexFadeFlag_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
     ParticleFadeWork *w;
     s32 id;
-    s32 off;
+    s32 clutOffset;
     u32 tex;
     GsLoadImage *image;
     ParticleFadePacket *packet;
@@ -276,16 +283,15 @@ void pppTexFadeFlag_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) 
         }
     }
     id = key->gradient.resIdx;
-    if (id != 0xFFFF) {
-        off = key->palette * 4;
+    if (id != PARTICLE_NO_RESOURCE) {
+        clutOffset = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
-        sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        SET_FADE_PALETTE_IMAGE(image, tex, clutOffset);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)g_pppPacketPtr;
         colors = packet->colors;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->value);
-        if (key->flags[0] & 2) {
+        if (key->flags[0] & FADE_UPLOAD_NOW) {
             FlushCache(0);
             sceGsExecLoadImage(image, colors);
         } else {
@@ -293,7 +299,7 @@ void pppTexFadeFlag_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) 
             op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
             g_pppPacketPtr = (u8 *)(packet + 1);
         }
-        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
+        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), clutOffset, 0, 0, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
     }
 }
 
@@ -308,7 +314,7 @@ void pppTexFadeFlag_Con(ScriptWork *base, T6_PrEnt *ctx) {
 void pppTexFadeFlagUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
     ParticleFadeUvWork *w;
     s32 id;
-    s32 off;
+    s32 clutOffset;
     u32 tex;
     GsLoadImage *image;
     ParticleFadePacket *packet;
@@ -319,16 +325,15 @@ void pppTexFadeFlagUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *c
         STEP_FADE_UV(w, key, base);
     }
     id = key->gradient.resIdx;
-    if (id != 0xFFFF) {
-        off = key->palette * 4;
+    if (id != PARTICLE_NO_RESOURCE) {
+        clutOffset = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
-        sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        SET_FADE_PALETTE_IMAGE(image, tex, clutOffset);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)g_pppPacketPtr;
         colors = packet->colors;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
-        if (key->flags[0] & 2) {
+        if (key->flags[0] & FADE_UPLOAD_NOW) {
             FlushCache(0);
             sceGsExecLoadImage(image, colors);
         } else {
@@ -336,7 +341,7 @@ void pppTexFadeFlagUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *c
             op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
             g_pppPacketPtr = (u8 *)(packet + 1);
         }
-        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
+        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), clutOffset, (s32)w->uv.u, (s32)w->uv.v, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
     }
 }
 
@@ -347,117 +352,131 @@ void pppTexFadeFlagUv_Con(ScriptWork *base, T6_PrEnt *ctx)
     RESET_FADE_UV(w);
 }
 
+/* RefractEvent.flags. The cache keeps the texture coordinates that were written for another object. */
+enum {
+    REFRACT_OTHER_BUFFER = 1,
+    REFRACT_CACHE = 4,          /* this or a higher value: RefractWork.u is the cache position */
+    REFRACT_READ_CACHE = 8
+};
+
 typedef struct {
-    u64 x00;
-    u64 x08;
-    void *x10;
-    void *x14;
-    u8 *x18;
-    OmdH *x1C;
-    float x20;
-    int x24;
-    u64 x28;
-    float *x30;
-    float *x34;
-    int x38;
-    int x3C;
-    int x40;
-    void *x44;
+    u64 xyoffset;
+    u64 tex0;                   /* the frame buffer as a texture */
+    void *projection;
+    void *view;
+    u8 *packet;
+    OmdH *model;
+    float strength;
+    int scaleByDepth;
+    u64 scissor;
+    float *color;
+    float *color2;
+    int cache;
+    int readCache;
+    int useCache;
+    void *points;               /* replaces the vertices of the model */
     int pad48[2];
-} Req6630;
+} RefractRequest;
 
-typedef struct Ev6630 {
-    int id;
-    int idx;
-    float f8;
-    float fC;
-    float f10;
-    u8 b14;
-    u8 b15;
-} Ev6630;
+typedef struct RefractEvent {
+    int triggerTime;
+    int shape;
+    float strength;
+    float velocity;
+    float acceleration;
+    u8 flags;
+    u8 scaleByDepth;
+} RefractEvent;
 
 typedef struct {
-    float f0;
-    float f4;
+    float strength;
+    float velocity;
     union {
-        float f8;
-        int *p8;
+        float acceleration;
+        int *cache;
     } u;
-} Wk6630;
+} RefractWork;
 
-void pppRefract_BuildPackets(Req6630 *req);
+/* Scratch memory of pppRefract_BuildPackets; the VU0 code reads it by offset. */
+typedef struct {
+    u64 regs[12];
+    s32 pos[3][4];
+    float color[3][4];
+    s32 origin[2];
+    s32 sortZ;
+    s32 padCC;
+    u32 cache;
+    s32 padD4[3];
+} RefractScratch;
 
-#define SCE_GS_SET_TEX0_6630(tbp0, tbw, psm, tw, th, tcc, tfx, cbp, cpsm, csm, csa, cld) \
-    ((u64)(tbp0) | ((u64)(tbw) << 14) | ((u64)(psm) << 20) | ((u64)(tw) << 26) | \
-     ((u64)(th) << 30) | ((u64)(tcc) << 34) | ((u64)(tfx) << 35) | ((u64)(cbp) << 37) | \
-     ((u64)(cpsm) << 51) | ((u64)(csm) << 55) | ((u64)(csa) << 56) | ((u64)(cld) << 61))
+void pppRefract_BuildPackets(RefractRequest *req);
 
-void pppRefract_Step(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
+void pppRefract_Step(ScriptWork *base, RefractEvent *event, T6_PrEnt *ctx) {
     T6_ColMgr *mgr = ppvMng;
     int *slot = PROPERTY_SLOTS(ctx);
-    void *w2 = (char *)base + (slot[2] + 0xA0);
-    Wk6630 *s0 = (Wk6630 *)((char *)base + (slot[0] + 0xA0));
-    s16 *t1;
-    int a;
-    Req6630 req;
-    float col[4];
-    int dbuf;
+    void *view = base->data + slot[2];
+    RefractWork *work = (RefractWork *)(base->data + slot[0]);
+    s16 *rgba;
+    int alpha;
+    RefractRequest req;
+    float color[4];
+    int buffer;
     SgDBuffDc *db;
     SgDrawEnv *draw;
 
     if (g_pppUpdatePaused == 0) {
-        s0->f4 += s0->u.f8;
-        s0->f0 += s0->f4;
-        if (base->frameTime == msg->id) {
-            s0->f0 += msg->f8;
-            s0->f4 += msg->fC;
-            if (msg->b14 < 4) {
-                s0->u.f8 += msg->f10;
+        work->velocity += work->u.acceleration;
+        work->strength += work->velocity;
+        if (base->frameTime == event->triggerTime) {
+            work->strength += event->strength;
+            work->velocity += event->velocity;
+            if (event->flags < REFRACT_CACHE) {
+                work->u.acceleration += event->acceleration;
             }
         }
     }
-    if (msg->idx == 0xFFFF) {
+    if (event->shape == PARTICLE_NO_RESOURCE) {
         return;
     }
-    t1 = (s16 *)((char *)base + (slot[1] + 0xA0));
-    a = t1[3] * ppvMng->scale[3];
-    if (a == 0) {
+    rgba = (s16 *)(base->data + slot[1]);
+    alpha = rgba[3] * ppvMng->scale[3];
+    if (alpha == 0) {
         return;
     }
-    col[3] = (float)a * 1.4901161e-8f;
-    col[0] = (float)(t1[0] * ppvMng->scale[0]) * 1.4901161e-8f;
-    col[1] = (float)(t1[1] * ppvMng->scale[1]) * 1.4901161e-8f;
-    col[2] = (float)(t1[2] * ppvMng->scale[2]) * 1.4901161e-8f;
-    req.x10 = g_pppScreenMatrix;
-    req.x14 = w2;
-    req.x30 = col;
-    req.x34 = col;
-    req.x18 = g_pppPacketPtr;
-    req.x1C = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[msg->idx].shape);
-    req.x20 = s0->f0 * mgr->pose.scale[0];
-    req.x24 = msg->b15;
-    req.x44 = base->pts;
-    if (msg->b14 >= 4 && s0->u.p8 != 0) {
-        int v = *s0->u.p8;
-        req.x3C = msg->b14 & 8;
-        req.x40 = 1;
-        req.x38 = v;
+    color[3] = (float)alpha * 1.4901161e-8f;
+    color[0] = (float)(rgba[0] * ppvMng->scale[0]) * 1.4901161e-8f;
+    color[1] = (float)(rgba[1] * ppvMng->scale[1]) * 1.4901161e-8f;
+    color[2] = (float)(rgba[2] * ppvMng->scale[2]) * 1.4901161e-8f;
+    req.projection = g_pppScreenMatrix;
+    req.view = view;
+    req.color = color;
+    req.color2 = color;
+    req.packet = g_pppPacketPtr;
+    req.model = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[event->shape].shape);
+    req.strength = work->strength * mgr->pose.scale[0];
+    req.scaleByDepth = event->scaleByDepth;
+    req.points = base->pts;
+    if (event->flags >= REFRACT_CACHE && work->u.cache != 0) {
+        int cache = *work->u.cache;
+        req.readCache = event->flags & REFRACT_READ_CACHE;
+        req.useCache = 1;
+        req.cache = cache;
     } else {
-        req.x40 = 0;
+        req.useCache = 0;
     }
-    db = Sg_GetDBuffDC(&dbuf);
-    draw = (SgDrawEnv *)((u8 *)db + SG_DRAW_OFFSET((dbuf + msg->b14) & 1));
-    if (msg->b14 < 2) {
-        req.x08 = SCE_GS_SET_TEX0_6630((draw->ad.frame.data & 0xFF) << 5, (draw->ad.frame.data >> 16) & 0x3F, (draw->ad.frame.data >> 24) & 0x3F, 10, 10, 0, 0, 0, 0, 0, 0, 0);
+    db = Sg_GetDBuffDC(&buffer);
+    draw = (SgDrawEnv *)((u8 *)db + SG_DRAW_OFFSET((buffer + event->flags) & 1));
+    if (event->flags < 2) {
+        req.tex0 = SCE_GS_SET_TEX0((draw->ad.frame.data & 0xFF) << 5, (draw->ad.frame.data >> 16) & 0x3F, (draw->ad.frame.data >> 24) & 0x3F, 10, 10, 0, 0, 0, 0, 0, 0, 0);
     } else {
-        req.x08 = (((draw->ad.frame.data >> 16) & 0x3F) << 14) | 0x2A8201A00ULL;
+        req.tex0 = (((draw->ad.frame.data >> 16) & 0x3F) << 14) | 0x2A8201A00ULL;
     }
-    req.x28 = draw->ad.scissor.data;
-    req.x00 = draw->ad.xyoffset.data;
+    req.scissor = draw->ad.scissor.data;
+    req.xyoffset = draw->ad.xyoffset.data;
     pppRefract_BuildPackets(&req);
-    g_pppPacketPtr = req.x18;
-    if (msg->b14 >= 4 && s0->u.p8 != 0) {
-        *s0->u.p8 = req.x38;
+    g_pppPacketPtr = req.packet;
+    if (event->flags >= REFRACT_CACHE && work->u.cache != 0) {
+        *work->u.cache = req.cache;
     }
 }
 
@@ -481,285 +500,293 @@ void *op_spr_alloc(int size);
 void op_spr_free(int size);
 void op_packet_add_ot_model(void *pkt, int qwc, int z, int mode);
 
-void pppRefract_BuildPackets(Req6630 *req)
+#define REFRACT_PACKET_QWC 14
+
+void pppRefract_BuildPackets(RefractRequest *req)
 {
-    int useCache = req->x40;
-    int readCache = req->x3C;
-    u8 *omd = (u8 *)req->x1C;
-    u8 *pts = (u8 *)req->x44;
-    u8 *hdr = omd + *(s32 *)(omd + 4);
-    u8 *pkt = req->x18;
-    u8 *spr;
+    int useCache = req->useCache;
+    int readCache = req->readCache;
+    OmdH *omd = req->model;
+    T6_LtPt *pts = req->points;
+    OmdPrimH *group = omdPrimitives(omd);
+    u8 *pkt = req->packet;
+    RefractScratch *spr;
     u32 cachePtr;
-    int refractMode;
+    int scaleByDepth;
 
-    spr = (u8 *)op_spr_alloc(0xE0);
+    spr = op_spr_alloc(sizeof(RefractScratch));
     if (pts == 0) {
-        u8 *omd2 = (u8 *)req->x1C;
-        pts = omd2 + *(s32 *)(omd2 + 8);
+        pts = omdVertices(req->model);
     }
 
-    *(u64 *)(spr + 0x00) = 0xC02DC00000008001ULL;
-    *(u64 *)(spr + 0x08) = 0x412412412EEEULL;
-    *(u64 *)(spr + 0x10) = req->x08;
-    *(u64 *)(spr + 0x18) = GS_REG_TEX0_1;
-    *(u64 *)(spr + 0x30) = 0x44ULL;
-    *(u64 *)(spr + 0x38) = GS_REG_ALPHA_1;
-    cachePtr = (u32)req->x38;
+    spr->regs[0] = 0xC02DC00000008001ULL;
+    spr->regs[1] = 0x412412412EEEULL;
+    spr->regs[2] = req->tex0;
+    spr->regs[3] = GS_REG_TEX0_1;
+    spr->regs[6] = 0x44ULL;
+    spr->regs[7] = GS_REG_ALPHA_1;
+    cachePtr = (u32)req->cache;
     {
-        u64 xy = req->x28;
-        u64 maxv = ((xy >> 48) & 0x7FFULL) - 1;
-        u64 maxu = ((xy >> 16) & 0x7FFULL) - 1;
-        u64 minu = xy & 0x7FFULL;
-        *(u64 *)(spr + 0x58) = GS_REG_CLAMP_1;
-        *(u32 *)(spr + 0xD0) = cachePtr;
-        *(u64 *)(spr + 0x50) = 0xAULL | (minu << 4) | (maxu << 14) | (((xy >> 32) & 0x7FFULL) << 24) | (maxv << 34);
+        u64 scissor = req->scissor;
+        u64 maxv = ((scissor >> 48) & 0x7FFULL) - 1;
+        u64 maxu = ((scissor >> 16) & 0x7FFULL) - 1;
+        u64 minu = scissor & 0x7FFULL;
+        spr->regs[11] = GS_REG_CLAMP_1;
+        spr->cache = cachePtr;
+        spr->regs[10] = 0xAULL | (minu << 4) | (maxu << 14) | (((scissor >> 32) & 0x7FFULL) << 24) | (maxv << 34);
     }
     {
-        u64 zbuf = req->x00;
-        *(s32 *)(spr + 0xC0) = (s32)((zbuf & 0xFFFF) - 8);
-        *(s32 *)(spr + 0xC4) = (s32)(((zbuf >> 32) & 0xFFFF) - 8);
+        u64 xyoffset = req->xyoffset;
+        spr->origin[0] = (s32)((xyoffset & 0xFFFF) - 8);
+        spr->origin[1] = (s32)(((xyoffset >> 32) & 0xFFFF) - 8);
     }
-    refractMode = req->x24;
-    PPP_REFRACT_INIT_VU0(req->x10, req->x14, req, spr, req->x30, req->x34);
+    scaleByDepth = req->scaleByDepth;
+    PPP_REFRACT_INIT_VU0(req->projection, req->view, req, spr, req->color, req->color2);
 
     do {
-        u8 *tri = hdr + 0x10;
-        s16 count = *(s16 *)(hdr + 2);
+        OmdG3 *tri = (OmdG3 *)(group + 1);
+        s16 count = group->pc;
 
-        if (hdr[1] != 0) {
+        if (group->ptype != OMD_G3) {
             break;
         }
-        hdr = (u8 *)(count * 0x14 + (uptr)tri);
+        group = (OmdPrimH *)&tri[count];
         if (count > 0) {
             do {
-                u16 i0 = *(u16 *)(tri + 0xC);
-                u16 i1 = *(u16 *)(tri + 0xE);
-                u16 i2 = *(u16 *)(tri + 0x10);
-                s16 *p;
+                u16 i0 = tri->v[0];
+                u16 i1 = tri->v[1];
+                u16 i2 = tri->v[2];
+                T6_LtPt *p;
+                const u8 *rgba;
                 u32 clipped;
 
-                p = (s16 *)(pts + i0 * 6);
-                *(s32 *)(spr + 0x60) = p[0];
-                *(s32 *)(spr + 0x64) = p[1];
-                *(s32 *)(spr + 0x68) = p[2];
-                p = (s16 *)(pts + i1 * 6);
-                *(s32 *)(spr + 0x70) = p[0];
-                *(s32 *)(spr + 0x74) = p[1];
-                *(s32 *)(spr + 0x78) = p[2];
-                p = (s16 *)(pts + i2 * 6);
-                *(s32 *)(spr + 0x80) = p[0];
-                *(s32 *)(spr + 0x84) = p[1];
-                *(s32 *)(spr + 0x88) = p[2];
+                p = &pts[i0];
+                spr->pos[0][0] = p->x;
+                spr->pos[0][1] = p->y;
+                spr->pos[0][2] = p->z;
+                p = &pts[i1];
+                spr->pos[1][0] = p->x;
+                spr->pos[1][1] = p->y;
+                spr->pos[1][2] = p->z;
+                p = &pts[i2];
+                spr->pos[2][0] = p->x;
+                spr->pos[2][1] = p->y;
+                spr->pos[2][2] = p->z;
 
-                *(float *)(spr + 0x90) = (float)tri[0];
-                *(float *)(spr + 0x94) = (float)tri[1];
-                *(float *)(spr + 0x98) = (float)tri[2];
-                *(float *)(spr + 0x9C) = (float)tri[3];
-                *(float *)(spr + 0xA0) = (float)tri[4];
-                *(float *)(spr + 0xA4) = (float)tri[5];
-                *(float *)(spr + 0xA8) = (float)tri[6];
-                *(float *)(spr + 0xAC) = (float)tri[7];
-                *(float *)(spr + 0xB0) = (float)tri[8];
-                *(float *)(spr + 0xB4) = (float)tri[9];
-                *(float *)(spr + 0xB8) = (float)tri[10];
-                *(float *)(spr + 0xBC) = (float)tri[11];
+                rgba = (const u8 *)tri->col;
 
-                PPP_REFRACT_DRAW_TRI(spr, pkt, useCache, readCache, refractMode, cachePtr, clipped);
+                spr->color[0][0] = (float)rgba[0];
+                spr->color[0][1] = (float)rgba[1];
+                spr->color[0][2] = (float)rgba[2];
+                spr->color[0][3] = (float)rgba[3];
+                spr->color[1][0] = (float)rgba[4];
+                spr->color[1][1] = (float)rgba[5];
+                spr->color[1][2] = (float)rgba[6];
+                spr->color[1][3] = (float)rgba[7];
+                spr->color[2][0] = (float)rgba[8];
+                spr->color[2][1] = (float)rgba[9];
+                spr->color[2][2] = (float)rgba[10];
+                spr->color[2][3] = (float)rgba[11];
+
+                PPP_REFRACT_DRAW_TRI(spr, pkt, useCache, readCache, scaleByDepth, cachePtr, clipped);
                 if (clipped == 0) {
-                    op_packet_add_ot_model(pkt, 0xE, *(s32 *)(spr + 0xC8) / 0x3000, 0);
-                    pkt += 0xE0;
+                    op_packet_add_ot_model(pkt, REFRACT_PACKET_QWC, spr->sortZ / 0x3000, 0);
+                    pkt += REFRACT_PACKET_QWC * 16;
                 }
-                cachePtr = *(u32 *)(spr + 0xD0) + 0x30;
-                *(u32 *)(spr + 0xD0) = cachePtr;
-                tri += 0x14;
+                cachePtr = spr->cache + 0x30;
+                spr->cache = cachePtr;
+                tri++;
                 count--;
             } while (count > 0);
         }
-    } while ((s8)hdr[1] != -1);
+    } while (group->ptype != -1);
 
-    req->x18 = pkt;
-    req->x38 = (int)cachePtr;
-    op_spr_free(0xE0);
+    req->packet = pkt;
+    req->cache = (int)cachePtr;
+    op_spr_free(sizeof(RefractScratch));
 }
 
 #include "ppp_bmp_vu0.h"
 
-typedef struct Ev287058 {
-    int id;
+typedef struct KeBumpEvent {
+    int triggerTime;
     u8 pad4[0x20];
-    int shape;      /* 0x24 */
-    int tri;        /* 0x28 */
-    ScriptWorkRef target; /* 0x2C */
+    int shape;
+    int faceShape;              /* the same triangles with the texture that gives the bumps */
+    ScriptWorkRef light;
     u8 pad34[8];
-    int dbg;        /* 0x3C */
-} Ev287058;
+    int debugTriangle;          /* counted down from the last one; printed */
+} KeBumpEvent;
 
-typedef struct Buf287058 {
-    float f[8];
-    int i[12];
-} Buf287058;
+/* Two texture edges and the three corners of a triangle; the VU0 code writes the face normal over the first corner. */
+typedef struct KeBumpGradient {
+    float edge[2][4];
+    int points[3][4];
+} KeBumpGradient;
 
 extern char g_KeMdlBmpDbgTexAFmt[], g_KeMdlBmpDbgTexBFmt[], g_KeMdlBmpDbgTexCFmt[], g_KeMdlBmpDbgCaseBCAMsg[], g_KeMdlBmpDbgCaseCABMsg[], g_KeMdlBmpDbgCaseABCMsg[], g_KeMdlBmpDbgNormalFmt[];
 void pppKeMdlBmpDraw(KeBmpReq *req);
 
-#define FABS287(x) ({ double _d = (x); if (dpcmp(_d, 0.0) < 0) _d = dpsub(0.0, _d); _d; })
-#define VTX287(o, k) { _v = &vtx[k]; buf->i[o] = _v->x; buf->i[o + 1] = _v->y; buf->i[o + 2] = _v->z; }
+#define SOFT_FABS(x) ({ double _d = (x); if (dpcmp(_d, 0.0) < 0) _d = dpsub(0.0, _d); _d; })
+#define SET_CORNER(row, k) { \
+    corner = &vtx[k]; \
+    buf->points[row][0] = corner->x; \
+    buf->points[row][1] = corner->y; \
+    buf->points[row][2] = corner->z; \
+}
 
-void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
+void pppKeMdlBmpBuild(ScriptWork *base, KeBumpEvent *event, T6_PrEnt *ctx)
 {
     KeBmpReq req;
-    float m[4][4];
+    float world[4][4];
     float col[4];
-    float v[4];
-    float m2[4][4];
-    OmdPrimH *p;
-    Buf287058 *buf;
-    OmdGT3 *ent;
+    float direction[4];
+    float inverse[4][4];
+    OmdPrimH *group;
+    KeBumpGradient *buf;
+    OmdGT3 *face;
     T6_LtPt *vtx;
-    char *dst;
-    OmdH *q;
+    char *light;
+    OmdH *model;
     int i;
     int a, b, c;
     int iz;
-    u8 type;
-    T6_LtPt *_v;
-    int i0, i1, i2;
-    int flag;
+    T6_LtPt *corner;
+    int macFlags;
 
-    if (g_pppUpdatePaused == 0 && base->frameTime == arg->id && base->frameTime == 0) {
-        if (arg->shape == 0xFFFF) {
+    if (g_pppUpdatePaused == 0 && base->frameTime == event->triggerTime && base->frameTime == 0) {
+        if (event->shape == PARTICLE_NO_RESOURCE) {
             return;
         }
-        if (arg->tri == 0xFFFF) {
+        if (event->faceShape == PARTICLE_NO_RESOURCE) {
             return;
         }
-        buf = op_spr_alloc(0x50);
-        q = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[arg->shape].shape);
-        vtx = omdVertices(q);
-        q = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[arg->tri].shape);
-        p = omdPrimitives(q);
+        buf = op_spr_alloc(sizeof(KeBumpGradient));
+        model = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[event->shape].shape);
+        vtx = omdVertices(model);
+        model = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[event->faceShape].shape);
+        group = omdPrimitives(model);
         do {
-            ent = (OmdGT3 *)(p + 1);
-            i = p->pc;
-            if (p->ptype != OMD_GT3) {
-                op_spr_free(0x50);
+            face = (OmdGT3 *)(group + 1);
+            i = group->pc;
+            if (group->ptype != OMD_GT3) {
+                op_spr_free(sizeof(KeBumpGradient));
                 return;
             }
-            p = (OmdPrimH *)(ent + i);
-            for (; i > 0; i--, ent++) {
-                /* DEBT(ORDER): a is set inside the expression, after st[0][0] is read; as a statement of its own 2 off */
-                buf->f[0] = ent->st[2][0] - ent->st[1][0];
-                buf->f[4] = ent->st[0][0] - (a = ent->st[2][0]);
-                b = ent->st[1][0];
-                c = ent->st[0][0];
-                buf->i[0] = (float)(b - c);
-                buf->f[1] = dptofp(FABS287(fptodp(buf->f[0])));
-                buf->f[5] = dptofp(FABS287(fptodp(buf->f[4])));
-                iz = buf->i[0];
-                buf->i[1] = dptoli(FABS287(litodp(iz)));
-                if (buf->f[5] > buf->f[1]) {
-                    if (buf->f[5] < buf->i[1]) {
+            group = (OmdPrimH *)(face + i);
+            for (; i > 0; i--, face++) {
+                /* DEBT(ORDER): a is set inside the expression, after st[0][0] is read; as a statement of its own 2 clutOffset */
+                buf->edge[0][0] = face->st[2][0] - face->st[1][0];
+                buf->edge[1][0] = face->st[0][0] - (a = face->st[2][0]);
+                b = face->st[1][0];
+                c = face->st[0][0];
+                buf->points[0][0] = (float)(b - c);
+                buf->edge[0][1] = dptofp(SOFT_FABS(fptodp(buf->edge[0][0])));
+                buf->edge[1][1] = dptofp(SOFT_FABS(fptodp(buf->edge[1][0])));
+                iz = buf->points[0][0];
+                buf->points[0][1] = dptoli(SOFT_FABS(litodp(iz)));
+                if (buf->edge[1][1] > buf->edge[0][1]) {
+                    if (buf->edge[1][1] < buf->points[0][1]) {
                         goto caseb; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
-                    buf->f[0] = buf->f[4];
-                    buf->f[1] = ent->st[0][1] - ent->st[2][1];
-                    buf->f[4] = b - a;
-                    buf->f[6] = ent->st[1][1] - ent->st[2][1];
-                    buf->f[5] = buf->f[4] * buf->f[1] / buf->f[0];
-                    VTX287(0, ent->v[1]);
-                    VTX287(4, ent->v[0]);
-                    VTX287(8, ent->v[2]);
-                    if (i == arg->dbg) {
+                    buf->edge[0][0] = buf->edge[1][0];
+                    buf->edge[0][1] = face->st[0][1] - face->st[2][1];
+                    buf->edge[1][0] = b - a;
+                    buf->edge[1][2] = face->st[1][1] - face->st[2][1];
+                    buf->edge[1][1] = buf->edge[1][0] * buf->edge[0][1] / buf->edge[0][0];
+                    SET_CORNER(0, face->v[1]);
+                    SET_CORNER(1, face->v[0]);
+                    SET_CORNER(2, face->v[2]);
+                    if (i == event->debugTriangle) {
                         printf(g_KeMdlBmpDbgCaseBCAMsg);
                     }
-                } else if (buf->f[1] < buf->i[1]) {
+                } else if (buf->edge[0][1] < buf->points[0][1]) {
                 caseb:
-                    buf->f[0] = iz;
-                    buf->f[1] = ent->st[1][1] - ent->st[0][1];
-                    buf->f[4] = a - c;
-                    buf->f[6] = ent->st[2][1] - ent->st[0][1];
-                    buf->f[5] = buf->f[4] * buf->f[1] / buf->f[0];
-                    VTX287(0, ent->v[2]);
-                    VTX287(4, ent->v[1]);
-                    VTX287(8, ent->v[0]);
-                    if (i == arg->dbg) {
+                    buf->edge[0][0] = iz;
+                    buf->edge[0][1] = face->st[1][1] - face->st[0][1];
+                    buf->edge[1][0] = a - c;
+                    buf->edge[1][2] = face->st[2][1] - face->st[0][1];
+                    buf->edge[1][1] = buf->edge[1][0] * buf->edge[0][1] / buf->edge[0][0];
+                    SET_CORNER(0, face->v[2]);
+                    SET_CORNER(1, face->v[1]);
+                    SET_CORNER(2, face->v[0]);
+                    if (i == event->debugTriangle) {
                         printf(g_KeMdlBmpDbgCaseCABMsg);
                     }
                 } else {
-                    buf->f[4] = c - b;
-                    buf->f[1] = ent->st[2][1] - ent->st[1][1];
-                    buf->f[6] = ent->st[0][1] - ent->st[1][1];
-                    buf->f[5] = buf->f[4] * buf->f[1] / buf->f[0];
-                    VTX287(0, ent->v[0]);
-                    VTX287(4, ent->v[2]);
-                    VTX287(8, ent->v[1]);
-                    if (i == arg->dbg) {
+                    buf->edge[1][0] = c - b;
+                    buf->edge[0][1] = face->st[2][1] - face->st[1][1];
+                    buf->edge[1][2] = face->st[0][1] - face->st[1][1];
+                    buf->edge[1][1] = buf->edge[1][0] * buf->edge[0][1] / buf->edge[0][0];
+                    SET_CORNER(0, face->v[0]);
+                    SET_CORNER(1, face->v[2]);
+                    SET_CORNER(2, face->v[1]);
+                    if (i == event->debugTriangle) {
                         printf(g_KeMdlBmpDbgCaseABCMsg);
                     }
                 }
-                if (i == arg->dbg) {
+                if (i == event->debugTriangle) {
                     /* DEBT(FAKE): empty asm statement, emits nothing.  The original leaves the delay slot of the
                      * branch above empty (nop); without a barrier here the compiler moves the first instruction of
                      * the call below into it.  No C construct tried (loops, labels, flags, inline test) kept the nop. */
                     __asm__("");
-                    printf(g_KeMdlBmpDbgTexAFmt, ent->st[0][0], ent->st[0][1]);
-                    printf(g_KeMdlBmpDbgTexBFmt, ent->st[1][0], ent->st[1][1]);
-                    printf(g_KeMdlBmpDbgTexCFmt, ent->st[2][0], ent->st[2][1]);
+                    printf(g_KeMdlBmpDbgTexAFmt, face->st[0][0], face->st[0][1]);
+                    printf(g_KeMdlBmpDbgTexBFmt, face->st[1][0], face->st[1][1]);
+                    printf(g_KeMdlBmpDbgTexCFmt, face->st[2][0], face->st[2][1]);
                 }
                 pppBuildTextureGradient(buf);
-                VU0_GET_MAC_FLAGS(flag);
-                if (flag & 0x40) {
+                VU0_GET_MAC_FLAGS(macFlags);
+                if (macFlags & 0x40) {
                     pppReverseTextureGradient();
                 }
                 pppStoreTextureNormal(buf);
-                ent->normal[0] = ((float *)buf->i)[0];
-                ent->normal[1] = ((float *)buf->i)[1];
-                ent->normal[2] = ((float *)buf->i)[2];
-                if (i == arg->dbg) {
-                    printf(g_KeMdlBmpDbgNormalFmt, fptodp(ent->normal[0]), fptodp(ent->normal[1]), fptodp(ent->normal[2]));
+                face->normal[0] = ((float *)buf->points)[0];
+                face->normal[1] = ((float *)buf->points)[1];
+                face->normal[2] = ((float *)buf->points)[2];
+                if (i == event->debugTriangle) {
+                    printf(g_KeMdlBmpDbgNormalFmt, fptodp(face->normal[0]), fptodp(face->normal[1]), fptodp(face->normal[2]));
                 }
             }
-        } while (p->ptype != -1);
-        op_spr_free(0x50);
+        } while (group->ptype != -1);
+        op_spr_free(sizeof(KeBumpGradient));
     }
-    if (arg->shape == 0xFFFF) {
+    if (event->shape == PARTICLE_NO_RESOURCE) {
         return;
     }
-    if (arg->tri == 0xFFFF) {
+    if (event->faceShape == PARTICLE_NO_RESOURCE) {
         return;
     }
-    if (arg->target.classIndex != SCRIPT_CLASS_NONE) {
-        dst = scriptWorkRef(&arg->target);
+    if (event->light.classIndex != SCRIPT_CLASS_NONE) {
+        light = scriptWorkRef(&event->light);
     } else {
-        dst = g_KeLensDummy.raw;
+        light = g_KeLensDummy.raw;
     }
-    if (dst == g_KeLensDummy.raw) {
+    if (light == g_KeLensDummy.raw) {
         return;
     }
     {
-        u16 *w = SLOT_WORK(u16, base, ctx, 1);
-        col[0] = (s16)w[0] >> 7;
-        col[1] = (s16)w[1] >> 7;
-        col[2] = (s16)w[2] >> 7;
-        col[3] = (s16)w[3] >> 7;
+        u16 *rgba = SLOT_WORK(u16, base, ctx, 1);
+        col[0] = (s16)rgba[0] >> 7;
+        col[1] = (s16)rgba[1] >> 7;
+        col[2] = (s16)rgba[2] >> 7;
+        col[3] = (s16)rgba[3] >> 7;
     }
     sceVu0ScaleVector(col, col, 1.0f / 128.0f);
-    sceVu0MulMatrix(m, g_pppWorldMatrix, base->m10);
-    sceVu0SubVector((Vec4 *)v, (Vec4 *)m[3], (Vec4 *)dst);
-    sceVu0Normalize(v, v);
+    sceVu0MulMatrix(world, g_pppWorldMatrix, base->m10);
+    sceVu0SubVector((Vec4 *)direction, (Vec4 *)world[3], (Vec4 *)light);
+    sceVu0Normalize(direction, direction);
     req.proj = base->m50;
-    req.mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[arg->shape].shape);
-    req.mdl2 = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[arg->tri].shape);
-    req.mtx = m;
+    req.mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[event->shape].shape);
+    req.mdl2 = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[event->faceShape].shape);
+    req.mtx = world;
     req.col = col;
-    req.v1C = col;
+    req.color2 = col;
     req.out = g_pppPacketPtr;
-    sceVu0InversMatrix(m2, m);
-    sceVu0ApplyMatrix(v, m2, v);
-    sceVu0Normalize(v, v);
-    req.dbg = arg->dbg;
-    req.light = v;
+    sceVu0InversMatrix(inverse, world);
+    sceVu0ApplyMatrix(direction, inverse, direction);
+    sceVu0Normalize(direction, direction);
+    req.dbg = event->debugTriangle;
+    req.light = direction;
     pppKeMdlBmpDraw(&req);
     g_pppPacketPtr = req.out;
 }
@@ -777,13 +804,15 @@ void pppKeMdlBmpCon2(void) {
  * the asm text, where the compiler does not see them; our trial of that form did not match retail either. */
 #define KE_BMP_BARRIER() __asm__("") /* see above */
 
+#define KE_BMP_PACKET_QWC 0x39
+
 extern s32 g_KeMdlBmpLastDbg;
 extern char g_KeMdlBmpDbgRuleMsg[], g_KeMdlBmpDbgPosAFmt[], g_KeMdlBmpDbgPosBFmt[], g_KeMdlBmpDbgPosCFmt[], g_KeMdlBmpDbgTexAFmt[], g_KeMdlBmpDbgTexBFmt[], g_KeMdlBmpDbgTexCFmt[];
 void op_packet_add_ot_model(void *, s32, s32, s32);
 
 /* Draws the triangles of a bump-mapped model: for each triangle the vertices, colours, texture coordinates and
  * normals are unpacked into the work area, lit and projected on VU0 and written as one GS packet (0x390 bytes).  A
- * triangle with a vertex off screen is dropped (and, as in the original, the triangle and face pointers then stay). */
+ * triangle with a vertex clutOffset screen is dropped (and, as in the original, the triangle and face pointers then stay). */
 void pppKeMdlBmpDraw(KeBmpReq *req)
 {
     OmdH *mdl = req->mdl;
@@ -793,7 +822,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
     T6_LtPt *vtx = omdVertices(mdl);
     T6_LtPt *nrm = (T6_LtPt *)((u8 *)mdl + mdl->na);
     u8 *out = req->out;
-    KeBmpWork *wk = op_spr_alloc(0x1A0);
+    KeBmpWork *wk = op_spr_alloc(sizeof(KeBmpWork));
     OmdGT3L *tri;
     OmdGT3 *fc;
     T6_LtPt *v;
@@ -830,7 +859,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
         fc = (OmdGT3 *)(fh + 1);
         n = ph->header.pc;
         if (ph->header.ptype != OMD_GT3L || fh->header.ptype != OMD_GT3) {
-            op_spr_free(0x1A0);
+            op_spr_free(sizeof(KeBmpWork));
             return;
         }
         tex0 = ph->texture.tex0.packed;
@@ -908,8 +937,8 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
                     if (!(clip & 0xC0)) {
                         s32 scratch;
                         KE_BMP_TRI_FINISH(scratch, out + 0x10, wk);
-                        op_packet_add_ot_model(out, 0x39, wk->tw[2] / 0x3000, 0);
-                        out += 0x390;
+                        op_packet_add_ot_model(out, KE_BMP_PACKET_QWC, wk->tw[2] / 0x3000, 0);
+                        out += KE_BMP_PACKET_QWC * 16;
                         tri++;
                         fc++;
                         KE_BMP_BARRIER();
@@ -923,6 +952,6 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
         g_KeMdlBmpLastDbg = req->dbg;
     }
     req->out = out;
-    op_spr_free(0x1A0);
+    op_spr_free(sizeof(KeBmpWork));
 }
 

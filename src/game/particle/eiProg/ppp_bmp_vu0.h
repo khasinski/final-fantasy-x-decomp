@@ -116,7 +116,7 @@ typedef struct KeBmpReq_s {
     OmdH *mdl2;
     u32 pad14;
     void *col;
-    void *v1C;
+    void *color2;
     void *light;
     s32 dbg;
 } KeBmpReq;
@@ -170,7 +170,7 @@ static inline void keBmpSetup(const void *wk, const KeBmpReq *req)
     const void *matrix = req->mtx;
     const void *projection = req->proj;
     const void *color = req->col;
-    const void *v1c = req->v1C;
+    const void *v1c = req->color2;
     const void *light = req->light;
 
     __asm__ volatile("lui      $2, 0x4580\n\t"
@@ -234,7 +234,7 @@ static inline void keBmpSetup(const void *wk, const KeBmpReq *req)
     vf[14] = vu0m_load(&w[9]);
     vf[15] = vu0m_load(&w[10]);
     vf[23] = vu0m_load(req->col);
-    vf[24] = vu0m_load(req->v1C);
+    vf[24] = vu0m_load(req->color2);
 #endif
 }
 

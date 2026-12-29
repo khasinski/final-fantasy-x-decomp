@@ -173,6 +173,7 @@ s8 pppSRandDownHCV_Scale(s16 a, float s);
 /* ---- ppp_mdl_rev_random_flags ---- */
 /* DEBT(ORDER): an explicit five-bit shift preserves the table load
  * order in the particle callbacks that use 32-byte resource records. */
+#define PARTICLE_NO_RESOURCE 0xFFFF
 #define PARTICLE_RESOURCE(index) \
     ((T6_LtRes *)((u8 *)g_PppCurrentHeapMgr->res + ((u32)(index) << 5)))
 

@@ -15,78 +15,87 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/particle_prog_ext.h"
 
+/* On which sides of the screen a point is. A cylinder is out of view when all its corners share a side. */
+enum {
+    VIEW_LEFT = 1,
+    VIEW_RIGHT = 2,
+    VIEW_ABOVE = 4,
+    VIEW_BELOW = 8,
+    VIEW_OUTSIDE = 0xF
+};
+
 int pppViewOutCode(float x, float y)
 {
-    int r;
+    int code;
 
     if (x < -0.5f) {
-        r = 1;
+        code = VIEW_LEFT;
     } else if (x >= 0.5f) {
-        r = 2;
+        code = VIEW_RIGHT;
     } else {
-        r = 0;
+        code = 0;
     }
     if (y < -0.5f) {
-        r |= 4;
+        code |= VIEW_ABOVE;
     } else if (y >= 0.5f) {
-        r |= 8;
+        code |= VIEW_BELOW;
     }
-    return r;
+    return code;
 }
 
-s32 pppCheckViewCylinder(void *arg0, void *arg1, float arg2, float arg3, float arg4) {
-    float sp[4];
+s32 pppCheckViewCylinder(void *camera, void *position, float maxDepth, float radius, float halfHeight) {
+    float view[4];
     float z;
     float inv;
     float x, y;
-    float x0, x1, y0, y1;
+    float left, right, top, bottom;
     s32 res;
 
-    if (arg2 < 0.0f) {
+    if (maxDepth < 0.0f) {
         return 0;
     }
-    sceVu0ApplyMatrix(sp, arg0, arg1);
-    if (arg2 < sp[2]) {
-        return 0xF;
+    sceVu0ApplyMatrix(view, camera, position);
+    if (maxDepth < view[2]) {
+        return VIEW_OUTSIDE;
     }
-    z = sp[2] + arg3;
-    sp[2] = z;
+    z = view[2] + radius;
+    view[2] = z;
     if (z <= 0.0f) {
-        return 0xF;
+        return VIEW_OUTSIDE;
     }
     inv = 1.0f / z;
-    x = sp[0] * inv;
-    y = sp[1] * inv;
-    x0 = x - arg3 * inv;
-    x1 = x + arg3 * inv;
-    y1 = y + arg4 * inv;
-    y0 = y - arg4 * inv;
-    res = pppViewOutCode(x0, y1);
-    res &= pppViewOutCode(x1, y1);
-    res &= pppViewOutCode(x0, y0);
-    res &= pppViewOutCode(x1, y0);
+    x = view[0] * inv;
+    y = view[1] * inv;
+    left = x - radius * inv;
+    right = x + radius * inv;
+    bottom = y + halfHeight * inv;
+    top = y - halfHeight * inv;
+    res = pppViewOutCode(left, bottom);
+    res &= pppViewOutCode(right, bottom);
+    res &= pppViewOutCode(left, top);
+    res &= pppViewOutCode(right, top);
     return res;
 }
 
-void pppSetFpTex(Oef2Hdr *h)
+void pppSetFpTex(Oef2Hdr *oef)
 {
     int i;
 
     op_fp_effect_init();
-    op_oef2_set2(h);
-    for (i = 0; i < h->cnt[2]; i++) {
-        op_oef2_texture_load(op_oef2_a_get(h, 2, i), 1);
+    op_oef2_set2(oef);
+    for (i = 0; i < oef->cnt[2]; i++) {
+        op_oef2_texture_load(op_oef2_a_get(oef, 2, i), 1);
     }
-    for (i = 0; i < h->cnt[3]; i++) {
-        op_oef2_clut_load(op_oef2_a_get(h, 3, i), 1);
+    for (i = 0; i < oef->cnt[3]; i++) {
+        op_oef2_clut_load(op_oef2_a_get(oef, 3, i), 1);
     }
 }
 
-void pppSetFpTex2(char *src, int n)
+void pppSetFpTex2(char *src, int size)
 {
-    if (g_pppFpTexBuf == 0 && n > 0) {
-        g_pppFpTexBuf = user_malloc(n, MEM_OWNER_YANA, g_pppFpTexAllocName, 0);
-        memcpy(g_pppFpTexBuf, src, n);
+    if (g_pppFpTexBuf == 0 && size > 0) {
+        g_pppFpTexBuf = user_malloc(size, MEM_OWNER_YANA, g_pppFpTexAllocName, 0);
+        memcpy(g_pppFpTexBuf, src, size);
         op_oef2_set2(g_pppFpTexBuf);
         op_oef2_tex_clut_cue_multi((Oef2Hdr *)g_pppFpTexBuf, 0, 10000, 0x40000000);
     }
@@ -215,31 +224,31 @@ extern char g_pppFpWoodMatrixRow1[];
 extern void sceVu0OuterProduct(void *d, void *a, void *b);
 
 void pppFpSetWoodMatrix(void) {
-    float b[4];
-    float a[4];
-    float c[4];
-    float *base = (float *)g_pppCameraMatrix;
-    u_long128 *o;
-    u_long128 *q;
+    float side[4];
+    float up[4];
+    float front[4];
+    float *camera = (float *)g_pppCameraMatrix;
+    u_long128 *upRow;
+    u_long128 *matrix;
 
-    a[3] = 0;
-    a[0] = base[4];
-    a[1] = base[5];
-    a[2] = base[6];
-    sceVu0Normalize(a, a);
-    o = (u_long128 *)g_pppFpWoodMatrixRow1;
-    *o = *(u_long128 *)a;
-    b[0] = a[1];
-    b[1] = -a[0];
-    b[2] = 0;
-    b[3] = 0;
-    sceVu0Normalize(b, b);
-    q = o - 1;
-    q[0] = *(u_long128 *)b;
-    sceVu0OuterProduct(c, b, a);
-    sceVu0Normalize(c, c);
-    q[3] = *(u_long128 *)(g_pppCameraMatrix + 0x30);
-    q[2] = *(u_long128 *)c;
+    up[3] = 0;
+    up[0] = camera[4];
+    up[1] = camera[5];
+    up[2] = camera[6];
+    sceVu0Normalize(up, up);
+    upRow = (u_long128 *)g_pppFpWoodMatrixRow1;
+    *upRow = *(u_long128 *)up;
+    side[0] = up[1];
+    side[1] = -up[0];
+    side[2] = 0;
+    side[3] = 0;
+    sceVu0Normalize(side, side);
+    matrix = upRow - 1;
+    matrix[0] = *(u_long128 *)side;
+    sceVu0OuterProduct(front, side, up);
+    sceVu0Normalize(front, front);
+    matrix[3] = *(u_long128 *)(g_pppCameraMatrix + 0x30);
+    matrix[2] = *(u_long128 *)front;
 }
 
 static inline void scaleBasis(Vec4 *v, float scale)
@@ -248,7 +257,7 @@ static inline void scaleBasis(Vec4 *v, float scale)
 }
 
 void pppFpSetRotMatrix(Slot80 *slot, int order) {
-    ParticleModelMatrix *m;
+    ParticleModelMatrix *world;
 
     switch (order & 0xFF) {
     case 0:
@@ -273,20 +282,17 @@ void pppFpSetRotMatrix(Slot80 *slot, int order) {
         pppGetRotMatrixXYZ(g_pppWorldMatrix, slot->pose.angles);
         break;
     }
-    m = g_pppWorldMatrix;
-    scaleBasis(&m->basis[0], slot->pose.scale[0]);
-    scaleBasis(&m->basis[1], slot->pose.scale[1]);
-    scaleBasis(&m->basis[2], slot->pose.scale[2]);
-    m->x = slot->pose.position.x;
-    m->y = slot->pose.position.y;
-    m->z = slot->pose.position.z;
+    world = g_pppWorldMatrix;
+    scaleBasis(&world->basis[0], slot->pose.scale[0]);
+    scaleBasis(&world->basis[1], slot->pose.scale[1]);
+    scaleBasis(&world->basis[2], slot->pose.scale[2]);
+    world->x = slot->pose.position.x;
+    world->y = slot->pose.position.y;
+    world->z = slot->pose.position.z;
 }
 
-void pppFpSetDrawMatrix(s32 arg0) {
-    s32 temp_4;
-
-    temp_4 = arg0 & 0xFF;
-    switch (temp_4) {                               /* irregular */
+void pppFpSetDrawMatrix(s32 kind) {
+    switch (kind & 0xFF) {
     case 0:
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
@@ -316,96 +322,96 @@ struct Blk64;
 int yiGetMatrixGroup(int id, struct Blk64 *out);
 int yiGetMatrixDObj(u32 i, Blk64 *out);
 
-void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *ent)
+void pppFpLoopMatrix(Slot80 *slot, ParticleAttachment *attachment, FpPdtEntry *entry)
 {
-    float m[4][4];
+    float target[4][4];
     float tmp[4];
 
-    pppFpSetRotMatrix(s80, ent->rotationOrder);
+    pppFpSetRotMatrix(slot, entry->rotationOrder);
     if (attachment->flags & FP_ATTACH_MASK) {
         ParticleModelMatrix *g = g_pppWorldMatrix;
         g->x = g->y = g->z = 0.0f;
-        sceVu0UnitMatrix(m);
+        sceVu0UnitMatrix(target);
         if (attachment->target.raw != 0) {
             if (attachment->flags & FP_ATTACH_CHARACTER) {
                 s32 k;
                 float *p1;
                 float *p2;
-                Ch_ElemGetMatrix(attachment->target.character, attachment->boneIndex, m);
-                k = 0x447A0000;
-                VU0_SCALE_XYZ_BITS_INPLACE(m, k);
-                p1 = m[1];
+                Ch_ElemGetMatrix(attachment->target.character, attachment->boneIndex, target);
+                k = 0x447A0000; /* 1000.0f */
+                VU0_SCALE_XYZ_BITS_INPLACE(target, k);
+                p1 = target[1];
                 VU0_SCALE_XYZ_BITS_INPLACE(p1, k);
-                p2 = m[2];
+                p2 = target[2];
                 VU0_SCALE_XYZ_BITS_INPLACE(p2, k);
             } else if (attachment->flags & FP_ATTACH_MAP) {
-                yiGetMatrixGroup(attachment->target.objectId, (struct Blk64 *)m);
+                yiGetMatrixGroup(attachment->target.objectId, (struct Blk64 *)target);
             } else if (attachment->flags & FP_ATTACH_DISPLAY) {
-                yiGetMatrixDObj(attachment->target.objectId, (Blk64 *)m);
+                yiGetMatrixDObj(attachment->target.objectId, (Blk64 *)target);
             }
         }
         if (attachment->flags & FP_NORMALIZE_BASIS) {
-            sceVu0Normalize(m[0], m[0]);
-            sceVu0Normalize(m[1], m[1]);
-            sceVu0Normalize(m[2], m[2]);
+            sceVu0Normalize(target[0], target[0]);
+            sceVu0Normalize(target[1], target[1]);
+            sceVu0Normalize(target[2], target[2]);
         }
         if (attachment->flags & FP_EXTRACT_SCALE) {
             Vec4 *gm = g_pppWorldMatrix->basis;
             float v;
 
             sceVu0CopyMatrix(gm, attachment->mtx);
-            EE_PROTO(s32 (*)(void *, void *, void *), sceVu0MulMatrix)(gm, m, gm);
+            EE_PROTO(s32 (*)(void *, void *, void *), sceVu0MulMatrix)(gm, target, gm);
             VU0_LENGTH_XYZ_TO_V0(tmp, &gm[0]);
             v = tmp[0];
-            s80->pose.scale[0] = v;
+            slot->pose.scale[0] = v;
             VU0_LENGTH_XYZ_TO_V0(tmp, &gm[1]);
-            s80->pose.scale[1] = v;
+            slot->pose.scale[1] = v;
             VU0_LENGTH_XYZ_TO_V0(tmp, &gm[2]);
-            s80->pose.scale[2] = v;
+            slot->pose.scale[2] = v;
         } else {
             u8 *gm = (u8 *)g_pppWorldMatrix;
             sceVu0MulMatrix(gm, attachment->mtx, gm);
-            sceVu0MulMatrix(gm, m, gm);
+            sceVu0MulMatrix(gm, target, gm);
         }
     } else if (attachment->flags & FP_USE_MATRIX) {
         sceVu0CopyMatrix(g_pppWorldMatrix, attachment->mtx);
     } else {
-        pppFpSetRotMatrix(s80, ent->rotationOrder);
+        pppFpSetRotMatrix(slot, entry->rotationOrder);
     }
-    pppFpSetDrawMatrix(ent->kind);
+    pppFpSetDrawMatrix(entry->kind);
 }
 
 void pppFpInfPrint(void)
 {
-    Vec4 cam_pos;
-    Vec4 ply_pos;
+    Vec4 cameraPos;
+    Vec4 playerPos;
     Vec4 diff;
     float inv_m[4][4];
     char buf[0x100];
     Vec4 len_vec;
-    Chr *ply;
+    Chr *player;
     float dist;
 
     sceVu0InversMatrix(inv_m, g_pppCameraMatrix);
-    sceVu0CopyVector(&cam_pos, inv_m[3]);
-    cam_pos.w = 0;
-    ply = Sg_GetPlayer();
-    if (ply != 0) {
-        Ch_GetPos(ply, &ply_pos.x, &ply_pos.y, &ply_pos.z);
-        ply_pos.w = 0;
+    sceVu0CopyVector(&cameraPos, inv_m[3]);
+    cameraPos.w = 0;
+    player = Sg_GetPlayer();
+    if (player != 0) {
+        Ch_GetPos(player, &playerPos.x, &playerPos.y, &playerPos.z);
+        playerPos.w = 0;
     } else {
-        ply_pos.x = ply_pos.y = ply_pos.z = ply_pos.w = 0.0f;
+        playerPos.x = playerPos.y = playerPos.z = playerPos.w = 0.0f;
     }
-    EE_PROTO(s32 (*)(void *, void *, void *), sceVu0SubVector)(&diff, &ply_pos, &cam_pos);
+    EE_PROTO(s32 (*)(void *, void *, void *), sceVu0SubVector)(&diff, &playerPos, &cameraPos);
     {
         Vec4 *out = &len_vec;
         vu0_length_xyz_to(out, &diff);
     }
     dist = len_vec.x;
     op_num_xy_set(2, 2);
-    sprintf(buf, g_pppFpInfCamPosFmt, (s32)cam_pos.x, (s32)cam_pos.y, (s32)cam_pos.z);
+    sprintf(buf, g_pppFpInfCamPosFmt, (s32)cameraPos.x, (s32)cameraPos.y, (s32)cameraPos.z);
     op_num(buf);
-    sprintf(buf, g_pppFpInfPlyPosFmt, (s32)ply_pos.x, (s32)ply_pos.y, (s32)ply_pos.z);
+    sprintf(buf, g_pppFpInfPlyPosFmt, (s32)playerPos.x, (s32)playerPos.y, (s32)playerPos.z);
     op_num(buf);
     sprintf(buf, g_pppFpInfDistFmt, (s32)dist);
     op_num(buf);
@@ -424,10 +430,10 @@ void pppFpLoop(void)
 {
     float col[4];
     s32 i;
-    s32 dbg;
+    s32 debug;
     s32 used;
-    s32 tot;
-    s32 sz;
+    s32 heapUsed;
+    s32 heapSize;
 
     if (g_pppFpDispFlag == 0) {
         return;
@@ -442,24 +448,24 @@ void pppFpLoop(void)
     pppFpPointLightInit();
     for (i = 0; i < g_pppFpPdt->header.count; i++) {
         ParticleAttachment *attachment = &g_pppFpAttachments[i];
-        Slot80 *s80 = &g_pppFpSlotTable[i];
-        FpPdtEntry *ent;
+        Slot80 *slot = &g_pppFpSlotTable[i];
+        FpPdtEntry *entry;
 
         if (attachment->flags & FP_HIDDEN) {
             continue;
         }
-        if (s80->status == PPP_SLOT_IDLE) {
+        if (slot->status == PPP_SLOT_IDLE) {
             continue;
         }
-        ent = &g_pppFpPdt->ents[i];
-        if (ent->effectId == 0) {
-            if (pppCheckViewCylinder(g_pppCameraMatrix, &s80->pose.position, s80->bounds[0], s80->bounds[1], s80->bounds[2]) != 0) {
+        entry = &g_pppFpPdt->ents[i];
+        if (entry->effectId == 0) {
+            if (pppCheckViewCylinder(g_pppCameraMatrix, &slot->pose.position, slot->bounds[0], slot->bounds[1], slot->bounds[2]) != 0) {
                 continue;
             }
         }
-        if (s80->status < 0) {
+        if (slot->status < 0) {
         run_part:
-            pppFpLoopMatrix(s80, attachment, ent);
+            pppFpLoopMatrix(slot, attachment, entry);
             yiGetColorScale(col);
             if (col[0] > 1.0f) {
                 col[0] = 1.0f;
@@ -474,37 +480,37 @@ void pppFpLoop(void)
                 col[3] = 1.0f;
             }
             sceVu0ScaleVector(col, col, 4096.0f);
-            s80->scale[0] = (s16)col[0];
-            s80->scale[1] = (s16)col[1];
-            s80->scale[2] = (s16)col[2];
-            s80->scale[3] = (s16)col[3];
+            slot->scale[0] = (s16)col[0];
+            slot->scale[1] = (s16)col[1];
+            slot->scale[2] = (s16)col[2];
+            slot->scale[3] = (s16)col[3];
             g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
-            if (_pppRunPartFp(s80, PARTICLE_STEP_CALLBACKS) != 0) {
+            if (_pppRunPartFp(slot, PARTICLE_STEP_CALLBACKS) != 0) {
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
-                _pppAllFreePObject(s80);
-                s80->status = PPP_SLOT_IDLE;
+                _pppAllFreePObject(slot);
+                slot->status = PPP_SLOT_IDLE;
             }
         } else {
-            s32 t = s80->status - 1;
-            s80->status = t;
-            if (t < 0) {
-                s32 stopAfterStart = (s80->stopMode == PPP_STOP_AFTER_START);
+            s32 delay = slot->status - 1;
+            slot->status = delay;
+            if (delay < 0) {
+                s32 stopAfterStart = (slot->stopMode == PPP_STOP_AFTER_START);
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
-                _pppAllFreePObject(s80);
+                _pppAllFreePObject(slot);
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
-                ent = &g_pppFpPdt->ents[i];
-                _pppStartPart(s80, 0x1000, DISC_PTR(PppPdt, DISC_PTR(DISC_WORD(PppPdt), g_pppFpPdt->header.parts)[ent->partIndex]), 1);
+                entry = &g_pppFpPdt->ents[i];
+                _pppStartPart(slot, 0x1000, DISC_PTR(PppPdt, DISC_PTR(DISC_WORD(PppPdt), g_pppFpPdt->header.parts)[entry->partIndex]), 1);
                 if (stopAfterStart) {
-                    s80->stopMode = PPP_STOP_REQUESTED;
+                    slot->stopMode = PPP_STOP_REQUESTED;
                 }
                 goto run_part; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
     }
     pppFpPointLightProc();
-    dbg = FFXIsDebug();
+    debug = FFXIsDebug();
     used = (sptr)g_pppPacketPtr - (sptr)g_pppFpPacketBuf;
-    if (dbg != 0 && used > g_pppFpPacketSize) {
+    if (debug != 0 && used > g_pppFpPacketSize) {
         printf(g_pppFpLoopPacketErrFmt, used / 1024);
         BREAK();
     }
@@ -513,15 +519,15 @@ void pppFpLoop(void)
         g_pppFpPacketPeak = used;
     }
     g_pppPacketPtr = 0;
-    tot = g_pppFpHeapMgr.main.used + g_pppFpHeapMgr.sub.used;
-    sz = pppFpGetHeapSize();
-    g_pppFpHeapUsed = tot;
-    if (tot > g_pppFpHeapMaxUse) {
-        g_pppFpHeapMaxUse = tot;
+    heapUsed = g_pppFpHeapMgr.main.used + g_pppFpHeapMgr.sub.used;
+    heapSize = pppFpGetHeapSize();
+    g_pppFpHeapUsed = heapUsed;
+    if (heapUsed > g_pppFpHeapMaxUse) {
+        g_pppFpHeapMaxUse = heapUsed;
     }
-    if (dbg != 0) {
+    if (debug != 0) {
         op_heap_display_set_par(used, g_pppFpPacketSize, 0x601);
-        op_heap_display_set_par(tot, sz, 0x603);
+        op_heap_display_set_par(heapUsed, heapSize, 0x603);
     }
 }
 
@@ -553,21 +559,21 @@ void pppFpIDon(int arg)
 {
     u16 id = arg;
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         while (--n != -1) {
-            if (e->effectId == id) {
-                s->status = 0;
-                s->stopMode = PPP_STOP_NONE;
+            if (entry->effectId == id) {
+                slot->status = 0;
+                slot->stopMode = PPP_STOP_NONE;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
@@ -575,20 +581,20 @@ void pppFpIDon(int arg)
 void pppFpIDoff(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         while (--n != -1) {
-            if (e->effectId == id) {
-                s->stopMode = PPP_STOP_REQUESTED;
+            if (entry->effectId == id) {
+                slot->stopMode = PPP_STOP_REQUESTED;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
@@ -596,23 +602,23 @@ void pppFpIDoff(u16 id)
 void pppFpIDfree(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
         while (--n != -1) {
-            if (e->effectId == id) {
+            if (entry->effectId == id) {
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
-                _pppAllFreePObject(s);
-                s->status = PPP_SLOT_IDLE;
+                _pppAllFreePObject(slot);
+                slot->status = PPP_SLOT_IDLE;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
@@ -621,20 +627,20 @@ void pppFpIDdispOn(int arg)
 {
     u16 id = arg;
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    ParticleAttachment *s;
+    FpPdtEntry *entry;
+    ParticleAttachment *attachment;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpAttachments;
+        entry = info->ents;
+        attachment = g_pppFpAttachments;
         while (--n != -1) {
-            if (e->effectId == id) {
-                s->flags &= ~FP_HIDDEN;
+            if (entry->effectId == id) {
+                attachment->flags &= ~FP_HIDDEN;
             }
-            e++;
-            s++;
+            entry++;
+            attachment++;
         }
     }
 }
@@ -643,20 +649,20 @@ void pppFpIDdispOff(int arg)
 {
     u16 id = arg;
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    ParticleAttachment *s;
+    FpPdtEntry *entry;
+    ParticleAttachment *attachment;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpAttachments;
+        entry = info->ents;
+        attachment = g_pppFpAttachments;
         while (--n != -1) {
-            if (e->effectId == id) {
-                s->flags |= FP_HIDDEN;
+            if (entry->effectId == id) {
+                attachment->flags |= FP_HIDDEN;
             }
-            e++;
-            s++;
+            entry++;
+            attachment++;
         }
     }
 }
@@ -664,101 +670,101 @@ void pppFpIDdispOff(int arg)
 void pppFpIDonThenStop(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         while (--n != -1) {
-            if (e->effectId == id) {
-                s->status = 0;
-                s->stopMode = PPP_STOP_AFTER_START;
+            if (entry->effectId == id) {
+                slot->status = 0;
+                slot->stopMode = PPP_STOP_AFTER_START;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
 
-void pppFpSetDisp(int a0)
+void pppFpSetDisp(int on)
 {
-    g_pppFpDispFlag = a0;
+    g_pppFpDispFlag = on;
 }
 
-int pppGetMngStatus(Slot80 *s)
+int pppGetMngStatus(Slot80 *slot)
 {
-    int r;
+    int state;
 
-    if (s->status == PPP_SLOT_IDLE) {
-        r = FP_STATE_INACTIVE;
+    if (slot->status == PPP_SLOT_IDLE) {
+        state = FP_STATE_INACTIVE;
     } else {
-        if (s->stopMode != PPP_STOP_NONE) {
-            r = FP_STATE_STOPPING;
+        if (slot->stopMode != PPP_STOP_NONE) {
+            state = FP_STATE_STOPPING;
         } else {
-            r = FP_STATE_ACTIVE;
+            state = FP_STATE_ACTIVE;
         }
     }
-    return r;
+    return state;
 }
 
 int Fp_IdState(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         while (--n != -1) {
-            if (e->effectId == id) {
-                return pppGetMngStatus(s);
+            if (entry->effectId == id) {
+                return pppGetMngStatus(slot);
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
     return FP_STATE_MISSING;
 }
 
-void pppFpGetMngPtr(int id, Slot80 **ps, ParticleAttachment **pe)
+void pppFpGetMngPtr(int id, Slot80 **slotOut, ParticleAttachment **attachmentOut)
 {
     FpPdtTbl *info;
-    FpPdtEntry *e;
-    Slot80 *s;
-    ParticleAttachment *t;
+    FpPdtEntry *entry;
+    Slot80 *slot;
+    ParticleAttachment *attachment;
     int n;
 
-    if (ps != 0) {
-        *ps = 0;
+    if (slotOut != 0) {
+        *slotOut = 0;
     }
-    if (pe != 0) {
-        *pe = 0;
+    if (attachmentOut != 0) {
+        *attachmentOut = 0;
     }
     info = g_pppFpPdt;
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
-        t = g_pppFpAttachments;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
+        attachment = g_pppFpAttachments;
         while (--n != -1) {
-            if (e->effectId == id) {
-                if (ps != 0) {
-                    *ps = s;
+            if (entry->effectId == id) {
+                if (slotOut != 0) {
+                    *slotOut = slot;
                 }
-                if (pe != 0) {
-                    *pe = t;
+                if (attachmentOut != 0) {
+                    *attachmentOut = attachment;
                 }
                 return;
             }
-            e++;
-            s++;
-            t++;
+            entry++;
+            slot++;
+            attachment++;
         }
     }
 }
@@ -834,17 +840,17 @@ void pppFpSetStickPos(int id, float *position) {
 void pppFpIDonAll(void)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
+    FpPdtEntry *entry;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
+        entry = info->ents;
         while (--n != -1) {
-            if (e->effectId != 0) {
-                pppFpIDon(e->effectId);
+            if (entry->effectId != 0) {
+                pppFpIDon(entry->effectId);
             }
-            e++;
+            entry++;
         }
     }
 }
@@ -852,23 +858,23 @@ void pppFpIDonAll(void)
 void pppFpFreeAll(void)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
         while (--n != -1) {
-            if (e->effectId != 0) {
+            if (entry->effectId != 0) {
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
-                _pppAllFreePObject(s);
-                s->status = PPP_SLOT_IDLE;
+                _pppAllFreePObject(slot);
+                slot->status = PPP_SLOT_IDLE;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
@@ -947,12 +953,12 @@ void pppFpLoadStat(const FieldParticleSnapshot *snapshot)
 
 void pppFpDispDebug(void)
 {
-    FpPdtEntry *e;
-    ParticleAttachment *w;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    ParticleAttachment *attachment;
+    Slot80 *slot;
     int n;
     int i;
-    int st;
+    int state;
     int kind;
     u32 flags;
 
@@ -962,13 +968,13 @@ void pppFpDispDebug(void)
     printf(g_pppFpDispDebugRuleMsg);
     if (g_pppFpPdt != 0) {
         n = g_pppFpPdt->header.count;
-        s = g_pppFpSlotTable;
-        e = g_pppFpPdt->ents;
-        w = g_pppFpAttachments;
+        slot = g_pppFpSlotTable;
+        entry = g_pppFpPdt->ents;
+        attachment = g_pppFpAttachments;
         i = 0;
         while (--n != -1) {
-            st = pppGetMngStatus(s);
-            flags = w->flags;
+            state = pppGetMngStatus(slot);
+            flags = attachment->flags;
             kind = 0;
             switch (flags & FP_ATTACH_MASK) {
             case FP_ATTACH_CHARACTER:
@@ -984,11 +990,11 @@ void pppFpDispDebug(void)
                 kind = 4;
                 break;
             }
-            printf(g_pppFpDispDebugRowFmt, i, e->effectId, e->secondaryId, g_pppFpDebugStateNameTable[st], (flags & FP_HIDDEN) ? g_pppFpDispDebugOffStr : g_pppFpDispDebugOnPaddedStr,
-                          g_pppFpDebugKindNameTable[kind], w->target.raw, w->boneIndex, flags);
-            e++;
-            s++;
-            w++;
+            printf(g_pppFpDispDebugRowFmt, i, entry->effectId, entry->secondaryId, g_pppFpDebugStateNameTable[state], (flags & FP_HIDDEN) ? g_pppFpDispDebugOffStr : g_pppFpDispDebugOnPaddedStr,
+                          g_pppFpDebugKindNameTable[kind], attachment->target.raw, attachment->boneIndex, flags);
+            entry++;
+            slot++;
+            attachment++;
             i++;
         }
     }
@@ -999,49 +1005,49 @@ u16 pppFpGetMngCnt(void) {
     return g_pppFpPdt->header.count;
 }
 
-void pppFpGetMngPtrFromNo(int idx, Slot80 **ps, ParticleAttachment **pe)
+void pppFpGetMngPtrFromNo(int index, Slot80 **slotOut, ParticleAttachment **attachmentOut)
 {
     FpPdtTbl *info;
-    Slot80 *s;
-    ParticleAttachment *t;
+    Slot80 *slot;
+    ParticleAttachment *attachment;
     int n;
     int i;
 
-    if (ps != 0) {
-        *ps = 0;
+    if (slotOut != 0) {
+        *slotOut = 0;
     }
-    if (pe != 0) {
-        *pe = 0;
+    if (attachmentOut != 0) {
+        *attachmentOut = 0;
     }
     info = g_pppFpPdt;
     if (info != 0) {
         n = info->header.count;
-        s = g_pppFpSlotTable;
-        t = g_pppFpAttachments;
+        slot = g_pppFpSlotTable;
+        attachment = g_pppFpAttachments;
         for (i = 0; i < n; i++) {
-            if (i == idx) {
-                if (ps != 0) {
-                    *ps = s;
+            if (i == index) {
+                if (slotOut != 0) {
+                    *slotOut = slot;
                 }
-                if (pe != 0) {
-                    *pe = t;
+                if (attachmentOut != 0) {
+                    *attachmentOut = attachment;
                 }
                 return;
             }
-            s++;
-            t++;
+            slot++;
+            attachment++;
         }
     }
 }
 
 void pppFpPointLightEnableAllChr(void)
 {
-    Chr *c;
+    Chr *chr;
 
     if (g_pppFpPointLightMax > 0) {
         Ch_HandleRewind();
-        while ((c = Ch_HandleGetNext()) != 0) {
-            Ch_PLightSetEnable(c, g_pppFpPointLightMask);
+        while ((chr = Ch_HandleGetNext()) != 0) {
+            Ch_PLightSetEnable(chr, g_pppFpPointLightMask);
         }
     }
 }
@@ -1063,45 +1069,45 @@ typedef struct {
     float x;
     float y;
     float z;
-    float rad;
+    float radius;
     s32 r;
     s32 g;
     s32 b;
     s32 light;
-    float atten;
+    float attenuation;
 } PLightSave;
 
 void pppFpPointLightProc(void)
 {
-    s32 cur = g_pppFpPointLightMax;
+    s32 oldCount = g_pppFpPointLightMax;
     s32 i;
-    PLightSave *buf;
+    PLightSave *saved;
 
-    if (cur < g_pppFpPointLightNext) {
-        buf = 0;
-        if (cur > 0) {
-            buf = (PLightSave *)user_malloc(cur * sizeof(PLightSave), MEM_OWNER_YANA, g_pppFpPointLightAllocName, 0);
-            for (i = 0; i < cur; i++) {
-                Sg_PLightGetPos(i, &buf[i].x, &buf[i].y, &buf[i].z);
-                buf[i].rad = Sg_PLightGetRadius(i);
-                Sg_PLightGetColor(i, &buf[i].r, &buf[i].g, &buf[i].b);
-                buf[i].light = Sg_PLightGetLight(i);
-                buf[i].atten = (float)EE_PROTO(s32 (*)(s32), Sg_PLightGetAttenuation)(i); /* called without a prototype: the float result is read as an int */
+    if (oldCount < g_pppFpPointLightNext) {
+        saved = 0;
+        if (oldCount > 0) {
+            saved = (PLightSave *)user_malloc(oldCount * sizeof(PLightSave), MEM_OWNER_YANA, g_pppFpPointLightAllocName, 0);
+            for (i = 0; i < oldCount; i++) {
+                Sg_PLightGetPos(i, &saved[i].x, &saved[i].y, &saved[i].z);
+                saved[i].radius = Sg_PLightGetRadius(i);
+                Sg_PLightGetColor(i, &saved[i].r, &saved[i].g, &saved[i].b);
+                saved[i].light = Sg_PLightGetLight(i);
+                saved[i].attenuation = (float)EE_PROTO(s32 (*)(s32), Sg_PLightGetAttenuation)(i); /* called without a prototype: the float result is read as an int */
             }
             Sg_PLightDispose();
         }
         Sg_PLightAllocate(g_pppFpPointLightNext);
         g_pppFpPointLightMax = g_pppFpPointLightNext;
-        for (i = 0; i < cur; i++) {
+        for (i = 0; i < oldCount; i++) {
             Sg_PLightDefine(
-                i, buf[i].x, buf[i].y, buf[i].z, buf[i].rad, buf[i].r, buf[i].g, buf[i].b, buf[i].light);
-            EE_PROTO(void (*)(s32, double), Sg_PLightSetAttenuation)(i, (double)buf[i].atten); /* called without a prototype: the float goes as a double */
+                i, saved[i].x, saved[i].y, saved[i].z, saved[i].radius, saved[i].r, saved[i].g, saved[i].b, saved[i].light);
+            EE_PROTO(void (*)(s32, double), Sg_PLightSetAttenuation)(i, (double)saved[i].attenuation); /* called without a prototype: the float goes as a double */
         }
         for (; i < g_pppFpPointLightNext; i++) {
             Sg_PLightSetEnable(i, 0);
         }
-        if (buf != 0) {
-            user_free(buf, MEM_OWNER_YANA);
+        if (saved != 0) {
+            user_free(saved, MEM_OWNER_YANA);
         }
     } else {
         for (i = g_pppFpPointLightNext; i < g_pppFpPointLightMax; i++) {
@@ -1122,21 +1128,21 @@ void pppFpPointLightDispose(void)
 void Fp_RestartGroup(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         while (--n != -1) {
-            if (e->secondaryId == id) {
-                s->status = 0;
-                s->stopMode = PPP_STOP_NONE;
+            if (entry->secondaryId == id) {
+                slot->status = 0;
+                slot->stopMode = PPP_STOP_NONE;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
@@ -1144,20 +1150,20 @@ void Fp_RestartGroup(u16 id)
 void Fp_EndGroup(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         while (--n != -1) {
-            if (e->secondaryId == id) {
-                s->stopMode = PPP_STOP_REQUESTED;
+            if (entry->secondaryId == id) {
+                slot->stopMode = PPP_STOP_REQUESTED;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
@@ -1165,23 +1171,23 @@ void Fp_EndGroup(u16 id)
 void pppFpGrpForceOff(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
         while (--n != -1) {
-            if (e->secondaryId == id) {
+            if (entry->secondaryId == id) {
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
-                _pppAllFreePObject(s);
-                s->status = PPP_SLOT_IDLE;
+                _pppAllFreePObject(slot);
+                slot->status = PPP_SLOT_IDLE;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
@@ -1189,20 +1195,20 @@ void pppFpGrpForceOff(u16 id)
 void pppFpGroupDispOn(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    ParticleAttachment *s;
+    FpPdtEntry *entry;
+    ParticleAttachment *attachment;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpAttachments;
+        entry = info->ents;
+        attachment = g_pppFpAttachments;
         while (--n != -1) {
-            if (e->secondaryId == id) {
-                s->flags &= ~FP_HIDDEN;
+            if (entry->secondaryId == id) {
+                attachment->flags &= ~FP_HIDDEN;
             }
-            e++;
-            s++;
+            entry++;
+            attachment++;
         }
     }
 }
@@ -1210,20 +1216,20 @@ void pppFpGroupDispOn(u16 id)
 void pppFpGroupDispOff(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    ParticleAttachment *s;
+    FpPdtEntry *entry;
+    ParticleAttachment *attachment;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpAttachments;
+        entry = info->ents;
+        attachment = g_pppFpAttachments;
         while (--n != -1) {
-            if (e->secondaryId == id) {
-                s->flags |= FP_HIDDEN;
+            if (entry->secondaryId == id) {
+                attachment->flags |= FP_HIDDEN;
             }
-            e++;
-            s++;
+            entry++;
+            attachment++;
         }
     }
 }
@@ -1231,35 +1237,35 @@ void pppFpGroupDispOff(u16 id)
 void pppFpIDresetTime(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
-    FpPdtEntry *e;
-    Slot80 *s;
+    FpPdtEntry *entry;
+    Slot80 *slot;
     int n;
 
     if (info != 0) {
         n = info->header.count;
-        e = info->ents;
-        s = g_pppFpSlotTable;
+        entry = info->ents;
+        slot = g_pppFpSlotTable;
         while (--n != -1) {
-            if (e->effectId == id) {
-                s->currentTime = 0;
+            if (entry->effectId == id) {
+                slot->currentTime = 0;
             }
-            e++;
-            s++;
+            entry++;
+            slot++;
         }
     }
 }
 
 void pppFpRestartAll(void)
 {
-    Slot80 *s;
+    Slot80 *slot;
     int n;
 
     if (g_pppFpPdt != 0) {
         n = g_pppFpPdt->header.count;
-        s = g_pppFpSlotTable;
+        slot = g_pppFpSlotTable;
         while (--n != -1) {
-            s->status = 0;
-            s++;
+            slot->status = 0;
+            slot++;
         }
     }
 }
