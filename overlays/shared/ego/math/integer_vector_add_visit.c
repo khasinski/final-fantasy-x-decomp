@@ -15,18 +15,18 @@ typedef struct {
 
 extern void EgoIVec_visit(IVecVisit *);
 
-void EgoAddIVec_visit(register IVecVisit *s0)
+void EgoAddIVec_visit(register IVecVisit *visit)
 {
-    EgoIVec_visit(s0);
-    if (!(s0->flags & 1)) {
+    EgoIVec_visit(visit);
+    if (!(visit->flags & 1)) {
         return;
     }
     {
-        IVecNode *n = s0->node;
-        IVecNode *p = n->parent;
-        p->v[0] += n->v[0];
-        p->v[1] += n->v[1];
-        p->v[2] += n->v[2];
-        p->v[3] += n->v[3];
+        IVecNode *node = visit->node;
+        IVecNode *parent = node->parent;
+        parent->v[0] += node->v[0];
+        parent->v[1] += node->v[1];
+        parent->v[2] += node->v[2];
+        parent->v[3] += node->v[3];
     }
 }

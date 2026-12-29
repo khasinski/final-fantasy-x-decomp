@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "shared/battle/resident_api.h"
 
-extern void EgoThCst_get_flag_800(void *);
+extern void EgoThCst_path_ended(void *);
 extern void KeVu0CopyVecXYZ(void *, void *);
 
 void total_annihilation_bolt_task(EgoTaskCall *call)
@@ -18,7 +18,7 @@ retry:
 
     case 0x10:
         query.path = &bolt->path;
-        EgoThCst_get_flag_800(&query);
+        EgoThCst_path_ended(&query);
         if (query.arrived) {
             ParticlePath *path = query.path->paths.head;
 

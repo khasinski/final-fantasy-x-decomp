@@ -10,10 +10,10 @@ typedef struct {
     EgoNode *child;
 } EgoAppendChildArg;
 
-static inline void EgoAppendChild(EgoAppendChildArg *arg)
+static inline void EgoAppendChild(EgoAppendChildArg *msg)
 {
-    EgoNode *parent = arg->parent;
-    EgoNode *child = arg->child;
+    EgoNode *parent = msg->parent;
+    EgoNode *child = msg->child;
 
     child->next = parent;
     parent->count++;

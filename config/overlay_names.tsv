@@ -4363,7 +4363,7 @@ overlays/group11/09196_anima_summon/blur_init.c	func_01B0A1F0	EgdBlur_init_zero_
 overlays/shared/ego/particle/arc_emitter_init.c	func_01B119D8	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
 overlays/shared/ego/particle/breath_emitter_init.c	ovl_09217_a598	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
 overlays/group11/09693_power_wave/path_init.c	func_01B119D8	EgoThCst_init	Attaches EgoThCst node to parent, assigns emitter pointers, and calls KeThCp_Init (matches 09622 EgoThCst_init).
-overlays/shared/ego/particle/arc_flags.c	ovl_09114_11990	EgoThCst_get_flag_800	Reads bit 0x800 from the KeThCp flags field (+0x3E) of the EgoThCst sub-object (+0x30).
+overlays/shared/ego/particle/arc_flags.c	ovl_09114_11990	EgoThCst_path_ended	Returns the KE_TH_END flag of the first path of an EgoThCst.
 overlays/group11/09196_anima_summon/trail_init.c	func_01B0B6D8	EgoDttTail_init	Attaches EgoDttTail node to parent and stores its tail data pointer (matches 09577 EgoDttTail_init).
 overlays/group11/09086/trail_fan_draw.c	func_01B09A98	EgoDttTail_visit	EgoDttTail visit method (docs/ego-methods.tsv) drawing the point-fan ribbon geometry.
 overlays/group11/09196_anima_summon/trail_fan_draw.c	func_01B0B750	EgoDttTail_visit	EgoDttTail visit method (docs/ego-methods.tsv) drawing the point-fan ribbon geometry.
@@ -4788,7 +4788,7 @@ overlays/group11/09199_thors_hammer/thors_hammer_short_arcs.c	func_01B0AD20	thor
 overlays/group11/09199_thors_hammer/thors_hammer_short_arcs.c	func_01B0AEF0	thors_hammer_short_arcs_start	Initializes dual thunder arc nodes and links thors_hammer_short_arcs_task.
 overlays/group11/09653_thors_hammer_short/camera_task.c	func_01B0B008	thors_hammer_short_camera_task	Thor's Hammer (short) camera state machine (states 0, 400..413, 700, 10000).
 overlays/group11/09653_thors_hammer_short/scene_task.c	func_01B0B938	thors_hammer_short_scene_task	Main Thor's Hammer (short) scene director coordinating sub-tasks and cleanup.
-overlays/group11/09199_thors_hammer/thors_hammer_path_target.c	ovl_09653_01b0f2f8	EgoThTgt_clear_active	Clears active flag bit 1 on EgoThTgt node (alongside EgoThTgt_visit/push_front/detach).
+overlays/group11/09199_thors_hammer/thors_hammer_path_target.c	ovl_09653_01b0f2f8	EgdBlur2_hide	Clears bit 0 of the fade flags of a BlurNode, which stops EgdBlur2_visit from drawing it.
 overlays/group11/09199_thors_hammer/thors_hammer_short_append_child.c	func_01B0FF20	EgoNode_append_child	Appends child EgoNode to parent doubly-linked list and increments child count.
 overlays/group11/09208_thors_hammer/caster_task.c	ovl_09208_01b0c458	thors_hammer_caster_task	Full Thor's Hammer caster motion sequence task (states 10..62, 10000).
 overlays/group11/09208_thors_hammer/hit_sequence.c	func_01B0C780	thors_hammer_hits_task	Full Thor's Hammer per-target hit, fall, and vibration sequencer.
@@ -4969,7 +4969,7 @@ overlays/group11/09712_delta_attack_variant_short/pools_draw.c	func_01B06608	sce
 overlays/group11/09559_delta_attack/formation_init.c	func_01B06640	delta_attack_formation_init	Initializes 3-actor Delta Attack formation slots, pools, camera, and after-OT3D callback.
 overlays/group11/09711_delta_attack_variant/formation_draw.c	func_01B0A6C0	delta_attack_formation_draw	Renders Delta Attack formation ground model, PPP parts, screen fades (cases 1/3/16/21/23), and sprites.
 overlays/group11/09712_delta_attack_variant_short/formation_draw.c	func_01B0A548	delta_attack_formation_alt_draw	Renders Delta Attack formation variant with additional fade case 0.
-overlays/shared/ego/particle/deactivate_target.c	ovl_09086_89e8	EgoThTgt_clear_active	Clears active flag bit 1 at offset 0x6C on EgoThTgt node (identical to 09653_01b0f2f8).
+overlays/shared/ego/particle/deactivate_target.c	ovl_09086_89e8	EgdBlur2_hide	Clears bit 0 of the fade flags (0x6C) of a BlurNode, which stops EgdBlur2_visit from drawing it.
 overlays/group11/09086/camera_matrix_init.c	func_01B0A180	EgoCamMat_init	Constructor for EgoCamMat node initializing sub-nodes at 0x180, 0x1B0, and 0x1E0.
 overlays/group11/09086/camera_task.c	ovl_09086_01b05ec8	anima_summon_event_camera_task	Event Anima Summon (09086) camera and fade state machine.
 overlays/group11/09086/camera_start.c	ovl_09086_01b06a10	anima_summon_event_camera_start	Captures MsCameraGetPosNow vectors and links anima_summon_event_camera_task.

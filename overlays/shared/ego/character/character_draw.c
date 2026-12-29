@@ -12,18 +12,18 @@ void ego_obj_detach(void *m);
 void ego_obj_restore(void *m);
 void EgoChrDraw_free(void *m);
 
-void EgoChrDraw_mark_done(EgoChrDrawLocal **a0)
+void EgoChrDraw_mark_done(EgoChrDrawLocal **msg)
 {
-    (*a0)->flags |= 1;
+    (*msg)->flags |= 1;
 }
 
-void EgoChrDraw_init(EgoChrDrawInitLocal *a0)
+void EgoChrDraw_init(EgoChrDrawInitLocal *msg)
 {
-    EgoChrDrawLocal *s = a0->draw;
+    EgoChrDrawLocal *draw = msg->draw;
 
-    EgoAttachNode(&s->node, a0->parent, &g_ego_chr_draw_class);
-    s->object = a0->object;
-    s->situation = a0->situation;
+    EgoAttachNode(&draw->node, msg->parent, &g_ego_chr_draw_class);
+    draw->object = msg->object;
+    draw->situation = msg->situation;
 }
 
 void EgoChrDraw_free(void *m)
@@ -31,24 +31,24 @@ void EgoChrDraw_free(void *m)
     (void)m;
 }
 
-void EgoChrDraw_visit(EgoShortVisit *a0)
+void EgoChrDraw_visit(EgoShortVisit *visit)
 {
     void *m0;
     void *m1;
     void *m3;
 
-    EgoVisitShortChildren(a0);
+    EgoVisitShortChildren(visit);
 
-    if (a0->done & 1) {
-        EgoChrDrawLocal *o = (EgoChrDrawLocal *)a0->cur;
-        Ch_DrawMainSituation(o->situation);
-        if (o->flags & 1) {
-            m0 = o->object;
+    if (visit->done & 1) {
+        EgoChrDrawLocal *draw = (EgoChrDrawLocal *)visit->cur;
+        Ch_DrawMainSituation(draw->situation);
+        if (draw->flags & 1) {
+            m0 = draw->object;
             ego_obj_detach(&m0);
-            m1 = o->object;
+            m1 = draw->object;
             ego_obj_restore(&m1);
-            ego_node_detach(&o->node);
-            m3 = o;
+            ego_node_detach(&draw->node);
+            m3 = draw;
             EgoChrDraw_free(&m3);
         }
     }

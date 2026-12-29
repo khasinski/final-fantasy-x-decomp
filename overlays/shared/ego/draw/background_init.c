@@ -8,12 +8,12 @@ extern void EgoNode_attach(void *);
 extern void yiGetBackColor(int *);
 extern void yiGetFogColor(int *);
 
-void EgoBgVal_init_base(register ModelLightInit *arg)
+void EgoBgVal_init_base(register ModelLightInit *msg)
 {
-    ModelLight *obj = arg->object;
+    ModelLight *obj = msg->object;
     int amb[4] __attribute__((aligned(16)));
 
-    EgoNode_attach(arg);
+    EgoNode_attach(msg);
     yiGetBackColor(obj->originalColor);
     yiGetFogColor(amb);
     OVL_LIGHT_INIT_ONE_FIRST(amb, obj->originalAmbient, obj->ambientDelta, obj->colorDelta, obj->currentAmbient, obj->factors, obj->currentColor, obj->color);

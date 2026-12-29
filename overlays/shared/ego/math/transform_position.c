@@ -10,26 +10,26 @@ typedef struct {
 
 extern void EgoVec_visit(EgoRtPosVisit *);
 
-void EgoRtPos_visit(register EgoRtPosVisit *s0)
+void EgoRtPos_visit(register EgoRtPosVisit *visit)
 {
-    EgoVec_visit(s0);
-    if (!(s0->done & 1)) {
+    EgoVec_visit(visit);
+    if (!(visit->done & 1)) {
         return;
     }
     {
-        EgoRtPos *n;
-        EgoIter m1;
-        EgoIter m2;
+        EgoRtPos *position;
+        EgoIter localVisit;
+        EgoIter sourceVisit;
 
-        n = s0->node;
-        m1.cur = &n->local->node;
-        m1.mark = s0->mark;
-        m1.cur->klass->methods[EGO_NODE_VISIT].visit(&m1);
+        position = visit->node;
+        localVisit.cur = &position->local->node;
+        localVisit.mark = visit->mark;
+        localVisit.cur->klass->methods[EGO_NODE_VISIT].visit(&localVisit);
 
-        m2.cur = &n->source->node;
-        m2.mark = s0->mark;
-        m2.cur->klass->methods[EGO_NODE_VISIT].visit(&m2);
+        sourceVisit.cur = &position->source->node;
+        sourceVisit.mark = visit->mark;
+        sourceVisit.cur->klass->methods[EGO_NODE_VISIT].visit(&sourceVisit);
 
-        sceVu0ApplyMatrix(&n->node.v, n->source->worldMatrix, &n->local->v);
+        sceVu0ApplyMatrix(&position->node.v, position->source->worldMatrix, &position->local->v);
     }
 }

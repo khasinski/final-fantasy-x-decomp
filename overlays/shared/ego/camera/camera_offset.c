@@ -3,13 +3,13 @@
 
 #include "shared/battle/resident_api.h"
 
-void EgoCam_set_screen_offset(CameraPosition *a0)
+void EgoCam_set_screen_offset(CameraPosition *msg)
 {
-    EgoCam *obj = a0->object;
-    const float *src = a0->position;
-    obj->screenOffset.x = obj->rampEnd.x = src[0];
-    obj->screenOffset.y = obj->rampEnd.y = src[1];
-    obj->screenOffset.z = obj->rampEnd.z = src[2];
+    EgoCam *camera = msg->object;
+    const float *src = msg->position;
+    camera->screenOffset.x = camera->rampEnd.x = src[0];
+    camera->screenOffset.y = camera->rampEnd.y = src[1];
+    camera->screenOffset.z = camera->rampEnd.z = src[2];
 }
 
 /* This method iterates over the XYZ components of each vector as an array. */
@@ -27,10 +27,10 @@ typedef char ScreenOffsetRampLayout[
     offsetof(ScreenOffsetRamp, offsetMode) == offsetof(EgoCam, offsetMode) ? 1 : -1];
 #endif
 
-void EgoCam_start_screen_offset(CameraLinearAxes *a0)
+void EgoCam_start_screen_offset(CameraLinearAxes *msg)
 {
-    ScreenOffsetRamp *obj = a0->object;
-    s32 mode = a0->mode;
+    ScreenOffsetRamp *ramp = msg->object;
+    s32 mode = msg->mode;
     s32 i;
 
     if (mode != 0) {
@@ -39,17 +39,17 @@ void EgoCam_start_screen_offset(CameraLinearAxes *a0)
         }
     } else {
         for (i = 0; i < 3; i++) {
-            obj->rampLeft[i] = 1.0f;
-            obj->rampRate[i] = a0->rates[i];
+            ramp->rampLeft[i] = 1.0f;
+            ramp->rampRate[i] = msg->rates[i];
         }
     }
 
     for (i = 0; i < 3; i++) {
-        float v = a0->values[i];
-        obj->rampEnd[i] = v;
-        obj->rampDelta[i] = obj->screenOffset[i] - v;
+        float v = msg->values[i];
+        ramp->rampEnd[i] = v;
+        ramp->rampDelta[i] = ramp->screenOffset[i] - v;
     }
-    obj->offsetMode = a0->mode;
+    ramp->offsetMode = msg->mode;
 }
 
 /* Returning the destination is inferred from the non-tail call to sceVu0SubVector. */
@@ -59,14 +59,14 @@ static inline float *subtract_vector(float *dst, float *a, float *b)
     return dst;
 }
 
-void EgoCam_start_eye_ramp(CameraVectorBlend *a0)
+void EgoCam_start_eye_ramp(CameraVectorBlend *msg)
 {
-    EgoCam *obj = a0->object;
-    float f = a0->rate;
+    EgoCam *camera = msg->object;
+    float f = msg->rate;
 
-    obj->eyeMode = 1;
-    obj->moveTime = f;
-    obj->moveLeft = f;
-    sceVu0CopyVector(&obj->moveEnd, a0->vector);
-    subtract_vector(&obj->moveDelta.x, &obj->moveEnd.x, &obj->eye.x);
+    camera->eyeMode = 1;
+    camera->moveTime = f;
+    camera->moveLeft = f;
+    sceVu0CopyVector(&camera->moveEnd, msg->vector);
+    subtract_vector(&camera->moveDelta.x, &camera->moveEnd.x, &camera->eye.x);
 }

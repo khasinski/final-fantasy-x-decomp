@@ -2,10 +2,10 @@
 
 /* F2 TU rank 104: append a child to a EgoNode. Compiled with -O0. */
 
-void EgoNode_append_child(register EgoAppendChildArg *a)
+void EgoNode_append_child(register EgoAppendChildArg *msg)
 {
-    EgoNode *parent = a->parent;
-    EgoNode *node = a->child;
+    EgoNode *parent = msg->parent;
+    EgoNode *node = msg->child;
 
     node->next = parent;
     node->prev = parent->last;

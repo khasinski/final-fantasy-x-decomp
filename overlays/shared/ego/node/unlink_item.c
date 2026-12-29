@@ -2,9 +2,9 @@
 
 /* F2 TU rank 117: unlink an EgoListItm from its ring. Compiled with -O0. */
 
-void EgoListItm_unlink(EgoListItm **a)
+void EgoListItm_unlink(EgoListItm **item)
 {
-    EgoListItm *link = *a;
+    EgoListItm *link = *item;
     EgoListItm *next = link->next;
 
     link->next->prev = link->prev;

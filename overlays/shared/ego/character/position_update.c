@@ -4,16 +4,16 @@
 #include "shared/ego/api.h"
 
 
-void EgoOptpos_visit(register EgoOptposVisit *a0)
+void EgoOptpos_visit(register EgoOptposVisit *visit)
 {
     EgoOptpos *p;
     int dummy;
 
-    EgoVec_visit(a0);
-    if (!(a0->flag & 1)) {
+    EgoVec_visit(visit);
+    if (!(visit->flag & 1)) {
         return;
     }
-    p = a0->obj;
+    p = visit->obj;
     Ch_OptposGet(p->chr, p->optIndex, p->pos);
     dummy = 0;
 }

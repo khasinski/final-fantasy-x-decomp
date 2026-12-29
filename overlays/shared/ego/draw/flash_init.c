@@ -19,12 +19,12 @@ typedef char EgoFlashLayout[
 
 extern EgoClass g_ego_flash_class; /* EgoFlash */
 
-void EgoFlash_init(ColorTransitionInit *arg)
+void EgoFlash_init(ColorTransitionInit *msg)
 {
-    void *obj = arg->transition;
+    void *obj = msg->transition;
     EgoFlash *flash = obj;
 
-    EgoAttachNode(&flash->node, arg->parent, &g_ego_flash_class);
+    EgoAttachNode(&flash->node, msg->parent, &g_ego_flash_class);
     flash->phase = 0.0f;
     flash->step = 0.0f;
     flash->remaining = 0;

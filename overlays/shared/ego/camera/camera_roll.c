@@ -1,10 +1,10 @@
 #include "cam_type.h"
 #include "shared/camera/camera_commands.h"
 
-void EgoCam_set_roll_rad(CameraAngle *a)
+void EgoCam_set_roll_rad(CameraAngle *msg)
 {
-    s32 v = a->angle;
-    EgoCam *o = a->object;
+    s32 v = msg->angle;
+    EgoCam *o = msg->object;
     float f = (float)(v << 15) / 3.1415927f;
     o->angleLeft[2] = 0.0f;
     o->baseRoll = (float)v;

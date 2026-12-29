@@ -3,14 +3,14 @@
 
 extern EgoClass g_ego_th_tgt_class; /* EgoThTgt */
 
-void EgoThTgt_init(EgoThTgtInit *arg)
+void EgoThTgt_init(EgoThTgtInit *msg)
 {
-    EgoThTgt *target = arg->target;
+    EgoThTgt *target = msg->target;
 
-    EgoAttachNode(&target->node, arg->parent, &g_ego_th_tgt_class);
+    EgoAttachNode(&target->node, msg->parent, &g_ego_th_tgt_class);
     {
-        EgoVec *position = arg->position;
-        EgoThTgt *link = arg->link;
+        EgoVec *position = msg->position;
+        EgoThTgt *link = msg->link;
         target->link = link;
         target->position = position;
     }

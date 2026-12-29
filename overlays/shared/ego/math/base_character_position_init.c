@@ -3,11 +3,11 @@
 
 extern void EgoNode_attach(void *);
 
-void EgoChrPos2_init_base(register EgoChrPos2Init *arg)
+void EgoChrPos2_init_base(register EgoChrPos2Init *msg)
 {
 #ifdef FFX_EFFECT_JP_060
-    EgoNode *node = &arg->obj->base.node;
-    EgoNode *parent = arg->parent;
+    EgoNode *node = &msg->obj->base.node;
+    EgoNode *parent = msg->parent;
 
     node->mark = 255;
     node->first = node->last = node;
@@ -20,13 +20,13 @@ void EgoChrPos2_init_base(register EgoChrPos2Init *arg)
         parent->count++;
     }
 #else
-    EgoNode_attach(arg);
+    EgoNode_attach(msg);
 #endif
-    arg->obj->base.v.w = 1.0f;
-    arg->obj->chr = arg->chr;
-    arg->obj->mode = 1;
-    arg->obj->bone = 6;
-    arg->obj->offX = 0.0f;
-    arg->obj->offY = 0.0f;
-    arg->obj->offZ = 0.0f;
+    msg->obj->base.v.w = 1.0f;
+    msg->obj->chr = msg->chr;
+    msg->obj->mode = 1;
+    msg->obj->bone = 6;
+    msg->obj->offX = 0.0f;
+    msg->obj->offY = 0.0f;
+    msg->obj->offZ = 0.0f;
 }

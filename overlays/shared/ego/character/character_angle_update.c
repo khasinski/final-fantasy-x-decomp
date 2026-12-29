@@ -17,8 +17,8 @@ typedef struct {
 extern void EgoIVec_visit(EgoChrAngVisitArg *arg);
 extern s32 ego_chr_get_yaw16(s32 a);
 
-void EgoChrAng_visit(register EgoChrAngVisitArg *arg)
+void EgoChrAng_visit(register EgoChrAngVisitArg *visit)
 {
-    EgoIVec_visit(arg);
-    arg->p->base.v.y = ego_chr_get_yaw16(arg->p->chrId) + arg->p->yawOffset;
+    EgoIVec_visit(visit);
+    visit->p->base.v.y = ego_chr_get_yaw16(visit->p->chrId) + visit->p->yawOffset;
 }

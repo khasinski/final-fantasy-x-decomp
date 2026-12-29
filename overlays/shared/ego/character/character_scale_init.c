@@ -10,11 +10,11 @@ typedef struct {
 
 extern void EgoNode_attach(EgoChrSclInitArg *arg);
 
-void EgoChrScl_init_base(register EgoChrSclInitArg *arg)
+void EgoChrScl_init_base(register EgoChrSclInitArg *msg)
 {
-    EgoNode_attach(arg);
-    arg->p->factor[0] = 1.0f;
-    arg->p->factor[1] = 1.0f;
-    arg->p->factor[2] = 1.0f;
-    arg->p->factor[3] = 1.0f;
+    EgoNode_attach(msg);
+    msg->p->factor[0] = 1.0f;
+    msg->p->factor[1] = 1.0f;
+    msg->p->factor[2] = 1.0f;
+    msg->p->factor[3] = 1.0f;
 }

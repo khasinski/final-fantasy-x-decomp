@@ -3,17 +3,17 @@
 extern void EgoMat_init_base(EgoStdMatInit *);
 extern void ego_stub_return_arg(void *);
 
-void EgoChrMat_init_base(register EgoStdMatInit *s0)
+void EgoChrMat_init_base(register EgoStdMatInit *msg)
 {
-    EgoStdMat *n = s0->obj;
+    EgoStdMat *matrix = msg->obj;
 
-    EgoMat_init_base(s0);
-    ego_stub_return_arg(s0->positionNode);
-    ego_stub_return_arg(s0->rotationNode);
-    ego_stub_return_arg(s0->scaleNode);
-    n->positionNode = s0->positionNode;
-    n->rotationNode = s0->rotationNode;
-    n->scaleNode = s0->scaleNode;
-    n->parent = s0->parent;
-    n->order = 0;
+    EgoMat_init_base(msg);
+    ego_stub_return_arg(msg->positionNode);
+    ego_stub_return_arg(msg->rotationNode);
+    ego_stub_return_arg(msg->scaleNode);
+    matrix->positionNode = msg->positionNode;
+    matrix->rotationNode = msg->rotationNode;
+    matrix->scaleNode = msg->scaleNode;
+    matrix->parent = msg->parent;
+    matrix->order = 0;
 }

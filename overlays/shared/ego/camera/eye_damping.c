@@ -5,10 +5,10 @@ typedef struct {
     float damp;
 } EgoCamDamp;
 
-void EgoCam_set_eye_damp(EgoCamDamp *arg)
+void EgoCam_set_eye_damp(EgoCamDamp *msg)
 {
-    EgoCam *cam = arg->cam;
+    EgoCam *cam = msg->cam;
 
     cam->eyeMode = 0;
-    cam->eyeDamp = arg->damp;
+    cam->eyeDamp = msg->damp;
 }

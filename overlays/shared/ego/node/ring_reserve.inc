@@ -2,26 +2,26 @@
 
 /* Hand out the next `count` entries of the ring as one or two segments, then
  * describe the live entries in the same way. */
-static inline void ReserveRing(EgoReservation *a)
+static inline void ReserveRing(EgoReservation *msg)
 {
-    EgoRing *o = a->ring;
-    u16 n = a->count;
+    EgoRing *o = msg->ring;
+    u16 n = msg->count;
     u32 capacity = o->capacity;
     u16 index;                  /* first new entry, later the end of the live entries */
     u16 end;
 
     if (n > (u16)capacity) {
-        a->lengths[0] = 0;
+        msg->lengths[0] = 0;
         return;
     }
 
     index = o->writeIndex;
-    a->segments[0] = o->storage + index * o->stride;
+    msg->segments[0] = o->storage + index * o->stride;
     end = index + n;
 
     if (end <= (u16)capacity) {
-        a->lengths[0] = n;
-        a->lengths[1] = 0;
+        msg->lengths[0] = n;
+        msg->lengths[1] = 0;
         if (end == o->capacity) {
             o->writeIndex = 0;
         } else {
@@ -33,19 +33,19 @@ static inline void ReserveRing(EgoReservation *a)
          * a request shorter than the ring capacity. */
         u32 tail = capacity - index;
 
-        a->lengths[0] = tail;
-        a->segments[1] = o->storage;
-        a->lengths[1] = o->capacity - tail;
+        msg->lengths[0] = tail;
+        msg->segments[1] = o->storage;
+        msg->lengths[1] = o->capacity - tail;
 #else
-        a->lengths[0] = capacity - index;
-        a->lengths[1] = n - (capacity - index);
-        a->segments[1] = o->storage;
+        msg->lengths[0] = capacity - index;
+        msg->lengths[1] = n - (capacity - index);
+        msg->segments[1] = o->storage;
 #endif
         o->writeIndex = end - o->capacity;
     }
 
     if (o->usedCount < o->capacity) {
-        o->usedCount += a->count;
+        o->usedCount += msg->count;
         if (o->usedCount > o->capacity) {
             o->usedCount = o->capacity;
         }

@@ -109,7 +109,7 @@
     "discovered_code_bytes": 624,
     "functions": 1,
     "syms": {
-      "EgoThCst_get_flag_800": "0x01B20DF0",
+      "EgoThCst_path_ended": "0x01B20DF0",
       "EgoListItm_unlink": "0x01B2CCF0",
       "EgoIVec_detach_thunk": "0x01B27968",
       "EgoIVec_free_thunk": "0x01B278C0",
@@ -319,7 +319,7 @@
     "discovered_code_bytes": 904,
     "functions": 1,
     "syms": {
-      "EgoThCst_get_flag_800": "0x01B20DF0",
+      "EgoThCst_path_ended": "0x01B20DF0",
       "EgoListItm_unlink": "0x01B2CCF0",
       "EgoIVec_detach_thunk": "0x01B27968",
       "EgoIVec_free_thunk": "0x01B278C0",

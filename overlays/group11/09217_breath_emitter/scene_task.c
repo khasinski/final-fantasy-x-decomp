@@ -68,7 +68,7 @@ extern struct HeapMgr g_particle_heap_mgr;
 extern EgoPartRes *g_particle_cfg;
 
 extern void EgoThTgt_init_with_aux(void *);
-extern void EgoThCst_get_flag_800(void *);
+extern void EgoThCst_path_ended(void *);
 
 static __inline__ void ego_tgts_init(EgoTgts *group, EgoNode *parent, u32 sourceId, u32 context, u8 flags)
 {
@@ -239,7 +239,7 @@ void ego_breath_scene_task(EgoTaskCall *call)
             if (*flag == 0) {
                 struct { EgoThCst *cst; u32 out; } query;
                 query.cst = &g_breath_paths[j];
-                EgoThCst_get_flag_800(&query);
+                EgoThCst_path_ended(&query);
                 if (query.out != 0) {
                     EgoVec *hitScale = &g_hit_part_scales[j];
                     EgoStdMat *hitMat = &g_hit_part_mats[j];

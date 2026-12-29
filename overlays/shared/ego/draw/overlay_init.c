@@ -13,16 +13,16 @@ typedef struct {
 
 extern EgoClass g_ego_chr_ovr_class; /* EgoChrOvr */
 
-void EgoChrOvr_init(ChrOvrInit *arg)
+void EgoChrOvr_init(ChrOvrInit *msg)
 {
-    EgoChrOvr *overlay = arg->overlay;
+    EgoChrOvr *overlay = msg->overlay;
 
-    EgoAttachNode(&overlay->node, arg->parent, &g_ego_chr_ovr_class);
+    EgoAttachNode(&overlay->node, msg->parent, &g_ego_chr_ovr_class);
     sceVu0UnitMatrix(overlay->matrix);
-    overlay->texture = arg->texture;
+    overlay->texture = msg->texture;
     overlay->flags = 2;
-    overlay->source = arg->source;
-    overlay->transform = arg->transform;
+    overlay->source = msg->source;
+    overlay->transform = msg->transform;
     overlay->delay = 1;
     overlay->color = 0x80808080;
     overlay->fogEdgeY = 20000.0f;

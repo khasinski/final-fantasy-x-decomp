@@ -5,11 +5,11 @@ extern EgoClass g_ego_tgts_class; /* EgoTgts */
 extern void EgoChr_init(EgoChrSlotArg *);
 extern u8 *MsGetTargetRandomList(int, int *, int);
 
-void EgoTgts64_init_random(EgoTgtsInit64 *arg)
+void EgoTgts64_init_random(EgoTgtsInit64 *init)
 {
     EgoChrSlotArg msg;
-    EgoTgts64 *group = arg->group;
-    EgoNode *parent = arg->parent;
+    EgoTgts64 *group = init->group;
+    EgoNode *parent = init->parent;
     int i;
 
     group->node.klass = &g_ego_tgts_class;
@@ -28,14 +28,14 @@ void EgoTgts64_init_random(EgoTgtsInit64 *arg)
         parent->last = &group->node;
         parent->count++;
     }
-    group->context = arg->context;
-    group->sourceId = arg->sourceId;
-    group->flags = arg->flags;
+    group->context = init->context;
+    group->sourceId = init->sourceId;
+    group->flags = init->flags;
     group->ids = MsGetTargetRandomList(group->sourceId, &group->count, 1);
     for (i = 0; i < group->count; i++) {
         int id = group->ids[i];
         msg.slot = &group->slots[i];
-        msg.parent = arg->parent;
+        msg.parent = init->parent;
         msg.id = id;
         msg.flags = 0;
         EgoChr_init(&msg);

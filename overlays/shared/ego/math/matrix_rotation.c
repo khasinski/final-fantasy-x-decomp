@@ -256,14 +256,14 @@ void ego_mtx_rot_xzy(register float (*out)[4], register int *ang)
 }
 void EgoMat_init_base(EgoStdMatInit *a);
 
-void EgoStdMat_init_base(register EgoStdMatInit *a)
+void EgoStdMat_init_base(register EgoStdMatInit *msg)
 {
-    EgoStdMat *obj = a->obj;
+    EgoStdMat *obj = msg->obj;
 
-    EgoMat_init_base(a);
-    obj->positionNode = a->positionNode;
-    obj->rotationNode = a->rotationNode;
-    obj->scaleNode = a->scaleNode;
-    obj->parent = a->parent;
+    EgoMat_init_base(msg);
+    obj->positionNode = msg->positionNode;
+    obj->rotationNode = msg->rotationNode;
+    obj->scaleNode = msg->scaleNode;
+    obj->parent = msg->parent;
     obj->order = 0;
 }

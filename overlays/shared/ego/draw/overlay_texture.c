@@ -6,10 +6,10 @@ typedef struct {
     u32 *tex0;                  /* not used in mode 0 */
 } ChrOvrTexMode;
 
-void EgoChrOvr_set_tex_mode(ChrOvrTexMode *arg)
+void EgoChrOvr_set_tex_mode(ChrOvrTexMode *msg)
 {
-    EgoChrOvr *overlay = arg->overlay;
-    int mode = arg->mode;
+    EgoChrOvr *overlay = msg->overlay;
+    int mode = msg->mode;
 
     overlay->flags &= ~2;
     switch (mode) {
@@ -20,9 +20,9 @@ void EgoChrOvr_set_tex_mode(ChrOvrTexMode *arg)
         overlay->flags |= 2;
         /* fallthrough */
     case 1:
-        overlay->tex0[0] = arg->tex0[0];
-        overlay->tex0[1] = arg->tex0[1];
+        overlay->tex0[0] = msg->tex0[0];
+        overlay->tex0[1] = msg->tex0[1];
         break;
     }
-    overlay->texMode = arg->mode;
+    overlay->texMode = msg->mode;
 }

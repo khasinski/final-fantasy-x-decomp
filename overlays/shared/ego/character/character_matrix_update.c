@@ -7,38 +7,38 @@ void EgoMat_visit(EgoChrMatVisit *);
 void ego_vec3_add(EgoFloat4 *, EgoFloat4 *, EgoFloat4 *);
 void sceVu0MulVector(void *, void *, void *);
 
-void EgoChrMat_visit(register EgoChrMatVisit *arg)
+void EgoChrMat_visit(register EgoChrMatVisit *visit)
 {
-    EgoStdMat *node = arg->node;
+    EgoStdMat *node = visit->node;
     EgoStdMat *parent = node->parent;
     float vec[4] __attribute__((aligned(16)));
 
-    EgoMat_visit(arg);
-    if ((u8)(arg->done & 1) == 0) {
+    EgoMat_visit(visit);
+    if ((u8)(visit->done & 1) == 0) {
         return;
     }
     {
         EgoIter c;
         c.cur = &node->positionNode->node;
-        c.mark = arg->mark;
+        c.mark = visit->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
     {
         EgoIter c;
         c.cur = &node->rotationNode->node;
-        c.mark = arg->mark;
+        c.mark = visit->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
     {
         EgoIter c;
         c.cur = &node->scaleNode->node;
-        c.mark = arg->mark;
+        c.mark = visit->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
     if (node->parent != 0) {
         EgoIter c;
         c.cur = &node->parent->node;
-        c.mark = arg->mark;
+        c.mark = visit->mark;
         c.cur->klass->methods[EGO_NODE_VISIT].visit(&c);
     }
     g_ego_rot_mtx_funcs[node->order](node->localRotation, &node->rotationNode->v);

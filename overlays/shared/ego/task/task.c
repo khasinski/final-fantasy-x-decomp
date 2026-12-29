@@ -6,33 +6,33 @@ extern EgoClass g_ego_list_tag_class; /* EgoListTag */
 
 void ego_list_itm_init(EgoListItm *ring);
 
-void EgoTask_run(EgoTaskMsg *a)
+void EgoTask_run(EgoTaskMsg *msg)
 {
     EgoTaskCall call;
     u32 flags;
     EgoListItm *self;
 
-    flags = a->obj->flags;
+    flags = msg->obj->flags;
     if (flags & 1) {
-        self = &a->obj->link;
+        self = &msg->obj->link;
         self->klass->methods[EGO_LIST_UNLINK].unlink(&self);
-        a->removed = 1;
+        msg->removed = 1;
     } else {
-        a->removed = 0;
-        if (a->removed & 1) {
+        msg->removed = 0;
+        if (msg->removed & 1) {
             return;
         }
-        call.task = a->obj;
-        call.context = a->obj->context;
-        a->obj->func(&call);
+        call.task = msg->obj;
+        call.context = msg->obj->context;
+        msg->obj->func(&call);
     }
 }
 
-void EgoListTag_init(EgoTaskTag **a)
+void EgoListTag_init(EgoTaskTag **msg)
 {
     EgoTaskTag *obj;
 
-    (*a)->klass = &g_ego_list_tag_class;
-    obj = *a;
+    (*msg)->klass = &g_ego_list_tag_class;
+    obj = *msg;
     ego_list_itm_init(&obj->ring);
 }

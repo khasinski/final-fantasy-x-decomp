@@ -5,9 +5,9 @@
 
 void EgoCtrl_detach(EgoPartRef *a);
 
-void EgoNdPart_free(EgoPartRef *a)
+void EgoNdPart_free(EgoPartRef *msg)
 {
-    g_PppCurrentHeapMgr = a->obj->heap;
-    _pppAllFreePObject(&a->obj->particle);
-    EgoCtrl_detach(a);
+    g_PppCurrentHeapMgr = msg->obj->heap;
+    _pppAllFreePObject(&msg->obj->particle);
+    EgoCtrl_detach(msg);
 }

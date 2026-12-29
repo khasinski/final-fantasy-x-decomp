@@ -6,16 +6,16 @@ typedef struct {
     u16 rampWidth;
 } ChrOvrAlphaFade;
 
-void EgoChrOvr_start_alpha_fade(ChrOvrAlphaFade *arg)
+void EgoChrOvr_start_alpha_fade(ChrOvrAlphaFade *msg)
 {
-    EgoChrOvr *overlay = arg->overlay;
-    float frames = arg->frames;
+    EgoChrOvr *overlay = msg->overlay;
+    float frames = msg->frames;
     float rate = 1.0f;
     s16 value;
     u16 rampWidth;
 
     overlay->alphaFade = rate;
-    value = arg->rampWidth;
+    value = msg->rampWidth;
     rampWidth = value;
     rate /= frames;
     overlay->flags |= 8;

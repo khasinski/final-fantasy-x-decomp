@@ -18,20 +18,20 @@ typedef struct {
     int hidden;                 /* 0x1C */
 } ChrOvrBuild;
 
-void EgoChrOvr_mark_done(EgoChrOvr **arg)
+void EgoChrOvr_mark_done(EgoChrOvr **msg)
 {
-    (*arg)->flags |= 0x10;
+    (*msg)->flags |= 0x10;
 }
 
-void EgoChrOvr_set_fade_range(ChrOvrFadeRange *arg)
+void EgoChrOvr_set_fade_range(ChrOvrFadeRange *msg)
 {
-    EgoChrOvr *overlay = arg->overlay;
+    EgoChrOvr *overlay = msg->overlay;
 
-    overlay->fogBlendHeight = arg->fogBlendHeight;
+    overlay->fogBlendHeight = msg->fogBlendHeight;
     overlay->flags |= 4;
-    overlay->fogEdgeY = arg->fogEdgeY;
-    overlay->fogEdgeYGoal = arg->fogEdgeYGoal;
-    overlay->fogEdgeYStep = arg->fogEdgeYStep;
+    overlay->fogEdgeY = msg->fogEdgeY;
+    overlay->fogEdgeYGoal = msg->fogEdgeYGoal;
+    overlay->fogEdgeYStep = msg->fogEdgeYStep;
 }
 
 /* One half of the GS register TEX0; the base of the texels is in the first one, the base of the CLUT in the second. */
@@ -41,23 +41,23 @@ static __inline__ u32 tex0_word(Oef2Texture *texture, int index)
 }
 
 /* Builds the model with the base addresses of the overlay's texture; nothing happens when the buffer is too small. */
-int EgoChrOvr_build_mdc(ChrOvrBuild *arg)
+int EgoChrOvr_build_mdc(ChrOvrBuild *msg)
 {
-    EgoChrOvr *overlay = arg->overlay;
+    EgoChrOvr *overlay = msg->overlay;
     struct Chr *chr = overlay->source->chr;
-    int size = op_mdc_size_get(chr, arg->mode, 0);
+    int size = op_mdc_size_get(chr, msg->mode, 0);
 
-    if (arg->size < size) {
+    if (msg->size < size) {
         NO_RESULT;
     }
-    arg->size = size;
-    overlay->model = arg->buffer;
+    msg->size = size;
+    overlay->model = msg->buffer;
     Ch_TextureSetImageBase(chr, -1, tex0_word(overlay->texture, 0) & 0x3FFF);
     Ch_TextureSetClutBase(chr, -1, (tex0_word(overlay->texture, 1) >> 5) & 0x3FFF);
-    if (arg->hidden) {
-        op_mdc_all_make_delhide(arg->buffer, chr, arg->mode, arg->work);
+    if (msg->hidden) {
+        op_mdc_all_make_delhide(msg->buffer, chr, msg->mode, msg->work);
     } else {
-        op_mdc_all_make(arg->buffer, chr, arg->mode, arg->work);
+        op_mdc_all_make(msg->buffer, chr, msg->mode, msg->work);
     }
     Ch_TextureSetImageBase(chr, -1, -1);
     return Ch_TextureSetClutBase(chr, -1, -1);

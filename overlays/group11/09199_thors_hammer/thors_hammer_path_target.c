@@ -41,7 +41,7 @@ void EgoThTgt_detach(EgoThTgt **target)
 }
 
 /* The caller passes a blur (ixion_summon_update). */
-void EgoThTgt_clear_active(BlurNode **blur)
+void EgdBlur2_hide(BlurNode **blur)
 {
     (*blur)->fade.flags &= ~1;
 }

@@ -16,18 +16,18 @@ typedef struct {
 
 extern void EgoVec_visit(VecVisit *);
 
-void EgoAddVec_visit(register VecVisit *s0)
+void EgoAddVec_visit(register VecVisit *visit)
 {
-    EgoVec_visit(s0);
-    if (!(s0->flags & 1)) {
+    EgoVec_visit(visit);
+    if (!(visit->flags & 1)) {
         return;
     }
     {
-        VecNode *p;
+        VecNode *parent;
         int dummy;
 
-        p = s0->node->parent;
-        sceVu0AddVector(p->value, p->value, s0->node->value);
+        parent = visit->node->parent;
+        sceVu0AddVector(parent->value, parent->value, visit->node->value);
         dummy = 0;
     }
 }

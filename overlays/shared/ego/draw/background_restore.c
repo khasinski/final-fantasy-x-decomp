@@ -11,14 +11,14 @@ typedef struct {
 extern void ego_bg_val_detach(void *);
 extern void yiSetFogColor(int *);
 
-void EgoBgVal_restore(register EgoFadeArg *arg)
+void EgoBgVal_restore(register EgoFadeArg *msg)
 {
     float one[4] __attribute__((aligned(16)));
     int amb[4] __attribute__((aligned(16)));
 
-    ego_bg_val_detach(arg->obj);
-    OVL_ONE_FTOI0(one, arg->obj->originalAmbient, amb);
-    yiSetBackColor(arg->obj->originalColor);
+    ego_bg_val_detach(msg->obj);
+    OVL_ONE_FTOI0(one, msg->obj->originalAmbient, amb);
+    yiSetBackColor(msg->obj->originalColor);
     yiSetColorScale(one);
     yiRenderDisable(4);
     yiRenderEnable(1);

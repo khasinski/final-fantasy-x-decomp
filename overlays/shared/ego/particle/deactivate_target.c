@@ -1,4 +1,4 @@
 typedef unsigned char u8;
-void EgoThTgt_clear_active(void **a0) {
-    *(unsigned int *)((u8 *)a0[0] + 108) &= ~1u;
+void EgdBlur2_hide(void **msg) {
+    *(unsigned int *)((u8 *)msg[0] + 108) &= ~1u;
 }

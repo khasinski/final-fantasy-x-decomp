@@ -1,8 +1,8 @@
 /* One function shared by containers 09047, 09125; the includer declares the types and externs. */
-void EgoNode_attach(register EgoAttachArg *arg)
+void EgoNode_attach(register EgoAttachArg *msg)
 {
-    EgoNode *node = arg->node;
-    EgoNode *parent = arg->parent;
+    EgoNode *node = msg->node;
+    EgoNode *parent = msg->parent;
 
     node->mark = 255;
     node->first = node->last = node;

@@ -2,10 +2,10 @@
 
 /* F2 TU rank 118: insert an EgoListItm at the end of a task ring. Compiled with -O0. */
 
-void EgoListTag_push_back(EgoTaskArg *a)
+void EgoListTag_push_back(EgoTaskArg *msg)
 {
-    EgoListItm *ring = &a->task->ring;
-    EgoListItm *link = a->link;
+    EgoListItm *ring = &msg->task->ring;
+    EgoListItm *link = msg->link;
 
     link->prev = ring->prev;
     link->next = ring;

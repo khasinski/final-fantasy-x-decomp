@@ -2,10 +2,10 @@
 
 extern void ego_component_visit_thunk(EgoShortVisit *);
 
-void ego_component_visit(register void *arg0, register u8 arg1) {
-    EgoShortVisit tmp;
+void ego_component_visit(register void *node, register u8 mark) {
+    EgoShortVisit visit;
 
-    tmp.cur = arg0;
-    tmp.mark = arg1;
-    ego_component_visit_thunk(&tmp);
+    visit.cur = node;
+    visit.mark = mark;
+    ego_component_visit_thunk(&visit);
 }

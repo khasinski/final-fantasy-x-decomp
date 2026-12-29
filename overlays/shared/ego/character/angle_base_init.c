@@ -15,9 +15,9 @@ typedef struct {
 
 extern void EgoIVec_init_base(EgoChrAngInitArg *arg);
 
-void EgoChrAng_init_base(register EgoChrAngInitArg *arg)
+void EgoChrAng_init_base(register EgoChrAngInitArg *msg)
 {
-    EgoIVec_init_base(arg);
-    arg->p->yawOffset = 0;
-    arg->p->base.v.x = arg->p->base.v.y = arg->p->base.v.z = 0;
+    EgoIVec_init_base(msg);
+    msg->p->yawOffset = 0;
+    msg->p->base.v.x = msg->p->base.v.y = msg->p->base.v.z = 0;
 }

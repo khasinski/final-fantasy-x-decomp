@@ -3,8 +3,8 @@
 
 extern EgoClass g_ego_dtt_tail_class; /* EgoDttTail */
 
-void EgoDttTail_init(EgoDttTailInit *arg)
+void EgoDttTail_init(EgoDttTailInit *msg)
 {
-    EgoAttachNode(&arg->tail->node, arg->parent, &g_ego_dtt_tail_class);
-    arg->tail->history = arg->history;
+    EgoAttachNode(&msg->tail->node, msg->parent, &g_ego_dtt_tail_class);
+    msg->tail->history = msg->history;
 }

@@ -5,20 +5,20 @@
 
 void EgoNode_attach(EgoSeInit *a);
 
-void EgoSe_start(register EgoSeStart *a)
+void EgoSe_start(register EgoSeStart *msg)
 {
-    a->obj->delay = a->delay;
-    a->obj->flags |= 1;
+    msg->obj->delay = msg->delay;
+    msg->obj->flags |= 1;
 }
 
-void EgoSe_init_base(register EgoSeInit *a)
+void EgoSe_init_base(register EgoSeInit *msg)
 {
-    EgoSe *obj = a->obj;
+    EgoSe *obj = msg->obj;
 
-    EgoNode_attach(a);
-    obj->se = op_oef2_a_get(a->res, OEF2_TABLE_SOUNDS, a->index);
-    obj->frame = a->frame;
-    obj->pos = a->pos;
+    EgoNode_attach(msg);
+    obj->se = op_oef2_a_get(msg->res, OEF2_TABLE_SOUNDS, msg->index);
+    obj->frame = msg->frame;
+    obj->pos = msg->pos;
     obj->pan = 64;
     obj->volumeScale = 256;
     obj->flags = 0;

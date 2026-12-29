@@ -1,6 +1,6 @@
 #include "ring_reserve.inc"
 
-void EgoRing_reserve(EgoReservation *a)
+void EgoRing_reserve(EgoReservation *msg)
 {
-    ReserveRing(a);
+    ReserveRing(msg);
 }

@@ -2,7 +2,7 @@
 
 extern EgoClass g_ego_tbl_class; /* EgoTbl */
 
-void EgoTbl_init(EgoTblInit *a)
+void EgoTbl_init(EgoTblInit *msg)
 {
-    EgoAttachBuffer(a, &g_ego_tbl_class);
+    EgoAttachBuffer(msg, &g_ego_tbl_class);
 }

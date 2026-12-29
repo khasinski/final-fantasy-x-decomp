@@ -61,7 +61,7 @@ extern Chr *MsGetWeaponHandle(int, int);
 extern void EgoAncBld_init_directional(void *);
 extern void EgoChr_get_center_pos(void *);
 extern void EgoNdPart_set_active(void *);
-extern void EgoThTgt_clear_active(void *);
+extern void EgdBlur2_hide(void *);
 extern void EgoOptpos_init(void *);
 extern void EgoMoveVec_init(void *);
 
@@ -94,7 +94,7 @@ static __inline__ void ego_chr_reset_cloth(EgoChr *chr)
 static __inline__ void ego_blur_clear_active(BlurNode *blur)
 {
     BlurNode *m = blur;
-    EgoThTgt_clear_active(&m);
+    EgdBlur2_hide(&m);
 }
 
 /* Sprites that leave `origin` along `velocity`. The library replaces storage, capacity and stride by its own. */

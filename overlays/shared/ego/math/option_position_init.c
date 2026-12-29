@@ -4,11 +4,11 @@
 extern EgoClass g_ego_optpos_class; /* EgoOptpos */
 extern void EgoNode_attach(EgoOptposInit *);
 
-void EgoOptpos_init(EgoOptposInit *a0)
+void EgoOptpos_init(EgoOptposInit *msg)
 {
-    a0->obj->node.klass = &g_ego_optpos_class;
-    EgoNode_attach(a0);
-    a0->obj->pos[3] = 1.0f;
-    a0->obj->chr = a0->chr;
-    a0->obj->optIndex = a0->optIndex;
+    msg->obj->node.klass = &g_ego_optpos_class;
+    EgoNode_attach(msg);
+    msg->obj->pos[3] = 1.0f;
+    msg->obj->chr = msg->chr;
+    msg->obj->optIndex = msg->optIndex;
 }

@@ -1,10 +1,10 @@
 /* Shared P6 -O2 helper: EgoNode append child (hash 2c52c1, 52B). */
 #include "children.h"
 
-void EgoNode_append_child(EgoAppendChildArg *arg)
+void EgoNode_append_child(EgoAppendChildArg *msg)
 {
-    EgoNode *p = arg->parent;
-    EgoNode *n = arg->child;
+    EgoNode *p = msg->parent;
+    EgoNode *n = msg->child;
 
     n->next = p;
     p->count++;

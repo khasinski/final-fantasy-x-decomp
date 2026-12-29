@@ -4,28 +4,28 @@
 
 extern EgoClass g_ego_task_class; /* EgoTask */
 
-void EgoTaskItm_run(EgoTaskMsg *a)
+void EgoTaskItm_run(EgoTaskMsg *msg)
 {
     u32 flags;
     EgoListItm *self;
 
-    flags = a->obj->flags;
+    flags = msg->obj->flags;
     if (flags & 1) {
-        self = &a->obj->link;
+        self = &msg->obj->link;
         self->klass->methods[EGO_LIST_UNLINK].unlink(&self);
-        a->removed = 1;
+        msg->removed = 1;
     } else {
-        a->removed = 0;
+        msg->removed = 0;
     }
 }
 
-void EgoTask_init(EgoTaskInit *a)
+void EgoTask_init(EgoTaskInit *msg)
 {
     EgoListItm *t;
 
-    a->obj->link.klass = &g_ego_task_class;
-    t = &a->obj->link;
+    msg->obj->link.klass = &g_ego_task_class;
+    t = &msg->obj->link;
     t->next = t->prev = t;
-    a->obj->func = a->func;
-    a->obj->context = a->context;
+    msg->obj->func = msg->func;
+    msg->obj->context = msg->context;
 }

@@ -15,11 +15,11 @@ typedef EgoTgts Group;
 #endif
 extern void EgoChr_init(CharacterArg *);
 
-void EgoTgts_init(GroupInit *arg)
+void EgoTgts_init(GroupInit *init)
 {
     CharacterArg msg;
-    Group *group = arg->group;
-    EgoNode *parent = arg->parent;
+    Group *group = init->group;
+    EgoNode *parent = init->parent;
     int i;
 
     group->node.klass = &g_ego_tgts_class;
@@ -44,9 +44,9 @@ void EgoTgts_init(GroupInit *arg)
         parent->last = &group->node;
         parent->count++;
     }
-    group->context = arg->context;
-    group->sourceId = arg->sourceId;
-    group->flags = arg->flags;
+    group->context = init->context;
+    group->sourceId = init->sourceId;
+    group->flags = init->flags;
     /* DEBT(ORDER): Both paths call the same helper. Folding the branch changes scheduling. */
     if (group->flags & 1) {
         group->ids = MsGetTargetList(group->sourceId, &group->count);
@@ -56,7 +56,7 @@ void EgoTgts_init(GroupInit *arg)
     for (i = 0; i < group->count; i++) {
         int id = group->ids[i];
         msg.slot = &group->slots[i];
-        msg.parent = arg->parent;
+        msg.parent = init->parent;
         msg.id = id;
         msg.flags = 0;
         EgoChr_init(&msg);

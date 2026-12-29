@@ -5,10 +5,10 @@ typedef struct {
     Oef2Clut *clut;
 } ChrOvrClut;
 
-void EgoChrOvr_set_blend_params(ChrOvrClut *arg)
+void EgoChrOvr_set_blend_params(ChrOvrClut *msg)
 {
-    Oef2Clut *clut = arg->clut;
-    EgoChrOvr *overlay = arg->overlay;
+    Oef2Clut *clut = msg->clut;
+    EgoChrOvr *overlay = msg->overlay;
 
     overlay->clutAddress = clut->address;
     overlay->clutData = clut->data;

@@ -4,8 +4,8 @@
 extern EgoClass g_ego_obj_class; /* The layout selects the concrete class. */
 extern void ego_obj_init_base(EgoAttachArg *arg);
 
-void ego_obj_init(EgoAttachArg *a)
+void ego_obj_init(EgoAttachArg *msg)
 {
-    a->node->klass = &g_ego_obj_class;
-    ego_obj_init_base(a);
+    msg->node->klass = &g_ego_obj_class;
+    ego_obj_init_base(msg);
 }

@@ -12,15 +12,15 @@ typedef struct {
 extern void EgoVec_visit(EgoChrSclVisitArg *arg);
 extern void MsGetChrScale(s32 idx, float *v);
 
-void EgoChrScl_visit(register EgoChrSclVisitArg *arg)
+void EgoChrScl_visit(register EgoChrSclVisitArg *visit)
 {
-    EgoVec_visit(arg);
-    if ((u8)(arg->flags & 1) == 0) {
+    EgoVec_visit(visit);
+    if ((u8)(visit->flags & 1) == 0) {
         return;
     }
-    MsGetChrScale(arg->p->chrId, &arg->p->base.v.x);
-    arg->p->base.v.x = arg->p->base.v.x * arg->p->factor[0];
-    arg->p->base.v.y = arg->p->base.v.y * arg->p->factor[1];
-    arg->p->base.v.z = arg->p->base.v.z * arg->p->factor[2];
-    arg->p->base.v.w = arg->p->factor[3];
+    MsGetChrScale(visit->p->chrId, &visit->p->base.v.x);
+    visit->p->base.v.x = visit->p->base.v.x * visit->p->factor[0];
+    visit->p->base.v.y = visit->p->base.v.y * visit->p->factor[1];
+    visit->p->base.v.z = visit->p->base.v.z * visit->p->factor[2];
+    visit->p->base.v.w = visit->p->factor[3];
 }

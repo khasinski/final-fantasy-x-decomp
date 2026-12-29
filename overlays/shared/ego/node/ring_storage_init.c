@@ -18,13 +18,13 @@ typedef struct {
     u16 capacity, stride;
 } EgoRingViewInit;
 
-void EgoRing_init(EgoRingViewInit *arg)
+void EgoRing_init(EgoRingViewInit *msg)
 {
-    EgoAttachNode(&arg->obj->node, arg->parent, &g_ego_ring_class);
-    arg->obj->capacity = arg->capacity;
-    arg->obj->storage = arg->storage;
-    arg->obj->stride = arg->stride;
-    arg->obj->readIndex = 0;
-    arg->obj->usedCount = 0;
-    arg->obj->writeIndex = 0;
+    EgoAttachNode(&msg->obj->node, msg->parent, &g_ego_ring_class);
+    msg->obj->capacity = msg->capacity;
+    msg->obj->storage = msg->storage;
+    msg->obj->stride = msg->stride;
+    msg->obj->readIndex = 0;
+    msg->obj->usedCount = 0;
+    msg->obj->writeIndex = 0;
 }

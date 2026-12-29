@@ -16,9 +16,9 @@ typedef struct {
 
 extern void EgoNode_attach(EgoChrPosInit *arg);
 
-void EgoChrPos_init_base(register EgoChrPosInit *arg)
+void EgoChrPos_init_base(register EgoChrPosInit *msg)
 {
-    EgoNode_attach(arg);
-    arg->node->w = 1.0f;
-    arg->node->flags = 0;
+    EgoNode_attach(msg);
+    msg->node->w = 1.0f;
+    msg->node->flags = 0;
 }

@@ -17,10 +17,10 @@ typedef struct {
     u16 capacity, stride;
 } EgoTblViewInit;
 
-void EgoTbl_init(EgoTblViewInit *arg)
+void EgoTbl_init(EgoTblViewInit *msg)
 {
-    EgoAttachNode(&arg->obj->node, arg->parent, &g_ego_tbl_class);
-    arg->obj->capacity = arg->capacity;
-    arg->obj->storage = arg->storage;
-    arg->obj->stride = arg->stride;
+    EgoAttachNode(&msg->obj->node, msg->parent, &g_ego_tbl_class);
+    msg->obj->capacity = msg->capacity;
+    msg->obj->storage = msg->storage;
+    msg->obj->stride = msg->stride;
 }

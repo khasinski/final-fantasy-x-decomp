@@ -10,35 +10,35 @@ extern int MsEffectCameraGet(int, int, int);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsCameraResetMove(s32, int);
 
-void EgoCam_start_depth_ramp(CameraRange *a)
+void EgoCam_start_depth_ramp(CameraRange *msg)
 {
-    EgoCam *cam = a->object;
-    if (a->mode < 2) {
+    EgoCam *cam = msg->object;
+    if (msg->mode < 2) {
         float cur = cam->depth;
         float end;
         cam->rampLeft.w = 1.0f;
-        cam->rampRate.w = a->rate;
-        end = a->distance;
+        cam->rampRate.w = msg->rate;
+        end = msg->distance;
         cam->rampEnd.w = end;
         cam->rampDelta.w = cur - end;
-        cam->depthMode = a->mode;
+        cam->depthMode = msg->mode;
     }
 }
 
-void EgoCam_set_flag(CameraFlag *a)
+void EgoCam_set_flag(CameraFlag *msg)
 {
-    EgoCam *cam = a->object;
-    if (a->set != 0) {
-        cam->flags |= (1 << a->shift);
+    EgoCam *cam = msg->object;
+    if (msg->set != 0) {
+        cam->flags |= (1 << msg->shift);
     } else {
-        cam->flags &= ~(1 << a->shift);
+        cam->flags &= ~(1 << msg->shift);
     }
 }
 
-int EgoCam_init(CameraInit *a)
+int EgoCam_init(CameraInit *msg)
 {
-    EgoCam *n = a->object;
-    EgoNode *p = a->parent;
+    EgoCam *n = msg->object;
+    EgoNode *p = msg->parent;
     EgoFloat4 *v;
     float f;
 
@@ -56,7 +56,7 @@ int EgoCam_init(CameraInit *a)
     n->depthMode = 0;
     n->id = MsEffectCameraGet(1, 0, 7);
     n->originalDepth = MsCameraGetScrDpt();
-    f = a->distance;
+    f = msg->distance;
     n->rampLeft.w = 0.0f;
     n->rampEnd.w = n->depth = f;
     MsBattleSpecialCameraPause(1);

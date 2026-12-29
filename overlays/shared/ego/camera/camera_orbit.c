@@ -2,37 +2,37 @@
 #include "cam_type.h"
 #include "shared/battle/resident_api.h"
 
-void EgoCam_start_orbit(CameraAngularAxes *a0)
+void EgoCam_start_orbit(CameraAngularAxes *msg)
 {
-    float tmp[4];
-    EgoCam *obj = a0->object;
+    float offset[4];
+    EgoCam *camera = msg->object;
     s32 i;
 
-    switch (a0->mode) {
+    switch (msg->mode) {
     case 0:
-        obj->baseRoll = obj->roll;
+        camera->baseRoll = camera->roll;
         for (i = 0; i < 3; i++) {
-            obj->angleRate[i] = a0->rates[i];
-            obj->angles[i] = a0->angles[i];
-            if (a0->angles[i] < 0) {
-                obj->angles[i] = -obj->angles[i];
-                obj->angleLeft[i] = -1.0f;
+            camera->angleRate[i] = msg->rates[i];
+            camera->angles[i] = msg->angles[i];
+            if (msg->angles[i] < 0) {
+                camera->angles[i] = -camera->angles[i];
+                camera->angleLeft[i] = -1.0f;
             } else {
-                obj->angleLeft[i] = 1.0f;
+                camera->angleLeft[i] = 1.0f;
             }
         }
         break;
     case 1:
-        obj->baseRoll = obj->roll;
+        camera->baseRoll = camera->roll;
         for (i = 0; i < 3; i++) {
-            obj->angleRate[i] = a0->rates[i];
-            obj->angles[i] = a0->angles[i];
-            if (a0->angles[i] < 0) {
-                obj->angles[i] = -obj->angles[i];
-                obj->angleRate[i] = -obj->angleRate[i];
-                obj->angleLeft[i] = -1.0f;
+            camera->angleRate[i] = msg->rates[i];
+            camera->angles[i] = msg->angles[i];
+            if (msg->angles[i] < 0) {
+                camera->angles[i] = -camera->angles[i];
+                camera->angleRate[i] = -camera->angleRate[i];
+                camera->angleLeft[i] = -1.0f;
             } else {
-                obj->angleLeft[i] = 1.0f;
+                camera->angleLeft[i] = 1.0f;
             }
         }
         break;
@@ -40,20 +40,20 @@ void EgoCam_start_orbit(CameraAngularAxes *a0)
         return;
     }
 
-    obj->flags |= 9;
-    obj->angleMode = a0->mode;
-    sceVu0SubVector(tmp, &obj->eye, &obj->target);
-    obj->distance.x = tmp[0];
-    obj->distance.y = tmp[1];
-    obj->distance.z = tmp[2];
+    camera->flags |= 9;
+    camera->angleMode = msg->mode;
+    sceVu0SubVector(offset, &camera->eye, &camera->target);
+    camera->distance.x = offset[0];
+    camera->distance.y = offset[1];
+    camera->distance.z = offset[2];
 }
 
-void EgoCam_set_roll(CameraAngle *a0)
+void EgoCam_set_roll(CameraAngle *msg)
 {
-    EgoCam *obj = a0->object;
-    float ang = (float)a0->angle * 3.1415927f * (1.0f / 32768.0f);
-    obj->baseRoll = ang;
-    obj->roll = ang;
-    obj->angles[2] = a0->angle;
-    obj->angleLeft[2] = 0.0f;
+    EgoCam *camera = msg->object;
+    float roll = (float)msg->angle * 3.1415927f * (1.0f / 32768.0f);
+    camera->baseRoll = roll;
+    camera->roll = roll;
+    camera->angles[2] = msg->angle;
+    camera->angleLeft[2] = 0.0f;
 }

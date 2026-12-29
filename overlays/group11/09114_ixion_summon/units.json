@@ -3887,7 +3887,7 @@
       "EgoThCst_detach": "0x01B11C78",
       "EgoThTgt_init": "0x01B11CE0",
       "EgoMoveVec_init": "0x01B11F30",
-      "EgoThTgt_clear_active": "0x01B121B0",
+      "EgdBlur2_hide": "0x01B121B0",
       "EgdBlur2_init": "0x01B121D0",
       "EgdBlur2_free": "0x01B12258",
       "EgdBlur2_detach": "0x01B12828",

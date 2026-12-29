@@ -4,10 +4,10 @@
 
 extern EgoClass g_ego_itm_class; /* EgoListItm or EgoTaskItm, depending on placement. */
 
-void ego_itm_init(EgoListItm **a)
+void ego_itm_init(EgoListItm **item)
 {
-    EgoListItm *link = *a;
+    EgoListItm *link = *item;
 
     link->next = link->prev = link;
-    (*a)->klass = &g_ego_itm_class;
+    (*item)->klass = &g_ego_itm_class;
 }

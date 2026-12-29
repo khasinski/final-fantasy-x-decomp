@@ -20,22 +20,22 @@ static inline void EgoVisitShortNode(EgoNode *node, EgoShortVisit *visit)
 
 /* The visit method traverses the children from last to first. Save the previous
  * sibling before invoking a callback that may detach the current node. */
-static inline void EgoVisitShortChildren(EgoShortVisit *m)
+static inline void EgoVisitShortChildren(EgoShortVisit *visit)
 {
-    EgoNode *root = m->cur;
+    EgoNode *root = visit->cur;
 
-    if (root->mark == m->mark) {
-        m->done = 0;
+    if (root->mark == visit->mark) {
+        visit->done = 0;
     } else {
         EgoNode *cur = root->last;
         while (cur != root) {
-            m->cur = cur;
+            visit->cur = cur;
             cur = cur->prev;
-            EgoVisitShortNode(m->cur, m);
+            EgoVisitShortNode(visit->cur, visit);
         }
-        m->cur = root;
-        root->mark = m->mark;
-        m->done = 1;
+        visit->cur = root;
+        root->mark = visit->mark;
+        visit->done = 1;
     }
 }
 

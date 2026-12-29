@@ -1,13 +1,13 @@
 #include "ffx/rc_vu0.h"
 #include "shared/color/color_and_scalar_fade.h"
 
-void ego_color_scalar_fade_start(ColorAndScalarFade *arg)
+void ego_color_scalar_fade_start(ColorAndScalarFade *msg)
 {
-    ColorAndScalarTarget *target = arg->object;
+    ColorAndScalarTarget *target = msg->object;
 
-    target->channels.colorRate = arg->colorRate;
-    target->channels.scalarRate = arg->scalarRate;
-    if (arg->mode != 0) {
+    target->channels.colorRate = msg->colorRate;
+    target->channels.scalarRate = msg->scalarRate;
+    if (msg->mode != 0) {
         target->channels.flags |= 2;
     } else {
         float *colorDelta = target->channels.colorDelta;

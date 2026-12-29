@@ -10,11 +10,11 @@ typedef struct {
 
 extern EgoClass g_ego_th_line_class; /* EgoThLine */
 
-void EgoThLine_init(ThLineInit *arg)
+void EgoThLine_init(ThLineInit *msg)
 {
-    EgoLinkChild(&arg->tracker->node, arg->parent);
-    arg->tracker->node.klass = &g_ego_th_line_class;
-    arg->tracker->particle = arg->particle;
-    arg->tracker->position[3] = 1.0f;
-    arg->tracker->flags = 0;
+    EgoLinkChild(&msg->tracker->node, msg->parent);
+    msg->tracker->node.klass = &g_ego_th_line_class;
+    msg->tracker->particle = msg->particle;
+    msg->tracker->position[3] = 1.0f;
+    msg->tracker->flags = 0;
 }

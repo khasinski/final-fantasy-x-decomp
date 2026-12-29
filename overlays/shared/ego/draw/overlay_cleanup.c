@@ -2,10 +2,10 @@
 #include "shared/battle/resident_api.h"
 
 
-int EgoChrOvr_cleanup(EgoChrOvr **a)
+int EgoChrOvr_cleanup(EgoChrOvr **msg)
 {
-    void *s0 = (void *)(*a)->chr->chr;
+    void *chr = (void *)(*msg)->chr->chr;
 
-    Ch_TextureSetImageBase(s0, -1, -1);
-    return Ch_TextureSetClutBase(s0, -1, -1);
+    Ch_TextureSetImageBase(chr, -1, -1);
+    return Ch_TextureSetClutBase(chr, -1, -1);
 }

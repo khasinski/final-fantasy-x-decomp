@@ -9,7 +9,7 @@ static inline EgoThCst *add_bp(EgoThCst *node, EgoFloat4 *position, EgoFloat4 *d
     return node;
 }
 
-void EgoThCst_add_bp(EgoThCstAddBp *arg)
+void EgoThCst_add_bp(EgoThCstAddBp *msg)
 {
-    add_bp(arg->node, arg->position, arg->direction);
+    add_bp(msg->node, msg->position, msg->direction);
 }

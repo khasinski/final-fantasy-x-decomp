@@ -8,29 +8,29 @@
 
 extern EgoClass g_ego_chrs_class; /* EgoChrs */
 
-void EgoChrs_init(EgoChrsInit *a0)
+void EgoChrs_init(EgoChrsInit *msg)
 {
-    EgoChrs *s = a0->group;
+    EgoChrs *group = msg->group;
     u8 *list;
     int i;
 
-    EgoAttachNode(&s->node, a0->parent, &g_ego_chrs_class);
-    s->casterId = a0->casterId;
-    s->listMode = a0->listMode;
-    list = MsGetBattleList(a0->listMode, &s->count);
-    for (i = 0; i < s->count; i++) {
-        ego_chr_init(&s->chrs[i], a0->parent, list[i], 0);
+    EgoAttachNode(&group->node, msg->parent, &g_ego_chrs_class);
+    group->casterId = msg->casterId;
+    group->listMode = msg->listMode;
+    list = MsGetBattleList(msg->listMode, &group->count);
+    for (i = 0; i < group->count; i++) {
+        ego_chr_init(&group->chrs[i], msg->parent, list[i], 0);
     }
 }
 
-void EgoChrs_cleanup(EgoChrs **a0)
+void EgoChrs_cleanup(EgoChrs **msg)
 {
-    EgoChrs *s = *a0;
-    EgoChr *it = s->chrs;
+    EgoChrs *group = *msg;
+    EgoChr *chr = group->chrs;
     int i;
 
-    for (i = 0; i < s->count; i++, it++) {
-        ego_chr_detach(it);
-        ego_chr_restore(it);
+    for (i = 0; i < group->count; i++, chr++) {
+        ego_chr_detach(chr);
+        ego_chr_restore(chr);
     }
 }

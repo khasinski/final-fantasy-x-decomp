@@ -17,15 +17,15 @@ extern EgoClass g_ego_node_class; /* EgoNode */
 void EgoBs2_reset_count(EgoCounterArg *a);
 void EgoNode_attach(EgoAttachArg *arg);
 
-void EgoBs2_reset_count_thunk(EgoCounterArg *a)
+void EgoBs2_reset_count_thunk(EgoCounterArg *msg)
 {
-    EgoBs2_reset_count(a);
+    EgoBs2_reset_count(msg);
     return;
 }
 
-void EgoBs2_init(EgoAttachArg *a)
+void EgoBs2_init(EgoAttachArg *msg)
 {
-    a->node->klass = &g_ego_bs2_class;
+    msg->node->klass = &g_ego_bs2_class;
 }
 
 void EgoBs2_free(void *a)
@@ -36,13 +36,13 @@ void func_01B035A8(void)
 {
 }
 
-void EgoBs2_reset_count(register EgoCounterArg *a)
+void EgoBs2_reset_count(register EgoCounterArg *msg)
 {
-    a->obj->count = 0;
+    msg->obj->count = 0;
 }
 
-void EgoNode_init(EgoAttachArg *a)
+void EgoNode_init(EgoAttachArg *msg)
 {
-    a->node->klass = &g_ego_node_class;
-    EgoNode_attach(a);
+    msg->node->klass = &g_ego_node_class;
+    EgoNode_attach(msg);
 }

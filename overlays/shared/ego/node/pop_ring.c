@@ -1,6 +1,6 @@
 #include "ring_consume.h"
 
-void EgoRing_pop(EgoConsume *arg)
+void EgoRing_pop(EgoConsume *msg)
 {
-    ConsumeRingSegments(arg);
+    ConsumeRingSegments(msg);
 }

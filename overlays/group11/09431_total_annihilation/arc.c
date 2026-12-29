@@ -1,6 +1,6 @@
 #include "scene.h"
 
-extern void EgoThCst_get_flag_800(void *);
+extern void EgoThCst_path_ended(void *);
 
 void total_annihilation_arc_task(EgoTaskCall *call)
 {
@@ -16,7 +16,7 @@ loop:
 
     case 0x10:
         query.path = &arc->path;
-        EgoThCst_get_flag_800(&query);
+        EgoThCst_path_ended(&query);
         if (query.arrived) {
             arc->state = 0x50;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */

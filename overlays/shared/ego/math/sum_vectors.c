@@ -10,24 +10,24 @@ typedef struct {
 
 extern void EgoVec_visit(EgoSumVecVisit *);
 
-void EgoSumVec_visit(register EgoSumVecVisit *s0)
+void EgoSumVec_visit(register EgoSumVecVisit *visit)
 {
-    EgoVec_visit(s0);
-    if (!(s0->done & 1)) {
+    EgoVec_visit(visit);
+    if (!(visit->done & 1)) {
         return;
     }
     {
-        EgoSumVec *n;
-        EgoIter m;
+        EgoSumVec *sum;
+        EgoIter child;
 
-        n = s0->node;
-        m.mark = s0->mark;
-        m.cur = &n->a->node;
-        m.cur->klass->methods[EGO_NODE_VISIT].visit(&m);
+        sum = visit->node;
+        child.mark = visit->mark;
+        child.cur = &sum->a->node;
+        child.cur->klass->methods[EGO_NODE_VISIT].visit(&child);
 
-        m.cur = &n->b->node;
-        m.cur->klass->methods[EGO_NODE_VISIT].visit(&m);
+        child.cur = &sum->b->node;
+        child.cur->klass->methods[EGO_NODE_VISIT].visit(&child);
 
-        sceVu0AddVector(&n->base.v, &n->a->v, &n->b->v);
+        sceVu0AddVector(&sum->base.v, &sum->a->v, &sum->b->v);
     }
 }

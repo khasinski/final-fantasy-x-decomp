@@ -72,23 +72,23 @@ static inline void EgoAttachNode(EgoNode *n, EgoNode *p, EgoClass *klass)
     EgoLinkChild(n, p);
 }
 
-static inline void EgoAttachBuffer(EgoTblInit *a, EgoClass *klass)
+static inline void EgoAttachBuffer(EgoTblInit *msg, EgoClass *klass)
 {
-    EgoAttachNode(&a->obj->node, a->parent, klass);
-    a->obj->capacity = a->capacity;
-    a->obj->storage = a->storage;
-    a->obj->stride = a->stride;
+    EgoAttachNode(&msg->obj->node, msg->parent, klass);
+    msg->obj->capacity = msg->capacity;
+    msg->obj->storage = msg->storage;
+    msg->obj->stride = msg->stride;
 }
 
-static inline void EgoAttachRing(EgoRingInit *a, EgoClass *klass)
+static inline void EgoAttachRing(EgoRingInit *msg, EgoClass *klass)
 {
-    EgoAttachNode(&a->obj->node, a->parent, klass);
-    a->obj->capacity = a->capacity;
-    a->obj->storage = a->storage;
-    a->obj->stride = a->stride;
-    a->obj->readIndex = 0;
-    a->obj->usedCount = 0;
-    a->obj->writeIndex = 0;
+    EgoAttachNode(&msg->obj->node, msg->parent, klass);
+    msg->obj->capacity = msg->capacity;
+    msg->obj->storage = msg->storage;
+    msg->obj->stride = msg->stride;
+    msg->obj->readIndex = 0;
+    msg->obj->usedCount = 0;
+    msg->obj->writeIndex = 0;
 }
 
 #endif

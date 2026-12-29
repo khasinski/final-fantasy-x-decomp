@@ -3,13 +3,13 @@
 #include "shared/light/model_light_fade.h"
 #include "shared/draw/vu0_overlay.h"
 
-void EgoBgVal_start_fade(LightFadeSetup *arg)
+void EgoBgVal_start_fade(LightFadeSetup *msg)
 {
-    ModelLight *obj = arg->object;
+    ModelLight *obj = msg->object;
 
-    obj->rate = arg->rate;
+    obj->rate = msg->rate;
     obj->progress = 0.0f;
-    if (arg->mode != 0) {
+    if (msg->mode != 0) {
         obj->flags |= 1;
     } else {
         obj->flags &= ~1;

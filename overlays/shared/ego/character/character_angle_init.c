@@ -18,10 +18,10 @@ typedef struct {
 extern EgoClass g_ego_chr_ang_class; /* EgoChrAng */
 extern void EgoChrAng_init_base(EgoChrAngInit *arg);
 
-void EgoChrAng_init(EgoChrAngInit *arg)
+void EgoChrAng_init(EgoChrAngInit *msg)
 {
-    EgoChrAng_init_base(arg);
-    arg->node->klass = &g_ego_chr_ang_class;
-    arg->node->pitch = 0;
-    *arg->node->rollAndW = 0;
+    EgoChrAng_init_base(msg);
+    msg->node->klass = &g_ego_chr_ang_class;
+    msg->node->pitch = 0;
+    *msg->node->rollAndW = 0;
 }

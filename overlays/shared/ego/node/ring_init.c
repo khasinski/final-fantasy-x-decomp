@@ -2,7 +2,7 @@
 
 extern EgoClass g_ego_ring_class; /* EgoRing */
 
-void EgoRing_init(EgoRingInit *a)
+void EgoRing_init(EgoRingInit *msg)
 {
-    EgoAttachRing(a, &g_ego_ring_class);
+    EgoAttachRing(msg, &g_ego_ring_class);
 }

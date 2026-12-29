@@ -5,36 +5,36 @@
 
 extern void MsScreenOffset(float, float);
 
-void EgoShake_visit(EgoShortVisit *a0)
+void EgoShake_visit(EgoShortVisit *visit)
 {
     void *m0;
     void *m1;
-    EgoNode *node = a0->cur;
+    EgoNode *node = visit->cur;
 
-    if (node->mark == a0->mark) {
-        a0->done = 0;
+    if (node->mark == visit->mark) {
+        visit->done = 0;
     } else {
-        EgoNode *c = node->last;
-        while (c != node) {
-            a0->cur = c;
-            c = c->prev;
-            EgoVisitShortNode(a0->cur, a0);
+        EgoNode *child = node->last;
+        while (child != node) {
+            visit->cur = child;
+            child = child->prev;
+            EgoVisitShortNode(visit->cur, visit);
         }
-        a0->cur = node;
-        node->mark = a0->mark;
-        a0->done = 1;
+        visit->cur = node;
+        node->mark = visit->mark;
+        visit->done = 1;
     }
 
-    if (a0->done & 1) {
-        node = a0->cur;
+    if (visit->done & 1) {
+        node = visit->cur;
         if (((EgoShake *)node)->flags & 1) {
             EgoShake *shake = (EgoShake *)node;
             if (shake->frames-- != 0.0f) {
                 float r = frnd() - 0.99f;
-                int s1 = 1 - (MsRnd() & 2);
-                float x = (shake->x + shake->xRange * r) * (float)s1;
-                int s2i = 1 - (MsRnd() & 2);
-                float y = (shake->y + shake->yRange * r) * (float)s2i;
+                int signX = 1 - (MsRnd() & 2);
+                float x = (shake->x + shake->xRange * r) * (float)signX;
+                int signY = 1 - (MsRnd() & 2);
+                float y = (shake->y + shake->yRange * r) * (float)signY;
                 MsScreenOffset(x, y);
             } else {
                 shake->flags &= ~1;

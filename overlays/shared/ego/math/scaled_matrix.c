@@ -60,13 +60,13 @@ static __inline__ void mov_mat_set_components(EgoMovMat *mat, EgoNode *position,
     mat->parent = parent;
 }
 
-void EgoMovMat_init_scaled(EgoMovMatInit *arg)
+void EgoMovMat_init_scaled(EgoMovMatInit *msg)
 {
-    EgoMovMat *mat = arg->mat;
+    EgoMovMat *mat = msg->mat;
 
-    EgoAttachNode(&mat->node, arg->ringParent, &g_ego_mov_mat_class);
-    mov_mat_set_components(mat, &g_root_pos.node, arg->rotation, arg->scale, arg->parent);
-    mat->character = arg->character;
+    EgoAttachNode(&mat->node, msg->ringParent, &g_ego_mov_mat_class);
+    mov_mat_set_components(mat, &g_root_pos.node, msg->rotation, msg->scale, msg->parent);
+    mat->character = msg->character;
     mat->scaleFactor = mat->newScaleFactor = mat->unused1B0 = 1.0f;
     mat->worldMatrix[1].x = 0.0f;
     mat->worldMatrix[1].y = 1.0f;

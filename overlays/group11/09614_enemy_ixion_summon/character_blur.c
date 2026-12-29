@@ -68,12 +68,12 @@ extern void EgoChr_get_center_pos(void *);
 extern void EgoChr_set_gravity(void *);
 extern void EgoFlash_start_fade(void *);
 extern void EgoNdPart_set_active(void *);
-extern void EgoThTgt_clear_active(void *);
+extern void EgdBlur2_hide(void *);
 
 static __inline__ void ego_blur_clear_active(BlurNode *blur)
 {
     BlurNode *m = blur;
-    EgoThTgt_clear_active(&m);
+    EgdBlur2_hide(&m);
 }
 
 /* Sprites that leave `origin` along `velocity`. The library replaces storage, capacity and stride by its own. */

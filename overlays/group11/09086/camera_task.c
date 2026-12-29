@@ -8,14 +8,14 @@ extern struct Oef2Hdr *g_model_se_oef2;
 extern EgoIVec g_anima_rot;
 extern EgoSe g_anima_reveal_se;
 
-extern void EgoThTgt_clear_active(void *);
+extern void EgdBlur2_hide(void *);
 
 extern void MsCameraSetRoll(s32, float);
 extern void MsScreenOffset(float, float);
 
-static __inline__ void call_EgoThTgt_clear_active(BlurNode *obj) {
+static __inline__ void call_EgdBlur2_hide(BlurNode *obj) {
     BlurNode *m = obj;
-    EgoThTgt_clear_active(&m);
+    EgdBlur2_hide(&m);
 }
 
 void anima_summon_event_camera_task(EgoTaskCall *call) {
@@ -274,7 +274,7 @@ void anima_summon_event_camera_task(EgoTaskCall *call) {
             g_bg_light.color[0] = 1.0f;
             ego_bg_val_start_fade_with_threshold(&g_bg_light, 0, 0.08f, 1.0f);
 
-            call_EgoThTgt_clear_active(&g_screen_blur);
+            call_EgdBlur2_hide(&g_screen_blur);
             ego_blur_detach(&g_screen_blur);
 
             {

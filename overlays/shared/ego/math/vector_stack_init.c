@@ -11,14 +11,14 @@ typedef struct {
     EgoNode *src;        /* 0x10 */
 } EgoVecStkInit;
 
-void EgoVecStk_init(EgoVecStkInit *a)
+void EgoVecStk_init(EgoVecStkInit *msg)
 {
-    EgoAttachNode(&a->obj->ring.node, a->parent, &g_ego_vec_stk_class);
-    a->obj->ring.capacity = a->cap;
-    a->obj->source = a->src;
-    a->obj->ring.storage = a->buf;
-    a->obj->ring.stride = a->stride;
-    a->obj->ring.usedCount = 0;
-    a->obj->ring.writeIndex = 0;
-    a->obj->ring.readIndex = 0;
+    EgoAttachNode(&msg->obj->ring.node, msg->parent, &g_ego_vec_stk_class);
+    msg->obj->ring.capacity = msg->cap;
+    msg->obj->source = msg->src;
+    msg->obj->ring.storage = msg->buf;
+    msg->obj->ring.stride = msg->stride;
+    msg->obj->ring.usedCount = 0;
+    msg->obj->ring.writeIndex = 0;
+    msg->obj->ring.readIndex = 0;
 }

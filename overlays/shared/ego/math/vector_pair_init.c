@@ -16,9 +16,9 @@ typedef struct {
 
 extern void EgoNode_attach(EgoVectorPairInit *);
 
-void ego_obj_init_base(register EgoVectorPairInit *s0)
+void ego_obj_init_base(register EgoVectorPairInit *msg)
 {
-    EgoNode_attach(s0);
-    s0->obj->first = s0->first;
-    s0->obj->second = s0->second;
+    EgoNode_attach(msg);
+    msg->obj->first = msg->first;
+    msg->obj->second = msg->second;
 }

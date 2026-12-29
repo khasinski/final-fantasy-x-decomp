@@ -62,44 +62,44 @@ static inline void update_base(EgoIter *ctx)
 
 void EgoCamMat_visit(EgoIter *ctx)
 {
-    float v0[4];
-    float v10[4];
+    float target[4];
+    float eye[4];
 
     update_base(ctx);
 
     if (ctx->done & 1) {
         EgoIter sub20;
         EgoIter sub30;
-        EgoCamMat *n = (EgoCamMat *)ctx->cur;
+        EgoCamMat *camera = (EgoCamMat *)ctx->cur;
 
         sub20.mark = ctx->mark;
-        sub20.cur = &n->targetOffset->node;
+        sub20.cur = &camera->targetOffset->node;
         sub20.cur->klass->methods[EGO_NODE_VISIT].visit(&sub20);
-        sub20.cur = &n->eyeOffset->node;
+        sub20.cur = &camera->eyeOffset->node;
         sub20.cur->klass->methods[EGO_NODE_VISIT].visit(&sub20);
 
         sub30.mark = ctx->mark;
-        sub30.cur = &n->target->node;
+        sub30.cur = &camera->target->node;
         sub30.cur->klass->methods[EGO_NODE_VISIT].visit(&sub30);
-        sub30.cur = &n->eye->node;
+        sub30.cur = &camera->eye->node;
         sub30.cur->klass->methods[EGO_NODE_VISIT].visit(&sub30);
 
-        sceVu0ApplyMatrix(v10, n->eye->worldMatrix, &n->eyeOffset->v);
-        MsCameraSetRect(n->id, 1, v10);
+        sceVu0ApplyMatrix(eye, camera->eye->worldMatrix, &camera->eyeOffset->v);
+        MsCameraSetRect(camera->id, 1, eye);
 
-        if (n->flags & 1) {
-            v0[0] = 0.0f;
-            v0[1] = 0.0f;
-            v0[2] = n->distance;
-            v0[3] = 1.0f;
-            sceVu0ApplyMatrix(v0, n->base.worldMatrix, v0);
-            sceVu0AddVector(v0, v10, v0);
+        if (camera->flags & 1) {
+            target[0] = 0.0f;
+            target[1] = 0.0f;
+            target[2] = camera->distance;
+            target[3] = 1.0f;
+            sceVu0ApplyMatrix(target, camera->base.worldMatrix, target);
+            sceVu0AddVector(target, eye, target);
         } else {
-            sceVu0ApplyMatrix(v0, n->target->worldMatrix, &n->targetOffset->v);
+            sceVu0ApplyMatrix(target, camera->target->worldMatrix, &camera->targetOffset->v);
         }
-        sceVu0SubVector(v0, v0, &n->point);
-        sceVu0ScaleVector(v0, v0, n->damp);
-        sceVu0AddVector(&n->point, &n->point, v0);
-        MsCameraSetRect(n->id, 0, &n->point);
+        sceVu0SubVector(target, target, &camera->point);
+        sceVu0ScaleVector(target, target, camera->damp);
+        sceVu0AddVector(&camera->point, &camera->point, target);
+        MsCameraSetRect(camera->id, 0, &camera->point);
     }
 }

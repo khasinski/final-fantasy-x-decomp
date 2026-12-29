@@ -4,21 +4,21 @@
 
 extern int g_update_paused;
 
-void EgoTaskTag_push_back(EgoTaskArg *a)
+void EgoTaskTag_push_back(EgoTaskArg *msg)
 {
-    EgoListItm *ring = &a->task->ring;
-    EgoListItm *link = a->link;
+    EgoListItm *ring = &msg->task->ring;
+    EgoListItm *link = msg->link;
 
     link->prev = ring->prev;
     link->next = ring;
     ring->prev->next = link;
     ring->prev = link;
-    a->task->flags &= ~1;
+    msg->task->flags &= ~1;
 }
 
-void EgoTaskTag_run_tasks(EgoTaskTag **a)
+void EgoTaskTag_run_tasks(EgoTaskTag **msg)
 {
-    EgoTaskTag *task = *a;
+    EgoTaskTag *task = *msg;
     EgoListItm *ring = &task->ring;
     EgoListItm *n = ring->prev;
     EgoTaskMsg m;

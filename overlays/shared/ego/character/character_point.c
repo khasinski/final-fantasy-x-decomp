@@ -2,11 +2,11 @@
 
 extern void EgoChr_get_point_thunk(void *);
 
-void ego_chr_get_point(register void *a0, register void *a1)
+void ego_chr_get_point(register void *chr, register void *out)
 {
     void *msg[2];
 
-    msg[0] = a0;
-    msg[1] = a1;
+    msg[0] = chr;
+    msg[1] = out;
     EgoChr_get_point_thunk(msg);
 }

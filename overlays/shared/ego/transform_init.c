@@ -7,8 +7,8 @@ extern EgoClass g_ego_vec_class; /* EgoVec in 09047. Other placements select oth
 
 void ego_obj_init_base(TransformNodeInit *a);
 
-void ego_obj_init_class_last(TransformNodeInit *a)
+void ego_obj_init_class_last(TransformNodeInit *msg)
 {
-    ego_obj_init_base(a);
-    ((EgoNode *)a->object)->klass = &g_ego_vec_class;
+    ego_obj_init_base(msg);
+    ((EgoNode *)msg->object)->klass = &g_ego_vec_class;
 }

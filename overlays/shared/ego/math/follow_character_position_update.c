@@ -13,19 +13,19 @@ typedef struct {
 extern void EgoVec_visit(EgoChrPosVisitArg *arg);
 extern void MsGetChrCenterPos(s32 idx, float *v);
 
-void EgoChrPos_visit(register EgoChrPosVisitArg *arg)
+void EgoChrPos_visit(register EgoChrPosVisitArg *visit)
 {
     EgoChrPos *d;
 
-    EgoVec_visit(arg);
-    if ((u8)(arg->flags & 1) == 0) {
+    EgoVec_visit(visit);
+    if ((u8)(visit->flags & 1) == 0) {
         return;
     }
-    d = arg->p;
+    d = visit->p;
     if ((u8)(d->flags & EGO_CHR_POS_CENTER) != 0) {
         MsGetChrCenterPos(d->chrId, &d->base.v.x);
     } else {
         MsGetChrPos(d->chrId, &d->base.v.x);
     }
-    arg->p->base.v.w = 1.0f;
+    visit->p->base.v.w = 1.0f;
 }

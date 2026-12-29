@@ -10,9 +10,9 @@ void EgoRing_visit_children(EgoShortVisit *visit)
     EgoVisitShortChildren(visit);
 }
 
-void EgoRing_append_child(EgoAppendChildArg *arg)
+void EgoRing_append_child(EgoAppendChildArg *msg)
 {
-    EgoAppendChild(arg);
+    EgoAppendChild(msg);
 }
 
 void EgoRing_detach(EgoNode **node)
@@ -28,15 +28,15 @@ typedef struct {
     u16 capacity, stride;
 } TrailRingInit;
 
-void EgoRing_init(TrailRingInit *arg)
+void EgoRing_init(TrailRingInit *msg)
 {
-    EgoAttachNode(&arg->obj->node, arg->parent, &g_ego_ring_class);
-    arg->obj->max = arg->capacity;
-    arg->obj->buf = arg->storage;
-    arg->obj->stride = arg->stride;
-    arg->obj->tail = 0;
-    arg->obj->count = 0;
-    arg->obj->head = 0;
+    EgoAttachNode(&msg->obj->node, msg->parent, &g_ego_ring_class);
+    msg->obj->max = msg->capacity;
+    msg->obj->buf = msg->storage;
+    msg->obj->stride = msg->stride;
+    msg->obj->tail = 0;
+    msg->obj->count = 0;
+    msg->obj->head = 0;
 }
 
 void EgoRing_free(void) {

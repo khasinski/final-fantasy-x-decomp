@@ -5,26 +5,26 @@
 void EgoRing_reserve_full_wrap(EgoReservation *);
 void sceVu0CopyVector(void *, void *);
 
-void EgoVecStk_consume(EgoConsume *arg)
+void EgoVecStk_consume(EgoConsume *msg)
 {
-    ConsumeRingSegments(arg);
+    ConsumeRingSegments(msg);
 }
 
 void EgoVecStk_free(void)
 {
 }
 
-void EgoVecStk_visit(EgoShortVisit *m)
+void EgoVecStk_visit(EgoShortVisit *visit)
 {
-    EgoVisitShortChildren(m);
-    if (m->done & 1) {
-        EgoSourceRing *o = (EgoSourceRing *)m->cur;
+    EgoVisitShortChildren(visit);
+    if (visit->done & 1) {
+        EgoSourceRing *o = (EgoSourceRing *)visit->cur;
         EgoReservation arg;
         EgoShortVisit sub;
         EgoNode *src;
 
         src = o->source;
-        sub.mark = m->mark;
+        sub.mark = visit->mark;
         sub.cur = src;
         EgoVisitShortNode(src, &sub);
         arg.ring = &o->ring;

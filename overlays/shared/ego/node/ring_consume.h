@@ -30,10 +30,10 @@ static inline u32 EgoRingSpanBytes(u32 count, u32 stride)
     return count * stride;
 }
 
-static inline void ConsumeRingSegments(EgoConsume *arg)
+static inline void ConsumeRingSegments(EgoConsume *msg)
 {
-    EgoRingOffsets *p = arg->ring;
-    s32 cnt = arg->count;
+    EgoRingOffsets *p = msg->ring;
+    s32 cnt = msg->count;
 
     if (cnt < p->lengths[0]) {
         p->lengths[0] -= cnt;

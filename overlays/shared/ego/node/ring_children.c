@@ -6,9 +6,9 @@ void EgoRing_visit_children(EgoShortVisit *visit)
     EgoVisitShortChildren(visit);
 }
 
-void EgoRing_append_child(EgoAppendChildArg *arg)
+void EgoRing_append_child(EgoAppendChildArg *msg)
 {
-    EgoAppendChild(arg);
+    EgoAppendChild(msg);
 }
 
 void EgoRing_detach(EgoNode **node)
