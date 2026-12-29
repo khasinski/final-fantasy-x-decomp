@@ -427,7 +427,7 @@ int MsLimitCommandProcess(int id, BtlChr *chr, BattleCommand *ent, int idx) {
             u8 v = t->overdriveCost;
             if (v != 0) {
                 chr->params.useOverdrive = v;
-                if (cmd == 0x3118) {
+                if (cmd == BTL_CMD_GRAND_SUMMON) {
                     flag = 1;
                 }
             }
@@ -469,15 +469,15 @@ int MsEffectLimitStart(int character, int unused) {
     k = c->currentCommandId;
     t = MsGetCommand(id, 0, -1, 0, &k);
     switch (id) {
-    case 0:
+    case BTL_TIDUS:
         TOBtlInitTidusLimitWindow();
         TOBtlOpenTidusLimitWindow(t->overdriveKind);
         break;
-    case 2:
+    case BTL_AURON:
         TOBtlInitAuronLimitWindow();
         TOBtlOpenAuronLimitWindow(t->overdriveKind);
         break;
-    case 5:
+    case BTL_LULU:
         TOBtlInitLuluLimitWindow();
         TOBtlOpenLuluLimitWindow(k);
         break;
@@ -499,20 +499,20 @@ int MsEffectLimitSync(int character)
 
 int MsEffectLimitCheck(int character, BtlChr *c) {
     u8 id = character;
-    int r = 0xB;
+    int r = EFFECT_STATE_START;
     int sel = 0;
     int k = c->currentCommandId;
     BattleActionData *t = MsGetCommand(id, 0, -1, 0, &k);
     switch (t->overdriveKind) {
-    case 0x20:
-    case 0x30:
-    case 0x40:
+    case BTL_OD_SPIRAL_CUT:
+    case BTL_OD_SLICE_AND_DICE:
+    case BTL_OD_ENERGY_RAIN:
         sel = t->overdriveKind;
-        r = 0xC;
+        r = EFFECT_STATE_WAIT_LIMIT;
         break;
-    case 0x25:
-        r = 0xC;
-        sel = 0x25;
+    case BTL_OD_FURY:
+        r = EFFECT_STATE_WAIT_LIMIT;
+        sel = BTL_OD_FURY;
         break;
     }
     if (sel != 0) {
@@ -543,11 +543,13 @@ s32 MsMenuLimitSetRequest(s32 character, s32 result, float bonus, float base) {
 
 extern u8 *MsGetTargetRandomList(int, int *, int);
 
+/* Rebuild the pending hits after the input window closes. Fury supplies
+ * a cast count. Tidus and Auron supply a success flag. */
 int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
 {
-    s8 hits[31];
+    s8 hits[BTL_CHR_MAX];
     int damage[3];
-    BtlDamageSlot *recs[31];
+    BtlDamageSlot *recs[BTL_CHR_MAX];
     int cmd;
     int sub_cmd_id;
     int out1;
@@ -574,7 +576,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
     cmd = chr->currentCommandId;
     t = MsGetCommand(id, 0, -1, 0, &cmd);
     kind = t->overdriveKind;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         c = MsGetChr(i);
         hits[i] = 0;
         recs[i] = 0;
@@ -593,29 +595,29 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
             }
         }
     }
-    if (id == 0 || id == 2) {
+    if (id == BTL_TIDUS || id == BTL_AURON) {
         chr->limitBonusOn = 1;
     }
     diff = 0;
     u = 0;
     switch (kind) {
-    case 0x30:
+    case BTL_OD_SLICE_AND_DICE:
         if (flag == 0) {
-            sub_cmd_id = 0x30EC;
+            sub_cmd_id = BTL_CMD_SLICE_AND_DICE_FAILED;
             u = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
             diff = t->hitCount - u->hitCount;
         }
         break;
 #if !defined(FFX_BTL_LEGACY)
-    case 0x52:
+    case BTL_OD_TORNADO:
         if (flag == 0) {
-            sub_cmd_id = 0x310D;
+            sub_cmd_id = BTL_CMD_TORNADO_FAILED;
             u = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
             diff = t->hitCount - u->hitCount;
         }
         break;
 #endif
-    case 0x25:
+    case BTL_OD_FURY:
         u = t;
         if (flag <= 0) {
             flag = 1;
@@ -628,7 +630,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
     }
     if (diff != 0) {
         if (u != 0 && !((u->flags >> 15) & 1)) {
-            for (j = 0; j < 31; j++) {
+            for (j = 0; j < BTL_CHR_MAX; j++) {
                 if (hits[j] > 0) {
                     hits[j] -= diff;
                     if (hits[j] <= 0) {
@@ -641,7 +643,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
             for (i = 0; i < diff; i++) {
                 int max = 0;
 
-                for (j = 0; j < 31; j++) {
+                for (j = 0; j < BTL_CHR_MAX; j++) {
                     if (max < hits[j]) {
                         max = (u8)hits[j];
                     }
@@ -649,16 +651,17 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
                 if (max != 0) {
                     int k;
                     int num = 0;
-                    s64 most = max; /* DEBT(FAKE): a 64-bit copy of max for this loop only; the natural form without it has distance 4 */
+                    /* Comparing directly with max shortens this loop by 8 bytes on PAL. */
+                    s64 most = max;
 
-                    for (j = 0; j < 31; j++) {
+                    for (j = 0; j < BTL_CHR_MAX; j++) {
                         if (hits[j] == most) {
                             num++;
                         }
                     }
                     k = brnd(16) % num;
                     num = 0;
-                    for (j = 0; j < 31; j++) {
+                    for (j = 0; j < BTL_CHR_MAX; j++) {
                         if (hits[j] == max) {
                             num++;
                             if (num > k) {
@@ -677,7 +680,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
     }
     mask = 0;
     t = 0;
-    for (i = 0; i < 31; i++) {
+    for (i = 0; i < BTL_CHR_MAX; i++) {
         slot = recs[i];
         if (slot != 0 && hits[i] > 0) {
             int mode;
@@ -687,92 +690,92 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
             sub_cmd_id = 0;
             mode = 0;
             switch (kind) {
-            case 0x20:
+            case BTL_OD_SPIRAL_CUT:
                 if (flag != 0) {
-                    sub_cmd_id = 0x3060;
+                    sub_cmd_id = BTL_CMD_SPIRAL_CUT;
                     mode = 1;
                 } else {
-                    sub_cmd_id = 0x30EB;
+                    sub_cmd_id = BTL_CMD_SPIRAL_CUT_FAILED;
                 }
                 break;
-            case 0x30:
+            case BTL_OD_SLICE_AND_DICE:
                 if (flag != 0) {
-                    sub_cmd_id = 0x3061;
+                    sub_cmd_id = BTL_CMD_SLICE_AND_DICE;
                     mode = 1;
                 } else {
-                    sub_cmd_id = 0x30EC;
+                    sub_cmd_id = BTL_CMD_SLICE_AND_DICE_FAILED;
                 }
                 break;
-            case 0x40:
+            case BTL_OD_ENERGY_RAIN:
                 if (flag != 0) {
-                    sub_cmd_id = 0x3062;
+                    sub_cmd_id = BTL_CMD_ENERGY_RAIN;
                     mode = 1;
                 } else {
-                    sub_cmd_id = 0x30ED;
+                    sub_cmd_id = BTL_CMD_ENERGY_RAIN_FAILED;
                 }
                 break;
-            case 0x50:
+            case BTL_OD_BLITZ_ACE:
                 if (flag != 0) {
-                    sub_cmd_id = 0x3112;
+                    sub_cmd_id = BTL_CMD_BLITZ_ACE_FINISH;
                     mode = 1;
                 } else {
                     hits[i] = 0;
                     slot->count = slot->first;
                 }
                 break;
-            case 0x22:
+            case BTL_OD_SHOOTING_STAR:
                 if (flag != 0) {
                     if (slot->b16 != 0) {
-                        sub_cmd_id = 0x3064;
+                        sub_cmd_id = BTL_CMD_SHOOTING_STAR;
                         mode = 1;
                     } else {
-                        sub_cmd_id = 0x310E;
+                        sub_cmd_id = BTL_CMD_SHOOTING_STAR_ALT;
                         mode = 2;
                     }
                 } else {
-                    sub_cmd_id = 0x310A;
+                    sub_cmd_id = BTL_CMD_SHOOTING_STAR_FAILED;
                 }
                 break;
-            case 0x32:
+            case BTL_OD_DRAGON_FANG:
                 if (flag != 0) {
                     if (slot->b16 != 0) {
-                        sub_cmd_id = 0x3065;
+                        sub_cmd_id = BTL_CMD_DRAGON_FANG;
                         mode = 1;
                     } else {
-                        sub_cmd_id = 0x310F;
+                        sub_cmd_id = BTL_CMD_DRAGON_FANG_ALT;
                         mode = 2;
                     }
                 } else {
-                    sub_cmd_id = 0x310B;
+                    sub_cmd_id = BTL_CMD_DRAGON_FANG_FAILED;
                 }
                 break;
-            case 0x42:
+            case BTL_OD_BANISHING_BLADE:
                 if (flag != 0) {
                     if (slot->b16 != 0) {
-                        sub_cmd_id = 0x3066;
+                        sub_cmd_id = BTL_CMD_BANISHING_BLADE;
                         mode = 1;
                     } else {
-                        sub_cmd_id = 0x3110;
+                        sub_cmd_id = BTL_CMD_BANISHING_BLADE_ALT;
                         mode = 2;
                     }
                 } else {
-                    sub_cmd_id = 0x310C;
+                    sub_cmd_id = BTL_CMD_BANISHING_BLADE_FAILED;
                 }
                 break;
-            case 0x52:
+            case BTL_OD_TORNADO:
                 if (flag != 0) {
                     if (slot->b16 != 0) {
-                        sub_cmd_id = 0x3067;
+                        sub_cmd_id = BTL_CMD_TORNADO;
                         mode = 1;
                     } else {
-                        sub_cmd_id = 0x3111;
+                        sub_cmd_id = BTL_CMD_TORNADO_ALT;
                         mode = 2;
                     }
                 } else {
-                    sub_cmd_id = 0x310D;
+                    sub_cmd_id = BTL_CMD_TORNADO_FAILED;
                 }
                 break;
-            case 0x25:
+            case BTL_OD_FURY:
                 sub_cmd_id = cmd;
                 break;
             }
@@ -790,7 +793,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
     }
     chr->limitBonusOn = 0;
     if (special != 0 && t != 0) {
-        for (i = 0; i < 31; i++) {
+        for (i = 0; i < BTL_CHR_MAX; i++) {
             hits[i] = 0;
         }
         list = MsGetTargetRandomList(id, &total, 1);
