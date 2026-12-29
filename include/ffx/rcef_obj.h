@@ -3,6 +3,12 @@
 
 #include "ffx/types.h"
 
+/* RCEF initializes both model and character requests with the same GS state. */
+enum {
+    RCEF_MODEL_FLAGS = MODEL_REQ_PATH3 | MODEL_REQ_MODEL_ZBUF | MODEL_REQ_CULL_BACK,
+    RCEF_ALPHA_SOURCE_OVER = 0x44 /* ALPHA_1 low byte, (Cs - Cd) * As + Cd */
+};
+
 /* W3Task.flags (rcefTaskProc, rcefTaskCtrlProc) */
 enum {
     RCEF_TASK_ACTIVE = 1,       /* set by rcefTaskInit, never tested */
