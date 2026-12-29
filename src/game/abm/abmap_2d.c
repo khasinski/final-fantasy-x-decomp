@@ -575,12 +575,12 @@ void abmap_draw_value_right(int value, int x, int y, int clut)
 
 int abmap_check_getpanel(int ch, int i)
 {
-    return lpamng->nodes[i].flags & (1 << ch);
+    return lpamng->nodes[i].activatedBy & (1 << ch);
 }
 
 int abmap_check_getpanel_other(int skip, int i)
 {
-    int bits = lpamng->nodes[i].flags;
+    int bits = lpamng->nodes[i].activatedBy;
     int j;
 
     for (j = 0; j < 7; j++) {
@@ -610,7 +610,7 @@ void abmap_get_panel(int player, int nodeIndex)
 
 void abmap_lost_panel(int ch, int i)
 {
-    lpamng->nodes[i].flags &= ~(1 << ch);
+    lpamng->nodes[i].activatedBy &= ~(1 << ch);
 }
 
 void abmap_set_chr_pos(int player, int nodeIndex)
@@ -757,7 +757,7 @@ int AbmapItemAddNodeEffect(AbmNode *e, AbmSphereRequest *req)
 
     if (req->sphere->special != 0) {
         req->result |= abmap_special_sphere_select_check(req->sphere->special, e - lpamng->nodes, p, req->player);
-    } else if ((e->flags & req->playerBit) == 0) {
+    } else if ((e->activatedBy & req->playerBit) == 0) {
         u16 flags = p->flags;
         u16 nodeMask = req->sphere->nodeMask;
         if ((flags & 0x8000) == 0) {

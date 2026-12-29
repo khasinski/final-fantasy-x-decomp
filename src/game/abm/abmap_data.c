@@ -1243,7 +1243,7 @@ void LoadSaveAbmap(void)
             } else {
                 e->parameterId = sn->content;
             }
-            e->flags = sn->activatedBy;
+            e->activatedBy = sn->activatedBy;
         }
     }
     for (j = 0; j < lpamng->linkCount; j++) {
@@ -1269,7 +1269,7 @@ void AbmapStoreSave(void)
         AbmNode *e = &lpamng->nodes[i];
         SaveSphereNode *sn = &save->nodes[i];
         sn->content = e->parameterId;
-        sn->activatedBy = e->flags;
+        sn->activatedBy = e->activatedBy;
     }
     for (i = 0; i < lpamng->linkCount; i++) {
         AbmLink *e = &lpamng->links[i];

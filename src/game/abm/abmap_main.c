@@ -391,7 +391,7 @@ void AbmapGetNodePanel(int ch, int idx)
         abmap_start_effect_part(&g_AbmapPppMng, 4, e->x, e->y, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
     }
 #endif
-    e->flags |= 1 << ch;
+    e->activatedBy |= 1 << ch;
     abmap_store_save_and_para();
     AbmapMarkCommandMenusLocked();
     AbmapShowNodeMessage(ch, idx);

@@ -866,7 +866,7 @@ void AbmapDrawNodesEamap(void)
 
             if (ent->parameterId != none && vis[ent->cell] != 0) {
                 u8 *mat;
-                OpShapePacket *a0;
+                OpShapePacket *shape;
 
                 MMI_ZERO_MAT4(modelMatrix);
                 modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = 1.0f;
@@ -875,18 +875,18 @@ void AbmapDrawNodesEamap(void)
                 /* view = lpamng matrix (0x113D0) * model */
                 VU0_ABM_MUL_MATRIX_SRC_FIRST(viewMatrix, mat, modelMatrix);
                 e = &tbl[ent->parameterId];
-                if (ent->flags & mask) {
+                if (ent->activatedBy & mask) {
                     shapeWork.draw.color = 0x80606060;
-                    a0 = e->active;
+                    shape = e->active;
                 } else {
                     shapeWork.draw.color = 0x80252424;
-                    a0 = e->inactive;
+                    shape = e->inactive;
                 }
-                op_shape_draw(a0, &shapeWork.draw);
+                op_shape_draw(shape, &shapeWork.draw);
                 if (flag && (ent->selectionFlags & 2)) {
-                    a0 = e->highlight;
+                    shape = e->highlight;
                     shapeWork.draw.color = col;
-                    op_shape_draw(a0, &shapeWork.draw);
+                    op_shape_draw(shape, &shapeWork.draw);
                 }
             }
             ent++;
@@ -1018,7 +1018,7 @@ void AbmapDrawNodeHalos(void)
                     int j;
                     u_long128 bright;
 
-                    mask = rec->flags & lpamng->joinedMask;
+                    mask = rec->activatedBy & lpamng->joinedMask;
                     offs = obj->offsets;
                     if (mask != 0) {
                         int k = k60;

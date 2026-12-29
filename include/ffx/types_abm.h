@@ -164,7 +164,7 @@ typedef struct AbmNode {
     u16 cell;
     AbmLink *links[ABM_MAX_LINKS];
     u8 pad20;
-    u8 flags;
+    u8 activatedBy;
     u8 selectionFlags;
     u8 pad23;
     u16 quarterCost;          /* 0xFFFF until reached by the movement search */
