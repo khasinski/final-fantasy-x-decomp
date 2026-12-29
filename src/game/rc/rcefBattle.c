@@ -859,147 +859,149 @@ void rcefResetChrBaseMatrix(s32 id) {
 extern void rcefVecToField(float *v);
 extern void rcMat4fSetScale001(float *m);
 
-void rcefCalcChrRotMatrix(int id, void *dst, float *in)
+void rcefCalcChrRotMatrix(int id, void *dst, float *rotation)
 {
-    float a[4];
-    float b[4];
-    float m[16];
+    float angles[4];
+    float position[4];
+    Matrix4 scale;
 
-    VU0_COPY_VEC_VF31(a, in);
-    rcefVecToField(a);
-    MsGetChrPos(id, b);
-    rcMat4fSetScale001(m);
-    op_rt_m_yxz(dst, m, a, b);
+    VU0_COPY_VEC_VF31(angles, rotation);
+    rcefVecToField(angles);
+    MsGetChrPos(id, position);
+    rcMat4fSetScale001(scale.flat);
+    op_rt_m_yxz(dst, &scale, angles, position);
 }
 
 extern void rcMat4fSetScale0001(float *m);
 
-void rcefCalcChrElemRotMatrix(int id, int elem, float *dst, float *in)
+/* Translate the element's pivot to the origin for the rotation, then
+ * restore its offset before placing the character in the battle. */
+void rcefCalcChrElemRotMatrix(int id, int elem, float *dst, float *rotation)
 {
-    float v0[4];
-    float v1[4];
-    float m0[16];
-    float m1[16];
-    float m2[16];
-    float m3[16];
+    float angles[4];
+    float origin[4];
+    Matrix4 rotate;
+    Matrix4 pivot;
+    Matrix4 position;
+    Matrix4 base;
     Chr *c;
-    float k;
-    int ki;
-    float *q;
-    float *p;
+    float scale;
+    int scaleBits;
+    float *offset;
+    float *translation;
 
     c = rcefGetChrHandle(id);
-    sceVu0UnitMatrix(m3);
-    VU0_COPY_VEC_VF31(v0, in);
-    rcefVecToField(v0);
-    v1[0] = v1[1] = v1[2] = v1[3] = 0.0f;
-    op_rt_m_yxz(m0, m3, v0, v1);
-    sceVu0UnitMatrix(m1);
-    Ch_ElemGetBaseMatrix(c, elem, m3);
-    k = -0.001f;
-    q = m1 + 12;
-    p = 12 + m3;
-    RC_VEC3_SCALE_F(q, p, k, ki);
-    sceVu0UnitMatrix(m2);
-    MsGetChrPos(id, m2 + 12);
+    sceVu0UnitMatrix(&base);
+    VU0_COPY_VEC_VF31(angles, rotation);
+    rcefVecToField(angles);
+    origin[0] = origin[1] = origin[2] = origin[3] = 0.0f;
+    op_rt_m_yxz(&rotate, &base, angles, origin);
+    sceVu0UnitMatrix(&pivot);
+    Ch_ElemGetBaseMatrix(c, elem, base.flat);
+    scale = -0.001f;
+    offset = pivot.m[3];
+    translation = base.m[3];
+    RC_VEC3_SCALE_F(offset, translation, scale, scaleBits);
+    sceVu0UnitMatrix(&position);
+    MsGetChrPos(id, position.m[3]);
     rcMat4fSetScale0001(dst);
-    sceVu0MulMatrix(dst, m1, dst);
-    sceVu0MulMatrix(dst, m0, dst);
-    m1[12] = -m1[12];
-    m1[13] = -m1[13];
-    m1[14] = -m1[14];
-    sceVu0MulMatrix(dst, m1, dst);
-    sceVu0MulMatrix(dst, m2, dst);
+    sceVu0MulMatrix(dst, &pivot, dst);
+    sceVu0MulMatrix(dst, &rotate, dst);
+    pivot.rows[3].x = -pivot.rows[3].x;
+    pivot.rows[3].y = -pivot.rows[3].y;
+    pivot.rows[3].z = -pivot.rows[3].z;
+    sceVu0MulMatrix(dst, &pivot, dst);
+    sceVu0MulMatrix(dst, &position, dst);
 }
 
-void rcefCalcChrElemRotBaseMatrix(int id, int elem, float *dst, float *in)
+void rcefCalcChrElemRotBaseMatrix(int id, int elem, float *dst, float *rotation)
 {
-    float v0[4];
-    float v1[4];
-    float m0[16];
-    float m1[16];
-    float m3[16];
+    float angles[4];
+    float origin[4];
+    Matrix4 rotate;
+    Matrix4 pivot;
+    Matrix4 base;
     Chr *c = rcefGetChrHandle(id);
-    float k;
-    int ki;
-    float *q;
-    float *p;
+    float scale;
+    int scaleBits;
+    float *offset;
+    float *translation;
 
-    sceVu0UnitMatrix(m3);
-    VU0_COPY_VEC_VF31(v0, in);
-    rcefVecToField(v0);
-    v1[0] = v1[1] = v1[2] = v1[3] = 0.0f;
-    op_rt_m_yxz(m0, m3, v0, v1);
-    sceVu0UnitMatrix(m1);
-    Ch_ElemGetBaseMatrix(c, elem, m3);
-    k = -0.001f;
-    q = m1 + 12;
-    p = 12 + m3;
-    RC_VEC3_SCALE_F(q, p, k, ki);
+    sceVu0UnitMatrix(&base);
+    VU0_COPY_VEC_VF31(angles, rotation);
+    rcefVecToField(angles);
+    origin[0] = origin[1] = origin[2] = origin[3] = 0.0f;
+    op_rt_m_yxz(&rotate, &base, angles, origin);
+    sceVu0UnitMatrix(&pivot);
+    Ch_ElemGetBaseMatrix(c, elem, base.flat);
+    scale = -0.001f;
+    offset = pivot.m[3];
+    translation = base.m[3];
+    RC_VEC3_SCALE_F(offset, translation, scale, scaleBits);
     rcMat4fSetScale0001(dst);
-    sceVu0MulMatrix(dst, m1, dst);
-    sceVu0MulMatrix(dst, m0, dst);
+    sceVu0MulMatrix(dst, &pivot, dst);
+    sceVu0MulMatrix(dst, &rotate, dst);
 }
 
-void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float ang)
+void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *rotation, float yaw)
 {
-    float v0[4];
-    float v1[4];
-    float v2[4];
-    float m0[16];
-    float m1[16];
-    float m2[16];
-    float m3[16];
-    float m4[16];
+    float angles[4];
+    float pivotDelta[4];
+    float origin[4];
+    Matrix4 rotate;
+    Matrix4 heading;
+    Matrix4 pivot;
+    Matrix4 position;
+    Matrix4 base;
     Chr *c;
-    float k;
-    int ki;
-    float *q;
-    float *p;
+    float scale;
+    int scaleBits;
+    float *offset;
+    float *translation;
 
     c = rcefGetChrHandle(id);
-    sceVu0UnitMatrix(m4);
-    VU0_COPY_VEC_VF31(v0, in);
-    rcefVecToField(v0);
-    v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
-    op_rt_m_yxz(m0, m4, v0, v2);
-    v0[0] = v0[2] = v0[3] = 0.0f;
-    v0[1] = ang;
-    rcefVecToField(v0);
-    op_rt_m_yxz(m1, m4, v0, v2);
-    sceVu0UnitMatrix(m2);
-    Ch_ElemGetBaseMatrix(c, elem, m4);
-    k = -0.01f;
-    q = m2 + 12;
-    p = 12 + m4;
-    RC_VEC3_SCALE_F(q, p, k, ki);
-    sceVu0ApplyMatrix(v1, m1, q);
-    VU0_SUB_XYZ_VF31_INPLACE(v1, q);
-    sceVu0UnitMatrix(m3);
-    MsGetChrPos(id, m3 + 12);
-    VU0_SUB_XYZ_VF31_INPLACE(m3 + 12, v1);
+    sceVu0UnitMatrix(&base);
+    VU0_COPY_VEC_VF31(angles, rotation);
+    rcefVecToField(angles);
+    origin[0] = origin[1] = origin[2] = origin[3] = 0.0f;
+    op_rt_m_yxz(&rotate, &base, angles, origin);
+    angles[0] = angles[2] = angles[3] = 0.0f;
+    angles[1] = yaw;
+    rcefVecToField(angles);
+    op_rt_m_yxz(&heading, &base, angles, origin);
+    sceVu0UnitMatrix(&pivot);
+    Ch_ElemGetBaseMatrix(c, elem, base.flat);
+    scale = -0.01f;
+    offset = pivot.m[3];
+    translation = base.m[3];
+    RC_VEC3_SCALE_F(offset, translation, scale, scaleBits);
+    sceVu0ApplyMatrix(pivotDelta, &heading, offset);
+    VU0_SUB_XYZ_VF31_INPLACE(pivotDelta, offset);
+    sceVu0UnitMatrix(&position);
+    MsGetChrPos(id, position.m[3]);
+    VU0_SUB_XYZ_VF31_INPLACE(position.m[3], pivotDelta);
     rcMat4fSetScale001(dst);
-    sceVu0MulMatrix(dst, m2, dst);
-    sceVu0MulMatrix(dst, m0, dst);
-    m2[12] = -m2[12];
-    m2[13] = -m2[13];
-    m2[14] = -m2[14];
-    sceVu0MulMatrix(dst, m2, dst);
-    sceVu0MulMatrix(dst, m3, dst);
+    sceVu0MulMatrix(dst, &pivot, dst);
+    sceVu0MulMatrix(dst, &rotate, dst);
+    pivot.rows[3].x = -pivot.rows[3].x;
+    pivot.rows[3].y = -pivot.rows[3].y;
+    pivot.rows[3].z = -pivot.rows[3].z;
+    sceVu0MulMatrix(dst, &pivot, dst);
+    sceVu0MulMatrix(dst, &position, dst);
 }
 
 void rcefGetChrElemOff(int id, int element, float *out)
 {
-    float m0[16];
-    float m1[16];
+    Matrix4 anchor;
+    Matrix4 reference;
     Chr *c;
     int i;
 
     c = rcefGetChrHandle(id);
     i = rcefGetChrElemNo(id, 0);
-    Ch_ElemGetMatrix(c, element, m0);
-    Ch_ElemGetMatrix(c, i, m1);
-    RC_VEC3_SUB_SRC_FIRST(out, m0 + 12, m1 + 12);
+    Ch_ElemGetMatrix(c, element, anchor.flat);
+    Ch_ElemGetMatrix(c, i, reference.flat);
+    RC_VEC3_SUB_SRC_FIRST(out, anchor.m[3], reference.m[3]);
     RC_VEC3_SCALE(out, out, 10.0f);
 }
 
@@ -1009,27 +1011,27 @@ void rcefGetChrElemOffOpt(s32 id, s32 optPos, float *out) {
 
 void rcefGetChrFrontVec(int id, Vec4 *out)
 {
-    float m[16];
+    Matrix4 matrix;
 
-    rcefGetChrMatrixOpt(id, 0, m);
-    VU0_COPY_VEC_VF31(out, m + 8);
+    rcefGetChrMatrixOpt(id, 0, matrix.flat);
+    VU0_COPY_VEC_VF31(out, matrix.m[2]);
     rcVec3fNormalize(out);
 }
 
 void rcefCalcRotMatrix(float *m, float *rot)
 {
-    float v0[4];
-    float v1[4];
-    float k;
-    int ki;
-    float *p;
+    float origin[4];
+    float angles[4];
+    float scale;
+    int scaleBits;
+    float *converted;
 
     sceVu0UnitMatrix(m);
-    v0[0] = v0[1] = v0[2] = v0[3] = 0.0f;
-    p = v1;
-    k = 651.89862060546875f;
-    RC_VEC3_SCALE_F(p, rot, k, ki);
-    op_rt_m_yxz(m, m, p, v0);
+    origin[0] = origin[1] = origin[2] = origin[3] = 0.0f;
+    converted = angles;
+    scale = RC_ANGLE_PER_RADIAN;
+    RC_VEC3_SCALE_F(converted, rot, scale, scaleBits);
+    op_rt_m_yxz(m, m, converted, origin);
 }
 
 void rcefPlaySe(s32 id) {
