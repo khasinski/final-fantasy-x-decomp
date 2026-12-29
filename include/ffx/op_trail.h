@@ -40,6 +40,21 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *packet, u32 startCo
 /* Scratchpad allocations grow from both ends of 0x70000000..0x70004000.
  * Entry zero holds the initial cursor. Each allocation pushes one address. */
 enum { OP_SCRATCH_DEPTH = 32 };
+
+/* Fixed scratchpad slots inspected after a failed allocation or a bad OT link.
+ * The dump lives in the same 16 KiB as the normal allocator. */
+enum {
+    OP_SPR_BASE = 0x70000000,
+    OP_SPR_END = OP_SPR_BASE + 0x4000
+};
+typedef struct OpScratchDump {
+    OpChain10 *previous;
+    u8 pad04[16 - sizeof(OpChain10 *)];
+    OpChain10 *packet;
+    u8 pad14[0x50 - sizeof(OpChain10 *)];
+    s32 size;
+} OpScratchDump;
+#define OP_SPR_DUMP ((OpScratchDump *)(OP_SPR_BASE + 0x3F80))
 typedef union OpScratchStack {
     uptr address[OP_SCRATCH_DEPTH];
     u8 *cursor[OP_SCRATCH_DEPTH];
@@ -220,6 +235,8 @@ typedef union {
         } distance;
     } point;
 } OpFifoPoint;
+
+enum { OP_FIFO_TRACK_DISTANCE = 0x8000 };
 
 typedef struct OpPointFifo {
     u16 type, flags, capacity, head, count, parameter;

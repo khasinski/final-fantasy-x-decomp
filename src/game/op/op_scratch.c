@@ -5,6 +5,8 @@
  * drawing a spline on the screen. */
 #include "common.h"
 #include "ffx/op_debug.h"
+#include "ffx/gs_prim.h"
+#include "ffx/gs_env.h"
 #include "ffx/menu_to_ext.h" /* SCE_GIF_SET_TAG */
 #include "ffx/assert_funcs.h"
 #include "ffx/dma_channel.h"
@@ -29,6 +31,12 @@ typedef struct SplineMark {
     Qword corner1;
 } SplineMark;
 
+typedef struct SplinePacket {
+    OpDmaTag dma;
+    GifPacketTag gif;
+    SplineMark marks[0];
+} SplinePacket;
+
 #define SPLINE_STEPS 50
 
 /* Draws a spline for debugging: SPLINE_STEPS small marks that move along it with the frame counter, and a large mark at
@@ -36,7 +44,7 @@ typedef struct SplineMark {
 void op_spline_draw_path3(float *points, float *table, int pointCount, void *matrix, u8 *packet)
 {
     float position[4];
-    u8 *head = packet;
+    SplinePacket *head = (SplinePacket *)packet;
     SplineMark *mark;
     float phase;
     int pulse;
@@ -44,9 +52,13 @@ void op_spline_draw_path3(float *points, float *table, int pointCount, void *mat
     int steps = SPLINE_STEPS;
     float *point;
 
-    *(u64 *)(packet + 0x10) = (u64)((pointCount + steps) | 0x8000) | SCE_GIF_SET_TAG(0, 0, 1, 6, 0, 3); /* EOP, sprites */
-    *(u64 *)(packet + 0x18) = 0x441; /* RGBAQ, XYZF2, XYZF2 */
-    mark = (SplineMark *)(packet + 0x20);
+    /* Form EOP in the loop count before widening. The two doubleword
+     * stores precede the frame counter load on EE. */
+    u64 *tag = &head->gif.tag;
+    u64 *regs = &head->gif.registers;
+    *tag = SCE_GIF_SET_TAG((pointCount + steps) | GIF_TAG_EOP, 0, 1, GS_PRIM_SPRITE, 0, 3);
+    *regs = GIF_REGS3(GIF_REG_RGBAQ, GIF_REG_XYZF2, GIF_REG_XYZF2);
+    mark = head->marks;
     phase = (float)(g_OpFrameCounter & 0xF);
     phase = phase * (1.0f / 16.0f) / SPLINE_STEPS;
     pulse = g_OpFrameCounter & 0x1F;
@@ -99,7 +111,7 @@ void op_spline_draw_path3(float *points, float *table, int pointCount, void *mat
     i = (u8 *)mark - packet;
     i = i / 16 - 1; /* quadwords behind the DMA tag */
     MMI_SQ_ZERO(0x0, head);
-    *(u32 *)packet = i + DMA_TAG_END(0);
+    head->dma.tag = i + DMA_TAG_END(0);
     FlushCache(0);
     EE_PROTO(void (*)(int, int), sceGsSyncPath)(0, 0);
     sceDmaSend(g_OpDmaGif, packet);
@@ -114,7 +126,7 @@ void op_view_screen_set(void)
 
 int op_gif_dma_wait(void)
 {
-    if (GIF_CHCR & 0x100) { /* STR: the transfer runs */
+    if (GIF_CHCR & DMA_CHCR_STR) {
         op_gif_dma_wait();
     }
     NO_RESULT;
@@ -134,8 +146,8 @@ void func_002B37B8(void) {
 
 void ops_init_spr(void)
 {
-    g_OpScratchStack.address[0] = 0x70000000;
-    g_OpSprTailStack.address[0] = 0x70004000;
+    g_OpScratchStack.address[0] = OP_SPR_BASE;
+    g_OpSprTailStack.address[0] = OP_SPR_END;
     g_OpScratchStackIdx = 0;
     g_OpSprTailTop = 0;
 }
@@ -172,7 +184,8 @@ void op_pad_set(int pad, int unused_arg, u16 buttons)
     }
 }
 
-void func_002EA328(int) __attribute__((noreturn));
+/* libgcc exit, a reserved builtin in the name map. */
+void func_002EA328(int status) __attribute__((noreturn));
 
 /* Takes size bytes from the lower end of the scratchpad. The blocks form a stack: op_spr_free needs the same size. */
 void *op_spr_alloc(s32 size) {
@@ -189,7 +202,7 @@ void *op_spr_alloc(s32 size) {
             return (void *)address;
         }
     }
-    *(s32 *)0x70003FE0 = size; /* for the crash dump */
+    OP_SPR_DUMP->size = size;
     MIPS_STORE_RA_SPR(0x3FF0);
     OpDebugPrintf(g_OpSprAllocErrMsg);
     func_002EA328(1);
@@ -226,7 +239,7 @@ void op_spr_free(s32 size) {
             return;
         }
     }
-    *(s32 *)0x70003FE0 = size; /* for the crash dump */
+    OP_SPR_DUMP->size = size;
     MIPS_STORE_RA_SPR(0x3FF0);
     OpDebugPrintf(g_OpSprFreeErrMsg);
     func_002EA328(1);
@@ -426,7 +439,7 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
             fifo->count = count + 1;
         }
     }
-    if (fifo->flags & 0x8000) {
+    if (fifo->flags & OP_FIFO_TRACK_DISTANCE) {
         /* Store in every point its distance along the trail, from the newest to the oldest. */
         u32 capacity;
         u32 index;
@@ -434,8 +447,10 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
         int length;
         int i;
         int hasOlder;
-        register u32 offset __asm__("$9"); /* DEBT(REG): offset in $9 holds the byte displacement of a point in the ring. */
-        register OpFifoPoint *newest __asm__("$2"); /* DEBT(REG): address of the newest point in $2. */
+        /* DEBT(REG): without t1 and t3 the point base moves out of t2.
+         * Keep v0 for the store of the initial distance in the delay slot. */
+        register u32 offset __asm__("$9");
+        register OpFifoPoint *newest __asm__("$2");
 
         OP_FIFO_LENGTH_BEGIN();
         capacity = fifo->capacity;
@@ -452,8 +467,9 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
             for (; i < length; i++) {
                 u32 currentSlot = index % capacity;
                 u32 previousIndex = (u16)(index - 1);
-                register u32 previousSlot __asm__("$5") = previousIndex % capacity; /* DEBT(REG): previousSlot in $5 holds the slot index selecting a point in the circular buffer. */
-                register u32 previousOffset __asm__("$11"); /* DEBT(REG): previousOffset in $11 holds the byte displacement of a point in the ring. */
+                /* DEBT(REG): freeing a1 swaps the head and capacity registers. */
+                register u32 previousSlot __asm__("$5") = previousIndex % capacity;
+                register u32 previousOffset __asm__("$11");
 
                 offset = currentSlot * sizeof(OpFifoPoint);
                 __asm__("" : : "r"(currentSlot)); /* DEBT(ORDER): Keep currentSlot live here before the update of currentOffset. */
@@ -507,7 +523,7 @@ void op_num(const char *fmt, ...)
 {
 #if defined(FFX_MSG_EARLY) && !defined(FFX_TARGET_SEP28)
 #if VU0_ASM
-    register u8 enabled __asm__("$2"); /* DEBT(REG): test the single channel in v0. */
+    u8 enabled;
     __asm__ volatile("" : : "m"(g_OpNumEnabled) : "memory"); /* DEBT(ORDER): save variadic arguments before testing the flag. */
     enabled = *(volatile u8 *)&g_OpNumEnabled;
 #else
@@ -521,6 +537,8 @@ void op_num(const char *fmt, ...)
 #endif
 }
 
+/* These debug text calls go outside the resident image. With both outputs
+ * enabled each call is issued twice, even when the arguments are identical. */
 void func_002B4220(s32 address) {
     if (OP_PRIMARY_ENABLED) {
         func_20662E8(address);
