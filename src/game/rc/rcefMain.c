@@ -4,6 +4,7 @@
  * with waiting steps, and objects that move, follow a character or map object and draw a particle, a sprite animation
  * or a model. Also here: screen color fade, screen shake and blur. */
 #include "ffx/model_draw.h"
+#include "ffx/effect_overlay.h"
 #include "ffx/particle_step.h"
 #include "ffx/dma_channel.h"
 #include "common.h"
@@ -65,7 +66,7 @@ void rcefMainInit(RcefMainCtx *o, int effectId, u8 *archive, sptr heapBase, int 
     }
     if (FFXIsDebug() != 0 && FFXIsPC() != 0) {
         /* Development overlays publish their resident context at +0x3c. */
-        *(RcefMainCtx **)0x01B0003C = o;
+        ((BattleEffectOverlay *)BATTLE_EFFECT_OVERLAY_ADDR)->callbacks20[7].debugContext = o;
     }
     op_oef2_tex_clut_cue_multi(o->res, 0, 1000, 2048);
     op_oef2_sound_cue_multi(o->res, 0, 1000, 2048);

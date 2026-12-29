@@ -64,6 +64,7 @@ typedef union BattleEffectEntry {
     int (*withResult)(void);
     void (*withoutResult)(void);
     void (*withEffectId)(int effectId); /* +0x20, called by MsEffectForceFree */
+    struct RcefMainCtx *debugContext;   /* +0x3c, published by rcefMainInit for PC debugging */
 } BattleEffectEntry;
 
 /* Names describe the call sites in Sg_Main. Either phase can advance a scene. */
@@ -91,6 +92,7 @@ typedef char BattleEffectOverlayLayout[
     offsetof(BattleEffectOverlay, drawPass) == 0x10 &&
     offsetof(BattleEffectOverlay, script) == 0x1C &&
     offsetof(BattleEffectOverlay, callbacks20) == 0x20 &&
+    offsetof(BattleEffectOverlay, callbacks20[7].debugContext) == 0x3C &&
     sizeof(BattleEffectOverlay) == 0x40 ? 1 : -1];
 #endif
 
