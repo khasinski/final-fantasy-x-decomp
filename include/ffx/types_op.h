@@ -321,7 +321,7 @@ typedef union OpusPoolHeader {
     u_long128 clear[16];
 } OpusPoolHeader;
 
-enum { OPUS_RESIDENT_CAPACITY = 512 };
+enum { OPUS_RESIDENT_CAPACITY = 512, OPUS_HEAP_SIZE = 0x60000 };
 
 typedef s16 OpusResidentList[OPUS_RESIDENT_CAPACITY];
 
@@ -666,6 +666,10 @@ typedef struct SysFlags {
     u16 bindDefaultFlags;
     u8 battleActive;
     u8 battleStreamOn;
+    /* ops_init_work clears the whole 0x40-byte region. The key is also
+     * addressed directly at +0x24 as g_OpuKind1EffectKey by opu_init. */
+    int kind1EffectKey;
+    u8 pad28[0x18];
 } SysFlags;
 
 /* Message passed to the attach-style opcode handlers. */

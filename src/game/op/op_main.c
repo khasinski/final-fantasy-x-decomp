@@ -58,6 +58,26 @@ void func_002B45E0(void);
 void func_206C380(void);
 void op_et_tex_load_triger(s32);
 
+enum {
+    OP_VIEWER_EFFECT = 1,
+    OP_VIEWER_EFFECT_TEST = 2,
+    OP_VRAM_CLEAR_FIRST = 0x3400,
+    OP_VRAM_BLOCK_COUNT = 0x4000,
+    OP_NUM_PRIMARY_BLOCK = 0x2C00,
+    OP_PACKET_CAPACITY = 0xC0000,
+    OP_METER_SCRIPT = 0x800,
+    OP_METER_PARTICLE = 0x801,
+    OP_METER_PACKET = 0x802
+};
+
+/* Stream checks return the transfer stage in the high bits and the
+ * channel in bit zero. SEP-only checks return a queue count instead. */
+enum {
+    STREAM_WAIT_SYNC = 0x1000,
+    STREAM_WAIT_LOAD = 0x2000,
+    STREAM_CHANNEL_MASK = 1
+};
+
 void op_init_ffx(void)
 {
     HwRegs2008250 *controls = &g_OpDebugControls;
@@ -68,8 +88,8 @@ void op_init_ffx(void)
     g_OpInitFfxDone = 1;
     ops_init_work();
     if (FFXIsDebug() != 0) {
-        s32 kind = func_0011A428();
-        if (kind == 1 || kind == 2) {
+        s32 viewerProgram = func_0011A428();
+        if (viewerProgram == OP_VIEWER_EFFECT || viewerProgram == OP_VIEWER_EFFECT_TEST) {
             func_206B608();
             g_OpRuntimeState.debugMode44 = 1;
         } else {
@@ -83,23 +103,22 @@ void op_init_ffx(void)
     if (g_OpRuntimeState.primary != 0) {
         g_OpRuntimeState.mirror = 0;
     }
-    op_vram_clear(0x3400, 0xC00);
+    op_vram_clear(OP_VRAM_CLEAR_FIRST, OP_VRAM_BLOCK_COUNT - OP_VRAM_CLEAR_FIRST);
+    /* Independent startup seeds for libc and the VU0 random register. */
     srand(0x3F4CF27B);
     {
         u32 seed = 0xBFBFBFBFU;
         VU0_RAND_SEED(seed);
     }
-    {
-        if (g_OpRuntimeState.mirror != 0) {
-            if (controls->b8 != 0) {
-                g_OpRuntimeState.b3F = 1;
-                TkSetDebugMenuStatus(0);
-            }
-            if (controls->b2 != 0) {
-                func_002B4220(controls->h42 << 8);
-            }
-            func_2069D88();
+    if (g_OpRuntimeState.mirror != 0) {
+        if (controls->b8 != 0) {
+            g_OpRuntimeState.b3F = 1;
+            TkSetDebugMenuStatus(0);
         }
+        if (controls->b2 != 0) {
+            func_002B4220(controls->h42 << 8);
+        }
+        func_2069D88();
     }
     if (g_OpRuntimeState.primary == 0) {
         int (*start)(s32);
@@ -129,7 +148,7 @@ void op_init_ffx(void)
         func_002B4340();
         op_num(g_OpInitTestStr);
         op_num_xy_set(0x10, 0x10);
-        func_002B4520(0x70000000);
+        func_002B4520(OP_SPR_BASE);
         func_002B42E0(0);
         func_002B4580(0);
         func_002B45E0();
@@ -138,8 +157,8 @@ void op_init_ffx(void)
         func_206C380();
     }
     if (g_OpRuntimeState.primary != 0) {
-        controls->h42 = 0x2C00;
-        func_002B4220(0x2C0000);
+        controls->h42 = OP_NUM_PRIMARY_BLOCK;
+        func_002B4220(OP_NUM_PRIMARY_BLOCK << 8);
         op_et_tex_load_triger(0);
         op_tex_vdisp_load_triger(0);
     }
@@ -148,7 +167,7 @@ void op_init_ffx(void)
 void ops_init_work(void)
 {
     s8 primary;
-    u8 *p;
+    u8 *flag;
     int i;
     char *name;
 
@@ -162,14 +181,14 @@ void ops_init_work(void)
     g_OpRuntimeState.mode15 = 1;
     ops_init_spr();
     memset(&g_OpusHandlePool, 0, sizeof(g_OpusHandlePool));
-    p = &g_OpusHandlePool.flags[3];
-    for (i = 3; i >= 0; i--, p--) {
-        *p = 0xFF;
+    flag = &g_OpusHandlePool.flags[3];
+    for (i = 3; i >= 0; i--, flag--) {
+        *flag = 0xFF;
     }
     op_et_eff_init_all();
     opus_chr_handles_clear();
     op_et_chr_reset_all();
-    memset(&g_OpSysFlags, 0, 0x40);
+    memset(&g_OpSysFlags, 0, sizeof(g_OpSysFlags));
     g_OpSysFlags.b[OP_SYS_ET_TEXTURE_LOAD] = 1;
     g_OpSysFlags.b[OP_SYS_VDISP_TEXTURE_LOAD] = 1;
     g_OpSysFlags.b[OP_SYS_FULL_FRAME_TEXTURE] = 1;
@@ -280,11 +299,12 @@ void op_loop_end_ffx(void)
         sync = TkGetSyncH(3);
         g_OpLoopEndSyncH = sync;
         TkRestartSyncH(3);
-        opd_heap_display_set_par(opd_heap_seg_size_sum((u8 *)g_OpusResidentStorage.header.pool.heap), 0x60000, 0x800);
+        opd_heap_display_set_par(opd_heap_seg_size_sum(g_OpusResidentStorage.header.pool.heap), OPUS_HEAP_SIZE, OP_METER_SCRIPT);
         heap = &g_OpPartHeapMgr.main;
+        /* DEBT(REG): s2 holds this span before the sound queue status. */
         cue = (sptr)heap->last - (sptr)heap->first;
-        opd_heap_display_set_par(heap->used, cue / 2, 0x801);
-        opd_heap_display_set_par(g_OpEffectPacketCursor - g_OpEffectPacketBufPtr, 0xC0000, 0x802);
+        opd_heap_display_set_par(heap->used, cue / 2, OP_METER_PARTICLE);
+        opd_heap_display_set_par(g_OpEffectPacketCursor - g_OpEffectPacketBufPtr, OP_PACKET_CAPACITY, OP_METER_PACKET);
         if (controls->b1 != 0) {
             if (g_OpRuntimeState.b0C == 0) {
                 if (controls->b3 != 0) {
@@ -322,14 +342,14 @@ void op_loop_end_ffx(void)
             p += sprintf(p, g_OpLoopEndSoundWaitMsg);
             p += sprintf(p, g_OpLoopEndSepCountFmt, g_OpOef2SoundQueue.count);
             p += sprintf(p, g_OpLoopEndSepTransFmt, g_OpOef2SoundQueue.phase);
-            if (cue & 0x1000) {
-                if (cue & 1) {
+            if (cue & STREAM_WAIT_SYNC) {
+                if (cue & STREAM_CHANNEL_MASK) {
                     p += sprintf(p, g_OpLoopEndStreamCue1Msg);
                 } else {
                     p += sprintf(p, g_OpLoopEndStreamCue0Msg);
                 }
-            } else if (cue & 0x2000) {
-                if (cue & 1) {
+            } else if (cue & STREAM_WAIT_LOAD) {
+                if (cue & STREAM_CHANNEL_MASK) {
                     p += sprintf(p, g_OpLoopEndStreamTrans1Msg);
                 } else {
                     p += sprintf(p, g_OpLoopEndStreamTrans0Msg);
@@ -391,16 +411,17 @@ u8 *op_heap_init(u8 *buf, int size)
 extern char g_OpMallocHeapOverMsg[];
 extern char g_OpFreeNoAddressMsg[];
 
-void *op_malloc(void *a, int size)
+/* First-fit search in address order. Reuse an unused descriptor after
+ * finding a gap or reaching the last live segment. */
+void *op_malloc(void *heapEnd, int size)
 {
-    u8 *heap = (u8 *)a;
+    u8 *heap = heapEnd;
     OpHeapSeg *seg;
     OpHeapSeg *next_seg;
     int next;
     int prev_idx;
     u8 *start;
     OpHeapSeg *cur;
-    u8 *end;
     int i;
 
     size = (size + 0xF) & 0x0FFFFFF0;
@@ -414,8 +435,7 @@ void *op_malloc(void *a, int size)
             if (next_seg->start - cur_end >= size) {
                 prev_idx = (heap - (u8 *)seg) / (int)sizeof(OpHeapSeg);
                 start = cur_end;
-                end = start + size;
-                goto alloc; /* DEBT(GOTO): a break makes gcc move the test to the end of the loop */
+                goto alloc; /* DEBT(GOTO): break rotates the first-fit search */
             }
             seg = next_seg;
         } else {
@@ -451,12 +471,12 @@ alloc:
     }
 }
 
-void op_free(void *a, void *ptr)
+void op_free(void *heapEnd, void *ptr)
 {
-    u8 *heap = (u8 *)a;
+    u8 *heap = heapEnd;
     int max_idx;
     int i;
-    u8 *p;
+    u8 *start;
     OpHeapSeg *seg;
     u8 *base;
     int prev;
@@ -464,12 +484,14 @@ void op_free(void *a, void *ptr)
     if (ptr == 0) {
         return;
     }
+    /* DEBT(CAST): OP_HEAP_SEG(heap, 1) folds the base address differently.
+     * The original keeps a second copy of the segment table base. */
     base = heap;
     max_idx = ((OpHeapSeg *)base)[-1].max_idx;
     for (i = 2; i <= max_idx; i++) {
         seg = OP_HEAP_SEG(base, i);
-        p = (u8 *)ptr;
-        if (seg->u.link != 0 && seg->start == p) {
+        start = ptr;
+        if (seg->u.link != 0 && seg->start == start) {
             if (i >= max_idx) {
                 ((OpHeapSeg *)base)[-1].max_idx = max_idx - 1;
             }
@@ -480,9 +502,9 @@ void op_free(void *a, void *ptr)
                 OP_HEAP_SEG(base, i)->u.s.prev = prev;
             }
             {
-                u16 cnt = ((OpHeapSeg *)base)[-1].count;
+                u16 count = ((OpHeapSeg *)base)[-1].count;
                 seg->u.link = 0;
-                ((OpHeapSeg *)base)[-1].count = cnt - 1;
+                ((OpHeapSeg *)base)[-1].count = count - 1;
             }
             return;
         }
@@ -514,10 +536,10 @@ int opd_heap_seg_size_sum(u8 *heap)
     return total;
 }
 
-void op_heap_display_set_heap(sptr a, int b) {
+void op_heap_display_set_heap(sptr heap, int label) {
     if (g_OpDebugMode != 0) {
-        opd_heap_display_set(b);
-        func_206C440(a, b);
+        opd_heap_display_set(label);
+        func_206C440(heap, label);
     }
 }
 
@@ -527,9 +549,9 @@ void op_heap_display_set_par(s32 used, s32 capacity, s32 label) {
     }
 }
 
-void op_heap_display_set(int a) {
+void op_heap_display_set(int label) {
     if (g_OpDebugMode != 0) {
-        opd_heap_display_set(a);
+        opd_heap_display_set(label);
     }
 }
 
@@ -577,22 +599,23 @@ void op_fog_param_set(void)
 
 void op_et_tex_load_triger(int on)
 {
+    enum { HIDE_TEXTURE_OFF = 2 };
     OpCharacterStatus *character;
     int i;
-    int unused[208]; /* DEBT(PADDING): the original frame has 0x340 unused bytes, one word for each status slot */
+    int unused[OP_EXTRA_HANDLES]; /* DEBT(PADDING): one unused word per status slot */
 
     g_OpEtTexLoadTrigger = on;
     character = owu_chr_status;
     if (on) {
-        for (i = 0; i < 208; i++, character++) {
-            if (character->chr != 0 && character->characterIndex < 0xF0) {
-                owu_chr_drawoff_back[character->characterIndex] &= ~2;
+        for (i = 0; i < OP_EXTRA_HANDLES; i++, character++) {
+            if (character->chr != 0 && character->characterIndex < OP_CHARACTER_COUNT) {
+                owu_chr_drawoff_back[character->characterIndex] &= ~HIDE_TEXTURE_OFF;
             }
         }
     } else {
-        for (i = 0; i < 208; i++, character++) {
-            if (character->chr != 0 && character->characterIndex < 0xF0) {
-                owu_chr_drawoff_back[character->characterIndex] |= 2;
+        for (i = 0; i < OP_EXTRA_HANDLES; i++, character++) {
+            if (character->chr != 0 && character->characterIndex < OP_CHARACTER_COUNT) {
+                owu_chr_drawoff_back[character->characterIndex] |= HIDE_TEXTURE_OFF;
             }
         }
     }
@@ -602,19 +625,19 @@ void opd_exit_from_ovl(void) {
     op_oef2_tex_clut_ovl_clear(0xFFFFFFFF);
 }
 
-void op_dvd_debug_print(int a)
+void op_dvd_debug_print(int value)
 {
     char buf[1024];
 
-    sprintf(buf, g_OpDvdDebugPrintFmt, a);
+    sprintf(buf, g_OpDvdDebugPrintFmt, value);
     AtelPs2DebugString(buf);
 }
 
-void op_dvd_debug_print2(int a)
+void op_dvd_debug_print2(int value)
 {
     char buf[1024];
 
-    sprintf(buf, g_OpDvdDebugPrintFmt, a);
+    sprintf(buf, g_OpDvdDebugPrintFmt, value);
     AtelPs2DebugString2(buf);
 }
 
@@ -640,6 +663,13 @@ enum {
     CUE_START_TRANSFER = 1,
     CUE_WAIT_SEP = 2,
     CUE_WAIT_WAVE = 3
+};
+
+enum {
+    CUE_ADDRESS_FLOOR = 0x100000,
+    CUE_VOLUME_MAX = 127,
+    CUE_VOLUME_UNITY = 256,
+    CUE_PAN_CENTER = 64
 };
 
 #define CUE_STREAM_PENDING ((Oef2SoundCue *)-1)
@@ -685,7 +715,7 @@ int op_oef2_sep_is_loaded(Oef2SoundCue *cue) {
     int i;
     int id;
 
-    if (cue->data.address <= 0x100000) {
+    if (cue->data.address <= CUE_ADDRESS_FLOOR) {
         return 0;
     }
     id = DISC_PTR(SepHeader, cue->data.address)->id;
@@ -735,7 +765,7 @@ int op_oef2_sep_wave_load(Oef2SoundCue *cue, int flags)
 
 void op_oef2_sep_wave_load_all(Oef2Hdr *res, int flags)
 {
-    int count = res->cnt[6];
+    int count = res->cnt[OEF2_TABLE_SOUNDS];
     int i;
     Oef2SoundCue *cue;
 
@@ -791,14 +821,14 @@ void op_oef2_sep_free_all(int flags)
 
 /* Only relocated SEP pointers carry a readable sound ID. */
 int op_oef2_sep_number_get(Oef2SoundCue *cue) {
-    if (cue->data.address <= 0x100000) {
+    if (cue->data.address <= CUE_ADDRESS_FLOOR) {
         return -1;
     }
     return DISC_PTR(SepHeader, cue->data.address)->id;
 }
 
 int func_002943E0(PtrHolderC *h) {
-    if ((uptr)h->pC <= 0x100000) {
+    if ((uptr)h->pC <= CUE_ADDRESS_FLOOR) {
         return -1;
     }
     return h->pC->v2;
@@ -811,11 +841,11 @@ int op_oef2_sound_cue_push(Oef2SoundCue *cue, int flags)
     int slot;
 
     if (count >= OEF2_CUE_CAPACITY || cue->type != OEF2_CUE_SEP) {
-fail:
+    fail:
         return -1;
     }
     if (cue->data.address == 0) {
-        goto fail; /* DEBT(GOTO): with a second return gcc keeps that one, the original keeps the first */
+        goto fail; /* DEBT(GOTO): combining the guards moves the return after this load */
     }
     queue->count = count + 1;
     slot = (queue->head + count) & (OEF2_CUE_CAPACITY - 1);
@@ -841,12 +871,12 @@ int op_oef2_sound_cue_multi(Oef2Hdr *res, u16 from, u16 to, int flags)
     int i;
     Oef2SoundCue *cue;
 
-    if (res->cnt[6] == 0) {
+    if (res->cnt[OEF2_TABLE_SOUNDS] == 0) {
         return 0;
     }
     end = to + 1;
-    if (end >= res->cnt[6]) {
-        end = res->cnt[6];
+    if (end >= res->cnt[OEF2_TABLE_SOUNDS]) {
+        end = res->cnt[OEF2_TABLE_SOUNDS];
     }
     for (i = from; i < end; i++) {
         cue = op_oef2_a_get(res, OEF2_TABLE_SOUNDS, i);
@@ -864,19 +894,19 @@ int op_oef2_sound_cue_check(int unused)
 
     if (queue->streams[0] != 0) {
         if (queue->streams[0] != CUE_STREAM_PENDING) {
-            return 0x2000;
+            return STREAM_WAIT_LOAD;
         }
         if (SndDataSendSync(0)) {
-            return 0x1000;
+            return STREAM_WAIT_SYNC;
         }
         queue->streams[0] = 0;
     }
     if (queue->streams[1] != 0) {
         if (queue->streams[1] != CUE_STREAM_PENDING) {
-            return 0x2001;
+            return STREAM_WAIT_LOAD | 1;
         }
         if (SndDataSendSync(0)) {
-            return 0x1001;
+            return STREAM_WAIT_SYNC | 1;
         }
         queue->streams[1] = 0;
     }
@@ -896,6 +926,8 @@ void op_oef2_sound_cue_trans(int mask) {
     }
 }
 
+/* Tick one SEP or wave transfer first. The stream channels share the
+ * transfer path and are serviced in order once the SEP queue drains. */
 void op_oef2_sound_cue_loop(void)
 {
     Oef2SoundQueue *queue = &g_OpOef2SoundQueue;
@@ -920,10 +952,10 @@ void op_oef2_sound_cue_loop(void)
             queue->phase = CUE_IDLE;
             queue->head++;
             if (--queue->count != 0) {
-                goto do_next; /* DEBT(GOTO): the next cue starts as it does from the idle state */
+                goto dispatchSep; /* DEBT(GOTO): avoid a second queue count test on the idle path */
             }
         } else if (state != CUE_START_TRANSFER) {
-        do_next:
+        dispatchSep:
             queue->phase = CUE_WAIT_SEP;
             slot = queue->head & (OEF2_CUE_CAPACITY - 1);
             cue = queue->pending[slot];
@@ -978,12 +1010,13 @@ int op_3d_vol_pan_get(const float *pos, int volumeScale, int *volume)
         value = param->minVolume;
     }
     scaled = (int)value;
-    scaled = (scaled * volumeScale) / 256;
-    if (scaled >= 0x80) {
-        scaled = 0x7F;
+    scaled = (scaled * volumeScale) / CUE_VOLUME_UNITY;
+    if (scaled > CUE_VOLUME_MAX) {
+        scaled = CUE_VOLUME_MAX;
     }
     *volume = scaled;
     angle = op_deg_get(0, 0.0f, 0.0f, work[0].x, work[0].z);
+    /* Fold the rear half of a 4096-unit turn onto the front half. */
     if (angle > 1024.0f && angle < 3072.0f) {
         if (angle < 2048.0f) {
             value = (2048.0f - angle) * param->panScale;
@@ -997,7 +1030,7 @@ int op_3d_vol_pan_get(const float *pos, int volumeScale, int *volume)
             value = -((4096.0f - angle) * param->panScale);
         }
     }
-    value += 64.0f;
+    value += CUE_PAN_CENTER;
     if (value < param->minPan) {
         value = param->minPan;
     }
@@ -1017,8 +1050,8 @@ int op_oef2_se_3d_on(Oef2SoundCue *cue, const float *position, int volumeScale)
     if (position != 0) {
         pan = op_3d_vol_pan_get(position, volumeScale, &volume);
     } else {
-        volume = volumeScale * 127 / 256;
-        pan = 64;
+        volume = volumeScale * CUE_VOLUME_MAX / CUE_VOLUME_UNITY;
+        pan = CUE_PAN_CENTER;
     }
     if (cue->type == OEF2_CUE_SEP) {
         id = op_oef2_sep_number_get(cue);
@@ -1058,8 +1091,8 @@ int op_oef2_se_3d_move(Oef2SoundCue *cue, const float *position, int volumeScale
     if (position != 0) {
         pan = op_3d_vol_pan_get(position, volumeScale, &volume);
     } else {
-        volume = volumeScale * 127 / 256;
-        pan = 64;
+        volume = volumeScale * CUE_VOLUME_MAX / CUE_VOLUME_UNITY;
+        pan = CUE_PAN_CENTER;
     }
     if (cue->type == OEF2_CUE_SEP) {
         id = op_oef2_sep_number_get(cue);
@@ -1082,7 +1115,7 @@ int op_oef2_se_3d_move(Oef2SoundCue *cue, const float *position, int volumeScale
 
 int op_oef2_se_on(Oef2SoundCue *cue, int pan, int volumeScale)
 {
-    int volume = volumeScale * 127 / 256;
+    int volume = volumeScale * CUE_VOLUME_MAX / CUE_VOLUME_UNITY;
     int id;
     int started;
 
