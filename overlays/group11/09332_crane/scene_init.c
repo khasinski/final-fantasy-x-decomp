@@ -1,5 +1,5 @@
 /* Effect 09332 (Crane): an attack on one target, with its main action after 410 frames. The init starts one motion
- * each for the target and the caster and three countdowns; the main task in scene.c starts a particle above
+ * each for the target and the caster and three countdowns; the main task in scene_task.c starts a particle above
  * the target at frame 410 and a second one at the target at frame 440, together with 16 frames of screen shake. When
  * motions, sounds and particles are done it hides three parts of the target's model. */
 #include "shared/motion/motion_sequence.h"

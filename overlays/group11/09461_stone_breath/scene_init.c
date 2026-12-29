@@ -1,6 +1,6 @@
 /* Effect 09461 (Stone Breath): sets up the scene. The caster breathes for 89 frames: cloud.c emits clouds at
  * bone 11 in a fan that gets wider, and they fly as far as the most distant target. Then every target gets a particle
- * that applies its damage, at slightly different times. The map is darkened meanwhile; scene.c ends the
+ * that applies its damage, at slightly different times. The map is darkened meanwhile; scene_task.c ends the
  * effect when motion and particles are done. */
 #include "shared/motion/motion_sequence.h"
 #include "shared/sound/hit_sound.h"

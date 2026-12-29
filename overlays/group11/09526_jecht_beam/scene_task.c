@@ -1,6 +1,6 @@
 /* Effect 09526 (Jecht Beam): the scene task, run every frame by the Ego task queue. It dims the background light and
  * starts a particle effect with sound at a bone of the caster, aimed at the first target. After 25 frames it starts
- * the hit particles and their sound at the target, applies the damage and brings the light back. motion.c
+ * the hit particles and their sound at the target, applies the damage and brings the light back. caster_motion.c
  * plays the second motion of the caster. */
 #include "ffx/oef2.h"
 struct Pool;

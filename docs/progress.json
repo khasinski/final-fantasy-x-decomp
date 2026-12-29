@@ -41,14 +41,31 @@
         "pointer_null": 1
       },
       "iop/iopsound/types": {},
-      "overlays": {
+      "overlays/families/bushido": {},
+      "overlays/families/death_magic": {
         "asm_empty_barrier": 2,
-        "asm_register_pin": 6,
-        "asm_symbol_alias": 1,
-        "pointer_literal": 4,
-        "pointer_null": 1
+        "asm_register_pin": 1,
+        "func_names": 3,
+        "goto": 1
       },
-      "overlays/group11": {},
+      "overlays/families/distillers": {},
+      "overlays/families/drain": {},
+      "overlays/families/elemental_magic": {},
+      "overlays/families/elemental_spells": {
+        "offset_deref": 7
+      },
+      "overlays/families/fury": {},
+      "overlays/families/grenades": {},
+      "overlays/families/ice_magic": {},
+      "overlays/families/penance": {},
+      "overlays/families/status_balls": {},
+      "overlays/families/wakka_overdrive": {},
+      "overlays/families/wakka_shots": {},
+      "overlays/group11/09044": {
+        "data_names": 8,
+        "func_names": 3,
+        "pointer_mmio": 1
+      },
       "overlays/group11/09047_cheer": {},
       "overlays/group11/09048_focus": {},
       "overlays/group11/09049_reflex": {},
@@ -66,12 +83,14 @@
         "goto": 2
       },
       "overlays/group11/09088": {},
-      "overlays/group11/09089": {
+      "overlays/group11/09089_yuna_tear_ripples": {
         "data_names": 4,
         "func_names": 20
       },
       "overlays/group11/09090_speed_distiller": {},
-      "overlays/group11/09096_threaten": {},
+      "overlays/group11/09096_threaten": {
+        "pointer_literal": 6
+      },
       "overlays/group11/09097_provoke": {},
       "overlays/group11/09098_entrust": {},
       "overlays/group11/09099_bribe": {},
@@ -79,8 +98,9 @@
       "overlays/group11/09109_provoke_underwater": {},
       "overlays/group11/09111_bribe_underwater": {},
       "overlays/group11/09114_ixion_summon": {
-        "data_names": 71,
-        "goto": 2
+        "data_names": 75,
+        "func_names": 1,
+        "goto": 3
       },
       "overlays/group11/09115_aerospark": {
         "func_names": 4,
@@ -98,6 +118,7 @@
       "overlays/group11/09127_fira_underwater": {},
       "overlays/group11/09128_blizzara": {},
       "overlays/group11/09129_blizzara_underwater": {},
+      "overlays/group11/09130_thundara": {},
       "overlays/group11/09132_watera": {},
       "overlays/group11/09133_watera_underwater": {},
       "overlays/group11/09134_firaga": {},
@@ -125,6 +146,7 @@
       "overlays/group11/09152_cure": {},
       "overlays/group11/09154_cura": {},
       "overlays/group11/09156_curaga": {},
+      "overlays/group11/09158_life": {},
       "overlays/group11/09160_full_life": {},
       "overlays/group11/09161_full_life_underwater": {},
       "overlays/group11/09164_esuna": {},
@@ -140,7 +162,9 @@
       "overlays/group11/09170_shell": {},
       "overlays/group11/09171_shell_underwater": {},
       "overlays/group11/09172_protect": {},
+      "overlays/group11/09176_drain": {},
       "overlays/group11/09177_drain_underwater": {},
+      "overlays/group11/09178_osmose": {},
       "overlays/group11/09188_auto_life": {
         "goto": 5
       },
@@ -149,17 +173,21 @@
       },
       "overlays/group11/09192_valefor_summon": {
         "data_names": 11,
-        "func_names": 3
+        "func_names": 7
       },
       "overlays/group11/09193_sonic_wings": {},
       "overlays/group11/09194_energy_ray": {
-        "asm_register_pin": 1,
+        "asm_empty_barrier": 21,
+        "asm_register_pin": 12,
         "data_names": 31,
         "func_names": 10,
-        "goto": 4
+        "goto": 7
       },
       "overlays/group11/09196_anima_summon": {
-        "data_names": 1
+        "asm_symbol_alias": 71,
+        "data_names": 1,
+        "func_names": 1,
+        "goto": 2
       },
       "overlays/group11/09197_pain": {
         "asm_register_pin": 1,
@@ -171,7 +199,9 @@
         "func_names": 3
       },
       "overlays/group11/09199_thors_hammer": {
-        "goto": 10
+        "data_names": 3,
+        "func_names": 1,
+        "goto": 13
       },
       "overlays/group11/09203_ixion_dismiss": {},
       "overlays/group11/09206_shiva_summon": {},
@@ -182,7 +212,11 @@
       },
       "overlays/group11/09209_diamond_dust": {},
       "overlays/group11/09210_shiva_dismiss": {},
-      "overlays/group11/09212_bahamut_summon": {},
+      "overlays/group11/09212_bahamut_summon": {
+        "asm_register_pin": 1,
+        "goto": 1,
+        "pointer_null": 2
+      },
       "overlays/group11/09214_mega_flare": {
         "data_names": 12,
         "func_names": 3
@@ -194,19 +228,19 @@
       },
       "overlays/group11/09218_shade_breath": {},
       "overlays/group11/09220_gaze": {},
-      "overlays/group11/09221_sonic_wave": {},
+      "overlays/group11/09221_ultrasonics": {},
       "overlays/group11/09222_seed_cannon": {},
       "overlays/group11/09223_seed_burst": {},
       "overlays/group11/09224_water_spurt": {},
       "overlays/group11/09226_sonic_boom": {},
-      "overlays/group11/09227_swallow": {
+      "overlays/group11/09227_worm_swallow": {
         "offset_deref": 2
       },
-      "overlays/group11/09228_regurgitate": {
+      "overlays/group11/09228_worm_regurgitate": {
         "data_names": 5,
         "func_names": 3
       },
-      "overlays/group11/09229_earthquake": {
+      "overlays/group11/09229_worm_earthquake": {
         "data_names": 1,
         "func_names": 1,
         "offset_deref": 1
@@ -219,12 +253,12 @@
       "overlays/group11/09232_doom": {
         "asm_register_pin": 2,
         "data_names": 7,
-        "func_names": 3,
-        "goto": 1
+        "func_names": 6,
+        "goto": 2
       },
       "overlays/group11/09233_sonic_wave": {},
       "overlays/group11/09235_flame_ball": {},
-      "overlays/group11/09237_bad_breath": {
+      "overlays/group11/09237_malboro_bad_breath": {
         "data_names": 6,
         "pointer_literal": 1
       },
@@ -232,8 +266,9 @@
       "overlays/group11/09239_projectile_barrage": {
         "pointer_literal": 1
       },
+      "overlays/group11/09240_berserk_underwater": {},
       "overlays/group11/09241": {},
-      "overlays/group11/09242_self_destruct": {},
+      "overlays/group11/09242_fish_self_destruct": {},
       "overlays/group11/09243_gnaw": {},
       "overlays/group11/09244_blades": {},
       "overlays/group11/09245_heave": {
@@ -247,10 +282,10 @@
       "overlays/group11/09247_meteor": {
         "goto": 2
       },
-      "overlays/group11/09249": {
+      "overlays/group11/09249_descending_angel": {
         "data_names": 2
       },
-      "overlays/group11/09250": {
+      "overlays/group11/09250_shield_break": {
         "data_names": 4
       },
       "overlays/group11/09251_electrocute": {
@@ -264,26 +299,26 @@
       "overlays/group11/09288_kilika_boss_appearance": {},
       "overlays/group11/09289_toxic_cloud": {},
       "overlays/group11/09290_toxic_spray": {},
-      "overlays/group11/09293_kilika_boss_death": {},
+      "overlays/group11/09293_sinspawn_geneaux_death": {},
       "overlays/group11/09294_thwack": {},
       "overlays/group11/09295_thwack_launch": {},
       "overlays/group11/09296_fade_death": {},
-      "overlays/group11/09297_sinking_death": {},
-      "overlays/group11/09299": {
+      "overlays/group11/09297_chocobo_eater_sinking_death": {},
+      "overlays/group11/09299_monster_blur": {
         "data_names": 9,
         "func_names": 5
       },
-      "overlays/group11/09301_burst_death": {},
+      "overlays/group11/09301_geosgaeno_death": {},
       "overlays/group11/09304_spines": {},
-      "overlays/group11/09306_swallow": {
+      "overlays/group11/09306_geosgaeno_swallow": {
         "data_names": 6
       },
-      "overlays/group11/09307_regurgitate": {},
+      "overlays/group11/09307_geosgaeno_regurgitate": {},
       "overlays/group11/09310_blender": {
         "asm_empty_barrier": 1,
         "asm_register_pin": 1
       },
-      "overlays/group11/09311_liki_orb_death": {
+      "overlays/group11/09311_sinspawn_echuilles_death": {
         "pointer_literal": 10
       },
       "overlays/group11/09313_gatling_gun": {
@@ -314,16 +349,16 @@
       "overlays/group11/09330_blind_ball": {},
       "overlays/group11/09331_mute_ball": {},
       "overlays/group11/09332_crane": {},
-      "overlays/group11/09335": {
+      "overlays/group11/09335_red_distortion_ring": {
         "data_names": 8,
         "offset_deref": 5,
         "pointer_mmio": 1
       },
-      "overlays/group11/09336": {
+      "overlays/group11/09336_electric_field": {
         "data_names": 4,
         "func_names": 2
       },
-      "overlays/group11/09337": {
+      "overlays/group11/09337_smoke_plume": {
         "data_names": 33,
         "func_names": 2
       },
@@ -340,31 +375,36 @@
       "overlays/group11/09348_ifrit_summon": {},
       "overlays/group11/09349_meteor_strike": {},
       "overlays/group11/09351_hellfire": {
-        "data_names": 2,
-        "func_names": 4
+        "data_names": 5,
+        "func_names": 4,
+        "pointer_null": 2
       },
       "overlays/group11/09352_ifrit_dismiss": {},
       "overlays/group11/09354_anima_dismiss": {},
-      "overlays/group11/09355_self_destruct": {},
-      "overlays/group11/09356_thrust_kick": {
+      "overlays/group11/09355_bomb_self_destruct": {},
+      "overlays/group11/09356_ykt_thrust_kick": {
         "data_names": 2
       },
       "overlays/group11/09357_flamethrower": {
         "pointer_literal": 1
       },
       "overlays/group11/09358_convergence": {},
-      "overlays/group11/09360": {},
+      "overlays/group11/09360_blue_spark_fade": {},
       "overlays/group11/09361_cross_cleave": {
         "asm_register_pin": 1,
         "goto": 1
       },
-      "overlays/group11/09362_quick_fade_death": {},
+      "overlays/group11/09362_oblitzerator_death": {},
       "overlays/group11/09369_flash_death": {},
       "overlays/group11/09374_fire": {},
       "overlays/group11/09376_thunder": {},
       "overlays/group11/09377_water": {},
+      "overlays/group11/09379_sleep": {},
+      "overlays/group11/09380_blind": {},
+      "overlays/group11/09381_confusion": {},
       "overlays/group11/09382_curse": {},
-      "overlays/group11/09385": {},
+      "overlays/group11/09383_silence": {},
+      "overlays/group11/09385_seymour_monster_particles": {},
       "overlays/group11/09386_elemental_shift": {
         "goto": 1
       },
@@ -384,7 +424,7 @@
       "overlays/group11/09396_mind_blast": {
         "offset_deref": 1
       },
-      "overlays/group11/09397": {},
+      "overlays/group11/09397_flash_dissolve": {},
       "overlays/group11/09398_bulldoze": {},
       "overlays/group11/09400_needles": {},
       "overlays/group11/09401_needles": {},
@@ -395,7 +435,7 @@
       "overlays/group11/09405_munch": {},
       "overlays/group11/09409_curse_underwater": {},
       "overlays/group11/09411_baaj_klikk_entry": {},
-      "overlays/group11/09412": {
+      "overlays/group11/09412_bubble_stream": {
         "func_names": 2
       },
       "overlays/group11/09413": {},
@@ -413,10 +453,10 @@
         "goto": 2
       },
       "overlays/group11/09424_desperado": {},
-      "overlays/group11/09425": {},
+      "overlays/group11/09425_paired_dissolve": {},
       "overlays/group11/09426_megiddo_flame": {},
       "overlays/group11/09427": {},
-      "overlays/group11/09428_aqua_breath": {
+      "overlays/group11/09428_chimera_aqua_breath": {
         "data_names": 2
       },
       "overlays/group11/09429_rainbow": {},
@@ -427,15 +467,17 @@
         "goto": 22,
         "offset_deref": 6
       },
-      "overlays/group11/09432": {
+      "overlays/group11/09432_drifting_sparks": {
         "goto": 4
       },
-      "overlays/group11/09433": {
+      "overlays/group11/09433_ring_appearance": {
         "goto": 2
       },
       "overlays/group11/09434_spiral_cut": {},
       "overlays/group11/09435_slice_and_dice": {},
-      "overlays/group11/09436_energy_rain": {},
+      "overlays/group11/09436_energy_rain": {
+        "offset_deref": 2
+      },
       "overlays/group11/09437_blitz_ace": {},
       "overlays/group11/09438_shooting_star": {},
       "overlays/group11/09439_dragon_fang": {},
@@ -448,13 +490,13 @@
       "overlays/group11/09455_fira_fury": {},
       "overlays/group11/09456_thundara_fury": {},
       "overlays/group11/09457_blizzara_fury": {},
-      "overlays/group11/09459_fire_breath": {},
-      "overlays/group11/09460_bad_breath": {},
+      "overlays/group11/09459_ronso_rage_fire_breath": {},
+      "overlays/group11/09460_ronso_rage_bad_breath": {},
       "overlays/group11/09461_stone_breath": {},
-      "overlays/group11/09463_self_destruct": {},
-      "overlays/group11/09464_seed_cannon": {},
-      "overlays/group11/09465_aqua_breath": {},
-      "overlays/group11/09466_nova": {
+      "overlays/group11/09463_ronso_rage_self_destruct": {},
+      "overlays/group11/09464_ronso_rage_seed_cannon": {},
+      "overlays/group11/09465_ronso_rage_aqua_breath": {},
+      "overlays/group11/09466_ronso_rage_nova": {
         "func_names": 3
       },
       "overlays/group11/09468_sunburst": {
@@ -490,15 +532,15 @@
       "overlays/group11/09493_energy_rain_underwater": {},
       "overlays/group11/09494_blitz_ace_underwater": {},
       "overlays/group11/09503_panacea_underwater": {},
-      "overlays/group11/09513_gravija": {},
+      "overlays/group11/09513_left_fin_gravija": {},
       "overlays/group11/09514_negation": {},
       "overlays/group11/09516_shell_entry": {},
       "overlays/group11/09517_giga_graviton": {
         "pointer_literal": 7
       },
-      "overlays/group11/09518_gaze": {},
+      "overlays/group11/09518_sin_gaze": {},
       "overlays/group11/09519_gravija": {},
-      "overlays/group11/09520": {},
+      "overlays/group11/09520_caster_color_fade": {},
       "overlays/group11/09521_besaid_beach_spray": {},
       "overlays/group11/09522_jecht_bomber": {
         "goto": 2
@@ -511,17 +553,17 @@
       "overlays/group11/09526_jecht_beam": {
         "goto": 2
       },
-      "overlays/group11/09527": {},
-      "overlays/group11/09528": {
+      "overlays/group11/09527_joint_bursts": {},
+      "overlays/group11/09528_lulu_light": {
         "func_names": 2
       },
-      "overlays/group11/09530": {
+      "overlays/group11/09530_tidus_splash": {
         "func_names": 2
       },
       "overlays/group11/09531_besaid_swim_wake": {
         "func_names": 2
       },
-      "overlays/group11/09532": {},
+      "overlays/group11/09532_monster_wakes": {},
       "overlays/group11/09533_liki_battle_entry": {},
       "overlays/group11/09534_liki_splash": {
         "func_names": 2
@@ -534,19 +576,19 @@
       "overlays/group11/09540_kilika_port_smoke": {
         "func_names": 2
       },
-      "overlays/group11/09541": {
+      "overlays/group11/09541_seymour_flash": {
         "func_names": 6
       },
       "overlays/group11/09542": {
         "func_names": 3
       },
-      "overlays/group11/09543": {},
-      "overlays/group11/09549": {
+      "overlays/group11/09543_paired_joint_particles": {},
+      "overlays/group11/09549_spinning_ball_bubbles": {
         "func_names": 5
       },
-      "overlays/group11/09551": {},
+      "overlays/group11/09551_motion_wait": {},
       "overlays/group11/09552_jump": {},
-      "overlays/group11/09554_thrust_kick": {},
+      "overlays/group11/09554_ronso_rage_thrust_kick": {},
       "overlays/group11/09555_magus_sisters_summon": {},
       "overlays/group11/09556_razzia": {
         "goto": 12
@@ -560,64 +602,68 @@
         "data_names": 84,
         "goto": 4
       },
-      "overlays/group11/09559_delta_attack": {},
+      "overlays/group11/09559_delta_attack": {
+        "data_names": 22,
+        "goto": 1
+      },
       "overlays/group11/09563": {},
       "overlays/group11/09565_bingo": {},
-      "overlays/group11/09566_self_destruct": {},
-      "overlays/group11/09567": {
+      "overlays/group11/09566_magic_urn_self_destruct": {},
+      "overlays/group11/09567_monster_hit_flash": {
         "func_names": 2
       },
       "overlays/group11/09569_megaton": {},
       "overlays/group11/09570_slime": {},
-      "overlays/group11/09571": {
+      "overlays/group11/09571_tidus_electric_glow": {
         "func_names": 2
       },
       "overlays/group11/09572_shell_break": {},
-      "overlays/group11/09573_boss_dissolve_death": {},
+      "overlays/group11/09573_neslug_death": {},
       "overlays/group11/09574_blaster": {
-        "func_names": 2
+        "asm_register_pin": 1,
+        "func_names": 5
       },
-      "overlays/group11/09575_blaster": {
+      "overlays/group11/09575_hyper_blaster": {
         "asm_register_pin": 1,
         "func_names": 2
       },
-      "overlays/group11/09577_anima_summon": {
+      "overlays/group11/09577_enemy_anima_summon": {
         "data_names": 1
       },
-      "overlays/group11/09578_fire_breath": {},
-      "overlays/group11/09579_aqua_breath": {},
-      "overlays/group11/09580": {
+      "overlays/group11/09578_biran_yenke_fire_breath": {},
+      "overlays/group11/09579_biran_yenke_aqua_breath": {},
+      "overlays/group11/09580_monster_fade_in": {
         "func_names": 3
       },
       "overlays/group11/09581": {
         "func_names": 2
       },
-      "overlays/group11/09583": {
+      "overlays/group11/09583_particle_storm": {
         "func_names": 2
       },
-      "overlays/group11/09584": {
+      "overlays/group11/09584_seymour_swarm": {
         "func_names": 5
       },
-      "overlays/group11/09595_gravija": {},
+      "overlays/group11/09595_right_fin_gravija": {},
       "overlays/group11/09598_negation": {},
-      "overlays/group11/09605": {
+      "overlays/group11/09605_looping_flash": {
         "data_names": 4,
         "func_names": 3
       },
-      "overlays/group11/09606_dissolve_death": {},
+      "overlays/group11/09606_sinspawn_genais_death": {},
       "overlays/group11/09607_hellfire": {},
       "overlays/group11/09608_magus_sisters_dismiss": {},
       "overlays/group11/09609_wakka_reels": {},
-      "overlays/group11/09612_ifrit_summon": {},
-      "overlays/group11/09613_valefor_summon": {
+      "overlays/group11/09612_enemy_ifrit_summon": {},
+      "overlays/group11/09613_enemy_valefor_summon": {
         "data_names": 7,
         "func_names": 3
       },
-      "overlays/group11/09614_ixion_summon": {
+      "overlays/group11/09614_enemy_ixion_summon": {
         "goto": 6
       },
       "overlays/group11/09615_mighty_guard": {},
-      "overlays/group11/09616_mighty_guard": {},
+      "overlays/group11/09616_mighty_guard_and_mighty_g": {},
       "overlays/group11/09617_triumphant_grasp": {
         "func_names": 1,
         "goto": 7
@@ -633,10 +679,10 @@
       "overlays/group11/09629_draw_sword": {
         "goto": 7
       },
-      "overlays/group11/09630_shiva_summon": {},
-      "overlays/group11/09631_bahamut_summon": {},
-      "overlays/group11/09632_yojimbo_summon": {},
-      "overlays/group11/09633_magus_sisters_summon": {},
+      "overlays/group11/09630_enemy_shiva_summon": {},
+      "overlays/group11/09631_enemy_bahamut_summon": {},
+      "overlays/group11/09632_enemy_yojimbo_summon": {},
+      "overlays/group11/09633_enemy_magus_sisters_summon": {},
       "overlays/group11/09634_negation": {},
       "overlays/group11/09635_hellbiter": {},
       "overlays/group11/09640_ifrit_summon_short": {},
@@ -676,51 +722,53 @@
       "overlays/group11/09657_thors_hammer_underwater": {
         "goto": 7
       },
-      "overlays/group11/09660": {
+      "overlays/group11/09660_dark_column": {
         "func_names": 3
       },
-      "overlays/group11/09661": {
+      "overlays/group11/09661_death_particles": {
         "func_names": 3
       },
       "overlays/group11/09662": {},
       "overlays/group11/09663_snow_flurry_underwater": {},
       "overlays/group11/09665": {},
       "overlays/group11/09682_zanarkand_shatter": {},
-      "overlays/group11/09685": {},
-      "overlays/group11/09689_cluster_death": {
+      "overlays/group11/09685_ball_trail_windows": {},
+      "overlays/group11/09689_seymour_omnis_death": {
         "goto": 9
       },
       "overlays/group11/09693_power_wave": {
         "goto": 3
       },
-      "overlays/group11/09702": {},
+      "overlays/group11/09702_rising_lights": {},
       "overlays/group11/09705": {
         "func_names": 5
       },
-      "overlays/group11/09706": {},
-      "overlays/group11/09708": {
+      "overlays/group11/09706_title_logo_international": {},
+      "overlays/group11/09708_tidus_yuna_dive": {
         "func_names": 5
       },
-      "overlays/group11/09709": {
+      "overlays/group11/09709_tidus_yuna_swim": {
         "func_names": 5
       },
-      "overlays/group11/09710": {
-        "func_names": 4
+      "overlays/group11/09710_tidus_yuna_float": {
+        "func_names": 5
       },
       "overlays/group11/09711_delta_attack_variant": {},
       "overlays/group11/09712_delta_attack_variant_short": {},
-      "overlays/group11/09713": {
+      "overlays/group11/09713_spirit_flash": {
         "asm_empty_barrier": 1,
         "asm_register_pin": 2,
-        "func_names": 15
+        "func_names": 17
       },
       "overlays/group11/09716_ammes_death": {},
       "overlays/group11/09717_zanarkand_tanker": {},
       "overlays/group11/09719_snow_flurry": {},
+      "overlays/group11/09722_fire_gem": {},
       "overlays/group11/09724_ice_gem": {},
       "overlays/group11/09725_ice_gem_underwater": {},
       "overlays/group11/09726_lightning_gem": {},
       "overlays/group11/09727_lightning_gem_underwater": {},
+      "overlays/group11/09728_water_gem": {},
       "overlays/group11/09729_water_gem_underwater": {},
       "overlays/group11/09730_farplane_wind": {
         "func_names": 1
@@ -745,20 +793,134 @@
         "func_names": 3
       },
       "overlays/group11/jp_060": {},
-      "overlays/shared": {
-        "asm_empty_barrier": 46,
+      "overlays/shared/battle": {
+        "data_names": 4,
+        "func_names": 2
+      },
+      "overlays/shared/battle/attack": {
+        "func_names": 1,
+        "goto": 1
+      },
+      "overlays/shared/battle/damage": {},
+      "overlays/shared/battle/environment": {
+        "asm_vu0_mmi": 1
+      },
+      "overlays/shared/battle/formation": {
+        "func_names": 1
+      },
+      "overlays/shared/battle/item": {},
+      "overlays/shared/battle/overdrive": {},
+      "overlays/shared/camera": {},
+      "overlays/shared/character": {
+        "asm_register_pin": 1,
+        "asm_vu0_mmi": 3,
+        "pointer_null": 1
+      },
+      "overlays/shared/color": {},
+      "overlays/shared/debug": {
+        "func_names": 13,
+        "goto": 1
+      },
+      "overlays/shared/draw": {
+        "asm_empty_barrier": 10,
         "asm_plain_mips": 28,
-        "asm_register_pin": 35,
-        "asm_symbol_alias": 73,
-        "asm_system": 2,
-        "asm_vu0_mmi": 290,
-        "data_names": 57,
-        "func_names": 104,
-        "goto": 29,
-        "offset_deref": 26,
-        "pointer_literal": 14,
-        "pointer_mmio": 13,
-        "pointer_null": 5
+        "asm_register_pin": 9,
+        "asm_system": 1,
+        "asm_vu0_mmi": 286,
+        "func_names": 8,
+        "goto": 6,
+        "offset_deref": 6,
+        "pointer_literal": 1,
+        "pointer_null": 1
+      },
+      "overlays/shared/draw/blur": {
+        "asm_empty_barrier": 2,
+        "goto": 4,
+        "offset_deref": 2
+      },
+      "overlays/shared/draw/dissolve": {
+        "asm_empty_barrier": 1,
+        "asm_register_pin": 4
+      },
+      "overlays/shared/draw/mesh": {
+        "asm_empty_barrier": 7,
+        "asm_register_pin": 6,
+        "asm_symbol_alias": 1,
+        "offset_deref": 2
+      },
+      "overlays/shared/draw/model": {},
+      "overlays/shared/draw/overlay": {},
+      "overlays/shared/draw/packet": {
+        "pointer_literal": 2
+      },
+      "overlays/shared/draw/screen": {
+        "func_names": 2,
+        "offset_deref": 1,
+        "pointer_literal": 4
+      },
+      "overlays/shared/ego": {
+        "data_names": 1,
+        "func_names": 1
+      },
+      "overlays/shared/ego/camera": {},
+      "overlays/shared/ego/character": {
+        "asm_empty_barrier": 1
+      },
+      "overlays/shared/ego/draw": {},
+      "overlays/shared/ego/math": {
+        "asm_empty_barrier": 4,
+        "asm_register_pin": 2,
+        "asm_system": 1
+      },
+      "overlays/shared/ego/node": {},
+      "overlays/shared/ego/particle": {
+        "func_names": 1,
+        "offset_deref": 1
+      },
+      "overlays/shared/ego/sound": {},
+      "overlays/shared/ego/task": {
+        "func_names": 3
+      },
+      "overlays/shared/light": {
+        "func_names": 2
+      },
+      "overlays/shared/math": {
+        "asm_register_pin": 1
+      },
+      "overlays/shared/motion": {},
+      "overlays/shared/particle": {
+        "asm_register_pin": 1
+      },
+      "overlays/shared/particle/animated": {},
+      "overlays/shared/particle/beam": {
+        "asm_register_pin": 2,
+        "pointer_literal": 4
+      },
+      "overlays/shared/particle/path": {},
+      "overlays/shared/particle/projectile": {},
+      "overlays/shared/particle/trail": {},
+      "overlays/shared/script": {},
+      "overlays/shared/script/opus": {
+        "asm_symbol_alias": 2,
+        "data_names": 8,
+        "func_names": 5,
+        "goto": 4,
+        "offset_deref": 5,
+        "pointer_literal": 1,
+        "pointer_mmio": 12
+      },
+      "overlays/shared/script/rcef": {},
+      "overlays/shared/sound": {},
+      "overlays/shared/target": {
+        "asm_register_pin": 1
+      },
+      "overlays/shared/task": {},
+      "overlays/shared/task/callback": {
+        "func_names": 13
+      },
+      "overlays/shared/task/timed": {
+        "data_names": 4,
+        "func_names": 30
       },
       "overlays/types": {},
       "src/game": {

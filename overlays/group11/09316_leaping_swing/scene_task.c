@@ -1,7 +1,7 @@
 /* Effect 09316 (Leaping Swing, Shinryudan): scene task of the attack, a state machine that plays the caster's motions
  * one after the other. The caster moves to the target with a particle at the place it leaves, strikes, and 5 frames
  * into the strike the damage is applied and a particle starts at the target; then it moves back to its place. Written
- * with the Ego object classes; the init in scene_init.c starts the task. */
+ * with the Ego object classes; the init in effect_init.c starts the task. */
 #include "shared/battle/attack/leaping_swing_scene.h"
 #include "shared/ego/task_and_control_init.h"
 #include "shared/battle/resident_api.h"

@@ -1,6 +1,6 @@
 /* Effect 09521: init of the water splashes around Tidus in a scene that an ATEL event script controls; no battle
  * command uses it. There are five timelines: bubbles, small splashes, head splash, jump splash with droplets, and
- * kick splash. Effect flags 1 to 5 of the script let them run (update in scene.c); the end of the fifth or
+ * kick splash. Effect flags 1 to 5 of the script let them run (update in timed_scene_update.c); the end of the fifth or
  * flag 6 ends the effect. The splashes themselves are in droplet_spawn.c and kick.c. */
 #include "shared/particle/particle_config.h"
 #include "shared/particle/particle_resource_bindings.h"

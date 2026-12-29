@@ -1,4 +1,4 @@
-/* Effect 09464 (Seed Cannon): sets up the scene and turns the caster to the target. scene.c plays the
+/* Effect 09464 (Seed Cannon): sets up the scene and turns the caster to the target. scene_task.c plays the
  * motions of the caster; shot_start.c starts a particle at bone 11 of the caster and throws a spinning seed model
  * from there at the target. On the hit shot.c starts the hit particles, sound and vibration and applies the
  * damage; the seed bounces back, falls to the ground and fades out. */

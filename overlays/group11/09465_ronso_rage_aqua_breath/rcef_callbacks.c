@@ -1,5 +1,5 @@
 /* Effect 09465 (Aqua Breath): entry points of the overlay, which hand the scene to the rcef system of the main
- * program. init.c measures the fan that covers all targets; the caster then sweeps a spray of water
+ * program. sweep_init.c measures the fan that covers all targets; the caster then sweeps a spray of water
  * from bone 11 over it and back. A target gets its damage and a splash when a spray particle comes near it
  * (splash.c). The spray tasks are shared with 09579 (Aqua Breath 60A3). */
 #include "shared/script/rcef/rcef_overlay.h"

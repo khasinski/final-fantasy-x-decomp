@@ -1,7 +1,7 @@
 /* Effect 09579 (Aqua Breath): first step of the scene, a chain of steps run by the rcef task system. It measures the
  * distance and angle of all targets, so that the jet from joint 0x48 of the caster covers them all. The jet sweeps
  * once across and then back. During the way back, a target is hit when a sprite of the jet passes within 10 units of
- * it: it takes its damage, a sound and a hit particle. The init is in effect_api.c. */
+ * it: it takes its damage, a sound and a hit particle. The init is in rcef_callbacks.c. */
 #include "group11/09428_chimera_aqua_breath/aqua_breath.h"
 
 void aqua_breath_init_bone48_seq(W3Task *task)

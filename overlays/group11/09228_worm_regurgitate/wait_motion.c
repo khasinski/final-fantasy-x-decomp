@@ -1,6 +1,6 @@
 /* Effect 09228 (Regurgitate): Moves the characters, once per frame. The caster plays its motion, the first target
  * becomes visible again at the midpoint of two bones of the caster, flies out tumbling and lands. Then it bounces
- * back to its old place, throws up debris particles and takes the damage. scene.c draws the four
+ * back to its old place, throws up debris particles and takes the damage. scene_update.c draws the four
  * particles of the scene and ends it. Counterpart of Swallow (09227). */
 #include "scene.h"
 

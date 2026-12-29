@@ -1,6 +1,6 @@
 /* Effect 09386 (Elemental Shift): the scene task, run once per frame. It starts one particle with a sound at bone 1
  * of the caster and lets the colour of the caster change every 15 frames: red, yellow, green, cyan, blue, magenta and
- * back to normal. Init and per-frame update of the effect are in shared/ego/heap_init.c and update.c. */
+ * back to normal. Init and per-frame update of the effect are in shared/ego/heap_init.c and scene_update.c. */
 #include "shared/ego/task_and_control_init.h"
 #include "shared/ego/objects.h"
 

@@ -8,7 +8,7 @@
 #ifdef FFX_EFFECT_JP
 extern void *g_wisp_particles;
 #else
-extern void *g_wisp_particles[]; /* filled as a table of resources, see scene_init.c */
+extern void *g_wisp_particles[]; /* filled as a table of resources, see effect_init.c */
 #endif
 extern u8 g_wisp_pool[];
 

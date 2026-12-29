@@ -1,6 +1,6 @@
 /* Effect 09463 (Self-Destruct): sets up the scene. The caster glows red, loses embers from random bones
  * (embers.c) and moves up to the first target. There an explosion particle starts, which applies the damage
- * to all targets; a color flash covers the moment and scene.c hides the caster. The map is darkened during
+ * to all targets; a color flash covers the moment and scene_task.c hides the caster. The map is darkened during
  * the run. */
 #include "shared/character/character_path.h"
 #include "shared/color/color_track.h"

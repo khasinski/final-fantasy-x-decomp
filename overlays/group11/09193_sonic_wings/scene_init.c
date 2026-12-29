@@ -1,6 +1,6 @@
 /* Effect 09193 (Sonic Wings): init of the scene. It places four particle parts: one at the caster, one halfway to the
  * first target and two at the target; one of these two applies the damage to all targets. It also starts the caster's
- * motion and the sounds. The task in scene.c then updates everything and vibrates the pad after 25 and 48
+ * motion and the sounds. The task in scene_task.c then updates everything and vibrates the pad after 25 and 48
  * frames. */
 #include "shared/particle/particle_config.h"
 #include "shared/motion/motion_sequence.h"

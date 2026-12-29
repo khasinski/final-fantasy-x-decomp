@@ -1,6 +1,6 @@
 /* Effect 09473 (Death): loads the resources of the effect and sets up a timeline with two entries for the first
  * target. One applies the damage in the first frame; the other starts a particle with a 3D sound at the target
- * (particle_start.c) and runs until the particle is done. scene.c steps the timeline every frame and then
+ * (particle_start.c) and runs until the particle is done. scene_update.c steps the timeline every frame and then
  * ends the effect. */
 #include "shared/particle/particle_config.h"
 #include "shared/particle/particle_resource_bindings.h"
