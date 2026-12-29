@@ -764,6 +764,18 @@ extern s32 g_TkMenuSummonGrowHasItemsMask;
 void MenuSummon_OpenWindow(void);
 void MenuSummon_RestartWindow(void);
 
+enum {
+    SUMMON_INIT, SUMMON_START, SUMMON_RESTORE_COMMAND, SUMMON_RETRY_COMMAND,
+    SUMMON_PREPARE_COMMAND, SUMMON_ENABLE_COMMAND, SUMMON_CHOOSE_COMMAND,
+    SUMMON_OPEN_LIST = 9, SUMMON_RESTART_LIST, SUMMON_PREPARE_LIST, SUMMON_ENABLE_LIST, SUMMON_CHOOSE_AEON,
+    SUMMON_OPEN_STATUS, SUMMON_WAIT_STATUS, SUMMON_OPEN_LEARN, SUMMON_RESTART_LEARN,
+    SUMMON_CHOOSE_ABILITY, SUMMON_ASK_LEARN, SUMMON_LEARN_ERROR, SUMMON_CONFIRM_LEARN,
+    SUMMON_LEARNED, SUMMON_WAIT_LEARNED, SUMMON_OPEN_STATS, SUMMON_RESTART_STATS,
+    SUMMON_CHOOSE_STAT, SUMMON_ASK_RAISE, SUMMON_STAT_ERROR, SUMMON_CONFIRM_RAISE,
+    SUMMON_RAISED, SUMMON_WAIT_RAISED,
+    SUMMON_LEAVE = 34, SUMMON_FINISH, SUMMON_RETURN
+};
+
 static inline void TkMenuSummonOpenGrowDialog(s32 *state)
 {
     MenuListRow *row = SYS_TBL;
@@ -774,35 +786,35 @@ static inline void TkMenuSummonOpenGrowDialog(s32 *state)
 
     row += g_TkMenuSummonGrowWindow->selection;
     TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
-    TkMn2SetMacroParam(1, 0x35, (int)row->id);
+    TkMn2SetMacroParam(1, 0x35, row->id);
     switch (row->b2) {
-    case 4:
-        message = TkMenuSummonMes(0xA);
-        yes = TkMenuSummonMes(0xB);
-        no = TkMenuSummonMes(0xC);
+    case TK_ROW_GROW:
+        message = TkMenuSummonMes(AEON_TEXT_CONFIRM_LEARN);
+        yes = TkMenuSummonMes(AEON_TEXT_YES);
+        no = TkMenuSummonMes(AEON_TEXT_NO);
         TkMenuOpenSubCmdWindow(message, yes, no);
         dialog = TOMenuGetYesNoWindow();
         dialog->layer = 3;
         dialog->playSound = 0;
-        PLAY_SE(0x80000001);
-        *state = 0x15;
+        PLAY_SE(MENU_SE_CURSOR);
+        *state = SUMMON_CONFIRM_LEARN;
         return;
-    case 5:
-        message = TkMenuSummonMes(8);
+    case TK_ROW_GROW_LEARNED:
+        message = TkMenuSummonMes(AEON_TEXT_ALREADY_LEARNED);
         break;
-    case 7:
-        message = TkMenuSummonMes(6);
+    case TK_ROW_GROW_TOO_FEW:
+        message = TkMenuSummonMes(AEON_TEXT_NEED_ITEMS);
         break;
-    case 6:
+    case TK_ROW_GROW_LOCKED:
     default:
-        message = TkMenuSummonMes(7);
+        message = TkMenuSummonMes(AEON_TEXT_LOCKED);
         break;
     }
     TkMenuOpenSubCmdWindow(message, 0, 0);
     dialog = TOMenuGetYesNoWindow();
     dialog->layer = 3;
-    PLAY_SE(0x80000003);
-    *state = 0x14;
+    PLAY_SE(MENU_SE_ERROR);
+    *state = SUMMON_LEARN_ERROR;
 }
 
 void TkMenuCtrlSummon(Task *task)
@@ -816,129 +828,130 @@ void TkMenuCtrlSummon(Task *task)
     st = task->control.step;
 again:
     switch (st) {
-    case 0:
-        *state = 1;
+    case SUMMON_INIT:
+        *state = SUMMON_START;
         break;
-    case 1:
-        *state = 9;
+    case SUMMON_START:
+        *state = SUMMON_OPEN_LIST;
         break;
-    case 2:
-    case 3:
+    case SUMMON_RESTORE_COMMAND:
+    case SUMMON_RETRY_COMMAND:
         TkMenuRestartSubCmdWindow2();
-        *state = 4;
+        *state = SUMMON_PREPARE_COMMAND;
         break;
-    case 4:
-        *state = 5;
+    case SUMMON_PREPARE_COMMAND:
+        *state = SUMMON_ENABLE_COMMAND;
         break;
-    case 5:
-        *state = 6;
+    case SUMMON_ENABLE_COMMAND:
+        *state = SUMMON_CHOOSE_COMMAND;
         break;
-    case 6:
+    case SUMMON_CHOOSE_COMMAND:
         if (g_TkMenuSubCmdWindow0->selectionStep < 0) {
-            *state = 0x22;
+            *state = SUMMON_LEAVE;
         }
         if (g_TkMenuSubCmdWindow0->selectionStep > 0) {
-            *state = 0xA;
+            *state = SUMMON_RESTART_LIST;
         }
         break;
+    /* No transition into 7 or 32 is known. Each leads to an idle step. */
     case 7:
         *state = 8;
         break;
-    case 9:
+    case SUMMON_OPEN_LIST:
         MenuSummon_OpenWindow();
-        *state = 0xB;
+        *state = SUMMON_PREPARE_LIST;
         break;
-    case 10:
+    case SUMMON_RESTART_LIST:
         MenuSummon_RestartWindow();
-        *state = 0xB;
+        *state = SUMMON_PREPARE_LIST;
         break;
-    case 11:
-        *state = 0xC;
+    case SUMMON_PREPARE_LIST:
+        *state = SUMMON_ENABLE_LIST;
         break;
-    case 12:
-        *state = 0xD;
+    case SUMMON_ENABLE_LIST:
+        *state = SUMMON_CHOOSE_AEON;
         break;
-    case 13:
+    case SUMMON_CHOOSE_AEON:
         if (g_TkMenuSummonWindow->selectionStep < 0) {
-            SndSepPlaySimple(0x80000004);
+            SndSepPlaySimple(MENU_SE_CANCEL);
             if (g_TkMenuSummonCmdCount >= 2) {
-                *state = 3;
+                *state = SUMMON_RETRY_COMMAND;
             } else {
-                *state = 0x22;
+                *state = SUMMON_LEAVE;
             }
         } else if (g_TkMenuSummonWindow->selectionStep > 0) {
             int chr = TkMenuGetCurrentSummon();
-            int sel = 0;
+            int command = AEON_STATUS;
             if (g_TkMenuSubCmdWindow0 != 0) {
-                sel = g_TkMenuSummonCmdKinds[g_TkMenuSubCmdWindow0->selection];
+                command = g_TkMenuSummonCmdKinds[g_TkMenuSubCmdWindow0->selection];
             }
-            switch (sel) {
-            case 0:
-                SndSepPlaySimple(0x80000001);
+            switch (command) {
+            case AEON_STATUS:
+                SndSepPlaySimple(MENU_SE_CURSOR);
                 TkMenuSummonCloseWindow();
-                st = 0xE;
+                st = SUMMON_OPEN_STATUS;
                 goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
-            case 1:
-                if (chr < 0xE) {
-                    SndSepPlaySimple(0x80000001);
+            case AEON_LEARN:
+                if (chr < BTL_YOJIMBO) {
+                    SndSepPlaySimple(MENU_SE_CURSOR);
                     TkMenuSummonCloseWindow();
-                    st = 0x10;
+                    st = SUMMON_OPEN_LEARN;
                     goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                 }
-                SndSepPlaySimple(0x80000003);
+                SndSepPlaySimple(MENU_SE_ERROR);
                 break;
-            case 2:
-                SndSepPlaySimple(0x80000001);
+            case AEON_RAISE_STAT:
+                SndSepPlaySimple(MENU_SE_CURSOR);
                 TkMenuSummonCloseWindow();
-                st = 0x18;
+                st = SUMMON_OPEN_STATS;
                 goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
         }
         break;
-    case 14:
+    case SUMMON_OPEN_STATUS:
         MenuSummon_OpenStatusWindow();
-        *state = 0xF;
+        *state = SUMMON_WAIT_STATUS;
         break;
-    case 15:
+    case SUMMON_WAIT_STATUS:
         if (g_TkMenuSummonStatusWindow->selectionStep < 0) {
             MenuSummon_CloseStatusWindow();
-            *state = 9;
-            st = 9;
+            *state = SUMMON_OPEN_LIST;
+            st = SUMMON_OPEN_LIST;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 16:
+    case SUMMON_OPEN_LEARN:
         TkMn2OpenSummonGrowWindow();
-        *state = 0x12;
+        *state = SUMMON_CHOOSE_ABILITY;
         break;
-    case 17:
+    case SUMMON_RESTART_LEARN:
         TkMn2RestartSummonGrowWindow();
-        *state = 0x12;
+        *state = SUMMON_CHOOSE_ABILITY;
         break;
-    case 18:
+    case SUMMON_CHOOSE_ABILITY:
         if (g_TkMenuSummonGrowWindow != 0) {
             if (g_TkMenuSummonGrowWindow->selectionStep < 0) {
                 TkMn2CloseSummonGrowWindow();
-                *state = 9;
-                st = 9;
+                *state = SUMMON_OPEN_LIST;
+                st = SUMMON_OPEN_LIST;
             } else if (g_TkMenuSummonGrowWindow->selectionStep != 0) {
                 TkMn2InitStatusBG();
-                st = 0x13;
+                st = SUMMON_ASK_LEARN;
             } else {
                 break;
             }
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 19:
+    case SUMMON_ASK_LEARN:
         TkMenuSummonOpenGrowDialog(state);
         break;
-    case 21:
+    case SUMMON_CONFIRM_LEARN:
         {
             Task *yesNo = TOMenuGetYesNoWindow();
             if (yesNo->selectionStep < 0) {
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-                *state = 0x11;
+                *state = SUMMON_RESTART_LEARN;
             } else if (yesNo->selectionStep != 0) {
                 s16 sel = yesNo->selection;
                 TOMenuCloseYesNoWindow();
@@ -956,52 +969,52 @@ again:
                         MsSaveItemUse(upgrade->materialId, -upgrade->amount);
                         printf(g_TkMenuSummonLearnFmt, chr, row->id, row->id, result);
                         printf(g_TkMenuSummonSnd102Msg);
-                        SndSepPlaySimple(0x80000066);
-                        TkMn2RefreshList(3);
-                        st = 0x16;
+                        SndSepPlaySimple(MENU_SE_SUMMON_LEARN);
+                        TkMn2RefreshList(TK_LIST_SUMMON_GROW);
+                        st = SUMMON_LEARNED;
                         goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
                     }
                 case 1:
-                    MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), state, 0x11);
+                    MENU_CALL_AND_SET_STATE(PLAY_SE(MENU_SE_CURSOR), state, SUMMON_RESTART_LEARN);
                     break;
                 }
             }
         }
         break;
-    case 22:
-        TkMenuOpenSubCmdWindow(TkMenuSummonMes(0xD), 0, 0);
-        *state = 0x17;
+    case SUMMON_LEARNED:
+        TkMenuOpenSubCmdWindow(TkMenuSummonMes(AEON_TEXT_LEARNED), 0, 0);
+        *state = SUMMON_WAIT_LEARNED;
         break;
-    case 20:
-    case 23:
+    case SUMMON_LEARN_ERROR:
+    case SUMMON_WAIT_LEARNED:
         {
             Task *yesNo = TOMenuGetYesNoWindow();
             if (yesNo != 0 && yesNo->selectionStep != 0) {
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-                *state = 0x11;
+                *state = SUMMON_RESTART_LEARN;
             }
         }
         break;
-    case 24:
+    case SUMMON_OPEN_STATS:
         MenuSummon_OpenStatWindow();
-        *state = 0x1A;
+        *state = SUMMON_CHOOSE_STAT;
         break;
-    case 25:
+    case SUMMON_RESTART_STATS:
         MenuSummon_RestartStatWindow();
-        *state = 0x1A;
+        *state = SUMMON_CHOOSE_STAT;
         break;
-    case 26:
+    case SUMMON_CHOOSE_STAT:
         if (g_TkMenuSummonStatWindow->selectionStep < 0) {
             TkMenuSummonCloseStatWindow();
-            *state = 9;
-            st = 9;
+            *state = SUMMON_OPEN_LIST;
+            st = SUMMON_OPEN_LIST;
             goto again; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (g_TkMenuSummonStatWindow->selectionStep != 0) {
-            *state = 0x1B;
+            *state = SUMMON_ASK_RAISE;
         }
         break;
-    case 27:
+    case SUMMON_ASK_RAISE:
         {
             int statIndex = g_TkMenuSummonStatWindow->selection;
             BattleUpgrade *upgrade = MenuSummon_GrowEntry(statIndex);
@@ -1011,35 +1024,35 @@ again:
             Task *yesNo;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
             TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(g_TkMenuSummonGrowStats[statIndex].nameId));
-            TkMn2SetMacroParam(2, 1, (int)upgrade->amount);
+            TkMn2SetMacroParam(2, 1, upgrade->amount);
             if ((g_TkMenuSummonGrowUsableMask >> statIndex) & 1) {
-                message = TkMenuSummonMes(0xE);
-                yes = TkMenuSummonMes(0xB);
-                no = TkMenuSummonMes(0xC);
+                message = TkMenuSummonMes(AEON_TEXT_CONFIRM_STAT);
+                yes = TkMenuSummonMes(AEON_TEXT_YES);
+                no = TkMenuSummonMes(AEON_TEXT_NO);
                 TkMenuOpenSubCmdWindow(message, yes, no);
                 yesNo = TOMenuGetYesNoWindow();
                 yesNo->layer = 3;
                 yesNo->playSound = 0;
-                MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), state, 0x1D);
+                MENU_CALL_AND_SET_STATE(PLAY_SE(MENU_SE_CURSOR), state, SUMMON_CONFIRM_RAISE);
             } else {
                 if ((g_TkMenuSummonGrowHasItemsMask >> statIndex) & 1) {
-                    message = TkMenuSummonMes(9);
+                    message = TkMenuSummonMes(AEON_TEXT_STAT_MAX);
                 } else {
-                    message = TkMenuSummonMes(6);
+                    message = TkMenuSummonMes(AEON_TEXT_NEED_ITEMS);
                 }
                 TkMenuOpenSubCmdWindow(message, 0, 0);
                 yesNo = TOMenuGetYesNoWindow();
                 yesNo->layer = 3;
-                MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000003), state, 0x1C);
+                MENU_CALL_AND_SET_STATE(PLAY_SE(MENU_SE_ERROR), state, SUMMON_STAT_ERROR);
             }
         }
         break;
-    case 29:
+    case SUMMON_CONFIRM_RAISE:
         {
             Task *yesNo = TOMenuGetYesNoWindow();
             if (yesNo->selectionStep < 0) {
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-                *state = 0x19;
+                *state = SUMMON_RESTART_STATS;
             } else if (yesNo->selectionStep != 0) {
                 s16 sel = yesNo->selection;
                 TOMenuCloseYesNoWindow();
@@ -1047,51 +1060,51 @@ again:
                     int statIndex = g_TkMenuSummonStatWindow->selection;
                     MenuSummon_GrowStat(statIndex, TkMenuGetCurrentSummon());
                     printf(g_TkMenuSummonSnd103Msg);
-                    SndSepPlaySimple(0x80000067);
+                    SndSepPlaySimple(MENU_SE_SUMMON_GROW);
                     MenuSummon_RefreshGrowMasks(TkMenuGetCurrentSummon());
-                    *state = 0x1E;
+                    *state = SUMMON_RAISED;
                 } else {
-                    MENU_CALL_AND_SET_STATE(EE_PROTO(int (*)(int), SndSepPlaySimple)(0x80000001), state, 0x19);
+                    MENU_CALL_AND_SET_STATE(PLAY_SE(MENU_SE_CURSOR), state, SUMMON_RESTART_STATS);
                 }
             }
         }
         break;
-    case 30:
+    case SUMMON_RAISED:
         {
             int statIndex = g_TkMenuSummonStatWindow->selection;
             BattleUpgrade *upgrade = MenuSummon_GrowEntry(statIndex);
             Task *yesNo;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
             TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(g_TkMenuSummonGrowStats[statIndex].nameId));
-            TkMn2SetMacroParam(2, 1, (int)upgrade->amount);
-            TkMenuOpenSubCmdWindow(TkMenuSummonMes(0xF), 0, 0);
+            TkMn2SetMacroParam(2, 1, upgrade->amount);
+            TkMenuOpenSubCmdWindow(TkMenuSummonMes(AEON_TEXT_STAT_RAISED), 0, 0);
             yesNo = TOMenuGetYesNoWindow();
             yesNo->layer = 4;
-            *state = 0x1F;
+            *state = SUMMON_WAIT_RAISED;
         }
         break;
-    case 28:
-    case 31:
+    case SUMMON_STAT_ERROR:
+    case SUMMON_WAIT_RAISED:
         {
             Task *yesNo = TOMenuGetYesNoWindow();
             if (yesNo != 0 && yesNo->selectionStep != 0) {
                 EE_PROTO(int (*)(void), TOMenuCloseYesNoWindow)();
-                *state = 0x19;
+                *state = SUMMON_RESTART_STATS;
             }
         }
         break;
     case 32:
-        *state = 0x21;
+        *state = 33;
         break;
-    case 34:
-        *state = 0x23;
+    case SUMMON_LEAVE:
+        *state = SUMMON_FINISH;
         break;
-    case 35:
-        *state = 0x24;
+    case SUMMON_FINISH:
+        *state = SUMMON_RETURN;
         break;
-    case 36:
-        TkMenuMainSleepMenu(7);
-        TkMenuMainActiveMenu(1, 0);
+    case SUMMON_RETURN:
+        TkMenuMainSleepMenu(TK_MENU_SUMMON);
+        TkMenuMainActiveMenu(TK_MENU_MAIN, 0);
         break;
     case 8:
     case 33:
@@ -1112,25 +1125,25 @@ void MenuSummon_Open(Task *task)
     u8 *help[4];
     int count = 1;
 
-    task->control.step = 0;
-    labels[0] = TkMenuSummonMes(0);
-    help[0] = TkMenuSummonHelp(0);
-    g_TkMenuSummonCmdKinds[0] = 0;
-    if (MsImportantGet(0xA01E) != 0 || MsImportantGet(0xA022) != 0) {
-        labels[count] = TkMenuSummonMes(1);
-        help[count] = TkMenuSummonHelp(1);
-        g_TkMenuSummonCmdKinds[count] = 1;
+    task->control.step = SUMMON_INIT;
+    labels[0] = TkMenuSummonMes(AEON_STATUS);
+    help[0] = TkMenuSummonHelp(AEON_STATUS);
+    g_TkMenuSummonCmdKinds[0] = AEON_STATUS;
+    if (MsImportantGet(AEON_LEARN_KEY) != 0 || MsImportantGet(AEON_LEARN_ANY_KEY) != 0) {
+        labels[count] = TkMenuSummonMes(AEON_LEARN);
+        help[count] = TkMenuSummonHelp(AEON_LEARN);
+        g_TkMenuSummonCmdKinds[count] = AEON_LEARN;
         count++;
     }
-    if (MsImportantGet(0xA01F) != 0) {
-        labels[count] = TkMenuSummonMes(2);
-        help[count] = TkMenuSummonHelp(2);
-        g_TkMenuSummonCmdKinds[count] = 2;
+    if (MsImportantGet(AEON_STAT_KEY) != 0) {
+        labels[count] = TkMenuSummonMes(AEON_RAISE_STAT);
+        help[count] = TkMenuSummonHelp(AEON_RAISE_STAT);
+        g_TkMenuSummonCmdKinds[count] = AEON_RAISE_STAT;
         count++;
     }
     g_TkMenuSummonCmdCount = count;
     if (count >= 2) {
-        TkMenuOpenSubCmdWindowStdWidth(MenuSummon_SubCmdSelectionCheck, labels, help, count, 1);
+        TkMenuOpenSubCmdWindowStdWidth(MenuSummon_SubCmdSelectionCheck, labels, help, count, TK_SWITCH_SUMMON);
         MenuSubCmd_CenterOpen();
         TkMenuSetSubCmdWindowCursor(0);
     }
@@ -1155,6 +1168,11 @@ void MenuSummon_CloseAll(void)
 void MenuSummon_RemoveNop(void) {
 }
 
+enum {
+    AEON_PICK_START, AEON_PICK_OPEN, AEON_PICK_RESUME, AEON_PICK_INPUT,
+    AEON_PICK_ACCEPT, AEON_PICK_DONE, AEON_PICK_CANCEL, AEON_PICK_CANCELLED
+};
+
 void MenuSummon_CmdWindowCtrl(Task *window)
 {
     s32 *state = &window->state;
@@ -1166,56 +1184,58 @@ void MenuSummon_CmdWindowCtrl(Task *window)
     rep = TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
     TkMenuWindowStepFade(window);
-    Menu_CursorEase(1, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
+    Menu_CursorEase(TK_SWITCH_SUMMON, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
     switch (window->state) {
-    case 0:
+    case AEON_PICK_START:
         TkMenuRefreshSubCmdHelp();
-        window->openStep = 0x155;
-        *state = 1;
-    case 1:
-        if (window->openRatio >= 0x1000) {
+        window->openStep = TK_FADE_FULL / 12;
+        *state = AEON_PICK_OPEN;
+        /* fallthrough */
+    case AEON_PICK_OPEN:
+        if (window->openRatio >= TK_FADE_FULL) {
             if (TOMenuGetFirstReadEndFlag() != 0) {
-                *state = 2;
+                *state = AEON_PICK_RESUME;
             }
         }
-    case 2:
-        *state = 3;
+        /* fallthrough */
+    case AEON_PICK_RESUME:
+        *state = AEON_PICK_INPUT;
         break;
-    case 3:
+    case AEON_PICK_INPUT:
         if (trg & OP_PAD_CIRCLE) {
             if (window->control.check != 0) {
                 if (window->control.check(window, window->selection, window->selectionStep) == 0) {
-                    SndSepPlaySimple(0x80000003);
+                    SndSepPlaySimple(MENU_SE_ERROR);
                     return;
                 }
             }
-            *state = 4;
+            *state = AEON_PICK_ACCEPT;
         } else if (trg & OP_PAD_CROSS) {
-            *state = 6;
+            *state = AEON_PICK_CANCEL;
         } else if (TkMenuGetSummonListMax() >= 2) {
             if ((rep & OP_PAD_UP) || ((rep & OP_PAD_L1) && pad == OP_PAD_L1)) {
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 TkMenuSetPrevSummon();
                 return;
             } else if ((rep & OP_PAD_DOWN) || ((rep & OP_PAD_R1) && pad == OP_PAD_R1)) {
-                PLAY_SE(0x80000001);
+                PLAY_SE(MENU_SE_CURSOR);
                 TkMenuSetNextSummon();
                 return;
             }
         }
         break;
-    case 4:
+    case AEON_PICK_ACCEPT:
         window->selectionStep = 1;
-        window->openStep = -0x155;
-        *state = 5;
+        window->openStep = -TK_FADE_FULL / 12;
+        *state = AEON_PICK_DONE;
         break;
-    case 6:
+    case AEON_PICK_CANCEL:
         window->selectionStep = -2;
-        window->openStep = -0x155;
-        *state = 7;
+        window->openStep = -TK_FADE_FULL / 12;
+        *state = AEON_PICK_CANCELLED;
         break;
-    case 5:
-    case 7:
+    case AEON_PICK_DONE:
+    case AEON_PICK_CANCELLED:
         break;
     }
 }
@@ -1247,7 +1267,7 @@ void TkMn2DrawSummonPlateCheckHP(int x, int y, int id)
     int disabled = 0;
 
     if (g_TkMenuSubCmdWindow0 != 0) {
-        if (g_TkMenuSummonCmdKinds[g_TkMenuSubCmdWindow0->selection] == 1 && id >= 14) {
+        if (g_TkMenuSummonCmdKinds[g_TkMenuSubCmdWindow0->selection] == AEON_LEARN && id >= BTL_YOJIMBO) {
             damageClass = 1;
             disabled = 1;
         }
@@ -1285,7 +1305,7 @@ void MenuSummon_WindowDraw(Task *window)
     int slide;
 
     TkMenuGetCurrentSummon();
-    slide = MenuMn2_Ease(window->openRatio, window->openStep) * 0x180 / 4096;
+    slide = MenuMn2_Ease(window->openRatio, window->openStep) * 0x180 / TK_FADE_FULL;
     if (window->openStep < 0) {
         slide = 0;
     }
@@ -1306,7 +1326,7 @@ int MenuSummon_WindowCanClose(Task *window) { return 1; }
 
 int MenuSummon_CmdSelectionCheck(Task *window, int index, int action)
 {
-    u8 kind = 0;
+    u8 kind = AEON_STATUS;
     int summon;
     int selectable;
 
@@ -1315,8 +1335,8 @@ int MenuSummon_CmdSelectionCheck(Task *window, int index, int action)
     }
     summon = TkMenuGetCurrentSummon();
     selectable = 1;
-    if (kind == 1) {
-        if (summon >= 14) {
+    if (kind == AEON_LEARN) {
+        if (summon >= BTL_YOJIMBO) {
             selectable = 0;
         }
     }
@@ -1336,7 +1356,7 @@ void MenuSummon_OpenWindow(void)
         MenuSelectionCheck *check = &window->control.check;
         *check = MenuSummon_CmdSelectionCheck;
     }
-    window->openStep = 0x155;
+    window->openStep = TK_FADE_FULL / 12;
     TkMenuMainRegistWindow(window);
     TkMn2SeqStartScene(g_TkMenuSummonSeqScene0);
     TkMn2SeqStartScene(g_TkMenuSummonSeqScene15);
@@ -1346,9 +1366,9 @@ void MenuSummon_RestartWindow(void)
 {
     if (g_TkMenuSummonWindow) {
         if (g_TkMenuSummonCmdCount >= 2) {
-            g_TkMenuSummonWindow->state = 2;
+            g_TkMenuSummonWindow->state = AEON_PICK_RESUME;
         } else {
-            g_TkMenuSummonWindow->state = 0;
+            g_TkMenuSummonWindow->state = AEON_PICK_START;
         }
         g_TkMenuSummonWindow->selectionStep = 0;
         TkMn2InitStatusBG();
@@ -1388,9 +1408,9 @@ extern int NkzAeonGainAcc(int, int);
 
 #define AEON_STAT(i, cost) { (i) + 2, (i) + 18, (i) + 7, offsetof(PartySlot, stats) + (i), \
                              offsetof(PartySlot, baseStats) + (i), 1, 255, cost }
-AeonStat g_TkMenuSummonGrowStats[10] PAL_DATA("aeon_stats") = {
-    { 0, 16, 0, offsetof(PartySlot, maxHp), offsetof(PartySlot, baseHp), 4, 99999, NkzAeonGainHp },
-    { 1, 17, 1, offsetof(PartySlot, maxMp), offsetof(PartySlot, baseMp), 4, 9999, NkzAeonGainMp },
+AeonStat g_TkMenuSummonGrowStats[AEON_STAT_COUNT] PAL_DATA("aeon_stats") = {
+    { 0, 16, 0, offsetof(PartySlot, maxHp), offsetof(PartySlot, baseHp), 4, BTL_HP_BREAK_CAP, NkzAeonGainHp },
+    { 1, 17, 1, offsetof(PartySlot, maxMp), offsetof(PartySlot, baseMp), 4, BTL_MP_BREAK_CAP, NkzAeonGainMp },
     AEON_STAT(0, NkzAeonGainStr),
     AEON_STAT(1, NkzAeonGainDef),
     AEON_STAT(2, NkzAeonGainMag),
