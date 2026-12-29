@@ -30,7 +30,7 @@ void Ch_AddGrav(Chr *chr, float v)
 void Ch_ResetPos(Chr *chr)
 {
     CH_FUNC_CHECK(chr, 19);
-    chr->u828.s.triangleIndex = -1;
+    chr->clothState.s.triangleIndex = -1;
 }
 
 float Ch_GetJimen(Chr *chr)
@@ -45,7 +45,7 @@ void Ch_SetPos(Chr *chr, float x, float z)
     chr->position.x = x;
     chr->position.z = z;
     chr->previousPosition = chr->position;
-    chr->u828.s.triangleIndex = -1;
+    chr->clothState.s.triangleIndex = -1;
     chr->flags.raw |= 0x2000000;
 }
 
@@ -65,7 +65,7 @@ void Ch_SetPos3(Chr *chr, float x, float y, float z)
     chr->position.y = y;
     chr->position.z = z;
     chr->previousPosition = chr->position;
-    chr->u828.s.triangleIndex = -1;
+    chr->clothState.s.triangleIndex = -1;
     chr->flags.raw |= 0x2000000;
 }
 

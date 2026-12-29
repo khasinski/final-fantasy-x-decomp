@@ -112,7 +112,7 @@ void Ch_MotionSetHokan(Chr *chr, int v)
     chr->flags.raw &= ~0x10000;
     chr->vm.hokanFrames = v;
     if (v == 0) {
-        chr->u828.flags2 |= 1L << 34;
+        chr->clothState.flags |= 1L << CHR_CLOTH_SETTLE;
     }
 }
 
@@ -162,7 +162,7 @@ void Ch_SetBattleChrNum(Chr *chr, s32 v)
 s16 Ch_IdGetPNum(Chr *chr)
 {
     CH_FUNC_CHECK(chr, 535);
-    return chr->u828.s.triangleIndex;
+    return chr->clothState.s.triangleIndex;
 }
 
 struct Oef2Hdr *Ch_EffectGetResidentPtr(Chr *chr)

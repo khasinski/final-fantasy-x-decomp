@@ -14,10 +14,9 @@
 #include "ffx/chr_motion_names.h"
 
 typedef struct ClothSpring {
-    s16 h0;
-    s16 h2;
-    float f4;
-    float f8;
+    s16 from, to;       /* vertices */
+    float length;
+    float lengthSquared;
 } ClothSpring;
 
 typedef struct ClothVec4 {
@@ -34,15 +33,15 @@ void Sg_ClothRodMaxPin(ClothSpring *c, int n, ClothVec4 *verts)
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->h0];
-        ClothVec4 *v1 = &verts[c->h2];
+        ClothVec4 *v0 = &verts[c->from];
+        ClothVec4 *v1 = &verts[c->to];
         float d2;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
-        if (d2 > c->f8) {
+        if (d2 > c->lengthSquared) {
             float d = sqrtf(d2);
-            vu0_scale_xyz_vf4(sp, sp, c->f4 / d);
+            vu0_scale_xyz_vf4(sp, sp, c->length / d);
             vu0_add_xyz_vf4(v1, v0, sp);
         }
     }
@@ -53,15 +52,15 @@ void Sg_ClothRodMax(ClothSpring *c, int n, ClothVec4 *verts)
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->h0];
-        ClothVec4 *v1 = &verts[c->h2];
+        ClothVec4 *v0 = &verts[c->from];
+        ClothVec4 *v1 = &verts[c->to];
         float d2;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
-        if (d2 > c->f8) {
+        if (d2 > c->lengthSquared) {
             float d = sqrtf(d2);
-            vu0_scale_xyz_vf4(sp, sp, ((d - c->f4) / d) * 0.5f);
+            vu0_scale_xyz_vf4(sp, sp, ((d - c->length) / d) * 0.5f);
             vu0_add_xyz_vf4(v0, v0, sp);
             vu0_sub_xyz_vf4(v1, v1, sp);
         }
@@ -73,15 +72,15 @@ void Sg_ClothRodMinPin(ClothSpring *c, int n, ClothVec4 *verts)
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->h0];
-        ClothVec4 *v1 = &verts[c->h2];
+        ClothVec4 *v0 = &verts[c->from];
+        ClothVec4 *v1 = &verts[c->to];
         float d2;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
-        if (d2 < c->f8) {
+        if (d2 < c->lengthSquared) {
             float d = sqrtf(d2);
-            vu0_scale_xyz_vf4(sp, sp, c->f4 / d);
+            vu0_scale_xyz_vf4(sp, sp, c->length / d);
             vu0_add_xyz_vf4(v1, v0, sp);
         }
     }
@@ -92,15 +91,15 @@ void Sg_ClothRodMin(ClothSpring *c, int n, ClothVec4 *verts)
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->h0];
-        ClothVec4 *v1 = &verts[c->h2];
+        ClothVec4 *v0 = &verts[c->from];
+        ClothVec4 *v1 = &verts[c->to];
         float d2;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
-        if (d2 < c->f8) {
+        if (d2 < c->lengthSquared) {
             float d = sqrtf(d2);
-            vu0_scale_xyz_vf4(sp, sp, ((d - c->f4) / d) * 0.5f);
+            vu0_scale_xyz_vf4(sp, sp, ((d - c->length) / d) * 0.5f);
             vu0_add_xyz_vf4(v0, v0, sp);
             vu0_sub_xyz_vf4(v1, v1, sp);
         }
@@ -112,15 +111,15 @@ void Sg_ClothRodFixPin(ClothSpring *c, int n, ClothVec4 *verts)
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->h0];
-        ClothVec4 *v1 = &verts[c->h2];
+        ClothVec4 *v0 = &verts[c->from];
+        ClothVec4 *v1 = &verts[c->to];
         float d2;
         float d;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
         d = sqrtf(d2);
-        vu0_scale_xyz_vf4(sp, sp, c->f4 / d);
+        vu0_scale_xyz_vf4(sp, sp, c->length / d);
         vu0_add_xyz_vf4(v1, v0, sp);
     }
 }
@@ -130,15 +129,15 @@ void Sg_ClothRodFix(ClothSpring *c, int n, ClothVec4 *verts)
     ClothVec4 *sp = (ClothVec4 *)EE_SCRATCHPAD;
 
     for (; n--; c++) {
-        ClothVec4 *v0 = &verts[c->h0];
-        ClothVec4 *v1 = &verts[c->h2];
+        ClothVec4 *v0 = &verts[c->from];
+        ClothVec4 *v1 = &verts[c->to];
         float d2;
         float d;
 
         vu0_sub_xyz_vf4(sp, v1, v0);
         d2 = vu0_dot_xyz_vf4(sp, sp);
         d = sqrtf(d2);
-        vu0_scale_xyz_vf4(sp, sp, ((d - c->f4) / d) * 0.5f);
+        vu0_scale_xyz_vf4(sp, sp, ((d - c->length) / d) * 0.5f);
         vu0_add_xyz_vf4(v0, v0, sp);
         vu0_sub_xyz_vf4(v1, v1, sp);
     }
@@ -151,20 +150,36 @@ typedef struct ClothVert {
     float w;
 } __attribute__((aligned(8))) ClothVert;
 
+/* A vertex that follows a bone. */
+typedef struct ClothAnchor {
+    float point[4];
+    s16 bone;
+    u8 pad12[0xE];
+} ClothAnchor;
+
+/* The vertices of a group: pinned ones first, loose ones, then the anchors. After them two more arrays of the same
+ * length hold the velocities and the previous positions. */
 typedef struct ClothMeshGroup {
-    s8 pad0[8];
+    s16 pinned_count;       /* taken from the model */
+    s16 h2;
+    float gravity;
     u16 *indices;
-    s8 padC[7];
-    s8 fixed_count;
-    s8 pad14[8];
-    s16 vert_count;
-    s8 pad1E[6];
+    s16 *springs;           /* lists of ClothSpring with a head of six s16: type and count */
+    u8 pad10[2];
+    s8 collider_count;
+    s8 fixed_count;         /* anchors */
+    s16 *colliders;
+    float damping;
+    s16 vert_count;         /* pinned and loose */
+    s16 free_count;         /* the last loose ones ignore the colliders */
+    ClothAnchor *anchors;
 } ClothMeshGroup;
 
 typedef struct ClothMeshInfo {
-    s8 pad0[0x18];
+    u16 bone;
+    u8 pad2[0x16];
     u16 group_count;
-    s8 pad1A[2];
+    u8 pad1A[2];
     ClothMeshGroup *groups;
 } ClothMeshInfo;
 
@@ -173,12 +188,31 @@ typedef struct ClothWork {
     s8 pad4[4];
     ClothVert *src_verts;
     ClothVert *dst_verts;
-    s8 pad10[0x20];
+    s8 pad10[0x10];
+    float lastX, lastY, lastZ; /* place of the bone in the last step */
+    u8 pad2C[4];
 } ClothWork;
+
+enum { CLOTH_SPHERE, CLOTH_PLANE, CLOTH_ELLIPSOID };
+
+typedef struct ClothCollider {
+    float radius;
+    float radiusSquared;
+    s16 shape;              /* CLOTH_SPHERE and so on */
+    s16 bone;
+    float axisScale;        /* of an ellipsoid */
+    float center[4];
+    float normal[4];        /* or axis */
+    u8 pad30[0x10];
+} ClothCollider;
 
 typedef struct ClothModelHdr {
     u8 pad0[6];
     u16 cloth_count;
+    u8 pad8[0x24];
+    u16 collider_count;
+    u8 pad2E[2];
+    ClothCollider *colliders;
 } ClothModelHdr;
 
 typedef struct ChrClothView {
@@ -308,10 +342,10 @@ void Sg_MatrixApplyVec3(Vec4 *dst, const Vec4 *basis, const Vec4 *direction)
 
 void Ch_ClothSetFast(Chr *c) {
  c->clothFast = 1;
- c->u828.s.f828 = 0;
+ c->clothState.s.maxFollow = 0;
  switch(c->id) {
  case 7: case 107: c->clothFastRepeat=20; break;
- case 2: case 3: case 45: case 102: case 103: c->clothFastRepeat=10; c->u828.s.f828=2.0f; break;
+ case 2: case 3: case 45: case 102: case 103: c->clothFastRepeat=10; c->clothState.s.maxFollow=2.0f; break;
  case 6: case 106: c->clothFastRepeat=15; break;
  case 1: case 4: case 44: case 101: case 104: case 122: c->clothFastRepeat=10; break;
  default:c->clothFastRepeat=1;break;
@@ -320,14 +354,14 @@ void Ch_ClothSetFast(Chr *c) {
 
 int Ch_ClothSetAtariJimenCheck(Chr *chr)
 {
-    chr->u828.flags2 &= ~(1UL << 35);
+    chr->clothState.flags &= ~(1UL << CHR_CLOTH_GROUND_PLANE);
     if (chr->id == 2 || chr->id == 0x66) {
         switch (chr->vm.sequence) {
         case 0x2113D:
         case 0x2113E:
         case 0x2113F:
         case 0x6610CC:
-            chr->u828.flags2 |= (1UL << 35);
+            chr->clothState.flags |= (1UL << CHR_CLOTH_GROUND_PLANE);
             break;
         }
     }
@@ -381,71 +415,17 @@ void Ch_ClothEnableGrav(Chr *chr, int v)
         Sg_AssertMsg(1, g_ClothModelsExpr, g_ClothSource, 442, 0, ra);
     }
 #endif
-    w = &chr->u828.flags2;
-    *w = (*w & ~(1L << 32)) | ((u64)(v & 1) << 32);
+    w = &chr->clothState.flags;
+    *w = (*w & ~(1L << CHR_CLOTH_MOVES_Y)) | ((u64)(v & 1) << CHR_CLOTH_MOVES_Y);
 }
-
-
-
-
-typedef struct ClothGrp {
-    s16 h0;
-    s16 h2;
-    float f4;
-    u16 *idx;
-    s16 *springs;
-    u8 pad10[2];
-    s8 b12;
-    s8 b13;
-    s16 *p14;
-    float f18;
-    s16 h1C;
-    s16 h1E;
-    struct { u8 pad0[0x10]; s16 h10; u8 pad12[0xE]; } *p20;
-} ClothGrp;
-
-typedef struct ClothInfoB {
-    u16 h0;
-    u8 pad2[0x16];
-    u16 group_count;
-    u8 pad1A[2];
-    ClothGrp *groups;
-} ClothInfoB;
-
-typedef struct ClothWorkB {
-    ClothInfoB *info;
-    s8 pad4[4];
-    ClothVert *src_verts;
-    ClothVert *dst_verts;
-    s8 pad10[0x10];
-    float f20, f24, f28;
-    u8 pad2C[4];
-} ClothWorkB;
-
-typedef struct ClothCol {
-    float f0;
-    float f4;
-    s16 h8;
-    s16 hA;
-    float fC;
-    u8 pad10[0x30];
-} ClothCol;
-
-typedef struct ClothHdrB {
-    u8 pad0[6];
-    u16 cloth_count;
-    u8 pad8[0x24];
-    u16 h2C;
-    u8 pad2E[2];
-    ClothCol *cols;
-} ClothHdrB;
 
 void Sg_CreateVectorFromHV(void *out, float a, float b);
 void sceVu0TransposeMatrix(void *a, void *b);
 
-#define CF(off, T) (*(T *)((u8 *)chr + (off)))
 #define SPR ((ClothVec4 *)EE_SCRATCHPAD)
-#define BONE(n) ((u8 *)CF(0x320, u8 *) + (n) * 0x140 + 0x90)
+#define BONE(n) (chr->slots[n].baseMatrix)
+#define CLOTH_HDR(chr) ((ClothModelHdr *)(chr)->hdr)
+#define COLLIDER_WORK(chr, n) ((ClothVec4 *)((u8 *)(chr)->collisionWork + (n) * 0x60)) /* center and normal, relative to the cloth */
 
 /* DEBT(TYPE): non-void (no value is produced): v0 stays live at the exit, which keeps the first flag test out of the delay slot */
 int Sg_ClothStep(Chr *chr)
@@ -464,8 +444,8 @@ int Sg_ClothStep(Chr *chr)
     ClothVec4 v180;
     float pad190[16];
     float scale, wind, f27, f25, f23, dist, f28, f24, f20, damp, len;
-    ClothWorkB *work;
-    ClothInfoB *info;
+    ClothWork *work;
+    ClothMeshInfo *info;
     int repeat;
     int soft;
     int reset;
@@ -475,7 +455,7 @@ int Sg_ClothStep(Chr *chr)
     int i, j, k, c;
     float *m3;
     u16 *idx;
-    ClothCol *col;
+    ClothCollider *col;
     ClothVec4 *cw;
     ClothVert *v;
     ClothVec4 *spr = (ClothVec4 *)EE_SCRATCHPAD;
@@ -486,11 +466,11 @@ int Sg_ClothStep(Chr *chr)
     if (!((s32)(((s64)chr->flags.raw << 10) >> 32) & 1)) {
         NO_RESULT;
     }
-    scale = *(float *)(CF(0x1D0, u8 *) + 0x3C);
-    if ((u32)(chr->u828.flags2 >> 35) & 1) {
-        chr->u828.flags2 &= ~(1UL << 34);
+    scale = chr->param->invDataScale;
+    if ((u32)(chr->clothState.flags >> CHR_CLOTH_GROUND_PLANE) & 1) {
+        chr->clothState.flags &= ~(1UL << CHR_CLOTH_SETTLE);
     }
-    has_plane = (u32)(chr->u828.flags2 >> 35) & 1;
+    has_plane = (u32)(chr->clothState.flags >> CHR_CLOTH_GROUND_PLANE) & 1;
     if ((u32)((u64)chr->flags.raw >> 33) & 1) {
         wind = chr->windSpeed * scale;
         Sg_CreateVectorFromHV(&v120, chr->windDirH, chr->windDirV);
@@ -505,82 +485,82 @@ int Sg_ClothStep(Chr *chr)
     } else
 #endif
     {
-        f27 = CF(0x820, float);
-        f25 = CF(0x824, float);
+        f27 = chr->clothFollowY;
+        f25 = chr->clothFollowXZ;
     }
     wp = &v100;
-    vu0_sub_xyz_vf4(wp, &CF(0x690, float), &CF(0x6A0, float));
-    f23 = CF(0x14, float) - CF(0x24, float);
+    vu0_sub_xyz_vf4(wp, &chr->previousBottom, &chr->bottom);
+    f23 = chr->position.y - chr->previousPosition.y;
     dist = sqrtf(vu0_dot_xyz_vf4(wp, wp));
     f28 = 0.0f;
     if (MsBattleCheck() != 0) {
-        chr->u828.flags2 &= ~(1UL << 34);
+        chr->clothState.flags &= ~(1UL << CHR_CLOTH_SETTLE);
         dist = 0.0f;
         f24 = 17.0f;
         f23 = 0.0f;
-        if (CF(0, u16) == 3 && (u32)(CF(0x738, s32) - 0x310B0) < 2) {
+        if (chr->id == 3 && (u32)(chr->vm.sequence - 0x310B0) < 2) {
             f25 = 0.0f;
             f27 = 0.0f;
         }
-        if (chr->u828.s.f828 != 0.0f) {
-            f28 = chr->u828.s.f828;
+        if (chr->clothState.s.maxFollow != 0.0f) {
+            f28 = chr->clothState.s.maxFollow;
         }
     } else {
         int far = (0.1f < dist) ? 1 : 0;
         if (far) {
             f24 = 3.4f;
-            if ((u32)(chr->u828.flags2 >> 33) & 1) {
+            if ((u32)(chr->clothState.flags >> CHR_CLOTH_MOTION_CHANGED) & 1) {
                 f24 = 1.7f;
             }
         } else {
             f24 = 0.3f;
-            if ((u32)(chr->u828.flags2 >> 33) & 1) {
+            if ((u32)(chr->clothState.flags >> CHR_CLOTH_MOTION_CHANGED) & 1) {
                 f24 = 0.15f;
             }
         }
     }
     f20 = scale * scale;
-    chr->u828.flags2 &= ~(1UL << 33);
+    chr->clothState.flags &= ~(1UL << CHR_CLOTH_MOTION_CHANGED);
     repeat = 0;
     f23 *= f20;
     reset = 0;
-    if (chr->clothFast != 0 || f24 < dist || ((u32)(chr->u828.flags2 >> 34) & 1)) {
+    if (chr->clothFast != 0 || f24 < dist || ((u32)(chr->clothState.flags >> CHR_CLOTH_SETTLE) & 1)) {
         reset = 1;
         repeat = chr->clothFastRepeat;
     }
-    chr->u828.flags2 &= ~(1UL << 34);
+    chr->clothState.flags &= ~(1UL << CHR_CLOTH_SETTLE);
     if (has_plane) {
-        CF(0x1C, float) = 1.0f;
+        chr->position.w = 1.0f;
         v170.x = 0.0f;
         v170.y = 0.0f;
         v170.z = 0.0f;
         v170.w = 1.0f;
         m3 = frame;
-        sceVu0TransposeMatrix(m3, &CF(0x230, float));
+        sceVu0TransposeMatrix(m3, chr->rootBone.matrix50);
         {
             ClothVec4 *p170;
 
-            Sg_MatrixApplyVec3((p170 = &v170, (Vec4 *)&v180), (Vec4 *)m3, (Vec4 *)&CF(0x80, float));
-            sceVu0ApplyMatrix(&v160, &CF(0x1F0, float), p170);
+            Sg_MatrixApplyVec3((p170 = &v170, (Vec4 *)&v180), (Vec4 *)m3, (Vec4 *)chr->normal);
+            sceVu0ApplyMatrix(&v160, chr->rootBone.matrix10, p170);
         }
     }
     do {
-        for (i = 0; i < CF(0x1CC, ClothHdrB *)->cloth_count; i++) {
+        for (i = 0; i < CLOTH_HDR(chr)->cloth_count; i++) {
             ClothVert *verts;
 
-            work = &CF(0x1C8, ClothWorkB *)[i];
+            work = &((ClothWork *)chr->ents)[i];
             info = work->info;
             if (info->group_count == 0) {
                 continue;
             }
-            sceVu0MulMatrix(m1, &CF(0x1F0, float), BONE(info->h0));
+            sceVu0MulMatrix(m1, chr->rootBone.matrix10, BONE(info->bone));
             soft = chr->clothFast == 0;
             if ((s32)(((s64)chr->flags.raw << 9) >> 32) & 1) {
                 v150.x = v150.y = v150.z = 0.0f;
             } else {
-                v150.x = work->f20 - m1[12];
-                v150.y = work->f24 - m1[13];
-                v150.z = work->f28 - m1[14];
+                v150.x = work->lastX - m1[12];
+                v150.y = work->lastY - m1[13];
+                v150.z = work->lastZ - m1[14];
                 len = vu0_dot_xyz_vf4(&v150, &v150);
                 len = sqrtf(len);
                 if (f24 < len) {
@@ -595,11 +575,11 @@ int Sg_ClothStep(Chr *chr)
                     v150.z *= f20;
                     len = len * len;
                     if (f28 != 0.0f) {
-                        if (chr->u828.s.f828 < len) {
-                            len = chr->u828.s.f828;
+                        if (chr->clothState.s.maxFollow < len) {
+                            len = chr->clothState.s.maxFollow;
                         }
                     }
-                    if ((s32)(chr->u828.flags2 >> 32) & 1) {
+                    if ((s32)(chr->clothState.flags >> CHR_CLOTH_MOVES_Y) & 1) {
                         v150.y = (v150.y + f23) * f27;
                     } else {
                         v150.y = 0.0f;
@@ -612,19 +592,19 @@ int Sg_ClothStep(Chr *chr)
                     }
                 }
             }
-            work->f20 = m1[12];
-            work->f24 = m1[13];
-            work->f28 = m1[14];
+            work->lastX = m1[12];
+            work->lastY = m1[13];
+            work->lastZ = m1[14];
             sceVu0InversMatrix(m0, m1);
-            for (c = 0; c < CF(0x1CC, ClothHdrB *)->h2C; c++) {
-                col = &CF(0x1CC, ClothHdrB *)->cols[c];
-                cw = (ClothVec4 *)(CF(0x324, u8 *) + c * 0x60);
+            for (c = 0; c < CLOTH_HDR(chr)->collider_count; c++) {
+                col = &CLOTH_HDR(chr)->colliders[c];
+                cw = COLLIDER_WORK(chr, c);
 
-                sceVu0MulMatrix(m2, &CF(0x1F0, float), BONE(col->hA));
-                if ((u32)((u16)col->h8 - 1) < 2) {
-                    Sg_MatrixApplyVec3((Vec4 *)(cw + 1), (Vec4 *)BONE(col->hA), (Vec4 *)((u8 *)col + 0x20));
+                sceVu0MulMatrix(m2, chr->rootBone.matrix10, BONE(col->bone));
+                if ((u32)((u16)col->shape - CLOTH_PLANE) < 2) {
+                    Sg_MatrixApplyVec3((Vec4 *)(cw + 1), (Vec4 *)BONE(col->bone), (Vec4 *)col->normal);
                 }
-                sceVu0ApplyMatrix(SPR, m2, (u8 *)col + 0x10);
+                sceVu0ApplyMatrix(SPR, m2, col->center);
                 sceVu0ApplyMatrix(cw, m0, SPR);
                 cw->x *= f20;
                 cw->y *= f20;
@@ -637,16 +617,16 @@ int Sg_ClothStep(Chr *chr)
                 v170.z *= f20;
             }
             m3 = frame;
-            sceVu0InversMatrix(m3, BONE(info->h0));
+            sceVu0InversMatrix(m3, BONE(info->bone));
             verts = work->dst_verts;
             for (j = 0; j < info->group_count; j++) {
-                ClothGrp *grp = &info->groups[j];
+                ClothMeshGroup *grp = &info->groups[j];
                 s16 *sp;
                 int type;
 
                 damp = 0.0f;
                 if (soft) {
-                    damp = grp->f18;
+                    damp = grp->damping;
                 }
                 {
                     int r = rand() % 1000;
@@ -660,28 +640,28 @@ int Sg_ClothStep(Chr *chr)
                 if (reset) {
                     v100.y = scale * 100.0f * 1000.0f;
                 } else {
-                    v100.y = v100.y + grp->f4 * scale;
+                    v100.y = v100.y + grp->gravity * scale;
                 }
-                v100.y = v100.y + grp->f4 * scale;
+                v100.y = v100.y + grp->gravity * scale;
                 k = 0;
                 Sg_MatrixApplyVec3((Vec4 *)wp, (Vec4 *)m0, (Vec4 *)wp);
-                for (; k < grp->b13; k++) {
-                    sceVu0MulMatrix(m2, m3, BONE(grp->p20[k].h10));
-                    sceVu0ApplyMatrix(&verts[grp->h1C + k], m2, &grp->p20[k]);
+                for (; k < grp->fixed_count; k++) {
+                    sceVu0MulMatrix(m2, m3, BONE(grp->anchors[k].bone));
+                    sceVu0ApplyMatrix(&verts[grp->vert_count + k], m2, &grp->anchors[k]);
                 }
-                total = grp->h1C + grp->b13;
-                idx = grp->idx;
-                for (k = 0; k < grp->h0; k++) {
+                total = grp->vert_count + grp->fixed_count;
+                idx = grp->indices;
+                for (k = 0; k < grp->pinned_count; k++) {
                     verts[k] = work->src_verts[*idx++];
                 }
                 if (soft) {
-                    for (k = grp->h0; k < grp->h1C; k++) {
+                    for (k = grp->pinned_count; k < grp->vert_count; k++) {
                         verts[k].x += v100.x + verts[k + total].x;
                         verts[k].y += v100.y + verts[k + total].y;
                         verts[k].z += v100.z + verts[k + total].z;
                     }
                 } else {
-                    for (k = grp->h0; k < grp->h1C; k++) {
+                    for (k = grp->pinned_count; k < grp->vert_count; k++) {
                         verts[k].x += v100.x;
                         verts[k].y += v100.y;
                         verts[k].z += v100.z;
@@ -715,33 +695,33 @@ int Sg_ClothStep(Chr *chr)
                     }
                     sp = (s16 *)((ClothSpring *)sp + n);
                 }
-                for (k = grp->h0; k < grp->h1C - grp->h1E; k++) {
+                for (k = grp->pinned_count; k < grp->vert_count - grp->free_count; k++) {
                     ClothVert *vel, *prev;
 
                     v = &verts[k];
 
-                    for (c = 0; c < grp->b12; c++) {
-                        int ci = grp->p14[c];
+                    for (c = 0; c < grp->collider_count; c++) {
+                        int ci = grp->colliders[c];
 
-                        col = &CF(0x1CC, ClothHdrB *)->cols[ci];
-                        cw = (ClothVec4 *)(CF(0x324, u8 *) + ci * 0x60);
+                        col = &CLOTH_HDR(chr)->colliders[ci];
+                        cw = COLLIDER_WORK(chr, ci);
 
-                        if (col->h8 == 0) {
+                        if (col->shape == CLOTH_SPHERE) {
                             vu0_sub_xyz_vf4(spr, v, cw);
                             len = vu0_dot_xyz_vf4(spr, spr);
-                            if (len < col->f4) {
+                            if (len < col->radiusSquared) {
                                 len = sqrtf(len);
                                 spr->x /= len;
                                 spr->y /= len;
                                 spr->z /= len;
-                                spr->x *= col->f0 - len;
-                                spr->y *= col->f0 - len;
-                                spr->z *= col->f0 - len;
+                                spr->x *= col->radius - len;
+                                spr->y *= col->radius - len;
+                                spr->z *= col->radius - len;
                                 v->x += spr->x;
                                 v->y += spr->y;
                                 v->z += spr->z;
                             }
-                        } else if (col->h8 == 2) {
+                        } else if (col->shape == CLOTH_ELLIPSOID) {
                             ClothVec4 v1D0;
                             float d;
                             float e;
@@ -751,14 +731,14 @@ int Sg_ClothStep(Chr *chr)
                             vu0_scale_xyz_vf4(spr, cw + 1, d);
                             vu0_sub_xyz_vf4(spr, &v1D0, spr);
                             e = vu0_dot_xyz_vf4(spr, spr);
-                            d = d * col->fC;
+                            d = d * col->axisScale;
                             len = e + d * d;
-                            if (len < col->f4) {
-                                len = col->f0 / sqrtf(len);
+                            if (len < col->radiusSquared) {
+                                len = col->radius / sqrtf(len);
                                 vu0_scale_xyz_vf4(spr, &v1D0, len);
                                 vu0_add_xyz_vf4(v, cw, spr);
                             }
-                        } else if (col->h8 == 1) {
+                        } else if (col->shape == CLOTH_PLANE) {
                             vu0_sub_xyz_vf4(spr, v, cw);
                             len = vu0_dot_xyz_vf4(spr, cw + 1);
                             if (len < 0.0f) {
@@ -790,7 +770,7 @@ int Sg_ClothStep(Chr *chr)
                     *prev = *v;
                     idx++;
                 }
-                for (; k < grp->h1C; k++) {
+                for (; k < grp->vert_count; k++) {
                     ClothVert *vel, *prev;
 
                     v = &verts[k];

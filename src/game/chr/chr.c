@@ -1011,11 +1011,11 @@ void Ch_WorkRestore(Chr *dst, Chr *src)
     dst->fixHeight = src->fixHeight;
     dst->camHeight = src->camHeight;
     dst->hiju = src->hiju;
-    dst->f508 = src->f508;
+    dst->groundDistance = src->groundDistance;
     dst->weight = src->weight;
-    dst->f820 = src->f820;
-    dst->f824 = src->f824;
-    dst->u828.s.f828 = src->u828.s.f828;
+    dst->clothFollowY = src->clothFollowY;
+    dst->clothFollowXZ = src->clothFollowXZ;
+    dst->clothState.s.maxFollow = src->clothState.s.maxFollow;
 
     *(ChrBlk54 *)dst->tweens = *(ChrBlk54 *)src->tweens;
     *(ChrBlk80 *)dst->moves = *(ChrBlk80 *)src->moves;
@@ -1160,7 +1160,7 @@ Chr *Ch_Allocate(s32 inputId)
     chr->param = blk;
     chr->active = 1;
     Ch_CbMapping(chr, blk);
-    chr->w7F0 = -1;
+    chr->missingSequence = -1;
     chr->eventCharId = -1;
     chr->bindTargetId = -1;
     Ch_SetPos3(chr, 0.0f, 0.0f, 0.0f);
@@ -1245,12 +1245,12 @@ Chr *Ch_Allocate(s32 inputId)
                 chr->flags.raw |= 2;
             }
         }
-        chr->f820 = g_ChrIdFloats[0].f4;
-        chr->f824 = g_ChrIdFloats[0].f8;
+        chr->clothFollowY = g_ChrIdFloats[0].f4;
+        chr->clothFollowXZ = g_ChrIdFloats[0].f8;
         for (k = 1; k < 13; k++) {
             if (chr->id == g_ChrIdFloats[k].id) {
-                chr->f820 = g_ChrIdFloats[k].f4;
-                chr->f824 = g_ChrIdFloats[k].f8;
+                chr->clothFollowY = g_ChrIdFloats[k].f4;
+                chr->clothFollowXZ = g_ChrIdFloats[k].f8;
             }
         }
     }

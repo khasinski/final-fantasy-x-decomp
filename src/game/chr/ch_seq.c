@@ -958,9 +958,9 @@ char *Ch_MotionGetName(int id)
 #ifdef FFX_TARGET_OPM
 void Ch_ReportMissingMotion(Chr *chr, s32 sequence)
 {
-    if (chr->w7F0 != sequence) {
+    if (chr->missingSequence != sequence) {
         char *name = g_ChSeqEmpty;
-        chr->w7F0 = sequence;
+        chr->missingSequence = sequence;
         DebugPrintfEuc(g_ChSeqMissingFmt, chr->name, name, sequence);
     }
 }
@@ -1038,7 +1038,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
     if (vm->sequence == seq && vm->restart == 0) {
         return 1;
     }
-    chr->u828.flags2 |= 0x200000000ULL;
+    chr->clothState.flags |= 1ULL << CHR_CLOTH_MOTION_CHANGED;
     vm->restart = 0;
     if ((chr->id & 0xF000) == 0 && (vm->sequence & 0xFFFF0000) != (seq & 0xFFFF0000)) {
         vm->nextHokan = 1;
@@ -1094,13 +1094,13 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                     if (vm->nextHokan != 0) {
                         vm->hokanFrames = vm->nextHokan;
                         vm->nextHokan = 0;
-                        chr->u828.flags2 |= 0x400000000ULL;
+                        chr->clothState.flags |= 1ULL << CHR_CLOTH_SETTLE;
                     } else {
                         vm->hokanFrames = 4;
                     }
                     d1a0 = chr->flags.raw | 0x1000000;
                     w10 = hdl->group;
-                    chr->w7F0 = c_neg1;
+                    chr->missingSequence = c_neg1;
                     chr->motionGroup = w10;
                     chr->flags.raw = d1a0;
                     chr->b7F9 = 0;

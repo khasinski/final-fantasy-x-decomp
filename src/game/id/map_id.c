@@ -45,7 +45,7 @@ void Sg_IdSetPtr(GuideSrc *map) {
     }
     for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
         if (chr->active != 0) {
-            chr->u828.s.triangleIndex = -1;
+            chr->clothState.s.triangleIndex = -1;
         }
     }
 }
@@ -282,7 +282,7 @@ s32 Sg_IdWalk(Chr *chr, float *pos, s32 idx)
         chr->triangle[2][0] = (float)v[2]->x;
         chr->triangle[2][1] = (float)v[2]->y;
         chr->triangle[2][2] = (float)v[2]->z;
-        chr->u828.s.triangleIndex = idx;
+        chr->clothState.s.triangleIndex = idx;
         return 0;
     }
 check_next:
@@ -545,12 +545,12 @@ void Sg_IdChrMove(Chr *chr)
     ignore = 0;
     if (Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0) {
         ignore = 1;
-        chr->u828.s.triangleIndex = -1;
+        chr->clothState.s.triangleIndex = -1;
     }
-    if (chr->u828.s.triangleIndex == -1) {
-        chr->u828.s.triangleIndex = Sg_IdFindTriangle(pos);
+    if (chr->clothState.s.triangleIndex == -1) {
+        chr->clothState.s.triangleIndex = Sg_IdFindTriangle(pos);
     }
-    tri = chr->u828.s.triangleIndex;
+    tri = chr->clothState.s.triangleIndex;
     pos[0] += chr->displacement[0] * scale;
     pos[1] = 0.0f;
     pos[2] += chr->displacement[2] * scale;
@@ -571,24 +571,24 @@ void Sg_IdChrMove(Chr *chr)
                 return;
             }
             g_SgIdWalkDepth = 0;
-            if (Sg_IdWalk(chr, pos, chr->u828.s.triangleIndex) != 0 && !(Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0)) {
-                if (chr->u828.s.triangleIndex != -1) {
+            if (Sg_IdWalk(chr, pos, chr->clothState.s.triangleIndex) != 0 && !(Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0)) {
+                if (chr->clothState.s.triangleIndex != -1) {
                     Sg_IdSlideEdge(chr->mapPosition, pos);
                 }
-                chr->u828.s.triangleIndex = tri;
+                chr->clothState.s.triangleIndex = tri;
                 i++;
             } else {
                 break;
             }
         }
     }
-    if (chr->u828.s.triangleIndex != -1 && g_SgIdTriangles != 0) {
-        chr->surface = g_SgIdTriangles[chr->u828.s.triangleIndex].surface;
+    if (chr->clothState.s.triangleIndex != -1 && g_SgIdTriangles != 0) {
+        chr->surface = g_SgIdTriangles[chr->clothState.s.triangleIndex].surface;
     } else {
         chr->surface = 0xFFFE0000;
     }
-    Sg_IdGetNormal(chr->normal, chr->u828.s.triangleIndex);
-    chr->groundY = Sg_IdGetHeight(pos, chr->u828.s.triangleIndex) / scale;
+    Sg_IdGetNormal(chr->normal, chr->clothState.s.triangleIndex);
+    chr->groundY = Sg_IdGetHeight(pos, chr->clothState.s.triangleIndex) / scale;
     chr->position.x = pos[0] / scale;
     chr->position.z = pos[2] / scale;
 }

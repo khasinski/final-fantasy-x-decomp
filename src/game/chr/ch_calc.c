@@ -726,7 +726,7 @@ void Ch_OptposCalc(Chr *chr)
     }
     v2.y -= dy1 * 0.8f;
     chr->bottomDistance = dy2;
-    chr->v6D0 = v2;
+    chr->lightTarget = v2;
 }
 
 #ifdef FFX_TARGET_OPM
@@ -1114,10 +1114,10 @@ void Ch_CalcMain(void)
                 p->grav = tmp * -2.0f;
             }
             target = (p->bottomDistance < p->thickness) ? p->thickness : p->bottomDistance;
-            p->f508 += (target - p->f508) / 30.0f;
-            if (p->groundY < p->position.y + p->grav + p->f508) {
+            p->groundDistance += (target - p->groundDistance) / 30.0f;
+            if (p->groundY < p->position.y + p->grav + p->groundDistance) {
                 p->grav = 0.0f;
-                p->position.y = p->groundY - p->f508;
+                p->position.y = p->groundY - p->groundDistance;
             }
             p->position.y += p->grav * damp;
             break;
@@ -1185,15 +1185,15 @@ s8 Ch_GuiGetTalk(void)
 }
 
 typedef struct {
-    s8 b00;
+    s8 talking;
     u8 pad01[3];
     float f04;
-    s16 h08;
-    s16 h0A;
+    s16 opening;
+    s16 goal;
     u8 pad0C;
-    u8 b0D;
+    u8 framesLeft;
     u8 pad0E;
-    u8 b0F;
+    u8 step;
 } MouthWork;
 
 void Ch_MouthInit(Chr *chr) {
@@ -1205,9 +1205,9 @@ extern u8 g_ChrMouthTalkTable[];
 /* Chooses how long the next opening lasts and how fast the mouth gets there. */
 static inline void mouth_next(MouthWork *w)
 {
-    w->b0D = ((rand() >> 5) & 3) + 1;
-    w->b0F = rand() >> 5;
-    w->b0F = w->b0F % 20 + 1;
+    w->framesLeft = ((rand() >> 5) & 3) + 1;
+    w->step = rand() >> 5;
+    w->step = w->step % 20 + 1;
 }
 
 void Ch_Mouth(Chr *chr)
@@ -1217,58 +1217,58 @@ void Ch_Mouth(Chr *chr)
 
     switch (g_ChrGuiTalkA) {
     default:
-        if (w->b00 == 0) { /* DEBT(FAKE): the same steps as case 2; one copy matches only with a goto */
-            if (w->h08 == w->h0A && w->h08 == 0) {
+        if (w->talking == 0) { /* DEBT(FAKE): the same steps as case 2; one copy matches only with a goto */
+            if (w->opening == w->goal && w->opening == 0) {
                 return;
             }
-            w->h0A = 0;
+            w->goal = 0;
             mouth_next(w);
             break;
         }
         /* fall through */
     case 1:
     case 3:
-        if (w->b0D == 0) {
-            w->h0A = rand() >> 5;
-            if (w->h0A < 0) {
-                w->h0A = -w->h0A;
+        if (w->framesLeft == 0) {
+            w->goal = rand() >> 5;
+            if (w->goal < 0) {
+                w->goal = -w->goal;
             }
-            w->h0A = w->h0A % 100 - 30;
-            if (w->h0A < 0) {
-                w->h0A = 0;
+            w->goal = w->goal % 100 - 30;
+            if (w->goal < 0) {
+                w->goal = 0;
             }
             mouth_next(w);
         }
         break;
     case 2:
-        if (w->h08 == w->h0A && w->h08 == 0) {
+        if (w->opening == w->goal && w->opening == 0) {
             return;
         }
-        w->h0A = 0;
+        w->goal = 0;
         mouth_next(w);
         break;
     }
     if (g_ChrGuiTalkA == 1) {
-        w->h0A = g_ChrMouthTalkTable[g_ChrGuiTalkB];
+        w->goal = g_ChrMouthTalkTable[g_ChrGuiTalkB];
     }
-    w->b0D--;
-    if (w->h08 != w->h0A) {
-        if (w->h08 > w->h0A) {
-            w->h08 -= w->b0F;
-            if (w->h08 < w->h0A) {
-                w->h08 = w->h0A;
+    w->framesLeft--;
+    if (w->opening != w->goal) {
+        if (w->opening > w->goal) {
+            w->opening -= w->step;
+            if (w->opening < w->goal) {
+                w->opening = w->goal;
             }
         } else {
-            w->h08 += w->b0F;
-            if (w->h08 > w->h0A) {
-                w->h08 = w->h0A;
+            w->opening += w->step;
+            if (w->opening > w->goal) {
+                w->opening = w->goal;
             }
         }
     }
     elem = Ch_OptposGetElement(chr, 13, 0);
     if (elem != 0) {
         ChrSlot *slot = &chr->slots[elem];
-        float angle = w->h08;
+        float angle = w->opening;
 
         angle /= 10.0f;
 #ifdef FFX_TARGET_OPM
@@ -1298,7 +1298,7 @@ void Ch_Mouth(Chr *chr)
         }
     }
     if (chr->textureAnim != 0) {
-        if (w->h08 > g_ChrMouthTh) {
+        if (w->opening > g_ChrMouthTh) {
             tex_anim_pos_set(chr->textureAnimSlot, 1, 0);
         } else {
             tex_anim_pos_set(chr->textureAnimSlot, 1, 1);

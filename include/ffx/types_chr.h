@@ -407,6 +407,14 @@ typedef struct ChrMotionEvent {
 
 typedef void (*ChrMotionCallback)(s32 context, s32 value);
 
+/* Bits of Chr.clothState.flags */
+enum {
+    CHR_CLOTH_MOVES_Y = 32,       /* the cloth follows vertical movement */
+    CHR_CLOTH_MOTION_CHANGED = 33,
+    CHR_CLOTH_SETTLE = 34,        /* run the extra passes */
+    CHR_CLOTH_GROUND_PLANE = 35   /* collide with the ground */
+};
+
 struct Chr {
     u16 id;
     s8 active;
@@ -505,7 +513,7 @@ struct Chr {
     float fixHeight;
     float camHeight;
     float hiju; /* Ch_SetHiju, not read */
-    float f508;
+    float groundDistance; /* height above the ground, follows bottomDistance or thickness */
     float weight; /* Ch_SetWeight, a negative one is not pushed away */
     float grav; /* falling speed, Ch_GetGrav, Ch_AddGrav */
     u8 pad514[8];
@@ -519,7 +527,7 @@ struct Chr {
     ChrVector bottom;
     ChrVector top;
     ChrVector cameraRef;
-    ChrVector v6D0;
+    ChrVector lightTarget; /* near the top, direction of point lights */
     s32 drawOrderZ; /* screen z, sort key of Ch_CompareDrawOrder */
     s32 shadowDirH; /* degrees, 0 takes g_ChrShadowDirAngle */
     u8 *work6E8; /* link records followed by CLUT uploads and image uploads */
@@ -549,7 +557,7 @@ struct Chr {
     u8 pad7B8[0x7E8 - 0x7B8];
     s32 channelFrame; /* frame the channels were stepped to */
     s32 motionFps; /* 0x1E00 is 30 frames a second */
-    s32 w7F0;
+    s32 missingSequence; /* last sequence reported as missing, -1: none */
     sptr motionGroup; /* address of the current motion group */
     s8 b7F8;
     s8 b7F9, b7FA;
@@ -564,16 +572,16 @@ struct Chr {
     float windSpeed;
     s16 clothFast; /* Ch_ClothSetFast */
     s16 clothFastRepeat;
-    float f820;
-    float f824;
+    float clothFollowY; /* how much the cloth follows the body */
+    float clothFollowXZ;
     union {
-        u64 flags2;
+        u64 flags; /* CHR_CLOTH_* are bit numbers */
         struct {
-            float f828;
+            float maxFollow; /* 0: no limit */
             u8 pad82C[0x2];
             s16 triangleIndex; /* in g_SgIdTriangles or -1, Ch_IdGetPNum */
         } s;
-    } u828;
+    } clothState;
     s32 surface; /* cached triangle flags, read as u32 to extract RGB555 */
     u8 pad834[0xC];
 };
