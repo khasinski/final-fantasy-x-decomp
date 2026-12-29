@@ -14,103 +14,103 @@
 
 void MsSetRamChrParam(int chr_id)
 {
-    SaveEquipment *wpn[2];
+    SaveEquipment *equipment[2];
     BtlChr *chr = MsGetChr(chr_id);
-    BattleChrParams *sub = &chr->params;
-    PartySlot *p = &g_SavePartySlots[chr_id];
+    BattleChrParams *params = &chr->params;
+    PartySlot *saved = &g_SavePartySlots[chr_id];
     int i, j, k;
 
-    sub->maxHp = p->maxHp;
-    sub->maxMp = p->maxMp;
-    sub->baseMaxHp = p->maxHp;
-    sub->baseMaxMp = p->maxMp;
-    sub->strength = MsCheckRange(p->stats[0] + sub->statBonuses[0], 1, 0xFF);
-    sub->defense = MsCheckRange(p->stats[1] + sub->statBonuses[1], 1, 0xFF);
-    sub->magic = MsCheckRange(p->stats[2] + sub->statBonuses[2], 1, 0xFF);
-    sub->magicDefense = MsCheckRange(p->stats[3] + sub->statBonuses[3], 1, 0xFF);
-    sub->agility = MsCheckRange(p->stats[4] + sub->statBonuses[4], 1, 0xFF);
-    sub->luck = MsCheckRange(p->stats[5] + sub->statBonuses[5], 1, 0xFF);
-    sub->evasion = MsCheckRange(p->stats[6] + sub->statBonuses[6], 0, 0xFF);
-    sub->accuracy = MsCheckRange(p->stats[7] + sub->statBonuses[7], 1, 0xFF);
-    sub->equipmentIds[0] = p->weapon;
-    sub->equipmentIds[1] = p->armor;
+    params->maxHp = saved->maxHp;
+    params->maxMp = saved->maxMp;
+    params->baseMaxHp = saved->maxHp;
+    params->baseMaxMp = saved->maxMp;
+    params->strength = MsCheckRange(saved->stats[0] + params->statBonuses[0], 1, 0xFF);
+    params->defense = MsCheckRange(saved->stats[1] + params->statBonuses[1], 1, 0xFF);
+    params->magic = MsCheckRange(saved->stats[2] + params->statBonuses[2], 1, 0xFF);
+    params->magicDefense = MsCheckRange(saved->stats[3] + params->statBonuses[3], 1, 0xFF);
+    params->agility = MsCheckRange(saved->stats[4] + params->statBonuses[4], 1, 0xFF);
+    params->luck = MsCheckRange(saved->stats[5] + params->statBonuses[5], 1, 0xFF);
+    params->evasion = MsCheckRange(saved->stats[6] + params->statBonuses[6], 0, 0xFF);
+    params->accuracy = MsCheckRange(saved->stats[7] + params->statBonuses[7], 1, 0xFF);
+    params->equipmentIds[0] = saved->weapon;
+    params->equipmentIds[1] = saved->armor;
 
     for (i = 0; i < 2; i++) {
-        wpn[i] = MsGetSaveWeapon(chr->params.equipmentIds[i], 0);
+        equipment[i] = MsGetSaveWeapon(chr->params.equipmentIds[i], 0);
     }
 
-    sub->damageFormula = 1;
-    sub->attackPower = 0x10;
-    sub->critBonus = 0;
-    sub->attackElements = 0;
-    sub->elementAbsorb = 0;
-    sub->elementNull = 0;
-    sub->elementResist = 0;
-    sub->elementWeak = 0;
+    params->damageFormula = 1;
+    params->attackPower = 0x10;
+    params->critBonus = 0;
+    params->attackElements = 0;
+    params->elementAbsorb = 0;
+    params->elementNull = 0;
+    params->elementResist = 0;
+    params->elementWeak = 0;
     for (i = 0; i < 0x19; i++) {
-        sub->attackStatus.rate[i] = 0;
+        params->attackStatus.rate[i] = 0;
     }
     for (i = 0; i < BTL_TIMED_COUNT; i++) {
-        sub->attackStatus.turns[i] = 0;
+        params->attackStatus.turns[i] = 0;
     }
-    sub->attackStatusFlags = 0;
-    sub->hasConditionalAuto = 0;
-    sub->autoStatus.flags = 0;
-    sub->autoStatus.timed = 0;
-    sub->autoStatus.flags2 = 0;
-    sub->baseAutoStatus.flags = 0;
-    sub->baseAutoStatus.timed = 0;
-    sub->baseAutoStatus.flags2 = 0;
-    sub->extraAutoStatus.flags = 0;
-    sub->extraAutoStatus.timed = 0;
-    sub->extraAutoStatus.flags2 = 0;
+    params->attackStatusFlags = 0;
+    params->hasConditionalAuto = 0;
+    params->autoStatus.flags = 0;
+    params->autoStatus.timed = 0;
+    params->autoStatus.flags2 = 0;
+    params->baseAutoStatus.flags = 0;
+    params->baseAutoStatus.timed = 0;
+    params->baseAutoStatus.flags2 = 0;
+    params->extraAutoStatus.flags = 0;
+    params->extraAutoStatus.timed = 0;
+    params->extraAutoStatus.flags2 = 0;
     for (i = 0; i < 0x19; i++) {
-        sub->statusResist[i] = 0;
+        params->statusResist[i] = 0;
     }
-    sub->extraStatusResist = 0;
+    params->extraStatusResist = 0;
     for (i = 0; i < 3; i++) {
-        sub->abilityFlags[i] = 0;
+        params->abilityFlags[i] = 0;
     }
 
     for (i = 0; i < 2; i++) {
-        if (wpn[i] != 0) {
+        if (equipment[i] != 0) {
             if (i == 0) {
-                sub->damageFormula = wpn[0]->damageFormula;
-                sub->attackPower = wpn[0]->attackPower;
+                params->damageFormula = equipment[0]->damageFormula;
+                params->attackPower = equipment[0]->attackPower;
             }
-            sub->critBonus += wpn[i]->critBonus;
+            params->critBonus += equipment[i]->critBonus;
             for (j = 0; j < 4; j++) {
-                u16 ab = wpn[i]->abilities[j];
-                if (ab != 0 && ab != 0xFF) {
-                    BattleAutoAbility *a = MsGetExcelData(ab & 0xFFF, btl.autoAbilityTable, 0);
-                    sub->attackElements |= a->attackElements;
-                    sub->elementAbsorb |= a->elements[0];
-                    sub->elementNull |= a->elements[1];
-                    sub->elementResist |= a->elements[2];
-                    sub->elementWeak |= a->elements[3];
+                u16 abilityId = equipment[i]->abilities[j];
+                if (abilityId != 0 && abilityId != 0xFF) {
+                    BattleAutoAbility *ability = MsGetExcelData(abilityId & 0xFFF, btl.autoAbilityTable, 0);
+                    params->attackElements |= ability->attackElements;
+                    params->elementAbsorb |= ability->elements[0];
+                    params->elementNull |= ability->elements[1];
+                    params->elementResist |= ability->elements[2];
+                    params->elementWeak |= ability->elements[3];
                     for (k = 0; k < 0x19; k++) {
-                        sub->attackStatus.rate[k] = MsCheckRange(sub->attackStatus.rate[k] + a->attackStatus.rate[k], 0, 0xFE);
+                        params->attackStatus.rate[k] = MsCheckRange(params->attackStatus.rate[k] + ability->attackStatus.rate[k], 0, 0xFE);
                     }
                     for (k = 0; k < BTL_TIMED_COUNT; k++) {
-                        sub->attackStatus.turns[k] = MsCheckRange(sub->attackStatus.turns[k] + a->attackStatus.turns[k], 0, 0xFE);
+                        params->attackStatus.turns[k] = MsCheckRange(params->attackStatus.turns[k] + ability->attackStatus.turns[k], 0, 0xFE);
                     }
-                    sub->attackStatusFlags |= a->attackStatusFlags;
-                    if (a->flags & 1) {
-                        sub->hasConditionalAuto = 1;
-                        sub->extraAutoStatus.flags |= a->autoStatus.flags;
-                        sub->extraAutoStatus.timed |= a->autoStatus.timed;
-                        sub->extraAutoStatus.flags2 |= a->autoStatus.flags2;
+                    params->attackStatusFlags |= ability->attackStatusFlags;
+                    if (ability->flags & 1) {
+                        params->hasConditionalAuto = 1;
+                        params->extraAutoStatus.flags |= ability->autoStatus.flags;
+                        params->extraAutoStatus.timed |= ability->autoStatus.timed;
+                        params->extraAutoStatus.flags2 |= ability->autoStatus.flags2;
                     } else {
-                        sub->baseAutoStatus.flags |= a->autoStatus.flags;
-                        sub->baseAutoStatus.timed |= a->autoStatus.timed;
-                        sub->baseAutoStatus.flags2 |= a->autoStatus.flags2;
+                        params->baseAutoStatus.flags |= ability->autoStatus.flags;
+                        params->baseAutoStatus.timed |= ability->autoStatus.timed;
+                        params->baseAutoStatus.flags2 |= ability->autoStatus.flags2;
                     }
                     for (k = 0; k < 0x19; k++) {
-                        sub->statusResist[k] = MsCheckRange(sub->statusResist[k] + a->statusResist[k], 0, 0xFF);
+                        params->statusResist[k] = MsCheckRange(params->statusResist[k] + ability->statusResist[k], 0, 0xFF);
                     }
-                    sub->extraStatusResist |= a->resistFlags;
+                    params->extraStatusResist |= ability->resistFlags;
                     for (k = 0; k < 3; k++) {
-                        sub->abilityFlags[k] |= a->abilityFlags[k];
+                        params->abilityFlags[k] |= ability->abilityFlags[k];
                     }
                 }
             }
@@ -118,8 +118,8 @@ void MsSetRamChrParam(int chr_id)
     }
 
     MsLimitStatusProcess(chr_id, chr, -1);
-    sub->currentHp = MsCheckRange(sub->currentHp, 0, sub->maxHp);
-    sub->currentMp = MsCheckRange(sub->currentMp, 0, sub->maxMp);
+    params->currentHp = MsCheckRange(params->currentHp, 0, params->maxHp);
+    params->currentMp = MsCheckRange(params->currentMp, 0, params->maxMp);
 }
 
 void MsSetCTBlistEntry(int slot, int id, const s32 *ctb) {
@@ -127,14 +127,14 @@ void MsSetCTBlistEntry(int slot, int id, const s32 *ctb) {
     btl.turnOrder[slot].value = (u16)ctb[id];
 }
 
-void MsAdvanceCTBlistChr(int id, int a1, s32 *a2, u8 *a3, u8 *a4) {
+void MsAdvanceCTBlistChr(int id, int rank, s32 *ctb, u8 *hasteTurns, u8 *slowTurns) {
     BtlChr *c = MsGetChr(id);
-    a2[id] += MsGetNextCTB(c, a1, a3[id], a4[id]);
-    if ((u8)(a3[id] - 1) < 0xFD) {
-        a3[id]--;
+    ctb[id] += MsGetNextCTB(c, rank, hasteTurns[id], slowTurns[id]);
+    if ((u8)(hasteTurns[id] - 1) < 0xFD) {
+        hasteTurns[id]--;
     }
-    if ((u8)(a4[id] - 1) < 0xFD) {
-        a4[id]--;
+    if ((u8)(slowTurns[id] - 1) < 0xFD) {
+        slowTurns[id]--;
     }
 }
 
@@ -145,8 +145,8 @@ extern CtbListEntry g_BtlCtbList[32]; /* btl.turnOrder */
 CtbListEntry *MsGetCTBlist(s32 *out_cnt)
 {
     s32 ctb[0x20];
-    u8 spd[0x20];
-    u8 slw[0x20];
+    u8 hasteTurns[0x20];
+    u8 slowTurns[0x20];
     s32 order_cnt;
     int act_id = -1;
     int ord_idx;
@@ -162,8 +162,8 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
 
     for (slot = 0; slot < 0x1F; slot++) {
         BtlChr *c = MsGetChr(slot);
-        spd[slot] = c->params.statusTurns[BTL_HASTE];
-        slw[slot] = c->params.statusTurns[BTL_SLOW];
+        hasteTurns[slot] = c->params.statusTurns[BTL_HASTE];
+        slowTurns[slot] = c->params.statusTurns[BTL_SLOW];
         if (c->participation.bytes.active != 0 && c->ctbListOn != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1)) {
             ctb[slot] = c->params.ctb;
         } else {
@@ -178,8 +178,8 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
     if (act_id >= 0 && ctb[act_id] >= 0) {
         MsSetCTBlistEntry(0, act_id, ctb);
         slot = 1;
-        MsCalcDamageCTB(&g_MsBtlPreviewCommand, ctb, cost, spd, slw);
-        MsAdvanceCTBlistChr(act_id, cost, ctb, spd, slw);
+        MsCalcDamageCTB(&g_MsBtlPreviewCommand, ctb, cost, hasteTurns, slowTurns);
+        MsAdvanceCTBlistChr(act_id, cost, ctb, hasteTurns, slowTurns);
     }
 
     while (slot < 0x20) {
@@ -206,7 +206,7 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
         }
         MsSetCTBlistEntry(slot, ord_list[ord_idx], ctb);
         slot++;
-        MsAdvanceCTBlistChr(ord_list[ord_idx], 3, ctb, spd, slw);
+        MsAdvanceCTBlistChr(ord_list[ord_idx], 3, ctb, hasteTurns, slowTurns);
         ord_idx++;
         order_cnt--;
     }
