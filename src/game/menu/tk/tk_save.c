@@ -2244,266 +2244,268 @@ loop:
         TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_WRITING));
         *subWindow = MenuSubCmd_OpenC(TkMenuSaveMes(SAVE_TEXT_WAIT), 0, 0);
         MenuSaveLoad_FinishSyncToggle();
-        *state = 0x40;
+        *state = SAVE_WAIT_WRITE;
         break;
     }
-    case 0x40:
+    case SAVE_WAIT_WRITE:
         if (MenuSaveLoad_FinishSyncToggle() != 0) {
-            *state = 0x41;
-            st = 0x41;
+            *state = SAVE_CHECK_DIR;
+            st = SAVE_CHECK_DIR;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         break;
-    case 0x41: {
-        char buf[0x80];
+    case SAVE_CHECK_DIR: {
+        char path[0x80];
         int r;
 
-        MenuSave_PathDir(buf, g_TkMenuSaveSelectedSlot);
-        r = TkMcGetDir(buf, 0, 1, &g_TkMenuMcDirInfo);
+        MenuSave_PathDir(path, g_TkMenuSaveSelectedSlot);
+        r = TkMcGetDir(path, 0, 1, &g_TkMenuMcDirInfo);
         if (r == 0) {
-            *state = 0x42;
-            st = 0x42;
+            *state = SAVE_CHECK_DIR_WAIT;
+            st = SAVE_CHECK_DIR_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x42: {
+    case SAVE_CHECK_DIR_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res > 0) {
-                *state = 0x45;
-                st = 0x45;
+                *state = SAVE_CHECK_ICON;
+                st = SAVE_CHECK_ICON;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (res == -4 || res == 0) {
-                *state = 0x43;
-                st = 0x43;
+                *state = SAVE_CREATE_DIR;
+                st = SAVE_CREATE_DIR;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceCheckDir, res);
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x43: {
-        char buf[0x80];
+    case SAVE_CREATE_DIR: {
+        char path[0x80];
         int r;
 
-        MenuSave_PathDir(buf, g_TkMenuSaveSelectedSlot);
-        r = TkMcMkdir(buf);
+        MenuSave_PathDir(path, g_TkMenuSaveSelectedSlot);
+        r = TkMcMkdir(path);
         if (r == 0) {
-            *state = 0x44;
-            st = 0x44;
+            *state = SAVE_CREATE_DIR_WAIT;
+            st = SAVE_CREATE_DIR_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x44: {
+    case SAVE_CREATE_DIR_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res == -4 || res == 0) {
-                *state = 0x45;
-                st = 0x45;
+                *state = SAVE_CHECK_ICON;
+                st = SAVE_CHECK_ICON;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceMakeDir, res);
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x45: {
-        char buf[0x80];
+    case SAVE_CHECK_ICON: {
+        char path[0x80];
         int r;
 
-        MenuSave_PathIcon(buf, g_TkMenuSaveSelectedSlot);
-        r = TkMcGetDir(buf, 0, 1, &g_TkMenuMcDirInfo);
+        MenuSave_PathIcon(path, g_TkMenuSaveSelectedSlot);
+        r = TkMcGetDir(path, 0, 1, &g_TkMenuMcDirInfo);
         if (r == 0) {
-            *state = 0x46;
-            st = 0x46;
+            *state = SAVE_CHECK_ICON_WAIT;
+            st = SAVE_CHECK_ICON_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x46: {
+    case SAVE_CHECK_ICON_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res > 0) {
+                /* An existing .ico of the same size in KiB is reused.
+                 * The icon.sys title is always rebuilt with the new time. */
                 if ((g_TkMenuMcDirInfo.size + 0x3FF) / 1024 == (g_TkMenuSaveIconSize + 0x3FF) / 1024) {
-                    *state = 0x4D;
-                    st = 0x4D;
+                    *state = SAVE_OPEN_ICON_SYS;
+                    st = SAVE_OPEN_ICON_SYS;
                 } else {
-                    *state = 0x47;
-                    st = 0x47;
+                    *state = SAVE_OPEN_ICON;
+                    st = SAVE_OPEN_ICON;
                 }
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             if (res == -4 || res == 0) {
-                *state = 0x47;
-                st = 0x47;
+                *state = SAVE_OPEN_ICON;
+                st = SAVE_OPEN_ICON;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceCheckIcon, res);
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x47: {
-        char buf[0x80];
+    case SAVE_OPEN_ICON: {
+        char path[0x80];
         int r;
 
-        MenuSave_PathIcon(buf, g_TkMenuSaveSelectedSlot);
-        r = TkMcOpen(buf, 0x202);
+        MenuSave_PathIcon(path, g_TkMenuSaveSelectedSlot);
+        r = TkMcOpen(path, SAVE_OPEN_WRITE_CREATE);
         if (r == 0) {
-            *state = 0x48;
-            st = 0x48;
+            *state = SAVE_OPEN_ICON_WAIT;
+            st = SAVE_OPEN_ICON_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x48: {
+    case SAVE_OPEN_ICON_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
                 g_TkMenuMcFileHandle = res;
-                *state = 0x49;
-                st = 0x49;
+                *state = SAVE_WRITE_ICON;
+                st = SAVE_WRITE_ICON;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceOpenIcon, res);
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x49: {
-        int sz = g_TkMenuSaveIconSize;
-        int r = MenuSave_McWrite(g_TkMenuMcFileHandle, MENU_SAVE_ICON, sz);
+    case SAVE_WRITE_ICON: {
+        int iconBytes = g_TkMenuSaveIconSize;
+        int r = MenuSave_McWrite(g_TkMenuMcFileHandle, MENU_SAVE_ICON, iconBytes);
 
         if (r == 0) {
-            *state = 0x4A;
-            st = 0x4A;
+            *state = SAVE_WRITE_ICON_WAIT;
+            st = SAVE_WRITE_ICON_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x4A: {
+    case SAVE_WRITE_ICON_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
-                *state = 0x4B;
-                st = 0x4B;
+                *state = SAVE_CLOSE_ICON;
+                st = SAVE_CLOSE_ICON;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceWriteIcon, res);
             break;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x4B: {
+    case SAVE_CLOSE_ICON: {
         int r = TkMcClose(g_TkMenuMcFileHandle);
 
         if (r == 0) {
-            *state = 0x4C;
-            st = 0x4C;
+            *state = SAVE_CLOSE_ICON_WAIT;
+            st = SAVE_CLOSE_ICON_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x4C: {
+    case SAVE_CLOSE_ICON_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
-                *state = 0x4D;
-                st = 0x4D;
+                *state = SAVE_OPEN_ICON_SYS;
+                st = SAVE_OPEN_ICON_SYS;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x4D: {
-        char buf[0x80];
+    case SAVE_OPEN_ICON_SYS: {
+        char path[0x80];
         int r;
 
-        MenuSave_PathIconSys(buf, g_TkMenuSaveSelectedSlot);
-        r = TkMcOpen(buf, 0x202);
+        MenuSave_PathIconSys(path, g_TkMenuSaveSelectedSlot);
+        r = TkMcOpen(path, SAVE_OPEN_WRITE_CREATE);
         if (r == 0) {
-            *state = 0x4E;
-            st = 0x4E;
+            *state = SAVE_OPEN_ICON_SYS_WAIT;
+            st = SAVE_OPEN_ICON_SYS_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x4E: {
+    case SAVE_OPEN_ICON_SYS_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
                 g_TkMenuMcFileHandle = res;
-                *state = 0x4F;
-                st = 0x4F;
+                *state = SAVE_WRITE_ICON_SYS;
+                st = SAVE_WRITE_ICON_SYS;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceOpenIconSys, res);
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x4F: {
+    case SAVE_WRITE_ICON_SYS: {
         int area = AtelGetPlaceId();
         SaveData *save = TkGetSaveEventAddress();
         int secs = MenuSave_PackSave(MENU_SAVE_FILE, save, g_TkMenuSaveSelectedSlot);
@@ -2512,168 +2514,168 @@ loop:
         MenuSave_BuildIconSys(g_TkMenuSaveSelectedSlot, secs, area);
         r = MenuSave_McWrite(g_TkMenuMcFileHandle, MENU_SAVE_ICON_SYS, sizeof(McIconSys));
         if (r == 0) {
-            *state = 0x50;
-            st = 0x50;
+            *state = SAVE_WRITE_ICON_SYS_WAIT;
+            st = SAVE_WRITE_ICON_SYS_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x50: {
+    case SAVE_WRITE_ICON_SYS_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
-                *state = 0x51;
-                st = 0x51;
+                *state = SAVE_CLOSE_ICON_SYS;
+                st = SAVE_CLOSE_ICON_SYS;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceWriteIconSys, res);
             break;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x51: {
+    case SAVE_CLOSE_ICON_SYS: {
         int r = TkMcClose(g_TkMenuMcFileHandle);
 
         if (r == 0) {
-            *state = 0x52;
-            st = 0x52;
+            *state = SAVE_CLOSE_ICON_SYS_WAIT;
+            st = SAVE_CLOSE_ICON_SYS_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x52: {
+    case SAVE_CLOSE_ICON_SYS_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
-                *state = 0x53;
-                st = 0x53;
+                *state = SAVE_OPEN_DATA;
+                st = SAVE_OPEN_DATA;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x53: {
-        char buf[0x80];
+    case SAVE_OPEN_DATA: {
+        char path[0x80];
         int r;
 
-        MenuSave_PathData(buf, g_TkMenuSaveSelectedSlot);
-        r = TkMcOpen(buf, 0x202);
+        MenuSave_PathData(path, g_TkMenuSaveSelectedSlot);
+        r = TkMcOpen(path, SAVE_OPEN_WRITE_CREATE);
         if (r == 0) {
-            *state = 0x54;
-            st = 0x54;
+            *state = SAVE_OPEN_DATA_WAIT;
+            st = SAVE_OPEN_DATA_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x54: {
+    case SAVE_OPEN_DATA_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
                 g_TkMenuMcFileHandle = res;
-                *state = 0x55;
-                st = 0x55;
+                *state = SAVE_WRITE_DATA;
+                st = SAVE_WRITE_DATA;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceOpenData, res);
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x55: {
+    case SAVE_WRITE_DATA: {
         int r = MenuSave_McWrite(g_TkMenuMcFileHandle, MENU_SAVE_FILE, sizeof(SaveFile));
 
         if (r == 0) {
-            *state = 0x56;
-            st = 0x56;
+            *state = SAVE_WRITE_DATA_WAIT;
+            st = SAVE_WRITE_DATA_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x56: {
+    case SAVE_WRITE_DATA_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
-                *state = 0x57;
-                st = 0x57;
+                *state = SAVE_CLOSE_DATA;
+                st = SAVE_CLOSE_DATA;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceWriteData, res);
             break;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x57: {
+    case SAVE_CLOSE_DATA: {
         int r = TkMcClose(g_TkMenuMcFileHandle);
 
         if (r == 0) {
-            *state = 0x58;
-            st = 0x58;
+            *state = SAVE_CLOSE_DATA_WAIT;
+            st = SAVE_CLOSE_DATA_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x58: {
+    case SAVE_CLOSE_DATA_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
-                *state = 0x59;
-                st = 0x59;
+                *state = SAVE_AFTER_WRITE;
+                st = SAVE_AFTER_WRITE;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         if (r < 0) {
-            *state = 0x5E;
+            *state = SAVE_WRITE_ERROR;
         }
         break;
     }
-    case 0x59:
-        *state = 0x5A;
+    case SAVE_AFTER_WRITE:
+        *state = SAVE_QUERY_SPACE;
         break;
-    case 0x5A: {
+    case SAVE_QUERY_SPACE: {
         int r = TkMcGetInfo(g_TkMenuSaveChoiceRow, 0, &g_TkMenuMcFreeKB, 0);
 
         if (r == 0) {
-            *state = 0x5B;
-            st = 0x5B;
+            *state = SAVE_QUERY_SPACE_WAIT;
+            st = SAVE_QUERY_SPACE_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
@@ -2681,155 +2683,157 @@ loop:
         }
         break;
     }
-    case 0x5B: {
+    case SAVE_QUERY_SPACE_WAIT: {
         int res;
 
         if (MenuSave_McSync(1, 0, &res) == 1) {
             if (res == 0) {
-                *state = 0x5C;
+                *state = SAVE_WRITE_DONE;
             } else {
                 SAVE_TRACE(g_MenuSaveTraceInfoResult, res);
                 if (res != -2) {
-                    *state = 0x5E;
+                    *state = SAVE_WRITE_ERROR;
                 } else {
-                    g_TkMenuMcFreeKB = 0x2000;
-                    *state = 0x5E;
+                    g_TkMenuMcFreeKB = SAVE_CARD_KB;
+                    *state = SAVE_WRITE_ERROR;
                 }
             }
             MenuSaveLoad_MarkSlots(g_TkMenuMcFreeKB, g_TkMenuSaveRequiredKB);
         }
         break;
     }
-    case 0x5C:
+    case SAVE_WRITE_DONE:
         TOMenuCloseYesNoWindow();
         memcpy(TkMenuGetSaveFileInfo(g_TkMenuSaveSelectedSlot), MENU_SAVE_FILE, sizeof(SaveSummary));
-        g_TkMenuSaveSlotStates[g_TkMenuSaveSelectedSlot] = 1;
+        g_TkMenuSaveSlotStates[g_TkMenuSaveSelectedSlot] = SAVE_SLOT_VALID;
         g_TkMenuSaveLoadDoneFlag = 1;
         TkMcSetLoadFilePos(g_TkMenuSaveChoiceRow, g_TkMenuSaveSelectedSlot);
-        PLAY_SE(0x8000002B);
-        *state = 0x5D;
-    case 0x5D:
+        PLAY_SE(MENU_SE_SAVE_COMPLETE);
+        *state = SAVE_REFRESH_LIST;
+        /* fall through */
+    case SAVE_REFRESH_LIST:
         MenuSaveLoad_MarkSlots(g_TkMenuMcFreeKB, g_TkMenuSaveRequiredKB);
-        *state = 0x24;
+        *state = SAVE_RESET_LIST;
         break;
-    case 0x5E:
+    case SAVE_WRITE_ERROR:
         SAVE_TRACE(g_MenuSaveTraceWriteError);
         TOMenuCloseYesNoWindow();
-        TkMenuOpenSubCmdWindow(TkMenuSaveMes(0x2015), 0, 0);
+        TkMenuOpenSubCmdWindow(TkMenuSaveMes(SAVE_TEXT_WRITE_ERROR), 0, 0);
         TkMenuSaveLoadCloseWindow();
-        TOSeqStopScene(1, g_MenuSaveSeqScene3);
-        TOSeqStopScene(1, g_MenuSaveSeqScene33);
-        TOSeqStopScene(1, g_MenuSaveSeqScene34);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene3);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene33);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene34);
         TkMenuSetHelpMessage(0);
-        *state = 0x5F;
+        *state = SAVE_DISMISS_WRITE_ERROR;
         break;
-    case 0x60:
-        *state = 0x61;
-    case 0x61:
+    case SAVE_BEGIN_READ:
+        *state = SAVE_WAIT_READ;
+        /* fall through */
+    case SAVE_WAIT_READ:
         if (MenuSaveLoad_FinishSyncToggle() != 0) {
-            *state = 0x62;
+            *state = SAVE_OPEN_FOR_READ;
         }
         break;
-    case 0x62: {
+    case SAVE_OPEN_FOR_READ: {
         Task **subWindow = &g_TkMenuSaveSubCmdWindow;
-        char buf[0x80];
+        char path[0x80];
         int r;
 
-        TkMenuSetHelpMessage(TkMenuSaveMes(0x2008));
-        *subWindow = MenuSubCmd_OpenC(TkMenuSaveMes(0x2010), 0, 0);
-        MenuSave_PathData(buf, g_TkMenuSaveSelectedSlot);
-        r = TkMcOpen(buf, 1);
+        TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_READING));
+        *subWindow = MenuSubCmd_OpenC(TkMenuSaveMes(SAVE_TEXT_WAIT), 0, 0);
+        MenuSave_PathData(path, g_TkMenuSaveSelectedSlot);
+        r = TkMcOpen(path, SAVE_OPEN_READ);
         if (r == 0) {
-            *state = 0x63;
-            st = 0x63;
+            *state = SAVE_OPEN_FOR_READ_WAIT;
+            st = SAVE_OPEN_FOR_READ_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x6A;
+            *state = SAVE_READ_ERROR;
         }
         break;
     }
-    case 0x63: {
+    case SAVE_OPEN_FOR_READ_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
                 g_TkMenuMcFileHandle = res;
-                *state = 0x64;
-                st = 0x64;
+                *state = SAVE_READ_DATA;
+                st = SAVE_READ_DATA;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceOpenData, res);
-            *state = 0x6A;
+            *state = SAVE_READ_ERROR;
         }
         if (r < 0) {
-            *state = 0x6A;
+            *state = SAVE_READ_ERROR;
         }
         break;
     }
-    case 0x64: {
+    case SAVE_READ_DATA: {
         int r = TkMcRead(g_TkMenuMcFileHandle, MENU_SAVE_FILE, sizeof(SaveFile));
 
         if (r == 0) {
-            *state = 0x65;
-            st = 0x65;
+            *state = SAVE_READ_DATA_WAIT;
+            st = SAVE_READ_DATA_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x6A;
+            *state = SAVE_READ_ERROR;
         }
         break;
     }
-    case 0x65: {
+    case SAVE_READ_DATA_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
-                *state = 0x66;
-                st = 0x66;
+                *state = SAVE_CLOSE_READ;
+                st = SAVE_CLOSE_READ;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
             SAVE_TRACE(g_MenuSaveTraceReadData, res);
             break;
         }
         if (r < 0) {
-            *state = 0x6A;
+            *state = SAVE_READ_ERROR;
         }
         break;
     }
-    case 0x66: {
+    case SAVE_CLOSE_READ: {
         int r = TkMcClose(g_TkMenuMcFileHandle);
 
         if (r == 0) {
-            *state = 0x67;
-            st = 0x67;
+            *state = SAVE_CLOSE_READ_WAIT;
+            st = SAVE_CLOSE_READ_WAIT;
             goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
         }
         if (r < 0) {
-            *state = 0x6A;
+            *state = SAVE_READ_ERROR;
         }
         break;
     }
-    case 0x67: {
+    case SAVE_CLOSE_READ_WAIT: {
         int res;
         int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
-                *state = 0x68;
-                st = 0x68;
+                *state = SAVE_APPLY_DATA;
+                st = SAVE_APPLY_DATA;
                 goto loop; /* goto: state machine, not a loop (docs/GOTO_EVIDENCE.md) */
             }
-            *state = 0x6A;
+            *state = SAVE_READ_ERROR;
         }
         if (r < 0) {
-            *state = 0x6A;
+            *state = SAVE_READ_ERROR;
         }
         break;
     }
-    case 0x68: {
+    case SAVE_APPLY_DATA: {
 #ifndef FFX_TARGET_JP
         SaveData *body = &MENU_SAVE_FILE->body;
         SaveSummary *rec;
@@ -2837,6 +2841,8 @@ loop:
         SAVE_TRACE(g_MenuSaveTraceReadDone);
         rec = TkMenuGetSaveFileInfo(g_TkMenuSaveSelectedSlot);
 
+        /* The first JP version wrote zeros in both checksum fields.
+         * Otherwise match the computed CRC against both saved copies. */
         if (rec->checksum != 0) {
             u16 crc = body->checksum;
             u16 calculated;
@@ -2858,62 +2864,62 @@ loop:
             }
         }
 #endif
-        PLAY_SE(0x8000006A);
+        PLAY_SE(MENU_SE_LOAD_COMPLETE);
         g_TkMenuSaveLoadDoneFlag = 1;
         TkMcSetLoadFilePos(g_TkMenuSaveChoiceRow, g_TkMenuSaveSelectedSlot);
         TkMenuSaveLoadCloseWindow();
         TOMenuCloseYesNoWindow();
         TkMenuCopyLoadedSave(TkGetSaveEventAddress(), MENU_SAVE_FILE);
 #ifndef FFX_MSG_LEGACY
-        TkMenuSetHelpMessage(TkMenuSaveMes(0x2008));
+        TkMenuSetHelpMessage(TkMenuSaveMes(SAVE_TEXT_READING));
 #endif
         TkRefreshSoundMode();
         TkRefreshHDD();
-        TOSeqStopScene(1, g_MenuSaveSeqScene3);
-        TOSeqStopScene(1, g_MenuSaveSeqScene33);
-        TOSeqStopScene(1, g_MenuSaveSeqScene34);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene3);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene33);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene34);
         TkMenuUpdateAllPara();
-        *state = 0x69;
+        *state = SAVE_READ_DONE;
         break;
     }
-    case 0x69:
+    case SAVE_READ_DONE:
 #ifndef FFX_MSG_EARLY
         g_TkMenuSaveLoadLangSwapPending = 1;
 #endif
         *state = SAVE_FADE_OUT;
         break;
-    case 0x6A:
+    case SAVE_READ_ERROR:
         SAVE_TRACE(g_MenuSaveTraceReadError);
         TOMenuCloseYesNoWindow();
-        TkMenuOpenSubCmdWindow(TkMenuSaveMes(0x2016), 0, 0);
+        TkMenuOpenSubCmdWindow(TkMenuSaveMes(SAVE_TEXT_READ_ERROR), 0, 0);
         TkMenuSaveLoadCloseWindow();
-        TOSeqStopScene(1, g_MenuSaveSeqScene3);
-        TOSeqStopScene(1, g_MenuSaveSeqScene33);
-        TOSeqStopScene(1, g_MenuSaveSeqScene34);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene3);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene33);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene34);
         TkMenuSetHelpMessage(0);
 #ifndef FFX_TARGET_JP
-        PLAY_SE(0x80000003);
+        PLAY_SE(MENU_SE_ERROR);
         *state = SAVE_DISMISS_ERROR;
         break;
     case SAVE_BAD_CHECKSUM:
         SAVE_TRACE(g_MenuSaveTraceReadCrcError);
         TOMenuCloseYesNoWindow();
-        TkMenuOpenSubCmdWindow(TkMenuSaveMes(0x201D), 0, 0);
+        TkMenuOpenSubCmdWindow(TkMenuSaveMes(SAVE_TEXT_CHECKSUM_ERROR), 0, 0);
         TkMenuSaveLoadCloseWindow();
-        TOSeqStopScene(1, g_MenuSaveSeqScene3);
-        TOSeqStopScene(1, g_MenuSaveSeqScene33);
-        TOSeqStopScene(1, g_MenuSaveSeqScene34);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene3);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene33);
+        TOSeqStopScene(TO_SEQ_MENU, g_MenuSaveSeqScene34);
         TkMenuSetHelpMessage(0);
-        PLAY_SE(0x80000003);
+        PLAY_SE(MENU_SE_ERROR);
 #endif
         *state = SAVE_DISMISS_ERROR;
         break;
-    case 0x3E:
-    case 0x5F:
+    case SAVE_DISMISS_FORMAT_ERROR:
+    case SAVE_DISMISS_WRITE_ERROR:
     case SAVE_DISMISS_ERROR:
         if (g_TOMenuYesNoWindow->selectionStep != 0) {
             TOMenuCloseYesNoWindow();
-            *state = 7;
+            *state = SAVE_RESET_PORTS;
         }
         break;
     case SAVE_FADE_OUT:
@@ -2922,6 +2928,7 @@ loop:
             TkMn2SetMainFrameRatioDiff(0x10);
         }
         *state = SAVE_WAIT_FADE;
+        /* fall through */
     case SAVE_WAIT_FADE:
         if ((TkMn2GetMenuMode() & TK_MENU_MODE_MASK) != 0) {
             if (TkMn2GetMainFrameRatio() < 0x80) {
@@ -2931,6 +2938,7 @@ loop:
             break;
         }
         *state = SAVE_AFTER_FADE;
+        /* fall through */
 #ifndef FFX_MSG_EARLY
     case SAVE_CHECK_LANGUAGE:
 #if defined(FFX_TARGET_USA) || defined(FFX_TARGET_JP_INTL)
