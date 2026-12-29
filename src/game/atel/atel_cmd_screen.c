@@ -10,6 +10,10 @@
 #include "ffx/chr_menu_ext.h"
 #include "ffx/chr_atel_ext.h"
 
+/* Sg_Fade_Common takes direction and background as independent switches. */
+enum { FADE_OUT, FADE_IN };
+enum { FADE_BLACK, FADE_WHITE };
+
 void func_0014F3E0(void) {
 }
 
@@ -20,44 +24,52 @@ int Native_4000_Empty(void)
 
 int Native_4003_Flash(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v1;
-    int v2;
-    int v3;
+    int blue = AtelPopStackInteger(a, ctx);
+    int green = AtelPopStackInteger(a, ctx);
+    int red = AtelPopStackInteger(a, ctx);
+    int frames = AtelPopStackInteger(a, ctx);
 
-    v1 = AtelPopStackInteger(a, ctx);
-    v2 = AtelPopStackInteger(a, ctx);
-    v3 = AtelPopStackInteger(a, ctx);
-    Sg_Flash(AtelPopStackInteger(a, ctx), v3, v2, v1);
+    Sg_Flash(frames, red, green, blue);
     return 0;
 }
 
 int Native_4004_FadeIn(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    Sg_Fade_Common(AtelPopStackInteger(a, ctx), 1, 0);
+    int frames = AtelPopStackInteger(a, ctx);
+
+    Sg_Fade_Common(frames, FADE_IN, FADE_BLACK);
     return 0;
 }
 
 int Native_4005_FadeOut(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    Sg_Fade_Common(AtelPopStackInteger(a, ctx), 0, 0);
+    int frames = AtelPopStackInteger(a, ctx);
+
+    Sg_Fade_Common(frames, FADE_OUT, FADE_BLACK);
     return 0;
 }
 
 int Native_4006_FadeInWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    Sg_Fade_Common(AtelPopStackInteger(a, ctx), 1, 1);
+    int frames = AtelPopStackInteger(a, ctx);
+
+    Sg_Fade_Common(frames, FADE_IN, FADE_WHITE);
     return 0;
 }
 
 int Native_4007_FadeOutWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    Sg_Fade_Common(AtelPopStackInteger(a, ctx), 0, 1);
+    int frames = AtelPopStackInteger(a, ctx);
+
+    Sg_Fade_Common(frames, FADE_OUT, FADE_WHITE);
     return 0;
 }
 
 int Native_400a_MotionBlur(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    Sg_Blur(AtelPopStackInteger(a, ctx));
+    int alpha = AtelPopStackInteger(a, ctx);
+
+    Sg_Blur(alpha);
     return 0;
 }
 
@@ -69,29 +81,23 @@ int Native_400b_FadeReset(void)
 
 int Native_4008_FilterAdd(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v1;
-    int v2;
-    int v3;
+    int alpha = AtelPopStackInteger(a, ctx);
+    int blue = AtelPopStackInteger(a, ctx);
+    int green = AtelPopStackInteger(a, ctx);
+    int red = AtelPopStackInteger(a, ctx);
 
-    v1 = AtelPopStackInteger(a, ctx);
-    v2 = AtelPopStackInteger(a, ctx);
-    v3 = AtelPopStackInteger(a, ctx);
-    Sg_FilterAdd(AtelPopStackInteger(a, ctx), v3, v2, v1);
+    Sg_FilterAdd(red, green, blue, alpha);
     return 0;
 }
 
-/* Script/event opcode stubs: thin handlers that forward to a helper and return 0 or its result. */
-
 int Native_4009_FilterSub(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int v1;
-    int v2;
-    int v3;
+    int alpha = AtelPopStackInteger(a, ctx);
+    int blue = AtelPopStackInteger(a, ctx);
+    int green = AtelPopStackInteger(a, ctx);
+    int red = AtelPopStackInteger(a, ctx);
 
-    v1 = AtelPopStackInteger(a, ctx);
-    v2 = AtelPopStackInteger(a, ctx);
-    v3 = AtelPopStackInteger(a, ctx);
-    Sg_FilterSub(AtelPopStackInteger(a, ctx), v3, v2, v1);
+    Sg_FilterSub(red, green, blue, alpha);
     return 0;
 }
 
@@ -100,6 +106,7 @@ int Native_400c_FilterReset(void) {
     return 0;
 }
 
+/* Wait for the current fade without starting a new one. */
 void Native_400d_FadeWait(void) {
 }
 
