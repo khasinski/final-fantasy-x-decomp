@@ -121,7 +121,7 @@ extern s8 g_BtlLimitFrozen;
 extern char g_MsLimitToApFmt[];
 #endif
 
-int MsLimitUp(int a, BtlChr *c, int b) {
+int MsLimitUp(int id, BtlChr *c, int amount) {
     u8 old;
     int val;
 #ifdef FFX_BTL_EARLY
@@ -130,58 +130,58 @@ int MsLimitUp(int a, BtlChr *c, int b) {
 
     if (g_BtlLimitFrozen == 0 && !((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
         if ((c->params.abilityFlags[1] >> BTL_AB1_TRIPLE_OVERDRIVE) & 1) {
-            b *= 3;
+            amount *= 3;
         } else if (c->params.abilityFlags[1] & 1) {
-            b *= 2;
+            amount *= 2;
         } else if ((c->params.abilityFlags[1] >> BTL_AB1_SOS_OVERDRIVE) & 1) {
 #ifdef FFX_BTL_EARLY
             if (MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) >= 2) {
-                b *= 2;
+                amount *= 2;
             }
 #else
-            b <<= MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) > 0;
+            amount <<= MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) > 0;
 #endif
         }
         if ((c->params.specialBuffs >> 5) & 1) {
-            b = (b * 3) / 2;
+            amount = (amount * 3) / 2;
         }
-        b <<= (c->params.specialBuffs >> 6) & 1;
+        amount <<= (c->params.specialBuffs >> 6) & 1;
         if ((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) {
-            b = 0;
+            amount = 0;
         }
-        b <<= (c->params.statusFlags2 >> BTL_ST2_BOOST) & 1;
+        amount <<= (c->params.statusFlags2 >> BTL_ST2_BOOST) & 1;
         if ((c->params.abilityFlags[1] >> BTL_AB1_OVERDRIVE_TO_AP) & 1) {
 #ifdef FFX_BTL_EARLY
-            gain = MsGetNextAP(a) * b / c->params.maxOverdrive;
-            MsApUp(a, c, gain, 0);
+            gain = MsGetNextAP(id) * amount / c->params.maxOverdrive;
+            MsApUp(id, c, gain, 0);
 #ifdef FFX_TARGET_SEP28
-            printf(g_MsLimitToApFmt, gain, MsGetNextAP(a), b, c->params.maxOverdrive);
+            printf(g_MsLimitToApFmt, gain, MsGetNextAP(id), amount, c->params.maxOverdrive);
 #endif
-            b = 0;
+            amount = 0;
 #else
-            MsApUp(a, c, (int)((MsGetNextAP(a) * b / c->params.maxOverdrive) * c->params.apMultiplier), 0);
-            b = 0;
+            MsApUp(id, c, (int)((MsGetNextAP(id) * amount / c->params.maxOverdrive) * c->params.apMultiplier), 0);
+            amount = 0;
             c->params.apMultiplier *= 0.9;
 #endif
         }
         old = c->params.overdrive;
-        val = MsCheckRange(old + b, 0, c->params.maxOverdrive);
+        val = MsCheckRange(old + amount, 0, c->params.maxOverdrive);
         c->params.overdrive = val;
         if (old < val && val == c->params.maxOverdrive) {
-            MsSaveAddInfoData(a, 3);
+            MsSaveAddInfoData(id, 3);
         }
     }
-    return b;
+    return amount;
 }
 
-int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int dmg, int dmg2, int flag) {
+int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int dmg, int baseDamage, int raisesOverdrive) {
     int count = 0;
     int src_mon = MsGetRamChrMonster(src_id);
     int dst_mon = MsGetRamChrMonster(dst_id);
     int i;
 
     if (dst->params.overdriveMode == 0x13 && dmg >= 0 && src_mon == 1 && dst_mon == 0) {
-        MsLimitUp(dst_id, dst, (u32)(dmg2 * 18) / dst->params.maxHp + 1);
+        MsLimitUp(dst_id, dst, (u32)(baseDamage * 18) / dst->params.maxHp + 1);
     }
     if (dmg > 0) {
         if (src_mon == 1 && dst_mon == 0) {
@@ -202,7 +202,7 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
             }
         } else if (src_mon == 0 && dst_mon == 1) {
             count++;
-            if (flag != 0) {
+            if (raisesOverdrive != 0) {
                 MsLimitTypeExpGet(src_id, 0, 0);
                 if (src->params.overdriveMode == 0) {
                     int v = (dmg * 10) / src->params.expectedDamage;
@@ -235,27 +235,27 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
     return count;
 }
 
-int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr *target, int a, int b) {
+int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr *target, int applied, int hitMode) {
     int count = 0;
     int source_kind = MsGetRamChrMonster(source_id);
     int target_kind = MsGetRamChrMonster(target_id);
 
     if (source_kind == 1 && target_kind == 0) {
-        if (a > 0) {
+        if (applied > 0) {
             count++;
             MsLimitTypeExpGet(target_id, 5, 1);
             if (target->params.overdriveMode == 5) {
                 MsLimitUp(target_id, target, 0x10);
             }
         }
-        if (b & 1) {
+        if (hitMode & 1) {
             count++;
             MsLimitTypeExpGet(target_id, 6, 1);
             if (target->params.overdriveMode == 6) {
                 MsLimitUp(target_id, target, 0x10);
             }
         }
-        if (b & 2) {
+        if (hitMode & 2) {
             count++;
             MsLimitTypeExpGet(target_id, 10, 1);
             if (target->params.overdriveMode == 10) {
@@ -263,7 +263,7 @@ int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr 
             }
         }
     } else if (source_kind == 0 && target_kind == 1) {
-        if (a > 0) {
+        if (applied > 0) {
             count++;
             MsLimitTypeExpGet(source_id, 4, 0);
             if (source->params.overdriveMode == 4) {
@@ -381,11 +381,11 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
     return count;
 }
 
-int MsLimitTypeEscapeCheck(int a, BtlChr *c)
+int MsLimitTypeEscapeCheck(int id, BtlChr *c)
 {
-    MsLimitTypeExpGet(a, 0xC, 0);
+    MsLimitTypeExpGet(id, 0xC, 0);
     if (c->params.overdriveMode == 0xC) {
-        MsLimitUp(a, c, 0xA);
+        MsLimitUp(id, c, 0xA);
     }
     return 0;
 }
@@ -456,8 +456,8 @@ void MsSummonLimitLoad(BtlChr *c)
     }
 }
 
-int MsEffectLimitStart(int a, int b) { /* b: unused; callers pass 0 */
-    u8 id = a;
+int MsEffectLimitStart(int character, int unused) {
+    u8 id = character;
     BtlChr *c = MsGetChr(id);
     BattleActionData *t;
     int k;
@@ -484,9 +484,9 @@ int MsEffectLimitStart(int a, int b) { /* b: unused; callers pass 0 */
     return 0;
 }
 
-int MsEffectLimitSync(int arg)
+int MsEffectLimitSync(int character)
 {
-    u8 id = arg;
+    u8 id = character;
     int r = -1;
 
     if (MsGetChr(id)->limitSetPending == 0) {
@@ -495,8 +495,8 @@ int MsEffectLimitSync(int arg)
     return r;
 }
 
-int MsEffectLimitCheck(int arg, BtlChr *c) {
-    u8 id = arg;
+int MsEffectLimitCheck(int character, BtlChr *c) {
+    u8 id = character;
     int r = 0xB;
     int sel = 0;
     int k = c->currentCommandId;
@@ -522,18 +522,18 @@ int MsEffectLimitCheck(int arg, BtlChr *c) {
 
 int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused);
 
-s32 MsMenuLimitSetRequest(s32 a, s32 b, float x, float y) {
-    s32 id = a & 0xFF;
+s32 MsMenuLimitSetRequest(s32 character, s32 result, float bonus, float base) {
+    s32 id = character & 0xFF;
     BtlChr *c = MsGetChr(id);
     s32 r = 0;
 
     if (c->limitSetPending != 0) {
-        c->limitBonusBase = y;
+        c->limitBonusBase = base;
         c->limitSetPending = 0;
-        c->f9E8 = b;
+        c->f9E8 = result;
         r = 1;
-        c->limitBonusValue = x;
-        MsMenuLimitSet(id, c, b, x);
+        c->limitBonusValue = bonus;
+        MsMenuLimitSet(id, c, result, bonus);
         MsAtelRequestMagicCamera(0, id, 0, 0x88, 0xFFFF, 0, 1, 0, 0);
     }
     return r;
@@ -916,7 +916,7 @@ int MsSetRikkuLimit(int id, BtlChr *c, BattleCommand *e)
     return ret;
 }
 
-void MsCheckLimitUp(int a, BtlChr *c)
+void MsCheckLimitUp(int unused, BtlChr *c)
 {
     int k;
 
@@ -951,7 +951,7 @@ extern char g_MsReelResultFmt[];
 int MsGetReelResultKind(u8 *symbols, s32 *out_value);
 void *MsGetReelEntry(u32 i);
 
-void MsSetReelResult(int id, u8 *reels, float f0, float f1)
+void MsSetReelResult(int id, u8 *reels, float bonus, float base)
 {
     u8 *hit_list;
     u8 ids[0x20];
@@ -976,9 +976,9 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
     chr = MsGetChr(id);
 #ifndef FFX_BTL_LEGACY
     if (id == 4) {
-        chr->limitBonusValue = f0;
+        chr->limitBonusValue = bonus;
         chr->limitBonusOn = 1;
-        chr->limitBonusBase = f1;
+        chr->limitBonusBase = base;
     }
 #endif
     cmd_idx = MsGetChrCommand(id)->actionIndex;
@@ -1058,14 +1058,14 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
 #endif
 }
 
-int MsRestartMagicCamera(int arg)
+int MsRestartMagicCamera(int character)
 {
-    u8 id = arg;
+    u8 id = character;
     return MsAtelRequestMagicCamera(0, id, 0, 0x88, 0xFFFF, 0, 1, 0, 0);
 }
 
-u8 *MsGetTargetListWakka(int a, int *out1, int n, int *out2) {
-    u8 id = a;
+u8 *MsGetTargetListWakka(int character, int *hitCount, int reel, int *result) {
+    u8 id = character;
     u8 *r = 0;
     BtlChr *c;
     u8 *src;
@@ -1078,16 +1078,16 @@ u8 *MsGetTargetListWakka(int a, int *out1, int n, int *out2) {
         off = i = 0;
         src = c->hitTargets;
         r = c->targetList;
-        for (; i < n; i++) {
+        for (; i < reel; i++) {
             e = MsGetReelEntry(i);
             off += e[1];
         }
         e = MsGetReelEntry(i);
-        if (out1 != 0) {
-            *out1 = e[1];
+        if (hitCount != 0) {
+            *hitCount = e[1];
         }
-        if (out2 != 0) {
-            *out2 = e[0];
+        if (result != 0) {
+            *result = e[0];
         }
         for (i = 0; i < e[1]; i++) {
             r[i] = src[off + i];
@@ -1207,9 +1207,9 @@ void *MsGetReelEntry(u32 i) {
     return 0;
 }
 
-int MsGetChrReelKind(int arg)
+int MsGetChrReelKind(int character)
 {
-    u8 id = arg;
+    u8 id = character;
     int r = 0;
 
     if (MsBtlChrNumCheck(id)) {
