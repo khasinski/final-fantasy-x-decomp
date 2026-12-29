@@ -12,110 +12,110 @@
 #include "ffx/status_history.h"
 #include "ffx/particle_work_ext.h"
 
-int NkzGetTidusLimitCursorSpeed(int i)
+int NkzGetTidusLimitCursorSpeed(int level)
 {
     IntTab4 tab = g_NkzTidusLimitCursorSpeedTable;
 
-    return tab.v[i];
+    return tab.v[level];
 }
 
-int NkzGetTidusLimitTargetWidth(int i)
+int NkzGetTidusLimitTargetWidth(int level)
 {
     IntTab4 tab = g_NkzTidusLimitTargetWidthTable;
 
-    return tab.v[i];
+    return tab.v[level];
 }
 
-float NkzGetLuluLimitTime(int i)
+float NkzGetLuluLimitTime(int spell)
 {
     return 4.0f;
 }
 
-int NkzGetLuluLimitMidareCount(int a)
+int NkzGetLuluLimitMidareCount(int spell)
 {
-    int r = 3;
+    int count = 3;
 
     MsGetRamChrMag(5);
-    switch (a) {
+    switch (spell) {
     case 0:
-        r = 2;
+        count = 2;
         break;
     case 1:
-        r = 2;
+        count = 2;
         break;
     case 2:
-        r = 2;
+        count = 2;
         break;
     case 3:
-        r = 2;
+        count = 2;
         break;
     case 4:
-        r = 2;
+        count = 2;
         break;
     case 5:
-        r = 2;
+        count = 2;
         break;
     case 6:
-        r = 2;
+        count = 2;
         break;
     case 7:
-        r = 2;
+        count = 2;
         break;
     case 8:
-        r = 2;
+        count = 2;
         break;
     case 9:
-        r = 2;
+        count = 2;
         break;
     case 10:
-        r = 2;
+        count = 2;
         break;
     case 11:
-        r = 2;
+        count = 2;
         break;
     case 12:
-        r = 2;
+        count = 2;
         break;
     case 13:
-        r = 2;
+        count = 2;
         break;
     case 14:
-        r = 2;
+        count = 2;
         break;
     case 15:
-        r = 2;
+        count = 2;
         break;
     case 16:
-        r = 2;
+        count = 2;
         break;
     case 17:
-        r = 4;
+        count = 4;
         break;
     case 18:
-        r = 5;
+        count = 5;
         break;
     }
-    return r;
+    return count;
 }
 
-void NkzSetLuluLimitTbl(int kind)
+void NkzSetLuluLimitTbl(int spell)
 {
-    int lv = MsGetRamChrMag(5);
+    int magic = MsGetRamChrMag(5);
 
-    switch (kind) {
+    switch (spell) {
     case 0:
     case 1:
     case 2:
     case 3:
-        if (lv < 35) {
+        if (magic < 35) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344444444);
-        } else if (lv < 60) {
+        } else if (magic < 60) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111222222233333);
-        } else if (lv < 100) {
+        } else if (magic < 100) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111122222222222);
-        } else if (lv < 200) {
+        } else if (magic < 200) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
-        } else if (lv < 255) {
+        } else if (magic < 255) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111111111222);
         } else {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111111111111);
@@ -125,15 +125,15 @@ void NkzSetLuluLimitTbl(int kind)
     case 5:
     case 6:
     case 7:
-        if (lv < 25) {
+        if (magic < 25) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1123444444445555);
-        } else if (lv < 45) {
+        } else if (magic < 45) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344444444);
-        } else if (lv < 90) {
+        } else if (magic < 90) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111222222233333);
-        } else if (lv < 200) {
+        } else if (magic < 200) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111122222222222);
-        } else if (lv < 255) {
+        } else if (magic < 255) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
         } else {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111111111111);
@@ -146,15 +146,15 @@ void NkzSetLuluLimitTbl(int kind)
     case 12:
     case 13:
     case 14:
-        if (lv < 40) {
+        if (magic < 40) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1123444444445555);
-        } else if (lv < 75) {
+        } else if (magic < 75) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344444444);
-        } else if (lv < 100) {
+        } else if (magic < 100) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111222222233333);
-        } else if (lv < 200) {
+        } else if (magic < 200) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111122222222222);
-        } else if (lv < 255) {
+        } else if (magic < 255) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
         } else {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
@@ -162,41 +162,41 @@ void NkzSetLuluLimitTbl(int kind)
         break;
     case 15:
     case 16:
-        if (lv < 30) {
+        if (magic < 30) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1123334444445555);
-        } else if (lv < 50) {
+        } else if (magic < 50) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344444444);
-        } else if (lv < 100) {
+        } else if (magic < 100) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111222222233333);
-        } else if (lv < 200) {
+        } else if (magic < 200) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111122222222222);
-        } else if (lv < 255) {
+        } else if (magic < 255) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
         } else {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111111111111);
         }
         break;
     case 17:
-        if (lv < 50) {
+        if (magic < 50) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1346666666666666);
-        } else if (lv < 75) {
+        } else if (magic < 75) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1245555555555555);
-        } else if (lv < 100) {
+        } else if (magic < 100) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1244445555555555);
-        } else if (lv < 255) {
+        } else if (magic < 255) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1233334444555555);
         } else {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344445555);
         }
         break;
     case 18:
-        if (lv < 40) {
+        if (magic < 40) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1357777777777777);
-        } else if (lv < 75) {
+        } else if (magic < 75) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1356666666666666);
-        } else if (lv < 150) {
+        } else if (magic < 150) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1346666666666666);
-        } else if (lv < 255) {
+        } else if (magic < 255) {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1345566666666666);
         } else {
             TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1344555666666666);
@@ -211,84 +211,88 @@ typedef struct {
 
 extern FloatTab5 g_AbmapLevelScale;
 
-int AbmapScaledLevelValue(int a0, int a1, int a2)
+int AbmapScaledLevelValue(int abilityGil, int slots, int emptySlots)
 {
-    FloatTab5 t1 = g_AbmapLevelScale;
-    int x = a0 + 50;
-    FloatTab5 t2 = g_AbmapLevelScale;
+    FloatTab5 slotScale = g_AbmapLevelScale;
+    int basePrice = abilityGil + 50;
+    FloatTab5 emptyScale = g_AbmapLevelScale;
 
-    if (a2 == 4) {
+    if (emptySlots == 4) {
         return 100000;
     }
-    return (int)((float)x * t1.v[a1] * t2.v[a2]);
+    return (int)((float)basePrice * slotScale.v[slots] * emptyScale.v[emptySlots]);
 }
 
-int abmap_special_sphere_select_check(int a, int b, AbmNodeParam *o, int ch)
+int abmap_special_sphere_select_check(int action, int nodeIndex, AbmNodeParam *param, int player)
 {
     int i;
 
-    switch (a) {
+    switch (action) {
     case 1:
-        if (o->icon == 0x12) {
+        if (param->icon == 0x12) {
             return 1;
         }
         break;
     case 2:
-        if (o->icon == 0x11) {
+        if (param->icon == 0x11) {
             return 1;
         }
         break;
     case 3:
-        if (o->icon == 0) {
+        if (param->icon == 0) {
             return 1;
         }
         break;
     case 4:
-        if (o->icon == 0x10) {
+        if (param->icon == 0x10) {
             return 1;
         }
         break;
     case 8:
-        if (abmap_check_getpanel(ch, b) == 0 && o->icon == 0xF && abmap_check_getpanel_other(ch, b) != 0) {
+        if (abmap_check_getpanel(player, nodeIndex) == 0 && param->icon == 0xF &&
+            abmap_check_getpanel_other(player, nodeIndex) != 0) {
             return 1;
         }
         break;
     case 9:
-        if (abmap_check_getpanel(ch, b) == 0 && o->icon == 0xE && abmap_check_getpanel_other(ch, b) != 0) {
+        if (abmap_check_getpanel(player, nodeIndex) == 0 && param->icon == 0xE &&
+            abmap_check_getpanel_other(player, nodeIndex) != 0) {
             return 1;
         }
         break;
     case 10:
-        if (abmap_check_getpanel(ch, b) == 0 && o->icon == 0xC && abmap_check_getpanel_other(ch, b) != 0) {
+        if (abmap_check_getpanel(player, nodeIndex) == 0 && param->icon == 0xC &&
+            abmap_check_getpanel_other(player, nodeIndex) != 0) {
             return 1;
         }
         break;
     case 11:
-        if (abmap_check_getpanel(ch, b) == 0 && o->icon == 0xD && abmap_check_getpanel_other(ch, b) != 0) {
+        if (abmap_check_getpanel(player, nodeIndex) == 0 && param->icon == 0xD &&
+            abmap_check_getpanel_other(player, nodeIndex) != 0) {
             return 1;
         }
         break;
     case 12:
-        if (abmap_chr_node(ch) != b && abmap_check_getpanel(ch, b) != 0) {
+        if (abmap_chr_node(player) != nodeIndex && abmap_check_getpanel(player, nodeIndex) != 0) {
             return 1;
         }
         break;
     case 13:
-        if (abmap_chr_node(ch) != b && abmap_check_getpanel_other(ch, b) != 0) {
+        if (abmap_chr_node(player) != nodeIndex && abmap_check_getpanel_other(player, nodeIndex) != 0) {
             return 1;
         }
         break;
     case 14:
-        if (abmap_chr_node(ch) != b) {
+        if (abmap_chr_node(player) != nodeIndex) {
             for (i = 0; i < 7; i++) {
-                if (ch != i && MsGetSavePlyJoined(i) != 0 && abmap_chr_node(i) == b) {
+                if (player != i && MsGetSavePlyJoined(i) != 0 && abmap_chr_node(i) == nodeIndex) {
                     return 1;
                 }
             }
         }
         break;
     case 15:
-        if (abmap_chr_node(ch) != b && !(o->flags & 0x8000)) {
+        if (abmap_chr_node(player) != nodeIndex && !(param->flags & 0x8000)) {
             return 1;
         }
         break;
@@ -302,17 +306,18 @@ int abmap_special_sphere_select_check(int a, int b, AbmNodeParam *o, int ch)
     case 20:
     case 21:
     case 22:
-        if (o->icon == 1) {
+        if (param->icon == 1) {
             return 1;
         }
         break;
     case 23:
-        if ((u8)(o->icon - 2) < 10) {
+        if ((u8)(param->icon - 2) < 10) {
             return 1;
         }
         break;
     case 24:
-        if (abmap_check_getpanel(ch, b) == 0 && (u8)(o->icon - 2) < 10 && abmap_check_getpanel_other(ch, b) != 0) {
+        if (abmap_check_getpanel(player, nodeIndex) == 0 && (u8)(param->icon - 2) < 10 &&
+            abmap_check_getpanel_other(player, nodeIndex) != 0) {
             return 1;
         }
         break;
@@ -418,34 +423,34 @@ int abmap_para_get_special(int action, int nodeIndex, int player)
     }
 #endif
 
-int NkzAeonGainHp(int a, int n)
+int NkzAeonGainHp(int aeon, int currentHp)
 {
 #ifdef EARLY_AEON_GAIN
-    int r;
+    int cost;
 
-    EARLY_AEON_GAIN(r, a, n / 50);
+    EARLY_AEON_GAIN(cost, aeon, currentHp / 50);
 #else
-    int r = sqrt(n) * 0.25 + 16.0;
+    int cost = sqrt(currentHp) * 0.25 + 16.0;
 #endif
 
-    if (r == 0) {
-        r = 1;
+    if (cost == 0) {
+        cost = 1;
     }
-    return r;
+    return cost;
 }
 
-int NkzAeonGainMp(int a, int n)
+int NkzAeonGainMp(int aeon, int currentMp)
 {
 #ifdef EARLY_AEON_GAIN
-    int r;
+    int cost;
 
-    EARLY_AEON_GAIN(r, a, n / 10);
+    EARLY_AEON_GAIN(cost, aeon, currentMp / 10);
 #else
-    int r = sqrt(n) * 2.0 / 3.0 + 10.0;
+    int cost = sqrt(currentMp) * 2.0 / 3.0 + 10.0;
 #endif
 
-    if (r == 0) {
-        r = 1;
+    if (cost == 0) {
+        cost = 1;
     }
-    return r;
+    return cost;
 }
