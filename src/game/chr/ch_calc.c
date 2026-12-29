@@ -27,9 +27,9 @@ s32 Ch_GetFuka(s32 i)
     return g_ChrFuka[i];
 }
 
-int Ch_SetFuka(s32 i, s32 v)
+int Ch_SetFuka(s32 i, s32 ticks)
 {
-    g_ChrFuka[i] = v;
+    g_ChrFuka[i] = ticks;
     NO_RESULT;
 }
 
@@ -45,24 +45,24 @@ static inline float wrap_angle(float angle)
     return angle;
 }
 
-float Sg_AngleApproach(float a, float b, float step)
+float Sg_AngleApproach(float angle, float target, float step)
 {
-    float diff = wrap_angle(a - b);
+    float diff = wrap_angle(angle - target);
     float res;
 
     if (diff == 0.0f) {
-        return b;
+        return target;
     }
     if (diff > 0.0f) {
         if (diff < step) {
             step = diff;
         }
-        res = a - step;
+        res = angle - step;
     } else {
         if (diff > -step) {
             step = -diff;
         }
-        res = a + step;
+        res = angle + step;
     }
     return wrap_angle(res);
 }
@@ -120,10 +120,10 @@ void Ch_MoveMotion(Chr *chr)
     Ch_MotionSetLoop(chr, 0);
 }
 
-void Sg_SetSuimen(float v)
+void Sg_SetSuimen(float y)
 {
-    g_SgWaterSurfaceY = v;
-    g_SgWaterLimitY = v;
+    g_SgWaterSurfaceY = y;
+    g_SgWaterLimitY = y;
 }
 
 float Sg_GetSuimen(void)
@@ -131,9 +131,9 @@ float Sg_GetSuimen(void)
     return g_SgWaterSurfaceY;
 }
 
-void Sg_SetWaterLimit(float v)
+void Sg_SetWaterLimit(float y)
 {
-    g_SgWaterLimitY = v;
+    g_SgWaterLimitY = y;
 }
 
 void Ch_AutoMotion(Chr *chr)
@@ -196,9 +196,9 @@ void FloatTween_Step(FloatTween *t)
     }
 }
 
-void Ch_GuiSetCalcNormAll(s32 v)
+void Ch_GuiSetCalcNormAll(s32 on)
 {
-    g_ChrGuiCalcNormal = v & 0x1;
+    g_ChrGuiCalcNormal = on & 0x1;
 }
 
 s32 Ch_GuiGetCalcNormal(void)
@@ -222,11 +222,11 @@ void Ch_ReserveCalcNorm2(Chr *chr)
     }
 }
 
-s32 Ch_SetCalcNorm(Chr *chr, s32 v)
+s32 Ch_SetCalcNorm(Chr *chr, s32 on)
 {
     s32 old = (s32)chr->flags.raw & (1 << CHR_FLAG_CALC_NORMALS);
 
-    FLAGS_SET(chr, CHR_FLAG_CALC_NORMALS, v);
+    FLAGS_SET(chr, CHR_FLAG_CALC_NORMALS, on);
     return old;
 }
 
@@ -236,24 +236,24 @@ s32 Ch_GetCalcNorm(Chr *chr)
     return (s32)chr->flags.raw & (1 << CHR_FLAG_CALC_NORMALS);
 }
 
-void Ch_SetCalcNorm2(Chr *chr, s32 v)
+void Ch_SetCalcNorm2(Chr *chr, s32 on)
 {
 #ifdef FFX_TARGET_OPM
     extern char g_ChCalcNorm2Fmt[];
 
     CH_CHECK(g_ChCalc, chr, 550);
-    DebugPrintf(g_ChCalcNorm2Fmt, g_SgFrameCount, chr->name, v);
+    DebugPrintf(g_ChCalcNorm2Fmt, g_SgFrameCount, chr->name, on);
 #endif
-    FLAGS_SET(chr, CHR_FLAG_NORMALS_IN_TURN, v);
+    FLAGS_SET(chr, CHR_FLAG_NORMALS_IN_TURN, on);
 }
 
-void Ch_AllSetCalcNorm(int v)
+void Ch_AllSetCalcNorm(int on)
 {
     Chr *p;
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active) {
-            Ch_SetCalcNorm(p, v);
+            Ch_SetCalcNorm(p, on);
         }
     }
 }
@@ -373,14 +373,14 @@ void Apply_Envelope(Chr *chr)
     }
 }
 
-void Ch_SetRotX(Chr *chr, float a, float b)
+void Ch_SetRotX(Chr *chr, float angle, float degreesPerFrame)
 {
     CH_CHECK(g_ChCalc, chr, 664);
-    if (b != 0.0f) {
-        chr->rotXTarget = wrap_angle(a);
-        chr->rotXStep = b * 3.141592f / 180.0f;
+    if (degreesPerFrame != 0.0f) {
+        chr->rotXTarget = wrap_angle(angle);
+        chr->rotXStep = degreesPerFrame * 3.141592f / 180.0f;
     } else {
-        chr->rotX = chr->rotXTarget = wrap_angle(a);
+        chr->rotX = chr->rotXTarget = wrap_angle(angle);
         chr->rotXStep = 0.0f;
     }
 }
@@ -621,25 +621,25 @@ void Ch_OptposGetCameraRef(Chr *chr, ChrVector *dst)
     *dst = chr->cameraRef;
 }
 
-void Ch_OptposGetBase(Chr *a, void *b)
+void Ch_OptposGetBase(Chr *chr, void *dst)
 {
-    Ch_OptposGet(a, 0, b);
+    Ch_OptposGet(chr, 0, dst);
 }
 
-s32 Ch_OptposGetElement(Chr *a, s32 b, Vec4 *offset)
+s32 Ch_OptposGetElement(Chr *chr, s32 point, Vec4 *offset)
 {
     s32 out;
 
-    Ch_ElemGetAttr(a, b, &out, offset);
+    Ch_ElemGetAttr(chr, point, &out, offset);
     return out;
 }
 
-void Ch_OptposGetMatrix(Chr *a, s32 b, sptr c, void *d)
+void Ch_OptposGetMatrix(Chr *chr, s32 point, sptr offset, void *matrix)
 {
     s32 out;
 
-    Ch_ElemGetAttr(a, b, &out, (void *)c);
-    Ch_ElemGetMatrix(a, out, d);
+    Ch_ElemGetAttr(chr, point, &out, (void *)offset);
+    Ch_ElemGetMatrix(chr, out, matrix);
 }
 
 void Ch_OptposGetBottom(Chr *chr, ChrVector *dst)
@@ -733,27 +733,27 @@ void Ch_OptposCalc(Chr *chr)
 extern char g_ChCalcReplaceMatrixFmt[], g_ChCalcQuatMatrixFmt[];
 #endif
 
-void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, void *v)
+void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, void *matrix)
 {
 #ifdef FFX_TARGET_OPM
-    if ((u32)v & 15) {
-        DebugPrintf(g_ChCalcReplaceMatrixFmt, chr->name, i, v);
+    if ((u32)matrix & 15) {
+        DebugPrintf(g_ChCalcReplaceMatrixFmt, chr->name, i, matrix);
         BREAK();
     }
 #endif
-    chr->slots[i].replaceMatrix = v;
+    chr->slots[i].replaceMatrix = matrix;
 }
 
-void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float f, void *v)
+void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float ratio, void *matrix)
 {
 #ifdef FFX_TARGET_OPM
-    if ((u32)v & 15) {
-        DebugPrintf(g_ChCalcQuatMatrixFmt, chr->name, i, v);
+    if ((u32)matrix & 15) {
+        DebugPrintf(g_ChCalcQuatMatrixFmt, chr->name, i, matrix);
         BREAK();
     }
 #endif
-    chr->slots[i].quatMatrix = v;
-    chr->slots[i].quatRatio = f;
+    chr->slots[i].quatMatrix = matrix;
+    chr->slots[i].quatRatio = ratio;
 }
 
 float Sg_VectorGetLength2(float *a, float *b)
@@ -771,9 +771,9 @@ float Sg_VectorGetLength(float *v)
     return sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
 }
 
-void Ch_IdEnableShade(Chr *chr, s32 v)
+void Ch_IdEnableShade(Chr *chr, s32 on)
 {
-    FLAGS_SET(chr, CHR_FLAG_MAP_SHADE, v);
+    FLAGS_SET(chr, CHR_FLAG_MAP_SHADE, on);
 }
 
 typedef struct {
@@ -821,9 +821,9 @@ void Ch_EffectSetMotionEventFunc(Chr *chr, ChrMotionCallback callback, s32 conte
     chr->eventContext = context;
 }
 
-void Ch_SetDumpMotEv(s8 v)
+void Ch_SetDumpMotEv(s8 on)
 {
-    g_ChrDumpMotEv = v;
+    g_ChrDumpMotEv = on;
 }
 
 s8 Ch_GetDumpMotEv(void)
@@ -1147,9 +1147,9 @@ void Ch_CalcMain(void)
 void func_00109B80(void) {
 }
 
-void Ch_MouthSetAutoTalk(Chr *chr, int v)
+void Ch_MouthSetAutoTalk(Chr *chr, int on)
 {
-    chr->mouthAutoTalk = v;
+    chr->mouthAutoTalk = on;
 }
 
 s8 Ch_MouthGetAutoTalk(Chr *chr)
@@ -1157,15 +1157,15 @@ s8 Ch_MouthGetAutoTalk(Chr *chr)
     return chr->mouthAutoTalk;
 }
 
-void Ch_GuiSetMouthTh(s32 v)
+void Ch_GuiSetMouthTh(s32 threshold)
 {
-    if (v < 0) {
-        v = 0;
+    if (threshold < 0) {
+        threshold = 0;
     }
-    if (v > 200) {
-        v = 200;
+    if (threshold > 200) {
+        threshold = 200;
     }
-    g_ChrMouthTh = v;
+    g_ChrMouthTh = threshold;
 }
 
 s16 Ch_GuiGetMouthTh(void)

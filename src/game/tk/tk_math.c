@@ -12,9 +12,9 @@ float fabsf(float);
 #include "ffx/op_packed_resource.h"
 #include "ffx/sif_rpc.h"
 
-void TkSetSyncH(s32 unused, u16 b, s32 c) {
-    g_TkSyncHTable[c] = b;
-    D_0078B138[c] = -1;
+void TkSetSyncH(s32 unused, u16 value, s32 slot) {
+    g_TkSyncHTable[slot] = value;
+    D_0078B138[slot] = -1;
 }
 
 void TkInitPadStub(void) {
@@ -60,8 +60,8 @@ float TkMtSquareRoot(float v)
     return sqrtf(v);
 }
 
-void TkNormalFVector(void *a) {
-    sceVu0Normalize(a, a);
+void TkNormalFVector(void *v) {
+    sceVu0Normalize(v, v);
 }
 
 float Math_WrapAngleFloor(float x)
@@ -116,36 +116,36 @@ u16 g_MathSinQuarterTable[0x2000] PAL_DATA("tk_sine") = {
 };
 #endif
 
-s32 Math_SinTable(s32 a)
+s32 Math_SinTable(s32 angle)
 {
-    a &= 0x7FFF;
-    if (a < 0x2000) {
-        return g_MathSinQuarterTable[a];
+    angle &= 0x7FFF;
+    if (angle < 0x2000) {
+        return g_MathSinQuarterTable[angle];
     }
-    if (a < 0x4000) {
-        return g_MathSinQuarterTable[0x3FFF - a];
+    if (angle < 0x4000) {
+        return g_MathSinQuarterTable[0x3FFF - angle];
     }
-    a -= 0x4000;
-    if (a < 0x2000) {
-        return -g_MathSinQuarterTable[a];
+    angle -= 0x4000;
+    if (angle < 0x2000) {
+        return -g_MathSinQuarterTable[angle];
     }
-    return -g_MathSinQuarterTable[0x3FFF - a];
+    return -g_MathSinQuarterTable[0x3FFF - angle];
 }
 
-s32 Math_SinTable2(s32 a) {
-    return Math_SinTable(a);
+s32 Math_SinTable2(s32 angle) {
+    return Math_SinTable(angle);
 }
 
-s32 Math_CosTable(s32 a) {
-    return Math_SinTable(a + 0x2000);
+s32 Math_CosTable(s32 angle) {
+    return Math_SinTable(angle + 0x2000);
 }
 
 extern float g_MathAtan2XZZeroAngle;
 
-float Math_Atan2XZ(float a, float b, float c, float d)
+float Math_Atan2XZ(float x0, float z0, float x1, float z1)
 {
-    float dx = c - a;
-    float dy = d - b;
+    float dx = x1 - x0;
+    float dy = z1 - z0;
 
     if (__builtin_fabsf(dx) == 0.0f) {
         if (dy >= 0.0f) {
@@ -189,67 +189,67 @@ float Math_MinAbs(float a, float b)
     return r;
 }
 
-float Math_AngleStep(float a, float b, float c)
+float Math_AngleStep(float angle, float goal, float maxStep)
 {
-    float target = b;
+    float target = goal;
     float step;
 
-    b = Math_WrapAngle(b - a);
-    step = Math_MinAbs(b, c);
-    if (step == c) {
-        if (b < 0.0f) {
-            a -= step;
+    goal = Math_WrapAngle(goal - angle);
+    step = Math_MinAbs(goal, maxStep);
+    if (step == maxStep) {
+        if (goal < 0.0f) {
+            angle -= step;
         } else {
-            a += step;
+            angle += step;
         }
     } else {
-        a = target;
+        angle = target;
     }
-    b = Math_WrapAngle(a);
-    return b;
+    goal = Math_WrapAngle(angle);
+    return goal;
 }
 
-float Math_AngleStepTo(float a, float b, float c)
+float Math_AngleStepTo(float angle, float target, float step)
 {
-    float t = a + c;
-    float p = (a - b) * (t - b);
+    float t = angle + step;
+    float p = (angle - target) * (t - target);
 
     float r;
 
     if (p == 0.0f) {
-        r = b;
+        r = target;
     } else if (p > 0.0f) {
         r = t;
     } else {
-        r = b;
+        r = target;
     }
     return Math_WrapAngle(r);
 }
 
-float Math_AngleStepMode(int mode, float a, float b, float c)
+float Math_AngleStepMode(int mode, float angle, float target, float step)
 {
     float r;
 
     switch (mode) {
     case 1:
-        r = Math_AngleStepTo(a, b, c);
+        r = Math_AngleStepTo(angle, target, step);
         break;
     case 2:
-        r = Math_AngleStepTo(a, b, -c);
+        r = Math_AngleStepTo(angle, target, -step);
         break;
     default:
-        r = Math_AngleStep(a, b, c);
+        r = Math_AngleStep(angle, target, step);
         break;
     }
     return r;
 }
 
-int Math_FacingWithin(float a, float b, float c, float d, float e, float f)
+int Math_FacingWithin(float facing, float range, float x0, float z0, float x1, float z1)
 {
-    float r = Math_Atan2XZ(c, d, e, f);
+    float r = Math_Atan2XZ(x0, z0, x1, z1);
 
-    r = Math_WrapAngle(r - a);
-    if (Math_MinAbs(r, b) < b) {
+    r = Math_WrapAngle(r - facing);
+    if (Math_MinAbs(r, range) < range) {
         return 1;
     }
     return 0;
@@ -283,14 +283,14 @@ int Math_AngleTo12Bits(float x)
     return (int)(a * 4096.0f / 6.2831855f) & 0xFFF;
 }
 
-float Math_AngleFrom15Bits(int a)
+float Math_AngleFrom15Bits(int angle)
 {
-    return Math_WrapAngle((float)(a & 0x7FFF) * 6.2831855f * 0.000030517578125f);
+    return Math_WrapAngle((float)(angle & 0x7FFF) * 6.2831855f * 0.000030517578125f);
 }
 
-float Math_AngleFrom12Bits(int a)
+float Math_AngleFrom12Bits(int angle)
 {
-    return Math_WrapAngle((float)(a & 0xFFF) * 6.2831855f * 0.000244140625f);
+    return Math_WrapAngle((float)(angle & 0xFFF) * 6.2831855f * 0.000244140625f);
 }
 
 void Math_UnitMatrix(float (*m)[4])
@@ -392,34 +392,34 @@ void Math_MulMatrixDiscard(void *unused, float (*a)[4], float (*b)[4])
     }
 }
 
-void Math_PolarToVector(float *out, float a, float b, float c)
+void Math_PolarToVector(float *out, float length, float yaw, float pitch)
 {
-    float componentY;
-    float angleC;
-    float angleB;
+    float y;
+    float angleY;
+    float angleXZ;
 
-    angleB = b;
-    angleC = Math_WrapAngle(c);
-    if (angleC > 1.5707964f)
+    angleXZ = yaw;
+    angleY = Math_WrapAngle(pitch);
+    if (angleY > 1.5707964f)
     {
-        angleB += 3.1415927f;
-        angleC = 3.1415927f - angleC;
+        angleXZ += 3.1415927f;
+        angleY = 3.1415927f - angleY;
     }
-    if (angleC < -1.5707964f)
+    if (angleY < -1.5707964f)
     {
-        angleB += 3.1415927f;
-        angleC += 3.1415927f;
+        angleXZ += 3.1415927f;
+        angleY += 3.1415927f;
     }
-    angleB = Math_WrapAngle(angleB);
-    componentY = CIsin(angleC) * a;
+    angleXZ = Math_WrapAngle(angleXZ);
+    y = CIsin(angleY) * length;
     out[3] = 1.0f;
-    out[1] = componentY;
-    a = a * CIcos(angleC);
-    out[0] = CIcos(angleB) * a;
-    out[2] = (float) (CIsin(angleB) * a);
+    out[1] = y;
+    length = length * CIcos(angleY);
+    out[0] = CIcos(angleXZ) * length;
+    out[2] = (float) (CIsin(angleXZ) * length);
 }
 
-void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 n, s32 mode, float t)
+void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 count, s32 mode, float t)
 {
     float w[4] __attribute__((aligned(16)));
     float tt;
@@ -437,7 +437,7 @@ void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 n, s32 mode, float t)
     }
 
     if (mode != 0) {
-        switch (n) {
+        switch (count) {
         case 0:
         case 1:
             return;
@@ -458,7 +458,7 @@ void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 n, s32 mode, float t)
             return;
         }
     } else {
-        switch (n) {
+        switch (count) {
         case 0:
         case 1:
             out[1] = 0.0f;
@@ -477,10 +477,10 @@ void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 n, s32 mode, float t)
         }
     }
 
-    n -= 2;
-    step = 1.0f / (float)n;
+    count -= 2;
+    step = 1.0f / (float)count;
     idx = (s32)(tt / step);
-    u = (tt - (float)idx * step) * (float)n;
+    u = (tt - (float)idx * step) * (float)count;
     while (u < 0.0f) {
         u += 1.0f;
         idx--;
@@ -493,9 +493,9 @@ void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 n, s32 mode, float t)
         u = 0.0f;
         idx = 0;
     }
-    if (idx >= n) {
+    if (idx >= count) {
         u = 1.0f;
-        idx = n - 1;
+        idx = count - 1;
     }
 
     p = pts;
@@ -515,15 +515,15 @@ void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 n, s32 mode, float t)
     }
 }
 
-void TkMtCalcSpline(float *out, Vec4 *pts, s32 c, float f) {
-    TkMtCalcSplineAt(out, pts, c, 1, f);
+void TkMtCalcSpline(float *out, Vec4 *pts, s32 count, float t) {
+    TkMtCalcSplineAt(out, pts, count, 1, t);
 }
 
-void TkMtCalcSplineTangent(float *out, Vec4 *pts, s32 c, float f) {
-    TkMtCalcSplineAt(out, pts, c, 0, f);
+void TkMtCalcSplineTangent(float *out, Vec4 *pts, s32 count, float t) {
+    TkMtCalcSplineAt(out, pts, count, 0, t);
 }
 
-void TkMtCalcSpline3At(float *out, Vec4 *pts, s32 n, s32 mode, float t)
+void TkMtCalcSpline3At(float *out, Vec4 *pts, s32 count, s32 mode, float t)
 {
     float w[4] __attribute__((aligned(16)));
     float tt;
@@ -540,19 +540,19 @@ void TkMtCalcSpline3At(float *out, Vec4 *pts, s32 n, s32 mode, float t)
         tt = t;
     }
 
-    switch (n) {
+    switch (count) {
     case 0:
     case 1:
     case 2:
     case 3:
-        TkMtCalcSplineAt(out, pts, n, mode, tt);
+        TkMtCalcSplineAt(out, pts, count, mode, tt);
         return;
     }
 
-    n -= 3;
-    step = 1.0f / (float)n;
+    count -= 3;
+    step = 1.0f / (float)count;
     idx = (s32)(tt / step);
-    u = (tt - (float)idx * step) * (float)n;
+    u = (tt - (float)idx * step) * (float)count;
     while (u < 0.0f) {
         u += 1.0f;
         idx--;
@@ -565,9 +565,9 @@ void TkMtCalcSpline3At(float *out, Vec4 *pts, s32 n, s32 mode, float t)
         u = 0.0f;
         idx = 0;
     }
-    if (idx >= n) {
+    if (idx >= count) {
         u = 1.0f;
-        idx = n - 1;
+        idx = count - 1;
     }
 
     p = pts;
@@ -593,12 +593,12 @@ void TkMtCalcSpline3At(float *out, Vec4 *pts, s32 n, s32 mode, float t)
     }
 }
 
-void TkMtCalcSpline3(float *out, Vec4 *pts, s32 c, float f) {
-    TkMtCalcSpline3At(out, pts, c, 1, f);
+void TkMtCalcSpline3(float *out, Vec4 *pts, s32 count, float t) {
+    TkMtCalcSpline3At(out, pts, count, 1, t);
 }
 
-void TkMtCalcSpline3Tangent(float *out, Vec4 *pts, s32 c, float f) {
-    TkMtCalcSpline3At(out, pts, c, 0, f);
+void TkMtCalcSpline3Tangent(float *out, Vec4 *pts, s32 count, float t) {
+    TkMtCalcSpline3At(out, pts, count, 0, t);
 }
 
 int Math_SegmentsCross(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)

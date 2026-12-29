@@ -76,12 +76,12 @@ int Ch_CheckNbBattleChr(void)
     NO_RESULT;
 }
 
-s32 Ch_EnableSetTexture(s32 v)
+s32 Ch_EnableSetTexture(s32 on)
 {
     s8 old = g_ChrEnableTexture;
 
-    g_ChrEnableTexture = v & 1;
-    if (v != old && ffx_debugmode) {
+    g_ChrEnableTexture = on & 1;
+    if (on != old && ffx_debugmode) {
         func_2035A80();
     }
     return old;
@@ -92,11 +92,11 @@ s8 Ch_EnableGetTexture(void)
     return g_ChrEnableTexture;
 }
 
-s8 Ch_SysSetSwitch7d8(s32 v)
+s8 Ch_SysSetSwitch7d8(s32 on)
 {
     s8 old = D_00303690;
 
-    D_00303690 = v & 1;
+    D_00303690 = on & 1;
     return old;
 }
 
@@ -120,10 +120,10 @@ void Ch_InitCircleTable(void)
     }
 }
 
-void Ch_ShadowSetHeight(Chr *chr, float v)
+void Ch_ShadowSetHeight(Chr *chr, float height)
 {
     CH_CHECK(g_ChDraw, chr, 98);
-    chr->shadowHeight = v;
+    chr->shadowHeight = height;
 }
 
 extern void *g_ChrShadowPacketHead;
@@ -258,9 +258,9 @@ ShadowPkt *Ch_DrawSingleShadow(Chr *chr, void *unused, ShadowPkt *pkt)
     return Ch_ShadowBuildCirclePacket(matrix, pkt, radius, chr->tweens[CHR_TWEEN_ALPHA].cur, chr->shadowHeight);
 }
 
-void Ch_SetDrawIcon(s32 v)
+void Ch_SetDrawIcon(s32 on)
 {
-    g_ChrDrawIcon = v & 0x1;
+    g_ChrDrawIcon = on & 0x1;
 }
 
 s8 Ch_GetDrawIcon(void)
@@ -268,9 +268,9 @@ s8 Ch_GetDrawIcon(void)
     return g_ChrDrawIcon;
 }
 
-void Ch_SetDrawIcon2(s32 v)
+void Ch_SetDrawIcon2(s32 on)
 {
-    g_ChrDrawIcon2 = v & 0x1;
+    g_ChrDrawIcon2 = on & 0x1;
 }
 
 s8 Ch_GetDrawIcon2(void)
@@ -281,7 +281,7 @@ s8 Ch_GetDrawIcon2(void)
 extern s8 g_ChrScreenBoundOptpos[];
 struct Chr;
 
-s32 Ch_CalcScreenBounds(Chr *chr, void *m)
+s32 Ch_CalcScreenBounds(Chr *chr, void *worldToScreen)
 {
     s32 pts[6][4];
     s32 tmp[4];
@@ -297,7 +297,7 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m)
 
     for (i = 0; i < 6; i++) {
         Ch_OptposGet(chr, *idx, tmp);
-        sceVu0RotTransPers(pts[i], m, tmp, 0);
+        sceVu0RotTransPers(pts[i], worldToScreen, tmp, 0);
         idx++;
         if (pts[i][0] < min_x) {
             min_x = pts[i][0];
@@ -363,7 +363,7 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m)
     return 0;
 }
 
-s32 Ch_CalcScreenBounds(Chr *chr, void *m);
+s32 Ch_CalcScreenBounds(Chr *chr, void *worldToScreen);
 
 s32 Ch_CullByDistance(Chr *chr)
 {
@@ -421,9 +421,9 @@ void Ch_TextureSetTex0(Chr *chr)
     }
 }
 
-void Ch_DrawEnEffect(Chr *chr, s32 v)
+void Ch_DrawEnEffect(Chr *chr, s32 on)
 {
-    FLAGS_SET(chr, CHR_FLAG_EFFECT_DRAWS, v);
+    FLAGS_SET(chr, CHR_FLAG_EFFECT_DRAWS, on);
 }
 
 void Ch_ModelGetMatrix(Chr *chr, s32 i, void *dst)
@@ -515,15 +515,15 @@ ChrDmaTag *Ch_EffectPacketAddRefTag(Chr *unused, ChrDmaTag *p)
     return p + 1;
 }
 
-void Ch_TextureAnimSetEnable(Chr *chr, s32 v)
+void Ch_TextureAnimSetEnable(Chr *chr, s32 on)
 {
     CH_CHECK(g_ChDraw, chr, 459);
-    FLAGS_SET(chr, CHR_FLAG_TEXTURE_ANIM, v);
+    FLAGS_SET(chr, CHR_FLAG_TEXTURE_ANIM, on);
 }
 
-void Sg_GuiSetTextureAnim(s8 v)
+void Sg_GuiSetTextureAnim(s8 on)
 {
-    g_ChrTextureAnimOn = v;
+    g_ChrTextureAnimOn = on;
 }
 
 s8 Sg_GuiGetTextureAnim(void)
@@ -531,23 +531,23 @@ s8 Sg_GuiGetTextureAnim(void)
     return g_ChrTextureAnimOn;
 }
 
-s32 Chr_RangeClass(s32 a, s32 b, s32 c, s32 d)
+s32 Chr_RangeClass(s32 start, s32 end, s32 otherStart, s32 otherEnd)
 {
-    if (a == b) {
+    if (start == end) {
         return 1;
     }
-    if (a < b) {
-        if (c >= a && c < b) {
+    if (start < end) {
+        if (otherStart >= start && otherStart < end) {
             return 2;
         }
-        if (d >= a && d < b) {
+        if (otherEnd >= start && otherEnd < end) {
             return 4;
         }
     } else {
-        if (c >= a || c < b) {
+        if (otherStart >= start || otherStart < end) {
             return 3;
         }
-        if (d >= a || d < b) {
+        if (otherEnd >= start || otherEnd < end) {
             return 5;
         }
     }
@@ -736,14 +736,14 @@ void Ch_CalcHeight(Chr *chr)
     chr->offsetY = -max_y;
 }
 
-void Ch_DrawSetCull(Chr *chr, s32 v)
+void Ch_DrawSetCull(Chr *chr, s32 on)
 {
-    FLAGS_SET(chr, CHR_FLAG_CULL, v);
+    FLAGS_SET(chr, CHR_FLAG_CULL, on);
 }
 
-void Ch_SetEnableClothSystem(s8 v)
+void Ch_SetEnableClothSystem(s8 on)
 {
-    EnableClothSystem = v;
+    EnableClothSystem = on;
 }
 
 s8 Ch_GetEnableClothSystem(void)
@@ -754,9 +754,9 @@ s8 Ch_GetEnableClothSystem(void)
 void Ch_EngineSetFast(Chr *chr, int fast) {
 }
 
-void Ch_DrawSetParaEdit(s8 v)
+void Ch_DrawSetParaEdit(s8 on)
 {
-    g_ChrDrawParaEdit = v;
+    g_ChrDrawParaEdit = on;
 }
 
 s8 Ch_DrawGetParaEdit(void)
@@ -764,9 +764,9 @@ s8 Ch_DrawGetParaEdit(void)
     return g_ChrDrawParaEdit;
 }
 
-void Ch_DrawSetFourceSpec(s8 v)
+void Ch_DrawSetFourceSpec(s8 on)
 {
-    g_ChrDrawFourceSpec = v;
+    g_ChrDrawFourceSpec = on;
 }
 
 s8 Ch_DrawGetFourceSpec(void)
@@ -774,9 +774,9 @@ s8 Ch_DrawGetFourceSpec(void)
     return g_ChrDrawFourceSpec;
 }
 
-void Ch_DrawSetDisableSpec(s8 v)
+void Ch_DrawSetDisableSpec(s8 on)
 {
-    g_ChrDrawDisableSpec = v;
+    g_ChrDrawDisableSpec = on;
 }
 
 s8 Ch_DrawGetDisableSpec(void)
@@ -794,60 +794,60 @@ u8 Ch_DrawGetShadowSemi(void)
     return g_ChrShadowSemi;
 }
 
-void Ch_DrawSetShadowMode(u8 v)
+void Ch_DrawSetShadowMode(u8 mode)
 {
-    g_ChrShadowMode = v;
+    g_ChrShadowMode = mode;
 }
 
-void Ch_DrawSetShadowSemi(u8 v)
+void Ch_DrawSetShadowSemi(u8 on)
 {
-    g_ChrShadowSemi = v;
+    g_ChrShadowSemi = on;
 }
 
-void Ch_DrawSetShadowColor(s8 a, s8 b, s8 c)
+void Ch_DrawSetShadowColor(s8 r, s8 g, s8 b)
 {
-    g_ChrShadowColor = a;
-    g_ChrShadowColorG = b;
-    g_ChrShadowColorB = c;
+    g_ChrShadowColor = r;
+    g_ChrShadowColorG = g;
+    g_ChrShadowColorB = b;
 }
 
-void Ch_DrawGetShadowColor(s32 *a, s32 *b, s32 *c)
+void Ch_DrawGetShadowColor(s32 *r, s32 *g, s32 *b)
 {
-    if (a) {
-        *a = g_ChrShadowColor;
+    if (r) {
+        *r = g_ChrShadowColor;
+    }
+    if (g) {
+        *g = g_ChrShadowColorG;
     }
     if (b) {
-        *b = g_ChrShadowColorG;
-    }
-    if (c) {
-        *c = g_ChrShadowColorB;
+        *b = g_ChrShadowColorB;
     }
 }
 
-void Ch_DrawSetShadowDir(s32 a, s32 b)
+void Ch_DrawSetShadowDir(s32 angle, s32 elevation)
 {
-    g_ChrShadowDirAngle = a;
-    g_ChrShadowDirElev = b;
+    g_ChrShadowDirAngle = angle;
+    g_ChrShadowDirElev = elevation;
 }
 
-void Ch_DrawGetShadowDir(s32 *a, s32 *b)
+void Ch_DrawGetShadowDir(s32 *angle, s32 *elevation)
 {
-    if (a != 0) {
-        *a = g_ChrShadowDirAngle;
+    if (angle != 0) {
+        *angle = g_ChrShadowDirAngle;
     }
-    if (b != 0) {
-        *b = g_ChrShadowDirElev;
+    if (elevation != 0) {
+        *elevation = g_ChrShadowDirElev;
     }
 }
 
-void Ch_SetShadowDirH(Chr *chr, s32 v)
+void Ch_SetShadowDirH(Chr *chr, s32 degrees)
 {
 #ifdef FFX_TARGET_OPM
     /* Both checks are present in the magazine demo, even though no angle satisfies both. */
-    CH_ASSERT(g_ChDraw, v < 0, g_ChDrawShadowLowExpr, 751, g_ChDrawShadowError);
-    CH_ASSERT(g_ChDraw, v > 90, g_ChDrawShadowHighExpr, 752, g_ChDrawShadowError);
+    CH_ASSERT(g_ChDraw, degrees < 0, g_ChDrawShadowLowExpr, 751, g_ChDrawShadowError);
+    CH_ASSERT(g_ChDraw, degrees > 90, g_ChDrawShadowHighExpr, 752, g_ChDrawShadowError);
 #endif
-    chr->shadowDirH = v;
+    chr->shadowDirH = degrees;
 }
 
 s32 Ch_GetShadowDirH(Chr *chr)
@@ -1043,14 +1043,14 @@ s32 Ch_CompareDrawOrder(Chr **a, Chr **b)
     return (*a)->drawOrderZ - (*b)->drawOrderZ;
 }
 
-void Ch_SysDrawSetSituation(int v)
+void Ch_SysDrawSetSituation(int situation)
 {
-    g_ChrDrawSituation = v;
+    g_ChrDrawSituation = situation;
 }
 
-void Ch_DrawSetSituation(Chr *chr, int v)
+void Ch_DrawSetSituation(Chr *chr, int situation)
 {
-    chr->drawSituation = v;
+    chr->drawSituation = situation;
 }
 
 s32 Ch_IsShadowHidden(Chr *chr);
