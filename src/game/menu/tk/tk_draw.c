@@ -19,12 +19,20 @@
 #include "ffx/menu_screens.h"
 
 u64 TOGetGsRegWord(void);
-GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *packet, int x, int y, int id, int w, int flag);
-GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *packet, int x, int y, int id, int w, int flag);
+GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *packet, int x, int y, int id, int w, int inset);
+GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *packet, int x, int y, int id, int w, int inset);
 GsAdPacket *MenuDraw_BarV(GsAdPacket *packet, int w, TkSpr *spr, int x, int y);
 GsAdPacket *MenuDraw_Bar(GsAdPacket *packet, int h, TkSpr *spr, int x, int y);
 GsAdPacket *MenuDraw_Bar2(GsAdPacket *packet, int w, int h, TkSpr *spr, int x, int y);
 GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *packet, int x, int y, int leftWidth, int rightWidth);
+
+/* Indices in g_TkMenuSpriteTable, separate from the TOMkpShape sheets. */
+enum {
+    TK_SPR_BAR_LEFT = 0x29, TK_SPR_BAR_MIDDLE = 0x2A, TK_SPR_BAR_RIGHT = 0x2B,
+    TK_SPR_TRACK_TOP = 0x2C, TK_SPR_TRACK_BOTTOM = 0x2D, TK_SPR_SCROLL_ARROW = 0x2E
+};
+enum { TK_BAR_SEGMENT_WIDTH = 16, TK_BAR_CAPS_WIDTH = 36, TK_FRAME_CORNER = 16 };
+enum { TK_OPAQUE = 0x80, TK_HALF_TEXEL = 8, TK_LAST_U = 255 << 4, TK_SCROLL_ROW = 4096 };
 
 u32 TkMenuGetSaveFileBuffer(void) { return (uptr)MENU_SAVE_FILE; }
 
@@ -57,7 +65,7 @@ void TkMenuDrawEndTag(void)
     volatile TkDmaTag *header = tag;
     u32 *padding = (u32 *)(tag + 1);
 
-    tag->control = 0x70;
+    tag->control = DMA_TAG_END(0) >> 24;
     padding[0] = 0;
     tag->vifNop = 0;
     tag->vifDirect = 0;
@@ -67,7 +75,7 @@ void TkMenuDrawEndTag(void)
     padding[2] = 0;
     padding[1] = 0;
 #else
-    tag->control = 0x70;
+    tag->control = DMA_TAG_END(0) >> 24;
     tag->qwc = 0;
     tag->address = 0;
     tag->vifNop = 0;
@@ -101,21 +109,22 @@ int TkMenuGetFrameCount(void);
 
 void TkMenuDrawScrollBar(int x, int y, int h, int top, int page, int total)
 {
-    TkSpr *spr = TkMenuGetTableEntry(0x2C, &g_TkMenuSpriteTable);
+    TkSpr *spr = TkMenuGetTableEntry(TK_SPR_TRACK_TOP, &g_TkMenuSpriteTable);
     int trackHeight = h - 0x18;
     int alpha = TkMenuGetFrameCount() << 3;
 
+    /* Blink the arrows every 16 frames. */
     alpha &= 0xFF;
-    alpha = (alpha > 0x7F) ? 0 : 0x80;
+    alpha = (alpha >= TK_OPAQUE) ? 0 : TK_OPAQUE;
     if (page < total) {
         if (top != 0) {
-            TkMenuDrawSp3AUR(x, y - 7, 0x2E, alpha);
+            TkMenuDrawSp3AUR(x, y - 7, TK_SPR_SCROLL_ARROW, alpha);
         }
         if (top + page < total) {
-            TkMenuDrawSp3A(x, y + h - 9, 0x2E, alpha);
+            TkMenuDrawSp3A(x, y + h - 9, TK_SPR_SCROLL_ARROW, alpha);
         }
-        TkMenuDrawSp3(x + 3, y + 9, 0x2C);
-        TkMenuDrawSp3(x + 3, y + 9 + h - 0x16, 0x2D);
+        TkMenuDrawSp3(x + 3, y + 9, TK_SPR_TRACK_TOP);
+        TkMenuDrawSp3(x + 3, y + 9 + h - 0x16, TK_SPR_TRACK_BOTTOM);
         TkMenuDrawSp3StretchD(spr, x + 3, y + 0x11, h - 0x20);
         {
             int trackY = y + 0xD;
@@ -128,15 +137,17 @@ void TkMenuDrawScrollBar(int x, int y, int h, int top, int page, int total)
 
 void TkMenuDrawFrameBox(int id, int x, int y, int w, int h)
 {
+    enum { CORNER = TK_FRAME_CORNER, MARGINS = 2 * CORNER };
+    /* The table puts the four corners before the five stretchable tiles. */
     TkMenuDrawSp3(x, y, id);
-    TkMenuDrawSp3(x + w - 0x10, y, id + 1);
-    TkMenuDrawSp3(x, y + h - 0x10, id + 2);
-    TkMenuDrawSp3(x + w - 0x10, y + h - 0x10, id + 3);
-    TkMenuDrawSp3StretchR(TkMenuGetTableEntry(id + 4, &g_TkMenuSpriteTable), x + 0x10, y, w - 0x20);
-    TkMenuDrawSp3StretchD(TkMenuGetTableEntry(id + 5, &g_TkMenuSpriteTable), x, y + 0x10, h - 0x20);
-    TkMenuDrawSp3StretchRD(TkMenuGetTableEntry(id + 6, &g_TkMenuSpriteTable), x + 0x10, y + 0x10, w - 0x20, h - 0x20);
-    TkMenuDrawSp3StretchD(TkMenuGetTableEntry(id + 7, &g_TkMenuSpriteTable), x + w - 0x10, y + 0x10, h - 0x20);
-    TkMenuDrawSp3StretchR(TkMenuGetTableEntry(id + 8, &g_TkMenuSpriteTable), x + 0x10, y + h - 0x10, w - 0x20);
+    TkMenuDrawSp3(x + w - CORNER, y, id + 1);
+    TkMenuDrawSp3(x, y + h - CORNER, id + 2);
+    TkMenuDrawSp3(x + w - CORNER, y + h - CORNER, id + 3);
+    TkMenuDrawSp3StretchR(TkMenuGetTableEntry(id + 4, &g_TkMenuSpriteTable), x + CORNER, y, w - MARGINS);
+    TkMenuDrawSp3StretchD(TkMenuGetTableEntry(id + 5, &g_TkMenuSpriteTable), x, y + CORNER, h - MARGINS);
+    TkMenuDrawSp3StretchRD(TkMenuGetTableEntry(id + 6, &g_TkMenuSpriteTable), x + CORNER, y + CORNER, w - MARGINS, h - MARGINS);
+    TkMenuDrawSp3StretchD(TkMenuGetTableEntry(id + 7, &g_TkMenuSpriteTable), x + w - CORNER, y + CORNER, h - MARGINS);
+    TkMenuDrawSp3StretchR(TkMenuGetTableEntry(id + 8, &g_TkMenuSpriteTable), x + CORNER, y + h - CORNER, w - MARGINS);
 }
 
 void TkMenuDrawScissorRect(int x, int y, int w, int h)
@@ -548,7 +559,7 @@ void TkMenuDrawBlackBarFullWidth(int y) {
     GsAdPacket *packet = g_TkMenuPacketPtr;
 
     g_TkMenuPacketPtr = packet + 1;
-    g_TkMenuPacketPtr = TOAdpBlackBarXYWDefault(packet + 1, 0, y, 0x200);
+    g_TkMenuPacketPtr = TOAdpBlackBarXYWDefault(packet + 1, 0, y, MENU_SCREEN_W);
     tkFinishPacket(packet, g_TkMenuPacketPtr);
 }
 
@@ -591,9 +602,9 @@ void TkMenuDrawScissorWipeY(MenuClipBounds *bounds, int mode, int ratio)
     int y, h, hidden, offset, hiddenOffset;
 
     switch (mode) {
-    case 1:
+    case TK_WIPE_OUT:
         y = bounds->height;
-        h = (y * (ratio < 0 ? -ratio : ratio)) / 4096;
+        h = (y * (ratio < 0 ? -ratio : ratio)) / TK_WIPE_FULL;
         if (ratio >= 0) {
             offset = y - h + 3;
             y = bounds->y + offset;
@@ -605,9 +616,9 @@ void TkMenuDrawScissorWipeY(MenuClipBounds *bounds, int mode, int ratio)
             h = 0;
         }
         break;
-    case 2:
+    case TK_WIPE_IN:
         h = bounds->height;
-        hidden = (h * (ratio < 0 ? -ratio : ratio)) / 4096;
+        hidden = (h * (ratio < 0 ? -ratio : ratio)) / TK_WIPE_FULL;
         if (ratio >= 0) {
             y = bounds->y + 3;
         } else {
@@ -619,13 +630,13 @@ void TkMenuDrawScissorWipeY(MenuClipBounds *bounds, int mode, int ratio)
             h = 0;
         }
         break;
-    case 0:
+    case TK_WIPE_STATIC:
     default:
         y = bounds->y + 3;
         h = bounds->height - 6;
         break;
     }
-    TkMenuDrawScissorRect(0, y, 0x1FF, h);
+    TkMenuDrawScissorRect(0, y, MENU_SCREEN_W - 1, h);
 }
 
 void TkMenuDrawScissorWipeYTrimTop10(MenuClipBounds *bounds, int mode, int ratio) {
@@ -726,7 +737,7 @@ static inline void tkFinishSpritePacket(TkDmaTag *tag, void *end)
 
     size += 15; /* round up to quadwords, the tag itself does not count */
     size = size / 16 - 1;
-    tag->control = 0x10;
+    tag->control = DMA_TAG_CNT(0) >> 24;
     tag->mark = 0;
     tag->qwc = size;
     tag->address = 0;
@@ -858,7 +869,8 @@ static __inline__ void spriteTexture(GsAdPacket *packet, u64 tex, u32 alpha)
 
     packet[0].data = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
     {
-        register u64 adReg __asm__("$3") = GIF_REG_AD; /* DEBT(REG): keep the GIF register selector in v1 during tag stores. */
+        /* DEBT(REG): without v1 GCC groups this store with TEX1 and shifts the tag registers. */
+        register u64 adReg EE_ONLY(__asm__("$3")) = GIF_REG_AD;
         packet[0].reg = adReg;
     }
     packet[1].data = SCE_GS_SET_TEX1(1, 0, 0, 0, 0, 0, 0);
@@ -867,7 +879,8 @@ static __inline__ void spriteTexture(GsAdPacket *packet, u64 tex, u32 alpha)
     texPacket = packet + 2;
     texPacket[0].reg = GIF_REGS2(GIF_REG_TEX0_1, GIF_REG_RGBAQ);
     texPacket[1].data = tex;
-    /* DEBT(FAKE): A second use of tex keeps the result live until GCC folds the shifted term to zero. */
+    /* DEBT(FAKE): without the second use of tex (which folds to zero),
+     * GCC computes texPacket before the TEX1 data store in all three bodies. */
     texPacket[1].reg = (u32)((alpha << 24) | 0x808080) | ((tex >> 32) >> 32);
 }
 
@@ -899,9 +912,9 @@ GsAdPacket *MenuDraw_Sp3Body(GsAdPacket *packet, int unused, int x, int y, int i
         part = spr->parts;
         for (i = 0; i < spr->count; i++) {
             u0 = part->u << 4;
-            u0 += 8;
+            u0 += TK_HALF_TEXEL;
             v0 = part->v << 4;
-            v0 += 8;
+            v0 += TK_HALF_TEXEL;
             x0 = part->dx << 4;
             x0 += x;
             x0 += offx;
@@ -912,10 +925,10 @@ GsAdPacket *MenuDraw_Sp3Body(GsAdPacket *packet, int unused, int x, int y, int i
             v1 = v0 + (part->th << 4);
             x1 = x0 + (part->w << 4);
             y1 = y0 + (part->h << 4);
-            if (u1 > 0xFF0) {
-                excess = u1 - 0xFF0;
+            if (u1 > TK_LAST_U) {
+                excess = u1 - TK_LAST_U;
                 x1 -= excess;
-                u1 = 0xFF0;
+                u1 = TK_LAST_U;
             }
             packet[1].reg = u0 | ((u64)v0 << 16);
             packet[2].data = x0 | ((u64)y0 << 16);
@@ -955,11 +968,11 @@ GsAdPacket *MenuDraw_Sp3RBody(GsAdPacket *packet, int unused, int x, int y, int 
     if (spr != 0) {
         part = spr->parts;
         for (i = 0; i < spr->count; i++) {
-            u0 = (part->u << 4) - 8;
+            u0 = (part->u << 4) - TK_HALF_TEXEL;
             if (u0 < 0) {
                 u0 = 0;
             }
-            v0 = (part->v << 4) + 8;
+            v0 = (part->v << 4) + TK_HALF_TEXEL;
             v1 = v0 + (part->th << 4);
             x0 = x - (part->dx << 4) + offx;
             y0 = (part->dy << 4) + y + offy;
@@ -1006,9 +1019,9 @@ GsAdPacket *MenuDraw_Sp3UBody(GsAdPacket *packet, int unused, int x, int y, int 
         part = spr->parts;
         for (i = 0; i < spr->count; i++) {
             u0 = part->u << 4;
-            u0 += 8;
+            u0 += TK_HALF_TEXEL;
             v0 = part->v << 4;
-            v0 -= 8;
+            v0 -= TK_HALF_TEXEL;
             if (v0 < 0) {
                 v0 = 0;
             }
@@ -1020,13 +1033,13 @@ GsAdPacket *MenuDraw_Sp3UBody(GsAdPacket *packet, int unused, int x, int y, int 
             y0 += offy;
             u1 = u0 + (part->tw << 4);
             v1 = v0 + (part->th << 4);
-            v1 -= 8;
+            v1 -= TK_HALF_TEXEL;
             x1 = x0 + (part->w << 4);
             y1 = y0 + (part->h << 4);
-            if (u1 > 0xFF0) {
-                excess = u1 - 0xFF0;
+            if (u1 > TK_LAST_U) {
+                excess = u1 - TK_LAST_U;
                 x1 -= excess;
-                u1 = 0xFF0;
+                u1 = TK_LAST_U;
             }
             packet[1].reg = u0 | ((u64)v0 << 16);
             packet[2].data = x0 | ((u64)y1 << 16);
@@ -1045,7 +1058,7 @@ GsAdPacket *MenuDraw_Sp3UBody(GsAdPacket *packet, int unused, int x, int y, int 
 
 GsAdPacket *MenuDraw_SpriteP(GsAdPacket *packet, int x, int y, int id)
 {
-    return MenuDraw_Sp3Body(packet, 0, x, y, id, 0, 0, 0x80);
+    return MenuDraw_Sp3Body(packet, 0, x, y, id, 0, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_SpritePA(GsAdPacket *packet, int x, int y, int id, int alpha)
@@ -1055,7 +1068,7 @@ GsAdPacket *MenuDraw_SpritePA(GsAdPacket *packet, int x, int y, int id, int alph
 
 GsAdPacket *MenuDraw_SpriteP8(GsAdPacket *packet, int x, int y, int id, int unused)
 {
-    return MenuDraw_Sp3Body(packet, 0, x, y, id, 8, 0, 0x80);
+    return MenuDraw_Sp3Body(packet, 0, x, y, id, 8, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_SpriteP8A(GsAdPacket *packet, int x, int y, int id, int alpha)
@@ -1065,7 +1078,7 @@ GsAdPacket *MenuDraw_SpriteP8A(GsAdPacket *packet, int x, int y, int id, int alp
 
 GsAdPacket *MenuDraw_SpriteP1(GsAdPacket *packet, int x, int y, int id)
 {
-    return MenuDraw_Sp3Body(packet, 1, x, y, id, 0, 0, 0x80);
+    return MenuDraw_Sp3Body(packet, 1, x, y, id, 0, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_SpriteP1A(GsAdPacket *packet, int x, int y, int id, int alpha)
@@ -1075,7 +1088,7 @@ GsAdPacket *MenuDraw_SpriteP1A(GsAdPacket *packet, int x, int y, int id, int alp
 
 GsAdPacket *MenuDraw_SpriteP2(GsAdPacket *packet, int x, int y, int id)
 {
-    return MenuDraw_Sp3Body(packet, 2, x, y, id, 0, 0, 0x80);
+    return MenuDraw_Sp3Body(packet, 2, x, y, id, 0, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_SpriteP2A(GsAdPacket *packet, int x, int y, int id, int alpha)
@@ -1085,7 +1098,7 @@ GsAdPacket *MenuDraw_SpriteP2A(GsAdPacket *packet, int x, int y, int id, int alp
 
 GsAdPacket *MenuDraw_Sprite(GsAdPacket *packet, int x, int y, int id)
 {
-    return MenuDraw_Sp3RBody(packet, 0, x, y, id, 0, 0, 0x80);
+    return MenuDraw_Sp3RBody(packet, 0, x, y, id, 0, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_SpriteA(GsAdPacket *packet, int x, int y, int id, int alpha)
@@ -1095,17 +1108,17 @@ GsAdPacket *MenuDraw_SpriteA(GsAdPacket *packet, int x, int y, int id, int alpha
 
 GsAdPacket *MenuDraw_Sprite1(GsAdPacket *packet, int x, int y, int id)
 {
-    return MenuDraw_Sp3RBody(packet, 1, x, y, id, 0, 0, 0x80);
+    return MenuDraw_Sp3RBody(packet, 1, x, y, id, 0, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_Sprite2(GsAdPacket *packet, int x, int y, int id)
 {
-    return MenuDraw_Sp3RBody(packet, 2, x, y, id, 0, 0, 0x80);
+    return MenuDraw_Sp3RBody(packet, 2, x, y, id, 0, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_SpriteV(GsAdPacket *packet, int x, int y, int id)
 {
-    return MenuDraw_Sp3UBody(packet, 0, x, y, id, 0, 0, 0x80);
+    return MenuDraw_Sp3UBody(packet, 0, x, y, id, 0, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_SpriteVA(GsAdPacket *packet, int x, int y, int id, int alpha)
@@ -1115,7 +1128,7 @@ GsAdPacket *MenuDraw_SpriteVA(GsAdPacket *packet, int x, int y, int id, int alph
 
 GsAdPacket *MenuDraw_SpriteV8(GsAdPacket *packet, int x, int y, int id)
 {
-    return MenuDraw_Sp3UBody(packet, 0, x, y, id, 8, 0, 0x80);
+    return MenuDraw_Sp3UBody(packet, 0, x, y, id, 8, 0, TK_OPAQUE);
 }
 
 GsAdPacket *MenuDraw_SpriteV8A(GsAdPacket *packet, int x, int y, int id, int alpha)
@@ -1123,19 +1136,21 @@ GsAdPacket *MenuDraw_SpriteV8A(GsAdPacket *packet, int x, int y, int id, int alp
     return MenuDraw_Sp3UBody(packet, 0, x, y, id, 8, 0, alpha);
 }
 
-GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *packet, int x, int y, int id, int w, int flag)
+/* The inset variant offsets the stretched strip by six pixels and
+ * the second cap by eight. The mirrored version uses negative offsets. */
+GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *packet, int x, int y, int id, int w, int inset)
 {
     TkSprPart *part;
     GsAdPacket *cur;
     TkSpr *spr = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable);
 
     TkMenuGetTableEntry(id + 1, &g_TkMenuSpriteTable);
-    switch (flag) {
+    switch (inset) {
     case 0:
-        w -= 0x24;
+        w -= TK_BAR_CAPS_WIDTH;
         break;
     case 1:
-        w -= 0x24;
+        w -= TK_BAR_CAPS_WIDTH;
         break;
     }
     if (w < 0) {
@@ -1156,7 +1171,7 @@ GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *packet, int x, int y, int id, int w
 
         part = spr->parts;
         x0 = x + part->w;
-        if (flag != 0) {
+        if (inset != 0) {
             x0 += 6;
         }
         x0 += MENU_ORIGIN_X;
@@ -1164,9 +1179,9 @@ GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *packet, int x, int y, int id, int w
         y1 = y0 + part->h;
         x1 = x0 + w;
         u = (spr->parts[0].u + part->w - 1) << 4;
-        v = (part->v << 4) + 8;
+        v = (part->v << 4) + TK_HALF_TEXEL;
         texHeight = part->th << 4;
-        u += 8;
+        u += TK_HALF_TEXEL;
         y0 <<= 4;
         y1 <<= 4;
         x0 <<= 4;
@@ -1184,22 +1199,22 @@ GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *packet, int x, int y, int id, int w
     }
     cur = MenuDraw_SpriteP(cur, x, y, id);
     x += part->w + w;
-    return MenuDraw_SpriteP(cur, flag != 0 ? x + 8 : x, y, id + 1);
+    return MenuDraw_SpriteP(cur, inset != 0 ? x + 8 : x, y, id + 1);
 }
 
-GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *packet, int x, int y, int id, int w, int flag)
+GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *packet, int x, int y, int id, int w, int inset)
 {
     TkSprPart *part;
     GsAdPacket *cur;
     TkSpr *spr = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable);
 
     TkMenuGetTableEntry(id + 1, &g_TkMenuSpriteTable);
-    switch (flag) {
+    switch (inset) {
     case 0:
-        w -= 0x24;
+        w -= TK_BAR_CAPS_WIDTH;
         break;
     case 1:
-        w -= 0x24;
+        w -= TK_BAR_CAPS_WIDTH;
         break;
     }
     if (w < 0) {
@@ -1220,7 +1235,7 @@ GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *packet, int x, int y, int id, int w
 
         part = spr->parts;
         x0 = x - part->w;
-        if (flag != 0) {
+        if (inset != 0) {
             x0 -= 6;
         }
         x0 += MENU_ORIGIN_X;
@@ -1228,9 +1243,9 @@ GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *packet, int x, int y, int id, int w
         y1 = y0 + part->h;
         x1 = x0 - w;
         u = (spr->parts[0].u + part->w - 1) << 4;
-        v = (part->v << 4) + 8;
+        v = (part->v << 4) + TK_HALF_TEXEL;
         texHeight = part->th << 4;
-        u -= 8;
+        u -= TK_HALF_TEXEL;
         y0 <<= 4;
         y1 <<= 4;
         x0 <<= 4;
@@ -1248,7 +1263,7 @@ GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *packet, int x, int y, int id, int w
     }
     cur = MenuDraw_Sprite(cur, x, y, id);
     x -= part->w + w;
-    return MenuDraw_Sprite(cur, flag != 0 ? x - 8 : x, y, id + 1);
+    return MenuDraw_Sprite(cur, inset != 0 ? x - 8 : x, y, id + 1);
 }
 
 GsAdPacket *MenuDraw_BarV(GsAdPacket *packet, int w, TkSpr *spr, int x, int y)
@@ -1260,9 +1275,9 @@ GsAdPacket *MenuDraw_BarV(GsAdPacket *packet, int w, TkSpr *spr, int x, int y)
         int x0 = x + MENU_ORIGIN_X;
         int x1 = x0 + w;
         int u = (spr->parts[0].u + part->w - 1) << 4;
-        int v = (part->v << 4) + 8;
+        int v = (part->v << 4) + TK_HALF_TEXEL;
         int texHeight = part->th << 4;
-        u += 8;
+        u += TK_HALF_TEXEL;
         y0 <<= 4;
         y1 <<= 4;
         x0 <<= 4;
@@ -1292,8 +1307,8 @@ GsAdPacket *MenuDraw_Bar(GsAdPacket *packet, int h, TkSpr *spr, int x, int y)
         int u = spr->parts[0].u << 4;
         int texWidth = part->tw << 4;
         u64 vBits;
-        u += 8;
-        v += 8;
+        u += TK_HALF_TEXEL;
+        v += TK_HALF_TEXEL;
         y0 <<= 4;
         y1 <<= 4;
         x0 <<= 4;
@@ -1321,16 +1336,13 @@ GsAdPacket *MenuDraw_Bar2(GsAdPacket *packet, int w, int h, TkSpr *spr, int x, i
         int x0 = x + MENU_ORIGIN_X;
         int x1 = x0 + w;
         int v = (part->v + part->th - 1) << 4;
-        int u = (spr->parts[0].u << 4) + 8;
+        int u = (spr->parts[0].u << 4) + TK_HALF_TEXEL;
         int texWidth = part->tw << 4;
-        u64 vBits;
-        v += 8;
+        v += TK_HALF_TEXEL;
         y0 <<= 4;
         y1 <<= 4;
         x0 <<= 4;
         x1 <<= 4;
-        vBits = (u64)v << 16;
-
         packet[0].data = SCE_GIF_SET_TAG(1, 1, 0, 0, 1, 6);
         packet[0].reg = MENU_REGS_SPRITE;
         packet[1].data = MENU_PRIM_SPRITE;
@@ -1345,23 +1357,23 @@ GsAdPacket *MenuDraw_Bar2(GsAdPacket *packet, int w, int h, TkSpr *spr, int x, i
 
 GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *packet, int x, int y, int leftWidth, int rightWidth)
 {
-    TkSpr *leftBar = TkMenuGetTableEntry(0x29, &g_TkMenuSpriteTable);
+    TkSpr *leftBar = TkMenuGetTableEntry(TK_SPR_BAR_LEFT, &g_TkMenuSpriteTable);
     TkSpr *rightBar;
     u64 tex;
 
-    leftWidth -= 0x10;
-    rightBar = TkMenuGetTableEntry(0x2A, &g_TkMenuSpriteTable);
-    rightWidth -= 0x10;
+    leftWidth -= TK_BAR_SEGMENT_WIDTH;
+    rightBar = TkMenuGetTableEntry(TK_SPR_BAR_MIDDLE, &g_TkMenuSpriteTable);
+    rightWidth -= TK_BAR_SEGMENT_WIDTH;
     tex = TOGetGsRegWord();
     packet = tkPutTex0(packet, tex, 0x80808080UL);
-    packet = MenuDraw_SpriteP(packet, x, y, 0x29);
+    packet = MenuDraw_SpriteP(packet, x, y, TK_SPR_BAR_LEFT);
     packet = MenuDraw_BarV(packet, leftWidth, leftBar, x + leftBar->parts[0].w, y);
-    x += 0x10 + leftWidth;
-    packet = MenuDraw_SpriteP(packet, x, y, 0x2A);
+    x += TK_BAR_SEGMENT_WIDTH + leftWidth;
+    packet = MenuDraw_SpriteP(packet, x, y, TK_SPR_BAR_MIDDLE);
     packet = MenuDraw_BarV(packet, rightWidth, rightBar, x + rightBar->parts[0].w, y);
     {
-        int end = x + 0x10;
-        return MenuDraw_SpriteP(packet, end + rightWidth, y, 0x2B);
+        int end = x + TK_BAR_SEGMENT_WIDTH;
+        return MenuDraw_SpriteP(packet, end + rightWidth, y, TK_SPR_BAR_RIGHT);
     }
 }
 
@@ -1399,14 +1411,14 @@ void TkMenuDrawScrollListRows(s32 x, s32 y, s32 rowHeight, s32 rows, s32 firstRo
 
     count = rows;
     distance = (scroll < 0) ? -scroll : scroll;
-    rounded = distance + 0xFFF;
-    hiddenRows = ((s32)rounded / 4096);
+    rounded = distance + (TK_SCROLL_ROW - 1);
+    hiddenRows = rounded / TK_SCROLL_ROW;
     row = firstRow - hiddenRows;
     rowY = y - (hiddenRows * rowHeight);
     if (scroll != 0) {
         shift = rowHeight * scroll;
         count += hiddenRows * 2;
-        rowY += ((s32)shift / 4096);
+        rowY += shift / TK_SCROLL_ROW;
     }
     if (count > 0) {
         left = count;
