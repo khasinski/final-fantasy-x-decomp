@@ -303,6 +303,18 @@ typedef struct {
     u64 regs;
 } IdGifTag;
 
+static inline void Sg_IdGetVertex(float *out, GuideVtx *vertices, int index)
+{
+    GuideVtx *p = (GuideVtx *)(index * sizeof(*p) + (uptr)vertices);
+    float x = p->x;
+    float y = p->y;
+    float z = p->z;
+
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+}
+
 void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *group, float (*matrix)[4], GsAdEntry *packet, DmaChannel *dma)
 {
     float v[3][4];
@@ -334,39 +346,15 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *group, float (*matrix)[4],
     v[0][3] = 1.0f;
     count = 0;
     for (i = 0; i < group->ntri; i++, tri++) {
-        {
-            GuideVtx *p = (GuideVtx *)(tri->v[0] * sizeof(*p) + (uptr)vertices);
-            float x = p->x;
-            float y = p->y;
-            float z = p->z;
-            v[0][0] = x;
-            v[0][1] = y;
-            v[0][2] = z;
-        }
+        Sg_IdGetVertex(v[0], vertices, tri->v[0]);
         if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 1], v[0], matrix) != 0) {
             continue;
         }
-        {
-            GuideVtx *p = (GuideVtx *)(tri->v[1] * sizeof(*p) + (uptr)vertices);
-            float x = p->x;
-            float y = p->y;
-            float z = p->z;
-            v[1][0] = x;
-            v[1][1] = y;
-            v[1][2] = z;
-        }
+        Sg_IdGetVertex(v[1], vertices, tri->v[1]);
         if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 3], v[1], matrix) != 0) {
             continue;
         }
-        {
-            GuideVtx *p = (GuideVtx *)(tri->v[2] * sizeof(*p) + (uptr)vertices);
-            float x = p->x;
-            float y = p->y;
-            float z = p->z;
-            v[2][0] = x;
-            v[2][1] = y;
-            v[2][2] = z;
-        }
+        Sg_IdGetVertex(v[2], vertices, tri->v[2]);
         if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 5], v[2], matrix) != 0) {
             continue;
         }
@@ -436,39 +424,15 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *group, float (*matrix)[4], GsA
     v[0][3] = 1.0f;
     count = 0;
     for (i = 0; i < group->ntri; i++, tri++) {
-        {
-            GuideVtx *p = (GuideVtx *)(tri->v[0] * sizeof(*p) + (uptr)vertices);
-            float x = p->x;
-            float y = p->y;
-            float z = p->z;
-            v[0][0] = x;
-            v[0][1] = y;
-            v[0][2] = z;
-        }
+        Sg_IdGetVertex(v[0], vertices, tri->v[0]);
         if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 1], v[0], matrix) != 0) {
             continue;
         }
-        {
-            GuideVtx *p = (GuideVtx *)(tri->v[1] * sizeof(*p) + (uptr)vertices);
-            float x = p->x;
-            float y = p->y;
-            float z = p->z;
-            v[1][0] = x;
-            v[1][1] = y;
-            v[1][2] = z;
-        }
+        Sg_IdGetVertex(v[1], vertices, tri->v[1]);
         if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 2], v[1], matrix) != 0) {
             continue;
         }
-        {
-            GuideVtx *p = (GuideVtx *)(tri->v[2] * sizeof(*p) + (uptr)vertices);
-            float x = p->x;
-            float y = p->y;
-            float z = p->z;
-            v[2][0] = x;
-            v[2][1] = y;
-            v[2][2] = z;
-        }
+        Sg_IdGetVertex(v[2], vertices, tri->v[2]);
         if (Sg_IdProject((u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex + 3], v[2], matrix) != 0) {
             continue;
         }
