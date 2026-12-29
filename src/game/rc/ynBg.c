@@ -55,7 +55,7 @@ void Yn_SetChadistEnable(int v)
 
     if (g_pMainWork != 0) {
         pool = RCBG_SCENE();
-        pool->i10C = v;
+        pool->farPassOn = v;
     }
 }
 
@@ -120,8 +120,8 @@ void Yn_MapPartSetOffset(int idx, int a, int b)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->i0C = a;
-        voice->i10 = b;
+        voice->x = a;
+        voice->y = b;
     }
 }
 
@@ -135,7 +135,7 @@ int Yn_MapPartGet0C(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->i0C;
+        ret = voice->x;
     }
     return ret;
 }
@@ -150,7 +150,7 @@ int Yn_MapPartGet10(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->i10;
+        ret = voice->y;
     }
     return ret;
 }
@@ -186,8 +186,8 @@ void Yn_MapPartSet24(int idx, int a, int b)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->i24 = a;
-        voice->i28 = b;
+        voice->u = a;
+        voice->v = b;
     }
 }
 
@@ -201,7 +201,7 @@ int Yn_MapPartGet24(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->i24;
+        ret = voice->u;
     }
     return ret;
 }
@@ -216,7 +216,7 @@ int Yn_MapPartGet28(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->i28;
+        ret = voice->v;
     }
     return ret;
 }
@@ -227,8 +227,8 @@ void Yn_MapPartSetSize(int idx, int a, int b)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->i04 = a;
-        voice->i08 = b;
+        voice->width = a;
+        voice->height = b;
     }
 }
 
@@ -242,7 +242,7 @@ int Yn_MapPartGetWidth(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->i04;
+        ret = voice->width;
     }
     return ret;
 }
@@ -257,7 +257,7 @@ int Yn_MapPartGetHeight(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->i08;
+        ret = voice->height;
     }
     return ret;
 }
@@ -268,7 +268,7 @@ void Yn_MapPartSetAlpha(int idx, int v)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->b43 = v;
+        voice->alpha = v;
     }
 }
 
@@ -282,7 +282,7 @@ int Yn_MapPartGetAlpha(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->b43;
+        ret = voice->alpha;
     }
     return ret;
 }
@@ -297,7 +297,7 @@ int Yn_MapPartAnimeGetCount(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->sub90.n;
+        ret = voice->anim.n;
     }
     return ret;
 }
@@ -308,7 +308,7 @@ void Yn_MapPartAnimeSetFrame(int idx, int v)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->sub90.cur = v;
+        voice->anim.cur = v;
     }
 }
 
@@ -318,7 +318,7 @@ void Yn_MapPartAnimeFlag0On(int idx)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->sub90.flags |= 1;
+        voice->anim.flags |= 1;
     }
 }
 
@@ -328,7 +328,7 @@ void Yn_MapPartAnimeFlag0Off(int idx)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->sub90.flags &= ~1;
+        voice->anim.flags &= ~1;
     }
 }
 
@@ -338,7 +338,7 @@ void Yn_MapPartAnimeOn(int idx)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->sub90.flags |= 2;
+        voice->anim.flags |= 2;
     }
 }
 
@@ -348,7 +348,7 @@ void Yn_MapPartAnimeOff(int idx)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->sub90.flags &= ~2;
+        voice->anim.flags &= ~2;
     }
 }
 
@@ -358,7 +358,7 @@ void Yn_MapPartAnimeSetMode(int idx, u32 v)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->sub90.flags = (voice->sub90.flags & 0xFFFFF0FF) | v;
+        voice->anim.flags = (voice->anim.flags & 0xFFFFF0FF) | v;
     }
 }
 
@@ -368,8 +368,8 @@ void Yn_PreBgSetScrOffset(float x, float y) {
     if (g_pMainWork != 0) {
         scene = RCBG_SCENE();
         if (scene != 0) {
-            scene->fC0 = x;
-            scene->fC4 = y;
+            scene->offsetX = x;
+            scene->offsetY = y;
             rcbgSceneSetMatrix(scene);
         }
     }
@@ -384,7 +384,7 @@ float Yn_PreBgGetScrOffsetX(void)
     if (g_pMainWork != 0) {
         pool = RCBG_SCENE();
         if (pool != 0) {
-            f = pool->fC0;
+            f = pool->offsetX;
         }
     }
     return f;
@@ -399,7 +399,7 @@ float Yn_PreBgGetScrOffsetY(void)
     if (g_pMainWork != 0) {
         pool = RCBG_SCENE();
         if (pool != 0) {
-            f = pool->fC4;
+            f = pool->offsetY;
         }
     }
     return f;
@@ -411,13 +411,13 @@ void Yn_SceneWaveC0Start(int a, float f, int b, int c, int d)
 
     if (g_pMainWork != 0) {
         pool = RCBG_SCENE();
-        pool->iC8 = a;
-        pool->fCC = f;
-        pool->iD0 = b;
-        pool->iD4 = c;
-        pool->iD8 = d;
-        pool->iDC = 0;
-        pool->iE0 = 0;
+        pool->shakeMode = a;
+        pool->shakeSpeed = f;
+        pool->shakeFrames = b;
+        pool->shakeAmount = c;
+        pool->shakeRandom = d;
+        pool->shakePhase = 0;
+        pool->shakeFrame = 0;
     }
 }
 
@@ -438,7 +438,7 @@ void Yn_PreBgSetScrBank(float f)
     if (g_pMainWork != 0) {
         pool = RCBG_SCENE();
         if (pool != 0) {
-            pool->fB4 = f;
+            pool->roll = f;
             rcbgSceneSetMatrix(pool);
         }
     }
@@ -453,7 +453,7 @@ float Yn_PreBgGetScrBank(void)
     if (g_pMainWork != 0) {
         pool = RCBG_SCENE();
         if (pool != 0) {
-            f = pool->fB4;
+            f = pool->roll;
         }
     }
     return f;
@@ -465,12 +465,12 @@ void Yn_SceneSetDC(int a, float f, int b, float g)
 
     if (g_pMainWork != 0) {
         pool = RCBG_SCENE();
-        pool->iE4 = a;
-        pool->fE8 = f;
-        pool->iEC = b;
-        pool->fF0 = g;
-        pool->iF4 = 0;
-        pool->iF8 = 0;
+        pool->rollMode = a;
+        pool->rollSpeed = f;
+        pool->rollFrames = b;
+        pool->rollAmount = g;
+        pool->rollPhase = 0;
+        pool->rollFrame = 0;
     }
 }
 
@@ -516,7 +516,7 @@ void Yn_MapPartAnimeSetRate(int idx, int val)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->sub90.speed = val;
+        voice->anim.speed = val;
     }
 }
 
@@ -527,7 +527,7 @@ void Yn_MapPartAnimeSetLastFrame(int idx)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        sub = &voice->sub90;
+        sub = &voice->anim;
         sub->cur = (u16)sub->n - 1;
     }
 }
@@ -539,13 +539,13 @@ void Yn_MapPartSet44(int idx, float a, float b)
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
         if (a != 0) {
-            voice->f44 = a;
+            voice->scaleX = a;
         }
         if (b != 0) {
-            voice->f48 = b;
+            voice->scaleY = b;
         }
-        voice->i78 = 0;
-        voice->i74 = 0;
+        voice->scaleFrame = 0;
+        voice->scaleFrames = 0;
     }
 }
 
@@ -556,19 +556,19 @@ void Yn_MapPartScaleTo(int idx, float a, float b, int n)
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
         if (a != 0) {
-            voice->f58 = a;
-            voice->f54 = voice->f44;
+            voice->scaleToX = a;
+            voice->scaleFromX = voice->scaleX;
         } else {
-            voice->f54 = voice->f58 = voice->f44;
+            voice->scaleFromX = voice->scaleToX = voice->scaleX;
         }
         if (b != 0) {
-            voice->f60 = b;
-            voice->f5C = voice->f48;
+            voice->scaleToY = b;
+            voice->scaleFromY = voice->scaleY;
         } else {
-            voice->f5C = voice->f60 = voice->f48;
+            voice->scaleFromY = voice->scaleToY = voice->scaleY;
         }
-        voice->i74 = n;
-        voice->i78 = 0;
+        voice->scaleFrames = n;
+        voice->scaleFrame = 0;
     }
 }
 
@@ -580,7 +580,7 @@ float Yn_MapPartGetScaleX(int idx)
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        ret = RCBG_SCENE()->layers[idx].f44;
+        ret = RCBG_SCENE()->layers[idx].scaleX;
     }
     return ret;
 }
@@ -593,7 +593,7 @@ float Yn_MapPartGetScaleY(int idx)
     count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
-        ret = RCBG_SCENE()->layers[idx].f48;
+        ret = RCBG_SCENE()->layers[idx].scaleY;
     }
     return ret;
 }
@@ -604,10 +604,10 @@ void Yn_MapPartSetPos(int idx, float a, float b)
 
     if (idx < Yn_MapPartCount()) {
         voice = RCBG_SCENE()->layers + idx;
-        voice->f4C = a;
-        voice->f50 = b;
-        voice->i80 = 0;
-        voice->i7C = 0;
+        voice->centerX = a;
+        voice->centerY = b;
+        voice->moveFrame = 0;
+        voice->moveFrames = 0;
     }
 }
 
@@ -619,12 +619,12 @@ void Yn_MapPartMoveTo(int idx, float a, float b, int n)
     if (idx < Yn_MapPartCount()) {
         pool = RCBG_SCENE();
         voice = pool->layers + idx;
-        voice->f64 = voice->f4C;
-        voice->f68 = a;
-        voice->f6C = voice->f50;
-        voice->f70 = b;
-        voice->i7C = n;
-        voice->i80 = 0;
+        voice->moveFromX = voice->centerX;
+        voice->moveToX = a;
+        voice->moveFromY = voice->centerY;
+        voice->moveToY = b;
+        voice->moveFrames = n;
+        voice->moveFrame = 0;
     }
 }
 
@@ -638,7 +638,7 @@ float Yn_MapPartGetPosX(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->f4C;
+        ret = voice->centerX;
     }
     return ret;
 }
@@ -653,7 +653,7 @@ float Yn_MapPartGetPosY(int idx)
     ret = 0;
     if (idx < count) {
         voice = RCBG_SCENE()->layers + idx;
-        ret = voice->f50;
+        ret = voice->centerY;
     }
     return ret;
 }

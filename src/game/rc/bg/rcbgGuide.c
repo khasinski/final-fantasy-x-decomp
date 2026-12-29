@@ -711,7 +711,7 @@ void rcbgGuideUpdateEx(struct RcbgGuide *sub, int a)
     setup->c18[3] = (g_RcbgGuideFadeAlpha * 0x60) / 128;
     m->drawState.request.flags &= ~8;
     pool = RCBG_SCENE();
-    zoom = pool->fFC;
+    zoom = pool->worldScale;
     rot = AtelGetGuideMapAngEx(pool->curItem);
     rcbgGuideGetScreen(sub, &scale, pos);
     up[0] = 0.0f;

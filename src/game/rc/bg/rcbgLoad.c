@@ -53,11 +53,11 @@ void rcbgSceneLoad(RcbgScene *p, RcdtParse *r) {
             rcbgLayerLoad(&p->layers[i], r);
         }
     }
-    rcdtParseGetBin(r, p->blk70, 0x10);
-    rcdtParseGetBin(r, p->blk80, 0x10);
-    rcdtParseGetBin(r, p->blk90, 0x10);
-    rcdtParseGetBin(r, &p->iB0, 4);
-    rcdtParseGetBin(r, &p->i64, 4);
+    rcdtParseGetBin(r, p->eye, 0x10);
+    rcdtParseGetBin(r, p->target, 0x10);
+    rcdtParseGetBin(r, p->up, 0x10);
+    rcdtParseGetBin(r, &p->fov, 4);
+    rcdtParseGetBin(r, &p->baseOffsetY, 4);
     rcbgSceneChkLayer(p);
     rcbgSceneSetMatrix(p);
 }
@@ -67,15 +67,15 @@ void rcbgSceneChkLayer(RcbgScene *t) {
     RcbgLayer *e = t->layers;
 
     for (i = 0; i < t->count; i++, e++) {
-        if (e->i08 >= 0x1C0) {
-            t->i100 = 1;
+        if (e->height >= 0x1C0) {
+            t->highRes = 1;
         }
         if (e->flags & 0x10) {
-            t->i104 = 1;
+            t->hasDepthLayers = 1;
         }
     }
     rcbgSceneChkSortLayer(t);
-    if (t->i100) {
+    if (t->highRes) {
         rcPrint(g_RcbgPreBgHiResoMsg);
     }
 }
@@ -95,7 +95,7 @@ void rcbgSceneChkSortLayer(RcbgScene *t) {
     e = t->layers;
     for (i = 0; i < n; i++, e++) {
         if (e->flags & 0x10) {
-            int size = ((e->i04 + 0x7F) & ~0x7F) * ((e->i08 + 0x3F) & ~0x3F);
+            int size = ((e->width + 0x7F) & ~0x7F) * ((e->height + 0x3F) & ~0x3F);
             e->tbp0 = tbp / 64;
             if (overflow) {
                 size /= 4;
@@ -114,11 +114,11 @@ void rcbgSceneChkSortLayer(RcbgScene *t) {
     e = t->layers;
     for (i = 0; i < n; i++, e++) {
         if (e->flags & 0x10) {
-            img = e->sub90.img;
+            img = e->anim.img;
             pal = e->palette.img;
             e->cbp = tbp / 64;
             tbp += 256;
-            rcCalcTex0Prm(e->i04, e->i08, 0, 0, &tbw);
+            rcCalcTex0Prm(e->width, e->height, 0, 0, &tbw);
             img->bitbltbuf = GS_SET_BITBLTBUF(0, 0, 0, e->tbp0, tbw, 0x1B);
             pal->bitbltbuf = GS_SET_BITBLTBUF(0, 0, 0, e->cbp, 1, 0);
             rcbgTrxSetNo(img, 0);
@@ -144,7 +144,7 @@ void rcbgSceneTrxLoad(RcbgScene *owner, RcdtParse *r) {
 }
 
 void rcbgLayerLoad(RcbgLayer *v, RcdtParse *r) {
-    R2Anim *anim = &v->sub90;
+    R2Anim *anim = &v->anim;
     RcPaletteAnimation *tex = &v->palette;
     int n;
 
@@ -170,15 +170,15 @@ void rcbgLayerLoad(RcbgLayer *v, RcdtParse *r) {
 }
 
 void rcbgLayerLoadCalcCenter(RcbgLayer *v) {
-    float hw = v->i04 * 0.5f;
-    float hh = v->i08 * 0.5f;
+    float hw = v->width * 0.5f;
+    float hh = v->height * 0.5f;
 
-    v->f68 = hw;
-    v->f64 = hw;
-    v->f70 = hh;
-    v->f6C = hh;
-    v->f4C = hw;
-    v->f50 = hh;
+    v->moveToX = hw;
+    v->moveFromX = hw;
+    v->moveToY = hh;
+    v->moveFromY = hh;
+    v->centerX = hw;
+    v->centerY = hh;
 }
 
 void rcbgModelLoad(S2Vt *o, RcdtParse *r) {

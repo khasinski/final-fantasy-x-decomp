@@ -27,10 +27,10 @@ int rcbgSceneGetLayerAlpha(RcbgScene *p, int idx, int x, int y)
     u8 *pix;
     u8 *pal;
 
-    dx = x - v->i0C;
-    dy = y - v->i10;
-    w = v->i04;
-    h = v->i08;
+    dx = x - v->x;
+    dy = y - v->y;
+    w = v->width;
+    h = v->height;
     size[0] = w;
     size[1] = h;
     if (dx < 0 || dy < 0 || dx >= w || dy >= h) {
@@ -38,7 +38,7 @@ int rcbgSceneGetLayerAlpha(RcbgScene *p, int idx, int x, int y)
     }
     pix = rcbgSceneGetLayerPixelsStub(p, idx, &size[0], &size[1]);
     pal = rcbgLayerGetPalData(v);
-    return pal[pix[dx + v->i24 + (dy + v->i28) * size[0]] * 4 + 3];
+    return pal[pix[dx + v->u + (dy + v->v) * size[0]] * 4 + 3];
 }
 
 RcbgTrx *rcbgTrxNew(void) {

@@ -212,38 +212,38 @@ typedef struct R2Anim {
 
 typedef struct RcbgLayer {
     u32 flags;
-    int i04;
-    int i08;
-    int i0C;
-    int i10;
+    int width;
+    int height;
+    int x;
+    int y;
     float depth[4];     /* 0x14, grid corners TL/TR/BL/BR. Flat layers use depth[0]. */
-    int i24;
-    int i28;
-    int i2C;
-    int i30;
+    int u;
+    int v;
+    int parallaxX;  /* 0x100: moves with the scroll position */
+    int parallaxY;
     u16 tbp0;
     u16 cbp;
-    u64 d38;
+    u64 gsAlpha;
     u8 rgba[3];
-    u8 b43;
-    float f44;
-    float f48;
-    float f4C;
-    float f50;
-    float f54;
-    float f58;
-    float f5C;
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-    float f70;
-    int i74;
-    int i78;
-    int i7C;
-    int i80;
+    u8 alpha;
+    float scaleX;
+    float scaleY;
+    float centerX;
+    float centerY;
+    float scaleFromX;
+    float scaleToX;
+    float scaleFromY;
+    float scaleToY;
+    float moveFromX;
+    float moveToX;
+    float moveFromY;
+    float moveToY;
+    int scaleFrames;
+    int scaleFrame;
+    int moveFrames;
+    int moveFrame;
     u8 pad84[0xC];
-    R2Anim sub90;
+    R2Anim anim;
     RcPaletteAnimation palette;
 } RcbgLayer; /* 0xC0 */
 
@@ -257,40 +257,40 @@ typedef struct RcbgScene {
     s16 numItems;  /* 0x18 */
     s16 curItem;   /* 0x1A */
     void *items[16]; /* 0x1C..0x5C, indexed by numItems */
-    int i5C;       /* 0x5C */
-    int i60;       /* 0x60 */
-    int i64;       /* 0x64, read by rcbgSceneLoad */
+    int scrollX;       /* 0x5C */
+    int scrollY;       /* 0x60 */
+    int baseOffsetY;       /* 0x64, read by rcbgSceneLoad */
     u8 pad68[8];
-    u8 blk70[0x10]; /* 0x70..0x9F: three 16-byte blocks read by rcbgSceneLoad */
-    u8 blk80[0x10];
-    u8 blk90[0x10];
+    float eye[4];  /* 0x70..0x9F: read by rcbgSceneLoad */
+    float target[4];
+    float up[4];
     u8 padA0[0x10];
-    int iB0;       /* 0xB0 */
-    float fB4;
-    float fB8;
-    float fBC;
-    float fC0;
-    float fC4;
-    int iC8;
-    float fCC;
-    int iD0;
-    int iD4;
-    int iD8;
-    int iDC;
-    int iE0;
-    int iE4;
-    float fE8;
-    int iEC;
-    float fF0;
-    int iF4;
-    int iF8;
-    float fFC;
-    int i100;
-    int i104;
+    float fov;      /* 0xB0 */
+    float roll;
+    float projScaleX;
+    float projScaleY;
+    float offsetX;
+    float offsetY;
+    int shakeMode;  /* 0 off, odd: X, even: Y; from 3 on it fades out */
+    float shakeSpeed;
+    int shakeFrames;
+    int shakeAmount;
+    int shakeRandom;
+    float shakePhase;
+    int shakeFrame;
+    int rollMode;   /* 0 off, 1 steady, 2 fades out */
+    float rollSpeed;
+    int rollFrames;
+    float rollAmount;
+    float rollPhase;
+    int rollFrame;
+    float worldScale;
+    int highRes;    /* a layer is 448 lines or higher */
+    int hasDepthLayers;
     float splitDepth; /* 0x108: layers in front of it are left out of the far pass */
-    int i10C;
-    uptr w110;
-    void *pktCur;  /* 0x114 */
+    int farPassOn;
+    uptr packetBase;
+    void *packetCursor;  /* 0x114 */
     u8 pad118[8];  /* the object is 0x120 bytes (rcbgSceneInit) */
 } RcbgScene;
 
@@ -298,8 +298,8 @@ typedef struct RcbgPre {
     int npool;
     RcbgScene *pools;
     RcbgScene *pool;
-    void *buf0C; /* 64 KiB buffer allocated by rcbgPreInit */
-    int w10;
+    void *packetBuffer; /* 64 KiB buffer allocated by rcbgPreInit */
+    int packetPeak;
 } RcbgPre;
 
 typedef struct RcbgMainWork {

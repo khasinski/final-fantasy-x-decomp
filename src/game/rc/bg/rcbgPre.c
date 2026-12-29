@@ -18,7 +18,7 @@ void rcbgPreInit(void) {
     if (g_pMainWork != 0) {
         g_pMainWork->core = core;
     }
-    core->buf0C = _rcAlloc(0x10000, g_RcbgPreSrcFileName, 0x26);
+    core->packetBuffer = _rcAlloc(0x10000, g_RcbgPreSrcFileName, 0x26);
 }
 
 void rcbgPreFini(void)
@@ -35,9 +35,9 @@ void rcbgPreFini(void)
             _rcFree(core->pools);
             core->pools = 0;
         }
-        if (core->buf0C != 0) {
-            _rcFree(core->buf0C);
-            core->buf0C = 0;
+        if (core->packetBuffer != 0) {
+            _rcFree(core->packetBuffer);
+            core->packetBuffer = 0;
         }
         if (RCBG_PRE() != 0) {
             _rcFree(g_pMainWork->core);

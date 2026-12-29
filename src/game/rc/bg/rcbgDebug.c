@@ -514,8 +514,8 @@ void rcbgDebugDrawLayerTex(int idx)
         pool = RCBG_SCENE();
     }
     v = &pool->layers[idx];
-    rcCalcTex0Prm(v->i04, v->i08, &tw, &th, &tbw);
-    rcbgTrxSetNo(v->sub90.img, 0);
+    rcCalcTex0Prm(v->width, v->height, &tw, &th, &tbw);
+    rcbgTrxSetNo(v->anim.img, 0);
     rcbgPalSetNo(&v->palette, 0);
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
@@ -528,13 +528,13 @@ void rcbgDebugDrawLayerTex(int idx)
     q->d.lo = SCE_GS_SET_TEX0(RCBG_IMAGE_BASE, tbw, SCE_GS_PSMT8, tw, th, 1, 0, RCBG_CLUT_BASE, SCE_GS_PSMCT32, 0, 0, 1);
     q->d.hi = GS_REG_TEX0_1;
     q++;
-    q->d.lo = v->d38;
+    q->d.lo = v->gsAlpha;
     q->d.hi = GS_REG_ALPHA_1;
     q++;
-    q->d.lo = v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
+    q->d.lo = v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->alpha << 24);
     q->d.hi = GS_REG_RGBAQ;
     q++;
-    q->d.lo = SCE_GS_SET_CLAMP(2, 2, v->i24, v->i24 + v->i04 - 1, v->i28, v->i28 + v->i08 - 1);
+    q->d.lo = SCE_GS_SET_CLAMP(2, 2, v->u, v->u + v->width - 1, v->v, v->v + v->height - 1);
     q->d.hi = GS_REG_CLAMP_1;
     q++;
     q->d.lo = SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0);
@@ -544,8 +544,8 @@ void rcbgDebugDrawLayerTex(int idx)
     q->d.hi = GS_REG_TEST_1;
     q++;
     {
-        int w = v->i04;
-        int h = v->i08;
+        int w = v->width;
+        int h = v->height;
 
         q->d.lo = SCE_GIF_SET_TAG(1, 0, 1, RCBG_PREVIEW_PRIM, 0, 4);
         q->d.hi = RCBG_UV_XYZ_PAIR;
@@ -704,7 +704,7 @@ void rcbgSetUnitMatrix(float *m) {
     RcbgScene *pool;
 
     pool = RCBG_SCENE();
-    rcMat4fSetScale(m, pool->fFC, pool->fFC, pool->fFC);
+    rcMat4fSetScale(m, pool->worldScale, pool->worldScale, pool->worldScale);
 }
 
 
@@ -717,7 +717,7 @@ void rcbgSetViewMatrix(void *out, float *eye, float *tgt, void *up, float ang)
     int s;
 
     pool = RCBG_SCENE();
-    __builtin_memcpy(&s, &pool->fFC, sizeof(s));
+    __builtin_memcpy(&s, &pool->worldScale, sizeof(s));
     VU0_SCALE_XYZ_VF31(e, eye, s);
     tp = t;
     VU0_SCALE_XYZ_VF31(tp, tgt, s);
@@ -745,7 +745,7 @@ float rcbgSetProjectionMatrixSub(void *out, int unused, float fov, float *focalL
     if (core != 0) {
         pool = RCBG_SCENE();
         if (pool != 0) {
-            flag = pool->i104;
+            flag = pool->hasDepthLayers;
         }
     }
     t = tanf(fov * 0.5f * (3.14159265f / 180.0f));
@@ -774,7 +774,7 @@ u32 Yn_DepthToScreen(float z)
     if (pool != 0) {
         v[0] = 0;
         v[1] = 0;
-        v[2] = z * pool->fFC;
+        v[2] = z * pool->worldScale;
         v[3] = 1.0f;
     } else {
         v[0] = 0;
@@ -796,7 +796,7 @@ int rcbgGetZ(float z)
     if (pool != 0) {
         v[0] = 0;
         v[1] = 0;
-        v[2] = z * pool->fFC;
+        v[2] = z * pool->worldScale;
         v[3] = 1.0f;
     } else {
         v[0] = 0;
@@ -926,30 +926,30 @@ struct GuideSrc *rcbgIDLoad(void)
 void rcbgLayerInit(RcbgLayer *v)
 {
     memset(v, 0, sizeof(*v));
-    rcbgAnimeInit(&v->sub90);
+    rcbgAnimeInit(&v->anim);
     rcbgPalInit(&v->palette);
-    v->i2C = v->i30 = 0x100;
-    v->d38 = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
-    v->rgba[0] = v->rgba[1] = v->rgba[2] = v->b43 = 0x80;
-    v->f44 = v->f48 = 1.0f;
+    v->parallaxX = v->parallaxY = 0x100;
+    v->gsAlpha = SCE_GS_SET_ALPHA(0, 1, 0, 1, 0);
+    v->rgba[0] = v->rgba[1] = v->rgba[2] = v->alpha = 0x80;
+    v->scaleX = v->scaleY = 1.0f;
 }
 
 void rcbgLayerFini(RcbgLayer *v) {
-    if (v->sub90.img != 0) {
-        rcbgTrxDelete(&v->sub90.img->item);
-        v->sub90.img = 0;
+    if (v->anim.img != 0) {
+        rcbgTrxDelete(&v->anim.img->item);
+        v->anim.img = 0;
     }
     if (v->palette.img != 0) {
         rcbgTrxDelete(&v->palette.img->item);
         v->palette.img = 0;
     }
-    rcbgLayerAnimeFini(&v->sub90);
+    rcbgLayerAnimeFini(&v->anim);
     rcbgPalFini(&v->palette);
 }
 
 void rcbgLayerProc(RcbgLayer *v)
 {
-    R2Anim *anim = &v->sub90;
+    R2Anim *anim = &v->anim;
     R2AnimFrame *fr;
 
     fr = rcbgLayerAnimStep(anim);
@@ -965,22 +965,22 @@ void rcbgLayerMoveProc(RcbgLayer *v)
 {
     float t;
 
-    if (v->i74 != 0) {
-        v->i78++;
-        t = (float)v->i78 / v->i74;
-        v->f44 = v->f54 + (v->f58 - v->f54) * t;
-        v->f48 = v->f5C + (v->f60 - v->f5C) * t;
-        if (v->i78 >= v->i74) {
-            v->i74 = 0;
+    if (v->scaleFrames != 0) {
+        v->scaleFrame++;
+        t = (float)v->scaleFrame / v->scaleFrames;
+        v->scaleX = v->scaleFromX + (v->scaleToX - v->scaleFromX) * t;
+        v->scaleY = v->scaleFromY + (v->scaleToY - v->scaleFromY) * t;
+        if (v->scaleFrame >= v->scaleFrames) {
+            v->scaleFrames = 0;
         }
     }
-    if (v->i7C != 0) {
-        v->i80++;
-        t = (float)v->i80 / v->i7C;
-        v->f4C = v->f64 + (v->f68 - v->f64) * t;
-        v->f50 = v->f6C + (v->f70 - v->f6C) * t;
-        if (v->i80 >= v->i7C) {
-            v->i7C = 0;
+    if (v->moveFrames != 0) {
+        v->moveFrame++;
+        t = (float)v->moveFrame / v->moveFrames;
+        v->centerX = v->moveFromX + (v->moveToX - v->moveFromX) * t;
+        v->centerY = v->moveFromY + (v->moveToY - v->moveFromY) * t;
+        if (v->moveFrame >= v->moveFrames) {
+            v->moveFrames = 0;
         }
     }
 }
@@ -997,38 +997,38 @@ void rcbgLayerDraw(RcbgLayer *v, int mode)
     R2AnimFrame *off;
 
     pool = RCBG_PRE() != 0 ? RCBG_PRE()->pool : 0;
-    off = rcbgAnimeGetCurrent(&v->sub90);
-    rect.x = (float)v->i0C - (float)pool->i5C * (float)v->i2C * (1.0f / 256.0f);
-    rect.y = (float)v->i10 - (float)pool->i60 * (float)v->i30 * (1.0f / 256.0f);
-    rect.width = (float)v->i04;
-    rect.height = (float)v->i08;
-    rect.u = (float)v->i24;
-    rect.v = (float)v->i28;
-    rect.texWidth = (float)v->i04;
-    rect.texHeight = (float)v->i08;
+    off = rcbgAnimeGetCurrent(&v->anim);
+    rect.x = (float)v->x - (float)pool->scrollX * (float)v->parallaxX * (1.0f / 256.0f);
+    rect.y = (float)v->y - (float)pool->scrollY * (float)v->parallaxY * (1.0f / 256.0f);
+    rect.width = (float)v->width;
+    rect.height = (float)v->height;
+    rect.u = (float)v->u;
+    rect.v = (float)v->v;
+    rect.texWidth = (float)v->width;
+    rect.texHeight = (float)v->height;
     if (off != 0) {
         rect.x += (float)off->x;
         rect.y += (float)off->y;
     }
-    if (pool->i100 == 0) {
+    if (pool->highRes == 0) {
         rect.y *= 2.0f;
         rect.height *= 2.0f;
     }
-    rect.x += pool->fC0;
-    rect.y += pool->fC4 + (float)pool->i64 - 16.0f;
-    if (v->f44 != 1.0f) {
-        rect.texWidth /= v->f44;
-        rect.u = v->f4C - rect.texWidth * 0.5f;
+    rect.x += pool->offsetX;
+    rect.y += pool->offsetY + (float)pool->baseOffsetY - 16.0f;
+    if (v->scaleX != 1.0f) {
+        rect.texWidth /= v->scaleX;
+        rect.u = v->centerX - rect.texWidth * 0.5f;
     }
-    if (v->f48 != 1.0f) {
-        rect.texHeight /= v->f48;
-        rect.v = v->f50 - rect.texHeight * 0.5f;
+    if (v->scaleY != 1.0f) {
+        rect.texHeight /= v->scaleY;
+        rect.v = v->centerY - rect.texHeight * 0.5f;
     }
     if (mode == 0) {
         rcbgLayerDrawUpload(v, pool, &rect);
     } else {
-        if (v->sub90.n >= 2) {
-            rcbgTrxDraw(&v->sub90.img->item);
+        if (v->anim.n >= 2) {
+            rcbgTrxDraw(&v->anim.img->item);
         }
         rcbgTrxDraw(&v->palette.img->item);
         rcbgLayerDrawResident(v, pool, &rect);
@@ -1066,15 +1066,15 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     }
     grid = (s32)flags >> RCBG_LAYER_GRID_SHIFT;
     maskZ = (s32)flags >> RCBG_LAYER_ZMASK_SHIFT;
-    image = v->sub90.img;
+    image = v->anim.img;
     palette = v->palette.img;
-    rcCalcTex0Prm(v->i04, v->i08, &tw, &th, &tbw);
+    rcCalcTex0Prm(v->width, v->height, &tw, &th, &tbw);
     maskZ &= 1;
     image->bitbltbuf = GS_SET_BITBLTBUF(0, 0, 0, RCBG_IMAGE_BASE, tbw, SCE_GS_PSMT8);
     palette->bitbltbuf = GS_SET_BITBLTBUF(0, 0, 0, RCBG_CLUT_BASE, 1, SCE_GS_PSMCT32);
     tex0 = SCE_GS_SET_TEX0(RCBG_IMAGE_BASE, tbw, SCE_GS_PSMT8, tw, th, 1, 0, RCBG_CLUT_BASE, SCE_GS_PSMCT32, 0, 0, 1);
     grid &= 1;
-    base = rcbgTrxPacketMake(image, pool->pktCur);
+    base = rcbgTrxPacketMake(image, pool->packetCursor);
     base = rcbgTrxPacketMake(palette, base);
     q = base + 1;
     minu = (int)rect->u;
@@ -1093,10 +1093,10 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     if (minv < 0) {
         minv = 0;
     }
-    q->d.lo = v->d38;
+    q->d.lo = v->gsAlpha;
     q->d.hi = GS_REG_ALPHA_1;
     q++;
-    q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
+    q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->alpha << 24);
     q->d.hi = GS_REG_RGBAQ;
     q++;
     clamp = (u64)minu << 4;
@@ -1124,9 +1124,9 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
         q++;
     }
     if (!grid) {
-        q = rcbgLayerPackQuad(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackQuad(q, rect, v->depth, pool->roll, pool->projScaleX, pool->projScaleY);
     } else {
-        q = rcbgLayerPackGrid(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackGrid(q, rect, v->depth, pool->roll, pool->projScaleX, pool->projScaleY);
     }
     q->d.lo = SCE_GIF_SET_TAG(0, 1, 0, 0, 0, 1);
     q->d.hi = 0;
@@ -1135,9 +1135,9 @@ void rcbgLayerDrawUpload(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     base->w[0] = DMA_TAG_END(((u32)((u8 *)q - (u8 *)base) >> 4) - 1);
     ch = sceDmaGetChan(DMA_CHAN_GIF);
     FlushCache(0);
-    sceDmaSend(ch, pool->pktCur);
+    sceDmaSend(ch, pool->packetCursor);
     sceDmaSync(ch, 0, 0);
-    pool->pktCur = q;
+    pool->packetCursor = q;
 }
 
 void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
@@ -1158,10 +1158,10 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     }
     grid = (s32)flags >> RCBG_LAYER_GRID_SHIFT;
     maskZ = (s32)flags >> RCBG_LAYER_ZMASK_SHIFT;
-    rcCalcTex0Prm(v->i04, v->i08, &tw, &th, &tbw);
+    rcCalcTex0Prm(v->width, v->height, &tw, &th, &tbw);
     maskZ &= 1;
     tex0 = SCE_GS_SET_TEX0(v->tbp0, tbw, SCE_GS_PSMT8H, tw, th, 1, 0, v->cbp, SCE_GS_PSMCT32, 0, 0, 1);
-    base = pool->pktCur;
+    base = pool->packetCursor;
     q = base + 1;
     q->d.lo = SCE_GIF_SET_TAG(7, 0, 0, 0, 0, 1);
     q->d.hi = GIF_REG_AD;
@@ -1170,10 +1170,10 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     q->d.hi = GS_REG_TEX0_1;
     q++;
     grid &= 1;
-    q->d.lo = v->d38;
+    q->d.lo = v->gsAlpha;
     q->d.hi = GS_REG_ALPHA_1;
     q++;
-    q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->b43 << 24);
+    q->d.lo = (u64)v->rgba[0] | ((u64)v->rgba[1] << 8) | ((u64)v->rgba[2] << 16) | ((u64)v->alpha << 24);
     q->d.hi = GS_REG_RGBAQ;
     q++;
     q->d.lo = SCE_GS_SET_CLAMP(2, 2, rect->u, rect->u + rect->width - 1.0f, rect->v, rect->v + rect->height - 1.0f);
@@ -1189,9 +1189,9 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     q->d.hi = GS_REG_TEST_1;
     q++;
     if (!grid) {
-        q = rcbgLayerPackQuad(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackQuad(q, rect, v->depth, pool->roll, pool->projScaleX, pool->projScaleY);
     } else {
-        q = rcbgLayerPackGrid(q, rect, v->depth, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackGrid(q, rect, v->depth, pool->roll, pool->projScaleX, pool->projScaleY);
     }
     q = rcbgRestoreRegPacket(q);
     q->d.lo = SCE_GIF_SET_TAG(0, 1, 0, 0, 0, 1);
@@ -1201,7 +1201,7 @@ void rcbgLayerDrawResident(RcbgLayer *v, RcbgScene *pool, RcbgLayerRect *rect)
     qwc = (u32)((u8 *)q - (u8 *)base) >> 4;
     base->w[0] = DMA_TAG_END(qwc);
     op_packet_add_ot_model(base, qwc, rcbgGetZ(v->depth[0]), 0);
-    pool->pktCur = q;
+    pool->packetCursor = q;
 }
 
 /* Each UV and XYZ2 is a separate packed register. Use the same conversion
