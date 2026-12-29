@@ -3,7 +3,7 @@
 
 usage: python3 -P tools/overlay_map.py [--jobs N] [--top N]
        python3 -P tools/overlay_map.py --verify-handwritten
-       python3 -P tools/overlay_map.py --layout RANK   # JSON unit skeleton for TU RANK
+       python3 -P tools/overlay_map.py --layout RANK --source scene.c
 
 Inputs (from tools/audit_overlays.py): build/overlay-audit/code-size.json and the
 584 build/overlay-audit/overlay-group11-fileNNNNN.bin containers (fixed base
@@ -417,7 +417,7 @@ def internal_refs(w, start, stop):
     return out
 
 
-def layout_snippet(rank):
+def layout_snippet(rank, source):
     """JSON unit data: per-container text range and overlay-internal symbols."""
     rows = json.loads((OUT / "tus.json").read_text())
     r = rows[rank - 1]
@@ -453,12 +453,11 @@ def layout_snippet(rank):
         table.append((c, spans[c], m))
     if bad:
         raise ValueError(f"Reference pattern differs in containers {sorted(set(bad))}")
-    stem = f"ovl_{ref:05d}_{BASE + lo_r:08x}"
     layouts = [dict(cid=c, text_start=f"0x{BASE + sp[0]:08X}",
                     text_end=f"0x{BASE + sp[1]:08X}",
                     syms={name: f"0x{addr:08X}" for name, addr in sorted(symbols.items())})
                for c, sp, symbols in table]
-    unit = dict(src=f"{stem}.c", containers=conts,
+    unit = dict(src=source, containers=conts,
                 text_start=layouts[0]["text_start"], text_end=layouts[0]["text_end"],
                 discovered_code_bytes=r["bytes"], functions=r["functions"],
                 syms=layouts[0]["syms"], container_layouts=layouts)
@@ -594,13 +593,16 @@ def main():
     ap.add_argument("--layout", type=int, metavar="RANK",
                     help="print a JSON unit skeleton (per-container text ranges and overlay-internal "
                          "symbols) for TU RANK of docs/overlay-tus.tsv, using the last map run, and exit")
+    ap.add_argument("--source", help="descriptive source path relative to the owning manifest for --layout")
     args = ap.parse_args()
     if args.verify_handwritten:
         placements = verify_placements(ROOT, AUDIT)
         print(f"Verified {len(placements)} handwritten placements, {sum(size for _, size in placements.values())} bytes")
         return 0
     if args.layout:
-        sys.stdout.write(layout_snippet(args.layout))
+        if not args.source or not re.fullmatch(r"[a-z][a-z0-9_]*\.c", Path(args.source).name):
+            ap.error("--layout needs --source with a descriptive C filename")
+        sys.stdout.write(layout_snippet(args.layout, args.source))
         return 0
     aliases = verify_placements(ROOT, AUDIT)
     size_json = json.loads((AUDIT / "code-size.json").read_text())

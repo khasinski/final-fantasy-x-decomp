@@ -3,8 +3,8 @@
 
 Copies may differ only in the overlay symbols they reference (func_/D_ with 8 hex digits);
 those become SHARED_* macros the includer defines, like overlays/shared/draw_arcs.inc.c does.
-Each copy becomes  #define SHARED_FN func_X ... #include "shared/<name>.inc.c" ... #undef.
-Every unit whose source changes is byte-verified with tools/dehack.py; failing groups are reverted.
+Use --dry-run to list groups. Pass --apply a JSON object mapping selected group keys
+to descriptive paths relative to overlays/, then verify with tools/dehack.py.
 """
 import collections, hashlib, json, re, subprocess, sys
 from pathlib import Path
@@ -41,7 +41,7 @@ def norm(text, name):
 
 def plan():
     groups = collections.defaultdict(list)
-    sources = [*ROOT.glob("overlays/group11/*/*.c"), *ROOT.glob("overlays/shared/**/*.c")]
+    sources = ROOT.glob("overlays/**/*.c")
     for p in sorted(sources):
         if p.name.startswith(".") or p.name.endswith(".inc.c"):
             continue
@@ -77,7 +77,7 @@ def plan():
     return out
 
 
-def rewrite(group, dry=False):
+def rewrite(group, destination):
     v, macro, ref = group
     r = v[0]
     body = re.sub(r"\b" + re.escape(r["name"]) + r"\b", "SHARED_FN", r["body"])
@@ -85,7 +85,7 @@ def rewrite(group, dry=False):
         body = re.sub(r"\b" + s + r"\b", macro[t], body)
     comments = max((c for c in v), key=lambda c: c["i"] - c["k"])
     lead = comments["path"].read_text().split("\n")[comments["k"]:comments["i"]]
-    inc = ROOT / "overlays/shared" / f"{r['name']}_{r['path'].parent.name}.inc.c"
+    inc = ROOT / "overlays" / destination
     users = ", ".join(sorted(c["path"].parent.name for c in v))
     hdr = [f"/* One function shared by containers {users}: the includer defines SHARED_FN"
            + (" and SHARED_S*, the overlay symbols it uses," if macro else "")
@@ -102,24 +102,43 @@ def rewrite(group, dry=False):
                 defs.append(f"#define {m} {sym}")
                 seen.add(m)
         undefs = ["#undef " + d.split()[1] for d in defs]
-        files[c["path"]] = (c["k"], c["j"], defs + [f'#include "shared/{inc.name}"'] + undefs)
+        files[c["path"]] = (c["k"], c["j"], defs + [f'#include "{destination}"'] + undefs)
     return inc, hdr + lead + [body, ""], files
 
 
 def main():
-    if sys.argv[1:] not in (["--dry-run"], ["--apply"]):
-        sys.exit(f"{__doc__}\nusage: share_functions.py --dry-run | --apply (changes the sources)")
+    if sys.argv[1:] != ["--dry-run"] and not (len(sys.argv) == 3 and sys.argv[1] == "--apply"):
+        sys.exit(f"{__doc__}\nusage: share_functions.py --dry-run | --apply names.json")
     dry = sys.argv[1] == "--dry-run"
     groups = plan()
     print(len(groups), "groups,", sum(len(g[0]) - 1 for g in groups), "copies", flush=True)
+    keyed = {}
+    for group in groups:
+        first = group[0][0]
+        key = f"{first['path'].relative_to(ROOT)}:{first['name']}"
+        if key in keyed:
+            sys.exit(f"Ambiguous group {key}")
+        keyed[key] = group
     if dry:
+        for key in keyed:
+            print(key)
         return
+    names = json.loads(Path(sys.argv[2]).read_text())
+    seen = set()
+    for key, path in names.items():
+        if key not in keyed:
+            sys.exit(f"Unknown group {key}")
+        if not re.fullmatch(r"(?:shared|families|group11)/(?:[a-z0-9_]+/)+[a-z][a-z0-9_]*\.inc\.c", path):
+            sys.exit(f"Expected a descriptive fragment path under an overlay subject: {path}")
+        if path in seen or (ROOT / "overlays" / path).exists():
+            sys.exit(f"Duplicate fragment {path}")
+        seen.add(path)
     # apply per file (several groups may touch one file): edit bottom-up
     edits = collections.defaultdict(list)
     incs = []
-    for g in groups:
-        inc, text, files = rewrite(g)
-        inc.parent.mkdir(exist_ok=True)
+    for key, path in names.items():
+        inc, text, files = rewrite(keyed[key], path)
+        inc.parent.mkdir(parents=True, exist_ok=True)
         inc.write_text("\n".join(text))
         incs.append((inc, list(files)))
         for p, e in files.items():

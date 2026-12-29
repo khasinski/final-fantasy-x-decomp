@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List the code that only works with 32-bit pointers: a syntax-only pass of the host's clang for an LP64 MIPS target.
 
-usage: python3 -P tools/lp64check.py [--list] [--all-kinds] [PATH ...]     (PATH: files or directories, default overlays/group11 and overlays/shared)
+usage: python3 -P tools/lp64check.py [--list] [--all-kinds] [PATH ...]     (PATH: files or directories, default all overlay sources)
 
 Nothing is generated or changed; the matching build does not use this. Reported kinds:
   ptr2int   (int)ptr, (u32)&x          the value loses its upper half     -> uptr, or a pointer-typed field/parameter
@@ -28,7 +28,7 @@ def check(f):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")] or ["overlays/group11", "overlays/shared"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")] or ["overlays"]
     files = []
     for a in args:
         a = os.path.relpath(os.path.abspath(a), ROOT)
