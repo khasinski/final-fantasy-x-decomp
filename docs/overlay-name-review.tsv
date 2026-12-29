@@ -1,0 +1,1112 @@
+path	confidence	change	observation
+overlays/families/bushido/blade_packet_globals.h	high	basename	Declares Oef2Hdr, g_shape_packet_buf.
+overlays/families/drain/beam_projectile.h	medium	directory	BeamWork combines projectile, impact and AnimatedTrail for the drain effects.
+overlays/families/drain/beam_scene_init.c	high	basename	Defines drain_beam_scene_init.
+overlays/families/elemental_spells/elemental_spell.h	medium	directory	ElementalSpell combines one EgoNdPart with two vectors, a transform and the spell timer.
+overlays/families/ice_magic/blizzara_triangle_particles.c	high	directory	Defines effect_env_tri_particles_task.
+overlays/families/ice_magic/blizzara_underwater_ice_draw.c	high	basename	Defines blizzara_uw_draw_ice_cb.
+overlays/group11/09047_cheer/scene_task.c	high	basename	ego_group_effect_task uses local helpers including ego_tgts_init_group.
+overlays/group11/09048_focus/scene_task.c	high	basename	ego_group_effect_task uses local helpers including ego_tgts_init_group.
+overlays/group11/09049_reflex/scene_task.c	high	basename	reflex_scene_task uses local helpers including ego_tgts_init_group.
+overlays/group11/09050_aim/scene_task.c	high	basename	aim_scene_task uses local helpers including ego_tgts_init_group.
+overlays/group11/09051_luck/scene_task.c	high	basename	ego_group_effect_task uses local helpers including ego_tgts_init_group.
+overlays/group11/09052_jinx/scene_task.c	high	basename	jinx_scene_task uses local helpers including ego_tgts_init_group.
+overlays/group11/09053_lancet/scene_init.c	high	basename	lancet_scene_init prepares scene resources and tasks.
+overlays/group11/09062_spare_change/scene_init.c	high	basename	spare_change_scene_init prepares scene resources and tasks.
+overlays/group11/09063_spare_change_underwater/scene_init.c	high	basename	spare_change_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09064_scan/effect_init.c	high	basename	scan_ovl_init selects an OEF2 record and reads targets and damage status.
+overlays/group11/09064_scan/scene_globals.h	high	kept	Scan success, blur and Libra window state alongside the packet buffers.
+overlays/group11/09086/camera.h	high	kept	AnimaEventCamera with the camera matrix, light and blur.
+overlays/group11/09086/character_restore.c	high	basename	Cleanup restores both actors and re-enables clipping.
+overlays/group11/09086/effect_init.c	high	basename	anima_summon_event_init sets OEF2 and targets before invoking the scene start.
+overlays/group11/09086/scene_globals.h	high	kept	Mixed actor poses, nodes and scene task tags.
+overlays/group11/09086/scene_start.c	high	basename	anima_summon_event_scene_start only initializes and queues an Ego task.
+overlays/group11/09086/scene_task.c	high	basename	anima_summon_event_scene_task uses local helpers including free_particles.
+overlays/group11/09088/effect_lifecycle.c	high	basename	effect_simple_ovl_init and effect_simple_ovl_fini manage resources.
+overlays/group11/09088/frame_tasks.c	high	kept	effect_run_update_tasks and effect_run_camera_tasks run separate groups.
+overlays/group11/09088/motion_and_screen_state.c	high	kept	Battle motion sequence controls sit alongside color scale and offset access.
+overlays/group11/09089_yuna_tear_ripples/effect_init.c	high	basename	spring_effect_init prepares particles and the timing ring before binding actors.
+overlays/group11/09089_yuna_tear_ripples/particle_timelines.h	high	basename	Four timed sequences for the ripple and tear effects.
+overlays/group11/09089_yuna_tear_ripples/ready_poll.c	high	basename	timed_effect_ready_poll is instantiated alongside a callback stub.
+overlays/group11/09089_yuna_tear_ripples/timed_ring_vectors.c	high	basename	The template initializes, updates and ends the timed effect ring.
+overlays/group11/09090_speed_distiller/scene_init.c	high	basename	item_distiller_scene_init configures particles and a termination task.
+overlays/group11/09096_threaten/scene_init.c	high	basename	threaten_scene_init applies a target texture then queues tasks.
+overlays/group11/09096_threaten/scene_task.c	high	basename	threaten_main_task drives the scene as a scheduled task.
+overlays/group11/09097_provoke/scene_init.c	high	basename	provoke_scene_init starts target shading and sound tasks.
+overlays/group11/09097_provoke/scene_task.c	high	basename	provoke_main_task drives the scene as a scheduled task.
+overlays/group11/09098_entrust/scene_init.c	high	basename	entrust_scene_init prepares scene resources and tasks.
+overlays/group11/09099_bribe/scene_globals.h	high	kept	Bribe damage flag and resource data.
+overlays/group11/09099_bribe/scene_init.c	high	basename	bribe_scene_init prepares scene resources and tasks.
+overlays/group11/09108_threaten_underwater/scene_init.c	high	basename	threaten_uw_scene_init applies the target texture and queues tasks.
+overlays/group11/09108_threaten_underwater/scene_task.c	high	basename	threaten_uw_main_task drives the scene as a scheduled task.
+overlays/group11/09109_provoke_underwater/scene_init.c	high	basename	provoke_uw_scene_init launches a shade pulse and a sound follower.
+overlays/group11/09109_provoke_underwater/scene_task.c	high	basename	provoke_uw_main_task drives the scene as a scheduled task.
+overlays/group11/09111_bribe_underwater/scene_init.c	high	basename	bribe_uw_scene_init configures particles and tasks at the target position.
+overlays/group11/09114_ixion_summon/caster_draw_restore.c	high	basename	Ch_DrawSetSituation restores the caster.
+overlays/group11/09114_ixion_summon/effect_init.c	high	basename	ixion_summon_init prepares battle targets, the WOT trigger and task tag.
+overlays/group11/09114_ixion_summon/scene_start.c	high	basename	ixion_summon_scene_start queues the scene task.
+overlays/group11/09114_ixion_summon/scene_task.c	high	basename	ixion_summon_scene_task uses local helpers including ego_optpos_init.
+overlays/group11/09115_aerospark/scene_globals.h	medium	kept	Scene declarations include caster, root pose and particle resources.
+overlays/group11/09115_aerospark/scene_task.c	high	basename	aerospark_scene_task uses local helpers including ego_anc_bld_init.
+overlays/group11/09115_aerospark/sprite_emitter.h	medium	kept	EgoAncBld tracks cooldown and a 128-sprite ring.
+overlays/group11/09116_cone_breath/scene_init.c	high	basename	cone_breath_scene_init queues tasks and initializes the impact pool.
+overlays/group11/09116_cone_breath/scene_task.c	high	basename	cone_breath_main_task drives the scene as a scheduled task.
+overlays/group11/09118_blizzard/scene_init.c	high	basename	blizzard_scene_init prepares scene resources and tasks.
+overlays/group11/09120_fire/effect_init.c	high	basename	fire_init prepares targets and roots before starting the burst.
+overlays/group11/09121_fire_underwater/effect_init.c	high	basename	fire_uw_init initializes battle targets and task tags before the burst.
+overlays/group11/09122_thunder/scene_init.c	high	basename	The elemental spell template starts the strike task and target actor.
+overlays/group11/09123_thunder_underwater/scene_init.c	high	basename	The underwater spell template registers the strike task and scene sounds.
+overlays/group11/09124_water/scene_init.c	high	basename	water_start enqueues the task and starts sound.
+overlays/group11/09124_water/scene_resources.h	high	basename	Task and particle globals with OEF2.
+overlays/group11/09125_water_underwater/scene_init.c	high	basename	The elemental spell template builds scene vectors and the target character.
+overlays/group11/09126_fira/scene.h	medium	kept	FiraScene stores both transforms alongside the task and state.
+overlays/group11/09126_fira/scene_globals.h	high	kept	Target actor, rotation, particle and lighting globals.
+overlays/group11/09126_fira/scene_init.c	high	basename	fira_start checks flight status before queuing the task and fading the background.
+overlays/group11/09127_fira_underwater/scene_globals.h	high	kept	Underwater target transforms, OEF2 and task state.
+overlays/group11/09127_fira_underwater/scene_init.c	high	basename	fira_uw_start queues the task and starts a background fade.
+overlays/group11/09127_fira_underwater/scene_task.c	high	basename	fira_uw_task drives the scene as a scheduled task.
+overlays/group11/09128_blizzara/scene_init.c	high	basename	blizzara_scene_init prepares scene resources and tasks.
+overlays/group11/09129_blizzara_underwater/scene_init.c	high	basename	blizzara_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09132_watera/scene_init.c	high	basename	watera_start prepares the task, actor and background fade.
+overlays/group11/09133_watera_underwater/scene_init.c	high	basename	The elemental spell template launches strike, particle and sound resources.
+overlays/group11/09134_firaga/effect_init.c	high	basename	firaga_init prepares targets, task tags and roots before calling firaga_start.
+overlays/group11/09134_firaga/scene_init.c	high	basename	firaga_start enqueues the task and starts the background fade.
+overlays/group11/09134_firaga/scene_task.c	high	basename	firaga_task drives the scene as a scheduled task.
+overlays/group11/09135_firaga_underwater/effect_init.c	high	basename	firaga_uw_init prepares battle targets and root controllers before firaga_uw_start.
+overlays/group11/09135_firaga_underwater/scene_globals.h	high	kept	Firaga target, effect resource and task references.
+overlays/group11/09135_firaga_underwater/scene_init.c	high	basename	firaga_uw_start queues the task and activates a background fade.
+overlays/group11/09135_firaga_underwater/scene_task.c	high	basename	firaga_uw_task drives the scene as a scheduled task.
+overlays/group11/09136_blizzaga/scene_init.c	high	basename	blizzaga_scene_init prepares scene resources and tasks.
+overlays/group11/09137_blizzaga_underwater/scene_init.c	high	basename	blizzaga_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09138_thundaga/scene_globals.h	high	kept	Thundaga angle, background light and particle configuration.
+overlays/group11/09138_thundaga/scene_init.c	high	basename	thundaga_start checks flight state before starting the task.
+overlays/group11/09138_thundaga/scene_task.c	high	basename	thundaga_task drives the scene as a scheduled task.
+overlays/group11/09139_thundaga_underwater/scene.c	high	kept	Contains thundaga_uw_task and thundaga_uw_start.
+overlays/group11/09140_waterga/scene_init.c	high	basename	waterga_start pushes the scene task and starts a background fade.
+overlays/group11/09141_waterga_underwater/scene_globals.h	high	kept	Waterga target, effect resources and root transforms.
+overlays/group11/09141_waterga_underwater/scene_init.c	high	basename	waterga_uw_start initializes a character and starts a background fade.
+overlays/group11/09142_death_spell/effect_init.c	high	basename	death_effect_setup initializes the timing ring and retrieves camera and damage data.
+overlays/group11/09142_death_spell/scene_update.c	high	basename	death_main_update advances the effect each frame.
+overlays/group11/09144_bio/scene_init.c	high	basename	bio_scene_init checks target flight and queues tasks.
+overlays/group11/09144_bio/scene_task.c	high	basename	bio_main_task drives the scene as a scheduled task.
+overlays/group11/09145_bio_underwater/scene_init.c	high	basename	bio_uw_scene_init starts particles and queues tasks.
+overlays/group11/09145_bio_underwater/scene_task.c	high	basename	bio_uw_main_task drives the scene as a scheduled task.
+overlays/group11/09146_gravity/scene_init.c	high	basename	demi_scene_init prepares scene resources and tasks.
+overlays/group11/09147_gravity_underwater/scene_init.c	high	basename	demi_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09148_flare/scene_init.c	high	basename	flare_scene_init prepares scene resources and tasks.
+overlays/group11/09149_flare_underwater/scene_init.c	high	basename	flare_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09150_ultima/effect_init.c	high	basename	ultima_init initializes controllers and targets before the main task.
+overlays/group11/09150_ultima/origin_restore.c	high	basename	Ultima cleanup calls op_et_notice3_origin_on.
+overlays/group11/09150_ultima/scene_task.c	high	basename	ultima_scene_task uses local helpers including ego_ofs_vec_init.
+overlays/group11/09152_cure/scene_init.c	high	basename	cure_scene_init prepares scene resources and tasks.
+overlays/group11/09154_cura/scene_init.c	high	basename	cura_scene_init prepares scene resources and tasks.
+overlays/group11/09156_curaga/scene_init.c	high	basename	curaga_scene_init prepares scene resources and tasks.
+overlays/group11/09160_full_life/scene_init.c	high	basename	full_life_scene_init prepares scene resources and tasks.
+overlays/group11/09161_full_life_underwater/scene_init.c	high	basename	full_life_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09164_esuna/scene_init.c	high	basename	esuna_scene_init prepares scene resources and tasks.
+overlays/group11/09165_esuna_underwater/scene_init.c	high	basename	esuna_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09168_dispel/opus_runtime.c	high	kept	opus_ovl_shutdown and particle configuration helpers use the Opus runtime.
+overlays/group11/09169_dispel_underwater/opus_runtime.c	high	kept	The underwater variant has the Opus shutdown and particle heap functions.
+overlays/group11/09170_shell/scene_init.c	high	basename	shell_scene_init prepares scene resources and tasks.
+overlays/group11/09171_shell_underwater/scene_init.c	high	basename	shell_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09172_protect/scene_init.c	high	basename	protect_scene_init prepares scene resources and tasks.
+overlays/group11/09177_drain_underwater/target_api.h	high	basename	Three target lookups accompany the resource pointer.
+overlays/group11/09188_auto_life/scene_task.c	high	basename	auto_life_scene_task uses local helpers including ego_tgts_init_group.
+overlays/group11/09190_holy/bolt_resources.h	high	basename	Position and transform symbols for bolts.
+overlays/group11/09190_holy/effect_init.c	high	basename	holy_init initializes target and root controllers before holy_scene_start.
+overlays/group11/09190_holy/scene_start.c	high	basename	holy_scene_start queues holy_scene_task.
+overlays/group11/09190_holy/scene_task.c	high	basename	holy_scene_task uses local helpers including call_tgts_init_link_list.
+overlays/group11/09192_valefor_summon/opus_runtime.c	high	kept	V6_RT0 binds the Valefor summon particle heap and Opus initialization.
+overlays/group11/09193_sonic_wings/scene_init.c	high	basename	sonic_wings_scene_init starts particles and queues tasks.
+overlays/group11/09193_sonic_wings/scene_task.c	high	basename	sonic_wings_main_task drives the scene as a scheduled task.
+overlays/group11/09194_energy_ray/effect_init.c	high	basename	energy_ray_init prepares the effect and starts the camera.
+overlays/group11/09194_energy_ray/scene_init.c	high	basename	energy_ray_scene_start queues the scene task and sets up the look angle.
+overlays/group11/09194_energy_ray/scene_task.c	high	basename	energy_ray_scene_task uses local helpers including init_lookang.
+overlays/group11/09196_anima_summon/scene_task.c	high	basename	UPDATE_SCENE binds anima_summon_scene_task to the shared ribbon battle sequence.
+overlays/group11/09197_pain/effect_init.c	high	basename	pain_init sets battle targets and root controllers before starting the group.
+overlays/group11/09197_pain/scene_task.c	high	basename	pain_scene_task uses local helpers including call_optpos_init.
+overlays/group11/09198_oblivion/opus_bank_boot.c	high	basename	Binds opus_ovl_boot_with_bank to the Oblivion archive.
+overlays/group11/09198_oblivion/opus_runtime.c	high	kept	The V6_RT0 macros supply Opus callbacks for Oblivion.
+overlays/group11/09199_thors_hammer/scene_task.c	high	basename	ixion_thors_hammer_scene_task drives the scene as a scheduled task.
+overlays/group11/09203_ixion_dismiss/scene_task.c	high	basename	ego_effect_scene_task uses local helpers including call_std_mat_init_n0_first.
+overlays/group11/09206_shiva_summon/actor_pose_init.c	high	basename	Actor transforms, mesh pose and initial motion flags.
+overlays/group11/09206_shiva_summon/cleanup_callback.c	high	kept	shiva_summon_scene_cleanup_cb forwards to scene cleanup.
+overlays/group11/09206_shiva_summon/effect_init.c	high	basename	shiva_summon_effect_init saves screen color and initializes the task pool.
+overlays/group11/09206_shiva_summon/mesh_scene_init.c	high	basename	Instantiates three_pass_mesh_scene_init for MeshEffect09206.
+overlays/group11/09206_shiva_summon/models_capture.c	high	basename	Captures separate Shiva and prop MDCs with op_mdc_all_make_delhide.
+overlays/group11/09206_shiva_summon/particle_task.c	high	kept	particle_mgr_update gates termination on the finished flag.
+overlays/group11/09206_shiva_summon/scene_cleanup.c	high	basename	Releases prop handles, motion sequences and actor matrices.
+overlays/group11/09206_shiva_summon/script_task.c	high	kept	Runs summon and camera scripts and advances motion sequences.
+overlays/group11/09207_heavenly_strike/scene.c	high	kept	Contains heavenly_strike_scene_init and heavenly_strike_main_task.
+overlays/group11/09208_thors_hammer/scene_controller_state.h	high	directory	Thor's Hammer includes this view of the state after the task header.
+overlays/group11/09208_thors_hammer/scene_task.c	high	basename	thors_hammer_scene_task drives the scene as a scheduled task.
+overlays/group11/09209_diamond_dust/camera_update.c	high	basename	effect_camera_update_all_cb invokes effect_camera_update_all.
+overlays/group11/09209_diamond_dust/effect_init.c	high	basename	diamond_dust_effect_init prepares battle targets and cues sound resources.
+overlays/group11/09209_diamond_dust/ice_block_setup.c	high	basename	The battle scene selects an ice block and determines target focus.
+overlays/group11/09209_diamond_dust/particle_task.c	high	kept	Updates the particle manager and terminates once marked done.
+overlays/group11/09209_diamond_dust/scene_globals.h	high	kept	Diamond Dust task work, focus helper and resource declarations.
+overlays/group11/09209_diamond_dust/scene_init.c	high	basename	diamond_dust_scene_start initializes scene state, tasks and particles.
+overlays/group11/09209_diamond_dust/script_task.c	high	kept	Runs the scripts, motion sequence and camera.
+overlays/group11/09209_diamond_dust/shiva_model_capture.c	high	basename	diamond_dust_capture_shiva_mdc captures Shiva's MDC and adjusts the texture base.
+overlays/group11/09209_diamond_dust/shiva_model_draw.c	high	basename	diamond_dust_draw_shiva_mdc uses shivaMdcFadeFramesLeft and reloads texture data.
+overlays/group11/09209_diamond_dust/shiva_model_task.c	high	basename	diamond_dust_shiva_mdc_task calls the Shiva MDC draw routine.
+overlays/group11/09210_shiva_dismiss/scene_init.c	high	basename	hide_caster_short_scene_init starts scene particles and tasks.
+overlays/group11/09212_bahamut_summon/fading_model_draw.inc.c	medium	basename	BUILD_MODEL and DRAW_MODEL render a fading character model alongside the trail.
+overlays/group11/09212_bahamut_summon/model_build_and_draw.c	high	basename	The shared template builds Bahamut's MDC and draws the fading model.
+overlays/group11/09214_mega_flare/opus_bank_boot.c	high	basename	Binds opus_ovl_boot_with_bank to the Mega Flare archive.
+overlays/group11/09214_mega_flare/opus_runtime.c	high	kept	The V6_RT0 macros bind Mega Flare to Opus initialization and particle data.
+overlays/group11/09215_burst_breath/scene_init.c	high	basename	burst_breath_scene_init sorts targets and initializes the scene particle pool.
+overlays/group11/09215_burst_breath/scene_task.c	high	basename	burst_breath_main_task drives the scene as a scheduled task.
+overlays/group11/09216_stream_breath/scene.c	high	kept	Includes stream_breath_scene_init, target updates and the mouth attachment callback.
+overlays/group11/09217_breath_emitter/scene_task.c	high	basename	ego_breath_scene_task uses local helpers including ego_tgts_init.
+overlays/group11/09218_shade_breath/scene.c	high	kept	Includes shade_breath_scene_init and separate attachment callbacks for mouth and ground.
+overlays/group11/09220_gaze/scene_init.c	high	basename	gaze_scene_init prepares scene resources and tasks.
+overlays/group11/09221_ultrasonics/scene_init.c	high	basename	ultrasonics_scene_init prepares scene resources and tasks.
+overlays/group11/09222_seed_cannon/effect_init.c	high	basename	seed_cannon_init prepares targets and controllers before starting the effect task.
+overlays/group11/09222_seed_cannon/scene_globals.h	high	kept	Seed Cannon caster and target transforms with particle resources.
+overlays/group11/09222_seed_cannon/scene_task.c	high	basename	seed_cannon_scene_task drives the scene as a scheduled task.
+overlays/group11/09223_seed_burst/effect_init.c	high	basename	seed_burst_init sets controller roots, textures, sounds and damage status.
+overlays/group11/09223_seed_burst/scene_globals.h	high	kept	Seed Burst rotations, scales and miss state.
+overlays/group11/09223_seed_burst/scene_task.c	high	basename	seed_burst_scene_task drives the scene as a scheduled task.
+overlays/group11/09224_water_spurt/scene_globals.h	high	kept	Finish flag and OEF2 data declarations.
+overlays/group11/09224_water_spurt/scene_init.c	high	basename	water_spurt_scene_init prepares scene resources and tasks.
+overlays/group11/09226_sonic_boom/scene_init.c	high	basename	sonic_boom_scene_init prepares scene resources and tasks.
+overlays/group11/09227_worm_swallow/effect_init.c	high	basename	swallow_init obtains battle actors and starts particle parts.
+overlays/group11/09227_worm_swallow/final_callback_stub.c	high	directory	ovl_09227_ret0_1298 only returns zero.
+overlays/group11/09227_worm_swallow/scene_update.c	high	basename	swallow_update advances the effect each frame.
+overlays/group11/09228_worm_regurgitate/effect_init.c	high	basename	regurgitate_init initializes particle parts and resets debris.
+overlays/group11/09228_worm_regurgitate/resources_load.c	high	basename	regurgitate_load_resources sets OEF2 and cues textures and audio.
+overlays/group11/09228_worm_regurgitate/scene_update.c	high	basename	regurgitate_update advances the effect each frame.
+overlays/group11/09229_worm_earthquake/effect_init.c	high	basename	earthquake_init retrieves targets and resets debris.
+overlays/group11/09229_worm_earthquake/frame_blend_packet.h	high	directory	Packet contains texture, alpha, clamp and vertex data.
+overlays/group11/09229_worm_earthquake/particle_random.h	medium	directory	PARTICLE_RANDOM_FLOAT forwards to OVL_RANDOM_FLOAT.
+overlays/group11/09229_worm_earthquake/scene_update.c	high	basename	earthquake_update advances the effect each frame.
+overlays/group11/09230_blast_punch/effect_init.c	high	basename	blast_punch_init builds target and root state before starting the effect task.
+overlays/group11/09230_blast_punch/scene_roots.h	medium	basename	Only the two root node symbols are declared.
+overlays/group11/09230_blast_punch/scene_task.c	high	basename	blast_punch_scene_task uses local helpers including ego_fix_mat_init.
+overlays/group11/09231_rifle/scene.c	high	kept	The rifle sequence also implements muzzle flash and target hit particle tasks.
+overlays/group11/09232_doom/effect_init.c	high	basename	doom_effect_setup cues textures and sets up the timing ring.
+overlays/group11/09232_doom/point_light.c	high	basename	Defines reaper_plight_update and effect_plight_dispose_done.
+overlays/group11/09232_doom/reaper_state.h	high	basename	Reaper transform, animation and glow globals.
+overlays/group11/09233_sonic_wave/scene_init.c	high	basename	sonic_wave_scene_init prepares scene resources and tasks.
+overlays/group11/09235_flame_ball/scene.c	high	kept	The cue sequence and fire_breath_target_impact_par_task share this unit.
+overlays/group11/09238_gastric_juice/scene.c	high	kept	The gastric juice sequence also draws and finishes the character overlay.
+overlays/group11/09239_projectile_barrage/scene.c	high	kept	Starts the target sequence and defines RCEF overlay callbacks.
+overlays/group11/09241/scene_init.c	high	basename	reappear_scene_init uses field targets and queues scene tasks.
+overlays/group11/09242_fish_self_destruct/scene.c	high	directory	Handles self_destruct_load_resources, initialization and effect termination.
+overlays/group11/09243_gnaw/scene.c	high	kept	Contains gnaw_scene_init and gnaw_main_task.
+overlays/group11/09244_blades/scene_globals.h	high	kept	Return status and packet buffer declarations.
+overlays/group11/09244_blades/scene_init.c	high	basename	blades_scene_init configures particles and queues tasks at the target.
+overlays/group11/09244_blades/scene_task.c	high	basename	blades_main_task drives the scene as a scheduled task.
+overlays/group11/09245_heave/effect_init.c	high	basename	heave_init initializes controllers and retrieves OEF2 data before starting the task.
+overlays/group11/09245_heave/scene_globals.h	high	kept	Caster, ground model, shake and particle declarations.
+overlays/group11/09245_heave/scene_task.c	high	basename	heave_scene_task uses local helpers including call_clear_screen_offset.
+overlays/group11/09246_tail/scene_task.c	high	basename	tail_scene_task uses local helpers including call_chr_play_motion_thunk.
+overlays/group11/09247_meteor/effect_init.c	high	basename	meteor_init initializes battle targets and cues sound before starting the task.
+overlays/group11/09247_meteor/particle_controls.c	high	kept	EgoNdPartL_set_param and EgoNdPartL_set_visible control particle values and flags.
+overlays/group11/09247_meteor/particle_node_config.h	high	directory	ParticleNodeConfig pairs HeapCfg with sixteen vector slots.
+overlays/group11/09247_meteor/scene_globals.h	high	kept	Meteor task state, effect roots, ground mesh and particle data.
+overlays/group11/09247_meteor/scene_task.c	high	basename	meteor_scene_task uses local helpers including ego_chrs_init.
+overlays/group11/09249_descending_angel/particle_resources.h	high	basename	Particle manager and OEF2 data declarations.
+overlays/group11/09249_descending_angel/particle_task.c	high	directory	Rising actor updates the particle manager and task countdown.
+overlays/group11/09249_descending_angel/scene_init.c	high	basename	rising_actor_scene_init loads the character then sets up tasks and particles.
+overlays/group11/09249_descending_angel/scene_task.c	high	basename	rising_actor_main_task drives the scene as a scheduled task.
+overlays/group11/09250_shield_break/effect_init.c	high	basename	shield_break_effect_init loads OEF2 textures and binds field actors.
+overlays/group11/09250_shield_break/mote_packets.h	high	basename	Animated particle packet pointers and mote storage.
+overlays/group11/09250_shield_break/scene.c	high	directory	The unit combines a timed readiness poll with shield_break_effect_update.
+overlays/group11/09251_electrocute/scene.h	medium	kept	ElectrocuteTask and ElectrocuteScene contain controller and actor state.
+overlays/group11/09251_electrocute/scene_task.c	high	basename	electrocute_scene_task uses local helpers including ego_tgts_init.
+overlays/group11/09265_elixir/scene_init.c	high	basename	elixir_scene_init prepares scene resources and tasks.
+overlays/group11/09273_antidote/scene_init.c	high	basename	antidote_scene_init prepares scene resources and tasks.
+overlays/group11/09275_soft/scene_init.c	high	basename	soft_scene_init prepares scene resources and tasks.
+overlays/group11/09277_eye_drops/scene_init.c	high	basename	eye_drops_scene_init prepares scene resources and tasks.
+overlays/group11/09287_bash/scene_init.c	high	basename	bash_charge_scene_init starts particles and initializes the simple particle pool.
+overlays/group11/09287_bash/scene_task.c	high	basename	bash_charge_main_task drives the scene as a scheduled task.
+overlays/group11/09288_kilika_boss_appearance/scene_init.c	high	basename	boss_appear_scene_init starts the particle manager and queues scene tasks.
+overlays/group11/09288_kilika_boss_appearance/scene_task.c	high	basename	boss_appear_main_task drives the scene as a scheduled task.
+overlays/group11/09289_toxic_cloud/scene_init.c	high	basename	toxic_cloud_scene_init configures P8 particles before queuing tasks.
+overlays/group11/09289_toxic_cloud/scene_task.c	high	basename	toxic_cloud_main_task drives the scene as a scheduled task.
+overlays/group11/09290_toxic_spray/scene_init.c	high	basename	toxic_spray_scene_init launches the particle manager and tasks.
+overlays/group11/09290_toxic_spray/scene_task.c	high	basename	toxic_spray_main_task drives the scene as a scheduled task.
+overlays/group11/09290_toxic_spray/spray_arc_status.h	high	basename	g_spray_arc_done tracks completion of the spray arc.
+overlays/group11/09293_sinspawn_geneaux_death/scene_init.c	high	basename	dissolve_death_scene_init uses field targets and sets up particles.
+overlays/group11/09294_thwack/scene.c	high	kept	Contains thwack_main_task and thwack_path_dust_cb.
+overlays/group11/09294_thwack/scene_init.c	high	basename	thwack_scene_init gets the target center and initializes two particle pools.
+overlays/group11/09295_thwack_launch/resources.h	high	kept	OEF2 resource declaration.
+overlays/group11/09295_thwack_launch/scene.c	high	kept	Contains thwack_launch_main_task and thwack_launch_path_task.
+overlays/group11/09295_thwack_launch/scene_init.c	high	basename	thwack_launch_scene_init initializes bouncing particles and screen blur.
+overlays/group11/09296_fade_death/scene_init.c	high	basename	fade_death_scene_init starts the particle manager and queues tasks.
+overlays/group11/09297_chocobo_eater_sinking_death/effect_init.c	high	basename	sink_death_init saves screen color and cues textures and sounds.
+overlays/group11/09297_chocobo_eater_sinking_death/scene.c	high	directory	Contains sink_death_scene_init and sink_death_main_task.
+overlays/group11/09299_monster_blur/scene.c	high	directory	event_death_effect_init shares a unit with ring flags and readiness polling.
+overlays/group11/09299_monster_blur/timed_ring_vectors.c	high	basename	Includes ring_debug_callbacks.inc.c with debug stubs.
+overlays/group11/09301_geosgaeno_death/scene_task.c	high	basename	ego_death_scene_task uses local helpers including call_get_center_pos.
+overlays/group11/09304_spines/scene_init.c	high	basename	spines_scene_init prepares scene resources and tasks.
+overlays/group11/09306_geosgaeno_swallow/caster_bone_attachment.h	medium	basename	Caster bone position and offset share the group root.
+overlays/group11/09306_geosgaeno_swallow/scene_task.c	high	basename	ego_swallow_scene_task uses local helpers including call_rt_pos_init.
+overlays/group11/09307_geosgaeno_regurgitate/scene_task.c	high	basename	ego_regurgitate_scene_task uses local helpers including call_rt_pos_init.
+overlays/group11/09310_blender/overlay_timing.h	high	basename	Target spin and UV overlay stage clocks.
+overlays/group11/09310_blender/scene_init.c	high	kept	blender_scene_init prepares the scene particle pool and screen blur.
+overlays/group11/09310_blender/scene_task.c	high	basename	blender_main_task drives the scene as a scheduled task.
+overlays/group11/09311_sinspawn_echuilles_death/orb_state.h	high	basename	Orb scale, alpha and drawing resources.
+overlays/group11/09311_sinspawn_echuilles_death/scene_init.c	high	directory	orb_death_scene_init sets field targets and queues tasks.
+overlays/group11/09311_sinspawn_echuilles_death/scene_task.c	high	basename	orb_death_main_task drives the scene as a scheduled task.
+overlays/group11/09313_gatling_gun/scene.c	high	kept	gatling_gun_scene_init shares a unit with shell updates and hit spawning.
+overlays/group11/09314_mana_beam/resources.h	high	kept	Mana Beam OEF2 data declaration.
+overlays/group11/09314_mana_beam/scene_init.c	high	kept	mana_beam_scene_init sorts targets and initializes the scene particle pool.
+overlays/group11/09314_mana_beam/scene_task.c	high	basename	mana_beam_main_task drives the scene as a scheduled task.
+overlays/group11/09315_karma/scene_init.c	high	kept	karma_scene_init starts particles and queues tasks.
+overlays/group11/09316_leaping_swing/effect_init.c	high	basename	leaping_swing_init sets battle targets and controller roots then cues sound.
+overlays/group11/09316_leaping_swing/scene_roots.h	high	basename	Contains root matrix and hierarchy declarations.
+overlays/group11/09316_leaping_swing/scene_task.c	high	basename	leaping_swing_scene_task uses local helpers including call_chrs_init.
+overlays/group11/09317_double_reaper/argument_word.h	high	directory	Word_09150 overlays a pointer, integer and float.
+overlays/group11/09317_double_reaper/effect_init.c	high	basename	double_reaper_init sets battle targets and controller roots then cues sound.
+overlays/group11/09317_double_reaper/scene_task.c	high	basename	double_reaper_scene_task uses local helpers including init_transform.
+overlays/group11/09317_double_reaper/scene_task.h	high	basename	SceneTask09317 with task and argument fields.
+overlays/group11/09318_stone_gaze/scene_init.c	high	kept	stone_gaze_scene_init starts P8 particles and queues tasks.
+overlays/group11/09319_voodoo/particle_buffers.h	high	basename	Manager and packet storage only.
+overlays/group11/09319_voodoo/scene_init.c	high	kept	voodoo_scene_init obtains the target yaw for scene tasks.
+overlays/group11/09319_voodoo/scene_task.c	high	basename	voodoo_main_task drives the scene as a scheduled task.
+overlays/group11/09320_sonic_tail/scene_init.c	high	kept	sonic_tail_scene_init configures particles and queues tasks.
+overlays/group11/09327_nova/opus_bank_boot.c	high	basename	Uses the same opus_ovl_boot_with_bank entry as the other Nova variant.
+overlays/group11/09327_nova/opus_runtime.c	high	basename	The V6_RT0 macros select Opus initialization and shutdown.
+overlays/group11/09328_blitzball_rush/resources.h	high	kept	Caster sound sequence and OEF2 resources.
+overlays/group11/09328_blitzball_rush/scene.c	high	kept	Contains blitzball_rush_main_task and blitzball_rush_ground_hit_cb.
+overlays/group11/09328_blitzball_rush/scene_init.c	high	kept	blitzball_rush_scene_init prepares particle object and bounce pools.
+overlays/group11/09332_crane/particle_timing.h	high	basename	Delays for two emissions alongside a shake countdown.
+overlays/group11/09332_crane/scene_init.c	high	kept	crane_scene_init prepares particles, a sound sequence and scene tasks.
+overlays/group11/09332_crane/scene_task.c	high	basename	crane_main_task drives the scene as a scheduled task.
+overlays/group11/09335_red_distortion_ring/opus_boot.c	high	basename	Instantiates opus_ovl_boot_debug_direct with the particle heap and OEF2.
+overlays/group11/09336_electric_field/scene.c	high	directory	Cage particle creation and updates are combined with timed effect readiness.
+overlays/group11/09337_smoke_plume/scene.c	high	directory	Landing particle startup, timed ATEL update and the debug helpers share this unit.
+overlays/group11/09339_venom/scene_task.c	high	basename	contamination_scene_task uses local helpers including ego_optpos_free.
+overlays/group11/09341/effect_init.c	high	basename	ego_chr_ovr_death_init builds root controllers and cues sound before group start.
+overlays/group11/09341/scene_roots.h	medium	basename	Only the two scene roots and particle heap are declared.
+overlays/group11/09341/scene_task.c	high	basename	ego_chr_ovr_death_scene_task uses local helpers including call_chr_set_draw_en_effect.
+overlays/group11/09342_earthquake_cracks/scene.c	high	kept	Contains earthquake_crack_main_task and earthquake_crack_target_launch_task.
+overlays/group11/09342_earthquake_cracks/scene_init.c	high	kept	earthquake_crack_scene_init initializes particles and builds the crack OMD.
+overlays/group11/09343_ochu_dance/scene_init.c	high	kept	ochu_dance_scene_init starts particles and queues scene tasks.
+overlays/group11/09344_single_shot/scene.c	high	kept	The single shot sequence includes missile and impact tasks.
+overlays/group11/09345_all_targets_volley/attack_sequence.h	high	basename	Declares ready, second volley, recovery, projectile and damage sequences.
+overlays/group11/09345_all_targets_volley/rcef_callbacks.c	high	basename	Selects all_attack_init_targets_seq for the RCEF entry point template.
+overlays/group11/09347_salvage_boss_fade/scene.c	high	kept	Contains float_death_main_task and float_death_fade_out_cb.
+overlays/group11/09347_salvage_boss_fade/scene_init.c	high	kept	float_death_scene_init prepares field targets and the simple particle pool.
+overlays/group11/09348_ifrit_summon/actor_pose_init.c	high	basename	Builds the actor transforms before the script begins.
+overlays/group11/09348_ifrit_summon/camera_init.c	high	basename	Applies yaw to the camera transform and sets its position.
+overlays/group11/09348_ifrit_summon/effect_init.c	high	basename	Target and pool setup precedes a separate scene_init.
+overlays/group11/09348_ifrit_summon/scene_init.c	high	kept	ifrit_summon_scene_init sets up scene work and an animated particle pool.
+overlays/group11/09348_ifrit_summon/scene_resources.h	high	basename	Particle configurations, shape packet and texture resources.
+overlays/group11/09348_ifrit_summon/script_task.c	high	basename	ifrit_summon_script_task advances the scene script.
+overlays/group11/09349_meteor_strike/scene.c	high	kept	Contains meteor_strike_main_task and meteor_strike_attach_bone92_cb.
+overlays/group11/09349_meteor_strike/scene_init.c	high	kept	meteor_strike_scene_init retrieves target ground height and initializes the particle pool.
+overlays/group11/09351_hellfire/camera_update.c	high	kept	The camera callback delegates to effect_camera_update_all.
+overlays/group11/09351_hellfire/effect_init.c	high	basename	Includes hellfire_effect_init with texture and audio cues.
+overlays/group11/09351_hellfire/model_particles_draw.c	high	basename	MESH_DRAW is bound to hellfire_draw_mesh_mtx.
+overlays/group11/09351_hellfire/scene_init.c	high	basename	hellfire_scene_start initializes particles and launches scene tasks after effect init.
+overlays/group11/09351_hellfire/scene_resources.h	high	basename	Target count, sound resources, particle manager and animated slots.
+overlays/group11/09351_hellfire/script.c	high	kept	Contains hellfire_script_task and hellfire_particle_task.
+overlays/group11/09352_ifrit_dismiss/scene_init.c	high	kept	hide_caster_scene_init starts P8 particles and queues tasks.
+overlays/group11/09354_anima_dismiss/scene_task.c	high	basename	dismiss_anima_scene_task uses local helpers including get_chr_pos.
+overlays/group11/09355_bomb_self_destruct/scene.c	high	directory	Contains flan_self_destruct_scene_init and flan_self_destruct_main_task.
+overlays/group11/09356_ykt_thrust_kick/scene.c	high	directory	Thrust Kick combines cue sequencing with stagger delay and stepping.
+overlays/group11/09357_flamethrower/scene.c	high	kept	flamethrower_wait_ready_seq shares a unit with target hits and rcef_ovl_init.
+overlays/group11/09358_convergence/scene_init.c	high	kept	convergence_scene_init uses target yaw and queues tasks.
+overlays/group11/09360_blue_spark_fade/scene.c	high	directory	Contains spark_death_scene_init and spark_death_script_task.
+overlays/group11/09361_cross_cleave/scene_task.c	high	basename	cross_cleave_scene_task uses local helpers including call_chr_play_motion.
+overlays/group11/09362_oblitzerator_death/scene_init.c	high	directory	quick_fade_death_scene_init sets field targets and launches tasks.
+overlays/group11/09369_flash_death/scene_init.c	high	kept	boss_flash_death_scene_init uses field targets and enqueues scene tasks.
+overlays/group11/09369_flash_death/scene_task.c	high	basename	boss_flash_death_main_task drives the scene as a scheduled task.
+overlays/group11/09374_fire/scene_task.c	high	basename	boss_fire_scene_task uses local helpers including ego_tgts64_init_random.
+overlays/group11/09376_thunder/scene_task.c	high	basename	boss_thunder_scene_task uses local helpers including ego_tgts64_init_random.
+overlays/group11/09377_water/scene_task.c	high	basename	boss_water_scene_task uses local helpers including ego_tgts64_init_random.
+overlays/group11/09382_curse/scene_init.c	high	kept	curse_scene_init starts particles and queues scene tasks.
+overlays/group11/09386_elemental_shift/scene_task.c	high	basename	elemental_shift_scene_task uses local helpers including set_chr_color.
+overlays/group11/09386_elemental_shift/scene_update.c	high	basename	Syncs the camera and runs the task queue and node traversal.
+overlays/group11/09387_vanish_death/effect_init.c	high	basename	Sets up targets and roots before particle loading.
+overlays/group11/09387_vanish_death/scene_task.c	high	basename	ego_vanish_death_scene_task uses local helpers including call_chr_play_motion_loop.
+overlays/group11/09392_metamorphosis/scene.c	high	kept	Contains metamorphosis1_scene_init and metamorphosis1_script_task.
+overlays/group11/09392_metamorphosis/triangle_particle_mesh.h	high	directory	Triangle, Vertex and Particle include mesh indices and spin vectors.
+overlays/group11/09392_metamorphosis/triangle_render_setup.c	high	kept	triangle_particles_gs_setup configures TEST, TEX1 and ZBUF.
+overlays/group11/09394_metamorphosis/scene.c	high	kept	Contains metamorphosis2_scene_init and metamorphosis2_script_task.
+overlays/group11/09394_metamorphosis/shell_resources.h	high	basename	The caster mesh and particle manager drive the shell pass.
+overlays/group11/09395_mega_death/effect_init.c	high	basename	mega_death_effect_setup loads resources and initializes the timing ring.
+overlays/group11/09395_mega_death/glow_model_draw.c	high	basename	mega_death_draw_glow_model prepares a tinted unlit MDC request.
+overlays/group11/09395_mega_death/particle_animation_step.c	high	basename	particle_anim_step interpolates particle color and scale over its lifetime.
+overlays/group11/09395_mega_death/point_light.c	high	kept	Supplies the same point light update and disposal as the other reaper effects.
+overlays/group11/09395_mega_death/scene_update.c	high	basename	mega_death_main_update advances the effect each frame.
+overlays/group11/09396_mind_blast/camera_particles.h	high	basename	Contains camera pose, depth and particle dependencies.
+overlays/group11/09396_mind_blast/scene_init.c	high	kept	mind_blast_scene_init prepares scene work and queues tasks.
+overlays/group11/09396_mind_blast/script.c	high	kept	Contains mind_blast_script_task and mind_blast_particles_task.
+overlays/group11/09397_flash_dissolve/scene.c	high	directory	Contains dissolve_death_scene_init and dissolve_death_script_task.
+overlays/group11/09397_flash_dissolve/shell_resources.h	high	basename	The UV shell uses both mesh and particle data.
+overlays/group11/09398_bulldoze/scene_init.c	high	kept	bulldoze_scene_init retrieves target position and sets up animated particles.
+overlays/group11/09398_bulldoze/scene_task.c	high	basename	bulldoze_main_task drives the scene as a scheduled task.
+overlays/group11/09400_needles/scene.c	high	kept	The needle sequence includes the volley, hit motions and damage.
+overlays/group11/09401_needles/scene.c	high	kept	The needle sequence includes motion handling and the caster aura task.
+overlays/group11/09403_body_splash/scene.c	high	kept	Body Splash attack and ground particle sequences share this unit.
+overlays/group11/09404_mortar/scene.c	high	kept	Mortar sequences include both the cue wait and muzzle particle task.
+overlays/group11/09405_munch/rcef_callbacks.c	high	basename	Selects munch_init_seq for the RCEF entry point template.
+overlays/group11/09405_munch/ready_poll.c	high	basename	Waits for rcefEffectReady before switching sequence.
+overlays/group11/09405_munch/target_status_init.c	high	basename	Reads target color and damage status before the approach.
+overlays/group11/09409_curse_underwater/scene_init.c	high	kept	curse_uw_scene_init starts P8 particles and queues underwater scene tasks.
+overlays/group11/09411_baaj_klikk_entry/particle_manager.h	high	basename	Declares only particle_mgr_start and g_particle_mgr.
+overlays/group11/09411_baaj_klikk_entry/scene_init.c	high	kept	klikk_appear_scene_init uses field targets and initializes a particle pool.
+overlays/group11/09412_bubble_stream/scene.c	high	directory	Extractor bubbles, timed ATEL update and ring initialization share this unit.
+overlays/group11/09413/scene_init.c	high	kept	field_aura_scene_init configures field targets and scene tasks.
+overlays/group11/09414_baaj_sahagin/effect_init.c	high	basename	sahagin_eaten_effect_init cues OEF2 textures and binds event characters.
+overlays/group11/09414_baaj_sahagin/scene_frame.h	high	basename	Shared clock, motion readiness and shape packet pointer.
+overlays/group11/09414_baaj_sahagin/timed_scene_update.c	high	basename	sahagin_eaten_effect_update processes ATEL effect flags.
+overlays/group11/09415_baaj_dive_splashes/bubble_resources.h	high	basename	Actor references, particle buffers and bubble storage.
+overlays/group11/09415_baaj_dive_splashes/effect_lifecycle.c	high	basename	Includes both initial setup and a close callback.
+overlays/group11/09415_baaj_dive_splashes/ready_poll.c	medium	basename	The shared inclusion instantiates timed_effect_ready_poll.
+overlays/group11/09415_baaj_dive_splashes/timed_scene_update.c	high	basename	sahagin_dive_effect_update uses ATEL flags to advance or end the timed ring.
+overlays/group11/09416_besaid_splash/scene.c	high	kept	Besaid ripple initialization shares a unit with timed effects and debug helpers.
+overlays/group11/09418_baaj_platform_collapse/effect_init.c	high	basename	geosgano_collapse_init prepares target and sound resources then starts debris.
+overlays/group11/09418_baaj_platform_collapse/scene_task.c	high	basename	geosgano_collapse_scene_task drives the scene as a scheduled task.
+overlays/group11/09418_baaj_platform_collapse/scene_update.c	high	basename	Runs hierarchy traversal and debug transform controls.
+overlays/group11/09419_baaj_escape/effect_init.c	high	basename	geosgano_escape_effect_init loads textures and binds event characters.
+overlays/group11/09419_baaj_escape/particle_frame.h	high	basename	Effect frame, motion readiness and animated packet state.
+overlays/group11/09419_baaj_escape/timed_scene_update.c	high	basename	geosgano_escape_effect_update processes ATEL effect flags.
+overlays/group11/09420_baaj_geosgaeno/effect_init.c	high	basename	geosgano_effect_init prepares OEF2 and binds field actors.
+overlays/group11/09420_baaj_geosgaeno/particle_frame.h	high	basename	Frame and character state with animated particle packets.
+overlays/group11/09420_baaj_geosgaeno/ready_poll.c	high	basename	Instantiates geosgano_ready_poll.
+overlays/group11/09420_baaj_geosgaeno/timed_scene_update.c	high	basename	geosgano_effect_update processes ATEL effect flags.
+overlays/group11/09421_pollen/scene_init.c	high	kept	pollen_scene_init sets up motion sequences and an animated particle pool.
+overlays/group11/09421_pollen/scene_task.c	high	basename	pollen_main_task drives the scene as a scheduled task.
+overlays/group11/09421_pollen/targets.h	high	kept	PollenTarget and shape animation lookup.
+overlays/group11/09422_break/scene.c	high	kept	Includes readiness and target particle sequences alongside the RCEF callbacks.
+overlays/group11/09423_banish/effect_init.c	high	basename	Registers battle targets, task tag and particle environment.
+overlays/group11/09423_banish/ego_mul_vec.h	high	directory	EgoMulVec references the source with a per-axis factor.
+overlays/group11/09423_banish/scene_resources.h	medium	basename	Effect roots, particle heap, OEF2 and particle data.
+overlays/group11/09423_banish/scene_task.c	high	basename	banish_scene_task uses local helpers including chr_get_center_pos.
+overlays/group11/09424_desperado/muzzle_api.h	high	basename	Particle manager and target bone queries used by muzzle attachment.
+overlays/group11/09424_desperado/scene_init.c	high	kept	desperado_scene_init starts particles, screen blur and camera shake.
+overlays/group11/09424_desperado/scene_task.c	high	basename	desperado_main_task drives the scene as a scheduled task.
+overlays/group11/09425_paired_dissolve/scene_init.c	high	directory	dual_fade_death_scene_init prepares field targets and queues tasks.
+overlays/group11/09425_paired_dissolve/scene_task.c	high	basename	dual_fade_death_main_task drives the scene as a scheduled task.
+overlays/group11/09426_megiddo_flame/scene.c	high	kept	Megiddo Flame starts the scene and tracks shadows through separate sequences.
+overlays/group11/09427/scene_init.c	high	kept	ice_crack_scene_init starts the scene script and queues tasks.
+overlays/group11/09428_chimera_aqua_breath/rcef_callbacks.c	high	basename	Binds RCEF_FIRST_SEQ to aqua_breath_init_bone4a_seq.
+overlays/group11/09428_chimera_aqua_breath/sweep_init.c	high	basename	Aqua Breath sets the sweep limits using target angles.
+overlays/group11/09429_rainbow/scene.c	high	kept	Contains rainbow_main_task and rainbow_emit_rays_task.
+overlays/group11/09429_rainbow/scene_init.c	high	kept	rainbow_scene_init resets the shape packet and sets up the main task.
+overlays/group11/09431_total_annihilation/ego_nodes.h	high	basename	Node visit, shake, transform and task pause globals.
+overlays/group11/09431_total_annihilation/omd_node_init.c	high	basename	EgoOmd_init links the node and assigns its transform, mesh and color.
+overlays/group11/09431_total_annihilation/omd_node_visit.c	high	basename	EgoOmd_visit traverses children and calls op1_md_draw.
+overlays/group11/09431_total_annihilation/orb_trail.h	high	basename	PositionTrail stores source and four historical samples for the Total Annihilation orb.
+overlays/group11/09431_total_annihilation/scene_task.c	high	basename	total_annihilation_scene_task uses local helpers including ego_shake_init.
+overlays/group11/09432_drifting_sparks/scene_task.c	high	basename	ego_spark_death_scene_task drives the scene as a scheduled task.
+overlays/group11/09432_drifting_sparks/spark_cleanup.c	high	directory	ego_spark_cleanup_task detaches and frees vectors, transforms and the task.
+overlays/group11/09432_drifting_sparks/spark_nodes.h	medium	basename	Ego flash, vector and task nodes support the spark effect.
+overlays/group11/09433_ring_appearance/scene_task.c	high	basename	spherimorph_spawn_scene_task uses local helpers including ego_chr_play_motion.
+overlays/group11/09434_spiral_cut/script.c	high	kept	Contains spiral_cut_script_task and spiral_cut_particle_task.
+overlays/group11/09434_spiral_cut/target_pose.h	high	basename	Target position and yaw lookups for the cut.
+overlays/group11/09435_slice_and_dice/dash_angles.h	high	basename	Angle conversion and unwrap helpers.
+overlays/group11/09435_slice_and_dice/dash_preset_init.c	high	basename	Scene and model determine approach preset and arena radius.
+overlays/group11/09435_slice_and_dice/dash_setup.c	high	kept	slice_dice_dash_setup computes the dash path and prepares its turn sequence.
+overlays/group11/09435_slice_and_dice/scene.c	high	kept	Contains slice_dice_scene_start and slice_dice_script_task.
+overlays/group11/09435_slice_and_dice/target_motion.h	high	basename	TargetMotion_09435 and TargetList define the motion inputs.
+overlays/group11/09436_energy_rain/scene_init.c	high	basename	The energy rain scene template launches the particle task.
+overlays/group11/09436_energy_rain/scene_resources.h	high	basename	Work memory, OEF2 data, packet and sound setup.
+overlays/group11/09436_energy_rain/script_task.c	high	basename	energy_rain_script_task invokes energy_rain_clear_caster_mtx on cleanup.
+overlays/group11/09437_blitz_ace/partner_init.c	high	basename	Uses affection to choose a partner and prepare voice playback.
+overlays/group11/09437_blitz_ace/scene_init.c	high	basename	blitz_ace_scene_start prepares scene state, tasks and animated particles.
+overlays/group11/09437_blitz_ace/script_task.c	high	basename	blitz_ace_script_task advances the scene script.
+overlays/group11/09438_shooting_star/script.c	high	kept	Contains shooting_star_script_task and shooting_star_particle_task.
+overlays/group11/09439_dragon_fang/scene_init.c	high	kept	The script work template starts the Dragon Fang particle task.
+overlays/group11/09439_dragon_fang/script.c	high	kept	Contains dragon_fang_script_task and dragon_fang_particle_task.
+overlays/group11/09440_banishing_blade/effect_init.c	high	basename	banishing_blade_effect_init prepares targets, screen color, task pool and sound resources.
+overlays/group11/09440_banishing_blade/limit_resources.h	high	basename	Overdrive mode and OEF2 data.
+overlays/group11/09440_banishing_blade/script.c	high	kept	Contains banishing_blade_script_task and banishing_blade_particle_task.
+overlays/group11/09441_tornado/burst_cleanup.c	high	kept	tornado_burst_free releases particles and the unit also tests for overdrive misses.
+overlays/group11/09441_tornado/scene_init.c	high	kept	The script work template sets up the Tornado particle task.
+overlays/group11/09441_tornado/script_task.c	high	basename	tornado_script_task advances the scene script.
+overlays/group11/09441_tornado/target_api.h	high	basename	The lift code needs target yaw and jump eligibility.
+overlays/group11/09441_tornado/vortex_aim_init.c	high	basename	Target center and turn duration determine aim.
+overlays/group11/09442/scene_task.c	high	basename	mix_buff_scene_task drives the scene as a scheduled task.
+overlays/group11/09443_panacea/scene_task.c	high	basename	panacea_scene_task drives the scene as a scheduled task.
+overlays/group11/09444_hot_spurs/scene_task.c	high	basename	hot_spurs_scene_task drives the scene as a scheduled task.
+overlays/group11/09446_nul_all/scene_task.c	high	basename	nul_all_scene_task drives the scene as a scheduled task.
+overlays/group11/09455_fira_fury/scene_task.c	high	basename	fira_fury_scene_task drives the scene as a scheduled task.
+overlays/group11/09456_thundara_fury/hit_sequence.h	medium	basename	FuryScene schedules six concurrent hits.
+overlays/group11/09457_blizzara_fury/scene.c	high	kept	Contains blizzara_fury_scene_init and blizzara_fury_main_task.
+overlays/group11/09459_ronso_rage_fire_breath/scene.c	high	directory	The Fire Breath sequence includes target impacts and RCEF callbacks.
+overlays/group11/09460_ronso_rage_bad_breath/scene.c	high	directory	Bad Breath includes cloud, target hit and motion sequences.
+overlays/group11/09461_stone_breath/scene_init.c	high	kept	stone_breath_scene_init launches tasks and a scaled impact pool.
+overlays/group11/09461_stone_breath/scene_task.c	high	basename	stone_breath_main_task drives the scene as a scheduled task.
+overlays/group11/09463_ronso_rage_self_destruct/scene_init.c	high	directory	bomb_self_destruct_scene_init obtains target position and allocates an animated particle pool.
+overlays/group11/09463_ronso_rage_self_destruct/scene_task.c	high	basename	bomb_self_destruct_main_task drives the scene as a scheduled task.
+overlays/group11/09464_ronso_rage_seed_cannon/effect_init.c	high	basename	Initializes actors, their transforms and particle resources.
+overlays/group11/09464_ronso_rage_seed_cannon/scene_task.c	high	basename	ronso_seed_cannon_scene_task drives the scene as a scheduled task.
+overlays/group11/09464_ronso_rage_seed_cannon/shot_nodes.h	high	basename	Includes caster and target poses and three shot sounds.
+overlays/group11/09465_ronso_rage_aqua_breath/rcef_callbacks.c	high	basename	Binds RCEF_FIRST_SEQ to aqua_breath_init_bone0b_seq.
+overlays/group11/09465_ronso_rage_aqua_breath/ready_poll.c	high	basename	rcefEffectReady gates the windup.
+overlays/group11/09465_ronso_rage_aqua_breath/sweep_init.c	high	basename	Finds the angle and distance spanned by the target group.
+overlays/group11/09466_ronso_rage_nova/opus_bank_boot.c	high	basename	Instantiates opus_ovl_boot_with_bank and supplies the texture data bank.
+overlays/group11/09466_ronso_rage_nova/opus_runtime.c	high	basename	Selects Opus callbacks and packet/heap data.
+overlays/group11/09468_sunburst/scene_task.c	high	basename	sunburst_scene_task uses local helpers including ego_wot_part_init.
+overlays/group11/09469_firaga_fury/scene_task.c	high	basename	The multi-hit director schedules firaga_fury_hit_start with HIT_INTERVAL set to 28.
+overlays/group11/09470_vitality/scene_roots.h	medium	basename	Only g_root_mat and g_scene_root are declared.
+overlays/group11/09470_vitality/scene_update.c	high	basename	Advances Ego task groups and visits scene roots.
+overlays/group11/09472_hero_drink/scene_task.c	high	basename	hero_drink_scene_task drives the scene as a scheduled task.
+overlays/group11/09473_instant_death/effect_init.c	high	basename	instant_death_init sets OEF2, cues textures and looks up target handles.
+overlays/group11/09473_instant_death/optional_callbacks.c	high	kept	effect_callback3c_stub and effect_optional_callbacks_stub return success.
+overlays/group11/09473_instant_death/scene_update.c	high	basename	instant_death_update advances the effect each frame.
+overlays/group11/09474_yojimbo_summon/actor_pose_init.c	high	basename	Yuna and caster positions and transforms.
+overlays/group11/09474_yojimbo_summon/effect_init.c	high	basename	Sets targets, pools, VRAM and resource tables.
+overlays/group11/09474_yojimbo_summon/scene_cleanup.c	high	basename	Instantiates the full scene cleanup implementation.
+overlays/group11/09474_yojimbo_summon/scene_init.c	high	basename	yojimbo_summon_scene_start obtains a character and sets up the particle pool.
+overlays/group11/09474_yojimbo_summon/script_task.c	high	basename	yojimbo_summon_script_task binds yojimbo_summon_scene_cleanup.
+overlays/group11/09474_yojimbo_summon/shape_packet.h	high	basename	The only global is the shape drawing buffer.
+overlays/group11/09475_kozuka/caster_pose_init.c	high	basename	Stores the caster origin and yaw before resetting task pointers.
+overlays/group11/09475_kozuka/gs_setup.c	high	kept	The GS helper emits TEST, TEX1, ZBUF and CLAMP without waiting.
+overlays/group11/09475_kozuka/knife_attachment.h	high	basename	TriangleScene retains three triangle attachments for embedded knives.
+overlays/group11/09475_kozuka/knife_particles.h	high	basename	Projectile particle setup and target yaw.
+overlays/group11/09475_kozuka/prop_cleanup.c	high	kept	kozuka_dispose_props frees actor props and their motion group.
+overlays/group11/09475_kozuka/scene_init.c	high	basename	kozuka_scene_start initializes scene state, tasks and particle pool.
+overlays/group11/09475_kozuka/script.c	high	kept	Contains kozuka_script_task and kozuka_particle_task.
+overlays/group11/09475_kozuka/triangle_selection.h	high	directory	Hit and Selected link mesh transforms to candidate triangle points.
+overlays/group11/09476_wakizashi/caster_pose_init.c	high	basename	Selects a starting pose for one or multiple targets.
+overlays/group11/09476_wakizashi/cleanup_stub.c	high	basename	wakizashi_cleanup_stub has an empty body.
+overlays/group11/09476_wakizashi/particle_resources.h	high	basename	Holds particle manager, drawing buffer and resource data.
+overlays/group11/09476_wakizashi/scene_init.c	high	basename	wakizashi_scene_start prepares state and queues tasks.
+overlays/group11/09476_wakizashi/script_task.c	high	basename	wakizashi_script_task advances the scene script.
+overlays/group11/09478_zanmato/caster_pose_init.c	high	basename	Zanmato resets pose, heading, visibility and task state.
+overlays/group11/09478_zanmato/gs_setup.c	high	kept	GS setup applies the GEQUAL test, depth buffer and clamp state.
+overlays/group11/09478_zanmato/mesh_lighting.c	high	kept	Instantiates mesh_light_project_bounds via light_model.inc.c.
+overlays/group11/09478_zanmato/scene_cleanup.c	high	basename	Instantiates zanmato_scene_cleanup.
+overlays/group11/09478_zanmato/scene_init.c	high	basename	Instantiates the Zanmato scene start template with g_blade_mdc.
+overlays/group11/09478_zanmato/script_task.c	high	basename	The paired camera and scene step instantiates zanmato_script_task.
+overlays/group11/09479_yojimbo_dismiss/scene.c	high	kept	target_flee_scene_init shares this unit with path startup and traversal.
+overlays/group11/09483_thundaga_fury/scene_task.c	high	basename	thundaga_fury_scene_task drives the scene as a scheduled task.
+overlays/group11/09484_blizzaga_fury/scene_init.c	high	kept	blizzaga_fury_scene_init picks weighted hit targets and queues tasks.
+overlays/group11/09484_blizzaga_fury/scene_task.c	high	basename	blizzaga_fury_main_task drives the scene as a scheduled task.
+overlays/group11/09484_blizzaga_fury/triangle_packets.h	high	basename	Declares environment triangle rotation and its packet storage.
+overlays/group11/09485_waterga_fury/scene_task.c	high	basename	The multi-hit director schedules water_fury_ego_scene_init with HIT_INTERVAL set to 27.
+overlays/group11/09486_demi_fury/scene_init.c	high	kept	demi_fury_scene_init obtains target center and queues tasks.
+overlays/group11/09487_death_fury/effect_init.c	high	basename	Uses the reaper_effect_setup variant for Death Fury.
+overlays/group11/09487_death_fury/optional_callbacks.c	high	kept	The optional callbacks are empty or return zero.
+overlays/group11/09487_death_fury/point_light.c	high	kept	Instantiates effect_plight_init_4 with the point light update and disposal.
+overlays/group11/09487_death_fury/scene_update.c	high	basename	reaper_main_update checks the motion state and advances the timed ring.
+overlays/group11/09487_death_fury/unused_callbacks.c	high	kept	effect_unused_stub_return_1 and four empty callbacks.
+overlays/group11/09488_flare_fury/scene_init.c	high	kept	flare_fury_scene_init picks weighted hit targets and queues tasks.
+overlays/group11/09489_ultima_fury/effect_init.c	high	basename	Initializes battle targets, scene roots and particle configuration.
+overlays/group11/09489_ultima_fury/scene_resources.h	medium	basename	Task tag, two roots, OEF2 and particle configuration.
+overlays/group11/09489_ultima_fury/scene_task.c	high	basename	ultima_fury_scene_task uses local helpers including ego_flash_free.
+overlays/group11/09491_spiral_cut_underwater/script.c	high	kept	Contains spiral_cut_script_task and spiral_cut_particle_task.
+overlays/group11/09491_spiral_cut_underwater/target_pose.h	high	basename	Target position and yaw lookups for the underwater cut.
+overlays/group11/09492_slice_and_dice_underwater/dash_angles.h	high	basename	Arena and target angle helpers.
+overlays/group11/09492_slice_and_dice_underwater/dash_preset_init.c	high	basename	Underwater version chooses preset, weights and radius.
+overlays/group11/09492_slice_and_dice_underwater/dash_setup.c	high	kept	Underwater dash setup computes path and alternate side.
+overlays/group11/09492_slice_and_dice_underwater/scene.c	high	kept	Contains slice_dice_scene_start and slice_dice_script_task.
+overlays/group11/09493_energy_rain_underwater/caster_pose_init.c	high	basename	Sets position, heading and overdrive result.
+overlays/group11/09493_energy_rain_underwater/cleanup_stub.c	high	basename	energy_rain_uw_cleanup_stub has an empty body.
+overlays/group11/09493_energy_rain_underwater/scene_init.c	high	basename	The energy rain scene template starts the underwater particle task.
+overlays/group11/09493_energy_rain_underwater/scene_resources.h	high	basename	Particle and audio setup alongside OEF2 data.
+overlays/group11/09493_energy_rain_underwater/script_task.c	high	basename	energy_rain_script_task uses energy_rain_uw_cleanup_stub.
+overlays/group11/09494_blitz_ace_underwater/scene_init.c	high	basename	blitz_ace_scene_start initializes underwater scene state and the animated pool.
+overlays/group11/09494_blitz_ace_underwater/script.c	high	kept	Contains blitz_ace_script_task and blitz_ace_uw_particle_task.
+overlays/group11/09503_panacea_underwater/scene_task.c	high	basename	panacea_uw_scene_task drives the scene as a scheduled task.
+overlays/group11/09513_left_fin_gravija/scene_init.c	high	basename	boss_gravija_scene_init prepares scene resources and tasks.
+overlays/group11/09514_negation/scene_init.c	high	basename	boss_negation_scene_init prepares scene resources and tasks.
+overlays/group11/09516_shell_entry/scene_init.c	high	kept	enter_shell_scene_init configures P8 particles and queues tasks.
+overlays/group11/09517_giga_graviton/dual_texture_mesh.h	high	directory	mesh_draw_dual_scrolling_uv receives two texture matrices and UV offsets.
+overlays/group11/09517_giga_graviton/gs_setup.c	high	kept	effect_gs_set_test_tex1_zbuf_clamp_repeat issues DMA and synchronizes the GS.
+overlays/group11/09517_giga_graviton/scene.c	high	kept	Contains giga_graviton_scene_init and giga_graviton_script_task.
+overlays/group11/09518_sin_gaze/scene_init.c	high	directory	boss_gaze_scene_init launches the particle manager and scene tasks.
+overlays/group11/09519_gravija/scene_init.c	high	kept	sin_gravija_scene_init sets up particles and task scheduling.
+overlays/group11/09520_caster_color_fade/scene.c	high	directory	Contains sin_death_scene_init and sin_death_main_task.
+overlays/group11/09521_besaid_beach_spray/effect_init.c	high	basename	besaid_splash_effect_init prepares the animated particle pool and forces.
+overlays/group11/09521_besaid_beach_spray/ready_poll.c	high	basename	The other two functions are success stubs.
+overlays/group11/09521_besaid_beach_spray/splash_resources.h	high	basename	Stores splash pools, shape, actor and timed sequences.
+overlays/group11/09521_besaid_beach_spray/timed_scene_update.c	high	basename	besaid_splash_effect_update advances separate timed rings for ATEL flags 1 to 5.
+overlays/group11/09522_jecht_bomber/hit.h	medium	kept	JechtBomberHit tracks shake, scale and press speed.
+overlays/group11/09522_jecht_bomber/hit_nodes.h	medium	basename	Hit construction uses EgoTask and transform routines.
+overlays/group11/09522_jecht_bomber/scene_task.c	high	basename	jecht_bomber_scene_task uses local helpers including light_set_target.
+overlays/group11/09523_baaj_hall_bursts/scene_init.c	high	kept	baaj_door_expl_scene_init launches a scene script and queues tasks.
+overlays/group11/09524_baaj_fire_spark/scene.c	high	kept	Initializes the spark scene, advances the main task and implements the flash callback.
+overlays/group11/09525_salvage_deck_debris/scene_update.c	high	basename	salvage_sin_update handles ATEL flags and local trajectory helpers.
+overlays/group11/09526_jecht_beam/caster_motion.c	high	basename	MsGetMotionNum chooses the next caster motion.
+overlays/group11/09526_jecht_beam/scene_task.c	high	basename	jecht_beam_scene_task uses local helpers including ego_tgts_init.
+overlays/group11/09527_joint_bursts/scene.c	high	directory	Combines OEF2 texture and sound cues with dust initialization and frame updates.
+overlays/group11/09528_lulu_light/scene.c	high	directory	Salvage light startup, readiness checks and the main update share this unit.
+overlays/group11/09528_lulu_light/timed_ring.c	medium	directory	TT_RING_STR_END and the debug ring initializer.
+overlays/group11/09530_tidus_splash/scene.c	high	directory	Oasis splash shutdown and splash bubble initialization and updates share this unit.
+overlays/group11/09531_besaid_swim_wake/timed_scene_update.c	high	basename	besaid_swim_update processes ATEL effect flags.
+overlays/group11/09531_besaid_swim_wake/wake_frame.h	high	basename	Frame, ball handle and packet storage.
+overlays/group11/09532_monster_wakes/bubble_resources.h	high	basename	Bubble particles with their packet storage.
+overlays/group11/09532_monster_wakes/effect_init.c	high	basename	luca_water_effect_init sets OEF2 textures and binds characters.
+overlays/group11/09532_monster_wakes/timed_scene_update.c	high	basename	The included code checks ATEL flags to advance or end the ring.
+overlays/group11/09533_liki_battle_entry/effect_init.c	high	basename	ss_liki_effect_init prepares OEF2 resources and character bindings.
+overlays/group11/09533_liki_battle_entry/particle_resources.h	high	basename	Smoke and bubble shapes with tracked character positions.
+overlays/group11/09533_liki_battle_entry/ready_poll.c	high	basename	Waits for the cue and invokes MsEffectReady.
+overlays/group11/09533_liki_battle_entry/timed_scene_update.c	high	basename	ss_liki_effect_update processes ATEL effect flags.
+overlays/group11/09534_liki_splash/scene.c	high	kept	The splash startup and ATEL update are combined with debug and readiness code.
+overlays/group11/09536_bio_fury/scene_init.c	high	kept	bio_fury_scene_init picks weighted hit targets for queued scene tasks.
+overlays/group11/09536_bio_fury/scene_task.c	high	basename	bio_fury_main_task drives the scene as a scheduled task.
+overlays/group11/09537_fire_fury/burst_nodes.h	medium	basename	Vector initialization and burst task unlink declarations.
+overlays/group11/09537_fire_fury/scene.c	high	kept	Contains fire_fury_burst_start and fire_fury_scene_task.
+overlays/group11/09538_blizzard_fury/scene_init.c	high	kept	blizzard_fury_scene_init selects weighted hit targets and queues tasks.
+overlays/group11/09540_kilika_port_smoke/scene.c	high	kept	The Kilika Port initialization and timed ring updates share this unit.
+overlays/group11/09541_seymour_flash/effect_init.c	high	basename	bevelle_transform_init sets OEF2, cues textures and binds characters.
+overlays/group11/09541_seymour_flash/scene_update.c	high	directory	Atel flags drive the timed effects and camera update.
+overlays/group11/09541_seymour_flash/transformation_timeline.h	high	basename	Frame and timed ring for Seymour.
+overlays/group11/09549_spinning_ball_bubbles/lift_cleanup.c	high	directory	blitzoff_ballup_close releases particle objects and logs closure.
+overlays/group11/09549_spinning_ball_bubbles/particle_timelines.h	high	basename	Two timed rings share the animated and PPP buffers.
+overlays/group11/09549_spinning_ball_bubbles/scene_update.c	high	directory	Event flags update and close the two scene timelines.
+overlays/group11/09549_spinning_ball_bubbles/spin_cleanup.c	high	directory	blitzoff_spinball_close frees particle objects and logs closure.
+overlays/group11/09555_magus_sisters_summon/effect_init.c	high	basename	Includes battle_effect_resource_init.
+overlays/group11/09555_magus_sisters_summon/scene_resources.h	high	basename	Effect and sound OEF2 data with the placement helper.
+overlays/group11/09556_razzia/attack_objects.h	high	kept	RazziaScene, RazziaLanceAura, RazziaSlashArc and hit objects share this interface.
+overlays/group11/09556_razzia/scene_resources.h	high	basename	Particle heap and OEF2 data alongside both roots.
+overlays/group11/09556_razzia/scene_start.c	high	kept	razzia_scene_start initializes and queues the scene task.
+overlays/group11/09556_razzia/scene_task.c	high	basename	razzia_scene_task uses local helpers including ego_tgts_init.
+overlays/group11/09557_camisade/attack_objects.h	high	kept	Declarations cover caster motion, ground hit, burst and scene control.
+overlays/group11/09557_camisade/effect_lifecycle.c	high	basename	Includes effect and shake lifecycle beyond scene startup.
+overlays/group11/09557_camisade/scene_task.c	high	basename	camisade_scene_task uses local helpers including light_set_target.
+overlays/group11/09558_passado/attack_objects.h	high	kept	EffectBatch, Emitter and EffectScene declare the needle attack object types.
+overlays/group11/09558_passado/omd_node_init.c	high	basename	EgoOmd_init links the node and sets the transform, mesh and color.
+overlays/group11/09558_passado/omd_node_visit.c	high	basename	EgoOmd_visit visits children and draws the mesh.
+overlays/group11/09558_passado/overlay_cleanup.c	high	kept	EgoChrOvr_cleanup_norm restores texture and normal state.
+overlays/group11/09558_passado/packet_state.h	high	kept	EGO packet and screen matrix declarations.
+overlays/group11/09558_passado/scene_task.c	high	basename	passado_scene_task uses local helpers including light_set_target.
+overlays/group11/09559_delta_attack/scene.c	high	kept	Includes both formation scene update and delta_attack_formation_draw.
+overlays/group11/09559_delta_attack/shape_draw.h	medium	kept	ShapeDraw contains matrix, packet, color and flags.
+overlays/group11/09563/camera_track_controls.c	high	basename	effect_camera_reset_tracks resets eye, reference, roll and depth tracks.
+overlays/group11/09563/effect_init.c	high	basename	Binds actor particle groups and initializes the camera.
+overlays/group11/09563/event_particles.h	high	basename	Event particle groups and camera keyframe types.
+overlays/group11/09563/event_timing.h	high	basename	Event flags and frames for eight triggers.
+overlays/group11/09571_tidus_electric_glow/scene.c	high	directory	The celestial sphere particle and scene callbacks cover startup, updates and shutdown.
+overlays/group11/09574_blaster/effect_init.c	high	basename	Blaster queues texture, CLUT and sound and sets up the particle heap.
+overlays/group11/09574_blaster/vector_math.c	high	basename	Includes the compiler-specific vector and matrix functions.
+overlays/group11/09575_hyper_blaster/effect_init.c	high	basename	Blaster loads OEF2 resources and initializes particle data.
+overlays/group11/09575_hyper_blaster/vector_math.c	high	basename	Normalization, bone matrix, random direction and scale operations.
+overlays/group11/09577_enemy_anima_summon/scene_task.c	high	basename	The shared ribbon battle task instantiates anima_summon_scene_task.
+overlays/group11/09579_biran_yenke_aqua_breath/rcef_callbacks.c	high	basename	Instantiates the RCEF entry points from the shared callback template.
+overlays/group11/09580_monster_fade_in/scene.c	high	directory	The unit combines home_pyrefly_effect_update, callback stubs and readiness polling.
+overlays/group11/09580_monster_fade_in/timed_ring_vectors.c	medium	basename	Includes vector math and the timed ring implementation.
+overlays/group11/09581/debug_callbacks.c	high	kept	Includes debug output, screen location and debug ring initialization.
+overlays/group11/09581/scene.c	high	kept	Includes home_pyreflies_init, home_pyreflies_update and readiness polling.
+overlays/group11/09583_particle_storm/debug_callbacks.c	high	directory	Registers debug output and debug ring initialization alongside callback stubs.
+overlays/group11/09583_particle_storm/scene.c	high	directory	Includes evrae_pyreflies_init, evrae_pyreflies_update and readiness polling.
+overlays/group11/09584_seymour_swarm/particle_state.h	high	directory	Stores the character list and dark effect timeline.
+overlays/group11/09584_seymour_swarm/scene.c	high	directory	Includes seymour_pyrefly_effect_init and seymour_pyrefly_effect_update.
+overlays/group11/09584_seymour_swarm/timed_ring_vectors.c	medium	basename	Includes timed_effect_helpers with five stub hooks.
+overlays/group11/09595_right_fin_gravija/scene_init.c	high	basename	boss_gravija_alt_scene_init prepares scene resources and tasks.
+overlays/group11/09598_negation/scene_init.c	high	basename	boss_negation_variant_scene_init prepares scene resources and tasks.
+overlays/group11/09605_looping_flash/timed_effect_callbacks.c	high	basename	Includes readiness polling and the main timed ATEL update.
+overlays/group11/09605_looping_flash/timed_ring_vectors.c	medium	basename	Includes vector math and the timed ring implementation.
+overlays/group11/09606_sinspawn_genais_death/scene_init.c	high	basename	dissolve_death_alt_scene_init prepares scene resources and tasks.
+overlays/group11/09607_hellfire/camera_update.c	high	kept	The callback updates all camera slots in dark Hellfire.
+overlays/group11/09607_hellfire/effect_init.c	high	basename	Calls the shared Hellfire resource initializer.
+overlays/group11/09607_hellfire/particle_draw_init.c	high	basename	hellfire_draw_state_init prepares particle drawing and the camera matrix.
+overlays/group11/09607_hellfire/scene_init.c	high	basename	Instantiates model_particle_scene_init for scripts and particle tasks.
+overlays/group11/09607_hellfire/script_task.c	high	basename	dark_hellfire_script_task advances the scene script.
+overlays/group11/09607_hellfire/slab_particle_emission.c	high	basename	Binds hellfire_slab_emitter_throw_step to the model particle emitter.
+overlays/group11/09607_hellfire/source_model_visibility.c	high	basename	The hide and show functions only change sourceModel flags.
+overlays/group11/09608_magus_sisters_dismiss/scene_init.c	high	kept	party_withdraw_scene_init selects party members then queues scene tasks.
+overlays/group11/09612_enemy_ifrit_summon/actor_pose_init.c	high	basename	Initializes actor transform, yaw and eruption position.
+overlays/group11/09612_enemy_ifrit_summon/effect_init.c	high	basename	Prepares targets, pools, textures and sound.
+overlays/group11/09612_enemy_ifrit_summon/scene_init.c	high	directory	dark_ifrit_summon_scene_init initializes work and the animated particle pool.
+overlays/group11/09612_enemy_ifrit_summon/scene_resources.h	high	basename	Shape buffer, particle configuration and texture data.
+overlays/group11/09612_enemy_ifrit_summon/script_task.c	high	basename	dark_ifrit_summon_script_task advances the scene script.
+overlays/group11/09613_enemy_valefor_summon/opus_runtime.c	high	basename	Defines the V6_RT0 initialization, update, drawing and particle callbacks.
+overlays/group11/09614_enemy_ixion_summon/character_nodes.h	medium	basename	EgoChr position, scale and matrix methods.
+overlays/group11/09614_enemy_ixion_summon/effect_init.c	high	basename	Prepares summon targets, scene roots and particles.
+overlays/group11/09615_mighty_guard/scene_init.c	high	basename	enemy_mighty_guard_scene_init prepares scene resources and tasks.
+overlays/group11/09616_mighty_guard_and_mighty_g/scene_init.c	high	basename	mighty_guard_scene_init prepares scene resources and tasks.
+overlays/group11/09617_triumphant_grasp/scene_state.h	high	kept	Target IDs, task and transform nodes and motion API.
+overlays/group11/09621_ultimate_jecht_shot/background_cleanup.c	high	kept	EgoBgValL_cleanup detaches the node and restores color, fog and rendering.
+overlays/group11/09621_ultimate_jecht_shot/effect_init.c	high	basename	Registers battle targets, character and screen shake.
+overlays/group11/09621_ultimate_jecht_shot/ego_bg_val_l.h	high	directory	EgoBgValL stores light, fog and color fade factors.
+overlays/group11/09621_ultimate_jecht_shot/scene_cleanup.c	high	basename	Restores the character and disposes resources.
+overlays/group11/09621_ultimate_jecht_shot/scene_start.c	high	kept	jecht_shot_scene_start only initializes and queues an Ego task.
+overlays/group11/09621_ultimate_jecht_shot/scene_task.c	high	basename	jecht_shot_scene_task uses local helpers including ego_part_set_active.
+overlays/group11/09621_ultimate_jecht_shot/scene_update.c	high	basename	Camera, tasks and node hierarchy run until done.
+overlays/group11/09621_ultimate_jecht_shot/targets_cleanup.c	high	kept	EgoTgts_cleanup detaches and restores target characters.
+overlays/group11/09622_power_wave/scene_state.h	high	kept	EGO matrix, resource, task tag and packet globals.
+overlays/group11/09622_power_wave/scene_task.c	high	basename	power_wave_scene_task drives the scene as a scheduled task.
+overlays/group11/09629_draw_sword/effect_init.c	high	basename	Initializes battle targets, task and particle roots and OEF2 resources.
+overlays/group11/09629_draw_sword/scene_task.c	high	basename	draws_sword_scene_task drives the scene as a scheduled task.
+overlays/group11/09630_enemy_shiva_summon/actor_pose_init.c	high	basename	The dark summon sets actor origin, pose and transforms.
+overlays/group11/09630_enemy_shiva_summon/camera_and_props.c	high	basename	Initializes the camera and manages actor props through teardown.
+overlays/group11/09630_enemy_shiva_summon/effect_init.c	high	basename	Sets targets, pools, VRAM and resources for dark Shiva.
+overlays/group11/09630_enemy_shiva_summon/mesh_scene_init.c	high	basename	The mesh scene template initializes Shiva, camera and the script tasks.
+overlays/group11/09630_enemy_shiva_summon/model_capture.c	high	directory	The unit captures both Shiva and prop MDCs and runs the particle task.
+overlays/group11/09630_enemy_shiva_summon/scene_resources.h	high	basename	Effect data and actor transform helpers.
+overlays/group11/09630_enemy_shiva_summon/script_task.c	high	basename	dark_shiva_summon_script_task advances the scene script.
+overlays/group11/09631_enemy_bahamut_summon/fading_model.c	high	directory	g_bahamut_mdc supplies the mesh for bahamut_summon_draw_fading_model.
+overlays/group11/09631_enemy_bahamut_summon/particle_manager.h	high	basename	Contains only the particle manager declaration.
+overlays/group11/09631_enemy_bahamut_summon/scene.c	high	directory	Contains dark_bahamut_summon_scene_init and dark_bahamut_summon_script_task.
+overlays/group11/09631_enemy_bahamut_summon/scene_work.h	high	directory	DarkBahamutWork holds the summon state.
+overlays/group11/09632_enemy_yojimbo_summon/camera_and_cleanup.c	high	basename	The camera setup and the scene teardown are separate functions.
+overlays/group11/09632_enemy_yojimbo_summon/caster_pose_init.c	high	basename	This version initializes the caster matrix directly.
+overlays/group11/09632_enemy_yojimbo_summon/effect_init.c	high	basename	Sets targets, pools, VRAM and resources for dark Yojimbo.
+overlays/group11/09632_enemy_yojimbo_summon/packet_state.h	high	directory	Includes both PPP and shape packet pointers.
+overlays/group11/09632_enemy_yojimbo_summon/scene_init.c	high	basename	dark_yojimbo_summon_scene_start initializes state, tasks and animated particles.
+overlays/group11/09632_enemy_yojimbo_summon/scene_work.h	high	directory	YojimboScene stores the actor and warp state.
+overlays/group11/09632_enemy_yojimbo_summon/script.c	high	directory	Contains both dark_yojimbo_summon_script_task and yojimbo_summon_particle_task.
+overlays/group11/09632_enemy_yojimbo_summon/warp_grid_callback.c	high	basename	yojimbo_summon_warp_grid_cb draws and retires the grid hook.
+overlays/group11/09633_enemy_magus_sisters_summon/effect_init.c	high	basename	Sets targets, pools and resources before the sisters appear.
+overlays/group11/09633_enemy_magus_sisters_summon/scene.c	high	directory	Includes the scene, camera and brightness setup for the dark Magus Sisters.
+overlays/group11/09633_enemy_magus_sisters_summon/scene_resources.h	high	basename	Effect ID and separate texture and sound archive.
+overlays/group11/09633_enemy_magus_sisters_summon/scene_work.h	high	directory	MagusSummonWork describes the state shared by the summon tasks.
+overlays/group11/09634_negation/scene_init.c	high	basename	boss_negation_alt_scene_init prepares scene resources and tasks.
+overlays/group11/09635_hellbiter/fade_restore.c	high	basename	hellbiter_fade_restore_cb starts a gray screen fade.
+overlays/group11/09635_hellbiter/ready_poll.c	high	kept	hellbiter_ready_poll checks cue and head character loading before scene setup.
+overlays/group11/09635_hellbiter/scene_work.h	high	kept	HellbiterWork pairs actor state with its particle manager.
+overlays/group11/09640_ifrit_summon_short/camera_update.c	high	kept	The Ifrit short summon provides effect_camera_update_all_cb.
+overlays/group11/09640_ifrit_summon_short/effect_init.c	high	basename	Initializes targets, task pools and textures for Rock Swirl.
+overlays/group11/09640_ifrit_summon_short/scene.c	high	kept	Rock Swirl includes scene scripts and setup for the camera and anchors.
+overlays/group11/09640_ifrit_summon_short/scene_work.h	high	kept	RockSwirlScene groups matrices, positions, blur, shake and fade data.
+overlays/group11/09641_ixion_summon_short/camera_setup.c	high	kept	Depth ramp and camera reset helpers manipulate camera flags and motion.
+overlays/group11/09641_ixion_summon_short/effect_init.c	high	basename	Initializes target and particle state plus both control roots.
+overlays/group11/09641_ixion_summon_short/precamera_nodes.h	high	basename	Pre-camera roots, task tag and actor methods.
+overlays/group11/09641_ixion_summon_short/scene_task.c	high	basename	aerospark_uw_scene_task drives the scene as a scheduled task.
+overlays/group11/09641_ixion_summon_short/scene_tasks.h	high	basename	Separate SceneWork and CameraWork descriptors.
+overlays/group11/09641_ixion_summon_short/scene_update.c	high	basename	Runs tasks and node visits before termination.
+overlays/group11/09642_shiva_summon_short/actor_pose_init.c	high	basename	Short Shiva initializes transforms and visible actors.
+overlays/group11/09642_shiva_summon_short/effect_init.c	high	basename	Sets up resources and task pools before loading summon props.
+overlays/group11/09642_shiva_summon_short/particle_task.c	high	basename	shiva_summon_particle_task is also used in the full summon.
+overlays/group11/09642_shiva_summon_short/scene_cleanup.c	high	basename	Disposes characters and resets motion and matrices.
+overlays/group11/09642_shiva_summon_short/scene_init.c	high	basename	shiva_summon_short_scene_start prepares scene state and particle pool.
+overlays/group11/09642_shiva_summon_short/scene_work.h	high	kept	Scene9642 holds actor poses, flash, blur, fades and burst.
+overlays/group11/09642_shiva_summon_short/script_task.c	high	basename	shiva_summon_short_script_task advances the scene script.
+overlays/group11/09642_shiva_summon_short/target_api.h	high	kept	The declarations cover target visibility, effect level and weapon handles.
+overlays/group11/09643_bahamut_summon_short/effect_init.c	high	basename	Prepares targets, task pools, VRAM and OEF2 data.
+overlays/group11/09643_bahamut_summon_short/fading_model.c	high	kept	The short summon builds and draws its fading Bahamut MDC.
+overlays/group11/09644_yojimbo_summon_short/actor_pose_init.c	high	basename	Yuna's position and transform determine caster placement.
+overlays/group11/09644_yojimbo_summon_short/effect_init.c	high	basename	Prepares battle targets and pools before loading the gate.
+overlays/group11/09644_yojimbo_summon_short/packet_state.h	high	kept	Includes shape and particle packet references and visibility methods.
+overlays/group11/09644_yojimbo_summon_short/scene_cleanup.c	high	basename	Instantiates the short summon cleanup.
+overlays/group11/09644_yojimbo_summon_short/scene_init.c	high	basename	yojimbo_summon_short_scene_start retrieves a character and initializes scene tasks.
+overlays/group11/09644_yojimbo_summon_short/screen_restore.c	high	basename	effect_teardown_screen_state restores color, map modulation, blur and offsets.
+overlays/group11/09644_yojimbo_summon_short/script_task.c	high	basename	yojimbo_summon_short_script_task binds the short summon cleanup.
+overlays/group11/09645_anima_summon_short/effect_init.c	high	basename	Loads a model and starts the camera and actor tasks.
+overlays/group11/09645_anima_summon_short/scene_cleanup.c	high	basename	Disposes the model and camera matrix and restores screen settings.
+overlays/group11/09645_anima_summon_short/scene_start.c	high	kept	unused_anima_summon_scene_start only prepares and queues an Ego task.
+overlays/group11/09645_anima_summon_short/scene_state.h	medium	kept	Anima and caster handles, task tags and camera state.
+overlays/group11/09645_anima_summon_short/scene_task.c	high	basename	unused_anima_summon_scene_task uses local helpers including vec_add_init.
+overlays/group11/09645_anima_summon_short/scene_tasks.h	high	basename	Defines camera and scene task types.
+overlays/group11/09646_magus_sisters_summon_short/effect_init.c	high	basename	Prepares battle targets and task pools for the short summon.
+overlays/group11/09646_magus_sisters_summon_short/scene.c	high	kept	Loads the sisters, starts scene tasks and frees the camera.
+overlays/group11/09646_magus_sisters_summon_short/scene_resources.h	high	basename	Sound archive, effect ID and effect data.
+overlays/group11/09647_energy_ray_short/effect_init.c	high	basename	Initializes the character transforms and particle, texture and sound resources.
+overlays/group11/09647_energy_ray_short/scene_init.c	high	basename	energy_ray_short_scene_start queues a task and initializes the look angle and actor.
+overlays/group11/09647_energy_ray_short/scene_state.h	high	kept	Pose, pre-camera task, target center and control state.
+overlays/group11/09647_energy_ray_short/scene_task.c	high	basename	energy_ray_short_scene_task drives the scene as a scheduled task.
+overlays/group11/09647_energy_ray_short/scene_update.c	high	basename	Runs the task queue and checks for completion.
+overlays/group11/09649_hellfire_short/camera_update.c	high	kept	The short Hellfire callback wraps effect_camera_update_all.
+overlays/group11/09649_hellfire_short/effect_init.c	high	basename	Instantiates hellfire_effect_init from the shared implementation.
+overlays/group11/09649_hellfire_short/packet_state.h	high	kept	PPP and shape packet references with actor helpers.
+overlays/group11/09649_hellfire_short/particle_draw_init.c	high	basename	hellfire_draw_state_init calls InitParticleDraw.
+overlays/group11/09649_hellfire_short/scene_init.c	high	basename	hellfire_scene_start configures P8 particles and enqueues scene tasks.
+overlays/group11/09649_hellfire_short/script_task.c	high	basename	hellfire_script_task advances the scene script.
+overlays/group11/09649_hellfire_short/slab_particle_emission.c	high	basename	hellfire_slab_phase1_update is the model particle emitter for the short variant.
+overlays/group11/09650_diamond_dust_short/effect_init.c	high	basename	Prepares task and list pools alongside the OEF2 data.
+overlays/group11/09650_diamond_dust_short/focus_init.c	high	basename	Computes actor transform, target focus and shard task state.
+overlays/group11/09650_diamond_dust_short/scene_init.c	high	basename	diamond_dust_short_scene_start initializes state and the animated particle pool.
+overlays/group11/09650_diamond_dust_short/script.c	high	kept	Includes both diamond_dust_script_task and diamond_dust_particle_task.
+overlays/group11/09651_mega_flare_short/opus_bank_boot.c	high	basename	Defines opus_ovl_boot_with_bank for short Mega Flare.
+overlays/group11/09651_mega_flare_short/opus_runtime.c	high	basename	Macro bindings for the short Mega Flare Opus interpreter.
+overlays/group11/09652_oblivion_short/opus_runtime.c	high	basename	Macro bindings for the short Oblivion Opus interpreter.
+overlays/group11/09653_thors_hammer_short/scene_task.c	high	basename	thors_hammer_short_scene_task drives the scene as a scheduled task.
+overlays/group11/09653_thors_hammer_short/task_api.h	medium	kept	EgoTask_init and task tag insertion.
+overlays/group11/09654_zanmato_short/mesh_lighting.c	high	basename	mesh_light_project_bounds uses the light direction and color matrices.
+overlays/group11/09654_zanmato_short/scene_init.c	high	basename	Instantiates zanmato_short_scene_start from the Zanmato template.
+overlays/group11/09655_delta_attack_short/scene.c	high	kept	Includes formation update and delta_attack_formation_alt_draw.
+overlays/group11/09656_hellfire_underwater/camera_update.c	high	kept	The underwater camera callback wraps effect_camera_update_all.
+overlays/group11/09656_hellfire_underwater/effect_init.c	high	basename	Sets up target references and resources for underwater Hellfire.
+overlays/group11/09656_hellfire_underwater/particle_draw_init.c	high	basename	The underwater hellfire_draw_state_init calls InitParticleDraw.
+overlays/group11/09656_hellfire_underwater/scene_init.c	high	basename	Instantiates the animated particle and script scene launcher for underwater Hellfire.
+overlays/group11/09656_hellfire_underwater/script_task.c	high	basename	dark_hellfire_script_task advances the scene script.
+overlays/group11/09656_hellfire_underwater/slab_particle_emission.c	high	basename	The underwater emitter binds hellfire_slab_emitter_throw_step.
+overlays/group11/09657_thors_hammer_underwater/scene_task.c	high	basename	thors_hammer_uw_scene_task drives the scene as a scheduled task.
+overlays/group11/09657_thors_hammer_underwater/target_group_nodes.h	high	basename	Includes g_target_group_pos and pre-camera root.
+overlays/group11/09661_death_particles/timed_effect_callbacks.c	high	basename	Implements readiness polling and the timed ATEL update.
+overlays/group11/09661_death_particles/timed_ring_vectors.c	medium	basename	Includes vector math and the timed ring implementation.
+overlays/group11/09662/character_api.h	medium	kept	Grounded character attachment and particle setup.
+overlays/group11/09662/hit_sequence.h	medium	basename	MultiHitScene tracks shares and burst slots.
+overlays/group11/09663_snow_flurry_underwater/scene_init.c	high	basename	snow_flurry_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09682_zanarkand_shatter/scene.c	high	kept	Contains znkd_shatter_scene_init and znkd_shatter_script_task.
+overlays/group11/09685_ball_trail_windows/effect_init.c	high	basename	Loads OEF2 resources and initializes particle data.
+overlays/group11/09685_ball_trail_windows/scene.c	high	directory	The unit combines jecht_shot_effect_update and readiness polling.
+overlays/group11/09685_ball_trail_windows/window_timeline.h	high	basename	Window state and the two event timelines.
+overlays/group11/09689_seymour_omnis_death/scene_state.h	high	directory	Task API, transform, scene root and particle declarations.
+overlays/group11/09689_seymour_omnis_death/scene_task.c	high	basename	ego_death_scene_task uses local helpers including ego_flash_init.
+overlays/group11/09689_seymour_omnis_death/subpart_task.c	high	basename	ego_death_subpart_task animates a subpart and fades its sprite batch.
+overlays/group11/09693_power_wave/scene_state.h	high	kept	Packet, matrix, task and particle globals.
+overlays/group11/09693_power_wave/scene_task.c	high	basename	power_wave_parented_scene_task drives the scene as a scheduled task.
+overlays/group11/09705/light.c	high	kept	celestial_mirror_light_update and close handle the light particle paired with light_init.
+overlays/group11/09705/scene.c	high	kept	Celestial Mirror initialization, readiness polling and scene updating share this unit.
+overlays/group11/09705/timed_ring_vectors.c	medium	basename	timed_effect_helpers includes vector math and the ring.
+overlays/group11/09705/weapon_display.h	high	basename	Includes the effect frame and weapon number text.
+overlays/group11/09706_title_logo_international/effect_init.c	high	basename	Initializes title particle resources and the timed ring.
+overlays/group11/09706_title_logo_international/timed_scene_update.c	high	basename	title_update processes ATEL effect flags.
+overlays/group11/09706_title_logo_international/vector_math.c	high	basename	Uses vector_helpers_gcc296 with matrix and vector routines.
+overlays/group11/09708_tidus_yuna_dive/effect_init.c	high	basename	Sets up particle storage, actor references and the timed ring.
+overlays/group11/09708_tidus_yuna_dive/leg_particles.c	high	basename	macalania_spring1_leg_update tracks two bones and constrains Y to the water surface.
+overlays/group11/09708_tidus_yuna_dive/packet_state.h	high	directory	Scene actor, particle packet, timeline and surface transform inputs.
+overlays/group11/09708_tidus_yuna_dive/timed_ring_vectors.c	medium	basename	timed_effect_helpers includes vector math and the ring.
+overlays/group11/09708_tidus_yuna_dive/timed_scene_update.c	high	basename	macalania_spring1_effect_update processes ATEL effect flags.
+overlays/group11/09709_tidus_yuna_swim/scene.c	high	directory	The second spring sequence handles initialization and timed updates.
+overlays/group11/09709_tidus_yuna_swim/scene_state.h	high	directory	Tidus pointer and effect frame for the scene.
+overlays/group11/09709_tidus_yuna_swim/timed_ring_vectors.c	medium	basename	timed_effect_helpers includes vector math and the ring.
+overlays/group11/09710_tidus_yuna_float/effect_init.c	high	basename	Sets up particle storage, actor references and the timed ring.
+overlays/group11/09710_tidus_yuna_float/timed_scene_update.c	high	basename	macalania_spring3_effect_update processes ATEL effect flags.
+overlays/group11/09711_delta_attack_variant/formation_draw.c	medium	basename	DELTA_ATTACK_DRAW binds delta_attack_formation_draw.
+overlays/group11/09711_delta_attack_variant/scene.c	high	kept	Includes formation update and delta_attack_formation_draw.
+overlays/group11/09712_delta_attack_variant_short/formation_draw.c	medium	basename	DELTA_ATTACK_SHORT selects the short formation draw.
+overlays/group11/09712_delta_attack_variant_short/scene.c	high	kept	Includes formation update and delta_attack_formation_alt_draw.
+overlays/group11/09713_spirit_flash/effect_init.c	high	basename	Binds OEF2 and particle resources.
+overlays/group11/09713_spirit_flash/tail_particles.h	high	basename	Tail shape, pool and packet declarations.
+overlays/group11/09713_spirit_flash/timed_scene_update.c	high	basename	yu_yevon_effect_update processes ATEL effect flags.
+overlays/group11/09716_ammes_death/model_capture_and_cleanup.c	high	basename	Builds the boss MDC and restores texture and normal state on cleanup.
+overlays/group11/09716_ammes_death/scene_init.c	high	kept	boss_hsv_death_scene_init uses field targets and queues scene tasks.
+overlays/group11/09716_ammes_death/script.c	high	kept	Contains boss_hsv_death_script_task and boss_hsv_death_particles_task.
+overlays/group11/09716_ammes_death/shell_fade.h	high	basename	BossHsvDeathWork controls the shell and HSV fade.
+overlays/group11/09716_ammes_death/task_api.h	high	kept	The header exposes effect_task_free with the current effect ID.
+overlays/group11/09717_zanarkand_tanker/effect_init.c	high	basename	Configures task pools, VRAM, textures and sound.
+overlays/group11/09717_zanarkand_tanker/scene.c	high	kept	Contains tanker_explosion_start and tanker_explosion_script_update_task.
+overlays/group11/09717_zanarkand_tanker/scene_resources.h	high	basename	Effect ID and OEF2 archive declaration.
+overlays/group11/09719_snow_flurry/scene_init.c	high	basename	snow_flurry_scene_init prepares scene resources and tasks.
+overlays/group11/09724_ice_gem/scene_init.c	high	kept	icefall_scene_init initializes scene particles and queues tasks.
+overlays/group11/09724_ice_gem/scene_task.c	high	basename	icefall_main_task uses local helpers including add_angle.
+overlays/group11/09725_ice_gem_underwater/scene_init.c	high	basename	icefall_uw_scene_init prepares scene resources and tasks.
+overlays/group11/09726_lightning_gem/character_api.h	medium	kept	Flying-character check and particle constructors.
+overlays/group11/09730_farplane_wind/aura_cleanup.c	high	kept	particle_free_pobject_done calls _pppAllFreePObject for the aura.
+overlays/group11/09730_farplane_wind/character_update.c	high	basename	farplane_wind_chr_update sets the actor matrix and updates its motion.
+overlays/group11/09730_farplane_wind/effect_init.c	high	basename	Reaper setup prepares effect particles and selects targets.
+overlays/group11/09730_farplane_wind/point_light.c	high	basename	reaper_plight_update defines the point light, and effect_plight_dispose_done frees it.
+overlays/group11/09730_farplane_wind/reaper_particles.h	high	basename	Reaper alpha and particle heap references.
+overlays/group11/09730_farplane_wind/scene_update.c	high	basename	Instantiates the motion readiness check and main update.
+overlays/group11/09730_farplane_wind/targets_update.c	high	basename	Instantiates reaper_targets_update with the hit counters.
+overlays/group11/09730_farplane_wind/vector_math.c	high	basename	Includes the compiler-specific matrix and vector operations.
+overlays/group11/09732_zanarkand_overpass_debris/scene.c	high	kept	Contains overpass_expl1_scene_init and overpass_expl1_script_task.
+overlays/group11/09733_zanarkand_overpass_flash/scene.c	high	kept	Contains overpass_expl2_scene_init and overpass_expl2_script_task.
+overlays/group11/09734_candle_of_life/debug_packets.h	medium	kept	Pairs two debug line packet pointers with a scratchpad DMA call.
+overlays/group11/09734_candle_of_life/effect_init.c	high	basename	candle_effect_setup sets OEF2, cues textures and resets the timing ring.
+overlays/group11/09734_candle_of_life/point_light_cleanup.c	high	basename	effect_plight_dispose_done resets normal calculation and disposes a point light.
+overlays/group11/09744_extract_power/scene.c	high	kept	Contains extract_power_init and extract_power_update.
+overlays/group11/09745_extract_mana/scene.c	high	kept	Contains extract_mana_init and extract_effect_update.
+overlays/group11/09746_extract_speed/scene.c	high	kept	Contains extract_speed_init and extract_effect_update.
+overlays/group11/09747_extract_ability/scene.c	high	kept	Contains extract_ability_init and extract_effect_update.
+overlays/group11/09748_immolation/scene.c	high	kept	Immolation combines actor setup, frame updates, flash and particle operations.
+overlays/group11/09749_obliteration/scene.c	high	kept	Defines obliteration_init, obliteration_update and obliteration_draw.
+overlays/group11/09750_judgment_day/opus_bank_boot.c	high	basename	Uses the bank variant of the Opus script launch template.
+overlays/group11/09750_judgment_day/opus_runtime.c	high	basename	The V6_RT0 macros declare the Opus runtime functions.
+overlays/group11/09751_separation/scene.c	high	kept	Separation combines initialization, frame updates and slot management.
+overlays/group11/09752_penance_death/scene.c	high	kept	Penance death combines initialization, frame updates and screen flashes.
+overlays/group11/09754/opus_init.c	high	basename	Initializes the slots without clearing VRAM.
+overlays/group11/09754/opus_runtime.c	high	basename	Binds the separate no-VRAM-clear constructor.
+overlays/group11/jp_060/effect_init.c	high	basename	Initializes battle targets, control roots, resource data and PPP environment.
+overlays/group11/jp_060/scene_update.c	high	basename	ego_effect_tick visits the transform and control roots and checks completion.
+overlays/group11/jp_060/target_particles.c	high	basename	ego_group_effect_task cycles through the target characters.
+overlays/shared/battle/aeon_attack_scene_globals.h	high	directory	Declares g_caster_ground_y, g_target_model_kind and g_root_pos.
+overlays/shared/battle/attack/camisade_burst_cleanup.inc.c	medium	directory	No current include. The leap and landing burst tasks call EgoListItm_unlink when the completion flag is set.
+overlays/shared/battle/attack/hundred_thorns_scene_init.c	high	basename	Defines hundred_thorns_scene_init.
+overlays/shared/battle/battle_effect_resource_init.inc.c	high	directory	Initializes task and list pools and cues sound from g_effect_oef2_data and g_se_oef2_data.
+overlays/shared/battle/cast_motion_wait.c	high	basename	effect_wait_ready_and_start_cast_motion switches the overlay to its camera and update tasks.
+overlays/shared/battle/damage/airborne_hit.c	high	directory	ego_multi_hit_strike_damage_task_025s handles a flying target with one particle.
+overlays/shared/battle/damage/elemental_hit_director.c	high	basename	ego_multi_hit_director_task dispatches ego_multi_hit_strike_start.
+overlays/shared/battle/damage/extract_hit_update.inc.c	medium	directory	No current include. Waits for the motion signal, calls MsSetDamage and applies the target HSV flash.
+overlays/shared/battle/damage/extract_target_hsv_fade.inc.c	medium	directory	No current include. Interpolates the two HSV offsets for op_chara_hsv over a frame interval.
+overlays/shared/battle/damage/fury_hit_start.inc.c	high	basename	Starts ego_multi_hit_strike_damage_task and selects the Fury particle based on flight.
+overlays/shared/battle/damage/heat_blaster_hit_director.c	high	basename	heat_blaster_scene_task directs repeated hits via heat_blaster_burst_start.
+overlays/shared/battle/damage/multi_hit.h	medium	directory	MultiHitStrike combines a particle, transform, target and sound in one slot.
+overlays/shared/battle/damage/multi_hit_director_state.h	medium	directory	The weights, timer and hit slot array match a multi-hit director.
+overlays/shared/battle/damage/waterfall_damage_half_second.c	high	basename	Defines ego_multi_hit_strike_damage_task_05s.
+overlays/shared/battle/effect_api.h	high	directory	Declares effect_task_alloc, effect_task_enqueue and the effect runtime entry points.
+overlays/shared/battle/item/distiller_scene_init.c	high	basename	Defines item_distiller_scene_init.
+overlays/shared/battle/item/eccentrick_scene_task.c	high	basename	Defines eccentrick_scene_task.
+overlays/shared/battle/no_target_effect_init.c	high	basename	Defines effect_ovl_init_no_targets.
+overlays/shared/battle/overdrive/blitz_ace_partner_facing.inc.c	medium	directory	No current include. Moves target two with effect_target_set_pos and sets the partner facing via Ch_SetDirF.
+overlays/shared/battle/overdrive/limit_draw.c	high	directory	Instantiates effect_limit_overlay_draw.
+overlays/shared/battle/overdrive/limit_fade_globals.h	high	basename	Declares g_effect_id, g_limit_fade_timer.
+overlays/shared/battle/overdrive/overdrive_gs_globals.h	high	basename	Declares Chr, g_GsEnvInitPacket.
+overlays/shared/battle/overdrive/particle_fade_out.c	high	basename	Defines particle_fade_out_60f_tick.
+overlays/shared/battle/overdrive/reels_scene_work.h	high	directory	Declares ReelsScene.
+overlays/shared/battle/overdrive/shot_scene_resources.h	high	basename	Declares Chr, MdcHdr.
+overlays/shared/battle/overlay_init.c	high	basename	Defines effect_ovl_init.
+overlays/shared/battle/overlay_init_with_setup.c	high	basename	Defines effect_ovl_init_with_setup.
+overlays/shared/camera/camera_manager.c	high	directory	Defines effect_camera_init, effect_camera_free, effect_camera_update_all.
+overlays/shared/camera/camera_tasks.c	high	directory	Defines effect_run_camera_tasks.
+overlays/shared/camera/camera_track_table.c	high	basename	Defines effect_camera_track_set_table, effect_camera_track_set_table_eased.
+overlays/shared/camera/effect_camera.h	medium	directory	EffectCamera combines motion tracks, ramps and shake state.
+overlays/shared/camera/effect_camera_update.c	high	basename	Defines effect_camera_update.
+overlays/shared/camera/scene_camera_copy.inc	medium	directory	MMI_COPY_LQ_A3 and MMI_COPY_SQ_A3 transfer eye and reference.
+overlays/shared/character/bone_attachment.c	high	directory	Defines boss_attach_bone153_cb.
+overlays/shared/character/bone_matrix.c	high	directory	Defines effect_target_get_bone_mtx.
+overlays/shared/character/bone_sprite_spawn.inc.c	medium	directory	No current include. Samples character bones with Ch_GetNbElem and Ch_ElemGetPos to place sprites.
+overlays/shared/character/character_path.h	medium	directory	P8CharacterPath combines five control points with step and arrival callbacks.
+overlays/shared/debug/bone_matrix_debug.inc.c	high	basename	Provides matrix normalization, bone transforms and the debug output stubs.
+overlays/shared/debug/death_vector_debug.c	high	directory	Defines effect_debug_screen_locate, chr_get_elem_mtx_normalized.
+overlays/shared/draw/blur/anima_projected_blur_init.c	high	basename	Defines EgdBlur2_init.
+overlays/shared/draw/dissolve/reaper_aura_init.inc.c	medium	directory	No current include. Starts part two, adds g_aura_offset_y and sets the particle scale.
+overlays/shared/draw/mesh/ground_mesh_effect_init.inc.c	medium	directory	No current include. Reserves ground model space before g_packet_buf_start and initializes the particle heap.
+overlays/shared/draw/mesh/shards_init.inc.c	medium	basename	P4_SHARD_INIT_FUNC reads the source triangles and fills the shard array.
+overlays/shared/draw/packet/debug_gif_packet.h	medium	directory	DbgPkt begins with the dma quadword.
+overlays/shared/draw/screen/earthquake_gs_restore.c	high	basename	Defines earthquake_restore_gs_env.
+overlays/shared/draw/screen/framebuffer_capture.c	high	basename	Defines effect_framebuffer_capture.
+overlays/shared/draw/sprite_batch.h	medium	directory	SpriteBatch keeps position, velocity, angle and frame state for 96 sprites.
+overlays/shared/ego/anima_dismissal_state.h	high	basename	Declares DismissAnimaState.
+overlays/shared/ego/boss_fire_init.c	high	basename	Defines boss_fire_init.
+overlays/shared/ego/camera/dual_camera_sources.c	high	basename	Defines EgoCam_set_eye_src, EgoCam_set_target_src.
+overlays/shared/ego/camera/matrix_visit.c	high	basename	Defines call_update, update_base, EgoCamMat_visit.
+overlays/shared/ego/camera/shake_start.inc.c	medium	basename	No current include. Initializes the axis ranges, frame timer and detach flag of EgoShake_start.
+overlays/shared/ego/character/ego_character_alpha_fade.inc.c	medium	directory	EgoChrOvr_start_alpha_fade sets the initial level and reciprocal duration.
+overlays/shared/ego/character/target_group_message.inc.c	medium	basename	No current include. Packs the group selector, context and flags for EgoTgts_init.
+overlays/shared/ego/draw/omd_visit.c	high	basename	Defines EgoOmd_visit.
+overlays/shared/ego/effect_tick.c	high	basename	Defines ego_effect_wait_ready, ego_effect_tick.
+overlays/shared/ego/ego_message_buffers.h	medium	directory	P6_SECOND places a second message four pointer slots in.
+overlays/shared/ego/fire_heap_resources.h	high	basename	Declares HeapMgr, Oef2Hdr.
+overlays/shared/ego/group_scene_start.c	high	basename	Defines ego_group_effect_start.
+overlays/shared/ego/heap_1m_init.c	high	basename	Defines ego_effect_init_cfg3_1m.
+overlays/shared/ego/ixion_visit.h	high	basename	IxionVisit holds the node, completion flag and traversal mark.
+overlays/shared/ego/math/angle_conversion.c	high	directory	Defines ego_dir_rad_to_yaw, ego_rad_to_angle16.
+overlays/shared/ego/math/integer_vector_add_visit.c	high	basename	Defines EgoAddIVec_visit.
+overlays/shared/ego/math/matrix_message.inc.c	medium	basename	No current include. Packs six arguments including position, rotation and scale for EgoStdMat_init.
+overlays/shared/ego/math/matrix_register_init.inc.c	medium	basename	No current include. Passes the first EgoStdMat_init message word through a0 before filling the remaining fields.
+overlays/shared/ego/math/matrix_stack_init.inc.c	medium	basename	No current include. Forms the six-word EgoStdMat_init stack message address in a0 before filling it.
+overlays/shared/ego/math/vector_add_visit.c	high	basename	Defines EgoAddVec_visit.
+overlays/shared/ego/math/vector_init_with_store.inc.c	medium	basename	No current include. Stores the supplied value immediately before dispatching the two-word EgoVec_init message.
+overlays/shared/ego/math/vector_sum.c	high	basename	Defines ego_vec3_add.
+overlays/shared/ego/node/child_node_init.inc.c	medium	basename	No current include. Sets the class and parent, initializes the list and links the child at the parent tail.
+overlays/shared/ego/node/node_attach.c	high	basename	Defines EgoNode_attach.
+overlays/shared/ego/node/object_detach_thunk.c	high	basename	In this scene ego_forward_target is ego_obj_detach, which calls EgoNode_detach.
+overlays/shared/ego/node/table_view_init.c	high	basename	Defines EgoTbl_init.
+overlays/shared/ego/object_init.c	high	basename	Defines ego_obj_init.
+overlays/shared/ego/packet_globals.h	high	basename	Declares g_effect_id, g_packet_buf_start.
+overlays/shared/ego/particle/arc_path_init.c	high	basename	Defines particle_clear_path, EgoThCst_init.
+overlays/shared/ego/particle/arc_point_add.c	high	basename	Defines add_bp, EgoThCst_add_bp.
+overlays/shared/ego/particle/particle_node_message.inc.c	medium	basename	No current include. Packs the parent, transform, resources and particle index for EgoNdPart_init.
+overlays/shared/ego/scene_tick.c	high	basename	Defines ego_effect_tick.
+overlays/shared/ego/stream_2m_init.c	high	basename	Defines ego_effect_init_with_stream_2m.
+overlays/shared/ego/table_node_init.c	high	basename	Defines EgoTbl_init.
+overlays/shared/ego/task_and_control_init.h	high	basename	Initializes Ego task tags, list entries and control nodes.
+overlays/shared/light/light_manager_init.c	high	basename	Defines effect_light_mgr_init.
+overlays/shared/light/light_stubs.c	medium	directory	Both bodies are empty. One takes a lightPos vector and radius.
+overlays/shared/math/angle_interpolation.c	high	directory	Defines angle_unwrap_signed, angle_unwrap_near, angle_table_sample_smooth.
+overlays/shared/math/normalize_vector.inc.c	medium	directory	No current include. Normalizes nonzero XYZ inputs and returns the original length.
+overlays/shared/math/quadword_copy.inc.c	medium	basename	No current include. Copies one vector with MMI_COPY_VEC_A3.
+overlays/shared/math/vector_and_view_matrix.inc.c	high	basename	Provides axis copying, random unit vectors, scale and look matrices.
+overlays/shared/particle/anchor_sync.c	high	directory	Defines effect_anchor_sync_pobj_pos.
+overlays/shared/particle/animated/animated_particle.h	high	directory	InitParticleAnimation and ApplyParticleForces update the animated particles.
+overlays/shared/particle/animated/animated_particle_alloc.c	high	basename	Defines animated_particle_pool_alloc.
+overlays/shared/particle/animated/animated_particle_count.c	high	basename	Defines animated_particle_pool_get_active_count.
+overlays/shared/particle/animated/animated_particle_pool.c	high	directory	Defines anim_particle_pool_init, anim_particle_pool_alloc and anim_particle_pool_draw.
+overlays/shared/particle/animated/animated_particle_pool.inc.c	high	directory	Provides the pool operations behind ANIM_PART_POOL_FN_INIT and ANIM_PART_POOL_FN_ALLOC.
+overlays/shared/particle/animated/animated_particle_pool_forces.inc.c	medium	directory	No current include. Sets gravity, drag and the optional transform matrix in AnimatedParticlePool.
+overlays/shared/particle/animated/animated_particle_pool_update.inc.c	medium	directory	No current include. Resets finished particles or applies ApplyParticleForces to active items.
+overlays/shared/particle/animated/animated_particle_slot.h	high	directory	Defines AnimatedParticleSlot for per-particle animation state.
+overlays/shared/particle/beam/energy_ray_hit_sequence.inc.c	medium	directory	MsSetDamage follows the fifth hit in the loop of ten.
+overlays/shared/particle/model_particle_scene.h	medium	directory	Combines particle model bounds, beam state and impact shake and burst helpers.
+overlays/shared/particle/particle_resource_bindings.h	high	basename	BindParticleResources switches configuration while preserving allocation lists.
+overlays/shared/particle/particle_scene_resource.h	medium	directory	ParticleScene410 exposes the OEF2 pointer.
+overlays/shared/particle/particle_shake.h	medium	directory	ParticleShake combines per-channel controls with an alternating frame sign.
+overlays/shared/particle/particle_slot_init.h	medium	basename	INIT_PARTICLE_SLOT binds particle resources and finds a slot.
+overlays/shared/particle/particle_step_world.h	medium	basename	run_part_at_world composes world-view and screen matrices before _pppRunPart.
+overlays/shared/particle/path/particle_tracker_update.h	high	basename	Provides UpdateParticleTracker for the path sampling nodes.
+overlays/shared/particle/simple_particle_pool_alloc.inc.c	medium	directory	No current include. Searches from g_simple_particle_next_index for a free OvlPoolPart.
+overlays/shared/particle/simple_particle_pool_setup.inc.c	medium	directory	No current include. Clears every OvlPoolPart, resets g_active_particle_count and queues the update task.
+overlays/shared/particle/trail/animated_trail_draw.c	high	basename	Defines animated_trail_draw.
+overlays/shared/script/effect_script.h	high	directory	Defines the EffectScript interpreter state and EffectScriptWord.
+overlays/shared/script/opus/arcs_shatter_command.c	high	directory	Defines opus_cmd_arcs_and_shatter.
+overlays/shared/script/opus/band_spawn_command.c	high	directory	Defines opus_cmd_md_band_spawn.
+overlays/shared/script/opus/bound_particle_command.c	high	directory	Defines opus_cmd_bound_part.
+overlays/shared/script/opus/camera_matrix_copy.c	high	basename	opus_ovl_run_after copies the camera and screen matrices before opu_main_host.
+overlays/shared/target/attached_effects.c	high	directory	Defines effect_target_set_move_flag, effect_target_bindeff_on, effect_target_bindeff_off and effect_target_set_visible_appear.
+overlays/shared/target/target_spread.h	medium	directory	targetSpread expands the range using rcAngleDiff.
+overlays/shared/task/callback/boss_release_callbacks.c	high	directory	Defines effect_release_stub, effect_callback08_stub.
+overlays/shared/task/callback/callback08_stub.c	high	basename	The callback08 entry of BattleEffectOverlay points to this zero-returning stub.
+overlays/shared/task/callback/callback_stubs.c	medium	directory	Nine unnamed callbacks with empty bodies or a constant zero result.
+overlays/shared/task/callback/debris_optional_callbacks.c	high	directory	Defines effect_callback3c_stub, effect_optional_callbacks_stub.
+overlays/shared/task/callback/debris_release_callbacks.c	high	directory	Defines effect_release_stub, effect_callback08_stub.
+overlays/shared/task/callback/effect_release_stub.c	high	directory	PAL effect table uses effect_stub_return_1 in the release slot.
+overlays/shared/task/callback/empty_hooks.c	medium	directory	Two unnamed void functions take no arguments and immediately return.
+overlays/shared/task/callback/reaper_close_stub.c	high	basename	The timed callback record pairs the success stub with death_chr_init and death_chr_update.
+overlays/shared/task/effect_list_pool.c	high	directory	Defines effect_list_pool_init, effect_list_pool_free_count, effect_list_init and effect_list_find.
+overlays/shared/task/fixed_list_pool.c	high	basename	Defines effect_list_pool_init, effect_list_pool_free_count, effect_list_init and effect_list_find.
+overlays/shared/task/scene_transform.h	medium	directory	SceneTransformInit combines parent, component, position, rotation and scale.
+overlays/shared/task/timed/motion_heap_globals.h	high	basename	Declares g_PppCurrentHeapMgr, g_motion_ready.
+overlays/shared/task/timed/pyrefly_timed_ring.c	medium	directory	Combines six empty functions with timed_effect_ring_update.
+overlays/shared/task/timed/quiet_ring_and_axis.c	medium	directory	Combines mtx_copy_z_axis with timed_effect_ring_init_quiet.
+overlays/shared/task/timed/ring_debug_callbacks.inc.c	medium	basename	Combines vector debugging helpers with the timed ring's debug callbacks.
+overlays/shared/task/timed/timed_ring_and_matrix.c	medium	directory	Combines mtx_normalize_3x3, debug stubs and timed_effect_ring_update.
+overlays/shared/task/timed/timed_ring_end_checked.inc.c	medium	directory	No current include. Dispatches enabled on_end callbacks and reports a nonzero remaining active count.
+overlays/shared/task/timed/timed_ring_end_logged.inc.c	medium	directory	No current include. Logs before visiting enabled slots and reports a nonzero remaining active count.
+overlays/shared/task/timed/timed_ring_end_quiet.inc.c	medium	directory	No current include. Ends enabled TtRing slots and decrements the active count without logging.
+overlays/shared/task/timed/timed_ring_init_checked.inc.c	medium	directory	No current include. Checks the 32-entry limit, clears TtRing and enables each slot.
+overlays/types/aerospark_light.h	medium	kept	LightObj carries the two four-component arrays.
+overlays/types/aerospark_vector.h	medium	kept	VecObj_09641 names the four vector components.
+overlays/types/animated_particle_slot.h	medium	kept	PoolSlot contains the active flag inside an animated slot.
+overlays/types/ball_shot_pose.h	medium	kept	Ctx2D40 ends after the shot position.
+overlays/types/bio_color_fade.h	medium	kept	OvlColorFade contains two RGB groups and fade times.
+overlays/types/blender_target_count.h	medium	kept	Info510 has the target count in its second word.
+overlays/types/blender_target_spin.h	medium	kept	Elem90 stores angle, position, speed and timer.
+overlays/types/blitz_ace_actor.h	medium	kept	SubObj carries the pose, matrix and callback data for ball tracking.
+overlays/types/blitz_ace_approach_pose.h	medium	kept	Sub260 contains rotation and position fields.
+overlays/types/blitz_ace_ball_work.h	medium	kept	Ball setup uses the pair of embedded actors and vector storage.
+overlays/types/blitz_ace_dash_work.h	medium	kept	Dash work contains the afterimage and approach pose.
+overlays/types/blur_node.h	medium	kept	Node stores blur hierarchy links, count and status bytes.
+overlays/types/blur_packet_params.h	medium	kept	BlurPktParams stores framebuffer, alpha, offset and zoom fields.
+overlays/types/blur_vec2.h	medium	kept	BlurVec2 stores x and y.
+overlays/types/bone_matrix_link.h	medium	kept	LinkObj appends handle and kind to the transform.
+overlays/types/bone_matrix_message.h	medium	kept	LinkMsg pairs the matrix node and parent with three input pointers.
+overlays/types/bone_position_message.h	medium	kept	BonePositionMessage carries a character, bone and output pointer.
+overlays/types/bone_sprite_entry.h	medium	kept	PartEnt matches the sprite slots emitted on random bones.
+overlays/types/boss_particle_attachment.h	medium	kept	Bone attachment fills the particle translation at fD0.
+overlays/types/breath_particle_scale.h	medium	kept	Breath scales the depth component using f68.
+overlays/types/breath_target_count.h	medium	kept	Cfg578 exposes the second word for the Breath target loop.
+overlays/types/bubble_particle.h	medium	kept	PtObj exposes active for bubble updates.
+overlays/types/bubble_pool.h	medium	kept	PtPool stores count and a pointer to PtObj.
+overlays/types/call_message.h	medium	kept	CallMsg exposes six arguments through overlapping storage.
+overlays/types/camera_eye_damping_args.h	medium	kept	Arg0D88 supplies a float to EgoCam_set_eye_damp.
+overlays/types/camera_flag_args.h	medium	kept	Arg1120 carries the shift and set flag action.
+overlays/types/camera_methods.h	medium	kept	Vtable update takes the camera visit record.
+overlays/types/camera_node.h	medium	kept	Camera node layout includes source vectors, linked children and tick.
+overlays/types/camera_roll_args.h	medium	kept	The camera roll argument val is signed.
+overlays/types/camera_source_args.h	medium	kept	Arg0CE8 overlays the source request with Obj0CE8.
+overlays/types/camera_sources.h	medium	kept	Obj0CE8 holds adjacent eye and target pointers.
+overlays/types/camera_target_damping_args.h	medium	kept	Arg0DA0 supplies a float to EgoCam_set_target_damp.
+overlays/types/camera_vector_node.h	medium	kept	Camera vector source has a method table and four-component value.
+overlays/types/camera_visit.h	medium	kept	Camera visit record stores dirty and tick bytes.
+overlays/types/camisade_burst_args.h	medium	basename	Args20 supplies eight operands for landing and impact bursts.
+overlays/types/camisade_task_args.h	medium	kept	TaskArg supplies the Camisade object via o.
+overlays/types/character_enable_args_draw.h	medium	basename	Call5C58 pairs a character and draw enable word.
+overlays/types/character_float_call.h	medium	kept	Call4F carries two pointers and two floats.
+overlays/types/character_handle.h	medium	kept	ChrMin pairs id and hnd.
+overlays/types/character_node_args.h	medium	kept	Args4B includes the integer and final byte after two pointers.
+overlays/types/character_node_draw.h	medium	basename	Obj4DB0 appends three pointers and flags to EgoNode.
+overlays/types/character_overlay_blend.h	medium	kept	Obj4908 matches the blend fields in the power character overlay.
+overlays/types/character_overlay_mdc.h	medium	kept	Overlay MDC state includes a character, transform and draw pointer.
+overlays/types/character_pair_call.h	medium	kept	Call2_09387 carries two operands in character motion wrappers.
+overlays/types/character_pointer_call.h	medium	kept	Call6 passes six pointer-width operands.
+overlays/types/collapse_character_args.h	medium	kept	Arg4_09418 stores a terminating byte after three pointer slots.
+overlays/types/collapse_transform_args.h	medium	kept	Arg6P carries six arguments in the water entry matrix setup.
+overlays/types/combo_slash_pose.h	medium	kept	Ctx21B0 retains rotation, position and the extra tail bytes.
+overlays/types/diamond_dust_pose.h	medium	kept	Sub720 exposes the two angles and position vector.
+overlays/types/diamond_dust_shatter_work.h	medium	kept	OvlState holds the shatter position and task reference.
+overlays/types/double_reaper_task.h	medium	kept	Ovl09317A starts the hit burst with state18 and two operands.
+overlays/types/drain_flight_work.h	medium	kept	Drain writes target, flight frames and launch delay in order.
+overlays/types/drain_task.h	medium	kept	Drain assigns the work pointer and group byte.
+overlays/types/effect_object_message.h	medium	kept	Msg1_09386 passes just one pointer.
+overlays/types/effect_pair_init.h	medium	basename	Msg2_09386 holds two input pointers for initialization.
+overlays/types/effect_target_count.h	medium	kept	OvlCount holds a second-word count.
+overlays/types/effect_transform_args.h	medium	kept	OvlArgs6 passes the six standard transform arguments.
+overlays/types/energy_ray_draw_slot.h	medium	kept	DrawNode5008 has the stride used for ten f1DA0 entries.
+overlays/types/energy_ray_matrix_slot.h	medium	kept	MtxNode5008 matches the matrix array stride used by Energy Ray.
+overlays/types/energy_ray_task.h	medium	kept	TaskCtx5008 passes the Energy Ray task and Obj5008.
+overlays/types/explosion_spawn.h	medium	kept	SpawnTbl starts with an explosion position.
+overlays/types/fade_message.h	medium	kept	FadeMsg binds the node with its parent, rate and end.
+overlays/types/fira_background_light.h	medium	kept	ObjC30 matches Fira light color and factors.
+overlays/types/fira_scene.h	medium	kept	Work9126 matches the two Fira transforms, position and scale groups.
+overlays/types/fira_task.h	medium	kept	Task9126 links the task to Work9126.
+overlays/types/fire_fury_target.h	medium	kept	Fire Fury reads burst target ID when dealing damage.
+overlays/types/fury_director.h	medium	kept	Ovl9664Ctx tracks probabilities and six strike slots.
+overlays/types/fury_targets.h	medium	kept	Ovl9664B10 stores eight target entries before count.
+overlays/types/ground_model_transform.h	medium	kept	Param2 carries six pointers into the ground transform.
+overlays/types/ground_model_visit.h	medium	kept	Param1 stores a visit pointer with packed status bytes.
+overlays/types/group_flags.h	medium	kept	FlagObj exposes the root group byte b1B.
+overlays/types/gs_environment_copy.h	medium	kept	Copy176 spans 22 unsigned longs.
+overlays/types/hellbiter_head_config.h	medium	kept	Cfg09393 contains the count, ID table and three head handles.
+overlays/types/knockback_target_count.h	medium	kept	Cnt2258 stores a count for the knockback task.
+overlays/types/launch_matrix_order.h	medium	kept	The Heave launch code writes the matrix order byte.
+overlays/types/life_particle_scale.h	medium	kept	Life doubles the particle scale Y field at f64.
+overlays/types/light_channels.h	medium	kept	Light9524 pairs three directions with four colors.
+overlays/types/light_fade.h	medium	kept	Fade holds both colors and target ambient.
+overlays/types/light_fade_slot.h	medium	kept	LightSlot9524 stores start, end, current, timer and duration.
+overlays/types/line_trail_entry.h	medium	kept	RingEnt pairs line endpoints with texture and timing.
+overlays/types/linked_target_args_init.h	medium	basename	Arg1CE0 stores linked node and parent before its extra inputs.
+overlays/types/list_item_args.h	medium	kept	EgoListItmArg exposes a single link.
+overlays/types/look_angle_args_init.h	medium	basename	ArgA000 stores the look angle object, parent and two inputs.
+overlays/types/look_angle_node.h	medium	kept	ObjA000 stores the look node inputs and control fields.
+overlays/types/magus_actor_pose.h	medium	kept	Sub130 places the position at the particle pose offset.
+overlays/types/mana_beam_hit_emitter.h	medium	kept	Mana Beam uses a target index and subtracts from framesLeft.
+overlays/types/map_texture_object.h	medium	kept	P2TexObj bundles TEX0 and mapping matrices.
+overlays/types/map_texture_params.h	medium	kept	P2Param contains scale, position and buffer inputs.
+overlays/types/mesh_header.h	medium	kept	ModelHdr stores submesh and vertex offsets with a count.
+overlays/types/mesh_vertex.h	medium	kept	Vtx3 uses three signed halfwords.
+overlays/types/meteor_vector_node.h	medium	kept	VectorNode_09621 includes the meteor value vector.
+overlays/types/mixed_args.h	medium	kept	Param has three views of an eight-element argument block.
+overlays/types/model_band_matrix.h	medium	kept	F3aMat is the four by four model matrix.
+overlays/types/model_band_work.h	medium	kept	F3aWork has the model band pointer and two final bytes.
+overlays/types/motion_matrix_scale_args.h	medium	kept	Arg4698 combines the target pointer, word and float scale.
+overlays/types/motion_task_context.h	medium	kept	Ovl09432Ctx stores the motion task pair.
+overlays/types/node_attach_message.h	medium	kept	AttachMsg pairs obj and grp.
+overlays/types/node_init.h	medium	kept	NodeInit links the object, parent and source.
+overlays/types/node_message_init.h	medium	basename	InitMsg contains an object pointer and signed argument.
+overlays/types/node_pair_args.h	medium	kept	Args2 contains two node pointers a and b.
+overlays/types/node_tick.h	medium	kept	NodeTick overlays the empty flag and child count used by the Ixion update.
+overlays/types/node_triple_args.h	medium	kept	Args3 contains three generic pointer inputs.
+overlays/types/node_update.h	medium	kept	Update_09150 pairs a node with its controller.
+overlays/types/node_update_methods.h	medium	basename	Methods reserves seven slots before the update function.
+overlays/types/node_visit_message.h	medium	kept	NodeFlagMsg places two status bytes after node.
+overlays/types/object_message.h	medium	kept	PtrMsg passes only obj.
+overlays/types/offset_message.h	medium	kept	OffsetMsg links the offset object and group to the source.
+overlays/types/offset_vector.h	medium	kept	OffsetObj exposes a three-component offset.
+overlays/types/overlay_alpha_fade_args.h	medium	basename	The 09629 placement at 0x01B04938 matches ChrOvrAlphaFade exactly.
+overlays/types/overlay_blend_args.h	medium	kept	Arg4908 pairs the destination with Src4908.
+overlays/types/overlay_blend_values.h	medium	kept	Src4908 holds two halfwords, a word and one byte for the blend setter.
+overlays/types/overlay_character_source.h	medium	kept	The overlay MDC code obtains the character through the source handle.
+overlays/types/overlay_enable_flags.h	medium	kept	Node5E20 exposes the overlay flags halfword.
+overlays/types/overlay_pair_call.h	medium	kept	Call2 packs p00 and p04.
+overlays/types/overlay_texture_args.h	medium	kept	Arg5D38 includes the texture mode and a word pair.
+overlays/types/overlay_texture_state.h	medium	kept	Obj5D38 exposes the texture words and flags.
+overlays/types/particle_entry_index.h	medium	kept	OvlArg exposes idx for the particle callback.
+overlays/types/particle_pool_item.h	medium	kept	OvlPoolItem has used and flags fields.
+overlays/types/petal_pose.h	medium	kept	EffObj ends with a quadword at vD0.
+overlays/types/pointer_byte_args.h	medium	kept	Args2B leaves a padding byte before b.
+overlays/types/pointer_bytes.h	medium	kept	AliasP5008 has a pointer and a four-byte view.
+overlays/types/pointer_group_command.h	medium	kept	Cmd6 has the six command pointer fields.
+overlays/types/pointer_pair_args.h	medium	kept	The only fields in Arg8 are p00 and p04.
+overlays/types/pointer_pair_command.h	medium	kept	Cmd2 contains the two command pointer slots.
+overlays/types/pointer_pair_message.h	medium	kept	Msg2 contains pointer fields p0 and p4.
+overlays/types/provoke_shade_params.h	medium	kept	Provoke sets shadeR, shadeG, shadeB and fade duration.
+overlays/types/pulse_args.h	medium	kept	PulseArgs lists endpoints for X, Y and gain.
+overlays/types/quadword_vector.h	medium	kept	QVec contains four floats or a quadword.
+overlays/types/ring_pop_args.h	medium	kept	EgoRing_pop receives the pointer and count in UnkFD40Arg.
+overlays/types/ring_segments.h	medium	kept	UnkFD40Inner matches the two byte offsets, stride and two lengths.
+overlays/types/rolling_thunder_target.h	medium	kept	Rolling Thunder uses its target ID to test flight.
+overlays/types/rotation_components.h	medium	kept	RotObj contains three signed rotation components.
+overlays/types/scan_blur_packet.h	medium	kept	Entry0630 matches the 320-byte stride of the scan taps.
+overlays/types/scene_root_flags.h	medium	kept	Streamed scene setup writes the b1B root byte.
+overlays/types/script_command.h	medium	kept	Cmd3 starts with a short opcode and three operands.
+overlays/types/seed_cannon_angles.h	medium	kept	Seed Cannon builds hitRot from the caster angles and adds a half turn.
+overlays/types/shade_task.h	medium	kept	Ovl09145Task exposes arg after the task header.
+overlays/types/shiva_prop_state.h	medium	kept	Shiva prop setup records two model handles and two slot IDs.
+overlays/types/simple_particle_slot.h	medium	kept	OvlPoolPart has active and a trailing short.
+overlays/types/sisters_animation_args.h	medium	kept	Msg3E30 has four animation setup arguments.
+overlays/types/six_pointer_message.h	medium	kept	Msg6 has one pointer for each of the six argument slots.
+overlays/types/slice_dice_afterimage.h	medium	kept	Slice and Dice passes the stored afterimage handle then resets it to minus one.
+overlays/types/slice_dice_target_count.h	medium	kept	List9435 contains the count used in the target visibility loop.
+overlays/types/sound_emitter_flags.h	medium	kept	Ultima sets g_scene_ses flags before ego_se_start.
+overlays/types/spark_task_slot.h	medium	kept	Each spark slot resets state18 in the shower task.
+overlays/types/splash_particle_pool.h	medium	kept	PPool has opaque Besaid splash pool storage.
+overlays/types/sprite_packet_word.h	medium	kept	SprQword has quadword, half and word access.
+overlays/types/submesh_header.h	medium	kept	SubHdr contains the mesh group type and count.
+overlays/types/tail_particle.h	medium	kept	PartItem has a particle position, velocity, lifetime and RGB channels.
+overlays/types/target_angle_id.h	medium	kept	Streamed scene setup assigns the angle node ID at b34.
+overlays/types/target_center_frame.h	medium	basename	CenterFrame stores position, accumulated sum and origin.
+overlays/types/target_position_id.h	medium	kept	Streamed scene setup assigns the position node ID at b30.
+overlays/types/target_scale_id.h	medium	kept	Streamed scene setup assigns the scale node ID at b40.
+overlays/types/target_shade_pulse.h	medium	kept	OvlFade has two RGB endpoints, timings and flags.
+overlays/types/task_message_start.h	medium	basename	Msg3 stores a task, callback and context.
+overlays/types/task_work_pair.h	medium	kept	OvlTask is a word and a pointer.
+overlays/types/texture_upload.h	medium	kept	P2Upload stores the texture format and destination rectangle.
+overlays/types/thundaga_background_light.h	medium	kept	ObjF80 matches Thundaga light color and factors.
+overlays/types/timed_scene_slot.h	medium	kept	TtTask matches Celestial Mirror timed ring storage.
+overlays/types/transform_node_message.h	medium	kept	NodeMsg carries position, rotation and scale objects.
+overlays/types/transform_node_order.h	medium	kept	NodeObj exposes the order byte used by g_caster_mat.
+overlays/types/transform_vector.h	medium	kept	VecObj stores a four-component transform input.
+overlays/types/vec2.h	medium	kept	Vec2F is a two-float vector.
+overlays/types/vec3.h	medium	kept	OvlVec3 contains three floats.
+overlays/types/vector_node.h	medium	kept	VectorNode_09150 exposes value after a padded node.
+overlays/types/volley_targets.h	medium	kept	Targets contains eight actor slots and a count.
+overlays/types/wakizashi_completion.h	medium	kept	Wakizashi sets scriptDone when both scripts and motion finish.
+overlays/types/water_character_args.h	medium	basename	Water and Watera construct g_target_ego_chr from this layout.
+overlays/types/water_effect_work.h	medium	kept	Water stores the position and scale for a single strike.
+overlays/types/yojimbo_camera_pose.h	medium	kept	Yojimbo camera setup uses Yuna's position and yaw.
+overlays/types/yojimbo_caster_pose.h	medium	kept	Yojimbo caster offset combines the stored pose and yaw.
+overlays/types/yojimbo_completion.h	medium	kept	Yojimbo end check waits for both particles and the finished flag.
+overlays/types/yojimbo_warp_state.h	medium	kept	Warp grid uses a phase and frame countdown.

@@ -1,0 +1,64 @@
+effect	container	new_folder	confidence	evidence	requested_bindings_at_return_offsets
+0	09044	09044	low	The callback ends almost immediately without a distinct confirmed subject.	-
+42	09086	09086	low	Actor requests 20 and 22, then a black screen and missing actor accesses. No confirmed aeon.	20@db2c,22@6e7c
+44	09088	09088	low	Both attempts trap at 0x1b02c54 after a header match. Sharing some Distiller textures is insufficient.	-
+45	09089	09089_yuna_tear_ripples	medium	Twice requests Yuna and Tidus and starts three parts with flag 0. PC_Yuna, s1_tear and s1_hamon identify the motifs. Missing field actors.	0@19bc,1@199c
+48	09092	09092	low	Green particles and OEF2 setup twice. The named Distillers have related textures but the command and attribute are unknown.	-
+197	09241	09241	low	Requests slot 20 and starts one particle. No named actor or clear visual subject.	20@3014
+205	09249	09249_descending_angel	high	Both PAL runs show a winged figure with a halo descending in a light shaft at +24 to +25 and +89 frames. rising_actor_spawn allocates model 12308.	-
+206	09250	09250_shield_break	medium	The overlay requests slot 21 and polls event flags in both runs. Its MC_monster2, s1_shield, s1_hit and s1_smoke messages identify the parts.	21@1814
+255	09299	09299_monster_blur	medium	Both runs request slot 23 and poll the timeline flags. MC_monster4 and s1_blur identify the subject and pass. Death is unconfirmed.	23@1054
+291	09335	09335_red_distortion_ring	medium	Two PAL runs show a red blur inside a wide refracting ring around +90 frames. Opus invokes particle updates at +0xd8c.	-
+292	09336	09336_electric_field	medium	With flag 0 held past frame 200, both probes enter _pppStartPart at return +0x848. The fixed part is named s1_elec. No cage verified.	-
+293	09337	09337_smoke_plume	medium	Both runs with flag 0 start the fixed s1_smoke particle at return +0x65c and update at +0x74c. No landing verified.	-
+297	09341	09341	low	Field slot 20 requested in both runs. No clear subject or death verified.	20@7004
+316	09360	09360_blue_spark_fade	medium	Both runs request slot 20 and show blue-white bursts near +90 frames. The spark callbacks fade and hide the target.	20@3cbc
+340	09384	09384_smoke_vortex	medium	Both runs show light streaks swirling through pale and purple smoke near +90 frames. The Opus scene repeatedly calls _pppRunPart.	-
+341	09385	09385_seymour_monster_particles	medium	Twice requests slots 7 and 20, matching Seymour and monster bindings. Particle updates at +0x820. No location established.	7@8a4,20@8b4
+353	09397	09397_flash_dissolve	medium	Both runs request slot 20 and show a large white-gold burst and screen flash at +90. dissolve_death_script_task controls the mesh fade.	20@59e4
+368	09412	09412_bubble_stream	high	With flag 0 both runs show rising bubbles from different camera angles at +67 to +69 frames. The log names s1_bubble. No boss identified.	-
+369	09413	09413	low	Requests slot 20 and ends quickly in both probes. No reliable visual identity.	20@3134
+381	09425	09425_paired_dissolve	medium	Both runs request slots 20 and 21 and start two particles. dual_fade_death_dissolve_cb fades both bound models. No named actors identified.	20@34a4,21@34a4
+383	09427	09427	low	One particle starts from +0x38e8 and repeats updates. No confirmed ice or location.	-
+388	09432	09432_drifting_sparks	medium	Both runs request actor 20 and show orange sparks and dust at +90. The actor task starts a spark shower and a drift sequence.	20@8f7c
+389	09433	09433_ring_appearance	medium	Both runs request actor 20 and show a darkened map with an expanding white ring and plumes by +90. No creature or location verified.	20@7fa4
+398	09442	09442	low	The multiactor sequence terminates in both probes. No distinctive target or command.	-
+476	09520	09520_caster_color_fade	medium	Both runs request slot 20 and start four parts. The scene darkens with an HSV shift around +90. No evidence that this is Sin.	20@3724
+483	09527	09527_joint_bursts	medium	Both probes request actor 20, start three parts and read joints from +0xc48. The three-stage scene has no verified location.	20@668
+484	09528	09528_lulu_light	medium	Both probes request slot 5 and joint 93. PC_Lulu and s1_light identify the actor and light. Holding flag 0 gives a pale flash after +205. The actor was absent.	5@d2c
+486	09530	09530_tidus_splash	medium	Both probes request slot 0 and run particles with flag 1. PC_Tidus, s1_bubble and s2_splash identify the actor and parts.	0@1328
+488	09532	09532_monster_wakes	medium	Both probes request all five slots 20 through 24 and start four particles. The s1_saha_bubble callbacks attach wakes and bubbles.	20@10a8,21@10a8,22@10a8,23@10a8,24@10a8
+497	09541	09541_seymour_flash	high	Both probes request slot 7, matching PC_Seymour. Flag 0 held past frame 185 produces a white starburst by +207 in both runs. No tower verified.	7@a9c
+498	09542	09542	low	Both runs poll flags. No clear visual result for the recoil and ripple or verified location.	-
+499	09543	09543_paired_joint_particles	medium	Two runs request slots 20 and 21 and start ten parts. Each group samples bone positions at +0x7fc. Actor models and dock unconfirmed.	20@648,21@648
+505	09549	09549_spinning_ball_bubbles	medium	The slot 20 lookup and two particle starts repeat. The log names s1_spinball, s2_ballup and s2_bubble. No specific match verified.	20@5c80
+507	09551	09551_motion_wait	medium	Both probes release immediately after starting with no observed particle call. The RCEF sequence waits for motion and then ends it.	-
+519	09563	09563	low	Flag polling observed, but no unique subject identified in the battle setup.	-
+523	09567	09567_monster_hit_flash	medium	Both probes request slots 20 and 21, run s1_hit and s1_flash callbacks and sample bones at +0x1194. The location remains unknown.	20@16bc,21@16dc
+527	09571	09571_tidus_electric_glow	medium	Both probes request slot 0 and later read bone 43 with flag 0. PC_Tidus and s1_elec identify the attachment and effect. No sphere established.	0@ba8
+536	09580	09580_monster_fade_in	medium	Twice requests slot 20 and starts the first part with flag 0. The timeline fades MC_monster1 in and emits s0_minigenko.	20@f48
+537	09581	09581	low	Two fixed emitters, but no distinctive visual result or confirmed scene.	-
+539	09583	09583_particle_storm	medium	Flag 0 starts the s1_genko part at +0x100c in both probes. The second timeline in the scene switches to s2_storm. No location established.	-
+540	09584	09584_seymour_swarm	medium	Two probes request slots 3, 7 and 21 through 27. PC_Kimahri, PC_Seymour, s1_genko and s1_seymour identify the swarm timeline.	3@1c04,7@1cd0,21@1cec,22@1c28,23@1c44,24@1c60,25@1c7c,26@1c98,27@1cb4
+553	09597	09597_violet_light_columns	medium	Both runs show vertical violet shafts and bright purple fragments by +90 frames. No evidence of the original boss or location.	-
+561	09605	09605_looping_flash	medium	Two runs start the fixed s1_flash part at +0x748 and update at +0x8b0 with flag 0. No specific location verified.	-
+581	09625	09625_red_black_flame	medium	Two runs show a red and black plume with a bright white core around the actor at +90 to +91. No verified story or character identity.	-
+582	09626	09626	low	Both probes darken the map. The generic command and screen fade do not establish the scene.	-
+616	09660	09660_dark_column	high	Both runs with flag 1 show a vertical dark red-black column by +78. s1_trans runs at a fixed point. No particular dome verified.	5@99c
+617	09661	09661_death_particles	medium	Both runs request slot 5, then start s1_dead at +0x8f4 and update at +0x9d8. The lookup checks for Lulu but does not identify a victim.	5@b7c
+618	09662	09662	low	Particle starts twice, but no recognizable flame or command observed in the event harness.	-
+620	09664	09664	low	The multi-hit scene starts a part twice. No positive identification of the spell.	-
+621	09665	09665	low	The scene shares a strike helper with Watera Fury, but the forced actor setup does not verify a spell or tier.	-
+640	09684	09684	low	Repeated Opus particle updates at +0x1554 give no confirmed subject.	-
+641	09685	09685_ball_trail_windows	medium	Both runs with flags 0 through 9 set show multiple hazy blue windows at +18. The code controls nine windows and a ball trail. No specific game verified.	-
+658	09702	09702_rising_lights	medium	Both runs show white points of light near +68 with flag 0. The s1_genko part starts at +0x864. No named death established.	-
+661	09705	09705	low	Flag 28 polled, but no confirmed weapon or location and no distinctive visible result.	-
+662	09706	09706_title_logo_international	high	Both PAL probes with flag 0 show FINAL FANTASY X INTERNATIONAL at +525. The title VRAM hook replaces textures after frame 302.	-
+664	09708	09708_tidus_yuna_dive	medium	Two runs request slots 0 and 1 and start the first ripple. PC_Tidus, PC_Yuna, s1_leg and s1_dive identify the dive timeline.	0@1d64,1@1d84
+665	09709	09709_tidus_yuna_swim	medium	Both probes request slots 0 and 1. PC_Tidus, PC_Yuna, s1_swim and s1_splash_head identify this swimming sequence.	0@1acc,1@1aec
+666	09710	09710_tidus_yuna_float	medium	Both probes request slots 0 and 1 and start two parts. PC_Tidus, PC_Yuna and s2_floatmove distinguish the floating sequence.	0@3254,1@3274
+669	09713	09713_spirit_flash	medium	Both runs with flag 0 held show a red-rimmed orb and bright radial flash near +245. The log names s1_spirit, s1_path and s1_flash. No creature confirmed.	-
+671	09715	09715_game_over_white	high	Both forced PAL runs show GAME OVER on white at +352 to +526, while control effect 670 darkens the scene.	-
+710	09754	09754	low	Opus setup observed, but no distinctive subject verified.	-
+711	09755	09755_title_logo	high	Two unmodified PAL boots show FINAL FANTASY X over Tidus at sunset. All eight header words and the call at +0xc60 match effect 711, active frames 3885 through 4430.	-
+713	09757	09757_game_over_white_es	high	Both PAL runs show FIN on white near +352. Control 712 shows the same lettering on a darkened scene. MsSetCountryName maps language 5 to Spain.	-

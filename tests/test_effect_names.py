@@ -1,5 +1,6 @@
 """Path and object identity checks for the battle effect name map."""
 from contextlib import redirect_stdout
+import csv
 from io import StringIO
 from pathlib import Path
 import unittest
@@ -48,10 +49,39 @@ class EffectNames(unittest.TestCase):
                 self.assertFalse((names.ROOT / old).exists(), old)
             if int(row["effects"]) > 1:
                 self.assertTrue(new.startswith(("overlays/shared/", "overlays/group11/", "overlays/families/")), new)
+            if new.startswith("overlays/shared/"):
+                self.assertGreaterEqual(len(Path(new).parts), 4, new)
+                self.assertNotEqual(row["effects"], "1", new)
+            if new.startswith("overlays/families/"):
+                self.assertGreater(int(row["effects"]), 1, new)
             self.assertEqual(Path(old).suffixes, Path(new).suffixes)
             self.assertNotIn("ovl_", Path(new).name)
             for path in names.source_names(row):
                 self.assertEqual(aliases.setdefault(path.casefold(), new), new)
+
+    def test_evidence_lists(self):
+        def table(name):
+            with (names.ROOT / "docs" / name).open(encoding="utf-8") as file:
+                return list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+        unused = table("overlay-unselected.tsv")
+        self.assertEqual({r["path"] for r in unused},
+                         {r["new_path"] for r in self.sources if r["instances"] == "0"})
+        self.assertEqual(len(unused), 234)
+        self.assertTrue(all(r["reason"] for r in unused))
+        review = table("overlay-name-review.tsv")
+        paths = {r["path"]: r["confidence"] for r in review}
+        self.assertEqual(len(paths), len(review))
+        self.assertGreaterEqual(sum(c == "high" for c in paths.values()), 200)
+        self.assertEqual({p for p, c in paths.items() if c == "medium"},
+                         {r["new_path"] for r in self.sources if r["confidence"] == "medium"})
+        pal = {r["effect"]: r for r in self.effects if r["old_folder"].isdigit()}
+        probes = table("overlay-probes.tsv")
+        self.assertEqual(len({r["effect"] for r in probes}), 63)
+        for r in probes:
+            row = pal[r["effect"]]
+            for key in ("container", "new_folder", "confidence"):
+                self.assertEqual(row[key], r[key])
 
     def test_qualified_stems(self):
         paths = {unit["src"] for unit in OVERLAY_UNITS}
@@ -74,7 +104,10 @@ class EffectNames(unittest.TestCase):
             source_index([a, dict(src="overlays/shared/ego__task/tick.c")])
 
     def test_lookup(self):
+        pilot = next(r for r in self.sources if r["new_path"].endswith("/09120_fire/effect_init.c"))
         with redirect_stdout(StringIO()) as out:
+            self.assertTrue(pilot["previous_path"])
+            self.assertTrue(names.lookup(pilot["previous_path"], self.sources))
             self.assertTrue(names.lookup("ovl_09224_0c48.c", self.sources))
             self.assertTrue(names.lookup("shared/script/opus/script_start.inc.c", self.sources))
             self.assertTrue(names.lookup("09118", self.sources))
@@ -82,3 +115,4 @@ class EffectNames(unittest.TestCase):
         self.assertIn("09224_water_spurt/trail_and_impact.c", out.getvalue())
         self.assertIn("func_01B012B8_09065.inc.c", out.getvalue())
         self.assertIn("09118_blizzard", out.getvalue())
+        self.assertIn(pilot["new_path"], out.getvalue())
